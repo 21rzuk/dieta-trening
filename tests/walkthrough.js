@@ -1,0 +1,90 @@
+// Test całej aplikacji na ekranie wielkości iPhone'a. Baza Open Food Facts i aparat są podstawione.
+// 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/walkthrough.js [light|dark]
+// Potrzebny Playwright i Chrome (zmienna CHROME wskazuje plik przeglądarki).
+let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const fs=require('fs'),path=require('path'),os=require('os');
+const CHROME=process.env.CHROME||'/usr/bin/google-chrome',CAM=path.join(__dirname,'kod-kreskowy.mjpeg');
+const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
+const URL0='http://localhost:8123/';
+const P=(code,name,brand,kcal,p,f,c,sq)=>({code,product_name:name,brands:brand,serving_quantity:sq,nutriments:{'energy-kcal_100g':kcal,proteins_100g:p,fat_100g:f,carbohydrates_100g:c}});
+let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
+(async()=>{
+const scheme=process.argv[2]||'light';
+const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-video-capture='+CAM]});
+const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme,hasTouch:true,permissions:['camera'],acceptDownloads:true});
+const offCalls=[];let offline=false;
+await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{
+  if(offline)return route.abort();const u=new URL(route.request().url());offCalls.push(u.hostname+u.pathname);
+  const json=o=>route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(o)});
+  if(u.pathname.includes('search.pl')&&u.searchParams.get('search_terms')==='blokada')return route.fulfill({status:503,contentType:'text/html',headers:{'access-control-allow-origin':'*'},body:'<html>login</html>'});
+  if(u.pathname.includes('search.pl'))return json({count:3,products:[P('5900001','Skyr naturalny','Piątnica',64,12,0,4.1,150),P('5900002','Skyr pitny wanilia','Piątnica, Inna',71,8.5,0,9,330),{code:'x',product_name:'Bez wartości'}]});
+  if(u.pathname.includes('5900512300108'))return json({status:1,product:P('5900512300108','Mleko łaciate 2%','Mlekpol',50,3.2,2,4.7,250)});
+  return route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'});
+});
+await ctx.route(u=>/jsdelivr/.test(u.hostname),r=>{console.log('CDN requested (unexpected)');r.abort()});
+const p=await ctx.newPage();const errs=[];
+p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|ERR_INTERNET_DISCONNECTED|status of 503/.test(m.text()))errs.push('CONSOLE '+m.text())});
+await p.goto(URL0);await p.waitForTimeout(500);
+const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
+const tap=s=>p.locator(s).first().click();
+const items=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']).days);
+await shot('01-empty');
+// 1. produkt z wbudowanej bazy
+await tap('[data-a=add][data-m="0"]');await p.fill('#q','jaj');await tap('[data-a=pick]');await p.fill('#g','168');await tap('[data-a=savePortion]');
+// 2. baza online
+await tap('[data-a=add][data-m="3"]');await p.fill('#q','skyr');await shot('02-search');await tap('[data-a=online]');await p.waitForSelector('[data-o]');await shot('03-online');
+ok(await p.locator('[data-o]').count()===2,'online: 2 produkty z wartościami, 1 odrzucony');
+await p.locator('[data-o]').first().click();ok((await p.inputValue('#g'))==='150','online: porcja z bazy 150 g');await tap('[data-a=savePortion]');
+await tap('[data-a=add][data-m="3"]');await p.fill('#q','blokada');await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).includes('ogranicza'),'online: odmowa serwera pokazana wprost');await tap('[data-a=close]');
+// 3. skaner z kamery
+await tap('[data-a=add][data-m="0"]');await tap('[data-a=scan]');await p.waitForTimeout(250);await shot('04-scan');
+await p.waitForSelector('#g',{timeout:20000});ok((await p.locator('#sheet h2').innerText()).includes('Mleko'),'skaner: kod z kamery rozpoznany i znaleziony');await shot('05-scanned');
+await p.fill('#g','250');await tap('[data-a=savePortion]');
+// 4. przeglądarka bez aparatu: komunikat, kod wpisany ręcznie, nieznany kod -> własny produkt -> drugi raz znajduje lokalnie
+const bc=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']});
+const cc=await bc.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme,hasTouch:true});
+await cc.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{offCalls.push('nocam'+new URL(route.request().url()).pathname);route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'})});
+const pc=await cc.newPage();pc.on('pageerror',e=>errs.push('PAGEERRC '+e.message));await pc.goto(URL0);const tapc=s=>pc.locator(s).first().click();
+await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=scan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
+await pc.screenshot({path:`${OUT}/${scheme}-06a-nocam.png`});ok(await pc.locator('.cam').isHidden(),'bez aparatu: komunikat i ręczne wpisanie kodu');
+await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('[data-a=newFood]');await pc.screenshot({path:`${OUT}/${scheme}-06-unknown.png`});
+await tapc('[data-a=newFood]');await pc.fill('#fn','Pierogi domowe');await pc.fill('#fk','190');await pc.fill('#fp','6');await pc.fill('#ff','5');await pc.fill('#fc','30');await pc.fill('#fg','250');await tapc('[data-a=saveFood]');await tapc('[data-a=savePortion]');
+const n0=offCalls.length;await tapc('[data-a=add][data-m="2"]');await tapc('[data-a=scan]');await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');
+ok(offCalls.length===n0&&(await pc.locator('#sheet h2').innerText()).includes('Pierogi'),'kod własnego produktu znaleziony w telefonie bez internetu');await tapc('[data-a=savePortion]');
+await bc.close();
+await p.waitForTimeout(2800);await shot('07-diet');
+let d=await items();const today=Object.keys(d)[0];ok(d[today].items.length===3,'3 pozycje w dzienniku: '+d[today].items.map(i=>i.name).join(', '));
+// 5. trening
+await tap('[data-t=trening]');await tap('[data-a=presets]');await tap('[data-a=start][data-id]');
+await p.locator('input[data-f=w]').nth(0).fill('80');await p.locator('[data-a=tick]').nth(0).click();
+await p.locator('input[data-f=w]').nth(1).fill('82,5');await p.locator('[data-a=tick]').nth(1).click();await shot('08-workout');
+// 6. trwałość: przeładowanie w trakcie treningu
+await p.waitForTimeout(600);await p.reload();await p.waitForTimeout(500);
+ok(await p.locator('[data-a=finish]').count()===1,'po ponownym otwarciu aplikacja wraca do trwającego treningu');
+ok(await p.locator('.set.done').count()===2,'zrobione serie przetrwały przeładowanie');
+await tap('[data-a=finish]');await p.waitForTimeout(600);
+// 7. localStorage wyczyszczony -> dane wracają z IndexedDB
+await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(700);
+d=await items();ok(d&&d[today]&&d[today].items.length===3,'po utracie localStorage dane wracają z IndexedDB');
+await tap('[data-t=trening]');ok(await p.locator('[data-a=showW]').count()===1,'trening jest w historii');
+// 8. offline
+await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(1500);
+offline=true;await ctx.setOffline(true);await p.reload();await p.waitForTimeout(800);
+ok(await p.locator('[data-a=add]').count()===4,'aplikacja otwiera się bez internetu');
+await tap('[data-a=add][data-m="0"]');await p.fill('#q','mleko');ok(await p.locator('#fl [data-a=pick]').count()>=3,'bez internetu działa wbudowana baza i własne produkty');
+await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).includes('nie odpowiada'),'bez internetu baza online pokazuje jasny komunikat');await shot('09-offline');await tap('[data-a=close]');
+await ctx.setOffline(false);offline=false;
+// 9. kopia zapasowa i wczytanie na "nowym telefonie"
+await tap('[data-a=settings]');await shot('10-settings');
+const [dl]=await Promise.all([p.waitForEvent('download'),tap('[data-a=backup]')]);const file=path.join(os.tmpdir(),'dieta-trening-kopia.json');await dl.saveAs(file);
+const bk=JSON.parse(fs.readFileSync(file,'utf8'));ok(bk.days[today].items.length===3&&Object.keys(bk.workouts).length===1,'kopia zawiera dziennik i trening ('+dl.suggestedFilename()+')');
+const ctx2=await b.newContext({viewport:{width:390,height:844},colorScheme:scheme});const p2=await ctx2.newPage();p2.on('pageerror',e=>errs.push('PAGEERR2 '+e.message));
+await p2.goto(URL0);await p2.locator('[data-a=settings]').first().click();await p2.locator('[data-a=imp]').click();await p2.setInputFiles('#imf',file);await p2.locator('[data-a=impGo]').click();await p2.waitForTimeout(400);
+ok(await p2.locator('[data-a=editItem]').count()===3,'kopia wczytana na czystym urządzeniu');await ctx2.close();
+// 10. reszta ekranów
+await tap('[data-t=postep]');await p.fill('#wt','84,6');await tap('[data-a=saveW]');await shot('11-progress');
+ok(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'brak poziomego przewijania');
+console.log('OFF calls:',offCalls.join(' | '));
+ok(errs.length===0,'brak błędów w konsoli'+(errs.length?': '+errs.join(' ; '):''));
+await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0);
+})().catch(e=>{console.error('CRASH',e.message.slice(0,900));process.exit(1)});

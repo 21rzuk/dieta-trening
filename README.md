@@ -1,0 +1,40 @@
+# Dieta i trening
+
+Prosta aplikacja na telefon: licznik kalorii i makro oraz dziennik treningu siłowego. Działa w przeglądarce, instaluje się na ekranie początkowym iPhone'a i po instalacji otwiera się jak zwykła aplikacja, także bez internetu.
+
+## Instalacja na iPhonie
+
+1. Otwórz adres aplikacji w Safari.
+2. Dotknij Udostępnij, potem „Do ekranu początkowego".
+3. Od tej chwili otwieraj aplikację z ikony. Dane z ikony i z Safari są osobne, więc korzystaj tylko z ikony.
+
+## Gdzie są dane
+
+Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Nic nie jest wysyłane na serwer. Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
+
+## Co jest w środku
+
+| Plik | Do czego służy |
+| --- | --- |
+| `index.html` | Cała aplikacja: wygląd (CSS) i logika (JavaScript) w jednym pliku, podzielona komentarzami na sekcje |
+| `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
+| `manifest.webmanifest`, `icons/` | Nazwa, ikona i tryb pełnoekranowy po instalacji |
+| `vendor/` | Czytnik kodów kreskowych dla iPhone'a |
+| `tests/` | Automatyczny test całej aplikacji |
+
+Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń (`EXLIB`, `PRESETS`), stan i zapis, widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, baza online, skaner, edytor planu, akcje (`A`).
+
+Produkty spoza wbudowanej listy pochodzą z otwartej bazy [Open Food Facts](https://world.openfoodfacts.org). Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie serwer czasem udostępnia tylko zalogowanym użytkownikom i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.
+
+## Jak wprowadzać poprawki
+
+Zmiana w `index.html` wypchnięta na gałąź `main` pojawia się w telefonie przy następnym otwarciu aplikacji z internetem. Przy zmianie danych trzeba zachować klucze `fit.v1` i kształt obiektu `S`, żeby stare wpisy dalej się wczytywały. Po większej zmianie warto podbić `VER` w `index.html`.
+
+## Test
+
+```
+npx http-server -p 8123 -c-1
+node tests/walkthrough.js light
+```
+
+Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.

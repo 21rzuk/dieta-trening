@@ -21,6 +21,13 @@ await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{
   if(u.pathname.includes('5900512300108'))return json({status:1,product:P('5900512300108','Mleko łaciate 2%','Mlekpol',50,3.2,2,4.7,250)});
   return route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'});
 });
+const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const PROMO={updated:D(0),sources:[{store:'Lidl',url:'https://www.lidl.pl/'}],items:[
+  {s:'Biedronka',n:'Jaja M, 30 szt.',cat:'nabiał',pr:14.99,u:'opak.',g:1500,off:20,from:D(-1),to:D(2),m:[143,12.5,9.7,0.7],k:['jaj']},
+  {s:'Lidl',n:'Filet z piersi kurczaka',cat:'mięso',pr:12.99,u:'kg',g:1000,off:47,from:D(0),to:D(3),cond:'z Lidl Plus',m:[110,23,1.5,0],k:['piers z kurcz','filet z kurcz']},
+  {s:'Lidl',n:'Banany',cat:'owoce',pr:2.99,u:'kg',g:1000,off:57,from:D(1),to:D(1),m:[89,1.1,0.3,23],k:['banan']},
+  {s:'Lidl',n:'Stara promocja',cat:'owoce',pr:1,u:'kg',from:D(-5),to:D(-1),k:['jablk']}]};
+await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(PROMO)}));
 await ctx.route(u=>/jsdelivr/.test(u.hostname),r=>{console.log('CDN requested (unexpected)');r.abort()});
 const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|ERR_INTERNET_DISCONNECTED|status of 503/.test(m.text()))errs.push('CONSOLE '+m.text())});
@@ -32,21 +39,26 @@ await shot('01-empty');
 // 1. produkt z wbudowanej bazy
 await tap('[data-a=add][data-m="0"]');await p.fill('#q','jaj');await tap('[data-a=pick]');await p.fill('#g','168');await tap('[data-a=savePortion]');
 // 2. baza online
-await tap('[data-a=add][data-m="3"]');await p.fill('#q','skyr');await shot('02-search');await tap('[data-a=online]');await p.waitForSelector('[data-o]');await shot('03-online');
+await tap('[data-a=add][data-m="3"]');await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=4,null,{timeout:15000});
+ok(/Open Food Facts/.test(await p.locator('#on').innerText()),'duża baza produktów w telefonie podpowiada produkty ze sklepów');await shot('02-search');await tap('[data-a=online]');await p.waitForSelector('[data-o]');await shot('03-online');
 ok(await p.locator('[data-o]').count()===2,'online: 2 produkty z wartościami, 1 odrzucony');
 await p.locator('[data-o]').first().click();ok((await p.inputValue('#g'))==='150','online: porcja z bazy 150 g');await tap('[data-a=savePortion]');
 await tap('[data-a=add][data-m="3"]');await p.fill('#q','blokada');await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).includes('ogranicza'),'online: odmowa serwera pokazana wprost');await tap('[data-a=close]');
 // 3. skaner z kamery
 await tap('[data-a=add][data-m="0"]');await tap('[data-a=scan]');await p.waitForTimeout(250);await shot('04-scan');
-await p.waitForSelector('#g',{timeout:20000});ok((await p.locator('#sheet h2').innerText()).includes('Mleko'),'skaner: kod z kamery rozpoznany i znaleziony');await shot('05-scanned');
+await p.waitForSelector('#g',{timeout:20000});ok((await p.locator('#sheet h2').innerText()).length>2&&!offCalls.some(c=>c.includes('5900512300108')),'skaner: kod z kamery rozpoznany i znaleziony w bazie w telefonie, bez internetu');await shot('05-scanned');
 await p.fill('#g','250');await tap('[data-a=savePortion]');
 // 4. przeglądarka bez aparatu: komunikat, kod wpisany ręcznie, nieznany kod -> własny produkt -> drugi raz znajduje lokalnie
 const bc=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']});
 const cc=await bc.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme,hasTouch:true});
-await cc.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{offCalls.push('nocam'+new URL(route.request().url()).pathname);route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'})});
+await cc.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{const u=new URL(route.request().url());offCalls.push('nocam'+u.pathname);
+  if(u.pathname.includes('29000000000123'))return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({status:1,product:P('29000000000123','Mleko łaciate 2%','Mlekpol',50,3.2,2,4.7,250)})});
+  route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'})});
 const pc=await cc.newPage();pc.on('pageerror',e=>errs.push('PAGEERRC '+e.message));await pc.goto(URL0);const tapc=s=>pc.locator(s).first().click();
 await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=scan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
 await pc.screenshot({path:`${OUT}/${scheme}-06a-nocam.png`});ok(await pc.locator('.cam').isHidden(),'bez aparatu: komunikat i ręczne wpisanie kodu');
+await pc.fill('#code','29000000000123');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');ok((await pc.locator('#sheet h2').innerText()).includes('Mleko'),'kod spoza bazy w telefonie znaleziony w bazie online');await tapc('[data-a=close]');
+await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=scan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
 await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('[data-a=newFood]');await pc.screenshot({path:`${OUT}/${scheme}-06-unknown.png`});
 await tapc('[data-a=newFood]');await pc.fill('#fn','Pierogi domowe');await pc.fill('#fk','190');await pc.fill('#fp','6');await pc.fill('#ff','5');await pc.fill('#fc','30');await pc.fill('#fg','250');await tapc('[data-a=saveFood]');await tapc('[data-a=savePortion]');
 const n0=offCalls.length;await tapc('[data-a=add][data-m="2"]');await tapc('[data-a=scan]');await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');
@@ -54,6 +66,13 @@ ok(offCalls.length===n0&&(await pc.locator('#sheet h2').innerText()).includes('P
 await bc.close();
 await p.waitForTimeout(2800);await shot('07-diet');
 let d=await items();const today=Object.keys(d)[0];ok(d[today].items.length===3,'3 pozycje w dzienniku: '+d[today].items.map(i=>i.name).join(', '));
+const promoSec=p.locator('.sec',{has:p.locator('h2',{hasText:'Promocje'})});
+ok((await promoSec.innerText()).includes('na to, co jesz')&&(await promoSec.locator('.row').first().innerText()).includes('Jaja'),'promocje: na górze to, co jesz (jajka)');
+await p.locator('[data-a=promos]').first().click();ok(await p.locator('#sheet .card .row').count()===1,'promocje: zakładka Dla Ciebie');
+await tap('[data-a=promos][data-f=bialko]');ok((await p.locator('#sheet .card .row').first().innerText()).includes('kurczaka'),'promocje: najtańsze białko na górze');await shot('07b-promos');
+await tap('[data-a=promos][data-f=all]');ok(await p.locator('#sheet .card .row').count()===3,'promocje: przeterminowane ukryte, przyszłe widoczne');await tap('[data-a=close]');
+await tap('[data-a=add][data-m="1"]');await p.fill('#q','piers kurcz');ok((await p.locator('#fl .row').first().innerText()).includes('Promocja: Lidl'),'promocja widoczna przy produkcie w wyszukiwarce, szukanie bez polskich znaków');
+await p.fill('#q','zolty');ok((await p.locator('#fl .row').first().innerText()).includes('żółty'),'szukanie bez polskich znaków');await tap('[data-a=close]');
 // 5. trening
 await tap('[data-t=trening]');await tap('[data-a=presets]');await shot('08a-packs');await tap('[data-a=addPack][data-i="0"]');ok(await p.locator('[data-a=start][data-id]').count()===4,'gotowy plan dodaje 4 treningi');await shot('08b-plans');await tap('[data-a=start][data-id]');
 ok((await p.locator('.ex p').first().innerText()).includes('Cel: 4 × 5–8'),'trening pokazuje cel z planu');
@@ -92,6 +111,9 @@ await tap('[data-a=cancelW]');await p.waitForTimeout(200);
 await tap('[data-a=editR][data-id]');ok((await p.inputValue('#rd'))==='1'&&(await p.inputValue('#er0'))==='5-8','edytor planu pokazuje dzień tygodnia i zakres powtórzeń');await shot('13-editor');await tap('[data-a=close]');
 // 10. reszta ekranów
 await tap('[data-t=postep]');await p.fill('#wt','84,6');await tap('[data-a=saveW]');await shot('11-progress');
+ok((await p.locator('.stat b').first().innerText())==='1'&&await p.locator('.cal i.f').count()===1&&await p.locator('.cal i.w').count()===1,'regularność: seria dni, kalendarz z jedzeniem i treningiem');
+await tap('[data-t=trening]');await p.locator('[data-a=editR][data-id]').nth(1).click();await p.selectOption('#rd',String(new Date().getDay()));await tap('[data-a=saveR]');
+await tap('[data-t=dieta]');await tap('[data-a=startT]');ok((await p.locator('.band h1').innerText()).includes('Dół A'),'karta Dziś trening na ekranie Dieta uruchamia trening z planu');await shot('14-today');await tap('[data-a=cancelW]');
 ok(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'brak poziomego przewijania');
 console.log('OFF calls:',offCalls.join(' | '));
 ok(errs.length===0,'brak błędów w konsoli'+(errs.length?': '+errs.join(' ; '):''));

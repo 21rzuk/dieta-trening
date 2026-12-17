@@ -1,6 +1,6 @@
 /* Service worker: dzięki niemu aplikacja otwiera się bez internetu.
    Strona (index.html) idzie najpierw z sieci, więc poprawki pojawiają się od razu,
-   a bez sieci albo przy wolnym łączu z pamięci. Reszta plików idzie z pamięci i odświeża się w tle.
+   a bez sieci albo przy wolnym łączu z pamięci. Reszta plików (też duża baza produkty.txt) idzie z pamięci i odświeża się w tle.
    Zmień numer w CACHE, gdy chcesz wymusić wyczyszczenie starych plików. */
 const CACHE = 'dieta-trening-v1';
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
@@ -22,6 +22,30 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.hostname.endsWith('openfoodfacts.org')) return; // baza produktów zawsze z sieci
+
+  // pliki z numerem wersji w adresie (produkty.txt?v=...) się nie zmieniają: z pamięci, bez pobierania w tle;
+  // po zmianie numeru stara wersja wylatuje z pamięci
+  if (url.origin === location.origin && url.searchParams.has('v')) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.keys().then(ks => Promise.all(ks.filter(k => {
+          const u = new URL(k.url); return u.pathname === url.pathname && u.search !== url.search;
+        }).map(k => c.delete(k)))).then(() => c.put(req, copy)));
+      }
+      return res;
+    })));
+    return;
+  }
+
+  // promocje.json zmienia się co kilka dni: najpierw sieć, bez sieci ostatnia zapisana wersja
+  if (url.origin === location.origin && url.pathname.endsWith('.json')) {
+    e.respondWith(fetch(req).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(url.pathname, copy)); }
+      return res;
+    }).catch(() => caches.match(url.pathname).then(hit => hit || Response.error())));
+    return;
+  }
 
   const isPage = req.mode === 'navigate' ||
     (url.origin === location.origin && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')));

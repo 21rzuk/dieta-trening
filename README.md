@@ -20,11 +20,31 @@ Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwó
 | `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
 | `manifest.webmanifest`, `icons/` | Nazwa, ikona i tryb pełnoekranowy po instalacji |
 | `vendor/` | Czytnik kodów kreskowych dla iPhone'a |
+| `produkty.txt` | Duża baza produktów: ok. 25 tys. produktów sprzedawanych w Polsce, z wartościami na 100 g |
+| `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
+| `tools/` | Skrypty, którymi powstaje `produkty.txt` |
 | `tests/` | Automatyczny test całej aplikacji |
 
 Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń i gotowe plany (`EXLIB`, `PACKS`), stan i zapis, widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, baza online, skaner, edytor planu, akcje (`A`).
 
-Produkty spoza wbudowanej listy pochodzą z otwartej bazy [Open Food Facts](https://world.openfoodfacts.org). Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie działa na opublikowanej stronie, ale serwer potrafi odmówić go anonimowym klientom z niektórych sieci i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.
+## Baza produktów
+
+Szukanie przeszukuje po kolei: własne produkty i ostatnio jedzone rzeczy, wbudowaną listę ok. 220 typowych produktów i dań (`BASE`), a potem plik `produkty.txt`. Wielkość liter i polskie znaki nie mają znaczenia. Kod kreskowy też najpierw szuka w telefonie, więc znane produkty skanują się bez internetu.
+
+`produkty.txt` to wyciąg z [Open Food Facts](https://world.openfoodfacts.org): produkty z krajem sprzedaży Polska i pełnymi makro, po odsianiu wpisów, w których kalorie nie zgadzają się z białkiem, tłuszczem i węglowodanami. Zawiera informacje z Open Food Facts, udostępnione na licencji [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/); sam plik jest udostępniony na tej samej licencji. Odświeżenie:
+
+```
+curl -sS https://openfoodfacts-ds.s3.eu-west-3.amazonaws.com/en.openfoodfacts.org.products.csv.gz | gunzip | python3 tools/off_filter.py > pl.tsv
+python3 tools/off_clean.py pl.tsv produkty.txt RRRR-MM-DD
+```
+
+Po podmianie pliku trzeba zmienić `DBV` w `index.html`, żeby telefony pobrały nową wersję.
+
+Produkty spoza tej bazy można znaleźć online w Open Food Facts. Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie działa na opublikowanej stronie, ale serwer potrafi odmówić go anonimowym klientom z niektórych sieci i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.
+
+## Promocje
+
+`promocje.json` zawiera ręcznie przepisane promocje z gazetek (sklep, cena, daty, warunki typu Lidl Plus albo Moja Biedronka), a przy każdej pozycji fragmenty nazw do dopasowania (`k`, wykluczenia w `x`) i typowe makro na 100 g (`m`), z których liczy się cena 100 g białka. Aplikacja pokazuje na ekranie Dieta promocje na rzeczy, które jadłeś w ostatnich 30 dniach, a gdy takich nie ma, najtańsze źródła białka. Dopasowanie liczy się w telefonie. Przeterminowane pozycje znikają same.
 
 ## Trening
 

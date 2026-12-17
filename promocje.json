@@ -1,0 +1,702 @@
+{
+ "updated": "2026-12-17",
+ "info": "Wybrane promocje spożywcze z gazetek Lidla i Biedronki, przepisane ręcznie ze stron sklepów. Ceny w złotych. m to typowe wartości na 100 g produktu: kcal, białko, tłuszcz, węglowodany. g to waga jednostki, której dotyczy cena. k i x to fragmenty nazw, po których aplikacja dopasowuje promocję do tego, co jesz.",
+ "sources": [
+  {
+   "store": "Lidl",
+   "url": "https://www.lidl.pl/c/zywnosc-i-napoje/s10068374"
+  },
+  {
+   "store": "Biedronka",
+   "url": "https://www.biedronka.pl/pl/gazetki"
+  }
+ ],
+ "items": [
+  {
+   "s": "Lidl",
+   "n": "Filet z piersi kurczaka XXL (Rzeźnik)",
+   "cat": "mięso",
+   "pr": 12.99,
+   "u": "kg",
+   "g": 1000,
+   "was": 24.8,
+   "off": 47,
+   "from": "2026-12-18",
+   "to": "2026-12-20",
+   "cond": "z kuponem w aplikacji Lidl Plus, limit 5 kg",
+   "m": [
+    110,
+    23,
+    1.5,
+    0
+   ],
+   "k": [
+    "piers z kurcz",
+    "piersi z kurcz",
+    "piers kurcz",
+    "filet z kurcz",
+    "filet kurcz",
+    "filet z piersi"
+   ]
+  },
+  {
+   "s": "Biedronka",
+   "n": "Filet z piersi kurczaka, Mega Paka (Kraina Mięs)",
+   "cat": "mięso",
+   "pr": 12.99,
+   "u": "kg",
+   "g": 1000,
+   "off": 47,
+   "from": "2026-12-16",
+   "to": "2026-12-19",
+   "cond": "z kartą lub aplikacją Moja Biedronka, nie we wszystkich sklepach",
+   "m": [
+    110,
+    23,
+    1.5,
+    0
+   ],
+   "k": [
+    "piers z kurcz",
+    "piersi z kurcz",
+    "piers kurcz",
+    "filet z kurcz",
+    "filet kurcz",
+    "filet z piersi"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Szynka wieprzowa XXL (Rzeźnik)",
+   "cat": "mięso",
+   "pr": 7.99,
+   "u": "kg",
+   "g": 1000,
+   "was": 15.49,
+   "off": 48,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "cond": "z kuponem w aplikacji Lidl Plus, limit 5 kg",
+   "m": [
+    160,
+    20,
+    9,
+    0
+   ],
+   "k": [
+    "szynka wieprz",
+    "wieprzowin"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Karkówka wieprzowa bez kości (Rzeźnik)",
+   "cat": "mięso",
+   "pr": 11.99,
+   "u": "kg",
+   "g": 1000,
+   "was": 18.49,
+   "off": 35,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "cond": "z kuponem w aplikacji Lidl Plus, limit 3 kg",
+   "m": [
+    270,
+    16,
+    23,
+    0
+   ],
+   "k": [
+    "karkow"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Kaczka, tuszka (Rzeźnik)",
+   "cat": "mięso",
+   "pr": 9.99,
+   "u": "kg",
+   "g": 1000,
+   "was": 16.99,
+   "off": 41,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "cond": "limit 9 kg na paragon",
+   "k": [
+    "kaczk"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Łosoś atlantycki, filet ze skórą XXL",
+   "cat": "ryby",
+   "pr": 4.99,
+   "u": "100 g",
+   "g": 100,
+   "was": 6.99,
+   "off": 28,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "cond": "limit 3 kg na paragon",
+   "m": [
+    208,
+    20,
+    13.5,
+    0
+   ],
+   "k": [
+    "losos"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Parówki z szynki XXL 500 g (Pikok Pure)",
+   "cat": "wędliny",
+   "pr": 6.79,
+   "u": "opak.",
+   "g": 500,
+   "was": 13.59,
+   "off": 50,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "cond": "limit 6 opakowań na paragon",
+   "m": [
+    260,
+    13,
+    22,
+    2
+   ],
+   "k": [
+    "parow"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Boczek góralski (Kabanos)",
+   "cat": "wędliny",
+   "pr": 1.49,
+   "u": "100 g",
+   "g": 100,
+   "was": 2.89,
+   "off": 48,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "cond": "limit 4 kg na paragon",
+   "m": [
+    420,
+    13,
+    40,
+    0.5
+   ],
+   "k": [
+    "boczek",
+    "boczk"
+   ]
+  },
+  {
+   "s": "Biedronka",
+   "n": "Kiełbasa krakowska z szynki 520 g (Kraina Wędlin Select)",
+   "cat": "wędliny",
+   "pr": 11.99,
+   "u": "szt. przy zakupie 2",
+   "g": 520,
+   "was": 23.99,
+   "off": "1+1",
+   "from": "2026-12-16",
+   "to": "2026-12-19",
+   "cond": "druga gratis z kartą lub aplikacją Moja Biedronka, limit 3 gratis dziennie",
+   "k": [
+    "krakowsk",
+    "kielbas"
+   ]
+  },
+  {
+   "s": "Biedronka",
+   "n": "Jaja z chowu ściółkowego M, 30 szt. (Moja Kurka)",
+   "cat": "nabiał",
+   "pr": 14.99,
+   "u": "opak.",
+   "g": 1500,
+   "from": "2026-12-16",
+   "to": "2026-12-19",
+   "cond": "supercena z gazetki, 0,50 zł za jajko",
+   "m": [
+    143,
+    12.5,
+    9.7,
+    0.7
+   ],
+   "k": [
+    "jaj"
+   ]
+  },
+  {
+   "s": "Biedronka",
+   "n": "Ser żółty gouda 400 g (Światowid)",
+   "cat": "nabiał",
+   "pr": 6.79,
+   "u": "szt.",
+   "g": 400,
+   "was": 9.99,
+   "off": 32,
+   "from": "2026-12-16",
+   "to": "2026-12-19",
+   "cond": "z kartą lub aplikacją Moja Biedronka, limit 2 dziennie",
+   "m": [
+    356,
+    25,
+    27,
+    2
+   ],
+   "k": [
+    "ser zolty",
+    "gouda",
+    "edamer",
+    "ser w plastrach"
+   ]
+  },
+  {
+   "s": "Biedronka",
+   "n": "Ser żółty gouda w plastrach 1 kg (Światowid)",
+   "cat": "nabiał",
+   "pr": 17.99,
+   "u": "szt.",
+   "g": 1000,
+   "was": 22.99,
+   "off": 21,
+   "from": "2026-12-16",
+   "to": "2026-12-19",
+   "cond": "z kartą lub aplikacją Moja Biedronka, limit 2 dziennie",
+   "m": [
+    356,
+    25,
+    27,
+    2
+   ],
+   "k": [
+    "ser zolty",
+    "gouda",
+    "edamer",
+    "ser w plastrach"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Ser edamer w plastrach 1 kg (OSM Kosów)",
+   "cat": "nabiał",
+   "pr": 19.99,
+   "u": "szt.",
+   "g": 1000,
+   "was": 33.99,
+   "off": 41,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "cond": "limit 4 na paragon",
+   "m": [
+    340,
+    26,
+    25,
+    0.5
+   ],
+   "k": [
+    "ser zolty",
+    "gouda",
+    "edamer",
+    "ser w plastrach"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Twaróg sernikowy 24%, 1 kg (Deluxe)",
+   "cat": "nabiał",
+   "pr": 14.99,
+   "u": "szt.",
+   "g": 1000,
+   "was": 18.99,
+   "off": 21,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "cond": "limit 6 na paragon",
+   "k": [
+    "twarog",
+    "twarozek"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Mleko UHT 3,2% 1 l (Uchate)",
+   "cat": "nabiał",
+   "pr": 1.99,
+   "u": "szt. przy zakupie 6",
+   "g": 1000,
+   "was": 3.99,
+   "off": 50,
+   "from": "2026-12-14",
+   "to": "2026-12-20",
+   "cond": "z kuponem w aplikacji Lidl Plus, limit 12 szt.",
+   "m": [
+    61,
+    3.2,
+    3.2,
+    4.8
+   ],
+   "k": [
+    "mleko",
+    "mleka"
+   ],
+   "x": [
+    "kokos",
+    "owsian",
+    "sojow",
+    "migdal",
+    "ryzow",
+    "w proszku",
+    "skondens",
+    "zageszcz"
+   ]
+  },
+  {
+   "s": "Biedronka",
+   "n": "Mleko UHT 3,2% 1 l (Mleczna Dolina)",
+   "cat": "nabiał",
+   "pr": 1.99,
+   "u": "szt. przy zakupie 6",
+   "g": 1000,
+   "was": 3.29,
+   "off": 40,
+   "from": "2026-12-16",
+   "to": "2026-12-19",
+   "cond": "z kartą lub aplikacją Moja Biedronka, limit 12 dziennie",
+   "m": [
+    61,
+    3.2,
+    3.2,
+    4.8
+   ],
+   "k": [
+    "mleko",
+    "mleka"
+   ],
+   "x": [
+    "kokos",
+    "owsian",
+    "sojow",
+    "migdal",
+    "ryzow",
+    "w proszku",
+    "skondens",
+    "zageszcz"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Masło ekstra 82% 200 g (Pilos)",
+   "cat": "nabiał",
+   "pr": 1.99,
+   "u": "szt. przy zakupie 3",
+   "g": 200,
+   "was": 4.99,
+   "off": 60,
+   "from": "2026-12-18",
+   "to": "2026-12-20",
+   "cond": "z kuponem w aplikacji Lidl Plus, limit 3 szt.",
+   "m": [
+    735,
+    0.7,
+    82,
+    0.7
+   ],
+   "k": [
+    "maslo",
+    "masla",
+    "masle"
+   ],
+   "x": [
+    "orzech"
+   ]
+  },
+  {
+   "s": "Biedronka",
+   "n": "Masło ekstra 200 g (Polska Mleczarnia albo Polmlek)",
+   "cat": "nabiał",
+   "pr": 2.99,
+   "u": "szt. przy zakupie 3",
+   "g": 200,
+   "was": 5.99,
+   "off": 50,
+   "from": "2026-12-16",
+   "to": "2026-12-17",
+   "cond": "z kartą lub aplikacją Moja Biedronka, limit 9 dziennie",
+   "m": [
+    735,
+    0.7,
+    82,
+    0.7
+   ],
+   "k": [
+    "maslo",
+    "masla",
+    "masle"
+   ],
+   "x": [
+    "orzech"
+   ]
+  },
+  {
+   "s": "Biedronka",
+   "n": "Masło ekstra 200 g (Polska Mleczarnia albo Polmlek)",
+   "cat": "nabiał",
+   "pr": 1.99,
+   "u": "szt. przy zakupie 3",
+   "g": 200,
+   "was": 5.99,
+   "off": 66,
+   "from": "2026-12-18",
+   "to": "2026-12-19",
+   "cond": "z kartą lub aplikacją Moja Biedronka, limit 3 dziennie",
+   "m": [
+    735,
+    0.7,
+    82,
+    0.7
+   ],
+   "k": [
+    "maslo",
+    "masla",
+    "masle"
+   ],
+   "x": [
+    "orzech"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Banany luzem",
+   "cat": "owoce",
+   "pr": 2.99,
+   "u": "kg",
+   "g": 1000,
+   "was": 6.99,
+   "off": 57,
+   "from": "2026-12-18",
+   "to": "2026-12-18",
+   "cond": "z kuponem w aplikacji Lidl Plus, limit 2 kg",
+   "m": [
+    89,
+    1.1,
+    0.3,
+    23
+   ],
+   "k": [
+    "banan"
+   ]
+  },
+  {
+   "s": "Biedronka",
+   "n": "Mandarynki na wagę",
+   "cat": "owoce",
+   "pr": 3.99,
+   "u": "kg",
+   "g": 1000,
+   "off": 60,
+   "from": "2026-12-16",
+   "to": "2026-12-19",
+   "m": [
+    53,
+    0.8,
+    0.3,
+    13
+   ],
+   "k": [
+    "mandaryn"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Pomarańcze XXL luzem",
+   "cat": "owoce",
+   "pr": 6.99,
+   "u": "kg",
+   "g": 1000,
+   "was": 9.99,
+   "off": 30,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "m": [
+    47,
+    0.9,
+    0.1,
+    12
+   ],
+   "k": [
+    "pomarancz"
+   ],
+   "x": [
+    "sok"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Winogrona jasne bezpestkowe 500 g",
+   "cat": "owoce",
+   "pr": 7.99,
+   "u": "opak.",
+   "g": 500,
+   "was": 14.99,
+   "off": 46,
+   "from": "2026-12-19",
+   "to": "2026-12-19",
+   "cond": "z kuponem w aplikacji Lidl Plus, limit 2 opakowania",
+   "m": [
+    69,
+    0.7,
+    0.2,
+    18
+   ],
+   "k": [
+    "winogron"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Truskawki 250 g",
+   "cat": "owoce",
+   "pr": 9.99,
+   "u": "opak.",
+   "g": 250,
+   "was": 14.99,
+   "off": 33,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "m": [
+    32,
+    0.7,
+    0.3,
+    7.7
+   ],
+   "k": [
+    "truskaw"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Cytryny bio 500 g",
+   "cat": "owoce",
+   "pr": 4.99,
+   "u": "opak.",
+   "g": 500,
+   "was": 8.99,
+   "off": 44,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "cond": "z kuponem w aplikacji Lidl Plus",
+   "m": [
+    29,
+    1.1,
+    0.3,
+    9.3
+   ],
+   "k": [
+    "cytryn"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Awokado zielone",
+   "cat": "owoce",
+   "pr": 3.49,
+   "u": "szt. przy zakupie 2",
+   "was": 6.99,
+   "off": "1+1",
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "cond": "druga sztuka gratis z kuponem w aplikacji Lidl Plus",
+   "k": [
+    "awokado",
+    "avocado",
+    "guacamole"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Ziemniaki sałatkowe 1,5 kg",
+   "cat": "warzywa",
+   "pr": 4.99,
+   "u": "opak.",
+   "g": 1500,
+   "was": 5.99,
+   "off": 16,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "m": [
+    77,
+    2,
+    0.1,
+    17
+   ],
+   "k": [
+    "ziemniak",
+    "ziemniacz"
+   ]
+  },
+  {
+   "s": "Lidl",
+   "n": "Pomidory koktajlowe na gałązce 500 g",
+   "cat": "warzywa",
+   "pr": 8.99,
+   "u": "opak.",
+   "g": 500,
+   "was": 12.99,
+   "off": 30,
+   "from": "2026-12-17",
+   "to": "2026-12-20",
+   "m": [
+    18,
+    0.9,
+    0.2,
+    3.9
+   ],
+   "k": [
+    "pomidor"
+   ],
+   "x": [
+    "zupa",
+    "sok",
+    "koncentrat",
+    "przecier",
+    "ketchup",
+    "passata",
+    "suszon"
+   ]
+  },
+  {
+   "s": "Biedronka",
+   "n": "Pomidor malinowy polski, na wagę",
+   "cat": "warzywa",
+   "pr": 16.99,
+   "u": "kg",
+   "g": 1000,
+   "off": 32,
+   "from": "2026-12-16",
+   "to": "2026-12-19",
+   "m": [
+    18,
+    0.9,
+    0.2,
+    3.9
+   ],
+   "k": [
+    "pomidor"
+   ],
+   "x": [
+    "zupa",
+    "sok",
+    "koncentrat",
+    "przecier",
+    "ketchup",
+    "passata",
+    "suszon"
+   ]
+  }
+ ]
+}

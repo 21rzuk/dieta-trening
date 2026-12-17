@@ -55,7 +55,8 @@ await bc.close();
 await p.waitForTimeout(2800);await shot('07-diet');
 let d=await items();const today=Object.keys(d)[0];ok(d[today].items.length===3,'3 pozycje w dzienniku: '+d[today].items.map(i=>i.name).join(', '));
 // 5. trening
-await tap('[data-t=trening]');await tap('[data-a=presets]');await tap('[data-a=start][data-id]');
+await tap('[data-t=trening]');await tap('[data-a=presets]');await shot('08a-packs');await tap('[data-a=addPack][data-i="0"]');ok(await p.locator('[data-a=start][data-id]').count()===4,'gotowy plan dodaje 4 treningi');await shot('08b-plans');await tap('[data-a=start][data-id]');
+ok((await p.locator('.ex p').first().innerText()).includes('Cel: 4 × 5–8'),'trening pokazuje cel z planu');
 await p.locator('input[data-f=w]').nth(0).fill('80');await p.locator('[data-a=tick]').nth(0).click();
 await p.locator('input[data-f=w]').nth(1).fill('82,5');await p.locator('[data-a=tick]').nth(1).click();await shot('08-workout');
 // 6. trwałość: przeładowanie w trakcie treningu
@@ -81,6 +82,14 @@ const bk=JSON.parse(fs.readFileSync(file,'utf8'));ok(bk.days[today].items.length
 const ctx2=await b.newContext({viewport:{width:390,height:844},colorScheme:scheme});const p2=await ctx2.newPage();p2.on('pageerror',e=>errs.push('PAGEERR2 '+e.message));
 await p2.goto(URL0);await p2.locator('[data-a=settings]').first().click();await p2.locator('[data-a=imp]').click();await p2.setInputFiles('#imf',file);await p2.locator('[data-a=impGo]').click();await p2.waitForTimeout(400);
 ok(await p2.locator('[data-a=editItem]').count()===3,'kopia wczytana na czystym urządzeniu');await ctx2.close();
+// 9b. progresja: komplet powtórzeń -> następnym razem 2,5 kg więcej
+await tap('[data-t=trening]');await tap('[data-a=start][data-id]');
+for(let i=0;i<4;i++){await p.locator('input[data-f=w]').nth(i).fill('100');await p.locator('input[data-f=r]').nth(i).fill('8');await p.locator('[data-a=tick]').nth(i).click()}
+await tap('[data-a=finish]');await p.waitForTimeout(300);await tap('[data-a=start][data-id]');
+ok((await p.locator('input[data-f=w]').first().inputValue())==='102.5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5','po komplecie powtórzeń aplikacja proponuje 2,5 kg więcej i dół zakresu');
+ok(await p.locator('.ex p.up').count()===1,'podpowiedź o dołożeniu ciężaru jest widoczna tylko przy tym ćwiczeniu');await shot('12-progression');
+await tap('[data-a=cancelW]');await p.waitForTimeout(200);
+await tap('[data-a=editR][data-id]');ok((await p.inputValue('#rd'))==='1'&&(await p.inputValue('#er0'))==='5-8','edytor planu pokazuje dzień tygodnia i zakres powtórzeń');await shot('13-editor');await tap('[data-a=close]');
 // 10. reszta ekranów
 await tap('[data-t=postep]');await p.fill('#wt','84,6');await tap('[data-a=saveW]');await shot('11-progress');
 ok(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'brak poziomego przewijania');

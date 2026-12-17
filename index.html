@@ -63,7 +63,7 @@ main{max-width:560px;margin:0 auto;padding:0 0 calc(96px + var(--sb))}
 .btn.ghost{background:none;color:var(--accink)}
 .btn.wide{width:100%}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-.btns>*{flex:1}
+.btns>*{flex:1}.btns.fit>*{flex:1 1 auto;padding:0 10px}
 .empty{padding:18px 14px;color:var(--mut);font-size:15px}
 .mp{display:flex;gap:10px;font-size:13px;color:var(--mut)}
 .mp b{font-weight:600}.mp .p{color:var(--p)}.mp .f{color:var(--f)}.mp .c{color:var(--c)}
@@ -89,6 +89,9 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .set.done input{background:transparent;border-color:transparent}
 .sethead{font-size:12px;color:var(--mut);margin-bottom:2px}
 .sethead span{font:inherit;color:inherit}
+.ex p.up{color:var(--accink);font-weight:600}
+.now{color:var(--accink)}
+.pk{padding:7px 0;border-top:1px solid var(--line)}.pk small{display:block;color:var(--mut);font-size:13px}
 .exf{display:flex;gap:4px}
 .exf button{flex:1;min-height:44px;color:var(--mut);font-size:14px;font-weight:600}
 .rest{position:fixed;left:0;right:0;bottom:calc(64px + var(--sb));z-index:5;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px}
@@ -269,17 +272,32 @@ Piwo jasne|43|0.5|0|3.6|500
 Wino wytrawne|70|0.1|0|0.6|150
 Kawa z mlekiem|25|1.5|1|2.5|250`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
 const EXLIB=['Wyciskanie sztangi na ławce','Wyciskanie hantli na skosie','Wyciskanie żołnierskie (OHP)','Rozpiętki na maszynie','Pompki na poręczach','Wznosy bokiem','Prostowanie ramion na wyciągu','Wyciskanie francuskie','Martwy ciąg','Podciąganie na drążku','Wiosłowanie sztangą','Wiosłowanie hantlem','Ściąganie drążka wyciągu','Face pull','Uginanie ramion ze sztangą','Uginanie ramion z hantlami','Przysiad ze sztangą','Przysiad bułgarski','Wypychanie na suwnicy','Martwy ciąg rumuński','Hip thrust','Uginanie nóg leżąc','Prostowanie nóg siedząc','Wspięcia na palce','Plank','Allahy','Unoszenie nóg w zwisie'];
-const PRESETS=[
-{name:'Push (klatka, barki, triceps)',ex:[['Wyciskanie sztangi na ławce',4,8],['Wyciskanie hantli na skosie',3,10],['Wyciskanie żołnierskie (OHP)',3,8],['Wznosy bokiem',3,15],['Prostowanie ramion na wyciągu',3,12]]},
-{name:'Pull (plecy, biceps)',ex:[['Podciąganie na drążku',4,8],['Wiosłowanie sztangą',4,8],['Ściąganie drążka wyciągu',3,12],['Face pull',3,15],['Uginanie ramion ze sztangą',3,10]]},
-{name:'Legs (nogi)',ex:[['Przysiad ze sztangą',4,6],['Martwy ciąg rumuński',3,10],['Wypychanie na suwnicy',3,12],['Uginanie nóg leżąc',3,12],['Wspięcia na palce',4,15]]}];
+/* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
+const PACKS=[
+{name:'4 dni: góra i dół',info:'Poniedziałek, wtorek, piątek i sobota. Środek tygodnia zostaje wolny na odpoczynek albo inny sport. Każda partia ćwiczy dwa razy w tygodniu: raz ciężej, raz na więcej powtórzeń.',days:[
+ {name:'Góra A',d:1,ex:[['Wyciskanie sztangi na ławce',4,'5-8'],['Wiosłowanie sztangą',4,'6-8'],['Wyciskanie żołnierskie (OHP)',3,'6-10'],['Podciąganie na drążku',3,'6-10'],['Wznosy bokiem',3,'12-15'],['Prostowanie ramion na wyciągu',3,'10-12'],['Uginanie ramion ze sztangą',3,'8-12']]},
+ {name:'Dół A',d:2,ex:[['Przysiad ze sztangą',4,'5-8'],['Martwy ciąg rumuński',3,'8-10'],['Wypychanie na suwnicy',3,'10-12'],['Uginanie nóg leżąc',3,'10-12'],['Wspięcia na palce',4,'10-15'],['Allahy',3,'10-15']]},
+ {name:'Góra B',d:5,ex:[['Wyciskanie hantli na skosie',4,'8-12'],['Ściąganie drążka wyciągu',4,'10-12'],['Rozpiętki na maszynie',3,'12-15'],['Wiosłowanie hantlem',3,'10-12'],['Wznosy bokiem',3,'12-15'],['Face pull',3,'12-15'],['Uginanie ramion z hantlami',3,'10-15'],['Wyciskanie francuskie',3,'10-12']]},
+ {name:'Dół B',d:6,ex:[['Martwy ciąg',3,'3-5'],['Przysiad bułgarski',3,'8-12'],['Hip thrust',3,'8-12'],['Prostowanie nóg siedząc',3,'12-15'],['Uginanie nóg leżąc',3,'12-15'],['Wspięcia na palce',4,'10-15'],['Unoszenie nóg w zwisie',3,'10-15']]}]},
+{name:'3 dni: całe ciało',info:'Poniedziałek, środa i piątek. Najprostszy start i dobry wybór, gdy czasu jest mało: na każdym treningu ćwiczysz wszystko po trochu.',days:[
+ {name:'Całe ciało A',d:1,ex:[['Przysiad ze sztangą',3,'5-8'],['Wyciskanie sztangi na ławce',3,'6-10'],['Wiosłowanie sztangą',3,'8-10'],['Wyciskanie żołnierskie (OHP)',2,'8-12'],['Uginanie nóg leżąc',2,'10-15'],['Allahy',3,'10-15']]},
+ {name:'Całe ciało B',d:3,ex:[['Martwy ciąg',3,'3-5'],['Wyciskanie hantli na skosie',3,'8-12'],['Podciąganie na drążku',3,'6-10'],['Wypychanie na suwnicy',3,'10-12'],['Wznosy bokiem',3,'12-15'],['Uginanie ramion z hantlami',2,'10-15']]},
+ {name:'Całe ciało C',d:5,ex:[['Przysiad bułgarski',3,'8-12'],['Pompki na poręczach',3,'6-12'],['Ściąganie drążka wyciągu',3,'10-12'],['Martwy ciąg rumuński',3,'8-10'],['Face pull',3,'12-15'],['Prostowanie ramion na wyciągu',2,'10-15']]}]},
+{name:'Push / Pull / Legs',info:'Trzy treningi robione po kolei, od 3 do 6 razy w tygodniu, bez stałych dni. Dla osób, które lubią częste, krótsze treningi.',days:[
+ {name:'Push',ex:[['Wyciskanie sztangi na ławce',4,'6-10'],['Wyciskanie hantli na skosie',3,'8-12'],['Wyciskanie żołnierskie (OHP)',3,'8-10'],['Wznosy bokiem',3,'12-15'],['Prostowanie ramion na wyciągu',3,'10-12']]},
+ {name:'Pull',ex:[['Podciąganie na drążku',4,'6-10'],['Wiosłowanie sztangą',4,'8-10'],['Ściąganie drążka wyciągu',3,'10-12'],['Face pull',3,'12-15'],['Uginanie ramion ze sztangą',3,'8-12']]},
+ {name:'Legs',ex:[['Przysiad ze sztangą',4,'5-8'],['Martwy ciąg rumuński',3,'8-10'],['Wypychanie na suwnicy',3,'10-12'],['Uginanie nóg leżąc',3,'10-12'],['Wspięcia na palce',4,'10-15']]}]}];
+const WD=['Nd','Pon','Wt','Śr','Czw','Pt','Sob'],WDL=['Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'];
+const STEP=2.5; // o ile kg aplikacja proponuje zwiększyć ciężar po komplecie powtórzeń
+const range=reps=>{const m=String(reps).match(/(\d+)\D+(\d+)/),lo=m?+m[1]:Math.round(parseFloat(reps)||0);return{lo,hi:m?+m[2]:lo}};
+const goalTxt=(n,reps)=>n+' × '+String(reps).replace(/\s*-\s*/,'–');
 const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
 
 /* ---------- stan i zapis ----------
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.0.0';
+const VER='1.1.0';
 const DEF={kcal:2500,p:160,f:80,c:280,rest:90};
 let S={settings:{...DEF},days:{},foods:{},routines:{},workouts:{},savedAt:0};
 const KINDS=['days','foods','routines','workouts'];
@@ -351,11 +369,11 @@ function nag(){
 }
 function vTrening(){
   const a=active();if(a)return vWorkout(a);
-  const rs=Object.values(S.routines).sort((x,y)=>(x.o||0)-(y.o||0)),ws=wsorted().slice(0,30);
+  const wk=x=>x.d==null?9:(x.d+6)%7,now=new Date().getDay(),rs=Object.values(S.routines).sort((x,y)=>wk(x)-wk(y)||(x.o||0)-(y.o||0)),ws=wsorted().slice(0,30);
   let h=`<div class="band plain"><div class="bar"><h1 style="text-align:left;padding-left:4px">Trening</h1><button class="ib" data-a="settings" aria-label="Ustawienia">${IC.gear}</button></div></div>`;
   h+=`<div class="sec"><div class="sh"><h2>Plany</h2></div><div class="card">`+
-    (rs.length?rs.map(x=>`<div class="row"><div>${esc(x.name)}<small>${pl(x.ex.length,'ćwiczenie','ćwiczenia','ćwiczeń')}</small></div><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Edytuj plan">${IC.dots}</button><button class="btn" data-a="start" data-id="${esc(x.id)}">Start</button></div>`).join(''):`<div class="empty">Nie masz jeszcze planu. Ułóż własny albo weź gotowy podział Push / Pull / Legs i zmień go po swojemu.</div>`)+
-    `</div><div class="btns" style="margin-top:8px"><button class="btn sec2" data-a="editR">Nowy plan</button>${rs.length?'':'<button class="btn sec2" data-a="presets">Dodaj Push / Pull / Legs</button>'}<button class="btn sec2" data-a="start">Trening bez planu</button></div></div>`;
+    (rs.length?rs.map(x=>`<div class="row"><div>${esc(x.name)}<small>${x.d===now?'<b class="now">Dziś</b> · ':x.d!=null?WD[x.d]+' · ':''}${pl(x.ex.length,'ćwiczenie','ćwiczenia','ćwiczeń')}</small></div><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Edytuj plan">${IC.dots}</button><button class="btn" data-a="start" data-id="${esc(x.id)}">Start</button></div>`).join(''):`<div class="empty">Nie masz jeszcze planu. Weź jeden z gotowych i zmień go po swojemu albo ułóż własny.</div>`)+
+    `</div><div class="btns fit" style="margin-top:8px"><button class="btn sec2" data-a="presets">Gotowe plany</button><button class="btn sec2" data-a="editR">Nowy plan</button><button class="btn sec2" data-a="start">Bez planu</button></div></div>`;
   h+=`<div class="sec"><div class="sh"><h2>Historia</h2></div><div class="card">`+(ws.length?ws.map(w=>{const sets=w.ex.reduce((n,e)=>n+e.sets.length,0),vol=w.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0);
     return`<button class="row" data-a="showW" data-id="${esc(w.id)}"><div>${esc(w.name)}<small>${esc(dlabel(w.date))}, ${dshort(w.date)} · ${pl(sets,'seria','serie','serii')} · ${r((w.end-w.start)/60000)} min</small></div><em>${r(vol).toLocaleString('pl')} kg</em></button>`}).join(''):`<div class="empty">Tu pojawią się zakończone treningi.</div>`)+`</div></div>`;
   return h;
@@ -364,7 +382,7 @@ function vWorkout(w){
   let h=`<div class="band"><div class="bar"><h1 style="text-align:left;padding-left:4px">${esc(w.name)}<small><span id="el"></span> · zrobione serie: ${w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0)}</small></h1><button class="btn" style="background:#fff;color:#15130f" data-a="finish">Zakończ</button></div></div>`;
   w.ex.forEach((e,ei)=>{
     const l=lastSets(e.name,w.id);
-    h+=`<div class="ex"><h3><span>${esc(e.name)}</span><button class="ib" data-a="exMenu" data-e="${ei}" aria-label="Opcje ćwiczenia">${IC.dots}</button></h3><p>${l?'Ostatnio: '+l.map(s=>esc(s.w||0)+'×'+esc(s.r)).join(', '):'Pierwszy raz w dzienniku'}</p><div class="set sethead"><span>#</span><span>kg</span><span>powt.</span><span></span></div>`+
+    h+=`<div class="ex"><h3><span>${esc(e.name)}</span><button class="ib" data-a="exMenu" data-e="${ei}" aria-label="Opcje ćwiczenia">${IC.dots}</button></h3><p>${e.goal?'Cel: '+esc(e.goal)+' · ':''}${l?'Ostatnio: '+l.map(s=>esc(s.w||0)+'×'+esc(s.r)).join(', '):'Pierwszy raz w dzienniku'}</p>${e.note?`<p class="up">${esc(e.note)}</p>`:''}<div class="set sethead"><span>#</span><span>kg</span><span>powt.</span><span></span></div>`+
       e.sets.map((s,si)=>`<div class="set${s.done?' done':''}"><span>${si+1}</span><input inputmode="decimal" aria-label="Ciężar w kg" placeholder="kg" value="${esc(s.w)}" data-f="w" data-e="${ei}" data-s="${si}"><input inputmode="numeric" aria-label="Powtórzenia" placeholder="powt." value="${esc(s.r)}" data-f="r" data-e="${ei}" data-s="${si}"><button class="ok" data-a="tick" data-e="${ei}" data-s="${si}" aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button></div>`).join('')+
       `<div class="exf"><button data-a="setAdd" data-e="${ei}">+ seria</button>${e.sets.length>1?`<button data-a="setDel" data-e="${ei}">− seria</button>`:''}</div></div>`;
   });
@@ -488,10 +506,10 @@ async function lookup(code){
 
 /* ---------- edytor planu ---------- */
 let ed=null;
-function edRead(){if(!ed||!$('#rn'))return;ed.name=$('#rn').value;ed.ex.forEach((e,i)=>{e.name=$('#en'+i).value;e.sets=Math.max(1,r(num($('#es'+i).value)));e.reps=$('#er'+i).value})}
+function edRead(){if(!ed||!$('#rn'))return;ed.name=$('#rn').value;if($('#rd').value==='')delete ed.d;else ed.d=+$('#rd').value;ed.ex.forEach((e,i)=>{e.name=$('#en'+i).value;e.sets=Math.max(1,r(num($('#es'+i).value)));e.reps=$('#er'+i).value.trim()||'10'})}
 function edShow(){
-  sheet(ed.id?'Edytuj plan':'Nowy plan',`<label for="rn">Nazwa planu</label><input id="rn" value="${esc(ed.name)}" placeholder="np. Góra A"><datalist id="exl">${EXLIB.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`+
-    ed.ex.map((e,i)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 58px 58px 44px;gap:6px;margin-top:10px;align-items:end"><div>${i?'':'<label>Ćwiczenie</label>'}<input id="en${i}" list="exl" value="${esc(e.name)}" placeholder="Nazwa" aria-label="Nazwa ćwiczenia"></div><div>${i?'':'<label>Serie</label>'}<input id="es${i}" inputmode="numeric" value="${esc(e.sets)}" aria-label="Serie" style="text-align:center"></div><div>${i?'':'<label>Powt.</label>'}<input id="er${i}" inputmode="numeric" value="${esc(e.reps)}" aria-label="Powtórzenia" style="text-align:center"></div><button class="ib" data-a="edDel" data-i="${i}" aria-label="Usuń ćwiczenie">${IC.x}</button></div>`).join('')+
+  sheet(ed.id?'Edytuj plan':'Nowy plan',`<label for="rn">Nazwa planu</label><input id="rn" value="${esc(ed.name)}" placeholder="np. Góra A"><label for="rd">Dzień tygodnia</label><select id="rd"><option value="">Bez stałego dnia</option>${[1,2,3,4,5,6,0].map(d=>`<option value="${d}"${ed.d===d?' selected':''}>${WDL[d]}</option>`).join('')}</select><datalist id="exl">${EXLIB.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`+
+    ed.ex.map((e,i)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 50px 68px 44px;gap:6px;margin-top:10px;align-items:end"><div>${i?'':'<label>Ćwiczenie</label>'}<input id="en${i}" list="exl" value="${esc(e.name)}" placeholder="Nazwa" aria-label="Nazwa ćwiczenia"></div><div>${i?'':'<label>Serie</label>'}<input id="es${i}" inputmode="numeric" value="${esc(e.sets)}" aria-label="Serie" style="text-align:center;padding-inline:4px"></div><div>${i?'':'<label>Powt.</label>'}<input id="er${i}" value="${esc(e.reps)}" aria-label="Powtórzenia, liczba albo zakres, np. 8-10" autocomplete="off" style="text-align:center;padding-inline:4px"></div><button class="ib" data-a="edDel" data-i="${i}" aria-label="Usuń ćwiczenie">${IC.x}</button></div>`).join('')+
     `<button class="btn sec2 wide" style="margin:12px 0" data-a="edAdd">+ Ćwiczenie</button><div class="btns">${ed.id?'<button class="btn sec2" data-a="delR">Usuń plan</button>':''}<button class="btn" data-a="saveR">Zapisz plan</button></div>`);
 }
 
@@ -533,7 +551,11 @@ const A={
   scan(){newCode='';sheet('Skanuj kod kreskowy',`<div class="cam"><video id="cam" playsinline autoplay muted></video><i></i></div><p class="cap" id="scst" style="padding-left:0">Uruchamiam aparat</p><label for="code">Albo wpisz cyfry spod kodu</label><div style="display:flex;gap:8px"><input id="code" inputmode="numeric" autocomplete="off" placeholder="np. 5900512300108"><button class="btn" data-a="codeGo">Szukaj</button></div>`);startScan()},
   codeGo(){const c=$('#code').value.replace(/\D/g,'');if(c.length<8||c.length>14)return toast('Kod ma od 8 do 14 cyfr');lookup(c)},
   // trening
-  presets(){PRESETS.forEach((p,i)=>{const id=uid()+i;S.routines[id]={id,o:Date.now()+i,name:p.name,ex:p.ex.map(e=>({name:e[0],sets:e[1],reps:e[2]}))};put('routines',id)});render()},
+  presets(){sheet('Gotowe plany',`<p class="cap" style="padding-left:0">Jedna zasada dla każdego planu: kończ serię z zapasem 1 lub 2 powtórzeń. Gdy we wszystkich seriach zrobisz górną liczbę powtórzeń, aplikacja następnym razem sama zaproponuje ${String(STEP).replace('.',',')} kg więcej.</p>`+
+    PACKS.map((p,i)=>`<div class="card nag" style="margin-top:12px"><b>${esc(p.name)}</b><p class="cap" style="padding:4px 0 8px">${esc(p.info)}</p>${p.days.map(d=>`<div class="pk"><b>${d.d!=null?WD[d.d]+' · ':''}${esc(d.name)}</b><small>${d.ex.map(e=>esc(e[0])+' '+esc(goalTxt(e[1],e[2]))).join(', ')}</small></div>`).join('')}<div class="btns"><button class="btn" data-a="addPack" data-i="${i}">Dodaj ten plan</button></div></div>`).join(''))},
+  addPack(d){const p=PACKS[+d.i];let n=0;
+    p.days.forEach((x,i)=>{if(Object.values(S.routines).some(q=>same(q.name,x.name)))return;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,name:x.name,...(x.d!=null?{d:x.d}:{}),ex:x.ex.map(e=>({name:e[0],sets:e[1],reps:e[2]}))};put('routines',id);n++});
+    close();render();toast(n?'Dodano: '+pl(n,'trening','treningi','treningów'):'Ten plan masz już na liście')},
   editR(d){const x=d.id&&S.routines[d.id];ed=x?JSON.parse(JSON.stringify(x)):{name:'',ex:[{name:'',sets:3,reps:10}]};edShow()},
   edAdd(){edRead();ed.ex.push({name:'',sets:3,reps:10});edShow();$('#en'+(ed.ex.length-1)).focus()},
   edDel(d){edRead();ed.ex.splice(+d.i,1);edShow()},
@@ -541,7 +563,10 @@ const A={
     const id=ed.id||uid();S.routines[id]={o:Date.now(),...ed,id};put('routines',id);close();render()},
   delR(){const x=S.routines[ed.id];del('routines',x.id);close();render();toast('Usunięto plan',()=>{S.routines[x.id]=x;put('routines',x.id);render()})},
   start(d){const x=d.id&&S.routines[d.id],id=uid();
-    const mk=(name,n,reps)=>{const l=lastSets(name);return{name,sets:[...Array(n)].map((_,i)=>{const s=l&&(l[i]||l[l.length-1]);return{w:s?s.w:'',r:s?s.r:reps,done:false}})}};
+    // Podpowiedź ciężaru: domyślnie to samo co ostatnio; po komplecie powtórzeń we wszystkich seriach dokładamy STEP kg i wracamy na dół zakresu.
+    const mk=(name,n,reps)=>{const l=lastSets(name),{lo,hi}=range(reps),up=!!l&&hi>0&&l.length>=n&&l.every(s=>num(s.r)>=hi)&&l.some(s=>num(s.w)>0);
+      return{name,goal:goalTxt(n,reps),...(up?{note:'Ostatnio komplet powtórzeń, więc proponuję '+String(STEP).replace('.',',')+' kg więcej'}:{}),
+        sets:[...Array(n)].map((_,i)=>{const s=l&&(l[i]||l[l.length-1]);return{w:s?(up&&num(s.w)>0?String(num(s.w)+STEP):s.w):'',r:up?lo:(s?s.r:lo||''),done:false}})}};
     S.workouts[id]={id,date:today(),start:Date.now(),name:x?x.name:'Trening',ex:x?x.ex.map(e=>mk(e.name,e.sets,e.reps)):[]};put('workouts',id);render();scrollTo(0,0);if(!x)A.exAdd()},
   tick(d,el){const w=active(),e=w.ex[+d.e],s=e.sets[+d.s];
     if(!s.done&&!num(s.r))return toast('Wpisz liczbę powtórzeń');

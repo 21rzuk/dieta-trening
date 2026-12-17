@@ -22,9 +22,13 @@ Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwó
 | `vendor/` | Czytnik kodów kreskowych dla iPhone'a |
 | `tests/` | Automatyczny test całej aplikacji |
 
-Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń (`EXLIB`, `PRESETS`), stan i zapis, widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, baza online, skaner, edytor planu, akcje (`A`).
+Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń i gotowe plany (`EXLIB`, `PACKS`), stan i zapis, widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, baza online, skaner, edytor planu, akcje (`A`).
 
 Produkty spoza wbudowanej listy pochodzą z otwartej bazy [Open Food Facts](https://world.openfoodfacts.org). Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie działa na opublikowanej stronie, ale serwer potrafi odmówić go anonimowym klientom z niektórych sieci i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.
+
+## Trening
+
+Gotowe plany siedzą w tablicy `PACKS` w `index.html`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. Przy starcie treningu aplikacja podpowiada ciężar z poprzedniego razu. Gdy we wszystkich seriach wyszła górna liczba powtórzeń, proponuje `STEP` kg więcej (domyślnie 2,5) i wraca na dół zakresu.
 
 ## Jak wprowadzać poprawki
 

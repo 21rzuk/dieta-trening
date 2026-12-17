@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
 
   // pliki z numerem wersji w adresie (produkty.txt?v=...) się nie zmieniają: z pamięci, bez pobierania w tle;
   // po zmianie numeru stara wersja wylatuje z pamięci
-  if (url.origin === location.origin && url.searchParams.has('v')) {
+  if (req.mode !== 'navigate' && url.origin === location.origin && url.searchParams.has('v')) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
       if (res.ok) {
         const copy = res.clone();
@@ -50,7 +50,8 @@ self.addEventListener('fetch', e => {
   const isPage = req.mode === 'navigate' ||
     (url.origin === location.origin && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')));
   if (isPage) {
-    const fresh = fetch(req).then(res => {
+    // no-cache: przeglądarka zawsze pyta serwer, czy jest nowsza wersja (bez tego trzymałaby starą do 10 minut)
+    const fresh = fetch(req.url, { cache: 'no-cache' }).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./', copy)); }
       return res;
     });

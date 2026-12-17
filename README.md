@@ -10,7 +10,7 @@ Prosta aplikacja na telefon: licznik kalorii i makro oraz dziennik treningu sił
 
 ## Gdzie są dane
 
-Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Nic nie jest wysyłane na serwer, poza zdjęciem lub opisem posiłku, gdy sam użyjesz makro ze zdjęcia (wtedy idą do Anthropic, na Twoim kluczu API). Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
+Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Nic nie jest wysyłane na serwer, poza zdjęciem lub opisem posiłku, gdy użyjesz makro ze zdjęcia (wtedy idą do Anthropic, na Twoim kluczu API). Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
 
 ## Co jest w środku
 
@@ -28,6 +28,8 @@ Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwó
 Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń i gotowe plany (`EXLIB`, `PACKS`), stan i zapis, widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, makro ze zdjęcia lub opisu (`aiAsk`), baza online, skaner, edytor planu, akcje (`A`).
 
 ## Baza produktów
+
+Bez wpisanej nazwy lista pokazuje ostatnio jedzone rzeczy: najpierw to, co zwykle trafia do wybranego posiłku, z porcją z ostatniego razu. Plus przy pozycji dodaje ją od razu, bez otwierania porcji, a lista zostaje otwarta na kolejne produkty.
 
 Szukanie przeszukuje po kolei: własne produkty i ostatnio jedzone rzeczy, wbudowaną listę ok. 220 typowych produktów i dań (`BASE`), a potem plik `produkty.txt`. Wielkość liter i polskie znaki nie mają znaczenia. Kod kreskowy też najpierw szuka w telefonie, więc znane produkty skanują się bez internetu.
 
@@ -53,11 +55,13 @@ W Dodaj jest „Zdjęcie lub opis”: zdjęcie talerza (zmniejszone w telefonie 
 
 ## Promocje
 
-`promocje.json` zawiera ręcznie przepisane promocje z gazetek (sklep, cena, daty, warunki typu Lidl Plus albo Moja Biedronka), a przy każdej pozycji fragmenty nazw do dopasowania (`k`, wykluczenia w `x`) i typowe makro na 100 g (`m`), z których liczy się cena 100 g białka. Aplikacja pokazuje na ekranie Dieta promocje na rzeczy, które jadłeś w ostatnich 30 dniach, a gdy takich nie ma, najtańsze źródła białka. Dopasowanie liczy się w telefonie. Przeterminowane pozycje znikają same.
+`promocje.json` zawiera ręcznie przepisane promocje z gazetek (sklep, cena, daty, warunki typu Lidl Plus albo Moja Biedronka), a przy każdej pozycji fragmenty nazw do dopasowania (`k`, wykluczenia w `x`) i typowe makro na 100 g (`m`), z których liczy się cena 100 g białka. Aplikacja pokazuje na ekranie Dieta promocje na rzeczy z Twojego dziennika z ostatnich 30 dni, a gdy takich nie ma, najtańsze źródła białka. Dopasowanie liczy się w telefonie i patrzy na nazwę produktu bez marki w nawiasie (masło Mlekovita nie łapie promocji na mleko). Przeterminowane pozycje znikają same.
 
 ## Trening
 
 Gotowe plany siedzą w tablicy `PACKS` w `index.html`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. Pierwszy z nich to 4 dni: push (pon), pull (wt), nogi (pt), góra (sob), bo w czwartki jest basen.
+
+Plan zrobiony w bieżącym tygodniu ma na liście dopisek „zrobiony w tym tyg.”. Po zakończeniu treningu pojawia się podsumowanie: czas, serie, objętość, nowe rekordy, liczba treningów w tym tygodniu i następny trening z planu; „Cofnij zakończenie” wraca do treningu. Przerwa po serii trwa 150 s w ciężkich ćwiczeniach wielostawowych (te same, które łapie `MAIN`) i 90 s w pozostałych; oba czasy zmienia się w Ustawieniach.
 
 ### Progres
 

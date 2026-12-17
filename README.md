@@ -4,7 +4,7 @@ Prosta aplikacja na telefon: licznik kalorii i makro oraz dziennik treningu sił
 
 ## Instalacja na iPhonie
 
-1. Otwórz adres aplikacji w Safari.
+1. Otwórz https://21rzuk.github.io/dieta-trening/ w Safari.
 2. Dotknij Udostępnij, potem „Do ekranu początkowego".
 3. Od tej chwili otwieraj aplikację z ikony. Dane z ikony i z Safari są osobne, więc korzystaj tylko z ikony.
 
@@ -24,11 +24,11 @@ Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwó
 
 Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń (`EXLIB`, `PRESETS`), stan i zapis, widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, baza online, skaner, edytor planu, akcje (`A`).
 
-Produkty spoza wbudowanej listy pochodzą z otwartej bazy [Open Food Facts](https://world.openfoodfacts.org). Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie serwer czasem udostępnia tylko zalogowanym użytkownikom i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.
+Produkty spoza wbudowanej listy pochodzą z otwartej bazy [Open Food Facts](https://world.openfoodfacts.org). Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie działa na opublikowanej stronie, ale serwer potrafi odmówić go anonimowym klientom z niektórych sieci i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.
 
 ## Jak wprowadzać poprawki
 
-Zmiana w `index.html` wypchnięta na gałąź `main` pojawia się w telefonie przy następnym otwarciu aplikacji z internetem. Przy zmianie danych trzeba zachować klucze `fit.v1` i kształt obiektu `S`, żeby stare wpisy dalej się wczytywały. Po większej zmianie warto podbić `VER` w `index.html`.
+Strona publikuje się z gałęzi `gh-pages`, a kod źródłowy żyje na `main`, więc każdą zmianę wypycha się na obie naraz: `git push origin main main:gh-pages`. Po minucie lub dwóch zmiana pojawia się w telefonie przy następnym otwarciu aplikacji z internetem. Przy zmianie danych trzeba zachować klucze `fit.v1` i kształt obiektu `S`, żeby stare wpisy dalej się wczytywały. Po większej zmianie warto podbić `VER` w `index.html`.
 
 ## Test
 

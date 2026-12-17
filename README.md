@@ -48,7 +48,22 @@ Produkty spoza tej bazy można znaleźć online w Open Food Facts. Odczyt po kod
 
 ## Trening
 
-Gotowe plany siedzą w tablicy `PACKS` w `index.html`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. Przy starcie treningu aplikacja podpowiada ciężar z poprzedniego razu. Gdy we wszystkich seriach wyszła górna liczba powtórzeń, proponuje `STEP` kg więcej (domyślnie 2,5) i wraca na dół zakresu.
+Gotowe plany siedzą w tablicy `PACKS` w `index.html`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. Pierwszy z nich to 4 dni: push (pon), pull (wt), nogi (pt), góra (sob), bo w czwartki jest basen.
+
+### Progres
+
+Cel na każdy trening i rozpiskę na 12 tygodni liczy silnik progresu (`sessions`, `adv`, `nextT`, `plan12`) z historii danego ćwiczenia, więc plan sam się dopasowuje do tego, co naprawdę zostało zrobione:
+
+1. Seria robocza z treningu to najczęstszy ciężar spośród serii od 90% najcięższej w górę, a powtórzenia to najmniejsza liczba przy tym ciężarze. Siłę szacuje wzór Epleya: ciężar × (1 + powtórzenia / 30).
+2. Odbudowa: w głównych ćwiczeniach (`MAIN`), dopóki następny ciężar na dole zakresu nadal dawałby mniej niż 90% rekordu, co tydzień +krok przy tych samych powtórzeniach (+2 kroki, gdy jest poniżej 80%).
+3. Potem podwójna progresja: +1 powtórzenie co tydzień do górnej granicy zakresu, potem +krok i powrót na dół zakresu. Ćwiczenia bez ciężaru (np. unoszenie nóg) zostają na górnej granicy.
+4. Dwa treningi z rzędu bez celu: lżejszy tydzień (90%). Przerwa dłuższa niż 6 tygodni: start od 90% ostatniego ciężaru na dole zakresu. Treningi przepisane z notatek (`imp: 1`) nie liczą się jako nieudane cele.
+5. Krok to `STEP` (2,5 kg), a dla lżejszych ćwiczeń tabela `STEPS` (1 kg przy wznosach hantlami, 1,25 kg przy wyciągach).
+6. Podciąganie i dipy (`BWX`): w dzienniku ciężar to dociążenie, a do liczenia siły dodaje się ostatnią wagę ciała z Postępu. Bez wagi ciała te ćwiczenia idą samą podwójną progresją.
+
+Cel na dziś trafia do każdej serii przy starcie treningu z planu, a karta Progres (Trening) i linia przerywana na wykresie Siła (Postęp) pokazują rozpiskę.
+
+Historię z notatek wczytuje się jak kopię (Ustawienia, Wczytaj kopię): plik JSON z kluczem `workouts`, treningi mają `imp: 1`, więc w historii nie udają czasu trwania.
 
 ## Jak wprowadzać poprawki
 

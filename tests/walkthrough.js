@@ -105,7 +105,7 @@ ok(await p2.locator('[data-a=editItem]').count()===3,'kopia wczytana na czystym 
 await tap('[data-t=trening]');await tap('[data-a=start][data-id]');
 for(let i=0;i<4;i++){await p.locator('input[data-f=w]').nth(i).fill('100');await p.locator('input[data-f=r]').nth(i).fill('8');await p.locator('[data-a=tick]').nth(i).click()}
 await tap('[data-a=finish]');await p.waitForTimeout(300);await tap('[data-a=start][data-id]');
-ok((await p.locator('input[data-f=w]').first().inputValue())==='102.5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5','po komplecie powtórzeń aplikacja proponuje 2,5 kg więcej i dół zakresu');
+ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5','po komplecie powtórzeń aplikacja proponuje 2,5 kg więcej i dół zakresu');
 ok(await p.locator('.ex p.up').count()===1,'podpowiedź o dołożeniu ciężaru jest widoczna tylko przy tym ćwiczeniu');await shot('12-progression');
 await tap('[data-a=cancelW]');await p.waitForTimeout(200);
 await tap('[data-a=editR][data-id]');ok((await p.inputValue('#rd'))==='1'&&(await p.inputValue('#er0'))==='5-8','edytor planu pokazuje dzień tygodnia i zakres powtórzeń');await shot('13-editor');await tap('[data-a=close]');
@@ -113,7 +113,21 @@ await tap('[data-a=editR][data-id]');ok((await p.inputValue('#rd'))==='1'&&(awai
 await tap('[data-t=postep]');await p.fill('#wt','84,6');await tap('[data-a=saveW]');await shot('11-progress');
 ok((await p.locator('.stat b').first().innerText())==='1'&&await p.locator('.cal i.f').count()===1&&await p.locator('.cal i.w').count()===1,'regularność: seria dni, kalendarz z jedzeniem i treningiem');
 await tap('[data-t=trening]');await p.locator('[data-a=editR][data-id]').nth(1).click();await p.selectOption('#rd',String(new Date().getDay()));await tap('[data-a=saveR]');
-await tap('[data-t=dieta]');await tap('[data-a=startT]');ok((await p.locator('.band h1').innerText()).includes('Dół A'),'karta Dziś trening na ekranie Dieta uruchamia trening z planu');await shot('14-today');await tap('[data-a=cancelW]');
+await tap('[data-t=dieta]');await tap('[data-a=startT]');ok((await p.locator('.band h1').innerText()).includes('Pull'),'karta Dziś trening na ekranie Dieta uruchamia trening z planu');await shot('14-today');await tap('[data-a=cancelW]');
+// 11. historia z notatek i progres: OHP 63x5 dwa miesiące temu, teraz 50x8 -> odbudowa formy, cel 52,5 x 8;
+//     podciąganie +20x5 dwa miesiące temu, teraz 8,7,6 bez obciążenia, waga ciała 84,6 -> odbudowa z dociążeniem +2,5 x 6
+const hist={workouts:{n1:{id:'n1',date:D(-60),start:Date.now()-60*864e5,end:Date.now()-60*864e5+36e5,imp:1,name:'Push',u:1,ex:[{name:'Wyciskanie żołnierskie (OHP)',sets:[{w:'63',r:'5',done:true},{w:'63',r:'5',done:true},{w:'63',r:'5',done:true}]},{name:'Podciąganie na drążku',sets:[{w:'20',r:'5',done:true},{w:'20',r:'5',done:true}]}]},
+  n2:{id:'n2',date:D(-5),start:Date.now()-5*864e5,end:Date.now()-5*864e5+36e5,imp:1,name:'Push',u:1,ex:[{name:'Wyciskanie żołnierskie (OHP)',sets:[{w:'40',r:'8',done:true},{w:'50',r:'8',done:true},{w:'50',r:'8',done:true}]},{name:'Podciąganie na drążku',sets:[{w:'',r:'8',done:true},{w:'',r:'7',done:true},{w:'',r:'6',done:true}]}]}}};
+await tap('[data-a=settings]');await tap('[data-a=imp]');await p.fill('#imt',JSON.stringify(hist));await tap('[data-a=impGo]');await p.waitForTimeout(300);
+await tap('[data-t=trening]');ok((await p.locator('[data-a=showW]').filter({hasText:'z notatek'}).count())===2,'treningi z notatek w historii, bez wymyślonego czasu');
+const ohp=p.locator('[data-a=prog]',{hasText:'OHP'});ok(await ohp.count()===1,'karta Progres pokazuje ćwiczenia z historią');await shot('15-progress-card');
+await ohp.click();ok(await p.locator('#sheet .row').count()===12&&(await p.locator('#sheet .row b').first().innerText())==='52,5 kg × 8','rozpiska na 12 tygodni zaczyna od odbudowy formy (52,5 kg × 8)');await shot('16-progress-plan');await tap('[data-a=close]');
+const pu=p.locator('[data-a=prog]',{hasText:'Podciąganie na drążku'});ok(await pu.count()===1&&(await pu.innerText()).includes('masa ciała × 6'),'karta Progres: podciąganie bez obciążenia');
+await pu.click();ok((await p.locator('#sheet').innerText()).includes('z masą ciała (84,6 kg)')&&(await p.locator('#sheet .row b').first().innerText())==='+2,5 kg × 6','podciąganie: rekord z wagą ciała i odbudowa z dociążeniem (+2,5 kg × 6)');await tap('[data-a=close]');
+await p.locator('.row',{hasText:'Pull'}).locator('[data-a=start]').click();ok((await p.locator('.ex').first().locator('.sethead').innerText()).includes('+kg')&&(await p.locator('input[data-f=w]').first().inputValue())==='2,5','podciąganie w treningu: kolumna +kg i cel z dociążeniem');await tap('[data-a=cancelW]');
+await tap('[data-a=start][data-id]');ok((await p.locator('input[data-f=w]').nth(4).inputValue())==='52,5'&&(await p.locator('.ex').nth(1).innerText()).includes('wracasz do formy'),'trening podpowiada cel z rozpiski');await tap('[data-a=cancelW]');
+await tap('[data-t=postep]');await p.selectOption('#pex','Wyciskanie żołnierskie (OHP)');ok(await p.locator('svg.ch polyline[stroke-dasharray]').count()===1,'wykres siły z linią planu');await p.locator('#pex').scrollIntoViewIfNeeded();await p.waitForTimeout(150);await shot('17-strength');
+await p.selectOption('#pex','Podciąganie na drążku');ok(await p.locator('svg.ch polyline[stroke-dasharray]').count()===1&&(await p.locator('.sec',{hasText:'Siła'}).innerText()).includes('z wagą ciała'),'wykres podciągania z wagą ciała i planem');
 ok(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'brak poziomego przewijania');
 console.log('OFF calls:',offCalls.join(' | '));
 ok(errs.length===0,'brak błędów w konsoli'+(errs.length?': '+errs.join(' ; '):''));

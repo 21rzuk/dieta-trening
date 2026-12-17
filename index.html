@@ -131,6 +131,9 @@ svg.ch text{font:12px Barlow,sans-serif;fill:var(--mut)}
 .cal span{font-size:11px;color:var(--mut);text-align:center}
 .cal i{aspect-ratio:1;border-radius:8px;background:var(--bg);display:grid;place-items:center;font:600 12px Barlow,sans-serif;color:var(--mut)}
 .cal i.f{background:var(--p);color:var(--bg)}.cal i.w{box-shadow:inset 0 0 0 2.5px var(--accink)}.cal i.t{color:var(--ink);font-weight:700}.cal i.f.t{color:var(--bg)}.cal i.x{opacity:.35}
+.aiimg{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:10px}
+.row input.gin{width:72px;flex:none;text-align:right;min-height:40px;padding:6px 8px}.row .gu{flex:none;color:var(--mut);font-size:14px;margin-left:-6px}
+.aitot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px 4px}.aitot b{font:700 20px "Barlow Condensed",sans-serif;flex:none}
 .spin{display:inline-block;width:18px;height:18px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
@@ -429,7 +432,7 @@ const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.3.0';
+const VER='1.4.0';
 const DEF={kcal:2500,p:160,f:80,c:280,rest:90,promo:1};
 let S={settings:{...DEF},days:{},foods:{},routines:{},workouts:{},savedAt:0};
 const KINDS=['days','foods','routines','workouts'];
@@ -678,6 +681,59 @@ function flist(){
   $('#fl').innerHTML=cand.length?cand.map((f,i)=>rowFood(f,i)).join(''):`<div class="empty">${q?(DB?'Nie mam tego w telefonie. Poszukaj w bazie online albo zeskanuj kod kreskowy.':'<span class="spin"></span> Wczytuję bazę produktów'):'Zacznij pisać nazwę produktu. Tu pojawią się też ostatnio jedzone rzeczy.'}</div>`;
   $('#on').innerHTML=(raw.length>1?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Część wyników pochodzi z bazy Open Food Facts (licencja ODbL). Porównaj wartości z etykietą.</p>`:'');
 }
+/* ---------- makro ze zdjęcia lub opisu (Claude, na kluczu API użytkownika) ----------
+   Klucz i model siedzą tylko w localStorage (fit.ai), nigdy w S, więc nie trafiają do kopii.
+   Oficjalne SDK (@anthropic-ai/sdk) jest złożone w vendor/anthropic-sdk.js (tools/build-sdk.sh) i wczytuje się przy pierwszym użyciu.
+   Model domyślny: Claude Opus 5.5; w Ustawieniach można wybrać tańsze. Ceny w USD za milion tokenów: wejście, wyjście. */
+const SDKV='1.22.0';
+const AIM={'claude-opus-5-5':['Claude Opus 5.5','najdokładniejszy',4,20],'claude-sonnet-5-5':['Claude Sonnet 5.5','ok. 2 razy taniej',2,10],'claude-haiku-5-5':['Claude Haiku 5.5','dużo taniej, mniej dokładny',.1,.5]};
+const aiCfg=()=>{let o={};try{o=JSON.parse(lsGet('fit.ai')||'{}')||{}}catch(e){}return{key:typeof o.key==='string'?o.key:'',model:AIM[o.model]?o.model:'claude-opus-5-5'}};
+let SDK=null,aiRes=null,aiFile=null,aiBusy=0;
+const sdk=async()=>SDK||(SDK=(await import('./vendor/anthropic-sdk.js?v='+SDKV)).default);
+const AI_SYS='Liczysz makro posiłków do dziennika jedzenia. Rozpisz posiłek ze zdjęcia lub opisu na składniki; danie złożone, np. pierogi albo zupa, może być jedną pozycją. Dla każdej pozycji oszacuj wagę porcji w gramach oraz kalorie, białko, tłuszcz i węglowodany dla całej tej porcji, z wartości typowych polskich produktów. Gdy opis podaje ilość, wagę albo markę, trzymaj się tego. Doliczaj tłuszcz do smażenia, masło i sosy, jeśli je widać albo są typowe dla dania. Nazwy pisz po polsku, krótko. W polu note napisz jednym lub dwoma krótkimi zdaniami po polsku, co jest najmniej pewne. Jeśli nie widać jedzenia, zwróć pustą listę i wyjaśnij to w note.';
+const AI_SCHEMA={type:'object',additionalProperties:false,required:['items','note'],properties:{
+  items:{type:'array',items:{type:'object',additionalProperties:false,required:['name','grams','kcal','protein','fat','carbs'],properties:{
+    name:{type:'string'},grams:{type:'number',description:'waga porcji w gramach'},kcal:{type:'number',description:'kalorie całej porcji'},
+    protein:{type:'number',description:'białko w gramach dla całej porcji'},fat:{type:'number',description:'tłuszcz w gramach dla całej porcji'},carbs:{type:'number',description:'węglowodany w gramach dla całej porcji'}}}},
+  note:{type:'string'}}};
+function shrink(file){ // zdjęcie z telefonu: dłuższy bok najwyżej 1280 px, JPEG; większe nie poprawia oceny, a kosztuje więcej
+  return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();
+    i.onload=()=>{const k=Math.min(1,1280/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));
+      c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82).split(',')[1])};
+    i.onerror=()=>{URL.revokeObjectURL(u);rej({pl:'Nie mogę otworzyć tego zdjęcia. Wybierz inne.'})};i.src=u})}
+async function aiAsk(content){ // jedno zapytanie do Claude; zwraca {items,note,cost,model} albo rzuca {pl: komunikat po polsku}
+  const cfg=aiCfg();let E;
+  try{E=await sdk()}catch(e){throw{pl:'Nie mogę wczytać modułu AI. Sprawdź internet i spróbuj jeszcze raz.'}}
+  const client=new E({apiKey:cfg.key,dangerouslyAllowBrowser:true,maxRetries:1,timeout:120000});
+  let m;
+  try{ // fallbacks 'default': gdy model odmówi, serwer sam powtarza zapytanie na modelu zapasowym
+    m=await client.beta.messages.create({model:cfg.model,max_tokens:8000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+      system:AI_SYS,output_config:{effort:'medium',format:{type:'json_schema',schema:AI_SCHEMA}},messages:[{role:'user',content}]});
+  }catch(e){
+    throw{pl:e instanceof E.AuthenticationError?'Klucz API nie działa. Sprawdź go w Ustawieniach.'
+      :e instanceof E.PermissionDeniedError?'Ten klucz nie ma dostępu do wybranego modelu. Zmień model albo klucz w Ustawieniach.'
+      :e instanceof E.PaymentRequiredError?'Na koncie API brakuje środków. Doładuj kredyty w Claude Console.'
+      :e instanceof E.RateLimitError?'Za dużo zapytań naraz. Spróbuj za minutę.'
+      :e instanceof E.BadRequestError?'Serwer odrzucił zapytanie'+(e.apiMessage?': '+e.apiMessage:'.')
+      :e instanceof E.InternalServerError?'Serwer AI jest teraz przeciążony. Spróbuj za chwilę.'
+      :e instanceof E.APIConnectionError?'Brak połączenia z serwerem AI. Sprawdź internet.'
+      :e instanceof E.APIError?'Błąd serwera AI ('+e.status+'). Spróbuj za chwilę.':'Nie udało się policzyć. Spróbuj jeszcze raz.'}}
+  if(m.stop_reason==='refusal')throw{pl:'Model odmówił oceny tego posiłku. Spróbuj innego zdjęcia albo opisu.'};
+  if(m.stop_reason==='max_tokens')throw{pl:'Odpowiedź się nie zmieściła. Spróbuj jeszcze raz albo opisz mniej rzeczy naraz.'};
+  const t=(m.content||[]).find(b=>b.type==='text');let o;try{o=JSON.parse(t.text)}catch(e){throw{pl:'Nie umiem odczytać odpowiedzi. Spróbuj jeszcze raz.'}}
+  const pr=AIM[m.model]||AIM[cfg.model],u=m.usage||{},tin=(u.input_tokens||0)+(u.cache_creation_input_tokens||0)+(u.cache_read_input_tokens||0);
+  return{items:(Array.isArray(o.items)?o.items:[]).filter(x=>x&&x.name&&num(x.grams)>0).map(x=>{const g=num(x.grams);return{name:String(x.name).slice(0,80),g:r(g),k:num(x.kcal)/g,p:num(x.protein)/g,f:num(x.fat)/g,c:num(x.carbs)/g}}),
+    note:String(o.note||''),cost:(tin*pr[2]+(u.output_tokens||0)*pr[3])/1e6,model:m.model||cfg.model}
+}
+const av=x=>({name:x.name,g:x.g,kcal:x.k*x.g,p:x.p*x.g,f:x.f*x.g,c:x.c*x.g}); // pozycja z AI przeliczona na aktualne gramy
+const avTxt=v=>`${r(v.kcal)} kcal · B ${d1(v.p)} · T ${d1(v.f)} · W ${d1(v.c)}`;
+const usd=x=>x<.01?'mniej niż 0,01 USD':'ok. '+x.toFixed(2).replace('.',',')+' USD';
+function aiTot(){const el=$('#aitot');if(!el||!aiRes)return;const t=tot(aiRes.items.map(av));el.innerHTML=`<b>${r(t.kcal)} kcal</b>${mp(t)}`}
+function aiCard(){const ai=aiCfg();
+  return`<div class="card nag" style="margin-top:12px"><b>Makro ze zdjęcia (AI)</b><p class="cap" style="padding:4px 0 0">Zdjęcie albo opis posiłku liczy Claude od Anthropic, na Twoim kluczu API. Płacisz tylko za użycie, zwykle kilka centów za posiłek. Klucz zostaje w tym telefonie i nie trafia do kopii.</p><label for="aik">Klucz API${ai.key?', zapisany (końcówka '+esc(ai.key.slice(-4))+')':''}</label><input id="aik" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ai.key?'Zostaw puste, żeby nie zmieniać':'sk-ant-…'}"><label for="aim">Model</label><select id="aim">${Object.entries(AIM).map(([k,v])=>`<option value="${k}"${k===ai.model?' selected':''}>${v[0]}, ${v[1]}</option>`).join('')}</select><div class="btns"><button class="btn sec2" data-a="aiSave">Zapisz</button>${ai.key?'<button class="btn sec2" data-a="aiForget">Usuń klucz</button>':''}</div><p class="cap" style="padding:8px 0 0">Klucz założysz w <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">Claude Console</a>: konto, doładowanie kredytów (wystarczy kilka dolarów) i najlepiej limit wydatków.</p></div>`}
+function aiShow(){const R=aiRes,mn=AIM[R.model]?AIM[R.model][0]:R.model;
+  sheet('Wynik: '+MEALS[addMeal],R.items.length?`<div class="card">${R.items.map((x,i)=>`<div class="row"><div>${esc(x.name)}<small id="air${i}">${avTxt(av(x))}</small></div><input class="gin" inputmode="decimal" aria-label="Gramy: ${esc(x.name)}" data-ai="${i}" value="${x.g}"><span class="gu">g</span><button class="ib" data-a="aiDrop" data-i="${i}" aria-label="Usuń: ${esc(x.name)}">${IC.x}</button></div>`).join('')}</div><div class="aitot" id="aitot"></div>${R.note?`<p class="cap" style="padding-left:0">${esc(R.note)}</p>`:''}<button class="btn wide" style="margin-top:6px" data-a="aiAdd">Dodaj do: ${MEALS[addMeal]}</button><div class="btns" style="margin-top:8px"><button class="btn sec2" data-a="ai">Jeszcze raz</button></div><p class="cap" style="padding-left:0">To szacunek, więc popraw gramy, jeśli wiesz lepiej. Koszt tego zapytania: ${usd(R.cost)} (${esc(mn)}).</p>`
+    :`<div class="empty">${R.n0?'Usunąłeś wszystkie pozycje.':esc(R.note||'Nie widzę tu jedzenia.')}</div><button class="btn sec2 wide" data-a="ai">Spróbuj jeszcze raz</button>`);aiTot()}
 function portion(f,edit){
   pick={f,edit};
   sheet(edit?'Zmień porcję':f.name,`${edit?`<p style="margin-bottom:4px">${esc(f.name)}</p>`:''}<label for="g">Ilość w gramach</label><input id="g" inputmode="decimal" value="${esc(r(f.g||100))}"><div class="chips">${[...new Set([f.g,50,100,150,200,250].filter(Boolean).map(r))].map(x=>`<button data-a="gset" data-g="${x}">${x} g</button>`).join('')}</div><div class="card" style="margin:14px 0"><div class="row"><div id="pv"></div><b id="pk"></b></div></div><div class="btns">${edit?'<button class="btn sec2" data-a="delItem">Usuń</button>':''}<button class="btn" data-a="savePortion">${edit?'Zapisz':'Dodaj do: '+MEALS[addMeal]}</button></div>${f.own&&!edit?`<button class="btn ghost wide" data-a="delFood" data-id="${esc(f.id)}">Usuń produkt z mojej bazy</button>`:''}`);
@@ -761,7 +817,7 @@ const A={
   day(d){cur=shift(cur,+d.n);render()},
   close,
   today(){if(cur!==today()){cur=today();render()}},
-  add(d){addMeal=+d.m;newCode='';oncand=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj produktu" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="scan">Skanuj kod</button><button class="btn sec2" data-a="newFood">Własny produkt</button></div><div class="chips" style="margin:0 0 10px"><button data-a="copyY">Powtórz z poprzedniego dnia</button></div><div class="card" id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
+  add(d){addMeal=+d.m;newCode='';oncand=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj produktu" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="scan">Skanuj kod</button><button class="btn sec2" data-a="ai">Zdjęcie lub opis</button></div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">Własny produkt</button><button data-a="copyY">Powtórz z poprzedniego dnia</button></div><div class="card" id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
   pick(d){portion({...(d.o?oncand:cand)[+d.i]})},
   gset(d){$('#g').value=d.g;pv()},
   savePortion(){const s=scaled();if(s.g<=0)return toast('Podaj ilość w gramach');
@@ -850,7 +906,26 @@ const A={
   saveW(){const v=num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');day(today(),1).weight=v;put('days',today());render();toast('Waga zapisana')},
   settings(){const g=S.settings,nd=Object.values(S.days).filter(d=>d.items.length||d.weight).length,nw=Object.values(S.workouts).filter(w=>w.end).length;
     sheet('Ustawienia',`<p class="cap" style="padding-left:0">Dzienne cele</p><div class="g4"><div><label for="sk">kcal</label><input id="sk" inputmode="numeric" value="${esc(g.kcal)}"></div><div><label for="sp">Białko</label><input id="sp" inputmode="numeric" value="${esc(g.p)}"></div><div><label for="sf">Tłuszcz</label><input id="sf" inputmode="numeric" value="${esc(g.f)}"></div><div><label for="sc">Węgl.</label><input id="sc" inputmode="numeric" value="${esc(g.c)}"></div></div><div class="chips"><button data-a="kcalFromMacros">Policz kcal z makro</button></div><label for="sr">Przerwa między seriami w sekundach</label><input id="sr" inputmode="numeric" value="${esc(g.rest)}"><button class="btn wide" style="margin-top:14px" data-a="saveS">Zapisz</button>
-<div class="card nag" style="margin-top:18px"><b>Twoje dane</b><p class="cap" style="padding:4px 0 0">${store.ok?'Zapisują się w tym urządzeniu od razu po każdej zmianie.':'Uwaga: zapis w pamięci urządzenia teraz nie działa. Zrób kopię do pliku.'} Masz ${pl(nd,'dzień','dni','dni')} z wpisami, ${pl(nw,'trening','treningi','treningów')} i ${pl(Object.keys(S.foods).length,'własny produkt','własne produkty','własnych produktów')}. Ostatni zapis: ${S.savedAt?ago(S.savedAt):'jeszcze nic nie wpisano'}.</p><p class="cap" style="padding:6px 0 0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}. Przyda się, gdy zmienisz telefon albo usuniesz ikonę aplikacji.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn sec2" data-a="imp">Wczytaj kopię</button></div></div><div class="btns" style="margin-top:12px">${g.promo?'<button class="btn sec2" data-a="promos">Promocje z gazetek</button>':'<button class="btn sec2" data-a="promoOn">Pokazuj promocje w Diecie</button>'}</div><p class="cap" style="padding:12px 0 0">Wersja ${VER}. Baza produktów: Open Food Facts, licencja ODbL.</p>`)},
+<div class="card nag" style="margin-top:18px"><b>Twoje dane</b><p class="cap" style="padding:4px 0 0">${store.ok?'Zapisują się w tym urządzeniu od razu po każdej zmianie.':'Uwaga: zapis w pamięci urządzenia teraz nie działa. Zrób kopię do pliku.'} Masz ${pl(nd,'dzień','dni','dni')} z wpisami, ${pl(nw,'trening','treningi','treningów')} i ${pl(Object.keys(S.foods).length,'własny produkt','własne produkty','własnych produktów')}. Ostatni zapis: ${S.savedAt?ago(S.savedAt):'jeszcze nic nie wpisano'}.</p><p class="cap" style="padding:6px 0 0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}. Przyda się, gdy zmienisz telefon albo usuniesz ikonę aplikacji.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn sec2" data-a="imp">Wczytaj kopię</button></div></div>${aiCard()}<div class="btns" style="margin-top:12px">${g.promo?'<button class="btn sec2" data-a="promos">Promocje z gazetek</button>':'<button class="btn sec2" data-a="promoOn">Pokazuj promocje w Diecie</button>'}</div><p class="cap" style="padding:12px 0 0">Wersja ${VER}. Baza produktów: Open Food Facts, licencja ODbL.</p>`)},
+  ai(){if(aiBusy)return toast('Jeszcze liczę poprzedni posiłek');const cfg=aiCfg();
+    if(!cfg.key)return sheet('Zdjęcie lub opis',`<p class="cap" style="padding-left:0">Tu Claude policzy makro ze zdjęcia talerza albo z opisu, np. „2 jajka sadzone i 2 kromki chleba”. Działa na Twoim kluczu API: płacisz tylko za użycie, zwykle kilka centów za posiłek.</p><button class="btn wide" data-a="settings">Wpisz klucz w Ustawieniach</button>`);
+    aiFile=null;
+    sheet('Zdjęcie lub opis',`<label class="btn sec2 wide" for="aif" style="margin:0;font-size:16px">Zrób albo wybierz zdjęcie</label><input id="aif" type="file" accept="image/*" hidden><img id="aip" class="aiimg" alt="Wybrane zdjęcie" hidden><label for="ait">Opis, przy zdjęciu nieobowiązkowy, ale poprawia wynik</label><textarea id="ait" placeholder="np. 200 g ryżu, pierś z kurczaka z patelni, surówka z marchewki"></textarea><button class="btn wide" style="margin-top:12px" data-a="aiGo">Policz makro</button><p class="cap" id="aist" style="padding-left:0">${esc(AIM[cfg.model][0])}. Zdjęcie i opis idą do Anthropic przez Twój klucz.</p>`)},
+  async aiGo(){if(aiBusy)return;const txt=$('#ait').value.trim();if(!aiFile&&!txt)return toast('Dodaj zdjęcie albo opis');
+    const st=$('#aist'),btn=document.querySelector('[data-a=aiGo]');aiBusy=1;btn.disabled=true;st.innerHTML='<span class="spin"></span> Liczę, zwykle 10 do 30 sekund';
+    try{const content=[];if(aiFile)content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await shrink(aiFile)}});
+      content.push({type:'text',text:txt?'Opis posiłku: '+txt:'Policz makro posiłku ze zdjęcia.'});
+      const res=await aiAsk(content);aiBusy=0;if($('#aist')!==st)return; // arkusz zamknięty w trakcie liczenia
+      aiRes={...res,n0:res.items.length};aiShow();
+    }catch(e){aiBusy=0;if($('#aist')===st){st.textContent=(e&&e.pl)||'Nie udało się policzyć. Spróbuj jeszcze raz.';btn.disabled=false}}
+  },
+  aiDrop(d){aiRes.items.splice(+d.i,1);aiShow()},
+  aiAdd(){const l=aiRes.items.filter(x=>x.g>0).map(av);if(!l.length)return toast('Lista jest pusta');
+    addItems(l.map(x=>({...x,kcal:r(x.kcal),p:r1(x.p),f:r1(x.f),c:r1(x.c)})));aiRes=null;close();render();toast('Dodano: '+pl(l.length,'pozycja','pozycje','pozycji'))},
+  aiSave(){const o=aiCfg(),k=$('#aik').value.trim();if(k)o.key=k;o.model=$('#aim').value;
+    if(!o.key)return toast('Wklej klucz API');if(o.key.length<20||/\s/.test(o.key))return toast('To nie wygląda na klucz API');
+    lsSet('fit.ai',JSON.stringify(o));close();toast('Zapisano. Makro policzysz w Diecie, w Dodaj.')},
+  aiForget(){try{localStorage.removeItem('fit.ai')}catch(e){}close();toast('Klucz usunięty z telefonu')},
   kcalFromMacros(){$('#sk').value=r(num($('#sp').value)*4+num($('#sc').value)*4+num($('#sf').value)*9)},
   saveS(){const k=num($('#sk').value);if(k<500)return toast('Cel kalorii wygląda na za niski');Object.assign(S.settings,{kcal:r(k),p:r(num($('#sp').value)),f:r(num($('#sf').value)),c:r(num($('#sc').value)),rest:Math.max(10,r(num($('#sr').value))||90)});put('settings','main');close();render()},
   nagLater(){S.nagAt=Date.now()+3*864e5;persist();render()},
@@ -878,12 +953,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='q')flist();else if(t.id==='g')pv();
+  else if(t.dataset.ai!=null){const x=aiRes&&aiRes.items[+t.dataset.ai];if(x){x.g=num(t.value);const el=$('#air'+t.dataset.ai);if(el)el.textContent=avTxt(av(x));aiTot()}}
   else if(t.dataset.f){const w=active();if(w){w.ex[+t.dataset.e].sets[+t.dataset.s][t.dataset.f]=t.value.replace(',','.');persist()}}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.f){const w=active();if(w)put('workouts',w.id)}
   else if(t.id==='pex'){pex=t.value;render()}
+  else if(t.id==='aif'){aiFile=t.files&&t.files[0]||null;const im=$('#aip');if(im){if(im.src)URL.revokeObjectURL(im.src);if(aiFile){im.src=URL.createObjectURL(aiFile);im.hidden=false}else{im.removeAttribute('src');im.hidden=true}}}
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){e.target.blur();A.online()}else if(e.target.id==='code')A.codeGo()});
 document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.f)e.target.select&&e.target.select()});

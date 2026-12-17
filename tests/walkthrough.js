@@ -21,6 +21,14 @@ await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{
   if(u.pathname.includes('5900512300108'))return json({status:1,product:P('5900512300108','Mleko łaciate 2%','Mlekpol',50,3.2,2,4.7,250)});
   return route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'});
 });
+const aiReqs=[];let aiMode='ok';
+const AIOUT={items:[{name:'Jajko sadzone',grams:100,kcal:196,protein:13.6,fat:15,carbs:0.8},{name:'Chleb żytni',grams:70,kcal:170,protein:5.5,fat:1.2,carbs:33}],note:'Najmniej pewny jest tłuszcz do smażenia.'};
+await ctx.route(u=>u.hostname==='api.anthropic.com',route=>{const q=route.request(),cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'POST, OPTIONS'};
+  if(q.method()==='OPTIONS')return route.fulfill({status:204,headers:cors});
+  aiReqs.push({url:q.url(),h:q.headers(),body:q.postDataJSON()});
+  if(aiMode==='401')return route.fulfill({status:401,contentType:'application/json',headers:cors,body:JSON.stringify({type:'error',error:{type:'authentication_error',message:'invalid x-api-key'}})});
+  return route.fulfill({status:200,contentType:'application/json',headers:cors,body:JSON.stringify({id:'msg_test',type:'message',role:'assistant',model:'claude-opus-5-5',content:[{type:'text',text:JSON.stringify(AIOUT)}],stop_reason:'end_turn',stop_sequence:null,usage:{input_tokens:1800,output_tokens:900}})});
+});
 const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const PROMO={updated:D(0),sources:[{store:'Lidl',url:'https://www.lidl.pl/'}],items:[
   {s:'Biedronka',n:'Jaja M, 30 szt.',cat:'nabiał',pr:14.99,u:'opak.',g:1500,off:20,from:D(-1),to:D(2),m:[143,12.5,9.7,0.7],k:['jaj']},
@@ -128,6 +136,26 @@ await p.locator('.row',{hasText:'Pull'}).locator('[data-a=start]').click();ok((a
 await tap('[data-a=start][data-id]');ok((await p.locator('input[data-f=w]').nth(4).inputValue())==='52,5'&&(await p.locator('.ex').nth(1).innerText()).includes('wracasz do formy'),'trening podpowiada cel z rozpiski');await tap('[data-a=cancelW]');
 await tap('[data-t=postep]');await p.selectOption('#pex','Wyciskanie żołnierskie (OHP)');ok(await p.locator('svg.ch polyline[stroke-dasharray]').count()===1,'wykres siły z linią planu');await p.locator('#pex').scrollIntoViewIfNeeded();await p.waitForTimeout(150);await shot('17-strength');
 await p.selectOption('#pex','Podciąganie na drążku');ok(await p.locator('svg.ch polyline[stroke-dasharray]').count()===1&&(await p.locator('.sec',{hasText:'Siła'}).innerText()).includes('z wagą ciała'),'wykres podciągania z wagą ciała i planem');
+// 12. makro ze zdjęcia lub opisu (Claude podstawiony)
+await tap('[data-t=dieta]');await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');
+ok(await p.locator('#sheet [data-a=settings]').count()===1,'AI bez klucza: arkusz kieruje do Ustawień');await tap('#sheet [data-a=settings]');
+const KEY='sk-ant-test-'+'0'.repeat(24);await p.fill('#aik',KEY);await tap('[data-a=aiSave]');
+ok(!(await p.evaluate(k=>(localStorage.getItem('fit.v1')||'').includes(k),KEY))&&(await p.evaluate(()=>JSON.parse(localStorage.getItem('fit.ai')).model))==='claude-opus-5-5','klucz API tylko w fit.ai, nie w danych ani kopii; domyślnie Opus 5.5');
+await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.fill('#ait','2 jajka sadzone i kromka chleba');await tap('[data-a=aiGo]');
+await p.waitForSelector('#aitot',{timeout:20000});const rq=aiReqs[aiReqs.length-1];
+ok(rq&&/\/v1\/messages/.test(rq.url)&&rq.h['authorization']==='Bearer '+KEY&&(rq.h['anthropic-beta']||'').includes('server-side-fallback-2026-07-01')&&rq.h['anthropic-dangerous-direct-browser-access']==='true','AI: zapytanie przez SDK z kluczem i fallbackiem');
+ok(rq&&rq.body.model==='claude-opus-5-5'&&rq.body.fallbacks==='default'&&rq.body.output_config.format.type==='json_schema'&&rq.body.output_config.effort==='medium'&&rq.body.messages[0].content[0].text.includes('jajka')&&!('thinking' in rq.body),'AI: model, wynik w schemacie JSON, effort medium, opis w treści');
+ok(await p.locator('#sheet [data-ai]').count()===2&&(await p.locator('#aitot').innerText()).includes('366 kcal')&&(await p.locator('#sheet').innerText()).includes('ok. 0,03 USD'),'AI: wynik z dwiema pozycjami, sumą i kosztem');
+await p.locator('#sheet [data-ai="1"]').fill('140');ok((await p.locator('#air1').innerText()).startsWith('340 kcal')&&(await p.locator('#aitot').innerText()).includes('536 kcal'),'AI: zmiana gramów przelicza pozycję i sumę');await shot('19-ai-result');
+await tap('#sheet [data-a=aiDrop][data-i="0"]');ok(await p.locator('#sheet [data-ai]').count()===1&&(await p.locator('#aitot').innerText()).includes('340 kcal'),'AI: usunięcie pozycji');
+await tap('[data-a=aiAdd]');ok(await p.locator('[data-a=editItem]',{hasText:'Chleb żytni'}).count()===1&&(await p.locator('[data-a=editItem]',{hasText:'Chleb żytni'}).innerText()).includes('140 g'),'AI: pozycja trafia do Kolacji z poprawionymi gramami');
+const big=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=3000;c.height=2000;const x=c.getContext('2d');x.fillStyle='#e8d5b0';x.fillRect(0,0,3000,2000);x.fillStyle='#c0392b';x.beginPath();x.arc(1500,1000,700,0,7);x.fill();return c.toDataURL('image/jpeg',.8).split(',')[1]});
+await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.setInputFiles('#aif',{name:'talerz.jpg',mimeType:'image/jpeg',buffer:Buffer.from(big,'base64')});await p.waitForTimeout(300);
+ok(await p.locator('#aip').isVisible(),'AI: podgląd wybranego zdjęcia');await shot('18-ai-sheet');await tap('[data-a=aiGo]');await p.waitForSelector('#aitot',{timeout:20000});
+const im=aiReqs[aiReqs.length-1].body.messages[0].content[0],dim=im.type==='image'?await p.evaluate(async d=>{const i=new Image();i.src='data:image/jpeg;base64,'+d;await i.decode();return[i.naturalWidth,i.naturalHeight]},im.source.data):[0,0];
+ok(im.type==='image'&&im.source.media_type==='image/jpeg'&&dim[0]===1280&&dim[1]===853,'AI: zdjęcie zmniejszone do 1280 px i wysłane jako JPEG ('+dim.join('×')+')');await tap('[data-a=close]');
+aiMode='401';await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.fill('#ait','banan');await tap('[data-a=aiGo]');
+await p.waitForFunction(()=>/Klucz API nie działa/.test((document.querySelector('#aist')||{}).textContent||''),null,{timeout:20000}).then(()=>ok(true,'AI: zły klucz daje jasny komunikat'),()=>ok(false,'AI: zły klucz daje jasny komunikat'));await tap('[data-a=close]');aiMode='ok';for(let i=errs.length-1;i>=0;i--)if(/status of 401/.test(errs[i]))errs.splice(i,1); // 401 był celowy
 ok(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'brak poziomego przewijania');
 console.log('OFF calls:',offCalls.join(' | '));
 ok(errs.length===0,'brak błędów w konsoli'+(errs.length?': '+errs.join(' ; '):''));

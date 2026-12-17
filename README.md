@@ -10,7 +10,7 @@ Prosta aplikacja na telefon: licznik kalorii i makro oraz dziennik treningu sił
 
 ## Gdzie są dane
 
-Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Nic nie jest wysyłane na serwer. Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
+Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Nic nie jest wysyłane na serwer, poza zdjęciem lub opisem posiłku, gdy sam użyjesz makro ze zdjęcia (wtedy idą do Anthropic, na Twoim kluczu API). Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
 
 ## Co jest w środku
 
@@ -19,13 +19,13 @@ Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwó
 | `index.html` | Cała aplikacja: wygląd (CSS) i logika (JavaScript) w jednym pliku, podzielona komentarzami na sekcje |
 | `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
 | `manifest.webmanifest`, `icons/` | Nazwa, ikona i tryb pełnoekranowy po instalacji |
-| `vendor/` | Czytnik kodów kreskowych dla iPhone'a |
+| `vendor/` | Czytnik kodów kreskowych dla iPhone'a i oficjalne SDK Anthropic do makro ze zdjęcia |
 | `produkty.txt` | Duża baza produktów: ok. 25 tys. produktów sprzedawanych w Polsce, z wartościami na 100 g |
 | `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
-| `tools/` | Skrypty, którymi powstaje `produkty.txt` |
+| `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js` |
 | `tests/` | Automatyczny test całej aplikacji |
 
-Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń i gotowe plany (`EXLIB`, `PACKS`), stan i zapis, widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, baza online, skaner, edytor planu, akcje (`A`).
+Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń i gotowe plany (`EXLIB`, `PACKS`), stan i zapis, widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, makro ze zdjęcia lub opisu (`aiAsk`), baza online, skaner, edytor planu, akcje (`A`).
 
 ## Baza produktów
 
@@ -41,6 +41,15 @@ python3 tools/off_clean.py pl.tsv produkty.txt RRRR-MM-DD
 Po podmianie pliku trzeba zmienić `DBV` w `index.html`, żeby telefony pobrały nową wersję.
 
 Produkty spoza tej bazy można znaleźć online w Open Food Facts. Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie działa na opublikowanej stronie, ale serwer potrafi odmówić go anonimowym klientom z niektórych sieci i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.
+
+## Makro ze zdjęcia lub opisu
+
+W Dodaj jest „Zdjęcie lub opis”: zdjęcie talerza (zmniejszone w telefonie do 1280 px) i/lub opis idą do Claude, który zwraca składniki z gramami i makro w ustalonym schemacie JSON (`output_config.format`). Przed dodaniem można poprawić gramy albo usunąć pozycję, a pod wynikiem widać koszt zapytania.
+
+- Działa na kluczu API użytkownika z [Claude Console](https://platform.claude.com/keys/api-keys), z doładowanymi kredytami. Klucz i wybrany model leżą tylko w `localStorage` pod `fit.ai`, poza obiektem `S`, więc nie trafiają do kopii.
+- Wywołanie idzie przez oficjalne SDK `@anthropic-ai/sdk` (wersja w `SDKV`), złożone w jeden moduł `vendor/anthropic-sdk.js` przez `tools/build-sdk.sh` i wczytywane dopiero przy pierwszym użyciu. Nowa wersja SDK: `tools/build-sdk.sh 1.x.y`, potem podbij `SDKV`.
+- Domyślny model to Claude Opus 5.5 z `effort: 'medium'`; w Ustawieniach można wybrać Sonnet 5.5 albo Haiku 5.5 (taniej). Włączony jest serwerowy fallback (`fallbacks: 'default'`, beta `server-side-fallback-2026-07-01`): gdy model odmówi, serwer sam ponawia zapytanie na modelu zapasowym.
+- Błędy (zły klucz, brak środków, limit zapytań, brak sieci) rozpoznawane są po typach błędów SDK i pokazywane po polsku.
 
 ## Promocje
 

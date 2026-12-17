@@ -4,3 +4,7 @@ Czytnik kodów kreskowych dla przeglądarek bez wbudowanego BarcodeDetector (iPh
 - `zxing_reader.wasm` to `zxing-wasm@3.1.9/dist/reader/zxing_reader.wasm` (licencja MIT, ZXing-C++ Apache-2.0)
 
 Oba pliki pochodzą z npm i nie były zmieniane.
+
+Oficjalne SDK Anthropic do liczenia makro ze zdjęcia lub opisu (wczytuje się dopiero przy pierwszym użyciu):
+
+- `anthropic-sdk.js` to `@anthropic-ai/sdk@1.22.0` złożone w jeden moduł ES przez esbuild (`tools/build-sdk.sh`), licencja Apache-2.0 (`LICENSE-anthropic-sdk.txt`)

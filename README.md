@@ -31,6 +31,8 @@ Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń i gotowe p
 
 Bez wpisanej nazwy lista pokazuje ostatnio jedzone rzeczy: najpierw to, co zwykle trafia do wybranego posiłku, z porcją z ostatniego razu. Plus przy pozycji dodaje ją od razu, bez otwierania porcji, a lista zostaje otwarta na kolejne produkty.
 
+Ulubione: gwiazdka w górnym pasku porcji (także przy zmianie porcji z dziennika) dodaje produkt do ulubionych. Ulubione stoją na górze listy w Dodaj, z plusem do szybkiego dodania i porcją z ostatniego razu (albo tą z chwili dodania gwiazdki), a w wyszukiwaniu są pierwsze. Leżą w `S.favs` pod kluczem z nazwy produktu, razem z makro na 100 g, więc działają bez internetu i trafiają do kopii. Odznaczenie zostawia wpis z `off: 1`, żeby wczytanie starszej kopii nie przywróciło gwiazdki.
+
 Szukanie przeszukuje po kolei: własne produkty i ostatnio jedzone rzeczy, wbudowaną listę ok. 220 typowych produktów i dań (`BASE`), a potem plik `produkty.txt`. Wielkość liter i polskie znaki nie mają znaczenia. Kod kreskowy też najpierw szuka w telefonie, więc znane produkty skanują się bez internetu.
 
 `produkty.txt` to wyciąg z [Open Food Facts](https://world.openfoodfacts.org): produkty z krajem sprzedaży Polska i pełnymi makro, po odsianiu wpisów, w których kalorie nie zgadzają się z białkiem, tłuszczem i węglowodanami. Zawiera informacje z Open Food Facts, udostępnione na licencji [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/); sam plik jest udostępniony na tej samej licencji. Odświeżenie:
@@ -55,7 +57,7 @@ W Dodaj jest „Zdjęcie lub opis”: zdjęcie talerza (zmniejszone w telefonie 
 
 ## Promocje
 
-`promocje.json` zawiera ręcznie przepisane promocje z gazetek (sklep, cena, daty, warunki typu Lidl Plus albo Moja Biedronka), a przy każdej pozycji fragmenty nazw do dopasowania (`k`, wykluczenia w `x`) i typowe makro na 100 g (`m`), z których liczy się cena 100 g białka. Aplikacja pokazuje na ekranie Dieta promocje na rzeczy z Twojego dziennika z ostatnich 30 dni, a gdy takich nie ma, najtańsze źródła białka. Dopasowanie liczy się w telefonie i patrzy na nazwę produktu bez marki w nawiasie (masło Mlekovita nie łapie promocji na mleko). Przeterminowane pozycje znikają same.
+`promocje.json` zawiera ręcznie przepisane promocje z gazetek (sklep, cena, daty, warunki typu Lidl Plus albo Moja Biedronka), a przy każdej pozycji fragmenty nazw do dopasowania (`k`, wykluczenia w `x`) i typowe makro na 100 g (`m`), z których liczy się cena 100 g białka. Aplikacja pokazuje na ekranie Dieta promocje na ulubione produkty (na górze, z gwiazdką i dopiskiem „pasuje do ulubionych”) i na rzeczy z Twojego dziennika z ostatnich 30 dni, a gdy takich nie ma, najtańsze źródła białka. Dopasowanie liczy się w telefonie i patrzy na nazwę produktu bez marki w nawiasie (masło Mlekovita nie łapie promocji na mleko). Przeterminowane pozycje znikają same.
 
 ## Trening
 

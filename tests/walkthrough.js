@@ -92,6 +92,27 @@ ok(r0.includes('Skyr')&&r0.includes('ostatnio 150 g'),'ostatnio jedzone: w Przek
 await tap('#fl [data-a=quick]');await p.waitForTimeout(200);d=await items();
 ok(d[today].items.length===4&&await p.locator('#sheet').isVisible()&&await p.locator('#fl .qadd.done').count()===1,'szybkie dodanie: pozycja w dzienniku, lista zostaje otwarta');await shot('07c-quick');
 await p.locator('#toast button').click();await p.waitForTimeout(150);d=await items();ok(d[today].items.length===3&&await p.locator('#fl .qadd.done').count()===0,'szybkie dodanie: Cofnij usuwa pozycję');await tap('[data-a=close]');
+// 4c. ulubione: gwiazdka w arkuszu porcji, lista Ulubione na górze, szybkie dodanie, promocje na ulubione
+await tap('[data-a=add][data-m="0"]');await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
+ok(await p.locator('#fl .fhint').count()===0,'podpowiedź o gwiazdce tylko bez wpisanego tekstu');await p.fill('#q','');ok(await p.locator('#fl .fhint').count()===1,'podpowiedź o gwiazdce, gdy nie ma jeszcze ulubionych');
+await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
+await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');const favName=(await p.locator('#sheet h2').textContent()).trim();
+await p.fill('#g','150');await tap('#sheet [data-a=fav]');
+ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='true'&&(await p.locator('#toast span').textContent())==='Dodano do ulubionych','gwiazdka dodaje produkt do ulubionych ('+favName+')');await shot('07d-star');await tap('[data-a=close]');
+await tap('[data-a=add][data-m="1"]');
+ok((await p.locator('#fl .fh').first().textContent())==='Ulubione'&&(await p.locator('#fl .row').first().textContent()).includes(favName)&&await p.locator('#fl .row').first().locator('.st').count()===1&&await p.locator('#fl .fhint').count()===0,'ulubione na górze listy, z gwiazdką');await shot('07e-favs');
+let d0=(await items())[today].items.length;await tap('#fl [data-a=quick]');await p.waitForTimeout(200);let dq=(await items())[today].items,lq=dq[dq.length-1];
+ok(dq.length===d0+1&&lq.name===favName&&lq.meal===1&&lq.g>0,'ulubiony produkt dodany jednym dotknięciem ('+(lq&&lq.g)+' g)');
+await p.locator('#toast button').click();await p.waitForTimeout(150);ok((await items())[today].items.length===d0,'Cofnij usuwa szybko dodany ulubiony');
+await p.fill('#q','sky');ok((await p.locator('#fl .row').first().textContent()).includes(favName)&&await p.locator('#fl .row').first().locator('.st').count()===1,'w wyszukiwaniu ulubione są pierwsze');
+await p.fill('#q','banan');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');await tap('#sheet [data-a=fav]');await tap('[data-a=close]');
+await p.locator('[data-a=promos]').first().click();await tap('#sheet [data-a=promos][data-f=dla]');
+ok(await p.locator('#sheet .card .row').count()===2&&(await p.locator('#sheet .card .row').first().textContent()).includes('Banany')&&(await p.locator('#sheet .card .row').first().textContent()).includes('pasuje do ulubionych')&&await p.locator('#sheet .card .row').first().locator('.st').count()===1,'promocja na ulubiony produkt na górze Dla Ciebie, z gwiazdką');await shot('07f-promo-fav');await tap('[data-a=close]');
+ok((await promoSec.locator('.row').first().textContent()).includes('Banany'),'karta Promocje w Diecie: najpierw promocje na ulubione');
+await tap('[data-a=add][data-m="1"]');await p.fill('#q','banan');await p.locator('#fl .row').first().locator('[data-a=pick]').click();await p.waitForSelector('#g');
+ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='true','ulubiony produkt ma zaznaczoną gwiazdkę');await tap('#sheet [data-a=fav]');
+ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='false'&&(await p.locator('#toast span').textContent())==='Usunięto z ulubionych','druga gwiazdka usuwa z ulubionych');await tap('[data-a=close]');
+await p.locator('[data-a=promos]').first().click();await tap('#sheet [data-a=promos][data-f=dla]');ok(await p.locator('#sheet .card .row').count()===1,'po usunięciu z ulubionych promocja znika z Dla Ciebie');await tap('[data-a=close]');
 // 5. trening
 await tap('[data-t=trening]');await tap('[data-a=presets]');await shot('08a-packs');await tap('[data-a=addPack][data-i="0"]');ok(await p.locator('[data-a=start][data-id]').count()===4,'gotowy plan dodaje 4 treningi');await shot('08b-plans');await tap('[data-a=start][data-id]');
 ok((await p.locator('.ex p').first().innerText()).replace(/\u00a0/g,' ').includes('Cel: 4 × 5–8'),'trening pokazuje cel z planu');
@@ -122,9 +143,10 @@ await ctx.setOffline(false);offline=false;
 await tap('[data-a=settings]');await shot('10-settings');
 const [dl]=await Promise.all([p.waitForEvent('download'),tap('[data-a=backup]')]);const file=path.join(os.tmpdir(),'dieta-trening-kopia.json');await dl.saveAs(file);
 const bk=JSON.parse(fs.readFileSync(file,'utf8'));ok(bk.days[today].items.length===3&&Object.keys(bk.workouts).length===1,'kopia zawiera dziennik i trening ('+dl.suggestedFilename()+')');
+ok(Object.values(bk.favs||{}).filter(x=>!x.off).length===1&&Object.values(bk.favs).some(x=>x.off),'kopia zawiera ulubione (z zapamiętanym odznaczeniem)');
 const ctx2=await b.newContext({viewport:{width:390,height:844},colorScheme:scheme});const p2=await ctx2.newPage();p2.on('pageerror',e=>errs.push('PAGEERR2 '+e.message));
 await p2.goto(URL0);await p2.locator('[data-a=settings]').first().click();await p2.locator('[data-a=imp]').click();await p2.setInputFiles('#imf',file);await p2.locator('[data-a=impGo]').click();await p2.waitForTimeout(400);
-ok(await p2.locator('[data-a=editItem]').count()===3,'kopia wczytana na czystym urządzeniu');await ctx2.close();
+ok(await p2.locator('[data-a=editItem]').count()===3,'kopia wczytana na czystym urządzeniu');ok(await p2.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).favs||{}).filter(x=>!x.off).length)===1,'ulubione wczytane z kopii');await ctx2.close();
 // 9b. progresja: komplet powtórzeń -> następnym razem 2,5 kg więcej
 await tap('[data-t=trening]');await tap('[data-a=start][data-id]');
 for(let i=0;i<4;i++){await p.locator('input[data-f=w]').nth(i).fill('100');await p.locator('input[data-f=r]').nth(i).fill('8');await p.locator('[data-a=tick]').nth(i).click()}

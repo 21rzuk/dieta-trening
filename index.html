@@ -137,6 +137,11 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 .row.qa{padding:0;gap:0}.row.qa .qx{flex:1;display:block;text-align:left;padding:10px 4px 10px 14px;min-height:48px}
 .qadd{margin-right:6px;color:var(--ink)}.qadd.done{background:var(--ink);color:var(--bg)}
 .ib:disabled{opacity:.3;cursor:default}
+.ib.fav[aria-pressed=true] svg{fill:currentColor}
+.st{display:inline-block;width:15px;height:15px;fill:currentColor;stroke:none;vertical-align:-2px;margin-right:5px}
+.fh{display:inline-block;font:400 15px/1 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:5px 8px 4px;transform:rotate(-1.5deg);transform-origin:left bottom;margin:4px 0 9px}
+.card+.fh{margin-top:18px}
+.fhint{padding:0 0 8px}
 .chk{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:500 15px/1.35 Barlow,sans-serif;color:var(--ink);text-transform:none;letter-spacing:0}.chk input{width:22px;height:22px;min-height:22px;flex:none;margin:0;accent-color:var(--ink)}
 .edx{margin-top:10px;padding:8px;border:2px solid var(--edge);border-radius:4px;background:var(--card)}
 .edr{display:flex;align-items:center;gap:6px;margin-top:6px}.edr input{width:60px;text-align:center;padding-inline:4px}.edr input+span+input{width:84px}.edr span{color:var(--mut);font-weight:700}.edr i{flex:1}
@@ -175,7 +180,7 @@ const shift=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)};
 const DN=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'],MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
 const dlabel=k=>k===today()?'Dziś':k===shift(today(),-1)?'Wczoraj':k===shift(today(),1)?'Jutro':DN[pd(k).getDay()];
 const dshort=k=>{const d=pd(k);return d.getDate()+' '+MN[d.getMonth()]};
-const IC={l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
+const IC={l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
@@ -449,10 +454,10 @@ const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.6.0';
+const VER='1.7.0';
 const DEF={kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1,promo:1};
-let S={settings:{...DEF},days:{},foods:{},routines:{},workouts:{},savedAt:0};
-const KINDS=['days','foods','routines','workouts'];
+let S={settings:{...DEF},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:0};
+const KINDS=['days','foods','routines','workouts','favs'];
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 function adopt(o){if(!o||typeof o!=='object')return false;S={...S,...o};S.settings={...DEF,...(o.settings||{})};for(const k of KINDS)if(!S[k]||typeof S[k]!=='object')S[k]={};return true}
 try{adopt(JSON.parse(lsGet('fit.v1')||'null'))}catch(e){}
@@ -494,7 +499,7 @@ const same=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
 function lastSets(name,skip){for(const w of wsorted()){if(w.id===skip||!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(e){const d=e.sets.filter(s=>s.done);if(d.length)return d}}return null}
 function best(name,skip){let b=0;for(const w of Object.values(S.workouts)){if(w.id===skip)continue;for(const e of w.ex)if(same(e.name,name))for(const s of e.sets)if(s.done)b=Math.max(b,e1(num(s.w),num(s.r)))}return b}
 let tT;function toast(msg,undo){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.onclick=()=>{undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),undo?6000:2600)}
-function sheet(title,html){stopScan();$('#sheet').innerHTML=`<div class="top"><h2>${esc(title)}</h2><button class="ib" data-a="close" aria-label="Zamknij">${IC.x}</button></div>`+html;$('#shade').classList.add('on');$('#sheet').scrollTop=0;$('#toast').classList.remove('on')}
+function sheet(title,html,extra){stopScan();$('#sheet').innerHTML=`<div class="top"><h2>${esc(title)}</h2>${extra||''}<button class="ib" data-a="close" aria-label="Zamknij">${IC.x}</button></div>`+html;$('#shade').classList.add('on');$('#sheet').scrollTop=0;$('#toast').classList.remove('on')}
 const close=()=>{stopScan();$('#shade').classList.remove('on');$('#sheet').innerHTML=''};
 const ago=t=>{const d=new Date(t),hm=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');return(dk(d)===today()?'dziś':dshort(dk(d)))+' o '+hm};
 
@@ -669,22 +674,23 @@ async function loadPromo(){
 const zl=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',')+' zł';
 const pmatch=(x,name)=>{const n=nz(name).replace(/\([^)]*\)/g,' ');return(x.k||[]).some(k=>n.includes(k))&&!(x.x||[]).some(k=>n.includes(k))};
 const ppro=x=>x.m&&x.g&&x.m[1]>=8?x.pr*1e4/(x.g*x.m[1]):0; // zł za 100 g białka
-function promos(){ // promocje aktualne i nadchodzące, z liczbą razy, gdy w ostatnich 30 dniach w dzienniku było coś pasującego
-  const t=today(),from=shift(t,-30),names=[];
+const mineP=L=>L.filter(x=>x.fav||x.hits).sort((a,b)=>b.fav-a.fav||b.hits-a.hits); // Dla Ciebie: najpierw ulubione, potem to, co jesz najczęściej
+function promos(){ // promocje aktualne i nadchodzące, z liczbą razy, gdy w ostatnich 30 dniach w dzienniku było coś pasującego, i z oznaczeniem ulubionych
+  const t=today(),from=shift(t,-30),names=[],fv=favOn().map(f=>f.name);
   for(const k in S.days)if(k>=from&&k<=t)for(const i of S.days[k].items)names.push(i.name);
-  return(PROMO&&PROMO.items||[]).filter(x=>x.to>=t).map(x=>({...x,hits:names.filter(n=>pmatch(x,n)).length,pp:ppro(x)}));
+  return(PROMO&&PROMO.items||[]).filter(x=>x.to>=t).map(x=>({...x,hits:names.filter(n=>pmatch(x,n)).length,fav:fv.some(n=>pmatch(x,n))?1:0,pp:ppro(x)}));
 }
 const promoFor=name=>{const t=today();return(PROMO&&PROMO.items||[]).find(x=>x.to>=t&&x.from<=shift(t,3)&&pmatch(x,name))};
 const when=x=>{const t=today();return x.from>t?(x.from===x.to?'tylko '+dshort(x.from):'od '+dshort(x.from)+' do '+dshort(x.to)):(x.to===t?'tylko dziś':'do '+dshort(x.to))};
 const offTxt=x=>typeof x.off==='number'?'−'+x.off+'%':x.off?String(x.off):'';
 const nb=t=>t.replace(/(\d) (?=(kg|g|ml|l|szt)\b)/g,'$1\u00a0'); // liczba nie odrywa się od jednostki
 function promoRow(x){
-  const extra=[x.pp?'ok. '+zl(x.pp)+' za 100 g białka':'',x.hits?'w Twoich posiłkach '+pl(x.hits,'raz','razy','razy')+' w ostatnim miesiącu':''].filter(Boolean).join(' · ');
-  return`<div class="row"><div>${nb(esc(x.n))}<small>${esc(x.s)} · ${when(x)}${x.cond?' · '+esc(x.cond):''}</small>${extra?`<small class="hot">${extra}</small>`:''}</div><div class="pp"><b>${zl(x.pr)}</b><small>za ${esc(x.u)}${offTxt(x)?' · '+offTxt(x):''}</small></div></div>`;
+  const extra=[x.fav?'pasuje do ulubionych':'',x.pp?'ok. '+zl(x.pp)+' za 100 g białka':'',x.hits?'w Twoich posiłkach '+pl(x.hits,'raz','razy','razy')+' w ostatnim miesiącu':''].filter(Boolean).join(' · ');
+  return`<div class="row"><div>${x.fav?IC.st:''}${nb(esc(x.n))}<small>${esc(x.s)} · ${when(x)}${x.cond?' · '+esc(x.cond):''}</small>${extra?`<small class="hot">${extra}</small>`:''}</div><div class="pp"><b>${zl(x.pr)}</b><small>za ${esc(x.u)}${offTxt(x)?' · '+offTxt(x):''}</small></div></div>`;
 }
 function promoCard(){
   if(cur!==today()||!S.settings.promo)return'';const L=promos();if(!L.length)return'';
-  const mine=L.filter(x=>x.hits).sort((a,b)=>b.hits-a.hits),top=mine.length?mine.slice(0,3):L.filter(x=>x.pp&&x.from<=today()).sort((a,b)=>a.pp-b.pp).slice(0,3);
+  const mine=mineP(L),top=mine.length?mine.slice(0,3):L.filter(x=>x.pp&&x.from<=today()).sort((a,b)=>a.pp-b.pp).slice(0,3);
   if(!top.length)return'';
   return`<div class="sec"><div class="sh"><h2>Promocje</h2><span>${mine.length?'na to, co jesz':'najtańsze białko teraz'}</span></div><div class="card">${top.map(promoRow).join('')}<button class="row addrow" data-a="promos">Wszystkie promocje (${L.length})</button></div></div>`;
 }
@@ -704,23 +710,36 @@ function loadDB(){
 
 /* ---------- dodawanie jedzenia ---------- */
 let cand=[],oncand=[],addMeal=0,pick=null,newCode='';
+/* ulubione: S.favs[id] = {name, kcal, p, f, c na 100 g, g porcja, code?, off?}. Id z nazwy, więc jeden produkt to zawsze jeden wpis.
+   Odznaczenie zostawia wpis z off:1 i nowszym u, żeby wczytanie starszej kopii nie przywróciło gwiazdki. */
+const favId=name=>'f:'+nz(name).replace(/\s+/g,' ').trim();
+const favOn=()=>Object.values(S.favs).filter(x=>x&&x.name&&!x.off);
+const isFav=name=>{const x=S.favs[favId(name)];return!!(x&&!x.off)};
+function setFav(f,on,g){const id=favId(f.name);
+  S.favs[id]=on?{name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g:Math.max(1,r(g||f.g||100)),...(f.code?{code:f.code}:{})}:{...(S.favs[id]||{}),name:f.name,off:1};put('favs',id)}
+function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęstsze w tym posiłku na górze), porcja z ostatniego razu albo ta zapisana przy gwiazdce
+  const ix=n=>{const i=rc.findIndex(y=>same(y.name,n));return i<0?1e9:i};
+  return favOn().map(x=>{const y=rc.find(y=>same(y.name,x.name));return{...x,src:'ulubione',fav:1,...(y?{g:y.g,rc:1}:{})}}).sort((a,b)=>ix(a.name)-ix(b.name)||a.name.localeCompare(b.name,'pl'))}
+const favBtn=name=>{const on=isFav(name);return`<button class="ib fav" data-a="fav" aria-pressed="${on}" aria-label="${on?'Usuń z ulubionych':'Dodaj do ulubionych'}">${IC.star}</button>`};
 function recents(meal){ // ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta; porcja z ostatniego razu
   const m=new Map,ks=Object.keys(S.days).sort().reverse().slice(0,45);
   ks.forEach((k,di)=>{for(const i of S.days[k].items){if(!(i.g>0))continue;const n=i.name.toLowerCase();let x=m.get(n);
     if(!x)m.set(n,x={name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'ostatnio',rc:1,cnt:0,cm:0,last:di});
     x.cnt++;if(i.meal===meal){if(!x.cm)x.g=i.g;x.cm++}}});
   return[...m.values()].sort((a,b)=>b.cm-a.cm||b.cnt-a.cnt||a.last-b.last)}
-const rowFood=(f,i,o)=>{const pm=promoFor(f.name),b=`<div>${esc(f.name)}<small>${r(f.kcal)} kcal · B ${d1(f.p)} · T ${d1(f.f)} · W ${d1(f.c)} na 100 g${f.src&&!o?' · '+(f.rc?'ostatnio '+r(f.g)+'\u00a0g':f.src):''}</small>${pm?`<small class="hot">Promocja: ${esc(pm.s)}, ${zl(pm.pr)} za ${esc(pm.u)}, ${when(pm)}</small>`:''}</div>`;
-  return f.rc&&!o?`<div class="row qa"><button class="qx" data-a="pick" data-i="${i}">${b}</button><button class="ib qadd" data-a="quick" data-i="${i}" aria-label="Dodaj od razu ${r(f.g)} g">${IC.plus}</button></div>`
+const rowFood=(f,i,o)=>{const pm=promoFor(f.name),b=`<div>${f.fav?IC.st:''}${esc(f.name)}<small>${r(f.kcal)} kcal · B ${d1(f.p)} · T ${d1(f.f)} · W ${d1(f.c)} na 100 g${f.src&&!o?' · '+(f.rc?'ostatnio '+r(f.g)+'\u00a0g':f.fav?'porcja '+r(f.g)+'\u00a0g':f.src):''}</small>${pm?`<small class="hot">Promocja: ${esc(pm.s)}, ${zl(pm.pr)} za ${esc(pm.u)}, ${when(pm)}</small>`:''}</div>`;
+  return(f.rc||f.fav)&&!o?`<div class="row qa"><button class="qx" data-a="pick" data-i="${i}">${b}</button><button class="ib qadd" data-a="quick" data-i="${i}" aria-label="Dodaj od razu ${r(f.g)} g">${IC.plus}</button></div>`
     :`<button class="row" data-a="pick" data-i="${i}"${o?' data-o="1"':''}>${b}</button>`};
 function flist(){
   const raw=($('#q')?.value||'').trim(),q=nz(raw),ws=q.split(/\s+/).filter(Boolean),rc=recents(addMeal),own=Object.values(S.foods).map(f=>({...f,src:'moje',own:1}));
   const hit=n=>ws.every(w=>n.includes(w)),first=f=>nz(f.name).startsWith(q)?0:1;
   const seen=new Set,pick=l=>l.filter(f=>{const n=nz(f.name);if(seen.has(n))return false;seen.add(n);return!q||hit(n)});
-  let all=q?pick([...own,...rc]).sort((a,b)=>first(a)-first(b)).concat(pick(BASE).sort((a,b)=>first(a)-first(b))):pick([...rc.slice(0,12),...own]);
+  const fv=favList(rc);
+  let all=q?pick([...fv,...own,...rc]).sort((a,b)=>(b.fav||0)-(a.fav||0)||first(a)-first(b)).concat(pick(BASE).sort((a,b)=>first(a)-first(b))):pick([...fv,...rc.slice(0,12),...own]);
   if(q&&DB){const more=[];for(const f of DB.L){if(more.length>=40)break;if(hit(f.n)&&!seen.has(f.n)){seen.add(f.n);more.push(f)}}all=all.concat(more.sort((a,b)=>first(a)-first(b)))}
-  cand=all.slice(0,60);const fromDB=q&&cand.some(f=>f.n);
-  $('#fl').innerHTML=cand.length?cand.map((f,i)=>rowFood(f,i)).join(''):`<div class="empty">${q?(DB?'Nie mam tego w telefonie. Poszukaj w bazie online albo zeskanuj kod kreskowy.':'<span class="spin"></span> Wczytuję bazę produktów'):'Zacznij pisać nazwę produktu. Tu pojawią się też ostatnio jedzone rzeczy.'}</div>`;
+  cand=all.slice(0,60);const fromDB=q&&cand.some(f=>f.n),nf=q?0:cand.filter(f=>f.fav).length,rows=(a,b)=>cand.slice(a,b).map((f,j)=>rowFood(f,a+j)).join('');
+  $('#fl').innerHTML=nf?`<p class="fh">Ulubione</p><div class="card">${rows(0,nf)}</div>${cand.length>nf?`<p class="fh">Ostatnio jedzone</p><div class="card">${rows(nf,cand.length)}</div>`:''}`
+    :cand.length?(q||fv.length?'':`<p class="cap fhint">Stuknij produkt i gwiazdkę obok jego nazwy, a trafi do ulubionych na górze tej listy.</p>`)+`<div class="card">${rows(0,cand.length)}</div>`:`<div class="card"><div class="empty">${q?(DB?'Nie mam tego w telefonie. Poszukaj w bazie online albo zeskanuj kod kreskowy.':'<span class="spin"></span> Wczytuję bazę produktów'):'Zacznij pisać nazwę produktu. Tu pojawią się też ulubione i ostatnio jedzone rzeczy.'}</div></div>`;
   $('#on').innerHTML=(raw.length>1?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Część wyników pochodzi z bazy Open Food Facts (licencja ODbL). Porównaj wartości z etykietą.</p>`:'');
 }
 /* ---------- makro ze zdjęcia lub opisu (Claude, na kluczu API użytkownika) ----------
@@ -778,7 +797,7 @@ function aiShow(){const R=aiRes,mn=AIM[R.model]?AIM[R.model][0]:R.model;
     :`<div class="empty">${R.n0?'Lista jest pusta.':esc(R.note||'Nie widzę tu jedzenia.')}</div><button class="btn sec2 wide" data-a="ai">Spróbuj jeszcze raz</button>`);aiTot()}
 function portion(f,edit){
   pick={f,edit};
-  sheet(edit?'Zmień porcję':f.name,`${edit?`<p style="margin-bottom:4px">${esc(f.name)}</p>`:''}<label for="g">Ilość w gramach</label><input id="g" inputmode="decimal" value="${esc(r(f.g||100))}"><div class="chips">${[...new Set([f.g,50,100,150,200,250].filter(Boolean).map(r))].map(x=>`<button data-a="gset" data-g="${x}">${x} g</button>`).join('')}</div><div class="card" style="margin:14px 0"><div class="row"><div id="pv"></div><b id="pk"></b></div></div><div class="btns">${edit?'<button class="btn sec2" data-a="delItem">Usuń</button>':''}<button class="btn" data-a="savePortion">${edit?'Zapisz':'Dodaj do: '+MEALS[addMeal]}</button></div>${f.own&&!edit?`<button class="btn ghost wide" data-a="delFood" data-id="${esc(f.id)}">Usuń produkt z mojej bazy</button>`:''}`);
+  sheet(edit?'Zmień porcję':f.name,`${edit?`<p style="margin-bottom:4px">${esc(f.name)}</p>`:''}<label for="g">Ilość w gramach</label><input id="g" inputmode="decimal" value="${esc(r(f.g||100))}"><div class="chips">${[...new Set([f.g,50,100,150,200,250].filter(Boolean).map(r))].map(x=>`<button data-a="gset" data-g="${x}">${x} g</button>`).join('')}</div><div class="card" style="margin:14px 0"><div class="row"><div id="pv"></div><b id="pk"></b></div></div><div class="btns">${edit?'<button class="btn sec2" data-a="delItem">Usuń</button>':''}<button class="btn" data-a="savePortion">${edit?'Zapisz':'Dodaj do: '+MEALS[addMeal]}</button></div>${f.own&&!edit?`<button class="btn ghost wide" data-a="delFood" data-id="${esc(f.id)}">Usuń produkt z mojej bazy</button>`:''}`,favBtn(f.name));
   pv();
 }
 const scaled=()=>{const g=num($('#g').value),f=pick.f;return{g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}};
@@ -860,13 +879,16 @@ const A={
   day(d){cur=shift(cur,+d.n);render()},
   close,
   today(){if(cur!==today()){cur=today();render()}},
-  add(d){addMeal=+d.m;newCode='';oncand=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj produktu" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="scan">Skanuj kod</button><button class="btn sec2" data-a="ai">Zdjęcie lub opis</button></div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">Własny produkt</button><button data-a="copyY">Powtórz z poprzedniego dnia</button></div><div class="card" id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
+  add(d){addMeal=+d.m;newCode='';oncand=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj produktu" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="scan">Skanuj kod</button><button class="btn sec2" data-a="ai">Zdjęcie lub opis</button></div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">Własny produkt</button><button data-a="copyY">Powtórz z poprzedniego dnia</button></div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
   pick(d){portion({...(d.o?oncand:cand)[+d.i]})},
   quick(d,el){const f=cand[+d.i];if(!f)return;const g=f.g||100,dd=day(cur,1); // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
     addItems([{name:f.name,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}]);const it=dd.items[dd.items.length-1];render();
     el.innerHTML=IC.ok;el.dataset.a='';el.classList.add('done');el.setAttribute('aria-label','Dodano');
     toast('Dodano: '+f.name+', '+r(g)+' g',()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',cur);render()}
       if(el.isConnected){el.innerHTML=IC.plus;el.dataset.a='quick';el.classList.remove('done');el.setAttribute('aria-label','Dodaj od razu '+r(g)+' g')}})},
+  fav(d,el){const f=pick&&pick.f;if(!f)return;const on=!isFav(f.name),g=num(($('#g')||{}).value)||f.g||100;
+    const upd=()=>{if(!el.isConnected)return;const v=isFav(f.name);el.setAttribute('aria-pressed',String(v));el.setAttribute('aria-label',v?'Usuń z ulubionych':'Dodaj do ulubionych')};
+    setFav(f,on,g);upd();render();toast(on?'Dodano do ulubionych':'Usunięto z ulubionych',()=>{setFav(f,!on,g);upd();render()})}, // render: karta promocji w Diecie od razu uwzględnia ulubione
   gset(d){$('#g').value=d.g;pv()},
   savePortion(){const s=scaled();if(s.g<=0)return toast('Podaj ilość w gramach');
     if(pick.edit){Object.assign(pick.edit,s);put('days',cur)}
@@ -877,11 +899,11 @@ const A={
   editItem(d){const i=day(cur).items.find(i=>i.id===d.id);if(!i)return;const g=i.g||100;addMeal=i.meal;portion({name:i.name,g,kcal:i.kcal/g*100,p:i.p/g*100,f:i.f/g*100,c:i.c/g*100},i)},
   delItem(){const d=day(cur,1),i=pick.edit,ix=d.items.indexOf(i);d.items.splice(ix,1);put('days',cur);close();render();toast('Usunięto: '+i.name,()=>{d.items.splice(ix,0,i);put('days',cur);render()})},
   startT(d){tab='trening';A.start(d)},
-  promos(d){const L=promos();pf=d&&d.f||pf||(L.some(x=>x.hits)?'dla':'bialko');
+  promos(d){const L=promos();pf=d&&d.f||pf||(L.some(x=>x.hits||x.fav)?'dla':'bialko');
     const F={dla:'Dla Ciebie',bialko:'Najtańsze białko',Lidl:'Lidl',Biedronka:'Biedronka',all:'Wszystkie'},CAT=['mięso','ryby','wędliny','nabiał','owoce','warzywa'],ci=x=>{const i=CAT.indexOf(x.cat);return i<0?9:i};
-    const l=pf==='dla'?L.filter(x=>x.hits).sort((a,b)=>b.hits-a.hits):pf==='bialko'?L.filter(x=>x.pp).sort((a,b)=>a.pp-b.pp):L.filter(x=>pf==='all'||x.s===pf).sort((a,b)=>ci(a)-ci(b)||a.pr-b.pr);
+    const l=pf==='dla'?mineP(L):pf==='bialko'?L.filter(x=>x.pp).sort((a,b)=>a.pp-b.pp):L.filter(x=>pf==='all'||x.s===pf).sort((a,b)=>ci(a)-ci(b)||a.pr-b.pr);
     const src=(PROMO&&PROMO.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">gazetka ${esc(s.store)}</a>`).join(' · ');
-    sheet('Promocje',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Gdy zaczniesz wpisywać posiłki, zbiorę tu promocje na rzeczy, które jesz najczęściej.':'Nie ma teraz promocji w tej grupie.'}</div>`}</div><p class="cap" style="padding-left:0">Ceny przepisane z gazetek Lidla i Biedronki${PROMO&&PROMO.updated?', stan na '+dshort(PROMO.updated):''}. Wiele z nich działa tylko z aplikacją sklepu, a oferta może się różnić między sklepami. Cena za 100 g białka jest orientacyjna.${src?' Źródła: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Nie pokazuj promocji w Diecie</button>`)},
+    sheet('Promocje',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Gdy zaczniesz wpisywać posiłki albo dodasz produkty do ulubionych, zbiorę tu promocje na rzeczy, które jesz najczęściej.':'Nie ma teraz promocji w tej grupie.'}</div>`}</div><p class="cap" style="padding-left:0">Ceny przepisane z gazetek Lidla i Biedronki${PROMO&&PROMO.updated?', stan na '+dshort(PROMO.updated):''}. Wiele z nich działa tylko z aplikacją sklepu, a oferta może się różnić między sklepami. Cena za 100 g białka jest orientacyjna.${src?' Źródła: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Nie pokazuj promocji w Diecie</button>`)},
   promoOff(){S.settings.promo=0;put('settings','main');close();render();toast('Promocje ukryte. Włączysz je w Ustawieniach.')},
   promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Promocje będą widoczne w Diecie')},
   copyY(){const l=day(shift(cur,-1)).items.filter(i=>i.meal===addMeal);if(!l.length)return toast('Poprzedniego dnia nic tu nie było');addItems(l);close();render()},

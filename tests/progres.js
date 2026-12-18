@@ -105,10 +105,11 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
 }
 
 // 13. rozgrzewka i ciężar na stronę gryfu
-ok(nb(A.warm(BENCH, 102.5)) === 'Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg.', 'ława 102,5 kg: rozgrzewka 50/70/85% i 41,25 kg na stronę');
-ok(nb(A.warm('Przysiad ze sztangą', 45)) === 'Rozgrzewka: gryf × 10, 22,5 × 5, 30 × 3, 37,5 × 2. Na stronę gryfu: 12,5 kg.', 'przysiad 45 kg: rozgrzewka zaokrąglona w dół do 2,5 kg');
-ok(nb(A.warm('Hip thrust', 100)) === 'Na stronę gryfu: 40 kg.', 'hip thrust: tylko ciężar na stronę (bez rozgrzewki)');
+ok(nb(A.warm(BENCH, 102.5)) === 'Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).', 'ława 102,5 kg: rozgrzewka 50/70/85% i 41,25 kg na stronę z krążkami');
+ok(nb(A.warm('Przysiad ze sztangą', 45)) === 'Rozgrzewka: gryf × 10, 22,5 × 5, 30 × 3, 37,5 × 2. Na stronę gryfu: 12,5 kg (10 + 2,5).', 'przysiad 45 kg: rozgrzewka zaokrąglona w dół do 2,5 kg');
+ok(nb(A.warm('Hip thrust', 100)) === 'Na stronę gryfu: 40 kg (25 + 15).', 'hip thrust: tylko ciężar na stronę (bez rozgrzewki)');
 ok(A.warm('Wyciskanie hantli na skosie', 30) === '' && A.warm('Uginanie ramion ze sztangą', 40) === '' && A.warm('Wiosłowanie T-sztangą', 60) === '' && A.warm(BENCH, 20) === '', 'bez podpowiedzi przy hantlach, uginaniu, T-sztandze i pustym gryfie');
 ok(nb(A.warm('Martwy ciąg bez pasa', 100)).startsWith('Rozgrzewka: gryf × 10'), 'własna nazwa ze słowem "bez" dalej dostaje rozgrzewkę');
+ok(nb(A.warm('Hip thrust', 60)) === 'Na stronę gryfu: 20 kg.' && nb(A.warm('Hip thrust', 60.5)) === 'Na stronę gryfu: 20,25 kg.', 'jeden krążek bez nawiasu, a gdy krążki nie pasują, sam ciężar');
 
 console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);

@@ -71,6 +71,15 @@ W trakcie treningu:
 - Zmiana ciężaru albo powtórzeń w serii przechodzi na kolejne niezrobione serie, które miały tę samą wartość, więc zwykle wystarczy poprawić pierwszą.
 - Pod ćwiczeniami ze sztangą olimpijską (gryf 20 kg, `BAR`, bez `NOBAR`) jest ciężar na stronę gryfu, a w głównych bojach od 40 kg także rozgrzewka: gryf × 10, potem 50%, 70% i 85% ciężaru roboczego (zaokrąglone w dół do 2,5 kg) na 5, 3 i 2 powtórzenia (`warm`).
 - Zapisany trening można poprawić z historii („Popraw serie”); 0 powtórzeń usuwa serię, a „Cofnij” przywraca stan sprzed poprawki.
+- Po ostatniej serii ćwiczenia ekran sam przewija następne ćwiczenie na górę, a po ostatniej serii treningu pokazuje kartę „Wszystkie serie zrobione” z przyciskiem Zakończ. Na ekranie 375×667 cały trening Push (17 serii) da się zrobić bez ręcznego przewijania.
+- Ciężar na stronę gryfu ma rozpisane krążki (25, 20, 15, 10, 5, 2,5 i 1,25 kg, od największych; `plates`).
+- W menu ćwiczenia (trzy kropki): „Zamień na inne”, gdy sprzęt jest zajęty (podpowiedzi podobnych ćwiczeń z tablicy `ALT`; zrobione serie zostają przy starym ćwiczeniu, pozostałe przechodzą na nowe z celem z jego historii), oraz notatka do ćwiczenia (`settings.exn`), widoczna przy nim w każdym treningu, np. ustawienie maszyny.
+- Podsumowanie po treningu pokazuje, ile celów na dziś wyszło (i które nie), oraz zmianę objętości względem poprzedniego treningu o tej samej nazwie. W czasie przerwy komunikaty pojawiają się nad paskiem przerwy.
+- Karta Progres zaczyna od ćwiczeń z najbliższego treningu z planu (dziś, jeśli jeszcze niezrobiony).
+
+### Basen i cardio
+
+Wiersz „Basen albo cardio” w Planach zapisuje aktywność bez ćwiczeń: rodzaj (basen, bieganie, rower, spacer, inne), minuty, opcjonalnie dystans (przy basenie w metrach) i dzień (dziś albo wczoraj). To wpis w `S.workouts` z `kind: 'cardio'`, `min` i `m` (metry), z pustą listą ćwiczeń, więc nie wpływa na progres ani na licznik treningów z planu. W kalendarzu Regularności ma przerywaną obwódkę, a licznik tygodnia dopisuje np. „i 1 × basen”. Gdy w ostatnich 6 tygodniach cardio wypadało zwykle w ten sam dzień tygodnia (`cHabit`), w ten dzień Dieta przypomina „Dziś basen?” z przyciskiem Zapisz.
 
 ### Progres
 

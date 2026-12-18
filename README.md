@@ -78,6 +78,12 @@ Cel na dziś trafia do każdej serii przy starcie treningu z planu, a karta Prog
 
 Historię z notatek wczytuje się jak kopię (Ustawienia, Wczytaj kopię): plik JSON z kluczem `workouts`, treningi mają `imp: 1`, więc w historii nie udają czasu trwania.
 
+## Wygląd
+
+Czarno-biały, w stylu plakatu: nagłówki i duże liczby krojem Anton, przyciski i etykiety wersalikami (Barlow Condensed), zwykły tekst krojem Barlow. Kolory są tylko w zmiennych CSS na początku `index.html` (`--bg`, `--card`, `--ink`, `--mut`, `--line`, `--edge`), osobno dla trybu jasnego i ciemnego. Test sprawdza, że na żadnym ekranie nie ma koloru poza odcieniami szarości.
+
+Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji i potem się nie zmienia. Nowa ikona pojawi się dopiero po ponownym dodaniu aplikacji, a usunięcie ikony usuwa dane, więc najpierw trzeba zrobić kopię (Ustawienia, Zrób kopię), a po ponownym dodaniu ją wczytać.
+
 ## Jak wprowadzać poprawki
 
 Strona publikuje się z gałęzi `gh-pages`, a kod źródłowy żyje na `main`, więc każdą zmianę wypycha się na obie naraz: `git push origin main main:gh-pages`. Po minucie lub dwóch zmiana pojawia się w telefonie przy następnym otwarciu aplikacji z internetem. Przy zmianie danych trzeba zachować klucze `fit.v1` i kształt obiektu `S`, żeby stare wpisy dalej się wczytywały. Po większej zmianie warto podbić `VER` w `index.html`.

@@ -2,7 +2,7 @@
    Strona (index.html) idzie najpierw z sieci, więc poprawki pojawiają się od razu,
    a bez sieci albo przy wolnym łączu z pamięci. Reszta plików (też duża baza produkty.txt) idzie z pamięci i odświeża się w tle.
    Zmień numer w CACHE, gdy chcesz wymusić wyczyszczenie starych plików. */
-const CACHE = 'dieta-trening-v1';
+const CACHE = 'dieta-trening-v2';
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm'];
 

@@ -61,7 +61,7 @@ W Dodaj jest „Zdjęcie lub opis”: zdjęcie talerza (zmniejszone w telefonie 
 
 Gotowe plany siedzą w tablicy `PACKS` w `index.html`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. Pierwszy z nich to 4 dni: push (pon), pull (wt), nogi (pt), góra (sob), bo w czwartki jest basen.
 
-Plan zrobiony w bieżącym tygodniu ma na liście dopisek „zrobiony w tym tyg.”. Po zakończeniu treningu pojawia się podsumowanie: czas, serie, objętość, nowe rekordy, liczba treningów w tym tygodniu i następny trening z planu; „Cofnij zakończenie” wraca do treningu. Przerwa po serii trwa 150 s w ciężkich ćwiczeniach wielostawowych (te same, które łapie `MAIN`) i 90 s w pozostałych; oba czasy zmienia się w Ustawieniach.
+Plan zrobiony w bieżącym tygodniu ma na liście dopisek „zrobiony w tym tyg.”. Po zakończeniu treningu pojawia się podsumowanie: czas, serie, objętość, nowe rekordy, liczba treningów w tym tygodniu i następny trening z planu; „Cofnij zakończenie” wraca do treningu. Przerwa po serii trwa 150 s w ciężkich ćwiczeniach wielostawowych (te same, które łapie `MAIN`) i 90 s w pozostałych; oba czasy zmienia się w Ustawieniach. W czasie przerwy ekran nie gaśnie (Screen Wake Lock, w aplikacji z ekranu początkowego od iOS 18.4), a nad paskiem przerwy widać, ile jej zostało; można to wyłączyć w Ustawieniach. Odliczania na zablokowanym ekranie strona nie pokaże, bo iPhone daje Live Activities tylko aplikacjom natywnym, a powiadomienie o końcu przerwy przy zablokowanym telefonie wymagałoby serwera wysyłającego Web Push.
 
 ### Progres
 

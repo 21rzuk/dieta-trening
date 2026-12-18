@@ -38,6 +38,8 @@ const PROMO={updated:D(0),sources:[{store:'Lidl',url:'https://www.lidl.pl/'}],it
   {s:'Lidl',n:'Stara promocja',cat:'owoce',pr:1,u:'kg',from:D(-5),to:D(-1),k:['jablk']}]};
 await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(PROMO)}));
 await ctx.route(u=>/jsdelivr/.test(u.hostname),r=>{console.log('CDN requested (unexpected)');r.abort()});
+// Screen Wake Lock podstawiony, żeby sprawdzić, kiedy aplikacja trzyma ekran włączony
+await ctx.addInitScript(()=>{window.__wl=[];Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:async t=>{__wl.push('req:'+t);const o={released:false,async release(){o.released=true;__wl.push('rel')},addEventListener(){}};return o}}})});
 const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|ERR_INTERNET_DISCONNECTED|status of 503/.test(m.text()))errs.push('CONSOLE '+m.text())});
 await p.goto(URL0);await p.waitForTimeout(500);
@@ -95,12 +97,14 @@ await tap('[data-t=trening]');await tap('[data-a=presets]');await shot('08a-pack
 ok((await p.locator('.ex p').first().innerText()).replace(/\u00a0/g,' ').includes('Cel: 4 × 5–8'),'trening pokazuje cel z planu');
 await p.locator('input[data-f=w]').nth(0).fill('80');await p.locator('[data-a=tick]').nth(0).click();
 ok(/^2:[23]\d$/.test(await p.locator('#restt').innerText()),'przerwa po serii na ławce: 2:30 (ciężkie ćwiczenie)');
+ok((await p.evaluate(()=>__wl.join(',')))==='req:screen'&&parseFloat(await p.locator('#restp').evaluate(e=>e.style.width))>90,'w czasie przerwy ekran nie gaśnie, pasek postępu przerwy');
 await p.locator('input[data-f=w]').nth(1).fill('82,5');await p.locator('[data-a=tick]').nth(1).click();await shot('08-workout');
 // 6. trwałość: przeładowanie w trakcie treningu
 await p.waitForTimeout(600);await p.reload();await p.waitForTimeout(500);
 ok(await p.locator('[data-a=finish]').count()===1,'po ponownym otwarciu aplikacja wraca do trwającego treningu');
 ok(await p.locator('.set.done').count()===2,'zrobione serie przetrwały przeładowanie');
 await tap('[data-a=finish]');await p.waitForTimeout(600);
+ok((await p.evaluate(()=>__wl.slice(-1)[0]))==='rel','po treningu blokada ekranu zwolniona');
 ok((await p.locator('#sheet h2').innerText())==='Trening zapisany'&&(await p.locator('#sheet .stat').innerText()).includes('serie'),'po treningu podsumowanie: czas, serie, objętość');await shot('08c-summary');
 // 7. localStorage wyczyszczony -> dane wracają z IndexedDB
 await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(700);

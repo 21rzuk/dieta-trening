@@ -97,6 +97,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .exf button{flex:1;min-height:44px;color:var(--mut);font-size:14px;font-weight:600}
 .rest{position:fixed;left:0;right:0;bottom:calc(64px + var(--sb));z-index:5;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px}
 .rest b{font-size:28px;flex:1}
+.rest #restp{position:absolute;left:0;top:0;height:3px;background:var(--accink);transition:width 1s linear}
 .rest button{min-height:44px;padding:0 14px;font-weight:600}
 /* nav */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:var(--sb)}
@@ -129,6 +130,7 @@ svg.ch text{font:12px Barlow,sans-serif;fill:var(--mut)}
 .row.qa{padding:0;gap:0}.row.qa .qx{flex:1;display:block;text-align:left;padding:10px 4px 10px 14px;min-height:48px}
 .qadd{margin-right:6px;color:var(--accink)}.qadd.done{color:var(--p)}
 .ib:disabled{opacity:.3;cursor:default}
+.chk{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:15px;color:var(--ink)}.chk input{width:22px;height:22px;min-height:22px;flex:none;margin:0;accent-color:var(--acc)}
 .edx{margin-top:8px;padding:8px;border-radius:14px;background:var(--card)}
 .edr{display:flex;align-items:center;gap:6px;margin-top:6px}.edr input{width:60px;text-align:center;padding-inline:4px}.edr input+span+input{width:84px}.edr span{color:var(--mut);font-weight:600}.edr i{flex:1}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -148,7 +150,7 @@ svg.ch text{font:12px Barlow,sans-serif;fill:var(--mut)}
 </head>
 <body>
 <main id="v"></main>
-<div class="rest" id="rest" hidden><span>Przerwa</span><b class="num" id="restt"></b><button data-a="restAdd">+30 s</button><button data-a="restSkip">Pomiń</button></div>
+<div class="rest" id="rest" hidden><i id="restp"></i><span>Przerwa</span><b class="num" id="restt"></b><button data-a="restAdd">+30 s</button><button data-a="restSkip">Pomiń</button></div>
 <nav id="nav"></nav>
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>
@@ -439,8 +441,8 @@ const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.5.0';
-const DEF={kcal:2500,p:160,f:80,c:280,rest:90,restM:150,promo:1};
+const VER='1.5.1';
+const DEF={kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1,promo:1};
 let S={settings:{...DEF},days:{},foods:{},routines:{},workouts:{},savedAt:0};
 const KINDS=['days','foods','routines','workouts'];
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
@@ -468,6 +470,7 @@ let lastDay=today();
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(idbT)flushIdb();stopScan();return}
   if(lastDay!==today()){if(cur===lastDay)cur=today();lastDay=today();softRender()}
+  if(restEnd>Date.now()&&active())wake(true); // iOS zwalnia blokadę ekranu, gdy aplikacja schodzi w tło
 });
 addEventListener('pagehide',()=>{if(idbT)flushIdb()});
 
@@ -632,13 +635,16 @@ function render(){
   $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym],['postep','Postęp',IC.chart]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');
   tick();
 }
-let restEnd=+lsGet('fit.rest')||0,actx=null,resting=false;
+let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
+async function wake(on){ // w czasie przerwy ekran nie gaśnie, więc odliczanie zostaje na wierzchu (iOS 18.4+ także w aplikacji z ekranu początkowego)
+  try{if(on&&S.settings.awake!==0&&'wakeLock' in navigator&&!document.hidden){if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}
+    else if(!on&&wl){const w=wl;wl=null;await w.release()}}catch(e){wl=null}}
 function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.35)}catch(e){}}
 function tick(){
   const a=active(),el=$('#el');if(a&&el){const s=Math.floor((Date.now()-a.start)/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
   const left=Math.ceil((restEnd-Date.now())/1000),rb=$('#rest');
-  if(left>0&&a){rb.hidden=false;$('#restt').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}else{rb.hidden=true;if(resting&&a&&restEnd)beep()}
-  resting=left>0&&!!a;document.body.classList.toggle('resting',resting);
+  if(left>0&&a){rb.hidden=false;$('#restt').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#restp').style.width=(restLen>0?Math.max(0,Math.min(100,(restEnd-Date.now())/restLen*100)):0)+'%'}else{rb.hidden=true;if(resting&&a&&restEnd)beep()}
+  resting=left>0&&!!a;document.body.classList.toggle('resting',resting);if(!resting&&wl)wake(false);
 }
 setInterval(tick,1000);
 
@@ -918,7 +924,7 @@ const A={
     if(!s.done&&!num(s.r))return toast('Wpisz liczbę powtórzeń');
     const pr=!s.done&&num(s.w)>0&&best(e.name,w.id)>0&&e1(num(s.w),num(s.r))>Math.max(best(e.name,w.id),...e.sets.filter(x=>x.done).map(x=>e1(num(x.w),num(x.r))),0)+.01;
     s.done=!s.done;put('workouts',w.id);
-    if(s.done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}restEnd=Date.now()+(MAIN.test(e.name)?S.settings.restM||150:S.settings.rest)*1000;lsSet('fit.rest',restEnd);if(pr)toast('Nowy rekord: '+e.name)}
+    if(s.done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}restLen=(MAIN.test(e.name)?S.settings.restM||150:S.settings.rest)*1000;restEnd=Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);wake(true);if(pr)toast('Nowy rekord: '+e.name)}
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render()},
   setAdd(d){const w=active(),e=w.ex[+d.e],l=e.sets[e.sets.length-1];e.sets.push({w:l?l.w:'',r:l?l.r:'',done:false});put('workouts',w.id);render()},
   setDel(d){const w=active(),e=w.ex[+d.e];e.sets.pop();put('workouts',w.id);render()},
@@ -937,12 +943,12 @@ const A={
   histAll(){sheet('Historia treningów',`<div class="card">${wsorted().filter(w=>w.end).map(wrow).join('')}</div>`)},
   showW(d){const w=S.workouts[d.id];sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.imp?'przepisane z notatek':r((w.end-w.start)/60000)+' min'}</p><div class="card">${w.ex.map(e=>`<div class="row"><div>${esc(e.name)}<small>${e.sets.map(s=>tg(e.name,num(s.w),esc(s.r))).join(' · ')}</small></div></div>`).join('')}</div><button class="btn sec2 wide" style="margin-top:12px" data-a="delW" data-id="${esc(w.id)}">Usuń trening</button>`)},
   delW(d){const w=S.workouts[d.id];del('workouts',w.id);close();render();toast('Usunięto trening',()=>{S.workouts[w.id]=w;put('workouts',w.id);render()})},
-  restAdd(){restEnd+=30000;lsSet('fit.rest',restEnd);tick()},
-  restSkip(){restEnd=0;lsSet('fit.rest',0);tick()},
+  restAdd(){restEnd+=30000;restLen+=30000;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);tick()},
+  restSkip(){restEnd=0;lsSet('fit.rest',0);tick();wake(false)},
   // postęp i ustawienia
   saveW(){const v=num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');day(today(),1).weight=v;put('days',today());render();toast('Waga zapisana')},
   settings(){const g=S.settings,nd=Object.values(S.days).filter(d=>d.items.length||d.weight).length,nw=Object.values(S.workouts).filter(w=>w.end).length;
-    sheet('Ustawienia',`<p class="cap" style="padding-left:0">Dzienne cele</p><div class="g4"><div><label for="sk">kcal</label><input id="sk" inputmode="numeric" value="${esc(g.kcal)}"></div><div><label for="sp">Białko</label><input id="sp" inputmode="numeric" value="${esc(g.p)}"></div><div><label for="sf">Tłuszcz</label><input id="sf" inputmode="numeric" value="${esc(g.f)}"></div><div><label for="sc">Węgl.</label><input id="sc" inputmode="numeric" value="${esc(g.c)}"></div></div><div class="chips"><button data-a="kcalFromMacros">Policz kcal z makro</button></div><p class="cap" style="padding:14px 0 0">Przerwa między seriami, w sekundach</p><div class="g2"><div><label for="srm">Ciężkie (ława, przysiad)</label><input id="srm" inputmode="numeric" value="${esc(g.restM)}"></div><div><label for="sr">Pozostałe ćwiczenia</label><input id="sr" inputmode="numeric" value="${esc(g.rest)}"></div></div><button class="btn wide" style="margin-top:14px" data-a="saveS">Zapisz</button>
+    sheet('Ustawienia',`<p class="cap" style="padding-left:0">Dzienne cele</p><div class="g4"><div><label for="sk">kcal</label><input id="sk" inputmode="numeric" value="${esc(g.kcal)}"></div><div><label for="sp">Białko</label><input id="sp" inputmode="numeric" value="${esc(g.p)}"></div><div><label for="sf">Tłuszcz</label><input id="sf" inputmode="numeric" value="${esc(g.f)}"></div><div><label for="sc">Węgl.</label><input id="sc" inputmode="numeric" value="${esc(g.c)}"></div></div><div class="chips"><button data-a="kcalFromMacros">Policz kcal z makro</button></div><p class="cap" style="padding:14px 0 0">Przerwa między seriami, w sekundach</p><div class="g2"><div><label for="srm">Ciężkie (ława, przysiad)</label><input id="srm" inputmode="numeric" value="${esc(g.restM)}"></div><div><label for="sr">Pozostałe ćwiczenia</label><input id="sr" inputmode="numeric" value="${esc(g.rest)}"></div></div><label class="chk"><input type="checkbox" id="saw"${g.awake!==0?' checked':''}>Ekran nie gaśnie w czasie przerwy</label><button class="btn wide" style="margin-top:14px" data-a="saveS">Zapisz</button>
 <div class="card nag" style="margin-top:18px"><b>Twoje dane</b><p class="cap" style="padding:4px 0 0">${store.ok?'Zapisują się w tym urządzeniu od razu po każdej zmianie.':'Uwaga: zapis w pamięci urządzenia teraz nie działa. Zrób kopię do pliku.'} Masz ${pl(nd,'dzień','dni','dni')} z wpisami, ${pl(nw,'trening','treningi','treningów')} i ${pl(Object.keys(S.foods).length,'własny produkt','własne produkty','własnych produktów')}. Ostatni zapis: ${S.savedAt?ago(S.savedAt):'jeszcze nic nie wpisano'}.</p><p class="cap" style="padding:6px 0 0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}. Przyda się, gdy zmienisz telefon albo usuniesz ikonę aplikacji.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn sec2" data-a="imp">Wczytaj kopię</button></div></div>${aiCard()}<div class="btns" style="margin-top:12px">${g.promo?'<button class="btn sec2" data-a="promos">Promocje z gazetek</button>':'<button class="btn sec2" data-a="promoOn">Pokazuj promocje w Diecie</button>'}</div><p class="cap" style="padding:12px 0 0">Wersja ${VER}. Baza produktów: Open Food Facts, licencja ODbL.</p>`)},
   ai(){if(aiBusy)return toast('Jeszcze liczę poprzedni posiłek');const cfg=aiCfg();
     if(!cfg.key)return sheet('Zdjęcie lub opis',`<p class="cap" style="padding-left:0">Tu Claude policzy makro ze zdjęcia talerza albo z opisu, np. „2 jajka sadzone i 2 kromki chleba”. Działa na Twoim kluczu API: płacisz tylko za użycie, zwykle kilka centów za posiłek.</p><button class="btn wide" data-a="settings">Wpisz klucz w Ustawieniach</button>`);
@@ -964,7 +970,7 @@ const A={
     lsSet('fit.ai',JSON.stringify(o));close();toast('Zapisano. Makro policzysz w Diecie, w Dodaj.')},
   aiForget(){try{localStorage.removeItem('fit.ai')}catch(e){}close();toast('Klucz usunięty z telefonu')},
   kcalFromMacros(){$('#sk').value=r(num($('#sp').value)*4+num($('#sc').value)*4+num($('#sf').value)*9)},
-  saveS(){const k=num($('#sk').value);if(k<500)return toast('Cel kalorii wygląda na za niski');Object.assign(S.settings,{kcal:r(k),p:r(num($('#sp').value)),f:r(num($('#sf').value)),c:r(num($('#sc').value)),rest:Math.max(10,r(num($('#sr').value))||90),restM:Math.max(10,r(num($('#srm').value))||150)});put('settings','main');close();render()},
+  saveS(){const k=num($('#sk').value);if(k<500)return toast('Cel kalorii wygląda na za niski');Object.assign(S.settings,{kcal:r(k),p:r(num($('#sp').value)),f:r(num($('#sf').value)),c:r(num($('#sc').value)),rest:Math.max(10,r(num($('#sr').value))||90),restM:Math.max(10,r(num($('#srm').value))||150),awake:$('#saw').checked?1:0});put('settings','main');close();render()},
   nagLater(){S.nagAt=Date.now()+3*864e5;persist();render()},
   async backup(){
     const json=JSON.stringify(S),name='dieta-trening-'+today(),done=()=>{S.backupAt=Date.now();persist();close();render();toast('Kopia gotowa. Trzymaj ją w Plikach albo na dysku.')};
@@ -1001,7 +1007,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){e.target.blur();A.online()}else if(e.target.id==='code')A.codeGo()});
 document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.f)e.target.select&&e.target.select()});
-tab=active()?'trening':'dieta';render();loadPromo();
+tab=active()?'trening':'dieta';render();loadPromo();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadPromo()});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

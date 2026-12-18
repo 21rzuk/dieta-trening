@@ -46,6 +46,12 @@ reset([W(-7, ROW, four(30, 7))]); t = T(ROW, '8-12');
 ok(eq(t, 30, 8, 'powt'), 'tuż poniżej zakresu: 30×7 → 30×8 (' + show(t) + ')');
 reset([W(-7, ROW, four(30, 4))]); t = T(ROW, '8-12');
 ok(eq(t, 25, 8, 'zakres'), 'daleko poniżej zakresu: 30×4 → 25×8, ten sam szacowany maks (' + show(t) + ')');
+// 1c. własny krok ciężaru dla ćwiczenia (settings.stp), np. wyciąg z płytkami co 5 kg
+const CAB = 'Prostowanie ramion na wyciągu', c12 = [[25, 12], [25, 12], [25, 12]];
+reset([W(-7, CAB, c12)]); t = T(CAB, '10-12');
+ok(eq(t, 26.25, 10, 'ciezar'), 'wyciąg domyślnie co 1,25 kg: 25×12 → 26,25×10 (' + show(t) + ')');
+reset([W(-7, CAB, c12)], { settings: { stp: { [A.nz(CAB)]: 5 } } }); t = T(CAB, '10-12');
+ok(eq(t, 30, 10, 'ciezar'), 'własny krok 5 kg: 25×12 → 30×10 (' + show(t) + ')');
 // 2. odbudowa w głównym ćwiczeniu: rekord 120×5 sprzed 3 miesięcy, teraz 100×6
 reset([W(-90, BENCH, four(120, 5), null, 1), W(-7, BENCH, four(100, 6))]); t = T(BENCH, '5-8');
 ok(eq(t, 102.5, 6, 'odbudowa'), 'odbudowa formy: 100×6 przy rekordzie 120×5 → 102,5×6 (' + show(t) + ')');

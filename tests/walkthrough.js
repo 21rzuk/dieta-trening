@@ -156,6 +156,13 @@ await tap('[data-a=wUndo]');ok(await p.locator('[data-a=finish]').count()===1&&a
 await tap('[data-a=finish]');await p.waitForTimeout(300);await tap('[data-a=close]');await tap('[data-a=start][data-id]');
 ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5','po komplecie powtórzeń aplikacja proponuje 2,5 kg więcej i dół zakresu');
 ok(await p.locator('.ex p.up').count()===1,'podpowiedź o dołożeniu ciężaru jest widoczna tylko przy tym ćwiczeniu');await shot('12-progression');
+// krok ciężaru dla ćwiczenia (np. wyciąg z płytkami co 5 kg): cel na dziś przelicza się od razu, Domyślny wraca
+const nb0=s=>s.replace(/\u00a0/g,' ');
+await p.locator('[data-a=exMenu][data-e="0"]').click();ok(nb0(await p.locator('#sheet [data-a=exStep]').textContent())==='Krok ciężaru: 2,5 kg','menu ćwiczenia: krok ciężaru (ława domyślnie 2,5 kg)');
+await tap('#sheet [data-a=exStep]');await p.locator('#sheet [data-a=exStepSet][data-n="5"]').click();await p.waitForTimeout(150);
+ok((await p.locator('input[data-f=w]').first().inputValue())==='105'&&(await p.locator('input[data-f=w]').nth(3).inputValue())==='105'&&nb0(await p.locator('.ex p.up').first().textContent()).includes('105 kg × 5'),'krok 5 kg: cel na dziś od razu 105 kg × 5 we wszystkich seriach');
+await p.locator('[data-a=exMenu][data-e="0"]').click();await tap('#sheet [data-a=exStep]');await shot('12f-step');await p.locator('#sheet [data-a=exStepSet][data-n="0"]').click();await p.waitForTimeout(150);
+ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&await p.evaluate(()=>Object.keys(JSON.parse(localStorage['fit.v1']).settings.stp||{}).length)===0,'Domyślny krok: cel znowu 102,5 kg');
 const nb=s=>s.replace(/\u00a0/g,' '),wu=async()=>nb(await p.locator('#wu0').textContent()),setRow=i=>p.locator('.ex').first().locator('.set:not(.sethead)').nth(i);
 ok(await p.locator('#wu0').isVisible()&&await wu()==='Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).','pod ławką rozgrzewka i ciężar na stronę gryfu (102,5 kg)');
 ok(await p.locator('.set.nx').count()===1&&await setRow(0).evaluate(e=>e.classList.contains('nx')),'następna seria do zrobienia jest wyróżniona');
@@ -176,6 +183,17 @@ const top=await p.locator('.ex').nth(1).evaluate(e=>e.getBoundingClientRect().to
 // notatka do ćwiczenia zostaje przy nim
 await p.locator('[data-a=exMenu][data-e="1"]').click();await tap('[data-a=exNote]');await p.fill('#exn','chwyt na szerokość barków');await tap('[data-a=exNoteSave]');await p.waitForTimeout(150);
 ok((await p.locator('.ex').nth(1).locator('p.nt').textContent())==='Notatka: chwyt na szerokość barków','notatka do ćwiczenia widoczna pod celem');
+// przerwa ustawiona dla jednego ćwiczenia zostaje zapamiętana, "Jak w Ustawieniach" ją kasuje
+const rxs=()=>p.evaluate(()=>JSON.stringify(JSON.parse(localStorage['fit.v1']).settings.rx||{}));
+await p.locator('[data-a=exMenu][data-e="1"]').click();const rl0=nb(await p.locator('#sheet [data-a=exRest]').textContent());await tap('#sheet [data-a=exRest]');
+ok(await p.locator('#sheet [data-a=exRestSet][aria-pressed=true]').count()===1,'arkusz przerwy pokazuje obecną przerwę ćwiczenia ('+rl0+')');
+await p.locator('#sheet [data-a=exRestSet][data-n="180"]').click();await p.waitForTimeout(150);
+await p.locator('[data-a=tick][data-e="1"][data-s="0"]').click();
+ok(/^"[^"]+":180}$/.test((await rxs()).slice(1))&&/^(3:00|2:59)$/.test(await p.locator('#restt').textContent()),'przerwa 3:00 dla ćwiczenia zapisana i użyta po jego serii');
+await p.locator('[data-a=tick][data-e="1"][data-s="0"]').click();
+await p.locator('[data-a=exMenu][data-e="1"]').click();ok(nb(await p.locator('#sheet [data-a=exRest]').textContent())==='Przerwa po serii: 3:00','menu ćwiczenia pokazuje jego przerwę');
+await tap('#sheet [data-a=exRest]');await shot('12e-rest-per-exercise');await p.locator('#sheet [data-a=exRestSet][data-n="0"]').click();await p.waitForTimeout(150);
+ok((await rxs())==='{}','Jak w Ustawieniach: własna przerwa ćwiczenia usunięta');
 // gdy wszystko zrobione: karta z Zakończ trening, a po ostatniej serii ekran sam do niej przewija
 for(let i=0;i<4;i++){await p.locator('[data-a=exMenu][data-e="1"]').click();await tap('[data-a=exDel]');await p.waitForTimeout(100)}
 ok(await p.locator('.fin').count()===1&&(await p.locator('.fin').textContent()).includes('Wszystkie serie zrobione'),'po ostatniej serii karta Wszystkie serie zrobione');
@@ -226,6 +244,33 @@ const cws=await p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).
 ok(cws==='Basen:45:0,Basen:50:1500'&&await p.locator('.row',{hasText:'Dziś basen?'}).count()===0,'basen zapisany (50 min, 1500 m), przypomnienie znika');
 await tap('[data-t=trening]');ok((await p.locator('[data-a=showW]',{hasText:'Basen'}).first().textContent()).replace(/\u00a0/g,' ').includes('50 min · 1500 m')&&(await p.locator('.row',{hasText:'Basen albo cardio'}).textContent()).includes('zrobione w tym tyg.'),'basen w historii i na liście planów');
 await tap('[data-t=postep]');ok(await p.locator('.cal i.c').count()>=1&&(await p.locator('.stat').first().textContent()).replace(/\u00a0/g,' ').includes('i 1 × basen'),'basen w kalendarzu Regularności i w liczniku tygodnia');await shot('19-regularity-cardio');
+// 11c. Ustawienia: ekran nie gaśnie przez cały trening, nie tylko w przerwie
+await tap('[data-t=trening]');await tap('[data-a=settings]');ok(await p.locator('#saw option').count()===3&&(await p.inputValue('#saw'))==='1','Ustawienia: ekran w czasie treningu, domyślnie nie gaśnie w przerwie');
+await p.selectOption('#saw','2');await tap('[data-a=saveS]');const wl0=await p.evaluate(()=>__wl.length);
+await tap('[data-a=start][data-id]');await p.waitForTimeout(1300);ok((await p.evaluate(n=>__wl.slice(n).join(','),wl0))==='req:screen','opcja "przez cały trening": ekran nie gaśnie od startu, jeszcze przed pierwszą przerwą');
+await tap('[data-a=cancelW]');await p.waitForTimeout(1300);ok((await p.evaluate(()=>__wl.slice(-1)[0]))==='rel','po porzuceniu treningu ekran znowu może zgasnąć');
+await tap('[data-a=settings]');await p.selectOption('#saw','1');await tap('[data-a=saveS]');
+// 11d. plan, którego dzień w tym tygodniu minął bez treningu: "do nadrobienia" na liście planów, a w wolny dzień w Diecie (zegar: środa)
+const ctx3=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme});await ctx3.clock.setFixedTime(new Date(2026,11,16,10,0,0));
+const p3=await ctx3.newPage();p3.on('pageerror',e=>errs.push('PAGEERR3 '+e.message));await p3.goto(URL0);await p3.waitForTimeout(400);
+const R3=(id,name,d)=>({id,name,d,u:1,ex:[{name:'Wiosłowanie sztangą',sets:3,reps:'6-10'},{name:'Face pull',sets:3,reps:'12-15'}]}),mon=new Date(2026,11,14,18).getTime();
+const imp3=async o=>{await p3.locator('[data-a=settings]').first().click();await p3.locator('[data-a=imp]').click();await p3.fill('#imt',JSON.stringify(o));await p3.locator('[data-a=impGo]').click();await p3.waitForTimeout(300)};
+await imp3({routines:{r1:R3('r1','Push',1),r2:R3('r2','Pull',2),r3:R3('r3','Nogi',5)},workouts:{w1:{id:'w1',date:'2026-12-14',start:mon,end:mon+36e5,name:'Push',u:1,ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'100',r:'6',done:true}]}]}}});
+const td3=p3.locator('.row',{hasText:'Do nadrobienia: Pull'});ok(await td3.count()===1&&(await td3.textContent()).replace(/\u00a0/g,' ').includes('z wtorku · 2 ćwiczenia'),'w wolny dzień Dieta podpowiada plan, który w tym tygodniu przepadł (Pull z wtorku)');await p3.screenshot({path:`${OUT}/${scheme}-20-missed-diet.png`});
+await p3.locator('[data-t=trening]').click();const rw3=n=>p3.locator('.row',{has:p3.locator('[data-a=start]'),hasText:n}).textContent();
+ok((await rw3('Pull')).includes('do nadrobienia')&&(await rw3('Push')).includes('zrobiony w tym tyg.')&&!(await rw3('Nogi')).includes('do nadrobienia'),'lista planów: Pull do nadrobienia, Push zrobiony, Nogi jeszcze przed nami');await p3.screenshot({path:`${OUT}/${scheme}-20b-missed-plans.png`});
+await p3.locator('[data-t=dieta]').click();await td3.locator('[data-a=startT]').click();ok((await p3.locator('.band h1').textContent()).includes('Pull'),'Start przy planie do nadrobienia uruchamia ten trening');await p3.locator('[data-a=cancelW]').click();
+const tue=new Date(2026,11,15,18).getTime();await imp3({workouts:{w2:{id:'w2',date:'2026-12-15',start:tue,end:tue+36e5,name:'Plecy i barki',u:1,ex:[{name:'Wiosłowanie sztangą',sets:[{w:'60',r:'8',done:true}]}]}}});
+await p3.locator('[data-t=dieta]').click();ok(await td3.count()===0,'trening tego dnia pod inną nazwą też się liczy: nic do nadrobienia');
+await ctx3.close();
+// 11e. zapomniane Zakończ: trening bez ruchu od 4 godzin zapisuje się sam z godziną ostatniej serii; Cofnij zostawia go otwartego
+const t5=Date.now()-5*36e5;await tap('[data-a=settings]');await tap('[data-a=imp]');
+await p.fill('#imt',JSON.stringify({workouts:{st1:{id:'st1',date:D(0),start:t5-36e5,name:'Pull',u:Date.now(),ex:[{name:'Wiosłowanie sztangą',sets:[{w:'60',r:'8',done:true,t:t5-18e5},{w:'60',r:'8',done:true,t:t5},{w:'60',r:'8',done:false}]}]}}}));await tap('[data-a=impGo]');await p.waitForTimeout(300);
+await p.reload();await p.waitForTimeout(700);const st=await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).workouts.st1);
+ok(st&&st.end===t5+12e4&&st.ex[0].sets.length===2&&(await p.locator('#toast').textContent()).includes('Zapisany niezakończony trening Pull, ostatnia seria')&&await p.locator('[data-a=finish]').count()===0,'zapomniane Zakończ: po 4 godzinach trening zapisany z godziną ostatniej serii, bez niezrobionej serii');await shot('21-stale-saved');
+await tap('#toast button');await p.waitForTimeout(200);ok(await p.locator('[data-a=finish]').count()===1&&await p.locator('.set.done').count()===2,'Cofnij przywraca otwarty trening');
+await p.reload();await p.waitForTimeout(600);ok(await p.locator('[data-a=finish]').count()===1,'po Cofnij trening zostaje otwarty także po ponownym otwarciu aplikacji');
+await tap('[data-a=finish]');await p.waitForTimeout(300);ok((await p.locator('#sheet .stat b').first().textContent())==='62'&&!('keep' in await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).workouts.st1)),'Zakończ długo po ostatniej serii: czas treningu liczony do niej (62 min)');await tap('[data-a=close]');
 // 12. makro ze zdjęcia lub opisu (Claude podstawiony)
 await tap('[data-t=dieta]');await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');
 ok(await p.locator('#sheet [data-a=settings]').count()===1,'AI bez klucza: arkusz kieruje do Ustawień');await tap('#sheet [data-a=settings]');

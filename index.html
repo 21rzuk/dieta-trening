@@ -97,6 +97,11 @@ label{display:block;font:700 13px var(--cond);color:var(--mut);margin:12px 0 5px
 .sethead{font:700 12px var(--cond);color:var(--mut);margin-bottom:2px;text-transform:uppercase;letter-spacing:.1em}
 .sethead span{font:inherit;color:inherit}
 .ex p.up{color:var(--ink);font-weight:700;border-left:4px solid var(--ink);padding-left:8px}
+.ex p.wu{margin:-2px 0 8px}
+.set.nx>span{color:var(--ink)}.set.nx .ok{border-width:2.5px}.set.nx .ok svg{stroke:var(--ink)}
+.ewx{margin:12px 0 0}
+.rest.end{background:var(--ink);color:var(--bg)}.rest.end b{animation:fl .5s steps(1) 6}@keyframes fl{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.rest.end b{animation:none}}
 .now{color:var(--ink);font-weight:700}
 .pk{padding:7px 0;border-top:1px solid var(--line)}.pk small{display:block;color:var(--mut);font-size:13px}
 .exf{display:flex;gap:4px}
@@ -163,7 +168,7 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 </head>
 <body>
 <main id="v"></main>
-<div class="rest" id="rest" hidden><i id="restp"></i><span>Przerwa</span><b class="num" id="restt"></b><button data-a="restAdd">+30 s</button><button data-a="restSkip">Pomiń</button></div>
+<div class="rest" id="rest" hidden><i id="restp"></i><span id="restl">Przerwa</span><b class="num" id="restt"></b><button data-a="restAdd">+30 s</button><button data-a="restSkip">Pomiń</button></div>
 <nav id="nav"></nav>
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>
@@ -437,7 +442,12 @@ const goalTxt=(n,reps)=>n+' × '+String(reps).replace(/\s*-\s*/,'–');
    1. Odbudowa: w głównych ćwiczeniach, dopóki szacowany maks jest poniżej 90% rekordu, co tydzień +STEP kg przy tych samych
       powtórzeniach (+2×STEP, gdy jesteś poniżej 80%).
    2. Potem podwójna progresja: +1 powtórzenie co tydzień do górnej granicy zakresu, potem +STEP kg i powrót na dół zakresu.
-   3. Dwa treningi z rzędu bez celu: lżejszy tydzień (90% ciężaru). Przerwa dłuższa niż 6 tygodni: start od 90% ostatniego ciężaru. */
+      Poniżej zakresu najpierw powtórzenia; daleko poniżej (o 3 i więcej) ciężar przelicza się na dół zakresu (ten sam maks).
+      Odbudowa czeka, dopóki w 4 ostatnich treningach był chybiony cel albo lżejszy tydzień.
+   3. Cel niezrobiony: następnym razem ten sam cel. Dwa razy z rzędu bez celu: lżejszy tydzień (90% ciężaru; przy samej masie
+      ciała 2 powtórzenia mniej), a po nim powrót do ciężaru sprzed niego (po drugim lżejszym tygodniu w krótkim czasie o krok niżej).
+   4. Przerwa dłuższa niż 6 tygodni: start od 90% ostatniego ciężaru.
+   Cel zapisuje się w ćwiczeniu treningu (tw, tr, why), więc silnik wie, co było zadane i czy wyszło. */
 const STEPS=[[/^Wznosy bokiem$/,1],[/Face pull|Prostowanie ramion|Rozpiętki na bramie|Wznosy bokiem na wyciągu|Narciarz|Odwrotne/,1.25]];
 const stepFor=n=>{for(const[re,v]of STEPS)if(re.test(n))return v;return STEP};
 const MAIN=/ławce|skosie|OHP|Przysiad ze|Martwy|Wiosłowanie sztangą|Podciąganie na drążku|(hantli|sztangi) siedząc/; // ciężkie wielostawowe: odbudowa formy i dłuższa przerwa
@@ -446,6 +456,13 @@ const fl=(x,st)=>Math.max(0,Math.floor(x/st+1e-9)*st),kg=x=>String(Math.round(x*
 const BWX=/Podciąganie|poręczach|Dipy/;
 const bw=()=>{const k=Object.keys(S.days).filter(k=>num(S.days[k].weight)>0).sort().pop();return k?num(S.days[k].weight):0};
 const ld=n=>BWX.test(n)?(bw()||null):0; // null: ćwiczenie z masą ciała, a wagi ciała jeszcze nie ma
+// Sztanga olimpijska (gryf 20 kg): pod ciężarem roboczym podpowiedź, ile założyć na stronę, a w głównych bojach rozgrzewka.
+const BAR=/sztang|OHP|martwy ciąg|hip thrust/i,NOBAR=/T-sztang|łaman|\bEZ\b|[Uu]ginanie/; // uginanie: zwykle stałe sztangielki albo łamana
+function warm(n,w){ // tekst pod ćwiczeniem: rozgrzewka (50%, 70%, 85% w dół do 2,5 kg) i ciężar na stronę gryfu; '' gdy nie dotyczy
+  if(!(w>20)||!BAR.test(n)||NOBAR.test(n))return'';
+  const side='Na stronę gryfu: '+kg((w-20)/2)+'\u00a0kg.';if(!MAIN.test(n)||w<40)return side;
+  const L=[['gryf',10]];let p=20;for(const[f,rp]of[[.5,5],[.7,3],[.85,2]]){const x=fl(w*f,2.5);if(x>p&&x<w){L.push([kg(x),rp]);p=x}}
+  return'Rozgrzewka: '+L.map(([a,b])=>a+'\u00a0×\u00a0'+b).join(', ')+'. '+side}
 const tg=(n,w,rp)=>((w>0?(BWX.test(n)?'+':'')+kg(w)+' kg':'masa ciała')+' × '+rp).replace(/ /g,'\u00a0'),tgs=(n,w,rp)=>(w>0?(BWX.test(n)?'+':'')+kg(w)+' × '+rp:rp+' powt.').replace(/ /g,'\u00a0');
 
 const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
@@ -454,7 +471,7 @@ const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.7.0';
+const VER='1.8.0';
 const DEF={kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1,promo:1};
 let S={settings:{...DEF},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:0};
 const KINDS=['days','foods','routines','workouts','favs'];
@@ -563,10 +580,11 @@ function progCard(){
 }
 function vWorkout(w){
   let h=`<div class="band"><div class="bar"><h1 style="text-align:left;padding-left:4px">${esc(w.name)}<small><span id="el"></span> · zrobione serie: ${w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0)}</small></h1><button class="btn" style="background:#fff;color:#000;border-color:#fff" data-a="finish">Zakończ</button></div></div>`;
+  let nx=null;w.ex.some((e,ei)=>{const si=e.sets.findIndex(s=>!s.done);if(si<0)return false;nx=ei+':'+si;return true}); // następna seria do zrobienia
   w.ex.forEach((e,ei)=>{
-    const l=lastSets(e.name,w.id);
-    h+=`<div class="ex"><h3><span>${esc(e.name)}</span><button class="ib" data-a="exMenu" data-e="${ei}" aria-label="Opcje ćwiczenia">${IC.dots}</button></h3><p>${e.goal?'Cel: '+esc(e.goal)+' · ':''}${l?'Ostatnio: '+l.map(s=>(num(s.w)>0?(BWX.test(e.name)?'+':'')+kg(num(s.w))+'×':'')+esc(s.r)).join(', '):'Pierwszy raz w dzienniku'}</p>${e.note?`<p class="up">${esc(e.note)}</p>`:''}<div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>powt.</span><span></span></div>`+
-      e.sets.map((s,si)=>`<div class="set${s.done?' done':''}"><span>${si+1}</span><input inputmode="decimal" aria-label="${BWX.test(e.name)?'Dociążenie w kg':'Ciężar w kg'}" placeholder="${BWX.test(e.name)?'+kg':'kg'}" value="${esc(s.w)}" data-f="w" data-e="${ei}" data-s="${si}"><input inputmode="numeric" aria-label="Powtórzenia" placeholder="powt." value="${esc(s.r)}" data-f="r" data-e="${ei}" data-s="${si}"><button class="ok" data-a="tick" data-e="${ei}" data-s="${si}" aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button></div>`).join('')+
+    const l=lastSets(e.name,w.id),wu=warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w));
+    h+=`<div class="ex"><h3><span>${esc(e.name)}</span><button class="ib" data-a="exMenu" data-e="${ei}" aria-label="Opcje ćwiczenia">${IC.dots}</button></h3><p>${e.goal?'Cel: '+esc(e.goal)+' · ':''}${l?'Ostatnio: '+l.map(s=>(num(s.w)>0?(BWX.test(e.name)?'+':'')+kg(num(s.w))+'×':'')+esc(s.r)).join(', '):'Pierwszy raz w dzienniku'}</p>${e.note?`<p class="up">${esc(e.note)}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>powt.</span><span></span></div>`+
+      e.sets.map((s,si)=>`<div class="set${s.done?' done':''}${nx===ei+':'+si?' nx':''}"><span>${si+1}</span><input inputmode="decimal" aria-label="${BWX.test(e.name)?'Dociążenie w kg':'Ciężar w kg'}" placeholder="${BWX.test(e.name)?'+kg':'kg'}" value="${esc(s.w)}" data-f="w" data-e="${ei}" data-s="${si}"><input inputmode="numeric" aria-label="Powtórzenia" placeholder="powt." value="${esc(s.r)}" data-f="r" data-e="${ei}" data-s="${si}"><button class="ok" data-a="tick" data-e="${ei}" data-s="${si}" aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button></div>`).join('')+
       `<div class="exf"><button data-a="setAdd" data-e="${ei}">+ seria</button>${e.sets.length>1?`<button data-a="setDel" data-e="${ei}">− seria</button>`:''}</div></div>`;
   });
   h+=`<div class="sec btns"><button class="btn sec2" data-a="exAdd">+ Ćwiczenie</button><button class="btn ghost" data-a="cancelW">Porzuć trening</button></div>`;
@@ -586,30 +604,38 @@ function sessions(name){ // zakończone treningi z tym ćwiczeniem, od najnowsze
     const d=e.sets.filter(s=>s.done&&num(s.r)>0);if(!d.length)continue;
     const mx=Math.max(...d.map(s=>num(s.w))),wk=d.filter(s=>num(s.w)>=mx*.9),cnt={};wk.forEach(s=>{const k=num(s.w);cnt[k]=(cnt[k]||0)+1});
     const ww=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||b-a)[0];
-    out.push({date:w.date,imp:!!w.imp,w:ww,r:Math.min(...wk.filter(s=>num(s.w)===ww).map(s=>num(s.r))),rec:o===null?0:Math.max(0,...d.filter(s=>num(s.r)<=15).map(s=>e1(num(s.w)+o,num(s.r))))})}
+    const rr=Math.min(...wk.filter(s=>num(s.w)===ww).map(s=>num(s.r))),sc=(w,r)=>w+(o||0)>0?e1(w+(o||0),r):r;
+    out.push({date:w.date,imp:!!w.imp,w:ww,r:rr,rec:o===null?0:Math.max(0,...d.filter(s=>num(s.r)<=15).map(s=>e1(num(s.w)+o,num(s.r)))),
+      ...(e.tr!=null?{tw:e.tw,tr:e.tr,why:e.why,miss:sc(ww,rr)<sc(e.tw,e.tr)-1e-6}:{})})}
   return out;
 }
-function adv(st,lo,hi,step,rec,main,o=0,nw=false){ // jeden tydzień do przodu; o: waga ciała przy podciąganiu; nw: ćwiczenie bez ciężaru
+function adv(st,lo,hi,step,rec,main,o=0,nw=false,nm=''){ // jeden tydzień do przodu; o: waga ciała przy podciąganiu; nw: ćwiczenie bez ciężaru
+  if(st.r<lo){if(st.w>0&&st.r<lo-2){const w=fl(e1(st.w+o,st.r)/(1+lo/30)-o,step);if(w>0)return{w,r:lo,why:'zakres'}} // daleko poniżej zakresu: ten sam szacowany maks na dole zakresu
+    return{w:st.w,r:st.r+1,why:'powt'}} // tuż poniżej zakresu: najpierw powtórzenia
   const e=e1(st.w+o,st.r);
-  if(main&&rec&&st.w+o>0&&e1(st.w+o+step,lo)<rec*.9)return{w:st.w+(e<rec*.8?2*step:step),r:Math.min(Math.max(st.r,lo),hi),why:'odbudowa'};
-  if(st.r<hi)return{w:st.w,r:Math.max(st.r+1,lo),why:'powt'};
+  if(main&&rec&&st.w+o>0&&e1(st.w+o+step,lo)<rec*.9)return{w:st.w+(e<rec*.8?2*step:step),r:Math.min(st.r,hi),why:'odbudowa'};
+  if(st.r<hi)return{w:st.w,r:st.r+1,why:'powt'};
   if(nw)return{w:0,r:hi,why:'trudniej'};
   return{w:st.w+step,r:lo,why:'ciezar'};
 }
 function nextT(name,lo,hi){ // cel na najbliższy trening; null, gdy ćwiczenia nie ma jeszcze w historii
   const ss=sessions(name);if(!ss.length)return null;
-  const step=stepFor(name),main=MAIN.test(name),rec=Math.max(...ss.map(s=>s.rec)),L=ss[0],o=ld(name)||0,nw=L.w<=0&&!BWX.test(name),w90=fl((L.w+o)*.9-o,step);
-  if((Date.now()-pd(L.date))/864e5>42)return{w:w90,r:lo,why:'przerwa',rec,L,o,nw};
-  const miss=(a,b)=>{const t=adv({w:b.w,r:Math.min(b.r,hi)},lo,hi,step,rec,main,o,nw);return a.w<t.w||(a.w===t.w&&a.r<t.r)};
-  if(ss.length>=3&&!ss[0].imp&&!ss[1].imp&&miss(ss[0],ss[1])&&miss(ss[1],ss[2]))return{w:w90,r:lo,why:'lzej',rec,L,o,nw};
-  return{...adv({w:L.w,r:Math.min(L.r,hi)},lo,hi,step,rec,main,o,nw),rec,L,o,nw};
+  const rf=(S.settings.rf||{})[nz(name)],step=stepFor(name),main=MAIN.test(name),rec=Math.max(0,...ss.filter(s=>!rf||s.date>=rf).map(s=>s.rec)),L=ss[0],o=ld(name)||0,nw=L.w<=0&&!BWX.test(name),reb=main&&!ss.slice(0,4).some(s=>s.miss||s.why==='lzej'),base={rec,L,o,nw,rf,reb}; // reb: odbudowa tylko bez niedawnych porażek
+  const lighter=s=>{const w=fl((s.w+o)*.9-o,step);return s.w>0?{w,r:w>0?lo:Math.min(s.r,hi)}:{w:0,r:Math.max(1,Math.min(s.r,hi)-2)}}; // 90% obciążenia; gdy nie ma czego zdjąć, mniej powtórzeń
+  if((Date.now()-pd(L.date))/864e5>42)return{...lighter(L),why:'przerwa',...base};
+  if(L.why==='lzej'){const P=ss.find(s=>s.why!=='lzej')||L,again=ss.slice(1,8).filter(s=>s.why==='lzej').length>0; // po lżejszym tygodniu: powrót do ciężaru sprzed niego
+    return{w:again&&P.w>step?P.w-step:P.w,r:Math.min(Math.max(P.r,lo-2,1),hi),why:'powrot',...base}}
+  const miss=(a,b)=>!a||a.why==='lzej'?false:a.tr!=null?a.miss:!a.imp&&!!b&&!b.imp&&b.tr==null&&(t=>a.w<t.w||(a.w===t.w&&a.r<t.r))(adv({w:b.w,r:Math.min(b.r,hi)},lo,hi,step,rec,main,o,nw,name));
+  if(miss(ss[0],ss[1])&&miss(ss[1],ss[2]))return{...lighter(L),why:'lzej',...base};
+  if(L.miss)return{w:L.tw,r:L.tr,why:'znowu',...base}; // cel nie wyszedł: ten sam cel jeszcze raz
+  return{...adv({w:L.w,r:Math.min(L.r,hi)},lo,hi,step,rec,reb,o,nw,name),...base};
 }
 function plan12(name,lo,hi){
   const t=nextT(name,lo,hi);if(!t)return null;const step=stepFor(name),main=MAIN.test(name),out=[{w:t.w,r:t.r,why:t.why}];let st=out[0];
-  for(let i=1;i<12;i++){st=adv(st,lo,hi,step,t.rec,main,t.o,t.nw);out.push(st)}
+  for(let i=1;i<12;i++){st=adv(st,lo,hi,step,t.rec,i>=4?main:t.reb,t.o,t.nw,name);out.push(st)} // po 4 udanych tygodniach odbudowa wraca
   return{...t,out};
 }
-const WHY={odbudowa:'wracasz do formy, więc więcej kilogramów',powt:'o jedno powtórzenie więcej',ciezar:'komplet powtórzeń, więc więcej kilogramów',lzej:'dwa razy bez celu, więc lżejszy tydzień',przerwa:'po dłuższej przerwie zaczynasz od 90%',trudniej:'górna granica, więc rób wolniej albo trudniejszą wersję'};
+const WHY={odbudowa:'wracasz do formy, więc więcej kilogramów',powt:'o jedno powtórzenie więcej',ciezar:'komplet powtórzeń, więc więcej kilogramów',lzej:'dwa razy z rzędu bez celu, więc lżejszy tydzień',powrot:'po lżejszym tygodniu wracasz do ciężaru sprzed niego',znowu:'ostatnio nie wyszło, więc ten sam cel',zakres:'ciężar przeliczony na powtórzenia z planu',przerwa:'po dłuższej przerwie zaczynasz od 90%',trudniej:'górna granica, więc rób wolniej albo trudniejszą wersję'};
 function routineEx(){ // ćwiczenia z planów, w kolejności dni tygodnia, bez powtórek
   const wk=x=>x.d==null?9:(x.d+6)%7,seen=new Set,out=[];
   for(const x of Object.values(S.routines).sort((a,b)=>wk(a)-wk(b)||(a.o||0)-(b.o||0)))for(const e of x.ex){const k=e.name.trim().toLowerCase();if(!seen.has(k)){seen.add(k);out.push({...range(e.reps),name:e.name,sets:e.sets,day:x.name})}}
@@ -656,8 +682,11 @@ function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.creat
 function tick(){
   const a=active(),el=$('#el');if(a&&el){const s=Math.floor((Date.now()-a.start)/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
   const left=Math.ceil((restEnd-Date.now())/1000),rb=$('#rest');
-  if(left>0&&a){rb.hidden=false;$('#restt').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#restp').style.width=(restLen>0?Math.max(0,Math.min(100,(restEnd-Date.now())/restLen*100)):0)+'%'}else{rb.hidden=true;if(resting&&a&&restEnd)beep()}
-  resting=left>0&&!!a;document.body.classList.toggle('resting',resting);if(!resting&&wl)wake(false);
+  const over=Date.now()-restEnd,end=!(left>0)&&!!a&&restEnd>0&&over<18e4; // po przerwie przez 3 minuty licznik czasu ponad przerwę
+  if(left>0&&a){rb.hidden=false;rb.classList.remove('end');$('#restl').textContent='Przerwa';$('#restt').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#restp').style.width=(restLen>0?Math.max(0,Math.min(100,(restEnd-Date.now())/restLen*100)):0)+'%'}
+  else if(end){rb.hidden=false;rb.classList.add('end');$('#restl').textContent='Koniec przerwy';$('#restt').textContent='+'+Math.floor(over/6e4)+':'+String(Math.floor(over/1e3)%60).padStart(2,'0');$('#restp').style.width='0%';if(resting)beep()}
+  else{rb.hidden=true;rb.classList.remove('end');if(resting&&a&&restEnd)beep()}
+  resting=left>0&&!!a;document.body.classList.toggle('resting',resting||end);if(!resting&&wl)wake(false);
 }
 setInterval(tick,1000);
 
@@ -929,7 +958,9 @@ const A={
   // trening
   prog(d){const e=routineEx().find(e=>same(e.name,d.n)),p=e&&plan12(e.name,e.lo,e.hi);if(!p)return;const w1=week1(e.name),st=stepFor(e.name);
     const set=o=>tg(e.name,o.w,o.r),bwx=BWX.test(e.name);
-    sheet(e.name,`<p class="cap" style="padding-left:0">${esc(e.day)}, ${goalTxt(e.sets,e.lo+'-'+e.hi)}. Ostatnio ${dshort(p.L.date)}: ${set(p.L)}.${p.rec?' Rekord: szacowany maks '+r(p.rec)+'\u00a0kg'+(p.o?' z masą ciała ('+d1(p.o)+'\u00a0kg)':'')+'.':''}${bwx&&!p.o?' Zapisz wagę ciała w Postępie, a policzę też powrót do dawnej formy z obciążeniem.':''}</p><div class="card">${p.out.map((o,i)=>`<div class="row"><div>Tydzień ${i+1}<small>od ${dshort(shift(w1,i*7))}${i?'':' · '+WHY[o.why]}</small></div><b>${set(o)}</b>${o.w+p.o>0&&(!bwx||p.o)?`<em>maks ${r(e1(o.w+p.o,o.r))}</em>`:''}</div>`).join('')}</div><p class="cap" style="padding-left:0">Cel dotyczy wszystkich serii roboczych. Zasada: dopóki wracasz do dawnej formy, co tydzień dokładasz ${kg(st)}\u00a0kg przy tych samych powtórzeniach. Potem co tydzień jedno powtórzenie więcej, a po ${e.hi} powtórzeniach ${kg(st)}\u00a0kg więcej i znowu ${e.lo}. Jeśli dwa razy z rzędu nie zrobisz celu, aplikacja da lżejszy tydzień. Rozpiska przelicza się po każdym treningu, więc zawsze startuje od Twojego ostatniego wyniku.</p>`)},
+    sheet(e.name,`<p class="cap" style="padding-left:0">${esc(e.day)}, ${goalTxt(e.sets,e.lo+'-'+e.hi)}. Ostatnio ${dshort(p.L.date)}: ${set(p.L)}.${p.rec?' Rekord: szacowany maks '+r(p.rec)+'\u00a0kg'+(p.o?' z masą ciała ('+d1(p.o)+'\u00a0kg)':'')+'.':''}${bwx&&!p.o?' Zapisz wagę ciała w Postępie, a policzę też powrót do dawnej formy z obciążeniem.':''}</p><div class="card">${p.out.map((o,i)=>`<div class="row"><div>Tydzień ${i+1}<small>od ${dshort(shift(w1,i*7))}${i?'':' · '+WHY[o.why]}</small></div><b>${set(o)}</b>${o.w+p.o>0&&(!bwx||p.o)?`<em>maks ${r(e1(o.w+p.o,o.r))}</em>`:''}</div>`).join('')}</div><p class="cap" style="padding-left:0">Cel dotyczy wszystkich serii roboczych. Zasada: dopóki wracasz do dawnej formy, co tydzień dokładasz ${kg(st)}\u00a0kg przy tych samych powtórzeniach. Potem co tydzień jedno powtórzenie więcej, a po ${e.hi} powtórzeniach ${kg(st)}\u00a0kg więcej i znowu ${e.lo}. Gdy cel nie wyjdzie, następnym razem jest ten sam, a wracanie do formy zwalnia: przez 4 treningi rosną powtórzenia, nie kilogramy. Dwa razy z rzędu bez celu: lżejszy tydzień, a po nim powrót do ciężaru sprzed niego. Rozpiska przelicza się po każdym treningu, więc zawsze startuje od Twojego ostatniego wyniku.</p>${MAIN.test(e.name)?(p.rf?`<p class="cap" style="padding-left:0">Rekord liczy się od ${dshort(p.rf)}, bez dawnych wyników.</p><button class="btn ghost wide" data-a="recFrom" data-n="${esc(e.name)}" data-on="0">Wróć do dawnego rekordu</button>`:p.rec?`<button class="btn ghost wide" data-a="recFrom" data-n="${esc(e.name)}" data-on="1">Licz rekord od dziś</button><p class="cap" style="padding-left:0;text-align:center">Przyda się po zmianie techniki albo po kontuzji: cele nie będą ciągnąć do dawnych ciężarów.</p>`:''):''}`)},
+  recFrom(d){const k=nz(d.n),rf={...(S.settings.rf||{})};if(d.on==='1')rf[k]=today();else delete rf[k];S.settings.rf=rf;put('settings','main');render();A.prog({n:d.n});
+    toast(d.on==='1'?'Rekord liczy się od dziś':'Wrócił dawny rekord')},
   progAll(){const L=routineEx().map(e=>({...e,p:e.hi>0?plan12(e.name,e.lo,e.hi):null})).filter(e=>e.p);
     sheet('Progres na 12 tygodni',`<div class="card">${L.map(e=>{const z=e.p.out[11];return`<button class="row" data-a="prog" data-n="${esc(e.name)}"><div>${esc(e.name)}<small>${esc(e.day)} · ostatnio ${dshort(e.p.L.date)}: ${tg(e.name,e.p.L.w,e.p.L.r)}</small></div><em>za 12 tyg.<br><b class="now">${tgs(e.name,z.w,z.r)}</b></em></button>`}).join('')}</div>`)},
   presets(){sheet('Gotowe plany',`<p class="cap" style="padding-left:0">Jedna zasada dla każdego planu: kończ serię z zapasem 1 lub 2 powtórzeń. Gdy we wszystkich seriach zrobisz górną liczbę powtórzeń, aplikacja następnym razem sama zaproponuje ${String(STEP).replace('.',',')}\u00a0kg więcej.</p>`+
@@ -947,7 +978,7 @@ const A={
   start(d){const x=d.id&&S.routines[d.id],id=uid();
     // Cel na dziś liczy silnik progresu (nextT) z historii ćwiczenia; bez historii zostaje dół zakresu i pusty ciężar.
     const mk=(name,n,reps)=>{const{lo,hi}=range(reps),t=hi>0?nextT(name,lo,hi):null;
-      return{name,goal:goalTxt(n,reps),...(t?{note:'Cel na dziś: '+tg(name,t.w,t.r)+', '+WHY[t.why]}:{}),
+      return{name,goal:goalTxt(n,reps),...(t?{note:'Cel na dziś: '+tg(name,t.w,t.r)+', '+WHY[t.why],tw:t.w,tr:t.r,why:t.why}:{}),
         sets:[...Array(n)].map(()=>({w:t&&t.w>0?kg(t.w):'',r:t?t.r:(lo||''),done:false}))}};
     S.workouts[id]={id,date:today(),start:Date.now(),name:x?x.name:'Trening',ex:x?x.ex.map(e=>mk(e.name,e.sets,e.reps)):[]};put('workouts',id);render();scrollTo(0,0);if(!x)A.exAdd()},
   tick(d,el){const w=active(),e=w.ex[+d.e],s=e.sets[+d.s];
@@ -971,9 +1002,18 @@ const A={
   wUndo(){const f=wUndoFn;wUndoFn=null;if(f)f()},
   cancelW(){const w=active();del('workouts',w.id);restEnd=0;render();toast('Trening porzucony',()=>{S.workouts[w.id]=w;put('workouts',w.id);render()})},
   histAll(){sheet('Historia treningów',`<div class="card">${wsorted().filter(w=>w.end).map(wrow).join('')}</div>`)},
-  showW(d){const w=S.workouts[d.id];sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.imp?'przepisane z notatek':r((w.end-w.start)/60000)+' min'}</p><div class="card">${w.ex.map(e=>`<div class="row"><div>${esc(e.name)}<small>${e.sets.map(s=>tg(e.name,num(s.w),esc(s.r))).join(' · ')}</small></div></div>`).join('')}</div><button class="btn sec2 wide" style="margin-top:12px" data-a="delW" data-id="${esc(w.id)}">Usuń trening</button>`)},
+  showW(d){const w=S.workouts[d.id];sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.imp?'przepisane z notatek':r((w.end-w.start)/60000)+' min'}</p><div class="card">${w.ex.map(e=>`<div class="row"><div>${esc(e.name)}<small>${e.sets.map(s=>tg(e.name,num(s.w),esc(s.r))).join(' · ')}</small></div></div>`).join('')}</div><div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="editW" data-id="${esc(w.id)}">Popraw serie</button><button class="btn sec2" data-a="delW" data-id="${esc(w.id)}">Usuń trening</button></div>`)},
+  editW(d){const w=S.workouts[d.id];if(!w)return;
+    sheet('Popraw: '+w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)}. Wpisz 0 powtórzeń, żeby usunąć serię. Cele na kolejne treningi przeliczą się od poprawionych wyników.</p>`+
+      w.ex.map((e,ei)=>`<div class="ex ewx"><h3><span>${esc(e.name)}</span></h3><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>powt.</span><span></span></div>${e.sets.map((s,si)=>`<div class="set"><span>${si+1}</span><input inputmode="decimal" aria-label="${esc(e.name)}, seria ${si+1}: ciężar" value="${esc(String(s.w).replace('.',','))}" data-ew="${ei}:${si}:w"><input inputmode="numeric" aria-label="${esc(e.name)}, seria ${si+1}: powtórzenia" value="${esc(s.r)}" data-ew="${ei}:${si}:r"><span></span></div>`).join('')}</div>`).join('')+
+      `<button class="btn wide" style="margin-top:14px" data-a="saveEW" data-id="${esc(w.id)}">Zapisz zmiany</button>`)},
+  saveEW(d){const w=S.workouts[d.id];if(!w)return;const old=JSON.parse(JSON.stringify(w));
+    document.querySelectorAll('[data-ew]').forEach(i=>{const[ei,si,f]=i.dataset.ew.split(':'),x=w.ex[+ei]&&w.ex[+ei].sets[+si];if(x)x[f]=i.value.trim().replace(',','.')});
+    w.ex.forEach(e=>e.sets=e.sets.filter(x=>num(x.r)>0));w.ex=w.ex.filter(e=>e.sets.length);
+    if(!w.ex.length){S.workouts[w.id]=old;return toast('Zostaw choć jedną serię albo usuń cały trening')}
+    put('workouts',w.id);close();render();toast('Zapisano zmiany',()=>{S.workouts[old.id]=old;put('workouts',old.id);render()})},
   delW(d){const w=S.workouts[d.id];del('workouts',w.id);close();render();toast('Usunięto trening',()=>{S.workouts[w.id]=w;put('workouts',w.id);render()})},
-  restAdd(){restEnd+=30000;restLen+=30000;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);tick()},
+  restAdd(){if(restEnd<Date.now()){restEnd=Date.now();restLen=0}restEnd+=30000;restLen+=30000;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);tick()},
   restSkip(){restEnd=0;lsSet('fit.rest',0);tick();wake(false)},
   // postęp i ustawienia
   saveW(){const v=num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');day(today(),1).weight=v;put('days',today());render();toast('Waga zapisana')},
@@ -1027,7 +1067,10 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='q')flist();else if(t.id==='g')pv();
   else if(t.dataset.ai!=null){const x=aiRes&&aiRes.items[+t.dataset.ai];if(x){x.g=num(t.value);const el=$('#air'+t.dataset.ai);if(el)el.textContent=avTxt(av(x));aiTot()}}
-  else if(t.dataset.f){const w=active();if(w){w.ex[+t.dataset.e].sets[+t.dataset.s][t.dataset.f]=t.value.replace(',','.');persist()}}
+  else if(t.dataset.f){const w=active();if(w){const ei=+t.dataset.e,e=w.ex[ei],si=+t.dataset.s,f=t.dataset.f,old=e.sets[si][f],v=t.value.replace(',','.');e.sets[si][f]=v;
+    for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x[f])!==String(old))break;x[f]=v;const el=document.querySelector(`input[data-f="${f}"][data-e="${ei}"][data-s="${j}"]`);if(el)el.value=t.value} // kolejne serie z tą samą wartością idą za zmianą
+    if(f==='w'){const wu=$('#wu'+ei);if(wu){const x=warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]).w));wu.textContent=x;wu.hidden=!x}}
+    persist()}}
 });
 document.addEventListener('change',e=>{
   const t=e.target;

@@ -155,10 +155,24 @@ await tap('[data-a=wUndo]');ok(await p.locator('[data-a=finish]').count()===1&&a
 await tap('[data-a=finish]');await p.waitForTimeout(300);await tap('[data-a=close]');await tap('[data-a=start][data-id]');
 ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5','po komplecie powtórzeń aplikacja proponuje 2,5 kg więcej i dół zakresu');
 ok(await p.locator('.ex p.up').count()===1,'podpowiedź o dołożeniu ciężaru jest widoczna tylko przy tym ćwiczeniu');await shot('12-progression');
+const nb=s=>s.replace(/\u00a0/g,' '),wu=async()=>nb(await p.locator('#wu0').textContent()),setRow=i=>p.locator('.ex').first().locator('.set:not(.sethead)').nth(i);
+ok(await p.locator('#wu0').isVisible()&&await wu()==='Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg.','pod ławką rozgrzewka i ciężar na stronę gryfu (102,5 kg)');
+ok(await p.locator('.set.nx').count()===1&&await setRow(0).evaluate(e=>e.classList.contains('nx')),'następna seria do zrobienia jest wyróżniona');
+await p.locator('input[data-f=w]').nth(0).fill('105');
+ok((await p.locator('input[data-f=w]').nth(1).inputValue())==='105'&&(await p.locator('input[data-f=w]').nth(3).inputValue())==='105'&&(await wu()).endsWith('Na stronę gryfu: 42,5 kg.'),'zmiana ciężaru w pierwszej serii przechodzi na kolejne i przelicza rozgrzewkę');
+await p.locator('[data-a=tick]').nth(0).click();ok(await setRow(1).evaluate(e=>e.classList.contains('nx'))&&!(await setRow(0).evaluate(e=>e.classList.contains('nx'))),'po odhaczeniu wyróżniona jest kolejna seria');
+await p.evaluate(()=>localStorage.setItem('fit.rest',String(Date.now()-7000)));await p.reload();await p.waitForTimeout(1300);
+ok(await p.locator('#rest.end').isVisible()&&(await p.locator('#restl').textContent())==='Koniec przerwy'&&/^\+0:(0[7-9]|1\d)$/.test(await p.locator('#restt').textContent()),'po przerwie pasek mówi, że to koniec, i liczy czas ponad przerwę');await shot('12b-rest-end');
 await tap('[data-a=cancelW]');await p.waitForTimeout(200);
 await tap('[data-a=editR][data-id]');ok((await p.inputValue('#rd'))==='1'&&(await p.inputValue('#er0'))==='5-8','edytor planu pokazuje dzień tygodnia i zakres powtórzeń');await shot('13-editor');
 const e0=await p.inputValue('#en0'),e1=await p.inputValue('#en1');await tap('[data-a=edMove][data-i="0"][data-n="1"]');
 ok((await p.inputValue('#en0'))===e1&&(await p.inputValue('#en1'))===e0&&await p.locator('[data-a=edMove][data-i="0"][data-n="-1"]').isDisabled(),'edytor planu: zmiana kolejności ćwiczeń');await tap('[data-a=close]');
+await p.locator('[data-a=showW]').first().click();const wid=await p.locator('[data-a=editW]').getAttribute('data-id');await tap('[data-a=editW]');
+ok(await p.locator('[data-ew]').count()===8,'poprawianie zapisanego treningu: ciężar i powtórzenia każdej serii');
+await p.fill('[data-ew="0:3:r"]','7');await p.fill('[data-ew="0:2:r"]','0');await shot('13b-edit');await tap('[data-a=saveEW]');await p.waitForTimeout(300);
+const wsets=()=>p.evaluate(id=>JSON.parse(localStorage['fit.v1']).workouts[id].ex[0].sets.map(s=>s.w+'x'+s.r).join(','),wid);
+ok(await wsets()==='100x8,100x8,100x7','poprawione serie zapisane, seria z 0 powtórzeń usunięta');
+await tap('#toast button');await p.waitForTimeout(300);ok(await wsets()==='100x8,100x8,100x8,100x8','Cofnij przywraca serie sprzed poprawki');
 // 10. reszta ekranów
 await tap('[data-t=postep]');await p.fill('#wt','84,6');await tap('[data-a=saveW]');await shot('11-progress');
 ok((await p.locator('.stat b').first().innerText()).replace(/\u00a0/g,' ')==='1'&&await p.locator('.cal i.f').count()===1&&await p.locator('.cal i.w').count()===1,'regularność: seria dni, kalendarz z jedzeniem i treningiem');
@@ -171,7 +185,9 @@ const hist={workouts:{n1:{id:'n1',date:D(-60),start:Date.now()-60*864e5,end:Date
 await tap('[data-a=settings]');await tap('[data-a=imp]');await p.fill('#imt',JSON.stringify(hist));await tap('[data-a=impGo]');await p.waitForTimeout(300);
 await tap('[data-t=trening]');ok((await p.locator('[data-a=showW]').filter({hasText:'z notatek'}).count())===2,'treningi z notatek w historii, bez wymyślonego czasu');
 const ohp=p.locator('[data-a=prog]',{hasText:'OHP'});ok(await ohp.count()===1,'karta Progres pokazuje ćwiczenia z historią');await shot('15-progress-card');
-await ohp.click();ok(await p.locator('#sheet .row').count()===12&&(await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='52,5 kg × 8','rozpiska na 12 tygodni zaczyna od odbudowy formy (52,5 kg × 8)');await shot('16-progress-plan');await tap('[data-a=close]');
+await ohp.click();ok(await p.locator('#sheet .row').count()===12&&(await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='52,5 kg × 8','rozpiska na 12 tygodni zaczyna od odbudowy formy (52,5 kg × 8)');await shot('16-progress-plan');
+await tap('[data-a=recFrom]');ok((await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='52,5 kg × 5'&&(await p.locator('#sheet').textContent()).includes('Rekord liczy się od'),'Licz rekord od dziś: zwykła progresja bez ciągnięcia do dawnego rekordu (52,5 kg × 5)');await shot('16b-record-reset');
+await tap('[data-a=recFrom]');ok((await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='52,5 kg × 8','Wróć do dawnego rekordu: znowu odbudowa (52,5 kg × 8)');await tap('[data-a=close]');
 const pu=p.locator('[data-a=prog]',{hasText:'Podciąganie na drążku'});ok(await pu.count()===1&&(await pu.innerText()).replace(/\u00a0/g,' ').includes('masa ciała × 6'),'karta Progres: podciąganie bez obciążenia');
 await pu.click();ok((await p.locator('#sheet').innerText()).replace(/\u00a0/g,' ').includes('z masą ciała (84,6 kg)')&&(await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='+2,5 kg × 6','podciąganie: rekord z wagą ciała i odbudowa z dociążeniem (+2,5 kg × 6)');await tap('[data-a=close]');
 await p.locator('.row',{hasText:'Pull'}).locator('[data-a=start]').click();ok((await p.locator('.ex').first().locator('.sethead').textContent()).replace(/\u00a0/g,' ').includes('+kg')&&(await p.locator('input[data-f=w]').first().inputValue())==='2,5','podciąganie w treningu: kolumna +kg i cel z dociążeniem');await tap('[data-a=cancelW]');

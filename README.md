@@ -23,7 +23,7 @@ Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwó
 | `produkty.txt` | Duża baza produktów: ok. 25 tys. produktów sprzedawanych w Polsce, z wartościami na 100 g |
 | `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
 | `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js` |
-| `tests/` | Automatyczny test całej aplikacji |
+| `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`) i silnik progresu (`progres.js`) |
 
 Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń i gotowe plany (`EXLIB`, `PACKS`), stan i zapis, widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, makro ze zdjęcia lub opisu (`aiAsk`), baza online, skaner, edytor planu, akcje (`A`).
 
@@ -63,7 +63,14 @@ W Dodaj jest „Zdjęcie lub opis”: zdjęcie talerza (zmniejszone w telefonie 
 
 Gotowe plany siedzą w tablicy `PACKS` w `index.html`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. Pierwszy z nich to 4 dni: push (pon), pull (wt), nogi (pt), góra (sob), bo w czwartki jest basen.
 
-Plan zrobiony w bieżącym tygodniu ma na liście dopisek „zrobiony w tym tyg.”. Po zakończeniu treningu pojawia się podsumowanie: czas, serie, objętość, nowe rekordy, liczba treningów w tym tygodniu i następny trening z planu; „Cofnij zakończenie” wraca do treningu. Przerwa po serii trwa 150 s w ciężkich ćwiczeniach wielostawowych (te same, które łapie `MAIN`) i 90 s w pozostałych; oba czasy zmienia się w Ustawieniach. W czasie przerwy ekran nie gaśnie (Screen Wake Lock, w aplikacji z ekranu początkowego od iOS 18.4), a nad paskiem przerwy widać, ile jej zostało; można to wyłączyć w Ustawieniach. Odliczania na zablokowanym ekranie strona nie pokaże, bo iPhone daje Live Activities tylko aplikacjom natywnym, a powiadomienie o końcu przerwy przy zablokowanym telefonie wymagałoby serwera wysyłającego Web Push.
+Plan zrobiony w bieżącym tygodniu ma na liście dopisek „zrobiony w tym tyg.”. Po zakończeniu treningu pojawia się podsumowanie: czas, serie, objętość, nowe rekordy, liczba treningów w tym tygodniu i następny trening z planu; „Cofnij zakończenie” wraca do treningu. Przerwa po serii trwa 150 s w ciężkich ćwiczeniach wielostawowych (te same, które łapie `MAIN`) i 90 s w pozostałych; oba czasy zmienia się w Ustawieniach. W czasie przerwy ekran nie gaśnie (Screen Wake Lock, w aplikacji z ekranu początkowego od iOS 18.4), a nad paskiem przerwy widać, ile jej zostało; można to wyłączyć w Ustawieniach. Odliczania na zablokowanym ekranie strona nie pokaże, bo iPhone daje Live Activities tylko aplikacjom natywnym, a powiadomienie o końcu przerwy przy zablokowanym telefonie wymagałoby serwera wysyłającego Web Push. Po końcu przerwy pasek robi się czarny (w ciemnym trybie biały), mignie i przez 3 minuty liczy czas ponad przerwę („+0:45”).
+
+W trakcie treningu:
+
+- Następna seria do zrobienia jest wyróżniona.
+- Zmiana ciężaru albo powtórzeń w serii przechodzi na kolejne niezrobione serie, które miały tę samą wartość, więc zwykle wystarczy poprawić pierwszą.
+- Pod ćwiczeniami ze sztangą olimpijską (gryf 20 kg, `BAR`, bez `NOBAR`) jest ciężar na stronę gryfu, a w głównych bojach od 40 kg także rozgrzewka: gryf × 10, potem 50%, 70% i 85% ciężaru roboczego (zaokrąglone w dół do 2,5 kg) na 5, 3 i 2 powtórzenia (`warm`).
+- Zapisany trening można poprawić z historii („Popraw serie”); 0 powtórzeń usuwa serię, a „Cofnij” przywraca stan sprzed poprawki.
 
 ### Progres
 
@@ -72,9 +79,12 @@ Cel na każdy trening i rozpiskę na 12 tygodni liczy silnik progresu (`sessions
 1. Seria robocza z treningu to najczęstszy ciężar spośród serii od 90% najcięższej w górę, a powtórzenia to najmniejsza liczba przy tym ciężarze. Siłę szacuje wzór Epleya: ciężar × (1 + powtórzenia / 30).
 2. Odbudowa: w głównych ćwiczeniach (`MAIN`), dopóki następny ciężar na dole zakresu nadal dawałby mniej niż 90% rekordu, co tydzień +krok przy tych samych powtórzeniach (+2 kroki, gdy jest poniżej 80%).
 3. Potem podwójna progresja: +1 powtórzenie co tydzień do górnej granicy zakresu, potem +krok i powrót na dół zakresu. Ćwiczenia bez ciężaru (np. unoszenie nóg) zostają na górnej granicy.
-4. Dwa treningi z rzędu bez celu: lżejszy tydzień (90%). Przerwa dłuższa niż 6 tygodni: start od 90% ostatniego ciężaru na dole zakresu. Treningi przepisane z notatek (`imp: 1`) nie liczą się jako nieudane cele.
-5. Krok to `STEP` (2,5 kg), a dla lżejszych ćwiczeń tabela `STEPS` (1 kg przy wznosach hantlami, 1,25 kg przy wyciągach).
-6. Podciąganie i dipy (`BWX`): w dzienniku ciężar to dociążenie, a do liczenia siły dodaje się ostatnią wagę ciała z Postępu. Bez wagi ciała te ćwiczenia idą samą podwójną progresją.
+4. Poniżej zakresu najpierw rosną powtórzenia; gdy brakuje 3 lub więcej do dołu zakresu, ciężar przelicza się tak, żeby przy dolnej granicy dawał ten sam szacowany maks.
+5. Cel zadany na trening zapisuje się w ćwiczeniu (`tw`, `tr`, `why`), więc silnik wie, czy wyszedł (porównuje szacowany maks z wykonania i z celu). Cel niezrobiony: następnym razem ten sam, a odbudowa czeka, dopóki w 4 ostatnich treningach był chybiony cel albo lżejszy tydzień. Dwa treningi z rzędu bez celu: lżejszy tydzień (90%), a po nim powrót do ciężaru sprzed niego z powtórzeniami, które wtedy wyszły (gdy to drugi lżejszy tydzień w krótkim czasie, o krok niżej). Sam lżejszy tydzień nigdy nie liczy się jako nieudany cel, więc ciężar nie spada tydzień po tygodniu.
+6. Przerwa dłuższa niż 6 tygodni: start od 90% ostatniego ciężaru na dole zakresu. Treningi przepisane z notatek (`imp: 1`) nie liczą się jako nieudane cele.
+7. „Licz rekord od dziś” w rozpisce głównego ćwiczenia (`settings.rf`) każe liczyć rekord tylko z treningów od tego dnia, np. po zmianie techniki albo kontuzji; „Wróć do dawnego rekordu” to cofa.
+8. Krok to `STEP` (2,5 kg), a dla lżejszych ćwiczeń tabela `STEPS` (1 kg przy wznosach hantlami, 1,25 kg przy wyciągach).
+9. Podciąganie i dipy (`BWX`): w dzienniku ciężar to dociążenie, a do liczenia siły dodaje się ostatnią wagę ciała z Postępu. Bez wagi ciała te ćwiczenia idą samą podwójną progresją.
 
 Cel na dziś trafia do każdej serii przy starcie treningu z planu, a karta Progres (Trening) i linia przerywana na wykresie Siła (Postęp) pokazują rozpiskę.
 
@@ -95,6 +105,9 @@ Strona publikuje się z gałęzi `gh-pages`, a kod źródłowy żyje na `main`, 
 ```
 npx http-server -p 8123 -c-1
 node tests/walkthrough.js light
+node tests/progres.js
 ```
 
 Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
+
+`tests/progres.js` sprawdza sam silnik progresu na wymyślonych danych, bez przeglądarki: podwójną progresję, odbudowę, powtórkę celu, lżejszy tydzień i powrót po nim, przerwę, podciąganie, rekord liczony od nowa, rozgrzewkę oraz 16 tygodni zastoju siły (ciężar nie może zjeżdżać w dół tydzień po tygodniu).

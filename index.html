@@ -139,6 +139,8 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 .nag{padding:12px 14px}.nag .btns{margin-top:10px}.nag .btn.sec2{background:var(--card)}
 .pp{flex:none;text-align:right;max-width:42%}.pp b{display:block;font:400 20px/1.1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}.pp small{color:var(--ink);font-weight:700}
 .row small.hot{color:var(--ink);font-weight:700}
+.row small.prt{color:var(--ink);font-size:12px}.prt svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2.4}
+.prep{margin-top:14px;padding:12px 14px 4px}.prep b{display:block;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}.prep p{font-size:15px;margin:4px 0}.prep p.px{font-size:13px;color:var(--mut)}.prep .btn{padding-left:0;min-height:40px}
 .okc{background:var(--ink);color:var(--bg);font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;padding:1px 5px}
 .tbd{border:1.5px solid var(--ink);color:var(--ink);font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;padding:0 4px}
 .row.qa{padding:0;gap:0}.row.qa .qx{flex:1;display:block;text-align:left;padding:10px 4px 10px 14px;min-height:48px}
@@ -187,7 +189,7 @@ const shift=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)};
 const DN=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'],MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
 const dlabel=k=>k===today()?'Dziś':k===shift(today(),-1)?'Wczoraj':k===shift(today(),1)?'Jutro':DN[pd(k).getDay()];
 const dshort=k=>{const d=pd(k);return d.getDate()+' '+MN[d.getMonth()]};
-const IC={l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
+const IC={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
@@ -497,7 +499,7 @@ const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.10.0';
+const VER='1.11.0';
 const DEF={kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1,promo:1};
 let S={settings:{...DEF},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:0};
 const KINDS=['days','foods','routines','workouts','favs'];
@@ -567,7 +569,7 @@ function vDieta(){
   MEALS.forEach((m,mi)=>{
     const it=d.items.filter(i=>i.meal===mi),mt=tot(it);
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${it.length?r(mt.kcal)+' kcal':''}</span></div><div class="card">`+
-      it.map(i=>`<button class="row" data-a="editItem" data-id="${esc(i.id)}"><div>${esc(i.name)}<small>${r(i.g)} g · B ${r(i.p)} · T ${r(i.f)} · W ${r(i.c)}</small></div><b>${r(i.kcal)}</b></button>`).join('')+
+      it.map(i=>`<button class="row" data-a="editItem" data-id="${esc(i.id)}"><div>${esc(i.name)}<small>${r(i.g)} g · B ${r(i.p)} · T ${r(i.f)} · W ${r(i.c)}</small>${(p=>p?`<small class="prt">${IC.clock}${esc(prepShort(p.ls[0]))}</small>`:'')(prepFor(i.name))}</div><b>${r(i.kcal)}</b></button>`).join('')+
       `<button class="row addrow" data-a="add" data-m="${mi}">+ Dodaj</button></div></div>`;
   });
   if(!d.items.length&&y.items.length)h+=`<div class="sec"><button class="btn sec2 wide" data-a="copyDay">Skopiuj jadłospis z poprzedniego dnia</button></div>`;
@@ -814,6 +816,92 @@ function setFav(f,on,g){const id=favId(f.name);
 function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęstsze w tym posiłku na górze), porcja z ostatniego razu albo ta zapisana przy gwiazdce
   const ix=n=>{const i=rc.findIndex(y=>same(y.name,n));return i<0?1e9:i};
   return favOn().map(x=>{const y=rc.find(y=>same(y.name,x.name));return{...x,src:'ulubione',fav:1,...(y?{g:y.g,rc:1}:{})}}).sort((a,b)=>ix(a.name)-ix(b.name)||a.name.localeCompare(b.name,'pl'))}
+/* ---------- przygotowanie: typowy czas i temperatura (orientacyjnie, na opakowaniu może być inaczej) ----------
+   Wzorce sprawdzane na nazwie bez polskich znaków (nz), pierwszy pasujący wygrywa. Sposób to 'Rodzaj|ustawienie|czas'.
+   Własny sposób przepisany z opakowania: settings.prep[nz(nazwa)] = {m, s, d, x}; ma pierwszeństwo przed tabelą. */
+const NOPREP=/wedzon|w puszce|z puszki|konserw|w oleju|w sosie wlasnym|w zalewie|galaret|wedzarn|morlinsk|tinned|losos ustka|stripsy|bagietka z|(^| )wrap|salat|marynow|kiszon|^szynk|wedlin|sopock|poledwica (drobiow|z (piersi )?(indyka|kurczaka)|lososiow)|pasztet|kabanos|salam|krabow|chips|chrup|wafl|preparowan|baton|ciastk|salatk|lunchbox|napoj|^mleko|jogurt|skyr|serek|^ser( |$)|twarog|kefir|surowe?k|drozdz|^kawa|herbat|kakao|ogork|musli|granola|kebab|sushi|curry|po grecku| z ryzem i|przypraw|bulion|kostk|^sos|(^| )pasta |^maka|ketchup|nachos|(^| )rolls|bake rolls|cheetos|flavou?r|o smaku|prazynk|krakers|kanapk|sandwich|kawior|paprykarz|w tluszczu|wlasnym|oselk|^pure |(losos|sledz|makrel|szprot|tunczyk|sardyn|filety? z|ryba).*w (sosie|pomidor)/;
+const COOKED=/pieczon|gotowan|z grilla|grillowan|sous vide|suszon|w plastrach|plastry|krojon|parzon|dojrzewaj/; // gotowe wyroby z marką w nawiasie, np. pieczona pierś z indyka w plastrach
+const PO='W środku min. 74°C, bez różowego.',MI='W środku min. 71°C.',WP='W środku min. 63°C, odpocząć 3 min.',RY='W środku 63°C, mięso się rozwarstwia.',MZ='Prosto z zamrażarki.';
+const PREP=[
+  [/^zupka|zupa.*(instant|blyskawiczn|chinsk|w kubku)|nudle|noodle|ramen|(zupa|makaron|danie).*instant|instant.*(zupa|nudel|nudle|noodle)/,['Zalać wrzątkiem||3–5 min pod przykryciem']],
+  [/^(zupa|krem z (pomidor|dyni|brokul|marchew|pieczar|ziemniak|warzyw|cukini|kalafior|soczew|grosz|papryk|burak|seler|por)|barszcz|zurek|rosol|pomidorowa|ogorkowa|grochowka|kapusniak|flaki)/,['Garnek|średni ogień|5–8 min, mieszając','Mikrofala|800 W|3–4 min, zamieszać w połowie']],
+  [/^(bigos|golabk|gulasz|klopsik|pulpet|fasolka po bretonsku|leczo)/,['Garnek|mały ogień|8–10 min, mieszając','Mikrofala|800 W|3–5 min, zamieszać w połowie']],
+  [/lasagn/,['Piekarnik|180°C|35–45 min z zamrażarki, 25–30 min z lodówki','Mikrofala|800 W|5–7 min, nakłuć folię']],
+  [/^(danie|dania)|(gotowe|mrozone) danie|danie gotowe/,['Mikrofala|800 W|4–6 min, nakłuć folię, zamieszać w połowie','Piekarnik|180°C|25–35 min'],'Ma być gorące w środku.'],
+  [/mieszanka (warzyw|chinsk|meksyk|wlosk|orient|azjat|jarzyn|kompot)|warzywa (na patelni|mrozon)|mrozon.*warzyw|bukiet warzyw/,['Patelnia|średni ogień|8–10 min, bez rozmrażania','Gotowanie|osolony wrzątek|6–8 min','Mikrofala|800 W|5–6 min, przykryć']],
+  [/kurczakiem|indykiem|korma|pad thai|tikka|teriyaki|gyros|w sosie|potrawk|w bulce|hot ?dog|^lazanki z|sweet chili|slodko-kwasn|po (chinsku|tajsku|meksykansku|azjatycku)| z (puree|pure|ziemniak|ryzem|kasza|makaronem|warzywami|buraczk|frytkami)/,['Mikrofala|800 W|3–4 min, zamieszać w połowie','Patelnia|średni ogień|5–7 min, mieszając'],'Gotowe danie: ma być gorące w środku.'],
+  [/nugget/,['Piekarnik|200°C|15–20 min, obrócić w połowie','Airfryer|200°C|10–12 min'],MZ],
+  [/paluszki rybne|fish ?finger/,['Piekarnik|220°C|15–18 min','Patelnia|średni ogień|3–4 min na stronę','Airfryer|200°C|10 min'],MZ],
+  [/frytki smazone/,['Frytownica|175°C|3–4 min']],
+  [/frytk|fries/,['Piekarnik|220°C|15–20 min, obrócić w połowie','Airfryer|200°C|12–15 min'],MZ],
+  [/pizz/,['Piekarnik|220°C|12–15 min, rozgrzany, środkowa półka'],'Mrożona prosto z zamrażarki; grube ciasto zwykle dłużej.'],
+  [/zapiekank|bagietk.*(czosn|zapiek)/,['Piekarnik|220°C|10–14 min']],
+  [/gnocchi/,['Gotowanie|osolony wrzątek|2–3 min, aż wypłyną','Patelnia|średni ogień|5–6 min']],
+  [/pierog|pierozk|(^| )uszka|kopytk|pyzy|kluski (slaskie|leniwe)|knedl|kolduny|tortellini|ravioli/,['Gotowanie|osolony wrzątek|3–5 min od wypłynięcia, mrożone 5–7 min','Patelnia|średni ogień|3–4 min, podsmażyć ugotowane']],
+  [/^placki|placki ziemniacz/,['Patelnia|średni ogień|3–4 min na stronę','Piekarnik|200°C|12–15 min, mrożone']],
+  [/krokiet/,['Patelnia|średni ogień|4–5 min na stronę','Piekarnik|200°C|20 min']],
+  [/nalesnik/,['Patelnia|średni ogień|2–3 min na stronę','Mikrofala|800 W|1–2 min']],
+  [/popcorn.*mikrofal|mikrofal.*popcorn/,['Mikrofala|800 W|2–3 min, wyłączyć, gdy strzela co 2 s']],
+  [/kotlety? sojow/,['Gotowanie|osolony wrzątek albo bulion|10–15 min, potem odcisnąć']],
+  [/^(platki owsiane|owsianka)/,['Gotowanie|na mleku albo wodzie|3–5 min, błyskawiczne 1–2 min','Mikrofala|800 W|2–3 min, zamieszać w połowie']],
+  [/^kasza manna/,['Gotowanie|na mleku|2–3 min, mieszając']],
+  [/^ryz (brazow|dziki|pelnoziarn|czerwon|czarn)/,['Gotowanie|1 : 2 wody|30–35 min pod przykryciem']],
+  [/^(ryz|basmati)/,['Gotowanie|1 : 2 wody|12–15 min pod przykryciem, w woreczku 12–15 min','Mikrofala|800 W|2 min, gotowy ryż w saszetce']],
+  [/^kasza gryczana/,['Gotowanie|1 : 2 wody|15–18 min, w woreczku 15–20 min']],
+  [/^kasza jaglana/,['Gotowanie|1 : 2,5 wody|15–20 min, wcześniej przelać wrzątkiem']],
+  [/^(kasza )?bulgur/,['Gotowanie|1 : 2 wody|10–15 min']],
+  [/^(kasza )?(kuskus|couscous)/,['Zalać wrzątkiem|1 : 1,5|5 min pod przykryciem, potem spulchnić widelcem']],
+  [/^(kasza )?(jeczmienna|peczak)/,['Gotowanie|1 : 2,5 wody|20–30 min, pęczak najdłużej']],
+  [/^(komosa|quinoa)/,['Gotowanie|1 : 2 wody|15 min, wcześniej przepłukać']],
+  [/^makaron (pelnoziarn|razow)/,['Gotowanie|osolony wrzątek|10–12 min']],
+  [/^(makaron|spaghetti|penne|fusilli|tagliatelle|farfalle|rigatoni|swiderki|kolanka|nitki|muszelki|lazanki|kokardki)/,['Gotowanie|osolony wrzątek|8–11 min al dente, świeży 2–4 min']],
+  [/^soczewica (czerwon|zolt)/,['Gotowanie|1 : 2 wody|15–20 min']],
+  [/^soczewica/,['Gotowanie|1 : 3 wody|25–30 min']],
+  [/^ziemniak.*(z pieca|pieczon|opiekan|cwiartk|w ziol|mrozon)/,['Piekarnik|220°C|20–25 min, obrócić w połowie','Airfryer|200°C|15–18 min'],MZ],
+  [/^ziemniak/,['Gotowanie|osolona woda|20–25 min całe, 15 min w kawałkach','Piekarnik|200°C|35–45 min w cząstkach','Mikrofala|800 W|6–8 min cały, nakłuty']],
+  [/^batat/,['Piekarnik|200°C|25–30 min w kostce, całe 45–60 min','Gotowanie|osolona woda|15–20 min w kawałkach']],
+  [/jajeczni/,['Patelnia|mały ogień|3–4 min, mieszając']],
+  [/^jaj(ko|ka|a|o)\b/,['Gotowanie|od wrzenia|na miękko 4–5 min, na twardo 9–10 min','Patelnia|średni ogień|sadzone 3–4 min']],
+  [/krewet/,['Patelnia|mocny ogień|2–3 min, aż zróżowieją','Gotowanie|wrzątek|2–3 min'],'Gotowane mrożone wystarczy podgrzać 1–2 min.'],
+  [/(ryba|rybn|dorsz|mintaj|(^| )karp|pstrag).*smazon|smazon.*(ryba|karp|dorsz|mintaj)/,['Patelnia|olej, średni ogień|3–4 min na stronę'],RY],
+  [/losos/,['Piekarnik|200°C|12–15 min','Patelnia|średni ogień|4 min skórą w dół, 2–3 min z drugiej','Airfryer|200°C|8–10 min'],RY],
+  [/dorsz|mintaj|morszczuk|tilapia|pstrag|(^| )karp( |$)|halibut|panga|miruna|filet rybn|^ryba/,['Piekarnik|200°C|12–15 min','Patelnia|średni ogień|3–4 min na stronę','Para||8–10 min'],RY],
+  [/parowk|frankfurter|serdel|winerk|wiener|newyorker/,['Gotowanie|gorąca woda, bez wrzenia|3–4 min','Mikrofala|800 W|1 min, nakłute']],
+  [/kielbasa biala|kielbas.*(surow|na grill)|kielbaski na grill/,['Gotowanie|gorąca woda, bez wrzenia|15–20 min','Grill|średni ogień|10–12 min'],MI],
+  [/kotlet mielony|na kotlety|(mieso|wolowina|wieprzowina|indyk|kurczak|drob).*mielon|mielon.*(mieso|wolow|wieprz|drob|indyk|kurcz)/,['Patelnia|średni ogień|8–10 min, aż zniknie różowy kolor'],MI],
+  [/^(ham)?burger|burger (wolow|wieprz|drob|z kurczaka|z indyka|wegan|roslin)/,['Patelnia|mocny ogień|4–5 min na stronę','Grill|mocny ogień|4–5 min na stronę'],MI],
+  [/boczek|bekon/,['Patelnia|średni ogień|6–8 min','Piekarnik|200°C|15–20 min, plastry']],
+  [/watrob/,['Patelnia|średni ogień|3–4 min na stronę'],'W środku bez różowego.'],
+  [/skrzyd.*(kurcz|indyk|drob)|(kurcz|indyk).*skrzyd/,['Piekarnik|200°C|35–40 min','Airfryer|190°C|20–25 min'],PO],
+  [/(udk|udek|(^| )uda |podudz|cwiartk).*(kurcz|indyk|drob)|(kurcz|indyk).*(udk|udek|podudz)/,['Piekarnik|200°C|35–45 min','Airfryer|190°C|22–25 min','Patelnia|średni ogień|bez kości 6–7 min na stronę'],PO],
+  [/indyk/,['Piekarnik|190°C|25–30 min','Patelnia|średni ogień|7–8 min na stronę, plastry 3–4 min'],PO],
+  [/kurcz|drobiow/,['Piekarnik|200°C|20–25 min','Patelnia|średni ogień|6–8 min na stronę, plastry 3–4 min','Airfryer|190°C|15–18 min'],PO],
+  [/(^| )stek|antrykot|rostbef wolow|poledwica wolow|ribeye|entrecote/,['Patelnia|mocno rozgrzana|2–4 min na stronę, przy grubości 2,5 cm'],'W środku: krwisty 52°C, średnio 57–60°C, dobrze 70°C. Odpocząć 5 min.'],
+  [/schabowy|schab.*panier/,['Patelnia|olej, średni ogień|3–4 min na stronę'],WP],
+  [/schab|poledwiczk.*wieprz/,['Piekarnik|180°C|60–75 min na 1 kg','Patelnia|średni ogień|kotlety 4–5 min na stronę'],WP],
+  [/karkow/,['Grill|średni ogień|5–6 min na stronę, plastry 1,5 cm','Piekarnik|180°C|ok. 90 min na 1 kg'],WP],
+  [/zeberk/,['Piekarnik|160°C|1,5–2 godz. pod przykryciem, potem 15 min w 200°C'],WP],
+  [/^(brokul|kalafior|bukiet|rozyczki)/,['Gotowanie|osolony wrzątek|5–7 min','Para||6–8 min','Mikrofala|800 W|4–5 min, łyżka wody, przykryć']],
+  [/^fasolka/,['Gotowanie|osolony wrzątek|6–8 min, mrożona 8–10 min','Para||8–10 min']],
+  [/^szpinak.*mrozon|mrozon.*szpinak|^szpinak (rozdrobn|w brykiet|liscie mrozon)/,['Patelnia|średni ogień|5–7 min, bez rozmrażania','Garnek|łyżka wody|5–7 min']],
+  [/^brukselk/,['Gotowanie|osolony wrzątek|8–10 min']],
+  [/^szparag/,['Gotowanie|osolony wrzątek|zielone 4–6 min, białe 10–12 min','Piekarnik|200°C|10–12 min, zielone']],
+  [/^groszek/,['Gotowanie|wrzątek|3–4 min']],
+  [/^burak/,['Gotowanie|woda|40–60 min w całości','Piekarnik|200°C|50–60 min w folii']],
+  [/^kukurydza.*kolb/,['Gotowanie|osolona woda|15–20 min']],
+  [/do (pieczenia|odpiekania)|bulk.*mrozon|mrozon.*(bulk|bagiet|croissant|rogal)/,['Piekarnik|200°C|8–12 min']],
+  [/^tortill/,['Patelnia|na sucho|20–30 s na stronę','Mikrofala|800 W|15–20 s']],
+];
+const PMETH=['Piekarnik','Airfryer','Patelnia','Gotowanie','Mikrofala','Para','Grill'];
+function prepFor(n){const o=(S.settings.prep||{})[nz(n)];if(o&&o.m)return{own:1,ls:[o]};const s=nz(n);if(NOPREP.test(s)||(n.includes('(')&&COOKED.test(s)))return null;
+  for(const[re,ls,x]of PREP)if(re.test(s))return{ls:ls.map(l=>{const[m,st,d]=l.split('|');return{m,s:st,d}}),x};return null}
+const prepLine=l=>[l.m,l.s,l.d,l.x].filter(Boolean).join(' · ');
+const prepShort=l=>l.m+(/°C|W$/.test(l.s||'')?' '+l.s:'')+(l.d?' · '+String(l.d).split(', ')[0]:'');
+function prepCard(n){const p=prepFor(n);
+  if(!p)return`<button class="btn ghost wide" data-a="prepEdit">+ Czas i temperatura przygotowania</button>`;
+  return`<div class="card prep"><b>${p.own?'Twój sposób':'Przygotowanie'}</b>${p.ls.map(l=>`<p>${esc(prepLine(l))}</p>`).join('')}${p.x?`<p class="px">${esc(p.x)}</p>`:''}${p.own?'':'<p class="px">Typowe wartości, na opakowaniu może być inaczej.</p>'}<button class="btn ghost" data-a="prepEdit">${p.own?'Zmień':'Wpisz z opakowania'}</button></div>`}
+let pmeth='Piekarnik';
+const prepShow=()=>{const c=$('#sheet .prep');if(c)c.scrollIntoView({block:'nearest'})};
 const favBtn=name=>{const on=isFav(name);return`<button class="ib fav" data-a="fav" aria-pressed="${on}" aria-label="${on?'Usuń z ulubionych':'Dodaj do ulubionych'}">${IC.star}</button>`};
 function recents(meal){ // ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta; porcja z ostatniego razu
   const m=new Map,ks=Object.keys(S.days).sort().reverse().slice(0,45);
@@ -891,7 +979,7 @@ function aiShow(){const R=aiRes,mn=AIM[R.model]?AIM[R.model][0]:R.model;
     :`<div class="empty">${R.n0?'Lista jest pusta.':esc(R.note||'Nie widzę tu jedzenia.')}</div><button class="btn sec2 wide" data-a="ai">Spróbuj jeszcze raz</button>`);aiTot()}
 function portion(f,edit){
   pick={f,edit};
-  sheet(edit?'Zmień porcję':f.name,`${edit?`<p style="margin-bottom:4px">${esc(f.name)}</p>`:''}<label for="g">Ilość w gramach</label><input id="g" inputmode="decimal" value="${esc(r(f.g||100))}"><div class="chips">${[...new Set([f.g,50,100,150,200,250].filter(Boolean).map(r))].map(x=>`<button data-a="gset" data-g="${x}">${x} g</button>`).join('')}</div><div class="card" style="margin:14px 0"><div class="row"><div id="pv"></div><b id="pk"></b></div></div><div class="btns">${edit?'<button class="btn sec2" data-a="delItem">Usuń</button>':''}<button class="btn" data-a="savePortion">${edit?'Zapisz':'Dodaj do: '+MEALS[addMeal]}</button></div>${f.own&&!edit?`<button class="btn ghost wide" data-a="delFood" data-id="${esc(f.id)}">Usuń produkt z mojej bazy</button>`:''}`,favBtn(f.name));
+  sheet(edit?'Zmień porcję':f.name,`${edit?`<p style="margin-bottom:4px">${esc(f.name)}</p>`:''}<label for="g">Ilość w gramach</label><input id="g" inputmode="decimal" value="${esc(r(f.g||100))}"><div class="chips">${[...new Set([f.g,50,100,150,200,250].filter(Boolean).map(r))].map(x=>`<button data-a="gset" data-g="${x}">${x} g</button>`).join('')}</div><div class="card" style="margin:14px 0"><div class="row"><div id="pv"></div><b id="pk"></b></div></div><div class="btns">${edit?'<button class="btn sec2" data-a="delItem">Usuń</button>':''}<button class="btn" data-a="savePortion">${edit?'Zapisz':'Dodaj do: '+MEALS[addMeal]}</button></div>${prepCard(f.name)}${f.own&&!edit?`<button class="btn ghost wide" data-a="delFood" data-id="${esc(f.id)}">Usuń produkt z mojej bazy</button>`:''}`,favBtn(f.name));
   pv();
 }
 const scaled=()=>{const g=num($('#g').value),f=pick.f;return{g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}};
@@ -983,6 +1071,16 @@ const A={
   fav(d,el){const f=pick&&pick.f;if(!f)return;const on=!isFav(f.name),g=num(($('#g')||{}).value)||f.g||100;
     const upd=()=>{if(!el.isConnected)return;const v=isFav(f.name);el.setAttribute('aria-pressed',String(v));el.setAttribute('aria-label',v?'Usuń z ulubionych':'Dodaj do ulubionych')};
     setFav(f,on,g);upd();render();toast(on?'Dodano do ulubionych':'Usunięto z ulubionych',()=>{setFav(f,!on,g);upd();render()})}, // render: karta promocji w Diecie od razu uwzględnia ulubione
+  prepEdit(){const f=pick.f,o=(S.settings.prep||{})[nz(f.name)]||{},t=prepFor(f.name),l=t&&!t.own?t.ls[0]:{};
+    pick.f={...f,g:num(($('#g')||{}).value)||f.g};pmeth=o.m||(PMETH.includes(l.m)?l.m:'Piekarnik');
+    sheet('Przygotowanie: '+f.name,`<p class="cap" style="padding-left:0">Przepisz z opakowania. Pokaże się przy tym produkcie zamiast typowych wartości.</p><div class="chips">${PMETH.map(m=>`<button data-a="pmeth" data-n="${m}" aria-pressed="${m===pmeth}">${m}</button>`).join('')}</div><div class="g2" style="margin-top:4px"><div><label for="pst">Stopnie albo moc</label><input id="pst" value="${esc(o.s||'')}" placeholder="${esc(/°C|W$/.test(l.s||'')?l.s:'np. 200°C')}"></div><div><label for="pdt">Czas</label><input id="pdt" value="${esc(o.d||'')}" placeholder="${esc(l.d?String(l.d).split(', ')[0]:'np. 12–14 min')}"></div></div><label for="pxt">Uwagi, można pominąć</label><input id="pxt" maxlength="80" value="${esc(o.x||'')}" placeholder="np. środkowa półka, obrócić w połowie"><button class="btn wide" style="margin-top:14px" data-a="prepSave">Zapisz</button>${o.m?'<button class="btn ghost wide" data-a="prepDel">Usuń mój sposób</button>':''}<button class="btn ghost wide" data-a="prepBack">Wróć</button>`)},
+  pmeth(d){pmeth=d.n;document.querySelectorAll('#sheet [data-a=pmeth]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===pmeth))},
+  prepSave(){let st=$('#pst').value.trim(),d=$('#pdt').value.trim();const x=$('#pxt').value.trim().slice(0,80);if(!st&&!d)return toast('Wpisz czas albo temperaturę');
+    st=st.replace(/^(\d+)\s*(°\s*c?|st(opni)?\.?|c)?$/i,(a,n,u)=>pmeth==='Mikrofala'&&!u?n+' W':n+'°C').replace(/^(\d+)\s*w(at)?$/i,'$1 W');
+    d=d.replace(/(\d)\s*-\s*(\d)/g,'$1–$2').replace(/^([\d–]+)$/,'$1 min');
+    const m={...(S.settings.prep||{})};m[nz(pick.f.name)]={m:pmeth,s:st,d,x};S.settings.prep=m;put('settings','main');render();portion(pick.f,pick.edit);prepShow()},
+  prepDel(){const m={...(S.settings.prep||{})};delete m[nz(pick.f.name)];S.settings.prep=m;put('settings','main');render();portion(pick.f,pick.edit);prepShow()},
+  prepBack(){portion(pick.f,pick.edit)},
   gset(d){$('#g').value=d.g;pv()},
   savePortion(){const s=scaled();if(s.g<=0)return toast('Podaj ilość w gramach');
     if(pick.edit){Object.assign(pick.edit,s);put('days',cur)}

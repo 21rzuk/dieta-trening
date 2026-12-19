@@ -113,6 +113,22 @@ await tap('[data-a=add][data-m="1"]');await p.fill('#q','banan');await p.locator
 ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='true','ulubiony produkt ma zaznaczoną gwiazdkę');await tap('#sheet [data-a=fav]');
 ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='false'&&(await p.locator('#toast span').textContent())==='Usunięto z ulubionych','druga gwiazdka usuwa z ulubionych');await tap('[data-a=close]');
 await p.locator('[data-a=promos]').first().click();await tap('#sheet [data-a=promos][data-f=dla]');ok(await p.locator('#sheet .card .row').count()===1,'po usunięciu z ulubionych promocja znika z Dla Ciebie');await tap('[data-a=close]');
+// 4d. przygotowanie: typowy czas i temperatura przy produkcie i w liście posiłków; własny sposób z opakowania ma pierwszeństwo
+const nbs=x=>String(x).replace(/\u00a0/g,' '),CH='Pierś z kurczaka surowa',chRow=()=>p.locator('[data-a=editItem]',{hasText:CH});
+await tap('[data-a=add][data-m="1"]');await p.fill('#q','pierś z kurczaka surowa');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
+await p.locator('#fl [data-a=pick]',{hasText:CH}).first().click();await p.waitForSelector('#g');const pt=nbs(await p.locator('#sheet .prep').textContent());
+ok(pt.includes('Przygotowanie')&&pt.includes('Piekarnik · 200°C · 20–25 min')&&pt.includes('Patelnia · średni ogień')&&pt.includes('W środku min. 74°C')&&pt.includes('na opakowaniu może być inaczej'),'przy surowej piersi z kurczaka typowy czas i temperatura (piekarnik, patelnia, airfryer) i temperatura w środku');await shot('07g-prep');
+await p.fill('#g','200');await tap('[data-a=savePortion]');await p.waitForTimeout(150);
+ok(nbs(await chRow().locator('small.prt').textContent())==='Piekarnik 200°C · 20–25 min','w liście posiłków pod produktem krótko: Piekarnik 200°C · 20–25 min');await shot('07h-prep-row');
+await chRow().click();await tap('#sheet .prep [data-a=prepEdit]');await tap('#sheet [data-a=pmeth][data-n=Airfryer]');await p.fill('#pst','190');await p.fill('#pdt','18');await p.fill('#pxt','obrócić w połowie');await shot('07i-prep-edit');await tap('[data-a=prepSave]');await p.waitForTimeout(150);
+const pown=await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage['fit.v1']).settings.prep));
+ok(pown==='{"piers z kurczaka surowa":{"m":"Airfryer","s":"190°C","d":"18 min","x":"obrócić w połowie"}}'&&nbs(await p.locator('#sheet .prep').textContent()).includes('Twój sposóbAirfryer · 190°C · 18 min · obrócić w połowie'),'własny sposób z opakowania: 190 → 190°C, 18 → 18 min, zapisany przy produkcie');await shot('07j-prep-own');
+await tap('[data-a=close]');ok(nbs(await chRow().locator('small.prt').textContent())==='Airfryer 190°C · 18 min','w liście posiłków własny sposób zamiast typowego');
+await chRow().click();await tap('#sheet .prep [data-a=prepEdit]');await tap('[data-a=prepDel]');await p.waitForTimeout(150);
+ok(nbs(await p.locator('#sheet .prep').textContent()).includes('Piekarnik · 200°C')&&(await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage['fit.v1']).settings.prep)))==='{}','Usuń mój sposób: wraca typowy');
+await tap('[data-a=delItem]');await p.waitForTimeout(150);ok(await chRow().count()===0,'pozycja usunięta, dziennik jak przed testem');
+await tap('[data-a=add][data-m="1"]');await p.fill('#q','banan');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');
+ok(await p.locator('#sheet .prep').count()===0&&nbs(await p.locator('#sheet [data-a=prepEdit]').textContent())==='+ Czas i temperatura przygotowania','produkt bez gotowania (banan): tylko przycisk do własnego wpisu');await tap('[data-a=close]');
 // 5. trening
 await tap('[data-t=trening]');await tap('[data-a=presets]');await shot('08a-packs');await tap('[data-a=addPack][data-i="0"]');ok(await p.locator('[data-a=start][data-id]').count()===4,'gotowy plan dodaje 4 treningi');await shot('08b-plans');await tap('[data-a=start][data-id]');
 ok((await p.locator('.ex p').first().innerText()).replace(/\u00a0/g,' ').includes('Cel: 4 × 5–8'),'trening pokazuje cel z planu');

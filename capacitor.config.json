@@ -1,0 +1,9 @@
+{
+  "appId": "pl.dietatrening.app",
+  "appName": "Dieta i trening",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#000000"
+  }
+}

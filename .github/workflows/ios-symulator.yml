@@ -1,0 +1,83 @@
+name: iOS (symulator, bez podpisu)
+
+# Próba techniczna: buduje aplikację Capacitor na symulator iOS.
+# Bez konta Apple, bez certyfikatów i bez podpisu.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'claude/**'
+      - 'ios/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-symulator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Wersja Xcode
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+
+      - name: Zależności
+        run: npm ci
+
+      - name: Pliki aplikacji do projektu iOS
+        run: npm run ios:sync
+
+      - name: Budowa na symulator (bez podpisu)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build | tee xcodebuild.log | grep -E '^(\*\*|error|warning: unable|.*error:|Build|Resolve|CompileSwift normal|Ld )' || true
+          test -d build/Build/Products/Debug-iphonesimulator/App.app
+          tail -5 xcodebuild.log
+          du -sh build/Build/Products/Debug-iphonesimulator/App.app
+
+      - name: Uruchomienie w symulatorze i zrzut ekranu
+        id: sim
+        continue-on-error: true
+        run: |
+          set -x
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']]; print(c[-1])")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$UDID" pl.dietatrening.app
+          sleep 20
+          xcrun simctl io "$UDID" screenshot zrzut-symulator.png
+          xcrun simctl shutdown "$UDID"
+
+      - name: Spakowanie aplikacji
+        run: ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/App.app App-symulator.zip
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ios-symulator
+          path: |
+            App-symulator.zip
+            zrzut-symulator.png
+            xcodebuild.log
+          if-no-files-found: warn

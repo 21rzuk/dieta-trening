@@ -1,0 +1,17 @@
+{
+  "name": "dieta-trening",
+  "version": "1.11.1",
+  "private": true,
+  "description": "Dieta i trening: opakowanie iOS (Capacitor) dla aplikacji z index.html",
+  "scripts": {
+    "www": "node tools/build-www.js",
+    "ios:sync": "npm run www && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}

@@ -1,7 +1,9 @@
 /* Rdzeń: stan danych S (dni, produkty, plany, treningi, ulubione, ustawienia) i proste odczyty. S zmienia się przez adopt albo setS;
    inne moduły dostają S jako żywe powiązanie, więc zawsze widzą aktualny stan. Bez DOM. */
 export const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
-export const DEF={kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1,promo:0}; // promocje z gazetek włącza się w Ustawieniach (od 1.16.0)
+export const DEF={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1,promo:0}; // promocje z gazetek włącza się w Ustawieniach (od 1.16.0)
+// Cele 0 = bez celu (od 1.17.0): nowa osoba bez profilu i bez własnego celu widzi tylko zjedzone kcal i białko.
+// Zapisane wcześniej cele (także dawne domyślne 2500/160/80/280) zostają, bo adopt bierze settings z zapisu.
 export let S={settings:{...DEF},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:0};
 export const setS=v=>{S=v}; // nowy stan (np. po „Usuń wszystkie dane”)
 export const KINDS=['days','foods','routines','workouts','favs'];

@@ -1,6 +1,6 @@
 {
-  "name": "Dieta i trening",
-  "short_name": "Dieta i trening",
+  "name": "Szlif",
+  "short_name": "Szlif",
   "description": "Prosty dziennik diety i treningu siłowego. Dane zostają w telefonie.",
   "lang": "pl",
   "start_url": "./",

@@ -8,8 +8,8 @@
    Raz dziennie kopia w Documents/Kopie (widoczna w aplikacji Pliki po włączeniu UIFileSharingEnabled), zostaje 14 ostatnich.
    Do pliku nic nie trafia, zanim nie zostanie przeczytany, żeby starszy stan nie nadpisał nowszego.
    Library trafia do kopii iPhone'a w iCloud; bez kopii byłby katalog 'LIBRARY_NO_CLOUD' (decyzja przed wydaniem). */
-import {S,adopt} from '../core/state.js?v=1.16.1';
-import {today} from '../core/util.js?v=1.16.1';
+import {S,adopt} from '../core/state.js?v=1.17.0';
+import {today} from '../core/util.js?v=1.17.0';
 
 export const store={ok:true,persisted:false,ls:true,file:false};
 export const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
@@ -41,10 +41,10 @@ async function fileWrite(json){
   lastLen=json.length;store.file=true;
   const d=today();if(lastCopy===d)return;
   await fsq('mkdir',{path:KOPIE,directory:DOC,recursive:true}).catch(()=>{});
-  await fsq('writeFile',{path:KOPIE+'/dieta-trening-'+d+'.json',data:json,directory:DOC,encoding:U8});
+  await fsq('writeFile',{path:KOPIE+'/szlif-'+d+'.json',data:json,directory:DOC,encoding:U8});
   lastCopy=d;lsSet('fit.copy',d);
   const r=await fsq('readdir',{path:KOPIE,directory:DOC}).catch(()=>null);
-  const old=((r&&r.files)||[]).map(f=>typeof f==='string'?f:f.name).filter(n=>/^dieta-trening-\d{4}-\d\d-\d\d\.json$/.test(n)).sort().slice(0,-KEEP);
+  const old=((r&&r.files)||[]).map(f=>typeof f==='string'?f:f.name).filter(n=>/^szlif-\d{4}-\d\d-\d\d\.json$/.test(n)).sort().slice(0,-KEEP);
   for(const n of old)await fsq('deleteFile',{path:KOPIE+'/'+n,directory:DOC}).catch(()=>{});
 }
 function fileSave(){if(!FS)return chain;

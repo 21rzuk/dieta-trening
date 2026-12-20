@@ -29,7 +29,7 @@ const txt=async s=>(await p.locator(s).first().innerText()).replace(/\u00a0/g,' 
 const sec=i=>p.locator('.sec').filter({has:p.locator(`[data-a=add][data-m="${i}"]`)});
 const jrow=()=>p.locator('[data-a=editItem]',{hasText:JP});
 const jn=async()=>(await items()).filter(i=>i.name===JP);
-const zjedzone=async()=>Number((await p.locator('.mac > div:last-child b').innerText()).replace(/\D/g,''));
+const zjedzone=async()=>Number((await p.locator('.ring .num').innerText()).replace(/\D/g,'')); // bez celu w kole są zjedzone kcal
 const sum=async()=>Math.round((await items()).reduce((s,x)=>s+x.kcal,0));
 
 // 1. dwa takie same jogurty: jeden wiersz, stos z jedną kartą pod spodem, 2 × 350 g, kalorie razem

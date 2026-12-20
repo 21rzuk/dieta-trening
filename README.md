@@ -1,4 +1,6 @@
-# Dieta i trening
+# Szlif
+
+Aplikacja do diety i treningu (wcześniej „Dieta i trening”). Adres strony i nazwa repozytorium zostają bez zmian, żeby zainstalowana aplikacja i zapisane dane działały dalej.
 
 Prosta aplikacja na telefon: licznik kalorii i makro oraz dziennik treningu siłowego. Działa w przeglądarce, instaluje się na ekranie początkowym iPhone'a i po instalacji otwiera się jak zwykła aplikacja, także bez internetu.
 
@@ -20,7 +22,11 @@ Zastrzeżenie zdrowotne (`ZDR` w `ui/app.js`) pokazuje się raz, przy pierwszym 
 
 ## Ekran powitalny i cel kalorii
 
-Nowa osoba (bez wpisów, treningów i planów, bez `fit.zdr`) widzi przy pierwszym uruchomieniu trzy kroki, a każdy da się pominąć: 1) cel (schudnąć, utrzymać wagę, przybrać na masie albo „Nie liczę kalorii”, które prowadzi od razu do planu) z zastrzeżeniem zdrowotnym, 2) dane do wzoru: płeć do wzoru na kalorie (z opcją „Średnia z obu”), rok urodzenia, wzrost, waga, ruch poza treningiem i liczba treningów w tygodniu, a pod nimi propozycja kalorii i makro do poprawienia, 3) gotowy plan treningowy albo „Później”. Profil zapisuje się w `S.settings.prof` (`{goal, sex, by, h, act, tr}`, wspólny z działem treningowym), waga w dzisiejszym dniu. Ten sam arkusz otwiera „Policz ze wzoru” w Ustawieniach (sekcja Dieta).
+Nowa osoba (bez wpisów, treningów i planów, bez `fit.zdr`) widzi przy pierwszym uruchomieniu najpierw powitanie na cały ekran (co daje aplikacja i zastrzeżenie zdrowotne, „Zaczynamy” albo „Pomiń”), a potem po jednym pytaniu na ekran, każde do pominięcia: 1) cel (schudnąć, utrzymać wagę, przybrać na masie albo „Nie liczę kalorii”, które prowadzi od razu do planu), 2) płeć do wzoru na kalorie (z opcją „Średnia z obu”), rok urodzenia, wzrost i waga, 3) ruch poza treningiem i liczba treningów w tygodniu, 4) wynik: kalorie dużą liczbą, makro pod spodem i pola do poprawy pod „Zmień liczby”, 5) gotowy plan treningowy albo „Później”. Profil zapisuje się w `S.settings.prof` (`{goal, sex, by, h, act, tr}`, wspólny z działem treningowym), waga w dzisiejszym dniu. „Policz ze wzoru” w Ustawieniach (sekcja Dieta) liczy to samo na jednym arkuszu.
+
+Kto pominie wyliczenie i nie wpisze własnego celu, nie ma celu kalorii (od 1.17.0 `DEF` ma cele 0): w Diecie koło pokazuje zjedzone kcal, obok białko bez liczby docelowej i przycisk „Ustaw cel”, a wykres w Postępie nie ma linii celu. Puste pola celu w Ustawieniach też znaczą „bez celu”. Zapisane wcześniej cele, także dawne domyślne 2500 kcal, zostają.
+
+Podgląd ekranu powitalnego dla osoby z danymi: Ustawienia, O aplikacji, „Ekran powitalny”. Przechodzi te same kroki, ale niczego nie zapisuje (`ob.demo`).
 
 Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 grudnia 2026): Mifflin-St Jeor (płeć zmienia tylko stałą: +5, −161, średnia −78) razy ruch poza treningiem (1,50 do 1,95) plus 0,02 za każdy trening w tygodniu (najwyżej 6). Redukcja to 0,5% masy na tydzień (0,25% przy BMI poniżej 20 i od 65 lat), masa 0,25%, deficyt najwyżej 25%, nadwyżka 15%, a cel redukcji nigdy poniżej max(BMR, 1200 kcal). Białko 1,6 do 2,0 g na kg masy odniesienia (nie więcej niż przy BMI 25), w polu środek widełek; tłuszcz 30% kalorii, węglowodany reszta. Poniżej 18 lat (rok urodzenia daje wiek z dokładnością do roku, więc liczy się ostrożniej) aplikacja nie proponuje celu, a przy BMI poniżej 18,5 zamienia redukcję na utrzymanie. `tests/cele.js` porównuje wyniki z 16 osobami przykładowymi działu. Przy celu poniżej 1200 kcal aplikacja zapisuje go, ale radzi ustalić dietę z lekarzem albo dietetykiem.
 

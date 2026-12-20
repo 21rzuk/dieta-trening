@@ -105,6 +105,23 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
   ok(e[11] > e[0] && miss <= 3, `rosnąca siła: cele rosną (${A.kg(log[0].w)}×${log[0].r} → ${A.kg(log[11].w)}×${log[11].r}), chybione ${miss} z 12`);
 }
 
+// 12b. ciąża (prof.preg = 1): powtórzenia dalej rosną, ale ciężar nie rośnie sam; karmienie (2) nie zmienia progresji
+{ const P = { settings: { prof: { preg: 1 } } };
+  reset([W(-7, ROW, four(30, 10))], P); t = T(ROW, '8-12');
+  ok(eq(t, 30, 11, 'powt'), 'ciąża: 30×10 → 30×11, powtórzenia rosną jak zwykle (' + show(t) + ')');
+  reset([W(-7, ROW, four(30, 12))], P); t = T(ROW, '8-12');
+  ok(eq(t, 30, 12, 'ciaza'), 'ciąża: komplet powtórzeń 30×12 → dalej 30×12 zamiast 32,5×8 (' + show(t) + ')');
+  ok(/ciąży/.test(A.WHY.ciaza), 'ciąża: podpowiedź mówi, czemu ciężar stoi (' + A.WHY.ciaza + ')');
+  reset([W(-90, BENCH, four(120, 5), null, 1), W(-7, BENCH, four(100, 6))], P); t = T(BENCH, '5-8');
+  ok(eq(t, 100, 6, 'ciaza'), 'ciąża: bez odbudowy w górę przy dawnym rekordzie, 100×6 zostaje (' + show(t) + ')');
+  reset([W(-14, BENCH, four(100, 6)), W(-7, BENCH, four(100, 6), { tw: 102.5, tr: 6, why: 'odbudowa' })], P); t = T(BENCH, '5-8');
+  ok(eq(t, 100, 6, 'ciaza'), 'ciąża: niezrobiony wyższy cel nie wraca, zostaje zrobiony ciężar 100×6 (' + show(t) + ')');
+  reset([W(-7, ROW, four(30, 12))], { settings: { prof: { preg: 2 } } }); t = T(ROW, '8-12');
+  ok(eq(t, 32.5, 8, 'ciezar'), 'karmienie piersią: zwykła progresja 30×12 → 32,5×8 (' + show(t) + ')');
+  reset([W(-7, ROW, four(30, 10))], P); const pc = A.plan12(ROW, 8, 12);
+  ok(pc && pc.out.length === 12 && pc.out.every(o => o.w === 30) && pc.out[1].r === 12 && pc.out[11].r === 12, 'ciąża: rozpiska 12 tygodni bez wzrostu ciężaru (' + (pc ? pc.out.map(o => A.kg(o.w) + '×' + o.r).join(' ') : 'brak') + ')');
+}
+
 // 13. rozgrzewka i ciężar na stronę gryfu
 ok(nb(A.warm(BENCH, 102.5)) === 'Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).', 'ława 102,5 kg: rozgrzewka 50/70/85% i 41,25 kg na stronę z krążkami');
 ok(nb(A.warm('Przysiad ze sztangą', 45)) === 'Rozgrzewka: gryf × 10, 22,5 × 5, 30 × 3, 37,5 × 2. Na stronę gryfu: 12,5 kg (10 + 2,5).', 'przysiad 45 kg: rozgrzewka zaokrąglona w dół do 2,5 kg');

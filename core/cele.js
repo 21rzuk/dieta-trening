@@ -47,7 +47,34 @@ export function plan(p){
     kcal,band:[Math.max(K.floor,kcal-half),kcal+half],floor:K.floor,
     p:[r5(pLo),r5(pHi)],pm:r5(pMid),f:r5(fat),fMin:r5(Math.max(0.2*kcal/9,0.5*ref)),c:r5(Math.max(0,carb)),notes}}
 // profil zapisany w aplikacji (S.settings.prof) i waga na wejście plan(); rok urodzenia daje wiek z dokładnością do roku
-export const fromProf=(pr,w,year)=>({sex:pr.sex,age:year-pr.by,ageMin:year-pr.by-1,h:pr.h,w,act:pr.act,nTr:pr.tr||0,goal:pr.goal});
+export const fromProf=(pr,w,year)=>({sex:pr.sex,age:year-pr.by,ageMin:year-pr.by-1,h:pr.h,w,act:pr.act,nTr:pr.tr||0,goal:pr.goal,k:pr.k||1,preg:pr.preg||0});
+// pasmo kalorii na ekranie: cel ± 5%, co najmniej ± 100 kcal, dół nie niżej niż podłoga redukcji (własny cel: bez podłogi)
+export const bandOf=(kcal,floor=0)=>{const half=Math.max(100,r50(0.05*kcal));return[Math.max(floor,kcal-half),kcal+half]};
+// numer dnia z klucza RRRR-MM-DD (do przeglądu), niezależny od strefy czasowej
+export const dayNo=k=>Math.round(Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))/864e5);
+/* Przegląd co 4 tygodnie (dział żywieniowy, narzędzie cel.js z regułą wody 0,7 kg; decyzja Michała 20 gru: jako propozycja).
+   days: [{d: numer dnia, w: masa|null, kcal: suma z dziennika|null, n: liczba wpisów}]; okno 28 ostatnich dni, wszystkie po `since`
+   (7 dni po każdej zmianie celu). Wynik: zawczesnie, malowazen, woda (again: 28), info (bez pełnego dziennika: sam trend),
+   bezzmian albo propozycja {k, from, to}. Pełny dziennik: 24 z 28 dni z co najmniej 3 wpisami i 60% celu. */
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+export function review({days,today,since,prof,target,plannedRate}){
+  const from=today-27;if(from<=since)return{kind:'zawczesnie'};
+  const L=days.filter(x=>x.d>=from&&x.d<=today),Wd=L.filter(x=>x.w!=null),wk=x=>Math.floor((x.d-from)/7),weeks=new Set(Wd.map(wk));
+  if(Wd.length<6||weeks.size<3)return{kind:'malowazen'};
+  // mediany tygodniowe i odporne nachylenie (Theil-Sen): jeden tydzień z wodą nie przesuwa wyniku
+  const P=[...weeks].sort().map(i=>[i,med(Wd.filter(x=>wk(x)===i).map(x=>x.w))]),Sl=[];
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)Sl.push((P[j][1]-P[i][1])/(P[j][0]-P[i][0]));
+  const sw=med(Sl),b=med(P.map(([x,y])=>y-sw*x));
+  // woda: tydzień odstaje od linii o ponad 0,7 kg albo mediana skacze z tygodnia na tydzień o ponad 0,7 kg ponad trend
+  const jump=P.some(([x,y],i)=>i>0&&x===P[i-1][0]+1&&Math.abs(y-P[i-1][1]-sw)>0.7);
+  if(jump||P.some(([x,y])=>Math.abs(y-(b+sw*x))>0.7))return{kind:'woda',again:28};
+  const slope=sw/7,pl=plan(prof),full=L.filter(x=>x.kcal!=null&&(x.n||0)>=3&&x.kcal>=0.6*target);
+  const out={slopeKgWk:+(slope*7).toFixed(2),plannedKgWk:+(prof.w*plannedRate/100).toFixed(2)};
+  if(full.length<24)return{kind:'info',...out};
+  const obs=full.reduce((a,x)=>a+x.kcal,0)/full.length-slope*7700,step=Math.max(-200,Math.min(200,(obs-pl.est)/2));
+  if(Math.abs(step)<100)return{kind:'bezzmian',obs:Math.round(obs),...out};
+  const est=Math.max(1.2*pl.bmr,Math.min(2.5*pl.bmr,pl.est+step)),k=est/pl.tdeeF,np=plan({...prof,k});
+  return{kind:'propozycja',obs:Math.round(obs),k:+k.toFixed(3),from:target,to:np.kcal,np,...out}}
 // teksty bez form zależnych od płci (dział żywieniowy, synteza 20 gru)
 export const NOTE={
   niedowaga:'Przy BMI poniżej 18,5 proponujemy utrzymanie wagi zamiast redukcji.',
@@ -60,4 +87,7 @@ export const TXT={
   red:'Proponujemy spokojne tempo: za mało jedzenia odbiera siłę na trening. Jeśli myśli o jedzeniu lub wadze zaczynają ciążyć, zrób przerwę od liczenia. Bezpłatna rozmowa: 116\u00a0123.',
   dla:'Wyliczenia są dla zdrowych dorosłych. Nie są przeznaczone dla osób poniżej 18 lat, w ciąży i karmiących piersią. Przy chorobie przewlekłej (np. cukrzyca, choroba nerek), po operacji bariatrycznej, przy lekach wpływających na apetyt lub poziom cukru oraz po 65. roku życia ustal cel z lekarzem.',
   ponizej18:'Wyliczenia są przygotowane dla dorosłych. Rosnący organizm potrzebuje innych zasad, więc nie proponujemy celu kalorii. Telefon zaufania dla dzieci i młodzieży: 116\u00a0111.',
-  brak:'Podaj płeć do wzoru, rok urodzenia, wzrost i wagę, a pokażemy propozycję.'};
+  brak:'Podaj płeć do wzoru, rok urodzenia, wzrost i wagę, a pokażemy propozycję.',
+  ciaza:'W ciąży i podczas karmienia piersią zapotrzebowanie jest inne, a odchudzanie nie jest wskazane. Cel ustal z lekarzem lub położną; dziennik i trening działają bez celu kalorii.',
+  k800:'Diety poniżej 800 kcal prowadzi się pod opieką lekarza, więc takiego celu nie zapisujemy.',
+  dolna:'Cel jest na dolnej granicy, niżej nie schodzimy. Sprawdź, czy wpisujesz wszystko (olej, napoje, porcje), albo dodaj trochę ruchu.'};

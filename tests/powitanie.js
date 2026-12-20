@@ -1,6 +1,7 @@
 // Test: ekran powitalny nowej osoby (powitanie, cel, dane do wzoru, ruch, propozycja kalorii i makro, plan), pominięcie, osoba poniżej 18 lat,
 // nowy plan bez „do nadrobienia” w pierwszym tygodniu, promocje domyślnie wyłączone, makro ze zdjęcia schowane bez klucza,
-// bez celu kalorii po pominięciu (tylko zjedzone), podgląd ekranu powitalnego z O aplikacji bez zapisu.
+// bez celu kalorii po pominięciu (tylko zjedzone), podgląd ekranu powitalnego z O aplikacji bez zapisu,
+// pasmo kalorii i widełki białka, ciąża i karmienie, granice własnego celu, przegląd celu co 4 tygodnie.
 // Dane są wymyślone. 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/powitanie.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const fs=require('fs'),path=require('path');
@@ -22,7 +23,9 @@ const mk=async(time)=>{const ctx=await b.newContext({viewport:{width:390,height:
 const helpers=p=>({tap:s=>p.locator(s).first().click(),title:async()=>nbs(await p.locator('#sheet .top h2').first().textContent()).toLowerCase(),
   open:()=>p.evaluate(()=>document.getElementById('shade').classList.contains('on')),sheet:async()=>nbs(await p.locator('#sheet').textContent()),
   st:()=>p.evaluate(()=>JSON.parse(localStorage.getItem('fit.v1')||'null')),shot:n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`})});
-const Y=new Date().getFullYear();
+const Y=new Date().getFullYear(),dk=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const seeded=async seed=>{const r=await mk();await r.ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);if(!localStorage.getItem('fit.zdr'))localStorage.setItem('fit.zdr','1')},JSON.stringify(seed));
+  await r.p.goto('http://localhost:8123/');await r.p.waitForTimeout(800);return r};
 
 // 1. nowa osoba: powitanie, potem po jednym pytaniu na ekran; wzór działu żywieniowego (mężczyzna 30 lat, 180 cm, 77,1 kg, trochę chodzi, 5 treningów, redukcja: 2550 kcal)
 {const{ctx,p}=await mk();const{tap,title,open,sheet,st,shot}=helpers(p);
@@ -59,10 +62,11 @@ await p.fill('#sk','2500');
 await tap('[data-a=calcSave]');await p.waitForTimeout(200);
 ok((await title())==='wybierz plan'&&await p.locator('#sheet .dots i.on').count()===5&&await p.locator('#sheet [data-a=obPack]').count()>=3,'krok 5: gotowe plany do wyboru');
 await shot('62-plan');
-const s1=await st();
+const s1=await st(),td=Object.keys(s1.days)[0];
 ok(s1.settings.kcal===2500&&s1.settings.p===140&&s1.settings.f===85&&s1.settings.c===305,'zapisany cel z ręczną poprawką kcal (2500) i makro z propozycji');
-ok(JSON.stringify(s1.settings.prof)===JSON.stringify({goal:'red',sex:'M',act:'troche',tr:5,by:Y-30,h:180}),'profil: '+JSON.stringify(s1.settings.prof));
-const td=Object.keys(s1.days)[0];ok(s1.days[td]&&s1.days[td].weight===77.1,'waga 77,1 kg zapisana na dziś');
+ok(JSON.stringify(s1.settings.band)==='[2350,2650]'&&JSON.stringify(s1.settings.pr)==='[125,155]','cel ze wzoru: pasmo 2350–2650 kcal i widełki białka 125–155 g ('+JSON.stringify([s1.settings.band,s1.settings.pr])+')');
+ok(JSON.stringify(s1.settings.prof)===JSON.stringify({goal:'red',sex:'M',act:'troche',tr:5,by:Y-30,h:180,at:td}),'profil z datą celu (do przeglądu za 4 tygodnie): '+JSON.stringify(s1.settings.prof));
+ok(s1.days[td]&&s1.days[td].weight===77.1,'waga 77,1 kg zapisana na dziś');
 await tap('[data-a=obPack][data-i="0"]');await p.waitForTimeout(300);
 ok(!(await open())&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'po wyborze planu ekran znika, zastrzeżenie zapamiętane');
 ok(await p.locator('[data-a=start][data-id]').count()===4,'po wyborze planu widać Trening z 4 treningami planu');
@@ -70,12 +74,17 @@ const s2=await st();const rs=Object.values(s2.routines);
 ok(rs.length===4&&rs.every(x=>x.c===td),'4 treningi planu z datą dodania');
 ok(!nbs(await p.locator('body').textContent()).includes('do nadrobienia'),'świeży plan bez „do nadrobienia”');
 await shot('63-trening-po-starcie');
+await p.locator('[data-t=dieta]').click();await p.waitForTimeout(150);
+{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('2350kcal do celu')&&sum.includes('0 / 2350–2650 kcal')&&sum.includes('0 / 125–155 g')&&sum.includes('Tłuszcz 0 / 85 g')&&sum.includes('Węgl. 0 / 305 g'),'Dieta: pasmo kalorii 2350–2650, białko 125–155 g, tłuszcz i węglowodany małym drukiem ('+sum+')')}
+await shot('63b-dieta-pasmo');
+ok(await p.locator('.sec h2',{hasText:'Przegląd celu'}).count()===0,'świeży cel: bez przeglądu');
 await p.reload();await p.waitForTimeout(700);ok(!(await open()),'po ponownym otwarciu ekran powitalny się nie pokazuje');
 // Ustawienia, Dieta: profil i „Policz ze wzoru” z zapisanymi danymi
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
 ok((await sheet()).includes('Cel: schudnąć · 30 lat · 180 cm · trochę chodzę · 5 treningów w tygodniu'),'Dieta w Ustawieniach pokazuje dane z profilu');
 await tap('[data-a=calcOpen]');await p.waitForTimeout(150);
 ok((await title())==='cel ze wzoru'&&(await p.inputValue('#obh'))==='180'&&(await p.inputValue('#obw'))==='77,1'&&await p.locator('#sheet [data-a=obSet][data-k=goal][aria-pressed=true]').textContent()==='Schudnąć','„Policz ze wzoru”: dane i cel z profilu, waga z ostatniego ważenia');
+ok(await p.locator('#obpg').isHidden(),'płeć do wzoru: mężczyzna, bez pytania o ciążę');
 await tap('[data-a=obSet][data-k=sex][data-v=X]');await p.waitForTimeout(100);const kx=+(await p.inputValue('#sk'));
 await tap('[data-a=obSet][data-k=sex][data-v=K]');await p.waitForTimeout(100);const kk=+(await p.inputValue('#sk'));
 ok(kk<kx&&kx<2550,'płeć zmienia tylko stałą we wzorze: kobieta < średnia < mężczyzna ('+kk+' < '+kx+' < 2550)');
@@ -119,7 +128,12 @@ ok((await st()).settings.promo===0&&(await title())==='dieta','„Ukryj” wył�
 // własny cel z Ustawień, potem z powrotem bez celu (puste pola)
 await tap('#sheet [data-a=close]');await p.waitForTimeout(150);
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.fill('#sk','2200');await p.fill('#sp','150');await tap('[data-a=saveS]');await p.waitForTimeout(200);
-{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('kcal zostało')&&sum.includes('/ 2200 kcal')&&sum.includes('/ 150 g')&&await p.locator('.sum [data-a=setGoal]').count()===0,'własny cel 2200 kcal i 150 g białka: koło liczy, ile zostało')}
+{const sum=nbs(await p.locator('.sum').textContent()),s=await st();ok(sum.includes('2100kcal do celu')&&sum.includes('0 / 2100–2300 kcal')&&sum.includes('0 / min. 150 g')&&await p.locator('.sum [data-a=setGoal]').count()===0&&!s.settings.band&&!s.settings.pr,'własny cel 2200 kcal i 150 g białka: pasmo ± 100 kcal i białko „co najmniej” ('+sum+')')}
+await shot('63c-wlasny-cel');
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.fill('#sk','700');await tap('[data-a=saveS]');await p.waitForTimeout(150);
+ok(nbs(await p.locator('#toast').textContent()).includes('poniżej 800 kcal')&&(await st()).settings.kcal===2200&&(await title())==='dieta','własny cel 700 kcal: odmowa, cel bez zmian');
+await p.fill('#sk','1000');await tap('[data-a=saveS]');await p.waitForTimeout(150);
+ok((await st()).settings.kcal===1000&&nbs(await p.locator('#toast').textContent()).includes('Zapisano'),'własny cel 1000 kcal: zapisany z ostrzeżeniem');
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.fill('#sk','');await p.fill('#sp','');await tap('[data-a=saveS]');await p.waitForTimeout(200);
 ok(nbs(await p.locator('.sum').textContent()).includes('kcal zjedzone')&&(await st()).settings.kcal===0&&(await st()).settings.p===0,'puste pola w Ustawieniach: znowu bez celu');
 await tap('.sum [data-a=setGoal]');await p.waitForTimeout(150);ok((await title())==='dieta'&&await p.locator('#sheet [data-a=calcOpen]').count()===1,'„Ustaw cel” otwiera Ustawienia diety z „Policz ze wzoru”');await tap('#sheet [data-a=close]');
@@ -157,7 +171,7 @@ await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setI
 await p.goto('http://localhost:8123/');await p.waitForTimeout(800);
 ok(await open()&&(await title())==='ważne','dane sprzed 1.16.0 bez potwierdzenia: tylko arkusz „Ważne”');
 await p.locator('[data-a=zdrOk]').click();await p.reload();await p.waitForTimeout(800);
-{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('kcal zostało')&&sum.includes('/ 2500 kcal'),'osoba z zapisanym celem 2500 kcal (sprzed 1.17.0) go zachowuje')}
+{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('2254kcal do celu')&&sum.includes('96 / 2350–2650 kcal')&&sum.includes('18 / min. 160 g'),'osoba z zapisanym celem 2500 kcal (sprzed 1.17.0) go zachowuje, na ekranie jako pasmo ('+sum+')')}
 ok(await p.evaluate(()=>import('./core/state.js?v='+document.querySelector('script[type=module]').src.split('?v=')[1]).then(m=>m.S.settings.promo))===1&&await p.locator('.sec h2',{hasText:'Promocje'}).count()===1,'stary zapis bez ustawienia promocji: promocje dalej widoczne');
 await ctx.close()}
 
@@ -195,6 +209,80 @@ await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');awai
 await tap('[data-a=obSet][data-k=sex][data-v=M]');await p.fill('#oby',String(Y-30));await p.fill('#obh','180');await p.fill('#obw','78');await p.waitForTimeout(150);
 const kp=+(await p.inputValue('#sk'));await tap('[data-a=calcSave]');await p.waitForTimeout(200);
 ok((await st()).settings.kcal===kp&&kp!==2300,'po podglądzie „Policz ze wzoru” w Ustawieniach zapisuje cel jak zwykle');
+await ctx.close()}
+
+// 7. ciąża i karmienie piersią: jedno pytanie w „Policz ze wzoru”, wtedy bez celu kalorii; „Nie” przywraca propozycję
+{const{ctx,p}=await seeded({settings:{kcal:1800,p:120,f:60,c:200,band:[1700,1900],pr:[105,130],rest:90,restM:150,awake:1,promo:0,prof:{goal:'red',sex:'K',act:'siedze',tr:3,by:Y-30,h:165,at:dk(-3)}},
+  days:{[dk(0)]:{id:dk(0),weight:65,items:[]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()});const{tap,sheet,st,shot}=helpers(p);
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
+{const t=await sheet();ok(t.includes('Na ekranie pasmo 1700–1900 kcal, białko 105–130 g.')&&t.includes('co 4 tygodnie Postęp porówna'),'Ustawienia Diety: pasmo, widełki białka i zapowiedź przeglądu')}
+await tap('[data-a=calcOpen]');await p.waitForTimeout(150);
+ok(await p.locator('#obpg').isVisible()&&await p.locator('#obpg [aria-pressed=true]').textContent()==='Nie','kobieta: pytanie o ciążę lub karmienie, domyślnie „Nie”');
+await tap('#obpg [data-v="1"]');await p.waitForTimeout(150);
+ok((await sheet()).includes('W ciąży i podczas karmienia piersią')&&await p.locator('#sk').count()===0,'„Ciąża”: zamiast propozycji tekst o celu z lekarzem lub położną');
+await shot('68-ciaza');
+await tap('[data-a=obSet][data-k=sex][data-v=M]');await p.waitForTimeout(100);
+ok(await p.locator('#obpg').isHidden()&&await p.locator('#sk').count()===1,'płeć do wzoru „mężczyzna” chowa pytanie i wraca propozycja');
+await tap('[data-a=obSet][data-k=sex][data-v=K]');await p.waitForTimeout(100);
+ok(await p.locator('#obpg [aria-pressed=true]').textContent()==='Nie'&&await p.locator('#sk').count()===1,'po powrocie do „kobieta” odpowiedź to „Nie”');
+await tap('#obpg [data-v="2"]');await p.waitForTimeout(100);ok(await p.locator('#sk').count()===0,'„Karmię”: też bez celu kalorii');
+await tap('[data-a=calcSave]');await p.waitForTimeout(200);
+{const s=await st();ok(s.settings.kcal===0&&s.settings.p===0&&!s.settings.band&&!s.settings.pr&&s.settings.prof.preg===2&&!s.settings.prof.at,'zapis przy karmieniu: bez celu kalorii, w profilu preg = 2')}
+ok(nbs(await p.locator('#toast').textContent()).includes('Bez celu kalorii'),'komunikat: bez celu kalorii, dziennik i trening działają');
+{const t=await sheet();ok(t.includes('karmienie piersią')&&t.includes('W ciąży i podczas karmienia piersią'),'Ustawienia Diety: w profilu karmienie i tekst o celu z lekarzem')}
+await tap('#sheet [data-a=close]');await p.waitForTimeout(150);
+ok(nbs(await p.locator('.sum').textContent()).includes('kcal zjedzone'),'Dieta: tylko zjedzone kalorie');
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=calcOpen]');await p.waitForTimeout(150);
+ok(await p.locator('#obpg [aria-pressed=true]').textContent()==='Karmię','„Policz ze wzoru” pamięta odpowiedź');
+await tap('#obpg [data-v="0"]');await p.waitForTimeout(100);ok(await p.locator('#sk').count()===1,'„Nie”: propozycja wraca');
+await tap('[data-a=calcSave]');await p.waitForTimeout(200);
+{const s=await st();ok(s.settings.kcal===1800&&s.settings.prof.preg===undefined&&s.settings.prof.at===dk(0),'po „Nie” wraca cel ze wzoru 1800 kcal, bez ciąży w profilu')}
+await ctx.close()}
+
+// 8. własny cel przy BMI poniżej 18,5: nie niżej niż zapotrzebowanie; bez celu też można
+{const{ctx,p}=await seeded({settings:{kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1,promo:0,prof:{goal:'utrz',sex:'K',act:'troche',tr:3,by:Y-22,h:168}},
+  days:{[dk(0)]:{id:dk(0),weight:50,items:[]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()});const{tap,title,st}=helpers(p);
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.fill('#sk','1600');await tap('[data-a=saveS]');await p.waitForTimeout(150);
+const msg=nbs(await p.locator('#toast').textContent()),mn=+((msg.match(/około (\d+) kcal/)||[])[1]);
+ok(msg.includes('BMI poniżej 18,5')&&mn===2100&&(await st()).settings.kcal===0&&(await title())==='dieta','BMI 17,7: własny cel 1600 kcal odrzucony, zapotrzebowanie około '+mn+' kcal');
+await p.fill('#sk','2100');await tap('[data-a=saveS]');await p.waitForTimeout(150);
+ok((await st()).settings.kcal===2100,'cel równy zapotrzebowaniu (jak w propozycji) zapisany');
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.fill('#sk','');await tap('[data-a=saveS]');await p.waitForTimeout(150);
+ok((await st()).settings.kcal===0,'przy niedowadze bez celu kalorii też można');
+await ctx.close()}
+
+// 9. przegląd celu co 4 tygodnie w Postępie: propozycja jednym stuknięciem, „Poczekaj 4 tygodnie”, sama waga bez dziennika, za wcześnie
+const revSeed=o=>{const days={};for(let i=40;i>=0;i--){const k=dk(-i),w=+(77.1+o.kgWk/7*(40-i)+((i%3)-1)*0.15).toFixed(1);
+  days[k]={id:k,weight:w,items:o.log?[0,1,2].map(j=>({id:'i'+i+'_'+j,meal:j,name:'Posiłek',g:300,kcal:850,p:47,f:28,c:102})):[]}}
+  return{settings:{kcal:2550,p:140,f:85,c:305,band:[2400,2700],pr:[125,155],rest:90,restM:150,awake:1,promo:0,prof:{goal:'red',sex:'M',act:'troche',tr:5,by:Y-30,h:180,at:dk(-o.at)}},days,foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}};
+const revH=p=>p.locator('.sec h2',{hasText:'Przegląd celu'}).count();
+{const{ctx,p}=await seeded(revSeed({kgWk:0,log:1,at:40}));const{tap,st,shot}=helpers(p);
+await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);
+const v=nbs(await p.locator('#v').textContent());
+ok(v.includes('Przegląd celu')&&v.includes('Twoja waga stoi w miejscu, a plan zakłada spadek o 0,4 kg tygodniowo.')&&v.includes('Proponujemy 2350 zamiast 2550 kcal.'),'Postęp: waga stoi przy pełnym dzienniku, propozycja 2350 zamiast 2550 kcal');
+ok(await p.locator('[data-a=revOk]').count()===1&&await p.locator('[data-a=revWait]').count()===1,'przyciski „Przyjmij” i „Poczekaj 4 tygodnie”');
+await shot('69-przeglad');
+await tap('[data-a=revOk]');await p.waitForTimeout(200);
+{const s=await st();ok(s.settings.kcal===2350&&s.settings.prof.k>0.9&&s.settings.prof.k<0.95&&s.settings.prof.at===dk(0)&&JSON.stringify(s.settings.band)==='[2250,2450]','przyjęty przegląd: 2350 kcal, pasmo 2250–2450, mnożnik k '+s.settings.prof.k+', nowa data celu')}
+ok(await revH(p)===0&&nbs(await p.locator('#toast').textContent()).includes('Nowy cel: 2350 kcal'),'po przyjęciu karta znika, komunikat z nowym celem');
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=calcOpen]');await p.waitForTimeout(150);
+ok(+(await p.inputValue('#sk'))===2350,'„Policz ze wzoru” po przeglądzie liczy z nowym mnożnikiem ('+(await p.inputValue('#sk'))+' kcal)');
+await ctx.close()}
+{const{ctx,p}=await seeded(revSeed({kgWk:0,log:1,at:40}));const{tap,st}=helpers(p);
+await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);await tap('[data-a=revWait]');await p.waitForTimeout(200);
+{const s=await st();ok(s.settings.kcal===2550&&s.settings.prof.next===dk(28)&&await revH(p)===0,'„Poczekaj 4 tygodnie”: cel bez zmian, następny przegląd za 28 dni')}
+await p.reload();await p.waitForTimeout(700);await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);
+ok(await revH(p)===0,'po ponownym otwarciu karta dalej schowana');
+await ctx.close()}
+{const{ctx,p}=await seeded(revSeed({kgWk:-0.4,log:0,at:40}));const{tap,st,shot}=helpers(p);
+await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);const v=nbs(await p.locator('#v').textContent());
+ok(v.includes('Przegląd celu')&&v.includes('Twoja waga spada o 0,4 kg tygodniowo')&&v.includes('Wpisuj posiłki przez 4 tygodnie')&&await p.locator('[data-a=revOk]').count()===0,'sama waga bez dziennika: trend i zachęta do wpisywania posiłków');
+await shot('69b-przeglad-sama-waga');
+await tap('[data-a=revWait]');await p.waitForTimeout(150);ok((await st()).settings.prof.next===dk(28)&&await revH(p)===0,'„OK” chowa kartę na 4 tygodnie');
+await ctx.close()}
+{const{ctx,p}=await seeded(revSeed({kgWk:0,log:1,at:20}));const{tap}=helpers(p);
+await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);
+ok(await revH(p)===0,'cel ustawiony 20 dni temu: przegląd jeszcze się nie pokazuje');
 await ctx.close()}
 
 ok(errs.length===0,'brak błędów w konsoli'+(errs.length?': '+errs.join(' | '):''));

@@ -1,7 +1,7 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {d1,dshort,e1,monday,num,nz,pd,r,same,shift,today} from './util.js?v=1.17.0';
-import {S,day,wsorted} from './state.js?v=1.17.0';
+import {d1,dshort,e1,monday,num,nz,pd,r,same,shift,today} from './util.js?v=1.18.0';
+import {S,day,wsorted} from './state.js?v=1.18.0';
 export const EXLIB=['Wyciskanie sztangi na ławce','Wyciskanie hantli na skosie','Wyciskanie żołnierskie (OHP)','Rozpiętki na maszynie','Pompki na poręczach','Wznosy bokiem','Prostowanie ramion na wyciągu','Wyciskanie francuskie','Martwy ciąg','Podciąganie na drążku','Wiosłowanie sztangą','Wiosłowanie hantlem','Ściąganie drążka wyciągu','Face pull','Uginanie ramion ze sztangą','Uginanie ramion z hantlami','Przysiad ze sztangą','Przysiad bułgarski','Wypychanie na suwnicy','Martwy ciąg rumuński','Hip thrust','Uginanie nóg leżąc','Prostowanie nóg siedząc','Wspięcia na palce','Plank','Allahy','Unoszenie nóg w zwisie','Wyciskanie sztangi na skosie','Wyciskanie hantli siedząc','Wyciskanie Arnolda','Wznosy bokiem na wyciągu','Rozpiętki na bramie','Prostowanie ramion z linkami','Prostowanie ramion nad głową','Podciąganie chwytem neutralnym','Wiosłowanie na wyciągu dolnym','Wiosłowanie T-sztangą','Wiosłowanie na maszynie','Ściąganie drążka wąsko','Narciarz na wyciągu','Odwrotne rozpiętki na wyciągu','Uginanie młotkowe','Uginanie hantli na skosie','Uginanie na modlitewniku','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
@@ -123,15 +123,17 @@ export function nextT(name,lo,hi){ // cel na najbliższy trening; null, gdy ćwi
     return{w:again&&P.w>step?P.w-step:P.w,r:Math.min(Math.max(P.r,lo-2,1),hi),why:'powrot',...base}}
   const miss=(a,b)=>!a||a.why==='lzej'?false:a.tr!=null?a.miss:!a.imp&&!!b&&!b.imp&&b.tr==null&&(t=>a.w<t.w||(a.w===t.w&&a.r<t.r))(adv({w:b.w,r:Math.min(b.r,hi)},lo,hi,step,rec,main,o,nw,name));
   if(miss(ss[0],ss[1])&&miss(ss[1],ss[2]))return{...lighter(L),why:'lzej',...base};
-  if(L.miss)return{w:L.tw,r:L.tr,why:'znowu',...base}; // cel nie wyszedł: ten sam cel jeszcze raz
-  return{...adv({w:L.w,r:Math.min(L.r,hi)},lo,hi,step,rec,reb,o,nw,name),...base};
+  const keep=t=>preg()&&t.w>L.w?{w:L.w,r:Math.min(Math.max(L.r,lo),hi),why:'ciaza'}:t; // w ciąży bez automatycznego dokładania ciężaru (dział treningowy i żywieniowy, 20 gru)
+  if(L.miss)return{...keep({w:L.tw,r:L.tr,why:'znowu'}),...base}; // cel nie wyszedł: ten sam cel jeszcze raz
+  return{...keep(adv({w:L.w,r:Math.min(L.r,hi)},lo,hi,step,rec,reb,o,nw,name)),...base};
 }
 export function plan12(name,lo,hi){
   const t=nextT(name,lo,hi);if(!t)return null;const step=stepFor(name),main=MAIN.test(name),out=[{w:t.w,r:t.r,why:t.why}];let st=out[0];
-  for(let i=1;i<12;i++){st=adv(st,lo,hi,step,t.rec,i>=4?main:t.reb,t.o,t.nw,name);out.push(st)} // po 4 udanych tygodniach odbudowa wraca
+  for(let i=1;i<12;i++){const nx=adv(st,lo,hi,step,t.rec,i>=4?main:t.reb,t.o,t.nw,name);st=preg()&&nx.w>st.w?{w:st.w,r:Math.min(Math.max(st.r,lo),hi),why:'ciaza'}:nx;out.push(st)} // po 4 udanych tygodniach odbudowa wraca; w ciąży ciężar stoi
   return{...t,out};
 }
-export const WHY={odbudowa:'wracasz do formy, więc więcej kilogramów',powt:'o jedno powtórzenie więcej',ciezar:'komplet powtórzeń, więc więcej kilogramów',lzej:'dwa razy z rzędu bez celu, więc lżejszy tydzień',powrot:'po lżejszym tygodniu wracasz do ciężaru sprzed niego',znowu:'ostatnio nie wyszło, więc ten sam cel',zakres:'ciężar przeliczony na powtórzenia z planu',przerwa:'po dłuższej przerwie zaczynasz od 90%',trudniej:'górna granica, więc rób wolniej albo trudniejszą wersję'};
+const preg=()=>((S.settings&&S.settings.prof)||{}).preg===1; // ciąża: cele treningowe bez dokładania ciężaru
+export const WHY={ciaza:'w ciąży ten sam ciężar, bez automatycznego dokładania',odbudowa:'wracasz do formy, więc więcej kilogramów',powt:'o jedno powtórzenie więcej',ciezar:'komplet powtórzeń, więc więcej kilogramów',lzej:'dwa razy z rzędu bez celu, więc lżejszy tydzień',powrot:'po lżejszym tygodniu wracasz do ciężaru sprzed niego',znowu:'ostatnio nie wyszło, więc ten sam cel',zakres:'ciężar przeliczony na powtórzenia z planu',przerwa:'po dłuższej przerwie zaczynasz od 90%',trudniej:'górna granica, więc rób wolniej albo trudniejszą wersję'};
 export function routineEx(from){ // ćwiczenia z planów, w kolejności dni tygodnia (od dnia from, gdy podany), bez powtórek
   const wk=x=>x.d==null?9:from!=null?(x.d-from+7)%7:(x.d+6)%7,seen=new Set,out=[];
   for(const x of Object.values(S.routines).sort((a,b)=>wk(a)-wk(b)||(a.o||0)-(b.o||0)))for(const e of x.ex){const k=e.name.trim().toLowerCase();if(!seen.has(k)){seen.add(k);out.push({...range(e.reps),name:e.name,sets:e.sets,day:x.name})}}

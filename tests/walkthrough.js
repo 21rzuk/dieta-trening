@@ -80,6 +80,8 @@ await bc.close();
 await p.waitForTimeout(2800);await shot('07-diet');
 let d=await items();const today=Object.keys(d)[0];ok(d[today].items.length===3,'3 pozycje w dzienniku: '+d[today].items.map(i=>i.name).join(', '));
 const promoSec=p.locator('.sec',{has:p.locator('h2',{hasText:'Promocje'})});
+ok(await promoSec.count()===0,'promocje domyślnie wyłączone u nowej osoby');
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=promoOn]');await p.waitForTimeout(300);
 ok((await promoSec.innerText()).replace(/\u00a0/g,' ').includes('na to, co jesz')&&(await promoSec.locator('.row').first().innerText()).replace(/\u00a0/g,' ').includes('Jaja'),'promocje: na górze to, co jesz (jajka)');
 await p.locator('[data-a=promos]').first().click();ok(await p.locator('#sheet .card .row').count()===1,'promocje: zakładka Dla Ciebie (jajka; masło marki Mlekovita nie łapie promocji na mleko)');
 await tap('[data-a=promos][data-f=bialko]');ok((await p.locator('#sheet .card .row').first().innerText()).replace(/\u00a0/g,' ').includes('kurczaka'),'promocje: najtańsze białko na górze');await shot('07b-promos');
@@ -158,12 +160,12 @@ await tap('[data-a=add][data-m="0"]');await p.fill('#q','mleko');ok(await p.loca
 await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).replace(/\u00a0/g,' ').includes('nie odpowiada'),'bez internetu baza online pokazuje jasny komunikat');await shot('09-offline');await tap('[data-a=close]');
 await ctx.setOffline(false);offline=false;
 // 9. kopia zapasowa i wczytanie na "nowym telefonie"
-await tap('[data-a=settings]');await shot('10-settings');
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dane]');await shot('10-settings');
 const [dl]=await Promise.all([p.waitForEvent('download'),tap('[data-a=backup]')]);const file=path.join(os.tmpdir(),'dieta-trening-kopia.json');await dl.saveAs(file);
 const bk=JSON.parse(fs.readFileSync(file,'utf8'));ok(bk.days[today].items.length===3&&Object.keys(bk.workouts).length===1,'kopia zawiera dziennik i trening ('+dl.suggestedFilename()+')');
 ok(Object.values(bk.favs||{}).filter(x=>!x.off).length===1&&Object.values(bk.favs).some(x=>x.off),'kopia zawiera ulubione (z zapamiętanym odznaczeniem)');
 const ctx2=await b.newContext({viewport:{width:390,height:844},colorScheme:scheme});await ctx2.addInitScript(()=>localStorage.setItem('fit.zdr','1'));const p2=await ctx2.newPage();p2.on('pageerror',e=>errs.push('PAGEERR2 '+e.message));
-await p2.goto(URL0);await p2.locator('[data-a=settings]').first().click();await p2.locator('[data-a=imp]').click();await p2.setInputFiles('#imf',file);await p2.locator('[data-a=impGo]').click();await p2.waitForTimeout(400);
+await p2.goto(URL0);await p2.locator('[data-a=settings]').first().click();await p2.locator('[data-a=settings][data-s=dane]').click();await p2.locator('[data-a=imp]').click();await p2.setInputFiles('#imf',file);await p2.locator('[data-a=impGo]').click();await p2.waitForTimeout(400);
 ok(await p2.locator('[data-a=editItem]').count()===3,'kopia wczytana na czystym urządzeniu');ok(await p2.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).favs||{}).filter(x=>!x.off).length)===1,'ulubione wczytane z kopii');await ctx2.close();
 // 9b. progresja: komplet powtórzeń -> następnym razem 2,5 kg więcej
 await tap('[data-t=trening]');await tap('[data-a=start][data-id]');
@@ -238,7 +240,7 @@ await tap('[data-t=dieta]');await tap('[data-a=startT]');ok((await p.locator('.b
 const hist={workouts:{n1:{id:'n1',date:D(-60),start:Date.now()-60*864e5,end:Date.now()-60*864e5+36e5,imp:1,name:'Push',u:1,ex:[{name:'Wyciskanie żołnierskie (OHP)',sets:[{w:'63',r:'5',done:true},{w:'63',r:'5',done:true},{w:'63',r:'5',done:true}]},{name:'Podciąganie na drążku',sets:[{w:'20',r:'5',done:true},{w:'20',r:'5',done:true}]}]},
   n2:{id:'n2',date:D(-5),start:Date.now()-5*864e5,end:Date.now()-5*864e5+36e5,imp:1,name:'Push',u:1,ex:[{name:'Wyciskanie żołnierskie (OHP)',sets:[{w:'40',r:'8',done:true},{w:'50',r:'8',done:true},{w:'50',r:'8',done:true}]},{name:'Podciąganie na drążku',sets:[{w:'',r:'8',done:true},{w:'',r:'7',done:true},{w:'',r:'6',done:true}]}]},
   c1:{id:'c1',kind:'cardio',name:'Basen',date:D(-7),start:Date.now()-7*864e5,end:Date.now()-7*864e5+27e5,min:45,ex:[],u:1}}};
-await tap('[data-a=settings]');await tap('[data-a=imp]');await p.fill('#imt',JSON.stringify(hist));await tap('[data-a=impGo]');await p.waitForTimeout(300);
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dane]');await tap('[data-a=imp]');await p.fill('#imt',JSON.stringify(hist));await tap('[data-a=impGo]');await p.waitForTimeout(300);
 await tap('[data-t=trening]');ok((await p.locator('[data-a=showW]').filter({hasText:'z notatek'}).count())===2,'treningi z notatek w historii, bez wymyślonego czasu');
 const ohp=p.locator('[data-a=prog]',{hasText:'OHP'});ok(await ohp.count()===1,'karta Progres pokazuje ćwiczenia z historią');await shot('15-progress-card');
 await ohp.click();ok(await p.locator('#sheet .row').count()===12&&(await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='52,5 kg × 8','rozpiska na 12 tygodni zaczyna od odbudowy formy (52,5 kg × 8)');await shot('16-progress-plan');
@@ -263,17 +265,17 @@ ok(cws==='Basen:45:0,Basen:50:1500'&&await p.locator('.row',{hasText:'Dziś base
 await tap('[data-t=trening]');ok((await p.locator('[data-a=showW]',{hasText:'Basen'}).first().textContent()).replace(/\u00a0/g,' ').includes('50 min · 1500 m')&&(await p.locator('.row',{hasText:'Basen albo cardio'}).textContent()).includes('zrobione w tym tyg.'),'basen w historii i na liście planów');
 await tap('[data-t=postep]');ok(await p.locator('.cal i.c').count()>=1&&(await p.locator('.stat').first().textContent()).replace(/\u00a0/g,' ').includes('i 1 × basen'),'basen w kalendarzu Regularności i w liczniku tygodnia');await shot('19-regularity-cardio');
 // 11c. Ustawienia: ekran nie gaśnie przez cały trening, nie tylko w przerwie
-await tap('[data-t=trening]');await tap('[data-a=settings]');ok(await p.locator('#saw option').count()===3&&(await p.inputValue('#saw'))==='1','Ustawienia: ekran w czasie treningu, domyślnie nie gaśnie w przerwie');
+await tap('[data-t=trening]');await tap('[data-a=settings]');await tap('[data-a=settings][data-s=trening]');ok(await p.locator('#saw option').count()===3&&(await p.inputValue('#saw'))==='1','Ustawienia: ekran w czasie treningu, domyślnie nie gaśnie w przerwie');
 await p.selectOption('#saw','2');await tap('[data-a=saveS]');const wl0=await p.evaluate(()=>__wl.length);
 await tap('[data-a=start][data-id]');await p.waitForTimeout(1300);ok((await p.evaluate(n=>__wl.slice(n).join(','),wl0))==='req:screen','opcja "przez cały trening": ekran nie gaśnie od startu, jeszcze przed pierwszą przerwą');
 await tap('[data-a=cancelW]');await p.waitForTimeout(1300);ok((await p.evaluate(()=>__wl.slice(-1)[0]))==='rel','po porzuceniu treningu ekran znowu może zgasnąć');
-await tap('[data-a=settings]');await p.selectOption('#saw','1');await tap('[data-a=saveS]');
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=trening]');await p.selectOption('#saw','1');await tap('[data-a=saveS]');
 // 11d. plan, którego dzień w tym tygodniu minął bez treningu: "do nadrobienia" na liście planów, a w wolny dzień w Diecie (zegar: środa)
 const ctx3=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme});await ctx3.clock.setFixedTime(new Date(2026,11,16,10,0,0));
 await ctx3.addInitScript(()=>localStorage.setItem('fit.zdr','1')); // zastrzeżenie zdrowotne potwierdzone (sprawdza je tests/ustawienia.js)
 const p3=await ctx3.newPage();p3.on('pageerror',e=>errs.push('PAGEERR3 '+e.message));await p3.goto(URL0);await p3.waitForTimeout(400);
 const R3=(id,name,d)=>({id,name,d,u:1,ex:[{name:'Wiosłowanie sztangą',sets:3,reps:'6-10'},{name:'Face pull',sets:3,reps:'12-15'}]}),mon=new Date(2026,11,14,18).getTime();
-const imp3=async o=>{await p3.locator('[data-a=settings]').first().click();await p3.locator('[data-a=imp]').click();await p3.fill('#imt',JSON.stringify(o));await p3.locator('[data-a=impGo]').click();await p3.waitForTimeout(300)};
+const imp3=async o=>{await p3.locator('[data-a=settings]').first().click();await p3.locator('[data-a=settings][data-s=dane]').click();await p3.locator('[data-a=imp]').click();await p3.fill('#imt',JSON.stringify(o));await p3.locator('[data-a=impGo]').click();await p3.waitForTimeout(300)};
 await imp3({routines:{r1:R3('r1','Push',1),r2:R3('r2','Pull',2),r3:R3('r3','Nogi',5)},workouts:{w1:{id:'w1',date:'2026-12-14',start:mon,end:mon+36e5,name:'Push',u:1,ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'100',r:'6',done:true}]}]}}});
 const td3=p3.locator('.row',{hasText:'Do nadrobienia: Pull'});ok(await td3.count()===1&&(await td3.textContent()).replace(/\u00a0/g,' ').includes('z wtorku · 2 ćwiczenia'),'w wolny dzień Dieta podpowiada plan, który w tym tygodniu przepadł (Pull z wtorku)');await p3.screenshot({path:`${OUT}/${scheme}-20-missed-diet.png`});
 await p3.locator('[data-t=trening]').click();const rw3=n=>p3.locator('.row',{has:p3.locator('[data-a=start]'),hasText:n}).textContent();
@@ -283,7 +285,7 @@ const tue=new Date(2026,11,15,18).getTime();await imp3({workouts:{w2:{id:'w2',da
 await p3.locator('[data-t=dieta]').click();ok(await td3.count()===0,'trening tego dnia pod inną nazwą też się liczy: nic do nadrobienia');
 await ctx3.close();
 // 11e. zapomniane Zakończ: trening bez ruchu od 4 godzin zapisuje się sam z godziną ostatniej serii; Cofnij zostawia go otwartego
-const t5=Date.now()-5*36e5;await tap('[data-a=settings]');await tap('[data-a=imp]');
+const t5=Date.now()-5*36e5;await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dane]');await tap('[data-a=imp]');
 await p.fill('#imt',JSON.stringify({workouts:{st1:{id:'st1',date:D(0),start:t5-36e5,name:'Pull',u:Date.now(),ex:[{name:'Wiosłowanie sztangą',sets:[{w:'60',r:'8',done:true,t:t5-18e5},{w:'60',r:'8',done:true,t:t5},{w:'60',r:'8',done:false}]}]}}}));await tap('[data-a=impGo]');await p.waitForTimeout(300);
 await p.reload();await p.waitForTimeout(700);const st=await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).workouts.st1);
 ok(st&&st.end===t5+12e4&&st.ex[0].sets.length===2&&(await p.locator('#toast').textContent()).includes('Zapisany niezakończony trening Pull, ostatnia seria')&&await p.locator('[data-a=finish]').count()===0,'zapomniane Zakończ: po 4 godzinach trening zapisany z godziną ostatniej serii, bez niezrobionej serii');await shot('21-stale-saved');
@@ -291,8 +293,9 @@ await tap('#toast button');await p.waitForTimeout(200);ok(await p.locator('[data
 await p.reload();await p.waitForTimeout(600);ok(await p.locator('[data-a=finish]').count()===1,'po Cofnij trening zostaje otwarty także po ponownym otwarciu aplikacji');
 await tap('[data-a=finish]');await p.waitForTimeout(300);ok((await p.locator('#sheet .stat b').first().textContent())==='62'&&!('keep' in await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).workouts.st1)),'Zakończ długo po ostatniej serii: czas treningu liczony do niej (62 min)');await tap('[data-a=close]');
 // 12. makro ze zdjęcia lub opisu (Claude podstawiony)
-await tap('[data-t=dieta]');await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');
-ok(await p.locator('#sheet [data-a=settings]').count()===1,'AI bez klucza: arkusz kieruje do Ustawień');await tap('#sheet [data-a=settings]');
+await tap('[data-t=dieta]');await tap('[data-a=add][data-m="2"]');
+ok(await p.locator('#sheet [data-a=ai]').count()===0,'AI bez klucza: w Dodaj nie ma „Zdjęcie lub opis”');await tap('#sheet [data-a=close]');
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=aiOn]');
 const KEY='sk-ant-test-'+'0'.repeat(24);await p.fill('#aik',KEY);await tap('[data-a=aiSave]');
 ok(!(await p.evaluate(k=>(localStorage.getItem('fit.v1')||'').includes(k),KEY))&&(await p.evaluate(()=>JSON.parse(localStorage.getItem('fit.ai')).model))==='claude-opus-5-5','klucz API tylko w fit.ai, nie w danych ani kopii; domyślnie Opus 5.5');
 await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.fill('#ait','2 jajka sadzone i kromka chleba');await tap('[data-a=aiGo]');

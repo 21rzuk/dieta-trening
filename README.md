@@ -10,22 +10,29 @@ Prosta aplikacja na telefon: licznik kalorii i makro oraz dziennik treningu sił
 
 ## Gdzie są dane
 
-Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Nic nie jest wysyłane na serwer, poza zdjęciem lub opisem posiłku, gdy użyjesz makro ze zdjęcia (wtedy idą do Anthropic, na Twoim kluczu API). Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
+Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Nic nie jest wysyłane na serwer, poza zdjęciem lub opisem posiłku, gdy użyjesz makro ze zdjęcia (wtedy idą do Anthropic, na Twoim kluczu API). Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach, w sekcji Dane, jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
 
-„Usuń wszystkie dane" (Ustawienia, karta Twoje dane) po potwierdzeniu czyści z urządzenia stan w localStorage i IndexedDB, klucz API, zapamiętane promocje i potwierdzenie zastrzeżenia zdrowotnego (wszystkie klucze `fit.*`). Plików aplikacji i bazy produktów nie rusza, bo to nie są dane użytkownika.
+„Usuń wszystkie dane" (Ustawienia, sekcja Dane) po potwierdzeniu czyści z urządzenia stan w localStorage i IndexedDB, klucz API, zapamiętane promocje i potwierdzenie zastrzeżenia zdrowotnego (wszystkie klucze `fit.*`). Plików aplikacji i bazy produktów nie rusza, bo to nie są dane użytkownika.
 
 W aplikacji na iPhone'a (wersja z Capacitor, w przygotowaniu) dochodzi trzecie miejsce: plik. Zapis robi `platform/store.js` przez wtyczkę Filesystem: najpierw `stan.tmp.json`, potem poprzedni `stan.json` staje się `stan.prev.json`, a nowy plik zajmuje jego miejsce, więc przerwany zapis nie psuje danych. Gdy nowy stan jest ponad dwa razy mniejszy od poprzedniego dużego, stary trafia jeszcze do `stan.duzy.json`. Raz dziennie aplikacja zapisuje kopię `Kopie/dieta-trening-RRRR-MM-DD.json` w Dokumentach (zostaje 14 najnowszych). Przy starcie wygrywa najnowszy poprawny stan z pliku, localStorage i IndexedDB, a pierwszy ekran czeka na plik, więc wyczyszczona przez iOS pamięć przeglądarki nie pokaże pustej aplikacji. Pliki są w folderze Library, który wchodzi do kopii iCloud telefonu; folder bez kopii (`LIBRARY_NO_CLOUD`) to decyzja przed wydaniem. W przeglądarce wszystko działa jak dotąd.
 
-Zastrzeżenie zdrowotne (`ZDR` w `ui/app.js`) pokazuje się raz, przy pierwszym uruchomieniu na danym urządzeniu (potwierdzenie w localStorage `fit.zdr`, poza kopią), i stale w Ustawieniach. Przy celu poniżej 1200 kcal aplikacja zapisuje go, ale radzi ustalić dietę z lekarzem albo dietetykiem.
+Zastrzeżenie zdrowotne (`ZDR` w `ui/app.js`) pokazuje się raz, przy pierwszym uruchomieniu na danym urządzeniu (potwierdzenie w localStorage `fit.zdr`, poza kopią), i stale w Ustawieniach (O aplikacji, Zdrowie). U nowej osoby jest częścią ekranu powitalnego, a u osoby, która ma już wpisy, pokazuje się samo.
+
+## Ekran powitalny i cel kalorii
+
+Nowa osoba (bez wpisów, treningów i planów, bez `fit.zdr`) widzi przy pierwszym uruchomieniu trzy kroki, a każdy da się pominąć: 1) cel (schudnąć, utrzymać wagę, przybrać na masie albo „Nie liczę kalorii”, które prowadzi od razu do planu) z zastrzeżeniem zdrowotnym, 2) dane do wzoru: płeć do wzoru na kalorie (z opcją „Średnia z obu”), rok urodzenia, wzrost, waga, ruch poza treningiem i liczba treningów w tygodniu, a pod nimi propozycja kalorii i makro do poprawienia, 3) gotowy plan treningowy albo „Później”. Profil zapisuje się w `S.settings.prof` (`{goal, sex, by, h, act, tr}`, wspólny z działem treningowym), waga w dzisiejszym dniu. Ten sam arkusz otwiera „Policz ze wzoru” w Ustawieniach (sekcja Dieta).
+
+Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 grudnia 2026): Mifflin-St Jeor (płeć zmienia tylko stałą: +5, −161, średnia −78) razy ruch poza treningiem (1,50 do 1,95) plus 0,02 za każdy trening w tygodniu (najwyżej 6). Redukcja to 0,5% masy na tydzień (0,25% przy BMI poniżej 20 i od 65 lat), masa 0,25%, deficyt najwyżej 25%, nadwyżka 15%, a cel redukcji nigdy poniżej max(BMR, 1200 kcal). Białko 1,6 do 2,0 g na kg masy odniesienia (nie więcej niż przy BMI 25), w polu środek widełek; tłuszcz 30% kalorii, węglowodany reszta. Poniżej 18 lat (rok urodzenia daje wiek z dokładnością do roku, więc liczy się ostrożniej) aplikacja nie proponuje celu, a przy BMI poniżej 18,5 zamienia redukcję na utrzymanie. `tests/cele.js` porównuje wyniki z 16 osobami przykładowymi działu. Przy celu poniżej 1200 kcal aplikacja zapisuje go, ale radzi ustalić dietę z lekarzem albo dietetykiem.
 
 ## Co jest w środku
 
 | Plik | Do czego służy |
 | --- | --- |
 | `index.html` | Wygląd (CSS ze zmiennymi kolorów) i szkielet strony, który ładuje `ui/app.js` jako moduł |
-| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia) |
+| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru) |
 | `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne) |
-| `ui/` | `app.js`: widoki, arkusze, akcje (`A`), ikony, zastrzeżenie, start aplikacji (`VER`) |
+| `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`) |
+| `polityka.html` | Polityka prywatności (szkic z polami do uzupełnienia), pokazywana w Ustawieniach, w sekcji O aplikacji; ten sam adres posłuży dla App Store |
 | `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
 | `manifest.webmanifest`, `icons/` | Nazwa, ikona i tryb pełnoekranowy po instalacji |
 | `vendor/` | Czytnik kodów kreskowych dla iPhone'a i oficjalne SDK Anthropic do makro ze zdjęcia, z tekstami ich licencji |
@@ -33,7 +40,7 @@ Zastrzeżenie zdrowotne (`ZDR` w `ui/app.js`) pokazuje się raz, przy pierwszym 
 | `produkty.txt` | Duża baza produktów: ok. 31 tys. produktów sprzedawanych w Polsce albo z polskim kodem kreskowym, z wartościami na 100 g |
 | `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
 | `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js`, podgląd dopasowań przygotowania (`prep_check.js`) i grup podmiany (`grp_check.js`) oraz zmiana i sprawdzenie wersji modułów (`wersja.js`) |
-| `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`), posiłek jak ostatnio i podmiana składnika (`szablony.js`), sztuki tego samego produktu (`sztuki.js`), Ustawienia i zastrzeżenia (`ustawienia.js`), zapis do pliku w aplikacji na iPhone'a (`zapis.js`) oraz silnik progresu (`progres.js`) |
+| `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`), posiłek jak ostatnio i podmiana składnika (`szablony.js`), sztuki tego samego produktu (`sztuki.js`), Ustawienia i zastrzeżenia (`ustawienia.js`), zapis do pliku w aplikacji na iPhone'a (`zapis.js`), ekran powitalny i cel ze wzoru (`powitanie.js`, `cele.js`) oraz silnik progresu (`progres.js`) |
 
 Moduły importują się nawzajem z tym samym `?v=WERSJA` w adresie, więc telefon nigdy nie złoży aplikacji z nowych i starych plików, a `sw.js` trzyma w pamięci tylko bieżącą wersję. Rdzeń nie dotyka strony (bez `document`), dlatego testy silnika i narzędzia w `tools/` ładują go wprost w Node. W `ui/app.js` są widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, makro ze zdjęcia lub opisu (`aiAsk`), baza online, skaner, edytor planu i akcje (`A`).
 
@@ -74,6 +81,7 @@ W Dodaj jest „Zdjęcie lub opis”: zdjęcie talerza (zmniejszone w telefonie 
 
 - Działa na kluczu API użytkownika z [Claude Console](https://platform.claude.com/keys/api-keys), z doładowanymi kredytami. Klucz i wybrany model leżą tylko w `localStorage` pod `fit.ai`, poza obiektem `S`, więc nie trafiają do kopii.
 - Wywołanie idzie przez oficjalne SDK `@anthropic-ai/sdk` (wersja w `SDKV`), złożone w jeden moduł `vendor/anthropic-sdk.js` przez `tools/build-sdk.sh` i wczytywane dopiero przy pierwszym użyciu. Nowa wersja SDK: `tools/build-sdk.sh 1.x.y`, potem podbij `SDKV`.
+- Przycisk „Zdjęcie lub opis” jest w Dodaj tylko wtedy, gdy w telefonie jest klucz. Klucz wpisuje się w Ustawieniach, w sekcji Dieta, po „Włącz” przy „Makro ze zdjęcia”.
 - Domyślny model to Claude Opus 5.5 z `effort: 'medium'`; w Ustawieniach można wybrać Sonnet 5.5 albo Haiku 5.5 (taniej). Włączony jest serwerowy fallback (`fallbacks: 'default'`, beta `server-side-fallback-2026-07-01`): gdy model odmówi, serwer sam ponawia zapytanie na modelu zapasowym.
 - Błędy (zły klucz, brak środków, limit zapytań, brak sieci) rozpoznawane są po typach błędów SDK i pokazywane po polsku.
 
@@ -81,11 +89,13 @@ W Dodaj jest „Zdjęcie lub opis”: zdjęcie talerza (zmniejszone w telefonie 
 
 `promocje.json` zawiera ręcznie przepisane promocje z gazetek (sklep, cena, daty, warunki typu Lidl Plus albo Moja Biedronka), a przy każdej pozycji fragmenty nazw do dopasowania (`k`, wykluczenia w `x`) i typowe makro na 100 g (`m`), z których liczy się cena 100 g białka. Aplikacja pokazuje na ekranie Dieta promocje na ulubione produkty (na górze, z gwiazdką i dopiskiem „pasuje do ulubionych”) i na rzeczy z Twojego dziennika z ostatnich 30 dni, a gdy takich nie ma, najtańsze źródła białka. Dopasowanie liczy się w telefonie i patrzy na nazwę produktu bez marki w nawiasie (masło Mlekovita nie łapie promocji na mleko). Przeterminowane pozycje znikają same.
 
+Od 1.16.0 promocje są u nowych osób wyłączone (`DEF.promo` 0) i włącza się je w Ustawieniach, w sekcji Dieta. Zapis sprzed 1.16.0 nie ma tego ustawienia, więc `adopt` (i wczytanie kopii) zostawia wtedy promocje włączone, jak były.
+
 ## Trening
 
 Gotowe plany siedzą w tablicy `PACKS` w `core/trening.js`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. Pierwszy z nich to 4 dni: push (pon), pull (wt), nogi (pt), góra (sob), bo w czwartki jest basen.
 
-Plan zrobiony w bieżącym tygodniu ma na liście dopisek „zrobiony w tym tyg.”, a plan, którego dzień w tym tygodniu już minął bez żadnego treningu siłowego (i nie zrobiono go w inny dzień), dopisek „do nadrobienia” (`missed`). W wolny dzień (bez planu, bez treningu i poza dniem basenu) Dieta podpowiada najświeższy z nich: „Do nadrobienia: Pull, z wtorku” ze Startem. Po zakończeniu treningu pojawia się podsumowanie: czas, serie, objętość, nowe rekordy, liczba treningów w tym tygodniu i następny trening z planu; „Cofnij zakończenie” wraca do treningu. Przerwa po serii trwa 150 s w ciężkich ćwiczeniach wielostawowych (te same, które łapie `MAIN`) i 90 s w pozostałych; oba czasy zmienia się w Ustawieniach. W czasie przerwy ekran nie gaśnie (Screen Wake Lock, w aplikacji z ekranu początkowego od iOS 18.4), a nad paskiem przerwy widać, ile jej zostało. W Ustawieniach („Ekran w czasie treningu”, `settings.awake`: 1 w przerwie, 2 przez cały trening, 0 jak zwykle) ekran może też nie gasnąć przez cały trening albo gasnąć normalnie. Odliczania na zablokowanym ekranie strona nie pokaże, bo iPhone daje Live Activities tylko aplikacjom natywnym, a powiadomienie o końcu przerwy przy zablokowanym telefonie wymagałoby serwera wysyłającego Web Push. Po końcu przerwy pasek robi się czarny (w ciemnym trybie biały), mignie i przez 3 minuty liczy czas ponad przerwę („+0:45”).
+Plan zrobiony w bieżącym tygodniu ma na liście dopisek „zrobiony w tym tyg.”, a plan, którego dzień w tym tygodniu już minął bez żadnego treningu siłowego (i nie zrobiono go w inny dzień), dopisek „do nadrobienia” (`missed`). Plan dodany z gotowych albo nowy z edytora dostaje datę dodania (`c`) i zaległości liczy dopiero od następnego tygodnia, więc świeży plan niczego nie wypomina; plany bez tej daty (sprzed 1.16.0, z kopii) działają jak wcześniej. W wolny dzień (bez planu, bez treningu i poza dniem basenu) Dieta podpowiada najświeższy z nich: „Do nadrobienia: Pull, z wtorku” ze Startem. Po zakończeniu treningu pojawia się podsumowanie: czas, serie, objętość, nowe rekordy, liczba treningów w tym tygodniu i następny trening z planu; „Cofnij zakończenie” wraca do treningu. Przerwa po serii trwa 150 s w ciężkich ćwiczeniach wielostawowych (te same, które łapie `MAIN`) i 90 s w pozostałych; oba czasy zmienia się w Ustawieniach, w sekcji Trening. W czasie przerwy ekran nie gaśnie (Screen Wake Lock, w aplikacji z ekranu początkowego od iOS 18.4), a nad paskiem przerwy widać, ile jej zostało. W Ustawieniach („Ekran w czasie treningu”, `settings.awake`: 1 w przerwie, 2 przez cały trening, 0 jak zwykle) ekran może też nie gasnąć przez cały trening albo gasnąć normalnie. Odliczania na zablokowanym ekranie strona nie pokaże, bo iPhone daje Live Activities tylko aplikacjom natywnym, a powiadomienie o końcu przerwy przy zablokowanym telefonie wymagałoby serwera wysyłającego Web Push. Po końcu przerwy pasek robi się czarny (w ciemnym trybie biały), mignie i przez 3 minuty liczy czas ponad przerwę („+0:45”).
 
 W trakcie treningu:
 
@@ -121,13 +131,13 @@ Cel na każdy trening i rozpiskę na 12 tygodni liczy silnik progresu (`sessions
 
 Cel na dziś trafia do każdej serii przy starcie treningu z planu, a karta Progres (Trening) i linia przerywana na wykresie Siła (Postęp) pokazują rozpiskę.
 
-Historię z notatek wczytuje się jak kopię (Ustawienia, Wczytaj kopię): plik JSON z kluczem `workouts`, treningi mają `imp: 1`, więc w historii nie udają czasu trwania.
+Historię z notatek wczytuje się jak kopię (Ustawienia, Dane, Wczytaj kopię): plik JSON z kluczem `workouts`, treningi mają `imp: 1`, więc w historii nie udają czasu trwania.
 
 ## Wygląd
 
 Czarno-biały, w stylu plakatu: nagłówki i duże liczby krojem Anton, przyciski i etykiety wersalikami (Barlow Condensed), zwykły tekst krojem Barlow. Fonty są w `fonts/` (z paczek @fontsource 5.3.1, licencja SIL OFL 1.1) i ładują się z aplikacji, więc telefon nie łączy się z Google Fonts, a teksty wyglądają tak samo bez internetu. Każdy krój ma dwa pliki: podstawowy alfabet łaciński i rozszerzony z polskimi znakami (`unicode-range`). Kolory są tylko w zmiennych CSS na początku `index.html` (`--bg`, `--card`, `--ink`, `--mut`, `--line`, `--edge`), osobno dla trybu jasnego i ciemnego. Test sprawdza, że na żadnym ekranie nie ma koloru poza odcieniami szarości.
 
-Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji i potem się nie zmienia. Nowa ikona pojawi się dopiero po ponownym dodaniu aplikacji, a usunięcie ikony usuwa dane, więc najpierw trzeba zrobić kopię (Ustawienia, Zrób kopię), a po ponownym dodaniu ją wczytać.
+Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji i potem się nie zmienia. Nowa ikona pojawi się dopiero po ponownym dodaniu aplikacji, a usunięcie ikony usuwa dane, więc najpierw trzeba zrobić kopię (Ustawienia, Dane, Zrób kopię), a po ponownym dodaniu ją wczytać.
 
 ## Jak wprowadzać poprawki
 
@@ -143,7 +153,9 @@ node tests/walkthrough.js light
 node tests/szablony.js light
 node tests/ustawienia.js light
 node tests/sztuki.js light
+node tests/powitanie.js light
 node tests/zapis.js
+node tests/cele.js
 node tests/progres.js
 node tools/wersja.js
 ```
@@ -152,7 +164,9 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
 
-`tests/ustawienia.js` sprawdza zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez połączeń z Google, polskie znaki), karty Zdrowie oraz Źródła danych i licencje w Ustawieniach z tekstami licencji, ostrzeżenie przy celu poniżej 1200 kcal i „Usuń wszystkie dane" (localStorage i IndexedDB, dane nie wracają po ponownym otwarciu).
+`tests/ustawienia.js` sprawdza zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez połączeń z Google, polskie znaki), sekcję O aplikacji (polityka prywatności z `polityka.html`, kontakt i wydawca jako pola do uzupełnienia, Zdrowie, Źródła danych i licencje z tekstami licencji), ostrzeżenie przy celu poniżej 1200 kcal i „Usuń wszystkie dane" (localStorage i IndexedDB, dane nie wracają po ponownym otwarciu).
+
+`tests/powitanie.js` sprawdza ekran powitalny (trzy kroki, propozycja 2550 kcal dla mężczyzny 30 lat, 180 cm, 77,1 kg, redukcja, jak u działu żywieniowego, zapis profilu, wagi i planu), pominięcie, osobę poniżej 18 lat, „Policz ze wzoru” w Ustawieniach, nowy plan bez „do nadrobienia” w pierwszym tygodniu i z nim od następnego, promocje wyłączone u nowej osoby i włączone u osoby z zapisem sprzed 1.16.0 oraz „Zdjęcie lub opis” schowane bez klucza.
 
 `tests/sztuki.js` sprawdza wiersz ze sztukami (stos, liczba od 5, sumy), „Sztuki − +” w arkuszu, gramy, zamianę i usuwanie całego wiersza z Cofnij, dodanie kilku sztuk naraz, „3× Jajko” w „Jak wczoraj” oraz górę ekranu z wcięciem iPhone'a (nagłówek pod paskiem stanu).
 

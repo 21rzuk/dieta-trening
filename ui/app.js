@@ -1,24 +1,27 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.15.0';
-import {DEF,KINDS,MEALS,S,active,day,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.15.0';
-import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,when} from '../core/foods.js?v=1.15.0';
-import {BWX,CARDIO,EXLIB,MAIN,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,kg,lastSets,ld,missed,mkEx,nextPlan,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgs,warm,week1,work} from '../core/trening.js?v=1.15.0';
-import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.15.0';
-import {del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.15.0';
+import {ago,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.16.0';
+import {DEF,KINDS,MEALS,S,active,day,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.16.0';
+import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,when} from '../core/foods.js?v=1.16.0';
+import {BWX,CARDIO,EXLIB,MAIN,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,kg,lastSets,ld,missed,mkEx,nextPlan,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgs,warm,week1,work} from '../core/trening.js?v=1.16.0';
+import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.16.0';
+import {ACT,NOTE,TXT,fromProf,plan} from '../core/cele.js?v=1.16.0';
+import {del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.16.0';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const IC={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
+const IC={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
 /* ---------- stan i zapis ----------
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.15.0';
+const VER='1.16.0';
 // zastrzeżenie zdrowotne: raz przy pierwszym uruchomieniu (potwierdzenie w localStorage fit.zdr, poza kopią) i na stałe w Ustawieniach
 const ZDR=['Aplikacja pomaga zapisywać jedzenie i treningi. Nie jest poradą medyczną ani dietetyczną i nie zastąpi lekarza, dietetyka ani trenera.',
   'Przed zmianą diety albo rozpoczęciem treningu skonsultuj się z lekarzem, zwłaszcza przy chorobach, w ciąży i po urazach.',
   'Kalorie i makro są orientacyjne, a cele treningowe to wyliczenia z Twojej historii. Gdy coś boli, przerwij ćwiczenie.'];
 const KLOW='Poniżej 1200 kcal dziennie ustal dietę z lekarzem albo dietetykiem.';
+// dane wydawcy do uzupełnienia przed wydaniem (Michał poda je na końcu, razem z regulaminem); te same pola są w polityka.html
+const INFO={wydawca:'[WYDAWCA]',email:'[E-MAIL]'};
 // teksty licencji dołączonych części, pokazywane w Ustawieniach
 const LICS=[['barcode-detector, MIT','vendor/LICENSE-barcode-detector.txt'],['zxing-wasm, MIT','vendor/LICENSE-zxing-wasm.txt'],['ZXing-C++, Apache 2.0','vendor/LICENSE-zxing-cpp.txt'],
   ['SDK Anthropic, Apache 2.0','vendor/LICENSE-anthropic-sdk.txt'],['Anton, SIL OFL 1.1','fonts/OFL-Anton.txt'],['Barlow, SIL OFL 1.1','fonts/OFL-Barlow.txt'],['Barlow Condensed, SIL OFL 1.1','fonts/OFL-Barlow-Condensed.txt']];
@@ -48,7 +51,7 @@ function closeStale(){ // trening bez ruchu od 4 godzin (zapomniane Zakończ): z
   w.end=la?la+12e4:w.start+Math.min(Date.now()-w.start,36e5);put('workouts',w.id);
   toast('Zapisany niezakończony trening '+w.name+(la?', ostatnia seria '+ago(la):' z '+dshort(w.date)),back)}
 let tT;function toast(msg,undo){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.onclick=()=>{undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),undo?6000:2600)}
-function sheet(title,html,extra){stopScan();$('#sheet').innerHTML=`<div class="top"><h2>${esc(title)}</h2>${extra||''}<button class="ib" data-a="close" aria-label="Zamknij">${IC.x}</button></div>`+html;$('#shade').classList.add('on');$('#sheet').scrollTop=0;$('#toast').classList.remove('on')}
+function sheet(title,html,extra,back){stopScan();$('#sheet').innerHTML=`<div class="top">${back!=null?`<button class="ib" data-a="settings"${back?` data-s="${back}"`:''} aria-label="Wróć">${IC.l}</button>`:''}<h2>${esc(title)}</h2>${extra||''}<button class="ib" data-a="close" aria-label="Zamknij">${IC.x}</button></div>`+html;$('#shade').classList.add('on');$('#sheet').scrollTop=0;$('#toast').classList.remove('on')}
 const close=()=>{stopScan();swapItem=null;$('#shade').classList.remove('on');$('#sheet').innerHTML=''};
 
 /* ---------- widoki ---------- */
@@ -363,12 +366,54 @@ function edShow(){
 }
 
 /* ---------- akcje ---------- */
+/* ---------- Ustawienia w czterech sekcjach ----------
+   Dieta (cele, cel ze wzoru, promocje, makro ze zdjęcia), Trening (przerwy, ekran), Dane (zapis, kopia, usuwanie),
+   O aplikacji (polityka prywatności, kontakt, zdrowie, źródła i licencje, wersja). Każda sekcja ma Wróć do menu. */
+const AWK=['Gaśnie jak zwykle','Nie gaśnie w czasie przerwy','Nie gaśnie przez cały trening'];
+let aiOpen=0; // karta klucza API widoczna po „Makro ze zdjęcia” (albo gdy klucz już jest)
+const SET={
+  dieta(){const g=S.settings,pr=g.prof;
+    sheet('Dieta',`<p class="cap" style="padding-left:0">Dzienne cele</p><div class="g4"><div><label for="sk">kcal</label><input id="sk" inputmode="numeric" value="${esc(g.kcal)}"></div><div><label for="sp">Białko</label><input id="sp" inputmode="numeric" value="${esc(g.p)}"></div><div><label for="sf">Tłuszcz</label><input id="sf" inputmode="numeric" value="${esc(g.f)}"></div><div><label for="sc">Węgl.</label><input id="sc" inputmode="numeric" value="${esc(g.c)}"></div></div><div class="chips" style="margin-top:8px"><button data-a="calcOpen">Policz ze wzoru</button><button data-a="kcalFromMacros">Policz kcal z makro</button></div>${pr&&pr.h?`<p class="cap" style="padding:8px 0 0">${esc(profTxt(pr))}</p>`:''}${g.kcal<1200?`<p class="cap" style="padding:8px 0 0">${KLOW}</p>`:''}<button class="btn wide" style="margin-top:14px" data-a="saveS">Zapisz</button>
+<div class="card nag" style="margin-top:18px"><b>Promocje z gazetek</b><p class="cap" style="padding:4px 0 0">Wybrane promocje Lidla i Biedronki w Diecie, najpierw na to, co jesz. Lista jest aktualizowana ręcznie, więc ceny mogą być nieaktualne.</p><div class="btns">${g.promo?'<button class="btn sec2" data-a="promos">Zobacz promocje</button><button class="btn sec2" data-a="promoOff">Ukryj</button>':'<button class="btn sec2" data-a="promoOn">Pokazuj promocje w Diecie</button>'}</div></div>
+${aiCfg().key||aiOpen?aiCard():`<div class="card nag" style="margin-top:12px"><b>Makro ze zdjęcia</b><p class="cap" style="padding:4px 0 0">Dla osób z własnym kluczem API Anthropic: Claude liczy makro ze zdjęcia talerza albo z opisu.</p><div class="btns"><button class="btn sec2" data-a="aiOn">Włącz</button></div></div>`}`,'','')},
+  trening(){const g=S.settings;
+    sheet('Trening',`<p class="cap" style="padding-left:0">Przerwa między seriami, w sekundach</p><div class="g2"><div><label for="srm">Ciężkie (ława, przysiad)</label><input id="srm" inputmode="numeric" value="${esc(g.restM)}"></div><div><label for="sr">Pozostałe ćwiczenia</label><input id="sr" inputmode="numeric" value="${esc(g.rest)}"></div></div><p class="cap" style="padding:6px 0 0">Inną przerwę dla jednego ćwiczenia ustawisz w treningu, w jego menu (⋯).</p><label for="saw" style="margin-top:12px">Ekran w czasie treningu</label><select id="saw">${[1,2,0].map(v=>`<option value="${v}"${(g.awake===0?0:g.awake===2?2:1)===v?' selected':''}>${AWK[v]}</option>`).join('')}</select><button class="btn wide" style="margin-top:14px" data-a="saveS">Zapisz</button>`,'','')},
+  dane(){const nd=Object.values(S.days).filter(d=>d.items.length||d.weight).length,nw=Object.values(S.workouts).filter(w=>w.end).length;
+    sheet('Dane',`<div class="card nag"><b>Twoje dane</b><p class="cap" style="padding:4px 0 0">${store.ok?'Zapisują się w tym urządzeniu od razu po każdej zmianie.':'Uwaga: zapis w pamięci urządzenia teraz nie działa. Zrób kopię do pliku.'} Masz ${pl(nd,'dzień','dni','dni')} z wpisami, ${pl(nw,'trening','treningi','treningów')} i ${pl(Object.keys(S.foods).length,'własny produkt','własne produkty','własnych produktów')}. Ostatni zapis: ${S.savedAt?ago(S.savedAt):'jeszcze nic nie wpisano'}.</p><p class="cap" style="padding:6px 0 0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}. Przyda się, gdy zmienisz telefon albo usuniesz ikonę aplikacji.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn sec2" data-a="imp">Wczytaj kopię</button></div></div><button class="btn ghost wide" style="margin-top:12px" data-a="wipeAsk">Usuń wszystkie dane</button>`,'','')},
+  info(){const em=INFO.email,mail=/^[^\s@\[]+@[^\s@]+$/.test(em);
+    sheet('O aplikacji',`<div class="card"><button class="row" data-a="privacy"><div>Polityka prywatności<small>Co zapisuje aplikacja i z czym się łączy</small></div>${IC.go}</button><div class="row"><div>Kontakt<small>${mail?`<a href="mailto:${esc(em)}">${esc(em)}</a>`:esc(em)} · aplikację udostępnia ${esc(INFO.wydawca)}</small></div></div></div>
+<div class="card nag" style="margin-top:12px"><b>Zdrowie</b><p class="cap" style="padding:4px 0 0">${ZDR.join(' ')}</p></div><div class="card nag" style="margin-top:12px"><b>Źródła danych i licencje</b><p class="cap" style="padding:4px 0 0">Baza produktów: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, licencja <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Dane wpisują użytkownicy, więc mogą mieć błędy: porównuj je z etykietą.</p><p class="cap" style="padding:6px 0 0">Czytnik kodów: barcode-detector i zxing-wasm (MIT), ZXing-C++ (Apache 2.0). Makro ze zdjęcia: SDK Anthropic (Apache 2.0). Fonty Anton, Barlow i Barlow Condensed: SIL Open Font License 1.1.</p><button class="btn ghost wide" data-a="lic">Teksty licencji</button></div><p class="cap" style="padding:12px 0 0">Wersja ${VER}.</p>`,'','')}};
+// polityka prywatności z pliku polityka.html (ta sama strona służy jako adres dla App Store)
+async function privacyHtml(){const res=await fetch('polityka.html',{cache:'no-cache'}).catch(()=>caches.match('polityka.html'));if(!res||!res.ok)throw new Error('brak');
+  const m=new DOMParser().parseFromString(await res.text(),'text/html').querySelector('main');if(!m)throw new Error('brak');
+  m.querySelectorAll('script,style,iframe,object,embed').forEach(e=>e.remove());m.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});return m.innerHTML}
+
+/* ---------- ekran powitalny i cel ze wzoru ----------
+   Nowa osoba (bez wpisów, treningów i planów) przy pierwszym uruchomieniu: 1) cel i zastrzeżenie zdrowotne,
+   2) dane do propozycji kalorii i makro (wzór działu żywieniowego w core/cele.js), 3) gotowy plan albo „Później”.
+   Każdy krok da się pominąć. Profil idzie do S.settings.prof = {goal, sex, by, h, act, tr}, waga do dzisiejszego dnia.
+   Ten sam arkusz liczy cel z Ustawień (Dieta, „Policz ze wzoru”). Po przejściu albo pominięciu fit.zdr jest potwierdzone. */
+const isNew=()=>!Object.keys(S.workouts).length&&!Object.keys(S.routines).length&&!Object.values(S.days).some(d=>d.items&&d.items.length||d.weight);
+const OBG=[['red','Schudnąć','redukcja'],['utrz','Utrzymać wagę','i budować siłę'],['masa','Przybrać na masie','więcej mięśni']];
+const SEXL=[['K','Kobieta'],['M','Mężczyzna'],['X','Średnia z obu']];
+const ACTL=[['siedze','Głównie siedzę'],['troche','Trochę chodzę'],['nogi','Dużo na nogach'],['fizycznie','Praca fizyczna']];
+const lastW=()=>{const k=Object.keys(S.days).filter(k=>S.days[k].weight).sort().pop();return k?S.days[k].weight:0};
+const profTxt=pr=>['Cel: '+(OBG.find(x=>x[0]===pr.goal)||['','Utrzymać wagę'])[1].toLowerCase(),pr.by?pl(new Date().getFullYear()-pr.by,'rok','lata','lat'):'',pr.h?pr.h+' cm':'',ACT[pr.act]?(ACTL.find(x=>x[0]===pr.act)||[])[1].toLowerCase():'',pr.tr!=null?pl(pr.tr,'trening','treningi','treningów')+' w tygodniu':''].filter(Boolean).join(' · ');
+let ob=null; // arkusz celu: {from:'ob'|'set', goal, sex, by, h, w, act, tr}
+function calcRead(){const v=id=>{const e=$('#'+id);return e?e.value:''};ob.by=r(num(v('oby')));ob.h=r(num(v('obh')));ob.w=r1(num(v('obw')));ob.act=v('oba')||ob.act}
+function calcRes(){const y=new Date().getFullYear();
+  if(!ob.sex||!(ob.by>=y-110&&ob.by<=y-5)||!(ob.h>=100&&ob.h<=250)||!(ob.w>=30&&ob.w<=400))return{blocked:'brakprofilu'};
+  return plan(fromProf({sex:ob.sex,by:ob.by,h:ob.h,act:ob.act,tr:ob.tr||0,goal:ob.goal||'utrz'},ob.w,y))}
+function calcUpd(){calcRead();const o=calcRes(),el=$('#obp');if(!el)return;
+  if(o.blocked){el.innerHTML=`<p class="cap obn">${o.blocked==='ponizej18'?TXT.ponizej18:TXT.brak}</p>`;return}
+  el.innerHTML=`<div class="card nag prop"><b>Propozycja: ${o.kcal} kcal dziennie</b><p class="cap" style="padding:4px 0 8px">Białko ${o.p[0]}–${o.p[1]} g, tłuszcz ${o.f} g, węglowodany ${o.c} g. Każdą liczbę możesz poprawić.</p><div class="g4"><div><label for="sk">kcal</label><input id="sk" inputmode="numeric" value="${o.kcal}"></div><div><label for="sp">Białko</label><input id="sp" inputmode="numeric" value="${o.pm}"></div><div><label for="sf">Tłuszcz</label><input id="sf" inputmode="numeric" value="${o.f}"></div><div><label for="sc">Węgl.</label><input id="sc" inputmode="numeric" value="${o.c}"></div></div>${o.notes.map(n=>`<p class="cap" style="padding:8px 0 0">${NOTE[n]}</p>`).join('')}<p class="cap" style="padding:8px 0 0">${TXT.start}${o.goal==='red'?' '+TXT.red:''}</p></div>`}
+const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
 const A={
   tab(d){tab=d.t;render();scrollTo(0,0)},
   day(d){cur=shift(cur,+d.n);render()},
   close,
   today(){if(cur!==today()){cur=today();render()}},
-  add(d){addMeal=+d.m;newCode='';swapItem=null;oncand=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj produktu" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="scan">Skanuj kod</button><button class="btn sec2" data-a="ai">Zdjęcie lub opis</button></div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">Własny produkt</button><button data-a="copyY">Powtórz z poprzedniego dnia</button></div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
+  add(d){addMeal=+d.m;newCode='';swapItem=null;oncand=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj produktu" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="scan">Skanuj kod</button>${aiCfg().key?'<button class="btn sec2" data-a="ai">Zdjęcie lub opis</button>':''}</div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">Własny produkt</button><button data-a="copyY">Powtórz z poprzedniego dnia</button></div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
   pick(d){portion({...(d.o?oncand:cand)[+d.i]})},
   quick(d,el){const f=cand[+d.i];if(!f)return;if(swapItem)return doSwap(swapItem,f);const g=f.g||100,dd=day(cur,1); // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
     addItems([{name:f.name,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}]);const it=dd.items[dd.items.length-1];render();
@@ -408,7 +453,7 @@ const A={
     const l=pf==='dla'?mineP(L):pf==='bialko'?L.filter(x=>x.pp).sort((a,b)=>a.pp-b.pp):L.filter(x=>pf==='all'||x.s===pf).sort((a,b)=>ci(a)-ci(b)||a.pr-b.pr);
     const src=(PROMO&&PROMO.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">gazetka ${esc(s.store)}</a>`).join(' · ');
     sheet('Promocje',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Gdy zaczniesz wpisywać posiłki albo dodasz produkty do ulubionych, zbiorę tu promocje na rzeczy, które jesz najczęściej.':'Nie ma teraz promocji w tej grupie.'}</div>`}</div><p class="cap" style="padding-left:0">Ceny przepisane z gazetek Lidla i Biedronki${PROMO&&PROMO.updated?', stan na '+dshort(PROMO.updated):''}. Wiele z nich działa tylko z aplikacją sklepu, a oferta może się różnić między sklepami. Cena za 100 g białka jest orientacyjna.${src?' Źródła: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Nie pokazuj promocji w Diecie</button>`)},
-  promoOff(){S.settings.promo=0;put('settings','main');close();render();toast('Promocje ukryte. Włączysz je w Ustawieniach.')},
+  promoOff(){const inSet=$('#sheet .top h2')&&$('#sheet .top h2').textContent==='Dieta';S.settings.promo=0;put('settings','main');close();render();if(inSet)SET.dieta();toast('Promocje ukryte. Włączysz je w Ustawieniach, w sekcji Dieta.')},
   promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Promocje będą widoczne w Diecie')},
   tpl(d){const m=+d.m,t=tpls(m)[+d.j];if(!t)return;const dd=day(cur,1),ids=[];
     for(const x of t.it){const id=uid();ids.push(id);dd.items.push({...x,id,meal:m})}put('days',cur);render();
@@ -446,14 +491,14 @@ const A={
   presets(){sheet('Gotowe plany',`<p class="cap" style="padding-left:0">Jedna zasada dla każdego planu: kończ serię z zapasem 1 lub 2 powtórzeń. Gdy we wszystkich seriach zrobisz górną liczbę powtórzeń, aplikacja następnym razem sama zaproponuje ${String(STEP).replace('.',',')}\u00a0kg więcej.</p>`+
     PACKS.map((p,i)=>`<div class="card nag" style="margin-top:12px"><b>${esc(p.name)}</b><p class="cap" style="padding:4px 0 8px">${esc(p.info)}</p>${p.days.map(d=>`<div class="pk"><b>${d.d!=null?WD[d.d]+' · ':''}${esc(d.name)}</b><small>${d.ex.map(e=>esc(e[0])+' '+esc(goalTxt(e[1],e[2]))).join(', ')}</small></div>`).join('')}<div class="btns"><button class="btn" data-a="addPack" data-i="${i}">Dodaj ten plan</button></div></div>`).join(''))},
   addPack(d){const p=PACKS[+d.i];let n=0;
-    p.days.forEach((x,i)=>{if(Object.values(S.routines).some(q=>same(q.name,x.name)))return;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,name:x.name,...(x.d!=null?{d:x.d}:{}),ex:x.ex.map(e=>({name:e[0],sets:e[1],reps:e[2]}))};put('routines',id);n++});
+    p.days.forEach((x,i)=>{if(Object.values(S.routines).some(q=>same(q.name,x.name)))return;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,c:today(),name:x.name,...(x.d!=null?{d:x.d}:{}),ex:x.ex.map(e=>({name:e[0],sets:e[1],reps:e[2]}))};put('routines',id);n++});
     close();render();toast(n?'Dodano: '+pl(n,'trening','treningi','treningów'):'Ten plan masz już na liście')},
   editR(d){const x=d.id&&S.routines[d.id];ed=x?JSON.parse(JSON.stringify(x)):{name:'',ex:[{name:'',sets:3,reps:10}]};edShow()},
   edAdd(){edRead();ed.ex.push({name:'',sets:3,reps:10});edShow();$('#en'+(ed.ex.length-1)).focus()},
   edDel(d){edRead();ed.ex.splice(+d.i,1);edKeep()},
   edMove(d){edRead();const i=+d.i,j=i+ +d.n;if(j<0||j>=ed.ex.length)return;[ed.ex[i],ed.ex[j]]=[ed.ex[j],ed.ex[i]];edKeep();const b=document.querySelector(`[data-a=edMove][data-i="${j}"][data-n="${d.n}"]`);if(b&&!b.disabled)b.focus()},
   saveR(){edRead();ed.ex=ed.ex.filter(e=>e.name.trim());if(!ed.name.trim())return toast('Podaj nazwę planu');if(!ed.ex.length){ed.ex=[{name:'',sets:3,reps:10}];return toast('Dodaj choć jedno ćwiczenie')}
-    const id=ed.id||uid();S.routines[id]={o:Date.now(),...ed,id};put('routines',id);close();render()},
+    const id=ed.id||uid();S.routines[id]={o:Date.now(),...(ed.id?{}:{c:today()}),...ed,id};put('routines',id);close();render()},
   delR(){const x=S.routines[ed.id];del('routines',x.id);close();render();toast('Usunięto plan',()=>{S.routines[x.id]=x;put('routines',x.id);render()})},
   start(d){const x=d.id&&S.routines[d.id],id=uid();
     S.workouts[id]={id,date:today(),start:Date.now(),name:x?x.name:'Trening',ex:x?x.ex.map(e=>mkEx(e.name,e.sets,e.reps)):[]};put('workouts',id);render();scrollTo(0,0);if(!x)A.exAdd()},
@@ -529,9 +574,34 @@ const A={
   restSkip(){restEnd=0;lsSet('fit.rest',0);tick();wake(false)},
   // postęp i ustawienia
   saveW(){const v=num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');day(today(),1).weight=v;put('days',today());render();toast('Waga zapisana')},
-  settings(){const g=S.settings,nd=Object.values(S.days).filter(d=>d.items.length||d.weight).length,nw=Object.values(S.workouts).filter(w=>w.end).length;
-    sheet('Ustawienia',`<p class="cap" style="padding-left:0">Dzienne cele</p><div class="g4"><div><label for="sk">kcal</label><input id="sk" inputmode="numeric" value="${esc(g.kcal)}"></div><div><label for="sp">Białko</label><input id="sp" inputmode="numeric" value="${esc(g.p)}"></div><div><label for="sf">Tłuszcz</label><input id="sf" inputmode="numeric" value="${esc(g.f)}"></div><div><label for="sc">Węgl.</label><input id="sc" inputmode="numeric" value="${esc(g.c)}"></div></div><div class="chips"><button data-a="kcalFromMacros">Policz kcal z makro</button></div>${g.kcal<1200?`<p class="cap" style="padding:8px 0 0">${KLOW}</p>`:''}<p class="cap" style="padding:14px 0 0">Przerwa między seriami, w sekundach</p><div class="g2"><div><label for="srm">Ciężkie (ława, przysiad)</label><input id="srm" inputmode="numeric" value="${esc(g.restM)}"></div><div><label for="sr">Pozostałe ćwiczenia</label><input id="sr" inputmode="numeric" value="${esc(g.rest)}"></div></div><p class="cap" style="padding:6px 0 0">Inną przerwę dla jednego ćwiczenia ustawisz w treningu, w jego menu (⋯).</p><label for="saw" style="margin-top:12px">Ekran w czasie treningu</label><select id="saw">${[[1,'Nie gaśnie w czasie przerwy'],[2,'Nie gaśnie przez cały trening'],[0,'Gaśnie jak zwykle']].map(([v,t])=>`<option value="${v}"${(g.awake===0?0:g.awake===2?2:1)===v?' selected':''}>${t}</option>`).join('')}</select><button class="btn wide" style="margin-top:14px" data-a="saveS">Zapisz</button>
-<div class="card nag" style="margin-top:18px"><b>Twoje dane</b><p class="cap" style="padding:4px 0 0">${store.ok?'Zapisują się w tym urządzeniu od razu po każdej zmianie.':'Uwaga: zapis w pamięci urządzenia teraz nie działa. Zrób kopię do pliku.'} Masz ${pl(nd,'dzień','dni','dni')} z wpisami, ${pl(nw,'trening','treningi','treningów')} i ${pl(Object.keys(S.foods).length,'własny produkt','własne produkty','własnych produktów')}. Ostatni zapis: ${S.savedAt?ago(S.savedAt):'jeszcze nic nie wpisano'}.</p><p class="cap" style="padding:6px 0 0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}. Przyda się, gdy zmienisz telefon albo usuniesz ikonę aplikacji.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn sec2" data-a="imp">Wczytaj kopię</button></div><button class="btn ghost wide" data-a="wipeAsk">Usuń wszystkie dane</button></div>${aiCard()}<div class="btns" style="margin-top:12px">${g.promo?'<button class="btn sec2" data-a="promos">Promocje z gazetek</button>':'<button class="btn sec2" data-a="promoOn">Pokazuj promocje w Diecie</button>'}</div><div class="card nag" style="margin-top:18px"><b>Zdrowie</b><p class="cap" style="padding:4px 0 0">${ZDR.join(' ')}</p></div><div class="card nag" style="margin-top:12px"><b>Źródła danych i licencje</b><p class="cap" style="padding:4px 0 0">Baza produktów: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, licencja <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Dane wpisują użytkownicy, więc mogą mieć błędy: porównuj je z etykietą.</p><p class="cap" style="padding:6px 0 0">Czytnik kodów: barcode-detector i zxing-wasm (MIT), ZXing-C++ (Apache 2.0). Makro ze zdjęcia: SDK Anthropic (Apache 2.0). Fonty Anton, Barlow i Barlow Condensed: SIL Open Font License 1.1.</p><button class="btn ghost wide" data-a="lic">Teksty licencji</button></div><p class="cap" style="padding:12px 0 0">Wersja ${VER}.</p>`)},
+  settings(d){const sec=d&&d.s;if(sec&&SET[sec])return SET[sec]();const g=S.settings;
+    sheet('Ustawienia',`<div class="card">${[['dieta','Dieta',`${g.kcal} kcal · B ${g.p} · T ${g.f} · W ${g.c}`+(g.promo?' · promocje':'')],
+      ['trening','Trening',`Przerwy ${mmss(g.restM)} i ${mmss(g.rest)} · ${AWK[g.awake===0?0:g.awake===2?2:1].toLowerCase()}`],
+      ['dane','Dane',(store.ok?'Zapis działa':'Zapis nie działa')+' · kopia '+(S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona')],
+      ['info','O aplikacji',`Wersja ${VER} · prywatność · kontakt · licencje`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}</div>`)},
+  ob(){ob={from:'ob'};
+    sheet('Na start',`<p class="obs">Krok 1 z 3</p><p class="zdr">Zapisuj jedzenie i treningi w jednym miejscu. Wszystko zostaje w tym telefonie.</p><p class="obq">Jaki masz cel?</p><div class="card">${OBG.map(([k,t,x])=>`<button class="row" data-a="obGoal" data-g="${k}"><div>${t}<small>${x}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="obPlan"><div>Nie liczę kalorii<small>tylko trening, cel ustawisz kiedyś w Ustawieniach</small></div>${IC.go}</button></div><div class="card nag" style="margin-top:12px"><b>Ważne</b><p class="cap" style="padding:4px 0 0">${ZDR.join(' ')}</p></div><button class="btn ghost wide" style="margin-top:6px" data-a="obEnd">Pomiń, ustawię później</button>`)},
+  obGoal(d){ob.goal=d.g;S.settings.prof={...(S.settings.prof||{}),goal:d.g};put('settings','main');A.calc()},
+  calcOpen(){const pr=S.settings.prof||{};ob={from:'set',...pr,goal:pr.goal||'utrz'};A.calc()},
+  calc(){const set=ob.from==='set',y=new Date().getFullYear(),w=ob.w||lastW()||'';
+    sheet(set?'Cel ze wzoru':'Cel kalorii',`${set?'':'<p class="obs">Krok 2 z 3</p>'}<p class="cap" style="padding-left:0">Każde pole można pominąć. Dane służą tylko do tej propozycji i zostają w telefonie.</p>${set?`<label>Cel</label><div class="chips">${OBG.map(([k,t])=>chip('goal',k,t)).join('')}</div>`:''}<label>Płeć do wzoru na kalorie</label><div class="chips">${SEXL.map(([k,t])=>chip('sex',k,t)).join('')}</div><p class="cap" style="padding:6px 0 0">Wzór różni się o około 170 kcal dziennie. Tylko do tego służy ta odpowiedź.</p><div class="g3"><div><label for="oby">Rok urodz.</label><input id="oby" inputmode="numeric" placeholder="${y-30}" value="${esc(ob.by||'')}"></div><div><label for="obh">Wzrost, cm</label><input id="obh" inputmode="numeric" placeholder="175" value="${esc(ob.h||'')}"></div><div><label for="obw">Waga, kg</label><input id="obw" inputmode="decimal" placeholder="75" value="${esc(String(w).replace('.',','))}"></div></div><label for="oba">Ruch poza treningiem</label><select id="oba">${ACTL.map(([k,t])=>`<option value="${k}"${(ob.act||'troche')===k?' selected':''}>${t}</option>`).join('')}</select><label>Treningi w tygodniu</label><div class="chips">${[0,1,2,3,4,5,6].map(n=>chip('tr',n,n)).join('')}</div><div id="obp"></div><p class="cap" style="padding:8px 0 0">${TXT.dla}</p><button class="btn wide" style="margin-top:10px" data-a="calcSave">${set?'Zapisz cel':'Dalej'}</button>${set?'':'<button class="btn ghost wide" data-a="obPlan">Pomiń</button>'}`,'',set?'dieta':undefined);
+    calcUpd()},
+  obSet(d){ob[d.k]=d.k==='tr'?+d.v:d.v;document.querySelectorAll(`#sheet [data-a=obSet][data-k="${d.k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(ob[d.k]))));calcUpd()},
+  calcSave(){calcRead();const o=calcRes(),pr={goal:ob.goal||'utrz'};
+    for(const k of ['sex','act'])if(ob[k])pr[k]=ob[k];if(ob.tr!=null)pr.tr=ob.tr;const y=new Date().getFullYear();if(ob.by>=y-110&&ob.by<=y-5)pr.by=ob.by;if(ob.h>=100&&ob.h<=250)pr.h=ob.h;
+    let k=0;if(!o.blocked&&$('#sk')){k=num($('#sk').value);if(k<800)return toast('Cel kalorii wygląda na za niski');Object.assign(S.settings,{kcal:r(k),p:r(num($('#sp').value)),f:r(num($('#sf').value)),c:r(num($('#sc').value))})}
+    S.settings.prof=pr;put('settings','main');
+    if(ob.w>=30&&ob.w<=400&&ob.w!==lastW()){day(today(),1).weight=ob.w;put('days',today())}
+    if(ob.from==='ob')return A.obPlan();
+    ob=null;render();SET.dieta();toast(k?'Nowy cel: '+r(k)+' kcal'+(k<1200?'. '+KLOW:''):'Zapisano dane. Cel bez zmian.')},
+  obPlan(){sheet('Plan treningowy',`<p class="obs">Krok 3 z 3</p><p class="cap" style="padding-left:0">Wybierz gotowy plan. Zmienisz go albo dodasz własny w zakładce Trening.</p>`+
+    PACKS.map((p,i)=>`<div class="card nag" style="margin-top:12px"><b>${esc(p.name)}</b><p class="cap" style="padding:4px 0 0">${esc(p.info)}</p><div class="btns"><button class="btn sec2" data-a="obPack" data-i="${i}">Wybieram</button></div></div>`).join('')+
+    `<button class="btn wide" style="margin-top:14px" data-a="obEnd">Później</button>`)},
+  obPack(d){A.addPack(d);tab='trening';A.obEnd({}, null, 1)},
+  obEnd(d,el,quiet){lsSet('fit.zdr',String(Date.now()));ob=null;close();render();if(!quiet)toast('Gotowe. Zacznij od pierwszego posiłku albo treningu.')},
+  privacy(){sheet('Polityka prywatności','<p class="cap" id="pvl" style="padding-left:0"><span class="spin"></span> Wczytuję</p>','','info');
+    privacyHtml().then(h=>{if($('#pvl'))sheet('Polityka prywatności',`<div class="doc">${h}</div>`,'','info')}).catch(()=>{if($('#pvl')){SET.info();toast('Nie mogę otworzyć polityki bez internetu')}})},
+  aiOn(){aiOpen=1;SET.dieta();setTimeout(()=>{const k=$('#aik');if(k)k.scrollIntoView({block:'center'})},60)},
   zdr(){sheet('Ważne',ZDR.map(t=>`<p class="zdr">${t}</p>`).join('')+`<button class="btn wide" style="margin-top:6px" data-a="zdrOk">Rozumiem</button>`)},
   zdrOk(){lsSet('fit.zdr',String(Date.now()));close()},
   wipeAsk(){sheet('Usunąć wszystkie dane?',`<p class="cap" style="padding-left:0">Z tego urządzenia znikną posiłki, pomiary wagi, treningi, plany, ulubione, własne produkty, ustawienia i klucz API. Tego nie da się cofnąć.</p><p class="cap" style="padding-left:0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}. Żeby zachować wpisy, najpierw zrób kopię.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn" data-a="wipe">Usuń wszystko</button></div>`)},
@@ -543,7 +613,7 @@ const A={
   licShow(d){const[t,f]=LICS[+d.i]||[];if(!f)return;fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
     .then(x=>sheet(t,`<pre class="lic">${esc(x)}</pre><button class="btn sec2 wide" data-a="lic">Wróć do listy</button>`)).catch(()=>toast('Nie mogę otworzyć tego pliku bez internetu'))},
   ai(){if(aiBusy)return toast('Jeszcze liczę poprzedni posiłek');const cfg=aiCfg();
-    if(!cfg.key)return sheet('Zdjęcie lub opis',`<p class="cap" style="padding-left:0">Tu Claude policzy makro ze zdjęcia talerza albo z opisu, np. „2 jajka sadzone i 2 kromki chleba”. Działa na Twoim kluczu API: płacisz tylko za użycie, zwykle kilka centów za posiłek.</p><button class="btn wide" data-a="settings">Wpisz klucz w Ustawieniach</button>`);
+    if(!cfg.key)return sheet('Zdjęcie lub opis',`<p class="cap" style="padding-left:0">Tu Claude policzy makro ze zdjęcia talerza albo z opisu, np. „2 jajka sadzone i 2 kromki chleba”. Działa na Twoim kluczu API: płacisz tylko za użycie, zwykle kilka centów za posiłek.</p><button class="btn wide" data-a="aiOn">Wpisz klucz w Ustawieniach</button>`);
     aiFile=null;
     sheet('Zdjęcie lub opis',`<label class="btn sec2 wide" for="aif" style="margin:0;font-size:16px">Zrób albo wybierz zdjęcie</label><input id="aif" type="file" accept="image/*" hidden><img id="aip" class="aiimg" alt="Wybrane zdjęcie" hidden><label for="ait">Opis, przy zdjęciu nieobowiązkowy, ale poprawia wynik</label><textarea id="ait" placeholder="np. 200 g ryżu, pierś z kurczaka z patelni, surówka z marchewki"></textarea><button class="btn wide" style="margin-top:12px" data-a="aiGo">Policz makro</button><p class="cap" id="aist" style="padding-left:0">${esc(AIM[cfg.model][0])}. Zdjęcie i opis idą do Anthropic przez Twój klucz.</p>`)},
   async aiGo(){if(aiBusy)return;const txt=$('#ait').value.trim();if(!aiFile&&!txt)return toast('Dodaj zdjęcie albo opis');
@@ -562,7 +632,11 @@ const A={
     lsSet('fit.ai',JSON.stringify(o));close();toast('Zapisano. Makro policzysz w Diecie, w Dodaj.')},
   aiForget(){try{localStorage.removeItem('fit.ai')}catch(e){}close();toast('Klucz usunięty z telefonu')},
   kcalFromMacros(){$('#sk').value=r(num($('#sp').value)*4+num($('#sc').value)*4+num($('#sf').value)*9)},
-  saveS(){const k=num($('#sk').value);if(k<500)return toast('Cel kalorii wygląda na za niski');Object.assign(S.settings,{kcal:r(k),p:r(num($('#sp').value)),f:r(num($('#sf').value)),c:r(num($('#sc').value)),rest:Math.max(10,r(num($('#sr').value))||90),restM:Math.max(10,r(num($('#srm').value))||150),awake:[0,1,2].includes(+$('#saw').value)?+$('#saw').value:1});put('settings','main');close();render();if(k<1200)toast('Zapisano. '+KLOW)},
+  saveS(){const o={},el=id=>$('#'+id);let k=0;
+    if(el('sk')){k=num(el('sk').value);if(k<500)return toast('Cel kalorii wygląda na za niski');Object.assign(o,{kcal:r(k),p:r(num(el('sp').value)),f:r(num(el('sf').value)),c:r(num(el('sc').value))})}
+    if(el('sr'))Object.assign(o,{rest:Math.max(10,r(num(el('sr').value))||90),restM:Math.max(10,r(num(el('srm').value))||150)});
+    if(el('saw'))o.awake=[0,1,2].includes(+el('saw').value)?+el('saw').value:1;
+    Object.assign(S.settings,o);put('settings','main');close();render();if(k&&k<1200)toast('Zapisano. '+KLOW)},
   nagLater(){S.nagAt=Date.now()+3*864e5;persist();render()},
   async backup(){
     const json=JSON.stringify(S),name='dieta-trening-'+today(),done=()=>{S.backupAt=Date.now();persist();close();render();toast('Kopia gotowa. Trzymaj ją w Plikach albo na dysku.')};
@@ -576,7 +650,7 @@ const A={
   async impGo(){
     try{const f=$('#imf').files[0],o=JSON.parse(f?await f.text():$('#imt').value);if(!o||typeof o!=='object'||!KINDS.some(k=>o[k]&&typeof o[k]==='object'))throw 0;let n=0;
       for(const k of KINDS)for(const id of Object.keys(o[k]||{})){const a=S[k][id],b=o[k][id];if(b&&typeof b==='object'&&(!a||(b.u||0)>=(a.u||0))){S[k][id]=b;n++}}
-      if(o.settings&&(o.settings.u||0)>=(S.settings.u||0))S.settings={...DEF,...o.settings};
+      if(o.settings&&(o.settings.u||0)>=(S.settings.u||0))S.settings={...DEF,...('promo' in o.settings?{}:{promo:1}),...o.settings};
       persist();close();render();toast('Wczytano '+pl(n,'wpis','wpisy','wpisów'));
     }catch(e){toast('To nie wygląda na kopię danych')}
   }
@@ -588,6 +662,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='q')flist();else if(t.id==='g')pv();
+  else if(ob&&/^ob[yhw]$/.test(t.id))calcUpd();
   else if(t.dataset.ai!=null){const x=aiRes&&aiRes.items[+t.dataset.ai];if(x){x.g=num(t.value);const el=$('#air'+t.dataset.ai);if(el)el.textContent=avTxt(av(x));aiTot()}}
   else if(t.dataset.f){const w=active();if(w){const ei=+t.dataset.e,e=w.ex[ei],si=+t.dataset.s,f=t.dataset.f,old=e.sets[si][f],v=t.value.replace(',','.');e.sets[si][f]=v;
     for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x[f])!==String(old))break;x[f]=v;const el=document.querySelector(`input[data-f="${f}"][data-e="${ei}"][data-s="${j}"]`);if(el)el.value=t.value} // kolejne serie z tą samą wartością idą za zmianą
@@ -598,10 +673,11 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.f){const w=active();if(w)put('workouts',w.id)}
   else if(t.id==='pex'){pex=t.value;render()}
+  else if(t.id==='oba'&&ob)calcUpd();
   else if(t.id==='aif'){aiFile=t.files&&t.files[0]||null;const im=$('#aip');if(im){if(im.src)URL.revokeObjectURL(im.src);if(aiFile){im.src=URL.createObjectURL(aiFile);im.hidden=false}else{im.removeAttribute('src');im.hidden=true}}}
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){e.target.blur();A.online()}else if(e.target.id==='code')A.codeGo()});
 document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.f)e.target.select&&e.target.select()});
-await storeReady;booted=1;closeStale();tab=active()?'trening':'dieta';render();loadPromo();if(!lsGet('fit.zdr')&&!active())A.zdr();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
+await storeReady;booted=1;closeStale();tab=active()?'trening':'dieta';render();loadPromo();if(!lsGet('fit.zdr')&&!active())(isNew()?A.ob():A.zdr());if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadPromo()});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});

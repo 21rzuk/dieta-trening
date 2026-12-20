@@ -1,5 +1,6 @@
-// Test: zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez Google), Ustawienia (Zdrowie, źródła i licencje,
-// ostrzeżenie przy niskim celu kalorii) oraz „Usuń wszystkie dane” (localStorage i IndexedDB). Dane są wymyślone.
+// Test: zastrzeżenie zdrowotne przy pierwszym uruchomieniu (w ekranie powitalnym), fonty z aplikacji (bez Google), Ustawienia w sekcjach
+// (O aplikacji: polityka prywatności, kontakt, Zdrowie, źródła i licencje; Dieta: ostrzeżenie przy niskim celu kalorii) oraz
+// „Usuń wszystkie dane” (localStorage i IndexedDB). Dane są wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/ustawienia.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const fs=require('fs'),path=require('path');
@@ -23,14 +24,14 @@ const title=async()=>nbs(await p.locator('#sheet .top h2').first().textContent()
 const open=()=>p.evaluate(()=>document.getElementById('shade').classList.contains('on'));
 const toastTxt=async()=>nbs(await p.locator('#toast span').textContent());
 
-// 1. pierwsze uruchomienie: zastrzeżenie zdrowotne, jedno stuknięcie
+// 1. pierwsze uruchomienie: ekran powitalny z zastrzeżeniem zdrowotnym; „Pomiń” zamyka i zapamiętuje (resztę sprawdza tests/powitanie.js)
 await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
-ok(await open()&&(await title())==='ważne','pierwsze uruchomienie: arkusz „Ważne”');
+ok(await open()&&(await title())==='na start','pierwsze uruchomienie: ekran powitalny');
 const z=nbs(await p.locator('#sheet').textContent());
 ok(z.includes('Nie jest poradą medyczną ani dietetyczną')&&z.includes('skonsultuj się z lekarzem')&&z.includes('w ciąży i po urazach')&&z.includes('cele treningowe to wyliczenia'),'treść: nie porada medyczna, lekarz, ciąża i urazy, cele to wyliczenia');
 await shot('40-zdrowie');
-await tap('[data-a=zdrOk]');await p.waitForTimeout(150);
-ok(!(await open())&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Rozumiem” zamyka i zapamiętuje');
+await tap('[data-a=obEnd]');await p.waitForTimeout(150);
+ok(!(await open())&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Pomiń, ustawię później” zamyka i zapamiętuje');
 await p.reload();await p.waitForTimeout(600);ok(!(await open()),'po ponownym otwarciu już się nie pokazuje');
 
 // 2. fonty z aplikacji, nic z Google
@@ -40,9 +41,17 @@ ok(fam.includes('Anton')&&fam.includes('Barlow')&&fam.includes('Barlow Condensed
 ok(google.length===0&&fontReq.length>0,'żadnego połączenia z Google Fonts ('+fontReq.length+' plików z fonts/)');
 const plFont=await p.evaluate(async()=>(await document.fonts.load('16px "Barlow"','ąćęłńóśźż')).some(f=>f.status==='loaded'&&/U\+0?100/i.test(f.unicodeRange)));ok(plFont,'polskie znaki z pliku latin-ext (ą, ę, ł…)');
 
-// 3. Ustawienia: Zdrowie, źródła i licencje
-await tap('[data-a=settings]');await p.waitForTimeout(200);
+// 3. Ustawienia, O aplikacji: polityka prywatności, kontakt (pola do uzupełnienia), Zdrowie, źródła i licencje, wersja
+await tap('[data-a=settings]');await p.waitForTimeout(200);await tap('[data-a=settings][data-s=info]');await p.waitForTimeout(150);
 const st=nbs(await p.locator('#sheet').textContent());
+ok((await title())==='o aplikacji'&&st.includes('Polityka prywatności')&&st.includes('Kontakt')&&st.includes('[E-MAIL]')&&st.includes('[WYDAWCA]')&&/Wersja \d+\.\d+\.\d+/.test(st),'O aplikacji: polityka, kontakt i wydawca jako pola do uzupełnienia, wersja');
+await shot('41a-o-aplikacji');
+await tap('#sheet [data-a=privacy]');await p.waitForSelector('#sheet .doc h1',{timeout:5000});
+const pv=nbs(await p.locator('#sheet .doc').textContent());
+ok((await title())==='polityka prywatności'&&pv.includes('Polityka prywatności aplikacji')&&pv.includes('Open Food Facts')&&pv.includes('Profil do celu')&&pv.includes('Usuń wszystkie dane')&&await p.locator('#sheet .doc script').count()===0,'polityka prywatności w aplikacji (z pliku polityka.html), z profilem do celu i usuwaniem danych');
+ok(await p.locator('#sheet .doc table').count()>=3&&await p.locator('#sheet .doc h2').count()>=13,'polityka: tabele i punkty');
+await shot('44-polityka');
+await tap('#sheet .top [data-a=settings]');await p.waitForTimeout(150);ok((await title())==='o aplikacji','Wróć z polityki do O aplikacji');
 ok(st.includes('Zdrowie')&&st.includes('Nie jest poradą medyczną'),'Ustawienia: stałe miejsce na zastrzeżenie zdrowotne');
 ok(st.includes('Źródła danych i licencje')&&st.includes('Open Food Facts')&&st.includes('ODbL 1.0')&&st.includes('SIL Open Font License'),'Ustawienia: podpis Open Food Facts (ODbL) i licencje części');
 ok(await p.locator('#sheet a[href="https://world.openfoodfacts.org"]').count()===1&&await p.locator('#sheet a[href*="odbl"]').count()===1,'linki do Open Food Facts i tekstu ODbL');
@@ -59,13 +68,14 @@ await tap('#sheet [data-a=lic]');await p.waitForTimeout(150);ok((await title())=
 await tap('#sheet [data-a=close]');
 
 // 4. bardzo niski cel kalorii: ostrzeżenie
-await tap('[data-a=settings]');await p.waitForTimeout(150);
+const dieta=async()=>{await tap('[data-a=settings]');await p.waitForTimeout(150);await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150)};
+await dieta();
 await p.fill('#sk','1100');await tap('[data-a=saveS]');await p.waitForTimeout(150);
 ok((await toastTxt()).includes('Poniżej 1200 kcal dziennie ustal dietę z lekarzem albo dietetykiem')&&await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).settings.kcal)===1100,'cel 1100 kcal: zapisany z ostrzeżeniem');
-await tap('[data-a=settings]');await p.waitForTimeout(150);
+await dieta();
 ok(nbs(await p.locator('#sheet').textContent()).includes('Poniżej 1200 kcal'),'Ustawienia pokazują ostrzeżenie przy niskim celu');
 await p.fill('#sk','2500');await tap('[data-a=saveS]');await p.waitForTimeout(150);
-await tap('[data-a=settings]');await p.waitForTimeout(150);
+await dieta();
 ok(!nbs(await p.locator('#sheet').textContent()).includes('Poniżej 1200 kcal'),'przy 2500 kcal bez ostrzeżenia');
 await tap('#sheet [data-a=close]');
 
@@ -76,7 +86,7 @@ await p.evaluate(s=>{localStorage.setItem('fit.v1',s);localStorage.setItem('fit.
 await p.reload();await p.waitForTimeout(900);
 const idbState=()=>p.evaluate(()=>new Promise(res=>{const q=indexedDB.open('fit',1);q.onsuccess=()=>{const g=q.result.transaction('kv').objectStore('kv').get('state');g.onsuccess=()=>{res(g.result||null);q.result.close()};g.onerror=()=>res('ERR')};q.onerror=()=>res('ERR')}));
 ok(await p.locator('[data-a=editItem]').count()===1&&String(await idbState()).includes('Mój baton'),'przed usunięciem: wpisy w aplikacji i w IndexedDB');
-await tap('[data-a=settings]');await p.waitForTimeout(150);
+await tap('[data-a=settings]');await p.waitForTimeout(150);await tap('[data-a=settings][data-s=dane]');await p.waitForTimeout(150);
 await p.locator('#sheet [data-a=wipeAsk]').scrollIntoViewIfNeeded();await tap('#sheet [data-a=wipeAsk]');await p.waitForTimeout(150);
 const wt=nbs(await p.locator('#sheet').textContent());
 ok((await title())==='usunąć wszystkie dane?'&&wt.includes('Tego nie da się cofnąć')&&await p.locator('#sheet [data-a=backup]').count()===1,'potwierdzenie: ostrzeżenie i „Zrób kopię” przed usunięciem');
@@ -88,7 +98,7 @@ ok(await idbState()===null,'IndexedDB bez stanu');
 ok(await p.locator('[data-a=editItem]').count()===0&&(await toastTxt()).includes('Wszystkie dane usunięte'),'aplikacja pusta, komunikat o usunięciu');
 await p.reload();await p.waitForTimeout(800);
 ok(await p.locator('[data-a=editItem]').count()===0&&!(await p.evaluate(()=>localStorage.getItem('fit.ai'))),'po ponownym otwarciu dane nie wracają, klucza API nie ma');
-ok(await open()&&(await title())==='ważne','po usunięciu zastrzeżenie pokazuje się znowu');
+ok(await open()&&(await title())==='na start','po usunięciu znowu ekran powitalny z zastrzeżeniem');
 
 ok(errs.length===0,'brak błędów w konsoli'+(errs.length?': '+errs.join(' | '):''));
 await b.close();

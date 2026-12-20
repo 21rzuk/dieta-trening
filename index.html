@@ -190,6 +190,24 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 @keyframes s{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.btn:active{transform:none}}
 @media(prefers-color-scheme:dark){.band:not(.plain){border-bottom:2px solid var(--edge)}nav{border-top:2px solid var(--edge)}}
+/* ekran powitalny, cel ze wzoru, Ustawienia w sekcjach i polityka prywatności (1.16.0) */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.obs{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 8px}
+.obq{font:400 22px/1.2 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:16px 0 8px}
+.row>svg.go{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:miter}
+.prop{margin-top:14px}
+.prop>b{display:block;font:400 21px/1.2 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}
+p.obn{padding:12px 0 0}
+.doc{font-size:15px;line-height:1.5}
+.doc h1{font:400 22px/1.2 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:2px 0 10px}
+.doc h2{font:700 17px/1.25 var(--cond);text-transform:uppercase;letter-spacing:.04em;margin:20px 0 6px}
+.doc p,.doc li{margin:0 0 8px}
+.doc ul{padding-left:20px;margin:0 0 8px;list-style:disc}
+.doc .tw{overflow-x:auto;margin:0 0 10px}
+.doc table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.4}
+.doc th,.doc td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.doc th{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.04em}
+.doc a{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -198,6 +216,6 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 <nav id="nav"></nav>
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>
-<script type="module" src="ui/app.js?v=1.15.0"></script>
+<script type="module" src="ui/app.js?v=1.16.0"></script>
 </body>
 </html>

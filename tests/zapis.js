@@ -24,7 +24,7 @@ globalThis.Capacitor={isNativePlatform:()=>true,Plugins:{Filesystem:FS}};
 
 (async()=>{
 const imp=(f,x='')=>import(pathToFileURL(path.join(ROOT,f)).href+'?v='+V+x);
-const St=await imp('core/state.js'),U=await imp('core/util.js'),day=U.today(),lib=p=>F.get('LIBRARY/'+p),KOP='DOCUMENTS/Kopie/dieta-trening-'+day+'.json';
+const St=await imp('core/state.js'),U=await imp('core/util.js'),day=U.today(),lib=p=>F.get('LIBRARY/'+p),KOP='DOCUMENTS/Kopie/szlif-'+day+'.json';
 const empty=()=>({settings:{},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:0});
 const item=(id,name)=>({id,meal:0,name,g:100,kcal:100,p:5,f:3,c:12});
 const P1=await imp('platform/store.js');P1.loadLocal();await P1.startStore({});
@@ -48,7 +48,7 @@ const big=lib('stan.json').length;St.S.days[day].items=St.S.days[day].items.slic
 ok(big>20000&&(lib('stan.duzy.json')||'').length===big&&lib('stan.json').length<big/2,'dużo mniejszy stan: poprzedni ('+big+' B) zostaje jako stan.duzy.json');
 
 // 4. kopie dzienne: zostaje 14 najnowszych
-for(let i=1;i<=20;i++)F.set('DOCUMENTS/Kopie/dieta-trening-2026-01-'+String(i).padStart(2,'0')+'.json','{}');
+for(let i=1;i<=20;i++)F.set('DOCUMENTS/Kopie/szlif-2026-01-'+String(i).padStart(2,'0')+'.json','{}');
 LS.set('fit.copy','2000-01-01');const P2=await imp('platform/store.js','&t=2');P2.loadLocal();await P2.startStore({});
 St.S.days[day].items.push(item('c','Kefir'));P2.persist();await P2.flushNow();
 const kop=[...F.keys()].filter(k=>k.startsWith('DOCUMENTS/Kopie/'));
@@ -102,12 +102,23 @@ await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
 await p.locator('[data-a=add][data-m="0"]').click();await p.fill('#q','banan');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
 await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');await p.locator('[data-a=savePortion]').click();await p.waitForTimeout(800);
 const mf=await p.evaluate(()=>JSON.parse(sessionStorage.getItem('mockfs')||'{"F":{}}').F);
-ok((mf['LIBRARY/stan.json']||'').includes('Banan')&&Object.keys(mf).some(x=>x.startsWith('DOCUMENTS/Kopie/dieta-trening-')),'aplikacja: wpis w pliku stan.json i kopia dzienna');
+ok((mf['LIBRARY/stan.json']||'').includes('Banan')&&Object.keys(mf).some(x=>x.startsWith('DOCUMENTS/Kopie/szlif-')),'aplikacja: wpis w pliku stan.json i kopia dzienna');
 await p.evaluate(async()=>{localStorage.removeItem('fit.v1');const d=await new Promise((res,rej)=>{const q=indexedDB.open('fit',1);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
   await new Promise(res=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').clear();t.oncomplete=res});d.close()});
 await p.reload();await p.waitForTimeout(800);
 ok(await p.locator('[data-a=editItem]',{hasText:'Banan'}).count()===1,'aplikacja: po wyczyszczeniu localStorage i IndexedDB wpis wraca z pliku od pierwszego ekranu');
 ok((await p.evaluate(()=>localStorage.getItem('fit.v1')||'')).includes('Banan'),'aplikacja: stan z pliku wraca też do localStorage');
+// aplikacja natywna nie ma makro ze zdjęcia (polityka prywatności, punkt 4), nawet gdyby w fit.ai był klucz (atrapa, tylko localhost)
+await p.evaluate(()=>localStorage.setItem('fit.ai',JSON.stringify({key:'sk-ant-atrapa-tylko-test'})));
+await p.locator('[data-a=add][data-m="0"]').click();await p.waitForTimeout(200);
+ok(await p.locator('#sheet [data-a=scan]').count()===1&&await p.locator('#sheet [data-a=ai]').count()===0,'aplikacja: w Dodaj jest skaner, bez „Zdjęcie lub opis”');
+await p.locator('#sheet [data-a=close]').click();await p.waitForTimeout(150);
+await p.locator('[data-a=settings]').first().click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=dieta]').click();await p.waitForTimeout(150);
+{const t=await p.locator('#sheet').textContent();ok(t.includes('Promocje z gazetek')&&!t.includes('Makro ze zdjęcia')&&await p.locator('#aik,[data-a=aiOn]').count()===0,'aplikacja: w Ustawieniach (Dieta) bez makro ze zdjęcia')}
+await p.locator('#sheet .top [data-a=settings]').click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=dane]').click();await p.waitForTimeout(150);
+await p.locator('[data-a=wipeAsk]').click();await p.waitForTimeout(150);
+{const t=await p.locator('#sheet').textContent();ok(t.includes('kopie dzienne z folderu Kopie')&&!t.includes('klucz API'),'aplikacja: „Usuń wszystkie dane” mówi o kopiach dziennych')}
+await p.locator('#sheet [data-a=close]').click();await p.waitForTimeout(150);
 ok(errs.length===0,'bez błędów w konsoli'+(errs.length?': '+errs.join(' | '):''));
 await b.close();
 console.log(fails?`\n${fails} FAIL`:'\nALL PASSED');process.exit(fails?1:0);

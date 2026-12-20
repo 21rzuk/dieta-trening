@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dieta i trening</title>
+<title>Szlif</title>
 <meta name="description" content="Prosty dziennik diety i treningu siłowego. Dane zostają w telefonie.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dieta i trening">
+<meta name="apple-mobile-web-app-title" content="Szlif">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>
@@ -67,6 +67,11 @@ body.resting main{padding-bottom:calc(156px + var(--sb))} /* pasek przerwy nad n
 .mac b{font:400 17px Anton,sans-serif;letter-spacing:.02em}
 .mac i{display:block;height:6px;background:#ffffff38;overflow:hidden;margin-top:3px}
 .mac i u{display:block;height:100%;background:#fff}
+.mac.nog{align-content:center;gap:14px}
+.ring b.ok{font-size:30px;line-height:1.05}
+.mac p.m2{margin:-3px 0 0;font-size:13px;opacity:.85}
+.mac p.m2 b{font:400 14px Anton,sans-serif;letter-spacing:.02em}
+.setg{justify-self:start;min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font:700 15px var(--cond);text-transform:uppercase;letter-spacing:.08em}
 /* sekcje: nagłówek jak naklejona taśma */
 .sec{margin:22px 16px 0}
 .sh{display:flex;align-items:flex-end;gap:8px;margin-bottom:9px}
@@ -198,6 +203,31 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 .prop{margin-top:14px}
 .prop>b{display:block;font:400 21px/1.2 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}
 p.obn{padding:12px 0 0}
+/* ekran powitalny: najpierw powitanie na cały ekran, potem po jednym pytaniu (od 1.17.0) */
+#sheet.full{max-width:none;height:100dvh;max-height:100dvh;border-radius:0;border-top:0;background:#000 radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px) 0 0/7px 7px;color:#fff;padding-top:calc(8px + var(--st))}
+#sheet.full .top{background:transparent}
+#sheet.full .ib{color:#fff}
+.wel{max-width:480px;margin:0 auto;padding:0 4px 8px}
+.wel .obs{color:#fff;opacity:.75}
+.wel .wk{font:700 16px var(--cond);text-transform:uppercase;letter-spacing:.14em;opacity:.8;margin:4px 0 8px}
+.wel h1{font:400 46px/1.02 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 26px}
+.wl p{display:flex;gap:14px;align-items:flex-start;margin:0 0 18px;font-size:16px;line-height:1.4}
+.wl svg{width:28px;height:28px;flex:none;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:square;stroke-linejoin:miter}
+.wel .btn{background:#fff;color:#000;border-color:#fff;margin-top:10px}
+.wel .btn.ghost{background:none;color:#fff;border-color:transparent;margin-top:2px}
+.wel .wz{font-size:12px;line-height:1.45;opacity:.7;margin:20px 0 0}
+.obt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.obt span{font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.dots{display:flex;gap:6px}
+.dots i{width:22px;height:5px;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.res{display:grid;justify-items:center;text-align:center;margin:18px 0 6px}
+.res span{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.res b{font:400 76px/1 Anton,sans-serif;letter-spacing:.01em;margin:6px 0 2px}
+.rm{text-align:center;font-size:16px;margin:0 0 6px}
+details.chg{margin-top:10px}
+details.chg summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:44px;font:700 15px var(--cond);text-transform:uppercase;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
+details.chg summary::-webkit-details-marker{display:none}
 .doc{font-size:15px;line-height:1.5}
 .doc h1{font:400 22px/1.2 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:2px 0 10px}
 .doc h2{font:700 17px/1.25 var(--cond);text-transform:uppercase;letter-spacing:.04em;margin:20px 0 6px}
@@ -216,6 +246,6 @@ p.obn{padding:12px 0 0}
 <nav id="nav"></nav>
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>
-<script type="module" src="ui/app.js?v=1.16.0"></script>
+<script type="module" src="ui/app.js?v=1.18.0"></script>
 </body>
 </html>

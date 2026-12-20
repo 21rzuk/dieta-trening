@@ -33,6 +33,28 @@ ok(C.plan(C.fromProf({...pr,by:2008},70,2026)).blocked==='ponizej18','rocznik 20
 ok(C.plan(C.fromProf({...pr,by:2007},70,2026)).blocked===undefined,'rocznik 2007 w 2026: dorosły');
 ok(C.plan({sex:'M',age:30,h:180,act:'troche'}).blocked==='brakprofilu','bez wagi: brak propozycji');
 ok(C.plan(C.fromProf({sex:'X',by:1996,h:172,act:'troche',tr:3,goal:'red'},70,2026)).kcal>0,'wzór średni działa');
+// pasmo na ekranie Diety: plan() i bandOf() liczą to samo; własny cel bez podłogi
+for(const[name,inp]of P){const o=C.plan(inp);if(!o.blocked)ok(JSON.stringify(o.band)===JSON.stringify(C.bandOf(o.kcal,o.floor)),name+': pasmo z bandOf '+JSON.stringify(C.bandOf(o.kcal,o.floor))+' a z planu '+JSON.stringify(o.band))}
+ok(JSON.stringify(C.bandOf(2200))==='[2100,2300]'&&JSON.stringify(C.bandOf(2500))==='[2350,2650]'&&JSON.stringify(C.bandOf(1300,1200))==='[1200,1400]','bandOf: ±5%, co najmniej ±100 kcal, dół nie niżej niż podłoga');
+ok(C.dayNo('2026-12-21')-C.dayNo('2026-12-20')===1&&C.dayNo('2027-03-29')-C.dayNo('2027-03-27')===2&&C.dayNo('2027-01-01')-C.dayNo('2026-12-31')===1,'dayNo: kolejne dni, też przy zmianie czasu i roku');
+// ciąża i karmienie z profilu (prof.preg 1 i 2) wyłączają cel; mnożnik k z przeglądu zmienia cel
+ok(C.fromProf({...pr,preg:1},77.1,2026).preg===1&&C.plan(C.fromProf({...pr,sex:'K',preg:1},65,2026)).blocked==='ciaza'&&C.plan(C.fromProf({...pr,sex:'K',preg:2},65,2026)).blocked==='ciaza','ciąża i karmienie piersią: bez celu kalorii');
+ok(C.fromProf(pr,77.1,2026).k===1&&C.plan(C.fromProf({...pr,k:0.93},77.1,2026)).kcal<2550,'mnożnik k z przeglądu obniża cel ('+C.plan(C.fromProf({...pr,k:0.93},77.1,2026)).kcal+' kcal)');
+ok(C.TXT.ciaza&&C.TXT.k800&&C.TXT.dolna&&!/[łl]eś\b|[łl]aś\b|\bsam[aio]?\b/.test(C.TXT.ciaza+C.TXT.k800+C.TXT.dolna),'nowe teksty bez form rodzajowych');
+// przegląd co 4 tygodnie na wymyślonych danych: 40 dni, waga co dzień (lub co drugi dzień), dziennik po 3 wpisy
+{const M=C.fromProf(pr,77.1,2026),pl=C.plan(M),T=C.dayNo('2027-02-10');
+ const mk=(o)=>{const out=[];for(let i=39;i>=0;i--){const d=T-i,w=o.w0+o.kgWk/7*(39-i)+(o.jump&&i>=7&&i<=13?1.5:0)+((d%3)-1)*0.15;
+   out.push({d,w:o.every&&i%o.every?null:+w.toFixed(1),kcal:o.kcal==null?null:o.kcal+((d%5)-2)*40,n:o.kcal==null?0:3})}return out};
+ const rv=(o,since=T-40)=>C.review({days:mk(o),today:T,since,prof:M,target:2550,plannedRate:pl.rate});
+ let v=rv({w0:77.1,kgWk:-0.39,kcal:2550},T-20);ok(v.kind==='zawczesnie','przegląd: za wcześnie po zmianie celu ('+v.kind+')');
+ v=rv({w0:77.1,kgWk:-0.39,kcal:2550,every:6});ok(v.kind==='malowazen','przegląd: za mało ważeń ('+v.kind+')');
+ v=rv({w0:77.1,kgWk:-0.39,kcal:2550,jump:1});ok(v.kind==='woda'&&v.again===28,'przegląd: tydzień z wagą wyżej o 1,5 kg to woda, czekamy 4 tygodnie ('+v.kind+')');
+ v=rv({w0:77.1,kgWk:-0.39,kcal:null});ok(v.kind==='info'&&v.slopeKgWk<-0.3&&v.slopeKgWk>-0.5&&v.plannedKgWk===-0.39,'przegląd: bez dziennika tylko trend wagi ('+v.kind+' '+v.slopeKgWk+' kg/tydz.)');
+ v=rv({w0:77.1,kgWk:-0.39,kcal:2550});ok(v.kind==='bezzmian','przegląd: waga spada jak w planie, cel bez zmian ('+v.kind+(v.obs?' '+v.obs+' kcal':'')+')');
+ v=rv({w0:77.1,kgWk:0,kcal:2550});ok(v.kind==='propozycja'&&v.k<1&&v.to<2550&&v.to>=2550-250&&v.np.kcal===v.to,'przegląd: waga stoi przy 2550 kcal, propozycja niżej ('+v.kind+' '+v.to+' kcal, k '+v.k+')');
+ v=rv({w0:77.1,kgWk:-0.9,kcal:2550});ok(v.kind==='propozycja'&&v.k>1&&v.to>2550,'przegląd: waga spada za szybko, propozycja wyżej ('+v.kind+' '+v.to+' kcal)');
+ v=rv({w0:77.1,kgWk:0,kcal:1200});ok(v.kind==='info','przegląd: dni poniżej 60% celu to niepełny dziennik, tylko trend ('+v.kind+')');
+}
 for(const k of Object.keys(C.NOTE))ok(C.NOTE[k]&&!/[łl]eś\b|[łl]aś\b/.test(C.NOTE[k]),'tekst bez form rodzajowych: '+k);
 console.log(fails.length?'FAILED '+fails.length:'ALL PASSED');process.exit(fails.length?1:0);
 })().catch(e=>{console.error('CRASH',e);process.exit(2)});

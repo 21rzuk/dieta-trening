@@ -26,12 +26,12 @@ const toastTxt=async()=>nbs(await p.locator('#toast span').textContent());
 
 // 1. pierwsze uruchomienie: ekran powitalny z zastrzeżeniem zdrowotnym; „Pomiń” zamyka i zapamiętuje (resztę sprawdza tests/powitanie.js)
 await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
-ok(await open()&&(await title())==='na start','pierwsze uruchomienie: ekran powitalny');
+ok(await open()&&await p.locator('#sheet.full .wel').count()===1,'pierwsze uruchomienie: ekran powitalny');
 const z=nbs(await p.locator('#sheet').textContent());
 ok(z.includes('Nie jest poradą medyczną ani dietetyczną')&&z.includes('skonsultuj się z lekarzem')&&z.includes('w ciąży i po urazach')&&z.includes('cele treningowe to wyliczenia'),'treść: nie porada medyczna, lekarz, ciąża i urazy, cele to wyliczenia');
 await shot('40-zdrowie');
 await tap('[data-a=obEnd]');await p.waitForTimeout(150);
-ok(!(await open())&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Pomiń, ustawię później” zamyka i zapamiętuje');
+ok(!(await open())&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Pomiń i przejdź do aplikacji” zamyka i zapamiętuje');
 await p.reload();await p.waitForTimeout(600);ok(!(await open()),'po ponownym otwarciu już się nie pokazuje');
 
 // 2. fonty z aplikacji, nic z Google
@@ -49,7 +49,10 @@ await shot('41a-o-aplikacji');
 await tap('#sheet [data-a=privacy]');await p.waitForSelector('#sheet .doc h1',{timeout:5000});
 const pv=nbs(await p.locator('#sheet .doc').textContent());
 ok((await title())==='polityka prywatności'&&pv.includes('Polityka prywatności aplikacji')&&pv.includes('Open Food Facts')&&pv.includes('Profil do celu')&&pv.includes('Usuń wszystkie dane')&&await p.locator('#sheet .doc script').count()===0,'polityka prywatności w aplikacji (z pliku polityka.html), z profilem do celu i usuwaniem danych');
-ok(await p.locator('#sheet .doc table').count()>=3&&await p.locator('#sheet .doc h2').count()>=13,'polityka: tabele i punkty');
+ok(await p.locator('#sheet .doc table').count()>=2&&await p.locator('#sheet .doc h2').count()>=13,'polityka: tabele i punkty');
+// punkt 3: usługi jako lista (nie szeroka tabela) i nic nie wystaje poza ekran telefonu
+ok(await p.locator('#sheet .doc li',{hasText:'Open Food Facts, stowarzyszenie'}).count()===1&&await p.locator('#sheet .doc li',{hasText:'GitHub Pages'}).count()===1,'polityka: usługi z punktu 3 jako lista');
+ok(await p.evaluate(()=>{const d=document.querySelector('#sheet .doc');return[...d.querySelectorAll('.tw,table,p,li')].every(e=>e.scrollWidth<=e.clientWidth+1)&&d.scrollWidth<=d.clientWidth+1}),'polityka: nic nie wystaje w poziomie na telefonie');
 await shot('44-polityka');
 await tap('#sheet .top [data-a=settings]');await p.waitForTimeout(150);ok((await title())==='o aplikacji','Wróć z polityki do O aplikacji');
 ok(st.includes('Zdrowie')&&st.includes('Nie jest poradą medyczną'),'Ustawienia: stałe miejsce na zastrzeżenie zdrowotne');
@@ -98,7 +101,7 @@ ok(await idbState()===null,'IndexedDB bez stanu');
 ok(await p.locator('[data-a=editItem]').count()===0&&(await toastTxt()).includes('Wszystkie dane usunięte'),'aplikacja pusta, komunikat o usunięciu');
 await p.reload();await p.waitForTimeout(800);
 ok(await p.locator('[data-a=editItem]').count()===0&&!(await p.evaluate(()=>localStorage.getItem('fit.ai'))),'po ponownym otwarciu dane nie wracają, klucza API nie ma');
-ok(await open()&&(await title())==='na start','po usunięciu znowu ekran powitalny z zastrzeżeniem');
+ok(await open()&&await p.locator('#sheet.full .wel').count()===1&&nbs(await p.locator('#sheet').textContent()).includes('Nie jest poradą medyczną'),'po usunięciu znowu ekran powitalny z zastrzeżeniem');
 
 ok(errs.length===0,'brak błędów w konsoli'+(errs.length?': '+errs.join(' | '):''));
 await b.close();

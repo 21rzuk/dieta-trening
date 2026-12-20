@@ -1,0 +1,403 @@
+/* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
+   Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
+import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.15.0';
+import {S} from './state.js?v=1.15.0';
+/* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
+export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
+Pierś z kurczaka pieczona|165|31|3.6|0|150
+Udko z kurczaka bez skóry|150|20|8|0|150
+Filet z indyka|105|24|1|0|150
+Wołowina mielona 10%|176|20|10|0|150
+Wołowina mielona 20%|254|17|20|0|150
+Stek wołowy|200|26|10|0|200
+Schab wieprzowy|150|22|7|0|150
+Karkówka|270|16|23|0|150
+Boczek|420|13|40|0.5|30
+Szynka drobiowa|100|19|2|1.5|30
+Kabanosy|520|26|45|1|40
+Parówki z szynki|260|13|22|2|50
+Łosoś|208|20|13.5|0|150
+Dorsz|82|18|0.7|0|150
+Tuńczyk w sosie własnym|110|25|1|0|120
+Makrela wędzona|300|20|24|0|100
+Krewetki|85|18|1|0.5|100
+Jajko|143|12.5|9.7|0.7|56
+Białko jaja|48|11|0.2|0.7|33
+Mleko 2%|51|3.4|2|4.9|250
+Mleko 3,2%|61|3.2|3.2|4.8|250
+Napój owsiany|46|1|1.5|6.7|250
+Jogurt naturalny|61|4.3|2|6.2|150
+Jogurt grecki|115|4|9|4.5|150
+Skyr naturalny|64|12|0|4|150
+Serek wiejski|97|11|5|2|200
+Twaróg chudy|90|18|0.5|3.5|125
+Twaróg półtłusty|130|18|4.5|3.7|125
+Ser żółty gouda|356|25|27|2|30
+Mozzarella|250|18|19|1|60
+Ser feta|264|14|21|4|50
+Parmezan|392|33|28|0|10
+Masło|735|0.7|82|0.7|10
+Oliwa z oliwek|884|0|100|0|10
+Olej rzepakowy|884|0|100|0|10
+Śmietana 18%|184|2.5|18|3.6|30
+Ryż biały suchy|350|7|0.7|78|80
+Ryż biały ugotowany|130|2.7|0.3|28|200
+Ryż basmati suchy|350|8.5|0.8|77|80
+Kasza gryczana sucha|343|13|3.4|62|80
+Kasza jaglana sucha|378|11|4.2|69|80
+Kasza bulgur sucha|342|12|1.3|63|80
+Makaron suchy|355|12.5|1.5|71|100
+Makaron ugotowany|150|5.5|0.9|30|250
+Makaron pełnoziarnisty suchy|345|14|2.5|62|100
+Ziemniaki|77|2|0.1|17|250
+Bataty|86|1.6|0.1|20|200
+Frytki pieczone|250|3.5|11|33|150
+Płatki owsiane|370|13|7|60|60
+Musli|380|10|8|64|50
+Płatki kukurydziane|375|7|1|84|40
+Chleb pszenny|260|8.5|1.5|52|35
+Chleb żytni|230|6|1.5|46|40
+Chleb pełnoziarnisty|245|9|3|42|40
+Bułka kajzerka|290|9|3|57|60
+Tortilla pszenna|310|8|7|52|62
+Wafle ryżowe|385|8|3|81|9
+Bajgiel|270|10|1.5|53|85
+Banan|89|1.1|0.3|23|120
+Jabłko|52|0.3|0.2|14|180
+Gruszka|57|0.4|0.1|15|170
+Pomarańcza|47|0.9|0.1|12|200
+Mandarynka|53|0.8|0.3|13|70
+Winogrona|69|0.7|0.2|18|150
+Truskawki|32|0.7|0.3|7.7|150
+Borówki|57|0.7|0.3|14|100
+Maliny|52|1.2|0.7|12|100
+Arbuz|30|0.6|0.2|7.6|300
+Kiwi|61|1.1|0.5|15|75
+Awokado|160|2|15|9|100
+Daktyle suszone|282|2.5|0.4|75|30
+Rodzynki|299|3|0.5|79|30
+Pomidor|18|0.9|0.2|3.9|150
+Ogórek|15|0.7|0.1|3.6|150
+Papryka czerwona|31|1|0.3|6|150
+Brokuł|34|2.8|0.4|7|200
+Kalafior|25|1.9|0.3|5|200
+Marchew|41|0.9|0.2|10|80
+Szpinak|23|2.9|0.4|3.6|100
+Sałata|15|1.4|0.2|2.9|50
+Cebula|40|1.1|0.1|9|60
+Cukinia|17|1.2|0.3|3.1|200
+Pieczarki|22|3.1|0.3|3.3|150
+Fasolka szparagowa|31|1.8|0.2|7|200
+Kukurydza konserwowa|86|3|1.2|16|80
+Groszek zielony|81|5.4|0.4|14|80
+Ciecierzyca z puszki|130|7|2.5|18|120
+Fasola czerwona z puszki|110|7.5|0.5|17|120
+Soczewica czerwona sucha|350|25|1.5|55|70
+Tofu naturalne|125|13|7.5|1.5|100
+Hummus|250|7|18|12|50
+Masło orzechowe|600|25|50|12|20
+Orzechy włoskie|654|15|65|14|30
+Migdały|579|21|50|22|30
+Orzechy nerkowca|553|18|44|30|30
+Orzeszki ziemne|567|26|49|16|30
+Nasiona chia|486|17|31|42|15
+Odżywka białkowa WPC|390|78|6|7|30
+Baton proteinowy|370|33|12|30|60
+Czekolada gorzka 70%|580|8|42|35|20
+Czekolada mleczna|535|7|30|59|20
+Miód|320|0.3|0|80|15
+Dżem|250|0.4|0.1|60|20
+Cukier|400|0|0|100|5
+Ketchup|100|1.2|0.2|23|20
+Majonez|680|1|75|2|15
+Musztarda|100|5|5|6|10
+Sos sojowy|60|8|0|6|15
+Pizza margherita|250|11|9|31|300
+Kebab w tortilli|215|11|10|20|400
+Pierogi ruskie|190|6|5|30|250
+Kotlet schabowy panierowany|300|20|18|13|150
+Bigos|110|6|7|5|300
+Rosół z makaronem|45|3|1.5|5|400
+Zupa pomidorowa|45|1.2|1.5|6.5|400
+Sushi maki|150|5|2|28|200
+Burger wołowy|260|13|13|22|220
+Sok pomarańczowy|45|0.7|0.2|10|250
+Cola|42|0|0|10.6|330
+Piwo jasne|43|0.5|0|3.6|500
+Wino wytrawne|70|0.1|0|0.6|150
+Mięso mielone wieprzowe|263|17|21|0|150
+Schab pieczony|200|28|9.5|0|150
+Polędwica wołowa|146|21|6.5|0|150
+Udko z kurczaka ze skórą|215|17|16|0|150
+Skrzydełka z kurczaka|203|18|14|0|150
+Wątróbka drobiowa|119|17|5|0.7|100
+Mintaj|72|16|0.8|0|150
+Tilapia|96|20|1.7|0|150
+Pstrąg|141|20|6.2|0|150
+Karp|127|18|5.6|0|150
+Karp smażony|210|18|13|5|150
+Śledź w oleju|270|14|23|1|60
+Tuńczyk w oleju|198|29|8|0|80
+Paluszki krabowe|95|7|1.5|14|50
+Szynka wieprzowa (wędlina)|120|19|4.5|1|30
+Polędwica sopocka|110|20|3|1|30
+Kiełbasa wieprzowa|290|14|25|1.5|100
+Pasztet|280|11|24|4|30
+Kefir|51|3.4|2|4.7|250
+Maślanka|38|3.3|0.5|4.7|250
+Mleko 0,5%|37|3.4|0.5|4.9|250
+Śmietana 12%|133|2.7|12|3.9|30
+Ser camembert|300|20|24|0.5|30
+Mozzarella light|165|20|9|1.5|60
+Serek wiejski lekki|72|11|2.5|2|200
+Odżywka białkowa WPI|370|88|1|2|30
+Kazeina|360|80|1.5|5|30
+Kasza jęczmienna pęczak sucha|330|9|1.6|68|60
+Kasza kuskus sucha|376|12.8|0.6|77|60
+Kasza gryczana ugotowana|92|3.4|0.6|20|150
+Kasza jaglana ugotowana|119|3.5|1|23.7|150
+Komosa ryżowa sucha|368|14|6|64|60
+Ryż brązowy suchy|365|7.5|2.7|76|60
+Bułka grahamka|250|9|2.5|47|60
+Chleb tostowy|265|8|3.5|49|25
+Pieczywo chrupkie|350|10|2|67|10
+Mąka pszenna|340|10|1.2|72|30
+Granola|450|10|17|62|50
+Ogórek kiszony|12|0.7|0.1|2.2|60
+Kapusta kiszona|19|1.1|0.2|3.4|100
+Kapusta biała|25|1.3|0.1|5.8|100
+Burak|43|1.6|0.2|9.6|100
+Rzodkiewka|16|0.7|0.1|3.4|50
+Czosnek|149|6.4|0.5|33|5
+Papryka zielona|20|0.9|0.2|4.6|150
+Seler korzeniowy|42|1.5|0.3|9.2|100
+Por|61|1.5|0.3|14|100
+Brukselka|43|3.4|0.3|9|100
+Szparagi|20|2.2|0.1|3.9|100
+Rukola|25|2.6|0.7|3.7|30
+Mieszanka warzyw mrożona|45|2.5|0.4|7|200
+Fasola biała z puszki|100|7|0.5|15|120
+Pomidory z puszki|22|1.1|0.2|3.7|200
+Oliwki|145|1|15|4|30
+Ananas|50|0.5|0.1|13|150
+Mango|60|0.8|0.4|15|150
+Śliwki|46|0.7|0.3|11.4|100
+Brzoskwinia|39|0.9|0.3|9.5|150
+Grejpfrut|42|0.8|0.1|10.7|250
+Cytryna|29|1.1|0.3|9.3|60
+Wiśnie|50|1|0.3|12|100
+Granat|83|1.7|1.2|18.7|150
+Morele suszone|241|3.4|0.5|63|30
+Śliwki suszone|240|2.2|0.4|64|30
+Żurawina suszona|325|0.1|1.4|82|20
+Pestki dyni|559|30|49|11|20
+Słonecznik łuskany|584|21|51|20|20
+Siemię lniane|534|18|42|29|10
+Orzechy laskowe|628|15|61|17|30
+Pistacje|560|20|45|28|30
+Wiórki kokosowe|660|7|65|24|10
+Gołąbki w sosie pomidorowym|120|6|6|10|300
+Placki ziemniaczane|220|4|12|25|150
+Naleśniki z serem|190|8|6|26|200
+Pierogi z mięsem|210|10|7|27|250
+Barszcz czerwony|20|0.5|0.2|4|250
+Żurek z kiełbasą i jajkiem|75|3.5|4.5|5|400
+Gulasz wołowy|140|14|7|5|300
+Spaghetti bolognese|150|7|5|19|350
+Kurczak z ryżem i warzywami|130|10|3|16|400
+Sałatka jarzynowa|160|2.5|12|10|150
+Ryba po grecku|120|9|6|8|200
+Jajecznica na maśle|190|12|15|1|150
+Owsianka na mleku|100|4|3|14|300
+Frytki smażone|312|3.4|15|41|150
+Nuggetsy z kurczaka|296|15|18|16|150
+Lody śmietankowe|207|3.5|11|24|100
+Ciastka maślane|480|6|20|68|20
+Chipsy ziemniaczane|536|6.5|34|50|30
+Żelki|340|6|0|79|25
+Paluszki słone|380|10|4|74|30
+Baton czekoladowy|488|8|24|59|50
+Sernik|300|8|17|28|120
+Makowiec|380|7|15|52|80
+Pierniki|400|5|8|72|30
+Napój energetyczny|45|0|0|11|250
+Napój izotoniczny|25|0|0|6|500
+Cola zero|0.3|0|0|0|330
+Sok jabłkowy|46|0.1|0.1|11|250
+Wódka|231|0|0|0|50
+Kawa czarna|2|0.1|0|0|250
+Kawa z mlekiem|25|1.5|1|2.5|250`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
+/* te same produkty w posiłku: jeden wiersz ze sztukami; 2–4 sztuki jak stos kart, od 5 jeszcze liczba.
+   W danych zostają osobne pozycje, więc sumy, kopie i „Jak wczoraj” działają jak dotąd. */
+export const gkey=i=>i.meal+'|'+nz(i.name)+'|'+r(i.g)+'|'+r(i.kcal);
+export const grpd=it=>{const m=new Map;for(const i of it){const k=gkey(i);m.has(k)?m.get(k).push(i):m.set(k,[i])}return[...m.values()]};
+export const names=it=>{const m=new Map;for(const x of it){const s=short(x.name);m.set(s,(m.get(s)||0)+1)}return[...m].map(([s,n])=>(n>1?n+'× ':'')+s).join(' · ')};
+export const pmatch=(x,name)=>{const n=nz(name).replace(/\([^)]*\)/g,' ');return(x.k||[]).some(k=>n.includes(k))&&!(x.x||[]).some(k=>n.includes(k))};
+export const ppro=x=>x.m&&x.g&&x.m[1]>=8?x.pr*1e4/(x.g*x.m[1]):0; // zł za 100 g białka
+export const mineP=L=>L.filter(x=>x.fav||x.hits).sort((a,b)=>b.fav-a.fav||b.hits-a.hits); // Dla Ciebie: najpierw ulubione, potem to, co jesz najczęściej
+export const when=x=>{const t=today();return x.from>t?(x.from===x.to?'tylko '+dshort(x.from):'od '+dshort(x.from)+' do '+dshort(x.to)):(x.to===t?'tylko dziś':'do '+dshort(x.to))};
+export const offTxt=x=>typeof x.off==='number'?'−'+x.off+'%':x.off?String(x.off):'';
+
+/* ---------- duża baza produktów ----------
+   produkty.txt to wyciąg z Open Food Facts (licencja ODbL): produkty sprzedawane w Polsce i z polskim kodem kreskowym (590), z pełnymi wartościami.
+   Ładuje się przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii: kod|nazwa|kcal|B|T|W|porcja */
+export const DBV='2026-12-20'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
+/* ulubione: S.favs[id] = {name, kcal, p, f, c na 100 g, g porcja, code?, off?}. Id z nazwy, więc jeden produkt to zawsze jeden wpis.
+   Odznaczenie zostawia wpis z off:1 i nowszym u, żeby wczytanie starszej kopii nie przywróciło gwiazdki. */
+export const favId=name=>'f:'+nz(name).replace(/\s+/g,' ').trim();
+export const favOn=()=>Object.values(S.favs).filter(x=>x&&x.name&&!x.off);
+export const isFav=name=>{const x=S.favs[favId(name)];return!!(x&&!x.off)};
+export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęstsze w tym posiłku na górze), porcja z ostatniego razu albo ta zapisana przy gwiazdce
+  const ix=n=>{const i=rc.findIndex(y=>same(y.name,n));return i<0?1e9:i};
+  return favOn().map(x=>{const y=rc.find(y=>same(y.name,x.name));return{...x,src:'ulubione',fav:1,...(y?{g:y.g,rc:1}:{})}}).sort((a,b)=>ix(a.name)-ix(b.name)||a.name.localeCompare(b.name,'pl'))}
+/* ---------- posiłek jak ostatnio i podmiana składnika ----------
+   Szablon posiłku: najnowszy wcześniejszy dzień, w którym ten posiłek coś miał, oraz najczęstszy inny skład z 14 dni (min. 2 razy).
+   Podmiana: produkty z tej samej grupy (GRP, wzorce na nz(nazwa); wygrywa grupa, której słowo stoi w nazwie najwcześniej,
+   przy remisie ta wyżej na liście), z tą samą gramaturą. Najpierw to, co jedzone w tym posiłku, potem ulubione i wbudowana baza.
+   „do czegoś” w nazwie się pomija (sos do pizzy to sos). MIX: gotowe danie, nawet gdy nazwa zaczyna się od mięsa (kurczak z ryżem).
+   Przyprawy i kostki rosołowe są bez grupy. Suszone owoce idą do suszonych, nie do świeżych.
+   Stan produktu (stt): suchy (kasze, makaron) łączy się tylko z suchym, ugotowany z ugotowanym, wędzony, z puszki albo kiszony
+   tylko z takim samym, surowy z nieopisanym. */
+export const GRP=[
+  ['pasty',/maslo orzech|krem.*orzech|pasta orzech|nutell/],
+  ['dania',/pizza|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka/],
+  ['napoje',/^(sok|woda|wino|kawa|piwo)( |$)|cola|^napoj(?! (owsian|sojow|migdal|ryzow|kokos))|lemoniad|^herbat|energetyk|izoton|wodka/],
+  ['orzechy',/orzech|orzeszk|migdal|nerkow|pistacj|makadami|pekan/],
+  ['pestki',/pestk|slonecznik|siemie|chia|sezam|nasiona/],
+  ['suszone',/suszon|rodzynk|daktyl|zurawin/],
+  ['owoce',/banan|jablk|grusz|pomarancz|mandaryn|winogron|truskaw|borowk|malin|arbuz|kiwi|ananas|mango|sliwk|brzoskwin|grejpfrut|cytryn|wisni|czeresn|nektaryn|morel|granat|jagod|porzeczk|melon|awokado/],
+  ['mleko',/^mleko|napoj (owsian|sojow|migdal|ryzow|kokos)/],
+  ['jogurty',/jogurt|skyr|kefir|maslank/],
+  ['smietana',/^smietan|creme fraiche/],
+  ['twarogi',/twarog|serek|cottage|ricotta/],
+  ['sery',/(^| )ser( |$)|mozzarel|feta|parmezan|gouda|camembert|edam|cheddar|brie|halloumi|gorgonzol/],
+  ['wedliny',/szynk|poledwica (sopock|drobiow|z )|kabanos|kielbas|parowk|salam|pasztet|wedlin|mortadel/],
+  ['ryby',/losos|dorsz|mintaj|tunczyk|makrel|pstrag|(^| )karp( |$)|tilapi|sledz|krewetk|morszczuk|sandacz|halibut|panga|sardyn|szprot|(^| )ryba|krabow/],
+  ['drob',/kurczak|indyk|drobiow|piers z|udk|udz|skrzydel/],
+  ['mieso',/wolow|wieprz|schab|karkowk|(^| )stek|antrykot|rostbef|mielon|ciele|jagniec|boczek|watrob/],
+  ['jajka',/(^| )jaj(k|a|o)|bialko jaj|jajeczn|omlet/],
+  ['pieczywo',/chleb|bulk|bajgiel|tortill|grahamk|kajzerk|pieczyw|(^| )tost|wafle ryz|bagietk|rogal|(^| )pita/],
+  ['platki',/platki|musli|granola|owsiank|otreby/],
+  ['slone',/chips|paluszki(?! krab)|krakers|precel|popcorn|nachos|prazynk|chrupk/],
+  ['kasze',/kasz|(^| )ryz|makaron|kuskus|bulgur|komosa|quinoa|gnocchi|ziemniak|batat|frytk|kopytk|pyzy|kluski/],
+  ['straczkowe',/ciecierzyc|fasola|soczewic|tofu|hummus|edamame/],
+  ['warzywa',/pomidor|ogor|papryk|brokul|kalafior|marchew|szpinak|salat|cebul|cukini|pieczark|fasolk|rukol|kapust|burak|rzodkiew|seler|(^| )por( |$)|brukselk|szparag|groszek|kukurydz|warzyw|dyni|baklazan|jarmuz/],
+  ['tluszcze',/oliwa|olej|(^| )maslo|ghee|smalec|margaryn/],
+  ['slodycze',/czekolad|baton|ciast|wafel|wafle|zelk|(^| )lody|sernik|makowiec|piernik|cukierk|draze|pralin|mleczko|krowk|chalw|biszkopt|paczek|drozdzowk|deser|budyn/],
+  ['dodatki',/dzem|miod|konfitur|syrop|powidl/],
+  ['sosy',/ketchup|majonez|musztard|(^| )sos( |$)/],
+  ['odzywki',/odzywk|wpc|wpi|kazein|izolat|protein/]];
+export const MIX=/nugget|panier|po grecku|gyros|kanapk|hot ?dog|zapiekank|lunchbox|(^| )danie|curry|tikka|korma|teriyaki|slodko-kwasn|pad thai| z (ryzem|makaronem|ziemniak|warzyw|kasza|frytk|puree)| w sosie(?! (wlasn|pomidor))/;
+export const NOGRP=/przypraw|bulion|kostk|(^| )sol( |$)|pieprz|ocet/;
+export const grp=n=>{const s=nz(n).replace(/(^|[ (])do \S+/g,' ');if(NOGRP.test(s))return'';if(MIX.test(s))return'dania';
+  let g='',bi=1e9;for(const[k,re]of GRP){const m=re.exec(s);if(m&&m.index<bi){bi=m.index;g=k}}return g==='owoce'&&/suszon/.test(s)?'suszone':g};
+export const stt=n=>{const s=nz(n);return/such/.test(s)?1:/ugotow|gotowan|pieczon|smazon|grillow|duszon|owsiank|jajeczn|omlet/.test(s)?2:/surow/.test(s)?3
+  :/wedzon|w oleju|w sosie (wlasn|pomidor)|z puszki|w puszce|konserw|w zalewie|marynow|kiszon/.test(s)?4:0};
+export const sttOk=(a,b)=>{const x=stt(a),y=stt(b);return x===y||x*y===0&&x+y===3};
+export const short=n=>String(n).replace(/\s*\([^)]*\)\s*$/,'').trim()||String(n);
+export const WLOC=['w niedzielę','w poniedziałek','we wtorek','w środę','w czwartek','w piątek','w sobotę'];
+export const jak=k=>k===shift(today(),-1)?'jak wczoraj':k===shift(today(),-2)?'jak przedwczoraj':k<today()&&k>=shift(today(),-6)?'jak '+WLOC[pd(k).getDay()]:'jak '+dshort(k);
+export function foodAlts(i){ // do 6 produktów z tej samej grupy co pozycja i, na 100 g
+  const k=grp(i.name);if(!k)return[];const seen=new Set([nz(i.name)]),out=[];
+  const add=f=>{const n=nz(f.name);if(out.length>=6||seen.has(n)||!(f.kcal>=0)||grp(f.name)!==k||k!=='dania'&&!sttOk(f.name,i.name))return;seen.add(n);out.push({name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c})};
+  recents(i.meal).forEach(add);favOn().forEach(add);BASE.forEach(add);return out}
+/* ---------- przygotowanie: typowy czas i temperatura (orientacyjnie, na opakowaniu może być inaczej) ----------
+   Wzorce sprawdzane na nazwie bez polskich znaków (nz), pierwszy pasujący wygrywa. Sposób to 'Rodzaj|ustawienie|czas'.
+   Własny sposób przepisany z opakowania: settings.prep[nz(nazwa)] = {m, s, d, x}; ma pierwszeństwo przed tabelą. */
+export const NOPREP=/wedzon|w puszce|z puszki|konserw|w oleju|w sosie wlasnym|w zalewie|galaret|wedzarn|morlinsk|tinned|losos ustka|stripsy|bagietka z|(^| )wrap|salat|marynow|kiszon|^szynk|wedlin|sopock|poledwica (drobiow|z (piersi )?(indyka|kurczaka)|lososiow)|pasztet|kabanos|salam|krabow|chips|chrup|wafl|preparowan|baton|ciastk|salatk|lunchbox|napoj|^mleko|jogurt|skyr|serek|^ser( |$)|twarog|kefir|surowe?k|drozdz|^kawa|herbat|kakao|ogork|musli|granola|kebab|sushi|curry|po grecku| z ryzem i|przypraw|bulion|kostk|^sos|(^| )pasta |^maka|ketchup|nachos|(^| )rolls|bake rolls|cheetos|flavou?r|o smaku|prazynk|krakers|kanapk|sandwich|kawior|paprykarz|w tluszczu|wlasnym|oselk|^pure |(losos|sledz|makrel|szprot|tunczyk|sardyn|filety? z|ryba).*w (sosie|pomidor)/;
+export const COOKED=/pieczon|gotowan|z grilla|grillowan|sous vide|suszon|w plastrach|plastry|krojon|parzon|dojrzewaj/; // gotowe wyroby z marką w nawiasie, np. pieczona pierś z indyka w plastrach
+export const PO='W środku min. 74°C, bez różowego.',MI='W środku min. 71°C.',WP='W środku min. 63°C, odpocząć 3 min.',RY='W środku 63°C, mięso się rozwarstwia.',MZ='Prosto z zamrażarki.';
+export const PREP=[
+  [/^zupka|zupa.*(instant|blyskawiczn|chinsk|w kubku)|nudle|noodle|ramen|(zupa|makaron|danie).*instant|instant.*(zupa|nudel|nudle|noodle)/,['Zalać wrzątkiem||3–5 min pod przykryciem']],
+  [/^(zupa|krem z (pomidor|dyni|brokul|marchew|pieczar|ziemniak|warzyw|cukini|kalafior|soczew|grosz|papryk|burak|seler|por)|barszcz|zurek|rosol|pomidorowa|ogorkowa|grochowka|kapusniak|flaki)/,['Garnek|średni ogień|5–8 min, mieszając','Mikrofala|800 W|3–4 min, zamieszać w połowie']],
+  [/^(bigos|golabk|gulasz|klopsik|pulpet|fasolka po bretonsku|leczo)/,['Garnek|mały ogień|8–10 min, mieszając','Mikrofala|800 W|3–5 min, zamieszać w połowie']],
+  [/lasagn/,['Piekarnik|180°C|35–45 min z zamrażarki, 25–30 min z lodówki','Mikrofala|800 W|5–7 min, nakłuć folię']],
+  [/^(danie|dania)|(gotowe|mrozone) danie|danie gotowe/,['Mikrofala|800 W|4–6 min, nakłuć folię, zamieszać w połowie','Piekarnik|180°C|25–35 min'],'Ma być gorące w środku.'],
+  [/mieszanka (warzyw|chinsk|meksyk|wlosk|orient|azjat|jarzyn|kompot)|warzywa (na patelni|mrozon)|mrozon.*warzyw|bukiet warzyw/,['Patelnia|średni ogień|8–10 min, bez rozmrażania','Gotowanie|osolony wrzątek|6–8 min','Mikrofala|800 W|5–6 min, przykryć']],
+  [/kurczakiem|indykiem|korma|pad thai|tikka|teriyaki|gyros|w sosie|potrawk|w bulce|hot ?dog|^lazanki z|sweet chili|slodko-kwasn|po (chinsku|tajsku|meksykansku|azjatycku)| z (puree|pure|ziemniak|ryzem|kasza|makaronem|warzywami|buraczk|frytkami)/,['Mikrofala|800 W|3–4 min, zamieszać w połowie','Patelnia|średni ogień|5–7 min, mieszając'],'Gotowe danie: ma być gorące w środku.'],
+  [/nugget/,['Piekarnik|200°C|15–20 min, obrócić w połowie','Airfryer|200°C|10–12 min'],MZ],
+  [/paluszki rybne|fish ?finger/,['Piekarnik|220°C|15–18 min','Patelnia|średni ogień|3–4 min na stronę','Airfryer|200°C|10 min'],MZ],
+  [/frytki smazone/,['Frytownica|175°C|3–4 min']],
+  [/frytk|fries/,['Piekarnik|220°C|15–20 min, obrócić w połowie','Airfryer|200°C|12–15 min'],MZ],
+  [/pizz/,['Piekarnik|220°C|12–15 min, rozgrzany, środkowa półka'],'Mrożona prosto z zamrażarki; grube ciasto zwykle dłużej.'],
+  [/zapiekank|bagietk.*(czosn|zapiek)/,['Piekarnik|220°C|10–14 min']],
+  [/gnocchi/,['Gotowanie|osolony wrzątek|2–3 min, aż wypłyną','Patelnia|średni ogień|5–6 min']],
+  [/pierog|pierozk|(^| )uszka|kopytk|pyzy|kluski (slaskie|leniwe)|knedl|kolduny|tortellini|ravioli/,['Gotowanie|osolony wrzątek|3–5 min od wypłynięcia, mrożone 5–7 min','Patelnia|średni ogień|3–4 min, podsmażyć ugotowane']],
+  [/^placki|placki ziemniacz/,['Patelnia|średni ogień|3–4 min na stronę','Piekarnik|200°C|12–15 min, mrożone']],
+  [/krokiet/,['Patelnia|średni ogień|4–5 min na stronę','Piekarnik|200°C|20 min']],
+  [/nalesnik/,['Patelnia|średni ogień|2–3 min na stronę','Mikrofala|800 W|1–2 min']],
+  [/popcorn.*mikrofal|mikrofal.*popcorn/,['Mikrofala|800 W|2–3 min, wyłączyć, gdy strzela co 2 s']],
+  [/kotlety? sojow/,['Gotowanie|osolony wrzątek albo bulion|10–15 min, potem odcisnąć']],
+  [/^(platki owsiane|owsianka)/,['Gotowanie|na mleku albo wodzie|3–5 min, błyskawiczne 1–2 min','Mikrofala|800 W|2–3 min, zamieszać w połowie']],
+  [/^kasza manna/,['Gotowanie|na mleku|2–3 min, mieszając']],
+  [/^ryz (brazow|dziki|pelnoziarn|czerwon|czarn)/,['Gotowanie|1 : 2 wody|30–35 min pod przykryciem']],
+  [/^(ryz|basmati)/,['Gotowanie|1 : 2 wody|12–15 min pod przykryciem, w woreczku 12–15 min','Mikrofala|800 W|2 min, gotowy ryż w saszetce']],
+  [/^kasza gryczana/,['Gotowanie|1 : 2 wody|15–18 min, w woreczku 15–20 min']],
+  [/^kasza jaglana/,['Gotowanie|1 : 2,5 wody|15–20 min, wcześniej przelać wrzątkiem']],
+  [/^(kasza )?bulgur/,['Gotowanie|1 : 2 wody|10–15 min']],
+  [/^(kasza )?(kuskus|couscous)/,['Zalać wrzątkiem|1 : 1,5|5 min pod przykryciem, potem spulchnić widelcem']],
+  [/^(kasza )?(jeczmienna|peczak)/,['Gotowanie|1 : 2,5 wody|20–30 min, pęczak najdłużej']],
+  [/^(komosa|quinoa)/,['Gotowanie|1 : 2 wody|15 min, wcześniej przepłukać']],
+  [/^makaron (pelnoziarn|razow)/,['Gotowanie|osolony wrzątek|10–12 min']],
+  [/^(makaron|spaghetti|penne|fusilli|tagliatelle|farfalle|rigatoni|swiderki|kolanka|nitki|muszelki|lazanki|kokardki)/,['Gotowanie|osolony wrzątek|8–11 min al dente, świeży 2–4 min']],
+  [/^soczewica (czerwon|zolt)/,['Gotowanie|1 : 2 wody|15–20 min']],
+  [/^soczewica/,['Gotowanie|1 : 3 wody|25–30 min']],
+  [/^ziemniak.*(z pieca|pieczon|opiekan|cwiartk|w ziol|mrozon)/,['Piekarnik|220°C|20–25 min, obrócić w połowie','Airfryer|200°C|15–18 min'],MZ],
+  [/^ziemniak/,['Gotowanie|osolona woda|20–25 min całe, 15 min w kawałkach','Piekarnik|200°C|35–45 min w cząstkach','Mikrofala|800 W|6–8 min cały, nakłuty']],
+  [/^batat/,['Piekarnik|200°C|25–30 min w kostce, całe 45–60 min','Gotowanie|osolona woda|15–20 min w kawałkach']],
+  [/jajeczni/,['Patelnia|mały ogień|3–4 min, mieszając']],
+  [/^jaj(ko|ka|a|o)\b/,['Gotowanie|od wrzenia|na miękko 4–5 min, na twardo 9–10 min','Patelnia|średni ogień|sadzone 3–4 min']],
+  [/krewet/,['Patelnia|mocny ogień|2–3 min, aż zróżowieją','Gotowanie|wrzątek|2–3 min'],'Gotowane mrożone wystarczy podgrzać 1–2 min.'],
+  [/(ryba|rybn|dorsz|mintaj|(^| )karp|pstrag).*smazon|smazon.*(ryba|karp|dorsz|mintaj)/,['Patelnia|olej, średni ogień|3–4 min na stronę'],RY],
+  [/losos/,['Piekarnik|200°C|12–15 min','Patelnia|średni ogień|4 min skórą w dół, 2–3 min z drugiej','Airfryer|200°C|8–10 min'],RY],
+  [/dorsz|mintaj|morszczuk|tilapia|pstrag|(^| )karp( |$)|halibut|panga|miruna|filet rybn|^ryba/,['Piekarnik|200°C|12–15 min','Patelnia|średni ogień|3–4 min na stronę','Para||8–10 min'],RY],
+  [/parowk|frankfurter|serdel|winerk|wiener|newyorker/,['Gotowanie|gorąca woda, bez wrzenia|3–4 min','Mikrofala|800 W|1 min, nakłute']],
+  [/kielbasa biala|kielbas.*(surow|na grill)|kielbaski na grill/,['Gotowanie|gorąca woda, bez wrzenia|15–20 min','Grill|średni ogień|10–12 min'],MI],
+  [/kotlet mielony|na kotlety|(mieso|wolowina|wieprzowina|indyk|kurczak|drob).*mielon|mielon.*(mieso|wolow|wieprz|drob|indyk|kurcz)/,['Patelnia|średni ogień|8–10 min, aż zniknie różowy kolor'],MI],
+  [/^(ham)?burger|burger (wolow|wieprz|drob|z kurczaka|z indyka|wegan|roslin)/,['Patelnia|mocny ogień|4–5 min na stronę','Grill|mocny ogień|4–5 min na stronę'],MI],
+  [/boczek|bekon/,['Patelnia|średni ogień|6–8 min','Piekarnik|200°C|15–20 min, plastry']],
+  [/watrob/,['Patelnia|średni ogień|3–4 min na stronę'],'W środku bez różowego.'],
+  [/skrzyd.*(kurcz|indyk|drob)|(kurcz|indyk).*skrzyd/,['Piekarnik|200°C|35–40 min','Airfryer|190°C|20–25 min'],PO],
+  [/(udk|udek|(^| )uda |podudz|cwiartk).*(kurcz|indyk|drob)|(kurcz|indyk).*(udk|udek|podudz)/,['Piekarnik|200°C|35–45 min','Airfryer|190°C|22–25 min','Patelnia|średni ogień|bez kości 6–7 min na stronę'],PO],
+  [/indyk/,['Piekarnik|190°C|25–30 min','Patelnia|średni ogień|7–8 min na stronę, plastry 3–4 min'],PO],
+  [/kurcz|drobiow/,['Piekarnik|200°C|20–25 min','Patelnia|średni ogień|6–8 min na stronę, plastry 3–4 min','Airfryer|190°C|15–18 min'],PO],
+  [/(^| )stek|antrykot|rostbef wolow|poledwica wolow|ribeye|entrecote/,['Patelnia|mocno rozgrzana|2–4 min na stronę, przy grubości 2,5 cm'],'W środku: krwisty 52°C, średnio 57–60°C, dobrze 70°C. Odpocząć 5 min.'],
+  [/schabowy|schab.*panier/,['Patelnia|olej, średni ogień|3–4 min na stronę'],WP],
+  [/schab|poledwiczk.*wieprz/,['Piekarnik|180°C|60–75 min na 1 kg','Patelnia|średni ogień|kotlety 4–5 min na stronę'],WP],
+  [/karkow/,['Grill|średni ogień|5–6 min na stronę, plastry 1,5 cm','Piekarnik|180°C|ok. 90 min na 1 kg'],WP],
+  [/zeberk/,['Piekarnik|160°C|1,5–2 godz. pod przykryciem, potem 15 min w 200°C'],WP],
+  [/^(brokul|kalafior|bukiet|rozyczki)/,['Gotowanie|osolony wrzątek|5–7 min','Para||6–8 min','Mikrofala|800 W|4–5 min, łyżka wody, przykryć']],
+  [/^fasolka/,['Gotowanie|osolony wrzątek|6–8 min, mrożona 8–10 min','Para||8–10 min']],
+  [/^szpinak.*mrozon|mrozon.*szpinak|^szpinak (rozdrobn|w brykiet|liscie mrozon)/,['Patelnia|średni ogień|5–7 min, bez rozmrażania','Garnek|łyżka wody|5–7 min']],
+  [/^brukselk/,['Gotowanie|osolony wrzątek|8–10 min']],
+  [/^szparag/,['Gotowanie|osolony wrzątek|zielone 4–6 min, białe 10–12 min','Piekarnik|200°C|10–12 min, zielone']],
+  [/^groszek/,['Gotowanie|wrzątek|3–4 min']],
+  [/^burak/,['Gotowanie|woda|40–60 min w całości','Piekarnik|200°C|50–60 min w folii']],
+  [/^kukurydza.*kolb/,['Gotowanie|osolona woda|15–20 min']],
+  [/do (pieczenia|odpiekania)|bulk.*mrozon|mrozon.*(bulk|bagiet|croissant|rogal)/,['Piekarnik|200°C|8–12 min']],
+  [/^tortill/,['Patelnia|na sucho|20–30 s na stronę','Mikrofala|800 W|15–20 s']],
+];
+export const PMETH=['Piekarnik','Airfryer','Patelnia','Gotowanie','Mikrofala','Para','Grill'];
+export function prepFor(n){const o=(S.settings.prep||{})[nz(n)];if(o&&o.m)return{own:1,ls:[o]};const s=nz(n);if(NOPREP.test(s)||(n.includes('(')&&COOKED.test(s)))return null;
+  for(const[re,ls,x]of PREP)if(re.test(s))return{ls:ls.map(l=>{const[m,st,d]=l.split('|');return{m,s:st,d}}),x};return null}
+export const prepLine=l=>[l.m,l.s,l.d,l.x].filter(Boolean).join(' · ');
+export const prepShort=l=>l.m+(/°C|W$/.test(l.s||'')?' '+l.s:'')+(l.d?' · '+String(l.d).split(', ')[0]:'');
+export function recents(meal){ // ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta; porcja z ostatniego razu
+  const m=new Map,ks=Object.keys(S.days).sort().reverse().slice(0,45);
+  ks.forEach((k,di)=>{for(const i of S.days[k].items){if(!(i.g>0))continue;const n=i.name.toLowerCase();let x=m.get(n);
+    if(!x)m.set(n,x={name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'ostatnio',rc:1,cnt:0,cm:0,last:di});
+    x.cnt++;if(i.meal===meal){if(!x.cm)x.g=i.g;x.cm++}}});
+  return[...m.values()].sort((a,b)=>b.cm-a.cm||b.cnt-a.cnt||a.last-b.last)}
+
+/* ---------- baza online: Open Food Facts (darmowa, bez klucza) ----------
+   Limit serwera: około 10 wyszukiwań na minutę, dlatego szukamy dopiero po kliknięciu.
+   Uwaga: szukanie po nazwie (cgi/search.pl) serwer czasem udostępnia tylko zalogowanym; odczyt po kodzie kreskowym (api/v2/product) jest otwarty. */
+export const OFF_FIELDS='code,product_name,product_name_pl,brands,quantity,serving_quantity,nutriments';
+export function offFood(p){
+  const n=p.nutriments||{},name=String(p.product_name_pl||p.product_name||'').trim(),pr=num(n.proteins_100g),ft=num(n.fat_100g),cb=num(n.carbohydrates_100g);
+  const kcal=num(n['energy-kcal_100g'])||num(n.energy_100g)/4.184||pr*4+cb*4+ft*9;
+  if(!name||!kcal)return null;
+  const brand=String(Array.isArray(p.brands)?p.brands[0]||'':p.brands||'').split(',')[0].trim();
+  return{name:(name+(brand&&!name.toLowerCase().includes(brand.toLowerCase())?' ('+brand+')':'')).slice(0,90),kcal,p:pr,f:ft,c:cb,g:num(p.serving_quantity)||100,code:String(p.code||''),src:'online'};
+}
+export const FORMATS=['ean_13','ean_8','upc_a','upc_e'];

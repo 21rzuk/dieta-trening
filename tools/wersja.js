@@ -1,0 +1,22 @@
+// Ustawia numer wersji aplikacji we wszystkich miejscach naraz: VER w ui/app.js, ?v= w importach modułów (core/, platform/, ui/),
+// adres skryptu w index.html i V w sw.js. Bez tego po aktualizacji przeglądarka mogłaby złożyć nowe pliki ze starymi z pamięci.
+// node tools/wersja.js 1.16.0   (bez numeru: tylko pokazuje, czy wszędzie jest ta sama wersja)
+const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
+const mods = ['core', 'platform', 'ui'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.js')).map(f => d + '/' + f));
+const files = [...mods, 'index.html', 'sw.js'];
+const v = process.argv[2];
+if (v && !/^\d+\.\d+\.\d+$/.test(v)) { console.error('Numer w postaci 1.16.0'); process.exit(1); }
+const found = new Set();
+for (const f of files) {
+  const p = path.join(root, f); let s = fs.readFileSync(p, 'utf8'), o = s;
+  for (const m of s.matchAll(/\?v=(\d+\.\d+\.\d+)|const VER='(\d+\.\d+\.\d+)'|const V = '(\d+\.\d+\.\d+)'/g)) found.add(m[1] || m[2] || m[3]);
+  if (v) {
+    s = s.replace(/(\.js\?v=)\d+\.\d+\.\d+/g, '$1' + v).replace(/const VER='\d+\.\d+\.\d+'/, `const VER='${v}'`).replace(/const V = '\d+\.\d+\.\d+'/, `const V = '${v}'`);
+    if (s !== o) { fs.writeFileSync(p, s); console.log('zmieniony:', f); }
+  }
+}
+// sw.js musi znać wszystkie moduły, inaczej bez internetu aplikacja się nie otworzy
+const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), listed = ((sw.match(/const MODS = \[([^\]]*)\]/) || [])[1] || '').match(/'[^']+'/g) || [];
+const missing = mods.filter(m => !listed.includes(`'${m}'`)), extra = listed.map(x => x.slice(1, -1)).filter(m => !mods.includes(m));
+if (missing.length || extra.length) { console.log('sw.js MODS: brak ' + (missing.join(', ') || '-') + ', nadmiar ' + (extra.join(', ') || '-')); process.exit(1); }
+if (!v) { console.log(found.size === 1 ? 'Wszędzie wersja ' + [...found][0] + ', sw.js zna wszystkie moduły' : 'Różne wersje: ' + [...found].join(', ')); process.exit(found.size === 1 ? 0 : 1); }

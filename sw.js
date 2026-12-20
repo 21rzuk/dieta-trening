@@ -6,8 +6,12 @@ const CACHE = 'dieta-trening-v2';
 const FONTS = ['anton-latin-400', 'anton-latin-ext-400',
   ...[400, 500, 600, 700, 800].flatMap(w => ['barlow-latin-' + w, 'barlow-latin-ext-' + w]),
   ...[600, 700].flatMap(w => ['barlow-condensed-latin-' + w, 'barlow-condensed-latin-ext-' + w])].map(f => 'fonts/' + f + '-normal.woff2');
+// kod aplikacji w modułach ES; numer wersji w adresie (ten sam co VER i ?v= w importach, zmienia go tools/wersja.js),
+// więc po aktualizacji strona nigdy nie składa nowych plików ze starymi
+const V = '1.15.0';
+const MODS = ['ui/app.js', 'core/util.js', 'core/state.js', 'core/foods.js', 'core/trening.js', 'core/ai.js', 'platform/store.js'];
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
-  'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm', ...FONTS];
+  'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm', ...FONTS, ...MODS.map(f => f + '?v=' + V)];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -19,6 +23,10 @@ self.addEventListener('activate', e => {
     .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
     // fonty ładowane kiedyś z Google (do 1.12.0) nie są już potrzebne
     .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /fonts\.(googleapis|gstatic)\.com/.test(k.url)).map(k => c.delete(k)))))
+    // moduły z poprzednich wersji
+    .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => {
+      const u = new URL(k.url); return MODS.some(m => u.pathname.endsWith('/' + m)) && u.search !== '?v=' + V;
+    }).map(k => c.delete(k)))))
     .then(() => self.clients.claim()));
 });
 

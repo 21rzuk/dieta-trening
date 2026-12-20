@@ -1,23 +1,18 @@
 // Test silnika progresu (sessions, adv, nextT, plan12) i podpowiedzi rozgrzewki na wymyślonych danych.
-// Bez przeglądarki: silnik jest wyjęty z index.html i uruchomiony z podstawionym zegarem.
+// Bez przeglądarki: moduły rdzenia (core/) działają w Node, zegar jest podstawiony.
 // node tests/progres.js
-const fs = require('fs'), vm = require('vm'), path = require('path');
-const src = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const js = src.slice(src.indexOf('<script>\n{') + 10, src.lastIndexOf('</script>'));
-const L = js.split('\n');
-const line = re => { const l = L.find(x => re.test(x)); if (!l) throw new Error('brak ' + re); return l; };
-const block = (a, b) => { const i = L.findIndex(x => a.test(x)); if (i < 0) throw new Error('brak ' + a); let j = i; while (j < L.length && !b.test(L[j])) j++; if (j >= L.length) throw new Error('bez końca ' + b); return L.slice(i, j + 1).join('\n'); };
-const code = [
-  line(/^const r=x=>/), line(/^const nz=/), line(/^const dk=/), line(/^const today=/), line(/^const shift=/),
-  line(/^const STEP=/), line(/^const range=/), block(/^const STEPS=/, /^const tg=/),
-  line(/^const wsorted=/), line(/^const e1=/), line(/^const same=/), block(/^function sessions\(/, /^const WHY=/),
-].join('\n') + '\nthis.API={nextT,plan12,sessions,warm,WHY,kg,range,e1,fl,nz};';
-
+const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
+// Silnik jest w core/trening.js (bez DOM). Zegar podstawiony przez globalny Date; stan S przez setS z core/state.js.
+// Importy z tym samym ?v= co w modułach, żeby test i silnik widziały ten sam stan.
 let NOW = 0;
 class FD extends Date { constructor(...a) { a.length ? super(...a) : super(NOW); } static now() { return NOW; } }
-const ctx = { S: null, Date: FD, Math, String, Object, Array, isFinite, parseFloat, Number, JSON, Set, Map };
-vm.createContext(ctx); vm.runInContext(code, ctx);
-const A = ctx.API;
+globalThis.Date = FD;
+(async () => {
+const CORE = path.join(__dirname, '..', 'core'), V = (fs.readFileSync(path.join(CORE, 'trening.js'), 'utf8').match(/\?v=([\w.]+)/) || [])[1];
+const imp = f => import(pathToFileURL(path.join(CORE, f)).href + (V ? '?v=' + V : ''));
+const [Tr, Ut, St] = await Promise.all([imp('trening.js'), imp('util.js'), imp('state.js')]);
+const A = { ...Tr, ...Ut };
+const ctx = { get S() { return St.S; }, set S(v) { St.setS(v); } };
 
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
 const nb = s => String(s).replace(/\u00a0/g, ' ');
@@ -119,3 +114,4 @@ ok(nb(A.warm('Martwy ciąg bez pasa', 100)).startsWith('Rozgrzewka: gryf × 10')
 ok(nb(A.warm('Hip thrust', 60)) === 'Na stronę gryfu: 20 kg.' && nb(A.warm('Hip thrust', 60.5)) === 'Na stronę gryfu: 20,25 kg.', 'jeden krążek bez nawiasu, a gdy krążki nie pasują, sam ciężar');
 
 console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
+})().catch(e => { console.error('CRASH', e); process.exit(2); });

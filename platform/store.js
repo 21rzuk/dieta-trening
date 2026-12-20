@@ -1,0 +1,82 @@
+/* ---------- zapis danych ----------
+   Przeglądarka (PWA): localStorage od razu przy każdej zmianie, IndexedDB jako zapas 300 ms później (jak do 1.14.0).
+   Przy starcie wygrywa nowszy zapis (savedAt), więc utrata jednej kopii nie kasuje danych.
+   Aplikacja natywna (Capacitor z wtyczką Filesystem): dochodzi plik stan.json w katalogu Library.
+   Zapis idzie do stan.tmp.json, poprzedni stan.json zostaje jako stan.prev.json, potem tmp zostaje stan.json,
+   więc przerwany zapis nie psuje danych (przy starcie wygrywa najnowszy poprawny z trzech plików).
+   Gdy nowy stan jest dużo mniejszy od zapisanego (poniżej połowy, a stary ma ponad 20 KB), stary plik zostaje jako stan.duzy.json.
+   Raz dziennie kopia w Documents/Kopie (widoczna w aplikacji Pliki po włączeniu UIFileSharingEnabled), zostaje 14 ostatnich.
+   Do pliku nic nie trafia, zanim nie zostanie przeczytany, żeby starszy stan nie nadpisał nowszego.
+   Library trafia do kopii iPhone'a w iCloud; bez kopii byłby katalog 'LIBRARY_NO_CLOUD' (decyzja przed wydaniem). */
+import {S,adopt} from '../core/state.js?v=1.15.0';
+import {today} from '../core/util.js?v=1.15.0';
+
+export const store={ok:true,persisted:false,ls:true,file:false};
+export const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+
+let idb=null,saveT=0,wiped=0,hooks={warn(){},adopted(){}};
+const idbOpen=()=>new Promise((res,rej)=>{try{const q=indexedDB.open('fit',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}});
+const idbGet=k=>new Promise((res,rej)=>{const q=idb.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const idbPut=(k,v)=>new Promise((res,rej)=>{const t=idb.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=t.onabort=()=>rej(t.error)});
+function idbSave(json){if(idb)idbPut('state',json).catch(()=>{if(!store.ls&&!store.file){store.ok=false;hooks.warn()}})}
+
+/* plik w aplikacji natywnej */
+const FS=(()=>{try{const C=globalThis.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Filesystem||null}catch(e){return null}})();
+const LIB='LIBRARY',DOC='DOCUMENTS',U8='utf8',KOPIE='Kopie',KEEP=14;
+let lastLen=0,lastCopy=lsGet('fit.copy')||'',fileReady=Promise.resolve(),chain=Promise.resolve();
+const fsq=(f,o)=>FS[f](o);
+async function fileLoad(){let best=null; // najnowszy poprawny z: stan.json, stan.tmp.json (przerwany zapis), stan.prev.json
+  for(const path of['stan.json','stan.tmp.json','stan.prev.json']){try{const r=await fsq('readFile',{path,directory:LIB,encoding:U8}),o=JSON.parse(r.data);
+    if(path==='stan.json')lastLen=r.data.length;if(o&&typeof o==='object'&&(!best||(o.savedAt||0)>(best.savedAt||0)))best=o}catch(e){}}
+  return best}
+async function fileWrite(json){
+  await fsq('writeFile',{path:'stan.tmp.json',data:json,directory:LIB,encoding:U8});
+  if(lastLen>20000&&json.length<lastLen/2){await fsq('deleteFile',{path:'stan.duzy.json',directory:LIB}).catch(()=>{});
+    await fsq('copy',{from:'stan.json',to:'stan.duzy.json',directory:LIB,toDirectory:LIB}).catch(()=>{})}
+  await fsq('deleteFile',{path:'stan.prev.json',directory:LIB}).catch(()=>{});
+  await fsq('rename',{from:'stan.json',to:'stan.prev.json',directory:LIB,toDirectory:LIB}).catch(()=>{}); // przy pierwszym zapisie stan.json jeszcze nie ma
+  await fsq('rename',{from:'stan.tmp.json',to:'stan.json',directory:LIB,toDirectory:LIB});
+  lastLen=json.length;store.file=true;
+  const d=today();if(lastCopy===d)return;
+  await fsq('mkdir',{path:KOPIE,directory:DOC,recursive:true}).catch(()=>{});
+  await fsq('writeFile',{path:KOPIE+'/dieta-trening-'+d+'.json',data:json,directory:DOC,encoding:U8});
+  lastCopy=d;lsSet('fit.copy',d);
+  const r=await fsq('readdir',{path:KOPIE,directory:DOC}).catch(()=>null);
+  const old=((r&&r.files)||[]).map(f=>typeof f==='string'?f:f.name).filter(n=>/^dieta-trening-\d{4}-\d\d-\d\d\.json$/.test(n)).sort().slice(0,-KEEP);
+  for(const n of old)await fsq('deleteFile',{path:KOPIE+'/'+n,directory:DOC}).catch(()=>{});
+}
+function fileSave(){if(!FS)return chain;
+  chain=chain.then(()=>fileReady).then(()=>fileWrite(JSON.stringify(S))).catch(()=>{store.file=false;if(!store.ls&&!idb){store.ok=false;hooks.warn()}});
+  return chain}
+
+/* zapis po każdej zmianie */
+function flush(){clearTimeout(saveT);saveT=0;idbSave(JSON.stringify(S));fileSave()}
+export function flushNow(){if(saveT)flush();return chain} // przy wyjściu w tło i zamykaniu strony
+export function persist(){
+  S.savedAt=Date.now();store.ls=lsSet('fit.v1',JSON.stringify(S));
+  clearTimeout(saveT);saveT=setTimeout(flush,300);
+  store.ok=store.ls||!!idb||store.file;if(!store.ok)hooks.warn();
+}
+export const put=(kind,id)=>{if(kind==='settings')S.settings.u=Date.now();else{S[kind][id].u=Date.now();S[kind][id].id=id}persist()};
+export const del=(kind,id)=>{delete S[kind][id];persist()};
+
+/* start: najpierw localStorage (od razu, bez czekania), potem IndexedDB i plik; nowszy zapis wygrywa */
+export function loadLocal(){try{adopt(JSON.parse(lsGet('fit.v1')||'null'))}catch(e){}}
+const newer=o=>o&&!wiped&&(o.savedAt||0)>(S.savedAt||0);
+export function startStore(h){hooks={...hooks,...h};
+  if(FS){fileReady=fileLoad().then(o=>{if(newer(o)){adopt(o);store.ls=lsSet('fit.v1',JSON.stringify(S));hooks.adopted()}store.file=true}).catch(()=>{});
+    fileReady.then(()=>{if(S.savedAt&&!wiped)fileSave()})} // plik dostaje to, co nowsze w localStorage
+  idbOpen().then(async d=>{idb=d;let o=null;try{o=JSON.parse(await idbGet('state')||'null')}catch(e){}
+    if(newer(o)){adopt(o);store.ls=lsSet('fit.v1',JSON.stringify(S));hooks.adopted();fileSave()}else if(S.savedAt)idbSave(JSON.stringify(S))}).catch(()=>{});
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(p=>store.persisted=!!p).catch(()=>{});
+  return fileReady}
+
+/* „Usuń wszystkie dane”: localStorage (klucze fit.*), IndexedDB, a w aplikacji natywnej też pliki stanu i kopie dzienne */
+export async function wipeAll(){
+  wiped=1;clearTimeout(saveT);saveT=0;lastLen=0;lastCopy='';
+  try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('fit.'))localStorage.removeItem(k)}}catch(e){}
+  try{const d=idb||await idbOpen();await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').clear();t.oncomplete=()=>res();t.onerror=t.onabort=()=>rej(t.error)})}catch(e){}
+  if(FS){await chain.catch(()=>{});
+    for(const path of['stan.json','stan.tmp.json','stan.prev.json','stan.duzy.json'])await fsq('deleteFile',{path,directory:LIB}).catch(()=>{});
+    await fsq('rmdir',{path:KOPIE,directory:DOC,recursive:true}).catch(()=>{})}
+}

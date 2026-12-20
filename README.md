@@ -14,23 +14,28 @@ Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwó
 
 „Usuń wszystkie dane" (Ustawienia, karta Twoje dane) po potwierdzeniu czyści z urządzenia stan w localStorage i IndexedDB, klucz API, zapamiętane promocje i potwierdzenie zastrzeżenia zdrowotnego (wszystkie klucze `fit.*`). Plików aplikacji i bazy produktów nie rusza, bo to nie są dane użytkownika.
 
-Zastrzeżenie zdrowotne (`ZDR` w `index.html`) pokazuje się raz, przy pierwszym uruchomieniu na danym urządzeniu (potwierdzenie w localStorage `fit.zdr`, poza kopią), i stale w Ustawieniach. Przy celu poniżej 1200 kcal aplikacja zapisuje go, ale radzi ustalić dietę z lekarzem albo dietetykiem.
+W aplikacji na iPhone'a (wersja z Capacitor, w przygotowaniu) dochodzi trzecie miejsce: plik. Zapis robi `platform/store.js` przez wtyczkę Filesystem: najpierw `stan.tmp.json`, potem poprzedni `stan.json` staje się `stan.prev.json`, a nowy plik zajmuje jego miejsce, więc przerwany zapis nie psuje danych. Gdy nowy stan jest ponad dwa razy mniejszy od poprzedniego dużego, stary trafia jeszcze do `stan.duzy.json`. Raz dziennie aplikacja zapisuje kopię `Kopie/dieta-trening-RRRR-MM-DD.json` w Dokumentach (zostaje 14 najnowszych). Przy starcie wygrywa najnowszy poprawny stan z pliku, localStorage i IndexedDB, a pierwszy ekran czeka na plik, więc wyczyszczona przez iOS pamięć przeglądarki nie pokaże pustej aplikacji. Pliki są w folderze Library, który wchodzi do kopii iCloud telefonu; folder bez kopii (`LIBRARY_NO_CLOUD`) to decyzja przed wydaniem. W przeglądarce wszystko działa jak dotąd.
+
+Zastrzeżenie zdrowotne (`ZDR` w `ui/app.js`) pokazuje się raz, przy pierwszym uruchomieniu na danym urządzeniu (potwierdzenie w localStorage `fit.zdr`, poza kopią), i stale w Ustawieniach. Przy celu poniżej 1200 kcal aplikacja zapisuje go, ale radzi ustalić dietę z lekarzem albo dietetykiem.
 
 ## Co jest w środku
 
 | Plik | Do czego służy |
 | --- | --- |
-| `index.html` | Cała aplikacja: wygląd (CSS) i logika (JavaScript) w jednym pliku, podzielona komentarzami na sekcje |
+| `index.html` | Wygląd (CSS ze zmiennymi kolorów) i szkielet strony, który ładuje `ui/app.js` jako moduł |
+| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia) |
+| `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne) |
+| `ui/` | `app.js`: widoki, arkusze, akcje (`A`), ikony, zastrzeżenie, start aplikacji (`VER`) |
 | `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
 | `manifest.webmanifest`, `icons/` | Nazwa, ikona i tryb pełnoekranowy po instalacji |
 | `vendor/` | Czytnik kodów kreskowych dla iPhone'a i oficjalne SDK Anthropic do makro ze zdjęcia, z tekstami ich licencji |
 | `fonts/` | Fonty Anton, Barlow i Barlow Condensed (woff2, alfabet łaciński z polskimi znakami) z licencją SIL OFL 1.1 |
 | `produkty.txt` | Duża baza produktów: ok. 31 tys. produktów sprzedawanych w Polsce albo z polskim kodem kreskowym, z wartościami na 100 g |
 | `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
-| `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js`, oraz podgląd dopasowań przygotowania (`prep_check.js`) i grup podmiany (`grp_check.js`) |
-| `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`), posiłek jak ostatnio i podmiana składnika (`szablony.js`), sztuki tego samego produktu (`sztuki.js`), Ustawienia i zastrzeżenia (`ustawienia.js`) oraz silnik progresu (`progres.js`) |
+| `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js`, podgląd dopasowań przygotowania (`prep_check.js`) i grup podmiany (`grp_check.js`) oraz zmiana i sprawdzenie wersji modułów (`wersja.js`) |
+| `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`), posiłek jak ostatnio i podmiana składnika (`szablony.js`), sztuki tego samego produktu (`sztuki.js`), Ustawienia i zastrzeżenia (`ustawienia.js`), zapis do pliku w aplikacji na iPhone'a (`zapis.js`) oraz silnik progresu (`progres.js`) |
 
-Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń i gotowe plany (`EXLIB`, `PACKS`), stan i zapis, widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, makro ze zdjęcia lub opisu (`aiAsk`), baza online, skaner, edytor planu, akcje (`A`).
+Moduły importują się nawzajem z tym samym `?v=WERSJA` w adresie, więc telefon nigdy nie złoży aplikacji z nowych i starych plików, a `sw.js` trzyma w pamięci tylko bieżącą wersję. Rdzeń nie dotyka strony (bez `document`), dlatego testy silnika i narzędzia w `tools/` ładują go wprost w Node. W `ui/app.js` są widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, makro ze zdjęcia lub opisu (`aiAsk`), baza online, skaner, edytor planu i akcje (`A`).
 
 ## Posiłek jak ostatnio
 
@@ -48,7 +53,7 @@ Bez wpisanej nazwy lista pokazuje ostatnio jedzone rzeczy: najpierw to, co zwykl
 
 Ulubione: gwiazdka w górnym pasku porcji (także przy zmianie porcji z dziennika) dodaje produkt do ulubionych. Ulubione stoją na górze listy w Dodaj, z plusem do szybkiego dodania i porcją z ostatniego razu (albo tą z chwili dodania gwiazdki), a w wyszukiwaniu są pierwsze. Leżą w `S.favs` pod kluczem z nazwy produktu, razem z makro na 100 g, więc działają bez internetu i trafiają do kopii. Odznaczenie zostawia wpis z `off: 1`, żeby wczytanie starszej kopii nie przywróciło gwiazdki.
 
-Przygotowanie: przy produktach, które trzeba upiec, ugotować, usmażyć albo podgrzać, arkusz porcji pokazuje typowy czas i temperaturę (piekarnik, airfryer, patelnia, gotowanie, mikrofala), przy mięsie i rybach także temperaturę w środku, a lista posiłków krótki dopisek z zegarem pod produktem. Wartości są w tabeli `PREP` w `index.html`: wyrażenia regularne na nazwie bez polskich znaków, wygrywa pierwsze trafienie. `NOPREP` wyklucza rzeczy gotowe do jedzenia (wędliny, wędzone i konserwowe ryby, nabiał, przekąski, sosy), a `COOKED` produkty sklepowe z marką w nawiasie, które są już pieczone, gotowane albo grillowane. Open Food Facts nie ma instrukcji z opakowań, więc to wartości typowe i aplikacja tak je podpisuje. „Wpisz z opakowania” zapisuje własny sposób w `settings.prep` pod kluczem z nazwy produktu (`{m, s, d, x}`: sposób, stopnie albo moc, czas, uwagi) i on ma pierwszeństwo. Po zmianie tabeli `node tools/prep_check.js base` pokazuje dopasowania w `BASE`, a `node tools/prep_check.js off wzorzec` w `produkty.txt`.
+Przygotowanie: przy produktach, które trzeba upiec, ugotować, usmażyć albo podgrzać, arkusz porcji pokazuje typowy czas i temperaturę (piekarnik, airfryer, patelnia, gotowanie, mikrofala), przy mięsie i rybach także temperaturę w środku, a lista posiłków krótki dopisek z zegarem pod produktem. Wartości są w tabeli `PREP` w `core/foods.js`: wyrażenia regularne na nazwie bez polskich znaków, wygrywa pierwsze trafienie. `NOPREP` wyklucza rzeczy gotowe do jedzenia (wędliny, wędzone i konserwowe ryby, nabiał, przekąski, sosy), a `COOKED` produkty sklepowe z marką w nawiasie, które są już pieczone, gotowane albo grillowane. Open Food Facts nie ma instrukcji z opakowań, więc to wartości typowe i aplikacja tak je podpisuje. „Wpisz z opakowania” zapisuje własny sposób w `settings.prep` pod kluczem z nazwy produktu (`{m, s, d, x}`: sposób, stopnie albo moc, czas, uwagi) i on ma pierwszeństwo. Po zmianie tabeli `node tools/prep_check.js base` pokazuje dopasowania w `BASE`, a `node tools/prep_check.js off wzorzec` w `produkty.txt`.
 
 Szukanie przeszukuje po kolei: własne produkty i ostatnio jedzone rzeczy, wbudowaną listę ok. 220 typowych produktów i dań (`BASE`), a potem plik `produkty.txt`. Wielkość liter i polskie znaki nie mają znaczenia. Kod kreskowy też najpierw szuka w telefonie, więc znane produkty skanują się bez internetu.
 
@@ -59,7 +64,7 @@ curl -sS https://openfoodfacts-ds.s3.eu-west-3.amazonaws.com/en.openfoodfacts.or
 python3 tools/off_clean.py pl.tsv produkty.txt RRRR-MM-DD
 ```
 
-Po podmianie pliku trzeba zmienić `DBV` w `index.html`, żeby telefony pobrały nową wersję.
+Po podmianie pliku trzeba zmienić `DBV` w `core/foods.js`, żeby telefony pobrały nową wersję.
 
 Produkty spoza tej bazy można znaleźć online w Open Food Facts. Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie działa na opublikowanej stronie, ale serwer potrafi odmówić go anonimowym klientom z niektórych sieci i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.
 
@@ -78,7 +83,7 @@ W Dodaj jest „Zdjęcie lub opis”: zdjęcie talerza (zmniejszone w telefonie 
 
 ## Trening
 
-Gotowe plany siedzą w tablicy `PACKS` w `index.html`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. Pierwszy z nich to 4 dni: push (pon), pull (wt), nogi (pt), góra (sob), bo w czwartki jest basen.
+Gotowe plany siedzą w tablicy `PACKS` w `core/trening.js`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. Pierwszy z nich to 4 dni: push (pon), pull (wt), nogi (pt), góra (sob), bo w czwartki jest basen.
 
 Plan zrobiony w bieżącym tygodniu ma na liście dopisek „zrobiony w tym tyg.”, a plan, którego dzień w tym tygodniu już minął bez żadnego treningu siłowego (i nie zrobiono go w inny dzień), dopisek „do nadrobienia” (`missed`). W wolny dzień (bez planu, bez treningu i poza dniem basenu) Dieta podpowiada najświeższy z nich: „Do nadrobienia: Pull, z wtorku” ze Startem. Po zakończeniu treningu pojawia się podsumowanie: czas, serie, objętość, nowe rekordy, liczba treningów w tym tygodniu i następny trening z planu; „Cofnij zakończenie” wraca do treningu. Przerwa po serii trwa 150 s w ciężkich ćwiczeniach wielostawowych (te same, które łapie `MAIN`) i 90 s w pozostałych; oba czasy zmienia się w Ustawieniach. W czasie przerwy ekran nie gaśnie (Screen Wake Lock, w aplikacji z ekranu początkowego od iOS 18.4), a nad paskiem przerwy widać, ile jej zostało. W Ustawieniach („Ekran w czasie treningu”, `settings.awake`: 1 w przerwie, 2 przez cały trening, 0 jak zwykle) ekran może też nie gasnąć przez cały trening albo gasnąć normalnie. Odliczania na zablokowanym ekranie strona nie pokaże, bo iPhone daje Live Activities tylko aplikacjom natywnym, a powiadomienie o końcu przerwy przy zablokowanym telefonie wymagałoby serwera wysyłającego Web Push. Po końcu przerwy pasek robi się czarny (w ciemnym trybie biały), mignie i przez 3 minuty liczy czas ponad przerwę („+0:45”).
 
@@ -126,7 +131,9 @@ Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji 
 
 ## Jak wprowadzać poprawki
 
-Strona publikuje się z gałęzi `gh-pages`, a kod źródłowy żyje na `main`, więc każdą zmianę wypycha się na obie naraz: `git push origin main main:gh-pages`. Po minucie lub dwóch zmiana pojawia się w telefonie przy następnym otwarciu aplikacji z internetem. Przy zmianie danych trzeba zachować klucze `fit.v1` i kształt obiektu `S`, żeby stare wpisy dalej się wczytywały. Po większej zmianie warto podbić `VER` w `index.html`.
+Strona publikuje się z gałęzi `gh-pages`, a kod źródłowy żyje na `main`, więc każdą zmianę wypycha się na obie naraz: `git push origin main main:gh-pages`. Po minucie lub dwóch zmiana pojawia się w telefonie przy następnym otwarciu aplikacji z internetem. Przy zmianie danych trzeba zachować klucze `fit.v1` i kształt obiektu `S`, żeby stare wpisy dalej się wczytywały.
+
+Po każdej zmianie w `core/`, `platform/` albo `ui/` trzeba podbić wersję jednym poleceniem: `node tools/wersja.js 1.16.0`. Zmienia ono `?v=` we wszystkich importach i w `index.html`, `VER` w `ui/app.js` i `V` w `sw.js`. Bez nowej wersji telefon zostałby przy starych plikach z pamięci. Samo `node tools/wersja.js` sprawdza, że wszędzie jest ta sama wersja i że `sw.js` zna każdy moduł. Nowy moduł trzeba też dopisać do listy `MODS` w `sw.js`.
 
 ## Test
 
@@ -136,7 +143,9 @@ node tests/walkthrough.js light
 node tests/szablony.js light
 node tests/ustawienia.js light
 node tests/sztuki.js light
+node tests/zapis.js
 node tests/progres.js
+node tools/wersja.js
 ```
 
 Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
@@ -146,5 +155,7 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/ustawienia.js` sprawdza zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez połączeń z Google, polskie znaki), karty Zdrowie oraz Źródła danych i licencje w Ustawieniach z tekstami licencji, ostrzeżenie przy celu poniżej 1200 kcal i „Usuń wszystkie dane" (localStorage i IndexedDB, dane nie wracają po ponownym otwarciu).
 
 `tests/sztuki.js` sprawdza wiersz ze sztukami (stos, liczba od 5, sumy), „Sztuki − +” w arkuszu, gramy, zamianę i usuwanie całego wiersza z Cofnij, dodanie kilku sztuk naraz, „3× Jajko” w „Jak wczoraj” oraz górę ekranu z wcięciem iPhone'a (nagłówek pod paskiem stanu).
+
+`tests/zapis.js` sprawdza zapis do pliku na udawanej wtyczce Filesystem, w Node i w przeglądarce: pierwszy zapis, `stan.prev.json`, zabezpieczenie dużego stanu w `stan.duzy.json`, kopie dzienne (zostaje 14), odczyt z pliku po wyczyszczeniu pamięci przeglądarki (pierwszy ekran już z danymi), przerwany zapis, „Usuń wszystkie dane” razem z plikami oraz zwykłą przeglądarkę bez wtyczki.
 
 `tests/progres.js` sprawdza sam silnik progresu na wymyślonych danych, bez przeglądarki: podwójną progresję, odbudowę, powtórkę celu, lżejszy tydzień i powrót po nim, przerwę, podciąganie, rekord liczony od nowa, rozgrzewkę oraz 16 tygodni zastoju siły (ciężar nie może zjeżdżać w dół tydzień po tygodniu).

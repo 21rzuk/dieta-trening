@@ -12,6 +12,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 const scheme=process.argv[2]||'light';
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-video-capture='+CAM]});
 const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme,hasTouch:true,permissions:['camera'],acceptDownloads:true});
+await ctx.addInitScript(()=>localStorage.setItem('fit.zdr','1')); // zastrzeżenie zdrowotne potwierdzone (sprawdza je tests/ustawienia.js)
 const offCalls=[];let offline=false;
 await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{
   if(offline)return route.abort();const u=new URL(route.request().url());offCalls.push(u.hostname+u.pathname);
@@ -62,6 +63,7 @@ await p.fill('#g','250');await tap('[data-a=savePortion]');
 // 4. przeglądarka bez aparatu: komunikat, kod wpisany ręcznie, nieznany kod -> własny produkt -> drugi raz znajduje lokalnie
 const bc=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']});
 const cc=await bc.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme,hasTouch:true});
+await cc.addInitScript(()=>localStorage.setItem('fit.zdr','1')); // zastrzeżenie zdrowotne potwierdzone (sprawdza je tests/ustawienia.js)
 await cc.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{const u=new URL(route.request().url());offCalls.push('nocam'+u.pathname);
   if(u.pathname.includes('29000000000123'))return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({status:1,product:P('29000000000123','Mleko łaciate 2%','Mlekpol',50,3.2,2,4.7,250)})});
   route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'})});
@@ -160,7 +162,7 @@ await tap('[data-a=settings]');await shot('10-settings');
 const [dl]=await Promise.all([p.waitForEvent('download'),tap('[data-a=backup]')]);const file=path.join(os.tmpdir(),'dieta-trening-kopia.json');await dl.saveAs(file);
 const bk=JSON.parse(fs.readFileSync(file,'utf8'));ok(bk.days[today].items.length===3&&Object.keys(bk.workouts).length===1,'kopia zawiera dziennik i trening ('+dl.suggestedFilename()+')');
 ok(Object.values(bk.favs||{}).filter(x=>!x.off).length===1&&Object.values(bk.favs).some(x=>x.off),'kopia zawiera ulubione (z zapamiętanym odznaczeniem)');
-const ctx2=await b.newContext({viewport:{width:390,height:844},colorScheme:scheme});const p2=await ctx2.newPage();p2.on('pageerror',e=>errs.push('PAGEERR2 '+e.message));
+const ctx2=await b.newContext({viewport:{width:390,height:844},colorScheme:scheme});await ctx2.addInitScript(()=>localStorage.setItem('fit.zdr','1'));const p2=await ctx2.newPage();p2.on('pageerror',e=>errs.push('PAGEERR2 '+e.message));
 await p2.goto(URL0);await p2.locator('[data-a=settings]').first().click();await p2.locator('[data-a=imp]').click();await p2.setInputFiles('#imf',file);await p2.locator('[data-a=impGo]').click();await p2.waitForTimeout(400);
 ok(await p2.locator('[data-a=editItem]').count()===3,'kopia wczytana na czystym urządzeniu');ok(await p2.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).favs||{}).filter(x=>!x.off).length)===1,'ulubione wczytane z kopii');await ctx2.close();
 // 9b. progresja: komplet powtórzeń -> następnym razem 2,5 kg więcej
@@ -268,6 +270,7 @@ await tap('[data-a=cancelW]');await p.waitForTimeout(1300);ok((await p.evaluate(
 await tap('[data-a=settings]');await p.selectOption('#saw','1');await tap('[data-a=saveS]');
 // 11d. plan, którego dzień w tym tygodniu minął bez treningu: "do nadrobienia" na liście planów, a w wolny dzień w Diecie (zegar: środa)
 const ctx3=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme});await ctx3.clock.setFixedTime(new Date(2026,11,16,10,0,0));
+await ctx3.addInitScript(()=>localStorage.setItem('fit.zdr','1')); // zastrzeżenie zdrowotne potwierdzone (sprawdza je tests/ustawienia.js)
 const p3=await ctx3.newPage();p3.on('pageerror',e=>errs.push('PAGEERR3 '+e.message));await p3.goto(URL0);await p3.waitForTimeout(400);
 const R3=(id,name,d)=>({id,name,d,u:1,ex:[{name:'Wiosłowanie sztangą',sets:3,reps:'6-10'},{name:'Face pull',sets:3,reps:'12-15'}]}),mon=new Date(2026,11,14,18).getTime();
 const imp3=async o=>{await p3.locator('[data-a=settings]').first().click();await p3.locator('[data-a=imp]').click();await p3.fill('#imt',JSON.stringify(o));await p3.locator('[data-a=impGo]').click();await p3.waitForTimeout(300)};

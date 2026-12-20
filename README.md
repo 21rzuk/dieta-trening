@@ -12,6 +12,10 @@ Prosta aplikacja na telefon: licznik kalorii i makro oraz dziennik treningu sił
 
 Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Nic nie jest wysyłane na serwer, poza zdjęciem lub opisem posiłku, gdy użyjesz makro ze zdjęcia (wtedy idą do Anthropic, na Twoim kluczu API). Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
 
+„Usuń wszystkie dane" (Ustawienia, karta Twoje dane) po potwierdzeniu czyści z urządzenia stan w localStorage i IndexedDB, klucz API, zapamiętane promocje i potwierdzenie zastrzeżenia zdrowotnego (wszystkie klucze `fit.*`). Plików aplikacji i bazy produktów nie rusza, bo to nie są dane użytkownika.
+
+Zastrzeżenie zdrowotne (`ZDR` w `index.html`) pokazuje się raz, przy pierwszym uruchomieniu na danym urządzeniu (potwierdzenie w localStorage `fit.zdr`, poza kopią), i stale w Ustawieniach. Przy celu poniżej 1200 kcal aplikacja zapisuje go, ale radzi ustalić dietę z lekarzem albo dietetykiem.
+
 ## Co jest w środku
 
 | Plik | Do czego służy |
@@ -19,7 +23,8 @@ Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwó
 | `index.html` | Cała aplikacja: wygląd (CSS) i logika (JavaScript) w jednym pliku, podzielona komentarzami na sekcje |
 | `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
 | `manifest.webmanifest`, `icons/` | Nazwa, ikona i tryb pełnoekranowy po instalacji |
-| `vendor/` | Czytnik kodów kreskowych dla iPhone'a i oficjalne SDK Anthropic do makro ze zdjęcia |
+| `vendor/` | Czytnik kodów kreskowych dla iPhone'a i oficjalne SDK Anthropic do makro ze zdjęcia, z tekstami ich licencji |
+| `fonts/` | Fonty Anton, Barlow i Barlow Condensed (woff2, alfabet łaciński z polskimi znakami) z licencją SIL OFL 1.1 |
 | `produkty.txt` | Duża baza produktów: ok. 31 tys. produktów sprzedawanych w Polsce albo z polskim kodem kreskowym, z wartościami na 100 g |
 | `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
 | `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js`, oraz podgląd dopasowań przygotowania (`prep_check.js`) i grup podmiany (`grp_check.js`) |
@@ -111,7 +116,7 @@ Historię z notatek wczytuje się jak kopię (Ustawienia, Wczytaj kopię): plik 
 
 ## Wygląd
 
-Czarno-biały, w stylu plakatu: nagłówki i duże liczby krojem Anton, przyciski i etykiety wersalikami (Barlow Condensed), zwykły tekst krojem Barlow. Kolory są tylko w zmiennych CSS na początku `index.html` (`--bg`, `--card`, `--ink`, `--mut`, `--line`, `--edge`), osobno dla trybu jasnego i ciemnego. Test sprawdza, że na żadnym ekranie nie ma koloru poza odcieniami szarości.
+Czarno-biały, w stylu plakatu: nagłówki i duże liczby krojem Anton, przyciski i etykiety wersalikami (Barlow Condensed), zwykły tekst krojem Barlow. Fonty są w `fonts/` (z paczek @fontsource 5.3.1, licencja SIL OFL 1.1) i ładują się z aplikacji, więc telefon nie łączy się z Google Fonts, a teksty wyglądają tak samo bez internetu. Każdy krój ma dwa pliki: podstawowy alfabet łaciński i rozszerzony z polskimi znakami (`unicode-range`). Kolory są tylko w zmiennych CSS na początku `index.html` (`--bg`, `--card`, `--ink`, `--mut`, `--line`, `--edge`), osobno dla trybu jasnego i ciemnego. Test sprawdza, że na żadnym ekranie nie ma koloru poza odcieniami szarości.
 
 Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji i potem się nie zmienia. Nowa ikona pojawi się dopiero po ponownym dodaniu aplikacji, a usunięcie ikony usuwa dane, więc najpierw trzeba zrobić kopię (Ustawienia, Zrób kopię), a po ponownym dodaniu ją wczytać.
 
@@ -125,11 +130,14 @@ Strona publikuje się z gałęzi `gh-pages`, a kod źródłowy żyje na `main`, 
 npx http-server -p 8123 -c-1
 node tests/walkthrough.js light
 node tests/szablony.js light
+node tests/ustawienia.js light
 node tests/progres.js
 ```
 
 Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
 
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
+
+`tests/ustawienia.js` sprawdza zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez połączeń z Google, polskie znaki), karty Zdrowie oraz Źródła danych i licencje w Ustawieniach z tekstami licencji, ostrzeżenie przy celu poniżej 1200 kcal i „Usuń wszystkie dane" (localStorage i IndexedDB, dane nie wracają po ponownym otwarciu).
 
 `tests/progres.js` sprawdza sam silnik progresu na wymyślonych danych, bez przeglądarki: podwójną progresję, odbudowę, powtórkę celu, lżejszy tydzień i powrót po nim, przerwę, podciąganie, rekord liczony od nowa, rozgrzewkę oraz 16 tygodni zastoju siły (ciężar nie może zjeżdżać w dół tydzień po tygodniu).

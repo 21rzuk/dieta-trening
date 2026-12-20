@@ -3,8 +3,11 @@
    a bez sieci albo przy wolnym łączu z pamięci. Reszta plików (też duża baza produkty.txt) idzie z pamięci i odświeża się w tle.
    Zmień numer w CACHE, gdy chcesz wymusić wyczyszczenie starych plików. */
 const CACHE = 'dieta-trening-v2';
+const FONTS = ['anton-latin-400', 'anton-latin-ext-400',
+  ...[400, 500, 600, 700, 800].flatMap(w => ['barlow-latin-' + w, 'barlow-latin-ext-' + w]),
+  ...[600, 700].flatMap(w => ['barlow-condensed-latin-' + w, 'barlow-condensed-latin-ext-' + w])].map(f => 'fonts/' + f + '-normal.woff2');
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
-  'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm'];
+  'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm', ...FONTS];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -14,6 +17,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    // fonty ładowane kiedyś z Google (do 1.12.0) nie są już potrzebne
+    .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /fonts\.(googleapis|gstatic)\.com/.test(k.url)).map(k => c.delete(k)))))
     .then(() => self.clients.claim()));
 });
 

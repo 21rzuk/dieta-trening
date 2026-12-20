@@ -139,7 +139,9 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 .nag{padding:12px 14px}.nag .btns{margin-top:10px}.nag .btn.sec2{background:var(--card)}
 .pp{flex:none;text-align:right;max-width:42%}.pp b{display:block;font:400 20px/1.1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}.pp small{color:var(--ink);font-weight:700}
 .row small.hot{color:var(--ink);font-weight:700}
-.row small.prt{color:var(--ink);font-size:12px}.prt svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2.4}
+.row small.prt{color:var(--ink);font-size:12px}
+.row.tpl{border-bottom:1px dashed var(--line);font-size:15px;line-height:1.3}.row.tpl .tl{display:block;font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:2px}.tpp{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg)}.tpp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3}
+.swap{margin:0 0 4px}.swap .chips{margin-top:0}.swap .more{border-style:dashed;background:none}.prt svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2.4}
 .prep{margin-top:14px;padding:12px 14px 4px}.prep b{display:block;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}.prep p{font-size:15px;margin:4px 0}.prep p.px{font-size:13px;color:var(--mut)}.prep .btn{padding-left:0;min-height:40px}
 .okc{background:var(--ink);color:var(--bg);font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;padding:1px 5px}
 .tbd{border:1.5px solid var(--ink);color:var(--ink);font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;padding:0 4px}
@@ -499,7 +501,7 @@ const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.11.1';
+const VER='1.12.0';
 const DEF={kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1,promo:1};
 let S={settings:{...DEF},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:0};
 const KINDS=['days','foods','routines','workouts','favs'];
@@ -555,7 +557,7 @@ function lastSets(name,skip){for(const w of wsorted()){if(w.id===skip||!w.end)co
 function best(name,skip){let b=0;for(const w of Object.values(S.workouts)){if(w.id===skip)continue;for(const e of w.ex)if(same(e.name,name))for(const s of e.sets)if(s.done)b=Math.max(b,e1(num(s.w),num(s.r)))}return b}
 let tT;function toast(msg,undo){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.onclick=()=>{undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),undo?6000:2600)}
 function sheet(title,html,extra){stopScan();$('#sheet').innerHTML=`<div class="top"><h2>${esc(title)}</h2>${extra||''}<button class="ib" data-a="close" aria-label="Zamknij">${IC.x}</button></div>`+html;$('#shade').classList.add('on');$('#sheet').scrollTop=0;$('#toast').classList.remove('on')}
-const close=()=>{stopScan();$('#shade').classList.remove('on');$('#sheet').innerHTML=''};
+const close=()=>{stopScan();swapItem=null;$('#shade').classList.remove('on');$('#sheet').innerHTML=''};
 const ago=t=>{const d=new Date(t),hm=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');return(dk(d)===today()?'dziś':dshort(dk(d)))+' o '+hm};
 
 /* ---------- widoki ---------- */
@@ -566,13 +568,14 @@ function vDieta(){
   let h=head()+`<div class="sum"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/><circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*pc} ${C}"/></svg><div><b class="num">${Math.abs(r(left))}</b><span>${left<0?'kcal ponad cel':'kcal zostało'}</span></div></div><div class="mac">${bar('p','Białko',t.p,g.p)}${bar('f','Tłuszcz',t.f,g.f)}${bar('c','Węglowodany',t.c,g.c)}<div><span>Zjedzone</span><span><b>${r(t.kcal)}</b> / ${g.kcal} kcal</span></div></div></div></div>`;
   const y=day(shift(cur,-1));
   h+=nag()+todayCard();
+  if(!d.items.length&&y.items.length)h+=`<div class="sec"><button class="btn sec2 wide" data-a="copyDay">Cały dzień ${jak(shift(cur,-1))} · ${r(tot(y.items).kcal)} kcal</button></div>`;
   MEALS.forEach((m,mi)=>{
     const it=d.items.filter(i=>i.meal===mi),mt=tot(it);
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${it.length?r(mt.kcal)+' kcal':''}</span></div><div class="card">`+
       it.map(i=>`<button class="row" data-a="editItem" data-id="${esc(i.id)}"><div>${esc(i.name)}<small>${r(i.g)} g · B ${r(i.p)} · T ${r(i.f)} · W ${r(i.c)}</small>${(p=>p?`<small class="prt">${IC.clock}${esc(prepShort(p.ls[0]))}</small>`:'')(prepFor(i.name))}</div><b>${r(i.kcal)}</b></button>`).join('')+
+      (it.length?'':tpls(mi).map((t,j)=>`<button class="row tpl" data-a="tpl" data-m="${mi}" data-j="${j}"><div><b class="tl">${esc(t.label)}</b>${esc(t.it.map(x=>short(x.name)).join(' · '))}</div><b>${r(tot(t.it).kcal)}</b><span class="tpp" aria-hidden="true">${IC.plus}</span></button>`).join(''))+
       `<button class="row addrow" data-a="add" data-m="${mi}">+ Dodaj</button></div></div>`;
   });
-  if(!d.items.length&&y.items.length)h+=`<div class="sec"><button class="btn sec2 wide" data-a="copyDay">Skopiuj jadłospis z poprzedniego dnia</button></div>`;
   return h+promoCard();
 }
 function nag(){
@@ -816,6 +819,71 @@ function setFav(f,on,g){const id=favId(f.name);
 function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęstsze w tym posiłku na górze), porcja z ostatniego razu albo ta zapisana przy gwiazdce
   const ix=n=>{const i=rc.findIndex(y=>same(y.name,n));return i<0?1e9:i};
   return favOn().map(x=>{const y=rc.find(y=>same(y.name,x.name));return{...x,src:'ulubione',fav:1,...(y?{g:y.g,rc:1}:{})}}).sort((a,b)=>ix(a.name)-ix(b.name)||a.name.localeCompare(b.name,'pl'))}
+/* ---------- posiłek jak ostatnio i podmiana składnika ----------
+   Szablon posiłku: najnowszy wcześniejszy dzień, w którym ten posiłek coś miał, oraz najczęstszy inny skład z 14 dni (min. 2 razy).
+   Podmiana: produkty z tej samej grupy (GRP, wzorce na nz(nazwa); wygrywa grupa, której słowo stoi w nazwie najwcześniej,
+   przy remisie ta wyżej na liście), z tą samą gramaturą. Najpierw to, co jedzone w tym posiłku, potem ulubione i wbudowana baza.
+   „do czegoś” w nazwie się pomija (sos do pizzy to sos). MIX: gotowe danie, nawet gdy nazwa zaczyna się od mięsa (kurczak z ryżem).
+   Przyprawy i kostki rosołowe są bez grupy. Suszone owoce idą do suszonych, nie do świeżych.
+   Stan produktu (stt): suchy (kasze, makaron) łączy się tylko z suchym, ugotowany z ugotowanym, wędzony, z puszki albo kiszony
+   tylko z takim samym, surowy z nieopisanym. */
+const GRP=[
+  ['pasty',/maslo orzech|krem.*orzech|pasta orzech|nutell/],
+  ['dania',/pizza|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka/],
+  ['napoje',/^(sok|woda|wino|kawa|piwo)( |$)|cola|^napoj(?! (owsian|sojow|migdal|ryzow|kokos))|lemoniad|^herbat|energetyk|izoton|wodka/],
+  ['orzechy',/orzech|orzeszk|migdal|nerkow|pistacj|makadami|pekan/],
+  ['pestki',/pestk|slonecznik|siemie|chia|sezam|nasiona/],
+  ['suszone',/suszon|rodzynk|daktyl|zurawin/],
+  ['owoce',/banan|jablk|grusz|pomarancz|mandaryn|winogron|truskaw|borowk|malin|arbuz|kiwi|ananas|mango|sliwk|brzoskwin|grejpfrut|cytryn|wisni|czeresn|nektaryn|morel|granat|jagod|porzeczk|melon|awokado/],
+  ['mleko',/^mleko|napoj (owsian|sojow|migdal|ryzow|kokos)/],
+  ['jogurty',/jogurt|skyr|kefir|maslank/],
+  ['smietana',/^smietan|creme fraiche/],
+  ['twarogi',/twarog|serek|cottage|ricotta/],
+  ['sery',/(^| )ser( |$)|mozzarel|feta|parmezan|gouda|camembert|edam|cheddar|brie|halloumi|gorgonzol/],
+  ['wedliny',/szynk|poledwica (sopock|drobiow|z )|kabanos|kielbas|parowk|salam|pasztet|wedlin|mortadel/],
+  ['ryby',/losos|dorsz|mintaj|tunczyk|makrel|pstrag|(^| )karp( |$)|tilapi|sledz|krewetk|morszczuk|sandacz|halibut|panga|sardyn|szprot|(^| )ryba|krabow/],
+  ['drob',/kurczak|indyk|drobiow|piers z|udk|udz|skrzydel/],
+  ['mieso',/wolow|wieprz|schab|karkowk|(^| )stek|antrykot|rostbef|mielon|ciele|jagniec|boczek|watrob/],
+  ['jajka',/(^| )jaj(k|a|o)|bialko jaj|jajeczn|omlet/],
+  ['pieczywo',/chleb|bulk|bajgiel|tortill|grahamk|kajzerk|pieczyw|(^| )tost|wafle ryz|bagietk|rogal|(^| )pita/],
+  ['platki',/platki|musli|granola|owsiank|otreby/],
+  ['slone',/chips|paluszki(?! krab)|krakers|precel|popcorn|nachos|prazynk|chrupk/],
+  ['kasze',/kasz|(^| )ryz|makaron|kuskus|bulgur|komosa|quinoa|gnocchi|ziemniak|batat|frytk|kopytk|pyzy|kluski/],
+  ['straczkowe',/ciecierzyc|fasola|soczewic|tofu|hummus|edamame/],
+  ['warzywa',/pomidor|ogor|papryk|brokul|kalafior|marchew|szpinak|salat|cebul|cukini|pieczark|fasolk|rukol|kapust|burak|rzodkiew|seler|(^| )por( |$)|brukselk|szparag|groszek|kukurydz|warzyw|dyni|baklazan|jarmuz/],
+  ['tluszcze',/oliwa|olej|(^| )maslo|ghee|smalec|margaryn/],
+  ['slodycze',/czekolad|baton|ciast|wafel|wafle|zelk|(^| )lody|sernik|makowiec|piernik|cukierk|draze|pralin|mleczko|krowk|chalw|biszkopt|paczek|drozdzowk|deser|budyn/],
+  ['dodatki',/dzem|miod|konfitur|syrop|powidl/],
+  ['sosy',/ketchup|majonez|musztard|(^| )sos( |$)/],
+  ['odzywki',/odzywk|wpc|wpi|kazein|izolat|protein/]];
+const MIX=/nugget|panier|po grecku|gyros|kanapk|hot ?dog|zapiekank|lunchbox|(^| )danie|curry|tikka|korma|teriyaki|slodko-kwasn|pad thai| z (ryzem|makaronem|ziemniak|warzyw|kasza|frytk|puree)| w sosie(?! (wlasn|pomidor))/;
+const NOGRP=/przypraw|bulion|kostk|(^| )sol( |$)|pieprz|ocet/;
+const grp=n=>{const s=nz(n).replace(/(^|[ (])do \S+/g,' ');if(NOGRP.test(s))return'';if(MIX.test(s))return'dania';
+  let g='',bi=1e9;for(const[k,re]of GRP){const m=re.exec(s);if(m&&m.index<bi){bi=m.index;g=k}}return g==='owoce'&&/suszon/.test(s)?'suszone':g};
+const stt=n=>{const s=nz(n);return/such/.test(s)?1:/ugotow|gotowan|pieczon|smazon|grillow|duszon|owsiank|jajeczn|omlet/.test(s)?2:/surow/.test(s)?3
+  :/wedzon|w oleju|w sosie (wlasn|pomidor)|z puszki|w puszce|konserw|w zalewie|marynow|kiszon/.test(s)?4:0};
+const sttOk=(a,b)=>{const x=stt(a),y=stt(b);return x===y||x*y===0&&x+y===3};
+const short=n=>String(n).replace(/\s*\([^)]*\)\s*$/,'').trim()||String(n);
+const WLOC=['w niedzielę','w poniedziałek','we wtorek','w środę','w czwartek','w piątek','w sobotę'];
+const jak=k=>k===shift(today(),-1)?'jak wczoraj':k===shift(today(),-2)?'jak przedwczoraj':k<today()&&k>=shift(today(),-6)?'jak '+WLOC[pd(k).getDay()]:'jak '+dshort(k);
+function tpls(meal){ // [{k, it, label}]: najpierw ostatni skład tego posiłku, potem najczęstszy inny z 14 dni
+  const ks=Object.keys(S.days).filter(k=>k<cur).sort().reverse().slice(0,30),m=new Map,d14=shift(cur,-14);
+  for(const k of ks){const it=S.days[k].items.filter(i=>i.meal===meal&&i.g>0);if(!it.length)continue;
+    const key=it.map(i=>nz(i.name)).sort().join('|');let x=m.get(key);if(!x)m.set(key,x={k,it,n:0});if(k>=d14)x.n++}
+  const l=[...m.values()];if(!l.length)return[];
+  const b=l.slice(1).filter(x=>x.n>=2).sort((x,y)=>y.n-x.n)[0];
+  return[l[0],...(b?[b]:[])].map(x=>({...x,label:'J'+jak(x.k).slice(1)}))}
+let swapAlts=[],swapItem=null;
+function foodAlts(i){ // do 6 produktów z tej samej grupy co pozycja i, na 100 g
+  const k=grp(i.name);if(!k)return[];const seen=new Set([nz(i.name)]),out=[];
+  const add=f=>{const n=nz(f.name);if(out.length>=6||seen.has(n)||!(f.kcal>=0)||grp(f.name)!==k||k!=='dania'&&!sttOk(f.name,i.name))return;seen.add(n);out.push({name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c})};
+  recents(i.meal).forEach(add);favOn().forEach(add);BASE.forEach(add);return out}
+function swapBlock(i){swapAlts=foodAlts(i);
+  return`<div class="swap"><label>Zamień na, te same ${r(i.g)} g</label><div class="chips">${swapAlts.map((a,j)=>`<button data-a="swapTo" data-j="${j}">${esc(short(a.name))}</button>`).join('')}<button class="more" data-a="swapAny">Szukaj innego</button></div></div>`}
+function doSwap(i,f){ // ta sama gramatura, makro z nowego produktu; Cofnij przywraca poprzedni
+  const k=cur,g=i.g||100,old={name:i.name,kcal:i.kcal,p:i.p,f:i.f,c:i.c};
+  Object.assign(i,{name:f.name,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100});swapItem=null;put('days',k);close();render();
+  toast('Zamienione na: '+short(f.name),()=>{Object.assign(i,old);put('days',k);render()})}
 /* ---------- przygotowanie: typowy czas i temperatura (orientacyjnie, na opakowaniu może być inaczej) ----------
    Wzorce sprawdzane na nazwie bez polskich znaków (nz), pierwszy pasujący wygrywa. Sposób to 'Rodzaj|ustawienie|czas'.
    Własny sposób przepisany z opakowania: settings.prep[nz(nazwa)] = {m, s, d, x}; ma pierwszeństwo przed tabelą. */
@@ -978,8 +1046,9 @@ function aiShow(){const R=aiRes,mn=AIM[R.model]?AIM[R.model][0]:R.model;
   sheet('Wynik: '+MEALS[addMeal],R.items.length?`<div class="card">${R.items.map((x,i)=>`<div class="row"><div>${esc(x.name)}<small id="air${i}">${avTxt(av(x))}</small></div><input class="gin" inputmode="decimal" aria-label="Gramy: ${esc(x.name)}" data-ai="${i}" value="${x.g}"><span class="gu">g</span><button class="ib" data-a="aiDrop" data-i="${i}" aria-label="Usuń: ${esc(x.name)}">${IC.x}</button></div>`).join('')}</div><div class="aitot" id="aitot"></div>${R.note?`<p class="cap" style="padding-left:0">${esc(R.note)}</p>`:''}<button class="btn wide" style="margin-top:6px" data-a="aiAdd">Dodaj do: ${MEALS[addMeal]}</button><div class="btns" style="margin-top:8px"><button class="btn sec2" data-a="ai">Jeszcze raz</button></div><p class="cap" style="padding-left:0">To szacunek, więc popraw gramy, jeśli wiesz lepiej. Koszt tego zapytania: ${usd(R.cost)} (${esc(mn)}).</p>`
     :`<div class="empty">${R.n0?'Lista jest pusta.':esc(R.note||'Nie widzę tu jedzenia.')}</div><button class="btn sec2 wide" data-a="ai">Spróbuj jeszcze raz</button>`);aiTot()}
 function portion(f,edit){
+  if(swapItem&&!edit)return doSwap(swapItem,f);
   pick={f,edit};
-  sheet(edit?'Zmień porcję':f.name,`${edit?`<p style="margin-bottom:4px">${esc(f.name)}</p>`:''}<label for="g">Ilość w gramach</label><input id="g" inputmode="decimal" value="${esc(r(f.g||100))}"><div class="chips">${[...new Set([f.g,50,100,150,200,250].filter(Boolean).map(r))].map(x=>`<button data-a="gset" data-g="${x}">${x} g</button>`).join('')}</div><div class="card" style="margin:14px 0"><div class="row"><div id="pv"></div><b id="pk"></b></div></div><div class="btns">${edit?'<button class="btn sec2" data-a="delItem">Usuń</button>':''}<button class="btn" data-a="savePortion">${edit?'Zapisz':'Dodaj do: '+MEALS[addMeal]}</button></div>${prepCard(f.name)}${f.own&&!edit?`<button class="btn ghost wide" data-a="delFood" data-id="${esc(f.id)}">Usuń produkt z mojej bazy</button>`:''}`,favBtn(f.name));
+  sheet(edit?'Zmień porcję':f.name,`${edit?`<p style="margin-bottom:4px">${esc(f.name)}</p>${swapBlock(edit)}`:''}<label for="g">Ilość w gramach</label><input id="g" inputmode="decimal" value="${esc(r(f.g||100))}"><div class="chips">${[...new Set([f.g,50,100,150,200,250].filter(Boolean).map(r))].map(x=>`<button data-a="gset" data-g="${x}">${x} g</button>`).join('')}</div><div class="card" style="margin:14px 0"><div class="row"><div id="pv"></div><b id="pk"></b></div></div><div class="btns">${edit?'<button class="btn sec2" data-a="delItem">Usuń</button>':''}<button class="btn" data-a="savePortion">${edit?'Zapisz':'Dodaj do: '+MEALS[addMeal]}</button></div>${prepCard(f.name)}${f.own&&!edit?`<button class="btn ghost wide" data-a="delFood" data-id="${esc(f.id)}">Usuń produkt z mojej bazy</button>`:''}`,favBtn(f.name));
   pv();
 }
 const scaled=()=>{const g=num($('#g').value),f=pick.f;return{g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}};
@@ -1061,9 +1130,9 @@ const A={
   day(d){cur=shift(cur,+d.n);render()},
   close,
   today(){if(cur!==today()){cur=today();render()}},
-  add(d){addMeal=+d.m;newCode='';oncand=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj produktu" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="scan">Skanuj kod</button><button class="btn sec2" data-a="ai">Zdjęcie lub opis</button></div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">Własny produkt</button><button data-a="copyY">Powtórz z poprzedniego dnia</button></div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
+  add(d){addMeal=+d.m;newCode='';swapItem=null;oncand=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj produktu" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="scan">Skanuj kod</button><button class="btn sec2" data-a="ai">Zdjęcie lub opis</button></div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">Własny produkt</button><button data-a="copyY">Powtórz z poprzedniego dnia</button></div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
   pick(d){portion({...(d.o?oncand:cand)[+d.i]})},
-  quick(d,el){const f=cand[+d.i];if(!f)return;const g=f.g||100,dd=day(cur,1); // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
+  quick(d,el){const f=cand[+d.i];if(!f)return;if(swapItem)return doSwap(swapItem,f);const g=f.g||100,dd=day(cur,1); // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
     addItems([{name:f.name,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}]);const it=dd.items[dd.items.length-1];render();
     el.innerHTML=IC.ok;el.dataset.a='';el.classList.add('done');el.setAttribute('aria-label','Dodano');
     toast('Dodano: '+f.name+', '+r(g)+' g',()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',cur);render()}
@@ -1098,6 +1167,11 @@ const A={
     sheet('Promocje',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Gdy zaczniesz wpisywać posiłki albo dodasz produkty do ulubionych, zbiorę tu promocje na rzeczy, które jesz najczęściej.':'Nie ma teraz promocji w tej grupie.'}</div>`}</div><p class="cap" style="padding-left:0">Ceny przepisane z gazetek Lidla i Biedronki${PROMO&&PROMO.updated?', stan na '+dshort(PROMO.updated):''}. Wiele z nich działa tylko z aplikacją sklepu, a oferta może się różnić między sklepami. Cena za 100 g białka jest orientacyjna.${src?' Źródła: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Nie pokazuj promocji w Diecie</button>`)},
   promoOff(){S.settings.promo=0;put('settings','main');close();render();toast('Promocje ukryte. Włączysz je w Ustawieniach.')},
   promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Promocje będą widoczne w Diecie')},
+  tpl(d){const m=+d.m,t=tpls(m)[+d.j];if(!t)return;const dd=day(cur,1),ids=[];
+    for(const x of t.it){const id=uid();ids.push(id);dd.items.push({...x,id,meal:m})}put('days',cur);render();
+    toast(MEALS[m]+' '+t.label.toLowerCase()+': '+pl(ids.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!ids.includes(i.id));put('days',cur);render()})},
+  swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
+  swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Zamień: '+short(i.name);const y=$('#sheet [data-a=copyY]');if(y)y.remove()},
   copyY(){const l=day(shift(cur,-1)).items.filter(i=>i.meal===addMeal);if(!l.length)return toast('Poprzedniego dnia nic tu nie było');addItems(l);close();render()},
   copyDay(){const d=day(cur,1);for(const x of day(shift(cur,-1)).items)d.items.push({...x,id:uid()});put('days',cur);render();toast('Skopiowano jadłospis',()=>{d.items=[];put('days',cur);render()})},
   newFood(){sheet('Własny produkt',`<label for="fn">Nazwa</label><input id="fn" placeholder="np. Skyr waniliowy"><p class="cap" style="padding:10px 0 0">Wartości na 100 g, z etykiety</p><div class="g4"><div><label for="fk">kcal</label><input id="fk" inputmode="decimal"></div><div><label for="fp">Białko</label><input id="fp" inputmode="decimal"></div><div><label for="ff">Tłuszcz</label><input id="ff" inputmode="decimal"></div><div><label for="fc">Węgl.</label><input id="fc" inputmode="decimal"></div></div><label for="fg">Typowa porcja w gramach</label><input id="fg" inputmode="decimal" value="100"><button class="btn wide" style="margin-top:14px" data-a="saveFood">Zapisz i dodaj</button>`)},

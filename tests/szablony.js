@@ -1,0 +1,93 @@
+// Test: posiłek jak ostatnio jednym dotknięciem i podmiana składnika (ta sama gramatura). Dane z poprzednich dni są wymyślone.
+// 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/szablony.js [light|dark]
+let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const fs=require('fs'),path=require('path');
+const CHROME=process.env.CHROME||'/usr/bin/google-chrome';
+const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
+let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
+const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let n=0;const it=(meal,name,g,k,p,f,c)=>({id:'t'+(n++),meal,name,g,kcal:k*g/100,p:p*g/100,f:f*g/100,c:c*g/100});
+const A=()=>[it(0,'Płatki owsiane',60,370,13,7,60),it(0,'Skyr naturalny',150,64,12,0,4),it(0,'Orzechy włoskie',30,654,15,65,14),it(0,'Banan',120,89,1.1,0.3,23)];
+const B=()=>[it(0,'Chleb żytni',80,230,6,1.5,46),it(0,'Jajko',112,143,12.5,9.7,0.7),it(0,'Pomidor',100,18,0.9,0.2,3.9)];
+const OB=()=>[it(1,'Ryż biały suchy',70,350,7,0.7,78),it(1,'Pierś z kurczaka surowa',150,110,23,1.5,0),it(1,'Brokuł',200,34,2.8,0.4,7)];
+const day=(k,items)=>({id:k,items});
+const SEED={settings:{},days:{[D(-1)]:day(D(-1),[...A(),...OB()]),[D(-2)]:day(D(-2),B()),[D(-3)]:day(D(-3),B()),[D(-4)]:day(D(-4),A())},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()};
+const kcal=l=>Math.round(l.reduce((s,x)=>s+x.kcal,0));
+(async()=>{
+const scheme=process.argv[2]||'light';
+const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme,hasTouch:true});
+await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'}));
+await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({updated:D(0),sources:[],items:[]})}));
+await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(SEED));
+const p=await ctx.newPage();const errs=[];
+p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
+await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
+const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
+const tap=s=>p.locator(s).first().click();
+const today=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D(0));
+const txt=async s=>(await p.locator(s).first().innerText()).replace(/\u00a0/g,' ');
+const sec=i=>p.locator('.sec').filter({has:p.locator(`[data-a=add][data-m="${i}"]`)});
+
+// 1. pusty dzień: cały dzień jak wczoraj na górze, w posiłkach wiersze z ostatnim składem
+const all=[...A(),...OB()];
+const cd=await txt('[data-a=copyDay]');ok(cd.toLowerCase()===`cały dzień jak wczoraj · ${kcal(all)} kcal`,'pusty dzień: przycisk „Cały dzień jak wczoraj” z kaloriami ('+cd+')');
+const t0=sec(0).locator('[data-a=tpl]');
+ok(await t0.count()===2,'śniadanie: dwa szablony (ostatni i inny częsty)');
+ok((await t0.nth(0).innerText()).replace(/\u00a0/g,' ').includes('Płatki owsiane · Skyr naturalny · Orzechy włoskie · Banan')&&(await t0.nth(0).locator('.tl').innerText()).toLowerCase()==='jak wczoraj','śniadanie: „Jak wczoraj” z listą produktów');
+ok((await t0.nth(0).locator(':scope > b').innerText())===String(kcal(A())),'śniadanie: kalorie szablonu');
+ok((await t0.nth(1).locator('.tl').innerText()).toLowerCase()==='jak przedwczoraj'&&(await t0.nth(1).innerText()).includes('Chleb żytni · Jajko · Pomidor'),'drugi szablon: „Jak przedwczoraj” (skład jedzony 2 razy w 14 dni)');
+ok(await sec(1).locator('[data-a=tpl]').count()===1&&await sec(2).locator('[data-a=tpl]').count()===0&&await sec(3).locator('[data-a=tpl]').count()===0,'obiad ma jeden szablon, kolacja i przekąski żadnego');
+await shot('30-tpl');
+await tap('[data-a=copyDay]');await p.waitForTimeout(150);ok((await today()).length===7,'Cały dzień jak wczoraj: 7 pozycji');
+await p.locator('#toast button').click();await p.waitForTimeout(150);ok((await today()).length===0,'Cofnij: dzień znowu pusty');
+
+// 2. jedno dotknięcie: śniadanie jak wczoraj
+await t0.nth(0).click();await p.waitForTimeout(150);let t=await today();
+ok(t.length===4&&t.every(i=>i.meal===0)&&t.map(i=>i.name).join(',')==='Płatki owsiane,Skyr naturalny,Orzechy włoskie,Banan','jednym dotknięciem całe śniadanie (4 produkty, te same gramy)');
+ok((await txt('#toast span'))==='Śniadanie jak wczoraj: 4 produkty','komunikat: Śniadanie jak wczoraj: 4 produkty');
+ok(await sec(0).locator('[data-a=tpl]').count()===0&&await p.locator('[data-a=copyDay]').count()===0,'po dodaniu szablony w śniadaniu i przycisk całego dnia znikają');
+await shot('31-tpl-added');
+await p.locator('#toast button').click();await p.waitForTimeout(150);ok((await today()).length===0&&await sec(0).locator('[data-a=tpl]').count()===2,'Cofnij usuwa całe śniadanie, szablony wracają');
+await sec(0).locator('[data-a=tpl]').nth(0).click();await p.waitForTimeout(150);
+
+// 3. podmiana składnika: te same gramy, inna grupa produktów nie wchodzi
+await p.locator('[data-a=editItem]',{hasText:'Orzechy włoskie'}).click();await p.waitForSelector('#sheet .swap');
+const chips=await p.locator('#sheet .swap .chips button').allInnerTexts();
+ok((await txt('#sheet .swap label')).toLowerCase()==='zamień na, te same 30 g','arkusz porcji: „Zamień na, te same 30 g”');
+ok(chips.slice(0,5).join(',')==='Migdały,Orzechy nerkowca,Orzeszki ziemne,Orzechy laskowe,Pistacje'&&chips[chips.length-1]==='Szukaj innego','orzechy: zamienniki to inne orzechy, na końcu „Szukaj innego” ('+chips.join(', ')+')');
+await shot('32-swap');
+await p.setViewportSize({width:375,height:667});await p.waitForTimeout(100);
+const bb=await p.locator('#sheet .swap').boundingBox();ok(bb&&bb.y+bb.height<=667,'iPhone SE: zamienniki widać bez przewijania');await shot('32b-swap-se');
+await p.setViewportSize({width:390,height:844});
+await p.locator('#sheet [data-a=swapTo]',{hasText:'Migdały'}).click();await p.waitForTimeout(150);t=await today();let x=t.find(i=>i.name==='Migdały');
+ok(x&&x.g===30&&Math.abs(x.kcal-579*0.3)<0.01&&Math.abs(x.p-21*0.3)<0.01&&!t.some(i=>i.name==='Orzechy włoskie')&&t.indexOf(x)===2,'Migdały zamiast orzechów: 30 g, makro z migdałów, ta sama pozycja na liście');
+ok((await txt('#toast span'))==='Zamienione na: Migdały','komunikat: Zamienione na: Migdały');await shot('33-swapped');
+await p.locator('#toast button').click();await p.waitForTimeout(150);t=await today();ok(t[2].name==='Orzechy włoskie'&&Math.abs(t[2].kcal-654*0.3)<0.01,'Cofnij przywraca orzechy włoskie');
+
+// 4. szukaj innego: wybrany produkt podmienia pozycję z tą samą gramaturą
+await p.locator('[data-a=editItem]',{hasText:'Orzechy włoskie'}).click();await tap('#sheet [data-a=swapAny]');
+ok((await txt('#sheet .top h2')).toLowerCase()==='zamień: orzechy włoskie'&&await p.locator('#sheet [data-a=copyY]').count()===0,'„Szukaj innego” otwiera wyszukiwarkę z tytułem Zamień');
+await p.fill('#q','pistac');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});await shot('34-swap-search');
+await p.locator('#fl [data-a=pick]',{hasText:'Pistacje'}).first().click();await p.waitForTimeout(150);t=await today();x=t[2];
+ok(x.name==='Pistacje'&&x.g===30&&Math.abs(x.kcal-560*0.3)<0.01&&t.length===4&&await p.locator('#sheet .top').count()===0,'z wyszukiwarki: Pistacje 30 g w miejscu orzechów, bez dodatkowej pozycji');
+
+// 5. stan produktu: suchy ryż nie zamienia się na ugotowany ani na ziemniaki
+await sec(1).locator('[data-a=tpl]').first().click();await p.waitForTimeout(150);
+await p.locator('[data-a=editItem]',{hasText:'Ryż biały suchy'}).click();await p.waitForSelector('#sheet .swap');
+const rc=await p.locator('#sheet .swap .chips button').allInnerTexts();
+ok(rc.includes('Kasza gryczana sucha')&&rc.includes('Makaron suchy')&&!rc.some(c=>/ugotowan|Ziemniaki/.test(c)),'suchy ryż: zamienniki tylko suche kasze i makaron ('+rc.join(', ')+')');
+await tap('[data-a=close]');
+await p.locator('[data-a=editItem]',{hasText:'Pierś z kurczaka surowa'}).click();await p.waitForSelector('#sheet .swap');
+const mc=await p.locator('#sheet .swap .chips button').allInnerTexts();
+ok(mc.includes('Filet z indyka')&&!mc.some(c=>/pieczon|z ryżem|Nuggets/.test(c)),'surowa pierś: zamienniki surowe mięso drobiowe, bez pieczonej i gotowych dań ('+mc.join(', ')+')');
+await tap('[data-a=close]');
+// 6. pozycja spoza grup: tylko „Szukaj innego”
+await p.evaluate(k=>{const S=JSON.parse(localStorage['fit.v1']);S.days[k].items.push({id:'zz',meal:3,name:'Cukier',g:5,kcal:20,p:0,f:0,c:5});S.savedAt=Date.now()+1;localStorage['fit.v1']=JSON.stringify(S)},D(0));
+await p.reload();await p.waitForTimeout(600);
+await p.locator('[data-a=editItem]',{hasText:'Cukier'}).click();await p.waitForSelector('#sheet .swap');
+ok((await p.locator('#sheet .swap .chips button').allInnerTexts()).join(',')==='Szukaj innego','produkt bez grupy (cukier): tylko „Szukaj innego”');
+await tap('[data-a=close]');
+ok(!errs.length,'brak błędów w konsoli'+(errs.length?': '+errs.join(' | '):''));
+console.log(fails?`${fails} FAILED`:'ALL PASSED');await b.close();process.exit(fails?1:0);
+})().catch(e=>{console.log('CRASH',e.message);process.exit(2)});

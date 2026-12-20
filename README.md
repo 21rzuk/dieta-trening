@@ -22,10 +22,16 @@ Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwó
 | `vendor/` | Czytnik kodów kreskowych dla iPhone'a i oficjalne SDK Anthropic do makro ze zdjęcia |
 | `produkty.txt` | Duża baza produktów: ok. 31 tys. produktów sprzedawanych w Polsce albo z polskim kodem kreskowym, z wartościami na 100 g |
 | `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
-| `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js` |
-| `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`) i silnik progresu (`progres.js`) |
+| `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js`, oraz podgląd dopasowań przygotowania (`prep_check.js`) i grup podmiany (`grp_check.js`) |
+| `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`), posiłek jak ostatnio i podmiana składnika (`szablony.js`) oraz silnik progresu (`progres.js`) |
 
 Sekcje w `index.html`: baza produktów (`BASE`), biblioteka ćwiczeń i gotowe plany (`EXLIB`, `PACKS`), stan i zapis, widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, makro ze zdjęcia lub opisu (`aiAsk`), baza online, skaner, edytor planu, akcje (`A`).
+
+## Posiłek jak ostatnio
+
+Pusty posiłek pokazuje nad „Dodaj” wiersz „Jak wczoraj” (albo „jak w poniedziałek”, „jak 12 gru”) z ostatnim składem tego posiłku i jego kaloriami. Jedno stuknięcie dodaje wszystkie produkty z tymi samymi gramami, a „Cofnij” w komunikacie zdejmuje je razem. Drugi wiersz pojawia się, gdy w ostatnich 14 dniach inny skład był co najmniej dwa razy (pokazuje najczęstszy). Pusty dzień ma na górze „Cały dzień jak wczoraj” z sumą kalorii. Wiersze liczy `tpls(meal)`: dni przed oglądanym, najnowsze pierwsze, skład porównywany po nazwach bez polskich znaków.
+
+Podmiana składnika: arkusz porcji pozycji z dziennika pokazuje „Zamień na, te same N g”, czyli do sześciu produktów z tej samej grupy (orzechy, owoce, nabiał, pieczywo, kasze, mięso i inne): najpierw to, co zwykle trafia do tego posiłku, potem ulubione i `BASE`. Stuknięcie podmienia nazwę i makro, a gramy i miejsce na liście zostają, „Cofnij” przywraca poprzedni produkt. „Szukaj innego” otwiera wyszukiwarkę, a wybrany tam produkt też zastępuje pozycję z tymi samymi gramami. Grupy są w `GRP` (wzorce na nazwie bez polskich znaków, wygrywa słowo stojące w nazwie najwcześniej), `MIX` łapie gotowe dania, nawet gdy nazwa zaczyna się od mięsa (kurczak z ryżem), a `stt` pilnuje stanu: suchy ryż zamienia się tylko na suche kasze i makaron, ugotowane na ugotowane, wędzone, z puszki i kiszone na takie same, a surowe mięso na surowe albo nieopisane. Po zmianie wzorców `node tools/grp_check.js` wypisuje grupę i stan każdego produktu z `BASE`.
 
 ## Baza produktów
 
@@ -118,9 +124,12 @@ Strona publikuje się z gałęzi `gh-pages`, a kod źródłowy żyje na `main`, 
 ```
 npx http-server -p 8123 -c-1
 node tests/walkthrough.js light
+node tests/szablony.js light
 node tests/progres.js
 ```
 
 Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
+
+`tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
 
 `tests/progres.js` sprawdza sam silnik progresu na wymyślonych danych, bez przeglądarki: podwójną progresję, odbudowę, powtórkę celu, lżejszy tydzień i powrót po nim, przerwę, podciąganie, rekord liczony od nowa, rozgrzewkę oraz 16 tygodni zastoju siły (ciężar nie może zjeżdżać w dół tydzień po tygodniu).

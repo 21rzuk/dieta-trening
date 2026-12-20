@@ -499,7 +499,7 @@ const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.11.0';
+const VER='1.11.1';
 const DEF={kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1,promo:1};
 let S={settings:{...DEF},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:0};
 const KINDS=['days','foods','routines','workouts','favs'];
@@ -792,9 +792,9 @@ function promoCard(){
 }
 
 /* ---------- duża baza produktów ----------
-   produkty.txt to wyciąg z Open Food Facts (licencja ODbL): produkty sprzedawane w Polsce z pełnymi wartościami.
+   produkty.txt to wyciąg z Open Food Facts (licencja ODbL): produkty sprzedawane w Polsce i z polskim kodem kreskowym (590), z pełnymi wartościami.
    Ładuje się przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii: kod|nazwa|kcal|B|T|W|porcja */
-const DBV='2026-12-17'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
+const DBV='2026-12-20'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
 let DB=null,dbP=null;
 function loadDB(){
   if(dbP)return dbP;

@@ -20,7 +20,7 @@ Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwó
 | `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
 | `manifest.webmanifest`, `icons/` | Nazwa, ikona i tryb pełnoekranowy po instalacji |
 | `vendor/` | Czytnik kodów kreskowych dla iPhone'a i oficjalne SDK Anthropic do makro ze zdjęcia |
-| `produkty.txt` | Duża baza produktów: ok. 25 tys. produktów sprzedawanych w Polsce, z wartościami na 100 g |
+| `produkty.txt` | Duża baza produktów: ok. 31 tys. produktów sprzedawanych w Polsce albo z polskim kodem kreskowym, z wartościami na 100 g |
 | `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
 | `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js` |
 | `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`) i silnik progresu (`progres.js`) |
@@ -37,7 +37,7 @@ Przygotowanie: przy produktach, które trzeba upiec, ugotować, usmażyć albo p
 
 Szukanie przeszukuje po kolei: własne produkty i ostatnio jedzone rzeczy, wbudowaną listę ok. 220 typowych produktów i dań (`BASE`), a potem plik `produkty.txt`. Wielkość liter i polskie znaki nie mają znaczenia. Kod kreskowy też najpierw szuka w telefonie, więc znane produkty skanują się bez internetu.
 
-`produkty.txt` to wyciąg z [Open Food Facts](https://world.openfoodfacts.org): produkty z krajem sprzedaży Polska i pełnymi makro, po odsianiu wpisów, w których kalorie nie zgadzają się z białkiem, tłuszczem i węglowodanami. Zawiera informacje z Open Food Facts, udostępnione na licencji [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/); sam plik jest udostępniony na tej samej licencji. Odświeżenie:
+`produkty.txt` to wyciąg z [Open Food Facts](https://world.openfoodfacts.org): produkty z krajem sprzedaży Polska oraz produkty z polskim kodem kreskowym (590), których nikt nie oznaczył jako sprzedawane w Polsce, o ile nazwa nie jest w obcym języku (zrzut ma tylko nazwę w głównym języku produktu, a aplikacja online bierze polską). Wszystkie z pełnymi makro, po odsianiu wpisów, w których kalorie nie zgadzają się z białkiem, tłuszczem i węglowodanami. Zawiera informacje z Open Food Facts, udostępnione na licencji [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/); sam plik jest udostępniony na tej samej licencji. Odświeżenie:
 
 ```
 curl -sS https://openfoodfacts-ds.s3.eu-west-3.amazonaws.com/en.openfoodfacts.org.products.csv.gz | gunzip | python3 tools/off_filter.py > pl.tsv

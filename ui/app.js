@@ -1,12 +1,12 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.22.3';
-import {DEF,KINDS,MEALS,S,active,adopt,day,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.22.3';
-import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,unitsOf,when} from '../core/foods.js?v=1.22.3';
-import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,noKg,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.22.3';
-import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.22.3';
-import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.22.3';
-import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.22.3';
+import {ago,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.22.4';
+import {DEF,KINDS,MEALS,S,active,adopt,day,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.22.4';
+import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,unitsOf,when} from '../core/foods.js?v=1.22.4';
+import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,noKg,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.22.4';
+import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.22.4';
+import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.22.4';
+import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.22.4';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IC={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
@@ -14,7 +14,7 @@ const IC={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy=
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.22.3';
+const VER='1.22.4';
 // zastrzeżenie zdrowotne: raz przy pierwszym uruchomieniu (potwierdzenie w localStorage fit.zdr, poza kopią) i na stałe w Ustawieniach
 const ZDR=['Aplikacja pomaga zapisywać jedzenie i treningi. Nie jest poradą medyczną ani dietetyczną i nie zastąpi lekarza, dietetyka ani trenera.',
   'Przed zmianą diety albo rozpoczęciem treningu skonsultuj się z lekarzem, zwłaszcza przy chorobach, w ciąży i po urazach.',
@@ -33,13 +33,13 @@ let booted=0;const prevV=lsGet('fit.ver'); // numer wersji z poprzedniego urucho
 const storeReady=startStore({warn,adopted:()=>{if(booted)softRender()},prev:prevV===VER?null:prevV||''}); // w aplikacji natywnej plik jest czytany przed pierwszym rysowaniem
 let lastDay=today();
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){qFlush();flushNow();stopScan();return}
+  if(document.hidden){whDrop();flushNow();stopScan();return}
   if(lastDay!==today()){if(cur===lastDay)cur=today();lastDay=today();softRender()}
   if(active()){closeStale();if(!active())softRender()}
   if(restEnd>Date.now()&&active())wake(true); // iOS zwalnia blokadę ekranu, gdy aplikacja schodzi w tło
   tick(); // licznik przerwy od razu aktualny po powrocie do aplikacji
 });
-addEventListener('pagehide',()=>{qFlush();flushNow()});
+addEventListener('pagehide',()=>{whDrop();flushNow()});
 
 /* ---------- pomocnicze ---------- */
 let tab='dieta',cur=today();
@@ -136,11 +136,11 @@ function progCard(){
 }
 function vWorkout(w){
   let h=`<div class="band"><div class="bar"><h1 style="text-align:left;padding-left:4px">${esc(w.name)}<small><span id="el"></span> · zrobione serie: ${w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0)}</small></h1><button class="btn" style="background:#fff;color:#000;border-color:#fff" data-a="finish">Zakończ</button></div></div>`;
-  const cur=curS(w),soft=coarse(); // bieżąca seria: pod nią suwaki kg i powtórzeń
+  const cur=curS(w),soft=coarse(); // bieżąca seria: jej liczby są kołami (na ekranie dotykowym)
   w.ex.forEach((e,ei)=>{
     const l=lastSets(e.name,w.id),wu=warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w));
     h+=`<div class="ex"><h3><span>${esc(e.name)}</span><button class="ib" data-a="exMenu" data-e="${ei}" aria-label="Opcje ćwiczenia">${IC.dots}</button></h3><p>${e.goal?'Cel: '+esc(e.goal)+' · ':''}${l?'Ostatnio: '+l.map(s=>(num(s.w)>0?(BWX.test(e.name)?'+':'')+kg(num(s.w))+'×':'')+esc(s.r)).join(', '):'Pierwszy raz w dzienniku'}</p>${e.note?`<p class="up">${esc(e.note)}</p>`:''}${exNote(e.name)?`<p class="nt">Notatka: ${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>powt.</span><span></span></div>`+
-      e.sets.map((s,si)=>{const on=!!cur&&cur[0]===ei&&cur[1]===si,at=`data-e="${ei}" data-s="${si}"`,im=m=>on||!soft?m:'none',bwx=BWX.test(e.name);return`<div class="set${s.done?' done':''}${on?' nx':''}" ${at}><button class="sn" data-a="setSel" ${at} aria-label="Seria ${si+1}: suwaki">${si+1}</button><input inputmode="${im('decimal')}" aria-label="${bwx?'Dociążenie w kg':'Ciężar w kg'}" placeholder="${bwx?'+kg':'kg'}" value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="${im('numeric')}" aria-label="Powtórzenia" placeholder="powt." value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>${on&&soft?whIn():''}</div>${on?`<div class="qs" id="qs">${qsIn(e,s)}</div>`:''}`}).join('')+
+      e.sets.map((s,si)=>{const on=!!cur&&cur[0]===ei&&cur[1]===si,at=`data-e="${ei}" data-s="${si}"`,im=m=>on||!soft?m:'none',bwx=BWX.test(e.name);return`<div class="set${s.done?' done':''}${on?' nx':''}" ${at}><button class="sn" data-a="setSel" ${at} aria-label="Seria ${si+1}: wybierz">${si+1}</button><input inputmode="${im('decimal')}" aria-label="${bwx?'Dociążenie w kg':'Ciężar w kg'}" placeholder="${bwx?'+kg':'kg'}" value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="${im('numeric')}" aria-label="Powtórzenia" placeholder="powt." value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>${on&&soft?whIn(e,s):''}</div>${on&&soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">Przesuń palcem po liczbie w górę albo w dół. Stuknięcie otwiera klawiaturę.</p>`:''}`}).join('')+
       `<div class="exf"><button data-a="setAdd" data-e="${ei}">+ seria</button>${e.sets.length>1?`<button data-a="setDel" data-e="${ei}">− seria</button>`:''}</div></div>`;
   });
   if(w.ex.length&&w.ex.every(e=>e.sets.every(s=>s.done)))h+=`<div class="sec fin"><div class="card"><div class="row"><div>Wszystkie serie zrobione<small>Zakończ trening, a cele na następny raz przeliczą się same.</small></div></div><div style="padding:0 14px 14px"><button class="btn wide" data-a="finish">Zakończ trening</button></div></div></div>`;
@@ -148,42 +148,39 @@ function vWorkout(w){
   return h;
 }
 /* ---------- seria bez klawiatury ----------
-   Pod bieżącą serią (pierwsza niezrobiona albo wybrana stuknięciem) są suwaki kg i powtórzeń z − i + (przytrzymane powtarzają krok).
-   Suwak kg obejmuje ok. 40 kroków ćwiczenia wokół wartości; + na końcu go poszerza. Klawiatura zostaje pod liczbą w bieżącej serii.
-   Na ekranie dotykowym liczby w bieżącej serii są kołem (.wh, niżej), a stuknięcie w liczbę innej serii przenosi tam suwaki, bez klawiatury. Zmiana kilogramów przechodzi na kolejne niezrobione serie
-   z tą samą wartością, a powtórzenia zmieniają się tylko w tej jednej serii. */
+   Na ekranie dotykowym dwie liczby bieżącej serii (pierwszej niezrobionej albo wybranej stuknięciem) są kołami (.wh, niżej): palec w górę dokłada, w dół
+   odejmuje, a stuknięcie otwiera klawiaturę. Stuknięcie w liczbę innej serii najpierw robi z niej bieżącą, bez klawiatury. Suwaki pod serią
+   (1.22.0 do 1.22.3) zniknęły, bo koło je zastąpiło. Zmiana kilogramów przechodzi na kolejne niezrobione serie z tą samą wartością, a powtórzenia
+   zmieniają się tylko w tej jednej serii. */
 let selS=null; // wybrana seria: {x: ćwiczenie (obiekt z treningu), s: numer}
 const coarse=()=>matchMedia('(pointer: coarse)').matches,cm=v=>String(v??'').replace('.',','),nil=v=>String(v??'').trim()==='';
 const curS=w=>{const i=selS?w.ex.indexOf(selS.x):-1;if(i>=0&&w.ex[i].sets[selS.s])return[i,selS.s];
   for(let e=0;e<w.ex.length;e++){const s=w.ex[e].sets.findIndex(s=>!s.done);if(s>=0)return[e,s]}return null};
 const nextS=(w,ei)=>{const x=[w.ex[ei],...w.ex.slice(ei+1)].find(e=>e&&e.sets.some(s=>!s.done));return x?{x,s:x.sets.findIndex(s=>!s.done)}:null}; // po odhaczeniu: dalej to samo ćwiczenie, potem następne
-function qsR(e,f,v){ // zakres suwaka i wartość startowa, gdy pole jest puste
-  const n=e.name,x=num(v);if(f==='r'){const g=range(exReps(e));return{st:1,min:1,max:Math.max(20,g.hi+5,x),def:g.lo||8}}
-  const st=stepFor(n),dn=y=>Math.max(0,Math.floor(y/st+1e-9)*st);
-  if(x>0&&!BWX.test(n)){const lo=dn(x*.5);return{st,min:lo,max:Math.max(lo+40*st,dn(x)+12*st),def:x}}
-  if(BAR.test(n)&&!NOBAR.test(n)&&nil(v))return{st,min:20,max:140,def:40};
-  const top=/hantl|młotkow|Arnolda/i.test(n)||BWX.test(n)?50:st<2?40*st:100;return{st,min:0,max:Math.max(top,dn(x)+8*st),def:noKg(n,v)?(st<=1?5:/hantl|młotkow|Arnolda/i.test(n)?10:20):0}}
-const qsIn=(e,s)=>['w','r'].map(f=>{const v=s[f],R=qsR(e,f,v),none=f==='w'?noKg(e.name,v):nil(v),x=Math.min(R.max,Math.max(R.min,nil(v)?R.def:num(v))),lab=f==='r'?'Powtórzenia':BWX.test(e.name)?'Dociążenie, kg':'Ciężar, kg';
-  return`<div class="ql"><button class="ib" data-a="sStep" data-f="${f}" data-n="-1" data-rep="1" aria-label="${lab}: mniej">${IC.mi}</button><div class="rg"><span>${lab}</span><input type="range" data-q="${f}" min="${R.min}" max="${R.max}" step="${R.st}" value="${x}"${none?' class="nil"':''} style="--pc:${none?0:r((x-R.min)/(R.max-R.min)*100)}%" aria-label="${lab}, suwak"></div><button class="ib" data-a="sStep" data-f="${f}" data-n="1" data-rep="1" aria-label="${lab}: więcej">${IC.plus}</button></div>`}).join('');
-function qsSync(src){const w=active(),c=w&&curS(w),q=$('#qs');if(!c||!q)return;const e=w.ex[c[0]],s=e.sets[c[1]]; // suwaki idą za wartością serii
-  for(const f of['w','r']){const g=q.querySelector(`[data-q="${f}"]`),v=s[f],none=f==='w'?noKg(e.name,v):nil(v);
-    if(g!==src&&!none){const x=num(v),st=+g.step;if(x>+g.max)g.max=x+4*st;if(x<+g.min)g.min=Math.max(f==='r'?1:0,Math.floor(x/st-4)*st);g.value=x}
-    g.classList.toggle('nil',none);g.style.setProperty('--pc',none?'0%':pcOf(g))}}
-let qT=0;const qSave=()=>{clearTimeout(qT);qT=setTimeout(qFlush,250)},qFlush=()=>{if(!qT)return;clearTimeout(qT);qT=0;const w=active();if(w)put('workouts',w.id)}; // przy przeciąganiu zapis chwilę po ruchu, a nie 60 razy na sekundę
+function whR(e,f,v){ // koło: krok, wartość, od której rusza, i czy pole jest jeszcze puste (wtedy start: 40 kg sztangą, 10 kg hantlami, dół zakresu powtórzeń)
+  const n=e.name;if(f==='r'){const none=nil(v);return{st:1,none,b:none?range(exReps(e)).lo||8:num(v)}}
+  const st=stepFor(n),none=noKg(n,v);return{st,none,b:none?(isBar(n)?40:st<=1?5:/hantl|młotkow|Arnolda/i.test(n)?10:20):num(v)}}
+const isBar=n=>BAR.test(n)&&!NOBAR.test(n);
+const WHMX={w:999,r:100},whAt=(b,st,n)=>r((n>0?Math.floor(b/st+1e-9)*st+n*st:n<0?Math.ceil(b/st-1e-9)*st+n*st:b)*100)/100; // wartość n kroków od b, po wielokrotnościach kroku
+const whNb=(e,f,v)=>{const R=whR(e,f,v),a=whAt(R.b,R.st,-1),z=whAt(R.b,R.st,1);return R.none?['',kg(R.b)]:[a<(f==='r'?1:0)?'':kg(a),z>WHMX[f]?'':kg(z)]}; // sąsiednie wartości w polu: mniejsza nad liczbą, większa pod nią
+function wuSet(e,ei){ // rozgrzewka i krążki do nowego ciężaru; tekst bywa o linię dłuższy albo krótszy, a wiersz serii ma zostać na miejscu
+  const wu=$('#wu'+ei),x=warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]).w));if(!wu||wu.textContent===x)return;
+  const row=document.querySelector('.set.nx'),y=row?row.getBoundingClientRect().top:0;wu.textContent=x;wu.hidden=!x;if(row)scrollBy(0,row.getBoundingClientRect().top-y)}
 function setVal(w,ei,si,f,v,src){ // nowa wartość w serii; za kilogramami idą kolejne niezrobione serie z tym samym ciężarem, za powtórzeniami nic
   const e=w.ex[ei],old=e.sets[si][f],show=j=>{const el=document.querySelector(`input[data-f="${f}"][data-e="${ei}"][data-s="${j}"]`);if(el&&el!==src)el.value=cm(v)};
   e.sets[si][f]=v;show(si);
   if(f==='w')for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x.w)!==String(old))break;x.w=v;show(j)}
-  if(f==='w'){const wu=$('#wu'+ei);if(wu){const x=warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]).w));wu.textContent=x;wu.hidden=!x}}
-  qsSync(src)}
+  if(f==='w'&&!wd)wuSet(e,ei); // przy kręceniu kołem dopiero po oderwaniu palca
+  const g=document.querySelector(`.set.nx[data-e="${ei}"][data-s="${si}"] .wh[data-w="${f}"]`);if(g)whNb(e,f,v).forEach((t,i)=>{g.children[i].textContent=t})}
 const qVal=(e,f,x)=>f==='r'?String(r(x)):x>0||LOADED.test(e.name)&&!BWX.test(e.name)?kg(x):''; // 0 kg przy masie ciała to puste pole
-function moveS(ei,si){ // suwaki pod inną serię bez rysowania ekranu od nowa; wiersz zostaje pod palcem
+function moveS(ei,si){ // inna seria staje się bieżąca bez rysowania ekranu od nowa; liczba zostaje pod palcem
   const w=active(),e=w&&w.ex[ei],c=w&&curS(w);if(!e||!e.sets[si]||c&&c[0]===ei&&c[1]===si)return false;
-  const row=document.querySelector(`.set[data-e="${ei}"][data-s="${si}"]`);if(!row)return false;const y=row.getBoundingClientRect().top,mode=(o,on)=>{o.classList.toggle('nx',on);if(!coarse())return;o.querySelectorAll('.wh').forEach(x=>x.remove());o.querySelectorAll('input').forEach(i=>i.inputMode=on?i.dataset.f==='w'?'decimal':'numeric':'none');if(on)o.insertAdjacentHTML('beforeend',whIn())};
-  selS={x:e,s:si};document.querySelectorAll('.set.nx').forEach(o=>mode(o,false));mode(row,true);
-  const q=$('#qs')||Object.assign(document.createElement('div'),{id:'qs',className:'qs'});q.innerHTML=qsIn(e,e.sets[si]);row.after(q);scrollBy(0,row.getBoundingClientRect().top-y);qsShow();return true}
+  const row=document.querySelector(`.set[data-e="${ei}"][data-s="${si}"]`);if(!row)return false;const mid=()=>{const q=row.getBoundingClientRect();return q.top+q.height/2},y=mid(),h=$('#whh');
+  const mode=(o,on)=>{o.classList.toggle('nx',on);if(!coarse())return;o.querySelectorAll('.wh').forEach(x=>x.remove());o.querySelectorAll('input').forEach(i=>i.inputMode=on?i.dataset.f==='w'?'decimal':'numeric':'none');if(on)o.insertAdjacentHTML('beforeend',whIn(e,e.sets[si]))};
+  whDrop();selS={x:e,s:si};document.querySelectorAll('.set.nx').forEach(o=>mode(o,false));mode(row,true);if(h)row.after(h);scrollBy(0,mid()-y);nxShow();return true}
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-function qsShow(m=10){const q=$('#qs'),rb=$('#rest');if(!q)return;const over=q.getBoundingClientRect().bottom+m-(rb.hidden?$('#nav'):rb).getBoundingClientRect().top;if(over>0)scrollBy({top:over,behavior:calm()})} // suwaki nad licznikiem przerwy, a nie pod nim
+function nxShow(m=30){const q=document.querySelector('.set.nx'),rb=$('#rest');if(!q)return;const over=q.getBoundingClientRect().bottom+m-(rb.hidden?$('#nav'):rb).getBoundingClientRect().top;if(over>0)scrollBy({top:over,behavior:calm()})} // bieżąca seria nad licznikiem przerwy, a nie pod nim
+function askS(d,t){moveS(+d.e,+d.s);nxShow(80);const g=document.querySelector(`.set.nx .wh[data-w="${t}"]`);if(g){g.classList.remove('ask');g.getBoundingClientRect();g.classList.add('ask')}} // brakuje liczby: pole miga dwa razy
 function line(pts,fmt,proj=[]){ // pts: [{x:label,y:number,k:data}]; proj: dalszy ciąg rysowany linią przerywaną
   const W=Math.min(innerWidth,560)-32,H=150,L=38,R=10,T=12,B=24;if(pts.length<2)return'';
   const all=pts.concat(proj),ys=all.map(p=>p.y),mn=Math.min(...ys),mx=Math.max(...ys),sp=(mx-mn)||1,lo=mn-sp*.15,hi=mx+sp*.15;
@@ -233,7 +230,7 @@ function vPostep(){
   return h;
 }
 function render(){
-  $('#v').innerHTML=tab==='dieta'?vDieta():tab==='trening'?vTrening():vPostep();
+  whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():tab==='trening'?vTrening():vPostep();
   $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym],['postep','Postęp',IC.chart]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');
   tick();upBar();
 }
@@ -643,8 +640,8 @@ const A={
   start(d){const x=d.id&&S.routines[d.id],id=uid();
     S.workouts[id]={id,date:today(),start:Date.now(),name:x?x.name:'Trening',ex:x?x.ex.map(e=>mkEx(e.name,e.sets,e.reps)):[]};put('workouts',id);render();scrollTo(0,0);if(!x)A.exAdd()},
   tick(d,el){const w=active(),e=w.ex[+d.e],s=e.sets[+d.s];
-    qFlush();if(!s.done&&noKg(e.name,s.w)){moveS(+d.e,+d.s);qsShow(80);return toast('Ustaw ciężar pod serią'+(qsR(e,'w',s.w).min?'':' (0, gdy bez ciężaru)'))} // inaczej następny cel wyszedłby „masa ciała”
-    if(!s.done&&!num(s.r)){moveS(+d.e,+d.s);qsShow(80);return toast('Ustaw liczbę powtórzeń')}
+    if(!s.done&&noKg(e.name,s.w)){askS(d,'w');return toast((coarse()?'Ustaw ciężar palcem w polu kg':'Wpisz ciężar')+(isBar(e.name)?'':' (0, gdy bez ciężaru)'))} // inaczej następny cel wyszedłby „masa ciała”
+    if(!s.done&&!num(s.r)){askS(d,'r');return toast(coarse()?'Ustaw powtórzenia palcem w polu powt.':'Wpisz liczbę powtórzeń')}
     const pr=!s.done&&num(s.w)>0&&best(e.name,w.id)>0&&e1(num(s.w),num(s.r))>Math.max(best(e.name,w.id),...e.sets.filter(x=>x.done).map(x=>e1(num(x.w),num(x.r))),0)+.01;
     s.done=!s.done;if(s.done)s.t=Date.now();else delete s.t;selS=s.done?nextS(w,+d.e):{x:e,s:+d.s};
     if(s.done&&selS&&selS.x===e&&nil(e.sets[selS.s].r))e.sets[selS.s].r=s.r; // następna seria bez powtórzeń zaczyna od zrobionych przed chwilą
@@ -652,12 +649,9 @@ const A={
     if(s.done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}restLen=restFor(e.name)*1000;restEnd=Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);wake(true);if(pr)toast('Nowy rekord: '+e.name)}
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();
     if(s.done&&e.sets.every(x=>x.done)){const ni=w.ex.findIndex((x,j)=>j>+d.e&&x.sets.some(y=>!y.done)),el=ni>=0?document.querySelectorAll('.ex')[ni]:$('.fin'); // ćwiczenie skończone: następne na górę ekranu, a po ostatnim karta końca
-      if(el)el.scrollIntoView({behavior:calm(),block:ni>=0?'start':'center'})}else qsShow()},
+      if(el)el.scrollIntoView({behavior:calm(),block:ni>=0?'start':'center'})}else nxShow()},
   setSel(d){moveS(+d.e,+d.s)},
-  sStep(d){const w=active(),c=w&&curS(w);if(!c)return;const e=w.ex[c[0]],f=d.f,v=e.sets[c[1]][f],R=qsR(e,f,v),n=+d.n,x=num(v);
-    const y=(f==='w'?noKg(e.name,v):nil(v))?R.def:n>0?Math.floor(x/R.st+1e-9)*R.st+R.st:Math.ceil(x/R.st-1e-9)*R.st-R.st; // krok do najbliższej wielokrotności
-    setVal(w,c[0],c[1],f,qVal(e,f,Math.min(f==='r'?100:999,Math.max(f==='r'?1:0,y))));qSave()},
-  setAdd(d){const w=active(),e=w.ex[+d.e],l=e.sets[e.sets.length-1];if(e.sets.every(s=>s.done))selS={x:e,s:e.sets.length};e.sets.push({w:l?l.w:'',r:l?l.r:'',done:false});put('workouts',w.id);render();qsShow()},
+  setAdd(d){const w=active(),e=w.ex[+d.e],l=e.sets[e.sets.length-1];if(e.sets.every(s=>s.done))selS={x:e,s:e.sets.length};e.sets.push({w:l?l.w:'',r:l?l.r:'',done:false});put('workouts',w.id);render();nxShow()},
   setDel(d){const w=active(),e=w.ex[+d.e];e.sets.pop();put('workouts',w.id);render()},
   exAdd(){sheet('Dodaj ćwiczenie',`<input id="xn" list="exl2" placeholder="Nazwa ćwiczenia" aria-label="Nazwa ćwiczenia" autocomplete="off"><datalist id="exl2">${[...new Set([...Object.values(S.workouts).flatMap(w=>w.ex.map(e=>e.name)),...EXLIB])].map(n=>`<option value="${esc(n)}">`).join('')}</datalist><button class="btn wide" style="margin-top:12px" data-a="exSave">Dodaj</button><div class="chips">${EXLIB.slice(0,12).map(n=>`<button data-a="exQuick" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>`)},
   exQuick(d){$('#xn').value=d.n;d.e!=null?A.exSwapSave(d):A.exSave()},
@@ -856,35 +850,43 @@ document.addEventListener('pointermove',e=>{const o=rgd;if(!o||e.pointerId!==o.i
 function rgTap(b,x){const t=b.querySelector('input'),q=t.getBoundingClientRect(),d=x-(q.left+RGT/2+(t.value-t.min)/(t.max-t.min)*(q.width-RGT)),nil=t.classList.contains('nil');
   if(!nil&&Math.abs(d)<=RGT/2)return;if(!nil)t.value=+t.value+Math.sign(d)*t.step;rgOut(t,'input');rgOut(t,'change')}
 /* ---------- koło: palec w górę i w dół po liczbie ----------
-   W bieżącej serii na kilogramach i powtórzeniach leży przezroczysty chwyt (.wh). Palec w górę dokłada, w dół odejmuje po kroku ćwiczenia, nad palcem
-   kręci się bęben z sąsiednimi wartościami, a szybki ruch przewija dalej. Stuknięcie bez ruchu otwiera klawiaturę. Poza bieżącą serią palec przewija ekran.
+   W bieżącej serii na kilogramach i powtórzeniach leży przezroczysty chwyt (.wh) z sąsiednimi wartościami. Palec w górę dokłada, w dół odejmuje po kroku
+   ćwiczenia. Okienko z kręcącymi się liczbami stoi przez cały gest w jednym miejscu: nad wierszem, po stronie drugiej liczby, więc palec go nie zasłania
+   (w 1.22.3 jechało za palcem i przeskakiwało, gdy brakowało miejsca). W trakcie gestu nic na stronie się nie przesuwa: rozgrzewka zmienia tekst i trening się
+   zapisuje dopiero po oderwaniu palca, a otwarta klawiatura chowa się na końcu. Krótkie stuknięcie bez ruchu otwiera klawiaturę, przytrzymanie pokazuje okienko.
    Drgnięcie przy każdym kroku: Android ma navigator.vibrate. Safari go nie ma, ale iPhone drga, gdy palec przeciąga systemowy przełącznik (input switch)
    przez środek, więc w chwycie leży niewidoczny przełącznik i przy kroku przeskakuje na drugą stronę palca. WebKit śledzi go dopiero po ok. 0,2 s dotyku. */
-const SW='switch'in HTMLInputElement.prototype,WHP=24; // WHP: droga palca na jeden krok (px) przy spokojnym ruchu
+const SW='switch'in HTMLInputElement.prototype;
 let wd=null;
-const whSw=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'',whIn=()=>['w','r'].map(f=>`<div class="wh" data-w="${f}">${whSw()}</div>`).join('');
-const whVal=(o,n)=>r((n>0?Math.floor(o.b/o.st+1e-9)*o.st+n*o.st:n<0?Math.ceil(o.b/o.st-1e-9)*o.st+n*o.st:o.b)*100)/100; // wartość n kroków od startowej, po wielokrotnościach kroku
-const whSet=o=>{setVal(o.w,o.ei,o.si,o.f,qVal(o.e,o.f,whVal(o,o.n)));qSave();whTick(o)};
+const whSw=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'',whIn=(e,s)=>['w','r'].map(f=>{const n=whNb(e,f,s[f]);return`<div class="wh" data-w="${f}" aria-hidden="true"><i>${n[0]}</i><i>${n[1]}</i>${whSw()}</div>`}).join('');
+const whVal=(o,n)=>whAt(o.b,o.st,n),whSet=o=>{setVal(o.w,o.ei,o.si,o.f,qVal(o.e,o.f,whVal(o,o.n)));whTick(o)};
+const whPx=(run,dy)=>{const a=Math.abs(run);return run*dy<0||a<48?24:a<168?15:9}; // droga palca na krok (px): dwa pierwsze kroki spokojnie, im dalej w jedną stronę, tym gęściej, a cofnięcie znów spokojnie
 const whT=(o,e)=>Array.from(e.changedTouches).find(t=>t.identifier===o.id);
-document.addEventListener('touchstart',e=>{const g=!wd&&e.target.closest&&e.target.closest('.wh'),row=g&&g.closest('.set'),w=row&&active();if(!w)return;
-  const ei=+row.dataset.e,si=+row.dataset.s,x=w.ex[ei],s=x&&x.sets[si];if(!s)return;const f=g.dataset.w,v=s[f],R=qsR(x,f,v),none=f==='w'?noKg(x.name,v):nil(v),t=e.changedTouches[0],b=none?R.def:num(v),k=1e-9;
-  wd={g,row,w,e:x,ei,si,f,b,st:R.st,none,id:t.identifier,y:t.clientY,t:e.timeStamp,t0:performance.now(),pos:0,n:0,on:0,
-    lo:Math.ceil((f==='r'?1:0)/R.st-k)-Math.ceil(b/R.st-k),hi:Math.floor((f==='r'?100:999)/R.st+k)-Math.floor(b/R.st+k)}},{passive:true});
+document.addEventListener('touchstart',e=>{if(wd&&!Array.from(e.touches).some(t=>t.identifier===wd.id))whDrop();
+  const g=!wd&&e.target.closest&&e.target.closest('.wh'),row=g&&g.closest('.set'),w=row&&active();if(!w)return;
+  const ei=+row.dataset.e,si=+row.dataset.s,x=w.ex[ei],s=x&&x.sets[si];if(!s)return;const f=g.dataset.w,{st,none,b}=whR(x,f,s[f]),t=e.changedTouches[0],k=1e-9;
+  const o=wd={g,row,w,e:x,ei,si,f,b,st,none,id:t.identifier,y:t.clientY,t0:performance.now(),pos:0,run:0,n:0,on:0,
+    lo:Math.ceil((f==='r'?1:0)/st-k)-Math.ceil(b/st-k),hi:Math.floor(WHMX[f]/st+k)-Math.floor(b/st+k)};o.ht=setTimeout(()=>{if(wd===o&&!o.on)whOpen(o)},260)},{passive:true});
 document.addEventListener('touchmove',e=>{const o=wd,t=o&&whT(o,e);if(!t)return;let dy=o.y-t.clientY;
-  if(!o.on){if(Math.abs(dy)<6)return;dy-=Math.sign(dy)*5;o.on=1;whOpen(o);if(o.none)whSet(o)} // do 6 px to jeszcze stuknięcie
-  const sp=Math.abs(dy)/Math.max(1,e.timeStamp-o.t);o.pos=Math.min(o.hi+.35,Math.max(o.lo-.35,o.pos+dy*(1+Math.min(3,Math.max(0,sp-.5)*2.5))/WHP)); // spokojnie: krok na 24 px, szybko: do 4 razy dalej
+  if(!o.on){if(Math.abs(dy)<6)return;dy-=Math.sign(dy)*5;whOpen(o)} // do 6 px to jeszcze stuknięcie
+  o.run+=o.run*dy<0?dy*5:dy;o.pos=Math.min(o.hi+.35,Math.max(o.lo-.35,o.pos+dy/whPx(o.run,dy)));
   const n=Math.min(o.hi,Math.max(o.lo,r(o.pos)));if(n!==o.n&&Math.abs(o.pos-o.n)>.6){o.n=n;whSet(o)} // ponad pół kroku: drżący palec nie przeskakuje tam i z powrotem
-  o.y=t.clientY;o.t=e.timeStamp;whDraw(o)},{passive:true});
-const whEnd=e=>{const o=wd;if(!o||!whT(o,e))return;wd=null;clearTimeout(o.tt);
-  if(o.on){qFlush();o.pos=o.n;o.dr.classList.add('off');whDraw(o);o.in.classList.remove('dw');setTimeout(()=>o.dr.remove(),320)}
+  o.y=t.clientY;whDraw(o)},{passive:true});
+function whOpen(o){ // okienko: nad wierszem, a gdy tam brak miejsca, najwyżej pod paskiem stanu; w poziomie zaraz obok pola, od strony drugiej liczby
+  clearTimeout(o.ht);o.on=1;const q=o.g.getBoundingClientRect(),d=o.dr=document.createElement('div'),vv=window.visualViewport;
+  d.className='drum';d.setAttribute('aria-hidden','true');d.innerHTML=`<i>${o.f==='r'?'powt.':BWX.test(o.e.name)?'+kg':'kg'}</i>`+'<b></b>'.repeat(5);o.bs=d.querySelectorAll('b');
+  const st=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st'))||0;d.style.left=r(o.f==='w'?q.right+6:q.left-138)+'px';d.style.top=r(Math.max((vv?vv.offsetTop:0)+st+6,q.top-166))+'px';
+  document.body.append(d);o.in=o.row.querySelector(`input[data-f="${o.f}"]`);o.in.classList.add('dw');o.g.style.color='var(--bg)';if(o.none)whSet(o);whDraw(o)}
+function whDraw(o){o.g.style.setProperty('--wy',(o.pos*18).toFixed(1)+'px');o.bs.forEach((b,j)=>{const i=o.n+j-2,a=i-o.pos,u=Math.abs(a);b.textContent=i<o.lo||i>o.hi?'':kg(whVal(o,i));b.style.transform=`translateY(${(a*46).toFixed(1)}px) scale(${(1-.52*Math.min(1,u)).toFixed(3)})`;b.style.opacity=(j===2?1:Math.max(0,Math.min(.5,.8-.4*u))).toFixed(2)})}
+function whClose(o){ // koniec gestu: zapis, rozgrzewka do nowego ciężaru, klawiatura w dół
+  clearTimeout(o.ht);clearTimeout(o.tt);wd=null;if(!o.on)return;const a=document.activeElement;
+  o.in.classList.remove('dw');o.g.style.cssText='';put('workouts',o.w.id);if(a&&a.matches('.set input'))a.blur();if(o.f==='w')wuSet(o.e,o.ei);if(o.run&&!lsGet('fit.kolo')){lsSet('fit.kolo','1');const h=$('#whh');if(h)h.remove()}}
+function whDrop(){const o=wd;if(!o)return;whClose(o);if(o.dr)o.dr.remove()} // ekran rysuje się od nowa pod palcem albo koniec dotyku nie dotarł
+const whEnd=e=>{const o=wd;if(!o||!whT(o,e))return;whClose(o);
+  if(o.on){o.pos=o.n;o.dr.classList.add('off');whDraw(o);o.g.style.cssText='';setTimeout(()=>o.dr.remove(),320);if(!o.run&&e.cancelable)e.preventDefault()}
   else if(e.type==='touchend'&&o.row.isConnected){e.preventDefault();const i=o.row.querySelector(`input[data-f="${o.f}"]`);i.focus();i.select()} // z touchend iPhone też otwiera klawiaturę
-  if(SW)setTimeout(()=>{if(o.g.isConnected)o.g.innerHTML=whSw()})}; // świeży przełącznik na następny ruch
+  if(SW)setTimeout(()=>{const s=o.g.isConnected&&o.g.querySelector('input');if(s)s.outerHTML=whSw()})}; // świeży przełącznik na następny ruch
 document.addEventListener('touchend',whEnd,{passive:false});document.addEventListener('touchcancel',whEnd);
-function whOpen(o){const q=o.g.getBoundingClientRect(),d=o.dr=document.createElement('div');d.className='drum';d.setAttribute('aria-hidden','true');d.innerHTML=`<i>${o.f==='r'?'powt.':BWX.test(o.e.name)?'+kg':'kg'}</i>`+'<b></b>'.repeat(5);
-  d.style.left=q.left+q.width/2+'px';document.body.append(d);o.top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st'))||0)+6;o.in=o.row.querySelector(`input[data-f="${o.f}"]`);o.in.classList.add('dw')}
-function whDraw(o){const y=o.y-44-152; // bęben nad palcem, a przy górnej krawędzi obok niego
-  o.dr.style.transform=`translateY(${r(Math.max(o.top,y))}px)`;o.dr.style.marginLeft=(y>=o.top?-66:o.f==='w'?54:-186)+'px';
-  o.dr.querySelectorAll('b').forEach((b,j)=>{const i=o.n+j-2,a=i-o.pos,u=Math.abs(a);b.textContent=i<o.lo||i>o.hi?'':kg(whVal(o,i));b.style.transform=`translateY(${(a*46).toFixed(1)}px) scale(${(1-.52*Math.min(1,u)).toFixed(3)})`;b.style.opacity=Math.max(0,1-.6*u).toFixed(2)})}
 function whTick(o){ // jedno drgnięcie
   if(!SW){try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}return}
   const s=o.g.querySelector('input'),left=o.t0+230-performance.now();if(!s)return;if(left>0){o.tt=o.tt||setTimeout(()=>{o.tt=0;if(wd===o)whTick(o)},left);return}
@@ -900,18 +902,17 @@ document.addEventListener('input',e=>{
   else if(t.dataset.sl){const el=$('#'+t.dataset.sl);if(el){el.value=nbFmt(el.id,+t.value);nbSync(el,t)}}
   else if(NB[t.id])nbSync(t,t);
   else if(t.dataset.ai!=null){const x=aiRes&&aiRes.items[+t.dataset.ai];if(x){x.g=num(t.value);const el=$('#air'+t.dataset.ai);if(el)el.textContent=avTxt(av(x));aiTot()}}
-  else if(t.dataset.q){const w=active(),c=w&&curS(w);if(c){setVal(w,c[0],c[1],t.dataset.q,qVal(w.ex[c[0]],t.dataset.q,+t.value),t);qSave()}}
   else if(t.dataset.f){const w=active();if(w){setVal(w,+t.dataset.e,+t.dataset.s,t.dataset.f,t.value.replace(',','.'),t);persist()}}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
-  if(t.dataset.f){const w=active();if(w)put('workouts',w.id)}else if(t.dataset.q)qFlush();
+  if(t.dataset.f){const w=active();if(w)put('workouts',w.id)}
   else if(t.id==='pex'){pex=t.value;render()}
   else if(t.id==='aif'){aiFile=t.files&&t.files[0]||null;const im=$('#aip');if(im){if(im.src)URL.revokeObjectURL(im.src);if(aiFile){im.src=URL.createObjectURL(aiFile);im.hidden=false}else{im.removeAttribute('src');im.hidden=true}}}
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){e.target.blur();A.online()}else if(e.target.id==='code')A.codeGo()});
 let ptT=null;document.addEventListener('pointerdown',e=>{ptT=e.target},true);
-document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.f&&t.closest('.set')&&moveS(+t.dataset.e,+t.dataset.s)&&coarse()&&ptT===t)return t.blur(); // stuknięcie w inną serię: najpierw suwaki, klawiatura po drugim (strzałki nad klawiaturą jej nie chowają)
+document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.f&&t.closest('.set')&&moveS(+t.dataset.e,+t.dataset.s)&&coarse()&&ptT===t)return t.blur(); // stuknięcie w inną serię: najpierw staje się bieżąca, klawiatura po drugim (strzałki nad klawiaturą jej nie chowają)
   if(t.matches&&t.matches('input[inputmode=numeric],input[inputmode=decimal]')){t.select();setTimeout(()=>{if(document.activeElement===t)try{t.select()}catch(_){}},0)}}); // stuknięcie w liczbę zaznacza ją: nowa wartość zastępuje starą bez kasowania
 await storeReady;booted=1;closeStale();tab=active()||trainOnly()?'trening':'dieta';render();loadPromo();if(!lsGet('fit.zdr')&&!active())(isNew()?A.ob():A.zdr());if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
 if(prevV!==VER){lsSet('fit.ver',VER);if(S.savedAt&&!$('#toast').classList.contains('on'))toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')}

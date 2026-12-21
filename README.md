@@ -75,7 +75,14 @@ Ulubione: gwiazdka w górnym pasku porcji (także przy zmianie porcji z dziennik
 
 Przygotowanie: przy produktach, które trzeba upiec, ugotować, usmażyć albo podgrzać, arkusz porcji pokazuje typowy czas i temperaturę (piekarnik, airfryer, patelnia, gotowanie, mikrofala), przy mięsie i rybach także temperaturę w środku, a lista posiłków krótki dopisek z zegarem pod produktem. Wartości są w tabeli `PREP` w `core/foods.js`: wyrażenia regularne na nazwie bez polskich znaków, wygrywa pierwsze trafienie. `NOPREP` wyklucza rzeczy gotowe do jedzenia (wędliny, wędzone i konserwowe ryby, nabiał, przekąski, sosy), a `COOKED` produkty sklepowe z marką w nawiasie, które są już pieczone, gotowane albo grillowane. Open Food Facts nie ma instrukcji z opakowań, więc to wartości typowe i aplikacja tak je podpisuje. „Wpisz z opakowania” zapisuje własny sposób w `settings.prep` pod kluczem z nazwy produktu (`{m, s, d, x}`: sposób, stopnie albo moc, czas, uwagi) i on ma pierwszeństwo. Po zmianie tabeli `node tools/prep_check.js base` pokazuje dopasowania w `BASE`, a `node tools/prep_check.js off wzorzec` w `produkty.txt`.
 
-Szukanie przeszukuje po kolei: własne produkty i ostatnio jedzone rzeczy, wbudowaną listę ok. 220 typowych produktów i dań (`BASE`), a potem plik `produkty.txt`. Wielkość liter i polskie znaki nie mają znaczenia. Kod kreskowy też najpierw szuka w telefonie, więc znane produkty skanują się bez internetu.
+Szukanie przeszukuje po kolei: własne produkty i ostatnio jedzone rzeczy, wbudowaną listę ok. 220 typowych produktów i dań (`BASE`) razem z ok. 1150 podstawowymi produktami z tabel USDA (`core/podstawowe.js`), a potem plik `produkty.txt`.
+
+Podstawowe produkty (warzywa, owoce, mięso surowe i gotowane, ryby, nabiał, kasze, pieczywo, przyprawy, napoje) pochodzą z [USDA FoodData Central](https://fdc.nal.usda.gov), zbiór SR Legacy (kwiecień 2018), domena publiczna (CC0). Wybór i polskie nazwy są w `tools/usda-wybor.txt` (`fdc_id|nazwa`), a `tools/usda.py` buduje z nich `core/podstawowe.js` razem z porcjami domowymi z tabeli porcji USDA: sztuka (też mała i duża), kromka, plaster, filet, łyżka, łyżeczka, szklanka (przeliczona na 250 ml), kieliszek, butelka piwa 0,5 l. Arkusz porcji pokazuje je jako przyciski nad gramami; każde kolejne stuknięcie tego samego przycisku dodaje jeszcze jedną porcję (2 × łyżka). Te same porcje dostaje ok. 150 pozycji z `BASE` (lista `JEDN`, dopasowanie po nazwie albo przez `ALIAS` w skrypcie). Produkty z `BASE` o tej samej nazwie mają pierwszeństwo.
+
+```
+curl -sSO https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip && unzip -q FoodData_Central_sr_legacy_food_csv_2018-04.zip
+python3 tools/usda.py FoodData_Central_sr_legacy_food_csv_2018-04 > core/podstawowe.js
+``` Wielkość liter i polskie znaki nie mają znaczenia. Kod kreskowy też najpierw szuka w telefonie, więc znane produkty skanują się bez internetu.
 
 `produkty.txt` to wyciąg z [Open Food Facts](https://world.openfoodfacts.org): produkty z krajem sprzedaży Polska oraz produkty z polskim kodem kreskowym (590), których nikt nie oznaczył jako sprzedawane w Polsce, o ile nazwa nie jest w obcym języku (zrzut ma tylko nazwę w głównym języku produktu, a aplikacja online bierze polską). Wszystkie z pełnymi makro, po odsianiu wpisów, w których kalorie nie zgadzają się z białkiem, tłuszczem i węglowodanami. Zawiera informacje z Open Food Facts, udostępnione na licencji [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/); sam plik jest udostępniony na tej samej licencji. Odświeżenie:
 
@@ -177,6 +184,8 @@ node tools/wersja.js
 Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
 
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
+
+`tests/porcje.js` sprawdza podstawowe produkty z USDA (liczba, kształt, brak duplikatów, szukanie bez polskich znaków) i porcje domowe w arkuszu porcji (sztuka, drugie stuknięcie dodaje drugą, łyżka, ręczna zmiana gramów, edycja zapisanej pozycji).
 
 `tests/ustawienia.js` sprawdza zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez połączeń z Google, polskie znaki), sekcję O aplikacji (polityka prywatności z `polityka.html`, kontakt i wydawca jako pola do uzupełnienia, Zdrowie, Źródła danych i licencje z tekstami licencji), ostrzeżenie przy celu poniżej 1200 kcal i „Usuń wszystkie dane" (localStorage i IndexedDB, dane nie wracają po ponownym otwarciu).
 

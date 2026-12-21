@@ -1,0 +1,66 @@
+// Test: podstawowe produkty z tabel USDA (core/podstawowe.js) w szukaniu i porcje domowe (sztuka, łyżka, szklanka) w arkuszu porcji. Dane wymyślone.
+// 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/porcje.js [light|dark]
+let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const fs=require('fs'),path=require('path');
+const CHROME=process.env.CHROME||(fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined);
+const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
+let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
+const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const SEED={settings:{},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()};
+(async()=>{
+const scheme=process.argv[2]||'light';
+const b=await chromium.launch({...(CHROME?{executablePath:CHROME}:{}),args:['--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme,hasTouch:true});
+await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'}));
+await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({updated:D(0),sources:[],items:[]})}));
+await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(SEED));
+await ctx.addInitScript(()=>localStorage.setItem('fit.zdr','1'));
+const p=await ctx.newPage();const errs=[];
+p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
+await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
+const tap=async s=>{await p.locator(s).first().click();await p.waitForTimeout(150)};
+const items=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D(0));
+const search=async q=>{await p.fill('#q','');await p.fill('#q',q);await p.waitForTimeout(250);return p.$$eval('#fl [data-a=pick]',e=>e.map(x=>x.firstElementChild?x.firstElementChild.firstChild.textContent.trim():x.textContent.trim()))};
+
+// baza: liczba i kształt
+const base=await p.evaluate(async()=>{const m=await import(document.querySelector('script[type=module]').src.replace('ui/app.js','core/foods.js'));
+  const bad=m.BASE.filter(f=>!f.name||!(f.kcal>=0)||!(f.p>=0)||!(f.f>=0)||!(f.c>=0)||!(f.g>0));const n=new Set(m.BASE.map(f=>f.name.toLowerCase()));
+  return{n:m.BASE.length,bad:bad.map(f=>f.name).slice(0,5),dup:m.BASE.length-n.size,u:m.UNITS.size,jajko:m.unitsOf('Jajko'),mleko:m.unitsOf('mleko 2%')}});
+ok(base.n>1300,`BASE ma ${base.n} produktów (ok. 224 dawnych i ponad 1100 z USDA)`);
+ok(!base.bad.length,'każdy produkt ma kcal, makro i porcję '+base.bad.join(', '));
+ok(base.dup===0,'bez zdublowanych nazw');
+ok(base.u>1000,`porcje domowe dla ${base.u} produktów`);
+ok(base.jajko[0]&&base.jajko[0][0]==='szt.'&&base.jajko[0][1]===50,'Jajko z wbudowanej listy: sztuka 50 g '+JSON.stringify(base.jajko));
+ok(base.mleko.some(([l,g])=>l==='szklanka'&&g>250&&g<265),'Mleko 2%: szklanka 250 ml '+JSON.stringify(base.mleko));
+
+await tap('[data-a=add][data-m="0"]');
+let l=await search('kasza manna');ok(l.some(n=>/^Kasza manna/.test(n)),'szukanie znajduje nowy produkt: '+l.slice(0,3).join(', '));
+l=await search('bob');ok(l.some(n=>/^Bób/.test(n)),'szukanie bez polskich znaków (bob → Bób)');
+l=await search('banan');ok(l[0]==='Banan','Banan na górze');
+await tap('#fl [data-a=pick]');
+const chips=await p.$$eval('.uch button',e=>e.map(x=>x.textContent));
+ok(chips[0]&&/^szt\. · 118/.test(chips[0]),'przyciski porcji: '+chips.join(' | '));
+await tap('.uch button >> nth=0');ok(await p.inputValue('#g')==='118','sztuka wpisuje 118 g');
+await tap('.uch button >> nth=0');ok(await p.inputValue('#g')==='236','drugie stuknięcie: 236 g');
+ok(/2 × szt\./.test(await p.textContent('#pv')),'podgląd mówi 2 × szt.: '+await p.textContent('#pv'));
+await p.screenshot({path:path.join(OUT,'porcje-'+scheme+'.png')});
+await tap('[data-a=savePortion]');
+let it=await items();ok(it.length===1&&it[0].name==='Banan'&&Math.round(it[0].g)===236&&Math.round(it[0].kcal)===Math.round(89*2.36),'zapisane: Banan 236 g, '+Math.round(it[0].kcal)+' kcal');
+
+// produkt z USDA: łyżka i potem ręczna zmiana gramów kasuje dopisek
+await tap('[data-a=add][data-m="0"]');l=await search('oliwa z oliwek');await tap('#fl [data-a=pick]');
+const ch2=await p.$$eval('.uch button',e=>e.map(x=>x.textContent));ok(ch2.some(t=>/^łyżka · 14/.test(t)),'oliwa: łyżka 14 g ('+ch2.join(' | ')+')');
+await tap('.uch button:has-text("łyżka")');ok(/łyżka/.test(await p.textContent('#pv')),'podgląd: łyżka');
+await p.fill('#g','20');await p.dispatchEvent('#g','input');await p.waitForTimeout(100);ok(!/łyżka/.test(await p.textContent('#pv')),'po wpisaniu 20 g bez dopisku łyżka');
+await tap('[data-a=savePortion]');it=await items();ok(it.length===2&&it[1].g===20,'oliwa 20 g zapisana');
+
+// arkusz edycji pozycji też ma przyciski
+await tap('[data-a=editItem] >> nth=0').catch(()=>{});
+const ch3=await p.$$eval('.uch button',e=>e.length).catch(()=>0);ok(ch3>0,'zmiana porcji zapisanej pozycji pokazuje porcje domowe');
+await p.keyboard.press('Escape').catch(()=>{});
+// O aplikacji: podpis USDA
+const about=await p.evaluate(()=>import(document.querySelector('script[type=module]').src).then(()=>1));
+const ui=fs.readFileSync(path.join(__dirname,'..','ui','app.js'),'utf8');ok(/USDA FoodData Central/.test(ui)&&/CC0/.test(ui),'karta Źródła danych podpisuje USDA (CC0)');
+ok(!errs.length,'brak błędów w konsoli '+errs.join(' | '));
+await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0);
+})();

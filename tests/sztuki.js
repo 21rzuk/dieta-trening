@@ -50,12 +50,12 @@ ok((await txt('#gl')).toLowerCase()==='gramy na sztukę','arkusz: „Gramy na sz
 ok((await txt('#nn'))==='2'&&(await txt('#pk'))==='616 kcal'&&(await txt('#pv')).toLowerCase().includes('2 × 350 g'),'arkusz: 2 sztuki, podgląd „2 × 350 g” i 616 kcal');
 ok((await txt('#sheet .swap label')).toLowerCase()==='zamień na, te same 2 × 350 g','zamiana: „te same 2 × 350 g”');
 await tap('#sheet [data-a=nset][data-n="1"]');ok((await txt('#nn'))==='3'&&(await txt('#pk'))==='924 kcal','plus: 3 sztuki, 924 kcal');await shot('51-arkusz-sztuki');
-await tap('[data-a=savePortion]');await p.waitForTimeout(150);
+await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});await p.waitForTimeout(150);
 ok((await jn()).length===3&&await jrow().count()===1&&await s0.locator('.stk i').count()===2,'po zapisie 3 jogurty w danych, dalej jeden wiersz, dwie karty pod spodem');
 ok(new Set((await items()).map(i=>i.id)).size===(await items()).length,'nowe sztuki mają własne identyfikatory');
 
 // 3. pięć sztuk: liczba z boku, stos nie rośnie ponad cztery karty
-await jrow().click();await p.waitForSelector('#nn');await tap('#sheet [data-a=nset][data-n="1"]');await tap('#sheet [data-a=nset][data-n="1"]');await tap('[data-a=savePortion]');await p.waitForTimeout(150);
+await jrow().click();await p.waitForSelector('#nn');await tap('#sheet [data-a=nset][data-n="1"]');await tap('#sheet [data-a=nset][data-n="1"]');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});await p.waitForTimeout(150);
 ok((await jn()).length===5&&(await jrow().locator('.cnt').innerText())==='×5'&&await s0.locator('.stk i').count()===3,'5 sztuk: znaczek ×5, pod spodem trzy karty');
 ok((await jrow().locator(':scope > b').innerText())==='1540'&&await zjedzone()===await sum(),'5 sztuk: 1540 kcal i zgodna suma dnia');
 await shot('52-piec-sztuk');
@@ -64,7 +64,7 @@ await shot('52-piec-sztuk');
 await jrow().click();await p.waitForSelector('#nn');await p.fill('#g','300');await p.dispatchEvent('#g','input');
 for(let j=0;j<3;j++)await tap('#sheet [data-a=nset][data-n="-1"]');
 ok((await txt('#nn'))==='2'&&(await txt('#pk'))===Math.round(2*264)+' kcal','minus: 2 sztuki po 300 g w podglądzie');
-await tap('[data-a=savePortion]');await p.waitForTimeout(150);let J=await jn();
+await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});await p.waitForTimeout(150);let J=await jn();
 ok(J.length===2&&J.every(i=>i.g===300&&Math.round(i.kcal)===264)&&(await jrow().innerText()).replace(/\u00a0/g,' ').includes('2 × 300 g'),'po zapisie 2 sztuki, obie po 300 g');
 await jrow().click();await p.waitForSelector('#nn');await tap('#sheet [data-a=nset][data-n="-1"]');await tap('#sheet [data-a=nset][data-n="-1"]');
 ok((await txt('#nn'))==='1'&&(await txt('#gl')).toLowerCase()==='ilość w gramach','minus nie schodzi poniżej 1 sztuki, napis wraca na „Ilość w gramach”');await tap('[data-a=close]');
@@ -87,7 +87,7 @@ await p.locator('#fl [data-a=pick]',{hasText:'Jajko'}).first().click();await p.w
 ok((await txt('#nn'))==='1'&&(await txt('#gl')).toLowerCase()==='ilość w gramach','nowy produkt: 1 sztuka, „Ilość w gramach”');
 await tap('#sheet [data-a=nset][data-n="1"]');await tap('#sheet [data-a=nset][data-n="1"]');
 const g1=Number(await p.inputValue('#g'));ok((await txt('#pv')).toLowerCase().includes('3 × '+g1+' g'),'podgląd: 3 × '+g1+' g');
-await tap('[data-a=savePortion]');await p.waitForTimeout(150);
+await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});await p.waitForTimeout(150);
 const eg=(await items()).filter(i=>i.meal===2&&i.name==='Jajko');const er=sec(2).locator('[data-a=editItem]',{hasText:'Jajko'});
 ok(eg.length===3&&await er.count()===1&&(await er.innerText()).replace(/\u00a0/g,' ').includes('3 × '+g1+' g')&&await sec(2).locator('.stk i').count()===2,'Kolacja: 3 jajka jednym zapisem, jeden wiersz „3 ×”');
 

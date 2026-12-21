@@ -49,17 +49,19 @@ const tap=s=>p.locator(s).first().click();
 const items=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']).days);
 await shot('01-empty');
 // 1. produkt z wbudowanej bazy
-await tap('[data-a=add][data-m="0"]');await p.fill('#q','jaj');await tap('[data-a=pick]');await p.fill('#g','168');await tap('[data-a=savePortion]');
+await tap('[data-a=add][data-m="0"]');await p.fill('#q','jaj');await tap('[data-a=pick]');await p.fill('#g','168');await tap('[data-a=savePortion]');await p.waitForTimeout(150);
+ok((await p.locator('#sheet .top h2').textContent())==='Dodaj do: Śniadanie'&&await p.evaluate(()=>document.activeElement&&document.activeElement.id)==='q'&&(await p.locator('#toast').textContent()).includes('Dodano: ')&&Object.values(await items()).reduce((a,d)=>a+d.items.length,0)===1,'po dodaniu arkusz „Dodaj” zostaje otwarty z polem szukania, z komunikatem i cofnięciem');
+await tap('#sheet [data-a=close]');
 // 2. baza online
 await tap('[data-a=add][data-m="3"]');await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=4,null,{timeout:15000});
 ok(/Open Food Facts/.test(await p.locator('#on').innerText()),'duża baza produktów w telefonie podpowiada produkty ze sklepów');await shot('02-search');await tap('[data-a=online]');await p.waitForSelector('[data-o]');await shot('03-online');
 ok(await p.locator('[data-o]').count()===2,'online: 2 produkty z wartościami, 1 odrzucony');
-await p.locator('[data-o]').first().click();ok((await p.inputValue('#g'))==='150','online: porcja z bazy 150 g');await tap('[data-a=savePortion]');
+await p.locator('[data-o]').first().click();ok((await p.inputValue('#g'))==='150','online: porcja z bazy 150 g');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
 await tap('[data-a=add][data-m="3"]');await p.fill('#q','blokada');await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).replace(/\u00a0/g,' ').includes('ogranicza'),'online: odmowa serwera pokazana wprost');await tap('[data-a=close]');
 // 3. skaner z kamery
 await tap('[data-a=add][data-m="0"]');await tap('[data-a=scan]');await p.waitForTimeout(250);await shot('04-scan');
 await p.waitForSelector('#g',{timeout:20000});ok((await p.locator('#sheet h2').innerText()).replace(/\u00a0/g,' ').length>2&&!offCalls.some(c=>c.includes('5900512300108')),'skaner: kod z kamery rozpoznany i znaleziony w bazie w telefonie, bez internetu');await shot('05-scanned');
-await p.fill('#g','250');await tap('[data-a=savePortion]');
+await p.fill('#g','250');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
 // 3b. czytnik z folderu vendor się nie wczytał: komunikat i pole na cyfry, bez zapasowego CDN (jsDelivr usunięty w 1.18.2)
 {const cr=await b.newContext({viewport:{width:390,height:844},colorScheme:scheme,hasTouch:true,permissions:['camera'],serviceWorkers:'block'});
   await cr.addInitScript(()=>localStorage.setItem('fit.zdr','1'));let cdn=0;
@@ -82,9 +84,9 @@ await pc.screenshot({path:`${OUT}/${scheme}-06a-nocam.png`});ok(await pc.locator
 await pc.fill('#code','29000000000123');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');ok((await pc.locator('#sheet h2').textContent()).replace(/\u00a0/g,' ').includes('Mleko'),'kod spoza bazy w telefonie znaleziony w bazie online');await tapc('[data-a=close]');
 await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=scan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
 await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('[data-a=newFood]');await pc.screenshot({path:`${OUT}/${scheme}-06-unknown.png`});
-await tapc('[data-a=newFood]');await pc.fill('#fn','Pierogi domowe');await pc.fill('#fk','190');await pc.fill('#fp','6');await pc.fill('#ff','5');await pc.fill('#fc','30');await pc.fill('#fg','250');await tapc('[data-a=saveFood]');await tapc('[data-a=savePortion]');
+await tapc('[data-a=newFood]');await pc.fill('#fn','Pierogi domowe');await pc.fill('#fk','190');await pc.fill('#fp','6');await pc.fill('#ff','5');await pc.fill('#fc','30');await pc.fill('#fg','250');await tapc('[data-a=saveFood]');await tapc('[data-a=savePortion]');await pc.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
 const n0=offCalls.length;await tapc('[data-a=add][data-m="2"]');await tapc('[data-a=scan]');await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');
-ok(offCalls.length===n0&&(await pc.locator('#sheet h2').textContent()).replace(/\u00a0/g,' ').includes('Pierogi'),'kod własnego produktu znaleziony w telefonie bez internetu');await tapc('[data-a=savePortion]');
+ok(offCalls.length===n0&&(await pc.locator('#sheet h2').textContent()).replace(/\u00a0/g,' ').includes('Pierogi'),'kod własnego produktu znaleziony w telefonie bez internetu');await tapc('[data-a=savePortion]');await pc.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
 await bc.close();
 await p.waitForTimeout(2800);await shot('07-diet');
 let d=await items();const today=Object.keys(d)[0];ok(d[today].items.length===3,'3 pozycje w dzienniku: '+d[today].items.map(i=>i.name).join(', '));
@@ -131,7 +133,7 @@ const nbs=x=>String(x).replace(/\u00a0/g,' '),CH='Pierś z kurczaka surowa',chRo
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','pierś z kurczaka surowa');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
 await p.locator('#fl [data-a=pick]',{hasText:CH}).first().click();await p.waitForSelector('#g');const pt=nbs(await p.locator('#sheet .prep').textContent());
 ok(pt.includes('Przygotowanie')&&pt.includes('Piekarnik · 200°C · 20–25 min')&&pt.includes('Patelnia · średni ogień')&&pt.includes('W środku min. 74°C')&&pt.includes('na opakowaniu może być inaczej'),'przy surowej piersi z kurczaka typowy czas i temperatura (piekarnik, patelnia, airfryer) i temperatura w środku');await shot('07g-prep');
-await p.fill('#g','200');await tap('[data-a=savePortion]');await p.waitForTimeout(150);
+await p.fill('#g','200');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});await p.waitForTimeout(150);
 ok(nbs(await chRow().locator('small.prt').textContent())==='Piekarnik 200°C · 20–25 min','w liście posiłków pod produktem krótko: Piekarnik 200°C · 20–25 min');await shot('07h-prep-row');
 await chRow().click();await tap('#sheet .prep [data-a=prepEdit]');await tap('#sheet [data-a=pmeth][data-n=Airfryer]');await p.fill('#pst','190');await p.fill('#pdt','18');await p.fill('#pxt','obrócić w połowie');await shot('07i-prep-edit');await tap('[data-a=prepSave]');await p.waitForTimeout(150);
 const pown=await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage['fit.v1']).settings.prep));

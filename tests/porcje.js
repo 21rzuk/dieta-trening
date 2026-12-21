@@ -44,7 +44,7 @@ await tap('.uch button >> nth=0');ok(await p.inputValue('#g')==='118','sztuka wp
 await tap('.uch button >> nth=0');ok(await p.inputValue('#g')==='236','drugie stuknięcie: 236 g');
 ok(/2 × szt\./.test(await p.textContent('#pv')),'podgląd mówi 2 × szt.: '+await p.textContent('#pv'));
 await p.screenshot({path:path.join(OUT,'porcje-'+scheme+'.png')});
-await tap('[data-a=savePortion]');
+await tap('[data-a=savePortion]');await tap('#sheet [data-a=close]');
 let it=await items();ok(it.length===1&&it[0].name==='Banan'&&Math.round(it[0].g)===236&&Math.round(it[0].kcal)===Math.round(89*2.36),'zapisane: Banan 236 g, '+Math.round(it[0].kcal)+' kcal');
 
 // produkt z USDA: łyżka i potem ręczna zmiana gramów kasuje dopisek
@@ -52,7 +52,7 @@ await tap('[data-a=add][data-m="0"]');l=await search('oliwa z oliwek');await tap
 const ch2=await p.$$eval('.uch button',e=>e.map(x=>x.textContent));ok(ch2.some(t=>/^łyżka · 14/.test(t)),'oliwa: łyżka 14 g ('+ch2.join(' | ')+')');
 await tap('.uch button:has-text("łyżka")');ok(/łyżka/.test(await p.textContent('#pv')),'podgląd: łyżka');
 await p.fill('#g','20');await p.dispatchEvent('#g','input');await p.waitForTimeout(100);ok(!/łyżka/.test(await p.textContent('#pv')),'po wpisaniu 20 g bez dopisku łyżka');
-await tap('[data-a=savePortion]');it=await items();ok(it.length===2&&it[1].g===20,'oliwa 20 g zapisana');
+await tap('[data-a=savePortion]');await tap('#sheet [data-a=close]');it=await items();ok(it.length===2&&it[1].g===20,'oliwa 20 g zapisana');
 
 // arkusz edycji pozycji też ma przyciski
 await tap('[data-a=editItem] >> nth=0').catch(()=>{});

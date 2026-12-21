@@ -110,11 +110,11 @@ label{display:block;font:700 13px var(--cond);color:var(--mut);margin:12px 0 5px
 .ex p{font-size:13px;color:var(--mut);margin:4px 0 8px}
 .set{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 48px;gap:8px;align-items:center;margin-bottom:6px}
 .set>span,.sn{text-align:center;color:var(--mut);font:400 19px Anton,"Barlow Condensed",sans-serif}
-.set input{text-align:center;font:400 21px Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em;padding:6px;border-width:1.5px}.set input::placeholder{font:500 14px Barlow,sans-serif;color:var(--mut);letter-spacing:0}
+.set>input{text-align:center;font:400 21px Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em;padding:6px;border-width:1.5px}.set>input::placeholder{font:500 14px Barlow,sans-serif;color:var(--mut);letter-spacing:0}
 .set .ok{height:48px;border-radius:4px;border:1.5px solid var(--ink);background:var(--card);display:grid;place-items:center}
 .set .ok svg{width:22px;height:22px;fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:square;stroke-linejoin:miter}
 .set.done .ok{background:var(--ink);border-color:var(--ink)}.set.done .ok svg{stroke:var(--bg)}
-.set.done input{background:transparent;border-color:transparent}
+.set.done>input{background:transparent;border-color:transparent}
 .sethead{font:700 12px var(--cond);color:var(--mut);margin-bottom:2px;text-transform:uppercase;letter-spacing:.1em}
 .sethead span{font:inherit;color:inherit}
 .ex p.up{color:var(--ink);font-weight:700;border-left:4px solid var(--ink);padding-left:8px}
@@ -261,7 +261,18 @@ details.chg summary::-webkit-details-marker{display:none}
 .qs{margin:0 0 14px;padding-top:4px}.ql{display:flex;align-items:flex-end;gap:10px}.ql+.ql{margin-top:4px}.ql .rg{flex:1;min-width:0}.ql input[type=range]{height:44px}
 .ql span{display:block;font:700 12px/14px var(--cond);color:var(--mut);text-transform:uppercase;letter-spacing:.1em;text-align:center}
 .ql input.nil::-webkit-slider-thumb{background:var(--card)}.ql input.nil::-moz-range-thumb{background:var(--card)}
-.set.nx input{font-size:25px}.sn{height:48px}
+.set.nx>input{font-size:27px;height:56px}.sn{height:48px}
+/* koło na liczbach bieżącej serii: przezroczysty chwyt i bęben nad palcem */
+.set.nx>*{grid-row:1}.set.nx>.sn{grid-column:1}.set.nx>:is([data-f=w],[data-w=w]){grid-column:2}.set.nx>:is([data-f=r],[data-w=r]){grid-column:3}.set.nx>.ok{grid-column:4}
+.wh{position:relative;z-index:1;align-self:stretch;overflow:hidden;touch-action:none;cursor:ns-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wh input{all:revert;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;touch-action:none}
+.wh::after{content:"";position:absolute;right:9px;top:50%;width:10px;height:22px;margin-top:-11px;background:var(--mut);clip-path:polygon(50% 0,100% 32%,0 32%,50% 0,50% 100%,0 68%,100% 68%,50% 100%);pointer-events:none}
+.set.nx>input.dw{background:var(--ink);color:var(--bg)}
+.drum{position:fixed;top:0;z-index:19;width:132px;height:156px;margin-left:-66px;background:var(--ink);color:var(--bg);border:2px solid var(--bg);border-radius:6px;box-shadow:3px 3px 0 var(--ink);overflow:hidden;pointer-events:none;will-change:transform;animation:dri .1s;transition:margin-left .12s}
+@keyframes dri{from{opacity:0}}.drum.off{opacity:0;transition:opacity .16s .12s}.drum.off b{transition:transform .12s}
+.drum i{position:absolute;inset:0 0 auto;z-index:1;padding:7px 0 3px;background:var(--ink);text-align:center;font:700 12px/14px var(--cond);text-transform:uppercase;letter-spacing:.1em}
+.drum b{position:absolute;inset:50% 0 auto;height:52px;margin-top:-17px;display:grid;place-items:center;font:400 44px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.01em}
+.drum::before{content:"";position:absolute;inset:50% 14px auto;height:54px;margin-top:-18px;border-block:1.5px solid;opacity:.4}
 </style>
 </head>
 <body>
@@ -271,6 +282,6 @@ details.chg summary::-webkit-details-marker{display:none}
 <nav id="nav"></nav>
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>
-<script type="module" src="ui/app.js?v=1.22.2"></script>
+<script type="module" src="ui/app.js?v=1.22.3"></script>
 </body>
 </html>

@@ -51,7 +51,7 @@ const pv=nbs(await p.locator('#sheet .doc').textContent());
 ok((await title())==='polityka prywatności'&&pv.includes('Polityka prywatności aplikacji')&&pv.includes('Open Food Facts')&&pv.includes('Profil do celu')&&pv.includes('Usuń wszystkie dane')&&await p.locator('#sheet .doc script').count()===0,'polityka prywatności w aplikacji (z pliku polityka.html), z profilem do celu i usuwaniem danych');
 ok(await p.locator('#sheet .doc table').count()>=2&&await p.locator('#sheet .doc h2').count()>=13,'polityka: tabele i punkty');
 // punkt 3: usługi jako lista (nie szeroka tabela) i nic nie wystaje poza ekran telefonu
-ok(await p.locator('#sheet .doc li',{hasText:'Open Food Facts, stowarzyszenie'}).count()===1&&await p.locator('#sheet .doc li',{hasText:'GitHub Pages'}).count()===1,'polityka: usługi z punktu 3 jako lista');
+ok(await p.locator('#sheet .doc li',{hasText:'Open Food Facts, stowarzyszenie'}).count()===1&&await p.locator('#sheet .doc li',{hasText:'GitHub Pages'}).count()===1&&!(await p.locator('#sheet .doc').innerText()).includes('jsDelivr'),'polityka: usługi z punktu 3 jako lista, bez jsDelivr');
 ok(await p.evaluate(()=>{const d=document.querySelector('#sheet .doc');return[...d.querySelectorAll('.tw,table,p,li')].every(e=>e.scrollWidth<=e.clientWidth+1)&&d.scrollWidth<=d.clientWidth+1}),'polityka: nic nie wystaje w poziomie na telefonie');
 await shot('44-polityka');
 await tap('#sheet .top [data-a=settings]');await p.waitForTimeout(150);ok((await title())==='o aplikacji','Wróć z polityki do O aplikacji');

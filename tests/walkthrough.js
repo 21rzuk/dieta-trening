@@ -60,6 +60,15 @@ await tap('[data-a=add][data-m="3"]');await p.fill('#q','blokada');await tap('[d
 await tap('[data-a=add][data-m="0"]');await tap('[data-a=scan]');await p.waitForTimeout(250);await shot('04-scan');
 await p.waitForSelector('#g',{timeout:20000});ok((await p.locator('#sheet h2').innerText()).replace(/\u00a0/g,' ').length>2&&!offCalls.some(c=>c.includes('5900512300108')),'skaner: kod z kamery rozpoznany i znaleziony w bazie w telefonie, bez internetu');await shot('05-scanned');
 await p.fill('#g','250');await tap('[data-a=savePortion]');
+// 3b. czytnik z folderu vendor się nie wczytał: komunikat i pole na cyfry, bez zapasowego CDN (jsDelivr usunięty w 1.18.2)
+{const cr=await b.newContext({viewport:{width:390,height:844},colorScheme:scheme,hasTouch:true,permissions:['camera'],serviceWorkers:'block'});
+  await cr.addInitScript(()=>localStorage.setItem('fit.zdr','1'));let cdn=0;
+  await cr.route(u=>/jsdelivr/.test(u.hostname),r=>{cdn++;r.abort()});await cr.route(u=>u.pathname.endsWith('/vendor/barcode-detector.js'),r=>r.abort());
+  const pr=await cr.newPage();pr.on('pageerror',e=>errs.push('PAGEERRR '+e.message));await pr.goto(URL0);
+  await pr.locator('[data-a=add][data-m="0"]').first().click();await pr.locator('[data-a=scan]').first().click();
+  await pr.waitForFunction(()=>/nie załadował/.test(document.querySelector('#scst').textContent),null,{timeout:15000});
+  ok(cdn===0&&await pr.locator('.cam').isHidden()&&await pr.locator('#code').count()===1,'czytnik kodów się nie wczytał: komunikat i pole na cyfry, bez zapasowego CDN');
+  await cr.close()}
 // 4. przeglądarka bez aparatu: komunikat, kod wpisany ręcznie, nieznany kod -> własny produkt -> drugi raz znajduje lokalnie
 const bc=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']});
 const cc=await bc.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme,hasTouch:true});

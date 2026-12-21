@@ -1,12 +1,13 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.22.5';
-import {DEF,KINDS,MEALS,S,active,adopt,day,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.22.5';
-import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,typoAlts,unitsOf,vocab,when} from '../core/foods.js?v=1.22.5';
-import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,noKg,oddW,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.22.5';
-import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.22.5';
-import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.22.5';
-import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.22.5';
+import {ago,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.23.0';
+import {DEF,KINDS,MEALS,S,active,adopt,blank,day,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.23.0';
+import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,typoAlts,unitsOf,vocab,when} from '../core/foods.js?v=1.23.0';
+import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,noKg,oddW,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.23.0';
+import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.23.0';
+import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.23.0';
+import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz} from '../core/paragon.js?v=1.23.0';
+import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.23.0';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IC={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
@@ -14,7 +15,7 @@ const IC={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy=
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.22.5';
+const VER='1.23.0';
 // zastrzeżenie zdrowotne: raz przy pierwszym uruchomieniu (potwierdzenie w localStorage fit.zdr, poza kopią) i na stałe w Ustawieniach
 const ZDR=['Aplikacja pomaga zapisywać jedzenie i treningi. Nie jest poradą medyczną ani dietetyczną i nie zastąpi lekarza, dietetyka ani trenera.',
   'Przed zmianą diety albo rozpoczęciem treningu skonsultuj się z lekarzem, zwłaszcza przy chorobach, w ciąży i po urazach.',
@@ -53,7 +54,7 @@ function closeStale(){ // trening bez ruchu od 4 godzin (zapomniane Zakończ): z
   toast('Zapisany niezakończony trening '+w.name+(la?', ostatnia seria '+ago(la):' z '+dshort(w.date)),back)}
 let tT;function toast(msg,undo){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.onclick=()=>{undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),undo?6000:2600)}
 function sheet(title,html,extra,back,cls){stopScan();$('#sheet').className=cls||'';$('#sheet').innerHTML=`<div class="top">${back!=null?`<button class="ib" data-a="settings"${back?` data-s="${back}"`:''} aria-label="Wróć">${IC.l}</button>`:''}<h2>${esc(title)}</h2>${extra||''}<button class="ib" data-a="close" aria-label="Zamknij">${IC.x}</button></div>`+html;$('#shade').classList.add('on');$('#sheet').scrollTop=0;$('#toast').classList.remove('on')}
-const close=()=>{stopScan();swapItem=null;$('#shade').classList.remove('on');$('#sheet').innerHTML='';$('#sheet').className=''};
+const close=()=>{stopScan();swapItem=null;parItem=null;$('#shade').classList.remove('on');$('#sheet').innerHTML='';$('#sheet').className=''};
 
 /* ---------- widoki ---------- */
 function head(plain){return`<div class="band${plain?' plain':''}"><div class="bar"><button class="ib" data-a="day" data-n="-1" aria-label="Poprzedni dzień">${IC.l}</button><h1 data-a="today">${esc(dlabel(cur))}<small>${dshort(cur)}${cur===today()?'':' · wróć do dziś'}</small></h1><button class="ib" data-a="day" data-n="1" aria-label="Następny dzień">${IC.r}</button><button class="ib" data-a="settings" aria-label="Ustawienia">${IC.gear}</button></div>`}
@@ -274,7 +275,7 @@ async function upCheck(force){
     else{up.dl=v;upDraw();if(await upGet(v)){up.v=v;up.dl=''}else up.at=0}
   }catch(e){up.err=1}
   up.busy=0;upDraw();upAuto()}
-function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&&!$('#shade').classList.contains('on'))upGo()}
+function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&&!par&&!$('#shade').classList.contains('on'))upGo()} // par: niedokończone sprawdzanie paragonu jest tylko w pamięci strony
 function upGo(){lsSet('fit.upd',up.v);flushNow();location.reload()}
 function upBar(){const on=!!up.v&&!active();$('#upd').hidden=!on;document.body.classList.toggle('upd',on)}
 function upDraw(){upBar();const c=$('#verc');if(c)c.innerHTML=verCard()}
@@ -331,7 +332,7 @@ function tpls(meal){ // [{k, it, label}]: najpierw ostatni skład tego posiłku,
   const l=[...m.values()];if(!l.length)return[];
   const b=l.slice(1).filter(x=>x.n>=2).sort((x,y)=>y.n-x.n)[0];
   return[l[0],...(b?[b]:[])].map(x=>({...x,label:'J'+jak(x.k).slice(1)}))}
-let swapAlts=[],swapItem=null;
+let swapAlts=[],swapItem=null,parItem=null; // parItem: linia paragonu, dla której szukam produktu ręcznie
 function swapBlock(i){swapAlts=foodAlts(i);
   const n=grpOf(i).length;return`<div class="swap"><label>Zamień na, te same ${n>1?n+' × ':''}${r(i.g)} g</label><div class="chips">${swapAlts.map((a,j)=>`<button data-a="swapTo" data-j="${j}">${esc(short(a.name))}</button>`).join('')}<button class="more" data-a="swapAny">Szukaj innego</button></div></div>`}
 function doSwap(i,f){ // ta sama gramatura, makro z nowego produktu, przy kilku sztukach wszystkie; Cofnij przywraca poprzedni
@@ -344,8 +345,11 @@ function prepCard(n){const p=prepFor(n);
 let pmeth='Piekarnik';
 const prepShow=()=>{const c=$('#sheet .prep');if(c)c.scrollIntoView({block:'nearest'})};
 const favBtn=name=>{const on=isFav(name);return`<button class="ib fav" data-a="fav" aria-pressed="${on}" aria-label="${on?'Usuń z ulubionych':'Dodaj do ulubionych'}">${IC.star}</button>`};
-const rowFood=(f,i,o)=>{const pm=promoFor(f.name),b=`<div>${f.fav?IC.st:''}${esc(f.name)}<small>${r(f.kcal)} kcal · B ${d1(f.p)} · T ${d1(f.f)} · W ${d1(f.c)} na 100 g${f.src&&!o?' · '+(f.rc?'ostatnio '+r(f.g)+'\u00a0g':f.fav?'porcja '+r(f.g)+'\u00a0g':f.src):''}</small>${pm?`<small class="hot">Promocja: ${esc(pm.s)}, ${zl(pm.pr)} za ${esc(pm.u)}, ${when(pm)}</small>`:''}</div>`;
-  return(f.rc||f.fav)&&!o?`<div class="row qa"><button class="qx" data-a="pick" data-i="${i}">${b}</button><button class="ib qadd" data-a="quick" data-i="${i}" aria-label="Dodaj od razu ${r(f.g)} g">${IC.plus}</button></div>`
+const kiedyK=d=>d>=today()?'dziś':d===shift(today(),-1)?'wczoraj':dshort(d);
+const rowFood=(f,i,o)=>{const pm=promoFor(f.name),g=f.g||100,
+  opis=f.kup&&!f.szuk?`${r(g)}\u00a0g · ${r(f.kcal*g/100)} kcal · B ${r(f.p*g/100)} · kupione ${kiedyK(f.d)}`:`${r(f.kcal)} kcal · B ${d1(f.p)} · T ${d1(f.f)} · W ${d1(f.c)} na 100 g${f.src&&!o?' · '+(f.kup?'porcja '+r(g)+'\u00a0g':f.rc?'ostatnio '+r(f.g)+'\u00a0g':f.fav?'porcja '+r(f.g)+'\u00a0g':f.src):''}`,
+  b=`<div>${f.fav?IC.st:''}${esc(f.name)}${f.kup&&f.szuk?' <i class="kup">Kupione</i>':''}<small>${opis}</small>${pm?`<small class="hot">Promocja: ${esc(pm.s)}, ${zl(pm.pr)} za ${esc(pm.u)}, ${when(pm)}</small>`:''}</div>`;
+  return(f.rc||f.fav||f.kup)&&!o?`<div class="row qa"><button class="qx" data-a="pick" data-i="${i}">${b}</button><button class="ib qadd" data-a="quick" data-i="${i}" aria-label="Dodaj od razu ${r(f.g)} g">${IC.plus}</button></div>`
     :`<button class="row" data-a="pick" data-i="${i}"${o?' data-o="1"':''}>${b}</button>`};
 let voc=null,vocDB=0;
 function findTypo(ws,mine,find){ // nic nie znaleziono: słowa bez trafień zamieniamy na podobne, a gdy to nie pomoże, wszystkie
@@ -356,20 +360,42 @@ function findTypo(ws,mine,find){ // nic nie znaleziono: słowa bez trafień zami
   if(!ws.some((w,i)=>al[i].length))return[];
   const l=go(false);return l.length?l:go(true);
 }
+const skanTab=k=>`<div class="chips skt">${[['kod','Kod kreskowy'],['paragon','Paragon']].map(([a,t])=>`<button data-a="skan" data-k="${a}" aria-pressed="${a===k}">${t}</button>`).join('')}</div>`;
+let kupAll=0; // „Pokaż wszystkie” w „Kupione ostatnio”
 function flist(){
   const raw=($('#q')?.value||'').trim(),q=nz(raw),ws=q.split(/\s+/).filter(Boolean),rc=recents(addMeal),own=Object.values(S.foods).map(f=>({...f,src:'moje',own:1}));
-  const fv=favList(rc);
+  const fv=favList(rc),kup=parItem?[]:kupLista(addMeal).map(f=>({...f,fav:isFav(f.name)?1:0,szuk:q?1:0})),nk=q?0:kup.length>10&&!kupAll?8:kup.length; // kupione z paragonu: pierwsza grupa, przy szukaniu na początku
   const find=(hit,first)=>{const seen=new Set,pick=l=>l.filter(f=>{const n=nz(f.name);if(seen.has(n))return false;seen.add(n);return!q||hit(n)});
-  let all=q?pick([...fv,...own,...rc]).sort((a,b)=>(b.fav||0)-(a.fav||0)||first(a)-first(b)).concat(pick(BASE).sort((a,b)=>first(a)-first(b))):pick([...fv,...rc.slice(0,12),...own]);
+  let all=q?pick([...kup,...fv,...own,...rc]).sort((a,b)=>(b.kup||0)-(a.kup||0)||(b.fav||0)-(a.fav||0)||first(a)-first(b)).concat(pick(BASE).sort((a,b)=>first(a)-first(b))):pick([...kup.slice(0,nk),...fv,...rc.slice(0,12),...own]);
   if(q&&DB){const more=[];for(const f of DB.L){if(more.length>=40)break;if(hit(f.n)&&!seen.has(f.n)){seen.add(f.n);more.push(f)}}all=all.concat(more.sort((a,b)=>first(a)-first(b)))}
   return all.slice(0,60)};
   cand=find(n=>ws.every(w=>n.includes(w)),f=>nz(f.name).startsWith(q)?0:1);
-  const typo=q&&!cand.length&&(DB||!dbP);if(typo)cand=findTypo(ws,[...fv,...own,...rc].map(f=>nz(f.name)),find);
-  const fromDB=q&&cand.some(f=>f.n),nf=q?0:cand.filter(f=>f.fav).length,rows=(a,b)=>cand.slice(a,b).map((f,j)=>rowFood(f,a+j)).join('');
-  $('#fl').innerHTML=nf?`<p class="fh">Ulubione</p><div class="card">${rows(0,nf)}</div>${cand.length>nf?`<p class="fh">Ostatnio jedzone</p><div class="card">${rows(nf,cand.length)}</div>`:''}`
+  const typo=q&&!cand.length&&(DB||!dbP);if(typo)cand=findTypo(ws,[...kup,...fv,...own,...rc].map(f=>nz(f.name)),find);
+  const fromDB=q&&cand.some(f=>f.n),nf=q?0:nk+cand.slice(nk).filter(f=>f.fav).length,rows=(a,b)=>cand.slice(a,b).map((f,j)=>rowFood(f,a+j)).join('');
+  $('#fl').innerHTML=nf?(nk?`<p class="fh">Kupione ostatnio</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Pokaż wszystkie (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Ulubione</p><div class="card">${rows(nk,nf)}</div>`:'')+`${cand.length>nf?`<p class="fh">Ostatnio jedzone</p><div class="card">${rows(nf,cand.length)}</div>`:''}`
     :cand.length?(q||fv.length?'':`<p class="cap fhint">Stuknij produkt i gwiazdkę obok jego nazwy, a trafi do ulubionych na górze tej listy.</p>`)+(typo?`<p class="cap fhint">Nic nie pasuje dokładnie. Podobne nazwy:</p>`:'')+`<div class="card">${rows(0,cand.length)}</div>`:`<div class="card"><div class="empty">${q?(DB?'Nie mam tego w telefonie. Poszukaj w bazie online albo zeskanuj kod kreskowy.':'<span class="spin"></span> Wczytuję bazę produktów'):'Zacznij pisać nazwę produktu. Tu pojawią się też ulubione i ostatnio jedzone rzeczy.'}</div></div>`;
   $('#on').innerHTML=(raw.length>1?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Część wyników pochodzi z bazy Open Food Facts (licencja ODbL). Porównaj wartości z etykietą.</p>`:'');
 }
+/* ---------- paragon: wklejony tekst → sprawdzenie → „Kupione ostatnio” ----------
+   par: niedokończone sprawdzanie, zostaje w pamięci po zamknięciu arkusza (nie trafia do zapisu). Wiersze nie zmieniają miejsca po stuknięciu. */
+let par=null; // {L: linie ze sprawdz(), d: data zakupów, open: rozwinięta linia, pom: rozwinięte pominięte}
+const parIle=()=>new Set(par.L.filter(l=>l.c>=0&&l.c!==null).map(l=>nz(l.m[l.c].name))).size;
+function parRow(l,i){const f=l.c>=0&&l.c!==null?l.m[l.c]:null,open=l.sek==='spr'||par.open===i,mi=f?r(f.kcal)+' kcal na 100 g':l.c===-1?'Pominięte':'Wybierz produkt';
+  const chips=open?`<div class="chips prc">${l.m.map((x,j)=>`<button data-a="parSet" data-i="${i}" data-j="${j}" aria-pressed="${l.c===j}">${esc(short(x.name))} <small>${r(x.kcal)}</small></button>`).join('')}<button class="more" data-a="parFind" data-i="${i}">Szukaj</button><button class="more" data-a="parSet" data-i="${i}" data-j="-1" aria-pressed="${l.c===-1}">Pomiń</button></div>`:'';
+  const t=`<div>${esc(f?f.name:l.n)}<small>${f?esc(l.n)+' · ':''}${mi}</small></div>`;
+  return`<div class="prw${l.c===-1?' off':''}" id="pr${i}">${l.sek==='spr'?`<div class="row">${t}</div>`:`<button class="row" data-a="parOpen" data-i="${i}" aria-expanded="${open}">${t}<em>${open?'Zwiń':'Zmień'}</em></button>`}${chips}</div>`}
+function parBtn(){const n=parIle(),b=$('#parok');if(b){b.textContent=n?`Dodaj do kupionych (${n})`:'Nic nie wybrano';b.disabled=!n}}
+function parShow(top){if(!par)return A.skan();const sh=$('#sheet'),y=top==null?sh.scrollTop:top,G=k=>par.L.map((l,i)=>l.sek===k?parRow(l,i):'').join(''),np=par.L.filter(l=>l.sek==='pom').length,spr=G('spr'),ok=G('ok');
+  sheet('Sprawdź zakupy',`${spr?`<p class="fh">Do sprawdzenia</p><div class="card">${spr}</div>`:''}${ok?`<p class="fh">Rozpoznane</p><div class="card">${ok}</div>`:''}${np?`<button class="btn ghost wide" data-a="parPom" aria-expanded="${!!par.pom}">Pominięte: ${np}</button>${par.pom?`<div class="card">${G('pom')}</div>`:''}`:''}<button class="btn ghost wide" data-a="skan" data-k="paragon">Dołóż kolejny paragon</button><div class="prs"><button class="btn wide" id="parok" data-a="parAdd"></button></div>`,'',null,'par');
+  parBtn();sh.scrollTop=y}
+const parDraw=i=>{const el=$('#pr'+i);if(el)el.outerHTML=parRow(par.L[i],i);parBtn()};
+function parPick(f){const i=parItem.i;parItem=null;if(!par||!par.L[i])return close();const l=par.L[i],k=l.m.findIndex(x=>nz(x.name)===nz(f.name));
+  if(k>=0)l.c=k;else{l.m=[f,...l.m].slice(0,4);l.c=0}l.ruszone=1;parShow(par.y||0)}
+async function parRead(t){ // tekst paragonu → ekran sprawdzenia; false, gdy nie ma w nim produktów
+  if(!pozycje(t).length)return false;
+  const st=$('#prst');if(st)st.innerHTML='<span class="spin"></span> Szukam produktów z paragonu';await loadDB();await new Promise(ok=>setTimeout(ok,30));
+  if(!$('#prst'))return true; // arkusz zamknięty w trakcie
+  const L=sprawdz(t,DB,par?par.L:[]);par={L:[...(par?par.L:[]),...L],d:dataZakupow(t)||(par?par.d:''),open:-1,pom:0};parShow(0);return true}
 const aiCfg=()=>{let o={};try{o=JSON.parse(lsGet('fit.ai')||'{}')||{}}catch(e){}return{key:typeof o.key==='string'?o.key:'',model:AIM[o.model]?o.model:'claude-opus-5-5'}};
 let SDK=null,aiRes=null,aiFile=null,aiBusy=0;
 const sdk=async()=>SDK||(SDK=(await import(new URL('vendor/anthropic-sdk.js?v='+SDKV,document.baseURI).href)).default);
@@ -412,9 +438,10 @@ function aiShow(){const R=aiRes,mn=AIM[R.model]?AIM[R.model][0]:R.model;
 const gtxt=g=>(g<10?d1(g):r(g))+'\u00a0g';
 const uChips=name=>{const u=unitsOf(name);return u.length?`<div class="chips uch">${u.map(([l,g],j)=>`<button data-a="uset" data-j="${j}">${esc(l)} · ${gtxt(g)}</button>`).join('')}</div>`:''};
 function portion(f,edit,n0){
+  if(parItem&&!edit)return parPick(f);
   if(swapItem&&!edit)return doSwap(swapItem,f);
   const n=n0||(edit?grpOf(edit).length:1);pick={f,edit,n};
-  sheet(edit?'Zmień porcję':f.name,`${edit?`<p style="margin-bottom:4px">${esc(f.name)}</p>${swapBlock(edit)}`:''}<label for="g" id="gl">${n>1?'Gramy na sztukę':'Ilość w gramach'}</label><input id="g" inputmode="decimal" value="${esc(r(f.g||100))}">${uChips(f.name)}<div class="chips">${[...new Set([f.g,50,100,150,200,250].filter(Boolean).map(r))].map(x=>`<button data-a="gset" data-g="${x}">${x} g</button>`).join('')}</div><div class="szt"><label>Sztuki</label><button class="ib" data-a="nset" data-n="-1" aria-label="O jedną sztukę mniej">${IC.mi}</button><b id="nn" aria-live="polite">${n}</b><button class="ib" data-a="nset" data-n="1" aria-label="O jedną sztukę więcej">${IC.plus}</button></div><div class="card" style="margin:14px 0"><div class="row"><div id="pv"></div><b id="pk"></b></div></div><div class="btns">${edit?'<button class="btn sec2" data-a="delItem">Usuń</button>':''}<button class="btn" data-a="savePortion">${edit?'Zapisz':'Dodaj do: '+MEALS[addMeal]}</button></div>${prepCard(f.name)}${f.own&&!edit?`<button class="btn ghost wide" data-a="delFood" data-id="${esc(f.id)}">Usuń produkt z mojej bazy</button>`:''}`,favBtn(f.name));
+  sheet(edit?'Zmień porcję':f.name,`${edit?`<p style="margin-bottom:4px">${esc(f.name)}</p>${swapBlock(edit)}`:''}<label for="g" id="gl">${n>1?'Gramy na sztukę':'Ilość w gramach'}</label><input id="g" inputmode="decimal" value="${esc(r(f.g||100))}">${uChips(f.name)}<div class="chips">${[...new Set([f.g,50,100,150,200,250].filter(Boolean).map(r))].map(x=>`<button data-a="gset" data-g="${x}">${x} g</button>`).join('')}</div><div class="szt"><label>Sztuki</label><button class="ib" data-a="nset" data-n="-1" aria-label="O jedną sztukę mniej">${IC.mi}</button><b id="nn" aria-live="polite">${n}</b><button class="ib" data-a="nset" data-n="1" aria-label="O jedną sztukę więcej">${IC.plus}</button></div><div class="card" style="margin:14px 0"><div class="row"><div id="pv"></div><b id="pk"></b></div></div><div class="btns">${edit?'<button class="btn sec2" data-a="delItem">Usuń</button>':''}<button class="btn" data-a="savePortion">${edit?'Zapisz':'Dodaj do: '+MEALS[addMeal]}</button></div>${prepCard(f.name)}${!edit&&kupione().some(x=>x.id===kid(f.name))?'<button class="btn ghost wide" data-a="kupDel">Usuń z kupionych</button>':''}${f.own&&!edit?`<button class="btn ghost wide" data-a="delFood" data-id="${esc(f.id)}">Usuń produkt z mojej bazy</button>`:''}`,favBtn(f.name));
   pv();
 }
 const scaled=()=>{const g=num($('#g').value),f=pick.f;return{g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}};
@@ -553,13 +580,30 @@ const macRows=(vals,ph)=>`<div class="mr">${MAC.map(([id,l,u,w],i)=>`<div class=
 const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Waga dziś','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Dzisiejsza waga jest zapisana. Zmień i zapisz, żeby poprawić.':lw?'Na start ostatnia waga. Stuknij − albo + i zapisz.':'Wpisz wagę albo stuknij + i zapisz.'}</p><button class="btn wide" data-a="saveW">Zapisz wagę</button></div>`;
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
 const A={
+  skan(d){const k=d&&d.k||(parItem||swapItem?'kod':lsGet('fit.skan')||'kod');if(k==='kod')return A.scan();lsSet('fit.skan',k);loadDB();const n=par?par.L.length:0;
+    sheet('Skanuj',`${skanTab('paragon')}${n?`<button class="btn wide" style="margin-bottom:10px" data-a="parBack">Wróć do sprawdzania (${n})</button>`:''}<button class="btn sec2 wide" data-a="parPaste">Wklej tekst z paragonu</button><div id="prbox"></div><p class="cap" id="prst" role="status" style="padding-left:0"></p><p class="cap" style="padding-left:0">Tekst skopiujesz ze zdjęcia paragonu: otwórz je w Zdjęciach, przytrzymaj palec na tekście, zaznacz całość i stuknij Kopiuj. Produkty trafią do „Kupione ostatnio” w Dodaj. Paragon zostaje w telefonie, zapisują się tylko nazwy produktów i data.</p>`)},
+  parBack(){if(par)parShow(0)},
+  async parPaste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}
+    if(!$('#prbox'))return;if(t&&await parRead(t))return;
+    $('#prbox').innerHTML=`<label for="prt">Wklej tutaj tekst z paragonu</label><textarea id="prt" style="min-height:140px"></textarea><button class="btn wide" style="margin-top:8px" data-a="parGo">Czytaj</button>`;
+    $('#prst').textContent=t?'W skopiowanym tekście nie widzę produktów.':'';$('#prt').focus()},
+  async parGo(){const t=$('#prt').value.trim();if(!t)return toast('Najpierw wklej tekst');if(!await parRead(t)&&$('#prst'))$('#prst').textContent='Nie widzę tu nazw produktów. Zaznacz na zdjęciu cały paragon i skopiuj jeszcze raz.'},
+  parOpen(d){const i=+d.i,o=par.open;par.open=o===i?-1:i;if(o>=0&&o!==i)parDraw(o);parDraw(i)},
+  parSet(d){const l=par.L[+d.i];l.c=+d.j;l.ruszone=1;parDraw(+d.i)},
+  parFind(d){const i=+d.i;par.y=$('#sheet').scrollTop;const n=par.L[i].n;A.add({m:addMeal});parItem={i};$('#sheet .top h2').textContent='Z paragonu: '+n;const y=$('#sheet [data-a=copyY]');if(y){y.dataset.a='parBack2';y.textContent='Wróć do paragonu'}flist();$('#q').focus()},
+  parBack2(){parItem=null;parShow(par&&par.y||0)},
+  parPom(){par.pom=!par.pom;parShow()},
+  parAdd(){if(!par||!parIle())return;const b={...S.bought},m={...S.par},was=par,n=dodajKupione(par.L,par.d);persist();par=null;A.add({m:addMeal});
+    toast('Dodano do kupionych: '+pl(n,'produkt','produkty','produktów'),()=>{S.bought=b;S.par=m;persist();par=was;parShow(0)})},
+  kupAll(){kupAll=1;flist()},
+  kupDel(){const k=kid(pick.f.name),x=S.bought[k];if(!x)return;S.bought[k]={...x,off:1};put('bought',k);A.add({m:addMeal});toast('Usunięto z kupionych: '+x.name,()=>{S.bought[k]=x;put('bought',k);if($('#fl'))flist()})},
   tab(d){tab=d.t;render();scrollTo(0,0)},
   day(d){cur=shift(cur,+d.n);render()},
   close,
   today(){if(cur!==today()){cur=today();render()}},
-  add(d){addMeal=+d.m;newCode='';swapItem=null;oncand=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj produktu" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="scan">Skanuj kod</button>${aiCfg().key&&!NATIVE?'<button class="btn sec2" data-a="ai">Zdjęcie lub opis</button>':''}</div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">Własny produkt</button><button data-a="copyY">Powtórz z poprzedniego dnia</button></div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
+  add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj produktu" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj kod lub paragon</button>${aiCfg().key&&!NATIVE?'<button class="btn sec2" data-a="ai">Zdjęcie lub opis</button>':''}</div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">Własny produkt</button><button data-a="copyY">Powtórz z poprzedniego dnia</button></div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
   pick(d){portion({...(d.o?oncand:cand)[+d.i]})},
-  quick(d,el){const f=cand[+d.i];if(!f)return;if(swapItem)return doSwap(swapItem,f);const g=f.g||100,dd=day(cur,1); // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
+  quick(d,el){const f=cand[+d.i];if(!f)return;if(parItem)return parPick(f);if(swapItem)return doSwap(swapItem,f);const g=f.g||100,dd=day(cur,1); // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
     addItems([{name:f.name,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}]);const it=dd.items[dd.items.length-1];render();
     el.innerHTML=IC.ok;el.dataset.a='';el.classList.add('done');el.setAttribute('aria-label','Dodano');
     toast('Dodano: '+f.name+', '+r(g)+' g',()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',cur);render()}
@@ -626,7 +670,7 @@ const A={
     }catch(e){ // serwer Open Food Facts potrafi odmówić anonimowego szukania po nazwie (kod 503); szukanie po kodzie kreskowym działa niezależnie
       if($('#on')===box)box.innerHTML=`<div class="empty">${e&&e.status?'Baza online ogranicza teraz szukanie po nazwie. Zeskanuj kod kreskowy produktu albo dodaj go jako własny.':'Baza online nie odpowiada. Sprawdź internet.'}</div><button class="btn sec2 wide" data-a="online">Spróbuj ponownie</button>`}
   },
-  scan(){newCode='';sheet('Skanuj kod kreskowy',`<div class="cam"><video id="cam" playsinline autoplay muted></video><i></i></div><p class="cap" id="scst" style="padding-left:0">Uruchamiam aparat</p><label for="code">Albo wpisz cyfry spod kodu</label><div style="display:flex;gap:8px"><input id="code" inputmode="numeric" autocomplete="off" placeholder="np. 5900512300108"><button class="btn" data-a="codeGo">Szukaj</button></div>`);startScan()},
+  scan(){newCode='';if(!parItem&&!swapItem)lsSet('fit.skan','kod');sheet('Skanuj',`${parItem||swapItem?'':skanTab('kod')}<div class="cam"><video id="cam" playsinline autoplay muted></video><i></i></div><p class="cap" id="scst" style="padding-left:0">Uruchamiam aparat</p><label for="code">Albo wpisz cyfry spod kodu</label><div style="display:flex;gap:8px"><input id="code" inputmode="numeric" autocomplete="off" placeholder="np. 5900512300108"><button class="btn" data-a="codeGo">Szukaj</button></div>`);startScan()},
   codeGo(){const c=$('#code').value.replace(/\D/g,'');if(c.length<8||c.length>14)return toast('Kod ma od 8 do 14 cyfr');lookup(c)},
   // trening
   prog(d){const e=routineEx().find(e=>same(e.name,d.n)),p=e&&plan12(e.name,e.lo,e.hi);if(!p)return;const w1=week1(e.name),st=stepFor(e.name);
@@ -788,15 +832,15 @@ const A={
   zdrOk(){lsSet('fit.zdr',String(Date.now()));close()},
   prvAsk(d){const x=prvL[+d.i];if(!x)return;
     sheet('Przywrócić wpisy?',`<p class="cap" style="padding-left:0">Wróci stan z ${esc(prvAt(x))}: ${esc(prvTxt(x))}. Wpisy zrobione później znikną, więc jeśli są ważne, najpierw zrób kopię.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn" data-a="prvGo" data-i="${d.i}">Przywróć</button></div>`,'','dane')},
-  prvGo(d){const x=prvL[+d.i];if(!x)return;const put1=o=>{setS({settings:{...DEF},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:0});adopt(o);persist();cur=today();close();render()},was=JSON.parse(JSON.stringify(S));
+  prvGo(d){const x=prvL[+d.i];if(!x)return;const put1=o=>{setS(blank());adopt(o);persist();cur=today();close();render()},was=JSON.parse(JSON.stringify(S));
     put1(JSON.parse(JSON.stringify(x.o)));toast('Przywrócone wpisy z '+prvAt(x),()=>put1(was))},
   upNow(){upGo()},
   upCheckNow(){upCheck(true)},
-  wipeAsk(){sheet('Usunąć wszystkie dane?',`<p class="cap" style="padding-left:0">Z tego urządzenia znikną posiłki, pomiary wagi, treningi, plany, ulubione, własne produkty, ${NATIVE?'ustawienia i kopie dzienne z folderu Kopie':'ustawienia i klucz API'}. Tego nie da się cofnąć.</p><p class="cap" style="padding-left:0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}. Żeby zachować wpisy, najpierw zrób kopię.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn" data-a="wipe">Usuń wszystko</button></div>`)},
+  wipeAsk(){sheet('Usunąć wszystkie dane?',`<p class="cap" style="padding-left:0">Z tego urządzenia znikną posiłki, pomiary wagi, treningi, plany, ulubione, kupione rzeczy, własne produkty, ${NATIVE?'ustawienia i kopie dzienne z folderu Kopie':'ustawienia i klucz API'}. Tego nie da się cofnąć.</p><p class="cap" style="padding-left:0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}. Żeby zachować wpisy, najpierw zrób kopię.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn" data-a="wipe">Usuń wszystko</button></div>`)},
   async wipe(){ // wszystko z tego urządzenia: stan (localStorage fit.v1 i IndexedDB), klucz API, przerwa, zapamiętane promocje, potwierdzenie zastrzeżenia
     restEnd=0;restLen=0;try{wake(false)}catch(e){}
     await wipeAll(); // localStorage fit.*, IndexedDB, a w aplikacji natywnej pliki stanu i kopie dzienne
-    setS({settings:{...DEF},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:0});cur=today();tab='dieta';close();render();tick();toast('Wszystkie dane usunięte z tego urządzenia')},
+    setS(blank());cur=today();tab='dieta';close();render();tick();toast('Wszystkie dane usunięte z tego urządzenia')},
   lic(){sheet('Teksty licencji',`<div class="card">${LICS.map(([t],i)=>`<button class="row" data-a="licShow" data-i="${i}"><div>${esc(t)}</div></button>`).join('')}</div>`)},
   licShow(d){const[t,f]=LICS[+d.i]||[];if(!f)return;fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
     .then(x=>sheet(t,`<pre class="lic">${esc(x)}</pre><button class="btn sec2 wide" data-a="lic">Wróć do listy</button>`)).catch(()=>toast('Nie mogę otworzyć tego pliku bez internetu'))},

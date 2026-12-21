@@ -4,9 +4,11 @@ export const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
 export const DEF={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1,promo:0}; // promocje z gazetek włącza się w Ustawieniach (od 1.16.0)
 // Cele 0 = bez celu (od 1.17.0): nowa osoba bez profilu i bez własnego celu widzi tylko zjedzone kcal i białko.
 // Zapisane wcześniej cele (także dawne domyślne 2500/160/80/280) zostają, bo adopt bierze settings z zapisu.
-export let S={settings:{...DEF},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:0};
+// bought: „Kupione ostatnio” z paragonu (bez ilości), par: poprawki z ekranu sprawdzenia paragonu (core/paragon.js)
+export const KINDS=['days','foods','routines','workouts','favs','bought','par'];
+export const blank=()=>({settings:{...DEF},...Object.fromEntries(KINDS.map(k=>[k,{}])),savedAt:0}); // pusty stan
+export let S=blank();
 export const setS=v=>{S=v}; // nowy stan (np. po „Usuń wszystkie dane”)
-export const KINDS=['days','foods','routines','workouts','favs'];
 export function adopt(o){if(!o||typeof o!=='object')return false;S={...S,...o};S.settings={...DEF,...(o.settings||{})};
   if(o.settings&&typeof o.settings==='object'&&!('promo' in o.settings))S.settings.promo=1; // zapis sprzed 1.16.0: promocje były domyślnie włączone i tak zostają
   for(const k of KINDS)if(!S[k]||typeof S[k]!=='object')S[k]={};return true}

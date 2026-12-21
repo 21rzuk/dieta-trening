@@ -33,4 +33,4 @@ const z=await search('xqzwv');ok(!z.n.length&&!z.t,'bełkot nadal nie daje wynik
 await search('kurcak');await p.locator('#fl [data-a=pick]').first().click();await p.waitForTimeout(200);
 const sh=await p.locator('#sheet').innerText();ok(/kurczak z ryżem i warzywami/i.test(sh)&&!/podobne nazwy/i.test(sh),'stuknięcie podobnej nazwy otwiera właściwy produkt: '+sh.split('\n')[0]);
 ok(!errs.length,'bez błędów '+errs.join(' | '));
-await b.close();console.log(fails?`\n${fails} niepowodzeń`:'\nWszystko przeszło');process.exit(fails?1:0)})();
+await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

@@ -44,7 +44,7 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | Plik | Do czego służy |
 | --- | --- |
 | `index.html` | Wygląd (CSS ze zmiennymi kolorów) i szkielet strony, który ładuje `ui/app.js` jako moduł |
-| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru) |
+| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”) |
 | `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne) |
 | `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`) |
 | `polityka.html` | Polityka prywatności (szkic z polami do uzupełnienia), pokazywana w Ustawieniach, w sekcji O aplikacji; ten sam adres posłuży dla App Store |
@@ -68,6 +68,12 @@ Podmiana składnika: arkusz porcji pozycji z dziennika pokazuje „Zamień na, t
 ## Sztuki
 
 Ten sam produkt dodany do posiłku kilka razy (te same gramy) stoi w liście jako jeden wiersz: „2 × 350 g”, makro i kalorie razem. Przy 2–4 sztukach pod wierszem widać brzegi kolejnych kart jak w stosie, od 5 sztuk dochodzi znaczek z liczbą (×7). Arkusz porcji ma „Sztuki − +”: przy dodawaniu wpisuje od razu kilka sztuk, przy zmianie dokłada albo zdejmuje sztuki, a gramy (wtedy „Gramy na sztukę”), „Usuń” i „Zamień na” działają na wszystkie sztuki z wiersza. W danych zostają osobne pozycje, więc sumy, kopie, „Jak wczoraj” i eksport działają jak wcześniej; grupowanie robi tylko widok (`grpd`, `rowItem`, `grpOf` po posiłku, nazwie, gramach i kaloriach). „Jak wczoraj” pisze wtedy „3× Jajko”.
+
+## Paragon i „Kupione ostatnio”
+
+„Skanuj kod lub paragon” w Dodaj ma dwie zakładki i pamięta ostatnią (`fit.skan`). Paragon to wklejony tekst, np. skopiowany ze zdjęcia w iPhonie; nazwy i ceny mogą przyjść w osobnych blokach. Aplikacja wyciąga z niego nazwy, rozwija skróty z kas i dopasowuje do produktów z telefonu (`core/paragon.js`), a ekran „Sprawdź zakupy” dzieli je na „Do sprawdzenia”, „Rozpoznane” i „Pominięte” (chemia, kosmetyki). Stuknięcie w wiersz pokazuje do trzech propozycji, „Szukaj” (zwykłe okno Dodaj, `parItem`) i „Pomiń”. Zamknięte sprawdzanie zostaje do powrotu, dopóki aplikacja jest otwarta.
+
+Zatwierdzone rzeczy trafiają na górę Dodaj jako „Kupione ostatnio”, z plusem i porcją z ostatniego razu. Nie ma ilości ani „ile zostało” (decyzja z 21 grudnia 2026): rzecz znika sama po terminie zależnym od grupy (`termin`: pieczywo, mięso i ryby 4 dni, warzywa i owoce 7, nabiał 10, suche i mrożone 60) albo przez „Usuń z kupionych” w oknie porcji. Zapis: `S.bought` (produkt, dzień zakupu `d`, do kiedy `x`, `off` po usunięciu) i `S.par` (poprawki z ekranu sprawdzenia: następnym razem ta sama nazwa jest od razu rozpoznana, także z jedną pomyłką czytnika). Tekst paragonu, ceny i sklep nie są zapisywane.
 
 ## Baza produktów
 
@@ -195,6 +201,7 @@ node tests/walkthrough.js light
 node tests/szablony.js light
 node tests/ustawienia.js light
 node tests/sztuki.js light
+node tests/paragon.js light
 node tests/powitanie.js light
 node tests/zapis.js
 node tests/cele.js
@@ -202,6 +209,8 @@ node tests/progres.js
 node tests/sam-trening.js
 node tests/serie.js light
 node tests/na-pewno.js light
+node tests/literowki.js light
+node tests/porcje.js light
 node tests/aktualizacja.js
 node tools/wersja.js
 ```
@@ -217,6 +226,8 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/ustawienia.js` sprawdza zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez połączeń z Google, polskie znaki), sekcję O aplikacji (polityka prywatności z `polityka.html`, kontakt i wydawca jako pola do uzupełnienia, Zdrowie, Źródła danych i licencje z tekstami licencji), ostrzeżenie przy celu poniżej 1200 kcal i „Usuń wszystkie dane" (localStorage i IndexedDB, dane nie wracają po ponownym otwarciu).
 
 `tests/powitanie.js` sprawdza ekran powitalny (trzy kroki, propozycja 2550 kcal dla mężczyzny 30 lat, 180 cm, 77,1 kg, redukcja, jak u działu żywieniowego, zapis profilu, wagi i planu), pominięcie, osobę poniżej 18 lat, „Policz ze wzoru” w Ustawieniach, nowy plan bez „do nadrobienia” w pierwszym tygodniu i z nim od następnego, promocje wyłączone u nowej osoby i włączone u osoby z zapisem sprzed 1.16.0 oraz „Zdjęcie lub opis” schowane bez klucza.
+
+`tests/paragon.js` sprawdza czytanie tekstu z paragonu (zmyślone zakupy; także nazwy i ceny osobno), ekran sprawdzenia, ręczny wybór, „Kupione ostatnio”, „+”, Cofnij, pamięć poprawek i znikanie po terminie.
 
 `tests/sztuki.js` sprawdza wiersz ze sztukami (stos, liczba od 5, sumy), „Sztuki − +” w arkuszu, gramy, zamianę i usuwanie całego wiersza z Cofnij, dodanie kilku sztuk naraz, „3× Jajko” w „Jak wczoraj” oraz górę ekranu z wcięciem iPhone'a (nagłówek pod paskiem stanu).
 

@@ -111,7 +111,7 @@ ok((await p.evaluate(()=>localStorage.getItem('fit.v1')||'')).includes('Banan'),
 // aplikacja natywna nie ma makro ze zdjęcia (polityka prywatności, punkt 4), nawet gdyby w fit.ai był klucz (atrapa, tylko localhost)
 await p.evaluate(()=>localStorage.setItem('fit.ai',JSON.stringify({key:'sk-ant-atrapa-tylko-test'})));
 await p.locator('[data-a=add][data-m="0"]').click();await p.waitForTimeout(200);
-ok(await p.locator('#sheet [data-a=scan]').count()===1&&await p.locator('#sheet [data-a=ai]').count()===0,'aplikacja: w Dodaj jest skaner, bez „Zdjęcie lub opis”');
+ok(await p.locator('#sheet [data-a=skan]').count()===1&&await p.locator('#sheet [data-a=ai]').count()===0,'aplikacja: w Dodaj jest skaner, bez „Zdjęcie lub opis”');
 await p.locator('#sheet [data-a=close]').click();await p.waitForTimeout(150);
 await p.locator('[data-a=settings]').first().click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=dieta]').click();await p.waitForTimeout(150);
 {const t=await p.locator('#sheet').textContent();ok(t.includes('Promocje z gazetek')&&!t.includes('Makro ze zdjęcia')&&await p.locator('#aik,[data-a=aiOn]').count()===0,'aplikacja: w Ustawieniach (Dieta) bez makro ze zdjęcia')}

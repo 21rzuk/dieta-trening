@@ -1,9 +1,9 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.22.4';
-import {S} from './state.js?v=1.22.4';
-import {PODST,JEDN} from './podstawowe.js?v=1.22.4';
-import {DANIA} from './dania.js?v=1.22.4';
+import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.22.5';
+import {S} from './state.js?v=1.22.5';
+import {PODST,JEDN} from './podstawowe.js?v=1.22.5';
+import {DANIA} from './dania.js?v=1.22.5';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -412,3 +412,21 @@ export function offFood(p){
   return{name:(name+(brand&&!name.toLowerCase().includes(brand.toLowerCase())?' ('+brand+')':'')).slice(0,90),kcal,p:pr,f:ft,c:cb,g:num(p.serving_quantity)||100,code:String(p.code||''),src:'online'};
 }
 export const FORMATS=['ean_13','ean_8','upc_a','upc_e'];
+
+/* ---------- literówki w szukaniu: działa dopiero, gdy zwykłe szukanie nic nie znajdzie ----------
+   near(w, v): czy w to początek słowa v z najwyżej jedną pomyłką (zła, brakująca, zbędna albo przestawiona litera). 2 = całe słowo (do 2 liter końcówki), 1 = sam początek, 0 = nie. */
+export function near(w,v){
+  let i=0;while(i<w.length&&w[i]===v[i])i++;
+  const n=w.length,end=i===n?n
+    :v.startsWith(w.slice(i+1),i+1)&&v.length>i?n
+    :v.startsWith(w.slice(i),i+1)?n+1
+    :v.startsWith(w.slice(i+1),i)?n-1
+    :w[i]===v[i+1]&&w[i+1]===v[i]&&v.startsWith(w.slice(i+2),i+2)?n:0;
+  return!end?0:v.length-end<=2?2:1;
+}
+export const vocab=names=>{const s=new Set;for(const n of names)for(const w of n.split(/[^a-z]+/))if(w.length>3)s.add(w);return[...s]};
+export function typoAlts(w,words){ // słowa, o które mogło chodzić; krótkich (do 3 liter) i liczb nie zgadujemy
+  if(w.length<4||!/^[a-z]+$/.test(w))return[];
+  const a=[],b=[];for(const v of words){const k=near(w,v);if(k===2)a.push(v);else if(k)b.push(v)}
+  return a.length?a:b;
+}

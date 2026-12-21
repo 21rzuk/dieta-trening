@@ -203,9 +203,12 @@ node tests/sam-trening.js
 node tests/serie.js light
 node tests/aktualizacja.js
 node tools/wersja.js
+node tests/tester
 ```
 
 Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
+
+`tests/tester/` to tester niewygód (ok. 6 minut), puszczany przed każdą wersją. Wchodzi w rolę pięciu wymyślonych osób (`osoby.js`), losowo klika i wpisuje po całej aplikacji, a na każdym ekranie mierzy niewygody (`strona.js`): pola dotyku, kontrast, ucięty tekst, zasłonięte przyciski, stuknięcia bez skutku. Do tego sprawdza zawsze te same rzeczy: pomyłki w liczbach, edytor planu, podwójne stuknięcia, uszkodzony zapis i codzienne zadania liczone w stuknięciach (`zadania.js`). Wynik to liczba błędów, niewygód i drobiazgów oraz `tests/tester/wynik/raport.html` ze zrzutami. Nowe rzeczy są oznaczone względem `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia, a `--ziarno=2` prowadzi inną drogą. Znaleziony błąd warto dopisać jako stały sprawdzian, bo losowe klikanie może go następnym razem ominąć.
 
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
 

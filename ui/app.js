@@ -3,7 +3,7 @@
 import {ago,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.20.0';
 import {DEF,KINDS,MEALS,S,active,day,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.20.0';
 import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,unitsOf,when} from '../core/foods.js?v=1.20.0';
-import {BWX,CARDIO,EXLIB,MAIN,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,warm,week1,work} from '../core/trening.js?v=1.20.0';
+import {BWX,CARDIO,EXLIB,MAIN,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.20.0';
 import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.20.0';
 import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.20.0';
 import {NATIVE,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.20.0';
@@ -101,6 +101,7 @@ function vTrening(){
   const a=active();if(a)return vWorkout(a);
   const wk=x=>x.d==null?9:(x.d+6)%7,now=new Date().getDay(),ms=new Set(missed().map(x=>x.id)),rs=Object.values(S.routines).sort((x,y)=>wk(x)-wk(y)||(x.o||0)-(y.o||0)),all=wsorted(),ws=all.slice(0,8),dn=x=>doneWk(x.name);
   let h=`<div class="band plain"><div class="bar"><h1 style="text-align:left;padding-left:4px">Trening</h1><button class="ib" data-a="settings" aria-label="Ustawienia">${IC.gear}</button></div></div>`;
+  if(trainOnly())h+=nag(); // kto nie otwiera Diety, przypomnienie o kopii widzi tutaj
   h+=`<div class="sec"><div class="sh"><h2>Plany</h2></div><div class="card">`+
     (rs.length?rs.map(x=>`<div class="row"><div>${esc(x.name)}<small>${x.d===now?'<b class="now">Dziś</b> · ':x.d!=null?WD[x.d]+' · ':''}${dn(x)?'<b class="okc">zrobiony w tym tyg.</b>':ms.has(x.id)?'<b class="tbd">do nadrobienia</b>':pl(x.ex.length,'ćwiczenie','ćwiczenia','ćwiczeń')}</small></div><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Edytuj plan">${IC.dots}</button><button class="btn" data-a="start" data-id="${esc(x.id)}">Start</button></div>`).join(''):`<div class="empty">Nie masz jeszcze planu. Weź jeden z gotowych i zmień go po swojemu albo ułóż własny.</div>`)+
     (()=>{const ch=cHabit(),cd=cardios().some(w=>w.date>=monday());return`<div class="row"><div>Basen albo cardio<small>${ch&&ch.d===now?'<b class="now">Dziś</b> · ':ch?WD[ch.d]+' · ':''}${cd?'<b class="okc">zrobione w tym tyg.</b>':'zapisz po wszystkim'}</small></div><button class="btn sec2" data-a="cardio">Zapisz</button></div>`})()+
@@ -183,7 +184,7 @@ function vPostep(){
   h+=regular();
   h+=`<div class="sec"><div class="sh"><h2>Waga</h2><span>${lastW?d1(lastW)+'\u00a0kg'+(wp.length>1?' ('+(lastW-first>0?'+':'')+d1(lastW-first)+'\u00a0kg)':''):''}</span></div><div class="card">${line(wp,v=>d1(v))||`<div class="empty">Zapisz wagę w co najmniej dwóch dniach, a zobaczysz wykres.</div>`}<div class="row"><div><input id="wt" inputmode="decimal" placeholder="Waga dziś w kg" aria-label="Waga dziś w kg" value="${day(today()).weight?d1(day(today()).weight):''}"></div><button class="btn" data-a="saveW">Zapisz</button></div></div></div>`;
   const ds=[...Array(14)].map((_,i)=>shift(today(),i-13)),ks=ds.map(k=>tot(day(k).items).kcal),hasK=g.kcal>0,mx=Math.max(g.kcal*1.25,...ks,1),logged=ks.slice(0,13).filter(Boolean);
-  h+=`<div class="sec"><div class="sh"><h2>Kalorie, 14 dni</h2><span>${logged.length?'średnio '+r(logged.reduce((a,b)=>a+b,0)/logged.length)+' kcal':''}</span></div><div class="card"><div class="bars">${hasK?`<u style="bottom:${g.kcal/mx*108}px"></u>`:''}${ks.map((k,i)=>`<i class="${hasK&&k>g.kcal*1.05?'over':k?'on':''}" style="height:${k/mx*108}px" title="${dshort(ds[i])}: ${r(k)} kcal"></i>`).join('')}</div><div class="cap">${hasK?`Przerywana linia to cel ${g.kcal} kcal. Kreskowany słupek oznacza dzień ponad cel. `:''}Średnia nie liczy dzisiejszego dnia.</div></div></div>`;
+  if(!trainOnly())h+=`<div class="sec"><div class="sh"><h2>Kalorie, 14 dni</h2><span>${logged.length?'średnio '+r(logged.reduce((a,b)=>a+b,0)/logged.length)+' kcal':''}</span></div><div class="card"><div class="bars">${hasK?`<u style="bottom:${g.kcal/mx*108}px"></u>`:''}${ks.map((k,i)=>`<i class="${hasK&&k>g.kcal*1.05?'over':k?'on':''}" style="height:${k/mx*108}px" title="${dshort(ds[i])}: ${r(k)} kcal"></i>`).join('')}</div><div class="cap">${hasK?`Przerywana linia to cel ${g.kcal} kcal. Kreskowany słupek oznacza dzień ponad cel. `:''}Średnia nie liczy dzisiejszego dnia.</div></div></div>`;
   const cnt={};for(const w of Object.values(S.workouts))if(w.end)for(const e of w.ex)cnt[e.name]=(cnt[e.name]||0)+1;
   const names=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'pl'));
   if(!names.includes(pex))pex=names[0]||'';
@@ -751,6 +752,6 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){e.target.blur();A.online()}else if(e.target.id==='code')A.codeGo()});
 document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.f)e.target.select&&e.target.select()});
-await storeReady;booted=1;closeStale();tab=active()?'trening':'dieta';render();loadPromo();if(!lsGet('fit.zdr')&&!active())(isNew()?A.ob():A.zdr());if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
+await storeReady;booted=1;closeStale();tab=active()||trainOnly()?'trening':'dieta';render();loadPromo();if(!lsGet('fit.zdr')&&!active())(isNew()?A.ob():A.zdr());if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadPromo()});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});

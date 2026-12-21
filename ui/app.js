@@ -199,9 +199,11 @@ const rfOpts=n=>{const y=today().slice(0,4),seen=new Set([today()]);return`<opti
    Okno 28 dni, pierwszy przegląd 7 + 28 dni po zmianie celu; „Poczekaj 4 tygodnie” i „OK” ustawiają prof.next. */
 function revNow(){const g=S.settings,pr=g.prof||{};
   if(!(g.kcal>0)||!g.band||!pr.at||pr.preg||(pr.next&&today()<pr.next))return null;
-  const T=dayNo(today()),ws=[...Array(7)].map((_,i)=>day(shift(today(),-i)).weight).filter(x=>x>0),w=ws.length?ws.reduce((a,b)=>a+b,0)/ws.length:lastW();
+  const due=[shift(pr.at,35),pr.next||''].sort().pop(),n0=dayNo(today())-dayNo(due);if(n0<0)return null;
+  const T0=shift(today(),-(n0%7)); // wynik liczony raz na tydzień od terminu przeglądu, więc karta nie zmienia zdania z dnia na dzień
+  const T=dayNo(T0),ws=[...Array(7)].map((_,i)=>day(shift(T0,-i)).weight).filter(x=>x>0),w=ws.length?ws.sort((a,b)=>a-b)[ws.length>>1]:lastW(); // mediana: jedna literówka w wadze nie zmienia celu
   if(!w)return null;const P=fromProf(pr,w,new Date().getFullYear()),pl=plan(P);if(pl.blocked)return null;
-  const days=[...Array(28)].map((_,i)=>{const k=shift(today(),i-27),x=S.days[k]||{},it=x.items||[];return{d:dayNo(k),w:x.weight>0?x.weight:null,kcal:it.length?tot(it).kcal:null,n:it.length}});
+  const days=[...Array(28)].map((_,i)=>{const k=shift(T0,i-27),x=S.days[k]||{},it=x.items||[];return{d:dayNo(k),w:x.weight>0?x.weight:null,kcal:it.length?tot(it).kcal:null,n:it.length}});
   const res=review({days,today:T,since:dayNo(pr.at)+7,prof:P,target:g.kcal,plannedRate:pl.rate});
   return['woda','info','bezzmian','propozycja'].includes(res.kind)?{...res,pl}:null}
 const kgw=x=>d1(Math.abs(x))+'\u00a0kg';
@@ -210,7 +212,7 @@ const trendTxt=v=>{const a=v.slopeKgWk,pl=v.plannedKgWk,dir=Math.abs(a)<0.05?'st
 function revCard(v){if(!v)return'';
   const t=v.kind==='woda'?'Waga w ostatnich tygodniach skacze bardziej, niż pozwala tłuszcz: to woda, sól albo glikogen. Cel zostaje, sprawdzimy go za 4 tygodnie.'
     :v.kind==='info'?trendTxt(v)+' Wpisuj posiłki przez 4 tygodnie, a aplikacja dopasuje cel do Twoich liczb.'
-    :v.kind==='bezzmian'?trendTxt(v)+` Cel ${S.settings.kcal} kcal pasuje, zostaje bez zmian.`
+    :v.kind==='bezzmian'?trendTxt(v)+(v.low?` Cel ${S.settings.kcal} kcal zostaje. ${TXT.dolna}`:` Cel ${S.settings.kcal} kcal pasuje, zostaje bez zmian.`)
     :trendTxt(v)+` Proponujemy ${v.to} zamiast ${v.from} kcal.${(v.np.notes||[]).includes('podloga')?' '+TXT.dolna:''}`;
   return`<div class="sec"><div class="sh"><h2>Przegląd celu</h2></div><div class="card nag"><p class="cap" style="padding:0">${t}</p><div class="btns">${v.kind==='propozycja'?'<button class="btn sec2" data-a="revOk">Przyjmij</button><button class="btn sec2" data-a="revWait">Poczekaj 4 tygodnie</button>':'<button class="btn sec2" data-a="revWait">OK</button>'}</div></div></div>`}
 function vPostep(){
@@ -751,7 +753,7 @@ const A={
     for(const k of ['sex','act'])if(ob[k])pr[k]=ob[k];if(ob.tr!=null)pr.tr=ob.tr;const y=new Date().getFullYear();if(ob.by>=y-110&&ob.by<=y-5)pr.by=ob.by;if(ob.h>=100&&ob.h<=250)pr.h=ob.h;
     if(ob.k&&ob.k!==1)pr.k=ob.k;if(ob.preg&&ob.sex!=='M')pr.preg=ob.preg; // osobisty mnożnik z przeglądu zostaje; ciąża tylko z profilu
     let k=0;if(!o.blocked&&$('#sk')){k=num($('#sk').value);if(k<800)return toast(TXT.k800);const p=r(num($('#sp').value));
-      Object.assign(S.settings,{kcal:r(k),p,f:r(num($('#sf').value)),c:r(num($('#sc').value)),band:bandOf(r(k),o.floor),pr:p===o.pm?o.p:null});pr.at=today()}
+      Object.assign(S.settings,{kcal:r(k),p,f:r(num($('#sf').value)),c:r(num($('#sc').value)),band:bandOf(r(k),o.floor),pr:p===o.pm?o.p:null});if(Math.abs(r(k)-o.kcal)<100)pr.at=today()} // liczba zmieniona o 100 kcal lub więcej to własny cel, więc bez przeglądu
     else if(o.blocked==='ciaza'||o.blocked==='ponizej18')Object.assign(S.settings,{kcal:0,p:0,f:0,c:0,band:null,pr:null}); // bez celu kalorii
     S.settings.prof=pr;put('settings','main');
     if(ob.w>=30&&ob.w<=400&&ob.w!==lastW()){day(today(),1).weight=ob.w;put('days',today())}

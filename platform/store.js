@@ -8,8 +8,8 @@
    Raz dziennie kopia w Documents/Kopie (widoczna w aplikacji Pliki po włączeniu UIFileSharingEnabled), zostaje 14 ostatnich.
    Do pliku nic nie trafia, zanim nie zostanie przeczytany, żeby starszy stan nie nadpisał nowszego.
    Library trafia do kopii iPhone'a w iCloud; bez kopii byłby katalog 'LIBRARY_NO_CLOUD' (decyzja przed wydaniem). */
-import {S,adopt} from '../core/state.js?v=1.21.1';
-import {today} from '../core/util.js?v=1.21.1';
+import {S,adopt} from '../core/state.js?v=1.21.2';
+import {today} from '../core/util.js?v=1.21.2';
 
 export const store={ok:true,persisted:false,ls:true,file:false};
 export const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
@@ -63,15 +63,23 @@ export const put=(kind,id)=>{if(kind==='settings')S.settings.u=Date.now();else{S
 export const del=(kind,id)=>{delete S[kind][id];persist()};
 
 /* start: najpierw localStorage (od razu, bez czekania), potem IndexedDB i plik; nowszy zapis wygrywa */
-export function loadLocal(){try{adopt(JSON.parse(lsGet('fit.v1')||'null'))}catch(e){}}
+let raw0=null; // zapis taki, jak go zostawiła poprzednia wersja
+export function loadLocal(){raw0=lsGet('fit.v1');try{adopt(JSON.parse(raw0||'null'))}catch(e){}}
 const newer=o=>o&&!wiped&&(o.savedAt||0)>(S.savedAt||0);
 export function startStore(h){hooks={...hooks,...h};
   if(FS){fileReady=fileLoad().then(o=>{if(newer(o)){adopt(o);store.ls=lsSet('fit.v1',JSON.stringify(S));hooks.adopted()}store.file=true}).catch(()=>{});
     fileReady.then(()=>{if(S.savedAt&&!wiped)fileSave()})} // plik dostaje to, co nowsze w localStorage
-  idbOpen().then(async d=>{idb=d;let o=null;try{o=JSON.parse(await idbGet('state')||'null')}catch(e){}
-    if(newer(o)){adopt(o);store.ls=lsSet('fit.v1',JSON.stringify(S));hooks.adopted();fileSave()}else if(S.savedAt)idbSave(JSON.stringify(S))}).catch(()=>{});
+  idbOpen().then(async d=>{idb=d;let js=null,o=null;try{js=await idbGet('state');o=JSON.parse(js||'null')}catch(e){}
+    const nw=newer(o),s=nw?js:raw0;raw0=null;
+    if(nw){adopt(o);store.ls=lsSet('fit.v1',JSON.stringify(S));hooks.adopted();fileSave()}else if(S.savedAt)idbSave(JSON.stringify(S));
+    if(hooks.prev!=null&&s)await idbPut('przed',JSON.stringify([{ver:hooks.prev,at:Date.now(),s},...await prevList()].slice(0,3)))}).catch(()=>{});
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(p=>store.persisted=!!p).catch(()=>{});
   return fileReady}
+
+/* Kopie sprzed aktualizacji: pierwszy start nowej wersji (hooks.prev = numer poprzedniej, '' gdy nieznany) odkłada zapis taki,
+   jak go zostawiła poprzednia, w IndexedDB pod kluczem przed: trzy ostatnie [{ver, at, s}]. Przywraca się je w Ustawieniach → Dane. */
+async function prevList(){try{const L=JSON.parse(await idbGet('przed')||'[]');return Array.isArray(L)?L:[]}catch(e){return[]}}
+export async function beforeUpdate(){if(!idb)return[];return(await prevList()).map(x=>{try{const o=JSON.parse(x.s);return o&&typeof o==='object'?{ver:x.ver,at:x.at,o}:null}catch(e){return null}}).filter(Boolean)}
 
 /* „Usuń wszystkie dane”: localStorage (klucze fit.*), IndexedDB, a w aplikacji natywnej też pliki stanu i kopie dzienne */
 export async function wipeAll(){

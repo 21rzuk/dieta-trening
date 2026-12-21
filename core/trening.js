@@ -1,7 +1,7 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.21.1';
-import {S,day,wsorted} from './state.js?v=1.21.1';
+import {d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.21.2';
+import {S,day,wsorted} from './state.js?v=1.21.2';
 export const EXLIB=['Wyciskanie sztangi na ławce','Wyciskanie hantli na skosie','Wyciskanie żołnierskie (OHP)','Rozpiętki na maszynie','Pompki na poręczach','Wznosy bokiem','Prostowanie ramion na wyciągu','Wyciskanie francuskie','Martwy ciąg','Podciąganie na drążku','Wiosłowanie sztangą','Wiosłowanie hantlem','Ściąganie drążka wyciągu','Face pull','Uginanie ramion ze sztangą','Uginanie ramion z hantlami','Przysiad ze sztangą','Przysiad bułgarski','Wypychanie na suwnicy','Martwy ciąg rumuński','Hip thrust','Uginanie nóg leżąc','Prostowanie nóg siedząc','Wspięcia na palce','Plank','Allahy','Unoszenie nóg w zwisie','Wyciskanie sztangi na skosie','Wyciskanie hantli siedząc','Wyciskanie Arnolda','Wznosy bokiem na wyciągu','Rozpiętki na bramie','Prostowanie ramion z linkami','Prostowanie ramion nad głową','Podciąganie chwytem neutralnym','Wiosłowanie na wyciągu dolnym','Wiosłowanie T-sztangą','Wiosłowanie na maszynie','Ściąganie drążka wąsko','Narciarz na wyciągu','Odwrotne rozpiętki na wyciągu','Uginanie młotkowe','Uginanie hantli na skosie','Uginanie na modlitewniku','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
@@ -50,6 +50,10 @@ export const MAIN=/ławce|skosie|OHP|Przysiad ze|Martwy|Wiosłowanie sztangą|Po
 export const fl=(x,st)=>Math.max(0,Math.floor(x/st+1e-9)*st),kg=x=>String(Math.round(x*100)/100).replace('.',',');
 // Podciąganie i dipy: w dzienniku ciężar to dociążenie, więc do liczenia siły dodaje się ostatnią zapisaną wagę ciała.
 export const BWX=/Podciąganie|poręczach|Dipy/;
+// Ćwiczenia ze sprzętem: puste kg to brak wpisu, a nie „masa ciała”. Szlif prosi o ciężar przy odhaczaniu serii, a serie zapisane kiedyś
+// bez niego pomija w celach. Wpisane 0 znaczy naprawdę bez ciężaru, np. hip thrust z samą masą ciała.
+export const LOADED=/sztang|hantl|gryf|maszyn|wyciąg|suwnic|link|bram|smith|kettl|landmine|hip thrust|modlitewnik|młotkow|martwy ciąg|wiosłowanie|wyciskanie|rozpiętki|wznosy(?! nóg)|face pull|ściąganie|narciarz|allahy|uginanie|prostowanie (ramion|nóg)|francuskie|arnolda/i;
+export const noKg=(n,w)=>String(w??'').trim()===''&&LOADED.test(n)&&!BWX.test(n);
 // Duży skok ciężaru: krok to ponad 20% ciężaru (5 → 7,5 kg). Próg 20%, a nie 15%, żeby krok 1 kg przy 5 kg dalej dawał 6 × dół zakresu.
 // Ćwiczenia z dociążeniem (BWX) nigdy, bo obciążeniem jest też masa ciała.
 export const BIG=.2,bigStep=(n,w,step)=>!BWX.test(n)&&w>0&&step/w>BIG+1e-9;
@@ -112,7 +116,7 @@ export function sessions(name){ // zakończone treningi z tym ćwiczeniem, od na
   return out;
 }
 export function work(e){ // seria robocza ćwiczenia: najczęstszy ciężar od 90% najcięższego w górę i najmniej powtórzeń przy nim
-  const d=e.sets.filter(s=>s.done&&num(s.r)>0);if(!d.length)return null;
+  const d=e.sets.filter(s=>s.done&&num(s.r)>0&&!noKg(e.name,s.w));if(!d.length)return null;
   const mx=Math.max(...d.map(s=>num(s.w))),wk=d.filter(s=>num(s.w)>=mx*.9),cnt={};wk.forEach(s=>{const k=num(s.w);cnt[k]=(cnt[k]||0)+1});
   const w=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||b-a)[0];return{d,w,r:Math.min(...wk.filter(s=>num(s.w)===w).map(s=>num(s.r)))}}
 export const hitT=(x,e,o)=>{const sc=(w,r)=>w+(o||0)>0?e1(w+(o||0),r):r;return sc(x.w,x.r)>=sc(e.tw,e.tr)-1e-6}; // cel zrobiony: szacowany maks nie mniejszy niż z celu

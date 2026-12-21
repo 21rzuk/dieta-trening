@@ -1,6 +1,7 @@
 /* Service worker: dzięki niemu aplikacja otwiera się bez internetu.
    Strona (index.html) idzie najpierw z sieci, więc poprawki pojawiają się od razu,
    a bez sieci albo przy wolnym łączu z pamięci. Reszta plików (też duża baza produkty.txt) idzie z pamięci i odświeża się w tle.
+   W pamięci jest zawsze komplet z jednej wersji: strona i moduły. Nową wersję aplikacja sprawdza sama (ui/app.js, „aktualizacja”).
    Zmień numer w CACHE, gdy chcesz wymusić wyczyszczenie starych plików. */
 const CACHE = 'dieta-trening-v2';
 const FONTS = ['anton-latin-400', 'anton-latin-ext-400',
@@ -8,15 +9,32 @@ const FONTS = ['anton-latin-400', 'anton-latin-ext-400',
   ...[600, 700].flatMap(w => ['barlow-condensed-latin-' + w, 'barlow-condensed-latin-ext-' + w])].map(f => 'fonts/' + f + '-normal.woff2');
 // kod aplikacji w modułach ES; numer wersji w adresie (ten sam co VER i ?v= w importach, zmienia go tools/wersja.js),
 // więc po aktualizacji strona nigdy nie składa nowych plików ze starymi
-const V = '1.21.1';
+const V = '1.21.2';
 const MODS = ['ui/app.js', 'core/util.js', 'core/state.js', 'core/foods.js', 'core/podstawowe.js', 'core/trening.js', 'core/ai.js', 'core/cele.js', 'platform/store.js'];
-const CORE = ['./', 'manifest.webmanifest', 'polityka.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
-  'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm', ...FONTS, ...MODS.map(f => f + '?v=' + V)];
+const REST = ['manifest.webmanifest', 'polityka.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm', ...FONTS];
+const mine = html => html.includes('ui/app.js?v=' + V); // strona z tej samej wersji co ten plik
 
-self.addEventListener('install', e => {
-  self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))));
-});
+// Strona i moduły muszą dojść w komplecie: gdy czegoś brakuje (słaby zasięg), instalacja się nie udaje, w pamięci zostaje
+// poprzednia wersja, a przeglądarka spróbuje jeszcze raz. Fonty, ikony i czytnik kodów mogą dojść przy pierwszym użyciu.
+async function install() {
+  // treść czytana od razu do końca: urwane pobieranie wychodzi tu, a połączenie zwalnia się dla następnych plików
+  // (przeglądarka trzyma ich naraz najwyżej sześć, a modułów jest więcej)
+  const get = async u => {
+    const r = await fetch(u, { cache: 'reload' });
+    if (!r.ok) throw new Error(u + ' ' + r.status);
+    await r.clone().arrayBuffer();
+    return r;
+  };
+  const page = await get('./');
+  if (!mine(await page.clone().text())) throw new Error('strona z innej wersji niż ' + V);
+  const mods = await Promise.all(MODS.map(async f => [f + '?v=' + V, await get(f + '?v=' + V)]));
+  const c = await caches.open(CACHE);
+  await Promise.all(mods.map(([u, r]) => c.put(u, r)));
+  await c.put('./', page);
+  await Promise.all(REST.map(u => c.add(u).catch(() => {})));
+}
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(install()); });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
@@ -35,6 +53,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.hostname.endsWith('openfoodfacts.org')) return; // baza produktów zawsze z sieci
+  if (url.origin === location.origin && url.searchParams.has('u')) return; // pytanie o numer wersji: prosto do serwera
 
   // pliki z numerem wersji w adresie (produkty.txt?v=...) się nie zmieniają: z pamięci, bez pobierania w tle;
   // po zmianie numeru stara wersja wylatuje z pamięci
@@ -60,16 +79,17 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  const isPage = req.mode === 'navigate' ||
-    (url.origin === location.origin && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')));
-  if (isPage) {
+  const app = url.origin === location.origin && /\/(index\.html)?$/.test(url.pathname);
+  if (app || req.mode === 'navigate') {
     // no-cache: przeglądarka zawsze pyta serwer, czy jest nowsza wersja (bez tego trzymałaby starą do 10 minut)
     const fresh = fetch(req.url, { cache: 'no-cache' }).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./', copy)); }
+      if (app && res.status >= 500) throw new Error('serwer ' + res.status); // awaria serwera: strona z pamięci
+      // do pamięci tylko strona z tej wersji; nowszą odkłada nowy service worker razem z jej modułami
+      if (app && res.ok) { const a = res.clone(), b = res.clone(); a.text().then(t => mine(t) && caches.open(CACHE).then(c => c.put('./', b))).catch(() => {}); }
       return res;
     });
-    const slow = new Promise((_, reject) => setTimeout(reject, 3500));
-    e.respondWith(Promise.race([fresh, slow]).catch(() => caches.match('./').then(hit => hit || fresh)));
+    const slow = new Promise((_, reject) => setTimeout(reject, 2500));
+    e.respondWith(Promise.race([fresh, slow]).catch(() => caches.match(app ? './' : url.pathname).then(hit => hit || fresh)));
     return;
   }
 

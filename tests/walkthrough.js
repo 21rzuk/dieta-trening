@@ -147,6 +147,7 @@ ok(await p.locator('#sheet .prep').count()===0&&nbs(await p.locator('#sheet [dat
 // 5. trening
 await tap('[data-t=trening]');await tap('[data-a=presets]');await shot('08a-packs');await tap('[data-a=addPack][data-i="0"]');ok(await p.locator('[data-a=start][data-id]').count()===4,'gotowy plan dodaje 4 treningi');await shot('08b-plans');await tap('[data-a=start][data-id]');
 ok((await p.locator('.ex p').first().innerText()).replace(/\u00a0/g,' ').includes('Cel: 4 × 5–8'),'trening pokazuje cel z planu');
+await p.locator('[data-a=tick]').nth(0).click();ok(await p.locator('.set.done').count()===0&&(await p.locator('#toast').textContent()).includes('Wpisz ciężar'),'ława bez kilogramów: prośba o ciężar zamiast serii „masa ciała”');
 await p.locator('input[data-f=w]').nth(0).fill('80');await p.locator('[data-a=tick]').nth(0).click();
 ok(/^2:[23]\d$/.test(await p.locator('#restt').innerText()),'przerwa po serii na ławce: 2:30 (ciężkie ćwiczenie)');
 ok((await p.evaluate(()=>__wl.join(',')))==='req:screen'&&parseFloat(await p.locator('#restp').evaluate(e=>e.style.width))>90,'w czasie przerwy ekran nie gaśnie, pasek postępu przerwy');
@@ -225,9 +226,9 @@ const rxs=()=>p.evaluate(()=>JSON.stringify(JSON.parse(localStorage['fit.v1']).s
 await p.locator('[data-a=exMenu][data-e="1"]').click();const rl0=nb(await p.locator('#sheet [data-a=exRest]').textContent());await tap('#sheet [data-a=exRest]');
 ok(await p.locator('#sheet [data-a=exRestSet][aria-pressed=true]').count()===1,'arkusz przerwy pokazuje obecną przerwę ćwiczenia ('+rl0+')');
 await p.locator('#sheet [data-a=exRestSet][data-n="180"]').click();await p.waitForTimeout(150);
-await p.locator('[data-a=tick][data-e="1"][data-s="0"]').click();
+await p.locator('input[data-f=w][data-e="1"][data-s="0"]').fill('30');await p.locator('[data-a=tick][data-e="1"][data-s="0"]').click();
 ok(/^"[^"]+":180}$/.test((await rxs()).slice(1))&&/^(3:00|2:59)$/.test(await p.locator('#restt').textContent()),'przerwa 3:00 dla ćwiczenia zapisana i użyta po jego serii');
-await p.locator('[data-a=tick][data-e="1"][data-s="0"]').click();
+await p.locator('[data-a=tick][data-e="1"][data-s="0"]').click();await p.locator('input[data-f=w][data-e="1"][data-s="0"]').fill('');
 await p.locator('[data-a=exMenu][data-e="1"]').click();ok(nb(await p.locator('#sheet [data-a=exRest]').textContent())==='Przerwa po serii: 3:00','menu ćwiczenia pokazuje jego przerwę');
 await tap('#sheet [data-a=exRest]');await shot('12e-rest-per-exercise');await p.locator('#sheet [data-a=exRestSet][data-n="0"]').click();await p.waitForTimeout(150);
 ok((await rxs())==='{}','Jak w Ustawieniach: własna przerwa ćwiczenia usunięta');

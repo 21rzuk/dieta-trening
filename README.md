@@ -180,6 +180,8 @@ Strona publikuje się z gałęzi `gh-pages`, a kod źródłowy żyje na `main`, 
 
 Po każdej zmianie w `core/`, `platform/` albo `ui/` trzeba podbić wersję jednym poleceniem: `node tools/wersja.js 1.16.0`. Zmienia ono `?v=` we wszystkich importach i w `index.html`, `VER` w `ui/app.js` i `V` w `sw.js`. Bez nowej wersji telefon zostałby przy starych plikach z pamięci. Samo `node tools/wersja.js` sprawdza, że wszędzie jest ta sama wersja i że `sw.js` zna każdy moduł. Nowy moduł trzeba też dopisać do listy `MODS` w `sw.js`.
 
+Aktualizacja w telefonie (od 1.21.2): przy otwarciu i powrocie z tła, najwyżej co 10 minut, aplikacja pyta serwer o numer wersji (`./?u=…`, prosto do sieci). Gdy jest nowsza, service worker pobiera stronę i wszystkie moduły. Dopiero komplet trafia do pamięci, więc przy słabym zasięgu zostaje poprzednia wersja. Potem strona odświeża się sama, chyba że trwa trening, jest otwarty arkusz albo ktoś już dotknął ekranu: wtedy czeka pasek „Nowa wersja gotowa” z „Odśwież” (w trakcie treningu bez paska). Stan jest w Ustawieniach, w O aplikacji. Pierwszy start nowej wersji odkłada wpisy sprzed aktualizacji w IndexedDB (klucz `przed`, trzy ostatnie); przywraca się je w Ustawieniach, w Dane. W aplikacji natywnej (Capacitor) tego nie ma, bo wersje przychodzą z App Store.
+
 ## Test
 
 ```
@@ -193,6 +195,7 @@ node tests/zapis.js
 node tests/cele.js
 node tests/progres.js
 node tests/sam-trening.js
+node tests/aktualizacja.js
 node tools/wersja.js
 ```
 
@@ -211,5 +214,7 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/zapis.js` sprawdza zapis do pliku na udawanej wtyczce Filesystem, w Node i w przeglądarce: pierwszy zapis, `stan.prev.json`, zabezpieczenie dużego stanu w `stan.duzy.json`, kopie dzienne (zostaje 14), odczyt z pliku po wyczyszczeniu pamięci przeglądarki (pierwszy ekran już z danymi), przerwany zapis, „Usuń wszystkie dane” razem z plikami oraz zwykłą przeglądarkę bez wtyczki.
 
 `tests/sam-trening.js` sprawdza osobę, która tylko trenuje (bez celu kalorii i jedzenia w ostatnich 4 tygodniach): aplikacja otwiera się na Treningu, przypomnienie o kopii jest w Treningu, Postęp liczy tygodnie z treningiem i nie pokazuje kalorii. Przy wpisanym jedzeniu albo celu nic się nie zmienia.
+
+`tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
 
 `tests/progres.js` sprawdza sam silnik progresu na wymyślonych danych, bez przeglądarki: podwójną progresję, odbudowę, powtórkę celu, lżejszy tydzień i powrót po nim, przerwę, podciąganie, rekord liczony od nowa, małe ćwiczenia (ostatni wynik zamiast lżejszego tygodnia, duży skok „ile dasz radę”, „Trzymaj ciężar”), rozgrzewkę oraz 16 tygodni zastoju siły (ciężar nie może zjeżdżać w dół tydzień po tygodniu).

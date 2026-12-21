@@ -166,6 +166,20 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
   ok(eq(t, 100, 8, 'trzymaj'), 'Trzymaj ciężar razem z ciążą: ten sam ciężar, podpowiedź o przełączniku (' + show(t) + ')');
 }
 
+// 12d. seria bez wpisanych kilogramów w ćwiczeniu ze sprzętem to brak danych, a nie „masa ciała”; wpisane 0 znaczy naprawdę bez ciężaru
+{
+  const BAR = 'Wiosłowanie sztangą', bez = (n, name, w, rp) => { const x = W(n, name, four(0, rp)); x.ex[0].sets.forEach(s => { s.w = w; }); return x; };
+  reset([bez(-7, BAR, '', 7)]); t = T(BAR, '6-8');
+  ok(t === null && A.sessions(BAR).length === 0, 'wiosłowanie sztangą bez kg: brak celu zamiast „masa ciała × 8” (' + show(t) + ')');
+  reset([W(-14, BAR, four(60, 8)), bez(-7, BAR, '', 7)]); t = T(BAR, '6-8');
+  ok(eq(t, 62.5, 6, 'ciezar'), 'cel liczy się z ostatniego treningu z ciężarem: 60×8 → 62,5×6 (' + show(t) + ')');
+  reset([bez(-7, 'Hip thrust', '0', 10)]); t = T('Hip thrust', '8-12');
+  ok(eq(t, 0, 11, 'powt'), 'wpisane 0: hip thrust z masą ciała liczy się dalej (' + show(t) + ')');
+  reset([bez(-7, 'Przysiad bułgarski', '', 10)]); t = T('Przysiad bułgarski', '8-12');
+  ok(eq(t, 0, 11, 'powt'), 'przysiad bułgarski bez kg: masa ciała jak dotąd (' + show(t) + ')');
+  ok(A.noKg(BAR, '') && A.noKg('Wznosy bokiem', undefined) && !A.noKg(BAR, '0') && !A.noKg(BAR, '60') && !A.noKg(PULL, '') && !A.noKg('Plank', '') && !A.noKg('Wznosy nóg w zwisie', ''), 'o kilogramy Szlif pyta tylko przy ćwiczeniach ze sprzętem');
+}
+
 // 13. rozgrzewka i ciężar na stronę gryfu
 ok(nb(A.warm(BENCH, 102.5)) === 'Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).', 'ława 102,5 kg: rozgrzewka 50/70/85% i 41,25 kg na stronę z krążkami');
 ok(nb(A.warm('Przysiad ze sztangą', 45)) === 'Rozgrzewka: gryf × 10, 22,5 × 5, 30 × 3, 37,5 × 2. Na stronę gryfu: 12,5 kg (10 + 2,5).', 'przysiad 45 kg: rozgrzewka zaokrąglona w dół do 2,5 kg');

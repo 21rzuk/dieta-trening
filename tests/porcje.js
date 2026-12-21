@@ -26,7 +26,7 @@ const search=async q=>{await p.fill('#q','');await p.fill('#q',q);await p.waitFo
 const base=await p.evaluate(async()=>{const m=await import(document.querySelector('script[type=module]').src.replace('ui/app.js','core/foods.js'));
   const bad=m.BASE.filter(f=>!f.name||!(f.kcal>=0)||!(f.p>=0)||!(f.f>=0)||!(f.c>=0)||!(f.g>0));const n=new Set(m.BASE.map(f=>f.name.toLowerCase()));
   return{n:m.BASE.length,bad:bad.map(f=>f.name).slice(0,5),dup:m.BASE.length-n.size,u:m.UNITS.size,jajko:m.unitsOf('Jajko'),mleko:m.unitsOf('mleko 2%')}});
-ok(base.n>1300,`BASE ma ${base.n} produktów (ok. 224 dawnych i ponad 1100 z USDA)`);
+ok(base.n>1450,`BASE ma ${base.n} produktów (ok. 224 dawnych i ponad 1100 z USDA)`);
 ok(!base.bad.length,'każdy produkt ma kcal, makro i porcję '+base.bad.join(', '));
 ok(base.dup===0,'bez zdublowanych nazw');
 ok(base.u>1000,`porcje domowe dla ${base.u} produktów`);
@@ -36,6 +36,10 @@ ok(base.mleko.some(([l,g])=>l==='szklanka'&&g>250&&g<265),'Mleko 2%: szklanka 25
 await tap('[data-a=add][data-m="0"]');
 let l=await search('kasza manna');ok(l.some(n=>/^Kasza manna/.test(n)),'szukanie znajduje nowy produkt: '+l.slice(0,3).join(', '));
 l=await search('bob');ok(l.some(n=>/^Bób/.test(n)),'szukanie bez polskich znaków (bob → Bób)');
+l=await search('ogorkowa');ok(l.some(n=>n==='Zupa ogórkowa'),'dania domowe: ogórkowa ('+l.slice(0,3).join(', ')+')');
+l=await search('kotlet mielony');ok(l[0]==='Kotlet mielony','dania domowe: kotlet mielony na górze');
+await p.waitForFunction(()=>window.__dbOk||document.querySelector('#fl'),null,{timeout:5000});
+await p.fill('#q','');await p.fill('#q','fasola freshona');await p.waitForFunction(()=>[...document.querySelectorAll('#fl [data-a=pick]')].some(x=>/Red Kidney Beans/.test(x.textContent)),null,{timeout:20000}).then(()=>ok(true,'polskie słowa: „fasola freshona” znajduje Red Kidney Beans (Freshona)')).catch(()=>ok(false,'polskie słowa: „fasola freshona” nie znajduje Red Kidney Beans'));
 l=await search('banan');ok(l[0]==='Banan','Banan na górze');
 await tap('#fl [data-a=pick]');
 const chips=await p.$$eval('.uch button',e=>e.map(x=>x.textContent));

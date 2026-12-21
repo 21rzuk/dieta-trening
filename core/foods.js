@@ -1,8 +1,9 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.22.0';
-import {S} from './state.js?v=1.22.0';
-import {PODST,JEDN} from './podstawowe.js?v=1.22.0';
+import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.22.1';
+import {S} from './state.js?v=1.22.1';
+import {PODST,JEDN} from './podstawowe.js?v=1.22.1';
+import {DANIA} from './dania.js?v=1.22.1';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -229,11 +230,12 @@ Wódka|231|0|0|0|50
 Kawa czarna|2|0.1|0|0|250
 Kawa z mlekiem|25|1.5|1|2.5|250`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
 /* porcje domowe: [[etykieta, gramy], ...], np. [['szt.',118],['łyżka',15],['szklanka',250]]. Szukane po nazwie (nz), więc działają
-   też przy ostatnio jedzonych i ulubionych. Podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE. */
+   też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE. */
 const units=s=>s?s.split(';').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}):[];
 export const UNITS=new Map;
 for(const l of JEDN.split('\n')){const i=l.indexOf('|');UNITS.set(nz(l.slice(0,i)),units(l.slice(i+1)))}
 {const have=new Set(BASE.map(f=>nz(f.name)));
+  for(const l of DANIA.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}
   for(const l of PODST.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);const u=units(a[6]);if(u.length)UNITS.set(k,u);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}}
 export const unitsOf=name=>UNITS.get(nz(name))||[];
 /* te same produkty w posiłku: jeden wiersz ze sztukami; 2–4 sztuki jak stos kart, od 5 jeszcze liczba.
@@ -250,7 +252,7 @@ export const offTxt=x=>typeof x.off==='number'?'−'+x.off+'%':x.off?String(x.of
 /* ---------- duża baza produktów ----------
    produkty.txt to wyciąg z Open Food Facts (licencja ODbL): produkty sprzedawane w Polsce i z polskim kodem kreskowym (590), z pełnymi wartościami.
    Ładuje się przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii: kod|nazwa|kcal|B|T|W|porcja */
-export const DBV='2026-12-21'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
+export const DBV='2026-12-21b'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
 /* ulubione: S.favs[id] = {name, kcal, p, f, c na 100 g, g porcja, code?, off?}. Id z nazwy, więc jeden produkt to zawsze jeden wpis.
    Odznaczenie zostawia wpis z off:1 i nowszym u, żeby wczytanie starszej kopii nie przywróciło gwiazdki. */
 export const favId=name=>'f:'+nz(name).replace(/\s+/g,' ').trim();

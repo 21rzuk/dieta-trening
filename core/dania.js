@@ -1,0 +1,148 @@
+/* Polskie dania domowe policzone z przepisów (tools/dania.txt, tools/dania.js) ze składników z wbudowanej bazy.
+   Format jak BASE: nazwa|kcal|B|T|W na 100 g|typowa porcja g. Plik generowany; poprawiaj przepisy w tools/dania.txt. */
+export const DANIA=`Zupa ogórkowa|35|0.8|1.5|4.9|350
+Zupa pomidorowa z ryżem|39|1.2|1.3|5.8|350
+Krupnik|48|3.1|0.9|7|350
+Kapuśniak|34|1.1|1.7|3.6|350
+Grochówka|95|4.5|4.4|9.9|350
+Fasolówka|73|3.9|2.1|10.2|350
+Zupa jarzynowa|33|1|1.2|4.9|350
+Zupa grzybowa|48|1.4|1.9|6.8|350
+Zupa szczawiowa|29|0.9|1.3|3.6|350
+Zupa brokułowa (krem)|37|1.3|1.7|4.7|350
+Krem z dyni|39|0.8|2.1|5|350
+Zupa cebulowa|69|3|3.4|6.7|350
+Zupa gulaszowa|57|4.5|2.2|5|350
+Zupa koperkowa|37|1.2|1.6|4.5|350
+Zupa kalafiorowa|33|1.2|1.5|3.9|350
+Barszcz ukraiński|36|1.4|0.8|6.1|350
+Chłodnik litewski|52|3.4|2.1|5.1|300
+Flaki wołowe (zupa)|49|4.9|2.3|2.1|350
+Zupa ziemniaczana|46|1.2|2.2|5.6|350
+Kotlet mielony|323|16|24.7|8.2|120
+Kotlet de volaille|302|20.4|19|12|200
+Kotlet z piersi kurczaka panierowany|242|22.4|11.2|12.1|150
+Schab pieczony ze śliwką|220|25.7|9.2|7.6|150
+Karkówka pieczona|258|21.7|17.9|1.2|150
+Pieczeń wieprzowa|320|21.5|24.8|1.2|150
+Pieczeń wołowa w sosie|124|14|5.6|3.8|180
+Zrazy wołowe zawijane|149|17|7.5|3.2|200
+Pulpety w sosie pomidorowym|155|8.4|10.2|7.1|250
+Klopsiki w sosie koperkowym|173|9.7|12.1|5.9|250
+Gulasz wieprzowy|159|9.6|11.4|4.3|250
+Strogonow wołowy|115|12|6.1|3|250
+Leczo|91|3|6.7|5.1|300
+Leczo bez kiełbasy|48|1.3|2.5|5.8|300
+Kurczak w sosie śmietanowym|134|15.2|6.6|3.5|250
+Kurczak curry z ryżem|156|8.9|7.2|14.1|350
+Udko pieczone z ziemniakami|223|12.1|14.1|11.7|400
+Kurczak pieczony (cały)|298|24.5|21.6|0|200
+Wątróbka smażona z cebulą|168|14.8|9.1|6.1|200
+Żeberka pieczone w miodzie|389|20.5|30.4|6.9|250
+Golonka pieczona|359|24.6|28.1|0|350
+Kaszanka smażona z cebulą|300|11.3|26.2|4.4|200
+Ryba smażona w panierce|215|18.1|10.6|11|150
+Łosoś pieczony z warzywami|145|10.4|9.5|5|350
+Śledź w śmietanie|189|7.9|13.5|8.6|150
+Śledź w oleju z cebulą|329|9.7|28.7|8|100
+Ryba po grecku z dorsza|107|8.7|4.8|7.6|200
+Pierogi z kapustą i grzybami|148|3.9|3|26.6|250
+Pierogi z serem na słodko|196|10.8|2.5|32.2|250
+Pierogi z jagodami|162|3.7|2.2|32.4|250
+Pierogi leniwe|210|14.7|7.1|21.3|250
+Uszka z grzybami|174|5.1|3|32.9|150
+Kopytka|145|4|0.7|30.7|250
+Kluski śląskie|140|2.7|0.1|32.6|250
+Pyzy z mięsem|127|4.8|3.9|18.5|250
+Knedle ze śliwkami|138|3.1|2.2|26.9|250
+Kluski na parze|258|7.7|4.8|45.9|200
+Łazanki z kapustą|113|3.8|4.5|14.4|300
+Makaron z serem i cukrem|168|8.6|3.6|25.2|300
+Makaron z truskawkami|129|3.4|3.3|22.1|300
+Ryż z jabłkami (zapiekany)|131|1.6|2.4|26|250
+Placki z cukinii|158|4.4|9.8|14|150
+Racuchy z jabłkami|235|5|9.9|32.4|150
+Placki ziemniaczane ze śmietaną|214|3.8|13|21.4|250
+Naleśniki z dżemem|185|5.2|4.4|30.6|200
+Naleśniki (same)|185|7.2|6.3|25|150
+Krokiety z kapustą i grzybami|156|5.2|7.7|16.8|200
+Krokiety z mięsem|252|10.4|15.2|18.1|200
+Gołąbki z ryżem i mięsem (bez sosu)|131|6.9|7.2|9.7|250
+Fasolka po bretońsku z kiełbasą|149|8|6.2|15.9|300
+Bigos z kiełbasą i mięsem|129|6.4|8.8|6.4|300
+Kapusta zasmażana|87|2.6|6|5.9|200
+Fasolka szparagowa z bułką tartą|92|2.4|4.9|10.9|200
+Mizeria|54|1.2|4.2|3.7|150
+Surówka z marchewki i jabłka|50|0.7|0.2|12.3|150
+Surówka z kapusty (coleslaw)|120|1.3|10.6|5.9|150
+Surówka z kiszonej kapusty|59|0.9|3.6|6.5|150
+Buraczki zasmażane|81|1.9|2.7|13.4|150
+Sałatka grecka|97|2.9|7.9|4.5|250
+Sałatka cezar z kurczakiem|173|14|9.6|7.8|300
+Sałatka z tuńczykiem i makaronem|170|8.1|8.7|15.4|300
+Sałatka z jajkiem i szczypiorkiem|205|9|17.1|3.6|150
+Pasta jajeczna|237|10.5|20.8|1.3|50
+Pasta z tuńczyka|176|17.1|11|2.5|50
+Twarożek ze szczypiorkiem|117|12.3|5.8|3.7|100
+Sałatka śledziowa (pod pierzynką)|190|5.4|14.2|10.3|200
+Sałatka makaronowa z kurczakiem|162|9.4|7.9|13.8|300
+Ziemniaki gotowane z koperkiem|104|1.7|2.5|19.3|250
+Puree ziemniaczane|103|1.9|3.1|17.4|200
+Ziemniaki opiekane|136|2.5|5|21.3|200
+Kasza gryczana z masłem|117|3.3|3.7|19.3|200
+Kasza jaglana na mleku|104|4.3|2.2|16|300
+Kasza manna na mleku|88|3.9|1.8|13.9|300
+Owsianka na wodzie z bananem|76|2.1|1.1|14.8|300
+Owsianka z jabłkiem i cynamonem|101|3.5|2|17.4|300
+Jajecznica z boczkiem|265|14.4|22.4|0.6|150
+Jajecznica ze szczypiorkiem|188|12.6|14.6|1|130
+Jajka sadzone (2 szt.)|228|12.7|19.1|0.7|100
+Omlet z warzywami|105|6.6|7.1|3.8|200
+Szakszuka|88|4.6|5.8|4.4|300
+Parówki na gorąco (2 szt.)|290|10.3|25.8|4.2|100
+Kanapka z szynką i serem|284|12.8|13.2|27.8|120
+Kanapka z twarożkiem|164|10.2|2.5|24|120
+Tost z serem|325|13.5|16.6|29.6|100
+Zapiekanka z pieczarkami|212|10.3|9|22.9|250
+Hot dog|253|8.8|12.7|25.3|150
+Pizza z szynką i pieczarkami|235|11|9.4|26.6|300
+Tortilla z kurczakiem i warzywami|130|12.4|2.9|13.6|250
+Makaron z sosem pomidorowym|125|4.9|1.8|22.1|350
+Makaron carbonara|203|11.6|7.9|21|350
+Makaron ze szpinakiem i fetą|149|5.5|6.3|18.1|350
+Makaron z kurczakiem w sosie śmietanowym|149|11.3|4.1|16.4|350
+Lasagne|193|10.9|10|14.2|350
+Risotto z kurczakiem|111|7.1|2.9|13.5|350
+Ryż z warzywami i jajkiem (smażony)|144|4.3|5.2|19.8|300
+Kurczak słodko-kwaśny z ryżem|135|7.6|2.6|20|350
+Chili con carne domowe|136|8|7.9|8|350
+Kebab z frytkami (talerz)|173|11.3|8.9|11.9|500
+Burger domowy|231|15.9|10.9|16.4|300
+Zapiekanka ziemniaczana z kiełbasą|183|7|11.6|12.7|300
+Zapiekanka makaronowa z brokułem|136|7|4.2|18.1|300
+Gofry|255|7.3|10.2|33.5|80
+Gofr z bitą śmietaną i owocami|189|5.3|8.9|22.2|150
+Szarlotka domowa|227|3.2|9.8|32.9|120
+Placek drożdżowy ze śliwkami|213|4.9|5.6|36.2|100
+Murzynek|386|7.2|21.1|44.3|80
+Babka marmurkowa|426|6.6|23.4|48.4|80
+Sernik na zimno|241|13|12.3|19.7|120
+Kisiel owocowy|46|0.3|0|11.4|250
+Budyń na mleku|103|3.3|3.2|15.4|250
+Galaretka owocowa z owocami|50|1.8|0.1|10.9|200
+Kompot z jabłek|26|0.1|0|6.8|250
+Kompot z suszu|49|0.3|0.1|12.8|250
+Koktajl bananowy na mleku|70|2.6|1.4|12.5|300
+Koktajl truskawkowy z jogurtem|56|2.7|1.2|8.9|300
+Koktajl białkowy z bananem|81|7.8|1.5|9.8|400
+Herbata z cukrem|13|0|0|3.4|250
+Kawa z mlekiem i cukrem|19|0.7|0.4|2.9|250
+Kakao na mleku domowe|69|3.8|2.3|10|250
+Kanapka z masłem orzechowym i bananem|235|7.3|8.1|35.3|120
+Grzanki z czosnkiem|379|10|16.7|47.7|50
+Frytki z batatów|151|2.4|4.9|24.9|150
+Warzywa na patelnię (smażone)|106|3.3|4.3|13.8|250
+Hummus z warzywami|96|2.8|5.7|8.1|200
+Pieczarki smażone z cebulą|60|3.4|3.6|5.2|150
+Kurczak z warzywami na patelni|117|13.9|3.5|7.1|300
+Indyk duszony z warzywami|87|11.9|2.8|3.4|300`;

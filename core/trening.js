@@ -120,7 +120,7 @@ export function sessions(name){ // zakończone treningi z tym ćwiczeniem, od na
   const typo=s=>md>0&&num(s.w)>0&&(num(s.w)>=md*TYPO||num(s.w)<=md/TYPO);
   for(let{w,e,x}of all){if(x.d.some(typo)){x=work({...e,sets:x.d.filter(s=>!typo(s))});if(!x)continue}
     const g=range(exReps(e));
-    out.push({date:w.date,...(g.hi>0?{lo:g.lo,hi:g.hi}:{}),imp:!!w.imp,w:x.w,r:x.r,rec:o===null?0:Math.max(0,...x.d.filter(s=>num(s.r)<=15).map(s=>e1(num(s.w)+o,num(s.r)))),
+    out.push({date:w.date,mx:Math.max(...x.d.map(s=>num(s.w))),...(g.hi>0?{lo:g.lo,hi:g.hi}:{}),imp:!!w.imp,w:x.w,r:x.r,rec:o===null?0:Math.max(0,...x.d.filter(s=>num(s.r)<=15).map(s=>e1(num(s.w)+o,num(s.r)))),
       ...(e.tr!=null?{tw:e.tw,tr:e.tr,why:e.why,miss:!hitT(x,e,o)}:{})})}
   return out;
 }
@@ -128,6 +128,10 @@ export function work(e){ // seria robocza ćwiczenia: najczęstszy ciężar od 9
   const d=e.sets.filter(s=>s.done&&num(s.r)>0&&!noKg(e.name,s.w));if(!d.length)return null;
   const mx=Math.max(...d.map(s=>num(s.w))),wk=d.filter(s=>num(s.w)>=mx-Math.abs(mx)*.1),cnt={};wk.forEach(s=>{const k=num(s.w);cnt[k]=(cnt[k]||0)+1});
   const w=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||b-a)[0];return{d,w,r:Math.min(...wk.filter(s=>num(s.w)===w).map(s=>num(s.r)))}}
+// Ciężar możliwy, ale podejrzany (185 zamiast 85): ponad 1,5 raza więcej niż dotąd (z masą ciała przy dociążeniu) i co najmniej 10 kg więcej.
+// Zwraca dotychczasowy najcięższy ciężar albo 0, gdy nie ma o co pytać: bez historii i przy celu z tym ciężarem.
+export function oddW(name,w,tw=0){const mx=Math.max(0,...sessions(name).map(s=>s.mx),num(tw)),o=BWX.test(name)?bw()||70:0;
+  return mx>0&&w-mx>=10&&w+o>1.5*(mx+o)?mx:0}
 export const hitT=(x,e,o)=>{const a=x.w+(o||0)>0,b=e.tw+(o||0)>0;if(a!==b)return a; // cel bez ciężaru, a jest dołożony: zrobiony; cel z ciężarem, a seria bez: nie
   const sc=(w,r)=>w+(o||0)>0?e1(w+(o||0),r):r;return sc(x.w,x.r)>=sc(e.tw,e.tr)-1e-6}; // cel zrobiony: szacowany maks nie mniejszy niż z celu
 export function adv(st,lo,hi,step,rec,main,o=0,nw=false,nm=''){ // jeden tydzień do przodu; o: waga ciała przy podciąganiu; nw: ćwiczenie bez ciężaru

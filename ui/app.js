@@ -3,7 +3,7 @@
 import {ago,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.22.3';
 import {DEF,KINDS,MEALS,S,active,adopt,day,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.22.3';
 import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,unitsOf,when} from '../core/foods.js?v=1.22.3';
-import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,noKg,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.22.3';
+import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,noKg,oddW,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.22.3';
 import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.22.3';
 import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.22.3';
 import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.22.3';
@@ -508,6 +508,10 @@ const OBG=[['red','Schudnąć','redukcja'],['utrz','Utrzymać wagę','i budować
 const SEXL=[['K','Kobieta'],['M','Mężczyzna'],['X','Średnia z obu']];
 const ACTL=[['siedze','Głównie siedzę'],['troche','Trochę chodzę'],['nogi','Dużo na nogach'],['fizycznie','Praca fizyczna']];
 const lastW=()=>{const k=Object.keys(S.days).filter(k=>S.days[k].weight).sort().pop();return k?S.days[k].weight:0};
+// waga ciała inna o ponad 10% od ostatniej z wcześniejszego dnia: ta ostatnia waga, a gdy nie ma o co pytać, 0
+const oddBw=v=>{const k=Object.keys(S.days).filter(k=>k<today()&&S.days[k].weight>0).sort().pop(),l=k?S.days[k].weight:0;return v>0&&l&&Math.abs(v-l)>l*.1?l:0};
+const askBw=(v,l)=>sheet('Na pewno '+d1(v)+'\u00a0kg?',`<p class="cap" style="padding-left:0">Ostatnio waga wynosiła ${d1(l)}\u00a0kg.</p><div class="btns"><button class="btn sec2" data-a="close">Popraw</button><button class="btn" data-a="saveW" data-ok="${v}">Tak, zapisz</button></div>`);
+const askW=(e,d,v,mx)=>sheet('Na pewno '+kg(v)+'\u00a0kg?',`<p class="cap" style="padding-left:0">${esc(e.name)}: dotąd najwięcej było ${BWX.test(e.name)?'+':''}${kg(mx)}\u00a0kg.</p><div class="btns"><button class="btn sec2" data-a="tickNo" data-e="${d.e}" data-s="${d.s}">Popraw</button><button class="btn" data-a="tickOk" data-e="${d.e}" data-s="${d.s}">Tak, zapisz</button></div>`);
 const profTxt=pr=>['Cel: '+(OBG.find(x=>x[0]===pr.goal)||['','Utrzymać wagę'])[1].toLowerCase(),pr.by?pl(new Date().getFullYear()-pr.by,'rok','lata','lat'):'',pr.h?pr.h+' cm':'',ACT[pr.act]?(ACTL.find(x=>x[0]===pr.act)||[])[1].toLowerCase():'',pr.tr!=null?pl(pr.tr,'trening','treningi','treningów')+' w tygodniu':'',pr.preg===1?'ciąża':pr.preg===2?'karmienie piersią':''].filter(Boolean).join(' · ');
 let ob=null; // arkusz celu: {from:'ob'|'set', demo, goal, sex, by, h, w, act, tr}
 const OBN=5; // kroki po powitaniu: cel, o Tobie, ruch, wynik, plan
@@ -647,6 +651,7 @@ const A={
   tick(d,el){const w=active(),e=w.ex[+d.e],s=e.sets[+d.s];
     qFlush();if(!s.done&&noKg(e.name,s.w)){moveS(+d.e,+d.s);qsShow(80);return toast('Ustaw ciężar pod serią'+(qsR(e,'w',s.w).min?'':' (0, gdy bez ciężaru)'))} // inaczej następny cel wyszedłby „masa ciała”
     if(!s.done&&!num(s.r)){moveS(+d.e,+d.s);qsShow(80);return toast('Ustaw liczbę powtórzeń')}
+    if(!s.done&&!(num(s.w)<=e.okw)){const mx=oddW(e.name,num(s.w),e.tw);if(mx)return askW(e,d,num(s.w),mx)} // 185 zamiast 85: jedno pytanie na ćwiczenie, przy zwykłym ciężarze żadnego
     const pr=!s.done&&num(s.w)>0&&best(e.name,w.id)>0&&e1(num(s.w),num(s.r))>Math.max(best(e.name,w.id),...e.sets.filter(x=>x.done).map(x=>e1(num(x.w),num(x.r))),0)+.01;
     s.done=!s.done;if(s.done)s.t=Date.now();else delete s.t;selS=s.done?nextS(w,+d.e):{x:e,s:+d.s};
     if(s.done&&selS&&selS.x===e&&nil(e.sets[selS.s].r))e.sets[selS.s].r=s.r; // następna seria bez powtórzeń zaczyna od zrobionych przed chwilą
@@ -655,6 +660,8 @@ const A={
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();
     if(s.done&&e.sets.every(x=>x.done)){const ni=w.ex.findIndex((x,j)=>j>+d.e&&x.sets.some(y=>!y.done)),el=ni>=0?document.querySelectorAll('.ex')[ni]:$('.fin'); // ćwiczenie skończone: następne na górę ekranu, a po ostatnim karta końca
       if(el)el.scrollIntoView({behavior:calm(),block:ni>=0?'start':'center'})}else qsShow()},
+  tickOk(d){const w=active(),e=w&&w.ex[+d.e],s=e&&e.sets[+d.s];close();if(!s||s.done)return;e.okw=num(s.w);A.tick(d)},
+  tickNo(d){close();moveS(+d.e,+d.s);qsShow(80)},
   setSel(d){moveS(+d.e,+d.s)},
   sStep(d){const w=active(),c=w&&curS(w);if(!c)return;const e=w.ex[c[0]],f=d.f,v=e.sets[c[1]][f],R=qsR(e,f,v),n=+d.n,x=num(v);
     const y=(f==='w'?noKg(e.name,v):nil(v))?R.def:n>0?Math.floor(x/R.st+1e-9)*R.st+R.st:Math.ceil(x/R.st-1e-9)*R.st-R.st; // krok do najbliższej wielokrotności
@@ -722,7 +729,7 @@ const A={
   restAdd(){if(restEnd<Date.now()){restEnd=Date.now();restLen=0}restEnd+=30000;restLen+=30000;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);tick()},
   restSkip(){restEnd=0;lsSet('fit.rest',0);tick();wake(false)},
   // postęp i ustawienia
-  saveW(){const v=num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');day(today(),1).weight=v;put('days',today());render();toast('Waga zapisana')},
+  saveW(d){const v=d&&d.ok?+d.ok:num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');const lw=oddBw(v);if(lw&&!(d&&d.ok))return askBw(v,lw);if(d&&d.ok)close();day(today(),1).weight=v;put('days',today());render();toast('Waga zapisana')},
   settings(d){const sec=d&&d.s;if(sec&&SET[sec])return SET[sec]();const g=S.settings;
     sheet('Ustawienia',`<div class="card">${[['dieta','Dieta',dietTxt(g)+(g.promo?' · promocje':'')],
       ['trening','Trening',`Przerwy ${mmss(g.restM)} i ${mmss(g.rest)} · ${AWK[g.awake===0?0:g.awake===2?2:1].toLowerCase()}`],
@@ -751,7 +758,8 @@ const A={
     el.value=nbFmt(d.t,Math.min(c.max,Math.max(c.min,v)));nbSync(el)},
   obSet(d){ob[d.k]=d.k==='tr'||d.k==='preg'?+d.v:d.v;if(d.k==='sex'){const pg=$('#obpg');if(pg)pg.hidden=d.v==='M';if(d.v==='M')ob.preg=0;nbSex()}
     document.querySelectorAll('#sheet [data-a=obSet]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(ob[b.dataset.k]))));calcUpd()}, // wszystkie grupy: płeć „mężczyzna” zeruje też odpowiedź o ciąży
-  calcSave(){calcRead();const o=calcRes(),pr={goal:ob.goal||'utrz'};
+  calcSave(){calcRead();const lw=ob.demo?0:oddBw(ob.w);if(lw&&ob.okw!==ob.w){ob.okw=ob.w;return toast('Waga '+d1(ob.w)+'\u00a0kg? Ostatnio było '+d1(lw)+'\u00a0kg. Popraw ją albo zapisz jeszcze raz')}
+    const o=calcRes(),pr={goal:ob.goal||'utrz'};
     if(ob.demo){if(!o.blocked&&$('#sk')&&num($('#sk').value)<800)return toast(TXT.k800);return A.obPlan()} // podgląd: bez zapisu
     for(const k of ['sex','act'])if(ob[k])pr[k]=ob[k];if(ob.tr!=null)pr.tr=ob.tr;const y=new Date().getFullYear();if(ob.by>=y-110&&ob.by<=y-5)pr.by=ob.by;if(ob.h>=100&&ob.h<=250)pr.h=ob.h;
     if(ob.k&&ob.k!==1)pr.k=ob.k;if(ob.preg&&ob.sex!=='M')pr.preg=ob.preg; // osobisty mnożnik z przeglądu zostaje; ciąża tylko z profilu

@@ -8,7 +8,7 @@ const fs=require('fs'),path=require('path');
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome';
 const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
-const nbs=s=>String(s).replace(/\u00a0/g,' ');
+const nbs=s=>String(s).replace(/\u00a0/g,' '),num=v=>parseFloat(String(v).replace(',','.'));
 (async()=>{
 const scheme=process.argv[2]||'light';
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']});
@@ -41,10 +41,17 @@ const t1=await sheet();
 ok((await title())==='co chcesz osiągnąć?'&&t1.includes('Schudnąć')&&t1.includes('Utrzymać wagę')&&t1.includes('Przybrać na masie')&&t1.includes('Nie liczę kalorii')&&await p.locator('#sheet .dots i.on').count()===1,'krok 1 z 5: tylko cel, cztery odpowiedzi');
 await shot('60b-cel');
 await tap('[data-a=obGoal][data-g=red]');await p.waitForTimeout(150);
-ok((await title())==='policzmy twój cel'&&await p.locator('#sheet .dots i.on').count()===2&&await p.locator('#sheet input').count()===3&&await p.locator('#oba').count()===0,'krok 2: tylko płeć do wzoru, rok, wzrost, waga');
+ok((await title())==='policzmy twój cel'&&await p.locator('#sheet .dots i.on').count()===2&&await p.locator('#sheet input:not([type=range])').count()===3&&await p.locator('#sheet input[type=range]').count()===3&&await p.locator('#oba').count()===0&&(await p.inputValue('#obage'))==='30'&&(await p.inputValue('#obh'))==='172'&&(await p.inputValue('#obw'))==='72','krok 2: płeć do wzoru, wiek, wzrost i waga na suwakach z wartościami na start (30 lat, 172 cm, 72 kg)');
 await tap('[data-a=obMove]');await p.waitForTimeout(150);
-ok((await title())==='policzmy twój cel'&&nbs(await p.locator('#toast').textContent()).includes('Uzupełnij: płeć, rok urodzenia, wzrost, wagę'),'puste pola: zostaje na kroku i mówi, czego brakuje');
-await tap('[data-a=obSet][data-k=sex][data-v=M]');await p.fill('#oby',String(Y-30));await p.fill('#obh','180');await p.fill('#obw','77,1');
+ok((await title())==='policzmy twój cel'&&nbs(await p.locator('#toast').textContent()).includes('Uzupełnij: płeć.'),'bez płci: zostaje na kroku i mówi, czego brakuje (reszta ma wartości na start)');
+await tap('[data-a=obSet][data-k=sex][data-v=M]');await p.waitForTimeout(80);
+ok((await p.inputValue('#obh'))==='178'&&(await p.inputValue('#obw'))==='80'&&nbs(await p.locator('#obhn').textContent())==='średnio u mężczyzn'&&nbs(await p.locator('#obagen').textContent())==='ustaw swój','płeć ustawia start wzrostu i wagi (178 cm, 80 kg), podpisy mówią, że to wartości na start');
+await tap('[data-a=nstep][data-t=obage][data-n="1"]');await tap('[data-a=nstep][data-t=obage][data-n="1"]');await tap('[data-a=nstep][data-t=obage][data-n="-1"]');
+ok((await p.inputValue('#obage'))==='31'&&(await p.inputValue('#obager'))==='31'&&nbs(await p.locator('#obagen').textContent())==='','wiek: + + − daje 31, suwak idzie za liczbą, podpis „ustaw swój” znika');
+await p.locator('#obhr').fill('183');ok((await p.inputValue('#obh'))==='183','suwak wzrostu zmienia dużą liczbę (183 cm)');
+await tap('[data-a=nstep][data-t=obw][data-n="-1"]');ok((await p.inputValue('#obw'))==='79,9'&&(await p.inputValue('#obwr'))==='80','waga: − o 0,1 kg (79,9), suwak co 0,5 kg stoi na 80');
+await tap('[data-a=obSet][data-k=sex][data-v=K]');await p.waitForTimeout(80);ok((await p.inputValue('#obh'))==='183'&&(await p.inputValue('#obw'))==='79,9','ruszone liczby zostają przy zmianie płci');
+await tap('[data-a=obSet][data-k=sex][data-v=M]');await p.fill('#obage','30');await p.fill('#obh','180');await p.fill('#obw','77,1');
 ok(await p.locator('#sheet [data-a=obSet][data-k=sex][aria-pressed=true]').count()===1,'zaznaczona płeć do wzoru');
 await shot('61-o-tobie');
 await tap('[data-a=obMove]');await p.waitForTimeout(150);
@@ -58,6 +65,8 @@ ok((await p.inputValue('#sk'))==='2550'&&(await p.inputValue('#sp'))==='140'&&(a
 ok(t2.includes('To szacunek na start, nie zalecenie lekarskie')&&t2.includes('116 123')&&t2.includes('Wyliczenia są dla zdrowych dorosłych'),'teksty: szacunek, spokojne tempo z numerem 116 123, dla kogo nie są wyliczenia');
 await shot('61b-wynik');
 await tap('#sheet details.chg summary');await p.waitForTimeout(100);ok(await p.locator('#sk').isVisible(),'„Zmień liczby” pokazuje pola');
+await tap('[data-a=nstep][data-t=sk][data-n="1"]');const k1=await p.inputValue('#sk');await tap('[data-a=nstep][data-t=sk][data-n="-1"]');await tap('[data-a=nstep][data-t=sk][data-n="-1"]');await tap('[data-a=nstep][data-t=sp][data-n="1"]');
+ok(k1==='2600'&&(await p.inputValue('#sk'))==='2500'&&(await p.inputValue('#sp'))==='145','kcal − i + o 50 (2550 → 2600 → 2500), białko + o 5 (140 → 145)');await p.fill('#sp','140');
 await p.fill('#sk','2500');
 await tap('[data-a=calcSave]');await p.waitForTimeout(200);
 ok((await title())==='wybierz plan'&&await p.locator('#sheet .dots i.on').count()===5&&await p.locator('#sheet [data-a=obPack]').count()>=3,'krok 5: gotowe plany do wyboru');
@@ -79,6 +88,14 @@ await p.locator('[data-t=dieta]').click();await p.waitForTimeout(150);
 await shot('63b-dieta-pasmo');
 ok(await p.locator('.sec h2',{hasText:'Przegląd celu'}).count()===0,'świeży cel: bez przeglądu');
 await p.reload();await p.waitForTimeout(700);ok(!(await open()),'po ponownym otwarciu ekran powitalny się nie pokazuje');
+// Postęp: waga dziś jako duża liczba z − i + (1.21.0)
+await p.locator('[data-t=postep]').click();await p.waitForTimeout(150);
+ok((await p.inputValue('#wt'))==='77,1'&&nbs(await p.locator('.wst').textContent()).includes('Dzisiejsza waga jest zapisana'),'Postęp: waga dziś w dużej liczbie (77,1), z podpisem, że jest zapisana');
+await tap('[data-a=nstep][data-t=wt][data-n="1"]');ok((await p.inputValue('#wt'))==='77,2','waga dziś: + o 0,1 kg');
+{const b=p.locator('[data-a=nstep][data-t=wt][data-n="1"]');await b.hover();await p.mouse.down();await p.waitForTimeout(1300);await p.mouse.up();await p.waitForTimeout(100);const v=num(await p.inputValue('#wt'));
+ ok(v>=77.6&&v<=80,'przytrzymanie + przyspiesza ('+v+')');}
+await p.fill('#wt','77,1');await tap('[data-a=saveW]');await p.waitForTimeout(100);ok((await st()).days[Object.keys((await st()).days)[0]].weight===77.1,'waga zapisana z dużej liczby');
+await p.locator('[data-t=dieta]').click();await p.waitForTimeout(100);
 // Ustawienia, Dieta: profil i „Policz ze wzoru” z zapisanymi danymi
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
 ok((await sheet()).includes('Cel: schudnąć · 30 lat · 180 cm · trochę chodzę · 5 treningów w tygodniu'),'Dieta w Ustawieniach pokazuje dane z profilu');
@@ -143,7 +160,7 @@ await ctx.close()}
 // 3. osoba poniżej 18 lat: bez propozycji celu
 {const{ctx,p}=await mk();const{tap,sheet,st}=helpers(p);
 await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
-await tap('[data-a=obStart]');await tap('[data-a=obGoal][data-g=red]');await tap('[data-a=obSet][data-k=sex][data-v=K]');await p.fill('#oby',String(Y-16));await p.fill('#obh','165');await p.fill('#obw','55');
+await tap('[data-a=obStart]');await tap('[data-a=obGoal][data-g=red]');await tap('[data-a=obSet][data-k=sex][data-v=K]');await p.fill('#obage','16');await p.fill('#obh','165');await p.fill('#obw','55');
 await tap('[data-a=obMove]');await p.waitForTimeout(100);await tap('[data-a=obRes]');await p.waitForTimeout(150);
 const t=await sheet();ok(t.includes('Wyliczenia są przygotowane dla dorosłych')&&t.includes('116 111')&&await p.locator('#sk').count()===0,'poniżej 18 lat: bez celu kalorii, telefon zaufania 116 111');
 await tap('[data-a=calcSave]');await p.waitForTimeout(200);const s=await st();
@@ -191,7 +208,7 @@ ok(await p.locator('#sheet.full .wel').count()===1&&(await sheet()).includes('Po
 await shot('67-podglad-powitania');
 await tap('[data-a=obStart]');await p.waitForTimeout(120);ok((await sheet()).includes('Podgląd, nic się nie zapisze'),'kroki też oznaczone jako podgląd');
 await tap('[data-a=obGoal][data-g=red]');await p.waitForTimeout(150);
-await tap('[data-a=obSet][data-k=sex][data-v=M]');await p.fill('#oby',String(Y-30));await p.fill('#obh','180');await p.fill('#obw','80');
+await tap('[data-a=obSet][data-k=sex][data-v=M]');await p.fill('#obage','30');await p.fill('#obh','180');await p.fill('#obw','80');
 await tap('[data-a=obMove]');await p.waitForTimeout(120);await tap('[data-a=obRes]');await p.waitForTimeout(150);
 ok((await title())==='twój cel na start'&&+(await p.inputValue('#sk'))>1500,'wynik celu jak u nowej osoby');
 await tap('[data-a=calcSave]');await p.waitForTimeout(150);
@@ -206,7 +223,7 @@ ok(await p.evaluate(()=>localStorage.getItem('fit.v1'))===before,'„Nie liczę 
 await go();await tap('[data-a=obStart]');await tap('[data-a=obGoal][data-g=masa]');await p.waitForTimeout(150);await tap('#sheet [data-a=close]');await p.waitForTimeout(150);
 ok(await p.evaluate(()=>localStorage.getItem('fit.v1'))===before,'zamknięty w połowie podgląd: bez zmian');
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=calcOpen]');await p.waitForTimeout(150);
-await tap('[data-a=obSet][data-k=sex][data-v=M]');await p.fill('#oby',String(Y-30));await p.fill('#obh','180');await p.fill('#obw','78');await p.waitForTimeout(150);
+await tap('[data-a=obSet][data-k=sex][data-v=M]');await p.fill('#obage','30');await p.fill('#obh','180');await p.fill('#obw','78');await p.waitForTimeout(150);
 const kp=+(await p.inputValue('#sk'));await tap('[data-a=calcSave]');await p.waitForTimeout(200);
 ok((await st()).settings.kcal===kp&&kp!==2300,'po podglądzie „Policz ze wzoru” w Ustawieniach zapisuje cel jak zwykle');
 await ctx.close()}

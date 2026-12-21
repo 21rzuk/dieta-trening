@@ -71,7 +71,9 @@ Ten sam produkt dodany do posiłku kilka razy (te same gramy) stoi w liście jak
 
 ## Paragon i „Kupione ostatnio”
 
-„Skanuj kod lub paragon” w Dodaj ma dwie zakładki i pamięta ostatnią (`fit.skan`). Paragon to wklejony tekst, np. skopiowany ze zdjęcia w iPhonie; nazwy i ceny mogą przyjść w osobnych blokach. Aplikacja wyciąga z niego nazwy, rozwija skróty z kas i dopasowuje do produktów z telefonu (`core/paragon.js`), a ekran „Sprawdź zakupy” dzieli je na „Do sprawdzenia”, „Rozpoznane” i „Pominięte” (chemia, kosmetyki). Stuknięcie w wiersz pokazuje do trzech propozycji, „Szukaj” (zwykłe okno Dodaj, `parItem`) i „Pomiń”. Zamknięte sprawdzanie zostaje do powrotu, dopóki aplikacja jest otwarta.
+„Skanuj kod lub paragon” w Dodaj ma dwie zakładki i pamięta ostatnią (`fit.skan`). Paragon to zdjęcie albo wklejony tekst, np. skopiowany ze zdjęcia w iPhonie; nazwy i ceny mogą przyjść w osobnych blokach. Aplikacja wyciąga z niego nazwy, rozwija skróty z kas i dopasowuje do produktów z telefonu (`core/paragon.js`), a ekran „Sprawdź zakupy” dzieli je na „Do sprawdzenia”, „Rozpoznane” i „Pominięte” (chemia, kosmetyki). Stuknięcie w wiersz pokazuje do trzech propozycji, „Szukaj” (zwykłe okno Dodaj, `parItem`) i „Pomiń”. Zamknięte sprawdzanie zostaje do powrotu, dopóki aplikacja jest otwarta.
+
+Zdjęcie czyta `platform/paragon-zdjecie.js` w całości w telefonie: modele PaddleOCR przez onnxruntime-web w osobnym wątku (`platform/paragon-watek.js`), najpierw linie tekstu, potem litery w każdej linii. Pliki z `vendor/paragon/` (ok. 25 MB) pobierają się przy pierwszym zdjęciu i zostają w pamięci service workera. Wątek ma limit pamięci 1 GB i przy odmowie próbuje mniej, bo Safari na iPhonie potrafi odmówić domyślnym 4 GB; po minucie bez zdjęć się wyłącza. `fit.ocr` zostaje w localStorage, gdy aplikacja padnie w trakcie czytania, i następnym razem podpowiada wklejenie tekstu.
 
 Zatwierdzone rzeczy trafiają na górę Dodaj jako „Kupione ostatnio”, z plusem i porcją z ostatniego razu. Nie ma ilości ani „ile zostało” (decyzja z 21 grudnia 2026): rzecz znika sama po terminie zależnym od grupy (`termin`: pieczywo, mięso i ryby 4 dni, warzywa i owoce 7, nabiał 10, suche i mrożone 60) albo przez „Usuń z kupionych” w oknie porcji. Zapis: `S.bought` (produkt, dzień zakupu `d`, do kiedy `x`, `off` po usunięciu) i `S.par` (poprawki z ekranu sprawdzenia: następnym razem ta sama nazwa jest od razu rozpoznana, także z jedną pomyłką czytnika). Tekst paragonu, ceny i sklep nie są zapisywane.
 
@@ -202,6 +204,7 @@ node tests/szablony.js light
 node tests/ustawienia.js light
 node tests/sztuki.js light
 node tests/paragon.js light
+node tests/paragon-zdjecie.js
 node tests/powitanie.js light
 node tests/zapis.js
 node tests/cele.js

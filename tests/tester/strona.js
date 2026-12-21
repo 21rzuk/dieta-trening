@@ -18,7 +18,7 @@ module.exports=()=>{
   // przewija do elementu i oddaje punkt, w który trafi palec; zaslania: co leży na wierzchu
   T.cel=i=>{const el=list()[i];if(!el)return null;T.ruszona=el;let zaslania='';
     for(const block of['center','start','end']){el.scrollIntoView({block,behavior:'instant'});const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y);
-      if(h&&(el.contains(h)||h.contains(el)&&h.closest(ACT)===el.closest(ACT)||(h.closest('label')&&h.closest('label').contains(el))))return{x,y,zaslania:''};zaslania=!h?'krawędź ekranu':h.closest('#toast')?'komunikat na dole ekranu':h.closest('#rest')?'pasek przerwy':h.closest('#nav')?'dolny pasek':sig(h)}
+      if(h&&(el.contains(h)||h.closest('.wh')&&el.dataset.f===h.closest('.wh').dataset.w&&el.closest('.set')===h.closest('.set')||h.contains(el)&&h.closest(ACT)===el.closest(ACT)||(h.closest('label')&&h.closest('label').contains(el))))return{x,y,zaslania:''};zaslania=!h?'krawędź ekranu':h.closest('#toast')?'komunikat na dole ekranu':h.closest('#rest')?'pasek przerwy':h.closest('#nav')?'dolny pasek':sig(h)}
     const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,zaslania}};
   T.odcisk=()=>[$('#v').innerHTML,$('#sheet').innerHTML,$('#rest').className+$('#rest').hidden,sheetOn(),T.toasts,scrollY>>3,$('#sheet').scrollTop>>3,document.activeElement&&sig(document.activeElement),
     [...document.querySelectorAll('input,select,textarea')].map(e=>e.value).join('|'),[...document.querySelectorAll('details')].map(d=>d.open).join(),localStorage['fit.rest'],localStorage['fit.v1']&&localStorage['fit.v1'].replace(/"savedAt":\d+/,'')].join('¦');
@@ -38,7 +38,7 @@ module.exports=()=>{
   T.niewygody=()=>{const out=[],W=innerWidth,H=innerHeight,add=(regula,el,opis)=>{T.zaznacz.push(el);out.push({regula,el:sig(el),txt:txt(el).slice(0,50),opis,n:T.zaznacz.length-1})};T.zaznacz=[];
     const sc=sheetOn()?$('#sheet'):document.scrollingElement,top0=sc.scrollTop;
     // główny przycisk pola formularza pod krawędzią ekranu
-    if(sheetOn()&&root().querySelector('input:not([type=search]):not([type=file])')){sc.scrollTop=0;const b=[...root().querySelectorAll('.btn.wide:not(.ghost):not(.sec2)')].find(vis);if(b&&b.getBoundingClientRect().bottom>H+2)add('przycisk-pod-krawedzia',b,`trzeba przewinąć ${Math.round(b.getBoundingClientRect().bottom-H)} px, żeby go zobaczyć`)}
+    if(sheetOn()&&root().querySelector('input:not([type=search]):not([type=file])')){sc.scrollTop=0;const b=[...root().querySelectorAll('.btn.wide:not(.ghost):not(.sec2),.btn[data-a^=save]')].find(vis);const r=b&&b.getBoundingClientRect();if(b&&r.bottom>H+r.height/3)add('przycisk-pod-krawedzia',b,`trzeba przewinąć ${Math.round(r.bottom-H)} px, żeby go zobaczyć`)}
     if(sc.scrollHeight>H*5)add('dlugie-przewijanie',sheetOn()?$('#sheet .top')||sc:$('#v').firstElementChild,`${(sc.scrollHeight/H).toFixed(1)} ekranu przewijania`);
     for(const el of list()){el.scrollIntoView({block:'center',behavior:'instant'});const p=pole(el),c=getComputedStyle(el),input=/INPUT|SELECT|TEXTAREA/.test(el.tagName);
       if(p&&el.tagName!=='A'){const m=Math.min(p.w,p.h);if(m<43){add(m<36?'bardzo-maly-przycisk':'maly-przycisk',el,`${Math.round(p.w)}×${Math.round(p.h)} px`);

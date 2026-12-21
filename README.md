@@ -201,6 +201,7 @@ node tests/cele.js
 node tests/progres.js
 node tests/sam-trening.js
 node tests/serie.js light
+node tests/liczby.js
 node tests/aktualizacja.js
 node tools/wersja.js
 node tests/tester
@@ -208,7 +209,7 @@ node tests/tester
 
 Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
 
-`tests/tester/` to tester niewygód (ok. 6 minut), puszczany przed każdą wersją. Wchodzi w rolę pięciu wymyślonych osób (`osoby.js`), losowo klika i wpisuje po całej aplikacji, a na każdym ekranie mierzy niewygody (`strona.js`): pola dotyku, kontrast, ucięty tekst, zasłonięte przyciski, stuknięcia bez skutku. Do tego sprawdza zawsze te same rzeczy: pomyłki w liczbach, edytor planu, podwójne stuknięcia, uszkodzony zapis i codzienne zadania liczone w stuknięciach (`zadania.js`). Wynik to liczba błędów, niewygód i drobiazgów oraz `tests/tester/wynik/raport.html` ze zrzutami. Nowe rzeczy są oznaczone względem `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia, a `--ziarno=2` prowadzi inną drogą. Znaleziony błąd warto dopisać jako stały sprawdzian, bo losowe klikanie może go następnym razem ominąć.
+`tests/tester/` to tester niewygód (ok. 3,5 minuty, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Wchodzi w rolę pięciu wymyślonych osób (`osoby.js`), losowo klika i wpisuje po całej aplikacji, a na każdym ekranie mierzy niewygody (`strona.js`): pola dotyku, kontrast, ucięty tekst, zasłonięte przyciski, stuknięcia bez skutku. Do tego sprawdza zawsze te same rzeczy: pomyłki w liczbach, edytor planu, podwójne stuknięcia, uszkodzony zapis i codzienne zadania liczone w stuknięciach (`zadania.js`). Wynik to liczba błędów, niewygód i drobiazgów oraz `tests/tester/wynik/raport.html` ze zrzutami. Nowe rzeczy są oznaczone względem `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia, a `--ziarno=2` prowadzi inną drogą. Znaleziony błąd warto dopisać jako stały sprawdzian, bo losowe klikanie może go następnym razem ominąć.
 
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
 
@@ -225,6 +226,8 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/sam-trening.js` sprawdza osobę, która tylko trenuje (bez celu kalorii i jedzenia w ostatnich 4 tygodniach): aplikacja otwiera się na Treningu, przypomnienie o kopii jest w Treningu, Postęp liczy tygodnie z treningiem i nie pokazuje kalorii. Przy wpisanym jedzeniu albo celu nic się nie zmienia.
 
 `tests/serie.js` ustawia kilogramy i powtórzenia w serii palcem (dotyk przez CDP, więc działa `touch-action`): przeciąganie, stuknięcie obok kółka, przytrzymany +, przewijanie nad suwakiem, przejście pod następną serię, poprawka zrobionej serii, masa ciała, brak historii i zwykła klawiatura na komputerze.
+
+`tests/liczby.js` sprawdza, że minus, litery, dwa przecinki i za dużo zer nie wchodzą do zapisu w planie, własnym produkcie, porcji, serii, „Popraw serie”, celach, przerwie i cardio (komunikat z nazwą pola, przerywana obwódka, poprawna liczba dalej przechodzi). Do tego edytor planu nie gubi ćwiczeń, uszkodzony zapis albo kopia nie zatrzymuje aplikacji (`fixS` w `core/state.js`), „Zapisz” jest widoczne bez przewijania na małym iPhonie (klasa `sbar`), a drugie szybkie stuknięcie nie trafia w przycisk pod zamkniętym arkuszem.
 
 `tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
 

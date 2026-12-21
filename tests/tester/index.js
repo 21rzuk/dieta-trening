@@ -1,12 +1,12 @@
 // Tester Szlifu: wchodzi w rolę pięciu osób, klika po całej aplikacji i liczy błędy oraz niewygody.
 //   npx http-server -p 8123 -c-1 -s     (w głównym folderze)
 //   node tests/tester                   raport w tests/tester/wynik/raport.html, porównany z ostatni.json
-//   node tests/tester --kroki=600 --ziarno=7   dłużej albo inną drogą;  --zapisz  zapamiętuje wynik jako punkt odniesienia
+//   node tests/tester --kroki=600 --ziarno=7   dłużej albo inną drogą;  --zapisz  zapamiętuje wynik jako punkt odniesienia;  --rowno=3  mniej naraz na słabszym komputerze
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. To samo ziarno daje prawie tę samą drogę klikania (czas reakcji strony może ją trochę zmienić).
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const fs=require('fs'),path=require('path'),osoby=require('./osoby'),strona=require('./strona'),zadania=require('./zadania'),raport=require('./raport');
 const arg=(n,d)=>{const a=process.argv.find(x=>x.startsWith('--'+n+'='));return a?a.split('=')[1]:d};
-const KROKI=+arg('kroki',450),ZIARNO=+arg('ziarno',1),TYLKO=arg('osoba',''),URL0=arg('url','http://localhost:8123/'),OUT=process.env.OUT||path.join(__dirname,'wynik'),BAZA=path.join(__dirname,'ostatni.json');
+const KROKI=+arg('kroki',450),ROWNO=+arg('rowno',5),ZIARNO=+arg('ziarno',1),TYLKO=arg('osoba',''),URL0=arg('url','http://localhost:8123/'),OUT=process.env.OUT||path.join(__dirname,'wynik'),BAZA=path.join(__dirname,'ostatni.json');
 // stały dzień: plan na dziś, promocje i historia są zawsze te same
 const NOW=+new Date('2026-12-21T18:00:00'),D=n=>{const d=new Date(NOW);d.setDate(d.getDate()+n);return osoby.iso(d)};
 
@@ -57,7 +57,7 @@ const NAZWY={g:'gramy',kcal:'kalorie',p:'białko',f:'tłuszcz',c:'węglowodany',
 function zleDane(s){const out=[],zla=v=>typeof v==='number'&&(!isFinite(v)||v<0);
   for(const[k,d]of Object.entries(s.days||{}))for(const i of d.items||[]){for(const f of['g','kcal','p','f','c']){if(i[f]===null||zla(i[f]))out.push(['zle-dane',`posiłek: ${NAZWY[f]} ${i[f]}`])}if(i.g>5000)out.push(['absurd',`posiłek: ${i.g} g jednego produktu`]);if(i.kcal>10000)out.push(['absurd',`posiłek: ${Math.round(i.kcal)} kcal w jednym produkcie`])}
   for(const w of Object.values(s.workouts||{})){if(w.end===null||w.start===null||w.end<w.start)out.push(['zle-dane','trening: zła godzina końca']);
-    for(const e of w.ex||[])for(const x of e.sets||[])if(x.done){const kg=+String(x.w).replace(',','.'),r=+x.r;if(isNaN(kg)||isNaN(r)||kg<0)out.push(['zle-dane',`seria zapisana jako „${x.w}” × „${x.r}”`]);else if(kg>600)out.push(['absurd',`seria: ${kg} kg`]);else if(r>200)out.push(['absurd',`seria: ${r} powtórzeń`])}}
+    for(const e of w.ex||[])for(const x of e.sets||[])if(x.done){const kg=+String(x.w).replace(',','.'),r=+x.r;if(isNaN(kg)||isNaN(r)||kg<0)out.push(['zle-dane',`seria zapisana jako „${x.w}” × „${x.r}”`]);else if(kg>999)out.push(['absurd',`seria: ${kg} kg`]);else if(r>200)out.push(['absurd',`seria: ${r} powtórzeń`])}}
   for(const f of Object.values(s.foods||{}))for(const k of['kcal','p','f','c'])if(f[k]===null||zla(f[k]))out.push(['zle-dane',`własny produkt: ${NAZWY[k]} ${f[k]}`]);else if(f[k]>(k==='kcal'?950:100))out.push(['absurd',`własny produkt: ${NAZWY[k]} ${f[k]} na 100 g`]);
   for(const r of Object.values(s.routines||{}))for(const e of r.ex||[])if(+e.sets>30)out.push(['absurd',`plan: ${e.sets} serii jednego ćwiczenia`]);
   const g=s.settings||{};for(const k of['kcal','p','f','c','rest','restM'])if(g[k]===null||zla(g[k]))out.push(['zle-dane',`ustawienia: ${NAZWY[k]} ${g[k]}`]);if(g.kcal>10000)out.push(['absurd',`cel: ${g.kcal} kcal`]);if(g.rest>3600||g.restM>3600)out.push(['absurd','przerwa dłuższa niż godzina']);
@@ -101,7 +101,7 @@ async function klikaj(b,o,nr){
     const st=await czytaj(p);for(const[r,t]of zleDane(st)){const kk=r+'|'+t;if(!poprz.has(kk)){poprz.add(kk);await zglos(p,o,r,ekran,c.sig,t,kroki)}}
     // „Cofnij” ma wrócić dokładnie do stanu sprzed stuknięcia
     if(po[1].n>przed[1].n&&po[1].cofnij&&po[1].on&&sens(st)!==stan0&&los()<.5){await p.waitForTimeout(250);const r=await p.locator('#toast button').boundingBox();if(r){await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);await p.waitForTimeout(120);kroki.push('Cofnij');
-      const wrocil=sens(await czytaj(p)),bez=x=>c.a==='saveFood'?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x; // własny produkt zostaje na liście, cofa się tylko wpis
+      const wrocil=sens(await czytaj(p)),bez=x=>/^save(Food|Portion)$/.test(c.a)?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x; // własny produkt i produkt z bazy online zostają na liście, cofa się tylko wpis
       if(bez(wrocil)!==bez(stan0))await zglos(p,o,'cofnij',ekran,c.sig,`po „${po[1].txt.slice(0,50)}” różni się: ${roznica(stan0,wrocil)}`,kroki)}}
     if(k%30===29){const a=sens(await czytaj(p));await p.reload();await p.waitForFunction(()=>document.querySelector('#nav button'));await p.waitForTimeout(300);const c2=sens(await czytaj(p));kroki.push('zamknięcie i ponowne otwarcie');if(a!==c2)await zglos(p,o,'zgubione-dane',ekran,'start',`różni się: ${roznica(a,c2)}`,kroki)}
   }
@@ -155,8 +155,9 @@ async function uszkodzone(b){const Z=[['urwany plik zapisu','{"days":{"2026-12-2
   const O=osoby(NOW),exe=[process.env.CHROME,'/usr/bin/google-chrome'].find(x=>x&&fs.existsSync(x)),b=await chromium.launch({...(exe?{executablePath:exe}:{}),args:['--no-sandbox']}),t0=Date.now();
   fs.mkdirSync(OUT,{recursive:true});
   const wersja=((await(await fetch(URL0+'ui/app.js')).text()).match(/VER='([^']+)'/)||[])[1];
-  const kolejka=O.map((o,i)=>[o,i]).filter(([o])=>!TYLKO||o.id===TYLKO);await Promise.all([0,1,2].map(async()=>{let x;while((x=kolejka.shift()))await klikaj(b,...x)}));
-  const czasy=TYLKO?[]:await naCzas(b,O);if(!TYLKO){await formularze(b,O);await edytorPlanu(b,O);await podwojnie(b,O);await uszkodzone(b)}await b.close();
+  // wszystko naraz, bo tester głównie czeka; podwójne stuknięcia same na końcu, bo w nich liczą się milisekundy
+  let czasy=[];const kolejka=O.map((o,i)=>[o,i]).filter(([o])=>!TYLKO||o.id===TYLKO).map(x=>()=>klikaj(b,...x));if(!TYLKO)kolejka.push(async()=>{czasy=await naCzas(b,O);await edytorPlanu(b,O)},async()=>{await formularze(b,O);await uszkodzone(b)});
+  await Promise.all(Array.from({length:ROWNO},async()=>{let f;while((f=kolejka.shift()))await f()}));if(!TYLKO)await podwojnie(b,O);await b.close();
   for(const[k,z]of znalezione)if(z.regula==='wolno'&&z.ile<2)znalezione.delete(k); // jedno zacięcie to zwykle komputer testowy, nie aplikacja
   const R=['blad','niewygoda','drobiazg'],lista=[...znalezione.values()].sort((a,b)=>R.indexOf(a.rodzaj)-R.indexOf(b.rodzaj)||a.regula.localeCompare(b.regula)||b.ile-a.ile);
   const baza=fs.existsSync(BAZA)?JSON.parse(fs.readFileSync(BAZA,'utf8')):null,stare=new Set(baza?baza.klucze:[]);lista.forEach(z=>z.nowe=!!baza&&!stare.has(z.key));

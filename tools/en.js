@@ -1,0 +1,144 @@
+// Składa angielską wersję aplikacji (katalog en/) z polskiego kodu. Polski kod jest jedynym źródłem: po każdej zmianie wystarczy
+//   node tools/en.js            zbuduj en/ (wypisze polskie teksty bez tłumaczenia; zostają wtedy po polsku)
+//   node tools/en.js --sprawdz  nic nie zapisuje; kod wyjścia 1, gdy brakuje tłumaczeń albo en/ jest nieaktualne
+//   node tools/en.js --osobno KATALOG   komplet razem z fontami i bazą w jednym katalogu, np. na podgląd
+// Tłumaczenia: i18n/en.json (teksty: klucz to polski tekst z kodu, wstawki {0}, twarda spacja ~; kod: napisy, które nie są tekstem;
+// bez: takie same po angielsku; porcje: miary domowe; produkty: nazwy z wbudowanej bazy). Zamiana nazw w danych: i18n/jezyk.en.js.
+const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
+const { scan, put } = require('./en-teksty.js');
+const root = path.join(__dirname, '..'), arg = process.argv.slice(2), check = arg.includes('--sprawdz');
+const solo = arg.includes('--osobno') ? path.resolve(arg[arg.indexOf('--osobno') + 1]) : '';
+const PRE = solo ? '' : '../', dst = solo || path.join(root, 'en');
+const rd = f => fs.readFileSync(path.join(root, f), 'utf8'), D = JSON.parse(rd('i18n/en.json')), ign = new Set([...D.kod, ...D.bez]);
+const VER = rd('ui/app.js').match(/const VER='([\d.]+)'/)[1], stamp = (rd('i18n/products-en.txt').match(/As of (\S+?)\.? /) || [])[1];
+const out = {}, miss = [], used = new Set();
+const die = m => { console.error(m); process.exit(1); };
+
+// Miejsca, w których angielska wersja działa inaczej niż polska. Każde musi wystąpić w kodzie dokładnie raz (albo tyle razy, ile podano).
+const LATKI = {
+  'core/foods.js': [
+    ["import {S} from", "import {plFood} from './jezyk.js?v=" + VER + "';\nimport {S} from"],
+    ["export const grp=n=>{const s=nz(n)", "export const grp=n=>{const s=nz(plFood(n))"],
+    ["export const stt=n=>{const s=nz(n)", "export const stt=n=>{const s=nz(plFood(n))"],
+    ["return{own:1,ls:[o]};const s=nz(n);", "return{own:1,ls:[o]};n=plFood(n);const s=nz(n);"],
+    [/export const DBV='[^']*'/, "export const DBV='en-" + stamp + "'"],
+    ["code,product_name,product_name_pl,", "code,product_name,product_name_en,"],
+    ["p.product_name_pl||p.product_name", "p.product_name_en||p.product_name"]],
+  'core/trening.js': [
+    ["import {S,day,wsorted} from", "import {wz} from './jezyk.js?v=" + VER + "';\nimport {S,day,wsorted} from"],
+    ["WDL[d].toLowerCase()", "WDL[d]"]],
+  'ui/app.js': [
+    ["import {DRUGI,INNY,naDrugi,wJezyku} from", "import {DRUGI,INNY,naDrugi,wJezyku,wz} from"],
+    ["ui\\/app\\.js", "ui\\/app-en\\.js"],
+    ["'produkty.txt?v='", "'" + PRE + "i18n/products-en.txt?v='"],
+    ["'polityka.html'", "'" + PRE + "polityka.html'", 2],
+    // gazetek z promocjami po angielsku nie ma
+    ["JSON.parse(lsGet('fit.promo')||'null')", "null"],
+    ["if(Date.now()-promoAt<36e5)return;", "return;"],
+    ["+(g.promo?' · promocje':'')", ""],
+    [/<div class="card nag" style="margin-top:18px"><b>Promocje z gazetek<\/b>.*?<\/button>'}<\/div><\/div>/, ""],
+    ["getJSON(u('pl'))", "getJSON(u('world'))"],
+    ["if(!j||!(j.products||[]).length)j=await getJSON(u('world'));", ""],
+    ["t.label.toLowerCase()", "t.label"]],
+};
+// wzorce na polskie nazwy ćwiczeń: test na polskim odpowiedniku nazwy; nowe wzorce w core/trening.js wchodzą tu same
+const naCw = (f, re) => f === 'core/trening.js' && /\p{L}{3}/u.test(re.replace(/\\u[\da-f]{4}/g, '')) || f === 'ui/app.js' && /hantl|sztang/.test(re);
+
+function latki(f, s) {
+  for (const [a, b, n = 1] of LATKI[f] || []) {
+    const c = typeof a === 'string' ? s.split(a).length - 1 : (s.match(new RegExp(a.source, 'g')) || []).length;
+    if (c !== n) die(`${f}: łatka angielskiej wersji nie pasuje (${c} zamiast ${n}): ${a}\nPopraw LATKI w tools/en.js`);
+    s = typeof a === 'string' ? s.split(a).join(b) : s.replace(a, () => b);
+  }
+  return s;
+}
+function nowa(key, raw) { // najpierw z brzegowymi spacjami (' W' to waty, 'W' to węglowodany)
+  if (raw && raw !== key && raw in D.teksty) { used.add(raw); return D.teksty[raw]; }
+  if (key in D.teksty) { used.add(key); return D.teksty[key]; }
+}
+function kod(f, s) {
+  s = latki(f, s);
+  const dane = []; // duże listy danych idą osobno
+  for (const m of s.matchAll(/export const (BASE|PODST|JEDN|DANIA)=`([^`]*)`/g)) dane.push([m.index, m.index + m[0].length, m[1]]);
+  const { seg, re } = scan(s, dane), ed = [];
+  for (const [a, b, k] of dane) ed.push({ s: a, e: b, f: () => s.slice(a, b).split('\n').map((l, i, L) => lista(l, k, i, L.length)).join('\n') });
+  for (const o of seg) {
+    const raw = o.ex.length ? o.key : (s.slice(o.s, o.e) === '' ? '' : (s[o.s - 1] === ' ' ? ' ' : '') + o.key + (s[o.e] === ' ' ? ' ' : ''));
+    if (/^(vendor|fonts)\//.test(o.key)) { ed.push({ s: o.s, e: o.e, f: () => PRE + o.key }); continue; }
+    // 'trening' to raz identyfikator zakładki, a raz tekst: pl(n,'trening',...) ma w słowniku klucz „pl(trening”
+    const en = 'pl(' + o.key in D.teksty && /\bpl\([^;]{1,90},'$/.test(s.slice(Math.max(0, o.s - 95), o.s)) ? nowa('pl(' + o.key) : nowa(o.key, raw);
+    if (en != null) ed.push({ s: o.s, e: o.e, f: render => put(s, o, en, ([a, b]) => render(a, b)) });
+    else if (!ign.has(o.key) && !/^(\d{4}-\d\d-\d\d|en-\d)/.test(o.key) && !/^(\.\.\/|\.\/)/.test(o.key)) miss.push(`${f}:${o.line} ${JSON.stringify(o.key)}`);
+  }
+  for (const o of re) if (naCw(f, o.src)) ed.push({ s: o.s, e: o.e, f: () => 'wz(' + o.src + ')' });
+  // przecinek dziesiętny → kropka, porządek alfabetyczny i liczby po angielsku
+  for (const [a, b] of [[".replace('.',',')", ".replace(',','.')"], ["localeCompare(b,'pl')", "localeCompare(b,'en')"], ["localeCompare(b.name,'pl')", "localeCompare(b.name,'en')"], ["toLocaleString('pl')", "toLocaleString('en')"]])
+    for (let i = s.indexOf(a); i >= 0; i = s.indexOf(a, i + 1)) ed.push({ s: i, e: i + a.length, f: () => b });
+  ed.sort((a, b) => a.s - b.s || b.e - a.e);
+  const render = (a, b) => { let r = '', at = a; for (const x of ed) { if (x.s < at || x.e > b) continue; r += s.slice(at, x.s) + x.f((p, q) => p === x.s && q === x.e ? s.slice(p, q) : render(p, q)); at = x.e; } return r + s.slice(at, b); };
+  return render(0, s.length);
+}
+function porcje(t) { return t.split(';').map(x => { const i = x.lastIndexOf(':'); if (i < 0) return x; const k = x.slice(0, i); if (!D.porcje[k]) miss.push('porcje: ' + k); return (D.porcje[k] || k) + x.slice(i); }).join(';'); }
+function lista(l, k, i, n) {
+  const m = l.match(/^(export const \w+=`)?([^|]*)(\|[^`]*)(`?)$/); if (!m) return l;
+  const en = D.produkty[m[2]]; if (!en) miss.push(`${k}: ${m[2]}`);
+  const p = m[3].split('|'); if (k === 'JEDN') p[1] = porcje(p[1]); else if (p[6]) p[6] = porcje(p[6]);
+  return (m[1] || '') + (en || m[2]) + p.join('|') + m[4];
+}
+function html(s) {
+  const t = k => { if (k in D.teksty) { used.add(k); return D.teksty[k]; } miss.push('index.html ' + JSON.stringify(k)); return k; };
+  s = s.replace(/<script>try\{[^<]*fit\.lang[^<]*<\/script>\n/, '').replace('<html lang="pl">', '<html lang="en">').replace('src="ui/app.js?', 'src="ui/app-en.js?')
+    .replace(/(["(])(fonts|icons)\/(?=[\w-]+\.(woff2|png))/g, '$1' + PRE + '$2/')
+    .replace(/(<meta name="description" content=")([^"]*)/, (a, b, c) => b + t(c));
+  const i = s.indexOf('<body>');
+  return s.slice(0, i) + s.slice(i).replace(/>([^<>\n]*\p{L}[^<>\n]*)</gu, (a, k) => '>' + (/^\+30 s$/.test(k) ? k : t(k)) + '<');
+}
+function sw(s) {
+  const z = (a, b) => { if (s.split(a).length !== 2) die('sw.js: brak ' + a); s = s.replace(a, () => b); };
+  z("const CACHE = 'dieta-trening-v2'", "const CACHE = 'szlif-en-v1'");
+  z("'ui/app.js', 'core/util.js'", "'ui/app-en.js', 'core/nazwy.js', 'core/util.js'");
+  z("html.includes('ui/app.js?v='", "html.includes('ui/app-en.js?v='");
+  z("k !== CACHE && !k.startsWith('szlif-en')", "k !== CACHE && k.startsWith('szlif-en')"); // polska wersja ma swoją pamięć
+  z(" && !/\\/en\\/(index\\.html)?$/.test(url.pathname)", " && !!url.pathname.startsWith(new URL('./', location).pathname)");
+  z("'polityka.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'", ['polityka.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'].map(x => `'${PRE + x}'`).join(', '));
+  z("'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm'", `'${PRE}vendor/barcode-detector.js', '${PRE}vendor/zxing_reader.wasm'`);
+  z("'fonts/' + f", `'${PRE}fonts/' + f`);
+  return '// Angielska wersja; plik składa tools/en.js z sw.js\n' + s;
+}
+
+(async () => {
+  const mods = ['core', 'platform', 'ui'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.js')).map(f => d + '/' + f));
+  for (const f of mods) if (f !== 'core/jezyk.js') out[f === 'ui/app.js' ? 'ui/app-en.js' : f] = kod(f, rd(f));
+  out['core/jezyk.js'] = rd('i18n/jezyk.en.js').replace('?v=0.0.0', '?v=' + VER);
+  out['index.html'] = html(rd('index.html'));
+  out['sw.js'] = sw(rd('sw.js'));
+  const man = JSON.parse(rd('manifest.webmanifest'));
+  man.lang = 'en'; man.scope = solo ? './' : '../'; man.description = D.teksty[man.description] || man.description; man.icons.forEach(i => i.src = PRE + i.src);
+  out['manifest.webmanifest'] = JSON.stringify(man, null, 2) + '\n';
+
+  // pary nazw do zamiany w danych: te same listy z polskich i angielskich modułów, pozycja po pozycji
+  const imp = f => import(pathToFileURL(path.join(root, f)).href), T = await imp('core/trening.js'), F = await imp('core/foods.js');
+  const tl = k => { if (!(k in D.teksty) && !ign.has(k)) miss.push('nazwa: ' + k); return D.teksty[k] || k; };
+  const cw = [...new Set([...T.EXLIB, ...T.ALT.flatMap(x => x[1]), ...T.PACKS.flatMap(p => p.days.flatMap(d => d.ex.map(e => e[0])))])].map(n => [n, tl(n)]);
+  const plany = [...new Set([...T.PACKS.flatMap(p => p.days.map(d => d.name)), ...T.CARDIO, ...D.plany])].map(n => [n, tl(n)]);
+  const je = Object.entries(D.produkty), sp = F.PMETH.map(n => [n, tl(n)]);
+  const dl = Object.values(T.WHY).map(n => [n, tl(n)]), cel = [['Cel na dziś: ', tl('Cel na dziś:') + ' '], [T.AMR, tl(T.AMR)], ['masa ciała', tl('masa ciała')]];
+  const nz = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').trim();
+  for (const [co, L] of Object.entries({ cw, plany, je, sp })) { // zamiana musi działać w obie strony i drugi raz nic nie zmieniać
+    const pl = new Map, en = new Map;
+    for (const [a, b] of L) { if (pl.has(nz(a)) || en.has(nz(b))) die(`${co}: zdublowana nazwa ${a} / ${b} (${en.get(nz(b))})`); pl.set(nz(a), b); en.set(nz(b), a); }
+    for (const [a, b] of L) if (nz(a) !== nz(b) && pl.has(nz(b))) die(`${co}: angielska nazwa ${b} (${a}) jest też polską nazwą czegoś innego`);
+  }
+  const js = L => '[\n' + L.map(x => JSON.stringify(x)).join(',\n') + ']';
+  out['core/nazwy.js'] = `/* Pary nazw [po polsku, po angielsku] do zamiany w danych (core/jezyk.js). Plik składa tools/en.js. */\nexport const CW=${js(cw)};\nexport const PLANY=${js(plany)};\nexport const JEDZENIE=${js(je)};\nexport const SPOSOBY=${js(sp)};\nexport const DLACZEGO=${js(dl)};\nexport const CEL=${js(cel)};\n`;
+
+  const zbedne = Object.keys(D.teksty).filter(k => !used.has(k) && ![...cw, ...plany, ...sp, ...dl].some(x => x[0] === k));
+  if (arg.includes('--zbedne')) console.log(zbedne.join('\n'));
+  if (miss.length) console.log(`Bez angielskiego tłumaczenia (${miss.length}), dopisz do i18n/en.json:\n` + miss.join('\n'));
+  const have = f => { try { return fs.readFileSync(path.join(dst, f), 'utf8'); } catch (e) { return null; } };
+  const zm = Object.keys(out).filter(f => have(f) !== out[f]);
+  if (check) { if (zm.length) console.log('en/ nieaktualne: ' + zm.join(', ')); else if (!miss.length) console.log('en/ aktualne, wszystko przetłumaczone'); process.exit(zm.length || miss.length ? 1 : 0); }
+  for (const f of zm) { fs.mkdirSync(path.dirname(path.join(dst, f)), { recursive: true }); fs.writeFileSync(path.join(dst, f), out[f]); }
+  if (solo) for (const f of ['fonts', 'icons', 'vendor', 'polityka.html', 'i18n/products-en.txt']) fs.cpSync(path.join(root, f), path.join(dst, f), { recursive: true });
+  console.log(`en/ ${VER}: ${Object.keys(out).length} plików, zmienionych ${zm.length}; tekstów ${used.size}, nieużywanych tłumaczeń ${zbedne.length}`);
+})();

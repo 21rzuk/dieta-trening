@@ -226,3 +226,12 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
 
 `tests/progres.js` sprawdza sam silnik progresu na wymyślonych danych, bez przeglądarki: podwójną progresję, odbudowę, powtórkę celu, lżejszy tydzień i powrót po nim, przerwę, podciąganie, rekord liczony od nowa, małe ćwiczenia (ostatni wynik zamiast lżejszego tygodnia, duży skok „ile dasz radę”, „Trzymaj ciężar”), rozgrzewkę oraz 16 tygodni zastoju siły (ciężar nie może zjeżdżać w dół tydzień po tygodniu).
+
+## Wersja angielska (en/)
+
+Polski kod jest jedynym źródłem. `node tools/en.js` składa z niego kompletną angielską wersję w katalogu `en/`; nic w `en/` nie poprawiaj ręcznie. `tools/wersja.js` robi to sam po zmianie numeru, a po każdej innej zmianie w `core/`, `platform/`, `ui/`, `index.html` albo `sw.js` trzeba uruchomić `node tools/en.js`. Nowy polski tekst bez tłumaczenia zostaje po polsku i wypisuje się z miejscem w kodzie: dopisz go do `i18n/en.json` (klucz to polski tekst, wstawki `{0}`, twarda spacja `~`). `node tools/en.js --sprawdz` kończy się kodem 1, gdy czegoś brakuje.
+
+- Obie wersje czytają ten sam zapis (`fit.v1`). Nazwy z naszych list (ćwiczenia, plany, produkty) zamieniają się w danych przy przejściu na drugi język i wracają bez zmian (`i18n/jezyk.en.js`); nazwy wpisane ręcznie zostają. Zmiana języka: Ustawienia → O aplikacji.
+- Produkty do wyszukiwarki: `i18n/products-en.txt`, 40 tys. najczęściej skanowanych z Wielkiej Brytanii, USA, Irlandii, Kanady, Australii i Nowej Zelandii (Open Food Facts, ODbL; `tools/off_filter_en.py`).
+- Bez promocji z gazetek. Polityka prywatności na razie po polsku. Jednostki: kg i g.
+- Testy: `node tests/en-dane.js` (silnik i zamiana nazw), `node tests/en-ekrany.js` (wszystkie ekrany, zmiana języka, bez internetu).

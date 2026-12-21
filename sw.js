@@ -10,7 +10,7 @@ const FONTS = ['anton-latin-400', 'anton-latin-ext-400',
 // kod aplikacji w modułach ES; numer wersji w adresie (ten sam co VER i ?v= w importach, zmienia go tools/wersja.js),
 // więc po aktualizacji strona nigdy nie składa nowych plików ze starymi
 const V = '1.22.1';
-const MODS = ['ui/app.js', 'core/util.js', 'core/state.js', 'core/foods.js', 'core/podstawowe.js', 'core/dania.js', 'core/trening.js', 'core/ai.js', 'core/cele.js', 'platform/store.js'];
+const MODS = ['ui/app.js', 'core/util.js', 'core/state.js', 'core/jezyk.js', 'core/foods.js', 'core/podstawowe.js', 'core/dania.js', 'core/trening.js', 'core/ai.js', 'core/cele.js', 'platform/store.js'];
 const REST = ['manifest.webmanifest', 'polityka.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm', ...FONTS];
 const mine = html => html.includes('ui/app.js?v=' + V); // strona z tej samej wersji co ten plik
@@ -38,7 +38,7 @@ self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(install(
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE && !k.startsWith('szlif-en')).map(k => caches.delete(k))))
     // fonty ładowane kiedyś z Google (do 1.12.0) nie są już potrzebne
     .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /fonts\.(googleapis|gstatic)\.com/.test(k.url)).map(k => c.delete(k)))))
     // moduły z poprzednich wersji
@@ -79,7 +79,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  const app = url.origin === location.origin && /\/(index\.html)?$/.test(url.pathname);
+  // en/ to osobna, angielska wersja z własnym service workerem: jej strona nigdy nie idzie z tej pamięci
+  const app = url.origin === location.origin && /\/(index\.html)?$/.test(url.pathname) && !/\/en\/(index\.html)?$/.test(url.pathname);
   if (app || req.mode === 'navigate') {
     // no-cache: przeglądarka zawsze pyta serwer, czy jest nowsza wersja (bez tego trzymałaby starą do 10 minut)
     const fresh = fetch(req.url, { cache: 'no-cache' }).then(res => {

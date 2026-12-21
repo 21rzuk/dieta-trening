@@ -50,7 +50,7 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | `manifest.webmanifest`, `icons/` | Nazwa, ikona i tryb pełnoekranowy po instalacji |
 | `vendor/` | Czytnik kodów kreskowych dla iPhone'a i oficjalne SDK Anthropic do makro ze zdjęcia, z tekstami ich licencji. Od 1.18.2 czytnik nie ma zapasowej kopii z CDN (jsDelivr): gdy się nie wczyta, skaner prosi o wpisanie cyfr spod kodu |
 | `fonts/` | Fonty Anton, Barlow i Barlow Condensed (woff2, alfabet łaciński z polskimi znakami) z licencją SIL OFL 1.1 |
-| `produkty.txt` | Duża baza produktów: ok. 31 tys. produktów sprzedawanych w Polsce albo z polskim kodem kreskowym, z wartościami na 100 g |
+| `produkty.txt` | Duża baza produktów: ok. 38 tys. produktów sprzedawanych w Polsce, z polskim kodem kreskowym albo z polską nazwą, z wartościami na 100 g |
 | `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
 | `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js`, podgląd dopasowań przygotowania (`prep_check.js`) i grup podmiany (`grp_check.js`) oraz zmiana i sprawdzenie wersji modułów (`wersja.js`) |
 | `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`), posiłek jak ostatnio i podmiana składnika (`szablony.js`), sztuki tego samego produktu (`sztuki.js`), Ustawienia i zastrzeżenia (`ustawienia.js`), zapis do pliku w aplikacji na iPhone'a (`zapis.js`), ekran powitalny i cel ze wzoru (`powitanie.js`, `cele.js`) oraz silnik progresu (`progres.js`) |
@@ -90,6 +90,17 @@ python3 tools/usda.py FoodData_Central_sr_legacy_food_csv_2018-04 > core/podstaw
 curl -sS https://openfoodfacts-ds.s3.eu-west-3.amazonaws.com/en.openfoodfacts.org.products.csv.gz | gunzip | python3 tools/off_filter.py > pl.tsv
 python3 tools/off_clean.py pl.tsv produkty.txt RRRR-MM-DD
 ```
+
+Od 21 gru 2026 plik uzupełnia też pełny zrzut JSONL (ok. 14 GB), który ma polskie nazwy (`product_name_pl`) i nowy układ wartości (`nutrition.aggregated_set`). Dochodzą produkty z polską nazwą spoza Polski (np. Lidl i Biedronka z obcymi kodami) i takie, którym w CSV brakowało wartości; przy wspólnym kodzie wygrywa polska nazwa, chyba że jest obca albo to sama marka:
+
+```
+curl -s https://openfoodfacts-ds.s3.eu-west-3.amazonaws.com/openfoodfacts-products.jsonl.gz | gzip -dc \
+  | grep -E '"product_name_pl":"[^"]|"en:poland"' | python3 tools/off_jsonl.py > j.tsv
+python3 tools/off_clean.py j.tsv j.txt RRRR-MM-DD
+python3 tools/off_merge.py produkty.txt j.txt RRRR-MM-DD > nowy.txt && mv nowy.txt produkty.txt
+```
+
+Po podmianie pliku zmień `DBV` w `core/foods.js`.
 
 Po podmianie pliku trzeba zmienić `DBV` w `core/foods.js`, żeby telefony pobrały nową wersję.
 

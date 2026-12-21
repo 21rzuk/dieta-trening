@@ -1,8 +1,8 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.19.0';
-import {S} from './state.js?v=1.19.0';
-import {PODST,JEDN} from './podstawowe.js?v=1.19.0';
+import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.19.1';
+import {S} from './state.js?v=1.19.1';
+import {PODST,JEDN} from './podstawowe.js?v=1.19.1';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -250,7 +250,7 @@ export const offTxt=x=>typeof x.off==='number'?'−'+x.off+'%':x.off?String(x.of
 /* ---------- duża baza produktów ----------
    produkty.txt to wyciąg z Open Food Facts (licencja ODbL): produkty sprzedawane w Polsce i z polskim kodem kreskowym (590), z pełnymi wartościami.
    Ładuje się przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii: kod|nazwa|kcal|B|T|W|porcja */
-export const DBV='2026-12-20'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
+export const DBV='2026-12-21'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
 /* ulubione: S.favs[id] = {name, kcal, p, f, c na 100 g, g porcja, code?, off?}. Id z nazwy, więc jeden produkt to zawsze jeden wpis.
    Odznaczenie zostawia wpis z off:1 i nowszym u, żeby wczytanie starszej kopii nie przywróciło gwiazdki. */
 export const favId=name=>'f:'+nz(name).replace(/\s+/g,' ').trim();

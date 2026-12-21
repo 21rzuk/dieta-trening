@@ -147,7 +147,7 @@ ok(await p.locator('#sheet .prep').count()===0&&nbs(await p.locator('#sheet [dat
 // 5. trening
 await tap('[data-t=trening]');await tap('[data-a=presets]');await shot('08a-packs');await tap('[data-a=addPack][data-i="0"]');ok(await p.locator('[data-a=start][data-id]').count()===4,'gotowy plan dodaje 4 treningi');await shot('08b-plans');await tap('[data-a=start][data-id]');
 ok((await p.locator('.ex p').first().innerText()).replace(/\u00a0/g,' ').includes('Cel: 4 × 5–8'),'trening pokazuje cel z planu');
-await p.locator('[data-a=tick]').nth(0).click();ok(await p.locator('.set.done').count()===0&&(await p.locator('#toast').textContent()).includes('Wpisz ciężar'),'ława bez kilogramów: prośba o ciężar zamiast serii „masa ciała”');
+await p.locator('[data-a=tick]').nth(0).click();ok(await p.locator('.set.done').count()===0&&(await p.locator('#toast').textContent()).includes('Ustaw ciężar'),'ława bez kilogramów: prośba o ciężar zamiast serii „masa ciała”');
 await p.locator('input[data-f=w]').nth(0).fill('80');await p.locator('[data-a=tick]').nth(0).click();
 ok(/^2:[23]\d$/.test(await p.locator('#restt').innerText()),'przerwa po serii na ławce: 2:30 (ciężkie ćwiczenie)');
 ok((await p.evaluate(()=>__wl.join(',')))==='req:screen'&&parseFloat(await p.locator('#restp').evaluate(e=>e.style.width))>90,'w czasie przerwy ekran nie gaśnie, pasek postępu przerwy');

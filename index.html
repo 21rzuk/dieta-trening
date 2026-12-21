@@ -109,7 +109,7 @@ label{display:block;font:700 13px var(--cond);color:var(--mut);margin:12px 0 5px
 .ex h3 span{flex:1}
 .ex p{font-size:13px;color:var(--mut);margin:4px 0 8px}
 .set{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 48px;gap:8px;align-items:center;margin-bottom:6px}
-.set>span{text-align:center;color:var(--mut);font:400 19px Anton,"Barlow Condensed",sans-serif}
+.set>span,.sn{text-align:center;color:var(--mut);font:400 19px Anton,"Barlow Condensed",sans-serif}
 .set input{text-align:center;font:400 21px Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em;padding:6px;border-width:1.5px}.set input::placeholder{font:500 14px Barlow,sans-serif;color:var(--mut);letter-spacing:0}
 .set .ok{height:48px;border-radius:4px;border:1.5px solid var(--ink);background:var(--card);display:grid;place-items:center}
 .set .ok svg{width:22px;height:22px;fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:square;stroke-linejoin:miter}
@@ -119,7 +119,7 @@ label{display:block;font:700 13px var(--cond);color:var(--mut);margin:12px 0 5px
 .sethead span{font:inherit;color:inherit}
 .ex p.up{color:var(--ink);font-weight:700;border-left:4px solid var(--ink);padding-left:8px}
 .ex p.wu{margin:-2px 0 8px}
-.set.nx>span{color:var(--ink)}.set.nx .ok{border-width:2.5px}.set.nx .ok svg{stroke:var(--ink)}
+.set.nx .sn{color:var(--ink)}.set.nx .ok{border-width:2.5px}.set.nx .ok svg{stroke:var(--ink)}
 .ex{scroll-margin-top:calc(10px + var(--st) + var(--sx))}.ex p.nt{font-style:italic;color:var(--ink)}.ewx{margin:12px 0 0}.rfx{display:flex;align-items:center;gap:10px;margin:14px 0 10px}.rfx label{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}.rfx select{flex:1;min-width:0}
 .rest.end{background:var(--ink);color:var(--bg)}.rest.end b{animation:fl .5s steps(1) 6}@keyframes fl{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.rest.end b{animation:none}}
@@ -241,21 +241,27 @@ details.chg summary::-webkit-details-marker{display:none}
 .doc a{color:var(--ink);font-weight:600}
 /* liczby bez klawiatury (1.21.0): duża liczba z − i +, suwaki przy liczeniu celu, wiersze kcal i makro, waga dziś */
 .nb{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.nb .ib{border:2px solid var(--edge);border-radius:50%;width:44px;height:44px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.nb .ib,.ql .ib{border:2px solid var(--edge);border-radius:50%;width:44px;height:44px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .nbv{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center}
 .nbv input{width:var(--w,3.4ch);min-height:0;padding:0 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;text-align:right;font:400 40px/1.15 Anton,"Barlow Condensed",sans-serif;letter-spacing:.01em}
 .nbv input:focus{outline:none;border-bottom-color:var(--ink)}.nbv input::placeholder{font:500 15px Barlow,sans-serif;color:var(--mut);letter-spacing:0}
 .nbv i{font:700 15px var(--cond);font-style:normal;margin-left:6px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
-.sl{border:2px solid var(--ink);border-radius:4px;background:var(--card);padding:8px 12px 2px;margin-top:10px;box-shadow:var(--sh)}
+.sl{border:2px solid var(--ink);border-radius:4px;background:var(--card);padding:8px 12px 0;margin-top:10px;box-shadow:var(--sh)}
 .slh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.slh label{margin:0}.slh small{color:var(--mut);font:600 12px var(--cond);letter-spacing:.06em;text-transform:uppercase;text-align:right}
-.sl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;touch-action:pan-y}
-.sl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--pc,50%),var(--line) var(--pc,50%))}
-.sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 0 0 2px var(--ink)}
-.sl input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}.sl input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
-.sl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 0 0 2px var(--ink)}
+:is(.sl,.ql) input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:34px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;pointer-events:none}
+.rg{position:relative;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.rg::after{content:"";position:absolute;inset:0}.sl .rg{padding:3px 0 7px}
+:is(.sl,.ql) input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--pc,50%),var(--line) var(--pc,50%))}
+:is(.sl,.ql) input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 0 0 2px var(--ink)}
+:is(.sl,.ql) input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}:is(.sl,.ql) input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
+:is(.sl,.ql) input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 0 0 2px var(--ink)}
 .mr{margin-top:6px}.mrr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.mrr:first-child{border-top:0}
 .mrr label{flex:1;margin:0}.mrr .nb{flex:none}.mrr .nbv{flex:none;width:122px;justify-content:flex-end}.mrr .nbv input{font-size:28px}.mrr .nbv i{min-width:3.2em}.mrr .nb .ib{width:40px;height:40px}
 .wst{padding:12px 14px 14px}
+/* suwaki pod bieżącą serią treningu */
+.qs{margin:0 0 14px;padding-top:4px}.ql{display:flex;align-items:flex-end;gap:10px}.ql+.ql{margin-top:4px}.ql .rg{flex:1;min-width:0}.ql input[type=range]{height:44px}
+.ql span{display:block;font:700 12px/14px var(--cond);color:var(--mut);text-transform:uppercase;letter-spacing:.1em;text-align:center}
+.ql input.nil::-webkit-slider-thumb{background:var(--card)}.ql input.nil::-moz-range-thumb{background:var(--card)}
+.set.nx input{font-size:25px}.sn{height:48px}
 </style>
 </head>
 <body>
@@ -265,6 +271,6 @@ details.chg summary::-webkit-details-marker{display:none}
 <nav id="nav"></nav>
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>
-<script type="module" src="ui/app.js?v=1.21.2"></script>
+<script type="module" src="ui/app.js?v=1.22.0"></script>
 </body>
 </html>

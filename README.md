@@ -133,6 +133,7 @@ Plan zrobiony w bieżącym tygodniu ma na liście dopisek „zrobiony w tym tyg.
 W trakcie treningu:
 
 - Następna seria do zrobienia jest wyróżniona.
+- Kilogramy i powtórzenia ustawia się bez klawiatury (od 1.22.0): pod bieżącą serią są dwa suwaki z − i + (`qsIn`, `qsR`, `setVal`). Bieżąca to pierwsza niezrobiona albo wybrana stuknięciem w liczbę lub numer serii (`selS`, `curS`). Suwak kg obejmuje ok. 40 kroków ćwiczenia wokół ciężaru, a + na końcu go poszerza; bez historii sztanga startuje od 40 kg, hantle od 10 kg, a puste kółko znaczy, że wartości jeszcze nie ma. Palec łapie pasek w dowolnym miejscu (`rgd`): kółko przesuwa się o tyle, o ile palec, stuknięcie obok kółka to jeden krok, a przewijanie w pionie nic nie zmienia. Tak samo działają suwaki przy liczeniu celu. Klawiatura zostaje pod liczbą w bieżącej serii; na ekranie dotykowym stuknięcie w liczbę innej serii najpierw przenosi tam suwaki. Po odhaczeniu suwaki przechodzą pod następną serię i zawsze stoją nad licznikiem przerwy (`qsShow`). Zmiana suwakiem zapisuje się ćwierć sekundy po ruchu, a przy zejściu aplikacji w tło od razu.
 - Zmiana ciężaru albo powtórzeń w serii przechodzi na kolejne niezrobione serie, które miały tę samą wartość, więc zwykle wystarczy poprawić pierwszą.
 - Pod ćwiczeniami ze sztangą olimpijską (gryf 20 kg, `BAR`, bez `NOBAR`) jest ciężar na stronę gryfu, a w głównych bojach od 40 kg także rozgrzewka: gryf × 10, potem 50%, 70% i 85% ciężaru roboczego (zaokrąglone w dół do 2,5 kg) na 5, 3 i 2 powtórzenia (`warm`).
 - Zapisany trening można poprawić z historii („Popraw serie”); 0 powtórzeń usuwa serię, a „Cofnij” przywraca stan sprzed poprawki.
@@ -195,6 +196,7 @@ node tests/zapis.js
 node tests/cele.js
 node tests/progres.js
 node tests/sam-trening.js
+node tests/serie.js light
 node tests/aktualizacja.js
 node tools/wersja.js
 ```
@@ -214,6 +216,8 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/zapis.js` sprawdza zapis do pliku na udawanej wtyczce Filesystem, w Node i w przeglądarce: pierwszy zapis, `stan.prev.json`, zabezpieczenie dużego stanu w `stan.duzy.json`, kopie dzienne (zostaje 14), odczyt z pliku po wyczyszczeniu pamięci przeglądarki (pierwszy ekran już z danymi), przerwany zapis, „Usuń wszystkie dane” razem z plikami oraz zwykłą przeglądarkę bez wtyczki.
 
 `tests/sam-trening.js` sprawdza osobę, która tylko trenuje (bez celu kalorii i jedzenia w ostatnich 4 tygodniach): aplikacja otwiera się na Treningu, przypomnienie o kopii jest w Treningu, Postęp liczy tygodnie z treningiem i nie pokazuje kalorii. Przy wpisanym jedzeniu albo celu nic się nie zmienia.
+
+`tests/serie.js` ustawia kilogramy i powtórzenia w serii palcem (dotyk przez CDP, więc działa `touch-action`): przeciąganie, stuknięcie obok kółka, przytrzymany +, przewijanie nad suwakiem, przejście pod następną serię, poprawka zrobionej serii, masa ciała, brak historii i zwykła klawiatura na komputerze.
 
 `tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
 

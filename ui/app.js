@@ -1,12 +1,12 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.22.1';
-import {DEF,KINDS,MEALS,S,active,adopt,day,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.22.1';
-import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,unitsOf,when} from '../core/foods.js?v=1.22.1';
-import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,noKg,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.22.1';
-import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.22.1';
-import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.22.1';
-import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.22.1';
+import {ago,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.22.3';
+import {DEF,KINDS,MEALS,S,active,adopt,day,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.22.3';
+import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,unitsOf,when} from '../core/foods.js?v=1.22.3';
+import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,noKg,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.22.3';
+import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.22.3';
+import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.22.3';
+import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.22.3';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IC={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
@@ -14,7 +14,7 @@ const IC={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy=
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.22.1';
+const VER='1.22.3';
 // zastrzeżenie zdrowotne: raz przy pierwszym uruchomieniu (potwierdzenie w localStorage fit.zdr, poza kopią) i na stałe w Ustawieniach
 const ZDR=['Aplikacja pomaga zapisywać jedzenie i treningi. Nie jest poradą medyczną ani dietetyczną i nie zastąpi lekarza, dietetyka ani trenera.',
   'Przed zmianą diety albo rozpoczęciem treningu skonsultuj się z lekarzem, zwłaszcza przy chorobach, w ciąży i po urazach.',
@@ -140,7 +140,7 @@ function vWorkout(w){
   w.ex.forEach((e,ei)=>{
     const l=lastSets(e.name,w.id),wu=warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w));
     h+=`<div class="ex"><h3><span>${esc(e.name)}</span><button class="ib" data-a="exMenu" data-e="${ei}" aria-label="Opcje ćwiczenia">${IC.dots}</button></h3><p>${e.goal?'Cel: '+esc(e.goal)+' · ':''}${l?'Ostatnio: '+l.map(s=>(num(s.w)>0?(BWX.test(e.name)?'+':'')+kg(num(s.w))+'×':'')+esc(s.r)).join(', '):'Pierwszy raz w dzienniku'}</p>${e.note?`<p class="up">${esc(e.note)}</p>`:''}${exNote(e.name)?`<p class="nt">Notatka: ${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>powt.</span><span></span></div>`+
-      e.sets.map((s,si)=>{const on=!!cur&&cur[0]===ei&&cur[1]===si,at=`data-e="${ei}" data-s="${si}"`,im=m=>on||!soft?m:'none',bwx=BWX.test(e.name);return`<div class="set${s.done?' done':''}${on?' nx':''}" ${at}><button class="sn" data-a="setSel" ${at} aria-label="Seria ${si+1}: suwaki">${si+1}</button><input inputmode="${im('decimal')}" aria-label="${bwx?'Dociążenie w kg':'Ciężar w kg'}" placeholder="${bwx?'+kg':'kg'}" value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="${im('numeric')}" aria-label="Powtórzenia" placeholder="powt." value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button></div>${on?`<div class="qs" id="qs">${qsIn(e,s)}</div>`:''}`}).join('')+
+      e.sets.map((s,si)=>{const on=!!cur&&cur[0]===ei&&cur[1]===si,at=`data-e="${ei}" data-s="${si}"`,im=m=>on||!soft?m:'none',bwx=BWX.test(e.name);return`<div class="set${s.done?' done':''}${on?' nx':''}" ${at}><button class="sn" data-a="setSel" ${at} aria-label="Seria ${si+1}: suwaki">${si+1}</button><input inputmode="${im('decimal')}" aria-label="${bwx?'Dociążenie w kg':'Ciężar w kg'}" placeholder="${bwx?'+kg':'kg'}" value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="${im('numeric')}" aria-label="Powtórzenia" placeholder="powt." value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>${on&&soft?whIn():''}</div>${on?`<div class="qs" id="qs">${qsIn(e,s)}</div>`:''}`}).join('')+
       `<div class="exf"><button data-a="setAdd" data-e="${ei}">+ seria</button>${e.sets.length>1?`<button data-a="setDel" data-e="${ei}">− seria</button>`:''}</div></div>`;
   });
   if(w.ex.length&&w.ex.every(e=>e.sets.every(s=>s.done)))h+=`<div class="sec fin"><div class="card"><div class="row"><div>Wszystkie serie zrobione<small>Zakończ trening, a cele na następny raz przeliczą się same.</small></div></div><div style="padding:0 14px 14px"><button class="btn wide" data-a="finish">Zakończ trening</button></div></div></div>`;
@@ -150,7 +150,8 @@ function vWorkout(w){
 /* ---------- seria bez klawiatury ----------
    Pod bieżącą serią (pierwsza niezrobiona albo wybrana stuknięciem) są suwaki kg i powtórzeń z − i + (przytrzymane powtarzają krok).
    Suwak kg obejmuje ok. 40 kroków ćwiczenia wokół wartości; + na końcu go poszerza. Klawiatura zostaje pod liczbą w bieżącej serii.
-   Na ekranie dotykowym stuknięcie w liczbę innej serii przenosi tam suwaki, bez klawiatury. Zmiana przechodzi na kolejne serie z tą samą wartością. */
+   Na ekranie dotykowym liczby w bieżącej serii są kołem (.wh, niżej), a stuknięcie w liczbę innej serii przenosi tam suwaki, bez klawiatury. Zmiana kilogramów przechodzi na kolejne niezrobione serie
+   z tą samą wartością, a powtórzenia zmieniają się tylko w tej jednej serii. */
 let selS=null; // wybrana seria: {x: ćwiczenie (obiekt z treningu), s: numer}
 const coarse=()=>matchMedia('(pointer: coarse)').matches,cm=v=>String(v??'').replace('.',','),nil=v=>String(v??'').trim()==='';
 const curS=w=>{const i=selS?w.ex.indexOf(selS.x):-1;if(i>=0&&w.ex[i].sets[selS.s])return[i,selS.s];
@@ -169,16 +170,16 @@ function qsSync(src){const w=active(),c=w&&curS(w),q=$('#qs');if(!c||!q)return;c
     if(g!==src&&!none){const x=num(v),st=+g.step;if(x>+g.max)g.max=x+4*st;if(x<+g.min)g.min=Math.max(f==='r'?1:0,Math.floor(x/st-4)*st);g.value=x}
     g.classList.toggle('nil',none);g.style.setProperty('--pc',none?'0%':pcOf(g))}}
 let qT=0;const qSave=()=>{clearTimeout(qT);qT=setTimeout(qFlush,250)},qFlush=()=>{if(!qT)return;clearTimeout(qT);qT=0;const w=active();if(w)put('workouts',w.id)}; // przy przeciąganiu zapis chwilę po ruchu, a nie 60 razy na sekundę
-function setVal(w,ei,si,f,v,src){ // nowa wartość w serii; kolejne niezrobione serie z tą samą wartością idą za nią
+function setVal(w,ei,si,f,v,src){ // nowa wartość w serii; za kilogramami idą kolejne niezrobione serie z tym samym ciężarem, za powtórzeniami nic
   const e=w.ex[ei],old=e.sets[si][f],show=j=>{const el=document.querySelector(`input[data-f="${f}"][data-e="${ei}"][data-s="${j}"]`);if(el&&el!==src)el.value=cm(v)};
   e.sets[si][f]=v;show(si);
-  for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x[f])!==String(old))break;x[f]=v;show(j)}
+  if(f==='w')for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x.w)!==String(old))break;x.w=v;show(j)}
   if(f==='w'){const wu=$('#wu'+ei);if(wu){const x=warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]).w));wu.textContent=x;wu.hidden=!x}}
   qsSync(src)}
 const qVal=(e,f,x)=>f==='r'?String(r(x)):x>0||LOADED.test(e.name)&&!BWX.test(e.name)?kg(x):''; // 0 kg przy masie ciała to puste pole
 function moveS(ei,si){ // suwaki pod inną serię bez rysowania ekranu od nowa; wiersz zostaje pod palcem
   const w=active(),e=w&&w.ex[ei],c=w&&curS(w);if(!e||!e.sets[si]||c&&c[0]===ei&&c[1]===si)return false;
-  const row=document.querySelector(`.set[data-e="${ei}"][data-s="${si}"]`);if(!row)return false;const y=row.getBoundingClientRect().top,mode=(o,on)=>{o.classList.toggle('nx',on);if(coarse())o.querySelectorAll('input').forEach(i=>i.inputMode=on?i.dataset.f==='w'?'decimal':'numeric':'none')};
+  const row=document.querySelector(`.set[data-e="${ei}"][data-s="${si}"]`);if(!row)return false;const y=row.getBoundingClientRect().top,mode=(o,on)=>{o.classList.toggle('nx',on);if(!coarse())return;o.querySelectorAll('.wh').forEach(x=>x.remove());o.querySelectorAll('input').forEach(i=>i.inputMode=on?i.dataset.f==='w'?'decimal':'numeric':'none');if(on)o.insertAdjacentHTML('beforeend',whIn())};
   selS={x:e,s:si};document.querySelectorAll('.set.nx').forEach(o=>mode(o,false));mode(row,true);
   const q=$('#qs')||Object.assign(document.createElement('div'),{id:'qs',className:'qs'});q.innerHTML=qsIn(e,e.sets[si]);row.after(q);scrollBy(0,row.getBoundingClientRect().top-y);qsShow();return true}
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
@@ -647,7 +648,9 @@ const A={
     qFlush();if(!s.done&&noKg(e.name,s.w)){moveS(+d.e,+d.s);qsShow(80);return toast('Ustaw ciężar pod serią'+(qsR(e,'w',s.w).min?'':' (0, gdy bez ciężaru)'))} // inaczej następny cel wyszedłby „masa ciała”
     if(!s.done&&!num(s.r)){moveS(+d.e,+d.s);qsShow(80);return toast('Ustaw liczbę powtórzeń')}
     const pr=!s.done&&num(s.w)>0&&best(e.name,w.id)>0&&e1(num(s.w),num(s.r))>Math.max(best(e.name,w.id),...e.sets.filter(x=>x.done).map(x=>e1(num(x.w),num(x.r))),0)+.01;
-    s.done=!s.done;if(s.done)s.t=Date.now();else delete s.t;put('workouts',w.id);selS=s.done?nextS(w,+d.e):{x:e,s:+d.s};
+    s.done=!s.done;if(s.done)s.t=Date.now();else delete s.t;selS=s.done?nextS(w,+d.e):{x:e,s:+d.s};
+    if(s.done&&selS&&selS.x===e&&nil(e.sets[selS.s].r))e.sets[selS.s].r=s.r; // następna seria bez powtórzeń zaczyna od zrobionych przed chwilą
+    put('workouts',w.id);
     if(s.done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}restLen=restFor(e.name)*1000;restEnd=Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);wake(true);if(pr)toast('Nowy rekord: '+e.name)}
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();
     if(s.done&&e.sets.every(x=>x.done)){const ni=w.ex.findIndex((x,j)=>j>+d.e&&x.sets.some(y=>!y.done)),el=ni>=0?document.querySelectorAll('.ex')[ni]:$('.fin'); // ćwiczenie skończone: następne na górę ekranu, a po ostatnim karta końca
@@ -854,6 +857,40 @@ document.addEventListener('pointermove',e=>{const o=rgd;if(!o||e.pointerId!==o.i
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{if(rgd&&rgd.on&&e.pointerId===rgd.id&&rgd.t.isConnected)rgOut(rgd.t,'change')}));
 function rgTap(b,x){const t=b.querySelector('input'),q=t.getBoundingClientRect(),d=x-(q.left+RGT/2+(t.value-t.min)/(t.max-t.min)*(q.width-RGT)),nil=t.classList.contains('nil');
   if(!nil&&Math.abs(d)<=RGT/2)return;if(!nil)t.value=+t.value+Math.sign(d)*t.step;rgOut(t,'input');rgOut(t,'change')}
+/* ---------- koło: palec w górę i w dół po liczbie ----------
+   W bieżącej serii na kilogramach i powtórzeniach leży przezroczysty chwyt (.wh). Palec w górę dokłada, w dół odejmuje po kroku ćwiczenia, nad palcem
+   kręci się bęben z sąsiednimi wartościami, a szybki ruch przewija dalej. Stuknięcie bez ruchu otwiera klawiaturę. Poza bieżącą serią palec przewija ekran.
+   Drgnięcie przy każdym kroku: Android ma navigator.vibrate. Safari go nie ma, ale iPhone drga, gdy palec przeciąga systemowy przełącznik (input switch)
+   przez środek, więc w chwycie leży niewidoczny przełącznik i przy kroku przeskakuje na drugą stronę palca. WebKit śledzi go dopiero po ok. 0,2 s dotyku. */
+const SW='switch'in HTMLInputElement.prototype,WHP=24; // WHP: droga palca na jeden krok (px) przy spokojnym ruchu
+let wd=null;
+const whSw=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'',whIn=()=>['w','r'].map(f=>`<div class="wh" data-w="${f}">${whSw()}</div>`).join('');
+const whVal=(o,n)=>r((n>0?Math.floor(o.b/o.st+1e-9)*o.st+n*o.st:n<0?Math.ceil(o.b/o.st-1e-9)*o.st+n*o.st:o.b)*100)/100; // wartość n kroków od startowej, po wielokrotnościach kroku
+const whSet=o=>{setVal(o.w,o.ei,o.si,o.f,qVal(o.e,o.f,whVal(o,o.n)));qSave();whTick(o)};
+const whT=(o,e)=>Array.from(e.changedTouches).find(t=>t.identifier===o.id);
+document.addEventListener('touchstart',e=>{const g=!wd&&e.target.closest&&e.target.closest('.wh'),row=g&&g.closest('.set'),w=row&&active();if(!w)return;
+  const ei=+row.dataset.e,si=+row.dataset.s,x=w.ex[ei],s=x&&x.sets[si];if(!s)return;const f=g.dataset.w,v=s[f],R=qsR(x,f,v),none=f==='w'?noKg(x.name,v):nil(v),t=e.changedTouches[0],b=none?R.def:num(v),k=1e-9;
+  wd={g,row,w,e:x,ei,si,f,b,st:R.st,none,id:t.identifier,y:t.clientY,t:e.timeStamp,t0:performance.now(),pos:0,n:0,on:0,
+    lo:Math.ceil((f==='r'?1:0)/R.st-k)-Math.ceil(b/R.st-k),hi:Math.floor((f==='r'?100:999)/R.st+k)-Math.floor(b/R.st+k)}},{passive:true});
+document.addEventListener('touchmove',e=>{const o=wd,t=o&&whT(o,e);if(!t)return;let dy=o.y-t.clientY;
+  if(!o.on){if(Math.abs(dy)<6)return;dy-=Math.sign(dy)*5;o.on=1;whOpen(o);if(o.none)whSet(o)} // do 6 px to jeszcze stuknięcie
+  const sp=Math.abs(dy)/Math.max(1,e.timeStamp-o.t);o.pos=Math.min(o.hi+.35,Math.max(o.lo-.35,o.pos+dy*(1+Math.min(3,Math.max(0,sp-.5)*2.5))/WHP)); // spokojnie: krok na 24 px, szybko: do 4 razy dalej
+  const n=Math.min(o.hi,Math.max(o.lo,r(o.pos)));if(n!==o.n&&Math.abs(o.pos-o.n)>.6){o.n=n;whSet(o)} // ponad pół kroku: drżący palec nie przeskakuje tam i z powrotem
+  o.y=t.clientY;o.t=e.timeStamp;whDraw(o)},{passive:true});
+const whEnd=e=>{const o=wd;if(!o||!whT(o,e))return;wd=null;clearTimeout(o.tt);
+  if(o.on){qFlush();o.pos=o.n;o.dr.classList.add('off');whDraw(o);o.in.classList.remove('dw');setTimeout(()=>o.dr.remove(),320)}
+  else if(e.type==='touchend'&&o.row.isConnected){e.preventDefault();const i=o.row.querySelector(`input[data-f="${o.f}"]`);i.focus();i.select()} // z touchend iPhone też otwiera klawiaturę
+  if(SW)setTimeout(()=>{if(o.g.isConnected)o.g.innerHTML=whSw()})}; // świeży przełącznik na następny ruch
+document.addEventListener('touchend',whEnd,{passive:false});document.addEventListener('touchcancel',whEnd);
+function whOpen(o){const q=o.g.getBoundingClientRect(),d=o.dr=document.createElement('div');d.className='drum';d.setAttribute('aria-hidden','true');d.innerHTML=`<i>${o.f==='r'?'powt.':BWX.test(o.e.name)?'+kg':'kg'}</i>`+'<b></b>'.repeat(5);
+  d.style.left=q.left+q.width/2+'px';document.body.append(d);o.top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st'))||0)+6;o.in=o.row.querySelector(`input[data-f="${o.f}"]`);o.in.classList.add('dw')}
+function whDraw(o){const y=o.y-44-152; // bęben nad palcem, a przy górnej krawędzi obok niego
+  o.dr.style.transform=`translateY(${r(Math.max(o.top,y))}px)`;o.dr.style.marginLeft=(y>=o.top?-66:o.f==='w'?54:-186)+'px';
+  o.dr.querySelectorAll('b').forEach((b,j)=>{const i=o.n+j-2,a=i-o.pos,u=Math.abs(a);b.textContent=i<o.lo||i>o.hi?'':kg(whVal(o,i));b.style.transform=`translateY(${(a*46).toFixed(1)}px) scale(${(1-.52*Math.min(1,u)).toFixed(3)})`;b.style.opacity=Math.max(0,1-.6*u).toFixed(2)})}
+function whTick(o){ // jedno drgnięcie
+  if(!SW){try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}return}
+  const s=o.g.querySelector('input'),left=o.t0+230-performance.now();if(!s)return;if(left>0){o.tt=o.tt||setTimeout(()=>{o.tt=0;if(wd===o)whTick(o)},left);return}
+  o.sd=!o.sd;s.style.left=o.sd?'-300%':'300%';s.getBoundingClientRect()}
 document.addEventListener('click',e=>{
   if(e.target.id==='shade')return close();
   const g=e.target.closest('.rg');if(g){if(!(rgd&&rgd.on))rgTap(g,e.clientX);rgd=null;return}

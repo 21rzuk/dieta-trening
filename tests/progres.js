@@ -122,6 +122,50 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
   ok(pc && pc.out.length === 12 && pc.out.every(o => o.w === 30) && pc.out[1].r === 12 && pc.out[11].r === 12, 'ciąża: rozpiska 12 tygodni bez wzrostu ciężaru (' + (pc ? pc.out.map(o => A.kg(o.w) + '×' + o.r).join(' ') : 'brak') + ')');
 }
 
+// 12c. małe ćwiczenia (dział treningowy, 21 gru): bez lżejszego tygodnia w pomocniczych, duży skok ciężaru „ile dasz radę”, „Trzymaj ciężar”
+{ const WZ = 'Wznosy bokiem', S25 = { settings: { stp: { [A.nz(WZ)]: 2.5 } } }, three = (w, r) => [[w, r], [w, r], [w, r]];
+  // dwa chybienia przy 5 kg i kroku 2,5: cel to ostatni wynik, a nie lżejszy tydzień z 2,5 kg
+  reset([W(-21, WZ, three(5, 13)), W(-14, WZ, three(5, 13), { tw: 5, tr: 14, why: 'powt' }), W(-7, WZ, three(5, 13), { tw: 5, tr: 14, why: 'znowu' })], S25); t = T(WZ, '12-15');
+  ok(eq(t, 5, 13, 'jakost') && /ostatni wynik/.test(A.WHY.jakost), 'pomocnicze, 5 kg i krok 2,5: dwa chybienia nie schodzą poniżej 5 kg, cel 5×13 (' + show(t) + ')');
+  // 5×15 przy kroku 2,5: nowy ciężar 7,5 kg „ile dasz radę”; w treningu bez wpisanych powtórzeń, cel 1 powtórzenie
+  reset([W(-7, WZ, three(5, 15))], S25); t = T(WZ, '12-15'); const mk = A.mkEx(WZ, 3, '12-15');
+  ok(eq(t, 7.5, 1, 'nowy') && mk.tw === 7.5 && mk.tr === 1 && mk.sets.every(s => s.w === '7,5' && s.r === '') && nb(mk.note).startsWith('Cel na dziś: 7,5 kg × ile dasz radę, '), '5×15 przy kroku 2,5: 7,5 kg „ile dasz radę” (' + show(t) + '; ' + nb(mk.note) + ')');
+  // po 7,5×8 z nowym ciężarem: 7,5×9 (każdy wynik to cel zrobiony; bez cofania na 5 kg)
+  reset([W(-14, WZ, three(5, 15)), W(-7, WZ, three(7.5, 8), { tw: 7.5, tr: 1, why: 'nowy' })], S25); t = T(WZ, '12-15');
+  ok(eq(t, 7.5, 9, 'powt'), 'po 7,5×8 cel 7,5×9 (' + show(t) + ')');
+  reset([W(-14, WZ, three(5, 15)), W(-7, WZ, three(7.5, 6), { tw: 7.5, tr: 1, why: 'nowy' })], S25); t = T(WZ, '12-15');
+  ok(eq(t, 7.5, 7, 'powt'), 'po 7,5×6: dalej 7,5 kg, 7 powtórzeń, a nie przeliczenie na 5 kg (' + show(t) + ')');
+  reset([W(-14, WZ, three(5, 15)), W(-7, WZ, three(5, 15), { tw: 7.5, tr: 1, why: 'nowy' })], S25); t = T(WZ, '12-15');
+  ok(eq(t, 7.5, 1, 'nowy'), 'nowego ciężaru nie było: dalej 7,5 kg „ile dasz radę” (' + show(t) + ')');
+  // domyślny krok 1 kg przy 5 kg zostaje zwykłą progresją: 5×15 → 6×12
+  reset([W(-7, WZ, three(5, 15))]); t = T(WZ, '12-15');
+  ok(eq(t, 6, 12, 'ciezar'), 'krok 1 kg: 5×15 → 6×12 bez zmian (' + show(t) + ')');
+  // dociążenie przy dipach to nie duży skok (obciążeniem jest też masa ciała)
+  reset([W(-7, 'Pompki na poręczach', three(5, 12))]); t = T('Pompki na poręczach', '6-12');
+  ok(eq(t, 7.5, 6, 'ciezar'), 'dipy +5 kg × 12 → +7,5 kg × 6, zwykła progresja (' + show(t) + ')');
+  // główne ćwiczenie z dużym krokiem (hantle 10 kg): lżejszy tydzień to ten sam ciężar i 2 powtórzenia mniej, potem powrót bez kroku w dół
+  const INC = 'Wyciskanie hantli na skosie', b1 = W(-21, INC, four(10, 10)), b2 = W(-14, INC, four(10, 10), { tw: 10, tr: 11, why: 'powt' }), b3 = W(-7, INC, four(10, 10), { tw: 10, tr: 11, why: 'znowu' });
+  reset([b1, b2, b3]); t = T(INC, '8-12');
+  ok(eq(t, 10, 8, 'lzej'), 'główne, krok 2,5 przy 10 kg: lżejszy tydzień 10×8 zamiast 7,5 kg (' + show(t) + ')');
+  reset([b1, b2, b3, W(0, INC, four(10, 8), { tw: 10, tr: 8, why: 'lzej' })]); NOW = +D(7); t = T(INC, '8-12');
+  ok(eq(t, 10, 10, 'powrot'), 'po lżejszym tygodniu powrót do 10×10 (' + show(t) + ')');
+  reset([W(-50, 'Uginanie ramion z hantlami', three(7.5, 12))]); t = T('Uginanie ramion z hantlami', '10-15');
+  ok(eq(t, 7.5, 10, 'przerwa') && A.WHY.przerwa === 'po dłuższej przerwie zaczynasz lżej', 'przerwa przy dużym kroku: 7,5×10 zamiast 5 kg (' + show(t) + ')');
+  // rozpiska z nowym ciężarem: dalej ten ciężar bez zgadywania powtórzeń
+  reset([W(-7, WZ, three(5, 13))], S25); const pn = A.plan12(WZ, 12, 15), pw = pn ? pn.out.map(o => A.kg(o.w) + '×' + o.r + (o.why === 'nowy' ? '?' : '')).join(' ') : 'brak';
+  ok(pn && pn.out.length === 12 && pw === '5×14 5×15 7,5×1? ' + Array(9).fill('7,5×0').join(' ') && pn.out.slice(3).every(o => o.why === 'dalej') && nb(A.tgso(WZ, pn.out[11])) === '7,5 kg' && nb(A.tgo(WZ, pn.out[2])) === '7,5 kg × ile dasz radę', 'rozpiska: 5×14, 5×15, 7,5 kg „ile dasz radę”, potem 7,5 kg (' + pw + ')');
+  // „Trzymaj ciężar”: powtórzenia do górnej granicy i stop, także w rozpisce; menu przełącza settings.hold
+  const H = { settings: { hold: { [A.nz(WZ)]: 1 } } };
+  reset([W(-7, WZ, three(5, 15))], H); t = T(WZ, '12-15');
+  ok(eq(t, 5, 15, 'trzymaj') && A.holdOn(WZ) && !A.holdOn('Face pull') && /trzymasz/.test(A.WHY.trzymaj), 'Trzymaj ciężar: 5×15 zostaje 5×15 zamiast 6×12 (' + show(t) + ')');
+  reset([W(-7, WZ, three(5, 13))], H); t = T(WZ, '12-15'); const ph = A.plan12(WZ, 12, 15);
+  ok(eq(t, 5, 14, 'powt') && ph && ph.out.every(o => o.w === 5) && ph.out[1].r === 15 && ph.out[11].r === 15 && ph.out[11].why === 'trzymaj', 'Trzymaj ciężar: powtórzenia rosną do 15, rozpiska bez wzrostu ciężaru (' + (ph ? ph.out.map(o => A.kg(o.w) + '×' + o.r).join(' ') : 'brak') + ')');
+  reset([W(-14, WZ, three(5, 15)), W(-7, WZ, three(5, 15), { tw: 7.5, tr: 1, why: 'nowy' })], { settings: { stp: { [A.nz(WZ)]: 2.5 }, hold: { [A.nz(WZ)]: 1 } } }); t = T(WZ, '12-15');
+  ok(eq(t, 5, 15, 'trzymaj'), 'Trzymaj ciężar wygrywa z nowym ciężarem (' + show(t) + ')');
+  reset([W(-7, BENCH, four(100, 8))], { settings: { hold: { [A.nz(BENCH)]: 1 }, prof: { preg: 1 } } }); t = T(BENCH, '5-8');
+  ok(eq(t, 100, 8, 'trzymaj'), 'Trzymaj ciężar razem z ciążą: ten sam ciężar, podpowiedź o przełączniku (' + show(t) + ')');
+}
+
 // 13. rozgrzewka i ciężar na stronę gryfu
 ok(nb(A.warm(BENCH, 102.5)) === 'Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).', 'ława 102,5 kg: rozgrzewka 50/70/85% i 41,25 kg na stronę z krążkami');
 ok(nb(A.warm('Przysiad ze sztangą', 45)) === 'Rozgrzewka: gryf × 10, 22,5 × 5, 30 × 3, 37,5 × 2. Na stronę gryfu: 12,5 kg (10 + 2,5).', 'przysiad 45 kg: rozgrzewka zaokrąglona w dół do 2,5 kg');

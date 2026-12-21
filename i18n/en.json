@@ -175,9 +175,6 @@
   "treningi w tym tygodniu": "workouts this week",
   ", i": ", plus",
   "basen": "swimming",
-  "Pn": "Mo",
-  "Cz": "Th",
-  "So": "Su",
   "Gruba obwódka to trening, przerywana to basen albo cardio.": "A thick outline is a workout, a dashed one is swimming or cardio.",
   "Wypełniony dzień to wpisane jedzenie, gruba obwódka to trening, przerywana to basen albo cardio.": "A filled day means food was logged, a thick outline is a workout, a dashed one is swimming or cardio.",
   "najdokładniejszy": "most accurate",
@@ -1022,7 +1019,14 @@
   "Barlow, SIL OFL 1.1",
   "Barlow Condensed, SIL OFL 1.1",
   "[E-MAIL]",
-  "{0} · {1}"
+  "{0} · {1}",
+  "Mo",
+  "Tu",
+  "We",
+  "Th",
+  "Fr",
+  "Sa",
+  "Su"
  ],
  "kod": [
   "NFD",

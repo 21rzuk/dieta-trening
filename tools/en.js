@@ -26,7 +26,8 @@ const LATKI = {
     ["p.product_name_pl||p.product_name", "p.product_name_en||p.product_name"]],
   'core/trening.js': [
     ["import {S,day,wsorted} from", "import {wz} from './jezyk.js?v=" + VER + "';\nimport {S,day,wsorted} from"],
-    ["WDL[d].toLowerCase()", "WDL[d]"]],
+    ["WDL[d].toLowerCase()", "WDL[d]"],
+    ["['Pn','Wt','Śr','Cz','Pt','So','Nd']", "['Mo','Tu','We','Th','Fr','Sa','Su']"]], // kalendarz: 'So' to sobota
   'ui/app.js': [
     ["import {DRUGI,INNY,naDrugi,wJezyku} from", "import {DRUGI,INNY,naDrugi,wJezyku,wz} from"],
     ["ui\\/app\\.js", "ui\\/app-en\\.js"],
@@ -68,7 +69,7 @@ function kod(f, s) {
     // 'trening' to raz identyfikator zakładki, a raz tekst: pl(n,'trening',...) ma w słowniku klucz „pl(trening”
     const en = 'pl(' + o.key in D.teksty && /\bpl\([^;]{1,90},'$/.test(s.slice(Math.max(0, o.s - 95), o.s)) ? nowa('pl(' + o.key) : nowa(o.key, raw);
     if (en != null) ed.push({ s: o.s, e: o.e, f: render => put(s, o, en, ([a, b]) => render(a, b)) });
-    else if (!ign.has(o.key) && !/^(\d{4}-\d\d-\d\d|en-\d)/.test(o.key) && !/^(\.\.\/|\.\/)/.test(o.key)) miss.push(`${f}:${o.line} ${JSON.stringify(o.key)}`);
+    else if (!ign.has(o.key) && !/^(\d{4}-\d\d-\d\d|en-\d|i18n\/)/.test(o.key) && !/^(\.\.\/|\.\/)/.test(o.key)) miss.push(`${f}:${o.line} ${JSON.stringify(o.key)}`);
   }
   for (const o of re) if (naCw(f, o.src)) ed.push({ s: o.s, e: o.e, f: () => 'wz(' + o.src + ')' });
   // przecinek dziesiętny → kropka, porządek alfabetyczny i liczby po angielsku

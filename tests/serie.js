@@ -47,14 +47,15 @@ ok(y1>y0+60&&(await R('w')).v===22.5,`przewijanie palcem po suwaku przewija ekra
 // przytrzymanie +
 {const c=await st('w',1).boundingBox(),v=(await R('w')).v;await p.mouse.move(c.x+22,c.y+22);await p.mouse.down();await p.waitForTimeout(1100);await p.mouse.up();const n=((await R('w')).v-v)/2.5;ok(n>=4&&n<=12,`przytrzymane + powtarza krok (${n} razy w ok. 1 s)`)}
 // powtórzenia: suwak do końca i dalej plusem
-rr=await R('r');await swipe(rr.x,rr.y,rr.r+60,rr.y);ok((await R('r')).v===20&&await col('r',0)==='20 20 20 20','powtórzenia: suwak do końca to 20');
-await st('r',1).tap();ok((await R('r')).v===21&&(await R('r')).max>21&&await col('r',0)==='21 21 21 21','+ na końcu skali idzie dalej (21), a suwak się poszerza');
+rr=await R('r');await swipe(rr.x,rr.y,rr.r+60,rr.y);ok((await R('r')).v===20&&await col('r',0)==='20 5 5 5','powtórzenia: suwak do końca to 20, tylko w tej serii');
+await st('r',1).tap();ok((await R('r')).v===21&&(await R('r')).max>21&&await col('r',0)==='21 5 5 5','+ na końcu skali idzie dalej (21), a suwak się poszerza');
 await swipe((await R('r')).x,rr.y,rr.l-60,rr.y);ok((await R('r')).v===1,'powtórzenia: najmniej 1');
-for(let i=0;i<5;i++)await st('r',1).tap();ok(await col('r',0)==='6 6 6 6','pięć razy +: 6 powtórzeń');
+for(let i=0;i<5;i++)await st('r',1).tap();ok(await col('r',0)==='6 5 5 5'&&await col('w',0)===Array(4).fill(await I('w',0,0).inputValue()).join(' '),'pięć razy +: 6 powtórzeń w tej serii, następne zostają przy 5, a kilogramy są wspólne');
 // odhaczenie: suwaki przechodzą pod następną serię i nie chowają się pod licznikiem przerwy
 while((await R('w')).v>60)await st('w',-1).tap();while((await R('w')).v<60)await st('w',1).tap();
 await tick(0,0).tap();await p.waitForTimeout(500);ok(await at()==='0:1'&&await p.locator('.set.done').count()===1&&await p.locator('#rest').isVisible()&&await seen(),'po odhaczeniu suwaki są pod drugą serią, nad licznikiem przerwy');
-await st('w',1).tap();ok(await col('w',0)==='60 62,5 62,5 62,5','zmiana w drugiej serii idzie na kolejne, a zrobiona zostaje (60)');
+await st('w',1).tap();ok(await col('w',0)==='60 62,5 62,5 62,5','kilogramy: zmiana w drugiej serii idzie na kolejne, a zrobiona zostaje (60)');
+await st('r',1).tap();await st('r',1).tap();await p.waitForTimeout(350);ok(await col('r',0)==='6 7 5 5'&&(await saved()).ex[0].sets.map(s=>num(s.r)).join(' ')==='6 7 5 5','powtórzenia: zmiana w drugiej serii zostaje tylko w niej, też w zapisie');
 await tick(0,1).tap();await p.waitForTimeout(500);await tick(0,2).tap();await p.waitForTimeout(600);ok(await at()==='0:3'&&await seen(),'czwarta seria: suwaki dalej widoczne nad licznikiem przerwy');
 // poprawka zrobionej serii: pierwsze stuknięcie w liczbę tylko przenosi suwaki
 await I('w',0,0).tap();await p.waitForTimeout(400);ok(await at()==='0:0'&&await p.evaluate(()=>document.activeElement.tagName)!=='INPUT','stuknięcie w liczbę innej serii przenosi suwaki bez klawiatury');
@@ -86,11 +87,18 @@ await p.locator('#nav [data-t=trening]').tap();await p.locator('[data-a=start][d
 const w0=await I0(p),k=await R('w');ok(w0==='61,25'&&await col('w',0)==='61,25 61,25 61,25 61,25'&&!k.nil,'z historią: kilogramy i powtórzenia celu są wpisane');
 await tick(0,0).tap();await p.waitForTimeout(200);ok(await p.locator('.set.done').count()===1&&await at()==='0:1','jedno stuknięcie zapisuje serię');
 await st('w',1).tap();ok((await col('w',0)).startsWith('61,25 62,5 62,5'),'+ z ciężaru spoza kroku idzie do najbliższej wielokrotności (62,5 kg)');await ctx.close()}
+// 2b. nowe ćwiczenie bez powtórzeń: po odhaczeniu następna seria zaczyna od zrobionych, a zmiana w niej dotyczy tylko jej
+{const{ctx,p,col,at,R,tick,st}=await open(seed(0));
+await p.locator('#nav [data-t=trening]').tap();await p.locator('[data-a=start]:not([data-id])').tap();await p.fill('#xn','Wyciskanie na maszynie');await p.locator('[data-a=exSave]').tap();await p.waitForTimeout(200);
+ok(await col('r',0)==='  '&&(await R('r')).nil,'nowe ćwiczenie: powtórzenia puste we wszystkich seriach');
+await st('w',1).tap();for(let i=0;i<4;i++)await st('r',1).tap();const a=await col('r',0);ok(/^\d+  $/.test(a),'powtórzenia wpisują się tylko w pierwszej serii ('+a.trim()+')');
+await tick(0,0).tap();await p.waitForTimeout(300);const n=+a.trim();ok(await at()==='0:1'&&await col('r',0)===n+' '+n+' ','po odhaczeniu druga seria zaczyna od tej samej liczby, trzecia czeka pusta');
+await st('r',-1).tap();ok(await col('r',0)===n+' '+(n-1)+' ','w drugiej serii o jedno mniej: pierwsza i trzecia bez zmian');await ctx.close()}
 // 3. komputer z klawiaturą: pola działają jak dawniej
 {const{ctx,p,I,col,at}=await open(seed(0),false);
 await p.click('#nav [data-t=trening]');await p.click('[data-a=start][data-id]');await I('w',0,0).fill('50');await I('r',0,2).click();
 ok(await at()==='0:2'&&await p.evaluate(()=>document.activeElement.dataset.f+document.activeElement.dataset.s)==='r2','bez dotyku: kliknięcie w pole innej serii od razu je otwiera, suwaki idą za nim');
-await p.keyboard.type('7');ok(await col('r',0)==='5 5 7 7'&&await col('w',0)==='50 50 50 50','wpisywanie z klawiatury bez zmian');await ctx.close()}
+await p.keyboard.type('7');ok(await col('r',0)==='5 5 7 5'&&await col('w',0)==='50 50 50 50','wpisywanie z klawiatury bez zmian');await ctx.close()}
 // 4. suwaki przy liczeniu celu: ten sam chwyt
 {const{ctx,p,swipe}=await open(null);
 await p.locator('#sheet .btn').first().tap();await p.waitForTimeout(250);await p.locator('#sheet [data-a]',{hasText:/masę|budować|utrzym/i}).first().tap().catch(()=>{});await p.waitForTimeout(250);

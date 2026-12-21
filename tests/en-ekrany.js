@@ -11,7 +11,7 @@ const W=s=>(s.toLowerCase().match(/[a-ząćęłńóśźż]{3,}/g)||[]),en=new Se
 const PLW=[...new Set([...Object.keys(Dn.teksty),...Object.keys(Dn.produkty),...Object.keys(Dn.porcje)].flatMap(W))].filter(w=>!en.has(w)&&w!=='rib');
 // dane zapisane w polskiej wersji
 const it=(id,meal,name,g,k,p,f,c)=>({id,meal,name,g,kcal:k*g/100,p:p*g/100,f:f*g/100,c:c*g/100}),days={};
-for(let i=1;i<25;i++)days[D(-i)]={id:D(-i),weight:i%2?String(83-i/10).replace('.',','):undefined,items:[it('a'+i,0,'Jajko',56,143,12.5,9.7,.7),it('b'+i,0,'Jajko',56,143,12.5,9.7,.7),it('c'+i,0,'Chleb żytni',80,230,6,1.5,46),it('d'+i,1,'Pierś z kurczaka surowa',180,110,23,1.5,0),it('e'+i,1,'Ryż biały suchy',80,350,7,.7,78),it('f'+i,3,'Skyr naturalny',150,64,12,0,4)]};
+for(let i=1;i<25;i++)days[D(-i)]={id:D(-i),...(i%2?{weight:Math.round(830-i)/10}:{}),items:[it('a'+i,0,'Jajko',56,143,12.5,9.7,.7),it('b'+i,0,'Jajko',56,143,12.5,9.7,.7),it('c'+i,0,'Chleb żytni',80,230,6,1.5,46),it('d'+i,1,'Pierś z kurczaka surowa',180,110,23,1.5,0),it('e'+i,1,'Ryż biały suchy',80,350,7,.7,78),it('f'+i,3,'Skyr naturalny',150,64,12,0,4)]};
 days[D(0)]={id:D(0),items:[it('z1',0,'Owsianka na mleku',300,100,4,3,14),it('z2',1,'Łosoś',150,208,20,13.5,0)]};
 const wo=(id,n,name,exs)=>({id,date:D(-n),name,start:ts(-n,18),end:ts(-n,19),ex:exs.map(([nm,w,r])=>({name:nm,goal:'3 × 5–8',reps:'5-8',sets:[1,2,3].map(()=>({w:String(w).replace('.',','),r,done:true}))}))});
 const workouts={};for(let i=0;i<5;i++){const a=wo('p'+i,i*7+2,'Push',[['Wyciskanie sztangi na ławce',62.5+2.5*(4-i),6],['Wyciskanie żołnierskie (OHP)',37.5,7],['Wznosy bokiem',7.5,12]]),b=wo('q'+i,i*7+1,'Pull',[['Podciąganie na drążku',5,6],['Wiosłowanie sztangą',57.5,8]]);workouts[a.id]=a;workouts[b.id]=b}

@@ -1,8 +1,12 @@
 /* Rdzeń: paragon. Z tekstu paragonu (zdjęcie odczytane w telefonie albo wklejka) wyciąga nazwy produktów, rozwija skróty z kas
-   i dopasowuje je do produktów, które są w telefonie. Bez DOM i bez sieci; niczego nie zapisuje.
-   Kolejność: pozycje(tekst) → nieJedzenie(nazwa) → dopasuj(nazwa, indeks(listy)). Test: tests/paragon.js. */
-import {nz} from './util.js?v=1.22.4';
-import {grp} from './foods.js?v=1.22.4';
+   i dopasowuje je do produktów, które są w telefonie. Bez DOM i bez sieci.
+   Kolejność: pozycje(tekst) → nieJedzenie(nazwa) → dopasuj(nazwa, indeks(listy)); całość robi sprawdz(tekst, DB).
+   Na końcu „Kupione ostatnio” (S.bought) i pamięć poprawek (S.par): zapisują się tylko nazwy, wartości i daty, nigdy tekst paragonu ani zdjęcie.
+   Test: tests/paragon.js. */
+import {nz,r,r1,shift,today} from './util.js?v=1.22.4';
+import {S} from './state.js?v=1.22.4';
+import {BASE,favOn,grp,recents} from './foods.js?v=1.22.4';
+import {DANIA} from './dania.js?v=1.22.4';
 
 /* ---------- linie paragonu ---------- */
 const L='A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż';
@@ -148,3 +152,49 @@ export function dopasuj(n,ix,k=3){ // [{f, s}], najlepsze pierwsze, bez powtórz
   out.sort((x,y)=>y.s-x.s);
   const byl=new Set;return out.filter(o=>{const q=nz(o.f.name.replace(/\([^)]*\)/g,'')).trim();return!byl.has(q)&&byl.add(q)}).slice(0,k);
 }
+
+/* ---------- ekran sprawdzenia: linie paragonu z propozycjami ---------- */
+export const PEWNE=.8,MOZE=.5; // od PEWNE produkt jest „Rozpoznany” (trafność ok. 97%), od MOZE najlepsza propozycja jest zaznaczona
+const DAN=new Set(DANIA.split('\n').map(l=>nz(l.split('|')[0])));
+export function listy(DB){ // własne, ulubione, kupione i jedzone wygrywają z bazą; na paragonie rzadko jest gotowe danie domowe
+  const moje=[...recents(0),...Object.values(S.foods),...favOn(),...Object.values(S.bought).filter(x=>x&&x.name)];
+  return[[moje,.11],[BASE.filter(f=>!DAN.has(nz(f.name))),.06],[BASE.filter(f=>DAN.has(nz(f.name))),-.02],[DB?DB.L:[],0]]}
+// czytnik zdjęć myli pojedyncze znaki, więc klucz jest zgrubny, a trafienie dopuszcza jedną pomyłkę (dwie w długiej nazwie), ale nie w liczbach
+export const klucz=n=>nz(n).replace(/[^a-z0-9]/g,'').replace(/o/g,'0').replace(/[il]/g,'1');
+const cyfry=n=>(String(n).match(/\d+/g)||[]).join(' ');
+export function pamiec(n){ // {f} albo {no:1} z wcześniejszego sprawdzania; undefined, gdy tej nazwy jeszcze nie było
+  const k=klucz(n);if(S.par[k])return S.par[k];let b,bd=9;const c=cyfry(n);
+  for(const q in S.par){const x=S.par[q];if(!x||Math.abs(q.length-k.length)>2||cyfry(x.n)!==c)continue;const d=lev(q,k);if(d<=(k.length>=12?2:1)&&d<bd){b=x;bd=d}}
+  return b}
+export function sprawdz(tekst,DB,byly=[]){ // [{n, m:[propozycje], c: numer wybranej albo -1 (pominięta) albo null, sek:'spr'|'ok'|'pom'}]
+  const maja=new Set(byly.map(l=>klucz(l.n))),out=[];let ix;
+  for(const n of pozycje(tekst)){const k=klucz(n);if(maja.has(k))continue;maja.add(k);
+    const z=pamiec(n),nie=nieJedzenie(n),m=dopasuj(n,ix??=indeks(listy(DB)),3),f=m.map(x=>x.f);
+    if(z&&z.f){const i=f.findIndex(x=>nz(x.name)===nz(z.f.name));if(i>=0)f.splice(i,1);f.unshift(z.f);f.length=Math.min(3,f.length);out.push({n,m:f,c:0,sek:'ok'})}
+    else if(z&&z.no||nie)out.push({n,m:f,c:-1,sek:'pom'});
+    else{const s=m[0]?m[0].s:0;out.push({n,m:f,c:s>=MOZE?0:null,sek:s>=PEWNE?'ok':'spr'})}}
+  return out}
+
+/* ---------- kupione ostatnio ----------
+   S.bought['k:'+nazwa] = {name, kcal, p, f, c, g, code?, d dzień zakupu, x do kiedy na liście, o kolejność z paragonu, u}. Bez ilości. */
+const TERMIN={pieczywo:4,drob:4,mieso:4,ryby:4,wedliny:10,mleko:10,jogurty:10,twarogi:10,smietana:10,dania:10,jajka:21,sery:21,napoje:21,owoce:7,warzywa:7};
+const PORCJA={jogurty:350,twarogi:200,napoje:500,slodycze:75,slone:50,odzywki:100,dania:450};
+const TRWALE=/mrozon|puszk|puszce|konserw|suszon|suche|suchy|sucha/;
+export const termin=n=>TRWALE.test(nz(n))?60:TERMIN[grp(n)]||(grp(n)?60:14); // ile dni rzecz zostaje na liście
+export function porcja(f,linia){ // ostatnio jedzona, potem cała sztuka z paragonu, gdy tyle się zjada na raz, potem zwykła porcja produktu
+  const x=recents(0).find(y=>nz(y.name)===nz(f.name));if(x)return r(x.g);
+  const g=sztuka(linia);return g&&g<=(PORCJA[grp(f.name)]||50)?g:r(f.g)||100}
+export const kid=n=>'k:'+nz(n).replace(/\s+/g,' ').trim();
+export const kupione=(t=today())=>Object.values(S.bought).filter(x=>x&&x.name&&x.x>=t&&!x.off);
+const czyste=(f,g)=>({name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g,...(f.code?{code:f.code}:{})});
+export function dodajKupione(L,data){ // zapisuje zatwierdzone linie i poprawki; zwraca liczbę produktów
+  const t=today(),d=data&&data<=t&&data>=shift(t,-7)?data:t,u=Date.now(),byly=new Set;
+  L.forEach((l,o)=>{const f=l.c>=0&&l.c!==null?l.m[l.c]:null;
+    if(l.ruszone&&(f||l.c===-1)){const g=f&&czyste(f,porcja(f,l.n));S.par[klucz(l.n)]={id:klucz(l.n),n:l.n,u,...(g?{f:g}:{no:1})}}
+    if(!f)return;const k=kid(f.name);if(byly.has(k))return;byly.add(k);const x=shift(d,termin(f.name)),j=shift(t,1);
+    S.bought[k]={id:k,...czyste(f,porcja(f,l.n)),d,x:x>j?x:j,o,u}});
+  for(const k in S.bought)if(S.bought[k].x<shift(t,-30))delete S.bought[k]; // dawno po terminie
+  return byly.size}
+export function kupLista(meal){ // kolejność: co zwykle trafia do posiłku, potem najnowszy zakup, potem kolejność z paragonu
+  const rc=recents(meal),ix=n=>{const i=rc.findIndex(y=>nz(y.name)===nz(n));return i<0?1e9:i};
+  return kupione().map(x=>{const y=rc[ix(x.name)];return{...x,g:y?y.g:x.g,src:'kupione',kup:1,i:ix(x.name)}}).sort((a,b)=>a.i-b.i||(a.d<b.d?1:a.d>b.d?-1:0)||a.o-b.o)}

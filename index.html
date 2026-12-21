@@ -171,6 +171,12 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 .prep{margin-top:14px;padding:12px 14px 4px}.prep b{display:block;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}.prep p{font-size:15px;margin:4px 0}.prep p.px{font-size:13px;color:var(--mut)}.prep .btn{padding-left:0;min-height:40px}
 .okc{background:var(--ink);color:var(--bg);font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;padding:1px 5px}
 .tbd{border:1.5px solid var(--ink);color:var(--ink);font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;padding:0 4px}
+.kup{font:700 11px/1 var(--cond);font-style:normal;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:var(--card);padding:3px 5px 2px;border-radius:2px;vertical-align:2px}
+.skt{margin:0 0 12px}.skt button{flex:1}
+.prw{border-bottom:1px solid var(--line)}.prw:last-child{border-bottom:0}.prw .row{border-bottom:0}.prw.off .row>div{color:var(--mut)}.prc{margin:0;padding:2px 14px 12px}.prc button{text-align:left;min-height:44px}.prc button small{color:inherit;opacity:.7}.prc .more{border-style:dashed;background:none}.prc .more[aria-pressed=true]{background:var(--ink)}
+/* stała wysokość: rozwinięcie propozycji nie przesuwa wierszy */
+#sheet.par{height:min(92dvh,calc(100dvh - var(--st) - var(--sx) - 6px));display:flex;flex-direction:column}#sheet.par>*{flex:none}#sheet.par .fh{align-self:flex-start}
+.prs{margin-top:auto;position:sticky;bottom:calc(-20px - var(--sb));background:var(--bg);padding:10px 0 calc(16px + var(--sb));margin-bottom:calc(-20px - var(--sb))}.prs .btn:disabled{opacity:.4}
 .row.qa{padding:0;gap:0}.row.qa .qx{flex:1;display:block;text-align:left;padding:10px 4px 10px 14px;min-height:48px}
 .qadd{margin-right:6px;color:var(--ink)}.qadd.done{background:var(--ink);color:var(--bg)}
 .ib:disabled{opacity:.3;cursor:default}

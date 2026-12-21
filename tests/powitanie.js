@@ -125,7 +125,7 @@ await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);ok(!nbs(awa
 await tap('[data-a=tab][data-t=dieta]');await p.waitForTimeout(150);
 await p.waitForTimeout(400);ok(await p.locator('.sec h2',{hasText:'Promocje'}).count()===0,'nowa osoba: bez karty promocji w Diecie');
 await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);
-ok(await p.locator('#sheet [data-a=ai]').count()===0&&await p.locator('#sheet [data-a=scan]').count()===1,'Dodaj: tylko „Skanuj kod”, bez „Zdjęcie lub opis”');
+ok(await p.locator('#sheet [data-a=ai]').count()===0&&await p.locator('#sheet [data-a=skan]').count()===1,'Dodaj: tylko „Skanuj kod lub paragon”, bez „Zdjęcie lub opis”');
 await shot('64-dodaj-bez-ai');await tap('#sheet [data-a=close]');
 await tap('[data-a=settings]');await p.waitForTimeout(150);
 const m=await sheet();ok(['Dieta','Trening','Dane','O aplikacji'].every(x=>m.includes(x))&&await p.locator('#sheet [data-a=settings][data-s]').count()===4,'Ustawienia: cztery sekcje');

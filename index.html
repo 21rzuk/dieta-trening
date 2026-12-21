@@ -273,6 +273,20 @@ details.chg summary::-webkit-details-marker{display:none}
 .drum i{position:absolute;inset:0 0 auto;z-index:1;padding:7px 0 3px;background:var(--ink);text-align:center;font:700 12px/14px var(--cond);text-transform:uppercase;letter-spacing:.1em}
 .drum b{position:absolute;inset:50% 0 auto;height:52px;margin-top:-17px;display:grid;place-items:center;font:400 44px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.01em}
 .drum::before{content:"";position:absolute;inset:50% 14px auto;height:54px;margin-top:-18px;border-block:1.5px solid;opacity:.4}
+/* treningi jako płyty: Historia, podsumowanie po treningu, szczegóły treningu */
+.albs+.fh{margin-top:26px}.albs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+.alb{display:block;text-align:left}.alb>b{display:block;margin-top:8px;font:400 18px/1.15 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.alb small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--mut)}
+.cv{display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:#0a0a0a;color:#f4f4f4;border:2px solid var(--edge);box-shadow:var(--sh)}
+.cv>canvas{display:block;width:100%;height:100%}.cv>b{padding:12px;text-align:center;font:400 24px/1.1 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase}
+.cv.car{background:#000 radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.3px) 0 0/7px 7px}.cv.car>b{font-size:32px}
+.lp{position:relative;margin:2px 3px 0 0}.lp .cv>b{font-size:44px}
+.lpb{position:relative;display:flex;align-items:center;gap:14px;padding:14px 0 16px}.lpb p{flex:1;font-size:15px;line-height:1.35}.lpb p b{display:block;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.gr{flex:none;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg)}.gr>svg{width:30px;height:30px;fill:currentColor}
+.lpb i{position:absolute;left:0;right:0;bottom:8px;height:4px}.gp{display:block;height:100%;width:0;background:var(--ink)}
+.ses span{padding:1px 3px;margin-left:-3px}.ses span+span{margin-left:6px}.ses .on{background:var(--ink);color:var(--card)}
+.lp.new .cv{animation:lpn .45s cubic-bezier(.2,.9,.3,1)}@keyframes lpn{from{transform:translateY(40px) rotate(-3deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.lp.new .cv{animation:none}}
 </style>
 </head>
 <body>

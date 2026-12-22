@@ -1,8 +1,8 @@
 {
- "wersja": "1.22.1",
+ "wersja": "1.23.2",
  "liczby": {
-  "blad": 7,
-  "niewygoda": 9,
+  "blad": 0,
+  "niewygoda": 1,
   "drobiazg": 9
  },
  "czasy": {
@@ -16,30 +16,15 @@
   "kopia": 3
  },
  "klucze": [
-  "absurd|[saveEW]",
-  "absurd|[saveFood]",
-  "absurd|[saveR]",
-  "absurd|[saveS]",
-  "absurd|[tick]",
   "bardzo-maly-przycisk|[setSel]",
   "dlugie-przewijanie|div.top",
-  "dwa-razy|[cardioSave]",
-  "edytor-planu|[edAdd]",
-  "edytor-planu|zgubione ćwiczenie",
   "maly-przycisk|#toast",
   "maly-przycisk|.chips przycisk",
   "maly-przycisk|.mrr pole",
   "maly-przycisk|.mrr przycisk",
   "maly-przycisk|[prepEdit]",
   "pole-bez-nazwy|#exn",
-  "przycisk-pod-krawedzia|[calcSave]",
-  "przycisk-pod-krawedzia|[saveEW]",
-  "pusty-ekran|uszkodzony zapis",
   "sciana-tekstu|p.cap",
-  "sciana-tekstu|p.wz",
-  "zle-dane|[saveEW]",
-  "zle-dane|[saveFood]",
-  "zle-dane|[saveS]",
-  "zle-dane|[tick]"
+  "sciana-tekstu|p.wz"
  ]
 }

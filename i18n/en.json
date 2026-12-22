@@ -1856,7 +1856,8 @@
   ". Wynik wpisuje do treningu.": ". It logs the result in your workout.",
   "Nieodhaczone: {0}": "Not ticked off: {0}",
   "Dopisz {0}": "Add {0}",
-  "Zrobione serie ({0}) zostają przy tym ćwiczeniu.": "Finished sets ({0}) stay with this exercise."
+  "Zrobione serie ({0}) zostają przy tym ćwiczeniu.": "Finished sets ({0}) stay with this exercise.",
+  "Sekundy": "Seconds"
  },
  "bez": [
   "Good Lood",

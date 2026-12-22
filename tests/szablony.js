@@ -38,6 +38,7 @@ ok(await t0.count()===2,'śniadanie: dwa szablony (ostatni i inny częsty)');
 ok((await t0.nth(0).innerText()).replace(/\u00a0/g,' ').includes('Płatki owsiane · Skyr naturalny · Orzechy włoskie · Banan')&&(await t0.nth(0).locator('.tl').innerText()).toLowerCase()==='jak wczoraj','śniadanie: „Jak wczoraj” z listą produktów');
 ok((await t0.nth(0).locator(':scope > b').innerText())===String(kcal(A())),'śniadanie: kalorie szablonu');
 ok((await t0.nth(1).locator('.tl').innerText()).toLowerCase()==='jak przedwczoraj'&&(await t0.nth(1).innerText()).includes('Chleb żytni · Jajko · Pomidor'),'drugi szablon: „Jak przedwczoraj” (skład jedzony 2 razy w 14 dni)');
+ok(await t0.evaluateAll(l=>l.length&&l.every(e=>getComputedStyle(e).borderTopStyle==='dashed'&&getComputedStyle(e).borderLeftStyle==='dashed'&&!e.closest('.card')))&&await p.locator('[data-a=copyDay]').evaluate(e=>getComputedStyle(e).borderTopStyle)==='dashed','propozycje są obwiedzione przerywaną linią i stoją poza kartą z wpisami');
 ok(await sec(1).locator('[data-a=tpl]').count()===1&&await sec(2).locator('[data-a=tpl]').count()===0&&await sec(3).locator('[data-a=tpl]').count()===0,'obiad ma jeden szablon, kolacja i przekąski żadnego');
 await shot('30-tpl');
 await tap('[data-a=copyDay]');await p.waitForTimeout(150);ok((await today()).length===7,'Cały dzień jak wczoraj: 7 pozycji');

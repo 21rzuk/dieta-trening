@@ -1966,7 +1966,8 @@
   "Zapis nie działa ·": "Saving is not working ·",
   "Wersja {0}{1} · prywatność": "Version {0}{1} · privacy",
   "Kopia zapasowa: {0}.": "Backup: {0}.",
-  "Zapisz: {0}, {1} min": "Save: {0}, {1} min"
+  "Zapisz: {0}, {1} min": "Save: {0}, {1} min",
+  "{0}: {1}, {2} kcal": "{0}: {1}, {2} kcal"
  },
  "bez": [
   "Good Lood",

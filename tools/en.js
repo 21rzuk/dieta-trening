@@ -22,12 +22,13 @@ const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/p
 const LATKI = {
   'core/foods.js': [
     ["import {S} from", "import {plFood} from './jezyk.js?v=" + VER + "';\nimport {S} from"],
-    ["export const grp=n=>{const s=nz(n)", "export const grp=n=>{const s=nz(plFood(n))"],
+    ["export const grpAt=n=>{const s=nz(n)", "export const grpAt=n=>{const s=nz(plFood(n))"],
     ["export const stt=n=>{const s=nz(n)", "export const stt=n=>{const s=nz(plFood(n))"],
     ["return{own:1,ls:[o]};const s=nz(n);", "return{own:1,ls:[o]};n=plFood(n);const s=nz(n);"],
     [/export const DBV='[^']*'/, "export const DBV='en-" + stamp + "'"],
     ["code,product_name,product_name_pl,", "code,product_name,product_name_en,"],
     ["p.product_name_pl||p.product_name", "p.product_name_en||p.product_name"]],
+  'core/miary.js': [["const nzp=n=>nz(n);", "import {plFood} from './jezyk.js?v=" + VER + "';\nconst nzp=n=>nz(plFood(n));"]],
   'core/trening.js': [
     ["import {S,day,wsorted} from", "import {wz} from './jezyk.js?v=" + VER + "';\nimport {S,day,wsorted} from"],
     ["WDL[d].toLowerCase()", "WDL[d]"],

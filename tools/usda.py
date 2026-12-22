@@ -3,9 +3,39 @@
 # Polskie nazwy i wybór produktów są w tools/usda-wybor.txt (fdc_id|nazwa). Dane:
 #   https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip
 # python3 tools/usda.py <rozpakowany folder z food.csv> > core/podstawowe.js
+# Poprawki porcji są w tools/usda-porcje.txt. Same poprawki, bez tabel: python3 tools/usda.py --porcje (zmienia core/podstawowe.js na miejscu)
 import csv, sys, re, os, unicodedata
 D = sys.argv[1]
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+POPR = {}
+for l in open(os.path.join(root, 'tools', 'usda-porcje.txt'), encoding='utf-8'):
+    if l.strip() and l[0] != '#':
+        n, g, u = l.rstrip('\n').split('|')
+        assert n not in POPR, n
+        POPR[n] = (g, u)
+uzyte = set()
+def popraw(l, gi):  # l: wiersz PODST (gi=5) albo JEDN (gi=0); „-” znaczy bez porcji domowych
+    a = l.split('|')
+    if a[0] in POPR:
+        uzyte.add(a[0])
+        g, u = POPR[a[0]]
+        if g and gi: a[gi] = g
+        if u: a[-1] = '' if u == '-' else u
+    return '|'.join(a)
+def niezuzyte():
+    zle = [n for n in POPR if n not in uzyte and POPR[n] != ('', '-')]  # usunięte porcje z JEDN przy drugim przebiegu już nie istnieją
+    if zle: sys.exit('usda-porcje.txt: nie ma takich produktów: ' + ', '.join(zle))
+if D == '--porcje':
+    p = os.path.join(root, 'core', 'podstawowe.js')
+    s = open(p, encoding='utf-8').read()
+    for nazwa, gi in (('PODST', 5), ('JEDN', 0)):
+        i = s.index('export const ' + nazwa + '=`') + len('export const ' + nazwa + '=`')
+        j = s.index('`;', i)
+        w = [popraw(l, gi) for l in s[i:j].split('\n')]
+        s = s[:i] + '\n'.join(l for l in w if gi or l.split('|')[1]) + s[j:]
+    niezuzyte()
+    open(p, 'w', encoding='utf-8').write(s)
+    sys.exit()
 def rd(n): return csv.DictReader(open(os.path.join(D, n), encoding='utf-8'))
 def nz(s): return unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode().replace('ł', 'l') if False else ''.join(c for c in unicodedata.normalize('NFD', s.lower().replace('ł', 'l')) if unicodedata.category(c) != 'Mn')
 
@@ -209,6 +239,9 @@ for b in bnames:
     if fid and fid in por:
         u = units(fid, b)
         if u: jedn.append(b + '|' + ustr(u))
+lines = [popraw(l, 5) for l in lines]
+jedn = [l for l in (popraw(l, 0) for l in jedn) if l.split('|')[1]]
+niezuzyte()
 lines.sort(key=lambda l: nz(l.split('|')[0]))
 q = lambda s: s.replace('\\', '\\\\').replace('`', '\\`').replace('${', '\\${')
 print('''/* Podstawowe produkty po polsku z tabel USDA FoodData Central (SR Legacy, 2018; domena publiczna, CC0).

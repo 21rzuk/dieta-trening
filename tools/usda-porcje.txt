@@ -1,0 +1,363 @@
+# Poprawki porcji do tabel USDA: nazwa|zwykła porcja g|porcje domowe. Puste pole zostawia to, co jest; „-” usuwa porcje domowe.
+# Tabele amerykańskie mają sztuki, których u nas nie ma (kostka masła 113 g, pudełeczko rodzynek 43 g, bułka 28 g), „sztukę” liczoną z funta mięsa,
+# a bez miary wchodziło 100 g albo jeden plasterek (frytki 6,5 g, marchew 2,8 g). Wczytuje to tools/usda.py, także bez tabel: python3 tools/usda.py --porcje
+# tłuszcze, sosy, smarowidła
+Masło||łyżka:14;łyżeczka:5
+Masło niesolone|10|łyżka:14;łyżeczka:5
+Masło klarowane (ghee)|10|
+Margaryna 40%|10|
+Margaryna light|10|
+Smalec z boczku|10|
+Łój wołowy|10|
+Słonina|20|
+Podgardle wieprzowe|50|
+Skwarki wieprzowe (chipsy)|20|
+Majonez light|15|
+Sos chrzanowy|20|
+Sos koktajlowy|20|
+Sos serowy gotowy|30|
+Sos sriracha|10|
+Sos żurawinowy|20|łyżka:18
+Salsa|30|
+Pesto|30|
+Wasabi|5|
+Kapary|10|
+Miso|15|
+Hummus domowy|40|
+Krem czekoladowo-orzechowy|20|
+Kajmak (dulce de leche)|20|
+Polewa czekoladowa (syrop)|20|
+Syrop czekoladowy|20|
+Syrop owocowy|20|
+Syrop trzcinowy|20|
+Syrop z agawy|20|
+Melasa|20|
+Powidła jabłkowe|20|
+Marmolada pomarańczowa|20|
+Galaretka owocowa (żelka do smarowania)|20|
+# cukier, proszki, buliony
+Cukier brązowy|5|
+Cukier trzcinowy|5|
+Stewia|1|
+Kakao|10|
+Kakao rozpuszczalne|15|
+Kawa zbożowa (proszek)|3|
+Żelatyna|10|
+Guma guar|2|
+Gluten pszenny|10|
+Skrobia kukurydziana|10|
+Mąka ziemniaczana|10|
+Bułka tarta|15|
+Mleko w proszku odtłuszczone|25|
+Mleko w proszku pełne|25|
+Zarodki pszenne|10|
+Otręby owsiane|10|
+Otręby pszenne|10|
+Maca|5|
+Spirulina|5|
+Bulion drobiowy w proszku|5|łyżeczka:2
+Bulion wołowy w proszku|5|-
+Kostka rosołowa|10|kostka:10
+Zupa cebulowa w proszku|15|
+Zupka chińska (sucha)|70|
+Odżywka białkowa (WPC)|30|-
+Odżywka białkowa izolat (WPI)|30|miarka:29
+Odżywka białkowa sojowa|30|-
+# nabiał
+Śmietana light|30|
+Śmietanka 10%|30|
+Śmietanka 36%|30|
+Śmietanka kremówka 30%|30|
+Śmietanka do kawy 12%|10|
+Bita śmietana w sprayu|15|
+Serek śmietankowy|25|
+Serek śmietankowy light|25|
+Pecorino romano|10|
+Parmezan tarty|10|
+Mozzarella świeża|60|
+# zioła, warzywa po trochu, plasterki
+Bazylia świeża|5|
+Koperek|5|
+Natka pietruszki|5|
+Kolendra (liście)|5|
+Mięta świeża|5|
+Szczypiorek|5|
+Dymka (cebula ze szczypiorem)|15|
+Szalotka|25|
+Cebula słodka|50|
+Cebula smażona|50|
+Rukiew wodna|30|
+Mniszek lekarski (liście)|30|
+Roszponka|50|
+Endywia|50|
+Radicchio|50|
+Sałata czerwona liściasta|50|
+Sałata lodowa|50|
+Sałata masłowa|50|
+Sałata rzymska|50|
+Sałata zielona liściasta|50|
+Kiełki fasoli mung|30|
+Kiełki lucerny|30|
+Kiełki soczewicy|30|
+Kiełki soi|30|
+Oliwki czarne|30|
+Oliwki zielone|30|
+Papryczka jalapeño|15|
+Papryczka chili czerwona|15|-
+Papryczka chili zielona|15|-
+Pomidory suszone|30|
+Pomidory suszone w oleju|30|
+Grzyby shiitake suszone|10|
+Nori (wodorosty)|3|
+Wakame (wodorosty)|10|
+Kimchi|50|
+Pomidor||szt.:123;mała szt.:91;duża szt.:182;plaster:20
+Frytki mrożone|150|-
+Frytki z piekarnika|150|-
+Marchew z puszki|100|
+Buraki z puszki|100|
+Kalarepa surowa|100|
+Seler naciowy surowy|60|
+Pieczarki surowe|100|
+Pieczarki brązowe surowe|100|
+Pieczarki z puszki|100|
+Brokuł surowy|150|
+Brokuł gotowany|150|
+Brzoskwinie z puszki w syropie|100|
+# mięso i ryby
+Szynka wieprzowa (wędlina)||plaster:15
+Szynka w plastrach|30|plaster:15
+Szynka chuda w plastrach|30|
+Szynka gotowana|30|-
+Szynka gotowana chuda|30|-
+Szynka z indyka chuda|30|
+Szynka miodowa wędzona|30|
+Polędwica z indyka w plastrach|30|
+Polędwica z kurczaka pieczona|30|
+Polędwica z kurczaka z rożna (wędlina)|30|
+Rostbef w plastrach|30|
+Wołowina suszona|20|
+Salami twarde|30|
+Salami włoskie|30|
+Konserwa wołowa (corned beef)|50|
+Pasztet z gęsich wątróbek|40|
+Pasztet z puszki|40|
+Pasztet z wątróbek drobiowych|40|
+Pasztetowa (kiszka wątrobiana)|40|
+Boczek wędzony pieczony|30|
+Boczek wędzony smażony|30|
+Boczek z indyka|30|
+Kiełbasa grillowana|100|-
+Kiełbasa smażona|100|-
+Kiełbasa wieprzowa smażona|100|-
+Kiełbasa wieprzowa surowa (do smażenia)|100|-
+Kiełbasa wegetariańska|100|-
+Łosoś wędzony|50|
+Łosoś wędzony na zimno|50|
+Sieja wędzona|100|
+Śledź marynowany|80|
+Sardynki w oleju|90|
+Anchois w oleju|10|
+Kawior|15|
+Cielęcina mielona smażona|100|-
+Jagnięcina mielona grillowana|150|-
+Dziczyzna mielona surowa|150|-
+Dzik pieczony|150|-
+Sarnina pieczona|150|-
+Królik duszony|150|-
+Królik pieczony|150|-
+Gęś bez skóry pieczona|150|-
+Gęś bez skóry surowa|150|-
+Gęś ze skórą pieczona|150|-
+Gęś ze skórą surowa|150|-
+Kaczka bez skóry pieczona|150|-
+Kaczka bez skóry surowa|150|-
+Kaczka ze skórą pieczona|150|-
+Kaczka ze skórą surowa|150|-
+Kurczak (mięso bez skóry) gotowany|150|-
+Kurczak (mięso bez skóry) pieczony|150|-
+Kurczak (mięso bez skóry) smażony|150|-
+Kurczak (mięso bez skóry) surowy|150|-
+Kurczak w panierce smażony|150|-
+Kurczak ze skórą gotowany|150|-
+Kurczak ze skórą pieczony|150|-
+Kurczak ze skórą surowy|150|-
+Pierś z kaczki bez skóry|150|pierś:190
+Pierś z kaczki ze skórą pieczona|150|pierś:240
+Pierś z kurczaka gotowana|150|pierś:190
+Pierś z kurczaka smażona|150|pierś:172
+Pierś z kurczaka ze skórą pieczona|150|pierś:196
+Noga z kurczaka ze skórą gotowana|125|noga:125
+Podudzie z kurczaka bez skóry gotowane|92|podudzie:46
+Podudzie z kurczaka bez skóry smażone|84|podudzie:42
+Podudzie z kurczaka w panierce|72|podudzie:72
+Udko z kurczaka bez skóry gotowane|110|udko:55
+Udko z kurczaka bez skóry smażone|104|udko:52
+Udko z kurczaka w panierce|86|udko:86
+Udko kacze pieczone|92|noga:92
+Skrzydełka barbecue mrożone|116|
+Skrzydełka z kurczaka w panierce|98|skrzydełko:49
+Skórka z kurczaka pieczona|30|
+Skórka z kurczaka surowa|30|
+Łopatka wołowa duszona|150|-
+Łopatka wołowa z tłuszczem duszona|150|-
+Mostek wołowy duszony|150|-
+Pręga wołowa gotowana|150|-
+Zrazowa górna duszona|150|-
+Ligawa pieczona|150|-
+Udziec jagnięcy pieczony|150|-
+Comber jagnięcy grillowany|92|
+Comber jagnięcy surowy|130|
+Polędwiczka wieprzowa pieczona|150|-
+Żeberka wieprzowe duszone|150|-
+Ozór wieprzowy duszony|100|-
+Wegański kurczak panierowany|108|
+# zboża i pieczywo
+Owies|50|
+Gryka (ziarno)|50|
+Jęczmień|50|
+Żyto (ziarno)|50|
+Semolina (z pszenicy durum)|50|
+Tapioka (perełki)|50|
+Makaron sojowy (szklany)|50|
+Makaron chow mein|50|
+Makaron świeży|120|
+Granola domowa|50|
+Kasza kukurydziana|50|
+Kasza kukurydziana (mąka pełnoziarnista)|50|
+Ryż preparowany (dmuchany)|30|
+Ciasto filo|50|
+Ciasto kruche (spód) surowe|60|-
+Ciasto kruche upieczone|50|-
+Bułka pszenna|60|szt.:60
+Bułka pełnoziarnista|60|szt.:60
+Bułka maślana|60|szt.:60
+Bułka pumpernikiel|60|szt.:60
+Bułka żytnia|60|szt.:60
+Bułka francuska|60|szt.:60
+Croissant|60|szt.:60
+Croissant z serem|60|szt.:60
+Pieczywo chrupkie żytnie|10|
+Wafle kukurydziane|9|
+Wafle ryżowe mini|15|
+Wafle ryżowe z sezamem|9|
+Wafle ryżowe z sezamem bez soli|9|
+Tostada (chrupiąca tortilla)|24|
+Grzanki|20|
+Grzanki melba|20|
+Sucharki|20|
+# orzechy, pestki, suszone
+Orzeszki ziemne prażone|30|
+Orzeszki ziemne smażone|30|
+Orzeszki ziemne surowe|30|
+Orzeszki w czekoladzie|30|
+Migdały w cukrze (drażetki)|30|
+Mieszanka studencka|30|
+Mieszanka studencka z czekoladą|30|
+Soja prażona|30|
+Sezam|10|
+Sezam prażony|10|
+Mak|10|
+Konopie łuskane|10|
+Wiórki kokosowe słodzone|10|
+Rodzynki||-
+Rodzynki złote|30|
+Rodzynki w czekoladzie|30|
+Porzeczki suszone (koryntki)|30|
+Suszone śliwki|30|
+Figi suszone|30|
+Jagody goji suszone|30|
+Mango suszone|30|
+Gruszki suszone|30|
+Brzoskwinie suszone|30|
+Jabłka suszone (chipsy)|30|
+Chipsy bananowe|30|
+Chipsy bananowe suszone|30|
+Owoce kandyzowane|20|
+Przekąska owocowa (skórka)|20|
+# słodycze i przekąski
+Czekolada mleczna||-
+Czekolada biała|20|-
+Czekolada deserowa|20|-
+Czekolada do pieczenia gorzka|20|-
+Czekolada do pieczenia gorzka 100%|20|-
+Czekolada gorzka 45-59%|20|-
+Czekolada gorzka 60-69%|20|-
+Czekolada gorzka 70-85%|20|-
+Czekolada mleczna z migdałami|20|-
+Czekolada mleczna z ryżem preparowanym|20|-
+Baton czekoladowy z karmelem i orzechami|50|szt.:50
+Baton chrupiący z masłem orzechowym|40|
+Biszkopty (podłużne)|30|
+Brownie|60|
+Chałwa|30|
+Ciasteczka czekoladowe kakaowe|30|
+Ciasteczka z kawałkami czekolady|30|
+Ciastka cukrowe|30|
+Ciastka kakaowe z kremem (typu Oreo)|30|
+Ciastka maślane z czekoladą|30|
+Ciastka waniliowe z kremem|30|
+Ciastka z figami|30|
+Kruche ciasteczka|30|
+Herbatniki (zwierzątka)|30|
+Herbatniki Maria|30|
+Herbatniki mleczne|30|
+Kokosanki|30|
+Pierniczki|30|
+Paluszki w czekoladzie (biszkoptowe)|30|
+Wafelki w czekoladzie|30|
+Wafelki z kremem|30|
+Wafle waniliowe|30|
+Krokant orzechowy|30|
+Nugat z migdałami|30|
+Krówki (karmelki)|20|
+Toffi|24|
+Trufle czekoladowe|24|
+Pianki|25|
+Żelki fasolki|30|
+Ziarna kawy w czekoladzie|15|
+Cukierki twarde (landrynki)|12|
+Guma do żucia|3|
+Guma do żucia bez cukru|2|
+Pączek drożdżowy z lukrem|64|szt.:64
+Pączek francuski (cruller)|60|
+Chipsy krewetkowe|30|
+Chipsy lekko solone|30|
+Chipsy paprykowe|30|
+Chipsy ryżowe|30|
+Chipsy serowe ziemniaczane|30|
+Chipsy śmietana i cebula|30|
+Chipsy warzywne|30|
+Chipsy z bajgla|30|
+Chipsy z batata|30|
+Chipsy z pity|30|
+Chipsy ziemniaczane solone|30|
+Chrupki kukurydziane|30|
+Chrupki serowe|30|
+Nachosy (chipsy kukurydziane)|30|
+Nachosy serowe|30|
+Słomka ziemniaczana|30|
+Precelki twarde solone|30|
+Paluszki chlebowe (grissini)|30|
+Krakersy (typu Ritz)|30|
+Krakersy graham|30|
+Krakersy pełnoziarniste|30|
+Krakersy pszenne|30|
+Krakersy razowe|30|
+Krakersy ryżowe|30|
+Krakersy serowe|30|
+Krakersy solone|30|
+Krakersy wieloziarniste|30|
+Krakersy wodne|30|
+Popcorn bez tłuszczu|30|
+Popcorn domowy na oleju|30|
+Popcorn karmelowy|30|
+Popcorn solony|30|
+Popcorn z mikrofali maślany|30|
+# napoje i zupy
+Sok z cytryny|15|łyżka:15;łyżeczka:5
+Sok z limonki|15|łyżka:15;łyżeczka:5
+Sok grejpfrutowy|250|szklanka:261
+Espresso|30|-
+Herbata oolong|250|
+Zupa z kurczakiem i makaronem z puszki|250|

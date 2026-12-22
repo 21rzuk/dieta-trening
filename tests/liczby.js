@@ -105,7 +105,7 @@ test(async()=>{const a=await open(JSON.stringify({...SEED,days:{...SEED.days,[dk
   ok(!x.length,'ten sam przycisk stukany szybko raz za razem liczy każde stuknięcie (strzałka dnia, sztuki) '+x);await a.ctx.close()});
 test(async()=>{const a=await open(),n=async()=>((await a.S()).days[dk(NOW)]||{items:[]}).items,x=[]; // posiłek ze zdania
   for(const z of['99999 g ryżu i jajko','5000 kg kurczaka i 2 jajka']){await dodaj(z)(a);await a.tap('[data-a=zdAdd]');await a.p.waitForTimeout(60);const t=await a.toast();if((await n()).length||!/^Popraw liczbę: (Ryż|Pierś|Kurczak).* od 0 do 5000\sg$/.test(t)||await a.shut())x.push(z+' → „'+t+'”');await a.tap('#sheet [data-a=close]');await a.p.waitForTimeout(350)}
-  await dodaj('300 g ryżu i jajko')(a);await a.tap('[data-a=zdAdd]');await a.p.waitForTimeout(60);const i=await n();ok(!x.length&&i.length===2&&i[0].g===300,'posiłek ze zdania: 99999 g i 5000 kg nie przechodzą, 300 g tak '+x);await a.ctx.close()});
+  await dodaj('300 g ryżu i jajko')(a);await a.p.waitForTimeout(400);await a.tap('[data-a=zdAdd]');await a.p.waitForTimeout(60);const i=await n();ok(!x.length&&i.length===2&&i[0].g===300,'posiłek ze zdania: 99999 g i 5000 kg nie przechodzą, 300 g tak '+x);await a.ctx.close()});
 
 test(async()=>{const a=await open(),e0=errs.length,dni=async()=>(await a.S()).days,x=[]; // Cofnij po przejściu na inny dzień
   for(const[n,add]of[['jak wczoraj','[data-a=tpl][data-m="0"]'],['cały dzień','[data-a=copyDay]']]){await a.tap(add);const bylo=(await dni())[dk(NOW)].items.length;await a.tap('[data-a=day][data-n="1"]');await a.tap('#toast button');await a.p.waitForTimeout(60);const d=await dni();if(bylo!==1||d[dk(NOW)].items.length||d[dk(D(1))])x.push(n);await a.tap('[data-a=today]')}

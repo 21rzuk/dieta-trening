@@ -17,6 +17,7 @@ const dane=(o={})=>{ST.setS(ST.blank());const s=ST.S;Object.assign(s.settings,{k
   if(!o.pusto){for(let i=1;i<=28;i++){const d=shift(t,-i);s.days[d]={id:d,items:DZ[i%2].map(x=>({...x})),...(i%3?{}:{weight:75})}}s.days[t]={id:t,items:[je(0,'Banan',120)]};
     ['Pierś z kurczaka surowa','Ryż biały suchy','Brokuł'].forEach((n,i)=>s.bought['k:'+nz(n)]={...B.get(n),d:shift(t,-1),x:shift(t,9),o:i});
     for(let i=6;i>0;i--){const d=new Date();d.setHours(10,0,0,0);d.setDate(d.getDate()-i*3);s.workouts['w'+i]={id:'w'+i,name:'Góra',date:shift(t,-i*3),start:+d,end:+d+36e5,ex:[{name:'Wyciskanie sztangi na ławce',sets:[1,2,3].map(()=>({w:'60',r:'5',done:true}))}]}}}
+  if(!o.pusto)s.routines.g={id:'g',name:'Góra',u:1,ex:[{name:'Wyciskanie sztangi na ławce',sets:3,reps:'5-8'}]};
   if(o.trening)s.workouts.a={id:'a',name:'Góra',date:t,start:Date.now()-6e5,ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'60',r:'5',done:true},{w:'60',r:'5'}]}]};
   s.savedAt=Date.now();return JSON.stringify(s)};
 /* ---------- ekran ---------- */
@@ -60,7 +61,7 @@ await q.tap('#sheet [data-a=close]');ok(await q.n('.nwk')===0,'otwarta lista: ka
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');ok((await grupy(q))[0]==='Nowe','do zamknięcia aplikacji „Nowe” zostaje na górze listy');await q.ctx.close();
 
 // „Pokaż” przy każdej rzeczy, po kolei paskiem
-q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await tap('.nwo');await rozwin(q);const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={palec:'dieta',etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',lista:'dieta',lodowka:'dieta',stol:'dieta',plan:'trening',plyty:'trening',liczby:'postep'};
+q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await tap('.nwo');await rozwin(q);const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={palec:'dieta',etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',lista:'dieta',lodowka:'dieta',stol:'dieta',plan:'trening',plyty:'trening',sila:'trening',pasek:'dieta',liczby:'postep'};
 ok(ile>=13&&NOWE.filter(x=>!K.includes(x.k)).every(x=>/^W treningu/.test(x.w)),`„Pokaż” ma ${ile} rzeczy, a bez niego są tylko te widoczne w trakcie treningu`);
 await tap('#sheet [data-a=nwGo]');
 const krok=async(p,x,i,n,pasek)=>{await p.waitForTimeout(420); // rzecz jest na ekranie, nic jej nie zasłania, a w ramce jest tylko ona
@@ -75,7 +76,7 @@ ok(/^koniec$/i.test(await q.tx('#nwp [data-a=nwGo]')),'ostatnia rzecz: zamiast �
 await tap('#nwp [data-a=nowe]');ok(await q.n('#sheet [data-a=nwGo]')===ile,'„Lista” na pasku wraca do listy, rozwiniętej tak samo');await tap('#sheet [data-a=close]');
 const nad=await p.evaluate(()=>{const a=document.querySelector('#nwp').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect();scrollTo(0,1e6);const L=[...document.querySelectorAll('#v .sec')].pop().getBoundingClientRect();return[Math.round(a.bottom-n.top),L.bottom<=a.top+1]});ok(Math.abs(nad[0])<4&&nad[1],'pasek stoi nad nawigacją i nie zasłania dołu strony ('+nad+')'); // w ciemnym nawigacja ma jeszcze linię u góry
 await tap('#nwp [data-a=nwGo]');ok(await p.locator('#nwp').isHidden()&&!await p.evaluate(()=>document.body.classList.contains('upd')),'„Koniec” chowa pasek');
-ok(await q.ls('fit.skan')==='kod'&&await p.evaluate(k=>{const s=JSON.parse(localStorage.getItem('fit.v1'));return s.days[k].items.length===1&&!Object.keys(s.routines).length},t),'samo oglądanie niczego nie dopisuje i nie zmienia zapamiętanej zakładki skanowania');
+ok(await q.ls('fit.skan')==='kod'&&await p.evaluate(k=>{const s=JSON.parse(localStorage.getItem('fit.v1'));return s.days[k].items.length===1&&Object.keys(s.routines).join()==='g'},t),'samo oglądanie niczego nie dopisuje i nie zmienia zapamiętanej zakładki skanowania');
 await p.waitForTimeout(3200);ok(await q.n('.tu')===0,'ramka znika sama');await q.ctx.close();
 
 // czego jeszcze nie widać, bo dziennik jest pusty: komunikat zamiast pustego ekranu

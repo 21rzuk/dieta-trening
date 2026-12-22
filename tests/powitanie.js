@@ -121,7 +121,7 @@ ok(!(await open())&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'�
 {const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('kcal zjedzone')&&!sum.includes('zostało')&&!/\/ \d/.test(sum)&&!((((await st())||{}).settings||{}).kcal),'bez wyliczenia: bez celu, w kole zjedzone kcal (decyzja: bez celu, tylko zjedzone)');
 ok(sum.includes('Białko')&&!sum.includes('Tłuszcz')&&await p.locator('.sum [data-a=setGoal]').count()===1,'bez celu: białko bez liczby docelowej i przycisk „Ustaw cel”')}
 await shot('63-bez-celu');
-await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);ok(!nbs(await p.locator('#v').textContent()).includes('Przerywana linia')&&await p.locator('.bars u').count()===0,'Postęp bez celu: wykres kalorii bez linii celu');
+await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);ok(!/kalori/i.test(nbs(await p.locator('#v').textContent())),'Postęp bez celu: nic o kaloriach');
 await tap('[data-a=tab][data-t=dieta]');await p.waitForTimeout(150);
 await p.waitForTimeout(400);ok(await p.locator('.sec h2',{hasText:'Promocje'}).count()===0,'nowa osoba: bez karty promocji w Diecie');
 await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);

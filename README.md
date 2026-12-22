@@ -29,7 +29,7 @@ Dane na zrzutach są zmyślone.
 
 **Postęp**
 
-- Kalendarz regularności, wykres wagi, siły i kalorii.
+- Wykres wagi i kalendarz regularności.
 
 ## Instalacja na iPhonie
 
@@ -77,7 +77,7 @@ Nowa osoba (bez wpisów, treningów i planów, bez `fit.zdr`) widzi przy pierwsz
 
 Liczby bez klawiatury (od 1.21.0, przegląd pól z 21 grudnia 2026): wiek, wzrost i waga w liczeniu celu to karty z dużą liczbą, przyciskami − i + i suwakiem (`slc`, `bodyF`; start: 30 lat, wzrost i waga średnie dla wybranej płci, waga z ostatniego ważenia; płeć zmienia start, dopóki liczby nikt nie ruszył: `ob.aD`, `ob.hD`, `ob.wD`). W pamięci zostaje rok urodzenia (`by` = bieżący rok minus wiek). kcal i makro (wynik, „Zmień liczby”, Ustawienia) to wiersze z − i + o 50 kcal i 5 g (`macRows`), waga dziś w Postępie startuje od ostatniej wagi z − i + o 0,1 kg (`wBox`). Przytrzymanie − albo + powtarza krok coraz szybciej (`data-rep`), a stuknięcie w liczbę pozwala ją wpisać i zaznacza starą wartość (każde pole liczbowe). Po dodaniu produktu z arkusza porcji wraca „Dodaj” do tego samego posiłku z polem szukania i komunikatem z cofnięciem.
 
-Kto pominie wyliczenie i nie wpisze własnego celu, nie ma celu kalorii (od 1.17.0 `DEF` ma cele 0): w Diecie koło pokazuje zjedzone kcal, obok białko bez liczby docelowej i przycisk „Ustaw cel”, a wykres w Postępie nie ma linii celu. Puste pola celu w Ustawieniach też znaczą „bez celu”. Zapisane wcześniej cele, także dawne domyślne 2500 kcal, zostają.
+Kto pominie wyliczenie i nie wpisze własnego celu, nie ma celu kalorii (od 1.17.0 `DEF` ma cele 0): w Diecie koło pokazuje zjedzone kcal, obok białko bez liczby docelowej i przycisk „Ustaw cel”, a Postęp działa bez zmian. Puste pola celu w Ustawieniach też znaczą „bez celu”. Zapisane wcześniej cele, także dawne domyślne 2500 kcal, zostają.
 
 Podgląd ekranu powitalnego dla osoby z danymi: Ustawienia, O aplikacji, „Ekran powitalny”. Przechodzi te same kroki, ale niczego nie zapisuje (`ob.demo`).
 
@@ -115,6 +115,10 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`), posiłek jak ostatnio i podmiana składnika (`szablony.js`), sztuki tego samego produktu (`sztuki.js`), Ustawienia i zastrzeżenia (`ustawienia.js`), zapis do pliku w aplikacji na iPhone'a (`zapis.js`), ekran powitalny i cel ze wzoru (`powitanie.js`, `cele.js`) oraz silnik progresu (`progres.js`) |
 
 Moduły importują się nawzajem z tym samym `?v=WERSJA` w adresie, więc telefon nigdy nie złoży aplikacji z nowych i starych plików, a `sw.js` trzyma w pamięci tylko bieżącą wersję. Rdzeń nie dotyka strony (bez `document`), dlatego testy silnika i narzędzia w `tools/` ładują go wprost w Node. W `ui/app.js` są widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, makro ze zdjęcia lub opisu (`aiAsk`), baza online, skaner, edytor planu i akcje (`A`).
+
+## Pasek „dziś” nad posiłkami
+
+Nad posiłkami stoi najwyżej jeden pasek (`pasek` w `ui/app.js`): waga, trening na dziś albo do nadrobienia, zwyczajowy basen i niedokończone zakupy obok siebie. Ptaszek zapisuje liczbę taką, jaka jest, palec w bok ją zmienia, a załatwiona rzecz znika. Gdy nie ma nic do zrobienia, nie ma też paska. W święta to miejsce bierze pierwsza rzecz z kolejki: pytanie „Co było na talerzu?”, karta skoku wagi, pasek, na końcu cichy wiersz stołu; reszta stoi w tej kolejności pod posiłkami. Nowa rzecz na dziś dochodzi do paska, a nie jako kolejna karta. Przypomnienie o kopii, propozycja listy zakupów i promocje są pod posiłkami, a zakupy i promocje w jednej sekcji (`zakSek`). Układ pilnuje `tests/pasek.js`.
 
 ## Posiłek jak ostatnio
 
@@ -261,7 +265,7 @@ Cel na każdy trening i rozpiskę na 12 tygodni liczy silnik progresu (`sessions
 10. W ciąży (`prof.preg` = 1) cel nie podnosi ciężaru: zamiast „więcej kilogramów” zostaje zrobiony ciężar, a powtórzenia rosną do górnej granicy zakresu (`why: 'ciaza'`). Rozpiska na 12 tygodni też trzyma ciężar. Tak samo działa „Trzymaj ciężar” z menu ćwiczenia (`settings.hold`, `holdOn`, `why: 'trzymaj'`).
 11. Duży skok (`bigStep`, od 1.20.0): gdy krok to ponad 20% ciężaru (np. 5 → 7,5 kg; próg `BIG`, przy 15% krok 1 kg z 5 kg też byłby duży), na górze zakresu zamiast dołu zakresu jest nowy ciężar „ile dasz radę” (`why: 'nowy'`, cel 1 powtórzenie, więc każdy wynik to cel zrobiony; w treningu powtórzenia są puste do wpisania). Potem +1 powtórzenie od tego, co wyszło, bez przeliczania na mniejszy ciężar. Lżejszy tydzień i przerwa przy takim kroku: ten sam ciężar i 2 powtórzenia mniej; powrót po lżejszym tygodniu bez „o krok niżej”. Rozpiska na 12 tygodni po nowym ciężarze nie zgaduje powtórzeń (`why: 'dalej'`, `r: 0`), więc pokazuje jeden wiersz do końca, a wykres siły nie rysuje tych tygodni. Ćwiczenia z dociążeniem (`BWX`) nigdy nie mają dużego skoku. Reguły i próg pochodzą z symulacji działu treningowego (21 gru); silnik daje te same cele co jej warianty P4 i P5.
 
-Cel na dziś trafia do każdej serii przy starcie treningu z planu, a karta Progres (Trening) i linia przerywana na wykresie Siła (Postęp) pokazują rozpiskę.
+Cel na dziś trafia do każdej serii przy starcie treningu z planu, a karta Progres (Trening) pokazuje rozpiskę.
 
 Historię z Hevy, Strong i FitNotes wczytuje się plikiem CSV z tamtej aplikacji (pusta Historia, ostatni krok powitania albo Ustawienia, Dane). Czyta go `core/historia.js` w telefonie, a angielskie nazwy ćwiczeń zamienia `core/cwiczenia-en.js`: niepewne pokazuje do sprawdzenia, nieznane zostawia pod nazwą z pliku. Rozgrzewki są pomijane, funty przeliczane na kilogramy, a ten sam plik drugi raz nic nie dodaje, bo id treningu powstaje z daty i godziny. Istniejące wpisy zostają bez zmian. Wczytane treningi mają `imp` z nazwą aplikacji. Układ plików pochodzi z opisów innych programów, nie z prawdziwych eksportów (22 grudnia 2026).
 

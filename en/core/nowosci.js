@@ -4,6 +4,8 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Progress'],['ustaw','Settings']];
 const WSPOLNE=[
+  {v:'1.33.0',k:'pasek',g:'dieta',t:'Fewer cards above breakfast',o:'Weight, workout and swimming share one strip. Tick to save, slide sideways to change the number. The backup reminder is below your meals.',w:'Food › above breakfast',b:'The strip appears when there is something to log today'},
+  {v:'1.33.0',k:'sila',g:'postep',t:'Strength now lives in Training',o:'Your results and the 12-week plan are in one place. Progress keeps the calendar and your weight.',w:'Training › Progress',b:'This appears after your first workout from a plan'},
   {v:'1.31.0',k:'palec',g:'dieta',t:'Eat it with your finger',o:'Instead of typing a portion, eat it off the screen: a slice of pizza, half a glass of milk, three eggs.',w:'Add › any food'},
   {v:'1.30.0',k:'trening',g:'trening',t:'A new Training screen',o:'Your next workout with today\'s weights, progress starting from the main lifts, and a plain workout list.',w:'Workout',b:'It shows up once you finish the current workout'},
   {v:'1.28.0',k:'etykieta',g:'dieta',t:'Your own food from a label photo',o:'Take a photo of the nutrition table, and the calories and macros fill themselves in.',w:'Add › Scan › Label'},

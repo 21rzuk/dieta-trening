@@ -169,10 +169,10 @@ body.kb #shade~#toast.on{bottom:calc(var(--kb) + 10px)}
 #toast button{min-height:44px;padding:0 12px;font:700 16px var(--cond);color:inherit;text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.06em}
 svg.ch{display:block;width:100%;height:150px}
 svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em}
-.bars{display:flex;align-items:flex-end;gap:4px;height:120px;padding:12px 12px 0;position:relative}
-.bars i{flex:1;background:var(--line);min-height:2px}
-.bars i.on{background:var(--ink)}.bars i.over{background:repeating-linear-gradient(-45deg,var(--ink) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 2px var(--ink)}
-.bars u{position:absolute;left:12px;right:12px;border-top:2px dashed var(--mut)}
+/* pasek „dziś” nad posiłkami: waga, trening, basen, zakupy obok siebie */
+.row.dzp{padding:0;gap:0;flex-wrap:wrap;align-items:stretch;border-bottom:0}.dzp>.dzk{flex:1 1 104px;min-width:0;padding:8px 8px 6px;text-align:left;box-shadow:-1px -1px 0 var(--line)}.dzp.c4>.dzk{flex-basis:45%}.card:has(>.dzp){overflow:hidden}
+.dzk small{font:700 13px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.04em}.dzk>span{display:flex;align-items:center;justify-content:space-between;gap:2px;min-height:46px}.dzk>span>b{min-width:0;font:400 18px/1.15 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.dzk pas-n.gr{min-width:58px;padding-inline:0;background-size:50px 6px}.dzk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;flex:none}.dzk>span>i{flex:none;display:grid;place-items:center;width:30px;height:44px}.dzk .ib{width:44px;height:44px;margin-right:-6px}.dzk:only-child>span{justify-content:center;gap:20px}.zks .tpl+.card{margin-top:10px}
 .cap{font-size:13px;color:var(--mut);padding:6px 14px 10px}
 .cam{position:relative;border-radius:4px;overflow:hidden;background:#000;aspect-ratio:4/3;border:2px solid var(--edge)}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}

@@ -16,6 +16,8 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSAppTransportSecurity: {NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true}
         NSCameraUsageDescription: Test aparatu
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
   UITests:
     type: bundle.ui-testing
     platform: iOS

@@ -3027,7 +3027,8 @@
   "age",
   "rx",
   "stp",
-  ".zpr"
+  ".zpr",
+  "fit.zpr"
  ],
  "porcje": {
   "szklanka": "cup",

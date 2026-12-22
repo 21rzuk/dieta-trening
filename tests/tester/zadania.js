@@ -7,7 +7,7 @@ module.exports=D=>{const dzis=s=>(s.days||{})[D(0)]||{},jedzenie=s=>dzis(s).item
   {id:'produkt',nazwa:'Nowy produkt z wyszukiwania (skyr, porcja z podpowiedzi)',osoba:'nowa',limit:8,przygotuj:WITAJ,tekst:'skyr',cel:s=>jedzenie(s).some(i=>/skyr/i.test(i.name)&&i.g>0),
     drogi:[['[data-a=add]',['#q','skyr'],'#fl [data-a=quick]'],['[data-a=add]',['#q','skyr'],'#fl [data-a=pick]','[data-a=savePortion]']]},
   {id:'jak-wczoraj',nazwa:'Śniadanie jak wczoraj',osoba:'dieta',limit:1,cel:s=>jedzenie(s).filter(i=>i.meal===0).length===3,drogi:[[SN]]},
-  {id:'caly-dzien',nazwa:'Cały dzień jedzenia jak wczoraj',osoba:'dieta',limit:1,cel:s=>jedzenie(s).length>=10,drogi:[['[data-a=copyDay]']]},
+  {id:'caly-dzien',nazwa:'Cały dzień jedzenia jak wczoraj',osoba:'dieta',limit:1,cel:s=>jedzenie(s).length>=10,drogi:[['[data-a=copyDay]'],['[data-a=prop][data-m="d"]']]},
   {id:'ostatnio',nazwa:'Jeden produkt z ostatnio jedzonych',osoba:'dieta',limit:3,cel:s=>jedzenie(s).length===1,drogi:[['[data-a=add]','#fl [data-a=quick]']]},
   {id:'zdanie',nazwa:'Cztery produkty jednym zdaniem',osoba:'dieta',limit:29,tekst:'jajko, banan, skyr i ryż',cel:s=>jedzenie(s).length>=4,drogi:[['[data-a=add]',['#q','jajko, banan, skyr i ryż'],'[data-a=zdAdd]']]},
   {id:'gramy',nazwa:'Poprawka gramów: skyr 200 g zamiast 150',osoba:'dieta',limit:1,przygotuj:[SN],liczba:'200',cel:s=>jedzenie(s).some(i=>/skyr/i.test(i.name)&&i.g===200),drogi:[[['pas-n[data-k=g]',5]],['[data-a=editItem]',['#g','200'],'[data-a=savePortion]']]},

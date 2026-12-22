@@ -447,10 +447,8 @@ function prepCard(f){const p=prepFor(f.name);
 let pmeth='Oven';
 const prepShow=()=>{const c=$('#sheet .prep');if(c)c.scrollIntoView({block:'nearest'})};
 const favBtn=name=>{const on=isFav(name);return`<button class="ib fav" data-a="fav" aria-pressed="${on}" aria-label="${on?'Remove from favorites':'Add to favorites'}">${IC.star}</button>`};
-const kiedyK=d=>d>=today()?'today':d===shift(today(),-1)?'yesterday':dshort(d);
-const rowFood=(f,i,o)=>{const pm=f.kup&&!f.szuk?null:promoFor(f.name),g=f.g||100, // kupione już są w domu: bez promocji
-  opis=f.kup&&!f.szuk?`${r(g)}\u00a0g · ${r(f.kcal*g/100)} kcal · P ${r(f.p*g/100)} · bought ${kiedyK(f.d)}`:`${r(f.kcal)} kcal · P ${d1(f.p)} · F ${d1(f.f)} · C ${d1(f.c)} per 100 g${o?'':`<span class="og"> · ${f.rc&&!f.kup?'recent':'portion'} ${gf(g)}\u00a0g</span>`}`,
-  b=`<div>${f.fav?IC.st:''}${esc(f.name)}${f.kup&&f.szuk?' <i class="kup">Bought</i>':''}<small>${opis}</small>${pm?`<small class="hot">Deal: ${esc(pm.s)}, ${zl(pm.pr)} per ${esc(pm.u)}, ${when(pm)}</small>`:''}</div>`;
+const rowFood=(f,i,o)=>{const g=swapItem&&swapItem.g||f.g||100, // wiersz mówi to, co wpisze „+”, a przy zamianie to, co wyjdzie przy tych samych gramach
+  b=`<div>${f.fav?IC.st:''}${esc(f.name)}${f.kup&&f.szuk?' <i class="kup">Bought</i>':''}<small>${parItem?r(f.kcal)+' kcal per 100 g':`${gf(g)}\u00a0g · ${r(f.kcal*g/100)} kcal`}</small></div>`;
   return!o&&!swapItem&&!parItem?`<div class="row qa"><button class="qx" data-a="pick" data-i="${i}">${b}</button><button class="ib qadd" data-a="quick" data-i="${i}" aria-label="Add ${gf(g)} g right away">${IC.plus}</button>${szukam()?'':drgIn()}</div>`
     :`<button class="row" data-a="pick" data-i="${i}"${o?' data-o="1"':''}>${b}</button>`};
 const pobranie=()=>wPamieci().then(j=>{const m=$('#prm');if(m&&!j)m.textContent=` The first photo downloads the reader (up to ${MB} MB), then it works offline.`}); // tylko póki plików czytnika nie ma w telefonie
@@ -473,7 +471,7 @@ function flist(){
   const fromDB=q&&cand.some(f=>f.n),nf=q?0:nk+cand.slice(nk).filter(f=>f.fav).length,rows=(a,b)=>cand.slice(a,b).map((f,j)=>rowFood(f,a+j)).join('');
   if(z){$('#fl').innerHTML=`<div id="zdl">${z}</div>`+(cand.length?`<p class="fh">Or a single food</p><div class="card">${rows(0,cand.length)}</div>`:'');$('#on').innerHTML='';return} // posiłek na górze, zwykłe wyniki dalej pod nim
   $('#fl').innerHTML=(q?'':addedBox())+(nf?(nk?`<p class="fh">Bought recently</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Show all (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Favorites</p><div class="card">${rows(nk,nf)}</div>`:'')+`${cand.length>nf?`<p class="fh">Recently eaten</p><div class="card">${rows(nf,cand.length)}</div>`:''}`
-    :cand.length?(q||fv.length?'':`<p class="cap fhint">Tap a food and the star next to its name to keep it at the top of this list.</p>`)+(typo?`<p class="cap fhint">No exact match. Similar names:</p>`:'')+`<div class="card">${rows(0,cand.length)}</div>`:`<div class="card"><div class="empty">${q?(DB?'This isn\'t on your phone. Search the online database or scan the barcode.':'<span class="spin"></span> Loading the food database'):'Start typing the name of a food. Your favorites and recently eaten foods will show up here too.'}</div></div>`);
+    :cand.length?(typo?`<p class="cap fhint">No exact match. Similar names:</p>`:'')+`<div class="card">${rows(0,cand.length)}</div>`:`<div class="card"><div class="empty">${q?(DB?'This isn\'t on your phone. Search the online database or scan the barcode.':'<span class="spin"></span> Loading the food database'):'Start typing the name of a food. Your favorites and recently eaten foods will show up here too.'}</div></div>`);
   $('#on').innerHTML=(raw.length>1?`<button class="btn sec2 wide" data-a="online">Search the online database</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Some results come from Open Food Facts (ODbL license). Compare the values with the label.</p>`:'');
 }
 const par=null;
@@ -831,7 +829,7 @@ const A={
   day(d){cur=shift(cur,+d.n);render()},
   close,
   today(){if(cur!==today()){cur=today();render()}else if(!coarse())try{$('#dzien').showPicker()}catch(_){}}, // telefon otwiera kalendarz sam, komputer dopiero na prośbę
-  add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];KA=null;if(!d.keep)adl=[];loadDB();sheet('Add to: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Search foods" aria-label="Search for a food" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Scan barcode or label</button>${aiCfg().key&&!NATIVE?'<button class="btn sec2" data-a="ai">Photo or description</button>':''}</div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">My own food</button></div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
+  add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];KA=null;if(!d.keep)adl=[];loadDB();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Search foods" aria-label="Search for a food" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Scan</button><button class="btn sec2" data-a="newFood">My own food</button>${aiCfg().key&&!NATIVE?'<button class="btn sec2" data-a="ai">Photo or description</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
   pick(d){portion({...(d.o?oncand:cand)[+d.i]})},
   quick(d,el){const f=cand[+d.i];if(!f)return;if(swapItem)return doSwap(swapItem,f);const g=f.g||100,dd=day(cur,1); // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
     addItems([{name:f.name,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}]);const it=dd.items[dd.items.length-1];render();adl=[it.id,...adl];

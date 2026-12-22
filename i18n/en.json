@@ -1,5 +1,7 @@
 {
  "teksty": {
+  "kcal na 100 g": "kcal per 100 g",
+  "{0}~g · {1} kcal": "{0}~g · {1} kcal",
   "Cały dzień": "Whole day",
   "{0}: propozycje, przesuń w bok": "{0}: suggestions, swipe sideways",
   "Seria {0} z {1}": "Set {0} of {1}",

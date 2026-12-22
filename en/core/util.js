@@ -8,7 +8,7 @@ export const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,
 export const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 export const today=()=>dk(new Date()), pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
 export const shift=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)};
-export const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','fives','Saturday'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+export const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 export const dlabel=k=>k===today()?'Today':k===shift(today(),-1)?'Yesterday':k===shift(today(),1)?'Tomorrow':DN[pd(k).getDay()];
 export const dshort=k=>{const d=pd(k);return d.getDate()+' '+MN[d.getMonth()]};
 export const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');

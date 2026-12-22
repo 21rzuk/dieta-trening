@@ -13,7 +13,8 @@ const otworz=async days=>{const c=await b.newContext({viewport:{width:390,height
  await pis('pizza u Zosi za 850kcal');w=await wyn();ok(w.length===1&&w[0].startsWith('Pizza u Zosi 850 kcal'),'nazwa przed liczbą zostaje: '+w);
  await pis('700');w=await wyn();ok(w[0].startsWith('Obiad 700 kcal'),'samo „700”: też, na pierwszym miejscu');
  for(const s of['skyr','kasza 100 g','2 jajka','12 kcal','9999 kcal']){await pis(s);w=await wyn();ok(!w.some(x=>/orientacyjne/.test(x)),`„${s}”: zwykłe szukanie`)}
- await pis('700 kcal');await tap('#fl [data-a=quick]');let l=await it();ok(l.length===1&&l[0].kcal===700&&!l[0].g&&l[0].meal===1&&l[0].name==='Obiad','„+” wpisuje 700 kcal do obiadu');
+ await pis('bibimbap');await p.waitForFunction(()=>document.querySelector('#fl [data-a=kcDod]'));await tap('#fl [data-a=kcDod][data-v="700"]');let l=await it();ok(l.length===1&&l[0].name==='Bibimbap'&&l[0].kcal===700&&!l[0].g&&await p.inputValue('#q')==='','nieznane danie: nazwa zostaje, kalorie jednym stuknięciem');await tap('#toast button');
+ await pis('700 kcal');await tap('#fl [data-a=quick]');l=await it();ok(l.length===1&&l[0].kcal===700&&!l[0].g&&l[0].meal===1&&l[0].name==='Obiad','„+” wpisuje 700 kcal do obiadu');
  ok(Math.abs(4*l[0].p+9*l[0].f+4*l[0].c-700)<5&&l[0].p>30&&l[0].p<60,`makro w proporcjach zwykłego obiadu: B ${l[0].p}, T ${l[0].f}, W ${l[0].c}`);ok(/Dodano: Obiad, 700 kcal/.test(cz(await p.locator('#toast').innerText())),'komunikat z kaloriami');
  ok(cz(await p.locator('#fl .card').first().innerText())==='Obiad 700 kcal','„Dodane”: kalorie zamiast gramów');await tap('#sheet [data-a=close]');
  const q=p.locator('#v pas-n[data-k=kk]');ok(cz(await q.innerText()).startsWith('700'),'na liście dnia 700 kcal, bez „NaN g”: '+cz(await p.locator('#v .row.it').first().innerText()));

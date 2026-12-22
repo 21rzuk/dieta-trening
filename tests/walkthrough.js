@@ -296,12 +296,11 @@ const p3=await ctx3.newPage();p3.on('pageerror',e=>errs.push('PAGEERR3 '+e.messa
 const R3=(id,name,d)=>({id,name,d,u:1,ex:[{name:'Wiosłowanie sztangą',sets:3,reps:'6-10'},{name:'Face pull',sets:3,reps:'12-15'}]}),mon=new Date(2026,11,14,18).getTime();
 const imp3=async o=>{await p3.locator('[data-a=settings]').first().click();await p3.locator('[data-a=settings][data-s=dane]').click();await p3.locator('[data-a=imp]').click();await p3.fill('#imt',JSON.stringify(o));await p3.locator('[data-a=impGo]').click();await p3.waitForTimeout(300)};
 await imp3({routines:{r1:R3('r1','Push',1),r2:R3('r2','Pull',2),r3:R3('r3','Nogi',5)},workouts:{w1:{id:'w1',date:'2026-12-14',start:mon,end:mon+36e5,name:'Push',u:1,ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'100',r:'6',done:true}]}]}}});
-const td3=p3.locator('.dzk',{hasText:'Pull'});ok(await td3.count()===1&&(await td3.textContent()).replace(/\u00a0/g,' ').includes('Do nadrobienia'),'w wolny dzień Dieta podpowiada plan, który w tym tygodniu przepadł (Pull z wtorku)');await p3.screenshot({path:`${OUT}/${scheme}-20-missed-diet.png`});
 await p3.locator('[data-t=trening]').click();const rw3=n=>p3.locator('.plb button',{hasText:n}).textContent();ok(/do nadrobienia z wtorku/i.test(await p3.locator('.plk').textContent()),'w wolny dzień na plakacie jest zaległy trening');
 ok((await rw3('Pull')).includes('do nadrobienia')&&(await rw3('Push')).includes('zrobiony w tym tygodniu')&&!(await rw3('Nogi')).includes('do nadrobienia'),'lista planów: Pull do nadrobienia, Push zrobiony, Nogi jeszcze przed nami');await p3.screenshot({path:`${OUT}/${scheme}-20b-missed-plans.png`});
-await p3.locator('[data-t=dieta]').click();await td3.click();ok((await p3.locator('.band h1').textContent()).includes('Pull'),'Start przy planie do nadrobienia uruchamia ten trening');await p3.locator('[data-a=cancelW]').click();
+await p3.locator('.dk [data-a=start]').first().click();ok((await p3.locator('.band h1').textContent()).includes('Pull'),'Start przy planie do nadrobienia uruchamia ten trening');await p3.locator('[data-a=cancelW]').click();
 const tue=new Date(2026,11,15,18).getTime();await imp3({workouts:{w2:{id:'w2',date:'2026-12-15',start:tue,end:tue+36e5,name:'Plecy i barki',u:1,ex:[{name:'Wiosłowanie sztangą',sets:[{w:'60',r:'8',done:true}]}]}}});
-await p3.locator('[data-t=dieta]').click();ok(await td3.count()===0,'trening tego dnia pod inną nazwą też się liczy: nic do nadrobienia');
+await p3.locator('[data-t=trening]').click();ok(!/nadrobienia/i.test(await p3.locator('#v').textContent()),'trening tego dnia pod inną nazwą też się liczy: nic do nadrobienia');
 await ctx3.close();
 // 11e. zapomniane Zakończ: trening bez ruchu od 4 godzin zapisuje się sam z godziną ostatniej serii; Cofnij zostawia go otwartego
 const t5=Date.now()-5*36e5;await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dane]');await tap('[data-a=imp]');

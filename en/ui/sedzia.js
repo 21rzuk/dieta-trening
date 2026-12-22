@@ -20,7 +20,7 @@ let gl;const mow=(t,pilne)=>{if(!glosno||!window.speechSynthesis)return;try{cons
   if(pilne||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=JEZ;if(gl)u.voice=gl;u.rate=1.15;speechSynthesis.speak(u)}catch(e){}};
 try{speechSynthesis.addEventListener('voiceschanged',()=>{gl=undefined})}catch(e){}
 /* ---------- ekran ----------
-   o: {ac: włączony już dźwięk aplikacji, ruchy: lista, z której rozpoznaje (bez niej wszystkie), teraz(): ruch, który wypada teraz, celDla(ruch): opis serii, proba: tylko do wypróbowania, nic nie wpisuje,
+   o: {ac: włączony już dźwięk aplikacji, ruchy: lista, z której rozpoznaje (bez niej wszystkie), teraz(): ruch, który wypada teraz, celDla(ruch): opis serii,
    znam: bez ekranu powitalnego, naStart(): aparat działa, naSerie(powt,wynik) → {tekst, przerwa, nast, wpisane}, naZmiane(powt) → {tekst, wpisane}, naKoniec()} */
 export function sedzia(o={}){
  ac=o.ac||ac;
@@ -49,7 +49,7 @@ export function sedzia(o={}){
  function glos(){const b=$('[data-s=gl]');b.innerHTML=glosno?IK.gl:IK.ni;b.setAttribute('aria-label',glosno?'Sound on':'Sound off')}
  /* ---------- ekrany ---------- */
  function start(){tryb='start';nr++;stopS();V.pause();lm=null;rysuj();tasma('');$('.cel').textContent='';$('.miar').hidden=true;E.classList.remove('lustro');$('[data-s=ob]').hidden=true;
-  D.innerHTML=`<h1>Ref</h1><p>Prop up your phone and do a set. The Ref counts your reps and <b>won't count half reps</b>. ${o.proba?'Here you can just try it out, nothing gets logged.':'The result goes into your workout.'}</p><ul><li>Prop the phone low, about three steps away.</li><li>Stand slightly side-on, with your whole body in frame and nobody else.</li><li>Bench press and push-ups: phone exactly side-on.</li></ul><div class="bt"><button class="gl" data-s="ap">My turn</button>${wybor('Film a set')}</div><p class="mal">This is a trial version and it can get things wrong. Fix the result with − and +. The video stays on your phone: it is not saved or sent.<span class="mb"></span></p>`;
+  D.innerHTML=`<h1>Ref</h1><p>Prop up your phone and do a set. The Ref counts your reps and <b>won't count half reps</b>. It logs the result in your workout.</p><ul><li>Prop the phone low, about three steps away.</li><li>Stand slightly side-on, with your whole body in frame and nobody else.</li><li>Bench press and push-ups: phone exactly side-on.</li></ul><div class="bt"><button class="gl" data-s="ap">My turn</button>${wybor('Film a set')}</div><p class="mal">This is a trial version and it can get things wrong. Fix the result with − and +. The video stays on your phone: it is not saved or sent.<span class="mb"></span></p>`;
   wPamieci().then(j=>{const e=$('.mb');if(e&&!j)e.textContent=` It downloads ${MB} MB the first time.`})}
  function pobieram(){tryb='pobieram';$('.miar').hidden=true;D.innerHTML='<p role="status">Starting the Ref…</p>';if(pob)postep(...pob)}
  function postep(m,z){pob=[m,z];if(tryb!=='pobieram')return;if(!$('.pob')){if(jest)return;D.innerHTML='<div class="pob"><i></i></div><p role="status"></p>'}
@@ -57,14 +57,14 @@ export function sedzia(o={}){
  function szukam(){tryb='szukam';tasma(nazwa());podpis();$('.miar').hidden=true;const lezy=/lawka|pompka/.test(S?.ruch||'');D.innerHTML=`<h1 style="font-size:min(15vw,76px)">${lezy?'Side-on':'Step back'}</h1><p>${lezy?'The phone stands to your side, ideally in landscape, and sees your whole body.':'Until all of you is in view. A slight angle works best.'}</p>${zr==='aparat'?`<div class="bt">${wybor('Or pick a video')}</div>`:''}`}
  function gotow(){tryb='gotow';$('.miar').hidden=true;D.innerHTML='<h1 style="font-size:min(17vw,86px)">I see you</h1><p>Go. The Ref works out what you\'re doing.</p>'}
  function licze(){tryb='liczy';D.innerHTML='<div class="sw"><i></i><i></i><i></i></div><b class="liczba num">0</b><div class="rzad"></div>';$('.miar').hidden=false}
- const popr=n=>`<div class="kor"><button data-s="mn" aria-label="One less">−</button>${n?`<b class="ile num">${ile}</b>`:''}<button data-s="wi" aria-label="One more">+</button><span>${esc(wp?.tekst||(o.proba?'Just a trial, nothing gets logged.':'Nothing logged. If the set was good, add the reps.'))}</span></div>`;
+ const popr=n=>`<div class="kor"><button data-s="mn" aria-label="One less">−</button>${n?`<b class="ile num">${ile}</b>`:''}<button data-s="wi" aria-label="One more">+</button><span>${esc(wp?.tekst||'Nothing logged. If the set was good, add the reps.')}</span></div>`;
  function wynik(k){tryb='wynik';$('.miar').hidden=true;$('.cel').textContent='';wk=k;wp=null;const n=ile=k.ok,od=k.zwolnil>.25&&k.zwolnil<1.5?`Your last rep was ${Math.round(k.zwolnil*100)}% slower than the ones before.`:'';
   if(n)wp=o.naSerie?.(n,k)||null;if(S&&o.teraz){S.teraz=o.teraz()||null;S.nowa()}
-  D.innerHTML=`<div class="prot"><b class="liczba num">${n}</b><span><i style="font-style:normal">${bezN(pl(n,'rep','reps','reps'))}</i><br>${k.zle?`${pl(k.zle,'half rep','half reps','half reps')} off the record`:'no half reps'}</span></div><div class="rzad"></div>${popr()}${od?`<p class="mal" style="margin:0 0 12px">${od}</p>`:''}<div class="bt">${zr==='film'?wybor('Next video'):''}<button class="${zr==='film'?'gl':''}" data-s="fin">${o.proba?'Done':'Back to workout'}</button></div>`;
+  D.innerHTML=`<div class="prot"><b class="liczba num">${n}</b><span><i style="font-style:normal">${bezN(pl(n,'rep','reps','reps'))}</i><br>${k.zle?`${pl(k.zle,'half rep','half reps','half reps')} off the record`:'no half reps'}</span></div><div class="rzad"></div>${popr()}${od?`<p class="mal" style="margin:0 0 12px">${od}</p>`:''}<div class="bt">${zr==='film'?wybor('Next video'):''}<button class="${zr==='film'?'gl':''}" data-s="fin">Back to workout</button></div>`;
   rzad(k.powt);DZ.koniec();mow(n?`${LICZ[n]||n}. ${wp?.wpisane?'Logged.':''}`:'No good reps.');
   if(zr==='aparat'){koniecP=Date.now()+(wp?.przerwa||90)*1e3;zaraz()}}
  const zaraz=()=>{clearTimeout(ost);ost=setTimeout(()=>tryb==='wynik'&&przerwa(),4500)};
- function przerwa(){tryb='przerwa';tasma('Rest');$('.cel').textContent='';$('.miar').hidden=true;D.innerHTML=`<b class="odl num"></b><p>${esc(wp?.nast||'Next set: just start.')}</p>${popr(1)}<div class="bt"><button data-s="fin">${o.proba?'Done':'Back to workout'}</button></div>`;odlicz()}
+ function przerwa(){tryb='przerwa';tasma('Rest');$('.cel').textContent='';$('.miar').hidden=true;D.innerHTML=`<b class="odl num"></b><p>${esc(wp?.nast||'Next set: just start.')}</p>${popr(1)}<div class="bt"><button data-s="fin">Back to workout</button></div>`;odlicz()}
  const odlicz=()=>{const e=$('.odl');if(!e)return;const s=(koniecP-Date.now())/1e3;e.textContent=s>0?czas(Math.ceil(s)):'Go';if(s<=0&&koniecP){koniecP=0;DZ.widze();mow('Rest is over.')}};
  function zmien(n){ile=Math.max(0,n);if(wk){if(wp)Object.assign(wp,o.naZmiane?.(ile));else if(ile)wp=o.naSerie?.(ile,wk)||null}
   const l=$('.prot .liczba')||$('.ile');if(l)l.textContent=ile;const w=$('.prot i');if(w)w.textContent=bezN(pl(ile,'rep','reps','reps'));const t=$('.kor span');if(t&&wp)t.textContent=wp.tekst;if(tryb==='wynik'&&zr==='aparat')zaraz()}

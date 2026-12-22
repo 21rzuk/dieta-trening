@@ -1294,7 +1294,17 @@
   "REKORD": "RECORD",
   "Nie umiem odczytać tego pliku": "I cannot read this file",
   "Za krótki plik, potrzeba choć 12 sekund": "The file is too short, it needs at least 12 seconds",
-  " i ": "and"
+  " i ": "and",
+  "Zgłoś uwagę": "Send feedback",
+  "Co się zepsuło albo wkurza": "What's broken or annoying",
+  "Strona na uwagi": "Feedback page",
+  "Adres strony": "Page address",
+  "Dla osób, które mają własną stronę na uwagi w Claude. Adres zostaje w tym telefonie, a w Ustawieniach pojawi się „Zgłoś uwagę”.": "For people who have their own feedback page in Claude. The address stays on this phone, and “Send feedback” will appear in Settings.",
+  "Podłączona": "Connected",
+  "Niepodłączona": "Not connected",
+  "Wklej cały adres, od https://claude.ai/": "Paste the full address, starting with https://claude.ai/",
+  "Adres zapisany": "Address saved",
+  "Adres usunięty": "Address removed"
  },
  "bez": [
   "kg",
@@ -1396,7 +1406,8 @@
   "~kg?",
   "RIFF",
   "WAVEfmt",
-  "WAVE"
+  "WAVE",
+  "https://claude.ai/…"
  ],
  "kod": [
   "NFD",
@@ -1930,7 +1941,10 @@
   "roll",
   "rev",
   "stop",
-  "cut"
+  "cut",
+  "#szlif-",
+  "#uwadr",
+  "fit.uwagi"
  ],
  "porcje": {
   "szklanka": "cup",

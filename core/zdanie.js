@@ -179,7 +179,7 @@ export function zdanie(tekst,kandydaci){
         daj(f(i+1,dolacz?m===3?2:m===5?4:m:0,d),t.bez||t.opc?-.05:dolacz&&STANS.test(t.s)?-.1:-.55,t.bez||t.opc&&m!==1?null:{brak:i,dolacz,a:m===1?a:-1});
         const pr=T[i-1]?.t==='p'?T[i-1].r:'',z=t.bez?-2:pr[0]==='z'&&i>1?t.nar===1||T[i-2].t==='A'?0:t.nar?-.15:T[i-2].s==='zup'?-1.4:-.5:pr[0]==='w'?-.3:0;
         for(const o of t.opc&&pr?[]:od[i]||(od[i]=odcinki(T,i,J))){if(etyk&&o.ile<2&&!o.dom&&!o.c.f.rc)continue;let v=o.p-.3+z-(przym&&!o.glowa&&!o.dom&&!o.lekka?m===2||m===4?1:.5:0)-(STANS.test(t.s)&&(m===2||m===4)?.3:0)-(o.ile<2&&!o.dom&&GOLE.test(t.s)?.4:0),nd=d; // „skyr waniliowy” to nie skyr i wafle waniliowe
-          if(m===1&&!szt(T[a])){v-=(d===2?T[a].u?.1:.3:0)+(nom(t)?.15:0);nd=1}
+          if(m===1&&!szt(T[a])){v-=(d===2?T[a].u?.1:.3:0)+(nom(t)?T[a].u||T[a].m?.45:.15:0);nd=1}
           daj(f(o.j,m===1?4:2,nd),v,{prod:o,i,a:m===1?a:-1})}}}
     memo.set(key,best);return best}
   const jedno=x=>odcinki(kawalki(x),0,J)[0]||null,out=[],W=[];let ost=null;

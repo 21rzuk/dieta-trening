@@ -147,5 +147,6 @@ const cz=s=>s.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim(),Q=[...new Set
 ok(zle.length<=Q.length*.005,`nazwy wbudowanych produktów wpisane w szukanie: ${zle.length} z ${Q.length} pokazuje posiłek nad wynikami ${zle.slice(0,6).join(', ')}`);
 for(const z of['sos do spaghetti','pizza cztery sery','liść laurowy','fasolka po bretońsku','ryba po grecku'])ok(!wyp(z),`„${z}” to szukanie`);
 for(const z of['kurczak 180 ryż 100','dwa jajka i skyr','ryż 100 g','banan jogurt migdały','tost z serem, bułka i coś dziwnego','parówki, bułka z keczupem'])ok(wyp(z),`„${z}” to posiłek`);
+for(const[z,e]of[['skyr 150 gram banan i 30 gram migdałów','skyr 150 150; ^banan 110 130; ^migdal 30 30'],['banan 150 gram skyru i orzechy','^banan 110 130; skyr 150 150; ^orzech 20 40']])ok(good(e,zdanie(z,J0)),`„${z}”: gramy przed mianownikiem należą do poprzedniego produktu, przed dopełniaczem do następnego`);
 const t0=performance.now();for(let i=0;i<20;i++)for(const x of STROJONE)zdanie(x[1],J1);const ms=(performance.now()-t0)/20/STROJONE.length;ok(ms<15,`szybkość: ${ms.toFixed(2)} ms na zdanie`);
 console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

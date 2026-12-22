@@ -414,7 +414,22 @@ Zioła świeże w doniczce|40|3|0.7|5|5
 Liście alg nori|300|38|3|30|3
 Sałata chrupka|14|1.2|0.2|1.4|60
 Podroby drobiowe|130|18|6|0.5|150
-Śmietanka 12%|133|2.8|12|4|20`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
+Śmietanka 12%|133|2.8|12|4|20
+Pomelo|38|0.8|0|9.6|200
+Kumkwat|71|1.9|0.9|15.9|60
+Miechunka (physalis)|53|1.9|0.7|11.2|50
+Rzeżucha|32|2.6|0.7|5.5|10
+Skorzonera|82|3.3|0.2|18.6|150
+Patison|18|1.2|0.2|3.8|150
+Dynia hokkaido|40|2|0.5|8.7|200
+Kabaczek|17|1.2|0.3|3.1|200
+Pomidor malinowy|18|0.9|0.2|3.9|200
+Pomidorki koktajlowe|18|0.9|0.2|3.9|100
+Cebula czerwona|40|1.1|0.1|9.3|60
+Ogórek gruntowy|15|0.7|0.1|3.6|80
+Ogórek małosolny|12|0.7|0.1|2.2|80
+Śliwki węgierki|46|0.7|0.3|11.4|100
+Młoda kapusta|25|1.3|0.1|5.8|150`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
 /* porcje domowe: [[etykieta, gramy], ...], np. [['szt.',118],['łyżka',15],['szklanka',250]]. Szukane po nazwie (nz), więc działają
    też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE. */
 const units=s=>s?s.split(';').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}):[];
@@ -431,7 +446,7 @@ export const grpd=it=>{const m=new Map;for(const i of it){const k=gkey(i);m.has(
 export const names=it=>{const m=new Map;for(const x of it){const s=short(x.name);m.set(s,(m.get(s)||0)+1)}return[...m].map(([s,n])=>(n>1?n+'× ':'')+s).join(' · ')};
 /* Jedzenie z piekarni i sieci (tools/miejsca.txt) ma na końcu nazwy firmę w nawiasie. Nie kupuje się go w markecie,
    więc nie łączy się z gazetkami (bagietka z szynką to nie szynka w promocji), z listą zakupów ani z paragonem. */
-export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen','Green Caffè Nero','Piekarnia Putka','Gorąco Polecam','Caffe MOYA','MAX Premium Burgers','Berlin Döner Kebap','Biedronka wypieki'];
+export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen','Green Caffè Nero','Piekarnia Putka','Gorąco Polecam','Caffe MOYA','MAX Premium Burgers','Berlin Döner Kebap','Biedronka wypieki','Good Lood','Thai Wok'];
 export const zSieci=name=>SIECI.some(s=>String(name).endsWith('('+s+')'));
 /* Promocja na owoc nie dotyczy smaku: „banan” pasuje do banana i owsianki z bananem, ale nie do skyru bananowego, soku ani kisielu.
    Dlatego słowo zaczyna się od klucza i ma po nim najwyżej dwie litery (edam to nie edamame). Mięso i ryby zostają szeroko (schabowy, z łososiem). */
@@ -449,7 +464,7 @@ export const offTxt=x=>typeof x.off==='number'?'−'+x.off+'%':x.off?String(x.of
    produkty.txt to wyciąg z Open Food Facts (licencja ODbL): produkty sprzedawane w Polsce i z polskim kodem kreskowym (590), z pełnymi wartościami.
    Ładuje się przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii: kod|nazwa|kcal|B|T|W|porcja|słowa do szukania|firma (1: porcja to cała sztuka, 0: bez wagi).
    Na początku pliku produkty z piekarni i sieci (tools/miejsca.txt), bez kodu. */
-export const DBV='2026-12-22f'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
+export const DBV='2026-12-22g'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
 /* ulubione: S.favs[id] = {name, kcal, p, f, c na 100 g, g porcja, code?, off?}. Id z nazwy, więc jeden produkt to zawsze jeden wpis.
    Odznaczenie zostawia wpis z off:1 i nowszym u, żeby wczytanie starszej kopii nie przywróciło gwiazdki. */
 export const favId=name=>'f:'+nz(name).replace(/\s+/g,' ').trim();

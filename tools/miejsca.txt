@@ -34,6 +34,43 @@ Drożdżówka z serem|334|10|12|46|140
 Cynamonka Weroniki|407|6.4|18|54|100
 Bułka jagodzianka|234|5.3|4|43|110
 Szarlotka|247|2.4|9.6|37|150
+Drożdżówka z makiem|356|6.9|13|51|130
+Drożdżówka z budyniem|351|7.6|14|48|140
+Drożdżówka z malinami|321|6.9|10|50|140
+Drożdżówka ze śliwką|281|7.3|6.7|46|140
+Drożdżówka z pomarańczą|419|8.8|18|54|110
+Jabłodzianka|294|4.5|9.7|46|130
+Pączek z maliną|356|6.4|16|46|90
+Rogalik z czekoladą|462|6.7|28|45|95
+Rogalik paryski|422|6.3|26|40|90
+Paluch karpacki|336|9|8.6|54|60
+Muffin czekoladowy|459|5.6|25|52|120
+Serniczek|273|8.3|15|26|110
+Sernik na zimno z chia|230|5.4|13|22|190
+Kremówka|232|2.8|12|28|130
+Tiramisu|294|5.6|17|29|160
+Ciastko opera|365|6.2|25|28|160
+Babeczka jagodowa|366|3.9|19|44|100
+Ciastko miodownik|367|4|22|38|130
+Ciastko warszawskie|324|4.7|24|21|150
+Rogal z białym makiem|413|7.5|20|49|150
+Finałówka|258|18|5.9|31|90
+Bajgiel z makiem|305|9.2|6|52|90
+Bajgiel z ziarnami|302|9.4|6.4|51|90
+Bułka owsiano-orkiszowa|277|8.7|3|52|
+Bułka wiejska|244|7.5|4.3|42|95
+Bułka z czosnkiem|331|11|12|44|40
+Bułka grahamka|264|9.8|2.4|48|65
+Kajzerka na maśle|287|8.2|3.4|55|70
+Bagietka pszenna|237|7.1|1|49|
+Chałka duża ręcznie pleciona|342|7.9|8.8|57|
+Chleb wieloziarnisty|227|8.1|4.5|37|
+Chleb razowy|207|5.1|1.2|41|
+Chleb baltonowski|241|7.8|1.9|47|
+Chleb fitness|336|13.9|19.5|21.7|
+Chleb orkiszowy|255|11|5.9|37|
+Chleb firmowy na jogurcie|249|8.4|3.3|45|
+Chleb żytni z pełnego przemiału|257|8.5|8.5|34|
 = McDonald's; mcdonalds mc donald | https://mcdonalds.pl/tabela-wartosci-odzywczych-dostawa/ (waga policzona z kcal na porcję i na 100 g) | 2026-12-22
 Big Mac|231|11.5|12|18|235
 McRoyal|256|15.4|13|18|214
@@ -466,3 +503,13 @@ Turecki börek ze szpinakiem i serem|287|6.2|16|28|75
 Warkocz klonowy|484|4.8|30.6|47.1|86
 Zapiekanka z pieczarkami, serem, ketchupem i szynką|287|10.2|14.6|27.1|150
 Zapiekanka z warzywami grillowanymi, sosem i serem|282|9.6|14|27.1|100
+= Good Lood | https://www.goodlood.com/en/odkryjloody (porcja 50 g) | 2026-12-22
+Lody Latte Macchiato|192|4.5|8.2|23.8|50
+Lody Browned Butter & Vanilla|199|4.8|8.8|23.7|50
+Lody Salted Fudge|185|5.1|6.7|24.8|50
+Lody Belgian Chocolate|207|5.8|8.2|25.7|50
+= Thai Wok | https://thaiwok.pl/tabela-wartosci-odzywczych/ | 2026-12-22
+Sajgonki z kimchi i tofu|241|4.5|15|20|
+Sajgonki z imbirem i wieprzowiną|260|5.3|17|20|
+Pierożki gyoza z kurczakiem i warzywami|146|8.1|4.7|17|
+Bułeczki baozi z kolendrą|234|6.8|5.3|33|

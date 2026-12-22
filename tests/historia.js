@@ -51,7 +51,7 @@ let a=await otworz();ok(await a.p.locator('[data-a=hsNew]').count()===1,'pusta H
 await a.plik('a,b\n1,2');ok(/Nie widzę w tym pliku treningów/.test(await a.t()),'zły plik: powód na ekranie');
 await a.plik(hevy());ok(/4\s*treningi/i.test(await a.t())&&/8 serii/.test(await a.t())&&/Sprawdź 1 nazwę/i.test(await a.t())&&!Object.keys((await a.st()).workouts).length&&await a.szer(),'podsumowanie przed zapisem, jedna nazwa do sprawdzenia, nic jeszcze nie zapisane');
 await a.tap('.zda button:nth-child(2)');await a.wait();ok(/Uginanie nóg siedząc/.test(await a.t())&&!/sprawdź, czy/.test(await a.t()),'poprawienie nazwy jednym stuknięciem');
-await a.tap('#hsd summary');await a.wait();await a.tap('#hsd .zpx .row');await a.wait(350);await a.p.fill('#hsi','Moja ława <b>');await a.tap('.zpe [data-a=hsOpen]');await a.wait();ok(/Moja ława <b>/.test(await a.t()),'własna nazwa, znaki HTML jako tekst');
+await a.wait(700);await a.tap('#hsd summary');await a.wait();await a.tap('#hsd .zpx .row');await a.wait(350);await a.p.fill('#hsi','Moja ława <b>');await a.tap('.zpe [data-a=hsOpen]');await a.wait();ok(/Moja ława <b>/.test(await a.t()),'własna nazwa, znaki HTML jako tekst');
 await a.tap('#hsd .zpx .row');await a.wait(350);await a.p.fill('#hsi',L);await a.tap('.zpe [data-a=hsOpen]');await a.wait();await a.tap('[data-a=hsSave]');await a.wait(300);let z=await a.st(),c=await a.t();
 ok(Object.keys(z.workouts).length===4&&Object.values(z.routines).map(x=>x.name).sort().join()==='Nogi,Push'&&/Doszło 4 treningi i 2 plany/.test(c),'zapis: treningi i plany');
 ok(/82,5 kg × 9|105 kg × 3|102,5 kg × /.test(c)&&await a.szer(),'od razu policzone cele: '+(c.match(/\d+(,\d)? kg × \d+/g)||[]).join(' | '));

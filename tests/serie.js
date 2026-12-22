@@ -19,10 +19,11 @@ const open=async(s,touch=true,sw=0,css='')=>{const ctx=await b.newContext({viewp
   const cdp=touch&&await ctx.newCDPSession(p),T=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y==null?[]:[{x:Math.round(x),y:Math.round(y)}]});
   const swipe=async(x0,y0,x1,y1,n=14)=>{await T('touchStart',x0,y0);for(let i=1;i<=n;i++){await T('touchMove',x0+(x1-x0)*i/n,y0+(y1-y0)*i/n);await p.waitForTimeout(16)}
     await p.waitForTimeout(120);await T('touchEnd');await p.waitForTimeout(400)}; // palec staje przed oderwaniem, a stuknięcie zaraz po ruchu Chrome bierze za zatrzymanie przewijania
-  const I=(f,e,s)=>p.locator(`input[data-f=${f}][data-e="${e}"][data-s="${s}"]`),col=(f,e)=>p.locator(`input[data-f=${f}][data-e="${e}"]`).evaluateAll(a=>a.map(x=>x.value).join(' '));
+  const I=(f,e,s)=>p.locator(`input[data-f=${f}][data-e="${e}"][data-s="${s}"]`),K=(e,s)=>p.locator(`.sk[data-e="${e}"][data-s="${s}"]`),otw=async e=>{await p.locator(`.exz[data-e="${e}"]`).tap();await p.waitForTimeout(400)}; // K: kafelek serii, otw: rozwiń inne ćwiczenie
+  const col=(f,e)=>p.evaluate(([f,e])=>[...document.querySelectorAll(`.sk[data-e="${e}"][data-s]`)].map(k=>k.querySelector(`[data-p=${f}]`).textContent.replace('–','')).join(' '),[f,e]);
   const at=()=>p.evaluate(()=>{const r=document.querySelectorAll('.set.nx');return r.length===1?r[0].dataset.e+':'+r[0].dataset.s+(document.querySelectorAll('.wh').length===r[0].querySelectorAll('.wh').length?'':' KOŁA GDZIE INDZIEJ'):'bieżących: '+r.length});
   const tick=(e,s)=>p.locator(`[data-a=tick][data-e="${e}"][data-s="${s}"]`),saved=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).workouts).find(w=>!w.end));
-  const seen=()=>p.evaluate(()=>{const q=document.querySelector('.set.nx').getBoundingClientRect(),r=document.querySelector('#rest'),n=document.querySelector('#nav').getBoundingClientRect(),z=document.querySelector('.setp').getBoundingClientRect(),g=r.hidden?q.top:r.getBoundingClientRect().top;return q.bottom<=n.top+3&&(r.hidden||r.getBoundingClientRect().bottom<=q.top+8)&&z.top>=0&&z.bottom<=g});
+  const seen=()=>p.evaluate(()=>{const q=document.querySelector('.set.nx').getBoundingClientRect(),r=document.querySelector('#rest'),n=document.querySelector('#nav').getBoundingClientRect(),z=document.querySelector('.sk.on').getBoundingClientRect(),g=r.hidden?q.top:r.getBoundingClientRect().top;return q.bottom<=n.top+3&&(r.hidden||r.getBoundingClientRect().bottom<=q.top+8)&&z.top>=0&&z.bottom<=g});
   const toast=()=>p.locator('#toast').textContent(),wh=f=>p.locator(`.set.nx .wh[data-w=${f}]`),nb=f=>wh(f).evaluate(g=>[...g.querySelectorAll('i')].map(i=>i.textContent).join('|')); // nb: sąsiednie wartości w polu
   const grab=async f=>{const q=await wh(f).boundingBox();return[q.x+q.width/2,q.y+q.height/2]};
   const roll=async(f,dy,n=30,mid)=>{const[x,y]=await grab(f);await T('touchStart',x,y); // palec po liczbie: dy > 0 to w górę
@@ -30,13 +31,14 @@ const open=async(s,touch=true,sw=0,css='')=>{const ctx=await b.newContext({viewp
   const by=(f,n)=>roll(f,px(n)+Math.sign(n)*5,Math.max(10,Math.ceil(Math.abs(px(n))/5))); // o n kroków; pierwsze 5 px to jeszcze nie ruch
   const act=()=>p.evaluate(()=>{const a=document.activeElement;return a.tagName==='INPUT'?a.dataset.f+a.dataset.s+a.inputMode:a.tagName});
   const go=async()=>{await p.locator('#nav [data-t=trening]').tap();await p.locator('[data-a=start][data-id]').first().tap();await p.waitForTimeout(200)};
-  return{ctx,p,T,wh,nb,grab,roll,by,swipe,I,col,at,tick,saved,seen,toast,act,go}};
+  const zrob=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).workouts).find(w=>!w.end).ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0));
+  return{ctx,p,T,zrob,wh,nb,grab,roll,by,swipe,I,K,otw,col,at,tick,saved,seen,toast,act,go}};
 // 1. pierwszy trening bez historii: puste kg, koła od razu w pierwszej serii
-{const{ctx,p,T,wh,nb,grab,by,I,col,at,tick,saved,seen,toast,act,go}=await open(seed(0));await go();
+{const{ctx,p,T,zrob,wh,nb,grab,by,I,K,otw,col,at,tick,saved,seen,toast,act,go}=await open(seed(0));await go();
 ok(await at()==='0:0'&&await wh('w').count()===1&&await wh('r').count()===1&&!await p.locator('.set input[type=range],#qs,.qs').count(),'koła są w pierwszej serii, suwaków pod nią nie ma');
 ok(await nb('w')==='|40'&&await I('w',0,0).inputValue()===''&&await nb('r')==='4|6','puste kg: pod spodem wartość startowa 40, powtórzenia z planu (5) między 4 a 6 ('+await nb('w')+', '+await nb('r')+')');
 ok(await p.locator('.whh').count()===1&&(await p.locator('.whh').textContent()).includes('przesuń palcem'),'przed pierwszym użyciem jest podpowiedź pod serią');
-await tick(0,0).tap();ok(await p.locator('.set.done').count()===0&&(await toast()).includes('Ustaw ciężar palcem')&&!(await toast()).includes('0, gdy')&&await p.locator('.wh.ask[data-w=w]').count()===1,'bez kilogramów seria się nie zapisze: komunikat i mrugnięcie pola');
+await tick(0,0).tap();ok(await zrob()===0&&(await toast()).includes('Ustaw ciężar palcem')&&!(await toast()).includes('0, gdy')&&await p.locator('.wh.ask[data-w=w]').count()===1,'bez kilogramów seria się nie zapisze: komunikat i mrugnięcie pola');
 await by('w',1);ok(await col('w',0)==='42,5 42,5 42,5 42,5'&&await nb('w')==='40|45','krok w górę od startowych 40 kg: 42,5 we wszystkich seriach, obok 40 i 45');
 ok(await p.locator('.whh').count()===0&&await p.evaluate(()=>localStorage['fit.kolo'])==='1','po pierwszym użyciu podpowiedź znika');
 await by('w',-1);ok(await col('w',0)==='40 40 40 40','krok w dół odejmuje');
@@ -44,38 +46,39 @@ await p.waitForTimeout(400);ok((await saved()).ex[0].sets.every(s=>num(s.w)===40
 await by('w',8);ok(await col('w',0)==='60 60 60 60','osiem kroków jednym ruchem: 60 kg');
 await by('r',1);await p.waitForTimeout(350);ok(await col('r',0)==='6 5 5 5'&&await col('w',0)==='60 60 60 60','powtórzenia: 6 w tej serii, następne zostają przy 5, kilogramy wspólne');
 // odhaczenie: koła przechodzą na następną serię i nie chowają się pod licznikiem przerwy
-await tick(0,0).tap();await p.waitForTimeout(500);ok(await at()==='0:1'&&await p.locator('.set.done').count()===1&&await p.locator('#rest').isVisible()&&await seen(),'po odhaczeniu bieżąca jest druga seria, nad licznikiem przerwy');
+await tick(0,0).tap();await p.waitForTimeout(500);ok(await at()==='0:1'&&await zrob()===1&&await p.locator('#rest').isVisible()&&await seen(),'po odhaczeniu bieżąca jest druga seria, nad licznikiem przerwy');
 await by('w',1);ok(await col('w',0)==='60 62,5 62,5 62,5','kilogramy: zmiana w drugiej serii idzie na kolejne, a zrobiona zostaje (60)');
 await by('r',2);await p.waitForTimeout(350);ok(await col('r',0)==='6 7 5 5'&&(await saved()).ex[0].sets.map(s=>num(s.r)).join(' ')==='6 7 5 5','powtórzenia: zmiana w drugiej serii zostaje tylko w niej, też w zapisie');
 await tick(0,1).tap();await p.waitForTimeout(500);await tick(0,2).tap();await p.waitForTimeout(600);ok(await at()==='0:3'&&await seen(),'czwarta seria: dalej widoczna nad licznikiem przerwy');
 // poprawka zrobionej serii: pierwsze stuknięcie w liczbę tylko wybiera serię
-await I('w',0,0).tap();await p.waitForTimeout(400);ok(await at()==='0:0'&&await act()==='BODY','stuknięcie w liczbę innej serii wybiera ją bez klawiatury');
+await K(0,0).tap();await p.waitForTimeout(400);ok(await at()==='0:0'&&await act()==='BODY'&&/Poprawiasz serię 1/i.test(await p.locator('.dkt').innerText()),'stuknięcie w kafelek zapisanej serii: pulpit mówi, że ją poprawiasz, bez klawiatury');
 await by('w',-1);await p.waitForTimeout(350);ok(await col('w',0)==='57,5 62,5 62,5 62,5'&&(await saved()).ex[0].sets[0].done===true&&num((await saved()).ex[0].sets[0].w)===57.5,'poprawiona zrobiona seria (57,5 kg) dalej jest zrobiona');
 await wh('w').tap();await p.waitForTimeout(150);ok(await act()==='w0decimal','drugie stuknięcie w liczbę otwiera klawiaturę');
 await p.keyboard.type('58,5');ok(await I('w',0,0).inputValue()==='58,5'&&await nb('w')==='57,5|60','wpisana liczba zastępuje starą, a sąsiednie wartości idą za nią');
 // przeciągnięcie przy otwartej klawiaturze: klawiatura chowa się dopiero po oderwaniu palca
 {const[x,y]=await grab('r');await T('touchStart',x,y);for(let i=1;i<=10;i++){await T('touchMove',x,y+3*i);await p.waitForTimeout(16)}const mid=await act();await T('touchEnd');await p.waitForTimeout(300);
 ok(mid==='w0decimal'&&await act()==='BODY'&&(await col('r',0)).startsWith('5 '),'przeciągnięcie przy otwartej klawiaturze: w trakcie nic nie skacze, potem klawiatura się chowa')}
-await p.locator('[data-a=setSel][data-e="0"][data-s="3"]').tap();ok(await at()==='0:3','stuknięcie w numer serii wybiera ją');
+await K(0,3).tap();ok(await at()==='0:3','stuknięcie w kafelek serii wybiera ją');
 await p.reload();await p.waitForSelector('.set.nx');ok(await at()==='0:3'&&await col('w',0)==='58,5 62,5 62,5 62,5'&&await p.locator('.whh').count()===0,'po ponownym otwarciu wszystko jest na miejscu, bieżąca jest następna seria');
 await tick(0,3).tap();await p.waitForTimeout(900);ok(await at()==='1:0'&&await seen(),'po ostatniej serii koła są w następnym ćwiczeniu');
 // dodatkowa seria w skończonym ćwiczeniu
-await p.locator('[data-a=setAdd][data-e="0"]').tap();await p.waitForTimeout(500);ok(await at()==='0:4'&&await seen()&&await I('w',0,4).inputValue()==='62,5','dodatkowa seria: od razu bieżąca, z ostatnim ciężarem');
-await p.locator('[data-a=setDel][data-e="0"]').tap();await p.waitForTimeout(100);ok(await at()==='1:0','po usunięciu dodatkowej serii bieżąca jest znów w następnym ćwiczeniu');
+ok(await p.locator('.ex').count()===1&&await p.locator('.exz').count()===3&&/8,|5,/.test(await p.locator('.exz.ok small').innerText()),'otwarte jest tylko bieżące ćwiczenie, skończone to jeden wiersz z wynikiem ('+await p.locator('.exz.ok small').innerText()+')');
+await otw(0);ok(await at()==='0:3'&&await p.locator('.fin').count()===0,'stuknięcie w skończone ćwiczenie otwiera je na ostatniej serii');await p.locator('[data-a=setAdd][data-e="0"]').tap();await p.waitForTimeout(500);ok(await at()==='0:4'&&await seen()&&await I('w',0,4).inputValue()==='62,5','dodatkowa seria: od razu bieżąca, z ostatnim ciężarem');
+ok(!await p.locator('[data-a=setDel],[data-a=setAdd]').count(),'„+ seria” jest tylko w skończonym ćwiczeniu, „− seria” nie ma wcale');await otw(1);ok(await at()==='1:0','niezrobiona dodatkowa seria nie przeszkadza przejść do następnego ćwiczenia');
 // masa ciała: dociążenie od 0, puste pole przechodzi
 ok(await nb('w')==='|2,5','podciąganie: dociążenie od zera, pod spodem pierwszy krok ('+await nb('w')+')');
 await by('w',2);ok(await col('w',1)==='5 5 5','podciąganie: dociążenie 5 kg');await by('w',-3);ok(await col('w',1)==='  ','0 kg dociążenia to puste pole');
-await tick(1,0).tap();await p.waitForTimeout(300);ok(await p.locator('.set.done').count()===5&&await at()==='1:1','seria z masą ciała zapisuje się bez kilogramów');
+await tick(1,0).tap();await p.waitForTimeout(300);ok(await zrob()===5&&await at()==='1:1','seria z masą ciała zapisuje się bez kilogramów');
 // hantle: 0 kg można ustawić palcem
-await p.locator('[data-a=setSel][data-e="2"][data-s="0"]').tap();await p.waitForTimeout(400);ok(await at()==='2:0'&&await nb('w')==='|10','hantle bez historii: start od 10 kg');
-await tick(2,0).tap();ok((await toast()).includes('0, gdy bez ciężaru')&&await p.locator('.set.done').count()===5,'hantle bez kilogramów: prośba o ciężar (0, gdy bez ciężaru)');
+await otw(2);ok(await at()==='2:0'&&await nb('w')==='|10','hantle bez historii: start od 10 kg');
+await tick(2,0).tap();ok((await toast()).includes('0, gdy bez ciężaru')&&await zrob()===5,'hantle bez kilogramów: prośba o ciężar (0, gdy bez ciężaru)');
 await p.waitForTimeout(400);await by('w',-14);ok(await col('w',2)==='0 0 0','palcem w dół do końca: wpisane 0 kg');
 ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'nic nie wystaje poza ekran');
 await p.screenshot({path:'/tmp/serie-'+scheme+'.png'});await ctx.close()}
 // 2. z historią cel na dziś jest już wpisany: jedno stuknięcie na serię
-{const{ctx,p,col,at,nb,tick,by,I,go}=await open(seed(1));await go();
+{const{ctx,p,zrob,col,at,nb,tick,by,I,go}=await open(seed(1));await go();
 ok(await I('w',0,0).inputValue()==='61,25'&&await col('w',0)==='61,25 61,25 61,25 61,25'&&await nb('w')==='60|62,5','z historią: kilogramy celu są wpisane, obok sąsiednie wielokrotności kroku');
-await tick(0,0).tap();await p.waitForTimeout(200);ok(await p.locator('.set.done').count()===1&&await at()==='0:1','jedno stuknięcie zapisuje serię');
+await tick(0,0).tap();await p.waitForTimeout(200);ok(await zrob()===1&&await at()==='0:1','jedno stuknięcie zapisuje serię');
 await by('w',1);ok((await col('w',0)).startsWith('61,25 62,5 62,5'),'krok z ciężaru spoza kroku idzie do najbliższej wielokrotności (62,5 kg)');await ctx.close()}
 // 2b. nowe ćwiczenie bez powtórzeń: po odhaczeniu następna seria zaczyna od zrobionych, a zmiana w niej dotyczy tylko jej
 {const{ctx,p,col,at,nb,tick,by,toast}=await open(seed(0));
@@ -85,7 +88,7 @@ await by('w',1);await tick(0,0).tap();ok((await toast()).includes('Ustaw powtór
 await tick(0,0).tap();await p.waitForTimeout(300);ok(await at()==='0:1'&&await col('r',0)==='10 10 ','po odhaczeniu druga seria zaczyna od tej samej liczby, trzecia czeka pusta');
 await by('r',-1);ok(await col('r',0)==='10 9 ','w drugiej serii o jedno mniej: pierwsza i trzecia bez zmian');await ctx.close()}
 // 2c. okienko z liczbami i drgnięcia; drugi raz z przełącznikiem, który w iPhonie daje drgnięcia; góra ekranu jak w iPhonie z wyspą
-for(const sw of[0,1]){const{ctx,p,T,wh,nb,grab,roll,by,I,col,at,tick,saved,act,go}=await open(seed(0),true,sw,':root{--st:62px;--sb:34px}'),n=sw?'przełącznik: ':'koło: ';await go();
+for(const sw of[0,1]){const{ctx,p,T,zrob,wh,nb,grab,roll,by,I,K,col,at,tick,saved,act,go}=await open(seed(0),true,sw,':root{--st:62px;--sb:34px}'),n=sw?'przełącznik: ':'koło: ';await go();
 ok(await p.locator('.wh').count()===2&&await p.locator('.wh input').count()===sw*2,n+'chwyt tylko na dwóch liczbach bieżącej serii');
 const drum=()=>p.evaluate(()=>{const d=document.querySelector('.drum'),q=d&&d.getBoundingClientRect(),i=document.querySelector('.set.nx .wh input'),r=document.querySelector('.set.nx').getBoundingClientRect();return{t:d&&[...d.querySelectorAll('b')].map(x=>x.textContent).join(' '),box:q&&[q.left,q.top,q.right,q.bottom].map(Math.round).join(','),row:Math.round(r.top),sy:Math.round(scrollY),sw:i&&i.style.left,dw:document.querySelectorAll('input.dw').length}});
 const m=await roll('w',px(3)+5,30,drum);ok(await col('w',0)==='47,5 47,5 47,5 47,5'&&m.t==='42,5 45 47,5 50 52,5'&&m.dw===1,n+'puste kg: ruch zaczyna od 40, trzy kroki dalej 47,5, w okienku sąsiednie wartości ('+m.t+')');
@@ -112,17 +115,17 @@ await by('w',1);ok(await col('w',0)==='62,5 62,5 62,5 62,5',n+'z wartości spoza
 ok(a[0]===mid[0]&&a[0]===z[0]&&a[1]===mid[1]&&z[2]<a[2],`${n}tekst rozgrzewki zmienia się po oderwaniu palca (${a[1]} na ${z[1]} px), a wiersz zostaje na ${z[0]} px`);await roll('w',px(16),50)}
 // ekran narysowany od nowa pod palcem (✓ drugim palcem): okienko znika, a następny ruch działa
 {const[x,y]=await grab('r');await T('touchStart',x,y);for(let i=1;i<=8;i++){await T('touchMove',x,y-4*i);await p.waitForTimeout(8)}const d1=await p.locator('.drum').count();await p.evaluate(()=>document.querySelector('[data-a=tick][data-e="0"][data-s="0"]').click());const d2=await p.locator('.drum').count();await T('touchMove',x,y-60);await T('touchEnd');await p.waitForTimeout(420);
-ok(d1===1&&d2===0&&await at()==='0:1'&&await p.locator('.set.done').count()===1,n+'odhaczenie w trakcie ruchu: okienko nie zostaje na ekranie');const c0=await col('r',0);await by('r',2);ok(await col('r',0)===c0.replace(/^(\S+) 5/,'$1 7'),n+'druga seria: następny ruch działa, powtórzenia zmieniają się tylko w niej')}
-{const q=await I('w',0,3).boundingBox(),x=q.x+q.width/2,y=q.y+20,y0=await p.evaluate(()=>scrollY),c0=await col('w',0);await T('touchStart',x,y);for(let i=1;i<=14;i++){await T('touchMove',x,y-150*i/14);await p.waitForTimeout(16)}await T('touchEnd');await p.waitForTimeout(400);
-ok(await p.evaluate(()=>scrollY)>y0+90&&await col('w',0)===c0&&await at()==='0:1',n+'palec na liczbie innej serii przewija ekran i nic nie zmienia')}
-await p.evaluate(()=>scrollTo(0,0));await I('r',0,3).tap();await p.waitForTimeout(300);ok(await at()==='0:3'&&await p.locator('.wh').count()===2&&await act()==='BODY',n+'stuknięcie w inną serię przenosi koła bez rysowania ekranu od nowa');await by('r',-1);ok((await col('r',0)).endsWith(' 7 5 4'),n+'czwarta seria: o jedno mniej');
+ok(d1===1&&d2===0&&await at()==='0:1'&&await zrob()===1,n+'odhaczenie w trakcie ruchu: okienko nie zostaje na ekranie');const c0=await col('r',0);await by('r',2);ok(await col('r',0)===c0.replace(/^(\S+) 5/,'$1 7'),n+'druga seria: następny ruch działa, powtórzenia zmieniają się tylko w niej')}
+await p.setViewportSize({width:390,height:600});await p.waitForTimeout(200);{const q=await K(0,3).boundingBox(),x=q.x+q.width/2,y=q.y+20,y0=await p.evaluate(()=>scrollY),c0=await col('w',0);await T('touchStart',x,y);for(let i=1;i<=14;i++){await T('touchMove',x,y-150*i/14);await p.waitForTimeout(16)}await T('touchEnd');await p.waitForTimeout(400);
+ok(await p.evaluate(()=>scrollY)>y0+90&&await col('w',0)===c0&&await at()==='0:1',n+'palec na kafelku innej serii przewija ekran i nic nie zmienia')}await p.setViewportSize({width:390,height:844});
+await p.evaluate(()=>scrollTo(0,0));await K(0,3).tap();await p.waitForTimeout(300);ok(await at()==='0:3'&&await p.locator('.wh').count()===2&&await act()==='BODY',n+'stuknięcie w inną serię przenosi na nią koła');await by('r',-1);ok((await col('r',0)).endsWith(' 7 5 4'),n+'czwarta seria: o jedno mniej');
 if(!sw)await p.screenshot({path:'/tmp/kolo-'+scheme+'.png'});await ctx.close()}
 // 3. komputer z klawiaturą: pola działają jak dawniej
-{const{ctx,p,I,col,at}=await open(seed(0),false);
-await p.click('#nav [data-t=trening]');await p.click('[data-a=start][data-id]');await I('w',0,0).fill('50');await I('r',0,2).click();
-ok(await at()==='0:2'&&await p.evaluate(()=>document.activeElement.dataset.f+document.activeElement.dataset.s)==='r2'&&!await p.locator('.wh,.whh').count(),'bez dotyku: kliknięcie w pole innej serii od razu je otwiera, bez kół');
+{const{ctx,p,I,K,otw,col,at}=await open(seed(0),false);
+await p.click('#nav [data-t=trening]');await p.click('[data-a=start][data-id]');await I('w',0,0).fill('50');await K(0,2).click();await I('r',0,2).click();
+ok(await at()==='0:2'&&await p.evaluate(()=>document.activeElement.dataset.f+document.activeElement.dataset.s)==='r2'&&!await p.locator('.wh,.whh').count(),'bez dotyku: kliknięcie w kafelek, a potem w pole, bez kół');
 await p.keyboard.type('7');ok(await col('r',0)==='5 5 7 5'&&await col('w',0)==='50 50 50 50','wpisywanie z klawiatury bez zmian');
-await p.click('[data-a=setSel][data-e="2"][data-s="0"]');await p.click('[data-a=tick][data-e="2"][data-s="0"]');ok((await p.locator('#toast').textContent()).startsWith('Wpisz ciężar (0'),'bez kilogramów: „Wpisz ciężar”');await ctx.close()}
+await p.click('.exz[data-e="2"]');await p.click('[data-a=tick][data-e="2"][data-s="0"]');ok((await p.locator('#toast').textContent()).startsWith('Wpisz ciężar (0'),'bez kilogramów: „Wpisz ciężar”');await ctx.close()}
 // 4. suwaki przy liczeniu celu: palec łapie cały pasek, stuknięcie obok kółka to jeden krok, a przewijanie w pionie nic nie zmienia
 {const{ctx,p,swipe}=await open(null);
 await p.locator('#sheet .btn').first().tap();await p.waitForTimeout(250);await p.locator('#sheet [data-a]',{hasText:/masę|budować|utrzym/i}).first().tap().catch(()=>{});await p.waitForTimeout(250);

@@ -44,7 +44,7 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | Plik | Do czego służy |
 | --- | --- |
 | `index.html` | Wygląd (CSS ze zmiennymi kolorów) i szkielet strony, który ładuje `ui/app.js` jako moduł |
-| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru) |
+| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”) |
 | `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne) |
 | `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`) |
 | `polityka.html` | Polityka prywatności (szkic z polami do uzupełnienia), pokazywana w Ustawieniach, w sekcji O aplikacji; ten sam adres posłuży dla App Store |
@@ -68,6 +68,12 @@ Podmiana składnika: arkusz porcji pozycji z dziennika pokazuje „Zamień na, t
 ## Sztuki
 
 Ten sam produkt dodany do posiłku kilka razy (te same gramy) stoi w liście jako jeden wiersz: „2 × 350 g”, makro i kalorie razem. Przy 2–4 sztukach pod wierszem widać brzegi kolejnych kart jak w stosie, od 5 sztuk dochodzi znaczek z liczbą (×7). Arkusz porcji ma „Sztuki − +”: przy dodawaniu wpisuje od razu kilka sztuk, przy zmianie dokłada albo zdejmuje sztuki, a gramy (wtedy „Gramy na sztukę”), „Usuń” i „Zamień na” działają na wszystkie sztuki z wiersza. W danych zostają osobne pozycje, więc sumy, kopie, „Jak wczoraj” i eksport działają jak wcześniej; grupowanie robi tylko widok (`grpd`, `rowItem`, `grpOf` po posiłku, nazwie, gramach i kaloriach). „Jak wczoraj” pisze wtedy „3× Jajko”.
+
+## Paragon i „Kupione ostatnio”
+
+„Skanuj kod lub paragon” w Dodaj ma dwie zakładki i pamięta ostatnią (`fit.skan`). Paragon to wklejony tekst, np. skopiowany ze zdjęcia w iPhonie; nazwy i ceny mogą przyjść w osobnych blokach. Aplikacja wyciąga z niego nazwy, rozwija skróty z kas i dopasowuje do produktów z telefonu (`core/paragon.js`), a ekran „Sprawdź zakupy” dzieli je na „Do sprawdzenia”, „Rozpoznane” i „Pominięte” (chemia, kosmetyki). Stuknięcie w wiersz pokazuje do trzech propozycji, „Szukaj” (zwykłe okno Dodaj, `parItem`) i „Pomiń”. Zamknięte sprawdzanie zostaje do powrotu, dopóki aplikacja jest otwarta.
+
+Zatwierdzone rzeczy trafiają na górę Dodaj jako „Kupione ostatnio”, z plusem i porcją z ostatniego razu. Nie ma ilości ani „ile zostało” (decyzja z 21 grudnia 2026): rzecz znika sama po terminie zależnym od grupy (`termin`: pieczywo, mięso i ryby 4 dni, warzywa i owoce 7, nabiał 10, suche i mrożone 60) albo przez „Usuń z kupionych” w oknie porcji. Zapis: `S.bought` (produkt, dzień zakupu `d`, do kiedy `x`, `off` po usunięciu) i `S.par` (poprawki z ekranu sprawdzenia: następnym razem ta sama nazwa jest od razu rozpoznana, także z jedną pomyłką czytnika). Tekst paragonu, ceny i sklep nie są zapisywane.
 
 ## Baza produktów
 
@@ -137,7 +143,7 @@ Plan zrobiony w bieżącym tygodniu ma na liście dopisek „zrobiony w tym tyg.
 W trakcie treningu:
 
 - Następna seria do zrobienia jest wyróżniona.
-- Kilogramy i powtórzenia ustawia się bez klawiatury (od 1.22.0): pod bieżącą serią są dwa suwaki z − i + (`qsIn`, `qsR`, `setVal`). Bieżąca to pierwsza niezrobiona albo wybrana stuknięciem w liczbę lub numer serii (`selS`, `curS`). Suwak kg obejmuje ok. 40 kroków ćwiczenia wokół ciężaru, a + na końcu go poszerza; bez historii sztanga startuje od 40 kg, hantle od 10 kg, a puste kółko znaczy, że wartości jeszcze nie ma. Palec łapie pasek w dowolnym miejscu (`rgd`): kółko przesuwa się o tyle, o ile palec, stuknięcie obok kółka to jeden krok, a przewijanie w pionie nic nie zmienia. Tak samo działają suwaki przy liczeniu celu. Klawiatura zostaje pod liczbą w bieżącej serii; na ekranie dotykowym stuknięcie w liczbę innej serii najpierw przenosi tam suwaki. Od 1.22.3 sama liczba w bieżącej serii jest kołem (`.wh`, `whOpen`, `whDraw`): palec w górę dokłada, w dół odejmuje, krok co 24 px, a szybki ruch do czterech razy dalej; nad palcem kręci się bęben z sąsiednimi wartościami. Stuknięcie bez ruchu otwiera klawiaturę, a palec na liczbach innych serii przewija ekran jak zwykle. Każdy krok daje drgnięcie: na Androidzie przez `navigator.vibrate`, na iPhonie, który tego nie ma, przez niewidoczny systemowy przełącznik (`<input type="checkbox" switch>`) pod palcem; iOS drga, gdy palec przeciąga go przez środek, więc przy kroku przeskakuje na drugą stronę palca (`whTick`). Gdy Apple to zmieni, koło działa dalej, tylko bez drgań. Po odhaczeniu suwaki przechodzą pod następną serię i zawsze stoją nad licznikiem przerwy (`qsShow`). Zmiana suwakiem zapisuje się ćwierć sekundy po ruchu, a przy zejściu aplikacji w tło od razu.
+- Kilogramy i powtórzenia ustawia się bez klawiatury. Na ekranie dotykowym dwie liczby bieżącej serii są kołami (`.wh`, od 1.22.3): palec w górę dokłada, w dół odejmuje po kroku ćwiczenia. Bieżąca to pierwsza niezrobiona seria albo wybrana stuknięciem w liczbę lub numer (`selS`, `curS`, `moveS`), a po odhaczeniu następna; zawsze stoi nad licznikiem przerwy (`nxShow`). Pole wygląda jak koło: mniejsza wartość nad liczbą, większa pod nią (`whNb`), po bokach podziałka, która jedzie z palcem, a przed pierwszym użyciem jest pod serią jedno zdanie podpowiedzi (`fit.kolo`). Okienko z kręcącymi się liczbami stoi przez cały gest w jednym miejscu, nad wierszem i zaraz obok pola, od strony drugiej liczby, więc palec go nie zasłania (`whOpen`, `whDraw`; w 1.22.3 jechało za palcem i przeskakiwało). Dwa pierwsze kroki są co 24 px, dalej coraz gęściej (15, potem 9 px), a cofnięcie znów co 24 px, bez względu na szybkość ruchu (`whPx`). W trakcie gestu strona się nie rusza: tekst rozgrzewki i zapis czekają na oderwanie palca, a otwarta klawiatura chowa się na końcu. Krótkie stuknięcie otwiera klawiaturę, przytrzymanie pokazuje okienko, a palec na liczbach innych serii przewija ekran jak zwykle. Bez historii sztanga startuje od 40 kg, hantle od 10 kg (`whR`). Każdy krok daje drgnięcie: na Androidzie przez `navigator.vibrate`, na iPhonie, który tego nie ma, przez niewidoczny systemowy przełącznik (`<input type="checkbox" switch>`) pod palcem; iOS drga, gdy palec przeciąga go przez środek, więc przy kroku przeskakuje na drugą stronę palca (`whTick`). Sprawdzone na iPhonie 21 grudnia 2026; gdy Apple to zmieni, koło działa dalej, tylko bez drgań. Suwaki pod serią (1.22.0 do 1.22.3) zniknęły, bo koło je zastąpiło. Suwaki przy liczeniu celu zostają: palec łapie pasek w dowolnym miejscu (`rgd`), stuknięcie obok kółka to jeden krok, a przewijanie w pionie nic nie zmienia.
 - Zmiana ciężaru w serii przechodzi na kolejne niezrobione serie, które miały ten sam ciężar, więc zwykle wystarczy poprawić pierwszą. Zmiana powtórzeń dotyczy tylko tej jednej serii (od 1.22.2). Gdy następna seria nie ma jeszcze powtórzeń (nowe ćwiczenie), po odhaczeniu dostaje liczbę z poprzedniej.
 - Pod ćwiczeniami ze sztangą olimpijską (gryf 20 kg, `BAR`, bez `NOBAR`) jest ciężar na stronę gryfu, a w głównych bojach od 40 kg także rozgrzewka: gryf × 10, potem 50%, 70% i 85% ciężaru roboczego (zaokrąglone w dół do 2,5 kg) na 5, 3 i 2 powtórzenia (`warm`).
 - Zapisany trening można poprawić z historii („Popraw serie”); 0 powtórzeń usuwa serię, a „Cofnij” przywraca stan sprzed poprawki.
@@ -195,6 +201,7 @@ node tests/walkthrough.js light
 node tests/szablony.js light
 node tests/ustawienia.js light
 node tests/sztuki.js light
+node tests/paragon.js light
 node tests/powitanie.js light
 node tests/zapis.js
 node tests/cele.js
@@ -202,6 +209,9 @@ node tests/progres.js
 node tests/sam-trening.js
 node tests/serie.js light
 node tests/liczby.js
+node tests/na-pewno.js light
+node tests/literowki.js light
+node tests/porcje.js light
 node tests/aktualizacja.js
 node tools/wersja.js
 node tests/tester
@@ -213,11 +223,15 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
 
+`tests/literowki.js` sprawdza szukanie z jedną pomyłką w słowie („kurcak”, „serek wejski”): podobne nazwy pokazują się tylko wtedy, gdy zwykłe szukanie nic nie znajdzie, a jego wyniki i kolejność zostają bez zmian.
+
 `tests/porcje.js` sprawdza podstawowe produkty z USDA (liczba, kształt, brak duplikatów, szukanie bez polskich znaków) i porcje domowe w arkuszu porcji (sztuka, drugie stuknięcie dodaje drugą, łyżka, ręczna zmiana gramów, edycja zapisanej pozycji).
 
 `tests/ustawienia.js` sprawdza zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez połączeń z Google, polskie znaki), sekcję O aplikacji (polityka prywatności z `polityka.html`, kontakt i wydawca jako pola do uzupełnienia, Zdrowie, Źródła danych i licencje z tekstami licencji), ostrzeżenie przy celu poniżej 1200 kcal i „Usuń wszystkie dane" (localStorage i IndexedDB, dane nie wracają po ponownym otwarciu).
 
 `tests/powitanie.js` sprawdza ekran powitalny (trzy kroki, propozycja 2550 kcal dla mężczyzny 30 lat, 180 cm, 77,1 kg, redukcja, jak u działu żywieniowego, zapis profilu, wagi i planu), pominięcie, osobę poniżej 18 lat, „Policz ze wzoru” w Ustawieniach, nowy plan bez „do nadrobienia” w pierwszym tygodniu i z nim od następnego, promocje wyłączone u nowej osoby i włączone u osoby z zapisem sprzed 1.16.0 oraz „Zdjęcie lub opis” schowane bez klucza.
+
+`tests/paragon.js` sprawdza czytanie tekstu z paragonu (zmyślone zakupy; także nazwy i ceny osobno), ekran sprawdzenia, ręczny wybór, „Kupione ostatnio”, „+”, Cofnij, pamięć poprawek i znikanie po terminie.
 
 `tests/sztuki.js` sprawdza wiersz ze sztukami (stos, liczba od 5, sumy), „Sztuki − +” w arkuszu, gramy, zamianę i usuwanie całego wiersza z Cofnij, dodanie kilku sztuk naraz, „3× Jajko” w „Jak wczoraj” oraz górę ekranu z wcięciem iPhone'a (nagłówek pod paskiem stanu).
 
@@ -225,10 +239,12 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 `tests/sam-trening.js` sprawdza osobę, która tylko trenuje (bez celu kalorii i jedzenia w ostatnich 4 tygodniach): aplikacja otwiera się na Treningu, przypomnienie o kopii jest w Treningu, Postęp liczy tygodnie z treningiem i nie pokazuje kalorii. Przy wpisanym jedzeniu albo celu nic się nie zmienia.
 
-`tests/serie.js` ustawia kilogramy i powtórzenia w serii palcem (dotyk przez CDP, więc działa `touch-action`): przeciąganie, stuknięcie obok kółka, przytrzymany +, przewijanie nad suwakiem, przejście pod następną serię, poprawka zrobionej serii, masa ciała, brak historii i zwykła klawiatura na komputerze.
+`tests/serie.js` ustawia kilogramy i powtórzenia w serii palcem (dotyk przez CDP, więc działa `touch-action`): kroki w górę i w dół, okienko i wiersz stojące w miejscu, gdy palec przejeżdża przez cały ekran, ten sam wynik przy szybkim i wolnym ruchu, przytrzymanie, stuknięcie z klawiaturą, ekran narysowany od nowa pod palcem, przejście na następną serię, poprawka zrobionej serii, masa ciała, brak historii, zwykła klawiatura na komputerze i suwaki przy liczeniu celu.
 
 `tests/liczby.js` sprawdza, że minus, litery, dwa przecinki i za dużo zer nie wchodzą do zapisu w planie, własnym produkcie, porcji, serii, „Popraw serie”, celach, przerwie i cardio (komunikat z nazwą pola, przerywana obwódka, poprawna liczba dalej przechodzi). Do tego edytor planu nie gubi ćwiczeń, uszkodzony zapis albo kopia nie zatrzymuje aplikacji (`fixS` w `core/state.js`), „Zapisz” jest widoczne bez przewijania na małym iPhonie (klasa `sbar`), a drugie szybkie stuknięcie nie trafia w przycisk pod zamkniętym arkuszem.
 
 `tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
+
+`tests/na-pewno.js` sprawdza pytanie „na pewno?” przy ciężarze ponad 1,5 raza (i co najmniej 10 kg) większym niż dotąd i przy wadze ciała innej o ponad 10%, a także to, że zwykły wpis nie dostaje pytania.
 
 `tests/progres.js` sprawdza sam silnik progresu na wymyślonych danych, bez przeglądarki: podwójną progresję, odbudowę, powtórkę celu, lżejszy tydzień i powrót po nim, przerwę, podciąganie, rekord liczony od nowa, małe ćwiczenia (ostatni wynik zamiast lżejszego tygodnia, duży skok „ile dasz radę”, „Trzymaj ciężar”), rozgrzewkę oraz 16 tygodni zastoju siły (ciężar nie może zjeżdżać w dół tydzień po tygodniu).

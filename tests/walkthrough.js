@@ -59,7 +59,7 @@ ok(await p.locator('[data-o]').count()===2,'online: 2 produkty z wartościami, 1
 await p.locator('[data-o]').first().click();ok((await p.inputValue('#g'))==='150','online: porcja z bazy 150 g');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
 await tap('[data-a=add][data-m="3"]');await p.fill('#q','blokada');await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).replace(/\u00a0/g,' ').includes('ogranicza'),'online: odmowa serwera pokazana wprost');await tap('[data-a=close]');
 // 3. skaner z kamery
-await tap('[data-a=add][data-m="0"]');await tap('[data-a=scan]');await p.waitForTimeout(250);await shot('04-scan');
+await tap('[data-a=add][data-m="0"]');await tap('[data-a=skan]');await p.waitForTimeout(250);await shot('04-scan');
 await p.waitForSelector('#g',{timeout:20000});ok((await p.locator('#sheet h2').innerText()).replace(/\u00a0/g,' ').length>2&&!offCalls.some(c=>c.includes('5900512300108')),'skaner: kod z kamery rozpoznany i znaleziony w bazie w telefonie, bez internetu');await shot('05-scanned');
 await p.fill('#g','250');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
 // 3b. czytnik z folderu vendor się nie wczytał: komunikat i pole na cyfry, bez zapasowego CDN (jsDelivr usunięty w 1.18.2)
@@ -67,7 +67,7 @@ await p.fill('#g','250');await tap('[data-a=savePortion]');await p.evaluate(()=>
   await cr.addInitScript(()=>localStorage.setItem('fit.zdr','1'));let cdn=0;
   await cr.route(u=>/jsdelivr/.test(u.hostname),r=>{cdn++;r.abort()});await cr.route(u=>u.pathname.endsWith('/vendor/barcode-detector.js'),r=>r.abort());
   const pr=await cr.newPage();pr.on('pageerror',e=>errs.push('PAGEERRR '+e.message));await pr.goto(URL0);
-  await pr.locator('[data-a=add][data-m="0"]').first().click();await pr.locator('[data-a=scan]').first().click();
+  await pr.locator('[data-a=add][data-m="0"]').first().click();await pr.locator('[data-a=skan]').first().click();
   await pr.waitForFunction(()=>/nie załadował/.test(document.querySelector('#scst').textContent),null,{timeout:15000});
   ok(cdn===0&&await pr.locator('.cam').isHidden()&&await pr.locator('#code').count()===1,'czytnik kodów się nie wczytał: komunikat i pole na cyfry, bez zapasowego CDN');
   await cr.close()}
@@ -79,13 +79,13 @@ await cc.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{const u=new URL(
   if(u.pathname.includes('29000000000123'))return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({status:1,product:P('29000000000123','Mleko łaciate 2%','Mlekpol',50,3.2,2,4.7,250)})});
   route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'})});
 const pc=await cc.newPage();pc.on('pageerror',e=>errs.push('PAGEERRC '+e.message));await pc.goto(URL0);const tapc=s=>pc.locator(s).first().click();
-await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=scan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
+await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=skan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
 await pc.screenshot({path:`${OUT}/${scheme}-06a-nocam.png`});ok(await pc.locator('.cam').isHidden(),'bez aparatu: komunikat i ręczne wpisanie kodu');
 await pc.fill('#code','29000000000123');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');ok((await pc.locator('#sheet h2').textContent()).replace(/\u00a0/g,' ').includes('Mleko'),'kod spoza bazy w telefonie znaleziony w bazie online');await tapc('[data-a=close]');
-await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=scan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
+await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=skan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
 await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('[data-a=newFood]');await pc.screenshot({path:`${OUT}/${scheme}-06-unknown.png`});
 await tapc('[data-a=newFood]');await pc.fill('#fn','Pierogi domowe');await pc.fill('#fk','190');await pc.fill('#fp','6');await pc.fill('#ff','5');await pc.fill('#fc','30');await pc.fill('#fg','250');await tapc('[data-a=saveFood]');await tapc('[data-a=savePortion]');await pc.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
-const n0=offCalls.length;await tapc('[data-a=add][data-m="2"]');await tapc('[data-a=scan]');await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');
+const n0=offCalls.length;await tapc('[data-a=add][data-m="2"]');await tapc('[data-a=skan]');await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');
 ok(offCalls.length===n0&&(await pc.locator('#sheet h2').textContent()).replace(/\u00a0/g,' ').includes('Pierogi'),'kod własnego produktu znaleziony w telefonie bez internetu');await tapc('[data-a=savePortion]');await pc.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
 await bc.close();
 await p.waitForTimeout(2800);await shot('07-diet');

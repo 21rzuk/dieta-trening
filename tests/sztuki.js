@@ -66,8 +66,8 @@ for(let j=0;j<3;j++)await tap('#sheet [data-a=nset][data-n="-1"]');
 ok((await txt('#nn'))==='2'&&(await txt('#pk'))===Math.round(2*264)+' kcal','minus: 2 sztuki po 300 g w podglądzie');
 await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});await p.waitForTimeout(150);let J=await jn();
 ok(J.length===2&&J.every(i=>i.g===300&&Math.round(i.kcal)===264)&&(await jrow().innerText()).replace(/\u00a0/g,' ').includes('2 × 300 g'),'po zapisie 2 sztuki, obie po 300 g');
-await jrow().click();await p.waitForSelector('#nn');await tap('#sheet [data-a=nset][data-n="-1"]');await tap('#sheet [data-a=nset][data-n="-1"]');
-ok((await txt('#nn'))==='1'&&(await txt('#gl')).toLowerCase()==='ilość w gramach','minus nie schodzi poniżej 1 sztuki, napis wraca na „Ilość w gramach”');await tap('[data-a=close]');
+await jrow().click();await p.waitForSelector('#nn');await tap('#sheet [data-a=nset][data-n="-1"]');
+ok((await txt('#nn'))==='1'&&await p.locator('#sheet [data-a=nset][data-n="-1"]').isDisabled()&&(await txt('#gl')).toLowerCase()==='ilość w gramach','minus nie schodzi poniżej 1 sztuki (przycisk wygaszony), napis wraca na „Ilość w gramach”');await tap('[data-a=close]');
 
 // 5. zamiana: wszystkie sztuki naraz, Cofnij przywraca obie
 await jrow().click();await p.waitForSelector('#sheet .swap');const alt=(await p.locator('#sheet [data-a=swapTo]').first().innerText()).trim();

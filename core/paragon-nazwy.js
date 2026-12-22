@@ -6,7 +6,7 @@ Arbuz|arbuzdrobnopes
 Bagietka czosnkowa (BakerVille)|bagietkaczos
 Bajgiel|bajgielzmakiem
 Banan|banankiscbio
-Basilico (Barilla G. e R. Fratelli SpA)|sosbasilbarilla
+Basilico (Barilla G. e R. Fratelli)|sosbasilbarilla
 Baton Mango & Ananas (Bakalland)|batrawvitamanmar
 Baton owocowy, malina i czarna porzeczka (DmBio)|batrawvitaczarpor
 Baton pawełek toffi 45g (E. Wedel)|batonpawelekadwokat
@@ -102,7 +102,7 @@ Mandarynka|mandarynkiselect
 Mango (Mroźna kraina)|mango450gmroznakrain
 Masło ekstra (Mleczna Dolina)|maslextramldol masloirlmledol200
 Mąka Pszenna 750 (Naturalnie Zdrowe)|makat450plonnat
-Mieszanka warzywna Zupa jarzynowa (Bonduelle restauration)|jemyjemyjarzynowazmies
+Mieszanka warzywna Zupa jarzynowa (Bonduelle)|jemyjemyjarzynowazmies
 Mięso wieprzowo-wołowe|miesowpwol
 Mięso z uda kurczaka (Keba)|miesznogikubk
 Mięta świeża|mietawdonvitalfres
@@ -119,7 +119,7 @@ Muffinka z borówkami|scmuffinblackwhite
 Mus 100% owoców (Vital Fresh)|mustropik100ow
 Mus Jabłko Mango (Kubuś)|musmangojablko1
 Mus owocowo marchewkowy (Mio and Rio)|musmarchewmango
-Mus owocowy (Jeronimo Martins)|musbrzoskwiniowy
+Mus owocowy (Biedronka)|musbrzoskwiniowy
 Musztarda delikatesowa (Roleski)|musztdelikrole
 Napój energetyczny|napojenerblack
 Napój migdałowy niesłodzony|inkanapojmigdal

@@ -1,10 +1,10 @@
 /* ---------- pas: palec w bok po liczbie ----------
    Liczby na liście, którą się przewija (gramy, waga, minuty). W pionie palec dalej przewija ekran, w bok zmienia liczbę: w prawo więcej, w lewo mniej,
-   krok co PX. Nad wierszem stoi nieruchoma linijka z dużą liczbą, a wskaźnik idzie dokładnie nad palcem. Przy krawędzi ekranu liczba idzie dalej sama.
+   krok co PX (albo K.px). Nad wierszem stoi nieruchoma linijka z dużą liczbą, a wskaźnik idzie dokładnie nad palcem. Przy krawędzi ekranu liczba idzie dalej sama.
    Stuknięcie bez ruchu to K.tap (zwykle klawiatura). Drgnięcie jak w kole treningu: Android vibrate, iPhone systemowy przełącznik pod palcem.
    Dotyk, który zaczyna się na przełączniku, WebKit w całości oddaje przełącznikowi i strona się wtedy nie przewija, więc na iPhonie ruch w pionie
    przewijamy sami, z rozpędem (pion). Gdzie przewija system, zdarzenia nie są już cancelable i ten kod milczy.
-   K[rodzaj] = {val(el), st(v,el), min, max, u, name(el), side(el,v), live(el,v), save(el,v), tap(el,x,y)} albo {of(el)}, gdy zakres i krok zależą od pola; jed(v): jednostka odmieniana z liczbą
+   K[rodzaj] = {val(el), st(v,el), min, max, u, name(el), side(el,v), live(el,v), save(el,v), tap(el,x,y)} albo {of(el)}, gdy zakres i krok zależą od pola; jed(v): jednostka odmieniana z liczbą, px: szerszy krok dla małych liczb
    pasN to ten sam chwyt, tylko przezroczysty: leży na zwykłym polu z liczbą (duża liczba z − i +, serie w „Popraw serie”).
    hs-n (drgIn) to samo drgnięcie przy zwykłym przycisku: niewidoczny przełącznik leży na nim, a stuknięcie przechodzi na przycisk tuż przed hs-n.
    Safari po ruchu palca i tak wysyła z przełącznika kliknięcie, dlatego koniec dotyku po ruchu jest odwoływany: lista się przewija, nic się nie naciska. */
@@ -31,13 +31,13 @@ function buzz(){const p=o;if(!SW){try{navigator.vibrate&&navigator.vibrate(8)}ca
   const s=p.el.querySelector('input'),left=p.t0+230-performance.now();if(!s)return;if(left>0){p.tt=p.tt||setTimeout(()=>{p.tt=0;if(o===p)buzz()},left);return} // WebKit śledzi przełącznik dopiero po ok. 0,2 s dotyku
   p.sd=!p.sd;s.style.left=p.sd?'-300%':'300%';s.getBoundingClientRect()}
 function open(){const q=o.el.closest('.row,.nb,.set,.klg,.ser').getBoundingClientRect(),d=o.dr=document.createElement('div'),w=Math.min(innerWidth-12,540),l=(innerWidth-w)/2,top=q.top-96;d.className='pas';d.setAttribute('aria-hidden','true');
-  d.style.cssText=`left:${l}px;width:${w}px;top:${top>56?top:q.bottom+8}px;--x0:${o.x0-l}px;--px:${PX}px`;d.innerHTML=`<div><span></span><b></b><em></em></div><u></u><s></s><i></i>`;d.querySelector('span').textContent=o.k.name(o.el);document.body.append(d);o.el.classList.add('on')}
-function draw(){const v=at(o.n),d=o.dr;d.querySelector('b').textContent=fm(v)+' '+(o.k.jed?o.k.jed(v):o.k.u);d.querySelector('em').textContent=o.k.side?o.k.side(o.el,v):'';d.querySelector('i').style.transform=`translateX(${o.n*PX}px)`;
-  const s=d.querySelector('s');s.style.cssText=o.n<0?`right:calc(100% - var(--x0));width:${-o.n*PX}px`:`left:var(--x0);width:${o.n*PX}px`;o.el.querySelector('b').textContent=fm(v);if(o.k.live)o.k.live(o.el,v)}
+  d.style.cssText=`left:${l}px;width:${w}px;top:${top>56?top:q.bottom+8}px;--x0:${o.x0-l}px;--px:${o.px}px`;d.innerHTML=`<div><span></span><b></b><em></em></div><u></u><s></s><i></i>`;d.querySelector('span').textContent=o.k.name(o.el);document.body.append(d);o.el.classList.add('on')}
+function draw(){const v=at(o.n),d=o.dr;d.querySelector('b').textContent=fm(v)+' '+(o.k.jed?o.k.jed(v):o.k.u);d.querySelector('em').textContent=o.k.side?o.k.side(o.el,v):'';d.querySelector('i').style.transform=`translateX(${o.n*o.px}px)`;
+  const s=d.querySelector('s');s.style.cssText=o.n<0?`right:calc(100% - var(--x0));width:${-o.n*o.px}px`:`left:var(--x0);width:${o.n*o.px}px`;o.el.querySelector('b').textContent=fm(v);if(o.k.live)o.k.live(o.el,v)}
 function step(n){n=Math.min(o.hi,Math.max(o.lo,n));if(n===o.n)return;o.n=n;draw();buzz()}
-function edge(){const p=o;if(!p||!p.on)return;const e=p.x>innerWidth-14?1:p.x<14?-1:0;if(e){p.x0-=e*PX;p.dr.style.setProperty('--x0',(parseFloat(p.dr.style.getPropertyValue('--x0'))-e*PX)+'px');step(p.n+e)}p.et=setTimeout(edge,110)} // palec przy krawędzi: linijka jedzie pod nim dalej
+function edge(){const p=o;if(!p||!p.on)return;const e=p.x>innerWidth-14?1:p.x<14?-1:0;if(e){p.x0-=e*p.px;p.dr.style.setProperty('--x0',(parseFloat(p.dr.style.getPropertyValue('--x0'))-e*p.px)+'px');step(p.n+e)}p.et=setTimeout(edge,110)} // palec przy krawędzi: linijka jedzie pod nim dalej
 function down(el,x,y){let k=K[el.dataset.k];if(k&&k.of)k=k.of(el);const b=k&&k.val(el);if(o||!(b>=0))return;stoj(el);const st=k.st(b,el),e=1e-9;
-  o={el,k,b,st,x,x0:x,y,n:0,on:0,t0:performance.now(),lo:Math.ceil(k.min/st-e)-Math.ceil(b/st-e),hi:Math.floor(k.max/st+e)-Math.floor(b/st+e)}}
+  o={el,k,px:k.px||PX,b,st,x,x0:x,y,n:0,on:0,t0:performance.now(),lo:Math.ceil(k.min/st-e)-Math.ceil(b/st-e),hi:Math.floor(k.max/st+e)-Math.floor(b/st+e)}}
 function pion(y,ev){if(ev.cancelable)ev.preventDefault();o.sc.scrollTop=o.s0+o.y0-y;o.h.push([ev.timeStamp,y]);if(o.h.length>8)o.h.shift()}
 function rozped(p,kon){const b=p.h[p.h.length-1];let a=p.h.find(q=>b[0]-q[0]<90);if(a===b)a=p.h[p.h.length-2]||b;let v=kon-b[0]<60&&b[0]>a[0]?(a[1]-b[1])/(b[0]-a[0]):0,s=p.sc.scrollTop,t=performance.now(); // px na ms
   if(Math.abs(v)<.1)return;v=Math.max(-5,Math.min(5,v));const id=++rz,krok=q=>{if(id!==rz)return;const d=Math.max(0,Math.min(40,q-t));t=q;s+=v*d;v*=.998**d;p.sc.scrollTop=s; // hamuje jak system: 0,2% na milisekundę
@@ -45,9 +45,9 @@ function rozped(p,kon){const b=p.h[p.h.length-1];let a=p.h.find(q=>b[0]-q[0]<90)
 function move(x,y,ev){if(!o)return;const dx=x-o.x0,dy=y-o.y;o.x=x;if(o.sc)return pion(y,ev);
   if(!o.on){if(Math.hypot(dx,dy)>10)o.far=1;
     if(SW&&ev&&ev.cancelable&&Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){o.sc=o.el.closest('#sheet')||document.scrollingElement;o.s0=o.sc.scrollTop;o.y0=o.y+Math.sign(dy)*Math.min(Math.abs(dy),36);o.h=[[o.e0,o.y]];return pion(y,ev)}
-    if(o.hs||Math.abs(dx)<6||Math.abs(dx)<=Math.abs(dy))return;o.on=1;umie();o.x0+=Math.sign(dx)*5;open();draw();edge()}
+    if(o.hs||o.x0<24||Math.abs(dx)<6||Math.abs(dx)<=Math.abs(dy))return;o.on=1;umie();o.x0+=Math.sign(dx)*5;open();draw();edge()}
   if(ev&&ev.cancelable)ev.preventDefault();
-  const p=(x-o.x0)/PX;if(Math.abs(p-o.n)>.6)step(Math.round(p))}
+  const p=(x-o.x0)/o.px;if(Math.abs(p-o.n)>.6)step(Math.round(p))}
 function up(ok,kon){const p=o;if(!p)return;clearTimeout(p.tt);clearTimeout(p.et);const v=p.hs?0:at(p.n);o=null;
   if(SW)setTimeout(()=>{const s=p.el.isConnected&&p.el.querySelector('input');if(s)s.outerHTML=swi()}); // świeży przełącznik: stary po geście przechwytuje następne stuknięcie gdzie indziej
   if(p.sc){if(ok)rozped(p,kon)}else if(p.hs)return;

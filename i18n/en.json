@@ -1933,8 +1933,7 @@
   "Ciężar na próbę: zostaw zapas 1–2 powtórzeń": "Trial weight: leave 1–2 reps in reserve",
   "Ciężar na próbę": "A weight to try",
   "Nowe ćwiczenie dostaje propozycję z podobnych, które już robisz. Zapisze się dopiero, gdy ją odhaczysz.": "A new exercise gets a suggestion based on similar ones you already do. It is saved only when you tick it.",
-  "W treningu › nowe ćwiczenie": "In a workout › new exercise",
-  "Seria {0}: {1} {2}": "Set {0}: {1} {2}"
+  "W treningu › nowe ćwiczenie": "In a workout › new exercise"
  },
  "bez": [
   "Good Lood",
@@ -3102,7 +3101,6 @@
   ".ex.on .pr",
   "proba",
   "fit.kaf",
-  "data-do=\"{0}\"",
   ".sk[data-e=\"{0}\"][data-s=\"{1}\"] [data-p=r]",
   ".row,.nb,.set,.klg,.ser"
  ],

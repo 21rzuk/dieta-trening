@@ -53,7 +53,7 @@ const n0=(await meal(2)).length;await p.locator('#fl [data-a=quick]').first().ta
 await p.locator('#sheet .top [data-a=close]').tap();
 // koło kg i powtórzeń (w pionie) i pas (w bok) nie wchodzą sobie w drogę
 await p.evaluate(()=>scrollTo(0,0));await p.locator('#nav [data-t=trening]').tap();await p.locator('[data-a=start][data-id=r1]').tap();await wait(250);
-ok(await p.locator('#v pas-n').count()===0&&await p.locator('#v .wh').count()===2,'w treningu są tylko koła kg i powtórzeń');const w0=async()=>Object.values((await st()).workouts).find(w=>!w.end&&!w.kind).ex[0].sets[0],a0=await w0();
+ok(await p.locator('#v pas-n').count()===await p.locator('#v .sk pas-n').count()&&await p.locator('#v .wh').count()===2,'w treningu są tylko koła kg i powtórzeń oraz kafelki serii');const w0=async()=>Object.values((await st()).workouts).find(w=>!w.end&&!w.kind).ex[0].sets[0],a0=await w0();
 await pull(p.locator('.wh[data-w=w]').first(),60,0);ok((await w0()).w===a0.w&&!await p.locator('.pas').count(),'palec w bok na kole nic nie zmienia');await pull(p.locator('.wh[data-w=w]').first(),0,-60);ok(parseFloat((await w0()).w)>parseFloat(a0.w),'palec w górę na kole dalej dokłada kilogramy');
 // iPhone: dotyk zaczęty na systemowym przełączniku nie przewija strony, a na końcu WebKit sam wysyła z niego kliknięcie (tu udają to dwa nasłuchy), więc listę przewija ui/pas.js
 const c2=await b.newContext({viewport:{width:390,height:700},hasTouch:true,isMobile:true,colorScheme:scheme,serviceWorkers:'block'});await c2.route(x=>/openfoodfacts|anthropic/.test(x.hostname),r=>r.abort());

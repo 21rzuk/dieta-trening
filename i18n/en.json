@@ -1865,7 +1865,8 @@
   "Policz cel kalorii": "Work out a calorie goal",
   "Na początek dobrze jest między {0} a {1}.": "To start with, anywhere from {0} to {1} is good.",
   "Przesuń liczbę palcem w bok albo stuknij i wpisz.": "Slide the number sideways, or tap and type.",
-  "{0}Zapisz {1}": "{0}Log {1}"
+  "{0}Zapisz {1}": "{0}Log {1}",
+  "aria-label=\"Cel w kcal dziennie\"": "aria-label=\"Goal in kcal a day\""
  },
  "bez": [
   "Good Lood",

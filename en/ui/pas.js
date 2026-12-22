@@ -24,32 +24,33 @@ function step(n){n=Math.min(o.hi,Math.max(o.lo,n));if(n===o.n)return;o.n=n;draw(
 function edge(){const p=o;if(!p||!p.on)return;const e=p.x>innerWidth-14?1:p.x<14?-1:0;if(e){p.x0-=e*PX;p.dr.style.setProperty('--x0',(parseFloat(p.dr.style.getPropertyValue('--x0'))-e*PX)+'px');step(p.n+e)}p.et=setTimeout(edge,110)} // palec przy krawędzi: linijka jedzie pod nim dalej
 function down(el,x,y){const k=K[el.dataset.k],b=k&&k.val(el);if(o||!(b>=0))return;const st=k.st(b),e=1e-9;
   o={el,k,b,st,x,x0:x,y,n:0,on:0,t0:performance.now(),lo:Math.ceil(k.min/st-e)-Math.ceil(b/st-e),hi:Math.floor(k.max/st+e)-Math.floor(b/st+e)}}
-function pion(y,ev){if(ev.cancelable)ev.preventDefault();o.sc.scrollTop=o.s0+o.y0-y;o.h.push([performance.now(),y]);if(o.h.length>8)o.h.shift()}
-function rozped(p){const n=performance.now(),b=p.h[p.h.length-1],a=p.h.find(q=>b[0]-q[0]<90);let v=n-b[0]<60&&b[0]>a[0]?(a[1]-b[1])/(b[0]-a[0]):0,s=p.sc.scrollTop,t=n; // px na ms
+function pion(y,ev){if(ev.cancelable)ev.preventDefault();o.sc.scrollTop=o.s0+o.y0-y;o.h.push([ev.timeStamp,y]);if(o.h.length>8)o.h.shift()}
+function rozped(p,kon){const b=p.h[p.h.length-1],a=p.h.find(q=>b[0]-q[0]<90);let v=kon-b[0]<60&&b[0]>a[0]?(a[1]-b[1])/(b[0]-a[0]):0,s=p.sc.scrollTop,t=performance.now(); // px na ms
   if(Math.abs(v)<.1)return;v=Math.max(-5,Math.min(5,v));const id=++rz,krok=q=>{if(id!==rz)return;const d=Math.max(0,Math.min(40,q-t));t=q;s+=v*d;v*=.998**d;p.sc.scrollTop=s; // hamuje jak system: 0,2% na milisekundę
     if(Math.abs(p.sc.scrollTop-s)<3&&Math.abs(v)>.03)requestAnimationFrame(krok)};requestAnimationFrame(krok)}
 function move(x,y,ev){if(!o)return;const dx=x-o.x0,dy=y-o.y;o.x=x;if(o.sc)return pion(y,ev);
   if(!o.on){if(Math.hypot(dx,dy)>10)o.far=1;
-    if(SW&&ev&&ev.cancelable&&Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){o.sc=o.el.closest('#sheet')||document.scrollingElement;o.s0=o.sc.scrollTop;o.y0=y;o.h=[];return pion(y,ev)}
+    if(SW&&ev&&ev.cancelable&&Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){o.sc=o.el.closest('#sheet')||document.scrollingElement;o.s0=o.sc.scrollTop;o.y0=o.y+Math.sign(dy)*Math.min(Math.abs(dy),36);o.h=[[o.e0,o.y]];return pion(y,ev)}
     if(o.hs||Math.abs(dx)<6||Math.abs(dx)<=Math.abs(dy))return;o.on=1;o.x0+=Math.sign(dx)*5;open();draw();edge()}
   if(ev&&ev.cancelable)ev.preventDefault();
   const p=(x-o.x0)/PX;if(Math.abs(p-o.n)>.6)step(Math.round(p))}
-function up(ok){const p=o;if(!p)return;clearTimeout(p.tt);clearTimeout(p.et);const v=p.hs?0:at(p.n);o=null;
+function up(ok,kon){const p=o;if(!p)return;clearTimeout(p.tt);clearTimeout(p.et);const v=p.hs?0:at(p.n);o=null;
   if(SW)setTimeout(()=>{const s=p.el.isConnected&&p.el.querySelector('input');if(s)s.outerHTML=swi()}); // świeży przełącznik: stary po geście przechwytuje następne stuknięcie gdzie indziej
-  if(p.sc){if(ok)rozped(p)}else if(p.hs)return;
+  if(p.sc){if(ok)rozped(p,kon)}else if(p.hs)return;
   else if(p.on){p.el.classList.remove('on');p.dr.classList.add('off');setTimeout(()=>p.dr.remove(),260);if(ok&&v!==p.b)p.k.save(p.el,v);else if(p.k.live){p.el.querySelector('b').textContent=fm(p.b);p.k.live(p.el,p.b)}}
   else if(ok&&!p.far&&p.k.tap)p.k.tap(p.el,p.x0,p.y)}
 export function pasInit(kinds){K=kinds;addEventListener('touchstart',()=>{rz++},{passive:true,capture:true});
-  const T=e=>[...e.changedTouches].find(t=>t.identifier===(o&&o.id)),ruch=e=>{const t=T(e);if(t)move(t.clientX,t.clientY,e)};
-  customElements.define('hs-n',class extends HTMLElement{connectedCallback(){if(this.r)return;this.r=1;let q=[0,0];
-    this.addEventListener('touchstart',e=>{if(e.touches.length>1)return;if(o)up(0);const t=e.changedTouches[0],x=t.clientX,y=t.clientY;q=[x,y];o={el:this,hs:1,k:{},id:t.identifier,x,x0:x,y,n:0,on:0}},{passive:true});
+  const T=e=>[...e.changedTouches].find(t=>t.identifier===(o&&o.id)),ruch=e=>{const t=T(e);if(t)move(t.clientX,t.clientY,e)},
+    zgub=(t,e)=>{if(!o.sc&&!o.on&&Math.hypot(t.clientX-o.x0,t.clientY-o.y)>10)move(t.clientX,t.clientY,e)}; // zajęty telefon potrafi oddać sam początek i koniec dotyku: szybkie pociągnięcie to dalej przewinięcie, nie stuknięcie
+  customElements.define('hs-n',class extends HTMLElement{connectedCallback(){if(this.r)return;this.r=1;let q=[0,0],dal=-1e9; // dal: kiedy skończył się ruch, po którym kliknięcie się nie liczy
+    this.addEventListener('touchstart',e=>{if(e.touches.length>1)return;if(o)up(0);const t=e.changedTouches[0],x=t.clientX,y=t.clientY;q=[x,y];o={el:this,hs:1,k:{},id:t.identifier,e0:e.timeStamp,x,x0:x,y,n:0,on:0}},{passive:true});
     this.addEventListener('touchmove',ruch,{passive:false});
-    this.addEventListener('touchend',e=>{if(!T(e))return;if(o.far)e.preventDefault();up(1)},{passive:false});this.addEventListener('touchcancel',e=>{if(T(e)){e.preventDefault();up(0)}});
-    this.addEventListener('click',e=>{e.stopPropagation();const b=this.previousElementSibling;if(b&&!b.disabled)setTimeout(()=>b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:q[0],clientY:q[1]})))})}}); // po drgnięciu, z miejscem palca, bo drugie szybkie stuknięcie jest po nim rozpoznawane
+    this.addEventListener('touchend',e=>{const t=T(e);if(!t)return;zgub(t,e);if(o.far){e.preventDefault();dal=e.timeStamp}up(1,e.timeStamp)},{passive:false});this.addEventListener('touchcancel',e=>{if(T(e)){e.preventDefault();dal=e.timeStamp;up(0)}});
+    this.addEventListener('click',e=>{e.stopPropagation();const b=this.previousElementSibling;if(b&&!b.disabled&&e.timeStamp-dal>500)setTimeout(()=>b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:q[0],clientY:q[1]})))})}}); // po drgnięciu, z miejscem palca, bo drugie szybkie stuknięcie jest po nim rozpoznawane
   customElements.define('pas-n',class extends HTMLElement{connectedCallback(){if(this.r)return;this.r=1; // nasłuch na samej liczbie, nie na dokumencie: przewijanie reszty ekranu nie czeka na skrypt
-    this.addEventListener('touchstart',e=>{if(e.touches.length>1)return;if(o)up(0);const t=e.changedTouches[0];down(this,t.clientX,t.clientY);if(o)o.id=t.identifier},{passive:true});
+    this.addEventListener('touchstart',e=>{if(e.touches.length>1)return;if(o)up(0);const t=e.changedTouches[0];down(this,t.clientX,t.clientY);if(o){o.id=t.identifier;o.e0=e.timeStamp}},{passive:true});
     this.addEventListener('touchmove',ruch,{passive:false});
-    this.addEventListener('touchend',e=>{if(!T(e))return;e.preventDefault();up(1)},{passive:false});this.addEventListener('touchcancel',e=>{if(T(e))up(0)});
+    this.addEventListener('touchend',e=>{const t=T(e);if(!t)return;e.preventDefault();zgub(t,e);up(1,e.timeStamp)},{passive:false});this.addEventListener('touchcancel',e=>{if(T(e))up(0)});
     this.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;e.preventDefault();down(this,e.clientX,e.clientY); // mysz na komputerze
       const m=e=>move(e.clientX,e.clientY),u=e=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);removeEventListener('pointercancel',u);up(e.type==='pointerup')};addEventListener('pointermove',m);addEventListener('pointerup',u);addEventListener('pointercancel',u)});
     this.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()})}})}

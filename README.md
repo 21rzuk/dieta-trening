@@ -1,18 +1,67 @@
 # Szlif
 
-Aplikacja do diety i treningu (wcześniej „Dieta i trening”). Adres strony i nazwa repozytorium zostają bez zmian, żeby zainstalowana aplikacja i zapisane dane działały dalej.
+Dieta i trening w jednej prostej aplikacji na telefon. Liczysz kalorie i białko, zapisujesz serie na siłowni, a Szlif podpowiada, ile zrobić następnym razem. Bez konta i bez reklam, działa też bez internetu.
 
-Prosta aplikacja na telefon: licznik kalorii i makro oraz dziennik treningu siłowego. Działa w przeglądarce, instaluje się na ekranie początkowym iPhone'a i po instalacji otwiera się jak zwykła aplikacja, także bez internetu.
+**[Otwórz Szlif](https://21rzuk.github.io/dieta-trening/)** · [English version](https://21rzuk.github.io/dieta-trening/en/)
+
+| Dieta | Trening | Postęp |
+| :---: | :---: | :---: |
+| <img src="docs/dieta.png" width="250" alt="Dzień w Diecie: ile kalorii brakuje do celu, białko i lista posiłków"> | <img src="docs/trening.png" width="250" alt="Trening: cel na dziś, serie z kilogramami i powtórzeniami, licznik przerwy"> | <img src="docs/postep.png" width="250" alt="Postęp: kalendarz regularności i wykres wagi"> |
+
+Dane na zrzutach są zmyślone.
+
+## Co potrafi
+
+**Dieta**
+
+- Ok. 38 tys. produktów z polskich sklepów w telefonie, do tego podstawowe produkty i ok. 150 domowych dań. Szukanie wybacza literówki.
+- Cały posiłek jednym zdaniem, skaner kodów kreskowych, „Jak wczoraj” jednym stuknięciem.
+- Paragon ze zdjęcia: aplikacja czyta go w telefonie, a kupione rzeczy podpowiada przy dodawaniu posiłku.
+- Cel kalorii i białka policzony ze wzoru albo własny. Można też nie liczyć kalorii wcale.
+
+**Trening**
+
+- Gotowe plany albo własny, z celem na każdy trening i rozpiską na 12 tygodni, liczoną z tego, co naprawdę zostało zrobione.
+- Kilogramy i powtórzenia ustawiane palcem, bez klawiatury. Licznik przerwy, rozgrzewka i krążki na gryf.
+- Basen i cardio, rekordy, a po treningu okładka płyty z Twoich serii.
+
+**Postęp**
+
+- Kalendarz regularności, wykres wagi, siły i kalorii.
 
 ## Instalacja na iPhonie
 
 1. Otwórz https://21rzuk.github.io/dieta-trening/ w Safari.
-2. Dotknij Udostępnij, potem „Do ekranu początkowego".
+2. Dotknij Udostępnij, potem „Do ekranu początkowego”.
 3. Od tej chwili otwieraj aplikację z ikony. Dane z ikony i z Safari są osobne, więc korzystaj tylko z ikony.
 
-## Gdzie są dane
+Nowe wersje pobierają się same. Nie usuwaj ikony bez kopii, bo razem z nią znikają wpisy (Ustawienia, Dane, „Zrób kopię”).
 
-Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Nic nie jest wysyłane na serwer, poza zdjęciem lub opisem posiłku, gdy użyjesz makro ze zdjęcia (wtedy idą do Anthropic, na Twoim kluczu API). Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach, w sekcji Dane, jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
+## Prywatność
+
+Wpisy zostają w Twoim telefonie. Nie ma konta ani serwera, który by je zbierał. Aplikacja łączy się z internetem tylko po to, żeby:
+
+- pobrać siebie, nowe wersje i promocje z GitHub Pages,
+- znaleźć produkt w Open Food Facts, gdy szukasz online albo kodu kreskowego nie ma w telefonie (wysyła wpisaną nazwę albo kod),
+- policzyć makro ze zdjęcia lub opisu posiłku, jeśli włączysz to na własnym kluczu API (wysyła zdjęcie i opis do Anthropic).
+
+Szlif podaje wartości orientacyjne i nie zastępuje lekarza ani dietetyka.
+
+## Skąd są dane
+
+- Produkty ze sklepów: [Open Food Facts](https://world.openfoodfacts.org), licencja [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Pliki `produkty.txt` i `i18n/products-en.txt` są na tej samej licencji.
+- Podstawowe produkty: [USDA FoodData Central](https://fdc.nal.usda.gov), domena publiczna (CC0).
+- Fonty Anton i Barlow: SIL OFL 1.1. Licencje bibliotek leżą w `vendor/`.
+
+---
+
+# Jak to działa w środku
+
+Notatki techniczne do pracy nad aplikacją. Szlif nazywał się wcześniej „Dieta i trening”. Adres strony i nazwa repozytorium zostają bez zmian, żeby zainstalowana aplikacja i zapisane dane działały dalej.
+
+## Zapis danych
+
+Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Co i kiedy wychodzi z telefonu, opisuje „Prywatność” wyżej. Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach, w sekcji Dane, jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
 
 „Usuń wszystkie dane" (Ustawienia, sekcja Dane) po potwierdzeniu czyści z urządzenia stan w localStorage i IndexedDB, klucz API, zapamiętane promocje i potwierdzenie zastrzeżenia zdrowotnego (wszystkie klucze `fit.*`). Plików aplikacji i bazy produktów nie rusza, bo to nie są dane użytkownika.
 
@@ -44,17 +93,19 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | Plik | Do czego służy |
 | --- | --- |
 | `index.html` | Wygląd (CSS ze zmiennymi kolorów) i szkielet strony, który ładuje `ui/app.js` jako moduł |
-| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem) |
-| `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne) |
+| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem), `dania.js` i `podstawowe.js` (dania domowe i produkty z USDA, składane przez `tools/`), `jezyk.js` (język wersji) |
+| `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne); `paragon-zdjecie.js` i `paragon-watek.js`: czytanie zdjęcia paragonu w telefonie |
 | `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`); `pas.js`: liczba przesuwana palcem w bok (gramy, waga, minuty); `przesun.js`: produkt na liście dnia przesuwany jak mail (w lewo usuń, w prawo podwój) |
 | `core/plyty.js`, `ui/albumy.js`, `ui/okladki.js`, `ui/tasma.js` | Treningi jako płyty: tytuły i numery z historii (`plyty.js`), kafle w Historii i okładka z „Graj” (`albumy.js`), rysowanie okładek (`okladki.js`, wczytywane przy pierwszej okładce) i utwór cięty z bitu według serii i powtórzeń (`tasma.js` z `bit11.mp3`, dopiero po „Graj”). Test: `tests/plyty.js` |
 | `polityka.html` | Polityka prywatności (szkic z polami do uzupełnienia), pokazywana w Ustawieniach, w sekcji O aplikacji; ten sam adres posłuży dla App Store |
 | `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
 | `manifest.webmanifest`, `icons/` | Nazwa, ikona i tryb pełnoekranowy po instalacji |
-| `vendor/` | Czytnik kodów kreskowych dla iPhone'a i oficjalne SDK Anthropic do makro ze zdjęcia, z tekstami ich licencji. Od 1.18.2 czytnik nie ma zapasowej kopii z CDN (jsDelivr): gdy się nie wczyta, skaner prosi o wpisanie cyfr spod kodu |
+| `vendor/` | Czytnik kodów kreskowych dla iPhone'a i oficjalne SDK Anthropic do makro ze zdjęcia, z tekstami ich licencji, oraz modele do paragonów (`vendor/paragon/`). Od 1.18.2 czytnik nie ma zapasowej kopii z CDN (jsDelivr): gdy się nie wczyta, skaner prosi o wpisanie cyfr spod kodu |
 | `fonts/` | Fonty Anton, Barlow i Barlow Condensed (woff2, alfabet łaciński z polskimi znakami) z licencją SIL OFL 1.1 |
 | `produkty.txt` | Duża baza produktów: ok. 38 tys. produktów sprzedawanych w Polsce, z polskim kodem kreskowym albo z polską nazwą, z wartościami na 100 g |
 | `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
+| `en/`, `i18n/` | Wersja angielska: `en/` składa `node tools/en.js`, tłumaczenia i angielska baza produktów są w `i18n/` |
+| `docs/` | Zrzuty ekranu do tego README |
 | `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js`, podgląd dopasowań przygotowania (`prep_check.js`) i grup podmiany (`grp_check.js`) oraz zmiana i sprawdzenie wersji modułów (`wersja.js`) |
 | `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`), posiłek jak ostatnio i podmiana składnika (`szablony.js`), sztuki tego samego produktu (`sztuki.js`), Ustawienia i zastrzeżenia (`ustawienia.js`), zapis do pliku w aplikacji na iPhone'a (`zapis.js`), ekran powitalny i cel ze wzoru (`powitanie.js`, `cele.js`) oraz silnik progresu (`progres.js`) |
 
@@ -97,7 +148,9 @@ Podstawowe produkty (warzywa, owoce, mięso surowe i gotowane, ryby, nabiał, ka
 ```
 curl -sSO https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip && unzip -q FoodData_Central_sr_legacy_food_csv_2018-04.zip
 python3 tools/usda.py FoodData_Central_sr_legacy_food_csv_2018-04 > core/podstawowe.js
-``` Wielkość liter i polskie znaki nie mają znaczenia. Kod kreskowy też najpierw szuka w telefonie, więc znane produkty skanują się bez internetu.
+```
+
+Wielkość liter i polskie znaki nie mają znaczenia. Kod kreskowy też najpierw szuka w telefonie, więc znane produkty skanują się bez internetu.
 
 `produkty.txt` to wyciąg z [Open Food Facts](https://world.openfoodfacts.org): produkty z krajem sprzedaży Polska oraz produkty z polskim kodem kreskowym (590), których nikt nie oznaczył jako sprzedawane w Polsce, o ile nazwa nie jest w obcym języku (zrzut ma tylko nazwę w głównym języku produktu, a aplikacja online bierze polską). Wszystkie z pełnymi makro, po odsianiu wpisów, w których kalorie nie zgadzają się z białkiem, tłuszczem i węglowodanami. Zawiera informacje z Open Food Facts, udostępnione na licencji [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/); sam plik jest udostępniony na tej samej licencji. Odświeżenie:
 
@@ -114,8 +167,6 @@ curl -s https://openfoodfacts-ds.s3.eu-west-3.amazonaws.com/openfoodfacts-produc
 python3 tools/off_clean.py j.tsv j.txt RRRR-MM-DD
 python3 tools/off_merge.py produkty.txt j.txt RRRR-MM-DD > nowy.txt && mv nowy.txt produkty.txt
 ```
-
-Po podmianie pliku zmień `DBV` w `core/foods.js`.
 
 Po podmianie pliku trzeba zmienić `DBV` w `core/foods.js`, żeby telefony pobrały nową wersję.
 

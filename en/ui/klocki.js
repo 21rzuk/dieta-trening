@@ -24,25 +24,25 @@ export function klocek(e,i,{nazwa,pod,cel:c,brak},on,maja){ // maja: nazwy, któ
 let g=null,cb=null;
 const S=()=>document.scrollingElement;
 function start(u,e){const el=u.closest('.klk'),list=el.parentNode;list.classList.add('drg');el.classList.add('wez'); // rozwinięte pole chowa się na czas przesuwania
-  const pb=document.querySelector('.plb'),inne=pb?[...pb.querySelectorAll('[data-a=trSel]')].filter(b=>b.dataset.id!=='cardio'&&b.getAttribute('aria-pressed')!=='true'):[],pk=list.closest('.plk');
-  if(inne.length){pb.classList.add('cel');if(pb.getBoundingClientRect().top<4){const a=list.getBoundingClientRect().top;pb.classList.add('przy');pk.style.marginTop=parseFloat(getComputedStyle(pk).marginTop)+a-list.getBoundingClientRect().top+'px'}} // pasek przyklejony u góry nie zabiera miejsca, więc plakat dostaje je z powrotem
+  const pb=document.querySelector('.plb'),inne=pb?[...pb.querySelectorAll('[data-a=trSel]')].filter(b=>b.dataset.id!=='cardio'&&b.getAttribute('aria-pressed')!=='true'):[];
+  if(inne.length){pb.classList.add('cel');} // pasek planów stoi na dole, nad nawigacją
   const R=[...list.querySelectorAll('.klk')].map(x=>{const q=x.getBoundingClientRect();return{x,t:q.top+S().scrollTop,h:q.height}}),i=R.findIndex(r=>r.x===el);
-  g={u,el,list,pk,R,i,n:i,st:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st'))||0,pid:e.pointerId,x:e.clientX,y:e.clientY,pb:inne.length?pb:null,inne,cel:null,c0:R[i].t+R[i].h/2};
+  g={u,el,list,R,i,n:i,st:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st'))||0,pid:e.pointerId,x:e.clientX,y:e.clientY,pb:inne.length?pb:null,inne,cel:null,c0:R[i].t+R[i].h/2};
   try{u.setPointerCapture(e.pointerId)}catch(_){}rusz();g.raf=requestAnimationFrame(tik)}
 function rusz(){const{el,R,i}=g,sy=S().scrollTop,Y=g.y+sy;let nad=null;
-  if(g.pb){const q=g.pb.getBoundingClientRect();if(g.y<q.bottom+6){nad=g.inne.find(b=>{const r=b.getBoundingClientRect();return g.x>=r.left-3&&g.x<=r.right+3})||null;g.pas=1}else g.pas=0}
+  if(g.pb){const q=g.pb.getBoundingClientRect();if(g.y>q.top-6){nad=g.inne.find(b=>{const r=b.getBoundingClientRect();return g.x>=r.left-3&&g.x<=r.right+3})||null;g.pas=1}else g.pas=0}
   if(nad!==g.cel){if(g.cel)g.cel.classList.remove('nad');if(nad){nad.classList.add('nad');drg()}g.cel=nad}
   let n=i;if(!g.pas){n=0;for(let k=0;k<R.length;k++)if(k!==i&&Y>R[k].t+R[k].h/2)n++}
   if(n!==g.n){g.n=n;drg()}
   R.forEach((r,k)=>{if(k!==i)r.x.style.transform=k>i&&k<=n?`translateY(${-R[i].h}px)`:k<i&&k>=n?`translateY(${R[i].h}px)`:''});
-  el.style.transform=g.pas?`translateY(${g.pb.getBoundingClientRect().bottom+sy+14-R[i].t}px)`:`translateY(${Y-g.c0}px)`}
+  el.style.transform=g.pas?`translateY(${g.pb.closest('.dk').getBoundingClientRect().top+sy-12-R[i].h-R[i].t}px)`:`translateY(${Y-g.c0}px)`}
 const drg=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}};
-function tik(){if(!g)return;const top=g.pb&&g.pb.classList.contains('przy')?g.pb.getBoundingClientRect().bottom+6:g.st,h=innerHeight-(document.querySelector('#nav')||{offsetHeight:0}).offsetHeight; // palec przy krawędzi przewija ekran albo pasek planów
+function tik(){if(!g)return;const top=g.st,h=(document.querySelector('.dk')||document.querySelector('#nav')).getBoundingClientRect().top; // palec przy krawędzi przewija ekran albo pasek planów
   if(g.pas){const b=g.pb;b.scrollLeft+=g.x<36?-6:g.x>innerWidth-36?6:0;rusz()}
   else{const v=g.y<top+50?-7:g.y>h-50?7:0;if(v){const a=S().scrollTop;S().scrollTop=a+v;if(S().scrollTop!==a)rusz()}}
   g.raf=requestAnimationFrame(tik)}
 function koniec(ok){const o=g;if(!o)return;g=null;cancelAnimationFrame(o.raf);o.list.classList.remove('drg');o.el.classList.remove('wez');o.R.forEach(r=>r.x.style.transform='');
-  o.pk.style.marginTop='';if(o.pb){o.pb.classList.remove('cel','przy');if(o.cel)o.cel.classList.remove('nad')}
+  if(o.pb){o.pb.classList.remove('cel');if(o.cel)o.cel.classList.remove('nad')}
   if(!ok)return;if(o.cel)cb.plan(o.i,o.cel.dataset.id);else if(!o.pas&&o.n!==o.i)cb.miejsce(o.i,o.n)}
 export function klockiInit(c){cb=c;
   addEventListener('pointerdown',e=>{const u=e.target.closest&&e.target.closest('.klu');if(!u||e.button)return;if(g)return koniec(0);start(u,e)});

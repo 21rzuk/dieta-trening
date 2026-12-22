@@ -47,12 +47,15 @@ function plakat(x,now,on,cicho){ // on: rozwinięty klocek (jego ciężar stoi n
   const E=x.ex.map(e=>({...e,t:cel(e)})),b=on!=null&&E[on]&&naGryf(E[on])?E[on]:E.find(naGryf),maja=new Set(x.ex.map(e=>nz(e.name)));
   return`<div class="plk${cicho?' cicho':''}"><p class="plt"><i>${tasma(x,now)}</i><span>${cw(x.ex.length)} · ${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12||slowo(x.name)>10?'dl':''}">${lam(x.name)}</h2>`+
     (b?`<div class="szb">${szb(b)}</div>`:'')+
-    `<div class="pls"><button class="btn" data-a="start" data-id="${esc(x.id)}"${x.ex.length?'':' disabled'}>Start</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Name and day: ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div><div class="pll" data-id="${esc(x.id)}">${E.map((e,i)=>klocek(e,i,wiersz(e,e.t),on===i,maja)).join('')}</div><button class="kla" data-a="klAdd">${PLUS}Add exercise</button></div>`}
-function plakatC(now,min){ // basen albo inne cardio: minuty palcem i jeden zapis
-  const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0],n=ch?ch.name:l?l.name:'Swimming',tu=cardios().some(w=>w.date===today());
+    `<div class="pll" data-id="${esc(x.id)}">${E.map((e,i)=>klocek(e,i,wiersz(e,e.t),on===i,maja)).join('')}</div><div class="klx"><button class="kla" data-a="klAdd">${PLUS}Add exercise</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Name and day: ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div></div>`}
+const cardioN=()=>{const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0];return ch?ch.name:l?l.name:'Swimming'};
+function plakatC(now){ // basen albo inne cardio: minuty i zapis są na pulpicie
+  const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0],n=cardioN(),tu=cardios().some(w=>w.date===today());
   return`<div class="plk"><p class="plt"><i>${tu?'Done today':ch&&ch.d===now?'Today':ch?WDL[ch.d]:'Cardio'}</i><span>${l?'recent '+dshort(l.date)+', '+l.min+'\u00a0min'+(l.m?', '+cdist(l):''):'log it afterwards'}</span></p><h2>${esc(n)}</h2>`+
-    `<div class="pls row qa it">${pas('min',min(n),'min')}<button class="btn" data-a="cQuick" data-n="${esc(n)}">Save</button></div><button class="plw" data-a="cardio" data-n="${esc(n)}">Distance, another day or other cardio</button></div>`}
-export function gora(sel,min,gear,on,cicho){ // czarny pas: tytuł, pasek planów i plakat wybranego treningu
+    `<button class="plw" data-a="cardio" data-n="${esc(n)}">Distance, another day or other cardio</button></div>`}
+/* pulpit: wszystko, czego się używa, stoi na dole w zasięgu kciuka (Start albo minuty i zapis, pod nim dni). Trzyma się nad nawigacją, dopóki widać plakat (position:sticky), a przy Progresie i Historii odjeżdża razem z nim. */
+const pulpit=(x,sel,min,dni)=>`<div class="dk">`+(x?`<div class="pls"><button class="btn" data-a="start" data-id="${esc(x.id)}"${x.ex.length?'':' disabled'}>Start</button></div>`:sel==='cardio'?(n=>`<div class="pls row qa it">${pas('min',min(n),'min')}<button class="btn" data-a="cQuick" data-n="${esc(n)}">Save</button></div>`)(cardioN()):`<div class="pls"><button class="btn" data-a="editR">New plan</button><button class="btn b2" data-a="presets">Ready-made plans</button></div>`)+dni+`</div>`;
+export function gora(sel,min,gear,on,cicho){ // czarny pas: tytuł, plakat wybranego treningu i pulpit z paskiem planów
   const rs=plany(),now=new Date().getDay(),ms=new Set(missed().map(x=>x.id)),ch=cHabit(),cd=cardios(),ct=cd.some(w=>w.date===today());
   if(sel!=='cardio'&&!rs.some(x=>x.id===sel))sel=domyslny(rs);
   const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id}" class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${esc(n)}${done?'<span class="vh">, done this week</span>':miss?'<span class="vh">, missed</span>':''}</button>`;
@@ -60,9 +63,9 @@ export function gora(sel,min,gear,on,cicho){ // czarny pas: tytuł, pasek planó
   if(rs.length||cd.length)T.push({w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d===now?'Today':WD[ch.d]:'Cardio',ch?ch.name:'Swimming',ch?doneC():ct,false)});
   const x=rs.find(x=>x.id===sel);
   return`<div class="band tr"><div class="bar"><h1 style="text-align:left;padding-left:4px">Workout</h1>${gear}</div>`+
-    (T.length?`<div class="plb">${T.sort((a,b)=>a.w-b.w).map(t=>t.h).join('')}<button data-a="trPlus" class="pl1" aria-label="Add a plan">${PLUS}</button></div>`:'')+
-    (x?plakat(x,now,on,cicho):sel==='cardio'?plakatC(now,min):`<div class="plk"><h2 class="dl">What's today?</h2><p class="plo">Build your own plan or take a ready-made one. Szlif works out the weights for every next time.</p><div class="pls"><button class="btn" data-a="editR">New plan</button><button class="btn b2" data-a="presets">Ready-made plans</button></div></div>`)+
-    `<div class="plf"><button class="plw" data-a="start">No plan</button>${sel==='cardio'?'':'<button class="plw" data-a="cardio">Swimming or cardio</button>'}</div></div>`}
+    (x?plakat(x,now,on,cicho):sel==='cardio'?plakatC(now):`<div class="plk"><h2 class="dl">What's today?</h2><p class="plo">Build your own plan or take a ready-made one. Szlif works out the weights for every next time.</p></div>`)+
+    `<div class="plf"><button class="plw" data-a="start">No plan</button>${sel==='cardio'?'':'<button class="plw" data-a="cardio">Swimming or cardio</button>'}</div>`+
+    pulpit(x,sel,min,T.length?`<div class="plb">${T.sort((a,b)=>a.w-b.w).map(t=>t.h).join('')}<button data-a="trPlus" class="pl1" aria-label="Add a plan">${PLUS}</button></div>`:'')+`</div>`}
 const doneC=()=>cardios().some(w=>w.date>=monday());
 
 /* ---------- progres: najpierw główne boje ---------- */
@@ -102,3 +105,14 @@ export function historia(){return zPlyt(()=>{const L=wsorted().filter(w=>w.end);
 const MIES=['January','February','March','April','May','June','July','August','September','October','November','December'];
 export function historiaAll(){return zPlyt(()=>{const g={};for(const w of wsorted())if(w.end)(g[w.date.slice(0,7)]??=[]).push(w);
   return Object.entries(g).map(([k,l])=>`<h3 class="fh">${MIES[+k.slice(5)-1]} ${k.slice(0,4)}</h3><div class="card">${l.map(wierszH).join('')}</div>`).join('')})}
+
+/* ---------- plakat przesuwany w bok: następny albo poprzedni dzień, bez sięgania do paska ---------- */
+export function bokInit(wybierz){let g=null;
+  const dni=()=>[...document.querySelectorAll('.plb [data-a=trSel]')],cicho=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('touchstart',e=>{const p=e.target.closest&&e.target.closest('.plk');g=null;if(!p||e.touches.length>1||e.target.closest('.klu,.klp,pas-n'))return;const t=e.touches[0],D=dni(),i=D.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(t.clientX<24||i<0)return;g={p,x:t.clientX,y:t.clientY,i,D,os:0,dx:0}},{passive:true});
+  addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;if(!g.os){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)<1.3*Math.abs(dy)){g=null;return}g.os=1}
+    g.dx=dx;g.n=g.i+(dx<0?1:-1);g.p.style.transform=`translateX(${g.D[g.n]?dx:dx/5}px)`;g.D.forEach((b,k)=>b.classList.toggle('nad',k===g.n&&Math.abs(dx)>=64))},{passive:true});
+  const koniec=ok=>{const o=g;g=null;if(!o||!o.os)return;o.D.forEach(b=>b.classList.remove('nad'));const b=o.D[o.n],s=Math.sign(o.dx);
+    if(!ok||!b||Math.abs(o.dx)<64){o.p.style.transition=cicho()?'':'transform .18s';o.p.style.transform='';return}
+    wybierz(b.dataset.id);const n=document.querySelector('.plk');if(n&&!cicho())n.animate([{transform:`translateX(${-s*innerWidth*.7}px)`},{transform:'none'}],{duration:190,easing:'cubic-bezier(.2,.8,.3,1)'})};
+  addEventListener('touchend',()=>koniec(1));addEventListener('touchcancel',()=>koniec(0))}

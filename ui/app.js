@@ -30,7 +30,7 @@ import {kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ} from './kesy.js?v
 import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.37.0';
 import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.37.0';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const IC={qr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 14v2M14 20h2M19 19h1v1"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor"/></svg>',cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>',clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',ok2:'<svg viewBox="0 0 24 24"><path d="M2 13l4 4 8.5-9M11 16l1.2 1L22 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',sh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
+const IC={qr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 14v2M14 20h2M19 19h1v1"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor"/></svg>',cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>',clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M10.0 5.3L10.2 2.6L13.8 2.6L14.0 5.3L15.3 5.8L17.4 4.1L19.9 6.6L18.2 8.7L18.7 10.0L21.4 10.2L21.4 13.8L18.7 14.0L18.2 15.3L19.9 17.4L17.4 19.9L15.3 18.2L14.0 18.7L13.8 21.4L10.2 21.4L10.0 18.7L8.7 18.2L6.6 19.9L4.1 17.4L5.8 15.3L5.3 14.0L2.6 13.8L2.6 10.2L5.3 10.0L5.8 8.7L4.1 6.6L6.6 4.1L8.7 5.8z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',ok2:'<svg viewBox="0 0 24 24"><path d="M2 13l4 4 8.5-9M11 16l1.2 1L22 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',sh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
 /* ---------- stan i zapis ----------
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
@@ -127,7 +127,7 @@ const close=()=>{if($('#shade').classList.contains('on'))gone();stopScan();PLY.s
 
 /* ---------- widoki ---------- */
 // Na dziś w tytule leży niewidoczne pole daty, więc stuknięcie otwiera kalendarz telefonu; w innym dniu stuknięcie w tytuł wraca do dziś.
-function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="tab" data-t="postep">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1></div>`}
+function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="tab" data-t="postep">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Dziś</button>'}</div>`}
 const gf=g=>String(g<10?r1(g):r(g)).replace('.',','),gst=g=>g<=20?1:g<=60?5:10; // krok gramów: orzechy i oliwa drobniej, mięso i ryż po 10
 const itm=id=>day(cur).items.find(i=>i.id===id);
 function setG(i,g){const o={...i},k=cur;for(const x of['kcal','p','f','c'])i[x]=(o[x]||0)*g/o.g;i.g=g;put('days',k);render();return()=>{Object.assign(i,o);put('days',k);render()}}
@@ -149,19 +149,19 @@ function propozycje(m){const d=day(cur),y=day(shift(cur,-1)),L=tpls(m).map((t,j)
   if(!d.items.length&&y.items.length&&!y.stol)L.push({l:'Cały dzień '+jak(shift(cur,-1)),o:pl(y.items.length,'produkt','produkty','produktów'),kcal:tot(y.items).kcal,a:'data-a="copyDay"'});return L}
 function posilekK(m){const L=day(cur).items.some(i=>i.meal===m)?[]:propozycje(m);
   return`<div class="pls dkm">${L.length?`<div class="dks${L.length>1?' w':''}">${L.map(x=>`<button class="dkp" ${x.a}><small>${esc(x.l)}</small><span>${esc(x.o)}</span><b>${r(x.kcal)}</b></button>`).join('')}</div><button class="ib" data-a="add" data-m="${m}" aria-label="Dodaj coś innego: ${MEALS[m]}">${IC.plus}</button>`:`<button class="btn" data-a="add" data-m="${m}">+ Dodaj</button>`}</div>`}
-function kolejka(){const dz=cur===today(),it=day(cur).items,h=new Date().getHours(),m=dz?poraNa(it,h):Math.max(0,[0,1,2,3].find(m=>!it.some(i=>i.meal===m))??3),Q=[];
-  const mm=/^m\d$/.test(dkS||'')?+dkS[1]:m,P={k:'m'+mm,l:'Posiłek',n:MEALS[mm],c:()=>posilekK(mm)};if(!dz)return[P];
-  const zs=!(swieto(cur)&&day(cur).stol)&&zaleglyStol(cur),w=wagaO();
-  if(zs)Q.push({k:'stol',l:dlabel(zs.k),n:zs.n,c:()=>`<div class="pls"><button class="btn" data-a="stol" data-k="${zs.k}">Co było na talerzu?</button><button class="ib" data-a="stPom" data-k="${zs.k}" aria-label="Pomiń">${IC.x}</button></div>`});
-  const W=w&&{k:'waga',l:'Waga',n:w,c:()=>dkPas('wt',w,'kg',`<button class="btn" data-a="wSame">Zapisz</button>`)};
-  if(W&&h<11)Q.push(W);Q.push(P);Q.push(...trenD());if(W&&h>=11)Q.push(W);
-  if(zkTrwa()){const L=zkWid(),n=L.filter(x=>x.ok).length;Q.push({k:'zak',l:'Zakupy',n:`${n} z ${L.length}`,c:()=>dkBtn('data-a="zak"','Lista zakupów')})}
-  if(revNow())Q.push({k:'cel',l:'Przegląd',n:'Cel',c:()=>dkBtn('data-a="tab" data-t="postep"','Zobacz')});
-  if(kopiaT())Q.push({k:'kopia',l:'Zapas',n:'Kopia',c:()=>`<div class="pls"><button class="btn" data-a="backup">Zrób kopię</button><button class="ib" data-a="nagLater" aria-label="Później">${IC.x}</button></div>`});
-  if(!zkTrwa()&&zakCard())Q.push({k:'zak',l:'Na tydzień',n:'Zakupy',c:()=>dkBtn('data-a="zak"','Ułóż listę zakupów')});
-  return Q}
-function dieta_pulpit(){const Q=kolejka().slice(0,DKN),x=Q.find(q=>q.k===dkS)||Q[0];
-  return`<div class="dk">${x.c()}${cur!==today()?`<div class="plb"><button data-a="today">Wróć do dziś</button></div>`:Q.length>1?`<div class="plb">${Q.map(q=>`<button data-a="dkSel" data-k="${q.k}" aria-pressed="${q===x}"><small>${esc(q.l)}</small>${esc(q.n)}</button>`).join('')}</div>`:''}</div>`}
+function kolejka(){ // posiłki stoją zawsze w tej samej kolejności; wpisany znika, a na jego miejsce wchodzi następna rzecz z listy
+  const dz=cur===today(),it=day(cur).items,h=new Date().getHours(),ma=m=>it.some(i=>i.meal===m),w=dz&&wagaO(),Q=[],R=[];
+  const M=[0,1,2,3].filter(m=>m===3||!ma(m)).map(m=>({k:'m'+m,n:m===3?'Przekąska':MEALS[m],c:()=>posilekK(m)}));if(!dz)return M;
+  const zs=!(swieto(cur)&&day(cur).stol)&&zaleglyStol(cur),W=w&&{k:'waga',n:'Waga',c:()=>dkPas('wt',w,'kg',`<button class="btn" data-a="wSame">Zapisz</button>`)};
+  if(zs)Q.push({k:'stol',n:zs.n,c:()=>`<div class="pls"><button class="btn" data-a="stol" data-k="${zs.k}">Co było na talerzu?</button><button class="ib" data-a="stPom" data-k="${zs.k}" aria-label="Pomiń">${IC.x}</button></div>`});
+  if(W)(h<11?Q:R).push(W);
+  if(zkTrwa()){const L=zkWid(),n=L.filter(x=>x.ok).length;Q.push({k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"',`Lista zakupów · ${n} z ${L.length}`)})}
+  if(kopiaT())(Date.now()-(S.backupAt||0)>14*864e5&&h>=17?Q:R).push({k:'kopia',n:'Kopia',c:()=>`<div class="pls"><button class="btn" data-a="backup">Zrób kopię</button><button class="ib" data-a="nagLater" aria-label="Później">${IC.x}</button></div>`}); // dawno bez kopii: wieczorem, przed resztą
+  if(revNow())R.push({k:'cel',n:'Cel',c:()=>dkBtn('data-a="tab" data-t="postep"','Zobacz przegląd celu')});
+  if(!zkTrwa()&&zakCard())R.push({k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"','Ułóż listę zakupów')});
+  return[...Q,...M,...R].slice(0,DKN)}
+function dieta_pulpit(){const Q=kolejka(),t=cur===today(),m='m'+(t?poraNa(day(cur).items,new Date().getHours()):-1),p=Q[0]&&!/^m/.test(Q[0].k)?Q[0]:Q.find(q=>q.k===m)||Q[0],x=Q.find(q=>q.k===dkS)||p;
+  return`<div class="dk">${x.c()}<div class="plb">${Q.map(q=>`<button data-a="dkSel" data-k="${q.k}" aria-pressed="${q===x}">${esc(q.n)}</button>`).join('')}</div></div>`}
 function saveWt(v){const k=today(),d=day(k,1),o=d.weight;d.weight=v;put('days',k);render();toast('Waga na dziś: '+d1(v)+' kg',()=>{if(o)d.weight=o;else delete d.weight;put('days',k);render()})}
 let cmin=0;const cPrev=n=>(cardios().filter(w=>w.name===n).sort((a,b)=>b.start-a.start)[0]||{min:45}).min;
 const grpOf=i=>{const k=gkey(i),l=day(cur).items.filter(x=>gkey(x)===k);return l.includes(i)?l:[i]};
@@ -180,23 +180,20 @@ function vDieta(){
   const mac=hasK?`${pbar()}<p class="m2">Tłuszcz <b>${r(t.f)}</b>${g.f>0?' / '+g.f:''} g · Węgl. <b>${r(t.c)}</b>${g.c>0?' / '+g.c:''} g</p>`:`${bar('p','Białko',t.p,g.p)}<button class="setg" data-a="setGoal">Ustaw cel</button>`;
   const big=!hasK?`<b class="num">${r(t.kcal)}</b><span>kcal zjedzone</span>`:zone==='pod'?`<b class="num">${r(lo-t.kcal)}</b><span>kcal do celu</span>`:bez?`<b class="ok${sw.r.length>8?' dl':sw.r.length>6?' sr':''}">${sw.r}</b><span>${r(t.kcal)} kcal</span>`:zone==='w'?`<b class="ok">W celu</b><span>${r(t.kcal)} kcal</span>`:`<b class="num">${r(t.kcal-hi)}</b><span>kcal ponad cel</span>`;
   let h=head()+`<div class="sum"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/lo):1)} ${C}"/>`:''}</svg><div>${big}</div></div><div class="mac${hasK?'':' nog'}">${mac}</div></div></div>`;
-  const teraz=(k=>/^m\d$/.test(k)?+k[1]:-1)((kolejka().find(q=>/^m/.test(q.k))||{}).k),puste=[0,1,2].filter(m=>m!==teraz&&!d.items.some(i=>i.meal===m));
   h+=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());
   MEALS.forEach((m,mi)=>{const it=d.items.filter(i=>i.meal===mi);if(!it.length)return; // pusty posiłek nie zajmuje miejsca: czeka na pulpicie
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${r(tot(it).kcal)} kcal</span><button class="ib shp" data-a="add" data-m="${mi}" aria-label="Dopisz: ${m}">${IC.plus}</button></div><div class="card">`+grpd(it).map(g=>przes(esc(g[0].id),rowItem(g))).join('')+`</div></div>`});
-  if(puste.length)h+=`<div class="pst">${puste.map(m=>`<button data-a="dkSel" data-k="m${m}">${MEALS[m]}</button>`).join('')}</div>`;
-  return`<div class="dz">${h}${dieta_pulpit()}</div>`;
+  return`<div class="dz${d.items.length?'':' pusty'}">${h}${dieta_pulpit()}</div>`;
 }
 const kopiaT=()=>{const n=Object.values(S.days).filter(d=>d.items.length).length+Object.values(S.workouts).length;return!(n<5||Date.now()-(S.backupAt||0)<7*864e5||Date.now()<(S.nagAt||0))};
 function nag(){
   if(!kopiaT())return'';
   return`<div class="sec"><div class="card nag">${S.backupAt?'Ostatnia kopia zapasowa ma ponad tydzień.':'Nie masz jeszcze kopii zapasowej.'} Zajmuje kilka sekund i chroni Twoje wpisy.<div class="btns"><button class="btn sec2" data-a="nagLater">Później</button><button class="btn" data-a="backup">Zrób kopię</button></div></div></div>`;
 }
-function trenD(){ // plan z dniem tygodnia równym dzisiejszemu, jeszcze niezrobiony, w wolny dzień zaległy, do tego zwyczajowy basen
-  if(active())return[];const wd=new Date().getDay(),W=Object.values(S.workouts),R=Object.values(S.routines),done=W.filter(w=>w.end&&w.date===today()),ch=cHabit();
+function trenD(){ // czy dziś czeka trening albo basen (kropka przy zakładce Trening): plan z dniem tygodnia równym dzisiejszemu, jeszcze niezrobiony, w wolny dzień zaległy, do tego zwyczajowy basen
+  if(active())return false;const wd=new Date().getDay(),W=Object.values(S.workouts),R=Object.values(S.routines),done=W.filter(w=>w.end&&w.date===today()),ch=cHabit();
   const L=R.filter(x=>x.d===wd&&!done.some(w=>same(w.name,x.name))).map(x=>[x,'Trening']),free=!R.some(x=>x.d===wd)&&!W.some(w=>w.date===today()&&!w.kind)&&!(ch&&ch.d===wd),m=free&&missed()[0];if(m)L.push([m,'Do nadrobienia']);
-  return[...L.map(([x,l])=>({k:'t'+x.id,l,n:x.name,c:()=>dkBtn(`data-a="startT" data-id="${esc(x.id)}"`,'Start')})),
-    ...(ch&&ch.d===wd&&!cardios().some(w=>w.date===today())?[{k:'cardio',l:'Dziś',n:ch.name,c:()=>dkPas('min',cmin||cPrev(ch.name),'min',`<button class="btn" data-a="cQuick" data-n="${esc(ch.name)}">Zapisz</button>`)}]:[])]}
+  return L.length>0||!!(ch&&ch.d===wd&&!cardios().some(w=>w.date===today()))}
 function vTrening(){
   const a=active();if(a)return vWorkout(a);
   const nag1=trainOnly()?nag():''; // kto nie otwiera Diety, przypomnienie o kopii widzi tutaj
@@ -314,13 +311,13 @@ function vPostep(){
   const lastW=wk.length?S.days[wk[wk.length-1]].weight:null,first=wp.length?wp[0].y:null;
   let h=`<div class="band plain"><div class="bar"><h1 style="text-align:left;padding-left:4px">Kalendarz</h1><button class="ib" data-a="settings" aria-label="Ustawienia">${IC.gear}</button></div></div>`;
   h+=revCard(revNow());
-  h+=`<div class="sec"><div class="sh"><h2>Waga</h2><span>${lastW?d1(lastW)+'\u00a0kg'+(wp.length>1?' ('+(lastW-first>0?'+':'')+d1(lastW-first)+'\u00a0kg)':''):''}</span></div><div class="card">${line(wp,v=>d1(v))||`<div class="empty">Zapisz wagę w co najmniej dwóch dniach, a zobaczysz wykres.</div>`}${wBox(day(today()).weight,lastW)}</div></div>`; // waga pierwsza: niżej klawiatura zasłania „Zapisz wagę”, a ekran jest za krótki, żeby przewinąć
-  h+=regular();
+  h+=regular()+`<div class="sec" style="margin-top:12px"><label class="btn sec2 wide inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label></div>`;
+  h+=`<div class="sec"><div class="sh"><h2>Waga</h2><span>${lastW?d1(lastW)+'\u00a0kg'+(wp.length>1?' ('+(lastW-first>0?'+':'')+d1(lastW-first)+'\u00a0kg)':''):''}</span></div><div class="card">${line(wp,v=>d1(v))||`<div class="empty">Zapisz wagę w co najmniej dwóch dniach, a zobaczysz wykres.</div>`}<button class="row addrow" data-a="wagaA">${day(today()).weight?'Popraw dzisiejszą wagę':'Zapisz wagę'}</button></div></div>`;
   return h;
 }
 function render(){
   whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():tab==='trening'?vTrening():vPostep();
-  $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]||tab==='postep'&&t[0]==='dieta'}">${t[2]}${t[1]}</button>`).join('');
+  $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]||tab==='postep'&&t[0]==='dieta'}">${t[2]}${t[1]}${t[0]==='trening'&&tab!=='trening'&&trenD()?'<i class="kr"></i><span class="vh">, czeka na dziś</span>':''}</button>`).join('');
   tick();upBar();PLY.paint($('#v'));
 }
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
@@ -399,7 +396,7 @@ const NWG={
   plyty(){tab='trening';render();if(wsorted().some(w=>w.end&&!w.kind))A.histAll({v:'p'});return'#sheet .alb'},
   pasek(){tab='dieta';cur=today();render();return'#v .dk'},
   sila(){trSel=null;tab='trening';render();return'#v .pg'},
-  liczby(){tab='postep';render();return'#v .wst .nbv'},
+  liczby(){tab='postep';render();A.wagaA();return'#sheet .nbv'},
   sedzia(){SET.trening();return'#sedzK .btn'},
   historia(){SET.dane();return'#sheet [data-a=hsNew]'},
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
@@ -1021,9 +1018,9 @@ const A={
   dkSel(d){dkS=d.k;render()},
   idz(d){cur=d.k;dkS=null;tab='dieta';render();scrollTo(0,0)},
   tab(d){if(tab!==d.t){trSel=null;dkS=null}else if(d.t==='dieta'&&cur!==today())cur=today();tab=d.t;render();scrollTo(0,0)},
-  day(d){cur=shift(cur,+d.n);render()},
+  day(d){dkS=null;cur=shift(cur,+d.n);render()},
   close,
-  today(){if(cur!==today()){cur=today();render()}else if(!coarse())try{$('#dzien').showPicker()}catch(_){}}, // telefon otwiera kalendarz sam, komputer dopiero na prośbę
+  today(){dkS=null;cur=today();tab='dieta';render()}, // telefon otwiera kalendarz sam, komputer dopiero na prośbę
   add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];KA=null;if(!d.keep)adl=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj kod, paragon, etykietę</button>${aiCfg().key&&!NATIVE?'<button class="btn sec2" data-a="ai">Zdjęcie lub opis</button>':''}</div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">Własny produkt</button></div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
   pick(d){portion({...(d.o?oncand:cand)[+d.i]})},
   quick(d,el){const f=cand[+d.i];if(!f)return;if(parItem)return parPick(f);if(swapItem)return doSwap(swapItem,f);const g=f.g||100,dd=day(cur,1); // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
@@ -1320,7 +1317,8 @@ const A={
   restAdd(){if(restEnd<Date.now()){restEnd=Date.now();restLen=0}restEnd+=30000;restLen+=30000;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);tick()},
   restSkip(){restEnd=0;lsSet('fit.rest',0);tick();wake(false)},
   // postęp i ustawienia
-  saveW(d){const v=d&&d.ok?+d.ok:num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');const lw=oddBw(v);if(lw&&!(d&&d.ok))return askBw(v,lw);if(d&&d.ok)close();day(today(),1).weight=v;put('days',today());render();toast('Waga zapisana')},
+  wagaA(){const w=day(today()).weight;sheet('Waga dziś',wBox(w,lastW()))},
+  saveW(d){const v=d&&d.ok?+d.ok:num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');const lw=oddBw(v);if(lw&&!(d&&d.ok))return askBw(v,lw);close();saveWt(v)},
   uwZap(){const v=$('#uwadr').value.trim().split(/[?#]/)[0];if(v&&!uwOk(v))return toast('Wklej cały adres, od https://claude.ai/');lsSet('fit.uwagi',v);toast(v?'Adres zapisany':'Adres usunięty');A.settings()},
   nowe(d){for(const x of nowsze(nwOd))if(nwMa(x)&&!nwS.includes(x))nwS.push(x);nwOk();render();
     sheet('Co nowego',nwSek('Nowe',nwS.length<7?nwS:[])+GRUPY.map(([g,t])=>nwSek(t,nwGr(g),g)).join('')+'<p class="cap" style="padding-left:0">Ta lista jest zawsze w Ustawieniach.</p>','',d&&d.u?'':null,'nws')},
@@ -1538,7 +1536,7 @@ document.addEventListener('change',e=>{
   if(t.dataset.f){const w=active(),e=+t.dataset.e,s=+t.dataset.s,f=t.dataset.f;
     if(w&&w.ex[e]&&w.ex[e].sets[s]&&w.ex[e].sets[s].done&&setBad(e,s)){setVal(w,e,s,f,(t.dataset.was||'').replace(',','.'));t.removeAttribute('aria-invalid')} // zrobiona seria jest już zapisem: wraca poprzednia liczba
     t.dataset.was=t.value;if(w)put('workouts',w.id)}
-  else if(t.id==='dzien'){if(/^20\d\d-\d\d-\d\d$/.test(t.value)){cur=t.value;t.blur();render()}}
+  else if(t.id==='dzien'){if(/^20\d\d-\d\d-\d\d$/.test(t.value)){t.blur();A.idz({k:t.value})}}
   else if(t.id==='hsf'){const f=t.files&&t.files[0];t.value='';if(f)f.arrayBuffer().then(hsPlik)}
   else if(t.id==='etf'||t.id==='etg'){const f=t.files&&t.files[0];t.value='';if(f)etyFoto(f)}
   else if(t.id==='prf'){const f=t.files&&t.files[0];t.value='';if(f)parPhoto(f)}
@@ -1557,7 +1555,7 @@ pasInit({
     save(el,v){const i=itm(el.dataset.id),u=setG(i,v),s=inSh(el);toast(short(i.name)+': '+gf(v)+' g',()=>{u();if(s&&el.isConnected){el.querySelector('b').textContent=gf(i.g);const b=el.parentNode.querySelector('.kc');if(b)b.textContent=r(i.kcal)}})},
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id});const g=$('#g');if(g)pisz(g,1);gone(x,y)}}, // od razu klawiatura; ten dotyk nie przechodzi przez click, stąd gone
   zd:{u:'g',min:1,max:2000,st:gst,val:el=>zd[+el.dataset.j].g,name:el=>short(zd[+el.dataset.j].name),side:(el,v)=>r(zd[+el.dataset.j].kcal*v/100)+' kcal',live(el,v){el.parentNode.querySelector('.kc').textContent=r(zd[+el.dataset.j].kcal*v/100)},save(el,v){Object.assign(zd[+el.dataset.j],{g:v,ch:1});$('#zdl').innerHTML=zdHtml()}},
-  wt:{u:'kg',min:20,max:400,st:()=>.1,val:()=>lastW(),name:()=>'Waga dziś',side:(el,v)=>wDif(v),save(el,v){saveWt(v)},tap(el,x,y){if(fresh(el))return;tab='postep';render();const w=$('#wt');if(w){w.scrollIntoView({block:'center'});w.focus()}gone(x,y)}},
+  wt:{u:'kg',min:20,max:400,st:()=>.1,val:()=>lastW(),name:()=>'Waga dziś',side:(el,v)=>wDif(v),save(el,v){saveWt(v)},tap(el,x,y){if(fresh(el))return;A.wagaA();const w=$('#wt');if(w)w.focus();gone(x,y)}},
   nb:{of(el){const id=el.dataset.t,c=NB[id],i=$('#'+id),was=i.value,b=num(was)>0?num(was):nbStart(id); // duża liczba z − i +
     return{u:el.dataset.u,min:c.min,max:c.max,st:v=>nbSt(c,v),val:()=>b,name:()=>el.dataset.l,side:(_,v)=>id==='g'?r(pick.f.kcal*v/100*(pick.n||1))+' kcal':id==='eg'?r(num($('#ek').value)*v/100)+' kcal':id==='wt'&&lastW()?wDif(v):id==='pod'?r(tot(podO.it).kcal*v/100)+' kcal':'',live(_,v){i.value=v===b?was:nbFmt(id,v);nbSync(i)},save(){},tap(_,x,y){if(!fresh(el)){pisz(i,1);gone(x,y)}}}}},
   ew:{of(el){const f=el.dataset.f,w=f.endsWith('w'),i=$(`input[data-ew="${f}"]`),was=i.value,b=num(was);
@@ -1580,6 +1578,11 @@ pasInit({
   min:{u:'min',min:5,max:600,st:()=>5,val:el=>+el.querySelector('b').textContent,name:()=>'Czas',save(el,v){cmin=v;render()},tap(el,x,y){if(fresh(el))return;A.cardio({n:(cHabit()||{}).name});gone(x,y)}} // stuknięcie w minuty: cały arkusz, z dystansem
 });
 TR.bokInit(id=>{gone();A.trSel({id})});
+{let g=null; // czarny pas Diety przesunięty w bok: dzień wcześniej albo później
+  addEventListener('touchstart',e=>{const b=e.target.closest&&e.target.closest('.di'),t=e.touches[0];g=b&&e.touches.length===1&&t.clientX>=24?{b,x:t.clientX,y:t.clientY,dx:0,os:0}:null},{passive:true});
+  addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;if(!g.os){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)<1.3*Math.abs(dy)){g=null;return}g.os=1}g.dx=dx;for(const c of g.b.children)c.style.transform=`translateX(${dx}px)`},{passive:true});
+  const k=ok=>{const o=g;g=null;if(!o||!o.os)return;if(ok&&Math.abs(o.dx)>=64){gone();A.day({n:o.dx<0?1:-1});const n=$('.di');if(n&&calm()!=='auto')for(const c of n.children)c.animate([{transform:`translateX(${-Math.sign(o.dx)*innerWidth*.7}px)`},{transform:'none'}],{duration:190,easing:'cubic-bezier(.2,.8,.3,1)'})}else for(const c of o.b.children){c.style.transition='transform .18s';c.style.transform=''}};
+  addEventListener('touchend',()=>k(1));addEventListener('touchcancel',()=>k(0))}
 klockiInit({
   miejsce(a,b){const x=S.routines[plId()];if(!x)return;const[e]=x.ex.splice(a,1);x.ex.splice(b,0,e);klI=null;klZap(x)},
   plan(i,id){const x=S.routines[plId()],y=S.routines[id];if(!x||!y)return;const e=x.ex[i];if(y.ex.some(z=>same(z.name,e.name)))return toast(label(e.name)+' już jest w „'+y.name+'”');

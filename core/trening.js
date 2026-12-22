@@ -124,7 +124,11 @@ export function cHabit(){ // dzień tygodnia, w który zwykle jest cardio (ostat
   const c={},n={};for(const w of cardios().sort((a,b)=>a.start-b.start))if(w.date>=shift(today(),-42)){const d=pd(w.date).getDay();c[d]=(c[d]||0)+1;n[d]=w.name}
   const b=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return b?{d:+b[0],name:n[b[0]]}:null}
 export const doneWk=name=>Object.values(S.workouts).some(w=>w.end&&w.date>=monday()&&same(w.name,name));
-export const tuz=(name,d)=>{const s=Object.values(S.routines).filter(x=>same(x.name,name)).length>1?d:shift(d,-3);return Object.values(S.workouts).some(w=>w.end&&!w.kind&&w.date>=s&&w.date<=d&&same(w.name,name))}; // termin planu już załatwiony: zrobiony tego dnia albo do 3 dni wcześniej (kilka planów o tej samej nazwie: tylko tego dnia)
+/* Termin planu już załatwiony: zrobiony tego dnia albo do 3 dni wcześniej (kilka planów o tej samej nazwie: tylko tego dnia). Trening 2–3 dni przed terminem, gdy poprzedni termin
+   przepadł, to odrobiona zaległość, więc ten termin zostaje. Dzień przed terminem liczy się zawsze, bo tego samego treningu nie robi się dzień po dniu. */
+export const tuz=(name,d)=>{const R=Object.values(S.routines).filter(x=>same(x.name,name)),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date<=d&&same(w.name,name)).map(w=>w.date).sort(),e=W[W.length-1];
+  if(e===d)return true;if(!e||R.length>1||e<shift(d,-3))return false;if(e===shift(d,-1))return true;
+  const c=(R[0]||{}).c,byl=c?c<=shift(d,-7):W.length>1;return!byl||W.some(x=>x<e&&x>=shift(d,-10))};
 export function missed(){ // plany do nadrobienia w tym tygodniu, najświeższy pierwszy; plan dodany w tym tygodniu (c, data dodania) liczy się od następnego
   const p=(new Date().getDay()+6)%7,m=monday(),g=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date>=m);
   return Object.values(S.routines).filter(x=>x.d!=null&&!(x.c>=m)&&(x.d+6)%7<p&&!g.some(w=>same(w.name,x.name)||w.date===shift(m,(x.d+6)%7))&&!tuz(x.name,shift(m,(x.d+6)%7))).sort((a,b)=>(b.d+6)%7-(a.d+6)%7||(a.o||0)-(b.o||0))}

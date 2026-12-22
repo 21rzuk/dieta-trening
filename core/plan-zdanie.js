@@ -2,7 +2,7 @@
    planZ(tekst) = {dni:[{name,wd,ex:[{name,raw,own,sure,alt,s,r,czas}]}],pom:[pominięte wiersze]}.
    Kolejność: czyszczenie i podział na wiersze, liczby i wzory serii, potem jeden przebieg po słowach: nazwa zbiera słowa, a wzór trafia do nazwy
    przed nim („ława 4x6”) albo po nim („cztery serie podciągania”). Czego nie ma w bibliotece, zostaje pod własną nazwą (own), a zgadnięte ma sure:false. */
-import {nz} from './util.js?v=1.25.8';
+import {nz} from './util.js?v=1.27.0';
 
 /* ---------- nazwa ćwiczenia ---------- */
 const HAN=/hantl|hantel|hanlt|sztangiel|\bdb\b|dumbbel/,SZT=/sztang(?!iel)|gryf|barbell|laman|\bez\b/,WYC=/wyciag|\blin(k|a|e|y|ie)|\bbram|cable|kabl|sznur/,MAS=/maszyn|machine|atlas|smith|hammer strength/,SKO=/skos|incline|dodatni/;
@@ -11,7 +11,7 @@ const N={lawa:'Wyciskanie sztangi na ławce',lawaH:'Wyciskanie hantli na ławce'
   siad:'Przysiad ze sztangą',suw:'Wypychanie na suwnicy',bul:'Przysiad bułgarski',pros:'Prostowanie nóg siedząc',rdl:'Martwy ciąg rumuński',mc:'Martwy ciąg',hip:'Hip thrust',ugi:'Uginanie nóg leżąc',bi:'Uginanie ramion ze sztangą',biH:'Uginanie ramion z hantlami',mlot:'Uginanie młotkowe',biS:'Uginanie hantli na skosie',mod:'Uginanie na modlitewniku',
   tr:'Prostowanie ramion na wyciągu',trL:'Prostowanie ramion z linkami',trG:'Prostowanie ramion nad głową',fr:'Wyciskanie francuskie',all:'Allahy',nogZ:'Unoszenie nóg w zwisie',plank:'Plank',lyd:'Wspięcia na palce'};
 /* [nazwa, pewność, inne możliwości]; null: nie ma jej w bibliotece */
-function ktore(t){
+export function ktore(t){
   const h=re=>re.test(t),y=(k,...alt)=>({n:N[k],sure:!alt.length,alt:alt.map(a=>N[a])});
   if(h(/face|fejs|fej?s ?pul|przyciag.*(twarz|uszu)/))return y('face');
   if(h(/plank|desk[aie]/)&&!h(/bok|bocz|side/))return y('plank');

@@ -3,7 +3,7 @@
    przy wczytaniu na angielskie, a przed powrotem do polskiej na polskie. Własne nazwy użytkownika zostają bez zmian.
    Listy par nazw są w nazwy.js (generowane). Wzorce w core/foods.js i core/trening.js są pisane pod polskie nazwy, dlatego sprawdzają
    polski odpowiednik: plFood(nazwa) i plEx(nazwa). */
-import {CW,PLANY,JEDZENIE,SPOSOBY,DLACZEGO,CEL} from './nazwy.js?v=1.25.8';
+import {CW,PLANY,JEDZENIE,SPOSOBY,DLACZEGO,CEL} from './nazwy.js?v=1.27.0';
 export const LANG='en',INNY='pl',DRUGI='../';
 try{localStorage.setItem('fit.lang','en')}catch(e){} // od teraz ikona aplikacji otwiera wersję angielską (index.html)
 const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l').trim(); // jak nz w util.js
@@ -27,8 +27,9 @@ function zmien(o,M){if(!o||typeof o!=='object')return o;
     const q='k:'+nz(n).replace(/\s+/g,' ');x.name=n;if(q===k)continue;const old=o.bought[q];if(!old||(x.u||0)>=(old.u||0)){o.bought[q]=x;x.id=q}delete o.bought[k]}
   for(const x of obj(o.routines)){x.name=zam(M.pl,x.name);if(Array.isArray(x.ex))for(const e of x.ex)if(e)e.name=zam(M.cw,e.name)}
   for(const w of obj(o.workouts)){w.name=zam(M.pl,w.name);if(Array.isArray(w.ex))for(const e of w.ex)if(e){e.name=zam(M.cw,e.name);if(e.note)e.note=nota(e.note,M)}}
-  const g=o.settings;if(g&&typeof g==='object'){for(const k of['exn','rx','stp','hold','rf'])klucze(g[k],M.cw);klucze(g.prep,M.je);for(const p of obj(g.prep))if(p.m)p.m=zam(M.sp,p.m)}
+  const g=o.settings;if(g&&typeof g==='object'){for(const k of['exn','rx','stp','hold','rf'])klucze(g[k],M.cw);klucze(g.prep,M.je);if(g.imN&&typeof g.imN==='object')for(const k of Object.keys(g.imN))g.imN[k]=zam(M.cw,g.imN[k]);for(const p of obj(g.prep))if(p.m)p.m=zam(M.sp,p.m)}
   return o}
+export const enEx=n=>zam(NAEN.cw,n); // polska nazwa ćwiczenia z naszych list -> angielska
 export const wJezyku=o=>zmien(o,NAEN);
 export const naDrugi=o=>{try{localStorage.setItem('fit.lang','pl')}catch(e){}return zmien(o,NAPL)};
 // Polski odpowiednik nazwy dla wzorców. Nazw spoza list (wpisane ręcznie, z bazy sklepowej) dotyczą słowa kluczowe.

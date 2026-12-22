@@ -5,6 +5,7 @@
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Postęp'],['ustaw','Ustawienia']];
 const WSPOLNE=[
   {v:'1.35.0',k:'sedzia',g:'trening',t:'Sędzia: aparat liczy powtórzenia',o:'Próbna wersja, do włączenia. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.',w:'Ustawienia › Trening, potem ⋯ przy ćwiczeniu'},
+  {v:'1.33.0',k:'ruchomy',g:'trening',t:'Plan zmieniany palcem',o:'Stuknij ćwiczenie i zmień serie, powtórzenia albo ciężar. Za kropki po lewej przeciągniesz je wyżej, niżej albo na inny dzień.',w:'Trening › ćwiczenie w planie',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.31.0',k:'palec',g:'dieta',t:'Zjedz palcem',o:'Zamiast wpisywać porcję, zjedz ją z ekranu: kawałek pizzy, pół szklanki mleka, trzy jajka.',w:'Dodaj › dowolny produkt'},
   {v:'1.30.0',k:'trening',g:'trening',t:'Trening od nowa',o:'Najbliższy trening z ciężarami na dziś, progres od głównych bojów i zwykła lista treningów.',w:'Trening',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.28.0',k:'etykieta',g:'dieta',t:'Własny produkt ze zdjęcia etykiety',o:'Zdjęcie tabeli z opakowania, a kalorie i makro przepisują się same.',w:'Dodaj › Skanuj › Etykieta'},

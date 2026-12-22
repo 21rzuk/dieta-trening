@@ -80,8 +80,13 @@ export function warm(n,w){ // tekst pod ćwiczeniem: rozgrzewka (50%, 70%, 85% w
   const sd=(w-20)/2,pp=plates(sd),side='Per side of the bar: '+kg(sd)+'\u00a0kg'+(pp&&pp!==kg(sd)?' ('+pp.replace(/ /g,'\u00a0')+')':'')+'.';if(!MAIN.test(n)||w<40)return side;
   const L=[['empty bar',10]];let p=20;for(const[f,rp]of[[.5,5],[.7,3],[.85,2]]){const x=fl(w*f,2.5);if(x>p&&x<w){L.push([kg(x),rp]);p=x}}
   return'Warm-up: '+L.map(([a,b])=>a+'\u00a0×\u00a0'+b).join(', ')+'. '+side}
-export function mkEx(name,n,reps){ // ćwiczenie do treningu: cel na dziś liczy silnik progresu (nextT); bez historii dół zakresu i pusty ciężar
-  const{lo,hi}=range(reps),t=hi>0?nextT(name,lo,hi):null;
+/* Cel klocka z planu. Ciężar ustawiony ręką (kg) obowiązuje na najbliższy raz: kd to data ostatniego treningu z tym ćwiczeniem w chwili zmiany,
+   więc po następnym treningu liczy znowu silnik, już od nowego wyniku. */
+export const kdOf=name=>(sessions(name)[0]||{}).date||'';
+export function cel(e){const{lo,hi}=range(e.reps),t=hi>0?nextT(e.name,lo,hi):null;
+  return e.kg==null||(e.kd||'')!==kdOf(e.name)||t&&Math.abs(t.w-e.kg)<1e-6?t:{...(t||{L:null}),w:e.kg,r:t&&t.why!=='nowy'&&e.kg<t.w?t.r:lo||1,why:'reczny'}}
+export function mkEx(name,n,reps,e){ // ćwiczenie do treningu: cel na dziś liczy silnik progresu (nextT); bez historii dół zakresu i pusty ciężar
+  const{lo,hi}=range(reps),t=e?cel(e):hi>0?nextT(name,lo,hi):null;
   return{name,goal:goalTxt(n,reps),reps:String(reps),...(t?{note:'Goal today: '+tgo(name,t)+', '+WHY[t.why],tw:t.w,tr:t.r,why:t.why}:{}),
     sets:[...Array(n)].map(()=>({w:t&&t.w>0?kg(t.w):'',r:t?(t.why==='nowy'?'':t.r):(lo||''),done:false}))}} // nowy ciężar: powtórzenia wpisuje się po serii
 export const exNote=n=>((S.settings.exn||{})[nz(n)]||''); // stała notatka do ćwiczenia, np. ustawienie maszyny albo chwyt
@@ -174,7 +179,7 @@ export function plan12(name,lo,hi){ // rozpiska na 12 tygodni; po nowym ciężar
   return{...t,out};
 }
 const preg=()=>((S.settings&&S.settings.prof)||{}).preg===1; // ciąża: cele treningowe bez dokładania ciężaru
-export const WHY={ciaza:'same weight during pregnancy, nothing is added automatically',trzymaj:'you are holding the weight (⋯ menu of the exercise), so no added kilograms',odbudowa:'you are getting back in shape, so more weight',powt:'one more rep',ciezar:'all reps done, so more weight',nowy:'the new weight is a big jump, so any result is good, then one more rep each week',lzej:'goal missed twice in a row, so a lighter week',jakost:'it didn\'t work out twice, so the goal is your last result',powrot:'after the lighter week you go back to the weight you had before it',znowu:'it didn\'t work out last time, so the same goal again',zakres:'weight converted to the reps in your plan',przerwa:'after a longer break you start lighter',trudniej:'top of the range, so slow the reps down or pick a harder version'};
+export const WHY={reczny:'weight set by you',ciaza:'same weight during pregnancy, nothing is added automatically',trzymaj:'you are holding the weight (⋯ menu of the exercise), so no added kilograms',odbudowa:'you are getting back in shape, so more weight',powt:'one more rep',ciezar:'all reps done, so more weight',nowy:'the new weight is a big jump, so any result is good, then one more rep each week',lzej:'goal missed twice in a row, so a lighter week',jakost:'it didn\'t work out twice, so the goal is your last result',powrot:'after the lighter week you go back to the weight you had before it',znowu:'it didn\'t work out last time, so the same goal again',zakres:'weight converted to the reps in your plan',przerwa:'after a longer break you start lighter',trudniej:'top of the range, so slow the reps down or pick a harder version'};
 export function routineEx(from){ // ćwiczenia z planów, w kolejności dni tygodnia (od dnia from, gdy podany), bez powtórek
   const wk=x=>x.d==null?9:from!=null?(x.d-from+7)%7:(x.d+6)%7,seen=new Set,out=[];
   for(const x of Object.values(S.routines).sort((a,b)=>wk(a)-wk(b)||(a.o||0)-(b.o||0)))for(const e of x.ex){const k=e.name.trim().toLowerCase();if(!seen.has(k)){seen.add(k);out.push({...range(e.reps),name:e.name,sets:e.sets,day:x.name})}}

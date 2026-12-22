@@ -1840,7 +1840,8 @@
   "Mam swoją liczbę": "I have my own number",
   "Płeć, tylko do wzoru": "Sex, for the formula only",
   "Podaj jeszcze:": "Still needed:",
-  "Zapisano. Bez celu kalorii, dziennik i trening działają normalnie": "Saved. No calorie goal, the diary and training work as usual"
+  "Zapisano. Bez celu kalorii, dziennik i trening działają normalnie": "Saved. No calorie goal, the diary and training work as usual",
+  "cel (np. schudnąć)": "goal (e.g. lose fat)"
  },
  "bez": [
   "Good Lood",
@@ -2954,7 +2955,8 @@
   "#obk",
   "#obs",
   "#obz",
-  "data-demo=\"1\""
+  "data-demo=\"1\"",
+  "age"
  ],
  "porcje": {
   "szklanka": "cup",

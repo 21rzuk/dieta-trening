@@ -20,13 +20,9 @@ async function przebieg(b,ios){const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+
   // porcja
   await tap('#v [data-a=editItem]');await wait(350);const t=await pull(nb('g'),K(3),0,{czyt:1,shot:'1-porcja'});ok(/180 g/.test(t)&&/115 kcal/.test(t)&&await val('#g')==='180'&&(await p.textContent('#pk'))==='115 kcal','porcja palcem: 150 → 180 g, kalorie liczą się pod palcem („'+t+'”)');
   await pull(nb('g'),K(-2),0,{anuluj:1});ok(await val('#g')==='180','przerwany gest (np. powiadomienie) oddaje poprzednią liczbę');
-  await tap('[data-a=nstep][data-t=g][data-n="1"]');const g1=await val('#g');await p.fill('#g','21');await tap('[data-a=nstep][data-t=g][data-n="-1"]');const g2=await val('#g');await tap('[data-a=nstep][data-t=g][data-n="-1"]');ok(g1==='190'&&g2==='20'&&await val('#g')==='19','− i +: co 10 g, a przy małych porcjach co 1 g ('+[g1,g2,await val('#g')]+')');
+  await pull(nb('g'),K(1));const g1=await val('#g');await p.fill('#g','15');await pull(nb('g'),K(-1));ok(g1==='190'&&await val('#g')==='14','w arkuszu palec dalej idzie co 10 g, a przy małych porcjach co 1 g ('+[g1,await val('#g')]+')');
   await stuk(nb('g'));ok(await p.evaluate(()=>document.activeElement.id==='g'&&document.activeElement.selectionEnd-document.activeElement.selectionStart===2),'stuknięcie w liczbę: klawiatura i zaznaczona stara wartość');await p.keyboard.type('82,5');await p.evaluate(()=>document.activeElement.blur());
   await tap('[data-a=savePortion]');await wait();ok((await st()).days[D(0)].items[0].g===82.5,'wpisana ręcznie 82,5 g zapisuje się bez zaokrąglenia');
-  // przygotowanie z przycisków
-  await tap('#v [data-a=editItem]');await wait(300);await tap('#sheet [data-a=prepEdit]');await tap('[data-a=pmeth][data-n=Patelnia]');await tap('[data-a=prepSet][data-v="średni ogień"]');await tap('[data-a=prepSet][data-v="15 min"]');await tap('[data-a=pmeth][data-n=Mikrofala]');
-  ok(await p.locator('[data-a=prepSet][data-v="800 W"]').count()===1&&await p.locator('[data-a=prepSet][data-v="30 s"]').count()===1,'przygotowanie: mikrofala podpowiada waty i sekundy');await tap('[data-a=prepSet][data-v="800 W"]');await tap('[data-a=prepSet][data-v="2 min"]');await shot('2-przygotowanie');await tap('[data-a=prepSave]');
-  ok(/Mikrofala · 800 W · 2 min/.test(await p.textContent('#sheet .prep')),'sposób przygotowania bez pisania');await shut();
   // basen i cardio
   await tap('#nav [data-t=trening]');await tap('[data-a=cardio]');await wait(300);await pull(nb('cmin'),K(3));ok(await val('#cmin')==='60','minuty basenu palcem: 45 → 60');
   await pull(nb('cdist'),K(1));ok(await val('#cdist')==='1250','pusty dystans: palec zaczyna od ostatniego (1200 m) i idzie co 50 m');await tap('[data-a=cdSet] >> nth=0');const a=await p.getAttribute('[data-a=cdSet] >> nth=0','aria-pressed'),d1=await val('#cdist');await wait(300);await tap('[data-a=cdSet] >> nth=0');

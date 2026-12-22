@@ -126,12 +126,6 @@ await p.click('#nav [data-t=trening]');await p.click('[data-a=start][data-id]');
 ok(await at()==='0:2'&&await p.evaluate(()=>document.activeElement.dataset.f+document.activeElement.dataset.s)==='r2'&&!await p.locator('.wh,.whh').count(),'bez dotyku: kliknięcie w kafelek, a potem w pole, bez kół');
 await p.keyboard.type('7');ok(await col('r',0)==='5 5 7 5'&&await col('w',0)==='50 50 50 50','wpisywanie z klawiatury bez zmian');
 await p.click('.exz[data-e="2"]');await p.click('[data-a=tick][data-e="2"][data-s="0"]');ok((await p.locator('#toast').textContent()).startsWith('Wpisz ciężar (0'),'bez kilogramów: „Wpisz ciężar”');await ctx.close()}
-// 4. suwaki przy liczeniu celu: palec łapie cały pasek, stuknięcie obok kółka to jeden krok, a przewijanie w pionie nic nie zmienia
-{const{ctx,p,swipe}=await open(null);
-await p.locator('#sheet .btn').first().tap();await p.waitForTimeout(250);await p.locator('#sheet [data-a]',{hasText:/masę|budować|utrzym/i}).first().tap().catch(()=>{});await p.waitForTimeout(250);
-const g=async()=>p.locator('#obhr').evaluate(i=>{const r=i.getBoundingClientRect();return{v:+i.value,l:r.left,r:r.right,y:r.top+r.height/2,w:r.width}});
-if(await p.locator('#obhr').count()){await p.locator('#obhr').scrollIntoViewIfNeeded();let a=await g();await swipe(a.l+a.w*.8,a.y,a.l+a.w*.8-70,a.y);let c=await g();ok(c.v<a.v-8&&c.v>a.v-22&&await p.inputValue('#obh')===String(c.v),`wzrost: przeciągnięcie z dowolnego miejsca (${a.v} na ${c.v} cm)`);
-  await p.touchscreen.tap(c.r-8,c.y);ok((await g()).v===c.v+1,'wzrost: stuknięcie obok kółka to 1 cm');c=await g();const s0=await p.locator('#sheet').evaluate(e=>e.scrollTop);await swipe(c.l+c.w*.3,c.y,c.l+c.w*.3+6,c.y+(s0>60?160:-160));ok((await g()).v===c.v,'wzrost: przewijanie palcem po suwaku nic nie zmienia')}else ok(false,'nie widać suwaka wzrostu w powitaniu');await ctx.close()}
 ok(!errs.length,'brak błędów w konsoli '+errs.join(' | '));
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.log('CRASH '+e.message);process.exit(1)});
 function num(v){return parseFloat(String(v??'').replace(',','.'))||0}

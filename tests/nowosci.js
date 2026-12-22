@@ -36,7 +36,7 @@ let q=await otworz(dane(),STARA);
 for(const x of['dieta','trening','postep']){await q.zak(x);ok(!/co nowego/i.test(await q.tx('#v')),x+': bez reklamy nowości')}
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');const grupy=async z=>z.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent));
 const G=g=>NOWE.filter(x=>x.g===g).length,widac=['dieta','trening','postep','ustaw'].reduce((a,g)=>a+(G(g)<5?G(g):3),0);
-ok((await grupy(q)).join()==='Dieta,Trening,Postęp,Ustawienia'&&await q.n('#sheet div.row')===widac&&widac<NOWE.length,`Ustawienia → „Co nowego”: lista według miejsc, w dużych grupach trzy najnowsze (${widac} z ${NOWE.length})`);
+ok((await grupy(q)).join()==='Dieta,Trening,Kalendarz,Ustawienia'&&await q.n('#sheet div.row')===widac&&widac<NOWE.length,`Ustawienia → „Co nowego”: lista według miejsc, w dużych grupach trzy najnowsze (${widac} z ${NOWE.length})`);
 await rozwin(q);ok(await q.n('#sheet div.row')===NOWE.length&&await q.n('#sheet [data-a=nwSt]')===0&&await q.p.evaluate(()=>document.querySelector('#sheet').scrollTop)>0,'„Starsze” dokłada resztę na miejscu, a lista nie skacze na górę');
 await q.tap('#sheet .top [data-a=settings]');ok(await q.n('#sheet .row[data-a=nowe]')===1,'strzałka wraca z listy do Ustawień');
 await q.ctx.close();

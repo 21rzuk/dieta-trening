@@ -2,19 +2,19 @@
    Przy każdej wersji, w której ktoś zobaczy coś nowego, dopisz tu wiersz (same poprawki błędów go nie potrzebują).
    v: wersja, k: klucz (dokąd prowadzi „Pokaż”, mówi NWG w ui/app.js; bez wpisu w NWG nie ma przycisku), g: grupa na liście,
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
-export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Progress'],['ustaw','Settings']];
+export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Calendar'],['ustaw','Settings']];
 const WSPOLNE=[
   {v:'1.37.0',k:'sedzia',g:'trening',t:'The Ref: your camera counts reps',o:'Trial version, off until you turn it on. Prop up your phone and do a set. It counts by itself, ignores half reps and logs the result.',w:'Settings › Workout, then ⋯ next to an exercise'},
   {v:'1.36.0',k:'kciuk',g:'trening',t:'Workout under your thumb',o:'Days and Start are at the bottom. During a workout so are weight, reps and the check, always in the same spot. Swipe the poster sideways to change the day.',w:'Workout › bar at the bottom',b:'It shows up once you finish the current workout'},
   {v:'1.35.0',k:'pasek',g:'dieta',t:'Fewer cards above breakfast',o:'Weight, workout and swimming share one strip. Tick to save, slide sideways to change the number. The backup reminder is below your meals.',w:'Food › above breakfast',b:'The strip appears when there is something to log today'},
-  {v:'1.35.0',k:'sila',g:'postep',t:'Strength now lives in Training',o:'Your results and the 12-week plan are in one place. Progress keeps the calendar and your weight.',w:'Training › Progress',b:'This appears after your first workout from a plan'},
+  {v:'1.35.0',k:'sila',g:'postep',t:'Strength now lives in Training',o:'Your results and the 12-week plan are in one place. The calendar and your weight are under the date at the top of Diet.',w:'Training › Progress',b:'This appears after your first workout from a plan'},
   {v:'1.34.0',k:'podaj',g:'trening',t:'Share a plan or a meal with a code',o:'You show a code, the other person points their camera at it and has the whole plan or the same lunch.',w:'Workout › ⋯ next to a plan › Share plan, and a meal: Add › Scan › Barcode'},
   {v:'1.33.0',k:'ruchomy',g:'trening',t:'Change your plan by touch',o:'Tap an exercise to change its sets, reps or weight. Drag it by the dots on the left to reorder it or move it to another day.',w:'Workout › an exercise in your plan',b:'It shows up once you finish the current workout'},
   {v:'1.31.0',k:'palec',g:'dieta',t:'Eat it with your finger',o:'Instead of typing a portion, eat it off the screen: a slice of pizza, half a glass of milk, three eggs.',w:'Add › any food'},
   {v:'1.30.0',k:'trening',g:'trening',t:'A new Training screen',o:'Your next workout with today\'s weights, progress starting from the main lifts, and a plain workout list.',w:'Workout',b:'It shows up once you finish the current workout'},
   {v:'1.28.0',k:'etykieta',g:'dieta',t:'Your own food from a label photo',o:'Take a photo of the nutrition table, and the calories and macros fill themselves in.',w:'Add › Scan › Label'},
   {v:'1.27.0',k:'historia',g:'ustaw',t:'History from Hevy, Strong and FitNotes',o:'Old workouts from a file, so your goals are based on them right away.',w:'Settings › Data'},
-  {v:'1.26.0',k:'liczby',g:'postep',t:'Slide big numbers sideways',o:'Grams, weight, macros and minutes without the keyboard. Tap a number to type it instead.',w:'Progress › Weight, and every big number with − and +'},
+  {v:'1.26.0',k:'liczby',g:'postep',t:'Slide big numbers sideways',o:'Grams, weight, macros and minutes without the keyboard. Tap a number to type it instead.',w:'Diet › Weight, and every big number with − and +'},
   {v:'1.26.0',k:'wybor',g:'trening',t:'Exercise list with your last result',o:'When you swap, exercises you have already done for the same muscles come first.',w:'During a workout › ⋯ next to the exercise › Swap for another'},
   {v:'1.25.8',k:'porcje',g:'dieta',t:'Portions that fit the food',o:'A teaspoon of oil, a slice of cheese, a handful of nuts instead of 50–250 g everywhere.',w:'Add › any food'},
   {v:'1.25.5',k:'przerwa',g:'trening',t:'Fixing a weight keeps the rest timer going',o:'Change the kilograms in a finished set and tap the check mark. The countdown keeps going.',w:'During a workout › a finished set'},

@@ -4,7 +4,7 @@
    Stuknięcie bez ruchu to K.tap (zwykle klawiatura). Drgnięcie jak w kole treningu: Android vibrate, iPhone systemowy przełącznik pod palcem.
    Dotyk, który zaczyna się na przełączniku, WebKit w całości oddaje przełącznikowi i strona się wtedy nie przewija, więc na iPhonie ruch w pionie
    przewijamy sami, z rozpędem (pion). Gdzie przewija system, zdarzenia nie są już cancelable i ten kod milczy.
-   K[rodzaj] = {val(el), st(v), min, max, u, name(el), side(el,v), live(el,v), save(el,v), tap(el)} */
+   K[rodzaj] = {val(el), st(v), min, max, u, name(el), side(el,v), live(el,v), save(el,v), tap(el,x,y)} */
 const PX=12,SW='switch'in HTMLInputElement.prototype,fm=x=>String(Math.round(x*100)/100).replace('.',',');
 let K={},o=null,rz=0; // rz: numer rozpędu, każdy nowy dotyk go zatrzymuje
 const swi=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'';
@@ -35,7 +35,7 @@ function up(ok){const p=o;if(!p)return;clearTimeout(p.tt);clearTimeout(p.et);con
   if(SW)setTimeout(()=>{const s=p.el.isConnected&&p.el.querySelector('input');if(s)s.outerHTML=swi()}); // świeży przełącznik: stary po geście przechwytuje następne stuknięcie gdzie indziej
   if(p.sc){if(ok)rozped(p)}
   else if(p.on){p.el.classList.remove('on');p.dr.classList.add('off');setTimeout(()=>p.dr.remove(),260);if(ok&&v!==p.b)p.k.save(p.el,v);else if(p.k.live){p.el.querySelector('b').textContent=fm(p.b);p.k.live(p.el,p.b)}}
-  else if(ok&&!p.far&&p.k.tap)p.k.tap(p.el)}
+  else if(ok&&!p.far&&p.k.tap)p.k.tap(p.el,p.x0,p.y)}
 export function pasInit(kinds){K=kinds;addEventListener('touchstart',()=>{rz++},{passive:true,capture:true});
   customElements.define('pas-n',class extends HTMLElement{connectedCallback(){if(this.r)return;this.r=1; // nasłuch na samej liczbie, nie na dokumencie: przewijanie reszty ekranu nie czeka na skrypt
     const T=e=>[...e.changedTouches].find(t=>t.identifier===(o&&o.id));

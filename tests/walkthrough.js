@@ -45,7 +45,7 @@ const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|ERR_INTERNET_DISCONNECTED|status of 503/.test(m.text()))errs.push('CONSOLE '+m.text())});
 await p.goto(URL0);await p.waitForTimeout(500);
 const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
-const tap=s=>p.locator(s).first().click();
+const tap=require('./stuk')(p);
 const items=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']).days);
 await shot('01-empty');
 // 1. produkt z wbudowanej bazy
@@ -56,7 +56,7 @@ await tap('#sheet [data-a=close]');
 await tap('[data-a=add][data-m="3"]');await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=4,null,{timeout:15000});
 ok(/Open Food Facts/.test(await p.locator('#on').innerText()),'duża baza produktów w telefonie podpowiada produkty ze sklepów');await shot('02-search');await tap('[data-a=online]');await p.waitForSelector('[data-o]');await shot('03-online');
 ok(await p.locator('[data-o]').count()===2,'online: 2 produkty z wartościami, 1 odrzucony');
-await p.locator('[data-o]').first().click();ok((await p.inputValue('#g'))==='150','online: porcja z bazy 150 g');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
+await tap('[data-o]');ok((await p.inputValue('#g'))==='150','online: porcja z bazy 150 g');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
 await tap('[data-a=add][data-m="3"]');await p.fill('#q','blokada');await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).replace(/\u00a0/g,' ').includes('ogranicza'),'online: odmowa serwera pokazana wprost');await tap('[data-a=close]');
 // 3. skaner z kamery
 await tap('[data-a=add][data-m="0"]');await tap('[data-a=skan]');await p.waitForTimeout(250);await shot('04-scan');
@@ -78,7 +78,7 @@ await cc.addInitScript(()=>localStorage.setItem('fit.zdr','1')); // zastrzeżeni
 await cc.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{const u=new URL(route.request().url());offCalls.push('nocam'+u.pathname);
   if(u.pathname.includes('29000000000123'))return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({status:1,product:P('29000000000123','Mleko łaciate 2%','Mlekpol',50,3.2,2,4.7,250)})});
   route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'})});
-const pc=await cc.newPage();pc.on('pageerror',e=>errs.push('PAGEERRC '+e.message));await pc.goto(URL0);const tapc=s=>pc.locator(s).first().click();
+const pc=await cc.newPage();pc.on('pageerror',e=>errs.push('PAGEERRC '+e.message));await pc.goto(URL0);const tapc=require('./stuk')(pc);
 await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=skan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
 await pc.screenshot({path:`${OUT}/${scheme}-06a-nocam.png`});ok(await pc.locator('.cam').isHidden(),'bez aparatu: komunikat i ręczne wpisanie kodu');
 await pc.fill('#code','29000000000123');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');ok((await pc.locator('#sheet h2').textContent()).replace(/\u00a0/g,' ').includes('Mleko'),'kod spoza bazy w telefonie znaleziony w bazie online');await tapc('[data-a=close]');

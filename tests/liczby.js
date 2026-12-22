@@ -58,6 +58,7 @@ test(async()=>{const a=await open(),p=a.p,W='input[data-f=w][data-e="0"][data-s=
   await a.go('trening');await a.tap('[data-a=start][data-id=a],[data-a=startT][data-id=a]');const x=[];
   for(const[s,v,n,good]of[[W,'-5','ciężar','80'],['input[data-f=r][data-e="0"][data-s="1"]','5000','powtórzenia','8']]){await a.set(s,v);await a.tap('[data-a=tickAll][data-e="0"]');await p.waitForTimeout(60);const t=await a.toast(),w=Object.values((await a.S()).workouts).find(w=>!w.end);if(w.ex[0].sets.some(s=>s.done)||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
   ok(!x.length,'całe ćwiczenie jednym stuknięciem: zła liczba w jednej serii i nic się nie zapisuje '+x);
+  await p.waitForTimeout(350); // inny przycisk w tym samym miejscu ekranu działa dopiero po chwili
   for(const[s,v,n]of[[W,'-5','ciężar'],[W,'99999','ciężar'],[W,'1,2,3','ciężar'],[R,'5000','powtórzenia'],[R,'-8','powtórzenia']]){const good=s===W?'80':'8';await a.set(s,v);await a.tap(K);await p.waitForTimeout(60);const t=await a.toast();if((await s0()).done||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
   ok(!x.length,'seria: złe kilogramy i powtórzenia nie dają się odhaczyć '+x);await a.set(W,'82,5');await a.tap(K);await p.waitForTimeout(60);let s=await s0();ok(s.done&&s.w==='82.5'&&!await a.bad(),'dobra seria się odhacza');
   await a.set(W,'85');await a.set(W,'99999');s=await s0();ok(s.w==='85'&&await p.inputValue(W)==='85'&&(await a.toast()).includes('ciężar'),'zrobiona seria: po złej liczbie wraca ostatnia dobra ('+s.w+')');
@@ -79,6 +80,30 @@ test(async()=>{const a=await open(),p=a.p,n=async()=>Object.values((await a.S())
   ok(pod!==''&&await n()===n0+1&&await a.shut(),'dwa szybkie stuknięcia w „Zapisz”: jeden wpis, a przycisk pod arkuszem („'+pod+'”) się nie włącza');
   await p.waitForTimeout(100);await p.touchscreen.tap(...q);await p.waitForTimeout(200);ok(await n()>n0+1||!await a.shut(),'to samo miejsce chwilę później reaguje normalnie');
   if(!await a.shut())await a.tap('#sheet [data-a=close]');await a.tap('#nav [data-t=dieta]');ok(await p.locator('#nav [data-t=dieta][aria-current=true]').count()===1,'stuknięcie gdzie indziej zaraz po zamknięciu arkusza działa');await a.ctx.close()});
+
+// drugie szybkie stuknięcie w to samo miejsce: nic nie robi, gdy pod palec wjechało co innego, a ten sam przycisk dalej liczy każde
+const pkt=async(p,sel)=>{const l=p.locator(sel).first();await l.scrollIntoViewIfNeeded();const r=await l.boundingBox();return[r.x+r.width/2,r.y+r.height/2]};
+const razy2=async(a,sel)=>{const p=a.p,q=await pkt(p,sel);await p.touchscreen.tap(...q); // oddaje to, co po pierwszym stuknięciu jest pod palcem
+  const pod=await p.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y).closest('[data-a],pas-n,#toast button');return e?e.dataset.a||e.dataset.k||'cofnij':''},q);await p.touchscreen.tap(...q);await p.waitForTimeout(250);return pod};
+const BASEN=Object.fromEntries([1,2,3,4,5,6].map(t=>{const d=D(-7*t);return['b'+t,{id:'b'+t,u:1,kind:'cardio',name:'Basen',date:dk(d),start:+d,end:+d+27e5,min:45,ex:[]}]})),NA9=JSON.stringify({...SEED,days:{...SEED.days,[dk(NOW)]:{id:dk(NOW),u:1,items:Array.from({length:9},(_,i)=>({id:'n'+i,name:'Produkt '+i,meal:i%3,g:100,kcal:100,p:5,f:5,c:5}))}}});
+const ile=async a=>{const s=await a.S(),d=s.days[dk(NOW)]||{items:[]},w=Object.values(s.workouts);return[d.items.length,d.weight||0,w.filter(w=>w.kind).length,w.filter(w=>!w.end).length,await a.shut()?'':(await a.p.locator('#sheet .top h2').innerText()).toLowerCase()].join()};
+const dodaj=q=>async a=>{await a.tap('[data-a=add][data-m="0"]');if(q)await a.p.fill('#q',q)},plan=async a=>{await a.go('trening');await a.tap('[data-a=editR][data-id]')};
+// [nazwa, dane, co przedtem, przycisk, ile ma być: wpisy dziś, waga, cardio, treningi w toku, arkusz; albo własny licznik]
+for(const czesc of[
+  [['Bez zmian',,,'[data-a=wSame]','0,81.5,0,0,'],['basen',JSON.stringify({...SEED,routines:{},workouts:BASEN}),,'[data-a=cQuick]','0,0,7,0,'],['jak wczoraj',,,'[data-a=tpl]','1,0,0,0,'],['+ z listy',,dodaj(),'#fl [data-a=quick]','1,0,0,0,dodaj do: śniadanie']],
+  [['+ z szukania',,dodaj('ser'),'#fl [data-a=quick]','1,0,0,0,dodaj do: śniadanie'],['× w zdaniu',,dodaj('jajko, banan, skyr i ryż'),'[data-a=zdDel]',a=>a.p.locator('[data-a=zdDel]').count(),3],['× w planie',,plan,'[data-a=edDel]',a=>a.p.locator('[data-a=edDel]').count(),4]],
+  [...[0,3,6].map(n=>[`gramy ${n+1}. produktu`,NA9,,`#v pas-n[data-id=n${n}]`,async a=>await ile(a)+' '+await a.p.inputValue('#g')+' g × '+await a.p.locator('#nn').innerText(),'9,0,0,0,zmień porcję 100 g × 1']),
+    ['+ seria',,async a=>{await a.go('trening');await a.tap('[data-a=start][data-id=a],[data-a=startT][data-id=a]')},'[data-a=setAdd]',async a=>Object.values((await a.S()).workouts).find(w=>!w.end).ex[0].sets.map(s=>+s.done).join(''),'0000']]])
+test(async()=>{const x=[],juz=[];for(const[n,raw,przed,sel,ma,ma2]of czesc){const a=await open(raw,[390,844]);if(przed)await przed(a);await a.p.waitForTimeout(350);const pod=await razy2(a,sel),f=typeof ma==='function',jest=f?await ma(a):await ile(a);juz.push(`${n} (${pod||'nic'})`);
+    if(jest!==(f?ma2:ma))x.push(`${n}: jest ${jest}, ma być ${f?ma2:ma}, pod palcem „${pod}”`);await a.ctx.close()}
+  ok(!x.length,'dwa szybkie stuknięcia dają to samo co jedno: '+juz.join(', ')+(x.length?' BŁĘDY '+x.join('; '):''))});
+test(async()=>{const a=await open(undefined,[390,844]),p=a.p,razy=async(sel,n)=>{const q=await pkt(p,sel);for(let i=0;i<n;i++)await p.touchscreen.tap(...q);await p.waitForTimeout(200)},x=[];
+  await razy('[data-a=day][data-n="-1"]',3);const h=await p.locator('h1[data-a=today] small').innerText();if(!h.toLowerCase().startsWith('15 sty'))x.push('strzałka dnia: '+h);await a.tap('[data-a=today]');
+  await dodaj()(a);await a.tap('#fl [data-a=pick]');await p.waitForTimeout(350);await razy('[data-a=nset][data-n="1"]',4);const s=await p.locator('#nn').innerText();if(s!=='5')x.push('sztuki: '+s);await a.tap('#sheet [data-a=close]');await p.waitForTimeout(350);
+  ok(!x.length,'ten sam przycisk stukany szybko raz za razem liczy każde stuknięcie (strzałka dnia, sztuki) '+x);await a.ctx.close()});
+test(async()=>{const a=await open(),n=async()=>((await a.S()).days[dk(NOW)]||{items:[]}).items,x=[]; // posiłek ze zdania
+  for(const z of['99999 g ryżu i jajko','5000 kg kurczaka i 2 jajka']){await dodaj(z)(a);await a.tap('[data-a=zdAdd]');await a.p.waitForTimeout(60);const t=await a.toast();if((await n()).length||!/^Popraw liczbę: (Ryż|Pierś|Kurczak).* od 0 do 5000\sg$/.test(t)||await a.shut())x.push(z+' → „'+t+'”');await a.tap('#sheet [data-a=close]');await a.p.waitForTimeout(350)}
+  await dodaj('300 g ryżu i jajko')(a);await a.tap('[data-a=zdAdd]');await a.p.waitForTimeout(60);const i=await n();ok(!x.length&&i.length===2&&i[0].g===300,'posiłek ze zdania: 99999 g i 5000 kg nie przechodzą, 300 g tak '+x);await a.ctx.close()});
 
 test(async()=>{const a=await open(),e0=errs.length,dni=async()=>(await a.S()).days,x=[]; // Cofnij po przejściu na inny dzień
   for(const[n,add]of[['jak wczoraj','[data-a=tpl][data-m="0"]'],['cały dzień','[data-a=copyDay]']]){await a.tap(add);const bylo=(await dni())[dk(NOW)].items.length;await a.tap('[data-a=day][data-n="1"]');await a.tap('#toast button');await a.p.waitForTimeout(60);const d=await dni();if(bylo!==1||d[dk(NOW)].items.length||d[dk(D(1))])x.push(n);await a.tap('[data-a=today]')}

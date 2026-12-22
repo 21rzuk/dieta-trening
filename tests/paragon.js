@@ -45,7 +45,7 @@ const SEED={settings:{},days:{[D(-1)]:{id:D(-1),items:[it('Owsianka testowa',300
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);localStorage.setItem('fit.zdr','1')},JSON.stringify(SEED));
 const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
 await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
-const tap=s=>p.locator(s).first().click(),stan=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1'])),shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
+const tap=require('./stuk')(p),stan=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1'])),shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
 const h2=()=>p.locator('#sheet .top h2').innerText(),kup=async()=>Object.values((await stan()).bought||{}).filter(x=>!x.off).map(x=>x.name);
 const wklej=async t=>{await tap('[data-a=parPaste]');await p.fill('#prt',t);await tap('[data-a=parGo]')};
 await tap('[data-a=add][data-m="0"]');await tap('[data-a=skan]');

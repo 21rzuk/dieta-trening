@@ -19,7 +19,7 @@ const p=await ctx.newPage();const errs=[],google=[],fontReq=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
 p.on('request',q=>{const u=q.url();if(/fonts\.(googleapis|gstatic)\.com/.test(u))google.push(u);if(/\/fonts\/.*\.woff2$/.test(u))fontReq.push(u)});
 const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
-const tap=s=>p.locator(s).first().click();
+const tap=require('./stuk')(p);
 const title=async()=>nbs(await p.locator('#sheet .top h2').first().textContent()).toLowerCase();
 const open=()=>p.evaluate(()=>document.getElementById('shade').classList.contains('on'));
 const toastTxt=async()=>nbs(await p.locator('#toast span').textContent());

@@ -61,15 +61,15 @@ let tT;function toast(msg,undo){const t=$('#toast'),b=t.querySelector('button');
 /* Klawiatura telefonu zakrywa dół strony zamiast ją zmniejszyć. --kb i --kt: ile okna ubywa z dołu i z góry (style: body.kb). Miary są z visualViewport, a nie
    z getBoundingClientRect: gdy iPhone sam podjedzie stroną do pola, prostokąty na niej liczą się już od góry widocznej części i miejsce ubywałoby dwa razy.
    Pole w arkuszu dostaje kursor przez pisz(): arkusz najpierw robi miejsce na klawiaturę (jej wysokość pamięta fit.kb0 dla liter i fit.kb1 dla liczb), a dopiero potem
-   ona wyjeżdża, więc iPhone nie ma czego przesuwać i nic nie skacze. Kto wejdzie w pole inaczej (podpis pola, strzałki nad klawiaturą), dostaje to samo z miar.
+   ona wyjeżdża, więc iPhone nie ma czego przesuwać i nic nie skacze. Kto wejdzie w pole inaczej (strzałki nad klawiaturą, dyktowanie), dostaje to samo z miar.
    Układ kb jest tylko wtedy, gdy kursor stoi w polu, bo po schowaniu klawiatury Safari zostawia czasem widok o 24 px za niski (bugs.webkit.org 300523). */
 const POLE='textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=date])';
 let pisz=(p,all)=>{p.focus();if(all)p.select()},kbSpr=()=>{};
-if(window.visualViewport){const vv=visualViewport,bo=document.body,ip='switch'in HTMLInputElement.prototype;let kon=0,raf=0,plan=0,y0=null,byl='';
+if(window.visualViewport){const vv=visualViewport,bo=document.body,ip='switch'in HTMLInputElement.prototype;let kon=0,raf=0,plan=0,y0=null,byl='',ost=null;
   const ch=()=>document.documentElement.clientHeight,pole=()=>{const a=document.activeElement;return a&&a.matches(POLE)&&vv.scale<1.01?a:null},mem=a=>'fit.kb'+(/numeric|decimal/.test(a.inputMode)?1:0),
     widac=a=>{const s=a.closest('#sheet');if(!s)return;const q=a.getBoundingClientRect(),S=s.getBoundingClientRect(),t=s.querySelector('.top'),g=(t?t.getBoundingClientRect().bottom:S.top)+30,d=S.bottom-84; // między nagłówkiem (z podpisem pola) a przyklejonym zapisem
       if(q.bottom>d)s.scrollTop+=Math.max(0,Math.min(q.bottom-d,q.top-g));else if(q.top<g)s.scrollTop-=g-q.top},
-    uklad=(a,kb,kt)=>{const z=kb+' '+kt;if(z===byl&&bo.classList.contains('kb'))return;byl=z;bo.style.setProperty('--kb',kb+'px');bo.style.setProperty('--kt',kt+'px');bo.classList.add('kb');widac(a)},
+    uklad=(a,kb,kt)=>{const z=kb+' '+kt;if(z===byl&&a===ost&&bo.classList.contains('kb'))return;byl=z;ost=a;bo.style.setProperty('--kb',kb+'px');bo.style.setProperty('--kt',kt+'px');bo.classList.add('kb');widac(a)},
     kb=()=>{const a=pole(),h=Math.round(ch()-vv.height);
       if(a&&h>60){plan=0;if(+lsGet(mem(a))!==h)lsSet(mem(a),h);const kt=Math.max(0,Math.round(vv.offsetTop));return uklad(a,Math.max(0,h-kt),kt)}
       if(a&&performance.now()<plan)return; // miejsce już czeka, klawiatura dopiero jedzie
@@ -80,11 +80,11 @@ if(window.visualViewport){const vv=visualViewport,bo=document.body,ip='switch'in
   document.addEventListener('focusin',e=>{if(!e.target.matches(POLE))return;if(y0===null&&e.target.closest('#sheet'))y0=scrollY;kbSpr(1200)});document.addEventListener('focusout',()=>setTimeout(kbSpr,60));
   if(ip){pisz=(p,all)=>{if(p!==document.activeElement&&innerHeight>innerWidth&&p.closest('#sheet')){if(y0===null)y0=scrollY;
         if(ch()-vv.height>60)widac(p);else{plan=performance.now()+900;uklad(p,+lsGet(mem(p))||(ch()<800?[304,260]:[403,376])[+mem(p).slice(-1)],0)}}
-      p.focus({preventScroll:true});if(all)p.select();else if(!/numeric|decimal/.test(p.inputMode))try{p.setSelectionRange(p.value.length,p.value.length)}catch(_){}kbSpr(1300)};
+      p.focus({preventScroll:true});if(all)p.select();else if(!/numeric|decimal/.test(p.inputMode)){try{p.setSelectionRange(p.value.length,p.value.length)}catch(_){}p.scrollTop=p.scrollHeight}kbSpr(1300)};
     let k=null,jazda=-1e3;const sh=$('#sheet');sh.addEventListener('scroll',e=>{jazda=e.timeStamp},{passive:true});
     sh.addEventListener('touchstart',e=>{const t=e.touches[0];k=e.touches.length===1&&e.timeStamp-jazda>120?{x:t.clientX,y:t.clientY,t:e.timeStamp}:null},{passive:true}); // palec, który tylko zatrzymuje listę, nie wchodzi w pole
-    sh.addEventListener('touchend',e=>{const q=k,t=e.changedTouches[0],p=e.target.closest(POLE);k=null;if(!q||!p||p===document.activeElement||p.disabled||p.readOnly||e.defaultPrevented||!e.cancelable||e.timeStamp-q.t>450||Math.hypot(t.clientX-q.x,t.clientY-q.y)>10)return;
-      e.preventDefault();if(!fresh(p))pisz(p)},{passive:false})}}
+    sh.addEventListener('touchend',e=>{const q=k,t=e.changedTouches[0],l=e.target.closest('label,button'),p=e.target.closest(POLE)||l&&l.control;k=null;if(!q||!p||!p.matches(POLE)||p===document.activeElement||p.disabled||p.readOnly||e.defaultPrevented||!e.cancelable||e.timeStamp-q.t>450||Math.hypot(t.clientX-q.x,t.clientY-q.y)>10)return;
+      e.preventDefault();if(fresh(p))return;pisz(p);gone(t.clientX,t.clientY)},{passive:false})}}
 function sheet(title,html,extra,back,cls){stopScan();PLY.stop();$('#sheet').className=cls||'';$('#sheet').innerHTML=`<div class="top">${back!=null?`<button class="ib" data-a="settings"${back?` data-s="${back}"`:''} aria-label="Back">${IC.l}</button>`:''}<h2>${esc(title)}</h2>${extra||''}<button class="ib" data-a="close" aria-label="Close">${IC.x}</button></div>`+html;$('#shade').classList.add('on');$('#sheet').scrollTop=0;$('#toast').classList.remove('on');PLY.paint($('#sheet'));shut.t=performance.now()} // drugie stuknięcie, które czekało na koniec liczenia (paragon), nie trafia w to, co właśnie się pokazało
 // Liczby niemożliwe (ujemne, litery, 99999 kg) nie wchodzą do zapisu. LIM: najwięcej, ile pole przyjmie; kg i powtórzenia nie mniej, niż daje koło, a powtórzenia tyle, żeby zmieściły się sekundy planka.
 // wrong: [pole, nazwa, najwięcej, tekst do sprawdzenia, gdy inny niż w polu]; pierwsze złe pole dostaje obwódkę, wchodzi na ekran i jest w komunikacie.

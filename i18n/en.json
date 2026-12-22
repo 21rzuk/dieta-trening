@@ -1968,7 +1968,8 @@
   ".pzp",
   "textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=date])",
   "fit.kb",
-  ".top"
+  ".top",
+  "label,button"
  ],
  "porcje": {
   "szklanka": "cup",

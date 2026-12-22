@@ -108,7 +108,9 @@ export const ALT=[[wz(/na ławce/),['Dumbbell bench press','Incline barbell pres
   [wz(/Prostowanie ramion|francuskie|poręczach/),['Triceps pushdown','Rope triceps pushdown','Overhead triceps extension','Skull crusher','Dips']],
   [wz(/Uginanie (ramion|hantli|na mod)|młotkowe/),['Barbell curl','Dumbbell curl','Hammer curl','Preacher curl']]];
 export const alts=n=>{const o=new Set;for(const[re,l]of ALT)if(re.test(n))l.forEach(x=>o.add(x));o.delete(n);return[...o].slice(0,8)};
-export const tg=(n,w,rp)=>((w>0?(BWX.test(n)?'+':'')+kg(w)+' kg':'bodyweight')+' × '+rp).replace(/ /g,'\u00a0'),tgs=(n,w,rp)=>(w>0?(BWX.test(n)?'+':'')+kg(w)+' × '+rp:rp+' reps').replace(/ /g,'\u00a0');
+const SEK=/\d\s*s$/i,naS=n=>wz(/^plank/i).test(n)||Object.values(S.routines).some(p=>(p.ex||[]).some(e=>SEK.test(e.reps)&&same(e.name,n))); // ćwiczenie na czas: plank albo zakres „30-45 s” w planie
+export const jp=n=>naS(n)?'s':'reps';
+export const tg=(n,w,rp)=>((w>0?(BWX.test(n)?'+':'')+kg(w)+' kg':'bodyweight')+' × '+rp+(rp>0&&naS(n)?' s':'')).replace(/ /g,'\u00a0'),tgs=(n,w,rp)=>(w>0?(BWX.test(n)?'+':'')+kg(w)+' × '+rp:rp+' '+jp(n)).replace(/ /g,'\u00a0');
 // Cel słownie z obiektu {w, r, why}: przy nowym ciężarze „ile dasz radę”; w skrócie (tgso) sam ciężar, gdy powtórzeń jeszcze nie znamy
 export const AMR='as many as you can',tgo=(n,o)=>tg(n,o.w,o.why==='nowy'?AMR:o.r),tgso=(n,o)=>o.why==='nowy'||!(o.r>0)?((BWX.test(n)?'+':'')+kg(o.w)+' kg').replace(/ /g,'\u00a0'):tgs(n,o.w,o.r);
 export function lastSets(name,skip){for(const w of wsorted()){if(w.id===skip||!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(e){const d=e.sets.filter(s=>s.done);if(d.length)return d}}return null}

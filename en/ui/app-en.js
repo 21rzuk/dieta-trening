@@ -65,7 +65,8 @@ let tT;function toast(msg,undo){const t=$('#toast'),b=t.querySelector('button');
    Układ kb jest tylko wtedy, gdy kursor stoi w polu, bo po schowaniu klawiatury Safari zostawia czasem widok o 24 px za niski (bugs.webkit.org 300523). */
 const POLE='textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=date])';
 let pisz=(p,all)=>{p.focus();if(all)p.select()},kbSpr=()=>{};
-if(window.visualViewport){const vv=visualViewport,bo=document.body,ip='switch'in HTMLInputElement.prototype;let kon=0,raf=0,plan=0,y0=null,byl='',ost=null;
+if(window.visualViewport){const vv=visualViewport,bo=document.body,ip='switch'in HTMLInputElement.prototype&&top===self; // w ramce (podgląd) klawiatury nie widać w miarach, więc zostaje samo przewinięcie z iPhone'a
+  let kon=0,raf=0,plan=0,y0=null,byl='',ost=null;
   const ch=()=>document.documentElement.clientHeight,pole=()=>{const a=document.activeElement;return a&&a.matches(POLE)&&vv.scale<1.01?a:null},mem=a=>'fit.kb'+(/numeric|decimal/.test(a.inputMode)?1:0),
     widac=a=>{const s=a.closest('#sheet');if(!s)return;const q=a.getBoundingClientRect(),S=s.getBoundingClientRect(),t=s.querySelector('.top'),g=(t?t.getBoundingClientRect().bottom:S.top)+30,d=S.bottom-84; // między nagłówkiem (z podpisem pola) a przyklejonym zapisem
       if(q.bottom>d)s.scrollTop+=Math.max(0,Math.min(q.bottom-d,q.top-g));else if(q.top<g)s.scrollTop-=g-q.top},

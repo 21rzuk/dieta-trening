@@ -114,15 +114,15 @@ label{display:block;font:700 13px var(--cond);color:var(--mut);margin:12px 0 5px
 .set{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 48px;gap:8px;align-items:center;margin-bottom:6px}
 .set>span{text-align:center;color:var(--mut);font:400 19px Anton,"Barlow Condensed",sans-serif}
 .set>input{text-align:center;font:400 21px Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em;padding:6px;border-width:1.5px}.set>input::placeholder{font:500 14px Barlow,sans-serif;color:var(--mut);letter-spacing:0}
-.set .ok{height:48px;border-radius:4px;border:1.5px solid var(--ink);background:var(--card);display:grid;place-items:center}
-.set .ok svg{width:22px;height:22px;fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:square;stroke-linejoin:miter}
-.set.done .ok{background:var(--ink);border-color:var(--ink)}.set.done .ok svg{stroke:var(--bg)}
+.set>.ok{height:48px;border-radius:4px;border:1.5px solid var(--ink);background:var(--card);display:grid;place-items:center}
+.set>.ok svg{width:22px;height:22px;fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:square;stroke-linejoin:miter}
+.set.done>.ok{background:var(--ink);border-color:var(--ink)}.set.done>.ok svg{stroke:var(--bg)}
 .set.done>input{background:transparent;border-color:transparent}
 .sethead{font:700 12px var(--cond);color:var(--mut);margin-bottom:2px;text-transform:uppercase;letter-spacing:.1em}
 .sethead span{font:inherit;color:inherit}
 .ex p.up{color:var(--ink);font-weight:700;border-left:4px solid var(--ink);padding-left:8px}
 .ex p.wu{margin:-2px 0 8px}
-.set.nx .ok{border-width:2.5px}.set.nx:not(.done) .ok svg{stroke:var(--ink)}
+.set.nx>.ok{border-width:2.5px}.set.nx:not(.done)>.ok svg{stroke:var(--ink)}
 .ex{scroll-margin-top:calc(10px + var(--st) + var(--sx))}.ex p.nt{font-style:italic;color:var(--ink)}.ewx{margin:10px 0 0;padding-top:10px}.ewx h3{margin-bottom:4px}.rfx{display:flex;align-items:center;gap:10px;margin:14px 0 10px}.rfx label{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}.rfx select{flex:1;min-width:0}
 .rest.end{background:var(--ink);color:var(--bg)}.rest.end b{animation:fl .5s steps(1) 6}@keyframes fl{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.rest.end b{animation:none}}
@@ -370,10 +370,10 @@ body.kb .kes>p svg{width:auto;max-width:none;height:clamp(84px,calc(100dvh - var
 .pas div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:6px 12px 0}.pas span{font:700 13px/1.15 var(--cond);text-transform:uppercase;letter-spacing:.04em;max-height:30px;overflow:hidden}.pas b{font:400 38px/46px Anton,"Barlow Condensed",sans-serif}.pas em{font:700 15px var(--cond);font-style:normal;text-align:right}
 .pas u{position:absolute;inset:auto 0 0;height:15px;background:repeating-linear-gradient(90deg,currentColor 0 1.5px,transparent 1.5px var(--px)) calc(var(--x0) - .75px) 0;opacity:.45}.pas s{position:absolute;bottom:0;height:7px;background:currentColor}.pas i{position:absolute;bottom:0;left:calc(var(--x0) - 2px);width:4px;height:25px;background:currentColor}
 /* wszystkie serie ćwiczenia naraz */
-.dkt{grid-row:1!important;grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:34px;color:var(--mut);font:700 14px/22px var(--cond);text-transform:uppercase;letter-spacing:.06em}.dkt b{display:none}.dkt span{flex:1 0 auto;white-space:nowrap}
-.all{position:relative;flex:none;white-space:nowrap;display:flex;align-items:center;gap:5px;height:32px;padding:0 9px;border:1.5px dashed currentColor;border-radius:4px;color:var(--ink);font:inherit;letter-spacing:inherit;text-transform:inherit}.all::after{content:"";position:absolute;inset:-9px -10px -5px}.all svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:square;stroke-linejoin:miter}
+.set.nx>:is(.ser,.all){grid-row:1}.ser:has(>:nth-child(5)) .sk:not(.pl) svg{display:none}.set.nx>.ser{grid-column:1/-1}.set.nx>.ser:has(+.all){grid-column:1/3}
+.all{grid-column:3;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1.5px dashed currentColor;border-radius:4px;color:var(--ink);font:700 14px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}.all svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:square;stroke-linejoin:miter}
 .exn{display:flex;width:100%;align-items:center;gap:8px;min-height:44px;margin:-6px 0 0;padding:4px 0;text-align:left;color:var(--ink);font:400 24px/1.1 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}.exn span{flex:1}.exn svg{flex:none;width:26px;height:26px;fill:currentColor;stroke:currentColor;stroke-width:1.6}
-.ex.on p{margin:0 0 8px}.ser{display:flex;gap:6px;margin:10px 0 6px}
+.ex.on p{margin:0 0 8px}.ser{display:flex;gap:6px;min-width:0}
 .sk{position:relative;flex:1 1 0;min-width:0;max-width:92px;height:64px;border:1.5px solid var(--line);border-radius:4px;color:var(--ink);font:400 23px/1 Anton,"Barlow Condensed",sans-serif}.sk>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;height:100%;padding:0 0 6px;font:inherit;color:inherit}.sk .nbp{background-size:44px 6px;background-position-y:calc(100% - 4px)}.sk.ok .nbp{--mut:#8a8a8a}.sk b{font-weight:400}.sk small{font:700 13px/1 var(--cond);color:var(--mut);letter-spacing:.02em}.sk small:empty{display:none}
 .sk.ok{background:var(--ink);border-color:var(--ink);color:var(--bg)}.sk.ok small{color:inherit;opacity:.75}.sk.ok svg{position:absolute;right:4px;bottom:4px;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:4}.sk.on{border:3px solid var(--ink)}.sk.ok.on{outline:2px solid var(--ink);outline-offset:2px}.sk.pr{border-style:dashed}.set.nx>input.pr{border-style:dashed!important}.sk.pl{flex:0 0 48px;display:grid;place-items:center;border-style:dashed;border-color:var(--mut)}.sk.pl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6}
 .exz{display:flex;width:calc(100% - 32px);margin:0 16px;min-height:58px;padding:8px 2px;align-items:center;gap:12px;text-align:left;color:var(--ink);border-bottom:1.5px solid var(--line)}.exz>span{flex:1;min-width:0}.exz b{display:block;font:600 17px/1.2 Barlow,sans-serif}.exz small{display:block;color:var(--mut);font-size:14px;margin-top:2px}.exz i{font:400 21px/1 Anton,"Barlow Condensed",sans-serif;white-space:nowrap}.exz svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:square}.exz.ok b{color:var(--mut)}.exz:not(.ok) svg{width:18px;height:18px;margin-left:-4px;stroke-width:2.4;color:var(--mut)}
@@ -416,12 +416,12 @@ body:has(.dk) .rest{bottom:calc(64px + 136px + var(--sb))}body:has(.dk):not(:has
 @media(pointer:coarse){
 .set.nx:not(.pis),.fin{position:fixed;z-index:5;left:max(0px,50vw - 280px);right:max(0px,50vw - 280px);bottom:calc(64px + var(--sb));margin:0;background:#000;color:#fff;border-top:2px solid #fff;--ink:#fff;--card:#000;--bg:#000;--line:#3a3a3a;--edge:#fff;--mut:#b5b5b5}
 .set.nx:not(.pis){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px;padding:8px 16px 10px;gap:6px 8px}
-.set.nx:not(.pis)>.dkt{color:#b5b5b5}.set.nx:not(.pis)>.dkt b{display:block;flex:0 1 auto;min-width:0;color:#fff;font:inherit;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set.nx:not(.pis) .sk{--line:#6b6b6b}
 .set.nx:not(.pis)>.ok{background:#fff;border-color:#fff}.set.nx:not(.pis)>.ok svg{stroke:#000;width:38px;height:38px}.set.nx.done:not(.pis)>.ok{background:#000}.set.nx.done:not(.pis)>.ok svg{stroke:#fff}
 .fin{padding:12px 16px 14px}
-body:has(.set.nx) main{padding-bottom:calc(64px + 176px + var(--sb))}body.resting:has(.set.nx) main{padding-bottom:calc(64px + 232px + var(--sb))}body:has(.set.nx):has(#toast.on) main{padding-bottom:calc(64px + 240px + var(--sb))}body.resting:has(.set.nx):has(#toast.on) main{padding-bottom:calc(64px + 296px + var(--sb))} /* „Zakończ” da się wysunąć znad komunikatu */
-body:has(.set.nx) .rest{bottom:calc(64px + 152px + var(--sb))}body:has(.set.nx.pis) :is(.rest,#nav){visibility:hidden}body:has(.fin) .rest{bottom:calc(64px + 78px + var(--sb))}
-body:has(.set.nx):not(:has(#shade.on)) #toast{bottom:calc(64px + 164px + var(--sb))}body.resting:has(.set.nx):not(:has(#shade.on)) #toast{bottom:calc(64px + 220px + var(--sb))}
+body:has(.set.nx) main{padding-bottom:calc(64px + 206px + var(--sb))}body.resting:has(.set.nx) main{padding-bottom:calc(64px + 262px + var(--sb))}body:has(.set.nx):has(#toast.on) main{padding-bottom:calc(64px + 270px + var(--sb))}body.resting:has(.set.nx):has(#toast.on) main{padding-bottom:calc(64px + 326px + var(--sb))} /* „Zakończ” da się wysunąć znad komunikatu */
+body:has(.set.nx) .rest{bottom:calc(64px + 182px + var(--sb))}body:has(.set.nx.pis) :is(.rest,#nav){visibility:hidden}body:has(.fin) .rest{bottom:calc(64px + 78px + var(--sb))}
+body:has(.set.nx):not(:has(#shade.on)) #toast{bottom:calc(64px + 194px + var(--sb))}body.resting:has(.set.nx):not(:has(#shade.on)) #toast{bottom:calc(64px + 250px + var(--sb))}
 /* pulpit Diety jest wyższy niż pulpit Treningu */
 body:has(.dz) .rest{bottom:calc(64px + 182px + var(--sb))}body:has(.dz .dk):not(:has(#shade.on)) #toast{bottom:calc(64px + 188px + var(--sb))}body:is(.upd,.resting):has(.dz .dk):not(:has(#shade.on)) #toast{bottom:calc(64px + 244px + var(--sb))}
 }

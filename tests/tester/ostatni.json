@@ -1,9 +1,9 @@
 {
- "wersja": "1.24.0",
+ "wersja": "1.25.0",
  "liczby": {
   "blad": 0,
-  "niewygoda": 1,
-  "drobiazg": 9
+  "niewygoda": 0,
+  "drobiazg": 4
  },
  "czasy": {
   "start-skrot": 1,
@@ -16,14 +16,8 @@
   "kopia": 3
  },
  "klucze": [
-  "bardzo-maly-przycisk|[setSel]",
   "dlugie-przewijanie|div.top",
-  "maly-przycisk|#toast",
-  "maly-przycisk|.chips przycisk",
   "maly-przycisk|.mrr pole",
-  "maly-przycisk|.mrr przycisk",
-  "maly-przycisk|[prepEdit]",
-  "pole-bez-nazwy|#exn",
   "sciana-tekstu|p.cap",
   "sciana-tekstu|p.wz"
  ]

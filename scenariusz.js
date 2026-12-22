@@ -1,26 +1,19 @@
-// Pierwsze przejście: czy wszystko działa, droga paragonu z wklejonego tekstu, dotyk i klawiatura.
-module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P),{js,shot,log,sleep,pilot,sh,UDID,dotyk}=P,{tap,gdzie,suw}=G;
-await P.serwuj('main');await P.palec.jest(240000);await P.strona.jest(240000);await P.palec.wyslij({op:'sciezka',p:[[{x:390,y:60,t:0},{x:390,y:60,t:.06}]]},150000);await sleep(400);await G.laduj(); // stuknięcie zamyka dymek po poprzednim przebiegu
-log('przeglądarka',await js(()=>({ua:navigator.userAgent,w:innerWidth,h:innerHeight,sw:'switch' in HTMLInputElement.prototype,dpr:devicePixelRatio,gora:getComputedStyle(document.documentElement).getPropertyValue('--sat'),vv:visualViewport.height,ver:document.querySelector('script[type=module]')?.src})));
-await G.dane();await G.laduj();await sleep(800);await shot('dieta');await G.bledy();
-await tap('[data-a=add][data-m="0"]');await shot('dodaj');
-await tap('[data-a=skan]',0,{po:1200});await shot('skan');await G.pytanie();await shot('skan-po-pytaniu');log('skan',await js(()=>document.querySelector('#sheet').innerText.slice(0,300)));
-await tap('.skt [data-k=paragon]');await shot('paragon');
-const PAR=`SKLEP TESTOWY SP. Z O.O.\nPARAGON FISKALNY\nSerekWiejski200g C 1 x2,99 2,99C\nJogNaturalny400g C 2 x3,49 6,98C\nBanany luz C 0,850 x5,99 5,09C\nMigdałyŁusk200g C 1 x9,99 9,99C\nZorblax Kwiku 90g B 1 x4,00 4,00B\nPierś z kurczaka C 0,612 x24,99 15,29C\nRyż biały 1kg B 1 x5,49 5,49B\nMlekoUHT 2% C 1 x3,29 3,29C\nChleb żytni C 1 x4,99 4,99C\nSerGouda plast C 1 x6,99 6,99C\nPłyn do naczyń 1l A 1 x6,99 6,99A\nSUMA PLN 67,10\n${G.D(-1)} 12:00`;
-log('schowek',await G.schowek(PAR));
-const wk=await tap('[data-a=parPaste]',0,{po:1300});await shot('po-wklej');
-await G.xy(wk.x,wk.y-48);await sleep(1800); // dymek „Wklej” iOS pokazuje 48 pt nad palcem, a strona stoi, dopóki jest na ekranie
-await shot('po-dymku');log('arkusz',await js(()=>document.querySelector('#sheet .top')?.innerText));
-if(!await js(()=>!!document.querySelector('#parok'))){await js(t=>{document.querySelector('#prt').value=t},PAR);await tap('[data-a=parGo]',0,{po:2000})}
-await shot('sprawdz');
-// przewijanie palcem zaczętym na propozycji
-const chip=await gdzie('.prc button',1),s0=await js(()=>document.querySelector('#sheet').scrollTop);log('propozycja',chip);
-await suw(chip.x,chip.y+0,chip.x,chip.y-220,220);await sleep(900);log('przewinięcie z propozycji',s0,'→',await js(()=>document.querySelector('#sheet').scrollTop),'zaznaczone',await js(()=>[...document.querySelectorAll('.prc [aria-pressed=true]')].length));await shot('po-przewinieciu');
-await suw(200,600,200,820,220);await sleep(900);
-await tap('.prc button',1);log('po stuknięciu w propozycję',await js(()=>[...document.querySelectorAll('.prc [aria-pressed=true]')].map(b=>b.textContent)));await shot('po-wyborze');
-await tap('#parok',0,{po:900});await shot('kupione');log('po dodaniu',await js(()=>document.querySelector('#sheet .top')?.innerText+' | '+document.querySelector('#fl')?.innerText.slice(0,200)));
-for(let i=0;i<3;i++){await tap('#fl .qadd',i,{po:450});log('+ nr '+i,(await G.stan()).days[G.D(0)]?.items.map(x=>x.name+' '+x.g))}
-await shot('po-plusach');await G.bledy();
-// klawiatura w szukaniu
-await tap('#q',0,{po:1200});log('klawiatura',await G.klaw(),await js(()=>({kb:document.body.className,vv:visualViewport.height,ih:innerHeight,kbv:getComputedStyle(document.documentElement).getPropertyValue('--kb')})));await shot('szukaj-klawiatura');
-await pilot('pisz',{t:'skyr'});await sleep(900);await shot('skyr');await G.bledy()};
+// Diagnoza: dlaczego lista nie przewija się palcem położonym na propozycji. Zapisuje zdarzenia dotyku i miejsce przewinięcia.
+module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P),{js,shot,log,sleep,pilot,dotyk}=P,{tap,gdzie,suw}=G;
+await P.serwuj('main');await P.palec.jest(240000);await P.strona.jest(240000);await G.laduj();
+await G.dane();await G.laduj();await sleep(600);
+const PAR='SKLEP TESTOWY SP. Z O.O.\nPARAGON FISKALNY\nSerekWiejski200g C 1 x2,99 2,99C\n'+['Zorblax Kwiku','Mrugacz Polny','Wipster Duo','Kalafon Premium','Trzaskun Mix','Bobslej Retro','Dziwnik Gorny','Fafel Turbo'].map((n,i)=>`${n} ${90+i*10}g B 1 x4,00 4,00B`).join('\n')+'\nBanany luz C 0,850 x5,99 5,09C\nChleb żytni C 1 x4,99 4,99C\nMlekoUHT 2% C 1 x3,29 3,29C\nRyż biały 1kg B 1 x5,49 5,49B\nSUMA PLN 67,10\n'+G.D(-1)+' 12:00';
+await G.zakupy(PAR);await shot('zakupy');
+const SL=()=>js(()=>{window.__ev=[];if(!window.__sl){window.__sl=1;for(const t of['touchstart','touchmove','touchend','touchcancel','click','pointerdown','pointercancel','scroll'])addEventListener(t,e=>{const q=e.changedTouches&&e.changedTouches[0];__ev.push([Math.round(performance.now()),t,e.target.tagName||'doc',e.cancelable?1:0,e.defaultPrevented?1:0,q?Math.round(q.clientY):'',document.querySelector('#sheet').scrollTop])},{capture:true,passive:true})}});
+const wyn=()=>js(()=>({sc:document.querySelector('#sheet').scrollTop,max:document.querySelector('#sheet').scrollHeight-document.querySelector('#sheet').clientHeight,ev:__ev}));
+const skroc=e=>{const o=[];for(const x of e){const l=o[o.length-1];if(l&&l[1]===x[1]&&l[2]===x[2]&&x[1]==='touchmove'){l.n=(l.n||1)+1;l.kon=x}else o.push(x)}return o.map(x=>x.join(' ')+(x.n?' (×'+x.n+' do '+x.kon.join(' ')+')':'')).join(' | ')};
+async function proba(nazwa,s,i,o={}){await js(()=>{document.querySelector('#sheet').scrollTop=0});await sleep(250);const g=await gdzie(s,i);if(!g){log(nazwa,'nie ma');return}await SL();const x=g.x+(o.dx||0),y=Math.min(g.y,780);await suw(x,y,x,y-(o.d||230),o.ms||260,o);await sleep(1100);const w=await wyn();log(nazwa+' start '+Math.round(x)+','+Math.round(y)+' nad '+g.nad+' '+g.txt+': przewinięte '+w.sc+' z '+w.max);log('   '+skroc(w.ev));return w}
+await proba('nazwa produktu','.prc .it b, .prc b',2);
+await proba('propozycja','.prc button',9);
+await shot('po-propozycji');
+await proba('propozycja wolno','.prc button',9,{ms:900});
+await proba('propozycja po przytrzymaniu','.prc button',9,{przed:350,ms:400});
+await proba('przycisk dodaj do kupionych','#parok',0);
+await proba('zmien','.prc [data-a=parAlt], .it [data-a=parAlt]',0);
+await proba('tekst nad lista','#sheet .fh',0);
+await G.bledy()};

@@ -90,7 +90,7 @@ ok(!zla.lyz.length,'łyżka zawsze większa od łyżeczki '+zla.lyz);ok(!zla.duz
 // produkt z bazy bez porcji: „+” dodaje zwykłą porcję, a nie 100 g, i wiersz mówi ile
 await p.keyboard.press('Escape').catch(()=>{});await p.evaluate(()=>{const x=document.querySelector('#sheet [data-a=close]');if(x)x.click()});await p.waitForTimeout(300);
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','');await p.fill('#q','oliwa z oliwek italiamo');await p.waitForSelector('#fl [data-a=quick]',{timeout:20000});await p.waitForTimeout(250);
-const wiersz=await p.textContent('#fl .row.qa');ok(/porcja 10\s?g/.test(wiersz),'wiersz: '+wiersz.replace(/\s+/g,' '));
+const wiersz=await p.textContent('#fl .row.qa');ok(/10\s?g · 82 kcal/.test(wiersz),'wiersz: '+wiersz.replace(/\s+/g,' '));
 ok(await p.getAttribute('#fl [data-a=quick]','aria-label')==='Dodaj od razu 10 g','czytnik ekranu: Dodaj od razu 10 g');
 const n0=(await items()).length;await tap('#fl [data-a=quick]');await p.waitForTimeout(400);it=await items();ok(it.length===n0+1&&it[n0].g===10&&Math.round(it[n0].kcal)===82,'„+” przy oliwie z bazy: '+it[n0].g+' g, '+Math.round(it[n0].kcal)+' kcal');
 await p.fill('#q','oliwa z oliwek italiamo');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(200);

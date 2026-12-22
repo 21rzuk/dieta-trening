@@ -4,7 +4,7 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Progress'],['ustaw','Settings']];
 const WSPOLNE=[
-  {v:'1.37.0',k:'sedzia',g:'trening',t:'The Ref: your camera counts reps',o:'Trial version, off until you turn it on. Prop up your phone and do a set. It counts by itself, ignores half reps and logs the result.',w:'Settings › Workout, then ⋯ next to an exercise'},
+  {v:'1.37.0',k:'sedzia',g:'trening',t:'The Ref: your camera counts reps',o:'Trial version. Set your phone down and do a set. It counts on its own, skips half reps and logs the result.',w:'In a workout › the exercise name'},
   {v:'1.36.0',k:'kciuk',g:'trening',t:'Workout under your thumb',o:'Days and Start are at the bottom. During a workout so are weight, reps and the check, always in the same spot. Swipe the poster sideways to change the day.',w:'Workout › bar at the bottom',b:'It shows up once you finish the current workout'},
   {v:'1.35.0',k:'pasek',g:'dieta',t:'Fewer cards above breakfast',o:'Weight, workout and swimming share one strip. Tick to save, slide sideways to change the number. The backup reminder is below your meals.',w:'Food › above breakfast',b:'The strip appears when there is something to log today'},
   {v:'1.35.0',k:'sila',g:'postep',t:'Strength now lives in Training',o:'Your results and the 12-week plan are in one place. Progress keeps the calendar and your weight.',w:'Training › Progress',b:'This appears after your first workout from a plan'},

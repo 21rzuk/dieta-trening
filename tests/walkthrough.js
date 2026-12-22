@@ -190,13 +190,8 @@ await tap('[data-a=wUndo]');ok(await p.locator('[data-a=finish]').count()===1&&n
 await tap('[data-a=finish]');await p.waitForTimeout(300);await tap('[data-a=close]');await plan('Push');await tap('[data-a=start][data-id]');
 ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5','po komplecie powtórzeń aplikacja proponuje 2,5 kg więcej i dół zakresu');
 ok(await p.locator('.ex p.up').count()===0&&nb1(await p.locator('.ex p').first().innerText())==='Ostatnio 100 × 8, 8, 8, 8','zwykły krok w górę nie potrzebuje objaśnienia: widać ostatni wynik i nowe serie');await shot('12-progression');
-// krok ciężaru dla ćwiczenia (np. wyciąg z płytkami co 5 kg): cel na dziś przelicza się od razu, Domyślny wraca
 const nb0=s=>s.replace(/\u00a0/g,' ');
-await p.locator('[data-a=exMenu][data-e="0"]').click();ok(nb0(await p.locator('#sheet [data-a=exStep]').textContent())==='Krok ciężaru: 2,5 kg','menu ćwiczenia: krok ciężaru (ława domyślnie 2,5 kg)');
-await tap('#sheet [data-a=exStep]');await p.locator('#sheet [data-a=exStepSet][data-n="5"]').click();await p.waitForTimeout(150);
-ok((await p.locator('input[data-f=w]').first().inputValue())==='105'&&nb1((await p.locator('.sk').allTextContents()).join())==='105 kg5,105 kg5,105 kg5,105 kg5','krok 5 kg: cel na dziś od razu 105 kg × 5 we wszystkich seriach');
-await p.locator('[data-a=exMenu][data-e="0"]').click();await tap('#sheet [data-a=exStep]');await shot('12f-step');await p.waitForTimeout(450);await p.locator('#sheet [data-a=exStepSet][data-n="0"]').click();await p.waitForTimeout(150);
-ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&await p.evaluate(()=>Object.keys(JSON.parse(localStorage['fit.v1']).settings.stp||{}).length)===0,'Domyślny krok: cel znowu 102,5 kg');
+await p.locator('[data-a=exMenu][data-e="0"]').click();ok((await p.locator('#sheet .btns button').allTextContents()).length<=4&&!/Przerwa|Krok/.test(await p.locator('#sheet').innerText()),'menu ćwiczenia: najwyżej cztery rzeczy, bez przerwy i kroku (uczą się same: tests/nauka.js)');await tap('#sheet [data-a=close]');await p.waitForTimeout(300);
 // „Trzymaj ciężar” w menu ćwiczenia (dział treningowy, 21 gru): cel na dziś bez dokładania kilogramów, drugie stuknięcie wraca do zwykłego celu
 await p.locator('[data-a=exMenu][data-e="0"]').click();ok(nb0(await p.locator('#sheet [data-a=exHold]').textContent())==='Trzymaj ciężar: nie','menu ćwiczenia: Trzymaj ciężar (domyślnie nie)');await shot('12g-hold-menu');
 await tap('#sheet [data-a=exHold]');await p.waitForTimeout(150);
@@ -222,17 +217,9 @@ ok(await p.locator('.ex.on').evaluate(e=>{const q=e.getBoundingClientRect();retu
 // notatka do ćwiczenia zostaje przy nim
 await p.locator('[data-a=exMenu][data-e="1"]').click();await tap('[data-a=exNote]');await p.fill('#exn','chwyt na szerokość barków');await tap('[data-a=exNoteSave]');await p.waitForTimeout(150);
 ok((await p.locator('.ex.on p.nt').textContent())==='chwyt na szerokość barków','notatka do ćwiczenia widoczna pod celem');
-// przerwa ustawiona dla jednego ćwiczenia zostaje zapamiętana, "Jak w Ustawieniach" ją kasuje
-const rxs=()=>p.evaluate(()=>JSON.stringify(JSON.parse(localStorage['fit.v1']).settings.rx||{}));
-await p.locator('[data-a=exMenu][data-e="1"]').click();const rl0=nb(await p.locator('#sheet [data-a=exRest]').textContent());await tap('#sheet [data-a=exRest]');
-ok(await p.locator('#sheet [data-a=exRestSet][aria-pressed=true]').count()===1,'arkusz przerwy pokazuje obecną przerwę ćwiczenia ('+rl0+')');
-await p.locator('#sheet [data-a=exRestSet][data-n="180"]').click();await p.waitForTimeout(150);
-await p.locator('input[data-f=w][data-e="1"][data-s="0"]').fill('30');await tap('[data-a=tick][data-e="1"][data-s="0"]');
-ok(/^"[^"]+":180}$/.test((await rxs()).slice(1))&&/^(3:00|2:59)$/.test(await p.locator('#restt').textContent()),'przerwa 3:00 dla ćwiczenia zapisana i użyta po jego serii');
-await p.waitForTimeout(500);await tap('.sk[data-e="1"][data-s="0"]');await tap('[data-a=tick][data-e="1"][data-s="0"]');await p.locator('input[data-f=w][data-e="1"][data-s="0"]').fill('');
-await p.locator('[data-a=exMenu][data-e="1"]').click();ok(nb(await p.locator('#sheet [data-a=exRest]').textContent())==='Przerwa po serii: 3:00','menu ćwiczenia pokazuje jego przerwę');
-await tap('#sheet [data-a=exRest]');await shot('12e-rest-per-exercise');await p.locator('#sheet [data-a=exRestSet][data-n="0"]').click();await p.waitForTimeout(150);
-ok((await rxs())==='{}','Jak w Ustawieniach: własna przerwa ćwiczenia usunięta');
+// przerwa ustawiona dla ćwiczenia w starszej wersji (settings.rx) dalej obowiązuje
+await p.evaluate(()=>{const s=JSON.parse(localStorage['fit.v1']),a=Object.values(s.workouts).find(w=>!w.end);s.settings.rx={[a.ex[1].name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l')]:180};localStorage['fit.v1']=JSON.stringify({...s,savedAt:Date.now()+1e9})});await p.reload();await p.waitForTimeout(600);
+if(await p.locator('.exz[data-e="1"]').count())await tap('.exz[data-e="1"]');await p.locator('input[data-f=w][data-e="1"][data-s="0"]').fill('30');await tap('[data-a=tick][data-e="1"][data-s="0"]');ok(/^(3:00|2:59)$/.test(await p.locator('#restt').textContent()),'przerwa 3:00 ustawiona kiedyś dla ćwiczenia dalej działa');
 // gdy wszystko zrobione: karta z Zakończ trening, a po ostatniej serii ekran sam do niej przewija
 await p.evaluate(()=>{const s=JSON.parse(localStorage['fit.v1']),a=Object.values(s.workouts).find(w=>!w.end);a.ex=a.ex.slice(0,1);localStorage['fit.v1']=JSON.stringify({...s,savedAt:Date.now()+1e9})});await p.reload();await p.waitForTimeout(600);
 ok(await p.locator('.fin').count()===1&&await p.locator('.set.nx').count()===0&&await p.locator('[data-a=finish]').count()===1,'wszystko zrobione: zamiast serii stoi jeden duży przycisk „Zakończ trening”');
@@ -286,12 +273,10 @@ const cws=await p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).
 ok(cws==='Basen:45:0,Basen:50:1500'&&await nudge.count()===0,'basen zapisany (50 min, 1500 m), przypomnienie znika');
 await tap('[data-t=trening]');ok((await p.locator('[data-a=showW]',{hasText:'Basen'}).first().textContent()).replace(/\u00a0/g,' ').includes('50 min · 1500 m')&&(await p.locator('.plb button',{hasText:'Basen'}).textContent()).includes('zrobiony w tym tygodniu'),'basen w historii i na liście planów');
 await tap('[data-t=postep]');ok(await p.locator('.cal i.c').count()>=1&&(await p.locator('.stat').first().textContent()).replace(/\u00a0/g,' ').includes('i 1 × basen'),'basen w kalendarzu Regularności i w liczniku tygodnia');await shot('19-regularity-cardio');
-// 11c. Ustawienia: ekran nie gaśnie przez cały trening, nie tylko w przerwie
-await tap('[data-t=trening]');await tap('[data-a=settings]');await tap('[data-a=settings][data-s=trening]');ok(await p.locator('#saw option').count()===3&&(await p.inputValue('#saw'))==='1','Ustawienia: ekran w czasie treningu, domyślnie nie gaśnie w przerwie');
-await p.selectOption('#saw','2');await tap('[data-a=saveS]');const wl0=await p.evaluate(()=>__wl.length);
-await tap('[data-a=start][data-id]');await p.waitForTimeout(1300);ok((await p.evaluate(n=>__wl.slice(n).join(','),wl0))==='req:screen','opcja "przez cały trening": ekran nie gaśnie od startu, jeszcze przed pierwszą przerwą');
+// 11c. ekran nie gaśnie przez cały trening, bez przełącznika
+await tap('[data-t=trening]');await tap('[data-a=settings]');ok(await p.locator('#sheet [data-s=trening]').count()===0,'Ustawienia bez sekcji Trening');await tap('#sheet [data-a=close]');const wl0=await p.evaluate(()=>__wl.length);
+await tap('[data-a=start][data-id]');await p.waitForTimeout(1300);ok((await p.evaluate(n=>__wl.slice(n).join(','),wl0))==='req:screen','ekran nie gaśnie od startu, jeszcze przed pierwszą przerwą');
 await porzuc();await p.waitForTimeout(1300);ok((await p.evaluate(()=>__wl.slice(-1)[0]))==='rel','po porzuceniu treningu ekran znowu może zgasnąć');
-await tap('[data-a=settings]');await tap('[data-a=settings][data-s=trening]');await p.selectOption('#saw','1');await tap('[data-a=saveS]');
 // 11d. plan, którego dzień w tym tygodniu minął bez treningu: "do nadrobienia" na liście planów, a w wolny dzień w Diecie (zegar: środa)
 const ctx3=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme});await ctx3.clock.setFixedTime(new Date(2026,11,16,10,0,0));
 await ctx3.addInitScript(()=>localStorage.setItem('fit.zdr','1')); // zastrzeżenie zdrowotne potwierdzone (sprawdza je tests/ustawienia.js)

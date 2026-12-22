@@ -27,6 +27,7 @@ ok([1,2,2.5,5,8,.5].map(sl).join()==='1 z 8 kawałków,2 z 8 kawałków,2½ z 8 
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[];
 const open=async(o={},days={})=>{const c=await b.newContext({viewport:{width:402,height:874},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block',...o});
   await c.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:'{"items":[]}'}));
+  await c.addInitScript(()=>{const A=window.AudioContext;window.__ac=[];window.AudioContext=class extends A{constructor(...a){super(...a);__ac.push(this)}}});
   await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify({settings:{promo:0},days,foods:{},routines:{},workouts:{},favs:{},savedAt:1}));
   const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL0);await p.waitForSelector('[data-a=add]');const cdp=await c.newCDPSession(p),q={c,p};
   // punkty w układzie rysunku (360 × 176)
@@ -64,6 +65,7 @@ test(async()=>{const q=await open(),{p}=q;await q.otworz('pizza margherita'); //
   for(const x of[[220,60],[240,110],[195,140],[150,135]])await q.palec([x],0);s=await q.stan();ok(s.t==='4 z 8 kawałków'&&s.g==='240','cztery szybkie stuknięcia w cztery kawałki: liczy się każde '+js(s));await p.fill('#g','0');await p.waitForTimeout(900);
   await p.focus('#kes');await p.keyboard.press('ArrowRight');await p.keyboard.press('ArrowRight');s=await q.stan();const ar=await p.evaluate(()=>{const e=document.querySelector('#kes');return[e.getAttribute('role'),e.getAttribute('aria-label'),e.getAttribute('aria-valuetext')].join('|')});ok(+s.g>0&&+s.g<=120&&/^slider\|Zjedz palcem: Pizza margherita\|\d+ g, /.test(ar),'strzałki na klawiaturze i czytnik ekranu: '+ar);
   await p.fill('#g','');s=await q.stan(500);await p.fill('#g','0');s=await q.stan(900);ok(s.z===0&&s.t==='Zjedz palcem','zero gramów: talerz stoi pełny '+js(s));
+  const ac=()=>p.evaluate(()=>(window.__ac||[]).map(a=>a.state).join()),a1=await ac();await q.shut();await p.waitForTimeout(900);const a2=await ac();await q.otworz('pizza margherita');await p.waitForTimeout(500);const a3=await ac();ok([a1,a2,a3].join()==='running,suspended,running','dźwięk zasypia po zamknięciu arkusza i wraca przy następnym ('+[a1,a2,a3]+')');
   const g0=await p.locator('.ksz').innerHTML();await p.locator('.ksz').tap();ok(await p.evaluate(()=>localStorage['fit.kesDzw'])==='0'&&await p.locator('.ksz').innerHTML()!==g0,'głośnik wyłącza dźwięk i to pamięta');
   const y=await p.evaluate(()=>{const s=document.querySelector('#sheet');s.scrollTop=0;return s.scrollHeight-s.clientHeight});if(y>20){const r=await p.locator('#sheet label[for=g]').boundingBox(),cd=await q.c.newCDPSession(p);await cd.send('Input.synthesizeScrollGesture',{x:r.x+20,y:r.y+5,yDistance:-120,gestureSourceType:'touch'}).catch(()=>{})}
   ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.kes')).touchAction)==='none','na rysunku palec nie przewija arkusza');await q.c.close()});

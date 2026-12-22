@@ -29,6 +29,7 @@ function bufor(k,nr){const sr=AC.sampleRate,d=DZ[k],L=Math.round(sr*.2),b=AC.cre
   for(let i=0;i<L;i++)x[i]*=d.g/m;return b}
 function graj(k){if(!AC||!H.dzw||!H.dzw())return;try{const n=Math.floor(Math.random()*4),b=(BUF[k]=BUF[k]||[])[n]||(BUF[k][n]=bufor(k,n)),s=AC.createBufferSource(),v=AC.createGain();s.buffer=b;s.playbackRate.value=.9+Math.random()*.2;v.gain.value=.5;s.connect(v);v.connect(AC.destination);s.start()}catch(_){}}
 export function kesAudio(){if(H.dzw&&!H.dzw())return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext);if(AC.state!=='running')AC.resume()}catch(_){}}
+const cisza=()=>setTimeout(()=>{if(AC&&AC.state==='running'&&!document.querySelector('kes-y'))AC.suspend()},700); // po zamknięciu arkusza nic nie trzyma głośnika
 
 /* ---------- rysowanie ----------
    Zjedzone wycina clipPath z regułą evenodd: wielki prostokąt minus kształt kęsów. Resztki (ości, skórka, papierek) leżą pod spodem w „pod”, więc same wychodzą na wierzch. */
@@ -136,7 +137,7 @@ function gora(ok,x,y){const p=Z&&Z.p;if(!p)return;clearTimeout(p.tt);
 export function kesD(){if(!Z)return;Z.cale++;Z.cel.fill(0);Z.akt.fill(0);postaw(1);pokaz()}
 export function kesT(){if(!Z||!Z.cale)return;Z.cale--;if(!wGr())Z.prop=Z.start;znak();zmiana();if(Z.prop){Z.ost=Z.start;H.zmiana(Z.start)}guziki()}
 export function kesZ(){$k('.ksz').innerHTML=glos();kesAudio();graj(Z.dz)}
-export function kesInit(){customElements.define('kes-y',class extends HTMLElement{connectedCallback(){if(this.r)return;this.r=1;let id=null;const T=e=>[...e.changedTouches].find(t=>t.identifier===id),poza=e=>e.target.closest('button');
+export function kesInit(){customElements.define('kes-y',class extends HTMLElement{disconnectedCallback(){cisza()}connectedCallback(){if(this.r)return;this.r=1;let id=null;const T=e=>[...e.changedTouches].find(t=>t.identifier===id),poza=e=>e.target.closest('button');
   this.addEventListener('touchstart',e=>{if(poza(e))return;if(e.touches.length>1){if(Z&&Z.p)gora(0);return}const t=e.changedTouches[0];id=t.identifier;dol(t.clientX,t.clientY)},{passive:true});
   this.addEventListener('touchmove',e=>{const t=T(e);if(!t||!Z||!Z.p)return;if(e.cancelable)e.preventDefault();rusz(t.clientX,t.clientY)},{passive:false});
   this.addEventListener('touchend',e=>{const t=T(e);if(!t||!Z||!Z.p)return;if(Z.p.ruch||!SW)e.preventDefault();kesAudio();gora(1,t.clientX,t.clientY);id=null},{passive:false}); // samo stuknięcie zostaje dla przełącznika: to on drga

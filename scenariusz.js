@@ -1,6 +1,6 @@
 // Pierwsze przejście: czy wszystko działa, droga paragonu z wklejonego tekstu, dotyk i klawiatura.
 module.exports=async P=>{const G=require('./pomoc')(P),{js,shot,log,sleep,pilot,sh,UDID,dotyk}=P,{tap,gdzie,suw}=G;
-await P.serwuj('main');await P.laduj();
+await P.serwuj('main');await P.palec.jest(240000);await P.strona.jest(240000);await P.laduj();
 log('przeglądarka',await js(()=>({ua:navigator.userAgent,w:innerWidth,h:innerHeight,sw:'switch' in HTMLInputElement.prototype,dpr:devicePixelRatio,gora:getComputedStyle(document.documentElement).getPropertyValue('--sat'),vv:visualViewport.height,ver:document.querySelector('script[type=module]')?.src})));
 await G.dane();await P.laduj();await sleep(800);await shot('dieta');await G.bledy();
 await tap('[data-a=add][data-m="0"]');await shot('dodaj');

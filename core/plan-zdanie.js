@@ -2,7 +2,7 @@
    planZ(tekst) = {dni:[{name,wd,ex:[{name,raw,own,sure,alt,s,r,czas}]}],pom:[pominięte wiersze]}.
    Kolejność: czyszczenie i podział na wiersze, liczby i wzory serii, potem jeden przebieg po słowach: nazwa zbiera słowa, a wzór trafia do nazwy
    przed nim („ława 4x6”) albo po nim („cztery serie podciągania”). Czego nie ma w bibliotece, zostaje pod własną nazwą (own), a zgadnięte ma sure:false. */
-import {nz} from './util.js?v=1.39.0';
+import {nz} from './util.js?v=1.40.0';
 
 /* ---------- nazwa ćwiczenia ---------- */
 const HAN=/hantl|hantel|hanlt|sztangiel|\bdb\b|dumbbel/,SZT=/sztang(?!iel)|gryf|barbell|laman|\bez\b/,WYC=/wyciag|\blin(k|a|e|y|ie)|\bbram|cable|kabl|sznur/,MAS=/maszyn|machine|atlas|smith|hammer strength/,SKO=/skos|incline|dodatni/;

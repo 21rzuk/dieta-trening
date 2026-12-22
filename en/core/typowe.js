@@ -2,8 +2,8 @@
    Pięć prostych sposobów zgaduje osobno: jak ostatnio, co często ostatnio, ten sam dzień tygodnia, robocze albo weekend, co zwykle szło po poprzednim posiłku.
    Każdy dostaje wagę za to, jak zgadłby ostatnie dni tej osoby, więc karta sama się uczy, czy ktoś je w kółko to samo, na zmianę, czy gotuje na dwa dni.
    Tylko historia z telefonu. Pomiar na zmyślonych jadłospisach: pierwsza karta trafia średnio w 44% dni (sam „ostatni posiłek” 25%), jedna z pięciu w 72%. */
-import {nz,pd} from './util.js?v=1.39.0';
-import {S} from './state.js?v=1.39.0';
+import {nz,pd} from './util.js?v=1.40.0';
+import {S} from './state.js?v=1.40.0';
 const DOBA=864e5,NAUKA=14;
 const norm=m=>{let s=0;for(const v of m.values())s+=v;if(s)for(const[k,v]of m)m.set(k,v/s);return m};
 const licz=(H,w)=>{const m=new Map;for(const x of H){const v=w(x);if(v)m.set(x.z,(m.get(x.z)||0)+v)}return norm(m)};

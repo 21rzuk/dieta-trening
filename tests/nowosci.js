@@ -54,7 +54,7 @@ await q.tap('#sheet [data-a=close]');
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');ok((await grupy(q))[0]==='Nowe','do zamknięcia aplikacji „Nowe” zostaje na górze listy');await q.ctx.close();
 
 // „Pokaż” przy każdej rzeczy, po kolei paskiem
-q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await nowe(q);await rozwin(q);const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={karta:'dieta',wlasny:'dieta',menu:'dieta',palec:'dieta',etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',lista:'dieta',lodowka:'dieta',stol:'dieta',miejsca:'dieta',zamowienie:'dieta',plan:'trening',plyty:'trening',sila:'trening',pasek:'dieta',liczby:'dieta'};
+q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await nowe(q);await rozwin(q);const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={pulpit:'dieta',karta:'dieta',wlasny:'dieta',menu:'dieta',palec:'dieta',etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',lista:'dieta',lodowka:'dieta',stol:'dieta',miejsca:'dieta',zamowienie:'dieta',plan:'trening',plyty:'trening',sila:'trening',liczby:'dieta'};
 ok(ile>=13&&NOWE.filter(x=>!K.includes(x.k)).every(x=>/^W treningu/.test(x.w)),`„Pokaż” ma ${ile} rzeczy, a bez niego są tylko te widoczne w trakcie treningu`);
 await tap('#sheet [data-a=nwGo]');
 const krok=async(p,x,i,n,pasek)=>{await p.waitForTimeout(420); // rzecz jest na ekranie, nic jej nie zasłania, a w ramce jest tylko ona

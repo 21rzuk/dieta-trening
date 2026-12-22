@@ -8,8 +8,8 @@ await tap('[data-a=skan]',0,{po:1200});await shot('skan');await G.pytanie();awai
 await tap('.skt [data-k=paragon]');await shot('paragon');
 const PAR=`SKLEP TESTOWY SP. Z O.O.\nPARAGON FISKALNY\nSerekWiejski200g C 1 x2,99 2,99C\nJogNaturalny400g C 2 x3,49 6,98C\nBanany luz C 0,850 x5,99 5,09C\nMigdałyŁusk200g C 1 x9,99 9,99C\nZorblax Kwiku 90g B 1 x4,00 4,00B\nPierś z kurczaka C 0,612 x24,99 15,29C\nRyż biały 1kg B 1 x5,49 5,49B\nMlekoUHT 2% C 1 x3,29 3,29C\nChleb żytni C 1 x4,99 4,99C\nSerGouda plast C 1 x6,99 6,99C\nPłyn do naczyń 1l A 1 x6,99 6,99A\nSUMA PLN 67,10\n${G.D(-1)} 12:00`;
 log('schowek',await G.schowek(PAR));
-await tap('[data-a=parPaste]',0,{po:1300});await shot('po-wklej');
-const wk=await gdzie('[data-a=parPaste]');await G.xy(wk.x,wk.y-48);await sleep(1800); // dymek „Wklej” iOS pokazuje 48 pt nad palcem
+const wk=await tap('[data-a=parPaste]',0,{po:1300});await shot('po-wklej');
+await G.xy(wk.x,wk.y-48);await sleep(1800); // dymek „Wklej” iOS pokazuje 48 pt nad palcem, a strona stoi, dopóki jest na ekranie
 await shot('po-dymku');log('arkusz',await js(()=>document.querySelector('#sheet .top')?.innerText));
 if(!await js(()=>!!document.querySelector('#parok'))){await js(t=>{document.querySelector('#prt').value=t},PAR);await tap('[data-a=parGo]',0,{po:2000})}
 await shot('sprawdz');

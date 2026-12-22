@@ -18,16 +18,20 @@ const die = m => { console.error(m); process.exit(1); };
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych.
 const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js'];
 
+// Kod bez tekstów na ekran, kopiowany bez zmian: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu.
+const KOPIA = ['core/cwiczenia-en.js'];
+
 // Miejsca, w których angielska wersja działa inaczej niż polska. Każde musi wystąpić w kodzie dokładnie raz (albo tyle razy, ile podano).
 const LATKI = {
   'core/foods.js': [
     ["import {S} from", "import {plFood} from './jezyk.js?v=" + VER + "';\nimport {S} from"],
-    ["export const grp=n=>{const s=nz(n)", "export const grp=n=>{const s=nz(plFood(n))"],
+    ["export const grpAt=n=>{const s=nz(n)", "export const grpAt=n=>{const s=nz(plFood(n))"],
     ["export const stt=n=>{const s=nz(n)", "export const stt=n=>{const s=nz(plFood(n))"],
     ["return{own:1,ls:[o]};const s=nz(n);", "return{own:1,ls:[o]};n=plFood(n);const s=nz(n);"],
     [/export const DBV='[^']*'/, "export const DBV='en-" + stamp + "'"],
     ["code,product_name,product_name_pl,", "code,product_name,product_name_en,"],
     ["p.product_name_pl||p.product_name", "p.product_name_en||p.product_name"]],
+  'core/miary.js': [["const nzp=n=>nz(n);", "import {plFood} from './jezyk.js?v=" + VER + "';\nconst nzp=n=>nz(plFood(n));"]],
   'core/trening.js': [
     ["import {S,day,wsorted} from", "import {wz} from './jezyk.js?v=" + VER + "';\nimport {S,day,wsorted} from"],
     ["WDL[d].toLowerCase()", "WDL[d]"],
@@ -44,7 +48,12 @@ const LATKI = {
     ["/^(OHP|T-)/", "/^(OHP|T-|EZ|Arnold|Bulgarian|French|Pallof|Romanian|Russian)/"],
     ["/^(na|z|ze|w|do|i|o|od|przy|the)$/i", "/^(on|with|to|in|for|at|and|of|from|the|a)$/i"],
     ["toLocaleUpperCase('pl')", "toLocaleUpperCase('en')"]],
+  'core/historia.js': [ // słownik ćwiczeń z obcych plików prowadzi do polskich nazw: tu od razu na angielskie; nazw wpisanych po polsku nie rozpoznaje
+    [/import \{ktore\}[^\n]*\n/, ''],
+    [/    if\(!o&&\/\[ąć[^\n]*\n/, ''],
+    ["import {zAng} from './cwiczenia-en.js?v=" + VER + "';", "import {enEx,wz} from './jezyk.js?v=" + VER + "';\nimport {zAng as zPl} from './cwiczenia-en.js?v=" + VER + "';\nconst zAng=n=>{const o=zPl(n);return o&&{...o,n:enEx(o.n),alt:o.alt.map(enEx)}};"]],
   'ui/albumy.js': [
+    ["(w.imp==='Strong'?'ze ':'z ')", "'from '"],
     ["/^(Dziś|Wczoraj)$/", "/^(Today|Yesterday)$/"],
     ["'bit11.mp3?v=1'", "'" + PRE + "bit11.mp3?v=1'"]],
   'ui/okladki.js': [
@@ -55,8 +64,10 @@ const LATKI = {
     // plan z tekstu zna tylko polskie nazwy ćwiczeń: „Nowy plan” od razu otwiera edytor
     [/import \{planZ\}[^\n]*\n/, ''],
     ['data-a="zpNew">Nowy plan', 'data-a="editR">Nowy plan'],
-    [/\/\* -+ plan z tekstu -+[\s\S]*?(?=\/\* -+ akcje -+)/, ''],
-    [/  zpNew\(\)\{[\s\S]*?(?=  editR\(d\))/, ''],
+    [/\/\* -+ plan z tekstu -+[\s\S]*?(?=\/\* -+ historia z innej aplikacji -+)/, ''],
+    ["WDL[x.d].toLowerCase()", "WDL[x.d]"],
+    ["(x==='Strong'?'ze ':'z ')", "'from '"],
+    [/  zpNew\(\)\{[\s\S]*?(?=  hsNew\(\))/, ''],
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
     // bez czytnika paragonów, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,termin} from", "import {kid,kupLista,kupione} from"],
@@ -99,7 +110,7 @@ const LATKI = {
     ["t.label.toLowerCase()", "t.label"]],
 };
 // wzorce na polskie nazwy ćwiczeń: test na polskim odpowiedniku nazwy; nowe wzorce w core/trening.js wchodzą tu same
-const naCw = (f, re) => f === 'ui/okladki.js' && /sztang|\^Podc/.test(re) || f === 'core/trening.js' && /\p{L}{3}/u.test(re.replace(/\\u[\da-f]{4}/g, '')) || f === 'ui/app.js' && /hantl|sztang/.test(re);
+const naCw = (f, re) => f === 'core/historia.js' && /pomocą/.test(re) || f === 'ui/okladki.js' && /sztang|\^Podc/.test(re) || f === 'core/trening.js' && /\p{L}{3}/u.test(re.replace(/\\u[\da-f]{4}/g, '')) || f === 'ui/app.js' && /hantl|sztang/.test(re);
 
 function latki(f, s) {
   for (const [a, b, n = 1] of LATKI[f] || []) {
@@ -166,7 +177,7 @@ function sw(s) {
 
 (async () => {
   const mods = ['core', 'platform', 'ui'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.js')).map(f => d + '/' + f));
-  for (const f of mods) if (!POMIN.includes(f)) out[f === 'ui/app.js' ? 'ui/app-en.js' : f] = kod(f, rd(f));
+  for (const f of mods) if (!POMIN.includes(f)) out[f === 'ui/app.js' ? 'ui/app-en.js' : f] = KOPIA.includes(f) ? rd(f) : kod(f, rd(f));
   out['core/jezyk.js'] = rd('i18n/jezyk.en.js').replace('?v=0.0.0', '?v=' + VER);
   out['index.html'] = html(rd('index.html'));
   out['sw.js'] = sw(rd('sw.js'));
@@ -175,9 +186,9 @@ function sw(s) {
   out['manifest.webmanifest'] = JSON.stringify(man, null, 2) + '\n';
 
   // pary nazw do zamiany w danych: te same listy z polskich i angielskich modułów, pozycja po pozycji
-  const imp = f => import(pathToFileURL(path.join(root, f)).href), T = await imp('core/trening.js'), F = await imp('core/foods.js');
+  const imp = f => import(pathToFileURL(path.join(root, f)).href), T = await imp('core/trening.js'), F = await imp('core/foods.js'), C = await imp('core/cwiczenia-en.js');
   const tl = k => { if (!(k in D.teksty) && !ign.has(k)) miss.push('nazwa: ' + k); return D.teksty[k] || k; };
-  const cw = [...new Set([...T.EXLIB, ...T.ALT.flatMap(x => x[1]), ...T.PACKS.flatMap(p => p.days.flatMap(d => d.ex.map(e => e[0])))])].map(n => [n, tl(n)]);
+  const cw = [...new Set([...T.EXLIB, ...T.ALT.flatMap(x => x[1]), ...T.PACKS.flatMap(p => p.days.flatMap(d => d.ex.map(e => e[0]))), ...Object.values(C.POZA)])].map(n => [n, tl(n)]);
   const plany = [...new Set([...T.PACKS.flatMap(p => p.days.map(d => d.name)), ...T.CARDIO, ...D.plany])].map(n => [n, tl(n)]);
   const je = Object.entries(D.produkty), sp = F.PMETH.map(n => [n, tl(n)]);
   const dl = Object.values(T.WHY).map(n => [n, tl(n)]), cel = [['Cel na dziś: ', tl('Cel na dziś:') + ' '], [T.AMR, tl(T.AMR)], ['masa ciała', tl('masa ciała')]];

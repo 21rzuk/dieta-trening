@@ -27,8 +27,9 @@ function zmien(o,M){if(!o||typeof o!=='object')return o;
     const q='k:'+nz(n).replace(/\s+/g,' ');x.name=n;if(q===k)continue;const old=o.bought[q];if(!old||(x.u||0)>=(old.u||0)){o.bought[q]=x;x.id=q}delete o.bought[k]}
   for(const x of obj(o.routines)){x.name=zam(M.pl,x.name);if(Array.isArray(x.ex))for(const e of x.ex)if(e)e.name=zam(M.cw,e.name)}
   for(const w of obj(o.workouts)){w.name=zam(M.pl,w.name);if(Array.isArray(w.ex))for(const e of w.ex)if(e){e.name=zam(M.cw,e.name);if(e.note)e.note=nota(e.note,M)}}
-  const g=o.settings;if(g&&typeof g==='object'){for(const k of['exn','rx','stp','hold','rf'])klucze(g[k],M.cw);klucze(g.prep,M.je);for(const p of obj(g.prep))if(p.m)p.m=zam(M.sp,p.m)}
+  const g=o.settings;if(g&&typeof g==='object'){for(const k of['exn','rx','stp','hold','rf'])klucze(g[k],M.cw);klucze(g.prep,M.je);if(g.imN&&typeof g.imN==='object')for(const k of Object.keys(g.imN))g.imN[k]=zam(M.cw,g.imN[k]);for(const p of obj(g.prep))if(p.m)p.m=zam(M.sp,p.m)}
   return o}
+export const enEx=n=>zam(NAEN.cw,n); // polska nazwa ćwiczenia z naszych list -> angielska
 export const wJezyku=o=>zmien(o,NAEN);
 export const naDrugi=o=>{try{localStorage.setItem('fit.lang','pl')}catch(e){}return zmien(o,NAPL)};
 // Polski odpowiednik nazwy dla wzorców. Nazw spoza list (wpisane ręcznie, z bazy sklepowej) dotyczą słowa kluczowe.
@@ -36,7 +37,13 @@ const SLC=[[/smith/,'maszyna smitha'],[/barbell|bench press|\brow\b.*bar/,'sztan
   [/romanian|deadlift|\brdl\b/,'Martwy ciąg'],[/hip thrust/,'Hip thrust'],[/split squat|lunge/,'Przysiad bułgarski'],[/squat/,'Przysiad'],[/pull-?ups?|chin-?ups?/,'Podciąganie'],[/\bdips?\b/,'Dipy'],[/pulldown/,'Ściąganie'],
   [/\brows?\b/,'Wiosłowanie'],[/lateral raise|side raise/,'Wznosy bokiem'],[/rear delt|reverse fly/,'Odwrotne rozpiętki'],[/\bfly(es)?\b|pec deck/,'Rozpiętki'],[/face pull/,'Face pull'],[/hammer/,'młotkowe'],[/leg curl/,'Uginanie nóg'],[/preacher/,'Uginanie na modlitewniku'],[/curl/,'Uginanie ramion'],
   [/leg press/,'Wypychanie na suwnicy'],[/leg extension/,'Prostowanie nóg'],[/skull ?crusher|french press/,'francuskie'],[/pushdown|triceps extension|kickback/,'Prostowanie ramion'],[/cable|pulley/,'wyciąg'],[/machine/,'maszyna'],[/kettlebell/,'kettlebell'],[/landmine/,'Landmine'],[/press/,'wyciskanie'],[/\bez\b/,'EZ']];
-const SLF=[[/peanut butter|almond butter|nut butter/,'maslo orzechowe'],[/instant noodle|ramen/,'zupka instant ramen'],[/^(.* )?soup\b/,'zupa'],[/lasagn/,'lasagne'],[/pizza/,'pizza'],[/burger/,'burger'],[/nugget/,'nuggetsy'],[/fish (finger|stick)/,'paluszki rybne'],
+const SLF=[[/peanut butter|almond butter|nut butter/,'maslo orzechowe'],
+  // po trochu: przyprawy, sosy, smarowidła (porcje w core/miary.js); po angielsku rzeczownik stoi na końcu nazwy, przed marką w nawiasie
+  ...[['soy sauce|tamari','sos sojowy'],['hot sauce|sriracha|tabasco','sos tabasco'],['dressing|vinaigrette|dip','dressing'],['vinegar','ocet'],['pesto','pesto'],['hazelnut spread|nutella|chocolate spread','krem czekoladowy'],['tahini','tahini'],['margarine','margaryna'],['lard|ghee','smalec'],
+    ['syrup|molasses','syrop'],['jelly|preserves|marmalade|fruit spread','dzem'],['whipped cream','bita smietana'],['creamer','zabielacz'],['salt','sol'],['seasoning|spice (?:mix|blend)|spices','przyprawa'],['pepper(?<!(?:bell|red|green|yellow|sweet) pepper)','pieprz'],['cinnamon','cynamon'],['turmeric','kurkuma'],['cumin','kumin'],['oregano','oregano'],['basil','bazylia'],
+    ['sugar','cukier'],['sweetener|stevia','slodzik'],['cocoa','kakao'],['flour','maka'],['bread ?crumbs','bulka tarta'],['bouillon|stock cubes?','kostka bulion'],['baking (?:powder|soda)','proszek do pieczenia'],['raisins|sultanas','rodzynki'],['dried cranberries','zurawina suszona'],['dates','daktyle'],['olives','oliwki'],['capers','kapary'],
+    ['parmesan|parmigiano|pecorino','parmezan'],['feta','feta'],['salami|pepperoni|chorizo','salami'],['crackers?','krakersy'],['pretzels?','precelki'],['popcorn','popcorn'],['creatine|bcaa','kreatyna']].map(([w,p])=>[new RegExp('\\b(?:'+w+')(?: powder| ground)? *(?:\\(|,|$)'),p]),
+  [/instant noodle|ramen/,'zupka instant ramen'],[/^(.* )?soup\b/,'zupa'],[/lasagn/,'lasagne'],[/pizza/,'pizza'],[/burger/,'burger'],[/nugget/,'nuggetsy'],[/fish (finger|stick)/,'paluszki rybne'],
   [/french fries|oven chips|\bfries\b/,'frytki'],[/potato chips|crisps|tortilla chips|nachos/,'chipsy'],[/chocolate/,'czekolada'],[/protein bar|cereal bar|granola bar|\bbar\b/,'baton'],[/cookie|biscuit/,'ciastka'],[/ice cream/,'lody'],[/candy|gumm(y|ies)/,'zelki'],[/\bcake\b|brownie|muffin/,'ciasto'],
   [/oat milk|oat drink/,'napoj owsiany'],[/almond milk|almond drink/,'napoj migdalowy'],[/soy milk|soya drink/,'napoj sojowy'],[/protein powder|whey|casein|isolate/,'odzywka wpc'],[/\bmilk\b/,'mleko'],[/skyr/,'skyr'],[/yogh?urt/,'jogurt'],[/kefir/,'kefir'],[/cottage cheese|cream cheese/,'serek'],[/sour cream|heavy cream|whipping cream/,'smietana'],[/cheese|cheddar|mozzarella/,'ser'],
   [/\bjuice\b/,'sok'],[/\bcola\b|soda|lemonade/,'cola'],[/\bcoffee\b/,'kawa'],[/\btea\b/,'herbata'],[/\bbeer\b/,'piwo'],[/\bwine\b/,'wino'],[/\bwater\b/,'woda'],

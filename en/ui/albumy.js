@@ -32,7 +32,7 @@ const when=w=>{const l=dlabel(w.date),d=dshort(w.date);return esc(/^(Today|Yeste
 export function tile(w){const at=`class="alb" data-a="showW" data-id="${esc(w.id)}"`;
   if(w.kind)return`<button ${at}><span class="cv car"><b>${w.m?cdist(w):w.min+'\u00a0min'}</b></span><b>${esc(w.name)}</b><small>${when(w)} · ${w.min}\u00a0min${w.m?' · '+cdist(w):''}</small></button>`;
   const a=A[w.id],n=w.ex.reduce((n,e)=>n+e.sets.length,0);
-  return`<button ${at}${a?` aria-label="${esc(w.name)}, ${when(w)}, album ${esc(a.title)}"`:''}>${a?box(a):'<span class="cv"></span>'}<b>${esc(w.name)}</b><small>${when(w)} · ${pl(n,'set','sets','sets')}${w.imp?typeof w.imp==='string'?' · '+(w.imp==='Strong'?'ze ':'of ')+esc(w.imp):' · from notes':''}</small></button>`}
+  return`<button ${at}${a?` aria-label="${esc(w.name)}, ${when(w)}, album ${esc(a.title)}"`:''}>${a?box(a):'<span class="cv"></span>'}<b>${esc(w.name)}</b><small>${when(w)} · ${pl(n,'set','sets','sets')}${w.imp?typeof w.imp==='string'?' · '+'from '+esc(w.imp):' · from notes':''}</small></button>`}
 export function shelf(){ // cała historia, miesiąc po miesiącu
   count();const M=['January','February','March','April','May','June','July','August','September','October','November','December'],g={};
   for(const w of wsorted())if(w.end)(g[w.date.slice(0,7)]??=[]).push(w);

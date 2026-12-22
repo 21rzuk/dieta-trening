@@ -2,7 +2,6 @@
    zAng(nazwa) = {n, sure, alt} albo null (nie znam: zostaje nazwa z pliku). n: nazwa ze Szlifu, sure:false: zgadnięta, pytam; alt: inne możliwości.
    Zasada: ruch i sprzęt muszą się zgadzać co do słowa. Każde słowo ponad opis ruchu („deficit”, „pause”, „behind the neck”) znaczy inne ćwiczenie,
    więc nazwa zostaje z pliku. Cicha pomyłka jest gorsza niż brak dopasowania: skleja dwa różne ciężary w jedną historię i psuje cel. */
-import {EXLIB} from './trening.js?v=1.25.8';
 const J=[ // ujednolicenie słów; kolejność ma znaczenie
   [/[’'`]s\b/g,''],[/[()[\]\-–—_/,.:;+&]+/g,' '],[/\bez\s?bar\b|\beasy bar\b|\bcurl bar\b/g,'ez'],[/\b(trap|hex)\s?bar\b/g,'trapbar'],[/\bt\s?bar\b/g,'tbar'],[/\bpull\s?ups?\b/g,'pullup'],[/\bchin\s?ups?\b/g,'chinup'],[/\b(push|press)\s?ups?\b/g,'pushup'],
   [/\b(push|press)\s?downs?\b/g,'pushdown'],[/\bpull\s?downs?\b/g,'pulldown'],[/\bdead\s?lifts?\b/g,'deadlift'],[/\bskull\s?crushers?\b/g,'skullcrusher'],[/\bpull\s?overs?\b/g,'pullover'],[/\bpec\s?dec?k\b|\bbutterfly\b/g,'pecdeck'],[/\bcross\s?overs?\b/g,'crossover'],
@@ -56,4 +55,4 @@ export function zAng(nazwa){const kl=String(nazwa??'').trim();if(pam.has(kl))ret
   if(q.has('W')&&(q.has('D')||q.has('B')||q.has('P')))q.delete('W');
   let best=null;for(const x of T){if(!x.w.every(w=>ruch.includes(w))||best&&x.w.length<=best.w.length)continue;const e=[...q].join('');if(e in x.eq&&ruch.every(w=>x.w.includes(w)||x.nic.has(w)))best=x}
   const o=best?wynik(best.eq[[...q].join('')]):null;pam.set(kl,o);return o}
-export const BIBL=Object.values(N).filter(n=>!Object.values(POZA).includes(n)),spozaListy=()=>BIBL.filter(n=>!EXLIB.includes(n)); // dla testu: musi być puste
+export const BIBL=Object.values(N).filter(n=>!Object.values(POZA).includes(n)),spozaListy=lista=>BIBL.filter(n=>!lista.includes(n)); // dla testu: z EXLIB musi być puste

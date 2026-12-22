@@ -38,7 +38,7 @@ const liczba=x=>{let s=String(x??'').trim().replace(/[\s\u00a0]/g,'');if(!s)retu
   if(s.includes(',')&&s.includes('.'))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else s=s.replace(',','.');const v=parseFloat(s);return isFinite(v)?v:NaN};
 export const sekundy=x=>{const s=String(x??'').trim();if(!s)return 0;let m;if((m=/^(?:(\d+):)?(\d+):(\d+)$/.exec(s)))return(+m[1]||0)*3600+ +m[2]*60+ +m[3]; // „1:05:00”, „1h 5m”, „3840”
   if(/[hms]/i.test(s)){const g=re=>+(re.exec(s)||[])[1]||0;return g(/(\d+)\s*h/i)*3600+g(/(\d+)\s*m/i)*60+g(/(\d+)\s*s/i)}const v=liczba(s);return v>0?v:0};
-const MC=[['jan','sty','ene','janv','gen','oca','янв'],['feb','lut','fev','sub','фев'],['mar','mrz','maer','мар'],['apr','kwi','abr','avr','nis','апр'],['may','maj','mai','mag','май','мая'],['jun','cze','juin','giu','haz','июн'],['jul','lip','juil','lug','tem','июл'],['aug','sie','ago','aou','авг'],['sep','wrz','set','eyl','сен'],['oct','paz','okt','out','ott','eki','окт'],['nov','lis','kas','ноя'],['dec','gru','dez','dic','ara','дек']];
+const MC='jan sty ene janv gen oca янв|feb lut fev sub фев|mar mrz maer мар|apr kwi abr avr nis апр|may maj mai mag май мая|jun cze juin giu haz июн|jul lip juil lug tem июл|aug sie ago aou авг|sep wrz set eyl сен|oct paz okt out ott eki окт|nov lis kas ноя|dec gru dez dic ara дек'.split('|').map(x=>x.split(' '));
 const miesiac=s=>{s=nz(s);let b=-1,l=0;MC.forEach((a,i)=>a.forEach(p=>{if(s.startsWith(p)&&p.length>l){b=i;l=p.length}}));return b+1};
 function mdPierwszy(L){let a=0,b=0,am=0;for(const s of L){const m=/^(\d{1,2})[/-](\d{1,2})[/-]\d{2,4}/.exec(s);if(!m)continue;if(+m[1]>12)a++;if(+m[2]>12)b++;if(/[ap]\.?m\.?$/i.test(s))am++}return b>a||(!a&&!b&&am>0)} // 03/04/2026: kolejność rozstrzyga cała kolumna
 const p2=n=>String(n).padStart(2,'0');
@@ -51,9 +51,26 @@ export function data(x,md=false){const s=String(x??'').trim();let y,m,d,g=12,i=0
   const D=new Date(y,m-1,d,g,i,h&&h[3]?+h[3]:0);if(y<2000||y>2100||!(m>=1&&m<=12)||D.getDate()!==d||D.getMonth()!==m-1)return null;return{k:`${y}-${p2(m)}-${p2(d)}`,t:+D,h:!!h}}
 
 /* ---------- kolumny ---------- */
-const KOL={data:['start time','date','workout date','start','data'],kon:['end time','end'],nazwa:['title','workout name','workout','workout title','routine','nazwa treningu','trening'],cw:['exercise title','exercise name','exercise','cwiczenie','nazwa cwiczenia'],
-  kg:['weight kg','weight kgs','ciezar kg'],lb:['weight lbs','weight lb'],w:['weight','ciezar'],jed:['weight unit','unit','jednostka'],r:['reps','repetitions','powtorzenia'],typ:['set type'],nr:['set order','set'],id:['workout #','workout id'],
-  sek:['duration seconds','seconds','time'],czas:['duration','workout duration','duration sec'],km:['distance km'],mi:['distance miles'],me:['distance meters'],dy:['distance'],dj:['distance unit'],kat:['category']};
+const KOL=Object.fromEntries(`data:start time|date|workout date|start|data
+  kon:end time|end
+  nazwa:title|workout name|workout|workout title|routine|nazwa treningu|trening
+  cw:exercise title|exercise name|exercise|cwiczenie|nazwa cwiczenia
+  kg:weight kg|weight kgs|ciezar kg
+  lb:weight lbs|weight lb
+  w:weight|ciezar
+  jed:weight unit|unit|jednostka
+  r:reps|repetitions|powtorzenia
+  typ:set type
+  nr:set order|set
+  id:workout #|workout id
+  sek:duration seconds|seconds|time
+  czas:duration|workout duration|duration sec
+  km:distance km
+  mi:distance miles
+  me:distance meters
+  dy:distance
+  dj:distance unit
+  kat:category`.split('\n').map(x=>x.trim().split(':')).map(([k,v])=>[k,v.split('|')]));
 const LB=.45359237,CARDIO=[[/\b(run|running|jog|jogging|sprint|treadmill|bieg\w*|bieznia)\b/,'Bieganie'],[/\b(cycling|bike|biking|spinning|rower\w*)\b/,'Rower'],[/\b(swim|swimming|plywanie|basen)\b/,'Basen'],[/\b(walk|walking|hike|hiking|spacer|marsz)\b/,'Spacer'],[/\b(elliptical|row|rowing|rower|stair\w*|step mill|jump rope|jumping rope|skipping|hiit|aerobics|boxing|climbing|skiing|ski\w*|orbitrek|cardio)\b/,'Inne cardio']];
 export const cardioZ=n=>{const s=klucz(n);if(/farmer|lunge|carry/.test(s))return'';for(const[re,x]of CARDIO)if(re.test(s))return x;return''};
 /* czytaj(ArrayBuffer albo tekst) = {src, W:[{t,k,h,kon,tr,raw,w,lb,r,sek,m}], jed: czy plik mówi, w czym są ciężary, rozg, pom}. Błąd: ZlyPlik z tekstem dla człowieka. */
@@ -62,7 +79,7 @@ export function czytaj(we){const t=typeof we==='string'?we.replace(/^\ufeff/,'')
   const R=csv(t),kol=h=>{const i=h.map(klucz);return Object.fromEntries(Object.entries(KOL).map(([n,a])=>[n,a.reduce((o,x)=>o>=0?o:i.indexOf(x),-1)]))};let hi=0,c=kol(R[0]||[]);
   for(let i=1;i<Math.min(6,R.length)&&c.cw<0;i++){const q=kol(R[i]);if(q.cw>=0){hi=i;c=q}} // nagłówek bywa pod tytułem arkusza
   const H=(R[hi]||[]).map(klucz);if(c.cw<0||c.data<0)zle(H.some(x=>/fat|waist|chest|neck|measurement/.test(x))?'Tu są pomiary ciała. W tamtej aplikacji wybierz eksport treningów.':'Nie widzę w tym pliku treningów. Potrzebny jest CSV z eksportu treningów z Hevy, Strong albo FitNotes.');
-  const src=H.includes('exercise title')?'Hevy':H.includes('set order')?'Strong':H.includes('category')?'FitNotes':'pliku',at=(w,k)=>c[k]<0?'':String(w[c[k]]??'').trim(),L=R.slice(hi+1),md=mdPierwszy(L.map(w=>at(w,'data')));
+  const src=H.includes('exercise title')?'Hevy':H.includes('set order')?'Strong':H.includes('category')?'FitNotes':'CSV',at=(w,k)=>c[k]<0?'':String(w[c[k]]??'').trim(),L=R.slice(hi+1),md=mdPierwszy(L.map(w=>at(w,'data')));
   const jed=c.kg>=0||c.lb>=0||c.jed>=0&&L.some(w=>/kg|lb/i.test(at(w,'jed'))),W=[],o={src,W,jed,rozg:0,pom:0},ter=Date.now()+864e5;let daty=0;
   for(const w of L){const raw=at(w,'cw'),nr=at(w,'nr');if(!raw||/rest ?timer|^notes?$/i.test(nr))continue; // przerwy i notatki w Strong to osobne wiersze
     const d=data(at(w,'data'),md);if(!d||d.t>ter){o.pom++;continue}daty++;

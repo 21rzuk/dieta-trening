@@ -1950,7 +1950,11 @@
   "Na ekranie Trening najwyżej {0}.": "Up to {0} on the Training screen.",
   "Gdzie nie wyszło, następnym razem ten sam cel.": "Where you fell short, the goal stays the same next time.",
   "Następnym razem idą w górę.": "They go up next time.",
-  "{0}, {1}. Zero powtórzeń usuwa serię.": "{0}, {1}. Zero reps removes the set."
+  "{0}, {1}. Zero powtórzeń usuwa serię.": "{0}, {1}. Zero reps removes the set.",
+  "{0}Policzone z Twojej historii.": "{0}Based on your history.",
+  "Po kontuzji albo zmianie techniki. Starsze wyniki przestają się wtedy liczyć do celów.": "After an injury or a change of technique. Older results then stop counting towards goals.",
+  "Hevy, Strong albo FitNotes. Cele policzą się z niej od razu.": "Hevy, Strong or FitNotes. Goals are worked out from it right away.",
+  "Każdy trening to okładka i utwór z Twoich serii. Stuknij, żeby posłuchać.": "Every workout is a cover and a track made from your sets. Tap to listen."
  },
  "bez": [
   "Good Lood",

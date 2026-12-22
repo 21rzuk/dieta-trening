@@ -340,7 +340,7 @@ function vPostep(){ // Kalendarz: stuknięcie daty na górze Diety
     `<div class="sec"><div class="sh"><h2>Weight</h2><span>${w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''}</span></div>${w?`<button class="card wykB" data-a="wagaA" aria-label="Weight: chart and entry">${wykW()||'<span class="empty">Log your weight on a second day to see a chart.</span>'}</button>`:'<button class="btn sec2 wide" data-a="wagaA">Save weight</button>'}</div>`}
 function render(){
   whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():tab==='trening'?vTrening():vPostep();
-  $('#nav').innerHTML=[['dieta','Diet',IC.food],['trening','Workout',IC.gym],['postep','Calendar',IC.cal]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');
+  $('#nav').innerHTML=[['dieta','Diet',IC.food],['trening','Workout',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]||tab==='postep'&&t[0]==='dieta'}">${t[2]}${t[1]}</button>`).join('');
   tick();upBar();PLY.paint($('#v'));
 }
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;

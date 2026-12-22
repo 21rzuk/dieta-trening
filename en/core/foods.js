@@ -415,7 +415,22 @@ Fresh potted herbs|40|3|0.7|5|5
 Nori sheets|300|38|3|30|3
 Crisp lettuce|14|1.2|0.2|1.4|60
 Poultry giblets|130|18|6|0.5|150
-Half-and-half cream 12%|133|2.8|12|4|20`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
+Half-and-half cream 12%|133|2.8|12|4|20
+Pomelo|38|0.8|0|9.6|200
+Kumquat|71|1.9|0.9|15.9|60
+Physalis (cape gooseberry)|53|1.9|0.7|11.2|50
+Garden cress|32|2.6|0.7|5.5|10
+Salsify|82|3.3|0.2|18.6|150
+Pattypan squash|18|1.2|0.2|3.8|150
+Hokkaido squash|40|2|0.5|8.7|200
+Marrow squash|17|1.2|0.3|3.1|200
+Raspberry tomato|18|0.9|0.2|3.9|200
+Cherry tomatoes on the vine|18|0.9|0.2|3.9|100
+Red onion|40|1.1|0.1|9.3|60
+Garden cucumber|15|0.7|0.1|3.6|80
+Half-sour pickle|12|0.7|0.1|2.2|80
+Damson plums|46|0.7|0.3|11.4|100
+Spring cabbage|25|1.3|0.1|5.8|150`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
 /* porcje domowe: [[etykieta, gramy], ...], np. [['szt.',118],['łyżka',15],['szklanka',250]]. Szukane po nazwie (nz), więc działają
    też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE. */
 const units=s=>s?s.split(';').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}):[];
@@ -432,7 +447,7 @@ export const grpd=it=>{const m=new Map;for(const i of it){const k=gkey(i);m.has(
 export const names=it=>{const m=new Map;for(const x of it){const s=short(x.name);m.set(s,(m.get(s)||0)+1)}return[...m].map(([s,n])=>(n>1?n+'× ':'')+s).join(' · ')};
 /* Jedzenie z piekarni i sieci (tools/miejsca.txt) ma na końcu nazwy firmę w nawiasie. Nie kupuje się go w markecie,
    więc nie łączy się z gazetkami (bagietka z szynką to nie szynka w promocji), z listą zakupów ani z paragonem. */
-export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen','Green Caffè Nero','Piekarnia Putka','Gorąco Polecam','Caffe MOYA','MAX Premium Burgers','Berlin Döner Kebap','Biedronka wypieki'];
+export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen','Green Caffè Nero','Piekarnia Putka','Gorąco Polecam','Caffe MOYA','MAX Premium Burgers','Berlin Döner Kebap','Biedronka wypieki','Good Lood','Thai Wok'];
 export const zSieci=name=>SIECI.some(s=>String(name).endsWith('('+s+')'));
 /* Promocja na owoc nie dotyczy smaku: „banan” pasuje do banana i owsianki z bananem, ale nie do skyru bananowego, soku ani kisielu.
    Dlatego słowo zaczyna się od klucza i ma po nim najwyżej dwie litery (edam to nie edamame). Mięso i ryby zostają szeroko (schabowy, z łososiem). */

@@ -1846,7 +1846,22 @@ export const JEDZENIE=[
 ["Liście alg nori","Nori sheets"],
 ["Sałata chrupka","Crisp lettuce"],
 ["Podroby drobiowe","Poultry giblets"],
-["Śmietanka 12%","Half-and-half cream 12%"]];
+["Śmietanka 12%","Half-and-half cream 12%"],
+["Pomelo","Pomelo"],
+["Kumkwat","Kumquat"],
+["Miechunka (physalis)","Physalis (cape gooseberry)"],
+["Rzeżucha","Garden cress"],
+["Skorzonera","Salsify"],
+["Patison","Pattypan squash"],
+["Dynia hokkaido","Hokkaido squash"],
+["Kabaczek","Marrow squash"],
+["Pomidor malinowy","Raspberry tomato"],
+["Pomidorki koktajlowe","Cherry tomatoes on the vine"],
+["Cebula czerwona","Red onion"],
+["Ogórek gruntowy","Garden cucumber"],
+["Ogórek małosolny","Half-sour pickle"],
+["Śliwki węgierki","Damson plums"],
+["Młoda kapusta","Spring cabbage"]];
 export const SPOSOBY=[
 ["Piekarnik","Oven"],
 ["Airfryer","Airfryer"],

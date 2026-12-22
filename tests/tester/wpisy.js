@@ -13,3 +13,5 @@ module.exports={
   '#hsf':[plik('historia.csv','text/csv','Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps\n'+['05','12'].flatMap(d=>['Bench Press (Barbell)','Leg Curl (Machine)','Squat (Barbell)'].map(e=>`2026-01-${d} 18:00:00,Test,1h,${e},1,80,8`)).join('\n'))],
   '#etf':[{plik:path.join(__dirname,'../etykieta-mala.jpg')}], // plik: czytanie zdjęcia trwa kilka sekund, więc dalej idą już tylko przyciski, bez pól i strzałek
 };
+// To samo dla wersji angielskiej (--start=en/); reszta pól bez zmian
+module.exports.en={'#q':['cheese','egg, banana, skyr and rice','pizza','pizza 700 kcal','soup, bread and some cheese','zzzz'],'#fn':['Homemade chili'],'#etn':['Homemade chili'],'#zpt':['push: bench 4x6, OHP 3x8, fly 3x12'],'#ait':['rice with chicken']};

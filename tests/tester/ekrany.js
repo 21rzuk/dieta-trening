@@ -2,7 +2,7 @@
 // Nie zna układu ani nazw, więc przebudowa ekranów go nie psuje; dopisuje się najwyżej teksty do nowych pól (wpisy.js).
 // Przy każdej rzeczy sprawdza: czy reaguje, czy nic jej nie zasłania, czy nie ma błędów w kodzie, na ekranie i w zapisie, czy „Cofnij” cofa wszystko, a na każdym nowym ekranie niewygody na najmniejszym iPhonie.
 // Dwa szybkie stuknięcia mają dać to samo co jedno, chyba że pod palcem dalej jest ten sam przycisk (plus, strzałka dnia). Znalezione 22 grudnia 2026 w 1.24.0: podwójne „Bez zmian” przy wadze zaczynało trening.
-const WPISY=require('./wpisy'),{sens,roznica,bezId,zleDane}=require('./dane');
+const wpisy=require('./wpisy'),{sens,roznica,bezId,zleDane}=require('./dane');
 const POMIN=new Set(['wipe','upNow','upCheckNow','backup','lang','grajP']); // usuwanie wszystkiego, aktualizację, kopię i płyty (kilkanaście sekund liczenia dźwięku) sprawdzają osobne testy, a język przeładowuje stronę na wersję angielską
 const PRZELACZNIK=new Set(['tick','fav']),BEZ_ZMIAN=new Set(['today','setSel','gset','pmul']),TYLKO_OBRAZ=new Set(['button s=ob']),NA=3; // NA: na ilu różnych ekranach stuka ten sam przycisk
 const slowa=t=>t.replace(/[\d:.,]+/g,'');
@@ -11,7 +11,7 @@ const nazwa=k=>k.typ==='pole'?`wpisz „${String(k.v).split('\n')[0].slice(0,40)
 const wyglad=async p=>(p.plikow?'okno wyboru pliku, ':'')+await p.evaluate(()=>{const on=document.querySelector('#shade').classList.contains('on'),s=document.querySelector('#sheet'),h=s.querySelector('.top h2');
   return[__T.ekran(),on?(h?h.textContent:'arkusz'):'',on?[...s.querySelectorAll('input:not([type=range]),select,textarea')].map(x=>x.value).join('|')+' '+s.querySelectorAll('[data-a]').length+[...s.querySelectorAll('.gpl')].map(x=>/^Graj/.test(x.getAttribute('aria-label'))?' cisza':' gra'):'',document.querySelector('h1')?.textContent.replace(/\d+:\d\d/,'')].join(' / ')}); // bez zegara treningu
 
-module.exports=({tel,rob,zglos})=>{const t0=Date.now(),licz={przyciski:0,pary:0,osoby:{},drogi:{}},zmierzone=new Set(),podKom=new Set(),bezWpisu=new Set(),urwane=[],pola=new Map();
+module.exports=({tel,rob,zglos})=>{const WPISY={...wpisy,...(tel.en?wpisy.en:{})},t0=Date.now(),licz={przyciski:0,pary:0,osoby:{},drogi:{}},zmierzone=new Set(),podKom=new Set(),bezWpisu=new Set(),urwane=[],pola=new Map();
   async function zrob(p,k){let w;
     if(k.typ==='plik'){const e=(await p.evaluateHandle(k=>__T.znajdz(k),k.k)).asElement();if(!e)return null;await e.setInputFiles(k.v);w={}}
     else if(k.typ==='wypelnij'){for(const c of k.wyb){await p.evaluate(c=>__T.stuk('css:'+c,1),c);await tel.krok(p)}for(const x of k.pola)await p.evaluate(x=>__T.wpisz(x.k,x.v),x);w={}}

@@ -98,7 +98,6 @@ ok(await p.getAttribute('#fl [data-a=quick]','aria-label')==='Dodaj od razu 10 g
 const n0=(await items()).length;await tap('#fl [data-a=quick]');await p.waitForTimeout(400);it=await items();ok(it.length===n0+1&&it[n0].g===10&&Math.round(it[n0].kcal)===82,'„+” przy oliwie z bazy: '+it[n0].g+' g, '+Math.round(it[n0].kcal)+' kcal');
 await p.fill('#q','oliwa z oliwek italiamo');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(200);
 na=await napis();ok(na==='Zwykle 2 łyżeczki'&&await p.inputValue('#g')==='10','oliwa z bazy: „'+na+'”, 10 g');
-ok(!await p.$('#sheet [data-a=prepEdit]'),'przy oliwie nie ma zachęty do wpisania czasu pieczenia');
 await p.screenshot({path:path.join(OUT,'porcje-oliwa-'+scheme+'.png')});
 await p.fill('#g','4,5');na=await napis();ok(na==='1 łyżeczka','4,5 g: „'+na+'”');await tap('[data-a=savePortion]');await p.waitForTimeout(300);
 await p.fill('#q','oliwa z oliwek italiamo');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(200);na=await napis();ok(await p.inputValue('#g')==='4,5'&&na==='Zwykle 1 łyżeczka','porcja z ostatniego razu wraca co do dziesiątej grama: „'+na+'”');

@@ -180,5 +180,3 @@ export function miary(f){ // miara zapisana przy tym produkcie (UNITS) ma pierws
   const o=w.u.map(([l,g])=>[l,D[l]||(l===lz&&D[ly]?D[ly]/3:l===ly&&D[lz]?D[lz]*3:g)]); // łyżka to trzy łyżeczki, więc jedna znana wystarcza na obie
   for(const x of dom)if(!o.some(y=>y[0]===x[0])&&!(malo&&(x[0]===M.szk||x[1]>3*w.g)))o.push(x);
   return(o.some(x=>x[0]==='szt.')?o:o.sort((a,b)=>a[1]-b[1])).slice(0,4)} // sztuka przed małą i dużą sztuką, reszta od najmniejszej
-// oliwy, dżemu ani przypraw nikt nie piecze, więc nie ma przy nich zachęty do wpisania czasu i temperatury
-export const bezGarnka=f=>{const w=regula(f.name,f.kcal);return!!w.t&&w.g<=40&&!/bocz|bekon|bacon|tost|budyn|kisiel|galaret|bulion|rosol|kostk/.test(nzp(f.name))};

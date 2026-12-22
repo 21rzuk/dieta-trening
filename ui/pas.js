@@ -4,7 +4,7 @@
    Stuknięcie bez ruchu to K.tap (zwykle klawiatura). Drgnięcie jak w kole treningu: Android vibrate, iPhone systemowy przełącznik pod palcem.
    Dotyk, który zaczyna się na przełączniku, WebKit w całości oddaje przełącznikowi i strona się wtedy nie przewija, więc na iPhonie ruch w pionie
    przewijamy sami, z rozpędem (pion). Gdzie przewija system, zdarzenia nie są już cancelable i ten kod milczy.
-   K[rodzaj] = {val(el), st(v), min, max, u, name(el), side(el,v), live(el,v), save(el,v), tap(el,x,y)} albo {of(el)}, gdy zakres i krok zależą od pola
+   K[rodzaj] = {val(el), st(v,el), min, max, u, name(el), side(el,v), live(el,v), save(el,v), tap(el,x,y)} albo {of(el)}, gdy zakres i krok zależą od pola
    pasN to ten sam chwyt, tylko przezroczysty: leży na zwykłym polu z liczbą (duża liczba z − i +, serie w „Popraw serie”).
    hs-n (drgIn) to samo drgnięcie przy zwykłym przycisku: niewidoczny przełącznik leży na nim, a stuknięcie przechodzi na przycisk tuż przed hs-n.
    Safari po ruchu palca i tak wysyła z przełącznika kliknięcie, dlatego koniec dotyku po ruchu jest odwoływany: lista się przewija, nic się nie naciska. */
@@ -24,7 +24,7 @@ function draw(){const v=at(o.n),d=o.dr;d.querySelector('b').textContent=fm(v)+' 
   const s=d.querySelector('s');s.style.cssText=o.n<0?`right:calc(100% - var(--x0));width:${-o.n*PX}px`:`left:var(--x0);width:${o.n*PX}px`;o.el.querySelector('b').textContent=fm(v);if(o.k.live)o.k.live(o.el,v)}
 function step(n){n=Math.min(o.hi,Math.max(o.lo,n));if(n===o.n)return;o.n=n;draw();buzz()}
 function edge(){const p=o;if(!p||!p.on)return;const e=p.x>innerWidth-14?1:p.x<14?-1:0;if(e){p.x0-=e*PX;p.dr.style.setProperty('--x0',(parseFloat(p.dr.style.getPropertyValue('--x0'))-e*PX)+'px');step(p.n+e)}p.et=setTimeout(edge,110)} // palec przy krawędzi: linijka jedzie pod nim dalej
-function down(el,x,y){let k=K[el.dataset.k];if(k&&k.of)k=k.of(el);const b=k&&k.val(el);if(o||!(b>=0))return;const st=k.st(b),e=1e-9;
+function down(el,x,y){let k=K[el.dataset.k];if(k&&k.of)k=k.of(el);const b=k&&k.val(el);if(o||!(b>=0))return;const st=k.st(b,el),e=1e-9;
   o={el,k,b,st,x,x0:x,y,n:0,on:0,t0:performance.now(),lo:Math.ceil(k.min/st-e)-Math.ceil(b/st-e),hi:Math.floor(k.max/st+e)-Math.floor(b/st+e)}}
 function pion(y,ev){if(ev.cancelable)ev.preventDefault();o.sc.scrollTop=o.s0+o.y0-y;o.h.push([ev.timeStamp,y]);if(o.h.length>8)o.h.shift()}
 function rozped(p,kon){const b=p.h[p.h.length-1];let a=p.h.find(q=>b[0]-q[0]<90);if(a===b)a=p.h[p.h.length-2]||b;let v=kon-b[0]<60&&b[0]>a[0]?(a[1]-b[1])/(b[0]-a[0]):0,s=p.sc.scrollTop,t=performance.now(); // px na ms

@@ -15,10 +15,15 @@ module.exports=()=>{
   T.lista=()=>list().map((el,i)=>({i,a:el.dataset.a||'',s:el.dataset.s||'',tag:el.tagName,type:el.type||'',id:el.id||'',f:el.dataset.f||'',mode:el.inputMode||'',ro:!!el.readOnly,sig:sig(el),txt:txt(el).slice(0,60),
     on:el.getAttribute('aria-pressed')==='true'||el.getAttribute('aria-current')==='true',ext:el.tagName==='A'}));
   T.ruszona=null;
+  const pod=(x,y)=>{const h=document.elementFromPoint(x,y),n=h&&h.closest('hs-n');return n?n.previousElementSibling:h}; // niewidoczny przełącznik na przycisku oddaje mu stuknięcie
+  const glowny=()=>[...root().querySelectorAll('.btn.wide:not(.ghost):not(.sec2),.btn[data-a^=save]')].find(vis);
+  // przy otwartej klawiaturze pole z kursorem i zapis mają być nad nią
+  T.nadKlawiatura=()=>{const k=$('#klaw'),a=document.activeElement,out=[];if(!k||!sheetOn()||!a||!a.closest('#sheet'))return out;const dol=k.getBoundingClientRect().top,q=a.getBoundingClientRect(),h=document.elementFromPoint(q.left+Math.min(20,q.width/2),q.top+Math.min(24,q.height/2)),b=glowny();
+    if(h!==a)out.push({el:sig(a),opis:`„${txt(a).slice(0,30)}”: przy pisaniu pola nie widać`});if(b){const r=b.getBoundingClientRect();if(r.top+r.height*.7>dol)out.push({el:sig(b),opis:`„${txt(b).slice(0,30)}”: przy pisaniu trzeba schować klawiaturę albo przewinąć ${Math.round(r.bottom-dol)} px`})}return out};
   // przewija do elementu i oddaje punkt, w który trafi palec; zaslania: co leży na wierzchu
-  T.cel=i=>{const el=list()[i];if(!el)return null;T.ruszona=el;let zaslania='';
-    for(const block of['center','start','end']){el.scrollIntoView({block,behavior:'instant'});const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y);
-      if(h&&(el.contains(h)||h.closest('.wh')&&el.dataset.f===h.closest('.wh').dataset.w&&el.closest('.set')===h.closest('.set')||h.contains(el)&&h.closest(ACT)===el.closest(ACT)||(h.closest('label')&&h.closest('label').contains(el))))return{x,y,zaslania:''};zaslania=!h?'krawędź ekranu':h.closest('#toast')?'komunikat na dole ekranu':h.closest('#rest')?'pasek przerwy':h.closest('#nav')?'dolny pasek':sig(h)}
+  T.cel=i=>{const el=i==null?T.ruszona:list()[i];if(!el||!el.isConnected)return null;T.ruszona=el;let zaslania='';
+    for(const block of['center','start','end']){el.scrollIntoView({block,behavior:'instant'});const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=pod(x,y);
+      if(h&&(el.contains(h)||h.closest('.wh')&&el.dataset.f===h.closest('.wh').dataset.w&&el.closest('.set')===h.closest('.set')||h.contains(el)&&h.closest(ACT)===el.closest(ACT)||(h.closest('label')&&h.closest('label').contains(el))))return{x,y,zaslania:''};zaslania=!h?'krawędź ekranu':h.id==='klaw'?'klawiatura':h.closest('#toast')?'komunikat na dole ekranu':h.closest('#rest')?'pasek przerwy':h.closest('#nav')?'dolny pasek':sig(h)}
     const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,zaslania}};
   // „mniej” przy najmniejszej wartości nic nie robi i to jest w porządku: poznać to po tym, że „więcej” działa (stan wraca na miejsce)
   T.naGranicy=()=>{const e=T.ruszona,s=e&&e.isConnected&&e.dataset.a==='nstep'&&e.dataset,o=s&&document.querySelector(`[data-a=nstep][data-t="${s.t}"][data-n="${-s.n}"]`),i=s&&$('#'+s.t);if(!o||!i)return false;const v=i.value;o.click();const ok=i.value!==v;if(ok)e.click();return ok};
@@ -33,14 +38,14 @@ module.exports=()=>{
   const tlo=el=>{for(let e=el;e;e=e.parentElement){const c=getComputedStyle(e);if(c.backgroundImage!=='none')return null;const b=rgb(c.backgroundColor);if(b.length<4||b[3]===1)return b;if(b[3]>0)return null}return[255,255,255]};
   const przezr=el=>{let o=1;for(let e=el;e;e=e.parentElement)o*=+getComputedStyle(e).opacity;return o};
   // rozmiar pola dotyku mierzony palcem: jak daleko od środka stuknięcie nadal trafia w ten element
-  const pole=el=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,hit=(x,y)=>{const h=document.elementFromPoint(x,y);return h&&(el.contains(h)||(h.closest('label')&&h.closest('label').control===el))};
+  const pole=el=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,hit=(x,y)=>{const h=pod(x,y);return h&&(el.contains(h)||(h.closest('label')&&h.closest('label').control===el))};
     if(!hit(cx,cy))return null;const go=(dx,dy,max)=>{let n=0;while(n<max&&hit(cx+dx*(n+1),cy+dy*(n+1)))n++;return n};
     return{w:Math.max(r.width,go(-1,0,24)+go(1,0,24)+1),h:Math.max(r.height,go(0,-1,24)+go(0,1,24)+1)}};
   T.zaznacz=[];
   T.niewygody=()=>{const out=[],W=innerWidth,H=innerHeight,add=(regula,el,opis)=>{T.zaznacz.push(el);out.push({regula,el:sig(el),txt:txt(el).slice(0,50),opis,n:T.zaznacz.length-1})};T.zaznacz=[];
     const sc=sheetOn()?$('#sheet'):document.scrollingElement,top0=sc.scrollTop;
     // główny przycisk pola formularza pod krawędzią ekranu
-    if(sheetOn()&&root().querySelector('input:not([type=search]):not([type=file])')){sc.scrollTop=0;const b=[...root().querySelectorAll('.btn.wide:not(.ghost):not(.sec2),.btn[data-a^=save]')].find(vis);const r=b&&b.getBoundingClientRect();if(b&&r.bottom>H+r.height/3)add('przycisk-pod-krawedzia',b,`trzeba przewinąć ${Math.round(r.bottom-H)} px, żeby go zobaczyć`)}
+    if(sheetOn()&&root().querySelector('input:not([type=search]):not([type=file])')){sc.scrollTop=0;const b=glowny(),r=b&&b.getBoundingClientRect();if(b&&r.bottom>H+r.height/3)add('przycisk-pod-krawedzia',b,`trzeba przewinąć ${Math.round(r.bottom-H)} px, żeby go zobaczyć`)}
     if(sc.scrollHeight>H*5)add('dlugie-przewijanie',sheetOn()?$('#sheet .top')||sc:$('#v').firstElementChild,`${(sc.scrollHeight/H).toFixed(1)} ekranu przewijania`);
     for(const el of list()){el.scrollIntoView({block:'center',behavior:'instant'});const p=pole(el),c=getComputedStyle(el),input=/INPUT|SELECT|TEXTAREA/.test(el.tagName);
       if(p&&el.tagName!=='A'){const m=Math.min(p.w,p.h);if(m<43){add(m<36?'bardzo-maly-przycisk':'maly-przycisk',el,`${Math.round(p.w)}×${Math.round(p.h)} px`);

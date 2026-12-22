@@ -20,11 +20,11 @@ module.exports=function osoby(now){
   const cel={kcal:2500,p:160,f:80,c:280};
   return[
     {id:'nowa',opis:'Nowa osoba, pierwszy raz w aplikacji',ekran:[390,844],tryb:'light',nowa:1,stan:null},
-    {id:'trening',opis:'Tylko trenuje, mały iPhone SE, tryb ciemny',ekran:[375,667],tryb:'dark',stan:{settings:{promo:0},routines:plany(),workouts:treningi(8)}},
-    {id:'dieta',opis:'Tylko liczy kalorie, 30 dni wpisów, promocje włączone',ekran:[390,844],tryb:'light',stan:{settings:{...cel,promo:1},days:jedzenie(30),favs:{}}},
-    {id:'wszystko',opis:'Dieta i trening od pół roku, duży iPhone, cel ze wzoru, tryb ciemny',ekran:[430,932],tryb:'dark',
+    {id:'trening',opis:'Tylko trenuje, mały iPhone SE, tryb ciemny',ekran:[375,667],iphone:304,tryb:'dark',stan:{settings:{promo:0},routines:plany(),workouts:treningi(8)}},
+    {id:'dieta',opis:'Tylko liczy kalorie, 30 dni wpisów, promocje włączone, pisze na klawiaturze iPhone’a',ekran:[390,844],iphone:336,tryb:'light',stan:{settings:{...cel,promo:1},days:jedzenie(30),favs:{}}},
+    {id:'wszystko',opis:'Dieta i trening od pół roku, duży iPhone, cel ze wzoru, tryb ciemny',ekran:[430,932],iphone:346,tryb:'dark',
       stan:{settings:{...cel,promo:1,prof:{goal:'red',sex:'M',by:1995,h:180,act:'troche',tr:4,at:D(-40)}},days:jedzenie(60,['dlugi','twarog']),routines:plany(),workouts:treningi(24)}},
-    {id:'balagan',opis:'Bałagan w danych: stary zapis, puste pola, trening niezakończony wczoraj, mały ekran',ekran:[375,667],tryb:'light',
+    {id:'balagan',opis:'Bałagan w danych: stary zapis, puste pola, trening niezakończony wczoraj, mały ekran i klawiatura iPhone’a',ekran:[375,667],iphone:304,tryb:'light',
       stan:{settings:{kcal:2000},days:{[D(-1)]:{id:D(-1),items:[{id:'b1',meal:0,name:'Zupa',g:0,kcal:300},{id:'b2',meal:1,name:'Kotlet <b>mamy</b> & "reszta"',g:200,kcal:500,p:30,f:20,c:20}]},[D(-3)]:{id:D(-3),items:[],weight:81}},
         routines:{x:{id:'x',name:'Bardzo długa nazwa planu treningowego na poniedziałek i czwartek',ex:[{name:'Moje własne ćwiczenie na maszynie w rogu siłowni',sets:'3',reps:'10'},{name:'Plank',sets:3,reps:''}]}},
         workouts:{z:{id:'z',date:D(-1),start:T(-1,17),name:'Góra A',ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'80',r:'8',done:true,t:T(-1,17)},{w:'',r:'',done:false}]}]},

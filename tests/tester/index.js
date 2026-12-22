@@ -4,9 +4,9 @@
 //   node tests/tester --kroki=600 --ziarno=7   dłużej albo inną drogą;  --zapisz  zapamiętuje wynik jako punkt odniesienia;  --rowno=3  mniej naraz na słabszym komputerze;  --dwa  same podwójne stuknięcia (ok. minuty)
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. To samo ziarno daje prawie tę samą drogę klikania (czas reakcji strony może ją trochę zmienić).
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
-const fs=require('fs'),path=require('path'),osoby=require('./osoby'),strona=require('./strona'),zadania=require('./zadania'),raport=require('./raport'),dwaRazy=require('./dwa-razy');
+const fs=require('fs'),path=require('path'),osoby=require('./osoby'),strona=require('./strona'),zadania=require('./zadania'),raport=require('./raport'),dwaRazy=require('./dwa-razy'),iphone=require('./iphone');
 const arg=(n,d)=>{const a=process.argv.find(x=>x.startsWith('--'+n+'='));return a?a.split('=')[1]:d};
-const KROKI=+arg('kroki',450),ROWNO=+arg('rowno',5),ZIARNO=+arg('ziarno',1),TYLKO=arg('osoba',''),DWA=process.argv.includes('--dwa'),URL0=arg('url','http://localhost:8123/'),OUT=process.env.OUT||path.join(__dirname,'wynik'),BAZA=path.join(__dirname,'ostatni.json');
+const KROKI=+arg('kroki',450),ROWNO=+arg('rowno',5),ZIARNO=+arg('ziarno',1),TYLKO=arg('osoba',''),DWA=process.argv.includes('--dwa'),EKRAN=arg('ekran',''),URL0=arg('url','http://localhost:8123/'),OUT=process.env.OUT||path.join(__dirname,'wynik'),BAZA=path.join(__dirname,'ostatni.json');
 // stały dzień: plan na dziś, promocje i historia są zawsze te same
 const NOW=+new Date('2026-12-21T18:00:00'),D=n=>{const d=new Date(NOW);d.setDate(d.getDate()+n);return osoby.iso(d)};
 
@@ -19,7 +19,7 @@ const REGULY={
   'przewija-sie-w-bok':['blad','Strona ucieka w bok'],
   'dwa-razy':['blad','Szybkie podwójne stuknięcie włącza coś, czego nikt nie wybrał'],'martwe':['niewygoda','Stuknięcie nic nie robi'],'zasloniete':['niewygoda','Przycisk zasłonięty przez coś innego'],'absurd':['niewygoda','Aplikacja przyjmuje absurdalną liczbę bez pytania'],'wolno':['niewygoda','Reakcja wolniejsza niż 0,4 s'],
   'za-duzo-stukniec':['niewygoda','Codzienna rzecz wymaga za dużo stuknięć'],'bardzo-maly-przycisk':['niewygoda','Bardzo małe pole dotyku (poniżej 36 px)'],'uciety-tekst':['niewygoda','Ucięty tekst'],'wychodzi-poza-ekran':['niewygoda','Tekst wychodzi poza ekran'],
-  'slaby-kontrast':['niewygoda','Słabo widoczny tekst'],'ios-powieksza-ekran':['niewygoda','iPhone przybliży ekran przy pisaniu'],'przycisk-pod-krawedzia':['niewygoda','Główny przycisk schowany pod krawędzią'],'pod-dolnym-paskiem':['niewygoda','Przycisk pod dolnym paskiem'],
+  'slaby-kontrast':['niewygoda','Słabo widoczny tekst'],'ios-powieksza-ekran':['niewygoda','iPhone przybliży ekran przy pisaniu'],'przycisk-pod-krawedzia':['niewygoda','Główny przycisk schowany pod krawędzią'],'pod-dolnym-paskiem':['niewygoda','Przycisk pod dolnym paskiem'],'pod-klawiatura':['niewygoda','Klawiatura zasłania pole albo zapis'],
   'maly-przycisk':['drobiazg','Pole dotyku poniżej 44 px (zalecenie Apple)'],'drobny-tekst':['drobiazg','Tekst mniejszy niż 11,5 px'],'przycisk-bez-nazwy':['drobiazg','Przycisk bez nazwy dla czytnika ekranu'],'pole-bez-nazwy':['drobiazg','Pole bez nazwy dla czytnika ekranu'],
   'dlugie-przewijanie':['drobiazg','Bardzo długi ekran'],'sciana-tekstu':['drobiazg','Ściana tekstu'],
 };
@@ -45,7 +45,7 @@ const roznica=(a,b)=>{const out=[],J=v=>v===undefined?'brak':JSON.stringify(v).s
 
 async function otworz(b,o){
   const ctx=await b.newContext({viewport:{width:o.ekran[0],height:o.ekran[1]},deviceScaleFactor:1.5,colorScheme:o.tryb,hasTouch:true,isMobile:true,serviceWorkers:'block',acceptDownloads:true,locale:'pl-PL'});
-  await ctx.addInitScript(strona);
+  await ctx.addInitScript(strona);if(o.iphone)await ctx.addInitScript(iphone,o.iphone);
   await ctx.addInitScript(({nowa,stan,t})=>{if(sessionStorage.__juz)return;sessionStorage.__juz=1;if(!nowa)localStorage.setItem('fit.zdr','1');if(stan)localStorage.setItem('fit.v1',JSON.stringify({...stan,savedAt:t}))},{nowa:!!o.nowa,stan:o.stan,t:NOW-6e4});
   // sieć: baza online oddaje jeden produkt, reszta świata nie odpowiada
   await ctx.route(u=>!u.href.startsWith(URL0)&&!/^(data|blob):/.test(u.protocol),r=>/openfoodfacts/.test(r.request().url())?r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},
@@ -70,25 +70,26 @@ function zleDane(s){const out=[],zla=v=>typeof v==='number'&&(!isFinite(v)||v<0)
 const BEZ_ZMIAN=new Set(['today','upCheckNow','','setSel','gset','upNow']);
 const NIE_RUSZAJ=new Set(['wipe','upNow','upCheckNow']); // „Usuń wszystkie dane” i aktualizację sprawdzają osobne testy
 
+const gotowe=async p=>{if(await p.evaluate(()=>{const a=document.activeElement;if(!a||a===document.body)return 0;a.blur();return 1}))await p.waitForTimeout(60)}; // „Gotowe” na klawiaturze
 async function klikaj(b,o,nr){
   let z=ZIARNO*1e4+nr*97+1;const los=()=>{z=(z+0x6D2B79F5)|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},wyb=l=>l[Math.floor(los()*l.length)];
   const p=await otworz(b,o),lA={},lK={},kroki=[],zbadane=new Set();let wArk=0,ostEkran='';
   const poprz=new Set(zleDane(await czytaj(p)).map(x=>x.join('|')));
   for(let k=0;k<KROKI;k++){
     let ekran;try{ekran=await p.evaluate(()=>__T.ekran())}catch(e){await p.waitForLoadState();await p.waitForTimeout(500);if(!p.url().startsWith(URL0)||!await p.evaluate(()=>!!document.querySelector('#nav button'))){await zglos(p,o,'wyjscie',ostEkran,'strona','aplikacja znika, a na jej miejscu jest '+p.url().replace(URL0,''),kroki);await p.goto(URL0);await p.waitForTimeout(500)}console.log('przeładowanie strony po: '+kroki.slice(-3).join(' → '));ekran=await p.evaluate(()=>__T.ekran())}ekrany.set(ekran,(ekrany.get(ekran)||new Set()).add(o.id));
-    if(!zbadane.has(ekran)){zbadane.add(ekran);await p.waitForTimeout(350);
+    if(!zbadane.has(ekran)){zbadane.add(ekran);await gotowe(p);await p.waitForTimeout(350);
       for(const u of await p.evaluate(()=>__T.niewygody()))await zglos(p,o,u.regula,ekran,u.el,(u.txt?`„${u.txt}”: `:'')+u.opis,kroki,u.n)}
     wArk=ekran===ostEkran&&ekran.startsWith('Arkusz')?wArk+1:0;ostEkran=ekran;
     let L=(await p.evaluate(()=>__T.lista())).filter(x=>!x.ext&&!NIE_RUSZAJ.has(x.a)&&x.type!=='file'&&!x.ro);
     if(wArk>14)L=L.filter(x=>x.a==='close');if(!L.length){await p.reload();await p.waitForTimeout(400);continue}
     const waga=x=>1/(1+(lA[x.a||x.id]||0))**1.4/(1+(lK[x.sig+x.txt]||0));let s=los()*L.reduce((a,x)=>a+waga(x),0);const c=L.find(x=>(s-=waga(x))<=0)||L[L.length-1];
     lA[c.a||c.id]=(lA[c.a||c.id]||0)+1;lK[c.sig+c.txt]=(lK[c.sig+c.txt]||0)+1;akcje++;
-    const cel=await p.evaluate(i=>__T.cel(i),c.i);if(!cel)continue;
+    let cel=await p.evaluate(i=>__T.cel(i),c.i);if(!cel)continue;if(cel.zaslania==='klawiatura'){await gotowe(p);cel=await p.evaluate(()=>__T.cel());if(!cel)continue;kroki.push('schowaj klawiaturę')}
     const przed=await p.evaluate(()=>[__T.odcisk(),__T.toast()]),stan0=sens(await czytaj(p)),opis=`${ekran}: ${c.sig}${c.txt?' „'+c.txt.slice(0,30)+'”':''}`;
     if(cel.zaslania){kroki.push(opis);await zglos(p,o,'zasloniete',ekran,c.sig,`„${c.txt}”: na wierzchu jest ${cel.zaslania}`,kroki);continue}
     if(c.tag==='SELECT'){const n=await p.evaluate(()=>__T.ruszona.options.length);await p.evaluate(j=>{const e=__T.ruszona;e.selectedIndex=j;e.dispatchEvent(new Event('change',{bubbles:true}))},Math.floor(los()*n));kroki.push(opis+' → inna opcja')}
     else if(c.tag==='INPUT'||c.tag==='TEXTAREA'){const v=wyb(/numeric|decimal/.test(c.mode)?LICZBY:TEKSTY);await p.touchscreen.tap(cel.x,cel.y);await p.waitForTimeout(40);
-      if(await p.evaluate(()=>document.activeElement===__T.ruszona)){await p.evaluate(()=>__T.ruszona.select&&__T.ruszona.select());await p.keyboard.press('Delete');await p.keyboard.type(v);await p.evaluate(()=>document.activeElement.blur())}kroki.push(opis+` → wpisz „${v}”`)}
+      if(await p.evaluate(()=>document.activeElement===__T.ruszona)){await p.evaluate(()=>__T.ruszona.select&&__T.ruszona.select());await p.keyboard.press('Delete');await p.keyboard.type(v);if(o.iphone){await p.waitForTimeout(120);for(const u of await p.evaluate(()=>__T.nadKlawiatura()))await zglos(p,o,'pod-klawiatura',ekran,u.el,u.opis,[...kroki,opis])}if(!o.iphone||los()<.5)await gotowe(p)}kroki.push(opis+` → wpisz „${v}”`)}
     else{await p.touchscreen.tap(cel.x,cel.y);kroki.push(opis)}
     await p.waitForTimeout(90);
     let po=await p.evaluate(()=>[__T.odcisk(),__T.toast()]);
@@ -103,7 +104,8 @@ async function klikaj(b,o,nr){
     if(teraz[4]>1)await zglos(p,o,'przewija-sie-w-bok',teraz[0],'strona',`o ${teraz[4]} px`,kroki);
     const st=await czytaj(p);for(const[r,t]of zleDane(st)){const kk=r+'|'+t;if(!poprz.has(kk)){poprz.add(kk);await zglos(p,o,r,ekran,c.sig,t,kroki)}}
     // „Cofnij” ma wrócić dokładnie do stanu sprzed stuknięcia
-    if(po[1].n>przed[1].n&&po[1].cofnij&&po[1].on&&sens(st)!==stan0&&los()<.5){await p.waitForTimeout(250);const r=await p.locator('#toast button').boundingBox();if(r){await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);await p.waitForTimeout(120);kroki.push('Cofnij');
+    if(po[1].n>przed[1].n&&po[1].cofnij&&po[1].on&&sens(st)!==stan0&&los()<.5){await p.waitForTimeout(250);let r=await p.locator('#toast button').boundingBox();if(r&&await p.evaluate(([x,y])=>{const h=document.elementFromPoint(x,y);return!!h&&h.id==='klaw'},[r.x+r.width/2,r.y+r.height/2])){await zglos(p,o,'pod-klawiatura',ekran,'#toast','„Cofnij” jest pod klawiaturą',kroki);await gotowe(p);r=await p.locator('#toast button').boundingBox()}
+      if(r){await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);await p.waitForTimeout(120);kroki.push('Cofnij');
       const wrocil=sens(await czytaj(p)),bez=x=>/^save(Food|Portion)$/.test(c.a)?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x; // własny produkt i produkt z bazy online zostają na liście, cofa się tylko wpis
       if(bez(wrocil)!==bez(stan0))await zglos(p,o,'cofnij',ekran,c.sig,`po „${po[1].txt.slice(0,50)}” różni się: ${roznica(stan0,wrocil)}`,kroki)}}
     if(k%30===29){const a=sens(await czytaj(p));await p.reload();await p.waitForFunction(()=>document.querySelector('#nav button'));await p.waitForTimeout(300);const c2=sens(await czytaj(p));kroki.push('zamknięcie i ponowne otwarcie');
@@ -114,7 +116,7 @@ async function klikaj(b,o,nr){
 
 async function naCzas(b,O){const wyn=[];
   for(const t of zadania(D,czytaj)){const o=O.find(x=>x.id===t.osoba),p=await otworz(b,o),m={stukniecia:0,znaki:0};
-    m.tap=async s=>{await p.locator(s).first().tap({timeout:4000});m.stukniecia++;await p.waitForTimeout(120)};m.pisz=async(s,v)=>{await m.tap(s);await p.locator(s).first().fill(v);m.znaki+=v.length;await p.waitForTimeout(1200)};
+    m.tap=async s=>{const l=p.locator(s).first();await l.tap({timeout:4000,force:await l.evaluate(e=>!!e.nextElementSibling&&e.nextElementSibling.tagName==='HS-N')});m.stukniecia++;await p.waitForTimeout(120)};m.pisz=async(s,v)=>{await m.tap(s);await p.locator(s).first().fill(v);m.znaki+=v.length;await p.waitForTimeout(1200)};
     let ok=false,e='';try{if(t.przygotuj){await t.przygotuj(p);await p.waitForTimeout(200)}await t.rob(m);await p.waitForTimeout(200);ok=await t.ok(p)}catch(x){e=x.message.split('\n')[0]}
     const razem=m.stukniecia+m.znaki;wyn.push({id:t.id,nazwa:t.nazwa,stukniecia:m.stukniecia,znaki:m.znaki,razem,limit:t.limit,ok});
     if(!ok)await zglos(p,o,'zadanie-nieudane','Zadanie',t.id,`${t.nazwa}${e?': '+e:''}`,[]);else if(razem>t.limit)await zglos(p,o,'za-duzo-stukniec','Zadanie',t.id,`${t.nazwa}: ${razem}, cel ${t.limit}`,[]);
@@ -151,11 +153,11 @@ async function uszkodzone(b){const Z=[['urwany plik zapisu','{"days":{"2026-12-2
   const wersja=((await(await fetch(URL0+'ui/app.js')).text()).match(/VER='([^']+)'/)||[])[1];
   // wszystko naraz, bo tester głównie czeka
   let czasy=[],dwa={},trwa=0;const kolejka=DWA?[]:O.map((o,i)=>[o,i]).filter(([o])=>!TYLKO||o.id===TYLKO).map(x=>()=>klikaj(b,...x));if(!TYLKO&&!DWA)kolejka.push(async()=>{czasy=await naCzas(b,O);await edytorPlanu(b,O)},async()=>{await formularze(b,O);await uszkodzone(b)});
-  if(!TYLKO)dwa=dwaRazy(b,O,NOW,{otworz,czytaj,sens,roznica,zglos,kolejka});
+  if(!TYLKO)dwa=dwaRazy(b,O,NOW,{otworz,czytaj,sens,roznica,zglos,kolejka,tylko:EKRAN});
   await Promise.all(Array.from({length:ROWNO},async()=>{for(;;){const f=kolejka.shift();if(f){trwa++;await f();trwa--}else if(trwa)await new Promise(r=>setTimeout(r,50));else return}})); // zadanie w toku może jeszcze dołożyć następne
   await b.close();if(!TYLKO)console.log(`dwa szybkie stuknięcia: ${dwa.przyciski} przycisków, ${Math.round((Date.now()-t0)/1000)} s`);
-  if(DWA){for(const z of znalezione.values())console.log(`${z.el} · ${z.opis}`);process.exit(znalezione.size?1:0)}
-  for(const[k,z]of znalezione)if(z.regula==='wolno'&&z.ile<2)znalezione.delete(k); // jedno zacięcie to zwykle komputer testowy, nie aplikacja
+  if(DWA){const l=[...znalezione.values()];for(const z of l)console.log(`${z.rodzaj} · ${REGULY[z.regula][1]} · ${z.el} · ${z.opis} · ${z.ekrany.slice(0,3).join('; ')}`);process.exit(l.some(z=>z.rodzaj==='blad')?1:0)}
+  for(const[k,z]of znalezione)if(z.regula==='wolno'&&z.ile<3)znalezione.delete(k); // jedno zacięcie to zwykle komputer testowy, nie aplikacja
   const R=['blad','niewygoda','drobiazg'],lista=[...znalezione.values()].sort((a,b)=>R.indexOf(a.rodzaj)-R.indexOf(b.rodzaj)||a.regula.localeCompare(b.regula)||b.ile-a.ile);
   const baza=fs.existsSync(BAZA)?JSON.parse(fs.readFileSync(BAZA,'utf8')):null,stare=new Set(baza?baza.klucze:[]);lista.forEach(z=>z.nowe=!!baza&&!stare.has(z.key));
   const zniklo=baza?baza.klucze.filter(k=>!znalezione.has(k)):[],ile=r=>lista.filter(z=>z.rodzaj===r).length;

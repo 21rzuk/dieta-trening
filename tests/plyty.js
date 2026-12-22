@@ -16,7 +16,7 @@ function wav(){const sr=22050,n=sr*50,b=Buffer.alloc(44+n*2),bt=60/92;b.write('R
 const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block'});
 await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(seed()));
 let net=true;await c.route(u=>u.pathname.endsWith('/bit11.mp3'),r=>net?r.fulfill({status:200,contentType:'audio/wav',body:wav()}):r.abort());
-const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('request',r=>urls.push(r.url()));
+const p=await c.newPage(),tap=require('./stuk')(p);p.on('pageerror',e=>errs.push(e.message));p.on('request',r=>urls.push(r.url()));
 await p.goto('http://localhost:8123/');await p.click('[data-t=trening]');
 // podsumowanie po treningu
 await p.locator('[data-a=finish]').first().click();await p.waitForSelector('#sheet .lp canvas');
@@ -27,8 +27,8 @@ ok(!urls.some(u=>/tasma\.js|bit11/.test(u)),'muzyka nie pobiera się bez „Graj
 await p.click('[data-a=wUndo]');await p.locator('[data-a=finish]').first().click();await p.waitForSelector('#sheet .lp canvas');
 ok(/Płyta 12/.test(await p.locator('#sheet .lpb').textContent()),'po „Cofnij zakończenie” numer się nie zmienia');
 // brak sieci: zrozumiały komunikat, potem da się spróbować jeszcze raz
-net=false;await p.click('.gpl');await p.waitForFunction(()=>/internetu/.test(document.querySelector('#toast').textContent),null,{timeout:15000});ok(true,'bez sieci przy pierwszym „Graj”: komunikat');
-net=true;await p.click('.gpl');await p.waitForSelector('.gpl[aria-label=Zatrzymaj]',{timeout:30000});ok(true,'„Graj” gra');
+net=false;await tap('.gpl');await p.waitForFunction(()=>/internetu/.test(document.querySelector('#toast').textContent),null,{timeout:15000});ok(true,'bez sieci przy pierwszym „Graj”: komunikat');
+net=true;await tap('.gpl');await p.waitForSelector('.gpl[aria-label=Zatrzymaj]',{timeout:30000});ok(true,'„Graj” gra');
 await p.waitForFunction(()=>parseFloat(document.querySelector('.gp').style.width)>1);ok(true,'pasek utworu idzie');
 await p.click('#sheet [data-a=close]');ok(await p.evaluate(()=>navigator.mediaSession.metadata===null),'zamknięcie arkusza zatrzymuje muzykę');
 // Historia
@@ -37,7 +37,9 @@ ok((await p.locator('#v .alb',{hasText:'Basen'}).textContent()).replace(/\u00a0/
 await p.click('[data-a=histAll]');ok(await p.locator('#sheet .alb').count()===13,'wszystkie treningi w pełnej historii');
 await p.locator('#sheet .alb').last().click();await p.waitForSelector('#sheet .lp canvas');
 const t=(await p.locator('#sheet').textContent()).replace(/\u00a0/g,' ');ok(t.includes('Płyta 1')&&t.includes('60 × 5')&&t.includes('8 powt.')&&await p.locator('[data-a=editW]').count()===1,'szczegóły: serie i „Popraw serie” na miejscu');
-await p.click('.gpl');await p.waitForSelector('.ses .on',{timeout:30000});ok(true,'gra się seria, która jest podświetlona');
-await p.click('.gpl');ok(await p.locator('.ses .on').count()===0,'drugie dotknięcie zatrzymuje');
+await tap('.gpl');await p.waitForSelector('.ses .on',{timeout:30000});ok(true,'gra się seria, która jest podświetlona');
+await tap('.gpl');ok(await p.locator('.ses .on').count()===0,'drugie dotknięcie zatrzymuje');
+await p.waitForTimeout(350);await p.evaluate(async()=>{const r=document.querySelector('.gpl').getBoundingClientRect(),x=r.left+30,y=r.top+30;for(const _ of'12'){document.elementFromPoint(x,y).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:x,clientY:y}));await new Promise(q=>setTimeout(q,80))}});
+await p.waitForSelector('.ses .on',{timeout:15000});ok(true,'szybkie podwójne „Graj” gra, a nie włącza się i wyłącza');
 ok(!errs.length,'brak błędów w konsoli '+errs.join(' | '));
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

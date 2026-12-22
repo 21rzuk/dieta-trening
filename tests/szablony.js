@@ -60,6 +60,9 @@ ok(chips.slice(0,5).join(',')==='Migdały,Orzechy nerkowca,Orzeszki ziemne,Orzec
 await shot('32-swap');
 await p.setViewportSize({width:375,height:667});await p.waitForTimeout(100);
 const bb=await p.locator('#sheet .swap').boundingBox();ok(bb&&bb.y+bb.height<=667,'iPhone SE: zamienniki widać bez przewijania');await shot('32b-swap-se');
+const zap=await p.evaluate(async()=>{const s=document.querySelector('#sheet'),b=s.querySelector('[data-a=savePortion]'),w=()=>{const r=b.getBoundingClientRect();return r.bottom<=innerHeight&&b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))},o=[s.scrollHeight>s.clientHeight+20,w()];
+  s.scrollTop=1e5;await new Promise(requestAnimationFrame);const l=s.lastElementChild,q=l.getBoundingClientRect();o.push(w(),q.bottom<=innerHeight&&l.contains(document.elementFromPoint(q.left+q.width/2,q.bottom-10)));s.scrollTop=0;return o});
+ok(zap.every(Boolean),'iPhone SE: „Zapisz” widać od razu, a po przewinięciu także to, co jest pod nim '+zap);
 await p.setViewportSize({width:390,height:844});
 await p.locator('#sheet [data-a=swapTo]',{hasText:'Migdały'}).click();await p.waitForTimeout(150);t=await today();let x=t.find(i=>i.name==='Migdały');
 ok(x&&x.g===30&&Math.abs(x.kcal-579*0.3)<0.01&&Math.abs(x.p-21*0.3)<0.01&&!t.some(i=>i.name==='Orzechy włoskie')&&t.indexOf(x)===2,'Migdały zamiast orzechów: 30 g, makro z migdałów, ta sama pozycja na liście');

@@ -408,8 +408,8 @@ let nwOd=lsGet('fit.nowe')||(prevV?'0':VER),nwS=[],nwI=-1; // nwS: rzeczy nowe w
 if(!lsGet('fit.nowe')&&!prevV)lsSet('fit.nowe',VER);
 const nwMa=x=>x.k!=='uwagi'||!!uwAdr(),nwOk=()=>{nwOd=VER;lsSet('fit.nowe',VER)},nwIl=()=>nowsze(nwOd).filter(nwMa).length;
 const zeb=()=>{const n=nwIl();return`<button class="ib${n?' kro':''}" data-a="settings" aria-label="${n?'Settings, there is something new':'Settings'}">${IC.gear}</button>`};
-const nwR=new Set,nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<7&&nwS.includes(x))),nwIle=(g,L)=>nwR.has(g)||L.length<5?L.length:3; // lista rośnie z każdą wersją, więc starsze rzeczy w grupie czekają pod „Starsze” (nwR: grupy rozwinięte)
-const nwKol=()=>[...(nwS.length<7?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
+const nwR=new Set,nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<10&&nwS.includes(x))),nwIle=(g,L)=>nwR.has(g)||L.length<5?L.length:3; // lista rośnie z każdą wersją, więc starsze rzeczy w grupie czekają pod „Starsze” (nwR: grupy rozwinięte)
+const nwKol=()=>[...(nwS.length<10?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
 const nwRow=x=>`<div class="row"><div>${esc(x.t)}<small>${esc(x.o)}</small><small class="gdz">${esc(x.w)}</small></div>${NWG[x.k]?`<button class="btn sec2" data-a="nwGo" data-k="${x.k}">Show</button>`:''}</div>`;
 const nwSek=(t,L,g)=>{const n=g?nwIle(g,L):L.length;return L.length?`<p class="fh">${t}</p><div class="card">${L.slice(0,n).map(nwRow).join('')}${n<L.length?`<button class="row" data-a="nwSt" data-g="${g}"><div>Older (${L.length-n})</div></button>`:''}</div>`:''};
 const nwDod=()=>{const h=new Date().getHours();tab='dieta';cur=today();render();A.add({m:h<11?0:h<17?1:2})},nwSk=k=>{const b=lsGet('fit.skan')||'';nwDod();A.skan({k});lsSet('fit.skan',b)}; // samo oglądanie nie zmienia zapamiętanej zakładki skanowania
@@ -821,7 +821,7 @@ function calcUpd(){calcRead();const o=calcRes(),bl=o.blocked,nie=bl==='ponizej18
   $('#obhb').hidden=!oWzr();for(const id of['obw','obh'])$('#'+id).placeholder=nbStart(id); // na szaro zwykła waga i wzrost, od nich rusza palec
   $('#obk').hidden=!!bl&&!ob.own;$('#obs').hidden=!bl||nie||!!ob.own;$('#obz').textContent=nie?'Save without a goal':'Save';if(!ob.own)$('#sk').value=bl?'':o.kcal;
   const pas=bl||ob.own||o.wl||o.k!==1?0:bandPocz(o.kcal,o.floor),bia=bl?'':` Protein ${o.p[0]}–${o.p[1]} g.`,L=nie?[bl==='ciaza'?TXT.ciaza:TXT.ponizej18]:ob.own?['Your own number.']:bl?[]:
-    [(pas&&z&&z.ile?`Not enough entries to base a goal on: ${z.ile} of 7 full days. `:'')+(o.wl?`From your diary: ${r(z.sr/10)*10} kcal a day on average.`:pas?`To start with, anywhere from ${pas[0]} to ${pas[1]} is good.`:'Based on your weight and entries.')+bia,...o.notes.map(n=>NOTE[n])];
+    [(!pas||!z||!z.ile?'':z.dosc?`You average ${r(z.sr/10)*10} kcal. That is too low for a goal, so we use the formula. `:`Not enough entries to base a goal on: ${z.ile} of 7 full days. `)+(o.wl?`From your diary: ${r(z.sr/10)*10} kcal a day on average.`:pas?`To start with, anywhere from ${pas[0]} to ${pas[1]} is good.`:'Based on your weight and entries.')+bia,...o.notes.map(n=>NOTE[n])];
   if(!nie&&(!bl||ob.own)){if(ob.goal==='red')L.push(TXT.red);L.push(TXT.dla)}$('#obt').innerHTML=L.map(x=>`<p class="cap">${x}</p>`).join('')}
 // Liczby bez klawiatury (1.21.0, przegląd pól z 21 gru): duża liczba, którą można stuknąć i wpisać, − i + (przytrzymanie przyspiesza), suwak przy liczeniu celu
 const NB={kk:{st:50,min:10,max:5000,snap:1},obh:{st:1,min:100,max:250},obw:{st:.5,min:30,max:400,dec:1,snap:1},wt:{st:.1,min:20,max:400,dec:1},sk:{st:50,min:0,max:9950,snap:1},sp:{st:5,min:0,max:995,snap:1},
@@ -1116,14 +1116,14 @@ const A={
   saveW(d){const v=d&&d.ok?+d.ok:num($('#wt').value);if(v<20||v>400)return toast('Enter your weight in kilograms');const lw=oddBw(v);if(lw&&!(d&&d.ok))return askBw(v,lw);close();saveWt(v)},
   uwZap(){const v=$('#uwadr').value.trim().split(/[?#]/)[0];if(v&&!uwOk(v))return toast('Paste the full address, starting with https://claude.ai/');lsSet('fit.uwagi',v);toast(v?'Address saved':'Address removed');A.settings()},
   nowe(d){for(const x of nowsze(nwOd))if(nwMa(x)&&!nwS.includes(x))nwS.push(x);nwOk();render();
-    sheet('What\'s new',nwSek('New',nwS.length<7?nwS:[])+GRUPY.map(([g,t])=>nwSek(t,nwGr(g),g)).join('')+'<p class="cap" style="padding-left:0">This list is always in Settings.</p>','',d&&d.u?'':null,'nws')},
+    sheet('What\'s new',nwSek('New',nwS.length<10?nwS:[])+GRUPY.map(([g,t])=>nwSek(t,nwGr(g),g)).join('')+'<p class="cap" style="padding-left:0">This list is always in Settings.</p>','',d&&d.u?'':null,'nws')},
   nwSt(d,el){const L=nwGr(d.g);nwR.add(d.g);el.outerHTML=L.slice(3).map(nwRow).join('');gone()},
   nwGo(d){const K=nwKol();nwI=d.k?K.findIndex(x=>x.k===d.k):nwI+1;const x=K[nwI];close();$('#toast').classList.remove('on');if(!x)return A.nwEnd();const s=NWG[x.k](x),el=$(s);upBar();if(!el)return toast(x.b||x.w);tu(el);if(x.k==='mail')pokazPrzes(el)},
   nwEnd(){nwI=-1;upBar()},
   settings(d){const sec=d&&d.s;if(sec&&SET[sec])return SET[sec]();const g=S.settings;
     sheet('Settings',`<div class="card">${[['dieta','Diet',dietTxt(g)],
       ['dane','Data',(store.ok?'Saving works':'Saving doesn\'t work')+' · backup '+(S.backupAt?ago(S.backupAt):'not made yet')],
-      ['info','About',`Version ${VER}${up.v?', newer one ready':up.at&&!up.dl?', up to date':''} · privacy · contact · licenses`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="nowe" data-u="1"><div>What's new<small>${nwIl()?pl(nwIl(),'new thing','new things','new things'):'What has been added and where it is'}</small></div>${IC.go}</button>${uwRow()}</div>`)},
+      ['info','About',`Version ${VER}${up.v?', newer one ready':up.at&&!up.dl?', up to date':''} · privacy · contact · licenses`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="nowe" data-u="1"><div>What's new<i class="krw"${nwIl()?'':' hidden'}></i><small>${nwIl()?pl(nwIl(),'new thing','new things','new things'):'What has been added and where it is'}</small></div>${IC.go}</button>${uwRow()}</div>`)},
   ob(d){const demo=!!(d&&d.demo),z=demo?' data-demo="1"':''; // demo: podgląd z „O aplikacji”, niczego nie zapisuje. Bez pytań: cel jest pod „Policz cel kalorii”, plany w Treningu
     sheet('',`<div class="wel zpw"><div>${demo?'<p class="obs">Preview, nothing will be saved</p>':''}<h1>Training and macros. That's it.</h1><p>No account. Your entries stay on your phone.</p></div><button class="btn wide" data-a="obGo" data-t="dieta"${z}>Log a meal</button><button class="btn wide" data-a="obGo" data-t="trening"${z}>Start training</button>${demo?'':'<button class="btn ghost wide" data-a="lang">Wersja polska</button>'}<p class="wz">${ZDRK}</p></div>`,'',undefined,'full')},
   obGo(d){close();if(d.demo)return toast('That was a preview. Your data hasn\'t changed.');lsSet('fit.zdr',String(Date.now()));if(d.t==='trening'){tab='trening';render()}else nwDod()},

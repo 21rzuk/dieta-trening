@@ -416,8 +416,8 @@ let nwOd=lsGet('fit.nowe')||(prevV?'0':VER),nwS=[],nwI=-1; // nwS: rzeczy nowe w
 if(!lsGet('fit.nowe')&&!prevV)lsSet('fit.nowe',VER);
 const nwMa=x=>x.k!=='uwagi'||!!uwAdr(),nwOk=()=>{nwOd=VER;lsSet('fit.nowe',VER)},nwIl=()=>nowsze(nwOd).filter(nwMa).length;
 const zeb=()=>{const n=nwIl();return`<button class="ib${n?' kro':''}" data-a="settings" aria-label="${n?'Ustawienia, są nowości':'Ustawienia'}">${IC.gear}</button>`};
-const nwR=new Set,nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<7&&nwS.includes(x))),nwIle=(g,L)=>nwR.has(g)||L.length<5?L.length:3; // lista rośnie z każdą wersją, więc starsze rzeczy w grupie czekają pod „Starsze” (nwR: grupy rozwinięte)
-const nwKol=()=>[...(nwS.length<7?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
+const nwR=new Set,nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<10&&nwS.includes(x))),nwIle=(g,L)=>nwR.has(g)||L.length<5?L.length:3; // lista rośnie z każdą wersją, więc starsze rzeczy w grupie czekają pod „Starsze” (nwR: grupy rozwinięte)
+const nwKol=()=>[...(nwS.length<10?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
 const nwRow=x=>`<div class="row"><div>${esc(x.t)}<small>${esc(x.o)}</small><small class="gdz">${esc(x.w)}</small></div>${NWG[x.k]?`<button class="btn sec2" data-a="nwGo" data-k="${x.k}">Pokaż</button>`:''}</div>`;
 const nwSek=(t,L,g)=>{const n=g?nwIle(g,L):L.length;return L.length?`<p class="fh">${t}</p><div class="card">${L.slice(0,n).map(nwRow).join('')}${n<L.length?`<button class="row" data-a="nwSt" data-g="${g}"><div>Starsze (${L.length-n})</div></button>`:''}</div>`:''};
 const nwDod=()=>{const h=new Date().getHours();tab='dieta';cur=today();render();A.add({m:h<11?0:h<17?1:2})},nwSk=k=>{const b=lsGet('fit.skan')||'';nwDod();A.skan({k});lsSet('fit.skan',b)}; // samo oglądanie nie zmienia zapamiętanej zakładki skanowania
@@ -966,7 +966,7 @@ function calcUpd(){calcRead();const o=calcRes(),bl=o.blocked,nie=bl==='ponizej18
   $('#obhb').hidden=!oWzr();for(const id of['obw','obh'])$('#'+id).placeholder=nbStart(id); // na szaro zwykła waga i wzrost, od nich rusza palec
   $('#obk').hidden=!!bl&&!ob.own;$('#obs').hidden=!bl||nie||!!ob.own;$('#obz').textContent=nie?'Zapisz bez celu':'Zapisz';if(!ob.own)$('#sk').value=bl?'':o.kcal;
   const pas=bl||ob.own||o.wl||o.k!==1?0:bandPocz(o.kcal,o.floor),bia=bl?'':` Białko ${o.p[0]}–${o.p[1]} g.`,L=nie?[bl==='ciaza'?TXT.ciaza:TXT.ponizej18]:ob.own?['Twoja liczba.']:bl?[]:
-    [(pas&&z&&z.ile?`Za mało wpisów, żeby liczyć z nich cel: ${z.ile} z 7 pełnych dni. `:'')+(o.wl?`Z Twoich wpisów: średnio ${r(z.sr/10)*10} kcal dziennie.`:pas?`Na początek dobrze jest między ${pas[0]} a ${pas[1]}.`:'Policzone z Twojej wagi i wpisów.')+bia,...o.notes.map(n=>NOTE[n])];
+    [(!pas||!z||!z.ile?'':z.dosc?`Jesz średnio ${r(z.sr/10)*10} kcal. To za mało na cel, więc liczymy ze wzoru. `:`Za mało wpisów, żeby liczyć z nich cel: ${z.ile} z 7 pełnych dni. `)+(o.wl?`Z Twoich wpisów: średnio ${r(z.sr/10)*10} kcal dziennie.`:pas?`Na początek dobrze jest między ${pas[0]} a ${pas[1]}.`:'Policzone z Twojej wagi i wpisów.')+bia,...o.notes.map(n=>NOTE[n])];
   if(!nie&&(!bl||ob.own)){if(ob.goal==='red')L.push(TXT.red);L.push(TXT.dla)}$('#obt').innerHTML=L.map(x=>`<p class="cap">${x}</p>`).join('')}
 // Liczby bez klawiatury (1.21.0, przegląd pól z 21 gru): duża liczba, którą można stuknąć i wpisać, − i + (przytrzymanie przyspiesza), suwak przy liczeniu celu
 const NB={kk:{st:50,min:10,max:5000,snap:1},obh:{st:1,min:100,max:250},obw:{st:.5,min:30,max:400,dec:1,snap:1},wt:{st:.1,min:20,max:400,dec:1},sk:{st:50,min:0,max:9950,snap:1},sp:{st:5,min:0,max:995,snap:1},
@@ -1317,14 +1317,14 @@ const A={
   saveW(d){const v=d&&d.ok?+d.ok:num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');const lw=oddBw(v);if(lw&&!(d&&d.ok))return askBw(v,lw);close();saveWt(v)},
   uwZap(){const v=$('#uwadr').value.trim().split(/[?#]/)[0];if(v&&!uwOk(v))return toast('Wklej cały adres, od https://claude.ai/');lsSet('fit.uwagi',v);toast(v?'Adres zapisany':'Adres usunięty');A.settings()},
   nowe(d){for(const x of nowsze(nwOd))if(nwMa(x)&&!nwS.includes(x))nwS.push(x);nwOk();render();
-    sheet('Co nowego',nwSek('Nowe',nwS.length<7?nwS:[])+GRUPY.map(([g,t])=>nwSek(t,nwGr(g),g)).join('')+'<p class="cap" style="padding-left:0">Ta lista jest zawsze w Ustawieniach.</p>','',d&&d.u?'':null,'nws')},
+    sheet('Co nowego',nwSek('Nowe',nwS.length<10?nwS:[])+GRUPY.map(([g,t])=>nwSek(t,nwGr(g),g)).join('')+'<p class="cap" style="padding-left:0">Ta lista jest zawsze w Ustawieniach.</p>','',d&&d.u?'':null,'nws')},
   nwSt(d,el){const L=nwGr(d.g);nwR.add(d.g);el.outerHTML=L.slice(3).map(nwRow).join('');gone()},
   nwGo(d){const K=nwKol();nwI=d.k?K.findIndex(x=>x.k===d.k):nwI+1;const x=K[nwI];close();$('#toast').classList.remove('on');if(!x)return A.nwEnd();const s=NWG[x.k](x),el=$(s);upBar();if(!el)return toast(x.b||x.w);tu(el);if(x.k==='mail')pokazPrzes(el)},
   nwEnd(){nwI=-1;upBar()},
   settings(d){const sec=d&&d.s;if(sec&&SET[sec])return SET[sec]();const g=S.settings;
     sheet('Ustawienia',`<div class="card">${[['dieta','Dieta',dietTxt(g)+(g.promo?' · promocje':'')],
       ['dane','Dane',(store.ok?'Zapis działa':'Zapis nie działa')+' · kopia '+(S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona')],
-      ['info','O aplikacji',`Wersja ${VER}${up.v?', gotowa nowsza':up.at&&!up.dl?', najnowsza':''} · prywatność · kontakt · licencje`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="nowe" data-u="1"><div>Co nowego<small>${nwIl()?pl(nwIl(),'nowa rzecz','nowe rzeczy','nowych rzeczy'):'Co doszło i gdzie to jest'}</small></div>${IC.go}</button>${uwRow()}</div>`)},
+      ['info','O aplikacji',`Wersja ${VER}${up.v?', gotowa nowsza':up.at&&!up.dl?', najnowsza':''} · prywatność · kontakt · licencje`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="nowe" data-u="1"><div>Co nowego<i class="krw"${nwIl()?'':' hidden'}></i><small>${nwIl()?pl(nwIl(),'nowa rzecz','nowe rzeczy','nowych rzeczy'):'Co doszło i gdzie to jest'}</small></div>${IC.go}</button>${uwRow()}</div>`)},
   ob(d){const demo=!!(d&&d.demo),z=demo?' data-demo="1"':''; // demo: podgląd z „O aplikacji”, niczego nie zapisuje. Bez pytań: cel jest pod „Policz cel kalorii”, plany w Treningu
     sheet('',`<div class="wel zpw"><div>${demo?'<p class="obs">Podgląd, nic się nie zapisze</p>':''}<h1>Trening i makro. Wystarczy.</h1><p>Bez konta. Wpisy zostają w telefonie.</p></div><button class="btn wide" data-a="obGo" data-t="dieta"${z}>Zapisz posiłek</button><button class="btn wide" data-a="obGo" data-t="trening"${z}>Zacznij trening</button>${demo?'':'<button class="btn ghost wide" data-a="lang">English version</button>'}<p class="wz">${ZDRK}</p></div>`,'',undefined,'full')},
   obGo(d){close();if(d.demo)return toast('To był podgląd. Twoje dane są bez zmian.');lsSet('fit.zdr',String(Date.now()));if(d.t==='trening'){tab='trening';render()}else nwDod()},

@@ -1,21 +1,22 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.23.0';
-import {DEF,KINDS,MEALS,S,active,adopt,blank,day,fixS,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.23.0';
-import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,typoAlts,unitsOf,vocab,when} from '../core/foods.js?v=1.23.0';
-import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,noKg,oddW,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.23.0';
-import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.23.0';
-import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.23.0';
-import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz} from '../core/paragon.js?v=1.23.0';
-import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.23.0';
+import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.23.2';
+import {DEF,KINDS,MEALS,S,active,adopt,blank,day,fixS,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.23.2';
+import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,typoAlts,unitsOf,vocab,when} from '../core/foods.js?v=1.23.2';
+import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,noKg,oddW,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.23.2';
+import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.23.2';
+import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.23.2';
+import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz} from '../core/paragon.js?v=1.23.2';
+import {MB,czytajZdjecie,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.23.2';
+import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.23.2';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const IC={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
+const IC={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',ok2:'<svg viewBox="0 0 24 24"><path d="M2 13l4 4 8.5-9M11 16l1.2 1L22 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
 /* ---------- stan i zapis ----------
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.23.0';
+const VER='1.23.2';
 // zastrzeżenie zdrowotne: raz przy pierwszym uruchomieniu (potwierdzenie w localStorage fit.zdr, poza kopią) i na stałe w Ustawieniach
 const ZDR=['Aplikacja pomaga zapisywać jedzenie i treningi. Nie jest poradą medyczną ani dietetyczną i nie zastąpi lekarza, dietetyka ani trenera.',
   'Przed zmianą diety albo rozpoczęciem treningu skonsultuj się z lekarzem, zwłaszcza przy chorobach, w ciąży i po urazach.',
@@ -25,6 +26,7 @@ const KLOW='Poniżej 1200 kcal dziennie ustal dietę z lekarzem albo dietetykiem
 const INFO={wydawca:'[WYDAWCA]',email:'[E-MAIL]'};
 // teksty licencji dołączonych części, pokazywane w Ustawieniach
 const LICS=[['barcode-detector, MIT','vendor/LICENSE-barcode-detector.txt'],['zxing-wasm, MIT','vendor/LICENSE-zxing-wasm.txt'],['ZXing-C++, Apache 2.0','vendor/LICENSE-zxing-cpp.txt'],
+  ['onnxruntime-web, MIT','vendor/paragon/LICENSE-onnxruntime.txt'],['PaddleOCR (modele), Apache 2.0','vendor/paragon/LICENSE-modele.txt'],
   ['SDK Anthropic, Apache 2.0','vendor/LICENSE-anthropic-sdk.txt'],['Anton, SIL OFL 1.1','fonts/OFL-Anton.txt'],['Barlow, SIL OFL 1.1','fonts/OFL-Barlow.txt'],['Barlow Condensed, SIL OFL 1.1','fonts/OFL-Barlow-Condensed.txt']];
 loadLocal(); // stan z localStorage od razu; IndexedDB i plik (aplikacja natywna) dochodzą w startStore
 let warned=0;
@@ -149,7 +151,7 @@ function vWorkout(w){
   const cur=curS(w),soft=coarse(); // bieżąca seria: jej liczby są kołami (na ekranie dotykowym)
   w.ex.forEach((e,ei)=>{
     const l=lastSets(e.name,w.id),wu=warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w));
-    h+=`<div class="ex"><h3><span>${esc(e.name)}</span><button class="ib" data-a="exMenu" data-e="${ei}" aria-label="Opcje ćwiczenia">${IC.dots}</button></h3><p>${e.goal?'Cel: '+esc(e.goal)+' · ':''}${l?'Ostatnio: '+l.map(s=>(num(s.w)>0?(BWX.test(e.name)?'+':'')+kg(num(s.w))+'×':'')+esc(s.r)).join(', '):'Pierwszy raz w dzienniku'}</p>${e.note?`<p class="up">${esc(e.note)}</p>`:''}${exNote(e.name)?`<p class="nt">Notatka: ${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>powt.</span><span></span></div>`+
+    h+=`<div class="ex"><h3><span>${esc(e.name)}</span><button class="ib" data-a="exMenu" data-e="${ei}" aria-label="Opcje ćwiczenia">${IC.dots}</button></h3><p>${e.goal?'Cel: '+esc(e.goal)+' · ':''}${l?'Ostatnio: '+l.map(s=>(num(s.w)>0?(BWX.test(e.name)?'+':'')+kg(num(s.w))+'×':'')+esc(s.r)).join(', '):'Pierwszy raz w dzienniku'}</p>${e.note?`<p class="up">${esc(e.note)}</p>`:''}${exNote(e.name)?`<p class="nt">Notatka: ${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>powt.</span>${e.sets.filter(s=>!s.done).length>1?`<button class="all" data-a="tickAll" data-e="${ei}" aria-label="Wszystkie serie zrobione">${IC.ok2}</button>`:'<span></span>'}</div>`+
       e.sets.map((s,si)=>{const on=!!cur&&cur[0]===ei&&cur[1]===si,at=`data-e="${ei}" data-s="${si}"`,im=m=>on||!soft?m:'none',bwx=BWX.test(e.name);return`<div class="set${s.done?' done':''}${on?' nx':''}" ${at}><button class="sn" data-a="setSel" ${at} aria-label="Seria ${si+1}: wybierz">${si+1}</button><input inputmode="${im('decimal')}" aria-label="${bwx?'Dociążenie w kg':'Ciężar w kg'}" placeholder="${bwx?'+kg':'kg'}" value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="${im('numeric')}" aria-label="Powtórzenia" placeholder="powt." value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>${on&&soft?whIn(e,s):''}</div>${on&&soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">Przesuń palcem po liczbie w górę albo w dół. Stuknięcie otwiera klawiaturę.</p>`:''}`}).join('')+
       `<div class="exf"><button data-a="setAdd" data-e="${ei}">+ seria</button>${e.sets.length>1?`<button data-a="setDel" data-e="${ei}">− seria</button>`:''}</div></div>`;
   });
@@ -261,7 +263,7 @@ function tick(){
   else if(end){rb.hidden=false;rb.classList.add('end');$('#restl').textContent='Koniec przerwy';$('#restt').textContent='+'+Math.floor(over/6e4)+':'+String(Math.floor(over/1e3)%60).padStart(2,'0');$('#restp').style.width='0%';if(resting)beep()}
   else{rb.hidden=true;rb.classList.remove('end');if(resting&&a&&restEnd)beep()}
   resting=left>0&&!!a;document.body.classList.toggle('resting',resting||end);
-  if(a&&S.settings.awake===2){if(!wl||wl.released)wake(true)}else if(!resting&&wl)wake(false);
+  if(a&&S.settings.awake===2){if(!wl||wl.released)wake(true)}else if(!resting&&!end&&wl)wake(false);
 }
 setInterval(tick,1000);
 
@@ -370,6 +372,7 @@ function findTypo(ws,mine,find){ // nic nie znaleziono: słowa bez trafień zami
   const l=go(false);return l.length?l:go(true);
 }
 const skanTab=k=>`<div class="chips skt">${[['kod','Kod kreskowy'],['paragon','Paragon']].map(([a,t])=>`<button data-a="skan" data-k="${a}" aria-pressed="${a===k}">${t}</button>`).join('')}</div>`;
+const onlyKod=()=>{const b=$('#sheet [data-a=skan]');if(b)b.textContent='Skanuj kod'}; // szukanie jednego produktu: bez paragonu
 let kupAll=0; // „Pokaż wszystkie” w „Kupione ostatnio”
 function flist(){
   const raw=($('#q')?.value||'').trim(),q=nz(raw),ws=q.split(/\s+/).filter(Boolean),rc=recents(addMeal),own=Object.values(S.foods).map(f=>({...f,src:'moje',own:1}));
@@ -385,7 +388,7 @@ function flist(){
     :cand.length?(q||fv.length?'':`<p class="cap fhint">Stuknij produkt i gwiazdkę obok jego nazwy, a trafi do ulubionych na górze tej listy.</p>`)+(typo?`<p class="cap fhint">Nic nie pasuje dokładnie. Podobne nazwy:</p>`:'')+`<div class="card">${rows(0,cand.length)}</div>`:`<div class="card"><div class="empty">${q?(DB?'Nie mam tego w telefonie. Poszukaj w bazie online albo zeskanuj kod kreskowy.':'<span class="spin"></span> Wczytuję bazę produktów'):'Zacznij pisać nazwę produktu. Tu pojawią się też ulubione i ostatnio jedzone rzeczy.'}</div></div>`;
   $('#on').innerHTML=(raw.length>1?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Część wyników pochodzi z bazy Open Food Facts (licencja ODbL). Porównaj wartości z etykietą.</p>`:'');
 }
-/* ---------- paragon: wklejony tekst → sprawdzenie → „Kupione ostatnio” ----------
+/* ---------- paragon: zdjęcie albo wklejony tekst → sprawdzenie → „Kupione ostatnio” ----------
    par: niedokończone sprawdzanie, zostaje w pamięci po zamknięciu arkusza (nie trafia do zapisu). Wiersze nie zmieniają miejsca po stuknięciu. */
 let par=null; // {L: linie ze sprawdz(), d: data zakupów, open: rozwinięta linia, pom: rozwinięte pominięte}
 const parIle=()=>new Set(par.L.filter(l=>l.c>=0&&l.c!==null).map(l=>nz(l.m[l.c].name))).size;
@@ -397,6 +400,11 @@ function parBtn(){const n=parIle(),b=$('#parok');if(b){b.textContent=n?`Dodaj do
 function parShow(top){if(!par)return A.skan();const sh=$('#sheet'),y=top==null?sh.scrollTop:top,G=k=>par.L.map((l,i)=>l.sek===k?parRow(l,i):'').join(''),np=par.L.filter(l=>l.sek==='pom').length,spr=G('spr'),ok=G('ok');
   sheet('Sprawdź zakupy',`${spr?`<p class="fh">Do sprawdzenia</p><div class="card">${spr}</div>`:''}${ok?`<p class="fh">Rozpoznane</p><div class="card">${ok}</div>`:''}${np?`<button class="btn ghost wide" data-a="parPom" aria-expanded="${!!par.pom}">Pominięte: ${np}</button>${par.pom?`<div class="card">${G('pom')}</div>`:''}`:''}<button class="btn ghost wide" data-a="skan" data-k="paragon">Dołóż kolejny paragon</button><div class="prs"><button class="btn wide" id="parok" data-a="parAdd"></button></div>`,'',null,'par');
   parBtn();sh.scrollTop=y}
+async function parPhoto(file){ // zdjęcie → tekst w telefonie; fit.ocr zostaje, gdy aplikacja padnie w trakcie (brak pamięci), wtedy podpowiadam wklejenie tekstu
+  const st=$('#prst'),say=h=>{if(st.isConnected)st.innerHTML='<span class="spin"></span> '+h},lab=$('#prl');if(!st)return;if(lab)lab.hidden=true;$('#prw').hidden=true;say('Czytam zdjęcie');lsSet('fit.ocr','1');
+  let t='',err=0;try{t=await czytajZdjecie(file,q=>say(q.mb!=null?`Pobieram czytnik: ${r(q.mb)} z ${r(q.z)} MB, tylko za pierwszym razem`:`Czytam paragon: ${r(q.cz*100)}%`))}catch(e){err=1}
+  lsSet('fit.ocr','');if(!st.isConnected)return;if(t&&await parRead(t))return;
+  if(lab)lab.hidden=false;$('#prw').hidden=false;st.textContent=err?(navigator.onLine===false?'Czytnik nie jest jeszcze pobrany, a nie ma internetu. Spróbuj później albo wklej tekst.':'Nie udało się odczytać zdjęcia. Spróbuj jeszcze raz albo wklej tekst z paragonu.'):'Nie widzę produktów na tym zdjęciu. Zrób je z bliska, w dobrym świetle, tak żeby paragon wypełniał kadr.'}
 const parDraw=i=>{const el=$('#pr'+i);if(el)el.outerHTML=parRow(par.L[i],i);parBtn()};
 function parPick(f){const i=parItem.i;parItem=null;if(!par||!par.L[i])return close();const l=par.L[i],k=l.m.findIndex(x=>nz(x.name)===nz(f.name));
   if(k>=0)l.c=k;else{l.m=[f,...l.m].slice(0,4);l.c=0}l.ruszone=1;parShow(par.y||0)}
@@ -537,7 +545,7 @@ ${NATIVE?'':aiCfg().key||aiOpen?aiCard():`<div class="card nag" style="margin-to
       el.innerHTML=`<div class="card nag" style="margin-top:12px"><b>Sprzed aktualizacji</b><p class="cap" style="padding:4px 0 0">Przy każdej nowej wersji Szlif sam odkłada kopię wpisów. Zostają trzy ostatnie, tylko w tym urządzeniu.</p>${L.map((x,i)=>`<div class="row"><div>${esc(prvAt(x))}<small>${esc(prvTxt(x))}</small></div><button class="btn sec2" data-a="prvAsk" data-i="${i}">Przywróć</button></div>`).join('')}</div>`})},
   info(){const em=INFO.email,mail=/^[^\s@\[]+@[^\s@]+$/.test(em);
     sheet('O aplikacji',`<div class="card nag" id="verc" style="margin-bottom:12px">${verCard()}</div><div class="card"><button class="row" data-a="privacy"><div>Polityka prywatności<small>Co zapisuje aplikacja i z czym się łączy</small></div>${IC.go}</button><button class="row" data-a="ob" data-demo="1"><div>Ekran powitalny<small>Podgląd tego, co widzi nowa osoba. Nic się nie zapisze.</small></div>${IC.go}</button><div class="row"><div>Kontakt<small>${mail?`<a href="mailto:${esc(em)}">${esc(em)}</a>`:esc(em)} · aplikację udostępnia ${esc(INFO.wydawca)}</small></div></div></div>
-<div class="card nag" style="margin-top:12px"><b>Zdrowie</b><p class="cap" style="padding:4px 0 0">${ZDR.join(' ')}</p></div><div class="card nag" style="margin-top:12px"><b>Źródła danych i licencje</b><p class="cap" style="padding:4px 0 0">Baza produktów: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, licencja <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Dane wpisują użytkownicy, więc mogą mieć błędy: porównuj je z etykietą.</p><p class="cap" style="padding:6px 0 0">Podstawowe produkty i porcje domowe (sztuka, łyżka, szklanka): tabele <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener">USDA FoodData Central</a>, domena publiczna (CC0), nazwy po polsku przygotowane do tej aplikacji. To średnie wartości, konkretny produkt może się różnić.</p><p class="cap" style="padding:6px 0 0">Czytnik kodów: barcode-detector i zxing-wasm (MIT), ZXing-C++ (Apache 2.0). Makro ze zdjęcia: SDK Anthropic (Apache 2.0). Fonty Anton, Barlow i Barlow Condensed: SIL Open Font License 1.1.</p><button class="btn ghost wide" data-a="lic">Teksty licencji</button></div>`,'','');if(Date.now()-up.at>6e4)upCheck(true)}};
+<div class="card nag" style="margin-top:12px"><b>Zdrowie</b><p class="cap" style="padding:4px 0 0">${ZDR.join(' ')}</p></div><div class="card nag" style="margin-top:12px"><b>Źródła danych i licencje</b><p class="cap" style="padding:4px 0 0">Baza produktów: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, licencja <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Dane wpisują użytkownicy, więc mogą mieć błędy: porównuj je z etykietą.</p><p class="cap" style="padding:6px 0 0">Podstawowe produkty i porcje domowe (sztuka, łyżka, szklanka): tabele <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener">USDA FoodData Central</a>, domena publiczna (CC0), nazwy po polsku przygotowane do tej aplikacji. To średnie wartości, konkretny produkt może się różnić.</p><p class="cap" style="padding:6px 0 0">Czytnik kodów: barcode-detector i zxing-wasm (MIT), ZXing-C++ (Apache 2.0). Czytnik paragonów: onnxruntime-web (MIT), modele PaddleOCR (Apache 2.0). Makro ze zdjęcia: SDK Anthropic (Apache 2.0). Fonty Anton, Barlow i Barlow Condensed: SIL Open Font License 1.1.</p><button class="btn ghost wide" data-a="lic">Teksty licencji</button></div>`,'','');if(Date.now()-up.at>6e4)upCheck(true)}};
 // polityka prywatności z pliku polityka.html (ta sama strona służy jako adres dla App Store)
 async function privacyHtml(){const res=await fetch('polityka.html',{cache:'no-cache'}).catch(()=>caches.match('polityka.html'));if(!res||!res.ok)throw new Error('brak');
   const m=new DOMParser().parseFromString(await res.text(),'text/html').querySelector('main');if(!m)throw new Error('brak');
@@ -556,7 +564,7 @@ const lastW=()=>{const k=Object.keys(S.days).filter(k=>S.days[k].weight).sort().
 // waga ciała inna o ponad 10% od ostatniej z wcześniejszego dnia: ta ostatnia waga, a gdy nie ma o co pytać, 0
 const oddBw=v=>{const k=Object.keys(S.days).filter(k=>k<today()&&S.days[k].weight>0).sort().pop(),l=k?S.days[k].weight:0;return v>0&&l&&Math.abs(v-l)>l*.1?l:0};
 const askBw=(v,l)=>sheet('Na pewno '+d1(v)+'\u00a0kg?',`<p class="cap" style="padding-left:0">Ostatnio waga wynosiła ${d1(l)}\u00a0kg.</p><div class="btns"><button class="btn sec2" data-a="close">Popraw</button><button class="btn" data-a="saveW" data-ok="${v}">Tak, zapisz</button></div>`);
-const askW=(e,d,v,mx)=>sheet('Na pewno '+kg(v)+'\u00a0kg?',`<p class="cap" style="padding-left:0">${esc(e.name)}: dotąd najwięcej było ${BWX.test(e.name)?'+':''}${kg(mx)}\u00a0kg.</p><div class="btns"><button class="btn sec2" data-a="tickNo" data-e="${d.e}" data-s="${d.s}">Popraw</button><button class="btn" data-a="tickOk" data-e="${d.e}" data-s="${d.s}">Tak, zapisz</button></div>`);
+const askW=(e,d,v,mx)=>sheet('Na pewno '+kg(v)+'\u00a0kg?',`<p class="cap" style="padding-left:0">${esc(e.name)}: dotąd najwięcej było ${BWX.test(e.name)?'+':''}${kg(mx)}\u00a0kg.</p><div class="btns"><button class="btn sec2" data-a="tickNo" data-e="${d.e}" data-s="${d.s}">Popraw</button><button class="btn" data-a="tickOk" data-e="${d.e}" data-s="${d.s}"${d.all?' data-all="1"':''}>Tak, zapisz</button></div>`);
 const profTxt=pr=>['Cel: '+(OBG.find(x=>x[0]===pr.goal)||['','Utrzymać wagę'])[1].toLowerCase(),pr.by?pl(new Date().getFullYear()-pr.by,'rok','lata','lat'):'',pr.h?pr.h+' cm':'',ACT[pr.act]?(ACTL.find(x=>x[0]===pr.act)||[])[1].toLowerCase():'',pr.tr!=null?pl(pr.tr,'trening','treningi','treningów')+' w tygodniu':'',pr.preg===1?'ciąża':pr.preg===2?'karmienie piersią':''].filter(Boolean).join(' · ');
 let ob=null; // arkusz celu: {from:'ob'|'set', demo, goal, sex, by, h, w, act, tr}
 const OBN=5; // kroki po powitaniu: cel, o Tobie, ruch, wynik, plan
@@ -591,7 +599,9 @@ const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Waga dz
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
 const A={
   skan(d){const k=d&&d.k||(parItem||swapItem?'kod':lsGet('fit.skan')||'kod');if(k==='kod')return A.scan();lsSet('fit.skan',k);loadDB();const n=par?par.L.length:0;
-    sheet('Skanuj',`${skanTab('paragon')}${n?`<button class="btn wide" style="margin-bottom:10px" data-a="parBack">Wróć do sprawdzania (${n})</button>`:''}<button class="btn sec2 wide" data-a="parPaste">Wklej tekst z paragonu</button><div id="prbox"></div><p class="cap" id="prst" role="status" style="padding-left:0"></p><p class="cap" style="padding-left:0">Tekst skopiujesz ze zdjęcia paragonu: otwórz je w Zdjęciach, przytrzymaj palec na tekście, zaznacz całość i stuknij Kopiuj. Produkty trafią do „Kupione ostatnio” w Dodaj. Paragon zostaje w telefonie, zapisują się tylko nazwy produktów i data.</p>`)},
+    sheet('Skanuj',`${skanTab('paragon')}${n?`<button class="btn wide" style="margin-bottom:10px" data-a="parBack">Wróć do sprawdzania (${n})</button>`:''}<div id="prl"><label class="btn wide" for="prf" data-a="parFoto" style="margin:0 0 8px;font-size:17px;cursor:pointer">Zrób albo wybierz zdjęcie</label></div><input id="prf" type="file" accept="image/*" hidden><div id="prw"><button class="btn sec2 wide" data-a="parPaste">Wklej tekst z paragonu</button></div><div id="prbox"></div><p class="cap" id="prst" role="status" style="padding-left:0">${lsGet('fit.ocr')?'Ostatnio czytanie zdjęcia zostało przerwane. Jeśli to się powtórzy, wklej tekst z paragonu.':''}</p><p class="cap" style="padding-left:0">Produkty trafią do „Kupione ostatnio” w Dodaj. Zdjęcie nie opuszcza telefonu, zapisują się tylko nazwy produktów i data.<span id="prm"></span></p><details class="cap" style="padding-left:0"><summary>Jak skopiować tekst ze zdjęcia</summary>Otwórz zdjęcie paragonu w Zdjęciach, przytrzymaj palec na tekście, zaznacz całość i stuknij Kopiuj. Potem wróć tu i wklej.</details>`);
+    wPamieci().then(j=>{const m=$('#prm');if(m&&!j)m.textContent=` Pierwsze zdjęcie pobierze czytnik (do ${MB} MB), potem działa bez internetu.`})},
+  parFoto(){przygotuj().catch(()=>{})}, // czytnik rusza od razu, zanim zdjęcie będzie gotowe
   parBack(){if(par)parShow(0)},
   async parPaste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}
     if(!$('#prbox'))return;if(t&&await parRead(t))return;
@@ -600,7 +610,7 @@ const A={
   async parGo(){const t=$('#prt').value.trim();if(!t)return toast('Najpierw wklej tekst');if(!await parRead(t)&&$('#prst'))$('#prst').textContent='Nie widzę tu nazw produktów. Zaznacz na zdjęciu cały paragon i skopiuj jeszcze raz.'},
   parOpen(d){const i=+d.i,o=par.open;par.open=o===i?-1:i;if(o>=0&&o!==i)parDraw(o);parDraw(i)},
   parSet(d){const l=par.L[+d.i];l.c=+d.j;l.ruszone=1;parDraw(+d.i)},
-  parFind(d){const i=+d.i;par.y=$('#sheet').scrollTop;const n=par.L[i].n;A.add({m:addMeal});parItem={i};$('#sheet .top h2').textContent='Z paragonu: '+n;const y=$('#sheet [data-a=copyY]');if(y){y.dataset.a='parBack2';y.textContent='Wróć do paragonu'}flist();$('#q').focus()},
+  parFind(d){const i=+d.i;par.y=$('#sheet').scrollTop;const n=par.L[i].n;A.add({m:addMeal});parItem={i};$('#sheet .top h2').textContent='Z paragonu: '+n;const y=$('#sheet [data-a=copyY]');if(y){y.dataset.a='parBack2';y.textContent='Wróć do paragonu'}onlyKod();flist();$('#q').focus()},
   parBack2(){parItem=null;parShow(par&&par.y||0)},
   parPom(){par.pom=!par.pom;parShow()},
   parAdd(){if(!par||!parIle())return;const b={...S.bought},m={...S.par},was=par,n=dodajKupione(par.L,par.d);persist();par=null;A.add({m:addMeal});
@@ -661,7 +671,7 @@ const A={
     for(const x of t.it){const id=uid();ids.push(id);dd.items.push({...x,id,meal:m})}put('days',cur);render();
     toast(MEALS[m]+' '+t.label.toLowerCase()+': '+pl(ids.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!ids.includes(i.id));put('days',cur);render()})},
   swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
-  swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Zamień: '+short(i.name);const y=$('#sheet [data-a=copyY]');if(y)y.remove()},
+  swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Zamień: '+short(i.name);const y=$('#sheet [data-a=copyY]');if(y)y.remove();onlyKod()},
   copyY(){const l=day(shift(cur,-1)).items.filter(i=>i.meal===addMeal);if(!l.length)return toast('Poprzedniego dnia nic tu nie było');addItems(l);close();render()},
   copyDay(){const d=day(cur,1);for(const x of day(shift(cur,-1)).items)d.items.push({...x,id:uid()});put('days',cur);render();toast('Skopiowano jadłospis',()=>{d.items=[];put('days',cur);render()})},
   newFood(){sheet('Własny produkt',`<label for="fn">Nazwa</label><input id="fn" placeholder="np. Skyr waniliowy"><p class="cap" style="padding:10px 0 0">Wartości na 100 g, z etykiety</p><div class="g4"><div><label for="fk">kcal</label><input id="fk" inputmode="decimal"></div><div><label for="fp">Białko</label><input id="fp" inputmode="decimal"></div><div><label for="ff">Tłuszcz</label><input id="ff" inputmode="decimal"></div><div><label for="fc">Węgl.</label><input id="fc" inputmode="decimal"></div></div><label for="fg">Typowa porcja w gramach</label><input id="fg" inputmode="decimal" value="100"><button class="btn wide" style="margin-top:14px" data-a="saveFood">Zapisz i dodaj</button>`)},
@@ -727,8 +737,15 @@ const A={
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();
     if(s.done&&e.sets.every(x=>x.done)){const ni=w.ex.findIndex((x,j)=>j>+d.e&&x.sets.some(y=>!y.done)),el=ni>=0?document.querySelectorAll('.ex')[ni]:$('.fin'); // ćwiczenie skończone: następne na górę ekranu, a po ostatnim karta końca
       if(el)el.scrollIntoView({behavior:calm(),block:ni>=0?'start':'center'})}else nxShow()},
-  tickOk(d){const w=active(),e=w&&w.ex[+d.e],s=e&&e.sets[+d.s];close();if(!s||s.done)return;e.okw=num(s.w);A.tick(d)},
+  tickOk(d){const w=active(),e=w&&w.ex[+d.e],s=e&&e.sets[+d.s];close();if(!s||s.done)return;e.okw=num(s.w);d.all?A.tickAll(d):A.tick(d)},
   tickNo(d){close();askS(d,'w')},
+  tickAll(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;whDrop(); // reszta serii naraz, gdy ktoś wpisuje dopiero po ćwiczeniu; poprawki zostają pod palcem jak zawsze
+    const L=e.sets.filter(s=>!s.done),at=s=>({e:d.e,s:String(e.sets.indexOf(s))}),v=s=>e1(num(s.w),num(s.r));if(!L.length)return;
+    const miss=L.find(s=>noKg(e.name,s.w)||!num(s.r)||badNum(s.w,LIM.kg)||badNum(s.r,LIM.r));if(miss)return A.tick(at(miss)); // brakuje liczby albo jest niemożliwa: ten sam komunikat co przy jednej serii
+    const h=L.reduce((a,s)=>num(s.w)>num(a.w)?s:a),mx=num(h.w)<=e.okw?0:oddW(e.name,num(h.w),e.tw);if(mx)return askW(e,{...at(h),all:1},num(h.w),mx); // jedno pytanie o najcięższą
+    const pb=best(e.name,w.id),t=L.reduce((a,s)=>v(s)>v(a)?s:a),pr=num(t.w)>0&&pb>0&&v(t)>Math.max(pb,...e.sets.filter(s=>s.done).map(v),0)+.01;
+    L.slice(0,-1).forEach(s=>{s.done=true;s.t=Date.now()});A.tick(at(L[L.length-1]));
+    toast((pr?'Nowy rekord! ':'')+e.name+': '+pl(L.length,'seria zapisana','serie zapisane','serii zapisanych'),()=>{L.forEach(s=>{s.done=false;delete s.t});A.restSkip();selS=null;put('workouts',w.id);render()})},
   setSel(d){moveS(+d.e,+d.s)},
   setAdd(d){const w=active(),e=w.ex[+d.e],l=e.sets[e.sets.length-1];if(e.sets.every(s=>s.done))selS={x:e,s:e.sets.length};e.sets.push({w:l?l.w:'',r:l?l.r:'',done:false});put('workouts',w.id);render();nxShow()},
   setDel(d){const w=active(),e=w.ex[+d.e];e.sets.pop();put('workouts',w.id);render()},
@@ -994,6 +1011,7 @@ document.addEventListener('change',e=>{
     if(w&&w.ex[e]&&w.ex[e].sets[s]&&w.ex[e].sets[s].done&&setBad(e,s)){setVal(w,e,s,f,(t.dataset.was||'').replace(',','.'));t.removeAttribute('aria-invalid')} // zrobiona seria jest już zapisem: wraca poprzednia liczba
     t.dataset.was=t.value;if(w)put('workouts',w.id)}
   else if(t.id==='pex'){pex=t.value;render()}
+  else if(t.id==='prf'){const f=t.files&&t.files[0];t.value='';if(f)parPhoto(f)}
   else if(t.id==='aif'){aiFile=t.files&&t.files[0]||null;const im=$('#aip');if(im){if(im.src)URL.revokeObjectURL(im.src);if(aiFile){im.src=URL.createObjectURL(aiFile);im.hidden=false}else{im.removeAttribute('src');im.hidden=true}}}
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){e.target.blur();A.online()}else if(e.target.id==='code')A.codeGo()});

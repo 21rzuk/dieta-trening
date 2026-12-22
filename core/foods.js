@@ -1,9 +1,9 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.23.0';
-import {S} from './state.js?v=1.23.0';
-import {PODST,JEDN} from './podstawowe.js?v=1.23.0';
-import {DANIA} from './dania.js?v=1.23.0';
+import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.23.2';
+import {S} from './state.js?v=1.23.2';
+import {PODST,JEDN} from './podstawowe.js?v=1.23.2';
+import {DANIA} from './dania.js?v=1.23.2';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -302,6 +302,9 @@ export const MIX=/nugget|panier|po grecku|gyros|kanapk|hot ?dog|zapiekank|lunchb
 export const NOGRP=/przypraw|bulion|kostk|(^| )sol( |$)|pieprz|ocet/;
 export const grp=n=>{const s=nz(n).replace(/(^|[ (])do \S+/g,' ');if(NOGRP.test(s))return'';if(MIX.test(s))return'dania';
   let g='',bi=1e9;for(const[k,re]of GRP){const m=re.exec(s);if(m&&m.index<bi){bi=m.index;g=k}}return g==='owoce'&&/suszon/.test(s)?'suszone':g};
+// typowa porcja w gramach, gdy produkt z bazy Open Food Facts nie ma własnej (połowa ma tam 100 g, bo nikt jej nie wpisał); mediany z naszej listy i z bazy
+const TYP={sery:30,wedliny:50,pieczywo:50,tluszcze:10,orzechy:30,pestki:20,suszone:30,pasty:20,sosy:20,dodatki:20,slodycze:35,slone:30,platki:50,odzywki:30,smietana:30,jajka:60,mleko:250,napoje:250,jogurty:150,twarogi:150,owoce:150,warzywa:150,mieso:150,drob:150,ryby:150,dania:300};
+export const typG=f=>(f.n||f.src==='online')&&(!f.g||r(f.g)===100)?TYP[grp(f.name)]||100:f.g||100;
 export const stt=n=>{const s=nz(n);return/such/.test(s)?1:/ugotow|gotowan|pieczon|smazon|grillow|duszon|owsiank|jajeczn|omlet/.test(s)?2:/surow/.test(s)?3
   :/wedzon|w oleju|w sosie (wlasn|pomidor)|z puszki|w puszce|konserw|w zalewie|marynow|kiszon/.test(s)?4:0};
 export const sttOk=(a,b)=>{const x=stt(a),y=stt(b);return x===y||x*y===0&&x+y===3};

@@ -3,10 +3,10 @@
    Kolejność: pozycje(tekst) → nieJedzenie(nazwa) → dopasuj(nazwa, indeks(listy)); całość robi sprawdz(tekst, DB).
    Na końcu „Kupione ostatnio” (S.bought) i pamięć poprawek (S.par): zapisują się tylko nazwy, wartości i daty, nigdy tekst paragonu ani zdjęcie.
    Test: tests/paragon.js. */
-import {nz,r,r1,shift,today} from './util.js?v=1.23.0';
-import {S} from './state.js?v=1.23.0';
-import {BASE,favOn,grp,recents} from './foods.js?v=1.23.0';
-import {DANIA} from './dania.js?v=1.23.0';
+import {nz,r,r1,shift,today} from './util.js?v=1.23.2';
+import {S} from './state.js?v=1.23.2';
+import {BASE,favOn,grp,recents,typG} from './foods.js?v=1.23.2';
+import {DANIA} from './dania.js?v=1.23.2';
 
 /* ---------- linie paragonu ---------- */
 const L='A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż';
@@ -183,7 +183,7 @@ const TRWALE=/mrozon|puszk|puszce|konserw|suszon|suche|suchy|sucha/;
 export const termin=n=>TRWALE.test(nz(n))?60:TERMIN[grp(n)]||(grp(n)?60:14); // ile dni rzecz zostaje na liście
 export function porcja(f,linia){ // ostatnio jedzona, potem cała sztuka z paragonu, gdy tyle się zjada na raz, potem zwykła porcja produktu
   const x=recents(0).find(y=>nz(y.name)===nz(f.name));if(x)return r(x.g);
-  const g=sztuka(linia);return g&&g<=(PORCJA[grp(f.name)]||50)?g:r(f.g)||100}
+  const g=sztuka(linia);return g&&g<=(PORCJA[grp(f.name)]||50)?g:r(typG(f))}
 export const kid=n=>'k:'+nz(n).replace(/\s+/g,' ').trim();
 export const kupione=(t=today())=>Object.values(S.bought).filter(x=>x&&x.name&&x.x>=t&&!x.off);
 const czyste=(f,g)=>({name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g,...(f.code?{code:f.code}:{})});

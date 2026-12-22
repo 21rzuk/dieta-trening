@@ -56,6 +56,8 @@ test(async()=>{const a=await open();await a.tap('[data-a=add]');await a.tap('[da
 
 test(async()=>{const a=await open(),p=a.p,W='input[data-f=w][data-e="0"][data-s="0"]',R='input[data-f=r][data-e="0"][data-s="0"]',K='[data-a=tick][data-e="0"][data-s="0"]',s0=async()=>Object.values((await a.S()).workouts).find(w=>!w.end).ex[0].sets[0]; // seria w treningu
   await a.go('trening');await a.tap('[data-a=start][data-id=a],[data-a=startT][data-id=a]');const x=[];
+  for(const[s,v,n,good]of[[W,'-5','ciężar','80'],['input[data-f=r][data-e="0"][data-s="1"]','500','powtórzenia','8']]){await a.set(s,v);await a.tap('[data-a=tickAll][data-e="0"]');await p.waitForTimeout(60);const t=await a.toast(),w=Object.values((await a.S()).workouts).find(w=>!w.end);if(w.ex[0].sets.some(s=>s.done)||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
+  ok(!x.length,'całe ćwiczenie jednym stuknięciem: zła liczba w jednej serii i nic się nie zapisuje '+x);
   for(const[s,v,n]of[[W,'-5','ciężar'],[W,'99999','ciężar'],[W,'1,2,3','ciężar'],[R,'500','powtórzenia'],[R,'-8','powtórzenia']]){const good=s===W?'80':'8';await a.set(s,v);await a.tap(K);await p.waitForTimeout(60);const t=await a.toast();if((await s0()).done||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
   ok(!x.length,'seria: złe kilogramy i powtórzenia nie dają się odhaczyć '+x);await a.set(W,'82,5');await a.tap(K);await p.waitForTimeout(60);let s=await s0();ok(s.done&&s.w==='82.5'&&!await a.bad(),'dobra seria się odhacza');
   await a.set(W,'85');await a.set(W,'99999');s=await s0();ok(s.w==='85'&&await p.inputValue(W)==='85'&&(await a.toast()).includes('ciężar'),'zrobiona seria: po złej liczbie wraca ostatnia dobra ('+s.w+')');

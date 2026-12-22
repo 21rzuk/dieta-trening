@@ -1,12 +1,12 @@
 // Tester Szlifu: wchodzi w rolę pięciu osób, klika po całej aplikacji i liczy błędy oraz niewygody.
 //   npx http-server -p 8123 -c-1 -s     (w głównym folderze)
 //   node tests/tester                   raport w tests/tester/wynik/raport.html, porównany z ostatni.json
-//   node tests/tester --kroki=600 --ziarno=7   dłużej albo inną drogą;  --zapisz  zapamiętuje wynik jako punkt odniesienia;  --rowno=3  mniej naraz na słabszym komputerze
+//   node tests/tester --kroki=600 --ziarno=7   dłużej albo inną drogą;  --zapisz  zapamiętuje wynik jako punkt odniesienia;  --rowno=3  mniej naraz na słabszym komputerze;  --dwa  same podwójne stuknięcia (ok. minuty)
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. To samo ziarno daje prawie tę samą drogę klikania (czas reakcji strony może ją trochę zmienić).
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
-const fs=require('fs'),path=require('path'),osoby=require('./osoby'),strona=require('./strona'),zadania=require('./zadania'),raport=require('./raport');
+const fs=require('fs'),path=require('path'),osoby=require('./osoby'),strona=require('./strona'),zadania=require('./zadania'),raport=require('./raport'),dwaRazy=require('./dwa-razy');
 const arg=(n,d)=>{const a=process.argv.find(x=>x.startsWith('--'+n+'='));return a?a.split('=')[1]:d};
-const KROKI=+arg('kroki',450),ROWNO=+arg('rowno',5),ZIARNO=+arg('ziarno',1),TYLKO=arg('osoba',''),URL0=arg('url','http://localhost:8123/'),OUT=process.env.OUT||path.join(__dirname,'wynik'),BAZA=path.join(__dirname,'ostatni.json');
+const KROKI=+arg('kroki',450),ROWNO=+arg('rowno',5),ZIARNO=+arg('ziarno',1),TYLKO=arg('osoba',''),DWA=process.argv.includes('--dwa'),URL0=arg('url','http://localhost:8123/'),OUT=process.env.OUT||path.join(__dirname,'wynik'),BAZA=path.join(__dirname,'ostatni.json');
 // stały dzień: plan na dziś, promocje i historia są zawsze te same
 const NOW=+new Date('2026-12-21T18:00:00'),D=n=>{const d=new Date(NOW);d.setDate(d.getDate()+n);return osoby.iso(d)};
 
@@ -17,7 +17,7 @@ const REGULY={
   'pusty-ekran':['blad','Aplikacja nie startuje, pusty ekran'],
   'wyjscie':['blad','Aplikacja znika z ekranu'],
   'przewija-sie-w-bok':['blad','Strona ucieka w bok'],
-  'dwa-razy':['niewygoda','Szybkie podwójne stuknięcie robi coś jeszcze'],'martwe':['niewygoda','Stuknięcie nic nie robi'],'zasloniete':['niewygoda','Przycisk zasłonięty przez coś innego'],'absurd':['niewygoda','Aplikacja przyjmuje absurdalną liczbę bez pytania'],'wolno':['niewygoda','Reakcja wolniejsza niż 0,4 s'],
+  'dwa-razy':['blad','Szybkie podwójne stuknięcie włącza coś, czego nikt nie wybrał'],'martwe':['niewygoda','Stuknięcie nic nie robi'],'zasloniete':['niewygoda','Przycisk zasłonięty przez coś innego'],'absurd':['niewygoda','Aplikacja przyjmuje absurdalną liczbę bez pytania'],'wolno':['niewygoda','Reakcja wolniejsza niż 0,4 s'],
   'za-duzo-stukniec':['niewygoda','Codzienna rzecz wymaga za dużo stuknięć'],'bardzo-maly-przycisk':['niewygoda','Bardzo małe pole dotyku (poniżej 36 px)'],'uciety-tekst':['niewygoda','Ucięty tekst'],'wychodzi-poza-ekran':['niewygoda','Tekst wychodzi poza ekran'],
   'slaby-kontrast':['niewygoda','Słabo widoczny tekst'],'ios-powieksza-ekran':['niewygoda','iPhone przybliży ekran przy pisaniu'],'przycisk-pod-krawedzia':['niewygoda','Główny przycisk schowany pod krawędzią'],'pod-dolnym-paskiem':['niewygoda','Przycisk pod dolnym paskiem'],
   'maly-przycisk':['drobiazg','Pole dotyku poniżej 44 px (zalecenie Apple)'],'drobny-tekst':['drobiazg','Tekst mniejszy niż 11,5 px'],'przycisk-bez-nazwy':['drobiazg','Przycisk bez nazwy dla czytnika ekranu'],'pole-bez-nazwy':['drobiazg','Pole bez nazwy dla czytnika ekranu'],
@@ -94,7 +94,7 @@ async function klikaj(b,o,nr){
     let po=await p.evaluate(()=>[__T.odcisk(),__T.toast()]);
     if(po[0]===przed[0]&&!c.on&&c.tag==='BUTTON'&&!BEZ_ZMIAN.has(c.a)){await p.waitForTimeout(500);po=await p.evaluate(()=>[__T.odcisk(),__T.toast()]);
       if(po[0]===przed[0]&&!p.bledy.length){const c2=await p.evaluate(()=>{const e=__T.ruszona;if(!e||!e.isConnected)return null;const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]});if(c2){await p.touchscreen.tap(...c2);await p.waitForTimeout(400)}po=await p.evaluate(()=>[__T.odcisk(),__T.toast()])} // druga próba: człowiek też stuka jeszcze raz
-      if(po[0]===przed[0]&&!p.bledy.length&&!await p.evaluate(()=>__T.naGranicy()))await zglos(p,o,'martwe',ekran,c.sig,`„${c.txt}”`,kroki)}
+      if(po[0]===przed[0]&&!p.bledy.length&&kroki[kroki.length-2]!==opis&&!await p.evaluate(()=>__T.naGranicy()))await zglos(p,o,'martwe',ekran,c.sig,`„${c.txt}”`,kroki)}
     for(const e of p.bledy.splice(0))await zglos(p,o,'wyjatek',ekran,c.sig,e,kroki);
     const teraz=await p.evaluate(()=>[__T.ekran(),__T.zlyTekst(),window.__xss,__T.wolne.splice(0),document.documentElement.scrollWidth-innerWidth]);
     for(const t of teraz[1])await zglos(p,o,'zly-tekst',teraz[0],t.el,t.txt,kroki);
@@ -119,17 +119,6 @@ async function naCzas(b,O){const wyn=[];
     const razem=m.stukniecia+m.znaki;wyn.push({id:t.id,nazwa:t.nazwa,stukniecia:m.stukniecia,znaki:m.znaki,razem,limit:t.limit,ok});
     if(!ok)await zglos(p,o,'zadanie-nieudane','Zadanie',t.id,`${t.nazwa}${e?': '+e:''}`,[]);else if(razem>t.limit)await zglos(p,o,'za-duzo-stukniec','Zadanie',t.id,`${t.nazwa}: ${razem}, cel ${t.limit}`,[]);
     await p.context().close()}return wyn}
-
-// Dwa stuknięcia w to samo miejsce w 80 ms: zapis ma być jeden
-async function podwojnie(b,O){const ile=s=>Object.values(s.days||{}).reduce((a,d)=>a+(d.items||[]).length,0)+Object.keys(s.workouts||{}).length+Object.keys(s.foods||{}).length+Object.keys(s.routines||{}).length;
-  const P=[['dieta','savePortion',async p=>{await p.locator('[data-a=add]').first().tap();await p.locator('#fl [data-a=pick]').first().tap()}],['dieta','quick',async p=>p.locator('[data-a=add]').first().tap()],['dieta','tpl',async()=>{}],['dieta','copyDay',async()=>{}],
-    ['dieta','saveFood',async p=>{await p.locator('[data-a=add]').first().tap();await p.locator('[data-a=newFood]').tap();await p.fill('#fn','Test');await p.fill('#fk','100')}],['trening','cardioSave',async p=>p.locator('[data-a=cardio]').first().tap()],
-    ['trening','start',async()=>{}],['trening','addPack',async p=>p.locator('[data-a=presets]').first().tap()]];
-  for(const[os,a,dojdz]of P){const o=O.find(x=>x.id===os),wyn=[];let p;
-    for(const razy of[1,2]){if(p)await p.context().close();p=await otworz(b,o);try{await dojdz(p);await p.waitForTimeout(250);const el=p.locator(`[data-a=${a}]`).first();if(!await el.count()){wyn.push(null);continue}await el.scrollIntoViewIfNeeded();const r=await el.boundingBox(),n0=ile(await czytaj(p));
-        for(let i=0;i<razy;i++){await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);await p.waitForTimeout(80)}await p.waitForTimeout(250);wyn.push(ile(await czytaj(p))-n0)}catch(e){wyn.push(null)}}
-    if(wyn.includes(null))console.log('podwójne stuknięcie: nie udało się sprawdzić '+a);else if(wyn[1]>wyn[0])await zglos(p,o,'dwa-razy',await p.evaluate(()=>__T.ekran()),`[${a}]`,`jedno stuknięcie dodaje wpisów: ${wyn[0]}, dwa szybkie: ${wyn[1]}. Drugie zapisuje jeszcze raz albo trafia w przycisk pod zamkniętym arkuszem`,[]);
-    await p.context().close()}}
 
 // Formularze z pomyłkami w liczbach (minus, litery, za dużo zer), zawsze te same, niezależnie od losowego klikania
 async function formularze(b,O){const start=async p=>{await p.locator('[data-a=start][data-id=gora],[data-a=startT][data-id=gora]').first().tap()},wlasny=async p=>{await p.locator('[data-a=add]').first().tap();await p.locator('[data-a=newFood]').tap();await p.fill('#fn','Test')};
@@ -160,9 +149,12 @@ async function uszkodzone(b){const Z=[['urwany plik zapisu','{"days":{"2026-12-2
   const O=osoby(NOW),exe=[process.env.CHROME,'/usr/bin/google-chrome'].find(x=>x&&fs.existsSync(x)),b=await chromium.launch({...(exe?{executablePath:exe}:{}),args:['--no-sandbox']}),t0=Date.now();
   fs.mkdirSync(OUT,{recursive:true});
   const wersja=((await(await fetch(URL0+'ui/app.js')).text()).match(/VER='([^']+)'/)||[])[1];
-  // wszystko naraz, bo tester głównie czeka; podwójne stuknięcia same na końcu, bo w nich liczą się milisekundy
-  let czasy=[];const kolejka=O.map((o,i)=>[o,i]).filter(([o])=>!TYLKO||o.id===TYLKO).map(x=>()=>klikaj(b,...x));if(!TYLKO)kolejka.push(async()=>{czasy=await naCzas(b,O);await edytorPlanu(b,O)},async()=>{await formularze(b,O);await uszkodzone(b)});
-  await Promise.all(Array.from({length:ROWNO},async()=>{let f;while((f=kolejka.shift()))await f()}));if(!TYLKO)await podwojnie(b,O);await b.close();
+  // wszystko naraz, bo tester głównie czeka
+  let czasy=[],dwa={},trwa=0;const kolejka=DWA?[]:O.map((o,i)=>[o,i]).filter(([o])=>!TYLKO||o.id===TYLKO).map(x=>()=>klikaj(b,...x));if(!TYLKO&&!DWA)kolejka.push(async()=>{czasy=await naCzas(b,O);await edytorPlanu(b,O)},async()=>{await formularze(b,O);await uszkodzone(b)});
+  if(!TYLKO)dwa=dwaRazy(b,O,NOW,{otworz,czytaj,sens,roznica,zglos,kolejka});
+  await Promise.all(Array.from({length:ROWNO},async()=>{for(;;){const f=kolejka.shift();if(f){trwa++;await f();trwa--}else if(trwa)await new Promise(r=>setTimeout(r,50));else return}})); // zadanie w toku może jeszcze dołożyć następne
+  await b.close();if(!TYLKO)console.log(`dwa szybkie stuknięcia: ${dwa.przyciski} przycisków, ${Math.round((Date.now()-t0)/1000)} s`);
+  if(DWA){for(const z of znalezione.values())console.log(`${z.el} · ${z.opis}`);process.exit(znalezione.size?1:0)}
   for(const[k,z]of znalezione)if(z.regula==='wolno'&&z.ile<2)znalezione.delete(k); // jedno zacięcie to zwykle komputer testowy, nie aplikacja
   const R=['blad','niewygoda','drobiazg'],lista=[...znalezione.values()].sort((a,b)=>R.indexOf(a.rodzaj)-R.indexOf(b.rodzaj)||a.regula.localeCompare(b.regula)||b.ile-a.ile);
   const baza=fs.existsSync(BAZA)?JSON.parse(fs.readFileSync(BAZA,'utf8')):null,stare=new Set(baza?baza.klucze:[]);lista.forEach(z=>z.nowe=!!baza&&!stare.has(z.key));

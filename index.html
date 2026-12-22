@@ -269,7 +269,7 @@ details.chg summary::-webkit-details-marker{display:none}
 .mrr label{flex:1;margin:0}.mrr .nb{flex:none}.mrr .nbv{flex:none;width:122px;justify-content:flex-end}.mrr .nbv input{font-size:28px}.mrr .nbv i{min-width:3.2em}.mrr .nb .ib{width:40px;height:40px}
 .wst{padding:12px 14px 14px}
 /* bieżąca seria: dwie liczby jak koła (od 1.22.4): mniejsza wartość nad, większa pod, przyciemnione brzegi, po bokach podziałka, która jedzie z palcem; na nich przezroczysty chwyt, a okienko z liczbami stoi obok */
-.set.nx>input{font-size:27px;height:56px}.sn{height:48px}
+.set.nx>input{font-size:27px;height:56px}.sn{height:48px;position:relative}.sn::before{content:"";position:absolute;inset:0 -8px}
 .set.nx>*{grid-row:1}.set.nx>.sn{grid-column:1}.set.nx>:is([data-f=w],[data-w=w]){grid-column:2}.set.nx>:is([data-f=r],[data-w=r]){grid-column:3}.set.nx>.ok{grid-column:4}
 @media(pointer:coarse){.set.nx{margin:10px 0 12px}.set.nx>input{height:92px;font-size:31px;border:2px solid var(--ink);background:linear-gradient(var(--line),var(--card) 34%,var(--card) 66%,var(--line))}.set.nx>.ok{height:92px}.set.nx>input::placeholder{font:inherit;opacity:.5}}
 .wh{position:relative;z-index:1;align-self:stretch;overflow:hidden;touch-action:none;cursor:ns-resize;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

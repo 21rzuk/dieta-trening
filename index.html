@@ -257,12 +257,10 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 /* ekran powitalny, cel ze wzoru, Ustawienia w sekcjach i polityka prywatności (1.16.0) */
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .obs{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 8px}
-.obq{font:400 22px/1.2 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:16px 0 8px}
 .row>svg.go{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:miter}
-.prop{margin-top:14px}
-.prop>b{display:block;font:400 21px/1.2 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}
-p.obn{padding:12px 0 0}
-/* ekran powitalny: najpierw powitanie na cały ekran, potem po jednym pytaniu (od 1.17.0) */
+/* ekran powitalny bez pytań, przyciski przy kciuku, i krótki ekran celu (zp…) */
+.zpw{min-height:calc(100dvh - 90px - var(--st) - var(--sb));display:flex;flex-direction:column}.zpw>div{margin:auto 0}.zpw h1{margin-bottom:14px}.zpw>div p:last-child{margin:0;font-size:17px;line-height:1.4}.zpw .wz{margin-top:12px}
+.zpc button{flex:1 1 auto;padding-inline:8px}@media(max-width:350px){.zpc{gap:4px}.zpc button{padding-inline:4px;font-size:13px}}#obt .cap{padding:8px 0 0}#obk{border-top:1px solid var(--line);padding-top:8px;margin-top:6px}#obk .nb{justify-content:center}#obk .nbv{flex:none;min-width:190px}#obk .nbv input{font-size:52px}.zpk>b{display:block;font:400 21px/1.2 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}
 body:not(.kb) #sheet:has(>#fl){padding-bottom:calc(84px + var(--sb))} /* ostatni „+” z listy da się przewinąć nad komunikat z „Cofnij” */
 #sheet.full{max-width:none;height:100dvh;max-height:100dvh;border-radius:0;border-top:0;background:#000 radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px) 0 0/7px 7px;color:#fff;padding-top:calc(8px + var(--st) + var(--sx))}
 #sheet.full .top{background:transparent}
@@ -271,8 +269,6 @@ body:not(.kb) #sheet:has(>#fl){padding-bottom:calc(84px + var(--sb))} /* ostatni
 .wel .obs{color:#fff;opacity:.75}
 .wel .wk{font:700 16px var(--cond);text-transform:uppercase;letter-spacing:.14em;opacity:.8;margin:4px 0 8px}
 .wel h1{font:400 46px/1.02 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 26px}
-.wl p{display:flex;gap:14px;align-items:flex-start;margin:0 0 18px;font-size:16px;line-height:1.4}
-.wl svg{width:28px;height:28px;flex:none;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:square;stroke-linejoin:miter}
 .wel .btn{background:#fff;color:#000;border-color:#fff;margin-top:10px}
 .wel .btn.ghost{background:none;color:#fff;border-color:transparent;margin-top:2px}
 .btn>svg{flex:none}.btn>svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2}
@@ -282,15 +278,6 @@ body:not(.kb) #sheet:has(>#fl){padding-bottom:calc(84px + var(--sb))} /* ostatni
 .pdl{border-top:2px solid #fff;margin:18px 0 8px}.pdl>div{padding:11px 0;border-bottom:1px solid var(--line)}.pdl b{display:block;font:700 19px/1.2 var(--cond);letter-spacing:.02em}.pdl span{color:var(--mut);font-size:14px;line-height:1.4}.pdl .pdw{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:9px 0}.pdl .pdw span{flex:none;font-size:15px}
 .pdm{margin:0 0 4px;text-align:center;font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}#sheet.pod .chips button{background:none}#sheet.pod .chips button[aria-pressed=true]{background:#fff;color:#000}#sheet.pod .btn:disabled{opacity:.4}#sheet.pod .btn.sec2{background:none;color:#fff}#sheet.pod .btns{margin-top:6px}#sheet.pod [data-a=podBierz]{position:sticky;bottom:6px;z-index:1;box-shadow:0 0 0 10px #000}
 .wel .wz{font-size:12px;line-height:1.45;opacity:.7;margin:20px 0 0}
-.obt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
-.obt span{font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
-.dots{display:flex;gap:6px}
-.dots i{width:22px;height:5px;background:var(--line)}
-.dots i.on{background:var(--ink)}
-.res{display:grid;justify-items:center;text-align:center;margin:18px 0 6px}
-.res span{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
-.res b{font:400 76px/1 Anton,sans-serif;letter-spacing:.01em;margin:6px 0 2px}
-.rm{text-align:center;font-size:16px;margin:0 0 6px}
 details.chg{margin-top:10px}
 details.chg summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:44px;font:700 15px var(--cond);text-transform:uppercase;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
 details.chg summary::-webkit-details-marker{display:none}
@@ -305,7 +292,7 @@ details.cap summary{padding:12px 0;margin:-12px 0}
 .doc th,.doc td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
 .doc th{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.04em}
 .doc a{color:var(--ink);font-weight:600}
-/* liczby bez klawiatury (1.21.0): duża liczba z − i +, suwaki przy liczeniu celu, wiersze kcal i makro, waga dziś */
+/* liczby bez klawiatury (1.21.0): duża liczba z − i +, wiersze kcal i białka, waga dziś */
 .nb{display:flex;align-items:center;justify-content:space-between;gap:8px}
 /* ½ · 1 · 1½ · 2 mojej porcji po bokach liczby */
 .zpo{gap:6px}.zpo .nbv{min-width:104px}.nb.zpo .ib{font:400 20px/1 Anton,"Barlow Condensed",sans-serif;color:var(--ink)}.zpo .ib[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -315,14 +302,6 @@ details.cap summary{padding:12px 0;margin:-12px 0}
 .nbv input{width:var(--w,3.4ch);min-height:0;padding:0 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;text-align:right;font:400 40px/1.15 Anton,"Barlow Condensed",sans-serif;letter-spacing:.01em}
 .nbv input:focus{outline:none;border-bottom-color:var(--ink)}.nbv input::placeholder{font:500 15px Barlow,sans-serif;color:var(--mut);letter-spacing:0}
 .nbv i{font:700 15px var(--cond);font-style:normal;margin-left:6px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
-.sl{border:2px solid var(--ink);border-radius:4px;background:var(--card);padding:8px 12px 0;margin-top:10px;box-shadow:var(--sh)}
-.slh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.slh label{margin:0}.slh small{color:var(--mut);font:600 12px var(--cond);letter-spacing:.06em;text-transform:uppercase;text-align:right}
-.sl input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:34px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;pointer-events:none}
-.rg{position:relative;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.rg::after{content:"";position:absolute;inset:0}.sl .rg{padding:3px 0 7px}
-.sl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--pc,50%),var(--line) var(--pc,50%))}
-.sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 0 0 2px var(--ink)}
-.sl input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}.sl input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
-.sl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 0 0 2px var(--ink)}
 .mr{margin-top:6px}.mrr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.mrr:first-child{border-top:0}
 .mrr label{flex:1;margin:0}.mrr .nb{flex:none}.mrr .nbv{flex:none;width:122px;justify-content:flex-end}.mrr .nbv input{font-size:28px}.mrr .nbv i{min-width:3.2em}.mrr .nb .ib{position:relative;width:40px;height:40px}.mrr .nb .ib::before{content:"";position:absolute;inset:-4px}
 .wst{padding:12px 14px 14px}

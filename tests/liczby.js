@@ -69,8 +69,8 @@ test(async()=>{const a=await open(),p=a.p;await a.go('trening');await a.tap('[da
   await a.set('[data-ew="0:1:r"]','0');await a.set('[data-ew="0:0:w"]','82,5');await a.tap('[data-a=saveEW]');const e=(await a.S()).workouts.w7.ex[0];ok(e.sets.length===2&&e.sets[0].w==='82.5'&&await a.shut(),'dobre poprawki się zapisują, a 0 powtórzeń dalej usuwa serię');await a.ctx.close()});
 
 test(async()=>{const a=await open();await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=dieta]');const x=[]; // Ustawienia
-  for(const[s,n,g]of[['#sk','kalorie','2400'],['#sp','białko','150'],['#sf','tłuszcz','70'],['#sc','węglowodany','290']]){x.push(...await refuses(a,s,['-5','99999','abc'],'[data-a=saveS]',n));await a.set(s,g)}
-  await a.tap('[data-a=saveS]');const g=(await a.S()).settings;ok(!x.length&&g.kcal===2400&&g.p===150&&g.f===70&&g.c===290,'cele: złe liczby nie przechodzą, dobre tak '+x);
+  for(const[s,n,g]of[['#sk','kalorie','2400'],['#sp','białko','150']]){x.push(...await refuses(a,s,['-5','99999','abc'],'[data-a=saveS]',n));await a.set(s,g)}
+  await a.tap('[data-a=saveS]');const g=(await a.S()).settings;ok(!x.length&&g.kcal===2400&&g.p===150&&g.f===80&&g.c===270,'cele: złe liczby nie przechodzą, dobre tak '+x);
   await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=trening]');await a.tap('[data-a=rstSet][data-k=sr][data-n="120"]');await a.tap('[data-a=saveS]');ok((await a.S()).settings.rest===120,'przerwa z przycisku: 120 s zapisane, nic nie trzeba pisać');await a.ctx.close()});
 
 test(async()=>{const a=await open(),p=a.p,n=async()=>Object.values((await a.S()).workouts).length;await a.go('trening'); // cardio i podwójne stuknięcie
@@ -121,9 +121,9 @@ test(async()=>{for(const view of[[375,667],[390,844]]){const a=await open(undefi
   const o=[];await a.go('trening');await a.tap('[data-a=showW]');await a.tap('[data-a=editW]');o.push(await vis('[data-a=saveEW]'),await end());await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
   await a.tap('[data-a=klAdd]');await p.waitForTimeout(350);o.push(await vis('[data-a=klKon]'),await end());await p.evaluate(()=>document.querySelector('#sheet').scrollTop=0);await a.tap('#xl [data-a=klPick]');await p.waitForTimeout(60);
   o.push(await p.evaluate(()=>document.querySelector('#toast').getBoundingClientRect().bottom<=document.querySelector('[data-a=klKon]').getBoundingClientRect().top));await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
-  await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=dieta]');await a.tap('[data-a=calcOpen]');o.push(await vis('[data-a=calcSave]'),await end());await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
-  await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=info]');await a.tap('[data-a=ob]');await a.tap('[data-a=obStart]');await a.tap('[data-a=obGoal]');o.push(await vis('[data-a=obMove]'),await end());
-  ok(o.every(Boolean),view.join('×')+': „Zapisz” widać od razu w „Popraw serie”, planie i celu ze wzoru, „Dalej” w powitaniu, a komunikat nie zasłania zapisu '+o.map(Number).join(''));await a.ctx.close()}});
+  await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=dieta]');await a.tap('#sheet [data-a=cel]');o.push(await vis('[data-a=calcSave]'),await end());await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
+  await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=info]');await a.tap('[data-a=ob]');o.push(await vis('[data-a=obGo][data-t=dieta]'),await vis('[data-a=obGo][data-t=trening]'));
+  ok(o.every(Boolean),view.join('×')+': „Zapisz” widać od razu w „Popraw serie”, planie i celu, oba przyciski w powitaniu, a komunikat nie zasłania zapisu '+o.map(Number).join(''));await a.ctx.close()}});
 
 const y=dk(D(-1)),DMG=[['dzień bez listy posiłków',{days:{[y]:{id:y,weight:81}}}],['posiłek bez nazwy',{days:{[y]:{id:y,items:[{id:'a',meal:0,g:100,kcal:100}]}}}],['trening bez listy ćwiczeń',{workouts:{a:{id:'a',date:y,start:+D(-1),end:+D(-1)+36e5,name:'Góra'}}}],
   ['trening bez daty',{workouts:{a:{id:'a',start:+D(-1),end:+D(-1)+36e5,name:'Góra',ex:[]}}}],['plan bez listy ćwiczeń',{routines:{a:{id:'a',name:'Góra',d:1}}}],['urwany zapis','{"days":{"2027-01-1']];

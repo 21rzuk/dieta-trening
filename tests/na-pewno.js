@@ -35,13 +35,9 @@ await p.fill('#wt','177');await p.click('[data-a=saveW]');await wait();ok(await 
 await go('close');await wait();ok(await p.inputValue('#wt')==='177','„Popraw”: liczba czeka w polu');
 await p.click('[data-a=saveW]');await wait();await go('saveW');await wait();ok(await kgs()===177&&!await open(),'„Tak, zapisz”: waga zapisana');
 await p.fill('#wt','78,2');await p.click('[data-a=saveW]');await wait();ok(await kgs()===78.2&&!await open(),'poprawka na 78,2 i zwykła waga: bez pytania');
-// „Policz kcal z makro” zawsze odpowiada: puste pola nie robią celu 0 kcal, a ten sam wynik drugi raz też jest powiedziany
-await p.click('[data-a=settings]');await p.click('[data-a=settings][data-s=dieta]');const mk=async L=>{for(const[i,v]of Object.entries(L))await p.fill('#s'+i,v);await p.click('[data-a=kcalFromMacros]');return[await p.inputValue('#sk'),(await p.locator('#toast span').textContent()).replace(/\u00a0/g,' ')]};
-let mw=await mk({k:'',p:'',f:'',c:''});ok(mw[0]===''&&/Najpierw wpisz białko/.test(mw[1]),'puste makro: kcal zostaje puste i jest podpowiedź');
-mw=await mk({p:'150',f:'70',c:'250'});ok(mw[0]==='2230'&&/2230 kcal/.test(mw[1]),'makro 150/70/250: 2230 kcal w polu i w komunikacie');await p.click('#sheet [data-a=close]');
-// waga w „Policz ze wzoru”
-await p.click('[data-a=settings]');await p.click('[data-a=settings][data-s=dieta]');await p.click('[data-a=calcOpen]');await p.fill('#obw','178');await p.click('[data-a=calcSave]');await wait();
-ok(await kgs()===78.2&&(await p.locator('#toast').textContent()).includes('Ostatnio było 77'),'„Policz ze wzoru” z wagą 178: najpierw ostrzeżenie');
+// waga na ekranie celu
+await p.click('[data-a=settings]');await p.click('[data-a=settings][data-s=dieta]');await p.click('#sheet [data-a=cel]');for(const x of['[data-k=goal][data-v=utrz]','[data-k=sex][data-v=M]','[data-k=wiek][data-v="30"]'])await p.click('#sheet '+x);await p.fill('#obw','178');await p.click('[data-a=calcSave]');await wait();
+ok(await kgs()===78.2&&(await p.locator('#toast').textContent()).includes('Ostatnio było 77'),'cel z wagą 178: najpierw ostrzeżenie');
 await p.fill('#obw','78');await p.click('[data-a=calcSave]');await wait();ok(await kgs()===78,'po poprawce na 78 cel zapisany bez pytania');
 ok(!errs.length,'bez błędów w konsoli '+errs.join(' | '));
 console.log(fails?fails+' FAILED':'ALL PASSED');await b.close();process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

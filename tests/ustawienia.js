@@ -30,8 +30,8 @@ ok(await open()&&await p.locator('#sheet.full .wel').count()===1,'pierwsze uruch
 const z=nbs(await p.locator('#sheet').textContent());
 ok(z.includes('nie porada medyczna')&&z.includes('Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza'),'treść: nie porada medyczna, lekarz, ciąża i urazy');
 await shot('40-zdrowie');
-await tap('[data-a=obEnd]');await p.waitForTimeout(150);
-ok(!(await open())&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Pomiń i przejdź do aplikacji” zamyka i zapamiętuje');
+await tap('[data-a=obGo][data-t=trening]');await p.waitForTimeout(150);
+ok(!(await open())&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Zacznij trening” zamyka i zapamiętuje');
 await p.reload();await p.waitForTimeout(600);ok(!(await open()),'po ponownym otwarciu już się nie pokazuje');
 
 // 2. fonty z aplikacji, nic z Google

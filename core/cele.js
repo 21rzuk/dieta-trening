@@ -46,8 +46,24 @@ export function plan(p){
   return{goal,rate,bmi:+bmi.toFixed(1),bmr:Math.round(bmr),tdeeF:Math.round(tdeeF),est:Math.round(est),
     kcal,band:[Math.max(K.floor,kcal-half),kcal+half],floor:K.floor,
     p:[r5(pLo),r5(pHi)],pm:r5(pMid),f:r5(fat),fMin:r5(Math.max(0.2*kcal/9,0.5*ref)),c:r5(Math.max(0,carb)),notes}}
-// profil zapisany w aplikacji (S.settings.prof) i waga na wejście plan(); rok urodzenia daje wiek z dokładnością do roku
-export const fromProf=(pr,w,year)=>({sex:pr.sex,age:year-pr.by,ageMin:year-pr.by-1,h:pr.h,w,act:pr.act,nTr:pr.tr||0,goal:pr.goal,k:pr.k||1,preg:pr.preg||0});
+/* Krótki ekran celu (23 gru 2026): cel, płeć, przedział wieku i waga. Przedział zamiast wieku zmienia cel śr. o 28 kcal, wzrost o 65,
+   ale bez wzrostu 29% osób z niedowagą dostałoby odchudzanie, dlatego przy „Schudnąć” i niskiej wadze (WZOD) aplikacja o niego pyta. */
+export const WIEK=[['17','Do 17',16],['18','18–29',24],['30','30–44',37],['45','45–64',54],['65','65+',70]]; // [id, napis, wiek do wzoru]
+export const wiekOf=age=>WIEK.filter(x=>age>=+x[0]).map(x=>x[0]).pop()||'17';
+export const SRWZ={K:165,M:178,X:172},WZOD={K:62,M:75,X:75}; // średni wzrost, gdy nie jest znany; waga, poniżej której o niego pytamy
+// profil zapisany w aplikacji (S.settings.prof) i waga na wejście plan(); rok urodzenia daje wiek z dokładnością do roku, bez wzrostu liczy się średni
+export const fromProf=(pr,w,year)=>({sex:pr.sex,age:year-pr.by,ageMin:year-pr.by-1,h:pr.h||SRWZ[pr.sex],w,act:pr.act,nTr:pr.tr||0,goal:pr.goal,k:pr.k||1,preg:pr.preg||0});
+// cel ze wzoru bez własnych wpisów myli się śr. o 277 kcal, więc na początek stoi z pasmem dwa razy szerszym: ± 10%, co najmniej ± 200
+export const bandPocz=(kcal,floor=0)=>{const h=Math.max(200,r50(0.1*kcal));return[Math.max(floor,kcal-h),kcal+h]};
+/* Zwyczaj z dziennika: kcal z 10 zakończonych dni. Pełny dzień ma co najmniej 1000 kcal i 70% średniej z trzech najlepszych własnych dni
+   (dzień ponad 2,5 × mediana to literówka). Liczy się od 7 pełnych dni; przy brakujących posiłkach średnia robi się za niska i celu nie podajemy. */
+export function zwyczaj(dni){const L=dni.filter(x=>x>0),m=L.length?med(L):0,O=L.filter(x=>x<=2.5*m).sort((a,b)=>b-a),n=Math.min(3,O.length),top=n?O.slice(0,n).reduce((a,x)=>a+x,0)/n:0,
+  P=O.filter(x=>x>=Math.max(1000,0.7*top));return{ile:P.length,sr:P.length?Math.round(P.reduce((a,x)=>a+x,0)/P.length):0,dosc:P.length>=7}}
+/* Zapotrzebowanie z własnego tygodnia: 85% zwyczaj, 15% wzór, najwyżej o ćwierć od wzoru. null, gdy wpisów jest za mało (także gdy średnia
+   to mniej niż 0,75 wzoru). widac: cel, który w tym tygodniu stał na ekranie. Człowiek ciągnie wtedy do celu, więc średnia mówi coś tylko
+   w stronę przeciwną: przy „przybrać” wolno obniżyć, a przy „schudnąć” nic (inaczej kto trzyma się celu, dostawałby coraz niższy). */
+export function zTygodnia(est,z,widac){if(!z.dosc||z.sr<0.75*est||widac==='red')return null;const d=z.sr-est;
+  return Math.max(0.75*est,Math.min(1.25*est,est+0.85*(widac==='masa'?Math.min(0,d):d)))}
 // pasmo kalorii na ekranie: cel ± 5%, co najmniej ± 100 kcal, dół nie niżej niż podłoga redukcji (własny cel: bez podłogi)
 export const bandOf=(kcal,floor=0)=>{const half=Math.max(100,r50(0.05*kcal));return[Math.max(floor,kcal-half),kcal+half]};
 // numer dnia z klucza RRRR-MM-DD (do przeglądu), niezależny od strefy czasowej
@@ -90,11 +106,9 @@ export const NOTE={
   bmi30:'Przy BMI powyżej 30 przybieranie na masie warto ustalić z lekarzem.',
   podloga:'Cel jest na dolnej granicy, poniżej której nie schodzimy.'};
 export const TXT={
-  start:'To szacunek, nie zalecenie lekarskie.',
   red:'Gdy myśli o jedzeniu lub wadze zaczynają ciążyć, zrób przerwę od liczenia. Bezpłatna rozmowa: 116\u00a0123.',
-  dla:'Wzór jest dla zdrowych dorosłych. W ciąży, przy karmieniu piersią, chorobie przewlekłej, stałych lekach i po 65. roku życia ustal cel z lekarzem.',
+  dla:'Szacunek dla zdrowych dorosłych. W ciąży, przy karmieniu, chorobie przewlekłej, stałych lekach i po 65. roku życia ustal cel z lekarzem.',
   ponizej18:'Wyliczenia są przygotowane dla dorosłych. Rosnący organizm potrzebuje innych zasad, więc nie proponujemy celu kalorii. Telefon zaufania dla dzieci i młodzieży: 116\u00a0111.',
-  brak:'Podaj płeć do wzoru, rok urodzenia, wzrost i wagę, a pokażemy propozycję.',
   ciaza:'W ciąży i podczas karmienia piersią zapotrzebowanie jest inne, a odchudzanie nie jest wskazane. Cel ustal z lekarzem lub położną; dziennik i trening działają bez celu kalorii.',
   k800:'Diety poniżej 800 kcal prowadzi się pod opieką lekarza, więc takiego celu nie zapisujemy.',
   dolna:'Cel jest na dolnej granicy, niżej nie schodzimy. Sprawdź, czy wpisujesz wszystko (olej, napoje, porcje), albo dodaj trochę ruchu.'};

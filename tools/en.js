@@ -99,7 +99,7 @@ const LATKI = {
     // stół zna polskie święta i polskie potrawy
     [/import \{STOLY,[^\n]*\n/, ''],
     [/  const zs=!\(swieto\(cur\)[^\n]*\n  if\(zs\)[^\n]*\n  if\(zkTrwa\(\)\)[^\n]*\n/, ''],
-    ["return zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a=\"zak\"','Ułóż listę zakupów')}:null}", "return null}"],
+    ["return(gotowe||new Date().getHours()>=14||dkS==='zak')&&zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a=\"zak\"','Ułóż listę zakupów')}:null}", "return null}"],
     ["  h+=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());\n", ''],
     ["stolSzuk(raw)+", ''],
     [",sw=swieto(cur),bez=zone==='nad'&&sw; // bez: w święto bez „ponad cel”, sama liczba", ";"],

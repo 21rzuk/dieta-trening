@@ -1,38 +1,47 @@
-/* Karta pustego posiłku: jedna propozycja zamiast kilku jedna pod drugą. Pierwszy jest najpewniejszy zestaw (core/typowe.js), następne wystają z boku i wjeżdżają palcem.
-   Przewija przeglądarka (scroll-snap), bez własnego gestu. Stuknięcie w wystający brzeg tylko przysuwa kartę, wpisuje dopiero ta, którą widać w całości.
+/* Karta pustego posiłku: dwie propozycje obok siebie, jedno stuknięcie wpisuje całość. Więcej kart nie ma celowo: każda następna kosztuje więcej czasu, niż oszczędza.
+   Pierwsza jest najpewniejsza (core/typowe.js), druga różni się od niej więcej niż jedną rzeczą albo jest „Z lodówki”. Jedną inną rzecz załatwia wiersz poprawek zaraz po wpisaniu.
    kartaInit({render, toast, gone, put, znak}) raz na starcie (znak: ptaszek, który zapisuje); karta(k, m) oddaje HTML propozycji na dzień k i posiłek m albo '';
-   propozycje(k, m) to samo jako lista; poRysowaniu() po każdym render(), żeby karta stała tam, gdzie ją przesunięto; wpiszProp(d, el) to akcja data-a="prop";
-   nastepnyPosilek(k) mówi, który posiłek jest teraz (-1: nic więcej). Na czarnym tle karta stoi w elemencie z klasą naCz. */
+   propozycje(k, m) to samo jako lista; calyDzien(k): wiersz „Cały dzień jak wczoraj” przy pustym dniu; wpiszProp(d) to akcja data-a="prop";
+   poprawki(k, m): wiersz zmian po stuknięciu karty, popraw(d) to akcja data-a="pop"; nastepnyPosilek(k) mówi, który posiłek jest teraz (-1: nic więcej).
+   Na czarnym tle wszystko stoi w elemencie z klasą naCz. */
 import {pl,r,shift,today,uid} from '../core/util.js?v=1.38.0';
 import {MEALS,S,day,tot} from '../core/state.js?v=1.38.0';
-import {jak,names} from '../core/foods.js?v=1.38.0';
-import {typowe} from '../core/typowe.js?v=1.38.0';
+import {foodAlts,jak,names,short} from '../core/foods.js?v=1.38.0';
+import {ileInnych,typowe,zamiast,zmiany} from '../core/typowe.js?v=1.38.0';
 import {kupione} from '../core/paragon.js?v=1.38.0';
 import {lodowka,opis} from '../core/lodowka.js?v=1.38.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let U={},st={k:'',m:{}},ost={}; // st: na której karcie stoi który posiłek oglądanego dnia; ost: propozycje takie, jak narysowane
-const TY=[0,1,2,3],nr=(k,m)=>st.k===k&&st.m[m]||0,Jak=k=>'J'+jak(k).slice(1);
+let U={},ost={},po=null,lp=[]; // ost: propozycje takie, jak narysowane; po: świeżo wpisana karta {k, m, ids, z: składnik do zamiany}; lp: narysowane poprawki
+const TY=[0,1,2,3],Jak=k=>'J'+jak(k).slice(1);
 function zLodowki(k){ // tylko dziś i tylko przy najbliższym posiłku
   if(k!==today()||!kupione().length)return{L:[]};return lodowka({nie:TY.flatMap(m=>typowe(m,k).map(t=>t.it.map(i=>i.name)))})}
-export function propozycje(k,m){ // [{l, tx, it, kcal, dzien}] od najpewniejszej
-  const L=typowe(m,k).map(t=>({l:Jak(t.k),tx:names(t.it),it:t.it,kcal:tot(t.it).kcal,k:t.k})),d=day(k),w=shift(k,-1),y=day(w);
-  const z=zLodowki(k);if(z.m===m)L.splice(1,0,...z.L.map(t=>({l:'Z lodówki'+(t.wcel?' · i jesteś w celu':S.settings.p>0?' · '+r(t.p)+' g białka':''),tx:t.it.map(opis).join(' · '),it:t.it,kcal:t.kcal,lod:1})));
-  if(!d.items.length&&!y.stol&&new Set(y.items.map(i=>i.meal)).size>1&&m===Math.min(...y.items.map(i=>i.meal))) // cały dzień: zaraz za „Jak wczoraj”, a gdy pierwsza karta jest z innego dnia, na końcu
-    L.splice(L[0]&&L[0].k===w?1:L.length,0,{l:'Cały dzień '+jak(w),tx:TY.filter(x=>y.items.some(i=>i.meal===x)).map(x=>MEALS[x]).join(' · '),it:y.items,kcal:tot(y.items).kcal,dzien:1});
-  return L}
+export function propozycje(k,m){ // [{l, tx, it, kcal}], najwyżej dwie
+  const T=typowe(m,k),a=T[0],b=a&&(T.slice(1).find(t=>ileInnych(a.it,t.it)>1)||T[1]),L=[a,b].filter(Boolean).map(t=>({l:Jak(t.k),tx:names(t.it),it:t.it,kcal:tot(t.it).kcal,k:t.k}));
+  const z=zLodowki(k);if(z.m===m)L.splice(1,z.L.length?1:0,...z.L.map(t=>({l:'Z lodówki'+(t.wcel?' · w celu':S.settings.p>0?' · '+r(t.p)+' g białka':''),tx:t.it.map(opis).join(' · '),it:t.it,kcal:t.kcal,lod:1})));
+  return L.slice(0,2)}
 const zwykle=(m,k)=>{const D=Object.keys(S.days).filter(x=>x<k&&S.days[x].items.length&&!S.days[x].stol).sort().slice(-14);return D.length>0&&D.filter(x=>S.days[x].items.some(i=>i.meal===m)).length*2>=D.length}; // co najmniej co drugi dzień
 export function nastepnyPosilek(k=today(),h=new Date().getHours()){ // dziś: pierwszy pusty po ostatnim wpisanym i nie wcześniejszy niż pora dnia; dzień wstecz: pierwszy pusty, który ktoś zwykle je
   const it=day(k).items,je=m=>it.some(i=>i.meal===m),dz=k===today(),ost=[2,1,0].find(je),od=dz?Math.max(ost==null?0:ost+1,h<11?0:h<17?1:2):0;
   for(let m=od;m<3;m++)if(!je(m)&&(dz||zwykle(m,k)))return m;
   return!je(3)&&zwykle(3,k)?3:-1}
 export function karta(k,m){const L=ost[m]=propozycje(k,m);if(!L.length)return'';
-  const h=L.map((t,j)=>`<button class="row tpl" data-a="prop" data-k="${k}" data-m="${m}" data-j="${j}"${t.lod?' data-z="lod"':''}><div><b class="tl">${esc(t.l)}</b><span class="tx">${esc(t.tx)}</span></div><b>${r(t.kcal)}</b><span class="tpp" aria-hidden="true">${U.znak}</span></button>`).join('');
-  return L.length>1?`<div class="tpk" data-k="${k}" data-m="${m}" role="group" aria-label="${MEALS[m]}: propozycje, przesuń w bok">${h}</div>`:h}
-const krok=e=>e.children[1].offsetLeft-e.children[0].offsetLeft,ktora=e=>Math.max(0,Math.min(e.children.length-1,r(e.scrollLeft/krok(e))));
-export function poRysowaniu(){for(const e of document.querySelectorAll('.tpk')){const n=Math.min(nr(e.dataset.k,+e.dataset.m),e.children.length-1);if(n)e.scrollLeft=n*krok(e)}}
-export function wpiszProp(d,el){const m=+d.m,k=d.k,t=(ost[m]||[])[+d.j],e=el&&el.closest('.tpk');if(!t)return;
-  if(e&&ktora(e)!==+d.j)return e.scrollTo({left:+d.j*krok(e),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  const dd=day(k,1),ids=t.it.map(i=>{const id=uid();dd.items.push({...i,id,meal:t.dzien?i.meal:m});return id});U.put('days',k);U.render();U.gone();
-  U.toast((t.dzien?'':MEALS[m]+' ')+(t.dzien?t.l:t.l.split(' · ')[0].replace(/^./,x=>x.toLowerCase()))+': '+pl(ids.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!ids.includes(i.id));U.put('days',k);U.render()})}
-export function kartaInit(u){U=u;
-  document.addEventListener('scroll',e=>{const x=e.target;if(!x.classList||!x.classList.contains('tpk')||x.children.length<2)return;const k=x.dataset.k;if(st.k!==k)st={k,m:{}};st.m[+x.dataset.m]=ktora(x)},{capture:true,passive:true})}
+  return`<div class="tpk">${L.map((t,j)=>`<button class="tpc" data-a="prop" data-k="${k}" data-m="${m}" data-j="${j}"${t.lod?' data-z="lod"':''}><b class="tl">${esc(t.l)}</b><span class="tx">${esc(t.tx)}</span><span class="tk"><b>${r(t.kcal)}<small>kcal</small></b><i aria-hidden="true">${U.znak}</i></span></button>`).join('')}</div>`}
+export function calyDzien(k){const w=shift(k,-1),y=day(w);if(day(k).items.length||y.stol||new Set(y.items.map(i=>i.meal)).size<2)return'';
+  ost.d=[{l:'Cały dzień '+jak(w),it:y.items,dzien:1}];return`<button class="tpd" data-a="prop" data-k="${k}" data-m="d" data-j="0">${esc(ost.d[0].l)} · ${r(tot(y.items).kcal)} kcal</button>`}
+export function wpiszProp(d){const m=+d.m,k=d.k,t=(ost[d.m]||[])[+d.j];if(!t)return;
+  const dd=day(k,1),ids=t.it.map(i=>{const id=uid();dd.items.push({...i,id,meal:t.dzien?i.meal:m});return id});po=t.dzien?null:{k,m,ids};U.put('days',k);U.render();U.gone();
+  U.toast((t.dzien?t.l:MEALS[m]+' '+t.l.split(' · ')[0].replace(/^./,x=>x.toLowerCase()))+': '+pl(ids.length,'produkt','produkty','produktów'),()=>{po=null;dd.items=dd.items.filter(i=>!ids.includes(i.id));U.put('days',k);U.render()})}
+/* Wiersz poprawek: najpierw gotowe zmiany z historii, potem składniki. Stuknięty składnik pokazuje w tym samym miejscu, co zamiast niego. Znika po poprawce i po wpisaniu czegoś innego. */
+export function poprawki(k,m){if(!po||po.k!==k||po.m!==m)return'';lp=[];
+  const w=day(k).items,it=w.filter(i=>po.ids.includes(i.id));if(!it.length||!po.ids.includes(w[w.length-1].id)){po=null;return''}
+  const N=[...new Set(it.map(i=>i.name))],z=po.z;
+  if(z){const g=it.filter(i=>i.name===z),H=zamiast(m,k,it,z,8),swoja=n=>H.find(i=>i.name===n),jest=new Set(N);if(!g.length){po=null;return''}
+    if(N.length>1)lp.push({t:'Bez: '+short(z),z,na:null});const G=foodAlts(g[0]);for(const f of[...H.slice(0,2),...G.slice(0,3),...H.slice(2),...G.slice(3)])if(!jest.has(f.name)&&lp.length<7){jest.add(f.name);lp.push({t:short(f.name),z,na:swoja(f.name)||f})}} // dwie rzeczy z historii, trzy z tej samej grupy (orzechy za orzechy), potem reszta
+  else lp=[...zmiany(m,k,it).map(x=>({...x,t:!x.na?'Bez: '+short(x.z):x.z?short(x.z)+' → '+short(x.na.name):'+ '+short(x.na.name)})),...N.map(n=>({t:short(n),wyb:n}))];
+  return`<div class="chips tpz" role="group" aria-label="${z?'Zamiast: '+esc(short(z)):'Coś inaczej?'}"><span>${z?esc(short(z))+' →':'Inaczej?'}</span>${lp.map((x,j)=>`<button data-a="pop" data-j="${j}"${x.wyb?' class="sk"':''}>${esc(x.t)}</button>`).join('')}</div>`}
+export function popraw(d){const x=lp[+d.j];if(!x||!po)return;if(x.wyb){po.z=x.wyb;U.render();return U.gone()}
+  const p=po,k=p.k,dd=day(k,1),old=dd.items.slice(),G=old.filter(i=>p.ids.includes(i.id)&&i.name===x.z),n=x.na; // rzecz z historii ma swoją porcję, zamiennik z tej samej grupy bierze gramy poprzedniej
+  const ile=G.length||1,nowe=n?(n.id?[{...n,id:uid(),meal:p.m}]:Array.from({length:ile},(_,j)=>{const g=G[j].g||100;return{id:uid(),meal:p.m,name:n.name,g,kcal:n.kcal*g/100,p:n.p*g/100,f:n.f*g/100,c:n.c*g/100}})):[];
+  const ix=G.length?old.indexOf(G[0]):old.length;dd.items=old.filter(i=>!G.includes(i));dd.items.splice(ix,0,...nowe);po=null;U.put('days',k);U.render();U.gone();
+  U.toast(!n?'Zdjęte: '+short(x.z):x.z?short(x.z)+' → '+short(n.name):'Dodano: '+short(n.name),()=>{const dod=dd.items.filter(i=>!old.includes(i)&&!nowe.includes(i));dd.items=[...old,...dod];po={...p,z:null};U.put('days',k);U.render()})}
+export function kartaInit(u){U=u}

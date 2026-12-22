@@ -28,34 +28,29 @@ const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
 const tap=require('./stuk')(p);
 const today=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D(0));
 const txt=async s=>(await p.locator(s).first().innerText()).replace(/\u00a0/g,' ');
-const sec=i=>p.locator('.sec').filter({has:p.locator(`[data-a=add][data-m="${i}"]`)});
+const wyb=async i=>{await p.locator(`.dk [data-k=m${i}]`).click();await p.waitForTimeout(150)},prop=p.locator('.dk [data-a=prop]');
 
 // 1. pusty dzień: cały dzień jak wczoraj na górze, w posiłkach wiersze z ostatnim składem
-const all=[...A(),...OB()],t0=sec(0).locator('[data-a=prop]'),czysc=x=>x.replace(/\u00a0/g,' ');
-ok(await t0.count()===3&&await sec(0).locator('.tpk').count()===1,'śniadanie: jedna karta z trzema propozycjami obok siebie');
+const all=[...A(),...OB()],t0=prop,cd=p.locator('.tpd'),czysc=x=>x.replace(/\u00a0/g,' ');
+await wyb(0);ok(await t0.count()===2&&await p.locator('.dk .tpk').count()===1,'śniadanie: dwie propozycje');
 ok(czysc(await t0.nth(0).innerText()).includes('Płatki owsiane · Skyr naturalny · Orzechy włoskie · Banan')&&(await t0.nth(0).locator('.tl').innerText()).toLowerCase()==='jak wczoraj','pierwsza: „Jak wczoraj” z listą produktów');
-ok((await t0.nth(0).locator(':scope > b').innerText())===String(kcal(A())),'śniadanie: kalorie propozycji');
-ok((await t0.nth(1).locator('.tl').innerText()).toLowerCase()==='cały dzień jak wczoraj'&&(await t0.nth(1).locator(':scope > b').innerText())===String(kcal(all)),'druga: „Cały dzień jak wczoraj” z kaloriami całego dnia');
-ok((await t0.nth(2).locator('.tl').innerText()).toLowerCase()==='jak przedwczoraj'&&(await t0.nth(2).innerText()).includes('Chleb żytni · Jajko · Pomidor'),'trzecia: „Jak przedwczoraj”');
+ok((await t0.nth(0).locator('.tk b').evaluate(e=>e.firstChild.textContent))===String(kcal(A())),'śniadanie: kalorie propozycji');
+ok((await t0.nth(1).locator('.tl').innerText()).toLowerCase()==='jak przedwczoraj'&&(await t0.nth(1).innerText()).includes('Chleb żytni · Jajko · Pomidor'),'druga: „Jak przedwczoraj”');
+ok(await cd.count()===1&&czysc(await cd.innerText())===`Cały dzień jak wczoraj · ${kcal(all)} kcal`,'pod nimi jeden wiersz „Cały dzień jak wczoraj” z kaloriami całego dnia');
 ok(await t0.evaluateAll(l=>l.every(e=>getComputedStyle(e).borderTopStyle==='dashed'&&!e.closest('.card'))),'propozycje są obwiedzione przerywaną linią i stoją poza kartą z wpisami');
-const wid=i=>t0.nth(i).evaluate(e=>{const q=e.getBoundingClientRect();return[Math.round(q.left),Math.round(q.right)]}),w0=await wid(0),w1=await wid(1);
-ok(w0[0]===16&&w0[1]<390&&w1[0]<385&&w1[1]>390,'następna karta wystaje z prawej '+w0+' '+w1);
-ok(await sec(1).locator('[data-a=prop]').count()===1&&await sec(2).locator('[data-a=prop]').count()===0&&await sec(3).locator('[data-a=prop]').count()===0,'obiad ma jedną propozycję, kolacja i przekąski żadnej');
+const q0=await t0.nth(0).boundingBox(),q1=await t0.nth(1).boundingBox();ok(q0.y===q1.y&&Math.abs(q0.width-q1.width)<1&&q0.x>=16&&q1.x+q1.width<=300&&q1.x>q0.x+q0.width,'obie widać naraz, obok siebie, równej szerokości');
+const ilP=[];for(const i of[1,2,3,0]){await wyb(i);ilP.push(await prop.count())}ok(ilP.join()==='1,0,0,2','obiad ma jedną propozycję, kolacja i przekąski żadnej');
 await shot('30-tpl');
-// brzeg następnej karty tylko ją przysuwa, dopiero cała karta wpisuje
-await p.touchscreen.tap(382,(await t0.nth(1).boundingBox()).y+30);await p.waitForTimeout(700);
-ok((await today()).length===0&&(await wid(1))[0]===16,'stuknięcie w wystający brzeg przysuwa kartę i nic nie wpisuje');
-await p.evaluate(()=>dispatchEvent(new Event('resize')));await tap('.sec [data-a=prop][data-j="1"]');await p.waitForTimeout(150);ok((await today()).length===7,'Cały dzień jak wczoraj: 7 pozycji');
-await p.locator('#toast button').click();await p.waitForTimeout(150);ok((await today()).length===0&&(await wid(1))[0]===16,'Cofnij: dzień znowu pusty, karta stoi tam, gdzie stała');
-await sec(0).locator('.tpk').evaluate(e=>{e.scrollLeft=0});await p.waitForTimeout(400);
+await cd.tap();await p.waitForTimeout(150);ok((await today()).length===7&&await p.locator('.tpz').count()===0,'Cały dzień jak wczoraj: 7 pozycji, bez poprawek');
+await p.locator('#toast button').click();await p.waitForTimeout(400);ok((await today()).length===0&&await cd.count()===1,'Cofnij: dzień znowu pusty');
 
 // 2. jedno dotknięcie: śniadanie jak wczoraj
 await t0.nth(0).click();await p.waitForTimeout(150);let t=await today();
 ok(t.length===4&&t.every(i=>i.meal===0)&&t.map(i=>i.name).join(',')==='Płatki owsiane,Skyr naturalny,Orzechy włoskie,Banan','jednym dotknięciem całe śniadanie (4 produkty, te same gramy)');
 ok((await txt('#toast span'))==='Śniadanie jak wczoraj: 4 produkty','komunikat: Śniadanie jak wczoraj: 4 produkty');
-ok(await sec(0).locator('[data-a=prop]').count()===0&&!/Cały dzień/i.test(await p.locator('#v').innerText()),'po dodaniu propozycje śniadania i cały dzień znikają');
+ok(await p.locator('.dk [data-k=m0][aria-pressed=true]').count()===0&&await cd.count()===0,'po dodaniu propozycje śniadania i cały dzień znikają');
 await shot('31-tpl-added');
-await p.locator('#toast button').click();await p.waitForTimeout(150);ok((await today()).length===0&&await t0.count()===3,'Cofnij usuwa całe śniadanie, propozycje wracają');
+await p.locator('#toast button').click();await p.waitForTimeout(150);ok((await today()).length===0&&await t0.count()===2&&await p.locator('.tpz').count()===0,'Cofnij usuwa całe śniadanie, propozycje wracają');
 await t0.nth(0).click();await p.waitForTimeout(400);
 
 // 3. podmiana składnika: te same gramy, inna grupa produktów nie wchodzi
@@ -83,7 +78,7 @@ await p.locator('#fl [data-a=pick]',{hasText:'Pistacje'}).first().click();await 
 ok(x.name==='Pistacje'&&x.g===30&&Math.abs(x.kcal-560*0.3)<0.01&&t.length===4&&await p.locator('#sheet .top').count()===0,'z wyszukiwarki: Pistacje 30 g w miejscu orzechów, bez dodatkowej pozycji');
 
 // 5. stan produktu: suchy ryż nie zamienia się na ugotowany ani na ziemniaki
-await sec(1).locator('[data-a=prop]').first().click();await p.waitForTimeout(150);
+await wyb(1);await prop.first().click();await p.waitForTimeout(150);
 await p.locator('[data-a=editItem]',{hasText:'Ryż biały suchy'}).click();await p.waitForSelector('#sheet .swap');
 const rc=await p.locator('#sheet .swap .chips button').allInnerTexts();
 ok(rc.includes('Kasza gryczana sucha')&&rc.includes('Makaron suchy')&&!rc.some(c=>/ugotowan|Ziemniaki/.test(c)),'suchy ryż: zamienniki tylko suche kasze i makaron ('+rc.join(', ')+')');

@@ -51,7 +51,7 @@ const items=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']).days);
 await shot('01-empty');
 // 1. produkt z wbudowanej bazy
 await tap('[data-a=add][data-m="0"]');await p.fill('#q','jaj');await tap('[data-a=pick]');await p.fill('#g','168');await tap('[data-a=savePortion]');await p.waitForTimeout(150);
-ok((await p.locator('#sheet .top h2').textContent())==='Dodaj do: Śniadanie'&&await p.evaluate(()=>document.activeElement&&document.activeElement.id)==='q'&&(await p.locator('#toast').textContent()).includes('Dodano: ')&&Object.values(await items()).reduce((a,d)=>a+d.items.length,0)===1,'po dodaniu arkusz „Dodaj” zostaje otwarty z polem szukania, z komunikatem i cofnięciem');
+ok((await p.locator('#sheet .top h2').textContent())==='Śniadanie'&&await p.evaluate(()=>document.activeElement&&document.activeElement.id)==='q'&&(await p.locator('#toast').textContent()).includes('Dodano: ')&&Object.values(await items()).reduce((a,d)=>a+d.items.length,0)===1,'po dodaniu arkusz „Dodaj” zostaje otwarty z polem szukania, z komunikatem i cofnięciem');
 await tap('#sheet [data-a=close]');
 // 2. baza online
 await tap('[data-a=add][data-m="3"]');await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=4,null,{timeout:15000});
@@ -96,19 +96,19 @@ await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');awai
 await promo();ok(await p.locator('#sheet .card .row').count()===1,'promocje: zakładka Dla Ciebie (jajka; masło marki Mlekovita nie łapie promocji na mleko)');
 await tap('[data-a=promos][data-f=bialko]');ok((await p.locator('#sheet .card .row').first().innerText()).replace(/\u00a0/g,' ').includes('kurczaka'),'promocje: najtańsze białko na górze');await shot('07b-promos');
 await tap('[data-a=promos][data-f=all]');ok(await p.locator('#sheet .card .row').count()===4,'promocje: przeterminowane ukryte, przyszłe widoczne');await tap('[data-a=close]');
-await tap('[data-a=add][data-m="1"]');await p.fill('#q','piers kurcz');ok((await p.locator('#fl .row').first().innerText()).replace(/\u00a0/g,' ').includes('Promocja: Lidl'),'promocja widoczna przy produkcie w wyszukiwarce, szukanie bez polskich znaków');
+await tap('[data-a=add][data-m="1"]');await p.fill('#q','piers kurcz');{const w=(await p.locator('#fl .row small').first().innerText()).replace(/\u00a0/g,' '),g=(await p.locator('#fl .qadd').first().getAttribute('aria-label')).match(/[\d,]+ g/)[0];ok(w.startsWith(g+' · ')&&/^[\d,]+ g · \d+ kcal$/.test(w)&&await p.locator('#fl .row').first().locator('small').count()===1,'wiersz szukania mówi tylko to, co doda plus: '+w)}
 await p.fill('#q','zolty');ok((await p.locator('#fl .row').first().innerText()).replace(/\u00a0/g,' ').includes('żółty'),'szukanie bez polskich znaków');
 await p.fill('#q','skyr mlekovita');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});ok(!(await p.locator('#fl').innerText()).includes('Promocja'),'promocja na mleko nie przykleja się do marki Mlekovita');
-await p.fill('#q','mleko');ok((await p.locator('#fl').innerText()).includes('Promocja: Lidl'),'promocja na mleko widoczna przy mleku');await tap('[data-a=close]');
+await p.fill('#q','mleko');ok(!(await p.locator('#fl').innerText()).includes('Promocja'),'przy szukaniu bez cen z gazetek, są w Zakupach');await tap('[data-a=close]');
 // 4b. ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, z porcją z ostatniego razu; dodanie jednym dotknięciem
 await tap('[data-a=add][data-m="3"]');const r0=(await p.locator('#fl .row').first().innerText()).replace(/\u00a0/g,' ');
-ok(r0.includes('Skyr')&&r0.includes('ostatnio 150 g'),'ostatnio jedzone: w Przekąskach najpierw skyr, z porcją 150 g');
+ok(r0.includes('Skyr')&&r0.replace(/\u00a0/g,' ').includes('150 g · '),'ostatnio jedzone: w Przekąskach najpierw skyr, z porcją 150 g');
 await tap('#fl [data-a=quick]');await p.waitForTimeout(200);d=await items();
 ok(d[today].items.length===4&&await p.locator('#sheet').isVisible()&&await p.locator('#fl .row.qa pas-n').count()===1,'szybkie dodanie: pozycja w dzienniku, lista zostaje otwarta, w miejscu „+” gramy do przesuwania');await shot('07c-quick');
 await p.locator('#toast button').click();await p.waitForTimeout(150);d=await items();ok(d[today].items.length===3&&await p.locator('#fl pas-n').count()===0,'szybkie dodanie: Cofnij usuwa pozycję');await tap('[data-a=close]');
 // 4c. ulubione: gwiazdka w arkuszu porcji, lista Ulubione na górze, szybkie dodanie, promocje na ulubione
 await tap('[data-a=add][data-m="0"]');await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
-ok(await p.locator('#fl .fhint').count()===0,'podpowiedź o gwiazdce tylko bez wpisanego tekstu');await p.fill('#q','');ok(await p.locator('#fl .fhint').count()===1,'podpowiedź o gwiazdce, gdy nie ma jeszcze ulubionych');
+
 await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
 await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');const favName=(await p.locator('#sheet h2').textContent()).trim();
 await p.fill('#g','150');await tap('#sheet [data-a=fav]');

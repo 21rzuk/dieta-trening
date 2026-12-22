@@ -3,9 +3,9 @@
    stuknięcie rozwija go w miejscu, liczby zmienia palec w bok (ui/pas.js) albo stuknięcie w − i + na ich końcach, uchwyt przesuwa klocek w planie
    albo przenosi go na inny plan w pasku na górze. Tu jest rysowanie i przeciąganie, zapis jest w ui/app.js (akcje kl…).
    Format planów jest ten sam co wcześniej: reps to dalej tekst („5-8”, „max”, „45 s”), więc stare plany działają bez przepisywania. */
-import {BWX,LOADED,alts,cel,kg,range} from '../core/trening.js?v=1.38.0';
-import {nz} from '../core/util.js?v=1.38.0';
-import {pas} from './pas.js?v=1.38.0';
+import {BWX,LOADED,alts,cel,kg,range} from '../core/trening.js?v=1.39.0';
+import {nz} from '../core/util.js?v=1.39.0';
+import {pas} from './pas.js?v=1.39.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const UCH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h.01M16 6h.01M8 12h.01M16 12h.01M8 18h.01M16 18h.01"/></svg>';
 const kon=t=>(String(t).match(/^\s*\d+(?:\s*[-–]\s*\d+)?\s*([a-z].*)$/i)||[])[1]||''; // „45-60 s”: jednostka zostaje przy zmianie liczb

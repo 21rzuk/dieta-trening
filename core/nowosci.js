@@ -4,6 +4,11 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Postęp'],['ustaw','Ustawienia']];
 const WSPOLNE=[
+  {v:'1.39.0',k:'karta',g:'dieta',t:'Posiłek jednym stuknięciem',o:'Pusty posiłek podpowiada dwa zestawy z Twoich wpisów. Zaraz po wpisaniu możesz w nim zmienić jedną rzecz: „Inaczej?”.',w:'Dieta › pusty posiłek',b:'Pojawi się przy pustym posiłku, gdy będzie z czego podpowiadać'},
+  {v:'1.39.0',k:'zwiniety',g:'trening',t:'Trening bez odklikiwania',o:'Otwarte jest tylko ćwiczenie, które robisz. Nieodhaczone serie dopiszesz na końcu jednym stuknięciem.',w:'W treningu › Zakończ'},
+  {v:'1.39.0',k:'wlasny',g:'dieta',t:'Własny produkt z samej nazwy',o:'Kalorie i makro podpowiadają się z podobnych produktów. Porcję wybierasz jednym stuknięciem: ½, 1, 1½ albo 2.',w:'Dodaj › Własny produkt'},
+  {v:'1.39.0',k:'menu',g:'dieta',t:'Same kalorie z menu',o:'Wpisz „pizza 700 kcal” albo samo „700”. Gramów nie trzeba.',w:'Dodaj › Szukaj',q:'700 kcal'},
+  {v:'1.39.0',k:'nauka',g:'trening',t:'Przerwa i krok ciężaru same',o:'Szlif bierze je z Twoich treningów, więc z Ustawień zniknęła sekcja Trening. Zmienisz je przy ćwiczeniu.',w:'W treningu › ⋯ przy ćwiczeniu'},
   {v:'1.37.0',k:'sedzia',g:'trening',t:'Sędzia: aparat liczy powtórzenia',o:'Próbna wersja, „Pokaż” ją włącza. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.',w:'W treningu › ⋯ przy ćwiczeniu'},
   {v:'1.36.0',k:'kciuk',g:'trening',t:'Trening pod kciukiem',o:'Dni i Start są na dole. W trakcie treningu kilogramy, powtórzenia i ptaszek też, zawsze w tym samym miejscu. Dzień zmienisz, przesuwając plakat w bok.',w:'Trening › pasek na dole',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.35.0',k:'pasek',g:'dieta',t:'Mniej kart nad śniadaniem',o:'Waga, trening i basen stoją w jednym pasku. Ptaszek zapisuje, palec w bok zmienia liczbę. Przypomnienie o kopii jest pod posiłkami.',w:'Dieta › nad śniadaniem',b:'Pasek pokaże się, gdy będzie coś do zapisania na dziś'},
@@ -22,7 +27,7 @@ const WSPOLNE=[
   {v:'1.25.2',k:'jezyk',g:'ustaw',t:'Szlif po angielsku',o:'Ta sama aplikacja i te same wpisy.',w:'Ustawienia › O aplikacji'},
   {v:'1.25.1',k:'uwagi',g:'ustaw',t:'Zgłoś uwagę',o:'Coś się zepsuło albo wkurza? Napisz o tym prosto z aplikacji.',w:'Ustawienia › Zgłoś uwagę'},
   {v:'1.25.0',k:'plyty',g:'trening',t:'Płyta po każdym treningu',o:'Okładka i utwór z Twoich serii.',w:'Trening › Historia › Wszystkie treningi › Okładki',b:'Pierwsza płyta pojawi się po treningu'},
-  {v:'1.23.2',k:'komplet',g:'trening',t:'Całe ćwiczenie naraz',o:'Podwójny ptaszek nad seriami zapisuje wszystkie. „Cofnij” oddaje poprzedni stan.',w:'W treningu › nad seriami'},
+  {v:'1.23.2',k:'komplet',g:'trening',t:'Całe ćwiczenie naraz',o:'„Zapisz 4” zapisuje wszystkie serie ćwiczenia. „Cofnij” oddaje poprzedni stan.',w:'W treningu › na dole, nad kilogramami'},
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[

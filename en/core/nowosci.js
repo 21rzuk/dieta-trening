@@ -4,6 +4,11 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Progress'],['ustaw','Settings']];
 const WSPOLNE=[
+  {v:'1.39.0',k:'karta',g:'dieta',t:'A meal in one tap',o:'An empty meal suggests two sets from your own log. Right after you add one, you can change one thing in it: “Different?”.',w:'Diet › an empty meal',b:'It will show up next to an empty meal once there is something to suggest'},
+  {v:'1.39.0',k:'zwiniety',g:'trening',t:'Workouts without the ticking',o:'Only the exercise you are doing is open. Sets you didn\'t tick off can be added at the end in one tap.',w:'During a workout › Finish'},
+  {v:'1.39.0',k:'wlasny',g:'dieta',t:'Your own food from just its name',o:'Calories and macros are suggested from similar foods. You pick the portion in one tap: ½, 1, 1½ or 2.',w:'Add › My own food'},
+  {v:'1.39.0',k:'menu',g:'dieta',t:'Just the calories from a menu',o:'Type “pizza 700 kcal” or just “700”. No grams needed.',w:'Add › Search',q:'700 kcal'},
+  {v:'1.39.0',k:'nauka',g:'trening',t:'Rest and weight step by themselves',o:'Szlif takes them from your workouts, so the Workout section is gone from Settings. You can change them next to an exercise.',w:'During a workout › ⋯ next to the exercise'},
   {v:'1.37.0',k:'sedzia',g:'trening',t:'The Ref: your camera counts reps',o:'Trial version, “Show” turns it on. Prop up your phone and do a set. It counts by itself, ignores half reps and logs the result.',w:'During a workout › ⋯ next to the exercise'},
   {v:'1.36.0',k:'kciuk',g:'trening',t:'Workout under your thumb',o:'Days and Start are at the bottom. During a workout so are weight, reps and the check, always in the same spot. Swipe the poster sideways to change the day.',w:'Workout › bar at the bottom',b:'It shows up once you finish the current workout'},
   {v:'1.35.0',k:'pasek',g:'dieta',t:'Fewer cards above breakfast',o:'Weight, workout and swimming share one strip. Tick to save, slide sideways to change the number. The backup reminder is below your meals.',w:'Food › above breakfast',b:'The strip appears when there is something to log today'},
@@ -22,7 +27,7 @@ const WSPOLNE=[
   {v:'1.25.2',k:'jezyk',g:'ustaw',t:'Szlif in English and in Polish',o:'The same app and the same entries.',w:'Settings › About'},
   {v:'1.25.1',k:'uwagi',g:'ustaw',t:'Send feedback',o:'Something broken or annoying? Tell us straight from the app.',w:'Settings › Send feedback'},
   {v:'1.25.0',k:'plyty',g:'trening',t:'An album after every workout',o:'A cover and a track made from your sets.',w:'Training › History › All workouts › Covers',b:'Your first album will show up after a workout'},
-  {v:'1.23.2',k:'komplet',g:'trening',t:'The whole exercise at once',o:'The double check mark above the sets logs them all. “Undo” brings back how it was.',w:'During a workout › above the sets'},
+  {v:'1.23.2',k:'komplet',g:'trening',t:'The whole exercise at once',o:'“Log 4” logs all sets of the exercise. “Undo” brings back how it was.',w:'During a workout › at the bottom, above the kilograms'},
 ];
 const nr=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
 export const NOWE=[...WSPOLNE].sort((a,b)=>nr(b.v)-nr(a.v)); // od najnowszych

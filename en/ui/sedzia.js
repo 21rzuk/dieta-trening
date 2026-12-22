@@ -1,11 +1,11 @@
 /* Sędzia, próbna wersja: aparat (albo nagrany film) na cały ekran, duża liczba, dźwięk i głos. Telefon stoi, a powtórzenia liczą się same.
    Liczy core/sedzia.js, punkty ciała podaje platform/poza.js. Obraz zostaje w telefonie: nie jest zapisywany ani wysyłany.
    Zwykłe wpisywanie serii działa obok bez zmian; ten plik wczytuje się dopiero po stuknięciu „Sędzia” (ui/app.js, sedzOtw). */
-import {pl} from '../core/util.js?v=1.38.0';
-import {LANG} from '../core/jezyk.js?v=1.38.0';
-import {Sedzia,RUCHY} from '../core/sedzia.js?v=1.38.0';
-import {MB,przygotuj,wPamieci,zwolnij} from '../platform/poza.js?v=1.38.0';
-import {CSS,IK,KOSCI} from './sedzia-wyglad.js?v=1.38.0';
+import {pl} from '../core/util.js?v=1.39.0';
+import {LANG} from '../core/jezyk.js?v=1.39.0';
+import {Sedzia,RUCHY} from '../core/sedzia.js?v=1.39.0';
+import {MB,przygotuj,wPamieci,zwolnij} from '../platform/poza.js?v=1.39.0';
+import {CSS,IK,KOSCI} from './sedzia-wyglad.js?v=1.39.0';
 const LICZ=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),bezN=t=>t.replace(/^\d+ /,''),czas=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const WOLNO=330; // ms na klatkę: poniżej trzech klatek na sekundę liczenie zaczyna gubić powtórzenia

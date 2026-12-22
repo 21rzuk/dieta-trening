@@ -1,0 +1,24 @@
+// Test: który trening jest następny (nextPlan, missed, domyslny). Zrobiony do trzech dni przed terminem nie wraca od razu. Bez przeglądarki. node tests/nastepny.js
+const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
+(async () => {
+const ROOT = path.join(__dirname, '..'), V = (fs.readFileSync(path.join(ROOT, 'core/trening.js'), 'utf8').match(/\?v=([\w.]+)/) || [])[1], imp = f => import(pathToFileURL(path.join(ROOT, f)).href + (V ? '?v=' + V : ''));
+const RD = Date; let teraz = 0; globalThis.Date = class extends RD { constructor(...a) { a.length ? super(...a) : super(teraz); } static now() { return teraz; } };
+const [Tr, St] = await Promise.all([imp('core/trening.js'), imp('core/state.js')]);
+let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
+// 14 grudnia 2026 to poniedziałek; dzień: numer dnia grudnia
+const dzis = n => { teraz = +new RD(2026, 11, n, 18); }, d2 = n => '2026-12-' + String(n).padStart(2, '0');
+const FBW = [['Całe ciało A', 1], ['Całe ciało B', 3], ['Całe ciało C', 5]];
+const stan = (plany, zrobione, kiedy) => { dzis(kiedy); St.setS({ settings: {}, days: {}, foods: {}, favs: {}, routines: Object.fromEntries(plany.map(([name, d], i) => ['r' + i, { id: 'r' + i, o: i, c: '2026-11-01', name, ...(d == null ? {} : { d }), ex: [] }])),
+  workouts: Object.fromEntries(zrobione.map(([name, n], i) => { const t = +new RD(2026, 11, n, 17); return ['w' + i, { id: 'w' + i, date: d2(n), start: t, end: t + 36e5, name, ex: [] }]; })) }); };
+const nazwa = () => (St.S.routines[Tr.domyslny()] || { name: Tr.domyslny() }).name, zal = () => Tr.missed().map(x => x.name).join();
+stan(FBW, [['Całe ciało A', 14]], 14); ok(Tr.nextPlan() === 'środa, Całe ciało B' && nazwa() === 'Całe ciało B', 'zwykły tydzień: po poniedziałku środa');
+stan(FBW, [['Całe ciało A', 14], ['Całe ciało B', 15]], 15); ok(Tr.nextPlan() === 'piątek, Całe ciało C' && nazwa() === 'Całe ciało C', 'środowy trening zrobiony we wtorek: następny jest piątkowy, a nie „jutro” ten sam (' + Tr.nextPlan() + ')');
+dzis(16); ok(nazwa() === 'Całe ciało C' && !zal(), 'w środę też nie wraca'); dzis(17); ok(!zal(), 'i nie jest „do nadrobienia”');
+stan(FBW, [['Całe ciało A', 13]], 13); ok(Tr.nextPlan() === 'środa, Całe ciało B', 'poniedziałkowy zrobiony w niedzielę: następny jest środowy'); dzis(15); ok(!zal(), 'a we wtorek nic nie jest do nadrobienia');
+stan(FBW, [['Całe ciało C', 14]], 14); ok(Tr.nextPlan() === 'środa, Całe ciało B', 'zaległy piątkowy zrobiony w poniedziałek: dalej środowy'); dzis(18); ok(nazwa() === 'Całe ciało C', '4 dni przed terminem to jeszcze poprzedni tydzień: w piątek normalnie stoi C');
+stan([['FBW', 1], ['FBW', 3], ['FBW', 5]], [['FBW', 14]], 15); ok(Tr.nextPlan() === 'jutro, FBW', 'trzy plany o tej samej nazwie: poniedziałkowy nie zabiera środowego');
+stan([['Góra', 3]], [['Góra', 15]], 15); ok(Tr.nextPlan() === '' && nazwa() === 'Góra', 'jeden plan w tygodniu, zrobiony dzień wcześniej: bez „jutro”, na plakacie dalej stoi');
+stan([['Push'], ['Pull'], ['Legs']], [['Push', 14], ['Pull', 15]], 16); ok(nazwa() === 'Legs' && Tr.nextPlan() === '', 'plany bez dni dalej idą po kolei');
+stan(FBW, [], 16); ok(nazwa() === 'Całe ciało B' && zal() === 'Całe ciało A', 'opuszczony poniedziałek dalej jest do nadrobienia');
+console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
+})().catch(e => { console.error('CRASH', e); process.exit(2); });

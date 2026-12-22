@@ -3,7 +3,7 @@
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
 import {S,wsorted} from '../core/state.js?v=1.40.0';
 import {dshort,e1,monday,nz,pd,pl,r,same,today} from '../core/util.js?v=1.40.0';
-import {BAR,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,doneWk,goalTxt,kg,missed,nextT,packD,plan12,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.40.0';
+import {BAR,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.40.0';
 import {label,setTxt} from '../core/plyty.js?v=1.40.0';
 import {albumOf,count} from './albumy.js?v=1.40.0';
 import {pas} from './pas.js?v=1.40.0';
@@ -12,17 +12,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
 const GO='<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>',PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
-
-/* ---------- który trening ---------- */
-const wk=x=>x.d==null?9:(x.d+6)%7;
-export const plany=()=>Object.values(S.routines).sort((x,y)=>wk(x)-wk(y)||(x.o||0)-(y.o||0));
-export function domyslny(rs=plany()){ // dzisiejszy plan, dzisiejszy basen, w wolny dzień zaległy, a potem najbliższy; plany bez dni idą po kolei
-  const t=today(),now=new Date().getDay(),ws=Object.values(S.workouts).filter(w=>w.end&&w.date===t),ch=cHabit();
-  const dz=rs.find(x=>x.d===now&&!ws.some(w=>same(w.name,x.name)));if(dz)return dz.id;
-  if(!rs.some(x=>x.d===now)&&!ws.length){if(ch&&ch.d===now)return'cardio';const m=missed()[0];if(m)return m.id}
-  const nx=rs.filter(x=>x.d!=null).sort((a,b)=>((a.d-now+6)%7)-((b.d-now+6)%7)||(a.o||0)-(b.o||0))[0];if(nx)return nx.id;
-  const i=(w=>w?rs.findIndex(x=>same(x.name,w.name)):-1)(wsorted().find(w=>w.end&&!w.kind&&rs.some(x=>same(x.name,w.name))));
-  return rs.length?rs[(i+1)%rs.length].id:null}
 
 /* ---------- sztanga z boku: krążki na dziś ---------- */
 const TAL={25:[78,13],20:[78,11],15:[66,9],10:[54,8],5:[42,7],2.5:[32,5],1.25:[25,4]};
@@ -61,7 +50,7 @@ export function gora(sel,min,gear,on,cicho){ // czarny pas: tytuł, plakat wybra
   const rs=plany(),now=new Date().getDay(),ms=new Set(missed().map(x=>x.id)),ch=cHabit(),cd=cardios(),ct=cd.some(w=>w.date===today());
   if(sel!=='cardio'&&!rs.some(x=>x.id===sel))sel=domyslny(rs);
   const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id}" class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${esc(n)}${done?'<span class="vh">, done this week</span>':miss?'<span class="vh">, missed</span>':''}</button>`;
-  const T=rs.map(x=>({w:wk(x),h:tab(x.id,x.d===now?'Today':x.d!=null?WD[x.d]:'Plan',x.name,doneWk(x.name),ms.has(x.id))}));
+  const T=rs.map(x=>({w:wkP(x),h:tab(x.id,x.d===now?'Today':x.d!=null?WD[x.d]:'Plan',x.name,doneWk(x.name),ms.has(x.id))}));
   if(rs.length||cd.length)T.push({w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d===now?'Today':WD[ch.d]:'Cardio',ch?ch.name:'Swimming',ch?doneC():ct,false)});
   const x=rs.find(x=>x.id===sel);
   return`<div class="band tr"><div class="bar"><h1 style="text-align:left;padding-left:4px">Workout</h1>${gear}</div>`+

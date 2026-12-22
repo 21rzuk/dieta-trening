@@ -477,7 +477,7 @@ function promos(){ // promocje aktualne i nadchodzące, z liczbą razy, gdy w os
   return(PROMO&&PROMO.items||[]).filter(x=>x.to>=t).map(x=>({...x,hits:names.filter(n=>pmatch(x,n)).length,fav:fv.some(n=>pmatch(x,n))?1:0,pp:ppro(x)}));
 }
 function promoRow(x){
-  const extra=[x.fav?'pasuje do ulubionych':'',x.pp?'ok. '+zl(x.pp)+' za 100 g białka':'',x.hits?'w Twoich posiłkach '+pl(x.hits,'raz','razy','razy')+' w ostatnim miesiącu':''].filter(Boolean).join(' · ');
+  const extra=[x.fav?'pasuje do ulubionych':'',x.pp?'ok. '+zl(x.pp)+' za 100 g białka':'',x.hits?'jesz '+pl(x.hits,'raz','razy','razy')+' w miesiącu':''].filter(Boolean).join(' · ');
   return`<div class="row"><div>${x.fav?IC.st:''}${nb(esc(x.n))}<small>${esc(x.s)} · ${when(x)}${x.cond?' · '+esc(x.cond):''}</small>${extra?`<small class="hot">${extra}</small>`:''}</div><div class="pp"><b>${zl(x.pr)}</b><small>za ${esc(x.u)}${offTxt(x)?' · '+offTxt(x):''}</small></div></div>`;
 }
 /* ---------- zakupy (core/zakupy.js) ----------
@@ -499,8 +499,8 @@ function zakShow(top){const g=glowa();if(!g)return;const W=wszystkieL(),L=zkWid(
   zkB=!kosz&&!zkNie.has('b')?bialko(g.dni,PR(),today(),maja):null;zkZ=!kosz&&!zkNie.has('z')?zamiana(L,PR()):null;
   const jest=pozycjeL().filter(x=>!x.t&&!x.ok&&!(iloscL(x)>0)),sz=W.filter(x=>x.m&&!x.kap),kap=W.filter(x=>x.m&&x.kap),chip=x=>`<button data-a="zkPlus" data-id="${esc(x.id)}">+ ${esc(krotko(x.name))}</button>`;
   const prop=(a,t,o,s)=>`<button class="row tpl" data-a="${a}"><div><b class="tl">${t}</b>${o}${s?`<small class="hot">${s}</small>`:''}</div><span class="tpp" aria-hidden="true">${IC.plus}</span></button>`;
-  sheet(zkTyt(),`<div class="card"><div class="row qa it"><div class="qx">Na ile dni<small>liczone z tego, co zwykle jesz</small></div>${pas('zkd',g.dni,g.dni===1?'dzień':'dni')}</div></div>`+
-    `<p class="cap" id="zkc">${kosz&&kosz===L.length?'Wszystko w koszyku. Posiłki z tych rzeczy czekają już na Diecie.':kosz?'Odhaczone jest od razu w „Kupione ostatnio”. Paragon niepotrzebny.':sk.length?'Promocje na rzeczy z listy: '+sk.map(([s,n])=>esc(s)+' '+n).join(' · '):'Odhacz w sklepie, a paragon nie będzie potrzebny.'}</p>`+
+  sheet(zkTyt(),`<div class="card"><div class="row qa it"><div class="qx">Na ile dni</div>${pas('zkd',g.dni,g.dni===1?'dzień':'dni')}</div></div>`+
+    `<p class="cap" id="zkc">${kosz&&kosz===L.length?'Wszystko w koszyku. Posiłki z tych rzeczy czekają na Diecie.':kosz?'Paragon niepotrzebny.':sk.length?'Promocje na rzeczy z listy: '+sk.map(([s,n])=>esc(s)+' '+n).join(' · '):'Odhacz w sklepie. Paragon niepotrzebny.'}</p>`+
     (zkB?prop('zkBialko',`Do celu brakuje ok. ${zkB.br} g białka dziennie`,esc(krotko(zkB.x.name))+' '+ilTxt(ile(zkB.x,g.dni),zkB.x.j),zkB.pr?esc(promoTxt(zkB.pr)):''):'')+
     (zkZ?prop('zkZam',`Zamiast: ${esc(krotko(zkZ.z.name))}`,esc(krotko(zkZ.x.name))+' '+ilTxt(iloscL(zkZ.x),zkZ.x.j),esc(promoTxt(zkZ.pr))):'')+
     SEK.map((s,i)=>{const a=L.filter(x=>x.sek===i);return a.length?`<p class="fh">${s}</p><div class="card zkk">${a.map(x=>zkRow(x)).join('')}</div>`:''}).join('')+
@@ -1083,7 +1083,7 @@ const A={
     const F={dla:'Dla Ciebie',bialko:'Najtańsze białko',Lidl:'Lidl',Biedronka:'Biedronka',all:'Wszystkie'},CAT=['mięso','ryby','wędliny','nabiał','owoce','warzywa'],ci=x=>{const i=CAT.indexOf(x.cat);return i<0?9:i};
     const l=pf==='dla'?mineP(L):pf==='bialko'?L.filter(x=>x.pp).sort((a,b)=>a.pp-b.pp):L.filter(x=>pf==='all'||x.s===pf).sort((a,b)=>ci(a)-ci(b)||a.pr-b.pr);
     const src=(PROMO&&PROMO.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">gazetka ${esc(s.store)}</a>`).join(' · ');
-    sheet('Promocje',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Gdy zaczniesz wpisywać posiłki albo dodasz produkty do ulubionych, zbiorę tu promocje na rzeczy, które jesz najczęściej.':'Nie ma teraz promocji w tej grupie.'}</div>`}</div><p class="cap" style="padding-left:0">Ceny przepisane z gazetek Lidla i Biedronki${PROMO&&PROMO.updated?', stan na '+dshort(PROMO.updated):''}. Wiele z nich działa tylko z aplikacją sklepu, a oferta może się różnić między sklepami. Cena za 100 g białka jest orientacyjna.${src?' Źródła: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Nie pokazuj promocji</button>`)},
+    sheet('Promocje',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Gdy zaczniesz wpisywać posiłki albo dodasz produkty do ulubionych, zbiorę tu promocje na rzeczy, które jesz najczęściej.':'Nie ma teraz promocji w tej grupie.'}</div>`}</div><p class="cap" style="padding-left:0">Ceny przepisane z gazetek${PROMO&&PROMO.updated?', stan na '+dshort(PROMO.updated):''}. W Twoim sklepie mogą być inne.${src?' Źródła: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Nie pokazuj promocji</button>`)},
   promoOff(){const inSet=$('#sheet .top h2')&&$('#sheet .top h2').textContent==='Dieta';S.settings.promo=0;put('settings','main');close();render();if(inSet)SET.dieta();toast('Promocje ukryte. Włączysz je w Ustawieniach, w sekcji Dieta.')},
   promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Promocje są przy liście zakupów')},
   prop:wpiszProp,pop:popraw,

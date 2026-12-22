@@ -460,7 +460,7 @@ function promos(){ // promocje aktualne i nadchodzące, z liczbą razy, gdy w os
   return(PROMO&&PROMO.items||[]).filter(x=>x.to>=t).map(x=>({...x,hits:names.filter(n=>pmatch(x,n)).length,fav:fv.some(n=>pmatch(x,n))?1:0,pp:ppro(x)}));
 }
 function promoRow(x){
-  const extra=[x.fav?'matches your favorites':'',x.pp?'about '+zl(x.pp)+' per 100 g of protein':'',x.hits?'in your meals '+pl(x.hits,'time','times','times')+' in the last month':''].filter(Boolean).join(' · ');
+  const extra=[x.fav?'matches your favorites':'',x.pp?'about '+zl(x.pp)+' per 100 g of protein':'',x.hits?'jesz '+pl(x.hits,'time','times','times')+' a month':''].filter(Boolean).join(' · ');
   return`<div class="row"><div>${x.fav?IC.st:''}${nb(esc(x.n))}<small>${esc(x.s)} · ${when(x)}${x.cond?' · '+esc(x.cond):''}</small>${extra?`<small class="hot">${extra}</small>`:''}</div><div class="pp"><b>${zl(x.pr)}</b><small>per ${esc(x.u)}${offTxt(x)?' · '+offTxt(x):''}</small></div></div>`;
 }
 let DB=null,dbP=null;
@@ -918,7 +918,7 @@ const A={
     const F={dla:'For you',bialko:'Cheapest protein',Lidl:'Lidl',Biedronka:'Biedronka',all:'All'},CAT=['meat','ryby','cold cuts','dairy','owoce','warzywa'],ci=x=>{const i=CAT.indexOf(x.cat);return i<0?9:i};
     const l=pf==='dla'?mineP(L):pf==='bialko'?L.filter(x=>x.pp).sort((a,b)=>a.pp-b.pp):L.filter(x=>pf==='all'||x.s===pf).sort((a,b)=>ci(a)-ci(b)||a.pr-b.pr);
     const src=(PROMO&&PROMO.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.store)} leaflet</a>`).join(' · ');
-    sheet('Deals',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Once you log meals or add foods to your favorites, deals on the things you eat most will show up here.':'No deals in this group right now.'}</div>`}</div><p class="cap" style="padding-left:0">Prices copied from the Lidl and Biedronka leaflets${PROMO&&PROMO.updated?', as of '+dshort(PROMO.updated):''}. Many of them need the store's app, and the offer may differ between stores. The price per 100 g of protein is approximate.${src?' Sources: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Hide deals</button>`)},
+    sheet('Deals',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Once you log meals or add foods to your favorites, deals on the things you eat most will show up here.':'No deals in this group right now.'}</div>`}</div><p class="cap" style="padding-left:0">Prices copied from flyers${PROMO&&PROMO.updated?', as of '+dshort(PROMO.updated):''}. Your store may differ.${src?' Sources: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Hide deals</button>`)},
   promoOff(){const inSet=$('#sheet .top h2')&&$('#sheet .top h2').textContent==='Diet';S.settings.promo=0;put('settings','main');close();render();if(inSet)SET.dieta();toast('Deals hidden. You can turn them on in Settings, in the Diet section.')},
   promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Deals are next to the shopping list')},
   prop:wpiszProp,pop:popraw,

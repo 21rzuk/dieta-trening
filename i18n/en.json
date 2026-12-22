@@ -1938,7 +1938,9 @@
   "wpisów z rzędu": "logged in a row",
   "Czarny: jedzenie. Obwódka: trening. Przerywana: cardio.": "Black: food. Outline: workout. Dashed: cardio.",
   "Dzisiejsza jest już zapisana.": "Today's is already saved.",
-  "Ostatnia waga": "Last weight"
+  "Ostatnia waga": "Last weight",
+  "w miesiącu": "a month",
+  "Ceny przepisane z gazetek{0}. W Twoim sklepie mogą być inne.{1}": "Prices copied from flyers{0}. Your store may differ.{1}"
  },
  "bez": [
   "Good Lood",

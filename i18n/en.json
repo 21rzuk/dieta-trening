@@ -1818,8 +1818,11 @@
   "Pomyłka? Stuknij zapisaną serię.": "Wrong number? Tap the saved set.",
   "· {0} z {1}": "· {0} of {1}",
   "Poprawiasz serię": "Editing set",
-  "Całe ćwiczenie zrobione": "Whole exercise done",
-  "{0}całe": "{0}all"
+  "– kg": "– kg",
+  "seria zrobiona": "set done",
+  "serie zrobione": "sets done",
+  "serii zrobionych": "sets done",
+  "jeszcze {0}": "{0} more"
  },
  "bez": [
   "Good Lood",

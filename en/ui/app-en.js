@@ -23,7 +23,8 @@ import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.38.0';
 import {drgIn,pas,pasInit,pasN} from './pas.js?v=1.38.0';
 import {kes} from '../core/kesy.js?v=1.38.0';
 import {kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ} from './kesy.js?v=1.38.0';
-import {karta,kartaInit,poRysowaniu,wpiszProp} from './karta.js?v=1.38.0';
+import {srednio} from '../core/typowe.js?v=1.38.0';
+import {calyDzien,karta,kartaInit,poprawki,popraw,wpiszProp} from './karta.js?v=1.38.0';
 import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.38.0';
 import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.38.0';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -166,9 +167,9 @@ function vDieta(){
   MEALS.forEach((m,mi)=>{
     const it=d.items.filter(i=>i.meal===mi),mt=tot(it);
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${it.length?r(mt.kcal)+' kcal':''}</span></div>`+ // propozycje stoją poza kartą, przerywaną linią: w karcie jest tylko to, co wpisane
-      (it.length?'':karta(cur,mi))+
+      (it.length?'':karta(cur,mi)+(mi?'':calyDzien(cur)))+
       `<div class="card">`+grpd(it).map(g=>przes(esc(g[0].id),rowItem(g))).join('')+
-      `<button class="row addrow" data-a="add" data-m="${mi}">+ Add</button></div></div>`;
+      `<button class="row addrow" data-a="add" data-m="${mi}">+ Add</button></div>${poprawki(cur,mi)}</div>`;
   });
   return h+dol.join('')+nag()+zakSek();
 }
@@ -306,7 +307,7 @@ function vPostep(){
 function render(){
   whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():tab==='trening'?vTrening():vPostep();
   $('#nav').innerHTML=[['dieta','Diet',IC.food],['trening','Workout',IC.gym],['postep','Progress',IC.chart]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');
-  if(tab==='dieta')poRysowaniu();tick();upBar();PLY.paint($('#v'));
+  tick();upBar();PLY.paint($('#v'));
 }
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
 let wlp=false;
@@ -390,8 +391,7 @@ const NWG={
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
   uwagi(){A.settings();return'#sheet .uwr'},
 };
-function tu(el){const tk=el.closest('.tpk');if(tk)tk.scrollLeft+=el.getBoundingClientRect().left-16; // karta stojąca z boku
-  const sh=$('#sheet'),w=sh.contains(el),q=el.getBoundingClientRect(); // w arkuszu przewija się sam arkusz: scrollIntoView na iPhonie rusza też stronę pod nim
+function tu(el){const sh=$('#sheet'),w=sh.contains(el),q=el.getBoundingClientRect(); // w arkuszu przewija się sam arkusz: scrollIntoView na iPhonie rusza też stronę pod nim
   if(w){const s=sh.getBoundingClientRect();if(q.top<s.top+60||q.bottom>s.bottom-20)sh.scrollTop+=q.top-s.top-s.height/3}else scrollTo({top:scrollY+q.top-innerHeight/3,behavior:calm()});
   document.querySelectorAll('.tu').forEach(e=>e.classList.remove('tu'));el.classList.add('tu');setTimeout(()=>el.classList.remove('tu'),3e3)}
 
@@ -877,7 +877,7 @@ const A={
     sheet('Deals',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Once you log meals or add foods to your favorites, deals on the things you eat most will show up here.':'No deals in this group right now.'}</div>`}</div><p class="cap" style="padding-left:0">Prices copied from the Lidl and Biedronka leaflets${PROMO&&PROMO.updated?', as of '+dshort(PROMO.updated):''}. Many of them need the store's app, and the offer may differ between stores. The price per 100 g of protein is approximate.${src?' Sources: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Don't show deals in Diet</button>`)},
   promoOff(){const inSet=$('#sheet .top h2')&&$('#sheet .top h2').textContent==='Diet';S.settings.promo=0;put('settings','main');close();render();if(inSet)SET.dieta();toast('Deals hidden. You can turn them on in Settings, in the Diet section.')},
   promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Deals will show up in Diet')},
-  prop(d,el){wpiszProp(d,el)},
+  prop:wpiszProp,pop:popraw,
   swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
   swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Swap: '+short(i.name);onlyKod()},
   newFood(d){const q=$('#q');if(!(d&&d.k))newName=q&&!zd?q.value.trim().slice(0,90):''; // k: ze zdjęcia albo z kodu, nazwa już jest; inaczej to, co wpisane w „Szukaj”

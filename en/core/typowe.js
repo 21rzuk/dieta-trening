@@ -1,4 +1,4 @@
-/* Typowe posiłki: które zestawy ktoś najpewniej zje teraz, najpewniejszy pierwszy. Karta przy pustym posiłku pokazuje je po kolei, palcem w bok.
+/* Typowe posiłki: które zestawy ktoś najpewniej zje teraz, najpewniejszy pierwszy. Przy pustym posiłku stoją dwa, obok siebie.
    Pięć prostych sposobów zgaduje osobno: jak ostatnio, co często ostatnio, ten sam dzień tygodnia, robocze albo weekend, co zwykle szło po poprzednim posiłku.
    Każdy dostaje wagę za to, jak zgadłby ostatnie dni tej osoby, więc karta sama się uczy, czy ktoś je w kółko to samo, na zmianę, czy gotuje na dwa dni.
    Tylko historia z telefonu. Pomiar na zmyślonych jadłospisach: pierwsza karta trafia średnio w 44% dni (sam „ostatni posiłek” 25%), jedna z pięciu w 72%. */
@@ -25,3 +25,18 @@ export function typowe(meal,k,ile=5){ // [{k: ostatni taki dzień, it: jego skł
   SPOSOBY.forEach((f,j)=>dod(f(H,d),Math.exp(w[j]-mx)));dod(SPOSOBY[1](H,d),.05);
   const ost=new Map;for(const x of H)ost.set(x.z,x);
   return[...m].sort((a,b)=>b[1]-a[1]||(ost.get(a[0]).k<ost.get(b[0]).k?1:-1)).slice(0,ile).map(([z])=>({k:ost.get(z).k,it:ost.get(z).it}))}
+export const ileInnych=(a,b)=>{const A=new Set(a.map(i=>nz(i.name))),B=new Set(b.map(i=>nz(i.name)));return Math.max([...A].filter(x=>!B.has(x)).length,[...B].filter(x=>!A.has(x)).length)}; // ile rzeczy trzeba zmienić, żeby z jednego zestawu zrobić drugi
+/* Poprawka zaraz po wpisaniu zestawu it. Pary „to → tamto” biorą się z dni, które różniły się od niego jedną rzeczą; świeższe ważą więcej.
+   zmiany: najwyżej ile gotowych par [{z: nazwa do zdjęcia albo '', na: rzecz z historii albo null}]. zamiast: co wpisać za rzecz o nazwie z, z porcją z ostatniego razu. */
+const swiezosc=(H,k)=>{const n=dzien(k).n;return H.map(x=>[x,sw(n-x.n,30)])};
+export function zmiany(meal,k,it,ile=2){const A=new Map(it.map(i=>[nz(i.name),i.name])),m=new Map;
+  for(const[x,w]of swiezosc(historia(meal,k),k)){const B=new Map(x.it.map(i=>[nz(i.name),i])),d=[...B.keys()].filter(n=>!A.has(n)),u=[...A.keys()].filter(n=>!B.has(n));if(d.length>1||u.length>1||!(d.length+u.length)||!B.size||A.size<2&&u.length)continue;
+    const q=(u[0]||'')+'|'+(d[0]||''),o=m.get(q)||{w:0};o.w+=w;o.z=u.length?A.get(u[0]):'';o.na=d.length?B.get(d[0]):null;m.set(q,o)}
+  return[...m.values()].sort((a,b)=>b.w-a.w).slice(0,ile)}
+export function zamiast(meal,k,it,z,ile=4){const A=new Set(it.map(i=>nz(i.name))),q=nz(z),m=new Map;
+  for(const[x,w]of swiezosc(historia(meal,k),k)){const N=x.it.map(i=>nz(i.name)),wsp=N.filter(n=>A.has(n)&&n!==q).length,raz=N.includes(q);for(const i of x.it){const n=nz(i.name);if(A.has(n))continue;const o=m.get(n)||{w:0};o.w+=w*(raz?.2:1)*(1+wsp);o.i=i;m.set(n,o)}}
+  return[...m.values()].sort((a,b)=>b.w-a.w).slice(0,ile).map(o=>o.i)}
+export function srednio(meal,k,kcal){ // posiłek bez produktów: tyle kalorii, a makro w takich proporcjach, w jakich ktoś zwykle je ten posiłek
+  const L=historia(meal,k).slice(-14).map(x=>x.it.reduce((a,i)=>{for(const q in a)a[q]+=+i[q]||0;return a},{kcal:0,p:0,f:0,c:0})).filter(x=>x.kcal>50);
+  const s=q=>L.reduce((a,x)=>a+x[q],0),K=4*s('p')+9*s('f')+4*s('c'),u=(q,w,d)=>Math.round(kcal*(L.length>3&&K?s(q)/K:d/w)*10)/10;
+  return{kcal,p:u('p',4,.2),f:u('f',9,.35),c:u('c',4,.45)}}

@@ -4,7 +4,8 @@
    Stuknięcie bez ruchu to K.tap (zwykle klawiatura). Drgnięcie jak w kole treningu: Android vibrate, iPhone systemowy przełącznik pod palcem.
    Dotyk, który zaczyna się na przełączniku, WebKit w całości oddaje przełącznikowi i strona się wtedy nie przewija, więc na iPhonie ruch w pionie
    przewijamy sami, z rozpędem (pion). Gdzie przewija system, zdarzenia nie są już cancelable i ten kod milczy.
-   K[rodzaj] = {val(el), st(v), min, max, u, name(el), side(el,v), live(el,v), save(el,v), tap(el,x,y)}
+   K[rodzaj] = {val(el), st(v), min, max, u, name(el), side(el,v), live(el,v), save(el,v), tap(el,x,y)} albo {of(el)}, gdy zakres i krok zależą od pola
+   pasN to ten sam chwyt, tylko przezroczysty: leży na zwykłym polu z liczbą (duża liczba z − i +, serie w „Popraw serie”).
    hs-n (drgIn) to samo drgnięcie przy zwykłym przycisku: niewidoczny przełącznik leży na nim, a stuknięcie przechodzi na przycisk tuż przed hs-n.
    Safari po ruchu palca i tak wysyła z przełącznika kliknięcie, dlatego koniec dotyku po ruchu jest odwoływany: lista się przewija, nic się nie naciska. */
 const PX=12,SW='switch'in HTMLInputElement.prototype,fm=x=>String(Math.round(x*100)/100).replace('.',',');
@@ -12,17 +13,18 @@ let K={},o=null,rz=0; // rz: numer rozpędu, każdy nowy dotyk go zatrzymuje
 const swi=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'';
 const at=n=>{const k=1e-9;return Math.round((n>0?Math.floor(o.b/o.st+k)*o.st+n*o.st:n<0?Math.ceil(o.b/o.st-k)*o.st+n*o.st:o.b)*100)/100}; // n kroków od startu, po wielokrotnościach kroku
 export const pas=(k,v,u,at='')=>`<pas-n class="gr" data-k="${k}" ${at}>${swi()}<b>${v}</b><i>${u}</i></pas-n>`;
+export const pasN=(k,at='')=>`<pas-n class="nbp" data-k="${k}" ${at} aria-hidden="true">${swi()}<b></b></pas-n>`;
 export const drgIn=()=>SW?`<hs-n class="hs">${swi()}</hs-n>`:'';
 function buzz(){const p=o;if(!SW){try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}return}
   const s=p.el.querySelector('input'),left=p.t0+230-performance.now();if(!s)return;if(left>0){p.tt=p.tt||setTimeout(()=>{p.tt=0;if(o===p)buzz()},left);return} // WebKit śledzi przełącznik dopiero po ok. 0,2 s dotyku
   p.sd=!p.sd;s.style.left=p.sd?'-300%':'300%';s.getBoundingClientRect()}
-function open(){const q=o.el.closest('.row').getBoundingClientRect(),d=o.dr=document.createElement('div'),w=Math.min(innerWidth-12,540),l=(innerWidth-w)/2,top=q.top-96;d.className='pas';d.setAttribute('aria-hidden','true');
+function open(){const q=o.el.closest('.row,.nb,.set').getBoundingClientRect(),d=o.dr=document.createElement('div'),w=Math.min(innerWidth-12,540),l=(innerWidth-w)/2,top=q.top-96;d.className='pas';d.setAttribute('aria-hidden','true');
   d.style.cssText=`left:${l}px;width:${w}px;top:${top>56?top:q.bottom+8}px;--x0:${o.x0-l}px;--px:${PX}px`;d.innerHTML=`<div><span></span><b></b><em></em></div><u></u><s></s><i></i>`;d.querySelector('span').textContent=o.k.name(o.el);document.body.append(d);o.el.classList.add('on')}
 function draw(){const v=at(o.n),d=o.dr;d.querySelector('b').textContent=fm(v)+' '+o.k.u;d.querySelector('em').textContent=o.k.side?o.k.side(o.el,v):'';d.querySelector('i').style.transform=`translateX(${o.n*PX}px)`;
   const s=d.querySelector('s');s.style.cssText=o.n<0?`right:calc(100% - var(--x0));width:${-o.n*PX}px`:`left:var(--x0);width:${o.n*PX}px`;o.el.querySelector('b').textContent=fm(v);if(o.k.live)o.k.live(o.el,v)}
 function step(n){n=Math.min(o.hi,Math.max(o.lo,n));if(n===o.n)return;o.n=n;draw();buzz()}
 function edge(){const p=o;if(!p||!p.on)return;const e=p.x>innerWidth-14?1:p.x<14?-1:0;if(e){p.x0-=e*PX;p.dr.style.setProperty('--x0',(parseFloat(p.dr.style.getPropertyValue('--x0'))-e*PX)+'px');step(p.n+e)}p.et=setTimeout(edge,110)} // palec przy krawędzi: linijka jedzie pod nim dalej
-function down(el,x,y){const k=K[el.dataset.k],b=k&&k.val(el);if(o||!(b>=0))return;const st=k.st(b),e=1e-9;
+function down(el,x,y){let k=K[el.dataset.k];if(k&&k.of)k=k.of(el);const b=k&&k.val(el);if(o||!(b>=0))return;const st=k.st(b),e=1e-9;
   o={el,k,b,st,x,x0:x,y,n:0,on:0,t0:performance.now(),lo:Math.ceil(k.min/st-e)-Math.ceil(b/st-e),hi:Math.floor(k.max/st+e)-Math.floor(b/st+e)}}
 function pion(y,ev){if(ev.cancelable)ev.preventDefault();o.sc.scrollTop=o.s0+o.y0-y;o.h.push([performance.now(),y]);if(o.h.length>8)o.h.shift()}
 function rozped(p){const n=performance.now(),b=p.h[p.h.length-1],a=p.h.find(q=>b[0]-q[0]<90);let v=n-b[0]<60&&b[0]>a[0]?(a[1]-b[1])/(b[0]-a[0]):0,s=p.sc.scrollTop,t=n; // px na ms

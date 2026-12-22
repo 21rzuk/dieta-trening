@@ -313,8 +313,13 @@ details.cap summary{padding:12px 0;margin:-12px 0}
 /* liczba do przesuwania w bok (ui/pas.js): podziałka pod liczbą, nad wierszem linijka */
 pas-n.gr{flex:none;position:relative;overflow:hidden;display:flex;align-items:baseline;justify-content:center;gap:3px;min-width:78px;height:44px;padding:7px 8px 0;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:3px;background:repeating-linear-gradient(90deg,var(--mut) 0 1.5px,transparent 1.5px 6px) 50% calc(100% - 3px)/62px 6px no-repeat}
 .gr b{font:400 20px/1.2 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}.gr i{font:600 13px var(--cond);color:var(--mut)}
-.gr input,.hs input{all:revert;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;touch-action:pan-y}
+.gr input,.hs input,.nbp input{all:revert;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;touch-action:pan-y}
 .gr.on{background-color:var(--ink);color:var(--bg)}.gr.on i{color:inherit}
+/* ten sam chwyt na zwykłym polu z liczbą: przezroczysty, z tą samą podziałką pod liczbą */
+.nbv{position:relative}.nbp{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:4px;background:repeating-linear-gradient(90deg,var(--mut) 0 1.5px,transparent 1.5px 6px) 50% 100%/62px 6px no-repeat}
+.nbp b{display:none}.nbp.on{background-color:#8883}.nbv:has(.nbp){padding-bottom:5px}
+.ewx .set>*{grid-row:1;grid-column:1}.ewx .set>:nth-child(3n+2){grid-column:2}.ewx .set>:nth-child(3n+3){grid-column:3}.ewx .set>:nth-child(4){grid-column:4}.ewx .set>.nbp{position:relative;inset:auto;align-self:stretch;background-position-y:calc(100% - 4px)}
+.mrr .nbp{background-position-x:23px}.nbv input:placeholder-shown~i{visibility:hidden}
 .row.it{padding-right:14px;gap:6px}.row.it .kc{min-width:38px;text-align:right}.row.it>.btn{min-height:44px;padding:0 12px;margin:6px 0}.row.it>.ib{margin-right:-12px}.row.qa pas-n.gr{margin:3px 0}.row.qa:has(pas-n) .og{display:none}.zda{margin:-2px 14px 10px!important}
 .pas{position:fixed;z-index:19;height:88px;background:var(--ink);color:var(--bg);border:2px solid var(--bg);border-radius:5px;box-shadow:3px 3px 0 var(--ink);overflow:hidden;pointer-events:none;animation:dri .1s}.pas.off{opacity:0;transition:opacity .2s .06s}
 .pas div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:6px 12px 0}.pas span{font:700 13px/1.15 var(--cond);text-transform:uppercase;letter-spacing:.04em;max-height:30px;overflow:hidden}.pas b{font:400 38px/46px Anton,"Barlow Condensed",sans-serif}.pas em{font:700 15px var(--cond);font-style:normal;text-align:right}

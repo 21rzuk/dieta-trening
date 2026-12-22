@@ -100,7 +100,15 @@ const p2=await ctx.newPage();p2.on('pageerror',e=>errs.push('PAGEERR '+e.message
 await p2.goto(p.url());await p2.waitForTimeout(500);await p2.locator('[data-a=add][data-m="0"]').click();await p2.locator('[data-a=skan]').click();if(await p2.locator('.skt [data-k=paragon]').getAttribute('aria-pressed')!=='true')await p2.locator('.skt [data-k=paragon]').click();
 await p2.evaluate(()=>{navigator.clipboard.readText=async()=>''});await p2.locator('[data-a=parPaste]').click();await p2.fill('#prt',PAR);await p2.locator('[data-a=parGo]').click();await p2.waitForSelector('#parok');await p2.waitForTimeout(900);
 await p2.locator('.prs .hs').tap();await p2.waitForTimeout(600);const ile=()=>p2.evaluate(d=>(JSON.parse(localStorage['fit.v1']).days[d]||{items:[]}).items.length,D(0)),i0=await ile();
-await p2.locator('.row.qa>.hs').first().tap();await p2.waitForTimeout(200);ok(await ile()===i0+1&&await p2.locator('.qadd.done').count()===1,'z przełącznikiem iPhone’a: „Dodaj do kupionych” i „+” działają, jedna pozycja na stuknięcie');
+await p2.locator('.row.qa>.hs').first().tap();await p2.waitForTimeout(200);ok(await ile()===i0+1&&await p2.locator('#fl pas-n').count()===1&&await p2.locator('#fl pas-n+.hs').count()===0,'z przełącznikiem iPhone’a: „Dodaj do kupionych” i „+” działają, jedna pozycja na stuknięcie');
+// Safari: dotyk na przełączniku nie przewija sam, a po ruchu i tak klika (CheckboxSwitch.cpp). Udaję to: preventDefault na touchstart i sztuczne kliknięcie po touchend, jeśli nikt go nie odwołał
+await p2.evaluate(()=>{document.addEventListener('touchend',e=>{if(e.target.matches('.hs input')&&!e.defaultPrevented)e.target.click()});addEventListener('touchstart',e=>{if(e.target.matches('.hs input'))e.preventDefault()},{passive:false})});
+const cd=await ctx.newCDPSession(p2),gest=async(sel,dy)=>{const q=await p2.locator(sel).boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2,T=(type,y)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+  await T('touchStart',y);for(let i=1;i<=6&&dy;i++){await T('touchMove',y+dy*i/6);await p2.waitForTimeout(16)}await T('touchEnd');await p2.waitForTimeout(700)},top=()=>p2.evaluate(()=>document.querySelector('#sheet').scrollTop);
+await p2.evaluate(()=>{document.querySelector('#sheet').style.maxHeight='500px'});
+const i1=await ile(),t0=await top();await p2.evaluate(()=>{document.querySelector('.row.qa:nth-child(2)>.hs').firstChild.dataset.stary=1});await gest('.row.qa:nth-child(2)>.hs',-120);ok(await ile()===i1&&await top()>t0+90,'palec zaczyna na „+” i przesuwa: lista się przewija, nic się nie dodaje');ok(await p2.locator('.hs [data-stary]').count()===0,'po geście przełącznik jest nowy');
+await p2.evaluate(()=>document.querySelector('.row.qa:nth-child(3)>.hs').scrollIntoView({block:'center'}));
+await gest('.row.qa:nth-child(3)>.hs',0);ok(await ile()===i1+1,'stuknięcie bez ruchu dodaje raz');
 ok(!errs.length,'bez błędów na stronie '+errs.join('; '));
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0);
 })().catch(e=>{console.error('CRASH',e);process.exit(2)});

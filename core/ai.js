@@ -1,5 +1,5 @@
 /* Rdzeń: makro ze zdjęcia lub opisu. Modele, polecenie i schemat odpowiedzi, przeliczenie pozycji na gramy. Bez DOM i bez sieci. */
-import {d1,r} from './util.js?v=1.25.8';
+import {d1,r} from './util.js?v=1.26.0';
 /* ---------- makro ze zdjęcia lub opisu (Claude, na kluczu API użytkownika) ----------
    Klucz i model siedzą tylko w localStorage (fit.ai), nigdy w S, więc nie trafiają do kopii.
    Oficjalne SDK (@anthropic-ai/sdk) jest złożone w vendor/anthropic-sdk.js (tools/build-sdk.sh) i wczytuje się przy pierwszym użyciu.

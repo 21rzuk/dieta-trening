@@ -1970,7 +1970,10 @@
   "Wersja {0}{1} · prywatność": "Version {0}{1} · privacy",
   "Kopia zapasowa: {0}.": "Backup: {0}.",
   "Zapisz: {0}, {1} min": "Save: {0}, {1} min",
-  "{0}: {1}, {2} kcal": "{0}: {1}, {2} kcal"
+  "{0}: {1}, {2} kcal": "{0}: {1}, {2} kcal",
+  "Zmień cel kalorii": "Change calorie goal",
+  "W celu od {0} do {1} kcal.": "On target from {0} to {1} kcal.",
+  "{0} kcal dziennie{1}": "{0} kcal a day{1}"
  },
  "bez": [
   "Good Lood",
@@ -3143,7 +3146,8 @@
   "ga",
   "data-a=\"cQuick\" data-n=\"{0}\"",
   ".dk [aria-pressed=true]",
-  "sasiad"
+  "sasiad",
+  "#zpt"
  ],
  "porcje": {
   "szklanka": "cup",

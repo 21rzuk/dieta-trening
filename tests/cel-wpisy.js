@@ -33,7 +33,7 @@ await a.ctx.close()}
 // 2. za mało wpisów: nic nie pytamy, a na ekranie celu jest wzór i powód
 for(const[n,l]of[['6 pełnych dni',T.slice(0,6)],['co drugi dzień połowa jedzenia',[2400,1100,2500,1000,2300,1200,2450,900,2600,1100]],['same śniadania',Array(9).fill(600)]]){const a=await open({},dni(l)),{p}=a;
 ok(!(await a.karta()),n+': bez pytania');
-if(l.length===6){await a.tap('.sum [data-a=setGoal]');await a.wyb('goal','utrz');await a.wyb('sex','M');await a.wyb('age','30');await p.fill('#obw','80');await p.waitForTimeout(100);const t=await a.sheet();
+if(l.length===6){await a.tap('.sum .setg');await a.wyb('goal','utrz');await a.wyb('sex','M');await a.wyb('age','30');await p.fill('#obw','80');await p.waitForTimeout(100);const t=await a.sheet();
  ok(t.includes('Za mało wpisów, żeby liczyć z nich cel: 6 z 7 pełnych dni. Na początek dobrze jest między'),n+': ekran celu mówi „za mało wpisów” i liczy ze wzoru');await a.shot('cw-za-malo')}
 await a.ctx.close()}
 {const a=await open({},dni([1300,1250,1350,1300,1280,1320,1300,1290])),{p}=a;await a.karta();await a.tap('#sheet [data-a=cel][data-g=red]');await a.wyb('sex','M');await a.wyb('age','30');await p.fill('#obw','90');await p.waitForTimeout(100);const t=await a.sheet();
@@ -41,8 +41,8 @@ ok(t.includes('Jesz średnio 1300 kcal. To za mało na cel, więc liczymy ze wzo
 
 // 3. „Bez celu” zamyka pytanie na zawsze, „Policz cel kalorii” zostaje
 {const a=await open({},dni(T)),{p}=a;await a.karta();await a.tap('#sheet [data-a=propNie]');await p.waitForTimeout(150);ok(!(await a.karta())&&(await a.st()).settings.propNie===1,'„Bez celu”: pytanie znika');
-await p.reload();await p.waitForTimeout(700);ok(!(await a.karta())&&await p.locator('.sum [data-a=setGoal]').count()===1,'po ponownym otwarciu dalej go nie ma, „Policz cel kalorii” zostaje');await a.ctx.close()}
-{const a=await open({kcal:2200,p:150,f:75,c:230},dni(T)),{p}=a;await a.tap('[data-a=settings]');await a.tap('[data-a=settings][data-s=dieta]');await p.fill('#sk','');await a.tap('[data-a=saveS]');await p.waitForTimeout(200);ok(!(await a.karta()),'kto sam wykasował cel, nie dostaje pytania');await a.ctx.close()}
+await p.reload();await p.waitForTimeout(700);ok(!(await a.karta())&&await p.locator('.sum .setg').count()===1,'po ponownym otwarciu dalej go nie ma, „Policz cel kalorii” zostaje');await a.ctx.close()}
+{const a=await open({kcal:2200,p:150,f:75,c:230},dni(T)),{p}=a;await a.tap('.sum .ring');await p.fill('#sk','');await a.tap('[data-a=saveS]');await p.waitForTimeout(200);ok(!(await a.karta()),'kto sam wykasował cel, nie dostaje pytania');await a.ctx.close()}
 for(const[n,x]of[['ciąża w profilu',{prof:{goal:'utrz',sex:'K',by:Y-30,preg:1}}],['poniżej 18 lat w profilu',{prof:{goal:'red',by:Y-16}}]]){const a=await open(x,dni(T));ok(!(await a.karta()),n+': bez pytania o cel');await a.ctx.close()}
 {const a=await open({},dni(T,{stol:1}));ok(!(await a.karta()),'dni ze „Stołu” są szacowane, więc się nie liczą');await a.ctx.close()}
 
@@ -63,7 +63,7 @@ for(const[n,set,W]of[['na początek, pasmo 2450–3050',{...CEL,prof:{...PR,at:d
 // 5. przegląd po 4 tygodniach przy spadku wagi: bez znanego wzrostu najpierw pytanie o wzrost
 {const d={};for(let i=40;i>=0;i--)d[dk(-i)]={id:dk(-i),weight:i>15?63:61.5,items:[]};const a=await open({kcal:1650,p:110,f:55,c:180,band:[1550,1750],pr:[100,125],prof:{goal:'red',sex:'K',by:Y-37,act:'troche',tr:0,at:dk(-40)}},d),{p}=a;
 await a.tap('[data-a=kal]');await p.waitForTimeout(200);const v=nbs(await p.locator('#sheet').textContent());ok(/Ważysz już 61,5 kg\. Podaj wzrost, a policzymy, czy dalej chudnąć\./.test(v),'odchudzanie poniżej 62 kg bez znanego wzrostu: pytanie o wzrost');
-await a.tap('#sheet [data-a=setGoal]');await p.waitForTimeout(200);ok(await p.locator('#obh').isVisible(),'„Podaj wzrost” otwiera cel z polem wzrostu');await a.ctx.close()}
+await a.tap('#sheet .btns [data-a=cel]');await p.waitForTimeout(200);ok(await p.locator('#obh').isVisible(),'„Podaj wzrost” otwiera cel z polem wzrostu');await a.ctx.close()}
 
 ok(!errs.length,'bez błędów w konsoli '+errs.join(' | '));
 console.log(fails?fails+' FAILED':'ALL PASSED');await b.close();process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

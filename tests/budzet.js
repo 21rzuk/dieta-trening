@@ -4,7 +4,8 @@ let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require
 const osoby=require('./tester/osoby'),U=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 // [rzeczy do dotknięcia bez wierszy z danymi, słowa interfejsu widoczne bez przewijania]; dla porównania Dieta 1.36.0: 23 rzeczy i 52 słowa w pusty dzień, Trening w toku 33 i 48.
 // Limit słów to stan po skróceniu tekstów w grudniu 2026 i kilka słów zapasu. Zanim dopiszesz zdanie: czy nie powtarza tego, co widać obok, i czy nie wystarczy lepsza nazwa przycisku?
-const LIMIT={'dieta, pusty dzień':[13,30],'dieta, pierwszy dzień':[12,30],'dieta, po trzech posiłkach':[16,32],'kalendarz':[8,34],'trening':[31,42],'trening w toku':[18,48],'dodaj':[6,20],'szukanie':[7,20],'ustawienia':[8,22],'ustawienia, dieta':[15,36],'ustawienia, dane':[8,46],'notatka':[3,12],'cardio':[24,24]};
+// 14 i 17 zamiast 13 i 16: koło z kaloriami stało się przyciskiem do celu, na ekranie nic nie przybyło
+const LIMIT={'dieta, pusty dzień':[14,30],'dieta, pierwszy dzień':[12,30],'dieta, po trzech posiłkach':[17,32],'kalendarz':[8,34],'trening':[31,42],'trening w toku':[18,48],'dodaj':[6,20],'szukanie':[7,20],'ustawienia':[8,22],'ustawienia, dieta':[15,36],'ustawienia, dane':[8,46],'notatka':[3,12],'cardio':[24,24]};
 // Liczy to, co człowiek może dotknąć: przyciski, pola i liczby przesuwane palcem. Dane (produkty, dni kalendarza, propozycje poza ekranem) rosną same, więc się nie liczą.
 const licz=()=>{document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}}); // arkusz w połowie wjazdu nie pokazuje jeszcze wszystkich słów
   const on=document.querySelector('#shade').classList.contains('on'),kor=on?[document.querySelector('#sheet')]:[document.querySelector('#v'),document.querySelector('#nav')],DANE='.it,.stk,.cal,prz-n,.alb,.kl,#fl .row',W=innerWidth,H=innerHeight;

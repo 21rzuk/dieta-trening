@@ -187,7 +187,7 @@ function vDieta(){
   const pbar=()=>{const top=prg?prg[0]:g.p;if(!(top>0))return bar('p','Protein',t.p,0);return`<div><div><span>Protein</span><span><b>${r(t.p)}</b> / ${prg?prg[0]+'–'+prg[1]:g.p} g</span></div><i><u style="width:${Math.min(100,t.p/top*100)}%"></u></i></div>`};
   const mac=hasK?`${pbar()}<p class="m2">Fat <b>${r(t.f)}</b>${g.f>0?' / '+g.f:''} g · Carbs <b>${r(t.c)}</b>${g.c>0?' / '+g.c:''} g</p>`:`<button class="setg" data-a="setGoal">Work out a calorie goal</button>${bar('p','Protein',t.p,g.p)}`;
   const big=!hasK?`<b class="num">${r(t.kcal)}</b><span>kcal eaten</span>`:zone==='pod'?`<b class="num">${r(g.kcal-t.kcal)}</b><span>kcal to goal</span>`:zone==='w'?`<b class="ok">On target</b><span>${r(t.kcal)} kcal</span>`:`<b class="num">${r(t.kcal-hi)}</b><span>kcal over goal</span>`;
-  let h=head()+`<div class="sum"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/g.kcal):1)} ${C}"/>`:''}</svg><div>${big}</div></div><div class="mac${hasK?'':' nog'}">${mac}</div></div>${(c=>c&&`<div class="naCz">${c}</div>`)(calyDzien(cur))}</div>`; // „Cały dzień jak wczoraj” tylko w pusty dzień, tuż nad pulpitem
+  let h=head()+`<div class="sum"><button class="ring" data-a="setGoal"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/g.kcal):1)} ${C}"/>`:''}</svg><div>${big}</div><span class="vh">${hasK?'Change calorie goal':'Work out a calorie goal'}</span></button><div class="mac${hasK?'':' nog'}">${mac}</div></div>${(c=>c&&`<div class="naCz">${c}</div>`)(calyDzien(cur))}</div>`; // „Cały dzień jak wczoraj” tylko w pusty dzień, tuż nad pulpitem
   MEALS.forEach((m,mi)=>{const it=d.items.filter(i=>i.meal===mi);if(!it.length)return; // pusty posiłek nie zajmuje miejsca: czeka na pulpicie
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${r(tot(it).kcal)} kcal</span><button class="ib shp" data-a="add" data-m="${mi}" aria-label="Add to: ${m}">${IC.plus}</button></div><div class="card">`+grpd(it).map(g=>przes(esc(g[0].id),rowItem(g))).join('')+`</div>${poprawki(cur,mi)}</div>`});
   return`<div class="dz${d.items.length?'':' pusty'}">${h}${dietaP()}</div>`;
@@ -343,7 +343,7 @@ function revCard(v){if(!v)return'';
     :v.kind==='info'?trendTxt(v)+' Log your meals for 4 weeks and the app will fit the goal to your numbers.'
     :v.kind==='bezzmian'?trendTxt(v)+(v.low?` The ${S.settings.kcal} kcal goal stays. ${TXT.dolna}`:` The goal of ${S.settings.kcal} kcal fits, no change.`)
     :trendTxt(v)+` We suggest ${v.to} instead of ${v.from} kcal.${(v.np.notes||[]).includes('podloga')?' '+TXT.dolna:''}`;
-  return`<div class="sec"><div class="sh"><h2>Goal review</h2></div><div class="card nag"><p class="cap" style="padding:0">${t}</p><div class="btns">${v.kind==='height'?'<button class="btn sec2" data-a="setGoal">Add height</button>':v.kind==='propozycja'?'<button class="btn sec2" data-a="revOk">Accept</button><button class="btn sec2" data-a="revWait">Wait 4 weeks</button>':'<button class="btn sec2" data-a="revWait">OK</button>'}</div></div></div>`}
+  return`<div class="sec"><div class="sh"><h2>Goal review</h2></div><div class="card nag"><p class="cap" style="padding:0">${t}</p><div class="btns">${v.kind==='height'?'<button class="btn sec2" data-a="cel">Add height</button>':v.kind==='propozycja'?'<button class="btn sec2" data-a="revOk">Accept</button><button class="btn sec2" data-a="revWait">Wait 4 weeks</button>':'<button class="btn sec2" data-a="revWait">OK</button>'}</div></div></div>`}
 const wykW=()=>line(yr(wagi().slice(-60).map(k=>({x:dshort(k),y:S.days[k].weight,k}))),v=>d1(v));
 const wagaZm=()=>{const L=wagi(),w=lastW(),o=L.length>1?w-S.days[L.slice(-60)[0]].weight:0;return w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''};
 const kalS=()=>sheet('Calendar',revCard(revNow())+regular()+ // pod datą na górze Diety; dni otwierają się stuknięciem
@@ -787,7 +787,7 @@ const uwRow=()=>uwAdr()?`<a class="row uwr" style="color:inherit;text-decoration
 const SET={
   uwagi(){sheet('Feedback page',`<label for="uwadr">Page address</label><input id="uwadr" type="url" inputmode="url" autocomplete="off" placeholder="https://claude.ai/…" value="${esc(uwAdr())}"><p class="cap" style="padding:6px 0 0">For people who have their own feedback page in Claude. The address stays on this phone, and “Send feedback” will appear in Settings.</p><button class="btn wide" data-a="uwZap">Save</button>`,'','info')},
   dieta(){const g=S.settings,pr=g.prof;
-    sheet('Diet',`${macRows(['kcal','p'].map(k=>g[k]>0?g[k]:''),'none')}${g.kcal>0?`<p class="cap" style="padding:8px 0 0">On target: ${(g.band||bandOf(g.kcal)).join('–')} kcal${g.pr?', protein '+g.pr[0]+'–'+g.pr[1]+' g':''}.</p>`:''}${pr&&pr.preg?`<p class="cap" style="padding:8px 0 0">${TXT.ciaza}</p>`:''}${g.kcal>0&&g.kcal<1200?`<p class="cap" style="padding:8px 0 0">${KLOW}</p>`:''}<div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="cel" data-s="1">${g.kcal>0?'Recalculate':'Work it out for me'}</button><button class="btn" data-a="saveS">Save</button></div>
+    sheet('Diet',`<div class="card"><button class="row" data-a="setGoal" data-s="1"><div>Calorie goal<small>${g.kcal>0?`${g.kcal} kcal a day${g.p>0?` · protein ${g.p} g`:''}`:'No goal'}</small></div>${IC.go}</button></div>${pr&&pr.preg?`<p class="cap" style="padding:8px 0 0">${TXT.ciaza}</p>`:''}
 
 ${NATIVE?'':aiCfg().key||aiOpen?aiCard():`<div class="card nag" style="margin-top:12px"><b>Macros from a photo</b><p class="cap" style="padding:4px 0 0">Needs your own Anthropic API key.</p><div class="btns"><button class="btn sec2" data-a="aiOn">Turn on</button></div></div>`}`,'','')},
   dane(){const nd=Object.values(S.days).filter(d=>d.items.length||d.weight).length,nw=Object.values(S.workouts).filter(w=>w.end).length;
@@ -835,14 +835,15 @@ const NB={kk:{st:50,min:10,max:5000,snap:1},obh:{st:1,min:100,max:250},obw:{st:.
  pod:{st:10,min:10,max:300,snap:1},g:{st:gst,min:1,max:5000,snap:1,dec:1},eg:{st:gst,min:1,max:5000,snap:1,dec:1},ek:{st:1,min:0,max:LIM.k100},ef:{st:.1,min:0,max:100,dec:1},ec:{st:.1,min:0,max:100,dec:1},ep:{st:.1,min:0,max:100,dec:1},cmin:{st:5,min:5,max:600,snap:1},cdist:{get st(){return ctype==='Swimming'?50:.5},get dec(){return ctype!=='Swimming'},min:0,get max(){return ctype==='Swimming'?30000:500},snap:1}};
 const nbSt=(c,v)=>typeof c.st==='function'?c.st(v):c.st;
 const DEFW={K:65,M:80,X:72},MAC0={sk:2000,sp:100};
-const MAC=[['sk','kcal','kcal',4.6],['sp','Protein','g',3.6]];
 const nbFmt=(id,v)=>id==='g'||id==='eg'?gf(v):NB[id].dec?d1(v):String(r(v));
 const nbStart=id=>id==='wt'?lastW()||75:id==='obh'?SRWZ[ob&&ob.sex||'X']:id==='obw'?lastW()||DEFW[ob&&ob.sex||'X']:id==='g'?pick.f.g||100:id==='pod'?100:id==='cmin'?45:id==='cdist'?cLast()||(ctype==='Swimming'?1000:5):MAC0[id]||0; // start, gdy pole jest puste
 const nbx=(id,v,lab,unit,w,ph)=>`<div class="nb"><button class="ib" data-a="nstep" data-t="${id}" data-n="-1" data-rep="1" aria-label="${lab}: less">${IC.mi}</button><span class="nbv" style="--w:${w}ch"><input id="${id}" inputmode="${NB[id].dec?'decimal':'numeric'}" autocomplete="off" value="${esc(v)}"${ph?` placeholder="${ph}"`:''}${id==='wt'?' aria-label="Weight today in kg"':id==='sk'?' aria-label="Goal in kcal a day"':''}><i>${unit}</i>${pasN('nb',`data-t="${id}" data-l="${lab}" data-u="${unit}"`)}</span><button class="ib" data-a="nstep" data-t="${id}" data-n="1" data-rep="1" aria-label="${lab}: more">${IC.plus}</button></div>`;
-function nbSync(el){const id=el.id;if(id==='g')pv();if(id==='pod')podPv();if(id==='eg'||ETY.some(q=>q[0]===id))etyUpd(id);if(id==='cdist')document.querySelectorAll('[data-a=cdSet]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===num(el.value))));
+// pod liczbą w „Cel kalorii”: przedział, który widać na Diecie, i ostrzeżenie przy bardzo niskim celu
+function celMT(){const t=$('#zpt');if(!t)return;const g=S.settings,k=r(num($('#sk').value)),ten=k===g.kcal,na=ten&&celStan().band,[a,b]=na||ten&&g.band||bandOf(k),pr=ten&&g.pr&&r(num($('#sp').value))===g.p?g.pr:0;
+  t.innerHTML=k>=800?`<p class="cap">${k<1200?KLOW:(na?`To start with, anywhere from ${a} to ${b} is good.`:`On target from ${a} to ${b} kcal.`)+(pr?` Protein ${pr[0]}–${pr[1]} g.`:'')}</p>`:''}
+function nbSync(el){const id=el.id;if(id==='sk'||id==='sp')celMT();if(id==='g')pv();if(id==='pod')podPv();if(id==='eg'||ETY.some(q=>q[0]===id))etyUpd(id);if(id==='cdist')document.querySelectorAll('[data-a=cdSet]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===num(el.value))));
   if(ob&&(id==='obw'||id==='obh'))calcUpd();if(ob&&id==='sk'){ob.own=num(el.value)>0;calcUpd()}}
 const pasH=()=>lsGet('fit.zpr')||lsGet('fit.pas')==='9'?'':'<p class="cap zpr">Slide the number sideways, or tap and type.</p>',pasZn=()=>{lsSet('fit.zpr','1');document.querySelectorAll('.zpr').forEach(e=>e.remove())}; // jedno zdanie do pierwszego użycia (fit.pas 9: ktoś już przesunął liczbę gdzie indziej, ui/pas.js)
-const macRows=(vals,ph)=>`<div class="mr">${MAC.map(([id,l,u,w],i)=>`<div class="mrr"><label for="${id}">${l}</label>${nbx(id,vals[i],l,u,w,ph)}</div>`).join('')}</div>`;
 // basen i cardio: minuty i dystans palcem w bok albo − i +, pod spodem ostatni dystans i typowe
 const cLast=()=>{const w=cardios().filter(w=>w.name===ctype&&w.m>0).sort((a,b)=>b.start-a.start)[0];return w?ctype==='Swimming'?r(w.m):r1(w.m/1000):0};
 const cBody=()=>{const b=ctype==='Swimming',u=b?'m':'km',n=b?'Meters':'Kilometers',l=cLast();
@@ -1139,7 +1140,7 @@ const A={
   cel(d){const pr=S.settings.prof||{},y=new Date().getFullYear(),w=lastW(),ma=S.settings.kcal>0; // „Policz cel kalorii”: trzy grupy po jednym stuknięciu i waga palcem; ruch jest z planu, wzrost tylko przy niskiej wadze, resztę poprawia własny tydzień
     ob={goal:d.g||pr.goal,sex:pr.sex,age:pr.by?wiekOf(y-pr.by):'',by:pr.by,h:pr.h||0,h0:pr.h||0,w:w||0,act:pr.act||'troche',tr:trN()||pr.tr||0,k:pr.k||1,preg:pr.preg||0,z:ma?null:zDni(10)};
     const grp=(l,k,L)=>`${l?`<label>${l}</label>`:''}<div class="chips zpc" role="group" aria-label="${l||'Goal'}">${L.map(([v,t])=>chip(k,v,t)).join('')}</div>`;
-    sheet('Calorie goal',`${grp('','goal',OBG)}${grp('Sex, for the formula only','sex',SEXL)}${grp('Age','age',WIEK)}${ma||ob.preg||d.s?`<div id="obpg"${ob.sex==='M'?' hidden':''}>${grp('Pregnancy or breastfeeding','preg',[[0,'No'],[1,'Pregnant'],[2,'Breastfeeding']])}</div>`:''}<div class="mr"><div class="mrr"><label for="obw">Weight</label>${nbx('obw',w?d1(w):'','Weight','kg',4.4,' ')}</div><div class="mrr" id="obhb" hidden><label for="obh">Height</label>${nbx('obh',ob.h||'','Height','cm',3.4,' ')}</div></div>${pasH()}<div id="obk">${nbx('sk','','Goal','kcal a day',4.6,'?')}</div><div id="obt"></div><div class="sbar"><button class="btn wide" data-a="calcSave" id="obz">Save</button><button class="btn ghost wide" data-a="settings" data-s="dieta" id="obs">I have my own number</button></div>`);
+    sheet('Calorie goal',`${grp('','goal',OBG)}${grp('Sex, for the formula only','sex',SEXL)}${grp('Age','age',WIEK)}${ma||ob.preg||d.s?`<div id="obpg"${ob.sex==='M'?' hidden':''}>${grp('Pregnancy or breastfeeding','preg',[[0,'No'],[1,'Pregnant'],[2,'Breastfeeding']])}</div>`:''}<div class="mr"><div class="mrr"><label for="obw">Weight</label>${nbx('obw',w?d1(w):'','Weight','kg',4.4,' ')}</div><div class="mrr" id="obhb" hidden><label for="obh">Height</label>${nbx('obh',ob.h||'','Height','cm',3.4,' ')}</div></div>${pasH()}<div id="obk">${nbx('sk','','Goal','kcal a day',4.6,'?')}</div><div id="obt"></div><div class="sbar"><button class="btn wide" data-a="calcSave" id="obz">Save</button><button class="btn ghost wide" data-a="celM" id="obs">I have my own number</button></div>`);
     calcUpd()},
   nstep(d){const c=NB[d.t],el=$('#'+d.t);if(!c||!el)return;let v=num(el.value);const n=+d.n,lo=n<0&&v>0?Math.min(c.min,v):c.min; // szczypta albo łyżeczka ziół waży mniej niż 1 g: − nie może jej podnieść
     const st=nbSt(c,v);if(!(v>0)&&!ETY.some(q=>q[0]===d.t))v=nbStart(d.t)+(d.t==='obw'||d.t==='obh'?n*c.st:0);else v=c.snap?(n>0?Math.floor(v/st+1e-9)*st+st:Math.ceil(v/st-1e-9)*st-st):r1(v+st*n);
@@ -1195,13 +1196,17 @@ const A={
     if(!o.key)return toast('Paste your API key');if(o.key.length<20||/\s/.test(o.key))return toast('This doesn\'t look like an API key');
     lsSet('fit.ai',JSON.stringify(o));close();toast('Saved. You can calculate macros in Diet, under Add.')},
   aiForget(){try{localStorage.removeItem('fit.ai')}catch(e){}close();toast('Key removed from the phone')},
-  setGoal(){A.cel({})}, // „Policz cel kalorii” z paska Diety, gdy celu nie ma
+  setGoal(d){S.settings.kcal>0?A.celM():A.cel({s:d&&d.s})}, // koło na Diecie i wiersz w Ustawieniach: jest cel, więc od razu liczba do przesunięcia; nie ma, więc pytania
+  celM(){const g=S.settings,k=g.kcal>0;ob=null;
+    sheet('Calorie goal',`<div id="obk" class="zpz">${nbx('sk',k?g.kcal:'','Goal','kcal a day',4.6,'?')}</div>${pasH()}<div id="zpt"></div><div class="mr"><div class="mrr"><label for="sp">Protein</label>${nbx('sp',g.p>0?g.p:'','Protein','g',3.6,'?')}</div></div><div class="sbar"><button class="btn wide" data-a="saveS">Save</button></div><div class="btns zpg"><button class="btn ghost" data-a="cel" data-s="1">${k?'Recalculate':'Work it out for me'}</button>${k?'<button class="btn ghost" data-a="celN">No goal</button>':''}</div>`);
+    celMT()},
+  celN(){$('#sk').value=$('#sp').value='';A.saveS()},
   propNie(){close();S.settings.propNie=1;put('settings','main');render()},
   celP(){const c=celStan();if(c.z)celPS(c)},
   poczOk(d){close();const c=celStan(),pr=S.settings.prof;if(!pr)return;if(+d.v&&c.np)celNp(c.np,c.k);else{delete pr.pocz;put('settings','main');render()}},
   revOk(){close();const v=revNow();if(!v||v.kind!=='propozycja')return render();celNp(v.np,v.k)},
   revWait(){close();const pr=S.settings.prof;if(!pr)return;pr.next=shift(today(),28);put('settings','main');render()},
-  saveS(){const o={},el=id=>$('#'+id);let k=0;
+  saveS(){const o={},el=id=>$('#'+id),bylo=JSON.parse(JSON.stringify(S.settings)),cof=()=>{S.settings=bylo;put('settings','main');render()};let k=0;
     if(goalBad())return;
     if(el('sk')){k=num(el('sk').value);if(k>0&&k<800)return toast(TXT.k800);
       const pr=S.settings.prof||{},P=k>0&&pr.sex&&pr.by&&pr.h&&lastW()?plan(fromProf(pr,lastW(),new Date().getFullYear())):null;
@@ -1209,7 +1214,7 @@ const A={
       const g=S.settings,p=r(num(el('sp').value));
       if(r(k)!==g.kcal||p!==g.p){if(g.kcal>0&&!k)o.propNie=1;Object.assign(o,wlasny(r(k),p),{band:null,pr:null});if(g.prof){delete g.prof.at;delete g.prof.pocz}} // własny cel: pasmo ± 5%, białko „co najmniej”, bez przeglądu
     }
-    Object.assign(S.settings,o);put('settings','main');close();render();if(k&&k<1200)toast('Saved. '+KLOW)},
+    Object.assign(S.settings,o);put('settings','main');close();render();if(k!==bylo.kcal||k&&k<1200)toast(k?'Goal: '+r(k)+' kcal'+(k<1200?'. '+KLOW:''):'No calorie goal',cof)},
   nagLater(){S.nagAt=Date.now()+3*864e5;persist();render()},
   async backup(){
     const json=JSON.stringify(S),name='szlif-'+today(),done=()=>{S.backupAt=Date.now();persist();close();render();toast('Backup ready. Keep it in Files or on a drive.')};

@@ -41,6 +41,7 @@ ok(await t0.evaluateAll(l=>l.every(e=>getComputedStyle(e).borderTopStyle==='dash
 const q0=await t0.nth(0).boundingBox(),q1=await t0.nth(1).boundingBox();ok(q0.y===q1.y&&Math.abs(q0.width-q1.width)<1&&q0.x>=16&&q1.x+q1.width<=300&&q1.x>q0.x+q0.width,'obie widać naraz, obok siebie, równej szerokości');
 const ilP=[];for(const i of[1,2,3,0]){await wyb(i);ilP.push(await prop.count())}ok(ilP.join()==='1,0,0,2','obiad ma jedną propozycję, kolacja i przekąski żadnej');
 await shot('30-tpl');
+await p.locator('#toast span').tap();await p.waitForTimeout(350);ok(await p.locator('#toast').isHidden()&&!(await today()).length,'stuknięcie w komunikat, który leży na tym wierszu, tylko go chowa');
 await cd.tap();await p.waitForTimeout(150);ok((await today()).length===7&&await p.locator('.tpz').count()===0,'Cały dzień jak wczoraj: 7 pozycji, bez poprawek');
 await p.locator('#toast button').click();await p.waitForTimeout(400);ok((await today()).length===0&&await cd.count()===1,'Cofnij: dzień znowu pusty');await wyb(0);
 

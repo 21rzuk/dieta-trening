@@ -3102,7 +3102,8 @@
   "proba",
   "fit.kaf",
   ".sk[data-e=\"{0}\"][data-s=\"{1}\"] [data-p=r]",
-  ".row,.nb,.set,.klg,.ser"
+  ".row,.nb,.set,.klg,.ser",
+  "ga"
  ],
  "porcje": {
   "szklanka": "cup",

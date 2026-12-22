@@ -203,6 +203,7 @@ npx http-server -p 8123 -c-1
 node tests/walkthrough.js light
 node tests/szablony.js light
 node tests/ustawienia.js light
+node tests/uwagi.js light
 node tests/sztuki.js light
 node tests/paragon.js light
 node tests/paragon-zdjecie.js

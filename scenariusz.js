@@ -1,26 +1,31 @@
-// Pierwsze przejście: czy wszystko działa, droga paragonu z wklejonego tekstu, dotyk i klawiatura.
-module.exports=async P=>{const G=require('./pomoc')(P),{js,shot,log,sleep,pilot,sh,UDID,dotyk}=P,{tap,gdzie,suw}=G;
-await P.serwuj('main');await P.laduj();
-log('przeglądarka',await js(()=>({ua:navigator.userAgent,w:innerWidth,h:innerHeight,sw:'switch' in HTMLInputElement.prototype,dpr:devicePixelRatio,gora:getComputedStyle(document.documentElement).getPropertyValue('--sat'),vv:visualViewport.height,ver:document.querySelector('script[type=module]')?.src})));
-await G.dane();await P.laduj();await sleep(800);await shot('dieta');await G.bledy();
-await tap('[data-a=add][data-m="0"]');await shot('dodaj');
-await tap('[data-a=skan]',0,{po:1200});await shot('skan');log('skan',await js(()=>document.querySelector('#sheet').innerText.slice(0,300)));
-await tap('.skt [data-k=paragon]');await shot('paragon');
-const PAR=`SKLEP TESTOWY SP. Z O.O.\nPARAGON FISKALNY\nSerekWiejski200g C 1 x2,99 2,99C\nJogNaturalny400g C 2 x3,49 6,98C\nBanany luz C 0,850 x5,99 5,09C\nMigdałyŁusk200g C 1 x9,99 9,99C\nZorblax Kwiku 90g B 1 x4,00 4,00B\nPierś z kurczaka C 0,612 x24,99 15,29C\nRyż biały 1kg B 1 x5,49 5,49B\nMlekoUHT 2% C 1 x3,29 3,29C\nChleb żytni C 1 x4,99 4,99C\nSerGouda plast C 1 x6,99 6,99C\nPłyn do naczyń 1l A 1 x6,99 6,99A\nSUMA PLN 67,10\n${G.D(-1)} 12:00`;
-require('fs').writeFileSync('/tmp/par.txt',PAR);sh(`xcrun simctl pbcopy ${UDID} < /tmp/par.txt`);
-await tap('[data-a=parPaste]',0,{po:1300});await shot('po-wklej');
-const wk=await pilot('natywny',{t:'Wklej',ms:2})||await pilot('natywny',{t:'Paste',ms:1});log('dymek Wklej',wk);if(wk){await G.xy(wk.x,wk.y);await sleep(1800)}
-await shot('po-dymku');log('arkusz',await js(()=>document.querySelector('#sheet .top')?.innerText));
-if(!await js(()=>!!document.querySelector('#parok'))){await js(t=>{document.querySelector('#prt').value=t},PAR);await tap('[data-a=parGo]',0,{po:2000})}
-await shot('sprawdz');
-// przewijanie palcem zaczętym na propozycji
-const chip=await gdzie('.prc button',1),s0=await js(()=>document.querySelector('#sheet').scrollTop);log('propozycja',chip);
-await suw(chip.x,chip.y+0,chip.x,chip.y-220,220);await sleep(900);log('przewinięcie z propozycji',s0,'→',await js(()=>document.querySelector('#sheet').scrollTop),'zaznaczone',await js(()=>[...document.querySelectorAll('.prc [aria-pressed=true]')].length));await shot('po-przewinieciu');
-await suw(200,600,200,820,220);await sleep(900);
-await tap('.prc button',1);log('po stuknięciu w propozycję',await js(()=>[...document.querySelectorAll('.prc [aria-pressed=true]')].map(b=>b.textContent)));await shot('po-wyborze');
-await tap('#parok',0,{po:900});await shot('kupione');log('po dodaniu',await js(()=>document.querySelector('#sheet .top')?.innerText+' | '+document.querySelector('#fl')?.innerText.slice(0,200)));
-for(let i=0;i<3;i++){await tap('#fl .qadd',i,{po:450});log('+ nr '+i,(await G.stan()).days[G.D(0)]?.items.map(x=>x.name+' '+x.g))}
-await shot('po-plusach');await G.bledy();
-// klawiatura w szukaniu
-await tap('#q',0,{po:1200});log('klawiatura',await G.klaw(),await js(()=>({kb:document.body.className,vv:visualViewport.height,ih:innerHeight,kbv:getComputedStyle(document.documentElement).getPropertyValue('--kb')})));await shot('szukaj-klawiatura');
-await pilot('pisz',{t:'skyr'});await sleep(900);await shot('skyr');await G.bledy()};
+// 1.25.6: strzałki i zapis z otwartą klawiaturą, poprawka zrobionej serii w czasie przerwy, lista zakupów palcem.
+module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P),{js,shot,log,sleep,pilot,dotyk}=P,{tap,gdzie,suw,klik}=G,GAL='claude/wersja-1256';
+await P.palec.jest(240000);await P.strona.jest(240000);await G.pytanie();await P.serwuj(GAL);await G.laduj();await G.dane();await G.laduj();await G.bezAparatu();await sleep(300);
+const krok=async(n,f)=>{try{await f()}catch(e){log(n+' PRZERWANE '+e.message);await shot('blad-'+n.replace(/ /g,'-'))}},mam=()=>js(()=>{const s=document.querySelector('#sheet').getBoundingClientRect();return{sy:Math.round(scrollY),off:Math.round(visualViewport.offsetTop),vh:Math.round(visualViewport.height),ark:[Math.round(s.top),Math.round(s.bottom)],kl:document.body.className,akt:document.activeElement.id||document.activeElement.tagName}}),
+  strz=async n=>{for(let i=0;i<n;i++){const vh=await js(()=>Math.round(visualViewport.height));await G.xy(95,vh+34,60);await sleep(900)}};
+await krok('strzałki',async()=>{await js(()=>scrollTo(0,200));await sleep(300);await klik('[data-a=add][data-m="2"]');await klik('[data-a=newFood]',600);log('przed',await mam());await tap('#fn',0,{po:1000,wid:false});await pilot('pisz',{t:'Budyn'});
+  for(const v of ['100','5','2','12']){await strz(1);await pilot('pisz',{t:v});await sleep(200)}log('wpisane',await js(()=>['fn','fk','fp','ff','fc','fg'].map(i=>document.querySelector('#'+i).value)),await mam());await shot('formularz');
+  await tap('[data-a=saveFood]',0,{po:1400,wid:false});log('po zapisie z otwartą klawiaturą',await mam(),await js(()=>({toast:document.querySelector('#toast').innerText,dzis:document.querySelector('#v').innerText.includes('Budyn')})));await shot('po-zapisie');await sleep(1200);log('po chwili',await mam())});
+
+// poprawka zrobionej serii: przerwa, która już leci, ma zostać
+const tr=()=>js(()=>{const W=JSON.parse(localStorage['fit.v1']).workouts,w=Object.values(W).filter(w=>!w.end)[0];return{serie:w.ex[0].sets.map(s=>s.w+'×'+s.r+(s.done?'✓':'')).join(' '),t:w.ex[0].sets.map(s=>s.t||0),koniec:+localStorage['fit.rest']||0,zostalo:Math.round(((+localStorage['fit.rest']||0)-Date.now())/1000),toast:document.querySelector('#toast').innerText.replace(/\s+/g,' '),nx:[...document.querySelectorAll('.set.nx')].map(e=>e.dataset.e+':'+e.dataset.s).join(' ')}});
+await krok('poprawka serii',async()=>{await js(()=>scrollTo(0,0));await klik('#nav [data-t=trening]',500);await tap('[data-a=start][data-id]',0,{po:900});await tap('[data-a=tick]',0,{po:1200});const a=await tr();log('po ptaszku',a);await sleep(2500);
+  await tap('[data-a=tick]',0,{po:500});log('ptaszek zdjęty',await tr());let w=await gdzie('.wh[data-w=w]');await suw(w.x,w.y,w.x,w.y+30,300,{po:150});await sleep(400);log('kg w dół',await tr());await tap('[data-a=tick]',0,{po:500});const b=await tr();
+  log((b.koniec===a.koniec?'OK ta sama przerwa':'ŹLE inna przerwa')+(b.t[0]===a.t[0]?', ta sama godzina serii':', INNA godzina serii'),b);await shot('poprawka');
+  await tap('.set:not(.sethead) [data-a=setSel]',0,{po:600});w=await gdzie('.wh[data-w=w]');await suw(w.x,w.y,w.x,w.y+30,300,{po:150});await sleep(400);log('druga droga: kg w dół w zrobionej serii',await tr());await tap('[data-a=tick]',0,{po:500});const c=await tr();
+  log((c.koniec===a.koniec&&/✓/.test(c.serie.split(' ')[0])?'OK':'ŹLE')+' ptaszek tylko potwierdza',c);await shot('potwierdzenie')});
+
+// lista zakupów: dane zmyślone, 14 dni wpisów
+await js(D=>{let u=0;const F=(meal,name,g,k,p,f,c)=>({id:'z'+(++u),meal,name,g,kcal:k*g/100,p:p*g/100,f:f*g/100,c:c*g/100}),days={};D.forEach((d,i)=>{days[d]={id:d,items:[F(0,'Skyr naturalny',150,64,12,0,4),F(0,'Banan',120,90,1,.3,21),F(1,'Pierś z kurczaka surowa',200,105,23,1.5,0),F(1,'Ryż biały suchy',100,350,7,.7,78),F(1,'Brokuł',250,34,2.8,.4,7),F(1,'Oliwa z oliwek',10,884,0,100,0),F(2,'Jajko',112,140,12.5,9.7,.6),F(2,'Chleb żytni',80,240,6,1.5,48),F(2,'Pomidor',100,19,.9,.2,3.6)]}});
+  localStorage.clear();localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.v1',JSON.stringify({settings:{kcal:2400,p:150,f:70,c:290,rest:90,restM:150,awake:1},days,foods:{},favs:{},routines:{},workouts:{},bought:{},par:{},savedAt:Date.now(),backupAt:Date.now()}))},Array.from({length:14},(_,i)=>G.D(-1-i)));
+await js(()=>{Storage.prototype.setItem=()=>{}});await G.laduj();await G.bezAparatu();await sleep(400);
+const ls=()=>js(()=>{const s=JSON.parse(localStorage['fit.v1']),L=Object.values(s.lista||{}).filter(x=>x.name&&!x.m);return{tyt:document.querySelector('#sheet .top h2')?.textContent,n:L.length,ok:L.filter(x=>x.ok).map(x=>x.name),kup:Object.keys(s.bought||{}).length,zk:[...document.querySelectorAll('.zk')].slice(0,9).map(e=>e.querySelector('.pn2').textContent+(e.classList.contains('ok')?'✓':'')+' '+(e.querySelector('pas-n b')?.textContent||'')).join(' | '),dni:s.lista&&s.lista._&&s.lista._.dni,sc:Math.round(document.querySelector('#sheet').scrollTop),toast:document.querySelector('#toast').innerText.replace(/\s+/g,' ')}});
+await krok('lista',async()=>{await js(()=>document.querySelector('[data-a=zak]').scrollIntoView({block:'center'}));await sleep(300);await shot('propozycja-listy');await tap('[data-a=zak]',0,{po:900});log('lista',await ls());await shot('lista');
+  await tap('.zk .qx',0,{po:120});await tap('.zk .qx',1,{po:120});await tap('.zk .qx',2,{po:700});log('trzy ptaszki szybko po sobie',await ls());await shot('odhaczone');await tap('.zk .qx',1,{po:600});log('drugi odznaczony',await ls())});
+await krok('ilości',async()=>{let q=await gdzie('.zk pas-n',4);log('ilość',q);await suw(q.x,q.y,q.x+45,q.y,400,{przed:120,po:120});await sleep(600);log('piąta w prawo 45 px',await ls());q=await gdzie('.zk pas-n',4);await suw(q.x,q.y,q.x-160,q.y,500,{przed:120,po:120});await sleep(800);log('i w lewo 160 px do zera',await ls());await shot('do-zera');
+  await js(()=>document.querySelector('#sheet').scrollTop=0);await sleep(200);q=await gdzie('#sheet pas-n[data-k=zkd]');log('dni',q);await suw(q.x,q.y,q.x+50,q.y,400,{przed:120,po:120});await sleep(700);log('więcej dni',await ls());await shot('dni')});
+await krok('przewijanie listy',async()=>{const a=(await ls()).sc,q=await gdzie('.zk .qx',4);await suw(q.x,q.y,q.x,q.y-220,260);await sleep(900);const b=await ls();log('przewinięcie zaczęte na nazwie: '+a+' na '+b.sc,b.ok);const r=await gdzie('.zk pas-n',5);if(r){await suw(r.x,r.y,r.x,r.y+200,260);await sleep(900);log('zaczęte na ilości: '+b.sc+' na '+(await ls()).sc,await ls())}});
+await krok('dopisanie',async()=>{await js(()=>{const s=document.querySelector('#sheet'),e=document.querySelector('#zkq');s.scrollTop+=e.getBoundingClientRect().top-400});await sleep(300);await tap('#zkq',0,{po:1000,wid:false});log('pole',await G.pole());await pilot('pisz',{t:'Papier toaletowy'});await sleep(300);await shot('pisanie');await tap('[data-a=zkDop]',0,{po:900,wid:false});log('po „Dodaj” z klawiaturą',await G.pole(),await ls());
+  await pilot('pisz',{t:'Cebula\n'});await sleep(900);log('po Enterze',await G.pole(),await ls());await shot('dopisane')});
+await krok('zamknięcie',async()=>{await js(()=>document.activeElement.blur());await sleep(700);await js(()=>document.querySelector('#sheet').scrollTop=0);await tap('#sheet [data-a=close]',0,{po:900,wid:false});await js(()=>scrollTo(0,0));await sleep(300);log('Dieta',await js(()=>document.querySelector('[data-a=zak]')?.innerText.replace(/\s+/g,' ')),await mam());await shot('dieta')});
+await G.bledy()};

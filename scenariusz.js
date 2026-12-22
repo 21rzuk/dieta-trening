@@ -10,6 +10,6 @@ const skroc=e=>{const o=[];for(const x of e){const l=o[o.length-1];if(l&&l[1]===
 async function proba(nazwa,s,i,o={}){await js(t=>{document.querySelector('#sheet').scrollTop=t},o.od||0);await sleep(200);const g=await gdzie(s,i);if(!g){log(nazwa,'nie ma');return}await SL();const x=g.x+(o.dx||0),y=Math.min(g.y,780);await suw(x,y,x+(o.bok||0),y-(o.d||230),o.ms||300,o);await sleep(o.czekaj||1300);const w=await stan();log(`${nazwa} (${g.nad||'wprost'}, ${o.ms||300} ms): ${o.od||0} → ${w.sc}; zaznaczone: ${w.z||'nic'}; ${w.t.trim()} ${w.ok||''}`);if(o.ev)log('   '+skroc(w.ev));return w}
 // szybkie, długie pociągnięcie z propozycji wybrało produkt zamiast przewinąć: powtórki z pełnym zapisem
 await js(()=>{addEventListener('touchend',e=>{const l=__ev[__ev.length-1];if(l&&l[1]==='touchend')l.push('zatrzymane='+e.defaultPrevented)});return 1});
-for(const[d,ms,od]of[[300,120,0],[300,120,0],[300,120,0],[420,120,0],[420,160,0],[300,80,0],[200,60,0],[-300,120,700],[-300,120,700]])await proba('nasz '+d+' px','.prc button',od?14:9,{d,ms,od,ev:1,czekaj:1500});
+for(let i=0;i<6;i++){await proba('system 300 px','#sheet .row .tx, #sheet .row',2,{d:300,ms:120,czekaj:i%2?700:2600,ev:1});await proba('nasz 300 px po systemie','.prc button',9,{d:300,ms:120,ev:1,czekaj:900})}
 await shot('po');
 await G.bledy()};

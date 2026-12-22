@@ -8,23 +8,15 @@ const SL=()=>js(()=>{window.__ev=[];if(!window.__sl){window.__sl=1;for(const t o
 const stan=()=>js(()=>({sc:Math.round(document.querySelector('#sheet').scrollTop),z:[...document.querySelectorAll('#sheet [aria-pressed=true]')].map(b=>b.textContent.trim()).join(','),t:(document.querySelector('#sheet .top')||{}).innerText,ok:(document.querySelector('#parok')||{}).textContent,ev:__ev}));
 const skroc=e=>{const o=[];for(const x of e){const l=o[o.length-1];if(l&&l[1]===x[1]&&x[1]==='touchmove'){l.n=(l.n||1)+1;l.kon=x}else o.push(x)}return o.map(x=>x.join(' ')+(x.n?' (×'+x.n+' do '+x.kon.join(' ')+')':'')).join(' | ')};
 async function proba(nazwa,s,i,o={}){await js(t=>{document.querySelector('#sheet').scrollTop=t},o.od||0);await sleep(200);const g=await gdzie(s,i);if(!g){log(nazwa,'nie ma');return}await SL();const x=g.x+(o.dx||0),y=Math.min(g.y,780);await suw(x,y,x+(o.bok||0),y-(o.d||230),o.ms||300,o);await sleep(o.czekaj||1300);const w=await stan();log(`${nazwa} (${g.nad||'wprost'}, ${o.ms||300} ms): ${o.od||0} → ${w.sc}; zaznaczone: ${w.z||'nic'}; ${w.t.trim()} ${w.ok||''}`);if(o.ev)log('   '+skroc(w.ev));return w}
-await proba('wiersz','#sheet .row',2);
-await proba('propozycja','.prc button',9,{ev:1});
-await proba('propozycja szybko','.prc button',9,{ms:120,ev:1});
-await proba('propozycja wolno','.prc button',9,{ms:900});
-await proba('propozycja lekko na ukos','.prc button',9,{bok:60});
-await proba('propozycja po przytrzymaniu 0,35 s','.prc button',9,{przed:350,ev:1});
-await proba('propozycja krótko 30 px','.prc button',9,{d:30,ms:150});
-await proba('propozycja w dół','.prc button',12,{od:500,d:-230,ev:1});
-await proba('Szukaj (bez przełącznika)','.prc .more',2);
-await proba('przycisk na dole','#parok',0,{ev:1});
-await proba('kratka','#sheet .row .ck, #sheet .row [data-a=parOff]',1);
-// seria szybkich pociągnięć jedno po drugim, jak przy przeglądaniu listy
-await js(()=>{document.querySelector('#sheet').scrollTop=0});for(let i=0;i<4;i++){await suw(90,700,90,430,180);await sleep(120)}await sleep(1200);log('cztery szybkie pociągnięcia przy lewej krawędzi',await stan().then(w=>[w.sc,w.z||'nic zaznaczone']));await shot('po-czterech');
+// rozpęd: system (palec na wierszu) obok naszego (palec na propozycji), ta sama prędkość
+for(const[d,ms]of[[230,900],[230,300],[230,160],[120,100],[60,120],[300,120]]){const a=await proba('system '+d+' px','#sheet .row .tx, #sheet .row',2,{d,ms,czekaj:2600}),b=await proba('nasz '+d+' px','.prc button',9,{d,ms,czekaj:2600})}
 await js(()=>{document.querySelector('#sheet').scrollTop=0});await sleep(200);
-// stuknięcia: propozycja, druga propozycja, pomiń
-for(const i of[0,3,1]){const g=await gdzie('.prc button',i);await SL();await G.xy(g.x,g.y,60);await sleep(350);const w=await stan();log('stuknięcie „'+g.txt+'”',w.z||'nic',w.ok)}
+// stuknięcia: propozycja, druga propozycja, pomiń, ta sama jeszcze raz
+const chip=async t=>js(t=>{const e=[...document.querySelectorAll('.prc button')].find(b=>b.textContent.trim().startsWith(t)&&b.getBoundingClientRect().bottom<760);if(!e)return null;const q=e.getBoundingClientRect();return{x:q.x+q.width/2,y:q.y+q.height/2,txt:e.textContent.trim()}},t);
+log('wiersze',await js(()=>[...document.querySelectorAll('#sheet .row')].slice(0,5).map(r=>r.textContent.trim().replace(/\s+/g,' ').slice(0,90))));
+for(const t of['Duo Mus','Duo Fruit','Pomiń','Duo Mus']){const g=await chip(t);if(!g){log('nie ma '+t);continue}await SL();await G.xy(g.x,g.y,60);await sleep(450);const w=await stan();log('stuknięcie „'+g.txt+'”: '+(w.z||'nic')+' '+(w.ok||'')+' '+skroc(w.ev))}
 await shot('po-stuknieciach');
 // zatrzymanie rozpędu stuknięciem nie może niczego wybrać
-await js(()=>{document.querySelector('#sheet').scrollTop=0});await suw(90,700,90,330,150);await sleep(200);const p1=await stan();await G.xy(90,600,50);await sleep(600);const p2=await stan();log('zatrzymanie palcem w trakcie rozpędu: '+p1.sc+' → '+p2.sc+', zaznaczone '+p1.z+' → '+p2.z);
+for(const[n,x]of[['na propozycjach',90],['na środku',201]]){await js(()=>{document.querySelector('#sheet').scrollTop=0});await suw(x,700,x,330,150);await sleep(150);const p1=await stan();await SL();await G.xy(x,600,50);await sleep(700);const p2=await stan();log('zatrzymanie palcem w trakcie rozpędu '+n+': '+p1.sc+' → '+p2.sc+', zaznaczone '+p1.z+' → '+p2.z+'; '+p2.t.trim()+' '+skroc(p2.ev))}
+await shot('po-zatrzymaniu');
 await G.bledy()};

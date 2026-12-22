@@ -265,7 +265,7 @@ Cel na każdy trening i rozpiskę na 12 tygodni liczy silnik progresu (`sessions
 
 Cel na dziś trafia do każdej serii przy starcie treningu z planu, a karta Progres (Trening) i linia przerywana na wykresie Siła (Postęp) pokazują rozpiskę.
 
-Historię z Hevy, Strong i FitNotes wczytuje się plikiem CSV z tamtej aplikacji (pusta Historia, ostatni krok powitania albo Ustawienia, Dane). Czyta go `core/historia.js` w telefonie, a angielskie nazwy ćwiczeń zamienia `core/cwiczenia-en.js`: niepewne pokazuje do sprawdzenia, nieznane zostawia pod nazwą z pliku. Rozgrzewki są pomijane, funty przeliczane na kilogramy, a ten sam plik drugi raz nic nie dodaje, bo id treningu powstaje z daty i godziny. Istniejące wpisy zostają bez zmian. Wczytane treningi mają `imp` z nazwą aplikacji. Układ plików pochodzi z opisów innych programów, nie z prawdziwych eksportów (22 grudnia 2026).
+Historię z Hevy, Strong i FitNotes wczytuje się plikiem CSV z tamtej aplikacji (pusta Historia, ostatni krok powitania albo Ustawienia, Dane). Czyta go `core/historia.js` w telefonie, a angielskie i polskie nazwy ćwiczeń z Hevy (zapisuje je w języku aplikacji) zamienia `core/cwiczenia-en.js`: niepewne pokazuje do sprawdzenia, nieznane zostawia pod nazwą z pliku. Rozgrzewki są pomijane, funty przeliczane na kilogramy, a ten sam plik drugi raz nic nie dodaje, bo id treningu powstaje z daty i godziny. Istniejące wpisy zostają bez zmian. Wczytane treningi mają `imp` z nazwą aplikacji. Układ plików pochodzi z opisów innych programów, nie z prawdziwych eksportów (22 grudnia 2026).
 
 Historię z notatek wczytuje się jak kopię (Ustawienia, Dane, Wczytaj kopię): plik JSON z kluczem `workouts`, treningi mają `imp: 1`, więc w historii nie udają czasu trwania.
 

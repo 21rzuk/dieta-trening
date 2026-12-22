@@ -57,10 +57,10 @@ const LATKI = {
     ["/^(OHP|T-)/", "/^(OHP|T-|EZ|Arnold|Bulgarian|French|Pallof|Romanian|Russian)/"],
     ["/^(na|z|ze|w|do|i|o|od|przy|the)$/i", "/^(on|with|to|in|for|at|and|of|from|the|a)$/i"],
     ["toLocaleUpperCase('pl')", "toLocaleUpperCase('en')"]],
-  'core/historia.js': [ // słownik ćwiczeń z obcych plików prowadzi do polskich nazw: tu od razu na angielskie; nazw wpisanych po polsku nie rozpoznaje
+  'core/historia.js': [ // słownik ćwiczeń z obcych plików prowadzi do polskich nazw: tu od razu na angielskie; z nazw po polsku rozpoznaje tylko te z Hevy
     [/import \{ktore\}[^\n]*\n/, ''],
     [/    if\(!o&&\/\[ąć[^\n]*\n/, ''],
-    ["import {zAng} from './cwiczenia-en.js?v=" + VER + "';", "import {enEx,wz} from './jezyk.js?v=" + VER + "';\nimport {zAng as zPl} from './cwiczenia-en.js?v=" + VER + "';\nconst zAng=n=>{const o=zPl(n);return o&&{...o,n:enEx(o.n),alt:o.alt.map(enEx)}};"]],
+    ["import {zAng,zPl} from './cwiczenia-en.js?v=" + VER + "';", "import {enEx,wz} from './jezyk.js?v=" + VER + "';\nimport {zAng as zA,zPl as zP} from './cwiczenia-en.js?v=" + VER + "';\nconst naEn=o=>o&&{...o,n:enEx(o.n),alt:o.alt.map(enEx)},zAng=n=>naEn(zA(n)),zPl=n=>naEn(zP(n));"]],
   'core/nowosci.js': [[/\/\* tylko po polsku[\s\S]*?\/\* koniec polskich \*\/\n/, ''], [",...POLSKIE", '']],
   'ui/albumy.js': [
     ["(w.imp==='Strong'?'ze ':'z ')", "'from '"],

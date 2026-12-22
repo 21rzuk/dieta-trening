@@ -8,6 +8,8 @@ import {label,setTxt} from '../core/plyty.js?v=1.30.0';
 import {albumOf,count} from './albumy.js?v=1.30.0';
 import {pas} from './pas.js?v=1.30.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
+// nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
+export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
 const GO='<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>',PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
 
 /* ---------- który trening ---------- */
@@ -41,7 +43,7 @@ function plakat(x,now,sel){
   const wiersz=e=>{const t=e.t,s=pl(+e.sets||1,'seria','serie','serii');
     return t?`<button class="plr" data-a="prog" data-n="${esc(e.name)}"><span>${esc(label(e.name))}<small>${s} · ${t.why==='nowy'?'nowy ciężar, ile dasz radę':roz(e.name,t)}</small></span><b>${tgso(e.name,t)}</b></button>`
       :`<div class="plr"><span>${esc(label(e.name))}<small>pierwszy raz</small></span><b class="n">${esc(goalTxt(e.sets,e.reps))}</b></div>`};
-  return`<div class="plk"><p class="plt"><i>${tasma(x,now)}</i><span>${cw(x.ex.length)} · ${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12?'dl':''}">${esc(x.name)}</h2>`+
+  return`<div class="plk"><p class="plt"><i>${tasma(x,now)}</i><span>${cw(x.ex.length)} · ${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12||slowo(x.name)>10?'dl':''}">${lam(x.name)}</h2>`+
     (b?`<div class="szb">${sztanga(b.t.w)}<p>${esc(label(b.name))} <b>${nb(kg(b.t.w)+' kg')}</b>${b.t.w>20?' · na stronę '+nb(kg((b.t.w-20)/2)+' kg'):''}</p></div>`:'')+
     `<div class="pls"><button class="btn" data-a="start" data-id="${esc(x.id)}">Start</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Edytuj plan ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div><div class="pll">${E.map(wiersz).join('')}</div></div>`}
 function plakatC(now,min){ // basen albo inne cardio: minuty palcem i jeden zapis

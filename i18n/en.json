@@ -1587,7 +1587,9 @@
   "rekord": "record",
   "rekordy": "records",
   "rekordów": "records",
-  "Tu pojawią się zakończone treningi: co było robione, ile i gdzie padł rekord.": "Finished workouts show up here: what you did, how much, and where you set a record."
+  "Tu pojawią się zakończone treningi: co było robione, ile i gdzie padł rekord.": "Finished workouts show up here: what you did, how much, and where you set a record.",
+  "Najpierw wpisz białko, tłuszcz i węglowodany": "Enter protein, fat and carbs first",
+  "Z makro wychodzi {0} kcal": "Your macros add up to {0} kcal"
  },
  "bez": [
   "kg",

@@ -225,7 +225,7 @@ function naukaT(w){if(!wNau||wNau.id!==w.id||!wNau.L.length)return'';const P=wNa
 const zPlN=w=>w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.p).length,0);
 function restaT(w){const n=zPlN(w),L=n||!wCaly||wCaly.id!==w.id?[]:zPlanu(wCaly);
   return n?`<div class="card tr-dop"><div class="row"><div>Added from the plan: ${pl(n,'set','sets','sets')}<small>They don't raise your target.</small></div><button class="btn ghost" data-a="zPlanuX">Undo</button></div></div>`
-    :L.length?`<button class="btn wide tr-dop" data-a="zPlanu">${zPl(L.length)}<small>${zPlC(L)}</small></button>`:''}
+    :L.length?`<div class="card tr-dop"><div class="row"><div>Not ticked off: ${pl(L.length,'set','sets','sets')}<small>${zPlC(L)}</small></div><button class="btn ghost" data-a="zPlanu" aria-label="${zPl(L.length)}">Add ${L.length}</button></div></div>`:''}
 /* Trening w toku: otwarte jest tylko bieżące ćwiczenie, a jego serie to jeden rząd kafelków. Pozostałe ćwiczenia mają po jednym wierszu.
    Odhacza się w jednym miejscu, na pulpicie (.set.nx), a „Zakończ” stoi pod listą. */
 const serTx=(n,L)=>{const g=[];for(const s of L){const w=num(s.w)>0?(BWX.test(n)?'+':'')+kg(num(s.w)):'',l=g[g.length-1];if(l&&l.w===w)l.r.push(s.r);else g.push({w,r:[s.r]})}
@@ -1049,12 +1049,12 @@ const A={
   exNote(d){const w=active(),e=w.ex[+d.e];sheet('Note: '+e.name,`<p class="cap" style="padding-left:0">It will show up with this exercise in every workout, e.g. seat setting, grip or a technique cue.</p><textarea id="exn" aria-label="Note" rows="3" maxlength="200" placeholder="e.g. seat 4, wide grip">${esc(exNote(e.name))}</textarea><button class="btn wide" style="margin-top:12px" data-a="exNoteSave" data-e="${d.e}">Save</button>`)},
   exNoteSave(d){const w=active(),e=w.ex[+d.e],v=$('#exn').value.trim().slice(0,200),m={...(S.settings.exn||{})};if(v)m[nz(e.name)]=v;else delete m[nz(e.name)];S.settings.exn=m;put('settings','main');close();render();toast(v?'Note saved':'Note deleted')},
   exSwap(d){const w=active(),e=w.ex[+d.e],dn=e.sets.filter(s=>s.done).length;exE=e;exCz='';
-    sheet('Swap: '+e.name,`<p class="cap" style="padding-left:0">${dn?`The sets you've done (${dn}) stay with this exercise and the rest move to the new one.`:'For example when the equipment is taken.'} The goal for the new exercise is calculated from its own history.</p>${exPick('Swap','exSwapSave')}`)},
+    sheet('Swap: '+e.name,`${dn?`<p class="cap" style="padding-left:0">Finished sets (${dn}) stay with this exercise.</p>`:''}${exPick('Swap','exSwapSave')}`)},
   exSwapSave(d){const name=$('#xn').value.trim();if(!name)return toast('Enter the exercise name');const w=active(),i=+d.e,e=w.ex[i];if(!e)return close();
     if(same(name,e.name))return close();const before=JSON.parse(JSON.stringify(w.ex)),dn=e.sets.filter(s=>s.done),n=Math.max(1,e.sets.length-dn.length),reps=exReps(e),l=lastSets(name,w.id);
     const ne=range(reps).hi>0?mkEx(name,n,reps):{name,sets:[...Array(n)].map((_,i)=>{const x=l&&(l[i]||l[l.length-1]);return{w:x?x.w:'',r:x?x.r:'',done:false}})}; // bez zakresu jak przy dodawaniu: serie z ostatniego razu
     if(dn.length){e.sets=dn;w.ex.splice(i+1,0,ne)}else w.ex[i]=ne;
-    put('workouts',w.id);close();render();toast('Swapped for: '+name,()=>{w.ex=before;put('workouts',w.id);render()})},
+    selS={x:ne,s:0};put('workouts',w.id);close();render();nxShow();toast('Swapped for: '+name,()=>{w.ex=before;selS=null;put('workouts',w.id);render()})}, // na dole od razu nowe ćwiczenie, żeby ptaszek nie trafił w inne
   exSave(){const name=$('#xn').value.trim();if(!name)return toast('Enter the exercise name');const w=active(),l=lastSets(name,w.id);
     w.ex.push({name,sets:(l||[{w:'',r:''},{w:'',r:''},{w:'',r:''}]).map(s=>({w:s.w,r:s.r,done:false}))});put('workouts',w.id);close();render()},
   sedz(d){close();sedzOtw(+d.e)},
@@ -1063,7 +1063,7 @@ const A={
     if(m[k])delete m[k];else m[k]=1;S.settings.hold=m;put('settings','main');
     const msg=retarget(e);put('workouts',w.id);close();render();toast((m[k]?'Holding the weight: only reps go up':'The weight goes up by itself again')+msg)},
   finish(){const w=active(),full=JSON.parse(JSON.stringify(w)),L=w.ex.some(e=>e.sets.some(s=>s.done))?[]:zPlanu(w);
-    if(L.length)return sheet('Nothing ticked off',`<button class="btn wide tr-dop" data-a="zPlanuA">${zPl(L.length)}<small>${zPlC(L)}</small></button><button class="btn ghost wide" data-a="zNic">Don't save this workout</button>`);
+    if(L.length)return sheet('Nothing ticked off',`<button class="btn sec2 wide tr-dop" data-a="zPlanuA">${zPl(L.length)}<small>${zPlC(L)}</small></button><button class="btn sec2 wide" style="margin-top:10px" data-a="zNic">Don't save this workout</button>`);
     A.zapisz(w,full)},
   zPlanuA(){close();const w=active();if(w)A.zapisz(w,JSON.parse(JSON.stringify(w)),1)},
   zNic(){close();const w=active();if(w)A.zapisz(w,JSON.parse(JSON.stringify(w)))},

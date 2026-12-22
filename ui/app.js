@@ -229,7 +229,7 @@ function naukaT(w){if(!wNau||wNau.id!==w.id||!wNau.L.length)return'';const P=wNa
 const zPlN=w=>w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.p).length,0);
 function restaT(w){const n=zPlN(w),L=n||!wCaly||wCaly.id!==w.id?[]:zPlanu(wCaly);
   return n?`<div class="card tr-dop"><div class="row"><div>Dopisane z planu: ${pl(n,'seria','serie','serii')}<small>Nie podnoszą celu.</small></div><button class="btn ghost" data-a="zPlanuX">Cofnij</button></div></div>`
-    :L.length?`<button class="btn wide tr-dop" data-a="zPlanu">${zPl(L.length)}<small>${zPlC(L)}</small></button>`:''}
+    :L.length?`<div class="card tr-dop"><div class="row"><div>Nieodhaczone: ${pl(L.length,'seria','serie','serii')}<small>${zPlC(L)}</small></div><button class="btn ghost" data-a="zPlanu" aria-label="${zPl(L.length)}">Dopisz ${L.length}</button></div></div>`:''}
 /* Trening w toku: otwarte jest tylko bieżące ćwiczenie, a jego serie to jeden rząd kafelków. Pozostałe ćwiczenia mają po jednym wierszu.
    Odhacza się w jednym miejscu, na pulpicie (.set.nx), a „Zakończ” stoi pod listą. */
 const serTx=(n,L)=>{const g=[];for(const s of L){const w=num(s.w)>0?(BWX.test(n)?'+':'')+kg(num(s.w)):'',l=g[g.length-1];if(l&&l.w===w)l.r.push(s.r);else g.push({w,r:[s.r]})}
@@ -1249,12 +1249,12 @@ const A={
   exNote(d){const w=active(),e=w.ex[+d.e];sheet('Notatka: '+e.name,`<p class="cap" style="padding-left:0">Pokaże się przy tym ćwiczeniu w każdym treningu, np. ustawienie siedziska, chwyt albo wskazówka do techniki.</p><textarea id="exn" aria-label="Notatka" rows="3" maxlength="200" placeholder="np. siedzisko 4, chwyt szeroki">${esc(exNote(e.name))}</textarea><button class="btn wide" style="margin-top:12px" data-a="exNoteSave" data-e="${d.e}">Zapisz</button>`)},
   exNoteSave(d){const w=active(),e=w.ex[+d.e],v=$('#exn').value.trim().slice(0,200),m={...(S.settings.exn||{})};if(v)m[nz(e.name)]=v;else delete m[nz(e.name)];S.settings.exn=m;put('settings','main');close();render();toast(v?'Notatka zapisana':'Notatka usunięta')},
   exSwap(d){const w=active(),e=w.ex[+d.e],dn=e.sets.filter(s=>s.done).length;exE=e;exCz='';
-    sheet('Zamień: '+e.name,`<p class="cap" style="padding-left:0">${dn?`Zrobione serie (${dn}) zostają przy tym ćwiczeniu, a pozostałe przejdą na nowe.`:'Na przykład gdy sprzęt jest zajęty.'} Cel na nowe ćwiczenie policzy się z jego historii.</p>${exPick('Zamień','exSwapSave')}`)},
+    sheet('Zamień: '+e.name,`${dn?`<p class="cap" style="padding-left:0">Zrobione serie (${dn}) zostają przy tym ćwiczeniu.</p>`:''}${exPick('Zamień','exSwapSave')}`)},
   exSwapSave(d){const name=$('#xn').value.trim();if(!name)return toast('Podaj nazwę ćwiczenia');const w=active(),i=+d.e,e=w.ex[i];if(!e)return close();
     if(same(name,e.name))return close();const before=JSON.parse(JSON.stringify(w.ex)),dn=e.sets.filter(s=>s.done),n=Math.max(1,e.sets.length-dn.length),reps=exReps(e),l=lastSets(name,w.id);
     const ne=range(reps).hi>0?mkEx(name,n,reps):{name,sets:[...Array(n)].map((_,i)=>{const x=l&&(l[i]||l[l.length-1]);return{w:x?x.w:'',r:x?x.r:'',done:false}})}; // bez zakresu jak przy dodawaniu: serie z ostatniego razu
     if(dn.length){e.sets=dn;w.ex.splice(i+1,0,ne)}else w.ex[i]=ne;
-    put('workouts',w.id);close();render();toast('Zamienione na: '+name,()=>{w.ex=before;put('workouts',w.id);render()})},
+    selS={x:ne,s:0};put('workouts',w.id);close();render();nxShow();toast('Zamienione na: '+name,()=>{w.ex=before;selS=null;put('workouts',w.id);render()})}, // na dole od razu nowe ćwiczenie, żeby ptaszek nie trafił w inne
   exSave(){const name=$('#xn').value.trim();if(!name)return toast('Podaj nazwę ćwiczenia');const w=active(),l=lastSets(name,w.id);
     w.ex.push({name,sets:(l||[{w:'',r:''},{w:'',r:''},{w:'',r:''}]).map(s=>({w:s.w,r:s.r,done:false}))});put('workouts',w.id);close();render()},
   sedz(d){close();sedzOtw(+d.e)},
@@ -1263,7 +1263,7 @@ const A={
     if(m[k])delete m[k];else m[k]=1;S.settings.hold=m;put('settings','main');
     const msg=retarget(e);put('workouts',w.id);close();render();toast((m[k]?'Trzymasz ciężar: rosną tylko powtórzenia':'Ciężar znowu rośnie sam')+msg)},
   finish(){const w=active(),full=JSON.parse(JSON.stringify(w)),L=w.ex.some(e=>e.sets.some(s=>s.done))?[]:zPlanu(w);
-    if(L.length)return sheet('Nic nie odhaczone',`<button class="btn wide tr-dop" data-a="zPlanuA">${zPl(L.length)}<small>${zPlC(L)}</small></button><button class="btn ghost wide" data-a="zNic">Nie zapisuj treningu</button>`);
+    if(L.length)return sheet('Nic nie odhaczone',`<button class="btn sec2 wide tr-dop" data-a="zPlanuA">${zPl(L.length)}<small>${zPlC(L)}</small></button><button class="btn sec2 wide" style="margin-top:10px" data-a="zNic">Nie zapisuj treningu</button>`);
     A.zapisz(w,full)},
   zPlanuA(){close();const w=active();if(w)A.zapisz(w,JSON.parse(JSON.stringify(w)),1)},
   zNic(){close();const w=active();if(w)A.zapisz(w,JSON.parse(JSON.stringify(w)))},

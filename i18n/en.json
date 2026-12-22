@@ -1873,7 +1873,10 @@
   "Zostaje jak było": "Kept as it was",
   ". Wynik wpisuje do treningu.": ". It logs the result in your workout.",
   "Próbna wersja, „Pokaż” ją włącza. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.": "Trial version, “Show” turns it on. Prop up your phone and do a set. It counts by itself, ignores half reps and logs the result.",
-  "W treningu › ⋯ przy ćwiczeniu": "During a workout › ⋯ next to the exercise"
+  "W treningu › ⋯ przy ćwiczeniu": "During a workout › ⋯ next to the exercise",
+  "Nieodhaczone: {0}": "Not ticked off: {0}",
+  "Dopisz {0}": "Add {0}",
+  "Zrobione serie ({0}) zostają przy tym ćwiczeniu.": "Finished sets ({0}) stay with this exercise."
  },
  "bez": [
   "Good Lood",

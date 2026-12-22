@@ -14,12 +14,12 @@ const VER = rd('ui/app.js').match(/const VER='([\d.]+)'/)[1], stamp = (rd('i18n/
 const out = {}, miss = [], used = new Set();
 const die = m => { console.error(m); process.exit(1); };
 
-// Czytnik paragonów, posiłek i plan jednym zdaniem, „Z lodówki” i lista zakupów znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
-// Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych.
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js'];
+// Paragon, posiłek i plan jednym zdaniem, „Z lodówki” i lista zakupów znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
+// Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych, i czytnik zdjęć, bo etykiety czyta w każdym języku (core/etykieta.js).
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js'];
 
-// Kod bez tekstów na ekran, kopiowany bez zmian: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu.
-const KOPIA = ['core/cwiczenia-en.js'];
+// Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta i czytnik zdjęć.
+const KOPIA = ['core/cwiczenia-en.js', 'core/etykieta.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js'];
 
 // Miejsca, w których angielska wersja działa inaczej niż polska. Każde musi wystąpić w kodzie dokładnie raz (albo tyle razy, ile podano).
 const LATKI = {
@@ -59,6 +59,7 @@ const LATKI = {
   'ui/okladki.js': [
     ["const url = f => new URL('../fonts/'", "import {wz} from '../core/jezyk.js?v=" + VER + "';\nconst url = f => new URL('../" + PRE + "fonts/'"],
     ["/^Podciąganie/.test(a.sub", "/^Pull-up/.test(a.sub"]],
+  'platform/paragon-zdjecie.js': [["'../vendor/paragon/'", "'../" + PRE + "vendor/paragon/'"]],
   'ui/tasma.js': [["/nog/i.test(type)", "/leg|nog/i.test(type)"]], // rodzaj treningu z nazwy: „Legs”
   'ui/app.js': [
     // plan z tekstu zna tylko polskie nazwy ćwiczeń: „Nowy plan” od razu otwiera edytor
@@ -69,9 +70,8 @@ const LATKI = {
     ["(x==='Strong'?'ze ':'z ')", "'from '"],
     [/  zpNew\(\)\{[\s\S]*?(?=  hsNew\(\))/, ''],
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
-    // bez czytnika paragonów, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
+    // bez paragonu, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,termin} from", "import {kid,kupLista,kupione} from"],
-    [/import \{MB,czytajZdjecie[^\n]*\n/, ''],
     [/import \{indeks,posilek,zdanie\}[^\n]*\n/, ''],
     [/import \{lodowka,opis\}[^\n]*\n/, ''],
     [/import \{SEK,bialko[^\n]*\n/, ''],
@@ -84,13 +84,13 @@ const LATKI = {
     [/      \(lod\.m===mi[^\n]*\n/, ''],
     [/\/\/ Propozycje z kupionych rzeczy[^\n]*\nlet lodL=[^\n]*\nfunction lodNow[^\n]*\n/, ''],
     [/  zLod\(d\)\{[\s\S]*?(?=  swapTo\(d\))/, ''], // razem z akcjami listy zakupów
-    [/  \['onnxruntime-web, MIT'[^\n]*\n/, ''],
     [/const kandZ=[^\n]*\n/, ''],
-    [/const skanTab=[^\n]*\n/, "const skanTab=()=>'';\n"],
+    ["['paragon','Paragon'],", ''],
     [/function zdBox\(raw\)[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'';\n"],
-    [/\/\* -+ paragon: [\s\S]*?(?=const aiCfg=)/, 'const par=null;\n'],
+    [/\/\* -+ paragon: [\s\S]*?(?=\/\* -+ własny produkt ze zdjęcia etykiety)/, 'const par=null;\n'],
     ["if(parItem&&!edit)return parPick(f);", ""],
-    [/  skan\(d\)\{[\s\S]*?(?=  kupAll\(\))/, '  skan(){A.scan()},\n'],
+    [/    lsSet\('fit\.skan',k\);loadDB\(\);[\s\S]*?(?=  parFoto\(\))/, '    A.scan()},\n'],
+    [/  parBack\(\)\{[\s\S]*?(?=  kupAll\(\))/, ''],
     ["if(parItem)return parPick(f);", ""],
     [/  zdDel\(d\)\{[\s\S]*?(?=  fav\(d,el\))/, ''],
     ["if(!parItem&&!swapItem)lsSet('fit.skan','kod');", ""],
@@ -180,7 +180,7 @@ function sw(s) {
 
 (async () => {
   const mods = ['core', 'platform', 'ui'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.js')).map(f => d + '/' + f));
-  for (const f of mods) if (!POMIN.includes(f)) out[f === 'ui/app.js' ? 'ui/app-en.js' : f] = KOPIA.includes(f) ? rd(f) : kod(f, rd(f));
+  for (const f of mods) if (!POMIN.includes(f)) out[f === 'ui/app.js' ? 'ui/app-en.js' : f] = KOPIA.includes(f) ? latki(f, rd(f)) : kod(f, rd(f));
   out['core/jezyk.js'] = rd('i18n/jezyk.en.js').replace('?v=0.0.0', '?v=' + VER);
   out['index.html'] = html(rd('index.html'));
   out['sw.js'] = sw(rd('sw.js'));

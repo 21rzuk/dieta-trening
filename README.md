@@ -17,6 +17,7 @@ Dane na zrzutach są zmyślone.
 - Ok. 38 tys. produktów z polskich sklepów w telefonie, do tego podstawowe produkty i ok. 150 domowych dań. Szukanie wybacza literówki.
 - Cały posiłek jednym zdaniem, skaner kodów kreskowych, „Jak wczoraj” jednym stuknięciem.
 - Paragon ze zdjęcia: aplikacja czyta go w telefonie, a kupione rzeczy podpowiada przy dodawaniu posiłku.
+- Produktu nie ma w bazie? Zdjęcie tabeli z etykiety, a kalorie i makro przepisują się same.
 - Cel kalorii i białka policzony ze wzoru albo własny. Można też nie liczyć kalorii wcale.
 
 **Trening**
@@ -96,6 +97,7 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem), `plan-zdanie.js` (plan treningowy ze zdania albo notatek), `lodowka.js` (posiłek z kupionych rzeczy), `zakupy.js` (lista zakupów), `dania.js` i `podstawowe.js` (dania domowe i produkty z USDA, składane przez `tools/`), `jezyk.js` (język wersji) |
 | `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne); `paragon-zdjecie.js` i `paragon-watek.js`: czytanie zdjęcia paragonu w telefonie |
 | `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`); `pas.js`: liczba przesuwana palcem w bok (gramy, waga, minuty); `przesun.js`: produkt na liście dnia przesuwany jak mail (w lewo usuń, w prawo podwój) |
+| `core/etykieta.js` | Własny produkt ze zdjęcia etykiety: z kawałków tekstu odczytanych przez `platform/paragon-zdjecie.js` wybiera kcal, białko, tłuszcz i węglowodany na 100 g oraz porcję z opakowania. Decyduje najniższa kara: wiersz, kolumna, nagłówek „100 g”, kolejność wierszy i rachunek kalorii z makro. Niepewne liczby są zaznaczone na ekranie. Test: `tests/etykieta.js` |
 | `core/plyty.js`, `ui/albumy.js`, `ui/okladki.js`, `ui/tasma.js` | Treningi jako płyty: tytuły i numery z historii (`plyty.js`), kafle w Historii i okładka z „Graj” (`albumy.js`), rysowanie okładek (`okladki.js`, wczytywane przy pierwszej okładce) i utwór cięty z bitu według serii i powtórzeń (`tasma.js` z `bit11.mp3`, dopiero po „Graj”). Test: `tests/plyty.js` |
 | `polityka.html` | Polityka prywatności (szkic z polami do uzupełnienia), pokazywana w Ustawieniach, w sekcji O aplikacji; ten sam adres posłuży dla App Store |
 | `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
@@ -123,7 +125,7 @@ Ten sam produkt dodany do posiłku kilka razy (te same gramy) stoi w liście jak
 
 ## Paragon i „Kupione ostatnio”
 
-„Skanuj kod lub paragon” w Dodaj ma dwie zakładki i pamięta ostatnią (`fit.skan`). Paragon to zdjęcie albo wklejony tekst, np. skopiowany ze zdjęcia w iPhonie; nazwy i ceny mogą przyjść w osobnych blokach. Aplikacja wyciąga z niego nazwy, rozwija skróty z kas i dopasowuje do produktów z telefonu (`core/paragon.js`; całe nazwy z kas, których skróty nie wystarczają, są w `core/paragon-nazwy.js`), a ekran „Sprawdź zakupy” dzieli je na „Do sprawdzenia”, „Rozpoznane” i „Pominięte” (chemia, kosmetyki). Stuknięcie w wiersz pokazuje do trzech propozycji, „Szukaj” (zwykłe okno Dodaj, `parItem`) i „Pomiń”. Zamknięte sprawdzanie zostaje do powrotu, dopóki aplikacja jest otwarta.
+„Skanuj kod, paragon, etykietę” w Dodaj ma trzy zakładki i pamięta, czy ostatnio był kod, czy paragon (`fit.skan`). Paragon to zdjęcie albo wklejony tekst, np. skopiowany ze zdjęcia w iPhonie; nazwy i ceny mogą przyjść w osobnych blokach. Aplikacja wyciąga z niego nazwy, rozwija skróty z kas i dopasowuje do produktów z telefonu (`core/paragon.js`; całe nazwy z kas, których skróty nie wystarczają, są w `core/paragon-nazwy.js`), a ekran „Sprawdź zakupy” dzieli je na „Do sprawdzenia”, „Rozpoznane” i „Pominięte” (chemia, kosmetyki). Stuknięcie w wiersz pokazuje do trzech propozycji, „Szukaj” (zwykłe okno Dodaj, `parItem`) i „Pomiń”. Zamknięte sprawdzanie zostaje do powrotu, dopóki aplikacja jest otwarta.
 
 Zdjęcie czyta `platform/paragon-zdjecie.js` w całości w telefonie: modele PaddleOCR przez onnxruntime-web w osobnym wątku (`platform/paragon-watek.js`), najpierw linie tekstu, potem litery w każdej linii. Pliki z `vendor/paragon/` (ok. 25 MB) pobierają się przy pierwszym zdjęciu i zostają w pamięci service workera. Wątek ma limit pamięci 1 GB i przy odmowie próbuje mniej, bo Safari na iPhonie potrafi odmówić domyślnym 4 GB; po minucie bez zdjęć się wyłącza. `fit.ocr` zostaje w localStorage, gdy aplikacja padnie w trakcie czytania, i następnym razem podpowiada wklejenie tekstu.
 
@@ -132,6 +134,12 @@ Zatwierdzone rzeczy trafiają na górę Dodaj jako „Kupione ostatnio”, z plu
 „Z lodówki” (`core/lodowka.js`) układa z kupionych rzeczy najbliższy posiłek dnia: wiersz przerywaną linią, jedno stuknięcie wpisuje całość, gramy poprawia się potem palcem na liście. Są najwyżej dwie propozycje, a gdy posiłek ma „Jak wczoraj”, jedna. Każda rzecz ma rolę i porcję najmniejszą, zwykłą i największą (`POR`; własna porcja z ostatniego razu wygrywa), zestawy są w `WZORY`, a gramy dobiera `dobierz` tak, żeby zbliżyć dzień do pasma kalorii i widełek białka, nigdy nie wychodząc ponad pasmo. Bez celu kalorii są same zwykłe porcje i nie ma propozycji przekąski. Zakupy z paragonu nie mają ilości, więc świeże mięso, ryba i gotowe danie przestają być proponowane po dwóch wpisach od zakupu. Rzeczy z listy zakupów mają ilość (`q`, w gramach, tylko do liczenia), więc znikają, gdy się skończą. W ciąży odpadają rzeczy, których się wtedy unika (`CIAZA`).
 
 Lista zakupów (`core/zakupy.js`, `S.lista`) powstaje jednym stuknięciem z 28 dni dziennika (od 4 dni wpisów, nowsze ważą więcej). Ugotowane rzeczy zamienia na surowe (`SUROWE`), a gramy na kubki, sztuki i opakowania (`OPAK`). Odhaczone w sklepie od razu jest w „Kupione ostatnio”, więc paragon nie jest potrzebny; odznaczenie oddaje poprzedni zakup. Rzeczy z szafki trafiają do „Sprawdź w domu”, słodycze do „Zachcianki”. Najwyżej dwie propozycje: białko do celu (nabiał albo tofu, tylko gdy ktoś je jada) i zamiana mięsa na podobne w promocji.
+
+## Własny produkt ze zdjęcia etykiety
+
+Zdjęcie tabeli wartości odżywczych można zrobić z trzech miejsc: „Własny produkt”, zakładka „Etykieta” w „Skanuj” i ekran nieznanego kodu (wtedy produkt zapisuje się z kodem i następny skan go znajduje). Czyta je ten sam czytnik co paragon, ale `kawalki()` oddaje kawałki tekstu z położeniem, a gdy wynik jest niepewny, czyta drugi raz sam wycinek z tabelą. Liczby na 100 g wybiera `core/etykieta.js`. Na ekranie są obok wycinka ze zdjęcia, w kolejności z etykiety; te, których czytnik nie jest pewny, mają znaczek „sprawdź”. Porcja jest z opakowania, a gdy jej tam nie ma, z nazwy (`regula` w `core/miary.js`).
+
+Etykiety z USA („Nutrition Facts”) podają wartości na porcję, więc na razie nie są czytane: lepiej nic niż liczby kilka razy za małe.
 
 ## Baza produktów
 
@@ -268,6 +276,7 @@ node tests/uwagi.js light
 node tests/sztuki.js light
 node tests/paragon.js light
 node tests/paragon-zdjecie.js
+node tests/etykieta.js light
 node tests/powitanie.js light
 node tests/zapis.js
 node tests/cele.js
@@ -352,6 +361,6 @@ Polski kod jest jedynym źródłem. `node tools/en.js` składa z niego kompletn�
 
 - Obie wersje czytają ten sam zapis (`fit.v1`). Nazwy z naszych list (ćwiczenia, plany, produkty) zamieniają się w danych przy przejściu na drugi język i wracają bez zmian (`i18n/jezyk.en.js`); nazwy wpisane ręcznie zostają. Zmiana języka: Ustawienia → O aplikacji.
 - Produkty do wyszukiwarki: `i18n/products-en.txt`, 40 tys. najczęściej skanowanych z Wielkiej Brytanii, USA, Irlandii, Kanady, Australii i Nowej Zelandii (Open Food Facts, ODbL; `tools/off_filter_en.py`).
-- Bez promocji z gazetek, czytnika paragonów, posiłku i planu jednym zdaniem, „Z lodówki” i listy zakupów: te znają tylko polskie nazwy (`POMIN` i `LATKI` w `tools/en.js`). „Kupione ostatnio” zostaje, bo zakupy dodane po polsku są we wspólnych danych. Polityka prywatności na razie po polsku. Jednostki: kg i g.
+- Bez promocji z gazetek, paragonu, posiłku i planu jednym zdaniem, „Z lodówki” i listy zakupów: te znają tylko polskie nazwy (`POMIN` i `LATKI` w `tools/en.js`). „Kupione ostatnio” zostaje, bo zakupy dodane po polsku są we wspólnych danych, a czytnik zdjęć został dla etykiet. Polityka prywatności na razie po polsku. Jednostki: kg i g.
 - Płyty: tytuły i zdania są w słowniku, a reguły liczą się na polskim odpowiedniku nazwy ćwiczenia, więc ten sam trening daje po angielsku tę samą płytę (`node tests/en-dane.js -v` wypisuje tytuły obok siebie).
 - Testy: `node tests/en-dane.js` (silnik i zamiana nazw), `node tests/en-ekrany.js` (wszystkie ekrany, zmiana języka, bez internetu).

@@ -24,7 +24,7 @@ const SEED={savedAt:Date.now(),settings:{kcal:2300,p:160,f:75,c:240,band:[2185,2
 const AKT={...SEED,workouts:{...workouts,akt:{id:'akt',date:D(0),name:'Push',start:Date.now()-9e5,ex:[{name:'Wyciskanie sztangi na ławce',goal:'4 × 5–8',reps:'5-8',note:'Cel na dziś: 75 kg × 5, komplet powtórzeń, więc więcej kilogramów',tw:75,tr:5,why:'ciezar',sets:[{w:'75',r:5,done:true,t:Date.now()-3e5},{w:'75',r:5,done:false},{w:'75',r:5,done:false}]},{name:'Wznosy bokiem',goal:'3 × 12–15',reps:'12-15',sets:[{w:'',r:12,done:false}]}]}}};
 const NOWY={savedAt:0,settings:{},days:{},foods:{},routines:{},workouts:{},favs:{}};
 // nie naciskamy: usuwanie wszystkiego, zmiana języka, zamykanie, aparat i pliki
-const NIE=/^(wipe|lang|close|upNow|scan|exp|share|copy)/;
+const NIE=/^(wipe|lang|close|upNow|scan|exp|share|copy|parFoto)/;
 (async()=>{
 const scheme=process.argv[2]||'light',b=await chromium.launch({...(CHROME?{executablePath:CHROME}:{}),args:['--no-sandbox']}),errs=[],zle=new Map,byl=new Set;let nEkr=0;
 const mkp=async(seed,o={})=>{const ctx=await b.newContext({viewport:{width:390,height:844},colorScheme:scheme,hasTouch:true,locale:'en-US',serviceWorkers:o.sw?'allow':'block'});
@@ -68,7 +68,7 @@ async function plyty(){const p=await mkp(SEED,{n:'płyty'}),zly=[];p.on('respons
   await p.locator('[data-a=add][data-m="1"]').first().click();await p.waitForTimeout(1200);let t=await p.textContent('#sheet');
   ok(/Bought recently/.test(t)&&/Salmon/.test(t)&&!/receipt|paragon/i.test(t),'kupione rzeczy po angielsku, bez paragonu');
   await p.fill('#q','two eggs and 200 g of rice');await p.waitForTimeout(400);ok(!await p.$('#zdl'),'bez rozpoznawania posiłku ze zdania');
-  await p.locator('#sheet [data-a=skan]').click();await p.waitForTimeout(400);t=await p.textContent('#sheet');ok(/barcode/i.test(t)&&!/receipt|paragon/i.test(t)&&await p.$('#code'),'„Scan barcode” otwiera sam czytnik kodów');await scan(p,'skaner');
+  await p.locator('#sheet [data-a=skan]').click();await p.waitForTimeout(400);t=await p.textContent('#sheet');ok(/barcode/i.test(t)&&!/receipt|paragon/i.test(t)&&await p.$('#code'),'„Scan barcode or label” zaczyna od kodu, bez paragonu');await scan(p,'skaner');
   await p.locator('#sheet [data-a=close]').first().click();await p.locator('#nav button').nth(1).click();await p.waitForTimeout(900);
   ok(await p.$$eval('.alb canvas',e=>e.length)>=3,'okładki w Historii');await p.locator('.alb[aria-label]').first().click();await p.waitForTimeout(500);t=await p.textContent('#sheet .lp');ok(/Album \d+/.test(t),'płyta: '+t.slice(0,110));await scan(p,'płyta');
   await p.locator('#sheet [data-a=grajP]').click();await p.waitForFunction(()=>document.querySelector('.ses .on'),null,{timeout:30000}).then(()=>ok(true,'utwór gra, serie się podświetlają')).catch(()=>ok(false,'utwór nie gra'));await scan(p,'płyta gra');

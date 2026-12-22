@@ -94,6 +94,9 @@ await p.reload();await p.waitForTimeout(600);
 await p.locator('[data-a=editItem]',{hasText:'Cukier'}).click();await p.waitForSelector('#sheet .swap');
 ok((await p.locator('#sheet .swap .chips button').allInnerTexts()).join(',')==='Szukaj innego','produkt bez grupy (cukier): tylko „Szukaj innego”');
 await tap('[data-a=close]');
+// 7. krótkie nazwy na karcie: przyimek ani sam przymiotnik nie zostaje na końcu
+{const X=await p.evaluate(async()=>{const{krotka}=await import(new URL('ui/karta.js',location.href)),{BASE}=await import(new URL('core/foods.js',location.href));return{zle:BASE.flatMap(f=>[2,3].map(n=>krotka(f.name,n))).filter(x=>!x||/ (z|ze|na|w|we|po|de|do|bez|od|pod|dla|typu)$/.test(x)),L:[['Ryba po grecku',2],['Fasolka po bretońsku z kiełbasą',3],['Kotlet de volaille',2],['Mleko bez laktozy 2%',2],['Frytki do pieczenia (placki tarte) mrożone',2],['Grzane wino',3],['Biała kiełbasa (bratwurst) pieczona',3],['Czerwone porzeczki',3],['Pierś z kurczaka pieczona',3],['Masło orzechowe',3]].map(a=>krotka(...a)).join(', ')}});
+ ok(!X.zle.length,'żadna krótka nazwa nie kończy się przyimkiem '+X.zle.slice(0,5));ok(X.L==='Ryba po grecku, Fasolka po bretońsku, Kotlet de volaille, Mleko, Frytki, Grzane wino, Biała kiełbasa, Czerwone porzeczki, Kurczak, Masło orzechowe',X.L)}
 ok(!errs.length,'brak błędów w konsoli'+(errs.length?': '+errs.join(' | '):''));
 console.log(fails?`${fails} FAILED`:'ALL PASSED');await b.close();process.exit(fails?1:0);
 })().catch(e=>{console.log('CRASH',e.message);process.exit(2)});

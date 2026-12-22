@@ -6,11 +6,11 @@ module.exports=()=>{
   try{new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(e.name==='click')T.wolne.push(Math.round(e.processingEnd-e.startTime))})).observe({type:'event',durationThreshold:200})}catch(e){} // bez czekania na narysowanie klatki, bo na komputerze testowym rysuje procesor, a nie karta graficzna
   const txt=el=>(el.getAttribute('aria-label')||el.innerText||el.value||el.placeholder||'').replace(/\s+/g,' ').trim();
   const vis=el=>{const r=el.getBoundingClientRect(),c=getComputedStyle(el);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>.05};
-  const root=()=>sheetOn()?$('#sheet'):document.body;
+  const root=()=>$('#sdz')||(sheetOn()?$('#sheet'):document.body); // #sdz: ekran Sędziego przykrywa wszystko
   const ACT='button,[data-a],a[href],select,input,textarea,summary,.rg';
   const list=()=>[...root().querySelectorAll(ACT)].filter(el=>!el.disabled&&vis(el)&&!(el.type==='range')&&!(el.closest('#toast')&&!$('#toast').classList.contains('on')));
   const sig=el=>el.dataset.a?`[${el.dataset.a}]`:el.id?'#'+el.id:el.dataset.f?`[seria ${el.dataset.f}]`:el.tagName.toLowerCase()+(typeof el.className==='string'&&el.className?'.'+el.className.trim().split(/\s+/)[0]:'');
-  T.ekran=()=>{const h=$('#sheet .top h2');if(sheetOn())return'Arkusz: '+((h&&h.textContent.split(':')[0].trim())||($('#sheet .wel')?'Powitanie':'bez tytułu'));
+  T.ekran=()=>{const h=$('#sheet .top h2');if($('#sdz'))return'Sędzia';if(sheetOn())return'Arkusz: '+((h&&h.textContent.split(':')[0].trim())||($('#sheet .wel')?'Powitanie':'bez tytułu'));
     const t=$('#nav [aria-current=true]');return(t?t.textContent.trim():'?')+(document.querySelector('.set')?' (w trakcie)':'')};
   T.lista=()=>list().map((el,i)=>({i,a:el.dataset.a||'',s:el.dataset.s||'',tag:el.tagName,type:el.type||'',id:el.id||'',f:el.dataset.f||'',mode:el.inputMode||'',ro:!!el.readOnly,sig:sig(el),txt:txt(el).slice(0,60),
     on:el.getAttribute('aria-pressed')==='true'||el.getAttribute('aria-current')==='true',ext:el.tagName==='A'}));
@@ -27,7 +27,7 @@ module.exports=()=>{
     const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,zaslania}};
   // „mniej” przy najmniejszej wartości nic nie robi i to jest w porządku: poznać to po tym, że „więcej” działa (stan wraca na miejsce)
   T.naGranicy=()=>{const e=T.ruszona,s=e&&e.isConnected&&e.dataset.a==='nstep'&&e.dataset,o=s&&document.querySelector(`[data-a=nstep][data-t="${s.t}"][data-n="${-s.n}"]`),i=s&&$('#'+s.t);if(!o||!i)return false;const v=i.value;o.click();const ok=i.value!==v;if(ok)e.click();return ok};
-  T.odcisk=()=>[$('#v').innerHTML,$('#sheet').innerHTML,$('#rest').className+$('#rest').hidden,sheetOn(),T.toasts,scrollY>>3,$('#sheet').scrollTop>>3,document.activeElement&&sig(document.activeElement),
+  T.odcisk=()=>[($('#sdz')||'').innerHTML,$('#v').innerHTML,$('#sheet').innerHTML,$('#rest').className+$('#rest').hidden,sheetOn(),T.toasts,scrollY>>3,$('#sheet').scrollTop>>3,document.activeElement&&sig(document.activeElement),
     [...document.querySelectorAll('input,select,textarea')].map(e=>e.value).join('|'),[...document.querySelectorAll('details')].map(d=>d.open).join(),localStorage['fit.rest'],localStorage['fit.v1']&&localStorage['fit.v1'].replace(/"savedAt":\d+/,'')].join('¦');
   T.toast=()=>({n:T.toasts,on:$('#toast').classList.contains('on'),txt:$('#toast span').textContent,cofnij:!$('#toast button').hidden});
   T.zlyTekst=()=>{const w=document.createTreeWalker(root(),NodeFilter.SHOW_TEXT),out=[];while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(!p||p.closest('script,style,option,.lic')||!vis(p))continue;

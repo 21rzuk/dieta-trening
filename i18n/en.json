@@ -1866,7 +1866,20 @@
   "Na początek dobrze jest między {0} a {1}.": "To start with, anywhere from {0} to {1} is good.",
   "Przesuń liczbę palcem w bok albo stuknij i wpisz.": "Slide the number sideways, or tap and type.",
   "{0}Zapisz {1}": "{0}Log {1}",
-  "aria-label=\"Cel w kcal dziennie\"": "aria-label=\"Goal in kcal a day\""
+  "aria-label=\"Cel w kcal dziennie\"": "aria-label=\"Goal in kcal a day\"",
+  "cel (np. schudnąć)": "goal (e.g. lose fat)",
+  "W treningu › nazwa ćwiczenia": "In a workout › the exercise name",
+  "Przerwa jak Twoja": "Rest now matches yours",
+  "Ciężar rośnie jak Twój": "Weight steps now match yours",
+  "{0}: co {1}~kg, było co {2}": "{0}: by {1}~kg, was {2}",
+  "Sędzia (próba)": "The Ref (trial)",
+  "Zostaje jak było": "Kept as it was",
+  ". Wynik wpisuje do treningu.": ". It logs the result in your workout.",
+  "Próbna wersja, „Pokaż” ją włącza. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.": "Trial version, “Show” turns it on. Prop up your phone and do a set. It counts by itself, ignores half reps and logs the result.",
+  "W treningu › ⋯ przy ćwiczeniu": "During a workout › ⋯ next to the exercise",
+  "Nieodhaczone: {0}": "Not ticked off: {0}",
+  "Dopisz {0}": "Add {0}",
+  "Zrobione serie ({0}) zostają przy tym ćwiczeniu.": "Finished sets ({0}) stay with this exercise."
  },
  "bez": [
   "Good Lood",
@@ -2013,7 +2026,14 @@
   "McDonald's"
  ],
  "kod": [
+  ".wh[data-w={0}]",
+  ".set.nx.pis>input[data-f]",
   "class=\"skl\"",
+  "kol",
+  "pas-n.gr",
+  "[inert]",
+  "fit.pas",
+  "animationend",
   "kk",
   "#kk",
   "data-z=\"lod\"",
@@ -2992,7 +3012,9 @@
   "age",
   "fit.pas",
   ".zpr",
-  "class=\"z0\""
+  "class=\"z0\"",
+  "rx",
+  "stp"
  ],
  "porcje": {
   "szklanka": "cup",

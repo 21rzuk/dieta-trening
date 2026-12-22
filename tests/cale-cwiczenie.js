@@ -1,4 +1,4 @@
-// Test: podwójny ptaszek nad seriami (całe ćwiczenie jednym stuknięciem), ekran, który nie gaśnie w trakcie serii po przerwie, i poprawka zrobionej serii,
+// Test: podwójny ptaszek nad seriami (całe ćwiczenie jednym stuknięciem), ekran, który nie gaśnie w trakcie treningu, i poprawka zrobionej serii,
 // która nie rusza trwającej przerwy. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/cale-cwiczenie.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
@@ -36,10 +36,11 @@ await p.locator('#sheet [data-a=tickNo]').tap();await wait();ok(await done(1)===
 await all(1);await p.locator('#sheet [data-a=tickOk]').tap();await wait();ok(await done(1)==='111'&&!await open(),'„Tak, zapisz”: jedno pytanie, wszystkie serie zapisane');
 await set('w',2,0,'12,5');await all(2);ok(await done(2)==='111'&&(await toast()).startsWith('Nowy rekord!'),'rekord w pierwszej z równych serii też jest ogłoszony');
 await p.evaluate(()=>{wl.length=0});
-// ekran: blokada wygaszania trwa przez przerwę i 3 minuty po niej
+// ekran: nie gaśnie przez cały trening, a puszcza dopiero kwadrans po przerwie bez dotyku (zostawiony telefon)
 await one(3,0).catch(()=>{});await set('r',3,0,'6');await set('w',3,0,'100');if(await done(3)==='000')await one(3,0);const t0=await p.evaluate(()=>Date.now()),end=await p.evaluate(()=>+localStorage['fit.rest']);
 await p.clock.runFor(end-t0+6e4);ok(await p.evaluate(()=>!wl.some(x=>x[0]==='off')),'minutę po przerwie ekran nadal świeci (trwa seria)');
-await p.clock.runFor(13e4);const off=await p.evaluate(()=>(wl.find(x=>x[0]==='off')||[])[1]);ok(off-end>=179e3&&off-end<=183e3,`potem blokada puszcza: ${Math.round((off-end)/1000)} s po przerwie`);
+await p.clock.runFor(6e5);ok(await p.evaluate(()=>!wl.some(x=>x[0]==='off')),'i jedenaście minut po niej też (ktoś czeka na sprzęt)');
+await p.clock.runFor(3e5);const off=await p.evaluate(()=>(wl.find(x=>x[0]==='off')||[])[1]);ok(off-end>=899e3&&off-end<=903e3,`zostawiony telefon: blokada puszcza ${Math.round((off-end)/1000)} s po przerwie`);
 // poprawka zrobionej serii: przerwa, która już leci, zostaje
 const rest=()=>p.evaluate(()=>+localStorage['fit.rest']),s3=async i=>(await act()).ex[3].sets[i],nx=()=>p.evaluate(()=>{const r=document.querySelectorAll('.set.nx');return r.length===1?r[0].dataset.e+':'+r[0].dataset.s:'brak'});
 await set('w',3,1,'100');await set('r',3,1,'6');await one(3,1);const r1=await rest(),t1=(await s3(1)).t;await p.clock.runFor(2e4);

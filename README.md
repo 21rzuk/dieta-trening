@@ -4,7 +4,7 @@ Dieta i trening w jednej prostej aplikacji na telefon. Liczysz kalorie i białko
 
 **[Otwórz Szlif](https://21rzuk.github.io/dieta-trening/)** · [English version](https://21rzuk.github.io/dieta-trening/en/)
 
-| Dieta | Trening | Postęp |
+| Dieta | Trening | Kalendarz |
 | :---: | :---: | :---: |
 | <img src="docs/dieta.png" width="250" alt="Dzień w Diecie: ile kalorii brakuje do celu, białko i lista posiłków"> | <img src="docs/trening.png" width="250" alt="Trening: cel na dziś, serie z kilogramami i powtórzeniami, licznik przerwy"> | <img src="docs/postep.png" width="250" alt="Postęp: kalendarz regularności i wykres wagi"> |
 
@@ -28,9 +28,9 @@ Dane na zrzutach są zmyślone.
 - Sędzia (próbna wersja, w menu ćwiczenia): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
 - Basen i cardio, rekordy, a po treningu okładka płyty z Twoich serii.
 
-**Postęp**
+**Kalendarz** (data na górze Diety)
 
-- Wykres wagi i kalendarz regularności.
+- Kalendarz regularności i wykres wagi.
 
 ## Instalacja na iPhonie
 
@@ -119,9 +119,15 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 
 Moduły importują się nawzajem z tym samym `?v=WERSJA` w adresie, więc telefon nigdy nie złoży aplikacji z nowych i starych plików, a `sw.js` trzyma w pamięci tylko bieżącą wersję. Rdzeń nie dotyka strony (bez `document`), dlatego testy silnika i narzędzia w `tools/` ładują go wprost w Node. W `ui/app.js` są widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, makro ze zdjęcia lub opisu (`aiAsk`), baza online, skaner, edytor planu i akcje (`A`).
 
-## Pasek „dziś” nad posiłkami
+## Pulpit Diety i limit rzeczy na ekranie
 
-Nad posiłkami stoi najwyżej jeden pasek (`pasek` w `ui/app.js`): waga, trening na dziś albo do nadrobienia, zwyczajowy basen i niedokończone zakupy obok siebie. Ptaszek zapisuje liczbę taką, jaka jest, palec w bok ją zmienia, a załatwiona rzecz znika. Gdy nie ma nic do zrobienia, nie ma też paska. W święta to miejsce bierze pierwsza rzecz z kolejki: pytanie „Co było na talerzu?”, karta skoku wagi, pasek, na końcu cichy wiersz stołu; reszta stoi w tej kolejności pod posiłkami. Nowa rzecz na dziś dochodzi do paska, a nie jako kolejna karta. Przypomnienie o kopii, propozycja listy zakupów i promocje są pod posiłkami, a zakupy i promocje w jednej sekcji (`zakSek`). Układ pilnuje `tests/pasek.js`.
+Każdy ekran ma trzy strefy: u góry stan dnia, w środku to, co już wpisane, a na dole, pod kciukiem, czarny pulpit z jedną rzeczą do zrobienia (`dietaP` w `ui/app.js`, w Treningu `ui/trening.js`). Pod nią są zakładki: waga i cztery posiłki. Pulpit sam wybiera pierwszą: najbliższy pusty posiłek, a przed 11 wagę, jeśli ktoś ważył się co najmniej trzy razy w ostatnich siedmiu dniach. Przy posiłku stoją dwie propozycje z `ui/karta.js` i „+” z nazwą posiłku.
+
+Wszystko inne (pytanie o święta, zaczęte zakupy, kopia, przegląd celu, nowa lista zakupów) czeka w jednej kolejce `dodatek`. Na pulpicie jest z niej najwyżej jedna zakładka, reszta pojawia się, gdy ta zniknie.
+
+Ekran zagracał się dlatego, że każda nowa funkcja dostawała na nim stałe miejsce. Dlatego nowa rzecz na dziś staje w kolejce, a nie jako kolejna karta, a `tests/budzet.js` ma dla każdego ekranu limit przycisków i słów. Gdy test nie przechodzi, najpierw coś z tego ekranu zdjąć; limit podnosić tylko z powodem wpisanym obok.
+
+Trening, basen i zaległy plan są tylko w Treningu. Układ sprawdza `tests/pulpit.js`.
 
 ## Posiłek jak ostatnio
 
@@ -247,7 +253,7 @@ Od 1.16.0 promocje są u nowych osób wyłączone (`DEF.promo` 0) i włącza si�
 
 Zakładka poza trwającym treningiem jest w `ui/trening.js` (od 1.30.0), a zmienianie planu w `ui/klocki.js`. Na górze czarny plakat z jednym treningiem: `domyslny` wybiera plan z dzisiejszym dniem, potem dzisiejszy basen, w wolny dzień zaległy, a na końcu najbliższy (plany bez dni idą po kolei). Od 1.36.0 obowiązuje zasada kciuka: na górze to, na co się patrzy, na dole to, czego się używa. Pulpit (`.dk`, `position:sticky` nad nawigacją) ma „Start” albo minuty i zapis basenu, a pod nim pasek dni (`trSel`) z „+”; przy Progresie i Historii odjeżdża razem z plakatem. Dzień zmienia też przesunięcie plakatu w bok (`bokInit`). W trakcie treningu na ekranie dotykowym bieżąca seria (`.set.nx`) stoi nad nawigacją: koła, duży ptaszek i po ostatniej serii „Zakończ trening”, a na liście zostaje jej ślad (`.setp`). Na czas pisania z klawiatury seria wraca na listę (`.pis`). Test: `tests/kciuk.js`. Sztanga (`sztanga`) ma krążki na pierwsze ćwiczenie ze sztangą olimpijską, a liczby przy ćwiczeniach to te same cele (`nextT`), które Start wpisze w serie. Progres zaczyna się od głównych bojów w stałej kolejności (`BOJE`), reszta jest we „Wszystkie ćwiczenia”. Historia to zwykła lista; okładki płyt są pod „Wszystkie treningi” → „Okładki”, w szczegółach treningu i w podsumowaniu. Sprawdza to `tests/ekran-trening.js`.
 
-Gotowe plany siedzą w tablicy `PACKS` w `core/trening.js`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. Pierwszy z nich to 4 dni: push (pon), pull (wt), nogi (pt), góra (sob), bo w czwartki jest basen.
+Gotowe plany siedzą w tablicy `PACKS` w `core/trening.js`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. `PACKO` to ich kolejność na ekranie, od najprostszego: trzy pierwsze widać na pustej zakładce Trening. Pierwszy plan zaczyna się w dniu, w którym ktoś go doda (`packD` przesuwa dni i zostawia przerwy), a każdy następny trzyma dni z tablicy.
 
 „Nowy plan” zaczyna się od jednego pola: zdanie z mikrofonu klawiatury („push: ława 4x6, OHP 3x8”) albo wklejone notatki, także kilka dni naraz. Czyta je `planZ` w `core/plan-zdanie.js`, w telefonie i bez sieci, a gotowe dni stoją pod polem od razu, z nazwą, dniem tygodnia, seriami i powtórzeniami do poprawienia bez klawiatury. Potoczna nazwa („ława”, „rdl”, „bench press”) zamienia się w ćwiczenie z listy; gdy pasuje kilka, aplikacja prosi o sprawdzenie i podaje inne pod palec (`sure`, `alt`), a nieznana zostaje taka, jak ją wpisano. Czego nie ma w tekście, nie jest zgadywane po cichu: bez liczb wchodzi 3 × 8–12 z dopiskiem, a wiersze, które nie są ćwiczeniami, są wypisane jako pominięte. Zapis dodaje nowe plany (zajęta nazwa dostaje numer) i ma „Cofnij”. „Ułóż ręcznie” otwiera listę ćwiczeń po partiach: każde stuknięcie dokłada jedno, a nazwa planu bierze się z wybranych partii (`plNazwa`).
 
@@ -287,7 +293,7 @@ Cel na każdy trening i rozpiskę na 12 tygodni liczy silnik progresu (`sessions
 6. Przerwa dłuższa niż 6 tygodni: start od 90% ostatniego ciężaru na dole zakresu. Treningi przepisane z notatek (`imp: 1`) nie liczą się jako nieudane cele.
 7. „Licz rekord od” w rozpisce głównego ćwiczenia (`settings.rf`): do wyboru dziś albo dzień któregoś treningu z tym ćwiczeniem (`rfOpts`). Rekord liczy się wtedy tylko z treningów od tego dnia, np. od pierwszego treningu po zmianie techniki albo po kontuzji, więc odbudowa prowadzi do formy w nowym stylu, a nie do dawnych ciężarów. „Wróć do dawnego rekordu” to cofa.
 8. Krok to `STEP` (2,5 kg), a dla lżejszych ćwiczeń tabela `STEPS` (1 kg przy wznosach hantlami, 1,25 kg przy wyciągach).
-9. Podciąganie i dipy (`BWX`): w dzienniku ciężar to dociążenie, a do liczenia siły dodaje się ostatnią wagę ciała z Postępu. Bez wagi ciała te ćwiczenia idą samą podwójną progresją.
+9. Podciąganie i dipy (`BWX`): w dzienniku ciężar to dociążenie, a do liczenia siły dodaje się ostatnią zapisaną wagę ciała. Bez wagi ciała te ćwiczenia idą samą podwójną progresją.
 10. W ciąży (`prof.preg` = 1) cel nie podnosi ciężaru: zamiast „więcej kilogramów” zostaje zrobiony ciężar, a powtórzenia rosną do górnej granicy zakresu (`why: 'ciaza'`). Rozpiska na 12 tygodni też trzyma ciężar. Tak samo działa „Trzymaj ciężar” z menu ćwiczenia (`settings.hold`, `holdOn`, `why: 'trzymaj'`).
 11. Duży skok (`bigStep`, od 1.20.0): gdy krok to ponad 20% ciężaru (np. 5 → 7,5 kg; próg `BIG`, przy 15% krok 1 kg z 5 kg też byłby duży), na górze zakresu zamiast dołu zakresu jest nowy ciężar „ile dasz radę” (`why: 'nowy'`, cel 1 powtórzenie, więc każdy wynik to cel zrobiony; w treningu powtórzenia są puste do wpisania). Potem +1 powtórzenie od tego, co wyszło, bez przeliczania na mniejszy ciężar. Lżejszy tydzień i przerwa przy takim kroku: ten sam ciężar i 2 powtórzenia mniej; powrót po lżejszym tygodniu bez „o krok niżej”. Rozpiska na 12 tygodni po nowym ciężarze nie zgaduje powtórzeń (`why: 'dalej'`, `r: 0`), więc pokazuje jeden wiersz do końca, a wykres siły nie rysuje tych tygodni. Ćwiczenia z dociążeniem (`BWX`) nigdy nie mają dużego skoku. Reguły i próg pochodzą z symulacji działu treningowego (21 gru); silnik daje te same cele co jej warianty P4 i P5.
 
@@ -376,7 +382,15 @@ node tests/tester
 
 Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
 
-`tests/tester/` to tester niewygód (ok. 6 minut, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Wchodzi w rolę pięciu wymyślonych osób (`osoby.js`), losowo klika i wpisuje po całej aplikacji, a na każdym ekranie mierzy niewygody (`strona.js`): pola dotyku, kontrast, ucięty tekst, zasłonięte przyciski, stuknięcia bez skutku. Cztery z tych osób mają udawanego iPhone'a (`iphone.js`): przełącznik drgania na przyciskach, klawiaturę zakrywającą dół ekranu i kursor, który zostaje w polu po stuknięciu w przycisk. Do tego sprawdza zawsze te same rzeczy: pomyłki w liczbach, edytor planu, uszkodzony zapis, codzienne zadania liczone w stuknięciach (`zadania.js`) i ekran po ekranie (`dwa-razy.js`, 52 ekrany, osobno `node tests/tester --dwa`, ok. 3 minut): niewygody na najmniejszym iPhonie i każdy z około 180 przycisków stuknięty dwa razy szybko. Nowy ekran warto dopisać do `EKRANY` w tym pliku; `--dwa --ekran=paragon,porcja` sprawdza tylko ekrany z tymi słowami w nazwie. Wynik to liczba błędów, niewygód i drobiazgów oraz `tests/tester/wynik/raport.html` ze zrzutami. Nowe rzeczy są oznaczone względem `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia, a `--ziarno=2` prowadzi inną drogą. Znaleziony błąd warto dopisać jako stały sprawdzian, bo losowe klikanie może go następnym razem ominąć.
+`tests/tester/` szuka błędów i niewygód (ok. 4,5 minuty, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Sam stawia serwer, więc niczego nie trzeba wcześniej uruchamiać, a `--folder=/inna/wersja` bada inną wersję niż ta obok. Czas aplikacji stoi, dopóki tester go nie przesunie (`zegar.js`), więc ten sam przebieg daje ten sam wynik. Części można puszczać osobno (`--tylko=zadania`, kilka po przecinku):
+
+- `ekrany`: tester sam znajduje ekrany, stuka każdy przycisk i sprawdza, czy reaguje, czy nic go nie zasłania, czy „Cofnij” cofa wszystko i czy szybkie drugie stuknięcie nie włącza czegoś obok (`ekrany.js`). Niewygody mierzy na najmniejszym iPhonie: pola dotyku, kontrast, ucięty tekst (`strona.js`). Nie zna układu, więc przebudowa ekranów go nie psuje; dla nowego pola z tekstem warto dopisać przykład w `wpisy.js`.
+- `zadania`: 15 codziennych rzeczy liczonych w stuknięciach (`zadania.js`). Każda ma cel sprawdzany w zapisie i listę znanych dróg, liczy się najkrótsza. Gdy po przebudowie żadna nie działa, tester sam szuka nowej i wypisuje ją gotową do wklejenia. Jedno zadanie ze śladem i zrzutem: `--tylko=zadania --zadanie=waga`.
+- `pola`: minus, przecinki i za dużo zer w każdym polu na liczbę.
+- `losowo`: pięć wymyślonych osób (`osoby.js`) klika i wpisuje byle co; cztery mają udawanego iPhone'a (`iphone.js`): klawiaturę zakrywającą dół ekranu i przełącznik drgania na przyciskach. `--ziarno=2` prowadzi inną drogą, `--kroki=1000` dłuższą, `--dzien=2026-12-24` w inny dzień.
+- `zapis`: uszkodzony zapis nie może zostawić pustego ekranu.
+
+Wynik to liczba błędów, niewygód i drobiazgów, lista ekranów i przycisków, które zniknęły albo doszły, oraz `tests/tester/wynik/raport.html` ze zrzutami. Wszystko jest porównane z `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia. Klawiatury, aparatu i drgań prawdziwego iPhone'a tester nie widzi.
 
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
 
@@ -398,7 +412,7 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 `tests/zapis.js` sprawdza zapis do pliku na udawanej wtyczce Filesystem, w Node i w przeglądarce: pierwszy zapis, `stan.prev.json`, zabezpieczenie dużego stanu w `stan.duzy.json`, kopie dzienne (zostaje 14), odczyt z pliku po wyczyszczeniu pamięci przeglądarki (pierwszy ekran już z danymi), przerwany zapis, „Usuń wszystkie dane” razem z plikami oraz zwykłą przeglądarkę bez wtyczki.
 
-`tests/sam-trening.js` sprawdza osobę, która tylko trenuje (bez celu kalorii i jedzenia w ostatnich 4 tygodniach): aplikacja otwiera się na Treningu, przypomnienie o kopii jest w Treningu, Postęp liczy tygodnie z treningiem i nie pokazuje kalorii. Przy wpisanym jedzeniu albo celu nic się nie zmienia.
+`tests/sam-trening.js` sprawdza osobę, która tylko trenuje (bez celu kalorii i jedzenia w ostatnich 4 tygodniach): aplikacja otwiera się na Treningu, przypomnienie o kopii jest w Treningu, Kalendarz liczy tygodnie z treningiem i nie pokazuje kalorii. Przy wpisanym jedzeniu albo celu nic się nie zmienia.
 
 `tests/serie.js` ustawia kilogramy i powtórzenia w serii palcem (dotyk przez CDP, więc działa `touch-action`): kroki w górę i w dół, okienko i wiersz stojące w miejscu, gdy palec przejeżdża przez cały ekran, ten sam wynik przy szybkim i wolnym ruchu, przytrzymanie, stuknięcie z klawiaturą, ekran narysowany od nowa pod palcem, przejście na następną serię, poprawka zrobionej serii, masa ciała, brak historii, zwykła klawiatura na komputerze i suwaki przy liczeniu celu.
 

@@ -1,12 +1,13 @@
 // Posiłek z samych kalorii: „700 kcal” w szukaniu. node tests/samo-kcal.js (light|dark), serwer na 8123.
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';let fails=0;const ok=(c,t)=>{console.log((c?'ok   ':'FAIL ')+t);if(!c)fails++},cz=s=>s.replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
 const D=n=>{const x=new Date(2026,11,22-n,12);return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`},t=D(0);
 const poz=(n,g,k,p,f,c,m,i)=>({id:'a'+i+m+n,name:n,g,kcal:k,p,f,c,meal:m}),dni={};for(let i=1;i<7;i++)dni[D(i)]={id:D(i),u:1,items:[poz('Makaron '+i,300,600+i*20,40,15,80,1,i)]};
 (async()=>{const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[];
 const otworz=async days=>{const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block'});await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify({settings:{kcal:2500,p:160,f:80,c:280,promo:0},days,foods:{},routines:{},workouts:{},savedAt:1}));
   await c.route(u=>u.hostname!=='localhost',r=>r.abort());const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(2026,11,22,13,0)});await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');await p.clock.runFor(900);
-  const tap=async s=>{await p.locator(s).first().tap();await p.clock.runFor(700)};return{c,p,tap,it:()=>p.evaluate(d=>(JSON.parse(localStorage['fit.v1']).days[d]||{items:[]}).items,t),pis:async s=>{await p.fill('#q',s);await p.clock.runFor(300)},wyn:async()=>(await p.locator('#fl .row.qa .qx').allInnerTexts()).map(cz)}};
+  const tap=async s=>{await posilek(p,s);await p.locator(s).first().tap();await p.clock.runFor(700)};return{c,p,tap,it:()=>p.evaluate(d=>(JSON.parse(localStorage['fit.v1']).days[d]||{items:[]}).items,t),pis:async s=>{await p.fill('#q',s);await p.clock.runFor(300)},wyn:async()=>(await p.locator('#fl .row.qa .qx').allInnerTexts()).map(cz)}};
 {const{c,p,tap,it,pis,wyn}=await otworz(dni);await tap('[data-a=add][data-m="1"]');
  await pis('700 kcal');let w=await wyn();ok(w.length===1&&w[0]==='Obiad 700 kcal · makro orientacyjne','„700 kcal”: jeden wynik ('+w.join(' | ')+')');ok(await p.locator('#sheet [data-a=online]').count()===0,'bez „Szukaj w bazie online”');await p.screenshot({path:`${__dirname}/zrzuty/samo-kcal-${arg}.png`});
  await pis('pizza u Zosi za 850kcal');w=await wyn();ok(w.length===1&&w[0].startsWith('Pizza u Zosi 850 kcal'),'nazwa przed liczbą zostaje: '+w);

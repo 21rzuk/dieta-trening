@@ -1,28 +1,30 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.38.0';
-import {S,day,wsorted} from './state.js?v=1.38.0';
+import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.40.0';
+import {S,day,wsorted} from './state.js?v=1.40.0';
 export const EXLIB=['Wyciskanie sztangi na ławce','Wyciskanie hantli na skosie','Wyciskanie żołnierskie (OHP)','Rozpiętki na maszynie','Pompki na poręczach','Wznosy bokiem','Prostowanie ramion na wyciągu','Wyciskanie francuskie','Martwy ciąg','Podciąganie na drążku','Wiosłowanie sztangą','Wiosłowanie hantlem','Ściąganie drążka wyciągu','Face pull','Uginanie ramion ze sztangą','Uginanie ramion z hantlami','Przysiad ze sztangą','Przysiad bułgarski','Wypychanie na suwnicy','Martwy ciąg rumuński','Hip thrust','Uginanie nóg leżąc','Prostowanie nóg siedząc','Wspięcia na palce','Plank','Allahy','Unoszenie nóg w zwisie','Wyciskanie sztangi na skosie','Wyciskanie hantli siedząc','Wyciskanie Arnolda','Wznosy bokiem na wyciągu','Rozpiętki na bramie','Prostowanie ramion z linkami','Prostowanie ramion nad głową','Podciąganie chwytem neutralnym','Wiosłowanie na wyciągu dolnym','Wiosłowanie T-sztangą','Wiosłowanie na maszynie','Ściąganie drążka wąsko','Narciarz na wyciągu','Odwrotne rozpiętki na wyciągu','Uginanie młotkowe','Uginanie hantli na skosie','Uginanie na modlitewniku','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
-{name:'4 dni: push, pull, nogi, góra',info:'Poniedziałek push, wtorek pull, piątek nogi, sobota góra na więcej powtórzeń. Czwartek zostaje wolny, np. na basen. Dla kogoś, kto lubi ciężkie wyciskania i podciąganie z obciążeniem, a nogi robi raz w tygodniu.',days:[
+{name:'Push, pull, nogi, góra',ile:'4 dni',days:[
  {name:'Push',d:1,ex:[['Wyciskanie sztangi na ławce',4,'5-8'],['Wyciskanie żołnierskie (OHP)',3,'5-8'],['Wyciskanie hantli na skosie',3,'8-12'],['Wznosy bokiem',4,'12-15'],['Prostowanie ramion na wyciągu',3,'10-12']]},
  {name:'Pull',d:2,ex:[['Podciąganie na drążku',4,'5-8'],['Wiosłowanie sztangą',4,'6-8'],['Ściąganie drążka wyciągu',3,'8-12'],['Face pull',3,'12-15'],['Uginanie ramion ze sztangą',3,'8-12']]},
  {name:'Nogi',d:5,ex:[['Przysiad ze sztangą',4,'5-8'],['Martwy ciąg rumuński',3,'6-10'],['Przysiad bułgarski',3,'8-12'],['Uginanie nóg leżąc',3,'10-12'],['Unoszenie nóg w zwisie',3,'10-15']]},
  {name:'Góra',d:6,ex:[['Wyciskanie sztangi na skosie',4,'6-10'],['Podciąganie chwytem neutralnym',3,'8-12'],['Wyciskanie Arnolda',3,'8-12'],['Wiosłowanie na wyciągu dolnym',3,'8-12'],['Rozpiętki na bramie',3,'12-15'],['Wznosy bokiem',3,'12-15'],['Uginanie młotkowe',3,'10-12'],['Prostowanie ramion z linkami',3,'10-12']]}]},
-{name:'4 dni: góra i dół',info:'Poniedziałek, wtorek, piątek i sobota. Środek tygodnia zostaje wolny na odpoczynek albo inny sport. Każda partia ćwiczy dwa razy w tygodniu: raz ciężej, raz na więcej powtórzeń.',days:[
+{name:'Góra i dół',ile:'4 dni',days:[
  {name:'Góra A',d:1,ex:[['Wyciskanie sztangi na ławce',4,'5-8'],['Wiosłowanie sztangą',4,'6-8'],['Wyciskanie żołnierskie (OHP)',3,'6-10'],['Podciąganie na drążku',3,'6-10'],['Wznosy bokiem',3,'12-15'],['Prostowanie ramion na wyciągu',3,'10-12'],['Uginanie ramion ze sztangą',3,'8-12']]},
  {name:'Dół A',d:2,ex:[['Przysiad ze sztangą',4,'5-8'],['Martwy ciąg rumuński',3,'8-10'],['Wypychanie na suwnicy',3,'10-12'],['Uginanie nóg leżąc',3,'10-12'],['Wspięcia na palce',4,'10-15'],['Allahy',3,'10-15']]},
  {name:'Góra B',d:5,ex:[['Wyciskanie hantli na skosie',4,'8-12'],['Ściąganie drążka wyciągu',4,'10-12'],['Rozpiętki na maszynie',3,'12-15'],['Wiosłowanie hantlem',3,'10-12'],['Wznosy bokiem',3,'12-15'],['Face pull',3,'12-15'],['Uginanie ramion z hantlami',3,'10-15'],['Wyciskanie francuskie',3,'10-12']]},
  {name:'Dół B',d:6,ex:[['Martwy ciąg',3,'3-5'],['Przysiad bułgarski',3,'8-12'],['Hip thrust',3,'8-12'],['Prostowanie nóg siedząc',3,'12-15'],['Uginanie nóg leżąc',3,'12-15'],['Wspięcia na palce',4,'10-15'],['Unoszenie nóg w zwisie',3,'10-15']]}]},
-{name:'3 dni: całe ciało',info:'Poniedziałek, środa i piątek. Najprostszy start i dobry wybór, gdy czasu jest mało: na każdym treningu ćwiczysz wszystko po trochu.',days:[
+{name:'Całe ciało',ile:'3 dni',days:[
  {name:'Całe ciało A',d:1,ex:[['Przysiad ze sztangą',3,'5-8'],['Wyciskanie sztangi na ławce',3,'6-10'],['Wiosłowanie sztangą',3,'8-10'],['Wyciskanie żołnierskie (OHP)',2,'8-12'],['Uginanie nóg leżąc',2,'10-15'],['Allahy',3,'10-15']]},
  {name:'Całe ciało B',d:3,ex:[['Martwy ciąg',3,'3-5'],['Wyciskanie hantli na skosie',3,'8-12'],['Podciąganie na drążku',3,'6-10'],['Wypychanie na suwnicy',3,'10-12'],['Wznosy bokiem',3,'12-15'],['Uginanie ramion z hantlami',2,'10-15']]},
  {name:'Całe ciało C',d:5,ex:[['Przysiad bułgarski',3,'8-12'],['Pompki na poręczach',3,'6-12'],['Ściąganie drążka wyciągu',3,'10-12'],['Martwy ciąg rumuński',3,'8-10'],['Face pull',3,'12-15'],['Prostowanie ramion na wyciągu',2,'10-15']]}]},
-{name:'Push / Pull / Legs',info:'Trzy treningi robione po kolei, od 3 do 6 razy w tygodniu, bez stałych dni. Dla osób, które lubią częste, krótsze treningi.',days:[
+{name:'Push, pull, legs',ile:'3–6 dni',days:[
  {name:'Push',ex:[['Wyciskanie sztangi na ławce',4,'6-10'],['Wyciskanie hantli na skosie',3,'8-12'],['Wyciskanie żołnierskie (OHP)',3,'8-10'],['Wznosy bokiem',3,'12-15'],['Prostowanie ramion na wyciągu',3,'10-12']]},
  {name:'Pull',ex:[['Podciąganie na drążku',4,'6-10'],['Wiosłowanie sztangą',4,'8-10'],['Ściąganie drążka wyciągu',3,'10-12'],['Face pull',3,'12-15'],['Uginanie ramion ze sztangą',3,'8-12']]},
  {name:'Legs',ex:[['Przysiad ze sztangą',4,'5-8'],['Martwy ciąg rumuński',3,'8-10'],['Wypychanie na suwnicy',3,'10-12'],['Uginanie nóg leżąc',3,'10-12'],['Wspięcia na palce',4,'10-15']]}]}];
+export const PACKO=[2,1,3,0]; // kolejność na ekranie: od najprostszego; pusta zakładka Trening pokazuje trzy pierwsze
+export const packD=(p,od)=>p.days.map(x=>x.d==null||od==null?x.d:(x.d-p.days[0].d+od+7)%7); // dni planu; „od” przesuwa je tak, żeby pierwszy trening wypadł tego dnia, a przerwy między treningami zostały
 export const WD=['Nd','Pon','Wt','Śr','Czw','Pt','Sob'],WDL=['Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'],WDG=['niedzieli','poniedziałku','wtorku','środy','czwartku','piątku','soboty'];
 export const STEP=2.5; // o ile kg aplikacja proponuje zwiększyć ciężar po komplecie powtórzeń
 // „3x8-12” to 3 serie po 8–12, więc liczba serii odpada; „12-8” to to samo co „8-12”
@@ -107,7 +109,9 @@ export const ALT=[[/na ławce/,['Wyciskanie hantli na ławce','Wyciskanie sztang
   [/Prostowanie ramion|francuskie|poręczach/,['Prostowanie ramion na wyciągu','Prostowanie ramion z linkami','Prostowanie ramion nad głową','Wyciskanie francuskie','Pompki na poręczach']],
   [/Uginanie (ramion|hantli|na mod)|młotkowe/,['Uginanie ramion ze sztangą','Uginanie ramion z hantlami','Uginanie młotkowe','Uginanie na modlitewniku']]];
 export const alts=n=>{const o=new Set;for(const[re,l]of ALT)if(re.test(n))l.forEach(x=>o.add(x));o.delete(n);return[...o].slice(0,8)};
-export const tg=(n,w,rp)=>((w>0?(BWX.test(n)?'+':'')+kg(w)+' kg':'masa ciała')+' × '+rp).replace(/ /g,'\u00a0'),tgs=(n,w,rp)=>(w>0?(BWX.test(n)?'+':'')+kg(w)+' × '+rp:rp+' powt.').replace(/ /g,'\u00a0');
+const SEK=/\d\s*s$/i,naS=n=>/^plank/i.test(n)||Object.values(S.routines).some(p=>(p.ex||[]).some(e=>SEK.test(e.reps)&&same(e.name,n))); // ćwiczenie na czas: plank albo zakres „30-45 s” w planie
+export const jp=n=>naS(n)?'s':'powt.';
+export const tg=(n,w,rp)=>((w>0?(BWX.test(n)?'+':'')+kg(w)+' kg':'masa ciała')+' × '+rp+(rp>0&&naS(n)?' s':'')).replace(/ /g,'\u00a0'),tgs=(n,w,rp)=>(w>0?(BWX.test(n)?'+':'')+kg(w)+' × '+rp:rp+' '+jp(n)).replace(/ /g,'\u00a0');
 // Cel słownie z obiektu {w, r, why}: przy nowym ciężarze „ile dasz radę”; w skrócie (tgso) sam ciężar, gdy powtórzeń jeszcze nie znamy
 export const AMR='ile dasz radę',tgo=(n,o)=>tg(n,o.w,o.why==='nowy'?AMR:o.r),tgso=(n,o)=>o.why==='nowy'||!(o.r>0)?((BWX.test(n)?'+':'')+kg(o.w)+' kg').replace(/ /g,'\u00a0'):tgs(n,o.w,o.r);
 export function lastSets(name,skip){for(const w of wsorted()){if(w.id===skip||!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(e){const d=e.sets.filter(s=>s.done);if(d.length)return d}}return null}
@@ -138,7 +142,7 @@ export function sessions(name){ // zakończone treningi z tym ćwiczeniem, od na
   return out;
 }
 // Serie, które da się dopisać po treningu: nieodhaczone, z kompletem liczb. Zwraca {e, s}; nowy ciężar „ile dasz radę” nie ma powtórzeń, więc odpada.
-export const zPlanu=w=>w.ex.flatMap(e=>e.sets.filter(s=>!s.done&&num(s.r)>0&&num(s.r)<=100&&num(s.w)<=999&&!noKg(e.name,s.w)).map(s=>({e,s})));
+export const zPlanu=w=>w.ex.flatMap(e=>e.sets.filter(s=>!s.done&&num(s.r)>0&&!badNum(s.r,600)&&!badNum(s.w,999)&&!noKg(e.name,s.w)).map(s=>({e,s})));
 export function dopis(name,lo,hi){ // najnowszy trening, w którym to ćwiczenie (w tym zakresie) ma tylko serie dopisane z planu, o ile nowszy niż ostatni odhaczony
   for(const w of wsorted()){if(!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(!e)continue;const g=range(exReps(e));if(lo!=null&&g.hi>0&&(g.lo!==lo||g.hi!==hi))continue;
     if(work(e))return null;const x=work(e,true);if(x)return{date:w.date,w:e.tr!=null?e.tw:x.w,r:e.tr!=null?e.tr:x.r,why:e.why||'powt',mx:x.w}}
@@ -210,6 +214,6 @@ export function regular(){ // seria dni z wpisanym jedzeniem (bez jedzenia: tygo
   const to=trainOnly(),has=m=>[...ws,...cs].some(w=>w.date>=m&&w.date<shift(m,7));
   if(to){let m=mon;n=0;if(!has(m))m=shift(m,-7);while(has(m)){n++;m=shift(m,-7)}} // bieżący tydzień bez treningu nie przerywa serii
   const wk=ws.filter(w=>w.date>=mon&&w.date<=t).length,plan=Object.values(S.routines).filter(x=>x.d!=null).length;
-  const cells=[...Array(28)].map((_,i)=>{const k=shift(start,i),f=day(k).items.length>0,w=ws.some(x=>x.date===k),c=!w&&cs.some(x=>x.date===k);return`<i class="${[k>t?'x':'',f?'f':'',w?'w':'',c?'c':'',k===t?'t':''].filter(Boolean).join(' ')}" title="${dshort(k)}">${pd(k).getDate()}</i>`}).join('');
+  const cells=[...Array(28)].map((_,i)=>{const k=shift(start,i),f=day(k).items.length>0,w=ws.some(x=>x.date===k),c=!w&&cs.some(x=>x.date===k);return`<button data-a="idz" data-k="${k}"${k>t?' disabled':''} class="${[k>t?'x':'',f?'f':'',w?'w':'',c?'c':'',k===t?'t':''].filter(Boolean).join(' ')}" aria-label="${dshort(k)}">${pd(k).getDate()}</button>`}).join('');
   return`<div class="sec"><div class="sh"><h2>Regularność</h2></div><div class="card"><div class="stat"><div><b class="num">${n}</b><span>${to?pl(n,'tydzień','tygodnie','tygodni').replace(/^\d+\s/,'')+' z rzędu z treningiem':(n===1?'dzień':'dni')+' z rzędu z wpisanym jedzeniem'}</span></div><div><b class="num">${wk}${plan?' / '+plan:''}</b><span>${plan?'treningi w tym tygodniu, z planu':'treningi w tym tygodniu'}${cw.length?', i '+cw.length+'\u00a0×\u00a0'+(cw.every(x=>x.name==='Basen')?'basen':'cardio'):''}</span></div></div><div class="cal">${['Pn','Wt','Śr','Cz','Pt','So','Nd'].map(x=>`<span>${x}</span>`).join('')}${cells}</div><div class="cap">${to?'Gruba obwódka to trening, przerywana to basen albo cardio.':'Wypełniony dzień to wpisane jedzenie, gruba obwódka to trening, przerywana to basen albo cardio.'}</div></div></div>`;
 }

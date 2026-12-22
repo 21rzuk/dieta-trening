@@ -2,19 +2,24 @@
    Przy każdej wersji, w której ktoś zobaczy coś nowego, dopisz tu wiersz (same poprawki błędów go nie potrzebują).
    v: wersja, k: klucz (dokąd prowadzi „Pokaż”, mówi NWG w ui/app.js; bez wpisu w NWG nie ma przycisku), g: grupa na liście,
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
-export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Postęp'],['ustaw','Ustawienia']];
+export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
+  {v:'1.40.0',k:'pulpit',g:'dieta',t:'Na dole Diety czeka jedna rzecz',o:'Najbliższy posiłek albo waga. Kalendarz i wykres wagi są pod datą u góry.',w:'Dieta › na dole'},
+  {v:'1.39.0',k:'karta',g:'dieta',t:'Posiłek jednym stuknięciem',o:'Pusty posiłek podpowiada dwa zestawy z Twoich wpisów. Zaraz po wpisaniu możesz w nim zmienić jedną rzecz: „Inaczej?”.',w:'Dieta › na dole',b:'Pojawi się przy pustym posiłku, gdy będzie z czego podpowiadać'},
+  {v:'1.39.0',k:'zwiniety',g:'trening',t:'Trening bez odklikiwania',o:'Otwarte jest tylko ćwiczenie, które robisz. Nieodhaczone serie dopiszesz na końcu jednym stuknięciem.',w:'W treningu › Zakończ'},
+  {v:'1.39.0',k:'wlasny',g:'dieta',t:'Własny produkt z samej nazwy',o:'Kalorie i makro podpowiadają się z podobnych produktów. Porcję wybierasz jednym stuknięciem: ½, 1, 1½ albo 2.',w:'Dodaj › Własny produkt'},
+  {v:'1.39.0',k:'menu',g:'dieta',t:'Same kalorie z menu',o:'Wpisz „pizza 700 kcal” albo samo „700”. Gramów nie trzeba.',w:'Dodaj › Szukaj',q:'700 kcal'},
+  {v:'1.39.0',k:'nauka',g:'trening',t:'Przerwa i krok ciężaru same',o:'Szlif bierze je z Twoich treningów, więc z Ustawień zniknęła sekcja Trening. Zmienisz je przy ćwiczeniu.',w:'W treningu › ⋯ przy ćwiczeniu'},
   {v:'1.37.0',k:'sedzia',g:'trening',t:'Sędzia: aparat liczy powtórzenia',o:'Próbna wersja, „Pokaż” ją włącza. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.',w:'W treningu › ⋯ przy ćwiczeniu'},
   {v:'1.36.0',k:'kciuk',g:'trening',t:'Trening pod kciukiem',o:'Dni i Start są na dole. W trakcie treningu kilogramy, powtórzenia i ptaszek też, zawsze w tym samym miejscu. Dzień zmienisz, przesuwając plakat w bok.',w:'Trening › pasek na dole',b:'Pokaże się, gdy skończysz trwający trening'},
-  {v:'1.35.0',k:'pasek',g:'dieta',t:'Mniej kart nad śniadaniem',o:'Waga, trening i basen stoją w jednym pasku. Ptaszek zapisuje, palec w bok zmienia liczbę. Przypomnienie o kopii jest pod posiłkami.',w:'Dieta › nad śniadaniem',b:'Pasek pokaże się, gdy będzie coś do zapisania na dziś'},
-  {v:'1.35.0',k:'sila',g:'postep',t:'Siła jest teraz w Treningu',o:'Wynik ćwiczenia i plan na 12 tygodni są w jednym miejscu. W Postępie zostają kalendarz i waga.',w:'Trening › Progres',b:'Progres pokaże się po pierwszym treningu z planu'},
+  {v:'1.35.0',k:'sila',g:'postep',t:'Siła jest teraz w Treningu',o:'Wynik ćwiczenia i plan na 12 tygodni są w jednym miejscu. Kalendarz i waga są pod datą na górze Diety.',w:'Trening › Progres',b:'Progres pokaże się po pierwszym treningu z planu'},
   {v:'1.34.0',k:'podaj',g:'trening',t:'Podaj plan albo posiłek kodem',o:'Pokazujesz kod, druga osoba celuje aparatem i ma cały plan albo ten sam obiad.',w:'Trening › ⋯ przy planie › Podaj plan, a posiłek: Dodaj › Skanuj › Kod'},
   {v:'1.33.0',k:'ruchomy',g:'trening',t:'Plan zmieniany palcem',o:'Stuknij ćwiczenie i zmień serie, powtórzenia albo ciężar. Za kropki po lewej przeciągniesz je wyżej, niżej albo na inny dzień.',w:'Trening › ćwiczenie w planie',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.31.0',k:'palec',g:'dieta',t:'Zjedz palcem',o:'Zamiast wpisywać porcję, zjedz ją z ekranu: kawałek pizzy, pół szklanki mleka, trzy jajka.',w:'Dodaj › dowolny produkt'},
   {v:'1.30.0',k:'trening',g:'trening',t:'Trening od nowa',o:'Najbliższy trening z ciężarami na dziś, progres od głównych bojów i zwykła lista treningów.',w:'Trening',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.28.0',k:'etykieta',g:'dieta',t:'Własny produkt ze zdjęcia etykiety',o:'Zdjęcie tabeli z opakowania, a kalorie i makro przepisują się same.',w:'Dodaj › Skanuj › Etykieta'},
   {v:'1.27.0',k:'historia',g:'ustaw',t:'Historia z Hevy, Strong i FitNotes',o:'Stare treningi z pliku, żeby cele liczyły się od razu z nich.',w:'Ustawienia › Dane'},
-  {v:'1.26.0',k:'liczby',g:'postep',t:'Duże liczby palcem w bok',o:'Gramy, waga, makro i minuty bez klawiatury. Stuknięcie w liczbę dalej pozwala ją wpisać.',w:'Postęp › Waga i każda duża liczba z − i +'},
+  {v:'1.26.0',k:'liczby',g:'postep',t:'Duże liczby palcem w bok',o:'Gramy, waga, makro i minuty bez klawiatury. Stuknięcie w liczbę dalej pozwala ją wpisać.',w:'Dieta › Waga i każda duża liczba z − i +'},
   {v:'1.26.0',k:'wybor',g:'trening',t:'Ćwiczenie z listy, z ostatnim wynikiem',o:'Przy zamianie najpierw to, co już było robione na tę samą partię.',w:'W treningu › ⋯ przy ćwiczeniu › Zamień na inne'},
   {v:'1.25.8',k:'porcje',g:'dieta',t:'Porcje, które pasują do produktu',o:'Łyżeczka oliwy, plaster sera, garść orzechów zamiast 50–250 g wszędzie.',w:'Dodaj › dowolny produkt'},
   {v:'1.25.5',k:'przerwa',g:'trening',t:'Poprawka ciężaru nie zeruje przerwy',o:'Zmień kilogramy w zrobionej serii i stuknij ptaszek, a odliczanie leci dalej.',w:'W treningu › zrobiona seria'},
@@ -22,7 +27,7 @@ const WSPOLNE=[
   {v:'1.25.2',k:'jezyk',g:'ustaw',t:'Szlif po angielsku',o:'Ta sama aplikacja i te same wpisy.',w:'Ustawienia › O aplikacji'},
   {v:'1.25.1',k:'uwagi',g:'ustaw',t:'Zgłoś uwagę',o:'Coś się zepsuło albo wkurza? Napisz o tym prosto z aplikacji.',w:'Ustawienia › Zgłoś uwagę'},
   {v:'1.25.0',k:'plyty',g:'trening',t:'Płyta po każdym treningu',o:'Okładka i utwór z Twoich serii.',w:'Trening › Historia › Wszystkie treningi › Okładki',b:'Pierwsza płyta pojawi się po treningu'},
-  {v:'1.23.2',k:'komplet',g:'trening',t:'Całe ćwiczenie naraz',o:'Podwójny ptaszek nad seriami zapisuje wszystkie. „Cofnij” oddaje poprzedni stan.',w:'W treningu › nad seriami'},
+  {v:'1.23.2',k:'komplet',g:'trening',t:'Całe ćwiczenie naraz',o:'„Zapisz 4” zapisuje wszystkie serie ćwiczenia. „Cofnij” oddaje poprzedni stan.',w:'W treningu › na dole, nad kilogramami'},
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[

@@ -8,7 +8,7 @@
    pasN to ten sam chwyt, tylko przezroczysty: leży na zwykłym polu z liczbą (duża liczba z − i +, serie w „Popraw serie”).
    hs-n (drgIn) to samo drgnięcie przy zwykłym przycisku: niewidoczny przełącznik leży na nim, a stuknięcie przechodzi na przycisk tuż przed hs-n.
    Safari po ruchu palca i tak wysyła z przełącznika kliknięcie, dlatego koniec dotyku po ruchu jest odwoływany: lista się przewija, nic się nie naciska. */
-import {lsGet,lsSet} from '../platform/store.js?v=1.38.0';
+import {lsGet,lsSet} from '../platform/store.js?v=1.40.0';
 const PX=12,SW='switch'in HTMLInputElement.prototype,fm=x=>String(Math.round(x*100)/100).replace(',','.');
 let K={},o=null,rz=0; // rz: numer rozpędu, każdy nowy dotyk go zatrzymuje
 const swi=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'';
@@ -16,12 +16,17 @@ const at=n=>{const k=1e-9;return Math.round((n>0?Math.floor(o.b/o.st+k)*o.st+n*o
 export const pas=(k,v,u,at='')=>`<pas-n class="gr" data-k="${k}" ${at}>${swi()}<b>${v}</b><i>${u}</i></pas-n>`;
 export const pasN=(k,at='')=>`<pas-n class="nbp" data-k="${k}" ${at} aria-hidden="true">${swi()}<b></b></pas-n>`;
 export const drgIn=()=>SW?`<hs-n class="hs">${swi()}</hs-n>`:'';
-/* Podpowiedź bez napisu: pierwsza widoczna liczba z linijką sama kołysze się w bok. Raz na otwarcie aplikacji, najwyżej trzy razy w ogóle, a po pierwszym przesunięciu nigdy więcej.
+/* Podpowiedź bez napisu: liczba z linijką sama kołysze się w bok i pokazuje po drodze krok więcej i krok mniej. Rusza tylko tam, gdzie ktoś właśnie patrzy: przy liczbie, która pojawiła się po jego stuknięciu
+   (dodany produkt, porcja w arkuszu, powrót z klawiatury). Raz na otwarcie aplikacji, najwyżej trzy razy w ogóle, a po pierwszym przesunięciu nigdy więcej. Pokazane liczby to napis z CSS (data-w): wartość w polu i we wpisie stoi.
    fit.pas: ile razy była pokazana, 9 = ktoś już przesunął. Przy „ogranicz ruch” nie ma jej wcale. */
-let podp=0,pt=0;const umie=()=>{podp=1;if(lsGet('fit.pas')!=='9')lsSet('fit.pas','9')};
-const zaraz=()=>{if(!podp&&!pt)pt=setTimeout(()=>{pt=0;if(podp||o||document.hidden)return;const n=+lsGet('fit.pas')||0;if(n>2){podp=1;return}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  for(const el of document.querySelectorAll('pas-n.gr')){const q=el.getBoundingClientRect(),e=q.width&&q.top>=0&&q.bottom<=innerHeight&&document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);if(!e||!el.contains(e)||el.closest('[inert]'))continue; // zasłonięta arkuszem albo nawigacją się nie liczy
-    podp=1;el.classList.add('kol');el.querySelector('b').addEventListener('animationend',()=>{el.classList.remove('kol');lsSet('fit.pas',String(Math.max(n+1,+lsGet('fit.pas')||0)))},{once:true});return}},900)};
+let podp=0,pt=0,dot=0;const wid=new Set(),sw=new Set(),klucz=el=>el.dataset.k+'|'+(el.dataset.id||el.dataset.j||''); // wid: liczby już widziane, sw: nowe od ostatniego sprawdzenia
+const umie=()=>{podp=1;if(lsGet('fit.pas')!=='9')lsSet('fit.pas','9')},stoj=el=>{el.classList.remove('kol');delete el.querySelector('b').dataset.w};
+function zaraz(el){const k=klucz(el);if(podp||!el.classList.contains('gr')||el.dataset.k==='kl')return;if(dot&&(!wid.has(k)||el.closest('#sheet')))sw.add(k);wid.add(k);if(sw.size){clearTimeout(pt);pt=setTimeout(pokaz,600)}} // klocki mają swoje − i +
+function pokaz(){const n=+lsGet('fit.pas')||0,S=new Set(sw);sw.clear();if(podp||o||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(n>2){podp=1;return}
+  for(const el of document.querySelectorAll('pas-n.gr')){if(!S.has(klucz(el)))continue;const q=el.getBoundingClientRect(),e=q.width&&q.top>=0&&q.bottom<=innerHeight&&document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);if(!e||!el.contains(e))continue; // zasłonięta arkuszem albo komunikatem się nie liczy
+    let c=K[el.dataset.k];if(c&&c.of)c=c.of(el);const v=c&&c.val(el);if(!(v>0))continue;const b=el.querySelector('b'),st=c.st(v,el),kr=x=>fm(Math.min(c.max,Math.max(c.min,x))),W=[kr(Math.floor(v/st+1e-9)*st+st),kr(Math.ceil(v/st-1e-9)*st-st)];
+    podp=1;el.classList.add('kol');W.forEach((w,i)=>setTimeout(()=>{if(el.classList.contains('kol'))b.dataset.w=w},150+i*480));setTimeout(()=>{delete b.dataset.w},1130);
+    b.addEventListener('animationend',e=>{if(e.animationName!=='pkol')return;stoj(el);lsSet('fit.pas',String(Math.max(n+1,+lsGet('fit.pas')||0)))});return}}
 function buzz(){const p=o;if(!SW){try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}return}
   const s=p.el.querySelector('input'),left=p.t0+230-performance.now();if(!s)return;if(left>0){p.tt=p.tt||setTimeout(()=>{p.tt=0;if(o===p)buzz()},left);return} // WebKit śledzi przełącznik dopiero po ok. 0,2 s dotyku
   p.sd=!p.sd;s.style.left=p.sd?'-300%':'300%';s.getBoundingClientRect()}
@@ -31,7 +36,7 @@ function draw(){const v=at(o.n),d=o.dr;d.querySelector('b').textContent=fm(v)+' 
   const s=d.querySelector('s');s.style.cssText=o.n<0?`right:calc(100% - var(--x0));width:${-o.n*PX}px`:`left:var(--x0);width:${o.n*PX}px`;o.el.querySelector('b').textContent=fm(v);if(o.k.live)o.k.live(o.el,v)}
 function step(n){n=Math.min(o.hi,Math.max(o.lo,n));if(n===o.n)return;o.n=n;draw();buzz()}
 function edge(){const p=o;if(!p||!p.on)return;const e=p.x>innerWidth-14?1:p.x<14?-1:0;if(e){p.x0-=e*PX;p.dr.style.setProperty('--x0',(parseFloat(p.dr.style.getPropertyValue('--x0'))-e*PX)+'px');step(p.n+e)}p.et=setTimeout(edge,110)} // palec przy krawędzi: linijka jedzie pod nim dalej
-function down(el,x,y){let k=K[el.dataset.k];if(k&&k.of)k=k.of(el);const b=k&&k.val(el);if(o||!(b>=0))return;el.classList.remove('kol');const st=k.st(b,el),e=1e-9;
+function down(el,x,y){let k=K[el.dataset.k];if(k&&k.of)k=k.of(el);const b=k&&k.val(el);if(o||!(b>=0))return;stoj(el);const st=k.st(b,el),e=1e-9;
   o={el,k,b,st,x,x0:x,y,n:0,on:0,t0:performance.now(),lo:Math.ceil(k.min/st-e)-Math.ceil(b/st-e),hi:Math.floor(k.max/st+e)-Math.floor(b/st+e)}}
 function pion(y,ev){if(ev.cancelable)ev.preventDefault();o.sc.scrollTop=o.s0+o.y0-y;o.h.push([ev.timeStamp,y]);if(o.h.length>8)o.h.shift()}
 function rozped(p,kon){const b=p.h[p.h.length-1];let a=p.h.find(q=>b[0]-q[0]<90);if(a===b)a=p.h[p.h.length-2]||b;let v=kon-b[0]<60&&b[0]>a[0]?(a[1]-b[1])/(b[0]-a[0]):0,s=p.sc.scrollTop,t=performance.now(); // px na ms
@@ -47,8 +52,8 @@ function up(ok,kon){const p=o;if(!p)return;clearTimeout(p.tt);clearTimeout(p.et)
   if(SW)setTimeout(()=>{const s=p.el.isConnected&&p.el.querySelector('input');if(s)s.outerHTML=swi()}); // świeży przełącznik: stary po geście przechwytuje następne stuknięcie gdzie indziej
   if(p.sc){if(ok)rozped(p,kon)}else if(p.hs)return;
   else if(p.on){p.el.classList.remove('on');p.dr.classList.add('off');setTimeout(()=>p.dr.remove(),260);if(ok&&v!==p.b)p.k.save(p.el,v);else if(p.k.live){p.el.querySelector('b').textContent=fm(p.b);p.k.live(p.el,p.b)}}
-  else if(ok&&!p.far&&p.k.tap)p.k.tap(p.el,p.x0,p.y)}
-export function pasInit(kinds){K=kinds;addEventListener('scroll',zaraz,{passive:true,capture:true});document.addEventListener('visibilitychange',zaraz);addEventListener('touchstart',()=>{rz++},{passive:true,capture:true});
+  else if(ok&&!p.far&&p.k.tap){wid.delete(klucz(p.el));p.k.tap(p.el,p.x0,p.y)}}
+export function pasInit(kinds){K=kinds;addEventListener('pointerdown',()=>{dot=1},{passive:true,capture:true});addEventListener('touchstart',()=>{rz++},{passive:true,capture:true});
   const T=e=>[...e.changedTouches].find(t=>t.identifier===(o&&o.id)),ruch=e=>{const t=T(e);if(t)move(t.clientX,t.clientY,e)},
     zgub=(t,e)=>{if(!o.sc&&!o.on&&Math.hypot(t.clientX-o.x0,t.clientY-o.y)>10)move(t.clientX,t.clientY,e)}; // zajęty telefon potrafi oddać sam początek i koniec dotyku: szybkie pociągnięcie to dalej przewinięcie, nie stuknięcie
   customElements.define('hs-n',class extends HTMLElement{connectedCallback(){if(this.r)return;this.r=1;let q=[0,0],dal=-1e9; // dal: kiedy skończył się ruch, po którym kliknięcie się nie liczy
@@ -56,7 +61,7 @@ export function pasInit(kinds){K=kinds;addEventListener('scroll',zaraz,{passive:
     this.addEventListener('touchmove',ruch,{passive:false});
     this.addEventListener('touchend',e=>{const t=T(e);if(!t)return;zgub(t,e);if(o.far){e.preventDefault();dal=e.timeStamp}up(1,e.timeStamp)},{passive:false});this.addEventListener('touchcancel',e=>{if(T(e)){e.preventDefault();dal=e.timeStamp;up(0)}});
     this.addEventListener('click',e=>{e.stopPropagation();const b=this.previousElementSibling;if(b&&!b.disabled&&e.timeStamp-dal>500)setTimeout(()=>b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:q[0],clientY:q[1]})))})}}); // po drgnięciu, z miejscem palca, bo drugie szybkie stuknięcie jest po nim rozpoznawane
-  customElements.define('pas-n',class extends HTMLElement{connectedCallback(){zaraz();if(this.r)return;this.r=1; // nasłuch na samej liczbie, nie na dokumencie: przewijanie reszty ekranu nie czeka na skrypt
+  customElements.define('pas-n',class extends HTMLElement{connectedCallback(){zaraz(this);if(this.r)return;this.r=1; // nasłuch na samej liczbie, nie na dokumencie: przewijanie reszty ekranu nie czeka na skrypt
     this.addEventListener('touchstart',e=>{if(e.touches.length>1)return;if(o)up(0);const t=e.changedTouches[0];down(this,t.clientX,t.clientY);if(o){o.id=t.identifier;o.e0=e.timeStamp}},{passive:true});
     this.addEventListener('touchmove',ruch,{passive:false});
     this.addEventListener('touchend',e=>{const t=T(e);if(!t)return;e.preventDefault();zgub(t,e);up(1,e.timeStamp)},{passive:false});this.addEventListener('touchcancel',e=>{if(T(e))up(0)});

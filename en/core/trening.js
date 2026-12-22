@@ -1,29 +1,31 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.38.0';
-import {wz} from './jezyk.js?v=1.38.0';
-import {S,day,wsorted} from './state.js?v=1.38.0';
+import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.40.0';
+import {wz} from './jezyk.js?v=1.40.0';
+import {S,day,wsorted} from './state.js?v=1.40.0';
 export const EXLIB=['Barbell bench press','Incline dumbbell press','Overhead press (OHP)','Machine chest fly','Dips','Lateral raise','Triceps pushdown','Skull crusher','Deadlift','Pull-up','Barbell row','Dumbbell row','Lat pulldown','Face pull','Barbell curl','Dumbbell curl','Barbell squat','Bulgarian split squat','Leg press','Romanian deadlift','Hip thrust','Lying leg curl','Leg extension','Calf raise','Plank','Cable crunch','Hanging leg raise','Incline barbell press','Seated dumbbell press','Arnold press','Cable lateral raise','Cable chest fly','Rope triceps pushdown','Overhead triceps extension','Neutral-grip pull-up','Seated cable row','T-bar row','Machine row','Close-grip lat pulldown','Straight-arm pulldown','Cable rear delt fly','Hammer curl','Incline dumbbell curl','Preacher curl','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
-{name:'4 days: push, pull, legs, upper',info:'Monday push, Tuesday pull, Friday legs, Saturday upper body with higher reps. Thursday stays free, for example for swimming. For people who like heavy presses and weighted pull-ups and train legs once a week.',days:[
+{name:'Push, pull, legs, upper',ile:'4 days',days:[
  {name:'Push',d:1,ex:[['Barbell bench press',4,'5-8'],['Overhead press (OHP)',3,'5-8'],['Incline dumbbell press',3,'8-12'],['Lateral raise',4,'12-15'],['Triceps pushdown',3,'10-12']]},
  {name:'Pull',d:2,ex:[['Pull-up',4,'5-8'],['Barbell row',4,'6-8'],['Lat pulldown',3,'8-12'],['Face pull',3,'12-15'],['Barbell curl',3,'8-12']]},
  {name:'Leg day',d:5,ex:[['Barbell squat',4,'5-8'],['Romanian deadlift',3,'6-10'],['Bulgarian split squat',3,'8-12'],['Lying leg curl',3,'10-12'],['Hanging leg raise',3,'10-15']]},
  {name:'Upper',d:6,ex:[['Incline barbell press',4,'6-10'],['Neutral-grip pull-up',3,'8-12'],['Arnold press',3,'8-12'],['Seated cable row',3,'8-12'],['Cable chest fly',3,'12-15'],['Lateral raise',3,'12-15'],['Hammer curl',3,'10-12'],['Rope triceps pushdown',3,'10-12']]}]},
-{name:'4 days: upper and lower',info:'Monday, Tuesday, Friday and Saturday. The middle of the week stays free for rest or another sport. Every muscle group works twice a week: once heavier, once with higher reps.',days:[
+{name:'Upper and lower',ile:'4 days',days:[
  {name:'Upper A',d:1,ex:[['Barbell bench press',4,'5-8'],['Barbell row',4,'6-8'],['Overhead press (OHP)',3,'6-10'],['Pull-up',3,'6-10'],['Lateral raise',3,'12-15'],['Triceps pushdown',3,'10-12'],['Barbell curl',3,'8-12']]},
  {name:'Lower A',d:2,ex:[['Barbell squat',4,'5-8'],['Romanian deadlift',3,'8-10'],['Leg press',3,'10-12'],['Lying leg curl',3,'10-12'],['Calf raise',4,'10-15'],['Cable crunch',3,'10-15']]},
  {name:'Upper B',d:5,ex:[['Incline dumbbell press',4,'8-12'],['Lat pulldown',4,'10-12'],['Machine chest fly',3,'12-15'],['Dumbbell row',3,'10-12'],['Lateral raise',3,'12-15'],['Face pull',3,'12-15'],['Dumbbell curl',3,'10-15'],['Skull crusher',3,'10-12']]},
  {name:'Lower B',d:6,ex:[['Deadlift',3,'3-5'],['Bulgarian split squat',3,'8-12'],['Hip thrust',3,'8-12'],['Leg extension',3,'12-15'],['Lying leg curl',3,'12-15'],['Calf raise',4,'10-15'],['Hanging leg raise',3,'10-15']]}]},
-{name:'3 days: full body',info:'Monday, Wednesday and Friday. The simplest start and a good choice when time is short: you train a bit of everything in every workout.',days:[
+{name:'Full body',ile:'3 days',days:[
  {name:'Full body A',d:1,ex:[['Barbell squat',3,'5-8'],['Barbell bench press',3,'6-10'],['Barbell row',3,'8-10'],['Overhead press (OHP)',2,'8-12'],['Lying leg curl',2,'10-15'],['Cable crunch',3,'10-15']]},
  {name:'Full body B',d:3,ex:[['Deadlift',3,'3-5'],['Incline dumbbell press',3,'8-12'],['Pull-up',3,'6-10'],['Leg press',3,'10-12'],['Lateral raise',3,'12-15'],['Dumbbell curl',2,'10-15']]},
  {name:'Full body C',d:5,ex:[['Bulgarian split squat',3,'8-12'],['Dips',3,'6-12'],['Lat pulldown',3,'10-12'],['Romanian deadlift',3,'8-10'],['Face pull',3,'12-15'],['Triceps pushdown',2,'10-15']]}]},
-{name:'Push / Pull / Legs',info:'Three workouts done in turn, 3 to 6 times a week, with no fixed days. For people who like frequent, shorter workouts.',days:[
+{name:'Push, pull, legs',ile:'3–6 days',days:[
  {name:'Push',ex:[['Barbell bench press',4,'6-10'],['Incline dumbbell press',3,'8-12'],['Overhead press (OHP)',3,'8-10'],['Lateral raise',3,'12-15'],['Triceps pushdown',3,'10-12']]},
  {name:'Pull',ex:[['Pull-up',4,'6-10'],['Barbell row',4,'8-10'],['Lat pulldown',3,'10-12'],['Face pull',3,'12-15'],['Barbell curl',3,'8-12']]},
  {name:'Legs',ex:[['Barbell squat',4,'5-8'],['Romanian deadlift',3,'8-10'],['Leg press',3,'10-12'],['Lying leg curl',3,'10-12'],['Calf raise',4,'10-15']]}]}];
+export const PACKO=[2,1,3,0]; // kolejność na ekranie: od najprostszego; pusta zakładka Trening pokazuje trzy pierwsze
+export const packD=(p,od)=>p.days.map(x=>x.d==null||od==null?x.d:(x.d-p.days[0].d+od+7)%7); // dni planu; „od” przesuwa je tak, żeby pierwszy trening wypadł tego dnia, a przerwy między treningami zostały
 export const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],WDG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 export const STEP=2.5; // o ile kg aplikacja proponuje zwiększyć ciężar po komplecie powtórzeń
 // „3x8-12” to 3 serie po 8–12, więc liczba serii odpada; „12-8” to to samo co „8-12”
@@ -108,7 +110,9 @@ export const ALT=[[wz(/na ławce/),['Dumbbell bench press','Incline barbell pres
   [wz(/Prostowanie ramion|francuskie|poręczach/),['Triceps pushdown','Rope triceps pushdown','Overhead triceps extension','Skull crusher','Dips']],
   [wz(/Uginanie (ramion|hantli|na mod)|młotkowe/),['Barbell curl','Dumbbell curl','Hammer curl','Preacher curl']]];
 export const alts=n=>{const o=new Set;for(const[re,l]of ALT)if(re.test(n))l.forEach(x=>o.add(x));o.delete(n);return[...o].slice(0,8)};
-export const tg=(n,w,rp)=>((w>0?(BWX.test(n)?'+':'')+kg(w)+' kg':'bodyweight')+' × '+rp).replace(/ /g,'\u00a0'),tgs=(n,w,rp)=>(w>0?(BWX.test(n)?'+':'')+kg(w)+' × '+rp:rp+' reps').replace(/ /g,'\u00a0');
+const SEK=/\d\s*s$/i,naS=n=>wz(/^plank/i).test(n)||Object.values(S.routines).some(p=>(p.ex||[]).some(e=>SEK.test(e.reps)&&same(e.name,n))); // ćwiczenie na czas: plank albo zakres „30-45 s” w planie
+export const jp=n=>naS(n)?'s':'reps';
+export const tg=(n,w,rp)=>((w>0?(BWX.test(n)?'+':'')+kg(w)+' kg':'bodyweight')+' × '+rp+(rp>0&&naS(n)?' s':'')).replace(/ /g,'\u00a0'),tgs=(n,w,rp)=>(w>0?(BWX.test(n)?'+':'')+kg(w)+' × '+rp:rp+' '+jp(n)).replace(/ /g,'\u00a0');
 // Cel słownie z obiektu {w, r, why}: przy nowym ciężarze „ile dasz radę”; w skrócie (tgso) sam ciężar, gdy powtórzeń jeszcze nie znamy
 export const AMR='as many as you can',tgo=(n,o)=>tg(n,o.w,o.why==='nowy'?AMR:o.r),tgso=(n,o)=>o.why==='nowy'||!(o.r>0)?((BWX.test(n)?'+':'')+kg(o.w)+' kg').replace(/ /g,'\u00a0'):tgs(n,o.w,o.r);
 export function lastSets(name,skip){for(const w of wsorted()){if(w.id===skip||!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(e){const d=e.sets.filter(s=>s.done);if(d.length)return d}}return null}
@@ -139,7 +143,7 @@ export function sessions(name){ // zakończone treningi z tym ćwiczeniem, od na
   return out;
 }
 // Serie, które da się dopisać po treningu: nieodhaczone, z kompletem liczb. Zwraca {e, s}; nowy ciężar „ile dasz radę” nie ma powtórzeń, więc odpada.
-export const zPlanu=w=>w.ex.flatMap(e=>e.sets.filter(s=>!s.done&&num(s.r)>0&&num(s.r)<=100&&num(s.w)<=999&&!noKg(e.name,s.w)).map(s=>({e,s})));
+export const zPlanu=w=>w.ex.flatMap(e=>e.sets.filter(s=>!s.done&&num(s.r)>0&&!badNum(s.r,600)&&!badNum(s.w,999)&&!noKg(e.name,s.w)).map(s=>({e,s})));
 export function dopis(name,lo,hi){ // najnowszy trening, w którym to ćwiczenie (w tym zakresie) ma tylko serie dopisane z planu, o ile nowszy niż ostatni odhaczony
   for(const w of wsorted()){if(!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(!e)continue;const g=range(exReps(e));if(lo!=null&&g.hi>0&&(g.lo!==lo||g.hi!==hi))continue;
     if(work(e))return null;const x=work(e,true);if(x)return{date:w.date,w:e.tr!=null?e.tw:x.w,r:e.tr!=null?e.tr:x.r,why:e.why||'powt',mx:x.w}}
@@ -211,6 +215,6 @@ export function regular(){ // seria dni z wpisanym jedzeniem (bez jedzenia: tygo
   const to=trainOnly(),has=m=>[...ws,...cs].some(w=>w.date>=m&&w.date<shift(m,7));
   if(to){let m=mon;n=0;if(!has(m))m=shift(m,-7);while(has(m)){n++;m=shift(m,-7)}} // bieżący tydzień bez treningu nie przerywa serii
   const wk=ws.filter(w=>w.date>=mon&&w.date<=t).length,plan=Object.values(S.routines).filter(x=>x.d!=null).length;
-  const cells=[...Array(28)].map((_,i)=>{const k=shift(start,i),f=day(k).items.length>0,w=ws.some(x=>x.date===k),c=!w&&cs.some(x=>x.date===k);return`<i class="${[k>t?'x':'',f?'f':'',w?'w':'',c?'c':'',k===t?'t':''].filter(Boolean).join(' ')}" title="${dshort(k)}">${pd(k).getDate()}</i>`}).join('');
+  const cells=[...Array(28)].map((_,i)=>{const k=shift(start,i),f=day(k).items.length>0,w=ws.some(x=>x.date===k),c=!w&&cs.some(x=>x.date===k);return`<button data-a="idz" data-k="${k}"${k>t?' disabled':''} class="${[k>t?'x':'',f?'f':'',w?'w':'',c?'c':'',k===t?'t':''].filter(Boolean).join(' ')}" aria-label="${dshort(k)}">${pd(k).getDate()}</button>`}).join('');
   return`<div class="sec"><div class="sh"><h2>Consistency</h2></div><div class="card"><div class="stat"><div><b class="num">${n}</b><span>${to?pl(n,'week','weeks','weeks').replace(/^\d+\s/,'')+' in a row with a workout':(n===1?'day':'days')+' in a row with food logged'}</span></div><div><b class="num">${wk}${plan?' / '+plan:''}</b><span>${plan?'workouts this week, of those planned':'workouts this week'}${cw.length?', plus '+cw.length+'\u00a0×\u00a0'+(cw.every(x=>x.name==='Swimming')?'swimming':'cardio'):''}</span></div></div><div class="cal">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}${cells}</div><div class="cap">${to?'A thick outline is a workout, a dashed one is swimming or cardio.':'A filled day means food was logged, a thick outline is a workout, a dashed one is swimming or cardio.'}</div></div></div>`;
 }

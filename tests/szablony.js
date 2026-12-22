@@ -42,7 +42,7 @@ const q0=await t0.nth(0).boundingBox(),q1=await t0.nth(1).boundingBox();ok(q0.y=
 const ilP=[];for(const i of[1,2,3,0]){await wyb(i);ilP.push(await prop.count())}ok(ilP.join()==='1,0,0,2','obiad ma jedną propozycję, kolacja i przekąski żadnej');
 await shot('30-tpl');
 await cd.tap();await p.waitForTimeout(150);ok((await today()).length===7&&await p.locator('.tpz').count()===0,'Cały dzień jak wczoraj: 7 pozycji, bez poprawek');
-await p.locator('#toast button').click();await p.waitForTimeout(400);ok((await today()).length===0&&await cd.count()===1,'Cofnij: dzień znowu pusty');
+await p.locator('#toast button').click();await p.waitForTimeout(400);ok((await today()).length===0&&await cd.count()===1,'Cofnij: dzień znowu pusty');await wyb(0);
 
 // 2. jedno dotknięcie: śniadanie jak wczoraj
 await t0.nth(0).click();await p.waitForTimeout(150);let t=await today();
@@ -50,7 +50,7 @@ ok(t.length===4&&t.every(i=>i.meal===0)&&t.map(i=>i.name).join(',')==='Płatki o
 ok((await txt('#toast span'))==='Śniadanie jak wczoraj: 4 produkty','komunikat: Śniadanie jak wczoraj: 4 produkty');
 ok(await p.locator('.dk [data-k=m0][aria-pressed=true]').count()===0&&await cd.count()===0,'po dodaniu propozycje śniadania i cały dzień znikają');
 await shot('31-tpl-added');
-await p.locator('#toast button').click();await p.waitForTimeout(150);ok((await today()).length===0&&await t0.count()===2&&await p.locator('.tpz').count()===0,'Cofnij usuwa całe śniadanie, propozycje wracają');
+await p.locator('#toast button').click();await p.waitForTimeout(150);await wyb(0);ok((await today()).length===0&&await t0.count()===2&&await p.locator('.tpz').count()===0,'Cofnij usuwa całe śniadanie, propozycje wracają');
 await t0.nth(0).click();await p.waitForTimeout(400);
 
 // 3. podmiana składnika: te same gramy, inna grupa produktów nie wchodzi

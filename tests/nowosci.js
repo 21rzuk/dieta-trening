@@ -44,7 +44,7 @@ await q.ctx.close();
 // nowa osoba: dla niej nowe jest wszystko, więc bez karty
 q=await otworz('',{});ok(await q.ls('fit.nowe')===VER,'pierwsze uruchomienie: nic nie jest „nowe”');await q.ctx.close();
 // w trakcie treningu
-q=await otworz(dane({trening:1}),STARA);
+q=await otworz(dane({trening:1}),STARA);await q.zak('dieta');
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');await q.tap('#sheet [data-a=nwGo][data-k=liczby]');ok(await q.p.locator('#nwp').isHidden(),'w trakcie treningu pasek nie zajmuje miejsca, bo nad nawigacją jest przerwa');await q.ctx.close();
 
 // kilka nowych: osobno na górze, bez powtórzeń niżej

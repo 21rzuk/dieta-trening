@@ -4,7 +4,9 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Postęp'],['ustaw','Ustawienia']];
 const WSPOLNE=[
-  {v:'1.35.0',k:'kciuk',g:'trening',t:'Trening pod kciukiem',o:'Dni i Start są na dole. W trakcie treningu kilogramy, powtórzenia i ptaszek też, zawsze w tym samym miejscu. Dzień zmienisz, przesuwając plakat w bok.',w:'Trening › pasek na dole',b:'Pokaże się, gdy skończysz trwający trening'},
+  {v:'1.36.0',k:'kciuk',g:'trening',t:'Trening pod kciukiem',o:'Dni i Start są na dole. W trakcie treningu kilogramy, powtórzenia i ptaszek też, zawsze w tym samym miejscu. Dzień zmienisz, przesuwając plakat w bok.',w:'Trening › pasek na dole',b:'Pokaże się, gdy skończysz trwający trening'},
+  {v:'1.35.0',k:'pasek',g:'dieta',t:'Mniej kart nad śniadaniem',o:'Waga, trening i basen stoją w jednym pasku. Ptaszek zapisuje, palec w bok zmienia liczbę. Przypomnienie o kopii jest pod posiłkami.',w:'Dieta › nad śniadaniem',b:'Pasek pokaże się, gdy będzie coś do zapisania na dziś'},
+  {v:'1.35.0',k:'sila',g:'postep',t:'Siła jest teraz w Treningu',o:'Wynik ćwiczenia i plan na 12 tygodni są w jednym miejscu. W Postępie zostają kalendarz i waga.',w:'Trening › Progres',b:'Progres pokaże się po pierwszym treningu z planu'},
   {v:'1.34.0',k:'podaj',g:'trening',t:'Podaj plan albo posiłek kodem',o:'Pokazujesz kod, druga osoba celuje aparatem i ma cały plan albo ten sam obiad.',w:'Trening › ⋯ przy planie › Podaj plan, a posiłek: Dodaj › Skanuj › Kod'},
   {v:'1.33.0',k:'ruchomy',g:'trening',t:'Plan zmieniany palcem',o:'Stuknij ćwiczenie i zmień serie, powtórzenia albo ciężar. Za kropki po lewej przeciągniesz je wyżej, niżej albo na inny dzień.',w:'Trening › ćwiczenie w planie',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.31.0',k:'palec',g:'dieta',t:'Zjedz palcem',o:'Zamiast wpisywać porcję, zjedz ją z ekranu: kawałek pizzy, pół szklanki mleka, trzy jajka.',w:'Dodaj › dowolny produkt'},

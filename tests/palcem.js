@@ -21,8 +21,8 @@ async function pull(l,dx,dy=0,name){await l.evaluate(e=>{const q=e.getBoundingCl
   const q=await l.boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2;await T('touchStart',x,y);for(let i=1;i<=12;i++)await T('touchMove',x+dx*i/12,y+dy*i/12);if(name){await wait(120);await shot(name)}await T('touchEnd');await wait(120)}
 const undo=async()=>{await p.locator('#toast button').tap();await wait()},toast=async()=>(await p.locator('#toast').textContent()).replace(/\u00a0/g,' ');
 // waga
-const wt=p.locator('pas-n[data-k=wt]');ok((await p.locator('.row.it',{has:wt}).innerText()).includes('wczoraj'),'waga na ekranie dnia, z ostatnim pomiarem');await shot('1-dzien');
-await pull(wt,K(-5),0,'2-waga');ok((await dzis()).weight===84.4&&!await wt.count(),'waga 5 kroków w lewo: 84,4 kg zapisane, karta znika');await undo();ok(!(await dzis()).weight&&await wt.count()===1,'Cofnij: wagi znowu nie ma');
+const wt=p.locator('pas-n[data-k=wt]');ok((await wt.innerText()).replace(/\s/g,'').startsWith('84,9'),'waga w pasku dnia, z ostatnim pomiarem');await shot('1-dzien');
+await pull(wt,K(-5),0,'2-waga');ok((await dzis()).weight===84.4&&!await wt.count(),'waga 5 kroków w lewo: 84,4 kg zapisane, znika z paska');await undo();ok(!(await dzis()).weight&&await wt.count()===1,'Cofnij: wagi znowu nie ma');
 await pull(wt,4,0);ok(!(await dzis()).weight,'drgnięcie palca o 4 px nic nie zapisuje');if(await p.locator('#nav [data-t=postep][aria-current=true]').count())await p.locator('#nav [data-t=dieta]').tap();
 await p.locator('[data-a=wSame]').tap();await wait();ok((await dzis()).weight===84.9,'„Bez zmian”: waga z ostatniego dnia');
 // basen

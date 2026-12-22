@@ -3,9 +3,9 @@
    stuknięcie rozwija go w miejscu, liczby zmienia palec w bok (ui/pas.js) albo stuknięcie w − i + na ich końcach, uchwyt przesuwa klocek w planie
    albo przenosi go na inny plan w pasku na górze. Tu jest rysowanie i przeciąganie, zapis jest w ui/app.js (akcje kl…).
    Format planów jest ten sam co wcześniej: reps to dalej tekst („5-8”, „max”, „45 s”), więc stare plany działają bez przepisywania. */
-import {BWX,LOADED,alts,cel,kg,range} from '../core/trening.js?v=1.34.0';
-import {nz} from '../core/util.js?v=1.34.0';
-import {pas} from './pas.js?v=1.34.0';
+import {BWX,LOADED,alts,cel,kg,range} from '../core/trening.js?v=1.35.0';
+import {nz} from '../core/util.js?v=1.35.0';
+import {pas} from './pas.js?v=1.35.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const UCH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h.01M16 6h.01M8 12h.01M16 12h.01M8 18h.01M16 18h.01"/></svg>';
 const kon=t=>(String(t).match(/^\s*\d+(?:\s*[-–]\s*\d+)?\s*([a-z].*)$/i)||[])[1]||''; // „45-60 s”: jednostka zostaje przy zmianie liczb
@@ -25,7 +25,7 @@ let g=null,cb=null;
 const S=()=>document.scrollingElement;
 function start(u,e){const el=u.closest('.klk'),list=el.parentNode;list.classList.add('drg');el.classList.add('wez'); // rozwinięte pole chowa się na czas przesuwania
   const pb=document.querySelector('.plb'),inne=pb?[...pb.querySelectorAll('[data-a=trSel]')].filter(b=>b.dataset.id!=='cardio'&&b.getAttribute('aria-pressed')!=='true'):[];
-  if(inne.length){pb.classList.add('cel');} // pasek planów stoi na dole, nad nawigacją
+  if(inne.length)pb.classList.add('cel'); // pasek planów stoi na dole, nad nawigacją
   const R=[...list.querySelectorAll('.klk')].map(x=>{const q=x.getBoundingClientRect();return{x,t:q.top+S().scrollTop,h:q.height}}),i=R.findIndex(r=>r.x===el);
   g={u,el,list,R,i,n:i,st:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st'))||0,pid:e.pointerId,x:e.clientX,y:e.clientY,pb:inne.length?pb:null,inne,cel:null,c0:R[i].t+R[i].h/2};
   try{u.setPointerCapture(e.pointerId)}catch(_){}rusz();g.raf=requestAnimationFrame(tik)}
@@ -39,7 +39,7 @@ function rusz(){const{el,R,i}=g,sy=S().scrollTop,Y=g.y+sy;let nad=null;
 const drg=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}};
 function tik(){if(!g)return;const top=g.st,h=(document.querySelector('.dk')||document.querySelector('#nav')).getBoundingClientRect().top; // palec przy krawędzi przewija ekran albo pasek planów
   if(g.pas){const b=g.pb;b.scrollLeft+=g.x<36?-6:g.x>innerWidth-36?6:0;rusz()}
-  else{const v=g.y<top+50?-7:g.y>h-50?7:0;if(v){const a=S().scrollTop;S().scrollTop=a+v;if(S().scrollTop!==a)rusz()}}
+  else{const v=g.y<top+50?-7:g.y>h-50&&g.list.getBoundingClientRect().bottom>h-8?7:0;if(v){const a=S().scrollTop;S().scrollTop=a+v;if(S().scrollTop!==a)rusz()}}
   g.raf=requestAnimationFrame(tik)}
 function koniec(ok){const o=g;if(!o)return;g=null;cancelAnimationFrame(o.raf);o.list.classList.remove('drg');o.el.classList.remove('wez');o.R.forEach(r=>r.x.style.transform='');
   if(o.pb){o.pb.classList.remove('cel');if(o.cel)o.cel.classList.remove('nad')}

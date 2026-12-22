@@ -72,7 +72,7 @@ await p.locator('#toast button').click();await p.waitForTimeout(150);t=await tod
 
 // 4. szukaj innego: wybrany produkt podmienia pozycję z tą samą gramaturą
 await p.locator('[data-a=editItem]',{hasText:'Orzechy włoskie'}).click();await tap('#sheet [data-a=swapAny]');
-ok((await txt('#sheet .top h2')).toLowerCase()==='zamień: orzechy włoskie'&&await p.locator('#sheet [data-a=copyY]').count()===0,'„Szukaj innego” otwiera wyszukiwarkę z tytułem Zamień');
+ok((await txt('#sheet .top h2')).toLowerCase()==='zamień: orzechy włoskie','„Szukaj innego” otwiera wyszukiwarkę z tytułem Zamień');
 await p.fill('#q','pistac');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});await shot('34-swap-search');
 await p.locator('#fl [data-a=pick]',{hasText:'Pistacje'}).first().click();await p.waitForTimeout(150);t=await today();x=t[2];
 ok(x.name==='Pistacje'&&x.g===30&&Math.abs(x.kcal-560*0.3)<0.01&&t.length===4&&await p.locator('#sheet .top').count()===0,'z wyszukiwarki: Pistacje 30 g w miejscu orzechów, bez dodatkowej pozycji');

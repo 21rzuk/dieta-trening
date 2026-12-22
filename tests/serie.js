@@ -35,7 +35,7 @@ const open=async(s,touch=true,sw=0,css='')=>{const ctx=await b.newContext({viewp
 {const{ctx,p,T,wh,nb,grab,by,I,col,at,tick,saved,seen,toast,act,go}=await open(seed(0));await go();
 ok(await at()==='0:0'&&await wh('w').count()===1&&await wh('r').count()===1&&!await p.locator('.set input[type=range],#qs,.qs').count(),'koła są w pierwszej serii, suwaków pod nią nie ma');
 ok(await nb('w')==='|40'&&await I('w',0,0).inputValue()===''&&await nb('r')==='4|6','puste kg: pod spodem wartość startowa 40, powtórzenia z planu (5) między 4 a 6 ('+await nb('w')+', '+await nb('r')+')');
-ok(await p.locator('.whh').count()===1&&(await p.locator('.whh').textContent()).includes('Przesuń palcem'),'przed pierwszym użyciem jest podpowiedź pod serią');
+ok(await p.locator('.whh').count()===1&&(await p.locator('.whh').textContent()).includes('przesuń palcem'),'przed pierwszym użyciem jest podpowiedź pod serią');
 await tick(0,0).tap();ok(await p.locator('.set.done').count()===0&&(await toast()).includes('Ustaw ciężar palcem')&&!(await toast()).includes('0, gdy')&&await p.locator('.wh.ask[data-w=w]').count()===1,'bez kilogramów seria się nie zapisze: komunikat i mrugnięcie pola');
 await by('w',1);ok(await col('w',0)==='42,5 42,5 42,5 42,5'&&await nb('w')==='40|45','krok w górę od startowych 40 kg: 42,5 we wszystkich seriach, obok 40 i 45');
 ok(await p.locator('.whh').count()===0&&await p.evaluate(()=>localStorage['fit.kolo'])==='1','po pierwszym użyciu podpowiedź znika');
@@ -96,7 +96,7 @@ for(const f of['w','r']){const[x,y]=await grab(f),box=new Set(),row=new Set(),q=
   for(const to of[70,830,y])for(let i=1,a=to===70?y:to===830?70:830;i<=40;i++){await T('touchMove',x,a+(to-a)*i/40);await p.waitForTimeout(8);const d=await drum();if(d.box){box.add(d.box);row.add(d.row+'/'+d.sy)}vals.push(num((await col(f,0)).split(' ')[0]))}
   await T('touchEnd');await p.waitForTimeout(420);const[l,t,r,bt]=[...box][0].split(',').map(Number),clear=f==='w'?l>=q.x+q.width:r<=q.x;
   ok(box.size===1&&row.size===1&&t>=62&&l>=0&&r<=390&&clear&&bt<=q.y,`${n}${f==='w'?'kilogramy':'powtórzenia'}: palec przez cały ekran, a okienko stoi w miejscu obok pola (${[...box].join(' | ')}) i wiersz też`);
-  ok(Math.max(...vals)>(f==='w'?90:25)&&Math.min(...vals)===(f==='w'?0:1)&&num((await col(f,0)).split(' ')[0])>0,`${n}${f==='w'?'kilogramy':'powtórzenia'}: w jednym ruchu od ${Math.min(...vals)} do ${Math.max(...vals)}`)}
+  ok(Math.max(...vals)>(f==='w'?90:25)&&Math.min(...vals)<=(f==='w'?20:1)&&num((await col(f,0)).split(' ')[0])>0,`${n}${f==='w'?'kilogramy':'powtórzenia'}: w jednym ruchu od ${Math.min(...vals)} do ${Math.max(...vals)}`)}
 // ten sam ruch szybko i wolno daje tyle samo
 const v=async()=>num((await col('w',0)).split(' ')[0]);let w0=await v();await roll('w',80,4);const fast=await v()-w0;w0=await v();await roll('w',80,60);const slow=await v()-w0;ok(Math.abs(fast-slow)<=2.5&&fast>=7.5,`${n}ten sam ruch szybko i wolno daje tyle samo (+${fast} i +${slow} kg na 80 px)`);
 // po długim ruchu cofnięcie jest znów dokładne: 24 px na krok

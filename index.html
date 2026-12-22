@@ -170,10 +170,10 @@ body.kb #shade~#toast.on{bottom:calc(var(--kb) + 10px)}
 #toast button{min-height:44px;padding:0 12px;font:700 16px var(--cond);color:inherit;text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.06em}
 svg.ch{display:block;width:100%;height:150px}
 svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em}
-.bars{display:flex;align-items:flex-end;gap:4px;height:120px;padding:12px 12px 0;position:relative}
-.bars i{flex:1;background:var(--line);min-height:2px}
-.bars i.on{background:var(--ink)}.bars i.over{background:repeating-linear-gradient(-45deg,var(--ink) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 2px var(--ink)}
-.bars u{position:absolute;left:12px;right:12px;border-top:2px dashed var(--mut)}
+/* pasek „dziś” nad posiłkami: waga, trening, basen, zakupy obok siebie */
+.row.dzp{padding:0;gap:0;flex-wrap:wrap;align-items:stretch;border-bottom:0}.dzp>.dzk{flex:1 1 104px;min-width:0;padding:8px 8px 6px;text-align:left;box-shadow:-1px -1px 0 var(--line)}.dzp.c4>.dzk{flex-basis:45%}.card:has(>.dzp){overflow:hidden}
+.dzk small{font:700 13px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.04em}.dzk>span{display:flex;align-items:center;justify-content:space-between;gap:2px;min-height:46px}.dzk>span>b{min-width:0;font:400 18px/1.15 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.dzk pas-n.gr{min-width:58px;padding-inline:0;background-size:50px 6px}.dzk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;flex:none}.dzk>span>i{flex:none;display:grid;place-items:center;width:30px;height:44px}.dzk .ib{width:44px;height:44px;margin-right:-6px}.dzk:only-child>span{justify-content:center;gap:20px}.zks .tpl+.card{margin-top:10px}
 .cap{font-size:13px;color:var(--mut);padding:6px 14px 10px}
 .cam{position:relative;border-radius:4px;overflow:hidden;background:#000;aspect-ratio:4/3;border:2px solid var(--edge)}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
@@ -410,12 +410,12 @@ body.kb .kes>p svg{width:auto;max-width:none;height:clamp(84px,calc(100dvh - var
 body:has(.dk) .rest{bottom:calc(64px + 136px + var(--sb))}body:has(.dk) #toast{bottom:calc(64px + 146px + var(--sb))}body.upd:has(.dk) #toast{bottom:calc(64px + 202px + var(--sb))}
 .setp,.dkt{display:none}
 @media(pointer:coarse){
-.setp:not(:has(+.nx>input:focus)){display:grid;height:48px;border:2px solid var(--ink);border-radius:4px;text-align:center;font:400 22px/1 Anton,"Barlow Condensed",sans-serif}.setp b{font-weight:400}.setp svg{width:22px;height:22px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:3}
-.set.nx:not(:has(>input:focus)),.fin{position:fixed;z-index:5;left:max(0px,50vw - 280px);right:max(0px,50vw - 280px);bottom:calc(64px + var(--sb));margin:0;background:#000;color:#fff;border-top:2px solid #fff;--ink:#fff;--card:#000;--bg:#000;--line:#3a3a3a;--edge:#fff;--mut:#b5b5b5}
-.set.nx:not(:has(>input:focus)){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px;padding:8px 16px 10px;gap:6px 8px}
-.set.nx:not(:has(>input:focus))>.dkt{display:flex;align-items:baseline;gap:10px;grid-row:1;grid-column:1/-1;margin:0;color:#b5b5b5;font:700 14px/22px var(--cond);text-transform:uppercase;letter-spacing:.06em}.dkt b{flex:1;color:#fff;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.set.nx:not(:has(>input:focus))>:not(.dkt){grid-row:2}.set.nx:not(:has(>input:focus))>.sn{display:none}.set.nx:not(:has(>input:focus))>:is([data-f=w],[data-w=w]){grid-column:1}.set.nx:not(:has(>input:focus))>:is([data-f=r],[data-w=r]){grid-column:2}
-.set.nx:not(:has(>input:focus))>.ok{grid-column:3;background:#fff;border-color:#fff}.set.nx:not(:has(>input:focus))>.ok svg{stroke:#000;width:38px;height:38px}.set.nx.done:not(:has(>input:focus))>.ok{background:#000}.set.nx.done:not(:has(>input:focus))>.ok svg{stroke:#fff}
+.setp:not(:has(+.pis)){display:grid;height:48px;border:2px solid var(--ink);border-radius:4px;text-align:center;font:400 22px/1 Anton,"Barlow Condensed",sans-serif}.setp b{font-weight:400}.setp svg{width:22px;height:22px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:3}
+.set.nx:not(.pis),.fin{position:fixed;z-index:5;left:max(0px,50vw - 280px);right:max(0px,50vw - 280px);bottom:calc(64px + var(--sb));margin:0;background:#000;color:#fff;border-top:2px solid #fff;--ink:#fff;--card:#000;--bg:#000;--line:#3a3a3a;--edge:#fff;--mut:#b5b5b5}
+.set.nx:not(.pis){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px;padding:8px 16px 10px;gap:6px 8px}
+.set.nx:not(.pis)>.dkt{display:flex;align-items:baseline;gap:10px;grid-row:1;grid-column:1/-1;margin:0;color:#b5b5b5;font:700 14px/22px var(--cond);text-transform:uppercase;letter-spacing:.06em}.dkt b{flex:1;color:#fff;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set.nx:not(.pis)>:not(.dkt){grid-row:2}.set.nx:not(.pis)>.sn{display:none}.set.nx:not(.pis)>:is([data-f=w],[data-w=w]){grid-column:1}.set.nx:not(.pis)>:is([data-f=r],[data-w=r]){grid-column:2}
+.set.nx:not(.pis)>.ok{grid-column:3;background:#fff;border-color:#fff}.set.nx:not(.pis)>.ok svg{stroke:#000;width:38px;height:38px}.set.nx.done:not(.pis)>.ok{background:#000}.set.nx.done:not(.pis)>.ok svg{stroke:#fff}
 .fin{padding:0}.fin .card{border:0;box-shadow:none;background:none}
 body:has(.set.nx,.fin) main{padding-bottom:calc(64px + 176px + var(--sb))}body.resting:has(.set.nx,.fin) main{padding-bottom:calc(64px + 232px + var(--sb))}
 body:has(.set.nx) .rest{bottom:calc(64px + 140px + var(--sb))}body:has(.fin) .rest{bottom:calc(64px + 128px + var(--sb))}
@@ -460,6 +460,6 @@ h1,h2,svg,.ring,.wh,.set>input,.nbv,.pas,.kes{-webkit-text-size-adjust:100%}.bar
 <nav id="nav"></nav>
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>
-<script type="module" src="ui/app.js?v=1.34.0"></script>
+<script type="module" src="ui/app.js?v=1.35.0"></script>
 </body>
 </html>

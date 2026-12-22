@@ -50,7 +50,7 @@ async function tel(stan,url='',o={}){const c=await br.newContext({viewport:{widt
 const patrz=async(na,kto)=>kto.evaluate(u=>{window.kadr=u},'data:image/png;base64,'+(await na.screenshot()).toString('base64')),dalej=p=>p.evaluate(()=>{window.kadr=null});
 const a=await tel(A),b=await tel(B);
 /* plan */
-await a.tap2('nav button:nth-child(2)');await a.tap2('.pls [data-a=editR]');await a.tap2('#sheet [data-a=podaj]');await a.waitForSelector('#podb:enabled');await b.tap2('nav button:nth-child(2)');await b.tap2('[data-a=trPlus]');await b.tap2('[data-a=podSkan]');await patrz(a,b);
+await a.tap2('nav button:nth-child(2)');await a.tap2('.klx [data-a=editR]');await a.tap2('#sheet [data-a=podaj]');await a.waitForSelector('#podb:enabled');await b.tap2('nav button:nth-child(2)');await b.tap2('[data-a=trPlus]');await b.tap2('[data-a=podSkan]');await patrz(a,b);
 await b.waitForSelector('[data-a=podBierz]',{timeout:12000});await dalej(b);const t1=await b.txt('#sheet');ok(/DOSTAJESZ PLAN/i.test(t1)&&/Moje <i>dziwne<\/i> ćwiczenie 3 × 12/.test(t1),'plan: kod z ekranu drugiego telefonu, obcy tekst nie staje się kodem strony');
 await b.tap2('[data-a=podBierz]');let s=await b.S();const rr=Object.values(s.routines);ok(rr.length===4&&rr.some(x=>x.name==='Push 2'&&x.d==null)&&rr.some(x=>x.name==='Pull'&&x.d===3),'plan: własny Push zostaje, podany to „Push 2”, a zajęty poniedziałek zostaje przy starym planie');
 await b.tap2('#toast button');ok(Object.keys((await b.S()).routines).length===2,'plan: „Cofnij” usuwa tylko podane');
@@ -71,7 +71,7 @@ const w=await tel(B);await w.tap2('[data-a=add]');await w.tap2('#sheet [data-a=s
 await w.goto('about:blank');
 /* pusty dzień, wąski ekran i angielska wersja */
 const z=await tel(st({}));await z.setViewportSize({width:320,height:640});await z.tap2('[data-a=add]');await z.tap2('#sheet [data-a=skan]');ok(!await z.locator('#sheet [data-a=podajJ]').count()&&await z.evaluate(()=>document.querySelector('#sheet').scrollWidth<=innerWidth),'pusty dzień: „Skanuj” bez pustych propozycji, 320 px bez przewijania w bok');
-const e=await tel(A,'en/');await e.tap2('nav button:nth-child(2)');await e.tap2('.pls [data-a=editR]');await e.tap2('#sheet [data-a=podaj]');await e.waitForSelector('#podb:enabled');ok(/SHARE PLAN/i.test(await e.txt('#sheet h1'))&&!/[ąćęłńóśźż]/i.test((await e.txt('#sheet')).replace(/Moje.*/,'')),'po angielsku: arkusz bez polskich słów');
+const e=await tel(A,'en/');await e.tap2('nav button:nth-child(2)');await e.tap2('.klx [data-a=editR]');await e.tap2('#sheet [data-a=podaj]');await e.waitForSelector('#podb:enabled');ok(/SHARE PLAN/i.test(await e.txt('#sheet h1'))&&!/[ąćęłńóśźż]/i.test((await e.txt('#sheet')).replace(/Moje.*/,'')),'po angielsku: arkusz bez polskich słów');
 await e.tap2('[data-a=podLink]');const le=await e.evaluate(()=>window.linkP),oe=await rozbierz(le);ok(le.includes('/dieta-trening/en/#p=')&&oe.dni[0].ex[0].name==='Wyciskanie sztangi na ławce','angielski link prowadzi do en/, a znane ćwiczenia wracają u mnie po polsku');
 const he=le.slice(le.indexOf('#')),en2=await tel('',he.replace(/^/,'en/'));ok(/WELCOME|SZLIF/i.test(await en2.txt('#sheet'))&&/Barbell bench press/.test(await en2.txt('#sheet')),'angielski link bez Szlifu: plan po angielsku');
 const pp=await tel(B,'en/'+he);await pp.waitForTimeout(600);ok(!/\/en\//.test(pp.url())&&/Wyciskanie sztangi/.test(await pp.txt('#sheet')),'angielski link w telefonie z polskim Szlifem: zostaje polski, plan też');

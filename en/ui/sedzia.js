@@ -85,7 +85,7 @@ export function sedzia(o={}){
   strum=s;zr='aparat';V.srcObject=s;V.muted=true;V.play().catch(()=>{});E.classList.toggle('lustro',twarz==='user');$('[data-s=ob]').hidden=false;czuwaL();o.naStart?.();
   if(await wczytaj()){nowyS();szukam()}}
  async function film(f){if(!f)return;dz();mow(' ');stopS();clearTimeout(ost);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(film0=f);zr='film';pomiar=[];zlych=0;E.classList.remove('lustro');$('[data-s=ob]').hidden=true;tasma('');$('.cel').textContent='';V.muted=true;V.src=url;V.load();
-  if(!await wczytaj())return;nowyS();tasma(nazwa());podpis();tryb='szukam';D.innerHTML='<p role="status">Watching…</p>';V.currentTime=0;
+  if(!await wczytaj())return;nowyS();tasma(nazwa());podpis();tryb='szukam';D.innerHTML='<p role="status">Watching…</p>';V.currentTime=0;co=170;og=0;V.playbackRate=.36; // rusza powoli: pierwsze klatki model liczy najdłużej, a film nie może mu wtedy uciec z pierwszym powtórzeniem
   V.play().catch(()=>{if(tryb==='szukam')D.innerHTML='<div class="bt"><button class="gl" data-s="graj">Watch the set</button></div>'})}
  V.addEventListener('ended',()=>{if(zr!=='film'||tryb==='blad')return;if(S?.seria.length)zdarz([S.zamknij(V.currentTime)]);else if(!/wynik/.test(tryb))blad('film','I can\'t see a set','The video doesn\'t show your whole body or a full rep. The phone has to see you from head to toe.')});
  V.addEventListener('error',()=>{if(zr==='film'&&V.getAttribute('src'))blad('film','Can\'t open it','This browser can\'t play this video.')});
@@ -111,7 +111,7 @@ export function sedzia(o={}){
   for(const i of [11,12,13,14,15,16,23,24,25,26,27,28]){if((lm[i].visibility??1)<.35)continue;X.beginPath();X.arc(...q(i),g*1.05,0,7);X.fillStyle='#000';X.fill();X.lineWidth=g*.5;X.strokeStyle='#fff';X.stroke()}
   const r=S?.ruch;if((r==='przysiad'||r==='drazek')&&(tryb==='liczy'||tryb==='gotow')){const pel=S.postep()>=1,l=r==='przysiad'?[25,26]:[15,16],y=(q(l[0])[1]+q(l[1])[1])/2,x=(q(23)[0]+q(24)[0])/2,s=Math.abs(q(11)[1]-q(23)[1])*1.35+30;
    for(const[kol,gr]of[['#000',7],['#fff',3.5]]){X.setLineDash(pel?[]:[12,11]);X.lineCap='butt';X.strokeStyle=kol;X.lineWidth=gr;X.beginPath();X.moveTo(x-s,y);X.lineTo(x+s,y);X.stroke()}X.setLineDash([])}}
- let og=0,co=60;
+ let og=0,co=170;
  function klatka(){if(!zyje)return;requestAnimationFrame(klatka);if(tryb==='przerwa')odlicz();
   if(!L||!S||!/szukam|gotow|liczy|wynik|przerwa/.test(tryb)||!V.videoWidth||V.readyState<2)return;const t=zr==='aparat'?performance.now()/1e3:V.currentTime;if(t===pt)return;if(zr==='film'&&V.paused&&!V.ended)return;pt=t;
   const k=480/Math.max(V.videoWidth,V.videoHeight),w=Math.round(V.videoWidth*k),h=Math.round(V.videoHeight*k);if(mal.width!==w||mal.height!==h){mal.width=w;mal.height=h}mx.drawImage(V,0,0,w,h);

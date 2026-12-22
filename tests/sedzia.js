@@ -104,13 +104,15 @@ await q.p.evaluate(()=>{window.ODMOW='NotReadableError'});await q.tap('#sdz [dat
 await q.tap('#sdz [data-s=x]');await q.p.evaluate(()=>{window.WOLNO=400});await q.wejdz();ok(await q.czekaj('Za wolno.*wybierz film',20000),'za wolny telefon: proponuje film zamiast zgubionych powtórzeń');await q.ctx.close()}
 {const q=await otworz(DANE());await q.trening();await q.p.evaluate(()=>{window.PSUJ=1});await q.wejdz();await q.tap('#sdz [data-s=ap]');ok(await q.czekaj('Nie ruszy tutaj.*jak zawsze'),'telefon nie daje rady z modelem: komunikat');await q.ctx.close()}
 
-// z „Co nowego” do włącznika, potem próba poza treningiem; tu prawdziwy model i film
-{const q=await otworz(DANE({bez:1,wyl:1}),{prawdziwy:1,nowe:'1.30.0'}),{p,tap,czekaj}=q;await tap('.nwo');await tap('#sheet [data-k=sedzia]');ok(await p.locator('#sedzK [data-a=sedzOn]').isVisible(),'„Pokaż” z „Co nowego” prowadzi do włącznika');await tap('#sedzK [data-a=sedzOn]');await tap('#sedzK [data-a=sedzTest]');await p.waitForSelector('#sdz h1');
-await p.setInputFiles('#sdz input[type=file]',path.join(__dirname,'sedzia.webm'));ok(await czekaj('powtórze.*Następny film',70000),'prawdziwy model ogląda film do końca');const s=await q.D(),[,pel,pol]=(s.match(/^(\d) powtórze\S+ (\d) połów/i)||[]).map(Number);
-// dwa z czterech pełnych przysiadów w filmie są ledwo za granicą głębokości (1,06 i 1,03 przy progu 1), więc na obciążonym komputerze, gdy model widzi mniej klatek, bywają połówkami; prawdziwa połówka (0,8) nigdy nie może przejść
-ok(pel+pol===6&&pel>=2&&pel<=4&&/nic się nie wpisuje/.test(s),`widzi wszystkie sześć ruchów, obu połówek nie zalicza i nic nie wpisuje (pełne ${pel} z 4)`);
-if(process.env.ZRZUTY)await p.screenshot({path:`${process.env.ZRZUTY}/sedzia-film-${scheme}.png`});
-await tap('#sdz [data-s=fin]');ok(await p.evaluate(()=>!Object.keys(JSON.parse(localStorage.getItem('fit.v1')).workouts).length)&&await q.n('#sdz')===0,'dziennik bez zmian');await q.ctx.close()}
+// z „Co nowego” do włącznika, potem próba poza treningiem
+{const q=await otworz(DANE({bez:1,wyl:1}),{nowe:'1.30.0'}),{p,tap,czekaj}=q;await tap('.nwo');await tap('#sheet [data-k=sedzia]');ok(await p.locator('#sedzK [data-a=sedzOn]').isVisible(),'„Pokaż” z „Co nowego” prowadzi do włącznika');await tap('#sedzK [data-a=sedzOn]');await tap('#sedzK [data-a=sedzTest]');await p.waitForSelector('#sdz h1');
+await tap('#sdz [data-s=ap]');await czekaj('Widzę Cię');await q.graj([['przysiad',[1,1,1]]]);ok(await czekaj('3 powtórzenia.*nic się nie wpisuje',25000),'próba liczy, ale nic nie wpisuje');await tap('#sdz [data-s=x]');ok(await p.evaluate(()=>!Object.keys(JSON.parse(localStorage.getItem('fit.v1')).workouts).length)&&await q.n('#sdz')===0,'dziennik bez zmian');await q.ctx.close()}
+
+// prawdziwy model i film w trakcie treningu
+{const q=await otworz(DANE(),{prawdziwy:1}),{p,tap,czekaj}=q;await q.trening();await q.wejdz();await p.setInputFiles('#sdz input[type=file]',path.join(__dirname,'sedzia.webm'));ok(await czekaj('powtórze.*Wpisane',90000),'prawdziwy model ogląda film i wpisuje serię');const s=await q.D(),[,pel,pol]=(s.match(/^(\d) powtórze\S+ (\d) połów/i)||[]).map(Number);
+// dwa z czterech pełnych przysiadów w filmie są ledwo za granicą głębokości (ok. 1,05 przy progu 1), więc czasem wychodzą jako połówki; prawdziwe połówki (najwyżej 0,83) nie mogą przejść
+ok(pel+pol===6&&pel>=2&&pel<=4&&await q.serie(0)===`80×${pel} ✓, 80×5`,`widzi wszystkie sześć ruchów, obu połówek nie zalicza (pełne ${pel} z 4): ${s.slice(0,50)}`);
+if(process.env.ZRZUTY)await p.screenshot({path:`${process.env.ZRZUTY}/sedzia-film-${scheme}.png`});await tap('#sdz [data-s=x]');await q.ctx.close()}
 
 // bez internetu po pierwszym pobraniu
 {const q=await otworz(DANE(),{sw:1,prawdziwy:1}),{p,tap,czekaj}=q;await p.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:30000});ok(!await p.evaluate(async()=>{for(const k of await caches.keys())for(const r of await(await caches.open(k)).keys())if(/vendor\/poza/.test(r.url))return true;return false}),'sama aplikacja nie pobiera modelu');

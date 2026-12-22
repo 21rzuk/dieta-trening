@@ -10,7 +10,7 @@ const FONTS = ['anton-latin-400', 'anton-latin-ext-400',
   ...[600, 700].flatMap(w => ['barlow-condensed-latin-' + w, 'barlow-condensed-latin-ext-' + w])].map(f => '../fonts/' + f + '-normal.woff2');
 // kod aplikacji w modułach ES; numer wersji w adresie (ten sam co VER i ?v= w importach, zmienia go tools/wersja.js),
 // więc po aktualizacji strona nigdy nie składa nowych plików ze starymi
-const V = '1.25.4';
+const V = '1.25.5';
 const MODS = ['ui/app-en.js', 'core/nazwy.js', 'ui/albumy.js', 'ui/okladki.js', 'ui/tasma.js', 'core/plyty.js', 'core/util.js', 'core/state.js', 'core/jezyk.js', 'core/foods.js', 'core/podstawowe.js', 'core/dania.js', 'core/trening.js', 'core/ai.js', 'core/cele.js', 'core/paragon.js', 'ui/pas.js', 'ui/przesun.js', 'platform/store.js'];
 const REST = ['manifest.webmanifest', '../polityka.html', '../icons/icon-180.png', '../icons/icon-192.png', '../icons/icon-512.png',
   '../vendor/barcode-detector.js', '../vendor/zxing_reader.wasm', ...FONTS];

@@ -52,7 +52,7 @@ const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0|
 const otworz=async(set,items=SN)=>{S(KOSZ,items,set);const zapis=JSON.stringify({...ST.S,savedAt:1}),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block'});
   await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},zapis);await c.route(u=>/openfoodfacts|anthropic/.test(u.hostname),r=>r.abort());
   const p=await c.newPage();p.setDefaultTimeout(4000);p.on('pageerror',e=>errs.push(e.message));const[Y,M,D]=t.split('-').map(Number);await p.clock.install({time:new Date(Y,M-1,D,13,0)});await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');await p.clock.runFor(400);
-  const items2=()=>p.evaluate(d=>JSON.parse(localStorage['fit.v1']).days[d].items,t),lod=p.locator('[data-a=zLod]');return{p,lod,items:items2}};
+  const items2=()=>p.evaluate(d=>JSON.parse(localStorage['fit.v1']).days[d].items,t),lod=p.locator('[data-z=lod]');return{p,lod,items:items2}};
 {const{p,lod,items}=await otworz(CEL);ok(await lod.count()===2&&(await lod.first().getAttribute('data-m'))==='1','obiad ma dwie propozycje „Z lodówki”, inne posiłki żadnej');
  const txt=(await lod.first().textContent()).replace(/\u00a0/g,' ');ok(/^Z lodówki · \d+ g białka/.test(txt)&&/Pierś z kurczaka \d+ g/.test(txt),'widać białko i gramy: '+txt);ok(await lod.first().evaluate(e=>getComputedStyle(e).borderTopStyle)==='dashed','przerywana ramka jak przy innych propozycjach');
  await lod.first().scrollIntoViewIfNeeded();await p.screenshot({path:`${__dirname}/zrzuty/lodowka-${arg}.png`});

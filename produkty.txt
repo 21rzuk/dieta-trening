@@ -10,43 +10,43 @@
 |Pasztecik z kurczakiem BBQ (Lubaszka)|338|10|20|29|120||1
 |Bułka wysokobiałkowa (Lubaszka)|279|18|8.5|30|100||1
 |Skyrnik (Lubaszka)|248|7.2|20|9.3|170||1
-|Big Mac (McDonald's)|231|11.5|12|18|235||1
-|McRoyal (McDonald's)|256|15.4|13|18|214||1
-|McDouble (McDonald's)|252|14.8|13|19|162||1
-|Hamburger (McDonald's)|243|13|8.9|27|106||1
-|Cheeseburger (McDonald's)|254|13.3|11|25|120||1
-|McChicken (McDonald's)|229|11.1|9|25|189||1
-|WieśMac (McDonald's)|261|13.3|16|15|233||1
-|Chikker (McDonald's)|272|9.4|12|30|150||1
-|McWrap Klasyczny z chrupiącym kurczakiem (McDonald's)|209|9.1|8.5|23|274||1
-|McWrap Bekon Deluxe z chrupiącym kurczakiem (McDonald's)|248|9.6|13|23|261||1
-|Podwójny McRoyal (McDonald's)|263|18|16|13|303||1
-|Podwójny WieśMac (McDonald's)|279|16|19|10|347||1
-|Jalapeño Burger (McDonald's)|250|11.6|12|24|121||1
-|Red Chikker (McDonald's)|225|9.2|6.1|32|152||1
-|Burger Drwala (McDonald's)|287|12.2|16|22|319||1
-|Chicken McNuggets 4 szt. (McDonald's)|241|15|11|19|73||1
-|Chicken McNuggets 6 szt. (McDonald's)|241|15|11|19|109||1
-|Chicken McNuggets 9 szt. (McDonald's)|241|15|11|19|163||1
-|Chicken McNuggets 20 szt. (McDonald's)|241|15|11|19|362||1
-|Chicken Tenders 3 szt. (McDonald's)|267|19|14|17|135||1
-|Chicken Tenders 5 szt. (McDonald's)|267|19|14|17|225||1
-|Frytki małe (McDonald's)|287|3.6|14|36|80||1
-|Frytki średnie (McDonald's)|287|3.6|14|36|114||1
-|Frytki duże (McDonald's)|287|3.6|14|36|150||1
-|Lody z polewą czekoladową (McDonald's)|185|3.9|5.3|30|151||1
-|McFlurry Lion (McDonald's)|173|3.8|5.3|27|159||1
-|Ciastko jabłkowe (McDonald's)|284|2.9|15|34|80||1
-|McMuffin Jajko (McDonald's)|228|12|10|22|117||1
-|McMuffin Avocado (McDonald's)|178|7.4|9|17|159||1
-|Sos słodko-kwaśny (McDonald's)|172|0.3|1.3|39|30||1
-|Sos barbecue (McDonald's)|152|1.1|1.2|34|29||1
-|Sos czosnkowy (McDonald's)|709|1.1|77|3.6|24||1
-|Sos śmietanowy (McDonald's)|432|1.9|43|9.2|25||1
-|Sos majonezowy (McDonald's)|242|0.6|21|12|20||1
-|Sos musztardowo-chrzanowy (McDonald's)|618|1.9|67|3.7|19||1
-|Sos 1000 wysp (McDonald's)|202|1.1|19|6.7|41||1
-|Sos winegret (McDonald's)|478|0.3|52|2.9|39||1
+|Big Mac (McDonald's)|231|11.5|12|18|235|mcdonalds mc donald|1
+|McRoyal (McDonald's)|256|15.4|13|18|214|mcdonalds mc donald|1
+|McDouble (McDonald's)|252|14.8|13|19|162|mcdonalds mc donald|1
+|Hamburger (McDonald's)|243|13|8.9|27|106|mcdonalds mc donald|1
+|Cheeseburger (McDonald's)|254|13.3|11|25|120|mcdonalds mc donald|1
+|McChicken (McDonald's)|229|11.1|9|25|189|mcdonalds mc donald|1
+|WieśMac (McDonald's)|261|13.3|16|15|233|mcdonalds mc donald|1
+|Chikker (McDonald's)|272|9.4|12|30|150|mcdonalds mc donald|1
+|McWrap Klasyczny z chrupiącym kurczakiem (McDonald's)|209|9.1|8.5|23|274|mcdonalds mc donald|1
+|McWrap Bekon Deluxe z chrupiącym kurczakiem (McDonald's)|248|9.6|13|23|261|mcdonalds mc donald|1
+|Podwójny McRoyal (McDonald's)|263|18|16|13|303|mcdonalds mc donald|1
+|Podwójny WieśMac (McDonald's)|279|16|19|10|347|mcdonalds mc donald|1
+|Jalapeño Burger (McDonald's)|250|11.6|12|24|121|mcdonalds mc donald|1
+|Red Chikker (McDonald's)|225|9.2|6.1|32|152|mcdonalds mc donald|1
+|Burger Drwala (McDonald's)|287|12.2|16|22|319|mcdonalds mc donald|1
+|Chicken McNuggets 4 szt. (McDonald's)|241|15|11|19|73|mcdonalds mc donald|1
+|Chicken McNuggets 6 szt. (McDonald's)|241|15|11|19|109|mcdonalds mc donald|1
+|Chicken McNuggets 9 szt. (McDonald's)|241|15|11|19|163|mcdonalds mc donald|1
+|Chicken McNuggets 20 szt. (McDonald's)|241|15|11|19|362|mcdonalds mc donald|1
+|Chicken Tenders 3 szt. (McDonald's)|267|19|14|17|135|mcdonalds mc donald|1
+|Chicken Tenders 5 szt. (McDonald's)|267|19|14|17|225|mcdonalds mc donald|1
+|Frytki małe (McDonald's)|287|3.6|14|36|80|mcdonalds mc donald|1
+|Frytki średnie (McDonald's)|287|3.6|14|36|114|mcdonalds mc donald|1
+|Frytki duże (McDonald's)|287|3.6|14|36|150|mcdonalds mc donald|1
+|Lody z polewą czekoladową (McDonald's)|185|3.9|5.3|30|151|mcdonalds mc donald|1
+|McFlurry Lion (McDonald's)|173|3.8|5.3|27|159|mcdonalds mc donald|1
+|Ciastko jabłkowe (McDonald's)|284|2.9|15|34|80|mcdonalds mc donald|1
+|McMuffin Jajko (McDonald's)|228|12|10|22|117|mcdonalds mc donald|1
+|McMuffin Avocado (McDonald's)|178|7.4|9|17|159|mcdonalds mc donald|1
+|Sos słodko-kwaśny (McDonald's)|172|0.3|1.3|39|30|mcdonalds mc donald|1
+|Sos barbecue (McDonald's)|152|1.1|1.2|34|29|mcdonalds mc donald|1
+|Sos czosnkowy (McDonald's)|709|1.1|77|3.6|24|mcdonalds mc donald|1
+|Sos śmietanowy (McDonald's)|432|1.9|43|9.2|25|mcdonalds mc donald|1
+|Sos majonezowy (McDonald's)|242|0.6|21|12|20|mcdonalds mc donald|1
+|Sos musztardowo-chrzanowy (McDonald's)|618|1.9|67|3.7|19|mcdonalds mc donald|1
+|Sos 1000 wysp (McDonald's)|202|1.1|19|6.7|41|mcdonalds mc donald|1
+|Sos winegret (McDonald's)|478|0.3|52|2.9|39|mcdonalds mc donald|1
 |Kentucky Nóżka (KFC)|246|22|14|8.8|69||1
 |Kentucky Pierś (KFC)|236|27|11|7.3|100||1
 |Kentucky Żebro (KFC)|207|27|10|5.1|150||1

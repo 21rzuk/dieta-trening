@@ -444,7 +444,7 @@ export const offTxt=x=>typeof x.off==='number'?'−'+x.off+'%':x.off?String(x.of
 
 /* ---------- duża baza produktów ----------
    produkty.txt to wyciąg z Open Food Facts (licencja ODbL): produkty sprzedawane w Polsce i z polskim kodem kreskowym (590), z pełnymi wartościami.
-   Ładuje się przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii: kod|nazwa|kcal|B|T|W|porcja|słowa do szukania|1, gdy porcja to cała sztuka.
+   Ładuje się przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii: kod|nazwa|kcal|B|T|W|porcja|słowa do szukania|firma (1: porcja to cała sztuka, 0: bez wagi).
    Na początku pliku produkty z piekarni i sieci (tools/miejsca.txt), bez kodu. */
 export const DBV='en-2026-12-21'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
 /* ulubione: S.favs[id] = {name, kcal, p, f, c na 100 g, g porcja, code?, off?}. Id z nazwy, więc jeden produkt to zawsze jeden wpis.

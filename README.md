@@ -239,6 +239,8 @@ Cel na każdy trening i rozpiskę na 12 tygodni liczy silnik progresu (`sessions
 
 Cel na dziś trafia do każdej serii przy starcie treningu z planu, a karta Progres (Trening) i linia przerywana na wykresie Siła (Postęp) pokazują rozpiskę.
 
+Historię z Hevy, Strong i FitNotes wczytuje się plikiem CSV z tamtej aplikacji (pusta Historia, ostatni krok powitania albo Ustawienia, Dane). Czyta go `core/historia.js` w telefonie, a angielskie nazwy ćwiczeń zamienia `core/cwiczenia-en.js`: niepewne pokazuje do sprawdzenia, nieznane zostawia pod nazwą z pliku. Rozgrzewki są pomijane, funty przeliczane na kilogramy, a ten sam plik drugi raz nic nie dodaje, bo id treningu powstaje z daty i godziny. Istniejące wpisy zostają bez zmian. Wczytane treningi mają `imp` z nazwą aplikacji. Układ plików pochodzi z opisów innych programów, nie z prawdziwych eksportów (22 grudnia 2026).
+
 Historię z notatek wczytuje się jak kopię (Ustawienia, Dane, Wczytaj kopię): plik JSON z kluczem `workouts`, treningi mają `imp: 1`, więc w historii nie udają czasu trwania.
 
 ## Wygląd
@@ -280,6 +282,7 @@ node tests/liczba-palcem.js light
 node tests/przesun.js light
 node tests/zdanie.js
 node tests/plan-zdanie.js light
+node tests/historia.js light
 node tests/literowki.js light
 node tests/porcje.js light
 node tests/klawiatura.js
@@ -332,6 +335,8 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/duza-czcionka.js` podstawia rozmiar czcionki systemowej i sprawdza, że „Większy tekst” z Ustawień iPhone'a powiększa teksty Szlifu (do 135%, `tekst` w `ui/app.js`), a na najmniejszym iPhonie nic się nie ucina i nie nachodzi na siebie. Samego odczytu czcionki systemowej nie widzi żaden test, tylko prawdziwy iPhone.
 
 `tests/lodowka.js` sprawdza „Z lodówki”: porę posiłku, różne propozycje, świeże mięso po dwóch wpisach, dzień bez celu, ciążę, 400 losowych dni (nic ponad pasmo, zwykłe porcje) oraz wpis jednym stuknięciem i Cofnij na ekranie. `node tests/lodowka.js silnik` puszcza samą część bez przeglądarki.
+
+`tests/historia.js` sprawdza wczytywanie historii z innej aplikacji na wymyślonych plikach w układzie Hevy, Strong i FitNotes: jednostki, rozgrzewki, ten sam plik drugi raz, cofnięcie, zachowanie dawnych wpisów, pięć lat treningów i wersję angielską.
 
 `tests/plan-zdanie.js` sprawdza „Nowy plan” z tekstu: 29 wymyślonych planów (dyktowane, notatki, tabelki, dni) odczytanych co do serii, każdą nazwę z listy ćwiczeń, śmieci zamiast planu, a na ekranie poprawki, które zostają przy dalszym dyktowaniu, zapis, Cofnij i ręczny edytor. `silnik` puszcza samo czytanie tekstu.
 

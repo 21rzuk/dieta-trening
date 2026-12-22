@@ -1,6 +1,7 @@
 // Test: szukanie w „Dodaj” wybacza jedną pomyłkę w słowie, ale tylko wtedy, gdy zwykłe szukanie nic nie znajdzie. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/literowki.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const fs=require('fs'),path=require('path');
 const CHROME=process.env.CHROME||(fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined);
 const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
@@ -22,7 +23,7 @@ ok(u.brak===2&&u.zbedna===2&&u.zla===2&&u.zamiana===2,'brakująca, zbędna, zła
 ok(u.poczatek===1&&u.dwie===0&&u.inne===0,'sam początek słowa słabiej, dwie pomyłki i inne słowo wcale');
 ok(!u.krotkie&&!u.liczba,'krótkich słów i liczb nie zgaduje');
 
-await p.locator('[data-a=add][data-m="0"]').first().click();
+await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').first().click();
 await p.fill('#q','nutella');await p.waitForFunction(()=>/Nutella/.test(document.querySelector('#fl').innerText)); // baza z produkty.txt wczytana
 const search=async q=>{await p.fill('#q',q);await p.waitForTimeout(150);return p.evaluate(()=>({n:[...document.querySelectorAll('#fl [data-a=pick]')].map(x=>(x.firstElementChild||x).firstChild.textContent.trim()),t:document.querySelector('#fl').innerText.includes('Podobne nazwy')}))};
 for(const[q,re]of[['kurcak',/^Kurczak/],['skyyr',/^Skyr/],['twróg',/^Twaróg/],['jajecznca',/^Jajecznica/],['serek wejski',/^Serek wiejski/],['jogrut naturalny',/^Jogurt naturalny/],['granloa',/^Granola domowa$/],['kotlet babic',/^Kotlet babci Zosi$/]]){

@@ -138,16 +138,16 @@ function x2(i){const d=day(cur,1),g=grpOf(i),n=g.length,nm=short(i.name); // dwa
    Przed nimi najwyżej jedna rzecz ponadto (kolejka: dodatek). Nowa funkcja nie dostaje własnego miejsca na ekranie, tylko staje w tej kolejce. Budżetu pilnuje tests/budzet.js. */
 let dkS=null,dkI=0; // wybrana zakładka pulpitu (null: wybiera aplikacja) i liczba produktów w tym posiłku, gdy ją wybrano: po dopisaniu wybór znów należy do aplikacji
 const DKP=['Breakfast','Lunch','Dinner','Snack'],ileM=m=>day(cur).items.filter(i=>i.meal===m).length;
-const wagi=()=>Object.keys(S.days).filter(k=>S.days[k].weight).sort(),wazyS=()=>{const t=today();return wagi().filter(k=>k<t&&k>=shift(t,-7)).length>=3}; // waży się regularnie: rano waga jest pierwsza
-const wagaP=()=>{const w=day(today()).weight;return`<div class="pls row qa it">${pas('wt',d1(w||lastW()),'kg')}${w?'':'<button class="btn" data-a="wSame">Save weight</button>'}<button class="ib" data-a="wagaA" aria-label="Weight chart">${IC.chart}</button></div>`};
-const posilekP=m=>{const k=ileM(m)?'':karta(cur,m);return k?`<div class="pls dkm"><div class="naCz">${k}</div><button class="inne" data-a="add" data-m="${m}" aria-label="${MEALS[m]}: something else">${IC.plus}Other</button></div>`:`<div class="pls dkm"><button class="btn" data-a="add" data-m="${m}">+ ${DKP[m]}</button></div>`};
+const wagi=()=>Object.keys(S.days).filter(k=>S.days[k].weight).sort(),nieWazy=()=>!wagi().length&&Object.keys(S.days).filter(k=>S.days[k].items.length).length>6,wazyS=()=>{const t=today();return wagi().filter(k=>k<t&&k>=shift(t,-7)).length>=3}; // waży się regularnie: rano waga jest pierwsza. nieWazy: tydzień wpisów i ani jednej wagi, więc nie zaczepiamy (wagę zapisze w Kalendarzu)
+const wagaP=()=>{const w=day(today()).weight;if(!w&&!lastW())return dkBtn('data-a="wagaA"','+ Weight');return`<div class="pls row qa it">${pas('wt',d1(w||lastW()),'kg')}${w?'':'<button class="btn" data-a="wSame">Save weight</button>'}<button class="inne" data-a="wagaA">${IC.chart}Chart</button></div>`};
+const posilekP=m=>{const k=ileM(m)?'':karta(cur,m);return k?`<div class="pls dkm"><div class="naCz">${k}</div><button class="inne" data-a="add" data-m="${m}" aria-label="${MEALS[m]}: something else">${IC.plus}${DKP[m]}</button></div>`:`<div class="pls dkm"><button class="btn" data-a="add" data-m="${m}">+ ${DKP[m]}</button></div>`};
 const dkBtn=(a,t,x='')=>`<div class="pls"><button class="btn" ${a}>${t}</button>${x}</div>`,dkX=(a,l)=>`<button class="ib" ${a} aria-label="${l}">${IC.x}</button>`;
 function dodatek(gotowe){ // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia i układanie listy dopiero, gdy posiłki są wpisane
   if(!gotowe)return null;
   if(kopiaT())return{k:'kopia',n:'Backup',c:()=>dkBtn('data-a="backup"','Save a backup',dkX('data-a="nagLater"','Later'))};
   if(revNow())return{k:'cel',n:'Goal',c:()=>dkBtn('data-a="tab" data-t="postep"','See goal review')};
   return null}
-function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(np<0),W=dz&&wagi().length>0,h=new Date().getHours();
+function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(np<0),W=dz&&!nieWazy(),h=new Date().getHours();
   const Q=[...(D?[D]:[]),...(W?[{k:'waga',n:'Weight',c:wagaP}]:[]),...MEALS.map((n,m)=>({k:'m'+m,n,c:()=>posilekP(m)}))];
   if(/^m/.test(dkS||'')&&ileM(+dkS[1])>dkI)dkS=null;
   const p=D&&(D.k==='stol'||np<0)?D.k:W&&h<11&&!day(cur).weight&&wazyS()?'waga':'m'+(np<0?3:np),x=Q.find(q=>q.k===dkS)||Q.find(q=>q.k===p);
@@ -167,7 +167,7 @@ function vDieta(){
   // albo „co najmniej” przy własnym celu, tłuszcz i węglowodany małym drukiem; w kole: ile do pasma, „W celu” albo ile ponad
   const [lo,hi]=hasK?(g.band||bandOf(g.kcal)):[0,0],zone=!hasK?'':t.kcal<lo?'pod':t.kcal>hi?'nad':'w',prg=g.pr&&g.pr.length===2?g.pr:null;
   const pbar=()=>{const top=prg?prg[0]:g.p;if(!(top>0))return bar('p','Protein',t.p,0);return`<div><div><span>Protein</span><span><b>${r(t.p)}</b> / ${prg?prg[0]+'–'+prg[1]:g.p} g</span></div><i><u style="width:${Math.min(100,t.p/top*100)}%"></u></i></div>`};
-  const mac=hasK?`${pbar()}<p class="m2">Fat <b>${r(t.f)}</b>${g.f>0?' / '+g.f:''} g · Carbs <b>${r(t.c)}</b>${g.c>0?' / '+g.c:''} g</p>`:`${bar('p','Protein',t.p,g.p)}<button class="setg" data-a="setGoal">Set a goal</button>`;
+  const mac=hasK?`${pbar()}<p class="m2">Fat <b>${r(t.f)}</b>${g.f>0?' / '+g.f:''} g · Carbs <b>${r(t.c)}</b>${g.c>0?' / '+g.c:''} g</p>`:`${bar('p','Protein',t.p,g.p)}<button class="setg" data-a="setGoal">Set a calorie goal</button>`;
   const big=!hasK?`<b class="num">${r(t.kcal)}</b><span>kcal eaten</span>`:zone==='pod'?`<b class="num">${r(lo-t.kcal)}</b><span>kcal to goal</span>`:zone==='w'?`<b class="ok">On target</b><span>${r(t.kcal)} kcal</span>`:`<b class="num">${r(t.kcal-hi)}</b><span>kcal over goal</span>`;
   let h=head()+`<div class="sum"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/lo):1)} ${C}"/>`:''}</svg><div>${big}</div></div><div class="mac${hasK?'':' nog'}">${mac}</div></div></div>`;
   MEALS.forEach((m,mi)=>{const it=d.items.filter(i=>i.meal===mi);if(!it.length)return; // pusty posiłek nie zajmuje miejsca: czeka na pulpicie
@@ -179,10 +179,6 @@ function nag(){
   if(!kopiaT())return'';
   return`<div class="sec"><div class="card nag">${S.backupAt?'Your last backup is over a week old.':'You don\'t have a backup yet.'} It takes a few seconds and protects your entries.<div class="btns"><button class="btn sec2" data-a="nagLater">Later</button><button class="btn" data-a="backup">Back up</button></div></div></div>`;
 }
-function trenD(){ // czy dziś czeka trening albo basen (kropka przy zakładce Trening): plan z dniem tygodnia równym dzisiejszemu, jeszcze niezrobiony, w wolny dzień zaległy, do tego zwyczajowy basen
-  if(active())return false;const wd=new Date().getDay(),W=Object.values(S.workouts),R=Object.values(S.routines),done=W.filter(w=>w.end&&w.date===today()),ch=cHabit();
-  const L=R.filter(x=>x.d===wd&&!done.some(w=>same(w.name,x.name))).map(x=>[x,'Workout']),free=!R.some(x=>x.d===wd)&&!W.some(w=>w.date===today()&&!w.kind)&&!(ch&&ch.d===wd),m=free&&missed()[0];if(m)L.push([m,'To catch up']);
-  return L.length>0||!!(ch&&ch.d===wd&&!cardios().some(w=>w.date===today()))}
 function vTrening(){
   const a=active();if(a)return vWorkout(a);
   const nag1=trainOnly()?nag():''; // kto nie otwiera Diety, przypomnienie o kopii widzi tutaj
@@ -303,7 +299,7 @@ function vPostep(){ // Kalendarz: stuknięcie daty na górze Diety
     `<div class="sec"><div class="sh"><h2>Weight</h2><span>${w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''}</span></div>${w?`<button class="card wykB" data-a="wagaA" aria-label="Weight: chart and entry">${wykW()||'<span class="empty">Log your weight on a second day to see a chart.</span>'}</button>`:'<button class="btn sec2 wide" data-a="wagaA">Save weight</button>'}</div>`}
 function render(){
   whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():tab==='trening'?vTrening():vPostep();
-  $('#nav').innerHTML=[['dieta','Diet',IC.food],['trening','Workout',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]||tab==='postep'&&t[0]==='dieta'}">${t[2]}${t[1]}${t[0]==='trening'&&tab!=='trening'&&trenD()?'<i class="kr"></i><span class="vh">, planned for today</span>':''}</button>`).join('');
+  $('#nav').innerHTML=[['dieta','Diet',IC.food],['trening','Workout',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]||tab==='postep'&&t[0]==='dieta'}">${t[2]}${t[1]}</button>`).join('');
   if(tab==='dieta')poRysowaniu();tick();upBar();PLY.paint($('#v'));
 }
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;

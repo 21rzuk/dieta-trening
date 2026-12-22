@@ -2,6 +2,7 @@
 // i kalorie idą za nim; bez dotykania rysunku „Dodaj” zapisuje zwykłą porcję jednym stuknięciem. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/kesy.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url'),CHROME=process.env.CHROME||'/usr/bin/google-chrome';
 const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
 const arg=process.argv[2]||'light',URL0=process.env.URL0||'http://localhost:8123/';
@@ -34,7 +35,7 @@ const open=async(o={},days={})=>{const c=await b.newContext({viewport:{width:402
   q.palec=async(L,ms=12,puść=true)=>{const Q=await p.evaluate(L=>{const b=document.querySelector('.kes>p svg').getBoundingClientRect();return L.map(([x,y])=>[b.left+x/360*b.width,b.top+y/176*b.height])},L);
     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:Q[0][0],y:Q[0][1]}]});for(const[x,y]of Q.slice(1)){await p.waitForTimeout(ms);await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y}]})}
     await p.waitForTimeout(ms);if(puść)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})};
-  q.otworz=async n=>{await p.locator('[data-a=add][data-m="0"]').tap();await p.fill('#q',n);await p.waitForTimeout(250);await p.locator('#fl [data-a=pick]').first().tap()};
+  q.otworz=async n=>{await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').tap();await p.fill('#q',n);await p.waitForTimeout(250);await p.locator('#fl [data-a=pick]').first().tap()};
   q.stan=async(ms=900)=>{await p.waitForTimeout(ms);return p.evaluate(()=>({t:document.querySelector('.kes>div b').textContent.replace(/\u00a0/g,' '),k:document.querySelector('.kes>div span').textContent.replace(/\u00a0/g,' '),g:document.querySelector('#g').value,z:[...document.querySelectorAll('.kes>p svg [data-i]')].filter(g=>g.style.display==='none').length,d:!document.querySelector('.ksd').hidden,c:!document.querySelector('.kst').hidden}))};
   q.items=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D());
   q.shut=async()=>{await p.waitForTimeout(350);await p.evaluate(()=>{const x=document.querySelector('#sheet [data-a=close]');if(x)x.click()});await p.waitForTimeout(350)};

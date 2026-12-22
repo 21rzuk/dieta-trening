@@ -2,6 +2,7 @@
 // i zwykła porcja produktów z bazy, które porcji nie mają (core/miary.js). Samo jedzenie palcem sprawdza tests/kesy.js. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/porcje.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const fs=require('fs'),path=require('path');
 const CHROME=process.env.CHROME||(fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined);
 const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
@@ -20,7 +21,7 @@ await ctx.addInitScript(()=>localStorage.setItem('fit.zdr','1'));
 const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
 await p.goto(URL0);await p.waitForTimeout(600);
-const tap=async s=>{await p.locator(s).first().click();await p.waitForTimeout(150)};
+const tap=async s=>{await posilek(p,s);await p.locator(s).first().click();await p.waitForTimeout(150)};
 const items=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D(0));
 const search=async q=>{await p.fill('#q','');await p.fill('#q',q);await p.waitForTimeout(250);return p.$$eval('#fl [data-a=pick]',e=>e.map(x=>x.firstElementChild?x.firstElementChild.firstChild.textContent.trim():x.textContent.trim()))};
 

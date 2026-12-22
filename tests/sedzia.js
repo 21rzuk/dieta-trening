@@ -111,7 +111,7 @@ await q.tap('#sdz [data-s=x]');await q.p.evaluate(()=>{window.WOLNO=400});await 
 {const q=await otworz(DANE());await q.trening();await q.p.evaluate(()=>{window.PSUJ=1});await q.wejdz();await q.tap('#sdz [data-s=ap]');ok(await q.czekaj('Nie ruszy tutaj.*jak zawsze'),'telefon nie daje rady z modelem: komunikat');await q.ctx.close()}
 
 // z „Co nowego” do włącznika, potem próba poza treningiem
-{const q=await otworz(DANE({bez:1,wyl:1}),{nowe:'1.30.0'}),{p,tap,czekaj}=q;await tap('.nwo');await tap('#sheet [data-k=sedzia]');ok(await p.locator('#sedzK [data-a=sedzOn]').isVisible(),'„Pokaż” z „Co nowego” prowadzi do włącznika');await tap('#sedzK [data-a=sedzOn]');await tap('#sedzK [data-a=sedzTest]');await p.waitForSelector('#sdz h1');
+{const q=await otworz(DANE({bez:1,wyl:1}),{nowe:'1.30.0'}),{p,tap,czekaj}=q;await tap('[data-a=settings]');await tap('#sheet .row[data-a=nowe]');await tap('#sheet [data-k=sedzia]');ok(await p.locator('#sedzK [data-a=sedzOn]').isVisible(),'„Pokaż” z „Co nowego” prowadzi do włącznika');await tap('#sedzK [data-a=sedzOn]');await tap('#sedzK [data-a=sedzTest]');await p.waitForSelector('#sdz h1');
 await tap('#sdz [data-s=ap]');await czekaj('Widzę Cię');await q.graj([['przysiad',[1,1,1]]]);ok(await czekaj('3 powtórzenia.*nic się nie wpisuje',25000),'próba liczy, ale nic nie wpisuje');await tap('#sdz [data-s=x]');ok(await p.evaluate(()=>!Object.keys(JSON.parse(localStorage.getItem('fit.v1')).workouts).length)&&await q.n('#sdz')===0,'dziennik bez zmian');await q.ctx.close()}
 
 // prawdziwy model i film w trakcie treningu

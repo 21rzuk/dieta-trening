@@ -1,6 +1,7 @@
 // Test: produkty z piekarni i sieci (tools/miejsca.txt) w wyszukiwarce, z wagą całej sztuki. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/miejsca.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const CHROME=process.env.CHROME||(fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined);
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
@@ -23,7 +24,7 @@ const ctx=await b.newContext({viewport:{width:390,height:844},colorScheme:proces
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);localStorage.setItem('fit.zdr','1')},JSON.stringify({settings:{},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}));
 const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
-await p.locator('[data-a=add][data-m="0"]').first().click();
+await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').first().click();
 await p.fill('#q','nutella');await p.waitForFunction(()=>/Nutella/.test(document.querySelector('#fl').innerText));
 for(const[q,re]of[['pizza salami',/Pizza salami \(Lubaszka\)[^]*?218 kcal[^]*?250\sg/],['lubaszka pizza',/Pizza hawajska \(Lubaszka\)/],['focaccia di parma',/Focaccia Di Parma \(Lubaszka\)[^]*?279 kcal[^]*?300\sg/],['big mac',/Big Mac \(McDonald's\)[^]*?231 kcal/],['mcdonalds frytki',/Frytki średnie \(McDonald's\)/],['orlen wrap',/Wrap Gyros \(Stop Cafe Orlen\)/]]){
   await p.fill('#q',q);await p.waitForTimeout(150);const t=await p.locator('#fl').innerText();ok(re.test(t),`„${q}” → ${t.replace(/\s+/g,' ').slice(0,110)}`)}

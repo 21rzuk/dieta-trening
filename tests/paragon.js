@@ -2,6 +2,7 @@
 // sprawdzenie, poprawka, dodanie, „+”, Cofnij, pamięć poprawek, kopia i wygasanie. Paragony i zakupy są zmyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/paragon.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url');
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome';
 const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
@@ -105,7 +106,7 @@ await ctx.addInitScript(()=>{});await p.evaluate(()=>indexedDB.deleteDatabase('f
 await tap('[data-a=add][data-m="0"]');ok(!/kupione ostatnio/i.test(await p.locator('#fl').innerText()),'po terminie znikają same');
 // iPhone: niewidoczny przełącznik nad przyciskiem (drgnięcie) przekazuje stuknięcie dalej, dokładnie raz
 const p2=await ctx.newPage();p2.on('pageerror',e=>errs.push('PAGEERR '+e.message));await p2.addInitScript(()=>Object.defineProperty(HTMLInputElement.prototype,'switch',{value:false,writable:true}));
-await p2.goto(p.url());await p2.waitForTimeout(500);await p2.locator('[data-a=add][data-m="0"]').click();await p2.locator('[data-a=skan]').click();if(await p2.locator('.skt [data-k=paragon]').getAttribute('aria-pressed')!=='true')await p2.locator('.skt [data-k=paragon]').click();
+await p2.goto(p.url());await p2.waitForTimeout(500);await posilek(p2,0);await p2.locator('[data-a=add][data-m="0"]').click();await p2.locator('[data-a=skan]').click();if(await p2.locator('.skt [data-k=paragon]').getAttribute('aria-pressed')!=='true')await p2.locator('.skt [data-k=paragon]').click();
 await p2.evaluate(()=>{navigator.clipboard.readText=async()=>''});await p2.locator('[data-a=parPaste]').click();await p2.fill('#prt',PAR);await p2.waitForTimeout(340);await p2.locator('[data-a=parGo]').click();await p2.waitForSelector('#parok');await p2.waitForTimeout(900);
 await p2.locator('.prs .hs').tap();await p2.waitForTimeout(600);const ile=()=>p2.evaluate(d=>(JSON.parse(localStorage['fit.v1']).days[d]||{items:[]}).items.length,D(0)),i0=await ile();
 await p2.locator('.row.qa>.hs').first().tap();await p2.waitForTimeout(200);ok(await ile()===i0+1&&await p2.locator('#fl pas-n').count()===1&&await p2.locator('#fl pas-n+.hs').count()===0,'z przełącznikiem iPhone’a: „Dodaj do kupionych” i „+” działają, jedna pozycja na stuknięcie');

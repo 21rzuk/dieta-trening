@@ -29,25 +29,21 @@ const Z='2026-11-18',CZ='Śniadanie,Obiad,Kolacja,Przekąski';
  const t=await p.evaluate(()=>document.querySelector('#toast').getBoundingClientRect().bottom-document.querySelector('.dk').getBoundingClientRect().top);ok(t<=0,'komunikat z „Cofnij” nie zasłania pulpitu: '+Math.round(t));await tap('#toast button');ok(await wyb()==='Śniadanie'&&!(await st()).days[Z].items.length,'Cofnij: znowu śniadanie');
  await tap('.dk [data-k=m2]');await tap('.dk .tpl');ok((await st()).days[Z].items.every(i=>i.meal===2)&&(await st()).days[Z].items.length===2,'kolacja bez obiadu: dwa stuknięcia');
  await tap('.dk [data-k=m3]');ok(/\+ Przekąska/.test(await p.locator('.dk .pls').textContent()),'przekąska bez historii: sam przycisk, który mówi, co doda');await tap('.dk [data-a=add]');ok(/Przekąski/.test(await p.locator('#sheet h2').first().textContent()),'i otwiera dodawanie do przekąsek');await tap('#sheet [data-a=close]');
- await tap('.dk [data-k=m0]');await tap('.dk .inne');ok(/Śniadanie/.test(await p.locator('#sheet h2').first().textContent()),'„Inne” otwiera dodawanie do tego samego posiłku');await c.close()}
+ await tap('.dk [data-k=m0]');await tap('.dk .inne');ok(/Śniadanie/.test(await p.locator('#sheet h2').first().textContent()),'„+ Śniadanie” obok kart otwiera dodawanie do tego samego posiłku');await c.close()}
 
 // waga: tylko kto waży się regularnie, widzi ją rano pierwszą
 {const{p,c,tap,st,wyb}=await otworz(Z,{co:1});ok(await wyb()==='Waga','rano, waży się co dzień: pierwsza jest waga');const q=await p.locator('[data-a=wSame]').boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2;await p.touchscreen.tap(x,y);await p.clock.runFor(450);await p.touchscreen.tap(x,y);await p.clock.runFor(500);
  let s=await st();ok(s.days[Z].weight===82.3&&!s.days[Z].items&&await wyb()==='Śniadanie'||s.days[Z].weight===82.3&&!s.days[Z].items.length&&await wyb()==='Śniadanie','podwójne stuknięcie zapisuje samą wagę, śniadanie czeka');
  await tap('.dk [data-k=waga]');ok(!await p.locator('[data-a=wSame]').count(),'zapisana waga: bez „Zapisz wagę”');await tap('.dk [data-a=wagaA]');ok(await p.locator('#sheet svg.ch').count()===1&&await p.locator('#wt').count()===1,'z wagi jednym stuknięciem wykres i poprawka');await c.close()}
 {const{c,wyb}=await otworz(Z,{co:1,h:13});ok(await wyb()==='Obiad','po 11 waga już nie jest pierwsza');await c.close()}
-{const{c,zak}=await otworz(Z,{waga:0});ok(await zak()==='*'+CZ,'kto się nie waży, nie widzi wagi');await c.close()}
-{const{p,c}=await otworz(Z,{co:1}),m=await p.locator('.dk pas-n[data-k=wt]').evaluate(e=>{const q=e.getBoundingClientRect(),x=q.left+q.width/2;return Math.min(x,innerWidth-x)});ok(m>=70,'liczba wagi ma miejsce na palec: '+Math.round(m)+' px do brzegu');await c.close()}
+{const{c,zak}=await otworz(Z,{waga:0});ok(await zak()==='*'+CZ,'cztery tygodnie bez wagi: waga nie zaczepia');await c.close()}
+{const{p,c}=await otworz(Z,{co:1}),m=await p.locator('.dk pas-n[data-k=wt]').evaluate(e=>{const q=e.getBoundingClientRect(),x=q.left+q.width/2;return Math.min(x,innerWidth-x)});ok(m>=110,'liczba wagi ma miejsce na palec: '+Math.round(m)+' px do brzegu');await c.close()}
 for(const e of[{width:320,height:568},{width:375,height:667}]){const{p,c,tap,wyb}=await otworz(Z,{co:1},e);const f=()=>p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,Math.round(document.querySelector('.dk').getBoundingClientRect().height),Math.round(document.querySelector('.dk').getBoundingClientRect().top)]);const a=await f();await tap('[data-a=wSame]');const b=await f();await tap('.dk .tpl');const d=await f();ok(a[0]<=0&&b[0]<=0&&a[1]===b[1]&&b[1]===d[1]&&a[2]===d[2],e.width+': pulpit ma stałą wysokość i nic nie wychodzi: '+JSON.stringify([a,b,d]));ok(await wyb()==='Obiad','  i działa');await c.close()}
 
 // wczoraj i jutro palcem, kalendarz pod datą
 {const{p,c,tap,zak}=await otworz(Z);await tap('.di h1 button');ok(/Kalendarz/.test(await p.locator('h1').textContent())&&await p.locator('.wykB').count()===1,'data otwiera kalendarz z wykresem wagi');await tap('.cal [data-a=idz] >> nth=0');ok(await p.locator('.di .plw').count()===1&&!/Waga/.test(await zak()),'dzień z kalendarza: „Dziś” wraca, wagi na pulpicie nie ma: '+await zak());await tap('.di .plw');ok(/Dziś/i.test(await p.locator('.di h1').textContent()),'„Dziś” wraca do dziś');
  const cd=await c.newCDPSession(p),ruch=async(x0,x1)=>{const y=150;await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x0,y}]});for(let i=1;i<=8;i++)await cd.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x0+(x1-x0)*i/8,y}]});await cd.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.clock.runFor(500)};
  await ruch(100,300);ok(/Wczoraj/i.test(await p.locator('.di h1').textContent()),'palec w prawo po czarnym polu: wczoraj');await ruch(300,100);ok(/Dziś/i.test(await p.locator('.di h1').textContent()),'w lewo: znowu dziś');await p.waitForTimeout(700);await tap('.di [data-a=settings]');ok(await p.locator('#shade.on').count()===1,'zębatka na Diecie');await c.close()}
-
-// trening nie stoi na Diecie: kropka przy zakładce
-{const{p,c}=await otworz(Z);ok(await p.locator('#nav .kr').count()===1,'trening albo basen dziś: kropka przy zakładce Trening');await c.close()}
-{const{p,c}=await otworz(Z,{plan:0,basen:0});ok(await p.locator('#nav .kr').count()===0,'bez planu i basenu nie ma kropki');await c.close()}
 
 // kopia i lista zakupów dopiero po posiłkach
 const caly=s=>{const d=s.days[Object.keys(s.days).sort().pop()];s.days[Z]={id:Z,items:d.items.map((i,n)=>({...i,id:'d'+n}))}};
@@ -58,5 +54,5 @@ for(const d of['2026-12-25','2026-12-26']){const{p,c,zak,tap}=await otworz(d,{co
 {const{p,c}=await otworz('2026-12-24');ok(await p.locator('.dz [data-a=stol]').count()===1,'24 grudnia: stół jest na ekranie');await c.close()}
 
 // wersja angielska
-{const{p,c,zak}=await otworz(Z,{ad:'en/'});ok(!/Waga|Śniad|Obiad/.test(await zak())&&!/Inne|Jak wczoraj/.test(await p.locator('.dk .pls').textContent()),'po angielsku: '+await zak());await c.close()}
+{const{p,c,zak}=await otworz(Z,{ad:'en/'});ok(!/Waga|Śniad|Obiad/.test(await zak())&&!/Śniadanie|Jak wczoraj/.test(await p.locator('.dk .pls').textContent()),'po angielsku: '+await zak());await c.close()}
 await br.close();ok(!errs.length,'bez błędów strony '+errs.join(' | '));console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

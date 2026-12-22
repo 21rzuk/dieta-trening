@@ -30,11 +30,11 @@ await W(1,1,'60');await tick(1,1);ok(await open()&&!await done(1,1),'podciągani
 await W(2,0,'17,5');await tick(2,0);ok(await done(2,0)&&!await open(),'hantle 10 → 17,5 kg: różnica poniżej 10 kg, bez pytania');
 await W(3,0,'140');await R(3,0);await tick(3,0);ok(await done(3,0)&&!await open(),'ćwiczenie bez historii: bez pytania');
 // waga ciała
-await p.locator('#nav [data-t=postep]').click();await wait();const kgs=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{}).weight,dk(new Date()));
+await p.locator('#nav [data-t=dieta]').click();await p.locator('[data-t=postep]').click();await p.locator('[data-a=wagaA]').click();await wait();const kgs=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{}).weight,dk(new Date()));
 await p.fill('#wt','177');await p.click('[data-a=saveW]');await wait();ok(await title()==='Na pewno 177 kg?'&&await kgs()===undefined,'waga 177 zamiast 77: pytanie, nic niezapisane');
-await go('close');await wait();ok(await p.inputValue('#wt')==='177','„Popraw”: liczba czeka w polu');
+await go('wagaA');await wait();ok(await p.inputValue('#wt')==='177','„Popraw”: liczba czeka w polu');
 await p.click('[data-a=saveW]');await wait();await go('saveW');await wait();ok(await kgs()===177&&!await open(),'„Tak, zapisz”: waga zapisana');
-await p.fill('#wt','78,2');await p.click('[data-a=saveW]');await wait();ok(await kgs()===78.2&&!await open(),'poprawka na 78,2 i zwykła waga: bez pytania');
+await p.locator('[data-a=wagaA]').click();await wait();await p.fill('#wt','78,2');await p.click('[data-a=saveW]');await wait();ok(await kgs()===78.2&&!await open(),'poprawka na 78,2 i zwykła waga: bez pytania');
 // „Policz kcal z makro” zawsze odpowiada: puste pola nie robią celu 0 kcal, a ten sam wynik drugi raz też jest powiedziany
 await p.click('[data-a=settings]');await p.click('[data-a=settings][data-s=dieta]');const mk=async L=>{for(const[i,v]of Object.entries(L))await p.fill('#s'+i,v);await p.click('[data-a=kcalFromMacros]');return[await p.inputValue('#sk'),(await p.locator('#toast span').textContent()).replace(/\u00a0/g,' ')]};
 let mw=await mk({k:'',p:'',f:'',c:''});ok(mw[0]===''&&/Najpierw wpisz białko/.test(mw[1]),'puste makro: kcal zostaje puste i jest podpowiedź');

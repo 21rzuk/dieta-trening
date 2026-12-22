@@ -2,6 +2,7 @@
 // etykieta-przyklad.jpg to wygięta „puszka”, etykieta-blysk.jpg ma błysk na białku. Marki i liczby wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/etykieta.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/',scheme=process.argv[2]||'light',fs=require('fs'),path=require('path');
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 
@@ -37,7 +38,7 @@ let baza=null;await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>baza?r
 const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
 const nowa=async()=>{await p.goto(URL0);await p.evaluate(()=>{localStorage.clear();localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.v1',JSON.stringify({settings:{promo:0},days:{'2026-01-01':{id:'2026-01-01',items:[]}},savedAt:Date.now()}))});await p.reload();await p.waitForTimeout(500)};
 const S=()=>p.evaluate(()=>{const s=JSON.parse(localStorage['fit.v1']),d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return{foods:Object.values(s.foods||{}),items:((s.days||{})[k]||{items:[]}).items}});
-const tap=async s=>{await p.waitForTimeout(320);await p.locator(s).first().tap()},val=async()=>(await Promise.all(['ek','ep','ef','ec'].map(i=>p.inputValue('#'+i)))).join(' '),foto=(id,f)=>p.setInputFiles(id,f),czekaj=()=>p.waitForSelector('#eta',{timeout:60000});
+const tap=async s=>{await posilek(p,s);await p.waitForTimeout(320);await p.locator(s).first().tap()},val=async()=>(await Promise.all(['ek','ep','ef','ec'].map(i=>p.inputValue('#'+i)))).join(' '),foto=(id,f)=>p.setInputFiles(id,f),czekaj=()=>p.waitForSelector('#eta',{timeout:60000});
 await nowa();
 // własny produkt: nazwa z pola „Szukaj”, zdjęcie, jedno „Dodaj”
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','ciecierzyca dwa koty');await tap('[data-a=newFood]');ok(await p.inputValue('#fn')==='Ciecierzyca dwa koty','nazwa wpisana w „Szukaj” przechodzi do własnego produktu');

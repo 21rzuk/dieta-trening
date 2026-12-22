@@ -2,6 +2,7 @@
 // oraz przecinków dziesiętnych; potem zmiana języka tam i z powrotem na tych samych danych i praca bez internetu. Dane wymyślone.
 // 1) node tools/en.js  2) w głównym folderze: npx http-server -p 8123 -c-1   3) node tests/en-ekrany.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const fs=require('fs'),path=require('path'),CHROME=process.env.CHROME||(fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined);
 const URL0=process.env.ADRES||'http://localhost:8123/',Dn=JSON.parse(fs.readFileSync(path.join(__dirname,'../i18n/en.json'),'utf8'));
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
@@ -60,12 +61,12 @@ async function jezyk(){const p=await mkp(SEED,{n:'język',sw:1}),st=()=>p.evalua
   ok(nd(o.workouts)===nd(SEED.workouts)&&nd(o.days)===nd(SEED.days)&&nd(o.favs)===nd(SEED.favs)&&nd(o.routines)===nd(SEED.routines)&&nd(o.bought)===nd(SEED.bought),'po powrocie dni, treningi, plany i ulubione są identyczne jak przed zmianą');
   await p.reload();await p.waitForTimeout(500);ok(!/\/en\//.test(p.url()),'polska zostaje po ponownym otwarciu');
   await p.context().setOffline(true);await p.reload();await p.waitForTimeout(700);ok(/Śniadanie/.test(await p.textContent('#v')),'polska dalej działa bez internetu');await p.context().close()}
-async function szukaj(){const p=await mkp(SEED,{n:'szukanie'});await p.goto(URL0+'en/');await p.waitForTimeout(500);await p.locator('[data-a=add][data-m="1"]').first().click();await p.waitForTimeout(1500);
+async function szukaj(){const p=await mkp(SEED,{n:'szukanie'});await p.goto(URL0+'en/');await p.waitForTimeout(500);await posilek(p,1);await p.locator('[data-a=add][data-m="1"]').first().click();await p.waitForTimeout(1500);
   for(const[q,re]of[['chicken breast',/Chicken breast/],['tesco',/Tesco/],['walmart',/Walmart|Great Value/i]]){await p.fill('#q',q);await p.waitForTimeout(500);const l=await p.$$eval('#fl [data-a=pick]',e=>e.map(x=>x.textContent));ok(l.length&&l.some(x=>re.test(x)),`szukanie „${q}”: ${l.length} wyników, np. ${(l[0]||'').slice(0,60)}`);await scan(p,'szukanie '+q)}
   await p.context().close()}
 // nowe od 1.23.0: płyty z okładką i utworem, kupione rzeczy; bez paragonu i bez posiłku zdaniem, bo te znają tylko polskie nazwy
 async function plyty(){const p=await mkp(SEED,{n:'płyty'}),zly=[];p.on('response',r=>{if(r.status()>=400)zly.push(r.url())});await p.goto(URL0+'en/');await p.waitForTimeout(500);
-  await p.locator('[data-a=add][data-m="1"]').first().click();await p.waitForTimeout(1200);let t=await p.textContent('#sheet');
+  await posilek(p,1);await p.locator('[data-a=add][data-m="1"]').first().click();await p.waitForTimeout(1200);let t=await p.textContent('#sheet');
   ok(/Bought recently/.test(t)&&/Salmon/.test(t)&&!/receipt|paragon/i.test(t),'kupione rzeczy po angielsku, bez paragonu');
   await p.fill('#q','two eggs and 200 g of rice');await p.waitForTimeout(400);ok(!await p.$('#zdl'),'bez rozpoznawania posiłku ze zdania');
   await p.locator('#sheet [data-a=skan]').click();await p.waitForTimeout(400);t=await p.textContent('#sheet');ok(/barcode/i.test(t)&&!/receipt|paragon/i.test(t)&&await p.$('#code'),'„Scan barcode or label” zaczyna od kodu, bez paragonu');await scan(p,'skaner');

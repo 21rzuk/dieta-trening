@@ -1811,9 +1811,7 @@
   "Skopiowane. Otwórz Szlif z ikony, stuknij „+ Dodaj”, „Skanuj” i wklej link tam, gdzie wpisuje się cyfry.": "Copied. Open Szlif from its icon, tap “+ Add”, “Scan” and paste the link where you type the digits.",
   "zeskanuj kod, który ktoś Ci pokazuje": "scan the code someone is showing you",
   "Przekąska": "Snack",
-  "Wykres wagi": "Weight chart",
   "{0}: coś innego": "{0}: something else",
-  "{0}Inne": "{0}Other",
   "Kopia": "Backup",
   "Zapisz kopię wpisów": "Save a backup",
   "Zobacz przegląd celu": "See goal review",
@@ -1824,7 +1822,9 @@
   "Inny dzień": "Another day",
   "Waga: wykres i zapis": "Weight: chart and entry",
   "Zapisz wagę w drugim dniu, a zobaczysz wykres.": "Log your weight on a second day to see a chart.",
-  ", czeka na dziś": ", planned for today"
+  "+ Waga": "+ Weight",
+  "{0}Wykres": "{0}Chart",
+  "Ustaw cel kalorii": "Set a calorie goal"
  },
  "bez": [
   "Good Lood",
@@ -2934,7 +2934,8 @@
   "stol",
   "pusty",
   "#sheet .nbv",
-  ".di"
+  ".di",
+  "data-a=\"wagaA\""
  ],
  "porcje": {
   "szklanka": "cup",

@@ -14,9 +14,9 @@ const VER = rd('ui/app.js').match(/const VER='([\d.]+)'/)[1], stamp = (rd('i18n/
 const out = {}, miss = [], used = new Set();
 const die = m => { console.error(m); process.exit(1); };
 
-// Czytnik paragonów i posiłek jednym zdaniem znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
+// Czytnik paragonów, posiłek jednym zdaniem i „Z lodówki” znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych.
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/paragon-nazwy.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js'];
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js'];
 
 // Miejsca, w których angielska wersja działa inaczej niż polska. Każde musi wystąpić w kodzie dokładnie raz (albo tyle razy, ile podano).
 const LATKI = {
@@ -52,10 +52,15 @@ const LATKI = {
     ["/^Podciąganie/.test(a.sub", "/^Pull-up/.test(a.sub"]],
   'ui/tasma.js': [["/nog/i.test(type)", "/leg|nog/i.test(type)"]], // rodzaj treningu z nazwy: „Legs”
   'ui/app.js': [
-    // bez czytnika paragonów i posiłku zdaniem (POMIN)
+    // bez czytnika paragonów, posiłku zdaniem i „Z lodówki” (POMIN)
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz} from", "import {kid,kupLista,kupione} from"],
     [/import \{MB,czytajZdjecie[^\n]*\n/, ''],
     [/import \{indeks,posilek,zdanie\}[^\n]*\n/, ''],
+    [/import \{lodowka,opis\}[^\n]*\n/, ''],
+    [/  const lod=cur===today[^\n]*\n/, ''],
+    [/      \(lod\.m===mi[^\n]*\n/, ''],
+    [/\/\/ Propozycje z kupionych rzeczy[^\n]*\nlet lodL=[^\n]*\nfunction lodNow[^\n]*\n/, ''],
+    [/  zLod\(d\)\{[\s\S]*?(?=  swapTo\(d\))/, ''],
     [/  \['onnxruntime-web, MIT'[^\n]*\n/, ''],
     [/const kandZ=[^\n]*\n/, ''],
     [/const skanTab=[^\n]*\n/, "const skanTab=()=>'';\n"],

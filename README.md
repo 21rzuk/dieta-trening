@@ -351,6 +351,7 @@ node tests/serie.js light
 node tests/liczby.js
 node tests/na-pewno.js light
 node tests/cale-cwiczenie.js light
+node tests/z-planu.js light
 node tests/palcem.js light
 node tests/liczba-palcem.js light
 node tests/przesun.js light
@@ -411,6 +412,8 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/na-pewno.js` sprawdza pytanie „na pewno?” przy ciężarze ponad 1,5 raza (i co najmniej 10 kg) większym niż dotąd i przy wadze ciała innej o ponad 10%, a także to, że zwykły wpis nie dostaje pytania.
 
 `tests/cale-cwiczenie.js` sprawdza podwójny ptaszek nad seriami (reszta serii ćwiczenia jednym stuknięciem, Cofnij, brak liczby, pytanie „na pewno?”, rekord) i ekran, który nie gaśnie w trakcie serii: blokada wygaszania trwa przez przerwę i 3 minuty po niej.
+
+`tests/z-planu.js` sprawdza „Dopisz N serii jak w planie” po Zakończ: liczbę serii, Cofnij, trening bez żadnej odhaczonej serii, „z planu” w historii i to, że cel takiego ćwiczenia stoi (sam silnik: `tests/progres.js`, 12f, z dwoma tysiącami losowych historii).
 
 `tests/palcem.js` sprawdza liczby przesuwane palcem w bok (gramy na liście dnia, waga i minuty basenu na Diecie, Cofnij, przewijanie w pionie bez zmiany liczby), cały posiłek jednym zdaniem i „+” przy każdym wyniku szukania. `tests/zdanie.js` sprawdza bez przeglądarki samo rozpoznawanie zdań (95 zdań) i to, że nazwa jednego produktu wpisana w szukanie nie jest brana za posiłek.
 

@@ -46,6 +46,9 @@ export const goalTxt=(n,reps)=>n+' × '+String(reps).replace(/\s*-\s*/,'–');
    6. „Trzymaj ciężar” (menu ⋯ ćwiczenia, settings.hold): kilogramy nie rosną same, powtórzenia do górnej granicy ('trzymaj').
    7. To samo ćwiczenie w dwóch zakresach (np. 6–8 i 12–15) ma dwa osobne ciągi celów: liczy się ostatni trening w tym samym
       zakresie z 6 tygodni. Rekord jest wspólny. Treningi bez zapisanego zakresu należą do każdego ciągu.
+   9. Serie dopisane z planu po treningu (s.p, „Dopisz N serii jak w planie” przy Zakończ) nie są dowodem, że cel wyszedł: nie podnoszą go,
+      nie są chybione i nie robią rekordu. Ćwiczenie z samymi takimi seriami dostaje drugi raz ten sam cel ('jak'), aż ktoś odhaczy je sam.
+      Liczą się tylko jako obecność, więc nie ma po nich „dłuższej przerwy”.
    8. Ciężar co najmniej 8 razy większy albo mniejszy niż zwykle (850 zamiast 85) to literówka i nie liczy się do celów ani rekordu.
    Cel zapisuje się w ćwiczeniu treningu (tw, tr, why), więc silnik wie, co było zadane i czy wyszło. */
 export const STEPS=[[/^Wznosy bokiem$/,1],[/Face pull|Prostowanie ramion|Rozpiętki na bramie|Wznosy bokiem na wyciągu|Narciarz|Odwrotne/,1.25]];
@@ -74,19 +77,19 @@ export const ld=n=>BWX.test(n)?(bw()||null):0; // null: ćwiczenie z masą ciał
 export const BAR=/sztang|OHP|martwy ciąg|hip thrust/i,NOBAR=/T-sztang|łaman|\bEZ\b|[Uu]ginanie/; // uginanie: zwykle stałe sztangielki albo łamana
 export const PLATES=[25,20,15,10,5,2.5,1.25];
 export const plates=x=>{const o=[];for(const p of PLATES)while(x>=p-1e-9){o.push(p);x-=p}return x>1e-6?'':o.map(kg).join(' + ')}; // krążki na jedną stronę, od największych
-export function warm(n,w){ // tekst pod ćwiczeniem: rozgrzewka (50%, 70%, 85% w dół do 2,5 kg) i ciężar na stronę gryfu z krążkami; '' gdy nie dotyczy
+export function warm(n,w,juz){ // tekst pod ćwiczeniem: rozgrzewka (50%, 70%, 85% w dół do 2,5 kg) i ciężar na stronę gryfu z krążkami; '' gdy nie dotyczy; juz: seria robocza już była, więc bez rozgrzewki
   if(!(w>20)||!BAR.test(n)||NOBAR.test(n))return'';
-  const sd=(w-20)/2,pp=plates(sd),side='Na stronę gryfu: '+kg(sd)+'\u00a0kg'+(pp&&pp!==kg(sd)?' ('+pp.replace(/ /g,'\u00a0')+')':'')+'.';if(!MAIN.test(n)||w<40)return side;
+  const sd=(w-20)/2,pp=plates(sd),side='Na stronę gryfu: '+kg(sd)+'\u00a0kg'+(pp&&pp!==kg(sd)?' ('+pp.replace(/ /g,'\u00a0')+')':'')+'.';if(juz||!MAIN.test(n)||w<40)return side;
   const L=[['gryf',10]];let p=20;for(const[f,rp]of[[.5,5],[.7,3],[.85,2]]){const x=fl(w*f,2.5);if(x>p&&x<w){L.push([kg(x),rp]);p=x}}
   return'Rozgrzewka: '+L.map(([a,b])=>a+'\u00a0×\u00a0'+b).join(', ')+'. '+side}
 /* Cel klocka z planu. Ciężar ustawiony ręką (kg) obowiązuje na najbliższy raz: kd to data ostatniego treningu z tym ćwiczeniem w chwili zmiany,
    więc po następnym treningu liczy znowu silnik, już od nowego wyniku. */
 export const kdOf=name=>(sessions(name)[0]||{}).date||'';
 export function cel(e){const{lo,hi}=range(e.reps),t=hi>0?nextT(e.name,lo,hi):null;
-  return e.kg==null||(e.kd||'')!==kdOf(e.name)||t&&Math.abs(t.w-e.kg)<1e-6?t:{...(t||{L:null}),w:e.kg,r:t&&t.why!=='nowy'&&e.kg<t.w?t.r:lo||1,why:'reczny'}}
+  return e.kg==null||(e.kd||'')!==kdOf(e.name)||t&&Math.abs(t.w-e.kg)<1e-6?t:{...(t||{L:null}),w:e.kg,r:t&&t.why!=='nowy'&&e.kg<t.w?t.r:lo||1,why:'reczny',jak:0}}
 export function mkEx(name,n,reps,e){ // ćwiczenie do treningu: cel na dziś liczy silnik progresu (nextT); bez historii dół zakresu i pusty ciężar
   const{lo,hi}=range(reps),t=e?cel(e):hi>0?nextT(name,lo,hi):null;
-  return{name,goal:goalTxt(n,reps),reps:String(reps),...(t?{note:'Cel na dziś: '+tgo(name,t)+', '+WHY[t.why],tw:t.w,tr:t.r,why:t.why}:{}),
+  return{name,goal:goalTxt(n,reps),reps:String(reps),...(t?{note:'Cel na dziś: '+tgo(name,t)+', '+whyT(t),tw:t.w,tr:t.r,why:t.why,...(t.jak?{jak:1}:{})}:{}),
     sets:[...Array(n)].map(()=>({w:t&&t.w>0?kg(t.w):'',r:t?(t.why==='nowy'?'':t.r):(lo||''),done:false}))}} // nowy ciężar: powtórzenia wpisuje się po serii
 export const exNote=n=>((S.settings.exn||{})[nz(n)]||''); // stała notatka do ćwiczenia, np. ustawienie maszyny albo chwyt
 export const restDef=n=>MAIN.test(n)?S.settings.restM||150:S.settings.rest||90; // przerwa z Ustawień, w sekundach
@@ -108,7 +111,7 @@ export const tg=(n,w,rp)=>((w>0?(BWX.test(n)?'+':'')+kg(w)+' kg':'masa ciała')+
 // Cel słownie z obiektu {w, r, why}: przy nowym ciężarze „ile dasz radę”; w skrócie (tgso) sam ciężar, gdy powtórzeń jeszcze nie znamy
 export const AMR='ile dasz radę',tgo=(n,o)=>tg(n,o.w,o.why==='nowy'?AMR:o.r),tgso=(n,o)=>o.why==='nowy'||!(o.r>0)?((BWX.test(n)?'+':'')+kg(o.w)+' kg').replace(/ /g,'\u00a0'):tgs(n,o.w,o.r);
 export function lastSets(name,skip){for(const w of wsorted()){if(w.id===skip||!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(e){const d=e.sets.filter(s=>s.done);if(d.length)return d}}return null}
-export function best(name,skip){let b=0;for(const w of Object.values(S.workouts)){if(w.id===skip)continue;for(const e of w.ex)if(same(e.name,name))for(const s of e.sets)if(s.done)b=Math.max(b,e1(num(s.w),num(s.r)))}return b}
+export function best(name,skip){let b=0;for(const w of Object.values(S.workouts)){if(w.id===skip)continue;for(const e of w.ex)if(same(e.name,name))for(const s of e.sets)if(s.done&&!s.p)b=Math.max(b,e1(num(s.w),num(s.r)))}return b}
 // Basen i inne cardio: wpis w S.workouts z kind:'cardio', minutami (min) i dystansem w metrach (m), bez ćwiczeń
 export const CARDIO=['Basen','Bieganie','Rower','Spacer','Inne cardio'];
 export const cardios=()=>Object.values(S.workouts).filter(w=>w.kind==='cardio');
@@ -134,8 +137,14 @@ export function sessions(name){ // zakończone treningi z tym ćwiczeniem, od na
       ...(e.tr!=null?{tw:e.tw,tr:e.tr,why:e.why,miss:!hitT(x,e,o)}:{})})}
   return out;
 }
-export function work(e){ // seria robocza ćwiczenia: najczęstszy ciężar od 90% najcięższego w górę i najmniej powtórzeń przy nim
-  const d=e.sets.filter(s=>s.done&&num(s.r)>0&&!noKg(e.name,s.w));if(!d.length)return null;
+// Serie, które da się dopisać po treningu: nieodhaczone, z kompletem liczb. Zwraca {e, s}; nowy ciężar „ile dasz radę” nie ma powtórzeń, więc odpada.
+export const zPlanu=w=>w.ex.flatMap(e=>e.sets.filter(s=>!s.done&&num(s.r)>0&&num(s.r)<=100&&num(s.w)<=999&&!noKg(e.name,s.w)).map(s=>({e,s})));
+export function dopis(name,lo,hi){ // najnowszy trening, w którym to ćwiczenie (w tym zakresie) ma tylko serie dopisane z planu, o ile nowszy niż ostatni odhaczony
+  for(const w of wsorted()){if(!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(!e)continue;const g=range(exReps(e));if(lo!=null&&g.hi>0&&(g.lo!==lo||g.hi!==hi))continue;
+    if(work(e))return null;const x=work(e,true);if(x)return{date:w.date,w:e.tr!=null?e.tw:x.w,r:e.tr!=null?e.tr:x.r,why:e.why||'powt',mx:x.w}}
+  return null}
+export function work(e,p=false){ // seria robocza ćwiczenia: najczęstszy ciężar od 90% najcięższego w górę i najmniej powtórzeń przy nim; p: tylko serie dopisane z planu
+  const d=e.sets.filter(s=>s.done&&!!s.p===p&&num(s.r)>0&&!noKg(e.name,s.w));if(!d.length)return null;
   const mx=Math.max(...d.map(s=>num(s.w))),wk=d.filter(s=>num(s.w)>=mx-Math.abs(mx)*.1),cnt={};wk.forEach(s=>{const k=num(s.w);cnt[k]=(cnt[k]||0)+1});
   const w=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||b-a)[0];return{d,w,r:Math.min(...wk.filter(s=>num(s.w)===w).map(s=>num(s.r)))}}
 // Ciężar możliwy, ale podejrzany (185 zamiast 85): ponad 1,5 raza więcej niż dotąd (z masą ciała przy dociążeniu) i co najmniej 10 kg więcej.
@@ -156,6 +165,10 @@ export function adv(st,lo,hi,step,rec,main,o=0,nw=false,nm=''){ // jeden tydzie�
   return{w:st.w+step,r:lo,why:'ciezar'};
 }
 export function nextT(name,lo,hi){ // cel na najbliższy trening; null, gdy ćwiczenia nie ma jeszcze w historii
+  const P=dopis(name,lo,hi),h=zHist(name,lo,hi);if(!P||h&&(Date.now()-pd(P.date))/864e5>42)return h;
+  const t=h||{L:{date:P.date,w:P.w,r:P.r,rec:0},rec:0,o:ld(name)||0,nw:P.w<=0&&!BWX.test(name),reb:false,hold:holdOn(name)}; // ostatnio dopisane z planu: ten sam cel co wtedy
+  return{...t,...((t.hold||preg())&&P.w>t.L.w?{w:t.L.w,r:Math.min(Math.max(t.L.r,lo),hi)}:{w:P.w,r:P.r}),why:P.why,jak:1}}
+function zHist(name,lo,hi){ // cel z odhaczonych serii
   const all=sessions(name);if(!all.length)return null;
   const old=s=>(Date.now()-pd(s.date))/864e5>42,own=all.filter(s=>s.hi==null||(s.lo===lo&&s.hi===hi)),ss=own.length&&!old(own[0])?own:all; // ciąg celów tego zakresu; bez świeżego treningu w nim liczy się cała historia
   const rf=(S.settings.rf||{})[nz(name)],step=stepFor(name),main=MAIN.test(name),rec=Math.max(0,...all.filter(s=>!rf||s.date>=rf).map(s=>s.rec)),L=ss[0],o=ld(name)||0,nw=L.w<=0&&!BWX.test(name),reb=main&&!ss.slice(0,4).some(s=>s.miss||s.why==='lzej'),hold=holdOn(name),base={rec,L,o,nw,rf,reb,hold}; // reb: odbudowa tylko bez niedawnych porażek
@@ -178,15 +191,16 @@ export function plan12(name,lo,hi){ // rozpiska na 12 tygodni; po nowym ciężar
   return{...t,out};
 }
 const preg=()=>((S.settings&&S.settings.prof)||{}).preg===1; // ciąża: cele treningowe bez dokładania ciężaru
-export const WHY={reczny:'ciężar ustawiony przez Ciebie',ciaza:'w ciąży ten sam ciężar, bez automatycznego dokładania',trzymaj:'trzymasz ciężar (menu ⋯ ćwiczenia), więc bez dokładania kilogramów',odbudowa:'wracasz do formy, więc więcej kilogramów',powt:'o jedno powtórzenie więcej',ciezar:'komplet powtórzeń, więc więcej kilogramów',nowy:'nowy ciężar to duży skok, więc każdy wynik jest dobry, a potem co tydzień o jedno powtórzenie więcej',lzej:'dwa razy z rzędu bez celu, więc lżejszy tydzień',jakost:'dwa razy nie wyszło, więc cel to ostatni wynik',powrot:'po lżejszym tygodniu wracasz do ciężaru sprzed niego',znowu:'ostatnio nie wyszło, więc ten sam cel',zakres:'ciężar przeliczony na powtórzenia z planu',przerwa:'po dłuższej przerwie zaczynasz lżej',trudniej:'górna granica, więc rób wolniej albo trudniejszą wersję'};
+export const whyT=t=>t.jak?WHY.jak:WHY[t.why];
+export const WHY={jak:'ostatnio serie dopisane z planu, więc ten sam cel',reczny:'ciężar ustawiony przez Ciebie',ciaza:'w ciąży ten sam ciężar, bez automatycznego dokładania',trzymaj:'trzymasz ciężar (menu ⋯ ćwiczenia), więc bez dokładania kilogramów',odbudowa:'wracasz do formy, więc więcej kilogramów',powt:'o jedno powtórzenie więcej',ciezar:'komplet powtórzeń, więc więcej kilogramów',nowy:'nowy ciężar to duży skok, więc każdy wynik jest dobry, a potem co tydzień o jedno powtórzenie więcej',lzej:'dwa razy z rzędu bez celu, więc lżejszy tydzień',jakost:'dwa razy nie wyszło, więc cel to ostatni wynik',powrot:'po lżejszym tygodniu wracasz do ciężaru sprzed niego',znowu:'ostatnio nie wyszło, więc ten sam cel',zakres:'ciężar przeliczony na powtórzenia z planu',przerwa:'po dłuższej przerwie zaczynasz lżej',trudniej:'górna granica, więc rób wolniej albo trudniejszą wersję'};
 export function routineEx(from){ // ćwiczenia z planów, w kolejności dni tygodnia (od dnia from, gdy podany), bez powtórek
   const wk=x=>x.d==null?9:from!=null?(x.d-from+7)%7:(x.d+6)%7,seen=new Set,out=[];
   for(const x of Object.values(S.routines).sort((a,b)=>wk(a)-wk(b)||(a.o||0)-(b.o||0)))for(const e of x.ex){const k=e.name.trim().toLowerCase();if(!seen.has(k)){seen.add(k);out.push({...range(e.reps),name:e.name,sets:e.sets,day:x.name})}}
   return out;
 }
 export function week1(name){ // poniedziałek tygodnia, od którego liczy się rozpiska
-  const t=today(),mon=shift(t,-((new Date().getDay()+6)%7)),ss=sessions(name);
-  return ss.length&&ss[0].date>=mon?shift(mon,7):mon;
+  const t=today(),mon=shift(t,-((new Date().getDay()+6)%7)),ss=sessions(name),P=dopis(name);
+  return ss.length&&ss[0].date>=mon||P&&P.date>=mon?shift(mon,7):mon;
 }
 // tylko trening: jest plan albo trening, a nie ma celu kalorii ani jedzenia wpisanego w ostatnich 4 tygodniach
 export const trainOnly=()=>!(S.settings.kcal>0)&&!!(Object.keys(S.routines).length||Object.keys(S.workouts).length)&&![...Array(28)].some((_,i)=>day(shift(today(),-i)).items.length);

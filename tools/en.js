@@ -20,7 +20,7 @@ const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/p
 
 // Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
 // i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
-const KOPIA = ['core/cwiczenia-en.js', 'core/etykieta.js', 'core/kesy.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js', 'ui/kesy-rys.js', 'platform/poza.js', 'ui/sedzia-wyglad.js'];
+const KOPIA = ['core/cwiczenia-en.js', 'core/etykieta.js', 'core/kesy.js', 'core/zgadnij.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js', 'ui/kesy-rys.js', 'platform/poza.js', 'ui/sedzia-wyglad.js'];
 
 // Miejsca, w których angielska wersja działa inaczej niż polska. Każde musi wystąpić w kodzie dokładnie raz (albo tyle razy, ile podano).
 const LATKI = {
@@ -45,6 +45,7 @@ const LATKI = {
     ["return'prawie '+k.c", "return'almost '+k.c"],
     ["`${y} z ${k.z} ${k.s[2]}`", "`${y} of ${k.z} ${k.s[1]}`"],
     ["m:x.m||'kęs'", "m:x.m||'a bite'"]],
+  'core/zgadnij.js': [[/'bez dla ze [^']*'/, "'with and the for from new homemade home made mom style flavor flavored fresh piece serving'"]],
   'core/trening.js': [
     ["import {S,day,wsorted} from", "import {wz} from './jezyk.js?v=" + VER + "';\nimport {S,day,wsorted} from"],
     ["WDL[d].toLowerCase()", "WDL[d]"],

@@ -33,7 +33,7 @@ export function sztanga(w){ // gryf 20 kg, krążki od największego; wjeżdżaj
   return`<svg class="szg" viewBox="0 0 340 84" aria-hidden="true"><path d="M2 39h78v6H2zM260 39h78v6h-78zM80 40.5h180v3H80zM78 33h4v18h-4zM258 33h4v18h-4z"/>${g}</svg>`}
 
 /* ---------- plakat ---------- */
-const roz=(n,t)=>{const L=t.L;if(!L)return'your starting weight';const d=t.w-L.w; // zmiana względem ostatniego razu, krótko
+const roz=(n,t)=>{const L=t.L;if(!L)return'your starting weight';if(t.jak)return'same as last time';const d=t.w-L.w; // zmiana względem ostatniego razu, krótko
   if(t.why==='przerwa')return'lighter after a break';if(t.why==='lzej')return'lighter week';
   if(d>1e-6)return'+'+nb(kg(d)+' kg');if(d<-1e-6)return'−'+nb(kg(-d)+' kg');
   return t.r>L.r?'+'+nb((t.r-L.r)+' reps'):t.r<L.r?'−'+nb((L.r-t.r)+' reps'):'same as last time'};

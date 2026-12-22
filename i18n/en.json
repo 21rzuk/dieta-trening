@@ -1818,7 +1818,19 @@
   "Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Bez Szlifu wystarczy zwykły aparat.": "The other person taps “+ Add”, “Scan”, “Barcode” and points the camera at this code. Without Szlif, the regular camera app is enough.",
   "Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Potem ustawia swoją porcję.": "The other person taps “+ Add”, “Scan”, “Barcode” and points the camera at this code. Then they set their own portion.",
   "Skopiowane. Otwórz Szlif z ikony, stuknij „+ Dodaj”, „Skanuj” i wklej link tam, gdzie wpisuje się cyfry.": "Copied. Open Szlif from its icon, tap “+ Add”, “Scan” and paste the link where you type the digits.",
-  "zeskanuj kod, który ktoś Ci pokazuje": "scan the code someone is showing you"
+  "zeskanuj kod, który ktoś Ci pokazuje": "scan the code someone is showing you",
+  "Popraw produkt": "Edit food",
+  "np. Leczo z cukinią": "e.g. Zucchini stew",
+  "Kalorie na 100 g": "Calories per 100 g",
+  "· tłuszcz": "· fat",
+  "· węgl.": "· carbs",
+  "Zmiana dotyczy następnych wpisów. Dni już zapisane zostają bez zmian.": "This changes future entries. Days already logged stay as they are.",
+  "Nie znam nic podobnego. Podaj kalorie, resztę dopasuję.": "I don't know anything similar. Enter the calories and I'll match the rest.",
+  "Zgadnięte z podobnych produktów.": "Guessed from similar foods.",
+  "Zgadnięte, ale podobne rzeczy bardzo się różnią. Sprawdź kalorie.": "A guess, but similar foods vary a lot. Check the calories.",
+  "Podaj nazwę": "Enter a name",
+  "Podaj kalorie na 100 g": "Enter calories per 100 g",
+  "Popraw ten produkt": "Edit this food"
  },
  "bez": [
   "Good Lood",
@@ -2914,7 +2926,11 @@
   "#sheet [data-a=podPos]",
   "#qrc",
   "#sheet [data-a=podSkan]",
-  "#sheet [data-a=podaj]"
+  "#sheet [data-a=podaj]",
+  "#wlp",
+  "#wlb",
+  "#wlr",
+  "etn"
  ],
  "porcje": {
   "szklanka": "cup",

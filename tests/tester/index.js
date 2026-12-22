@@ -124,9 +124,9 @@ async function naCzas(b,O){const wyn=[];
     await p.context().close()}return wyn}
 
 // Formularze z pomyłkami w liczbach (minus, litery, za dużo zer), zawsze te same, niezależnie od losowego klikania
-async function formularze(b,O){const start=async p=>{await p.locator('[data-a=start][data-id=gora],[data-a=startT][data-id=gora]').first().tap()},wlasny=async p=>{await p.locator('[data-a=add]').first().tap();await p.locator('[data-a=newFood]').tap();await p.fill('#fn','Test')};
+async function formularze(b,O){const start=async p=>{await p.locator('[data-a=start][data-id=gora],[data-a=startT][data-id=gora]').first().tap()},wlasny=async p=>{await p.locator('[data-a=add]').first().tap();await p.locator('[data-a=newFood]').tap();await p.fill('#etn','Zupa');await p.locator('[data-a=wlMak]').tap()};
   const popraw=async p=>{await p.locator('[data-a=showW]').first().tap();await p.locator('[data-a=editW]').tap()},ust=s=>async p=>{await p.locator('[data-a=settings]').first().tap();await p.locator(`#sheet [data-s=${s}]`).tap()};
-  const F=[['dieta',wlasny,'#fp',['-5','99999'],'saveFood'],['trening',popraw,'[data-ew]',['abc','-5','99999'],'saveEW'],['trening',start,'input[data-f=w]',['-5','99999'],'tick'],['trening',start,'input[data-f=r]',['1,2,3','99999'],'tick'],
+  const F=[['dieta',wlasny,'#ep',['-5','99999'],'etyAdd'],['trening',popraw,'[data-ew]',['abc','-5','99999'],'saveEW'],['trening',start,'input[data-f=w]',['-5','99999'],'tick'],['trening',start,'input[data-f=r]',['1,2,3','99999'],'tick'],
     ['dieta',ust('dieta'),'#sf',['-5'],'saveS'],['dieta',ust('dieta'),'#sk',['99999'],'saveS'],['dieta',ust('trening'),'#sr',['99999'],'saveS']];
   for(const[os,dojdz,pole,W,a]of F)for(const v of W){const o=O.find(x=>x.id===os),p=await otworz(b,o);
     try{const bylo=new Set(zleDane(await czytaj(p)).map(String));await dojdz(p);await p.waitForTimeout(200);await p.locator(pole).first().evaluate((e,v)=>{e.value=v;for(const t of['input','change'])e.dispatchEvent(new Event(t,{bubbles:true}))},v);

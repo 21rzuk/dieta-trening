@@ -229,7 +229,193 @@ Cola zero|0.3|0|0|0|330
 Apple juice|46|0.1|0.1|11|250
 Vodka|231|0|0|0|50
 Black coffee|2|0.1|0|0|250
-Coffee with milk|25|1.5|1|2.5|250`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
+Coffee with milk|25|1.5|1|2.5|250
+Multigrain roll|275|10|5.5|45|75
+Seeded roll|300|11|9|42|80
+Milk roll|310|8.5|7|53|50
+Poznan-style wheat roll|265|8.5|1.5|54|80
+Ciabatta|256|7.6|3.5|47|80
+Garlic baguette|318|7.5|12|45|60
+Gluten-free bread|230|4|4.5|42|35
+Pita bread, plain|250|8.4|1|51|60
+Sweet yeast bun|325|6.8|9.5|53|90
+Poppy seed bun|330|7.5|11|50|100
+Filled donut|370|6.5|16|50|70
+Filled croissant|410|6.2|21|49|70
+Cocoa-filled croissant roll|410|6.2|21|49|60
+Pizza dough|265|7|5|48|100
+Puff pastry dough|375|5.2|24|34|60
+Pudding mix, dry|365|1|0.5|89|40
+Kissel mix, dry|365|0|0|91|30
+Gelatin dessert mix, dry|375|10|0|83|20
+Kissel, prepared|57|0|0|14|200
+Vanillin sugar|398|0|0|99|8
+Erythritol|0|0|0|0|5
+Xylitol|240|0|0|100|5
+Fresh yeast|100|11|1.5|10|10
+Dry yeast|325|40|7|24|7
+Herbes de Provence|270|9|6|45|2
+Jasmine rice, dry|349|7|0.7|78|50
+Converted rice, dry|349|7.5|0.8|77|50
+Fusilli pasta, dry|354|12|1.5|72|100
+Gnocchi|157|4.2|0.5|34|250
+Polish yeast pancakes (racuchy)|230|5.6|7.2|36|150
+Salami pizza|238|10|8.5|30|300
+Four cheese pizza|255|12|10|29|300
+Hawaiian pizza|205|9|6|29|300
+Zapiekanka (open-faced baguette)|220|9|7|30|200
+Hot dog with sausage|260|9.5|13|26|150
+Chicken sandwich (packaged)|240|11.5|10|26|150
+Chicken wrap|215|10.3|9|23|200
+Chicken salad with vegetables|145|6.5|9.5|8|250
+Sushi set|150|5|3.5|24.5|250
+Fish sticks|190|12|9|15|100
+Silesian sausage|242|15|19.5|1.5|100
+Podwawelska sausage|240|15|19|1.7|60
+Krakowska sausage|185|26|8.5|1|30
+Zywiecka sausage|215|23|13|1|30
+White sausage|248|14.5|20.5|1|100
+Poultry kabanos|435|26|35|4|30
+Poultry hot dog sausages|205|14.5|15.5|1.8|100
+Frankfurters|250|16.8|20|0.8|50
+Black pudding (kaszanka)|190|9.3|11.5|12|150
+Head cheese|200|15.5|15|1.5|40
+Mortadella|240|13.5|19.5|2.2|30
+Metka (raw spreadable sausage)|290|13.5|26|0.8|30
+Luncheon meat|200|12|16|2.5|40
+Ham|115|19|4|1|30
+Canned-style ham|99|18.5|2|1.5|30
+Prosciutto|230|27.5|13|0.5|20
+Chicken breast cold cut|110|21.5|2|1.5|30
+Turkey breast cold cut|105|20.5|2|1.5|30
+Ground poultry|130|19.5|5.7|0.3|100
+Smoked trout|190|20.5|12|0|75
+Smoked sprats in oil|325|16.5|29|0|60
+Vanilla fromage frais|121|7.2|4.5|13|150
+Plain fromage frais|112|7.6|7.3|3.7|150
+Cheese spread|250|7|23|4|25
+Processed cheese spread|225|12|17|6|25
+Mascarpone|394|4|40|4.5|30
+Quark, full fat|150|16|8.5|3.5|100
+Cheddar|390|25|32|0.5|25
+Edam cheese|338|26|26|0|25
+Krolewski cheese|350|26|27|0.5|25
+Aged cheese|355|26|28|0|25
+Salad cheese|205|12.5|16|2.5|50
+Halloumi|317|21|25|2|50
+Vanilla skyr|79|9|0.4|10|150
+Fruit skyr|78|8.8|0.3|10|150
+Drinkable skyr|66|7.5|0.4|8|330
+Fruit drinking yogurt|68|3|1.6|10.3|250
+Protein pudding|80|10|1.6|6.5|200
+Lactose-free milk 2%|49|3.3|2|4.7|250
+Heavy cream 30%|292|2.2|30|3.3|20
+Garlic sauce|350|1|34|9|20
+Tomato pasta sauce|52|1.6|1|8.4|125
+Green pesto|400|4.6|39|7|30
+Red pesto|390|4.6|37|10|30
+Tomato concentrate|99|4.7|0.4|18.5|20
+Tomato passata|30|1.5|0.2|5.5|100
+Guacamole|150|1.9|14.5|3|30
+Tzatziki|115|4.5|8.5|5|50
+Beets with horseradish|55|1.6|0.1|11.6|50
+Pickled gherkins|30|0.8|0.1|6.2|50
+Pickled peppers|35|0.8|0.4|6.9|50
+Salad mix|17|1.5|0.2|1.6|60
+Cold beet soup|45|2|1.7|5|250
+Fruit puree pouch|57|0.6|0.2|13|100
+Hazelnut chocolate|563|8|37|49|20
+Chocolate-covered marshmallow (ptasie mleczko)|443|3.2|22|58|30
+Jaffa cakes|370|4.4|7.5|70|30
+Chocolate-covered gingerbread|367|5.9|7.6|68|30
+Chocolate-covered wafer|529|5.5|30.6|58|35
+Sesame snaps|508|11|29|51|27
+Coated peanuts|516|15|31|44|30
+Fudge candies|400|3|8|79|15
+Ice cream cone, filled|290|4|14.5|36|75
+Ice cream bar|300|3.6|19|29|75
+Smoked tofu|138|14|8|2|100
+Soft drink|35|0|0|8.7|330
+Sugar-free soft drink|1|0|0|0|330
+Sugar-free sports drink|3|0|0|0.5|500
+Protein drink|62|10|0.5|4.5|330
+Iced latte|65|3|2|8.8|250
+Iced tea (sweetened)|19|0|0|4.6|330
+Prosecco|75|0.1|0|2|125
+Cider|45|0|0|4|400
+Still water|0|0|0|0|250
+Sparkling water|0|0|0|0|250
+Mineral water|0|0|0|0|250
+Italian herbs|270|10|6|44|2
+Hot paprika, ground|290|13|13|30|2
+Cumin (ground)|375|17.8|22.3|33.7|2
+Herbal pepper|300|12|8|45|1
+Dried ginger, ground|335|9|4.2|67|2
+St. Martin's croissant|400|6.5|18|53|150
+Chicken soup bones|190|16|14|0|150
+Chicken feet|215|19.4|14.6|0.2|100
+Turkey shank|140|19.5|6.5|0|200
+Whole duck|300|13|27.5|0|150
+Chicken medallions|112|22|2.5|0.3|150
+Turkey tenderloins|108|24|1.2|0|150
+Ground meat mix (pork and beef)|260|15|22|0.5|100
+Smoked halibut|190|18|13|0|75
+Salmon roe|215|25|11.5|2.5|15
+Guanciale|655|8|69|0|20
+Ham and cheese toastie|250|13|11|25|120
+Pumpkin seed roll|290|11|8|43|80
+Corn roll|280|9|5|49|70
+Potato roll|275|8.5|5|49|70
+Hot dog buns|280|8.5|4.5|51|60
+Half baguette|265|8.5|1.8|53|110
+Onion flatbread (cebularz)|265|8|6.5|43|120
+Chocolate croissant|420|7|23|46|80
+Ham and cheese croissant|310|10|18|27|100
+Mushroom pastry|260|6.5|12|31|100
+Spinach burek|240|7|12|26|150
+Mini pizza with chicken|235|11|8|30|130
+Apple turnover|280|4|12|39|95
+Cream puffs|300|5|19|27|50
+Eclair with cream|280|5.5|15|31|70
+Apple pastry|290|4|12|42|80
+Date balls|390|6|14|58|15
+Chocolate rings|520|6|29|58|20
+Sour gummies|345|3|0.2|82|25
+Chocolate-covered candies|500|5|26|61|12
+Melon milk drink|60|2.8|1.2|9.5|250
+Orangeade|28|0|0|7|330
+Herbal cola|33|0|0|8|330
+Flavored beer|45|0.2|0|7|500
+Flavored vodka|200|0|0|12|40
+Soft-serve ice cream twist|200|3.5|10|24|80
+Wafer ice cream sandwich|250|4|10|36|60
+Zakopane-style cheese|350|25|27.5|0|25
+Bavarian cheese|370|24|30|0.5|25
+Grilling cheese|320|21|26|1|80
+Creamy hard cheese|362|23|30|0|25
+Triple cream cheese|400|12|39|1|30
+Goat cheese spread|230|13|19|2|25
+Cream 30%|292|2.2|30|3.3|20
+Milk 1.5%|44|3.3|1.5|4.8|250
+Potato starch powder|343|0.5|0.1|85|10
+Rice vinegar|30|0.2|0|5|10
+Mirin|230|0.2|0|44|15
+Soup vegetable mix|40|1.4|0.3|7.5|100
+Green zucchini|17|1.2|0.3|3.1|150
+Flavored grain coffee mix|380|3|3|85|10
+Vegetable pasta, dry|350|13|1.5|70|100
+Pinsa|250|7.5|4|46|150
+Vegetable salad with egg|110|5|7.5|5|250
+Kebab roll|230|10|11|22|300
+Pepper|255|10.4|3.3|39|1
+Sunflower seed bread|275|9.5|8|41|40
+Fitness roll|275|10|5|46|70
+Buckwheat roll|260|9|3|49|80
+Fresh potted herbs|40|3|0.7|5|5
+Nori sheets|300|38|3|30|3
+Crisp lettuce|14|1.2|0.2|1.4|60
+Poultry giblets|130|18|6|0.5|150
+Half-and-half cream 12%|133|2.8|12|4|20`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
 /* porcje domowe: [[etykieta, gramy], ...], np. [['szt.',118],['łyżka',15],['szklanka',250]]. Szukane po nazwie (nz), więc działają
    też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE. */
 const units=s=>s?s.split(';').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}):[];
@@ -278,7 +464,7 @@ export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęsts
    tylko z takim samym, surowy z nieopisanym. */
 export const GRP=[
   ['pasty',/maslo orzech|krem.*orzech|pasta orzech|nutell/],
-  ['dania',/pizza|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka/],
+  ['dania',/pizza|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
   ['napoje',/^(sok|woda|wino|kawa|piwo)( |$)|cola|^napoj(?! (owsian|sojow|migdal|ryzow|kokos))|lemoniad|^herbat|energetyk|izoton|wodka/],
   ['orzechy',/orzech|orzeszk|migdal|nerkow|pistacj|makadami|pekan/],
   ['pestki',/pestk|slonecznik|siemie|chia|sezam|nasiona/],
@@ -287,16 +473,16 @@ export const GRP=[
   ['mleko',/^mleko|napoj (owsian|sojow|migdal|ryzow|kokos)/],
   ['jogurty',/jogurt|skyr|kefir|maslank/],
   ['smietana',/^smietan|creme fraiche/],
-  ['twarogi',/twarog|serek|cottage|ricotta/],
+  ['twarogi',/twarog|serek|cottage|ricotta|mascarpone/],
   ['sery',/(^| )ser( |$)|mozzarel|feta|parmezan|gouda|camembert|edam|cheddar|brie|halloumi|gorgonzol/],
-  ['wedliny',/szynk|poledwica (sopock|drobiow|z )|kabanos|kielbas|parowk|salam|pasztet|wedlin|mortadel/],
-  ['ryby',/losos|dorsz|mintaj|tunczyk|makrel|pstrag|(^| )karp( |$)|tilapi|sledz|krewetk|morszczuk|sandacz|halibut|panga|sardyn|szprot|(^| )ryba|krabow/],
+  ['wedliny',/szynk|poledwica (sopock|drobiow|z )|kabanos|kielbas|parowk|salam|pasztet|wedlin|mortadel|frankfurter|salceson|(^| )metka( |$)|kaszank|baleron/],
+  ['ryby',/losos|dorsz|mintaj|tunczyk|makrel|pstrag|(^| )karp( |$)|tilapi|sledz|krewetk|morszczuk|sandacz|halibut|panga|sardyn|szprot|(^| )ryba|krabow|paluszki ryb/],
   ['drob',/kurczak|indyk|drobiow|piers z|udk|udz|skrzydel/],
   ['mieso',/wolow|wieprz|schab|karkowk|(^| )stek|antrykot|rostbef|mielon|ciele|jagniec|boczek|watrob/],
   ['jajka',/(^| )jaj(k|a|o)|bialko jaj|jajeczn|omlet/],
-  ['pieczywo',/chleb|bulk|bajgiel|tortill|grahamk|kajzerk|pieczyw|(^| )tost|wafle ryz|bagietk|rogal|(^| )pita/],
+  ['pieczywo',/chleb|bulk|bajgiel|tortill|grahamk|kajzerk|pieczyw|(^| )tost|wafle ryz|bagietk|rogal|(^| )pita|ciabatt|croissant|focacc/],
   ['platki',/platki|musli|granola|owsiank|otreby/],
-  ['slone',/chips|paluszki(?! krab)|krakers|precel|popcorn|nachos|prazynk|chrupk/],
+  ['slone',/chips|paluszki(?! (krab|ryb))|krakers|precel|popcorn|nachos|prazynk|chrupk/],
   ['kasze',/kasz|(^| )ryz|makaron|kuskus|bulgur|komosa|quinoa|gnocchi|ziemniak|batat|frytk|kopytk|pyzy|kluski/],
   ['straczkowe',/ciecierzyc|fasola|soczewic|tofu|hummus|edamame/],
   ['warzywa',/pomidor|ogor|papryk|brokul|kalafior|marchew|szpinak|salat|cebul|cukini|pieczark|fasolk|rukol|kapust|burak|rzodkiew|seler|(^| )por( |$)|brukselk|szparag|groszek|kukurydz|warzyw|dyni|baklazan|jarmuz/],
@@ -305,7 +491,7 @@ export const GRP=[
   ['dodatki',/dzem|miod|konfitur|syrop|powidl/],
   ['sosy',/ketchup|majonez|musztard|(^| )sos( |$)/],
   ['odzywki',/odzywk|wpc|wpi|kazein|izolat|protein/]];
-export const MIX=/nugget|panier|po grecku|gyros|kanapk|hot ?dog|zapiekank|lunchbox|(^| )danie|curry|tikka|korma|teriyaki|slodko-kwasn|pad thai| z (ryzem|makaronem|ziemniak|warzyw|kasza|frytk|puree)| w sosie(?! (wlasn|pomidor))/;
+export const MIX=/nugget|panier|po grecku|gyros|kanapk(?!ow)|(^| )wrap|hot ?dog|zapiekank|lunchbox|(^| )danie|curry|tikka|korma|teriyaki|slodko-kwasn|pad thai| z (ryzem|makaronem|ziemniak|warzyw|kasza|frytk|puree)| w sosie(?! (wlasn|pomidor))/;
 export const NOGRP=/przypraw|bulion|kostk|(^| )sol( |$)|pieprz|ocet/;
 export const grp=n=>{const s=nz(plFood(n)).replace(/(^|[ (])do \S+/g,' ');if(NOGRP.test(s))return'';if(MIX.test(s))return'dania';
   let g='',bi=1e9;for(const[k,re]of GRP){const m=re.exec(s);if(m&&m.index<bi){bi=m.index;g=k}}return g==='owoce'&&/suszon/.test(s)?'suszone':g};

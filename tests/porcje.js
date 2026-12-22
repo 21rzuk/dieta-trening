@@ -26,7 +26,9 @@ const search=async q=>{await p.fill('#q','');await p.fill('#q',q);await p.waitFo
 const base=await p.evaluate(async()=>{const m=await import(document.querySelector('script[type=module]').src.replace('ui/app.js','core/foods.js'));
   const bad=m.BASE.filter(f=>!f.name||!(f.kcal>=0)||!(f.p>=0)||!(f.f>=0)||!(f.c>=0)||!(f.g>0));const n=new Set(m.BASE.map(f=>f.name.toLowerCase()));
   return{n:m.BASE.length,bad:bad.map(f=>f.name).slice(0,5),dup:m.BASE.length-n.size,u:m.UNITS.size,jajko:m.unitsOf('Jajko'),mleko:m.unitsOf('mleko 2%')}});
-ok(base.n>1450,`BASE ma ${base.n} produktów (ok. 224 dawnych i ponad 1100 z USDA)`);
+const zle=await p.evaluate(async()=>{const t=await(await fetch('produkty.txt')).text();return['3560070825271','5901948005025','5901529112180'].filter(c=>t.includes('\n'+c+'|'))});
+ok(!zle.length,'produkty.txt bez wpisów z niemożliwymi kaloriami (jabłko 20, bułka 527, emmentaler 0) '+zle);
+ok(base.n>1600,`BASE ma ${base.n} produktów (ok. 224 dawnych i ponad 1100 z USDA)`);
 ok(!base.bad.length,'każdy produkt ma kcal, makro i porcję '+base.bad.join(', '));
 ok(base.dup===0,'bez zdublowanych nazw');
 ok(base.u>1000,`porcje domowe dla ${base.u} produktów`);

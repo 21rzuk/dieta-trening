@@ -1,0 +1,126 @@
+# Ręcznie sprawdzone wpisy z Open Food Facts, w których wartości nie zgadzają się z nazwą. Stosuje je tools/off_sito.py.
+# kod|-            usuń (kalorie niemożliwe dla tego produktu, zwykle wpisane na porcję)
+# kod|nowa nazwa   wartości są dobre, ale nazwa myli (np. kasza podana po ugotowaniu, napój roślinny bez słowa „napój”)
+20305826|-
+3560070825271|-
+5900084034012|-
+5900084270472|-
+4056489878759|-
+5904215171904|-
+5901135000659|-
+4335619171725|-
+6224008724032|-
+5905784343952|-
+5904215144762|-
+5904215171911|-
+5900571104303|-
+5903312001671|-
+5900084002011|-
+5906874687697|-
+5900585000035|Chleb słonecznikowy (Mestemacher)
+5902901004055|-
+5901432003346|-
+5900820004903|-
+5900012006043|-
+0062273551283|-
+5203432673247|-
+5900084232289|-
+5900597004229|-
+5901948005025|-
+5900397760226|-
+5907517807304|-
+5904730115285|-
+8595717718109|-
+8053298770041|-
+8001104000820|-
+5905784345727|-
+5907603458663|-
+5904215138501|-
+5908235060552|-
+5901529112180|-
+2050000470400|-
+2000000148081|-
+5902596094300|-
+20239879|-
+5902340970812|-
+0099482531119|-
+8997210770637|-
+0850014236069|-
+2000000010090|-
+20482152|-
+17168144|-
+20240332|-
+5905331521536|-
+20166076|-
+5904075001595|-
+5900512500546|-
+4770205128569|Kasza gryczana prażona, po ugotowaniu (Plony Natury)
+4770205128927|Kasza gryczana prażona, po ugotowaniu (Plony Natury)
+5906827022605|Kasza gryczana prażona, po ugotowaniu (Plony Natury)
+5900977012417|Kasza gryczana prażona, po ugotowaniu (Plony Natury)
+5900977011489|Kasza gryczana prażona, po ugotowaniu (Plony Natury)
+1920917001916|Kasza gryczana prażona, po ugotowaniu (Plony Natury)
+5902481015045|Kasza gryczana prażona, po ugotowaniu (Plony Natury)
+5906936683704|Kasza gryczana prażona, po ugotowaniu (Plony Natury)
+5900977001916|Kasza gryczana prażona, po ugotowaniu (Plony Natury)
+5903776001040|Kasza gryczana, po ugotowaniu (Dania Babci Zosi)
+5902481013041|Ryż basmati, po ugotowaniu (Supreme)
+3245411573669|Napój ryżowy (Carrefour BIO)
+3560071046897|Napój ryżowo-kokosowy bez dodatku cukru (Carrefour BIO)
+3560071360627|Napój ryżowy bez dodatku cukrów (Carrefour)
+5900001421307|Napój ryżowy (GoVege)
+5900049010686|Makaron jajeczny, po ugotowaniu
+5903077000520|Makaron świderki, po ugotowaniu
+5900049005521|Makaron pełnoziarnisty świderki, po ugotowaniu (Pastani)
+5906940003703|Makaron pełnoziarnisty, po ugotowaniu (Makarony premium)
+5901529006601|Makaron gazowy rurki, po ugotowaniu (La Campagna)
+3258561240725|Couscous, po ugotowaniu (Belle France)
+5905709003053|-
+3560071014094|Napój migdałowy bez dodatku cukru (Carrefour)
+3560071360795|Napój migdałowy bez dodatku cukrów (Carrefour)
+3560070387427|Napój migdałowy intensywny (Carrefour BIO)
+3560071417628|Napój migdałowo-waniliowy (Carrefour BIO)
+5901154040803|Napój migdałowy (Inka)
+5900001421024|Napój migdałowy (Plant white)
+5900617040848|Napój migdałowy bez dodatku cukru (Sante Organic)
+5900617041104|Napój owsiany (I♥Vege)
+5900001421062|Napój owsiany (Plant white)
+5901154049387|Napój owsiany (Grana)
+5900334000736|Napój jabłko-arbuz (Tymbark)
+5900334005496|Napój jabłko-arbuz (Tymbark)
+5900500024344|Napój jabłko-mięta (Hortex)
+5900334001566|Napój jabłko-gruszka (Tymbark)
+5907180335548|Napój jabłko-brzoskwinia (Riviva)
+5900334025074|Napój jabłko-brzoskwinia (Tymbark)
+5900334023339|Napój jabłko-brzoskwinia (Tymbark)
+5900334000149|Napój jabłko-brzoskwinia 1l (Tymbark)
+5900334017345|Napój jabłko-arbuz 1l (Tymbark)
+5900334006240|Napój brzoskwinia-pomarańcza (Tymbark)
+5900334025401|Napój brzoskwinia-pomarańcza (Tymbark)
+5900334000750|Napój malina-mięta (Tymbark)
+5900334025661|Napój jabłko-mięta 500ml (Tymbark)
+5900334001443|Napój jabłko-malina (Caprio)
+5900334130778|Napój ananasowy (Caprio Plus)
+5900500018176|Napój pomarańczowy (Costa)
+5901886038529|Napój bananowy (Riviva)
+5901886035528|Napój mango (Riviva)
+5900956006499|Herbata mango-mięta (Herbapol)
+5900956002309|Herbata miętowa, napar (Herbapol)
+4056489281955|Herbata miętowa, napar (Lord Nelson)
+4056489007135|Herbata miętowa bio, napar (Lord Nelson)
+5900956103594|Syrop wiśniowy (Herbapol)
+5900956102863|Syrop pomarańczowy (Herbapol)
+5900956103167|Syrop malina-jeżyna (Herbapol)
+5900956202334|Dżem truskawka-banan (Herbapol)
+5906040063577|Jogurt kiwi (Jogobella)
+20799915|Jogurt kiwi (Lidl)
+5906040063867|Ryż na mleku z malinami (Zott)
+5901122801856|Lody borówkowe (Grycan)
+5900189002466|Śliwka w czekoladzie Nałęczowska (Solidarność)
+5900189008673|Śliwka w czekoladzie Nałęczowska (Solidarność)
+5900189702526|Śliwka w czekoladzie Nałęczowska (Solidarność)
+5900749020862|Mango suszone, plastry (Bakalland)
+5900749024211|Morele suszone (Bakalland)
+4010442421352|Czereśnie suszone (Farmer’s Snack)
+5900238967616|Gruszka, chipsy (Crispy Natural)
+5904933580187|Truskawki liofilizowane

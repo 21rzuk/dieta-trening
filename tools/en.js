@@ -20,7 +20,7 @@ const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/p
 
 // Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
 // i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
-const KOPIA = ['core/cwiczenia-en.js', 'core/etykieta.js', 'core/kesy.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js', 'ui/kesy-rys.js'];
+const KOPIA = ['core/cwiczenia-en.js', 'core/etykieta.js', 'core/kesy.js', 'core/zgadnij.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js', 'ui/kesy-rys.js', 'platform/poza.js', 'ui/sedzia-wyglad.js'];
 
 // Miejsca, w których angielska wersja działa inaczej niż polska. Każde musi wystąpić w kodzie dokładnie raz (albo tyle razy, ile podano).
 const LATKI = {
@@ -32,6 +32,10 @@ const LATKI = {
     [/export const DBV='[^']*'/, "export const DBV='en-" + stamp + "'"],
     ["code,product_name,product_name_pl,", "code,product_name,product_name_en,"],
     ["p.product_name_pl||p.product_name", "p.product_name_en||p.product_name"]],
+  'core/szukaj.js': [ // bez polskiej odmiany i polskiej mowy potocznej: liczba mnoga i tyle
+    [/import \{stem\} from [^\n]*/, "const stem=w=>w.length<4?w:w.replace(/(ies|y)$/,'').replace(/(o|s|x|ch|sh)es$/,'$1').replace(/([^s])s$/,'$1');"],
+    [/Object\.fromEntries\(Object\.entries\(\{'kurczak'[\s\S]*?\)\);/, '{};'],
+    [/const MALE=[^,]*,/, 'const MALE=/^(with|and|of|in|a|the)$/,']],
   'core/miary.js': [["const nzp=n=>nz(n);", "import {plFood} from './jezyk.js?v=" + VER + "';\nconst nzp=n=>nz(plFood(n));"]],
   'core/kesy.js': [ // angielskie słowa i rzeczowniki; produkty z listy idą przez polski odpowiednik nazwy
     [/\/\* słowa: s = [\s\S]*?\n\n(?=\/\* rysunek: n części)/, "import {plFood} from './jezyk.js?v=" + VER + "';\n" + rd('i18n/kesy.en.js') + '\n'],
@@ -41,6 +45,7 @@ const LATKI = {
     ["return'prawie '+k.c", "return'almost '+k.c"],
     ["`${y} z ${k.z} ${k.s[2]}`", "`${y} of ${k.z} ${k.s[1]}`"],
     ["m:x.m||'kęs'", "m:x.m||'a bite'"]],
+  'core/zgadnij.js': [[/'bez dla ze [^']*'/, "'with and the for from new homemade home made mom style flavor flavored fresh piece serving'"]],
   'core/trening.js': [
     ["import {S,day,wsorted} from", "import {wz} from './jezyk.js?v=" + VER + "';\nimport {S,day,wsorted} from"],
     ["WDL[d].toLowerCase()", "WDL[d]"],
@@ -75,6 +80,12 @@ const LATKI = {
     ["const url = f => new URL('../fonts/'", "import {wz} from '../core/jezyk.js?v=" + VER + "';\nconst url = f => new URL('../" + PRE + "fonts/'"],
     ["/^Podciąganie/.test(a.sub", "/^Pull-up/.test(a.sub"]],
   'platform/paragon-zdjecie.js': [["'../vendor/paragon/'", "'../" + PRE + "vendor/paragon/'"]],
+  'platform/poza.js': [["'../vendor/poza/'", "'../" + PRE + "vendor/poza/'"]],
+  'ui/karta.js': [ // „Z lodówki” zna tylko polskie nazwy
+    [/import \{kupione\}[^\n]*\nimport \{lodowka[^\n]*\n/, ''],
+    [/function zLodowki[\s\S]*?(?=export function propozycje)/, ''],
+    [/  const z=zLodowki[^\n]*\n/, ''],
+    [".replace(/^./,x=>x.toLowerCase())", '']],
   'ui/tasma.js': [["/nog/i.test(type)", "/leg|nog/i.test(type)"]], // rodzaj treningu z nazwy: „Legs”
   'ui/app.js': [
     // plan z tekstu zna tylko polskie nazwy ćwiczeń: „Nowy plan” od razu otwiera edytor
@@ -87,9 +98,8 @@ const LATKI = {
     [/  zpNew\(\)\{[\s\S]*?(?=  hsNew\(\))/, ''],
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
     // bez paragonu, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
-    ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,termin} from", "import {kid,kupLista,kupione} from"],
+    ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from", "import {kid,kupLista,kupione} from"],
     [/import \{indeks,posilek,zdanie\}[^\n]*\n/, ''],
-    [/import \{lodowka,opis\}[^\n]*\n/, ''],
     [/import \{SEK,bialko[^\n]*\n/, ''],
     [",zakD()].filter(Boolean),w", "].filter(Boolean),w"],
     // stół zna polskie święta i polskie potrawy
@@ -103,10 +113,7 @@ const LATKI = {
     [/\/\* -+ zakupy [\s\S]*?(?=let DB=null)/, ''],
     [/const zkX=[^\n]*\n/, ''],
     [/  zk:\{[\s\S]*?(?=  min:\{u:'min')/, ''],
-    [/  const lod=cur===today[^\n]*\n/, ''],
-    [/      \(lod\.m===mi[^\n]*\n/, ''],
-    [/\/\/ Propozycje z kupionych rzeczy[^\n]*\nlet lodL=[^\n]*\nfunction lodNow[^\n]*\n/, ''],
-    [/  zLod\(d\)\{[\s\S]*?(?=  swapTo\(d\))/, ''], // razem z akcjami listy zakupów
+    [/  zak\(\)\{if\(!zk[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
     [/function zdBox\(raw\)[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'';\n"],
@@ -131,7 +138,6 @@ const LATKI = {
     [/<div class="card nag" style="margin-top:18px"><b>Promocje z gazetek<\/b>.*?<\/button>'}<\/div><\/div>/, ""],
     ["getJSON(u('pl'))", "getJSON(u('world'))"],
     ["if(!j||!(j.products||[]).length)j=await getJSON(u('world'));", ""],
-    ["t.label.toLowerCase()", "t.label"],
     // partie w wyborze ćwiczenia: wzorce EXW na polskim odpowiedniku nazwy
     ["EXW.findIndex(([re])=>re.test(nz(n)))", "EXW.findIndex(([re])=>re.test(nz(plEx(n))))"],
     ["EXW.filter(([re])=>re.test(k))", "EXW.filter(([re])=>re.test(nz(plEx(k))))"]],

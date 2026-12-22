@@ -3,10 +3,10 @@
    Kolejność: pozycje(tekst) → nieJedzenie(nazwa) → dopasuj(nazwa, indeks(listy)); całość robi sprawdz(tekst, DB).
    Na końcu „Kupione ostatnio” (S.bought) i pamięć poprawek (S.par): zapisują się tylko nazwy, wartości i daty, nigdy tekst paragonu ani zdjęcie.
    Test: tests/paragon.js. */
-import {nz,r,r1,shift,today} from './util.js?v=1.36.0';
-import {S} from './state.js?v=1.36.0';
-import {BASE,favOn,grp,recents} from './foods.js?v=1.36.0';
-import {typG} from './miary.js?v=1.36.0';
+import {nz,r,r1,shift,today} from './util.js?v=1.38.0';
+import {S} from './state.js?v=1.38.0';
+import {BASE,favOn,grp,recents} from './foods.js?v=1.38.0';
+import {typG} from './miary.js?v=1.38.0';
 export const kid=n=>'k:'+nz(n).replace(/\s+/g,' ').trim();
 export const kupione=(t=today())=>Object.values(S.bought).filter(x=>x&&x.name&&x.x>=t&&!x.off);
 export function kupLista(meal){ // kolejność: co zwykle trafia do posiłku, potem najnowszy zakup, potem kolejność z paragonu

@@ -1,13 +1,13 @@
 /* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
-import {S,wsorted} from '../core/state.js?v=1.36.0';
-import {dshort,e1,monday,nz,pd,pl,r,same,today} from '../core/util.js?v=1.36.0';
-import {BAR,MAIN,NOBAR,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,doneWk,goalTxt,kg,missed,nextT,plan12,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.36.0';
-import {label,setTxt} from '../core/plyty.js?v=1.36.0';
-import {albumOf,count} from './albumy.js?v=1.36.0';
-import {pas} from './pas.js?v=1.36.0';
-import {klocek} from './klocki.js?v=1.36.0';
+import {S,wsorted} from '../core/state.js?v=1.38.0';
+import {dshort,e1,monday,nz,pd,pl,r,same,today} from '../core/util.js?v=1.38.0';
+import {BAR,MAIN,NOBAR,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,doneWk,goalTxt,kg,missed,nextT,plan12,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.38.0';
+import {label,setTxt} from '../core/plyty.js?v=1.38.0';
+import {albumOf,count} from './albumy.js?v=1.38.0';
+import {pas} from './pas.js?v=1.38.0';
+import {klocek} from './klocki.js?v=1.38.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
@@ -33,7 +33,7 @@ export function sztanga(w){ // gryf 20 kg, krążki od największego; wjeżdżaj
   return`<svg class="szg" viewBox="0 0 340 84" aria-hidden="true"><path d="M2 39h78v6H2zM260 39h78v6h-78zM80 40.5h180v3H80zM78 33h4v18h-4zM258 33h4v18h-4z"/>${g}</svg>`}
 
 /* ---------- plakat ---------- */
-const roz=(n,t)=>{const L=t.L;if(!L)return'Twój ciężar na start';const d=t.w-L.w; // zmiana względem ostatniego razu, krótko
+const roz=(n,t)=>{const L=t.L;if(!L)return'Twój ciężar na start';if(t.jak)return'jak ostatnio';const d=t.w-L.w; // zmiana względem ostatniego razu, krótko
   if(t.why==='przerwa')return'lżej po przerwie';if(t.why==='lzej')return'lżejszy tydzień';
   if(d>1e-6)return'+'+nb(kg(d)+' kg');if(d<-1e-6)return'−'+nb(kg(-d)+' kg');
   return t.r>L.r?'+'+nb((t.r-L.r)+' powt.'):t.r<L.r?'−'+nb((L.r-t.r)+' powt.'):'jak ostatnio'};

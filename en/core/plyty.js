@@ -4,7 +4,7 @@
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
 const nz = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 export const kgTxt = x => String(Math.round(x * 100) / 100).replace(',', '.');
-import {plEx} from './jezyk.js?v=1.36.0';
+import {plEx} from './jezyk.js?v=1.38.0';
 const npl = s => nz(plEx(s));
 const DAY = 864e5, days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
 const pl = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
@@ -186,7 +186,7 @@ function newMax(c) { // rekord i zarazem najcięższa sztanga w tym boju
 
 /* ---------- składanie ---------- */
 const list = ws => (Array.isArray(ws) ? ws.slice() : Object.values(ws || {}));
-const exOf = w => (w.ex || w.tracks || []).map(e => ({ name: String(e.name || '').trim(), sets: (e.sets || []).filter(s => s.done !== false).map(s => ({ w: num(s.w), r: num(s.r) })).filter(s => s.r > 0) })).filter(e => e.sets.length);
+const exOf = w => (w.ex || w.tracks || []).map(e => ({ name: String(e.name || '').trim(), sets: (e.sets || []).filter(s => s.done !== false).map(s => ({ w: num(s.w), r: num(s.r), ...(s.p ? { p: 1 } : {}) })).filter(s => s.r > 0) })).filter(e => e.sets.length);
 const order = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.start || 0) - (b.start || 0) || (String(a.id) < String(b.id) ? -1 : 1);
 
 function build(ws, opts) {
@@ -199,7 +199,7 @@ function build(ws, opts) {
     const h = t => hist[key(t.name)] || { n: 0, best: 0, top: 0, free: 0 };
     const seen = new Set();
     const T = ex.map(e => {
-      const E = e.sets.map(s => est(e.name, s, bw)), m = Math.max(...E), k = key(e.name), p = h(e);
+      const E = e.sets.map(s => s.p ? 0 : est(e.name, s, bw)), m = Math.max(...E), k = key(e.name), p = h(e);
       let ti = E.indexOf(m); if (!(m > 0)) ti = e.sets.reduce((b, s, i) => s.w > e.sets[b].w ? i : b, 0);
       const rec = !seen.has(k) && p.best > 0 && m > p.best + 1e-6; if (rec) seen.add(k);
       return { name: e.name, short: shortName(e.name), bw: isBw(e.name), sets: e.sets, top: { ...e.sets[ti] }, rec,
@@ -227,7 +227,7 @@ function build(ws, opts) {
     for (const e of ex) {
       const k = key(e.name), p = hist[k] || (hist[k] = { n: 0, best: 0, top: 0, free: 0, d: '' });
       if (p.d !== w.id) { p.n++; p.d = w.id }
-      for (const s of e.sets) { p.best = Math.max(p.best, est(e.name, s, bw)); p.top = Math.max(p.top, s.w); if (!s.w) p.free = Math.max(p.free, s.r) }
+      for (const s of e.sets) { if (s.p) continue; p.best = Math.max(p.best, est(e.name, s, bw)); p.top = Math.max(p.top, s.w); if (!s.w) p.free = Math.max(p.free, s.r) }
     }
     prev = w.date; out.push(a);
   }

@@ -4,6 +4,7 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Postęp'],['ustaw','Ustawienia']];
 const WSPOLNE=[
+  {v:'1.37.0',k:'sedzia',g:'trening',t:'Sędzia: aparat liczy powtórzenia',o:'Próbna wersja, do włączenia. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.',w:'Ustawienia › Trening, potem ⋯ przy ćwiczeniu'},
   {v:'1.36.0',k:'kciuk',g:'trening',t:'Trening pod kciukiem',o:'Dni i Start są na dole. W trakcie treningu kilogramy, powtórzenia i ptaszek też, zawsze w tym samym miejscu. Dzień zmienisz, przesuwając plakat w bok.',w:'Trening › pasek na dole',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.35.0',k:'pasek',g:'dieta',t:'Mniej kart nad śniadaniem',o:'Waga, trening i basen stoją w jednym pasku. Ptaszek zapisuje, palec w bok zmienia liczbę. Przypomnienie o kopii jest pod posiłkami.',w:'Dieta › nad śniadaniem',b:'Pasek pokaże się, gdy będzie coś do zapisania na dziś'},
   {v:'1.35.0',k:'sila',g:'postep',t:'Siła jest teraz w Treningu',o:'Wynik ćwiczenia i plan na 12 tygodni są w jednym miejscu. W Postępie zostają kalendarz i waga.',w:'Trening › Progres',b:'Progres pokaże się po pierwszym treningu z planu'},
@@ -25,6 +26,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.38.0',k:'zamowienie',g:'dieta',t:'Zakupy ze zrzutu ekranu',o:'Zrzut zamówienia ze sklepu w telefonie czyta się jak paragon. Produkty są potem pod ręką przy dodawaniu posiłku.',w:'Dodaj › Skanuj › Paragon'},
   {v:'1.35.0',k:'miejsca',g:'dieta',t:'Jedzenie z piekarni i sieci',o:'McDonald’s, KFC, MAX, Orlen, Lubaszka, Putka, Gorąco Polecam i inne: burger, kanapka albo pizza z wagą całej sztuki.',w:'Dodaj › Szukaj',q:'Lubaszka'},
   {v:'1.32.0',k:'stol',g:'dieta',t:'Święta i imprezy bez liczenia',o:'W Wigilię odłóż telefon. Dzień później odhaczysz cały stół.',w:'Dieta › dzień po święcie, a wesele i grill: Dodaj › Szukaj',q:'wesele'},
   {v:'1.25.7',k:'plan',g:'trening',t:'Nowy plan z jednego zdania',o:'Napisz „push: ława 4x6, OHP 3x8” albo wklej plan z notatek.',w:'Trening › Nowy plan'},

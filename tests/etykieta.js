@@ -40,8 +40,8 @@ const S=()=>p.evaluate(()=>{const s=JSON.parse(localStorage['fit.v1']),d=new Dat
 const tap=async s=>{await p.waitForTimeout(320);await p.locator(s).first().tap()},val=async()=>(await Promise.all(['ek','ep','ef','ec'].map(i=>p.inputValue('#'+i)))).join(' '),foto=(id,f)=>p.setInputFiles(id,f),czekaj=()=>p.waitForSelector('#eta',{timeout:60000});
 await nowa();
 // własny produkt: nazwa z pola „Szukaj”, zdjęcie, jedno „Dodaj”
-await tap('[data-a=add][data-m="1"]');await p.fill('#q','ciecierzyca dwa koty');await tap('[data-a=newFood]');ok(await p.inputValue('#fn')==='Ciecierzyca dwa koty','nazwa wpisana w „Szukaj” przechodzi do własnego produktu');
-ok(await p.getAttribute('#etf','capture')==='environment'&&await p.getAttribute('#etg','capture')===null,'główny przycisk otwiera od razu aparat, drugi galerię');
+await tap('[data-a=add][data-m="1"]');await p.fill('#q','ciecierzyca dwa koty');await tap('[data-a=newFood]');ok(await p.inputValue('#etn')==='Ciecierzyca dwa koty','nazwa wpisana w „Szukaj” przechodzi do własnego produktu');
+ok(await p.getAttribute('#etf','capture')==='environment'&&!await p.locator('#etg').count(),'zdjęcie etykiety otwiera od razu aparat');
 const t0=Date.now();await foto('#etf',__dirname+'/etykieta-przyklad.jpg');await czekaj();ok(await val()==='124 7,2 2,4 15','wygięta puszka: '+await val()+' ('+(Date.now()-t0)+' ms z pobraniem czytnika)');
 ok(await p.locator('#etw canvas').evaluate(c=>c.width>500&&c.getBoundingClientRect().width>200)&&!await p.locator('#sheet .spr').count(),'obok wycinek zdjęcia, nic nie jest zaznaczone');
 ok(await p.inputValue('#eg')==='120'&&/^Dodaj 120 g · 149 kcal$/.test(await p.locator('#eta').textContent()),'porcja z opakowania, suma na przycisku');

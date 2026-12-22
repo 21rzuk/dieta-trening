@@ -2,10 +2,10 @@
    Połowa produktów z bazy sklepowej nie ma wpisanej porcji i wchodziła jako 100 g: oliwy wychodziło z tego 820 kcal. Stąd ta tabela.
    regula(nazwa, kcal): wiersz tabeli POR. Liczy się rzeczownik z początku nazwy, czyli to, czym produkt jest („Paluszki z solą” to paluszki, „Śledź w oleju”
    to śledź), dlatego wygrywa wzorzec, który stoi w nazwie najwcześniej, a słowa po „z”, „w”, „o” i nawiasy się nie liczą. Czego nie ma w tabeli, bierze porcję swojej grupy (ZWYKLE).
-   miary(f): przyciski z miarami domowymi. drabina(f, g): pięć przycisków z gramami, rosnąco. typG(f): porcja na start.
+   miary(f): miary domowe produktu w gramach, z nich core/kesy.js bierze wagę części rysunku. typG(f): porcja na start.
    Bez DOM. Test: tests/porcje.js. */
-import {nz,r} from './util.js?v=1.36.0';
-import {grpAt,unitsOf} from './foods.js?v=1.36.0';
+import {nz,r} from './util.js?v=1.38.0';
+import {grpAt,unitsOf} from './foods.js?v=1.38.0';
 
 const nzp=n=>nz(n); // w angielskiej wersji: polski odpowiednik nazwy
 const M={sz:'szczypta',lc:'łyżeczka',l:'łyżka',zab:'ząbek',pl:'plaster',kr:'kromka',szt:'szt.',ko:'kostka',ga:'garść',mi:'miarka',gal:'gałka',wor:'woreczek',szk:'szklanka',k5:'kieliszek 50 ml',k15:'kieliszek 150 ml',b5:'butelka 0,5 l'};
@@ -14,6 +14,8 @@ const PRZYM=/^(?:(?:swiez|such|suszon|mielon|mrozon|czarn|bial|czerwon|zielon|ko
 /* [wzorzec na nz(nazwa), zwykła porcja g, miary w g, kcal od, kcal do]. Wiersz wyżej wygrywa przy tym samym miejscu w nazwie. Miary: tabele USDA
    (jak w podstawowe.js), a plastry, kromki i sztuki według polskich opakowań. Kalorie odróżniają proszek od gotowego napoju i sos do mięsa od sosu do makaronu. */
 const POR=[
+  [/\bactimel\b/,100,{}],
+  [/\bdanonki\b/,50,{}],
   // tłuszcze i słodkie smarowidła
   [/\b(oliw|olej|oil)\w*\b.*spray/,2,{}],
   [/\b(oliwa|olej|oliwy|olive oil)\b/,10,{lc:4.5,l:14},500],
@@ -173,17 +175,11 @@ export function regula(n,kcal){ // {g: gramy, u: miary, t: wiersz tabeli, s: sł
 /* Porcja na start. W bazie bywa pusta, równe 100 g „bo tak” albo całe opakowanie (dżem 280 g, parówki 250 g): wtedy zwykła porcja z tabeli.
    Opakowanie musi być dużo większe od zwykłej porcji, a nazwa pewna (rzeczownik na początku) albo rzecz tak kaloryczna, że całego opakowania nikt na raz nie zje. */
 export const typG=f=>{if(f.cala||!(f.n||f.src==='online'))return f.g||100; // cala: waga całej sztuki podana przez piekarnię albo sieć
-  const{g,s}=regula(f.name,f.kcal);
-  return!f.g||r(f.g)===100||g<=60&&f.g>3*g&&f.g>g+20&&(s<2||f.kcal>=300&&f.g*f.kcal>4e4)?g:f.g};
+  const{g,s,t}=regula(f.name,f.kcal);
+  // cała paczka na raz to nie porcja: od 600 g zawsze, a niżej, gdy ma dwa razy tyle, co zwykła porcja, i ponad 700 kcal (400, gdy nazwa zaczyna się od tego, co to jest); pizzę i gotowe danie je się w całości
+  return!f.g||r(f.g)===100||f.g>=600||f.g>=2*g&&f.g*f.kcal>(t&&s<2?4e4:7e4)&&!/pizz|calzone|\bbowl\b| z (makaron|ryz)/.test(nzp(f.name))||g<=60&&f.g>3*g&&f.g>g+20&&(s<2||f.kcal>=300&&f.g*f.kcal>4e4)?g:f.g};
 export function miary(f){ // miara zapisana przy tym produkcie (UNITS) ma pierwszeństwo, ale szklanka oliwy albo miodu nikomu się nie przyda
   const w=regula(f.name,f.kcal),dom=unitsOf(f.name),D=Object.fromEntries(dom),malo=w.t&&w.g<=40,lz=M.lc,ly=M.l;
   const o=w.u.map(([l,g])=>[l,D[l]||(l===lz&&D[ly]?D[ly]/3:l===ly&&D[lz]?D[lz]*3:g)]); // łyżka to trzy łyżeczki, więc jedna znana wystarcza na obie
   for(const x of dom)if(!o.some(y=>y[0]===x[0])&&!(malo&&(x[0]===M.szk||x[1]>3*w.g)))o.push(x);
   return(o.some(x=>x[0]==='szt.')?o:o.sort((a,b)=>a[1]-b[1])).slice(0,4)} // sztuka przed małą i dużą sztuką, reszta od najmniejszej
-const DRABINY=[[3,[1,2,3,5,10]],[15,[5,10,15,20,30]],[25,[10,15,20,30,50]],[45,[20,30,50,70,100]],[80,[30,50,70,100,150]],[130,[50,100,150,200,250]],[220,[100,150,200,250,300]],[300,[100,200,250,330,500]],[1e9,[200,300,400,500,600]]];
-export function drabina(f,g){ // g: porcja z ostatniego razu; zawsze jest wśród przycisków, w miejscu najbliższego
-  const t=regula(f.name,f.kcal).g,x=g>3*t||g<t/3?g:t,d=[...DRABINY.find(y=>x<=y[0])[1]];g=r(g);
-  if(g>0&&!d.includes(g)){let i=0;d.forEach((y,j)=>{if(Math.abs(y-g)<Math.abs(d[i]-g))i=j});d[i]=g}
-  return d}
-// oliwy, dżemu ani przypraw nikt nie piecze, więc nie ma przy nich zachęty do wpisania czasu i temperatury
-export const bezGarnka=f=>{const w=regula(f.name,f.kcal);return!!w.t&&w.g<=40&&!/bocz|bekon|bacon|tost|budyn|kisiel|galaret|bulion|rosol|kostk/.test(nzp(f.name))};

@@ -3,7 +3,7 @@
    przy wczytaniu na angielskie, a przed powrotem do polskiej na polskie. Własne nazwy użytkownika zostają bez zmian.
    Listy par nazw są w nazwy.js (generowane). Wzorce w core/foods.js i core/trening.js są pisane pod polskie nazwy, dlatego sprawdzają
    polski odpowiednik: plFood(nazwa) i plEx(nazwa). */
-import {CW,PLANY,JEDZENIE,SPOSOBY,DLACZEGO,CEL} from './nazwy.js?v=1.36.0';
+import {CW,PLANY,JEDZENIE,SPOSOBY,DLACZEGO,CEL} from './nazwy.js?v=1.38.0';
 export const LANG='en',INNY='pl',DRUGI='../';
 try{localStorage.setItem('fit.lang','en')}catch(e){} // od teraz ikona aplikacji otwiera wersję angielską (index.html)
 const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l').trim(); // jak nz w util.js
@@ -34,7 +34,7 @@ export const wJezyku=o=>zmien(o,NAEN);
 export const naDrugi=o=>{try{localStorage.setItem('fit.lang','pl')}catch(e){}return zmien(o,NAPL)};
 // Polski odpowiednik nazwy dla wzorców. Nazw spoza list (wpisane ręcznie, z bazy sklepowej) dotyczą słowa kluczowe.
 const SLC=[[/smith/,'maszyna smitha'],[/barbell|bench press|\brow\b.*bar/,'sztanga'],[/dumbbell|\bdb\b/,'hantle'],[/arnold/,'Arnolda'],[/overhead press|military press|\bohp\b/,'OHP'],[/bench/,'na ławce'],[/incline/,'na skosie'],
-  [/romanian|deadlift|\brdl\b/,'Martwy ciąg'],[/hip thrust/,'Hip thrust'],[/split squat|lunge/,'Przysiad bułgarski'],[/squat/,'Przysiad'],[/pull-?ups?|chin-?ups?/,'Podciąganie'],[/\bdips?\b/,'Dipy'],[/pulldown/,'Ściąganie'],
+  [/romanian|deadlift|\brdl\b/,'Martwy ciąg'],[/hip thrust/,'Hip thrust'],[/split squat|lunge/,'Przysiad bułgarski'],[/squat/,'Przysiad'],[/pull-?ups?|chin-?ups?/,'Podciąganie'],[/push-?ups?/,'Pompki'],[/\bdips?\b/,'Dipy'],[/pulldown/,'Ściąganie'],
   [/\brows?\b/,'Wiosłowanie'],[/lateral raise|side raise/,'Wznosy bokiem'],[/rear delt|reverse fly/,'Odwrotne rozpiętki'],[/\bfly(es)?\b|pec deck/,'Rozpiętki'],[/face pull/,'Face pull'],[/hammer/,'młotkowe'],[/leg curl/,'Uginanie nóg'],[/preacher/,'Uginanie na modlitewniku'],[/curl/,'Uginanie ramion'],
   [/leg press/,'Wypychanie na suwnicy'],[/leg extension/,'Prostowanie nóg'],[/skull ?crusher|french press/,'francuskie'],[/pushdown|triceps extension|kickback/,'Prostowanie ramion'],[/cable|pulley/,'wyciąg'],[/machine/,'maszyna'],[/kettlebell/,'kettlebell'],[/landmine/,'Landmine'],[/press/,'wyciskanie'],[/\bez\b/,'EZ']];
 const SLF=[[/peanut butter|almond butter|nut butter/,'maslo orzechowe'],

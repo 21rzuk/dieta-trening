@@ -90,14 +90,23 @@ export function review({days,today,since,prof,target,plannedRate}){
   const slope=sw/7,pl=plan(prof),full=L.filter(x=>x.kcal!=null&&x.kcal>=0.7*target&&x.kcal<=2.5*target);
   const out={slopeKgWk:+(slope*7).toFixed(2),plannedKgWk:+(prof.w*plannedRate/100).toFixed(2)};
   if(full.length<24)return{kind:'info',...out};
-  const obs=full.reduce((a,x)=>a+x.kcal,0)/full.length-slope*7700,step=Math.max(-200,Math.min(200,(obs-pl.est)/2));
+  const sr=full.reduce((a,x)=>a+x.kcal,0)/full.length,obs=sr-slope*7700,step=Math.max(-200,Math.min(200,(obs-pl.est)/2));
+  out.sr=Math.round(sr/10)*10; // ile ktoś je, do zdania z powodem
   // zmiana celu tylko z powodu masy: nigdy niżej, gdy waga i tak spada szybciej niż w planie, ani wyżej, gdy rośnie szybciej
   const ahead=pl.kcal<target?out.slopeKgWk<out.plannedKgWk-0.1:out.slopeKgWk>out.plannedKgWk+0.1;
   if(Math.abs(step)<100)return Math.abs(pl.kcal-target)<100||ahead?{kind:'bezzmian',obs:Math.round(obs),...out}
-    :{kind:'propozycja',obs:Math.round(obs),k:prof.k||1,from:target,to:pl.kcal,np:pl,...out};
+    :{kind:'propozycja',obs:Math.round(obs),k:prof.k||1,from:target,to:pl.kcal,np:pl,masa:true,...out};
   const est=Math.max(1.2*pl.bmr,Math.min(2.5*pl.bmr,pl.est+step)),k=est/pl.tdeeF,np=plan({...prof,k});
   if(np.kcal===target)return{kind:'bezzmian',low:step<0&&np.notes.includes('podloga'),obs:Math.round(obs),...out}; // bez „1200 zamiast 1200”
   return{kind:'propozycja',obs:Math.round(obs),k:+k.toFixed(3),from:target,to:np.kcal,np,...out}}
+/* Dlaczego cel się zmienia albo zostaje, gdy samo tempo wagi tego nie tłumaczy: waga idzie zgodnie z planem, bo ktoś je inaczej, niż mówi cel, a przy samym celu szłaby inaczej.
+   obs to zapotrzebowanie w kcal z dziennika, więc (cel − obs) / 1100 to kg na tydzień przy jedzeniu dokładnie celu. Pusty tekst: tempo tłumaczy wszystko. */
+export function powod(v,cel){const a=v.slopeKgWk,b=v.plannedKgWk;
+  if(v.kind==='bezzmian')return v.low||Math.abs(a-b)<=.1?'':Math.abs(v.sr-cel)>=100&&v.sr>cel===a>b?` You eat ${v.sr} kcal on average instead of ${cel}, which explains the difference. The goal stays the same.`:` That's a small difference, so the goal of ${cel} kcal stays the same.`;
+  if(v.masa)return` Your current weight works out at ${v.to} instead of ${v.from} kcal, so that's what we suggest.`;
+  const mniej=v.to<v.from;if(mniej?a>b+.1:a<b-.1)return'';const p=(v.from-v.obs)/1100;
+  const co=b<0?mniej?p>-.05?'would stop going down':'would go down slower than planned':'would go down faster than planned':b>0?mniej?'would go up faster than planned':p<.05?'would stop going up':'would go up slower than planned':mniej?a<.05?'would start going up':'would go up faster':a>-.05?'would start going down':'would go down faster';
+  return` You eat ${v.sr} kcal on average. At ${v.from} your weight ${co}, so we suggest ${v.to}.`}
 // teksty bez form zależnych od płci (dział żywieniowy, synteza 20 gru)
 export const NOTE={
   niedowaga:'With a BMI below 18.5 we suggest keeping your weight instead of losing it.',

@@ -10,7 +10,7 @@ import {cofnijNauke,ucz} from '../core/nauka.js?v=1.41.0';
 import {pierwszy} from '../core/pierwszy.js?v=1.41.0';
 import {DRUGI,INNY,naDrugi,plEx,wJezyku,wz} from '../core/jezyk.js?v=1.41.0';
 import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.41.0';
-import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.41.0';
+import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.41.0';
 import {kid,kupLista,kupione} from '../core/paragon.js?v=1.41.0';
 import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.41.0';
 import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.41.0';
@@ -337,12 +337,13 @@ function celStan(){const g=S.settings,pr=g.prof||{},y=new Date().getFullYear();
 const celPyt=c=>c.np?`Goal ${c.np.kcal} instead of ${S.settings.kcal}?`:`You eat ${r(c.z.sr/10)*10} kcal on average`,celPS=c=>sheet('Goal from your diary',`<p>You eat ${r(c.z.sr/10)*10} kcal on average. ${c.np?celPyt(c):'What next?'}</p><div class="btns" style="margin-top:14px">${c.np?'<button class="btn sec2" data-a="poczOk" data-v="0">Keep</button><button class="btn" data-a="poczOk" data-v="1">Change</button>':OBG.map(([k,t])=>`<button class="btn sec2" data-a="cel" data-g="${k}">${t}</button>`).join('')}</div>${c.np?'':'<button class="btn ghost wide" data-a="propNie">No goal</button>'}`);
 const kgw=x=>d1(Math.abs(x))+'\u00a0kg';
 const trendTxt=v=>{const a=v.slopeKgWk,pl=v.plannedKgWk,dir=Math.abs(a)<0.05?'is steady':(a<0?'is going down by ':'is going up by ')+kgw(a)+' a week';
+  if(pl?Math.abs(a-pl)<=.1:Math.abs(a)<.05)return`Your weight ${dir}, as planned.`;
   return`Your weight ${dir}, and the plan assumes ${pl?(pl<0?'losing ':'gaining ')+kgw(pl)+' a week':'keeping your weight'}.`};
 function revCard(v){if(!v)return'';
   const t=v.kind==='height'?`You are down to ${d1(v.w)}\u00a0kg. Add your height and we will check whether to keep losing.`:v.kind==='woda'?'Your weight has been jumping more in recent weeks than fat can explain: that\'s water, salt or glycogen. The goal stays, we\'ll check it in 4 weeks.'
     :v.kind==='info'?trendTxt(v)+' Log your meals for 4 weeks and the app will fit the goal to your numbers.'
-    :v.kind==='bezzmian'?trendTxt(v)+(v.low?` The ${S.settings.kcal} kcal goal stays. ${TXT.dolna}`:` The goal of ${S.settings.kcal} kcal fits, no change.`)
-    :trendTxt(v)+` We suggest ${v.to} instead of ${v.from} kcal.${(v.np.notes||[]).includes('podloga')?' '+TXT.dolna:''}`;
+    :v.kind==='bezzmian'?trendTxt(v)+(v.low?` The ${S.settings.kcal} kcal goal stays. ${TXT.dolna}`:powod(v,S.settings.kcal)||` The goal of ${S.settings.kcal} kcal fits, no change.`)
+    :trendTxt(v)+(powod(v)||` We suggest ${v.to} instead of ${v.from} kcal.`)+((v.np.notes||[]).includes('podloga')?' '+TXT.dolna:'');
   return`<div class="sec"><div class="sh"><h2>Goal review</h2></div><div class="card nag"><p class="cap" style="padding:0">${t}</p><div class="btns">${v.kind==='height'?'<button class="btn sec2" data-a="cel">Add height</button>':v.kind==='propozycja'?'<button class="btn sec2" data-a="revOk">Accept</button><button class="btn sec2" data-a="revWait">Wait 4 weeks</button>':'<button class="btn sec2" data-a="revWait">OK</button>'}</div></div></div>`}
 const wykW=()=>line(yr(wagi().slice(-60).map(k=>({x:dshort(k),y:S.days[k].weight,k}))),v=>d1(v));
 const wagaZm=()=>{const L=wagi(),w=lastW(),o=L.length>1?w-S.days[L.slice(-60)[0]].weight:0;return w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''};

@@ -149,7 +149,8 @@ nav button[aria-current=true]{color:#fff}nav button[aria-current=true]::after{co
 [aria-invalid=true]{outline:3px dashed var(--ink);outline-offset:2px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(76px + var(--sb));z-index:20;margin:0 auto;max-width:420px;background:var(--ink);color:var(--bg);border:2px solid var(--bg);border-radius:4px;box-shadow:3px 3px 0 var(--ink);padding:6px 6px 6px 16px;display:none;align-items:center;gap:8px;min-height:48px}
 body.resting #toast,body.upd #toast{bottom:calc(132px + var(--sb))} /* w czasie przerwy komunikat nad paskiem przerwy, nie na nim */
-#shade.on:has(.sbar)~#toast{bottom:calc(92px + var(--sb))}
+#shade.on~#toast{bottom:calc(14px + var(--sb))}#shade.on:has(.sbar)~#toast{bottom:calc(92px + var(--sb))} /* arkusz zakrywa dolny pasek, więc komunikat schodzi niżej i nie leży na „+” z listy */
+body.kb #shade~#toast.on{bottom:calc(var(--kb) + 10px)} /* klawiatura iPhone'a zakrywa dół strony zamiast ją zmniejszyć: komunikat staje tuż nad nią */
 #toast{pointer-events:none}#toast button{pointer-events:auto}#toast.on{display:flex}#toast span{flex:1;font-size:15px;font-weight:600}
 #toast button{min-height:44px;padding:0 12px;font:700 16px var(--cond);color:inherit;text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.06em}
 svg.ch{display:block;width:100%;height:150px}

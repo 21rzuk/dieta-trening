@@ -128,7 +128,11 @@ const y=dk(D(-1)),DMG=[['dzień bez listy posiłków',{days:{[y]:{id:y,weight:81
 test(async()=>{const x=[];for(const[n,s]of DMG){const a=await open(typeof s==='string'?s:JSON.stringify({...SEED,...s})),e0=errs.length;for(const t of['trening','postep','dieta'])if(await a.p.locator(`#nav [data-t=${t}]`).count())await a.go(t);if(!await a.p.locator('#v .sec').count()||errs.length>e0)x.push(n);await a.ctx.close()}
   ok(!x.length,'uszkodzony zapis: aplikacja startuje i otwiera wszystkie zakładki '+x)});
 test(async()=>{const a=await open(),e0=errs.length;await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=dane]');await a.tap('[data-a=imp]');await a.p.fill('#imt',JSON.stringify({days:{[y]:{id:y,u:9e15,weight:80}},workouts:{z:{id:'z',date:y,start:+D(-1),end:+D(-1)+1,name:'Z kopii'}}}));await a.tap('[data-a=impGo]');await a.p.waitForTimeout(350);await a.go('trening');
-  ok(errs.length===e0&&(await a.p.locator('#v').innerText()).includes('Z kopii'),'wczytana kopia z niepełnymi wpisami nie psuje ekranu');await a.ctx.close()});
+  ok(errs.length===e0&&/z kopii/i.test(await a.p.locator('#v').innerText()),'wczytana kopia z niepełnymi wpisami nie psuje ekranu');await a.ctx.close()});
+// klawiatura telefonu zakrywa dół strony (visualViewport maleje, strona nie), a w arkuszu „Dodaj” komunikat nie może leżeć na „+” z listy
+test(async()=>{const a=await open(),p=a.p,kb=h=>p.evaluate(h=>{Object.defineProperty(visualViewport,'height',{configurable:true,get:()=>innerHeight-h});visualViewport.dispatchEvent(new Event('resize'))},h),od=()=>p.evaluate(()=>innerHeight-document.querySelector('#toast.on').getBoundingClientRect().bottom);
+  await a.tap('[data-a=add]');await p.fill('#q','jogurt');await p.waitForTimeout(300);await kb(336);await a.tap('#fl [data-a=quick]');await p.waitForTimeout(60);const k=await od();await kb(0);const n=await od();
+  ok(k>=336&&k<360&&n>=10&&n<30,`komunikat w arkuszu: nad klawiaturą, a bez niej przy samym dole (${k}, ${n})`);await a.ctx.close()});
 
 let k=0;await Promise.all([0,1,2].map(async()=>{while(k<T.length)await T[k++]()}));
 ok(!errs.length,'brak błędów w konsoli '+errs.join(' | '));

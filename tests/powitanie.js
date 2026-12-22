@@ -232,7 +232,7 @@ await ctx.close()}
 {const{ctx,p}=await seeded({settings:{kcal:1800,p:120,f:60,c:200,band:[1700,1900],pr:[105,130],rest:90,restM:150,awake:1,promo:0,prof:{goal:'red',sex:'K',act:'siedze',tr:3,by:Y-30,h:165,at:dk(-3)}},
   days:{[dk(0)]:{id:dk(0),weight:65,items:[]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()});const{tap,sheet,st,shot}=helpers(p);
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
-{const t=await sheet();ok(t.includes('Na ekranie pasmo 1700–1900 kcal, białko 105–130 g.')&&t.includes('co 4 tygodnie Postęp porówna'),'Ustawienia Diety: pasmo, widełki białka i zapowiedź przeglądu')}
+{const t=await sheet();ok(t.includes('Na ekranie pasmo 1700–1900 kcal, białko 105–130 g.')&&t.includes('co 4 tygodnie porównam'),'Ustawienia Diety: pasmo, widełki białka i zapowiedź przeglądu')}
 await tap('[data-a=calcOpen]');await p.waitForTimeout(150);
 ok(await p.locator('#obpg').isVisible()&&await p.locator('#obpg [aria-pressed=true]').textContent()==='Nie','kobieta: pytanie o ciążę lub karmienie, domyślnie „Nie”');
 await tap('#obpg [data-v="1"]');await p.waitForTimeout(150);

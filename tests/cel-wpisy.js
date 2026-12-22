@@ -37,7 +37,7 @@ if(l.length===6){await a.tap('.sum [data-a=setGoal]');await a.wyb('goal','utrz')
  ok(t.includes('Za mało wpisów, żeby liczyć z nich cel: 6 z 7 pełnych dni. Na początek dobrze jest między'),n+': ekran celu mówi „za mało wpisów” i liczy ze wzoru');await a.shot('cw-za-malo')}
 await a.ctx.close()}
 {const a=await open({},dni([1300,1250,1350,1300,1280,1320,1300,1290])),{p}=a;await a.karta();await a.tap('#sheet [data-a=cel][data-g=red]');await a.wyb('sex','M');await a.wyb('age','30');await p.fill('#obw','90');await p.waitForTimeout(100);const t=await a.sheet();
-ok(t.includes('Za mało wpisów')&&+(await p.inputValue('#sk'))>1900,'8 dni po ok. 1300 kcal przy 90 kg: średnia za niska, żeby jej wierzyć, cel ze wzoru ('+await p.inputValue('#sk')+' kcal)');await a.ctx.close()}
+ok(t.includes('Jesz średnio 1300 kcal. To za mało na cel, więc liczymy ze wzoru.')&&!t.includes('Za mało wpisów')&&+(await p.inputValue('#sk'))>1900,'8 dni po ok. 1300 kcal przy 90 kg: średnia za niska, żeby jej wierzyć, cel ze wzoru ('+await p.inputValue('#sk')+' kcal)');await a.ctx.close()}
 
 // 3. „Bez celu” zamyka pytanie na zawsze, „Policz cel kalorii” zostaje
 {const a=await open({},dni(T)),{p}=a;await a.karta();await a.tap('#sheet [data-a=propNie]');await p.waitForTimeout(150);ok(!(await a.karta())&&(await a.st()).settings.propNie===1,'„Bez celu”: pytanie znika');

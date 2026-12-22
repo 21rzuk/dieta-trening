@@ -1901,6 +1901,7 @@
   "3 dni": "3 days",
   "4 dni": "4 days",
   "3–6 dni": "3–6 days",
+  "Jesz średnio {0} kcal. To za mało na cel, więc liczymy ze wzoru.": "You average {0} kcal. That is too low for a goal, so we use the formula.",
   "Jesz średnio {0} kcal": "You eat {0} kcal on average",
   "Cel z Twoich wpisów": "Goal from your diary",
   "{0}: propozycje, przesuń w bok": "{0}: suggestions, swipe sideways",

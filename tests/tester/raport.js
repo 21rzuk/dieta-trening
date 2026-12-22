@@ -1,6 +1,6 @@
 // Raport testera jako jedna strona HTML (zrzuty w środku), w stylu Szlifu.
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const RODZ={blad:['Błędy','coś działa źle albo psuje dane'],niewygoda:['Niewygody','działa, ale męczy albo myli'],drobiazg:['Drobiazgi','do poprawienia przy okazji']};
+const RODZ={blad:['Błędy','coś działa źle albo psuje dane',['błąd','błędy','błędów']],niewygoda:['Niewygody','działa, ale męczy albo myli',['niewygoda','niewygody','niewygód']],drobiazg:['Drobiazgi','do poprawienia przy okazji',['drobiazg','drobiazgi','drobiazgów']]};
 const pl=(n,a,b,c)=>n+' '+(n===1?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
 module.exports=(w,REGULY)=>{
   const g={};for(const z of w.lista)((g[z.rodzaj]=g[z.rodzaj]||{})[z.regula]=g[z.rodzaj][z.regula]||[]).push(z);
@@ -15,7 +15,7 @@ module.exports=(w,REGULY)=>{
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 header{background:#000;color:#fff;padding:36px max(5vw,16px) 40px}main{padding:8px max(5vw,16px) 64px;max-width:1240px}
 h1,h2,.n b{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.08}h1{font-size:clamp(32px,6vw,52px);margin:0 0 8px;max-width:20ch}header p{max-width:62ch;margin:0;color:#ccc}
-.n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}.n a{color:#fff;text-decoration:none;border-top:4px solid #fff;padding-top:10px}.n a:first-child{border-color:#ff4a40}.n b{display:block;font-size:clamp(56px,14vw,128px);line-height:1}.n a:first-child b{color:#ff4a40}
+.n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}.n a{color:#fff;text-decoration:none;border-top:4px solid #fff;padding-top:10px}.n .zle{border-color:#ff4a40}.n b{display:block;font-size:clamp(56px,14vw,128px);line-height:1}.n .zle b{color:#ff4a40}
 h2{font-size:32px;margin:48px 0 2px}h2+p{margin:0 0 12px;color:var(--mut)}h3{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:28px 0 0;padding-bottom:8px;border-bottom:2px solid var(--ink)}
 article{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}article:not(:has(img)){grid-template-columns:1fr}h4{margin:0 0 4px;font-size:16px;font-weight:600;overflow-wrap:anywhere}article p{margin:0;color:var(--mut);font-size:15px}
 img{width:100%;border:1px solid var(--line);cursor:zoom-in}img.big{position:fixed;inset:0;margin:auto;width:auto;max-width:96vw;max-height:96vh;z-index:9;cursor:zoom-out;box-shadow:0 0 0 100vmax #000c}
@@ -23,9 +23,9 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-deco
 .t{padding:12px 0;border-bottom:1px solid var(--line)}.t div{display:flex;justify-content:space-between;gap:16px}.t b{white-space:nowrap;flex:none}h4::first-letter{text-transform:uppercase}.t .za{color:var(--red)}.t i{display:block;height:10px;background:var(--ink);margin-top:8px}.t .za+i,.t.za i{background:var(--red)}
 ul{padding-left:20px}:focus-visible{outline:3px solid var(--red);outline-offset:2px}@media(max-width:480px){article{grid-template-columns:minmax(0,1fr) 92px;gap:14px}.n{gap:10px}}
 </style></head><body>
-<header><h1>Szlif ${esc(w.wersja)}: ${pl(w.liczby.blad,'błąd','błędy','błędów')} i ${pl(w.liczby.niewygoda,'niewygoda','niewygody','niewygód')}</h1>
+<header><h1>Szlif ${esc(w.wersja)}: ${pl(w.liczby.blad,...RODZ.blad[2])} i ${pl(w.liczby.niewygoda,...RODZ.niewygoda[2])}</h1>
 <p>Tester wszedł w rolę ${w.osoby.length} osób, stuknął ${w.akcje} razy i obejrzał ${w.ekranow} różnych ekranów i arkuszy.${w.baza?` Od wersji ${esc(w.baza.wersja)} doszło ${w.lista.filter(z=>z.nowe).length}, a ubyło ${w.zniklo.length}.`:''}</p>
-<nav class="n">${Object.entries(RODZ).map(([k,[t]])=>`<a href="#${k}"><b>${w.liczby[k]}</b>${t.toLowerCase()}</a>`).join('')}</nav></header><main>
+<nav class="n">${Object.entries(RODZ).map(([k,[,,f]])=>`<a href="#${k}"${k==='blad'&&w.liczby[k]?' class="zle"':''}><b>${w.liczby[k]}</b>${pl(w.liczby[k],...f).split(' ')[1]}</a>`).join('')}</nav></header><main>
 ${w.czasy.length?`<h2>Codzienne rzeczy</h2><p>Stuknięcia i wpisane znaki. Czerwone jest dłuższe niż cel.</p>${w.czasy.map(c=>`<div class="t${!c.ok||c.razem>c.limit?' za':''}"><div><span>${esc(c.nazwa)}</span><b>${c.ok?c.razem+', cel do '+c.limit:'nie udało się'}</b></div><i style="width:${(c.razem/max*100).toFixed(1)}%"></i></div>`).join('')}`:''}
 ${Object.entries(RODZ).map(([k,[t,o]])=>`<section id="${k}"><h2>${t}</h2><p>${o[0].toUpperCase()+o.slice(1)}.</p>${Object.entries(g[k]||{}).map(([r,l])=>`<h3>${esc(REGULY[r][1])}</h3>${l.map(wpis).join('')}`).join('')||'<p>Nic.</p>'}</section>`).join('')}
 <h2>Kto testował</h2><p>Wymyślone osoby, każda z innymi danymi i telefonem.</p><ul>${w.osoby.map(o=>`<li>${esc(o.opis)} (${o.ekran}, ${o.kroki} stuknięć)</li>`).join('')}</ul>

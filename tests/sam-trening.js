@@ -21,7 +21,7 @@ const open=async s=>{const ctx=await b.newContext({viewport:{width:390,height:84
 ok(await a.tab()==='trening','otwiera się na Treningu');
 ok((await a.txt()).includes('nie masz jeszcze kopii zapasowej'),'przypomnienie o kopii jest w Treningu');
 await a.go('postep');const t=await a.txt();
-ok(!t.includes('kalorie, 14 dni')&&!t.includes('wpisanym jedzeniem')&&!t.includes('wpisane jedzenie'),'Postęp bez kalorii i bez licznika jedzenia');
+ok(!t.includes('wpisanym jedzeniem')&&!t.includes('wpisane jedzenie'),'Postęp bez licznika jedzenia');
 ok(t.includes('3 tygodnie z rzędu z treningiem'),'3 tygodnie z rzędu z treningiem');
 await a.ctx.close()}
 // 2. bieżący tydzień jeszcze bez treningu nie zeruje licznika
@@ -30,7 +30,7 @@ await a.ctx.close()}
 for(const[n,s]of[['jedzenie sprzed 5 dni',seed(FOOD(-5),[-1,-2,-8,-9,-15])],['cel kalorii',seed({},[-1,-2,-8,-9,-15],{kcal:2500,p:160,f:80,c:280})]]){
   const a=await open(s);ok(await a.tab()==='dieta',n+': otwiera się na Diecie');
   await a.go('trening');ok(!(await a.txt()).includes('kopii zapasowej'),n+': przypomnienie o kopii tylko w Diecie');
-  await a.go('postep');const t=await a.txt();ok(t.includes('kalorie, 14 dni')&&t.includes('z rzędu z wpisanym jedzeniem'),n+': Postęp z kaloriami');await a.ctx.close()}
+  await a.go('postep');const t=await a.txt();ok(t.includes('z rzędu z wpisanym jedzeniem'),n+': Postęp z licznikiem jedzenia');await a.ctx.close()}
 // 4. zupełnie nowa osoba bez planu i treningów
 {const a=await open(null);ok(await a.tab()==='dieta','pusta aplikacja: Dieta jak dotąd');await a.ctx.close()}
 ok(!errs.length,'brak błędów w konsoli '+errs.join(' | '));

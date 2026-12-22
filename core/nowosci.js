@@ -1,0 +1,30 @@
+/* „Co nowego”: co doszło do aplikacji i gdzie to jest. Karta u góry ekranu pokazuje rzeczy nowsze niż ostatnio obejrzane, cała lista jest w Ustawieniach.
+   Przy każdej wersji, w której ktoś zobaczy coś nowego, dopisz tu wiersz (same poprawki błędów go nie potrzebują).
+   v: wersja, k: klucz (dokąd prowadzi „Pokaż”, mówi NWG w ui/app.js; bez wpisu w NWG nie ma przycisku), g: grupa na liście,
+   t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
+export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Postęp'],['ustaw','Ustawienia']];
+const WSPOLNE=[
+  {v:'1.28.0',k:'etykieta',g:'dieta',t:'Własny produkt ze zdjęcia etykiety',o:'Zdjęcie tabeli z opakowania, a kalorie i makro przepisują się same.',w:'Dodaj › Skanuj › Etykieta'},
+  {v:'1.27.0',k:'historia',g:'ustaw',t:'Historia z Hevy, Strong i FitNotes',o:'Stare treningi z pliku, żeby cele liczyły się od razu z nich.',w:'Ustawienia › Dane'},
+  {v:'1.26.0',k:'liczby',g:'postep',t:'Duże liczby palcem w bok',o:'Gramy, waga, makro i minuty bez klawiatury. Stuknięcie w liczbę dalej pozwala ją wpisać.',w:'Postęp › Waga i każda duża liczba z − i +'},
+  {v:'1.26.0',k:'wybor',g:'trening',t:'Ćwiczenie z listy, z ostatnim wynikiem',o:'Przy zamianie najpierw to, co już było robione na tę samą partię.',w:'W treningu › ⋯ przy ćwiczeniu › Zamień na inne'},
+  {v:'1.25.8',k:'porcje',g:'dieta',t:'Porcje, które pasują do produktu',o:'Łyżeczka oliwy, plaster sera, garść orzechów zamiast 50–250 g wszędzie.',w:'Dodaj › dowolny produkt'},
+  {v:'1.25.5',k:'przerwa',g:'trening',t:'Poprawka ciężaru nie zeruje przerwy',o:'Zmień kilogramy w zrobionej serii i stuknij ptaszek, a odliczanie leci dalej.',w:'W treningu › zrobiona seria'},
+  {v:'1.25.2',k:'mail',g:'dieta',t:'Usuń albo podwój jednym ruchem',o:'Przesuń produkt na liście dnia: w lewo usuwa, w prawo podwaja.',w:'Dieta › lista dnia',b:'Dodaj coś do dnia, a potem przesuń to w lewo albo w prawo'},
+  {v:'1.25.2',k:'jezyk',g:'ustaw',t:'Szlif po angielsku',o:'Ta sama aplikacja i te same wpisy.',w:'Ustawienia › O aplikacji'},
+  {v:'1.25.1',k:'uwagi',g:'ustaw',t:'Zgłoś uwagę',o:'Coś się zepsuło albo wkurza? Napisz o tym prosto z aplikacji.',w:'Ustawienia › Zgłoś uwagę'},
+  {v:'1.25.0',k:'plyty',g:'trening',t:'Płyta po każdym treningu',o:'Okładka i utwór z Twoich serii.',w:'Trening › Historia',b:'Pierwsza płyta pojawi się po treningu'},
+  {v:'1.23.2',k:'komplet',g:'trening',t:'Całe ćwiczenie naraz',o:'Podwójny ptaszek nad seriami zapisuje wszystkie. „Cofnij” oddaje poprzedni stan.',w:'W treningu › nad seriami'},
+];
+/* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
+const POLSKIE=[
+  {v:'1.25.7',k:'plan',g:'trening',t:'Nowy plan z jednego zdania',o:'Napisz „push: ława 4x6, OHP 3x8” albo wklej plan z notatek.',w:'Trening › Nowy plan'},
+  {v:'1.25.6',k:'lista',g:'dieta',t:'Lista zakupów na tydzień',o:'Z tego, co zwykle jesz. Odhaczone w sklepie jest od razu w „Kupione ostatnio”.',w:'Dieta › na samym dole',b:'Pojawi się na dole Diety, gdy będzie z czego ją ułożyć'},
+  {v:'1.25.3',k:'lodowka',g:'dieta',t:'Posiłek „Z lodówki”',o:'Składa się sam z kupionych rzeczy. Jedno stuknięcie i jest w dzienniku.',w:'Dieta › najbliższy posiłek',b:'Pojawi się przy posiłku, gdy w „Kupione ostatnio” będzie z czego go złożyć'},
+  {v:'1.24.0',k:'zdanie',g:'dieta',t:'Cały posiłek jednym zdaniem',o:'Wpisz albo podyktuj „dwa jajka, chleb z masłem i banan”.',w:'Dodaj › Szukaj',q:'dwa jajka, chleb z masłem i banan'},
+  {v:'1.23.1',k:'paragon',g:'dieta',t:'Zakupy z paragonu',o:'Zdjęcie paragonu, a kupione rzeczy są pod ręką przy dodawaniu posiłku.',w:'Dodaj › Skanuj › Paragon'},
+];
+/* koniec polskich */
+const nr=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
+export const NOWE=[...WSPOLNE,...POLSKIE].sort((a,b)=>nr(b.v)-nr(a.v)); // od najnowszych
+export const nowsze=od=>NOWE.filter(x=>nr(x.v)>nr(od));

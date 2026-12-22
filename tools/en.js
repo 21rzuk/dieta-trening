@@ -52,6 +52,7 @@ const LATKI = {
     [/import \{ktore\}[^\n]*\n/, ''],
     [/    if\(!o&&\/\[ąć[^\n]*\n/, ''],
     ["import {zAng} from './cwiczenia-en.js?v=" + VER + "';", "import {enEx,wz} from './jezyk.js?v=" + VER + "';\nimport {zAng as zPl} from './cwiczenia-en.js?v=" + VER + "';\nconst zAng=n=>{const o=zPl(n);return o&&{...o,n:enEx(o.n),alt:o.alt.map(enEx)}};"]],
+  'core/nowosci.js': [[/\/\* tylko po polsku[\s\S]*?\/\* koniec polskich \*\/\n/, ''], [",...POLSKIE", '']],
   'ui/albumy.js': [
     ["(w.imp==='Strong'?'ze ':'z ')", "'from '"],
     ["/^(Dziś|Wczoraj)$/", "/^(Today|Yesterday)$/"],
@@ -67,6 +68,7 @@ const LATKI = {
     ['data-a="zpNew">Nowy plan', 'data-a="editR">Nowy plan'],
     [/\/\* -+ plan z tekstu -+[\s\S]*?(?=\/\* -+ historia z innej aplikacji -+)/, ''],
     ["WDL[x.d].toLowerCase()", "WDL[x.d]"],
+    [/  \/\/ tylko po polsku \(POLSKIE[\s\S]*?(?=\};\nfunction tu)/, ''],
     ["(x==='Strong'?'ze ':'z ')", "'from '"],
     [/  zpNew\(\)\{[\s\S]*?(?=  hsNew\(\))/, ''],
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
@@ -162,7 +164,7 @@ function html(s) {
     .replace(/(["(])(fonts|icons)\/(?=[\w-]+\.(woff2|png))/g, '$1' + PRE + '$2/')
     .replace(/(<meta name="description" content=")([^"]*)/, (a, b, c) => b + t(c));
   const i = s.indexOf('<body>');
-  return s.slice(0, i) + s.slice(i).replace(/>([^<>\n]*\p{L}[^<>\n]*)</gu, (a, k) => '>' + (/^\+30 s$/.test(k) ? k : t(k)) + '<');
+  return s.slice(0, i) + s.slice(i).replace(/>([^<>\n]*\p{L}[^<>\n]*)</gu, (a, k) => '>' + (/^\+30 s$/.test(k) ? k : t(k)) + '<').replace(/( aria-label=")([^"]*\p{L}[^"]*)/gu, (a, b, k) => b + t(k));
 }
 function sw(s) {
   const z = (a, b) => { if (s.split(a).length !== 2) die('sw.js: brak ' + a); s = s.replace(a, () => b); };

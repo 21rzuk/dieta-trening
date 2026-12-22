@@ -29,7 +29,11 @@ function wykonaj(el,s,x,y,v=0){const k=K[s<0?'l':'r'],id=el.dataset.id;if(el.cla
     if(n!==el){pola(n);ustaw(n,od)}jedz(n,0,Math.min(0,v*s)*s);return}
   el.classList.add('kon');znak(el,1);if(calm())return k.go(id,x,y);
   const T=jedz(el,s*el.offsetWidth,s*Math.max(1.4,v*s)),h=el.offsetHeight,zw=T*.45;el.animate([{height:h+'px'},{height:'0px'}],{duration:210,delay:zw,easing:'cubic-bezier(.3,0,.15,1)',fill:'both'});setTimeout(()=>k.go(id,x,y),zw+210)}
-function down(el,t,x,y,id){if(el.classList.contains('kon')||t.closest('pas-n'))return;const s=ot&&ot.el===el?ot.s:0,q=el.getBoundingClientRect();
+/* pokaz z „Co nowego”: wiersz sam odsłania najpierw jedno, potem drugie pole. Dotyk w dowolnym miejscu go kończy, a niczego nie usuwa ani nie podwaja. */
+let nrP=0;
+export async function pokazPrzes(el){const n=++nrP,cz=ms=>new Promise(r=>setTimeout(r,ms));pola(el);
+  for(const s of[-1,1]){await cz(500);if(n!==nrP||!el.isConnected)return;odslon(el,s);await cz(1100);if(n!==nrP||!ot||ot.el!==el)return;zamknij(el)}}
+function down(el,t,x,y,id){nrP++;if(el.classList.contains('kon')||t.closest('pas-n'))return;const s=ot&&ot.el===el?ot.s:0,q=el.getBoundingClientRect();
   g={el,s,x0:x,y0:y,x,on:0,go:0,pole:s<0?x>q.right-SZ:s>0&&x<q.left+SZ,id,h:[[performance.now(),x]]}} // pole: palec stoi na odsłoniętym polu
 const opor=n=>innerWidth*(1-1/(n*.55/innerWidth+1)); // za szerokością pola wiersz idzie coraz ciężej, jak lista w iOS za końcem
 function move(x,y,ev){if(!g)return;const dx=x-g.x0,dy=y-g.y0;
@@ -49,7 +53,7 @@ function up(ok){const q=g;g=null;if(!q)return 0;const{el,s}=q;
   else if(z*s<SZ*.7)zamknij(el,v);else odslon(el,s,v);
   return 1}
 export function przesInit(kinds){K=kinds;
-  const obok=e=>{if(ot&&!ot.el.isConnected)ot=null;if(ot&&!ot.el.contains(e.target))zamknij(ot.el)};addEventListener('touchstart',obok,{passive:true,capture:true});addEventListener('pointerdown',obok,true);
+  const obok=e=>{nrP++;if(ot&&!ot.el.isConnected)ot=null;if(ot&&!ot.el.contains(e.target))zamknij(ot.el)};addEventListener('touchstart',obok,{passive:true,capture:true});addEventListener('pointerdown',obok,true);
   customElements.define('prz-n',class extends HTMLElement{connectedCallback(){if(this.r)return;this.r=1;let zjedz=0;const T=e=>g&&g.el===this&&[...e.changedTouches].find(t=>t.identifier===g.id);
     this.addEventListener('touchstart',e=>{if(e.touches.length>1){if(g)up(0);return}const t=e.changedTouches[0];down(this,e.target,t.clientX,t.clientY,t.identifier)},{passive:true});
     this.addEventListener('touchmove',e=>{const t=T(e);if(t)move(t.clientX,t.clientY,e)},{passive:false});

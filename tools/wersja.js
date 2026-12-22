@@ -20,5 +20,7 @@ const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), listed = ((sw.matc
 const missing = mods.filter(m => !listed.includes(`'${m}'`)), extra = listed.map(x => x.slice(1, -1)).filter(m => !mods.includes(m));
 if (missing.length || extra.length) { console.log('sw.js MODS: brak ' + (missing.join(', ') || '-') + ', nadmiar ' + (extra.join(', ') || '-')); process.exit(1); }
 if (!v) { console.log(found.size === 1 ? 'Wszędzie wersja ' + [...found][0] + ', sw.js zna wszystkie moduły' : 'Różne wersje: ' + [...found].join(', ')); process.exit(found.size === 1 ? 0 : 1); }
+// „Co nowego” pokazuje się tylko przy wersjach, które mają wiersz na liście
+if (v && !fs.readFileSync(path.join(root, 'core/nowosci.js'), 'utf8').includes(`{v:'${v}'`)) console.log(`core/nowosci.js nie ma wiersza dla ${v}: dopisz, jeśli ktoś zobaczy w tej wersji coś nowego`);
 // angielska wersja (en/) powstaje z tych samych plików, więc po zmianie numeru składa się od nowa
 if (v && fs.existsSync(path.join(root, 'i18n/en.json'))) require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'en.js')], { stdio: 'inherit' });

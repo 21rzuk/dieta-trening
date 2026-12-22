@@ -1,16 +1,16 @@
 /* Historia treningów z innej aplikacji (plik CSV z Hevy, Strong albo FitNotes) -> treningi Szlifu. Bez DOM i bez sieci: plik nie wychodzi z telefonu.
    czytaj(plik) daje wiersze, nazwy(...) dopasowuje ćwiczenia, zbuduj(...) składa treningi i oddziela te, które już są w dzienniku, plany(...) robi z nich plany.
    Pierwszy czytnik CSV napisał dział marketingu („Twój rok na płycie”).
-   Na czym to stoi (22 grudnia 2026, z opisów innych aplikacji, które wczytują te pliki, i z pomocy Strong; PRAWDZIWEGO pliku nikt u nas nie miał):
+   Na czym to stoi (22 grudnia 2026, z opisów innych aplikacji, które wczytują te pliki, i z pomocy Strong; układ Hevy zgadza się też z plikiem z jego własnego eksportera, ale całego pliku z czyjegoś konta nikt u nas nie miał):
    - Hevy: title,start_time,end_time,description,exercise_title,superset_id,exercise_notes,set_index,set_type,weight_kg|weight_lbs,reps,distance_km|distance_miles,duration_seconds,rpe
      data „5 Jan 2026, 17:00” z miesiącem w języku aplikacji; set_type: normal, warmup, dropset, failure; jednostka jest w nazwie kolumny
    - Strong, trzy odmiany: przecinki i goły „Weight” bez jednostki (trzeba zapytać), „Weight Unit” w wierszu albo średniki, cudzysłowy i „Weight (kg)” (od 6.2.4);
      Set Order: liczba, W rozgrzewka, D drop set, F do upadku, „Rest Timer” to przerwa, nie seria
    - FitNotes (Android): Date,Exercise,Category,Weight (kgs)|(lbs),Reps,Distance,Distance Unit,Time[,Comment]; bez godziny, nazwy treningu i rozgrzewek */
-import {nz,num,pl,r,shift} from './util.js?v=1.28.0';
-import {EXLIB} from './trening.js?v=1.28.0';
-import {enEx,wz} from './jezyk.js?v=1.28.0';
-import {zAng as zPl} from './cwiczenia-en.js?v=1.28.0';
+import {nz,num,pl,r,shift} from './util.js?v=1.29.0';
+import {EXLIB} from './trening.js?v=1.29.0';
+import {enEx,wz} from './jezyk.js?v=1.29.0';
+import {zAng as zPl} from './cwiczenia-en.js?v=1.29.0';
 const zAng=n=>{const o=zPl(n);return o&&{...o,n:enEx(o.n),alt:o.alt.map(enEx)}};
 
 export class ZlyPlik extends Error{}
@@ -39,7 +39,7 @@ const liczba=x=>{let s=String(x??'').trim().replace(/[\s\u00a0]/g,'');if(!s)retu
   if(s.includes(',')&&s.includes('.'))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else s=s.replace(',','.');const v=parseFloat(s);return isFinite(v)?v:NaN};
 export const sekundy=x=>{const s=String(x??'').trim();if(!s)return 0;let m;if((m=/^(?:(\d+):)?(\d+):(\d+)$/.exec(s)))return(+m[1]||0)*3600+ +m[2]*60+ +m[3]; // „1:05:00”, „1h 5m”, „3840”
   if(/[hms]/i.test(s)){const g=re=>+(re.exec(s)||[])[1]||0;return g(/(\d+)\s*h/i)*3600+g(/(\d+)\s*m/i)*60+g(/(\d+)\s*s/i)}const v=liczba(s);return v>0?v:0};
-const MC='jan sty ene janv gen oca янв|feb lut fev sub фев|mar mrz maer мар|apr kwi abr avr nis апр|may maj mai mag май мая|jun cze juin giu haz июн|jul lip juil lug tem июл|aug sie ago aou авг|sep wrz set eyl сен|oct paz okt out ott eki окт|nov lis kas ноя|dec gru dez dic ara дек'.split('|').map(x=>x.split(' '));
+const MC='jan sty ene janv gen oca янв|feb lut fev sub фев|mar mrz maer мар|apr kwi abr avr nis апр|may maj mai mag май мая|jun cze juin giu haz июн|jul lip juil lug tem июл|aug sie ag aou авг|sep wrz set eyl сен|oct paz okt out ott eki окт|nov lis kas ноя|dec gru dez des dic ara дек'.split('|').map(x=>x.split(' '));
 const miesiac=s=>{s=nz(s);let b=-1,l=0;MC.forEach((a,i)=>a.forEach(p=>{if(s.startsWith(p)&&p.length>l){b=i;l=p.length}}));return b+1};
 function mdPierwszy(L){let a=0,b=0,am=0;for(const s of L){const m=/^(\d{1,2})[/-](\d{1,2})[/-]\d{2,4}/.exec(s);if(!m)continue;if(+m[1]>12)a++;if(+m[2]>12)b++;if(/[ap]\.?m\.?$/i.test(s))am++}return b>a||(!a&&!b&&am>0)} // 03/04/2026: kolejność rozstrzyga cała kolumna
 const p2=n=>String(n).padStart(2,'0');

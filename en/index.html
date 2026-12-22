@@ -65,6 +65,7 @@ body.resting main,body.upd main{padding-bottom:calc(156px + var(--sb))} /* pasek
 .ring b{font-size:44px}.ring span{font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.12em;opacity:.85;margin-top:2px}
 .mac{flex:1;display:grid;gap:9px}
 .mac>div>div,.mac>div:last-child{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
+.mac>div:last-child{flex-wrap:wrap}.mac>div:last-child span{white-space:nowrap}.mac small{font-size:inherit}@media(max-width:380px){.mac small{display:none}} /* wąski telefon: napis nie wchodzi na liczbę, tylko schodzi pod nią */
 .mac span:first-child{font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.08em}
 .mac b{font:400 17px Anton,sans-serif;letter-spacing:.02em}
 .mac i{display:block;height:6px;background:#ffffff38;overflow:hidden;margin-top:3px}
@@ -132,7 +133,7 @@ label{display:block;font:700 13px var(--cond);color:var(--mut);margin:12px 0 5px
 .rest span{font:700 15px var(--cond);text-transform:uppercase;letter-spacing:.1em}
 .rest b{font-size:32px;flex:1}
 .rest #restp{position:absolute;left:0;top:0;height:5px;background:var(--ink);transition:width 1s linear}
-.rest#upd span{flex:1}.rest button{min-height:44px;padding:0 14px;font:700 17px var(--cond);text-transform:uppercase;letter-spacing:.06em}.rest button[data-a=restAdd]{text-transform:none}
+.rest#upd span,.rest#nwp span{flex:1}.rest#nwp button{padding:0 10px}.rest svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3}.rest button{min-height:44px;padding:0 14px;font:700 17px var(--cond);text-transform:uppercase;letter-spacing:.06em}.rest button[data-a=restAdd]{text-transform:none}
 /* nawigacja: czarna listwa */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#000;color:#fff;display:flex;justify-content:center;padding-bottom:var(--sb)}
 nav button{position:relative;flex:1;max-width:186px;height:64px;display:grid;place-content:center;justify-items:center;gap:2px;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.12em;color:#8e8e8e}
@@ -359,6 +360,10 @@ pas-n.gr{flex:none;position:relative;overflow:hidden;display:flex;align-items:ba
 .ses span{padding:1px 3px;margin-left:-3px}.ses span+span{margin-left:6px}.ses .on{background:var(--ink);color:var(--card)}
 .lp.new .cv{animation:lpn .45s cubic-bezier(.2,.9,.3,1)}@keyframes lpn{from{transform:translateY(40px) rotate(-3deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.lp.new .cv{animation:none}}
+/* „Co nowego”: karta w odwróconych kolorach, żeby nie zginęła wśród białych, i ramka, która mruga na pokazywanej rzeczy */
+.nwk{display:flex;align-items:flex-start;background:var(--ink);color:var(--bg);border-radius:4px}.nwo{flex:1;min-width:0;text-align:left;padding:14px 0 14px 14px}.nwo .fh{background:var(--bg);color:var(--ink);margin:0 0 9px}.nwo b{display:block;font-size:16px;line-height:1.35}.nwo small{display:block;margin-top:7px;font-size:13px;text-decoration:underline;text-underline-offset:3px}.nwk .ib{color:inherit;margin:4px 4px 0 0}
+.nws .row{align-items:center;padding-block:12px}.nws .row>div{min-width:0;font-weight:600;line-height:1.3}.nws small{font-weight:400;margin-top:3px}.nws .gdz{color:var(--ink);font:700 13px/1.25 var(--cond);letter-spacing:.05em;text-transform:uppercase;margin-top:6px}.nws .row .btn{flex:none;min-height:44px;padding:0 12px}
+.tu{outline:4px solid var(--ink);outline-offset:3px;animation:tu .72s steps(1) 4}.card .tu{outline-offset:-5px}.card .nbv.tu{outline-offset:0}@keyframes tu{50%{outline-color:transparent}}prz-n.tu{outline:0;animation:none}prz-n.tu::after{content:"";position:absolute;inset:1px;z-index:2;pointer-events:none;outline:4px solid var(--ink);outline-offset:-4px;animation:tu .72s steps(1) 4}@media(prefers-reduced-motion:reduce){.tu,prz-n.tu::after{animation:none}}
 /* „Większy tekst” z Ustawień iPhone'a (ui/app.js, tekst): --tx do 135% i klasa duzy. Rosną zwykłe teksty; nagłówki i liczby w stałych polach są duże i tak, więc zostają */
 h1,h2,svg,.ring,.wh,.set>input,.nbv,.pas{-webkit-text-size-adjust:100%}.bar h1 small,.nbv i{-webkit-text-size-adjust:var(--tx,100%)}
 .duzy .mac>div>div,.duzy .mac>div:last-child{flex-wrap:wrap;gap:0 8px}.duzy .nbv i{font-size:13px}
@@ -368,9 +373,10 @@ h1,h2,svg,.ring,.wh,.set>input,.nbv,.pas{-webkit-text-size-adjust:100%}.bar h1 s
 <main id="v"></main>
 <div class="rest" id="rest" hidden><i id="restp"></i><span id="restl">Rest</span><b class="num" id="restt"></b><button data-a="restAdd">+30 s</button><button data-a="restSkip">Skip</button></div>
 <div class="rest" id="upd" role="status" hidden><span>New version ready</span><button data-a="upNow">Refresh</button></div>
+<div class="rest" id="nwp" hidden><span id="nwt"></span><button data-a="nowe">List</button><button data-a="nwGo">Next</button><button data-a="nwEnd" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <nav id="nav"></nav>
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Undo</button></div>
-<script type="module" src="ui/app-en.js?v=1.28.0"></script>
+<script type="module" src="ui/app-en.js?v=1.29.0"></script>
 </body>
 </html>

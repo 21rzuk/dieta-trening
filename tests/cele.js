@@ -5,7 +5,7 @@ const fails=[];const ok=(c,m)=>{if(!c){fails.push(m);console.log('FAIL '+m)}};
 const V=(require('fs').readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1];
 const C=await import('../core/cele.js?v='+V);
 const P=[
- ["Michał (dane przykładowe: 30 l., 180 cm), redukcja",{ sex: 'M', age: 30, h: 180, w: 77.1, act: 'troche', nTr: 5, goal: 'red', lvl: 3 },{"kcal": 2550, "band": [2400, 2700], "p": [125, 155], "f": 85, "c": 305, "bmr": 1751, "tdeeF": 2977, "goal": "red", "notes": []}],
+ ["Mężczyzna 30 l., 180 cm, 77,1 kg, trochę ruchu, 5 treningów, redukcja",{ sex: 'M', age: 30, h: 180, w: 77.1, act: 'troche', nTr: 5, goal: 'red', lvl: 3 },{"kcal": 2550, "band": [2400, 2700], "p": [125, 155], "f": 85, "c": 305, "bmr": 1751, "tdeeF": 2977, "goal": "red", "notes": []}],
  ["Kobieta 30 l., 165 cm, 65 kg, biuro, 3 treningi, redukcja",{ sex: 'K', age: 30, h: 165, w: 65, act: 'siedze', nTr: 3, goal: 'red', lvl: 1 },{"kcal": 1800, "band": [1700, 1900], "p": [105, 130], "f": 60, "c": 200, "bmr": 1370, "tdeeF": 2138, "goal": "red", "notes": []}],
  ["Mężczyzna 30 l., 180 cm, 80 kg, biuro, 3 treningi, redukcja",{ sex: 'M', age: 30, h: 180, w: 80, act: 'siedze', nTr: 3, goal: 'red', lvl: 1 },{"kcal": 2350, "band": [2250, 2450], "p": [130, 160], "f": 80, "c": 265, "bmr": 1780, "tdeeF": 2777, "goal": "red", "notes": []}],
  ["Kobieta 45 l., 155 cm, 52 kg, biuro, 2 treningi, redukcja",{ sex: 'K', age: 45, h: 155, w: 52, act: 'siedze', nTr: 2, goal: 'red', lvl: 0 },{"kcal": 1400, "band": [1300, 1500], "p": [85, 105], "f": 45, "c": 150, "bmr": 1103, "tdeeF": 1698, "goal": "red", "notes": []}],

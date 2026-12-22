@@ -52,7 +52,7 @@ export const fromProf=(pr,w,year)=>({sex:pr.sex,age:year-pr.by,ageMin:year-pr.by
 export const bandOf=(kcal,floor=0)=>{const half=Math.max(100,r50(0.05*kcal));return[Math.max(floor,kcal-half),kcal+half]};
 // numer dnia z klucza RRRR-MM-DD (do przeglądu), niezależny od strefy czasowej
 export const dayNo=k=>Math.round(Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))/864e5);
-/* Przegląd co 4 tygodnie (dział żywieniowy, narzędzie cel.js z regułą wody 0,7 kg; decyzja Michała 20 gru: jako propozycja).
+/* Przegląd co 4 tygodnie (dział żywieniowy, narzędzie cel.js z regułą wody 0,7 kg; decyzja z 20 gru: jako propozycja).
    days: [{d: numer dnia, w: masa|null, kcal: suma z dziennika|null, n: liczba wpisów}]; okno 28 ostatnich dni, wszystkie po `since`
    (7 dni po każdej zmianie celu). Wynik: zawczesnie, malowazen, woda (again: 28), info (bez pełnego dziennika: sam trend),
    bezzmian albo propozycja {k, from, to}. Pełny dziennik: 24 z 28 dni z co najmniej 3 wpisami i 60% celu; dzień ponad 2,5 × cel

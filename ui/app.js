@@ -1230,7 +1230,7 @@ const A={
     const po=!s.done&&!!odz&&odz.s===s&&Date.now()-odz.at<(odz.v===wyn(s)?2e4:6e4);if(s.done)odz={s,t:s.t,v:wyn(s),at:Date.now()};
     s.done=!s.done;gone();if(s.done)s.t=po&&odz.t||Date.now();else delete s.t;selS=s.done?nextS(w,+d.e):{x:e,s:+d.s};
     if(s.done&&selS&&selS.x===e&&nil(e.sets[selS.s].r))e.sets[selS.s].r=s.r; // następna seria bez powtórzeń zaczyna od zrobionych przed chwilą
-    if(s.done&&e.tw==null&&!lastSets(e.name,w.id)){const{lo,hi}=range(exReps(e));if(num(s.r)>hi)for(const x of e.sets)if(!x.done&&String(x.r)===String(lo))x.r=s.r} // pierwszy raz i wynik ponad zakres z planu: jego dół nic już nie znaczy, więc kolejne serie przejmują zrobione powtórzenia; w zakresie zmiana dotyczy jednej serii (decyzja z 1.22.2)
+    if(s.done&&e.tw==null&&!lastSets(e.name,w.id)){const i=+d.s,z=[range(exReps(e)).lo,(e.sets[i-1]||{}).r].map(String);for(const x of e.sets.slice(i+1))if(!x.done&&z.includes(String(x.r)))x.r=s.r} // pierwszy raz: dół zakresu z planu to tylko domysł, więc kolejne serie przejmują zrobione powtórzenia. Z celem zmiana dotyczy jednej serii (decyzja z 1.22.2)
     put('workouts',w.id);
     if(s.done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}if(!po){restLen=restFor(e.name)*1000;restEnd=Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen)}wake(true);if(pr)toast('Nowy rekord: '+e.name);else if(po)ok()}
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();

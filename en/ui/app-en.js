@@ -76,7 +76,7 @@ function closeStale(){ // trening bez ruchu od 4 godzin (zapomniane Zakończ): z
   if(!w.ex.length){del('workouts',w.id);return toast('Removed the empty workout '+w.name+' of '+dshort(w.date),back)}
   w.end=la?la+12e4:w.start+Math.min(Date.now()-w.start,36e5);put('workouts',w.id);
   toast('Saved the unfinished workout '+w.name+(la?', last set '+ago(la):' of '+dshort(w.date)),back)}
-let tT;function toast(msg,undo){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.onclick=e=>{if(e.detail&&fresh(b))return;undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),undo?6000:2600)}
+let tT;function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Undo';b.onclick=e=>{if(e.detail&&fresh(b))return;undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),co?9000:undo?6000:2600)}
 /* Klawiatura telefonu zakrywa dół strony zamiast ją zmniejszyć. --kb i --kt: ile okna ubywa z dołu i z góry (style: body.kb). Miary są z visualViewport, a nie
    z getBoundingClientRect: gdy iPhone sam podjedzie stroną do pola, prostokąty na niej liczą się już od góry widocznej części i miejsce ubywałoby dwa razy.
    Pole w arkuszu dostaje kursor przez pisz(): arkusz najpierw robi miejsce na klawiaturę (jej wysokość pamięta fit.kb0 dla liter i fit.kb1 dla liczb), a dopiero potem
@@ -129,7 +129,7 @@ const close=()=>{if($('#shade').classList.contains('on'))gone();stopScan();PLY.s
 
 /* ---------- widoki ---------- */
 // Na dziś w tytule leży niewidoczne pole daty, więc stuknięcie otwiera kalendarz telefonu; w innym dniu stuknięcie w tytuł wraca do dziś.
-function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="tab" data-t="postep">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Today</button>'}<button class="ib" data-a="settings" aria-label="Settings">${IC.gear}</button></div>`}
+function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="tab" data-t="postep">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Today</button>'}${zeb()}</div>`}
 const gf=g=>String(g<10?r1(g):r(g)).replace(',','.'),gst=g=>g<=20?1:g<=60?5:10, // krok gramów: orzechy i oliwa drobniej, mięso i ryż po 10
   gsl=g=>[100,50,25,10,5,2,1].find(x=>x<=g/4)||1; // na liście dnia grubiej: najwyżej ćwierć porcji, zawsze okrągło. Ze 180 na 275 g to 4 skoki zamiast 10, a dokładne gramy są pod stuknięciem
 const itm=id=>day(cur).items.find(i=>i.id===id);
@@ -194,7 +194,7 @@ function nag(){
 function vTrening(){
   const a=active();if(a)return vWorkout(a);
   const nag1=trainOnly()?nag():''; // kto nie otwiera Diety, przypomnienie o kopii widzi tutaj
-  return TR.gora(trSel,n=>cmin||cPrev(n),`<button class="ib" data-a="settings" aria-label="Settings">${IC.gear}</button>`,klI,klC)+nag1+TR.progres()+TR.historia();
+  return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC)+nag1+TR.progres()+TR.historia();
 }
 let klI=null,klC=false; // rozwinięty klocek na plakacie; klC: rysowanie po zmianie klocka, krążki nie wjeżdżają od nowa
 let trSel=null; // plan wybrany w pasku na dole Treningu; null: aplikacja sama pokazuje najbliższy
@@ -335,7 +335,7 @@ function revCard(v){if(!v)return'';
 const wykW=()=>line(yr(wagi().slice(-60).map(k=>({x:dshort(k),y:S.days[k].weight,k}))),v=>d1(v));
 function vPostep(){ // Kalendarz: stuknięcie daty na górze Diety
   const L=wagi(),w=L.length&&S.days[L[L.length-1]].weight,o=L.length>1&&w-S.days[L.slice(-60)[0]].weight;
-  return`<div class="band plain"><div class="bar"><h1 style="text-align:left;padding-left:4px">Calendar</h1><button class="ib" data-a="settings" aria-label="Settings">${IC.gear}</button></div></div>`+revCard(revNow())+
+  return`<div class="band plain"><div class="bar"><h1 style="text-align:left;padding-left:4px">Calendar</h1>${zeb()}</div></div>`+revCard(revNow())+
     regular()+`<div class="sec" style="margin-top:12px"><label class="btn sec2 wide inny">Another day<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Pick another day"></label></div>`+
     `<div class="sec"><div class="sh"><h2>Weight</h2><span>${w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''}</span></div>${w?`<button class="card wykB" data-a="wagaA" aria-label="Weight: chart and entry">${wykW()||'<span class="empty">Log your weight on a second day to see a chart.</span>'}</button>`:'<button class="btn sec2 wide" data-a="wagaA">Save weight</button>'}</div>`}
 function render(){
@@ -394,12 +394,13 @@ function upStart(){if(NATIVE)return;const t=lsGet('fit.upd');if(t){lsSet('fit.up
   setTimeout(upCheck,1500);setInterval(()=>{if(!document.hidden)upCheck()},18e5)}
 
 /* ---------- co nowego ----------
-   Lista jest w core/nowosci.js. Karta stoi u góry każdej zakładki, dopóki ktoś jej nie otworzy albo nie schowa (fit.nowe: do której wersji nowości są obejrzane);
-   w trakcie treningu jej nie ma. „Pokaż” prowadzi prosto do rzeczy i podświetla ją, a pasek nad nawigacją idzie do następnej, więc całość można obejrzeć po kolei.
-   Kto pierwszy raz uruchamia Szlif, nie widzi karty: dla niego nowe jest wszystko. */
+   Lista jest w core/nowosci.js i czeka w Ustawieniach. Po aktualizacji prowadzi do niej przycisk w komunikacie, a potem kropka przy zębatce, dopóki ktoś listy nie otworzy
+   (fit.nowe: do której wersji nowości są obejrzane). „Pokaż” prowadzi prosto do rzeczy i podświetla ją, a pasek nad nawigacją idzie do następnej, więc całość można obejrzeć po kolei.
+   Kto pierwszy raz uruchamia Szlif, nie widzi kropki: dla niego nowe jest wszystko. */
 let nwOd=lsGet('fit.nowe')||(prevV?'0':VER),nwS=[],nwI=-1; // nwS: rzeczy nowe w tej sesji, stoją na górze listy; nwI: która jest teraz pokazywana
 if(!lsGet('fit.nowe')&&!prevV)lsSet('fit.nowe',VER);
-const nwMa=x=>x.k!=='uwagi'||!!uwAdr(),nwOk=()=>{nwOd=VER;lsSet('fit.nowe',VER)};
+const nwMa=x=>x.k!=='uwagi'||!!uwAdr(),nwOk=()=>{nwOd=VER;lsSet('fit.nowe',VER)},nwIl=()=>nowsze(nwOd).filter(nwMa).length;
+const zeb=()=>{const n=nwIl();return`<button class="ib${n?' kro':''}" data-a="settings" aria-label="${n?'Settings, there is something new':'Settings'}">${IC.gear}</button>`};
 const nwR=new Set,nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<7&&nwS.includes(x))),nwIle=(g,L)=>nwR.has(g)||L.length<5?L.length:3; // lista rośnie z każdą wersją, więc starsze rzeczy w grupie czekają pod „Starsze” (nwR: grupy rozwinięte)
 const nwKol=()=>[...(nwS.length<7?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
 const nwRow=x=>`<div class="row"><div>${esc(x.t)}<small>${esc(x.o)}</small><small class="gdz">${esc(x.w)}</small></div>${NWG[x.k]?`<button class="btn sec2" data-a="nwGo" data-k="${x.k}">Show</button>`:''}</div>`;
@@ -1113,7 +1114,7 @@ const A={
   settings(d){const sec=d&&d.s;if(sec&&SET[sec])return SET[sec]();const g=S.settings;
     sheet('Settings',`<div class="card">${[['dieta','Diet',dietTxt(g)],
       ['dane','Data',(store.ok?'Saving works':'Saving doesn\'t work')+' · backup '+(S.backupAt?ago(S.backupAt):'not made yet')],
-      ['info','About',`Version ${VER}${up.v?', newer one ready':up.at&&!up.dl?', up to date':''} · privacy · contact · licenses`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="nowe" data-u="1"><div>What's new<small>What has been added and where it is</small></div>${IC.go}</button>${uwRow()}</div>`)},
+      ['info','About',`Version ${VER}${up.v?', newer one ready':up.at&&!up.dl?', up to date':''} · privacy · contact · licenses`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="nowe" data-u="1"><div>What's new<small>${nwIl()?pl(nwIl(),'new thing','new things','new things'):'What has been added and where it is'}</small></div>${IC.go}</button>${uwRow()}</div>`)},
   ob(d){const demo=!!(d&&d.demo),z=demo?' data-demo="1"':''; // demo: podgląd z „O aplikacji”, niczego nie zapisuje. Bez pytań: cel jest pod „Policz cel kalorii”, plany w Treningu
     sheet('',`<div class="wel zpw"><div>${demo?'<p class="obs">Preview, nothing will be saved</p>':''}<h1>Training and macros. That's it.</h1><p>No account. Your entries stay on your phone.</p></div><button class="btn wide" data-a="obGo" data-t="dieta"${z}>Log a meal</button><button class="btn wide" data-a="obGo" data-t="trening"${z}>Start training</button>${demo?'':'<button class="btn ghost wide" data-a="lang">Wersja polska</button>'}<p class="wz">${ZDRK}</p></div>`,'',undefined,'full')},
   obGo(d){close();if(d.demo)return toast('That was a preview. Your data hasn\'t changed.');lsSet('fit.zdr',String(Date.now()));if(d.t==='trening'){tab='trening';render()}else nwDod()},
@@ -1332,7 +1333,7 @@ przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   r:{html:'<b>×2</b>Double',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}
 });
 tekst();await storeReady;booted=1;closeStale();tab=active()||trainOnly()?'trening':'dieta';render();loadPromo();if(!podStart()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
-if(prevV!==VER){lsSet('fit.ver',VER);if(S.savedAt&&!$('#toast').classList.contains('on'))toast('You now have Szlif '+VER+'. Your entries are in place.')}
+if(prevV!==VER){lsSet('fit.ver',VER);if(S.savedAt&&!$('#toast').classList.contains('on'))nwIl()?toast('You now have Szlif '+VER,()=>A.nowe({}),'What\'s new'):toast('You now have Szlif '+VER+'. Your entries are in place.')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tekst();loadPromo()}});
 upStart();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});

@@ -1924,7 +1924,11 @@
   "{0}Wykres": "{0}Chart",
   "Ustaw cel kalorii": "Set a calorie goal",
   "Nie pokazuj promocji": "Hide deals",
-  "Promocje są przy liście zakupów": "Deals are next to the shopping list"
+  "Promocje są przy liście zakupów": "Deals are next to the shopping list",
+  "Ustawienia, są nowości": "Settings, there is something new",
+  "nowa rzecz": "new thing",
+  "nowe rzeczy": "new things",
+  "nowych rzeczy": "new things"
  },
  "bez": [
   "Good Lood",
@@ -3086,7 +3090,8 @@
   "#sheet .nbv",
   ".di",
   "data-a=\"wagaA\"",
-  "pulpit"
+  "pulpit",
+  "kro"
  ],
  "porcje": {
   "szklanka": "cup",

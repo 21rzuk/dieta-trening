@@ -6,7 +6,7 @@ Dieta i trening w jednej prostej aplikacji na telefon. Liczysz kalorie i białko
 
 | Dieta | Trening | Kalendarz |
 | :---: | :---: | :---: |
-| <img src="docs/dieta.png" width="250" alt="Dzień w Diecie: ile kalorii brakuje do celu, białko i lista posiłków"> | <img src="docs/trening.png" width="250" alt="Trening: cel na dziś, serie z kilogramami i powtórzeniami, licznik przerwy"> | <img src="docs/postep.png" width="250" alt="Postęp: kalendarz regularności i wykres wagi"> |
+| <img src="docs/dieta.png" width="250" alt="Dzień w Diecie: ile kalorii brakuje do celu, białko, lista posiłków, a na dole dwa zestawy na kolację do wpisania jednym stuknięciem"> | <img src="docs/trening.png" width="250" alt="Trening: cel na dziś, serie z kilogramami i powtórzeniami, licznik przerwy"> | <img src="docs/postep.png" width="250" alt="Kalendarz: dni z wpisanym jedzeniem i treningi, pod nim wykres wagi"> |
 
 Dane na zrzutach są zmyślone.
 
@@ -16,16 +16,16 @@ Dane na zrzutach są zmyślone.
 
 - Ok. 38 tys. produktów z polskich sklepów w telefonie, do tego podstawowe produkty i ok. 150 domowych dań. Szukanie wybacza literówki.
 - Porcję zjada się palcem z rysunku: kawałek pizzy, pół szklanki mleka, trzy jajka. Gramy i kalorie liczą się same.
-- Cały posiłek jednym zdaniem, skaner kodów kreskowych, „Jak wczoraj” jednym stuknięciem.
+- Pusty posiłek podpowiada dwa zestawy z Twoich wpisów, każdy na jedno stuknięcie. Do tego cały posiłek jednym zdaniem, skaner kodów kreskowych i same kalorie z menu („pizza 700 kcal”).
 - Paragon ze zdjęcia: aplikacja czyta go w telefonie, a kupione rzeczy podpowiada przy dodawaniu posiłku.
-- Produktu nie ma w bazie? Zdjęcie tabeli z etykiety, a kalorie i makro przepisują się same.
+- Produktu nie ma w bazie? Wystarczy nazwa, a kalorie i makro podpowiadają się z podobnych produktów, albo zdjęcie tabeli z etykiety.
 - Cel kalorii i białka policzony ze wzoru albo własny. Można też nie liczyć kalorii wcale.
 
 **Trening**
 
 - Gotowe plany albo własny, z celem na każdy trening i rozpiską na 12 tygodni, liczoną z tego, co naprawdę zostało zrobione.
 - Kilogramy i powtórzenia ustawiane palcem, bez klawiatury. Licznik przerwy, rozgrzewka i krążki na gryf.
-- Sędzia (próbna wersja, w menu ćwiczenia): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
+- Sędzia (próbna wersja, do włączenia w Ustawieniach › Co nowego): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
 - Basen i cardio, rekordy, a po treningu okładka płyty z Twoich serii.
 
 **Kalendarz** (data na górze Diety)

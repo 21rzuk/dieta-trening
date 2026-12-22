@@ -1947,7 +1947,10 @@
   "za 12 tygodni": "in 12 weeks",
   "Wszystkie ({0})": "All ({0})",
   "Wszystkie (1)": "All (1)",
-  "Na ekranie Trening najwyżej {0}.": "Up to {0} on the Training screen."
+  "Na ekranie Trening najwyżej {0}.": "Up to {0} on the Training screen.",
+  "Gdzie nie wyszło, następnym razem ten sam cel.": "Where you fell short, the goal stays the same next time.",
+  "Następnym razem idą w górę.": "They go up next time.",
+  "{0}, {1}. Zero powtórzeń usuwa serię.": "{0}, {1}. Zero reps removes the set."
  },
  "bez": [
   "Good Lood",

@@ -6,24 +6,26 @@ import {S,day,wsorted} from './state.js?v=1.38.0';
 export const EXLIB=['Barbell bench press','Incline dumbbell press','Overhead press (OHP)','Machine chest fly','Dips','Lateral raise','Triceps pushdown','Skull crusher','Deadlift','Pull-up','Barbell row','Dumbbell row','Lat pulldown','Face pull','Barbell curl','Dumbbell curl','Barbell squat','Bulgarian split squat','Leg press','Romanian deadlift','Hip thrust','Lying leg curl','Leg extension','Calf raise','Plank','Cable crunch','Hanging leg raise','Incline barbell press','Seated dumbbell press','Arnold press','Cable lateral raise','Cable chest fly','Rope triceps pushdown','Overhead triceps extension','Neutral-grip pull-up','Seated cable row','T-bar row','Machine row','Close-grip lat pulldown','Straight-arm pulldown','Cable rear delt fly','Hammer curl','Incline dumbbell curl','Preacher curl','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
-{name:'4 days: push, pull, legs, upper',info:'Monday push, Tuesday pull, Friday legs, Saturday upper body with higher reps. Thursday stays free, for example for swimming. For people who like heavy presses and weighted pull-ups and train legs once a week.',days:[
+{name:'Push, pull, legs, upper',ile:'4 days',days:[
  {name:'Push',d:1,ex:[['Barbell bench press',4,'5-8'],['Overhead press (OHP)',3,'5-8'],['Incline dumbbell press',3,'8-12'],['Lateral raise',4,'12-15'],['Triceps pushdown',3,'10-12']]},
  {name:'Pull',d:2,ex:[['Pull-up',4,'5-8'],['Barbell row',4,'6-8'],['Lat pulldown',3,'8-12'],['Face pull',3,'12-15'],['Barbell curl',3,'8-12']]},
  {name:'Leg day',d:5,ex:[['Barbell squat',4,'5-8'],['Romanian deadlift',3,'6-10'],['Bulgarian split squat',3,'8-12'],['Lying leg curl',3,'10-12'],['Hanging leg raise',3,'10-15']]},
  {name:'Upper',d:6,ex:[['Incline barbell press',4,'6-10'],['Neutral-grip pull-up',3,'8-12'],['Arnold press',3,'8-12'],['Seated cable row',3,'8-12'],['Cable chest fly',3,'12-15'],['Lateral raise',3,'12-15'],['Hammer curl',3,'10-12'],['Rope triceps pushdown',3,'10-12']]}]},
-{name:'4 days: upper and lower',info:'Monday, Tuesday, Friday and Saturday. The middle of the week stays free for rest or another sport. Every muscle group works twice a week: once heavier, once with higher reps.',days:[
+{name:'Upper and lower',ile:'4 days',days:[
  {name:'Upper A',d:1,ex:[['Barbell bench press',4,'5-8'],['Barbell row',4,'6-8'],['Overhead press (OHP)',3,'6-10'],['Pull-up',3,'6-10'],['Lateral raise',3,'12-15'],['Triceps pushdown',3,'10-12'],['Barbell curl',3,'8-12']]},
  {name:'Lower A',d:2,ex:[['Barbell squat',4,'5-8'],['Romanian deadlift',3,'8-10'],['Leg press',3,'10-12'],['Lying leg curl',3,'10-12'],['Calf raise',4,'10-15'],['Cable crunch',3,'10-15']]},
  {name:'Upper B',d:5,ex:[['Incline dumbbell press',4,'8-12'],['Lat pulldown',4,'10-12'],['Machine chest fly',3,'12-15'],['Dumbbell row',3,'10-12'],['Lateral raise',3,'12-15'],['Face pull',3,'12-15'],['Dumbbell curl',3,'10-15'],['Skull crusher',3,'10-12']]},
  {name:'Lower B',d:6,ex:[['Deadlift',3,'3-5'],['Bulgarian split squat',3,'8-12'],['Hip thrust',3,'8-12'],['Leg extension',3,'12-15'],['Lying leg curl',3,'12-15'],['Calf raise',4,'10-15'],['Hanging leg raise',3,'10-15']]}]},
-{name:'3 days: full body',info:'Monday, Wednesday and Friday. The simplest start and a good choice when time is short: you train a bit of everything in every workout.',days:[
+{name:'Full body',ile:'3 days',days:[
  {name:'Full body A',d:1,ex:[['Barbell squat',3,'5-8'],['Barbell bench press',3,'6-10'],['Barbell row',3,'8-10'],['Overhead press (OHP)',2,'8-12'],['Lying leg curl',2,'10-15'],['Cable crunch',3,'10-15']]},
  {name:'Full body B',d:3,ex:[['Deadlift',3,'3-5'],['Incline dumbbell press',3,'8-12'],['Pull-up',3,'6-10'],['Leg press',3,'10-12'],['Lateral raise',3,'12-15'],['Dumbbell curl',2,'10-15']]},
  {name:'Full body C',d:5,ex:[['Bulgarian split squat',3,'8-12'],['Dips',3,'6-12'],['Lat pulldown',3,'10-12'],['Romanian deadlift',3,'8-10'],['Face pull',3,'12-15'],['Triceps pushdown',2,'10-15']]}]},
-{name:'Push / Pull / Legs',info:'Three workouts done in turn, 3 to 6 times a week, with no fixed days. For people who like frequent, shorter workouts.',days:[
+{name:'Push, pull, legs',ile:'3–6 days',days:[
  {name:'Push',ex:[['Barbell bench press',4,'6-10'],['Incline dumbbell press',3,'8-12'],['Overhead press (OHP)',3,'8-10'],['Lateral raise',3,'12-15'],['Triceps pushdown',3,'10-12']]},
  {name:'Pull',ex:[['Pull-up',4,'6-10'],['Barbell row',4,'8-10'],['Lat pulldown',3,'10-12'],['Face pull',3,'12-15'],['Barbell curl',3,'8-12']]},
  {name:'Legs',ex:[['Barbell squat',4,'5-8'],['Romanian deadlift',3,'8-10'],['Leg press',3,'10-12'],['Lying leg curl',3,'10-12'],['Calf raise',4,'10-15']]}]}];
+export const PACKO=[2,1,3,0]; // kolejność na ekranie: od najprostszego; pusta zakładka Trening pokazuje trzy pierwsze
+export const packD=(p,od)=>p.days.map(x=>x.d==null||od==null?x.d:(x.d-p.days[0].d+od+7)%7); // dni planu; „od” przesuwa je tak, żeby pierwszy trening wypadł tego dnia, a przerwy między treningami zostały
 export const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],WDG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 export const STEP=2.5; // o ile kg aplikacja proponuje zwiększyć ciężar po komplecie powtórzeń
 // „3x8-12” to 3 serie po 8–12, więc liczba serii odpada; „12-8” to to samo co „8-12”

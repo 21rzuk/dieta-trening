@@ -106,7 +106,7 @@ await ctx.close()}
 {const{ctx,p}=await mk();const{tap,title,open,sheet,st,shot}=helpers(p);
 await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
 await tap('[data-a=obGo][data-t=trening]');await p.waitForTimeout(250);
-ok(!(await open())&&await p.locator('#v [data-a=zpNew]').count()>0&&await p.locator('#v [data-a=presets]').count()>0&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Zacznij trening”: zakładka Trening z „Nowy plan” i gotowymi planami');
+ok(!(await open())&&await p.locator('#v [data-a=zpNew]').count()>0&&await p.locator('#v .tr-gp').count()===3&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Zacznij trening”: zakładka Trening z „Mam swój plan” i trzema gotowymi planami');
 await shot('62-trening-pusty');await tap('#nav [data-t=dieta]');await p.waitForTimeout(150);
 {const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('Białko')&&!sum.includes('Tłuszcz')&&await p.locator('.sum [data-a=setGoal]').count()===1,'bez celu: białko bez liczby docelowej i przycisk „Policz cel kalorii”')}
 await shot('63-bez-celu');
@@ -117,7 +117,7 @@ await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);
 ok(await p.locator('#sheet [data-a=ai]').count()===0&&await p.locator('#sheet [data-a=skan]').count()===1,'Dodaj: tylko „Skanuj kod lub paragon”, bez „Zdjęcie lub opis”');
 await shot('64-dodaj-bez-ai');await tap('#sheet [data-a=close]');
 await tap('[data-a=settings]');await p.waitForTimeout(150);
-const m=await sheet();ok(['Dieta','Trening','Dane','O aplikacji'].every(x=>m.includes(x))&&await p.locator('#sheet [data-a=settings][data-s]').count()===4,'Ustawienia: cztery sekcje');
+const m=await sheet();ok(['Dieta','Dane','O aplikacji'].every(x=>m.includes(x))&&await p.locator('#sheet [data-a=settings][data-s]').count()===3,'Ustawienia: trzy sekcje');
 ok(m.includes('Bez celu kalorii'),'menu Ustawień: Dieta bez celu kalorii');
 await shot('65-ustawienia');
 await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
@@ -167,16 +167,15 @@ await ctx.close()}
 // 4. nowy plan bez „do nadrobienia” w pierwszym tygodniu, od następnego tak
 {const wed=new Date(2026,11,16,10,0,0);const{ctx,p}=await mk(wed);const{tap,title,open,st}=helpers(p);
 await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
-await tap('[data-a=obGo][data-t=trening]');await p.waitForTimeout(200);await tap('#v [data-a=presets]');await p.waitForTimeout(150);
-await tap('#sheet [data-a=addPack][data-i="0"]');await p.waitForTimeout(300);if(await open()){await tap('#sheet .top [data-a=close]');await p.waitForTimeout(200)}
+await tap('[data-a=obGo][data-t=trening]');await p.waitForTimeout(200);await tap('#v [data-a=addPack][data-i="1"]');await p.waitForTimeout(300);if(await open()){await tap('#sheet .top [data-a=close]');await p.waitForTimeout(200)}
 {const rs=Object.values((await st()).routines);ok(rs.length===4&&rs.every(x=>x.c==='2026-12-16'),'gotowy plan: 4 treningi z datą dodania')}
 const rw=n=>p.locator('.plb button',{hasText:n}).textContent();
-ok(!(await rw('Push')).includes('do nadrobienia')&&!(await rw('Pull')).includes('do nadrobienia'),'środa, plan dodany dziś: poniedziałek i wtorek nie są „do nadrobienia”');
+ok(/dziś/i.test(await rw('Góra A'))&&/pon/i.test(await rw('Dół B'))&&!(await rw('Dół B')).includes('do nadrobienia'),'środa, plan dodany dziś: zaczyna się dziś, a trening z poniedziałku nie jest „do nadrobienia”');
 await p.locator('[data-t=dieta]').click();ok(await p.locator('.row',{hasText:'Do nadrobienia'}).count()===0,'Dieta: bez karty „Do nadrobienia”');
 await ctx.clock.setFixedTime(new Date(2026,11,23,10,0,0));await p.reload();await p.waitForTimeout(700);
 ok(!(await open()),'tydzień później bez ekranu powitalnego');
 await p.locator('[data-t=trening]').click();
-ok((await rw('Push')).includes('do nadrobienia'),'od następnego tygodnia plan liczy zaległości jak zwykle (Push z poniedziałku)');
+ok((await rw('Dół B')).includes('do nadrobienia'),'od następnego tygodnia plan liczy zaległości jak zwykle (Dół B z poniedziałku)');
 await ctx.close()}
 
 // 4b. to samo po angielsku: klucze odpowiedzi nie mogą się przetłumaczyć razem z napisami (tools/en.js podmienia też krótkie słowa w kodzie)

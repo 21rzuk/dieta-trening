@@ -73,7 +73,7 @@ function znak(){const G=$k('.ksp');if(!G)return;if(!Z.prop){G.innerHTML='';retur
   if(r.tryb==='os'){const u=r.x0+(r.x1-r.x0)*t/Z.n;if(r.pion){const x=c.o[0]+c.w/2+9;s=`<path ${L} d="M${x} ${r.x0}V${f1(u)}"/><path ${K} d="M${x-5} ${r.x0}h10M${x-5} ${f1(u)}h10"/>`;d=`M${c.o[0]} ${r.x0+6}V${f1(r.x0+(u-r.x0)*.7)}`}
     else{const y=Math.min(170,(Math.abs(c.k)===90?Math.max(c.o[1],c.o[1]+c.d*Math.sign(c.k)):c.o[1]+c.w/2)+5);s=`<path ${L} d="M${r.x0} ${y}H${f1(u)}"/><path ${K} d="M${r.x0} ${y-5}v10M${f1(u)} ${y-5}v10"/>`;d=`M${r.x0+6} ${c.o[1]}H${f1(r.x0+(u-r.x0)*.7)}`}}
   else if(r.tryb==='kat'){const w=360/Z.n,a0=c.k-w/2,a1=a0+w*Math.min(t,Z.n-.02),R=Math.min(r.R-1,87),P=(a,q)=>f1(r.cx+q*Math.cos(a*RAD))+' '+f1(r.cy+q*Math.sin(a*RAD)),b=a1-a0>180?1:0;s=`<path ${L} d="M${P(a0,R)}A${R} ${R} 0 ${b} 1 ${P(a1,R)}"/><path ${K} d="M${P(a0,R-6)}L${P(a0,R+5)}M${P(a1,R-6)}L${P(a1,R+5)}"/>`;const q=R*.6,e=a0+w*Math.min(3,t);d=`M${P(a0+w*.5,q)}A${f1(q)} ${f1(q)} 0 0 1 ${P(e-w*.5+1,q)}`}
-  else if(r.tryb==='pole'&&Z.k.r!=='kupka'){Z.kto.slice(0,Math.max(1,Math.ceil(t-.2))).forEach(i=>{const q=r.cz[i];s+=`<rect ${L} x="-2" y="${f1(-q.w/2)}" width="${f1(q.d)}" height="${f1(q.w)}" rx="9" transform="translate(${q.o[0]} ${q.o[1]}) rotate(${f1(q.k)})"/>`});const a=r.cz[Z.kto[0]].h,b=r.cz[Z.kto[Math.min(Z.n-1,Math.max(1,Math.ceil(t)-1))]].h;d=`M${a}L${b}`}
+  else if(r.tryb==='pole'&&Z.k.r!=='kupka'){Z.kto.slice(0,Math.max(1,Math.ceil(t-.3))).forEach(i=>{const q=r.cz[i];s+=`<rect ${L} x="-2" y="${f1(-q.w/2)}" width="${f1(q.d)}" height="${f1(q.w)}" rx="9" transform="translate(${q.o[0]} ${q.o[1]}) rotate(${f1(q.k)})"/>`});const a=r.cz[Z.kto[0]].h,b=r.cz[Z.kto[Math.min(Z.n,Math.max(1,Math.ceil(t-.3)))-1]].h;d=`M${a}L${b}`}
   else{const h=Z.kto.map(i=>r.cz[i].h),j=Math.min(Z.n,Math.max(1,Math.round(t))),x1=h[0][0]-10,x2=(j<Z.n?(h[j-1][0]+h[j][0])/2:h[j-1][0]+10),y=Z.k.r==='frytki'?4:170;s=`<path ${L} d="M${f1(x1)} ${y}H${f1(x2)}"/><path ${K} d="M${f1(x1)} ${y-4}v8M${f1(x2)} ${y-4}v8"/>`;const o=h.reduce((a,q)=>a+q[1],0)/h.length;d=`M${f1(x1+14)} ${f1(o+12)}Q${f1((x1+x2)/2)} ${f1(o-26)} ${f1(Math.max(x1+30,x2-8))} ${f1(o+8)}`}
   if(!Z.uzyte&&!SPOK.matches)s+=`<g opacity="0"><circle r="17" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-width="2.5"/><circle r="17" fill="none" stroke="#0a0a0a" stroke-width="1"/><animateMotion path="${d}" dur="1.5s" begin="indefinite" repeatCount="3" keyPoints="0;0;1;1" keyTimes="0;.15;.8;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.8;1" dur="1.5s" begin="indefinite" repeatCount="3"/></g>`;
   G.innerHTML=s;setTimeout(()=>{if(G.isConnected)G.querySelectorAll('animate,animateMotion').forEach(a=>{try{a.beginElement()}catch(_){}})},700)}
@@ -115,13 +115,15 @@ function rusz(x,y){const p=Z&&Z.p;if(!p)return;if(!p.ruch){if(Math.hypot(x-p.x0,
   let z=0;const[ax,ay]=pkt(p.x,p.y),[bx,by]=pkt(x,y),n=Z.r.tryb==='os'?1:Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)/7));p.x=x;p.y=y;
   for(let s=1;s<=n;s++){const X=ax+(bx-ax)*s/n,Y=ay+(by-ay)*s/n;if(Z.r.tryb==='os'){z|=wzdluz(naOsi(X,Y));continue}
     if(Z.r.tryb==='gesty'){if(p.je===null){const bl=je=>Z.r.cz.some((c,i)=>Math.hypot(X-c.h[0],Y-c.h[1])<26&&(Z.cel[i]>0)!==je);p.je=bl(true)?true:bl(false)?false:null}if(p.je!==null)z|=garsc(X,Y,22,p.je,9);continue}
-    const i=ktora(X,Y);if(i<0)continue;const c=Z.r.cz[i];if(p.pierw<0){p.pierw=i;p.je=Z.cel[i]<1}
+    const i=ktora(X,Y);if(i<0)continue;const c=Z.r.cz[i];if(p.pierw<0){p.pierw=i;p.je=Z.cel[i]<1;p.byl=Z.cel[i]}
     if(i===p.pierw&&!p.wiele){const u=glab(c,X,Y)*c.n;z|=wez(i,Math.max(p.je?1:0,Math.min(p.je?c.n:c.n-1,p.je?Math.ceil(u):Math.floor(u)))/c.n)}
-    else{if(!p.wiele){p.wiele=1;z|=wez(p.pierw,p.je?1:0)}z|=wez(i,p.je?1:0)}}
+    else{if(!p.wiele){p.wiele=1;if(!p.je&&Z.cel[i]<1){p.je=true;z|=wez(p.pierw,p.byl)}else z|=wez(p.pierw,p.je?1:0)}z|=wez(i,p.je?1:0)}} // ruch z pustego miejsca na jedzenie to dalej jedzenie
   if(z){tyk();zmiana()}}
+/* stuknięcie w plastry ułożone jeden za drugim: w ten z przodu zjada jeden, w wystający z tyłu wszystkie do niego, a w puste miejsce oddaje ostatni */
+function plaster(X){const c=Z.r.cz,a=Z.cel.findIndex(v=>v<1),L=q=>q.o[0]+2,P=q=>2*q.h[0]-L(q);if(a<0)return Z.n-1;if(X<L(c[a]))return Math.max(0,Math.ceil(suma())-1);const j=c.findIndex((q,i)=>i>=a&&X<=P(q));return(j<0?Z.n-1:j)+1}
 function gora(ok,x,y){const p=Z&&Z.p;if(!p)return;clearTimeout(p.tt);
   if(ok&&!p.ruch){zacznij();const[X,Y]=pkt(x,y);let z=0; // stuknięcie
-    if(Z.r.tryb==='os'){const t=naOsi(X,Y),j=Math.floor(t);if(Z.n===1)z=wzdluz(t);else if(j>=0&&j<Z.n)z=wzdluz(Z.cel[j]>=1&&!(Z.cel[j+1]>0)?j:j+1)}
+    if(Z.r.tryb==='os'){const t=naOsi(X,Y),j=Math.floor(t);if(Z.n===1)z=wzdluz(t);else z=wzdluz(plaster(X))}
     else if(Z.r.tryb==='gesty')z=garsc(X,Y,34,true,4)||garsc(X,Y,34,false,4);
     else{const i=ktora(X,Y);if(i>=0)z=wez(i,Z.cel[i]<1?1:0)}
     if(z&&!SW)try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}}

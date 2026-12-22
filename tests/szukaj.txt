@@ -1,0 +1,415 @@
+# słowo wpisane|wzór właściwego pierwszego produktu (bez ogonków)|porcja od g|do g. Listy z pomiaru 22 gru 2026; opis w tests/szukaj.js
+jajko|^jajk[oa]( |$)(?!.*(fasz|niesp|czek))|45|70
+jajka|^jajk[oa]( |$)(?!.*(fasz|niesp|czek))|45|130
+mleko|^mleko (\d|bez|uht|swiez|2|3)|150|300
+chleb|^chleb (pszen|zytni|zwyk|razow|pelno|miesz)|25|90
+bułka|^bulk[ai] (kajz|pszen|zwyk|gra|pozn)|45|110
+kajzerka|kajzerka(?!.*(\(|z ))|45|80
+masło|^maslo(?! orz)|5|20
+ser|^ser (zolty|gouda|bialy)|15|60
+ser żółty|^ser zolty|15|60
+szynka|^szynka( |$)(?!.*parm)|15|100
+kurczak|^(piers z kurczaka|filet z kurczaka|kurczak)|100|250
+pierś z kurczaka|^piers z kurczaka|100|250
+filet z kurczaka|^(piers|filet) z kurczaka(?!.*wedl)|100|250
+ryż|^ryz (bialy|basm|jasm)|50|250
+makaron|^makaron (suchy|ugot|pszen|swid)|70|300
+ziemniaki|^ziemniaki(?!.*(koper|smiet))|150|350
+kasza gryczana|^kasza gryczana|50|250
+banan|^banan( |$)(?!.*susz)|90|160
+jabłko|^jablko( |$)|120|220
+pomidor|^pomidor( |$)|80|200
+ogórek|^ogorek|60|220
+sałata|^salata|20|100
+marchewka|^marchew|50|150
+cebula|^cebula( |$)|30|130
+twaróg|^twarog|80|250
+jogurt|^jogurt naturalny|120|400
+skyr|^skyr( natur|$)|130|200
+serek wiejski|^serek wiejski( |$)|150|250
+kefir|^kefir( |$)|150|450
+kawa|^kawa|100|350
+kawa z mlekiem|^kawa z mlekiem|150|350
+herbata|^herbata|150|350
+woda|^woda|150|600
+cola|^(coca.cola|cola)|200|500
+piwo|^piwo (jasne|$)|330|500
+owsianka|^owsianka|40|350
+płatki owsiane|^platki owsiane|40|80
+jajecznica|^jajecznica|100|250
+parówki|^parow|40|150
+kiełbasa|^kielbasa|50|180
+kabanos|^kabanos|20|60
+schabowy|schabowy|100|200
+mielony|kotlet mielony|80|180
+pierogi|^pierogi (ruskie|z mies)|150|350
+rosół|^rosol|250|500
+pomidorowa|^zupa pomidorowa|250|500
+żurek|^zurek|250|500
+pizza|^pizza (marg|salami|sz)(?!.*\()|150|450
+kebab|^kebab|250|600
+burger|^(burger|hamburger|cheeseburger)|100|350
+frytki|^frytki|80|200
+łosoś|^losos( |$)(?!.*wedz)|100|200
+tuńczyk|^tunczyk|60|160
+czekolada|^czekolada (mleczna|gorzka)|10|50
+orzechy|^orzech|15|50
+miód|^miod( |$)|5|30
+oliwa|^oliwa|5|20
+cukier|^cukier( |$)|3|12
+ketchup|^ketchup( |$)|10|30
+majonez|^majonez( |$)|10|30
+nutella|nutella|10|30
+snickers|snickers|40|60
+masło orzechowe|^maslo orzechowe|10|40
+białko|^(odzywka bialkowa|bialko)|20|50
+wpc|(wpc|whey)|20|50
+pierś z indyka|(piers|filet) z indyka|80|250
+mozzarella|^mozzarella|40|130
+awokado|^awokado|50|200
+tortilla|^tortilla|40|90
+pączek|^pacz(ek|ki)|50|100
+sernik|^sernik|80|180
+lody|^lody|50|200
+chipsy|^chipsy|20|60
+hummus|^hummus|25|100
+schab|^schab|80|200
+papryka|^papryka (czerw|swie|zolt)|80|200
+truskawki|^truskawki|80|250
+sok pomarańczowy|^sok pomaranczowy|150|350
+wafle ryżowe|^wafle ryzowe|7|40
+bagietka|^bagietka|40|150
+drożdżówka|^drozdzowka|60|150
+croissant|^croissant|40|90
+tost|^tost|60|200
+dżem|^dzem|10|35
+śmietana|^smietana|15|60
+boczek|^boczek|20|120
+salami|^salami|10|50
+indyk|^(filet z indyka|piers z indyka|indyk)|80|300
+wołowina|^wolowina|100|250
+stek|^stek|120|300
+dorsz|^dorsz|100|250
+śledź|^sledz|50|200
+makrela|^makrela|50|200
+krewetki|^krewetki|60|200
+tofu|^tofu|60|200
+fasola|^fasola|60|200
+ciecierzyca|^ciecierzyca|60|200
+soczewica|^soczewica|50|200
+brokuł|^brokul|100|300
+kalafior|^kalafior|100|300
+szpinak|^szpinak|40|200
+cukinia|^cukinia|100|300
+pieczarki|^pieczarki|50|200
+kapusta|^kapusta|60|250
+buraki|^bura|60|250
+gruszka|^gruszka|100|220
+pomarańcza|^pomarancza|120|280
+mandarynka|^mandaryn|50|150
+winogrona|^winogrona|70|250
+borówki|^borowki|50|200
+maliny|^maliny|50|200
+arbuz|^arbuz|150|500
+kiwi|^kiwi|50|160
+ananas|^ananas|80|250
+migdały|^migdaly|15|50
+granola|^granola|30|80
+musli|^musli|30|80
+naleśniki|^nalesniki|100|350
+gołąbki|^golabki|180|400
+bigos|^bigos|180|400
+kopytka|^kopytka|150|350
+spaghetti|^spaghetti|70|450
+lasagne|^lasagne|250|450
+sushi|^sushi|100|350
+kotlet|^kotlet (schab|miel|z piers)|80|200
+gulasz|^gulasz|180|400
+ogórkowa|^zupa ogorkowa|250|500
+barszcz|^barszcz|200|500
+hot dog|^hot.dog|100|250
+szarlotka|^szarlotka|80|200
+ciastka|^ciastk|10|50
+baton|^baton|20|70
+wino|^wino|100|250
+wódka|^wodka|30|60
+monster|monster|250|500
+sok|^sok (pom|jab)|150|350
+mandarynki|^mandaryn|50|150
+kanapka|^kanapka|80|250
+sałatka|^salatka|100|350
+bataty|^batat|100|300
+rukola|^rukola|10|60
+feta|^(ser )?feta|20|100
+parmezan|^parmezan|5|30
+mleka|^mleko|150|300
+mlekiem|^mleko|150|300
+ryżu|^ryz |50|250
+kurczaka|kurczak|80|400
+serka wiejskiego|^serek wiejski|150|250
+twarogu|^twarog|80|250
+jogurtu|^jogurt|100|400
+masła|^maslo( |$)|5|20
+chleba|^chleb|25|90
+bułkę|^bulka|45|110
+szynki|^szynka|15|100
+kanapkę z szynką|^kanapka.*szynk|80|260
+kawę|^kawa|100|350
+kawy|^kawa|100|350
+colę|cola|200|500
+piwa|^piwo|330|500
+jabłka|^jablk|100|400
+banany|^banan|90|260
+pomidory|^pomidor(y)?( |$)(?!.*(puszk|susz|kraj))|80|250
+ogórka|^ogorek|60|220
+parówka|^parowk|40|150
+schaboszczak|schabowy|100|200
+kurczak pierś|piers.*kurczak|100|250
+pierś kurczaka|^piers z kurczaka|100|250
+chudy twaróg|^twarog.*chudy|80|250
+żółty ser|^ser zolty|15|60
+biały ser|^twarog|50|250
+gotowany ryż|^ryz.*ugotowany|100|300
+kluski|^kluski|150|350
+pomidorówka|pomidorowa|250|500
+kotlet z kurczaka|^kotlet.*kurczak|80|200
+pomidorowa z makaronem|pomidorowa|250|500
+makaron z kurczakiem|^makaron z kurczakiem|200|450
+ryż z kurczakiem|kurczak.*ryz|250|500
+jajko sadzone|^jajk[oa] sadzon|45|130
+jajko na twardo|^jajk[oa].*(tward|gotow)|45|130
+jajka sadzone|^jajka sadzone|45|130
+jajko gotowane|^jajk[oa].*(tward|gotow)|45|130
+actimel|actimel|80|110
+monte|^monte|50|200
+danio|danio|100|200
+piątnica skyr|skyr.*piatnica|130|350
+lays|lay.?s|20|60
+prince polo|prince polo|15|60
+kinder bueno|kinder bueno|20|50
+red bull|red bull|200|500
+pepsi|^pepsi|200|500
+milka|^milka|10|100
+ptasie mleczko|^ptasie mleczko|10|50
+grześki|grzesk|25|60
+jajek|^jajk|45|180
+ziemniaków|^ziemniaki|150|350
+makaronu|^makaron|70|300
+śmietany|^smietana|15|60
+wody|^woda|150|600
+herbatę|^herbata|150|350
+owsiankę|^owsianka|40|350
+kiełbasę|^kielbasa|50|180
+łososia|^losos|60|200
+tuńczyka|^tunczyk|60|160
+pizzę|^pizza|150|450
+zupę pomidorową|^zupa pomidorowa|250|500
+naleśnika|^nalesnik|70|350
+frytek|^frytki|80|200
+czekolady|^czekolada|10|50
+truskawek|^truskawki|80|250
+orzechów|^orzech|15|50
+oliwy|^oliwa|5|20
+miodu|^miod|5|30
+sałatkę grecką|^salatka grecka|150|350
+wiejski serek|^serek wiejski|150|250
+grecki jogurt|^jogurt.*grecki|100|400
+czerwona papryka|^papryka czerwona|80|200
+czerwone wino|^wino.*czerwone|100|250
+gorzka czekolada|^czekolada gorzka|10|50
+smażony kurczak|kurczak.*smaz|80|300
+pieczony łosoś|^losos.*piecz|80|350
+ogórkówka|ogorkowa|250|500
+żółtko|^zoltk|12|40
+jajko na miękko|^jajk[oa].*(miek|gotow)|45|130
+ruskie|^pierogi ruskie|150|350
+rosołek|^rosol|250|500
+filet z indyka|^(filet|piers) z indyka|80|250
+mięso mielone|^mieso mielone|80|250
+chleb razowy|^chleb.*razow|25|90
+bułka grahamka|grahamka|45|110
+masło extra|^maslo extra|5|20
+danonki|danonk|40|120
+mars|^mars( |$)|40|60
+twix|^twix|20|60
+bounty|^bounty|25|60
+sprite|^sprite|200|500
+fanta|^fanta|200|500
+tymbark|tymbark|200|500
+knoppers|knoppers|20|50
+delicje|^delicje|10|60
+oreo|oreo|10|60
+tiger|tiger|200|500
+prosciutto|prosciutto|10|60
+serek almette|almette|15|50
+kurcz piers|^piers z kurczaka|100|250
+pier kur|^piers z kurczaka|100|250
+jog nat|^jogurt naturalny|120|400
+ser zol|^ser zolty|15|60
+serek w|^serek wiejski|150|250
+twar chud|^twarog.*chudy|80|250
+mas orz|^maslo orzechowe|10|40
+kasz gry|^kasza gryczana|50|250
+plat ow|^platki owsiane|40|80
+ziem|^ziemniaki|150|350
+pom|^pomidor|80|250
+ban|^banan|90|160
+czeko|^czekolada|10|50
+mak|^makaron|70|300
+kurczk|kurczak|80|400
+jajeczica|^jajecznica|100|250
+jogut naturalny|^jogurt naturalny|120|400
+twarug|^twarog|80|250
+ruż|^ryz|50|250
+ryrz|^ryz|50|250
+mleoko|^mleko|150|300
+banna|^banan|90|160
+bulka z serem|^(kanapka|bulka).*ser|60|250
+schabwy|schabowy|100|200
+ziemiaki|^ziemniaki|150|350
+nalesniki z dzemem|^nalesniki z dzemem|100|350
+platki sniadaniowe|^platki|30|80
+kfc|\(kfc\)|50|400
+big mac|^big mac|200|240
+hotdog|^hot.dog|100|250
+kurcz filet|^(filet|piers) z kurczaka|100|250
+piers indyk|^(filet|piers) z indyka|80|250
+jog grec|^jogurt.*grecki|100|400
+sal greck|^salatka grecka|150|350
+sok pom|^sok pom|150|350
+kasz jag|^kasza jaglana|50|250
+ser fet|^ser feta|20|100
+zup pom|^zupa pomidorowa|250|500
+chl zyt|^chleb zytni|25|90
+bul kaj|^bulka kajzerka|45|110
+trusk|^truskawki|80|250
+marchw|^marchew|50|150
+brokul|^brokul|100|300
+awokdao|^awokado|50|200
+mozarella|^mozzarella|40|130
+spagetti|^spaghetti|70|450
+kechup|^ketchup|10|30
+majonz|^majonez|10|30
+hamburger|burger|100|350
+czipsy|^chipsy|20|60
+lazania|^lasagne|250|450
+losos|^losos|60|200
+omlet|^omlet|100|250
+pierogi miesem|^pierogi.*mies|150|350
+zapiekanka|^zapiekanka|150|350
+cheesburger|cheeseburger|90|300
+coca cola zero|^coca.cola.*zer|200|500
+frytki mcdonald|^frytki.*mcdonald|70|200
+platki kukurydziane|^platki kukurydziane|25|60
+buleczka|^bul|45|110
+mandarynek|^mandaryn|50|150
+gruszkę|^gruszk|100|220
+kapusty|^kapusta|60|250
+cukinię|^cukinia|100|300
+kaszy jaglanej|^kasza jaglana|50|250
+kaszę mannę|^kasza manna|30|300
+sera żółtego|^ser zolty|15|60
+sera feta|^(ser )?feta|20|100
+skyra|^skyr|130|200
+kefiru|^kefir|150|450
+maślanki|^maslanka|150|450
+hummusu|^hummus|25|100
+awokada|^awokado|50|200
+pierogów ruskich|^pierogi ruskie|150|350
+gołąbka|^golabki|100|400
+kotlety mielone|^kotlet.? mielon|80|250
+schabowego|schabow|100|200
+piersi z kurczaka|^piers z kurczaka|100|250
+udko kurczaka|^ud(ko|o).*kurczak|80|250
+skrzydełka|^skrzydelka|80|350
+rosołu|^rosol|250|500
+barszczu|^barszcz|200|500
+zupka chińska|(chinsk|instant)|50|450
+ryba|^ryba|100|250
+rybę z frytkami|ryb.*fryt|200|500
+dorsza|^dorsz|100|250
+płatków owsianych|^platki owsiane|40|80
+owsianka z bananem|^owsianka.*banan|200|400
+jajecznicę z boczkiem|^jajecznica z boczkiem|100|250
+jajecznica z dwóch jajek|^jajecznica|100|250
+jajko smażone|^jajk[oa].*(sadz|smaz)|45|130
+omlety|^omlet|100|250
+kanapki z serem|^kanapka.*ser|80|260
+tosty|^tost|50|250
+bułeczki|^bul|45|110
+rogalik|^rogal|40|150
+pączka|^pacz(ek|ki)|50|100
+drożdżówki|^drozdzowka|60|150
+czekoladki|^czekolad|10|50
+batonika|baton|20|70
+lodów|^lody|50|200
+żelków|^zelki|15|60
+chipsów|^chipsy|20|60
+krakersy|^krakers|20|60
+paluszki|^paluszki|20|150
+orzeszki|^orzeszki|15|60
+soku pomarańczowego|^sok pomaranczowy|150|350
+herbata z cukrem|^herbata z cukrem|150|350
+kawusia|^kawa|100|350
+kawa latte|latte|150|400
+kakao|^kakao|5|350
+piwko|^piwo|330|500
+wina|^wino|100|250
+energetyk|energet|200|500
+izotonik|izoton|300|800
+proteiny|(bialk|protein)|20|80
+odżywka|^odzywka|20|50
+szejk|(szejk|koktajl|shake)|200|500
+kebaba|^kebab|250|600
+hamburgera|burger|100|350
+oliwek|^oliwki|10|60
+pomidorki|^pomidor(ki|y)?|50|200
+rzodkiewki|^rzodkiewk|20|150
+jogurtu greckiego|^jogurt.*grecki|100|400
+serek homo|^serek homogenizowany|100|250
+wędlina|(wedlin|szynk|poledwic)|15|100
+twarożek|^twaroz?e?k|80|250
+truskawkę|^truskawki|80|250
+sos czosnkowy|^sos czosnkowy|10|50
+kotlet sojowy|^kotlet.*soj|20|200
+pierogi u babci|^pierogi|150|350
+obiad u mamy schabowy|schabow|100|200
+kawa w pracy|^kawa|100|350
+pizza na mieście|^pizza|150|450
+kebab na mieście|^kebab|250|600
+rosół u babci|^rosol|250|500
+kotlet domowy|^kotlet|80|200
+pierogi domowe|^pierogi|150|350
+domowy burger|burger|100|350
+kanapka do pracy|^kanapka|80|260
+owsianka na śniadanie|^owsianka|40|400
+kurczak z wczoraj|kurczak|100|400
+talerz zupy pomidorowej|^zupa pomidorowa|250|500
+kawałek sernika|^sernik|80|180
+porcja frytek|^frytki|80|200
+miska płatków|^platki|30|80
+duża kawa|^kawa|100|400
+świeży ogórek|^ogorek|60|220
+sernik u cioci|^sernik|80|180
+bigos od mamy|^bigos|180|400
+herbata w pracy|^herbata|150|350
+sushi na mieście|^sushi|100|350
+żurek u teściowej|^zurek|250|500
+zupa pomidorowa domowa|pomidorow|250|500
+domowe naleśniki|^nalesnik|75|350
+sałatka na kolację|^salatka|100|350
+jajecznica na śniadanie|^jajecznica|100|250
+makaron na obiad|^makaron|70|350
+gołąbki z wczoraj|^golabk|150|400
+kubek herbaty|^herbata|150|350
+szklanka mleka|^mleko|150|300
+kromka chleba|^chleb|25|90
+garść migdałów|^migdaly|15|50
+małe piwo|^piwo|250|500
+ciepłe mleko|^mleko|150|300
+pyszny kebab|^kebab|250|600
+pizza na wynos|^pizza|150|450
+pizza z kolegami|^pizza|150|450
+lody na spacerze|^lody|50|200
+pączek w biurze|^paczek|50|100
+ciasto od sąsiadki|^ciasto|50|150

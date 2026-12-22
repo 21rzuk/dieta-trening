@@ -64,7 +64,7 @@ function ustaw(g){const x=Math.max(0,g/Z.k.g);let c=Math.floor(x/Z.n+1e-6),t=x-c
 
 /* słowa i kcal nad jedzeniem: tam ich ręka nie zasłania */
 function pokaz(){const p=Z.prop,g=p||wGr(),gotowe=Z.akt.every((a,i)=>a===Z.cel[i]),t=p?'Zwykle '+ileTo(Z.k,p,Z.n):!g?'Zjedz palcem':pelna()&&gotowe&&!Z.cale?Z.k.k:ileTo(Z.k,g,Z.n,Z.cale),b=$k('div b');
-  if(b.textContent!==t)b.textContent=t;$k('div span').textContent=Math.round(Z.f.kcal*zao(g)/100)+' kcal';Z.el.classList.toggle('pr',!!p);Z.el.setAttribute('aria-valuenow',zao(g));Z.el.setAttribute('aria-valuemax',zao((Z.cale+1)*Z.n*Z.k.g));Z.el.setAttribute('aria-valuetext',zao(g)+' g, '+t)}
+  const kc=Math.round(Z.f.kcal*zao(g)/100)+' kcal';if(b.textContent!==t)b.textContent=t;$k('div span').textContent=kc;Z.el.classList.toggle('pr',!!p);Z.el.classList.toggle('dl',t.length+kc.length>29);Z.el.setAttribute('aria-valuenow',zao(g));Z.el.setAttribute('aria-valuemax',zao((Z.cale+1)*Z.n*Z.k.g));Z.el.setAttribute('aria-valuetext',zao(g)+' g, '+t)}
 function guziki(){const d=$k('.ksd'),t=$k('.kst');d.hidden=!(pelna()&&!Z.prop&&!Z.p);t.hidden=!Z.cale;
   if(Z.cale){const n=Math.min(10,Z.cale);let s='';for(let i=0;i<n;i++)s+=i%5===4?`<path d="M${Math.floor(i/5)*38+2} 21 ${Math.floor(i/5)*38+29} 5"/>`:`<path d="M${i%5*7+Math.floor(i/5)*38+5} 3l1 20"/>`;t.innerHTML=`<svg viewBox="0 0 ${n>5?72:34} 26" width="${n>5?72:34}" height="26" aria-hidden="true">${s}</svg>`;t.setAttribute('aria-label',`Zjedzone w całości: ${Z.cale}. Cofnij jedno`)}}
 /* propozycja: przerywana linia pokazuje, ile się zwykle zjada; znika przy pierwszym dotyku */

@@ -10,6 +10,26 @@
 |Pasztecik z kurczakiem BBQ (Lubaszka)|338|10|20|29|120||1
 |Bułka wysokobiałkowa (Lubaszka)|279|18|8.5|30|100||1
 |Skyrnik (Lubaszka)|248|7.2|20|9.3|170||1
+|Kanapka Rubena z pastrami (Lubaszka)|214|15|8.3|19|250||1
+|Snack z boczkiem (Lubaszka)|343|11|21|27|110||1
+|Ślimak Szpinak (Lubaszka)|319|9.9|20|24|120||1
+|Pasztecik z grzybami (Lubaszka)|317|5.9|18|32|100||1
+|Sałatka z indykiem (Lubaszka)|249|8.2|15|19|310||1
+|Sałatka witaminowa (Lubaszka)|156|6.3|12|4.7|280||1
+|Kanapka firmowa (Lubaszka)|214|9|9.5|22|250||1
+|Kanapka firmowa z pastą jajeczną (Lubaszka)|210|8.7|7.7|26|170||1
+|Kanapka wiosenna (Lubaszka)|159|5.2|5.6|21|180||1
+|Kanapka z kiełbasą krakowską (Lubaszka)|222|8.6|11|21|230||1
+|Kanapka z hummusem (Lubaszka)|185|5.5|6|26|200||1
+|Kanapka farmerska (Lubaszka)|207|7.1|11|19|250||1
+|Bajgiel z mozzarellą i pomidorem (Lubaszka)|237|8.3|13|21|250||1
+|Snack ze szparagami (Lubaszka)|315|13|19|22|150||1
+|Kanapka z szarpaną wołowiną (Lubaszka)|218|9.3|8.2|26|270||1
+|Pączek z lukrem (Lubaszka)|316|5.4|11|48|120||1
+|Drożdżówka z serem (Lubaszka)|334|10|12|46|140||1
+|Cynamonka Weroniki (Lubaszka)|407|6.4|18|54|100||1
+|Bułka jagodzianka (Lubaszka)|234|5.3|4|43|110||1
+|Szarlotka (Lubaszka)|247|2.4|9.6|37|150||1
 |Big Mac (McDonald's)|231|11.5|12|18|235|mcdonalds mc donald|1
 |McRoyal (McDonald's)|256|15.4|13|18|214|mcdonalds mc donald|1
 |McDouble (McDonald's)|252|14.8|13|19|162|mcdonalds mc donald|1
@@ -148,6 +168,290 @@
 |Wrap Kurczak Chili (Stop Cafe Orlen)|206|9.3|8.3|22.4|250||1
 |Wrap Gyros (Stop Cafe Orlen)|210|9.6|10|19.8|270||1
 |Wrap Halloumi (Stop Cafe Orlen)|258|11|14.7|19.4|265||1
+|Pizza pepperoni (Stop Cafe Orlen)|253|10.5|10.7|28.5|415||1
+|Pizza capriciosa (Stop Cafe Orlen)|206|9.3|6|28.7|415||1
+|Pizza 4 sery (Stop Cafe Orlen)|248|11.3|9.7|28.5|415||1
+|Zapiekanka korzenna góralska (Stop Cafe Orlen)|243|11.9|9.1|27.6|190||1
+|Zapiekanka caprese (Stop Cafe Orlen)|233|12.4|9.2|24.7|210||1
+|Zapiekanka margherita extra (Stop Cafe Orlen)|209|10.6|6.7|25.8|190||1
+|Zapiekanka złocisty kurczak orkisz (Stop Cafe Orlen)|220|12.6|9.5|20.7|210||1
+|Zapiekanka extra pepperoni (Stop Cafe Orlen)|233|11.6|9.7|24.2|195||1
+|Zapiekanka kiełbasa kabanos (Stop Cafe Orlen)|258|13.3|12.9|21.5|195||1
+|Zapiekanka kurczak teriyaki (Stop Cafe Orlen)|244|11.4|9.2|27.9|225||1
+|Tost brioche z kurczakiem, cheddarem i papryką (Green Caffè Nero)|215.5|9.4|8.7|24.6|365|green caffe nero|1
+|Tost brioche z camembertem, papryką i szpinakiem (Green Caffè Nero)|235|9.1|13.7|18.5|360|green caffe nero|1
+|Tost brioche z szynką cotto i mozzarellą (Green Caffè Nero)|209.3|11.5|10.2|17.4|360|green caffe nero|1
+|Spianata Piccante (Green Caffè Nero)|218|8.9|12.2|17.4|201|green caffe nero|1
+|Tortilla proteinowa z kurczakiem i chutneyem bekonowym (Green Caffè Nero)|196.1|11.8|8|18.7|270|green caffe nero|1
+|Tortilla proteinowa z burgerem z batata i mozzarellą (Green Caffè Nero)|195.4|7.8|11.1|15|330|green caffe nero|1
+|Quiche boloński (Green Caffè Nero)|176|8.5|9.2|15.6|212.5|green caffe nero|1
+|Pizza z szynką (Piekarnia Putka)|261|11|8.5|35|130||1
+|Bajgiel z pastą z tuńczyka (Piekarnia Putka)|205|9|6.9|26|200||1
+|Pizza salami (Piekarnia Putka)|240|11|8.1|30|195||1
+|Pizza margherita (Piekarnia Putka)|227|11|6.2|31|190||1
+|Kajzerka z szynką i serem (Piekarnia Putka)|240|11|12|22|140||1
+|Tortilla z kurczakiem (Piekarnia Putka)|164|11|3|23|290||1
+|Pizza salami picante (Piekarnia Putka)|224|10|6.9|30|220||1
+|Zapiekanka z pieczarkami (Piekarnia Putka)|250|11|12|23|210||1
+|Bajgiel z bekonem i kurczakiem (Piekarnia Putka)|218|11|6.7|28|190||1
+|Bajgiel naturalny (Gorąco Polecam)|307|9.6|4|57|127|goraco polecam nowakowski|1
+|Bajgiel proteinowy (Gorąco Polecam)|295|18|11|26|92|goraco polecam nowakowski|1
+|Bułka brioche (Gorąco Polecam)|299|8.3|6|52|70|goraco polecam nowakowski|1
+|Bułka orkiszowa (Gorąco Polecam)|290|13|8|39.1|80|goraco polecam nowakowski|1
+|Bułka śniadaniowa na zakwasie (Gorąco Polecam)|259|7.9|2|51|65|goraco polecam nowakowski|1
+|Bułka żytnio-razowa (Gorąco Polecam)|256|14|5|37|85|goraco polecam nowakowski|1
+|Grahamka (Gorąco Polecam)|242|8.2|1|47|78|goraco polecam nowakowski|1
+|Kajzerka (Gorąco Polecam)|248|8|2|49|60|goraco polecam nowakowski|1
+|Paluch bawarski (Gorąco Polecam)|281|8.7|4|52|100|goraco polecam nowakowski|1
+|Precel z solą (Gorąco Polecam)|271|8.1|3|53|95|goraco polecam nowakowski|1
+|Proteinowa bułka z ziarnami (Gorąco Polecam)|241|22.6|4|25.1|90|goraco polecam nowakowski|1
+|Rustykalna na zakwasie (Gorąco Polecam)|254|7.6|2|51|110|goraco polecam nowakowski|1
+|Schiacciata (Gorąco Polecam)|248|10|2|48|100|goraco polecam nowakowski|1
+|Brioche rogalik (Gorąco Polecam)|320|7.8|7|56|85|goraco polecam nowakowski|1
+|Brioche rogalik z czekoladą (Gorąco Polecam)|390|6.6|14|57|100|goraco polecam nowakowski|1
+|Chałka (Gorąco Polecam)|329|7.3|9|55|70|goraco polecam nowakowski|1
+|Bites z nadzieniem jabłkowym (Gorąco Polecam)|385|5.6|20|44|25|goraco polecam nowakowski|1
+|Bulla z kremem migdałowym (Gorąco Polecam)|359|7.1|14|49|100|goraco polecam nowakowski|1
+|Ciastko mango-marakuja (Gorąco Polecam)|320|3.4|14|43|120|goraco polecam nowakowski|1
+|Ciastko owsiane z żurawiną (Gorąco Polecam)|431|6.2|21|53|80|goraco polecam nowakowski|1
+|Ciastko z pistacjami (Gorąco Polecam)|415|4.6|19|56|110|goraco polecam nowakowski|1
+|Croissant maślany (Gorąco Polecam)|435|7.5|25|44|75|goraco polecam nowakowski|1
+|Croissant migdałowy (Gorąco Polecam)|347|7|18|39|95|goraco polecam nowakowski|1
+|Croissant z malinami (Gorąco Polecam)|342|6.2|17|40.6|90|goraco polecam nowakowski|1
+|Croissant z nadzieniem kakaowo-orzechowym (Gorąco Polecam)|385|7|22|38|100|goraco polecam nowakowski|1
+|Crusty precel z kremem migdałowym (Gorąco Polecam)|371|6.3|16|50|134|goraco polecam nowakowski|1
+|Cynamonka z kremem brulee, czekoladą i orzechami (Gorąco Polecam)|372|6.3|17|49.5|182|goraco polecam nowakowski|1
+|Danish z syropem klonowym i orzechami pekan (Gorąco Polecam)|437|4.9|30|36|88|goraco polecam nowakowski|1
+|Donut z nadzieniem marakuja (Gorąco Polecam)|391|4.5|22|44|75|goraco polecam nowakowski|1
+|Double bake croissant słony karmel (Gorąco Polecam)|482|7.5|30|44.1|129|goraco polecam nowakowski|1
+|Drożdżówka z makiem (Gorąco Polecam)|329|7.4|9.2|53.8|110|goraco polecam nowakowski|1
+|Drożdżówka z serem (Gorąco Polecam)|260|6.2|5.8|46.5|110|goraco polecam nowakowski|1
+|Drożdżówka z truskawkami (Gorąco Polecam)|271|5.9|8.2|45.4|120|goraco polecam nowakowski|1
+|Drożdżówka ze śliwką (Gorąco Polecam)|287|5|7.8|50.5|120|goraco polecam nowakowski|1
+|Gofr belgijski (Gorąco Polecam)|448|5.5|23|54|90|goraco polecam nowakowski|1
+|Monokl z cynamonem (Gorąco Polecam)|340|7.1|14|45|86|goraco polecam nowakowski|1
+|Muffin red velvet (Gorąco Polecam)|412|4.7|22|48|110|goraco polecam nowakowski|1
+|Pastel de nata (Gorąco Polecam)|269|5.5|10|38|50|goraco polecam nowakowski|1
+|Pączek cynamonowy (Gorąco Polecam)|362|5.8|17|45|65|goraco polecam nowakowski|1
+|Pączek z nadzieniem owocowym, z lukrem i skórką pomarańczową (Gorąco Polecam)|312|5.7|6|53.1|74|goraco polecam nowakowski|1
+|Pączek z nadzieniem owocowym, z cukrem pudrem (Gorąco Polecam)|313|6.6|10|49.5|63|goraco polecam nowakowski|1
+|Rogal z białym makiem (Gorąco Polecam)|457|8.9|26|46|150|goraco polecam nowakowski|1
+|Empanada caprese (Gorąco Polecam)|293|7.8|15|31|93|goraco polecam nowakowski|1
+|Empanada z kurczakiem w stylu tajskim (Gorąco Polecam)|243|9.2|10|29|93|goraco polecam nowakowski|1
+|Empanada z polędwicą wieprzową (Gorąco Polecam)|294|11|15|28|93|goraco polecam nowakowski|1
+|Koszyk ze szpinakiem (Gorąco Polecam)|247|4.8|16|21.2|110|goraco polecam nowakowski|1
+|Parówka w cieście (Gorąco Polecam)|406|9.4|31|22|110|goraco polecam nowakowski|1
+|Parówka z cheddarem (Gorąco Polecam)|319|12|20|22|106|goraco polecam nowakowski|1
+|Pizzetta margherita (Gorąco Polecam)|278|9.8|7|45|115|goraco polecam nowakowski|1
+|Pizzetta z salami (Gorąco Polecam)|304|10.8|11|39|133|goraco polecam nowakowski|1
+|Twister z bekonem i serem (Gorąco Polecam)|308|7.8|19|27|80|goraco polecam nowakowski|1
+|Bagietka z pastą jajeczną i szczypiorkiem (Gorąco Polecam)|240|8.4|11|25.2|265|goraco polecam nowakowski|1
+|Bagietka z salami (Gorąco Polecam)|261|10.4|10|31.3|210|goraco polecam nowakowski|1
+|Bajgiel proteinowy z łososiem (Gorąco Polecam)|234|14.8|12|14.2|179|goraco polecam nowakowski|1
+|Brioche z pastą jajeczną i boczkiem (Gorąco Polecam)|279|9.6|14|27.6|178|goraco polecam nowakowski|1
+|Crusty z szynką i serem (Gorąco Polecam)|313|13.9|15|28.8|138|goraco polecam nowakowski|1
+|Kanapka tradycyjna z szynką (Gorąco Polecam)|196|9.2|4.7|29.9|113|goraco polecam nowakowski|1
+|Kanapka z jajkiem i szczypiorkiem (Gorąco Polecam)|215|6.9|9.2|28.7|119|goraco polecam nowakowski|1
+|Kanapka z kurczakiem i rukolą (Gorąco Polecam)|203|8.8|6|27.9|123|goraco polecam nowakowski|1
+|Kanapka z żółtym serem (Gorąco Polecam)|243|10.6|10|28|122|goraco polecam nowakowski|1
+|Kanapka orkiszowa z pastą z tuńczyka (Gorąco Polecam)|225|12.1|10|20|156|goraco polecam nowakowski|1
+|Schiacciata caprese (Gorąco Polecam)|234|9|10|26.5|189|goraco polecam nowakowski|1
+|Schiacciata z kurczakiem, mozzarellą i pesto (Gorąco Polecam)|244|12.9|10|25.3|198|goraco polecam nowakowski|1
+|Kanapka skandynawska z kurczakiem i awokado (Gorąco Polecam)|194|10.9|7.1|24.4|163|goraco polecam nowakowski|1
+|Wrap z panierowanym kurczakiem (Gorąco Polecam)|252|8.8|14|22.3|217|goraco polecam nowakowski|1
+|Hot dog z kabanosem XXL (Caffe MOYA)|247|10.6|11.1|25.5|220|stacja moya|1
+|Hot dog z parówką XXL (Caffe MOYA)|262|10.1|13.1|25.3|220|stacja moya|1
+|Hot dog z kiełbaską grillowaną (Caffe MOYA)|229|11.1|8.5|26.4|220|stacja moya|1
+|Hot dog z kiełbaską sycylijską (Caffe MOYA)|256|10.6|12.1|25.3|220|stacja moya|1
+|Hot dog z parówką (Caffe MOYA)|268|10.5|13.5|24.5|130|stacja moya|1
+|Hot dog z kabanosem (Caffe MOYA)|252|12.1|10.8|24.9|130|stacja moya|1
+|Zapiekanka margherita (Caffe MOYA)|252|11.2|9.7|29|180|stacja moya|1
+|Zapiekanka z bekonem i serem wędzonym (Caffe MOYA)|257|11.6|11.9|25.8|190|stacja moya|1
+|Kanapka trójkąt Caesar (Caffe MOYA)|258|13|13|24|205|stacja moya|1
+|Kanapka trójkąt z jajkiem i bekonem (Caffe MOYA)|251|11|14|23|200|stacja moya|1
+|Kanapka proteinowa z kurczakiem (Caffe MOYA)|202|13|13|5.5|205|stacja moya|1
+|Bagietka Golden Nugget (Caffe MOYA)|308|9|16|32|220|stacja moya|1
+|Bagietka debreczyńska (Caffe MOYA)|298|11|16|29|210|stacja moya|1
+|Bagietka Dijon (Caffe MOYA)|242|8.4|13|22|215|stacja moya|1
+|Bagietka Hot Strips (Caffe MOYA)|335|9|20|30|240|stacja moya|1
+|Panini szynka i ser (Caffe MOYA)|219|12|7|26|180|stacja moya|1
+|Tortilla z kurczakiem (Caffe MOYA)|228|11.9|8|26|200|stacja moya|1
+|Frytki (Caffe MOYA)|224|3.2|8.5|32.1|150|stacja moya|1
+|Stripsy (Caffe MOYA)|194|15|8.4|14|180|stacja moya|1
+|Pierogi ruskie z cebulką (Caffe MOYA)|187|9.2|7|25.8|250|stacja moya|1
+|Pierogi z mięsem i cebulką (Caffe MOYA)|255|12.8|12.1|23.3|250|stacja moya|1
+|Pizza capriciosa (Caffe MOYA)|207|9.3|6|28.9|470|stacja moya|1
+|Pizza margherita (Caffe MOYA)|240|11.5|8.9|28.5|470|stacja moya|1
+|Pizza pepperoni (Caffe MOYA)|254|11|10.7|28.7|470|stacja moya|1
+|Świeża zapiekanka z serem i pieczarkami (Caffe MOYA)|184|10.2|5.2|24.2|230|stacja moya|1
+|Świeża zapiekanka z kurczakiem i bekonem (Caffe MOYA)|215|16.2|7.6|20.4|245|stacja moya|1
+|Kanapka z pastą jajeczną (Caffe MOYA)|257|7.9|13.8|25.1|247|stacja moya|1
+|Focaccia Americana (Caffe MOYA)|230|8.3|7|29.8|260|stacja moya|1
+|Burger wołowy (Caffe MOYA)|198|14.3|8.6|15.7|315|stacja moya|1
+|Crispy Green Nuggets 6 szt. (MAX Premium Burgers)|296|13|20|15|90||1
+|Burger Rywala Umami Crispy Supreme (MAX Premium Burgers)|296.9|10.7|18.1|22|314||1
+|Burger Rywala Umami Plant Beef (MAX Premium Burgers)|303.1|13.3|18.2|21.4|310||1
+|Burger Rywala Plant Beef (MAX Premium Burgers)|293.2|12.9|16.6|23|315||1
+|My Goodness! Burger (MAX Premium Burgers)|230.2|6.4|10.2|26.7|258.5||1
+|Crispy Supreme Sandwich (MAX Premium Burgers)|298.2|9|18.1|25.3|212.5||1
+|Maxoumi Burger (MAX Premium Burgers)|232.2|8.9|12.5|21|217||1
+|Plant Beef Burger (MAX Premium Burgers)|239.7|9.6|13.5|20.3|252.5||1
+|Salad Wrap Plant Beef (MAX Premium Burgers)|215.7|12.7|15.4|7.5|338||1
+|Burger Rywala Umami (MAX Premium Burgers)|288.9|11.9|19|17|340||1
+|Burger Rywala Umami Bekon (MAX Premium Burgers)|291.8|12.3|19.3|16.5|349||1
+|Burger Rywala Beef and Bacon (MAX Premium Burgers)|281.9|13.8|17.4|17.4|374||1
+|Classic '68 Cheese (MAX Premium Burgers)|239.4|11|14.3|15.8|274.5||1
+|Cheese 'n' Bacon (MAX Premium Burgers)|252.1|10.7|16.9|14.3|293||1
+|Salad Wrap Burger (MAX Premium Burgers)|178.5|8.4|15.2|2.5|278||1
+|Double Frisco (MAX Premium Burgers)|253|12|17|12.3|337||1
+|Double Original (MAX Premium Burgers)|242.2|10.5|16.1|13|335||1
+|Frisco (MAX Premium Burgers)|246.7|10.5|15.3|16.5|242||1
+|Original (MAX Premium Burgers)|231.7|8.5|14.1|17.4|240||1
+|Double Cheeseburger (MAX Premium Burgers)|276|11.7|17.6|16.9|163||1
+|Cheeseburger (MAX Premium Burgers)|277.6|9.8|15.8|23.5|113.5||1
+|Hamburger (MAX Premium Burgers)|271.4|8.8|14.5|25.8|102||1
+|Podwójny Tatarski Cheeseburger (MAX Premium Burgers)|270.7|11.7|17.7|14.9|297||1
+|Tatarski Cheeseburger (MAX Premium Burgers)|266.9|9.6|15.7|20.9|202||1
+|Frisco Cheese (MAX Premium Burgers)|261.1|10.5|16|18.4|212||1
+|Chicken Nuggets 4 szt. (MAX Premium Burgers)|200|11|10|16|80||1
+|Chicken Nuggets 6 szt. (MAX Premium Burgers)|200|11|10|16|120||1
+|Chicken Nuggets 9 szt. (MAX Premium Burgers)|200|11|10|16|180||1
+|Mighty Mozzarella Crispy Chicken (MAX Premium Burgers)|269.9|11.1|14.8|22.1|321||1
+|Grand Chicken Parmesan (MAX Premium Burgers)|237.9|11|12.6|20.3|291.5||1
+|Grand Chicken Sandwich (MAX Premium Burgers)|239.8|10.5|11.4|23.2|253.5||1
+|Grand Chicken Buffalo (MAX Premium Burgers)|200.9|8.4|10.2|18.8|328.5||1
+|Grand Chicken 'n' Bacon (MAX Premium Burgers)|238.1|11|12.6|20.2|292||1
+|Burger Rywala Crispy Chicken (MAX Premium Burgers)|260.8|10.9|13.6|22.9|320||1
+|Crispy Chicken 'n' Cheese (MAX Premium Burgers)|227.5|8.5|11.1|22.6|239.5||1
+|Grilled Chicken Sandwich (MAX Premium Burgers)|198.4|11.4|8.8|18.1|229.5||1
+|Grilled Chicken Buffalo (MAX Premium Burgers)|189.6|10|9.3|16.3|264.5||1
+|Grilled Chicken Parmesan (MAX Premium Burgers)|202.2|11.8|10.4|15.6|267.5||1
+|Chicken Jr (MAX Premium Burgers)|239.2|9|10.6|27|126.5||1
+|Chicken Wings małe (MAX Premium Burgers)|220|15|15|5.9|124.5||1
+|Chicken Wings średnie (MAX Premium Burgers)|220|15|15|5.9|207.5||1
+|Green Kale Caesar Salad (MAX Premium Burgers)|173|8.3|9.7|13.8|425||1
+|Sesame & Ginger Salad (MAX Premium Burgers)|148.1|7.1|6.5|15.6|412||1
+|Shake waniliowy (MAX Premium Burgers)|141.7|3.5|5.5|20|320||1
+|Shake Espresso Caramel (MAX Premium Burgers)|136.8|3.4|5.3|19.5|370||1
+|Shake czekoladowy (MAX Premium Burgers)|186.8|3.5|10.4|22.6|380||1
+|Shake truskawkowy (MAX Premium Burgers)|126.5|3|4.7|18.4|375||1
+|Chocolate Lava Cake (MAX Premium Burgers)|401|6.1|22.3|42.3|70||1
+|Raspberry Pie (MAX Premium Burgers)|266|3.7|14|32|100||1
+|Tatarski Fries średnie (MAX Premium Burgers)|239.1|2.4|12.5|26.8|235||1
+|Cheese Fries średnie (MAX Premium Burgers)|260.8|2.4|15.3|26.3|236||1
+|Mozzarella Sticks 3 szt. (MAX Premium Burgers)|312|13.8|16.6|26.8|66||1
+|Mozzarella Sticks 5 szt. (MAX Premium Burgers)|312|13.8|16.6|26.8|110||1
+|Sweet Potato Fries (MAX Premium Burgers)|345|2.2|15.8|48.3|130||1
+|Crispy Fries małe (MAX Premium Burgers)|313|3.5|12.6|46.1|55||1
+|Crispy Fries średnie (MAX Premium Burgers)|313|3.5|12.6|46.1|125||1
+|Crispy Fries duże (MAX Premium Burgers)|313|3.5|12.6|46.1|165||1
+|Onion Rings 6 szt. (MAX Premium Burgers)|235|2.7|13|26|96||1
+|Chili Cheese 4 szt. (MAX Premium Burgers)|272|9|16|22|80||1
+|Chili Cheese 6 szt. (MAX Premium Burgers)|272|9|16|22|120||1
+|Dip Tatarski (MAX Premium Burgers)|330|0.7|31|13|40||1
+|Cheesy Toast (MAX Premium Burgers)|341.4|9.8|18.3|33.6|77||1
+|Muffin 'n' Egg Cheddar (MAX Premium Burgers)|221.7|9.4|10.5|21.4|131.5||1
+|Muffin 'n' Egg Cheddar & Beef (MAX Premium Burgers)|228.9|10.7|12.6|16.9|169.5||1
+|Breakfast Burger (MAX Premium Burgers)|242.5|10.3|14.3|17.8|153.5||1
+|Morning Wrap Omelette & Beef (MAX Premium Burgers)|181.2|8.1|8.9|17|260||1
+|Morning Wrap Omelette & Bacon (MAX Premium Burgers)|182.4|8.3|8.4|18.6|236||1
+|Kebab w bułce z kurczakiem, bez sosu (Berlin Döner Kebap)|132.9|7.8|2.8|19.4|357|berlin doner kebab|1
+|Kebab w bułce z wołowiną, bez sosu (Berlin Döner Kebap)|164.7|7.5|6.2|20|357|berlin doner kebab|1
+|Fryt Döner z kurczakiem, bez sosu (Berlin Döner Kebap)|215.1|8.3|8|28.3|350|berlin doner kebab|1
+|Fryt Döner z wołowiną, bez sosu (Berlin Döner Kebap)|247.6|7.9|11.5|28.9|350|berlin doner kebab|1
+|Berlin Gemüse w bułce z kurczakiem, bez sosu (Berlin Döner Kebap)|167.7|8.5|4.8|23.5|411|berlin doner kebab|1
+|Berlin Gemüse w bułce z wołowiną, bez sosu (Berlin Döner Kebap)|195.3|8.2|7.8|24|411|berlin doner kebab|1
+|Rollo kebab z kurczakiem, bez sosu (Berlin Döner Kebap)|140|8.5|4.7|17.1|327|berlin doner kebab|1
+|Rollo kebab z wołowiną, bez sosu (Berlin Döner Kebap)|174.6|8.1|8.4|17.7|327|berlin doner kebab|1
+|Fryt Rollo z kurczakiem, bez sosu (Berlin Döner Kebap)|230.1|8.9|10.3|26.8|320|berlin doner kebab|1
+|Fryt Rollo z wołowiną, bez sosu (Berlin Döner Kebap)|265.5|8.6|14.2|27.4|320|berlin doner kebab|1
+|Rollo Berlin Gemüse z kurczakiem, bez sosu (Berlin Döner Kebap)|185.8|9.6|7.5|20.8|330|berlin doner kebab|1
+|Rollo Berlin Gemüse z wołowiną, bez sosu (Berlin Döner Kebap)|220.2|9.2|11.2|21.4|330|berlin doner kebab|1
+|Kebab Box z kurczakiem, bez sosu (Berlin Döner Kebap)|147.6|6.7|8.4|12.5|312|berlin doner kebab|1
+|Kebab Box z wołowiną, bez sosu (Berlin Döner Kebap)|184|6.3|12.3|13.2|312|berlin doner kebab|1
+|Fryt Box z kurczakiem, bez sosu (Berlin Döner Kebap)|201.8|8.1|11.8|17|250|berlin doner kebab|1
+|Fryt Box z wołowiną, bez sosu (Berlin Döner Kebap)|247.2|7.6|16.7|17.8|250|berlin doner kebab|1
+|Kebab na talerzu z kurczakiem, bez sosu (Berlin Döner Kebap)|145|7.2|8.2|11.7|420|berlin doner kebab|1
+|Kebab na talerzu z wołowiną, bez sosu (Berlin Döner Kebap)|185.5|6.8|12.5|12.4|420|berlin doner kebab|1
+|Slim Box z kurczakiem, bez sosu (Berlin Döner Kebap)|66.2|7.5|3.2|2.4|253|berlin doner kebab|1
+|Slim Box z wołowiną, bez sosu (Berlin Döner Kebap)|111.1|7.1|8|3.2|253|berlin doner kebab|1
+|Rollo halloumi, bez sosu (Berlin Döner Kebap)|194.6|9|9.9|18.5|307|berlin doner kebab|1
+|Vegarollo, bez sosu (Berlin Döner Kebap)|123.8|4.2|2.9|21.8|263|berlin doner kebab|1
+|Frytki małe (Berlin Döner Kebap)|243.7|2.1|14.5|28.2|70|berlin doner kebab|1
+|Frytki średnie (Berlin Döner Kebap)|243.7|2.1|14.5|28.2|150|berlin doner kebab|1
+|Frytki duże (Berlin Döner Kebap)|243.7|2.1|14.5|28.2|240|berlin doner kebab|1
+|Krążki cebulowe 5 szt. (Berlin Döner Kebap)|214.6|3.6|9|31.6|70|berlin doner kebab|1
+|Falafel 1 szt. (Berlin Döner Kebap)|380.5|15|17|48.5|40|berlin doner kebab|1
+|Sos czosnkowy (Berlin Döner Kebap)|367.3|1.8|35.8|9.8|80|berlin doner kebab|1
+|Sos ostry (Berlin Döner Kebap)|154.4|1.9|0.5|35.6|80|berlin doner kebab|1
+|Sos łagodny (Berlin Döner Kebap)|303|2|26.9|13.3|80|berlin doner kebab|1
+|Sos jogurtowy (Berlin Döner Kebap)|65.3|4|3.5|4.5|80|berlin doner kebab|1
+|Sos tzatziki (Berlin Döner Kebap)|60.4|3.6|3|4.8|80|berlin doner kebab|1
+|Bagietka czosnkowa, Aryzta (Biedronka wypieki)|273|7.6|6.8|44|||0
+|Bagietka czosnkowa, La Lorraine (Biedronka wypieki)|309|8|8.9|48|||0
+|Bułka z dynią bio (Biedronka wypieki)|329|11|7.6|52|70||1
+|Bułka 100% z mąki żytniej, La Lorraine (Biedronka wypieki)|274|12.5|2.6|47|55||1
+|Bułka 100% z mąki żytniej, Inter Europol (Biedronka wypieki)|263|10|2.6|47|55||1
+|Bułka codzienna (Biedronka wypieki)|272|9|1.9|53|100||1
+|Bułka cztery pory roku (Biedronka wypieki)|261|9|2.4|49|70||1
+|Bułka grahamka, Aryzta (Biedronka wypieki)|247|8.7|2.6|44|70||1
+|Bułka grahamka, La Lorraine (Biedronka wypieki)|262|11|1.5|48|70||1
+|Bułka orkiszowa z ziarnami (Biedronka wypieki)|282|10|5.1|47|60||1
+|Bułka paryska (Biedronka wypieki)|266|9.7|1.1|53|||0
+|Bułka poranna, La Lorraine (Biedronka wypieki)|287|8.9|2.6|55|65||1
+|Bułka poranna, Aryzta (Biedronka wypieki)|254|8.8|0.9|51|65||1
+|Bułka poznańska (Biedronka wypieki)|276|8.7|2.1|54|75||1
+|Bułka razowa z mąki żytniej (Biedronka wypieki)|240|13|4.5|33|80||1
+|Bułka śniadaniowa (Biedronka wypieki)|273|8.8|2.1|53|80||1
+|Bułka śniadaniowa pełnoziarnista (Biedronka wypieki)|261|11.4|1.5|47|73||1
+|Bułka śniadaniowa z ziarnami (Biedronka wypieki)|310|11|6.9|49|80||1
+|Bułka wrocławska z makiem (Biedronka wypieki)|292|9.2|3.5|55|65||1
+|Bułka wysokobiałkowa (Biedronka wypieki)|276|16|8.3|30|80||1
+|Bułka z serem żółtym (Biedronka wypieki)|286|11|5.1|48|70||1
+|Chałka ręcznie zawijana z kruszonką, MK Piekarnia (Biedronka wypieki)|347|7.7|8.5|59|||0
+|Chałka ręcznie zawijana z kruszonką, Piekarnia Kazana (Biedronka wypieki)|329|7.3|8.5|55|||0
+|Chleb całe ziarno (Biedronka wypieki)|334|12|16|34|||0
+|Chleb fitness (Biedronka wypieki)|294|12|6.3|43|||0
+|Chleb graham (Biedronka wypieki)|242|8|1.4|46|||0
+|Chleb multi-ziarno (Biedronka wypieki)|300|10|7.3|46|||0
+|Chleb pasterski ręcznie zawijany (Biedronka wypieki)|260|9.1|1.4|51|||0
+|Chleb rodzinny (Biedronka wypieki)|251|8.2|1|52|||0
+|Chleb słonecznikowy (Biedronka wypieki)|269|8.1|7.1|40|||0
+|Chleb słowiański (Biedronka wypieki)|261|10|1.4|51|||0
+|Chleb śniadaniowy, Oskroba (Biedronka wypieki)|242|7|1|50|||0
+|Chleb śniadaniowy, Piekarnia Halina (Biedronka wypieki)|256|7.6|1.4|52|||0
+|Chleb z suszonymi pomidorami i oliwkami (Biedronka wypieki)|245|8.7|3.2|44|||0
+|Chleb żytni 100% bez dodatku drożdży (Biedronka wypieki)|210|4.2|1.2|43|||0
+|Ciabatta, Inter Europol (Biedronka wypieki)|248|8.5|1.3|49.4|80||1
+|Ciabatta, La Lorraine (Biedronka wypieki)|284|9.1|1.1|58|80||1
+|Ciastko duet truskawkowy, La Lorraine (Biedronka wypieki)|356|5.5|20|38|94||1
+|Ciastko duet truskawkowy, Inter Europol (Biedronka wypieki)|326|6.8|15|39|94||1
+|Ciastko duet z owocami leśnymi (Biedronka wypieki)|283|4.9|13|37|115||1
+|Ciastko z morelą i serem (Biedronka wypieki)|295|7.8|14|34|90||1
+|Ciastko z pomidorami i mozzarellą (Biedronka wypieki)|263|6.9|13.5|27.6|105||1
+|Croissant z nadzieniem orzechowo-kakaowym, Delifrance (Biedronka wypieki)|414|8.5|21.4|45.4|85||1
+|Croissant z nadzieniem orzechowo-kakaowym, Aryzta (Biedronka wypieki)|381|6.3|20|43|85||1
+|Drożdżówka z budyniem (Biedronka wypieki)|343|6.2|12|52|120||1
+|Hot dog z Berlinką i sosem, Frost (Biedronka wypieki)|352|9.6|23.8|24.2|120||1
+|Hot dog z Berlinką i sosem, Oskroba (Biedronka wypieki)|369|9|25|27|120||1
+|Mini pasztecik z pieczarkami i kapustą, Oskroba (Biedronka wypieki)|268|5.4|15|27|40||1
+|Mini pasztecik z pieczarkami i kapustą, Aryzta (Biedronka wypieki)|285|6.1|13|35|40||1
+|Mini pizza z salami (Biedronka wypieki)|272|10.3|9|35.3|130||1
+|Paluch z oliwkami (Biedronka wypieki)|263|7.7|6|43|80||1
+|Pizza z kurczakiem i grillowanymi warzywami (Biedronka wypieki)|248|10.4|5.7|36.3|140||1
+|Przekąska kurczak curry (Biedronka wypieki)|243|8.9|8|32.1|95||1
+|Rogalik croissant, Aryzta (Biedronka wypieki)|415|8.3|21|47|60||1
+|Rogalik croissant, Delifrance (Biedronka wypieki)|425|9.3|24.5|40.5|60||1
+|Rogalik croissant, La Lorraine (Biedronka wypieki)|480|11|26|51|60||1
+|Rogalik croissant, Vandemoortele (Biedronka wypieki)|429|7.6|23.5|45.9|60||1
+|Rożek z jabłkiem, Aryzta (Biedronka wypieki)|352|4|17|45|95||1
+|Rożek z jabłkiem, Bakerman (Biedronka wypieki)|336|4.4|19.4|35.3|95||1
+|Swirl z czekoladą Milka (Biedronka wypieki)|368|7.3|17|45|80||1
+|Tost z szynką i serem (Biedronka wypieki)|259|9.2|9.4|33.4|120||1
+|Turecki börek ze szpinakiem i serem (Biedronka wypieki)|287|6.2|16|28|75||1
+|Warkocz klonowy (Biedronka wypieki)|484|4.8|30.6|47.1|86||1
+|Zapiekanka z pieczarkami, serem, ketchupem i szynką (Biedronka wypieki)|287|10.2|14.6|27.1|150||1
+|Zapiekanka z warzywami grillowanymi, sosem i serem (Biedronka wypieki)|282|9.6|14|27.1|100||1
 80177173|Nutella (Ferrero)|539|6.3|30.9|57.5|15
 20005733|Orzechy włoskie, łuskane (Alesto)|712|15.5|69.1|3.7|30
 20724696|Migdały łuskane (Alesto)|621|24.5|53.3|4.8|30

@@ -137,8 +137,8 @@ const fresh=el=>{const q=el.getBoundingClientRect();return performance.now()-shu
 const close=()=>{if($('#shade').classList.contains('on'))gone();stopScan();PLY.stop();swapItem=null;parItem=null;ety=null;$('#shade').classList.remove('on');$('#v').inert=false;$('#sheet').innerHTML='';$('#sheet').className='';kbSpr()}; // inert: strzałka nad klawiaturą nie wejdzie w pole serii schowane pod arkuszem
 
 /* ---------- widoki ---------- */
-// Na dziś w tytule leży niewidoczne pole daty, więc stuknięcie otwiera kalendarz telefonu; w innym dniu stuknięcie w tytuł wraca do dziś.
-function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="tab" data-t="postep">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Dziś</button>'}${zeb()}</div>`}
+// Stuknięcie daty otwiera Kalendarz; w innym dniu obok stoi „Dziś”.
+function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="kal">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Dziś</button>'}${zeb()}</div>`}
 const gf=g=>String(g<10?r1(g):r(g)).replace('.',','),gst=g=>g<=20?1:g<=60?5:10, // krok gramów: orzechy i oliwa drobniej, mięso i ryż po 10
   gsl=g=>[100,50,25,10,5,2,1].find(x=>x<=g/4)||1; // na liście dnia grubiej: najwyżej ćwierć porcji, zawsze okrągło. Ze 180 na 275 g to 4 skoki zamiast 10, a dokładne gramy są pod stuknięciem
 const itm=id=>day(cur).items.find(i=>i.id===id);
@@ -168,7 +168,7 @@ function dodatek(gotowe){ // pierwsza z tych rzeczy, które dziś mają sens; re
   if(zkTrwa()){const L=zkWid(),n=L.filter(x=>x.ok).length;return{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"',`Lista zakupów · ${n} z ${L.length}`)}}
   if(gotowe&&kopiaT())return{k:'kopia',n:'Kopia',c:()=>dkBtn('data-a="backup"','Zapisz kopię wpisów',dkX('data-a="nagLater"','Później'))};
   if((gotowe||new Date().getHours()>=14)&&celStan().z)return{k:'cel',n:'Cel',c:()=>dkBtn('data-a="celP"',celPyt(celStan()))};
-  if(gotowe&&revNow())return{k:'cel',n:'Cel',c:()=>dkBtn('data-a="tab" data-t="postep"','Zobacz przegląd celu')};
+  if(gotowe&&revNow())return{k:'cel',n:'Cel',c:()=>dkBtn('data-a="kal"','Zobacz przegląd celu')};
   return(gotowe||new Date().getHours()>=14||dkS==='zak')&&zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"','Ułóż listę zakupów')}:null}
 function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(np<0),W=dz&&!nieWazy(),h=new Date().getHours();
   const Q=[...(D?[D]:[]),...(W?[{k:'waga',n:'Waga',c:wagaP}]:[]),...MEALS.map((n,m)=>({k:'m'+m,n,c:()=>posilekP(m)}))];
@@ -352,14 +352,12 @@ function revCard(v){if(!v)return'';
     :trendTxt(v)+` Proponujemy ${v.to} zamiast ${v.from} kcal.${(v.np.notes||[]).includes('podloga')?' '+TXT.dolna:''}`;
   return`<div class="sec"><div class="sh"><h2>Przegląd celu</h2></div><div class="card nag"><p class="cap" style="padding:0">${t}</p><div class="btns">${v.kind==='wzrost'?'<button class="btn sec2" data-a="setGoal">Podaj wzrost</button>':v.kind==='propozycja'?'<button class="btn sec2" data-a="revOk">Przyjmij</button><button class="btn sec2" data-a="revWait">Poczekaj 4 tygodnie</button>':'<button class="btn sec2" data-a="revWait">OK</button>'}</div></div></div>`}
 const wykW=()=>line(yr(wagi().slice(-60).map(k=>({x:dshort(k),y:S.days[k].weight,k}))),v=>d1(v));
-function vPostep(){ // Kalendarz: stuknięcie daty na górze Diety
-  const L=wagi(),w=L.length&&S.days[L[L.length-1]].weight,o=L.length>1&&w-S.days[L.slice(-60)[0]].weight;
-  return`<div class="band plain"><div class="bar"><h1 style="text-align:left;padding-left:4px">Kalendarz</h1>${zeb()}</div></div>`+revCard(revNow())+
-    regular()+`<div class="sec" style="margin-top:12px"><label class="btn sec2 wide inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label></div>`+
-    `<div class="sec"><div class="sh"><h2>Waga</h2><span>${w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''}</span></div>${w?`<button class="card wykB" data-a="wagaA" aria-label="Waga: wykres i zapis">${wykW()||'<span class="empty">Zapisz wagę w drugim dniu, a zobaczysz wykres.</span>'}</button>`:'<button class="btn sec2 wide" data-a="wagaA">Zapisz wagę</button>'}</div>`}
+const wagaZm=()=>{const L=wagi(),w=lastW(),o=L.length>1?w-S.days[L.slice(-60)[0]].weight:0;return w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''};
+const kalS=()=>sheet('Kalendarz',revCard(revNow())+regular()+ // pod datą na górze Diety; dni otwierają się stuknięciem
+  `<div class="btns"><label class="btn sec2 inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label><button class="btn sec2" data-a="wagaA">${lastW()?'Waga '+wagaZm():'Zapisz wagę'}</button></div>`,'',null,'kal');
 function render(){
-  whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():tab==='trening'?vTrening():vPostep();
-  $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]||tab==='postep'&&t[0]==='dieta'}">${t[2]}${t[1]}</button>`).join('');
+  whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():vTrening();
+  $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');
   tick();upBar();PLY.paint($('#v'));
 }
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
@@ -442,7 +440,7 @@ const NWG={
   ruchomy(){trSel=null;klI=null;tab='trening';render();scrollTo(0,0);if($('.klk')){klI=0;klRys();return'#v .klk.on'}return'#v .plk'},
   plyty(){tab='trening';render();if(wsorted().some(w=>w.end&&!w.kind))A.histAll({v:'p'});return'#sheet .alb'},
   sila(){trSel=null;tab='trening';render();return'#v .pg'},
-  liczby(){tab='postep';render();A.wagaA();return'#sheet .nbv'},
+  liczby(){tab='dieta';cur=today();render();A.wagaA();return'#sheet .nbv'},
   sedzia(){if(!S.settings.sedz){S.settings.sedz=1;put('settings','main');toast('Sędzia włączony. W treningu: ⋯ przy ćwiczeniu')}return NWG.kciuk()}, // to jedyny włącznik: dopóki nikt nie sprawdził go na prawdziwych seriach, sam się nie pokazuje
   historia(){SET.dane();return'#sheet [data-a=hsNew]'},
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
@@ -1037,7 +1035,8 @@ const A={
   kupAll(){kupAll=1;flist()},
   kupDel(){const k=kid(pick.f.name),x=S.bought[k];if(!x)return;S.bought[k]={...x,off:1};put('bought',k);A.add({m:addMeal});toast('Usunięto z kupionych: '+x.name,()=>{S.bought[k]=x;put('bought',k);if($('#fl'))flist()})},
   dkSel(d){dkS=d.k;dkI=/^m/.test(d.k)?ileM(+d.k[1]):0;render()},
-  idz(d){cur=d.k;$('#toast').classList.remove('on');dkS=null;tab='dieta';render();scrollTo(0,0)},
+  kal(){kalS()},
+  idz(d){close();cur=d.k;$('#toast').classList.remove('on');dkS=null;tab='dieta';render();scrollTo(0,0)},
   tab(d){if(tab!==d.t){trSel=null;dkS=null;$('#toast').classList.remove('on')}else if(d.t==='dieta'&&cur!==today())cur=today();tab=d.t;render();scrollTo(0,0)},
   day(d){dkS=null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()},
   close,
@@ -1399,8 +1398,8 @@ const A={
   propNie(){close();S.settings.propNie=1;put('settings','main');render()},
   celP(){const c=celStan();if(c.z)celPS(c)},
   poczOk(d){close();const c=celStan(),pr=S.settings.prof;if(!pr)return;if(+d.v&&c.np)celNp(c.np,c.k);else{delete pr.pocz;put('settings','main');render()}},
-  revOk(){const v=revNow();if(!v||v.kind!=='propozycja')return render();celNp(v.np,v.k)},
-  revWait(){const pr=S.settings.prof;if(!pr)return;pr.next=shift(today(),28);put('settings','main');render()},
+  revOk(){close();const v=revNow();if(!v||v.kind!=='propozycja')return render();celNp(v.np,v.k)},
+  revWait(){close();const pr=S.settings.prof;if(!pr)return;pr.next=shift(today(),28);put('settings','main');render()},
   saveS(){const o={},el=id=>$('#'+id);let k=0;
     if(goalBad())return;
     if(el('sk')){k=num(el('sk').value);if(k>0&&k<800)return toast(TXT.k800);

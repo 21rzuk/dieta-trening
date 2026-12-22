@@ -75,9 +75,9 @@ export const ld=n=>BWX.test(n)?(bw()||null):0; // null: ćwiczenie z masą ciał
 export const BAR=wz(/sztang|OHP|martwy ciąg|hip thrust/i),NOBAR=wz(/T-sztang|łaman|\bEZ\b|[Uu]ginanie/); // uginanie: zwykle stałe sztangielki albo łamana
 export const PLATES=[25,20,15,10,5,2.5,1.25];
 export const plates=x=>{const o=[];for(const p of PLATES)while(x>=p-1e-9){o.push(p);x-=p}return x>1e-6?'':o.map(kg).join(' + ')}; // krążki na jedną stronę, od największych
-export function warm(n,w){ // tekst pod ćwiczeniem: rozgrzewka (50%, 70%, 85% w dół do 2,5 kg) i ciężar na stronę gryfu z krążkami; '' gdy nie dotyczy
+export function warm(n,w,juz){ // tekst pod ćwiczeniem: rozgrzewka (50%, 70%, 85% w dół do 2,5 kg) i ciężar na stronę gryfu z krążkami; '' gdy nie dotyczy; juz: seria robocza już była, więc bez rozgrzewki
   if(!(w>20)||!BAR.test(n)||NOBAR.test(n))return'';
-  const sd=(w-20)/2,pp=plates(sd),side='Per side of the bar: '+kg(sd)+'\u00a0kg'+(pp&&pp!==kg(sd)?' ('+pp.replace(/ /g,'\u00a0')+')':'')+'.';if(!MAIN.test(n)||w<40)return side;
+  const sd=(w-20)/2,pp=plates(sd),side='Per side of the bar: '+kg(sd)+'\u00a0kg'+(pp&&pp!==kg(sd)?' ('+pp.replace(/ /g,'\u00a0')+')':'')+'.';if(juz||!MAIN.test(n)||w<40)return side;
   const L=[['empty bar',10]];let p=20;for(const[f,rp]of[[.5,5],[.7,3],[.85,2]]){const x=fl(w*f,2.5);if(x>p&&x<w){L.push([kg(x),rp]);p=x}}
   return'Warm-up: '+L.map(([a,b])=>a+'\u00a0×\u00a0'+b).join(', ')+'. '+side}
 /* Cel klocka z planu. Ciężar ustawiony ręką (kg) obowiązuje na najbliższy raz: kd to data ostatniego treningu z tym ćwiczeniem w chwili zmiany,

@@ -1807,7 +1807,19 @@
   "Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Bez Szlifu wystarczy zwykły aparat.": "The other person taps “+ Add”, “Scan”, “Barcode” and points the camera at this code. Without Szlif, the regular camera app is enough.",
   "Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Potem ustawia swoją porcję.": "The other person taps “+ Add”, “Scan”, “Barcode” and points the camera at this code. Then they set their own portion.",
   "Skopiowane. Otwórz Szlif z ikony, stuknij „+ Dodaj”, „Skanuj” i wklej link tam, gdzie wpisuje się cyfry.": "Copied. Open Szlif from its icon, tap “+ Add”, “Scan” and paste the link where you type the digits.",
-  "zeskanuj kod, który ktoś Ci pokazuje": "scan the code someone is showing you"
+  "zeskanuj kod, który ktoś Ci pokazuje": "scan the code someone is showing you",
+  "Seria {0}: {1}{2}{3}": "Set {0}: {1}{2}{3}",
+  "kg ×": "kg ×",
+  ", zrobiona": ", done",
+  "{0} z {1}": "{0} of {1}",
+  "{0}, opcje": "{0}, options",
+  "Ostatnio": "Last time",
+  "Jeszcze jedna seria": "One more set",
+  "Pomyłka? Stuknij zapisaną serię.": "Wrong number? Tap the saved set.",
+  "· {0} z {1}": "· {0} of {1}",
+  "Poprawiasz serię": "Editing set",
+  "Całe ćwiczenie zrobione": "Whole exercise done",
+  "{0}całe": "{0}all"
  },
  "bez": [
   "Good Lood",
@@ -2904,7 +2916,14 @@
   "#sheet [data-a=podPos]",
   "#qrc",
   "#sheet [data-a=podSkan]",
-  "#sheet [data-a=podaj]"
+  "#sheet [data-a=podaj]",
+  "ok",
+  "aria-current=\"true\"",
+  "fit.popr",
+  ".sk[data-e=\"{0}\"][data-s=\"{1}\"]",
+  "[data-p=w]",
+  "[data-p=r]",
+  ".ex.on"
  ],
  "porcje": {
   "szklanka": "cup",

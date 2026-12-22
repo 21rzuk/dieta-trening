@@ -54,11 +54,11 @@ test(async()=>{const a=await open();await a.tap('[data-a=add]');await a.tap('[da
 
 test(async()=>{const a=await open(),p=a.p,W='input[data-f=w][data-e="0"][data-s="0"]',R='input[data-f=r][data-e="0"][data-s="0"]',K='[data-a=tick][data-e="0"][data-s="0"]',s0=async()=>Object.values((await a.S()).workouts).find(w=>!w.end).ex[0].sets[0]; // seria w treningu
   await a.go('trening');await a.tap('[data-a=start][data-id=a],[data-a=startT][data-id=a]');const x=[];
-  for(const[s,v,n,good]of[[W,'-5','ciężar','80'],['input[data-f=r][data-e="0"][data-s="1"]','5000','powtórzenia','8']]){await a.set(s,v);await a.tap('[data-a=tickAll][data-e="0"]');await p.waitForTimeout(60);const t=await a.toast(),w=Object.values((await a.S()).workouts).find(w=>!w.end);if(w.ex[0].sets.some(s=>s.done)||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
+  for(const[s,v,n,good]of[[W,'-5','ciężar','80'],['input[data-f=r][data-e="0"][data-s="1"]','5000','powtórzenia','8']]){if(s!==W)await a.tap('.sk[data-e="0"][data-s="1"]');await a.set(s,v);await a.tap('[data-a=tickAll][data-e="0"]');await p.waitForTimeout(60);const t=await a.toast(),w=Object.values((await a.S()).workouts).find(w=>!w.end);if(w.ex[0].sets.some(s=>s.done)||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
   ok(!x.length,'całe ćwiczenie jednym stuknięciem: zła liczba w jednej serii i nic się nie zapisuje '+x);
-  await p.waitForTimeout(350); // inny przycisk w tym samym miejscu ekranu działa dopiero po chwili
+  await a.tap('.sk[data-e="0"][data-s="0"]');await p.waitForTimeout(350); // inny przycisk w tym samym miejscu ekranu działa dopiero po chwili
   for(const[s,v,n]of[[W,'-5','ciężar'],[W,'99999','ciężar'],[W,'1,2,3','ciężar'],[R,'5000','powtórzenia'],[R,'-8','powtórzenia']]){const good=s===W?'80':'8';await a.set(s,v);await a.tap(K);await p.waitForTimeout(60);const t=await a.toast();if((await s0()).done||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
-  ok(!x.length,'seria: złe kilogramy i powtórzenia nie dają się odhaczyć '+x);await a.set(W,'82,5');await a.tap(K);await p.waitForTimeout(60);let s=await s0();ok(s.done&&s.w==='82.5'&&!await a.bad(),'dobra seria się odhacza');
+  ok(!x.length,'seria: złe kilogramy i powtórzenia nie dają się odhaczyć '+x);await a.set(W,'82,5');await a.tap(K);await p.waitForTimeout(60);let s=await s0();await a.tap('.sk[data-e="0"][data-s="0"]');ok(s.done&&s.w==='82.5'&&!await a.bad(),'dobra seria się odhacza');
   await a.set(W,'85');await a.set(W,'99999');s=await s0();ok(s.w==='85'&&await p.inputValue(W)==='85'&&(await a.toast()).includes('ciężar'),'zrobiona seria: po złej liczbie wraca ostatnia dobra ('+s.w+')');
   await a.set(R,'abc');s=await s0();ok(String(s.r)==='8'&&s.done,'zrobiona seria: litery w powtórzeniach też nie zostają');await a.ctx.close()});
 
@@ -91,9 +91,8 @@ const wToku=async a=>{await a.go('trening');await a.tap('[data-a=start][data-id=
 for(const czesc of[
   [['Bez zmian',,,'[data-a=wSame]','0,81.5,0,0,'],['basen',JSON.stringify({...SEED,routines:{},workouts:BASEN}),,'[data-a=cQuick]','0,0,7,0,'],['jak wczoraj',,,'[data-a=tpl]','1,0,0,0,'],['+ z listy',,dodaj(),'#fl [data-a=quick]','1,0,0,0,dodaj do: śniadanie']],
   [['+ z szukania',,dodaj('ser'),'#fl [data-a=quick]','1,0,0,0,dodaj do: śniadanie'],['× w zdaniu',,dodaj('jajko, banan, skyr i ryż'),'[data-a=zdDel]',a=>a.p.locator('[data-a=zdDel]').count(),3],['usuń z planu',,plan,'[data-a=klDel]',async a=>(await a.S()).routines.a.ex.length,4],['ćwiczenie z listy',,async a=>{await a.go('trening');await a.tap('[data-a=klAdd]')},'#xl [data-a=klPick]',async a=>(await a.S()).routines.a.ex.length,6]],
-  [...[0,3,6].map(n=>[`gramy ${n+1}. produktu`,NA9,,`#v pas-n[data-id=n${n}]`,async a=>{await a.p.waitForTimeout(500);return await ile(a)+' '+await a.p.inputValue('#g')+' g'},'9,0,0,0,zmień porcję 100 g']),
-    ['+ seria',,wToku,'[data-a=setAdd]',serie,'0000']],
-  [['ptaszek 1. serii',,wToku,'[data-a=tick][data-e="0"][data-s="0"]',serie,'100'],['ptaszek 2. serii',,wToku,'[data-a=tick][data-e="0"][data-s="1"]',serie,'010'],
+  [...[0,3,6].map(n=>[`gramy ${n+1}. produktu`,NA9,,`#v pas-n[data-id=n${n}]`,async a=>{await a.p.waitForTimeout(500);return await ile(a)+' '+await a.p.inputValue('#g')+' g'},'9,0,0,0,zmień porcję 100 g'])],
+  [['ptaszek 1. serii',,wToku,'[data-a=tick][data-e="0"][data-s="0"]',serie,'100'],['ptaszek 2. serii',,async a=>{await wToku(a);await a.tap('.sk[data-e="0"][data-s="1"]')},'[data-a=tick][data-e="0"][data-s="1"]',serie,'010'],
     ['gwiazdka',,async a=>{await dodaj()(a);await a.tap('#fl [data-a=pick]')},'[data-a=fav]',async a=>Object.values((await a.S()).favs||{}).filter(f=>!f.off).length,1]]])
 test(async()=>{const x=[],juz=[];for(const[n,raw,przed,sel,ma,ma2]of czesc){const a=await open(raw,[390,844]);if(przed)await przed(a);await a.p.waitForTimeout(350);const pod=await razy2(a,sel),f=typeof ma==='function',jest=f?await ma(a):await ile(a);juz.push(`${n} (${pod||'nic'})`);
     if(jest!==(f?ma2:ma))x.push(`${n}: jest ${jest}, ma być ${f?ma2:ma}, pod palcem „${pod}”`);await a.ctx.close()}

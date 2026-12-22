@@ -148,7 +148,7 @@ else (async()=>{
   const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else for(const x of e.co)mapa.get(k).co.add(x)};
   if(!arg('url',''))for(const[f,e]of pliki(folder,arg('start','')))await zglos(null,{id:'pliki'},'bez-internetu','Pliki',f,`${f}: ${e}`,[]);
   await Promise.all([
-    robi('ekrany')||robi('pola')?(async()=>{const juz=new Map(),T=arg('osoba','').split(',').filter(Boolean),z=id=>!T.length||T.includes(id);if(z('wszystko'))dolacz(await E.zwiedzaj(kto('wszystko'),{juz}));
+    robi('ekrany')||robi('pola')?(async()=>{const juz=new Map(),T=arg('osoba',robi('ekrany')?'':'wszystko').split(',').filter(Boolean),z=id=>!T.length||T.includes(id);if(z('wszystko'))dolacz(await E.zwiedzaj(kto('wszystko'),{juz}));
       await Promise.all(O.filter(o=>o.id!=='wszystko'&&(o.tylko==='ekrany'||T.length||/^(nowa|balagan)$/.test(o.id))&&z(o.id)).map(async o=>dolacz(await E.zwiedzaj(o,{juz:new Map([...juz].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}]))}))));if(robi('pola'))await E.pomylki()})():0,
     robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('zapis')?uszkodzone():0,
     ...(robi('losowo')?O.filter(o=>!o.tylko).map(klikaj):[])]);

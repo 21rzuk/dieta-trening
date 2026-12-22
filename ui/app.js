@@ -10,7 +10,7 @@ import {cofnijNauke,ucz} from '../core/nauka.js?v=1.40.0';
 import {pierwszy} from '../core/pierwszy.js?v=1.40.0';
 import {DRUGI,INNY,naDrugi,wJezyku} from '../core/jezyk.js?v=1.40.0';
 import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.40.0';
-import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.40.0';
+import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.40.0';
 import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from '../core/paragon.js?v=1.40.0';
 import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.40.0';
 import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.40.0';
@@ -345,12 +345,13 @@ function celStan(){const g=S.settings,pr=g.prof||{},y=new Date().getFullYear();
 const celPyt=c=>c.np?`Cel ${c.np.kcal} zamiast ${S.settings.kcal}?`:`Jesz średnio ${r(c.z.sr/10)*10} kcal`,celPS=c=>sheet('Cel z Twoich wpisów',`<p>Jesz średnio ${r(c.z.sr/10)*10} kcal. ${c.np?celPyt(c):'Co dalej?'}</p><div class="btns" style="margin-top:14px">${c.np?'<button class="btn sec2" data-a="poczOk" data-v="0">Zostaw</button><button class="btn" data-a="poczOk" data-v="1">Zmień</button>':OBG.map(([k,t])=>`<button class="btn sec2" data-a="cel" data-g="${k}">${t}</button>`).join('')}</div>${c.np?'':'<button class="btn ghost wide" data-a="propNie">Bez celu</button>'}`);
 const kgw=x=>d1(Math.abs(x))+'\u00a0kg';
 const trendTxt=v=>{const a=v.slopeKgWk,pl=v.plannedKgWk,dir=Math.abs(a)<0.05?'stoi w miejscu':(a<0?'spada o ':'rośnie o ')+kgw(a)+' tygodniowo';
+  if(pl?Math.abs(a-pl)<=.1:Math.abs(a)<.05)return`Twoja waga ${dir}, zgodnie z planem.`;
   return`Twoja waga ${dir}, a plan zakłada ${pl?(pl<0?'spadek o ':'wzrost o ')+kgw(pl)+' tygodniowo':'utrzymanie wagi'}.`};
 function revCard(v){if(!v)return'';
   const t=v.kind==='wzrost'?`Ważysz już ${d1(v.w)}\u00a0kg. Podaj wzrost, a policzymy, czy dalej chudnąć.`:v.kind==='woda'?'Waga w ostatnich tygodniach skacze bardziej, niż pozwala tłuszcz: to woda, sól albo glikogen. Cel zostaje, sprawdzimy go za 4 tygodnie.'
     :v.kind==='info'?trendTxt(v)+' Wpisuj posiłki przez 4 tygodnie, a aplikacja dopasuje cel do Twoich liczb.'
-    :v.kind==='bezzmian'?trendTxt(v)+(v.low?` Cel ${S.settings.kcal} kcal zostaje. ${TXT.dolna}`:` Cel ${S.settings.kcal} kcal pasuje, zostaje bez zmian.`)
-    :trendTxt(v)+` Proponujemy ${v.to} zamiast ${v.from} kcal.${(v.np.notes||[]).includes('podloga')?' '+TXT.dolna:''}`;
+    :v.kind==='bezzmian'?trendTxt(v)+(v.low?` Cel ${S.settings.kcal} kcal zostaje. ${TXT.dolna}`:powod(v,S.settings.kcal)||` Cel ${S.settings.kcal} kcal pasuje, zostaje bez zmian.`)
+    :trendTxt(v)+(powod(v)||` Proponujemy ${v.to} zamiast ${v.from} kcal.`)+((v.np.notes||[]).includes('podloga')?' '+TXT.dolna:'');
   return`<div class="sec"><div class="sh"><h2>Przegląd celu</h2></div><div class="card nag"><p class="cap" style="padding:0">${t}</p><div class="btns">${v.kind==='wzrost'?'<button class="btn sec2" data-a="cel">Podaj wzrost</button>':v.kind==='propozycja'?'<button class="btn sec2" data-a="revOk">Przyjmij</button><button class="btn sec2" data-a="revWait">Poczekaj 4 tygodnie</button>':'<button class="btn sec2" data-a="revWait">OK</button>'}</div></div></div>`}
 const wykW=()=>line(yr(wagi().slice(-60).map(k=>({x:dshort(k),y:S.days[k].weight,k}))),v=>d1(v));
 const wagaZm=()=>{const L=wagi(),w=lastW(),o=L.length>1?w-S.days[L.slice(-60)[0]].weight:0;return w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''};

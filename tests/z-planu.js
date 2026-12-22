@@ -21,7 +21,7 @@ await tap('#nav [data-t=trening]');await start();
 // część odhaczona: ławka cała, z podciągania jedna seria
 await tap('[data-a=tickAll]');await tap('.set.nx [data-a=tick]');ok(ile(await nowy())==='111 100 000 000','ławka odhaczona cała, z podciągania jedna seria');
 await tap('[data-a=finish]');let t=await arkusz(),w=await nowy();ok(ile(w)==='111 1'&&!!w.end,'Zakończ zapisuje tylko odhaczone serie, jak dotąd');
-ok(/DOPISZ 5 SERII JAK W PLANIE/i.test(t)&&t.includes('Podciąganie, Biceps hantlami')&&!t.includes('Hip thrust'),'arkusz mówi, ile serii i z czego dopisze; hip thrust bez ciężaru odpada');
+ok(/Nieodhaczone: 5 serii\s+Podciąganie, Biceps hantlami\s+DOPISZ 5/i.test(t)&&!t.includes('Hip thrust')&&await p.locator('[data-a=zPlanu]').getAttribute('aria-label')==='Dopisz 5 serii jak w planie'&&await p.locator('#sheet .btn.ghost[data-a=zPlanu]').count()===1,'arkusz mówi, ile serii i z czego dopisze; hip thrust bez ciężaru odpada');
 await p.screenshot({path:__dirname+'/zrzuty/z-planu.png'});
 await tap('[data-a=zPlanu]');t=await arkusz();w=await nowy();ok(ile(w)==='111 1pp ppp'&&w.ex.map(e=>e.name).join()===[B,P,H].join()&&!w.ex[1].sets[1].t,'jedno stuknięcie: reszta w historii, w swojej kolejności, bez zmyślonej godziny ('+ile(w)+')');
 ok(t.includes('Dopisane z planu: 5 serii')&&t.includes('Nie podnoszą celu')&&!await jest('[data-a=zPlanu]')&&/\b9\s+SERII/i.test(t),'podsumowanie liczy 9 serii i mówi, które są z planu');

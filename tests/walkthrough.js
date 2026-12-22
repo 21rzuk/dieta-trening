@@ -210,6 +210,7 @@ ok(await p.locator('#rest.end').isVisible()&&(await p.locator('#restl').textCont
 const exN=await p.locator('.ex,.exz').count(),alt=p.locator('#sheet [data-a=exQuick]',{hasText:'Wyciskanie hantli na ławce'});
 await p.locator('[data-a=exMenu][data-e="0"]').click();await tap('[data-a=exSwap]');ok(await alt.count()===1,'zamiana ćwiczenia: podpowiedzi podobnych ćwiczeń');await shot('12c-swap');
 await alt.click();await p.waitForTimeout(200);ok(await p.locator('.ex,.exz').count()===exN+1&&await p.locator('.exn span').textContent()==='Wyciskanie hantli na ławce'&&nb(await p.locator('.exz').first().locator('small').textContent())==='105 × 5'&&(await p.locator('.sk [data-p=r]').allTextContents()).join()==='5,5,5','zamiana w trakcie ćwiczenia: zrobiona seria zostaje, 3 pozostałe przechodzą na nowe z tym samym zakresem');
+ok(await p.locator('.set.nx').getAttribute('data-e')==='1'&&await p.locator('.set.nx').getAttribute('data-s')==='0','na dole od razu pierwsza seria nowego ćwiczenia');
 await tap('#toast button');await p.waitForTimeout(200);ok(await p.locator('.ex,.exz').count()===exN&&await p.locator('.sk').count()===4,'Cofnij przywraca ćwiczenie sprzed zamiany');
 // po ostatniej serii ćwiczenia otwiera się następne
 for(const i of [1,2,3]){await p.waitForTimeout(650);await tap(`[data-a=tick][data-e="0"][data-s="${i}"]`)}await p.waitForTimeout(900); // ptaszek na dole stoi w miejscu: przez 0,6 s drugie stuknięcie nic nie robi

@@ -20,7 +20,7 @@ const mk=async(time)=>{const ctx=await b.newContext({viewport:{width:390,height:
   await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({updated:D(0),sources:[],items:[{s:'Lidl',n:'Filet z piersi kurczaka',cat:'mięso',pr:12.99,u:'kg',g:1000,off:47,from:D(0),to:D(3),m:[110,23,1.5,0],k:['piers z kurcz']}]})}));
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
   return{ctx,p}};
-const helpers=p=>({tap:s=>p.locator(s).first().click(),title:async()=>nbs(await p.locator('#sheet .top h2').first().textContent()).toLowerCase(),
+const helpers=p=>({tap:require('./stuk')(p),title:async()=>nbs(await p.locator('#sheet .top h2').first().textContent()).toLowerCase(),
   open:()=>p.evaluate(()=>document.getElementById('shade').classList.contains('on')),sheet:async()=>nbs(await p.locator('#sheet').textContent()),
   st:()=>p.evaluate(()=>JSON.parse(localStorage.getItem('fit.v1')||'null')),shot:n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`})});
 const Y=new Date().getFullYear(),dk=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -125,7 +125,7 @@ await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);ok(!nbs(awa
 await tap('[data-a=tab][data-t=dieta]');await p.waitForTimeout(150);
 await p.waitForTimeout(400);ok(await p.locator('.sec h2',{hasText:'Promocje'}).count()===0,'nowa osoba: bez karty promocji w Diecie');
 await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);
-ok(await p.locator('#sheet [data-a=ai]').count()===0&&await p.locator('#sheet [data-a=scan]').count()===1,'Dodaj: tylko „Skanuj kod”, bez „Zdjęcie lub opis”');
+ok(await p.locator('#sheet [data-a=ai]').count()===0&&await p.locator('#sheet [data-a=skan]').count()===1,'Dodaj: tylko „Skanuj kod lub paragon”, bez „Zdjęcie lub opis”');
 await shot('64-dodaj-bez-ai');await tap('#sheet [data-a=close]');
 await tap('[data-a=settings]');await p.waitForTimeout(150);
 const m=await sheet();ok(['Dieta','Trening','Dane','O aplikacji'].every(x=>m.includes(x))&&await p.locator('#sheet [data-a=settings][data-s]').count()===4,'Ustawienia: cztery sekcje');

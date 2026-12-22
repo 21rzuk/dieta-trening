@@ -9,8 +9,8 @@ const FONTS = ['anton-latin-400', 'anton-latin-ext-400',
   ...[600, 700].flatMap(w => ['barlow-condensed-latin-' + w, 'barlow-condensed-latin-ext-' + w])].map(f => 'fonts/' + f + '-normal.woff2');
 // kod aplikacji w modułach ES; numer wersji w adresie (ten sam co VER i ?v= w importach, zmienia go tools/wersja.js),
 // więc po aktualizacji strona nigdy nie składa nowych plików ze starymi
-const V = '1.22.2';
-const MODS = ['ui/app.js', 'core/util.js', 'core/state.js', 'core/jezyk.js', 'core/foods.js', 'core/podstawowe.js', 'core/dania.js', 'core/trening.js', 'core/ai.js', 'core/cele.js', 'platform/store.js'];
+const V = '1.25.0';
+const MODS = ['ui/app.js', 'ui/albumy.js', 'ui/okladki.js', 'ui/tasma.js', 'core/plyty.js', 'core/util.js', 'core/state.js', 'core/jezyk.js', 'core/foods.js', 'core/podstawowe.js', 'core/dania.js', 'core/trening.js', 'core/ai.js', 'core/cele.js', 'core/paragon.js', 'core/zdanie.js', 'ui/pas.js', 'platform/store.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js'];
 const REST = ['manifest.webmanifest', 'polityka.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm', ...FONTS];
 const mine = html => html.includes('ui/app.js?v=' + V); // strona z tej samej wersji co ten plik
@@ -61,9 +61,10 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
       if (res.ok) {
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.keys().then(ks => Promise.all(ks.filter(k => {
+        const zapis = caches.open(CACHE).then(c => c.keys().then(ks => Promise.all(ks.filter(k => {
           const u = new URL(k.url); return u.pathname === url.pathname && u.search !== url.search;
-        }).map(k => c.delete(k)))).then(() => c.put(req, copy)));
+        }).map(k => c.delete(k)))).then(() => c.put(req, copy))).catch(() => {});
+        try { e.waitUntil(zapis); } catch (x) {} // duże pliki czytnika paragonów: worker nie może zasnąć przed końcem zapisu
       }
       return res;
     })));

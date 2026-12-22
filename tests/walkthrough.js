@@ -45,7 +45,7 @@ const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|ERR_INTERNET_DISCONNECTED|status of 503/.test(m.text()))errs.push('CONSOLE '+m.text())});
 await p.goto(URL0);await p.waitForTimeout(500);
 const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
-const tap=s=>p.locator(s).first().click();
+const tap=require('./stuk')(p);
 const items=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']).days);
 await shot('01-empty');
 // 1. produkt z wbudowanej bazy
@@ -56,10 +56,10 @@ await tap('#sheet [data-a=close]');
 await tap('[data-a=add][data-m="3"]');await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=4,null,{timeout:15000});
 ok(/Open Food Facts/.test(await p.locator('#on').innerText()),'duża baza produktów w telefonie podpowiada produkty ze sklepów');await shot('02-search');await tap('[data-a=online]');await p.waitForSelector('[data-o]');await shot('03-online');
 ok(await p.locator('[data-o]').count()===2,'online: 2 produkty z wartościami, 1 odrzucony');
-await p.locator('[data-o]').first().click();ok((await p.inputValue('#g'))==='150','online: porcja z bazy 150 g');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
+await tap('[data-o]');ok((await p.inputValue('#g'))==='150','online: porcja z bazy 150 g');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
 await tap('[data-a=add][data-m="3"]');await p.fill('#q','blokada');await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).replace(/\u00a0/g,' ').includes('ogranicza'),'online: odmowa serwera pokazana wprost');await tap('[data-a=close]');
 // 3. skaner z kamery
-await tap('[data-a=add][data-m="0"]');await tap('[data-a=scan]');await p.waitForTimeout(250);await shot('04-scan');
+await tap('[data-a=add][data-m="0"]');await tap('[data-a=skan]');await p.waitForTimeout(250);await shot('04-scan');
 await p.waitForSelector('#g',{timeout:20000});ok((await p.locator('#sheet h2').innerText()).replace(/\u00a0/g,' ').length>2&&!offCalls.some(c=>c.includes('5900512300108')),'skaner: kod z kamery rozpoznany i znaleziony w bazie w telefonie, bez internetu');await shot('05-scanned');
 await p.fill('#g','250');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
 // 3b. czytnik z folderu vendor się nie wczytał: komunikat i pole na cyfry, bez zapasowego CDN (jsDelivr usunięty w 1.18.2)
@@ -67,7 +67,7 @@ await p.fill('#g','250');await tap('[data-a=savePortion]');await p.evaluate(()=>
   await cr.addInitScript(()=>localStorage.setItem('fit.zdr','1'));let cdn=0;
   await cr.route(u=>/jsdelivr/.test(u.hostname),r=>{cdn++;r.abort()});await cr.route(u=>u.pathname.endsWith('/vendor/barcode-detector.js'),r=>r.abort());
   const pr=await cr.newPage();pr.on('pageerror',e=>errs.push('PAGEERRR '+e.message));await pr.goto(URL0);
-  await pr.locator('[data-a=add][data-m="0"]').first().click();await pr.locator('[data-a=scan]').first().click();
+  await pr.locator('[data-a=add][data-m="0"]').first().click();await pr.locator('[data-a=skan]').first().click();
   await pr.waitForFunction(()=>/nie załadował/.test(document.querySelector('#scst').textContent),null,{timeout:15000});
   ok(cdn===0&&await pr.locator('.cam').isHidden()&&await pr.locator('#code').count()===1,'czytnik kodów się nie wczytał: komunikat i pole na cyfry, bez zapasowego CDN');
   await cr.close()}
@@ -78,14 +78,14 @@ await cc.addInitScript(()=>localStorage.setItem('fit.zdr','1')); // zastrzeżeni
 await cc.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{const u=new URL(route.request().url());offCalls.push('nocam'+u.pathname);
   if(u.pathname.includes('29000000000123'))return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({status:1,product:P('29000000000123','Mleko łaciate 2%','Mlekpol',50,3.2,2,4.7,250)})});
   route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'})});
-const pc=await cc.newPage();pc.on('pageerror',e=>errs.push('PAGEERRC '+e.message));await pc.goto(URL0);const tapc=s=>pc.locator(s).first().click();
-await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=scan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
+const pc=await cc.newPage();pc.on('pageerror',e=>errs.push('PAGEERRC '+e.message));await pc.goto(URL0);const tapc=require('./stuk')(pc);
+await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=skan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
 await pc.screenshot({path:`${OUT}/${scheme}-06a-nocam.png`});ok(await pc.locator('.cam').isHidden(),'bez aparatu: komunikat i ręczne wpisanie kodu');
 await pc.fill('#code','29000000000123');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');ok((await pc.locator('#sheet h2').textContent()).replace(/\u00a0/g,' ').includes('Mleko'),'kod spoza bazy w telefonie znaleziony w bazie online');await tapc('[data-a=close]');
-await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=scan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
+await tapc('[data-a=add][data-m="1"]');await tapc('[data-a=skan]');await pc.waitForFunction(()=>/aparatu/.test(document.querySelector('#scst').textContent));
 await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('[data-a=newFood]');await pc.screenshot({path:`${OUT}/${scheme}-06-unknown.png`});
 await tapc('[data-a=newFood]');await pc.fill('#fn','Pierogi domowe');await pc.fill('#fk','190');await pc.fill('#fp','6');await pc.fill('#ff','5');await pc.fill('#fc','30');await pc.fill('#fg','250');await tapc('[data-a=saveFood]');await tapc('[data-a=savePortion]');await pc.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
-const n0=offCalls.length;await tapc('[data-a=add][data-m="2"]');await tapc('[data-a=scan]');await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');
+const n0=offCalls.length;await tapc('[data-a=add][data-m="2"]');await tapc('[data-a=skan]');await pc.fill('#code','20012345');await tapc('[data-a=codeGo]');await pc.waitForSelector('#g');
 ok(offCalls.length===n0&&(await pc.locator('#sheet h2').textContent()).replace(/\u00a0/g,' ').includes('Pierogi'),'kod własnego produktu znaleziony w telefonie bez internetu');await tapc('[data-a=savePortion]');await pc.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
 await bc.close();
 await p.waitForTimeout(2800);await shot('07-diet');
@@ -105,8 +105,8 @@ await p.fill('#q','mleko');ok((await p.locator('#fl').innerText()).includes('Pro
 await tap('[data-a=add][data-m="3"]');const r0=(await p.locator('#fl .row').first().innerText()).replace(/\u00a0/g,' ');
 ok(r0.includes('Skyr')&&r0.includes('ostatnio 150 g'),'ostatnio jedzone: w Przekąskach najpierw skyr, z porcją 150 g');
 await tap('#fl [data-a=quick]');await p.waitForTimeout(200);d=await items();
-ok(d[today].items.length===4&&await p.locator('#sheet').isVisible()&&await p.locator('#fl .qadd.done').count()===1,'szybkie dodanie: pozycja w dzienniku, lista zostaje otwarta');await shot('07c-quick');
-await p.locator('#toast button').click();await p.waitForTimeout(150);d=await items();ok(d[today].items.length===3&&await p.locator('#fl .qadd.done').count()===0,'szybkie dodanie: Cofnij usuwa pozycję');await tap('[data-a=close]');
+ok(d[today].items.length===4&&await p.locator('#sheet').isVisible()&&await p.locator('#fl .row.qa pas-n').count()===1,'szybkie dodanie: pozycja w dzienniku, lista zostaje otwarta, w miejscu „+” gramy do przesuwania');await shot('07c-quick');
+await p.locator('#toast button').click();await p.waitForTimeout(150);d=await items();ok(d[today].items.length===3&&await p.locator('#fl pas-n').count()===0,'szybkie dodanie: Cofnij usuwa pozycję');await tap('[data-a=close]');
 // 4c. ulubione: gwiazdka w arkuszu porcji, lista Ulubione na górze, szybkie dodanie, promocje na ulubione
 await tap('[data-a=add][data-m="0"]');await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
 ok(await p.locator('#fl .fhint').count()===0,'podpowiedź o gwiazdce tylko bez wpisanego tekstu');await p.fill('#q','');ok(await p.locator('#fl .fhint').count()===1,'podpowiedź o gwiazdce, gdy nie ma jeszcze ulubionych');
@@ -259,7 +259,7 @@ const hist={workouts:{n1:{id:'n1',date:D(-60),start:Date.now()-60*864e5,end:Date
   n2:{id:'n2',date:D(-5),start:Date.now()-5*864e5,end:Date.now()-5*864e5+36e5,imp:1,name:'Push',u:1,ex:[{name:'Wyciskanie żołnierskie (OHP)',sets:[{w:'40',r:'8',done:true},{w:'50',r:'8',done:true},{w:'50',r:'8',done:true}]},{name:'Podciąganie na drążku',sets:[{w:'',r:'8',done:true},{w:'',r:'7',done:true},{w:'',r:'6',done:true}]},{name:'Wznosy bokiem',sets:[{w:'4',r:'15',done:true},{w:'4',r:'15',done:true},{w:'4',r:'15',done:true}]}]},
   c1:{id:'c1',kind:'cardio',name:'Basen',date:D(-7),start:Date.now()-7*864e5,end:Date.now()-7*864e5+27e5,min:45,ex:[],u:1}}};
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dane]');await tap('[data-a=imp]');await p.fill('#imt',JSON.stringify(hist));await tap('[data-a=impGo]');await p.waitForTimeout(300);
-await tap('[data-t=trening]');ok((await p.locator('[data-a=showW]').filter({hasText:'z notatek'}).count())===2,'treningi z notatek w historii, bez wymyślonego czasu');
+await tap('[data-t=trening]');await tap('[data-a=histAll]');ok((await p.locator('#sheet [data-a=showW]').filter({hasText:'z notatek'}).count())===2,'treningi z notatek w historii, bez wymyślonego czasu');await tap('[data-a=close]');
 const ohp=p.locator('[data-a=prog]',{hasText:'OHP'});ok(await ohp.count()===1,'karta Progres pokazuje ćwiczenia z historią');await shot('15-progress-card');
 await ohp.click();ok(await p.locator('#sheet .row').count()===12&&(await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='52,5 kg × 8','rozpiska na 12 tygodni zaczyna od odbudowy formy (52,5 kg × 8)');await shot('16-progress-plan');
 await tap('[data-a=recFrom]');ok((await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='52,5 kg × 5'&&(await p.locator('#sheet').textContent()).includes('Rekord liczy się od'),'Licz rekord od dziś: zwykła progresja bez ciągnięcia do dawnego rekordu (52,5 kg × 5)');await shot('16b-record-reset');
@@ -327,7 +327,7 @@ ok(rq&&rq.body.model==='claude-opus-5-5'&&rq.body.fallbacks==='default'&&rq.body
 ok(await p.locator('#sheet [data-ai]').count()===2&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('366 kcal')&&(await p.locator('#sheet').innerText()).replace(/\u00a0/g,' ').includes('ok. 0,03 USD'),'AI: wynik z dwiema pozycjami, sumą i kosztem');
 await p.locator('#sheet [data-ai="1"]').fill('140');ok((await p.locator('#air1').innerText()).replace(/\u00a0/g,' ').startsWith('340 kcal')&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('536 kcal'),'AI: zmiana gramów przelicza pozycję i sumę');await shot('19-ai-result');
 await tap('#sheet [data-a=aiDrop][data-i="0"]');ok(await p.locator('#sheet [data-ai]').count()===1&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('340 kcal'),'AI: usunięcie pozycji');
-await tap('[data-a=aiAdd]');ok(await p.locator('[data-a=editItem]',{hasText:'Chleb żytni'}).count()===1&&(await p.locator('[data-a=editItem]',{hasText:'Chleb żytni'}).innerText()).replace(/\u00a0/g,' ').includes('140 g'),'AI: pozycja trafia do Kolacji z poprawionymi gramami');
+await tap('[data-a=aiAdd]');ok(await p.locator('[data-a=editItem]',{hasText:'Chleb żytni'}).count()===1&&(await p.locator('.row.it',{hasText:'Chleb żytni'}).locator('pas-n').innerText()).replace(/\s+/g,' ').includes('140 g'),'AI: pozycja trafia do Kolacji z poprawionymi gramami');
 const big=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=3000;c.height=2000;const x=c.getContext('2d');x.fillStyle='#e8d5b0';x.fillRect(0,0,3000,2000);x.fillStyle='#c0392b';x.beginPath();x.arc(1500,1000,700,0,7);x.fill();return c.toDataURL('image/jpeg',.8).split(',')[1]});
 await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.setInputFiles('#aif',{name:'talerz.jpg',mimeType:'image/jpeg',buffer:Buffer.from(big,'base64')});await p.waitForTimeout(300);
 ok(await p.locator('#aip').isVisible(),'AI: podgląd wybranego zdjęcia');await shot('18-ai-sheet');await tap('[data-a=aiGo]');await p.waitForSelector('#aitot',{timeout:20000});

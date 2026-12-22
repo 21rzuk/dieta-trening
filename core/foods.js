@@ -1,9 +1,9 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.22.2';
-import {S} from './state.js?v=1.22.2';
-import {PODST,JEDN} from './podstawowe.js?v=1.22.2';
-import {DANIA} from './dania.js?v=1.22.2';
+import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.25.0';
+import {S} from './state.js?v=1.25.0';
+import {PODST,JEDN} from './podstawowe.js?v=1.25.0';
+import {DANIA} from './dania.js?v=1.25.0';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -243,7 +243,13 @@ export const unitsOf=name=>UNITS.get(nz(name))||[];
 export const gkey=i=>i.meal+'|'+nz(i.name)+'|'+r(i.g)+'|'+r(i.kcal);
 export const grpd=it=>{const m=new Map;for(const i of it){const k=gkey(i);m.has(k)?m.get(k).push(i):m.set(k,[i])}return[...m.values()]};
 export const names=it=>{const m=new Map;for(const x of it){const s=short(x.name);m.set(s,(m.get(s)||0)+1)}return[...m].map(([s,n])=>(n>1?n+'× ':'')+s).join(' · ')};
-export const pmatch=(x,name)=>{const n=nz(name).replace(/\([^)]*\)/g,' ');return(x.k||[]).some(k=>n.includes(k))&&!(x.x||[]).some(k=>n.includes(k))};
+/* Promocja na owoc nie dotyczy smaku: „banan” pasuje do banana i owsianki z bananem, ale nie do skyru bananowego, soku ani kisielu.
+   Dlatego słowo zaczyna się od klucza i ma po nim najwyżej dwie litery (edam to nie edamame). Mięso i ryby zostają szeroko (schabowy, z łososiem). */
+const MIES=/kurcz|indy|schab|szynk|karkow|losos|poledwic|sopock|wieprz|wolow|piers|filet|kielbas|ziemniacz/,PK=new Map,
+  OWOC=/^(banan|jabl|mandaryn|pomaran|winogron|borowk|jagod|truskaw|malin|wisn|gruszk|sliwk|cytryn|brzoskw|ananas|mango|kiwi|arbuz|nektaryn)/,
+  SMAK=/\b(skyr|jogurt|sere?k|kefir|maslank|napoj|nektar\b|sok|wod[ay] |herbat|kisiel|budyn|galaretk|deser|mus\b|lody|sorbet|dzem|konfitur|marmolad|powidl|baton|cukierk|zelk|czekolad|chips|guma|odzywk|izolat|bialko|shake)/;
+const pkey=(k,n)=>{if(MIES.test(k))return n.includes(k);let q=PK.get(k);if(!q)PK.set(k,q=new RegExp('(^|[^a-z0-9])'+k+'[a-z]{0,2}(?![a-z])'));return q.test(n)&&!(OWOC.test(k)&&SMAK.test(n))};
+export const pmatch=(x,name)=>{const n=nz(name).replace(/\([^)]*\)/g,' ');return(x.k||[]).some(k=>pkey(k,n))&&!(x.x||[]).some(k=>n.includes(k))};
 export const ppro=x=>x.m&&x.g&&x.m[1]>=8?x.pr*1e4/(x.g*x.m[1]):0; // zł za 100 g białka
 export const mineP=L=>L.filter(x=>x.fav||x.hits).sort((a,b)=>b.fav-a.fav||b.hits-a.hits); // Dla Ciebie: najpierw ulubione, potem to, co jesz najczęściej
 export const when=x=>{const t=today();return x.from>t?(x.from===x.to?'tylko '+dshort(x.from):'od '+dshort(x.from)+' do '+dshort(x.to)):(x.to===t?'tylko dziś':'do '+dshort(x.to))};
@@ -302,6 +308,9 @@ export const MIX=/nugget|panier|po grecku|gyros|kanapk|hot ?dog|zapiekank|lunchb
 export const NOGRP=/przypraw|bulion|kostk|(^| )sol( |$)|pieprz|ocet/;
 export const grp=n=>{const s=nz(n).replace(/(^|[ (])do \S+/g,' ');if(NOGRP.test(s))return'';if(MIX.test(s))return'dania';
   let g='',bi=1e9;for(const[k,re]of GRP){const m=re.exec(s);if(m&&m.index<bi){bi=m.index;g=k}}return g==='owoce'&&/suszon/.test(s)?'suszone':g};
+// typowa porcja w gramach, gdy produkt z bazy Open Food Facts nie ma własnej (połowa ma tam 100 g, bo nikt jej nie wpisał); mediany z naszej listy i z bazy
+const TYP={sery:30,wedliny:50,pieczywo:50,tluszcze:10,orzechy:30,pestki:20,suszone:30,pasty:20,sosy:20,dodatki:20,slodycze:35,slone:30,platki:50,odzywki:30,smietana:30,jajka:60,mleko:250,napoje:250,jogurty:150,twarogi:150,owoce:150,warzywa:150,mieso:150,drob:150,ryby:150,dania:300};
+export const typG=f=>(f.n||f.src==='online')&&(!f.g||r(f.g)===100)?TYP[grp(f.name)]||100:f.g||100;
 export const stt=n=>{const s=nz(n);return/such/.test(s)?1:/ugotow|gotowan|pieczon|smazon|grillow|duszon|owsiank|jajeczn|omlet/.test(s)?2:/surow/.test(s)?3
   :/wedzon|w oleju|w sosie (wlasn|pomidor)|z puszki|w puszce|konserw|w zalewie|marynow|kiszon/.test(s)?4:0};
 export const sttOk=(a,b)=>{const x=stt(a),y=stt(b);return x===y||x*y===0&&x+y===3};
@@ -412,3 +421,21 @@ export function offFood(p){
   return{name:(name+(brand&&!name.toLowerCase().includes(brand.toLowerCase())?' ('+brand+')':'')).slice(0,90),kcal,p:pr,f:ft,c:cb,g:num(p.serving_quantity)||100,code:String(p.code||''),src:'online'};
 }
 export const FORMATS=['ean_13','ean_8','upc_a','upc_e'];
+
+/* ---------- literówki w szukaniu: działa dopiero, gdy zwykłe szukanie nic nie znajdzie ----------
+   near(w, v): czy w to początek słowa v z najwyżej jedną pomyłką (zła, brakująca, zbędna albo przestawiona litera). 2 = całe słowo (do 2 liter końcówki), 1 = sam początek, 0 = nie. */
+export function near(w,v){
+  let i=0;while(i<w.length&&w[i]===v[i])i++;
+  const n=w.length,end=i===n?n
+    :v.startsWith(w.slice(i+1),i+1)&&v.length>i?n
+    :v.startsWith(w.slice(i),i+1)?n+1
+    :v.startsWith(w.slice(i+1),i)?n-1
+    :w[i]===v[i+1]&&w[i+1]===v[i]&&v.startsWith(w.slice(i+2),i+2)?n:0;
+  return!end?0:v.length-end<=2?2:1;
+}
+export const vocab=names=>{const s=new Set;for(const n of names)for(const w of n.split(/[^a-z]+/))if(w.length>3)s.add(w);return[...s]};
+export function typoAlts(w,words){ // słowa, o które mogło chodzić; krótkich (do 3 liter) i liczb nie zgadujemy
+  if(w.length<4||!/^[a-z]+$/.test(w))return[];
+  const a=[],b=[];for(const v of words){const k=near(w,v);if(k===2)a.push(v);else if(k)b.push(v)}
+  return a.length?a:b;
+}

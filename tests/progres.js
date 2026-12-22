@@ -180,6 +180,36 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
   ok(A.noKg(BAR, '') && A.noKg('Wznosy bokiem', undefined) && !A.noKg(BAR, '0') && !A.noKg(BAR, '60') && !A.noKg(PULL, '') && !A.noKg('Plank', '') && !A.noKg('Wznosy nóg w zwisie', ''), 'o kilogramy Szlif pyta tylko przy ćwiczeniach ze sprzętem');
 }
 
+// 12e. błędy znalezione symulacją fikcyjnych użytkowników (21 gru)
+{ const X = (n, name, sets, reps, tgt) => { const w = W(n, name, sets, tgt); w.ex[0].reps = reps; return w; }, three = (w, r) => [[w, r], [w, r], [w, r]];
+  // to samo ćwiczenie ciężko (6-8) i lekko (12-15): osobne ciągi, bez zjazdu ciężaru
+  const hist = [X(-11, ROW, three(37.5, 7), '6-8'), X(-7, ROW, three(30, 13), '12-15')];
+  reset(hist); t = T(ROW, '6-8'); const tl = T(ROW, '12-15');
+  ok(eq(t, 37.5, 8, 'powt') && eq(tl, 30, 14, 'powt'), 'dwa zakresy: ciężki dzień 37,5×8, lekki 30×14, każdy ze swojej historii (' + show(t) + ', ' + show(tl) + ')');
+  reset([]); let w1 = 0, first = 0; ctx.S.workouts.a = X(-7, ROW, three(37.5, 6), '6-8');
+  for (let i = 0; i < 20; i++) { NOW = +D(i * 3.5 | 0); const rg = i % 2 ? '6-8' : '12-15', q = T(ROW, rg); const w = X(i * 3.5 | 0, ROW, three(q.w, q.r), rg, { tw: q.w, tr: q.r, why: q.why }); ctx.S.workouts[w.id] = w; if (i % 2) { first = first || q.w; w1 = q.w; } }
+  ok(first >= 37.5 && w1 > first, 'dwa zakresy przez 10 tygodni zrobionych celów: ciężar rośnie zamiast spadać (' + A.kg(first) + ' → ' + A.kg(w1) + ' kg)');
+  reset([X(-60, ROW, three(37.5, 7), '6-8'), X(-7, ROW, three(30, 12), '10-12')]); t = T(ROW, '6-8');
+  ok(t && t.w === 32.5, 'dawny ciąg sprzed 60 dni nie wraca, liczy się ostatni trening (' + show(t) + ')');
+  // ćwiczenie co 7 tygodni: 90% tylko raz
+  reset([W(-98, BENCH, four(100, 5)), W(-49, BENCH, four(90, 5), { tw: 90, tr: 5, why: 'przerwa' })]); t = T(BENCH, '5-8');
+  ok(eq(t, 90, 5, 'przerwa'), 'druga przerwa z rzędu: dalej 90 kg, a nie 80 (' + show(t) + ')');
+  reset([W(-98, BENCH, four(100, 5)), W(-49, BENCH, four(90, 3), { tw: 90, tr: 5, why: 'przerwa' })]); t = T(BENCH, '5-8');
+  ok(eq(t, 80, 5, 'przerwa'), 'gdy po przerwie i tak nie wyszło: znowu lżej (' + show(t) + ')');
+  // literówka w kilogramach
+  const h = [W(-28, BENCH, four(100, 5)), W(-21, BENCH, four(100, 6)), W(-14, BENCH, four(100, 7))];
+  reset([...h, W(-7, BENCH, [[100, 8], [1000, 8], [100, 8], [100, 8]])]); t = T(BENCH, '5-8');
+  ok(eq(t, 102.5, 5, 'ciezar'), 'jedna seria 1000 zamiast 100 kg: cel 102,5×5 (' + show(t) + ')');
+  reset([...h, W(-7, BENCH, four(10, 8))]); t = T(BENCH, '5-8');
+  ok(eq(t, 100, 8, 'powt'), 'cały trening 10 zamiast 100 kg: liczy się poprzedni (' + show(t) + ')');
+  // dołożony ciężar przy celu z samą masą ciała
+  reset([W(-14, 'Przysiad bułgarski', three(0, 10)), W(-7, 'Przysiad bułgarski', three(5, 9), { tw: 0, tr: 11, why: 'powt' })]); t = T('Przysiad bułgarski', '8-12');
+  ok(eq(t, 5, 10, 'powt'), 'cel bez ciężaru, zrobione 5 kg × 9: cel zrobiony, dalej 5×10 (' + show(t) + ')');
+  // zakres wpisany inaczej
+  const rs = x => { const g = A.range(x); return g.lo + '-' + g.hi; };
+  ok(rs('3x8-12') === '8-12' && rs('4 × 6–8') === '6-8' && rs('5x5') === '5-5' && rs('12-8') === '8-12' && rs('8-12') === '8-12' && rs('10') === '10-10', 'zakres: „3x8-12”, „5x5” i „12-8” czytane dobrze');
+}
+
 // 13. rozgrzewka i ciężar na stronę gryfu
 ok(nb(A.warm(BENCH, 102.5)) === 'Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).', 'ława 102,5 kg: rozgrzewka 50/70/85% i 41,25 kg na stronę z krążkami');
 ok(nb(A.warm('Przysiad ze sztangą', 45)) === 'Rozgrzewka: gryf × 10, 22,5 × 5, 30 × 3, 37,5 × 2. Na stronę gryfu: 12,5 kg (10 + 2,5).', 'przysiad 45 kg: rozgrzewka zaokrąglona w dół do 2,5 kg');

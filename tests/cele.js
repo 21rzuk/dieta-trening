@@ -5,7 +5,7 @@ const fails=[];const ok=(c,m)=>{if(!c){fails.push(m);console.log('FAIL '+m)}};
 const V=(require('fs').readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1];
 const C=await import('../core/cele.js?v='+V);
 const P=[
- ["Michał (dane przykładowe: 30 l., 180 cm), redukcja",{ sex: 'M', age: 30, h: 180, w: 77.1, act: 'troche', nTr: 5, goal: 'red', lvl: 3 },{"kcal": 2550, "band": [2400, 2700], "p": [125, 155], "f": 85, "c": 305, "bmr": 1751, "tdeeF": 2977, "goal": "red", "notes": []}],
+ ["Mężczyzna 30 l., 180 cm, 77,1 kg, trochę ruchu, 5 treningów, redukcja",{ sex: 'M', age: 30, h: 180, w: 77.1, act: 'troche', nTr: 5, goal: 'red', lvl: 3 },{"kcal": 2550, "band": [2400, 2700], "p": [125, 155], "f": 85, "c": 305, "bmr": 1751, "tdeeF": 2977, "goal": "red", "notes": []}],
  ["Kobieta 30 l., 165 cm, 65 kg, biuro, 3 treningi, redukcja",{ sex: 'K', age: 30, h: 165, w: 65, act: 'siedze', nTr: 3, goal: 'red', lvl: 1 },{"kcal": 1800, "band": [1700, 1900], "p": [105, 130], "f": 60, "c": 200, "bmr": 1370, "tdeeF": 2138, "goal": "red", "notes": []}],
  ["Mężczyzna 30 l., 180 cm, 80 kg, biuro, 3 treningi, redukcja",{ sex: 'M', age: 30, h: 180, w: 80, act: 'siedze', nTr: 3, goal: 'red', lvl: 1 },{"kcal": 2350, "band": [2250, 2450], "p": [130, 160], "f": 80, "c": 265, "bmr": 1780, "tdeeF": 2777, "goal": "red", "notes": []}],
  ["Kobieta 45 l., 155 cm, 52 kg, biuro, 2 treningi, redukcja",{ sex: 'K', age: 45, h: 155, w: 52, act: 'siedze', nTr: 2, goal: 'red', lvl: 0 },{"kcal": 1400, "band": [1300, 1500], "p": [85, 105], "f": 45, "c": 150, "bmr": 1103, "tdeeF": 1698, "goal": "red", "notes": []}],
@@ -54,6 +54,14 @@ ok(C.TXT.ciaza&&C.TXT.k800&&C.TXT.dolna&&!/[łl]eś\b|[łl]aś\b|\bsam[aio]?\b/.
  v=rv({w0:77.1,kgWk:0,kcal:2550});ok(v.kind==='propozycja'&&v.k<1&&v.to<2550&&v.to>=2550-250&&v.np.kcal===v.to,'przegląd: waga stoi przy 2550 kcal, propozycja niżej ('+v.kind+' '+v.to+' kcal, k '+v.k+')');
  v=rv({w0:77.1,kgWk:-0.9,kcal:2550});ok(v.kind==='propozycja'&&v.k>1&&v.to>2550,'przegląd: waga spada za szybko, propozycja wyżej ('+v.kind+' '+v.to+' kcal)');
  v=rv({w0:77.1,kgWk:0,kcal:1200});ok(v.kind==='info','przegląd: dni poniżej 60% celu to niepełny dziennik, tylko trend ('+v.kind+')');
+ // symulacja z 21 gru: literówka w jedzeniu, cel na dolnej granicy, cel idzie za masą
+ const dd=mk({w0:77.1,kgWk:-0.39,kcal:2550});dd[25].kcal=25000;v=C.review({days:dd,today:T,since:T-40,prof:M,target:2550,plannedRate:pl.rate});
+ ok(v.kind==='bezzmian','przegląd: jeden dzień 25000 kcal to literówka, cel bez zmian ('+v.kind+(v.to?' '+v.to:'')+')');
+ const F=C.fromProf({sex:'K',by:1966,h:150,act:'siedze',tr:0,goal:'red'},48,2026),fp=C.plan(F);v=C.review({days:mk({w0:48,kgWk:0,kcal:1200}),today:T,since:T-40,prof:F,target:fp.kcal,plannedRate:fp.rate});
+ ok(fp.kcal===1200&&v.kind==='bezzmian'&&v.low,'przegląd: cel na dolnej granicy zostaje, bez „1200 zamiast 1200” ('+v.kind+' '+(v.to||'')+')');
+ const G={...M,w:67},gp=C.plan(G),gv=kgWk=>C.review({days:mk({w0:67-kgWk*4,kgWk,kcal:gp.est+kgWk*1100}),today:T,since:T-40,prof:G,target:2550,plannedRate:gp.rate});
+ v=gv(-0.25);ok(gp.kcal<=2450&&v.kind==='propozycja'&&v.to===gp.kcal&&v.k===1,'przegląd: po spadku masy z 77 do 67 kg cel idzie za masą ('+v.kind+' '+v.from+' → '+v.to+')');
+ v=gv(-0.8);ok(v.kind==='bezzmian','przegląd: waga spada szybciej niż w planie, więc cel nie idzie w dół ('+v.kind+')');
 }
 for(const k of Object.keys(C.NOTE))ok(C.NOTE[k]&&!/[łl]eś\b|[łl]aś\b/.test(C.NOTE[k]),'tekst bez form rodzajowych: '+k);
 console.log(fails.length?'FAILED '+fails.length:'ALL PASSED');process.exit(fails.length?1:0);

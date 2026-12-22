@@ -19,7 +19,8 @@ workouts.sw={id:'sw',kind:'cardio',name:'Basen',date:D(-3),start:ts(-3,19),end:t
 const wd=new Date().getDay(),r=(id,o,d,name,ex)=>({id,o,d,name,ex:ex.map(([n,s,reps])=>({name:n,sets:s,reps}))});
 const SEED={savedAt:Date.now(),settings:{kcal:2300,p:160,f:75,c:240,band:[2185,2415],pr:[140,176],rest:90,restM:150,awake:1,promo:0,prof:{goal:'red',sex:'M',by:1996,h:182,act:'mid',tr:4,k:1,at:D(-20)}},days,foods:{x1:{id:'x1',name:'Homemade stew',kcal:98,p:8,f:4,c:7,g:350}},
   routines:{r1:r('r1',0,wd,'Push',[['Wyciskanie sztangi na ławce',4,'5-8'],['Wyciskanie żołnierskie (OHP)',3,'5-8'],['Wznosy bokiem',4,'12-15']]),r2:r('r2',1,(wd+1)%7,'Pull',[['Podciąganie na drążku',4,'5-8'],['Wiosłowanie sztangą',4,'6-8']]),r3:r('r3',2,(wd+3)%7,'Nogi',[['Przysiad ze sztangą',4,'5-8']])},workouts,
-  favs:{'f:skyr naturalny':{id:'f:skyr naturalny',name:'Skyr naturalny',kcal:64,p:12,f:0,c:4,g:150}}};
+  favs:{'f:skyr naturalny':{id:'f:skyr naturalny',name:'Skyr naturalny',kcal:64,p:12,f:0,c:4,g:150}},
+  bought:{'k:losos':{id:'k:losos',name:'Łosoś',kcal:208,p:20,f:13.5,c:0,g:150,d:D(-1),x:D(3),o:0,u:1},'k:jajko':{id:'k:jajko',name:'Jajko',kcal:143,p:12.5,f:9.7,c:.7,g:56,d:D(-1),x:D(9),o:1,u:1}}};
 const AKT={...SEED,workouts:{...workouts,akt:{id:'akt',date:D(0),name:'Push',start:Date.now()-9e5,ex:[{name:'Wyciskanie sztangi na ławce',goal:'4 × 5–8',reps:'5-8',note:'Cel na dziś: 75 kg × 5, komplet powtórzeń, więc więcej kilogramów',tw:75,tr:5,why:'ciezar',sets:[{w:'75',r:5,done:true,t:Date.now()-3e5},{w:'75',r:5,done:false},{w:'75',r:5,done:false}]},{name:'Wznosy bokiem',goal:'3 × 12–15',reps:'12-15',sets:[{w:'',r:12,done:false}]}]}}};
 const NOWY={savedAt:0,settings:{},days:{},foods:{},routines:{},workouts:{},favs:{}};
 // nie naciskamy: usuwanie wszystkiego, zmiana języka, zamykanie, aparat i pliki
@@ -56,13 +57,23 @@ async function jezyk(){const p=await mkp(SEED,{n:'język',sw:1}),st=()=>p.evalua
   await p.locator('[data-a=settings]').first().click();await p.locator('#sheet [data-s=info]').click();await p.locator('#sheet [data-a=lang]').click();await p.waitForURL(u=>!/\/en\//.test(u.pathname));await p.waitForTimeout(800);
   const o=await st();ok(/Śniadanie/.test(await p.textContent('#v'))&&o.workouts.p0.ex[0].name==='Wyciskanie sztangi na ławce'&&o.days[D(0)].items[0].name==='Owsianka na mleku','powrót do polskiej: nazwy w danych znowu po polsku');
   const nd=x=>{const k=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.fromEntries(Object.keys(o).filter(i=>i!=='u'&&i!=='savedAt').sort().map(i=>[i,k(o[i])])):Array.isArray(o)?o.map(k):o;return JSON.stringify(k(x))};
-  ok(nd(o.workouts)===nd(SEED.workouts)&&nd(o.days)===nd(SEED.days)&&nd(o.favs)===nd(SEED.favs)&&nd(o.routines)===nd(SEED.routines),'po powrocie dni, treningi, plany i ulubione są identyczne jak przed zmianą');
+  ok(nd(o.workouts)===nd(SEED.workouts)&&nd(o.days)===nd(SEED.days)&&nd(o.favs)===nd(SEED.favs)&&nd(o.routines)===nd(SEED.routines)&&nd(o.bought)===nd(SEED.bought),'po powrocie dni, treningi, plany i ulubione są identyczne jak przed zmianą');
   await p.reload();await p.waitForTimeout(500);ok(!/\/en\//.test(p.url()),'polska zostaje po ponownym otwarciu');
   await p.context().setOffline(true);await p.reload();await p.waitForTimeout(700);ok(/Śniadanie/.test(await p.textContent('#v')),'polska dalej działa bez internetu');await p.context().close()}
 async function szukaj(){const p=await mkp(SEED,{n:'szukanie'});await p.goto(URL0+'en/');await p.waitForTimeout(500);await p.locator('[data-a=add][data-m="1"]').first().click();await p.waitForTimeout(1500);
   for(const[q,re]of[['chicken breast',/Chicken breast/],['tesco',/Tesco/],['walmart',/Walmart|Great Value/i]]){await p.fill('#q',q);await p.waitForTimeout(500);const l=await p.$$eval('#fl [data-a=pick]',e=>e.map(x=>x.textContent));ok(l.length&&l.some(x=>re.test(x)),`szukanie „${q}”: ${l.length} wyników, np. ${(l[0]||'').slice(0,60)}`);await scan(p,'szukanie '+q)}
   await p.context().close()}
-await Promise.all([chodz('dane',SEED),chodz('trening trwa',AKT),chodz('nowa osoba',NOWY,1),jezyk().catch(e=>ok(false,'język: '+e.message)),szukaj().catch(e=>ok(false,'szukanie: '+e.message))]);
+// nowe od 1.23.0: płyty z okładką i utworem, kupione rzeczy; bez paragonu i bez posiłku zdaniem, bo te znają tylko polskie nazwy
+async function plyty(){const p=await mkp(SEED,{n:'płyty'}),zly=[];p.on('response',r=>{if(r.status()>=400)zly.push(r.url())});await p.goto(URL0+'en/');await p.waitForTimeout(500);
+  await p.locator('[data-a=add][data-m="1"]').first().click();await p.waitForTimeout(1200);let t=await p.textContent('#sheet');
+  ok(/Bought recently/.test(t)&&/Salmon/.test(t)&&!/receipt|paragon/i.test(t),'kupione rzeczy po angielsku, bez paragonu');
+  await p.fill('#q','two eggs and 200 g of rice');await p.waitForTimeout(400);ok(!await p.$('#zdl'),'bez rozpoznawania posiłku ze zdania');
+  await p.locator('#sheet [data-a=skan]').click();await p.waitForTimeout(400);t=await p.textContent('#sheet');ok(/barcode/i.test(t)&&!/receipt|paragon/i.test(t)&&await p.$('#code'),'„Scan barcode” otwiera sam czytnik kodów');await scan(p,'skaner');
+  await p.locator('#sheet [data-a=close]').first().click();await p.locator('#nav button').nth(1).click();await p.waitForTimeout(900);
+  ok(await p.$$eval('.alb canvas',e=>e.length)>=3,'okładki w Historii');await p.locator('.alb[aria-label]').first().click();await p.waitForTimeout(500);t=await p.textContent('#sheet .lp');ok(/Album \d+/.test(t),'płyta: '+t.slice(0,110));await scan(p,'płyta');
+  await p.locator('#sheet [data-a=grajP]').click();await p.waitForFunction(()=>document.querySelector('.ses .on'),null,{timeout:30000}).then(()=>ok(true,'utwór gra, serie się podświetlają')).catch(()=>ok(false,'utwór nie gra'));await scan(p,'płyta gra');
+  ok(!zly.length,'wszystkie pliki są na miejscu '+zly);await p.context().close()}
+await Promise.all([plyty().catch(e=>ok(false,'płyty: '+e.message)),chodz('dane',SEED),chodz('trening trwa',AKT),chodz('nowa osoba',NOWY,1),jezyk().catch(e=>ok(false,'język: '+e.message)),szukaj().catch(e=>ok(false,'szukanie: '+e.message))]);
 for(const[t,g]of zle)console.log('PL?  ['+g+'] '+t);
 ok(!zle.size,`polskich tekstów i przecinków na ${nEkr} sprawdzonych ekranach: ${zle.size}`);ok(!errs.length,'bez błędów w konsoli '+[...new Set(errs)].join('; '));
 await b.close();console.log(fails?fails+' błędów':'Wszystko OK');process.exit(fails?1:0)})();

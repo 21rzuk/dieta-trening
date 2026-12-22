@@ -1,0 +1,152 @@
+// Cały posiłek jednym zdaniem (core/zdanie.js): czy zdanie zamienia się w dobre produkty i gramy i czy zwykłe szukanie jednego produktu nie jest brane za posiłek.
+// Zdania są napisane, nie nagrane, więc to nie mówi, jak dobrze działa dyktowanie na iPhonie. Uruchom: node tests/zdanie.js [-v]
+// Zapis oczekiwań: "wzorzec min max; wzorzec min max", wzorzec na nz(nazwa); "!" = fragment ma zostać nierozpoznany; " // " = dopuszczalna druga odpowiedź.
+// h:1 = z historią (HIST na początku listy kandydatów), h:0 = świeża aplikacja bez historii.
+const fs=require('fs');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
+(async()=>{
+const V=(fs.readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+'?v='+V);
+const {zdanie,posilek,indeks}=await I('zdanie.js'),{BASE,unitsOf}=await I('foods.js'),{nz}=await I('util.js');
+const full=f=>({...f,units:unitsOf(f.name)});
+const HIST=`Skyr naturalny (Piątnica)|64|12|0|4|200
+Banan|89|1.1|0.3|23|120
+Pierś z kurczaka pieczona|165|31|3.6|0|180
+Ryż basmati suchy|350|8.5|0.8|77|90
+Brokuł|34|2.8|0.4|7|250
+Migdały|579|21|50|22|25
+Jajko|143|12.5|9.7|0.7|168
+Owsianka na mleku|100|4|3|14|320
+Twaróg półtłusty (Mlekovita)|130|18|4.5|3.7|200
+Chleb żytni|230|6|1.5|46|64
+Odżywka białkowa WPC (KFD)|390|78|6|7|35
+Masło orzechowe|600|25|50|12|25
+Mleko 2%|51|3.4|2|4.9|200
+Orzechy nerkowca|553|18|44|30|20`.split('\n').map(l=>{const a=l.split('|');return full({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5],rc:1})});
+const seen=new Set(HIST.map(f=>nz(f.name))),K0=BASE.map(full),K1=[...HIST,...K0.filter(f=>!seen.has(nz(f.name)))];
+
+/* KONTROLNE: napisane 21.12.2026 przed pierwszą linijką zdanie.js; kodu nie stroi się pod te zdania.
+   Pierwszy przebieg: 36/38. „Filet z dorsza” naprawiły później reguły znalezione na innych zdaniach; „Big Mac” zostaje świadomie. */
+const KONTROLNE=[
+[1,'skyr z bananem i migdałami','skyr 200 200; ^banan 110 130; migdal 20 30'],
+[0,'trzy jajka na twardo i dwie kromki chleba','^jajk 140 175; ^chleb 50 80'],
+[0,'pierś z kurczaka 200 gram ryż 80 gram i brokuł','piers.*kurcz 200 200; ^ryz (bial|basm) 80 80; ^brokul 100 250'],
+[0,'zjadłem dziś owsiankę na mleku i jedno jabłko','owsianka na mleku 250 350; ^jablko 150 200'],
+[0,'twaróg 250 g z rzodkiewką i szczypiorkiem','^twarog 250 250; ^rzodkiew 20 100; ^szczypior 3 30 // ^twarozek ze szczypiorkiem 250 250; ^rzodkiew 20 100'],
+[0,'kawa z mlekiem i dwa pierniki','^kawa z mlekiem 200 300; ^piernik 14 70'],
+[1,'odżywka białkowa na mleku i banan','^odzywka 30 40; ^mleko 180 300; ^banan 110 130'],
+[0,'makaron z sosem pomidorowym i parmezan','makaron z sosem 250 400; ^parmezan 5 30'],
+[0,'schabowy ziemniaki i mizeria','schabow 100 200; ^ziemniak 150 300; ^mizeria 100 200'],
+[0,'jogurt naturalny z garścią borówek i łyżką miodu','^jogurt nat 140 250; ^borowk 30 100; ^miod 12 25'],
+[0,'sto pięćdziesiąt gram łososia dwieście gram ziemniaków i sałata','^losos 150 150; ^ziemniak 200 200; ^salata 30 100'],
+[0,'Dwie parówki bułka i ketchup','^parowk 80 120; ^(bulka|kajzerka) 25 80; ^ketchup 10 25'],
+[0,'pół awokado jajko sadzone i tost','^awokado 40 90; ^jajk[oa] sadz 45 100; tost 25 100'],
+[0,'na obiad zjadłam pierogi ruskie 10 sztuk','pierogi rusk 250 500'],
+[0,'szklanka soku pomarańczowego i croissant','^sok pomar 240 270; ^croissant 25 80'],
+[1,'szejk białkowy z bananem i masłem orzechowym','bialk 25 40; ^banan 110 130; maslo orz 15 30 // koktajl bialk 300 450; maslo orz 15 30'],
+[0,'kasza gryczana 100 g gulasz i ogórek kiszony','kasza grycz 100 100; ^gulasz 200 350; ogorek kisz 40 140'],
+[0,'puszka tuńczyka ryż 150','^tunczyk 80 170; ^ryz 150 150'],
+[0,'kilka orzechów włoskich i kawa','orzechy wlos 8 40; ^kawa 200 300'],
+[0,'półtora litra wody i baton proteinowy','^woda 1500 1500; baton prot 40 70'],
+[0,'chleb żytni 2 kromki szynka 40 g pomidor','^chleb zytni 55 80; ^szynka 40 40; ^pomidor 80 200'],
+[0,'serek wiejski lekki z pomidorem','serek wiejski l 150 200; ^pomidor 80 200'],
+[0,'łosoś 150 batat 200 szpinak 100','^losos 150 150; ^batat 200 200; ^szpinak 100 100'],
+[0,'burger z frytkami i cola zero','burger 150 300; ^frytki 100 200; cola zero 250 500'],
+[0,'talerz pomidorowej i dwa naleśniki z serem','zupa pomid 300 400; ^nalesniki z ser 120 260'],
+[0,'indyk 160 kasza jaglana 70 i surówka','indyk 160 160; kasza jag 70 70; ^surowka 80 200'],
+[0,'jajecznica z trzech jajek na maśle i kromka chleba','^jajecznica 120 220; ^chleb 25 40'],
+[1,'trzydzieści gram odżywki 250 ml mleka','^odzywka 30 30; ^mleko 250 250'],
+[0,'kefir i drożdżówka','^kefir 200 260; ^drozdzowka 50 120'],
+[0,'filet z dorsza 180 g plus ziemniaki 250 g plus kapusta kiszona 100 g','^dorsz 180 180; ^ziemniak 250 250; kapust.*kisz 100 100'],
+[0,'hummus z marchewką i papryką','^hummus 25 80; ^marchew 50 100; ^papryka (czer|ziel|zol) 70 190'],
+[0,'trochę sera żółtego dwa plastry szynki i bułka','^ser zol 10 40; ^szynka 20 60; ^(bulka|kajzerka) 25 80'],
+[0,'płatki owsiane 60 g mleko 200 ml i rodzynki','platki ows 60 60; ^mleko 200 200; ^rodzynki 15 45'],
+[0,'Big Mac i średnie frytki','!; ^frytki 80 200'],
+[0,'czekolada gorzka dwie kostki','czekolada gorz 8 40'],
+[1,'200 g skyru 1 banan 30 g granoli','skyr 200 200; ^banan 110 130; ^granola 30 30'],
+[0,'dwieście pięćdziesiąt gram twarogu łyżka śmietany i cukier','^twarog 250 250; ^smietan 10 25; ^cukier 4 12'],
+[0,'zupa ogórkowa i kanapka z szynką','zupa ogork 300 450; ^kanapka z szyn 80 200'],
+];
+
+const STROJONE=[
+[1,'200 g skyru banan i garść migdałów','skyr 200 200; ^banan 110 130; ^migdal 25 35'],
+[0,'200 g skyru banan i garść migdałów','skyr 200 200; ^banan 110 130; ^migdal 25 35'],
+[0,'dwa jajka chleb z masłem i kawa z mlekiem','^jajk 95 125; ^chleb 25 80; ^maslo 5 15; ^kawa z mlekiem 200 300'],
+[0,'Kurczak 180 ryż 100 brokuły 150','piers.*kurcz 180 180; ^ryz bial 100 100; ^brokul 150 150'],
+[1,'kurczak ryż i brokuł','piers.*kurcz 180 180; ^ryz basm 90 90; ^brokul 250 250'],
+[0,'pierś z kurczaka sto osiemdziesiąt gram ryż sto gram','piers.*kurcz 180 180; ^ryz bial 100 100'],
+[0,'pół kilo ziemniaków','^ziemniak 500 500'],
+[1,'dwa jajka i skyr','^jajk 95 125; skyr 200 200'],
+[0,'owsianka na mleku','owsianka na mleku 200 350'],
+[0,'pół banana i garść orzechów włoskich','^banan 50 70; orzechy wlos 25 35'],
+[0,'serek wiejski z pomidorem i szczypiorkiem','serek wiej 150 220; ^pomidor 80 200; ^szczypior 3 30'],
+[0,'dwie kromki chleba żytniego z masłem','chleb zyt 55 80; ^maslo 5 20'],
+[0,'jogurt grecki, łyżka miodu i borówki','jogurt grec 100 250; ^miod 12 25; ^borowk 50 150'],
+[0,'trzy wafle ryżowe z masłem orzechowym','wafle ryz 20 35; maslo orz 10 40'],
+[0,'tuńczyk w sosie własnym i ryż','tunczyk w sosie 80 150; ^ryz bial 60 250'],
+[0,'zjadłem 150 gram twarogu półtłustego','twarog polt 150 150'],
+[0,'na śniadanie jajecznica na maśle i dwie kajzerki','^jajecznica 100 200; kajzerka 100 130'],
+[0,'rosół z makaronem i schabowy z ziemniakami','^rosol 250 450; schabow 100 200; ^ziemniak 150 300'],
+[1,'odżywka białkowa i banan','^odzywka 25 40; ^banan 110 130'],
+[0,'dwie kajzerki z szynką i serem','kajzerka 100 130; ^szynka 15 60; ^ser 15 60'],
+[0,'mandarynka i dwa kiwi','^mandaryn 60 95; ^kiwi 130 160'],
+[1,'owsianka z bananem i łyżką masła orzechowego','^owsianka 250 350; ^banan 110 130; maslo orz 14 20 // ^owsianka.*banan 250 350; maslo orz 14 20'],
+[0,'20 deko szynki i pół chleba','^szynka 200 200; ^chleb 200 500 // ^szynka 200 200; ^chleb 10 40'],
+[0,'ryż z kurczakiem i sałatą','^ryz bial 60 250; piers.*kurcz 100 200; ^salata 30 100 // kurczak z ryz 300 450; ^salata 30 100'],
+[0,'szklanka mleka 40 g płatków kukurydzianych i jabłko','^mleko 2% 240 265; platki kuk 40 40; ^jablko 150 200'],
+[0,'makaron 120 g mięso mielone 150 g sos pomidorowy','^makaron 120 120; mielon 150 150; sos pomid 50 200'],
+[1,'szejk z odżywki mleko 300 ml i banan','^odzywka 30 40; ^mleko 300 300; ^banan 110 130'],
+[0,'pizza margherita i cola','pizza marg 150 400; ^cola 250 500'],
+[0,'wypiłem dwie kawy z mlekiem i zjadłem pączka','^kawa z mlekiem 400 600; ^paczek 50 100'],
+[0,'łosoś pieczony 200 g kasza gryczana ugotowana 150 g i ogórek','^losos.*piecz 200 200; kasza gryczana ug 150 150; ^ogorek 80 250'],
+[0,'Tortilla z kurczakiem i warzywami','tortilla z kurcz 200 350'],
+[0,'chleb 3 kromki ser żółty 2 plastry pomidor pół','^chleb 80 110; ^ser zol 30 60; ^pomidor 50 100'],
+[0,'skyr waniliowy blabuła i jabłko','^skyr 140 200; !; ^jablko 150 200'],
+[1,'do tego jeszcze parę orzechów i herbata','orzechy nerk 3 30; ^herbata 200 300'],
+[0,'omlet z dwóch jajek z szynką i pomidorem','^omlet 80 150; ^szynka 15 60; ^pomidor 80 200'],
+[0,'filet z indyka 1,5 porcji ziemniaki 300 surówka z kapusty','indyk 200 250; ^ziemniak 300 300; ^surowka z kap 100 200'],
+[0,'gruszka winogrona 100 g i dwa ciastka owsiane','^gruszka 150 200; ^winogron 100 100; cias.*ows 30 60'],
+];
+/* ŚWIEŻE: napisane po wersji, która miała 37/37 i 36/38. Pierwszy przebieg: 16/20. Potem cztery błędy poprawiono ogólnymi regułami, więc obecny wynik nie jest już ślepy. */
+const SWIEZE=[
+[1,'Skyr 180 gram z borówkami i łyżką miodu','skyr 180 180; ^borowk 50 150; ^miod 12 25'],
+[1,'dwieście gram kurczaka sto gram ryżu i sałata z pomidorem','piers.*kurcz 200 200; ^ryz 100 100; ^salata 30 100; ^pomidor 80 200'],
+[0,'cztery kromki chleba tostowego z szynką i ser topiony','^chleb tost 90 130; ^szynka 15 60; ^ser top 15 40'],
+[0,'mleko 200 ml musli 50 g i kiwi','^mleko 200 200; ^musli 50 50; ^kiwi 60 90'],
+[0,'gołąbki dwie sztuki i kompot','^golabk 250 400; ^kompot 200 300'],
+[1,'zjadłam owsiankę banana i garść orzechów','^owsianka 300 330; ^banan 110 130; ^orzech 20 40'],
+[0,'leczo z ryżem i jogurt naturalny','^leczo 250 350; ^ryz bial 60 250; ^jogurt nat 140 200'],
+[0,'pstrąg pieczony frytki i surówka z marchewki','^pstrag.*piecz 60 200; ^frytki 100 200; ^surowka z march 100 200'],
+[0,'bułka grahamka z serkiem wiejskim i rzodkiewką','grahamka 50 80; ^serek wiej 100 220; ^rzodkiew 20 100'],
+[1,'100 g ryżu basmati 150 g piersi z indyka i pół brokuła','^ryz basm 100 100; indyk 150 150; ^brokul 100 200'],
+[0,'na drugie śniadanie wafle ryżowe z hummusem i ogórek kiszony','^wafle ryz 9 40; ^hummus 15 80; ^ogorek kisz 40 140'],
+[0,'espresso i kawałek szarlotki','^espresso 30 250; ^szarlotka 80 160'],
+[0,'zupa krem z dyni z pestkami dyni i grzanki','^krem z dyni 250 400; ^pestki dyni 5 30; ^grzanki 20 100'],
+[0,'kefir 400 ml drożdżówka z serem banan','^kefir 400 400; ^drozdzowka z ser 50 120; ^banan 110 130'],
+[1,'serek wiejski masło orzechowe 20 gram i dwa banany','^serek wiej 150 220; ^maslo orz 20 20; ^banan 220 260'],
+[0,'wołowina mielona 150 makaron 100 passata 200','^wolowina miel 150 150; ^makaron 100 100; !'],
+[0,'jedna tortilla z kurczakiem sałatą i sosem czosnkowym','^tortilla 50 300; !; ^salata 30 100 // ^tortilla psz 40 70; piers.*kurcz 100 200; ^salata 30 100; !'],
+[0,'tofu 180 g z sosem sojowym i kaszą kuskus 60 g','^tofu 180 180; ^sos soj 10 20; kuskus 60 60'],
+[0,'Dwie łyżki masła orzechowego i łyżeczka dżemu na chlebie','^maslo orz 28 40; ^dzem 4 8; ^chleb 25 80'],
+[1,'pół litra maślanki i trzydzieści pięć gram odżywki białkowej','^maslanka 500 500; ^odzywka 35 35'],
+];
+/* zwykłe szukanie jednego produktu: posilek() ma dać false */
+const SZUKANIE=['pierś z kurczaka','skyr','mleko 2%','mleko 3,2','ser żółty','kawa z mlekiem','pierogi ruskie','masło orzechowe','jogurt grecki 0%','serek wiejski lekki','baton proteinowy','kurczak z ryżem i warzywami','szynka z indyka','jogurt truskawka','chleb ze słonecznikiem','skyr pitny jagoda','7 days','cola zero','chipsy śmietana i cebula','monte','tortilla z kurczakiem','ser','płatki czekoladowe lidl'];
+
+const exp=s=>s.split(' // ').map(v=>v.split('; ').map(x=>{if(x==='!')return null;const m=/^(.*) ([\d.]+) ([\d.]+)$/.exec(x);return[new RegExp(m[1]),+m[2],+m[3]]}));
+const fits=(e,o)=>e===null?!!o.brak:!o.brak&&e[0].test(nz(o.name))&&o.g>=e[1]-.5&&o.g<=e[2]+.5;
+const perm=(E,O)=>!E.length||O.some((o,i)=>fits(E[0],o)&&perm(E.slice(1),O.filter((_,j)=>j!==i)));
+const good=(s,O)=>exp(s).some(E=>E.length===O.length&&perm(E,O)),show=O=>O.map(o=>o.brak?`[? ${o.txt}]`:`${o.name} ${Math.round(o.g*10)/10} g${o.sure?'':' ?'}`).join(' + ');
+const v=process.argv.includes('-v'),J0=indeks(K0),J1=indeks(K1);
+for(const[tyt,L,min]of[['strojone',STROJONE,37],['kontrolne',KONTROLNE,37],['świeże',SWIEZE,20]]){let n=0;
+  for(const[h,z,e]of L){const O=zdanie(z,h?J1:J0),g=good(e,O);n+=g;if(v||!g)console.log('     '+(g?'':'źle: ')+z+' → '+show(O))}
+  ok(n>=min,`zdania ${tyt}: ${n} z ${L.length}`)}
+// zwykłe szukanie: krótka lista i nazwy z bazy (całe, 2, 3 i 4 pierwsze słowa); jak w flist: przy posilek()=1 wygrywa produkt o takiej nazwie
+const S=SZUKANIE.filter(z=>posilek(z,zdanie(z,J0))||posilek(z,zdanie(z,J1)));ok(!S.length,`zwykłe szukanie: ${SZUKANIE.length-S.length} z ${SZUKANIE.length} zostaje szukaniem ${S.join(', ')}`);
+const DB=fs.readFileSync(__dirname+'/../produkty.txt','utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>nz(l.split('|')[1])),N=[...BASE.map(f=>nz(f.name)),...DB];
+const jest=q=>N.some(n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')}),wyp=q=>{const p=posilek(q,zdanie(q,J0));return p===2||p===1&&!jest(nz(q))};
+const cz=s=>s.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim(),Q=[...new Set(BASE.map(f=>cz(f.name).toLowerCase()).flatMap(x=>[x,...[2,3,4].map(k=>x.split(' ').slice(0,k).join(' '))]))].filter(x=>x.length>5&&x.includes(' ')),zle=Q.filter(wyp);
+ok(zle.length<=Q.length*.005,`nazwy wbudowanych produktów wpisane w szukanie: ${zle.length} z ${Q.length} pokazuje posiłek nad wynikami ${zle.slice(0,6).join(', ')}`);
+for(const z of['sos do spaghetti','pizza cztery sery','liść laurowy','fasolka po bretońsku','ryba po grecku'])ok(!wyp(z),`„${z}” to szukanie`);
+for(const z of['kurczak 180 ryż 100','dwa jajka i skyr','ryż 100 g','banan jogurt migdały','tost z serem, bułka i coś dziwnego','parówki, bułka z keczupem'])ok(wyp(z),`„${z}” to posiłek`);
+for(const[z,e]of[['skyr 150 gram banan i 30 gram migdałów','skyr 150 150; ^banan 110 130; ^migdal 30 30'],['banan 150 gram skyru i orzechy','^banan 110 130; skyr 150 150; ^orzech 20 40']])ok(good(e,zdanie(z,J0)),`„${z}”: gramy przed mianownikiem należą do poprzedniego produktu, przed dopełniaczem do następnego`);
+const t0=performance.now();for(let i=0;i<20;i++)for(const x of STROJONE)zdanie(x[1],J1);const ms=(performance.now()-t0)/20/STROJONE.length;ok(ms<15,`szybkość: ${ms.toFixed(2)} ms na zdanie`);
+console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

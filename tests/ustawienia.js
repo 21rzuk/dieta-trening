@@ -19,7 +19,7 @@ const p=await ctx.newPage();const errs=[],google=[],fontReq=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
 p.on('request',q=>{const u=q.url();if(/fonts\.(googleapis|gstatic)\.com/.test(u))google.push(u);if(/\/fonts\/.*\.woff2$/.test(u))fontReq.push(u)});
 const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
-const tap=s=>p.locator(s).first().click();
+const tap=require('./stuk')(p);
 const title=async()=>nbs(await p.locator('#sheet .top h2').first().textContent()).toLowerCase();
 const open=()=>p.evaluate(()=>document.getElementById('shade').classList.contains('on'));
 const toastTxt=async()=>nbs(await p.locator('#toast span').textContent());
@@ -60,7 +60,7 @@ ok(st.includes('Źródła danych i licencje')&&st.includes('Open Food Facts')&&s
 ok(await p.locator('#sheet a[href="https://world.openfoodfacts.org"]').count()===1&&await p.locator('#sheet a[href*="odbl"]').count()===1,'linki do Open Food Facts i tekstu ODbL');
 await p.locator('#sheet [data-a=lic]').scrollIntoViewIfNeeded();await shot('41-ustawienia-zrodla');
 await tap('#sheet [data-a=lic]');await p.waitForTimeout(150);
-ok((await title())==='teksty licencji'&&await p.locator('#sheet [data-a=licShow]').count()===7,'„Teksty licencji”: 7 pozycji');
+ok((await title())==='teksty licencji'&&await p.locator('#sheet [data-a=licShow]').count()===9,'„Teksty licencji”: 9 pozycji');
 const LF=['vendor/LICENSE-barcode-detector.txt','vendor/LICENSE-zxing-wasm.txt','vendor/LICENSE-zxing-cpp.txt','vendor/LICENSE-anthropic-sdk.txt','fonts/OFL-Anton.txt','fonts/OFL-Barlow.txt','fonts/OFL-Barlow-Condensed.txt'];
 const lics=await p.evaluate(async L=>{const r=[];for(const f of L){const q=await fetch(f);r.push(q.status+' '+f)}return r},LF);
 const bad=lics.filter(x=>!x.startsWith('200 '));ok(!bad.length,'wszystkie pliki licencji są na serwerze'+(bad.length?' (brak: '+bad.join(', ')+')':''));

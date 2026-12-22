@@ -3,7 +3,7 @@
    przy wczytaniu na angielskie, a przed powrotem do polskiej na polskie. Własne nazwy użytkownika zostają bez zmian.
    Listy par nazw są w nazwy.js (generowane). Wzorce w core/foods.js i core/trening.js są pisane pod polskie nazwy, dlatego sprawdzają
    polski odpowiednik: plFood(nazwa) i plEx(nazwa). */
-import {CW,PLANY,JEDZENIE,SPOSOBY,DLACZEGO,CEL} from './nazwy.js?v=1.22.2';
+import {CW,PLANY,JEDZENIE,SPOSOBY,DLACZEGO,CEL} from './nazwy.js?v=1.25.0';
 export const LANG='en',INNY='pl',DRUGI='../';
 try{localStorage.setItem('fit.lang','en')}catch(e){} // od teraz ikona aplikacji otwiera wersję angielską (index.html)
 const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l').trim(); // jak nz w util.js
@@ -23,6 +23,8 @@ function zmien(o,M){if(!o||typeof o!=='object')return o;
   for(const f of obj(o.foods))f.name=zam(M.je,f.name);
   if(o.favs&&typeof o.favs==='object')for(const k of Object.keys(o.favs)){const f=o.favs[k];if(!f||!f.name)continue;const n=zam(M.je,f.name);if(n===f.name)continue;
     const q='f:'+nz(n).replace(/\s+/g,' ');f.name=n;if(q===k)continue;const old=o.favs[q];if(!old||(f.u||0)>=(old.u||0)){o.favs[q]=f;if(f.id)f.id=q}delete o.favs[k]}
+  if(o.bought&&typeof o.bought==='object')for(const k of Object.keys(o.bought)){const x=o.bought[k];if(!x||!x.name)continue;const n=zam(M.je,x.name);if(n===x.name)continue; // „Kupione ostatnio”: klucz jak kid() w core/paragon.js
+    const q='k:'+nz(n).replace(/\s+/g,' ');x.name=n;if(q===k)continue;const old=o.bought[q];if(!old||(x.u||0)>=(old.u||0)){o.bought[q]=x;x.id=q}delete o.bought[k]}
   for(const x of obj(o.routines)){x.name=zam(M.pl,x.name);if(Array.isArray(x.ex))for(const e of x.ex)if(e)e.name=zam(M.cw,e.name)}
   for(const w of obj(o.workouts)){w.name=zam(M.pl,w.name);if(Array.isArray(w.ex))for(const e of w.ex)if(e){e.name=zam(M.cw,e.name);if(e.note)e.note=nota(e.note,M)}}
   const g=o.settings;if(g&&typeof g==='object'){for(const k of['exn','rx','stp','hold','rf'])klucze(g[k],M.cw);klucze(g.prep,M.je);for(const p of obj(g.prep))if(p.m)p.m=zam(M.sp,p.m)}

@@ -14,6 +14,10 @@ const VER = rd('ui/app.js').match(/const VER='([\d.]+)'/)[1], stamp = (rd('i18n/
 const out = {}, miss = [], used = new Set();
 const die = m => { console.error(m); process.exit(1); };
 
+// Czytnik paragonów i posiłek jednym zdaniem znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
+// Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych.
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js'];
+
 // Miejsca, w których angielska wersja działa inaczej niż polska. Każde musi wystąpić w kodzie dokładnie raz (albo tyle razy, ile podano).
 const LATKI = {
   'core/foods.js': [
@@ -28,7 +32,42 @@ const LATKI = {
     ["import {S,day,wsorted} from", "import {wz} from './jezyk.js?v=" + VER + "';\nimport {S,day,wsorted} from"],
     ["WDL[d].toLowerCase()", "WDL[d]"],
     ["['Pn','Wt','Śr','Cz','Pt','So','Nd']", "['Mo','Tu','We','Th','Fr','Sa','Su']"]], // kalendarz: 'So' to sobota
+  'core/paragon.js': [
+    [/import \{DANIA\}[^\n]*\n[\s\S]*?(?=export const kid=)/, ''],
+    [/const czyste=[\s\S]*?(?=export function kupLista)/, '']],
+  'core/plyty.js': [ // wzorce na polskim odpowiedniku nazwy, a historia dalej liczona po nazwie z danych
+    ["const DAY = 864e5", "import {plEx} from './jezyk.js?v=" + VER + "';\nconst npl = s => nz(plEx(s));\nconst DAY = 864e5"],
+    ["['piątki', 'piątek']", "['piątki', 'piątki']"], // „piątek” to w słowniku dzień tygodnia
+    [".test(nz(", ".test(npl(", 17],
+    ["const part = n => { n = nz(n);", "const part = n => { n = npl(n);"],
+    ["n = nz(t.name), w = t.top.w", "n = npl(t.name), w = t.top.w"],
+    ["/^(OHP|T-)/", "/^(OHP|T-|EZ|Arnold|Bulgarian|French|Pallof|Romanian|Russian)/"],
+    ["/^(na|z|ze|w|do|i|o|od|przy|the)$/i", "/^(on|with|to|in|for|at|and|of|from|the|a)$/i"],
+    ["toLocaleUpperCase('pl')", "toLocaleUpperCase('en')"]],
+  'ui/albumy.js': [
+    ["/^(Dziś|Wczoraj)$/", "/^(Today|Yesterday)$/"],
+    ["'bit11.mp3?v=1'", "'" + PRE + "bit11.mp3?v=1'"]],
+  'ui/okladki.js': [
+    ["const url = f => new URL('../fonts/'", "import {wz} from '../core/jezyk.js?v=" + VER + "';\nconst url = f => new URL('../" + PRE + "fonts/'"],
+    ["/^Podciąganie/.test(a.sub", "/^Pull-up/.test(a.sub"]],
+  'ui/tasma.js': [["/nog/i.test(type)", "/leg|nog/i.test(type)"]], // rodzaj treningu z nazwy: „Legs”
   'ui/app.js': [
+    // bez czytnika paragonów i posiłku zdaniem (POMIN)
+    ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz} from", "import {kid,kupLista,kupione} from"],
+    [/import \{MB,czytajZdjecie[^\n]*\n/, ''],
+    [/import \{indeks,posilek,zdanie\}[^\n]*\n/, ''],
+    [/  \['onnxruntime-web, MIT'[^\n]*\n/, ''],
+    [/const kandZ=[^\n]*\n/, ''],
+    [/const skanTab=[^\n]*\n/, "const skanTab=()=>'';\n"],
+    [/function zdBox\(raw\)[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'';\n"],
+    [/\/\* -+ paragon: [\s\S]*?(?=const aiCfg=)/, 'const par=null;\n'],
+    ["if(parItem&&!edit)return parPick(f);", ""],
+    [/  skan\(d\)\{[\s\S]*?(?=  kupAll\(\))/, '  skan(){A.scan()},\n'],
+    ["if(parItem)return parPick(f);", ""],
+    [/  zdDel\(d\)\{[\s\S]*?(?=  fav\(d,el\))/, ''],
+    ["if(!parItem&&!swapItem)lsSet('fit.skan','kod');", ""],
+    [/  else if\(t\.id==='prf'\)[^\n]*\n/, ''],
+    [/  zd:\{u:'g'[^\n]*\n/, ''],
     ["import {DRUGI,INNY,naDrugi,wJezyku} from", "import {DRUGI,INNY,naDrugi,wJezyku,wz} from"],
     ["ui\\/app\\.js", "ui\\/app-en\\.js"],
     ["'produkty.txt?v='", "'" + PRE + "i18n/products-en.txt?v='"],
@@ -43,7 +82,7 @@ const LATKI = {
     ["t.label.toLowerCase()", "t.label"]],
 };
 // wzorce na polskie nazwy ćwiczeń: test na polskim odpowiedniku nazwy; nowe wzorce w core/trening.js wchodzą tu same
-const naCw = (f, re) => f === 'core/trening.js' && /\p{L}{3}/u.test(re.replace(/\\u[\da-f]{4}/g, '')) || f === 'ui/app.js' && /hantl|sztang/.test(re);
+const naCw = (f, re) => f === 'ui/okladki.js' && /sztang|\^Podc/.test(re) || f === 'core/trening.js' && /\p{L}{3}/u.test(re.replace(/\\u[\da-f]{4}/g, '')) || f === 'ui/app.js' && /hantl|sztang/.test(re);
 
 function latki(f, s) {
   for (const [a, b, n = 1] of LATKI[f] || []) {
@@ -73,7 +112,7 @@ function kod(f, s) {
   }
   for (const o of re) if (naCw(f, o.src)) ed.push({ s: o.s, e: o.e, f: () => 'wz(' + o.src + ')' });
   // przecinek dziesiętny → kropka, porządek alfabetyczny i liczby po angielsku
-  for (const [a, b] of [[".replace('.',',')", ".replace(',','.')"], ["localeCompare(b,'pl')", "localeCompare(b,'en')"], ["localeCompare(b.name,'pl')", "localeCompare(b.name,'en')"], ["toLocaleString('pl')", "toLocaleString('en')"]])
+  for (const [a, b] of [[".replace('.',',')", ".replace(',','.')"], [".replace('.', ',')", ".replace(',', '.')"], ["localeCompare(b,'pl')", "localeCompare(b,'en')"], ["localeCompare(b.name,'pl')", "localeCompare(b.name,'en')"], ["toLocaleString('pl')", "toLocaleString('en')"]])
     for (let i = s.indexOf(a); i >= 0; i = s.indexOf(a, i + 1)) ed.push({ s: i, e: i + a.length, f: () => b });
   ed.sort((a, b) => a.s - b.s || b.e - a.e);
   const render = (a, b) => { let r = '', at = a; for (const x of ed) { if (x.s < at || x.e > b) continue; r += s.slice(at, x.s) + x.f((p, q) => p === x.s && q === x.e ? s.slice(p, q) : render(p, q)); at = x.e; } return r + s.slice(at, b); };
@@ -97,7 +136,8 @@ function html(s) {
 function sw(s) {
   const z = (a, b) => { if (s.split(a).length !== 2) die('sw.js: brak ' + a); s = s.replace(a, () => b); };
   z("const CACHE = 'dieta-trening-v2'", "const CACHE = 'szlif-en-v1'");
-  z("'ui/app.js', 'core/util.js'", "'ui/app-en.js', 'core/nazwy.js', 'core/util.js'");
+  z("const MODS = ['ui/app.js'", "const MODS = ['ui/app-en.js', 'core/nazwy.js'");
+  for (const f of POMIN.slice(1)) z(`, '${f}'`, '');
   z("html.includes('ui/app.js?v='", "html.includes('ui/app-en.js?v='");
   z("k !== CACHE && !k.startsWith('szlif-en')", "k !== CACHE && k.startsWith('szlif-en')"); // polska wersja ma swoją pamięć
   z(" && !/\\/en\\/(index\\.html)?$/.test(url.pathname)", " && !!url.pathname.startsWith(new URL('./', location).pathname)");
@@ -109,7 +149,7 @@ function sw(s) {
 
 (async () => {
   const mods = ['core', 'platform', 'ui'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.js')).map(f => d + '/' + f));
-  for (const f of mods) if (f !== 'core/jezyk.js') out[f === 'ui/app.js' ? 'ui/app-en.js' : f] = kod(f, rd(f));
+  for (const f of mods) if (!POMIN.includes(f)) out[f === 'ui/app.js' ? 'ui/app-en.js' : f] = kod(f, rd(f));
   out['core/jezyk.js'] = rd('i18n/jezyk.en.js').replace('?v=0.0.0', '?v=' + VER);
   out['index.html'] = html(rd('index.html'));
   out['sw.js'] = sw(rd('sw.js'));
@@ -140,6 +180,6 @@ function sw(s) {
   const zm = Object.keys(out).filter(f => have(f) !== out[f]);
   if (check) { if (zm.length) console.log('en/ nieaktualne: ' + zm.join(', ')); else if (!miss.length) console.log('en/ aktualne, wszystko przetłumaczone'); process.exit(zm.length || miss.length ? 1 : 0); }
   for (const f of zm) { fs.mkdirSync(path.dirname(path.join(dst, f)), { recursive: true }); fs.writeFileSync(path.join(dst, f), out[f]); }
-  if (solo) for (const f of ['fonts', 'icons', 'vendor', 'polityka.html', 'i18n/products-en.txt']) fs.cpSync(path.join(root, f), path.join(dst, f), { recursive: true });
+  if (solo) for (const f of ['fonts', 'icons', 'vendor', 'bit11.mp3', 'polityka.html', 'i18n/products-en.txt']) fs.cpSync(path.join(root, f), path.join(dst, f), { recursive: true });
   console.log(`en/ ${VER}: ${Object.keys(out).length} plików, zmienionych ${zm.length}; tekstów ${used.size}, nieużywanych tłumaczeń ${zbedne.length}`);
 })();

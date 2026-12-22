@@ -1800,7 +1800,6 @@
   "seria zrobiona": "set done",
   "serie zrobione": "sets done",
   "serii zrobionych": "sets done",
-  "jeszcze {0}": "{0} more",
   "ostatnio serie dopisane z planu, więc ten sam cel": "last time the sets were filled in from the plan, so the target stays the same",
   "Dopisz {0} jak w planie": "Add {0} as planned",
   "serię": "set",
@@ -1865,7 +1864,8 @@
   "cel (np. schudnąć)": "goal (e.g. lose fat)",
   "Policz cel kalorii": "Work out a calorie goal",
   "Na początek dobrze jest między {0} a {1}.": "To start with, anywhere from {0} to {1} is good.",
-  "Przesuń liczbę palcem w bok albo stuknij i wpisz.": "Slide the number sideways, or tap and type."
+  "Przesuń liczbę palcem w bok albo stuknij i wpisz.": "Slide the number sideways, or tap and type.",
+  "{0}Zapisz {1}": "{0}Log {1}"
  },
  "bez": [
   "Good Lood",
@@ -2012,7 +2012,7 @@
   "McDonald's"
  ],
  "kod": [
-  "class=\"sk\"",
+  "class=\"skl\"",
   "kk",
   "#kk",
   "data-z=\"lod\"",
@@ -2990,7 +2990,8 @@
   "data-demo=\"1\"",
   "age",
   "fit.pas",
-  ".zpr"
+  ".zpr",
+  "class=\"z0\""
  ],
  "porcje": {
   "szklanka": "cup",

@@ -257,7 +257,7 @@ await ctx.close()}
 
 // 9. przegląd celu co 4 tygodnie w Postępie: propozycja jednym stuknięciem, „Poczekaj 4 tygodnie”, sama waga bez dziennika, za wcześnie
 const revSeed=o=>{const days={};for(let i=40;i>=0;i--){const k=dk(-i),w=+(77.1+o.kgWk/7*(40-i)+((i%3)-1)*0.15).toFixed(1);
-  days[k]={id:k,weight:w,items:o.log?[0,1,2].map(j=>({id:'i'+i+'_'+j,meal:j,name:'Posiłek',g:300,kcal:850,p:47,f:28,c:102})):[]}}
+  days[k]={id:k,weight:w,items:o.log?[0,1,2].map(j=>({id:'i'+i+'_'+j,meal:j,name:'Posiłek',g:300,kcal:o.je||850,p:47,f:28,c:102})):[]}}
   return{settings:{kcal:2550,p:140,f:85,c:305,band:[2400,2700],pr:[125,155],rest:90,restM:150,awake:1,promo:0,prof:{goal:'red',sex:'M',act:'troche',tr:5,by:Y-30,h:180,at:dk(-o.at)}},days,foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}};
 const revH=p=>p.locator('.sec h2',{hasText:'Przegląd celu'}).count();
 {const{ctx,p}=await seeded(revSeed({kgWk:0,log:1,at:40}));const{tap,st,shot}=helpers(p);
@@ -277,6 +277,10 @@ await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);await tap('
 {const s=await st();ok(s.settings.kcal===2550&&s.settings.prof.next===dk(28)&&await revH(p)===0,'„Poczekaj 4 tygodnie”: cel bez zmian, następny przegląd za 28 dni')}
 await p.reload();await p.waitForTimeout(700);await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);
 ok(await revH(p)===0,'po ponownym otwarciu karta dalej schowana');
+await ctx.close()}
+{const{ctx,p}=await seeded(revSeed({kgWk:-0.4,log:1,je:700,at:40}));const{tap}=helpers(p);
+await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);const v=nbs(await p.locator('#v').textContent());
+ok(/Twoja waga spada o 0,4 kg tygodniowo, zgodnie z planem\. Jesz średnio 2100 kcal\. Przy 2550 waga (przestałaby spadać|spadałaby wolniej niż w planie), dlatego proponujemy \d+\./.test(v)&&!v.includes('a plan zakłada'),'waga idzie zgodnie z planem przy mniejszym jedzeniu: karta mówi, dlaczego proponuje mniej');
 await ctx.close()}
 {const{ctx,p}=await seeded(revSeed({kgWk:-0.4,log:0,at:40}));const{tap,st,shot}=helpers(p);
 await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);const v=nbs(await p.locator('#v').textContent());

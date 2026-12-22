@@ -77,7 +77,7 @@ ok(s1.days[td]&&s1.days[td].weight===77.1,'waga 77,1 kg zapisana na dziś');
 await shot('63b-dieta-na-poczatek');
 ok(await p.locator('.sec h2',{hasText:'Przegląd celu'}).count()===0,'świeży cel: bez przeglądu');
 // Postęp: waga dziś jako duża liczba z − i + (1.21.0)
-await p.locator('[data-t=postep]').click();await p.locator('[data-a=wagaA]').click();await p.waitForTimeout(150);
+await p.locator('[data-a=kal]').click();await p.locator('[data-a=wagaA]').click();await p.waitForTimeout(150);
 ok((await p.inputValue('#wt'))==='77,1'&&nbs(await p.locator('.wst').textContent()).includes('Dzisiejsza waga jest zapisana'),'Postęp: waga dziś w dużej liczbie (77,1), z podpisem, że jest zapisana');
 await tap('[data-a=nstep][data-t=wt][data-n="1"]');ok((await p.inputValue('#wt'))==='77,2','waga dziś: + o 0,1 kg');
 {const b=p.locator('[data-a=nstep][data-t=wt][data-n="1"]');await b.hover();await p.mouse.down();await p.waitForTimeout(1300);await p.mouse.up();await p.waitForTimeout(100);const v=num(await p.inputValue('#wt'));
@@ -110,7 +110,7 @@ ok(!(await open())&&await p.locator('#v [data-a=zpNew]').count()>0&&await p.loca
 await shot('62-trening-pusty');await tap('#nav [data-t=dieta]');await p.waitForTimeout(150);
 {const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('Białko')&&!sum.includes('Tłuszcz')&&await p.locator('.sum [data-a=setGoal]').count()===1,'bez celu: białko bez liczby docelowej i przycisk „Policz cel kalorii”')}
 await shot('63-bez-celu');
-await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);ok(!/kalori/i.test(nbs(await p.locator('#v').textContent())),'Postęp bez celu: nic o kaloriach');
+await tap('[data-a=kal]');await p.waitForTimeout(200);ok(!/kalori/i.test(nbs(await p.locator('#sheet').textContent())),'Kalendarz bez celu: nic o kaloriach');await p.locator('#sheet .top [data-a=close]').click();await p.waitForTimeout(150);
 await tap('[data-a=tab][data-t=dieta]');await p.waitForTimeout(150);
 await p.waitForTimeout(400);ok(await p.locator('.sec h2',{hasText:'Promocje'}).count()===0,'nowa osoba: bez karty promocji w Diecie');
 await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);
@@ -256,10 +256,10 @@ await ctx.close()}
 const revSeed=o=>{const days={};for(let i=40;i>=0;i--){const k=dk(-i),w=+(77.1+o.kgWk/7*(40-i)+((i%3)-1)*0.15).toFixed(1);
   days[k]={id:k,weight:w,items:o.log?[0,1,2].map(j=>({id:'i'+i+'_'+j,meal:j,name:'Posiłek',g:300,kcal:850,p:47,f:28,c:102})):[]}}
   return{settings:{kcal:2550,p:140,f:85,c:305,band:[2400,2700],pr:[125,155],rest:90,restM:150,awake:1,promo:0,prof:{goal:'red',sex:'M',act:'troche',tr:5,by:Y-30,h:180,at:dk(-o.at)}},days,foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}};
-const revH=p=>p.locator('.sec h2',{hasText:'Przegląd celu'}).count();
+const revH=async p=>{if(!await p.locator('#shade.on').count()){await p.locator('[data-a=kal]').first().click();await p.waitForTimeout(250);const n=await p.locator('#sheet h2',{hasText:'Przegląd celu'}).count();await p.locator('#sheet .top [data-a=close]').click();await p.waitForTimeout(150);return n}return p.locator('#sheet h2',{hasText:'Przegląd celu'}).count()};
 {const{ctx,p}=await seeded(revSeed({kgWk:0,log:1,at:40}));const{tap,st,shot}=helpers(p);
-await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);
-const v=nbs(await p.locator('#v').textContent());
+await tap('[data-a=kal]');await p.waitForTimeout(200);
+const v=nbs(await p.locator('#sheet').textContent());
 ok(v.includes('Przegląd celu')&&v.includes('Twoja waga stoi w miejscu, a plan zakłada spadek o 0,4 kg tygodniowo.')&&v.includes('Proponujemy 2350 zamiast 2550 kcal.'),'Postęp: waga stoi przy pełnym dzienniku, propozycja 2350 zamiast 2550 kcal');
 ok(await p.locator('[data-a=revOk]').count()===1&&await p.locator('[data-a=revWait]').count()===1,'przyciski „Przyjmij” i „Poczekaj 4 tygodnie”');
 await shot('69-przeglad');
@@ -270,19 +270,19 @@ await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');awai
 ok(+(await p.inputValue('#sk'))===2350,'„Policz od nowa” po przeglądzie liczy z nowym mnożnikiem ('+(await p.inputValue('#sk'))+' kcal)');
 await ctx.close()}
 {const{ctx,p}=await seeded(revSeed({kgWk:0,log:1,at:40}));const{tap,st}=helpers(p);
-await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);await tap('[data-a=revWait]');await p.waitForTimeout(200);
+await tap('[data-a=kal]');await p.waitForTimeout(200);await tap('[data-a=revWait]');await p.waitForTimeout(200);
 {const s=await st();ok(s.settings.kcal===2550&&s.settings.prof.next===dk(28)&&await revH(p)===0,'„Poczekaj 4 tygodnie”: cel bez zmian, następny przegląd za 28 dni')}
-await p.reload();await p.waitForTimeout(700);await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);
+await p.reload();await p.waitForTimeout(700);await tap('[data-a=kal]');await p.waitForTimeout(200);
 ok(await revH(p)===0,'po ponownym otwarciu karta dalej schowana');
 await ctx.close()}
 {const{ctx,p}=await seeded(revSeed({kgWk:-0.4,log:0,at:40}));const{tap,st,shot}=helpers(p);
-await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);const v=nbs(await p.locator('#v').textContent());
+await tap('[data-a=kal]');await p.waitForTimeout(200);const v=nbs(await p.locator('#sheet').textContent());
 ok(v.includes('Przegląd celu')&&v.includes('Twoja waga spada o 0,4 kg tygodniowo')&&v.includes('Wpisuj posiłki przez 4 tygodnie')&&await p.locator('[data-a=revOk]').count()===0,'sama waga bez dziennika: trend i zachęta do wpisywania posiłków');
 await shot('69b-przeglad-sama-waga');
 await tap('[data-a=revWait]');await p.waitForTimeout(150);ok((await st()).settings.prof.next===dk(28)&&await revH(p)===0,'„OK” chowa kartę na 4 tygodnie');
 await ctx.close()}
 {const{ctx,p}=await seeded(revSeed({kgWk:0,log:1,at:20}));const{tap}=helpers(p);
-await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);
+await tap('[data-a=kal]');await p.waitForTimeout(200);
 ok(await revH(p)===0,'cel ustawiony 20 dni temu: przegląd jeszcze się nie pokazuje');
 await ctx.close()}
 

@@ -62,8 +62,8 @@ for(const[n,set,W]of[['na początek, pasmo 2450–3050',{...CEL,prof:{...PR,at:d
   const zle=[];for(const[kc,ma]of W){const a=await open(set,{...dni(T),[dk(0)]:{id:dk(0),weight:80,items:kc?[{id:'t',meal:1,name:'Posiłek',g:300,kcal:kc,p:0,f:0,c:0}]:[]}}),t=await a.sum();if(!t.includes(ma))zle.push(kc+' kcal: jest „'+t.slice(0,40)+'”, ma być „'+ma+'”');await a.ctx.close()}ok(!zle.length,'koło, cel '+n+': do zapisanego celu '+zle.join('; '))}
 // 5. przegląd po 4 tygodniach przy spadku wagi: bez znanego wzrostu najpierw pytanie o wzrost
 {const d={};for(let i=40;i>=0;i--)d[dk(-i)]={id:dk(-i),weight:i>15?63:61.5,items:[]};const a=await open({kcal:1650,p:110,f:55,c:180,band:[1550,1750],pr:[100,125],prof:{goal:'red',sex:'K',by:Y-37,act:'troche',tr:0,at:dk(-40)}},d),{p}=a;
-await a.tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);const v=nbs(await p.locator('#v').textContent());ok(/Ważysz już 61,5 kg\. Podaj wzrost, a policzymy, czy dalej chudnąć\./.test(v),'odchudzanie poniżej 62 kg bez znanego wzrostu: pytanie o wzrost');
-await a.tap('#v [data-a=setGoal]');await p.waitForTimeout(200);ok(await p.locator('#obh').isVisible(),'„Podaj wzrost” otwiera cel z polem wzrostu');await a.ctx.close()}
+await a.tap('[data-a=kal]');await p.waitForTimeout(200);const v=nbs(await p.locator('#sheet').textContent());ok(/Ważysz już 61,5 kg\. Podaj wzrost, a policzymy, czy dalej chudnąć\./.test(v),'odchudzanie poniżej 62 kg bez znanego wzrostu: pytanie o wzrost');
+await a.tap('#sheet [data-a=setGoal]');await p.waitForTimeout(200);ok(await p.locator('#obh').isVisible(),'„Podaj wzrost” otwiera cel z polem wzrostu');await a.ctx.close()}
 
 ok(!errs.length,'bez błędów w konsoli '+errs.join(' | '));
 console.log(fails?fails+' FAILED':'ALL PASSED');await b.close();process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

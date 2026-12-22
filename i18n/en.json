@@ -1860,6 +1860,7 @@
   ".ses span",
   "textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file])",
   "kb",
+  "pis",
   "--kb",
   "px",
   "--kt",

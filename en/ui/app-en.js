@@ -4,7 +4,7 @@ import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shi
 import {DEF,KINDS,MEALS,S,active,adopt,blank,day,fixS,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.31.0';
 import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,typoAlts,unitsOf,vocab,when} from '../core/foods.js?v=1.31.0';
 import {bezGarnka,drabina,miary,regula,typG} from '../core/miary.js?v=1.31.0';
-import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,nextT,noKg,oddW,plan12,range,regular,restDef,restFor,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.31.0';
+import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,nextT,noKg,oddW,plan12,range,regular,restDef,restFor,sedzR,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,week1,work} from '../core/trening.js?v=1.31.0';
 import {DRUGI,INNY,naDrugi,plEx,wJezyku,wz} from '../core/jezyk.js?v=1.31.0';
 import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.31.0';
 import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.31.0';
@@ -38,7 +38,7 @@ const KLOW='Below 1200 kcal a day, set your diet with a doctor or dietitian.';
 const INFO={wydawca:'[PUBLISHER]',email:'[E-MAIL]'};
 // teksty licencji dołączonych części, pokazywane w Ustawieniach
 const LICS=[['barcode-detector, MIT','../vendor/LICENSE-barcode-detector.txt'],['zxing-wasm, MIT','../vendor/LICENSE-zxing-wasm.txt'],['ZXing-C++, Apache 2.0','../vendor/LICENSE-zxing-cpp.txt'],
-  ['onnxruntime-web, MIT','../vendor/paragon/LICENSE-onnxruntime.txt'],['PaddleOCR (models), Apache 2.0','../vendor/paragon/LICENSE-modele.txt'],
+  ['onnxruntime-web, MIT','../vendor/paragon/LICENSE-onnxruntime.txt'],['PaddleOCR (models), Apache 2.0','../vendor/paragon/LICENSE-modele.txt'],['MediaPipe Pose, Apache 2.0','../vendor/poza/LICENSE.txt'],
   ['Anthropic SDK, Apache 2.0','../vendor/LICENSE-anthropic-sdk.txt'],['Anton, SIL OFL 1.1','../fonts/OFL-Anton.txt'],['Barlow, SIL OFL 1.1','../fonts/OFL-Barlow.txt'],['Barlow Condensed, SIL OFL 1.1','../fonts/OFL-Barlow-Condensed.txt']];
 loadLocal(); // stan z localStorage od razu; IndexedDB i plik (aplikacja natywna) dochodzą w startStore
 let warned=0;
@@ -203,7 +203,7 @@ function vWorkout(w){
     const l=lastSets(e.name,w.id),wu=warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w));
     h+=`<div class="ex"><h3><span>${esc(e.name)}</span><button class="ib" data-a="exMenu" data-e="${ei}" aria-label="Exercise options">${IC.dots}</button></h3><p>${e.goal?'Goal: '+esc(e.goal)+' · ':''}${l?'Last time: '+l.map(s=>(num(s.w)>0?(BWX.test(e.name)?'+':'')+kg(num(s.w))+'×':'')+esc(s.r)).join(', '):'First time in your log'}</p>${e.note?`<p class="up">${esc(e.note)}</p>`:''}${exNote(e.name)?`<p class="nt">Note: ${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>reps</span>${e.sets.filter(s=>!s.done).length>1?`<button class="all" data-a="tickAll" data-e="${ei}" aria-label="All sets done">${IC.ok2}</button>`:'<span></span>'}</div>`+
       e.sets.map((s,si)=>{const on=!!cur&&cur[0]===ei&&cur[1]===si,at=`data-e="${ei}" data-s="${si}"`,im=m=>on||!soft?m:'none',bwx=BWX.test(e.name);return`<div class="set${s.done?' done':''}${on?' nx':''}" ${at}><button class="sn" data-a="setSel" ${at} aria-label="Set ${si+1}: select">${si+1}</button><input inputmode="${im('decimal')}" aria-label="${bwx?'Added weight in kg':'Weight in kg'}" placeholder="${bwx?'+kg':'kg'}" value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="${im('numeric')}" aria-label="Reps" placeholder="reps" value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Set done" aria-pressed="${!!s.done}">${IC.ok}</button>${on&&soft?whIn(e,s):''}</div>${on&&soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">Slide your finger up or down on the number. A tap opens the keyboard.</p>`:''}`}).join('')+
-      `<div class="exf"><button data-a="setAdd" data-e="${ei}">+ set</button>${e.sets.length>1?`<button data-a="setDel" data-e="${ei}">− set</button>`:''}</div></div>`;
+      `<div class="exf"><button data-a="setAdd" data-e="${ei}">+ set</button>${e.sets.length>1?`<button data-a="setDel" data-e="${ei}">− set</button>`:''}${cur&&cur[0]===ei&&sedzR(e.name)&&e.sets.some(s=>!s.done)?'<button data-a="sedz">Ref <i>trial</i></button>':''}</div></div>`;
   });
   if(w.ex.length&&w.ex.every(e=>e.sets.every(s=>s.done)))h+=`<div class="sec fin"><div class="card"><div class="row"><div>All sets done<small>Finish the workout and the goals for next time will update by themselves.</small></div></div><div style="padding:0 14px 14px"><button class="btn wide" data-a="finish">Finish workout</button></div></div></div>`;
   h+=`<div class="sec btns"><button class="btn sec2" data-a="exAdd">+ Exercise</button><button class="btn ghost" data-a="cancelW">Discard workout</button></div>`;
@@ -338,7 +338,7 @@ async function upCheck(force){
     else{up.dl=v;upDraw();if(await upGet(v)){up.v=v;up.dl=''}else up.at=0}
   }catch(e){up.err=1}
   up.busy=0;upDraw();upAuto()}
-function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&&!par&&!$('#shade').classList.contains('on'))upGo()} // par: niedokończone sprawdzanie paragonu jest tylko w pamięci strony
+function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&&!par&&!$('#sdz')&&!$('#shade').classList.contains('on'))upGo()} // par: niedokończone sprawdzanie paragonu jest tylko w pamięci strony
 function upGo(){lsSet('fit.upd',up.v);flushNow();location.reload()}
 function upBar(){const on=!!up.v&&!active(),nw=nwI>=0&&!on&&!active();$('#upd').hidden=!on;$('#nwp').hidden=!nw;if(nw){const n=nwKol().length;$('#nwt').textContent=`What's new: ${nwI+1}\u00a0of\u00a0${n}`;$('#nwp [data-a=nwGo]').textContent=nwI+1<n?'Next':'Done'}document.body.classList.toggle('upd',on||nw)}
 function upDraw(){upBar();const c=$('#verc');if(c)c.innerHTML=verCard()}
@@ -371,6 +371,7 @@ const NWG={
   trening(){trSel=null;tab='trening';render();scrollTo(0,0);return'#v .plk'},
   plyty(){tab='trening';render();if(wsorted().some(w=>w.end&&!w.kind))A.histAll({v:'p'});return'#sheet .alb'},
   liczby(){tab='postep';render();return'#v .wst .nbv'},
+  sedzia(){tab='trening';render();if(active())return'#v [data-a=sedz]';scrollTo(0,0);sedzOtw(1);return'#v .plk'}, // poza treningiem: Sędzia na próbę, bez wpisywania
   historia(){SET.dane();return'#sheet [data-a=hsNew]'},
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
   uwagi(){A.settings();return'#sheet .uwr'},
@@ -651,6 +652,28 @@ function hsPo(b){const c=hsCele(),n=b.w.length,pr=c&&c.L.some(e=>e.t.why==='prze
     (c&&c.L.length?`<h3 class="fh">Goals: ${esc(c.name)}</h3><div class="card">${c.L.map(e=>`<div class="row"><div>${esc(e.n)}<small>last time ${dshort(e.t.L.date)}: ${tg(e.n,e.t.L.w,e.t.L.r)}</small></div><b class="zpn">${tgo(e.n,e.t)}</b></div>`).join('')}</div><p class="cap" style="padding-left:0">${pr?'After a break of more than 6 weeks, goals start lighter. ':''}Calculated from your history. They update after every workout.</p>`:'')+
     `<button class="btn wide" style="margin-top:14px" data-a="close">Done</button><button class="btn ghost wide" data-a="hsUndo">Undo import</button>`)}
 let hsUn=null;const zA=x=>'from '+x; // „z Hevy”, ale „ze Strong”
+
+/* ---------- Sędzia, próbna wersja ----------
+   Telefon stoi, aparat patrzy, core/sedzia.js liczy pełne powtórzenia, a wynik wpada w serię tak, jakby ktoś ją odhaczył (A.tick), razem z przerwą.
+   Ćwiczenie poznaje sam, ale tylko spośród tych z dzisiejszego treningu, które umie ocenić (sedzR). Serię bez ciężaru zostawia do odhaczenia.
+   Po powrocie „Cofnij” zdejmuje wszystko, co wpisał. proba: poza treningiem, tylko do wypróbowania. */
+let sedzCz=0;
+function sedzOtw(proba){const w0=active();if(sedzCz||$('#sdz')||!w0&&!proba)return;sedzCz=1;
+  try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume();speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){} // dźwięk i głos trzeba włączyć od razu przy stuknięciu
+  const byl=new Map,p0=[restEnd,restLen];let ost=null; // byl: seria → powtórzenia sprzed Sędziego
+  const gdzie=r=>{const w=active(),c=w&&curS(w),i=w?[c?c[0]:-1,...w.ex.keys()].find(i=>i>=0&&sedzR(w.ex[i].name)===r&&w.ex[i].sets.some(s=>!s.done&&!byl.has(s))):undefined;return i===undefined?null:{i,e:w.ex[i],n:w.ex[i].sets.findIndex(s=>!s.done&&!byl.has(s))}};
+  const kgs=s=>num(s.w)>0?kg(num(s.w))+'\u00a0kg':'',opis=g=>{if(!g)return'';const s=g.e.sets[g.n];return[g.e.name,`set ${g.n+1} of ${g.e.sets.length}`,kgs(s),num(s.r)?`target ${s.r}`:''].filter(Boolean).join(' · ')};
+  const tekst=()=>{const{g,s,bez,n}=ost,co=`${g.e.name}: ${kgs(s)?kgs(s)+'\u00a0×\u00a0':''}${n}`;return!n?'Nothing logged.':bez?`${co}. The weight is missing: add it later and tick the set.`:`${co}. Logged, set ${g.n+1} of ${g.e.sets.length}.`};
+  import('./sedzia.js?v=1.31.0').then(m=>{sedzCz=0;m.sedzia({ac:actx,proba,znam:!proba&&lsGet('fit.sedz')==='1',naStart(){lsSet('fit.sedz','1')},...proba?{}:{
+    ruchy:[...new Set(w0.ex.map(e=>sedzR(e.name)).filter(Boolean))],celDla:r=>opis(gdzie(r)),teraz(){const w=active(),c=w&&curS(w);return c?sedzR(w.ex[c[0]].name):null},
+    naSerie(n,k){ost=null;const g=gdzie(k.ruch);if(!g)return{tekst:'All sets of this exercise are already done, so nothing is logged.'};
+      const s=g.e.sets[g.n],r0=s.r,bez=noKg(g.e.name,s.w);s.r=String(n);
+      if(bez){put('workouts',active().id);render()}else{g.e.okw=num(s.w);render();A.tick({e:String(g.i),s:String(g.n)});if(!s.done){s.r=r0;render();return{tekst:'This set couldn\'t be logged. Fix it in the workout.'}}}
+      byl.set(s,r0);ost={g,s,bez,n,r0};const d=gdzie(k.ruch),c=curS(active());
+      return{tekst:tekst(),wpisane:!bez,przerwa:restFor(g.e.name),nast:d?`Next: ${opis(d)}. Just start.`:c&&!active().ex[c[0]].sets[c[1]].done&&active().ex[c[0]]!==g.e?`Next up: ${active().ex[c[0]].name}.`:'That was the last set.'}},
+    naZmiane(n){const w=active();if(!ost||!w)return;const{s,bez,r0}=ost;ost.n=n;s.r=n?String(n):r0;if(!bez){s.done=n>0;if(n)s.t??=Date.now();else delete s.t}n?byl.set(s,r0):byl.delete(s);put('workouts',w.id);render();return{tekst:tekst()}},
+    naKoniec(){render();nxShow();if(byl.size)toast(`Ref: ${pl(byl.size,'set logged','sets logged','sets logged')}`,()=>{const w=active();if(!w)return;byl.forEach((r,s)=>{s.done=false;delete s.t;s.r=r});[restEnd,restLen]=p0;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);selS=null;put('workouts',w.id);render()})}}})})
+    .catch(()=>{sedzCz=0;toast('Couldn\'t load the Ref')})}
 
 /* ---------- akcje ---------- */
 /* ---------- Ustawienia w czterech sekcjach ----------
@@ -942,6 +965,7 @@ const A={
     put('workouts',w.id);close();render();toast('Swapped for: '+name,()=>{w.ex=before;put('workouts',w.id);render()})},
   exSave(){const name=$('#xn').value.trim();if(!name)return toast('Enter the exercise name');const w=active(),l=lastSets(name,w.id);
     w.ex.push({name,sets:(l||[{w:'',r:''},{w:'',r:''},{w:'',r:''}]).map(s=>({w:s.w,r:s.r,done:false}))});put('workouts',w.id);close();render()},
+  sedz(){sedzOtw()},
   exMenu(d){const w=active(),e=w.ex[+d.e];sheet(e.name,`<div class="btns" style="flex-direction:column"><button class="btn sec2" data-a="exMove" data-e="${d.e}" data-n="-1">Move up</button><button class="btn sec2" data-a="exMove" data-e="${d.e}" data-n="1">Move down</button><button class="btn sec2" data-a="exSwap" data-e="${d.e}">Swap for another</button><button class="btn sec2" data-a="exRest" data-e="${d.e}">Rest after a set: ${mmss(restFor(e.name))}</button><button class="btn sec2" data-a="exStep" data-e="${d.e}">Weight step: ${kg(stepFor(e.name))}\u00a0kg</button><button class="btn sec2" data-a="exHold" data-e="${d.e}">Hold weight: ${holdOn(e.name)?'yes':'no'}</button><button class="btn sec2" data-a="exNote" data-e="${d.e}">${exNote(e.name)?'Edit note':'Add note'}</button><button class="btn sec2" data-a="exDel" data-e="${d.e}">Remove from workout</button></div>`)},
   exRest(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return close();const c=restFor(e.name),own=(S.settings.rx||{})[nz(e.name)]>0;
     sheet('Rest: '+e.name,`<p class="cap" style="padding-left:0">How long to rest after each set of this exercise. Remembered for the next workouts, and +30 s still works during the rest.</p><div class="chips">${[60,90,120,150,180,240,300].map(x=>`<button data-a="exRestSet" data-e="${d.e}" data-n="${x}" aria-pressed="${x===c}">${mmss(x)}</button>`).join('')}</div>${own?`<button class="btn ghost wide" style="margin-top:10px" data-a="exRestSet" data-e="${d.e}" data-n="0">As in Settings (${mmss(restDef(e.name))})</button>`:''}`)},

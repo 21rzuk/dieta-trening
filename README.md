@@ -25,6 +25,7 @@ Dane na zrzutach są zmyślone.
 
 - Gotowe plany albo własny, z celem na każdy trening i rozpiską na 12 tygodni, liczoną z tego, co naprawdę zostało zrobione.
 - Kilogramy i powtórzenia ustawiane palcem, bez klawiatury. Licznik przerwy, rozgrzewka i krążki na gryf.
+- Sędzia (próbna wersja): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
 - Basen i cardio, rekordy, a po treningu okładka płyty z Twoich serii.
 
 **Postęp**
@@ -101,6 +102,7 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | `core/kesy.js`, `ui/kesy.js`, `ui/kesy-rys.js` | „Zjedz palcem”: który rysunek pasuje do produktu i ile waży jego część (`core/kesy.js`), gest, kęsy, dźwięk i słowa (`ui/kesy.js`), same rysunki (`ui/kesy-rys.js`). Test: `tests/kesy.js` |
 | `core/nowosci.js` | Lista „Co nowego”: co doszło w której wersji i gdzie to jest |
 | `core/etykieta.js` | Własny produkt ze zdjęcia etykiety: z kawałków tekstu odczytanych przez `platform/paragon-zdjecie.js` wybiera kcal, białko, tłuszcz i węglowodany na 100 g oraz porcję z opakowania. Decyduje najniższa kara: wiersz, kolumna, nagłówek „100 g”, kolejność wierszy i rachunek kalorii z makro. Niepewne liczby są zaznaczone na ekranie. Test: `tests/etykieta.js` |
+| `core/sedzia.js`, `platform/poza.js`, `ui/sedzia.js`, `ui/sedzia-wyglad.js` | Sędzia, próbna wersja: liczenie powtórzeń z punktów ciała (`core/`), model, który te punkty podaje (`platform/`, pliki w `vendor/poza/`), i ekran z aparatem (`ui/`) |
 | `core/plyty.js`, `ui/albumy.js`, `ui/okladki.js`, `ui/tasma.js` | Treningi jako płyty: tytuły i numery z historii (`plyty.js`), kafle w Historii i okładka z „Graj” (`albumy.js`), rysowanie okładek (`okladki.js`, wczytywane przy pierwszej okładce) i utwór cięty z bitu według serii i powtórzeń (`tasma.js` z `bit11.mp3`, dopiero po „Graj”). Test: `tests/plyty.js` |
 | `polityka.html` | Polityka prywatności (szkic z polami do uzupełnienia), pokazywana w Ustawieniach, w sekcji O aplikacji; ten sam adres posłuży dla App Store |
 | `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
@@ -265,6 +267,17 @@ Historię z Hevy, Strong i FitNotes wczytuje się plikiem CSV z tamtej aplikacji
 
 Historię z notatek wczytuje się jak kopię (Ustawienia, Dane, Wczytaj kopię): plik JSON z kluczem `workouts`, treningi mają `imp: 1`, więc w historii nie udają czasu trwania.
 
+### Sędzia (próbna wersja)
+
+Pod seriami bieżącego ćwiczenia stoi przycisk „Sędzia próba”, o ile to ćwiczenie umie policzyć (`sedzR` w `core/trening.js`): przysiad, martwy ciąg, wyciskanie leżąc i nad głowę, podciąganie, wznosy bokiem, uginanie, pompki. Telefon stoi, aparat patrzy, a pełne powtórzenia liczą się same i wpadają w serię tak, jakby ktoś ją odhaczył (`A.tick`), razem z przerwą. Bez stuknięcia w ten przycisk trening działa jak zawsze, a kod Sędziego nawet się nie wczytuje.
+
+- Połówek nie zalicza. Wynik poprawia się − i + na ekranie wyniku i przerwy, a po powrocie „Cofnij” zdejmuje wszystko, co wpisał. Seria bez ciężaru dostaje same powtórzenia i czeka na odhaczenie.
+- Ćwiczenie poznaje sam, spośród tych z dzisiejszego treningu, z pierwszeństwem dla bieżącego. Seria kończy się po 7 sekundach bez ruchu. Jeden pojedynczy ruch to nie seria (siadanie, zdejmowanie sztangi).
+- Model to MediaPipe Pose lite, w całości w telefonie. 15 MB pobiera się dopiero po „Teraz ja” albo wybraniu filmu, z paskiem postępu; pliki mają `?v=` w adresie, więc `sw.js` zostawia je w pamięci po pierwszym pobraniu. W `MODS` i `REST` w `sw.js` ich nie ma i nie powinno być. Obraz nie jest zapisywany ani wysyłany.
+- Osobne komunikaty: brak zgody na aparat, aparat zajęty, przerwane pobieranie, przeglądarka bez wymaganych możliwości, telefon wolniejszy niż trzy klatki na sekundę (wtedy proponuje film).
+- Poza treningiem otwiera go „Pokaż” w „Co nowego”: tylko do wypróbowania, nic nie wpisuje.
+- Sprawdzone na postaciach 3D i w silniku Safari na komputerze. Na prawdziwych ludziach i prawdziwym iPhonie jeszcze nie, stąd „próbna wersja”.
+
 ## Wygląd
 
 Czarno-biały, w stylu plakatu: nagłówki i duże liczby krojem Anton, przyciski i etykiety wersalikami (Barlow Condensed), zwykły tekst krojem Barlow. Fonty są w `fonts/` (z paczek @fontsource 5.3.1, licencja SIL OFL 1.1) i ładują się z aplikacji, więc telefon nie łączy się z Google Fonts, a teksty wyglądają tak samo bez internetu. Każdy krój ma dwa pliki: podstawowy alfabet łaciński i rozszerzony z polskimi znakami (`unicode-range`). Kolory są tylko w zmiennych CSS na początku `index.html` (`--bg`, `--card`, `--ink`, `--mut`, `--line`, `--edge`), osobno dla trybu jasnego i ciemnego. Test sprawdza, że na żadnym ekranie nie ma koloru poza odcieniami szarości.
@@ -316,6 +329,7 @@ node tests/nowosci.js light
 node tests/literowki.js light
 node tests/porcje.js light
 node tests/kesy.js light
+node tests/sedzia.js light
 node tests/klawiatura.js
 node tests/duza-czcionka.js light
 node tests/plyty.js light
@@ -372,6 +386,8 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/historia.js` sprawdza wczytywanie historii z innej aplikacji na wymyślonych plikach w układzie Hevy, Strong i FitNotes: jednostki, rozgrzewki, ten sam plik drugi raz, cofnięcie, zachowanie dawnych wpisów, pięć lat treningów i wersję angielską.
 
 `tests/plan-zdanie.js` sprawdza „Nowy plan” z tekstu: 29 wymyślonych planów (dyktowane, notatki, tabelki, dni) odczytanych co do serii, każdą nazwę z listy ćwiczeń, śmieci zamiast planu, a na ekranie poprawki, które zostają przy dalszym dyktowaniu, zapis, Cofnij i ręczny edytor. `silnik` puszcza samo czytanie tekstu.
+
+`tests/sedzia.js` sprawdza Sędziego: liczenie na wymyślonym szkielecie (ruchy, połówki, zmiana ćwiczenia, cztery klatki na sekundę), a na ekranie z podstawionym aparatem wpisanie serii, poprawki, Cofnij, brak zgody, przerwane pobieranie, za wolny telefon, głos po polsku i angielsku. Na końcu prawdziwy model ogląda `sedzia.webm`, film z postacią 3D (figura z ara3d-data, CC0), i działa po odłączeniu internetu.
 
 `tests/zakupy.js` sprawdza listę zakupów: ilości, zamianę ugotowanego na surowe, odhaczanie i oddawanie wcześniejszego zakupu, propozycje, 300 losowych dzienników oraz listę na ekranie. Też ma `silnik`.
 

@@ -1,5 +1,5 @@
 // Pomoc dla scenariuszy: stuknięcie w element, przesunięcie palcem, dane przykładowe (zmyślone).
-module.exports=({js,dotyk,pilot,shot,log,sleep})=>{const G={
+module.exports=P=>{const{js,dotyk,pilot,shot,log,sleep}=P,G={
   gdzie:(s,i=0)=>js((s,i)=>{const e=[...document.querySelectorAll(s)].filter(e=>e.getClientRects().length)[i];if(!e)return null;const q=e.getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,t=document.elementFromPoint(x,y),n=t&&t!==e&&!e.contains(t)?t.closest('hs-n,.nbp')||t:null;
     return{x,y,w:Math.round(q.width),h:Math.round(q.height),gora:Math.round(q.top),dol:Math.round(q.bottom),nad:n?n.tagName.toLowerCase()+(n.className?'.'+n.className:''):'',txt:e.textContent.trim().replace(/\s+/g,' ').slice(0,60)}},s,i),
   xy:(x,y,ms=70)=>dotyk([{x,y,t:0},{x,y,t:ms/1000}]),
@@ -8,6 +8,7 @@ module.exports=({js,dotyk,pilot,shot,log,sleep})=>{const G={
   linia(x1,y1,x2,y2,ms,o={}){const p=[{x:x1,y:y1,t:0}],h=(o.przed||0)/1000,n=Math.max(2,Math.round(ms/16));if(h)p.push({x:x1,y:y1,t:h});for(let i=1;i<=n;i++){const k=i/n,e=o.plynnie?k*k*(3-2*k):k;p.push({x:x1+(x2-x1)*e,y:y1+(y2-y1)*e,t:h+ms/1000*k})}if(o.po)p.push({x:x2,y:y2,t:h+(ms+o.po)/1000});return p},
   suw:(x1,y1,x2,y2,ms=250,o)=>dotyk(G.linia(x1,y1,x2,y2,ms,o)),
   D:n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},
+  async laduj(u='http://localhost:8123/'){await P.strona.wyslij({load:u});for(let i=0;i<80;i++){await sleep(300);try{if(await js(()=>location.href.startsWith('http://localhost:8123')&&document.readyState==='complete'&&!!document.querySelector('#v')&&document.querySelector('#v').children.length>0)){await sleep(500);return}}catch(e){}}throw new Error('strona się nie wczytała: '+JSON.stringify(await js(()=>[location.href,document.readyState,document.documentElement.outerHTML.slice(0,300)])))},
   bledy:async()=>{const l=await js('const l=window.__log||[];window.__log=[];return l');if(l.length)log('BŁĘDY STRONY',l);return l},
   stan:()=>js(()=>JSON.parse(localStorage['fit.v1']||'{}')),
   klaw:async()=>{const k=await pilot('klawiatura');return k},

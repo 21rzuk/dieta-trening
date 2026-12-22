@@ -1,0 +1,23 @@
+name: Szlif w symulatorze iPhone'a
+# Sprawdza dotyk, klawiaturę i wygląd w prawdziwym silniku iOS. Bez podpisu i bez konta Apple. Wyniki idą na gałąź claude/ios-wyniki.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/ios-safari']
+    paths: ['start.txt', 'project.yml', 'bieg.sh', 'pilot.js', 'Host/**', 'UITests/**', '.github/workflows/ios-safari.yml']
+permissions:
+  contents: write
+concurrency:
+  group: ios-safari
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: macos-26
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 1}
+      - run: ./bieg.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MINUTY: 60

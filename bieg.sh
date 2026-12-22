@@ -1,0 +1,27 @@
+#!/bin/bash
+# Całość na maszynie z macOS: projekt, symulator, test, pilot. Dziennik budowy trafia do wyników także wtedy, gdy coś się nie uda.
+export OUT=/tmp/wyniki;mkdir -p $OUT;cd "$(dirname "$0")"
+oddaj(){ (cd $OUT && rm -rf .git && git init -q -b w && git add -A && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Budowa" && git push -q -f "https://x-access-token:$GITHUB_TOKEN@github.com/21rzuk/dieta-trening" w:refs/heads/claude/ios-wyniki); }
+exec 3>&1;(
+set -x;date;ls -d /Applications/Xcode*.app;xcodebuild -version;xcrun simctl list runtimes;xcrun simctl list devices available|grep -E '^--|iPhone (1[67]|Air|18)';node -v
+defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false) > $OUT/budowa.txt 2>&1
+UDID=$(xcrun simctl list devices available -j | python3 -c "
+import json,sys,re
+d=json.load(sys.stdin)['devices'];k=sorted((k for k in d if 'iOS' in k and d[k]),key=lambda k:[int(x) for x in re.findall(r'\d+',k.split('iOS')[-1])])
+for r in reversed(k):
+  for n in ('iPhone 18 Pro','iPhone 17 Pro','iPhone 16 Pro','iPhone 17'):
+    for x in d[r]:
+      if x['name']==n: print(x['udid']);sys.exit()
+")
+export UDID;echo "urządzenie $UDID" >> $OUT/budowa.txt
+(xcrun simctl boot $UDID;xcrun simctl bootstatus $UDID -b;xcrun simctl spawn $UDID defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true;xcrun simctl spawn $UDID defaults write com.apple.Preferences AutomaticMinimizationEnabled -bool false;echo gotowy) > $OUT/budowa-symulator.txt 2>&1 &
+B=$!
+HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen >> $OUT/budowa.txt 2>&1
+xcodegen generate >> $OUT/budowa.txt 2>&1
+xcodebuild build-for-testing -project Pilot.xcodeproj -scheme Pilot -destination "id=$UDID" -derivedDataPath /tmp/dd > /tmp/xcode.txt 2>&1;K=$?
+grep -E "error:|warning: .*Pilot|\*\* " /tmp/xcode.txt | sort -u | head -60 > $OUT/xcode-bledy.txt;tail -30 /tmp/xcode.txt > $OUT/xcode-koniec.txt;echo "budowa: kod $K, $(date)" >> $OUT/budowa.txt
+wait $B
+if [ $K != 0 ];then oddaj;exit 1;fi
+oddaj
+(for i in 1 2 3 4 5 6;do [ -f /tmp/koniec ] && break;xcodebuild test-without-building -project Pilot.xcodeproj -scheme Pilot -destination "id=$UDID" -derivedDataPath /tmp/dd > $OUT/xcode-test.txt 2>&1;echo "test skończony, kod $?, $(date)" >> $OUT/xcode-test.txt;sleep 2;done) &
+node pilot.js

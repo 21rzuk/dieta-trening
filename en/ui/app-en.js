@@ -416,7 +416,7 @@ let DB=null,dbP=null;
 function loadDB(){
   if(dbP)return dbP;
   dbP=fetch('../i18n/products-en.txt?v='+DBV).then(res=>{if(!res.ok)throw 0;return res.text()}).then(t=>{const L=[],C=new Map;
-    for(const l of t.split('\n')){if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length<6)continue;const o={code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:'')),...(a[8]?{cala:1}:{}),src:''};L.push(o);if(o.code)C.set(o.code,o)}
+    for(const l of t.split('\n')){if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length<6)continue;const o={code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:'')),...(a[8]?{firma:nz(a[1].slice(a[1].lastIndexOf('('))+' '+a[7]),cala:+a[8]}:{}),src:''};L.push(o);if(o.code)C.set(o.code,o)}
     DB={L,C};if($('#fl'))flist()}).catch(()=>{dbP=null});
   return dbP;
 }
@@ -476,7 +476,9 @@ function flist(){
   const fv=favList(rc),kup=parItem?[]:kupLista(addMeal).map(f=>({...f,fav:isFav(f.name)?1:0,szuk:q?1:0})),nk=q?0:kup.length>10&&!kupAll?8:kup.length; // kupione z paragonu: pierwsza grupa, przy szukaniu na początku
   const find=(hit,first)=>{const seen=new Set,pick=l=>l.filter(f=>{const n=nz(f.name);if(seen.has(n))return false;seen.add(n);return!q||hit(n)});
   let all=q?pick([...kup,...fv,...own,...rc]).sort((a,b)=>(b.kup||0)-(a.kup||0)||(b.fav||0)-(a.fav||0)||first(a)-first(b)).concat(pick(BASE).sort((a,b)=>first(a)-first(b))):pick([...kup.slice(0,nk),...fv,...rc.slice(0,12),...own]);
-  if(q&&DB){const more=[];for(const f of DB.L){if(more.length>=40)break;if(hit(f.n)&&!seen.has(f.n)){seen.add(f.n);more.push(f)}}all=all.concat(more.sort((a,b)=>first(a)-first(b)))}
+  if(q&&DB){const more=[];let fir=0;for(const f of DB.L){if(more.length>=40)break;if(hit(f.n)&&!seen.has(f.n)){
+    if(f.firma&&!ws.some(w=>w.length>2&&f.firma.includes(w))&&++fir>12)continue; // „burger”, „chleb”: piekarnie i sieci nie wypychają produktów ze sklepów, chyba że szukasz firmy
+    seen.add(f.n);more.push(f)}}all=all.concat(more.sort((a,b)=>first(a)-first(b)))}
   return all.slice(0,60)};
   cand=find(n=>ws.every(w=>n.includes(w)),f=>nz(f.name).startsWith(q)?0:1);
   const typo=q&&!z&&!cand.length&&(DB||!dbP);if(typo)cand=findTypo(ws,[...kup,...fv,...own,...rc].map(f=>nz(f.name)),find);

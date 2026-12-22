@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Wkłada produkty z tools/miejsca.txt (piekarnie, kawiarnie, sieci) na początek produkty.txt, bez kodu kreskowego.
 Na początku, bo wyszukiwarka bierze z pliku pierwsze 40 trafień. Można puszczać wielokrotnie: poprzedni blok jest podmieniany.
-Dziewiąte pole „1” mówi aplikacji, że waga to cała sztuka i ma być podpowiadana bez poprawek.
+Dziewiąte pole mówi aplikacji, że to produkt firmy: „1” z wagą całej sztuki (podpowiadaną bez poprawek), „0” bez wagi.
   python3 tools/miejsca.py produkty.txt            # tylko sprawdza listę
   python3 tools/miejsca.py produkty.txt --zapisz   # po każdym odświeżeniu pliku, na końcu; potem zmienić DBV"""
 import os, sys
 
 NAGL = '# Bez kodu: produkty z piekarni i sieci, ze stron tych firm (adresy w tools/miejsca.txt), nie z Open Food Facts.'
 zrodlo = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'miejsca.txt')
-marka, out, zle, nazwy = '', [], [], set()
+marka, slowa, out, zle, nazwy = '', '', [], [], set()
 for nr, l in enumerate(open(zrodlo, encoding='utf-8'), 1):
     l = l.strip()
     if not l or l[0] == '#': continue
-    if l[0] == '=': marka = l[1:].split('|')[0].strip(); continue
+    if l[0] == '=': marka, _, slowa = (x.strip() for x in l[1:].split('|')[0].partition(';')); continue
     a = l.split('|')
     try:
         if len(a) != 6 or not marka: raise ValueError('zła liczba pól albo brak marki')
@@ -27,7 +27,7 @@ for nr, l in enumerate(open(zrodlo, encoding='utf-8'), 1):
     n = f'{a[0]} ({marka})'
     if n.lower() in nazwy: zle.append(f'{nr}: {n} drugi raz')
     nazwy.add(n.lower())
-    out.append('|'.join(['', n, *a[1:5]] + ([a[5], '', '1'] if a[5] else [])))
+    out.append('|'.join(['', n, *a[1:5]] + [a[5], slowa, '1' if a[5] else '0']))
 if zle: sys.exit('Do poprawy w tools/miejsca.txt:\n' + '\n'.join(zle))
 if '--zapisz' in sys.argv:
     plik = sys.argv[1]

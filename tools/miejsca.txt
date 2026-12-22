@@ -1,6 +1,7 @@
 # Produkty z piekarni, kawiarni i sieci z gotowym jedzeniem, przepisane ze stron samych firm. Nakłada je tools/miejsca.py.
 # Format: nazwa|kcal|białko|tłuszcz|węglowodany (na 100 g)|waga całej sztuki w g (puste, gdy firma jej nie podaje albo to cały bochenek czy ciasto na wiele porcji). Czego firma nie podaje, tego tu nie ma.
 # „= Marka | adres | data odczytu” zaczyna firmę; markę skrypt dopisuje do nazwy w nawiasie.
+# Po średniku przy marce: inne zapisy, po których też ma się znaleźć.
 = Lubaszka | https://lubaszka.pl/nasze-produkty/ | 2026-12-22
 Pizza salami|218|10|6.2|30|250
 Pizza hawajska|215|11|5|31|250
@@ -12,3 +13,144 @@ Kanapka z kurczakiem|174|7.7|7.6|18|220
 Pasztecik z kurczakiem BBQ|338|10|20|29|120
 Bułka wysokobiałkowa|279|18|8.5|30|100
 Skyrnik|248|7.2|20|9.3|170
+= McDonald's; mcdonalds mc donald | https://mcdonalds.pl/tabela-wartosci-odzywczych-dostawa/ (waga policzona z kcal na porcję i na 100 g) | 2026-12-22
+Big Mac|231|11.5|12|18|235
+McRoyal|256|15.4|13|18|214
+McDouble|252|14.8|13|19|162
+Hamburger|243|13|8.9|27|106
+Cheeseburger|254|13.3|11|25|120
+McChicken|229|11.1|9|25|189
+WieśMac|261|13.3|16|15|233
+Chikker|272|9.4|12|30|150
+McWrap Klasyczny z chrupiącym kurczakiem|209|9.1|8.5|23|274
+McWrap Bekon Deluxe z chrupiącym kurczakiem|248|9.6|13|23|261
+Podwójny McRoyal|263|18|16|13|303
+Podwójny WieśMac|279|16|19|10|347
+Jalapeño Burger|250|11.6|12|24|121
+Red Chikker|225|9.2|6.1|32|152
+Burger Drwala|287|12.2|16|22|319
+Chicken McNuggets 4 szt.|241|15|11|19|73
+Chicken McNuggets 6 szt.|241|15|11|19|109
+Chicken McNuggets 9 szt.|241|15|11|19|163
+Chicken McNuggets 20 szt.|241|15|11|19|362
+Chicken Tenders 3 szt.|267|19|14|17|135
+Chicken Tenders 5 szt.|267|19|14|17|225
+Frytki małe|287|3.6|14|36|80
+Frytki średnie|287|3.6|14|36|114
+Frytki duże|287|3.6|14|36|150
+Lody z polewą czekoladową|185|3.9|5.3|30|151
+McFlurry Lion|173|3.8|5.3|27|159
+Ciastko jabłkowe|284|2.9|15|34|80
+McMuffin Jajko|228|12|10|22|117
+McMuffin Avocado|178|7.4|9|17|159
+Sos słodko-kwaśny|172|0.3|1.3|39|30
+Sos barbecue|152|1.1|1.2|34|29
+Sos czosnkowy|709|1.1|77|3.6|24
+Sos śmietanowy|432|1.9|43|9.2|25
+Sos majonezowy|242|0.6|21|12|20
+Sos musztardowo-chrzanowy|618|1.9|67|3.7|19
+Sos 1000 wysp|202|1.1|19|6.7|41
+Sos winegret|478|0.3|52|2.9|39
+= KFC | https://kfc.pl/en/calories-nutritional-info-allergens-ingredients (tabela z 27.10.2026) | 2026-12-22
+Kentucky Nóżka|246|22|14|8.8|69
+Kentucky Pierś|236|27|11|7.3|100
+Kentucky Żebro|207|27|10|5.1|150
+Kentucky Udko|248|21|16|5.8|111
+Kentucky Skrzydło|291|24|17|11|65
+Hot & Spicy Nóżka|231|21|13|6.8|89
+Hot & Spicy Pierś|240|24|13|6.9|126
+Hot & Spicy Żebro|229|18|12|13|203
+Hot & Spicy Udko|286|18|20|8.6|139
+Hot & Spicy Skrzydełko|315|22|21|9.3|74
+Hot & Spicy Strips 1 szt.|288|21|19|9.9|32
+Hot Wings 1 szt.|320|20|21|14|36
+Hot & Spicy Bites|330|18|22|16|90
+Zinger Burger|262|15|13|21|170
+Zinger Max|246|17|12|17|240
+Zinger Ser & Bekon|262|15|13|20|200
+Grander Burger|252|12|13|20|300
+Grander Max|259|14|13|19|415
+Longer|244|12|6.4|34|127
+Cheeseburger|247|14|8|32|125
+iTwist|265|9|14|29|132
+Twister|256|10|13|25|226
+Mega Pocket|249|10|13|22|287
+Qurrito|301|15|16|23|230
+Qurrito Grande|337|15|20|25|320
+Grander Kentucky Gold Burger|263|11|14|24|320
+Halloumi Vege Burger|253|11|14|20|280
+Twister Halloumi Vege|268|11|17|17|260
+Tost z jajkiem i serem|245|11|13|21|150
+Brioszka śniadaniowa|272|12|13|27|250
+Bajgiel śniadaniowy|266|12|11|29|240
+Ryż i Strips Sweet Chilli|268|7.3|6|46|260
+Ryż i Strips Teriyaki|183|5.2|5.9|28|260
+Bites Sweet Chilli|308|15|19|20|182
+Bites Teriyaki|315|15|19|22|180
+Poke California Sun, ryż i strips|132|5|5.7|16|362
+Poke California Sun, sałata i strips|123|6.2|6.2|12|282
+Poke Sweetest Chilli, ryż i strips|131|6.9|4.8|16|332
+Poke Sweetest Chilli, sałata i strips|125|8.6|6.9|7.9|252
+Frytki|252|3.6|10|37|80
+Frytki duże|252|3.6|10|37|115
+Kubełek frytek|252|3.6|10|37|240
+Kentucky Gold Fries|305|4|17|32|155
+Kukurydza z masłem|134|3.7|2|25|125
+Krążki cebulowe 3 szt.|320|5.1|15|42|30
+Krążki cebulowe 6 szt.|320|5.1|15|42|60
+Coleslaw|105|1.5|7|11|140
+Popcorn Chicken M|313|17|18|20.5|90
+Popcorn Chicken L|313|17|18|20.5|180
+Popcorn Chicken Loaded Gold|308|9|17|30|240
+Popcorn Chicken Loaded BBQ|271|9|13|31|232
+Twister Classic|256|10|13|25|207
+Twister Classic Grande|248|11|15|19.5|298
+Twister Hawajski|254|11|13|23.5|217
+Twister Kentucky Gold|255|10|14|23.6|212
+Twister Teriyaki|242|10|12|24|234
+Masala Naan Burger, zinger|236|11|10|26.2|281
+Masala Naan Burger, strips|236|10|10|25.9|262
+Curry Naan Burger, zinger|238|12|11|23.4|281
+Curry Naan Burger, strips|260|10|13|25.6|262
+Masala Bowl|160|8|8|14.5|360
+Masala Lunchbox|179|8|5|27.5|262
+Curry Lunchbox|225|8|11|25.1|262
+Shake waniliowy 180 ml|120|3.1|4|20|180
+Shake truskawkowy 180 ml|130|2.8|2.8|24|180
+Shake czekoladowy 180 ml|181|3.6|5.8|29|180
+Creamies Krówka|188|3.6|7.5|27|150
+Creamies Czekolada|184|3.7|7.2|26|150
+Sos Kentucky Gold|430|0.7|36|26|25
+Sos Sweet Chili|172|0.5|1|42|25
+Sos BBQ|102|1.5|0|23|25
+Sos majonezowo-czosnkowy|432|2.4|43|8|25
+Sos majonezowy|435|1.1|45|7|25
+Ketchup|123|1.2|0|28|12
+= Stop Cafe Orlen | https://stopcafe.pl/sklady-alergeny-i-wartosci-odzywcze-produktow-stop-cafe/ | 2026-12-22
+Bagietka Hot Strips|226|9.8|7.6|29.2|240
+Bagietka Hot Strips ciemna|220|9.4|8.1|27.1|240
+Bagietka z jajkiem|212|8.2|8.4|25.5|240
+Bagietka z szynką|179|8.2|7|20.4|300
+Bagietka włoska|162|8.4|4.4|21.8|300
+Kajzerka z jajkiem sadzonym|299|12|14|32|190
+Kanapka z salami|261|9.1|16.8|17.3|210
+Kanapka ze stripsami z kurczaka i prażoną cebulką|249|11.4|10.8|25.8|190
+Burak Burger|204|5.8|10|24|320
+Halloumi Burger|253|6.4|14.6|23.3|290
+Go Burger|201|14.8|6.8|19.3|300
+Konkret Burger|210|13.4|9.7|17|320
+Konkret Burger Chilli|206|13.7|9|17|320
+Konkret Burger XXL|197|15.7|8.9|13.1|420
+Konkret Burger Chilli XXL|193|15.9|8.4|13.1|420
+Kurczak Burger|273|11.9|14|25|240
+Schab Burger|362|16|18|35|230
+Burger z kotletem wieprzowym|310|14.9|17.2|24|205
+Burger orientalny|181|13|6.4|17|290
+Schiacciata z kurczakiem|183|12.8|5.2|21|220
+Avo Konkret Burger|215|13|11|15.8|310
+Avo Chicken Wrap|236|9.4|11.9|21.8|240
+Wrap z kurczakiem i chorizo|220|13|9|19|250
+Wrap Kurczak|212|9.6|8.6|23.1|250
+Wrap Kurczak Chili|206|9.3|8.3|22.4|250
+Wrap Gyros|210|9.6|10|19.8|270
+Wrap Halloumi|258|11|14.7|19.4|265

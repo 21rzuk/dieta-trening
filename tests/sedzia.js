@@ -46,7 +46,7 @@ ok(!/play\.googleapis|clearcut|odml/i.test(fs.readFileSync(R('vendor/poza/vision
 
 /* ---------- ekran ---------- */
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']}),errs=[],obce=[];
-const ATRAPA=roz('vision_bundle.js'),UDAWANY="export const PoseLandmarker={createFromOptions:async()=>{if(window.PSUJ)throw new Error('brak pamieci');return{close(){window.ZAMK=1},detectForVideo(){const k=performance.now()+(window.WOLNO||0);while(performance.now()<k);const p=window.POZA&&window.POZA();return p?{landmarks:[p.lm],worldLandmarks:[p.w]}:{landmarks:[],worldLandmarks:[]}}}}};".padEnd(ATRAPA);
+const ATRAPA=roz('vision_bundle.js'),UDAWANY="export const PoseLandmarker={createFromOptions:async()=>{if(window.PSUJ)throw new Error('brak pamieci');return{close(){window.ZAMK=1},detectForVideo(c){const k=performance.now()+(window.WOLNO||0);while(performance.now()<k);if(window.CZARNY){const d=c.getContext('2d').getImageData(c.width>>1,c.height>>1,1,1).data;if(!d[0]&&!d[1]&&!d[2]){window.CZARNY();return{landmarks:[],worldLandmarks:[]}}}const p=window.POZA&&window.POZA();return p?{landmarks:[p.lm],worldLandmarks:[p.w]}:{landmarks:[],worldLandmarks:[]}}}}};".padEnd(ATRAPA);
 /* Aparat to rysowane płótno, a model oddaje pozy ze sceny (window.GRAJ). prawdziwy: bez podmiany modelu. */
 const otworz=async(st,o={})=>{const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:scheme,serviceWorkers:o.sw?'allow':'block',...o.ctx}),pob=[];
   await ctx.addInitScript(([st,poz,sc,zgoda,ls])=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('test')){localStorage.setItem('test','1');localStorage.setItem('fit.v1',st);localStorage.setItem('fit.nowe',ls||'99.0.0');localStorage.setItem('fit.ver','1.0.0')}
@@ -87,6 +87,12 @@ await tap('.set[data-e="0"][data-s="0"] [data-a=tick]');ok(await q.serie(0)==='8
 
 // dwa ćwiczenia z tym samym ruchem: pierwszeństwo ma to, z którego menu został otwarty
 {const q=await otworz(DANE({dwa:1}));await q.p.evaluate(()=>{window.SIEC=1});await q.trening();await q.wejdz(3);await q.tap('#sdz [data-s=ap]');await q.czekaj('Widzę Cię');await q.graj([['przysiad',[1,1]]]);ok(await q.czekaj('Przysiad goblet.*Wpisane',25000)&&await q.serie(3)==='20×2 ✓'&&await q.serie(0)==='80×5, 80×5','otwarty z menu drugiego przysiadu wpisuje serię tam, a nie do pierwszego');ok(!(await q.mowa()).length,'gdy są tylko głosy z sieci, milczy');await q.ctx.close()}
+
+// model, który się pogubił (prawdziwy umie tak w głębokim przysiadzie): od dołu drugiego powtórzenia widzi człowieka na opak, dopóki nie dostanie czarnego obrazu
+{const q=await otworz(DANE());await q.trening();await q.wejdz();await q.tap('#sdz [data-s=ap]');await q.czekaj('Widzę Cię');await q.graj([['przysiad',[1,1,1]]]);
+await q.p.evaluate(()=>{const P=window.POZA,o=({x,y,...r})=>({...r,x:x*Math.cos(1.3)-y*Math.sin(1.3),y:x*Math.sin(1.3)+y*Math.cos(1.3)});let zly=0,dol=0,ile=0;window.RAZY=0;window.CZARNY=()=>{if(zly)window.RAZY++;zly=0};
+  window.POZA=()=>{const k=P(),d=k.w[25].y-k.w[23].y<.12;if(d&&!dol&&++ile===2)zly=1;dol=d;return zly?{lm:k.lm,w:k.w.map(o)}:k}});
+const w=await q.czekaj('3 powtórzenia.*bez połówek',25000);ok(w&&await q.p.evaluate(()=>window.RAZY)===1,'model pomylił się w dole przysiadu: szuka postaci od nowa i nie gubi powtórzenia'+(w?'':': '+await q.D()));await q.ctx.close()}
 
 // domyślnie schowany, włącznik w Ustawieniach
 {const q=await otworz(DANE({wyl:1})),{p,tap}=q,ust=async()=>{await tap('#nav [data-t=dieta]');await tap('[data-a=settings]');await tap('#sheet [data-s=trening]')},wl=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('fit.v1')).settings.sedz);await q.trening();

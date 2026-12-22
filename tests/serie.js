@@ -59,7 +59,7 @@ await p.keyboard.type('58,5');ok(await I('w',0,0).inputValue()==='58,5'&&await n
 {const[x,y]=await grab('r');await T('touchStart',x,y);for(let i=1;i<=10;i++){await T('touchMove',x,y+3*i);await p.waitForTimeout(16)}const mid=await act();await T('touchEnd');await p.waitForTimeout(300);
 ok(mid==='w0decimal'&&await act()==='BODY'&&(await col('r',0)).startsWith('5 '),'przeciągnięcie przy otwartej klawiaturze: w trakcie nic nie skacze, potem klawiatura się chowa')}
 await K(0,3).tap();ok(await at()==='0:3','stuknięcie w kafelek serii wybiera ją');
-await p.reload();await p.waitForSelector('.set.nx');ok(await at()==='0:3'&&await col('w',0)==='58,5 62,5 62,5 62,5'&&await p.locator('.whh').count()===0,'po ponownym otwarciu wszystko jest na miejscu, bieżąca jest następna seria');
+await p.reload();await p.waitForSelector('.set.nx');ok(await at()==='0:3'&&await col('w',0)==='58,5 62,5 62,5 62,5'&&!(await p.locator('.whh').allTextContents()).join().includes('Inna liczba'),'po ponownym otwarciu wszystko jest na miejscu, bieżąca jest następna seria');
 await tick(0,3).tap();await p.waitForTimeout(900);ok(await at()==='1:0'&&await seen(),'po ostatniej serii koła są w następnym ćwiczeniu');
 // dodatkowa seria w skończonym ćwiczeniu
 ok(await p.locator('.ex').count()===1&&await p.locator('.exz').count()===3&&/8,|5,/.test(await p.locator('.exz.ok small').innerText()),'otwarte jest tylko bieżące ćwiczenie, skończone to jeden wiersz z wynikiem ('+await p.locator('.exz.ok small').innerText()+')');

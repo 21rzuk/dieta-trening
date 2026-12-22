@@ -16,7 +16,7 @@ const die = m => { console.error(m); process.exit(1); };
 
 // Czytnik paragonów i posiłek jednym zdaniem znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych.
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js'];
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/paragon-nazwy.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js'];
 
 // Miejsca, w których angielska wersja działa inaczej niż polska. Każde musi wystąpić w kodzie dokładnie raz (albo tyle razy, ile podano).
 const LATKI = {

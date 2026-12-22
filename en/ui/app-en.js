@@ -163,13 +163,13 @@ function rowItem(g){const i=g[0],n=g.length,t=tot(g),p=prepFor(i.name);
   return n>1?`<div class="stk">${row}${'<i aria-hidden="true"></i>'.repeat(Math.min(n,4)-1)}</div>`:row}
 function vDieta(){
   const d=day(cur),t=tot(d.items),g=S.settings,hasK=g.kcal>0,C=2*Math.PI*56;
-  // cel 0 = bez celu (nowa osoba bez profilu i bez własnego celu): w kole zjedzone kcal, obok białko bez liczby docelowej i „Ustaw cel”
+  // cel 0 = bez celu (nowa osoba bez profilu i bez własnego celu): w kole zjedzone kcal, obok białko bez liczby docelowej i „Policz cel kalorii”
   const bar=(n,l,v,goal)=>goal>0?`<div><div><span>${l}</span><span><b>${r(v)}</b> / ${goal} g</span></div><i><u style="width:${Math.min(100,v/goal*100)}%"></u></i></div>`:`<div><div><span>${l}</span><span><b>${r(v)}</b> g</span></div></div>`;
   // z celem (decyzja działu żywieniowego): kalorie jako pasmo (cel ± 5%, co najmniej ± 100 kcal), białko jako widełki
   // albo „co najmniej” przy własnym celu, tłuszcz i węglowodany małym drukiem; w kole: ile do pasma, „W celu” albo ile ponad
   const cs=celStan(),[lo,hi]=hasK?(cs.band||g.band||bandOf(g.kcal)):[0,0],zone=!hasK?'':t.kcal<lo?'pod':t.kcal>hi?'nad':'w',prg=g.pr&&g.pr.length===2?g.pr:null;
   const pbar=()=>{const top=prg?prg[0]:g.p;if(!(top>0))return bar('p','Protein',t.p,0);return`<div><div><span>Protein</span><span><b>${r(t.p)}</b> / ${prg?prg[0]+'–'+prg[1]:'min. '+g.p} g</span></div><i><u style="width:${Math.min(100,t.p/top*100)}%"></u></i></div>`};
-  const mac=hasK?`${pbar()}<p class="m2">Fat <b>${r(t.f)}</b>${g.f>0?' / '+g.f:''} g · Carbs <b>${r(t.c)}</b>${g.c>0?' / '+g.c:''} g</p><div><span>Eaten</span><span><b>${r(t.kcal)}</b> / ${lo}–${hi}<small> kcal</small></span></div>`:`${bar('p','Protein',t.p,g.p)}<button class="setg" data-a="setGoal">Set a goal</button>`;
+  const mac=hasK?`${pbar()}<p class="m2">Fat <b>${r(t.f)}</b>${g.f>0?' / '+g.f:''} g · Carbs <b>${r(t.c)}</b>${g.c>0?' / '+g.c:''} g</p><div><span>Eaten</span><span><b>${r(t.kcal)}</b> / ${lo}–${hi}<small> kcal</small></span></div>`:`${bar('p','Protein',t.p,g.p)}<button class="setg" data-a="setGoal">Work out a calorie goal</button>`;
   const big=!hasK?`<b class="num">${r(t.kcal)}</b><span>kcal eaten</span>`:zone==='pod'?`<b class="num">${r(lo-t.kcal)}</b><span>kcal to goal${cs.band?' to\u00a0start':''}</span>`:zone==='w'?`<b class="ok">On target</b><span>${r(t.kcal)} kcal</span>`:`<b class="num">${r(t.kcal-hi)}</b><span>kcal over goal</span>`;
   let h=head()+`<div class="sum"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/lo):1)} ${C}"/>`:''}</svg><div>${big}</div></div><div class="mac${hasK?'':' nog'}">${mac}</div></div></div>`;
   const gora=cur===today()?pasek():'',dol=[];
@@ -317,7 +317,7 @@ function revNow(){const g=S.settings,pr=g.prof||{};
 const celNp=(np,k)=>{const g=S.settings,pr=g.prof;pr.k=+k.toFixed(3);pr.at=today();delete pr.next;delete pr.pocz;Object.assign(g,{kcal:np.kcal,p:np.pm,f:np.f,c:np.c,band:np.band,pr:np.p});put('settings','main');render();toast('New goal: '+np.kcal+' kcal')}; // przyjęta propozycja: nowy mnożnik i cel na nowo ze wzoru
 const wlasny=(kcal,p)=>{const g=S.settings;if(kcal===g.kcal&&p===g.p)return{kcal,p,f:g.f,c:g.c};const f=kcal>0?r(kcal*.3/45)*5:0;return{kcal,p,f,c:kcal>0?Math.max(0,r((kcal-4*p-9*f)/20)*5):0}}; // z kalorii i białka wynika reszta: tłuszcz 30%, węglowodany to, co zostaje
 const zaNisko=(P,k)=>{const mn=P.bmi<18.5?Math.round(P.est/50)*50:0;if(k<mn)toast(`With a BMI below 18.5 the goal can't be lower than your needs, which is about ${mn} kcal.`);return k<mn}; // przy niedowadze własny cel nie niżej niż zapotrzebowanie (zaokrąglone jak w propozycji)
-/* Cel a własne wpisy (grudzień 2026). Bez celu: po 7 pełnych dniach jedno pytanie „Co dalej?”, „Bez celu” zamyka je na zawsze (zostaje „Ustaw cel”).
+/* Cel a własne wpisy (grudzień 2026). Bez celu: po 7 pełnych dniach jedno pytanie „Co dalej?”, „Bez celu” zamyka je na zawsze (zostaje „Policz cel kalorii”).
    Z celem ze wzoru: przez 14 dni „na początek” z szerszym pasmem (prof.pocz), a po 7 pełnych dniach poprawka, gdy wychodzi inaczej o co najmniej 100 kcal. */
 function celStan(){const g=S.settings,pr=g.prof||{},y=new Date().getFullYear();
   if(!(g.kcal>0)){if(g.propNie||pr.preg||pr.by&&y-pr.by<19)return{};const z=zDni(10);return z.dosc?{z}:{}}
@@ -797,7 +797,7 @@ async function privacyHtml(){const res=await fetch('../polityka.html',{cache:'no
   m.querySelectorAll('script,style,iframe,object,embed').forEach(e=>e.remove());m.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});return m.innerHTML}
 
 /* ---------- ekran powitalny i cel kalorii ----------
-   Nowa osoba (bez wpisów, treningów i planów) przy pierwszym uruchomieniu wybiera tylko, od czego zacząć (A.ob). Cel jest osobno, pod „Ustaw cel” (A.cel):
+   Nowa osoba (bez wpisów, treningów i planów) przy pierwszym uruchomieniu wybiera tylko, od czego zacząć (A.ob). Cel jest osobno, pod „Policz cel kalorii” (A.cel):
    trzy stuknięcia i waga palcem, a gdy są już własne wpisy, liczy się głównie z nich (zwyczaj i zTygodnia w core/cele.js).
    Profil: S.settings.prof = {goal, sex, by, h, act, tr, preg, k, at, next, pocz}; h tylko, gdy znany, pocz: szersze pasmo na pierwsze 14 dni. */
 const isNew=()=>!Object.keys(S.workouts).length&&!Object.keys(S.routines).length&&!Object.values(S.days).some(d=>d.items&&d.items.length||d.weight);
@@ -819,9 +819,10 @@ function calcRes(){const z=ob.z;if(ob.age==='17')return{blocked:'ponizej18'};if(
   const wz=ob.h>=100&&ob.h<=250,P=fromProf({goal:ob.goal,sex:ob.sex,by:obBy(),h:wz?ob.h:0,act:ob.act,tr:ob.tr,k:z?1:ob.k},ob.w,new Date().getFullYear()),o=plan(P),e=z&&zTygodnia(o.est,z),k=e?+(e/o.tdeeF).toFixed(3):P.k,x=e?plan({...P,k}):o;
   return{...x,k,wl:!!e,notes:x.notes.filter(n=>wz||!n.startsWith('bmi'))}}
 function calcUpd(){calcRead();const o=calcRes(),bl=o.blocked,nie=bl==='ponizej18'||bl==='ciaza',z=ob.z,b=obBrak();if(!$('#obt'))return;
-  $('#obhb').hidden=!oWzr();$('#obk').hidden=!!bl&&!ob.own;$('#obs').hidden=!bl||nie||!!ob.own;$('#obz').textContent=nie?'Save without a goal':'Save';if(!ob.own)$('#sk').value=bl?'':o.kcal;
+  $('#obhb').hidden=!oWzr();for(const id of['obw','obh'])$('#'+id).placeholder=nbStart(id); // na szaro zwykła waga i wzrost, od nich rusza palec
+  $('#obk').hidden=!!bl&&!ob.own;$('#obs').hidden=!bl||nie||!!ob.own;$('#obz').textContent=nie?'Save without a goal':'Save';if(!ob.own)$('#sk').value=bl?'':o.kcal;
   const pas=bl||ob.own||o.wl||o.k!==1?0:bandPocz(o.kcal,o.floor),bia=bl?'':` Protein ${o.p[0]}–${o.p[1]} g.`,L=nie?[bl==='ciaza'?TXT.ciaza:TXT.ponizej18]:ob.own?['Your own number.']:bl?[]:
-    [(pas&&z&&z.ile?`Not enough entries to base a goal on: ${z.ile} of 7 full days. `:'')+(o.wl?`From your diary: ${r(z.sr/10)*10} kcal a day on average.`:pas?`To start with, ${pas[0]} to ${pas[1]} kcal.`:'Based on your weight and entries.')+bia,...o.notes.map(n=>NOTE[n])];
+    [(pas&&z&&z.ile?`Not enough entries to base a goal on: ${z.ile} of 7 full days. `:'')+(o.wl?`From your diary: ${r(z.sr/10)*10} kcal a day on average.`:pas?`To start with, anywhere from ${pas[0]} to ${pas[1]} is good.`:'Based on your weight and entries.')+bia,...o.notes.map(n=>NOTE[n])];
   if(!nie&&(!bl||ob.own)){if(ob.goal==='red')L.push(TXT.red);L.push(TXT.dla)}$('#obt').innerHTML=L.map(x=>`<p class="cap">${x}</p>`).join('')}
 // Liczby bez klawiatury (1.21.0, przegląd pól z 21 gru): duża liczba, którą można stuknąć i wpisać, − i + (przytrzymanie przyspiesza), suwak przy liczeniu celu
 const NB={kk:{st:50,min:10,max:5000,snap:1},obh:{st:1,min:100,max:250},obw:{st:.5,min:30,max:400,dec:1,snap:1},wt:{st:.1,min:20,max:400,dec:1},sk:{st:50,min:0,max:9950,snap:1},sp:{st:5,min:0,max:995,snap:1},
@@ -1119,16 +1120,16 @@ const A={
     sheet('Settings',`<div class="card">${[['dieta','Diet',dietTxt(g)],
       ['dane','Data',(store.ok?'Saving works':'Saving doesn\'t work')+' · backup '+(S.backupAt?ago(S.backupAt):'not made yet')],
       ['info','About',`Version ${VER}${up.v?', newer one ready':up.at&&!up.dl?', up to date':''} · privacy · contact · licenses`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="nowe" data-u="1"><div>What's new<small>What has been added and where it is</small></div>${IC.go}</button>${uwRow()}</div>`)},
-  ob(d){const demo=!!(d&&d.demo),z=demo?' data-demo="1"':''; // demo: podgląd z „O aplikacji”, niczego nie zapisuje. Bez pytań: cel jest pod „Ustaw cel”, plany w Treningu
+  ob(d){const demo=!!(d&&d.demo),z=demo?' data-demo="1"':''; // demo: podgląd z „O aplikacji”, niczego nie zapisuje. Bez pytań: cel jest pod „Policz cel kalorii”, plany w Treningu
     sheet('',`<div class="wel zpw"><div>${demo?'<p class="obs">Preview, nothing will be saved</p>':''}<h1>Training and macros. That's it.</h1><p>No account. Your entries stay on your phone.</p></div><button class="btn wide" data-a="obGo" data-t="dieta"${z}>Log a meal</button><button class="btn wide" data-a="obGo" data-t="trening"${z}>Start training</button>${demo?'':'<button class="btn ghost wide" data-a="lang">Wersja polska</button>'}<p class="wz">${ZDRK}</p></div>`,'',undefined,'full')},
   obGo(d){close();if(d.demo)return toast('That was a preview. Your data hasn\'t changed.');lsSet('fit.zdr',String(Date.now()));if(d.t==='trening'){tab='trening';render()}else nwDod()},
-  cel(d){const pr=S.settings.prof||{},y=new Date().getFullYear(),w=lastW(),ma=S.settings.kcal>0; // „Ustaw cel”: trzy grupy po jednym stuknięciu i waga palcem; ruch jest z planu, wzrost tylko przy niskiej wadze, resztę poprawia własny tydzień
+  cel(d){const pr=S.settings.prof||{},y=new Date().getFullYear(),w=lastW(),ma=S.settings.kcal>0; // „Policz cel kalorii”: trzy grupy po jednym stuknięciu i waga palcem; ruch jest z planu, wzrost tylko przy niskiej wadze, resztę poprawia własny tydzień
     ob={goal:d.g||pr.goal,sex:pr.sex,age:pr.by?wiekOf(y-pr.by):'',by:pr.by,h:pr.h||0,h0:pr.h||0,w:w||0,act:pr.act||'troche',tr:trN()||pr.tr||0,k:pr.k||1,preg:pr.preg||0,z:ma?null:zDni(10)};
     const grp=(l,k,L)=>`${l?`<label>${l}</label>`:''}<div class="chips zpc" role="group" aria-label="${l||'Goal'}">${L.map(([v,t])=>chip(k,v,t)).join('')}</div>`;
-    sheet('Calorie goal',`${grp('','goal',OBG)}${grp('Sex, for the formula only','sex',SEXL)}${grp('Age','age',WIEK)}${ma||ob.preg||d.s?`<div id="obpg"${ob.sex==='M'?' hidden':''}>${grp('Pregnancy or breastfeeding','preg',[[0,'No'],[1,'Pregnant'],[2,'Breastfeeding']])}</div>`:''}<div class="mr"><div class="mrr"><label for="obw">Weight</label>${nbx('obw',w?d1(w):'','Weight','kg',4.4,'?')}</div><div class="mrr" id="obhb" hidden><label for="obh">Height</label>${nbx('obh',ob.h||'','Height','cm',3.4,'?')}</div></div><div id="obk">${nbx('sk','','Goal','kcal',4.6,'?')}</div><div id="obt"></div><div class="sbar"><button class="btn wide" data-a="calcSave" id="obz">Save</button><button class="btn ghost wide" data-a="settings" data-s="dieta" id="obs">I have my own number</button></div>`);
+    sheet('Calorie goal',`${grp('','goal',OBG)}${grp('Sex, for the formula only','sex',SEXL)}${grp('Age','age',WIEK)}${ma||ob.preg||d.s?`<div id="obpg"${ob.sex==='M'?' hidden':''}>${grp('Pregnancy or breastfeeding','preg',[[0,'No'],[1,'Pregnant'],[2,'Breastfeeding']])}</div>`:''}<div class="mr"><div class="mrr"><label for="obw">Weight</label>${nbx('obw',w?d1(w):'','Weight','kg',4.4,' ')}</div><div class="mrr" id="obhb" hidden><label for="obh">Height</label>${nbx('obh',ob.h||'','Height','cm',3.4,' ')}</div></div><div id="obk">${nbx('sk','','Goal','kcal a day',4.6,'?')}</div><div id="obt"></div><div class="sbar"><button class="btn wide" data-a="calcSave" id="obz">Save</button><button class="btn ghost wide" data-a="settings" data-s="dieta" id="obs">I have my own number</button></div>`);
     calcUpd()},
   nstep(d){const c=NB[d.t],el=$('#'+d.t);if(!c||!el)return;let v=num(el.value);const n=+d.n,lo=n<0&&v>0?Math.min(c.min,v):c.min; // szczypta albo łyżeczka ziół waży mniej niż 1 g: − nie może jej podnieść
-    const st=nbSt(c,v);if(!(v>0)&&!ETY.some(q=>q[0]===d.t))v=nbStart(d.t);else v=c.snap?(n>0?Math.floor(v/st+1e-9)*st+st:Math.ceil(v/st-1e-9)*st-st):r1(v+st*n);
+    const st=nbSt(c,v);if(!(v>0)&&!ETY.some(q=>q[0]===d.t))v=nbStart(d.t)+(d.t==='obw'||d.t==='obh'?n*c.st:0);else v=c.snap?(n>0?Math.floor(v/st+1e-9)*st+st:Math.ceil(v/st-1e-9)*st-st):r1(v+st*n);
     el.value=nbFmt(d.t,Math.min(c.max,Math.max(lo,v)));nbSync(el)},
   obSet(d){ob[d.k]=d.k==='preg'?+d.v:d.v;ob.own=0;if(d.k==='sex'){const pg=$('#obpg');if(pg)pg.hidden=d.v==='M';if(d.v==='M')ob.preg=0}
     document.querySelectorAll('#sheet [data-a=obSet]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(ob[b.dataset.k]))));calcUpd()}, // wszystkie grupy: płeć „mężczyzna” zeruje też odpowiedź o ciąży
@@ -1181,7 +1182,7 @@ const A={
     if(!o.key)return toast('Paste your API key');if(o.key.length<20||/\s/.test(o.key))return toast('This doesn\'t look like an API key');
     lsSet('fit.ai',JSON.stringify(o));close();toast('Saved. You can calculate macros in Diet, under Add.')},
   aiForget(){try{localStorage.removeItem('fit.ai')}catch(e){}close();toast('Key removed from the phone')},
-  setGoal(){A.cel({})}, // „Ustaw cel” z paska Diety, gdy celu nie ma
+  setGoal(){A.cel({})}, // „Policz cel kalorii” z paska Diety, gdy celu nie ma
   propNie(){S.settings.propNie=1;put('settings','main');render()},
   poczOk(d){const c=celStan(),pr=S.settings.prof;if(!pr)return;if(+d.v&&c.np)celNp(c.np,c.k);else{delete pr.pocz;put('settings','main');render()}},
   revOk(){const v=revNow();if(!v||v.kind!=='propozycja')return render();celNp(v.np,v.k)},
@@ -1301,7 +1302,7 @@ pasInit({
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id});const g=$('#kk');if(g)pisz(g,1);gone(x,y)}},
   wt:{u:'kg',min:20,max:400,st:()=>.1,val:()=>lastW(),name:()=>'Weight today',side:(el,v)=>wDif(v),save(el,v){saveWt(v)},tap(el,x,y){if(fresh(el))return;tab='postep';render();const w=$('#wt');if(w){w.scrollIntoView({block:'center'});w.focus()}gone(x,y)}},
   nb:{of(el){const id=el.dataset.t,c=NB[id],i=$('#'+id),was=i.value,b=num(was)>0?num(was):nbStart(id); // duża liczba z − i +
-    return{u:el.dataset.u,min:c.min,max:c.max,st:v=>nbSt(c,v),val:()=>b,name:()=>el.dataset.l,side:(_,v)=>id==='g'?r(pick.f.kcal*v/100*(pick.n||1))+' kcal':id==='eg'?r(num($('#ek').value)*v/100)+' kcal':id==='wt'&&lastW()?wDif(v):id==='pod'?r(tot(podO.it).kcal*v/100)+' kcal':'',live(_,v){i.value=v===b?was:nbFmt(id,v);nbSync(i)},save(){},tap(_,x,y){if(!fresh(el)){pisz(i,1);gone(x,y)}}}}},
+    return{u:el.dataset.u,min:c.min,max:c.max,st:v=>nbSt(c,v),val:()=>b,name:()=>el.dataset.l,side:(_,v)=>id==='g'?r(pick.f.kcal*v/100*(pick.n||1))+' kcal':id==='eg'?r(num($('#ek').value)*v/100)+' kcal':id==='wt'&&lastW()?wDif(v):id==='pod'?r(tot(podO.it).kcal*v/100)+' kcal':'',live(_,v){i.value=v===b&&was?was:nbFmt(id,v);nbSync(i)},save(){},tap(_,x,y){if(!fresh(el)){pisz(i,1);gone(x,y)}}}}},
   ew:{of(el){const f=el.dataset.f,w=f.endsWith('w'),i=$(`input[data-ew="${f}"]`),was=i.value,b=num(was);
     return{u:w?'kg':'reps',min:0,max:w?LIM.kg:100,st:()=>+el.dataset.st,val:()=>b,name:()=>el.dataset.l,live(_,v){i.value=v===b?was:cm(Math.round(v*100)/100)},save(){},tap(){if(!fresh(el))pisz(i,1)}}}},
   ai:{of(el){const x=aiRes.items[+el.dataset.i],i=$(`[data-ai="${el.dataset.i}"]`),was=i.value,b=num(was)>0?num(was):100; // gramy w wyniku ze zdjęcia

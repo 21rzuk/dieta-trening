@@ -50,10 +50,11 @@ ok((await sheet()).includes('Płeć, tylko do wzoru')&&!(await sheet()).includes
 await shot('60b-cel');
 await tap('[data-a=calcSave]');await p.waitForTimeout(100);ok((await tos(p)).includes('Podaj jeszcze: cel (np. schudnąć), płeć, wiek, wagę'),'„Zapisz” bez odpowiedzi mówi, czego brakuje');
 await tap(wyb(p,'goal','red'));await tap(wyb(p,'sex','M'));await tap(wyb(p,'age','30'));await p.waitForTimeout(80);
-await tap('[data-a=nstep][data-t=obw][data-n="1"]');const w80=await p.inputValue('#obw');await tap('[data-a=nstep][data-t=obw][data-n="1"]');ok(w80==='80'&&(await p.inputValue('#obw'))==='80,5','waga: pierwszy + stawia zwykłą wagę dla płci, następny dodaje 0,5 kg');
+const sz=await p.getAttribute('#obw','placeholder');
+await tap('[data-a=nstep][data-t=obw][data-n="1"]');const w80=await p.inputValue('#obw');await tap('[data-a=nstep][data-t=obw][data-n="1"]');ok(sz==='80'&&w80==='80,5'&&(await p.inputValue('#obw'))==='81',`waga: na szaro zwykła dla płci (${sz}), od niej idzie 0,5 kg`);
 await p.fill('#obw','77,1');await p.waitForTimeout(100);
 const w1=await wzor(p,{goal:'red',sex:'M',by:Y-37,act:'troche',tr:0},77.1),t2=await sheet();
-ok(+(await p.inputValue('#sk'))===w1.kcal&&t2.includes(`Na początek, od ${w1.pocz[0]} do ${w1.pocz[1]} kcal. Białko ${w1.p[0]}–${w1.p[1]} g.`),`wynik od razu, bez „Dalej”: ${w1.kcal} kcal, na początek ${w1.pocz.join('–')}`);
+ok(+(await p.inputValue('#sk'))===w1.kcal&&t2.includes(`Na początek dobrze jest między ${w1.pocz[0]} a ${w1.pocz[1]}. Białko ${w1.p[0]}–${w1.p[1]} g.`),`wynik od razu, bez „Dalej”: ${w1.kcal} kcal, na początek ${w1.pocz.join('–')}`);
 ok(t2.includes('Szacunek dla zdrowych dorosłych')&&t2.includes('ustal cel z lekarzem')&&t2.includes('116 123')&&!(await p.locator('#obs').isVisible()),'pod wynikiem: szacunek dla zdrowych dorosłych, a przy „Schudnąć” numer 116 123');
 await shot('61-wynik');
 await tap(wyb(p,'goal','utrz'));await p.waitForTimeout(80);ok(!(await sheet()).includes('116 123')&&+(await p.inputValue('#sk'))>w1.kcal,'„Utrzymać”: więcej kcal i bez numeru zaufania');await tap(wyb(p,'goal','red'));
@@ -104,7 +105,7 @@ await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
 await tap('[data-a=obGo][data-t=trening]');await p.waitForTimeout(250);
 ok(!(await open())&&await p.locator('#v [data-a=zpNew]').count()>0&&await p.locator('#v [data-a=presets]').count()>0&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Zacznij trening”: zakładka Trening z „Nowy plan” i gotowymi planami');
 await shot('62-trening-pusty');await tap('#nav [data-t=dieta]');await p.waitForTimeout(150);
-{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('Białko')&&!sum.includes('Tłuszcz')&&await p.locator('.sum [data-a=setGoal]').count()===1,'bez celu: białko bez liczby docelowej i przycisk „Ustaw cel”')}
+{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('Białko')&&!sum.includes('Tłuszcz')&&await p.locator('.sum [data-a=setGoal]').count()===1,'bez celu: białko bez liczby docelowej i przycisk „Policz cel kalorii”')}
 await shot('63-bez-celu');
 await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);ok(!/kalori/i.test(nbs(await p.locator('#v').textContent())),'Postęp bez celu: nic o kaloriach');
 await tap('[data-a=tab][data-t=dieta]');await p.waitForTimeout(150);

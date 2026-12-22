@@ -116,7 +116,8 @@ const setBad=(ei,si)=>wrong(['w','r'].map(f=>[document.querySelector(`input[data
 // Ten sam przycisk (plus i minus, „+ seria”, strzałki dni) działa za każdym razem, choć po narysowaniu od nowa jest innym elementem, dlatego porównuje się data-*.
 // gone: drugie stuknięcie ma nie działać, nawet gdy data-* są takie same: wiersze listy mają numery, a ptaszek serii i gwiazdka by się odznaczyły. fresh: liczba do przesuwania (pas-n) albo „Cofnij”, które właśnie wjechały pod palec. performance.now, bo zegar telefonu może się przestawić.
 const shut={t:-1e3,x:0,y:0,k:''},gone=(x=shut.x,y=shut.y)=>Object.assign(shut,{t:performance.now(),x,y,k:null});
-const fresh=el=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<300&&shut.x>q.left&&shut.x<q.right&&shut.y>q.top&&shut.y<q.bottom};
+const dwaR=el=>el&&el.closest('.dzp,.set.nx')?600:300; // na pasku „dziś” i na pulpicie treningu w miejsce zapisanej rzeczy wjeżdża następna, z takim samym ptaszkiem pod palcem: drugie stuknięcie czeka dłużej
+const fresh=el=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<dwaR(el)&&shut.x>q.left&&shut.x<q.right&&shut.y>q.top&&shut.y<q.bottom};
 const close=()=>{if($('#shade').classList.contains('on'))gone();stopScan();PLY.stop();swapItem=null;parItem=null;ety=null;$('#shade').classList.remove('on');$('#v').inert=false;$('#sheet').innerHTML='';$('#sheet').className='';kbSpr()}; // inert: strzałka nad klawiaturą nie wejdzie w pole serii schowane pod arkuszem
 
 /* ---------- widoki ---------- */
@@ -1268,7 +1269,7 @@ function whTick(o){ // jedno drgnięcie
   o.sd=!o.sd;s.style.left=o.sd?'-300%':'300%';s.getBoundingClientRect()}
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]'),k=el?JSON.stringify(el.dataset):'',n=performance.now(); // e.detail 0 to klawiatura i czytnik ekranu
-  if(e.detail){if(n-shut.t<300&&k!==shut.k&&Math.hypot(e.clientX-shut.x,e.clientY-shut.y)<20)return;Object.assign(shut,{t:n,x:e.clientX,y:e.clientY,k})}
+  if(e.detail){if(n-shut.t<dwaR(el)&&k!==shut.k&&Math.hypot(e.clientX-shut.x,e.clientY-shut.y)<20)return;Object.assign(shut,{t:n,x:e.clientX,y:e.clientY,k})}
   if(e.target.id==='shade')return close();
   const g=e.target.closest('.rg');if(g){if(!(rgd&&rgd.on))rgTap(g,e.clientX);rgd=null;return}
   if(!el)return;if(rep&&rep.b===el&&rep.n){rep=null;return}rep=null;unbad();if(A[el.dataset.a])A[el.dataset.a](el.dataset,el);

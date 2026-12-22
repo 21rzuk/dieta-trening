@@ -35,10 +35,13 @@ async function zglos(p,o,regula,ekran,el,opis,kroki,n){
 // pagehide każe aplikacji od razu dopisać to, co czeka na zapis (suwaki), jak przy schowaniu jej do tła
 const czytaj=p=>p.evaluate(()=>{dispatchEvent(new Event('pagehide'));return JSON.parse(localStorage['fit.v1']||'{}')});
 // do porównań: bez znaczników czasu, pustych dni i wyłączonych ulubionych (nic nie znaczą dla użytkownika), z domyślnymi ustawieniami tam, gdzie zapis ich nie ma
-const sens=s=>{const kopia=JSON.parse(JSON.stringify(s||{})),g=kopia.settings;for(const k of['days','foods','routines','workouts','favs'])kopia[k]=kopia[k]||{};kopia.settings={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1,promo:g?1:0,...g};
+const sens=s=>{const kopia=JSON.parse(JSON.stringify(s||{})),g=kopia.settings;kopia.settings={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1,promo:g?1:0,...g};
   for(const[k,f]of Object.entries(kopia.favs))if(f.off)delete kopia.favs[k];delete kopia.savedAt;delete kopia.nagAt;delete kopia.backupAt;for(const[k,d]of Object.entries(kopia.days||{}))if(!(d.items||[]).length&&d.weight==null)delete kopia.days[k];
+  for(const[k,v]of Object.entries(kopia))if(v&&typeof v==='object'&&!Object.keys(v).length)delete kopia[k];
   const pos=v=>Array.isArray(v)?v.map(pos):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).filter(k=>k!=='u').sort().map(k=>[k,pos(v[k])])):v;return JSON.stringify(pos(kopia))};
-const roznica=(a,b)=>{const x=JSON.parse(a),y=JSON.parse(b);return[...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>JSON.stringify(x[k])!==JSON.stringify(y[k])).join(', ')};
+// miejsca, w których dwa zapisy się różnią, z wartościami: „workouts.z.ex.0.sets.1.w: "80" → brak”
+const roznica=(a,b)=>{const out=[],J=v=>v===undefined?'brak':JSON.stringify(v).slice(0,40),id=v=>!!v&&typeof v==='object';
+  (function por(x,y,sc){if(out.length>2||JSON.stringify(x)===JSON.stringify(y))return;if(!id(x)||!id(y))return out.push(`${sc}: ${J(x)} → ${J(y)}`);for(const k of new Set([...Object.keys(x),...Object.keys(y)]))por(x[k],y[k],sc?sc+'.'+k:k)})(JSON.parse(a),JSON.parse(b),'');return out.join('; ')};
 
 async function otworz(b,o){
   const ctx=await b.newContext({viewport:{width:o.ekran[0],height:o.ekran[1]},deviceScaleFactor:1.5,colorScheme:o.tryb,hasTouch:true,isMobile:true,serviceWorkers:'block',acceptDownloads:true,locale:'pl-PL'});
@@ -91,7 +94,7 @@ async function klikaj(b,o,nr){
     let po=await p.evaluate(()=>[__T.odcisk(),__T.toast()]);
     if(po[0]===przed[0]&&!c.on&&c.tag==='BUTTON'&&!BEZ_ZMIAN.has(c.a)){await p.waitForTimeout(500);po=await p.evaluate(()=>[__T.odcisk(),__T.toast()]);
       if(po[0]===przed[0]&&!p.bledy.length){const c2=await p.evaluate(()=>{const e=__T.ruszona;if(!e||!e.isConnected)return null;const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]});if(c2){await p.touchscreen.tap(...c2);await p.waitForTimeout(400)}po=await p.evaluate(()=>[__T.odcisk(),__T.toast()])} // druga próba: człowiek też stuka jeszcze raz
-      if(po[0]===przed[0]&&!p.bledy.length)await zglos(p,o,'martwe',ekran,c.sig,`„${c.txt}”`,kroki)}
+      if(po[0]===przed[0]&&!p.bledy.length&&!await p.evaluate(()=>__T.naGranicy()))await zglos(p,o,'martwe',ekran,c.sig,`„${c.txt}”`,kroki)}
     for(const e of p.bledy.splice(0))await zglos(p,o,'wyjatek',ekran,c.sig,e,kroki);
     const teraz=await p.evaluate(()=>[__T.ekran(),__T.zlyTekst(),window.__xss,__T.wolne.splice(0),document.documentElement.scrollWidth-innerWidth]);
     for(const t of teraz[1])await zglos(p,o,'zly-tekst',teraz[0],t.el,t.txt,kroki);
@@ -103,7 +106,9 @@ async function klikaj(b,o,nr){
     if(po[1].n>przed[1].n&&po[1].cofnij&&po[1].on&&sens(st)!==stan0&&los()<.5){await p.waitForTimeout(250);const r=await p.locator('#toast button').boundingBox();if(r){await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);await p.waitForTimeout(120);kroki.push('Cofnij');
       const wrocil=sens(await czytaj(p)),bez=x=>/^save(Food|Portion)$/.test(c.a)?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x; // własny produkt i produkt z bazy online zostają na liście, cofa się tylko wpis
       if(bez(wrocil)!==bez(stan0))await zglos(p,o,'cofnij',ekran,c.sig,`po „${po[1].txt.slice(0,50)}” różni się: ${roznica(stan0,wrocil)}`,kroki)}}
-    if(k%30===29){const a=sens(await czytaj(p));await p.reload();await p.waitForFunction(()=>document.querySelector('#nav button'));await p.waitForTimeout(300);const c2=sens(await czytaj(p));kroki.push('zamknięcie i ponowne otwarcie');if(a!==c2)await zglos(p,o,'zgubione-dane',ekran,'start',`różni się: ${roznica(a,c2)}`,kroki)}
+    if(k%30===29){const a=sens(await czytaj(p));await p.reload();await p.waitForFunction(()=>document.querySelector('#nav button'));await p.waitForTimeout(300);const c2=sens(await czytaj(p));kroki.push('zamknięcie i ponowne otwarcie');
+      const stary=new Set(Object.entries(JSON.parse(a).workouts||{}).filter(([,w])=>!w.end&&w.start<NOW-4*36e5).map(([id])=>id)),bez=x=>{const s=JSON.parse(x);s.workouts=Object.fromEntries(Object.entries(s.workouts||{}).filter(([id])=>!stary.has(id)));return JSON.stringify(s)}; // trening bez ruchu od 4 godzin aplikacja sama kończy przy starcie
+      if(bez(a)!==bez(c2))await zglos(p,o,'zgubione-dane',ekran,'start',`różni się: ${roznica(bez(a),bez(c2))}`,kroki)}
   }
   podsumowanie.push({id:o.id,opis:o.opis,ekran:o.ekran.join('×'),kroki:KROKI,ekranow:zbadane.size});await p.context().close();console.log(`${o.id}: ${KROKI} kroków, ${zbadane.size} ekranów`)}
 

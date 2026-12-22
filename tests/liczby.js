@@ -56,9 +56,9 @@ test(async()=>{const a=await open();await a.tap('[data-a=add]');await a.tap('[da
 
 test(async()=>{const a=await open(),p=a.p,W='input[data-f=w][data-e="0"][data-s="0"]',R='input[data-f=r][data-e="0"][data-s="0"]',K='[data-a=tick][data-e="0"][data-s="0"]',s0=async()=>Object.values((await a.S()).workouts).find(w=>!w.end).ex[0].sets[0]; // seria w treningu
   await a.go('trening');await a.tap('[data-a=start][data-id=a],[data-a=startT][data-id=a]');const x=[];
-  for(const[s,v,n,good]of[[W,'-5','ciężar','80'],['input[data-f=r][data-e="0"][data-s="1"]','500','powtórzenia','8']]){await a.set(s,v);await a.tap('[data-a=tickAll][data-e="0"]');await p.waitForTimeout(60);const t=await a.toast(),w=Object.values((await a.S()).workouts).find(w=>!w.end);if(w.ex[0].sets.some(s=>s.done)||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
+  for(const[s,v,n,good]of[[W,'-5','ciężar','80'],['input[data-f=r][data-e="0"][data-s="1"]','5000','powtórzenia','8']]){await a.set(s,v);await a.tap('[data-a=tickAll][data-e="0"]');await p.waitForTimeout(60);const t=await a.toast(),w=Object.values((await a.S()).workouts).find(w=>!w.end);if(w.ex[0].sets.some(s=>s.done)||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
   ok(!x.length,'całe ćwiczenie jednym stuknięciem: zła liczba w jednej serii i nic się nie zapisuje '+x);
-  for(const[s,v,n]of[[W,'-5','ciężar'],[W,'99999','ciężar'],[W,'1,2,3','ciężar'],[R,'500','powtórzenia'],[R,'-8','powtórzenia']]){const good=s===W?'80':'8';await a.set(s,v);await a.tap(K);await p.waitForTimeout(60);const t=await a.toast();if((await s0()).done||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
+  for(const[s,v,n]of[[W,'-5','ciężar'],[W,'99999','ciężar'],[W,'1,2,3','ciężar'],[R,'5000','powtórzenia'],[R,'-8','powtórzenia']]){const good=s===W?'80':'8';await a.set(s,v);await a.tap(K);await p.waitForTimeout(60);const t=await a.toast();if((await s0()).done||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
   ok(!x.length,'seria: złe kilogramy i powtórzenia nie dają się odhaczyć '+x);await a.set(W,'82,5');await a.tap(K);await p.waitForTimeout(60);let s=await s0();ok(s.done&&s.w==='82.5'&&!await a.bad(),'dobra seria się odhacza');
   await a.set(W,'85');await a.set(W,'99999');s=await s0();ok(s.w==='85'&&await p.inputValue(W)==='85'&&(await a.toast()).includes('ciężar'),'zrobiona seria: po złej liczbie wraca ostatnia dobra ('+s.w+')');
   await a.set(R,'abc');s=await s0();ok(String(s.r)==='8'&&s.done,'zrobiona seria: litery w powtórzeniach też nie zostają');await a.ctx.close()});
@@ -79,6 +79,14 @@ test(async()=>{const a=await open(),p=a.p,n=async()=>Object.values((await a.S())
   ok(pod!==''&&await n()===n0+1&&await a.shut(),'dwa szybkie stuknięcia w „Zapisz”: jeden wpis, a przycisk pod arkuszem („'+pod+'”) się nie włącza');
   await p.waitForTimeout(100);await p.touchscreen.tap(...q);await p.waitForTimeout(200);ok(await n()>n0+1||!await a.shut(),'to samo miejsce chwilę później reaguje normalnie');
   if(!await a.shut())await a.tap('#sheet [data-a=close]');await a.tap('#nav [data-t=dieta]');ok(await p.locator('#nav [data-t=dieta][aria-current=true]').count()===1,'stuknięcie gdzie indziej zaraz po zamknięciu arkusza działa');await a.ctx.close()});
+
+test(async()=>{const a=await open(),e0=errs.length,dni=async()=>(await a.S()).days,x=[]; // Cofnij po przejściu na inny dzień
+  for(const[n,add]of[['jak wczoraj','[data-a=tpl][data-m="0"]'],['cały dzień','[data-a=copyDay]']]){await a.tap(add);const bylo=(await dni())[dk(NOW)].items.length;await a.tap('[data-a=day][data-n="1"]');await a.tap('#toast button');await a.p.waitForTimeout(60);const d=await dni();if(bylo!==1||d[dk(NOW)].items.length||d[dk(D(1))])x.push(n);await a.tap('[data-a=today]')}
+  await a.tap('[data-a=day][data-n="-1"]');await a.tap('[data-a=editItem]');await a.tap('[data-a=delItem]');for(const _ of'12')await a.tap('[data-a=day][data-n="-1"]');await a.tap('#toast button');await a.p.waitForTimeout(60);if((await dni())[dk(D(-1))].items.length!==1)x.push('usunięcie');
+  ok(!x.length&&errs.length===e0,'Cofnij działa także po przejściu na inny dzień '+x);await a.ctx.close()});
+
+test(async()=>{const k=dk(NOW),a=await open(JSON.stringify({...SEED,days:{[k]:{id:k,u:1,items:[{id:'z',name:'Zupa',meal:1,g:0,kcal:300}]}}}));await a.tap('[data-a=editItem]');await a.set('#g','50');await a.tap('[data-a=savePortion]'); // stary wpis bez gramów i makro
+  const i=(await a.S()).days[k].items[0];ok(i.g===50&&i.kcal===150&&i.p===0&&i.f===0&&i.c===0,'wpis bez gramów i makro: po zmianie porcji są liczby, a nie „null” '+JSON.stringify([i.g,i.kcal,i.p,i.f,i.c]));await a.ctx.close()});
 
 test(async()=>{for(const view of[[375,667],[390,844]]){const a=await open(undefined,view),p=a.p; // przycisk zapisu i komunikat
   const vis=async s=>p.evaluate(s=>{const b=document.querySelector(s),r=b.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return document.querySelector('#sheet').scrollTop===0&&r.bottom<=innerHeight&&b.contains(h)},s);

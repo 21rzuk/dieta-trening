@@ -8,7 +8,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 const NOW=new Date(2027,0,18,18),D=n=>{const d=new Date(NOW);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}; // poniedziałek
 const EX=[['Wyciskanie sztangi na ławce','6-10',80],['Wiosłowanie sztangą','8-12',70],['Podciąganie','5-8',''],['Wznosy bokiem','12-20',10],['Przysiad ze sztangą','5-8',100]],i=(id,name,g,k,p,f,c)=>({id,meal:0,name,g,kcal:k*g/100,p:p*g/100,f:f*g/100,c:c*g/100});
 const SEED={settings:{kcal:2500,p:160,f:80,c:280,promo:0},days:{[D(-1)]:{id:D(-1),u:1,weight:81.5,items:[i('i1','Banan',120,89,1.1,.3,23),i('i2','Skyr naturalny',150,64,12,0,4),i('i3','Migdały',30,579,21,50,22)]},[D(0)]:{id:D(0),u:1,items:[i('i4','Skyr naturalny',150,64,12,0,4)]}},foods:{},
-  routines:{a:{id:'a',u:1,name:'Góra A',d:0,o:0,c:D(-40),ex:EX.map(([name,reps])=>({name,sets:3,reps}))}},workouts:{w1:{id:'w1',u:1,name:'Góra A',date:D(-7),start:NOW-7*864e5,end:NOW-7*864e5+36e5,ex:EX.map(([name,,w])=>({name,sets:[8,8,7].map(r=>({w:String(w),r:String(r),done:true}))}))}},favs:{},savedAt:1};
+  routines:{a:{id:'a',u:1,name:'Góra A',d:0,o:0,c:D(-40),ex:EX.map(([name,reps])=>({name,sets:3,reps}))}},workouts:{w1:{id:'w1',u:1,name:'Góra A',date:D(-7),start:NOW-7*864e5,end:NOW-7*864e5+36e5,ex:EX.map(([name,,w])=>({name,sets:[8,8,7].map(r=>({w:String(w),r:String(r),done:true}))}))}},favs:{},lista:{_:{id:'_',d:D(0),dni:7},...Object.fromEntries(['Papier toaletowy','Gąbki','Płyn do naczyń','Worki','Zapałki','Folia','Ręczniki','Mydło','Świeczki'].map((name,o)=>['t:'+o,{id:'t:'+o,name,t:1,sek:5,o}]))},savedAt:1};
 (async()=>{
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[];let sieci=0;
 const open=async(w,h,ip)=>{const ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true,serviceWorkers:'block',colorScheme:process.env.THEME||'light'});await ctx.clock.install({time:NOW});
@@ -22,6 +22,7 @@ const open=async(w,h,ip)=>{const ctx=await b.newContext({viewport:{width:w,heigh
 const dodaj=a=>a.tap('[data-a=add]'),plan=a=>a.tap('#nav [data-t=trening]'),ust=async(a,s)=>{await a.tap('[data-a=settings]');await a.tap(`#sheet [data-s=${s}]`)};
 // ekran: jak wejść i który przycisk ma być widoczny przy pisaniu w każdym polu
 const EKRANY={
+  'lista zakupów':[a=>a.tap('[data-a=zak]'),'[data-a=zkDop]'],
   'Dodaj':[dodaj,''],'porcja':[async a=>{await dodaj(a);await a.tap('#fl [data-a=pick]')},'[data-a=savePortion]'],'zmiana porcji':[a=>a.tap('[data-a=editItem]'),'[data-a=savePortion]'],'własny produkt':[async a=>{await dodaj(a);await a.tap('[data-a=newFood]')},'[data-a=saveFood]'],
   'kod kreskowy':[async a=>{await dodaj(a);await a.tap('[data-a=skan]')},'[data-a=codeGo]'],'paragon z tekstu':[async a=>{await dodaj(a);await a.tap('[data-a=skan]');await a.tap('[data-a=skan][data-k=paragon]');await a.tap('[data-a=parPaste]')},'[data-a=parGo]'],
   'edytor planu':[async a=>{await plan(a);await a.tap('[data-a=editR][data-id]')},'[data-a=saveR]'],'ustawienia diety':[a=>ust(a,'dieta'),''],'ustawienia treningu':[a=>ust(a,'trening'),''],'strona na uwagi':[async a=>{await ust(a,'info');await a.tap('#sheet [data-s=uwagi]')},'[data-a=uwZap]'],'wczytaj kopię':[async a=>{await ust(a,'dane');await a.tap('[data-a=imp]')},'[data-a=impGo]'],

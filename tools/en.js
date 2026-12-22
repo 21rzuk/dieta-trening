@@ -136,7 +136,6 @@ const LATKI = {
     // gazetek z promocjami po angielsku nie ma
     ["JSON.parse(lsGet('fit.promo')||'null')", "null"],
     ["if(Date.now()-promoAt<36e5)return;", "return;"],
-    ["+(g.promo?' · promocje':'')", ""],
     [/<div class="card nag" style="margin-top:18px"><b>Promocje z gazetek<\/b>.*?<\/button>'}<\/div><\/div>/, ""],
     ["getJSON(u('pl'))", "getJSON(u('world'))"],
     ["if(!j||!(j.products||[]).length)j=await getJSON(u('world'));", ""],

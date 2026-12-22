@@ -1954,7 +1954,18 @@
   "{0}Policzone z Twojej historii.": "{0}Based on your history.",
   "Po kontuzji albo zmianie techniki. Starsze wyniki przestają się wtedy liczyć do celów.": "After an injury or a change of technique. Older results then stop counting towards goals.",
   "Hevy, Strong albo FitNotes. Cele policzą się z niej od razu.": "Hevy, Strong or FitNotes. Goals are worked out from it right away.",
-  "Każdy trening to okładka i utwór z Twoich serii. Stuknij, żeby posłuchać.": "Every workout is a cover and a track made from your sets. Tap to listen."
+  "Każdy trening to okładka i utwór z Twoich serii. Stuknij, żeby posłuchać.": "Every workout is a cover and a track made from your sets. Tap to listen.",
+  "W celu: {0} kcal{1}.": "On target: {0} kcal{1}.",
+  "Potrzebny własny klucz API Anthropic.": "Needs your own Anthropic API key.",
+  "{0}{1}. W telefonie {2} z wpisami i {3}. Usunięcie ikony kasuje wpisy.": "{0}{1}. On this phone: {2} logged and {3}. Removing the icon deletes your entries.",
+  "Ostatnia:": "Last:",
+  "Jeszcze nie zrobiona": "Not made yet",
+  "Co nowego{0}": "What's new{0}",
+  "Kopia zapasowa": "Backup",
+  "Trzy ostatnie kopie, które Szlif zrobił sam.": "The last three backups Szlif made on its own.",
+  "Zapis nie działa ·": "Saving is not working ·",
+  "Wersja {0}{1} · prywatność": "Version {0}{1} · privacy",
+  "Kopia zapasowa: {0}.": "Backup: {0}."
  },
  "bez": [
   "Good Lood",

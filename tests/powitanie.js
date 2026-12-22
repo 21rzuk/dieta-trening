@@ -86,7 +86,7 @@ await p.fill('#wt','77,1');await tap('[data-a=saveW]');await p.waitForTimeout(10
 await p.locator('[data-t=dieta]').click();await p.waitForTimeout(100);
 // Ustawienia, Dieta: dwie liczby i „Policz od nowa”
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
-ok(await p.locator('#sheet .mr input').count()===2&&await p.locator('#sf').count()===0&&(await sheet()).includes(`Na ekranie pasmo ${w1.band.join('–')} kcal, białko ${w1.p.join('–')} g.`),'Dieta w Ustawieniach: tylko kcal i białko, pod nimi pasmo');
+ok(await p.locator('#sheet .mr input').count()===2&&await p.locator('#sf').count()===0&&(await sheet()).includes(`W celu: ${w1.band.join('–')} kcal, białko ${w1.p.join('–')} g.`),'Dieta w Ustawieniach: tylko kcal i białko, pod nimi pasmo');
 await shot('66b-ustawienia-cel');
 await tap('#sheet [data-a=cel]');await p.waitForTimeout(150);
 ok((await title())==='cel kalorii'&&(await p.inputValue('#obw'))==='77,1'&&await p.locator('#sheet [aria-pressed=true]:visible').count()===3&&+(await p.inputValue('#sk'))===w1.kcal,'„Policz od nowa”: odpowiedzi, waga i wynik już są');
@@ -217,7 +217,7 @@ await ctx.close()}
 {const{ctx,p}=await seeded({settings:{kcal:1800,p:120,f:60,c:200,band:[1700,1900],pr:[105,130],rest:90,restM:150,awake:1,promo:0,prof:{goal:'red',sex:'K',act:'siedze',tr:3,by:Y-30,h:165,at:dk(-3)}},
   days:{[dk(0)]:{id:dk(0),weight:65,items:[]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()});const{tap,sheet,st,shot}=helpers(p);
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
-{const t=await sheet();ok(t.includes('Na ekranie pasmo 1700–1900 kcal, białko 105–130 g.'),'Ustawienia Diety: pasmo i widełki białka')}
+{const t=await sheet();ok(t.includes('W celu: 1700–1900 kcal, białko 105–130 g.'),'Ustawienia Diety: pasmo i widełki białka')}
 await tap('#sheet [data-a=cel]');await p.waitForTimeout(150);
 ok(await p.locator('#obpg').isVisible()&&await p.locator('#obpg [aria-pressed=true]').textContent()==='Nie','kobieta: pytanie o ciążę lub karmienie, domyślnie „Nie”');
 await tap('#obpg [data-v="1"]');await p.waitForTimeout(150);

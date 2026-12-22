@@ -247,9 +247,9 @@ const qVal=(e,f,x)=>f==='r'?String(r(x)):x>0||LOADED.test(e.name)&&!BWX.test(e.n
    Na liście zostaje po niej ślad (.setp) z tymi samymi liczbami. Na czas pisania z klawiatury wiersz wraca na listę (.pis), a na dół schodzi dopiero po dokończonym stuknięciu,
    żeby ptaszek nie uciekł spod palca między dotknięciem a kliknięciem. */
 let pisD=0;const pisO=()=>document.querySelectorAll('.pis').forEach(e=>{if(!e.contains(document.activeElement)||document.activeElement.tagName!=='INPUT')e.classList.remove('pis')});
-addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.pis'))pisD=performance.now()},true);addEventListener('click',()=>{if(pisD){pisD=0;setTimeout(pisO)}},true);
+addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.pis'))pisD=1},true);for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(pisD)setTimeout(()=>{pisD=0;pisO()},80)},true);
 addEventListener('focusin',e=>{const r=e.target.tagName==='INPUT'&&e.target.closest('.set.nx');if(r&&coarse())r.classList.add('pis')});
-addEventListener('focusout',()=>{if(pisD&&performance.now()-pisD<700)setTimeout(()=>{pisD=0;pisO()},700);else setTimeout(pisO)});
+addEventListener('focusout',()=>{if(!pisD)setTimeout(pisO)});
 const setP=(e,si)=>{const s=e.sets[si];return`<div class="set setp${s.done?' done':''}" aria-hidden="true"><b>${si+1}</b><b data-p="w">${esc(cm(s.w))||'–'}</b><b data-p="r">${esc(s.r)||'–'}</b><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>`};
 const dkT=(e,si)=>`<p class="dkt"><b>${esc(label(e.name))}</b><span>Set ${si+1} of ${e.sets.length}</span></p>`;
 const wLiscie=n=>{const p=n.previousElementSibling;return p&&p.matches('.setp')&&p.offsetHeight?p:n}; // miejsce serii na liście

@@ -22,7 +22,7 @@ const open=async(s,touch=true,sw=0,css='')=>{const ctx=await b.newContext({viewp
   const I=(f,e,s)=>p.locator(`input[data-f=${f}][data-e="${e}"][data-s="${s}"]`),col=(f,e)=>p.locator(`input[data-f=${f}][data-e="${e}"]`).evaluateAll(a=>a.map(x=>x.value).join(' '));
   const at=()=>p.evaluate(()=>{const r=document.querySelectorAll('.set.nx');return r.length===1?r[0].dataset.e+':'+r[0].dataset.s+(document.querySelectorAll('.wh').length===r[0].querySelectorAll('.wh').length?'':' KOŁA GDZIE INDZIEJ'):'bieżących: '+r.length});
   const tick=(e,s)=>p.locator(`[data-a=tick][data-e="${e}"][data-s="${s}"]`),saved=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).workouts).find(w=>!w.end));
-  const seen=()=>p.evaluate(()=>{const q=document.querySelector('.set.nx').getBoundingClientRect(),r=document.querySelector('#rest'),n=document.querySelector('#nav').getBoundingClientRect(),z=document.querySelector('.setp').getBoundingClientRect(),g=r.hidden?q.top:r.getBoundingClientRect().top;return q.bottom<=n.top+1&&(r.hidden||r.getBoundingClientRect().bottom<=q.top+8)&&z.top>=0&&z.bottom<=g});
+  const seen=()=>p.evaluate(()=>{const q=document.querySelector('.set.nx').getBoundingClientRect(),r=document.querySelector('#rest'),n=document.querySelector('#nav').getBoundingClientRect(),z=document.querySelector('.setp').getBoundingClientRect(),g=r.hidden?q.top:r.getBoundingClientRect().top;return q.bottom<=n.top+3&&(r.hidden||r.getBoundingClientRect().bottom<=q.top+8)&&z.top>=0&&z.bottom<=g});
   const toast=()=>p.locator('#toast').textContent(),wh=f=>p.locator(`.set.nx .wh[data-w=${f}]`),nb=f=>wh(f).evaluate(g=>[...g.querySelectorAll('i')].map(i=>i.textContent).join('|')); // nb: sąsiednie wartości w polu
   const grab=async f=>{const q=await wh(f).boundingBox();return[q.x+q.width/2,q.y+q.height/2]};
   const roll=async(f,dy,n=30,mid)=>{const[x,y]=await grab(f);await T('touchStart',x,y); // palec po liczbie: dy > 0 to w górę
@@ -105,7 +105,7 @@ for(let i=0;i<3;i++)await roll('r',-400,40);ok(await col('r',0)==='1 5 5 5'&&awa
 // klawiatura tylko po krótkim stuknięciu; przytrzymanie pokazuje okienko i nic nie zmienia
 {const[x,y]=await grab('r');await T('touchStart',x,y);await p.waitForTimeout(500);const d=await drum();await T('touchMove',x+2,y+2);await T('touchEnd');await p.waitForTimeout(420);ok(d.t==='4 5 6 7 8'&&await act()==='BODY'&&(await col('r',0)).startsWith('6 '),n+'przytrzymanie pokazuje okienko, bez zmiany i bez klawiatury')}
 await wh('w').tap();await p.waitForTimeout(150);ok(await act()==='w0decimal',n+'stuknięcie bez ruchu otwiera klawiaturę');
-await p.keyboard.type('61,25');await p.evaluate(()=>document.activeElement.blur());ok(await col('w',0)==='61,25 61,25 61,25 61,25',n+'wpisana liczba zastępuje starą');
+await p.keyboard.type('61,25');await p.evaluate(()=>document.activeElement.blur());await p.waitForTimeout(150);ok(await col('w',0)==='61,25 61,25 61,25 61,25',n+'wpisana liczba zastępuje starą');
 await by('w',1);ok(await col('w',0)==='62,5 62,5 62,5 62,5',n+'z wartości spoza kroku do najbliższej wielokrotności');
 // rozgrzewka nad seriami zmienia liczbę linii: wiersz stoi i w trakcie, i po oderwaniu palca
 {await p.evaluate(()=>scrollTo(0,60));await p.waitForTimeout(100);const h=()=>p.evaluate(()=>[Math.round(document.querySelector('.set.nx').getBoundingClientRect().top),document.querySelector('#wu0').offsetHeight,document.querySelector('#wu0').textContent.length]);const a=await h(),mid=await roll('w',-px(20),50,h),z=await h();

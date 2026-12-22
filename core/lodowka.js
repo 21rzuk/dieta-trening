@@ -3,11 +3,11 @@
    czego brakuje do pasma kalorii i widełek białka. Bez celu kalorii: same zwykłe porcje, bez dopasowywania.
    Zakupy nie mają ilości, więc świeże mięso, ryba i gotowe danie znikają z propozycji po dwóch wpisach od zakupu.
    Bez DOM i bez sieci. Test: tests/lodowka.js. */
-import {nz,r,shift,today} from './util.js?v=1.26.0';
-import {S,day,tot} from './state.js?v=1.26.0';
-import {grp,recents,short,stt} from './foods.js?v=1.26.0';
-import {bandOf} from './cele.js?v=1.26.0';
-import {kupione} from './paragon.js?v=1.26.0';
+import {nz,r,shift,today} from './util.js?v=1.25.6';
+import {S,day,tot} from './state.js?v=1.25.6';
+import {grp,recents,short,stt} from './foods.js?v=1.25.6';
+import {bandOf} from './cele.js?v=1.25.6';
+import {kupione} from './paragon.js?v=1.25.6';
 
 /* ---------- co czym jest w posiłku ----------
    rola(nazwa) = [rola, najmniej, zwykle, najwięcej, krok, nazwa sztuki?]. Przy sztukach krok to jedna sztuka.

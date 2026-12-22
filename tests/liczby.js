@@ -69,7 +69,7 @@ test(async()=>{const a=await open(),p=a.p;await a.go('trening');await a.tap('[da
   await p.waitForTimeout(600);ok(await p.evaluate(()=>{const r=document.querySelector('[aria-invalid]').getBoundingClientRect(),b=document.querySelector('.sbar').getBoundingClientRect();return r.top>0&&r.bottom<b.top}),'złe pole wjeżdża na ekran nad przycisk zapisu');
   await a.set('[data-ew="0:1:r"]','0');await a.set('[data-ew="0:0:w"]','82,5');await a.tap('[data-a=saveEW]');const e=(await a.S()).workouts.w7.ex[0];ok(e.sets.length===2&&e.sets[0].w==='82.5'&&await a.shut(),'dobre poprawki się zapisują, a 0 powtórzeń dalej usuwa serię');await a.ctx.close()});
 
-test(async()=>{const a=await open();await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=dieta]');const x=[]; // Ustawienia
+test(async()=>{const a=await open();await a.tap('.sum .ring');const x=[]; // cel kalorii
   for(const[s,n,g]of[['#sk','kalorie','2400'],['#sp','białko','150']]){x.push(...await refuses(a,s,['-5','99999','abc'],'[data-a=saveS]',n));await a.set(s,g)}
   await a.tap('[data-a=saveS]');const g=(await a.S()).settings;ok(!x.length&&g.kcal===2400&&g.p===150&&g.f===80&&g.c===270,'cele: złe liczby nie przechodzą, dobre tak '+x);await a.ctx.close()});
 
@@ -119,7 +119,7 @@ test(async()=>{for(const view of[[375,667],[390,844]]){const a=await open(undefi
   const o=[];await a.go('trening');await a.tap('[data-a=showW]');await a.tap('[data-a=editW]');o.push(await vis('[data-a=saveEW]'),await end());await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
   await a.tap('[data-a=klAdd]');await p.waitForTimeout(350);o.push(await vis('[data-a=klKon]'),await end());await p.evaluate(()=>document.querySelector('#sheet').scrollTop=0);await a.tap('#xl [data-a=klPick]');await p.waitForTimeout(60);
   o.push(await p.evaluate(()=>document.querySelector('#toast').getBoundingClientRect().bottom<=document.querySelector('[data-a=klKon]').getBoundingClientRect().top));await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
-  await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=dieta]');await a.tap('#sheet [data-a=cel]');o.push(await vis('[data-a=calcSave]'),await end());await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
+  await a.tap('#nav [data-t=dieta]');await a.tap('.sum .ring');await a.tap('#sheet [data-a=cel]');o.push(await vis('[data-a=calcSave]'),await end());await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
   await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=info]');await a.tap('[data-a=ob]');o.push(await vis('[data-a=obGo][data-t=dieta]'),await vis('[data-a=obGo][data-t=trening]'));
   ok(o.every(Boolean),view.join('×')+': „Zapisz” widać od razu w „Popraw serie”, planie i celu, oba przyciski w powitaniu, a komunikat nie zasłania zapisu '+o.map(Number).join(''));await a.ctx.close()}});
 

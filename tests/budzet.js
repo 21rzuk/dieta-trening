@@ -3,7 +3,8 @@
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const osoby=require('./tester/osoby'),U=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 // [rzeczy do dotknięcia bez wierszy z danymi, słowa interfejsu widoczne bez przewijania]; w nawiasie Dieta 1.36.0: 23 rzeczy i 52 słowa w pusty dzień
-const LIMIT={'dieta, pusty dzień':[13,30],'dieta, pierwszy dzień':[12,30],'dieta, po trzech posiłkach':[16,45],'kalendarz':[8,45],'trening':[31,45],'trening w toku':[68,48],'dodaj':[22,45],'ustawienia':[12,50]};
+// 14 i 17 zamiast 13 i 16: koło z kaloriami stało się przyciskiem do celu, na ekranie nic nie przybyło
+const LIMIT={'dieta, pusty dzień':[14,30],'dieta, pierwszy dzień':[12,30],'dieta, po trzech posiłkach':[17,45],'kalendarz':[8,45],'trening':[31,45],'trening w toku':[68,48],'dodaj':[22,45],'ustawienia':[12,50]};
 // Liczy to, co człowiek może dotknąć: przyciski, pola i liczby przesuwane palcem. Dane (produkty, dni kalendarza, propozycje poza ekranem) rosną same, więc się nie liczą.
 const licz=()=>{const on=document.querySelector('#shade').classList.contains('on'),kor=on?[document.querySelector('#sheet')]:[document.querySelector('#v'),document.querySelector('#nav')],DANE='.it,.stk,.cal,prz-n,.alb,.kl',W=innerWidth,H=innerHeight;
   const L=kor.flatMap(k=>[...k.querySelectorAll('button,input,select,textarea,label.btn,pas-n,a')]).filter(e=>{const q=e.getBoundingClientRect();return q.width>0&&q.height>0&&q.left<W&&!e.parentElement.closest('button,pas-n,label.btn')&&(!e.closest(DANE)||e.closest('.dk'))&&!e.disabled});

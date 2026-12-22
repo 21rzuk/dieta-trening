@@ -37,7 +37,7 @@ await go('wagaA');await wait();ok(await p.inputValue('#wt')==='177','„Popraw�
 await p.click('[data-a=saveW]');await wait();await go('saveW');await wait();ok(await kgs()===177&&!await open(),'„Tak, zapisz”: waga zapisana');
 await p.locator('[data-a=wagaA]').click();await wait();await p.fill('#wt','78,2');await p.click('[data-a=saveW]');await wait();ok(await kgs()===78.2&&!await open(),'poprawka na 78,2 i zwykła waga: bez pytania');
 // waga na ekranie celu
-await p.click('[data-a=settings]');await p.click('[data-a=settings][data-s=dieta]');await p.click('#sheet [data-a=cel]');for(const x of['[data-k=goal][data-v=utrz]','[data-k=sex][data-v=M]','[data-k=age][data-v="30"]'])await p.click('#sheet '+x);await p.fill('#obw','178');await p.click('[data-a=calcSave]');await wait();
+await p.locator('#nav [data-t=dieta]').click();await p.click('.sum .ring');for(const x of['[data-k=goal][data-v=utrz]','[data-k=sex][data-v=M]','[data-k=age][data-v="30"]'])await p.click('#sheet '+x);await p.fill('#obw','178');await p.click('[data-a=calcSave]');await wait();
 ok(await kgs()===78.2&&(await p.locator('#toast').textContent()).includes('Ostatnio było 77'),'cel z wagą 178: najpierw ostrzeżenie');
 await p.fill('#obw','78');await p.click('[data-a=calcSave]');await wait();ok(await kgs()===78,'po poprawce na 78 cel zapisany bez pytania');
 ok(!errs.length,'bez błędów w konsoli '+errs.join(' | '));

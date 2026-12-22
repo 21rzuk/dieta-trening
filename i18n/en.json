@@ -1925,7 +1925,10 @@
   "{0}Wykres": "{0}Chart",
   "Ustaw cel kalorii": "Set a calorie goal",
   "Nie pokazuj promocji": "Hide deals",
-  "Promocje są przy liście zakupów": "Deals are next to the shopping list"
+  "Promocje są przy liście zakupów": "Deals are next to the shopping list",
+  "Zmień cel kalorii": "Change calorie goal",
+  "W celu od {0} do {1} kcal.": "On target from {0} to {1} kcal.",
+  "{0} kcal dziennie{1}": "{0} kcal a day{1}"
  },
  "bez": [
   "Good Lood",
@@ -3084,7 +3087,8 @@
   "#sheet .nbv",
   ".di",
   "data-a=\"wagaA\"",
-  "pulpit"
+  "pulpit",
+  "#zpt"
  ],
  "porcje": {
   "szklanka": "cup",

@@ -13,7 +13,6 @@ import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-z
 import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.38.0';
 import {GRUPY,NOWE,nowsze} from '../core/nowosci.js?v=1.38.0';
 import {indeks,posilek,zdanie} from '../core/zdanie.js?v=1.38.0';
-import {lodowka,opis,poraNa} from '../core/lodowka.js?v=1.38.0';
 import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,odhacz,pozycjeL,promo,promoTxt,sekcja,sklepy,wszystkieL,zamiana} from '../core/zakupy.js?v=1.38.0';
 import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,ustaw,zaleglyStol} from '../core/stol.js?v=1.38.0';
 import {planZ} from '../core/plan-zdanie.js?v=1.38.0';
@@ -27,6 +26,7 @@ import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.38.0';
 import {drgIn,pas,pasInit,pasN} from './pas.js?v=1.38.0';
 import {kes} from '../core/kesy.js?v=1.38.0';
 import {kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ} from './kesy.js?v=1.38.0';
+import {karta,kartaInit,nastepnyPosilek,poRysowaniu,wpiszProp} from './karta.js?v=1.38.0';
 import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.38.0';
 import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.38.0';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -121,13 +121,13 @@ const setBad=(ei,si)=>wrong(['w','r'].map(f=>[document.querySelector(`input[data
 // Ten sam przycisk (plus i minus, „+ seria”, strzałki dni) działa za każdym razem, choć po narysowaniu od nowa jest innym elementem, dlatego porównuje się data-*.
 // gone: drugie stuknięcie ma nie działać, nawet gdy data-* są takie same: wiersze listy mają numery, a ptaszek serii i gwiazdka by się odznaczyły. fresh: liczba do przesuwania (pas-n) albo „Cofnij”, które właśnie wjechały pod palec. performance.now, bo zegar telefonu może się przestawić.
 const shut={t:-1e3,x:0,y:0,k:''},gone=(x=shut.x,y=shut.y)=>Object.assign(shut,{t:performance.now(),x,y,k:null});
-const dwaR=el=>!el?300:el.closest('.dzp')?600:el.closest('.set.nx')?450:300; // na pasku „dziś” i na pulpicie treningu w miejsce zapisanej rzeczy wjeżdża następna, z takim samym ptaszkiem pod palcem: drugie stuknięcie czeka dłużej. Serie odhaczane jedna po drugiej co pół sekundy mają wejść wszystkie
+const dwaR=el=>!el?300:el.closest('.dz .pls')?600:el.closest('.set.nx')?450:300; // na pulpicie Diety i na pulpicie treningu w miejsce zapisanej rzeczy wjeżdża następna, z takim samym ptaszkiem pod palcem: drugie stuknięcie czeka dłużej. Serie odhaczane jedna po drugiej co pół sekundy mają wejść wszystkie
 const fresh=el=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<dwaR(el)&&shut.x>q.left&&shut.x<q.right&&shut.y>q.top&&shut.y<q.bottom};
 const close=()=>{if($('#shade').classList.contains('on'))gone();stopScan();PLY.stop();swapItem=null;parItem=null;ety=null;$('#shade').classList.remove('on');$('#v').inert=false;$('#sheet').innerHTML='';$('#sheet').className='';kbSpr()}; // inert: strzałka nad klawiaturą nie wejdzie w pole serii schowane pod arkuszem
 
 /* ---------- widoki ---------- */
 // Na dziś w tytule leży niewidoczne pole daty, więc stuknięcie otwiera kalendarz telefonu; w innym dniu stuknięcie w tytuł wraca do dziś.
-function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="tab" data-t="postep">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Dziś</button>'}</div>`}
+function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="tab" data-t="postep">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Dziś</button>'}<button class="ib" data-a="settings" aria-label="Ustawienia">${IC.gear}</button></div>`}
 const gf=g=>String(g<10?r1(g):r(g)).replace('.',','),gst=g=>g<=20?1:g<=60?5:10; // krok gramów: orzechy i oliwa drobniej, mięso i ryż po 10
 const itm=id=>day(cur).items.find(i=>i.id===id);
 function setG(i,g){const o={...i},k=cur;for(const x of['kcal','p','f','c'])i[x]=(o[x]||0)*g/o.g;i.g=g;put('days',k);render();return()=>{Object.assign(i,o);put('days',k);render()}}
@@ -138,31 +138,28 @@ function x2(i){const d=day(cur,1),g=grpOf(i),n=g.length,nm=short(i.name); // dwa
     return toast(`${nm}: ${n} → ${2*n} szt.`,()=>{d.items=d.items.filter(x=>!c.includes(x));put('days',d.id);render()})}
   if(i.g>0){if(2*i.g>LIM.g)return toast(`Najwięcej ${LIM.g} g`);const a=gf(i.g),u=setG(i,2*i.g);return toast(`${nm}: ${a} → ${gf(i.g)} g`,u)}
   const o={...i};for(const x of['kcal','p','f','c'])i[x]=2*(o[x]||0);put('days',d.id);render();toast(`${nm}: ${r(o.kcal)} → ${r(i.kcal)} kcal`,()=>{Object.assign(i,o);put('days',d.id);render()})}
-/* Pulpit Diety (grudzień 2026): na dole stoi jedna rzecz do zrobienia teraz, a pod nią najwyżej trzy następne. Reszta czeka w kolejce i wchodzi, gdy zwolni się miejsce.
-   Nowa funkcja nie dostaje własnego miejsca na ekranie: dopisuje się do kolejki. Budżetu pilnuje tests/budzet.js. */
-const DKN=4;let dkS=null; // wybrana zakładka pulpitu; null: pierwsza z kolejki
-const dkPas=(k,v,u,b)=>`<div class="pls row qa it">${pas(k,v,u)}${b}</div>`,dkBtn=(a,t)=>`<div class="pls"><button class="btn" ${a}>${t}</button></div>`;
-const wagaO=()=>{const k=Object.keys(S.days).filter(k=>S.days[k].weight).sort().pop();return!day(today()).weight&&k&&k>=shift(today(),-14)?d1(S.days[k].weight):null}; // ostatnia waga, dopóki dziś jej nie ma i dopóki ktoś się waży
-let prL=[];
-function propozycje(m){const d=day(cur),y=day(shift(cur,-1)),L=tpls(m).map((t,j)=>({l:t.label,o:names(t.it),kcal:tot(t.it).kcal,a:`data-a="tpl" data-m="${m}" data-j="${j}"`}));
-  const lod=cur===today()?lodNow():{L:[]};if(lod.m===m)lod.L.forEach((t,j)=>L.push({l:'Z lodówki'+(t.wcel?' · i jesteś w celu':''),o:t.it.map(opis).join(' · '),kcal:t.kcal,a:`data-a="zLod" data-m="${m}" data-j="${j}"`}));
-  if(!d.items.length&&y.items.length&&!y.stol)L.push({l:'Cały dzień '+jak(shift(cur,-1)),o:pl(y.items.length,'produkt','produkty','produktów'),kcal:tot(y.items).kcal,a:'data-a="copyDay"'});return L}
-function posilekK(m){const L=day(cur).items.some(i=>i.meal===m)?[]:propozycje(m);
-  return`<div class="pls dkm">${L.length?`<div class="dks${L.length>1?' w':''}">${L.map(x=>`<button class="dkp" ${x.a}><small>${esc(x.l)}</small><span>${esc(x.o)}</span><b>${r(x.kcal)}</b></button>`).join('')}</div><button class="ib" data-a="add" data-m="${m}" aria-label="Dodaj coś innego: ${MEALS[m]}">${IC.plus}</button>`:`<button class="btn" data-a="add" data-m="${m}">+ Dodaj</button>`}</div>`}
-function kolejka(){ // posiłki stoją zawsze w tej samej kolejności; wpisany znika, a na jego miejsce wchodzi następna rzecz z listy
-  const dz=cur===today(),it=day(cur).items,h=new Date().getHours(),ma=m=>it.some(i=>i.meal===m),w=dz&&wagaO(),Q=[],R=[];
-  const M=[0,1,2,3].filter(m=>m===3||!ma(m)).map(m=>({k:'m'+m,n:m===3?'Przekąska':MEALS[m],c:()=>posilekK(m)}));if(!dz)return M;
-  const zs=!(swieto(cur)&&day(cur).stol)&&zaleglyStol(cur),W=w&&{k:'waga',n:'Waga',c:()=>dkPas('wt',w,'kg',`<button class="btn" data-a="wSame">Zapisz</button>`)};
-  if(zs)Q.push({k:'stol',n:zs.n,c:()=>`<div class="pls"><button class="btn" data-a="stol" data-k="${zs.k}">Co było na talerzu?</button><button class="ib" data-a="stPom" data-k="${zs.k}" aria-label="Pomiń">${IC.x}</button></div>`});
-  if(W)(h<11?Q:R).push(W);
-  if(zkTrwa()){const L=zkWid(),n=L.filter(x=>x.ok).length;Q.push({k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"',`Lista zakupów · ${n} z ${L.length}`)})}
-  if(kopiaT())(Date.now()-(S.backupAt||0)>14*864e5&&h>=17?Q:R).push({k:'kopia',n:'Kopia',c:()=>`<div class="pls"><button class="btn" data-a="backup">Zrób kopię</button><button class="ib" data-a="nagLater" aria-label="Później">${IC.x}</button></div>`}); // dawno bez kopii: wieczorem, przed resztą
-  if(revNow())R.push({k:'cel',n:'Cel',c:()=>dkBtn('data-a="tab" data-t="postep"','Zobacz przegląd celu')});
-  if(!zkTrwa()&&zakCard())R.push({k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"','Ułóż listę zakupów')});
-  return[...Q,...M,...R].slice(0,DKN)}
-function dieta_pulpit(){const Q=kolejka(),t=cur===today(),m='m'+(t?poraNa(day(cur).items,new Date().getHours()):-1),p=Q[0]&&!/^m/.test(Q[0].k)?Q[0]:Q.find(q=>q.k===m)||Q[0],x=Q.find(q=>q.k===dkS)||p;
-  return`<div class="dk">${x.c()}<div class="plb">${Q.map(q=>`<button data-a="dkSel" data-k="${q.k}" aria-pressed="${q===x}">${esc(q.n)}</button>`).join('')}</div></div>`}
-function saveWt(v){const k=today(),d=day(k,1),o=d.weight;d.weight=v;put('days',k);render();toast('Waga na dziś: '+d1(v)+' kg',()=>{if(o)d.weight=o;else delete d.weight;put('days',k);render()})}
+/* Pulpit Diety (grudzień 2026): na dole stoi jedna rzecz do zrobienia teraz, a pod nią wybór: waga i cztery posiłki, zawsze w tej samej kolejności i pod swoimi nazwami.
+   Przed nimi najwyżej jedna rzecz ponadto (kolejka: dodatek). Nowa funkcja nie dostaje własnego miejsca na ekranie, tylko staje w tej kolejce. Budżetu pilnuje tests/budzet.js. */
+let dkS=null,dkI=0; // wybrana zakładka pulpitu (null: wybiera aplikacja) i liczba produktów w tym posiłku, gdy ją wybrano: po dopisaniu wybór znów należy do aplikacji
+const DKP=['Śniadanie','Obiad','Kolacja','Przekąska'],ileM=m=>day(cur).items.filter(i=>i.meal===m).length;
+const wagi=()=>Object.keys(S.days).filter(k=>S.days[k].weight).sort(),wazyS=()=>{const t=today();return wagi().filter(k=>k<t&&k>=shift(t,-7)).length>=3}; // waży się regularnie: rano waga jest pierwsza
+const wagaP=()=>{const w=day(today()).weight;return`<div class="pls row qa it">${pas('wt',d1(w||lastW()),'kg')}${w?'':'<button class="btn" data-a="wSame">Zapisz wagę</button>'}<button class="ib" data-a="wagaA" aria-label="Wykres wagi">${IC.chart}</button></div>`};
+const posilekP=m=>{const k=ileM(m)?'':karta(cur,m);return k?`<div class="pls dkm"><div class="naCz">${k}</div><button class="inne" data-a="add" data-m="${m}" aria-label="${MEALS[m]}: coś innego">${IC.plus}Inne</button></div>`:`<div class="pls dkm"><button class="btn" data-a="add" data-m="${m}">+ ${DKP[m]}</button></div>`};
+const dkBtn=(a,t,x='')=>`<div class="pls"><button class="btn" ${a}>${t}</button>${x}</div>`,dkX=(a,l)=>`<button class="ib" ${a} aria-label="${l}">${IC.x}</button>`;
+function dodatek(gotowe){ // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia i układanie listy dopiero, gdy posiłki są wpisane
+  const zs=!(swieto(cur)&&day(cur).stol)&&zaleglyStol(cur);
+  if(zs)return{k:'stol',n:zs.n,c:()=>dkBtn(`data-a="stol" data-k="${zs.k}"`,'Co było na talerzu?',dkX(`data-a="stPom" data-k="${zs.k}"`,'Pomiń'))};
+  if(zkTrwa()){const L=zkWid(),n=L.filter(x=>x.ok).length;return{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"',`Lista zakupów · ${n} z ${L.length}`)}}
+  if(!gotowe)return null;
+  if(kopiaT())return{k:'kopia',n:'Kopia',c:()=>dkBtn('data-a="backup"','Zapisz kopię wpisów',dkX('data-a="nagLater"','Później'))};
+  if(revNow())return{k:'cel',n:'Cel',c:()=>dkBtn('data-a="tab" data-t="postep"','Zobacz przegląd celu')};
+  return zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"','Ułóż listę zakupów')}:null}
+function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(np<0),W=dz&&wagi().length>0,h=new Date().getHours();
+  const Q=[...(D?[D]:[]),...(W?[{k:'waga',n:'Waga',c:wagaP}]:[]),...MEALS.map((n,m)=>({k:'m'+m,n,c:()=>posilekP(m)}))];
+  if(/^m/.test(dkS||'')&&ileM(+dkS[1])>dkI)dkS=null;
+  const p=D&&(D.k==='stol'||np<0)?D.k:W&&h<11&&!day(cur).weight&&wazyS()?'waga':'m'+(np<0?3:np),x=Q.find(q=>q.k===dkS)||Q.find(q=>q.k===p);
+  return`<div class="dk">${x.c()}<div class="plb" role="group" aria-label="Co zapisać">${Q.map(q=>`<button data-a="dkSel" data-k="${q.k}" aria-pressed="${q===x}">${esc(q.n)}</button>`).join('')}</div></div>`}
+function saveWt(v){if(dkS==='waga')dkS=null;const k=today(),d=day(k,1),o=d.weight;d.weight=v;put('days',k);render();toast('Waga na dziś: '+d1(v)+' kg',()=>{if(o)d.weight=o;else delete d.weight;put('days',k);render()})}
 let cmin=0;const cPrev=n=>(cardios().filter(w=>w.name===n).sort((a,b)=>b.start-a.start)[0]||{min:45}).min;
 const grpOf=i=>{const k=gkey(i),l=day(cur).items.filter(x=>gkey(x)===k);return l.includes(i)?l:[i]};
 function rowItem(g){const i=g[0],n=g.length,t=tot(g);
@@ -176,14 +173,14 @@ function vDieta(){
   // z celem (decyzja działu żywieniowego): kalorie jako pasmo (cel ± 5%, co najmniej ± 100 kcal), białko jako widełki
   // albo „co najmniej” przy własnym celu, tłuszcz i węglowodany małym drukiem; w kole: ile do pasma, „W celu” albo ile ponad
   const [lo,hi]=hasK?(g.band||bandOf(g.kcal)):[0,0],zone=!hasK?'':t.kcal<lo?'pod':t.kcal>hi?'nad':'w',prg=g.pr&&g.pr.length===2?g.pr:null,sw=swieto(cur),bez=zone==='nad'&&sw; // bez: w święto bez „ponad cel”, sama liczba
-  const pbar=()=>{const top=prg?prg[0]:g.p;if(!(top>0))return bar('p','Białko',t.p,0);return`<div><div><span>Białko</span><span><b>${r(t.p)}</b> / ${prg?prg[0]+'–'+prg[1]:'min. '+g.p} g</span></div><i><u style="width:${Math.min(100,t.p/top*100)}%"></u></i></div>`};
+  const pbar=()=>{const top=prg?prg[0]:g.p;if(!(top>0))return bar('p','Białko',t.p,0);return`<div><div><span>Białko</span><span><b>${r(t.p)}</b> / ${prg?prg[0]+'–'+prg[1]:g.p} g</span></div><i><u style="width:${Math.min(100,t.p/top*100)}%"></u></i></div>`};
   const mac=hasK?`${pbar()}<p class="m2">Tłuszcz <b>${r(t.f)}</b>${g.f>0?' / '+g.f:''} g · Węgl. <b>${r(t.c)}</b>${g.c>0?' / '+g.c:''} g</p>`:`${bar('p','Białko',t.p,g.p)}<button class="setg" data-a="setGoal">Ustaw cel</button>`;
   const big=!hasK?`<b class="num">${r(t.kcal)}</b><span>kcal zjedzone</span>`:zone==='pod'?`<b class="num">${r(lo-t.kcal)}</b><span>kcal do celu</span>`:bez?`<b class="ok${sw.r.length>8?' dl':sw.r.length>6?' sr':''}">${sw.r}</b><span>${r(t.kcal)} kcal</span>`:zone==='w'?`<b class="ok">W celu</b><span>${r(t.kcal)} kcal</span>`:`<b class="num">${r(t.kcal-hi)}</b><span>kcal ponad cel</span>`;
   let h=head()+`<div class="sum"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/lo):1)} ${C}"/>`:''}</svg><div>${big}</div></div><div class="mac${hasK?'':' nog'}">${mac}</div></div></div>`;
   h+=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());
   MEALS.forEach((m,mi)=>{const it=d.items.filter(i=>i.meal===mi);if(!it.length)return; // pusty posiłek nie zajmuje miejsca: czeka na pulpicie
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${r(tot(it).kcal)} kcal</span><button class="ib shp" data-a="add" data-m="${mi}" aria-label="Dopisz: ${m}">${IC.plus}</button></div><div class="card">`+grpd(it).map(g=>przes(esc(g[0].id),rowItem(g))).join('')+`</div></div>`});
-  return`<div class="dz${d.items.length?'':' pusty'}">${h}${dieta_pulpit()}</div>`;
+  return`<div class="dz${d.items.length?'':' pusty'}">${h}${dietaP()}</div>`;
 }
 const kopiaT=()=>{const n=Object.values(S.days).filter(d=>d.items.length).length+Object.values(S.workouts).length;return!(n<5||Date.now()-(S.backupAt||0)<7*864e5||Date.now()<(S.nagAt||0))};
 function nag(){
@@ -306,19 +303,16 @@ function revCard(v){if(!v)return'';
     :v.kind==='bezzmian'?trendTxt(v)+(v.low?` Cel ${S.settings.kcal} kcal zostaje. ${TXT.dolna}`:` Cel ${S.settings.kcal} kcal pasuje, zostaje bez zmian.`)
     :trendTxt(v)+` Proponujemy ${v.to} zamiast ${v.from} kcal.${(v.np.notes||[]).includes('podloga')?' '+TXT.dolna:''}`;
   return`<div class="sec"><div class="sh"><h2>Przegląd celu</h2></div><div class="card nag"><p class="cap" style="padding:0">${t}</p><div class="btns">${v.kind==='propozycja'?'<button class="btn sec2" data-a="revOk">Przyjmij</button><button class="btn sec2" data-a="revWait">Poczekaj 4 tygodnie</button>':'<button class="btn sec2" data-a="revWait">OK</button>'}</div></div></div>`}
-function vPostep(){
-  const wk=Object.keys(S.days).filter(k=>S.days[k].weight).sort(),wp=yr(wk.slice(-60).map(k=>({x:dshort(k),y:S.days[k].weight,k})));
-  const lastW=wk.length?S.days[wk[wk.length-1]].weight:null,first=wp.length?wp[0].y:null;
-  let h=`<div class="band plain"><div class="bar"><h1 style="text-align:left;padding-left:4px">Kalendarz</h1><button class="ib" data-a="settings" aria-label="Ustawienia">${IC.gear}</button></div></div>`;
-  h+=revCard(revNow());
-  h+=regular()+`<div class="sec" style="margin-top:12px"><label class="btn sec2 wide inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label></div>`;
-  h+=`<div class="sec"><div class="sh"><h2>Waga</h2><span>${lastW?d1(lastW)+'\u00a0kg'+(wp.length>1?' ('+(lastW-first>0?'+':'')+d1(lastW-first)+'\u00a0kg)':''):''}</span></div><div class="card">${line(wp,v=>d1(v))||`<div class="empty">Zapisz wagę w co najmniej dwóch dniach, a zobaczysz wykres.</div>`}<button class="row addrow" data-a="wagaA">${day(today()).weight?'Popraw dzisiejszą wagę':'Zapisz wagę'}</button></div></div>`;
-  return h;
-}
+const wykW=()=>line(yr(wagi().slice(-60).map(k=>({x:dshort(k),y:S.days[k].weight,k}))),v=>d1(v));
+function vPostep(){ // Kalendarz: stuknięcie daty na górze Diety
+  const L=wagi(),w=L.length&&S.days[L[L.length-1]].weight,o=L.length>1&&w-S.days[L.slice(-60)[0]].weight;
+  return`<div class="band plain"><div class="bar"><h1 style="text-align:left;padding-left:4px">Kalendarz</h1><button class="ib" data-a="settings" aria-label="Ustawienia">${IC.gear}</button></div></div>`+revCard(revNow())+
+    regular()+`<div class="sec" style="margin-top:12px"><label class="btn sec2 wide inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label></div>`+
+    `<div class="sec"><div class="sh"><h2>Waga</h2><span>${w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''}</span></div>${w?`<button class="card wykB" data-a="wagaA" aria-label="Waga: wykres i zapis">${wykW()||'<span class="empty">Zapisz wagę w drugim dniu, a zobaczysz wykres.</span>'}</button>`:'<button class="btn sec2 wide" data-a="wagaA">Zapisz wagę</button>'}</div>`}
 function render(){
   whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():tab==='trening'?vTrening():vPostep();
   $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]||tab==='postep'&&t[0]==='dieta'}">${t[2]}${t[1]}${t[0]==='trening'&&tab!=='trening'&&trenD()?'<i class="kr"></i><span class="vh">, czeka na dziś</span>':''}</button>`).join('');
-  tick();upBar();PLY.paint($('#v'));
+  if(tab==='dieta')poRysowaniu();tick();upBar();PLY.paint($('#v'));
 }
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
 let wlp=false;
@@ -378,8 +372,6 @@ if(!lsGet('fit.nowe')&&!prevV)lsSet('fit.nowe',VER);
 const nwMa=x=>x.k!=='uwagi'||!!uwAdr(),nwOk=()=>{nwOd=VER;lsSet('fit.nowe',VER)};
 const nwR=new Set,nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<7&&nwS.includes(x))),nwIle=(g,L)=>nwR.has(g)||L.length<5?L.length:3; // lista rośnie z każdą wersją, więc starsze rzeczy w grupie czekają pod „Starsze” (nwR: grupy rozwinięte)
 const nwKol=()=>[...(nwS.length<7?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
-function nwCard(){const L=nowsze(nwOd).filter(nwMa),n=L.length;if(!n||active())return'';
-  return`<div class="sec"><div class="nwk"><button class="nwo" data-a="nowe"><span class="fh">Co nowego</span>${L.slice(0,3).map(x=>`<b>${esc(x.t)}</b>`).join('')}${n>3?`<b>i jeszcze ${pl(n-3,'rzecz','rzeczy','rzeczy')}</b>`:''}<small>Stuknij, a pokażę, gdzie to jest</small></button><button class="ib" data-a="nwX" aria-label="Schowaj">${IC.x}</button></div></div>`}
 const nwRow=x=>`<div class="row"><div>${esc(x.t)}<small>${esc(x.o)}</small><small class="gdz">${esc(x.w)}</small></div>${NWG[x.k]?`<button class="btn sec2" data-a="nwGo" data-k="${x.k}">Pokaż</button>`:''}</div>`;
 const nwSek=(t,L,g)=>{const n=g?nwIle(g,L):L.length;return L.length?`<p class="fh">${t}</p><div class="card">${L.slice(0,n).map(nwRow).join('')}${n<L.length?`<button class="row" data-a="nwSt" data-g="${g}"><div>Starsze (${L.length-n})</div></button>`:''}</div>`:''};
 const nwDod=()=>{const h=new Date().getHours();tab='dieta';cur=today();render();A.add({m:h<11?0:h<17?1:2})},nwSk=k=>{const b=lsGet('fit.skan')||'';nwDod();A.skan({k});lsSet('fit.skan',b)}; // samo oglądanie nie zmienia zapamiętanej zakładki skanowania
@@ -405,7 +397,7 @@ const NWG={
   paragon(){nwSk('paragon');return'#sheet label.btn'},
   zdanie(x){nwDod();const q=$('#q');q.value=x.q;q.dispatchEvent(new Event('input',{bubbles:true}));return'#q'},
   lista(){tab='dieta';cur=today();render();return'#v [data-a=zak]'},
-  lodowka(){tab='dieta';cur=today();render();return'#v [data-a=zLod]'},
+  lodowka(){tab='dieta';cur=today();render();return'#v [data-z=lod]'},
   plan(){tab='trening';render();A.zpNew();return'#zpt'},
   stol(x){nwDod();const q=$('#q');q.value=x.q;q.dispatchEvent(new Event('input',{bubbles:true}));return'#q'}, // ramka na polu: wyniki pod nim rysują się drugi raz, gdy wczyta się baza
   miejsca(x){return NWG.stol(x)},
@@ -521,16 +513,6 @@ let cand=[],oncand=[],addMeal=0,pick=null,newCode='';let adl=[],KA=null,zd=null;
 const kandZ=()=>{const rc=recents(addMeal),seen=new Set,o=[];for(const f of[...rc,...kupLista(addMeal),...favList(rc),...Object.values(S.foods),...BASE]){const n=nz(f.name);if(!seen.has(n)&&f.g>0){seen.add(n);o.push({...f,units:unitsOf(f.name)})}}indeks(o);return o};
 function setFav(f,on,g){const id=favId(f.name);
   S.favs[id]=on?{name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g:Math.max(1,r(g||f.g||100)),...(f.code?{code:f.code}:{})}:{...(S.favs[id]||{}),name:f.name,off:1};put('favs',id)}
-function tpls(meal){ // [{k, it, label}]: najpierw ostatni skład tego posiłku, potem najczęstszy inny z 14 dni
-  const ks=Object.keys(S.days).filter(k=>k<cur&&!S.days[k].stol).sort().reverse().slice(0,30),m=new Map,d14=shift(cur,-14);
-  for(const k of ks){const it=S.days[k].items.filter(i=>i.meal===meal&&i.g>0);if(!it.length)continue;
-    const key=it.map(i=>nz(i.name)).sort().join('|');let x=m.get(key);if(!x)m.set(key,x={k,it,n:0});if(k>=d14)x.n++}
-  const l=[...m.values()];if(!l.length)return[];
-  const b=l.slice(1).filter(x=>x.n>=2).sort((x,y)=>y.n-x.n)[0];
-  return[l[0],...(b?[b]:[])].map(x=>({...x,label:'J'+jak(x.k).slice(1)}))}
-// Propozycje z kupionych rzeczy (core/lodowka.js) stoją tylko przy najbliższym posiłku: jedna, a gdy nie ma „Jak wczoraj”, dwie.
-let lodL={L:[]};
-function lodNow(){if(!kupione().length)return lodL={L:[]};const T=[0,1,2,3].map(m=>tpls(m).map(t=>t.it.map(i=>i.name)));lodL=lodowka({nie:T.flat()});const n=lodL.m<3&&!day(cur).items.some(i=>i.meal===lodL.m)?T[lodL.m].length:0;lodL.L=lodL.L.slice(0,n?1:2);return lodL}
 let swapAlts=[],swapItem=null,parItem=null; // parItem: linia paragonu, dla której szukam produktu ręcznie
 function swapBlock(i){swapAlts=foodAlts(i);
   const n=grpOf(i).length;return`<div class="swap"><label>Zamień na, te same ${n>1?n+' × ':''}${r(i.g)} g</label><div class="chips">${swapAlts.map((a,j)=>`<button data-a="swapTo" data-j="${j}">${esc(short(a.name))}</button>`).join('')}<button class="more" data-a="swapAny">Szukaj innego</button></div></div>`}
@@ -1016,10 +998,10 @@ const A={
     toast('Dodano do kupionych: '+pl(n,'produkt','produkty','produktów'),()=>{S.bought=b;S.par=m;persist();par=was;parShow(0)})},
   kupAll(){kupAll=1;flist()},
   kupDel(){const k=kid(pick.f.name),x=S.bought[k];if(!x)return;S.bought[k]={...x,off:1};put('bought',k);A.add({m:addMeal});toast('Usunięto z kupionych: '+x.name,()=>{S.bought[k]=x;put('bought',k);if($('#fl'))flist()})},
-  dkSel(d){dkS=d.k;render()},
-  idz(d){cur=d.k;dkS=null;tab='dieta';render();scrollTo(0,0)},
-  tab(d){if(tab!==d.t){trSel=null;dkS=null}else if(d.t==='dieta'&&cur!==today())cur=today();tab=d.t;render();scrollTo(0,0)},
-  day(d){dkS=null;cur=shift(cur,+d.n);render()},
+  dkSel(d){dkS=d.k;dkI=/^m/.test(d.k)?ileM(+d.k[1]):0;render()},
+  idz(d){cur=d.k;$('#toast').classList.remove('on');dkS=null;tab='dieta';render();scrollTo(0,0)},
+  tab(d){if(tab!==d.t){trSel=null;dkS=null;$('#toast').classList.remove('on')}else if(d.t==='dieta'&&cur!==today())cur=today();tab=d.t;render();scrollTo(0,0)},
+  day(d){dkS=null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()},
   close,
   today(){dkS=null;cur=today();tab='dieta';render()}, // telefon otwiera kalendarz sam, komputer dopiero na prośbę
   add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];KA=null;if(!d.keep)adl=[];loadDB();sheet('Dodaj do: '+MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj kod, paragon, etykietę</button>${aiCfg().key&&!NATIVE?'<button class="btn sec2" data-a="ai">Zdjęcie lub opis</button>':''}</div><div class="chips" style="margin:0 0 10px"><button data-a="newFood">Własny produkt</button></div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
@@ -1074,11 +1056,7 @@ const A={
     sheet('Promocje',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Gdy zaczniesz wpisywać posiłki albo dodasz produkty do ulubionych, zbiorę tu promocje na rzeczy, które jesz najczęściej.':'Nie ma teraz promocji w tej grupie.'}</div>`}</div><p class="cap" style="padding-left:0">Ceny przepisane z gazetek Lidla i Biedronki${PROMO&&PROMO.updated?', stan na '+dshort(PROMO.updated):''}. Wiele z nich działa tylko z aplikacją sklepu, a oferta może się różnić między sklepami. Cena za 100 g białka jest orientacyjna.${src?' Źródła: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Nie pokazuj promocji w Diecie</button>`)},
   promoOff(){const inSet=$('#sheet .top h2')&&$('#sheet .top h2').textContent==='Dieta';S.settings.promo=0;put('settings','main');close();render();if(inSet)SET.dieta();toast('Promocje ukryte. Włączysz je w Ustawieniach, w sekcji Dieta.')},
   promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Promocje będą widoczne w Diecie')},
-  tpl(d){const m=+d.m,t=tpls(m)[+d.j];if(!t)return;const dd=day(cur,1),ids=[];
-    for(const x of t.it){const id=uid();ids.push(id);dd.items.push({...x,id,meal:m})}put('days',cur);render();
-    toast(MEALS[m]+' '+t.label.toLowerCase()+': '+pl(ids.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!ids.includes(i.id));put('days',dd.id);render()})},
-  zLod(d){const t=lodL.L[+d.j],m=lodL.m;if(!t)return;const dd=day(cur,1),n0=dd.items.length;addMeal=m;addItems(t.it);const ids=dd.items.slice(n0).map(i=>i.id);render();gone();
-    toast(MEALS[m]+' z lodówki: '+pl(ids.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!ids.includes(i.id));put('days',dd.id);render()})},
+  prop(d,el){wpiszProp(d,el)},
   zak(){if(!zkTrwa())zkZrob();zakShow(1);render()},
   stol(d){const k=d.k||cur,t=d.t||(swieto(k)||{}).t;if(!STOLY[t])return;sT={k,t,o:'',wz:new Set,inne:0,sz:stan(k,t).n>=12};stolShow(1)},
   stTal(d){const x=stX(d.n);if(!x)return;const v=ileNa(sT.k,sT.t,x);if(v>=50)return;stUst(x,dokladka(x,v));sT.o=x.k;drg();stOdsw(x)},
@@ -1105,7 +1083,6 @@ const A={
   zkOd(){const b=S.lista;zkZrob();zakShow(1);gone();toast('Lista ułożona od nowa',()=>{S.lista=b;persist();zakShow(1)})},
   swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
   swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Zamień: '+short(i.name);onlyKod()},
-  copyDay(){const d=day(cur,1);for(const x of day(shift(cur,-1)).items)d.items.push({...x,id:uid()});put('days',cur);render();toast('Skopiowano jadłospis',()=>{d.items=[];put('days',d.id);render()})},
   newFood(d){const q=$('#q');if(!(d&&d.k))newName=q&&!zd?q.value.trim().slice(0,90):''; // k: ze zdjęcia albo z kodu, nazwa już jest; inaczej to, co wpisane w „Szukaj”
     if(newName)newName=newName[0].toUpperCase()+newName.slice(1);const f=!(d&&d.k);
     sheet('Własny produkt',`${f?etyIn('Zrób zdjęcie etykiety')+etyGal()+'<p class="cap" style="padding:0 0 12px">Kalorie i makro przepiszą się same. Zdjęcie nie opuszcza telefonu.<span id="prm"></span></p>':''}<label for="fn">${f?'Albo wpisz: nazwa':'Nazwa'}</label><input id="fn" value="${esc(newName)}" placeholder="np. Skyr waniliowy"><p class="cap" style="padding:10px 0 0">Wartości na 100 g, z etykiety</p><div class="g4"><div><label for="fk">kcal</label><input id="fk" inputmode="decimal"></div><div><label for="fp">Białko</label><input id="fp" inputmode="decimal"></div><div><label for="ff">Tłuszcz</label><input id="ff" inputmode="decimal"></div><div><label for="fc">Węgl.</label><input id="fc" inputmode="decimal"></div></div><label for="fg">Typowa porcja w gramach</label><input id="fg" inputmode="decimal" placeholder="${newName?regula(newName,null).g:100}"><button class="btn wide" style="margin-top:14px" data-a="saveFood">Zapisz i dodaj</button>`);if(f)pobranie()},
@@ -1318,13 +1295,12 @@ const A={
   restAdd(){if(restEnd<Date.now()){restEnd=Date.now();restLen=0}restEnd+=30000;restLen+=30000;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);tick()},
   restSkip(){restEnd=0;lsSet('fit.rest',0);tick();wake(false)},
   // postęp i ustawienia
-  wagaA(){const w=day(today()).weight;sheet('Waga dziś',wBox(w,lastW()))},
+  wagaA(){const w=day(today()).weight;sheet('Waga',(wagi().length>1?`<div class="card" style="margin-bottom:14px">${wykW()}</div>`:'')+wBox(w,lastW()))},
   saveW(d){const v=d&&d.ok?+d.ok:num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');const lw=oddBw(v);if(lw&&!(d&&d.ok))return askBw(v,lw);close();saveWt(v)},
   uwZap(){const v=$('#uwadr').value.trim().split(/[?#]/)[0];if(v&&!uwOk(v))return toast('Wklej cały adres, od https://claude.ai/');lsSet('fit.uwagi',v);toast(v?'Adres zapisany':'Adres usunięty');A.settings()},
   nowe(d){for(const x of nowsze(nwOd))if(nwMa(x)&&!nwS.includes(x))nwS.push(x);nwOk();render();
     sheet('Co nowego',nwSek('Nowe',nwS.length<7?nwS:[])+GRUPY.map(([g,t])=>nwSek(t,nwGr(g),g)).join('')+'<p class="cap" style="padding-left:0">Ta lista jest zawsze w Ustawieniach.</p>','',d&&d.u?'':null,'nws')},
   nwSt(d,el){const L=nwGr(d.g);nwR.add(d.g);el.outerHTML=L.slice(3).map(nwRow).join('');gone()},
-  nwX(){nwOk();render();toast('Znajdziesz to w Ustawieniach, „Co nowego”')},
   nwGo(d){const K=nwKol();nwI=d.k?K.findIndex(x=>x.k===d.k):nwI+1;const x=K[nwI];close();$('#toast').classList.remove('on');if(!x)return A.nwEnd();const s=NWG[x.k](x),el=$(s);upBar();if(!el)return toast(x.b||x.w);tu(el);if(x.k==='mail')pokazPrzes(el)},
   nwEnd(){nwI=-1;upBar()},
   settings(d){const sec=d&&d.s;if(sec&&SET[sec])return SET[sec]();const g=S.settings;
@@ -1592,6 +1568,7 @@ klockiInit({
    więc mierzymy ją i powiększamy swoje teksty o tyle samo, do 135%. Zwykły rozmiar i inne telefony: nic się nie zmienia. */
 function tekst(){let k=1;try{if(navigator.maxTouchPoints&&CSS.supports('font','-apple-system-body')){const e=document.createElement('i');e.id='sysf';e.style.cssText='font:-apple-system-body;-webkit-text-size-adjust:100%;position:absolute;visibility:hidden';document.body.append(e);k=Math.min(1.35,parseFloat(getComputedStyle(e).fontSize)/17||1);e.remove()}}catch(_){}
   const d=document.documentElement,on=k>1.04;d.classList.toggle('duzy',on);on?d.style.setProperty('--tx',r(k*100)+'%'):d.style.removeProperty('--tx')}
+kartaInit({render,toast,gone,put,znak:IC.ok});
 przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Usuń',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Podwój',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}

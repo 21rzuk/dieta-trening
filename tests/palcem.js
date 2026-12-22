@@ -28,7 +28,7 @@ await p.locator('[data-a=wSame]').tap();await wait();ok((await dzis()).weight===
 // basen
 await pull(p.locator('pas-n[data-k=min]'),K(3));await p.locator('[data-a=cQuick]').tap();await wait();ok(Object.values((await st()).workouts).some(w=>w.kind&&w.date===D(0)&&w.min===60),'basen: 45 → 60 min palcem i zapis');
 // gramy na liście dnia
-await p.locator('[data-a=copyDay]').tap();await wait();const it=async n=>(await dzis()).items.find(i=>i.name.startsWith(n)),chip=n=>p.locator('#v .row.it',{hasText:n}).locator('pas-n').first();
+{const c=p.locator('[data-a=prop]',{hasText:'Cały dzień'});await c.evaluate(e=>e.parentElement.scrollTo(e.offsetLeft-16,0));await wait();await c.tap()}await wait();const it=async n=>(await dzis()).items.find(i=>i.name.startsWith(n)),chip=n=>p.locator('#v .row.it',{hasText:n}).locator('pas-n').first();
 await pull(chip('Pierś'),K(3),0,'3-gramy');let x=await it('Pierś');ok(x.g===180&&Math.abs(x.kcal-198)<.1&&Math.abs(x.p-41.4)<.1,'kurczak 150 → 180 g, kalorie i białko przeliczone');ok((await toast()).includes('180 g'),'komunikat z Cofnij');
 await undo();x=await it('Pierś');ok(x.g===150&&Math.abs(x.kcal-165)<.1,'Cofnij: 150 g');await pull(chip('Migdały'),K(-1));ok((await it('Migdały')).g===25,'migdały 30 → 25 g: mniejszy krok przy małych porcjach');
 const sy=await p.evaluate(()=>scrollY);await pull(chip('Brokuł'),2,-120);ok((await it('Brokuł')).g===150&&await p.evaluate(()=>scrollY)>sy,'palec w górę na liczbie przewija ekran, gramy bez zmian');

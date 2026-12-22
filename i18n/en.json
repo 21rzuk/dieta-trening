@@ -1,5 +1,7 @@
 {
  "teksty": {
+  "Cały dzień": "Whole day",
+  "{0}: propozycje, przesuń w bok": "{0}: suggestions, swipe sideways",
   "Seria {0} z {1}": "Set {0} of {1}",
   "Trening pod kciukiem": "Workout under your thumb",
   "Trening › pasek na dole": "Workout › bar at the bottom",
@@ -1807,7 +1809,22 @@
   "Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Bez Szlifu wystarczy zwykły aparat.": "The other person taps “+ Add”, “Scan”, “Barcode” and points the camera at this code. Without Szlif, the regular camera app is enough.",
   "Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Potem ustawia swoją porcję.": "The other person taps “+ Add”, “Scan”, “Barcode” and points the camera at this code. Then they set their own portion.",
   "Skopiowane. Otwórz Szlif z ikony, stuknij „+ Dodaj”, „Skanuj” i wklej link tam, gdzie wpisuje się cyfry.": "Copied. Open Szlif from its icon, tap “+ Add”, “Scan” and paste the link where you type the digits.",
-  "zeskanuj kod, który ktoś Ci pokazuje": "scan the code someone is showing you"
+  "zeskanuj kod, który ktoś Ci pokazuje": "scan the code someone is showing you",
+  "Przekąska": "Snack",
+  "Wykres wagi": "Weight chart",
+  "{0}: coś innego": "{0}: something else",
+  "{0}Inne": "{0}Other",
+  "Kopia": "Backup",
+  "Zapisz kopię wpisów": "Save a backup",
+  "Zobacz przegląd celu": "See goal review",
+  "Co zapisać": "What to log",
+  "{0}{1} g": "{0}{1} g",
+  "Dopisz: {0}": "Add to: {0}",
+  "Kalendarz": "Calendar",
+  "Inny dzień": "Another day",
+  "Waga: wykres i zapis": "Weight: chart and entry",
+  "Zapisz wagę w drugim dniu, a zobaczysz wykres.": "Log your weight on a second day to see a chart.",
+  ", czeka na dziś": ", planned for today"
  },
  "bez": [
   "Good Lood",
@@ -1954,6 +1971,9 @@
   "McDonald's"
  ],
  "kod": [
+  "data-z=\"lod\"",
+  ".tpk",
+  "tpk",
   ".pis",
   "INPUT",
   ".dk",
@@ -2904,7 +2924,17 @@
   "#sheet [data-a=podPos]",
   "#qrc",
   "#sheet [data-a=podSkan]",
-  "#sheet [data-a=podaj]"
+  "#sheet [data-a=podaj]",
+  ".dz .pls",
+  "kopia",
+  "data-a=\"backup\"",
+  "data-a=\"nagLater\"",
+  "data-a=\"tab\" data-t=\"postep\"",
+  "waga",
+  "stol",
+  "pusty",
+  "#sheet .nbv",
+  ".di"
  ],
  "porcje": {
   "szklanka": "cup",

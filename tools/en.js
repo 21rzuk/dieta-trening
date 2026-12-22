@@ -76,6 +76,11 @@ const LATKI = {
     ["/^Podciąganie/.test(a.sub", "/^Pull-up/.test(a.sub"]],
   'platform/paragon-zdjecie.js': [["'../vendor/paragon/'", "'../" + PRE + "vendor/paragon/'"]],
   'platform/poza.js': [["'../vendor/poza/'", "'../" + PRE + "vendor/poza/'"]],
+  'ui/karta.js': [ // „Z lodówki” zna tylko polskie nazwy
+    [/import \{kupione\}[^\n]*\nimport \{lodowka[^\n]*\n/, ''],
+    [/function zLodowki[\s\S]*?(?=export function propozycje)/, ''],
+    [/  const z=zLodowki[^\n]*\n/, ''],
+    [".replace(/^./,x=>x.toLowerCase())", '']],
   'ui/tasma.js': [["/nog/i.test(type)", "/leg|nog/i.test(type)"]], // rodzaj treningu z nazwy: „Legs”
   'ui/app.js': [
     // plan z tekstu zna tylko polskie nazwy ćwiczeń: „Nowy plan” od razu otwiera edytor
@@ -90,24 +95,19 @@ const LATKI = {
     // bez paragonu, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from", "import {kid,kupLista,kupione} from"],
     [/import \{indeks,posilek,zdanie\}[^\n]*\n/, ''],
-    [/import \{lodowka,opis\}[^\n]*\n/, ''],
     [/import \{SEK,bialko[^\n]*\n/, ''],
-    [",zakD()].filter(Boolean),w", "].filter(Boolean),w"],
     // stół zna polskie święta i polskie potrawy
     [/import \{STOLY,[^\n]*\n/, ''],
-    ["const zs=cur===today()&&zalStol(),[gora='',...dol]=(cur===today()?[zs,wagaCard(),pasek(),zs?'':stolRow()]:[stolRow()]).filter(Boolean);", "const gora=cur===today()?pasek():'',dol=[];"],
+    [/  const zs=!\(swieto\(cur\)[^\n]*\n  if\(zs\)[^\n]*\n  if\(zkTrwa\(\)\)[^\n]*\n/, ''],
+    ["return zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a=\"zak\"','Ułóż listę zakupów')}:null}", "return null}"],
+    ["  h+=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());\n", ''],
     ["stolSzuk(raw)+", ''],
     [",sw=swieto(cur),bez=zone==='nad'&&sw; // bez: w święto bez „ponad cel”, sama liczba", ";"],
-    ["${bez?'':` / ${lo}–${hi}`}", " / ${lo}–${hi}"],
     [/:bez\?`<b class="ok[^\n]*?kcal<\/span>`(?=:zone==='w')/, ''],
-    ["z=zakCard()", "z=''"],
     [/\/\* -+ zakupy [\s\S]*?(?=let DB=null)/, ''],
     [/const zkX=[^\n]*\n/, ''],
     [/  zk:\{[\s\S]*?(?=  min:\{u:'min')/, ''],
-    [/  const lod=cur===today[^\n]*\n/, ''],
-    [/      \(lod\.m===mi[^\n]*\n/, ''],
-    [/\/\/ Propozycje z kupionych rzeczy[^\n]*\nlet lodL=[^\n]*\nfunction lodNow[^\n]*\n/, ''],
-    [/  zLod\(d\)\{[\s\S]*?(?=  swapTo\(d\))/, ''], // razem z akcjami listy zakupów
+    [/  zak\(\)\{if\(!zk[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
     [/function zdBox\(raw\)[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'';\n"],
@@ -132,7 +132,6 @@ const LATKI = {
     [/<div class="card nag" style="margin-top:18px"><b>Promocje z gazetek<\/b>.*?<\/button>'}<\/div><\/div>/, ""],
     ["getJSON(u('pl'))", "getJSON(u('world'))"],
     ["if(!j||!(j.products||[]).length)j=await getJSON(u('world'));", ""],
-    ["t.label.toLowerCase()", "t.label"],
     // partie w wyborze ćwiczenia: wzorce EXW na polskim odpowiedniku nazwy
     ["EXW.findIndex(([re])=>re.test(nz(n)))", "EXW.findIndex(([re])=>re.test(nz(plEx(n))))"],
     ["EXW.filter(([re])=>re.test(k))", "EXW.filter(([re])=>re.test(nz(plEx(k))))"]],

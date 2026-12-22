@@ -105,8 +105,8 @@ await p.fill('#q','mleko');ok((await p.locator('#fl').innerText()).includes('Pro
 await tap('[data-a=add][data-m="3"]');const r0=(await p.locator('#fl .row').first().innerText()).replace(/\u00a0/g,' ');
 ok(r0.includes('Skyr')&&r0.includes('ostatnio 150 g'),'ostatnio jedzone: w Przekąskach najpierw skyr, z porcją 150 g');
 await tap('#fl [data-a=quick]');await p.waitForTimeout(200);d=await items();
-ok(d[today].items.length===4&&await p.locator('#sheet').isVisible()&&await p.locator('#fl .qadd.done').count()===1,'szybkie dodanie: pozycja w dzienniku, lista zostaje otwarta');await shot('07c-quick');
-await p.locator('#toast button').click();await p.waitForTimeout(150);d=await items();ok(d[today].items.length===3&&await p.locator('#fl .qadd.done').count()===0,'szybkie dodanie: Cofnij usuwa pozycję');await tap('[data-a=close]');
+ok(d[today].items.length===4&&await p.locator('#sheet').isVisible()&&await p.locator('#fl .row.qa pas-n').count()===1,'szybkie dodanie: pozycja w dzienniku, lista zostaje otwarta, w miejscu „+” gramy do przesuwania');await shot('07c-quick');
+await p.locator('#toast button').click();await p.waitForTimeout(150);d=await items();ok(d[today].items.length===3&&await p.locator('#fl pas-n').count()===0,'szybkie dodanie: Cofnij usuwa pozycję');await tap('[data-a=close]');
 // 4c. ulubione: gwiazdka w arkuszu porcji, lista Ulubione na górze, szybkie dodanie, promocje na ulubione
 await tap('[data-a=add][data-m="0"]');await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
 ok(await p.locator('#fl .fhint').count()===0,'podpowiedź o gwiazdce tylko bez wpisanego tekstu');await p.fill('#q','');ok(await p.locator('#fl .fhint').count()===1,'podpowiedź o gwiazdce, gdy nie ma jeszcze ulubionych');
@@ -327,7 +327,7 @@ ok(rq&&rq.body.model==='claude-opus-5-5'&&rq.body.fallbacks==='default'&&rq.body
 ok(await p.locator('#sheet [data-ai]').count()===2&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('366 kcal')&&(await p.locator('#sheet').innerText()).replace(/\u00a0/g,' ').includes('ok. 0,03 USD'),'AI: wynik z dwiema pozycjami, sumą i kosztem');
 await p.locator('#sheet [data-ai="1"]').fill('140');ok((await p.locator('#air1').innerText()).replace(/\u00a0/g,' ').startsWith('340 kcal')&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('536 kcal'),'AI: zmiana gramów przelicza pozycję i sumę');await shot('19-ai-result');
 await tap('#sheet [data-a=aiDrop][data-i="0"]');ok(await p.locator('#sheet [data-ai]').count()===1&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('340 kcal'),'AI: usunięcie pozycji');
-await tap('[data-a=aiAdd]');ok(await p.locator('[data-a=editItem]',{hasText:'Chleb żytni'}).count()===1&&(await p.locator('[data-a=editItem]',{hasText:'Chleb żytni'}).innerText()).replace(/\u00a0/g,' ').includes('140 g'),'AI: pozycja trafia do Kolacji z poprawionymi gramami');
+await tap('[data-a=aiAdd]');ok(await p.locator('[data-a=editItem]',{hasText:'Chleb żytni'}).count()===1&&(await p.locator('.row.it',{hasText:'Chleb żytni'}).locator('pas-n').innerText()).replace(/\s+/g,' ').includes('140 g'),'AI: pozycja trafia do Kolacji z poprawionymi gramami');
 const big=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=3000;c.height=2000;const x=c.getContext('2d');x.fillStyle='#e8d5b0';x.fillRect(0,0,3000,2000);x.fillStyle='#c0392b';x.beginPath();x.arc(1500,1000,700,0,7);x.fill();return c.toDataURL('image/jpeg',.8).split(',')[1]});
 await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.setInputFiles('#aif',{name:'talerz.jpg',mimeType:'image/jpeg',buffer:Buffer.from(big,'base64')});await p.waitForTimeout(300);
 ok(await p.locator('#aip').isVisible(),'AI: podgląd wybranego zdjęcia');await shot('18-ai-sheet');await tap('[data-a=aiGo]');await p.waitForSelector('#aitot',{timeout:20000});

@@ -31,11 +31,11 @@ await W(1,1,'60');await tick(1,1);ok(await open()&&!await done(1,1),'podciągani
 await W(2,0,'17,5');await tick(2,0);ok(await done(2,0)&&!await open(),'hantle 10 → 17,5 kg: różnica poniżej 10 kg, bez pytania');
 await W(3,0,'140');await R(3,0);await tick(3,0);ok(await done(3,0)&&!await open(),'ćwiczenie bez historii: bez pytania');
 // waga ciała
-await p.locator('#nav [data-t=postep]').click();await wait();const kgs=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{}).weight,dk(new Date()));
+await p.locator('#nav [data-t=dieta]').click();await p.locator('[data-t=postep]').click();await p.locator('[data-a=wagaA]').click();await wait();const kgs=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{}).weight,dk(new Date()));
 await p.fill('#wt','177');await p.click('[data-a=saveW]');await wait();ok(await title()==='Na pewno 177 kg?'&&await kgs()===undefined,'waga 177 zamiast 77: pytanie, nic niezapisane');
-await go('close');await wait();ok(await p.inputValue('#wt')==='177','„Popraw”: liczba czeka w polu');
+await go('wagaA');await wait();ok(await p.inputValue('#wt')==='177','„Popraw”: liczba czeka w polu');
 await p.click('[data-a=saveW]');await wait();await go('saveW');await wait();ok(await kgs()===177&&!await open(),'„Tak, zapisz”: waga zapisana');
-await p.fill('#wt','78,2');await p.click('[data-a=saveW]');await wait();ok(await kgs()===78.2&&!await open(),'poprawka na 78,2 i zwykła waga: bez pytania');
+await p.locator('[data-a=wagaA]').click();await wait();await p.fill('#wt','78,2');await p.click('[data-a=saveW]');await wait();ok(await kgs()===78.2&&!await open(),'poprawka na 78,2 i zwykła waga: bez pytania');
 // waga na ekranie celu
 await p.click('[data-a=settings]');await p.click('[data-a=settings][data-s=dieta]');await p.click('#sheet [data-a=cel]');for(const x of['[data-k=goal][data-v=utrz]','[data-k=sex][data-v=M]','[data-k=age][data-v="30"]'])await p.click('#sheet '+x);await p.fill('#obw','178');await p.click('[data-a=calcSave]');await wait();
 ok(await kgs()===78.2&&(await p.locator('#toast').textContent()).includes('Ostatnio było 77'),'cel z wagą 178: najpierw ostrzeżenie');

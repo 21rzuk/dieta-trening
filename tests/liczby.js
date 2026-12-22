@@ -2,6 +2,7 @@
 // pustego ekranu, przycisk zapisu jest widoczny bez przewijania, a drugie szybkie stuknięcie nie trafia w to, co było pod arkuszem.
 // Dane są wymyślone. 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/liczby.js
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk');
 const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url'),CHROME=process.env.CHROME||'/usr/bin/google-chrome';
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++},J=x=>JSON.parse(JSON.stringify(x));
 const NOW=new Date(2027,0,18,18),dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),D=n=>{const d=new Date(NOW);d.setDate(d.getDate()+n);return d}; // poniedziałek
@@ -28,7 +29,7 @@ const open=async(raw=JSON.stringify(SEED),view=[375,667])=>{const ctx=await b.ne
   await ctx.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},raw);
   await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:'{"items":[]}'}));
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8123/');await p.waitForSelector('#nav [aria-current=true]',{timeout:5000}).catch(()=>{});await p.waitForTimeout(200);
-  const a={ctx,p,tap:s=>p.locator(s).first().tap(),go:t=>p.locator(`#nav [data-t=${t}]`).tap(),S:()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1'])),shut:async()=>!await p.locator('#shade.on').count(),
+  const a={ctx,p,tap:async s=>{await posilek(p,s);await p.locator(s).first().tap()},go:async t=>{await posilek(p,`[data-t=${t}]`);await p.locator(`[data-t=${t}]`).first().tap()},S:()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1'])),shut:async()=>!await p.locator('#shade.on').count(),
     toast:()=>p.evaluate(()=>document.querySelector('#toast').classList.contains('on')?document.querySelector('#toast span').textContent:''),bad:()=>p.locator('[aria-invalid=true]').count(),
     set:async(s,v)=>{const l=p.locator(s).first();await l.fill(v);await l.evaluate(e=>e.blur())}};return a};
 // każda zła wartość: komunikat z nazwą pola, obwódka i nic w zapisie; potem dobra wartość przechodzi
@@ -89,7 +90,7 @@ const dodaj=q=>async a=>{await a.tap('[data-a=add][data-m="0"]');if(q)await a.p.
 const wToku=async a=>{await a.go('trening');await a.tap('[data-a=start][data-id=a],[data-a=startT][data-id=a]')},serie=async a=>Object.values((await a.S()).workouts).find(w=>!w.end).ex[0].sets.map(s=>+s.done).join('');
 // [nazwa, dane, co przedtem, przycisk, ile ma być: wpisy dziś, waga, cardio, treningi w toku, arkusz; albo własny licznik]
 for(const czesc of[
-  [['Bez zmian',,,'[data-a=wSame]','0,81.5,0,0,'],['basen',JSON.stringify({...SEED,routines:{},workouts:BASEN}),,'[data-a=cQuick]','0,0,7,0,'],['jak wczoraj',,,'[data-a=prop]','1,0,0,0,'],['+ z listy',,dodaj(),'#fl [data-a=quick]','1,0,0,0,śniadanie']],
+  [['Bez zmian',,async a=>{if(!await a.p.locator('[data-a=wSame]').count())await a.tap('.dk [data-k=waga]')},'[data-a=wSame]','0,81.5,0,0,'],['basen',JSON.stringify({...SEED,routines:{},workouts:BASEN}),async a=>{await a.go('trening');await a.p.locator('[data-a=trSel]',{hasText:'Basen'}).tap()},'[data-a=cQuick]','0,0,7,0,'],['jak wczoraj',,async a=>a.tap('.dk [data-k=m0]'),'[data-a=prop]','1,0,0,0,'],['+ z listy',,dodaj(),'#fl [data-a=quick]','1,0,0,0,śniadanie']],
   [['+ z szukania',,dodaj('ser'),'#fl [data-a=quick]','1,0,0,0,śniadanie'],['× w zdaniu',,dodaj('jajko, banan, skyr i ryż'),'[data-a=zdDel]',a=>a.p.locator('[data-a=zdDel]').count(),3],['usuń z planu',,plan,'[data-a=klDel]',async a=>(await a.S()).routines.a.ex.length,4],['ćwiczenie z listy',,async a=>{await a.go('trening');await a.tap('[data-a=klAdd]')},'#xl [data-a=klPick]',async a=>(await a.S()).routines.a.ex.length,6]],
   [...[0,3,6].map(n=>[`gramy ${n+1}. produktu`,NA9,,`#v pas-n[data-id=n${n}]`,async a=>{await a.p.waitForTimeout(500);return await ile(a)+' '+await a.p.inputValue('#g')+' g'},`9,0,0,0,produkt ${n} 100 g`])],
   [['ptaszek 1. serii',,wToku,'[data-a=tick][data-e="0"][data-s="0"]',serie,'100'],['ptaszek 2. serii',,async a=>{await wToku(a);await a.tap('.sk[data-e="0"][data-s="1"]')},'[data-a=tick][data-e="0"][data-s="1"]',serie,'010'],
@@ -98,17 +99,16 @@ test(async()=>{const x=[],juz=[];for(const[n,raw,przed,sel,ma,ma2]of czesc){cons
     if(jest!==(f?ma2:ma))x.push(`${n}: jest ${jest}, ma być ${f?ma2:ma}, pod palcem „${pod}”`);await a.ctx.close()}
   ok(!x.length,'dwa szybkie stuknięcia dają to samo co jedno: '+juz.join(', ')+(x.length?' BŁĘDY '+x.join('; '):''))});
 test(async()=>{const a=await open(JSON.stringify({...SEED,days:{...SEED.days,[dk(NOW)]:{id:dk(NOW),u:1,items:[1,2].map(i=>({id:'j'+i,name:'Jajko',meal:0,g:56,kcal:80,p:7,f:5,c:0}))}}}),[390,844]),p=a.p,razy=async(sel,n)=>{const q=await pkt(p,sel);for(let i=0;i<n;i++)await p.touchscreen.tap(...q);await p.waitForTimeout(200)},x=[];
-  await razy('[data-a=day][data-n="-1"]',3);const h=await p.locator('h1[data-a=today] small').innerText();if(!h.toLowerCase().startsWith('15 sty'))x.push('strzałka dnia: '+h);await a.tap('[data-a=today]');
   await a.tap('[data-a=editItem]');await p.waitForTimeout(350);await razy('[data-a=nset][data-n="1"]',4);const s=await p.locator('#nn').innerText();if(s!=='6')x.push('sztuki: '+s);await a.tap('#sheet [data-a=close]');await p.waitForTimeout(350);
-  ok(!x.length,'ten sam przycisk stukany szybko raz za razem liczy każde stuknięcie (strzałka dnia, sztuki) '+x);await a.ctx.close()});
+  ok(!x.length,'ten sam przycisk stukany szybko raz za razem liczy każde stuknięcie (sztuki) '+x);await a.ctx.close()});
 test(async()=>{const a=await open(),n=async()=>((await a.S()).days[dk(NOW)]||{items:[]}).items,x=[]; // posiłek ze zdania
   for(const z of['99999 g ryżu i jajko','5000 kg kurczaka i 2 jajka']){await dodaj(z)(a);await a.tap('[data-a=zdAdd]');await a.p.waitForTimeout(60);const t=await a.toast();if((await n()).length||!/^Popraw liczbę: (Ryż|Pierś|Kurczak).* od 0 do 5000\sg$/.test(t)||await a.shut())x.push(z+' → „'+t+'”');await a.tap('#sheet [data-a=close]');await a.p.waitForTimeout(350)}
   await dodaj('300 g ryżu i jajko')(a);await a.p.waitForTimeout(400);await a.tap('[data-a=zdAdd]');await a.p.waitForTimeout(60);const i=await n();ok(!x.length&&i.length===2&&i[0].g===300,'posiłek ze zdania: 99999 g i 5000 kg nie przechodzą, 300 g tak '+x);await a.ctx.close()});
 
-test(async()=>{const w=SEED.days[dk(D(-1))],a=await open(JSON.stringify({...SEED,days:{...SEED.days,[w.id]:{...w,items:[...w.items,{id:'i2',name:'Jajko',g:56,kcal:80,p:7,f:5,c:0,meal:1}]}}}),[390,844]),e0=errs.length,dni=async()=>(await a.S()).days,x=[]; // Cofnij po przejściu na inny dzień
-  for(const[n,add,ile]of[['jak wczoraj','[data-a=prop][data-m="0"][data-j="0"]',1],['cały dzień','.tpd',2]]){await a.tap(add);const bylo=(await dni())[dk(NOW)].items.length;await a.tap('[data-a=day][data-n="1"]');await a.tap('#toast button');await a.p.waitForTimeout(60);const d=await dni();if(bylo!==ile||d[dk(NOW)].items.length||d[dk(D(1))])x.push(n);await a.tap('[data-a=today]')}
-  await a.tap('[data-a=day][data-n="-1"]');await a.tap('[data-a=editItem]');await a.tap('[data-a=delItem]');for(const _ of'12')await a.tap('[data-a=day][data-n="-1"]');await a.tap('#toast button');await a.p.waitForTimeout(60);if((await dni())[dk(D(-1))].items.length!==2)x.push('usunięcie');
-  ok(!x.length&&errs.length===e0,'Cofnij działa także po przejściu na inny dzień '+x);await a.ctx.close()});
+test(async()=>{const a=await open(),x=[],wid=()=>a.p.locator('#toast.on').count(); // komunikat z „Cofnij” dotyczy tego, co widać, więc znika razem z dniem i zakładką
+  for(const l of['[data-t=postep]','#nav [data-t=trening]']){await a.p.locator('#nav [data-t=dieta]').tap();if(!await a.p.locator('[data-a=prop]').count())await a.tap('.dk [data-k=m0]');await a.p.waitForTimeout(700);await a.tap('[data-a=prop]');if(!await wid())x.push('brak komunikatu');await a.p.locator(l).first().tap();if(await wid())x.push(l);await a.p.waitForTimeout(400);
+    const S=await a.S();if(!S.days[dk(NOW)].items.length)x.push('wpis zginął');await a.p.locator('#nav [data-t=dieta]').tap();await a.p.locator('.sec [data-a=editItem]').first().tap();await a.tap('[data-a=delItem]');await a.p.waitForTimeout(700)}
+  ok(!x.length,'komunikat z „Cofnij” znika po zmianie zakładki, a wpis zostaje '+x);await a.ctx.close()});
 
 test(async()=>{const k=dk(NOW),a=await open(JSON.stringify({...SEED,days:{[k]:{id:k,u:1,items:[{id:'z',name:'Zupa',meal:1,g:0,kcal:300}]}}}));await a.tap('[data-a=editItem]');await a.set('#kk','150');await a.tap('[data-a=kkSave]'); // stary wpis bez gramów i makro
   const i=(await a.S()).days[k].items[0];ok(!i.g&&i.kcal===150&&i.p===0&&i.f===0&&i.c===0,'wpis bez gramów i makro: po zmianie kalorii są liczby, a nie „null” '+JSON.stringify([i.g,i.kcal,i.p,i.f,i.c]));await a.ctx.close()});
@@ -125,14 +125,14 @@ test(async()=>{for(const view of[[375,667],[390,844]]){const a=await open(undefi
 
 const y=dk(D(-1)),DMG=[['dzień bez listy posiłków',{days:{[y]:{id:y,weight:81}}}],['posiłek bez nazwy',{days:{[y]:{id:y,items:[{id:'a',meal:0,g:100,kcal:100}]}}}],['trening bez listy ćwiczeń',{workouts:{a:{id:'a',date:y,start:+D(-1),end:+D(-1)+36e5,name:'Góra'}}}],
   ['trening bez daty',{workouts:{a:{id:'a',start:+D(-1),end:+D(-1)+36e5,name:'Góra',ex:[]}}}],['plan bez listy ćwiczeń',{routines:{a:{id:'a',name:'Góra',d:1}}}],['urwany zapis','{"days":{"2027-01-1']];
-test(async()=>{const x=[];for(const[n,s]of DMG){const a=await open(typeof s==='string'?s:JSON.stringify({...SEED,...s})),e0=errs.length;for(const t of['trening','postep','dieta'])if(await a.p.locator(`#nav [data-t=${t}]`).count())await a.go(t);if(!await a.p.locator('#v .sec').count()||errs.length>e0)x.push(n);await a.ctx.close()}
+test(async()=>{const x=[];for(const[n,s]of DMG){const a=await open(typeof s==='string'?s:JSON.stringify({...SEED,...s})),e0=errs.length;for(const t of['trening','postep','dieta'])await a.go(t);if(!await a.p.locator('#v .dz .dk').count()||errs.length>e0)x.push(n);await a.ctx.close()}
   ok(!x.length,'uszkodzony zapis: aplikacja startuje i otwiera wszystkie zakładki '+x)});
 test(async()=>{const a=await open(),e0=errs.length;await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=dane]');await a.tap('[data-a=imp]');await a.p.fill('#imt',JSON.stringify({days:{[y]:{id:y,u:9e15,weight:80}},workouts:{z:{id:'z',date:y,start:+D(-1),end:+D(-1)+1,name:'Z kopii'}}}));await a.tap('[data-a=impGo]');await a.p.waitForTimeout(350);await a.go('trening');
   ok(errs.length===e0&&/z kopii/i.test(await a.p.locator('#v').innerText()),'wczytana kopia z niepełnymi wpisami nie psuje ekranu');await a.ctx.close()});
-// stuknięcie w „Dziś” to pole daty telefonu: wybrany dzień otwiera się od razu, wyczyszczone pole nic nie robi, a w innym dniu tytuł wraca do dziś
-test(async()=>{const a=await open(),p=a.p,h=()=>p.locator('.band h1').innerText(),t0=await h();const traf=await p.evaluate(()=>{const q=document.querySelector('.band h1').getBoundingClientRect();return document.elementFromPoint(q.x+q.width/2,q.y+q.height/2).id});
-  await p.fill('#dzien','');await p.waitForTimeout(80);const t1=await h();await p.fill('#dzien',dk(D(-1)));await p.waitForTimeout(80);const t2=await h(),jest=/Banan/.test(await p.locator('#v').innerText()),pole=await p.locator('#dzien').count();await a.tap('.band h1');const t3=await h();
-  ok(traf==='dzien'&&t1===t0&&/^wczoraj/i.test(t2)&&jest&&!pole&&t3===t0,`dzień z kalendarza (${[t0,t1,t2,t3].map(x=>x.replace(/\n/g,' ')).join(' / ')})`);await a.ctx.close()});
+// data na górze Diety otwiera Kalendarz: „Inny dzień” to pole daty telefonu. Wybrany dzień otwiera się od razu, wyczyszczone pole nic nie robi, „Dziś” wraca
+test(async()=>{const a=await open(),p=a.p,h=()=>p.locator('.band h1').innerText(),t0=await h();await a.tap('.band h1 button');const traf=await p.evaluate(()=>{const q=document.querySelector('.inny').getBoundingClientRect();return document.elementFromPoint(q.x+q.width/2,q.y+q.height/2).id});
+  await p.fill('#dzien','');await p.waitForTimeout(80);const t1=await h();await p.fill('#dzien',dk(D(-1)));await p.waitForTimeout(80);const t2=await h(),jest=/Banan/.test(await p.locator('#v').innerText());await a.tap('.di [data-a=today]');const t3=await h();
+  ok(traf==='dzien'&&/kalendarz/i.test(t1)&&/^wczoraj/i.test(t2)&&jest&&t3===t0,`dzień z kalendarza (${[t0,t1,t2,t3].map(x=>x.replace(/\n/g,' ')).join(' / ')})`);await a.ctx.close()});
 // klawiatura telefonu zakrywa dół strony (visualViewport maleje, strona nie), a w arkuszu „Dodaj” komunikat nie może leżeć na „+” z listy
 test(async()=>{const a=await open(),p=a.p,kb=h=>p.evaluate(h=>{Object.defineProperty(visualViewport,'height',{configurable:true,get:()=>innerHeight-h});visualViewport.dispatchEvent(new Event('resize'))},h),od=()=>p.evaluate(()=>innerHeight-document.querySelector('#toast.on').getBoundingClientRect().bottom);
   await a.tap('[data-a=add]');await p.fill('#q','jogurt');await p.waitForTimeout(300);await kb(336);await a.tap('#fl [data-a=quick]');await p.waitForTimeout(60);const k=await od();await kb(0);const n=await od();

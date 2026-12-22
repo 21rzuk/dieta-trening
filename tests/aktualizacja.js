@@ -63,7 +63,7 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
   {const{c,p}=await open(seed());const s0=await state(p);next=1;const n0=nav;await resume(p);await p.waitForFunction(v=>{const s=document.querySelector('script[type=module]');return s&&s.getAttribute('src').endsWith(v)&&document.querySelector('#nav button')},NEXT,{timeout:20000}).catch(()=>{});await p.waitForTimeout(2500);
     ok(await ver(p)===NEXT&&nav===n0+1,'powrót z tła: aplikacja sama się odświeżyła ('+(nav-n0)+' raz)');ok(await state(p)===s0,'wpisy bajt w bajt te same');
     ok(await p.locator('#upd').isHidden(),'po odświeżeniu bez paska');
-    await stop();await p.reload().catch(()=>{});await p.waitForTimeout(1200);
+    await stop();await p.reload().catch(()=>{});await p.waitForSelector('text=Skyr naturalny',{timeout:15000}).catch(()=>{});
     ok(await ver(p).catch(()=>'')===NEXT&&await p.locator('text=Skyr naturalny').count()>0,'bez sieci otwiera się '+NEXT+' z wpisami');await start();await c.close()}
 
   // 3. trwa trening: ani odświeżenia, ani paska; po zakończeniu pasek, a „Odśwież” zapisuje wszystko
@@ -82,7 +82,7 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
   // 5. nowa wersja nie pobiera się w całości: zostaje komplet starej, także bez sieci
   {const{c,p}=await open(seed());next=1;broken=/core\/foods\.js/;await resume(p);await p.waitForTimeout(5000);
     const q=await cached(p);ok(q.n===NMOD&&q.v==='?v='+VER&&q.page===VER&&await ver(p)===VER&&await p.locator('#upd').isHidden(),'niepełne pobranie: w pamięci dalej komplet '+VER+', bez paska');
-    await stop();await p.reload().catch(()=>{});await p.waitForTimeout(1200);
+    await stop();await p.reload().catch(()=>{});await p.waitForSelector('text=Skyr naturalny',{timeout:15000}).catch(()=>{});
     ok(await ver(p).catch(()=>'')===VER&&await p.locator('text=Skyr naturalny').count()>0,'bez sieci po niepełnym pobraniu działa '+VER);await start();await c.close()}
 
   // 6. odświeżenie nic nie dało (serwer raz podaje nową, raz starą stronę): bez pętli

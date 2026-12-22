@@ -7,7 +7,7 @@ const krok=async(n,f)=>{try{await f()}catch(e){log(n+' PRZERWANE '+e.message);aw
   nowy=async()=>{await js(()=>{const c=document.querySelector('#sheet .top [data-a=close]');if(document.querySelector('#shade.on')&&c)c.click()});await sleep(700);await klik('#nav [data-t=trening]',400);await js(()=>scrollTo(0,0));await tap('[data-a=zpNew]',0,{po:1400})};
 await krok('klawiatura',async()=>{await nowy();log('po „Nowy plan”',await G.pole(),await mam());await shot('nowy-plan');
   await pilot('pisz',{t:'push: lawa 4x6, ohp 3x8, rozpietki 3x12'},90000);await sleep(500);log('napisane',await js(()=>document.querySelector('#zpt').value),await dni(),await G.pole(),await mam());await shot('napisane')});
-await krok('poprawki',async()=>{const q=await gdzie('.zpx .row',1);log('drugie ćwiczenie',q);await tap('.zpx .row',1,{po:1000,wid:false});log('po stuknięciu w ćwiczenie',await mam());await shot('otwarte');
+await krok('poprawki',async()=>{await suw(200,330,200,210,260);await sleep(900);log('palec w górę przy otwartej klawiaturze',await mam());const q=await gdzie('.zpx .row',1);log('drugie ćwiczenie',q);await shot('przewiniete');await G.xy(q.x-60,q.y,70);await sleep(1100);log('po stuknięciu w ćwiczenie',await mam(),await gdzie('.zpe'));await shot('otwarte');
   await tap('[data-a=zpSer][data-n="1"]',0,{po:350});await tap('[data-a=zpSer][data-n="1"]',0,{po:350});await tap('[data-a=zpRep][data-n="5-8"]',0,{po:400});log('serie +2 i 5-8',await dni(),await mam());await shot('poprawione');
   await tap('.zpe [data-a=zpOpen]',0,{po:500});const t=await js(()=>!!document.querySelector('.zda [data-a=zpAlt]'));if(t){await tap('.zda [data-a=zpAlt]',0,{po:500});log('„Tak” przy niepewnym',await dni())}
   // dalsze pisanie po poprawkach: poprawki zostają

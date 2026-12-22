@@ -28,7 +28,7 @@ const toastTxt=async()=>nbs(await p.locator('#toast span').textContent());
 await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
 ok(await open()&&await p.locator('#sheet.full .wel').count()===1,'pierwsze uruchomienie: ekran powitalny');
 const z=nbs(await p.locator('#sheet').textContent());
-ok(z.includes('Nie jest poradą medyczną ani dietetyczną')&&z.includes('skonsultuj się z lekarzem')&&z.includes('w ciąży i po urazach')&&z.includes('cele treningowe to wyliczenia'),'treść: nie porada medyczna, lekarz, ciąża i urazy, cele to wyliczenia');
+ok(z.includes('nie porada medyczna')&&z.includes('Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza'),'treść: nie porada medyczna, lekarz, ciąża i urazy');
 await shot('40-zdrowie');
 await tap('[data-a=obEnd]');await p.waitForTimeout(150);
 ok(!(await open())&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Pomiń i przejdź do aplikacji” zamyka i zapamiętuje');
@@ -55,8 +55,8 @@ ok(await p.locator('#sheet .doc li',{hasText:'Open Food Facts, stowarzyszenie'})
 ok(await p.evaluate(()=>{const d=document.querySelector('#sheet .doc');return[...d.querySelectorAll('.tw,table,p,li')].every(e=>e.scrollWidth<=e.clientWidth+1)&&d.scrollWidth<=d.clientWidth+1}),'polityka: nic nie wystaje w poziomie na telefonie');
 await shot('44-polityka');
 await tap('#sheet .top [data-a=settings]');await p.waitForTimeout(150);ok((await title())==='o aplikacji','Wróć z polityki do O aplikacji');
-ok(st.includes('Zdrowie')&&st.includes('Nie jest poradą medyczną'),'Ustawienia: stałe miejsce na zastrzeżenie zdrowotne');
-ok(st.includes('Źródła danych i licencje')&&st.includes('Open Food Facts')&&st.includes('ODbL 1.0')&&st.includes('SIL Open Font License'),'Ustawienia: podpis Open Food Facts (ODbL) i licencje części');
+ok(st.includes('Zdrowie')&&st.includes('Nie jest poradą medyczną')&&st.includes('cele treningowe to wyliczenia'),'Ustawienia: stałe miejsce na zastrzeżenie zdrowotne');
+ok(st.includes('Źródła danych i licencje')&&st.includes('Open Food Facts')&&st.includes('ODbL 1.0')&&st.includes('Teksty licencji'),'Ustawienia: podpis Open Food Facts (ODbL) i licencje części');
 ok(await p.locator('#sheet a[href="https://world.openfoodfacts.org"]').count()===1&&await p.locator('#sheet a[href*="odbl"]').count()===1,'linki do Open Food Facts i tekstu ODbL');
 await p.locator('#sheet [data-a=lic]').scrollIntoViewIfNeeded();await shot('41-ustawienia-zrodla');
 await tap('#sheet [data-a=lic]');await p.waitForTimeout(150);
@@ -101,7 +101,7 @@ ok(await idbState()===null,'IndexedDB bez stanu');
 ok(await p.locator('[data-a=editItem]').count()===0&&(await toastTxt()).includes('Wszystkie dane usunięte'),'aplikacja pusta, komunikat o usunięciu');
 await p.reload();await p.waitForTimeout(800);
 ok(await p.locator('[data-a=editItem]').count()===0&&!(await p.evaluate(()=>localStorage.getItem('fit.ai'))),'po ponownym otwarciu dane nie wracają, klucza API nie ma');
-ok(await open()&&await p.locator('#sheet.full .wel').count()===1&&nbs(await p.locator('#sheet').textContent()).includes('Nie jest poradą medyczną'),'po usunięciu znowu ekran powitalny z zastrzeżeniem');
+ok(await open()&&await p.locator('#sheet.full .wel').count()===1&&nbs(await p.locator('#sheet').textContent()).includes('nie porada medyczna'),'po usunięciu znowu ekran powitalny z zastrzeżeniem');
 
 ok(errs.length===0,'brak błędów w konsoli'+(errs.length?': '+errs.join(' | '):''));
 await b.close();

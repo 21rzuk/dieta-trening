@@ -90,9 +90,9 @@ export const NOTE={
   bmi30:'Przy BMI powyżej 30 przybieranie na masie warto ustalić z lekarzem.',
   podloga:'Cel jest na dolnej granicy, poniżej której nie schodzimy.'};
 export const TXT={
-  start:'To szacunek na start, nie zalecenie lekarskie.',
-  red:'Proponujemy spokojne tempo: za mało jedzenia odbiera siłę na trening. Jeśli myśli o jedzeniu lub wadze zaczynają ciążyć, zrób przerwę od liczenia. Bezpłatna rozmowa: 116\u00a0123.',
-  dla:'Wyliczenia są dla zdrowych dorosłych. Nie są przeznaczone dla osób poniżej 18 lat, w ciąży i karmiących piersią. Przy chorobie przewlekłej (np. cukrzyca, choroba nerek), po operacji bariatrycznej, przy lekach wpływających na apetyt lub poziom cukru oraz po 65. roku życia ustal cel z lekarzem.',
+  start:'To szacunek, nie zalecenie lekarskie.',
+  red:'Gdy myśli o jedzeniu lub wadze zaczynają ciążyć, zrób przerwę od liczenia. Bezpłatna rozmowa: 116\u00a0123.',
+  dla:'Wzór jest dla zdrowych dorosłych. W ciąży, przy karmieniu piersią, chorobie przewlekłej, stałych lekach i po 65. roku życia ustal cel z lekarzem.',
   ponizej18:'Wyliczenia są przygotowane dla dorosłych. Rosnący organizm potrzebuje innych zasad, więc nie proponujemy celu kalorii. Telefon zaufania dla dzieci i młodzieży: 116\u00a0111.',
   brak:'Podaj płeć do wzoru, rok urodzenia, wzrost i wagę, a pokażemy propozycję.',
   ciaza:'W ciąży i podczas karmienia piersią zapotrzebowanie jest inne, a odchudzanie nie jest wskazane. Cel ustal z lekarzem lub położną; dziennik i trening działają bez celu kalorii.',

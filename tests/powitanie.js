@@ -33,7 +33,7 @@ await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
 ok(await open()&&await p.locator('#sheet.full .wel').count()===1,'pierwsze uruchomienie: powitanie na cały ekran');
 const t0=await sheet();
 ok(t0.includes('Jedzenie i trening w jednym miejscu')&&t0.includes('Szybki dziennik')&&t0.includes('Trening z planem')&&t0.includes('Bez konta')&&await p.locator('#sheet input').count()===0,'powitanie: co daje aplikacja, bez żadnych pól');
-ok(t0.includes('Nie jest poradą medyczną ani dietetyczną')&&t0.includes('skonsultuj się z lekarzem'),'powitanie: zastrzeżenie zdrowotne');
+ok(t0.includes('nie porada medyczna')&&t0.includes('najpierw zapytaj lekarza'),'powitanie: zastrzeżenie zdrowotne w jednym zdaniu');
 ok(await p.locator('#sheet [data-a=obStart]').count()===1&&await p.locator('#sheet [data-a=obEnd]').count()===1,'powitanie: „Zaczynamy” i „Pomiń”');
 await shot('60-powitanie');
 await tap('[data-a=obStart]');await p.waitForTimeout(150);
@@ -62,7 +62,7 @@ await tap('[data-a=obRes]');await p.waitForTimeout(150);
 const t2=await sheet();
 ok((await title())==='twój cel na start'&&nbs(await p.locator('#sheet .res b').textContent())==='2550'&&t2.includes('Białko 125–155 g · tłuszcz 85 g · węglowodany 305 g'),'krok 4: wynik jak u działu żywieniowego: 2550 kcal, B 125–155, T 85, W 305');
 ok((await p.inputValue('#sk'))==='2550'&&(await p.inputValue('#sp'))==='140'&&(await p.inputValue('#sf'))==='85'&&(await p.inputValue('#sc'))==='305'&&!(await p.locator('#sk').isVisible()),'liczby do poprawy schowane pod „Zmień liczby” (białko ze środka widełek)');
-ok(t2.includes('To szacunek na start, nie zalecenie lekarskie')&&t2.includes('116 123')&&t2.includes('Wyliczenia są dla zdrowych dorosłych'),'teksty: szacunek, spokojne tempo z numerem 116 123, dla kogo nie są wyliczenia');
+ok(t2.includes('To szacunek, nie zalecenie lekarskie')&&t2.includes('116 123')&&t2.includes('Wzór jest dla zdrowych dorosłych'),'teksty: szacunek, przerwa od liczenia z numerem 116 123, dla kogo nie są wyliczenia');
 await shot('61b-wynik');
 await tap('#sheet details.chg summary');await p.waitForTimeout(100);ok(await p.locator('#sk').isVisible(),'„Zmień liczby” pokazuje pola');
 await tap('[data-a=nstep][data-t=sk][data-n="1"]');const k1=await p.inputValue('#sk');await tap('[data-a=nstep][data-t=sk][data-n="-1"]');await tap('[data-a=nstep][data-t=sk][data-n="-1"]');await tap('[data-a=nstep][data-t=sp][data-n="1"]');
@@ -181,13 +181,12 @@ await p.locator('[data-t=trening]').click();
 ok((await rw('Push')).includes('do nadrobienia'),'od następnego tygodnia plan liczy zaległości jak zwykle (Push z poniedziałku)');
 await ctx.close()}
 
-// 5. osoba z danymi sprzed 1.16.0: bez ekranu powitalnego, samo zastrzeżenie; promocje zostają włączone
+// 5. osoba z danymi sprzed 1.16.0: bez ekranu powitalnego i bez okna z zastrzeżeniem; promocje zostają włączone
 {const{ctx,p}=await mk();const{title,open,st}=helpers(p);
 const D0=new Date(),k=D0.getFullYear()+'-'+String(D0.getMonth()+1).padStart(2,'0')+'-'+String(D0.getDate()).padStart(2,'0');
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify({settings:{kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1},days:{[k]:{id:k,items:[{id:'a',meal:0,name:'Skyr naturalny',g:150,kcal:96,p:18,f:0,c:6}]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}));
 await p.goto('http://localhost:8123/');await p.waitForTimeout(800);
-ok(await open()&&(await title())==='ważne','dane sprzed 1.16.0 bez potwierdzenia: tylko arkusz „Ważne”');
-await p.locator('[data-a=zdrOk]').click();await p.reload();await p.waitForTimeout(800);
+ok(!(await open()),'dane sprzed 1.16.0: żadnego okna na starcie, zastrzeżenie jest w Ustawieniach');
 {const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('2254kcal do celu')&&sum.includes('96 / 2350–2650 kcal')&&sum.includes('18 / min. 160 g'),'osoba z zapisanym celem 2500 kcal (sprzed 1.17.0) go zachowuje, na ekranie jako pasmo ('+sum+')')}
 ok(await p.evaluate(()=>import('./core/state.js?v='+document.querySelector('script[type=module]').src.split('?v=')[1]).then(m=>m.S.settings.promo))===1&&await p.locator('.sec h2',{hasText:'Promocje'}).count()===1,'stary zapis bez ustawienia promocji: promocje dalej widoczne');
 await ctx.close()}

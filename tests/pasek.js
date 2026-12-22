@@ -19,7 +19,7 @@ const otworz=async(t,o={},ekran={width:390,height:844})=>{const c=await br.newCo
   const p=await c.newPage();p.setDefaultTimeout(4000);p.on('pageerror',e=>errs.push(e.message));const[Y,M,D]=t.split('-').map(Number);await p.clock.install({time:new Date(Y,M-1,D,9,0)});await p.goto(U+(o.ad||''));await p.waitForSelector('#nav [aria-current=true]');await p.clock.runFor(500);
   const tap=async l=>{await p.locator(l).first().tap();await p.clock.runFor(700)},st=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']));
   // co stoi nad i pod posiłkami, po kolei
-  const uklad=()=>p.evaluate(()=>{const co=e=>e.querySelector('.dzp')?'pasek':e.querySelector('.waz')?'karta wagi':e.querySelector('[data-a=stPom]')?'zaległy stół':e.querySelector('[data-a=stol]')?'stół':e.classList.contains('nag')||e.querySelector('.nag')?'kopia':e.matches('.zks')?'zakupy':e.querySelector('[data-a=copyDay]')?'':e.querySelector('[data-a=add]')?'|':'',L=[...document.querySelector('#v').children].map(co).filter(Boolean),a=L.indexOf('|'),b=L.lastIndexOf('|');return[L.slice(0,a).join(),L.slice(b+1).join()]});
+  const uklad=()=>p.evaluate(()=>{const co=e=>e.querySelector('.dzp')?'pasek':e.querySelector('.waz')?'karta wagi':e.querySelector('[data-a=stPom]')?'zaległy stół':e.querySelector('[data-a=stol]')?'stół':e.classList.contains('nag')||e.querySelector('.nag')?'kopia':e.matches('.zks')?'zakupy':e.querySelector('[data-a=add]')?'|':'',L=[...document.querySelector('#v').children].map(co).filter(Boolean),a=L.indexOf('|'),b=L.lastIndexOf('|');return[L.slice(0,a).join(),L.slice(b+1).join()]});
   return{p,c,tap,st,uklad,kom:()=>p.$$eval('.dzk small',L=>L.map(e=>e.textContent).join())}};
 const Z='2026-11-18';
 

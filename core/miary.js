@@ -14,6 +14,8 @@ const PRZYM=/^(?:(?:swiez|such|suszon|mielon|mrozon|czarn|bial|czerwon|zielon|ko
 /* [wzorzec na nz(nazwa), zwykła porcja g, miary w g, kcal od, kcal do]. Wiersz wyżej wygrywa przy tym samym miejscu w nazwie. Miary: tabele USDA
    (jak w podstawowe.js), a plastry, kromki i sztuki według polskich opakowań. Kalorie odróżniają proszek od gotowego napoju i sos do mięsa od sosu do makaronu. */
 const POR=[
+  [/\bactimel\b/,100,{}],
+  [/\bdanonki\b/,50,{}],
   // tłuszcze i słodkie smarowidła
   [/\b(oliw|olej|oil)\w*\b.*spray/,2,{}],
   [/\b(oliwa|olej|oliwy|olive oil)\b/,10,{lc:4.5,l:14},500],
@@ -174,7 +176,8 @@ export function regula(n,kcal){ // {g: gramy, u: miary, t: wiersz tabeli, s: sł
    Opakowanie musi być dużo większe od zwykłej porcji, a nazwa pewna (rzeczownik na początku) albo rzecz tak kaloryczna, że całego opakowania nikt na raz nie zje. */
 export const typG=f=>{if(f.cala||!(f.n||f.src==='online'))return f.g||100; // cala: waga całej sztuki podana przez piekarnię albo sieć
   const{g,s}=regula(f.name,f.kcal);
-  return!f.g||r(f.g)===100||g<=60&&f.g>3*g&&f.g>g+20&&(s<2||f.kcal>=300&&f.g*f.kcal>4e4)?g:f.g};
+  // cała paczka na raz (ponad 700 kcal i dwa razy tyle, co zwykła porcja) to nie porcja; pizzę je się całą
+  return!f.g||r(f.g)===100||f.g>=2*g&&f.g*f.kcal>7e4&&!/pizz|calzone/.test(nzp(f.name))||g<=60&&f.g>3*g&&f.g>g+20&&(s<2||f.kcal>=300&&f.g*f.kcal>4e4)?g:f.g};
 export function miary(f){ // miara zapisana przy tym produkcie (UNITS) ma pierwszeństwo, ale szklanka oliwy albo miodu nikomu się nie przyda
   const w=regula(f.name,f.kcal),dom=unitsOf(f.name),D=Object.fromEntries(dom),malo=w.t&&w.g<=40,lz=M.lc,ly=M.l;
   const o=w.u.map(([l,g])=>[l,D[l]||(l===lz&&D[ly]?D[ly]/3:l===ly&&D[lz]?D[lz]*3:g)]); // łyżka to trzy łyżeczki, więc jedna znana wystarcza na obie

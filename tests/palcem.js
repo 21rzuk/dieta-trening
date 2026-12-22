@@ -28,7 +28,7 @@ await p.locator('[data-a=wSame]').tap();await wait();ok((await dzis()).weight===
 // basen
 await pull(p.locator('pas-n[data-k=min]'),K(3));await p.locator('[data-a=cQuick]').tap();await wait();ok(Object.values((await st()).workouts).some(w=>w.kind&&w.date===D(0)&&w.min===60),'basen: 45 → 60 min palcem i zapis');
 // gramy na liście dnia
-await p.locator('[data-a=copyDay]').tap();await wait();const it=async n=>(await dzis()).items.find(i=>i.name.startsWith(n)),chip=n=>p.locator('#v .row.it',{hasText:n}).locator('pas-n').first();
+await p.locator('.tpd').tap();await wait();const it=async n=>(await dzis()).items.find(i=>i.name.startsWith(n)),chip=n=>p.locator('#v .row.it',{hasText:n}).locator('pas-n').first();
 await pull(chip('Pierś'),K(2),0,'3-gramy');let x=await it('Pierś');ok(x.g===200&&Math.abs(x.kcal-220)<.1&&Math.abs(x.p-46)<.1,'kurczak 150 → 200 g dwoma skokami, kalorie i białko przeliczone');ok((await toast()).includes('200 g'),'komunikat z Cofnij');
 await undo();x=await it('Pierś');ok(x.g===150&&Math.abs(x.kcal-165)<.1,'Cofnij: 150 g');await pull(chip('Migdały'),K(-1));ok((await it('Migdały')).g===25,'migdały 30 → 25 g: mniejszy krok przy małych porcjach');
 const sy=await p.evaluate(()=>scrollY);await pull(chip('Brokuł'),2,-120);ok((await it('Brokuł')).g===150&&await p.evaluate(()=>scrollY)>sy,'palec w górę na liczbie przewija ekran, gramy bez zmian');
@@ -68,7 +68,7 @@ ok(s1-s0>110&&s2>s1+20&&JSON.stringify(await dz2())===d0,`iPhone: palec w górę
 ok(await g2('Migdały').evaluate(e=>!e.querySelector('input').stary),'iPhone: po geście pod liczbą leży świeży przełącznik, więc następne stuknięcie nie przepada');
 await p2.evaluate(()=>new Promise(r=>{let y=-1;const f=()=>{if(scrollY===y)return r();y=scrollY;setTimeout(f,100)};f()}));await g2('Banan').evaluate(e=>e.scrollIntoView({block:'center'}));await p2.waitForTimeout(100);const s3=await Y(); // najpierw koniec rozpędu z poprzedniego gestu, trwa do 2,5 s
 await pull2(g2('Banan'),K(2),6);await p2.waitForTimeout(150);ok((await dz2()).items[1].g===150&&Math.abs(await Y()-s3)<5,`iPhone: palec w bok dalej zmienia gramy (${(await dz2()).items[1].g}), strona stoi (${s3}, ${await Y()})`);
-await p2.locator('[data-a=add][data-m="3"]').tap();for(let i=0;i<4;i++){const q=p2.locator('#fl [data-a=quick]').nth(1);await q.evaluate(e=>e.scrollIntoView({block:'center'}));await q.tap({force:true});await p2.waitForTimeout(80)} // na „+” leży przełącznik z drgnięciem, stuknięcie oddaje przyciskowi
+await p2.addStyleTag({content:'#fl{padding-bottom:600px}'});await p2.locator('[data-a=add][data-m="3"]').tap();for(let i=0;i<4;i++){const q=p2.locator('#fl [data-a=quick]').nth(1);await q.evaluate(e=>e.scrollIntoView({block:'center'}));await q.tap({force:true});await p2.waitForTimeout(80)} // na „+” leży przełącznik z drgnięciem, stuknięcie oddaje przyciskowi
 const s4=await Y();await pull2(p2.locator('#fl .row.qa pas-n').last(),0,-120);await p2.waitForTimeout(500);ok(await SY()>80&&await Y()===s4,'iPhone: w arkuszu palec na gramach przewija arkusz, nie stronę pod nim');
 // zajęty telefon oddaje czasem sam początek i koniec dotyku, bez ruchów pośrodku, a przełącznik i tak wysyła kliknięcie: to dalej przewinięcie
 const zgub=(l,dx,dy)=>l.evaluate((e,[dx,dy])=>{const q=e.getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,T=(t,x,y)=>{const a=new Touch({identifier:7,target:e,clientX:x,clientY:y}),v=new TouchEvent(t,{bubbles:true,cancelable:true,touches:t==='touchend'?[]:[a],changedTouches:[a]});e.dispatchEvent(v)};

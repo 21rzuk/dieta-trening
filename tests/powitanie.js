@@ -39,7 +39,7 @@ ok(t0.includes('nie porada medyczna')&&t0.includes('najpierw zapytaj lekarza'),'
 {const h=await p.evaluate(()=>[...document.querySelectorAll('[data-a=obGo]')].map(b=>b.getBoundingClientRect().top/innerHeight));ok(h.length===2&&h.every(x=>x>.55),'„Zapisz posiłek” i „Zacznij trening” na dole, przy kciuku ('+h.map(x=>x.toFixed(2)).join(', ')+')')}
 await shot('60-powitanie');
 await tap('[data-a=obGo][data-t=dieta]');await p.waitForTimeout(250);
-ok((await title()).startsWith('dodaj do:')&&await p.locator('#q').count()===1&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Zapisz posiłek”: od razu „Dodaj” dla posiłku o tej porze ('+await title()+')');
+ok(['śniadanie','obiad','kolacja'].includes(await title())&&await p.locator('#q').count()===1&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Zapisz posiłek”: od razu „Dodaj” dla posiłku o tej porze ('+await title()+')');
 await tap('#sheet .top [data-a=close]');await p.waitForTimeout(150);
 {const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('kcal zjedzone')&&!sum.includes('do celu')&&!((((await st())||{}).settings||{}).kcal),'bez celu: w kole zjedzone kcal')}
 await p.reload();await p.waitForTimeout(700);ok(!(await open()),'po ponownym otwarciu powitanie się nie pokazuje, choć nic jeszcze nie wpisano');

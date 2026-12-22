@@ -90,9 +90,9 @@ export const NOTE={
   bmi30:'With a BMI above 30, talk to a doctor before gaining weight.',
   podloga:'The goal is at the lower limit. We don\'t go below it.'};
 export const TXT={
-  start:'This is an estimate, not medical advice.',
-  red:'When thoughts about food or weight start to weigh on you, take a break from counting. Free helplines in your country: findahelpline.com.',
-  dla:'The formula is for healthy adults. If you are pregnant or breastfeeding, have a chronic condition, take regular medication or are over 65, set your target with a doctor.',
+  start:'This is an estimate to start with, not medical advice.',
+  red:'We suggest a calm pace: too little food takes away your strength for training. If thoughts about food or weight start to weigh on you, take a break from counting. Free helplines in your country: findahelpline.com.',
+  dla:'The calculations are for healthy adults. They are not meant for people under 18, during pregnancy or while breastfeeding. With a chronic condition (such as diabetes or kidney disease), after bariatric surgery, when taking medication that affects appetite or blood sugar, and after the age of 65, set your goal with a doctor.',
   ponizej18:'The calculations are made for adults. A growing body needs different rules, so we don\'t suggest a calorie goal. If you want to talk to someone, free helplines in your country: findahelpline.com.',
   brak:'Enter your sex for the formula, year of birth, height and weight to see a suggestion.',
   ciaza:'During pregnancy and breastfeeding your needs are different, and losing weight is not recommended. Set your goal with a doctor or midwife; the diary and workouts work without a calorie goal.',

@@ -63,7 +63,7 @@ await b.tap2('#toast button');ok(!(await b.S()).days[today()].items.length,'posi
 await a.tap2('[data-a=close]');
 /* link */
 const h=l1.slice(l1.indexOf('#')),n=await tel('',h);ok(/CZEŚĆ! TU SZLIF/i.test(await n.txt('#sheet'))&&/porad/i.test(await n.txt('#sheet .wz')),'link bez Szlifu: od razu widać podany plan i zastrzeżenie');await n.tap2('[data-a=podBierz]');ok(Object.keys((await n.S()).routines).length===1&&await n.evaluate(()=>!location.hash&&!!localStorage.getItem('fit.zdr')),'link: plan dodany, adres czysty');await n.reload();await n.waitForTimeout(400);ok(!await n.locator('#shade.on').count(),'link: po ponownym otwarciu nic już nie pyta');
-const m=await tel('',h);await m.tap2('[data-a=podNie]');ok(/Zaczynamy/i.test(await m.txt('#sheet')),'link: „Nie teraz” prowadzi do zwykłego powitania');
+const m=await tel('',h);await m.tap2('[data-a=podNie]');ok(/Zapisz posiłek/i.test(await m.txt('#sheet')),'link: „Nie teraz” prowadzi do zwykłego powitania');
 const i1=await tel('',h,{ios:1});ok(await i1.locator('[data-a=podKopia]').count()===1&&!await i1.locator('link[rel=manifest]').count(),'Safari na iPhonie: jest droga dla tych, którzy mają ikonę, a manifest nie nadpisze adresu z planem');await i1.tap2('[data-a=podBierz]');ok(await i1.evaluate(()=>location.hash.startsWith('#p=')),'Safari na iPhonie: adres zostaje, żeby ikona go zapamiętała');
 const i2=await tel('',h,{ios:2});await i2.tap2('[data-a=podBierz]');await i2.goto('about:blank');await i2.goto(U+h);await i2.waitForTimeout(500);ok(!await i2.locator('#shade.on').count(),'ikona z planem w adresie pyta tylko raz');
 const u=await tel(B,h.slice(0,-9));ok(/ucięty/.test(await u.txt('#toast'))&&!await u.locator('#shade.on').count(),'ucięty link: komunikat, reszta działa');

@@ -4,11 +4,11 @@
    Zakupy z paragonu nie mają ilości, więc świeże mięso, ryba i gotowe danie znikają z propozycji po dwóch wpisach od zakupu. Rzeczy z listy zakupów mają (q)
    i znikają, gdy się skończą, a porcja nie jest większa niż to, co zostało.
    Bez DOM i bez sieci. Test: tests/lodowka.js. */
-import {nz,r,shift,today} from './util.js?v=1.27.0';
-import {S,day,tot} from './state.js?v=1.27.0';
-import {grp,recents,short,stt} from './foods.js?v=1.27.0';
-import {bandOf} from './cele.js?v=1.27.0';
-import {kupione} from './paragon.js?v=1.27.0';
+import {nz,r,shift,today} from './util.js?v=1.26.0';
+import {S,day,tot} from './state.js?v=1.26.0';
+import {grp,recents,short,stt} from './foods.js?v=1.26.0';
+import {bandOf} from './cele.js?v=1.26.0';
+import {kupione} from './paragon.js?v=1.26.0';
 
 /* ---------- co czym jest w posiłku ----------
    rola(nazwa) = [rola, najmniej, zwykle, najwięcej, krok, nazwa sztuki?]. Przy sztukach krok to jedna sztuka.

@@ -1890,7 +1890,8 @@
   "Push, pull, nogi, góra": "Push, pull, legs, upper",
   "3 dni": "3 days",
   "4 dni": "4 days",
-  "3–6 dni": "3–6 days"
+  "3–6 dni": "3–6 days",
+  "Ciężar na próbę: zostaw zapas 1–2 powtórzeń": "Trial weight: leave 1–2 reps in reserve"
  },
  "bez": [
   "Good Lood",
@@ -3023,7 +3024,9 @@
   "class=\"z0\"",
   "age",
   "rx",
-  "stp"
+  "stp",
+  "class=\"z0 pr\"",
+  ".ex.on .pr"
  ],
  "porcje": {
   "szklanka": "cup",

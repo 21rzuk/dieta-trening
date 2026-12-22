@@ -73,7 +73,7 @@ const s1=await st(),td=dk(0);
 ok(!(await open())&&s1.settings.kcal===w1.kcal&&s1.settings.p===w1.pm&&s1.settings.f===w1.f&&s1.settings.c===w1.c&&JSON.stringify([s1.settings.band,s1.settings.pr])===JSON.stringify([w1.band,w1.p]),'„Zapisz” zamyka ekran; kcal, białko, tłuszcz i węglowodany jak we wzorze, zwykłe pasmo i widełki białka ('+[s1.settings.kcal,s1.settings.p,s1.settings.f,s1.settings.c].join(' / ')+')');
 ok(JSON.stringify(s1.settings.prof)===JSON.stringify({act:'troche',tr:0,goal:'red',sex:'M',by:Y-37,at:td,pocz:w1.pocz}),'profil: środek przedziału wieku, bez zmyślonego wzrostu, szersze pasmo na początek: '+JSON.stringify(s1.settings.prof));
 ok(s1.days[td]&&s1.days[td].weight===77.1,'waga 77,1 kg zapisana na dziś');
-{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes(w1.pocz[0]+'kcal do celu na początek')&&sum.includes(`0 / ${w1.p.join('–')} g`)&&sum.includes(`Tłuszcz 0 / ${w1.f} g`)&&await p.locator('.sum [data-a=setGoal]').count()===0,'Dieta: „kcal do celu na początek”, szersze pasmo ('+sum+')')}
+{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes(w1.kcal+'kcal do celu')&&!sum.includes('początek')&&sum.includes(`0 / ${w1.p.join('–')} g`)&&sum.includes(`Tłuszcz 0 / ${w1.f} g`)&&await p.locator('.sum [data-a=setGoal]').count()===0,'Dieta: w kole ta sama liczba, którą ktoś przed chwilą zapisał ('+sum+')')}
 await shot('63b-dieta-na-poczatek');
 ok(await p.locator('.sec h2',{hasText:'Przegląd celu'}).count()===0,'świeży cel: bez przeglądu');
 // Postęp: waga dziś jako duża liczba z − i + (1.21.0)
@@ -135,7 +135,7 @@ ok((await st()).settings.promo===0&&(await title())==='dieta','„Ukryj” wył�
 await tap('#sheet [data-a=close]');await p.waitForTimeout(150);
 await tap('.sum [data-a=setGoal]');await p.waitForTimeout(150);await tap('#obs');await p.waitForTimeout(150);ok((await title())==='dieta'&&await p.locator('#sk').isVisible(),'„Mam swoją liczbę” prowadzi do dwóch pól w Ustawieniach');
 await p.fill('#sk','2200');await p.fill('#sp','150');await tap('[data-a=saveS]');await p.waitForTimeout(200);
-{const sum=nbs(await p.locator('.sum').textContent()),s=await st();ok(sum.includes('2100kcal do celu')&&!sum.includes('na początek')&&sum.includes('0 / 150 g')&&await p.locator('.sum [data-a=setGoal]').count()===0&&!s.settings.band&&!s.settings.pr,'własny cel 2200 kcal i 150 g białka: pasmo ± 100 kcal i białko „co najmniej” ('+sum+')');
+{const sum=nbs(await p.locator('.sum').textContent()),s=await st();ok(sum.includes('2200kcal do celu')&&sum.includes('0 / 150 g')&&await p.locator('.sum [data-a=setGoal]').count()===0&&!s.settings.band&&!s.settings.pr,'własny cel 2200 kcal i 150 g białka: w kole 2200 kcal i białko „co najmniej” ('+sum+')');
 ok(s.settings.f===75&&s.settings.c===230,'tłuszcz i węglowodany wyliczone z kalorii i białka: 75 i 230 g ('+s.settings.f+', '+s.settings.c+')')}
 await shot('63c-wlasny-cel');
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.fill('#sk','700');await tap('[data-a=saveS]');await p.waitForTimeout(150);
@@ -191,7 +191,7 @@ const D0=new Date(),k=D0.getFullYear()+'-'+String(D0.getMonth()+1).padStart(2,'0
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify({settings:{kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1},days:{[k]:{id:k,items:[{id:'a',meal:0,name:'Skyr naturalny',g:150,kcal:96,p:18,f:0,c:6}]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}));
 await p.goto('http://localhost:8123/');await p.waitForTimeout(800);
 ok(!(await open()),'dane sprzed 1.16.0: żadnego okna na starcie, zastrzeżenie jest w Ustawieniach');
-{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('2254kcal do celu')&&sum.includes('18 / 160 g'),'osoba z zapisanym celem 2500 kcal (sprzed 1.17.0) go zachowuje, na ekranie jako pasmo ('+sum+')')}
+{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('2404kcal do celu')&&sum.includes('18 / 160 g'),'osoba z zapisanym celem 2500 kcal (sprzed 1.17.0) go zachowuje ('+sum+')')}
 ok(await p.evaluate(()=>import('./core/state.js?v='+document.querySelector('script[type=module]').src.split('?v=')[1]).then(m=>m.S.settings.promo))===1,'stary zapis bez ustawienia promocji: promocje dalej włączone');
 await ctx.close()}
 

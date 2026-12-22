@@ -118,7 +118,7 @@ export function lodowka({h=new Date().getHours(),nie=[],ile=2,dzis=today()}={}){
   if(ma){[lo,hi]=s.band||bandOf(s.kcal);if(hi-t.kcal<80||t.kcal>=lo&&t.p>=pLo)return pusty; // dzień jest już w celu albo ponad nim
     const u=udzialy(dzis),reszta=[0,1,2,3].filter(x=>x>=m&&(x===m||!it.some(i=>i.meal===x))&&!(m===2&&x===3)),czesc=u[m]/reszta.reduce((a,x)=>a+u[x],0)||1, // kolacja zamyka dzień
       naRaz=Math.max(.4,u[m]*1.3); // nadrabianie całego dnia jednym posiłkiem to nie jest zwykła porcja
-    cel={kcal:Math.min(Math.max(0,(lo+hi)/2-t.kcal)*czesc,s.kcal*naRaz),p:Math.min(Math.max(0,pMid-t.p)*czesc,pMid*naRaz),max:hi-t.kcal}}
+    cel={kcal:Math.min(Math.max(0,s.kcal-t.kcal)*czesc,s.kcal*naRaz),p:Math.min(Math.max(0,pMid-t.p)*czesc,pMid*naRaz),max:hi-t.kcal}}
   else if(m===3)return pusty; // bez celu nie ma powodu namawiać na przekąskę
   const L=polka(dzis,preg,s.kcal);if(!L.length)return pusty;
   const byly=new Set(nie.map(a=>a.map(klucz).sort().join('|'))),W=[];

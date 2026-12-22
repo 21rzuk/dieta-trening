@@ -11,7 +11,7 @@ const N={lawa:'Wyciskanie sztangi na ławce',lawaH:'Wyciskanie hantli na ławce'
   siad:'Przysiad ze sztangą',suw:'Wypychanie na suwnicy',bul:'Przysiad bułgarski',pros:'Prostowanie nóg siedząc',rdl:'Martwy ciąg rumuński',mc:'Martwy ciąg',hip:'Hip thrust',ugi:'Uginanie nóg leżąc',bi:'Uginanie ramion ze sztangą',biH:'Uginanie ramion z hantlami',mlot:'Uginanie młotkowe',biS:'Uginanie hantli na skosie',mod:'Uginanie na modlitewniku',
   tr:'Prostowanie ramion na wyciągu',trL:'Prostowanie ramion z linkami',trG:'Prostowanie ramion nad głową',fr:'Wyciskanie francuskie',all:'Allahy',nogZ:'Unoszenie nóg w zwisie',plank:'Plank',lyd:'Wspięcia na palce'};
 /* [nazwa, pewność, inne możliwości]; null: nie ma jej w bibliotece */
-function ktore(t){
+export function ktore(t){
   const h=re=>re.test(t),y=(k,...alt)=>({n:N[k],sure:!alt.length,alt:alt.map(a=>N[a])});
   if(h(/face|fejs|fej?s ?pul|przyciag.*(twarz|uszu)/))return y('face');
   if(h(/plank|desk[aie]/)&&!h(/bok|bocz|side/))return y('plank');

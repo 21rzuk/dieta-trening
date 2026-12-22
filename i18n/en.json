@@ -1308,7 +1308,9 @@
   "Niepodłączona": "Not connected",
   "Wklej cały adres, od https://claude.ai/": "Paste the full address, starting with https://claude.ai/",
   "Adres zapisany": "Address saved",
-  "Adres usunięty": "Address removed"
+  "Adres usunięty": "Address removed",
+  "Poprawione, przerwa liczy się dalej": "Corrected, your rest keeps counting",
+  "Poprawione": "Corrected"
  },
  "bez": [
   "kg",

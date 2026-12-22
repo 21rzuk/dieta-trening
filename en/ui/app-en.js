@@ -870,7 +870,7 @@ const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Weight 
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
 const A={
   skan(d){const k=d&&d.k||(parItem||swapItem?'kod':lsGet('fit.skan')||'kod');if(k==='kod')return A.scan();
-    if(k==='etykieta'){newCode='';newName='';return sheet('Scan',skanTab(k)+etyIn('Take a photo of the label')+etyGal()+`<p class="cap" style="padding-left:0">${lsGet('fit.ocr')?'Reading the photo was interrupted last time. If it happens again, type the numbers in. ':''}Calories and macros per 100 g fill in by themselves. ${etyRada} The photo never leaves your phone.<span id="prm"></span></p><button class="btn sec2 wide" data-a="newFood" data-k="1">Type it in</button>`),pobranie()}
+    if(k==='etykieta'){newCode='';newName='';return sheet('Scan',skanTab(k)+etyIn('Take a photo of the label')+etyGal()+`<p class="cap" style="padding-left:0">${lsGet('fit.ocr')?'Reading the photo was interrupted last time. If it happens again, type the numbers in. ':''}${etyRada} The photo stays on your phone.<span id="prm"></span></p><button class="btn sec2 wide" data-a="newFood" data-k="1">Type it in</button>`),pobranie()}
     A.scan()},
   parFoto(){przygotuj().catch(()=>{})}, // czytnik rusza od razu, zanim zdjęcie będzie gotowe
   kupAll(){kupAll=1;flist()},

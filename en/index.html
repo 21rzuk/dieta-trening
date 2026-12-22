@@ -248,7 +248,7 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 .prop>b{display:block;font:400 21px/1.2 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}
 p.obn{padding:12px 0 0}
 /* ekran powitalny: najpierw powitanie na cały ekran, potem po jednym pytaniu (od 1.17.0) */
-#sheet:has(>#fl){padding-bottom:calc(84px + var(--sb))} /* ostatni „+” z listy da się przewinąć nad komunikat z „Cofnij” */
+body:not(.kb) #sheet:has(>#fl){padding-bottom:calc(84px + var(--sb))} /* ostatni „+” z listy da się przewinąć nad komunikat z „Cofnij” */
 #sheet.full{max-width:none;height:100dvh;max-height:100dvh;border-radius:0;border-top:0;background:#000 radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px) 0 0/7px 7px;color:#fff;padding-top:calc(8px + var(--st) + var(--sx))}
 #sheet.full .top{background:transparent}
 #sheet.full .ib{color:#fff}

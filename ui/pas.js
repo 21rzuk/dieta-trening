@@ -17,11 +17,11 @@ export const pas=(k,v,u,at='')=>`<pas-n class="gr" data-k="${k}" ${at}>${swi()}<
 export const pasN=(k,at='')=>`<pas-n class="nbp" data-k="${k}" ${at} aria-hidden="true">${swi()}<b></b></pas-n>`;
 export const drgIn=()=>SW?`<hs-n class="hs">${swi()}</hs-n>`:'';
 /* Podpowiedź bez napisu: liczba z linijką sama kołysze się w bok i pokazuje po drodze krok więcej i krok mniej. Rusza tylko tam, gdzie ktoś właśnie patrzy: przy liczbie, która pojawiła się po jego stuknięciu
-   (dodany produkt, porcja w arkuszu, powrót z klawiatury). Raz na otwarcie aplikacji, najwyżej trzy razy w ogóle, a po pierwszym przesunięciu nigdy więcej. Pokazane liczby to napis z CSS (data-w): wartość w polu i we wpisie stoi.
+   (porcja w miejscu „+”, dodany posiłek). Liczby, którą ktoś sam wpisał albo ustawił w arkuszu, nie rusza, bo wygląda to na błąd. Raz na otwarcie aplikacji, najwyżej trzy razy w ogóle, a po pierwszym przesunięciu nigdy więcej. Pokazane liczby to napis z CSS (data-w): wartość w polu i we wpisie stoi.
    fit.pas: ile razy była pokazana, 9 = ktoś już przesunął. Przy „ogranicz ruch” nie ma jej wcale. */
-let podp=0,pt=0,dot=0;const wid=new Set(),sw=new Set(),klucz=el=>el.dataset.k+'|'+(el.dataset.id||el.dataset.j||''); // wid: liczby już widziane, sw: nowe od ostatniego sprawdzenia
+let podp=0,pt=0,dot=0,recz=0;const wid=new Set(),sw=new Set(),swoje=new Set(),klucz=el=>el.dataset.k+'|'+(el.dataset.id||el.dataset.j||''); // wid: liczby już widziane, sw: nowe od ostatniego sprawdzenia, swoje: ustawione przez człowieka; recz: ostatni dotyk padł przy otwartym polu z liczbą
 const umie=()=>{podp=1;if(lsGet('fit.pas')!=='9')lsSet('fit.pas','9')},stoj=el=>{el.classList.remove('kol');delete el.querySelector('b').dataset.w};
-function zaraz(el){const k=klucz(el);if(podp||!el.classList.contains('gr')||el.dataset.k==='kl')return;if(dot&&(!wid.has(k)||el.closest('#sheet')))sw.add(k);wid.add(k);if(sw.size){clearTimeout(pt);pt=setTimeout(pokaz,600)}} // klocki mają swoje − i +
+function zaraz(el){const k=klucz(el);if(podp||!el.classList.contains('gr')||el.dataset.k==='kl')return;if(recz&&!wid.has(k))swoje.add(k);if(dot&&!swoje.has(k)&&(!wid.has(k)||el.closest('#sheet')))sw.add(k);wid.add(k);if(sw.size){clearTimeout(pt);pt=setTimeout(pokaz,600)}} // klocki mają swoje − i +
 function pokaz(){const n=+lsGet('fit.pas')||0,S=new Set(sw);sw.clear();if(podp||o||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(n>2){podp=1;return}
   for(const el of document.querySelectorAll('pas-n.gr')){if(!S.has(klucz(el)))continue;const q=el.getBoundingClientRect(),e=q.width&&q.top>=0&&q.bottom<=innerHeight&&document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);if(!e||!el.contains(e))continue; // zasłonięta arkuszem albo komunikatem się nie liczy
     let c=K[el.dataset.k];if(c&&c.of)c=c.of(el);const v=c&&c.val(el);if(!(v>0))continue;const b=el.querySelector('b'),st=c.st(v,el),kr=x=>fm(Math.min(c.max,Math.max(c.min,x))),W=[kr(Math.floor(v/st+1e-9)*st+st),kr(Math.ceil(v/st-1e-9)*st-st)];
@@ -52,8 +52,8 @@ function up(ok,kon){const p=o;if(!p)return;clearTimeout(p.tt);clearTimeout(p.et)
   if(SW)setTimeout(()=>{const s=p.el.isConnected&&p.el.querySelector('input');if(s)s.outerHTML=swi()}); // świeży przełącznik: stary po geście przechwytuje następne stuknięcie gdzie indziej
   if(p.sc){if(ok)rozped(p,kon)}else if(p.hs)return;
   else if(p.on){p.el.classList.remove('on');p.dr.classList.add('off');setTimeout(()=>p.dr.remove(),260);if(ok&&v!==p.b)p.k.save(p.el,v);else if(p.k.live){p.el.querySelector('b').textContent=fm(p.b);p.k.live(p.el,p.b)}}
-  else if(ok&&!p.far&&p.k.tap){wid.delete(klucz(p.el));p.k.tap(p.el,p.x0,p.y)}}
-export function pasInit(kinds){K=kinds;addEventListener('pointerdown',()=>{dot=1},{passive:true,capture:true});addEventListener('touchstart',()=>{rz++},{passive:true,capture:true});
+  else if(ok&&!p.far&&p.k.tap){swoje.add(klucz(p.el));p.k.tap(p.el,p.x0,p.y)}}
+export function pasInit(kinds){K=kinds;for(const t of['pointerdown','keydown'])addEventListener(t,()=>{dot=1;recz=+!!document.querySelector('#sheet input[inputmode]')},{passive:true,capture:true});addEventListener('touchstart',()=>{rz++},{passive:true,capture:true});
   const T=e=>[...e.changedTouches].find(t=>t.identifier===(o&&o.id)),ruch=e=>{const t=T(e);if(t)move(t.clientX,t.clientY,e)},
     zgub=(t,e)=>{if(!o.sc&&!o.on&&Math.hypot(t.clientX-o.x0,t.clientY-o.y)>10)move(t.clientX,t.clientY,e)}; // zajęty telefon potrafi oddać sam początek i koniec dotyku: szybkie pociągnięcie to dalej przewinięcie, nie stuknięcie
   customElements.define('hs-n',class extends HTMLElement{connectedCallback(){if(this.r)return;this.r=1;let q=[0,0],dal=-1e9; // dal: kiedy skończył się ruch, po którym kliknięcie się nie liczy

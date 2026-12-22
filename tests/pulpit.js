@@ -54,6 +54,10 @@ for(const e of[{width:320,height:568},{width:375,height:667}]){const{p,c,tap,wyb
 
 // kopia i lista zakupów dopiero po posiłkach
 const caly=s=>{const d=s.days[Object.keys(s.days).sort().pop()];s.days[Z]={id:Z,items:d.items.map((i,n)=>({...i,id:'d'+n}))}};
+// przerwa między seriami: jej pasek stoi nad pulpitem, więc koniec dnia ma się dać wysunąć nad niego
+const trwa=s=>{const t0=ms(Z)-91e5;s.workouts.a={id:'a',name:'Góra',date:Z,start:t0,ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'60',r:'8',done:true,t:t0+6e4},{w:'60',r:'8'}]}]}};
+for(const[n,zm,co]of[['pełny dzień',s=>{caly(s);trwa(s)},'#v .card'],['pusty dzień',trwa,'.tpd']]){const{p,c,tap}=await otworz(Z,{zm});await p.evaluate(()=>localStorage.setItem('fit.rest',Date.now()+15e4));await p.reload();await p.waitForSelector('#nav [aria-current=true]');await tap('#nav [data-t=dieta]');await p.evaluate(()=>scrollTo(0,1e5));await p.clock.runFor(300);
+ const m=await p.evaluate(co=>{const L=document.querySelectorAll(co),q=L.length&&L[L.length-1].getBoundingClientRect(),r=document.querySelector('.rest').getBoundingClientRect();return[Math.round(q.bottom),Math.round(r.top),Math.round(r.height)]},co);ok(m[2]>40&&m[0]>0&&m[0]<=m[1],`przerwa, ${n}: nic nie zostaje pod paskiem ${JSON.stringify(m)}`);await c.close()}
 {const{p,c,tap,zak}=await otworz(Z,{zm:caly,h:20});ok(await zak()==='*Kopia,Waga,'+CZ&&/Zapisz kopię wpisów/.test(await p.locator('.dk .pls').textContent()),'posiłki wpisane: teraz kopia: '+await zak());await tap('[data-a=nagLater]');ok(await zak()==='*Zakupy,Waga,'+CZ,'potem lista zakupów: '+await zak());await c.close()}
 
 // święta: pytanie o wczorajszy stół pierwsze, bo bez niego dzień jest pusty

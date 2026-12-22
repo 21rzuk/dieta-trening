@@ -53,7 +53,7 @@ export const goalTxt=(n,reps)=>n+' × '+String(reps).replace(/\s*-\s*/,'–');
    Cel zapisuje się w ćwiczeniu treningu (tw, tr, why), więc silnik wie, co było zadane i czy wyszło. */
 export const STEPS=[[/^Wznosy bokiem$/,1],[/Face pull|Prostowanie ramion|Rozpiętki na bramie|Wznosy bokiem na wyciągu|Narciarz|Odwrotne/,1.25]];
 export const stepDef=n=>{for(const[re,v]of STEPS)if(re.test(n))return v;return STEP};
-export const stepFor=n=>{const o=((S.settings||{}).stp||{})[nz(n)];return o>0?o:stepDef(n)}; // własny krok ćwiczenia (menu ⋯ w treningu) albo domyślny
+export const stepFor=n=>{const o=((S.settings||{}).stp||{})[nz(n)];return o>0?o:stepDef(n)}; // krok ćwiczenia: nauczony z treningów (core/nauka.js) albo domyślny
 export const MAIN=/ławce|skosie|OHP|Przysiad ze|Martwy|Wiosłowanie sztangą|Podciąganie na drążku|(hantli|sztangi) siedząc/; // ciężkie wielostawowe: odbudowa formy i dłuższa przerwa
 export const fl=(x,st)=>Math.max(0,Math.floor(x/st+1e-9)*st),kg=x=>String(Math.round(x*100)/100).replace('.',',');
 // Podciąganie i dipy: w dzienniku ciężar to dociążenie, więc do liczenia siły dodaje się ostatnią zapisaną wagę ciała.
@@ -92,8 +92,8 @@ export function mkEx(name,n,reps,e){ // ćwiczenie do treningu: cel na dziś lic
   return{name,goal:goalTxt(n,reps),reps:String(reps),...(t?{note:'Cel na dziś: '+tgo(name,t)+', '+whyT(t),tw:t.w,tr:t.r,why:t.why,...(t.jak?{jak:1}:{})}:{}),
     sets:[...Array(n)].map(()=>({w:t&&t.w>0?kg(t.w):'',r:t?(t.why==='nowy'?'':t.r):(lo||''),done:false}))}} // nowy ciężar: powtórzenia wpisuje się po serii
 export const exNote=n=>((S.settings.exn||{})[nz(n)]||''); // stała notatka do ćwiczenia, np. ustawienie maszyny albo chwyt
-export const restDef=n=>MAIN.test(n)?S.settings.restM||150:S.settings.rest||90; // przerwa z Ustawień, w sekundach
-export const restFor=n=>{const x=(S.settings.rx||{})[nz(n)];return x>0?x:restDef(n)}; // własna przerwa ćwiczenia (menu ⋯ w treningu) albo z Ustawień
+export const restDef=n=>MAIN.test(n)?S.settings.restM||150:S.settings.rest||90; // przerwa na start, w sekundach (kto ustawił inną w starszej wersji, ma swoją); potem uczy się sama, core/nauka.js
+export const restFor=n=>{const x=(S.settings.rx||{})[nz(n)];return x>0?x:restDef(n)}; // przerwa ćwiczenia: nauczona z treningów (albo ustawiona ręką w starszej wersji)
 export const exReps=e=>e.reps||String(e.goal||'').split('×')[1]||''; // zakres powtórzeń ćwiczenia w treningu (starsze treningi mają go tylko w opisie celu)
 // Zamienniki, gdy sprzęt jest zajęty: podobne ćwiczenia na te same mięśnie
 export const ALT=[[/na ławce/,['Wyciskanie hantli na ławce','Wyciskanie sztangi na skosie','Wyciskanie hantli na skosie','Pompki na poręczach','Rozpiętki na maszynie']],

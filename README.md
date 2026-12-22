@@ -25,7 +25,7 @@ Dane na zrzutach są zmyślone.
 
 - Gotowe plany albo własny, z celem na każdy trening i rozpiską na 12 tygodni, liczoną z tego, co naprawdę zostało zrobione.
 - Kilogramy i powtórzenia ustawiane palcem, bez klawiatury. Licznik przerwy, rozgrzewka i krążki na gryf.
-- Sędzia (próbna wersja, do włączenia w Ustawieniach): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
+- Sędzia (próbna wersja, w menu ćwiczenia): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
 - Basen i cardio, rekordy, a po treningu okładka płyty z Twoich serii.
 
 **Kalendarz** (data na górze Diety)
@@ -200,6 +200,8 @@ Przy ok. 4 tys. produktów z obcą nazwą `produkty.txt` ma ósme pole z polskim
 
 Na końcu `python3 tools/off_sito.py nowy.txt --zapisz` usuwa wpisy z niemożliwymi kaloriami (np. „Jabłko” 20 kcal) i poprawia mylące nazwy według ręcznej listy `tools/off_zle.txt`. Bez `--zapisz` skrypt pokazuje podejrzane wpisy, których na tej liście jeszcze nie ma.
 
+Zaraz po nim `python3 tools/off_marki.py nowy.txt --zapisz` skraca producenta w nawiasie do marki („Mars Wrigley Confectionery UK Limited” → „Mars”); to samo dla `i18n/products-en.txt`.
+
 Podstawowe produkty (warzywa, owoce, mięso surowe i gotowane, ryby, nabiał, kasze, pieczywo, przyprawy, napoje) pochodzą z [USDA FoodData Central](https://fdc.nal.usda.gov), zbiór SR Legacy (kwiecień 2018), domena publiczna (CC0). Wybór i polskie nazwy są w `tools/usda-wybor.txt` (`fdc_id|nazwa`), a `tools/usda.py` buduje z nich `core/podstawowe.js` razem z porcjami domowymi z tabeli porcji USDA: sztuka (też mała i duża), kromka, plaster, filet, łyżka, łyżeczka, szklanka (przeliczona na 250 ml), kieliszek, butelka piwa 0,5 l. Arkusz porcji pokazuje je jako przyciski nad gramami; każde kolejne stuknięcie tego samego przycisku dodaje jeszcze jedną porcję (2 × łyżka). Te same porcje dostaje ok. 150 pozycji z `BASE` (lista `JEDN`, dopasowanie po nazwie albo przez `ALIAS` w skrypcie). Produkty z `BASE` o tej samej nazwie mają pierwszeństwo.
 
 ```
@@ -270,7 +272,9 @@ W trakcie treningu:
 - Ciężar na stronę gryfu ma rozpisane krążki (25, 20, 15, 10, 5, 2,5 i 1,25 kg, od największych; `plates`).
 - W menu ćwiczenia (trzy kropki): „Zamień na inne”, gdy sprzęt jest zajęty (podpowiedzi podobnych ćwiczeń z tablicy `ALT`; zrobione serie zostają przy starym ćwiczeniu, pozostałe przechodzą na nowe z celem z jego historii), oraz notatka do ćwiczenia (`settings.exn`), widoczna przy nim w każdym treningu, np. ustawienie maszyny.
 - Podsumowanie po treningu pokazuje, ile celów na dziś wyszło (i które nie), oraz zmianę objętości względem poprzedniego treningu o tej samej nazwie. W czasie przerwy komunikaty pojawiają się nad paskiem przerwy.
-- W menu ćwiczenia także „Przerwa po serii” (własna przerwa ćwiczenia, `settings.rx`, w sekundach; „Jak w Ustawieniach” ją kasuje) i „Krok ciężaru” (`settings.stp`, np. 5 kg, gdy wyciąg ma tylko takie płytki): silnik progresu dokłada wtedy ten krok, a cel na dziś przelicza się od razu w niezrobionych seriach, których nikt nie zmieniał ręcznie. Obok „Trzymaj ciężar: tak/nie” (`settings.hold`, od 1.20.0): przy „tak” kilogramy nie rosną same, a cel na dziś przelicza się tak samo.
+- Przerwa i krok ciężaru uczą się same (`core/nauka.js`, `ucz` po każdym Zakończ), więc nie ma ich ani w ustawieniach, ani w menu. Przerwa zmienia się, gdy w trzech kolejnych treningach odpoczynek przy ćwiczeniu (różnica pól `t` sąsiednich serii minus sama seria) był o ponad 25% dłuższy albo krótszy niż licznik. Krok zmienia się, gdy ktoś bierze ciężary, których krok nie zna (12 i 14 kg przy 2,5), dwa razy trafia wyżej niż cel w rzadszą siatkę albo trzy razy zostaje przy ciężarze mimo kompletu powtórzeń. Podsumowanie mówi, co było i co jest, z „Cofnij”, po którym Szlif tej wartości już nie rusza. Wartości leżą tam, gdzie dawniej ustawione ręką (`settings.rx`, `settings.stp`), a `settings.nau` pamięta, od kiedy liczyć na nowo.
+- „Trzymaj ciężar: tak/nie” w menu ćwiczenia (`settings.hold`, od 1.20.0): przy „tak” kilogramy nie rosną same, a cel na dziś przelicza się od razu w niezrobionych seriach, których nikt nie zmieniał ręcznie.
+- Ekran nie gaśnie przez cały trening. Puszcza dopiero po kwadransie bez dotyku i bez przerwy (zostawiony telefon). Kto wyłączył to w starszej wersji (`settings.awake` 0), ma dalej wyłączone.
 - Zapomniane Zakończ: każda odhaczona seria ma godzinę (`t`). Trening bez ruchu od 4 godzin zapisuje się sam przy otwarciu aplikacji (zrobione serie, koniec 2 minuty po ostatniej serii; `closeStale`) z „Cofnij”, które zostawia go otwartego (`keep`). Zakończ wciśnięte ponad godzinę po ostatniej serii też liczy czas treningu do niej.
 
 ### Basen i cardio
@@ -301,13 +305,12 @@ Historię z notatek wczytuje się jak kopię (Ustawienia, Dane, Wczytaj kopię):
 
 ### Sędzia (próbna wersja)
 
-Domyślnie schowany. Włącza się go w Ustawieniach, w sekcji Trening (`settings.sedz`), i wtedy stoi w menu ⋯ przy ćwiczeniach, które umie policzyć (`sedzR` w `core/trening.js`): przysiad, martwy ciąg, wyciskanie leżąc i nad głowę, podciąganie, wznosy bokiem, uginanie, pompki. Telefon stoi, aparat patrzy, a pełne powtórzenia liczą się same i wpadają w serię tak, jakby ktoś ją odhaczył (`A.tick`), razem z przerwą. Dopóki jest wyłączony, w treningu nie ma po nim śladu, a kod ekranu nawet się nie wczytuje.
+Stoi w menu ⋯ przy ćwiczeniach, które umie policzyć (`sedzR` w `core/trening.js`): przysiad, martwy ciąg, wyciskanie leżąc i nad głowę, podciąganie, wznosy bokiem, uginanie, pompki. Telefon stoi, aparat patrzy, a pełne powtórzenia liczą się same i wpadają w serię tak, jakby ktoś ją odhaczył (`A.tick`), razem z przerwą. Kod ekranu wczytuje się dopiero po stuknięciu, a pierwszy ekran mówi, że to próba, co dzieje się z obrazem i ile pobierze.
 
 - Połówek nie zalicza. Wynik poprawia się − i + na ekranie wyniku i przerwy, a po powrocie „Cofnij” zdejmuje wszystko, co wpisał. Seria bez ciężaru dostaje same powtórzenia i czeka na odhaczenie.
 - Ćwiczenie poznaje sam, spośród tych z dzisiejszego treningu, z pierwszeństwem dla tego, przy którym się go otworzyło. Seria kończy się po 7 sekundach bez ruchu. Jeden pojedynczy ruch to nie seria (siadanie, zdejmowanie sztangi).
 - Model to MediaPipe Pose lite, w całości w telefonie. 15 MB pobiera się dopiero po „Teraz ja” albo wybraniu filmu, z paskiem postępu; pliki mają `?v=` w adresie, więc `sw.js` zostawia je w pamięci po pierwszym pobraniu. W `MODS` i `REST` w `sw.js` ich nie ma i nie powinno być. Obraz nie jest zapisywany ani wysyłany.
 - Osobne komunikaty: brak zgody na aparat, aparat zajęty, przerwane pobieranie, przeglądarka bez wymaganych możliwości, telefon wolniejszy niż trzy klatki na sekundę (wtedy proponuje film).
-- „Wypróbuj” w Ustawieniach otwiera go poza treningiem: nic nie wpisuje. „Pokaż” w „Co nowego” prowadzi do włącznika.
 - Sprawdzone na postaciach 3D i w silniku Safari na komputerze. Na prawdziwych ludziach i prawdziwym iPhonie jeszcze nie, stąd „próbna wersja”.
 
 ## Wygląd
@@ -352,6 +355,8 @@ node tests/liczby.js
 node tests/na-pewno.js light
 node tests/cale-cwiczenie.js light
 node tests/z-planu.js light
+node tests/nauka.js
+node tests/przerwa-krok.js light
 node tests/palcem.js light
 node tests/liczba-palcem.js light
 node tests/przesun.js light
@@ -414,6 +419,8 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/cale-cwiczenie.js` sprawdza podwójny ptaszek nad seriami (reszta serii ćwiczenia jednym stuknięciem, Cofnij, brak liczby, pytanie „na pewno?”, rekord) i ekran, który nie gaśnie w trakcie serii: blokada wygaszania trwa przez przerwę i 3 minuty po niej.
 
 `tests/z-planu.js` sprawdza „Dopisz N serii jak w planie” po Zakończ: liczbę serii, Cofnij, trening bez żadnej odhaczonej serii, „z planu” w historii i to, że cel takiego ćwiczenia stoi (sam silnik: `tests/progres.js`, 12f, z dwoma tysiącami losowych historii).
+
+`tests/nauka.js` (bez przeglądarki) sprawdza uczenie się przerwy i kroku ciężaru, także na 800 losowych osobach, a `tests/przerwa-krok.js` to samo na ekranie: zmiana w podsumowaniu, Cofnij i nowy licznik na następnym treningu.
 
 `tests/palcem.js` sprawdza liczby przesuwane palcem w bok (gramy na liście dnia, waga i minuty basenu na Diecie, Cofnij, przewijanie w pionie bez zmiany liczby), cały posiłek jednym zdaniem i „+” przy każdym wyniku szukania. `tests/zdanie.js` sprawdza bez przeglądarki samo rozpoznawanie zdań (95 zdań) i to, że nazwa jednego produktu wpisana w szukanie nie jest brana za posiłek.
 

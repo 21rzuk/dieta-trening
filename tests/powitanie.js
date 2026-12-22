@@ -48,8 +48,8 @@ await tap('.sum [data-a=setGoal]');await p.waitForTimeout(200);
 ok((await title())==='cel kalorii'&&await p.locator('#sheet input:not([type=checkbox]):visible').count()===1&&await p.locator('#sheet [aria-pressed=true]').count()===0&&!(await p.locator('#sk').isVisible())&&!(await p.locator('#obh').isVisible())&&!(await p.locator('#obpg').count()),'cel: jedno pole (waga), nic nie zaznaczone z góry, bez wzrostu i bez pytania o ciążę');
 ok((await sheet()).includes('Płeć, tylko do wzoru')&&!(await sheet()).includes('170 kcal')&&(await p.inputValue('#obw'))==='','podpis przy płci, a waga pusta, nie zmyślona');
 await shot('60b-cel');
-await tap('[data-a=calcSave]');await p.waitForTimeout(100);ok((await tos(p)).includes('Podaj jeszcze: cel, płeć, wiek, wagę'),'„Zapisz” bez odpowiedzi mówi, czego brakuje');
-await tap(wyb(p,'goal','red'));await tap(wyb(p,'sex','M'));await tap(wyb(p,'wiek','30'));await p.waitForTimeout(80);
+await tap('[data-a=calcSave]');await p.waitForTimeout(100);ok((await tos(p)).includes('Podaj jeszcze: cel (np. schudnąć), płeć, wiek, wagę'),'„Zapisz” bez odpowiedzi mówi, czego brakuje');
+await tap(wyb(p,'goal','red'));await tap(wyb(p,'sex','M'));await tap(wyb(p,'age','30'));await p.waitForTimeout(80);
 await tap('[data-a=nstep][data-t=obw][data-n="1"]');const w80=await p.inputValue('#obw');await tap('[data-a=nstep][data-t=obw][data-n="1"]');ok(w80==='80'&&(await p.inputValue('#obw'))==='80,5','waga: pierwszy + stawia zwykłą wagę dla płci, następny dodaje 0,5 kg');
 await p.fill('#obw','77,1');await p.waitForTimeout(100);
 const w1=await wzor(p,{goal:'red',sex:'M',by:Y-37,act:'troche',tr:0},77.1),t2=await sheet();
@@ -63,7 +63,7 @@ await p.fill('#obh','176');await p.waitForTimeout(100);ok((await sheet()).includ
 await shot('61b-niska-waga');
 await tap(wyb(p,'sex','M'));await p.fill('#obw','77,1');await p.fill('#obw','77');await p.waitForTimeout(80);ok(!(await p.locator('#obh').isVisible()),'przy 77 kg pytanie o wzrost znika');
 await p.fill('#obw','77,1');await tap('#sheet .top [data-a=close]');await p.waitForTimeout(150);await tap('.sum [data-a=setGoal]');await p.waitForTimeout(150); // od nowa, bez wzrostu z poprzedniej próby
-await tap(wyb(p,'goal','red'));await tap(wyb(p,'sex','M'));await tap(wyb(p,'wiek','30'));await p.fill('#obw','77,1');await p.waitForTimeout(80);
+await tap(wyb(p,'goal','red'));await tap(wyb(p,'sex','M'));await tap(wyb(p,'age','30'));await p.fill('#obw','77,1');await p.waitForTimeout(80);
 await tap('[data-a=calcSave]');await p.waitForTimeout(250);
 const s1=await st(),td=dk(0);
 ok(!(await open())&&s1.settings.kcal===w1.kcal&&s1.settings.p===w1.pm&&s1.settings.f===w1.f&&s1.settings.c===w1.c&&JSON.stringify([s1.settings.band,s1.settings.pr])===JSON.stringify([w1.band,w1.p]),'„Zapisz” zamyka ekran; kcal, białko, tłuszcz i węglowodany jak we wzorze, zwykłe pasmo i widełki białka ('+[s1.settings.kcal,s1.settings.p,s1.settings.f,s1.settings.c].join(' / ')+')');
@@ -154,7 +154,7 @@ await ctx.close()}
 // 3. osoba poniżej 18 lat: bez propozycji celu
 {const{ctx,p}=await mk();const{tap,sheet,st}=helpers(p);
 await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
-await tap('[data-a=obGo][data-t=trening]');await p.waitForTimeout(200);await tap('#nav [data-t=dieta]');await p.waitForTimeout(150);await tap('.sum [data-a=setGoal]');await tap(wyb(p,'goal','red'));await tap(wyb(p,'wiek','17'));await p.waitForTimeout(150);
+await tap('[data-a=obGo][data-t=trening]');await p.waitForTimeout(200);await tap('#nav [data-t=dieta]');await p.waitForTimeout(150);await tap('.sum [data-a=setGoal]');await tap(wyb(p,'goal','red'));await tap(wyb(p,'age','17'));await p.waitForTimeout(150);
 const t=await sheet();ok(t.includes('Wyliczenia są przygotowane dla dorosłych')&&t.includes('116 111')&&!(await p.locator('#sk').isVisible())&&!(await p.locator('#obs').isVisible()),'„Do 17”: bez celu kalorii, telefon zaufania 116 111, bez pytania o resztę');
 await tap('[data-a=calcSave]');await p.waitForTimeout(200);const s=await st();
 ok(s.settings.kcal===0&&s.settings.prof.goal==='red'&&s.settings.prof.by===Y-16,'„Zapisz bez celu”: zapisany tylko profil');
@@ -174,6 +174,13 @@ ok(!(await open()),'tydzień później bez ekranu powitalnego');
 await p.locator('[data-t=trening]').click();
 ok((await rw('Push')).includes('do nadrobienia'),'od następnego tygodnia plan liczy zaległości jak zwykle (Push z poniedziałku)');
 await ctx.close()}
+
+// 4b. to samo po angielsku: klucze odpowiedzi nie mogą się przetłumaczyć razem z napisami (tools/en.js podmienia też krótkie słowa w kodzie)
+{const{ctx,p}=await mk();const{tap,sheet,open}=helpers(p);
+await p.goto('http://localhost:8123/en/');await p.waitForTimeout(800);let po=await sheet();await tap('[data-a=obGo][data-t=trening]');await p.waitForTimeout(200);await tap('#nav [data-t=dieta]');await p.waitForTimeout(150);await tap('.sum [data-a=setGoal]');await tap('[data-a=calcSave]');await p.waitForTimeout(100);po+=await tos(p);
+await tap(wyb(p,'goal','red'));await tap(wyb(p,'sex','K'));await tap(wyb(p,'age','30'));await p.fill('#obw','55');await p.waitForTimeout(80);await tap('[data-a=calcSave]');await p.waitForTimeout(100);po+=await tos(p);await p.fill('#obh','165');await p.waitForTimeout(80);po+=await sheet();const k=+(await p.inputValue('#sk'));
+await tap('[data-a=calcSave]');await p.waitForTimeout(250);po+=await tos(p)+nbs(await p.locator('.sum').textContent());
+ok(!(await open())&&k>1200&&/Goal/i.test(po)&&po.includes('kcal to goal')&&!/[ąćęłńóśźż]|\bcel\b/i.test(po.replace('Wersja polska','')),'po angielsku: cel policzony ('+k+' kcal) i zapisany, żadnego polskiego słowa '+(po.match(/.{0,30}[ąćęłńóśźż].{0,30}/i)||''));await ctx.close()}
 
 // 5. osoba z danymi sprzed 1.16.0: bez ekranu powitalnego i bez okna z zastrzeżeniem; promocje zostają włączone
 {const{ctx,p}=await mk();const{title,open,st}=helpers(p);

@@ -22,7 +22,7 @@ ok((await a.karta()).startsWith('Jesz średnio 2440 kcal. Co dalej?')&&await p.l
 await a.shot('cw-co-dalej');
 await a.karta();await a.tap('#sheet [data-a=cel][data-g=utrz]');await p.waitForTimeout(200);
 ok(await p.locator('#sheet [data-k=goal][data-v=utrz]').getAttribute('aria-pressed')==='true','„Utrzymać”: ekran celu z zaznaczoną odpowiedzią');
-await a.wyb('sex','M');await a.wyb('wiek','30');await p.fill('#obw','80');await p.waitForTimeout(100);
+await a.wyb('sex','M');await a.wyb('age','30');await p.fill('#obw','80');await p.waitForTimeout(100);
 const k=+(await p.inputValue('#sk')),t=await a.sheet();ok(Math.abs(k-2450)<=50&&t.includes('Z Twoich wpisów: średnio 2440 kcal dziennie.')&&!t.includes('Na początek'),'cel z własnych wpisów: '+k+' kcal, bez „na początek”');
 await a.shot('cw-z-wpisow');
 await a.wyb('goal','red');await p.waitForTimeout(100);const kr=+(await p.inputValue('#sk'));ok(k-kr>=350&&k-kr<=500,'„Schudnąć” odejmuje od własnej średniej ('+kr+' kcal)');await a.wyb('goal','utrz');
@@ -33,10 +33,10 @@ await a.ctx.close()}
 // 2. za mało wpisów: nic nie pytamy, a na ekranie celu jest wzór i powód
 for(const[n,l]of[['6 pełnych dni',T.slice(0,6)],['co drugi dzień połowa jedzenia',[2400,1100,2500,1000,2300,1200,2450,900,2600,1100]],['same śniadania',Array(9).fill(600)]]){const a=await open({},dni(l)),{p}=a;
 ok(!(await a.karta()),n+': bez pytania');
-if(l.length===6){await a.tap('.sum [data-a=setGoal]');await a.wyb('goal','utrz');await a.wyb('sex','M');await a.wyb('wiek','30');await p.fill('#obw','80');await p.waitForTimeout(100);const t=await a.sheet();
+if(l.length===6){await a.tap('.sum [data-a=setGoal]');await a.wyb('goal','utrz');await a.wyb('sex','M');await a.wyb('age','30');await p.fill('#obw','80');await p.waitForTimeout(100);const t=await a.sheet();
  ok(t.includes('Za mało wpisów, żeby liczyć z nich cel: 6 z 7 pełnych dni. Na początek, od'),n+': ekran celu mówi „za mało wpisów” i liczy ze wzoru');await a.shot('cw-za-malo')}
 await a.ctx.close()}
-{const a=await open({},dni([1300,1250,1350,1300,1280,1320,1300,1290])),{p}=a;await a.karta();await a.tap('#sheet [data-a=cel][data-g=red]');await a.wyb('sex','M');await a.wyb('wiek','30');await p.fill('#obw','90');await p.waitForTimeout(100);const t=await a.sheet();
+{const a=await open({},dni([1300,1250,1350,1300,1280,1320,1300,1290])),{p}=a;await a.karta();await a.tap('#sheet [data-a=cel][data-g=red]');await a.wyb('sex','M');await a.wyb('age','30');await p.fill('#obw','90');await p.waitForTimeout(100);const t=await a.sheet();
 ok(t.includes('Za mało wpisów')&&+(await p.inputValue('#sk'))>1900,'8 dni po ok. 1300 kcal przy 90 kg: średnia za niska, żeby jej wierzyć, cel ze wzoru ('+await p.inputValue('#sk')+' kcal)');await a.ctx.close()}
 
 // 3. „Bez celu” zamyka pytanie na zawsze, „Ustaw cel” zostaje

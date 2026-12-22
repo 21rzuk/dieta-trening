@@ -149,7 +149,7 @@ function vDieta(){
   let h=head()+`<div class="sum"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/lo):1)} ${C}"/>`:''}</svg><div>${big}</div></div><div class="mac${hasK?'':' nog'}">${mac}</div></div></div>`;
   const y=day(shift(cur,-1));
   h+=nwCard()+nag()+wCard()+todayCard();
-  if(!d.items.length&&y.items.length)h+=`<div class="sec"><button class="btn sec2 wide prz" data-a="copyDay">Whole day, ${jak(shift(cur,-1))} · ${r(tot(y.items).kcal)} kcal</button></div>`;
+  if(!d.items.length&&y.items.length&&!y.stol)h+=`<div class="sec"><button class="btn sec2 wide prz" data-a="copyDay">Whole day, ${jak(shift(cur,-1))} · ${r(tot(y.items).kcal)} kcal</button></div>`;
   MEALS.forEach((m,mi)=>{
     const it=d.items.filter(i=>i.meal===mi),mt=tot(it);
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${it.length?r(mt.kcal)+' kcal':''}</span></div>`+ // propozycje stoją poza kartą, przerywaną linią: w karcie jest tylko to, co wpisane
@@ -295,7 +295,7 @@ function vPostep(){
   h+=regular();
   h+=`<div class="sec"><div class="sh"><h2>Weight</h2><span>${lastW?d1(lastW)+'\u00a0kg'+(wp.length>1?' ('+(lastW-first>0?'+':'')+d1(lastW-first)+'\u00a0kg)':''):''}</span></div><div class="card">${line(wp,v=>d1(v))||`<div class="empty">Save your weight on at least two days to see a chart.</div>`}${wBox(day(today()).weight,lastW)}</div></div>`;
   const ds=[...Array(14)].map((_,i)=>shift(today(),i-13)),ks=ds.map(k=>tot(day(k).items).kcal),hasK=g.kcal>0,mx=Math.max(g.kcal*1.25,...ks,1),logged=ks.slice(0,13).filter(Boolean);
-  if(!trainOnly())h+=`<div class="sec"><div class="sh"><h2>Calories, 14 days</h2><span>${logged.length?'average '+r(logged.reduce((a,b)=>a+b,0)/logged.length)+' kcal':''}</span></div><div class="card"><div class="bars">${hasK?`<u style="bottom:${g.kcal/mx*108}px"></u>`:''}${ks.map((k,i)=>`<i class="${hasK&&k>g.kcal*1.05?'over':k?'on':''}" style="height:${k/mx*108}px" title="${dshort(ds[i])}: ${r(k)} kcal"></i>`).join('')}</div><div class="cap">${hasK?`The dashed line is your goal of ${g.kcal} kcal. A striped bar means a day over the goal. `:''}The average doesn't include today.</div></div></div>`;
+  if(!trainOnly())h+=`<div class="sec"><div class="sh"><h2>Calories, 14 days</h2><span>${logged.length?'average '+r(logged.reduce((a,b)=>a+b,0)/logged.length)+' kcal':''}</span></div><div class="card"><div class="bars">${hasK?`<u style="bottom:${g.kcal/mx*108}px"></u>`:''}${ks.map((k,i)=>`<i class="${hasK&&k>g.kcal*1.05&&!day(ds[i]).stol?'over':k?'on':''}" style="height:${k/mx*108}px" title="${dshort(ds[i])}: ${r(k)} kcal"></i>`).join('')}</div><div class="cap">${hasK?`The dashed line is your goal of ${g.kcal} kcal. A striped bar means a day over the goal. `:''}The average doesn't include today.</div></div></div>`;
   const cnt={};for(const w of Object.values(S.workouts))if(w.end)for(const e of w.ex)cnt[e.name]=(cnt[e.name]||0)+1;
   const names=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'en'));
   if(!names.includes(pex))pex=names[0]||'';
@@ -427,7 +427,7 @@ let cand=[],oncand=[],addMeal=0,pick=null,newCode='';let adl=[],KA=null,zd=null;
 function setFav(f,on,g){const id=favId(f.name);
   S.favs[id]=on?{name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g:Math.max(1,r(g||f.g||100)),...(f.code?{code:f.code}:{})}:{...(S.favs[id]||{}),name:f.name,off:1};put('favs',id)}
 function tpls(meal){ // [{k, it, label}]: najpierw ostatni skład tego posiłku, potem najczęstszy inny z 14 dni
-  const ks=Object.keys(S.days).filter(k=>k<cur).sort().reverse().slice(0,30),m=new Map,d14=shift(cur,-14);
+  const ks=Object.keys(S.days).filter(k=>k<cur&&!S.days[k].stol).sort().reverse().slice(0,30),m=new Map,d14=shift(cur,-14);
   for(const k of ks){const it=S.days[k].items.filter(i=>i.meal===meal&&i.g>0);if(!it.length)continue;
     const key=it.map(i=>nz(i.name)).sort().join('|');let x=m.get(key);if(!x)m.set(key,x={k,it,n:0});if(k>=d14)x.n++}
   const l=[...m.values()];if(!l.length)return[];

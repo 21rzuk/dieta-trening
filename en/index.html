@@ -208,6 +208,20 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 /* zakupy: ptaszek po lewej, nazwa się skreśla, ilość palcem w bok */
 .row.qa.zk .qx{display:flex;align-items:center;gap:12px}.zk .qx>span:last-child{flex:1;min-width:0}.zk .ptk svg{opacity:0}.zk:not(.ok) .ptk{background:none}.zk.ok .ptk svg{opacity:1}.zk.ok .pn2{background-size:100% 1.5px;color:var(--mut)}.zk.ok .hot,.zk.ok small{color:var(--mut)}.zk.teraz .ptk{animation:stem .26s cubic-bezier(.2,1.6,.4,1)}.zk.teraz .pn2{animation:skr .3s ease-out}
 .row.qa.zk>.hs{inset:0 106px 0 0;width:auto;height:auto}.zk pas-n.gr{min-width:96px;margin-right:8px!important}.zk.ok pas-n{opacity:.55}.zkd{display:flex;gap:8px;margin-top:16px}.zkd input{flex:1;min-width:0}.zkh button{border-style:dashed;background:none}#zkc{min-height:4.2em}
+/* stół: czarny obrus, białe talerze. Stuknięty talerz zapala się na biało i pokazuje, ile było */
+.stol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 -16px 12px;padding:14px 14px 16px;background:#000 radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px) 0 0/7px 7px;color:#fff}
+.tal{position:relative;aspect-ratio:1;max-height:128px;justify-self:center;width:100%;max-width:128px}.tal button{position:absolute;inset:0;border-radius:50%;border:2px solid #fff;background:#000;box-shadow:inset 0 0 0 4px #000,inset 0 0 0 5px #ffffff59;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 10px}
+.tal svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tal span{font:700 15px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em;text-align:center;text-wrap:balance}
+.tal b{font:400 30px/1 Anton,"Barlow Condensed",sans-serif}.tal i{font:700 12px/1 var(--cond);font-style:normal;text-transform:uppercase;letter-spacing:.06em;margin-top:-2px}
+.tal.on button{background:#fff;color:#000;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #0000004d}.tal.teraz button{animation:tal .3s cubic-bezier(.2,1.6,.4,1)}@keyframes tal{from{transform:scale(1.16) rotate(-5deg)}}
+.stol.po .tal.on button{animation:tal .32s cubic-bezier(.2,1.6,.4,1) backwards}.stol.po .tal.on:nth-child(3n+2) button{animation-delay:.07s}.stol.po .tal.on:nth-child(3n) button{animation-delay:.14s}
+.tal.pus button{border-style:dashed;border-color:#ffffff8c;background:none;box-shadow:none}.tal>.hs{inset:0}
+.stk2{grid-column:span 2;align-self:center;margin:0;padding:0 4px;font-size:14px;line-height:1.35;color:#ffffffb3}.stk2 b{display:block;font:400 34px/1.1 Anton,"Barlow Condensed",sans-serif;color:#fff;transform:rotate(-2deg);transform-origin:left;animation:stem .3s cubic-bezier(.2,1.6,.4,1)}
+#sheet.sst .top{margin-bottom:0}.sst .sbar{margin-top:0}.sst .sbar .card{margin-bottom:10px}.sst .sbar .row{min-height:58px;border-bottom:0}.sst pas-n.gr{min-width:96px}.sti{margin:0 0 14px}.sti .more{border-style:dashed;background:none}
+.row.tpl.qa{padding:0}.row.tpl.qa .tpp{margin-right:12px}.ring b.dl{font-size:22px}
+.waz{position:relative;padding:14px 14px 12px}.waz h3{font:400 26px/1.15 Anton,"Barlow Condensed",Impact,sans-serif;letter-spacing:.01em;margin:0 44px 6px 0}.waz p{margin:0 0 6px;font-size:16px;line-height:1.4}.waz small{color:var(--mut);font-size:13px}.waz .ib{position:absolute;right:4px;top:6px}
+@media(max-width:350px){.stol{gap:8px;padding-inline:10px}.tal button{padding:4px 6px}.tal span{font-size:13px;letter-spacing:0}.tal b{font-size:24px}.tal svg{width:26px;height:26px}}
+@media(prefers-reduced-motion:reduce){.tal button,.stk2 b{animation:none!important}}
 .pfo{position:relative;height:min(46dvh,380px);overflow:hidden;border:2px solid var(--edge);border-radius:4px;background:#000;margin:0 0 6px}.pfo img{display:block;width:100%;height:100%;object-fit:contain}
 .etw{margin:0 0 2px;border:2px solid var(--edge);border-radius:4px;overflow:hidden;background:#fff}.etw canvas{display:block;width:100%;max-height:30dvh;object-fit:contain}
 .etg{border-top:2px solid var(--edge)}@media(max-width:350px){.ety .mrr .nbv{width:104px}.ety .mrr label{letter-spacing:.03em}}

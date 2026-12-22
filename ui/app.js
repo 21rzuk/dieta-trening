@@ -572,6 +572,7 @@ function prepCard(f){const p=prepFor(f.name);
   return`<div class="card prep"><b>${p.own?'Twój sposób':'Przygotowanie'}</b>${p.ls.map(l=>`<p>${esc(prepLine(l))}</p>`).join('')}${p.x?`<p class="px">${esc(p.x)}</p>`:''}${p.own?'':'<p class="px">Typowe wartości, na opakowaniu może być inaczej.</p>'}${p.own?'<button class="btn ghost" data-a="prepDel">Usuń mój sposób</button>':''}</div>`} // własny: zapisany przed 1.38.0, gdy dało się przepisać czas z opakowania
 const prepShow=()=>{const c=$('#sheet .prep');if(c)c.scrollIntoView({block:'nearest'})};
 const favBtn=name=>{const on=isFav(name);return`<button class="ib fav" data-a="fav" aria-pressed="${on}" aria-label="${on?'Usuń z ulubionych':'Dodaj do ulubionych'}">${IC.star}</button>`};
+const flPod=(el,g,k)=>{const s=el.parentNode.querySelector('#fl .qx small');if(s)s.textContent=`${gf(g)}\u00a0g · ${r(k)} kcal`}; // podpis produktu na liście idzie za porcją przesuniętą obok
 const rowFood=(f,i,o)=>{const g=swapItem&&swapItem.g||f.g||100, // wiersz mówi to, co wpisze „+”, a przy zamianie to, co wyjdzie przy tych samych gramach
   b=`<div>${f.fav?IC.st:''}${esc(f.name)}${f.kup&&f.szuk?' <i class="kup">Kupione</i>':''}<small>${f.kc?r(f.kcal)+' kcal · makro orientacyjne':parItem?r(f.kcal)+' kcal na 100 g':`${gf(g)}\u00a0g · ${r(f.kcal*g/100)} kcal`}</small></div>`;
   return!o&&!swapItem&&!parItem?`<div class="row qa"><button class="qx" data-a="pick" data-i="${i}">${b}</button><button class="ib qadd" data-a="quick" data-i="${i}" aria-label="Dodaj od razu ${f.kc?r(f.kcal)+' kcal':gf(g)+' g'}">${IC.plus}</button>${szukam()?'':drgIn()}</div>`
@@ -1042,7 +1043,7 @@ const A={
     drg();const q=$('#q');if(q&&q.value){q.value='';pisz(q);flist();gone();return toast('Dodano: '+f.name+', '+il,()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',dd.id);render();if($('#fl'))flist()}})} // z wyszukiwania: pole od razu wolne na następny produkt
     if(el.nextElementSibling)el.nextElementSibling.remove();el.outerHTML=pas('g',gf(g),'g',`data-id="${esc(it.id)}"`);el=document.querySelector(`#fl pas-n[data-id="${it.id}"]`);el.classList.add('nowe'); // z listy: w miejscu „+” staje porcja do poprawienia palcem
     toast('Dodano: '+f.name+', '+gf(g)+' g',()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',dd.id);render()}
-      if(el&&el.isConnected)el.outerHTML=`<button class="ib qadd" data-a="quick" data-i="${d.i}" aria-label="Dodaj od razu ${r(g)} g">${IC.plus}</button>${drgIn()}`})},
+      if(el&&el.isConnected){flPod(el,g,f.kcal*g/100);el.outerHTML=`<button class="ib qadd" data-a="quick" data-i="${d.i}" aria-label="Dodaj od razu ${r(g)} g">${IC.plus}</button>${drgIn()}`}})},
   kcDod(d,el){const f=samoK($('#q').value.trim()+' '+d.v+' kcal');if(!f)return;cand=[f];A.quick({i:0},el)}, // nieznane danie: nazwa zostaje, kalorie jednym stuknięciem
   zdDel(d){zd.splice(+d.j,1);gone();if(zd.some(x=>!x.brak))$('#zdl').innerHTML=zdHtml();else{$('#q').value='';flist()}},
   zdAlt(d){const x=zd[+d.j],a=x&&x.alt[+d.i];if(!a)return;Object.assign(x,{name:a.name,kcal:a.kcal,p:a.p,f:a.f,c:a.c,sure:true});$('#zdl').innerHTML=zdHtml()},
@@ -1502,8 +1503,8 @@ const inSh=el=>!!el.closest('#sheet'),wDif=v=>{const x=r1(v-lastW());return x?(x
 const zkX=el=>S.lista[el.dataset.id];
 kesInit();
 pasInit({
-  g:{u:'g',min:1,max:2000,st:gsl,val:el=>(itm(el.dataset.id)||{}).g,name:el=>short(itm(el.dataset.id).name),side:(el,v)=>{const i=itm(el.dataset.id);return r((i.kcal||0)*v/i.g)+' kcal'},live(el,v){const i=itm(el.dataset.id),b=el.parentNode.querySelector('.kc');if(b&&i)b.textContent=r((i.kcal||0)*v/i.g)},
-    save(el,v){pasZn();const i=itm(el.dataset.id),u=setG(i,v),s=inSh(el);toast(short(i.name)+': '+gf(v)+' g',()=>{u();if(s&&el.isConnected){el.querySelector('b').textContent=gf(i.g);const b=el.parentNode.querySelector('.kc');if(b)b.textContent=r(i.kcal)}})},
+  g:{u:'g',min:1,max:2000,st:gsl,val:el=>(itm(el.dataset.id)||{}).g,name:el=>short(itm(el.dataset.id).name),side:(el,v)=>{const i=itm(el.dataset.id);return r((i.kcal||0)*v/i.g)+' kcal'},live(el,v){const i=itm(el.dataset.id),b=el.parentNode.querySelector('.kc');if(b&&i)b.textContent=r((i.kcal||0)*v/i.g);if(i)flPod(el,v,(i.kcal||0)*v/i.g)},
+    save(el,v){pasZn();const i=itm(el.dataset.id),u=setG(i,v),s=inSh(el);toast(short(i.name)+': '+gf(v)+' g',()=>{u();if(s&&el.isConnected){el.querySelector('b').textContent=gf(i.g);const b=el.parentNode.querySelector('.kc');if(b)b.textContent=r(i.kcal);flPod(el,i.g,i.kcal)}})},
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id});const g=$('#g');if(g)pisz(g,1);gone(x,y)}}, // od razu klawiatura; ten dotyk nie przechodzi przez click, stąd gone
   zd:{u:'g',min:1,max:2000,st:gsl,val:el=>zd[+el.dataset.j].g,name:el=>short(zd[+el.dataset.j].name),side:(el,v)=>r(zd[+el.dataset.j].kcal*v/100)+' kcal',live(el,v){el.parentNode.querySelector('.kc').textContent=r(zd[+el.dataset.j].kcal*v/100)},save(el,v){Object.assign(zd[+el.dataset.j],{g:v,ch:1});$('#zdl').innerHTML=zdHtml()}},
   kk:{u:'kcal',min:10,max:5000,st:()=>50,val:el=>r((itm(el.dataset.id)||{}).kcal),name:el=>short(itm(el.dataset.id).name),side:()=>'',save(el,v){const i=itm(el.dataset.id),u=setK(i,v),s=inSh(el);toast(short(i.name)+': '+r(v)+' kcal',()=>{u();if(s&&el.isConnected)el.querySelector('b').textContent=r(i.kcal)})},

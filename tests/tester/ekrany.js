@@ -4,7 +4,7 @@
 // Dwa szybkie stuknięcia mają dać to samo co jedno, chyba że pod palcem dalej jest ten sam przycisk (plus, strzałka dnia). Znalezione 22 grudnia 2026 w 1.24.0: podwójne „Bez zmian” przy wadze zaczynało trening.
 const WPISY=require('./wpisy'),{sens,roznica,bezId,zleDane}=require('./dane');
 const POMIN=new Set(['wipe','upNow','upCheckNow','backup','lang','grajP']); // usuwanie wszystkiego, aktualizację, kopię i płyty (kilkanaście sekund liczenia dźwięku) sprawdzają osobne testy, a język przeładowuje stronę na wersję angielską
-const PRZELACZNIK=new Set(['tick','fav']),BEZ_ZMIAN=new Set(['today','setSel','gset','pmul']),NA=3; // NA: na ilu różnych ekranach stuka ten sam przycisk
+const PRZELACZNIK=new Set(['tick','fav']),BEZ_ZMIAN=new Set(['today','setSel','gset','pmul']),TYLKO_OBRAZ=new Set(['button s=ob']),NA=3; // NA: na ilu różnych ekranach stuka ten sam przycisk
 const slowa=t=>t.replace(/[\d:.,]+/g,'');
 const KROK=31; // o tyle px przesuwa liczbę: dwa kroki po 12 px i próg
 const nazwa=k=>k.typ==='pole'?`wpisz „${String(k.v).split('\n')[0].slice(0,40)}”`:k.typ==='wypelnij'?'wypełnij wszystkie pola':k.typ==='plik'?'podaj plik':k.typ==='ciag'?`przesuń „${k.txt.slice(0,30)}” w ${k.dx>0?'prawo':'lewo'}`:k.typ==='wybor'?'wybierz inną opcję':`„${k.txt||k.k}”`;
@@ -27,7 +27,7 @@ module.exports=({tel,rob,zglos})=>{const licz={przyciski:0,pary:0},zmierzone=new
       if(!r)throw new Error('zniknęło '+nazwa(ost));if(r.zaslania){await zglos(p,o,'zasloniete',ekran,sig,`${nazwa(ost)}: na wierzchu jest ${r.zaslania}`,opisy);return null}
       const po=await stan(p),inny=po.zapis!==przed.zapis,s0=inny&&JSON.parse(przed.zapis),s1=inny?JSON.parse(po.zapis):null,z0=inny&&sens(s0),z1=inny&&sens(s1),zmiana=z0!==z1;
       for(const e of p.bledy.splice(0))await zglos(p,o,'wyjatek',ekran,sig,e,opisy);
-      if(ost.typ==='stuk'&&po.odcisk===przed.odcisk&&!ost.wl&&!ost.uchwyt&&!BEZ_ZMIAN.has(ost.a)){await p.evaluate(()=>__T.stuk('',1));await tel.krok(p,500);if((await stan(p)).odcisk===przed.odcisk&&!await p.evaluate(()=>__T.naGranicy()))await zglos(p,o,'martwe',ekran,sig,nazwa(ost),opisy)}
+      if(ost.typ==='stuk'&&po.odcisk===przed.odcisk&&!ost.wl&&!ost.uchwyt&&!BEZ_ZMIAN.has(ost.a)&&!TYLKO_OBRAZ.has(ost.k)){const bez=await p.evaluate(()=>__T.bezKursora());await p.evaluate(()=>__T.stuk('',1));await tel.krok(p,500);if((await stan(p)).odcisk===bez&&!await p.evaluate(()=>__T.naGranicy()))await zglos(p,o,'martwe',ekran,sig,nazwa(ost),opisy)}
       const tu=await p.evaluate(()=>({...__T.akcje(),zle:__T.zlyTekst(),bok:document.documentElement.scrollWidth-innerWidth}));
       for(const t of tu.zle)await zglos(p,o,'zly-tekst',tu.ekran,t.el,t.txt,opisy);if(tu.bok>1)await zglos(p,o,'przewija-sie-w-bok',tu.ekran,'strona',`o ${tu.bok} px`,opisy);
       if(inny){const stare=new Set(zleDane(s0).map(String));for(const x of zleDane(s1))if(!stare.has(String(x)))await zglos(p,o,x[0],ekran,sig,x[1],opisy)}

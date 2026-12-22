@@ -10,7 +10,7 @@ module.exports=D=>{const dzis=s=>(s.days||{})[D(0)]||{},jedzenie=s=>dzis(s).item
   {id:'caly-dzien',nazwa:'Cały dzień jedzenia jak wczoraj',osoba:'dieta',limit:1,cel:s=>jedzenie(s).length>=10,drogi:[['[data-a=copyDay]'],['[data-a=prop][data-m="d"]']]},
   {id:'ostatnio',nazwa:'Jeden produkt z ostatnio jedzonych',osoba:'dieta',limit:3,cel:s=>jedzenie(s).length===1,drogi:[['[data-a=add]','#fl [data-a=quick]']]},
   {id:'zdanie',nazwa:'Cztery produkty jednym zdaniem',osoba:'dieta',limit:29,tekst:'jajko, banan, skyr i ryż',cel:s=>jedzenie(s).length>=4,drogi:[['[data-a=add]',['#q','jajko, banan, skyr i ryż'],'[data-a=zdAdd]']]},
-  {id:'gramy',nazwa:'Poprawka gramów: skyr 200 g zamiast 150',osoba:'dieta',limit:1,przygotuj:[SN],liczba:'200',cel:s=>jedzenie(s).some(i=>/skyr/i.test(i.name)&&i.g===200),drogi:[[['pas-n[data-k=g]',5]],['[data-a=editItem]',['#g','200'],'[data-a=savePortion]']]},
+  {id:'gramy',nazwa:'Poprawka gramów: skyr 200 g zamiast 150',osoba:'dieta',limit:1,przygotuj:[SN],liczba:'200',cel:s=>jedzenie(s).some(i=>/skyr/i.test(i.name)&&i.g===200),drogi:[[['pas-n[data-k=g]',5]],[['pas-n[data-k=g]',2]],['[data-a=editItem]',['#g','200'],'[data-a=savePortion]']]},
   {id:'waga-ta-sama',nazwa:'Waga dziś taka jak ostatnio',osoba:'dieta',limit:1,cel:s=>dzis(s).weight===s.days[D(-1)].weight,drogi:[['[data-a=wSame]']]},
   {id:'waga',nazwa:'Waga dziś, 81,4 kg',osoba:'dieta',limit:1,liczba:'81,4',cel:s=>dzis(s).weight===81.4,drogi:[[['pas-n[data-k=wt]',9]],['#nav [data-t=postep]',['#wt','81,4'],'[data-a=saveW]'],['pas-n[data-k=wt]',['#wt','81,4'],'[data-a=saveW]']]},
   {id:'seria',nazwa:'Start treningu i pierwsza seria według podpowiedzi',osoba:'trening',limit:2,cel:s=>trening(s).some(w=>!w.end&&serie(w)[0].done),drogi:[[START,'[data-a=tick]']]},

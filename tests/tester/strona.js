@@ -36,6 +36,7 @@ module.exports=()=>{
   const skrot=t=>{let h=5381;for(let i=0;i<t.length;i++)h=h*33^t.charCodeAt(i);return h>>>0};
   T.odcisk=()=>skrot([($('#sdz')||'').innerHTML,$('#v').innerHTML,$('#sheet').innerHTML,$('#rest').className+$('#rest').hidden,sheetOn(),T.toasts,scrollY>>3,$('#sheet').scrollTop>>3,document.activeElement&&sig(document.activeElement),
     [...document.querySelectorAll('input,select,textarea')].map(e=>e.value).join('|'),[...document.querySelectorAll('details')].map(d=>d.open).join(),localStorage['fit.rest'],localStorage['fit.v1']&&localStorage['fit.v1'].replace(/"savedAt":\d+/,'')].join('¦'));
+  T.bezKursora=()=>{const a=document.activeElement;if(a&&a!==document.body)a.blur();return T.odcisk()}; // przed drugą próbą: „Podaj nazwę” wraca kursorem do pustego pola i to też jest reakcja
   T.toast=()=>({n:T.toasts,on:$('#toast').classList.contains('on'),txt:$('#toast span').textContent,cofnij:!$('#toast button').hidden});
   T.zlyTekst=()=>{const w=document.createTreeWalker(root(),NodeFilter.SHOW_TEXT),out=[];while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(!p||p.closest('script,style,option,.lic')||!vis(p))continue;
     const m=n.data.match(/\bNaN\b|\bundefined\b|\bnull\b|\bInfinity\b|\[object |Invalid Date/);if(m)out.push({el:sig(p.closest(ACT)||p),txt:n.data.trim().slice(0,80),co:m[0]})}return out};
@@ -47,8 +48,9 @@ module.exports=()=>{
   const typ=el=>el.tagName==='A'?'link':el.tagName==='SELECT'?'wybor':el.tagName==='PAS-N'?'liczba':el.tagName==='PRZ-N'?'wiersz':el.tagName==='TEXTAREA'||el.tagName==='INPUT'&&!/checkbox|radio|file|range/.test(el.type)?'pole':el.type==='file'?'plik':'stuk';
   const wszystko=()=>[...list(),...[...root().querySelectorAll('prz-n')].filter(vis).slice(0,1),...root().querySelectorAll('input[type=file]')];
   T.wez=s=>T.ruszona=[...document.querySelectorAll(s)].find(vis)||null; // pierwsza widoczna rzecz pasująca do selektora CSS
-  T.znajdz=k=>k.startsWith('css:')?T.wez(k.slice(4)):wszystko().find(el=>klucz(el)===k);
-  T.akcje=()=>{const byly=new Set(),L=[],gl=glowny();for(const el of wszystko()){const k=klucz(el);if(byly.has(k)||el.disabled||typ(el)==='link'||el.readOnly||el.control&&el.control.type==='file')continue;byly.add(k);L.push({k,a:el.dataset.a||'',typ:typ(el),txt:txt(el).slice(0,40),liczba:/numeric|decimal/.test(el.inputMode||''),wl:el.getAttribute('aria-pressed')==='true'||el.getAttribute('aria-current')==='true',gl:el===gl,uchwyt:getComputedStyle(el).touchAction==='none'})}
+  // „start” („Bez planu”) i „start id” (Start wybranego planu) to na jednym ekranie dwie różne rzeczy
+  T.znajdz=k=>{if(k.startsWith('css:'))return T.wez(k.slice(4));const zId=k.endsWith(' id'),q=zId?k.slice(0,-3):k,L=wszystko().filter(el=>klucz(el)===q);return zId?L.find(el=>el.dataset.id):L.find(el=>!el.dataset.id)||L[0]};
+  T.akcje=()=>{const byly=new Set(),L=[],gl=glowny(),W=wszystko(),bezId=new Set(W.filter(el=>!el.dataset.id).map(klucz));for(const el of W){let k=klucz(el);if(el.dataset.id&&bezId.has(k))k+=' id';if(byly.has(k)||el.disabled||typ(el)==='link'||el.readOnly||el.control&&el.control.type==='file')continue;byly.add(k);L.push({k,a:el.dataset.a||'',typ:typ(el),txt:txt(el).slice(0,40),liczba:/numeric|decimal/.test(el.inputMode||''),wl:el.getAttribute('aria-pressed')==='true'||el.getAttribute('aria-current')==='true',gl:el===gl,uchwyt:getComputedStyle(el).touchAction==='none'})}
     const t=root()===document.body?$('#v').innerText+' '+($('#nav')||'').innerText:root().innerText;return{ekran:T.ekran(),L,slow:(t.match(/[\p{L}\d]+/gu)||[]).length,wys:+(((sheetOn()?$('#sheet'):document.scrollingElement).scrollHeight)/innerHeight).toFixed(1)}};
   const dotyk=(t,h,x,y)=>{const q=[new Touch({identifier:1,target:h,clientX:x,clientY:y})],k=t==='touchend'?[]:q;return h.dispatchEvent(new TouchEvent(t,{bubbles:true,cancelable:true,composed:true,touches:k,targetTouches:k,changedTouches:q}))};
   const palec=(x,y)=>{const h=document.elementFromPoint(x,y);if(!h)return;const a=dotyk('touchstart',h,x,y),b=dotyk('touchend',h,x,y);if(a&&b)h.dispatchEvent(new PointerEvent('click',{bubbles:true,cancelable:true,composed:true,detail:1,clientX:x,clientY:y,pointerType:'touch'}))};
@@ -91,7 +93,7 @@ module.exports=()=>{
       if(input&&parseFloat(c.fontSize)<16&&el.tagName!=='SELECT')add('ios-powieksza-ekran',el,`tekst ${c.fontSize}: iPhone przy pisaniu przybliży stronę`);
       if(el.tagName==='INPUT'&&el.scrollWidth>el.clientWidth+3&&document.activeElement!==el&&el.value&&/numeric|decimal/.test(el.inputMode))add('uciety-tekst',el,`nie widać całej wartości „${el.value.slice(0,20)}”`)}
     const w=document.createTreeWalker(root(),NodeFilter.SHOW_TEXT),seen=new Set();
-    while(w.nextNode()){const n=w.currentNode,el=n.parentElement;if(!n.data.trim()||!el||seen.has(el)||el.closest('script,style,option,datalist,.lic,svg,#toast:not(.on),[hidden],prz-n.ot')||!vis(el))continue;seen.add(el);
+    while(w.nextNode()){const n=w.currentNode,el=n.parentElement;if(!n.data.trim()||!el||seen.has(el)||el.closest('script,style,option,datalist,.lic,svg,#toast:not(.on),[hidden],prz-n.ot')||!vis(el)||el.offsetWidth===1&&el.offsetHeight===1)continue;seen.add(el);
       const c=getComputedStyle(el),r=el.getBoundingClientRect(),fs=parseFloat(c.fontSize);
       if(fs<11.5)add('drobny-tekst',el,`${c.fontSize}`);
       if(r.right>W+1&&!el.closest('.tw,pre,.chips'))add('wychodzi-poza-ekran',el,`${Math.round(r.right-W)} px za prawą krawędzią`);

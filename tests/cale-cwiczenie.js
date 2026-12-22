@@ -1,4 +1,5 @@
-// Test: podwójny ptaszek nad seriami (całe ćwiczenie jednym stuknięciem) i ekran, który nie gaśnie w trakcie serii po przerwie. Dane wymyślone.
+// Test: podwójny ptaszek nad seriami (całe ćwiczenie jednym stuknięciem), ekran, który nie gaśnie w trakcie serii po przerwie, i poprawka zrobionej serii,
+// która nie rusza trwającej przerwy. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/cale-cwiczenie.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/';
@@ -38,5 +39,17 @@ await p.evaluate(()=>{wl.length=0});
 await one(3,0).catch(()=>{});await set('r',3,0,'6');await set('w',3,0,'100');if(await done(3)==='000')await one(3,0);const t0=await p.evaluate(()=>Date.now()),end=await p.evaluate(()=>+localStorage['fit.rest']);
 await p.clock.runFor(end-t0+6e4);ok(await p.evaluate(()=>!wl.some(x=>x[0]==='off')),'minutę po przerwie ekran nadal świeci (trwa seria)');
 await p.clock.runFor(13e4);const off=await p.evaluate(()=>(wl.find(x=>x[0]==='off')||[])[1]);ok(off-end>=179e3&&off-end<=183e3,`potem blokada puszcza: ${Math.round((off-end)/1000)} s po przerwie`);
+// poprawka zrobionej serii: przerwa, która już leci, zostaje
+const rest=()=>p.evaluate(()=>+localStorage['fit.rest']),s3=async i=>(await act()).ex[3].sets[i],nx=()=>p.evaluate(()=>{const r=document.querySelectorAll('.set.nx');return r.length===1?r[0].dataset.e+':'+r[0].dataset.s:'brak'});
+await set('w',3,1,'100');await set('r',3,1,'6');await one(3,1);const r1=await rest(),t1=(await s3(1)).t;await p.clock.runFor(2e4);
+await one(3,1);ok(!(await s3(1)).done&&await rest()===r1,'zdjęty ptaszek nie rusza przerwy');await set('w',3,1,'97,5');await p.clock.runFor(8e3);await one(3,1);
+ok((await s3(1)).done&&(await s3(1)).w==='97.5'&&(await s3(1)).t===t1&&await rest()===r1&&/przerwa liczy się dalej/.test(await toast()),'mniejszy ciężar i ptaszek z powrotem: ta sama przerwa, ta sama godzina serii ('+await toast()+')');
+await one(3,1);await p.clock.runFor(5e3);await one(3,1);ok(await rest()===r1,'ptaszek zdjęty przez pomyłkę i od razu wrócony: ta sama przerwa');
+await one(3,1);await p.clock.runFor(4e4);await one(3,1);const r2=await rest();ok(r2>r1+3e4,'ptaszek po 40 s bez zmian to nowa seria, więc nowa przerwa');
+await one(3,1);await set('r',3,1,'7');await p.clock.runFor(8e4);await one(3,1);const r3=await rest();ok(r3>r2+6e4,'ptaszek po 80 s ze zmianą to też nowa seria');
+await p.locator('[data-a=setSel][data-e="3"][data-s="0"]').tap();await wait();await set('w',3,0,'95');await one(3,0);
+ok((await s3(0)).done&&(await s3(0)).w==='95'&&await rest()===r3&&await nx()==='3:2','zrobiona seria poprawiona bez zdejmowania ptaszka: ptaszek tylko potwierdza, dalej następna seria ('+await nx()+')');
+await p.locator('[data-a=setSel][data-e="3"][data-s="0"]').tap();await wait();await one(3,0);ok(!(await s3(0)).done&&await rest()===r3,'bez zmiany liczb ptaszek dalej odznacza serię');
+await p.clock.runFor(3e4);await all(3);ok(await done(3)==='111'&&await rest()>r3,'reszta ćwiczenia naraz: nowa przerwa');await undo();ok(await rest()===r3&&await done(3)==='010','Cofnij oddaje przerwę sprzed podwójnego ptaszka');
 ok(!errs.length,'bez błędów w konsoli '+errs.join(' | '));
 console.log(fails?fails+' FAILED':'ALL PASSED');await b.close();process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

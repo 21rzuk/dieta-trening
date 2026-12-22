@@ -1329,7 +1329,9 @@
   "nogi posladki tyl uda rdl mc": "legs glutes hamstrings rdl",
   "brzuch": "abs core",
   "nogi uda siady": "legs quads squats",
-  "nogi lydki": "legs calves"
+  "nogi lydki": "legs calves",
+  "Poprawione, przerwa liczy się dalej": "Corrected, your rest keeps counting",
+  "Poprawione": "Corrected"
  },
  "bez": [
   "kg",
@@ -1837,6 +1839,8 @@
   "inne",
   "|nowe",
   "bought",
+  "lista",
+  "zkq",
   "par",
   "IntersectionObserver",
   "500px",

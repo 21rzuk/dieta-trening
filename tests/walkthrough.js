@@ -216,7 +216,7 @@ await alt.click();await p.waitForTimeout(200);const exNames=await p.locator('.ex
 ok(await p.locator('.ex').count()===exN+1&&exNames[1]==='Wyciskanie hantli na ławce'&&await p.locator('.ex').first().locator('.set.done').count()===1&&await p.locator('.ex').nth(1).locator('.set:not(.sethead,.setp)').count()===3&&(await p.locator('.ex').nth(1).locator('p').first().textContent()).includes('Cel: 3 × 5–8'),'zamiana w trakcie ćwiczenia: zrobiona seria zostaje, 3 pozostałe przechodzą na nowe z tym samym zakresem');
 await tap('#toast button');await p.waitForTimeout(200);ok(await p.locator('.ex').count()===exN&&await p.locator('.ex').first().locator('.set:not(.sethead,.setp)').count()===4,'Cofnij przywraca ćwiczenie sprzed zamiany');
 // po ostatniej serii ćwiczenia następne przewija się na górę ekranu
-for(const i of [1,2,3])await tap(`[data-a=tick][data-e="0"][data-s="${i}"]`);await p.waitForTimeout(900);
+for(const i of [1,2,3]){await p.waitForTimeout(650);await tap(`[data-a=tick][data-e="0"][data-s="${i}"]`)}await p.waitForTimeout(900); // ptaszek na dole stoi w miejscu: przez 0,6 s drugie stuknięcie nic nie robi
 const top=await p.locator('.ex').nth(1).evaluate(e=>e.getBoundingClientRect().top);ok(top>=0&&top<80,'po ostatniej serii następne ćwiczenie jest na górze ekranu ('+Math.round(top)+' px)');
 // notatka do ćwiczenia zostaje przy nim
 await p.locator('[data-a=exMenu][data-e="1"]').click();await tap('[data-a=exNote]');await p.fill('#exn','chwyt na szerokość barków');await tap('[data-a=exNoteSave]');await p.waitForTimeout(150);

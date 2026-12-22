@@ -69,8 +69,8 @@ const s1=await st(),td=dk(0);
 ok(!(await open())&&s1.settings.kcal===w1.kcal&&s1.settings.p===w1.pm&&s1.settings.f===w1.f&&s1.settings.c===w1.c&&JSON.stringify([s1.settings.band,s1.settings.pr])===JSON.stringify([w1.band,w1.p]),'„Zapisz” zamyka ekran; kcal, białko, tłuszcz i węglowodany jak we wzorze, zwykłe pasmo i widełki białka ('+[s1.settings.kcal,s1.settings.p,s1.settings.f,s1.settings.c].join(' / ')+')');
 ok(JSON.stringify(s1.settings.prof)===JSON.stringify({act:'troche',tr:0,goal:'red',sex:'M',by:Y-37,at:td,pocz:w1.pocz}),'profil: środek przedziału wieku, bez zmyślonego wzrostu, szersze pasmo na początek: '+JSON.stringify(s1.settings.prof));
 ok(s1.days[td]&&s1.days[td].weight===77.1,'waga 77,1 kg zapisana na dziś');
-{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes(w1.band[0]+'kcal do celu')&&sum.includes(`0 / ${w1.band.join('–')} kcal`)&&sum.includes(`0 / ${w1.p.join('–')} g`)&&sum.includes(`Tłuszcz 0 / ${w1.f} g`)&&await p.locator('.sum [data-a=setGoal]').count()===0,'Dieta: pasmo kalorii i widełki białka ('+sum+')')}
-await shot('63b-dieta-pasmo');
+{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes(w1.pocz[0]+'kcal do celu na początek')&&sum.includes(`0 / ${w1.pocz.join('–')} kcal`)&&sum.includes(`0 / ${w1.p.join('–')} g`)&&sum.includes(`Tłuszcz 0 / ${w1.f} g`)&&await p.locator('.sum [data-a=setGoal]').count()===0,'Dieta: „kcal do celu na początek”, szersze pasmo ('+sum+')')}
+await shot('63b-dieta-na-poczatek');
 ok(await p.locator('.sec h2',{hasText:'Przegląd celu'}).count()===0,'świeży cel: bez przeglądu');
 // Postęp: waga dziś jako duża liczba z − i + (1.21.0)
 await p.locator('[data-t=postep]').click();await p.waitForTimeout(150);

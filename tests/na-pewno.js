@@ -13,9 +13,10 @@ const ctx=await b.newContext({viewport:{width:390,height:844},colorScheme:proces
 await ctx.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(seed));
 const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');
 const wait=()=>p.waitForTimeout(350),open=()=>p.locator('#shade.on').count(),title=async()=>(await p.locator('#sheet h2').textContent()).replace(/\u00a0/g,' ');
-const W=(e,s,v)=>p.locator(`input[data-f=w][data-e="${e}"][data-s="${s}"]`).evaluate((i,v)=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))},v);
-const R=(e,s)=>p.locator(`input[data-f=r][data-e="${e}"][data-s="${s}"]`).evaluate(i=>{i.value='6';i.dispatchEvent(new Event('input',{bubbles:true}))});
-const tick=async(e,s)=>{await p.locator(`[data-a=tick][data-e="${e}"][data-s="${s}"]`).evaluate(x=>x.click());await wait()},act=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).workouts).find(w=>!w.end)),done=async(e,s)=>!!(await act()).ex[e].sets[s].done;
+const otw=async(e,s)=>{const w=p.locator(`.exz[data-e="${e}"]`);if(await w.count())await w.evaluate(x=>x.click());const k=p.locator(`.sk[data-e="${e}"][data-s="${s}"]:not(.on)`);if(s!=null&&await k.count())await k.evaluate(x=>x.click())}; // seria e:s staje się bieżąca
+const W=async(e,s,v)=>{await otw(e,s);await p.locator(`input[data-f=w][data-e="${e}"][data-s="${s}"]`).evaluate((i,v)=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))},v)};
+const R=async(e,s)=>{await otw(e,s);await p.locator(`input[data-f=r][data-e="${e}"][data-s="${s}"]`).evaluate(i=>{i.value='6';i.dispatchEvent(new Event('input',{bubbles:true}))})};
+const tick=async(e,s)=>{await otw(e,s);await p.locator(`[data-a=tick][data-e="${e}"][data-s="${s}"]`).evaluate(x=>x.click());await wait()},act=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).workouts).find(w=>!w.end)),done=async(e,s)=>!!(await act()).ex[e].sets[s].done;
 const go=a=>p.locator(`#sheet [data-a=${a}]`).last().click();
 await p.locator('#nav [data-t=trening]').click();await p.locator('[data-a=start][data-id]').first().click();await wait();
 await tick(0,0);ok(await done(0,0)&&!await open(),'cel na dziś: seria zapisana od razu, bez pytania');

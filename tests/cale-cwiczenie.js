@@ -16,11 +16,12 @@ await ctx.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage
 const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.clock.install();await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');
 const wait=()=>p.clock.runFor(900),open=()=>p.locator('#shade.on').count(),toast=async()=>(await p.locator('#toast').textContent()).replace(/\u00a0/g,' ');
 const act=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).workouts).find(w=>!w.end)),done=async e=>(await act()).ex[e].sets.map(s=>s.done?1:0).join('');
-const set=(f,e,s,v)=>p.locator(`input[data-f=${f}][data-e="${e}"][data-s="${s}"]`).evaluate((i,v)=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))},v);
-const all=async e=>{await p.locator(`[data-a=tickAll][data-e="${e}"]`).tap();await wait()},one=async(e,s)=>{await p.locator(`[data-a=tick][data-e="${e}"][data-s="${s}"]`).tap();await wait()},undo=async()=>{await p.locator('#toast button').tap();await wait()};
+const otw=async(e,s)=>{const w=p.locator(`.exz[data-e="${e}"]`);if(await w.count())await w.evaluate(x=>x.click());const k=p.locator(`.sk[data-e="${e}"][data-s="${s}"]:not(.on)`);if(s!=null&&await k.count())await k.evaluate(x=>x.click())}; // seria e:s staje się bieżąca
+const set=async(f,e,s,v)=>{await otw(e,s);await p.locator(`input[data-f=${f}][data-e="${e}"][data-s="${s}"]`).evaluate((i,v)=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))},v)};
+const all=async e=>{await otw(e);await p.locator(`[data-a=tickAll][data-e="${e}"]`).tap();await wait()},one=async(e,s)=>{await otw(e,s);await p.locator(`[data-a=tick][data-e="${e}"][data-s="${s}"]`).tap();await wait()},undo=async()=>{await p.locator('#toast button').tap();await wait()};
 await p.locator('#nav [data-t=trening]').tap();await p.locator('[data-a=start][data-id]').first().tap();await wait();
 // całe ćwiczenie
-const q=await p.locator('[data-a=tickAll]').first().boundingBox();ok(q.width>=40&&q.height>=30,`podwójny ptaszek nad seriami: ${Math.round(q.width)} × ${Math.round(q.height)} px i większe pole dotyku`);
+const q=await p.locator('[data-a=tickAll]').first().boundingBox();ok(q.width>=40&&q.height>=30,`podwójny ptaszek obok ptaszka, na pulpicie: ${Math.round(q.width)} × ${Math.round(q.height)} px i większe pole dotyku`);
 const w0=(await act()).ex[0].sets.map(s=>s.w+'×'+s.r).join();await all(0);
 ok(await done(0)==='111'&&await done(1)==='000','jedno stuknięcie: wszystkie serie tylko tego ćwiczenia');ok((await act()).ex[0].sets.map(s=>s.w+'×'+s.r).join()===w0,'ciężary i powtórzenia bez zmian');
 ok((await toast()).includes(B+': 3 serie zapisane'),'komunikat: '+await toast());ok(!await p.locator('#rest').isHidden(),'przerwa ruszyła jak po zwykłej serii');ok(await p.locator('[data-a=tickAll][data-e="0"]').count()===0,'po odhaczeniu podwójny ptaszek znika');
@@ -47,9 +48,9 @@ ok((await s3(1)).done&&(await s3(1)).w==='97.5'&&(await s3(1)).t===t1&&await res
 await one(3,1);await p.clock.runFor(5e3);await one(3,1);ok(await rest()===r1,'ptaszek zdjęty przez pomyłkę i od razu wrócony: ta sama przerwa');
 await one(3,1);await p.clock.runFor(4e4);await one(3,1);const r2=await rest();ok(r2>r1+3e4,'ptaszek po 40 s bez zmian to nowa seria, więc nowa przerwa');
 await one(3,1);await set('r',3,1,'7');await p.clock.runFor(8e4);await one(3,1);const r3=await rest();ok(r3>r2+6e4,'ptaszek po 80 s ze zmianą to też nowa seria');
-await p.locator('[data-a=setSel][data-e="3"][data-s="0"]').tap();await wait();await set('w',3,0,'95');await one(3,0);
+await otw(3,0);await wait();await set('w',3,0,'95');await one(3,0);
 ok((await s3(0)).done&&(await s3(0)).w==='95'&&await rest()===r3&&await nx()==='3:2','zrobiona seria poprawiona bez zdejmowania ptaszka: ptaszek tylko potwierdza, dalej następna seria ('+await nx()+')');
-await p.locator('[data-a=setSel][data-e="3"][data-s="0"]').tap();await wait();await one(3,0);ok(!(await s3(0)).done&&await rest()===r3,'bez zmiany liczb ptaszek dalej odznacza serię');
+await otw(3,0);await wait();await one(3,0);ok(!(await s3(0)).done&&await rest()===r3,'bez zmiany liczb ptaszek dalej odznacza serię');
 await p.clock.runFor(3e4);await all(3);ok(await done(3)==='111'&&await rest()>r3,'reszta ćwiczenia naraz: nowa przerwa');await undo();ok(await rest()===r3&&await done(3)==='010','Cofnij oddaje przerwę sprzed podwójnego ptaszka');
 ok(!errs.length,'bez błędów w konsoli '+errs.join(' | '));
 console.log(fails?fails+' FAILED':'ALL PASSED');await b.close();process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

@@ -2,7 +2,7 @@
    Połowa produktów z bazy sklepowej nie ma wpisanej porcji i wchodziła jako 100 g: oliwy wychodziło z tego 820 kcal. Stąd ta tabela.
    regula(nazwa, kcal): wiersz tabeli POR. Liczy się rzeczownik z początku nazwy, czyli to, czym produkt jest („Paluszki z solą” to paluszki, „Śledź w oleju”
    to śledź), dlatego wygrywa wzorzec, który stoi w nazwie najwcześniej, a słowa po „z”, „w”, „o” i nawiasy się nie liczą. Czego nie ma w tabeli, bierze porcję swojej grupy (ZWYKLE).
-   miary(f): przyciski z miarami domowymi. drabina(f, g): pięć przycisków z gramami, rosnąco. typG(f): porcja na start.
+   miary(f): miary domowe produktu w gramach, z nich core/kesy.js bierze wagę części rysunku. typG(f): porcja na start.
    Bez DOM. Test: tests/porcje.js. */
 import {nz,r} from './util.js?v=1.38.0';
 import {grpAt,unitsOf} from './foods.js?v=1.38.0';
@@ -184,10 +184,3 @@ export function miary(f){ // miara zapisana przy tym produkcie (UNITS) ma pierws
   const o=w.u.map(([l,g])=>[l,D[l]||(l===lz&&D[ly]?D[ly]/3:l===ly&&D[lz]?D[lz]*3:g)]); // łyżka to trzy łyżeczki, więc jedna znana wystarcza na obie
   for(const x of dom)if(!o.some(y=>y[0]===x[0])&&!(malo&&(x[0]===M.szk||x[1]>3*w.g)))o.push(x);
   return(o.some(x=>x[0]==='pc')?o:o.sort((a,b)=>a[1]-b[1])).slice(0,4)} // sztuka przed małą i dużą sztuką, reszta od najmniejszej
-const DRABINY=[[3,[1,2,3,5,10]],[15,[5,10,15,20,30]],[25,[10,15,20,30,50]],[45,[20,30,50,70,100]],[80,[30,50,70,100,150]],[130,[50,100,150,200,250]],[220,[100,150,200,250,300]],[300,[100,200,250,330,500]],[1e9,[200,300,400,500,600]]];
-export function drabina(f,g){ // g: porcja z ostatniego razu; zawsze jest wśród przycisków, w miejscu najbliższego
-  const t=regula(f.name,f.kcal).g,x=g>3*t||g<t/3?g:t,d=[...DRABINY.find(y=>x<=y[0])[1]];g=r(g);
-  if(g>0&&!d.includes(g)){let i=0;d.forEach((y,j)=>{if(Math.abs(y-g)<Math.abs(d[i]-g))i=j});d[i]=g}
-  return d}
-// oliwy, dżemu ani przypraw nikt nie piecze, więc nie ma przy nich zachęty do wpisania czasu i temperatury
-export const bezGarnka=f=>{const w=regula(f.name,f.kcal);return!!w.t&&w.g<=40&&!/bocz|bekon|bacon|tost|budyn|kisiel|galaret|bulion|rosol|kostk/.test(nzp(f.name))};

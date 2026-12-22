@@ -1871,6 +1871,7 @@ export const SPOSOBY=[
 ["Para","Steam"],
 ["Grill","Grill"]];
 export const DLACZEGO=[
+["ostatnio serie dopisane z planu, więc ten sam cel","last time the sets were filled in from the plan, so the target stays the same"],
 ["ciężar ustawiony przez Ciebie","weight set by you"],
 ["w ciąży ten sam ciężar, bez automatycznego dokładania","same weight during pregnancy, nothing is added automatically"],
 ["trzymasz ciężar (menu ⋯ ćwiczenia), więc bez dokładania kilogramów","you are holding the weight (⋯ menu of the exercise), so no added kilograms"],

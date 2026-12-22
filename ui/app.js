@@ -5,7 +5,7 @@ import {DEF,KINDS,MEALS,S,active,adopt,blank,day,fixS,lastSet,setS,tot,wsorted} 
 import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,unitsOf,when} from '../core/foods.js?v=1.38.0';
 import {regula,typG} from '../core/miary.js?v=1.38.0';
 import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.38.0';
-import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,nextT,noKg,oddW,plan12,range,regular,restDef,restFor,sedzR,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.38.0';
+import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,nextT,noKg,oddW,plan12,range,regular,restDef,restFor,sedzR,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.38.0';
 import {DRUGI,INNY,naDrugi,wJezyku} from '../core/jezyk.js?v=1.38.0';
 import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.38.0';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.38.0';
@@ -206,35 +206,51 @@ let trSel=null; // plan wybrany w pasku na dole Treningu; null: aplikacja sama p
 let ctype='Basen',cday=0;
 let wUndoFn=null;
 function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętość, rekordy i co dalej
-  const sets=w.ex.reduce((n,e)=>n+e.sets.length,0),vol=w.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0),min=Math.max(1,r((w.end-w.start)/60000));
-  const al=PLY.albumOf(w.id),prs=al?al.tracks.filter(t=>t.rec):w.ex.filter(e=>{const b=best(e.name,w.id),m=Math.max(0,...e.sets.filter(s=>num(s.w)>0).map(s=>e1(num(s.w),num(s.r))));return b>0&&m>b+.01});
+  const sets=w.ex.reduce((n,e)=>n+e.sets.length,0),vol=w.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0),min=Math.max(1,r((w.end-w.start)/60000)),bezC=w.end-w.start<6e4*3&&!lastSet(w); // wpisany po fakcie: czasu nie znamy
+  const al=PLY.albumOf(w.id),prs=al?al.tracks.filter(t=>t.rec):w.ex.filter(e=>{const b=best(e.name,w.id),m=Math.max(0,...e.sets.filter(s=>!s.p&&num(s.w)>0).map(s=>e1(num(s.w),num(s.r))));return b>0&&m>b+.01});
   const wk=Object.values(S.workouts).filter(x=>x.end&&x.date>=monday()&&!x.kind).length,plan=Object.values(S.routines).filter(x=>x.d!=null).length,nx=nextPlan();wUndoFn=undo;
-  const ts=w.ex.filter(e=>e.tr!=null).map(e=>{const x=work(e);return{e,x,ok:!!x&&hitT(x,e,ld(e.name)||0)}}),miss=ts.filter(t=>!t.ok);
+  const ts=w.ex.filter(e=>e.tr!=null&&e.sets.some(s=>!s.p)).map(e=>{const x=work(e);return{e,x,ok:!!x&&hitT(x,e,ld(e.name)||0)}}),miss=ts.filter(t=>!t.ok);
   const prev=wsorted().find(x=>x.end&&x.id!==w.id&&!x.imp&&!x.kind&&same(x.name,w.name)&&x.start<w.start),pv=prev&&prev.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0);
   const cmp=pv>0&&vol>0?' Objętość '+(vol>=pv?'+':'−')+Math.abs(r((vol/pv-1)*100))+'% względem poprzedniego treningu '+esc(w.name)+' ('+dshort(prev.date)+').':'';
-  sheet('Trening zapisany',`<div class="card"><div class="stat s3"><div><b class="num">${min}</b><span>min</span></div><div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div><div><b class="num">${r(vol).toLocaleString('pl')}</b><span>kg objętości</span></div></div><p class="cap">W tym tygodniu ${pl(wk,'trening','treningi','treningów')}${plan?' z '+plan+' w planie':''}.${nx?' Następny: '+esc(nx)+'.':''}${cmp}</p></div>`+
+  sheet('Trening zapisany',`<div class="card"><div class="stat${bezC?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div><div><b class="num">${r(vol).toLocaleString('pl')}</b><span>kg objętości</span></div></div><p class="cap">W tym tygodniu ${pl(wk,'trening','treningi','treningów')}${plan?' z '+plan+' w planie':''}.${nx?' Następny: '+esc(nx)+'.':''}${cmp}</p></div>`+restaT(w)+
     (ts.length?`<div class="card" style="margin-top:10px"><div class="row"><div>Cele na dziś<small>${miss.length?'Zrobione '+(ts.length-miss.length)+' z '+ts.length+'. Gdzie nie wyszło, następnym razem ten sam cel.':'Wszystkie zrobione ('+ts.length+' z '+ts.length+'). Następnym razem idą w górę.'}</small></div><b class="num" style="font-size:28px">${ts.length-miss.length}/${ts.length}</b></div>${miss.map(t=>`<div class="row"><div>${esc(t.e.name)}<small>cel ${tgo(t.e.name,{w:t.e.tw,r:t.e.tr,why:t.e.why})}, zrobione ${t.x?tg(t.e.name,t.x.w,t.x.r):'nic'}</small></div></div>`).join('')}</div>`:'')+
     (prs.length?`<div class="card" style="margin-top:10px">${prs.map(e=>`<div class="row"><div>Nowy rekord<small>${esc(e.name)}</small></div>${e.top?`<b>${esc(setTxt(e.name,e.top.w,e.top.r))}</b>`:''}</div>`).join('')}</div>`:'')+
     (al?`<h3 class="fh" style="margin-top:20px">Płyta z tego treningu</h3>${PLY.big(al,1)}`:'')+
     `<button class="btn wide" style="margin-top:14px" data-a="close">Gotowe</button><button class="btn ghost wide" data-a="wUndo">Cofnij zakończenie</button>`)}
+/* „Reszta jak w planie”: po Zakończ serie nieodhaczone, ale z kompletem liczb, wchodzą jednym stuknięciem. Dostają s.p, więc są w historii i kalendarzu,
+   a celu nie podnoszą i rekordu nie robią (core/trening.js, zasada 9). wCaly: trening sprzed zakończenia, z którego się je bierze. */
+let wCaly=null;
+const zPl=n=>`Dopisz ${pl(n,'serię','serie','serii')} jak w planie`,zPlC=L=>esc([...new Set(L.map(x=>x.e))].map(e=>label(e.name)).join(', '));
+const zPlN=w=>w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.p).length,0);
+function restaT(w){const n=zPlN(w),L=n||!wCaly||wCaly.id!==w.id?[]:zPlanu(wCaly);
+  return n?`<div class="card tr-dop"><div class="row"><div>Dopisane z planu: ${pl(n,'seria','serie','serii')}<small>Nie podnoszą celu.</small></div><button class="btn ghost" data-a="zPlanuX">Cofnij</button></div></div>`
+    :L.length?`<button class="btn wide tr-dop" data-a="zPlanu">${zPl(L.length)}<small>${zPlC(L)}</small></button>`:''}
+/* Trening w toku: otwarte jest tylko bieżące ćwiczenie, a jego serie to jeden rząd kafelków. Pozostałe ćwiczenia mają po jednym wierszu.
+   Odhacza się w jednym miejscu, na pulpicie (.set.nx), a „Zakończ” stoi pod listą. */
+const serTx=(n,L)=>{const g=[];for(const s of L){const w=num(s.w)>0?(BWX.test(n)?'+':'')+kg(num(s.w)):'',l=g[g.length-1];if(l&&l.w===w)l.r.push(s.r);else g.push({w,r:[s.r]})}
+  return g.map(x=>(x.w?x.w+'\u00a0×\u00a0':'')+x.r.join(', ')).join(' · ')}; // serie jednym ciągiem: 80 × 8, 8, 7 · 70 × 10
+const skP=(e,s)=>noKg(e.name,s.w)?'– kg':String(s.w??'').trim()===''?'powt.':(BWX.test(e.name)&&num(s.w)>0?'+':'')+cm(s.w)+'\u00a0kg',skA=(e,s,i)=>`Seria ${i+1}: ${num(s.w)>0?cm(s.w)+' kg × ':''}${s.r===''?'–':s.r}${s.done?', zrobiona':''}`;
+const sk=(e,ei,si,on)=>{const s=e.sets[si];return`<button class="sk${s.done?' ok':''}${on?' on':''}" data-a="setSel" data-e="${ei}" data-s="${si}"${on?' aria-current="true"':''} aria-label="${esc(skA(e,s,si))}"><small data-p="w">${esc(skP(e,s))}</small><b data-p="r">${esc(s.r)||'–'}</b>${s.done?IC.ok:''}</button>`};
+const WHYX=new Set(['reczny','ciaza','trzymaj','nowy','lzej','jakost','powrot','znowu','zakres','przerwa','trudniej']); // powód celu tylko wtedy, gdy to nie jest zwykły krok w górę
+const wuT=e=>warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w),e.sets.some(s=>s.done));
+function exRow(e,ei){const d=e.sets.filter(s=>s.done),k=d.length>0&&d.length===e.sets.length,s=e.sets.find(s=>!s.done)||e.sets[0]||{w:'',r:''};
+  return`<button class="exz${k?' ok':''}" data-a="exOtw" data-e="${ei}"><span><b>${esc(label(e.name))}</b><small>${k?serTx(e.name,d):d.length?`${d.length} z ${e.sets.length}`:pl(e.sets.length,'seria','serie','serii')}</small></span>${k?IC.ok:`<i>${noKg(e.name,s.w)||!num(s.r)?'':tgs(e.name,num(s.w),s.r)}</i>${IC.go}`}</button>`}
+function exOn(w,e,ei,si,soft){const l=lastSets(e.name,w.id),wu=wuT(e),s=e.sets[si],bwx=BWX.test(e.name),at=`data-e="${ei}" data-s="${si}"`,kon=e.sets.every(s=>s.done);
+  return`<div class="ex on"><button class="exn" data-a="exMenu" data-e="${ei}" aria-label="${esc(e.name)}, opcje"><span>${esc(e.name)}</span>${IC.dots}</button><p>${l?'Ostatnio '+serTx(e.name,l):'Pierwszy raz w dzienniku'}</p>${e.jak||WHYX.has(e.why)?`<p class="up">${esc(whyT(e))}</p>`:''}${exNote(e.name)?`<p class="nt">${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p>`+
+    `<div class="ser">${e.sets.map((_,i)=>sk(e,ei,i,i===si)).join('')}${kon?`<button class="sk pl" data-a="setAdd" data-e="${ei}" aria-label="Jeszcze jedna seria">${IC.plus}</button>`:''}</div>`+
+    `<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Dociążenie w kg':'Ciężar w kg'}" placeholder="${bwx?'+kg':'kg'}" value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="Powtórzenia" placeholder="powt." value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>${soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">Na dole przesuń palcem po liczbie w górę albo w dół. Stuknięcie otwiera klawiaturę.</p>`:''}${!lsGet('fit.popr')&&!s.done&&e.sets.some(s=>s.done)?'<p class="whh">Pomyłka? Stuknij zapisaną serię.</p>':''}</div>`}
 function vWorkout(w){
-  let h=`<div class="band"><div class="bar"><h1 class="wn${TR.slowo(w.name)>11?' dl':''}">${TR.lam(w.name)}<small><span id="el"></span> · zrobione serie: ${w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0)}</small></h1><button class="btn" style="background:#fff;color:#000;border-color:#fff" data-a="finish">Zakończ</button></div></div>`;
-  const cur=curS(w),soft=coarse(); // bieżąca seria: jej liczby są kołami (na ekranie dotykowym)
-  w.ex.forEach((e,ei)=>{
-    const l=lastSets(e.name,w.id),wu=warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w));
-    h+=`<div class="ex"><h3><span>${esc(e.name)}</span><button class="ib" data-a="exMenu" data-e="${ei}" aria-label="Opcje ćwiczenia">${IC.dots}</button></h3><p>${e.goal?'Cel: '+esc(e.goal)+' · ':''}${l?'Ostatnio: '+l.map(s=>(num(s.w)>0?(BWX.test(e.name)?'+':'')+kg(num(s.w))+'×':'')+esc(s.r)).join(', '):'Pierwszy raz w dzienniku'}</p>${e.note?`<p class="up">${esc(e.note)}</p>`:''}${exNote(e.name)?`<p class="nt">Notatka: ${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>powt.</span>${e.sets.filter(s=>!s.done).length>1?`<button class="all" data-a="tickAll" data-e="${ei}" aria-label="Wszystkie serie zrobione">${IC.ok2}</button>`:'<span></span>'}</div>`+
-      e.sets.map((s,si)=>{const on=!!cur&&cur[0]===ei&&cur[1]===si,at=`data-e="${ei}" data-s="${si}"`,im=m=>on||!soft?m:'none',bwx=BWX.test(e.name);return`${on&&soft?setP(e,si):''}<div class="set${s.done?' done':''}${on?' nx':''}" ${at}><button class="sn" data-a="setSel" ${at} aria-label="Seria ${si+1}: wybierz">${si+1}</button><input inputmode="${im('decimal')}" aria-label="${bwx?'Dociążenie w kg':'Ciężar w kg'}" placeholder="${bwx?'+kg':'kg'}" value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="${im('numeric')}" aria-label="Powtórzenia" placeholder="powt." value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>${on&&soft?whIn(e,s)+dkT(e,si):''}</div>${on&&soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">Na dole przesuń palcem po liczbie w górę albo w dół. Stuknięcie otwiera klawiaturę.</p>`:''}`}).join('')+
-      `<div class="exf"><button data-a="setAdd" data-e="${ei}">+ seria</button>${e.sets.length>1?`<button data-a="setDel" data-e="${ei}">− seria</button>`:''}</div></div>`;
-  });
-  if(w.ex.length&&w.ex.every(e=>e.sets.every(s=>s.done)))h+=`<div class="sec fin"><div class="card"><div class="row"><div>Wszystkie serie zrobione<small>Zakończ trening, a cele na następny raz przeliczą się same.</small></div></div><div style="padding:0 14px 14px"><button class="btn wide" data-a="finish">Zakończ trening</button></div></div></div>`;
-  h+=`<div class="sec btns"><button class="btn sec2" data-a="exAdd">+ Ćwiczenie</button><button class="btn ghost" data-a="cancelW">Porzuć trening</button></div>`;
-  return h;
-}
+  const cur=curS(w),soft=coarse(),n=w.ex.reduce((n,e)=>n+e.sets.length,0),z=w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0); // bieżąca seria: jej liczby są kołami (na ekranie dotykowym)
+  return`<div class="band"><div class="bar wbr"><h1 class="wn${TR.slowo(w.name)>11?' dl':''}">${TR.lam(w.name)}<small><span id="el"></span>${n?` · ${z} z ${pl(n,'serii','serii','serii')}`:''}</small></h1></div></div>`+
+    w.ex.map((e,ei)=>cur&&cur[0]===ei?exOn(w,e,ei,cur[1],soft):exRow(e,ei)).join('')+
+    `<div class="sec btns wkb"><button class="btn ghost" data-a="exAdd">+ Ćwiczenie</button>${cur||!w.ex.length?`<button class="btn sec2" data-a="finish">Zakończ</button>`:''}</div>`+
+    (cur||!w.ex.length?'':`<div class="sec fin"><button class="btn wide" data-a="finish">Zakończ trening</button></div>`)}
 /* ---------- seria bez klawiatury ----------
    Na ekranie dotykowym dwie liczby bieżącej serii (pierwszej niezrobionej albo wybranej stuknięciem) są kołami (.wh, niżej): palec w górę dokłada, w dół
-   odejmuje, a stuknięcie otwiera klawiaturę. Stuknięcie w liczbę innej serii najpierw robi z niej bieżącą, bez klawiatury. Suwaki pod serią
+   odejmuje, a stuknięcie otwiera klawiaturę. Stuknięcie w kafelek innej serii robi z niej bieżącą. Suwaki pod serią
    (1.22.0 do 1.22.3) zniknęły, bo koło je zastąpiło. Zmiana kilogramów przechodzi na kolejne niezrobione serie z tą samą wartością, a powtórzenia
    zmieniają się tylko w tej jednej serii. */
+const wKol=L=>{const t=e=>Math.min(...e.sets.map(s=>s.t||Infinity));return L.map((e,i)=>({e,i,t:t(e)})).sort((a,b)=>a.t-b.t||a.i-b.i).map(x=>x.e)}; // zapisany trening ma ćwiczenia w kolejności, w jakiej naprawdę były robione
 let selS=null; // wybrana seria: {x: ćwiczenie (obiekt z treningu), s: numer, v: wynik zrobionej serii w chwili wybrania}
 let odz=null; // seria odznaczona przed chwilą: {s, t: kiedy była zrobiona, v: jej wynik, at: kiedy odznaczona}
 const wyn=s=>num(s.w)+'×'+num(s.r);
@@ -248,35 +264,33 @@ function whR(e,f,v){ // koło: krok, wartość, od której rusza, i czy pole jes
 const isBar=n=>BAR.test(n)&&!NOBAR.test(n);
 const WHMX={w:999,r:100},whAt=(b,st,n)=>r((n>0?Math.floor(b/st+1e-9)*st+n*st:n<0?Math.ceil(b/st-1e-9)*st+n*st:b)*100)/100; // wartość n kroków od b, po wielokrotnościach kroku
 const whNb=(e,f,v)=>{const R=whR(e,f,v),a=whAt(R.b,R.st,-1),z=whAt(R.b,R.st,1);return R.none?['',kg(R.b)]:[a<(f==='r'?1:0)?'':kg(a),z>WHMX[f]?'':kg(z)]}; // sąsiednie wartości w polu: mniejsza nad liczbą, większa pod nią
-function wuSet(e,ei){ // rozgrzewka i krążki do nowego ciężaru; tekst bywa o linię dłuższy albo krótszy, a wiersz serii ma zostać na miejscu
-  const wu=$('#wu'+ei),x=warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]).w));if(!wu||wu.textContent===x)return;
-  const row=document.querySelector('.set.nx'),y=row?row.getBoundingClientRect().top:0;wu.textContent=x;wu.hidden=!x;if(row)scrollBy(0,row.getBoundingClientRect().top-y)}
+function wuSet(e,ei){ // rozgrzewka i krążki do nowego ciężaru
+  const wu=$('#wu'+ei),x=wuT(e);if(wu&&wu.textContent!==x){wu.textContent=x;wu.hidden=!x}}
 function setVal(w,ei,si,f,v,src){ // nowa wartość w serii; za kilogramami idą kolejne niezrobione serie z tym samym ciężarem, za powtórzeniami nic
-  const e=w.ex[ei],old=e.sets[si][f],show=j=>{const el=document.querySelector(`input[data-f="${f}"][data-e="${ei}"][data-s="${j}"]`);if(el&&el!==src)el.value=cm(v)};
-  e.sets[si][f]=v;show(si);const pp=document.querySelector(`.setp [data-p=${f}]`);if(pp&&pp.parentNode.nextElementSibling.dataset.e==ei&&pp.parentNode.nextElementSibling.dataset.s==si)pp.textContent=cm(v)||'–';
+  const e=w.ex[ei],old=e.sets[si][f],show=j=>{const s=e.sets[j],k=document.querySelector(`.sk[data-e="${ei}"][data-s="${j}"]`),el=document.querySelector(`input[data-f="${f}"][data-e="${ei}"][data-s="${j}"]`);
+    if(k){k.querySelector('[data-p=w]').textContent=skP(e,s);k.querySelector('[data-p=r]').textContent=s.r||'–';k.setAttribute('aria-label',skA(e,s,j))}if(el&&el!==src)el.value=cm(v)};
+  e.sets[si][f]=v;show(si);
   if(f==='w')for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x.w)!==String(old))break;x.w=v;show(j)}
   if(f==='w'&&!wd)wuSet(e,ei); // przy kręceniu kołem dopiero po oderwaniu palca
   const g=document.querySelector(`.set.nx[data-e="${ei}"][data-s="${si}"] .wh[data-w="${f}"]`);if(g)whNb(e,f,v).forEach((t,i)=>{g.children[i].textContent=t})}
 const qVal=(e,f,x)=>f==='r'?String(r(x)):x>0||LOADED.test(e.name)&&!BWX.test(e.name)?kg(x):''; // 0 kg przy masie ciała to puste pole
 /* Na ekranie dotykowym bieżąca seria stoi na pulpicie nad nawigacją (.set.nx jest fixed), więc kg, powtórzenia i ptaszek są zawsze pod kciukiem, w tym samym miejscu.
-   Na liście zostaje po niej ślad (.setp) z tymi samymi liczbami. Na czas pisania z klawiatury wiersz wraca na listę (.pis), a na dół schodzi dopiero po dokończonym stuknięciu,
-   żeby ptaszek nie uciekł spod palca między dotknięciem a kliknięciem. */
+   Na liście stoi za nią jej kafelek (.sk.on) z tymi samymi liczbami. Na czas pisania z klawiatury wiersz wraca do ćwiczenia (.pis), a na dół schodzi dopiero po dokończonym
+   stuknięciu, żeby ptaszek nie uciekł spod palca między dotknięciem a kliknięciem. */
 let pisD=0;const pisO=()=>document.querySelectorAll('.pis').forEach(e=>{if(!e.contains(document.activeElement)||document.activeElement.tagName!=='INPUT')e.classList.remove('pis')});
 addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.pis'))pisD=1},true);for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(pisD)setTimeout(()=>{pisD=0;pisO()},80)},true);
 addEventListener('focusin',e=>{const r=e.target.tagName==='INPUT'&&e.target.closest('.set.nx');if(r&&coarse())r.classList.add('pis')});
 addEventListener('focusout',()=>{if(!pisD)setTimeout(pisO)});
-const setP=(e,si)=>{const s=e.sets[si];return`<div class="set setp${s.done?' done':''}" aria-hidden="true"><b>${si+1}</b><b data-p="w">${esc(cm(s.w))||'–'}</b><b data-p="r">${esc(s.r)||'–'}</b><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>`};
-const dkT=(e,si)=>`<p class="dkt"><b>${esc(label(e.name))}</b><span>Seria ${si+1} z ${e.sets.length}</span></p>`;
-const wLiscie=n=>{const p=n.previousElementSibling;return p&&p.matches('.setp')&&p.offsetHeight?p:n}; // miejsce serii na liście
-function moveS(ei,si){ // inna seria staje się bieżąca bez rysowania ekranu od nowa; liczba zostaje pod palcem
+const allT=(e,ei,si)=>{const n=e.sets.filter(s=>!s.done).length;return e.sets[si].done||n<2?'':`<button class="all" data-a="tickAll" data-e="${ei}" aria-label="${esc(short(e.name))}: ${pl(n,'seria zrobiona','serie zrobione','serii zrobionych')}">${IC.ok2}${n<e.sets.length?`jeszcze ${n}`:pl(n,'seria','serie','serii')}</button>`}; // liczba mówi, ile zapisze jedno stuknięcie
+const dkT=(e,ei,si)=>`<div class="dkt"><b>${esc(label(e.name))}</b><span>${e.sets[si].done?'Poprawiasz serię '+(si+1):`Seria ${si+1} z ${e.sets.length}`}</span>${allT(e,ei,si)}</div>`;
+function moveS(ei,si){ // inna seria staje się bieżąca
   const w=active(),e=w&&w.ex[ei],c=w&&curS(w);if(!e||!e.sets[si]||c&&c[0]===ei&&c[1]===si)return false;
-  const row=document.querySelector(`.set[data-e="${ei}"][data-s="${si}"]`);if(!row)return false;const mid=()=>{const q=wLiscie(row).getBoundingClientRect();return q.top+q.height/2},y=mid(),h=$('#whh');
-  const mode=(o,on)=>{o.classList.toggle('nx',on);if(!on)o.classList.remove('pis');if(!coarse())return;o.querySelectorAll('.wh,.dkt').forEach(x=>x.remove());const pp=o.previousElementSibling;if(pp&&pp.matches('.setp'))pp.remove();o.querySelectorAll('input').forEach(i=>i.inputMode=on?i.dataset.f==='w'?'decimal':'numeric':'none');if(on){o.insertAdjacentHTML('beforeend',whIn(e,e.sets[si])+dkT(e,si));o.insertAdjacentHTML('beforebegin',setP(e,si))}};
-  whDrop();selS={x:e,s:si,v:e.sets[si].done?wyn(e.sets[si]):''};document.querySelectorAll('.set.nx').forEach(o=>mode(o,false));mode(row,true);if(h)row.after(h);scrollBy(0,mid()-y);nxShow();return true}
+  const a=document.activeElement;if(a&&a.matches('.set input'))a.blur();if(e.sets[si].done)lsSet('fit.popr','1');selS={x:e,s:si,v:e.sets[si].done?wyn(e.sets[si]):''};render();nxShow();return true}
 const dolT=()=>Math.min(...['.dk','.set.nx','.fin','#rest','#nav'].flatMap(s=>[...document.querySelectorAll(s)]).filter(e=>!e.hidden&&(e.id||e.className==='dk'||getComputedStyle(e).position==='fixed')).map(e=>e.getBoundingClientRect().top)); // góra tego, co stoi na dole ekranu: pulpit, licznik przerwy, nawigacja
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-function nxShow(m=30){const n=document.querySelector('.set.nx'),q=n&&wLiscie(n);if(!q)return;const over=q.getBoundingClientRect().bottom+m-dolT();if(over>0)scrollBy({top:over,behavior:calm()})} // bieżąca seria nad licznikiem przerwy, a nie pod nim
-function askS(d,t){moveS(+d.e,+d.s);nxShow(80);const g=document.querySelector(`.set.nx .wh[data-w="${t}"]`);if(g){g.classList.remove('ask');g.getBoundingClientRect();g.classList.add('ask')}} // brakuje liczby: pole miga dwa razy
+function nxShow(){const k=document.querySelector('.ex.on');if(!k)return;const q=k.getBoundingClientRect(),g=parseFloat(getComputedStyle(k).scrollMarginTop)||0,over=q.bottom+14-dolT(); // otwarte ćwiczenie nad pulpitem i licznikiem przerwy
+  const y=q.top<g?q.top-g:over>0?Math.min(over,q.top-g):0;if(Math.abs(y)>1)scrollBy({top:y,behavior:calm()})}
+function askS(d,t){if(!moveS(+d.e,+d.s))nxShow();const g=document.querySelector(`.set.nx .wh[data-w="${t}"]`);if(g){g.classList.remove('ask');g.getBoundingClientRect();g.classList.add('ask')}} // brakuje liczby: pole miga dwa razy
 function line(pts,fmt){ // pts: [{x:label,y:number,k:data}]
   const W=Math.min(innerWidth,560)-32,H=150,L=38,R=10,T=12,B=24;if(pts.length<2)return'';
   const ys=pts.map(p=>p.y),mn=Math.min(...ys),mx=Math.max(...ys),sp=(mx-mn)||1,lo=mn-sp*.15,hi=mx+sp*.15;
@@ -285,7 +299,7 @@ function line(pts,fmt){ // pts: [{x:label,y:number,k:data}]
 }
 function retarget(e){ // cel na dziś od nowa (po zmianie kroku ciężaru albo „Trzymaj ciężar”); serie zmienione ręcznie zostają
   const reps=exReps(e),old=e.tw;if(!(range(reps).hi>0&&e.tr!=null))return'';const ne=mkEx(e.name,e.sets.length,reps);
-  e.sets.forEach((s,i)=>{if(!s.done&&ne.sets[i]&&num(s.w)===old){s.w=ne.sets[i].w;s.r=ne.sets[i].r}});Object.assign(e,{note:ne.note,tw:ne.tw,tr:ne.tr,why:ne.why});
+  e.sets.forEach((s,i)=>{if(!s.done&&ne.sets[i]&&num(s.w)===old){s.w=ne.sets[i].w;s.r=ne.sets[i].r}});Object.assign(e,{note:ne.note,tw:ne.tw,tr:ne.tr,why:ne.why,jak:ne.jak});
   return ne.tw!=null?', cel na dziś: '+tgo(e.name,{w:ne.tw,r:ne.tr,why:ne.why}):''}
 const rfOpts=n=>{const y=today().slice(0,4),seen=new Set([today()]);return`<option value="${today()}">dziś (tylko nowe treningi)</option>`+sessions(n).filter(s=>!seen.has(s.date)&&seen.add(s.date)).slice(0,40).map(s=>`<option value="${s.date}">${dshort(s.date)}${s.date.slice(0,4)!==y?' '+s.date.slice(0,4):''}: ${tgs(n,s.w,s.r)}</option>`).join('')}; // do "Licz rekord od": dziś albo dzień któregoś treningu
 /* Przegląd celu co 4 tygodnie (core/cele.js review): tylko dla celu ze wzoru (S.settings.band i prof.at), raz na 4 tygodnie.
@@ -889,7 +903,7 @@ function sedzOtw(proba,ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz
       if(bez){put('workouts',active().id);render()}else{g.e.okw=num(s.w);render();A.tick({e:String(g.i),s:String(g.n)});if(!s.done){s.r=r0;render();return{tekst:'Tej serii nie dało się wpisać. Popraw ją w treningu.'}}}
       byl.set(s,r0);ost={g,s,bez,n,r0};const d=gdzie(k.ruch),c=curS(active());
       return{tekst:tekst(),wpisane:!bez,przerwa:restFor(g.e.name),nast:d?`Następna: ${opis(d)}. Po prostu zacznij.`:c&&!active().ex[c[0]].sets[c[1]].done&&active().ex[c[0]]!==g.e?`Dalej ${active().ex[c[0]].name}.`:'To była ostatnia seria.'}},
-    naZmiane(n){const w=active();if(!ost||!w)return;const{s,bez,r0}=ost;ost.n=n;s.r=n?String(n):r0;if(!bez){s.done=n>0;if(n)s.t??=Date.now();else delete s.t}n?byl.set(s,r0):byl.delete(s);put('workouts',w.id);render();return{tekst:tekst()}},
+    naZmiane(n){const w=active();if(!ost||!w)return;const{s,bez,r0}=ost;ost.n=n;s.r=n?String(n):r0;if(!bez){s.done=n>0;if(n)s.t??=Date.now();else{delete s.t;selS={x:ost.g.e,s:ost.g.n}}}n?byl.set(s,r0):byl.delete(s);put('workouts',w.id);render();return{tekst:tekst()}},
     naKoniec(){render();nxShow();if(byl.size)toast(`Sędzia: ${pl(byl.size,'seria wpisana','serie wpisane','serii wpisanych')}`,()=>{const w=active();if(!w)return;byl.forEach((r,s)=>{s.done=false;delete s.t;s.r=r});[restEnd,restLen]=p0;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);selS=null;put('workouts',w.id);render()})}}})})
     .catch(()=>{sedzCz=0;toast('Nie udało się wczytać Sędziego')})}
 
@@ -1139,7 +1153,7 @@ const A={
   prog(d){const e=routineEx().find(e=>same(e.name,d.n)),p=e&&plan12(e.name,e.lo,e.hi);if(!p)return;const w1=week1(e.name),st=stepFor(e.name);
     const bwx=BWX.test(e.name),main=MAIN.test(e.name),big=bigStep(e.name,p.w,st),nwk=p.out.find(o=>o.why==='nowy'),sk=kg(st)+'\u00a0kg';
     const row=(o,i)=>o.why==='dalej'?(p.out[i-1].why==='dalej'?'':`<div class="row"><div>Tydzień ${i+1}${i<11?'–12':''}<small>od ${dshort(shift(w1,i*7))} · co tydzień o jedno powtórzenie więcej niż ostatnio</small></div><b>${tgso(e.name,o)}</b></div>`) // po nowym ciężarze jeden wiersz do końca rozpiski
-      :`<div class="row"><div>Tydzień ${i+1}<small>od ${dshort(shift(w1,i*7))}${i?(o.why==='nowy'?' · nowy ciężar':''):' · '+WHY[o.why]}</small></div><b>${tgo(e.name,o)}</b>${o.why!=='nowy'&&o.w+p.o>0&&(!bwx||p.o)?`<em>maks ${r(e1(o.w+p.o,o.r))}</em>`:''}</div>`;
+      :`<div class="row"><div>Tydzień ${i+1}<small>od ${dshort(shift(w1,i*7))}${i?(o.why==='nowy'?' · nowy ciężar':''):' · '+(p.jak?WHY.jak:WHY[o.why])}</small></div><b>${tgo(e.name,o)}</b>${o.why!=='nowy'&&o.w+p.o>0&&(!bwx||p.o)?`<em>maks ${r(e1(o.w+p.o,o.r))}</em>`:''}</div>`;
     const rule=(main?`Zasada: dopóki wracasz do dawnej formy, co tydzień dokładasz ${sk} przy tych samych powtórzeniach. Potem co tydzień jedno powtórzenie więcej`:'Zasada: co tydzień jedno powtórzenie więcej')+
       (p.hold?`, aż do ${e.hi}. Trzymasz ciężar, więc kilogramy same nie rosną (wyłączysz to na treningu w menu ⋯ przy ćwiczeniu).`:`, a po ${e.hi} powtórzeniach ${sk} więcej${big?'':' i znowu '+e.lo}.`+(nwk?` Skok z ${kg(nwk.w-st)} na ${kg(nwk.w)}\u00a0kg to ponad 20% ciężaru, więc wtedy robisz tyle powtórzeń, ile dasz radę, i od tego wyniku znowu co tydzień o jedno więcej.`:big?' To duży skok (ponad 20% ciężaru), więc wtedy robisz tyle powtórzeń, ile dasz radę, i od tego wyniku znowu co tydzień o jedno więcej.':''))+
       '</p><p class="cap" style="padding-left:0">Gdy coś boli albo technika się sypie, zostań przy lżejszym ciężarze.',
@@ -1205,7 +1219,7 @@ const A={
     if(s.done&&selS&&selS.x===e&&selS.s===+d.s&&selS.v&&selS.v!==wyn(s)&&num(s.r)&&!noKg(e.name,s.w)&&!badNum(s.w,LIM.kg)&&!badNum(s.r,LIM.r)){gone();selS=nextS(w,+d.e);const a=document.activeElement;if(a&&a.blur)a.blur();render();nxShow();return ok()}
     if(!s.done&&noKg(e.name,s.w)){askS(d,'w');return toast((coarse()?'Ustaw ciężar palcem w polu kg':'Wpisz ciężar')+(isBar(e.name)?'':' (0, gdy bez ciężaru)'))} // inaczej następny cel wyszedłby „masa ciała”
     if(!s.done&&!num(s.r)){askS(d,'r');return toast(coarse()?'Ustaw powtórzenia palcem w polu powt.':'Wpisz liczbę powtórzeń')}
-    if(!s.done&&setBad(+d.e,+d.s)){moveS(+d.e,+d.s);return}
+    if(!s.done&&(badNum(s.w,LIM.kg)||badNum(s.r,LIM.r))){moveS(+d.e,+d.s);setBad(+d.e,+d.s);return}
     if(!s.done&&!(num(s.w)<=e.okw)){const mx=oddW(e.name,num(s.w),e.tw);if(mx)return askW(e,d,num(s.w),mx)} // 185 zamiast 85: jedno pytanie na ćwiczenie, przy zwykłym ciężarze żadnego
     const pr=!s.done&&num(s.w)>0&&best(e.name,w.id)>0&&e1(num(s.w),num(s.r))>Math.max(best(e.name,w.id),...e.sets.filter(x=>x.done).map(x=>e1(num(x.w),num(x.r))),0)+.01;
     const po=!s.done&&!!odz&&odz.s===s&&Date.now()-odz.at<(odz.v===wyn(s)?2e4:6e4);if(s.done)odz={s,t:s.t,v:wyn(s),at:Date.now()};
@@ -1214,8 +1228,7 @@ const A={
     put('workouts',w.id);
     if(s.done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}if(!po){restLen=restFor(e.name)*1000;restEnd=Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen)}wake(true);if(pr)toast('Nowy rekord: '+e.name);else if(po)ok()}
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();
-    if(s.done&&e.sets.every(x=>x.done)){const ni=w.ex.findIndex((x,j)=>j>+d.e&&x.sets.some(y=>!y.done)),el=ni>=0?document.querySelectorAll('.ex')[ni]:$('.fin'); // ćwiczenie skończone: następne na górę ekranu, a po ostatnim karta końca
-      if(el)el.scrollIntoView({behavior:calm(),block:ni>=0?'start':'center'})}else nxShow()},
+    const f=!curS(w)&&$('.fin');if(f&&!coarse())f.scrollIntoView({behavior:calm(),block:'center'});else nxShow()},
   tickOk(d){const w=active(),e=w&&w.ex[+d.e],s=e&&e.sets[+d.s];close();if(!s||s.done)return;e.okw=num(s.w);d.all?A.tickAll(d):A.tick(d)},
   tickNo(d){close();askS(d,'w')},
   tickAll(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;whDrop(); // reszta serii naraz, gdy ktoś wpisuje dopiero po ćwiczeniu; poprawki zostają pod palcem jak zawsze
@@ -1228,8 +1241,8 @@ const A={
   wSame(){const k=Object.keys(S.days).filter(k=>S.days[k].weight).sort().pop();if(k)saveWt(S.days[k].weight)},
   cQuick(d){const min=cmin||cPrev(d.n),id=uid();cmin=0;S.workouts[id]={id,kind:'cardio',name:d.n,date:today(),start:Date.now()-min*6e4,end:Date.now(),min,ex:[]};put('workouts',id);render();toast('Zapisano: '+d.n+', '+min+' min',()=>{del('workouts',id);render()})},
   setSel(d){moveS(+d.e,+d.s)},
+  exOtw(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;const i=e.sets.findIndex(s=>!s.done);moveS(+d.e,i<0?e.sets.length-1:i)}, // zwinięte ćwiczenie: pierwsza niezrobiona seria, a w skończonym ostatnia, do poprawki
   setAdd(d){const w=active(),e=w.ex[+d.e],l=e.sets[e.sets.length-1];if(e.sets.every(s=>s.done))selS={x:e,s:e.sets.length};e.sets.push({w:l?l.w:'',r:l?l.r:'',done:false});put('workouts',w.id);render();nxShow()},
-  setDel(d){const w=active(),e=w.ex[+d.e];e.sets.pop();put('workouts',w.id);render()},
   exCzS(d){$('#xn').value='';$('#xb').hidden=true;exCzU(d.k);$('#xl').innerHTML=exList()}, // albo partia, albo szukanie: tekst zawsze szuka w całej liście
   exAdd(){exE=null;exCz='';sheet('Dodaj ćwiczenie',exPick('Dodaj','exSave'))},
   exQuick(d){$('#xn').value=d.n;d.e!=null?A.exSwapSave(d):A.exSave()},
@@ -1248,7 +1261,7 @@ const A={
   sedzTest(){close();sedzOtw(1)},
   sedzOn(){sedzPrz(1);toast('Sędzia włączony. W treningu: ⋯ przy ćwiczeniu')},
   sedzOff(){sedzPrz(0);toast('Sędzia wyłączony')},
-  exMenu(d){const w=active(),e=w.ex[+d.e];sheet(e.name,`<div class="btns" style="flex-direction:column">${S.settings.sedz&&sedzR(e.name)&&e.sets.some(s=>!s.done)?`<button class="btn sec2" data-a="sedz" data-e="${d.e}">Sędzia (próba): policz serię</button>`:''}<button class="btn sec2" data-a="exMove" data-e="${d.e}" data-n="-1">Przesuń wyżej</button><button class="btn sec2" data-a="exMove" data-e="${d.e}" data-n="1">Przesuń niżej</button><button class="btn sec2" data-a="exSwap" data-e="${d.e}">Zamień na inne</button><button class="btn sec2" data-a="exRest" data-e="${d.e}">Przerwa po serii: ${mmss(restFor(e.name))}</button><button class="btn sec2" data-a="exStep" data-e="${d.e}">Krok ciężaru: ${kg(stepFor(e.name))}\u00a0kg</button><button class="btn sec2" data-a="exHold" data-e="${d.e}">Trzymaj ciężar: ${holdOn(e.name)?'tak':'nie'}</button><button class="btn sec2" data-a="exNote" data-e="${d.e}">${exNote(e.name)?'Zmień notatkę':'Dodaj notatkę'}</button><button class="btn sec2" data-a="exDel" data-e="${d.e}">Usuń z treningu</button></div>`)},
+  exMenu(d){const w=active(),e=w.ex[+d.e];sheet(e.name,`<div class="btns" style="flex-direction:column">${S.settings.sedz&&sedzR(e.name)&&e.sets.some(s=>!s.done)?`<button class="btn sec2" data-a="sedz" data-e="${d.e}">Sędzia (próba): policz serię</button>`:''}<button class="btn sec2" data-a="exSwap" data-e="${d.e}">Zamień na inne</button><button class="btn sec2" data-a="exHold" data-e="${d.e}">Trzymaj ciężar: ${holdOn(e.name)?'tak':'nie'}</button><button class="btn sec2" data-a="exNote" data-e="${d.e}">${exNote(e.name)?'Zmień notatkę':'Dodaj notatkę'}</button><button class="btn sec2" data-a="exRest" data-e="${d.e}">Przerwa po serii: ${mmss(restFor(e.name))}</button><button class="btn sec2" data-a="exStep" data-e="${d.e}">Krok ciężaru: ${kg(stepFor(e.name))}\u00a0kg</button></div>`)},
   exRest(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return close();const c=restFor(e.name),own=(S.settings.rx||{})[nz(e.name)]>0;
     sheet('Przerwa: '+e.name,`<p class="cap" style="padding-left:0">Ile odpoczywać po każdej serii tego ćwiczenia. Zapamiętane na kolejne treningi, a w trakcie przerwy dalej działa +30 s.</p><div class="chips">${[60,90,120,150,180,240,300].map(x=>`<button data-a="exRestSet" data-e="${d.e}" data-n="${x}" aria-pressed="${x===c}">${mmss(x)}</button>`).join('')}</div>${own?`<button class="btn ghost wide" style="margin-top:10px" data-a="exRestSet" data-e="${d.e}" data-n="0">Jak w Ustawieniach (${mmss(restDef(e.name))})</button>`:''}`)},
   exRestSet(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return close();const n=+d.n,m={...(S.settings.rx||{})};
@@ -1261,17 +1274,23 @@ const A={
   exHold(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return close();const k=nz(e.name),m={...(S.settings.hold||{})}; // „Trzymaj ciężar”: kilogramy nie rosną same (settings.hold)
     if(m[k])delete m[k];else m[k]=1;S.settings.hold=m;put('settings','main');
     const msg=retarget(e);put('workouts',w.id);close();render();toast((m[k]?'Trzymasz ciężar: rosną tylko powtórzenia':'Ciężar znowu rośnie sam')+msg)},
-  exMove(d){const w=active(),i=+d.e,j=i+ +d.n;if(j>=0&&j<w.ex.length){[w.ex[i],w.ex[j]]=[w.ex[j],w.ex[i]];put('workouts',w.id)}close();render()},
-  exDel(d){const w=active(),e=w.ex.splice(+d.e,1)[0];put('workouts',w.id);close();render();toast('Usunięto: '+e.name,()=>{w.ex.splice(+d.e,0,e);put('workouts',w.id);render()})},
-  finish(){const w=active(),full=JSON.parse(JSON.stringify(w));w.ex.forEach(e=>e.sets=e.sets.filter(s=>s.done));w.ex=w.ex.filter(e=>e.sets.length);restEnd=0;
-    if(!w.ex.length){del('workouts',w.id);render();return toast('Trening bez serii nie został zapisany',()=>{S.workouts[full.id]=full;put('workouts',full.id);render()})}
+  finish(){const w=active(),full=JSON.parse(JSON.stringify(w)),L=w.ex.some(e=>e.sets.some(s=>s.done))?[]:zPlanu(w);
+    if(L.length)return sheet('Nic nie odhaczone',`<button class="btn wide tr-dop" data-a="zPlanuA">${zPl(L.length)}<small>${zPlC(L)}</small></button><button class="btn ghost wide" data-a="zNic">Nie zapisuj treningu</button>`);
+    A.zapisz(w,full)},
+  zPlanuA(){close();const w=active();if(w)A.zapisz(w,JSON.parse(JSON.stringify(w)),1)},
+  zNic(){close();const w=active();if(w)A.zapisz(w,JSON.parse(JSON.stringify(w)))},
+  zPlanu(d,x){x=x===true;const f=wCaly,w=f&&S.workouts[f.id];if(!w||!w.end)return close();const b=x?new Set:new Set(zPlanu(f).map(q=>q.s)); // od nowa z całego treningu: kolejność serii i ćwiczeń zostaje
+    w.ex=wKol(f.ex.map(e=>({...e,sets:e.sets.filter(s=>s.done||b.has(s)).map(s=>s.done?{...s}:{...s,done:true,p:1})})).filter(e=>e.sets.length));
+    if(!w.ex.length)return A.wUndo();put('workouts',w.id);render();const sh=$('#sheet'),y=sh.scrollTop,un=wUndoFn;wsum(w,un);sh.scrollTop=y;gone();if(!x)drg()},
+  zPlanuX(){A.zPlanu(0,true)},
+  zapisz(w,full,p){wCaly=full;w.ex.forEach(e=>e.sets=e.sets.filter(s=>s.done));w.ex=wKol(w.ex.filter(e=>e.sets.length));restEnd=0;
+    if(!w.ex.length&&!p){del('workouts',w.id);render();return toast('Trening bez serii nie został zapisany',()=>{S.workouts[full.id]=full;put('workouts',full.id);render()})}
     const la=lastSet(w);delete w.keep;w.end=la&&Date.now()-la>36e5?la+12e4:Date.now(); // Zakończ długo po ostatniej serii: czas treningu do niej
-    put('workouts',w.id);render();scrollTo(0,0);wsum(w,()=>{S.workouts[full.id]=full;put('workouts',full.id);close();render()})},
+    put('workouts',w.id);wUndoFn=()=>{S.workouts[full.id]=full;put('workouts',full.id);close();render()};if(p)return A.zPlanu();render();scrollTo(0,0);wsum(w,wUndoFn)},
   wUndo(){const f=wUndoFn;wUndoFn=null;if(f)f()},
-  cancelW(){const w=active();del('workouts',w.id);restEnd=0;render();toast('Trening porzucony',()=>{S.workouts[w.id]=w;put('workouts',w.id);render()})},
   histAll(d){const p=!!d&&d.v==='p';sheet('Historia treningów',`<div class="chips" style="margin:0 0 14px"><button data-a="histAll" data-v="l" aria-pressed="${!p}">Lista</button><button data-a="histAll" data-v="p" aria-pressed="${p}">Okładki</button></div>${p?`<p class="cap" style="padding:0 0 12px">Szlif robi z każdego treningu płytę: okładkę i utwór z Twoich serii, na pamiątkę. Stuknij, żeby posłuchać.</p>${PLY.shelf()}`:TR.historiaAll()}`)},
   grajP(d){PLY.play(d.id,toast);gone()},
-  showW(d){const w=S.workouts[d.id];if(!w)return;if(w.kind)return sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.min}\u00a0min${w.m?' · '+cdist(w):''}</p><div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="delW" data-id="${esc(w.id)}">Usuń</button></div>`);const al=PLY.albumOf(w.id);sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.imp===true||w.imp===1?'przepisane z notatek':[w.end-w.start>6e4&&r((w.end-w.start)/60000)+' min',w.imp&&esc(zA(w.imp))].filter(Boolean).join(' · ')}</p>${al?PLY.tracks(al,1):`<div class="card">${w.ex.map(e=>`<div class="row"><div>${esc(e.name)}<small>${e.sets.map(s=>tg(e.name,num(s.w),esc(s.r))).join(' · ')}</small></div></div>`).join('')}</div>`}<div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="editW" data-id="${esc(w.id)}">Popraw serie</button><button class="btn sec2" data-a="delW" data-id="${esc(w.id)}">Usuń trening</button></div>${al?`<h3 class="fh" style="margin-top:24px">Płyta z tego treningu</h3>${PLY.big(al)}`:''}`)},
+  showW(d){const w=S.workouts[d.id];if(!w)return;if(w.kind)return sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.min}\u00a0min${w.m?' · '+cdist(w):''}</p><div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="delW" data-id="${esc(w.id)}">Usuń</button></div>`);const al=PLY.albumOf(w.id);sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.imp===true||w.imp===1?'przepisane z notatek':[w.end-w.start>6e4&&r((w.end-w.start)/60000)+' min',w.imp&&esc(zA(w.imp)),zPlN(w)&&pl(zPlN(w),'seria','serie','serii')+' z planu'].filter(Boolean).join(' · ')}</p>${al?PLY.tracks(al,1):`<div class="card">${w.ex.map(e=>`<div class="row"><div>${esc(e.name)}<small>${e.sets.map(s=>tg(e.name,num(s.w),esc(s.r))).join(' · ')}</small></div></div>`).join('')}</div>`}<div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="editW" data-id="${esc(w.id)}">Popraw serie</button><button class="btn sec2" data-a="delW" data-id="${esc(w.id)}">Usuń trening</button></div>${al?`<h3 class="fh" style="margin-top:24px">Płyta z tego treningu</h3>${PLY.big(al)}`:''}`)},
   editW(d){const w=S.workouts[d.id];if(!w)return;
     sheet('Popraw: '+w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)}. Przesuń liczbę palcem w bok albo stuknij i wpisz. Zero powtórzeń usuwa serię. Cele na kolejne treningi przeliczą się od poprawionych wyników.</p>`+
       w.ex.map((e,ei)=>`<div class="ex ewx"><h3><span>${esc(e.name)}</span></h3><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>powt.</span><span></span></div>${e.sets.map((s,si)=>`<div class="set"><span>${si+1}</span><input inputmode="decimal" aria-label="${esc(e.name)}, seria ${si+1}: ciężar" value="${esc(String(s.w).replace('.',','))}" data-ew="${ei}:${si}:w"><input inputmode="numeric" aria-label="${esc(e.name)}, seria ${si+1}: powtórzenia" value="${esc(s.r)}" data-ew="${ei}:${si}:r"><span></span>${['w','r'].map(f=>pasN('ew',`data-f="${ei}:${si}:${f}" data-l="Seria ${si+1}, ${esc(short(e.name))}" data-st="${f==='w'?stepFor(e.name):1}"`)).join('')}</div>`).join('')}</div>`).join('')+
@@ -1279,7 +1298,7 @@ const A={
   saveEW(d){const w=S.workouts[d.id];if(!w)return;
     if(wrong([...document.querySelectorAll('[data-ew]')].map(i=>[i,i.getAttribute('aria-label'),i.dataset.ew.endsWith('w')?LIM.kg:LIM.r])))return;
     const old=JSON.parse(JSON.stringify(w));
-    document.querySelectorAll('[data-ew]').forEach(i=>{const[ei,si,f]=i.dataset.ew.split(':'),x=w.ex[+ei]&&w.ex[+ei].sets[+si];if(x)x[f]=i.value.trim().replace(',','.')});
+    document.querySelectorAll('[data-ew]').forEach(i=>{const[ei,si,f]=i.dataset.ew.split(':'),x=w.ex[+ei]&&w.ex[+ei].sets[+si];if(!x)return;const v=i.value.trim().replace(',','.');if(num(v)!==num(x[f]))delete x.p;x[f]=v}); // poprawiona ręką seria przestaje być dopisana z planu
     w.ex.forEach(e=>e.sets=e.sets.filter(x=>num(x.r)>0));w.ex=w.ex.filter(e=>e.sets.length);
     if(!w.ex.length){S.workouts[w.id]=old;return toast('Zostaw choć jedną serię albo usuń cały trening')}
     put('workouts',w.id);close();render();toast('Zapisano zmiany',()=>{S.workouts[old.id]=old;put('workouts',old.id);render()})},
@@ -1422,7 +1441,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
    przez środek, więc w chwycie leży niewidoczny przełącznik i przy kroku przeskakuje na drugą stronę palca. WebKit śledzi go dopiero po ok. 0,2 s dotyku. */
 const SW='switch'in HTMLInputElement.prototype;
 let wd=null;
-const whSw=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'',whIn=(e,s)=>['w','r'].map(f=>{const n=whNb(e,f,s[f]);return`<div class="wh" data-w="${f}" aria-hidden="true"><i>${n[0]}</i><i>${n[1]}</i>${whSw()}</div>`}).join('');
+const whSw=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'',whIn=(e,s)=>['w','r'].map(f=>{const n=whNb(e,f,s[f]);return`<div class="wh" data-w="${f}" aria-hidden="true"><i>${n[0]}</i><i>${n[1]}</i><em>${f==='r'?'powt.':BWX.test(e.name)?'+kg':'kg'}</em>${whSw()}</div>`}).join('');
 const whVal=(o,n)=>whAt(o.b,o.st,n),whSet=o=>{setVal(o.w,o.ei,o.si,o.f,qVal(o.e,o.f,whVal(o,o.n)));whTick(o)};
 const whPx=(run,dy)=>{const a=Math.abs(run);return run*dy<0||a<48?24:a<168?15:9}; // droga palca na krok (px): dwa pierwsze kroki spokojnie, im dalej w jedną stronę, tym gęściej, a cofnięcie znów spokojnie
 const whT=(o,e)=>Array.from(e.changedTouches).find(t=>t.identifier===o.id);
@@ -1486,9 +1505,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='aif'){aiFile=t.files&&t.files[0]||null;const im=$('#aip');if(im){if(im.src)URL.revokeObjectURL(im.src);if(aiFile){im.src=URL.createObjectURL(aiFile);im.hidden=false}else{im.removeAttribute('src');im.hidden=true}}}
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){e.target.blur();if(!zd)A.online()}else if(e.target.id==='code')A.codeGo();else if(e.target.id==='zkq')A.zkDop()}); // cały posiłek jest już rozpoznany: „Szukaj” na klawiaturze tylko ją chowa
-let ptT=null;document.addEventListener('pointerdown',e=>{ptT=e.target},true);
 document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.f)t.dataset.was=t.value; // liczba sprzed pisania
-  if(t.dataset&&t.dataset.f&&t.closest('.set')&&moveS(+t.dataset.e,+t.dataset.s)&&coarse()&&ptT===t)return t.blur(); // stuknięcie w inną serię: najpierw staje się bieżąca, klawiatura po drugim (strzałki nad klawiaturą jej nie chowają)
   if(t.matches&&t.matches('input[inputmode=numeric],input[inputmode=decimal]')){t.select();setTimeout(()=>{if(document.activeElement===t)try{t.select()}catch(_){}},0)}}); // stuknięcie w liczbę zaznacza ją: nowa wartość zastępuje starą bez kasowania
 const inSh=el=>!!el.closest('#sheet'),wDif=v=>{const x=r1(v-lastW());return x?(x>0?'+':'−')+d1(Math.abs(x))+' kg':'bez zmian'};
 const zkX=el=>S.lista[el.dataset.id];

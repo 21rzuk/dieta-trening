@@ -68,8 +68,8 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
 
   // 3. trwa trening: ani odświeżenia, ani paska; po zakończeniu pasek, a „Odśwież” zapisuje wszystko
   {const{c,p}=await open(seed(run()));next=1;const n0=nav;await resume(p);await p.waitForFunction(async v=>{const r=await caches.match('./');return r&&(await r.text()).includes('?v='+v)},NEXT,{timeout:20000});await p.waitForTimeout(1500);
-    ok(nav===n0&&await ver(p)===VER&&await p.locator('#upd').isHidden()&&await p.locator('.set .ok').count()>1,'w trakcie treningu nic się nie odświeża i nie ma paska');
-    await p.locator('.set .ok').nth(1).click();await p.waitForTimeout(200);await p.locator('[data-a=finish]').first().click();await p.waitForTimeout(400);
+    ok(nav===n0&&await ver(p)===VER&&await p.locator('#upd').isHidden()&&await p.locator('.sk').count()>1,'w trakcie treningu nic się nie odświeża i nie ma paska');
+    await p.locator('[data-a=tick]').click();await p.waitForTimeout(200);await p.locator('[data-a=finish]').first().click();await p.waitForTimeout(400);
     const cl=p.locator('#sheet [data-a=close]');if(await cl.count())await cl.first().click();await p.waitForTimeout(200);
     ok(await p.locator('#upd').isVisible()&&nav===n0,'po zakończeniu pasek „Nowa wersja gotowa”');
     await p.locator('#upd [data-a=upNow]').click();await p.waitForTimeout(1500);

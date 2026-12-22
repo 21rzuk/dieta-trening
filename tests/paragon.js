@@ -27,6 +27,14 @@ ${D(-1)} 12:00`;
 /* rdzeń */
 const V=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').match(/const V = '([^']+)'/)[1],imp=f=>import(pathToFileURL(path.join(__dirname,'..',f)).href+'?v='+V);
 const P=await imp('core/paragon.js');
+// słownik nazw z kas wskazuje produkty po nazwie: po zmianie nazwy w bazie wpis przestałby działać po cichu
+const {NAZWY}=await imp('core/paragon-nazwy.js'),{nz}=await imp('core/util.js');
+const LP=fs.readFileSync(path.join(__dirname,'../produkty.txt'),'utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>l.split('|')).filter(a=>a.length>=6).map(a=>({code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:''))}));
+const IX=P.indeks(P.listy({L:LP})),brak=NAZWY.split('\n').map(l=>l.split('|')[0]).filter(n=>!IX.N.has(n));
+ok(!brak.length,'słownik nazw: każdy produkt jest w bazie '+brak.join(', '));
+const traf=n=>{const m=P.dopasuj(n,IX,1)[0];return m?nz(m.f.name):''};
+for(const[n,re]of[['MigdKalif200g',/^migdaly kalifornijskie/],['Limetki szt.',/^limonka/],['Guma Orbit 14g',/^guma do zucia bez cukru/],['Napój Cola Zero 1l',/zero/],['Cebula czerwona luz',/^cebula/]])ok(re.test(traf(n)),'skrót „'+n+'” → '+traf(n));
+ok(P.nieJedzenie('Płyn d/naczyń 1l')&&!P.nieJedzenie('Płynny miód')&&!P.nieJedzenie('Sadzone jajko'),'chemia osobno, miód i jajko zostają');
 ok(P.pozycje(PAR).join('|')==='SerekWiejski200g|JogNaturalny400g|Banany luz|MigdałyŁusk200g|Zorblax Kwiku 90g|Płyn do naczyń 1l','linie: 6 produktów bez rabatu, podatku i płatności');
 const wiersze=PAR.split('\n'),naz=P.pozycje(PAR);
 const osobno=[...wiersze.slice(0,4),...naz,'SUMA PLN','2,99C','6,98C','5,09C','9,99C','4,00B','6,99A','34,04'].join('\n');

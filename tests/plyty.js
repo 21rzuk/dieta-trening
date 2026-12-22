@@ -32,9 +32,10 @@ net=true;await tap('.gpl');await p.waitForSelector('.gpl[aria-label=Zatrzymaj]',
 await p.waitForFunction(()=>parseFloat(document.querySelector('.gp').style.width)>1);ok(true,'pasek utworu idzie');
 await p.click('#sheet [data-a=close]');ok(await p.evaluate(()=>navigator.mediaSession.metadata===null),'zamknięcie arkusza zatrzymuje muzykę');
 // Historia
-await p.waitForFunction(()=>document.querySelectorAll('#v .alb canvas').length===3);ok(await p.locator('#v .alb').count()===4,'w Historii cztery ostatnie, basen bez okładki z serii');
-ok((await p.locator('#v .alb',{hasText:'Basen'}).textContent()).replace(/\u00a0/g,' ').includes('50 min · 1500 m'),'basen: czas i dystans');
-await p.click('[data-a=histAll]');ok(await p.locator('#sheet .alb').count()===13,'wszystkie treningi w pełnej historii');
+ok(await p.locator('#v .hw1').count()===5&&await p.locator('#v .cv').count()===0,'na Treningu zwykła lista pięciu ostatnich, bez okładek');
+ok(/Ławka 90 × 5/.test((await p.locator('#v .hw1').first().textContent()).replace(/\u00a0/g,' '))&&/rekord/i.test(await p.locator('#v .hw1').first().textContent()),'wiersz listy: najważniejszy wynik i rekord');
+ok((await p.locator('#v .hw1',{hasText:'Basen'}).textContent()).replace(/\u00a0/g,' ').includes('50 min · 1500 m'),'basen: czas i dystans');
+await p.click('[data-a=histAll]');ok(await p.locator('#sheet .hw1').count()===13,'pełna historia zaczyna się listą');await p.waitForTimeout(350);await p.click('#sheet [data-a=histAll][data-v=p]');await p.waitForSelector('#sheet .alb canvas');ok(await p.locator('#sheet .alb').count()===13,'wszystkie treningi w pełnej historii');
 await p.locator('#sheet .alb').last().click();await p.waitForSelector('#sheet .lp canvas');
 const t=(await p.locator('#sheet').textContent()).replace(/\u00a0/g,' ');ok(t.includes('Płyta 1')&&t.includes('60 × 5')&&t.includes('8 powt.')&&await p.locator('[data-a=editW]').count()===1,'szczegóły: serie i „Popraw serie” na miejscu');
 await tap('.gpl');await p.waitForSelector('.ses .on',{timeout:30000});ok(true,'gra się seria, która jest podświetlona');

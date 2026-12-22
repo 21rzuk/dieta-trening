@@ -4,6 +4,7 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Progress'],['ustaw','Settings']];
 const WSPOLNE=[
+  {v:'1.30.0',k:'trening',g:'trening',t:'A new Training screen',o:'Your next workout with today\'s weights, progress starting from the main lifts, and a plain workout list.',w:'Workout',b:'It shows up once you finish the current workout'},
   {v:'1.28.0',k:'etykieta',g:'dieta',t:'Your own food from a label photo',o:'Take a photo of the nutrition table, and the calories and macros fill themselves in.',w:'Add › Scan › Label'},
   {v:'1.27.0',k:'historia',g:'ustaw',t:'History from Hevy, Strong and FitNotes',o:'Old workouts from a file, so your goals are based on them right away.',w:'Settings › Data'},
   {v:'1.26.0',k:'liczby',g:'postep',t:'Slide big numbers sideways',o:'Grams, weight, macros and minutes without the keyboard. Tap a number to type it instead.',w:'Progress › Weight, and every big number with − and +'},
@@ -13,7 +14,7 @@ const WSPOLNE=[
   {v:'1.25.2',k:'mail',g:'dieta',t:'Delete or double with one swipe',o:'Swipe a food in the day\'s list: left deletes it, right doubles it.',w:'Diet › the day\'s list',b:'Add something to the day, then swipe it left or right'},
   {v:'1.25.2',k:'jezyk',g:'ustaw',t:'Szlif in English and in Polish',o:'The same app and the same entries.',w:'Settings › About'},
   {v:'1.25.1',k:'uwagi',g:'ustaw',t:'Send feedback',o:'Something broken or annoying? Tell us straight from the app.',w:'Settings › Send feedback'},
-  {v:'1.25.0',k:'plyty',g:'trening',t:'An album after every workout',o:'A cover and a track made from your sets.',w:'Workout › History',b:'Your first album will show up after a workout'},
+  {v:'1.25.0',k:'plyty',g:'trening',t:'An album after every workout',o:'A cover and a track made from your sets.',w:'Training › History › All workouts › Covers',b:'Your first album will show up after a workout'},
   {v:'1.23.2',k:'komplet',g:'trening',t:'The whole exercise at once',o:'The double check mark above the sets logs them all. “Undo” brings back how it was.',w:'During a workout › above the sets'},
 ];
 const nr=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);

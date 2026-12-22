@@ -13,7 +13,7 @@ let A={},N=0;
 // Masa do podciągania to pierwsza zapisana waga, a nie ostatnia: dzięki temu tytuły starych płyt nie zmieniają się po każdym ważeniu.
 const firstBw=()=>{const k=Object.keys(S.days).filter(k=>num(S.days[k].weight)>0).sort()[0];return k?num(S.days[k].weight):0};
 export function count(){const l=albums(Object.values(S.workouts).filter(w=>w.end&&!w.kind),{bw:firstBw(),reset:S.settings.rf||{}});A=Object.fromEntries(l.map(a=>[a.id,a]));return N=l.length}
-export const albumOf=id=>{count();return A[id]||null};
+export const albumOf=(id,bez)=>{if(!bez)count();return A[id]||null};
 
 /* ---------- okładki ---------- */
 let draw=null,loading=null;const done=new Map;

@@ -10,6 +10,7 @@ import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=
 import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz} from '../core/paragon.js?v=1.25.3';
 import {MB,czytajZdjecie,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.25.3';
 import {indeks,posilek,zdanie} from '../core/zdanie.js?v=1.25.3';
+import {lodowka,opis} from '../core/lodowka.js?v=1.25.3';
 import {setTxt} from '../core/plyty.js?v=1.25.3';
 import * as PLY from './albumy.js?v=1.25.3';
 import {drgIn,pas,pasInit} from './pas.js?v=1.25.3';
@@ -122,10 +123,12 @@ function vDieta(){
   const y=day(shift(cur,-1));
   h+=nag()+wCard()+todayCard();
   if(!d.items.length&&y.items.length)h+=`<div class="sec"><button class="btn sec2 wide prz" data-a="copyDay">Cały dzień ${jak(shift(cur,-1))} · ${r(tot(y.items).kcal)} kcal</button></div>`;
+  const lod=cur===today()?lodNow():{L:[]};
   MEALS.forEach((m,mi)=>{
     const it=d.items.filter(i=>i.meal===mi),mt=tot(it);
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${it.length?r(mt.kcal)+' kcal':''}</span></div>`+ // propozycje stoją poza kartą, przerywaną linią: w karcie jest tylko to, co wpisane
       (it.length?'':tpls(mi).map((t,j)=>`<button class="row tpl" data-a="tpl" data-m="${mi}" data-j="${j}"><div><b class="tl">${esc(t.label)}</b>${esc(names(t.it))}</div><b>${r(tot(t.it).kcal)}</b><span class="tpp" aria-hidden="true">${IC.plus}</span></button>`).join(''))+
+      (lod.m===mi?lod.L.map((t,j)=>`<button class="row tpl" data-a="zLod" data-m="${mi}" data-j="${j}"><div><b class="tl">Z lodówki${t.wcel?' · i jesteś w celu':g.p>0?' · '+r(t.p)+' g białka':''}</b>${t.it.map(i=>esc(opis(i))).join(' · ')}</div><b>${r(t.kcal)}</b><span class="tpp" aria-hidden="true">${IC.plus}</span></button>`).join(''):'')+
       `<div class="card">`+grpd(it).map(g=>przes(esc(g[0].id),rowItem(g))).join('')+
       `<button class="row addrow" data-a="add" data-m="${mi}">+ Dodaj</button></div></div>`;
   });
@@ -376,6 +379,9 @@ function tpls(meal){ // [{k, it, label}]: najpierw ostatni skład tego posiłku,
   const l=[...m.values()];if(!l.length)return[];
   const b=l.slice(1).filter(x=>x.n>=2).sort((x,y)=>y.n-x.n)[0];
   return[l[0],...(b?[b]:[])].map(x=>({...x,label:'J'+jak(x.k).slice(1)}))}
+// Propozycje z kupionych rzeczy (core/lodowka.js) stoją tylko przy najbliższym posiłku: jedna, a gdy nie ma „Jak wczoraj”, dwie.
+let lodL={L:[]};
+function lodNow(){if(!kupione().length)return lodL={L:[]};const T=[0,1,2,3].map(m=>tpls(m).map(t=>t.it.map(i=>i.name)));lodL=lodowka({nie:T.flat()});const n=lodL.m<3&&!day(cur).items.some(i=>i.meal===lodL.m)?T[lodL.m].length:0;lodL.L=lodL.L.slice(0,n?1:2);return lodL}
 let swapAlts=[],swapItem=null,parItem=null; // parItem: linia paragonu, dla której szukam produktu ręcznie
 function swapBlock(i){swapAlts=foodAlts(i);
   const n=grpOf(i).length;return`<div class="swap"><label>Zamień na, te same ${n>1?n+' × ':''}${r(i.g)} g</label><div class="chips">${swapAlts.map((a,j)=>`<button data-a="swapTo" data-j="${j}">${esc(short(a.name))}</button>`).join('')}<button class="more" data-a="swapAny">Szukaj innego</button></div></div>`}
@@ -728,6 +734,8 @@ const A={
   tpl(d){const m=+d.m,t=tpls(m)[+d.j];if(!t)return;const dd=day(cur,1),ids=[];
     for(const x of t.it){const id=uid();ids.push(id);dd.items.push({...x,id,meal:m})}put('days',cur);render();
     toast(MEALS[m]+' '+t.label.toLowerCase()+': '+pl(ids.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!ids.includes(i.id));put('days',dd.id);render()})},
+  zLod(d){const t=lodL.L[+d.j],m=lodL.m;if(!t)return;const dd=day(cur,1),n0=dd.items.length;addMeal=m;addItems(t.it);const ids=dd.items.slice(n0).map(i=>i.id);render();gone();
+    toast(MEALS[m]+' z lodówki: '+pl(ids.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!ids.includes(i.id));put('days',dd.id);render()})},
   swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
   swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Zamień: '+short(i.name);const y=$('#sheet [data-a=copyY]');if(y)y.remove();onlyKod()},
   copyY(){const l=day(shift(cur,-1)).items.filter(i=>i.meal===addMeal);if(!l.length)return toast('Poprzedniego dnia nic tu nie było');addItems(l);close();render()},

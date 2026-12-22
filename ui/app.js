@@ -384,7 +384,7 @@ const NWG={
   lista(){tab='dieta';cur=today();render();return'#v [data-a=zak]'},
   lodowka(){tab='dieta';cur=today();render();return'#v [data-a=zLod]'},
   plan(){tab='trening';render();A.zpNew();return'#zpt'},
-  stol(x){nwDod();const q=$('#q');q.value=x.q;q.dispatchEvent(new Event('input',{bubbles:true}));return'#fl [data-a=stol]'}
+  stol(x){nwDod();const q=$('#q');q.value=x.q;q.dispatchEvent(new Event('input',{bubbles:true}));return'#q'} // ramka na polu: wyniki pod nim rysują się drugi raz, gdy wczyta się baza
 };
 function tu(el){const sh=$('#sheet'),w=sh.contains(el),q=el.getBoundingClientRect(); // w arkuszu przewija się sam arkusz: scrollIntoView na iPhonie rusza też stronę pod nim
   if(w){const s=sh.getBoundingClientRect();if(q.top<s.top+60||q.bottom>s.bottom-20)sh.scrollTop+=q.top-s.top-s.height/3}else scrollTo({top:scrollY+q.top-innerHeight/3,behavior:calm()});

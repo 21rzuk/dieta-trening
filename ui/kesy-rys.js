@@ -38,14 +38,14 @@ function czekolada(){const kol=5,rz=3,a=46,x0=65,y0=19,cz=[];
 
 /* ---------- ryba: po zjedzeniu zostają ości ---------- */
 function ryba(){const cz=[{s:p('M104 90C116 46 178 30 224 44C252 52 272 70 288 88C272 108 250 124 222 132C176 146 116 132 104 90Z',W)+p('M108 96C124 130 178 142 222 130C250 122 272 106 287 89C262 108 214 118 176 116C146 115 122 108 108 96Z','url(#ksr)')
-    +p('M168 40C182 20 214 18 236 26C230 34 228 40 232 48C212 38 188 36 168 40Z',J)+p('M178 38L186 26M192 36L200 22M206 37L215 22M219 41L227 26','none',K,2)+p('M176 134C184 150 204 154 218 150C210 144 208 138 210 133Z',J)+p('M188 136L195 147M199 135L206 148','none',K,2)
+    +p('M168 40C182 20 208 16 226 24C224 34 229 42 238 50C214 38 188 36 168 40Z',J)+p('M179 38L186 26M192 36L199 22M205 37L212 22M218 41L222 28','none',K,2)+p('M176 134C182 150 195 155 207 151C205 144 208 137 214 132Z',J)+p('M187 136L192 147M197 135L201 148','none',K,2)
     +p('M136 66q9 7 0 15M156 56q9 7 0 15M156 80q9 7 0 15M176 50q9 7 0 15M176 72q9 7 0 15M176 94q9 7 0 15M197 50q9 7 0 15M197 73q9 7 0 15M197 96q9 7 0 15M218 58q9 7 0 15M218 82q9 7 0 15M238 68q8 6 0 13M238 88q8 6 0 13M136 90q9 7 0 15M256 78q7 5 0 11','none',K,2.2,'stroke-linecap="round"'),o:[98,88],k:0,d:194,w:140,n:12,h:[194,88]}];
   let z='';for(let i=0;i<9;i++){const x=122+i*18,h=34-Math.abs(i-3)*4.4;z+=`M${x} 88Q${x+9} ${f1(88-h*.6)} ${x+4} ${f1(88-h)}M${x} 88Q${x+9} ${f1(88+h*.6)} ${x+4} ${f1(88+h)}`}
   const pod=e(184,96,164,76,C)+e(180,92,164,76,B,M,2.5)+e(180,92,138,60,'none',C,2.5)+p('M100 88H292','none',W,5,'stroke-linecap="round"')+p(z,'none',W,3.6,'stroke-linecap="round"')
     +p('M284 88L320 60Q312 88 320 118Z',J,K,2.5)+p('M294 88L313 72M294 88H313M294 88L313 104','none',K,2)
     +p('M110 90C106 66 84 58 62 72C50 80 44 90 42 96C52 116 86 126 104 112C109 106 111 98 110 90Z',W,K,2.5)+p('M44 96Q58 98 66 93','none',K,2.6,'stroke-linecap="round"')+p('M92 72Q102 90 93 110','none',K,2.6,'stroke-linecap="round"');
-  const oko='<g class="oko">'+c(70,83,5.5,K)+c(71.6,81.4,1.7,W)+'</g><g class="iks">'+p('M64 77l12 12M76 77l-12 12','none',K,3.6,'stroke-linecap="round"')+'</g>';
-  return{pod,cz,nad:oko,tryb:'os',x0:104,x1:286}}
+  const oko=c(70,83,6,K)+c(72,81,2,W),iks=p('M64 77l12 12M76 77l-12 12','none',K,3.6,'stroke-linecap="round"'); // patrzy do pierwszego kęsa
+  return{pod,cz,ruch:t=>t?iks:oko,tryb:'os',x0:104,x1:286}}
 
 /* ---------- szklanka i to, co obok ---------- */
 function szklanka(co){const F={mleko:W,sok:J,cola:S,woda:'#4a4a4a'}[co]||W,cz=[{s:p('M137 18L148 166Q149 170 154 170H206Q211 170 212 166L223 18Z',F)+(co==='mleko'?p('M200 18L193 170H206Q211 170 212 166L223 18Z','url(#ksr)'):okr(co==='woda'?10:20,12,180,100,30,60,1.4,3.6,co==='cola'?W:co==='sok'?M:W)+p('M205 18L197 170H206Q211 170 212 166L223 18Z',co==='cola'?C:co==='sok'?M:'#333')),

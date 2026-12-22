@@ -216,10 +216,12 @@ node tests/liczby.js
 node tests/na-pewno.js light
 node tests/cale-cwiczenie.js light
 node tests/palcem.js light
+node tests/liczba-palcem.js light
 node tests/zdanie.js
 node tests/literowki.js light
 node tests/porcje.js light
 node tests/klawiatura.js
+node tests/duza-czcionka.js light
 node tests/plyty.js light
 node tests/promocje.js
 node tests/aktualizacja.js
@@ -253,7 +255,7 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 `tests/liczby.js` sprawdza, że minus, litery, dwa przecinki i za dużo zer nie wchodzą do zapisu w planie, własnym produkcie, porcji, posiłku ze zdania, serii, „Popraw serie”, celach, przerwie i cardio (komunikat z nazwą pola, przerywana obwódka, poprawna liczba dalej przechodzi). Do tego edytor planu nie gubi ćwiczeń, uszkodzony zapis albo kopia nie zatrzymuje aplikacji (`fixS` w `core/state.js`), „Zapisz” jest widoczne bez przewijania na małym iPhonie (klasa `sbar`), a drugie szybkie stuknięcie w to samo miejsce nic nie robi, gdy pod palec wjechał już inny przycisk (`shut`, `gone` i `fresh` w `ui/app.js`; ten sam przycisk, na przykład plus przy sztukach, liczy każde stuknięcie). Akcja, która usuwa wiersz z listy ponumerowanej w `data-*` albo coś włącza i wyłącza (ptaszek serii, gwiazdka), powinna wołać `gone()`. Testy, które klikają różne przyciski szybciej niż człowiek, biorą `tap` z `tests/stuk.js`.
 
-`tests/klawiatura.js` udaje klawiaturę iPhone'a, która zakrywa dół strony (podmieniony `visualViewport`), i w dwunastu arkuszach z polami, na dużym i małym iPhonie, sprawdza, że pole z kursorem i przycisk zapisu są nad nią, pole szukania nie skacze przy pisaniu, a po schowaniu klawiatury arkusz wraca na miejsce. Prawdziwej klawiatury żaden test nie widzi.
+`tests/klawiatura.js` udaje klawiaturę iPhone'a, która zakrywa dół strony (podmieniony `visualViewport`), i w jedenastu arkuszach z polami, na dużym i małym iPhonie, sprawdza, że pole z kursorem i przycisk zapisu są nad nią, pole szukania nie skacze przy pisaniu, a po schowaniu klawiatury arkusz wraca na miejsce. Prawdziwej klawiatury żaden test nie widzi.
 
 `tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
 
@@ -262,5 +264,9 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/cale-cwiczenie.js` sprawdza podwójny ptaszek nad seriami (reszta serii ćwiczenia jednym stuknięciem, Cofnij, brak liczby, pytanie „na pewno?”, rekord) i ekran, który nie gaśnie w trakcie serii: blokada wygaszania trwa przez przerwę i 3 minuty po niej.
 
 `tests/palcem.js` sprawdza liczby przesuwane palcem w bok (gramy na liście dnia, waga i minuty basenu na Diecie, Cofnij, przewijanie w pionie bez zmiany liczby), cały posiłek jednym zdaniem i „+” przy każdym wyniku szukania. `tests/zdanie.js` sprawdza bez przeglądarki samo rozpoznawanie zdań (95 zdań) i to, że nazwa jednego produktu wpisana w szukanie nie jest brana za posiłek.
+
+`tests/liczba-palcem.js` sprawdza to samo na dużych liczbach z − i + (porcja, waga, cele, minuty i dystans cardio) i w „Popraw serie”: na zwykłym polu leży przezroczysty chwyt (`pasN` w `ui/pas.js`), palec w bok zmienia liczbę, stuknięcie otwiera klawiaturę, przerwany gest oddaje poprzednią wartość. Do tego przerwy i przygotowanie z przycisków oraz listę ćwiczeń w „Dodaj” i „Zamień”. Cała droga dwa razy, drugi raz z udawanym przełącznikiem iPhone'a.
+
+`tests/duza-czcionka.js` podstawia rozmiar czcionki systemowej i sprawdza, że „Większy tekst” z Ustawień iPhone'a powiększa teksty Szlifu (do 135%, `tekst` w `ui/app.js`), a na najmniejszym iPhonie nic się nie ucina i nie nachodzi na siebie. Samego odczytu czcionki systemowej nie widzi żaden test, tylko prawdziwy iPhone.
 
 `tests/progres.js` sprawdza sam silnik progresu na wymyślonych danych, bez przeglądarki: podwójną progresję, odbudowę, powtórkę celu, lżejszy tydzień i powrót po nim, przerwę, podciąganie, rekord liczony od nowa, małe ćwiczenia (ostatni wynik zamiast lżejszego tygodnia, duży skok „ile dasz radę”, „Trzymaj ciężar”), rozgrzewkę oraz 16 tygodni zastoju siły (ciężar nie może zjeżdżać w dół tydzień po tygodniu).

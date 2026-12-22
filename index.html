@@ -36,7 +36,7 @@
 /* --sx: iOS 27 rozmywa w aplikacji z ekranu początkowego pas ok. 36 px pod paskiem stanu, więc nagłówki i arkusze zaczynają się niżej (bez wcięcia na górze: 0) */
 @media(prefers-color-scheme:dark){:root{--bg:#0b0b0b;--card:#161616;--ink:#f3f3f3;--mut:#9d9d9d;--line:#2f2f2f;--edge:#f3f3f3}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:var(--tx,100%)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:#000;z-index:8}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -103,7 +103,7 @@ label{display:block;font:700 13px var(--cond);color:var(--mut);margin:12px 0 5px
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chips button{min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);font-size:14px;font-weight:600}
+.chips button{min-width:44px;min-height:44px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);font-size:14px;font-weight:600}
 /* trening */
 .ex{margin:16px 16px 0;background:var(--card);border:2px solid var(--edge);border-radius:4px;box-shadow:var(--sh);padding:12px 12px 8px}
 .ex h3{font:400 21px/1.1 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;display:flex;gap:8px;align-items:center}
@@ -340,6 +340,9 @@ pas-n.gr{flex:none;position:relative;overflow:hidden;display:flex;align-items:ba
 .ses span{padding:1px 3px;margin-left:-3px}.ses span+span{margin-left:6px}.ses .on{background:var(--ink);color:var(--card)}
 .lp.new .cv{animation:lpn .45s cubic-bezier(.2,.9,.3,1)}@keyframes lpn{from{transform:translateY(40px) rotate(-3deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.lp.new .cv{animation:none}}
+/* „Większy tekst” z Ustawień iPhone'a (ui/app.js, tekst): --tx do 135% i klasa duzy. Rosną zwykłe teksty; nagłówki i liczby w stałych polach są duże i tak, więc zostają */
+h1,h2,svg,.ring,.wh,.set>input,.nbv,.pas{-webkit-text-size-adjust:100%}.bar h1 small,.nbv i{-webkit-text-size-adjust:var(--tx,100%)}
+.duzy .mac>div>div,.duzy .mac>div:last-child{flex-wrap:wrap;gap:0 8px}.duzy .nbv i{font-size:13px}
 </style>
 </head>
 <body>

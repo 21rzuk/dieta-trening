@@ -1864,7 +1864,8 @@
   "Zapisano. Bez celu kalorii, dziennik i trening działają normalnie": "Saved. No calorie goal, the diary and training work as usual",
   "cel (np. schudnąć)": "goal (e.g. lose fat)",
   "Policz cel kalorii": "Work out a calorie goal",
-  "Na początek dobrze jest między {0} a {1}.": "To start with, anywhere from {0} to {1} is good."
+  "Na początek dobrze jest między {0} a {1}.": "To start with, anywhere from {0} to {1} is good.",
+  "Przesuń liczbę palcem w bok albo stuknij i wpisz.": "Slide the number sideways, or tap and type."
  },
  "bez": [
   "Good Lood",
@@ -2987,7 +2988,9 @@
   "#obs",
   "#obz",
   "data-demo=\"1\"",
-  "age"
+  "age",
+  "fit.pas",
+  ".zpr"
  ],
  "porcje": {
   "szklanka": "cup",

@@ -50,8 +50,11 @@ ok((await sheet()).includes('Płeć, tylko do wzoru')&&!(await sheet()).includes
 await shot('60b-cel');
 await tap('[data-a=calcSave]');await p.waitForTimeout(100);ok((await tos(p)).includes('Podaj jeszcze: cel (np. schudnąć), płeć, wiek, wagę'),'„Zapisz” bez odpowiedzi mówi, czego brakuje');
 await tap(wyb(p,'goal','red'));await tap(wyb(p,'sex','M'));await tap(wyb(p,'age','30'));await p.waitForTimeout(80);
-const sz=await p.getAttribute('#obw','placeholder');
+const sz=await p.getAttribute('#obw','placeholder'),pod=()=>p.locator('#sheet .zpr').count(),po0=await pod();
 await tap('[data-a=nstep][data-t=obw][data-n="1"]');const w80=await p.inputValue('#obw');await tap('[data-a=nstep][data-t=obw][data-n="1"]');ok(sz==='80'&&w80==='80,5'&&(await p.inputValue('#obw'))==='81',`waga: na szaro zwykła dla płci (${sz}), od niej idzie 0,5 kg`);
+ok(po0===1&&await pod()===1,'pod wagą jedno zdanie o przesuwaniu, dopóki nikt nie przesunął ani nie stuknął liczby');
+await p.evaluate(()=>{const e=document.querySelector('pas-n[data-t=obw]'),r=e.getBoundingClientRect(),y=r.top+r.height/2,t=x=>new Touch({identifier:7,target:e,clientX:x,clientY:y}),f=(n,x)=>e.dispatchEvent(new TouchEvent(n,{bubbles:true,cancelable:true,touches:n==='touchend'?[]:[t(x)],changedTouches:[t(x)]}));f('touchstart',r.left+20);for(let i=1;i<8;i++)f('touchmove',r.left+20+i*8);f('touchend',r.left+76)});
+ok(await pod()===0&&await p.evaluate(()=>localStorage['fit.pas'])==='1','po pierwszym przesunięciu zdanie znika na zawsze');
 await p.fill('#obw','77,1');await p.waitForTimeout(100);
 const w1=await wzor(p,{goal:'red',sex:'M',by:Y-37,act:'troche',tr:0},77.1),t2=await sheet();
 ok(+(await p.inputValue('#sk'))===w1.kcal&&t2.includes(`Na początek dobrze jest między ${w1.pocz[0]} a ${w1.pocz[1]}. Białko ${w1.p[0]}–${w1.p[1]} g.`),`wynik od razu, bez „Dalej”: ${w1.kcal} kcal, na początek ${w1.pocz.join('–')}`);

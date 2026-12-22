@@ -57,6 +57,10 @@ const LATKI = {
     ["(w.imp==='Strong'?'ze ':'z ')", "'from '"],
     ["/^(Dziś|Wczoraj)$/", "/^(Today|Yesterday)$/"],
     ["'bit11.mp3?v=1'", "'" + PRE + "bit11.mp3?v=1'"]],
+  'ui/trening.js': [
+    ["(w.imp==='Strong'?'ze ':'z ')", "'from '"],
+    ['data-a="zpNew">Nowy plan', 'data-a="editR">Nowy plan'],
+    ["const boj=", "import {plEx} from '../core/jezyk.js?v=" + VER + "';\nconst boj="], ["BOJE.findIndex(re=>re.test(n))", "BOJE.findIndex(re=>re.test(plEx(n)))"]],
   'ui/okladki.js': [
     ["const url = f => new URL('../fonts/'", "import {wz} from '../core/jezyk.js?v=" + VER + "';\nconst url = f => new URL('../" + PRE + "fonts/'"],
     ["/^Podciąganie/.test(a.sub", "/^Pull-up/.test(a.sub"]],
@@ -65,7 +69,7 @@ const LATKI = {
   'ui/app.js': [
     // plan z tekstu zna tylko polskie nazwy ćwiczeń: „Nowy plan” od razu otwiera edytor
     [/import \{planZ\}[^\n]*\n/, ''],
-    ['data-a="zpNew">Nowy plan', 'data-a="editR">Nowy plan'],
+    ['data-a="zpNew"><div>Powiedz albo wklej swój plan<small>jedno zdanie albo całe notatki</small>', 'data-a="editR"><div>Ułóż ręcznie<small>ćwiczenia, serie i powtórzenia</small>'],
     [/\/\* -+ plan z tekstu -+[\s\S]*?(?=\/\* -+ historia z innej aplikacji -+)/, ''],
     ["WDL[x.d].toLowerCase()", "WDL[x.d]"],
     [/  \/\/ tylko po polsku \(POLSKIE[\s\S]*?(?=\};\nfunction tu)/, ''],

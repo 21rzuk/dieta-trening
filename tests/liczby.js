@@ -37,11 +37,11 @@ const refuses=async(a,sel,vals,save,name)=>{const out=[];for(const v of vals){co
 const T=[];const test=f=>T.push(f);
 
 test(async()=>{const a=await open(),p=a.p;await a.go('trening'); // edytor planu
-  await a.tap('[data-a=zpNew]');await a.tap('#zpl [data-a=editR]');await a.set('#en0','Przysiad');await a.tap('[data-a=edAdd]');await a.tap('[data-a=edAdd]');await a.set('#en2','Martwy ciąg');await a.tap('[data-a=saveR]');
+  await a.tap('[data-a=trPlus]');await a.tap('[data-a=zpNew]');await a.tap('#zpl [data-a=editR]');await a.set('#en0','Przysiad');await a.tap('[data-a=edAdd]');await a.tap('[data-a=edAdd]');await a.set('#en2','Martwy ciąg');await a.tap('[data-a=saveR]');
   ok(await a.toast()==='Podaj nazwę planu'&&await p.inputValue('#en2')==='Martwy ciąg','nowy plan bez nazwy: prośba o nazwę, wiersze zostają');
   await a.set('#rn','Test');await a.tap('[data-a=saveR]');let r=Object.values((await a.S()).routines).find(x=>x.name==='Test');
   ok(r&&r.ex.map(e=>e.name).join()==='Przysiad,Martwy ciąg','po dopisaniu nazwy zapisują się oba ćwiczenia, a pusty wiersz odpada');
-  await a.tap('[data-a=zpNew]');await a.tap('#zpl [data-a=editR]');await a.set('#rn','Drugi');await a.tap('[data-a=edDel]');await a.tap('[data-a=saveR]');ok(await a.toast()==='Dodaj choć jedno ćwiczenie','plan bez ćwiczeń: prośba o ćwiczenie');
+  await a.tap('[data-a=trPlus]');await a.tap('[data-a=zpNew]');await a.tap('#zpl [data-a=editR]');await a.set('#rn','Drugi');await a.tap('[data-a=edDel]');await a.tap('[data-a=saveR]');ok(await a.toast()==='Dodaj choć jedno ćwiczenie','plan bez ćwiczeń: prośba o ćwiczenie');
   await a.tap('[data-a=edAdd]');ok(await p.locator('#en0').count()===1&&await p.inputValue('#rn')==='Drugi','„+ Ćwiczenie” dalej działa, nazwa zostaje');await a.set('#en0','Plank');
   const x=[...await refuses(a,'#es0',['99999','-3','abc'],'[data-a=saveR]','serie w „Plank”'),...(await a.set('#es0','3'),await refuses(a,'#er0',['99999','-5','8-900'],'[data-a=saveR]','powtórzenia w „Plank”'))];ok(!x.length,'plan: niemożliwe serie i powtórzenia nie przechodzą '+x);
   await a.set('#er0','8-12');await a.tap('[data-a=saveR]');r=Object.values((await a.S()).routines).find(x=>x.name==='Drugi');ok(r&&r.ex[0].sets===3&&r.ex[0].reps==='8-12'&&await a.shut(),'po poprawieniu plan się zapisuje');await a.ctx.close()});

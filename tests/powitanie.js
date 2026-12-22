@@ -78,7 +78,7 @@ ok(JSON.stringify(s1.settings.prof)===JSON.stringify({goal:'red',sex:'M',act:'tr
 ok(s1.days[td]&&s1.days[td].weight===77.1,'waga 77,1 kg zapisana na dziś');
 await tap('[data-a=obPack][data-i="0"]');await p.waitForTimeout(300);
 ok(!(await open())&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'po wyborze planu ekran znika, zastrzeżenie zapamiętane');
-ok(await p.locator('[data-a=start][data-id]').count()===4,'po wyborze planu widać Trening z 4 treningami planu');
+ok(await p.locator('.plb [data-a=trSel]:not([data-id=cardio])').count()===4&&await p.locator('[data-a=start][data-id]').count()===1,'po wyborze planu widać Trening z 4 treningami planu');
 const s2=await st();const rs=Object.values(s2.routines);
 ok(rs.length===4&&rs.every(x=>x.c===td),'4 treningi planu z datą dodania');
 ok(!nbs(await p.locator('body').textContent()).includes('do nadrobienia'),'świeży plan bez „do nadrobienia”');
@@ -172,7 +172,7 @@ await ctx.close()}
 await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
 await tap('[data-a=obStart]');await tap('[data-a=obPlan]');await p.waitForTimeout(150);ok((await title())==='wybierz plan','„Nie liczę kalorii” prowadzi od razu do planu');
 await tap('[data-a=obPack][data-i="0"]');await p.waitForTimeout(300);
-const rw=n=>p.locator('.row',{has:p.locator('[data-a=start]'),hasText:n}).first().textContent();
+const rw=n=>p.locator('.plb button',{hasText:n}).textContent();
 ok(!(await rw('Push')).includes('do nadrobienia')&&!(await rw('Pull')).includes('do nadrobienia'),'środa, plan dodany dziś: poniedziałek i wtorek nie są „do nadrobienia”');
 await p.locator('[data-t=dieta]').click();ok(await p.locator('.row',{hasText:'Do nadrobienia'}).count()===0,'Dieta: bez karty „Do nadrobienia”');
 await ctx.clock.setFixedTime(new Date(2026,11,23,10,0,0));await p.reload();await p.waitForTimeout(700);

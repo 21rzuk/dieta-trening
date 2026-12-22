@@ -1,0 +1,98 @@
+/* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
+   progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
+   Plan w pasku na górze: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
+import {S,wsorted} from '../core/state.js?v=1.31.0';
+import {dshort,e1,monday,pd,pl,r,same,today} from '../core/util.js?v=1.31.0';
+import {BAR,MAIN,NOBAR,PLATES,WD,WDG,WDL,cHabit,cardios,cdist,doneWk,goalTxt,kg,missed,nextT,plan12,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.31.0';
+import {label,setTxt} from '../core/plyty.js?v=1.31.0';
+import {albumOf,count} from './albumy.js?v=1.31.0';
+import {pas} from './pas.js?v=1.31.0';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
+// nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
+export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
+const GO='<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>',PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
+
+/* ---------- który trening ---------- */
+const wk=x=>x.d==null?9:(x.d+6)%7;
+export const plany=()=>Object.values(S.routines).sort((x,y)=>wk(x)-wk(y)||(x.o||0)-(y.o||0));
+export function domyslny(rs=plany()){ // dzisiejszy plan, dzisiejszy basen, w wolny dzień zaległy, a potem najbliższy; plany bez dni idą po kolei
+  const t=today(),now=new Date().getDay(),ws=Object.values(S.workouts).filter(w=>w.end&&w.date===t),ch=cHabit();
+  const dz=rs.find(x=>x.d===now&&!ws.some(w=>same(w.name,x.name)));if(dz)return dz.id;
+  if(!rs.some(x=>x.d===now)&&!ws.length){if(ch&&ch.d===now)return'cardio';const m=missed()[0];if(m)return m.id}
+  const nx=rs.filter(x=>x.d!=null).sort((a,b)=>((a.d-now+6)%7)-((b.d-now+6)%7)||(a.o||0)-(b.o||0))[0];if(nx)return nx.id;
+  const i=(w=>w?rs.findIndex(x=>same(x.name,w.name)):-1)(wsorted().find(w=>w.end&&!w.kind&&rs.some(x=>same(x.name,w.name))));
+  return rs.length?rs[(i+1)%rs.length].id:null}
+
+/* ---------- sztanga z boku: krążki na dziś ---------- */
+const TAL={25:[78,13],20:[78,11],15:[66,9],10:[54,8],5:[42,7],2.5:[32,5],1.25:[25,4]};
+export function sztanga(w){ // gryf 20 kg, krążki od największego; wjeżdżają po kolei
+  let x=(w-20)/2;const L=[];for(const p of PLATES)while(x>=p-1e-9){L.push(p);x-=p}
+  const sum=L.reduce((s,p)=>s+TAL[p][1]+2,0),k=Math.min(1.5,74/(sum||1));let o=84,g='';
+  L.forEach((p,i)=>{const[h,b]=TAL[p],q=b*k;g+=`<g class="tal" style="--i:${i}"><rect x="${(170+o).toFixed(1)}" y="${42-h/2}" width="${q.toFixed(1)}" height="${h}" rx="1.5"/></g><g class="tal l" style="--i:${i}"><rect x="${(170-o-q).toFixed(1)}" y="${42-h/2}" width="${q.toFixed(1)}" height="${h}" rx="1.5"/></g>`;o+=q+2*k});
+  return`<svg class="szg" viewBox="0 0 340 84" aria-hidden="true"><path d="M2 39h78v6H2zM260 39h78v6h-78zM80 40.5h180v3H80zM78 33h4v18h-4zM258 33h4v18h-4z"/>${g}</svg>`}
+
+/* ---------- plakat ---------- */
+const roz=(n,t)=>{const L=t.L,d=t.w-L.w; // zmiana względem ostatniego razu, krótko
+  if(t.why==='przerwa')return'lighter after a break';if(t.why==='lzej')return'lighter week';
+  if(d>1e-6)return'+'+nb(kg(d)+' kg');if(d<-1e-6)return'−'+nb(kg(-d)+' kg');
+  return t.r>L.r?'+'+nb((t.r-L.r)+' reps'):t.r<L.r?'−'+nb((L.r-t.r)+' reps'):'same as last time'};
+const ser=n=>pl(n,'set','sets','sets'),cw=n=>pl(n,'exercise','exercises','exercises');
+const tasma=(x,now)=>{const zr=doneWk(x.name);return x.d===now&&!zr?'Today':zr?'Done this week':missed().some(m=>m.id===x.id)?'Missed on '+WDG[x.d]:x.d!=null?((x.d-now+7)%7===1?'Tomorrow':WDL[x.d]):'Next in line'};
+function plakat(x,now,sel){
+  const E=x.ex.map(e=>{const{lo,hi}=range(e.reps);return{...e,t:hi>0?nextT(e.name,lo,hi):null}}),b=E.find(e=>e.t&&e.t.w>=20&&BAR.test(e.name)&&!NOBAR.test(e.name));
+  const wiersz=e=>{const t=e.t,s=pl(+e.sets||1,'set','sets','sets');
+    return t?`<button class="plr" data-a="prog" data-n="${esc(e.name)}"><span>${esc(label(e.name))}<small>${s} · ${t.why==='nowy'?'new weight, as many as you can':roz(e.name,t)}</small></span><b>${tgso(e.name,t)}</b></button>`
+      :`<div class="plr"><span>${esc(label(e.name))}<small>first time</small></span><b class="n">${esc(goalTxt(e.sets,e.reps))}</b></div>`};
+  return`<div class="plk"><p class="plt"><i>${tasma(x,now)}</i><span>${cw(x.ex.length)} · ${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12||slowo(x.name)>10?'dl':''}">${lam(x.name)}</h2>`+
+    (b?`<div class="szb">${sztanga(b.t.w)}<p>${esc(label(b.name))} <b>${nb(kg(b.t.w)+' kg')}</b>${b.t.w>20?' · per side '+nb(kg((b.t.w-20)/2)+' kg'):''}</p></div>`:'')+
+    `<div class="pls"><button class="btn" data-a="start" data-id="${esc(x.id)}">Start</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Edit plan ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div><div class="pll">${E.map(wiersz).join('')}</div></div>`}
+function plakatC(now,min){ // basen albo inne cardio: minuty palcem i jeden zapis
+  const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0],n=ch?ch.name:l?l.name:'Swimming',tu=cardios().some(w=>w.date===today());
+  return`<div class="plk"><p class="plt"><i>${tu?'Done today':ch&&ch.d===now?'Today':ch?WDL[ch.d]:'Cardio'}</i><span>${l?'recent '+dshort(l.date)+', '+l.min+'\u00a0min'+(l.m?', '+cdist(l):''):'log it afterwards'}</span></p><h2>${esc(n)}</h2>`+
+    `<div class="pls row qa it">${pas('min',min(n),'min')}<button class="btn" data-a="cQuick" data-n="${esc(n)}">Save</button></div><button class="plw" data-a="cardio" data-n="${esc(n)}">Distance, another day or other cardio</button></div>`}
+export function gora(sel,min,gear){ // czarny pas: tytuł, pasek planów i plakat wybranego treningu
+  const rs=plany(),now=new Date().getDay(),ms=new Set(missed().map(x=>x.id)),ch=cHabit(),cd=cardios(),ct=cd.some(w=>w.date===today());
+  if(sel!=='cardio'&&!rs.some(x=>x.id===sel))sel=domyslny(rs);
+  const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id}" class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${esc(n)}${done?'<span class="vh">, done this week</span>':miss?'<span class="vh">, missed</span>':''}</button>`;
+  const T=rs.map(x=>({w:wk(x),h:tab(x.id,x.d===now?'Today':x.d!=null?WD[x.d]:'Plan',x.name,doneWk(x.name),ms.has(x.id))}));
+  if(rs.length||cd.length)T.push({w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d===now?'Today':WD[ch.d]:'Cardio',ch?ch.name:'Swimming',ch?doneC():ct,false)});
+  const x=rs.find(x=>x.id===sel);
+  return`<div class="band tr"><div class="bar"><h1 style="text-align:left;padding-left:4px">Workout</h1>${gear}</div>`+
+    (T.length?`<div class="plb">${T.sort((a,b)=>a.w-b.w).map(t=>t.h).join('')}<button data-a="trPlus" class="pl1" aria-label="Add a plan">${PLUS}</button></div>`:'')+
+    (x?plakat(x,now):sel==='cardio'?plakatC(now,min):`<div class="plk"><h2 class="dl">What's today?</h2><p class="plo">Build your own plan or take a ready-made one. Szlif works out the weights for every next time.</p><div class="pls"><button class="btn" data-a="editR">New plan</button><button class="btn b2" data-a="presets">Ready-made plans</button></div></div>`)+
+    `<div class="plf"><button class="plw" data-a="start">No plan</button>${sel==='cardio'?'':'<button class="plw" data-a="cardio">Swimming or cardio</button>'}</div></div>`}
+const doneC=()=>cardios().some(w=>w.date>=monday());
+
+/* ---------- progres: najpierw główne boje ---------- */
+const BOJE=[/sztangi na ławce/i,/Przysiad ze/i,/^Martwy ciąg$/i,/OHP|żołniersk/i,/Podciąganie na drążku/i,/Wiosłowanie sztangą/i,/rumuński/i,/skosie/i];
+import {plEx} from '../core/jezyk.js?v=1.31.0';
+const boj=n=>{const i=BOJE.findIndex(re=>re.test(plEx(n)));return i<0?MAIN.test(n)?BOJE.length:99:i};
+const lista=()=>routineEx().map((e,i)=>({...e,i,b:boj(e.name),p:e.hi>0?plan12(e.name,e.lo,e.hi):null})).filter(e=>e.p).sort((a,b)=>a.b-b.b||a.i-b.i);
+function pasek(e){ // wypełnione: ostatni wynik, kreskowane: 12 tygodni, kreska: rekord (wszystko jako szacowany maks)
+  const p=e.p,z=p.out[11],o=p.o,rec=p.rec,cur=p.L.rec,cel=z.w+o>0?e1(z.w+o,Math.max(1,z.r)):0;if(!(rec>0&&cur>0))return{b:'',t:''};
+  const mx=Math.max(rec,cel,cur),pr=x=>(x/mx*100).toFixed(1)+'%',ile=Math.min(100,Math.floor(cur/rec*100+1e-6));
+  return{b:`<i class="pgb" aria-hidden="true">${cel>cur?`<s style="width:${pr(cel)}"></s>`:''}<u style="width:${pr(Math.min(cur,mx))}"></u><em style="left:${pr(Math.min(rec,mx))}"></em></i>`,t:ile>=100?'best result':ile+'% of your record'}}
+const wierszP=e=>{const p=e.p,q=pasek(e);return`<button class="row pg" data-a="prog" data-n="${esc(e.name)}"><div><span class="pnz">${esc(label(e.name))}${q.t?`<small>${q.t}</small>`:''}</span><span class="pgl"><b>${tgs(e.name,p.L.w,p.L.r)}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><b class="now">${tgso(e.name,p.out[11])}</b></span>${q.b}</div></button>`};
+export function progres(){const L=lista();if(!L.length)return'';
+  const g=L.filter(e=>e.b<99),W=(g.length>2?g:L).slice(0,5);
+  return`<div class="sec"><div class="sh"><h2>Progress</h2><span>last time and in 12 weeks</span></div><div class="card">${W.map(wierszP).join('')}${L.length>W.length?`<button class="row addrow" data-a="progAll">All exercises (${L.length})</button>`:''}</div></div>`}
+export function progresAll(){const L=lista(),g=L.filter(e=>e.b<99),d=L.filter(e=>e.b===99),k=(t,l)=>l.length?`<h3 class="fh">${t}</h3><div class="card">${l.map(wierszP).join('')}</div>`:'';
+  return`<p class="cap" style="padding-left:0">The solid bar is your last result, the hatched part is the 12-week goal, and the vertical line is your record.</p>`+k('Main lifts',g)+k('Others',d)}
+
+/* ---------- historia: lista ---------- */
+const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const zrodlo=w=>w.imp?typeof w.imp==='string'?'from '+w.imp:'from notes':'';
+function wierszH(w){
+  const d=pd(w.date),data=`<span class="hd"><b>${d.getDate()}</b>${MS[d.getMonth()]}</span>`,at=`class="row hw1" data-a="showW" data-id="${esc(w.id)}"`;
+  if(w.kind)return`<button ${at}>${data}<div><strong>${esc(w.name)}</strong><small>${w.min}\u00a0min${w.m?' · '+cdist(w):''}</small></div>${GO}</button>`;
+  const a=albumOf1(w.id),n=w.ex.reduce((n,e)=>n+e.sets.length,0),T=a?[a.tracks[a.lead],...a.tracks.filter((t,i)=>i!==a.lead&&(t.rec||i<3))].filter(Boolean).slice(0,2):[],rec=a?a.rec:0;
+  const min=!w.imp||typeof w.imp==='string'?r((w.end-w.start)/6e4):0;
+  return`<button ${at}>${data}<div><strong>${esc(w.name)}${rec?` <b class="okc">${rec>1?pl(rec,'record','records','records'):'Record'}</b>`:''}</strong>${T.length?`<span class="hx">${T.map(t=>esc(label(t.name))+' '+nb(esc(setTxt(t.name,t.top.w,t.top.r)))).join(', ')}</span>`:''}<small>${[ser(n),min>1&&min+'\u00a0min',esc(zrodlo(w))].filter(Boolean).join(' · ')}</small></div>${GO}</button>`}
+let A1=null;const albumOf1=id=>A1?A1(id):albumOf(id);
+const zPlyt=f=>{count();A1=id=>albumOf(id,1);try{return f()}finally{A1=null}}; // płyty liczą się raz na całą listę
+export function historia(){return zPlyt(()=>{const L=wsorted().filter(w=>w.end);
+  return`<div class="sec"><div class="sh"><h2>History</h2><span>${L.length?pl(L.length,'workout','workouts','workouts'):''}</span></div>`+(L.length?`<div class="card">${L.slice(0,5).map(wierszH).join('')}<button class="row addrow" data-a="histAll">All workouts (${L.length})</button></div>`
+    :`<div class="card"><div class="empty">Finished workouts show up here: what you did, how much, and where you set a record.</div><button class="row" data-a="hsNew"><div>I have history in another app<small>Hevy, Strong or FitNotes</small></div>${GO}</button></div>`)+`</div>`})}
+const MIES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+export function historiaAll(){return zPlyt(()=>{const g={};for(const w of wsorted())if(w.end)(g[w.date.slice(0,7)]??=[]).push(w);
+  return Object.entries(g).map(([k,l])=>`<h3 class="fh">${MIES[+k.slice(5)-1]} ${k.slice(0,4)}</h3><div class="card">${l.map(wierszH).join('')}</div>`).join('')})}

@@ -1863,7 +1863,8 @@
   "Płeć, tylko do wzoru": "Sex, for the formula only",
   "Podaj jeszcze:": "Still needed:",
   "Zapisano. Bez celu kalorii, dziennik i trening działają normalnie": "Saved. No calorie goal, the diary and training work as usual",
-  "{0}Zapisz {1}": "{0}Log {1}"
+  "{0}Zapisz {1}": "{0}Log {1}",
+  "cel (np. schudnąć)": "goal (e.g. lose fat)"
  },
  "bez": [
   "Good Lood",
@@ -2986,7 +2987,8 @@
   "#obs",
   "#obz",
   "data-demo=\"1\"",
-  "class=\"z0\""
+  "class=\"z0\"",
+  "age"
  ],
  "porcje": {
   "szklanka": "cup",

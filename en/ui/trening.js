@@ -1,13 +1,13 @@
 /* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
-import {S,wsorted} from '../core/state.js?v=1.37.0';
-import {dshort,e1,monday,nz,pd,pl,r,same,today} from '../core/util.js?v=1.37.0';
-import {BAR,MAIN,NOBAR,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,doneWk,goalTxt,kg,missed,nextT,plan12,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.37.0';
-import {label,setTxt} from '../core/plyty.js?v=1.37.0';
-import {albumOf,count} from './albumy.js?v=1.37.0';
-import {pas} from './pas.js?v=1.37.0';
-import {klocek} from './klocki.js?v=1.37.0';
+import {S,wsorted} from '../core/state.js?v=1.38.0';
+import {dshort,e1,monday,nz,pd,pl,r,same,today} from '../core/util.js?v=1.38.0';
+import {BAR,MAIN,NOBAR,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,doneWk,goalTxt,kg,missed,nextT,plan12,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.38.0';
+import {label,setTxt} from '../core/plyty.js?v=1.38.0';
+import {albumOf,count} from './albumy.js?v=1.38.0';
+import {pas} from './pas.js?v=1.38.0';
+import {klocek} from './klocki.js?v=1.38.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
@@ -70,7 +70,7 @@ const doneC=()=>cardios().some(w=>w.date>=monday());
 
 /* ---------- progres: najpierw główne boje ---------- */
 const BOJE=[/sztangi na ławce/i,/Przysiad ze/i,/^Martwy ciąg$/i,/OHP|żołniersk/i,/Podciąganie na drążku/i,/Wiosłowanie sztangą/i,/rumuński/i,/skosie/i];
-import {plEx} from '../core/jezyk.js?v=1.37.0';
+import {plEx} from '../core/jezyk.js?v=1.38.0';
 const boj=n=>{const i=BOJE.findIndex(re=>re.test(plEx(n)));return i<0?MAIN.test(n)?BOJE.length:99:i};
 const lista=()=>routineEx().map((e,i)=>({...e,i,b:boj(e.name),p:e.hi>0?plan12(e.name,e.lo,e.hi):null})).filter(e=>e.p).sort((a,b)=>a.b-b.b||a.i-b.i);
 function pasek(e){ // wypełnione: ostatni wynik, kreskowane: 12 tygodni, kreska: rekord (wszystko jako szacowany maks)

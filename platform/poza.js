@@ -1,6 +1,6 @@
 /* Model Pose z MediaPipe (Apache 2.0): z obrazu podaje 33 punkty ciała, w całości w urządzeniu. Obraz nigdzie nie jest wysyłany ani zapisywany.
    Pliki (15 MB) pobierają się przy pierwszym użyciu, potem są w pamięci i działają bez internetu.
-   przygotuj(postep) oddaje {widzi(płótno)} → {landmarks, worldLandmarks}. Błąd z siec:1 to przerwane pobieranie, inny: urządzenie nie daje rady. */
+   przygotuj(postep) oddaje {widzi(płótno, sekunda filmu albo nic)} → {landmarks, worldLandmarks}. Błąd z siec:1 to przerwane pobieranie, inny: urządzenie nie daje rady. */
 const PV='p1',VP=new URL('../vendor/poza/',import.meta.url).href,url=n=>VP+n+'?v='+PV; // zmień PV po podmianie plików w vendor/poza
 const PLIKI=[[url('vision_bundle.js'),137735],[url('vision_wasm_internal.js'),204284],[url('vision_wasm_internal.wasm'),9574032],[url('poza-lite.task'),5777746]],Z=PLIKI.reduce((a,p)=>a+p[1],0);
 export const MB=Math.round(Z/1048576);
@@ -27,7 +27,20 @@ export function przygotuj(postep){
     try{L=await m.PoseLandmarker.createFromOptions({wasmLoaderPath:PLIKI[1][0],wasmBinaryPath:w},{baseOptions:{modelAssetBuffer:model,delegate:'CPU'},runningMode:'VIDEO',numPoses:1,
       canvas:document.createElement('canvas'),minPoseDetectionConfidence:.5,minTrackingConfidence:.5})} // zwykłe płótno, bo w Safari OffscreenCanvas nie ma WebGL
     finally{URL.revokeObjectURL(w)}
-    let T=0;return{widzi(c){T=Math.max(T+1,performance.now());return L.detectForVideo(c,T)}}; // czas musi rosnąć
+    return widz(L);
   })().catch(e=>{mod=null;throw e});
+}
+/* Model szuka postaci na całym obrazie tylko raz, potem śledzi ją na wycinku ustawionym według poprzedniej klatki. W głębokim przysiadzie umie ten wycinek obrócić
+   i przez sekundę widzi człowieka na opak, a powtórzenie ginie. Tułów, który obrócił się szybciej, niż umie człowiek, to właśnie ten błąd: taka klatka wypada,
+   model dostaje czarny obraz i od następnej szuka postaci od nowa. */
+function widz(L){
+  let T=0,F=0,B=0,po=null,cz=null; // T: czas dla modelu, musi rosnąć. Film ma własny (F), bo słabszy telefon ogląda go wolniej
+  const czarny=c=>{if(!cz||cz.width!==c.width||cz.height!==c.height){cz=document.createElement('canvas');cz.width=c.width;cz.height=c.height;cz.getContext('2d').fillRect(0,0,c.width,c.height)}return cz};
+  const tulow=w=>{const o=f=>(w[11][f]+w[12][f]-w[23][f]-w[24][f])/2,x=o('x'),y=o('y'),z=o('z');return Math.acos(Math.max(-1,Math.min(1,-y/(Math.hypot(x,y,z)||1))))*180/Math.PI};
+  return{widzi(c,film){
+    if(film===undefined)T=Math.max(T+1,performance.now());else{if(film<F||film>F+5)B=T+33-film*1e3;F=film;T=Math.max(T+1,B+film*1e3)}
+    const r=L.detectForVideo(c,T),w=r.worldLandmarks[0];if(!w){po=null;return r}
+    const k=tulow(w);if(po&&T-po.T<300&&Math.abs(k-po.k)>Math.max(28,(T-po.T)*.25)){po=null;L.detectForVideo(czarny(c),++T);return{landmarks:[],worldLandmarks:[]}}
+    po={T,k};return r}}
 }
 export function zwolnij(){slucha=null;clearTimeout(pora);pora=setTimeout(()=>{const l=L;if(!l)return;mod=L=null;try{l.close()}catch(e){}},12e4)} // dwie minuty po zamknięciu oddaje pamięć telefonu; pliki zostają pobrane

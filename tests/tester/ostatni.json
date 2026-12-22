@@ -2,7 +2,7 @@
  "wersja": "1.36.0",
  "liczby": {
   "blad": 1,
-  "niewygoda": 7,
+  "niewygoda": 6,
   "drobiazg": 4
  },
  "czasy": {
@@ -30,7 +30,6 @@
   "martwe|[pas-n.gr k=zd]",
   "martwe|[pas-n.gr k=zk]",
   "martwe|[pas-n.gr k=zkd]",
-  "martwe|[zkDop]",
   "pod-klawiatura|input",
   "przycisk-bez-nazwy|[hsOpen]",
   "sciana-tekstu|p.cap",
@@ -674,6 +673,7 @@
    "settings",
    "showW",
    "start",
+   "start id",
    "tab t=dieta",
    "tab t=postep",
    "tab t=trening",

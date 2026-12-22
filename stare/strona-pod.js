@@ -1,0 +1,11 @@
+// Arkusz, który mieści się cały na ekranie: czy palec na nim albo na tle przewija stronę pod spodem. Potem to samo z blokadą i zwykłe przewijanie po zamknięciu.
+module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P),{js,log,sleep}=P,{tap,suw}=G,GAL='claude/proba-dotyku';
+await P.palec.jest(240000);await P.strona.jest(240000);await G.pytanie();await P.serwuj(GAL);await G.laduj();await js(()=>{const k=document.querySelector('#pgk button');if(k)k.click()});await sleep(1500);
+const zamknij=async()=>{await js(()=>{const c=document.querySelector('#sheet .top [data-a=close]');if(document.querySelector('#shade.on')&&c)c.click()});await sleep(500)},y=()=>js(()=>[Math.round(scrollY),Math.round(document.querySelector('#sheet').scrollTop)].join('/')),
+  pod=(x,y)=>js((x,y)=>{const e=document.elementFromPoint(x,y);return e?(e.closest('button,pas-n,kes-y,.card,label,#shade,#sheet')||e).tagName+'.'+String((e.closest('button,pas-n,kes-y,.card,label,#shade,#sheet')||e).className||'').slice(0,12):''},x,y);
+for(const[n,css]of[['dziś',''],['z blokadą','html:has(#shade.on){overflow:hidden}']]){await js(c=>{let s=document.querySelector('#pr');if(!s){s=document.createElement('style');s.id='pr';document.head.append(s)}s.textContent=c},css);
+  for(const co of['Łosoś','Mleko 2%']){await zamknij();await js(n=>{pgOtworz(n)},co);await sleep(1000);const w=[];for(const q of[820,760,700,640,40]){await js(()=>scrollTo(0,0));await sleep(150);const e=await pod(200,q);await suw(200,q,200,q-(q>100?180:36),240);await sleep(800);w.push(q+' '+e+': '+await y())}log(n+', '+co+' (strona/arkusz): '+w.join(', '))}
+  await zamknij();await js(()=>scrollTo(0,0));await suw(200,700,200,500,240);await sleep(900);log(n+', arkusz zamknięty: strona '+await y());await js(()=>scrollTo(0,0));
+  await js(()=>document.querySelector('[data-a=settings]').click());await sleep(700);await js(()=>document.querySelector('#sheet [data-s=dieta]').click());await sleep(700);await suw(200,760,200,420,240);await sleep(1000);const a=await y();for(let i=0;i<4;i++){await suw(200,760,200,300,160);await sleep(500)}await sleep(700);log(n+', długi arkusz: '+a+', na końcu '+await y())}
+await zamknij();await G.bledy();
+};

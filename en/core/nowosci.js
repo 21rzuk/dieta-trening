@@ -4,6 +4,7 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Progress'],['ustaw','Settings']];
 const WSPOLNE=[
+  {v:'1.33.0',k:'ruchomy',g:'trening',t:'Change your plan by touch',o:'Tap an exercise to change its sets, reps or weight. Drag it by the dots on the left to reorder it or move it to another day.',w:'Workout › an exercise in your plan',b:'It shows up once you finish the current workout'},
   {v:'1.31.0',k:'palec',g:'dieta',t:'Eat it with your finger',o:'Instead of typing a portion, eat it off the screen: a slice of pizza, half a glass of milk, three eggs.',w:'Add › any food'},
   {v:'1.30.0',k:'trening',g:'trening',t:'A new Training screen',o:'Your next workout with today\'s weights, progress starting from the main lifts, and a plain workout list.',w:'Workout',b:'It shows up once you finish the current workout'},
   {v:'1.28.0',k:'etykieta',g:'dieta',t:'Your own food from a label photo',o:'Take a photo of the nutrition table, and the calories and macros fill themselves in.',w:'Add › Scan › Label'},

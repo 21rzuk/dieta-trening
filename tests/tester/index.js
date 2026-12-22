@@ -13,7 +13,7 @@ const NOW=+new Date('2026-12-21T18:00:00'),D=n=>{const d=new Date(NOW);d.setDate
 // Każda reguła: rodzaj (blad, niewygoda, drobiazg) i nazwa do raportu
 const REGULY={
   'wyjatek':['blad','Błąd w kodzie po stuknięciu'],'zly-tekst':['blad','NaN, undefined albo null na ekranie'],'zle-dane':['blad','Zepsute dane w zapisie'],'zgubione-dane':['blad','Po ponownym otwarciu dane są inne'],
-  'cofnij':['blad','„Cofnij” nie przywraca stanu'],'edytor-planu':['blad','Edytor planu gubi ćwiczenia albo przestaje działać'],'wstrzykniety-html':['blad','Nazwa wpisana przez użytkownika działa jak kod'],'zadanie-nieudane':['blad','Codziennego zadania nie da się dokończyć'],
+  'cofnij':['blad','„Cofnij” nie przywraca stanu'],'edytor-planu':['blad','Układanie planu gubi ćwiczenia albo przestaje działać'],'wstrzykniety-html':['blad','Nazwa wpisana przez użytkownika działa jak kod'],'zadanie-nieudane':['blad','Codziennego zadania nie da się dokończyć'],
   'pusty-ekran':['blad','Aplikacja nie startuje, pusty ekran'],
   'wyjscie':['blad','Aplikacja znika z ekranu'],
   'przewija-sie-w-bok':['blad','Strona ucieka w bok'],
@@ -126,18 +126,17 @@ async function naCzas(b,O){const wyn=[];
 async function formularze(b,O){const start=async p=>{await p.locator('[data-a=start][data-id=gora],[data-a=startT][data-id=gora]').first().tap()},wlasny=async p=>{await p.locator('[data-a=add]').first().tap();await p.locator('[data-a=newFood]').tap();await p.fill('#fn','Test')};
   const popraw=async p=>{await p.locator('[data-a=showW]').first().tap();await p.locator('[data-a=editW]').tap()},ust=s=>async p=>{await p.locator('[data-a=settings]').first().tap();await p.locator(`#sheet [data-s=${s}]`).tap()};
   const F=[['dieta',wlasny,'#fp',['-5','99999'],'saveFood'],['trening',popraw,'[data-ew]',['abc','-5','99999'],'saveEW'],['trening',start,'input[data-f=w]',['-5','99999'],'tick'],['trening',start,'input[data-f=r]',['1,2,3','99999'],'tick'],
-    ['trening',async p=>{await p.locator('[data-a=editR][data-id]').first().tap()},'#es0',['99999'],'saveR'],['dieta',ust('dieta'),'#sf',['-5'],'saveS'],['dieta',ust('dieta'),'#sk',['99999'],'saveS'],['dieta',ust('trening'),'#sr',['99999'],'saveS']];
+    ['dieta',ust('dieta'),'#sf',['-5'],'saveS'],['dieta',ust('dieta'),'#sk',['99999'],'saveS'],['dieta',ust('trening'),'#sr',['99999'],'saveS']];
   for(const[os,dojdz,pole,W,a]of F)for(const v of W){const o=O.find(x=>x.id===os),p=await otworz(b,o);
     try{const bylo=new Set(zleDane(await czytaj(p)).map(String));await dojdz(p);await p.waitForTimeout(200);await p.locator(pole).first().evaluate((e,v)=>{e.value=v;for(const t of['input','change'])e.dispatchEvent(new Event(t,{bubbles:true}))},v);
       const ekran=await p.evaluate(()=>__T.ekran());await p.locator(`[data-a=${a}]`).first().tap();await p.waitForTimeout(250);for(const x of zleDane(await czytaj(p)))if(!bylo.has(String(x)))await zglos(p,o,x[0],ekran,`[${a}]`,x[1],[`${ekran}: wpisz „${v}” i zapisz`])}
     catch(e){console.log(`formularz ${a} ${pole}: nie udało się sprawdzić (${e.message.split('\n')[0]})`)}await p.context().close()}}
 
-// Edytor planu: zapis z brakami ma zostawić na ekranie i w pamięci to samo (znalezione 21 grudnia 2026 w 1.22.1)
-async function edytorPlanu(b,O){const o=O.find(x=>x.id==='trening'),nowy=async()=>{const p=await otworz(b,o);if(await p.locator('[data-a=trPlus]').count()){await p.locator('[data-a=trPlus]').tap();await p.waitForTimeout(350)}await p.locator('[data-a=zpNew]').first().tap();await p.waitForTimeout(350);await p.locator('#zpl [data-a=editR]').tap();return p};
-  let p=await nowy();await p.fill('#en0','Przysiad');for(const _ of'12')await p.locator('[data-a=edAdd]').tap();await p.fill('#en2','Martwy ciąg');await p.locator('[data-a=saveR]').tap();await p.fill('#rn','Test');await p.locator('[data-a=saveR]').tap();await p.waitForTimeout(200);
-  const r=Object.values((await czytaj(p)).routines).find(x=>x.name==='Test');if(!r||r.ex.length!==2)await zglos(p,o,'edytor-planu','Arkusz: Nowy plan','zgubione ćwiczenie',`z dwóch wpisanych ćwiczeń zapisało się ${r?r.ex.length:0}, bez żadnego komunikatu`,['Nowy plan: ćwiczenia „Przysiad”, puste i „Martwy ciąg”','„Zapisz plan” bez nazwy: aplikacja prosi o nazwę','Wpisz nazwę i zapisz']);await p.context().close();
-  p=await nowy();await p.fill('#rn','Test');await p.locator('[data-a=edDel]').first().tap();await p.locator('[data-a=saveR]').tap();await p.waitForTimeout(100);await p.locator('[data-a=edAdd]').tap();await p.waitForTimeout(200);
-  if(!await p.locator('#en0').count())await zglos(p,o,'edytor-planu','Arkusz: Nowy plan','[edAdd]','„+ Ćwiczenie” i „Zapisz plan” przestają działać, trzeba zamknąć arkusz i zacząć od nowa',['Nowy plan: wpisz nazwę','Usuń jedyne ćwiczenie','„Zapisz plan”: aplikacja prosi o ćwiczenie','„+ Ćwiczenie”: nic się nie dzieje']);await p.context().close()}
+// Nowy plan z listy: oba wybrane ćwiczenia mają się zapisać, a po usunięciu ostatniego klocka dalej da się dodawać (pierwsza wersja znaleziona 21 grudnia 2026 w 1.22.1)
+async function edytorPlanu(b,O){const o=O.find(x=>x.id==='trening'),p=await otworz(b,o),st=async s=>{await p.locator(s).first().tap();await p.waitForTimeout(350)};if(await p.locator('[data-a=trPlus]').count())await st('[data-a=trPlus]');await st('[data-a=zpNew]');await st('#zpl [data-a=editR]');
+  const bylo=Object.keys((await czytaj(p)).routines);await st('#xl [data-a=klPick]');await st('#xl [data-a=klPick]');await st('[data-a=klKon]');await st('#sheet .btns [data-a=close]');const r=async()=>Object.values((await czytaj(p)).routines).find(x=>!bylo.includes(x.id)),r0=await r();
+  if(!r0||r0.ex.length!==2)await zglos(p,o,'edytor-planu','Arkusz: Nowy plan','zgubione ćwiczenie',`z dwóch wybranych ćwiczeń zapisało się ${r0?r0.ex.length:0}`,['Nowy plan, „Ułóż ręcznie”','Stuknij dwa ćwiczenia na liście','„Dalej”']);
+  else{await st('.klk[data-i="0"] .plr');await st('[data-a=klDel]');await st('[data-a=klAdd]');await st('#xl [data-a=klPick]');const n=(await r()).ex.length;if(n!==2)await zglos(p,o,'edytor-planu','Trening','[klAdd]',`po usunięciu jednego i dodaniu innego ćwiczenia plan ma ich ${n} zamiast 2`,['Usuń ćwiczenie z planu','„Dodaj ćwiczenie”: stuknij pierwsze z listy'])}await p.context().close()}
 
 // Uszkodzony zapis nie może zostawić pustego ekranu: człowiek traci wtedy dostęp do wszystkich wpisów
 async function uszkodzone(b){const Z=[['urwany plik zapisu','{"days":{"2026-12-20":{"id":'],['dzień bez listy posiłków',{days:{[D(-1)]:{id:D(-1),weight:81}}}],['trening bez listy ćwiczeń',{workouts:{a:{id:'a',date:D(-1),start:NOW-864e5,end:NOW-8e7,name:'Góra'}}}],

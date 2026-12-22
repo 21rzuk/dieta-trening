@@ -33,7 +33,7 @@ await p.waitForFunction(()=>parseFloat(document.querySelector('.gp').style.width
 await p.click('#sheet [data-a=close]');ok(await p.evaluate(()=>navigator.mediaSession.metadata===null),'zamknięcie arkusza zatrzymuje muzykę');
 // Historia
 ok(await p.locator('#v .hw1').count()===5&&await p.locator('#v .cv').count()===0,'na Treningu zwykła lista pięciu ostatnich, bez okładek');
-ok(/Ławka 90 × 5/.test((await p.locator('#v .hw1').first().textContent()).replace(/\u00a0/g,' '))&&/rekord/i.test(await p.locator('#v .hw1').first().textContent()),'wiersz listy: najważniejszy wynik i rekord');
+ok(/Ławka 90 × 5/.test((await p.locator('#v .hw1').first().textContent()).replace(/\u00a0/g,' '))&&!/rekord/i.test(await p.locator('#v .hw1').first().textContent()),'wiersz listy: najważniejszy wynik, bez rekordu');
 ok((await p.locator('#v .hw1',{hasText:'Basen'}).textContent()).replace(/\u00a0/g,' ').includes('50 min · 1500 m'),'basen: czas i dystans');
 await p.click('[data-a=histAll]');ok(await p.locator('#sheet .hw1').count()===13,'pełna historia zaczyna się listą');await p.waitForTimeout(350);await p.click('#sheet [data-a=histAll][data-v=p]');await p.waitForSelector('#sheet .alb canvas');ok(await p.locator('#sheet .alb').count()===13,'wszystkie treningi w pełnej historii');
 await p.locator('#sheet .alb').last().click();await p.waitForSelector('#sheet .lp canvas');

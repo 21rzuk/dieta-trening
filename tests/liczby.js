@@ -62,6 +62,7 @@ test(async()=>{const a=await open(),p=a.p,W='input[data-f=w][data-e="0"][data-s=
   for(const[s,v,n]of[[W,'-5','ciężar'],[W,'99999','ciężar'],[W,'1,2,3','ciężar'],[R,'5000','powtórzenia'],[R,'-8','powtórzenia']]){const good=s===W?'80':'8';await a.set(s,v);await a.tap(K);await p.waitForTimeout(60);const t=await a.toast();if((await s0()).done||!t.includes(n)||await a.bad()!==1)x.push(v+' → „'+t+'”');await a.set(s,good)}
   ok(!x.length,'seria: złe kilogramy i powtórzenia nie dają się odhaczyć '+x);await a.set(W,'82,5');await a.tap(K);await p.waitForTimeout(60);let s=await s0();await a.tap('.sk[data-e="0"][data-s="0"]');ok(s.done&&s.w==='82.5'&&!await a.bad(),'dobra seria się odhacza');
   await a.set(W,'85');await a.set(W,'99999');s=await s0();ok(s.w==='85'&&await p.inputValue(W)==='85'&&(await a.toast()).includes('ciężar'),'zrobiona seria: po złej liczbie wraca ostatnia dobra ('+s.w+')');
+  await p.fill(R,'abc');s=await s0();ok(String(s.r)==='8'&&s.done,'zrobiona seria: litery nie wchodzą do zapisu nawet w trakcie pisania');
   await a.set(R,'abc');s=await s0();ok(String(s.r)==='8'&&s.done,'zrobiona seria: litery w powtórzeniach też nie zostają');await a.ctx.close()});
 
 test(async()=>{const a=await open(),p=a.p;await a.go('trening');await a.tap('[data-a=showW]');await a.tap('[data-a=editW]'); // popraw serie
@@ -74,10 +75,10 @@ test(async()=>{const a=await open();await a.tap('[data-a=settings]');await a.tap
   await a.tap('[data-a=saveS]');const g=(await a.S()).settings;ok(!x.length&&g.kcal===2400&&g.p===150&&g.f===80&&g.c===270,'cele: złe liczby nie przechodzą, dobre tak '+x);await a.ctx.close()});
 
 test(async()=>{const a=await open(),p=a.p,n=async()=>Object.values((await a.S()).workouts).length;await a.go('trening'); // cardio i podwójne stuknięcie
-  await a.tap('[data-a=cardio]');const x=[...await refuses(a,'#cmin',['-5','99999','abc'],'[data-a=cardioSave]','minuty'),...(await a.set('#cmin','45'),await refuses(a,'#cdist',['-1','99999'],'[data-a=cardioSave]','metry'))];ok(!x.length,'cardio: złe liczby nie przechodzą '+x);await a.set('#cdist','1000');
+  await a.tap('[data-a=cardio]');const x=[...await refuses(a,'#cmin',['-5','99999','abc'],'[data-a=cardioSave]','minuty'),...(await a.set('#cmin','45'),await refuses(a,'#cdist',['-1','99999'],'[data-a=cardioSave]','metry'))];ok(!x.length,'cardio: złe liczby nie przechodzą '+x);await a.set('#cdist','1000');const bezKom=()=>p.evaluate(()=>document.querySelector('#toast').classList.remove('on'));await bezKom(); // komunikat sam łapie stuknięcia, a tu chodzi o to, co pod nim
   const r=await p.locator('[data-a=cardioSave]').boundingBox(),q=[r.x+r.width/2,r.y+r.height/2],n0=await n(),pod=await p.evaluate(([x,y])=>{const s=document.querySelector('#shade'),v=document.querySelector('#v');s.style.display='none';v.inert=false;const e=document.elementFromPoint(x,y).closest('[data-a]');s.style.display='';v.inert=true;return e?e.dataset.a:''},q);await p.touchscreen.tap(...q);await p.waitForTimeout(80);await p.touchscreen.tap(...q);await p.waitForTimeout(250);
   ok(pod!==''&&await n()===n0+1&&await a.shut(),'dwa szybkie stuknięcia w „Zapisz”: jeden wpis, a przycisk pod arkuszem („'+pod+'”) się nie włącza');
-  await p.waitForTimeout(100);await p.evaluate(()=>scrollTo(0,60));await p.touchscreen.tap(...q);await p.waitForTimeout(200);ok(await n()>n0+1||!await a.shut()||pod==='tab'&&await p.evaluate(()=>scrollY)===0,'to samo miejsce chwilę później reaguje normalnie');
+  await bezKom();await p.waitForTimeout(100);await p.evaluate(()=>scrollTo(0,60));await p.touchscreen.tap(...q);await p.waitForTimeout(200);ok(await n()>n0+1||!await a.shut()||pod==='tab'&&await p.evaluate(()=>scrollY)===0,'to samo miejsce chwilę później reaguje normalnie');
   if(!await a.shut())await a.tap('#sheet [data-a=close]');await a.tap('#nav [data-t=dieta]');ok(await p.locator('#nav [data-t=dieta][aria-current=true]').count()===1,'stuknięcie gdzie indziej zaraz po zamknięciu arkusza działa');await a.ctx.close()});
 
 // drugie szybkie stuknięcie w to samo miejsce: nic nie robi, gdy pod palec wjechało co innego, a ten sam przycisk dalej liczy każde

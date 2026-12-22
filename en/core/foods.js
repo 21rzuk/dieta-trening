@@ -432,7 +432,7 @@ export const grpd=it=>{const m=new Map;for(const i of it){const k=gkey(i);m.has(
 export const names=it=>{const m=new Map;for(const x of it){const s=short(x.name);m.set(s,(m.get(s)||0)+1)}return[...m].map(([s,n])=>(n>1?n+'× ':'')+s).join(' · ')};
 /* Jedzenie z piekarni i sieci (tools/miejsca.txt) ma na końcu nazwy firmę w nawiasie. Nie kupuje się go w markecie,
    więc nie łączy się z gazetkami (bagietka z szynką to nie szynka w promocji), z listą zakupów ani z paragonem. */
-export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen'];
+export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen','Green Caffè Nero','Piekarnia Putka','Gorąco Polecam','Caffe MOYA','MAX Premium Burgers','Berlin Döner Kebap','Biedronka wypieki'];
 export const zSieci=name=>SIECI.some(s=>String(name).endsWith('('+s+')'));
 /* Promocja na owoc nie dotyczy smaku: „banan” pasuje do banana i owsianki z bananem, ale nie do skyru bananowego, soku ani kisielu.
    Dlatego słowo zaczyna się od klucza i ma po nim najwyżej dwie litery (edam to nie edamame). Mięso i ryby zostają szeroko (schabowy, z łososiem). */

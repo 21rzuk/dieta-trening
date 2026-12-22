@@ -14,6 +14,26 @@ Kanapka z kurczakiem|174|7.7|7.6|18|220
 Pasztecik z kurczakiem BBQ|338|10|20|29|120
 Bułka wysokobiałkowa|279|18|8.5|30|100
 Skyrnik|248|7.2|20|9.3|170
+Kanapka Rubena z pastrami|214|15|8.3|19|250
+Snack z boczkiem|343|11|21|27|110
+Ślimak Szpinak|319|9.9|20|24|120
+Pasztecik z grzybami|317|5.9|18|32|100
+Sałatka z indykiem|249|8.2|15|19|310
+Sałatka witaminowa|156|6.3|12|4.7|280
+Kanapka firmowa|214|9|9.5|22|250
+Kanapka firmowa z pastą jajeczną|210|8.7|7.7|26|170
+Kanapka wiosenna|159|5.2|5.6|21|180
+Kanapka z kiełbasą krakowską|222|8.6|11|21|230
+Kanapka z hummusem|185|5.5|6|26|200
+Kanapka farmerska|207|7.1|11|19|250
+Bajgiel z mozzarellą i pomidorem|237|8.3|13|21|250
+Snack ze szparagami|315|13|19|22|150
+Kanapka z szarpaną wołowiną|218|9.3|8.2|26|270
+Pączek z lukrem|316|5.4|11|48|120
+Drożdżówka z serem|334|10|12|46|140
+Cynamonka Weroniki|407|6.4|18|54|100
+Bułka jagodzianka|234|5.3|4|43|110
+Szarlotka|247|2.4|9.6|37|150
 = McDonald's; mcdonalds mc donald | https://mcdonalds.pl/tabela-wartosci-odzywczych-dostawa/ (waga policzona z kcal na porcję i na 100 g) | 2026-12-22
 Big Mac|231|11.5|12|18|235
 McRoyal|256|15.4|13|18|214
@@ -155,3 +175,294 @@ Wrap Kurczak|212|9.6|8.6|23.1|250
 Wrap Kurczak Chili|206|9.3|8.3|22.4|250
 Wrap Gyros|210|9.6|10|19.8|270
 Wrap Halloumi|258|11|14.7|19.4|265
+Pizza pepperoni|253|10.5|10.7|28.5|415
+Pizza capriciosa|206|9.3|6|28.7|415
+Pizza 4 sery|248|11.3|9.7|28.5|415
+Zapiekanka korzenna góralska|243|11.9|9.1|27.6|190
+Zapiekanka caprese|233|12.4|9.2|24.7|210
+Zapiekanka margherita extra|209|10.6|6.7|25.8|190
+Zapiekanka złocisty kurczak orkisz|220|12.6|9.5|20.7|210
+Zapiekanka extra pepperoni|233|11.6|9.7|24.2|195
+Zapiekanka kiełbasa kabanos|258|13.3|12.9|21.5|195
+Zapiekanka kurczak teriyaki|244|11.4|9.2|27.9|225
+= Green Caffè Nero; green caffe nero | https://www.greencaffenero.pl/pl/menu/jedzenie/lunch (waga części policzona z kcal na produkt i na 100 g) | 2026-12-22
+Tost brioche z kurczakiem, cheddarem i papryką|215.5|9.4|8.7|24.6|365
+Tost brioche z camembertem, papryką i szpinakiem|235|9.1|13.7|18.5|360
+Tost brioche z szynką cotto i mozzarellą|209.3|11.5|10.2|17.4|360
+Spianata Piccante|218|8.9|12.2|17.4|201
+Tortilla proteinowa z kurczakiem i chutneyem bekonowym|196.1|11.8|8|18.7|270
+Tortilla proteinowa z burgerem z batata i mozzarellą|195.4|7.8|11.1|15|330
+Quiche boloński|176|8.5|9.2|15.6|212.5
+= Piekarnia Putka | https://www.putka.pl/produkty/od-sniadania-do-kolacji/ | 2026-12-22
+Pizza z szynką|261|11|8.5|35|130
+Bajgiel z pastą z tuńczyka|205|9|6.9|26|200
+Pizza salami|240|11|8.1|30|195
+Pizza margherita|227|11|6.2|31|190
+Kajzerka z szynką i serem|240|11|12|22|140
+Tortilla z kurczakiem|164|11|3|23|290
+Pizza salami picante|224|10|6.9|30|220
+Zapiekanka z pieczarkami|250|11|12|23|210
+Bajgiel z bekonem i kurczakiem|218|11|6.7|28|190
+= Gorąco Polecam; goraco polecam nowakowski | https://goraco-polecam.pl/wp-content/uploads/2024/02/wartosc-odzywcza-W19.pdf (tabela z 27.10.2026) | 2026-12-22
+Bajgiel naturalny|307|9.6|4|57|127
+Bajgiel proteinowy|295|18|11|26|92
+Bułka brioche|299|8.3|6|52|70
+Bułka orkiszowa|290|13|8|39.1|80
+Bułka śniadaniowa na zakwasie|259|7.9|2|51|65
+Bułka żytnio-razowa|256|14|5|37|85
+Grahamka|242|8.2|1|47|78
+Kajzerka|248|8|2|49|60
+Paluch bawarski|281|8.7|4|52|100
+Precel z solą|271|8.1|3|53|95
+Proteinowa bułka z ziarnami|241|22.6|4|25.1|90
+Rustykalna na zakwasie|254|7.6|2|51|110
+Schiacciata|248|10|2|48|100
+Brioche rogalik|320|7.8|7|56|85
+Brioche rogalik z czekoladą|390|6.6|14|57|100
+Chałka|329|7.3|9|55|70
+Bites z nadzieniem jabłkowym|385|5.6|20|44|25
+Bulla z kremem migdałowym|359|7.1|14|49|100
+Ciastko mango-marakuja|320|3.4|14|43|120
+Ciastko owsiane z żurawiną|431|6.2|21|53|80
+Ciastko z pistacjami|415|4.6|19|56|110
+Croissant maślany|435|7.5|25|44|75
+Croissant migdałowy|347|7|18|39|95
+Croissant z malinami|342|6.2|17|40.6|90
+Croissant z nadzieniem kakaowo-orzechowym|385|7|22|38|100
+Crusty precel z kremem migdałowym|371|6.3|16|50|134
+Cynamonka z kremem brulee, czekoladą i orzechami|372|6.3|17|49.5|182
+Danish z syropem klonowym i orzechami pekan|437|4.9|30|36|88
+Donut z nadzieniem marakuja|391|4.5|22|44|75
+Double bake croissant słony karmel|482|7.5|30|44.1|129
+Drożdżówka z makiem|329|7.4|9.2|53.8|110
+Drożdżówka z serem|260|6.2|5.8|46.5|110
+Drożdżówka z truskawkami|271|5.9|8.2|45.4|120
+Drożdżówka ze śliwką|287|5|7.8|50.5|120
+Gofr belgijski|448|5.5|23|54|90
+Monokl z cynamonem|340|7.1|14|45|86
+Muffin red velvet|412|4.7|22|48|110
+Pastel de nata|269|5.5|10|38|50
+Pączek cynamonowy|362|5.8|17|45|65
+Pączek z nadzieniem owocowym, z lukrem i skórką pomarańczową|312|5.7|6|53.1|74
+Pączek z nadzieniem owocowym, z cukrem pudrem|313|6.6|10|49.5|63
+Rogal z białym makiem|457|8.9|26|46|150
+Empanada caprese|293|7.8|15|31|93
+Empanada z kurczakiem w stylu tajskim|243|9.2|10|29|93
+Empanada z polędwicą wieprzową|294|11|15|28|93
+Koszyk ze szpinakiem|247|4.8|16|21.2|110
+Parówka w cieście|406|9.4|31|22|110
+Parówka z cheddarem|319|12|20|22|106
+Pizzetta margherita|278|9.8|7|45|115
+Pizzetta z salami|304|10.8|11|39|133
+Twister z bekonem i serem|308|7.8|19|27|80
+Bagietka z pastą jajeczną i szczypiorkiem|240|8.4|11|25.2|265
+Bagietka z salami|261|10.4|10|31.3|210
+Bajgiel proteinowy z łososiem|234|14.8|12|14.2|179
+Brioche z pastą jajeczną i boczkiem|279|9.6|14|27.6|178
+Crusty z szynką i serem|313|13.9|15|28.8|138
+Kanapka tradycyjna z szynką|196|9.2|4.7|29.9|113
+Kanapka z jajkiem i szczypiorkiem|215|6.9|9.2|28.7|119
+Kanapka z kurczakiem i rukolą|203|8.8|6|27.9|123
+Kanapka z żółtym serem|243|10.6|10|28|122
+Kanapka orkiszowa z pastą z tuńczyka|225|12.1|10|20|156
+Schiacciata caprese|234|9|10|26.5|189
+Schiacciata z kurczakiem, mozzarellą i pesto|244|12.9|10|25.3|198
+Kanapka skandynawska z kurczakiem i awokado|194|10.9|7.1|24.4|163
+Wrap z panierowanym kurczakiem|252|8.8|14|22.3|217
+= Caffe MOYA; stacja moya | https://www.moyastacja.pl/Uploads/gastronomiatabela-ze-skladamia4caffe-moya-wartosci-odzywcze-i-alergeny-1.pdf | 2026-12-22
+Hot dog z kabanosem XXL|247|10.6|11.1|25.5|220
+Hot dog z parówką XXL|262|10.1|13.1|25.3|220
+Hot dog z kiełbaską grillowaną|229|11.1|8.5|26.4|220
+Hot dog z kiełbaską sycylijską|256|10.6|12.1|25.3|220
+Hot dog z parówką|268|10.5|13.5|24.5|130
+Hot dog z kabanosem|252|12.1|10.8|24.9|130
+Zapiekanka margherita|252|11.2|9.7|29|180
+Zapiekanka z bekonem i serem wędzonym|257|11.6|11.9|25.8|190
+Kanapka trójkąt Caesar|258|13|13|24|205
+Kanapka trójkąt z jajkiem i bekonem|251|11|14|23|200
+Kanapka proteinowa z kurczakiem|202|13|13|5.5|205
+Bagietka Golden Nugget|308|9|16|32|220
+Bagietka debreczyńska|298|11|16|29|210
+Bagietka Dijon|242|8.4|13|22|215
+Bagietka Hot Strips|335|9|20|30|240
+Panini szynka i ser|219|12|7|26|180
+Tortilla z kurczakiem|228|11.9|8|26|200
+Frytki|224|3.2|8.5|32.1|150
+Stripsy|194|15|8.4|14|180
+Pierogi ruskie z cebulką|187|9.2|7|25.8|250
+Pierogi z mięsem i cebulką|255|12.8|12.1|23.3|250
+Pizza capriciosa|207|9.3|6|28.9|470
+Pizza margherita|240|11.5|8.9|28.5|470
+Pizza pepperoni|254|11|10.7|28.7|470
+Świeża zapiekanka z serem i pieczarkami|184|10.2|5.2|24.2|230
+Świeża zapiekanka z kurczakiem i bekonem|215|16.2|7.6|20.4|245
+Kanapka z pastą jajeczną|257|7.9|13.8|25.1|247
+Focaccia Americana|230|8.3|7|29.8|260
+Burger wołowy|198|14.3|8.6|15.7|315
+= MAX Premium Burgers | https://www.maxpremiumburgers.pl/jedzenie/wartoci-odywcze/ | 2026-12-22
+Crispy Green Nuggets 6 szt.|296|13|20|15|90
+Burger Rywala Umami Crispy Supreme|296.9|10.7|18.1|22|314
+Burger Rywala Umami Plant Beef|303.1|13.3|18.2|21.4|310
+Burger Rywala Plant Beef|293.2|12.9|16.6|23|315
+My Goodness! Burger|230.2|6.4|10.2|26.7|258.5
+Crispy Supreme Sandwich|298.2|9|18.1|25.3|212.5
+Maxoumi Burger|232.2|8.9|12.5|21|217
+Plant Beef Burger|239.7|9.6|13.5|20.3|252.5
+Salad Wrap Plant Beef|215.7|12.7|15.4|7.5|338
+Burger Rywala Umami|288.9|11.9|19|17|340
+Burger Rywala Umami Bekon|291.8|12.3|19.3|16.5|349
+Burger Rywala Beef and Bacon|281.9|13.8|17.4|17.4|374
+Classic '68 Cheese|239.4|11|14.3|15.8|274.5
+Cheese 'n' Bacon|252.1|10.7|16.9|14.3|293
+Salad Wrap Burger|178.5|8.4|15.2|2.5|278
+Double Frisco|253|12|17|12.3|337
+Double Original|242.2|10.5|16.1|13|335
+Frisco|246.7|10.5|15.3|16.5|242
+Original|231.7|8.5|14.1|17.4|240
+Double Cheeseburger|276|11.7|17.6|16.9|163
+Cheeseburger|277.6|9.8|15.8|23.5|113.5
+Hamburger|271.4|8.8|14.5|25.8|102
+Podwójny Tatarski Cheeseburger|270.7|11.7|17.7|14.9|297
+Tatarski Cheeseburger|266.9|9.6|15.7|20.9|202
+Frisco Cheese|261.1|10.5|16|18.4|212
+Chicken Nuggets 4 szt.|200|11|10|16|80
+Chicken Nuggets 6 szt.|200|11|10|16|120
+Chicken Nuggets 9 szt.|200|11|10|16|180
+Mighty Mozzarella Crispy Chicken|269.9|11.1|14.8|22.1|321
+Grand Chicken Parmesan|237.9|11|12.6|20.3|291.5
+Grand Chicken Sandwich|239.8|10.5|11.4|23.2|253.5
+Grand Chicken Buffalo|200.9|8.4|10.2|18.8|328.5
+Grand Chicken 'n' Bacon|238.1|11|12.6|20.2|292
+Burger Rywala Crispy Chicken|260.8|10.9|13.6|22.9|320
+Crispy Chicken 'n' Cheese|227.5|8.5|11.1|22.6|239.5
+Grilled Chicken Sandwich|198.4|11.4|8.8|18.1|229.5
+Grilled Chicken Buffalo|189.6|10|9.3|16.3|264.5
+Grilled Chicken Parmesan|202.2|11.8|10.4|15.6|267.5
+Chicken Jr|239.2|9|10.6|27|126.5
+Chicken Wings małe|220|15|15|5.9|124.5
+Chicken Wings średnie|220|15|15|5.9|207.5
+Green Kale Caesar Salad|173|8.3|9.7|13.8|425
+Sesame & Ginger Salad|148.1|7.1|6.5|15.6|412
+Shake waniliowy|141.7|3.5|5.5|20|320
+Shake Espresso Caramel|136.8|3.4|5.3|19.5|370
+Shake czekoladowy|186.8|3.5|10.4|22.6|380
+Shake truskawkowy|126.5|3|4.7|18.4|375
+Chocolate Lava Cake|401|6.1|22.3|42.3|70
+Raspberry Pie|266|3.7|14|32|100
+Tatarski Fries średnie|239.1|2.4|12.5|26.8|235
+Cheese Fries średnie|260.8|2.4|15.3|26.3|236
+Mozzarella Sticks 3 szt.|312|13.8|16.6|26.8|66
+Mozzarella Sticks 5 szt.|312|13.8|16.6|26.8|110
+Sweet Potato Fries|345|2.2|15.8|48.3|130
+Crispy Fries małe|313|3.5|12.6|46.1|55
+Crispy Fries średnie|313|3.5|12.6|46.1|125
+Crispy Fries duże|313|3.5|12.6|46.1|165
+Onion Rings 6 szt.|235|2.7|13|26|96
+Chili Cheese 4 szt.|272|9|16|22|80
+Chili Cheese 6 szt.|272|9|16|22|120
+Dip Tatarski|330|0.7|31|13|40
+Cheesy Toast|341.4|9.8|18.3|33.6|77
+Muffin 'n' Egg Cheddar|221.7|9.4|10.5|21.4|131.5
+Muffin 'n' Egg Cheddar & Beef|228.9|10.7|12.6|16.9|169.5
+Breakfast Burger|242.5|10.3|14.3|17.8|153.5
+Morning Wrap Omelette & Beef|181.2|8.1|8.9|17|260
+Morning Wrap Omelette & Bacon|182.4|8.3|8.4|18.6|236
+= Berlin Döner Kebap; berlin doner kebab | https://www.berlindonerkebap.com/uploads/menu/pdfy/tabela_kaloryczna_072026.pdf | 2026-12-22
+Kebab w bułce z kurczakiem, bez sosu|132.9|7.8|2.8|19.4|357
+Kebab w bułce z wołowiną, bez sosu|164.7|7.5|6.2|20|357
+Fryt Döner z kurczakiem, bez sosu|215.1|8.3|8|28.3|350
+Fryt Döner z wołowiną, bez sosu|247.6|7.9|11.5|28.9|350
+Berlin Gemüse w bułce z kurczakiem, bez sosu|167.7|8.5|4.8|23.5|411
+Berlin Gemüse w bułce z wołowiną, bez sosu|195.3|8.2|7.8|24|411
+Rollo kebab z kurczakiem, bez sosu|140|8.5|4.7|17.1|327
+Rollo kebab z wołowiną, bez sosu|174.6|8.1|8.4|17.7|327
+Fryt Rollo z kurczakiem, bez sosu|230.1|8.9|10.3|26.8|320
+Fryt Rollo z wołowiną, bez sosu|265.5|8.6|14.2|27.4|320
+Rollo Berlin Gemüse z kurczakiem, bez sosu|185.8|9.6|7.5|20.8|330
+Rollo Berlin Gemüse z wołowiną, bez sosu|220.2|9.2|11.2|21.4|330
+Kebab Box z kurczakiem, bez sosu|147.6|6.7|8.4|12.5|312
+Kebab Box z wołowiną, bez sosu|184|6.3|12.3|13.2|312
+Fryt Box z kurczakiem, bez sosu|201.8|8.1|11.8|17|250
+Fryt Box z wołowiną, bez sosu|247.2|7.6|16.7|17.8|250
+Kebab na talerzu z kurczakiem, bez sosu|145|7.2|8.2|11.7|420
+Kebab na talerzu z wołowiną, bez sosu|185.5|6.8|12.5|12.4|420
+Slim Box z kurczakiem, bez sosu|66.2|7.5|3.2|2.4|253
+Slim Box z wołowiną, bez sosu|111.1|7.1|8|3.2|253
+Rollo halloumi, bez sosu|194.6|9|9.9|18.5|307
+Vegarollo, bez sosu|123.8|4.2|2.9|21.8|263
+Frytki małe|243.7|2.1|14.5|28.2|70
+Frytki średnie|243.7|2.1|14.5|28.2|150
+Frytki duże|243.7|2.1|14.5|28.2|240
+Krążki cebulowe 5 szt.|214.6|3.6|9|31.6|70
+Falafel 1 szt.|380.5|15|17|48.5|40
+Sos czosnkowy|367.3|1.8|35.8|9.8|80
+Sos ostry|154.4|1.9|0.5|35.6|80
+Sos łagodny|303|2|26.9|13.3|80
+Sos jogurtowy|65.3|4|3.5|4.5|80
+Sos tzatziki|60.4|3.6|3|4.8|80
+= Biedronka wypieki | https://cdn.biedronka.pl/_dokumenty/6_Sk%C5%82ady%20Bake%20off_15.02.2024.pdf (przy kilku dostawcach nazwa dostawcy po przecinku) | 2026-12-22
+Bagietka czosnkowa, Aryzta|273|7.6|6.8|44|
+Bagietka czosnkowa, La Lorraine|309|8|8.9|48|
+Bułka z dynią bio|329|11|7.6|52|70
+Bułka 100% z mąki żytniej, La Lorraine|274|12.5|2.6|47|55
+Bułka 100% z mąki żytniej, Inter Europol|263|10|2.6|47|55
+Bułka codzienna|272|9|1.9|53|100
+Bułka cztery pory roku|261|9|2.4|49|70
+Bułka grahamka, Aryzta|247|8.7|2.6|44|70
+Bułka grahamka, La Lorraine|262|11|1.5|48|70
+Bułka orkiszowa z ziarnami|282|10|5.1|47|60
+Bułka paryska|266|9.7|1.1|53|
+Bułka poranna, La Lorraine|287|8.9|2.6|55|65
+Bułka poranna, Aryzta|254|8.8|0.9|51|65
+Bułka poznańska|276|8.7|2.1|54|75
+Bułka razowa z mąki żytniej|240|13|4.5|33|80
+Bułka śniadaniowa|273|8.8|2.1|53|80
+Bułka śniadaniowa pełnoziarnista|261|11.4|1.5|47|73
+Bułka śniadaniowa z ziarnami|310|11|6.9|49|80
+Bułka wrocławska z makiem|292|9.2|3.5|55|65
+Bułka wysokobiałkowa|276|16|8.3|30|80
+Bułka z serem żółtym|286|11|5.1|48|70
+Chałka ręcznie zawijana z kruszonką, MK Piekarnia|347|7.7|8.5|59|
+Chałka ręcznie zawijana z kruszonką, Piekarnia Kazana|329|7.3|8.5|55|
+Chleb całe ziarno|334|12|16|34|
+Chleb fitness|294|12|6.3|43|
+Chleb graham|242|8|1.4|46|
+Chleb multi-ziarno|300|10|7.3|46|
+Chleb pasterski ręcznie zawijany|260|9.1|1.4|51|
+Chleb rodzinny|251|8.2|1|52|
+Chleb słonecznikowy|269|8.1|7.1|40|
+Chleb słowiański|261|10|1.4|51|
+Chleb śniadaniowy, Oskroba|242|7|1|50|
+Chleb śniadaniowy, Piekarnia Halina|256|7.6|1.4|52|
+Chleb z suszonymi pomidorami i oliwkami|245|8.7|3.2|44|
+Chleb żytni 100% bez dodatku drożdży|210|4.2|1.2|43|
+Ciabatta, Inter Europol|248|8.5|1.3|49.4|80
+Ciabatta, La Lorraine|284|9.1|1.1|58|80
+Ciastko duet truskawkowy, La Lorraine|356|5.5|20|38|94
+Ciastko duet truskawkowy, Inter Europol|326|6.8|15|39|94
+Ciastko duet z owocami leśnymi|283|4.9|13|37|115
+Ciastko z morelą i serem|295|7.8|14|34|90
+Ciastko z pomidorami i mozzarellą|263|6.9|13.5|27.6|105
+Croissant z nadzieniem orzechowo-kakaowym, Delifrance|414|8.5|21.4|45.4|85
+Croissant z nadzieniem orzechowo-kakaowym, Aryzta|381|6.3|20|43|85
+Drożdżówka z budyniem|343|6.2|12|52|120
+Hot dog z Berlinką i sosem, Frost|352|9.6|23.8|24.2|120
+Hot dog z Berlinką i sosem, Oskroba|369|9|25|27|120
+Mini pasztecik z pieczarkami i kapustą, Oskroba|268|5.4|15|27|40
+Mini pasztecik z pieczarkami i kapustą, Aryzta|285|6.1|13|35|40
+Mini pizza z salami|272|10.3|9|35.3|130
+Paluch z oliwkami|263|7.7|6|43|80
+Pizza z kurczakiem i grillowanymi warzywami|248|10.4|5.7|36.3|140
+Przekąska kurczak curry|243|8.9|8|32.1|95
+Rogalik croissant, Aryzta|415|8.3|21|47|60
+Rogalik croissant, Delifrance|425|9.3|24.5|40.5|60
+Rogalik croissant, La Lorraine|480|11|26|51|60
+Rogalik croissant, Vandemoortele|429|7.6|23.5|45.9|60
+Rożek z jabłkiem, Aryzta|352|4|17|45|95
+Rożek z jabłkiem, Bakerman|336|4.4|19.4|35.3|95
+Swirl z czekoladą Milka|368|7.3|17|45|80
+Tost z szynką i serem|259|9.2|9.4|33.4|120
+Turecki börek ze szpinakiem i serem|287|6.2|16|28|75
+Warkocz klonowy|484|4.8|30.6|47.1|86
+Zapiekanka z pieczarkami, serem, ketchupem i szynką|287|10.2|14.6|27.1|150
+Zapiekanka z warzywami grillowanymi, sosem i serem|282|9.6|14|27.1|100

@@ -431,7 +431,7 @@ export const grpd=it=>{const m=new Map;for(const i of it){const k=gkey(i);m.has(
 export const names=it=>{const m=new Map;for(const x of it){const s=short(x.name);m.set(s,(m.get(s)||0)+1)}return[...m].map(([s,n])=>(n>1?n+'× ':'')+s).join(' · ')};
 /* Jedzenie z piekarni i sieci (tools/miejsca.txt) ma na końcu nazwy firmę w nawiasie. Nie kupuje się go w markecie,
    więc nie łączy się z gazetkami (bagietka z szynką to nie szynka w promocji), z listą zakupów ani z paragonem. */
-export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen'];
+export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen','Green Caffè Nero','Piekarnia Putka','Gorąco Polecam','Caffe MOYA','MAX Premium Burgers','Berlin Döner Kebap','Biedronka wypieki'];
 export const zSieci=name=>SIECI.some(s=>String(name).endsWith('('+s+')'));
 /* Promocja na owoc nie dotyczy smaku: „banan” pasuje do banana i owsianki z bananem, ale nie do skyru bananowego, soku ani kisielu.
    Dlatego słowo zaczyna się od klucza i ma po nim najwyżej dwie litery (edam to nie edamame). Mięso i ryby zostają szeroko (schabowy, z łososiem). */
@@ -449,7 +449,7 @@ export const offTxt=x=>typeof x.off==='number'?'−'+x.off+'%':x.off?String(x.of
    produkty.txt to wyciąg z Open Food Facts (licencja ODbL): produkty sprzedawane w Polsce i z polskim kodem kreskowym (590), z pełnymi wartościami.
    Ładuje się przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii: kod|nazwa|kcal|B|T|W|porcja|słowa do szukania|firma (1: porcja to cała sztuka, 0: bez wagi).
    Na początku pliku produkty z piekarni i sieci (tools/miejsca.txt), bez kodu. */
-export const DBV='2026-12-22c'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
+export const DBV='2026-12-22f'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
 /* ulubione: S.favs[id] = {name, kcal, p, f, c na 100 g, g porcja, code?, off?}. Id z nazwy, więc jeden produkt to zawsze jeden wpis.
    Odznaczenie zostawia wpis z off:1 i nowszym u, żeby wczytanie starszej kopii nie przywróciło gwiazdki. */
 export const favId=name=>'f:'+nz(name).replace(/\s+/g,' ').trim();

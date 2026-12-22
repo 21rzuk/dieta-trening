@@ -30,8 +30,8 @@ export function wpiszProp(d){const m=+d.m,k=d.k,t=(ost[d.m]||[])[+d.j];if(!t)ret
 export function poprawki(k,m){if(!po||po.k!==k||po.m!==m)return'';lp=[];
   const w=day(k).items,it=w.filter(i=>po.ids.includes(i.id));if(!it.length||!po.ids.includes(w[w.length-1].id)){po=null;return''}
   const N=[...new Set(it.map(i=>i.name))],z=po.z;
-  if(z){const g=it.filter(i=>i.name===z),H=zamiast(m,k,it,z),jest=new Set([...N,...H.map(i=>i.name)]);if(!g.length){po=null;return''}
-    if(N.length>1)lp.push({t:'Without: '+short(z),z,na:null});lp.push(...H.map(i=>({t:short(i.name),z,na:i})),...foodAlts(g[0]).filter(f=>!jest.has(f.name)).slice(0,Math.max(2,5-H.length)).map(f=>({t:short(f.name),z,na:f})))}
+  if(z){const g=it.filter(i=>i.name===z),H=zamiast(m,k,it,z,8),swoja=n=>H.find(i=>i.name===n),jest=new Set(N);if(!g.length){po=null;return''}
+    if(N.length>1)lp.push({t:'Without: '+short(z),z,na:null});const G=foodAlts(g[0]);for(const f of[...H.slice(0,2),...G.slice(0,3),...H.slice(2),...G.slice(3)])if(!jest.has(f.name)&&lp.length<7){jest.add(f.name);lp.push({t:short(f.name),z,na:swoja(f.name)||f})}} // dwie rzeczy z historii, trzy z tej samej grupy (orzechy za orzechy), potem reszta
   else lp=[...zmiany(m,k,it).map(x=>({...x,t:!x.na?'Without: '+short(x.z):x.z?short(x.z)+' → '+short(x.na.name):'+ '+short(x.na.name)})),...N.map(n=>({t:short(n),wyb:n}))];
   return`<div class="chips tpz" role="group" aria-label="${z?'Instead of: '+esc(short(z)):'Something different?'}"><span>${z?esc(short(z))+' →':'Different?'}</span>${lp.map((x,j)=>`<button data-a="pop" data-j="${j}"${x.wyb?' class="sk"':''}>${esc(x.t)}</button>`).join('')}</div>`}
 export function popraw(d){const x=lp[+d.j];if(!x||!po)return;if(x.wyb){po.z=x.wyb;U.render();return U.gone()}

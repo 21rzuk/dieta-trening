@@ -78,7 +78,7 @@ await shot('63b-dieta-na-poczatek');
 ok(await p.locator('.sec h2',{hasText:'Przegląd celu'}).count()===0,'świeży cel: bez przeglądu');
 // Postęp: waga dziś jako duża liczba z − i + (1.21.0)
 await p.locator('[data-t=postep]').click();await p.locator('[data-a=wagaA]').click();await p.waitForTimeout(150);
-ok((await p.inputValue('#wt'))==='77,1'&&nbs(await p.locator('.wst').textContent()).includes('Dzisiejsza waga jest zapisana'),'Postęp: waga dziś w dużej liczbie (77,1), z podpisem, że jest zapisana');
+ok((await p.inputValue('#wt'))==='77,1'&&nbs(await p.locator('.wst').textContent()).includes('Dzisiejsza jest już zapisana'),'Postęp: waga dziś w dużej liczbie (77,1), z podpisem, że jest zapisana');
 await tap('[data-a=nstep][data-t=wt][data-n="1"]');ok((await p.inputValue('#wt'))==='77,2','waga dziś: + o 0,1 kg');
 {const b=p.locator('[data-a=nstep][data-t=wt][data-n="1"]');await b.hover();await p.mouse.down();await p.waitForTimeout(1300);await p.mouse.up();await p.waitForTimeout(100);const v=num(await p.inputValue('#wt'));
  ok(v>=77.6&&v<=80,'przytrzymanie + przyspiesza ('+v+')');}

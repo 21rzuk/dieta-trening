@@ -1929,7 +1929,8 @@
   "Ustawienia, są nowości": "Settings, there is something new",
   "nowa rzecz": "new thing",
   "nowe rzeczy": "new things",
-  "nowych rzeczy": "new things"
+  "nowych rzeczy": "new things",
+  "Ciężar na próbę: zostaw zapas 1–2 powtórzeń": "Trial weight: leave 1–2 reps in reserve"
  },
  "bez": [
   "Good Lood",
@@ -3092,7 +3093,9 @@
   ".di",
   "data-a=\"wagaA\"",
   "pulpit",
-  "kro"
+  "kro",
+  "class=\"z0 pr\"",
+  ".ex.on .pr"
  ],
  "porcje": {
   "szklanka": "cup",

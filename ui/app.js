@@ -251,7 +251,7 @@ function exRow(e,ei){const d=e.sets.filter(s=>s.done),k=d.length>0&&d.length===e
 function exOn(w,e,ei,si,soft){const l=lastSets(e.name,w.id),wu=wuT(e),s=e.sets[si],bwx=BWX.test(e.name),at=`data-e="${ei}" data-s="${si}"`,kon=e.sets.every(s=>s.done),zero=soft&&!noKg(e.name,''),q=prop(e); // zero: puste kg znaczy tu „bez dociążenia”, więc widać 0, a nie prośbę o liczbę
   return`<div class="ex on"><button class="exn" data-a="exMenu" data-e="${ei}" aria-label="${esc(e.name)}, opcje"><span>${esc(e.name)}</span>${IC.dots}</button><p>${l?'Ostatnio '+serTx(e.name,l):jp(e.name)==='s'?'Pierwszy raz':q?'Ciężar na próbę: zostaw zapas 1–2 powtórzeń':'Pierwszy raz: skończ serię z zapasem 1–2 powtórzeń'}</p>${e.jak||WHYX.has(e.why)?`<p class="up">${esc(whyT(e))}</p>`:''}${exNote(e.name)?`<p class="nt">${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p>`+
     `<div class="ser">${e.sets.map((_,i)=>sk(e,ei,i,i===si)).join('')}${kon?`<button class="sk pl" data-a="setAdd" data-e="${ei}" aria-label="Jeszcze jedna seria">${IC.plus}</button>`:''}</div>`+
-    `<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Dociążenie w kg':'Ciężar w kg'}" placeholder="${q?kg(q):zero?'0':bwx?'+kg':'kg'}"${q?' class="z0 pr"':zero?' class="z0"':''} value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="${jp(e.name)==='s'?'Sekundy':'Powtórzenia'}" placeholder="${jp(e.name)}" value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>${soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">Na dole przesuń palcem po liczbie w górę albo w dół. Stuknięcie otwiera klawiaturę.</p>`:''}${!lsGet('fit.popr')&&!s.done&&e.sets.some(s=>s.done)?'<p class="whh">Pomyłka? Stuknij zapisaną serię.</p>':''}</div>`}
+    `<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Dociążenie w kg':'Ciężar w kg'}" placeholder="${q?kg(q):zero?'0':bwx?'+kg':'kg'}"${q?' class="z0 pr"':zero?' class="z0"':''} value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="${jp(e.name)==='s'?'Sekundy':'Powtórzenia'}" placeholder="${jp(e.name)}" value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>${soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">Inna liczba? Stuknij sąsiednią albo przesuń palcem.</p>`:''}${!lsGet('fit.popr')&&!s.done&&e.sets.some(s=>s.done)?'<p class="whh">Pomyłka? Stuknij zapisaną serię.</p>':''}</div>`}
 function vWorkout(w){
   const cur=curS(w),soft=coarse(),n=w.ex.reduce((n,e)=>n+e.sets.length,0),z=w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0); // bieżąca seria: jej liczby są kołami (na ekranie dotykowym)
   return`<div class="band"><div class="bar wbr"><h1 class="wn${TR.slowo(w.name)>11?' dl':''}">${TR.lam(w.name)}<small><span id="el"></span>${n?` · ${z} z ${pl(n,'serii','serii','serii')}`:''}</small></h1></div></div>`+
@@ -1429,7 +1429,8 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
    W bieżącej serii na kilogramach i powtórzeniach leży przezroczysty chwyt (.wh) z sąsiednimi wartościami. Palec w górę dokłada, w dół odejmuje po kroku
    ćwiczenia. Okienko z kręcącymi się liczbami stoi przez cały gest w jednym miejscu: nad wierszem, po stronie drugiej liczby, więc palec go nie zasłania
    (w 1.22.3 jechało za palcem i przeskakiwało, gdy brakowało miejsca). W trakcie gestu nic na stronie się nie przesuwa: rozgrzewka zmienia tekst i trening się
-   zapisuje dopiero po oderwaniu palca, a otwarta klawiatura chowa się na końcu. Krótkie stuknięcie bez ruchu otwiera klawiaturę, przytrzymanie pokazuje okienko.
+   zapisuje dopiero po oderwaniu palca, a otwarta klawiatura chowa się na końcu. Stuknięcie w dużą liczbę otwiera klawiaturę, w sąsiednią nad nią albo pod nią
+   (górne i dolne 28 px) wybiera ją od razu, a przytrzymanie pokazuje okienko.
    Drgnięcie przy każdym kroku: Android ma navigator.vibrate. Safari go nie ma, ale iPhone drga, gdy palec przeciąga systemowy przełącznik (input switch)
    przez środek, więc w chwycie leży niewidoczny przełącznik i przy kroku przeskakuje na drugą stronę palca. WebKit śledzi go dopiero po ok. 0,2 s dotyku. */
 const SW='switch'in HTMLInputElement.prototype;
@@ -1437,11 +1438,12 @@ let wd=null;
 const whSw=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'',whIn=(e,s)=>['w','r'].map(f=>{const n=whNb(e,f,s[f]);return`<div class="wh" data-w="${f}" aria-hidden="true"><i>${n[0]}</i><i>${n[1]}</i><em>${f==='r'?jp(e.name):BWX.test(e.name)?'+kg':'kg'}</em>${whSw()}</div>`}).join('');
 const whVal=(o,n)=>whAt(o.b,o.st,n),whSet=o=>{setVal(o.w,o.ei,o.si,o.f,qVal(o.e,o.f,whVal(o,o.n)));whTick(o)};
 const whPx=(run,dy)=>{const a=Math.abs(run);return run*dy<0||a<48?24:a<168?15:9}; // droga palca na krok (px): dwa pierwsze kroki spokojnie, im dalej w jedną stronę, tym gęściej, a cofnięcie znów spokojnie
+const whOb=(g,y)=>{const q=g.getBoundingClientRect(),k=y<q.top+28?0:y>q.bottom-28?1:-1;return k<0||!g.children[k].textContent?0:k?1:-1}; // -1, 1: stuknięta sąsiednia liczba, 0: duża albo sąsiedniej nie ma
 const whT=(o,e)=>Array.from(e.changedTouches).find(t=>t.identifier===o.id);
 document.addEventListener('touchstart',e=>{if(wd&&!Array.from(e.touches).some(t=>t.identifier===wd.id))whDrop();
   const t0=!wd&&e.target.closest?e.target:null,g=t0&&(t0.closest('.wh')||t0.matches('.set.nx.pis>input[data-f]')&&t0.parentNode.querySelector(`.wh[data-w=${t0.dataset.f}]`)),row=g&&g.closest('.set'),w=row&&active();if(!w)return; // przy klawiaturze koło przepuszcza palec do pola (strzałki ∧∨), więc ruch zaczyna się wtedy na samym polu
   const ei=+row.dataset.e,si=+row.dataset.s,x=w.ex[ei],s=x&&x.sets[si];if(!s)return;const f=g.dataset.w,{st,none,b}=whR(x,f,s[f]),t=e.changedTouches[0],k=1e-9;
-  const o=wd={g,row,w,e:x,ei,si,f,b,st,none,id:t.identifier,y:t.clientY,t0:performance.now(),pos:0,run:0,n:0,on:0,
+  const o=wd={g,row,w,e:x,ei,si,f,b,st,none,id:t.identifier,y:t.clientY,t0:performance.now(),pos:0,run:0,n:0,on:0,ob:t0.closest('.wh')?whOb(g,t.clientY):0,
     lo:Math.ceil((f==='r'?1:0)/st-k)-Math.ceil(b/st-k),hi:Math.floor(WHMX[f]/st+k)-Math.floor(b/st+k)};o.ht=setTimeout(()=>{if(wd===o&&!o.on)whOpen(o)},260)},{passive:true});
 document.addEventListener('touchmove',e=>{const o=wd,t=o&&whT(o,e);if(!t)return;let dy=o.y-t.clientY;
   if(!o.on){if(Math.abs(dy)<6)return;dy-=Math.sign(dy)*5;whOpen(o)} // do 6 px to jeszcze stuknięcie
@@ -1458,10 +1460,12 @@ function whClose(o){ // koniec gestu: zapis, rozgrzewka do nowego ciężaru, kla
   clearTimeout(o.ht);clearTimeout(o.tt);wd=null;if(!o.on)return;const a=document.activeElement;
   o.in.classList.remove('dw');o.g.style.cssText='';put('workouts',o.w.id);if(a&&a.matches('.set input'))a.blur();if(o.f==='w')wuSet(o.e,o.ei);if(o.run&&!lsGet('fit.kolo')){lsSet('fit.kolo','1');const h=$('#whh');if(h)h.remove()}}
 function whDrop(){const o=wd;if(!o)return;whClose(o);if(o.dr)o.dr.remove()} // ekran rysuje się od nowa pod palcem albo koniec dotyku nie dotarł
-const whEnd=e=>{const o=wd;if(!o||!whT(o,e))return;whClose(o);
+const whEnd=e=>{const o=wd;if(!o||!whT(o,e))return;const ob=!o.on&&e.type==='touchend'&&o.row.isConnected&&o.ob;
+  if(ob){whOpen(o);o.dr.getBoundingClientRect();o.run=ob;if(!o.none){o.n=ob;whSet(o)}} // okienko obraca się o jeden krok i gaśnie, jak po ruchu palca; kliknięcie idzie dalej do przełącznika, żeby iPhone drgnął
+  whClose(o);
   if(o.on){o.pos=o.n;o.dr.classList.add('off');whDraw(o);o.g.style.cssText='';setTimeout(()=>o.dr.remove(),320);if(!o.run&&e.cancelable)e.preventDefault()}
   else if(e.type==='touchend'&&o.row.isConnected){e.preventDefault();const i=o.row.querySelector(`input[data-f="${o.f}"]`);if(coarse()&&o.row.matches('.set.nx'))o.row.classList.add('pis');i.focus();i.select()} // z touchend iPhone też otwiera klawiaturę. Wiersz wraca na listę przed focus(), bo iPhone właśnie wtedy liczy, dokąd dosunąć stronę, i dosuwałby do miejsca na dole, którego już nie ma
-  if(SW)setTimeout(()=>{const s=o.g.isConnected&&o.g.querySelector('input');if(s)s.outerHTML=whSw()})}; // świeży przełącznik na następny ruch
+  if(SW)setTimeout(()=>{const s=o.g.isConnected&&!(ob&&wd&&wd.g===o.g)&&o.g.querySelector('input');if(s)s.outerHTML=whSw()},ob?400:0)}; // świeży przełącznik na następny ruch
 document.addEventListener('touchend',whEnd,{passive:false});document.addEventListener('touchcancel',whEnd);
 function whTick(o){ // jedno drgnięcie
   if(!SW){try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}return}

@@ -43,7 +43,7 @@ export const shortName = name => {
   if (o.length > 16) o = o.slice(0, 15) + '.';
   return o.toLocaleUpperCase('pl') || 'ĆWICZENIE';
 };
-const label = n => { const k = nameRow(n); return k ? k[2] : String(n || 'Ćwiczenie').trim() };
+export const label = n => { const k = nameRow(n); return k ? k[2] : String(n || 'Ćwiczenie').trim() };
 
 const BWX = /podciąganie|poręczach|dipy/;                       // masa ciała + dociążenie
 const CORE = /unoszenie nóg|kolan do klatki|russian twist|shoulder taps|plank/; // bez ciężaru liczą się powtórzenia

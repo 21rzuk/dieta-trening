@@ -11,7 +11,7 @@ const nazwa=k=>k.typ==='pole'?`wpisz „${String(k.v).split('\n')[0].slice(0,40)
 const wyglad=async p=>(p.plikow?'okno wyboru pliku, ':'')+await p.evaluate(()=>{const on=document.querySelector('#shade').classList.contains('on'),s=document.querySelector('#sheet'),h=s.querySelector('.top h2');
   return[__T.ekran(),on?(h?h.textContent:'arkusz'):'',on?[...s.querySelectorAll('input:not([type=range]),select,textarea')].map(x=>x.value).join('|')+' '+s.querySelectorAll('[data-a]').length+[...s.querySelectorAll('.gpl')].map(x=>/^Graj/.test(x.getAttribute('aria-label'))?' cisza':' gra'):'',document.querySelector('h1')?.textContent.replace(/\d+:\d\d/,'')].join(' / ')}); // bez zegara treningu
 
-module.exports=({tel,rob,zglos})=>{const t0=Date.now(),licz={przyciski:0,pary:0,osoby:{}},zmierzone=new Set(),podKom=new Set(),bezWpisu=new Set(),urwane=[],pola=new Map();
+module.exports=({tel,rob,zglos})=>{const t0=Date.now(),licz={przyciski:0,pary:0,osoby:{},drogi:{}},zmierzone=new Set(),podKom=new Set(),bezWpisu=new Set(),urwane=[],pola=new Map();
   async function zrob(p,k){let w;
     if(k.typ==='plik'){const e=(await p.evaluateHandle(k=>__T.znajdz(k),k.k)).asElement();if(!e)return null;await e.setInputFiles(k.v);w={}}
     else if(k.typ==='wypelnij'){for(const c of k.wyb){await p.evaluate(c=>__T.stuk('css:'+c,1),c);await tel.krok(p)}for(const x of k.pola)await p.evaluate(x=>__T.wpisz(x.k,x.v),x);w={}}
@@ -56,7 +56,7 @@ module.exports=({tel,rob,zglos})=>{const t0=Date.now(),licz={przyciski:0,pary:0,
         const drogo=tu.kroki.some(k=>k.drogo),dodaj=(k,dop)=>{if(drogo&&(k.typ!=='stuk'||/^nstep/.test(k.k)))return;const co=[k.typ,k.k,k.v&&k.typ==='pole'?k.v:k.dx||''].join('|'),n=tu.ekran+'|'+co,tresc=slowa(k.txt)+(k.gl?tu.dop:''),byl=juz.get(n);
           if(!byl){const i=(juz.get(co)||0)+1;if(i>NA&&k.typ!=='wypelnij')return;juz.set(co,i);juz.set(n,{t:new Set([tresc]),z:tu.zmian,ile:1,po:0})}
           else if(k.typ==='stuk'&&tu.dop&&!byl.t.has(tresc)&&byl.ile<(k.gl?10:6)){byl.t.add(tresc);byl.ile++}else if(tu.zmian>byl.z&&!byl.po)byl.po=1;else return;
-          poziom.push({kroki:[...tu.kroki,k],zmian:tu.zmian,dop:dop??tu.dop})};
+          licz.drogi[tu.ekran]=(licz.drogi[tu.ekran]||0)+1;poziom.push({kroki:[...tu.kroki,k],zmian:tu.zmian,dop:dop??tu.dop})};
         for(const x of tu.L)for(const k of doZrobienia(x,wpisz))dodaj(k,k.typ==='pole'?'✎'+(formularz.length>1?'':k.v.slice(0,14)):undefined);
         if((formularz.length>1||tu.wyb.length)&&!tu.dop&&!cel)dodaj({typ:'wypelnij',k:'pola',txt:'',wyb:tu.wyb,pola:formularz.map(x=>({k:x.k,v:(WPISY[x.k]||[x.liczba?'100':'test'])[0]}))},'wypełnione')}}
     return cel?null:ekrany}

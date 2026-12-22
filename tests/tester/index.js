@@ -74,7 +74,8 @@ async function klikaj(o,nr){
     if(teraz[2]){await zglos(p,o,'wstrzykniety-html',teraz[0],c.sig,'kod z nazwy został wykonany',kroki);await p.evaluate(()=>{delete window.__xss})}
     for(const[ms,sig,txt]of teraz[3])if(ms>400)await zglos(p,o,'wolno',ekran,sig,`„${txt}”: ${ms} ms`,kroki);
     if(teraz[4]>1)await zglos(p,o,'przewija-sie-w-bok',teraz[0],'strona',`o ${teraz[4]} px`,kroki);
-    const st=await tel.czytaj(p);for(const[r,t]of zleDane(st)){const kk=r+'|'+t;if(!poprz.has(kk)){poprz.add(kk);await zglos(p,o,r,ekran,c.sig,t,kroki)}}
+    let st=await tel.czytaj(p);const zle=()=>zleDane(st).filter(x=>!poprz.has(x.join('|')));if(zle().length){await gotowe(p);st=await tel.czytaj(p)} // liczba w trakcie pisania jeszcze się nie liczy: aplikacja poprawia ją po wyjściu z pola
+    for(const x of zle()){poprz.add(x.join('|'));await zglos(p,o,x[0],ekran,c.sig,x[1],kroki)}
     // „Cofnij” ma wrócić dokładnie do stanu sprzed stuknięcia
     if(po[1].n>przed[1].n&&po[1].cofnij&&po[1].on&&sens(st)!==stan0&&los()<.5){await tel.krok(p,250);const pasek=()=>p.evaluate(()=>{const b=document.querySelector('#toast button'),r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y);return r.width?{x,y,klaw:!!h&&h.id==='klaw'}:null});let r=await pasek();if(r&&r.klaw){await zglos(p,o,'pod-klawiatura',ekran,'#toast','„Cofnij” jest pod klawiaturą',kroki);await gotowe(p);r=await pasek()}
       if(r){await tel.dotknij(p,r.x,r.y,120);kroki.push('Cofnij');
@@ -122,7 +123,7 @@ async function uszkodzone(){const D=dzien(NOW),Z=[['urwany plik zapisu','{"days"
       await Promise.all(O.filter(o=>o.id!=='wszystko'&&(o.tylko==='ekrany'||T.length||/^(nowa|balagan)$/.test(o.id))&&z(o.id)).map(async o=>dolacz(await E.zwiedzaj(o,{juz:new Map([...juz].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}]))}))));if(robi('pola'))await E.pomylki()})():0,
     robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('zapis')?uszkodzone():0,
     ...(robi('losowo')?O.filter(o=>!o.tylko).map(klikaj):[])]);
-  const kod=mapa.size?await tel.kod():'';await tel.stop();for(const e of mapa.keys())if(!widziane.has(e))widziane.set(e,new Set(['wszystko']));
+  const kod=mapa.size?tel.kod:'';await tel.stop();for(const e of mapa.keys())if(!widziane.has(e))widziane.set(e,new Set(['wszystko']));
   for(const[k,z]of znalezione)if(z.regula==='wolno'&&z.ile<3)znalezione.delete(k); // jedno zacięcie to zwykle komputer testowy, nie aplikacja
   const baza=fs.existsSync(BAZA)?JSON.parse(fs.readFileSync(BAZA,'utf8')):null,R=['blad','niewygoda','drobiazg'];
   for(const c of czasy){c.bylo=baza&&baza.czasy[c.id];if(c.ok&&c.bylo!=null&&c.razem>c.bylo){const key='dluzej-niz-bylo|'+c.id;znalezione.set(key,{key,regula:'dluzej-niz-bylo',rodzaj:'niewygoda',el:c.id,opis:`${c.nazwa}: ${c.razem}, było ${c.bylo}`,ekrany:['Zadanie'],osoby:[],ile:1,kroki:[],zrzut:''})}}

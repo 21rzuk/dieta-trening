@@ -1822,7 +1822,15 @@
   "seria zrobiona": "set done",
   "serie zrobione": "sets done",
   "serii zrobionych": "sets done",
-  "jeszcze {0}": "{0} more"
+  "jeszcze {0}": "{0} more",
+  "ostatnio serie dopisane z planu, więc ten sam cel": "last time the sets were filled in from the plan, so the target stays the same",
+  "Dopisz {0} jak w planie": "Add {0} as planned",
+  "serię": "set",
+  "Dopisane z planu: {0}": "Added from the plan: {0}",
+  "Nie podnoszą celu.": "They don't raise your target.",
+  "Nic nie odhaczone": "Nothing ticked off",
+  "Nie zapisuj treningu": "Don't save this workout",
+  "z planu": "from the plan"
  },
  "bez": [
   "Good Lood",
@@ -2926,7 +2934,8 @@
   ".sk[data-e=\"{0}\"][data-s=\"{1}\"]",
   "[data-p=w]",
   "[data-p=r]",
-  ".ex.on"
+  ".ex.on",
+  "s3"
  ],
  "porcje": {
   "szklanka": "cup",

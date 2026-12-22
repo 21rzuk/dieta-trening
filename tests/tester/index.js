@@ -107,7 +107,8 @@ async function klikaj(b,o,nr){
     if(po[1].n>przed[1].n&&po[1].cofnij&&po[1].on&&sens(st)!==stan0&&los()<.5){await p.waitForTimeout(250);let r=await p.locator('#toast button').boundingBox();if(r&&await p.evaluate(([x,y])=>{const h=document.elementFromPoint(x,y);return!!h&&h.id==='klaw'},[r.x+r.width/2,r.y+r.height/2])){await zglos(p,o,'pod-klawiatura',ekran,'#toast','„Cofnij” jest pod klawiaturą',kroki);await gotowe(p);r=await p.locator('#toast button').boundingBox()}
       if(r){await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);await p.waitForTimeout(120);kroki.push('Cofnij');
       const wrocil=sens(await czytaj(p)),bez=x=>/^save(Food|Portion)$/.test(c.a)?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x; // własny produkt i produkt z bazy online zostają na liście, cofa się tylko wpis
-      if(bez(wrocil)!==bez(stan0))await zglos(p,o,'cofnij',ekran,c.sig,`po „${po[1].txt.slice(0,50)}” różni się: ${roznica(stan0,wrocil)}`,kroki)}}
+      const n=p.url().includes('/en/')?x=>bez(x).replace(/"name":"(?:[^"\\]|\\.)*"/g,''):bez; // po zmianie języka nazwy w zapisie tłumaczą się przy pierwszej zmianie
+      if(n(wrocil)!==n(stan0))await zglos(p,o,'cofnij',ekran,c.sig,`po „${po[1].txt.slice(0,50)}” różni się: ${roznica(stan0,wrocil)}`,kroki)}}
     if(k%30===29){const a=sens(await czytaj(p));await p.reload();await p.waitForFunction(()=>document.querySelector('#nav button'));await p.waitForTimeout(300);const c2=sens(await czytaj(p));kroki.push('zamknięcie i ponowne otwarcie');
       const stary=new Set(Object.entries(JSON.parse(a).workouts||{}).filter(([,w])=>!w.end&&w.start<NOW-4*36e5).map(([id])=>id)),bez=x=>{const s=JSON.parse(x);s.workouts=Object.fromEntries(Object.entries(s.workouts||{}).filter(([id])=>!stary.has(id)));return JSON.stringify(s)}; // trening bez ruchu od 4 godzin aplikacja sama kończy przy starcie
       if(bez(a)!==bez(c2))await zglos(p,o,'zgubione-dane',ekran,'start',`różni się: ${roznica(bez(a),bez(c2))}`,kroki)}
@@ -116,7 +117,7 @@ async function klikaj(b,o,nr){
 
 async function naCzas(b,O){const wyn=[];
   for(const t of zadania(D,czytaj)){const o=O.find(x=>x.id===t.osoba),p=await otworz(b,o),m={stukniecia:0,znaki:0};
-    m.tap=async s=>{const l=p.locator(s).first();await l.tap({timeout:4000,force:await l.evaluate(e=>!!e.nextElementSibling&&e.nextElementSibling.tagName==='HS-N'||!!e.parentNode.querySelector('.nbp'))});m.stukniecia++;await p.waitForTimeout(120)};m.pisz=async(s,v)=>{await m.tap(s);await p.locator(s).first().fill(v);m.znaki+=v.length;await p.waitForTimeout(1200)};
+    m.tap=async s=>{const l=p.locator(s).first();await l.tap({timeout:4000,force:await l.evaluate(e=>!!e.nextElementSibling&&e.nextElementSibling.tagName==='HS-N'||e.tagName==='INPUT'&&!!e.parentNode.querySelector('.nbp'))});m.stukniecia++;await p.waitForTimeout(120)};m.pisz=async(s,v)=>{await m.tap(s);await p.locator(s).first().fill(v);m.znaki+=v.length;await p.waitForTimeout(1200)};
     let ok=false,e='';try{if(t.przygotuj){await t.przygotuj(p);await p.waitForTimeout(200)}await t.rob(m);await p.waitForTimeout(200);ok=await t.ok(p)}catch(x){e=x.message.split('\n')[0]}
     const razem=m.stukniecia+m.znaki;wyn.push({id:t.id,nazwa:t.nazwa,stukniecia:m.stukniecia,znaki:m.znaki,razem,limit:t.limit,ok});
     if(!ok)await zglos(p,o,'zadanie-nieudane','Zadanie',t.id,`${t.nazwa}${e?': '+e:''}`,[]);else if(razem>t.limit)await zglos(p,o,'za-duzo-stukniec','Zadanie',t.id,`${t.nazwa}: ${razem}, cel ${t.limit}`,[]);

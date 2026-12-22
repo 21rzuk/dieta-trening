@@ -16,8 +16,8 @@ for r in reversed(k):
 export UDID;echo "urządzenie $UDID" >> $OUT/budowa.txt
 (xcrun simctl boot $UDID;xcrun simctl bootstatus $UDID -b;xcrun simctl spawn $UDID defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true;xcrun simctl spawn $UDID defaults write com.apple.Preferences AutomaticMinimizationEnabled -bool false;echo gotowy) > $OUT/budowa-symulator.txt 2>&1 &
 B=$!
-HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen >> $OUT/budowa.txt 2>&1
-xcodegen generate >> $OUT/budowa.txt 2>&1
+# gotowy projekt z poprzedniego biegu leży w repo: xcodegen (ok. 20 minut budowania na Intelu) tylko wtedy, gdy go nie ma albo jest starszy niż project.yml
+if [ ! -f Pilot.xcodeproj/project.pbxproj ];then HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen >> $OUT/budowa.txt 2>&1;xcodegen generate >> $OUT/budowa.txt 2>&1;fi
 xcodebuild build-for-testing -project Pilot.xcodeproj -scheme Pilot -destination "id=$UDID" -derivedDataPath /tmp/dd > /tmp/xcode.txt 2>&1;K=$?
 grep -E "error:|warning: .*Pilot|\*\* " /tmp/xcode.txt | sort -u | head -60 > $OUT/xcode-bledy.txt;tail -30 /tmp/xcode.txt > $OUT/xcode-koniec.txt;echo "budowa: kod $K, $(date)" >> $OUT/budowa.txt
 wait $B

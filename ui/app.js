@@ -420,7 +420,7 @@ let nwOd=lsGet('fit.nowe')||(prevV?'0':VER),nwS=[],nwI=-1; // nwS: rzeczy nowe w
 if(!lsGet('fit.nowe')&&!prevV)lsSet('fit.nowe',VER);
 const nwMa=x=>x.k!=='uwagi'||!!uwAdr(),nwOk=()=>{nwOd=VER;lsSet('fit.nowe',VER)},nwIl=()=>nowsze(nwOd).filter(nwMa).length;
 const zeb=()=>{const n=nwIl();return`<button class="ib${n?' kro':''}" data-a="settings" aria-label="${n?'Ustawienia, są nowości':'Ustawienia'}">${IC.gear}</button>`};
-const nwR=new Set,nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<10&&nwS.includes(x))),nwIle=(g,L)=>nwR.has(g)||L.length<5?L.length:3; // lista rośnie z każdą wersją, więc starsze rzeczy w grupie czekają pod „Starsze” (nwR: grupy rozwinięte)
+const nwR=new Set,nwPr=x=>x.k==='sedzia'&&!S.settings.sedz,nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<10&&nwS.includes(x))).sort((a,b)=>nwPr(b)-nwPr(a)),nwIle=(g,L)=>nwR.has(g)||L.length<5?L.length:3; // lista rośnie z każdą wersją, więc starsze rzeczy w grupie czekają pod „Starsze” (nwR: grupy rozwinięte). nwPr: niewłączona próba stoi w grupie pierwsza, bo „Pokaż” jest jej jedynym włącznikiem
 const nwKol=()=>[...(nwS.length<10?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
 const nwRow=x=>`<div class="row"><div>${esc(x.t)}<small>${esc(x.o)}</small><small class="gdz">${esc(x.w)}</small></div>${NWG[x.k]?`<button class="btn sec2" data-a="nwGo" data-k="${x.k}">Pokaż</button>`:''}</div>`;
 const nwSek=(t,L,g)=>{const n=g?nwIle(g,L):L.length;return L.length?`<p class="fh">${t}</p><div class="card">${L.slice(0,n).map(nwRow).join('')}${n<L.length?`<button class="row" data-a="nwSt" data-g="${g}"><div>Starsze (${L.length-n})</div></button>`:''}</div>`:''};

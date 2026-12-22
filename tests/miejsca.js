@@ -11,6 +11,13 @@ const P=fs.readFileSync(path.join(R,'produkty.txt'),'utf8').split('\n');let m=''
 for(const l of fs.readFileSync(path.join(R,'tools/miejsca.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;if(l[0]==='='){[m,sl='']=l.slice(1).split('|')[0].split(';').map(x=>x.trim());continue}
   const a=l.split('|'),w=['',`${a[0]} (${m})`,...a.slice(1,5),a[5],sl,a[5]?'1':'0'].join('|');if(!P.includes(w))brak.push(w)}
 ok(!brak.length,'cała lista jest w produkty.txt '+brak.slice(0,3));
+// firmy z listy zna też kod (SIECI): bez promocji z marketu, poza listą zakupów i poza paragonem
+const V='?v='+(fs.readFileSync(path.join(R,'ui/app.js'),'utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V),{SIECI,pmatch}=await I('foods.js'),{S}=await I('state.js'),{shift,today}=await I('util.js'),{lista}=await I('zakupy.js'),{listy}=await I('paragon.js');
+const F=fs.readFileSync(path.join(R,'tools/miejsca.txt'),'utf8').split('\n').filter(l=>l[0]==='=').map(l=>l.slice(1).split(/[|;]/)[0].trim());ok(F.every(f=>SIECI.includes(f))&&SIECI.every(f=>F.includes(f)),'SIECI w core/foods.js zgadza się z listą: '+F.join(', '));
+ok(pmatch({k:['szynk']},'Szynka z indyka')&&!pmatch({k:['szynk']},'Bagietka z szynką ('+F[F.length-1]+')'),'szynka z gazetki nie jest promocją na bagietkę z sieci');
+for(let i=1;i<=7;i++)S.days[shift(today(),-i)]={id:shift(today(),-i),items:[{name:'Big Mac (McDonald\'s)',g:235,kcal:543,p:27,f:28,c:42,meal:1},{name:'Skyr naturalny',g:150,kcal:95,p:18,f:0,c:6,meal:0},{name:'Pizza (Ristorante)',g:300,kcal:700,p:25,f:30,c:80,meal:2}]};
+{const z=lista(),n=[...z.L,...z.moze].map(x=>x.name);ok(n.includes('Skyr naturalny')&&n.includes('Pizza (Ristorante)')&&!n.some(x=>/McDonald/.test(x)),'lista zakupów bez jedzenia z sieci: '+n.join(', '))}
+ok(!listy({L:[{name:'Bagietka z szynką (X)',firma:'x'},{name:'Bagietka',firma:undefined}]})[3][0].some(f=>f.firma),'na paragonie nie ma jedzenia z sieci');
 const b=await chromium.launch({...(CHROME?{executablePath:CHROME}:{}),args:['--no-sandbox']});
 const ctx=await b.newContext({viewport:{width:390,height:844},colorScheme:process.argv[2]||'light',hasTouch:true});
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);localStorage.setItem('fit.zdr','1')},JSON.stringify({settings:{},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}));

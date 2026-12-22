@@ -1,5 +1,6 @@
 # Produkty z piekarni, kawiarni i sieci z gotowym jedzeniem, przepisane ze stron samych firm. Nakłada je tools/miejsca.py.
 # Format: nazwa|kcal|białko|tłuszcz|węglowodany (na 100 g)|waga całej sztuki w g (puste, gdy firma jej nie podaje albo to cały bochenek czy ciasto na wiele porcji). Czego firma nie podaje, tego tu nie ma.
+# Nową markę trzeba dopisać też do SIECI w core/foods.js (pilnuje tego tests/miejsca.js).
 # „= Marka | adres | data odczytu” zaczyna firmę; markę skrypt dopisuje do nazwy w nawiasie.
 # Po średniku przy marce: inne zapisy, po których też ma się znaleźć.
 = Lubaszka | https://lubaszka.pl/nasze-produkty/ | 2026-12-22

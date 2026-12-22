@@ -1,4 +1,15 @@
 # Wyciąg z Open Food Facts (openfoodfacts.org), licencja ODbL 1.0. Stan na 2026-12-21. Format: kod|nazwa|kcal|białko|tłuszcz|węglowodany (na 100 g)|porcja w g|polskie słowa do szukania (przy obcych nazwach)
+# Bez kodu: produkty z piekarni i sieci, ze stron tych firm (adresy w tools/miejsca.txt), nie z Open Food Facts.
+|Pizza salami (Lubaszka)|218|10|6.2|30|250||1
+|Pizza hawajska (Lubaszka)|215|11|5|31|250||1
+|Pizza margherita (Lubaszka)|210|10|5.3|30|250||1
+|Focaccia Di Parma (Lubaszka)|279|11|16|22|300||1
+|Focaccia Caprese (Lubaszka)|239|9.6|14|18|300||1
+|Cebulak Warszawski (Lubaszka)|251|6.9|10|32|110||1
+|Kanapka z kurczakiem (Lubaszka)|174|7.7|7.6|18|220||1
+|Pasztecik z kurczakiem BBQ (Lubaszka)|338|10|20|29|120||1
+|Bułka wysokobiałkowa (Lubaszka)|279|18|8.5|30|100||1
+|Skyrnik (Lubaszka)|248|7.2|20|9.3|170||1
 80177173|Nutella (Ferrero)|539|6.3|30.9|57.5|15
 20005733|Orzechy włoskie, łuskane (Alesto)|712|15.5|69.1|3.7|30
 20724696|Migdały łuskane (Alesto)|621|24.5|53.3|4.8|30

@@ -121,6 +121,7 @@ const LATKI = {
     ["import {DRUGI,INNY,naDrugi,wJezyku} from", "import {DRUGI,INNY,naDrugi,plEx,wJezyku,wz} from"],
     ["ui\\/app\\.js", "ui\\/app-en\\.js"],
     ["'produkty.txt?v='", "'" + PRE + "i18n/products-en.txt?v='"],
+    [/<p class="cap"[^>]*>Piekarnie i sieci z gotowym jedzeniem.*?<\/p>/, ''], // tych firm nie ma w products-en.txt
     ["'polityka.html'", "'" + PRE + "polityka.html'", 2],
     // gazetek z promocjami po angielsku nie ma
     ["JSON.parse(lsGet('fit.promo')||'null')", "null"],

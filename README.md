@@ -208,6 +208,8 @@ python3 tools/off_clean.py j.tsv j.txt RRRR-MM-DD
 python3 tools/off_merge.py produkty.txt j.txt RRRR-MM-DD > nowy.txt && mv nowy.txt produkty.txt
 ```
 
+Na początku `produkty.txt` są produkty z piekarni i sieci z gotowym jedzeniem (np. „Pizza salami (Lubaszka)”), bez kodu kreskowego. Nie pochodzą z Open Food Facts: wartości i wagi są przepisane ze stron tych firm do `tools/miejsca.txt` (z adresem i datą odczytu). Po każdym odświeżeniu pliku, na samym końcu, trzeba je dołożyć: `python3 tools/miejsca.py produkty.txt --zapisz`. Skrypt sprawdza też, czy kalorie zgadzają się z makro.
+
 Po podmianie pliku trzeba zmienić `DBV` w `core/foods.js`, żeby telefony pobrały nową wersję.
 
 Produkty spoza tej bazy można znaleźć online w Open Food Facts. Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie działa na opublikowanej stronie, ale serwer potrafi odmówić go anonimowym klientom z niektórych sieci i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.

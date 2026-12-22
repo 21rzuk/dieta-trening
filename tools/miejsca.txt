@@ -1,0 +1,14 @@
+# Produkty z piekarni, kawiarni i sieci z gotowym jedzeniem, przepisane ze stron samych firm. Nakłada je tools/miejsca.py.
+# Format: nazwa|kcal|białko|tłuszcz|węglowodany (na 100 g)|waga całej sztuki w g (puste, gdy firma jej nie podaje albo to cały bochenek czy ciasto na wiele porcji). Czego firma nie podaje, tego tu nie ma.
+# „= Marka | adres | data odczytu” zaczyna firmę; markę skrypt dopisuje do nazwy w nawiasie.
+= Lubaszka | https://lubaszka.pl/nasze-produkty/ | 2026-12-22
+Pizza salami|218|10|6.2|30|250
+Pizza hawajska|215|11|5|31|250
+Pizza margherita|210|10|5.3|30|250
+Focaccia Di Parma|279|11|16|22|300
+Focaccia Caprese|239|9.6|14|18|300
+Cebulak Warszawski|251|6.9|10|32|110
+Kanapka z kurczakiem|174|7.7|7.6|18|220
+Pasztecik z kurczakiem BBQ|338|10|20|29|120
+Bułka wysokobiałkowa|279|18|8.5|30|100
+Skyrnik|248|7.2|20|9.3|170

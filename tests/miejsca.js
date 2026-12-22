@@ -1,0 +1,24 @@
+// Test: produkty z piekarni i sieci (tools/miejsca.txt) w wyszukiwarce, z wagą całej sztuki. Dane wymyślone.
+// 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/miejsca.js [light|dark]
+let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
+const CHROME=process.env.CHROME||(fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined);
+let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
+(async()=>{
+const R=path.join(__dirname,'..');let s='';try{s=execFileSync('python3',[path.join(R,'tools/miejsca.py'),path.join(R,'produkty.txt')],{encoding:'utf8'}).trim()}catch(e){s='';console.log(String(e.stderr))}
+ok(/produktów/.test(s),'lista bez błędów: '+s);
+const P=fs.readFileSync(path.join(R,'produkty.txt'),'utf8').split('\n');let m='',brak=[];
+for(const l of fs.readFileSync(path.join(R,'tools/miejsca.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;if(l[0]==='='){m=l.slice(1).split('|')[0].trim();continue}
+  const a=l.split('|'),w=['',`${a[0]} (${m})`,...a.slice(1,5),...(a[5]?[a[5],'','1']:[])].join('|');if(!P.includes(w))brak.push(w)}
+ok(!brak.length,'cała lista jest w produkty.txt '+brak.slice(0,3));
+const b=await chromium.launch({...(CHROME?{executablePath:CHROME}:{}),args:['--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:390,height:844},colorScheme:process.argv[2]||'light',hasTouch:true});
+await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);localStorage.setItem('fit.zdr','1')},JSON.stringify({settings:{},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}));
+const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
+await p.locator('[data-a=add][data-m="0"]').first().click();
+await p.fill('#q','nutella');await p.waitForFunction(()=>/Nutella/.test(document.querySelector('#fl').innerText));
+for(const[q,re]of[['pizza salami',/Pizza salami \(Lubaszka\)[^]*?218 kcal[^]*?250\sg/],['lubaszka pizza',/Pizza hawajska \(Lubaszka\)/],['focaccia di parma',/Focaccia Di Parma \(Lubaszka\)[^]*?279 kcal[^]*?300\sg/]]){
+  await p.fill('#q',q);await p.waitForTimeout(150);const t=await p.locator('#fl').innerText();ok(re.test(t),`„${q}” → ${t.replace(/\s+/g,' ').slice(0,110)}`)}
+ok(!errs.length,'bez błędów na stronie '+errs);
+await b.close();console.log(fails?`\n${fails} FAIL`:'\nwszystko ok');process.exit(fails?1:0)})();

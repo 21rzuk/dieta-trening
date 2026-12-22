@@ -21,4 +21,4 @@ if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/uwagi-'+scheme+'.p
 await akcja('#sheet [data-s=info]');await akcja('#sheet [data-s=uwagi]');await p.fill('#uwadr','');await akcja('[data-a=uwZap]');
 ok(await link.count()===0,'pusty adres chowa przycisk');
 ok(!errs.length,'bez błędów strony '+errs.join('; '));
-await b.close();console.log(fails?`${fails} do poprawy`:'Wszystko przeszło');process.exit(fails?1:0)})();
+await b.close();console.log(fails?`FAILED: ${fails}`:'ALL PASSED');process.exit(fails?1:0)})();

@@ -1,5 +1,7 @@
 {
  "teksty": {
+  "Cały dzień": "Whole day",
+  "{0}: propozycje, przesuń w bok": "{0}: suggestions, swipe sideways",
   "Seria {0} z {1}": "Set {0} of {1}",
   "Trening pod kciukiem": "Workout under your thumb",
   "Trening › pasek na dole": "Workout › bar at the bottom",
@@ -1954,6 +1956,9 @@
   "McDonald's"
  ],
  "kod": [
+  "data-z=\"lod\"",
+  ".tpk",
+  "tpk",
   ".pis",
   "INPUT",
   ".dk",

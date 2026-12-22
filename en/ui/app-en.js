@@ -23,6 +23,7 @@ import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.38.0';
 import {drgIn,pas,pasInit,pasN} from './pas.js?v=1.38.0';
 import {kes} from '../core/kesy.js?v=1.38.0';
 import {kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ} from './kesy.js?v=1.38.0';
+import {karta,kartaInit,poRysowaniu,wpiszProp} from './karta.js?v=1.38.0';
 import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.38.0';
 import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.38.0';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -160,14 +161,12 @@ function vDieta(){
   const mac=hasK?`${pbar()}<p class="m2">Fat <b>${r(t.f)}</b>${g.f>0?' / '+g.f:''} g · Carbs <b>${r(t.c)}</b>${g.c>0?' / '+g.c:''} g</p><div><span>Eaten</span><span><b>${r(t.kcal)}</b> / ${lo}–${hi}<small> kcal</small></span></div>`:`${bar('p','Protein',t.p,g.p)}<button class="setg" data-a="setGoal">Set a goal</button>`;
   const big=!hasK?`<b class="num">${r(t.kcal)}</b><span>kcal eaten</span>`:zone==='pod'?`<b class="num">${r(lo-t.kcal)}</b><span>kcal to goal</span>`:zone==='w'?`<b class="ok">On target</b><span>${r(t.kcal)} kcal</span>`:`<b class="num">${r(t.kcal-hi)}</b><span>kcal over goal</span>`;
   let h=head()+`<div class="sum"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/lo):1)} ${C}"/>`:''}</svg><div>${big}</div></div><div class="mac${hasK?'':' nog'}">${mac}</div></div></div>`;
-  const y=day(shift(cur,-1));
   const gora=cur===today()?pasek():'',dol=[];
   h+=nwCard()+gora; // nad posiłkami stoi tylko pierwsza rzecz z tej listy, reszta w tej samej kolejności pod posiłkami; pytanie o stół przed wagą, bo karta wagi liczy z niego pierogi
-  if(!d.items.length&&y.items.length&&!y.stol)h+=`<div class="sec"><button class="btn sec2 wide prz" data-a="copyDay">Whole day, ${jak(shift(cur,-1))} · ${r(tot(y.items).kcal)} kcal</button></div>`;
   MEALS.forEach((m,mi)=>{
     const it=d.items.filter(i=>i.meal===mi),mt=tot(it);
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${it.length?r(mt.kcal)+' kcal':''}</span></div>`+ // propozycje stoją poza kartą, przerywaną linią: w karcie jest tylko to, co wpisane
-      (it.length?'':tpls(mi).map((t,j)=>`<button class="row tpl" data-a="tpl" data-m="${mi}" data-j="${j}"><div><b class="tl">${esc(t.label)}</b>${esc(names(t.it))}</div><b>${r(tot(t.it).kcal)}</b><span class="tpp" aria-hidden="true">${IC.plus}</span></button>`).join(''))+
+      (it.length?'':karta(cur,mi))+
       `<div class="card">`+grpd(it).map(g=>przes(esc(g[0].id),rowItem(g))).join('')+
       `<button class="row addrow" data-a="add" data-m="${mi}">+ Add</button></div></div>`;
   });
@@ -307,7 +306,7 @@ function vPostep(){
 function render(){
   whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():tab==='trening'?vTrening():vPostep();
   $('#nav').innerHTML=[['dieta','Diet',IC.food],['trening','Workout',IC.gym],['postep','Progress',IC.chart]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');
-  tick();upBar();PLY.paint($('#v'));
+  if(tab==='dieta')poRysowaniu();tick();upBar();PLY.paint($('#v'));
 }
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
 let wlp=false;
@@ -391,7 +390,8 @@ const NWG={
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
   uwagi(){A.settings();return'#sheet .uwr'},
 };
-function tu(el){const sh=$('#sheet'),w=sh.contains(el),q=el.getBoundingClientRect(); // w arkuszu przewija się sam arkusz: scrollIntoView na iPhonie rusza też stronę pod nim
+function tu(el){const tk=el.closest('.tpk');if(tk)tk.scrollLeft+=el.getBoundingClientRect().left-16; // karta stojąca z boku
+  const sh=$('#sheet'),w=sh.contains(el),q=el.getBoundingClientRect(); // w arkuszu przewija się sam arkusz: scrollIntoView na iPhonie rusza też stronę pod nim
   if(w){const s=sh.getBoundingClientRect();if(q.top<s.top+60||q.bottom>s.bottom-20)sh.scrollTop+=q.top-s.top-s.height/3}else scrollTo({top:scrollY+q.top-innerHeight/3,behavior:calm()});
   document.querySelectorAll('.tu').forEach(e=>e.classList.remove('tu'));el.classList.add('tu');setTimeout(()=>el.classList.remove('tu'),3e3)}
 
@@ -434,13 +434,6 @@ function loadDB(){
 let cand=[],oncand=[],addMeal=0,pick=null,newCode='';let adl=[],KA=null,zd=null; // adl: id pozycji dodanych w tym otwarciu arkusza; KA: produkty dla zdania; zd: rozpoznany posiłek
 function setFav(f,on,g){const id=favId(f.name);
   S.favs[id]=on?{name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g:Math.max(1,r(g||f.g||100)),...(f.code?{code:f.code}:{})}:{...(S.favs[id]||{}),name:f.name,off:1};put('favs',id)}
-function tpls(meal){ // [{k, it, label}]: najpierw ostatni skład tego posiłku, potem najczęstszy inny z 14 dni
-  const ks=Object.keys(S.days).filter(k=>k<cur&&!S.days[k].stol).sort().reverse().slice(0,30),m=new Map,d14=shift(cur,-14);
-  for(const k of ks){const it=S.days[k].items.filter(i=>i.meal===meal&&i.g>0);if(!it.length)continue;
-    const key=it.map(i=>nz(i.name)).sort().join('|');let x=m.get(key);if(!x)m.set(key,x={k,it,n:0});if(k>=d14)x.n++}
-  const l=[...m.values()];if(!l.length)return[];
-  const b=l.slice(1).filter(x=>x.n>=2).sort((x,y)=>y.n-x.n)[0];
-  return[l[0],...(b?[b]:[])].map(x=>({...x,label:'S'+jak(x.k).slice(1)}))}
 let swapAlts=[],swapItem=null,parItem=null; // parItem: linia paragonu, dla której szukam produktu ręcznie
 function swapBlock(i){swapAlts=foodAlts(i);
   const n=grpOf(i).length;return`<div class="swap"><label>Swap for, same ${n>1?n+' × ':''}${r(i.g)} g</label><div class="chips">${swapAlts.map((a,j)=>`<button data-a="swapTo" data-j="${j}">${esc(short(a.name))}</button>`).join('')}<button class="more" data-a="swapAny">Search for another</button></div></div>`}
@@ -886,12 +879,9 @@ const A={
     sheet('Deals',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Once you log meals or add foods to your favorites, deals on the things you eat most will show up here.':'No deals in this group right now.'}</div>`}</div><p class="cap" style="padding-left:0">Prices copied from the Lidl and Biedronka leaflets${PROMO&&PROMO.updated?', as of '+dshort(PROMO.updated):''}. Many of them need the store's app, and the offer may differ between stores. The price per 100 g of protein is approximate.${src?' Sources: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Don't show deals in Diet</button>`)},
   promoOff(){const inSet=$('#sheet .top h2')&&$('#sheet .top h2').textContent==='Diet';S.settings.promo=0;put('settings','main');close();render();if(inSet)SET.dieta();toast('Deals hidden. You can turn them on in Settings, in the Diet section.')},
   promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Deals will show up in Diet')},
-  tpl(d){const m=+d.m,t=tpls(m)[+d.j];if(!t)return;const dd=day(cur,1),ids=[];
-    for(const x of t.it){const id=uid();ids.push(id);dd.items.push({...x,id,meal:m})}put('days',cur);render();
-    toast(MEALS[m]+' '+t.label+': '+pl(ids.length,'food','foods','foods'),()=>{dd.items=dd.items.filter(i=>!ids.includes(i.id));put('days',dd.id);render()})},
+  prop(d,el){wpiszProp(d,el)},
   swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
   swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Swap: '+short(i.name);onlyKod()},
-  copyDay(){const d=day(cur,1);for(const x of day(shift(cur,-1)).items)d.items.push({...x,id:uid()});put('days',cur);render();toast('Day copied',()=>{d.items=[];put('days',d.id);render()})},
   newFood(d){const q=$('#q');if(!(d&&d.k))newName=q&&!zd?q.value.trim().slice(0,90):''; // k: ze zdjęcia albo z kodu, nazwa już jest; inaczej to, co wpisane w „Szukaj”
     if(newName)newName=newName[0].toUpperCase()+newName.slice(1);const f=!(d&&d.k);
     sheet('My own food',`${f?etyIn('Take a photo of the label')+etyGal()+'<p class="cap" style="padding:0 0 12px">Calories and macros per 100 g fill in by themselves. The photo never leaves your phone.<span id="prm"></span></p>':''}<label for="fn">${f?'Or type it in: name':'Name'}</label><input id="fn" value="${esc(newName)}" placeholder="e.g. Vanilla skyr"><p class="cap" style="padding:10px 0 0">Values per 100 g, from the label</p><div class="g4"><div><label for="fk">kcal</label><input id="fk" inputmode="decimal"></div><div><label for="fp">Protein</label><input id="fp" inputmode="decimal"></div><div><label for="ff">Fat</label><input id="ff" inputmode="decimal"></div><div><label for="fc">Carbs</label><input id="fc" inputmode="decimal"></div></div><label for="fg">Typical portion in grams</label><input id="fg" inputmode="decimal" placeholder="${newName?regula(newName,null).g:100}"><button class="btn wide" style="margin-top:14px" data-a="saveFood">Save and add</button>`);if(f)pobranie()},
@@ -1351,6 +1341,7 @@ klockiInit({
    więc mierzymy ją i powiększamy swoje teksty o tyle samo, do 135%. Zwykły rozmiar i inne telefony: nic się nie zmienia. */
 function tekst(){let k=1;try{if(navigator.maxTouchPoints&&CSS.supports('font','-apple-system-body')){const e=document.createElement('i');e.id='sysf';e.style.cssText='font:-apple-system-body;-webkit-text-size-adjust:100%;position:absolute;visibility:hidden';document.body.append(e);k=Math.min(1.35,parseFloat(getComputedStyle(e).fontSize)/17||1);e.remove()}}catch(_){}
   const d=document.documentElement,on=k>1.04;d.classList.toggle('duzy',on);on?d.style.setProperty('--tx',r(k*100)+'%'):d.style.removeProperty('--tx')}
+kartaInit({render,toast,gone,put,znak:IC.ok});
 przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Delete',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Double',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}

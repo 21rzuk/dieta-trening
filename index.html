@@ -143,6 +143,7 @@ nav button[aria-current=true]{color:#fff}nav button[aria-current=true]::after{co
 /* arkusz */
 #shade{position:fixed;inset:0;z-index:10;background:#000b;display:none;align-items:flex-end;justify-content:center}
 #shade.on{display:flex}
+@media(pointer:coarse){html:has(#shade.on){overflow:hidden}} /* arkusz, który mieści się cały na ekranie, oddaje na iPhonie palec stronie pod spodem, więc strona na ten czas stoi */
 #sheet{background:var(--bg);width:100%;max-width:560px;max-height:min(92dvh,calc(100dvh - var(--st) - var(--sx) - 6px));overflow-y:auto;border-radius:6px 6px 0 0;border-top:3px solid var(--edge);padding:8px 16px calc(20px + var(--sb));overscroll-behavior:contain}
 #sheet .top{display:flex;align-items:center;gap:8px;position:sticky;top:-8px;background:var(--bg);padding:10px 16px 8px;margin:-8px -16px 4px;z-index:1} /* na całą szerokość, żeby zakryć też cień kart */
 #sheet .top h2{flex:1;font:400 25px/1.15 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}

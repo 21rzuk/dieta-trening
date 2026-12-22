@@ -7,6 +7,7 @@ import {regula,typG} from '../core/miary.js?v=1.40.0';
 import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.40.0';
 import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDL,WHY,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,exNote,exReps,goalTxt,hitT,holdOn,jp,kg,lastSets,ld,mkEx,nextPlan,nextT,noKg,oddW,packD,plan12,range,regular,restFor,sedzR,routineEx,sessions,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.40.0';
 import {cofnijNauke,ucz} from '../core/nauka.js?v=1.40.0';
+import {pierwszy} from '../core/pierwszy.js?v=1.40.0';
 import {DRUGI,INNY,naDrugi,plEx,wJezyku,wz} from '../core/jezyk.js?v=1.40.0';
 import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.40.0';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.40.0';
@@ -228,16 +229,21 @@ function restaT(w){const n=zPlN(w),L=n||!wCaly||wCaly.id!==w.id?[]:zPlanu(wCaly)
    Odhacza się w jednym miejscu, na pulpicie (.set.nx), a „Zakończ” stoi pod listą. */
 const serTx=(n,L)=>{const g=[];for(const s of L){const w=num(s.w)>0?(BWX.test(n)?'+':'')+kg(num(s.w)):'',l=g[g.length-1];if(l&&l.w===w)l.r.push(s.r);else g.push({w,r:[s.r]})}
   return g.map(x=>(x.w?x.w+'\u00a0×\u00a0':'')+x.r.join(', ')).join(' · ')}; // serie jednym ciągiem: 80 × 8, 8, 7 · 70 × 10
-const skP=(e,s)=>noKg(e.name,s.w)?'– kg':String(s.w??'').trim()===''?jp(e.name):(BWX.test(e.name)&&num(s.w)>0?'+':'')+cm(s.w)+'\u00a0kg',skA=(e,s,i)=>`Set ${i+1}: ${num(s.w)>0?cm(s.w)+' kg × ':''}${s.r===''?'–':s.r}${s.done?', done':''}`;
-const sk=(e,ei,si,on)=>{const s=e.sets[si];return`<button class="sk${s.done?' ok':''}${on?' on':''}" data-a="setSel" data-e="${ei}" data-s="${si}"${on?' aria-current="true"':''} aria-label="${esc(skA(e,s,si))}"><small data-p="w">${esc(skP(e,s))}</small><b data-p="r">${esc(s.r)||'–'}</b>${s.done?IC.ok:''}</button>`};
+/* Pierwszy ciężar na próbę (core/pierwszy.js): dopóki przy ćwiczeniu bez historii nie ma żadnych kilogramów, kafle i pole pokazują propozycję w przerywanej ramce.
+   Do zapisu wchodzi dopiero z ptaszkiem, a pierwszy ruch kołem albo wpis zamienia ją w zwykłą liczbę. */
+let prK='',prM={};const prop=e=>{const w=active();if(!w||e.tw!=null||!noKg(e.name,'')||e.sets.some(s=>!noKg(e.name,s.w)))return 0;
+  const k=w.id+w.ex.reduce((n,x)=>n+x.sets.filter(s=>s.done).length,0);if(k!==prK){prK=k;prM={}}return prM[e.name+exReps(e)]??=lastSets(e.name,w.id)?0:pierwszy(e.name,exReps(e))};
+const prBierz=(w,ei)=>{const e=w.ex[ei],q=prop(e);if(q)e.sets.forEach((s,j)=>{if(!s.done)setVal(w,ei,j,'w',kg(q))})};
+const skP=(e,s)=>noKg(e.name,s.w)?prop(e)?kg(prop(e))+'\u00a0kg':'– kg':String(s.w??'').trim()===''?jp(e.name):(BWX.test(e.name)&&num(s.w)>0?'+':'')+cm(s.w)+'\u00a0kg',skA=(e,s,i)=>`Set ${i+1}: ${num(s.w)>0?cm(s.w)+' kg × ':''}${s.r===''?'–':s.r}${s.done?', done':''}`;
+const sk=(e,ei,si,on)=>{const s=e.sets[si];return`<button class="sk${s.done?' ok':''}${on?' on':''}${prop(e)?' pr':''}" data-a="setSel" data-e="${ei}" data-s="${si}"${on?' aria-current="true"':''} aria-label="${esc(skA(e,s,si))}"><small data-p="w">${esc(skP(e,s))}</small><b data-p="r">${esc(s.r)||'–'}</b>${s.done?IC.ok:''}</button>`};
 const WHYX=new Set(['reczny','ciaza','trzymaj','nowy','lzej','jakost','powrot','znowu','zakres','przerwa','trudniej']); // powód celu tylko wtedy, gdy to nie jest zwykły krok w górę
-const wuT=e=>warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w),e.sets.some(s=>s.done));
+const wuT=e=>warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w)||prop(e),e.sets.some(s=>s.done));
 function exRow(e,ei){const d=e.sets.filter(s=>s.done),k=d.length>0&&d.length===e.sets.length,s=e.sets.find(s=>!s.done)||e.sets[0]||{w:'',r:''};
   return`<button class="exz${k?' ok':''}" data-a="exOtw" data-e="${ei}"><span><b>${esc(label(e.name))}</b><small>${k?serTx(e.name,d):d.length?`${d.length} of ${e.sets.length}`:pl(e.sets.length,'set','sets','sets')}</small></span>${k?IC.ok:`<i>${noKg(e.name,s.w)||!num(s.r)?'':tgs(e.name,num(s.w),s.r)}</i>${IC.go}`}</button>`}
-function exOn(w,e,ei,si,soft){const l=lastSets(e.name,w.id),wu=wuT(e),s=e.sets[si],bwx=BWX.test(e.name),at=`data-e="${ei}" data-s="${si}"`,kon=e.sets.every(s=>s.done),zero=soft&&!noKg(e.name,''); // zero: puste kg znaczy tu „bez dociążenia”, więc widać 0, a nie prośbę o liczbę
-  return`<div class="ex on"><button class="exn" data-a="exMenu" data-e="${ei}" aria-label="${esc(e.name)}, options"><span>${esc(e.name)}</span>${IC.dots}</button><p>${l?'Last time '+serTx(e.name,l):jp(e.name)==='s'?'First time':'First time: stop with 1–2 reps in reserve'}</p>${e.jak||WHYX.has(e.why)?`<p class="up">${esc(whyT(e))}</p>`:''}${exNote(e.name)?`<p class="nt">${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p>`+
+function exOn(w,e,ei,si,soft){const l=lastSets(e.name,w.id),wu=wuT(e),s=e.sets[si],bwx=BWX.test(e.name),at=`data-e="${ei}" data-s="${si}"`,kon=e.sets.every(s=>s.done),zero=soft&&!noKg(e.name,''),q=prop(e); // zero: puste kg znaczy tu „bez dociążenia”, więc widać 0, a nie prośbę o liczbę
+  return`<div class="ex on"><button class="exn" data-a="exMenu" data-e="${ei}" aria-label="${esc(e.name)}, options"><span>${esc(e.name)}</span>${IC.dots}</button><p>${l?'Last time '+serTx(e.name,l):jp(e.name)==='s'?'First time':q?'Trial weight: leave 1–2 reps in reserve':'First time: stop with 1–2 reps in reserve'}</p>${e.jak||WHYX.has(e.why)?`<p class="up">${esc(whyT(e))}</p>`:''}${exNote(e.name)?`<p class="nt">${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p>`+
     `<div class="ser">${e.sets.map((_,i)=>sk(e,ei,i,i===si)).join('')}${kon?`<button class="sk pl" data-a="setAdd" data-e="${ei}" aria-label="One more set">${IC.plus}</button>`:''}</div>`+
-    `<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Added weight in kg':'Weight in kg'}" placeholder="${zero?'0':bwx?'+kg':'kg'}"${zero?' class="z0"':''} value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="${jp(e.name)==='s'?'Seconds':'Reps'}" placeholder="${jp(e.name)}" value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Set done" aria-pressed="${!!s.done}">${IC.ok}</button>${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>${soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">At the bottom, slide your finger up or down on the number. A tap opens the keyboard.</p>`:''}${!lsGet('fit.popr')&&!s.done&&e.sets.some(s=>s.done)?'<p class="whh">Wrong number? Tap the saved set.</p>':''}</div>`}
+    `<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Added weight in kg':'Weight in kg'}" placeholder="${q?kg(q):zero?'0':bwx?'+kg':'kg'}"${q?' class="z0 pr"':zero?' class="z0"':''} value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="${jp(e.name)==='s'?'Seconds':'Reps'}" placeholder="${jp(e.name)}" value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Set done" aria-pressed="${!!s.done}">${IC.ok}</button>${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>${soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">At the bottom, slide your finger up or down on the number. A tap opens the keyboard.</p>`:''}${!lsGet('fit.popr')&&!s.done&&e.sets.some(s=>s.done)?'<p class="whh">Wrong number? Tap the saved set.</p>':''}</div>`}
 function vWorkout(w){
   const cur=curS(w),soft=coarse(),n=w.ex.reduce((n,e)=>n+e.sets.length,0),z=w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0); // bieżąca seria: jej liczby są kołami (na ekranie dotykowym)
   return`<div class="band"><div class="bar wbr"><h1 class="wn${TR.slowo(w.name)>11?' dl':''}">${TR.lam(w.name)}<small><span id="el"></span>${n?` · ${z} of ${pl(n,'sets','sets','sets')}`:''}</small></h1></div></div>`+
@@ -259,7 +265,7 @@ const curS=w=>{const i=selS?w.ex.indexOf(selS.x):-1;if(i>=0&&w.ex[i].sets[selS.s
 const nextS=(w,ei)=>{const x=[w.ex[ei],...w.ex.slice(ei+1)].find(e=>e&&e.sets.some(s=>!s.done));return x?{x,s:x.sets.findIndex(s=>!s.done)}:null}; // po odhaczeniu: dalej to samo ćwiczenie, potem następne
 function whR(e,f,v){ // koło: krok, wartość, od której rusza, i czy pole jest jeszcze puste (wtedy start: 40 kg sztangą, 10 kg hantlami, dół zakresu powtórzeń)
   const n=e.name;if(f==='r'){const none=nil(v);return{st:1,none,b:none?range(exReps(e)).lo||8:num(v)}}
-  const st=stepFor(n),none=noKg(n,v);return{st,none,b:none?(isBar(n)?40:st<=1?5:wz(/hantl|młotkow|Arnolda/i).test(n)?10:20):num(v)}}
+  const st=stepFor(n),none=noKg(n,v),q=none?prop(e):0;return{st,none:none&&!q,b:q||none?q||(isBar(n)?40:st<=1?5:wz(/hantl|młotkow|Arnolda/i).test(n)?10:20):num(v)}}
 const isBar=n=>BAR.test(n)&&!NOBAR.test(n);
 const WHMX={w:999,r:100},whAt=(b,st,n)=>r((n>0?Math.floor(b/st+1e-9)*st+n*st:n<0?Math.ceil(b/st-1e-9)*st+n*st:b)*100)/100; // wartość n kroków od b, po wielokrotnościach kroku
 const whNb=(e,f,v)=>{const R=whR(e,f,v),a=whAt(R.b,R.st,-1),z=whAt(R.b,R.st,1);return R.none?['',kg(R.b)]:[a<(f==='r'?1:0)?'':kg(a),z>WHMX[f]?'':kg(z)]}; // sąsiednie wartości w polu: mniejsza nad liczbą, większa pod nią
@@ -270,6 +276,7 @@ function setVal(w,ei,si,f,v,src){ // nowa wartość w serii; za kilogramami idą
     if(k){k.querySelector('[data-p=w]').textContent=skP(e,s);k.querySelector('[data-p=r]').textContent=s.r||'–';k.setAttribute('aria-label',skA(e,s,j))}if(el&&el!==src)el.value=cm(v)};
   e.sets[si][f]=v;show(si);
   if(f==='w')for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x.w)!==String(old))break;x.w=v;show(j)}
+  if(f==='w')document.querySelectorAll('.ex.on .pr').forEach(x=>x.classList.remove('pr')); // to już nie propozycja
   if(f==='w'&&!wd)wuSet(e,ei); // przy kręceniu kołem dopiero po oderwaniu palca
   const g=document.querySelector(`.set.nx[data-e="${ei}"][data-s="${si}"] .wh[data-w="${f}"]`);if(g)whNb(e,f,v).forEach((t,i)=>{g.children[i].textContent=t})}
 const qVal=(e,f,x)=>f==='r'?String(r(x)):x>0||LOADED.test(e.name)&&!BWX.test(e.name)?kg(x):''; // 0 kg przy masie ciała to puste pole
@@ -1011,6 +1018,7 @@ const A={
      w zrobionej serii i ptaszek na potwierdzenie (selS.v). Ponowny ptaszek po dłuższej chwili to już nowa seria: ponad 20 s bez zmian w liczbach albo ponad minutę ze zmianą. */
   tick(d,el){const w=active(),e=w.ex[+d.e],s=e.sets[+d.s],ok=()=>toast(restEnd>Date.now()?'Corrected, your rest keeps counting':'Corrected');
     if(s.done&&selS&&selS.x===e&&selS.s===+d.s&&selS.v&&selS.v!==wyn(s)&&num(s.r)&&!noKg(e.name,s.w)&&!badNum(s.w,LIM.kg)&&!badNum(s.r,LIM.r)){gone();selS=nextS(w,+d.e);const a=document.activeElement;if(a&&a.blur)a.blur();render();nxShow();return ok()}
+    if(!s.done)prBierz(w,+d.e);
     if(!s.done&&noKg(e.name,s.w)){askS(d,'w');return toast((coarse()?'Slide the kg field to set the weight':'Enter the weight')+(isBar(e.name)?'':' (0 if no weight)'))} // inaczej następny cel wyszedłby „masa ciała”
     if(!s.done&&!num(s.r)){askS(d,'r');return toast(jp(e.name)==='s'?'Set the seconds':coarse()?'Slide the reps field to set the reps':'Enter the reps')}
     if(!s.done&&(badNum(s.w,LIM.kg)||badNum(s.r,LIM.r))){moveS(+d.e,+d.s);setBad(+d.e,+d.s);return}
@@ -1025,7 +1033,7 @@ const A={
     const f=!curS(w)&&$('.fin');if(f&&!coarse())f.scrollIntoView({behavior:calm(),block:'center'});else nxShow()},
   tickOk(d){const w=active(),e=w&&w.ex[+d.e],s=e&&e.sets[+d.s];close();if(!s||s.done)return;e.okw=num(s.w);d.all?A.tickAll(d):A.tick(d)},
   tickNo(d){close();askS(d,'w')},
-  tickAll(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;whDrop(); // reszta serii naraz, gdy ktoś wpisuje dopiero po ćwiczeniu; poprawki zostają pod palcem jak zawsze
+  tickAll(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;whDrop();prBierz(w,+d.e); // reszta serii naraz, gdy ktoś wpisuje dopiero po ćwiczeniu; poprawki zostają pod palcem jak zawsze
     const L=e.sets.filter(s=>!s.done),at=s=>({e:d.e,s:String(e.sets.indexOf(s))}),v=s=>e1(num(s.w),num(s.r));if(!L.length)return;
     const miss=L.find(s=>noKg(e.name,s.w)||!num(s.r)||badNum(s.w,LIM.kg)||badNum(s.r,LIM.r));if(miss)return A.tick(at(miss)); // brakuje liczby albo jest niemożliwa: ten sam komunikat co przy jednej serii
     const h=L.reduce((a,s)=>num(s.w)>num(a.w)?s:a),mx=num(h.w)<=e.okw?0:oddW(e.name,num(h.w),e.tw);if(mx)return askW(e,{...at(h),all:1},num(h.w),mx); // jedno pytanie o najcięższą

@@ -1924,7 +1924,8 @@
   "{0}Wykres": "{0}Chart",
   "Ustaw cel kalorii": "Set a calorie goal",
   "Nie pokazuj promocji": "Hide deals",
-  "Promocje są przy liście zakupów": "Deals are next to the shopping list"
+  "Promocje są przy liście zakupów": "Deals are next to the shopping list",
+  "Ciężar na próbę: zostaw zapas 1–2 powtórzeń": "Trial weight: leave 1–2 reps in reserve"
  },
  "bez": [
   "Good Lood",
@@ -3083,7 +3084,9 @@
   "#sheet .nbv",
   ".di",
   "data-a=\"wagaA\"",
-  "pulpit"
+  "pulpit",
+  "class=\"z0 pr\"",
+  ".ex.on .pr"
  ],
  "porcje": {
   "szklanka": "cup",

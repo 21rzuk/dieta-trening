@@ -3,7 +3,7 @@
    przy wczytaniu na angielskie, a przed powrotem do polskiej na polskie. Własne nazwy użytkownika zostają bez zmian.
    Listy par nazw są w nazwy.js (generowane). Wzorce w core/foods.js i core/trening.js są pisane pod polskie nazwy, dlatego sprawdzają
    polski odpowiednik: plFood(nazwa) i plEx(nazwa). */
-import {CW,PLANY,JEDZENIE,SPOSOBY,DLACZEGO,CEL} from './nazwy.js?v=1.25.5';
+import {CW,PLANY,JEDZENIE,SPOSOBY,DLACZEGO,CEL} from './nazwy.js?v=1.25.6';
 export const LANG='en',INNY='pl',DRUGI='../';
 try{localStorage.setItem('fit.lang','en')}catch(e){} // od teraz ikona aplikacji otwiera wersję angielską (index.html)
 const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l').trim(); // jak nz w util.js

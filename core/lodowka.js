@@ -1,13 +1,14 @@
 /* Rdzeń: „Z lodówki”. Z rzeczy kupionych ostatnio (S.bought) układa jeden albo dwa zwykłe posiłki na najbliższą porę dnia.
    Porcje są takie, jak ludzie jedzą (tabela POR albo własna porcja z ostatniego razu), a w ich granicach dobrane do tego,
    czego brakuje do pasma kalorii i widełek białka. Bez celu kalorii: same zwykłe porcje, bez dopasowywania.
-   Zakupy nie mają ilości, więc świeże mięso, ryba i gotowe danie znikają z propozycji po dwóch wpisach od zakupu.
+   Zakupy z paragonu nie mają ilości, więc świeże mięso, ryba i gotowe danie znikają z propozycji po dwóch wpisach od zakupu. Rzeczy z listy zakupów mają (q)
+   i znikają, gdy się skończą, a porcja nie jest większa niż to, co zostało.
    Bez DOM i bez sieci. Test: tests/lodowka.js. */
-import {nz,r,shift,today} from './util.js?v=1.25.5';
-import {S,day,tot} from './state.js?v=1.25.5';
-import {grp,recents,short,stt} from './foods.js?v=1.25.5';
-import {bandOf} from './cele.js?v=1.25.5';
-import {kupione} from './paragon.js?v=1.25.5';
+import {nz,r,shift,today} from './util.js?v=1.25.6';
+import {S,day,tot} from './state.js?v=1.25.6';
+import {grp,recents,short,stt} from './foods.js?v=1.25.6';
+import {bandOf} from './cele.js?v=1.25.6';
+import {kupione} from './paragon.js?v=1.25.6';
 
 /* ---------- co czym jest w posiłku ----------
    rola(nazwa) = [rola, najmniej, zwykle, najwięcej, krok, nazwa sztuki?]. Przy sztukach krok to jedna sztuka.
@@ -85,10 +86,11 @@ const SKALA=new Set(['dodatek','platki','pieczywo','tortilla']); // kto potrzebu
 function polka(dzis,preg,kcal){ // kupione rzeczy z rolą i porcją
   const rc=recents(-1),m=new Map(rc.map(x=>[klucz(x.name),x])),out=[];
   for(const b of kupione(dzis)){const q=rola(b.name,b),n=klucz(b.name);if(!q||preg===1&&CIAZA.test(n))continue;
-    let wpisy=0;for(let d=b.d;d<=dzis;d=shift(d,1))if(day(d).items.some(i=>klucz(i.name)===n))wpisy++;
-    if(SWIEZE.has(q.k)&&stt(b.name)!==4&&wpisy>1)continue;
+    let wpisy=0,zj=0;for(let d=b.d;d<=dzis;d=shift(d,1)){const a=day(d).items.filter(i=>klucz(i.name)===n);if(a.length)wpisy++;for(const i of a)zj+=i.g||0}
+    if(b.q?b.q-zj<q.min*.8:SWIEZE.has(q.k)&&stt(b.name)!==4&&wpisy>1)continue; // z listy zakupów wiadomo, ile kupione (q)
     if(kcal>0&&SKALA.has(q.k)){const s=x=>Math.max(q.st,Math.round(x/q.st)*q.st);q.max=s(q.max*Math.max(1,Math.min(1.5,kcal/2500)));if(!q.szt)q.typ=s(q.typ*Math.max(.8,Math.min(1.3,kcal/2200)))}
     const w=m.get(n);if(w&&w.g>0&&!q.szt&&w.g>=q.min*.6&&w.g<=q.max*1.6){const g=Math.max(1,r(w.g));q.min=Math.min(q.min,g);q.max=Math.max(q.max,g);q.typ=g} // własna porcja wygrywa z tabelą
+    if(b.q){q.max=Math.min(q.max,Math.max(q.st,Math.floor((b.q-zj)/q.st)*q.st));q.typ=Math.min(q.typ,q.max);q.min=Math.min(q.min,q.max)} // i nie więcej, niż zostało
     const dni=Math.round((new Date(b.x)-new Date(dzis))/864e5);
     out.push({f:b,...q,moje:w?Math.min(3,w.cnt):0,dzis:day(dzis).items.some(i=>klucz(i.name)===n),dni})}
   return out}

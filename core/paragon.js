@@ -3,11 +3,11 @@
    Kolejność: pozycje(tekst) → nieJedzenie(nazwa) → dopasuj(nazwa, indeks(listy)); całość robi sprawdz(tekst, DB).
    Na końcu „Kupione ostatnio” (S.bought) i pamięć poprawek (S.par): zapisują się tylko nazwy, wartości i daty, nigdy tekst paragonu ani zdjęcie.
    Test: tests/paragon.js. */
-import {nz,r,r1,shift,today} from './util.js?v=1.25.5';
-import {S} from './state.js?v=1.25.5';
-import {BASE,favOn,grp,recents,typG} from './foods.js?v=1.25.5';
-import {DANIA} from './dania.js?v=1.25.5';
-import {NAZWY} from './paragon-nazwy.js?v=1.25.5';
+import {nz,r,r1,shift,today} from './util.js?v=1.25.6';
+import {S} from './state.js?v=1.25.6';
+import {BASE,favOn,grp,recents,typG} from './foods.js?v=1.25.6';
+import {DANIA} from './dania.js?v=1.25.6';
+import {NAZWY} from './paragon-nazwy.js?v=1.25.6';
 
 /* ---------- linie paragonu ---------- */
 const L='A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż';

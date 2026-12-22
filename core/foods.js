@@ -243,7 +243,13 @@ export const unitsOf=name=>UNITS.get(nz(name))||[];
 export const gkey=i=>i.meal+'|'+nz(i.name)+'|'+r(i.g)+'|'+r(i.kcal);
 export const grpd=it=>{const m=new Map;for(const i of it){const k=gkey(i);m.has(k)?m.get(k).push(i):m.set(k,[i])}return[...m.values()]};
 export const names=it=>{const m=new Map;for(const x of it){const s=short(x.name);m.set(s,(m.get(s)||0)+1)}return[...m].map(([s,n])=>(n>1?n+'× ':'')+s).join(' · ')};
-export const pmatch=(x,name)=>{const n=nz(name).replace(/\([^)]*\)/g,' ');return(x.k||[]).some(k=>n.includes(k))&&!(x.x||[]).some(k=>n.includes(k))};
+/* Promocja na owoc nie dotyczy smaku: „banan” pasuje do banana i owsianki z bananem, ale nie do skyru bananowego, soku ani kisielu.
+   Dlatego słowo zaczyna się od klucza i ma po nim najwyżej dwie litery (edam to nie edamame). Mięso i ryby zostają szeroko (schabowy, z łososiem). */
+const MIES=/kurcz|indy|schab|szynk|karkow|losos|poledwic|sopock|wieprz|wolow|piers|filet|kielbas|ziemniacz/,PK=new Map,
+  OWOC=/^(banan|jabl|mandaryn|pomaran|winogron|borowk|jagod|truskaw|malin|wisn|gruszk|sliwk|cytryn|brzoskw|ananas|mango|kiwi|arbuz|nektaryn)/,
+  SMAK=/\b(skyr|jogurt|sere?k|kefir|maslank|napoj|nektar\b|sok|wod[ay] |herbat|kisiel|budyn|galaretk|deser|mus\b|lody|sorbet|dzem|konfitur|marmolad|powidl|baton|cukierk|zelk|czekolad|chips|guma|odzywk|izolat|bialko|shake)/;
+const pkey=(k,n)=>{if(MIES.test(k))return n.includes(k);let q=PK.get(k);if(!q)PK.set(k,q=new RegExp('(^|[^a-z0-9])'+k+'[a-z]{0,2}(?![a-z])'));return q.test(n)&&!(OWOC.test(k)&&SMAK.test(n))};
+export const pmatch=(x,name)=>{const n=nz(name).replace(/\([^)]*\)/g,' ');return(x.k||[]).some(k=>pkey(k,n))&&!(x.x||[]).some(k=>n.includes(k))};
 export const ppro=x=>x.m&&x.g&&x.m[1]>=8?x.pr*1e4/(x.g*x.m[1]):0; // zł za 100 g białka
 export const mineP=L=>L.filter(x=>x.fav||x.hits).sort((a,b)=>b.fav-a.fav||b.hits-a.hits); // Dla Ciebie: najpierw ulubione, potem to, co jesz najczęściej
 export const when=x=>{const t=today();return x.from>t?(x.from===x.to?'tylko '+dshort(x.from):'od '+dshort(x.from)+' do '+dshort(x.to)):(x.to===t?'tylko dziś':'do '+dshort(x.to))};

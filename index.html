@@ -102,7 +102,7 @@ label{display:block;font:700 13px var(--cond);color:var(--mut);margin:12px 0 5px
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);font-size:14px;font-weight:600}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);font-size:14px;font-weight:600}
 /* trening */
 .ex{margin:16px 16px 0;background:var(--card);border:2px solid var(--edge);border-radius:4px;box-shadow:var(--sh);padding:12px 12px 8px}
 .ex h3{font:400 21px/1.1 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;display:flex;gap:8px;align-items:center}
@@ -151,7 +151,7 @@ nav button[aria-current=true]{color:#fff}nav button[aria-current=true]::after{co
 body.resting #toast,body.upd #toast{bottom:calc(132px + var(--sb))} /* w czasie przerwy komunikat nad paskiem przerwy, nie na nim */
 #shade.on:has(.sbar)~#toast{bottom:calc(92px + var(--sb))}
 #toast{pointer-events:none}#toast button{pointer-events:auto}#toast.on{display:flex}#toast span{flex:1;font-size:15px;font-weight:600}
-#toast button{min-height:40px;padding:0 12px;font:700 16px var(--cond);color:inherit;text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.06em}
+#toast button{min-height:44px;padding:0 12px;font:700 16px var(--cond);color:inherit;text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.06em}
 svg.ch{display:block;width:100%;height:150px}
 svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em}
 .bars{display:flex;align-items:flex-end;gap:4px;height:120px;padding:12px 12px 0;position:relative}
@@ -183,7 +183,18 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 #sheet.par{height:min(92dvh,calc(100dvh - var(--st) - var(--sx) - 6px));display:flex;flex-direction:column}#sheet.par>*{flex:none}#sheet.par .fh{align-self:flex-start}
 .prs{margin:auto -16px calc(-20px - var(--sb));position:sticky;bottom:calc(-20px - var(--sb));background:var(--bg);padding:10px 16px calc(16px + var(--sb))}.prs .btn:disabled{opacity:.4}
 .row.qa{padding:0;gap:0}.row.qa .qx{flex:1;display:block;text-align:left;padding:10px 4px 10px 14px;min-height:48px}
-.qadd{margin-right:6px;color:var(--ink)}.qadd.done{background:var(--ink);color:var(--bg)}
+/* paragon: ruch i drgania. Wiersze wpadają raz po wejściu, ptaszek stempluje się po stuknięciu, skrót z paragonu się skreśla, linia na zdjęciu jedzie z postępem czytania */
+.ptk{flex:none;width:26px;height:26px;display:grid;place-items:center;background:var(--ink);border:2px solid var(--ink);border-radius:3px}.ptk svg{width:16px;height:16px;fill:none;stroke:var(--card);stroke-width:3.4;stroke-linecap:square}
+.prw.do .ptk{background:none;border-style:dashed}.prw.do .ptk svg{display:none}.prw.off .ptk{background:none;border-color:var(--line)}
+.pn2{background:linear-gradient(currentColor,currentColor) 0 55%/0 1.5px no-repeat}.prw.rus .pn2{background-size:100% 1.5px}
+.prw.teraz .ptk{animation:stem .26s cubic-bezier(.2,1.6,.4,1)}.prw.teraz .pn2{animation:skr .3s ease-out}.gr.nowe b{animation:stem .26s cubic-bezier(.2,1.6,.4,1)}.bum{animation:bum .42s ease-out}
+.wp{animation:wpa .26s cubic-bezier(.2,.9,.3,1.15) calc(var(--i)*38ms) backwards}.wp .ptk{animation:stem .24s cubic-bezier(.2,1.6,.4,1) calc(var(--i)*38ms + 120ms) backwards}
+@keyframes wpa{from{opacity:0;transform:translateY(-14px)}}@keyframes stem{from{opacity:0;transform:scale(1.9) rotate(-12deg)}}@keyframes skr{from{background-size:0 1.5px}}@keyframes bum{35%{transform:scale(1.035) rotate(-.6deg)}70%{transform:scale(.99)}}
+.pfo{position:relative;height:min(46dvh,380px);overflow:hidden;border:2px solid var(--edge);border-radius:4px;background:#000;margin:0 0 6px}.pfo img{display:block;width:100%;height:100%;object-fit:contain}
+.pfo i{position:absolute;inset:0;background:linear-gradient(#fff,#fff) 0 100%/100% 3px no-repeat,#0009;transform:translateY(calc(-100% + var(--cz)*100%));transition:transform .35s ease-out}
+.hs{position:absolute;inset:0;touch-action:pan-y}.hw{position:relative;display:inline-flex}.row.qa{position:relative}.row.qa>.hs{inset:auto 6px auto auto;width:44px;height:44px}.prs .hs{inset:10px 16px auto;width:auto;height:48px}
+@media(prefers-reduced-motion:reduce){.wp,.wp .ptk,.teraz .ptk,.teraz .pn2,.gr.nowe b,.bum{animation:none!important}.pfo i{transition:none}}
+.qadd{margin-right:6px;color:var(--ink)}
 .ib:disabled{opacity:.3;cursor:default}
 .ib.fav[aria-pressed=true] svg{fill:currentColor}
 .st{display:inline-block;width:15px;height:15px;fill:currentColor;stroke:none;vertical-align:-2px;margin-right:5px}
@@ -288,7 +299,7 @@ details.chg summary::-webkit-details-marker{display:none}
 /* liczba do przesuwania w bok (ui/pas.js): podziałka pod liczbą, nad wierszem linijka */
 pas-n.gr{flex:none;position:relative;overflow:hidden;display:flex;align-items:baseline;justify-content:center;gap:3px;min-width:78px;height:44px;padding:7px 8px 0;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:3px;background:repeating-linear-gradient(90deg,var(--mut) 0 1.5px,transparent 1.5px 6px) 50% calc(100% - 3px)/62px 6px no-repeat}
 .gr b{font:400 20px/1.2 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}.gr i{font:600 13px var(--cond);color:var(--mut)}
-.gr input{all:revert;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;touch-action:pan-y}
+.gr input,.hs input{all:revert;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;touch-action:pan-y}
 .gr.on{background-color:var(--ink);color:var(--bg)}.gr.on i{color:inherit}
 .row.it{padding-right:14px;gap:6px}.row.it .kc{min-width:38px;text-align:right}.row.it>.btn{min-height:44px;padding:0 12px;margin:6px 0}.row.it>.ib{margin-right:-12px}.row.qa pas-n.gr{margin:3px 0}.row.qa:has(pas-n) .og{display:none}.zda{margin:-2px 14px 10px!important}
 .pas{position:fixed;z-index:19;height:88px;background:var(--ink);color:var(--bg);border:2px solid var(--bg);border-radius:5px;box-shadow:3px 3px 0 var(--ink);overflow:hidden;pointer-events:none;animation:dri .1s}.pas.off{opacity:0;transition:opacity .2s .06s}
@@ -296,6 +307,20 @@ pas-n.gr{flex:none;position:relative;overflow:hidden;display:flex;align-items:ba
 .pas u{position:absolute;inset:auto 0 0;height:15px;background:repeating-linear-gradient(90deg,currentColor 0 1.5px,transparent 1.5px var(--px)) calc(var(--x0) - .75px) 0;opacity:.45}.pas s{position:absolute;bottom:0;height:7px;background:currentColor}.pas i{position:absolute;bottom:0;left:calc(var(--x0) - 2px);width:4px;height:25px;background:currentColor}
 /* wszystkie serie ćwiczenia naraz */
 .sethead .all{display:grid;place-items:center;height:34px;margin:-6px 0 0;border:1.5px dashed var(--ink);border-radius:4px;position:relative}.sethead .all::after{content:"";position:absolute;inset:-8px -6px -4px}.sethead .all svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:square;stroke-linejoin:miter}
+/* treningi jako płyty: Historia, podsumowanie po treningu, szczegóły treningu */
+.albs+.fh{margin-top:26px}.albs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+.alb{display:block;text-align:left}.alb>b{display:block;margin-top:8px;font:400 18px/1.15 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.alb small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--mut)}
+.cv{display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:#0a0a0a;color:#f4f4f4;border:2px solid var(--edge);box-shadow:var(--sh)}
+.cv>canvas{display:block;width:100%;height:100%}.cv>b{padding:12px;text-align:center;font:400 24px/1.1 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase}
+.cv.car{background:#000 radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.3px) 0 0/7px 7px}.cv.car>b{font-size:32px}
+.lp{position:relative;margin:2px 3px 0 0}.lp .cv>b{font-size:44px}
+.lpb{position:relative;display:flex;align-items:center;gap:14px;padding:14px 0 16px}.lpb p{flex:1;font-size:15px;line-height:1.35}.lpb p b{display:block;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.gpl{flex:none;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg)}.gpl>svg{width:30px;height:30px;fill:currentColor}
+.lpb i{position:absolute;left:0;right:0;bottom:8px;height:4px}.gp{display:block;height:100%;width:0;background:var(--ink)}
+.ses span{padding:1px 3px;margin-left:-3px}.ses span+span{margin-left:6px}.ses .on{background:var(--ink);color:var(--card)}
+.lp.new .cv{animation:lpn .45s cubic-bezier(.2,.9,.3,1)}@keyframes lpn{from{transform:translateY(40px) rotate(-3deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.lp.new .cv{animation:none}}
 </style>
 </head>
 <body>

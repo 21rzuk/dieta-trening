@@ -60,7 +60,8 @@ ok(/Zorblax/.test(spr),'nieznana nazwa w „Do sprawdzenia”');
 ok(/Pominięte: 1/i.test(await p.locator('[data-a=parPom]').innerText()),'płyn do naczyń pominięty');
 await shot('61-sprawdz');
 ok(await p.evaluate(()=>{const a=document.querySelector('#parok').getBoundingClientRect();return a.bottom<=innerHeight&&a.top>0}),'przycisk zapisu widoczny bez przewijania');
-// rozwinięcie nie przesuwa wiersza
+// rozwinięcie nie przesuwa wiersza (po tym, jak wiersze wpadną na miejsce)
+await p.waitForTimeout(900);
 const y0=(await p.locator('[data-a=parOpen]').first().boundingBox()).y;await tap('[data-a=parOpen]');await p.waitForTimeout(50);
 ok(Math.abs((await p.locator('[data-a=parOpen]').first().boundingBox()).y-y0)<1&&await p.locator('.prc').count()>=2,'stuknięcie rozwija propozycje, wiersz stoi w miejscu');
 await shot('62-propozycje');await tap('[data-a=parOpen]');
@@ -69,6 +70,7 @@ await p.locator('.prw',{hasText:'Zorblax'}).locator('[data-a=parFind]').click();
 ok(/Zorblax/i.test(await h2()),'„Szukaj”: zwykłe okno Dodaj z nazwą z paragonu');
 await p.fill('#q','ciastka maślane');await tap('#fl [data-a=pick]');
 ok(/Ciastka maślane/.test(await p.locator('.prw',{hasText:'Zorblax'}).innerText())&&await h2()&&await p.locator('#parok').count()===1,'wybrany produkt wraca na ekran sprawdzenia');
+ok(await p.locator('.prw.rus .pn2',{hasText:'Zorblax'}).count()===1&&await p.locator('.prw.do').count()===0&&/sprawdzone/i.test(await p.locator('#parn').innerText()),'sprawdzona linia skreślona, licznik do sprawdzenia pusty');
 // zamknięcie nie gubi pracy
 await tap('[data-a=close]');await tap('[data-a=add][data-m="0"]');await tap('[data-a=skan]');ok(await p.locator('[data-a=parBack]').count()===1,'zamknięte sprawdzanie: „Wróć do sprawdzania”');await tap('[data-a=parBack]');
 ok(/\(5\)/.test(await p.locator('#parok').innerText()),'do dodania 5 produktów');
@@ -93,6 +95,20 @@ ok(/\(4\)/.test(await p.locator('#parok').innerText()),'Pomiń: o jeden mniej');
 await p.evaluate(d=>{const s=JSON.parse(localStorage['fit.v1']);for(const k in s.bought)s.bought[k].x=d;s.savedAt=Date.now()+1e6;localStorage['fit.v1']=JSON.stringify(s)},D(-1));
 await ctx.addInitScript(()=>{});await p.evaluate(()=>indexedDB.deleteDatabase('fit'));await p.reload();await p.waitForTimeout(500);
 await tap('[data-a=add][data-m="0"]');ok(!/kupione ostatnio/i.test(await p.locator('#fl').innerText()),'po terminie znikają same');
+// iPhone: niewidoczny przełącznik nad przyciskiem (drgnięcie) przekazuje stuknięcie dalej, dokładnie raz
+const p2=await ctx.newPage();p2.on('pageerror',e=>errs.push('PAGEERR '+e.message));await p2.addInitScript(()=>Object.defineProperty(HTMLInputElement.prototype,'switch',{value:false,writable:true}));
+await p2.goto(p.url());await p2.waitForTimeout(500);await p2.locator('[data-a=add][data-m="0"]').click();await p2.locator('[data-a=skan]').click();if(await p2.locator('.skt [data-k=paragon]').getAttribute('aria-pressed')!=='true')await p2.locator('.skt [data-k=paragon]').click();
+await p2.evaluate(()=>{navigator.clipboard.readText=async()=>''});await p2.locator('[data-a=parPaste]').click();await p2.fill('#prt',PAR);await p2.locator('[data-a=parGo]').click();await p2.waitForSelector('#parok');await p2.waitForTimeout(900);
+await p2.locator('.prs .hs').tap();await p2.waitForTimeout(600);const ile=()=>p2.evaluate(d=>(JSON.parse(localStorage['fit.v1']).days[d]||{items:[]}).items.length,D(0)),i0=await ile();
+await p2.locator('.row.qa>.hs').first().tap();await p2.waitForTimeout(200);ok(await ile()===i0+1&&await p2.locator('#fl pas-n').count()===1&&await p2.locator('#fl pas-n+.hs').count()===0,'z przełącznikiem iPhone’a: „Dodaj do kupionych” i „+” działają, jedna pozycja na stuknięcie');
+// Safari: dotyk na przełączniku nie przewija sam, a po ruchu i tak klika (CheckboxSwitch.cpp). Udaję to: preventDefault na touchstart i sztuczne kliknięcie po touchend, jeśli nikt go nie odwołał
+await p2.evaluate(()=>{document.addEventListener('touchend',e=>{if(e.target.matches('.hs input')&&!e.defaultPrevented)e.target.click()});addEventListener('touchstart',e=>{if(e.target.matches('.hs input'))e.preventDefault()},{passive:false})});
+const cd=await ctx.newCDPSession(p2),gest=async(sel,dy)=>{const q=await p2.locator(sel).boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2,T=(type,y)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+  await T('touchStart',y);for(let i=1;i<=6&&dy;i++){await T('touchMove',y+dy*i/6);await p2.waitForTimeout(16)}await T('touchEnd');await p2.waitForTimeout(700)},top=()=>p2.evaluate(()=>document.querySelector('#sheet').scrollTop);
+await p2.evaluate(()=>{document.querySelector('#sheet').style.maxHeight='500px'});
+const i1=await ile(),t0=await top();await p2.evaluate(()=>{document.querySelector('.row.qa:nth-child(2)>.hs').firstChild.dataset.stary=1});await gest('.row.qa:nth-child(2)>.hs',-120);ok(await ile()===i1&&await top()>t0+90,'palec zaczyna na „+” i przesuwa: lista się przewija, nic się nie dodaje');ok(await p2.locator('.hs [data-stary]').count()===0,'po geście przełącznik jest nowy');
+await p2.evaluate(()=>document.querySelector('.row.qa:nth-child(3)>.hs').scrollIntoView({block:'center'}));
+await gest('.row.qa:nth-child(3)>.hs',0);ok(await ile()===i1+1,'stuknięcie bez ruchu dodaje raz');
 ok(!errs.length,'bez błędów na stronie '+errs.join('; '));
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0);
 })().catch(e=>{console.error('CRASH',e);process.exit(2)});

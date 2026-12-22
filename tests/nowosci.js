@@ -1,4 +1,4 @@
-// „Co nowego” (core/nowosci.js): karta po aktualizacji, lista w Ustawieniach i „Pokaż”, które prowadzi prosto do rzeczy. Dane wymyślone.
+// „Co nowego” (core/nowosci.js): komunikat po aktualizacji, kropka przy zębatce, lista w Ustawieniach i „Pokaż”, które prowadzi prosto do rzeczy. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/nowosci.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const fs=require('fs'),U=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';
@@ -31,18 +31,21 @@ const STARA={'fit.ver':'1.24.0','fit.uwagi':'https://claude.ai/artifact/przyklad
 
 const nowe=async q=>{await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]')};
 const rozwin=async q=>{while(await q.n('#sheet [data-a=nwSt]'))await q.tap('#sheet [data-a=nwSt]')};
-// po aktualizacji: żaden ekran nie dostaje karty, lista czeka w Ustawieniach
-let q=await otworz(dane(),STARA);
-for(const x of['dieta','trening','postep']){await q.zak(x);ok(!/co nowego/i.test(await q.tx('#v')),x+': bez reklamy nowości')}
-await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');const grupy=async z=>z.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent));
+// po aktualizacji: żaden ekran nie dostaje karty; do listy prowadzi komunikat, a potem kropka
+let q=await otworz(dane(),STARA);const kom=await q.tx('#toast');ok(kom.includes('Masz teraz Szlif '+VER)&&/co nowego/i.test(kom),'po aktualizacji komunikat mówi, która to wersja, i ma przycisk „Co nowego”: '+kom.replace(/\s+/g,' '));
+for(const x of['dieta','trening','postep']){await q.zak(x);ok(!/co nowego/i.test(await q.tx('#v'))&&await q.n('.ib.kro')===1,x+': bez reklamy nowości, tylko kropka przy zębatce')}
+await q.tap('[data-a=settings]');ok(/nowych rzeczy|nowe rzeczy/.test(await q.tx('#sheet .row[data-a=nowe]')),'Ustawienia mówią, ile jest nowych rzeczy');await q.tap('#sheet .row[data-a=nowe]');ok(await q.n('.ib.kro')===0,'po otwarciu listy kropka znika');const grupy=async z=>z.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent));
 const G=g=>NOWE.filter(x=>x.g===g).length,widac=['dieta','trening','postep','ustaw'].reduce((a,g)=>a+(G(g)<5?G(g):3),0);
 ok((await grupy(q)).join()==='Dieta,Trening,Kalendarz,Ustawienia'&&await q.n('#sheet div.row')===widac&&widac<NOWE.length,`Ustawienia → „Co nowego”: lista według miejsc, w dużych grupach trzy najnowsze (${widac} z ${NOWE.length})`);
 await rozwin(q);ok(await q.n('#sheet div.row')===NOWE.length&&await q.n('#sheet [data-a=nwSt]')===0&&await q.p.evaluate(()=>document.querySelector('#sheet').scrollTop)>0,'„Starsze” dokłada resztę na miejscu, a lista nie skacze na górę');
 await q.tap('#sheet .top [data-a=settings]');ok(await q.n('#sheet .row[data-a=nowe]')===1,'strzałka wraca z listy do Ustawień');
 await q.ctx.close();
 
-// nowa osoba: dla niej nowe jest wszystko, więc bez karty
-q=await otworz('',{});ok(await q.ls('fit.nowe')===VER,'pierwsze uruchomienie: nic nie jest „nowe”');await q.ctx.close();
+// przycisk w komunikacie prowadzi prosto do listy; same poprawki błędów (nic nowego do pokazania) mówią tylko, która to wersja
+q=await otworz(dane(),{...STARA,'fit.nowe':NOWE[3].v});await q.p.waitForTimeout(500);await q.tap('#toast button');ok(/^co nowego$/i.test(await q.tx('#sheet h2'))&&(await q.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent)))[0]==='Nowe'&&await q.n('.ib.kro')===0&&await q.p.locator('#toast').isHidden(),'„Co nowego” w komunikacie otwiera listę z „Nowe” na górze');await q.ctx.close();
+q=await otworz(dane(),{'fit.ver':'1.24.0','fit.nowe':VER});ok(/Wpisy są na miejscu/.test(await q.tx('#toast'))&&await q.p.locator('#toast button').isHidden()&&await q.n('.ib.kro')===0,'wersja bez nowości: sam komunikat, bez kropki');await q.ctx.close();
+// nowa osoba: dla niej nowe jest wszystko, więc bez kropki
+q=await otworz('',{});ok(await q.ls('fit.nowe')===VER&&await q.n('.ib.kro')===0,'pierwsze uruchomienie: nic nie jest „nowe”');await q.ctx.close();
 // w trakcie treningu
 q=await otworz(dane({trening:1}),STARA);await q.zak('dieta');
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');await q.tap('#sheet [data-a=nwGo][data-k=liczby]');ok(await q.p.locator('#nwp').isHidden(),'w trakcie treningu pasek nie zajmuje miejsca, bo nad nawigacją jest przerwa');await q.ctx.close();

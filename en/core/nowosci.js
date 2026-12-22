@@ -1,4 +1,4 @@
-/* „Co nowego”: co doszło do aplikacji i gdzie to jest. Karta u góry ekranu pokazuje rzeczy nowsze niż ostatnio obejrzane, cała lista jest w Ustawieniach.
+/* „Co nowego”: co doszło do aplikacji i gdzie to jest. Po aktualizacji prowadzi do tego przycisk w komunikacie, potem kropka przy zębatce, a cała lista jest w Ustawieniach.
    Przy każdej wersji, w której ktoś zobaczy coś nowego, dopisz tu wiersz (same poprawki błędów go nie potrzebują).
    v: wersja, k: klucz (dokąd prowadzi „Pokaż”, mówi NWG w ui/app.js; bez wpisu w NWG nie ma przycisku), g: grupa na liście,
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */

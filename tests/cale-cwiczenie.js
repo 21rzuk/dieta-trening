@@ -53,5 +53,10 @@ await otw(3,0);await wait();await set('w',3,0,'95');await one(3,0);
 ok((await s3(0)).done&&(await s3(0)).w==='95'&&await rest()===r3&&await nx()==='3:2','zrobiona seria poprawiona bez zdejmowania ptaszka: ptaszek tylko potwierdza, dalej następna seria ('+await nx()+')');
 await otw(3,0);await wait();await one(3,0);ok(!(await s3(0)).done&&await rest()===r3,'bez zmiany liczb ptaszek dalej odznacza serię');
 await p.clock.runFor(3e4);await all(3);ok(await done(3)==='111'&&await rest()>r3,'reszta ćwiczenia naraz: nowa przerwa');await undo();ok(await rest()===r3&&await done(3)==='010','Cofnij oddaje przerwę sprzed podwójnego ptaszka');
+// komunikat i przerwa nie ruszają strony ani nie leżą na „Zakończ”
+const gdzie=()=>p.evaluate(()=>{const g=s=>{const e=document.querySelector(s);return e&&e.getBoundingClientRect()},z=g('[data-a=finish]'),k=g('#toast.on'),r=g('#rest:not([hidden])');return{z:Math.round(z.top),zd:Math.round(z.bottom),kg:k&&Math.round(k.top),kd:k&&Math.round(k.bottom),r:r&&Math.round(r.top)}}),dol=async()=>{await p.evaluate(()=>scrollTo(0,1e6));await p.waitForTimeout(80)};
+await all(3);await dol();const g1=await gdzie();await p.clock.runFor(9e3);await p.waitForTimeout(80);const g2=await gdzie();ok(g1.kg&&!g2.kg&&g1.zd<=g1.kg&&g1.z===g2.z,'dół strony: „Zakończ” nad komunikatem i w tym samym miejscu, gdy komunikat zniknie: '+JSON.stringify([g1,g2]));
+await one(0,0);await all(0);const g3=await gdzie();ok(await p.locator('.fin').count()===1&&g3.kd&&g3.r&&g3.kd<=g3.r&&g3.r<g3.z,'po ostatniej serii: komunikat nad przerwą, przerwa nad „Zakończ trening”: '+JSON.stringify(g3));
+await p.locator('#rest [data-a=restSkip]').tap();await p.waitForTimeout(80);const g4=await gdzie();ok(g4.kd&&!g4.r&&g4.kd<=g4.z,'bez przerwy komunikat też nie zasłania „Zakończ trening”: '+JSON.stringify(g4));
 ok(!errs.length,'bez błędów w konsoli '+errs.join(' | '));
 console.log(fails?fails+' FAILED':'ALL PASSED');await b.close();process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

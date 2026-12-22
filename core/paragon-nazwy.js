@@ -207,7 +207,7 @@ Winogrona białe bezpestkowe (Cropex)|winogrjasnebezp
 Woda z witaminami (Addmoore)|wodawitaminzero
 Wyborny olej rzepakowy|olejrzepzoliwwyb
 Zapiekanka z salami|sczapiekankapeperoni
-Zioła prowansalskie (Kania)|ziolaprowankamis
+Zioła prowansalskie|ziolaprowankamis
 Zupa krem z pomidorow (Jemy Jemy)|jemyjemyzupakremzpom
 Zupka chińska (sucha)|zupysamyang
 Żelki|vintersagazelk200

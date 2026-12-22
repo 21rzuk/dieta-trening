@@ -94,6 +94,8 @@ Polskie dania domowe (ok. 150: zupy, obiady, pierogi i kluski, sałatki i surów
 
 Przy ok. 4 tys. produktów z obcą nazwą `produkty.txt` ma ósme pole z polskimi słowami do szukania (`tools/off_slowa.py`, słowniczek EN/DE/FR/IT/ES/NL), więc „fasola” znajdzie „Red Kidney Beans”; nazwa na ekranie się nie zmienia. Po scaleniu pliku uruchom `python3 tools/off_slowa.py produkty.txt > nowy.txt`.
 
+Na końcu `python3 tools/off_sito.py nowy.txt --zapisz` usuwa wpisy z niemożliwymi kaloriami (np. „Jabłko” 20 kcal) i poprawia mylące nazwy według ręcznej listy `tools/off_zle.txt`. Bez `--zapisz` skrypt pokazuje podejrzane wpisy, których na tej liście jeszcze nie ma.
+
 Podstawowe produkty (warzywa, owoce, mięso surowe i gotowane, ryby, nabiał, kasze, pieczywo, przyprawy, napoje) pochodzą z [USDA FoodData Central](https://fdc.nal.usda.gov), zbiór SR Legacy (kwiecień 2018), domena publiczna (CC0). Wybór i polskie nazwy są w `tools/usda-wybor.txt` (`fdc_id|nazwa`), a `tools/usda.py` buduje z nich `core/podstawowe.js` razem z porcjami domowymi z tabeli porcji USDA: sztuka (też mała i duża), kromka, plaster, filet, łyżka, łyżeczka, szklanka (przeliczona na 250 ml), kieliszek, butelka piwa 0,5 l. Arkusz porcji pokazuje je jako przyciski nad gramami; każde kolejne stuknięcie tego samego przycisku dodaje jeszcze jedną porcję (2 × łyżka). Te same porcje dostaje ok. 150 pozycji z `BASE` (lista `JEDN`, dopasowanie po nazwie albo przez `ALIAS` w skrypcie). Produkty z `BASE` o tej samej nazwie mają pierwszeństwo.
 
 ```

@@ -1331,7 +1331,23 @@
   "nogi uda siady": "legs quads squats",
   "nogi lydki": "legs calves",
   "Poprawione, przerwa liczy się dalej": "Corrected, your rest keeps counting",
-  "Poprawione": "Corrected"
+  "Poprawione": "Corrected",
+  "szczypta": "pinch",
+  "łyżeczka": "tsp",
+  "łyżka": "tbsp",
+  "ząbek": "clove",
+  "plaster": "slice",
+  "kromka": "slice",
+  "szt.": "pc",
+  "kostka": "cube",
+  "garść": "handful",
+  "miarka": "scoop",
+  "gałka": "scoop",
+  "woreczek": "bag",
+  "szklanka": "cup",
+  "kieliszek 50 ml": "50 ml shot",
+  "kieliszek 150 ml": "150 ml glass",
+  "butelka 0,5 l": "0.5 l bottle"
  },
  "bez": [
   "kg",
@@ -1456,7 +1472,8 @@
   "200°C",
   "220°C",
   "km",
-  "biceps"
+  "biceps",
+  "· {0} {1}~g"
  ],
  "kod": [
   "NFD",
@@ -2043,7 +2060,9 @@
   "pdt",
   "pst",
   "sysf",
-  "xn"
+  "xn",
+  "fn",
+  "fk"
  ],
  "porcje": {
   "szklanka": "cup",
@@ -2070,7 +2089,9 @@
   "butelka 0,5 l": "0.5 l bottle",
   "skrzydełko": "wing",
   "kieliszek 150 ml": "150 ml glass",
-  "ząbek": "clove"
+  "ząbek": "clove",
+  "kostka": "cube",
+  "miarka": "scoop"
  },
  "produkty": {
   "Pierś z kurczaka surowa": "Chicken breast, uncooked",

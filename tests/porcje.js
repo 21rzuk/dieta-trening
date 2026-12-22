@@ -1,9 +1,11 @@
-// Test: podstawowe produkty z tabel USDA (core/podstawowe.js) w szukaniu i porcje domowe (sztuka, łyżka, szklanka) w arkuszu porcji. Dane wymyślone.
+// Test: podstawowe produkty z tabel USDA (core/podstawowe.js) w szukaniu, porcje domowe (sztuka, łyżka, szklanka) w arkuszu porcji
+// i zwykła porcja produktów z bazy, które porcji nie mają (core/miary.js). Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/porcje.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const fs=require('fs'),path=require('path');
 const CHROME=process.env.CHROME||(fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined);
 const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
+const URL0=process.env.URL0||'http://localhost:8123/';
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const SEED={settings:{},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()};
@@ -17,7 +19,7 @@ await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setI
 await ctx.addInitScript(()=>localStorage.setItem('fit.zdr','1'));
 const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
-await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
+await p.goto(URL0);await p.waitForTimeout(600);
 const tap=async s=>{await p.locator(s).first().click();await p.waitForTimeout(150)};
 const items=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D(0));
 const search=async q=>{await p.fill('#q','');await p.fill('#q',q);await p.waitForTimeout(250);return p.$$eval('#fl [data-a=pick]',e=>e.map(x=>x.firstElementChild?x.firstElementChild.firstChild.textContent.trim():x.textContent.trim()))};
@@ -64,6 +66,48 @@ await tap('[data-a=savePortion]');await tap('#sheet [data-a=close]');it=await it
 await tap('[data-a=editItem] >> nth=0').catch(()=>{});
 const ch3=await p.$$eval('.uch button',e=>e.length).catch(()=>0);ok(ch3>0,'zmiana porcji zapisanej pozycji pokazuje porcje domowe');
 await p.keyboard.press('Escape').catch(()=>{});
+// tabela miar: zwykła porcja z samej nazwy i kalorii
+const tab=await p.evaluate(async L=>{const m=await import(document.querySelector('script[type=module]').src.replace('ui/app.js','core/miary.js'));
+  return L.map(([name,kcal,g])=>{const f={name,kcal,g,n:'x'};return{name,g:m.typG(f),u:m.miary(f).map(x=>x.join(' ')).join(', '),d:m.drabina(f,m.typG(f)).join(' ')}})},
+  [['Oliwa z oliwek extra virgin (Marka)',822,100,10],['Masło ekstra 82% (Marka)',748,100,10],['Miód wielokwiatowy',320,100,20],['Musztarda stołowa',127,100,10],['Majonez dekoracyjny',690,100,15],['Dżem truskawkowy (słoik 280 g)',150,280,20],
+   ['Pieprz czarny mielony',330,100,2],['Sól morska z młynka',0,100,2],['Cukier biały',400,100,5],['Kakao o obniżonej zawartości tłuszczu',309,100,10],['Ser gouda plastry',350,100,30],['Szynka z piersi indyka',100,100,30],['Chleb żytni razowy',220,100,35],
+   ['Chleb tostowy pszenny',260,100,25],['Wafle ryżowe naturalne',380,100,9],['Orzechy włoskie łuskane',650,100,30],['Słonecznik łuskany',600,100,20],['Płatki owsiane górskie',370,100,50],['Kasza gryczana biała',345,100,50],['Mleko 2% UHT',50,100,250],
+   ['Jogurt naturalny typu greckiego',95,100,150],['Pierś z kurczaka filet',110,100,150],['Czekolada gorzka 70%',560,100,20],['Sos sojowy ciemny',70,100,10],['Sos boloński',60,100,125],['Bazylia suszona',240,100,2],['Koperek świeży',40,100,5],
+   // smak i dodatek to nie produkt
+   ['Paluszki z solą morską',390,100,30],['Śledź w oleju',240,100,150],['Jogurt z miodem i orzechami',110,100,150],['Chipsy o smaku papryki',530,100,30],['Herbatniki maślane',450,100,35],
+   // wpisana porcja zostaje
+   ['Oliwa z oliwek w sprayu (porcja)',822,8,8],['Baton owsiany',420,48,48]]);
+const oczek=[10,10,20,10,15,20,2,2,5,10,30,30,35,25,9,30,20,50,50,250,150,150,20,10,125,2,5,30,150,150,30,30,8,48];
+tab.forEach((x,i)=>{if(x.g!==oczek[i])ok(false,`${x.name}: ${x.g} g zamiast ${oczek[i]} g`)});ok(tab.every((x,i)=>x.g===oczek[i]),`zwykła porcja dla ${tab.length} nazw`);
+const u=n=>tab.find(x=>x.name.startsWith(n));
+ok(u('Oliwa').u==='łyżeczka 4.5, łyżka 14'&&u('Oliwa').d==='5 10 15 20 30','oliwa z bazy: '+u('Oliwa').u+' | '+u('Oliwa').d);
+ok(u('Ser gouda').u==='plaster 20'&&u('Chleb żytni').u==='kromka 35'&&u('Orzechy').u==='garść 30'&&u('Mleko').u==='szklanka 250','plaster, kromka, garść, szklanka');
+ok(tab.every(x=>{const d=x.d.split(' ').map(Number);return d.length===5&&d.every((g,i)=>!i||g>d[i-1])&&d.includes(Math.round(x.g))}),'pięć przycisków z gramami, rosnąco, z porcją na start wśród nich');
+const zla=await p.evaluate(async()=>{const s=document.querySelector('script[type=module]').src,F=await import(s.replace('ui/app.js','core/foods.js')),M=await import(s.replace('ui/app.js','core/miary.js'));
+  return{lyz:F.BASE.filter(f=>{const u=Object.fromEntries(M.miary(f));return u['łyżeczka']>=u['łyżka']}).map(f=>f.name),duze:F.BASE.filter(f=>f.kcal>450&&f.g>=100&&!/kurcz|kacz|żeber|łopat|boczek|pizza|tort/i.test(f.name)).map(f=>f.name+' '+f.g),
+    male:F.BASE.filter(f=>f.g<20&&/frytk|pieczark|marchew|kalarep|brokuł|kiełbas|udko|podudzi/i.test(f.name)).map(f=>f.name+' '+f.g)}});
+ok(!zla.lyz.length,'łyżka zawsze większa od łyżeczki '+zla.lyz);ok(!zla.duze.length,'nic powyżej 450 kcal nie zaczyna od 100 g '+zla.duze.join(', '));ok(!zla.male.length,'warzywa i mięso nie zaczynają od jednego plasterka '+zla.male.join(', '));
+
+// produkt z bazy bez porcji: „+” dodaje zwykłą porcję, a nie 100 g, i wiersz mówi ile
+await p.keyboard.press('Escape').catch(()=>{});await p.evaluate(()=>{const x=document.querySelector('#sheet [data-a=close]');if(x)x.click()});await p.waitForTimeout(300);
+await tap('[data-a=add][data-m="1"]');await p.fill('#q','');await p.fill('#q','oliwa z oliwek italiamo');await p.waitForSelector('#fl [data-a=quick]',{timeout:20000});await p.waitForTimeout(250);
+const wiersz=await p.textContent('#fl .row.qa');ok(/porcja 10\s?g/.test(wiersz),'wiersz: '+wiersz.replace(/\s+/g,' '));
+ok(await p.getAttribute('#fl [data-a=quick]','aria-label')==='Dodaj od razu 10 g','czytnik ekranu: Dodaj od razu 10 g');
+const n0=(await items()).length;await tap('#fl [data-a=quick]');await p.waitForTimeout(400);it=await items();ok(it.length===n0+1&&it[n0].g===10&&Math.round(it[n0].kcal)===82,'„+” przy oliwie z bazy: '+it[n0].g+' g, '+Math.round(it[n0].kcal)+' kcal');
+await p.fill('#q','oliwa z oliwek italiamo');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(200);
+ok((await p.$$eval('.uch button',e=>e.map(x=>x.textContent).join('|'))).replace(/\u00a0/g,' ')==='łyżeczka · 4,5 g|łyżka · 14 g','oliwa z bazy ma łyżeczkę i łyżkę');
+ok(!await p.$('#sheet [data-a=prepEdit]'),'przy oliwie nie ma zachęty do wpisania czasu pieczenia');
+await p.screenshot({path:path.join(OUT,'porcje-oliwa-'+scheme+'.png')});
+await tap('.uch button >> nth=0');ok(await p.inputValue('#g')==='4,5','łyżeczka wpisuje 4,5 g');await tap('[data-a=savePortion]');await p.waitForTimeout(300);
+await p.fill('#q','oliwa z oliwek italiamo');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(200);ok(await p.inputValue('#g')==='4,5','porcja z ostatniego razu wraca co do dziesiątej grama');
+await p.fill('#g','25');await p.dispatchEvent('#g','input');await tap('[data-a=savePortion]');await p.waitForTimeout(300);
+await p.fill('#q','oliwa z oliwek italiamo');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(200);
+const dr=await p.$$eval('#sheet [data-a=gset]',e=>e.map(x=>+x.dataset.g));ok(dr.length===5&&dr.includes(25)&&dr.every((g,i)=>!i||g>dr[i-1]),'własna porcja 25 g stoi w swoim miejscu: '+dr.join(' '));
+// własny produkt: porcja podpowiada się z nazwy
+await p.evaluate(()=>document.querySelector('#sheet [data-a=close]').click());await p.waitForTimeout(300);await tap('[data-a=add][data-m="1"]');await tap('[data-a=newFood]');
+ok(await p.getAttribute('#fg','placeholder')==='100','własny produkt: na początku 100');await p.fill('#fn','Oliwa smakowa');await p.fill('#fk','810');await p.fill('#ff','90');ok(await p.getAttribute('#fg','placeholder')==='10','własny produkt: oliwa podpowiada 10 g');
+await tap('[data-a=saveFood]');await p.waitForTimeout(300);ok(await p.inputValue('#g')==='10','własna oliwa: arkusz porcji zaczyna od 10 g');await p.evaluate(()=>document.querySelector('#sheet [data-a=close]').click());
+
 // O aplikacji: podpis USDA
 const about=await p.evaluate(()=>import(document.querySelector('script[type=module]').src).then(()=>1));
 const ui=fs.readFileSync(path.join(__dirname,'..','ui','app.js'),'utf8');ok(/USDA FoodData Central/.test(ui)&&/CC0/.test(ui),'karta Źródła danych podpisuje USDA (CC0)');

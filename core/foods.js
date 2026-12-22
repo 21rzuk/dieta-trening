@@ -1,9 +1,9 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.25.8';
-import {S} from './state.js?v=1.25.8';
-import {PODST,JEDN} from './podstawowe.js?v=1.25.8';
-import {DANIA} from './dania.js?v=1.25.8';
+import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.26.0';
+import {S} from './state.js?v=1.26.0';
+import {PODST,JEDN} from './podstawowe.js?v=1.26.0';
+import {DANIA} from './dania.js?v=1.26.0';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -463,10 +463,10 @@ export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęsts
    tylko z takim samym, surowy z nieopisanym. */
 export const GRP=[
   ['pasty',/maslo orzech|krem.*orzech|pasta orzech|nutell/],
-  ['dania',/pizza|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
-  ['napoje',/^(sok|woda|wino|kawa|piwo)( |$)|cola|^napoj(?! (owsian|sojow|migdal|ryzow|kokos))|lemoniad|^herbat|energetyk|izoton|wodka/],
+  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
+  ['napoje',/^(sok|woda|wino|kawa|piwo)( |$)|(^|[^a-z])cola([^a-z]|$)|^napoj(?! (owsian|sojow|migdal|ryzow|kokos))|lemoniad|^herbat(?!ni)|energetyk|izoton|wodka/],
   ['orzechy',/orzech|orzeszk|migdal|nerkow|pistacj|makadami|pekan/],
-  ['pestki',/pestk|slonecznik|siemie|chia|sezam|nasiona/],
+  ['pestki',/pestk|slonecznik|siemie|(^| )chia|sezam|nasiona/],
   ['suszone',/suszon|rodzynk|daktyl|zurawin/],
   ['owoce',/banan|jablk|grusz|pomarancz|mandaryn|winogron|truskaw|borowk|malin|arbuz|kiwi|ananas|mango|sliwk|brzoskwin|grejpfrut|cytryn|wisni|czeresn|nektaryn|morel|granat|jagod|porzeczk|melon|awokado/],
   ['mleko',/^mleko|napoj (owsian|sojow|migdal|ryzow|kokos)/],
@@ -491,12 +491,10 @@ export const GRP=[
   ['sosy',/ketchup|majonez|musztard|(^| )sos( |$)/],
   ['odzywki',/odzywk|wpc|wpi|kazein|izolat|protein/]];
 export const MIX=/nugget|panier|po grecku|gyros|kanapk(?!ow)|(^| )wrap|hot ?dog|zapiekank|lunchbox|(^| )danie|curry|tikka|korma|teriyaki|slodko-kwasn|pad thai| z (ryzem|makaronem|ziemniak|warzyw|kasza|frytk|puree)| w sosie(?! (wlasn|pomidor))/;
-export const NOGRP=/przypraw|bulion|kostk|(^| )sol( |$)|pieprz|ocet/;
-export const grp=n=>{const s=nz(n).replace(/(^|[ (])do \S+/g,' ');if(NOGRP.test(s))return'';if(MIX.test(s))return'dania';
-  let g='',bi=1e9;for(const[k,re]of GRP){const m=re.exec(s);if(m&&m.index<bi){bi=m.index;g=k}}return g==='owoce'&&/suszon/.test(s)?'suszone':g};
-// typowa porcja w gramach, gdy produkt z bazy Open Food Facts nie ma własnej (połowa ma tam 100 g, bo nikt jej nie wpisał); mediany z naszej listy i z bazy
-const TYP={sery:30,wedliny:50,pieczywo:50,tluszcze:10,orzechy:30,pestki:20,suszone:30,pasty:20,sosy:20,dodatki:20,slodycze:35,slone:30,platki:50,odzywki:30,smietana:30,jajka:60,mleko:250,napoje:250,jogurty:150,twarogi:150,owoce:150,warzywa:150,mieso:150,drob:150,ryby:150,dania:300};
-export const typG=f=>(f.n||f.src==='online')&&(!f.g||r(f.g)===100)?TYP[grp(f.name)]||100:f.g||100;
+export const NOGRP=/przypraw|bulion|kostk|(^| )sol( |$)|pieprz|ocet|^(cynamon|kurkum|majeranek|oregano|kmin)|^(imbir|papryka|czosnek|chili).*(mielon|granul)/;
+export const grpAt=n=>{const s=nz(n).replace(/(^|[ (])do \S+/g,' ');if(NOGRP.test(s))return['',1e9];if(MIX.test(s))return['dania',0]; // [grupa, miejsce w nazwie]
+  let g='',bi=1e9;for(const[k,re]of GRP){const m=re.exec(s);if(m&&m.index<bi){bi=m.index;g=k}}return[g==='owoce'&&/suszon/.test(s)?'suszone':g,bi]};
+export const grp=n=>grpAt(n)[0];
 export const stt=n=>{const s=nz(n);return/such/.test(s)?1:/ugotow|gotowan|pieczon|smazon|grillow|duszon|owsiank|jajeczn|omlet/.test(s)?2:/surow/.test(s)?3
   :/wedzon|w oleju|w sosie (wlasn|pomidor)|z puszki|w puszce|konserw|w zalewie|marynow|kiszon/.test(s)?4:0};
 export const sttOk=(a,b)=>{const x=stt(a),y=stt(b);return x===y||x*y===0&&x+y===3};
@@ -592,7 +590,8 @@ export function recents(meal){ // ostatnio jedzone: najpierw to, co zwykle trafi
   const m=new Map,ks=Object.keys(S.days).sort().reverse().slice(0,45);
   ks.forEach((k,di)=>{for(const i of S.days[k].items){if(!(i.g>0))continue;const n=i.name.toLowerCase();let x=m.get(n);
     if(!x)m.set(n,x={name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'ostatnio',rc:1,cnt:0,cm:0,last:di});
-    x.cnt++;if(i.meal===meal){if(!x.cm)x.g=i.g;x.cm++}}});
+    x.cnt++;const tu=i.meal===meal;if(tu?!x.cm||x.md===di:!x.cm&&x.last===di)x.g=i.g; // dwa razy jednego dnia: liczy się ta późniejsza
+    if(tu){x.md=di;x.cm++}}});
   return[...m.values()].sort((a,b)=>b.cm-a.cm||b.cnt-a.cnt||a.last-b.last)}
 
 /* ---------- baza online: Open Food Facts (darmowa, bez klucza) ----------

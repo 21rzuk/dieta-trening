@@ -4,12 +4,15 @@
    Stuknięcie bez ruchu to K.tap (zwykle klawiatura). Drgnięcie jak w kole treningu: Android vibrate, iPhone systemowy przełącznik pod palcem.
    Dotyk, który zaczyna się na przełączniku, WebKit w całości oddaje przełącznikowi i strona się wtedy nie przewija, więc na iPhonie ruch w pionie
    przewijamy sami, z rozpędem (pion). Gdzie przewija system, zdarzenia nie są już cancelable i ten kod milczy.
-   K[rodzaj] = {val(el), st(v), min, max, u, name(el), side(el,v), live(el,v), save(el,v), tap(el)} */
+   K[rodzaj] = {val(el), st(v), min, max, u, name(el), side(el,v), live(el,v), save(el,v), tap(el)}
+   hs-n (drgIn) to samo drgnięcie przy zwykłym przycisku: niewidoczny przełącznik leży na nim, a stuknięcie przechodzi na przycisk tuż przed hs-n.
+   Safari po ruchu palca i tak wysyła z przełącznika kliknięcie, dlatego koniec dotyku po ruchu jest odwoływany: lista się przewija, nic się nie naciska. */
 const PX=12,SW='switch'in HTMLInputElement.prototype,fm=x=>String(Math.round(x*100)/100).replace('.',',');
 let K={},o=null,rz=0; // rz: numer rozpędu, każdy nowy dotyk go zatrzymuje
 const swi=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'';
 const at=n=>{const k=1e-9;return Math.round((n>0?Math.floor(o.b/o.st+k)*o.st+n*o.st:n<0?Math.ceil(o.b/o.st-k)*o.st+n*o.st:o.b)*100)/100}; // n kroków od startu, po wielokrotnościach kroku
 export const pas=(k,v,u,at='')=>`<pas-n class="gr" data-k="${k}" ${at}>${swi()}<b>${v}</b><i>${u}</i></pas-n>`;
+export const drgIn=()=>SW?`<hs-n class="hs">${swi()}</hs-n>`:'';
 function buzz(){const p=o;if(!SW){try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}return}
   const s=p.el.querySelector('input'),left=p.t0+230-performance.now();if(!s)return;if(left>0){p.tt=p.tt||setTimeout(()=>{p.tt=0;if(o===p)buzz()},left);return} // WebKit śledzi przełącznik dopiero po ok. 0,2 s dotyku
   p.sd=!p.sd;s.style.left=p.sd?'-300%':'300%';s.getBoundingClientRect()}
@@ -28,19 +31,24 @@ function rozped(p){const n=performance.now(),b=p.h[p.h.length-1],a=p.h.find(q=>b
 function move(x,y,ev){if(!o)return;const dx=x-o.x0,dy=y-o.y;o.x=x;if(o.sc)return pion(y,ev);
   if(!o.on){if(Math.hypot(dx,dy)>10)o.far=1;
     if(SW&&ev&&ev.cancelable&&Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){o.sc=o.el.closest('#sheet')||document.scrollingElement;o.s0=o.sc.scrollTop;o.y0=y;o.h=[];return pion(y,ev)}
-    if(Math.abs(dx)<6||Math.abs(dx)<=Math.abs(dy))return;o.on=1;o.x0+=Math.sign(dx)*5;open();draw();edge()}
+    if(o.hs||Math.abs(dx)<6||Math.abs(dx)<=Math.abs(dy))return;o.on=1;o.x0+=Math.sign(dx)*5;open();draw();edge()}
   if(ev&&ev.cancelable)ev.preventDefault();
   const p=(x-o.x0)/PX;if(Math.abs(p-o.n)>.6)step(Math.round(p))}
-function up(ok){const p=o;if(!p)return;clearTimeout(p.tt);clearTimeout(p.et);const v=at(p.n);o=null;
+function up(ok){const p=o;if(!p)return;clearTimeout(p.tt);clearTimeout(p.et);const v=p.hs?0:at(p.n);o=null;
   if(SW)setTimeout(()=>{const s=p.el.isConnected&&p.el.querySelector('input');if(s)s.outerHTML=swi()}); // świeży przełącznik: stary po geście przechwytuje następne stuknięcie gdzie indziej
-  if(p.sc){if(ok)rozped(p)}
+  if(p.sc){if(ok)rozped(p)}else if(p.hs)return;
   else if(p.on){p.el.classList.remove('on');p.dr.classList.add('off');setTimeout(()=>p.dr.remove(),260);if(ok&&v!==p.b)p.k.save(p.el,v);else if(p.k.live){p.el.querySelector('b').textContent=fm(p.b);p.k.live(p.el,p.b)}}
   else if(ok&&!p.far&&p.k.tap)p.k.tap(p.el)}
 export function pasInit(kinds){K=kinds;addEventListener('touchstart',()=>{rz++},{passive:true,capture:true});
+  const T=e=>[...e.changedTouches].find(t=>t.identifier===(o&&o.id)),ruch=e=>{const t=T(e);if(t)move(t.clientX,t.clientY,e)};
+  customElements.define('hs-n',class extends HTMLElement{connectedCallback(){if(this.r)return;this.r=1;let q=[0,0];
+    this.addEventListener('touchstart',e=>{if(e.touches.length>1)return;if(o)up(0);const t=e.changedTouches[0],x=t.clientX,y=t.clientY;q=[x,y];o={el:this,hs:1,k:{},id:t.identifier,x,x0:x,y,n:0,on:0}},{passive:true});
+    this.addEventListener('touchmove',ruch,{passive:false});
+    this.addEventListener('touchend',e=>{if(!T(e))return;if(o.far)e.preventDefault();up(1)},{passive:false});this.addEventListener('touchcancel',e=>{if(T(e)){e.preventDefault();up(0)}});
+    this.addEventListener('click',e=>{e.stopPropagation();const b=this.previousElementSibling;if(b&&!b.disabled)setTimeout(()=>b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:q[0],clientY:q[1]})))})}}); // po drgnięciu, z miejscem palca, bo drugie szybkie stuknięcie jest po nim rozpoznawane
   customElements.define('pas-n',class extends HTMLElement{connectedCallback(){if(this.r)return;this.r=1; // nasłuch na samej liczbie, nie na dokumencie: przewijanie reszty ekranu nie czeka na skrypt
-    const T=e=>[...e.changedTouches].find(t=>t.identifier===(o&&o.id));
     this.addEventListener('touchstart',e=>{if(e.touches.length>1)return;if(o)up(0);const t=e.changedTouches[0];down(this,t.clientX,t.clientY);if(o)o.id=t.identifier},{passive:true});
-    this.addEventListener('touchmove',e=>{const t=T(e);if(t)move(t.clientX,t.clientY,e)},{passive:false});
+    this.addEventListener('touchmove',ruch,{passive:false});
     this.addEventListener('touchend',e=>{if(!T(e))return;e.preventDefault();up(1)},{passive:false});this.addEventListener('touchcancel',e=>{if(T(e))up(0)});
     this.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;e.preventDefault();down(this,e.clientX,e.clientY); // mysz na komputerze
       const m=e=>move(e.clientX,e.clientY),u=e=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);removeEventListener('pointercancel',u);up(e.type==='pointerup')};addEventListener('pointermove',m);addEventListener('pointerup',u);addEventListener('pointercancel',u)});

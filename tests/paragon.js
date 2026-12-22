@@ -69,6 +69,7 @@ await p.locator('.prw',{hasText:'Zorblax'}).locator('[data-a=parFind]').click();
 ok(/Zorblax/i.test(await h2()),'„Szukaj”: zwykłe okno Dodaj z nazwą z paragonu');
 await p.fill('#q','ciastka maślane');await tap('#fl [data-a=pick]');
 ok(/Ciastka maślane/.test(await p.locator('.prw',{hasText:'Zorblax'}).innerText())&&await h2()&&await p.locator('#parok').count()===1,'wybrany produkt wraca na ekran sprawdzenia');
+ok(await p.locator('.prw.rus .pn2',{hasText:'Zorblax'}).count()===1&&await p.locator('.prw.do').count()===0&&/sprawdzone/i.test(await p.locator('#parn').innerText()),'sprawdzona linia skreślona, licznik do sprawdzenia pusty');
 // zamknięcie nie gubi pracy
 await tap('[data-a=close]');await tap('[data-a=add][data-m="0"]');await tap('[data-a=skan]');ok(await p.locator('[data-a=parBack]').count()===1,'zamknięte sprawdzanie: „Wróć do sprawdzania”');await tap('[data-a=parBack]');
 ok(/\(5\)/.test(await p.locator('#parok').innerText()),'do dodania 5 produktów');
@@ -93,6 +94,12 @@ ok(/\(4\)/.test(await p.locator('#parok').innerText()),'Pomiń: o jeden mniej');
 await p.evaluate(d=>{const s=JSON.parse(localStorage['fit.v1']);for(const k in s.bought)s.bought[k].x=d;s.savedAt=Date.now()+1e6;localStorage['fit.v1']=JSON.stringify(s)},D(-1));
 await ctx.addInitScript(()=>{});await p.evaluate(()=>indexedDB.deleteDatabase('fit'));await p.reload();await p.waitForTimeout(500);
 await tap('[data-a=add][data-m="0"]');ok(!/kupione ostatnio/i.test(await p.locator('#fl').innerText()),'po terminie znikają same');
+// iPhone: niewidoczny przełącznik nad przyciskiem (drgnięcie) przekazuje stuknięcie dalej, dokładnie raz
+const p2=await ctx.newPage();p2.on('pageerror',e=>errs.push('PAGEERR '+e.message));await p2.addInitScript(()=>Object.defineProperty(HTMLInputElement.prototype,'switch',{value:false,writable:true}));
+await p2.goto(p.url());await p2.waitForTimeout(500);await p2.locator('[data-a=add][data-m="0"]').click();await p2.locator('[data-a=skan]').click();if(await p2.locator('.skt [data-k=paragon]').getAttribute('aria-pressed')!=='true')await p2.locator('.skt [data-k=paragon]').click();
+await p2.evaluate(()=>{navigator.clipboard.readText=async()=>''});await p2.locator('[data-a=parPaste]').click();await p2.fill('#prt',PAR);await p2.locator('[data-a=parGo]').click();await p2.waitForSelector('#parok');await p2.waitForTimeout(900);
+await p2.locator('.prs .hs').tap();await p2.waitForTimeout(600);const ile=()=>p2.evaluate(d=>(JSON.parse(localStorage['fit.v1']).days[d]||{items:[]}).items.length,D(0)),i0=await ile();
+await p2.locator('.row.qa>.hs').first().tap();await p2.waitForTimeout(200);ok(await ile()===i0+1&&await p2.locator('.qadd.done').count()===1,'z przełącznikiem iPhone’a: „Dodaj do kupionych” i „+” działają, jedna pozycja na stuknięcie');
 ok(!errs.length,'bez błędów na stronie '+errs.join('; '));
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0);
 })().catch(e=>{console.error('CRASH',e);process.exit(2)});

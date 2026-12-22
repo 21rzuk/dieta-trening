@@ -15,7 +15,7 @@ const open=async s=>{const ctx=await b.newContext({viewport:{width:390,height:84
   await ctx.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(s&&!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},s&&JSON.stringify(s));
   await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:'{"items":[]}'}));
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8123/');await p.waitForSelector('#nav [aria-current=true]');
-  return{ctx,p,tab:()=>p.locator('#nav [aria-current=true]').innerText().then(t=>t.trim().toLowerCase()),go:t=>p.click(`#nav [data-t=${t}]`),txt:()=>p.locator('#v').innerText().then(t=>t.replace(/\s+/g,' ').toLowerCase())}};
+  return{ctx,p,tab:()=>p.locator('#nav [aria-current=true]').innerText().then(t=>t.trim().toLowerCase()),go:async t=>{if(t==='postep')await p.click('#nav [data-t=dieta]');await p.click(`[data-t=${t}]`)},txt:()=>p.locator('#v').innerText().then(t=>t.replace(/\s+/g,' ').toLowerCase())}};
 // 1. tylko trening: 6 treningów, tygodnie 4 sty, 11 sty i 18 sty (bieżący) z rzędu, wcześniej przerwa
 {const a=await open(seed({},[-1,-2,-8,-9,-15,-29]));
 ok(await a.tab()==='trening','otwiera się na Treningu');

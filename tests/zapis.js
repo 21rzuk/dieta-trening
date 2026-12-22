@@ -80,6 +80,7 @@ ok(F.size===n0&&(LS.get('fit.v1')||'').includes('Mleko'),'bez Capacitora zapis j
 
 // część 2: aplikacja w przeglądarce z udawaną wtyczką (pliki w sessionStorage, które przetrwa przeładowanie)
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});
 const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});
 await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'}));
@@ -99,7 +100,7 @@ await ctx.addInitScript(()=>{localStorage.setItem('fit.zdr','1');
 });
 const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
 await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
-await p.locator('[data-a=add][data-m="0"]').click();await p.fill('#q','banan');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
+await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').click();await p.fill('#q','banan');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
 await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');await p.locator('[data-a=savePortion]').click();await p.locator('#sheet [data-a=close]').click();await p.waitForTimeout(800);
 const mf=await p.evaluate(()=>JSON.parse(sessionStorage.getItem('mockfs')||'{"F":{}}').F);
 ok((mf['LIBRARY/stan.json']||'').includes('Banan')&&Object.keys(mf).some(x=>x.startsWith('DOCUMENTS/Kopie/szlif-')),'aplikacja: wpis w pliku stan.json i kopia dzienna');
@@ -110,7 +111,7 @@ ok(await p.locator('[data-a=editItem]',{hasText:'Banan'}).count()===1,'aplikacja
 ok((await p.evaluate(()=>localStorage.getItem('fit.v1')||'')).includes('Banan'),'aplikacja: stan z pliku wraca też do localStorage');
 // aplikacja natywna nie ma makro ze zdjęcia (polityka prywatności, punkt 4), nawet gdyby w fit.ai był klucz (atrapa, tylko localhost)
 await p.evaluate(()=>localStorage.setItem('fit.ai',JSON.stringify({key:'sk-ant-atrapa-tylko-test'})));
-await p.locator('[data-a=add][data-m="0"]').click();await p.waitForTimeout(200);
+await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').click();await p.waitForTimeout(200);
 ok(await p.locator('#sheet [data-a=skan]').count()===1&&await p.locator('#sheet [data-a=ai]').count()===0,'aplikacja: w Dodaj jest skaner, bez „Zdjęcie lub opis”');
 await p.locator('#sheet [data-a=close]').click();await p.waitForTimeout(150);
 await p.locator('[data-a=settings]').first().click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=dieta]').click();await p.waitForTimeout(150);

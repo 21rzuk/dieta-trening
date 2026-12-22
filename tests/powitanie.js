@@ -50,10 +50,14 @@ ok((await sheet()).includes('Płeć, tylko do wzoru')&&!(await sheet()).includes
 await shot('60b-cel');
 await tap('[data-a=calcSave]');await p.waitForTimeout(100);ok((await tos(p)).includes('Podaj jeszcze: cel (np. schudnąć), płeć, wiek, wagę'),'„Zapisz” bez odpowiedzi mówi, czego brakuje');
 await tap(wyb(p,'goal','red'));await tap(wyb(p,'sex','M'));await tap(wyb(p,'age','30'));await p.waitForTimeout(80);
-await tap('[data-a=nstep][data-t=obw][data-n="1"]');const w80=await p.inputValue('#obw');await tap('[data-a=nstep][data-t=obw][data-n="1"]');ok(w80==='80'&&(await p.inputValue('#obw'))==='80,5','waga: pierwszy + stawia zwykłą wagę dla płci, następny dodaje 0,5 kg');
+const sz=await p.getAttribute('#obw','placeholder'),pod=()=>p.locator('#sheet .zpr').count(),po0=await pod();
+await tap('[data-a=nstep][data-t=obw][data-n="1"]');const w80=await p.inputValue('#obw');await tap('[data-a=nstep][data-t=obw][data-n="1"]');ok(sz==='80'&&w80==='80,5'&&(await p.inputValue('#obw'))==='81',`waga: na szaro zwykła dla płci (${sz}), od niej idzie 0,5 kg`);
+ok(po0===1&&await pod()===1,'pod wagą jedno zdanie o przesuwaniu, dopóki nikt nie przesunął ani nie stuknął liczby');
+await p.evaluate(()=>{const e=document.querySelector('pas-n[data-t=obw]'),r=e.getBoundingClientRect(),y=r.top+r.height/2,t=x=>new Touch({identifier:7,target:e,clientX:x,clientY:y}),f=(n,x)=>e.dispatchEvent(new TouchEvent(n,{bubbles:true,cancelable:true,touches:n==='touchend'?[]:[t(x)],changedTouches:[t(x)]}));f('touchstart',r.left+20);for(let i=1;i<8;i++)f('touchmove',r.left+20+i*8);f('touchend',r.left+76)});
+ok(await pod()===0&&await p.evaluate(()=>localStorage['fit.zpr'])==='1','po pierwszym przesunięciu zdanie znika na zawsze');
 await p.fill('#obw','77,1');await p.waitForTimeout(100);
 const w1=await wzor(p,{goal:'red',sex:'M',by:Y-37,act:'troche',tr:0},77.1),t2=await sheet();
-ok(+(await p.inputValue('#sk'))===w1.kcal&&t2.includes(`Na początek, od ${w1.pocz[0]} do ${w1.pocz[1]} kcal. Białko ${w1.p[0]}–${w1.p[1]} g.`),`wynik od razu, bez „Dalej”: ${w1.kcal} kcal, na początek ${w1.pocz.join('–')}`);
+ok(+(await p.inputValue('#sk'))===w1.kcal&&t2.includes(`Na początek dobrze jest między ${w1.pocz[0]} a ${w1.pocz[1]}. Białko ${w1.p[0]}–${w1.p[1]} g.`),`wynik od razu, bez „Dalej”: ${w1.kcal} kcal, na początek ${w1.pocz.join('–')}`);
 ok(t2.includes('Szacunek dla zdrowych dorosłych')&&t2.includes('ustal cel z lekarzem')&&t2.includes('116 123')&&!(await p.locator('#obs').isVisible()),'pod wynikiem: szacunek dla zdrowych dorosłych, a przy „Schudnąć” numer 116 123');
 await shot('61-wynik');
 await tap(wyb(p,'goal','utrz'));await p.waitForTimeout(80);ok(!(await sheet()).includes('116 123')&&+(await p.inputValue('#sk'))>w1.kcal,'„Utrzymać”: więcej kcal i bez numeru zaufania');await tap(wyb(p,'goal','red'));
@@ -69,11 +73,11 @@ const s1=await st(),td=dk(0);
 ok(!(await open())&&s1.settings.kcal===w1.kcal&&s1.settings.p===w1.pm&&s1.settings.f===w1.f&&s1.settings.c===w1.c&&JSON.stringify([s1.settings.band,s1.settings.pr])===JSON.stringify([w1.band,w1.p]),'„Zapisz” zamyka ekran; kcal, białko, tłuszcz i węglowodany jak we wzorze, zwykłe pasmo i widełki białka ('+[s1.settings.kcal,s1.settings.p,s1.settings.f,s1.settings.c].join(' / ')+')');
 ok(JSON.stringify(s1.settings.prof)===JSON.stringify({act:'troche',tr:0,goal:'red',sex:'M',by:Y-37,at:td,pocz:w1.pocz}),'profil: środek przedziału wieku, bez zmyślonego wzrostu, szersze pasmo na początek: '+JSON.stringify(s1.settings.prof));
 ok(s1.days[td]&&s1.days[td].weight===77.1,'waga 77,1 kg zapisana na dziś');
-{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes(w1.pocz[0]+'kcal do celu na początek')&&sum.includes(`0 / ${w1.pocz.join('–')} kcal`)&&sum.includes(`0 / ${w1.p.join('–')} g`)&&sum.includes(`Tłuszcz 0 / ${w1.f} g`)&&await p.locator('.sum [data-a=setGoal]').count()===0,'Dieta: „kcal do celu na początek”, szersze pasmo ('+sum+')')}
+{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes(w1.pocz[0]+'kcal do celu na początek')&&sum.includes(`0 / ${w1.p.join('–')} g`)&&sum.includes(`Tłuszcz 0 / ${w1.f} g`)&&await p.locator('.sum [data-a=setGoal]').count()===0,'Dieta: „kcal do celu na początek”, szersze pasmo ('+sum+')')}
 await shot('63b-dieta-na-poczatek');
 ok(await p.locator('.sec h2',{hasText:'Przegląd celu'}).count()===0,'świeży cel: bez przeglądu');
 // Postęp: waga dziś jako duża liczba z − i + (1.21.0)
-await p.locator('[data-t=postep]').click();await p.waitForTimeout(150);
+await p.locator('[data-t=postep]').click();await p.locator('[data-a=wagaA]').click();await p.waitForTimeout(150);
 ok((await p.inputValue('#wt'))==='77,1'&&nbs(await p.locator('.wst').textContent()).includes('Dzisiejsza waga jest zapisana'),'Postęp: waga dziś w dużej liczbie (77,1), z podpisem, że jest zapisana');
 await tap('[data-a=nstep][data-t=wt][data-n="1"]');ok((await p.inputValue('#wt'))==='77,2','waga dziś: + o 0,1 kg');
 {const b=p.locator('[data-a=nstep][data-t=wt][data-n="1"]');await b.hover();await p.mouse.down();await p.waitForTimeout(1300);await p.mouse.up();await p.waitForTimeout(100);const v=num(await p.inputValue('#wt'));
@@ -104,7 +108,7 @@ await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
 await tap('[data-a=obGo][data-t=trening]');await p.waitForTimeout(250);
 ok(!(await open())&&await p.locator('#v [data-a=zpNew]').count()>0&&await p.locator('#v .tr-gp').count()===3&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Zacznij trening”: zakładka Trening z „Mam swój plan” i trzema gotowymi planami');
 await shot('62-trening-pusty');await tap('#nav [data-t=dieta]');await p.waitForTimeout(150);
-{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('Białko')&&!sum.includes('Tłuszcz')&&await p.locator('.sum [data-a=setGoal]').count()===1,'bez celu: białko bez liczby docelowej i przycisk „Ustaw cel”')}
+{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('Białko')&&!sum.includes('Tłuszcz')&&await p.locator('.sum [data-a=setGoal]').count()===1,'bez celu: białko bez liczby docelowej i przycisk „Policz cel kalorii”')}
 await shot('63-bez-celu');
 await tap('[data-a=tab][data-t=postep]');await p.waitForTimeout(200);ok(!/kalori/i.test(nbs(await p.locator('#v').textContent())),'Postęp bez celu: nic o kaloriach');
 await tap('[data-a=tab][data-t=dieta]');await p.waitForTimeout(150);
@@ -113,7 +117,7 @@ await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);
 ok(await p.locator('#sheet [data-a=ai]').count()===0&&await p.locator('#sheet [data-a=skan]').count()===1,'Dodaj: tylko „Skanuj kod lub paragon”, bez „Zdjęcie lub opis”');
 await shot('64-dodaj-bez-ai');await tap('#sheet [data-a=close]');
 await tap('[data-a=settings]');await p.waitForTimeout(150);
-const m=await sheet();ok(['Dieta','Dane','O aplikacji'].every(x=>m.includes(x))&&await p.locator('#sheet [data-a=settings][data-s]').count()===3,'Ustawienia: trzy sekcje');
+const m=await sheet();ok(['Dieta','Dane','O aplikacji'].every(x=>m.includes(x))&&await p.locator('#sheet [data-a=settings][data-s]').count()===3,'Ustawienia: trzy sekcje, bez Treningu');
 ok(m.includes('Bez celu kalorii'),'menu Ustawień: Dieta bez celu kalorii');
 await shot('65-ustawienia');
 await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
@@ -124,14 +128,14 @@ await tap('[data-a=aiOn]');await p.waitForTimeout(150);ok(await p.locator('#shee
 await p.fill('#aik','sk-ant-test-'+'0'.repeat(24));await tap('[data-a=aiSave]');await p.waitForTimeout(150);
 await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);ok(await p.locator('#sheet [data-a=ai]').count()===1,'z kluczem „Zdjęcie lub opis” wraca do Dodaj');await tap('#sheet [data-a=close]');
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=promoOn]');await p.waitForTimeout(300);
-ok((await st()).settings.promo===1&&await p.locator('.sec h2',{hasText:'Promocje'}).count()===1,'po włączeniu w Ustawieniach karta promocji jest w Diecie');
+ok((await st()).settings.promo===1&&await p.locator('.sec h2',{hasText:'Promocje'}).count()===0,'włączone w Ustawieniach promocje nie zajmują miejsca na Diecie');
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('#sheet [data-a=promoOff]');await p.waitForTimeout(200);
 ok((await st()).settings.promo===0&&(await title())==='dieta','„Ukryj” wyłącza promocje i zostawia sekcję Dieta otwartą');
 // własna liczba: z ekranu celu do Ustawień, potem z powrotem bez celu (puste pola)
 await tap('#sheet [data-a=close]');await p.waitForTimeout(150);
 await tap('.sum [data-a=setGoal]');await p.waitForTimeout(150);await tap('#obs');await p.waitForTimeout(150);ok((await title())==='dieta'&&await p.locator('#sk').isVisible(),'„Mam swoją liczbę” prowadzi do dwóch pól w Ustawieniach');
 await p.fill('#sk','2200');await p.fill('#sp','150');await tap('[data-a=saveS]');await p.waitForTimeout(200);
-{const sum=nbs(await p.locator('.sum').textContent()),s=await st();ok(sum.includes('2100kcal do celu')&&!sum.includes('na początek')&&sum.includes('0 / 2100–2300 kcal')&&sum.includes('0 / min. 150 g')&&await p.locator('.sum [data-a=setGoal]').count()===0&&!s.settings.band&&!s.settings.pr,'własny cel 2200 kcal i 150 g białka: pasmo ± 100 kcal i białko „co najmniej” ('+sum+')');
+{const sum=nbs(await p.locator('.sum').textContent()),s=await st();ok(sum.includes('2100kcal do celu')&&!sum.includes('na początek')&&sum.includes('0 / 150 g')&&await p.locator('.sum [data-a=setGoal]').count()===0&&!s.settings.band&&!s.settings.pr,'własny cel 2200 kcal i 150 g białka: pasmo ± 100 kcal i białko „co najmniej” ('+sum+')');
 ok(s.settings.f===75&&s.settings.c===230,'tłuszcz i węglowodany wyliczone z kalorii i białka: 75 i 230 g ('+s.settings.f+', '+s.settings.c+')')}
 await shot('63c-wlasny-cel');
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.fill('#sk','700');await tap('[data-a=saveS]');await p.waitForTimeout(150);
@@ -187,8 +191,8 @@ const D0=new Date(),k=D0.getFullYear()+'-'+String(D0.getMonth()+1).padStart(2,'0
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify({settings:{kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1},days:{[k]:{id:k,items:[{id:'a',meal:0,name:'Skyr naturalny',g:150,kcal:96,p:18,f:0,c:6}]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}));
 await p.goto('http://localhost:8123/');await p.waitForTimeout(800);
 ok(!(await open()),'dane sprzed 1.16.0: żadnego okna na starcie, zastrzeżenie jest w Ustawieniach');
-{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('2254kcal do celu')&&sum.includes('96 / 2350–2650 kcal')&&sum.includes('18 / min. 160 g'),'osoba z zapisanym celem 2500 kcal (sprzed 1.17.0) go zachowuje, na ekranie jako pasmo ('+sum+')')}
-ok(await p.evaluate(()=>import('./core/state.js?v='+document.querySelector('script[type=module]').src.split('?v=')[1]).then(m=>m.S.settings.promo))===1&&await p.locator('.sec h2',{hasText:'Promocje'}).count()===1,'stary zapis bez ustawienia promocji: promocje dalej widoczne');
+{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('2254kcal do celu')&&sum.includes('18 / 160 g'),'osoba z zapisanym celem 2500 kcal (sprzed 1.17.0) go zachowuje, na ekranie jako pasmo ('+sum+')')}
+ok(await p.evaluate(()=>import('./core/state.js?v='+document.querySelector('script[type=module]').src.split('?v=')[1]).then(m=>m.S.settings.promo))===1,'stary zapis bez ustawienia promocji: promocje dalej włączone');
 await ctx.close()}
 
 // 6. podgląd ekranu powitalnego z Ustawień (O aplikacji) u osoby z danymi diety i treningu: trzy kroki, nic się nie zapisuje

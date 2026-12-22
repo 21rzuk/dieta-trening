@@ -5,10 +5,10 @@
    2. Najpierw ćwiczenia tego samego ruchu (pcham, ciągnę, kolano, biodro), a dopiero gdy ich nie ma, reszta tej połowy.
    3. Zapas 10%, liczone na środek zakresu powtórzeń, w dół do kroku ćwiczenia, sztangą nie mniej niż gryf.
    4. Liczą się ostatnie 120 dni i trwający trening. Bez podobnych ćwiczeń nie ma propozycji. */
-import {plEx} from './jezyk.js?v=1.38.0';
-import {S,active} from './state.js?v=1.38.0';
-import {e1,nz,num,pd,today} from './util.js?v=1.38.0';
-import {BAR,NOBAR,fl,ld,noKg,range,sessions,stepFor,work} from './trening.js?v=1.38.0';
+import {plEx} from './jezyk.js?v=1.40.0';
+import {S,active} from './state.js?v=1.40.0';
+import {e1,nz,num,pd,today} from './util.js?v=1.40.0';
+import {BAR,NOBAR,fl,ld,noKg,range,sessions,stepFor,work} from './trening.js?v=1.40.0';
 // [nazwa, ruch, przelicznik]; pierwszy pasujący wiersz wygrywa. P: pcham, C: ciągnę, K: kolano, B: biodro
 const TAB=[
   [/palce siedząc/i,'K',.35],[/palce/i,'K',.55],[/wykrok.*hantl|bułgarsk/i,'K',.2],[/wykrok/i,'K',.5],[/goblet/i,'K',.3],[/przysiad.*przodu/i,'K',.78],[/hack/i,'K',.8],[/przysiad.*smith/i,'K',.9],[/przysiad ze sztangą|^przysiad$/i,'K',1],

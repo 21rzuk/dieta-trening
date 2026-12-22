@@ -4,7 +4,8 @@ import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shi
 import {DEF,KINDS,MEALS,S,active,adopt,blank,day,fixS,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.38.0';
 import {BASE,DBV,FORMATS,OFF_FIELDS,PMETH,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,prepShort,recents,short,unitsOf,when} from '../core/foods.js?v=1.38.0';
 import {bezGarnka,drabina,miary,regula,typG} from '../core/miary.js?v=1.38.0';
-import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,nextT,noKg,oddW,plan12,range,regular,restDef,restFor,sedzR,routineEx,sessions,stepDef,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.38.0';
+import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDG,WDL,WHY,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,doneWk,exNote,exReps,goalTxt,hitT,holdOn,kg,lastSets,ld,missed,mkEx,nextPlan,nextT,noKg,oddW,plan12,range,regular,restFor,sedzR,routineEx,sessions,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.38.0';
+import {cofnijNauke,ucz} from '../core/nauka.js?v=1.38.0';
 import {DRUGI,INNY,naDrugi,wJezyku} from '../core/jezyk.js?v=1.38.0';
 import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.38.0';
 import {ACT,NOTE,TXT,bandOf,dayNo,fromProf,plan,review} from '../core/cele.js?v=1.38.0';
@@ -113,7 +114,7 @@ if(window.visualViewport){const vv=visualViewport,bo=document.body,ram=top!==sel
 function sheet(title,html,extra,back,cls){stopScan();PLY.stop();$('#sheet').className=cls||'';$('#sheet').innerHTML=`<div class="top">${back!=null?`<button class="ib" data-a="settings"${back?` data-s="${back}"`:''} aria-label="Wróć">${IC.l}</button>`:''}<h2>${esc(title)}</h2>${extra||''}<button class="ib" data-a="close" aria-label="Zamknij">${IC.x}</button></div>`+html;$('#shade').classList.add('on');$('#v').inert=true;$('#sheet').scrollTop=0;$('#toast').classList.remove('on');PLY.paint($('#sheet'));shut.t=performance.now()} // drugie stuknięcie, które czekało na koniec liczenia (paragon), nie trafia w to, co właśnie się pokazało
 // Liczby niemożliwe (ujemne, litery, 99999 kg) nie wchodzą do zapisu. LIM: najwięcej, ile pole przyjmie; kg i powtórzenia nie mniej, niż daje koło, a powtórzenia tyle, żeby zmieściły się sekundy planka.
 // wrong: [pole, nazwa, najwięcej, tekst do sprawdzenia, gdy inny niż w polu]; pierwsze złe pole dostaje obwódkę, wchodzi na ekran i jest w komunikacie.
-const LIM={kg:999,r:600,g:5000,k100:950,kcal:10000,mac:1000,sets:30,rest:3600,min:600};
+const LIM={kg:999,r:600,g:5000,k100:950,kcal:10000,mac:1000,sets:30,min:600};
 const unbad=()=>document.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
 function wrong(l){const x=l.find(([el,,max,v])=>el&&badNum(v??el.value,max));if(!x)return false;
   x[0].setAttribute('aria-invalid','true');x[0].scrollIntoView({block:'center',behavior:calm()});toast(`Popraw liczbę: ${x[1]} od 0 do ${x[2]}`);return true}
@@ -208,7 +209,7 @@ function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętoś
   const ts=w.ex.filter(e=>e.tr!=null&&e.sets.some(s=>!s.p)).map(e=>{const x=work(e);return{e,x,ok:!!x&&hitT(x,e,ld(e.name)||0)}}),miss=ts.filter(t=>!t.ok);
   const prev=wsorted().find(x=>x.end&&x.id!==w.id&&!x.imp&&!x.kind&&same(x.name,w.name)&&x.start<w.start),pv=prev&&prev.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0);
   const cmp=pv>0&&vol>0?' Objętość '+(vol>=pv?'+':'−')+Math.abs(r((vol/pv-1)*100))+'% względem poprzedniego treningu '+esc(w.name)+' ('+dshort(prev.date)+').':'';
-  sheet('Trening zapisany',`<div class="card"><div class="stat${bezC?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div><div><b class="num">${r(vol).toLocaleString('pl')}</b><span>kg objętości</span></div></div><p class="cap">W tym tygodniu ${pl(wk,'trening','treningi','treningów')}${plan?' z '+plan+' w planie':''}.${nx?' Następny: '+esc(nx)+'.':''}${cmp}</p></div>`+restaT(w)+
+  sheet('Trening zapisany',`<div class="card"><div class="stat${bezC?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div><div><b class="num">${r(vol).toLocaleString('pl')}</b><span>kg objętości</span></div></div><p class="cap">W tym tygodniu ${pl(wk,'trening','treningi','treningów')}${plan?' z '+plan+' w planie':''}.${nx?' Następny: '+esc(nx)+'.':''}${cmp}</p></div>`+restaT(w)+naukaT(w)+
     (ts.length?`<div class="card" style="margin-top:10px"><div class="row"><div>Cele na dziś<small>${miss.length?'Zrobione '+(ts.length-miss.length)+' z '+ts.length+'. Gdzie nie wyszło, następnym razem ten sam cel.':'Wszystkie zrobione ('+ts.length+' z '+ts.length+'). Następnym razem idą w górę.'}</small></div><b class="num" style="font-size:28px">${ts.length-miss.length}/${ts.length}</b></div>${miss.map(t=>`<div class="row"><div>${esc(t.e.name)}<small>cel ${tgo(t.e.name,{w:t.e.tw,r:t.e.tr,why:t.e.why})}, zrobione ${t.x?tg(t.e.name,t.x.w,t.x.r):'nic'}</small></div></div>`).join('')}</div>`:'')+
     (prs.length?`<div class="card" style="margin-top:10px">${prs.map(e=>`<div class="row"><div>Nowy rekord<small>${esc(e.name)}</small></div>${e.top?`<b>${esc(setTxt(e.name,e.top.w,e.top.r))}</b>`:''}</div>`).join('')}</div>`:'')+
     (al?`<h3 class="fh" style="margin-top:20px">Płyta z tego treningu</h3>${PLY.big(al,1)}`:'')+
@@ -217,6 +218,10 @@ function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętoś
    a celu nie podnoszą i rekordu nie robią (core/trening.js, zasada 9). wCaly: trening sprzed zakończenia, z którego się je bierze. */
 let wCaly=null;
 const zPl=n=>`Dopisz ${pl(n,'serię','serie','serii')} jak w planie`,zPlC=L=>esc([...new Set(L.map(x=>x.e))].map(e=>label(e.name)).join(', '));
+// Co Szlif zmienił sam po tym treningu (core/nauka.js): wiersz z wartością przed i po oraz Cofnij, po którym więcej tego nie ruszy
+let wNau=null;
+function naukaT(w){if(!wNau||wNau.id!==w.id||!wNau.L.length)return'';const P=wNau.L.filter(x=>x.co==='p'),K=wNau.L.filter(x=>x.co==='k'),b=k=>`<button class="btn ghost" data-a="nauX" data-k="${k}">Cofnij</button>`,l=x=>esc(label(x.n));
+  return`<div class="card tr-dop">${P.length?`<div class="row"><div>Przerwa jak Twoja<small>${P.map(x=>`${l(x)} ${mmss(x.z)} → ${mmss(x.na)}`).join(', ')}</small></div>${b('p')}</div>`:''}${K.length?`<div class="row"><div>Ciężar rośnie jak Twój<small>${K.map(x=>`${l(x)}: co ${kg(x.na)}\u00a0kg, było co ${kg(x.z)}`).join(', ')}</small></div>${b('k')}</div>`:''}</div>`}
 const zPlN=w=>w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.p).length,0);
 function restaT(w){const n=zPlN(w),L=n||!wCaly||wCaly.id!==w.id?[]:zPlanu(wCaly);
   return n?`<div class="card tr-dop"><div class="row"><div>Dopisane z planu: ${pl(n,'seria','serie','serii')}<small>Nie podnoszą celu.</small></div><button class="btn ghost" data-a="zPlanuX">Cofnij</button></div></div>`
@@ -334,7 +339,8 @@ function render(){
 }
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
 let wlp=false;
-async function wake(on){ // w czasie przerwy (albo całego treningu, gdy tak w Ustawieniach) ekran nie gaśnie, więc odliczanie zostaje na wierzchu (iOS 18.4+ także w aplikacji z ekranu początkowego)
+let ruch=0;addEventListener('pointerdown',()=>{ruch=Date.now()},true); // ostatni dotyk ekranu
+async function wake(on){ // w czasie treningu ekran nie gaśnie, więc odliczanie zostaje na wierzchu (iOS 18.4+ także w aplikacji z ekranu początkowego)
   if(wlp)return;wlp=true;
   try{if(on&&S.settings.awake!==0&&'wakeLock' in navigator&&!document.hidden){if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}
     else if(!on&&wl){const w=wl;wl=null;await w.release()}}catch(e){wl=null}finally{wlp=false}}
@@ -347,7 +353,7 @@ function tick(){
   else if(end){rb.hidden=false;rb.classList.add('end');$('#restl').textContent='Koniec przerwy';$('#restt').textContent='+'+Math.floor(over/6e4)+':'+String(Math.floor(over/1e3)%60).padStart(2,'0');$('#restp').style.width='0%';if(resting)beep()}
   else{rb.hidden=true;rb.classList.remove('end');if(resting&&a&&restEnd)beep()}
   resting=left>0&&!!a;document.body.classList.toggle('resting',resting||end);
-  if(a&&S.settings.awake===2){if(!wl||wl.released)wake(true)}else if(!resting&&!end&&wl)wake(false);
+  if(a&&(resting||Date.now()-Math.max(ruch,restEnd)<9e5)){if(!wl||wl.released)wake(true)}else if(wl)wake(false); // kwadrans bez dotyku to zostawiony telefon; awake 0 (wyłączone w starszej wersji) dalej znaczy nie
 }
 setInterval(tick,1000);
 
@@ -409,7 +415,7 @@ const NWG={
   pasek(){tab='dieta';cur=today();render();return'#v .dzp'},
   sila(){trSel=null;tab='trening';render();return'#v .pg'},
   liczby(){tab='postep';render();return'#v .wst .nbv'},
-  sedzia(){SET.trening();return'#sedzK .btn'},
+  sedzia(){return NWG.kciuk()},
   historia(){SET.dane();return'#sheet [data-a=hsNew]'},
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
   uwagi(){A.settings();return'#sheet .uwr'},
@@ -852,19 +858,17 @@ let hsUn=null;const zA=x=>(x==='Strong'?'ze ':'z ')+x; // „z Hevy”, ale „z
 
 /* ---------- Sędzia, próbna wersja ----------
    Telefon stoi, aparat patrzy, core/sedzia.js liczy pełne powtórzenia, a wynik wpada w serię tak, jakby ktoś ją odhaczył (A.tick), razem z przerwą.
-   Domyślnie schowany: włącza się go w Ustawieniach (settings.sedz), a wtedy stoi w menu ⋯ przy ćwiczeniach, które umie ocenić (sedzR).
+   Stoi w menu ⋯ przy ćwiczeniach, które umie ocenić (sedzR). Sam mówi za pierwszym razem, co robi z obrazem i ile pobierze.
    Ćwiczenie poznaje sam, ale tylko spośród tych z dzisiejszego treningu, z pierwszeństwem dla tego, przy którym ktoś go otworzył. Serię bez ciężaru zostawia do odhaczenia.
-   Po powrocie „Cofnij” zdejmuje wszystko, co wpisał. proba: z Ustawień, tylko do wypróbowania. */
-const sedzKarta=()=>`<b>Sędzia (próbna wersja)</b><p class="cap" style="padding:4px 0 0">Stawiasz telefon, a aparat liczy powtórzenia i wpisuje serię. Może się pomylić, wynik poprawisz. Obraz nie wychodzi z telefonu. Przy pierwszym użyciu pobiera się 15 MB.${S.settings.sedz?' W treningu znajdziesz go w menu ⋯ przy ćwiczeniu.':''}</p><div class="btns">${S.settings.sedz?'<button class="btn sec2" data-a="sedzTest">Wypróbuj</button><button class="btn sec2" data-a="sedzOff">Wyłącz</button>':'<button class="btn sec2" data-a="sedzOn">Włącz</button>'}</div>`;
-const sedzPrz=n=>{S.settings.sedz=n;put('settings','main');const k=$('#sedzK');if(k)k.innerHTML=sedzKarta()}; // sama karta, żeby nie zgubić niezapisanych przerw obok
+   Po powrocie „Cofnij” zdejmuje wszystko, co wpisał. */
 let sedzCz=0;
-function sedzOtw(proba,ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz')||!w0&&!proba)return;sedzCz=1;
+function sedzOtw(ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz')||!w0)return;sedzCz=1;
   try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume();speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){} // dźwięk i głos trzeba włączyć od razu przy stuknięciu
   const byl=new Map,p0=[restEnd,restLen];let ost=null; // byl: seria → powtórzenia sprzed Sędziego
   const gdzie=r=>{const w=active(),c=w&&curS(w),i=w?[w.ex.indexOf(e0),c?c[0]:-1,...w.ex.keys()].find(i=>i>=0&&sedzR(w.ex[i].name)===r&&w.ex[i].sets.some(s=>!s.done&&!byl.has(s))):undefined;return i===undefined?null:{i,e:w.ex[i],n:w.ex[i].sets.findIndex(s=>!s.done&&!byl.has(s))}};
   const kgs=s=>num(s.w)>0?kg(num(s.w))+'\u00a0kg':'',opis=g=>{if(!g)return'';const s=g.e.sets[g.n];return[g.e.name,`seria ${g.n+1} z ${g.e.sets.length}`,kgs(s),num(s.r)?`cel ${s.r}`:''].filter(Boolean).join(' · ')};
   const tekst=()=>{const{g,s,bez,n}=ost,co=`${g.e.name}: ${kgs(s)?kgs(s)+'\u00a0×\u00a0':''}${n}`;return!n?'Nic nie wpisane.':bez?`${co}. Brakuje ciężaru: wpisz go potem i odhacz serię.`:`${co}. Wpisane, seria ${g.n+1} z ${g.e.sets.length}.`};
-  import('./sedzia.js?v=1.38.0').then(m=>{sedzCz=0;m.sedzia({ac:actx,proba,znam:!proba&&lsGet('fit.sedz')==='1',naStart(){lsSet('fit.sedz','1')},...proba?{}:{
+  import('./sedzia.js?v=1.38.0').then(m=>{sedzCz=0;m.sedzia({ac:actx,znam:lsGet('fit.sedz')==='1',naStart(){lsSet('fit.sedz','1')},
     ruchy:[...new Set(w0.ex.map(e=>sedzR(e.name)).filter(Boolean))],celDla:r=>opis(gdzie(r)),teraz(){const w=active(),c=w&&curS(w),e=w&&w.ex.includes(e0)&&e0.sets.some(s=>!s.done)?e0:c&&w.ex[c[0]];return e?sedzR(e.name):null},
     naSerie(n,k){ost=null;const g=gdzie(k.ruch);if(!g)return{tekst:'Wszystkie serie tego ćwiczenia są już zrobione, więc nic nie wpisuję.'};
       const s=g.e.sets[g.n],r0=s.r,bez=noKg(g.e.name,s.w);s.r=String(n);
@@ -872,14 +876,13 @@ function sedzOtw(proba,ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz
       byl.set(s,r0);ost={g,s,bez,n,r0};const d=gdzie(k.ruch),c=curS(active());
       return{tekst:tekst(),wpisane:!bez,przerwa:restFor(g.e.name),nast:d?`Następna: ${opis(d)}. Po prostu zacznij.`:c&&!active().ex[c[0]].sets[c[1]].done&&active().ex[c[0]]!==g.e?`Dalej ${active().ex[c[0]].name}.`:'To była ostatnia seria.'}},
     naZmiane(n){const w=active();if(!ost||!w)return;const{s,bez,r0}=ost;ost.n=n;s.r=n?String(n):r0;if(!bez){s.done=n>0;if(n)s.t??=Date.now();else{delete s.t;selS={x:ost.g.e,s:ost.g.n}}}n?byl.set(s,r0):byl.delete(s);put('workouts',w.id);render();return{tekst:tekst()}},
-    naKoniec(){render();nxShow();if(byl.size)toast(`Sędzia: ${pl(byl.size,'seria wpisana','serie wpisane','serii wpisanych')}`,()=>{const w=active();if(!w)return;byl.forEach((r,s)=>{s.done=false;delete s.t;s.r=r});[restEnd,restLen]=p0;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);selS=null;put('workouts',w.id);render()})}}})})
+    naKoniec(){render();nxShow();if(byl.size)toast(`Sędzia: ${pl(byl.size,'seria wpisana','serie wpisane','serii wpisanych')}`,()=>{const w=active();if(!w)return;byl.forEach((r,s)=>{s.done=false;delete s.t;s.r=r});[restEnd,restLen]=p0;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);selS=null;put('workouts',w.id);render()})}})})
     .catch(()=>{sedzCz=0;toast('Nie udało się wczytać Sędziego')})}
 
 /* ---------- akcje ---------- */
-/* ---------- Ustawienia w czterech sekcjach ----------
-   Dieta (cele, cel ze wzoru, promocje, makro ze zdjęcia), Trening (przerwy, ekran), Dane (zapis, kopia, usuwanie),
+/* ---------- Ustawienia w trzech sekcjach ----------
+   Dieta (cele, cel ze wzoru, promocje, makro ze zdjęcia), Dane (zapis, kopia, usuwanie),
    O aplikacji (polityka prywatności, kontakt, zdrowie, źródła i licencje, wersja). Każda sekcja ma Wróć do menu. */
-const AWK=['Gaśnie jak zwykle','Nie gaśnie w czasie przerwy','Nie gaśnie przez cały trening'];
 const dietTxt=g=>g.kcal>0?`${g.kcal} kcal · B ${g.p} · T ${g.f} · W ${g.c}`:'Bez celu kalorii'+(g.p>0?` · białko ${g.p} g`:''); // podpis Diety w menu Ustawień
 const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')},ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let prvL=[];const prvAt=x=>dshort(ymd(x.at))+', '+hm(x.at),prvTxt=x=>(x.ver?'wersja '+x.ver+' · ':'')+pl(Object.values(x.o.days||{}).filter(d=>d&&(d.items&&d.items.length||d.weight)).length,'dzień','dni','dni')+' z wpisami, '+pl(Object.values(x.o.workouts||{}).filter(w=>w&&w.end).length,'trening','treningi','treningów');
@@ -893,8 +896,6 @@ const SET={
     sheet('Dieta',`<p class="cap" style="padding-left:0">Dzienne cele. Zostaw puste, jeśli nie liczysz kalorii.</p>${macRows(['kcal','p','f','c'].map(k=>g[k]>0?g[k]:''),'brak')}<div class="chips" style="margin-top:8px"><button data-a="calcOpen">Policz ze wzoru</button><button data-a="kcalFromMacros">Policz kcal z makro</button></div>${pr&&pr.h?`<p class="cap" style="padding:8px 0 0">${esc(profTxt(pr))}</p>`:''}${g.kcal>0?`<p class="cap" style="padding:8px 0 0">Na ekranie pasmo ${(g.band||bandOf(g.kcal)).join('–')} kcal${g.pr?', białko '+g.pr[0]+'–'+g.pr[1]+' g':g.p>0?', białko co najmniej '+g.p+' g':''}.${g.band?' Cel ze wzoru; co 4 tygodnie Postęp porówna go z wagą i dziennikiem.':''}</p>`:''}${pr&&pr.preg?`<p class="cap" style="padding:8px 0 0">${TXT.ciaza}</p>`:''}${g.kcal>0&&g.kcal<1200?`<p class="cap" style="padding:8px 0 0">${KLOW}</p>`:''}<button class="btn wide" style="margin-top:14px" data-a="saveS">Zapisz</button>
 <div class="card nag" style="margin-top:18px"><b>Promocje z gazetek</b><p class="cap" style="padding:4px 0 0">Wybrane promocje Lidla i Biedronki w Diecie, najpierw na to, co jesz. Lista jest aktualizowana ręcznie, więc ceny mogą być nieaktualne.</p><div class="btns">${g.promo?'<button class="btn sec2" data-a="promos">Zobacz promocje</button><button class="btn sec2" data-a="promoOff">Ukryj</button>':'<button class="btn sec2" data-a="promoOn">Pokazuj promocje w Diecie</button>'}</div></div>
 ${NATIVE?'':aiCfg().key||aiOpen?aiCard():`<div class="card nag" style="margin-top:12px"><b>Makro ze zdjęcia</b><p class="cap" style="padding:4px 0 0">Dla osób z własnym kluczem API Anthropic: Claude liczy makro ze zdjęcia talerza albo z opisu.</p><div class="btns"><button class="btn sec2" data-a="aiOn">Włącz</button></div></div>`}`,'','')},
-  trening(){const g=S.settings;
-    sheet('Trening',`<p class="cap" style="padding-left:0">Ile trwa przerwa między seriami</p><label>Ciężkie (ława, przysiad)</label>${rstCh('srm',+g.restM)}<label>Pozostałe ćwiczenia</label>${rstCh('sr',+g.rest)}<p class="cap" style="padding:6px 0 0">Inną przerwę dla jednego ćwiczenia ustawisz w treningu, w jego menu (⋯).</p><label for="saw" style="margin-top:12px">Ekran w czasie treningu</label><select id="saw">${[1,2,0].map(v=>`<option value="${v}"${(g.awake===0?0:g.awake===2?2:1)===v?' selected':''}>${AWK[v]}</option>`).join('')}</select><button class="btn wide" style="margin-top:14px" data-a="saveS">Zapisz</button><div class="card nag" id="sedzK" style="margin-top:18px">${sedzKarta()}</div>`,'','')},
   dane(){const nd=Object.values(S.days).filter(d=>d.items.length||d.weight).length,nw=Object.values(S.workouts).filter(w=>w.end).length;
     sheet('Dane',`<div class="card nag"><b>Twoje dane</b><p class="cap" style="padding:4px 0 0">${store.ok?'Zapisują się w tym urządzeniu od razu po każdej zmianie.':'Uwaga: zapis w pamięci urządzenia teraz nie działa. Zrób kopię do pliku.'} Masz ${pl(nd,'dzień','dni','dni')} z wpisami, ${pl(nw,'trening','treningi','treningów')} i ${pl(Object.keys(S.foods).length,'własny produkt','własne produkty','własnych produktów')}. Ostatni zapis: ${S.savedAt?ago(S.savedAt):'jeszcze nic nie wpisano'}.</p><p class="cap" style="padding:6px 0 0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}. Przyda się, gdy zmienisz telefon albo usuniesz ikonę aplikacji.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn sec2" data-a="imp">Wczytaj kopię</button></div></div><div class="card" style="margin-top:12px"><button class="row" data-a="hsNew"><div>Historia z innej aplikacji<small>Treningi z Hevy, Strong albo FitNotes</small></div>${IC.go}</button>${[...new Set(Object.values(S.workouts).map(w=>w.imp).filter(x=>typeof x==='string'))].map(x=>`<div class="row"><div>Wczytane ${esc(zA(x))}<small>${pl(Object.values(S.workouts).filter(w=>w.imp===x).length,'trening','treningi','treningów')}</small></div><button class="btn sec2" data-a="hsDel" data-n="${esc(x)}">Usuń</button></div>`).join('')}</div><div id="prv"></div><button class="btn ghost wide" style="margin-top:12px" data-a="wipeAsk">Usuń wszystkie dane</button>`,'','');
     beforeUpdate().then(L=>{const el=$('#prv');prvL=L;if(!el||!L.length)return; // kopie, które aplikacja odkłada sama przed aktualizacją
@@ -958,7 +959,6 @@ const cLast=()=>{const w=cardios().filter(w=>w.name===ctype&&w.m>0).sort((a,b)=>
 const cBody=()=>{const b=ctype==='Basen',u=b?'m':'km',n=b?'Metry':'Kilometry',l=cLast();
   return`<div class="mr" style="margin-top:12px"><div class="mrr"><label for="cmin">Minuty</label>${nbx('cmin',cPrev(ctype),'Minuty','min',3.4)}</div><div class="mrr"><label for="cdist" id="cdl">${n}</label>${nbx('cdist','',n,u,4.4,'brak')}</div></div><div class="chips">${[...new Set([l,...(b?[500,1000,1500,2000]:[3,5,10])])].filter(Boolean).map(x=>`<button data-a="cdSet" data-v="${x}" aria-pressed="false">${x===l?'ostatnio ':''}${nbFmt('cdist',x)}\u00a0${u}</button>`).join('')}</div>`};
 // przerwy w Ustawieniach: te same wartości co przy jednym ćwiczeniu
-const RST=[60,90,120,150,180,240,300],rstCh=(id,v)=>`<input id="${id}" type="hidden" value="${v}"><div class="chips">${[...new Set([...RST,v])].sort((a,b)=>a-b).map(x=>`<button data-a="rstSet" data-k="${id}" data-n="${x}" aria-pressed="${x===v}">${mmss(x)}</button>`).join('')}</div>`;
 // przygotowanie: typowe stopnie, moc i czas do stuknięcia, pola zostają na wszystko inne
 const PST=[['Piekarnik','180°C','200°C','220°C'],['Airfryer','180°C','190°C','200°C'],['Patelnia','mały ogień','średni ogień','mocny ogień'],['Gotowanie','osolony wrzątek'],['Mikrofala','600 W','800 W','1000 W'],['Grill','średni ogień','mocny ogień']],PDT=['5 min','10 min','15 min','20 min','25 min','30 min','40 min'];
 const prepCh=()=>[['pst',(PST.find(x=>x[0]===pmeth)||[]).slice(1)],['pdt',pmeth==='Mikrofala'?['30 s','1 min','2 min','3 min','5 min']:PDT]].map(([id,L])=>L.length?`<div class="chips">${L.map(x=>`<button data-a="prepSet" data-k="${id}" data-v="${x}" aria-pressed="${($('#'+id)||{}).value===x}">${x}</button>`).join('')}</div>`:'').join('');
@@ -1249,20 +1249,8 @@ const A={
     put('workouts',w.id);close();render();toast('Zamienione na: '+name,()=>{w.ex=before;put('workouts',w.id);render()})},
   exSave(){const name=$('#xn').value.trim();if(!name)return toast('Podaj nazwę ćwiczenia');const w=active(),l=lastSets(name,w.id);
     w.ex.push({name,sets:(l||[{w:'',r:''},{w:'',r:''},{w:'',r:''}]).map(s=>({w:s.w,r:s.r,done:false}))});put('workouts',w.id);close();render()},
-  sedz(d){close();sedzOtw(0,+d.e)},
-  sedzTest(){close();sedzOtw(1)},
-  sedzOn(){sedzPrz(1);toast('Sędzia włączony. W treningu: ⋯ przy ćwiczeniu')},
-  sedzOff(){sedzPrz(0);toast('Sędzia wyłączony')},
-  exMenu(d){const w=active(),e=w.ex[+d.e];sheet(e.name,`<div class="btns" style="flex-direction:column">${S.settings.sedz&&sedzR(e.name)&&e.sets.some(s=>!s.done)?`<button class="btn sec2" data-a="sedz" data-e="${d.e}">Sędzia (próba): policz serię</button>`:''}<button class="btn sec2" data-a="exSwap" data-e="${d.e}">Zamień na inne</button><button class="btn sec2" data-a="exHold" data-e="${d.e}">Trzymaj ciężar: ${holdOn(e.name)?'tak':'nie'}</button><button class="btn sec2" data-a="exNote" data-e="${d.e}">${exNote(e.name)?'Zmień notatkę':'Dodaj notatkę'}</button><button class="btn sec2" data-a="exRest" data-e="${d.e}">Przerwa po serii: ${mmss(restFor(e.name))}</button><button class="btn sec2" data-a="exStep" data-e="${d.e}">Krok ciężaru: ${kg(stepFor(e.name))}\u00a0kg</button></div>`)},
-  exRest(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return close();const c=restFor(e.name),own=(S.settings.rx||{})[nz(e.name)]>0;
-    sheet('Przerwa: '+e.name,`<p class="cap" style="padding-left:0">Ile odpoczywać po każdej serii tego ćwiczenia. Zapamiętane na kolejne treningi, a w trakcie przerwy dalej działa +30 s.</p><div class="chips">${[60,90,120,150,180,240,300].map(x=>`<button data-a="exRestSet" data-e="${d.e}" data-n="${x}" aria-pressed="${x===c}">${mmss(x)}</button>`).join('')}</div>${own?`<button class="btn ghost wide" style="margin-top:10px" data-a="exRestSet" data-e="${d.e}" data-n="0">Jak w Ustawieniach (${mmss(restDef(e.name))})</button>`:''}`)},
-  exRestSet(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return close();const n=+d.n,m={...(S.settings.rx||{})};
-    if(n>0&&n!==restDef(e.name))m[nz(e.name)]=n;else delete m[nz(e.name)];S.settings.rx=m;put('settings','main');close();render();toast('Przerwa po serii: '+mmss(restFor(e.name))+(m[nz(e.name)]?'':' (z Ustawień)'))},
-  exStep(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return close();const c=stepFor(e.name),own=((S.settings.stp||{})[nz(e.name)]||0)>0;
-    sheet('Krok ciężaru: '+e.name,`<p class="cap" style="padding-left:0">O ile aplikacja podnosi ciężar w tym ćwiczeniu, np. 5 kg, gdy wyciąg ma tylko takie płytki, albo 2 kg przy hantlach co 2 kg. Cel na dziś przeliczy się od razu.</p><div class="chips">${[1,1.25,2,2.5,5].map(x=>`<button data-a="exStepSet" data-e="${d.e}" data-n="${x}" aria-pressed="${x===c}">${kg(x)}\u00a0kg</button>`).join('')}</div>${own?`<button class="btn ghost wide" style="margin-top:10px" data-a="exStepSet" data-e="${d.e}" data-n="0">Domyślny (${kg(stepDef(e.name))}\u00a0kg)</button>`:''}`)},
-  exStepSet(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return close();const n=+d.n,m={...(S.settings.stp||{})};
-    if(n>0&&n!==stepDef(e.name))m[nz(e.name)]=n;else delete m[nz(e.name)];S.settings.stp=m;put('settings','main');
-    const msg=retarget(e);put('workouts',w.id);close();render();toast('Krok ciężaru: '+kg(stepFor(e.name))+'\u00a0kg'+msg)},
+  sedz(d){close();sedzOtw(+d.e)},
+  exMenu(d){const w=active(),e=w.ex[+d.e];sheet(e.name,`<div class="btns" style="flex-direction:column"><button class="btn sec2" data-a="exSwap" data-e="${d.e}">Zamień na inne</button><button class="btn sec2" data-a="exHold" data-e="${d.e}">Trzymaj ciężar: ${holdOn(e.name)?'tak':'nie'}</button><button class="btn sec2" data-a="exNote" data-e="${d.e}">${exNote(e.name)?'Zmień notatkę':'Dodaj notatkę'}</button>${sedzR(e.name)&&e.sets.some(s=>!s.done)?`<button class="btn sec2" data-a="sedz" data-e="${d.e}">Sędzia (próba)</button>`:''}</div>`)},
   exHold(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return close();const k=nz(e.name),m={...(S.settings.hold||{})}; // „Trzymaj ciężar”: kilogramy nie rosną same (settings.hold)
     if(m[k])delete m[k];else m[k]=1;S.settings.hold=m;put('settings','main');
     const msg=retarget(e);put('workouts',w.id);close();render();toast((m[k]?'Trzymasz ciężar: rosną tylko powtórzenia':'Ciężar znowu rośnie sam')+msg)},
@@ -1274,11 +1262,13 @@ const A={
   zPlanu(d,x){x=x===true;const f=wCaly,w=f&&S.workouts[f.id];if(!w||!w.end)return close();const b=x?new Set:new Set(zPlanu(f).map(q=>q.s)); // od nowa z całego treningu: kolejność serii i ćwiczeń zostaje
     w.ex=wKol(f.ex.map(e=>({...e,sets:e.sets.filter(s=>s.done||b.has(s)).map(s=>s.done?{...s}:{...s,done:true,p:1})})).filter(e=>e.sets.length));
     if(!w.ex.length)return A.wUndo();put('workouts',w.id);render();const sh=$('#sheet'),y=sh.scrollTop,un=wUndoFn;wsum(w,un);sh.scrollTop=y;gone();if(!x)drg()},
+  nauX(d){if(!wNau)return;const L=wNau.L.filter(x=>x.co===d.k),w=S.workouts[wNau.id];cofnijNauke(L);wNau.L=wNau.L.filter(x=>x.co!==d.k);put('settings','main');render();if(w){const sh=$('#sheet'),y=sh.scrollTop;wsum(w,wUndoFn);sh.scrollTop=y}toast('Zostaje jak było')},
   zPlanuX(){A.zPlanu(0,true)},
   zapisz(w,full,p){wCaly=full;w.ex.forEach(e=>e.sets=e.sets.filter(s=>s.done));w.ex=wKol(w.ex.filter(e=>e.sets.length));restEnd=0;
     if(!w.ex.length&&!p){del('workouts',w.id);render();return toast('Trening bez serii nie został zapisany',()=>{S.workouts[full.id]=full;put('workouts',full.id);render()})}
     const la=lastSet(w);delete w.keep;w.end=la&&Date.now()-la>36e5?la+12e4:Date.now(); // Zakończ długo po ostatniej serii: czas treningu do niej
-    put('workouts',w.id);wUndoFn=()=>{S.workouts[full.id]=full;put('workouts',full.id);close();render()};if(p)return A.zPlanu();render();scrollTo(0,0);wsum(w,wUndoFn)},
+    put('workouts',w.id);const{rx,stp,nau}=S.settings;wNau={id:w.id,L:ucz(w)};const L=wNau.L.length;if(L)put('settings','main');
+    wUndoFn=()=>{if(L){Object.assign(S.settings,{rx,stp,nau});put('settings','main')}S.workouts[full.id]=full;put('workouts',full.id);close();render()};if(p)return A.zPlanu();render();scrollTo(0,0);wsum(w,wUndoFn)},
   wUndo(){const f=wUndoFn;wUndoFn=null;if(f)f()},
   histAll(d){const p=!!d&&d.v==='p';sheet('Historia treningów',`<div class="chips" style="margin:0 0 14px"><button data-a="histAll" data-v="l" aria-pressed="${!p}">Lista</button><button data-a="histAll" data-v="p" aria-pressed="${p}">Okładki</button></div>${p?`<p class="cap" style="padding:0 0 12px">Szlif robi z każdego treningu płytę: okładkę i utwór z Twoich serii, na pamiątkę. Stuknij, żeby posłuchać.</p>${PLY.shelf()}`:TR.historiaAll()}`)},
   grajP(d){PLY.play(d.id,toast);gone()},
@@ -1307,7 +1297,7 @@ const A={
     toast('Zapisano: '+ctype+', '+min+' min',()=>{del('workouts',id);render()})},
   delW(d){const w=S.workouts[d.id];del('workouts',w.id);close();render();toast('Usunięto trening',()=>{S.workouts[w.id]=w;put('workouts',w.id);render()})},
   restAdd(){if(restEnd<Date.now()){restEnd=Date.now();restLen=0}restEnd+=30000;restLen+=30000;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);tick()},
-  restSkip(){restEnd=0;lsSet('fit.rest',0);tick();wake(false)},
+  restSkip(){restEnd=0;lsSet('fit.rest',0);tick()},
   // postęp i ustawienia
   saveW(d){const v=d&&d.ok?+d.ok:num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');const lw=oddBw(v);if(lw&&!(d&&d.ok))return askBw(v,lw);if(d&&d.ok)close();day(today(),1).weight=v;put('days',today());render();toast('Waga zapisana')},
   uwZap(){const v=$('#uwadr').value.trim().split(/[?#]/)[0];if(v&&!uwOk(v))return toast('Wklej cały adres, od https://claude.ai/');lsSet('fit.uwagi',v);toast(v?'Adres zapisany':'Adres usunięty');A.settings()},
@@ -1319,7 +1309,6 @@ const A={
   nwEnd(){nwI=-1;upBar()},
   settings(d){const sec=d&&d.s;if(sec&&SET[sec])return SET[sec]();const g=S.settings;
     sheet('Ustawienia',`<div class="card">${[['dieta','Dieta',dietTxt(g)+(g.promo?' · promocje':'')],
-      ['trening','Trening',`Przerwy ${mmss(g.restM)} i ${mmss(g.rest)} · ${AWK[g.awake===0?0:g.awake===2?2:1].toLowerCase()}`],
       ['dane','Dane',(store.ok?'Zapis działa':'Zapis nie działa')+' · kopia '+(S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona')],
       ['info','O aplikacji',`Wersja ${VER}${up.v?', gotowa nowsza':up.at&&!up.dl?', najnowsza':''} · prywatność · kontakt · licencje`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="nowe" data-u="1"><div>Co nowego<small>Co doszło i gdzie to jest</small></div>${IC.go}</button>${uwRow()}</div>`)},
   ob(d){ob={from:'ob',demo:!!(d&&d.demo)}; // demo: podgląd z Ustawień (O aplikacji) dla osoby z danymi, niczego nie zapisuje
@@ -1410,7 +1399,7 @@ const A={
   revWait(){const pr=S.settings.prof;if(!pr)return;pr.next=shift(today(),28);put('settings','main');render()},
   kcalFromMacros(){const k=r(num($('#sp').value)*4+num($('#sc').value)*4+num($('#sf').value)*9);if(!k)return toast('Najpierw wpisz białko, tłuszcz i węglowodany');$('#sk').value=k;toast(`Z makro wychodzi ${k} kcal`)},
   saveS(){const o={},el=id=>$('#'+id);let k=0;
-    if(goalBad()||wrong([[el('srm'),'sekundy przerwy',LIM.rest],[el('sr'),'sekundy przerwy',LIM.rest]]))return;
+    if(goalBad())return;
     if(el('sk')){k=num(el('sk').value);if(k>0&&k<800)return toast(TXT.k800);
       const pr=S.settings.prof||{},P=k>0&&pr.sex&&pr.by&&pr.h&&lastW()?plan(fromProf(pr,lastW(),new Date().getFullYear())):null;
       const mn=P&&!P.blocked&&P.bmi<18.5?Math.round(P.est/50)*50:0; // przy niedowadze własny cel nie niżej niż zapotrzebowanie (zaokrąglone jak w propozycji)
@@ -1418,10 +1407,7 @@ const A={
       const nk={kcal:r(k),p:r(num(el('sp').value)),f:r(num(el('sf').value)),c:r(num(el('sc').value))};
       if(['kcal','p','f','c'].some(x=>nk[x]!==S.settings[x])){Object.assign(o,nk,{band:null,pr:null});if(S.settings.prof)delete S.settings.prof.at} // własny cel: pasmo ± 5%, białko „co najmniej”, bez przeglądu
     }
-    if(el('sr'))Object.assign(o,{rest:Math.max(10,r(num(el('sr').value))||90),restM:Math.max(10,r(num(el('srm').value))||150)});
-    if(el('saw'))o.awake=[0,1,2].includes(+el('saw').value)?+el('saw').value:1;
     Object.assign(S.settings,o);put('settings','main');close();render();if(k&&k<1200)toast('Zapisano. '+KLOW)},
-  rstSet(d,el){$('#'+d.k).value=d.n;el.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===el)))},
   nagLater(){S.nagAt=Date.now()+3*864e5;persist();render()},
   async backup(){
     const json=JSON.stringify(S),name='szlif-'+today(),done=()=>{S.backupAt=Date.now();persist();close();render();toast('Kopia gotowa. Trzymaj ją w Plikach albo na dysku.')};

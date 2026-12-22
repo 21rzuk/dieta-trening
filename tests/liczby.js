@@ -69,8 +69,7 @@ test(async()=>{const a=await open(),p=a.p;await a.go('trening');await a.tap('[da
 
 test(async()=>{const a=await open();await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=dieta]');const x=[]; // Ustawienia
   for(const[s,n,g]of[['#sk','kalorie','2400'],['#sp','białko','150'],['#sf','tłuszcz','70'],['#sc','węglowodany','290']]){x.push(...await refuses(a,s,['-5','99999','abc'],'[data-a=saveS]',n));await a.set(s,g)}
-  await a.tap('[data-a=saveS]');const g=(await a.S()).settings;ok(!x.length&&g.kcal===2400&&g.p===150&&g.f===70&&g.c===290,'cele: złe liczby nie przechodzą, dobre tak '+x);
-  await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=trening]');await a.tap('[data-a=rstSet][data-k=sr][data-n="120"]');await a.tap('[data-a=saveS]');ok((await a.S()).settings.rest===120,'przerwa z przycisku: 120 s zapisane, nic nie trzeba pisać');await a.ctx.close()});
+  await a.tap('[data-a=saveS]');const g=(await a.S()).settings;ok(!x.length&&g.kcal===2400&&g.p===150&&g.f===70&&g.c===290,'cele: złe liczby nie przechodzą, dobre tak '+x);await a.ctx.close()});
 
 test(async()=>{const a=await open(),p=a.p,n=async()=>Object.values((await a.S()).workouts).length;await a.go('trening'); // cardio i podwójne stuknięcie
   await a.tap('[data-a=cardio]');const x=[...await refuses(a,'#cmin',['-5','99999','abc'],'[data-a=cardioSave]','minuty'),...(await a.set('#cmin','45'),await refuses(a,'#cdist',['-1','99999'],'[data-a=cardioSave]','metry'))];ok(!x.length,'cardio: złe liczby nie przechodzą '+x);await a.set('#cdist','1000');

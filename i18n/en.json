@@ -1845,7 +1845,15 @@
   "Nie podnoszą celu.": "They don't raise your target.",
   "Nic nie odhaczone": "Nothing ticked off",
   "Nie zapisuj treningu": "Don't save this workout",
-  "z planu": "from the plan"
+  "z planu": "from the plan",
+  "Próbna wersja. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.": "Trial version. Set your phone down and do a set. It counts on its own, skips half reps and logs the result.",
+  "W treningu › nazwa ćwiczenia": "In a workout › the exercise name",
+  "Przerwa jak Twoja": "Rest now matches yours",
+  "Ciężar rośnie jak Twój": "Weight steps now match yours",
+  "{0}: co {1}~kg, było co {2}": "{0}: by {1}~kg, was {2}",
+  "Sędzia (próba)": "The Ref (trial)",
+  "Zostaje jak było": "Kept as it was",
+  ". Wynik wpisuje do treningu.": ". It logs the result in your workout."
  },
  "bez": [
   "Good Lood",
@@ -2955,7 +2963,9 @@
   "[data-p=r]",
   ".ex.on",
   "s3",
-  "class=\"z0\""
+  "class=\"z0\"",
+  "rx",
+  "stp"
  ],
  "porcje": {
   "szklanka": "cup",

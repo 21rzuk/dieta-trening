@@ -2020,6 +2020,8 @@
   "McDonald's"
  ],
  "kod": [
+  ".wh[data-w={0}]",
+  ".set.nx.pis>input[data-f]",
   "class=\"skl\"",
   "kol",
   "pas-n.gr",

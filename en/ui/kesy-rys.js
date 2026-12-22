@@ -38,14 +38,14 @@ function czekolada(){const kol=5,rz=3,a=46,x0=65,y0=19,cz=[];
 
 /* ---------- ryba: po zjedzeniu zostają ości ---------- */
 function ryba(){const cz=[{s:p('M104 90C116 46 178 30 224 44C252 52 272 70 288 88C272 108 250 124 222 132C176 146 116 132 104 90Z',W)+p('M108 96C124 130 178 142 222 130C250 122 272 106 287 89C262 108 214 118 176 116C146 115 122 108 108 96Z','url(#ksr)')
-    +p('M168 40C182 20 214 18 236 26C230 34 228 40 232 48C212 38 188 36 168 40Z',J)+p('M178 38L186 26M192 36L200 22M206 37L215 22M219 41L227 26','none',K,2)+p('M176 134C184 150 204 154 218 150C210 144 208 138 210 133Z',J)+p('M188 136L195 147M199 135L206 148','none',K,2)
+    +p('M168 40C182 20 208 16 226 24C224 34 229 42 238 50C214 38 188 36 168 40Z',J)+p('M179 38L186 26M192 36L199 22M205 37L212 22M218 41L222 28','none',K,2)+p('M176 134C182 150 195 155 207 151C205 144 208 137 214 132Z',J)+p('M187 136L192 147M197 135L201 148','none',K,2)
     +p('M136 66q9 7 0 15M156 56q9 7 0 15M156 80q9 7 0 15M176 50q9 7 0 15M176 72q9 7 0 15M176 94q9 7 0 15M197 50q9 7 0 15M197 73q9 7 0 15M197 96q9 7 0 15M218 58q9 7 0 15M218 82q9 7 0 15M238 68q8 6 0 13M238 88q8 6 0 13M136 90q9 7 0 15M256 78q7 5 0 11','none',K,2.2,'stroke-linecap="round"'),o:[98,88],k:0,d:194,w:140,n:12,h:[194,88]}];
   let z='';for(let i=0;i<9;i++){const x=122+i*18,h=34-Math.abs(i-3)*4.4;z+=`M${x} 88Q${x+9} ${f1(88-h*.6)} ${x+4} ${f1(88-h)}M${x} 88Q${x+9} ${f1(88+h*.6)} ${x+4} ${f1(88+h)}`}
   const pod=e(184,96,164,76,C)+e(180,92,164,76,B,M,2.5)+e(180,92,138,60,'none',C,2.5)+p('M100 88H292','none',W,5,'stroke-linecap="round"')+p(z,'none',W,3.6,'stroke-linecap="round"')
     +p('M284 88L320 60Q312 88 320 118Z',J,K,2.5)+p('M294 88L313 72M294 88H313M294 88L313 104','none',K,2)
     +p('M110 90C106 66 84 58 62 72C50 80 44 90 42 96C52 116 86 126 104 112C109 106 111 98 110 90Z',W,K,2.5)+p('M44 96Q58 98 66 93','none',K,2.6,'stroke-linecap="round"')+p('M92 72Q102 90 93 110','none',K,2.6,'stroke-linecap="round"');
-  const oko='<g class="oko">'+c(70,83,5.5,K)+c(71.6,81.4,1.7,W)+'</g><g class="iks">'+p('M64 77l12 12M76 77l-12 12','none',K,3.6,'stroke-linecap="round"')+'</g>';
-  return{pod,cz,nad:oko,tryb:'os',x0:104,x1:286}}
+  const oko=c(70,83,6,K)+c(72,81,2,W),iks=p('M64 77l12 12M76 77l-12 12','none',K,3.6,'stroke-linecap="round"'); // patrzy do pierwszego kęsa
+  return{pod,cz,ruch:t=>t?iks:oko,tryb:'os',x0:104,x1:286}}
 
 /* ---------- szklanka i to, co obok ---------- */
 function szklanka(co){const F={mleko:W,sok:J,cola:S,woda:'#4a4a4a'}[co]||W,cz=[{s:p('M137 18L148 166Q149 170 154 170H206Q211 170 212 166L223 18Z',F)+(co==='mleko'?p('M200 18L193 170H206Q211 170 212 166L223 18Z','url(#ksr)'):okr(co==='woda'?10:20,12,180,100,30,60,1.4,3.6,co==='cola'?W:co==='sok'?M:W)+p('M205 18L197 170H206Q211 170 212 166L223 18Z',co==='cola'?C:co==='sok'?M:'#333')),
@@ -53,27 +53,27 @@ function szklanka(co){const F={mleko:W,sok:J,cola:S,woda:'#4a4a4a'}[co]||W,cz=[{
   const pod=p('M132 6L146 168Q147 173 153 173H207Q213 173 214 168L228 6Z',B);
   const nad=p('M132 6L146 168Q147 173 153 173H207Q213 173 214 168L228 6','none',W,3.4,'stroke-linejoin="round" stroke-linecap="round"')+e(180,6,48,3,'none',W,2.6)+p('M146 26L153 118','none',co==='mleko'?J:W,4,'stroke-linecap="round" opacity=".8"');
   return{pod:pod+(OBOK[co]||''),cz,nad,tryb:'os',pion:1,x0:20,x1:168,front:'fala'}}
-const OBOK={mleko:g(p('M0 34L20 8H64L84 34V158H0Z',B,M,2.5)+p('M20 8V-6H64V8M0 34H84M20 8L28 34M64 8L56 34','none',M,2.5)+p('M12 96Q26 84 42 96T72 96V146H12Z',C)+p('M22 58q20 -14 40 0q-6 18 -20 18t-20 -18Z','none',M,2.5)+c(36,62,2,M)+c(48,62,2,M),'translate(30 14)')};
+const OBOK={mleko:g(p('M0 34L20 8H64L84 34V158H0Z',B,M,2.5)+p('M20 8V-6H64V8M0 34H84M20 8L28 34M64 8L56 34','none',M,2.5)+p('M12 96Q26 84 42 96T72 96V146H12Z',C)+p('M22 58q20 -14 40 0q-6 18 -20 18t-20 -18Z','none',M,2.5)+c(36,62,2,M)+c(48,62,2,M),'translate(38 14)')};
 
 /* ---------- jajka w wytłaczance ---------- */
 const jajo='M0 -26C12 -26 20 -8 20 5C20 18 11 25 0 25C-11 25 -20 18 -20 5C-20 -8 -12 -26 0 -26Z';
 function jajka(){const cz=[],pods=[];let gn='';
-  for(let i=0;i<10;i++){const x=68+(i%5)*56,y=i<5?52:120;gn+=c(x+2,y+6,25,'#101010')+c(x,y+4,25,B,S,2.5)
+  for(let i=0;i<10;i++){const x=78+(i%5)*56,y=i<5?52:120;gn+=c(x+2,y+6,25,'#101010')+c(x,y+4,25,B,S,2.5)
       +g(p('M-19 2L-13 -5L-7 3L-1 -6L5 2L11 -5L19 2C19 17 11 24 0 24C-11 24 -19 17 -19 2Z',C,W,2.4,'stroke-linejoin="round"')+p('M-10 12Q0 18 10 11','none',M,2),`translate(${x} ${y})`);
     cz.push({s:g(p(jajo,W,K,2)+p('M12 -14C20 0 19 16 6 24C16 23 20 14 20 5C20 -2 17 -9 12 -14Z','url(#ksr)')+p('M-11 -8Q-8 -17 -2 -19','none',J,3,'stroke-linecap="round"'),`translate(${x} ${y})`),o:[x,y-28],k:90,d:56,w:46,n:3,f:'zyg',h:[x,y],r:30})}
-  return{pod:q(34,16,300,150,16,C)+q(30,12,300,150,16,B,M,2.5)+p('M96 12v150M152 12v150M208 12v150M264 12v150M30 86h300','none','#333',2.5)+gn+q(330,56,10,62,5,B,M,2.5),cz,tryb:'pole'}}
+  return{pod:q(44,16,300,150,16,C)+q(40,12,300,150,16,B,M,2.5)+p('M106 12v150M162 12v150M218 12v150M274 12v150M40 86h300','none','#333',2.5)+gn+q(340,56,10,62,5,B,M,2.5),cz,tryb:'pole'}}
 
 /* ---------- rzeczy w plastrach: pierwszy z przodu, po lewej ---------- */
-const deska=p('M20 150H318Q330 150 330 158T318 166H20Q8 166 8 158T20 150Z',C)+p('M16 146H314Q326 146 326 154T314 162H16Q4 162 4 154T16 146Z',B,M,2.5)+okr(16,21,166,150,130,4,1,2.2,M);
+const deska=g(p('M20 150H318Q330 150 330 158T318 166H20Q8 166 8 158T20 150Z',C)+p('M16 146H314Q326 146 326 154T314 162H16Q4 162 4 154T16 146Z',B,M,2.5)+okr(16,21,166,150,130,4,1,2.2,M),'translate(37 0) scale(.93 1)'); // lewy dolny róg sceny zostaje wolny, bo stoi tam przycisk dźwięku
 const rzad=(n,x0,krok,szer,wys,y,fn,nk=2)=>Array.from({length:n},(_,i)=>{const x=x0+i*krok;return{s:g(fn(i),`translate(${f1(x)} ${y})`),o:[x-2,y+wys/2],k:0,d:szer+14,w:wys+14,n:nk,h:[x+szer/2,y+wys/2]}});
 function chleb(co){const tost=co==='tost',n=10,ks=tost?'M8 0H70Q80 0 80 10V92Q80 98 74 98H4Q-2 98 -2 92V10Q-2 0 8 0Z':'M16 0H62C78 0 86 10 84 22C83 30 78 33 77 38V90Q77 98 69 98H9Q1 98 1 90V38C0 33 -5 30 -6 22C-8 10 0 0 16 0Z',
     kw=tost?'M10 5H68Q75 5 75 12V88Q75 93 70 93H8Q3 93 3 88V12Q3 5 10 5Z':'M17 5H61C73 5 80 12 79 21C78 28 73 31 72 38V88Q72 93 67 93H11Q6 93 6 88V38C5 31 0 28 -1 21C-2 12 5 5 17 5Z';
-  return{pod:deska,cz:rzad(n,30,22,80,98,50,i=>{const l=los(40+i);let d='';for(let j=0;j<9;j++)d+=e(14+l()*50,20+l()*62,f1(1.6+l()*2.6),f1(1.2+l()*1.6),j%3?J:M,'none',0,l()*90);
-      return g(p(ks,S,K,2),'translate(9 -3)')+p(ks,M,K,2)+p(kw,W)+d+(tost?'':p('M78 60V90Q78 96 70 97','none',S,2))}),tryb:'os',x0:22,x1:262,odTylu:1}}
+  return{pod:deska,cz:rzad(n,50,21,80,98,50,i=>{const l=los(40+i);let d='';for(let j=0;j<9;j++)d+=e(14+l()*50,20+l()*62,f1(1.6+l()*2.6),f1(1.2+l()*1.6),j%3?J:M,'none',0,l()*90);
+      return g(p(ks,S,K,2),'translate(9 -3)')+p(ks,M,K,2)+p(kw,W)+d+(tost?'':p('M78 60V90Q78 96 70 97','none',S,2))}),tryb:'os',x0:42,x1:272,odTylu:1}}
 function plastry(co){const n=8,ser=co!=='szynka';
-  return{pod:e(184,150,172,20,C)+e(180,147,172,20,B,M,2.5)+e(180,145,140,13,'none',C,2.5),cz:rzad(n,34,26,92,ser?88:92,44,i=>{const l=los(60+i);
+  return{pod:e(196,150,154,20,C)+e(192,147,154,20,B,M,2.5)+e(192,145,126,13,'none',C,2.5),cz:rzad(n,50,26,92,ser?88:92,44,i=>{const l=los(60+i);
     if(ser){const h=[[22,24,9],[62,20,6],[50,54,11],[18,62,6],[74,66,7],[38,36,4]].map(([x,y,r],j)=>c(x+(l()-.5)*10,y+(l()-.5)*8,f1(r*(.8+l()*.4)),j%2?M:S)).join('');return p('M6 5H98V93H6Z',M,K,2)+p('M0 0H92V88H0Z',W,K,2)+h+p('M92 0V88H0','none',J,4)}
-    const k='M46 0C76 -2 96 18 94 46C93 76 72 94 44 92C16 92 -4 72 0 42C2 18 18 2 46 0Z';return g(p(k,S,K,2),'translate(6 4)')+p(k,W,K,2)+g(p(k,J),'translate(5.5 5.5) scale(.88)')+p('M24 30Q40 20 54 30T78 34M20 54Q36 46 50 56T76 60M34 74Q46 68 60 74','none',W,3.4,'stroke-linecap="round"')}),tryb:'os',x0:26,x1:250,odTylu:1}}
+    const k='M46 0C76 -2 96 18 94 46C93 76 72 94 44 92C16 92 -4 72 0 42C2 18 18 2 46 0Z';return g(p(k,S,K,2),'translate(6 4)')+p(k,W,K,2)+g(p(k,J),'translate(5.5 5.5) scale(.88)')+p('M24 30Q40 20 54 30T78 34M20 54Q36 46 50 56T76 60M34 74Q46 68 60 74','none',W,3.4,'stroke-linecap="round"')}),tryb:'os',x0:42,x1:266,odTylu:1}}
 
 /* ---------- kostka krojona nożem: masło, twaróg, feta, tofu ---------- */
 function kostka(co){const x=64,y=62,a=232,h=74,z=26,ms=co==='maslo';let d='';const l=los(9);if(ms)for(let i=1;i<10;i++)d+=`M${x+i*a/10} ${y+h-12}v12`;
@@ -81,15 +81,15 @@ function kostka(co){const x=64,y=62,a=232,h=74,z=26,ms=co==='maslo';let d='';con
   const pap=p(`M34 ${y+h+10}L52 ${y-8}L${x+z+8} ${y-z-14}L${x+a+z+18} ${y-z-6}L${x+a+z+10} ${y+h-22}L${x+a+14} ${y+h+16}Z`,B,M,2.5)+p(`M52 ${y-8}L78 ${y+h+12}M${x+z+8} ${y-z-14}L128 ${y+h+13}M${x+a+z+18} ${y-z-6}L266 ${y+h+14}`,'none','#343434',2.4);
   return{pod:pap,cz:[{s:p(`M${x} ${y}L${x+z} ${y-z}H${x+a+z}V${y+h-z}L${x+a} ${y+h}H${x}Z`,W,K,2)+p(`M${x+a} ${y}L${x+a+z} ${y-z}V${y+h-z}L${x+a} ${y+h}Z`,M)+p(`M${x} ${y+h-16}H${x+a}V${y+h}H${x}Z`,'url(#ksr)')+p(`M${x} ${y}H${x+a}L${x+a+z} ${y-z}`,'none',J,3)+zi+p(d,'none',S,2),
       o:[x-1,y+h/2-z/2],k:0,d:a+z+4,w:h+z+30,n:ms?40:20,f:'noz',h:[x+a/2,y+h/2]}],tryb:'os',x0:x,x1:x+a,
-    ruch:u=>u>=1?'':(k=>g(p(`M${k} ${y}l${z} ${-z}v${h}l${-z} ${z}Z`,J,K,2)+p(`M${k-3} ${y-z-16}l${z+12} ${-10}v${h+z}l-10 12Z`,'none','none')))(f1(x+u*a))+g(p('M0 -34L5 -34L5 104Q-6 92 -6 70V-34Z',M,K,2)+q(-8,-66,14,34,4,C,W,2.2),`translate(${f1(x+u*a+4)} ${y-2}) rotate(6)`)}}
+    ruch:u=>u>=1?'':(k=>g(p(`M${k} ${y}l${z} ${-z}v${h}l${-z} ${z}Z`,J,K,2)+p(`M${k-3} ${y-z-16}l${z+12} ${-10}v${h+z}l-10 12Z`,'none','none')))(f1(x+u*a))+g(p('M0 -26L5 -26L5 104Q-6 92 -6 70V-26Z',M,K,2)+q(-8,-54,14,30,4,C,W,2.2),`translate(${f1(x+u*a+4)} ${y-2}) rotate(6)`)}}
 
 /* ---------- łyżki: płyn, krem, proszek ---------- */
 function lyzka(co){const n=5,cz=[];let pod='';for(let i=0;i<n;i++){const x=48+i*66,y=54;pod+=g(p('M-5 34L-7 150Q0 156 7 150L5 34Z',B,S,2.5)+e(0,0,27,38,B,M,2.6)+p('M-16 8Q-14 24 -3 30','none',S,2.6,'stroke-linecap="round"'),`translate(${x} ${y})`);
     const t=co==='krem'?p('M-22 6C-26 -8 -16 -14 -12 -24C-6 -34 4 -40 6 -36C8 -32 2 -30 6 -26C16 -22 24 -8 22 6C22 22 12 32 0 32C-12 32 -20 22 -22 6Z',W,K,2)+p('M-14 8C-6 16 10 14 15 4M-10 -8C-4 0 8 -1 12 -8M-4 -20C0 -15 5 -16 7 -20','none',K,2.4,'stroke-linecap="round"')+p('M14 14C10 24 2 28 -6 28C2 32 12 30 18 20Z','url(#ksr)')
       :co==='proszek'?p('M-23 4C-24 -8 -14 -20 -6 -28Q0 -35 6 -28C14 -20 24 -8 23 4C23 20 12 32 0 32C-12 32 -23 20 -23 4Z',W,K,2)+okr(34,50+i,0,4,17,22,.9,1.7,M)+okr(10,9+i,4,14,13,13,.9,1.8,C)
       :e(0,0,22,33,J,K,2)+p('M12 -20C22 -4 18 20 2 29C16 28 22 14 22 0C22 -10 18 -18 12 -20Z',M)+p('M-12 -4Q-10 -20 -1 -24','none',W,5,'stroke-linecap="round"')+c(-12,6,2.6,W);
-    cz.push({s:g(t,`translate(${x} ${y})`),o:[x,y-37],k:90,d:72,w:58,n:3,f:co==='plyn'?'fala':'lyzka',h:[x,y]})}
-  return{pod,cz,tryb:'os',x0:15,x1:345}}
+    cz.push({s:g(t,`translate(${x} ${y})`),o:[x,y-37],k:90,d:72,w:58,n:3,f:co==='plyn'?'fala':'lyzka',h:[x,y],r:120})}
+  return{pod,cz,tryb:'pole'}}
 
 /* ---------- kupka: orzechy, owoce, chipsy ---------- */
 const KU={
@@ -172,8 +172,8 @@ function stek(){const T='M128 44C150 38 232 40 262 52C276 58 272 74 258 72C240 6
   cz:[{s:p('M52 96C44 50 92 24 146 30C190 18 262 20 298 52C326 82 310 132 262 144C226 154 190 146 160 150C106 156 60 140 52 96Z',W,K,2.5)+p('M66 95C60 60 100 40 146 44C190 32 250 36 284 62C306 86 294 120 256 130C222 140 190 132 158 136C112 140 72 128 66 95Z',M,K,2)+p('M68 104C76 130 114 140 158 136C190 132 222 140 256 130C278 124 292 108 293 90C276 108 246 116 212 114C168 112 104 128 68 104Z',S)
     +p('M84 66L112 124M112 54L144 128M226 82L246 128M252 74L272 118','none',C,6,'stroke-linecap="round"')+p(T,W,K,2.2)+p('M136 54C170 52 226 54 254 62M192 78C188 98 190 116 194 130','none',J,3,'stroke-linecap="round"'),o:[44,86],k:0,d:270,w:138,n:14,h:[180,90]}],tryb:'os',x0:50,x1:308}}
 function parowki(co){const n=5,kb=co==='kielbasa',cz=[];for(let i=0;i<n;i++){const x=60+i*60;cz.push({s:g(p(kb?'M-17 -56C-17 -72 17 -72 17 -56C22 -20 22 24 16 56C14 72 -14 72 -16 56C-10 22 -10 -20 -17 -56Z':'M-15 -58C-15 -72 15 -72 15 -58V58C15 72 -15 72 -15 58Z',W,K,2.4)+p(kb?'M10 -62C22 -20 22 26 12 64C10 70 2 68 6 58C12 20 12 -20 6 -56Z':'M15 -58V58C15 68 4 70 4 60C8 20 8 -20 4 -60C6 -68 15 -66 15 -58Z','url(#ksr)')
-    +p('M-9 -36L9 -44M-9 -14L10 -22M-9 8L11 0M-9 30L10 22M-9 52L8 44','none',K,4.4,'stroke-linecap="round"')+p('M-9 -54Q-8 -62 -2 -63','none',J,3,'stroke-linecap="round"'),`translate(${x} 88)`),o:[x,16],k:90,d:146,w:52,n:4,h:[x,88]})}
-  return{pod:q(16,8,336,164,12,C)+q(12,4,336,164,12,B,M,2.5)+p('M12 40H348M12 74H348M12 108H348M12 142H348','none','#333',3.4)+okr(12,6,180,90,150,60,1,2.4,S),cz,tryb:'os',x0:30,x1:330}}
+    +p('M-9 -36L9 -44M-9 -14L10 -22M-9 8L11 0M-9 30L10 22M-9 52L8 44','none',K,4.4,'stroke-linecap="round"')+p('M-9 -54Q-8 -62 -2 -63','none',J,3,'stroke-linecap="round"'),`translate(${x} 88)`),o:[x,16],k:90,d:146,w:52,n:4,h:[x,88],r:80})}
+  return{pod:q(16,8,336,164,12,C)+q(12,4,336,164,12,B,M,2.5)+p('M12 40H348M12 74H348M12 108H348M12 142H348','none','#333',3.4)+okr(12,6,180,90,150,60,1,2.4,S),cz,tryb:'pole'}}
 
 /* ---------- owoce i warzywa ---------- */
 function banan(){const b='M58 60C84 128 176 158 288 112C300 106 302 96 294 90C214 112 142 92 96 46C82 34 54 40 58 60Z';
@@ -196,7 +196,7 @@ function arbuz(){return{pod:p('M48 40C60 122 116 166 180 166C244 166 300 122 312
   cz:[{s:p('M66 38H294C286 108 236 147 180 147C124 147 74 108 66 38Z',W,K,2.4)+p('M294 38C286 108 236 147 180 147C230 132 262 96 270 38Z','url(#ksr)')+[[104,62],[136,56],[170,60],[204,56],[238,62],[120,88],[152,86],[186,90],[220,86],[142,114],[176,118],[208,112]].map(([x,y])=>p(`M${x} ${y-5}q5 6 0 11q-5 -5 0 -11Z`,K)).join(''),o:[180,36],k:90,d:114,w:240,n:9,h:[180,80]}],tryb:'os',pion:1,x0:36,x1:148}}
 function pomidor(){return{pod:talerzyk(110,72)+okr(12,5,180,92,40,30,1.6,3.6,M)+p('M140 118q34 22 78 2','none',S,3,'stroke-linecap="round"'),cz:[{s:p('M180 34C226 22 258 52 256 92C254 134 220 150 180 150C140 150 106 134 104 92C102 52 134 22 180 34Z',W,K,2.5)+p('M240 46C252 58 258 74 256 92C254 134 220 150 180 150C226 138 250 100 240 46Z','url(#ksr)')+p('M124 68Q116 82 120 100','none',J,5,'stroke-linecap="round"')
     +p('M180 38L188 22L192 38L212 32L200 46L216 58L194 54L182 68L174 54L150 60L164 46L148 34L170 38Z',S,K,2),o:[98,90],k:0,d:164,w:136,n:9,h:[180,90]}],tryb:'os',x0:106,x1:254}}
-function plasterki(co){const n=8;return{pod:deska,cz:rzad(n,36,30,74,74,76,i=>c(43,40,36,S,K,2)+c(37,37,36,M,K,2)+c(37,37,31,W)+(co==='burak'?c(37,37,22,'none',M,2.4)+c(37,37,13,'none',M,2.4):[0,60,120,180,240,300].map(a=>e(37+17*Math.cos(a*RAD),37+17*Math.sin(a*RAD),6.5,3,J,M,1.4,a)).join('')+c(37,37,3,J))),tryb:'os',x0:28,x1:268,odTylu:1}}
+function plasterki(co){const n=8;return{pod:deska,cz:rzad(n,52,29,74,74,76,i=>c(43,40,36,S,K,2)+c(37,37,36,M,K,2)+c(37,37,31,W)+(co==='burak'?c(37,37,22,'none',M,2.4)+c(37,37,13,'none',M,2.4):[0,60,120,180,240,300].map(a=>e(37+17*Math.cos(a*RAD),37+17*Math.sin(a*RAD),6.5,3,J,M,1.4,a)).join('')+c(37,37,3,J))),tryb:'os',x0:44,x1:276,odTylu:1}}
 function marchew(){return{pod:deska+p('M92 122q30 8 60 2M200 128q24 2 40 -4','none',S,2.6,'stroke-linecap="round"'),cz:[{s:p('M44 98C44 92 60 88 90 82L250 56C282 52 300 74 296 94C292 116 268 122 246 118L90 108C60 106 44 104 44 98Z',W,K,2.5)+p('M44 98C44 104 60 106 90 108L246 118C268 122 292 116 296 94C280 108 240 108 200 104L44 98Z','url(#ksr)')+p('M96 84l3 10M130 92l2 14M160 74l4 16M196 92l2 16M224 64l4 18M254 88l2 16M116 100l2 6','none',M,3,'stroke-linecap="round"'),o:[38,92],k:0,d:264,w:92,n:13,h:[180,92]}],
   nad:p('M292 82C306 60 318 50 340 44M294 88C314 76 330 74 350 78M294 96C312 100 326 108 338 122','none',M,5,'stroke-linecap="round"')+p('M310 60l-4 -14M322 52l-2 -14M318 76l4 -12M334 76l2 -12M314 104l10 -6M326 112l12 -4','none',M,3.4,'stroke-linecap="round"'),tryb:'os',x0:42,x1:298}}
 
@@ -245,6 +245,6 @@ function lody(){const K5=[[118,86],[180,92],[242,86],[149,42],[211,42]],l=los(14
   nad:p('M66 104H294','none',W,5,'stroke-linecap="round"')+p('M70 104H290C286 140 236 152 196 154H164C124 152 74 140 70 104Z','none',W,3)+p('M262 60L300 8','none',M,9,'stroke-linecap="round"')+p('M262 60L300 8','none',C,3.6,'stroke-linecap="round"'),tryb:'pole',kol:[4,3,2,1,0]}}
 function lizak(){return{pod:p('M250 80H336Q344 80 344 88T336 96H250Z',J,K,2.4)+p('M262 88H326','none',M,2.4)+okr(10,8,160,130,80,14,2,4.5,S),cz:[{s:p('M92 44H262Q276 44 276 58V118Q276 132 262 132H92C64 132 46 112 46 88C46 64 64 44 92 44Z',M,K,2.5)+p('M46 92C48 114 66 132 92 132H262Q276 132 276 118V106H100C74 108 56 104 46 92Z',S)+p('M84 72H246M84 104H246','none',C,8,'stroke-linecap="round"')+p('M66 78Q72 62 88 58','none',W,5,'stroke-linecap="round"')+okr(26,38,164,88,96,34,1.6,3,J),o:[40,88],k:0,d:240,w:100,n:12,h:[160,88]}],tryb:'os',x0:46,x1:276}}
 function miarka(co){const n=3,cz=[];let pod='';for(let i=0;i<n;i++){const x=78+i*102;pod+=g(p('M-32 -6H32L26 52Q25 58 18 58H-18Q-25 58 -26 52Z',B)+p('M30 0H52Q60 0 60 8V118Q60 126 52 126T44 118V16H30Z',B,M,2.5),`translate(${x-12} 58)`);
-    cz.push({s:g(p('M-29 -2C-24 -20 -8 -34 2 -34C14 -34 26 -18 29 -2L24 50Q23 55 18 55H-18Q-23 55 -24 50Z',W)+okr(44,20+i,0,16,20,34,.9,1.8,M)+p('M29 -2L24 50Q23 55 18 55H2C16 40 20 14 14 -28C22 -20 27 -10 29 -2Z','url(#ksr)'),`translate(${x-12} 58)`),o:[x-12,22],k:90,d:92,w:72,n:4,f:'lyzka',h:[x-12,70]})}
-  return{pod,cz,nad:Array.from({length:n},(_,i)=>g(p('M-32 -6L-26 52Q-25 58 -18 58H18Q25 58 26 52L32 -6','none',W,3.2,'stroke-linecap="round"')+p('M-36 -8H36','none',W,5,'stroke-linecap="round"')+p('M-26 30h12M-27 14h8','none',W,2.6),`translate(${66+i*102} 58)`)).join(''),tryb:'os',x0:20,x1:330}}
+    cz.push({s:g(p('M-29 -2C-24 -20 -8 -34 2 -34C14 -34 26 -18 29 -2L24 50Q23 55 18 55H-18Q-23 55 -24 50Z',W)+okr(44,20+i,0,16,20,34,.9,1.8,M)+p('M29 -2L24 50Q23 55 18 55H2C16 40 20 14 14 -28C22 -20 27 -10 29 -2Z','url(#ksr)'),`translate(${x-12} 58)`),o:[x-12,22],k:90,d:92,w:72,n:4,f:'lyzka',h:[x-12,70],r:90})}
+  return{pod,cz,nad:Array.from({length:n},(_,i)=>g(p('M-32 -6L-26 52Q-25 58 -18 58H18Q25 58 26 52L32 -6','none',W,3.2,'stroke-linecap="round"')+p('M-36 -8H36','none',W,5,'stroke-linecap="round"')+p('M-26 30h12M-27 14h8','none',W,2.6),`translate(${66+i*102} 58)`)).join(''),tryb:'pole'}}
 export const RYS={pizza,czekolada,ryba,szklanka,jajka,chleb,plastry,kostka,lyzka,kupka,talerz,miska,kubek,piwo,kawa,wino,filet,udko,stek,parowki,banan,jablko,cytrus,awokado,arbuz,pomidor,plasterki,marchew,bulka,rogal,paczek,burger,wrap,frytki,sushi,placki,baton,ciastka,ciasto,lody,lizak,miarka};

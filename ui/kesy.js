@@ -6,8 +6,8 @@
    Na start jedzenie stoi całe, a zwykła porcja jest zaznaczona przerywaną linią i wpisana w gramy. Pierwszy dotyk zaczyna jedzenie od zera. Oddanie wszystkiego przywraca propozycję.
    Stuknięcie zjada albo oddaje całą część, pociągnięcie po częściach zjada każdą dotkniętą, a ruch w jednej części to tyle kęsów, jak głęboko jest palec.
    Drgnięcie na iPhonie jak w ui/pas.js: systemowy przełącznik pod palcem. */
-import {RYS} from './kesy-rys.js?v=1.30.0';
-import {ileTo} from '../core/kesy.js?v=1.30.0';
+import {RYS} from './kesy-rys.js?v=1.31.0';
+import {ileTo} from '../core/kesy.js?v=1.31.0';
 const SW='switch'in HTMLInputElement.prototype,f1=x=>Math.round(x*10)/10,swi=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'';
 const RAD=Math.PI/180,los=(a,b)=>{const x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)};
 let Z=null,H={},SPOK=matchMedia('(prefers-reduced-motion:reduce)');
@@ -54,7 +54,7 @@ const $k=q=>Z.el.querySelector(q);
 function postaw(wejscie){const s=$k('p');s.innerHTML=rysuj(Z.r,Z.akt);Z.sv=s.firstChild;Z.nr=NR;if(wejscie&&!SPOK.matches)Z.sv.classList.add('we');znak();guziki()}
 export function kesStart(el,f,k,{g,wpis,uzyte,hak}){ // wpis: poprawiana pozycja (tyle już zjedzone), inaczej g to propozycja i jedzenie stoi całe
   H=hak;const r=RYS[k.r](k.w),n=r.cz.length;
-  Z={el,f,k,r,n,cel:Array(n).fill(0),akt:Array(n).fill(0),czas:Array(n).fill(0),kto:r.kol?[...r.kol]:r.cz.map((_,i)=>i),cale:0,prop:wpis?0:g,start:g,ost:g,ok:[],drga:0,fala:0,dz:Object.keys(DZWIEK).find(x=>DZWIEK[x].test(k.r+':'+k.w))||'chrup',uzyte};
+  Z={el,f,k,r,n,cel:Array(n).fill(0),akt:Array(n).fill(0),czas:Array(n).fill(0),kto:r.kol?[...r.kol]:r.cz.map((_,i)=>i),cale:0,od:performance.now(),prop:wpis?0:g,start:g,ost:g,ok:[],drga:0,fala:0,dz:Object.keys(DZWIEK).find(x=>DZWIEK[x].test(k.r+':'+k.w))||'chrup',uzyte};
   el.setAttribute('aria-label','Zjedz palcem: '+f.name);el.querySelector('.ksz').innerHTML=glos();if(wpis)ustaw(g,1);postaw(1);pokaz();if(wpis)ruszaj()}
 /* gramy zmienione gdzie indziej (pole z liczbą): rysunek dogania */
 export function kesG(g){if(!Z||!Z.el.isConnected||Math.abs(g-Z.ost)<.05)return;Z.ost=g;Z.prop=0;ustaw(g);Z.cicho=1;znak();pokaz();guziki();ruszaj()}
@@ -110,7 +110,7 @@ const naOsi=(x,y)=>((Z.r.pion?y:x)-Z.r.x0)/(Z.r.x1-Z.r.x0)*Z.n;
 function zacznij(){if(Z.prop){Z.prop=0;Z.uzyte=1;H.pierwszy&&H.pierwszy()}znak();$k('.ksd').hidden=true}
 function zmiana(){const g=zao(wGr());pokaz();ruszaj();if(g!==Z.ost){Z.ost=g;H.zmiana(g)}}
 function garsc(x,y,R,je,ile){const L=Z.r.cz.map((c,i)=>[Math.hypot(x-c.h[0],y-c.h[1]),i]).filter(([d,i])=>d<R&&(Z.cel[i]>0)!==je).sort((a,b)=>a[0]-b[0]).slice(0,ile);let z=0;for(const[,i]of L)z|=wez(i,je?1:0);return z}
-function dol(x,y){if(!Z||Z.p)return;Z.p={x0:x,y0:y,x,y,t0:performance.now(),ruch:0,je:null,pierw:-1}}
+function dol(x,y){if(!Z||Z.p||!Z.sv.getBoundingClientRect().width)return;const t=performance.now();Z.p={x0:x,y0:y,x,y,t0:t,ruch:0,je:null,pierw:-1,wcz:t-Z.od<350}}
 function rusz(x,y){const p=Z&&Z.p;if(!p)return;if(!p.ruch){if(Math.hypot(x-p.x0,y-p.y0)<6)return;p.ruch=1;zacznij();[p.x,p.y]=[p.x0,p.y0]}
   let z=0;const[ax,ay]=pkt(p.x,p.y),[bx,by]=pkt(x,y),n=Z.r.tryb==='os'?1:Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)/7));p.x=x;p.y=y;
   for(let s=1;s<=n;s++){const X=ax+(bx-ax)*s/n,Y=ay+(by-ay)*s/n;if(Z.r.tryb==='os'){z|=wzdluz(naOsi(X,Y));continue}
@@ -122,6 +122,8 @@ function rusz(x,y){const p=Z&&Z.p;if(!p)return;if(!p.ruch){if(Math.hypot(x-p.x0,
 /* stuknięcie w plastry ułożone jeden za drugim: w ten z przodu zjada jeden, w wystający z tyłu wszystkie do niego, a w puste miejsce oddaje ostatni */
 function plaster(X){const c=Z.r.cz,a=Z.cel.findIndex(v=>v<1),L=q=>q.o[0]+2,P=q=>2*q.h[0]-L(q);if(a<0)return Z.n-1;if(X<L(c[a]))return Math.max(0,Math.ceil(suma())-1);const j=c.findIndex((q,i)=>i>=a&&X<=P(q));return(j<0?Z.n-1:j)+1}
 function gora(ok,x,y){const p=Z&&Z.p;if(!p)return;clearTimeout(p.tt);
+  if(!p.ruch&&p.wcz)ok=0; // drugie szybkie stuknięcie w wiersz listy trafia już w jedzenie, więc się nie liczy, a pociągnięcie tak
+  if(ok&&p.ruch&&(x!==p.x||y!==p.y))rusz(x,y); // ostatni ruch bywa sklejony z podniesieniem palca
   if(ok&&!p.ruch){zacznij();const[X,Y]=pkt(x,y);let z=0; // stuknięcie
     if(Z.r.tryb==='os'){const t=naOsi(X,Y),j=Math.floor(t);if(Z.n===1)z=wzdluz(t);else z=wzdluz(plaster(X))}
     else if(Z.r.tryb==='gesty')z=garsc(X,Y,34,true,4)||garsc(X,Y,34,false,4);

@@ -1,5 +1,5 @@
 // Test: podstawowe produkty z tabel USDA (core/podstawowe.js) w szukaniu, porcje domowe (sztuka, łyżka, szklanka) w arkuszu porcji
-// i zwykła porcja produktów z bazy, które porcji nie mają (core/miary.js). Dane wymyślone.
+// i zwykła porcja produktów z bazy, które porcji nie mają (core/miary.js). Samo jedzenie palcem sprawdza tests/kesy.js. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/porcje.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const fs=require('fs'),path=require('path');
@@ -46,26 +46,25 @@ await p.waitForFunction(()=>window.__dbOk||document.querySelector('#fl'),null,{t
 await p.fill('#q','');await p.fill('#q','fasola freshona');await p.waitForFunction(()=>[...document.querySelectorAll('#fl [data-a=pick]')].some(x=>/Red Kidney Beans/.test(x.textContent)),null,{timeout:20000}).then(()=>ok(true,'polskie słowa: „fasola freshona” znajduje Red Kidney Beans (Freshona)')).catch(()=>ok(false,'polskie słowa: „fasola freshona” nie znajduje Red Kidney Beans'));
 l=await search('banan');ok(l[0]==='Banan','Banan na górze');
 await tap('#fl [data-a=pick]');
-const chips=await p.$$eval('.uch button',e=>e.map(x=>x.textContent));
-ok(chips[0]&&/^szt\. · 118/.test(chips[0]),'przyciski porcji: '+chips.join(' | '));
-await tap('.uch button >> nth=0');ok(await p.inputValue('#g')==='118','sztuka wpisuje 118 g');
-await tap('.uch button >> nth=0');ok(await p.inputValue('#g')==='236','drugie stuknięcie: 236 g');
-ok(/2 × szt\./.test(await p.textContent('#pv')),'podgląd mówi 2 × szt.: '+await p.textContent('#pv'));
+const napis=async()=>{await p.waitForTimeout(900);return(await p.locator('#sheet .kes b').textContent()).replace(/\s+/g,' ')};let na=await napis(); // co arkusz mówi o tej liczbie gramów
+ok(await p.inputValue('#g')==='120'&&na==='Zwykle cały banan','Banan: na start cała sztuka, 120 g („'+na+'”)');
+await p.fill('#g','236');na=await napis();ok(na==='2 banany','236 g: „'+na+'”');
 await p.screenshot({path:path.join(OUT,'porcje-'+scheme+'.png')});
 await tap('[data-a=savePortion]');await tap('#sheet [data-a=close]');
 let it=await items();ok(it.length===1&&it[0].name==='Banan'&&Math.round(it[0].g)===236&&Math.round(it[0].kcal)===Math.round(89*2.36),'zapisane: Banan 236 g, '+Math.round(it[0].kcal)+' kcal');
 
 // produkt z USDA: łyżka i potem ręczna zmiana gramów kasuje dopisek
 await tap('[data-a=add][data-m="0"]');l=await search('oliwa z oliwek');await tap('#fl [data-a=pick]');
-const ch2=await p.$$eval('.uch button',e=>e.map(x=>x.textContent));ok(ch2.some(t=>/^łyżka · 14/.test(t)),'oliwa: łyżka 14 g ('+ch2.join(' | ')+')');
-await tap('.uch button:has-text("łyżka")');ok(/łyżka/.test(await p.textContent('#pv')),'podgląd: łyżka');
-await p.fill('#g','20');await p.dispatchEvent('#g','input');await p.waitForTimeout(100);ok(!/łyżka/.test(await p.textContent('#pv')),'po wpisaniu 20 g bez dopisku łyżka');
+na=await napis();ok(/^Zwykle .*łyżecz/.test(na),'oliwa: zwykła porcja w łyżeczkach („'+na+'”, '+await p.inputValue('#g')+' g)');
+await p.fill('#g','20');na=await napis();ok(/łyżecz/.test(na)&&!/^Zwykle/.test(na),'po wpisaniu 20 g: „'+na+'”');
 await tap('[data-a=savePortion]');await tap('#sheet [data-a=close]');it=await items();ok(it.length===2&&it[1].g===20,'oliwa 20 g zapisana');
 
-// arkusz edycji pozycji też ma przyciski
-await tap('[data-a=editItem] >> nth=0').catch(()=>{});
-const ch3=await p.$$eval('.uch button',e=>e.length).catch(()=>0);ok(ch3>0,'zmiana porcji zapisanej pozycji pokazuje porcje domowe');
-await p.keyboard.press('Escape').catch(()=>{});
+// arkusz edycji: jedna sztuka to jedzenie palcem, a kilka takich samych ma przyciski z miarami (gramy na sztukę)
+await tap('[data-a=editItem] >> nth=0');na=await napis();ok(na==='2 banany'&&!await p.locator('#sheet .uch').count(),'zmiana porcji zapisanej pozycji: „'+na+'”');await tap('#sheet [data-a=close]');await p.waitForTimeout(350);
+await tap('[data-a=add][data-m="2"]');await search('jajko');for(let i=0;i<2;i++){await tap('#fl [data-a=quick]');await p.waitForTimeout(400)}await tap('#sheet [data-a=close]');await p.waitForTimeout(350);
+await p.locator('[data-a=editItem]',{hasText:'Jajko'}).click();await p.waitForTimeout(400);const ch3=await p.$$eval('.uch button',e=>e.map(x=>x.textContent.replace(/\u00a0/g,' ')));ok(ch3[0]==='szt. · 50 g','dwa jajka: przyciski z miarami ('+ch3.join(' | ')+')');
+await tap('.uch button >> nth=0');ok(await p.inputValue('#g')==='50'&&/2 × \(szt\.\)/.test(await p.textContent('#pv')),'sztuka wpisuje 50 g: '+await p.textContent('#pv'));await tap('.uch button >> nth=0');ok(await p.inputValue('#g')==='100'&&/2 × \(2 × szt\.\)/.test(await p.textContent('#pv')),'drugie stuknięcie: '+await p.textContent('#pv'));
+await p.fill('#g','60');await p.waitForTimeout(100);ok(!/szt/.test(await p.textContent('#pv')),'po wpisaniu 60 g bez dopisku o sztuce');await tap('#sheet [data-a=delItem]');await p.waitForTimeout(400);
 // tabela miar: zwykła porcja z samej nazwy i kalorii
 const tab=await p.evaluate(async L=>{const m=await import(document.querySelector('script[type=module]').src.replace('ui/app.js','core/miary.js'));
   return L.map(([name,kcal,g])=>{const f={name,kcal,g,n:'x'};return{name,g:m.typG(f),u:m.miary(f).map(x=>x.join(' ')).join(', '),d:m.drabina(f,m.typG(f)).join(' ')}})},
@@ -95,14 +94,12 @@ const wiersz=await p.textContent('#fl .row.qa');ok(/porcja 10\s?g/.test(wiersz),
 ok(await p.getAttribute('#fl [data-a=quick]','aria-label')==='Dodaj od razu 10 g','czytnik ekranu: Dodaj od razu 10 g');
 const n0=(await items()).length;await tap('#fl [data-a=quick]');await p.waitForTimeout(400);it=await items();ok(it.length===n0+1&&it[n0].g===10&&Math.round(it[n0].kcal)===82,'„+” przy oliwie z bazy: '+it[n0].g+' g, '+Math.round(it[n0].kcal)+' kcal');
 await p.fill('#q','oliwa z oliwek italiamo');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(200);
-ok((await p.$$eval('.uch button',e=>e.map(x=>x.textContent).join('|'))).replace(/\u00a0/g,' ')==='łyżeczka · 4,5 g|łyżka · 14 g','oliwa z bazy ma łyżeczkę i łyżkę');
+na=await napis();ok(na==='Zwykle 2 łyżeczki'&&await p.inputValue('#g')==='10','oliwa z bazy: „'+na+'”, 10 g');
 ok(!await p.$('#sheet [data-a=prepEdit]'),'przy oliwie nie ma zachęty do wpisania czasu pieczenia');
 await p.screenshot({path:path.join(OUT,'porcje-oliwa-'+scheme+'.png')});
-await tap('.uch button >> nth=0');ok(await p.inputValue('#g')==='4,5','łyżeczka wpisuje 4,5 g');await tap('[data-a=savePortion]');await p.waitForTimeout(300);
-await p.fill('#q','oliwa z oliwek italiamo');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(200);ok(await p.inputValue('#g')==='4,5','porcja z ostatniego razu wraca co do dziesiątej grama');
-await p.fill('#g','25');await p.dispatchEvent('#g','input');await tap('[data-a=savePortion]');await p.waitForTimeout(300);
-await p.fill('#q','oliwa z oliwek italiamo');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(200);
-const dr=await p.$$eval('#sheet [data-a=gset]',e=>e.map(x=>+x.dataset.g));ok(dr.length===5&&dr.includes(25)&&dr.every((g,i)=>!i||g>dr[i-1]),'własna porcja 25 g stoi w swoim miejscu: '+dr.join(' '));
+await p.fill('#g','4,5');na=await napis();ok(na==='1 łyżeczka','4,5 g: „'+na+'”');await tap('[data-a=savePortion]');await p.waitForTimeout(300);
+await p.fill('#q','oliwa z oliwek italiamo');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(200);na=await napis();ok(await p.inputValue('#g')==='4,5'&&na==='Zwykle 1 łyżeczka','porcja z ostatniego razu wraca co do dziesiątej grama: „'+na+'”');
+const dr=await p.evaluate(async()=>(await import(document.querySelector('script[type=module]').src.replace('ui/app.js','core/miary.js'))).drabina({name:'Oliwa z oliwek',kcal:822,g:25,n:'x'},25));ok(dr.length===5&&dr.includes(25)&&dr.every((g,i)=>!i||g>dr[i-1]),'własna porcja 25 g stoi w swoim miejscu: '+dr.join(' '));
 // własny produkt: porcja podpowiada się z nazwy
 await p.evaluate(()=>document.querySelector('#sheet [data-a=close]').click());await p.waitForTimeout(300);await tap('[data-a=add][data-m="1"]');await tap('[data-a=newFood]');
 ok(await p.getAttribute('#fg','placeholder')==='100','własny produkt: na początku 100');await p.fill('#fn','Oliwa smakowa');await p.fill('#fk','810');await p.fill('#ff','90');ok(await p.getAttribute('#fg','placeholder')==='10','własny produkt: oliwa podpowiada 10 g');

@@ -3,9 +3,9 @@
    l: gramy jednej garści, talerza albo porcji, gdy sztuk nikt nie liczy, z: ile części ma całość, gdy to coś znaczy („3 z 8 kawałków”), reszta to słowa z J}.
    Rysunek wybiera rzeczownik, który stoi w nazwie najwcześniej i przed „z”, „w”, „o” (jak regula() w core/miary.js), a gdy żaden nie pasuje, grupa produktu.
    Waga części: miara zapisana przy produkcie (kromka, szt., szklanka), a bez niej taka, żeby zwykła porcja była równą liczbą części. Bez DOM. Test: tests/kesy.js. */
-import {nz} from './util.js?v=1.30.0';
-import {BASE,grpAt} from './foods.js?v=1.30.0';
-import {miary,regula,typG} from './miary.js?v=1.30.0';
+import {nz} from './util.js?v=1.31.0';
+import {BASE,grpAt} from './foods.js?v=1.31.0';
+import {miary,regula,typG} from './miary.js?v=1.31.0';
 
 /* słowa: s = [1, 2, 5 sztuk, „pół …”], c = całość, m = odrobina, k = co mówi pusty talerz. */
 const J={
@@ -14,10 +14,10 @@ const J={
   plastry:{s:['plaster','plastry','plastrów','plastra'],k:'Deska czysta.'},cytrus:{s:['cząstka','cząstki','cząstek','cząstki'],c:'cały owoc',k:'Została skórka.'},
   lyzka:{s:['łyżka','łyżki','łyżek','łyżki'],m:'odrobina',k:'Wylizane.'},lyzeczka:{s:['łyżeczka','łyżeczki','łyżeczek','łyżeczki'],m:'odrobina',k:'Wylizane.'},miarka:{s:['miarka','miarki','miarek','miarki'],m:'odrobina',k:'Szejk gotowy.'},lody:{s:['gałka','gałki','gałek','gałki'],m:'liźnięcie',k:'Pucharek pusty.'},
   parowki:{s:['parówka','parówki','parówek','parówki'],k:'Grill pusty.'},kielbasa:{s:['kiełbasa','kiełbasy','kiełbas','kiełbasy'],k:'Grill pusty.'},kabanos:{s:['kabanos','kabanosy','kabanosów','kabanosa'],k:'Grill pusty.'},
-  placki:{s:['placek','placki','placków','placka'],k:'Talerz czysty.'},nalesniki:{s:['naleśnik','naleśniki','naleśników','naleśnika'],k:'Talerz czysty.'},ciastka:{s:['ciastko','ciastka','ciastek','ciastka'],k:'Zostały okruszki.'},wafel:{s:['wafel','wafle','wafli','wafla'],k:'Zostały okruszki.'},
+  placki:{s:['placek','placki','placków','placka'],k:'Talerz czysty.'},tortilla:{s:['tortilla','tortille','tortilli','tortilli'],k:'Talerz czysty.'},nalesniki:{s:['naleśnik','naleśniki','naleśników','naleśnika'],k:'Talerz czysty.'},ciastka:{s:['ciastko','ciastka','ciastek','ciastka'],k:'Zostały okruszki.'},wafel:{s:['wafel','wafle','wafli','wafla'],k:'Zostały okruszki.'},
   pierog:{s:['pieróg','pierogi','pierogów','pieroga'],k:'Talerz czysty.'},ziemniak:{s:['ziemniak','ziemniaki','ziemniaków','ziemniaka'],k:'Talerz czysty.'},sztuki:{s:['sztuka','sztuki','sztuk','sztuki'],k:'Talerz czysty.'},garsc:{s:['garść','garście','garści','garści'],m:'szczypta',k:'Miseczka pusta.'},
   porcja:{s:['porcja','porcje','porcji','porcji'],c:'cała porcja',k:'Talerz czysty.'},frytki:{s:['porcja','porcje','porcji','porcji'],m:'jedna frytka',k:'Puste pudełko.'},paluszki:{s:['porcja','porcje','porcji','porcji'],m:'jeden paluszek',k:'Puste pudełko.'},kostka:{s:['kostka','kostki','kostek','kostki'],c:'cała kostka',m:'plasterek',k:'Został papierek.'},
-  szklanka:{s:['szklanka','szklanki','szklanek','szklanki'],c:'cała szklanka',m:'łyk',k:'Do dna.'},kufel:{s:['kufel','kufle','kufli','kufla'],c:'cały kufel',m:'łyk',k:'Do dna.'},filizanka:{s:['kubek','kubki','kubków','kubka'],c:'cały kubek',m:'łyk',k:'Do dna.'},kieliszek:{s:['kieliszek','kieliszki','kieliszków','kieliszka'],c:'cały kieliszek',m:'łyk',k:'Do dna.'},
+  szklanka:{s:['szklanka','szklanki','szklanek','szklanki'],c:'cała szklanka',m:'łyk',k:'Do dna.'},kufel:{s:['kufel','kufle','kufli','kufla'],c:'cały kufel',m:'łyk',k:'Do dna.'},filizanka:{s:['kubek','kubki','kubków','kubka'],c:'cały kubek',m:'łyk',k:'Do dna.'},kieliszek:{s:['kieliszek','kieliszki','kieliszków','kieliszka'],c:'cały kieliszek',m:'łyk',k:'Do dna.'},setka:{s:['kieliszek','kieliszki','kieliszków','kieliszka'],c:'cały kieliszek',m:'łyk',k:'Do dna.'},
   kubek:{s:['kubek','kubki','kubków','kubka'],c:'cały kubek',m:'łyżka',k:'Pusty kubek.'},miska:{s:['miska','miski','misek','miski'],c:'cała miska',m:'łyżka',k:'Miska czysta.'},talerz:{s:['talerz','talerze','talerzy','talerza'],c:'cały talerz',k:'Talerz czysty.'},woreczek:{s:['woreczek','woreczki','woreczków','woreczka'],c:'cały woreczek',m:'łyżka',k:'Miska czysta.'},
   filet:{s:['filet','filety','filetów','filetu'],c:'cały filet',k:'Deska czysta.'},udko:{s:['sztuka','sztuki','sztuk','sztuki'],c:'cała sztuka',k:'Została kość.'},stek:{s:['kawałek','kawałki','kawałków','kawałka'],c:'cały kawałek',k:'Talerz czysty.'},ryba:{s:['porcja','porcje','porcji','porcji'],c:'cała porcja',k:'Zostały ości.'},
   banan:{s:['banan','banany','bananów','banana'],c:'cały banan',k:'Została skórka.'},jablko:{s:['jabłko','jabłka','jabłek','jabłka'],c:'całe jabłko',k:'Został ogryzek.'},gruszka:{s:['gruszka','gruszki','gruszek','gruszki'],c:'cała gruszka',k:'Został ogryzek.'},owoc:{s:['sztuka','sztuki','sztuk','sztuki'],c:'cała sztuka',k:'Została pestka.'},
@@ -30,11 +30,11 @@ const J={
    Bez kr: rzecz ma n części i waga dopasowuje się do zwykłej porcji. z: [od, do], zwykła porcja w tych granicach to cała sztuka. */
 const R={pizza:{n:8,g:60,ca:1},ciasto:{n:10,g:110,ca:1},sushi:{n:10,g:25},czekolada:{n:15,g:100/15,st:1,ca:1},jajka:{n:10,m:['szt.'],g:56},chleb:{n:10,m:['kromka'],g:35},plastry:{n:8,m:['plaster'],g:20},'plastry:szynka':{n:8,j:'plastry',m:['plaster'],g:15},plasterki:{n:8,j:'plastry',g:20},cytrus:{n:10,g:16,ca:1},
   miarka:{n:3,m:['miarka'],g:30},lody:{n:5,m:['gałka'],g:50},parowki:{n:5,m:['szt.'],g:50},'parowki:kielbasa':{n:5,j:'kielbasa',m:['szt.'],g:100},placki:{n:6,m:['szt.'],g:50},ciastka:{n:12,m:['szt.'],g:10},'ciastka:wafel':{n:12,j:'wafel',m:['szt.'],g:9},'ciastka:krakers':{n:12,j:'sztuki',m:['szt.'],g:4},
-  'kostka:maslo':{g:200,kr:5},'kostka:twarog':{g:250,kr:10},'kostka:feta':{g:200,kr:10},'kostka:tofu':{g:180,kr:10},szklanka:{m:['szklanka'],g:250,kr:10},piwo:{j:'kufel',m:['butelka 0,5 l'],g:500,kr:20},kawa:{j:'filizanka',m:['szklanka'],g:250,kr:10},wino:{j:'kieliszek',m:['kieliszek 150 ml'],g:150,kr:10},'wino:setka':{j:'kieliszek',m:['kieliszek 50 ml'],g:50,kr:5},
+  'kostka:maslo':{g:200,kr:5},'kostka:twarog':{g:250,kr:10},'kostka:feta':{g:200,kr:10},'kostka:tofu':{g:180,kr:10},szklanka:{m:['szklanka'],g:250,kr:10},piwo:{j:'kufel',m:['butelka 0,5 l'],g:500,kr:20},kawa:{j:'filizanka',m:['szklanka'],g:250,kr:10},wino:{j:'kieliszek',m:['kieliszek 150 ml'],g:150,kr:10},'wino:setka':{j:'setka',m:['kieliszek 50 ml'],g:50,kr:5},
   kubek:{z:[100,400],g:150,kr:10},miska:{z:[200,600],g:300,kr:10},talerz:{z:[10,700],g:300,kr:10},filet:{m:['filet','pierś','szt.'],z:[80,240],g:180,kr:10},udko:{m:['udko','podudzie','noga','skrzydełko','szt.'],z:[60,250],g:130,kr:5},stek:{m:['stek','kotlet','szt.'],z:[60,400],g:200,kr:10},ryba:{t:1,z:[50,400],g:150,kr:10},
   banan:{m:['szt.'],g:120,kr:10},jablko:{m:['szt.'],z:[90,250],g:180,kr:10},'jablko:gruszka':{j:'gruszka',m:['szt.'],g:180,kr:10},'jablko:kula':{j:'owoc',m:['szt.'],z:[60,350],g:120,kr:10},'jablko:kiwi':{j:'zeSkorka',m:['szt.'],z:[40,350],g:120,kr:10},awokado:{m:['szt.'],g:140,kr:10},arbuz:{z:[100,400],g:280,kr:10},pomidor:{m:['szt.'],g:120,kr:10},marchew:{m:['szt.'],g:60,kr:5},
   bulka:{t:1,m:['szt.'],z:[40,130],g:60,kr:5},rogal:{t:1,m:['szt.'],z:[40,160],g:60,kr:5},paczek:{t:1,m:['szt.'],z:[30,130],g:70,kr:5},burger:{z:[90,400],g:220,kr:10},'burger:kanapka':{j:'kanapka',z:[80,300],g:130,kr:10},wrap:{z:[150,600],g:300,kr:10},'wrap:hotdog':{j:'hotdog',z:[100,350],g:150,kr:10},baton:{t:1,m:['szt.'],z:[18,100],g:45,kr:5},lizak:{t:1,m:['szt.'],z:[40,130],g:75,kr:5}};
-const R2={'placki:nalesnik':{r:'placki',n:6,j:'nalesniki',m:['szt.'],g:75},'placki:tortilla':{r:'placki',n:6,j:'placki',m:['szt.'],g:60},'parowki:kabanos':{r:'parowki',w:'kielbasa',n:5,j:'kabanos',m:['szt.'],g:20}}; // ten sam rysunek, inna waga i słowa
+const R2={'placki:kotlecik':{r:'placki',n:6,j:'sztuki',m:['szt.'],g:50},'placki:nalesnik':{r:'placki',n:6,j:'nalesniki',m:['szt.'],g:75},'placki:tortilla':{r:'placki',n:6,j:'tortilla',m:['szt.'],g:60},'parowki:kabanos':{r:'parowki',w:'kielbasa',n:5,j:'kabanos',m:['szt.'],g:20}}; // ten sam rysunek, inna waga i słowa
 /* kupki: [ile sztuk na rysunku, gramy jednej, słowa, gramy jednej garści albo talerza, gdy sztuk nikt nie liczy] */
 const KU={migdal:[36,2,'garsc',30],orzech:[36,2,'garsc',30],pestka:[48,1.25,'garsc',30],rodzynka:[36,2,'garsc',30],borowka:[36,4,'garsc',50],groszek:[36,6,'garsc',50],chips:[26,2.5,'garsc',25],popcorn:[36,1.5,'garsc',15],winogrono:[28,7,'sztuki'],wisnia:[36,8,'sztuki'],truskawka:[18,12,'sztuki'],malina:[28,4,'sztuki'],zelek:[28,2.5,'sztuki'],cukierek:[36,10,'sztuki'],oliwka:[36,3,'sztuki'],krewetka:[28,6,'sztuki'],
   pierog:[10,31,'pierog'],ziemniak:[7,62,'ziemniak'],kluska:[14,25,'talerz',350],kulka:[12,30,'sztuki']};
@@ -49,6 +49,7 @@ const T=[
   [/\b(delicje|jezyki|pieguski|oreo|petitk\w*|krakuski|digestive\w*|leibniz|belvita|lebkuchen|shortbread|biscuits?|biscotti|jaffa cakes?|bonitki|stroopwafel\w*|katarzynki|pierniczki|amaretti)\b/,'ciastka'],
   // obce nazwy z bazy sklepowej
   [/\b(peanut|nut|almond|hazelnut|cashew)s? (butter|spread|cream)|\bspread\b/,'lyzka:krem'],[/\b(bars?|batonik\w*|snickers|mars|twix|bounty|kitkat|kit kat|prince polo|princessa|grzeski|pawelek|lion|knoppers)\b/,'baton'],[/\bcookies?\b/,'ciastka'],[/\bice cream/,'lody'],[/\bpretzels?\b/,'ciastka:krakers'],[/\byog\w*rt\w*/,'kubek'],[/\bcheese\b/,'plastry:ser'],[/\b(bread|toast)\b/,'chleb'],[/\bbuns?\b/,'bulka'],[/\b(juice|drink)\b/,'szklanka:sok'],[/\bmilk\b/,'szklanka:mleko'],[/\b(ale|lager|ipa|beer)\b/,'piwo'],
+  [/\bchili (con|sin) carne/,'miska:zupa'],
   // na łyżki: tłuszcze, smarowidła, sosy, proszki
   [/\b(olej|oliwa|oliwy|olive oil)\b/,'lyzka:plyn'],[/\b(miod|syrop|melas\w*|ocet|tabasco)\b(?! (pitn|dwoj|trojn|poltor))|\bmirin|\bsok z (cytryn|limonk)|\bsos\w*\b.*(sojow|rybn|worcest|teriyaki|winegret|vinaigret|ponzu|tamari|ostryg|hoisin|tabasco)/,'lyzka:plyn'],
   [/\bsos\w*\b.*(bolon|spaghet|pomidorow|makaron|neapol|napol|do pizzy|arrab|pieczen|beszam|marinar|curry|tikka|slodko)|\b(passata|przecier)/,'miska:zupa'],
@@ -78,7 +79,7 @@ const T=[
   [/\bmozz?arell\w*|\b(ser|sery|gouda|edam|cheddar|ementaler|maasdamer|camembert|brie|gorgonzol\w*|roquefort)\b/,'plastry:ser'],
   // mięso i ryby
   [/\b(parow\w*|frankfurter\w*|berlink\w*)|\bkielbask\w* wieden/,'parowki'],[/\bkabanos\w*/,'parowki:kabanos'],[/\b(kielbas\w*|kaszank\w*)\b(?!.*(krakow|zywiec|plast|szynk|such|mysliw))/,'parowki:kielbasa'],[/\b(szynk\w*|schab|poledwic\w*|rostbef|filet)\b.*\b(plastr\w*|wedlin\w*|sopock\w*|parmens\w*)/,'plastry:szynka'],[/\bszynk\w*\b.*(pieczon|surow|swiez)/,'stek'],[/\b(szynk\w*|wedlin\w*|salami|baleron|mortadel\w*|slonin\w*|boczek|boczk\w*|bekon|bacon|kielbas\w*|pasztet\w*|metka|salceson|chorizo)\b/,'plastry:szynka'],
-  [/\b(udk\w*|podudz\w*|nog[ai]|skrzyd\w*|udziec|udo|golonk\w*)\b/,'udko'],[/\b(stek\w*|antrykot|rostbef|karkowk\w*|schab\w*|zeberk\w*|kotlet\w*|poledwica wol\w*|sznyc\w*|pieczen\w*)/,'stek'],[/\bpodrob\w*|\bserca|\bzoladk\w*|\bskorka|\bwatrob\w*/,'talerz'],[/\b(piers\w*|filet\w*|kurczak\w*|indyk\w*|poledwic\w*)/,'filet'],
+  [/\bfilet\w*( \w+)? (z|ze) (dorsz|losos|mintaj|morszcz|tilapi|pstrag|makrel|sledz|halibut|sandacz|tunczyk|pang|karp|okoni|ryb|sol[ai]|czarniak|plamiak|miruny|flader|dorad)\w*/,'ryba'],[/\b(udk\w*|podudz\w*|nog[ai]|skrzyd\w*|udziec|udo|golonk\w*)\b/,'udko'],[/\b(stek\w*|antrykot|rostbef|karkowk\w*|schab\w*|zeberk\w*|kotlet\w*|poledwica wol\w*|sznyc\w*|pieczen\w*)/,'stek'],[/\bpodrob\w*|\bserca|\bzoladk\w*|\bskorka|\bwatrob\w*/,'talerz'],[/\b(piers\w*|filet\w*|kurczak\w*|indyk\w*|poledwic\w*)/,'filet'],
   [/\b(losos\w*|dorsz\w*|pstrag\w*|makrel\w*|sledz\w*|karp|tilapi\w*|mintaj\w*|sandacz\w*|halibut\w*|morszczuk\w*|ryba|szprot\w*|sardyn\w*|sielaw\w*|okon|wegorz|tunczyk\w*|szczupak|leszcz|plastuga|turbot|flader|dorada|sola|zebacz|panga)\b/,'ryba'],
   // do picia
   [/\b(piwo|radler|cydr)\b/,'piwo'],[/\b(wodka|whisky|whiskey|rum|gin|tequila|likier|nalewka|brandy|koniak)\b/,'wino:setka'],[/\b(wino|prosecco|szampan)\b/,'wino'],[/\bherbata\b/,'kawa:herbata'],[/\b(cappuccino|latte|kakao|kawa (z mlek|mrozon|latte)\w*)\b/,'kawa:mleko'],[/\b(kawa|espresso|americano)\b/,'kawa'],[/\b(cola|coca|pepsi)\b/,'szklanka:cola'],[/\bwoda\b/,'szklanka:woda'],[/\b(mleko|kefir|maslanka|koktajl\w*|szejk|shake|jogurt pitny)\b/,'szklanka:mleko'],[/\b(sok|soki|nektar|napoj|lemoniada|kompot|smoothie|oranzada|ice tea|ginger ale|tonik)\b/,'szklanka:sok'],
@@ -117,7 +118,7 @@ const G={pasty:'lyzka:krem',dania:'talerz',napoje:'szklanka:sok',orzechy:'kupka:
   kasze:'miska:kasza',straczkowe:'kupka:groszek',warzywa:'miska:salata',tluszcze:'lyzka:plyn',slodycze:'talerz',dodatki:'lyzka:plyn',sosy:'lyzka:krem',odzywki:'miarka'};
 let POC=null;const zwykla=f=>{POC=POC||new Map(BASE.map(x=>[x.name,x.g]));return POC.get(f.name)||(f.n||f.src==='online'?typG(f):regula(f.name,f.kcal).g)}; // porcja z bazy, nie ostatnia porcja osoby
 const czesc=(typ,g,n)=>typ/Math.min(n,Math.max(1,Math.round(typ/g))); // waga części taka, żeby zwykła porcja była równą liczbą części
-const naSztuki=(typ,m)=>{const q=typ/m,n=Math.round(q);return n&&Math.abs(q/n-1)<(n<2?.27:.15)?typ/n:m}; // „1 kromka”, a nie „1¼ kromki”, gdy miara z tabel różni się trochę od zwykłej porcji
+const naSztuki=(typ,m,t=.27)=>{const q=typ/m,n=Math.round(q);return n&&Math.abs(q/n-1)<(n<2?t:.15)?typ/n:m}; // „1 kromka”, a nie „1¼ kromki”, gdy miara z tabel różni się trochę od zwykłej porcji
 export function kes(f){
   const s=nz(f.name).replace(/\([^)]*\)?/g,' ').trim(),kon=s.search(/ (z|ze|w|we|o|na|bez|do|a la|typu) /),H=kon>0?kon:s.length,U=Object.fromEntries(miary(f)),typ=zwykla(f),kc=f.kcal||0,[gr,gi]=grpAt(f.name);
   let id='',bi=1e9;for(const[re,x]of T){const m=re.exec(s);if(m&&m.index<H&&m.index<bi){bi=m.index;id=x;if(!bi)break}}
@@ -126,13 +127,13 @@ export function kes(f){
   if(/^(kawa|kubek|miska:zupa|szklanka)/.test(id)&&kc>300)id='lyzka:proszek'; // proszek, z którego napój dopiero powstanie
   if(id==='miarka'&&kc<200)id='szklanka:mleko'; // gotowy napój białkowy
   if(id==='ciastka:krakers'&&kc<300)id='frytki'; // paluszki, ale rybne
-  if(kc>850&&!/^(lyzka|kostka)/.test(id)||kc>850&&id==='lyzka:proszek')id='lyzka:plyn'; // „Kujawski z bazylią” to olej, nie zioła
+  if(kc>850&&!/^(lyzka|kostka|plastry)/.test(id)||kc>850&&id==='lyzka:proszek')id='lyzka:plyn'; // „Kujawski z bazylią” to olej, nie zioła
   if(id==='lyzka:krem'&&typ>=100)id='miska:zupa'; // sos do makaronu to talerz sosu, nie dziesięć łyżek
   if(R2[id]){const x=R2[id],m=U['szt.'];return wynik(x.r,x.w||'',m?naSztuki(typ,m):czesc(typ,x.g,x.n),x.j)}
   const[r,w='']=id.split(':');
   if(r==='kupka'){const[n,g,j,l]=KU[w],m=U['szt.'];return{...wynik(r,w,l?g:czesc(typ,m&&m<90?m:g,n),j),l:l||0}}
   if(r==='frytki')return{...wynik(r,w,czesc(typ,10,20),/fr[iy]t|fries|pommes/.test(s)?'frytki':'paluszki'),l:150};
-  if(r==='lyzka'){const l=U['łyżka'],c=U['łyżeczka'],mala=c&&(!l||typ<l*.9);return wynik(r,w,mala?c:l||czesc(typ,15,5),mala?'lyzeczka':'lyzka')}
+  if(r==='lyzka'){const l=U['łyżka'],c=U['łyżeczka'],mala=c&&(!l||typ<l*.9);return wynik(r,w,mala?naSztuki(typ,c,.15):l?naSztuki(typ,l,.15):czesc(typ,15,5),mala?'lyzeczka':'lyzka')}
   const c=R[id]||R[r],mg=(c.m||[]).map(k=>U[k]).find(x=>x);
   if(!c.kr)return{...wynik(r,w,c.st?c.g:mg?naSztuki(typ,mg):czesc(typ,c.g,c.n),c.j||r),z:c.ca?c.n:0};
   const wz=c.z&&typ>=c.z[0]&&typ<=c.z[1];let g=c.t&&wz||mg&&Math.abs(typ/mg-1)<.09?typ:mg||(wz?typ:c.g),j=c.j||r;

@@ -1,7 +1,8 @@
 /* Czyta tekst ze zdjęcia paragonu w całości w telefonie: zdjęcie nigdzie nie jest wysyłane ani zapisywane.
    Modele PaddleOCR (Apache 2.0) działają przez onnxruntime-web (MIT) w osobnym wątku (paragon-watek.js).
    Pliki (ok. 25 MB, mniej po kompresji) pobierają się przy pierwszym zdjęciu, potem są w pamięci i czytnik działa bez internetu.
-   czytajZdjecie(plik, postep) oddaje tekst linia po linii, taki sam jak wklejony, do sprawdz(tekst). */
+   czytajZdjecie(plik, postep) oddaje tekst linia po linii, taki sam jak wklejony, do sprawdz(tekst).
+   uklad(kawałki) może oddać własny tekst, gdy to nie paragon (zrzut z core/paragon.js: lista zamówienia). */
 const PV='m1',VP=new URL('../../vendor/paragon/',import.meta.url).href,url=n=>VP+n+'?v='+PV; // zmień PV po podmianie plików w vendor/paragon
 const PLIKI={ort:url('ort.wasm.min.mjs'),mjs:url('ort-wasm-simd-threaded.mjs'),wasm:[url('ort-wasm-simd-threaded.wasm'),14848852],linie:[url('linie.onnx'),1780590],litery:[url('litery.onnx'),8066518]};
 export const MB=25;
@@ -12,7 +13,7 @@ function pytaj(o,q,dane){return new Promise((tak,nie)=>{const id=++nr;o.cz.set(i
 let slucha=null;
 export function przygotuj(maks=16384){ // maks: limit pamięci czytnika w stronach po 64 KB (16384 = 1 GB)
   if(wt)return wt.gotowy;
-  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.37.0',import.meta.url),{type:'module'}),cz:new Map};
+  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.38.0',import.meta.url),{type:'module'}),cz:new Map};
   o.w.onmessage=({data:d})=>{if(d.ile!=null)return slucha&&slucha(d.ile,d.z);const c=o.cz.get(d.id);o.cz.delete(d.id);if(c)d.ok?c.tak(d):c.nie(new Error(d.blad))};
   o.w.onerror=e=>{if(wt===o)zamknij(new Error(e.message||'wątek'))};
   o.gotowy=Promise.all([fetch(url('litery.txt')).then(r=>{if(!r.ok)throw new Error('litery '+r.status);return r.text()}),pytaj(o,{typ:'start',pliki:PLIKI,maks})])
@@ -77,7 +78,7 @@ function wiersze(l){ // kawałki tej samej linii paragonu w jeden wiersz, z popr
     const o=out[out.length-1];if(o&&r.yy-o.y<H*.45){o.y=(o.y*o.r.length+r.yy)/(o.r.length+1);o.r.push(r)}else out.push({y:r.yy,r:[r]})}
   return out.map(o=>o.r.sort((p,q)=>p.x-q.x).map(r=>r.t).join(' ')).join('\n');
 }
-export async function czytajZdjecie(plik,postep,maks){const l=await kawalki(plik,postep,maks);return l.length?wiersze(l):''}
+export async function czytajZdjecie(plik,postep,maks,uklad){const l=await kawalki(plik,postep,maks);return l.length?uklad&&uklad(l)||wiersze(l):''}
 /* Kawałki tekstu z położeniem na zdjęciu: [{t, x, y, w, h, kat, p, inne: drugi odczyt}] (środek, szerokość wzdłuż tekstu, wysokość, kąt). Tabela z etykiety ma kolumny, więc sam tekst linia po linii nie wystarcza.
    dalej(l, W, H) po przeczytaniu całości może oddać wycinek (ułamki zdjęcia), wtedy czytam jeszcze raz sam wycinek, z bliska.
    widok(l) wskazuje na koniec prostokąt {x, y, w, h, kat}: jego wycinek trafia do l.widok (płótno), żeby pokazać tabelę obok odczytanych liczb.

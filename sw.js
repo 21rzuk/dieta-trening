@@ -9,7 +9,7 @@ const FONTS = ['anton-latin-400', 'anton-latin-ext-400',
   ...[600, 700].flatMap(w => ['barlow-condensed-latin-' + w, 'barlow-condensed-latin-ext-' + w])].map(f => 'fonts/' + f + '-normal.woff2');
 // kod aplikacji w modułach ES; numer wersji w adresie (ten sam co VER i ?v= w importach, zmienia go tools/wersja.js),
 // więc po aktualizacji strona nigdy nie składa nowych plików ze starymi
-const V = '1.37.0';
+const V = '1.38.0';
 const MODS = ['ui/app.js', 'ui/albumy.js', 'ui/trening.js', 'ui/klocki.js', 'ui/okladki.js', 'ui/tasma.js', 'core/plyty.js', 'core/util.js', 'core/state.js', 'core/jezyk.js', 'core/foods.js', 'core/miary.js', 'core/kesy.js', 'core/podstawowe.js', 'core/dania.js', 'core/trening.js', 'core/sedzia.js', 'core/ai.js', 'core/cele.js', 'core/paragon.js', 'core/paragon-nazwy.js', 'core/etykieta.js', 'core/nowosci.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/cwiczenia-en.js', 'core/historia.js', 'core/lodowka.js', 'core/zakupy.js', 'core/cwiczenia.js', 'core/podaj.js', 'core/qr.js', 'core/stol.js', 'ui/pas.js', 'ui/kesy.js', 'ui/kesy-rys.js', 'ui/przesun.js', 'ui/sedzia.js', 'ui/sedzia-wyglad.js', 'platform/store.js', 'platform/paragon-zdjecie.js', 'platform/poza.js', 'platform/paragon-watek.js'];
 const REST = ['manifest.webmanifest', 'polityka.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm', ...FONTS];

@@ -57,21 +57,83 @@ const FRAZY=[
   [/\bser(ek)?\s*[wli](iej\w*)?\b(?=\s|$)/,'serek wiejski'],
   [/\bjog\w*\s+p(it\w*)?\s+/,'jogurt pitny '],
   [/\bnap\w*\s+ener\w*/,'napoj energetyczny'],
-  [/\bjaja\s+sciol\w*.*/,'jajko'],
-  [/\bpom\w*\s+cherr\w*.*/,'pomidory koktajlowe'],
+  [/^(bio\s+|wm\s+)*jaj(a|ka)\b(?!.*(przep|czek|niesp|kinder)).*/,'jajko'],
+  [/\bpom\w*\s+(cherr|kokt?\b|koktaj|daktyl|galaz|gal\b)\w*.*/,'pomidory koktajlowe'],
+  [/\bpom\w*\s+mal\w*.*/,'pomidor malinowy'],
+  [/\bziem\w*\s+sl\w*(\s+bat\w*)?|^bat[ae]t\w*/,'bataty'],
+  [/^(filet\s+|mies\w*\s+z\s+)?ud(o|a|ka|ko|ziec)\w*\s+(z\s+)?ku\w*/,'udko z kurczaka'],
+  [/\bcam\w*\b(?=.*\b(turek|sos|zur|natur|mle))|\bcamem\w*/,'camembert'],
+  [/\bwoda\s+(.*\s)?(n\s?gaz|niegaz|zrodl|zr)\w*.*/,'woda niegazowana'],
+  [/\bwoda\s+(.*\s)?m?\s?gaz\w*.*/,'woda gazowana'],
+  [/\bwoda\s+min\w*.*/,'woda mineralna'],
+  [/\bnap\w*\s+gaz\w*/,'napoj gazowany'],
+  [/\b(b|bez)\s?(\/\s?)?lak\w*|\bb\/?la?\b/,'bez laktozy'],
+  [/\bmle\w*\s+dol\w*/,'mleczna dolina'],
+  [/\bmroz\w*\s+kra?(in\w*)?\b/,'mrozone mrozna kraina'],
+  [/\bna(s|sz|sza)?\s+spiz\w*/,'nasza spizarnia'],
+  [/\bgo\s?act\w*/,'go active'],
+  [/\bgus(to)?\s?bel?\w*|\bgb\b/,'gustobello'],
+  [/\bplon\w*\s+nat\w*/,'plony natury'],
+  [/\bnic nac\w*/,'nic nacs'],
+  [/^(gum\w*\s+(do\s+)?(zuc\w*\s+)?)?(orbit|airwa\w*|winterfresh|wintefresh|mentos gum|orb)\b.*/,'guma do zucia'],
+  [/^gum[ay]?\s+(do\s+)?zuc\w*.*/,'guma do zucia'],
+  [/^(piwo?\s+)?(lech|tyskie|zywiec|zywie|perla|per|carlsberg|heineken|okocim|okoci|zubr|harnas|kustosz|namyslow|paulaner|desperados|somersby|redds|warka|amber|kasztelan|ksiazece|lomza|miloslaw|corona|budweiser|stella)\b(?!.*(wod|zdroj|zd\b|\bzr))/,'piwo $2'],
+  [/^(piwo?\b.*)(\b0[.,]?0?\s?%|\b0[.,]0\b|\bbz?w\b|\bbb?z\b|bezalk\w*|\bper\s?0\b).*/,'piwo bezalkoholowe'],
+  [/^piwo\b(?!\s+bezalk).*/,'piwo'],
+  [/^(wodka|soplica|sopli)\b.*/,'wodka'],
+  [/^ser\s+(?=(mozz|moz\b|ricot|mascar|parmez|pecor|halloum|camem|cam\b|brie|burrat))/,''],
+  [/^papr\w*\s+(slod\w*\s+)?zolt\w*(?!.*(miel|kamis|kons|prym)).*/,'papryka zolta'],
+  [/^papr\w*\s+(slod\w*\s+)?ziel\w*(?!.*(miel|kamis|kons|prym)).*/,'papryka zielona'],
+  [/^papr\w*\s+(slod\w*\s+)?(czer|szp|pomar|ram|luz|kg)\w*(?!.*(miel|kamis|kons|prym)).*/,'papryka czerwona'],
+  [/^(przyp\w*|przy|prz)\s+(?=(papr|cyn|czos|maje|bazy|imb|kurk|oreg|tym|piep|gozd|lisc|kmin))/,''],
+  [/^(?!.*(mlek|latte|napoj|ice|rozp|lod))(\w+\s+){0,2}kawa\b.*(miel|ziarn|mie\b|tchi|jacobs|lavaz).*/,'kawa czarna'],
+  [/\bser(ek)?\s+masc\w*/,'mascarpone'],
+  [/^donut\w*/,'paczek'],
+  [/^paczek\b.*/,'paczek'],
+  [/^(desper\w*|redds?)\b.*/,'piwo'],
+  [/^(woda\s+)?(polaris|zywiec|cisowian\w*|muszyn\w*|naleczow\w*|kropla|primavera|saguaro)\b.*\b(n\s?gaz|ngaz|niegaz)\w*.*/,'woda niegazowana'],
+  [/^bk\s+/,'lody '],
+  [/\bow(o|oc)\s+(?=les)/,'owoce '],[/^kru\s+/,''],
+  [/\bsyr(op)?\b/,'syrop'],
+  [/\bw\s+c(i|z)\w*\s+czek\w*/,'w czekoladzie'],
+  [/^zurawina\s+do\b.*/,'sos zurawinowy'],
+  [/\bkon(s|serw\w*)?\s+pol\w*/,'w syropie'],
+  [/^\w?schi?l?acciat\w*/,'focaccia'],
+  [/\bkmin\w*\s+rzym\w*.*/,'kumin'],
+  [/\bhazelnut\w*/,'orzechami laskowymi'],
+  [/^sol\s+(mor|kam|kuch|jod|warz|hima)\w*.*/,'sol'],
+  [/^(mix|miks)\s+salat?\b.*/,'mix salat'],
+  [/\bmr\s+kraina\b/,'mrozona mrozna kraina'],
+  [/^filet\s+kur\w*\s+me\b.*/,'piers z kurczaka surowa'],
+  [/^(serca?|serduszk\w*)\s+(z\s+)?k\w*.*/,'serca drobiowe'],
+  [/^nap\b/,'napoj'],
+  [/\bmieso\s+miel\w*\s+(z\s+)?(sz\w*|szynk\w*)/,'mieso mielone z szynki'],
+  [/\bsniet?m?\b/,'smietankowy'],
+  [/\bcukier\s+krysz\w*.*/,'cukier bialy'],
+  [/\b(serek|ser)\s+al(mett?e?|me|met)\b/,'serek almette'],
+  [/\bsere\s+al\w*/,'serek almette'],
   [/\bjabl\w* (gala|ligol|golden|jonagol\w*|szampion|champion|lobo|gloster|idared)\b.*/,'jablko'],
   [/\bhp\b/,'high protein']];
 const SKROTY={bat:'baton',ener:'energetyczny',orz:'orzechy',makad:'makadamia',wysokobia:'wysokobialkowy',wysokobialk:'wysokobialkowy',polt:'poltlusty',poltl:'poltlusty',
   nat:'naturalny',natu:'naturalny',natur:'naturalny',wan:'wanilia',stra:'stracciatella',stracc:'stracciatella',nies:'niesolone',praz:'prazone',lusk:'luskane',smiet:'smietana',paro:'parowki',krok:'krokiety',piecz:'pieczarki',
   bocz:'boczek',wedz:'wedzony',pekin:'pekinska',mak:'makaron',pom:'pomidory',tlocz:'tloczony',ziel:'zielone',kisz:'kiszone',amer:'amerykanska',pelnoziar:'pelnoziarnisty',owoc:'owocowy',miel:'mielona',
   daw:'dawtona',sl:'slodki',mroz:'mrozone',wol:'wolowe',wp:'wieprzowe',wiep:'wieprzowe',wieprz:'wieprzowe',jaja:'jajko',jajka:'jajko',grapefruit:'grejpfrut',banany:'banan',pomidorki:'pomidory',
+  // częste ucięcia z publicznych paragonów (22 gru 2026)
+  pud:'pudding',budy:'budyn',bud:'budyn',piw:'piwo',ows:'owsiane',ogk:'ogorki',og:'ogorki',ogo:'ogorki',chl:'chleb',chle:'chleb',bul:'bulka',bulk:'bulka',her:'herbata',herb:'herbata',kiel:'kielbasa',par:'parowki',parow:'parowki',
+  szyn:'szynka',szynk:'szynka',konc:'koncentrat',przyp:'przyprawa',przypr:'przyprawa',przy:'przyprawa',prz:'przyprawa',majer:'majeranek',majera:'majeranek',mozz:'mozzarella',moz:'mozzarella',mig:'migdaly',zur:'zurawina',jag:'jagoda',brz:'brzoskwinia',
+  brzosk:'brzoskwinia',man:'mango',mar:'marakuja',tru:'truskawka',trus:'truskawka',trusk:'truskawka',wis:'wisnia',mal:'malina',kar:'karmel',karm:'karmel',cze:'czekolada',czeko:'czekolada',kaban:'kabanosy',poledw:'poledwica',poled:'poledwica',
+  psz:'pszenny',pszen:'pszenny',zyt:'zytni',kap:'kapusta',kapus:'kapusta',crois:'croissant',cias:'ciastka',ciast:'ciastka',czos:'czosnek',winogr:'winogrona',grapef:'grejpfrut',grejp:'grejpfrut',gru:'gruszka',grusz:'gruszka',warz:'warzywa',owoc:'owocowy',
+  makar:'makaron',makr:'makaron',spag:'spaghetti',ket:'ketchup',ketch:'ketchup',maj:'majonez',smiet:'smietana',oliw:'oliwa',ole:'olej',sled:'sledz',sledzie:'sledz',losos:'losos',los:'losos',pstr:'pstrag',tuncz:'tunczyk',krew:'krewetki',krewet:'krewetki',
+  gorz:'gorzka',gorzk:'gorzka',mlecz:'mleczna',pomar:'pomarancza',mandar:'mandarynka',cytr:'cytryna',soczew:'soczewica',ciec:'ciecierzyca',ciecierz:'ciecierzyca',fasol:'fasola',kuk:'kukurydziane',kukur:'kukurydza',orzesz:'orzeszki',slon:'slonecznik',
+  zap:'zapiekanka',pasz:'pasztet',paszt:'pasztet',paszte:'pasztet',salat:'salata',gra:'granat',nekt:'nektarynka',zer:'zero',prot:'proteinowy',protein:'proteinowy',pure:'pure',twar:'twarog',plast:'plastry',plas:'plastry',kaw:'kawa',
+  miel:'mielona',ryzb:'ryz',wanilin:'wanilinowy',polbag:'polbagietka',tortil:'tortilla',lod:'lody',czosnkow:'czosnkowy',batonik:'baton',bato:'baton',cr:'cream',milc:'milk',gv:'go vege',kw:'kraina wedlin',mk:'mrozna kraina',ns:'nasza spizarnia',
   sw:'swiezy',jog:'jogurt',czek:'czekolada',kurcz:'kurczaka',kurc:'kurczaka',ku:'kurczaka',zytn:'zytni',gorsk:'gorskie'};
 // marki i dopiski, których nie ma w nazwach w bazie: usuwane, gdy zostaje choć jedno inne słowo
-const MARKI=new Set(['oetker','dr','gusep','tao','bakdor','bak','dor','bakador','luk','pus','pet','but','dz','klc','kfav','pilos','premium','mojk','l','sam','flex','zos','lisn','fr','k','m','pi']);
+const MARKI=new Set(['oetker','dr','gusep','tao','bakdor','bak','dor','bakador','luk','pus','pet','but','dz','klc','kfav','pilos','premium','mojk','l','sam','flex','zos','lisn','fr','k','m','pi','pry','prym','kot','wm','sc','mc','bk','bs','hoa','och','xlvf','vf','xl','kfav','kbio','drs','lis','kno','n','p','b','g','c','t','u','r','x','d','e','h','j']);
 // słowa z paragonu, które nic nie mówią o produkcie (spójniki, marki sklepów, odmiany, „świeże”, „luz”)
-const STOP=new Set(['z','w','i','na','do','o','a','s','luz','kg','szt','uht','auch','auchan','alesto','ektos','laciate','kraina','wedlin','extra','ekstra','swiezy','swieza','swieze','myta','myte','myty','szklarniowe','szklarniowy','gruntowe','gruntowy','jadalne','krajowe','krajowy','chiquita','konferencja','klasa']);
+const STOP=new Set(['z','w','i','na','do','o','a','s','luz','kg','szt','uht','auch','auchan','alesto','ektos','laciate','kraina','wedlin','extra','ekstra','swiezy','swieza','swieze','myta','myte','myty','szklarniowe','szklarniowy','gruntowe','gruntowy','jadalne','krajowe','krajowy','chiquita','konferencja','klasa','pol','pols','polski','polska','polskie','krajowa','dojrzale','dojrzaly','wczesne','wczesn','mlody','mloda','mlode','jad','opa','opak','opakowanie','pak','pakg','vac','wac','meg','mega','sztuka','sztuki','peczek','kisc','szk','szkl','szklar','grunt','gruntow','dlu','dlugi','krotk','krot','maxi','torebce','torebka','sloik','puszka','pet','nowy','nowa','xxl','xl','kl','eop','rte','des','deserowe','mix','duzy','duza','duze','maly','mala','male','wielkopolska','packh','lodowa']);
 // słowa z początku nazwy, które nie są produktem: idą na koniec („High Protein jogurt” to jogurt)
-const DOPISEK=new Set(['high','protein','eko','bio','mini','maxi','big','xxl','light','vege','wege','vegan']);
+const DOPISEK=new Set(['high','protein','proteinowy','eko','bio','mini','maxi','big','xxl','light','vege','wege','vegan']);
 // krótkie, ale całe słowa: „mus” to nie „musli”, „ser” to nie „serek”
 const CALE=new Set(['mus','sok','ser','ryz','por','rum','gin','lody','woda','kawa','miod','piwo','wino','olej','maka','kasza','maslo','mleko']);
 // stan, którego nie ma na paragonie, a który zmienia produkt: „Pomidory” to nie „Pomidory suszone”
@@ -82,12 +144,21 @@ const KOLOR=/^(czerwon|zolt|bial|zielon|czarn|fiolet|rozow)/;
 const popraw=s=>s.replace(/^(jab|migda|mas|broku)t(?=[kyo]|\b)/i,'$1ł').replace(/(\s)f[1l](?=\s+pie)/i,'$1fi').replace(/[×✕]/g,'x').replace(/([a-zA-Z]{2})0(?=[a-zA-Z]{2})/g,'$1o').replace(/^Tu(?=a)/,'Tw').replace(/^(Orz)N(?=ak)/,'$1M')
   .replace(/([a-z])a?[tł]y[tł]usk/i,'$1ałyŁusk').replace(/o[.,]5\W?/i,' ');
 export function rozwin(n){
-  let t=nz(rozetnij(popraw(n))).replace(/[.,/](?=\D|$)/g,' ').replace(/\s+/g,' ').trim();for(const[re,na]of FRAZY)t=t.replace(re,na);
+  let t=nz(rozetnij(popraw(n))).replace(/[.,/](?=\D|$)/g,' ').replace(/([a-z])\.(?=\d)/g,'$1 ').replace(/\s+/g,' ').trim();for(const[re,na]of FRAZY)t=t.replace(re,na);
   const w=t.split(' ').map(x=>SKROTY[x]||x),b=w.filter(x=>!MARKI.has(x));
   return(b.some(x=>/[a-z]{3}/.test(x))?b:w).join(' ');
 }
 /* chemia, kosmetyki, karma, prasa: na ekranie sprawdzenia odłożone na bok, nie wyrzucone */
-const NIEJ=/^(work(i|ow)?\b|torb|reklamow|siatk|kaucj|opakow|butelka zwr|puszka kauc|tabl\w* do|kaps\w* do|domestos|ludwik|fairy|lenor|persil|vizir|ariel|rec\w* pap|foli?a?\b|zel (p|do|int)|wklad|pampers|maszynk|bater|patyczk|platki kosm|krem (do |niv|naw)|mleczko (do|czys)|woda (utlen|toal|perf|dest|demin|kol)|karma|kwiat|bukiet|roz[ay] ciet|karta pod|dolad|gazet|czasop|kubek|patelni|garnek|choink|lampk|skarpet|rajstop|wkladki)|\b(plyn|proszek do|coccolino|pap\w* (toal|do p)|papier(?! ryz)|k recznik|recznik|serwetk|zmywak|gabk|gabeczk|scierecz|scierk|szampon|mydl|dezod|antyp|szczotecz|podpask|tampon|pieluch|wacik|golark|zarowk|znicz|swiec[ae]|zapalni|zapalk|papieros|zwirek|whiskas|pedigree|felix|doniczk|dlugopis|zeszyt|prezerw|durex|odswiez|zapach)|chustecz|do (pran|zmyw|naczyn|zeb|rak\b|twarz|ciala|wlos|mycia|szyb|podlog|czysz|kapiel|golen|butow|plukan|higien|wc)/;
+const NIEJ=new RegExp('^('+[
+  // worki, folie, dom
+  'work(i|ow)?','wor','torb','reklamow','siatk','kaucj','opakow','butel\\w* (zwr|kauc|0)','but (plast|zwr)','puszka (kauc|zwr)','kubek','kubekt','patelni','garnek','choink','lampk','folia? (alum|spoz|ochr)','folia? ?alu','wkret','tasm\\w* (pak|mal)','czajnik','baterie','podpalk?a?','naklejk','podkladk','zelazko','benzyna','b ben','on ben','trawa pamp','kwiat','bukiet','roz[ay] ciet','znicz','swiec[ae]\\b','wieszak','skarpet','rajstop','bluz','karta pod','dolad','gazet','czasop','ostrz','wycisk',
+  // chemia
+  'domestos','ludwik','fairy','lenor','persil','vizir','ariel','perwol','lovela','kret\\b','cif\\b','bref','ajax','sidolux','ace\\b','finish','somat','calgon','vanish','woolite','silan','mr magic','tabl\\w* do','kaps(ul\\w*)?\\s+(do|viz|ariel|pran|kolor|uniw)','prosz\\w* (do pran|lovel|ultr|viz|per|kol)','plyn','zel\\s?udroz','zel (p|do|int|nivea|old|isana|palm)','krazki','sasz zapach','wklad','wkl filtr','czyscik','zmywak','gabk','scier','sciecz','mgielk','eden fresh',
+  // higiena, kosmetyki, apteka
+  'rec\\w* (pap|kuch|mill|qu|meg|queen)','recz\\w* (qu|meg|pap)','rek\\w* (nit|lat|jed|jedn|win)','k recz','pampers','dada\\b','maszynk','gol\\w* be','be ?beaut','isana','nivea','ziaja','listerine','pantene','elseve','garnier','rimmel','eveline','colgate','oral b','elmex','prokudent','yope','old spice','rexona','dove','gillette','bella (perf|podp|pant|pan|cot|happy)','perf\\w* podp','always','naturella','tampax','cleanic','bobini','alouette','fusswohl','biotaniqe','neboa','pasta? (elmex|colg|blend|do zeb|sens|prosz)','past\\w* do z','szczot','szamp','patyczk','wykalacz','bater','platki (kosm|be|baw)','krem (do |niv|naw)','lekki krem','mleczko (do|czys)','woda (utlen|toal|perf|dest|demin|kol)','skin ?care','perfumy','edt\\b','edp\\b','viscoplast','strepsils','hirudoid','reparil','apap','ibup','wkladki','poduszk','chust?\\b','chus\\w*','przysm','wax\\b',
+  // zwierzęta, papierosy
+  'karma','purina','gourmet (del|gold|perl|cat)','felix','whiskas','pedigree','sheba','winston\\b','marlboro','camel\\b','chesterf','lm\\b','l&m','pap green','terea','paclan','akryl','maska','maseczk','ceratk','heets','glo\\b','velo\\b','zapaln'].join('|')
+  +')|\\b(plyn (do|cz|cl|sid|lud|len|uniw)|proszek do pr|coccolino|pap\\w* (toal|do p|d p|queen|kuch|higien)|papier(?! ryz)|k recznik|recznik|serwetk|zmywak|gabk|gabeczk|scierecz|scierk|szampon|mydl|dezod|antyp|szczotecz|podpask|tampon|pieluch|wacik|golark|zarowk|znicz|zapalni|zapalk|papieros|zwirek|whiskas|pedigree|felix|doniczk[ai]|dlugop|zeszyt|prezerw|durex|odswiezacz|zapachow|nitryl|lateks|malarsk|pakow[ae]|sam ?rozm|na smieci|balsam|spraye?|tusz do|kosmet|udroz|nitr zos)|chustecz|do (pran|zmyw|naczyn|nacz|zeb|rak\\b|twarz|ciala|wlos|mycia|myc\\b|szyb|podlog|czysz|kapiel|golen|butow|plukan|higien|wc|szafy|spr)|d\\/(czosnku|noz|wc|ciala)');
 export const nieJedzenie=n=>NIEJ.test(nz(rozetnij(n)).replace(/[.\-]/g,' ').replace(/\s+/g,' ').trim());
 /* wielkość jednej sztuki z nazwy, g albo ml: „72g” 72, „0,5l” 500, „3x34g” 34, „1kg” 1000; bez niej 0 */
 export function sztuka(n){
@@ -106,6 +177,7 @@ export function lev(a,b){let p=Array.from({length:b.length+1},(_,j)=>j);
   return p[b.length]}
 const rdz=t=>t.length>=5?t.replace(/(ami|ach|owie|y|i|a|e|o|u)$/,''):t;
 const rdzP=t=>t.length>=4?t.replace(/(owego|owej|owych|owym|owe|owa|ego|emu|ich|ych|ymi|ym|im|ie|ej|ow|ami|ach|om|em|a|u|y|i|e|o)$/,''):t;
+const DRUGI=/^(light|lekk|zero|0%|bezalk|weg|wega|bezcuk|kids|slodz|instant)/; // odmiana, o której paragon by wspomniał
 function zgoda(r,c){ // na ile słowo z paragonu r pasuje do słowa produktu c, 0..1
   if(r===c)return 1;
   if(r.length>=5&&c.length>=5&&rdz(r)===rdz(c))return .97;
@@ -129,12 +201,13 @@ export function indeks(listy){
   for(const[w,p]of T)(by[w[0]]=by[w[0]]||[]).push([w,p,H.get(w)||0]); // [słowo, produkty, ile nazw się od niego zaczyna]
   return{P,by,a:new Float32Array(P.length),b:new Float32Array(P.length)};
 }
+const inne=(a,b)=>Math.abs(a-b)>25&&Math.max(a,b)>1.5*Math.min(a,b); // kalorie z innej półki
 export function dopasuj(n,ix,k=3){ // [{f, s}], najlepsze pierwsze, bez powtórzonych nazw
   const t=rozwin(n),R=slowa(t,1);if(!R.length)return[];
   for(let i=R.length;i>1&&DOPISEK.has(R[0]);i--)R.push(R.shift());
   // główne słowo: pierwsze, od którego zaczyna się dość nazw w bazie („Princes tuńczyk” to tuńczyk)
-  const {P,by,a,b}=ix,ile=R.map(r=>{let s=0;for(const[w,,h]of by[r[0]]||[])if(h&&zgoda(r,w)>=.9)s+=h;return s}),mx=Math.max(...ile),g0=Math.max(0,ile.findIndex((x,i)=>x>=mx*.1&&x>0&&!DOPISEK.has(R[i])));
-  const W=R.map((r,i)=>r.length*(i===g0?1.6:KOLOR.test(r)?.5:1)),sum=W.reduce((x,y)=>x+y,0),ruszone=[],gr=grp(R.join(' '));
+  const {P,by,a,b}=ix,znane=[],ile=R.map((r,z)=>{let s=0;for(const[w,,h]of by[r[0]]||[]){const v=zgoda(r,w);if(v>=.7)znane[z]=1;if(h&&v>=.9)s+=h}return s}),mx=Math.max(...ile),g0=Math.max(0,ile.findIndex((x,i)=>x>=mx*.1&&x>0&&!DOPISEK.has(R[i])));
+  const W=R.map((r,i)=>r.length*(i===g0?1.6:KOLOR.test(r)?.5:znane[i]?1:.4)),sum=W.reduce((x,y)=>x+y,0),ruszone=[],gr=grp(R.join(' '));
   // zgrubnie: suma najlepszych zgodności słów z całej bazy
   R.forEach((r,i)=>{const q=[];
     for(const[w,p]of by[r[0]]||[]){const v=zgoda(r,w);if(v)for(const id of p){if(!b[id])q.push(id);if(b[id]<v)b[id]=v}}
@@ -146,19 +219,48 @@ export function dopasuj(n,ix,k=3){ // [{f, s}], najlepsze pierwsze, bez powtórz
     R.forEach((r,i)=>{let m=0,z=-1;x.g.forEach((w,j)=>{if(!u.has(j)&&w[0]===r[0]){const v=zgoda(r,w);if(v>m){m=v;z=j}}});
       if(z>=0)u.add(z);if(m<.8)for(const w of x.x)if(w[0]===r[0]){const v=.8*zgoda(r,w);if(v>m)m=v}
       s+=m*W[i];if(i===g0){p1=m;obc=z<0}}); // obc: główne słowo tylko w dopisanych polskich słowach
-    if(p1<.6){if(R.length<2||s/sum<.4)continue;s-=.25*W[g0]}
-    const q=x.q??=grp(x.f.name),st=x.g.reduce((m,w,j)=>u.has(j)?m:Math.max(m,STAN.test(w)?.2:STAN2.test(w)?.08:0),0);
-    out.push({f:x.f,s:s/sum-.025*Math.max(0,x.g.length-u.size)+x.pr+(u.has(0)?.03:0)-(gr&&q&&gr!==q?.12:0)-(obc?.05:0)-st})}
+    if(p1<.6){if(R.length<2||s/sum<.4)continue;s=Math.min(s-.25*W[g0],.45*sum)}
+    const q=x.q??=grp(x.f.name),st=x.g.reduce((m,w,j)=>u.has(j)?m:Math.max(m,STAN.test(w)?.2:STAN2.test(w)||DRUGI.test(w)?.08:0),0);
+    out.push({f:x.f,s:s/sum-.025*Math.max(0,x.g.length-u.size)+x.pr+(u.has(0)?.03:0)-(gr&&q&&gr!==q?.12:0)-(obc?.05:0)-st,g:u.has(0),pewny:x.pr>0})}
   out.sort((x,y)=>y.s-x.s);
+  // kalorie, które mocno odstają od podobnych produktów, to zwykle błąd w bazie albo inna rzecz o tej samej nazwie
+  const bl=out.filter(o=>o.g&&o.s>=out[0].s-.2).slice(0,15),kc=bl.map(o=>o.f.kcal).sort((x,y)=>x-y),md=kc[kc.length>>1];
+  if(bl.length>3){for(const o of bl)if(!o.pewny&&inne(o.f.kcal,md))o.s-=.1;out.sort((x,y)=>y.s-x.s)}
+  if(out[0])out[0].spor=out.slice(1,6).some(o=>o.s>=out[0].s-.05&&inne(o.f.kcal,out[0].f.kcal));
   const byl=new Set;return out.filter(o=>{const q=nz(o.f.name.replace(/\([^)]*\)/g,'')).trim();return!byl.has(q)&&byl.add(q)}).slice(0,k);
 }
+
+/* Rzeczy częste na paragonach, a bez zwykłej pozycji w bazie: typowe wartości z etykiet, zaokrąglone. Format jak BASE. */
+const OGOLNE=`Bułka wieloziarnista|285|10|6|46|75
+Bułka z ziarnami|300|11|9|42|80
+Bułka mleczna|310|8.5|7|53|50
+Ciabatta|265|8.5|3.5|49|80
+Ciasto do pizzy|270|7.5|5|48|100
+Erytrytol|0|0|0|0|5
+Lody rożek|290|4|15|35|75
+Lody na patyku|280|3.5|17|28|75
+Kiełbasa śląska|260|15|22|1|100
+Pasta jajeczna|250|10|23|2|40
+Pizza hawajska|215|9.5|7|28|300
+Mix sałat|17|1.5|0.2|1.8|60
+Szynka|115|19|4|1|30
+Ser dojrzewający|360|26|28|0|30
+Czekolada z orzechami laskowymi|560|8|37|47|20
+Drożdżówka|350|7|13|51|90
+Zapiekanka|240|9|9|30|200
+Hot dog z parówką|260|9|14|24|150
+Napój gazowany|35|0|0|8.5|330
+Woda niegazowana|0|0|0|0|250
+Woda gazowana|0|0|0|0|250
+Woda mineralna|0|0|0|0|250`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
 
 /* ---------- ekran sprawdzenia: linie paragonu z propozycjami ---------- */
 export const PEWNE=.8,MOZE=.5; // od PEWNE produkt jest „Rozpoznany” (trafność ok. 97%), od MOZE najlepsza propozycja jest zaznaczona
 const DAN=new Set(DANIA.split('\n').map(l=>nz(l.split('|')[0])));
 export function listy(DB){ // własne, ulubione, kupione i jedzone wygrywają z bazą; na paragonie rzadko jest gotowe danie domowe
   const moje=[...recents(0),...Object.values(S.foods),...favOn(),...Object.values(S.bought).filter(x=>x&&x.name)];
-  return[[moje,.11],[BASE.filter(f=>!DAN.has(nz(f.name))),.06],[BASE.filter(f=>DAN.has(nz(f.name))),-.02],[DB?DB.L:[],0]]}
+  const jest=new Set(BASE.map(f=>nz(f.name)).filter(n=>!DAN.has(n)));
+  return[[moje,.11],[OGOLNE.filter(f=>!jest.has(nz(f.name))),.07],[BASE.filter(f=>!DAN.has(nz(f.name))),.06],[BASE.filter(f=>DAN.has(nz(f.name))),-.02],[DB?DB.L:[],0]]}
 // czytnik zdjęć myli pojedyncze znaki, więc klucz jest zgrubny, a trafienie dopuszcza jedną pomyłkę (dwie w długiej nazwie), ale nie w liczbach
 export const klucz=n=>nz(n).replace(/[^a-z0-9]/g,'').replace(/o/g,'0').replace(/[il]/g,'1');
 const cyfry=n=>(String(n).match(/\d+/g)||[]).join(' ');
@@ -172,7 +274,7 @@ export function sprawdz(tekst,DB,byly=[]){ // [{n, m:[propozycje], c: numer wybr
     const z=pamiec(n),nie=nieJedzenie(n),m=dopasuj(n,ix??=indeks(listy(DB)),3),f=m.map(x=>x.f);
     if(z&&z.f){const i=f.findIndex(x=>nz(x.name)===nz(z.f.name));if(i>=0)f.splice(i,1);f.unshift(z.f);f.length=Math.min(3,f.length);out.push({n,m:f,c:0,sek:'ok'})}
     else if(z&&z.no||nie)out.push({n,m:f,c:-1,sek:'pom'});
-    else{const s=m[0]?m[0].s:0;out.push({n,m:f,c:s>=MOZE?0:null,sek:s>=PEWNE?'ok':'spr'})}}
+    else{const s=m[0]?m[0].s:0;out.push({n,m:f,c:s>=MOZE?0:null,sek:s>=PEWNE&&!m[0].spor?'ok':'spr'})}}
   return out}
 
 /* ---------- kupione ostatnio ----------

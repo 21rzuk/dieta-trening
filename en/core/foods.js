@@ -606,7 +606,7 @@ export function offFood(p){
   const brand=String(Array.isArray(p.brands)?p.brands[0]||'':p.brands||'').split(',')[0].trim();
   return{name:(name+(brand&&!name.toLowerCase().includes(brand.toLowerCase())?' ('+brand+')':'')).slice(0,90),kcal,p:pr,f:ft,c:cb,g:num(p.serving_quantity)||100,code:String(p.code||''),src:'online'};
 }
-export const FORMATS=['ean_13','ean_8','upc_a','upc_e'];
+export const FORMATS=['ean_13','ean_8','upc_a','upc_e','qr_code'];
 
 /* ---------- literówki w szukaniu: działa dopiero, gdy zwykłe szukanie nic nie znajdzie ----------
    near(w, v): czy w to początek słowa v z najwyżej jedną pomyłką (zła, brakująca, zbędna albo przestawiona litera). 2 = całe słowo (do 2 liter końcówki), 1 = sam początek, 0 = nie. */

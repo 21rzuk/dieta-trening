@@ -1,0 +1,30 @@
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'UITests' from project 'Pilot')
+    cd /Users/runner/work/dieta-trening/dieta-trening
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+CodeSign /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'Pilot')
+    cd /Users/runner/work/dieta-trening/dieta-trening
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest
+
+CodeSign /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app (in target 'UITests' from project 'Pilot')
+    cd /Users/runner/work/dieta-trening/dieta-trening
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app
+/tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'Pilot')
+    cd /Users/runner/work/dieta-trening/dieta-trening
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest
+
+Touch /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'Pilot')
+    cd /Users/runner/work/dieta-trening/dieta-trening
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest
+
+** TEST BUILD SUCCEEDED **
+

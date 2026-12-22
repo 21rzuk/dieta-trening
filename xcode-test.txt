@@ -1,0 +1,366 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Pilot.xcodeproj -scheme Pilot -destination id=8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F -derivedDataPath /tmp/dd
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+2026-12-22 09:47:16.906423+0000 UITests-Runner[10463:34996] [Default] Running tests...
+objc[10463]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109204310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108590398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-22 09:47:26.826.
+Test Suite 'UITests.xctest' started at 2026-12-22 09:47:26.826.
+Test Suite 'Pilot' started at 2026-12-22 09:47:26.827.
+Test Case '-[UITests.Pilot testPilot]' started.
+    t =     0.00s Start Test at 2026-12-22 09:47:26.828
+    t =     1.19s Set Up
+    t =     1.20s Open pl.szlif.test.Host
+    t =     1.20s     Launch pl.szlif.test.Host
+2026-12-22 09:47:31.524 xcodebuild[6648:24112] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-22 09:47:31.524 xcodebuild[6648:24112] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    11.37s         Setting up automation session
+    t =    12.48s         Wait for pl.szlif.test.Host to idle
+    t =    18.02s Waiting 1.5s for Any (First Match) to exist
+    t =    19.06s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.07s         Checking existence of `Any (First Match)`
+    t =    19.22s         Capturing element debug description
+    t =    19.53s     Checking existence of `Any (First Match)`
+    t =    19.59s Collecting debug information to assist test failure triage
+    t =    19.59s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =    19.68s Waiting 1.5s for Any (First Match) to exist
+    t =    20.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.74s         Checking existence of `Any (First Match)`
+    t =    20.94s         Capturing element debug description
+    t =    21.19s     Checking existence of `Any (First Match)`
+    t =    21.27s Collecting debug information to assist test failure triage
+    t =    21.27s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =    21.47s Waiting 1.5s for Any (First Match) to exist
+    t =    22.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.49s         Checking existence of `Any (First Match)`
+    t =    22.51s         Capturing element debug description
+    t =    22.97s     Checking existence of `Any (First Match)`
+    t =    23.00s Collecting debug information to assist test failure triage
+    t =    23.00s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =    23.04s Waiting 1.5s for Any (First Match) to exist
+    t =    24.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.08s         Checking existence of `Any (First Match)`
+    t =    24.19s         Capturing element debug description
+    t =    24.55s     Checking existence of `Any (First Match)`
+    t =    24.63s Collecting debug information to assist test failure triage
+    t =    24.63s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =    24.71s Waiting 1.5s for Any (First Match) to exist
+    t =    25.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.72s         Checking existence of `Any (First Match)`
+    t =    25.78s         Capturing element debug description
+    t =    26.22s     Checking existence of `Any (First Match)`
+    t =    26.26s Collecting debug information to assist test failure triage
+    t =    26.26s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =    26.29s Waiting 1.5s for Any (First Match) to exist
+    t =    27.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    27.34s         Checking existence of `Any (First Match)`
+    t =    27.42s         Capturing element debug description
+    t =    27.80s     Checking existence of `Any (First Match)`
+    t =    27.88s Collecting debug information to assist test failure triage
+    t =    27.88s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =    45.53s Type 'Budyn' into Target Application 'pl.szlif.test.Host'
+    t =    45.53s     Wait for pl.szlif.test.Host to idle
+    t =    45.54s     Find the Target Application 'pl.szlif.test.Host'
+    t =    48.46s     Check for interrupting elements affecting "Host" Application
+    t =    50.08s     Synthesize event
+    t =    50.65s     Wait for pl.szlif.test.Host to idle
+    t =    52.91s Type '100' into Target Application 'pl.szlif.test.Host'
+    t =    52.91s     Wait for pl.szlif.test.Host to idle
+    t =    52.99s     Find the Target Application 'pl.szlif.test.Host'
+    t =    53.64s     Check for interrupting elements affecting "Host" Application
+    t =    53.97s     Synthesize event
+    t =    54.85s     Wait for pl.szlif.test.Host to idle
+    t =    61.15s Type '5' into Target Application 'pl.szlif.test.Host'
+    t =    61.19s     Wait for pl.szlif.test.Host to idle
+    t =    61.24s     Find the Target Application 'pl.szlif.test.Host'
+    t =    61.37s     Check for interrupting elements affecting "Host" Application
+    t =    61.46s     Synthesize event
+    t =    61.73s     Wait for pl.szlif.test.Host to idle
+    t =    63.45s Type '2' into Target Application 'pl.szlif.test.Host'
+    t =    63.45s     Wait for pl.szlif.test.Host to idle
+    t =    63.45s     Find the Target Application 'pl.szlif.test.Host'
+    t =    63.60s     Check for interrupting elements affecting "Host" Application
+    t =    63.71s     Synthesize event
+    t =    64.01s     Wait for pl.szlif.test.Host to idle
+    t =    65.56s Type '12' into Target Application 'pl.szlif.test.Host'
+    t =    65.56s     Wait for pl.szlif.test.Host to idle
+    t =    65.57s     Find the Target Application 'pl.szlif.test.Host'
+    t =    65.81s     Check for interrupting elements affecting "Host" Application
+    t =    65.95s     Synthesize event
+    t =    66.60s     Wait for pl.szlif.test.Host to idle
+    t =   175.79s Type 'Papier toaletowy' into Target Application 'pl.szlif.test.Host'
+    t =   175.80s     Wait for pl.szlif.test.Host to idle
+    t =   175.87s     Find the Target Application 'pl.szlif.test.Host'
+    t =   176.13s     Check for interrupting elements affecting "Host" Application
+    t =   176.78s     Synthesize event
+    t =   177.37s     Wait for pl.szlif.test.Host to idle
+    t =   180.06s Type 'Cebula
+' into Target Application 'pl.szlif.test.Host'
+    t =   180.06s     Wait for pl.szlif.test.Host to idle
+    t =   180.07s     Find the Target Application 'pl.szlif.test.Host'
+    t =   180.14s     Check for interrupting elements affecting "Host" Application
+    t =   180.24s     Synthesize event
+    t =   180.71s     Wait for pl.szlif.test.Host to idle
+    t =   450.77s Waiting 1.5s for Any (First Match) to exist
+    t =   451.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   451.88s         Checking existence of `Any (First Match)`
+    t =   452.29s         Capturing element debug description
+    t =   452.29s     Checking existence of `Any (First Match)`
+    t =   452.38s Collecting debug information to assist test failure triage
+    t =   452.38s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =   452.66s Waiting 1.5s for Any (First Match) to exist
+    t =   453.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   453.72s         Checking existence of `Any (First Match)`
+    t =   454.03s         Capturing element debug description
+    t =   454.17s     Checking existence of `Any (First Match)`
+    t =   454.23s Collecting debug information to assist test failure triage
+    t =   454.23s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =   454.37s Waiting 1.5s for Any (First Match) to exist
+    t =   455.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   455.44s         Checking existence of `Any (First Match)`
+    t =   455.52s         Capturing element debug description
+    t =   455.88s     Checking existence of `Any (First Match)`
+    t =   455.96s Collecting debug information to assist test failure triage
+    t =   455.96s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =   456.08s Waiting 1.5s for Any (First Match) to exist
+    t =   457.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   457.13s         Checking existence of `Any (First Match)`
+    t =   457.22s         Capturing element debug description
+    t =   457.59s     Checking existence of `Any (First Match)`
+    t =   457.69s Collecting debug information to assist test failure triage
+    t =   457.69s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =   457.79s Waiting 1.5s for Any (First Match) to exist
+    t =   458.81s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   458.81s         Checking existence of `Any (First Match)`
+    t =   458.91s         Capturing element debug description
+    t =   459.30s     Checking existence of `Any (First Match)`
+    t =   459.37s Collecting debug information to assist test failure triage
+    t =   459.37s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =   459.46s Waiting 1.5s for Any (First Match) to exist
+    t =   460.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   460.49s         Checking existence of `Any (First Match)`
+    t =   460.55s         Capturing element debug description
+    t =   460.97s     Checking existence of `Any (First Match)`
+    t =   461.02s Collecting debug information to assist test failure triage
+    t =   461.02s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =   474.81s Type 'push: lawa 4x6, oh...' into Target Application 'pl.szlif.test.Host'
+    t =   474.81s     Wait for pl.szlif.test.Host to idle
+    t =   474.82s     Find the Target Application 'pl.szlif.test.Host'
+    t =   474.96s     Check for interrupting elements affecting "Host" Application
+    t =   475.12s     Synthesize event
+    t =   476.10s     Wait for pl.szlif.test.Host to idle
+    t =   494.20s Waiting 1.5s for Any (First Match) to exist
+    t =   495.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   495.24s         Checking existence of `Any (First Match)`
+    t =   495.51s Find the Any (First Match)
+    t =   497.82s Waiting 1.5s for Any (First Match) to exist
+    t =   498.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   498.87s         Checking existence of `Any (First Match)`
+    t =   498.98s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   498.99s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   499.01s         Capturing element debug description
+    t =   499.33s     Checking existence of `Any (First Match)`
+    t =   499.43s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   499.43s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   499.44s Collecting debug information to assist test failure triage
+    t =   499.44s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =   700.39s Waiting 1.5s for Any (First Match) to exist
+    t =   701.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   701.51s         Checking existence of `Any (First Match)`
+    t =   701.98s         Capturing element debug description
+    t =   701.98s     Checking existence of `Any (First Match)`
+    t =   702.07s Collecting debug information to assist test failure triage
+    t =   702.08s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =   702.32s Waiting 1.5s for Any (First Match) to exist
+    t =   703.35s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   703.35s         Checking existence of `Any (First Match)`
+    t =   703.65s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   703.65s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   703.68s         Capturing element debug description
+    t =   703.82s     Checking existence of `Any (First Match)`
+    t =   703.93s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   703.93s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   703.94s Collecting debug information to assist test failure triage
+    t =   703.94s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =   704.10s Waiting 1.5s for Any (First Match) to exist
+    t =   705.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   705.14s         Checking existence of `Any (First Match)`
+    t =   705.27s         Capturing element debug description
+    t =   705.60s     Checking existence of `Any (First Match)`
+    t =   705.70s Collecting debug information to assist test failure triage
+    t =   705.70s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =   705.86s Waiting 1.5s for Any (First Match) to exist
+    t =   706.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   706.89s         Checking existence of `Any (First Match)`
+    t =   706.97s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   706.97s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   706.98s         Capturing element debug description
+    t =   707.37s     Checking existence of `Any (First Match)`
+    t =   707.44s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   707.44s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   707.45s Collecting debug information to assist test failure triage
+    t =   707.45s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =   707.54s Waiting 1.5s for Any (First Match) to exist
+    t =   708.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   708.60s         Checking existence of `Any (First Match)`
+    t =   708.68s         Capturing element debug description
+    t =   709.05s     Checking existence of `Any (First Match)`
+    t =   709.14s Collecting debug information to assist test failure triage
+    t =   709.14s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =   709.25s Waiting 1.5s for Any (First Match) to exist
+    t =   710.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   710.28s         Checking existence of `Any (First Match)`
+    t =   710.40s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   710.40s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   710.41s         Capturing element debug description
+    t =   710.75s     Checking existence of `Any (First Match)`
+    t =   710.84s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   710.85s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   710.85s Collecting debug information to assist test failure triage
+    t =   710.86s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =   723.85s Type 'push: lawa 4x6, oh...' into Target Application 'pl.szlif.test.Host'
+    t =   723.85s     Wait for pl.szlif.test.Host to idle
+    t =   723.86s     Find the Target Application 'pl.szlif.test.Host'
+    t =   724.01s     Check for interrupting elements affecting "Host" Application
+    t =   724.17s     Synthesize event
+    t =   725.06s     Wait for pl.szlif.test.Host to idle
+    t =   739.68s Type ', dipy 3x10' into Target Application 'pl.szlif.test.Host'
+    t =   739.68s     Wait for pl.szlif.test.Host to idle
+    t =   739.69s     Find the Target Application 'pl.szlif.test.Host'
+    t =   739.80s     Check for interrupting elements affecting "Host" Application
+    t =   739.86s     Synthesize event
+    t =   740.34s     Wait for pl.szlif.test.Host to idle
+    t =   756.30s Waiting 1.5s for Any (First Match) to exist
+    t =   757.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   757.38s         Checking existence of `Any (First Match)`
+    t =   758.11s         Capturing element debug description
+    t =   758.11s     Checking existence of `Any (First Match)`
+    t =   758.49s Find the Any (First Match)
+    t =   761.08s Waiting 1.5s for Any (First Match) to exist
+    t =   762.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   762.12s         Checking existence of `Any (First Match)`
+    t =   762.31s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   762.34s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   762.37s         Capturing element debug description
+    t =   762.58s     Checking existence of `Any (First Match)`
+    t =   762.66s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   762.66s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   762.68s Collecting debug information to assist test failure triage
+    t =   762.69s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =   906.60s Waiting 1.5s for Any (First Match) to exist
+    t =   907.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   907.69s         Checking existence of `Any (First Match)`
+    t =   908.16s         Capturing element debug description
+    t =   908.17s     Checking existence of `Any (First Match)`
+    t =   908.43s Collecting debug information to assist test failure triage
+    t =   908.43s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =   908.62s Waiting 1.5s for Any (First Match) to exist
+    t =   909.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   909.68s         Checking existence of `Any (First Match)`
+    t =   910.33s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   910.33s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   910.35s         Capturing element debug description
+    t =   910.36s     Checking existence of `Any (First Match)`
+    t =   910.45s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   910.45s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   910.46s Collecting debug information to assist test failure triage
+    t =   910.46s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =   910.57s Waiting 1.5s for Any (First Match) to exist
+    t =   911.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   911.60s         Checking existence of `Any (First Match)`
+    t =   911.69s         Capturing element debug description
+    t =   912.08s     Checking existence of `Any (First Match)`
+    t =   912.17s Collecting debug information to assist test failure triage
+    t =   912.17s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =   912.27s Waiting 1.5s for Any (First Match) to exist
+    t =   913.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   913.31s         Checking existence of `Any (First Match)`
+    t =   913.39s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   913.39s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   913.40s         Capturing element debug description
+    t =   913.78s     Checking existence of `Any (First Match)`
+    t =   913.83s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   913.84s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   913.84s Collecting debug information to assist test failure triage
+    t =   913.84s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =   913.92s Waiting 1.5s for Any (First Match) to exist
+    t =   914.95s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   914.95s         Checking existence of `Any (First Match)`
+    t =   915.08s         Capturing element debug description
+    t =   915.43s     Checking existence of `Any (First Match)`
+    t =   915.53s Collecting debug information to assist test failure triage
+    t =   915.53s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =   915.64s Waiting 1.5s for Any (First Match) to exist
+    t =   916.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   916.68s         Checking existence of `Any (First Match)`
+    t =   916.82s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   916.82s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   916.83s         Capturing element debug description
+    t =   917.15s     Checking existence of `Any (First Match)`
+    t =   917.24s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   917.24s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =   917.25s Collecting debug information to assist test failure triage
+    t =   917.25s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =  2049.47s Waiting 1.5s for Any (First Match) to exist
+    t =  2050.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  2050.57s         Checking existence of `Any (First Match)`
+    t =  2051.12s         Capturing element debug description
+    t =  2051.12s     Checking existence of `Any (First Match)`
+    t =  2051.27s Collecting debug information to assist test failure triage
+    t =  2051.28s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =  2051.52s Waiting 1.5s for Any (First Match) to exist
+    t =  2052.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  2052.56s         Checking existence of `Any (First Match)`
+    t =  2052.89s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2052.89s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2052.92s         Capturing element debug description
+    t =  2053.03s     Checking existence of `Any (First Match)`
+    t =  2053.07s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2053.08s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2053.09s Collecting debug information to assist test failure triage
+    t =  2053.09s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =  2053.24s Waiting 1.5s for Any (First Match) to exist
+    t =  2054.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  2054.27s         Checking existence of `Any (First Match)`
+    t =  2054.40s         Capturing element debug description
+    t =  2054.75s     Checking existence of `Any (First Match)`
+    t =  2054.86s Collecting debug information to assist test failure triage
+    t =  2054.86s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =  2054.98s Waiting 1.5s for Any (First Match) to exist
+    t =  2056.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  2056.02s         Checking existence of `Any (First Match)`
+    t =  2056.08s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2056.09s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2056.10s         Capturing element debug description
+    t =  2056.49s     Checking existence of `Any (First Match)`
+    t =  2056.58s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2056.58s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2056.60s Collecting debug information to assist test failure triage
+    t =  2056.60s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =  2056.69s Waiting 1.5s for Any (First Match) to exist
+    t =  2057.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  2057.74s         Checking existence of `Any (First Match)`
+    t =  2057.86s         Capturing element debug description
+    t =  2058.20s     Checking existence of `Any (First Match)`
+    t =  2058.29s Collecting debug information to assist test failure triage
+    t =  2058.29s     Requesting snapshot of accessibility hierarchy for app with pid 11160
+    t =  2058.39s Waiting 1.5s for Any (First Match) to exist
+    t =  2059.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  2059.47s         Checking existence of `Any (First Match)`
+    t =  2059.56s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2059.56s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2059.58s         Capturing element debug description
+    t =  2059.90s     Checking existence of `Any (First Match)`
+    t =  2059.96s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2059.96s Ignoring failure to get hierarchy for remote element in process 31025 (Error getting main window kAXErrorServerNotFound)
+    t =  2059.98s Collecting debug information to assist test failure triage
+    t =  2059.98s     Requesting snapshot of accessibility hierarchy for app with pid 1390
+    t =  2285.59s Type '135' into Target Application 'pl.szlif.test.Host'
+    t =  2285.60s     Wait for pl.szlif.test.Host to idle
+    t =  2285.62s     Find the Target Application 'pl.szlif.test.Host'
+    t =  2285.73s     Check for interrupting elements affecting "Host" Application
+    t =  2285.87s     Synthesize event
+    t =  2286.16s     Wait for pl.szlif.test.Host to idle

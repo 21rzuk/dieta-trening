@@ -1,0 +1,17 @@
+2219.8 pytania systemu nie ma
+2220.9 serwuję claude/wersja-1260 9a113da
+2291.2 popraw serie: OK | pól 12 z 12, koniec w Wyciskanie sztangi leżąc, seria 1: ciężar | Wyciskanie sztangi leżąc, seria 1: ciężar > Wyciskanie sztangi leżąc, seria 1: powtórzenia > Wyciskanie sztangi leżąc, seria 2: ciężar > Wyciskanie sztangi leżąc, seria 2: powtórzenia > Wyciskanie sztangi leżąc, seria 3: ciężar > Wyciskanie sztangi leżąc, seria 3: powtórzenia > Wiosłowanie sztangą, seria 1: ciężar > Wiosłowanie sztangą, seria 1: powtórzenia > Wiosłowanie sztangą, seria 2: ciężar >
+2296.5 palcem w bok po schowaniu klawiatury: 60 8 60 8 60 7 na 60 8 65 8 60 7
+2332.9 basen: OK | pól 2 z 2, koniec w cmin | cmin > cdist
+2370.0 własny produkt: OK | pól 6 z 6, koniec w fn | fn > fk > fp > ff > fc > fg
+2422.0 cele diety: OK | pól 4 z 4, koniec w sk | sk > sp > sf > sc
+2433.5 edytor planu: ŹLE ∨ martwa w: rd; zasłonięte BODY [[0,1313],[222,874],"DIV.on"] | pól 2 z 7, koniec w BODY | rn > rd
+2438.8 w ramce ["pamięć działa","DIETA",true]
+2442.4 ramka, palec w bok: 180 na 210
+2444.5 ramka, stuknięcie w liczbę {"akt":"g","pole":[240,304],"kl":"pis","v":"210","zap":649,"vh":814,"naEkranie":[136,200],"gora":{"sy":82,"vh":498,"off":82,"t":-22}}
+2446.4 ramka, wpisane {"akt":"g","pole":[240,304],"kl":"pis","v":"135","zap":649,"vh":814,"naEkranie":[136,200],"gora":{"sy":82,"vh":498,"off":82,"t":-22}}
+2451.6 ramka, po ✓ {"akt":"BODY","pole":[0,1653],"kl":"","zap":649,"vh":814,"naEkranie":[60,1713],"gora":{"sy":0,"vh":874,"off":0,"t":60}}
+2455.2 ramka, zapis Dodano: Jajecznica, 135 g COFNIJ
+2459.8 ramka, seria {"akt":"Wyciskanie sztangi leżąc, seria 2: ciężar","pole":[366,414],"kl":"pis","v":"60","zap":794,"vh":814,"naEkranie":[24,72],"gora":{"sy":201,"vh":498,"off":201,"t":-141}}
+2474.6 ramka, strzałki ∨∨∨∧ ["seria 2: powtórzenia 24,72 z 498","seria 3: ciężar -30,18 z 498","seria 3: powtórzenia -30,18 z 498","seria 3: ciężar -30,18 z 498"]
+2489.9 ramka, koniec {"akt":"BODY","pole":[0,1191],"kl":"","zap":794,"vh":814,"naEkranie":[60,1251],"gora":{"sy":0,"vh":874,"off":0,"t":60}}

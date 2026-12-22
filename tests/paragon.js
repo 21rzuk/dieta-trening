@@ -60,7 +60,8 @@ ok(/Zorblax/.test(spr),'nieznana nazwa w „Do sprawdzenia”');
 ok(/Pominięte: 1/i.test(await p.locator('[data-a=parPom]').innerText()),'płyn do naczyń pominięty');
 await shot('61-sprawdz');
 ok(await p.evaluate(()=>{const a=document.querySelector('#parok').getBoundingClientRect();return a.bottom<=innerHeight&&a.top>0}),'przycisk zapisu widoczny bez przewijania');
-// rozwinięcie nie przesuwa wiersza
+// rozwinięcie nie przesuwa wiersza (po tym, jak wiersze wpadną na miejsce)
+await p.waitForTimeout(900);
 const y0=(await p.locator('[data-a=parOpen]').first().boundingBox()).y;await tap('[data-a=parOpen]');await p.waitForTimeout(50);
 ok(Math.abs((await p.locator('[data-a=parOpen]').first().boundingBox()).y-y0)<1&&await p.locator('.prc').count()>=2,'stuknięcie rozwija propozycje, wiersz stoi w miejscu');
 await shot('62-propozycje');await tap('[data-a=parOpen]');

@@ -47,6 +47,7 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem) |
 | `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne) |
 | `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`); `pas.js`: liczba przesuwana palcem w bok (gramy, waga, minuty) |
+| `core/etykieta.js` | Własny produkt ze zdjęcia etykiety: z kawałków tekstu odczytanych przez `platform/paragon-zdjecie.js` wybiera kcal, białko, tłuszcz i węglowodany na 100 g oraz porcję z opakowania. Decyduje najniższa kara: wiersz, kolumna, nagłówek „100 g”, kolejność wierszy i rachunek kalorii z makro. Niepewne liczby są zaznaczone na ekranie. Test: `tests/etykieta.js` |
 | `core/plyty.js`, `ui/albumy.js`, `ui/okladki.js`, `ui/tasma.js` | Treningi jako płyty: tytuły i numery z historii (`plyty.js`), kafle w Historii i okładka z „Graj” (`albumy.js`), rysowanie okładek (`okladki.js`, wczytywane przy pierwszej okładce) i utwór cięty z bitu według serii i powtórzeń (`tasma.js` z `bit11.mp3`, dopiero po „Graj”). Test: `tests/plyty.js` |
 | `polityka.html` | Polityka prywatności (szkic z polami do uzupełnienia), pokazywana w Ustawieniach, w sekcji O aplikacji; ten sam adres posłuży dla App Store |
 | `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
@@ -207,6 +208,7 @@ node tests/uwagi.js light
 node tests/sztuki.js light
 node tests/paragon.js light
 node tests/paragon-zdjecie.js
+node tests/etykieta.js light
 node tests/powitanie.js light
 node tests/zapis.js
 node tests/cele.js

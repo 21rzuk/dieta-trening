@@ -21,20 +21,18 @@ export function przygotuj(maks=16384){ // maks: limit pamięci czytnika w strona
 }
 
 const plotno=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-async function obraz(plik){ // <img> sam obraca zdjęcie zgodnie z zapisem aparatu
-  const u=URL.createObjectURL(plik);
-  try{const i=new Image();i.src=u;await i.decode();
-    const k=Math.min(1,2600/Math.max(i.naturalWidth,i.naturalHeight)),c=plotno(Math.round(i.naturalWidth*k),Math.round(i.naturalHeight*k));
-    const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);return c}
-  finally{URL.revokeObjectURL(u)}
-}
+async function otworz(plik){ // <img> sam obraca zdjęcie zgodnie z zapisem aparatu
+  const u=URL.createObjectURL(plik);try{const i=new Image();i.src=u;await i.decode();return i}finally{URL.revokeObjectURL(u)}}
+function obraz(i,q){ // q: wycinek {x, y, w, h, obr: obróć o 180°} w ułamkach zdjęcia; bez niego całe
+  const W=i.naturalWidth,H=i.naturalHeight,k={x:0,y:0,w:1,h:1,...q},w=k.w*W,h=k.h*H,s=Math.min(q?1.6:1,2600/Math.max(w,h)),c=plotno(Math.round(w*s),Math.round(h*s)),x=c.getContext('2d');
+  x.imageSmoothingQuality='high';if(k.obr){x.translate(c.width,c.height);x.rotate(Math.PI)}x.drawImage(i,k.x*W,k.y*H,w,h,0,0,c.width,c.height);return c}
 function tensor(c,sr,od){ // kolejność kolorów BGR, tak jak przy uczeniu modelu
   const {width:w,height:h}=c,d=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data,n=w*h,f=new Float32Array(3*n);
   for(let i=0;i<n;i++)for(let k=0;k<3;k++)f[k*n+i]=(d[i*4+2-k]/255-sr[k])/od[k];
   return{dane:f,dims:[1,3,h,w]};
 }
 // mapa „tu jest tekst” → pochylone prostokąty: spójne plamy, kierunek z rozrzutu punktów
-function ramki(m,W,H){
+function ramki(m,W,H,luki){ // luki: długie albo wygięte linie (puszka, butelka) dostają krzywą środka, po której potem je prostuję
   const byl=new Uint8Array(W*H),stos=new Int32Array(W*H),out=[];
   for(let s=0;s<W*H;s++){
     if(byl[s]||m[s]<=.3)continue;
@@ -51,37 +49,58 @@ function ramki(m,W,H){
   return out.map(r=>{
     const kat=Math.abs(r.kat-wsp)>.12?wsp:r.kat,u=Math.cos(kat),v=Math.sin(kat);let a=1e9,b=-1e9,c=1e9,d=-1e9;
     for(const p of r.p){const x=p%W,y=(p-x)/W,s=x*u+y*v,t=y*u-x*v;if(s<a)a=s;if(s>b)b=s;if(t<c)c=t;if(t>d)d=t}
-    let w=b-a+1,h=d-c+1;const s=(a+b)/2,t=(c+d)/2,z=w*h*1.6/(2*(w+h));
-    return {x:s*u-t*v,y:s*v+t*u,w:w+2*z,h:h+2*z,kat,krotka:Math.min(w,h)<3};
+    let w=b-a+1,h=d-c+1,s=(a+b)/2,t=(c+d)/2,luk=null;
+    if(luki&&w>5*h){const n=Math.round(w/4),g=Array(n).fill(1e9),l=Array(n).fill(-1e9); // paski po ok. 4 piksele: góra i dół linii w każdym
+      for(const p of r.p){const x=p%W,y=(p-x)/W,i=Math.min(n-1,Math.floor((x*u+y*v-a)/w*n)),q=y*u-x*v;if(q<g[i])g[i]=q;if(q>l[i])l[i]=q}
+      const ma=g.map((q,i)=>i).filter(i=>l[i]>=g[i]),hl=ma.map(i=>l[i]-g[i]+1).sort((x,y)=>x-y)[ma.length>>1];
+      if(h>1.3*hl){const sr=Math.max(3,Math.round(hl/2)),o=[]; // średnia krocząca z sąsiednich pasków
+        for(let i=0;i<n;i++){let q=0,k=0;for(const j of ma)if(Math.abs(j-i)<=sr){q+=(g[j]+l[j])/2;k++}o.push(k?q/k-t:i?o[i-1]:0)}luk=o;h=hl}}
+    const z=w*h*1.6/(2*(w+h));
+    return {x:s*u-t*v,y:s*v+t*u,w:w+2*z,h:h+2*z,kat,luk,z,krotka:Math.min(w,h)<3};
   }).filter(r=>!r.krotka);
 }
 function wytnij(c,r){
-  const k=48/r.h,o=plotno(Math.max(16,Math.round(r.w*k)),48),x=o.getContext('2d',{willReadFrequently:true});
+  if(r.luk){const l=r.luk,mn=Math.min(...l),mx=Math.max(...l),k=48/r.h,H=Math.ceil(r.h+mx-mn),p=wytnij(c,{...r,luk:null,x:r.x-(mn+mx)/2*Math.sin(r.kat),y:r.y+(mn+mx)/2*Math.cos(r.kat),h:H,k}),o=plotno(p.width,48),x=o.getContext('2d',{willReadFrequently:true});
+    for(let i=0;i<p.width;i+=4){const q=(i+2)/k-r.z,j=Math.max(0,Math.min(l.length-1,Math.floor(q/(r.w-2*r.z)*l.length)));x.drawImage(p,i,Math.max(0,(l[j]-mn)*k),4,48,i,0,4,48)}p.width=0;return o}
+  const k=r.k||48/r.h,o=plotno(Math.max(16,Math.round(r.w*k)),r.k?Math.ceil(r.h*k):48),x=o.getContext('2d',{willReadFrequently:true});
   x.imageSmoothingQuality='high';x.scale(k,k);x.translate(r.w/2,r.h/2);x.rotate(-r.kat);x.drawImage(c,-r.x,-r.y);return o;
 }
-function napis(t,znaki){
-  const [,T,K]=t.dims,y=t.dane;let s='',pop=0;
-  for(let i=0;i<T;i++){let m=0,v=-1;for(let j=0;j<K;j++){const q=y[i*K+j];if(q>v){v=q;m=j}}if(m&&m!==pop)s+=znaki[m]??' ';pop=m}
-  return s.trim();
+function napis(t,znaki){ // {t: tekst, p: średnia pewność liter}
+  const [,T,K]=t.dims,y=t.dane;let s='',pop=0,p=0,n=0;
+  for(let i=0;i<T;i++){let m=0,v=-1;for(let j=0;j<K;j++){const q=y[i*K+j];if(q>v){v=q;m=j}}if(m&&m!==pop){s+=znaki[m]??' ';p+=v;n++}pop=m}
+  return{t:s.trim(),p:n?p/n:0};
 }
+const szerzej=(l,k)=>{const o=plotno(Math.round(l.width*k),48),x=o.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(l,0,0,o.width,48);return o};
 function wiersze(l){ // kawałki tej samej linii paragonu w jeden wiersz, z poprawką na przekrzywione zdjęcie
   const med=a=>a.sort((x,y)=>x-y)[a.length>>1],a=Math.tan(med(l.map(r=>r.kat))),H=med(l.map(r=>r.h)),out=[];
   for(const r of l.map(r=>({...r,yy:r.y-a*r.x})).sort((p,q)=>p.yy-q.yy)){
     const o=out[out.length-1];if(o&&r.yy-o.y<H*.45){o.y=(o.y*o.r.length+r.yy)/(o.r.length+1);o.r.push(r)}else out.push({y:r.yy,r:[r]})}
   return out.map(o=>o.r.sort((p,q)=>p.x-q.x).map(r=>r.t).join(' ')).join('\n');
 }
-export async function czytajZdjecie(plik,postep=()=>{},maks){ // postep({mb, z}) przy pobieraniu, potem postep({cz}) od 0 do 1
+export async function czytajZdjecie(plik,postep,maks){const l=await kawalki(plik,postep,maks);return l.length?wiersze(l):''}
+/* Kawałki tekstu z położeniem na zdjęciu: [{t, x, y, w, h, kat, p, inne: drugi odczyt}] (środek, szerokość wzdłuż tekstu, wysokość, kąt). Tabela z etykiety ma kolumny, więc sam tekst linia po linii nie wystarcza.
+   dalej(l, W, H) po przeczytaniu całości może oddać wycinek (ułamki zdjęcia), wtedy czytam jeszcze raz sam wycinek, z bliska.
+   widok(l) wskazuje na koniec prostokąt {x, y, w, h, kat}: jego wycinek trafia do l.widok (płótno), żeby pokazać tabelę obok odczytanych liczb.
+   postep({mb, z}) przy pobieraniu, potem postep({cz}) od 0 do 1 */
+export async function kawalki(plik,postep=()=>{},maks,dalej,widok){
   clearTimeout(cisza);slucha=(i,z)=>postep({mb:i/1e6,z:z/1e6});let c,m;
   try{
-    c=await obraz(plik);const o=await przygotuj(maks).catch(()=>przygotuj(maks)), // zerwane pobieranie: druga próba sama, gotowe pliki są już w pamięci
-      licz=(typ,t)=>pytaj(o,{typ,dims:t.dims},t.dane);postep({cz:0});
-    const k=Math.min(1,1280/Math.max(c.width,c.height)),W=Math.max(32,Math.round(c.width*k/32)*32),H=Math.max(32,Math.round(c.height*k/32)*32);
-    m=plotno(W,H);const x=m.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(c,0,0,W,H);
-    const w=await licz('linie',tensor(m,[.485,.456,.406],[.229,.224,.225]));
-    const r=ramki(w.dane,W,H).map(q=>({kat:q.kat,x:q.x*c.width/W,y:q.y*c.height/H,w:q.w*c.width/W,h:q.h*c.height/H}));
-    for(let i=0;i<r.length;i++){
-      const l=wytnij(c,r[i]),t=await licz('litery',tensor(l,[.5,.5,.5],[.5,.5,.5]));l.width=0;r[i].t=napis(t,o.znaki);postep({cz:(i+1)/r.length})}
-    const l=r.filter(q=>q.t);return l.length?wiersze(l):'';
+    const im=await otworz(plik),o=await przygotuj(maks).catch(()=>przygotuj(maks)), // zerwane pobieranie: druga próba sama, gotowe pliki są już w pamięci
+      licz=(typ,t)=>pytaj(o,{typ,dims:t.dims},t.dane);
+    const raz=async(q,od,cz)=>{ // od, cz: od którego miejsca i jaką częścią paska postępu jest to czytanie
+      postep({cz:od});c=obraz(im,q);
+      const k=Math.min(q?1.6:1,1280/Math.max(c.width,c.height)),W=Math.max(32,Math.round(c.width*k/32)*32),H=Math.max(32,Math.round(c.height*k/32)*32);
+      m=plotno(W,H);const x=m.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(c,0,0,W,H);
+      const w=await licz('linie',tensor(m,[.485,.456,.406],[.229,.224,.225]));
+      const sx=c.width/W,sy=c.height/H,r=ramki(w.dane,W,H,!!dalej).map(q=>({kat:q.kat,x:q.x*sx,y:q.y*sy,w:q.w*sx,h:q.h*sy,z:q.z*sx,luk:q.luk&&q.luk.map(t=>t*sy)}));
+      for(let i=0;i<r.length;i++){
+        const l=wytnij(c,r[i]),czyt=async q=>napis(await licz('litery',tensor(q,[.5,.5,.5],[.5,.5,.5])),o.znaki);let t=await czyt(l);
+        // etykiety mają wąskie litery i czytnik gubi co drugą („11 g” → „1 g”), więc liczby i niepewne kawałki czyta drugi raz, rozciągnięte
+        if(dalej&&(t.p<.93||/\d/.test(t.t)&&t.t.length<9)){const s=szerzej(l,1.5),d=await czyt(s);s.width=0;if(d.t&&d.t!==t.t){t=d.p>t.p?{...d,inne:t.t}:{...t,inne:d.t}}}
+        l.width=0;Object.assign(r[i],t);postep({cz:od+(i+1)/r.length*cz})}
+      return r.filter(q=>q.t)};
+    let l=await raz(null,0,dalej?.65:1);const q=dalej&&dalej(l,c.width,c.height);if(q){c.width=m.width=0;l=await raz(q,.65,.35)}
+    const v=widok&&widok(l);if(v)l.widok=wytnij(c,{...v,k:Math.min(1.5,1080/v.w)});postep({cz:1});return l;
   }catch(e){zamknij(e);throw e} // po błędzie następne zdjęcie dostaje nowy wątek
   finally{slucha=null;if(c)c.width=0;if(m)m.width=0;cisza=setTimeout(zamknij,6e4)} // płótna i wątek zwalniają pamięć, iPhone ma jej mało
 }

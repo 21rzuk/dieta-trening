@@ -1801,7 +1801,6 @@
   "seria zrobiona": "set done",
   "serie zrobione": "sets done",
   "serii zrobionych": "sets done",
-  "jeszcze {0}": "{0} more",
   "ostatnio serie dopisane z planu, więc ten sam cel": "last time the sets were filled in from the plan, so the target stays the same",
   "Dopisz {0} jak w planie": "Add {0} as planned",
   "serię": "set",
@@ -1863,7 +1862,8 @@
   "Mam swoją liczbę": "I have my own number",
   "Płeć, tylko do wzoru": "Sex, for the formula only",
   "Podaj jeszcze:": "Still needed:",
-  "Zapisano. Bez celu kalorii, dziennik i trening działają normalnie": "Saved. No calorie goal, the diary and training work as usual"
+  "Zapisano. Bez celu kalorii, dziennik i trening działają normalnie": "Saved. No calorie goal, the diary and training work as usual",
+  "{0}Zapisz {1}": "{0}Log {1}"
  },
  "bez": [
   "Good Lood",
@@ -2985,7 +2985,8 @@
   "#obk",
   "#obs",
   "#obz",
-  "data-demo=\"1\""
+  "data-demo=\"1\"",
+  "class=\"z0\""
  ],
  "porcje": {
   "szklanka": "cup",

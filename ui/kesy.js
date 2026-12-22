@@ -57,7 +57,7 @@ export function kesStart(el,f,k,{g,wpis,uzyte,hak}){ // wpis: poprawiana pozycja
   Z={el,f,k,r,n,cel:Array(n).fill(0),akt:Array(n).fill(0),czas:Array(n).fill(0),kto:r.kol?[...r.kol]:r.cz.map((_,i)=>i),cale:0,prop:wpis?0:g,start:g,ost:g,ok:[],drga:0,fala:0,dz:Object.keys(DZWIEK).find(x=>DZWIEK[x].test(k.r+':'+k.w))||'chrup',uzyte};
   el.setAttribute('aria-label','Zjedz palcem: '+f.name);el.querySelector('.ksz').innerHTML=glos();if(wpis)ustaw(g,1);postaw(1);pokaz();if(wpis)ruszaj()}
 /* gramy zmienione gdzie indziej (pole z liczbą): rysunek dogania */
-export function kesG(g){if(!Z||!Z.el.isConnected||Math.abs(g-Z.ost)<.05)return;Z.ost=g;Z.prop=0;ustaw(g);Z.cicho=1;znak();pokaz();ruszaj()}
+export function kesG(g){if(!Z||!Z.el.isConnected||Math.abs(g-Z.ost)<.05)return;Z.ost=g;Z.prop=0;ustaw(g);Z.cicho=1;znak();pokaz();guziki();ruszaj()}
 function ustaw(g){const x=Math.max(0,g/Z.k.g);let c=Math.floor(x/Z.n+1e-6),t=x-c*Z.n;if(t<1e-6&&c>0){c--;t=Z.n} // równa liczba całości: ostatnia zostaje na scenie zjedzona
   if(c!==Z.cale){Z.cale=c;if(Z.sv){Z.akt.fill(0);postaw(1)}}
   const kol=Z.r.tryb==='os'?Z.kto:[...Z.kto].sort((a,b)=>(Z.cel[b]>0)-(Z.cel[a]>0));kol.forEach((i,j)=>{const v=Math.max(0,Math.min(1,t-j));if(v!==Z.cel[i]){Z.cel[i]=v;Z.czas[i]=j*22}})}

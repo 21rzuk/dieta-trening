@@ -4,10 +4,10 @@
    to śledź), dlatego wygrywa wzorzec, który stoi w nazwie najwcześniej, a słowa po „z”, „w”, „o” i nawiasy się nie liczą. Czego nie ma w tabeli, bierze porcję swojej grupy (ZWYKLE).
    miary(f): przyciski z miarami domowymi. drabina(f, g): pięć przycisków z gramami, rosnąco. typG(f): porcja na start.
    Bez DOM. Test: tests/porcje.js. */
-import {nz,r} from './util.js?v=1.26.0';
-import {grpAt,unitsOf} from './foods.js?v=1.26.0';
+import {nz,r} from './util.js?v=1.25.8';
+import {grpAt,unitsOf} from './foods.js?v=1.25.8';
 
-import {plFood} from './jezyk.js?v=1.26.0';
+import {plFood} from './jezyk.js?v=1.25.8';
 const nzp=n=>nz(plFood(n)); // w angielskiej wersji: polski odpowiednik nazwy
 const M={sz:'pinch',lc:'tsp',l:'tbsp',zab:'clove',pl:'slice',kr:'slice',szt:'pc',ko:'cube',ga:'handful',mi:'scoop',gal:'scoop',wor:'bag',szk:'cup',k5:'50 ml shot',k15:'150 ml glass',b5:'0.5 l bottle'};
 // przyprawy, zioła i nasiona tylko z początku nazwy, najwyżej po przymiotniku („Czarny pieprz”, „Sól morska”), bo dalej to zwykle smak

@@ -4,7 +4,7 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Postęp'],['ustaw','Ustawienia']];
 const WSPOLNE=[
-  {v:'1.37.0',k:'sedzia',g:'trening',t:'Sędzia: aparat liczy powtórzenia',o:'Próbna wersja. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.',w:'W treningu › nazwa ćwiczenia'},
+  {v:'1.37.0',k:'sedzia',g:'trening',t:'Sędzia: aparat liczy powtórzenia',o:'Próbna wersja, „Pokaż” ją włącza. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.',w:'W treningu › ⋯ przy ćwiczeniu'},
   {v:'1.36.0',k:'kciuk',g:'trening',t:'Trening pod kciukiem',o:'Dni i Start są na dole. W trakcie treningu kilogramy, powtórzenia i ptaszek też, zawsze w tym samym miejscu. Dzień zmienisz, przesuwając plakat w bok.',w:'Trening › pasek na dole',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.35.0',k:'pasek',g:'dieta',t:'Mniej kart nad śniadaniem',o:'Waga, trening i basen stoją w jednym pasku. Ptaszek zapisuje, palec w bok zmienia liczbę. Przypomnienie o kopii jest pod posiłkami.',w:'Dieta › nad śniadaniem',b:'Pasek pokaże się, gdy będzie coś do zapisania na dziś'},
   {v:'1.35.0',k:'sila',g:'postep',t:'Siła jest teraz w Treningu',o:'Wynik ćwiczenia i plan na 12 tygodni są w jednym miejscu. W Postępie zostają kalendarz i waga.',w:'Trening › Progres',b:'Progres pokaże się po pierwszym treningu z planu'},

@@ -426,7 +426,7 @@ const NWG={
   pasek(){tab='dieta';cur=today();render();return'#v .dzp'},
   sila(){trSel=null;tab='trening';render();return'#v .pg'},
   liczby(){tab='postep';render();return'#v .wst .nbv'},
-  sedzia(){return NWG.kciuk()},
+  sedzia(){if(!S.settings.sedz){S.settings.sedz=1;put('settings','main');toast('The Ref is on. In a workout: ⋯ next to an exercise')}return NWG.kciuk()}, // to jedyny włącznik: dopóki nikt nie sprawdził go na prawdziwych seriach, sam się nie pokazuje
   historia(){SET.dane();return'#sheet [data-a=hsNew]'},
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
   uwagi(){A.settings();return'#sheet .uwr'},
@@ -746,7 +746,7 @@ let hsUn=null;const zA=x=>'from '+x; // „z Hevy”, ale „ze Strong”
 
 /* ---------- Sędzia, próbna wersja ----------
    Telefon stoi, aparat patrzy, core/sedzia.js liczy pełne powtórzenia, a wynik wpada w serię tak, jakby ktoś ją odhaczył (A.tick), razem z przerwą.
-   Stoi w menu ⋯ przy ćwiczeniach, które umie ocenić (sedzR). Sam mówi za pierwszym razem, co robi z obrazem i ile pobierze.
+   Domyślnie schowany: włącza go „Pokaż” w „Co nowego” (settings.sedz), a wtedy stoi w menu ⋯ przy ćwiczeniach, które umie ocenić (sedzR). Sam mówi za pierwszym razem, co robi z obrazem i ile pobierze.
    Ćwiczenie poznaje sam, ale tylko spośród tych z dzisiejszego treningu, z pierwszeństwem dla tego, przy którym ktoś go otworzył. Serię bez ciężaru zostawia do odhaczenia.
    Po powrocie „Cofnij” zdejmuje wszystko, co wpisał. */
 let sedzCz=0;
@@ -1058,7 +1058,7 @@ const A={
   exSave(){const name=$('#xn').value.trim();if(!name)return toast('Enter the exercise name');const w=active(),l=lastSets(name,w.id);
     w.ex.push({name,sets:(l||[{w:'',r:''},{w:'',r:''},{w:'',r:''}]).map(s=>({w:s.w,r:s.r,done:false}))});put('workouts',w.id);close();render()},
   sedz(d){close();sedzOtw(+d.e)},
-  exMenu(d){const w=active(),e=w.ex[+d.e];sheet(e.name,`<div class="btns" style="flex-direction:column"><button class="btn sec2" data-a="exSwap" data-e="${d.e}">Swap for another</button><button class="btn sec2" data-a="exHold" data-e="${d.e}">Hold weight: ${holdOn(e.name)?'yes':'no'}</button><button class="btn sec2" data-a="exNote" data-e="${d.e}">${exNote(e.name)?'Edit note':'Add note'}</button>${sedzR(e.name)&&e.sets.some(s=>!s.done)?`<button class="btn sec2" data-a="sedz" data-e="${d.e}">The Ref (trial)</button>`:''}</div>`)},
+  exMenu(d){const w=active(),e=w.ex[+d.e];sheet(e.name,`<div class="btns" style="flex-direction:column"><button class="btn sec2" data-a="exSwap" data-e="${d.e}">Swap for another</button><button class="btn sec2" data-a="exHold" data-e="${d.e}">Hold weight: ${holdOn(e.name)?'yes':'no'}</button><button class="btn sec2" data-a="exNote" data-e="${d.e}">${exNote(e.name)?'Edit note':'Add note'}</button>${S.settings.sedz&&sedzR(e.name)&&e.sets.some(s=>!s.done)?`<button class="btn sec2" data-a="sedz" data-e="${d.e}">The Ref (trial)</button>`:''}</div>`)},
   exHold(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return close();const k=nz(e.name),m={...(S.settings.hold||{})}; // „Trzymaj ciężar”: kilogramy nie rosną same (settings.hold)
     if(m[k])delete m[k];else m[k]=1;S.settings.hold=m;put('settings','main');
     const msg=retarget(e);put('workouts',w.id);close();render();toast((m[k]?'Holding the weight: only reps go up':'The weight goes up by itself again')+msg)},

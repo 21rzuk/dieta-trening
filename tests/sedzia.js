@@ -95,8 +95,9 @@ await q.p.evaluate(()=>{const P=window.POZA,o=({x,y,...r})=>({...r,x:x*Math.cos(
   window.POZA=()=>{const k=P(),d=k.w[25].y-k.w[23].y<.12;if(d&&!dol&&++ile===2)zly=1;dol=d;return zly?{lm:k.lm,w:k.w.map(o)}:k}});
 const w=await q.czekaj('3 powtórzenia.*bez połówek',25000);ok(w&&await q.p.evaluate(()=>window.RAZY)===1,'model pomylił się w dole przysiadu: szuka postaci od nowa i nie gubi powtórzenia'+(w?'':': '+await q.D()));await q.ctx.close()}
 
-// w menu ⋯ tylko przy ćwiczeniach, które umie ocenić; bez włącznika, a pierwszy ekran sam mówi, co z obrazem i ile pobierze
-{const q=await otworz(DANE({wyl:1})),{p,tap}=q;await tap('#nav [data-t=dieta]');await tap('[data-a=settings]');ok(!/Sędzi/.test(await p.locator('#sheet').innerText())&&await q.n('#sheet [data-s=trening]')===0,'w Ustawieniach nie ma ani włącznika, ani sekcji Trening');await tap('#sheet [data-a=close]');
+// domyślnie nie widać go nigdzie; włączony stoi w menu ⋯ tylko przy ćwiczeniach, które umie ocenić, a pierwszy ekran sam mówi, co z obrazem i ile pobierze
+{const q=await otworz(DANE({wyl:1})),{p}=q;await q.trening();await menu(p,0);ok(await q.n('#sheet [data-a=sedz]')===0&&await q.n('#sheet [data-a=exSwap]')===1,'próbnej wersji nie widać, dopóki ktoś jej nie włączy');await q.ctx.close()}
+{const q=await otworz(DANE()),{p,tap}=q;await tap('#nav [data-t=dieta]');await tap('[data-a=settings]');ok(!/Sędzi/.test(await p.locator('#sheet').innerText())&&await q.n('#sheet [data-s=trening]')===0,'w Ustawieniach nie ma ani włącznika, ani sekcji Trening');await tap('#sheet [data-a=close]');
 await q.trening();await menu(p,0);ok(await p.locator('#sheet [data-a=sedz]').innerText().then(t=>/^sędzia \(próba\)$/i.test(t)),'w menu przysiadu: „Sędzia (próba)”');await tap('#sheet [data-a=sedz]');await p.waitForSelector('#sdz h1');ok(await q.czekaj('próbna wersja.*Obraz zostaje w telefonie.*15 MB')&&!q.pob.length,'pierwszy ekran mówi, że to próba, co z obrazem i ile pobierze, a nic jeszcze nie pobiera');await tap('#sdz [data-s=x]');ok(await q.serie(0)==='80×5, 80×5','i nic nie zmienia w treningu');
 await menu(p,1);ok(await q.n('[data-a=sedz]')===0,'przy suwnicy go nie ma, bo jej nie umie');await q.ctx.close()}
 
@@ -108,7 +109,7 @@ await q.tap('#sdz [data-s=x]');await q.p.evaluate(()=>{window.WOLNO=400});await 
 {const q=await otworz(DANE());await q.trening();await q.p.evaluate(()=>{window.PSUJ=1});await q.wejdz();await q.tap('#sdz [data-s=ap]');ok(await q.czekaj('Nie ruszy tutaj.*jak zawsze'),'telefon nie daje rady z modelem: komunikat');await q.ctx.close()}
 
 // z „Co nowego” na ekran Trening
-{const q=await otworz(DANE({bez:1,wyl:1}),{nowe:'1.30.0'}),{p,tap}=q;await tap('.nwo');await tap('#sheet [data-k=sedzia]');ok(await p.locator('#nav [data-t=trening][aria-current=true]').count()===1&&await q.n('.tu')===1,'„Pokaż” z „Co nowego” prowadzi na Trening');await q.ctx.close()}
+{const q=await otworz(DANE({bez:1,wyl:1}),{nowe:'1.30.0'}),{p,tap}=q;await tap('.nwo');await tap('#sheet [data-k=sedzia]');ok(await p.locator('#nav [data-t=trening][aria-current=true]').count()===1&&await q.n('.tu')===1&&await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).settings.sedz)===1&&/Sędzia włączony/.test(await p.locator('#toast').innerText()),'„Pokaż” z „Co nowego” włącza go i prowadzi na Trening');await q.ctx.close()}
 
 // prawdziwy model i film w trakcie treningu
 {const q=await otworz(DANE(),{prawdziwy:1}),{p,tap,czekaj}=q;await q.trening();await q.wejdz();await p.setInputFiles('#sdz input[type=file]',path.join(__dirname,'sedzia.webm'));ok(await czekaj('powtórze.*Wpisane',90000),'prawdziwy model ogląda film i wpisuje serię');const s=await q.D(),[,pel,pol]=(s.match(/^(\d) powtórze\S+ (\d) połów/i)||[]).map(Number);

@@ -176,9 +176,9 @@ export function regula(n,kcal){ // {g: gramy, u: miary, t: wiersz tabeli, s: sł
 /* Porcja na start. W bazie bywa pusta, równe 100 g „bo tak” albo całe opakowanie (dżem 280 g, parówki 250 g): wtedy zwykła porcja z tabeli.
    Opakowanie musi być dużo większe od zwykłej porcji, a nazwa pewna (rzeczownik na początku) albo rzecz tak kaloryczna, że całego opakowania nikt na raz nie zje. */
 export const typG=f=>{if(f.cala||!(f.n||f.src==='online'))return f.g||100; // cala: waga całej sztuki podana przez piekarnię albo sieć
-  const{g,s}=regula(f.name,f.kcal);
-  // cała paczka na raz (ponad 700 kcal i dwa razy tyle, co zwykła porcja) to nie porcja; pizzę je się całą
-  return!f.g||r(f.g)===100||f.g>=2*g&&f.g*f.kcal>7e4&&!/pizz|calzone/.test(nzp(f.name))||g<=60&&f.g>3*g&&f.g>g+20&&(s<2||f.kcal>=300&&f.g*f.kcal>4e4)?g:f.g};
+  const{g,s,t}=regula(f.name,f.kcal);
+  // cała paczka na raz to nie porcja: od 600 g zawsze, a niżej, gdy ma dwa razy tyle, co zwykła porcja, i ponad 700 kcal (400, gdy nazwa zaczyna się od tego, co to jest); pizzę i gotowe danie je się w całości
+  return!f.g||r(f.g)===100||f.g>=600||f.g>=2*g&&f.g*f.kcal>(t&&s<2?4e4:7e4)&&!/pizz|calzone|\bbowl\b| z (makaron|ryz)/.test(nzp(f.name))||g<=60&&f.g>3*g&&f.g>g+20&&(s<2||f.kcal>=300&&f.g*f.kcal>4e4)?g:f.g};
 export function miary(f){ // miara zapisana przy tym produkcie (UNITS) ma pierwszeństwo, ale szklanka oliwy albo miodu nikomu się nie przyda
   const w=regula(f.name,f.kcal),dom=unitsOf(f.name),D=Object.fromEntries(dom),malo=w.t&&w.g<=40,lz=M.lc,ly=M.l;
   const o=w.u.map(([l,g])=>[l,D[l]||(l===lz&&D[ly]?D[ly]/3:l===ly&&D[lz]?D[lz]*3:g)]); // łyżka to trzy łyżeczki, więc jedna znana wystarcza na obie

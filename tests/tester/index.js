@@ -4,6 +4,7 @@
 //   node tests/tester --tylko=zadania     część: ekrany, zadania, pola, losowo, zapis (można kilka po przecinku; --dwa to samo co --tylko=ekrany)
 //   node tests/tester --folder=/inna/wersja   albo --url=http://localhost:8123/   bada inną wersję niż ta obok
 //   --razem=folder1,folder2   składa wyniki części puszczonych osobno (OUT każdej z nich) w jeden raport; z --zapisz także w punkt odniesienia
+//   --po=folder   zwiedzanie następnych osób: tylko to, czego nie sprawdziła część z tego folderu (OUT osoby „wszystko”)
 //   --start=en/  wersja angielska;  --osoba=nauka,zakupy  tylko te osoby w zwiedzaniu ekranów
 //   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --tekst=23  „Większy tekst” z iPhone'a (17 to zwykły);  --rowno=3  mniej naraz na słabszym komputerze;  OUT=folder  gdzie raport
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. Czas aplikacji stoi (zegar.js), więc to samo ziarno daje tę samą drogę klikania.
@@ -146,15 +147,16 @@ else (async()=>{
   const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,start:arg('start',''),tekst:+arg('tekst',0)});fs.mkdirSync(OUT,{recursive:true});
   const O=osoby(NOW),t0=Date.now(),E=ekrany({tel,rob,zglos}),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
   const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else for(const x of e.co)mapa.get(k).co.add(x)};
+  const kopia=L=>new Map([...L].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}])),juz=arg('po','')?kopia(JSON.parse(fs.readFileSync(path.join(arg('po',''),'czesc.json'),'utf8')).juz):new Map(); // co już sprawdzone
   if(!arg('url',''))for(const[f,e]of pliki(folder,arg('start','')))await zglos(null,{id:'pliki'},'bez-internetu','Pliki',f,`${f}: ${e}`,[]);
   await Promise.all([
-    robi('ekrany')||robi('pola')?(async()=>{const juz=new Map(),T=arg('osoba',robi('ekrany')?'':'wszystko').split(',').filter(Boolean),z=id=>!T.length||T.includes(id);if(z('wszystko'))dolacz(await E.zwiedzaj(kto('wszystko'),{juz}));
-      await Promise.all(O.filter(o=>o.id!=='wszystko'&&(o.tylko==='ekrany'||T.length||/^(nowa|balagan)$/.test(o.id))&&z(o.id)).map(async o=>dolacz(await E.zwiedzaj(o,{juz:new Map([...juz].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}]))}))));if(robi('pola'))await E.pomylki()})():0,
+    robi('ekrany')||robi('pola')?(async()=>{const T=arg('osoba',robi('ekrany')?'':'wszystko').split(',').filter(Boolean),z=id=>!T.length||T.includes(id);if(z('wszystko'))dolacz(await E.zwiedzaj(kto('wszystko'),{juz}));
+      await Promise.all(O.filter(o=>o.id!=='wszystko'&&(o.tylko==='ekrany'||T.length||/^(nowa|balagan)$/.test(o.id))&&z(o.id)).map(async o=>dolacz(await E.zwiedzaj(o,{juz:kopia(juz)}))));if(robi('pola'))await E.pomylki()})():0,
     robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('zapis')?uszkodzone():0,
     ...(robi('losowo')?O.filter(o=>!o.tylko).map(klikaj):[])]);
   const kod=mapa.size?tel.kod:'';await tel.stop();
   // przyciski z kodu, których nikt nie zobaczył: tego tester nie sprawdził i trzeba dopisać osobę albo tekst do pola
   const istnieje=[...new Set([...kod.replace(/<label[^>]*>/g,'').matchAll(/data-a=\\?"([A-Za-z]\w*)\\?"/g)].map(m=>m[1]))];
   koniec({wersja:tel.wersja,ziarno:ZIARNO,czesci:CZESCI.length?arg('osoba','')?CZESCI.map(x=>x==='ekrany'?x+':'+arg('osoba',''):x):CZESCI:WSZYSTKO,akcje:akcje+E.licz.przyciski,losowych:akcje,sekundy:s(),otwarc:tel.otwarc,osoby:podsumowanie,czasy,ekrany:[...new Set([...widziane.keys(),...mapa.keys()])],
-    mapa:Object.fromEntries([...mapa].map(([k,e])=>[k,{...e,co:[...e.co]}])),istnieje,byly:[...new Set([...[...mapa.values()].flatMap(e=>[...e.co]).map(k=>k.split(' ')[0]),...losowe,...E.POMIN])],bezWpisu:[...E.bezWpisu],urwane:E.urwane,lista:[...znalezione.values()]});
+    mapa:Object.fromEntries([...mapa].map(([k,e])=>[k,{...e,co:[...e.co]}])),istnieje,byly:[...new Set([...[...mapa.values()].flatMap(e=>[...e.co]).map(k=>k.split(' ')[0]),...losowe,...E.POMIN])],bezWpisu:[...E.bezWpisu],urwane:E.urwane,lista:[...znalezione.values()],juz:[...juz].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:[...v.t]}])});
 })().catch(e=>{console.error(e);process.exit(2)});

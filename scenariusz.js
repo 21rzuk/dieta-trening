@@ -4,10 +4,10 @@ await P.serwuj('main');await P.palec.jest(240000);await P.strona.jest(240000);aw
 log('przeglądarka',await js(()=>({ua:navigator.userAgent,w:innerWidth,h:innerHeight,sw:'switch' in HTMLInputElement.prototype,dpr:devicePixelRatio,gora:getComputedStyle(document.documentElement).getPropertyValue('--sat'),vv:visualViewport.height,ver:document.querySelector('script[type=module]')?.src})));
 await G.dane();await G.laduj();await sleep(800);await shot('dieta');await G.bledy();
 await tap('[data-a=add][data-m="0"]');await shot('dodaj');
-await tap('[data-a=skan]',0,{po:1200});await shot('skan');log('skan',await js(()=>document.querySelector('#sheet').innerText.slice(0,300)));
+await tap('[data-a=skan]',0,{po:1200});await shot('skan');await G.pytanie();await shot('skan-po-pytaniu');log('skan',await js(()=>document.querySelector('#sheet').innerText.slice(0,300)));
 await tap('.skt [data-k=paragon]');await shot('paragon');
 const PAR=`SKLEP TESTOWY SP. Z O.O.\nPARAGON FISKALNY\nSerekWiejski200g C 1 x2,99 2,99C\nJogNaturalny400g C 2 x3,49 6,98C\nBanany luz C 0,850 x5,99 5,09C\nMigdałyŁusk200g C 1 x9,99 9,99C\nZorblax Kwiku 90g B 1 x4,00 4,00B\nPierś z kurczaka C 0,612 x24,99 15,29C\nRyż biały 1kg B 1 x5,49 5,49B\nMlekoUHT 2% C 1 x3,29 3,29C\nChleb żytni C 1 x4,99 4,99C\nSerGouda plast C 1 x6,99 6,99C\nPłyn do naczyń 1l A 1 x6,99 6,99A\nSUMA PLN 67,10\n${G.D(-1)} 12:00`;
-require('fs').writeFileSync('/tmp/par.txt',PAR);sh(`xcrun simctl pbcopy ${UDID} < /tmp/par.txt`);
+log('schowek',await G.schowek(PAR));
 await tap('[data-a=parPaste]',0,{po:1300});await shot('po-wklej');
 const wk=await pilot('natywny',{t:'Wklej',ms:2})||await pilot('natywny',{t:'Paste',ms:1});log('dymek Wklej',wk);if(wk){await G.xy(wk.x,wk.y);await sleep(1800)}
 await shot('po-dymku');log('arkusz',await js(()=>document.querySelector('#sheet .top')?.innerText));

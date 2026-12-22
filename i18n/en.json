@@ -1965,7 +1965,10 @@
   "0px",
   "cubic-bezier(.3,0,.15,1)",
   "both",
-  ".pzp"
+  ".pzp",
+  "textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=date])",
+  "fit.kb",
+  ".top"
  ],
  "porcje": {
   "szklanka": "cup",

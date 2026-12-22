@@ -1,9 +1,9 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.25.3';
-import {S} from './state.js?v=1.25.3';
-import {PODST,JEDN} from './podstawowe.js?v=1.25.3';
-import {DANIA} from './dania.js?v=1.25.3';
+import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.25.4';
+import {S} from './state.js?v=1.25.4';
+import {PODST,JEDN} from './podstawowe.js?v=1.25.4';
+import {DANIA} from './dania.js?v=1.25.4';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150

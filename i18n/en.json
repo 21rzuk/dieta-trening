@@ -547,7 +547,7 @@
   "Dane": "Data",
   "Twoje dane": "Your data",
   "{0} Masz {1} z wpisami, {2} i {3}. Ostatni zapis: {4}.": "{0} You have {1} with entries, {2} and {3}. Last saved: {4}.",
-  "Kopia zapasowa: {0}. Przyda się, gdy zmienisz telefon albo usuniesz ikonę aplikacji.": "Backup: {0}. You'll need it if you change phones or delete the app icon.",
+  "Kopia zapasowa: {0}. Usunięcie ikony kasuje wpisy.": "Backup: {0}. Deleting the app icon erases your entries.",
   "Wczytaj kopię": "Load backup",
   "Usuń wszystkie dane": "Delete all data",
   "Zapisują się w tym urządzeniu od razu po każdej zmianie.": "It is saved on this device right after every change.",

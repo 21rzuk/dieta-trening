@@ -239,6 +239,8 @@ Cel na każdy trening i rozpiskę na 12 tygodni liczy silnik progresu (`sessions
 
 Cel na dziś trafia do każdej serii przy starcie treningu z planu, a karta Progres (Trening) i linia przerywana na wykresie Siła (Postęp) pokazują rozpiskę.
 
+Historię z Hevy, Strong i FitNotes wczytuje się plikiem CSV z tamtej aplikacji (pusta Historia, ostatni krok powitania albo Ustawienia, Dane). Czyta go `core/historia.js` w telefonie, a angielskie nazwy ćwiczeń zamienia `core/cwiczenia-en.js`: niepewne pokazuje do sprawdzenia, nieznane zostawia pod nazwą z pliku. Rozgrzewki są pomijane, funty przeliczane na kilogramy, a ten sam plik drugi raz nic nie dodaje, bo id treningu powstaje z daty i godziny. Istniejące wpisy zostają bez zmian. Wczytane treningi mają `imp` z nazwą aplikacji. Układ plików pochodzi z opisów innych programów, nie z prawdziwych eksportów (22 grudnia 2026).
+
 Historię z notatek wczytuje się jak kopię (Ustawienia, Dane, Wczytaj kopię): plik JSON z kluczem `workouts`, treningi mają `imp: 1`, więc w historii nie udają czasu trwania.
 
 ## Wygląd
@@ -276,12 +278,15 @@ node tests/liczby.js
 node tests/na-pewno.js light
 node tests/cale-cwiczenie.js light
 node tests/palcem.js light
+node tests/liczba-palcem.js light
 node tests/przesun.js light
 node tests/zdanie.js
 node tests/plan-zdanie.js light
+node tests/historia.js light
 node tests/literowki.js light
 node tests/porcje.js light
 node tests/klawiatura.js
+node tests/duza-czcionka.js light
 node tests/plyty.js light
 node tests/promocje.js
 node tests/aktualizacja.js
@@ -291,7 +296,7 @@ node tests/tester
 
 Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
 
-`tests/tester/` to tester niewygód (ok. 5 minut, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Wchodzi w rolę pięciu wymyślonych osób (`osoby.js`), losowo klika i wpisuje po całej aplikacji, a na każdym ekranie mierzy niewygody (`strona.js`): pola dotyku, kontrast, ucięty tekst, zasłonięte przyciski, stuknięcia bez skutku. Cztery z tych osób mają udawanego iPhone'a (`iphone.js`): przełącznik drgania na przyciskach, klawiaturę zakrywającą dół ekranu i kursor, który zostaje w polu po stuknięciu w przycisk. Do tego sprawdza zawsze te same rzeczy: pomyłki w liczbach, edytor planu, uszkodzony zapis, codzienne zadania liczone w stuknięciach (`zadania.js`) i ekran po ekranie (`dwa-razy.js`, 34 ekrany, osobno `node tests/tester --dwa`, ok. 2 minut): niewygody na najmniejszym iPhonie i każdy z około 135 przycisków stuknięty dwa razy szybko. Nowy ekran warto dopisać do `EKRANY` w tym pliku; `--dwa --ekran=paragon` sprawdza tylko ekrany z tym słowem w nazwie. Wynik to liczba błędów, niewygód i drobiazgów oraz `tests/tester/wynik/raport.html` ze zrzutami. Nowe rzeczy są oznaczone względem `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia, a `--ziarno=2` prowadzi inną drogą. Znaleziony błąd warto dopisać jako stały sprawdzian, bo losowe klikanie może go następnym razem ominąć.
+`tests/tester/` to tester niewygód (ok. 6 minut, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Wchodzi w rolę pięciu wymyślonych osób (`osoby.js`), losowo klika i wpisuje po całej aplikacji, a na każdym ekranie mierzy niewygody (`strona.js`): pola dotyku, kontrast, ucięty tekst, zasłonięte przyciski, stuknięcia bez skutku. Cztery z tych osób mają udawanego iPhone'a (`iphone.js`): przełącznik drgania na przyciskach, klawiaturę zakrywającą dół ekranu i kursor, który zostaje w polu po stuknięciu w przycisk. Do tego sprawdza zawsze te same rzeczy: pomyłki w liczbach, edytor planu, uszkodzony zapis, codzienne zadania liczone w stuknięciach (`zadania.js`) i ekran po ekranie (`dwa-razy.js`, 52 ekrany, osobno `node tests/tester --dwa`, ok. 3 minut): niewygody na najmniejszym iPhonie i każdy z około 180 przycisków stuknięty dwa razy szybko. Nowy ekran warto dopisać do `EKRANY` w tym pliku; `--dwa --ekran=paragon,porcja` sprawdza tylko ekrany z tymi słowami w nazwie. Wynik to liczba błędów, niewygód i drobiazgów oraz `tests/tester/wynik/raport.html` ze zrzutami. Nowe rzeczy są oznaczone względem `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia, a `--ziarno=2` prowadzi inną drogą. Znaleziony błąd warto dopisać jako stały sprawdzian, bo losowe klikanie może go następnym razem ominąć.
 
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
 
@@ -315,7 +320,7 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 `tests/liczby.js` sprawdza, że minus, litery, dwa przecinki i za dużo zer nie wchodzą do zapisu w planie, własnym produkcie, porcji, posiłku ze zdania, serii, „Popraw serie”, celach, przerwie i cardio (komunikat z nazwą pola, przerywana obwódka, poprawna liczba dalej przechodzi). Do tego edytor planu nie gubi ćwiczeń, uszkodzony zapis albo kopia nie zatrzymuje aplikacji (`fixS` w `core/state.js`), „Zapisz” jest widoczne bez przewijania na małym iPhonie (klasa `sbar`), a drugie szybkie stuknięcie w to samo miejsce nic nie robi, gdy pod palec wjechał już inny przycisk (`shut`, `gone` i `fresh` w `ui/app.js`; ten sam przycisk, na przykład plus przy sztukach, liczy każde stuknięcie). Akcja, która usuwa wiersz z listy ponumerowanej w `data-*` albo coś włącza i wyłącza (ptaszek serii, gwiazdka), powinna wołać `gone()`. Testy, które klikają różne przyciski szybciej niż człowiek, biorą `tap` z `tests/stuk.js`.
 
-`tests/klawiatura.js` udaje klawiaturę iPhone'a, która zakrywa dół strony (podmieniony `visualViewport`), i w dwunastu arkuszach z polami, na dużym i małym iPhonie, sprawdza, że pole z kursorem i przycisk zapisu są nad nią, pole szukania nie skacze przy pisaniu, a po schowaniu klawiatury arkusz wraca na miejsce. Prawdziwej klawiatury żaden test nie widzi.
+`tests/klawiatura.js` udaje klawiaturę iPhone'a, która zakrywa dół strony (podmieniony `visualViewport`), i w jedenastu arkuszach z polami, na dużym i małym iPhonie, sprawdza, że pole z kursorem i przycisk zapisu są nad nią, pole szukania nie skacze przy pisaniu, a po schowaniu klawiatury arkusz wraca na miejsce. Prawdziwej klawiatury żaden test nie widzi.
 
 `tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
 
@@ -325,7 +330,13 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 `tests/palcem.js` sprawdza liczby przesuwane palcem w bok (gramy na liście dnia, waga i minuty basenu na Diecie, Cofnij, przewijanie w pionie bez zmiany liczby), cały posiłek jednym zdaniem i „+” przy każdym wyniku szukania. `tests/zdanie.js` sprawdza bez przeglądarki samo rozpoznawanie zdań (95 zdań) i to, że nazwa jednego produktu wpisana w szukanie nie jest brana za posiłek.
 
+`tests/liczba-palcem.js` sprawdza to samo na dużych liczbach z − i + (porcja, waga, cele, minuty i dystans cardio) i w „Popraw serie”: na zwykłym polu leży przezroczysty chwyt (`pasN` w `ui/pas.js`), palec w bok zmienia liczbę, stuknięcie otwiera klawiaturę, przerwany gest oddaje poprzednią wartość. Do tego przerwy i przygotowanie z przycisków oraz listę ćwiczeń w „Dodaj” i „Zamień”. Cała droga dwa razy, drugi raz z udawanym przełącznikiem iPhone'a.
+
+`tests/duza-czcionka.js` podstawia rozmiar czcionki systemowej i sprawdza, że „Większy tekst” z Ustawień iPhone'a powiększa teksty Szlifu (do 135%, `tekst` w `ui/app.js`), a na najmniejszym iPhonie nic się nie ucina i nie nachodzi na siebie. Samego odczytu czcionki systemowej nie widzi żaden test, tylko prawdziwy iPhone.
+
 `tests/lodowka.js` sprawdza „Z lodówki”: porę posiłku, różne propozycje, świeże mięso po dwóch wpisach, dzień bez celu, ciążę, 400 losowych dni (nic ponad pasmo, zwykłe porcje) oraz wpis jednym stuknięciem i Cofnij na ekranie. `node tests/lodowka.js silnik` puszcza samą część bez przeglądarki.
+
+`tests/historia.js` sprawdza wczytywanie historii z innej aplikacji na wymyślonych plikach w układzie Hevy, Strong i FitNotes: jednostki, rozgrzewki, ten sam plik drugi raz, cofnięcie, zachowanie dawnych wpisów, pięć lat treningów i wersję angielską.
 
 `tests/plan-zdanie.js` sprawdza „Nowy plan” z tekstu: 29 wymyślonych planów (dyktowane, notatki, tabelki, dni) odczytanych co do serii, każdą nazwę z listy ćwiczeń, śmieci zamiast planu, a na ekranie poprawki, które zostają przy dalszym dyktowaniu, zapis, Cofnij i ręczny edytor. `silnik` puszcza samo czytanie tekstu.
 

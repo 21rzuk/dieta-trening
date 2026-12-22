@@ -116,7 +116,7 @@ async function klikaj(b,o,nr){
 
 async function naCzas(b,O){const wyn=[];
   for(const t of zadania(D,czytaj)){const o=O.find(x=>x.id===t.osoba),p=await otworz(b,o),m={stukniecia:0,znaki:0};
-    m.tap=async s=>{const l=p.locator(s).first();await l.tap({timeout:4000,force:await l.evaluate(e=>!!e.nextElementSibling&&e.nextElementSibling.tagName==='HS-N')});m.stukniecia++;await p.waitForTimeout(120)};m.pisz=async(s,v)=>{await m.tap(s);await p.locator(s).first().fill(v);m.znaki+=v.length;await p.waitForTimeout(1200)};
+    m.tap=async s=>{const l=p.locator(s).first();await l.tap({timeout:4000,force:await l.evaluate(e=>!!e.nextElementSibling&&e.nextElementSibling.tagName==='HS-N'||!!e.parentNode.querySelector('.nbp'))});m.stukniecia++;await p.waitForTimeout(120)};m.pisz=async(s,v)=>{await m.tap(s);await p.locator(s).first().fill(v);m.znaki+=v.length;await p.waitForTimeout(1200)};
     let ok=false,e='';try{if(t.przygotuj){await t.przygotuj(p);await p.waitForTimeout(200)}await t.rob(m);await p.waitForTimeout(200);ok=await t.ok(p)}catch(x){e=x.message.split('\n')[0]}
     const razem=m.stukniecia+m.znaki;wyn.push({id:t.id,nazwa:t.nazwa,stukniecia:m.stukniecia,znaki:m.znaki,razem,limit:t.limit,ok});
     if(!ok)await zglos(p,o,'zadanie-nieudane','Zadanie',t.id,`${t.nazwa}${e?': '+e:''}`,[]);else if(razem>t.limit)await zglos(p,o,'za-duzo-stukniec','Zadanie',t.id,`${t.nazwa}: ${razem}, cel ${t.limit}`,[]);
@@ -155,7 +155,7 @@ async function uszkodzone(b){const Z=[['urwany plik zapisu','{"days":{"2026-12-2
   let czasy=[],dwa={},trwa=0;const kolejka=DWA?[]:O.map((o,i)=>[o,i]).filter(([o])=>!TYLKO||o.id===TYLKO).map(x=>()=>klikaj(b,...x));if(!TYLKO&&!DWA)kolejka.push(async()=>{czasy=await naCzas(b,O);await edytorPlanu(b,O)},async()=>{await formularze(b,O);await uszkodzone(b)});
   if(!TYLKO)dwa=dwaRazy(b,O,NOW,{otworz,czytaj,sens,roznica,zglos,kolejka,tylko:EKRAN});
   await Promise.all(Array.from({length:ROWNO},async()=>{for(;;){const f=kolejka.shift();if(f){trwa++;await f();trwa--}else if(trwa)await new Promise(r=>setTimeout(r,50));else return}})); // zadanie w toku może jeszcze dołożyć następne
-  await b.close();if(!TYLKO)console.log(`dwa szybkie stuknięcia: ${dwa.przyciski} przycisków, ${Math.round((Date.now()-t0)/1000)} s`);
+  await b.close();if(!TYLKO)console.log(`ekran po ekranie: ${dwa.ekrany} ekranów, ${dwa.przyciski} przycisków po dwa stuknięcia, ${Math.round((Date.now()-t0)/1000)} s`);
   if(DWA){const l=[...znalezione.values()];for(const z of l)console.log(`${z.rodzaj} · ${REGULY[z.regula][1]} · ${z.el} · ${z.opis} · ${z.ekrany.slice(0,3).join('; ')}`);process.exit(l.some(z=>z.rodzaj==='blad')?1:0)}
   for(const[k,z]of znalezione)if(z.regula==='wolno'&&z.ile<3)znalezione.delete(k); // jedno zacięcie to zwykle komputer testowy, nie aplikacja
   const R=['blad','niewygoda','drobiazg'],lista=[...znalezione.values()].sort((a,b)=>R.indexOf(a.rodzaj)-R.indexOf(b.rodzaj)||a.regula.localeCompare(b.regula)||b.ile-a.ile);

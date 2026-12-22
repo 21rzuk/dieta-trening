@@ -96,7 +96,7 @@ const LATKI = {
     ["if(!parItem&&!swapItem)lsSet('fit.skan','kod');", ""],
     [/  else if\(t\.id==='prf'\)[^\n]*\n/, ''],
     [/  zd:\{u:'g'[^\n]*\n/, ''],
-    ["import {DRUGI,INNY,naDrugi,wJezyku} from", "import {DRUGI,INNY,naDrugi,wJezyku,wz} from"],
+    ["import {DRUGI,INNY,naDrugi,wJezyku} from", "import {DRUGI,INNY,naDrugi,plEx,wJezyku,wz} from"],
     ["ui\\/app\\.js", "ui\\/app-en\\.js"],
     ["'produkty.txt?v='", "'" + PRE + "i18n/products-en.txt?v='"],
     ["'polityka.html'", "'" + PRE + "polityka.html'", 2],
@@ -107,10 +107,13 @@ const LATKI = {
     [/<div class="card nag" style="margin-top:18px"><b>Promocje z gazetek<\/b>.*?<\/button>'}<\/div><\/div>/, ""],
     ["getJSON(u('pl'))", "getJSON(u('world'))"],
     ["if(!j||!(j.products||[]).length)j=await getJSON(u('world'));", ""],
-    ["t.label.toLowerCase()", "t.label"]],
+    ["t.label.toLowerCase()", "t.label"],
+    // partie w wyborze ćwiczenia: wzorce EXW na polskim odpowiedniku nazwy
+    ["EXW.findIndex(([re])=>re.test(nz(n)))", "EXW.findIndex(([re])=>re.test(nz(plEx(n))))"],
+    ["EXW.filter(([re])=>re.test(k))", "EXW.filter(([re])=>re.test(nz(plEx(k))))"]],
 };
 // wzorce na polskie nazwy ćwiczeń: test na polskim odpowiedniku nazwy; nowe wzorce w core/trening.js wchodzą tu same
-const naCw = (f, re) => f === 'core/historia.js' && /pomocą/.test(re) || f === 'ui/okladki.js' && /sztang|\^Podc/.test(re) || f === 'core/trening.js' && /\p{L}{3}/u.test(re.replace(/\\u[\da-f]{4}/g, '')) || f === 'ui/app.js' && /hantl|sztang/.test(re);
+const naCw = (f, re) => f === 'core/historia.js' && /pomocą/.test(re) || f === 'ui/okladki.js' && /sztang|\^Podc/.test(re) || f === 'core/trening.js' && /\p{L}{3}/u.test(re.replace(/\\u[\da-f]{4}/g, '')) || f === 'ui/app.js' && /hantl|sztang/.test(re) && !/siedzac|na modl/.test(re); // te dwa są w EXW, patrz LATKI
 
 function latki(f, s) {
   for (const [a, b, n = 1] of LATKI[f] || []) {

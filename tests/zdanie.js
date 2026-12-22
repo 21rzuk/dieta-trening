@@ -146,6 +146,6 @@ const jest=q=>N.some(n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n
 const cz=s=>s.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim(),Q=[...new Set(BASE.map(f=>cz(f.name).toLowerCase()).flatMap(x=>[x,...[2,3,4].map(k=>x.split(' ').slice(0,k).join(' '))]))].filter(x=>x.length>5&&x.includes(' ')),zle=Q.filter(wyp);
 ok(zle.length<=Q.length*.005,`nazwy wbudowanych produktów wpisane w szukanie: ${zle.length} z ${Q.length} pokazuje posiłek nad wynikami ${zle.slice(0,6).join(', ')}`);
 for(const z of['sos do spaghetti','pizza cztery sery','liść laurowy','fasolka po bretońsku','ryba po grecku'])ok(!wyp(z),`„${z}” to szukanie`);
-for(const z of['kurczak 180 ryż 100','dwa jajka i skyr','ryż 100 g','banan jogurt migdały'])ok(wyp(z),`„${z}” to posiłek`);
+for(const z of['kurczak 180 ryż 100','dwa jajka i skyr','ryż 100 g','banan jogurt migdały','tost z serem, bułka i coś dziwnego','parówki, bułka z keczupem'])ok(wyp(z),`„${z}” to posiłek`);
 const t0=performance.now();for(let i=0;i<20;i++)for(const x of STROJONE)zdanie(x[1],J1);const ms=(performance.now()-t0)/20/STROJONE.length;ok(ms<15,`szybkość: ${ms.toFixed(2)} ms na zdanie`);
 console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

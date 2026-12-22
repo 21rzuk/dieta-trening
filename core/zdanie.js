@@ -232,7 +232,9 @@ function ilosc(w,T,J){
    to dalej szukanie jednego; sygnałem jest ilość, „i”, przecinek, „zjadłem” albo trzeci produkt.
    0: szukanie, 1: posiłek, chyba że jest produkt o takiej nazwie („pizza cztery sery”), 2: posiłek, bo części rozdziela „i” albo przecinek. */
 export function posilek(tekst,wynik){
+  /* „kotlet z ziemniakami”: dwa znane produkty, a drugi w narzędniku, więc dołożony („sok z pomarańczy” to jeden). Zupy, ciasta, placki i sosy mówią po „z”, jakie są. */
+  const zDod=(T,w)=>T.some((t,i)=>i&&t.t==='w'&&t.nar&&T[i-1].t==='p'&&/^ze?$/.test(T[i-1].r))&&!/^(zup|ciast|plac|sos)/.test(nz(w[0].name));
   const T=kawalki(tekst),P=wynik.filter(x=>!x.brak).length,B=wynik.length-P,i=T.some(t=>t.t==='i'||t.t==='|'),tak=x=>x?P>1&&i?2:1:0;if(!P)return 0;
   if(T.some(t=>t.t==='A'))return tak(P>B||P>1);
   if(T.some(t=>t.t==='f'&&/^(z?jad|wypi|pil|mial)/.test(t.r)))return tak(P>=B);
-  return tak(P>2&&P>B||P>1&&P>B&&T.some(t=>t.t==='|')||P>1&&!B&&(i||T.some(t=>t.t==='f')))} // z przecinkiem wystarczą dwa znane produkty na jeden nieznany
+  return tak(P>2&&P>B||P>1&&P>B&&T.some(t=>t.t==='|')||P>1&&!B&&(i||T.some(t=>t.t==='f'))||P===2&&!B&&zDod(T,wynik))} // z przecinkiem wystarczą dwa znane produkty na jeden nieznany

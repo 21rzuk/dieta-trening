@@ -140,13 +140,13 @@ for(const[tyt,L,min]of[['strojone',STROJONE,37],['kontrolne',KONTROLNE,37],['św
   for(const[h,z,e]of L){const O=zdanie(z,h?J1:J0),g=good(e,O);n+=g;if(v||!g)console.log('     '+(g?'':'źle: ')+z+' → '+show(O))}
   ok(n>=min,`zdania ${tyt}: ${n} z ${L.length}`)}
 // zwykłe szukanie: krótka lista i nazwy z bazy (całe, 2, 3 i 4 pierwsze słowa); jak w flist: przy posilek()=1 wygrywa produkt o takiej nazwie
-const S=SZUKANIE.filter(z=>posilek(z,zdanie(z,J0))||posilek(z,zdanie(z,J1)));ok(!S.length,`zwykłe szukanie: ${SZUKANIE.length-S.length} z ${SZUKANIE.length} zostaje szukaniem ${S.join(', ')}`);
 const DB=fs.readFileSync(__dirname+'/../produkty.txt','utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>nz(l.split('|')[1])),N=[...BASE.map(f=>nz(f.name)),...DB];
-const jest=q=>N.some(n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')}),wyp=q=>{const p=posilek(q,zdanie(q,J0));return p===2||p===1&&!jest(nz(q))};
-const cz=s=>s.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim(),Q=[...new Set(BASE.map(f=>cz(f.name).toLowerCase()).flatMap(x=>[x,...[2,3,4].map(k=>x.split(' ').slice(0,k).join(' '))]))].filter(x=>x.length>5&&x.includes(' ')),zle=Q.filter(wyp);
+const jest=q=>N.some(n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')}),wyp=(q,J=J0)=>{const p=posilek(q,zdanie(q,J));return p===2||p===1&&!jest(nz(q))};
+const S=SZUKANIE.filter(z=>wyp(z)||wyp(z,J1));ok(!S.length,`zwykłe szukanie: ${SZUKANIE.length-S.length} z ${SZUKANIE.length} zostaje szukaniem ${S.join(', ')}`);
+const cz=s=>s.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim(),Q=[...new Set(BASE.map(f=>cz(f.name).toLowerCase()).flatMap(x=>[x,...[2,3,4].map(k=>x.split(' ').slice(0,k).join(' '))]))].filter(x=>x.length>5&&x.includes(' ')),zle=Q.filter(q=>wyp(q));
 ok(zle.length<=Q.length*.005,`nazwy wbudowanych produktów wpisane w szukanie: ${zle.length} z ${Q.length} pokazuje posiłek nad wynikami ${zle.slice(0,6).join(', ')}`);
-for(const z of['sos do spaghetti','pizza cztery sery','liść laurowy','fasolka po bretońsku','ryba po grecku'])ok(!wyp(z),`„${z}” to szukanie`);
-for(const z of['kurczak 180 ryż 100','dwa jajka i skyr','ryż 100 g','banan jogurt migdały','tost z serem, bułka i coś dziwnego','parówki, bułka z keczupem'])ok(wyp(z),`„${z}” to posiłek`);
+for(const z of['sos do spaghetti','pizza cztery sery','liść laurowy','fasolka po bretońsku','ryba po grecku','sok z pomarańczy','kawa z mlekiem','jajecznica z trzech jajek','pomidorowa z makaronem','ciasto z truskawkami','naleśniki z dżemem'])ok(!wyp(z),`„${z}” to szukanie`);
+for(const z of['kurczak 180 ryż 100','dwa jajka i skyr','ryż 100 g','banan jogurt migdały','tost z serem, bułka i coś dziwnego','parówki, bułka z keczupem','kotlet schabowy z ziemniakami','schabowy z frytkami','kiełbasa z chlebem','bułka z masłem'])ok(wyp(z),`„${z}” to posiłek`);
 for(const[z,e]of[['skyr 150 gram banan i 30 gram migdałów','skyr 150 150; ^banan 110 130; ^migdal 30 30'],['banan 150 gram skyru i orzechy','^banan 110 130; skyr 150 150; ^orzech 20 40']])ok(good(e,zdanie(z,J0)),`„${z}”: gramy przed mianownikiem należą do poprzedniego produktu, przed dopełniaczem do następnego`);
 const t0=performance.now();for(let i=0;i<20;i++)for(const x of STROJONE)zdanie(x[1],J1);const ms=(performance.now()-t0)/20/STROJONE.length;ok(ms<15,`szybkość: ${ms.toFixed(2)} ms na zdanie`);
 console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

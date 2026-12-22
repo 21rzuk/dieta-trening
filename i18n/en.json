@@ -1965,7 +1965,8 @@
   "Trzy ostatnie kopie, które Szlif zrobił sam.": "The last three backups Szlif made on its own.",
   "Zapis nie działa ·": "Saving is not working ·",
   "Wersja {0}{1} · prywatność": "Version {0}{1} · privacy",
-  "Kopia zapasowa: {0}.": "Backup: {0}."
+  "Kopia zapasowa: {0}.": "Backup: {0}.",
+  "Zapisz: {0}, {1} min": "Save: {0}, {1} min"
  },
  "bez": [
   "Good Lood",
@@ -3134,7 +3135,9 @@
   "class=\"z0 pr\"",
   ".ex.on .pr",
   "proba",
-  "ga"
+  "ga",
+  "data-a=\"cQuick\" data-n=\"{0}\"",
+  ".dk [aria-pressed=true]"
  ],
  "porcje": {
   "szklanka": "cup",

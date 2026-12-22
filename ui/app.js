@@ -166,6 +166,7 @@ function dodatek(gotowe){ // pierwsza z tych rzeczy, które dziś mają sens; re
   const zs=!(swieto(cur)&&day(cur).stol)&&zaleglyStol(cur);
   if(zs)return{k:'stol',n:zs.n,c:()=>dkBtn(`data-a="stol" data-k="${zs.k}"`,'Co było na talerzu?',dkX(`data-a="stPom" data-k="${zs.k}"`,'Pomiń'))};
   if(zkTrwa()){const L=zkWid(),n=L.filter(x=>x.ok).length;return{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"',`Lista zakupów · ${n} z ${L.length}`)}}
+  const ch=cHabit();if((gotowe||new Date().getHours()>=14)&&ch&&ch.d===new Date().getDay()&&!cardios().some(w=>w.date===today()))return{k:'basen',n:ch.name,c:()=>dkBtn(`data-a="cQuick" data-n="${esc(ch.name)}"`,`Zapisz: ${esc(ch.name)}, ${cmin||cPrev(ch.name)} min`)}; // w dniu, w którym się go zwykle robi; rano nie zajmuje miejsca
   if(gotowe&&kopiaT())return{k:'kopia',n:'Kopia',c:()=>dkBtn('data-a="backup"','Zapisz kopię wpisów',dkX('data-a="nagLater"','Później'))};
   if((gotowe||new Date().getHours()>=14)&&celStan().z)return{k:'cel',n:'Cel',c:()=>dkBtn('data-a="celP"',celPyt(celStan()))};
   if(gotowe&&revNow())return{k:'cel',n:'Cel',c:()=>dkBtn('data-a="kal"','Zobacz przegląd celu')};
@@ -341,7 +342,7 @@ function celStan(){const g=S.settings,pr=g.prof||{},y=new Date().getFullYear();
   if(!pr.pocz||!pr.at||dayNo(today())-dayNo(pr.at)>=14)return{};
   const P=fromProf(pr,lastW(),y),o=plan(P);if(o.blocked)return{};const z=zDni(10,pr.at),e=zTygodnia(o.est,z,pr.goal);if(!e)return{band:pr.pocz};
   const k=e/o.tdeeF,np=plan({...P,k});return Math.abs(np.kcal-g.kcal)<100?{}:{band:pr.pocz,np,k,z}}
-const celPyt=c=>c.np?`Cel ${c.np.kcal} zamiast ${S.settings.kcal}?`:`Jesz średnio ${r(c.z.sr/10)*10} kcal`,celPS=c=>sheet('Cel z Twoich wpisów',`<p>Jesz średnio ${r(c.z.sr/10)*10} kcal. ${c.np?celPyt(c):'Co dalej?'}</p><div class="btns">${c.np?'<button class="btn sec2" data-a="poczOk" data-v="0">Zostaw</button><button class="btn" data-a="poczOk" data-v="1">Zmień</button>':OBG.map(([k,t])=>`<button class="btn sec2" data-a="cel" data-g="${k}">${t}</button>`).join('')}</div>${c.np?'':'<button class="btn ghost wide" data-a="propNie">Bez celu</button>'}`);
+const celPyt=c=>c.np?`Cel ${c.np.kcal} zamiast ${S.settings.kcal}?`:`Jesz średnio ${r(c.z.sr/10)*10} kcal`,celPS=c=>sheet('Cel z Twoich wpisów',`<p>Jesz średnio ${r(c.z.sr/10)*10} kcal. ${c.np?celPyt(c):'Co dalej?'}</p><div class="btns" style="margin-top:14px">${c.np?'<button class="btn sec2" data-a="poczOk" data-v="0">Zostaw</button><button class="btn" data-a="poczOk" data-v="1">Zmień</button>':OBG.map(([k,t])=>`<button class="btn sec2" data-a="cel" data-g="${k}">${t}</button>`).join('')}</div>${c.np?'':'<button class="btn ghost wide" data-a="propNie">Bez celu</button>'}`);
 const kgw=x=>d1(Math.abs(x))+'\u00a0kg';
 const trendTxt=v=>{const a=v.slopeKgWk,pl=v.plannedKgWk,dir=Math.abs(a)<0.05?'stoi w miejscu':(a<0?'spada o ':'rośnie o ')+kgw(a)+' tygodniowo';
   return`Twoja waga ${dir}, a plan zakłada ${pl?(pl<0?'spadek o ':'wzrost o ')+kgw(pl)+' tygodniowo':'utrzymanie wagi'}.`};
@@ -1034,7 +1035,7 @@ const A={
     toast('Dodano do kupionych: '+pl(n,'produkt','produkty','produktów'),()=>{S.bought=b;S.par=m;persist();par=was;parShow(0)})},
   kupAll(){kupAll=1;flist()},
   kupDel(){const k=kid(pick.f.name),x=S.bought[k];if(!x)return;S.bought[k]={...x,off:1};put('bought',k);A.add({m:addMeal});toast('Usunięto z kupionych: '+x.name,()=>{S.bought[k]=x;put('bought',k);if($('#fl'))flist()})},
-  dkSel(d){dkS=d.k;dkI=/^m/.test(d.k)?ileM(+d.k[1]):0;render()},
+  dkSel(d){dkS=d.k;dkI=/^m/.test(d.k)?ileM(+d.k[1]):0;render();const b=$('.dk [aria-pressed=true]');if(b)b.scrollIntoView({inline:'nearest',block:'nearest'})},
   kal(){kalS()},
   idz(d){close();cur=d.k;$('#toast').classList.remove('on');dkS=null;tab='dieta';render();scrollTo(0,0)},
   tab(d){if(tab!==d.t){trSel=null;dkS=null;$('#toast').classList.remove('on')}else if(d.t==='dieta'&&cur!==today())cur=today();tab=d.t;render();scrollTo(0,0)},

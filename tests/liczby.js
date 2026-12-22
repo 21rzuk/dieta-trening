@@ -1,4 +1,4 @@
-// Test: liczby niemożliwe nie wchodzą do zapisu (minus, litery, za dużo zer), edytor planu nie gubi ćwiczeń, uszkodzony zapis nie zostawia
+// Test: liczby niemożliwe nie wchodzą do zapisu (minus, litery, za dużo zer), plan z klocków nie gubi ćwiczeń, uszkodzony zapis nie zostawia
 // pustego ekranu, przycisk zapisu jest widoczny bez przewijania, a drugie szybkie stuknięcie nie trafia w to, co było pod arkuszem.
 // Dane są wymyślone. 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/liczby.js
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
@@ -36,15 +36,14 @@ const refuses=async(a,sel,vals,save,name)=>{const out=[];for(const v of vals){co
   if(!w.every(Boolean))out.push(v+' → „'+t+'” '+w.map(Number).join(''))}return out};
 const T=[];const test=f=>T.push(f);
 
-test(async()=>{const a=await open(),p=a.p;await a.go('trening'); // edytor planu
-  await a.tap('[data-a=trPlus]');await a.tap('[data-a=zpNew]');await a.tap('#zpl [data-a=editR]');await a.set('#en0','Przysiad');await a.tap('[data-a=edAdd]');await a.tap('[data-a=edAdd]');await a.set('#en2','Martwy ciąg');await a.tap('[data-a=saveR]');
-  ok(await a.toast()==='Podaj nazwę planu'&&await p.inputValue('#en2')==='Martwy ciąg','nowy plan bez nazwy: prośba o nazwę, wiersze zostają');
-  await a.set('#rn','Test');await a.tap('[data-a=saveR]');let r=Object.values((await a.S()).routines).find(x=>x.name==='Test');
-  ok(r&&r.ex.map(e=>e.name).join()==='Przysiad,Martwy ciąg','po dopisaniu nazwy zapisują się oba ćwiczenia, a pusty wiersz odpada');
-  await a.tap('[data-a=trPlus]');await a.tap('[data-a=zpNew]');await a.tap('#zpl [data-a=editR]');await a.set('#rn','Drugi');await a.tap('[data-a=edDel]');await a.tap('[data-a=saveR]');ok(await a.toast()==='Dodaj choć jedno ćwiczenie','plan bez ćwiczeń: prośba o ćwiczenie');
-  await a.tap('[data-a=edAdd]');ok(await p.locator('#en0').count()===1&&await p.inputValue('#rn')==='Drugi','„+ Ćwiczenie” dalej działa, nazwa zostaje');await a.set('#en0','Plank');
-  const x=[...await refuses(a,'#es0',['99999','-3','abc'],'[data-a=saveR]','serie w „Plank”'),...(await a.set('#es0','3'),await refuses(a,'#er0',['99999','-5','8-900'],'[data-a=saveR]','powtórzenia w „Plank”'))];ok(!x.length,'plan: niemożliwe serie i powtórzenia nie przechodzą '+x);
-  await a.set('#er0','8-12');await a.tap('[data-a=saveR]');r=Object.values((await a.S()).routines).find(x=>x.name==='Drugi');ok(r&&r.ex[0].sets===3&&r.ex[0].reps==='8-12'&&await a.shut(),'po poprawieniu plan się zapisuje');await a.ctx.close()});
+test(async()=>{const a=await open(),p=a.p,nowy=async()=>{await a.tap('[data-a=trPlus]');await p.waitForTimeout(350);await a.tap('[data-a=zpNew]');await p.waitForTimeout(350);await a.tap('#zpl [data-a=editR]');await p.waitForTimeout(350)};await a.go('trening'); // nowy plan z listy
+  await nowy();ok(await p.locator('[data-a=klKon]').isDisabled(),'nowy plan bez ćwiczeń: „Dalej” nieczynne');
+  await a.set('#xn','Moje własne');await a.tap('[data-a=klWpis]');await p.waitForTimeout(350);await a.set('#xn','moje WŁASNE');await a.tap('[data-a=klWpis]');ok(await a.toast()==='To ćwiczenie już jest w planie','to samo ćwiczenie drugi raz: komunikat, nic nie dochodzi');
+  await a.set('#xn','');await a.tap('#xl [data-a=klPick]');await p.waitForTimeout(350);const n0=Object.keys((await a.S()).routines).length;await a.tap('[data-a=klKon]');await p.waitForTimeout(350);let r=Object.values((await a.S()).routines).find(x=>x.ex.some(e=>e.name==='Moje własne'));
+  ok(n0===1&&r&&r.ex.length===2&&!!r.name,'oba ćwiczenia zapisane, plan od razu ma nazwę („'+(r&&r.name)+'”)');const id=r.id,rr=async()=>(await a.S()).routines[id];
+  await a.set('#rn','Drugi');await a.set('#rn','   ');ok((await rr()).name==='Drugi','pusta nazwa nie kasuje poprzedniej');await a.set('#rn','Nazwa <b>&"');ok((await rr()).name==='Nazwa <b>&"'&&(await p.locator('.plb').textContent()).includes('Nazwa <b>&"'),'nazwa ze znakami HTML pokazuje się jako tekst');await a.tap('#sheet .btns [data-a=close]');await p.waitForTimeout(350);
+  await a.tap('.klk[data-i="0"] .plr');await p.waitForTimeout(350);const skraj=async(f,plus)=>{const l=p.locator('.klk.on [data-f='+f+']');await l.scrollIntoViewIfNeeded();const q=await l.boundingBox();for(let i=0;i<14;i++)await p.touchscreen.tap(plus?q.x+q.width-14:q.x+14,q.y+q.height/2)},x=[];
+  for(const[f,plus]of[['s',0],['s',1],['lo',0],['hi',0],['hi',1],['lo',1]]){await skraj(f,plus);const e=(await rr()).ex[0],[lo,hi=lo]=String(e.reps).split('-').map(Number);if(!(e.sets>=1&&e.sets<=20&&lo>=1&&hi>=lo&&hi<=100))x.push(f+(plus?'+ ':'− ')+JSON.stringify(e))}ok(!x.length,'liczby klocka na skrajach: serie od 1, koniec zakresu nigdy poniżej początku '+x);await a.ctx.close()});
 
 test(async()=>{const a=await open();await a.tap('[data-a=add]');await a.tap('[data-a=newFood]');await a.set('#fn','Test'); // własny produkt i porcja
   const x=[];for(const[s,n]of[['#fk','kalorie'],['#fp','białko'],['#ff','tłuszcz'],['#fc','węglowodany'],['#fg','porcja']]){x.push(...await refuses(a,s,['-5','99999','abc'],'[data-a=saveFood]',n));await a.set(s,s==='#fg'?'150':'')}ok(!x.length,'własny produkt: złe liczby nie przechodzą '+x);
@@ -86,12 +85,12 @@ const razy2=async(a,sel)=>{const p=a.p,q=await pkt(p,sel);await p.touchscreen.ta
   const pod=await p.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y).closest('[data-a],pas-n,#toast button');return e?e.dataset.a||e.dataset.k||'cofnij':''},q);await p.touchscreen.tap(...q);await p.waitForTimeout(250);return pod};
 const BASEN=Object.fromEntries([1,2,3,4,5,6].map(t=>{const d=D(-7*t);return['b'+t,{id:'b'+t,u:1,kind:'cardio',name:'Basen',date:dk(d),start:+d,end:+d+27e5,min:45,ex:[]}]})),NA9=JSON.stringify({...SEED,days:{...SEED.days,[dk(NOW)]:{id:dk(NOW),u:1,items:Array.from({length:9},(_,i)=>({id:'n'+i,name:'Produkt '+i,meal:i%3,g:100,kcal:100,p:5,f:5,c:5}))}}});
 const ile=async a=>{const s=await a.S(),d=s.days[dk(NOW)]||{items:[]},w=Object.values(s.workouts);return[d.items.length,d.weight||0,w.filter(w=>w.kind).length,w.filter(w=>!w.end).length,await a.shut()?'':(await a.p.locator('#sheet .top h2').innerText()).toLowerCase()].join()};
-const dodaj=q=>async a=>{await a.tap('[data-a=add][data-m="0"]');if(q)await a.p.fill('#q',q)},plan=async a=>{await a.go('trening');await a.tap('[data-a=editR][data-id]')};
+const dodaj=q=>async a=>{await a.tap('[data-a=add][data-m="0"]');if(q)await a.p.fill('#q',q)},plan=async a=>{await a.go('trening');await a.tap('.klk[data-i="0"] .plr');await a.p.locator('[data-a=klDel]').scrollIntoViewIfNeeded()};
 const wToku=async a=>{await a.go('trening');await a.tap('[data-a=start][data-id=a],[data-a=startT][data-id=a]')},serie=async a=>Object.values((await a.S()).workouts).find(w=>!w.end).ex[0].sets.map(s=>+s.done).join('');
 // [nazwa, dane, co przedtem, przycisk, ile ma być: wpisy dziś, waga, cardio, treningi w toku, arkusz; albo własny licznik]
 for(const czesc of[
   [['Bez zmian',,,'[data-a=wSame]','0,81.5,0,0,'],['basen',JSON.stringify({...SEED,routines:{},workouts:BASEN}),,'[data-a=cQuick]','0,0,7,0,'],['jak wczoraj',,,'[data-a=tpl]','1,0,0,0,'],['+ z listy',,dodaj(),'#fl [data-a=quick]','1,0,0,0,dodaj do: śniadanie']],
-  [['+ z szukania',,dodaj('ser'),'#fl [data-a=quick]','1,0,0,0,dodaj do: śniadanie'],['× w zdaniu',,dodaj('jajko, banan, skyr i ryż'),'[data-a=zdDel]',a=>a.p.locator('[data-a=zdDel]').count(),3],['× w planie',,plan,'[data-a=edDel]',a=>a.p.locator('[data-a=edDel]').count(),4]],
+  [['+ z szukania',,dodaj('ser'),'#fl [data-a=quick]','1,0,0,0,dodaj do: śniadanie'],['× w zdaniu',,dodaj('jajko, banan, skyr i ryż'),'[data-a=zdDel]',a=>a.p.locator('[data-a=zdDel]').count(),3],['usuń z planu',,plan,'[data-a=klDel]',async a=>(await a.S()).routines.a.ex.length,4],['ćwiczenie z listy',,async a=>{await a.go('trening');await a.tap('[data-a=klAdd]')},'#xl [data-a=klPick]',async a=>(await a.S()).routines.a.ex.length,6]],
   [...[0,3,6].map(n=>[`gramy ${n+1}. produktu`,NA9,,`#v pas-n[data-id=n${n}]`,async a=>{await a.p.waitForTimeout(500);return await ile(a)+' '+await a.p.inputValue('#g')+' g'},'9,0,0,0,zmień porcję 100 g']),
     ['+ seria',,wToku,'[data-a=setAdd]',serie,'0000']],
   [['ptaszek 1. serii',,wToku,'[data-a=tick][data-e="0"][data-s="0"]',serie,'100'],['ptaszek 2. serii',,wToku,'[data-a=tick][data-e="0"][data-s="1"]',serie,'010'],
@@ -119,8 +118,8 @@ test(async()=>{for(const view of[[375,667],[390,844]]){const a=await open(undefi
   const vis=async s=>p.evaluate(s=>{const b=document.querySelector(s),r=b.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return document.querySelector('#sheet').scrollTop===0&&r.bottom<=innerHeight&&b.contains(h)},s);
   const end=()=>p.evaluate(()=>{const s=document.querySelector('#sheet'),b=s.querySelector('.sbar');s.scrollTop=1e6;const l=b.previousElementSibling.getBoundingClientRect(),r=b.getBoundingClientRect();return l.bottom<=r.top+1&&s.scrollWidth<=s.clientWidth}); // na samym dole pasek niczego nie zasłania
   const o=[];await a.go('trening');await a.tap('[data-a=showW]');await a.tap('[data-a=editW]');o.push(await vis('[data-a=saveEW]'),await end());await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
-  await a.tap('[data-a=editR][data-id]');o.push(await vis('[data-a=saveR]'),await end());await p.evaluate(()=>document.querySelector('#sheet').scrollTop=0);await a.set('#rn','');await a.tap('[data-a=saveR]');await p.waitForTimeout(60);
-  o.push(await p.evaluate(()=>document.querySelector('#toast').getBoundingClientRect().bottom<=document.querySelector('[data-a=saveR]').getBoundingClientRect().top));await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
+  await a.tap('[data-a=klAdd]');await p.waitForTimeout(350);o.push(await vis('[data-a=klKon]'),await end());await p.evaluate(()=>document.querySelector('#sheet').scrollTop=0);await a.tap('#xl [data-a=klPick]');await p.waitForTimeout(60);
+  o.push(await p.evaluate(()=>document.querySelector('#toast').getBoundingClientRect().bottom<=document.querySelector('[data-a=klKon]').getBoundingClientRect().top));await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
   await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=dieta]');await a.tap('[data-a=calcOpen]');o.push(await vis('[data-a=calcSave]'),await end());await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
   await a.tap('[data-a=settings]');await a.tap('#sheet [data-s=info]');await a.tap('[data-a=ob]');await a.tap('[data-a=obStart]');await a.tap('[data-a=obGoal]');o.push(await vis('[data-a=obMove]'),await end());
   ok(o.every(Boolean),view.join('×')+': „Zapisz” widać od razu w „Popraw serie”, planie i celu ze wzoru, „Dalej” w powitaniu, a komunikat nie zasłania zapisu '+o.map(Number).join(''));await a.ctx.close()}});

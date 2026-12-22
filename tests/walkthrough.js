@@ -239,9 +239,9 @@ await p.locator('[data-a=tick][data-e="0"][data-s="3"]').click();ok(await p.loca
 await p.evaluate(()=>scrollTo(0,0));await p.locator('[data-a=tick][data-e="0"][data-s="3"]').click();await p.waitForTimeout(900);
 const fr=await p.locator('.fin').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight});ok(fr,'po ostatniej serii ekran przewija do Zakończ trening');await shot('12d-finish-card');
 await tap('[data-a=cancelW]');await p.waitForTimeout(200);
-await plan('Push');await tap('[data-a=editR][data-id]');ok((await p.inputValue('#rd'))==='1'&&(await p.inputValue('#er0'))==='5-8','edytor planu pokazuje dzień tygodnia i zakres powtórzeń');await shot('13-editor');
-const e0=await p.inputValue('#en0'),e1=await p.inputValue('#en1');await tap('[data-a=edMove][data-i="0"][data-n="1"]');
-ok((await p.inputValue('#en0'))===e1&&(await p.inputValue('#en1'))===e0&&await p.locator('[data-a=edMove][data-i="0"][data-n="-1"]').isDisabled(),'edytor planu: zmiana kolejności ćwiczeń');await tap('[data-a=close]');
+await plan('Push');await tap('.pls [data-a=editR]');ok(await p.inputValue('#rn')==='Push'&&await p.locator('[data-a=plDz][data-n="1"]').getAttribute('aria-pressed')==='true','nazwa i dzień planu');await shot('13-editor');await tap('#sheet .btns [data-a=close]');await p.waitForTimeout(350);
+const kn=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).routines).find(r=>r.name==='Push').ex.map(e=>e.name)),k0=await kn();await p.locator('.klk[data-i="0"] .klu').focus();await p.keyboard.press('ArrowDown');await p.waitForTimeout(100);const k1=await kn();
+ok(k1[0]===k0[1]&&k1[1]===k0[0]&&k1.length===k0.length,'plan: zmiana kolejności ćwiczeń strzałką na uchwycie');await p.keyboard.press('ArrowUp');await p.waitForTimeout(100);ok((await kn()).join()===k0.join(),'i z powrotem');
 await p.locator('[data-a=showW]').first().click();const wid=await p.locator('[data-a=editW]').getAttribute('data-id');await tap('[data-a=editW]');
 ok(await p.locator('[data-ew]').count()===8,'poprawianie zapisanego treningu: ciężar i powtórzenia każdej serii');
 await p.fill('[data-ew="0:3:r"]','7');await p.fill('[data-ew="0:2:r"]','0');await shot('13b-edit');await tap('[data-a=saveEW]');await p.waitForTimeout(300);
@@ -251,7 +251,7 @@ await tap('#toast button');await p.waitForTimeout(300);ok(await wsets()==='100x8
 // 10. reszta ekranów
 await tap('[data-t=postep]');await p.fill('#wt','84,6');await tap('[data-a=saveW]');await shot('11-progress');
 ok((await p.locator('.stat b').first().innerText()).replace(/\u00a0/g,' ')==='1'&&await p.locator('.cal i.f').count()===1&&await p.locator('.cal i.w').count()===1,'regularność: seria dni, kalendarz z jedzeniem i treningiem');
-await tap('[data-t=trening]');await plan('Pull');await tap('[data-a=editR][data-id]');await p.selectOption('#rd',String(new Date().getDay()));await tap('[data-a=saveR]');
+await tap('[data-t=trening]');await plan('Pull');await tap('.pls [data-a=editR]');await tap(`[data-a=plDz][data-n="${new Date().getDay()}"]`);await tap('#sheet .btns [data-a=close]');await p.waitForTimeout(350);
 await tap('[data-t=dieta]');await tap('[data-a=startT]');ok((await p.locator('.band h1').textContent()).replace(/\u00a0/g,' ').includes('Pull'),'trening w pasku na ekranie Dieta uruchamia trening z planu');await shot('14-today');await tap('[data-a=cancelW]');
 // 11. historia z notatek i progres: OHP 63x5 dwa miesiące temu, teraz 50x8 -> odbudowa formy, cel 52,5 x 8;
 //     podciąganie +20x5 dwa miesiące temu, teraz 8,7,6 bez obciążenia, waga ciała 84,6 -> odbudowa z dociążeniem +2,5 x 6

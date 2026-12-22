@@ -68,6 +68,6 @@ await wiersz(L).locator('.row').tap();await wait(350);await p.fill('#zpi','Moja 
 // wklejone notatki chowają klawiaturę
 await wait(350);await nowy();await p.evaluate(()=>{const t=document.querySelector('#zpt');t.value='A\nPrzysiad 3x8\nŁawa 3x8\nB\nMartwy ciąg 3x5\nOHP 3x8';t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('paste',{bubbles:true}))});await wait(200);
 ok(await p.evaluate(()=>document.activeElement.id!=='zpt')&&/2 dni · 4 ćwiczenia/i.test(await l()),'po wklejeniu klawiatura się chowa, widać gotowe dni');await p.locator('#sheet .top [data-a=close]').tap();await wait(350);ok((await plany()).length===2,'zamknięcie bez zapisu nic nie dodaje');
-// ręczny edytor zostaje
-await nowy();await p.locator('[data-a=editR]',{hasText:'Ułóż ręcznie'}).tap();await wait(350);await p.fill('#rn','Ręczny');await p.fill('#en0','Plank');await p.locator('[data-a=saveR]').tap();await wait(300);ok((await zapis('Ręczny')).startsWith('- Plank 3x'),'„Ułóż ręcznie”: dawny edytor, zapis jak dotąd');
+// układanie z listy zostaje
+await nowy();await p.locator('[data-a=editR]',{hasText:'Ułóż ręcznie'}).tap();await wait(350);await p.locator('.czs [data-k=Z]').tap();await wait();await p.locator('#xl [data-n=Plank]').tap();await wait(350);await p.locator('[data-a=klKon]').tap();await wait(350);await p.fill('#rn','Ręczny');await p.locator('#sheet .btns [data-a=close]').tap();await wait(300);ok((await zapis('Ręczny')).startsWith('- Plank 3x'),'„Ułóż ręcznie”: ćwiczenia z listy, potem nazwa');
 ok(!errs.length,'bez błędów strony '+errs.join('; '));await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

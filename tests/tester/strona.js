@@ -73,6 +73,9 @@ module.exports=()=>{
   T.ciag=async(k,dx)=>{const el=k?T.znajdz(k):T.ruszona,c=el&&await cel(el);if(!c)return null;const h=document.elementFromPoint(c.x,c.y);dotyk('touchstart',h,c.x,c.y);for(const d of[.3,.6,1,1]){await __Z.idz(16);dotyk('touchmove',h,c.x+dx*d,c.y)}await __Z.idz(120);dotyk('touchend',h,c.x+dx,c.y);return{}};
   // główny przycisk najbliżej pola: zapis formularza albo ptaszek serii
   T.zatwierdz=k=>{const b=zapisz(T.znajdz(k)||T.ruszona);if(!b)return null;T.ruszona=b;return klucz(b)};
+  // przycisk przyklejony do ekranu (pulpit, pasek przerwy, arkusz bez przewijania), na którym leży komunikat: trzeba czekać, aż zniknie
+  T.zakrywa=()=>{const t=$('#toast.on');if(!t)return null;const r=t.getBoundingClientRect(),stoi=el=>{for(let e=el.parentElement;e&&e!==document.body;e=e.parentElement){const c=getComputedStyle(e);if(/auto|scroll/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+1)return false;if(c.position==='fixed')return true}return false};
+    const b=[...document.querySelectorAll(ACT)].find(el=>{if(el.disabled||el.closest('#toast')||!vis(el)||!stoi(el))return false;const q=el.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,h=document.elementFromPoint(x,y);return x>r.left&&x<r.right&&y>r.top&&y<r.bottom&&!!h&&!!h.closest('#toast')});return b?{k:klucz(b),txt:txt(b).slice(0,40)}:null};
   T.cofnij=async()=>{const b=$('#toast button');T.ruszona=b;if(!b||b.hidden||!$('#toast').classList.contains('on'))return null;await __Z.idz(400);return T.stuk('',1)};
 
   // ---- niewygody ----

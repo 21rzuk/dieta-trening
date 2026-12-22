@@ -3,16 +3,16 @@ name: Szlif w symulatorze iPhone'a
 on:
   workflow_dispatch:
   push:
-    branches: ['claude/ios-safari']
+    branches: ['claude/ios-safari', 'claude/ios-safari-15']
     paths: ['start.txt', 'project.yml', 'bieg.sh', 'pilot.js', 'Host/**', 'UITests/**', '.github/workflows/ios-safari.yml']
 permissions:
   contents: write
 concurrency:
-  group: ios-safari
+  group: ${{ github.ref_name }}
   cancel-in-progress: true
 jobs:
   pilot:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v5

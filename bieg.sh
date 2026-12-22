@@ -1,7 +1,7 @@
 #!/bin/bash
 # Całość na maszynie z macOS: projekt, symulator, test, pilot. Dziennik budowy trafia do wyników także wtedy, gdy coś się nie uda.
 export OUT=/tmp/wyniki;mkdir -p $OUT;cd "$(dirname "$0")"
-oddaj(){ (cd $OUT && rm -rf .git && git init -q -b w && git add -A && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Budowa" && git push -q -f "https://x-access-token:$GITHUB_TOKEN@github.com/21rzuk/dieta-trening" w:refs/heads/claude/ios-wyniki); }
+oddaj(){ (cd $OUT && rm -rf .git && git init -q -b w && git add -A && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Budowa" && git push -q -f "https://x-access-token:$GITHUB_TOKEN@github.com/21rzuk/dieta-trening" w:refs/heads/${GITHUB_REF_NAME/ios-safari/ios-wyniki}); }
 exec 3>&1;(
 set -x;date;ls -d /Applications/Xcode*.app;xcodebuild -version;xcrun simctl list runtimes;xcrun simctl list devices available|grep -E '^--|iPhone (1[67]|Air|18)';node -v
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false) > $OUT/budowa.txt 2>&1

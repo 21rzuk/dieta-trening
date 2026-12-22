@@ -1,19 +1,24 @@
 // Część testera, która działa w środku strony: lista rzeczy do stuknięcia, odcisk ekranu i pomiar niewygód.
 module.exports=()=>{
   const $=s=>document.querySelector(s),sheetOn=()=>$('#shade')&&$('#shade').classList.contains('on');
-  const T=window.__T={toasts:0,wolne:[]};
-  addEventListener('DOMContentLoaded',()=>{new MutationObserver(()=>T.toasts++).observe($('#toast span'),{childList:true,characterData:true,subtree:true})});
-  try{new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(e.name==='click')T.wolne.push(Math.round(e.processingEnd-e.startTime))})).observe({type:'event',durationThreshold:200})}catch(e){} // bez czekania na narysowanie klatki, bo na komputerze testowym rysuje procesor, a nie karta graficzna
+  const KOMUNIKAT='komunikat na dole ekranu',T=window.__T={toasts:0,klik:0,dotyk:0,prz:0,wolne:[]};
+  addEventListener('DOMContentLoaded',()=>{const t=$('#toast span');if(t)new MutationObserver(()=>T.toasts++).observe(t,{childList:true,characterData:true,subtree:true})});addEventListener('click',()=>T.klik++,true);
+  // po prawdziwym dotyku kliknięcie przychodzi z opóźnieniem, a po odwołanym wcale: czekaj, aż wiadomo, które z dwojga
+  addEventListener('touchstart',e=>{T.prz=0;__Z.czekaj(0).then(()=>{if(e.defaultPrevented)T.prz=1})},{capture:true,passive:true});addEventListener('touchend',e=>{__Z.czekaj(0).then(()=>{if(e.defaultPrevented)T.prz=1;T.dotyk++})},{capture:true,passive:true});
+  T.poDotyku=async([k,d])=>{for(let i=0;i<250&&!(T.dotyk>d&&(T.prz||T.klik>k));i++)await __Z.czekaj(4)};
+  try{new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(e.name==='click'){const el=e.target&&e.target.closest&&e.target.closest(ACT);T.wolne.push([Math.round(e.processingEnd-e.processingStart),el?sig(el):'',el?txt(el).slice(0,40):''])}})).observe({type:'event',durationThreshold:200})}catch(e){} // sama praca aplikacji po stuknięciu, bez czekania na wolny procesor i na narysowanie klatki
+  T.jest=()=>!!$('#v')&&$('#v').children.length>0; // aplikacja stoi na ekranie
+  T.kreci=()=>[...document.querySelectorAll('.spin')].some(vis); // coś się jeszcze wczytuje
   const txt=el=>(el.getAttribute('aria-label')||el.innerText||el.value||el.placeholder||'').replace(/\s+/g,' ').trim();
   const vis=el=>{const r=el.getBoundingClientRect(),c=getComputedStyle(el);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>.05};
   const root=()=>$('#sdz')||(sheetOn()?$('#sheet'):document.body); // #sdz: ekran Sędziego przykrywa wszystko
-  const ACT='button,[data-a],a[href],select,input,textarea,summary,.rg';
+  const ACT='button,[data-a],a[href],select,input,textarea,summary,.rg,pas-n:not(.nbp)';
   const list=()=>[...root().querySelectorAll(ACT)].filter(el=>!el.disabled&&vis(el)&&!(el.type==='range')&&!(el.closest('#toast')&&!$('#toast').classList.contains('on')));
   const sig=el=>el.dataset.a?`[${el.dataset.a}]`:el.id?'#'+el.id:el.dataset.f?`[seria ${el.dataset.f}]`:el.tagName.toLowerCase()+(typeof el.className==='string'&&el.className?'.'+el.className.trim().split(/\s+/)[0]:'');
   T.ekran=()=>{const h=$('#sheet .top h2');if($('#sdz'))return'Sędzia';if(sheetOn())return'Arkusz: '+((h&&h.textContent.split(':')[0].trim())||($('#sheet .wel')?'Powitanie':'bez tytułu'));
-    const t=$('#nav [aria-current=true]');return(t?t.textContent.trim():'?')+(document.querySelector('.set')?' (w trakcie)':'')};
+    const t=$('#nav [aria-current=true]')||$('h1');return(t?t.textContent.trim():'?')+(document.querySelector('.set')?' (w trakcie)':'')};
   T.lista=()=>list().map((el,i)=>({i,a:el.dataset.a||'',s:el.dataset.s||'',tag:el.tagName,type:el.type||'',id:el.id||'',f:el.dataset.f||'',mode:el.inputMode||'',ro:!!el.readOnly,sig:sig(el),txt:txt(el).slice(0,60),
-    on:el.getAttribute('aria-pressed')==='true'||el.getAttribute('aria-current')==='true',ext:el.tagName==='A'}));
+    on:el.getAttribute('aria-pressed')==='true'||el.getAttribute('aria-current')==='true',uchwyt:getComputedStyle(el).touchAction==='none',ext:el.tagName==='A'}));
   T.ruszona=null;
   const pod=(x,y)=>{const h=document.elementFromPoint(x,y),n=h&&h.closest('hs-n'),c=h&&h.closest('.nbp');return n?n.previousElementSibling:c?c.dataset.t?$('#'+c.dataset.t):$(`[data-ew="${c.dataset.f}"]`):h}; // niewidoczny przełącznik na przycisku oddaje mu stuknięcie, a przezroczysty chwyt na liczbie swojemu polu
   const glowny=()=>[...root().querySelectorAll('.btn.wide:not(.ghost):not(.sec2),.btn[data-a^=save]')].find(vis);
@@ -22,40 +27,71 @@ module.exports=()=>{
     if(h!==a)out.push({el:sig(a),opis:`„${txt(a).slice(0,30)}”: przy pisaniu pola nie widać`});if(b){const r=b.getBoundingClientRect();if(r.top+r.height*.7>dol)out.push({el:sig(b),opis:`„${txt(b).slice(0,30)}”: przy pisaniu trzeba schować klawiaturę albo przewinąć ${Math.round(r.bottom-dol)} px`})}return out};
   // przewija do elementu i oddaje punkt, w który trafi palec; zaslania: co leży na wierzchu
   T.cel=i=>{const el=i==null?T.ruszona:list()[i];if(!el||!el.isConnected)return null;T.ruszona=el;let zaslania='';
-    for(const block of['center','start','end']){el.scrollIntoView({block,behavior:'instant'});const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=pod(x,y);
-      if(h&&(el.contains(h)||h.closest('.wh')&&el.dataset.f===h.closest('.wh').dataset.w&&el.closest('.set')===h.closest('.set')||h.contains(el)&&h.closest(ACT)===el.closest(ACT)||(h.closest('label')&&h.closest('label').contains(el))))return{x,y,zaslania:''};zaslania=!h?'krawędź ekranu':h.id==='klaw'?'klawiatura':h.closest('#toast')?'komunikat na dole ekranu':h.closest('#rest')?'pasek przerwy':h.closest('#nav')?'dolny pasek':sig(h)}
+    const sc=sheetOn()?$('#sheet'):document.scrollingElement;
+    for(const block of['center','start','end',-90,-180,90,180]){if(typeof block==='string')el.scrollIntoView({block,behavior:'instant'});else{el.scrollIntoView({block:'center',behavior:'instant'});sc.scrollTop+=block}const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=pod(x,y);
+      if(h&&(el.contains(h)||h.closest('.wh')&&el.dataset.f===h.closest('.wh').dataset.w&&el.closest('.set')===h.closest('.set')||h.contains(el)&&h.closest(ACT)===el.closest(ACT)||(h.closest('label')&&h.closest('label').contains(el))))return{x,y,zaslania:''};zaslania=!h?'krawędź ekranu':h.id==='klaw'?'klawiatura':h.closest('#toast')?KOMUNIKAT:h.closest('#rest')?'pasek przerwy':h.closest('#nav')?'dolny pasek':sig(h)}
     const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,zaslania}};
   // „mniej” przy najmniejszej wartości nic nie robi i to jest w porządku: poznać to po tym, że „więcej” działa (stan wraca na miejsce)
   T.naGranicy=()=>{const e=T.ruszona,s=e&&e.isConnected&&e.dataset.a==='nstep'&&e.dataset,o=s&&document.querySelector(`[data-a=nstep][data-t="${s.t}"][data-n="${-s.n}"]`),i=s&&$('#'+s.t);if(!o||!i)return false;const v=i.value;o.click();const ok=i.value!==v;if(ok)e.click();return ok};
-  T.odcisk=()=>[($('#sdz')||'').innerHTML,$('#v').innerHTML,$('#sheet').innerHTML,$('#rest').className+$('#rest').hidden,sheetOn(),T.toasts,scrollY>>3,$('#sheet').scrollTop>>3,document.activeElement&&sig(document.activeElement),
-    [...document.querySelectorAll('input,select,textarea')].map(e=>e.value).join('|'),[...document.querySelectorAll('details')].map(d=>d.open).join(),localStorage['fit.rest'],localStorage['fit.v1']&&localStorage['fit.v1'].replace(/"savedAt":\d+/,'')].join('¦');
+  const skrot=t=>{let h=5381;for(let i=0;i<t.length;i++)h=h*33^t.charCodeAt(i);return h>>>0};
+  T.odcisk=()=>skrot([($('#sdz')||'').innerHTML,$('#v').innerHTML,$('#sheet').innerHTML,$('#rest').className+$('#rest').hidden,sheetOn(),T.toasts,scrollY>>3,$('#sheet').scrollTop>>3,document.activeElement&&sig(document.activeElement),
+    [...document.querySelectorAll('input,select,textarea')].map(e=>e.value).join('|'),[...document.querySelectorAll('details')].map(d=>d.open).join(),localStorage['fit.rest'],localStorage['fit.v1']&&localStorage['fit.v1'].replace(/"savedAt":\d+/,'')].join('¦'));
   T.toast=()=>({n:T.toasts,on:$('#toast').classList.contains('on'),txt:$('#toast span').textContent,cofnij:!$('#toast button').hidden});
   T.zlyTekst=()=>{const w=document.createTreeWalker(root(),NodeFilter.SHOW_TEXT),out=[];while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(!p||p.closest('script,style,option,.lic')||!vis(p))continue;
     const m=n.data.match(/\bNaN\b|\bundefined\b|\bnull\b|\bInfinity\b|\[object |Invalid Date/);if(m)out.push({el:sig(p.closest(ACT)||p),txt:n.data.trim().slice(0,80),co:m[0]})}return out};
 
+  // ---- ekran po ekranie (ekrany.js): stuka sama strona, bo palec z zewnątrz spóźnia się na zajętym komputerze ----
+  // nazwa rzeczy do stuknięcia bez numeru wiersza: każdy produkt na liście to jeden i ten sam przycisk „pick”, a „settings s=dane” i „settings s=info” to dwa różne
+  const slowo=v=>/^-\d/.test(v)||/^[a-ząćęłńóśźż][^\d]*$/.test(v)&&v.length<14; // nazwy własne („Basen”, „Karp”) piszą się wielką literą i też są tylko wierszami
+  const klucz=el=>{const d=el.dataset,n=d.a||(el.id?'#'+el.id:el.tagName.toLowerCase()+(typeof el.className==='string'&&el.className.trim()?'.'+el.className.trim().split(/\s+/)[0]:''));return[n,...Object.keys(d).filter(k=>k!=='a'&&k!=='id'&&slowo(d[k])).sort().map(k=>k+'='+d[k])].join(' ')};
+  const typ=el=>el.tagName==='A'?'link':el.tagName==='SELECT'?'wybor':el.tagName==='PAS-N'?'liczba':el.tagName==='PRZ-N'?'wiersz':el.tagName==='TEXTAREA'||el.tagName==='INPUT'&&!/checkbox|radio|file|range/.test(el.type)?'pole':el.type==='file'?'plik':'stuk';
+  const wszystko=()=>[...list(),...[...root().querySelectorAll('prz-n')].filter(vis).slice(0,1),...root().querySelectorAll('input[type=file]')];
+  T.wez=s=>T.ruszona=[...document.querySelectorAll(s)].find(vis)||null; // pierwsza widoczna rzecz pasująca do selektora CSS
+  T.znajdz=k=>k.startsWith('css:')?T.wez(k.slice(4)):wszystko().find(el=>klucz(el)===k);
+  T.akcje=()=>{const byly=new Set(),L=[],gl=glowny();for(const el of wszystko()){const k=klucz(el);if(byly.has(k)||el.disabled||typ(el)==='link'||el.readOnly||el.control&&el.control.type==='file')continue;byly.add(k);L.push({k,a:el.dataset.a||'',typ:typ(el),txt:txt(el).slice(0,40),liczba:/numeric|decimal/.test(el.inputMode||''),wl:el.getAttribute('aria-pressed')==='true'||el.getAttribute('aria-current')==='true',gl:el===gl,uchwyt:getComputedStyle(el).touchAction==='none'})}
+    const t=root()===document.body?$('#v').innerText+' '+($('#nav')||'').innerText:root().innerText;return{ekran:T.ekran(),L,slow:(t.match(/[\p{L}\d]+/gu)||[]).length,wys:+(((sheetOn()?$('#sheet'):document.scrollingElement).scrollHeight)/innerHeight).toFixed(1)}};
+  const dotyk=(t,h,x,y)=>{const q=[new Touch({identifier:1,target:h,clientX:x,clientY:y})],k=t==='touchend'?[]:q;return h.dispatchEvent(new TouchEvent(t,{bubbles:true,cancelable:true,composed:true,touches:k,targetTouches:k,changedTouches:q}))};
+  const palec=(x,y)=>{const h=document.elementFromPoint(x,y);if(!h)return;const a=dotyk('touchstart',h,x,y),b=dotyk('touchend',h,x,y);if(a&&b)h.dispatchEvent(new PointerEvent('click',{bubbles:true,cancelable:true,composed:true,detail:1,clientX:x,clientY:y,pointerType:'touch'}))};
+  const co=(x,y)=>{const h=document.elementFromPoint(x,y),n=h&&h.closest('hs-n'),b=n?n.previousElementSibling:h&&h.closest('[data-a],pas-n,#toast button');return b?{klucz:JSON.stringify(b.dataset)+(Object.entries(b.dataset).some(([k,v])=>k==='id'||k==='k'&&v==='kl'||k!=='a'&&/^[A-ZĄĆĘŁŃÓŚŹŻ].{2}/.test(v))?'':b.getAttribute('aria-label')||b.innerText||''),nazwa:(b.dataset.a||b.dataset.k||'Cofnij')+' „'+(b.innerText||b.getAttribute('aria-label')||'').replace(/\s+/g,' ').slice(0,30)+'”'}:null};
+  const cel=async el=>{T.ruszona=el;let c=T.cel();if(c&&c.zaslania==='klawiatura'){document.activeElement.blur();await __Z.idz(120);c=T.cel()}if(c&&c.zaslania===KOMUNIKAT){await __Z.idz(6500);c=T.cel()}await __Z.czekaj(0);return c}; // „Gotowe” na klawiaturze, gdy przycisk jest pod nią; komunikat na dole sam znika
+  // raz albo dwa razy w środek; oddaje to, co po pierwszym stuknięciu jest pod palcem, i czy to co innego niż przedtem
+  T.stuk=async(k,razy)=>{const el=k?T.znajdz(k):T.ruszona,c=el&&await cel(el);if(!c)return null;if(c.zaslania)return{zaslania:c.zaslania};const{x,y}=c,przed=co(x,y);palec(x,y);await __Z.idz(60);const po=co(x,y);if(razy>1){palec(x,y);await __Z.idz(60)}return{inne:!!po&&!!przed&&po.klucz!==przed.klucz,nazwa:po?po.nazwa:''}};
+  T.wpisz=async(k,v)=>{const el=T.znajdz(k);if(!el)return null;T.ruszona=el;el.scrollIntoView({block:'center',behavior:'instant'});el.focus();await __Z.idz(60);el.value=v;for(const t of['input','change'])el.dispatchEvent(new Event(t,{bubbles:true}));await __Z.idz(60);if(document.activeElement)document.activeElement.blur();return{}};
+  T.wybierz=async(k,i)=>{const el=T.znajdz(k);if(!el)return null;T.ruszona=el;el.selectedIndex=i%el.options.length;el.dispatchEvent(new Event('change',{bubbles:true}));return{}};
+  T.ciag=async(k,dx)=>{const el=k?T.znajdz(k):T.ruszona,c=el&&await cel(el);if(!c)return null;const h=document.elementFromPoint(c.x,c.y);dotyk('touchstart',h,c.x,c.y);for(const d of[.3,.6,1,1]){await __Z.idz(16);dotyk('touchmove',h,c.x+dx*d,c.y)}await __Z.idz(120);dotyk('touchend',h,c.x+dx,c.y);return{}};
+  // główny przycisk najbliżej pola: zapis formularza albo ptaszek serii
+  T.zatwierdz=k=>{for(let e=(T.znajdz(k)||T.ruszona).parentElement;e;e=e.parentElement){const b=[...e.querySelectorAll('[data-a^=save],[data-a=tick],.btn.wide:not(.ghost):not(.sec2)')].find(vis);if(b){T.ruszona=b;return klucz(b)}}return null};
+  T.cofnij=async()=>{const b=$('#toast button');T.ruszona=b;if(!b||b.hidden||!$('#toast').classList.contains('on'))return null;await __Z.idz(400);return T.stuk('',1)};
+
   // ---- niewygody ----
   const rgb=s=>{const m=s.match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]},lum=c=>{const f=c.slice(0,3).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*f[0]+.7152*f[1]+.0722*f[2]};
-  const tlo=el=>{for(let e=el;e;e=e.parentElement){const c=getComputedStyle(e);if(c.backgroundImage!=='none')return null;const b=rgb(c.backgroundColor);if(b.length<4||b[3]===1)return b;if(b[3]>0)return null}return[255,255,255]};
-  const przezr=el=>{let o=1;for(let e=el;e;e=e.parentElement)o*=+getComputedStyle(e).opacity;return o};
+  // tło i przezroczystość razem z rodzicami, zapamiętane na czas jednego pomiaru
+  let tla=new Map(),prz=new Map();const razem=(M,el,f)=>{if(!M.has(el))M.set(el,f(el));return M.get(el)};
+  const tlo=el=>!el?[255,255,255]:razem(tla,el,e=>{const c=getComputedStyle(e);if(c.backgroundImage!=='none')return null;const b=rgb(c.backgroundColor);if(b.length<4||b[3]===1)return b;return b[3]>0?null:tlo(e.parentElement)});
+  const przezr=el=>!el?1:razem(prz,el,e=>+getComputedStyle(e).opacity*przezr(e.parentElement));
   // rozmiar pola dotyku mierzony palcem: jak daleko od środka stuknięcie nadal trafia w ten element
   const pole=el=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,hit=(x,y)=>{const h=pod(x,y);return h&&(el.contains(h)||(h.closest('label')&&h.closest('label').control===el))};
-    if(!hit(cx,cy))return null;const go=(dx,dy,max)=>{let n=0;while(n<max&&hit(cx+dx*(n+1),cy+dy*(n+1)))n++;return n};
+    if(!hit(cx,cy))return null;if(r.width>=43&&r.height>=43)return{w:r.width,h:r.height};const go=(dx,dy,max)=>{let n=0;while(n<max&&hit(cx+dx*(n+1),cy+dy*(n+1)))n++;return n};
     return{w:Math.max(r.width,go(-1,0,24)+go(1,0,24)+1),h:Math.max(r.height,go(0,-1,24)+go(0,1,24)+1)}};
   T.zaznacz=[];
-  T.niewygody=()=>{const out=[],W=innerWidth,H=innerHeight,add=(regula,el,opis)=>{T.zaznacz.push(el);out.push({regula,el:sig(el),txt:txt(el).slice(0,50),opis,n:T.zaznacz.length-1})};T.zaznacz=[];
+  // komunikat na dole zaraz zniknie, więc nie zabiera miejsca przyciskom pod nim; jego własny przycisk mierzy się osobno
+  const przepusc=(kom,v)=>[kom,...kom.querySelectorAll('button')].forEach(e=>{e.style.pointerEvents=v});
+  T.niewygody=()=>{const kom=$('#toast');if(!kom)return mierz();przepusc(kom,'none');try{return mierz()}finally{przepusc(kom,'')}};
+  const mierz=()=>{const out=[],W=innerWidth,H=innerHeight,add=(regula,el,opis)=>{T.zaznacz.push(el);out.push({regula,el:sig(el),txt:txt(el).slice(0,50),opis,n:T.zaznacz.length-1})};T.zaznacz=[];tla=new Map();prz=new Map();
     const sc=sheetOn()?$('#sheet'):document.scrollingElement,top0=sc.scrollTop;
     // główny przycisk pola formularza pod krawędzią ekranu
     if(sheetOn()&&root().querySelector('input:not([type=search]):not([type=file])')){sc.scrollTop=0;const b=glowny(),r=b&&b.getBoundingClientRect();if(b&&r.bottom>H+r.height/3)add('przycisk-pod-krawedzia',b,`trzeba przewinąć ${Math.round(r.bottom-H)} px, żeby go zobaczyć`)}
     if(sc.scrollHeight>H*5)add('dlugie-przewijanie',sheetOn()?$('#sheet .top')||sc:$('#v').firstElementChild,`${(sc.scrollHeight/H).toFixed(1)} ekranu przewijania`);
-    for(const el of list()){el.scrollIntoView({block:'center',behavior:'instant'});const p=pole(el),c=getComputedStyle(el),input=/INPUT|SELECT|TEXTAREA/.test(el.tagName);
+    for(const el of list()){el.scrollIntoView({block:'center',behavior:'instant'});const kom=el.closest('#toast');if(kom)przepusc(kom,'');const p=pole(el),c=getComputedStyle(el),input=/INPUT|SELECT|TEXTAREA/.test(el.tagName);
       if(p&&el.tagName!=='A'){const m=Math.min(p.w,p.h);if(m<43){add(m<36?'bardzo-maly-przycisk':'maly-przycisk',el,`${Math.round(p.w)}×${Math.round(p.h)} px`);
         const g=el.closest('.chips,.mrr,#toast');if(g&&m>=36)out[out.length-1].el=g.id?'#'+g.id:'.'+g.className.split(' ')[0]+' '+(input?'pole':'przycisk')}} // jedna przyczyna w wyglądzie to jeden wpis
+      if(kom)przepusc(kom,'none');
       if(!input&&!txt(el)&&!el.matches('.rg'))add('przycisk-bez-nazwy',el,'czytnik ekranu nie powie, co to jest');
       if(input&&el.type!=='file'&&!el.getAttribute('aria-label')&&!(el.labels&&el.labels.length))add('pole-bez-nazwy',el,'czytnik ekranu nie powie, co wpisać');
       if(input&&parseFloat(c.fontSize)<16&&el.tagName!=='SELECT')add('ios-powieksza-ekran',el,`tekst ${c.fontSize}: iPhone przy pisaniu przybliży stronę`);
       if(el.tagName==='INPUT'&&el.scrollWidth>el.clientWidth+3&&document.activeElement!==el&&el.value&&/numeric|decimal/.test(el.inputMode))add('uciety-tekst',el,`nie widać całej wartości „${el.value.slice(0,20)}”`)}
     const w=document.createTreeWalker(root(),NodeFilter.SHOW_TEXT),seen=new Set();
-    while(w.nextNode()){const n=w.currentNode,el=n.parentElement;if(!n.data.trim()||!el||seen.has(el)||el.closest('script,style,option,datalist,.lic,svg,#toast:not(.on),[hidden]')||!vis(el))continue;seen.add(el);
+    while(w.nextNode()){const n=w.currentNode,el=n.parentElement;if(!n.data.trim()||!el||seen.has(el)||el.closest('script,style,option,datalist,.lic,svg,#toast:not(.on),[hidden],prz-n.ot')||!vis(el))continue;seen.add(el);
       const c=getComputedStyle(el),r=el.getBoundingClientRect(),fs=parseFloat(c.fontSize);
       if(fs<11.5)add('drobny-tekst',el,`${c.fontSize}`);
       if(r.right>W+1&&!el.closest('.tw,pre,.chips'))add('wychodzi-poza-ekran',el,`${Math.round(r.right-W)} px za prawą krawędzią`);

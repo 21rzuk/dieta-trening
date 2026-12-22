@@ -1,14 +1,24 @@
-// Zadania z zegarkiem: ile stuknięć i wpisanych znaków kosztuje codzienna rzecz. Limit to cel, powyżej którego jest za wolno.
-// Stuknięcie = każde dotknięcie, także pola przed pisaniem; znak = każdy wpisany znak.
-module.exports=(D,czytaj)=>[
-  {id:'start-skrot',nazwa:'Nowa osoba jest w aplikacji',osoba:'nowa',limit:1,rob:async m=>{await m.tap('#sheet [data-a=obGo][data-t=trening]')},ok:async p=>!(await p.locator('#shade.on').count())},
-  {id:'produkt',nazwa:'Nowy produkt z wyszukiwania (skyr, porcja z podpowiedzi)',osoba:'nowa',limit:8,przygotuj:async p=>{await p.locator('#sheet [data-a=obGo][data-t=dieta]').first().click();await p.waitForTimeout(400);await p.locator('#sheet .top [data-a=close]').click();await p.waitForTimeout(400)},
-    rob:async m=>{await m.tap('[data-a=add][data-m="0"]');await m.pisz('#q','skyr');await m.tap('#fl [data-a=pick]');await m.tap('[data-a=savePortion]')},ok:async p=>(await czytaj(p)).days[D(0)].items.length===1},
-  {id:'jak-wczoraj',nazwa:'Śniadanie jak wczoraj',osoba:'dieta',limit:1,rob:async m=>m.tap('[data-a=prop][data-m="0"][data-j="0"]'),ok:async p=>(await czytaj(p)).days[D(0)].items.length===3},
-  {id:'ostatnio',nazwa:'Jeden produkt z ostatnio jedzonych',osoba:'dieta',limit:3,rob:async m=>{await m.tap('[data-a=add][data-m="3"]');await m.tap('#fl [data-a=quick]')},ok:async p=>(await czytaj(p)).days[D(0)].items.length===1},
-  {id:'waga',nazwa:'Waga dziś, 81,4 kg',osoba:'dieta',limit:7,rob:async m=>{await m.tap('[data-t=postep]');await m.pisz('#wt','81,4');await m.tap('[data-a=saveW]')},ok:async p=>(await czytaj(p)).days[D(0)].weight===81.4},
-  {id:'seria',nazwa:'Start treningu i pierwsza seria według podpowiedzi',osoba:'trening',limit:3,rob:async m=>{await m.tap('[data-a=start][data-id=gora],[data-a=startT][data-id=gora]');await m.tap('[data-a=tick]')},ok:async p=>Object.values((await czytaj(p)).workouts).some(w=>!w.end&&w.ex[0].sets[0].done)},
-  {id:'koniec',nazwa:'Zakończenie i zapis treningu',osoba:'trening',limit:1,przygotuj:async p=>{await p.locator('[data-a=start][data-id=gora],[data-a=startT][data-id=gora]').first().click();await p.locator('[data-a=tick]').first().click()},
-    rob:async m=>m.tap('[data-a=finish]'),ok:async p=>!Object.values((await czytaj(p)).workouts).some(w=>!w.end)},
-  {id:'kopia',nazwa:'Kopia zapasowa z ustawień',osoba:'dieta',limit:3,rob:async m=>{await m.tap('[data-a=settings]');await m.tap('[data-a=settings][data-s=dane]');await m.tap('#sheet [data-a=backup]')},ok:async p=>!!(await czytaj(p)).backupAt},
-];
+// Codzienne rzeczy z zegarkiem: ile ruchów palca i wpisanych znaków kosztuje każda z nich.
+// Zadanie to cel (co ma być w zapisie) i drogi do niego; liczy się najtańsza, która działa, a limit to koszt, powyżej którego jest za wolno.
+// Krok drogi: 'selektor' = stuknięcie, ['selektor','tekst'] = wpisanie, ['selektor',5] = liczba przesunięta o 5 kroków jednym ruchem; '?selektor' = stuknij, jeśli jest.
+// Zmienił się ekran? Dopisz nową drogę obok starej. Gdy nie działa żadna, tester sam szuka i wypisuje znalezioną, gotową do wklejenia (tekst i liczba: co wtedy wpisuje w pola).
+module.exports=D=>{const dzis=s=>(s.days||{})[D(0)]||{},jedzenie=s=>dzis(s).items||[],trening=s=>Object.values(s.workouts||{}).filter(w=>w.date===D(0)),serie=w=>(w.ex||[]).flatMap(e=>e.sets||[]),SN='[data-a=tpl][data-m="0"],[data-a=prop][data-m="0"][data-j="0"]',WITAJ=['?#sheet [data-a=obEnd]','?#sheet [data-a=obGo][data-t=dieta]','?#sheet .top [data-a=close]'],START='[data-a=startT],[data-a=start][data-id]';return[
+  {id:'start-skrot',nazwa:'Nowa osoba omija pytania i jest w aplikacji',osoba:'nowa',limit:2,cel:async(s,p)=>!await p.evaluate(()=>document.querySelector('#shade').classList.contains('on')),drogi:[['#sheet [data-a=obEnd]'],['#sheet [data-a=obGo][data-t=trening]']]},
+  {id:'produkt',nazwa:'Nowy produkt z wyszukiwania (skyr, porcja z podpowiedzi)',osoba:'nowa',limit:8,przygotuj:WITAJ,tekst:'skyr',cel:s=>jedzenie(s).some(i=>/skyr/i.test(i.name)&&i.g>0),
+    drogi:[['[data-a=add]',['#q','skyr'],'#fl [data-a=quick]'],['[data-a=add]',['#q','skyr'],'#fl [data-a=pick]','[data-a=savePortion]']]},
+  {id:'jak-wczoraj',nazwa:'Śniadanie jak wczoraj',osoba:'dieta',limit:1,cel:s=>jedzenie(s).filter(i=>i.meal===0).length===3,drogi:[[SN]]},
+  {id:'caly-dzien',nazwa:'Cały dzień jedzenia jak wczoraj',osoba:'dieta',limit:1,cel:s=>jedzenie(s).length>=10,drogi:[['[data-a=copyDay]'],['[data-a=prop][data-m="d"]']]},
+  {id:'ostatnio',nazwa:'Jeden produkt z ostatnio jedzonych',osoba:'dieta',limit:3,cel:s=>jedzenie(s).length===1,drogi:[['[data-a=add]','#fl [data-a=quick]']]},
+  {id:'zdanie',nazwa:'Cztery produkty jednym zdaniem',osoba:'dieta',limit:29,tekst:'jajko, banan, skyr i ryż',cel:s=>jedzenie(s).length>=4,drogi:[['[data-a=add]',['#q','jajko, banan, skyr i ryż'],'[data-a=zdAdd]']]},
+  {id:'gramy',nazwa:'Poprawka gramów: skyr 200 g zamiast 150',osoba:'dieta',limit:1,przygotuj:[SN],liczba:'200',cel:s=>jedzenie(s).some(i=>/skyr/i.test(i.name)&&i.g===200),drogi:[[['pas-n[data-k=g]',5]],['[data-a=editItem]',['#g','200'],'[data-a=savePortion]']]},
+  {id:'waga-ta-sama',nazwa:'Waga dziś taka jak ostatnio',osoba:'dieta',limit:1,cel:s=>dzis(s).weight===s.days[D(-1)].weight,drogi:[['[data-a=wSame]']]},
+  {id:'waga',nazwa:'Waga dziś, 81,4 kg',osoba:'dieta',limit:1,liczba:'81,4',cel:s=>dzis(s).weight===81.4,drogi:[[['pas-n[data-k=wt]',9]],['#nav [data-t=postep]',['#wt','81,4'],'[data-a=saveW]'],['pas-n[data-k=wt]',['#wt','81,4'],'[data-a=saveW]']]},
+  {id:'seria',nazwa:'Start treningu i pierwsza seria według podpowiedzi',osoba:'trening',limit:2,cel:s=>trening(s).some(w=>!w.end&&serie(w)[0].done),drogi:[[START,'[data-a=tick]']]},
+  {id:'caly-trening',nazwa:'Cały trening według podpowiedzi (4 ćwiczenia, 12 serii)',osoba:'trening',limit:6,cel:s=>trening(s).some(w=>w.end&&serie(w).filter(x=>x.done).length>=12),drogi:[[START,...Array(4).fill('[data-a=tickAll]:not([aria-pressed=true])'),'[data-a=finish]']]},
+  {id:'koniec',nazwa:'Zakończenie i zapis treningu',osoba:'trening',limit:1,przygotuj:[START,'[data-a=tick]'],cel:s=>trening(s).some(w=>w.end&&serie(w)[0].done),drogi:[['[data-a=finish]']]},
+  {id:'plan',nazwa:'Nowy plan z dwóch ćwiczeń',osoba:'trening',limit:8,tekst:'przysiad 3x5, martwy ciąg 3x8',cel:s=>Object.values(s.routines||{}).some(r=>!/^(gora|dol)$/.test(r.id)&&(r.ex||[]).length===2&&r.ex.every(e=>+e.sets===3)),
+    drogi:[['?[data-a=trPlus]','[data-a=zpNew]',['#zpt','przysiad 3x5, martwy ciąg 3x8'],'[data-a=zpSave]'],['?[data-a=trPlus]','[data-a=zpNew]','#zpl [data-a=editR]','#xl [data-a=klPick]','#xl [data-a=klPick]','[data-a=klKon]','#sheet .btns [data-a=close]']]},
+  {id:'basen',nazwa:'Basen jak zwykle, 45 minut',osoba:'wszystko',limit:1,cel:s=>trening(s).some(w=>w.kind==='cardio'&&w.min===45),drogi:[['[data-a=cQuick]']]},
+  {id:'zakupy',nazwa:'Pierwsza rzecz z listy zakupów kupiona',osoba:'dieta',limit:2,cel:s=>Object.values(s.lista||{}).some(x=>x.ok),drogi:[['[data-a=zak]','[data-a=zkOk]']]},
+  {id:'kopia',nazwa:'Kopia zapasowa z ustawień',osoba:'dieta',limit:3,cel:s=>!!s.backupAt,drogi:[['[data-a=settings]','[data-a=settings][data-s=dane]','#sheet [data-a=backup]']]},
+]};

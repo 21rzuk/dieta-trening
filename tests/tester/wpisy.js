@@ -1,0 +1,14 @@
+// Co tester wpisuje w pola i jakie pliki podaje. Każdy tekst to osobna droga, więc jedno pole może prowadzić na kilka ekranów.
+// Nowe pole działa bez dopisywania (liczba dostaje 100, tekst „test”), ale nie otworzy wtedy tego, co zależy od treści. Pola bez wpisu wypisuje koniec przebiegu.
+const path=require('path'),plik=(name,mimeType,t)=>({name,mimeType,buffer:Buffer.from(t)});
+module.exports={
+  '#q':['ser','jajko, banan, skyr i ryż','pizza','wigilia','zzzz'],
+  '#fn':['Domowe leczo'],'#fk':['100'],
+  '#zpt':['push: ława 4x6, OHP 3x8, rozpiętki 3x12'],
+  '#prt':['SerekWiejski200g C 1 x2,99 2,99C\nJogNaturalny400g C 2 x3,49 6,98C\nBanany luz C 0,850 x5,99 5,09C\nZorblax Kwiku 90g B 1 x4,00 4,00B'],
+  '#wt':['81,4','120'],
+  '#dzien':['2026-12-18'],
+  '#code':['5900001','123'],
+  '#hsf':[plik('historia.csv','text/csv','Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps\n'+['05','12'].flatMap(d=>['Bench Press (Barbell)','Leg Curl (Machine)','Squat (Barbell)'].map(e=>`2026-01-${d} 18:00:00,Test,1h,${e},1,80,8`)).join('\n'))],
+  '#etf':[{plik:path.join(__dirname,'../etykieta-mala.jpg')}], // plik: czytanie zdjęcia trwa kilka sekund, więc dalej idą już tylko przyciski, bez pól i strzałek
+};

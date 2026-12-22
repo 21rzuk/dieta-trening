@@ -626,7 +626,7 @@ const A={
   quick(d,el){const f=cand[+d.i];if(!f)return;if(parItem)return parPick(f);if(swapItem)return doSwap(swapItem,f);const g=f.g||100,dd=day(cur,1); // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
     addItems([{name:f.name,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}]);const it=dd.items[dd.items.length-1];render();
     el.innerHTML=IC.ok;el.dataset.a='';el.classList.add('done');el.setAttribute('aria-label','Dodano');
-    toast('Dodano: '+f.name+', '+r(g)+' g',()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',cur);render()}
+    toast('Dodano: '+f.name+', '+r(g)+' g',()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',dd.id);render()}
       if(el.isConnected){el.innerHTML=IC.plus;el.dataset.a='quick';el.classList.remove('done');el.setAttribute('aria-label','Dodaj od razu '+r(g)+' g')}})},
   fav(d,el){const f=pick&&pick.f;if(!f)return;const on=!isFav(f.name),g=num(($('#g')||{}).value)||f.g||100,id=favId(f.name),was=S.favs[id];
     const upd=()=>{if(!el.isConnected)return;const v=isFav(f.name);el.setAttribute('aria-pressed',String(v));el.setAttribute('aria-label',v?'Usuń z ulubionych':'Dodaj do ulubionych')};
@@ -653,12 +653,12 @@ const A={
       if(f.src==='online'&&!Object.values(S.foods).some(x=>(f.code&&x.code===f.code)||same(x.name,f.name))){const id=uid();S.foods[id]={id,u:Date.now(),name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g:s.g,...(f.code?{code:f.code}:{})}}
       const dd=day(cur,1),n0=dd.items.length;addItems(Array.from({length:n},()=>({name:f.name,...s})));const added=dd.items.slice(n0);
       render();A.add({m:addMeal});const q=$('#q');if(q)q.focus(); // arkusz „Dodaj” zostaje otwarty z polem szukania: następny produkt bez ponownego „+ Dodaj”
-      return toast('Dodano: '+f.name+', '+r(s.g)+' g'+(n>1?' × '+n:''),()=>{dd.items=dd.items.filter(i=>!added.includes(i));put('days',cur);render()})}
+      return toast('Dodano: '+f.name+', '+r(s.g)+' g'+(n>1?' × '+n:''),()=>{dd.items=dd.items.filter(i=>!added.includes(i));put('days',dd.id);render()})}
     close();render()},
   nset(d){pick.n=Math.max(1,Math.min(50,(pick.n||1)+(+d.n)));$('#nn').textContent=pick.n;$('#gl').textContent=pick.n>1?'Gramy na sztukę':'Ilość w gramach';pv()},
-  editItem(d){const i=day(cur).items.find(i=>i.id===d.id);if(!i)return;const g=i.g||100;addMeal=i.meal;portion({name:i.name,g,kcal:i.kcal/g*100,p:i.p/g*100,f:i.f/g*100,c:i.c/g*100},i)},
+  editItem(d){const i=day(cur).items.find(i=>i.id===d.id);if(!i)return;const g=i.g||100;addMeal=i.meal;const na=v=>(v||0)/g*100;portion({name:i.name,g,kcal:na(i.kcal),p:na(i.p),f:na(i.f),c:na(i.c)},i)},
   delItem(){const d=day(cur,1),g=grpOf(pick.edit),pos=g.map(i=>d.items.indexOf(i)),nm=g[0].name;d.items=d.items.filter(i=>!g.includes(i));put('days',cur);close();render();
-    toast('Usunięto: '+nm+(g.length>1?` (${g.length} szt.)`:''),()=>{g.forEach((i,j)=>d.items.splice(pos[j],0,i));put('days',cur);render()})},
+    toast('Usunięto: '+nm+(g.length>1?` (${g.length} szt.)`:''),()=>{g.forEach((i,j)=>d.items.splice(pos[j],0,i));put('days',d.id);render()})},
   startT(d){tab='trening';A.start(d)},
   promos(d){const L=promos();pf=d&&d.f||pf||(L.some(x=>x.hits||x.fav)?'dla':'bialko');
     const F={dla:'Dla Ciebie',bialko:'Najtańsze białko',Lidl:'Lidl',Biedronka:'Biedronka',all:'Wszystkie'},CAT=['mięso','ryby','wędliny','nabiał','owoce','warzywa'],ci=x=>{const i=CAT.indexOf(x.cat);return i<0?9:i};
@@ -669,11 +669,11 @@ const A={
   promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Promocje będą widoczne w Diecie')},
   tpl(d){const m=+d.m,t=tpls(m)[+d.j];if(!t)return;const dd=day(cur,1),ids=[];
     for(const x of t.it){const id=uid();ids.push(id);dd.items.push({...x,id,meal:m})}put('days',cur);render();
-    toast(MEALS[m]+' '+t.label.toLowerCase()+': '+pl(ids.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!ids.includes(i.id));put('days',cur);render()})},
+    toast(MEALS[m]+' '+t.label.toLowerCase()+': '+pl(ids.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!ids.includes(i.id));put('days',dd.id);render()})},
   swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
   swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Zamień: '+short(i.name);const y=$('#sheet [data-a=copyY]');if(y)y.remove();onlyKod()},
   copyY(){const l=day(shift(cur,-1)).items.filter(i=>i.meal===addMeal);if(!l.length)return toast('Poprzedniego dnia nic tu nie było');addItems(l);close();render()},
-  copyDay(){const d=day(cur,1);for(const x of day(shift(cur,-1)).items)d.items.push({...x,id:uid()});put('days',cur);render();toast('Skopiowano jadłospis',()=>{d.items=[];put('days',cur);render()})},
+  copyDay(){const d=day(cur,1);for(const x of day(shift(cur,-1)).items)d.items.push({...x,id:uid()});put('days',cur);render();toast('Skopiowano jadłospis',()=>{d.items=[];put('days',d.id);render()})},
   newFood(){sheet('Własny produkt',`<label for="fn">Nazwa</label><input id="fn" placeholder="np. Skyr waniliowy"><p class="cap" style="padding:10px 0 0">Wartości na 100 g, z etykiety</p><div class="g4"><div><label for="fk">kcal</label><input id="fk" inputmode="decimal"></div><div><label for="fp">Białko</label><input id="fp" inputmode="decimal"></div><div><label for="ff">Tłuszcz</label><input id="ff" inputmode="decimal"></div><div><label for="fc">Węgl.</label><input id="fc" inputmode="decimal"></div></div><label for="fg">Typowa porcja w gramach</label><input id="fg" inputmode="decimal" value="100"><button class="btn wide" style="margin-top:14px" data-a="saveFood">Zapisz i dodaj</button>`)},
   saveFood(){const name=$('#fn').value.trim();if(!name)return toast('Podaj nazwę produktu');
     if(wrong([[$('#fk'),'kalorie na 100 g',LIM.k100],[$('#fp'),'białko na 100 g',100],[$('#ff'),'tłuszcz na 100 g',100],[$('#fc'),'węglowodany na 100 g',100],[$('#fg'),'porcja w gramach',LIM.g]]))return;

@@ -80,6 +80,14 @@ test(async()=>{const a=await open(),p=a.p,n=async()=>Object.values((await a.S())
   await p.waitForTimeout(100);await p.touchscreen.tap(...q);await p.waitForTimeout(200);ok(await n()>n0+1||!await a.shut(),'to samo miejsce chwilę później reaguje normalnie');
   if(!await a.shut())await a.tap('#sheet [data-a=close]');await a.tap('#nav [data-t=dieta]');ok(await p.locator('#nav [data-t=dieta][aria-current=true]').count()===1,'stuknięcie gdzie indziej zaraz po zamknięciu arkusza działa');await a.ctx.close()});
 
+test(async()=>{const a=await open(),e0=errs.length,dni=async()=>(await a.S()).days,x=[]; // Cofnij po przejściu na inny dzień
+  for(const[n,add]of[['jak wczoraj','[data-a=tpl][data-m="0"]'],['cały dzień','[data-a=copyDay]']]){await a.tap(add);const bylo=(await dni())[dk(NOW)].items.length;await a.tap('[data-a=day][data-n="1"]');await a.tap('#toast button');await a.p.waitForTimeout(60);const d=await dni();if(bylo!==1||d[dk(NOW)].items.length||d[dk(D(1))])x.push(n);await a.tap('[data-a=today]')}
+  await a.tap('[data-a=day][data-n="-1"]');await a.tap('[data-a=editItem]');await a.tap('[data-a=delItem]');for(const _ of'12')await a.tap('[data-a=day][data-n="-1"]');await a.tap('#toast button');await a.p.waitForTimeout(60);if((await dni())[dk(D(-1))].items.length!==1)x.push('usunięcie');
+  ok(!x.length&&errs.length===e0,'Cofnij działa także po przejściu na inny dzień '+x);await a.ctx.close()});
+
+test(async()=>{const k=dk(NOW),a=await open(JSON.stringify({...SEED,days:{[k]:{id:k,u:1,items:[{id:'z',name:'Zupa',meal:1,g:0,kcal:300}]}}}));await a.tap('[data-a=editItem]');await a.set('#g','50');await a.tap('[data-a=savePortion]'); // stary wpis bez gramów i makro
+  const i=(await a.S()).days[k].items[0];ok(i.g===50&&i.kcal===150&&i.p===0&&i.f===0&&i.c===0,'wpis bez gramów i makro: po zmianie porcji są liczby, a nie „null” '+JSON.stringify([i.g,i.kcal,i.p,i.f,i.c]));await a.ctx.close()});
+
 test(async()=>{for(const view of[[375,667],[390,844]]){const a=await open(undefined,view),p=a.p; // przycisk zapisu i komunikat
   const vis=async s=>p.evaluate(s=>{const b=document.querySelector(s),r=b.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return document.querySelector('#sheet').scrollTop===0&&r.bottom<=innerHeight&&b.contains(h)},s);
   const end=()=>p.evaluate(()=>{const s=document.querySelector('#sheet'),b=s.querySelector('.sbar');s.scrollTop=1e6;const l=b.previousElementSibling.getBoundingClientRect(),r=b.getBoundingClientRect();return l.bottom<=r.top+1&&s.scrollWidth<=s.clientWidth}); // na samym dole pasek niczego nie zasłania

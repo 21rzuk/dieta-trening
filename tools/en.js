@@ -74,7 +74,8 @@ const LATKI = {
     ["'bit11.mp3?v=1'", "'" + PRE + "bit11.mp3?v=1'"]],
   'ui/trening.js': [
     ["(w.imp==='Strong'?'ze ':'z ')", "'from '"],
-    ['data-a="zpNew">Nowy plan', 'data-a="editR">Nowy plan'],
+    ['WD[d].toLowerCase()).join', 'WD[d]).join'],
+    ['data-a="zpNew">Mam swój plan', 'data-a="editR">Mam swój plan'],
     ["const boj=", "import {plEx} from '../core/jezyk.js?v=" + VER + "';\nconst boj="], ["BOJE.findIndex(re=>re.test(n))", "BOJE.findIndex(re=>re.test(plEx(n)))"]],
   'ui/okladki.js': [
     ["const url = f => new URL('../fonts/'", "import {wz} from '../core/jezyk.js?v=" + VER + "';\nconst url = f => new URL('../" + PRE + "fonts/'"],

@@ -1878,7 +1878,19 @@
   "Dopisz {0}": "Add {0}",
   "Zrobione serie ({0}) zostają przy tym ćwiczeniu.": "Finished sets ({0}) stay with this exercise.",
   "Sekundy": "Seconds",
-  "Ustaw, ile sekund": "Set the seconds"
+  "Ustaw, ile sekund": "Set the seconds",
+  "Szlif policzy ciężary na każdy następny raz.": "Szlif works out the weights for every next time.",
+  "Mam swój plan": "My own plan",
+  "najprostszy · ": "simplest · ",
+  "po kolei, bez stałych dni": "in order, no fixed days",
+  "Pierwszy raz: skończ serię z zapasem 1–2 powtórzeń": "First time: stop with 1–2 reps in reserve",
+  "Pierwszy raz": "First time",
+  "Góra i dół": "Upper and lower",
+  "Push, pull, legs": "Push, pull, legs",
+  "Push, pull, nogi, góra": "Push, pull, legs, upper",
+  "3 dni": "3 days",
+  "4 dni": "4 days",
+  "3–6 dni": "3–6 days"
  },
  "bez": [
   "Good Lood",

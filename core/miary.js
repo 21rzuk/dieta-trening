@@ -4,8 +4,8 @@
    to śledź), dlatego wygrywa wzorzec, który stoi w nazwie najwcześniej, a słowa po „z”, „w”, „o” i nawiasy się nie liczą. Czego nie ma w tabeli, bierze porcję swojej grupy (ZWYKLE).
    miary(f): przyciski z miarami domowymi. drabina(f, g): pięć przycisków z gramami, rosnąco. typG(f): porcja na start.
    Bez DOM. Test: tests/porcje.js. */
-import {nz,r} from './util.js?v=1.33.0';
-import {grpAt,unitsOf} from './foods.js?v=1.33.0';
+import {nz,r} from './util.js?v=1.34.0';
+import {grpAt,unitsOf} from './foods.js?v=1.34.0';
 
 const nzp=n=>nz(n); // w angielskiej wersji: polski odpowiednik nazwy
 const M={sz:'szczypta',lc:'łyżeczka',l:'łyżka',zab:'ząbek',pl:'plaster',kr:'kromka',szt:'szt.',ko:'kostka',ga:'garść',mi:'miarka',gal:'gałka',wor:'woreczek',szk:'szklanka',k5:'kieliszek 50 ml',k15:'kieliszek 150 ml',b5:'butelka 0,5 l'};
@@ -172,7 +172,8 @@ export function regula(n,kcal){ // {g: gramy, u: miary, t: wiersz tabeli, s: sł
   if(PAM.size>4000)PAM.clear();PAM.set(key,o);return o}
 /* Porcja na start. W bazie bywa pusta, równe 100 g „bo tak” albo całe opakowanie (dżem 280 g, parówki 250 g): wtedy zwykła porcja z tabeli.
    Opakowanie musi być dużo większe od zwykłej porcji, a nazwa pewna (rzeczownik na początku) albo rzecz tak kaloryczna, że całego opakowania nikt na raz nie zje. */
-export const typG=f=>{if(!(f.n||f.src==='online'))return f.g||100;const{g,s}=regula(f.name,f.kcal);
+export const typG=f=>{if(f.cala||!(f.n||f.src==='online'))return f.g||100; // cala: waga całej sztuki podana przez piekarnię albo sieć
+  const{g,s}=regula(f.name,f.kcal);
   return!f.g||r(f.g)===100||g<=60&&f.g>3*g&&f.g>g+20&&(s<2||f.kcal>=300&&f.g*f.kcal>4e4)?g:f.g};
 export function miary(f){ // miara zapisana przy tym produkcie (UNITS) ma pierwszeństwo, ale szklanka oliwy albo miodu nikomu się nie przyda
   const w=regula(f.name,f.kcal),dom=unitsOf(f.name),D=Object.fromEntries(dom),malo=w.t&&w.g<=40,lz=M.lc,ly=M.l;

@@ -145,7 +145,7 @@ await tap('[data-a=delItem]');await p.waitForTimeout(150);ok(await chRow().count
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','banan');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');
 ok(await p.locator('#sheet .prep').count()===0&&nbs(await p.locator('#sheet [data-a=prepEdit]').textContent())==='+ Czas i temperatura przygotowania','produkt bez gotowania (banan): tylko przycisk do własnego wpisu');await tap('[data-a=close]');
 // 5. trening
-await tap('[data-t=trening]');await tap('[data-a=presets]');await shot('08a-packs');await tap('[data-a=addPack][data-i="0"]');const plan=n=>p.locator('.plb button',{hasText:n}).click();ok(await p.locator('.plb [data-a=trSel]:not([data-id=cardio])').count()===4&&await p.locator('.plk [data-a=start]').count()===1,'gotowy plan dodaje 4 treningi, a na plakacie jest jeden');await shot('08b-plans');await plan('Push');ok(/push/i.test(await p.locator('.plk h2').textContent()),'stuknięcie planu w pasku pokazuje go na plakacie');await tap('[data-a=start][data-id]');
+await tap('[data-t=trening]');await tap('[data-a=presets]');await shot('08a-packs');await tap('[data-a=addPack][data-i="0"]');const plan=n=>p.locator('.plb button',{hasText:n}).click();ok(await p.locator('.plb [data-a=trSel]:not([data-id=cardio])').count()===4&&await p.locator('.dk [data-a=start]').count()===1,'gotowy plan dodaje 4 treningi, a na plakacie jest jeden');await shot('08b-plans');await plan('Push');ok(/push/i.test(await p.locator('.plk h2').textContent()),'stuknięcie planu w pasku pokazuje go na plakacie');await tap('[data-a=start][data-id]');
 ok((await p.locator('.ex p').first().innerText()).replace(/\u00a0/g,' ').includes('Cel: 4 × 5–8'),'trening pokazuje cel z planu');
 await p.locator('[data-a=tick]').nth(0).click();ok(await p.locator('.set.done').count()===0&&(await p.locator('#toast').textContent()).includes('Ustaw ciężar'),'ława bez kilogramów: prośba o ciężar zamiast serii „masa ciała”');
 await p.locator('input[data-f=w]').nth(0).fill('80');await p.locator('[data-a=tick]').nth(0).click();
@@ -201,7 +201,7 @@ await tap('#sheet [data-a=exHold]');await p.waitForTimeout(150);
 ok((await p.locator('input[data-f=w]').first().inputValue())==='100'&&(await p.locator('input[data-f=r]').first().inputValue())==='8'&&nb0(await p.locator('.ex p.up').first().textContent()).includes('100 kg × 8, trzymasz ciężar')&&await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).settings.hold['wyciskanie sztangi na lawce'])===1,'Trzymaj ciężar: cel na dziś 100 kg × 8 zamiast 102,5 kg');await shot('12h-hold-on');
 await p.locator('[data-a=exMenu][data-e="0"]').click();ok(nb0(await p.locator('#sheet [data-a=exHold]').textContent())==='Trzymaj ciężar: tak','menu pokazuje włączone trzymanie ciężaru');await tap('#sheet [data-a=exHold]');await p.waitForTimeout(150);
 ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5'&&await p.evaluate(()=>Object.keys(JSON.parse(localStorage['fit.v1']).settings.hold||{}).length)===0,'Trzymaj ciężar wyłączone: cel znowu 102,5 kg × 5');
-const nb=s=>s.replace(/\u00a0/g,' '),wu=async()=>nb(await p.locator('#wu0').textContent()),setRow=i=>p.locator('.ex').first().locator('.set:not(.sethead)').nth(i);
+const nb=s=>s.replace(/\u00a0/g,' '),wu=async()=>nb(await p.locator('#wu0').textContent()),setRow=i=>p.locator('.ex').first().locator('.set:not(.sethead,.setp)').nth(i);
 ok(await p.locator('#wu0').isVisible()&&await wu()==='Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).','pod ławką rozgrzewka i ciężar na stronę gryfu (102,5 kg)');
 ok(await p.locator('.set.nx').count()===1&&await setRow(0).evaluate(e=>e.classList.contains('nx')),'następna seria do zrobienia jest wyróżniona');
 await p.locator('input[data-f=w]').nth(0).fill('105');
@@ -213,8 +213,8 @@ ok(await p.locator('#rest.end').isVisible()&&(await p.locator('#restl').textCont
 const exN=await p.locator('.ex').count(),alt=p.locator('#sheet [data-a=exQuick]',{hasText:'Wyciskanie hantli na ławce'});
 await p.locator('[data-a=exMenu][data-e="0"]').click();await tap('[data-a=exSwap]');ok(await alt.count()===1,'zamiana ćwiczenia: podpowiedzi podobnych ćwiczeń');await shot('12c-swap');
 await alt.click();await p.waitForTimeout(200);const exNames=await p.locator('.ex h3 span').allTextContents();
-ok(await p.locator('.ex').count()===exN+1&&exNames[1]==='Wyciskanie hantli na ławce'&&await p.locator('.ex').first().locator('.set.done').count()===1&&await p.locator('.ex').nth(1).locator('.set:not(.sethead)').count()===3&&(await p.locator('.ex').nth(1).locator('p').first().textContent()).includes('Cel: 3 × 5–8'),'zamiana w trakcie ćwiczenia: zrobiona seria zostaje, 3 pozostałe przechodzą na nowe z tym samym zakresem');
-await tap('#toast button');await p.waitForTimeout(200);ok(await p.locator('.ex').count()===exN&&await p.locator('.ex').first().locator('.set:not(.sethead)').count()===4,'Cofnij przywraca ćwiczenie sprzed zamiany');
+ok(await p.locator('.ex').count()===exN+1&&exNames[1]==='Wyciskanie hantli na ławce'&&await p.locator('.ex').first().locator('.set.done').count()===1&&await p.locator('.ex').nth(1).locator('.set:not(.sethead,.setp)').count()===3&&(await p.locator('.ex').nth(1).locator('p').first().textContent()).includes('Cel: 3 × 5–8'),'zamiana w trakcie ćwiczenia: zrobiona seria zostaje, 3 pozostałe przechodzą na nowe z tym samym zakresem');
+await tap('#toast button');await p.waitForTimeout(200);ok(await p.locator('.ex').count()===exN&&await p.locator('.ex').first().locator('.set:not(.sethead,.setp)').count()===4,'Cofnij przywraca ćwiczenie sprzed zamiany');
 // po ostatniej serii ćwiczenia następne przewija się na górę ekranu
 for(const i of [1,2,3])await p.locator(`[data-a=tick][data-e="0"][data-s="${i}"]`).click();await p.waitForTimeout(900);
 const top=await p.locator('.ex').nth(1).evaluate(e=>e.getBoundingClientRect().top);ok(top>=0&&top<80,'po ostatniej serii następne ćwiczenie jest na górze ekranu ('+Math.round(top)+' px)');
@@ -239,7 +239,7 @@ await p.locator('[data-a=tick][data-e="0"][data-s="3"]').click();ok(await p.loca
 await p.evaluate(()=>scrollTo(0,0));await p.locator('[data-a=tick][data-e="0"][data-s="3"]').click();await p.waitForTimeout(900);
 const fr=await p.locator('.fin').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight});ok(fr,'po ostatniej serii ekran przewija do Zakończ trening');await shot('12d-finish-card');
 await tap('[data-a=cancelW]');await p.waitForTimeout(200);
-await plan('Push');await tap('.pls [data-a=editR]');ok(await p.inputValue('#rn')==='Push'&&await p.locator('[data-a=plDz][data-n="1"]').getAttribute('aria-pressed')==='true','nazwa i dzień planu');await shot('13-editor');await tap('#sheet .btns [data-a=close]');await p.waitForTimeout(350);
+await plan('Push');await tap('.klx [data-a=editR]');ok(await p.inputValue('#rn')==='Push'&&await p.locator('[data-a=plDz][data-n="1"]').getAttribute('aria-pressed')==='true','nazwa i dzień planu');await shot('13-editor');await tap('#sheet .btns [data-a=close]');await p.waitForTimeout(350);
 const kn=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).routines).find(r=>r.name==='Push').ex.map(e=>e.name)),k0=await kn();await p.locator('.klk[data-i="0"] .klu').focus();await p.keyboard.press('ArrowDown');await p.waitForTimeout(100);const k1=await kn();
 ok(k1[0]===k0[1]&&k1[1]===k0[0]&&k1.length===k0.length,'plan: zmiana kolejności ćwiczeń strzałką na uchwycie');await p.keyboard.press('ArrowUp');await p.waitForTimeout(100);ok((await kn()).join()===k0.join(),'i z powrotem');
 await p.locator('[data-a=showW]').first().click();const wid=await p.locator('[data-a=editW]').getAttribute('data-id');await tap('[data-a=editW]');
@@ -251,7 +251,7 @@ await tap('#toast button');await p.waitForTimeout(300);ok(await wsets()==='100x8
 // 10. reszta ekranów
 await tap('[data-t=postep]');await p.fill('#wt','84,6');await tap('[data-a=saveW]');await shot('11-progress');
 ok((await p.locator('.stat b').first().innerText()).replace(/\u00a0/g,' ')==='1'&&await p.locator('.cal i.f').count()===1&&await p.locator('.cal i.w').count()===1,'regularność: seria dni, kalendarz z jedzeniem i treningiem');
-await tap('[data-t=trening]');await plan('Pull');await tap('.pls [data-a=editR]');await tap(`[data-a=plDz][data-n="${new Date().getDay()}"]`);await tap('#sheet .btns [data-a=close]');await p.waitForTimeout(350);
+await tap('[data-t=trening]');await plan('Pull');await tap('.klx [data-a=editR]');await tap(`[data-a=plDz][data-n="${new Date().getDay()}"]`);await tap('#sheet .btns [data-a=close]');await p.waitForTimeout(350);
 await tap('[data-t=dieta]');await tap('[data-a=startT]');ok((await p.locator('.band h1').textContent()).replace(/\u00a0/g,' ').includes('Pull'),'karta Dziś trening na ekranie Dieta uruchamia trening z planu');await shot('14-today');await tap('[data-a=cancelW]');
 // 11. historia z notatek i progres: OHP 63x5 dwa miesiące temu, teraz 50x8 -> odbudowa formy, cel 52,5 x 8;
 //     podciąganie +20x5 dwa miesiące temu, teraz 8,7,6 bez obciążenia, waga ciała 84,6 -> odbudowa z dociążeniem +2,5 x 6

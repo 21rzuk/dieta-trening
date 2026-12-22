@@ -4,6 +4,8 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Progress'],['ustaw','Settings']];
 const WSPOLNE=[
+  {v:'1.35.0',k:'kciuk',g:'trening',t:'Workout under your thumb',o:'Days and Start are at the bottom. During a workout so are weight, reps and the check, always in the same spot. Swipe the poster sideways to change the day.',w:'Workout › bar at the bottom',b:'It shows up once you finish the current workout'},
+  {v:'1.34.0',k:'podaj',g:'trening',t:'Share a plan or a meal with a code',o:'You show a code, the other person points their camera at it and has the whole plan or the same lunch.',w:'Workout › ⋯ next to a plan › Share plan, and a meal: Add › Scan › Barcode'},
   {v:'1.33.0',k:'ruchomy',g:'trening',t:'Change your plan by touch',o:'Tap an exercise to change its sets, reps or weight. Drag it by the dots on the left to reorder it or move it to another day.',w:'Workout › an exercise in your plan',b:'It shows up once you finish the current workout'},
   {v:'1.31.0',k:'palec',g:'dieta',t:'Eat it with your finger',o:'Instead of typing a portion, eat it off the screen: a slice of pizza, half a glass of milk, three eggs.',w:'Add › any food'},
   {v:'1.30.0',k:'trening',g:'trening',t:'A new Training screen',o:'Your next workout with today\'s weights, progress starting from the main lifts, and a plain workout list.',w:'Workout',b:'It shows up once you finish the current workout'},

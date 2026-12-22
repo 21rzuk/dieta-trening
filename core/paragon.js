@@ -3,12 +3,12 @@
    Kolejność: pozycje(tekst) → nieJedzenie(nazwa) → dopasuj(nazwa, indeks(listy)); całość robi sprawdz(tekst, DB).
    Na końcu „Kupione ostatnio” (S.bought) i pamięć poprawek (S.par): zapisują się tylko nazwy, wartości i daty, nigdy tekst paragonu ani zdjęcie.
    Test: tests/paragon.js. */
-import {nz,r,r1,shift,today} from './util.js?v=1.33.0';
-import {S} from './state.js?v=1.33.0';
-import {BASE,favOn,grp,recents} from './foods.js?v=1.33.0';
-import {typG} from './miary.js?v=1.33.0';
-import {DANIA} from './dania.js?v=1.33.0';
-import {NAZWY} from './paragon-nazwy.js?v=1.33.0';
+import {nz,r,r1,shift,today} from './util.js?v=1.34.0';
+import {S} from './state.js?v=1.34.0';
+import {BASE,favOn,grp,recents} from './foods.js?v=1.34.0';
+import {typG} from './miary.js?v=1.34.0';
+import {DANIA} from './dania.js?v=1.34.0';
+import {NAZWY} from './paragon-nazwy.js?v=1.34.0';
 
 /* ---------- linie paragonu ---------- */
 const L='A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż';
@@ -267,7 +267,7 @@ export const PEWNE=.8,MOZE=.5; // od PEWNE produkt jest „Rozpoznany” (trafno
 const DAN=new Set(DANIA.split('\n').map(l=>nz(l.split('|')[0])));
 export function listy(DB){ // własne, ulubione, kupione i jedzone wygrywają z bazą; na paragonie rzadko jest gotowe danie domowe
   const moje=[...recents(0),...Object.values(S.foods),...favOn(),...Object.values(S.bought).filter(x=>x&&x.name)];
-  return[[moje,.11],[BASE.filter(f=>!DAN.has(nz(f.name))),.06],[BASE.filter(f=>DAN.has(nz(f.name))),-.02],[DB?DB.L:[],0]]}
+  return[[moje,.11],[BASE.filter(f=>!DAN.has(nz(f.name))),.06],[BASE.filter(f=>DAN.has(nz(f.name))),-.02],[DB?DB.L.filter(f=>!f.firma):[],0]]}
 // czytnik zdjęć myli pojedyncze znaki, więc klucz jest zgrubny, a trafienie dopuszcza jedną pomyłkę (dwie w długiej nazwie), ale nie w liczbach
 export const klucz=n=>nz(n).replace(/[^a-z0-9]/g,'').replace(/o/g,'0').replace(/[il]/g,'1');
 const cyfry=n=>(String(n).match(/\d+/g)||[]).join(' ');

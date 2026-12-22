@@ -1,4 +1,153 @@
 # Wyciąg z Open Food Facts (openfoodfacts.org), licencja ODbL 1.0. Stan na 2026-12-21. Format: kod|nazwa|kcal|białko|tłuszcz|węglowodany (na 100 g)|porcja w g|polskie słowa do szukania (przy obcych nazwach)
+# Bez kodu: produkty z piekarni i sieci, ze stron tych firm (adresy w tools/miejsca.txt), nie z Open Food Facts.
+|Pizza salami (Lubaszka)|218|10|6.2|30|250||1
+|Pizza hawajska (Lubaszka)|215|11|5|31|250||1
+|Pizza margherita (Lubaszka)|210|10|5.3|30|250||1
+|Focaccia Di Parma (Lubaszka)|279|11|16|22|300||1
+|Focaccia Caprese (Lubaszka)|239|9.6|14|18|300||1
+|Cebulak Warszawski (Lubaszka)|251|6.9|10|32|110||1
+|Kanapka z kurczakiem (Lubaszka)|174|7.7|7.6|18|220||1
+|Pasztecik z kurczakiem BBQ (Lubaszka)|338|10|20|29|120||1
+|Bułka wysokobiałkowa (Lubaszka)|279|18|8.5|30|100||1
+|Skyrnik (Lubaszka)|248|7.2|20|9.3|170||1
+|Big Mac (McDonald's)|231|11.5|12|18|235|mcdonalds mc donald|1
+|McRoyal (McDonald's)|256|15.4|13|18|214|mcdonalds mc donald|1
+|McDouble (McDonald's)|252|14.8|13|19|162|mcdonalds mc donald|1
+|Hamburger (McDonald's)|243|13|8.9|27|106|mcdonalds mc donald|1
+|Cheeseburger (McDonald's)|254|13.3|11|25|120|mcdonalds mc donald|1
+|McChicken (McDonald's)|229|11.1|9|25|189|mcdonalds mc donald|1
+|WieśMac (McDonald's)|261|13.3|16|15|233|mcdonalds mc donald|1
+|Chikker (McDonald's)|272|9.4|12|30|150|mcdonalds mc donald|1
+|McWrap Klasyczny z chrupiącym kurczakiem (McDonald's)|209|9.1|8.5|23|274|mcdonalds mc donald|1
+|McWrap Bekon Deluxe z chrupiącym kurczakiem (McDonald's)|248|9.6|13|23|261|mcdonalds mc donald|1
+|Podwójny McRoyal (McDonald's)|263|18|16|13|303|mcdonalds mc donald|1
+|Podwójny WieśMac (McDonald's)|279|16|19|10|347|mcdonalds mc donald|1
+|Jalapeño Burger (McDonald's)|250|11.6|12|24|121|mcdonalds mc donald|1
+|Red Chikker (McDonald's)|225|9.2|6.1|32|152|mcdonalds mc donald|1
+|Burger Drwala (McDonald's)|287|12.2|16|22|319|mcdonalds mc donald|1
+|Chicken McNuggets 4 szt. (McDonald's)|241|15|11|19|73|mcdonalds mc donald|1
+|Chicken McNuggets 6 szt. (McDonald's)|241|15|11|19|109|mcdonalds mc donald|1
+|Chicken McNuggets 9 szt. (McDonald's)|241|15|11|19|163|mcdonalds mc donald|1
+|Chicken McNuggets 20 szt. (McDonald's)|241|15|11|19|362|mcdonalds mc donald|1
+|Chicken Tenders 3 szt. (McDonald's)|267|19|14|17|135|mcdonalds mc donald|1
+|Chicken Tenders 5 szt. (McDonald's)|267|19|14|17|225|mcdonalds mc donald|1
+|Frytki małe (McDonald's)|287|3.6|14|36|80|mcdonalds mc donald|1
+|Frytki średnie (McDonald's)|287|3.6|14|36|114|mcdonalds mc donald|1
+|Frytki duże (McDonald's)|287|3.6|14|36|150|mcdonalds mc donald|1
+|Lody z polewą czekoladową (McDonald's)|185|3.9|5.3|30|151|mcdonalds mc donald|1
+|McFlurry Lion (McDonald's)|173|3.8|5.3|27|159|mcdonalds mc donald|1
+|Ciastko jabłkowe (McDonald's)|284|2.9|15|34|80|mcdonalds mc donald|1
+|McMuffin Jajko (McDonald's)|228|12|10|22|117|mcdonalds mc donald|1
+|McMuffin Avocado (McDonald's)|178|7.4|9|17|159|mcdonalds mc donald|1
+|Sos słodko-kwaśny (McDonald's)|172|0.3|1.3|39|30|mcdonalds mc donald|1
+|Sos barbecue (McDonald's)|152|1.1|1.2|34|29|mcdonalds mc donald|1
+|Sos czosnkowy (McDonald's)|709|1.1|77|3.6|24|mcdonalds mc donald|1
+|Sos śmietanowy (McDonald's)|432|1.9|43|9.2|25|mcdonalds mc donald|1
+|Sos majonezowy (McDonald's)|242|0.6|21|12|20|mcdonalds mc donald|1
+|Sos musztardowo-chrzanowy (McDonald's)|618|1.9|67|3.7|19|mcdonalds mc donald|1
+|Sos 1000 wysp (McDonald's)|202|1.1|19|6.7|41|mcdonalds mc donald|1
+|Sos winegret (McDonald's)|478|0.3|52|2.9|39|mcdonalds mc donald|1
+|Kentucky Nóżka (KFC)|246|22|14|8.8|69||1
+|Kentucky Pierś (KFC)|236|27|11|7.3|100||1
+|Kentucky Żebro (KFC)|207|27|10|5.1|150||1
+|Kentucky Udko (KFC)|248|21|16|5.8|111||1
+|Kentucky Skrzydło (KFC)|291|24|17|11|65||1
+|Hot & Spicy Nóżka (KFC)|231|21|13|6.8|89||1
+|Hot & Spicy Pierś (KFC)|240|24|13|6.9|126||1
+|Hot & Spicy Żebro (KFC)|229|18|12|13|203||1
+|Hot & Spicy Udko (KFC)|286|18|20|8.6|139||1
+|Hot & Spicy Skrzydełko (KFC)|315|22|21|9.3|74||1
+|Hot & Spicy Strips 1 szt. (KFC)|288|21|19|9.9|32||1
+|Hot Wings 1 szt. (KFC)|320|20|21|14|36||1
+|Hot & Spicy Bites (KFC)|330|18|22|16|90||1
+|Zinger Burger (KFC)|262|15|13|21|170||1
+|Zinger Max (KFC)|246|17|12|17|240||1
+|Zinger Ser & Bekon (KFC)|262|15|13|20|200||1
+|Grander Burger (KFC)|252|12|13|20|300||1
+|Grander Max (KFC)|259|14|13|19|415||1
+|Longer (KFC)|244|12|6.4|34|127||1
+|Cheeseburger (KFC)|247|14|8|32|125||1
+|iTwist (KFC)|265|9|14|29|132||1
+|Twister (KFC)|256|10|13|25|226||1
+|Mega Pocket (KFC)|249|10|13|22|287||1
+|Qurrito (KFC)|301|15|16|23|230||1
+|Qurrito Grande (KFC)|337|15|20|25|320||1
+|Grander Kentucky Gold Burger (KFC)|263|11|14|24|320||1
+|Halloumi Vege Burger (KFC)|253|11|14|20|280||1
+|Twister Halloumi Vege (KFC)|268|11|17|17|260||1
+|Tost z jajkiem i serem (KFC)|245|11|13|21|150||1
+|Brioszka śniadaniowa (KFC)|272|12|13|27|250||1
+|Bajgiel śniadaniowy (KFC)|266|12|11|29|240||1
+|Ryż i Strips Sweet Chilli (KFC)|268|7.3|6|46|260||1
+|Ryż i Strips Teriyaki (KFC)|183|5.2|5.9|28|260||1
+|Bites Sweet Chilli (KFC)|308|15|19|20|182||1
+|Bites Teriyaki (KFC)|315|15|19|22|180||1
+|Poke California Sun, ryż i strips (KFC)|132|5|5.7|16|362||1
+|Poke California Sun, sałata i strips (KFC)|123|6.2|6.2|12|282||1
+|Poke Sweetest Chilli, ryż i strips (KFC)|131|6.9|4.8|16|332||1
+|Poke Sweetest Chilli, sałata i strips (KFC)|125|8.6|6.9|7.9|252||1
+|Frytki (KFC)|252|3.6|10|37|80||1
+|Frytki duże (KFC)|252|3.6|10|37|115||1
+|Kubełek frytek (KFC)|252|3.6|10|37|240||1
+|Kentucky Gold Fries (KFC)|305|4|17|32|155||1
+|Kukurydza z masłem (KFC)|134|3.7|2|25|125||1
+|Krążki cebulowe 3 szt. (KFC)|320|5.1|15|42|30||1
+|Krążki cebulowe 6 szt. (KFC)|320|5.1|15|42|60||1
+|Coleslaw (KFC)|105|1.5|7|11|140||1
+|Popcorn Chicken M (KFC)|313|17|18|20.5|90||1
+|Popcorn Chicken L (KFC)|313|17|18|20.5|180||1
+|Popcorn Chicken Loaded Gold (KFC)|308|9|17|30|240||1
+|Popcorn Chicken Loaded BBQ (KFC)|271|9|13|31|232||1
+|Twister Classic (KFC)|256|10|13|25|207||1
+|Twister Classic Grande (KFC)|248|11|15|19.5|298||1
+|Twister Hawajski (KFC)|254|11|13|23.5|217||1
+|Twister Kentucky Gold (KFC)|255|10|14|23.6|212||1
+|Twister Teriyaki (KFC)|242|10|12|24|234||1
+|Masala Naan Burger, zinger (KFC)|236|11|10|26.2|281||1
+|Masala Naan Burger, strips (KFC)|236|10|10|25.9|262||1
+|Curry Naan Burger, zinger (KFC)|238|12|11|23.4|281||1
+|Curry Naan Burger, strips (KFC)|260|10|13|25.6|262||1
+|Masala Bowl (KFC)|160|8|8|14.5|360||1
+|Masala Lunchbox (KFC)|179|8|5|27.5|262||1
+|Curry Lunchbox (KFC)|225|8|11|25.1|262||1
+|Shake waniliowy 180 ml (KFC)|120|3.1|4|20|180||1
+|Shake truskawkowy 180 ml (KFC)|130|2.8|2.8|24|180||1
+|Shake czekoladowy 180 ml (KFC)|181|3.6|5.8|29|180||1
+|Creamies Krówka (KFC)|188|3.6|7.5|27|150||1
+|Creamies Czekolada (KFC)|184|3.7|7.2|26|150||1
+|Sos Kentucky Gold (KFC)|430|0.7|36|26|25||1
+|Sos Sweet Chili (KFC)|172|0.5|1|42|25||1
+|Sos BBQ (KFC)|102|1.5|0|23|25||1
+|Sos majonezowo-czosnkowy (KFC)|432|2.4|43|8|25||1
+|Sos majonezowy (KFC)|435|1.1|45|7|25||1
+|Ketchup (KFC)|123|1.2|0|28|12||1
+|Bagietka Hot Strips (Stop Cafe Orlen)|226|9.8|7.6|29.2|240||1
+|Bagietka Hot Strips ciemna (Stop Cafe Orlen)|220|9.4|8.1|27.1|240||1
+|Bagietka z jajkiem (Stop Cafe Orlen)|212|8.2|8.4|25.5|240||1
+|Bagietka z szynką (Stop Cafe Orlen)|179|8.2|7|20.4|300||1
+|Bagietka włoska (Stop Cafe Orlen)|162|8.4|4.4|21.8|300||1
+|Kajzerka z jajkiem sadzonym (Stop Cafe Orlen)|299|12|14|32|190||1
+|Kanapka z salami (Stop Cafe Orlen)|261|9.1|16.8|17.3|210||1
+|Kanapka ze stripsami z kurczaka i prażoną cebulką (Stop Cafe Orlen)|249|11.4|10.8|25.8|190||1
+|Burak Burger (Stop Cafe Orlen)|204|5.8|10|24|320||1
+|Halloumi Burger (Stop Cafe Orlen)|253|6.4|14.6|23.3|290||1
+|Go Burger (Stop Cafe Orlen)|201|14.8|6.8|19.3|300||1
+|Konkret Burger (Stop Cafe Orlen)|210|13.4|9.7|17|320||1
+|Konkret Burger Chilli (Stop Cafe Orlen)|206|13.7|9|17|320||1
+|Konkret Burger XXL (Stop Cafe Orlen)|197|15.7|8.9|13.1|420||1
+|Konkret Burger Chilli XXL (Stop Cafe Orlen)|193|15.9|8.4|13.1|420||1
+|Kurczak Burger (Stop Cafe Orlen)|273|11.9|14|25|240||1
+|Schab Burger (Stop Cafe Orlen)|362|16|18|35|230||1
+|Burger z kotletem wieprzowym (Stop Cafe Orlen)|310|14.9|17.2|24|205||1
+|Burger orientalny (Stop Cafe Orlen)|181|13|6.4|17|290||1
+|Schiacciata z kurczakiem (Stop Cafe Orlen)|183|12.8|5.2|21|220||1
+|Avo Konkret Burger (Stop Cafe Orlen)|215|13|11|15.8|310||1
+|Avo Chicken Wrap (Stop Cafe Orlen)|236|9.4|11.9|21.8|240||1
+|Wrap z kurczakiem i chorizo (Stop Cafe Orlen)|220|13|9|19|250||1
+|Wrap Kurczak (Stop Cafe Orlen)|212|9.6|8.6|23.1|250||1
+|Wrap Kurczak Chili (Stop Cafe Orlen)|206|9.3|8.3|22.4|250||1
+|Wrap Gyros (Stop Cafe Orlen)|210|9.6|10|19.8|270||1
+|Wrap Halloumi (Stop Cafe Orlen)|258|11|14.7|19.4|265||1
 80177173|Nutella (Ferrero)|539|6.3|30.9|57.5|15
 20005733|Orzechy włoskie, łuskane (Alesto)|712|15.5|69.1|3.7|30
 20724696|Migdały łuskane (Alesto)|621|24.5|53.3|4.8|30

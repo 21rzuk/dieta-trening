@@ -25,7 +25,7 @@ Dane na zrzutach są zmyślone.
 
 - Gotowe plany albo własny, z celem na każdy trening i rozpiską na 12 tygodni, liczoną z tego, co naprawdę zostało zrobione.
 - Kilogramy i powtórzenia ustawiane palcem, bez klawiatury. Licznik przerwy, rozgrzewka i krążki na gryf.
-- Sędzia (próbna wersja): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
+- Sędzia (próbna wersja, do włączenia w Ustawieniach): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
 - Basen i cardio, rekordy, a po treningu okładka płyty z Twoich serii.
 
 **Postęp**
@@ -271,13 +271,13 @@ Historię z notatek wczytuje się jak kopię (Ustawienia, Dane, Wczytaj kopię):
 
 ### Sędzia (próbna wersja)
 
-Pod seriami bieżącego ćwiczenia stoi przycisk „Sędzia próba”, o ile to ćwiczenie umie policzyć (`sedzR` w `core/trening.js`): przysiad, martwy ciąg, wyciskanie leżąc i nad głowę, podciąganie, wznosy bokiem, uginanie, pompki. Telefon stoi, aparat patrzy, a pełne powtórzenia liczą się same i wpadają w serię tak, jakby ktoś ją odhaczył (`A.tick`), razem z przerwą. Bez stuknięcia w ten przycisk trening działa jak zawsze, a kod Sędziego nawet się nie wczytuje.
+Domyślnie schowany. Włącza się go w Ustawieniach, w sekcji Trening (`settings.sedz`), i wtedy stoi w menu ⋯ przy ćwiczeniach, które umie policzyć (`sedzR` w `core/trening.js`): przysiad, martwy ciąg, wyciskanie leżąc i nad głowę, podciąganie, wznosy bokiem, uginanie, pompki. Telefon stoi, aparat patrzy, a pełne powtórzenia liczą się same i wpadają w serię tak, jakby ktoś ją odhaczył (`A.tick`), razem z przerwą. Dopóki jest wyłączony, w treningu nie ma po nim śladu, a kod ekranu nawet się nie wczytuje.
 
 - Połówek nie zalicza. Wynik poprawia się − i + na ekranie wyniku i przerwy, a po powrocie „Cofnij” zdejmuje wszystko, co wpisał. Seria bez ciężaru dostaje same powtórzenia i czeka na odhaczenie.
-- Ćwiczenie poznaje sam, spośród tych z dzisiejszego treningu, z pierwszeństwem dla bieżącego. Seria kończy się po 7 sekundach bez ruchu. Jeden pojedynczy ruch to nie seria (siadanie, zdejmowanie sztangi).
+- Ćwiczenie poznaje sam, spośród tych z dzisiejszego treningu, z pierwszeństwem dla tego, przy którym się go otworzyło. Seria kończy się po 7 sekundach bez ruchu. Jeden pojedynczy ruch to nie seria (siadanie, zdejmowanie sztangi).
 - Model to MediaPipe Pose lite, w całości w telefonie. 15 MB pobiera się dopiero po „Teraz ja” albo wybraniu filmu, z paskiem postępu; pliki mają `?v=` w adresie, więc `sw.js` zostawia je w pamięci po pierwszym pobraniu. W `MODS` i `REST` w `sw.js` ich nie ma i nie powinno być. Obraz nie jest zapisywany ani wysyłany.
 - Osobne komunikaty: brak zgody na aparat, aparat zajęty, przerwane pobieranie, przeglądarka bez wymaganych możliwości, telefon wolniejszy niż trzy klatki na sekundę (wtedy proponuje film).
-- Poza treningiem otwiera go „Pokaż” w „Co nowego”: tylko do wypróbowania, nic nie wpisuje.
+- „Wypróbuj” w Ustawieniach otwiera go poza treningiem: nic nie wpisuje. „Pokaż” w „Co nowego” prowadzi do włącznika.
 - Sprawdzone na postaciach 3D i w silniku Safari na komputerze. Na prawdziwych ludziach i prawdziwym iPhonie jeszcze nie, stąd „próbna wersja”.
 
 ## Wygląd

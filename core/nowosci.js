@@ -4,7 +4,7 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Postęp'],['ustaw','Ustawienia']];
 const WSPOLNE=[
-  {v:'1.34.0',k:'sedzia',g:'trening',t:'Sędzia: aparat liczy powtórzenia',o:'Próbna wersja. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.',w:'W treningu › pod seriami › Sędzia',b:'Stoi pod seriami w trwającym treningu'},
+  {v:'1.35.0',k:'sedzia',g:'trening',t:'Sędzia: aparat liczy powtórzenia',o:'Próbna wersja, do włączenia. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.',w:'Ustawienia › Trening, potem ⋯ przy ćwiczeniu'},
   {v:'1.31.0',k:'palec',g:'dieta',t:'Zjedz palcem',o:'Zamiast wpisywać porcję, zjedz ją z ekranu: kawałek pizzy, pół szklanki mleka, trzy jajka.',w:'Dodaj › dowolny produkt'},
   {v:'1.30.0',k:'trening',g:'trening',t:'Trening od nowa',o:'Najbliższy trening z ciężarami na dziś, progres od głównych bojów i zwykła lista treningów.',w:'Trening',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.28.0',k:'etykieta',g:'dieta',t:'Własny produkt ze zdjęcia etykiety',o:'Zdjęcie tabeli z opakowania, a kalorie i makro przepisują się same.',w:'Dodaj › Skanuj › Etykieta'},

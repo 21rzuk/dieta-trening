@@ -4,7 +4,7 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Progress'],['ustaw','Settings']];
 const WSPOLNE=[
-  {v:'1.34.0',k:'sedzia',g:'trening',t:'The Ref: your camera counts reps',o:'Trial version. Prop up your phone and do a set. It counts by itself, half reps don\'t count, and it logs the result.',w:'In a workout › below the sets › Ref',b:'You\'ll find it below the sets during a workout'},
+  {v:'1.35.0',k:'sedzia',g:'trening',t:'The Ref: your camera counts reps',o:'Trial version, off until you turn it on. Prop up your phone and do a set. It counts by itself, ignores half reps and logs the result.',w:'Settings › Workout, then ⋯ next to an exercise'},
   {v:'1.31.0',k:'palec',g:'dieta',t:'Eat it with your finger',o:'Instead of typing a portion, eat it off the screen: a slice of pizza, half a glass of milk, three eggs.',w:'Add › any food'},
   {v:'1.30.0',k:'trening',g:'trening',t:'A new Training screen',o:'Your next workout with today\'s weights, progress starting from the main lifts, and a plain workout list.',w:'Workout',b:'It shows up once you finish the current workout'},
   {v:'1.28.0',k:'etykieta',g:'dieta',t:'Your own food from a label photo',o:'Take a photo of the nutrition table, and the calories and macros fill themselves in.',w:'Add › Scan › Label'},

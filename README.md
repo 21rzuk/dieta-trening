@@ -95,7 +95,7 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | Plik | Do czego służy |
 | --- | --- |
 | `index.html` | Wygląd (CSS ze zmiennymi kolorów) i szkielet strony, który ładuje `ui/app.js` jako moduł |
-| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem), `plan-zdanie.js` (plan treningowy ze zdania albo notatek), `lodowka.js` (posiłek z kupionych rzeczy), `zakupy.js` (lista zakupów), `stol.js` (święta i imprezy bez liczenia), `dania.js` i `podstawowe.js` (dania domowe i produkty z USDA, składane przez `tools/`), `jezyk.js` (język wersji) |
+| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem), `plan-zdanie.js` (plan treningowy ze zdania albo notatek), `lodowka.js` (posiłek z kupionych rzeczy), `zakupy.js` (lista zakupów), `cwiczenia.js` (stałe numery ćwiczeń), `podaj.js` i `qr.js` (plan albo posiłek w kodzie QR), `stol.js` (święta i imprezy bez liczenia), `dania.js` i `podstawowe.js` (dania domowe i produkty z USDA, składane przez `tools/`), `jezyk.js` (język wersji) |
 | `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne); `paragon-zdjecie.js` i `paragon-watek.js`: czytanie zdjęcia paragonu w telefonie |
 | `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`); `pas.js`: liczba przesuwana palcem w bok (gramy, waga, minuty); `przesun.js`: produkt na liście dnia przesuwany jak mail (w lewo usuń, w prawo podwój) |
 | `core/kesy.js`, `ui/kesy.js`, `ui/kesy-rys.js` | „Zjedz palcem”: który rysunek pasuje do produktu i ile waży jego część (`core/kesy.js`), gest, kęsy, dźwięk i słowa (`ui/kesy.js`), same rysunki (`ui/kesy-rys.js`). Test: `tests/kesy.js` |
@@ -155,6 +155,17 @@ Stół (`core/stol.js`) to święta i imprezy bez liczenia. W święto (`STALE`,
 Zdjęcie tabeli wartości odżywczych można zrobić z trzech miejsc: „Własny produkt”, zakładka „Etykieta” w „Skanuj” i ekran nieznanego kodu (wtedy produkt zapisuje się z kodem i następny skan go znajduje). Czyta je ten sam czytnik co paragon, ale `kawalki()` oddaje kawałki tekstu z położeniem, a gdy wynik jest niepewny, czyta drugi raz sam wycinek z tabelą. Liczby na 100 g wybiera `core/etykieta.js`. Na ekranie są obok wycinka ze zdjęcia, w kolejności z etykiety; te, których czytnik nie jest pewny, mają znaczek „sprawdź”. Porcja jest z opakowania, a gdy jej tam nie ma, z nazwy (`regula` w `core/miary.js`).
 
 Etykiety z USA („Nutrition Facts”) podają wartości na porcję, więc na razie nie są czytane: lepiej nic niż liczby kilka razy za małe.
+
+## Podaj: plan albo posiłek z telefonu na telefon
+
+Jedna osoba pokazuje kod QR na ekranie, druga celuje w niego w „+ Dodaj”, „Skanuj”, „Kod” i od razu ma cały plan (bez ciężarów) albo ten sam posiłek, w którym ustawia swoją porcję. Kto nie ma Szlifu, skanuje zwykłym aparatem albo dostaje link. Nie ma konta ani serwera, a kod działa bez internetu.
+
+- Podaje się tam, gdzie rzecz jest: plan w edytorze planu („⋯” obok „Start”, „Podaj plan”), posiłek w „Skanuj”, „Kod”. Na głównych ekranach nic nie doszło.
+- Rzecz jest ściśnięta w adresie po znaku `#` (`#P=` w kodzie, `#p=` w linku), a tej części przeglądarka nigdzie nie wysyła. Pakuje i czyta ją `core/podaj.js`, kod rysuje `core/qr.js`, a czyta ten sam czytnik co kody kreskowe.
+- Wszystko, co przychodzi, jest obce: `rozbierz` przepisuje tylko znane pola, przycina teksty, odrzuca liczby spoza granic i kody większe niż 60 KB po rozpakowaniu.
+- Znane ćwiczenia idą jako numer z `core/cwiczenia.js`. To stały numer ćwiczenia w całym Szlifie i jest w kodach u ludzi, dlatego do listy wolno tylko dopisywać na końcu. Test pilnuje, że pierwsze 99 się nie zmieniło i że lista ma wszystkie ćwiczenia z podpowiedzi, gotowych planów i zamian.
+- Nowy rodzaj rzeczy: wpis w `kr` i `dz` w `core/podaj.js`. Gdy zmienia się kształt starych, trzeba podnieść `FMT`: starsza aplikacja poprosi wtedy o aktualizację.
+- Na iPhonie Safari i ikona mają osobną pamięć. Otwarty w Safari link zostaje w adresie, a manifest znika ze strony, żeby ikona dodana do ekranu początkowego zapamiętała adres razem z planem (na prawdziwym telefonie jeszcze niesprawdzone). Kto ma już ikonę, kopiuje link przyciskiem i wkleja go w „Skanuj”.
 
 ## Baza produktów
 
@@ -317,6 +328,7 @@ node tests/historia.js light
 node tests/nowosci.js light
 node tests/literowki.js light
 node tests/porcje.js light
+node tests/podaj.js light
 node tests/kesy.js light
 node tests/klawiatura.js
 node tests/duza-czcionka.js light
@@ -336,6 +348,8 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 `tests/literowki.js` sprawdza szukanie z jedną pomyłką w słowie („kurcak”, „serek wejski”): podobne nazwy pokazują się tylko wtedy, gdy zwykłe szukanie nic nie znajdzie, a jego wyniki i kolejność zostają bez zmian.
 
 `tests/porcje.js` sprawdza podstawowe produkty z USDA (liczba, kształt, brak duplikatów, szukanie bez polskich znaków) i zwykłe porcje (sztuka, łyżeczka, ręczna zmiana gramów, edycja zapisanej pozycji, miary przy kilku takich samych sztukach).
+
+`tests/podaj.js` ustawia obok siebie dwa telefony: aparat drugiego widzi przekrzywiony i drżący zrzut ekranu pierwszego, a kod czyta prawdziwy czytnik. Do tego 4000 zepsutych kodów, obcy tekst, link u kogoś bez Szlifu, Safari i ikona na iPhonie oraz przejście między polską a angielską wersją.
 
 `tests/kesy.js` sprawdza „Zjedz palcem”: rysunek i wagę części dla kilkudziesięciu produktów, a potem prawdziwe zdarzenia dotyku: stuknięcia, pociągnięcia, oddawanie, dokładkę, pole z liczbą, zapis i poprawianie wpisu, przypadkowy dotyk zaraz po otwarciu arkusza, strzałki na klawiaturze oraz napisy na trzech szerokościach ekranu.
 

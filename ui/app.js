@@ -957,7 +957,7 @@ function calcUpd(){calcRead();const o=calcRes(),bl=o.blocked,nie=bl==='ponizej18
   $('#obhb').hidden=!oWzr();for(const id of['obw','obh'])$('#'+id).placeholder=nbStart(id); // na szaro zwykła waga i wzrost, od nich rusza palec
   $('#obk').hidden=!!bl&&!ob.own;$('#obs').hidden=!bl||nie||!!ob.own;$('#obz').textContent=nie?'Zapisz bez celu':'Zapisz';if(!ob.own)$('#sk').value=bl?'':o.kcal;
   const pas=bl||ob.own||o.wl||o.k!==1?0:bandPocz(o.kcal,o.floor),bia=bl?'':` Białko ${o.p[0]}–${o.p[1]} g.`,L=nie?[bl==='ciaza'?TXT.ciaza:TXT.ponizej18]:ob.own?['Twoja liczba.']:bl?[]:
-    [(pas&&z&&z.ile?`Za mało wpisów, żeby liczyć z nich cel: ${z.ile} z 7 pełnych dni. `:'')+(o.wl?`Z Twoich wpisów: średnio ${r(z.sr/10)*10} kcal dziennie.`:pas?`Na początek dobrze jest między ${pas[0]} a ${pas[1]}.`:'Policzone z Twojej wagi i wpisów.')+bia,...o.notes.map(n=>NOTE[n])];
+    [(!pas||!z||!z.ile?'':z.dosc?`Jesz średnio ${r(z.sr/10)*10} kcal. To za mało na cel, więc liczymy ze wzoru. `:`Za mało wpisów, żeby liczyć z nich cel: ${z.ile} z 7 pełnych dni. `)+(o.wl?`Z Twoich wpisów: średnio ${r(z.sr/10)*10} kcal dziennie.`:pas?`Na początek dobrze jest między ${pas[0]} a ${pas[1]}.`:'Policzone z Twojej wagi i wpisów.')+bia,...o.notes.map(n=>NOTE[n])];
   if(!nie&&(!bl||ob.own)){if(ob.goal==='red')L.push(TXT.red);L.push(TXT.dla)}$('#obt').innerHTML=L.map(x=>`<p class="cap">${x}</p>`).join('')}
 // Liczby bez klawiatury (1.21.0, przegląd pól z 21 gru): duża liczba, którą można stuknąć i wpisać, − i + (przytrzymanie przyspiesza), suwak przy liczeniu celu
 const NB={kk:{st:50,min:10,max:5000,snap:1},obh:{st:1,min:100,max:250},obw:{st:.5,min:30,max:400,dec:1,snap:1},wt:{st:.1,min:20,max:400,dec:1},sk:{st:50,min:0,max:9950,snap:1},sp:{st:5,min:0,max:995,snap:1},

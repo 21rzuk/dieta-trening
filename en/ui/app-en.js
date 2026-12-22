@@ -152,7 +152,7 @@ function vDieta(){
   let h=head()+`<div class="sum"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/lo):1)} ${C}"/>`:''}</svg><div>${big}</div></div><div class="mac${hasK?'':' nog'}">${mac}</div></div></div>`;
   const y=day(shift(cur,-1));
   h+=nwCard()+nag()+wCard()+todayCard();
-  if(!d.items.length&&y.items.length)h+=`<div class="sec"><button class="btn sec2 wide prz" data-a="copyDay">Whole day, ${jak(shift(cur,-1))} · ${r(tot(y.items).kcal)} kcal</button></div>`;
+  if(!d.items.length&&y.items.length&&!y.stol)h+=`<div class="sec"><button class="btn sec2 wide prz" data-a="copyDay">Whole day, ${jak(shift(cur,-1))} · ${r(tot(y.items).kcal)} kcal</button></div>`;
   MEALS.forEach((m,mi)=>{
     const it=d.items.filter(i=>i.meal===mi),mt=tot(it);
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${it.length?r(mt.kcal)+' kcal':''}</span></div>`+ // propozycje stoją poza kartą, przerywaną linią: w karcie jest tylko to, co wpisane
@@ -285,7 +285,7 @@ function vPostep(){
   h+=regular();
   h+=`<div class="sec"><div class="sh"><h2>Weight</h2><span>${lastW?d1(lastW)+'\u00a0kg'+(wp.length>1?' ('+(lastW-first>0?'+':'')+d1(lastW-first)+'\u00a0kg)':''):''}</span></div><div class="card">${line(wp,v=>d1(v))||`<div class="empty">Save your weight on at least two days to see a chart.</div>`}${wBox(day(today()).weight,lastW)}</div></div>`;
   const ds=[...Array(14)].map((_,i)=>shift(today(),i-13)),ks=ds.map(k=>tot(day(k).items).kcal),hasK=g.kcal>0,mx=Math.max(g.kcal*1.25,...ks,1),logged=ks.slice(0,13).filter(Boolean);
-  if(!trainOnly())h+=`<div class="sec"><div class="sh"><h2>Calories, 14 days</h2><span>${logged.length?'average '+r(logged.reduce((a,b)=>a+b,0)/logged.length)+' kcal':''}</span></div><div class="card"><div class="bars">${hasK?`<u style="bottom:${g.kcal/mx*108}px"></u>`:''}${ks.map((k,i)=>`<i class="${hasK&&k>g.kcal*1.05?'over':k?'on':''}" style="height:${k/mx*108}px" title="${dshort(ds[i])}: ${r(k)} kcal"></i>`).join('')}</div><div class="cap">${hasK?`The dashed line is your goal of ${g.kcal} kcal. A striped bar means a day over the goal. `:''}The average doesn't include today.</div></div></div>`;
+  if(!trainOnly())h+=`<div class="sec"><div class="sh"><h2>Calories, 14 days</h2><span>${logged.length?'average '+r(logged.reduce((a,b)=>a+b,0)/logged.length)+' kcal':''}</span></div><div class="card"><div class="bars">${hasK?`<u style="bottom:${g.kcal/mx*108}px"></u>`:''}${ks.map((k,i)=>`<i class="${hasK&&k>g.kcal*1.05&&!day(ds[i]).stol?'over':k?'on':''}" style="height:${k/mx*108}px" title="${dshort(ds[i])}: ${r(k)} kcal"></i>`).join('')}</div><div class="cap">${hasK?`The dashed line is your goal of ${g.kcal} kcal. A striped bar means a day over the goal. `:''}The average doesn't include today.</div></div></div>`;
   const cnt={};for(const w of Object.values(S.workouts))if(w.end)for(const e of w.ex)cnt[e.name]=(cnt[e.name]||0)+1;
   const names=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'en'));
   if(!names.includes(pex))pex=names[0]||'';
@@ -356,11 +356,12 @@ function upStart(){if(NATIVE)return;const t=lsGet('fit.upd');if(t){lsSet('fit.up
 let nwOd=lsGet('fit.nowe')||(prevV?'0':VER),nwS=[],nwI=-1; // nwS: rzeczy nowe w tej sesji, stoją na górze listy; nwI: która jest teraz pokazywana
 if(!lsGet('fit.nowe')&&!prevV)lsSet('fit.nowe',VER);
 const nwMa=x=>x.k!=='uwagi'||!!uwAdr(),nwOk=()=>{nwOd=VER;lsSet('fit.nowe',VER)};
-const nwKol=()=>[...(nwS.length<7?nwS:[]),...GRUPY.flatMap(([g])=>nwGr(g))].filter(x=>NWG[x.k]),nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<7&&nwS.includes(x)));
+const nwR=new Set,nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<7&&nwS.includes(x))),nwIle=(g,L)=>nwR.has(g)||L.length<5?L.length:3; // lista rośnie z każdą wersją, więc starsze rzeczy w grupie czekają pod „Starsze” (nwR: grupy rozwinięte)
+const nwKol=()=>[...(nwS.length<7?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
 function nwCard(){const L=nowsze(nwOd).filter(nwMa),n=L.length;if(!n||active())return'';
   return`<div class="sec"><div class="nwk"><button class="nwo" data-a="nowe"><span class="fh">What's new</span>${L.slice(0,3).map(x=>`<b>${esc(x.t)}</b>`).join('')}${n>3?`<b>and ${pl(n-3,'more','more','more')}</b>`:''}<small>Tap to see where it is</small></button><button class="ib" data-a="nwX" aria-label="Hide">${IC.x}</button></div></div>`}
 const nwRow=x=>`<div class="row"><div>${esc(x.t)}<small>${esc(x.o)}</small><small class="gdz">${esc(x.w)}</small></div>${NWG[x.k]?`<button class="btn sec2" data-a="nwGo" data-k="${x.k}">Show</button>`:''}</div>`;
-const nwSek=(t,L)=>L.length?`<p class="fh">${t}</p><div class="card">${L.map(nwRow).join('')}</div>`:'';
+const nwSek=(t,L,g)=>{const n=g?nwIle(g,L):L.length;return L.length?`<p class="fh">${t}</p><div class="card">${L.slice(0,n).map(nwRow).join('')}${n<L.length?`<button class="row" data-a="nwSt" data-g="${g}"><div>Older (${L.length-n})</div></button>`:''}</div>`:''};
 const nwDod=()=>{const h=new Date().getHours();tab='dieta';cur=today();render();A.add({m:h<11?0:h<17?1:2})},nwSk=k=>{const b=lsGet('fit.skan')||'';nwDod();A.skan({k});lsSet('fit.skan',b)}; // samo oglądanie nie zmienia zapamiętanej zakładki skanowania
 // dokąd prowadzi „Pokaż”: otwiera miejsce i oddaje to, co ma się tam podświetlić
 const NWG={
@@ -420,7 +421,7 @@ let cand=[],oncand=[],addMeal=0,pick=null,newCode='';let adl=[],KA=null,zd=null;
 function setFav(f,on,g){const id=favId(f.name);
   S.favs[id]=on?{name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g:Math.max(1,r(g||f.g||100)),...(f.code?{code:f.code}:{})}:{...(S.favs[id]||{}),name:f.name,off:1};put('favs',id)}
 function tpls(meal){ // [{k, it, label}]: najpierw ostatni skład tego posiłku, potem najczęstszy inny z 14 dni
-  const ks=Object.keys(S.days).filter(k=>k<cur).sort().reverse().slice(0,30),m=new Map,d14=shift(cur,-14);
+  const ks=Object.keys(S.days).filter(k=>k<cur&&!S.days[k].stol).sort().reverse().slice(0,30),m=new Map,d14=shift(cur,-14);
   for(const k of ks){const it=S.days[k].items.filter(i=>i.meal===meal&&i.g>0);if(!it.length)continue;
     const key=it.map(i=>nz(i.name)).sort().join('|');let x=m.get(key);if(!x)m.set(key,x={k,it,n:0});if(k>=d14)x.n++}
   const l=[...m.values()];if(!l.length)return[];
@@ -1019,7 +1020,8 @@ const A={
   saveW(d){const v=d&&d.ok?+d.ok:num($('#wt').value);if(v<20||v>400)return toast('Enter your weight in kilograms');const lw=oddBw(v);if(lw&&!(d&&d.ok))return askBw(v,lw);if(d&&d.ok)close();day(today(),1).weight=v;put('days',today());render();toast('Weight saved')},
   uwZap(){const v=$('#uwadr').value.trim().split(/[?#]/)[0];if(v&&!uwOk(v))return toast('Paste the full address, starting with https://claude.ai/');lsSet('fit.uwagi',v);toast(v?'Address saved':'Address removed');A.settings()},
   nowe(d){for(const x of nowsze(nwOd))if(nwMa(x)&&!nwS.includes(x))nwS.push(x);nwOk();render();
-    sheet('What\'s new',nwSek('New',nwS.length<7?nwS:[])+GRUPY.map(([g,t])=>nwSek(t,nwGr(g))).join('')+'<p class="cap" style="padding-left:0">This list is always in Settings.</p>','',d&&d.u?'':null,'nws')},
+    sheet('What\'s new',nwSek('New',nwS.length<7?nwS:[])+GRUPY.map(([g,t])=>nwSek(t,nwGr(g),g)).join('')+'<p class="cap" style="padding-left:0">This list is always in Settings.</p>','',d&&d.u?'':null,'nws')},
+  nwSt(d,el){const L=nwGr(d.g);nwR.add(d.g);el.outerHTML=L.slice(3).map(nwRow).join('');gone()},
   nwX(){nwOk();render();toast('You\'ll find it in Settings, “What\'s new”')},
   nwGo(d){const K=nwKol();nwI=d.k?K.findIndex(x=>x.k===d.k):nwI+1;const x=K[nwI];close();$('#toast').classList.remove('on');if(!x)return A.nwEnd();const s=NWG[x.k](x),el=$(s);upBar();if(!el)return toast(x.b||x.w);tu(el);if(x.k==='mail')pokazPrzes(el)},
   nwEnd(){nwI=-1;upBar()},

@@ -14,9 +14,9 @@ const VER = rd('ui/app.js').match(/const VER='([\d.]+)'/)[1], stamp = (rd('i18n/
 const out = {}, miss = [], used = new Set();
 const die = m => { console.error(m); process.exit(1); };
 
-// Paragon, posiłek i plan jednym zdaniem, „Z lodówki” i lista zakupów znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
+// Paragon, posiłek i plan jednym zdaniem, „Z lodówki”, lista zakupów i stół znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych, i czytnik zdjęć, bo etykiety czyta w każdym języku (core/etykieta.js).
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js'];
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js'];
 
 // Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
 // i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
@@ -92,6 +92,13 @@ const LATKI = {
     [/import \{lodowka,opis\}[^\n]*\n/, ''],
     [/import \{SEK,bialko[^\n]*\n/, ''],
     ["zakCard(1)+", ''],
+    // stół zna polskie święta i polskie potrawy
+    [/import \{STOLY,[^\n]*\n/, ''],
+    ["wagaCard()+stolRow()+", ''],
+    ["stolSzuk(raw)+", ''],
+    [",sw=swieto(cur),bez=zone==='nad'&&sw; // bez: w święto bez „ponad cel”, sama liczba", ";"],
+    ["${bez?'':` / ${lo}–${hi}`}", " / ${lo}–${hi}"],
+    [/:bez\?`<b class="ok[^\n]*?kcal<\/span>`(?=:zone==='w')/, ''],
     ["zakCard()+", ''],
     [/\/\* -+ zakupy [\s\S]*?(?=let DB=null)/, ''],
     [/const zkX=[^\n]*\n/, ''],

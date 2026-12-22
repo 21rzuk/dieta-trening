@@ -130,7 +130,7 @@ async function formularze(b,O){const start=async p=>{await p.locator('[data-a=st
     ['dieta',ust('dieta'),'#sp',['-5'],'saveS'],['dieta',ust('dieta'),'#sk',['99999'],'saveS'],['dieta',ust('trening'),'#sr',['99999'],'saveS']];
   for(const[os,dojdz,pole,W,a]of F)for(const v of W){const o=O.find(x=>x.id===os),p=await otworz(b,o);
     try{const bylo=new Set(zleDane(await czytaj(p)).map(String));await dojdz(p);await p.waitForTimeout(200);await p.locator(pole).first().evaluate((e,v)=>{e.value=v;for(const t of['input','change'])e.dispatchEvent(new Event(t,{bubbles:true}))},v);
-      const ekran=await p.evaluate(()=>__T.ekran());await p.locator(`[data-a=${a}]`).first().tap();await p.waitForTimeout(250);for(const x of zleDane(await czytaj(p)))if(!bylo.has(String(x)))await zglos(p,o,x[0],ekran,`[${a}]`,x[1],[`${ekran}: wpisz „${v}” i zapisz`])}
+      const ekran=await p.evaluate(()=>__T.ekran());const l=p.locator(`[data-a=${a}]`).first();await l.tap({force:await l.evaluate(e=>!!e.nextElementSibling&&e.nextElementSibling.tagName==='HS-N')});await p.waitForTimeout(250);for(const x of zleDane(await czytaj(p)))if(!bylo.has(String(x)))await zglos(p,o,x[0],ekran,`[${a}]`,x[1],[`${ekran}: wpisz „${v}” i zapisz`])}
     catch(e){console.log(`formularz ${a} ${pole}: nie udało się sprawdzić (${e.message.split('\n')[0]})`)}await p.context().close()}}
 
 // Nowy plan z listy: oba wybrane ćwiczenia mają się zapisać, a po usunięciu ostatniego klocka dalej da się dodawać (pierwsza wersja znaleziona 21 grudnia 2026 w 1.22.1)

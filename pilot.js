@@ -1,7 +1,7 @@
 // Pilot: Szlif w symulatorze iPhone'a. Serwuje wybraną wersję na 8123, zleca dotyk testowi XCUITest (9100) i skrypty stronie w WKWebView (9101).
 // Uruchamia scenariusz.js, oddaje zrzuty i dziennik na gałąź claude/ios-wyniki, a potem czeka na nowy scenariusz na claude/ios-safari.
 const net=require('net'),http=require('http'),fs=require('fs'),path=require('path'),cp=require('child_process');
-const UDID=process.env.UDID,OUT=process.env.OUT,TU=__dirname,T0=Date.now(),MAX=+(process.env.MINUTY||50)*6e4,GAL='claude/ios-safari',WYN='claude/ios-wyniki',REPO='github.com/21rzuk/dieta-trening';
+const UDID=process.env.UDID,OUT=process.env.OUT,TU=__dirname,T0=Date.now(),MAX=+(process.env.MINUTY||50)*6e4,GAL=process.env.GITHUB_REF_NAME||'claude/ios-safari',WYN=GAL.replace('ios-safari','ios-wyniki'),REPO='github.com/21rzuk/dieta-trening';
 const sh=(c,o={})=>cp.execSync(c,{encoding:'utf8',stdio:['ignore','pipe','pipe'],maxBuffer:1<<26,...o}).trim(),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ROOT=TU;const TYP={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',mjs:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',txt:'text/plain; charset=utf-8',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',woff2:'font/woff2',mp3:'audio/mpeg',wasm:'application/wasm',webmanifest:'application/manifest+json'};
 http.createServer((q,r)=>{let f;try{f=path.join(ROOT,decodeURIComponent(new URL(q.url,'http://x').pathname))}catch(e){f=''}if(!f.startsWith(ROOT)){r.writeHead(403);return r.end()}if(f.endsWith('/'))f+='index.html';

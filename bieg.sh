@@ -1,7 +1,7 @@
 #!/bin/bash
 # Całość na maszynie z macOS: projekt, symulator, test, pilot. Dziennik budowy trafia do wyników także wtedy, gdy coś się nie uda.
 export OUT=/tmp/wyniki;mkdir -p $OUT;cd "$(dirname "$0")"
-oddaj(){ (cd $OUT && rm -rf .git && git init -q -b w && git add -A && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Budowa" && git push -q -f "https://x-access-token:$GITHUB_TOKEN@github.com/21rzuk/dieta-trening" w:refs/heads/claude/ios-wyniki); }
+oddaj(){ (cd $OUT && rm -rf .git && git init -q -b w && git add -A && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Budowa" && git push -q -f "https://x-access-token:$GITHUB_TOKEN@github.com/21rzuk/dieta-trening" w:refs/heads/${GITHUB_REF_NAME/ios-safari/ios-wyniki}); }
 exec 3>&1;(
 set -x;date;ls -d /Applications/Xcode*.app;xcodebuild -version;xcrun simctl list runtimes;xcrun simctl list devices available|grep -E '^--|iPhone (1[67]|Air|18)';node -v
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false) > $OUT/budowa.txt 2>&1
@@ -16,8 +16,8 @@ for r in reversed(k):
 export UDID;echo "urządzenie $UDID" >> $OUT/budowa.txt
 (xcrun simctl boot $UDID;xcrun simctl bootstatus $UDID -b;xcrun simctl spawn $UDID defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true;xcrun simctl spawn $UDID defaults write com.apple.Preferences AutomaticMinimizationEnabled -bool false;echo gotowy) > $OUT/budowa-symulator.txt 2>&1 &
 B=$!
-HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen >> $OUT/budowa.txt 2>&1
-xcodegen generate >> $OUT/budowa.txt 2>&1
+# gotowy projekt z poprzedniego biegu leży w repo: xcodegen (ok. 20 minut budowania na Intelu) tylko wtedy, gdy go nie ma albo jest starszy niż project.yml
+if [ ! -f Pilot.xcodeproj/project.pbxproj ];then HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen >> $OUT/budowa.txt 2>&1;xcodegen generate >> $OUT/budowa.txt 2>&1;fi
 xcodebuild build-for-testing -project Pilot.xcodeproj -scheme Pilot -destination "id=$UDID" -derivedDataPath /tmp/dd > /tmp/xcode.txt 2>&1;K=$?
 grep -E "error:|warning: .*Pilot|\*\* " /tmp/xcode.txt | sort -u | head -60 > $OUT/xcode-bledy.txt;tail -30 /tmp/xcode.txt > $OUT/xcode-koniec.txt;echo "budowa: kod $K, $(date)" >> $OUT/budowa.txt
 wait $B

@@ -6,7 +6,7 @@
    - Pełny kształt to kilogramy, pusty w środku (sam kontur) to masa ciała.
    Rysunek w układzie 1000 x 1000, skalowany do size. Bez ctx.filter i letterSpacing (Safari). */
 
-import {wz} from '../core/jezyk.js?v=1.33.0';
+import {wz} from '../core/jezyk.js?v=1.34.0';
 const url = f => new URL('../../fonts/' + f, import.meta.url).href;
 const LAT = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
 const EXT = 'U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+2113';

@@ -4,6 +4,8 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Postęp'],['ustaw','Ustawienia']];
 const WSPOLNE=[
+  {v:'1.33.0',k:'ruchomy',g:'trening',t:'Plan zmieniany palcem',o:'Stuknij ćwiczenie i zmień serie, powtórzenia albo ciężar. Za kropki po lewej przeciągniesz je wyżej, niżej albo na inny dzień.',w:'Trening › ćwiczenie w planie',b:'Pokaże się, gdy skończysz trwający trening'},
+  {v:'1.31.0',k:'palec',g:'dieta',t:'Zjedz palcem',o:'Zamiast wpisywać porcję, zjedz ją z ekranu: kawałek pizzy, pół szklanki mleka, trzy jajka.',w:'Dodaj › dowolny produkt'},
   {v:'1.30.0',k:'trening',g:'trening',t:'Trening od nowa',o:'Najbliższy trening z ciężarami na dziś, progres od głównych bojów i zwykła lista treningów.',w:'Trening',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.28.0',k:'etykieta',g:'dieta',t:'Własny produkt ze zdjęcia etykiety',o:'Zdjęcie tabeli z opakowania, a kalorie i makro przepisują się same.',w:'Dodaj › Skanuj › Etykieta'},
   {v:'1.27.0',k:'historia',g:'ustaw',t:'Historia z Hevy, Strong i FitNotes',o:'Stare treningi z pliku, żeby cele liczyły się od razu z nich.',w:'Ustawienia › Dane'},
@@ -19,6 +21,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.32.0',k:'stol',g:'dieta',t:'Święta i imprezy bez liczenia',o:'W Wigilię odłóż telefon. Dzień później odhaczysz cały stół.',w:'Dieta › dzień po święcie, a wesele i grill: Dodaj › Szukaj',q:'wesele'},
   {v:'1.25.7',k:'plan',g:'trening',t:'Nowy plan z jednego zdania',o:'Napisz „push: ława 4x6, OHP 3x8” albo wklej plan z notatek.',w:'Trening › Nowy plan'},
   {v:'1.25.6',k:'lista',g:'dieta',t:'Lista zakupów na tydzień',o:'Z tego, co zwykle jesz. Odhaczone w sklepie jest od razu w „Kupione ostatnio”.',w:'Dieta › na samym dole',b:'Pojawi się na dole Diety, gdy będzie z czego ją ułożyć'},
   {v:'1.25.3',k:'lodowka',g:'dieta',t:'Posiłek „Z lodówki”',o:'Składa się sam z kupionych rzeczy. Jedno stuknięcie i jest w dzienniku.',w:'Dieta › najbliższy posiłek',b:'Pojawi się przy posiłku, gdy w „Kupione ostatnio” będzie z czego go złożyć'},

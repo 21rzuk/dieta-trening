@@ -28,6 +28,7 @@ const otworz=async(st,ls={},o={},ad='')=>{const ctx=await b.newContext({viewport
   const tap=require('./stuk')(p),n=s=>p.locator(s).count(),tx=s=>p.locator(s).first().innerText();return{p,ctx,tap,n,tx,ls:k=>p.evaluate(k=>localStorage.getItem(k),k),zak:x=>tap(`nav [data-t=${x}]`)}};
 const STARA={'fit.ver':'1.24.0','fit.uwagi':'https://claude.ai/artifact/przyklad'};
 
+const rozwin=async q=>{while(await q.n('#sheet [data-a=nwSt]'))await q.tap('#sheet [data-a=nwSt]')};
 // po aktualizacji: karta na każdej zakładce
 let q=await otworz(dane(),STARA);
 for(const x of['dieta','trening','postep']){await q.zak(x);const s=await q.tx('.nwk').catch(()=>'');ok(/co nowego/i.test(s)&&s.includes(NOWE[0].t)&&s.includes(NOWE[2].t)&&s.includes(`i jeszcze ${NOWE.length-3} rzeczy`)&&await q.n('.nwk')===1,`${x}: karta „Co nowego” z trzema najnowszymi rzeczami i liczbą pozostałych`)}
@@ -37,7 +38,9 @@ await q.tap('[data-a=nwX]');ok(await q.n('.nwk')===0&&/Ustawieniach/.test(await 
 await q.zak('dieta');ok(await q.n('.nwk')===0&&await q.ls('fit.nowe')===VER,'na pozostałych zakładkach też jej już nie ma');
 await q.p.reload();await q.p.waitForTimeout(300);ok(await q.n('.nwk')===0,'po ponownym otwarciu nie wraca');
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');const grupy=async z=>z.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent));
-ok((await grupy(q)).join()==='Dieta,Trening,Postęp,Ustawienia'&&await q.n('#sheet .nws .row, #sheet.nws .row')===NOWE.length,'Ustawienia → „Co nowego”: cała lista według miejsc');
+const G=g=>NOWE.filter(x=>x.g===g).length,widac=['dieta','trening','postep','ustaw'].reduce((a,g)=>a+(G(g)<5?G(g):3),0);
+ok((await grupy(q)).join()==='Dieta,Trening,Postęp,Ustawienia'&&await q.n('#sheet div.row')===widac&&widac<NOWE.length,`Ustawienia → „Co nowego”: lista według miejsc, w dużych grupach trzy najnowsze (${widac} z ${NOWE.length})`);
+await rozwin(q);ok(await q.n('#sheet div.row')===NOWE.length&&await q.n('#sheet [data-a=nwSt]')===0&&await q.p.evaluate(()=>document.querySelector('#sheet').scrollTop)>0,'„Starsze” dokłada resztę na miejscu, a lista nie skacze na górę');
 await q.tap('#sheet .top [data-a=settings]');ok(await q.n('#sheet .row[data-a=nowe]')===1,'strzałka wraca z listy do Ustawień');
 await q.ctx.close();
 
@@ -50,14 +53,14 @@ q=await otworz(dane({trening:1}),STARA);const wTr=[];for(const x of['trening','d
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');await q.tap('#sheet [data-a=nwGo][data-k=liczby]');ok(await q.p.locator('#nwp').isHidden(),'w trakcie treningu pasek nie zajmuje miejsca, bo nad nawigacją jest przerwa');await q.ctx.close();
 
 // kilka nowych: osobno na górze, bez powtórzeń niżej
-const OD='1.25.8',KIL=nowsze(OD);q=await otworz(dane(),{...STARA,'fit.nowe':OD});ok(KIL.length>0&&KIL.length<7&&(await q.p.$$eval('.nwo b',L=>L.map(e=>e.textContent))).slice(0,3).join()===KIL.slice(0,3).map(x=>x.t).join(),`od ${OD}: na karcie tylko to, co doszło później`);
-await q.tap('.nwo');const wier=await q.p.$$eval('#sheet .row',L=>L.map(e=>e.firstElementChild.firstChild.textContent));
+const OD=NOWE[5].v,KIL=nowsze(OD);q=await otworz(dane(),{...STARA,'fit.nowe':OD});ok(KIL.length>0&&KIL.length<7&&(await q.p.$$eval('.nwo b',L=>L.map(e=>e.textContent))).slice(0,3).join()===KIL.slice(0,3).map(x=>x.t).join(),`od ${OD}: na karcie tylko to, co doszło później`);
+await q.tap('.nwo');await rozwin(q);const wier=await q.p.$$eval('#sheet .row',L=>L.map(e=>e.firstElementChild.firstChild.textContent));
 ok((await grupy(q))[0]==='Nowe'&&wier.slice(0,KIL.length).join()===KIL.map(x=>x.t).join()&&new Set(wier).size===NOWE.length&&wier.length===NOWE.length,'lista: „Nowe” na górze, reszta niżej według miejsc, nic dwa razy');
 await q.tap('#sheet [data-a=close]');ok(await q.n('.nwk')===0,'otwarta lista: karty już nie ma');
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');ok((await grupy(q))[0]==='Nowe','do zamknięcia aplikacji „Nowe” zostaje na górze listy');await q.ctx.close();
 
 // „Pokaż” przy każdej rzeczy, po kolei paskiem
-q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await tap('.nwo');const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',lista:'dieta',lodowka:'dieta',plan:'trening',plyty:'trening',liczby:'postep'};
+q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await tap('.nwo');await rozwin(q);const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={palec:'dieta',etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',lista:'dieta',lodowka:'dieta',stol:'dieta',plan:'trening',plyty:'trening',liczby:'postep'};
 ok(ile>=13&&NOWE.filter(x=>!K.includes(x.k)).every(x=>/^W treningu/.test(x.w)),`„Pokaż” ma ${ile} rzeczy, a bez niego są tylko te widoczne w trakcie treningu`);
 await tap('#sheet [data-a=nwGo]');
 const krok=async(p,x,i,n,pasek)=>{await p.waitForTimeout(420); // rzecz jest na ekranie, nic jej nie zasłania, a w ramce jest tylko ona
@@ -69,22 +72,22 @@ const krok=async(p,x,i,n,pasek)=>{await p.waitForTimeout(420); // rzecz jest na 
 for(let i=0;i<ile;i++){const r=await krok(p,NOWE.find(x=>x.k===K[i]),i,ile,`Co nowego: ${i+1}\u00a0z\u00a0${ile}`);
   if(r.ar)await tap('#sheet [data-a=close]');if(i<ile-1)await tap('#nwp [data-a=nwGo]')}
 ok(/^koniec$/i.test(await q.tx('#nwp [data-a=nwGo]')),'ostatnia rzecz: zamiast „Dalej” jest „Koniec”');
-await tap('#nwp [data-a=nowe]');ok(await q.n('#sheet [data-a=nwGo]')===ile,'„Lista” na pasku wraca do listy');await tap('#sheet [data-a=close]');
+await tap('#nwp [data-a=nowe]');ok(await q.n('#sheet [data-a=nwGo]')===ile,'„Lista” na pasku wraca do listy, rozwiniętej tak samo');await tap('#sheet [data-a=close]');
 const nad=await p.evaluate(()=>{const a=document.querySelector('#nwp').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect();scrollTo(0,1e6);const L=[...document.querySelectorAll('#v .sec')].pop().getBoundingClientRect();return[Math.round(a.bottom-n.top),L.bottom<=a.top+1]});ok(Math.abs(nad[0])<4&&nad[1],'pasek stoi nad nawigacją i nie zasłania dołu strony ('+nad+')'); // w ciemnym nawigacja ma jeszcze linię u góry
 await tap('#nwp [data-a=nwGo]');ok(await p.locator('#nwp').isHidden()&&!await p.evaluate(()=>document.body.classList.contains('upd')),'„Koniec” chowa pasek');
 ok(await q.ls('fit.skan')==='kod'&&await p.evaluate(k=>{const s=JSON.parse(localStorage.getItem('fit.v1'));return s.days[k].items.length===1&&!Object.keys(s.routines).length},t),'samo oglądanie niczego nie dopisuje i nie zmienia zapamiętanej zakładki skanowania');
 await p.waitForTimeout(3200);ok(await q.n('.tu')===0,'ramka znika sama');await q.ctx.close();
 
 // czego jeszcze nie widać, bo dziennik jest pusty: komunikat zamiast pustego ekranu
-q=await otworz(dane({pusto:1}),STARA);await q.tap('.nwo');for(const k of['mail','lista','lodowka','plyty']){await q.tap(`#sheet [data-k=${k}]`);const s=await q.tx('#toast span');ok(s===NOWE.find(x=>x.k===k).b&&!await q.n('.tu'),`pusty dziennik, ${k}: „${s}”`);await q.tap('#nwp [data-a=nowe]')}await q.ctx.close();
+q=await otworz(dane({pusto:1}),STARA);await q.tap('.nwo');await rozwin(q);for(const k of['mail','lista','lodowka','plyty']){await q.tap(`#sheet [data-k=${k}]`);const s=await q.tx('#toast span');ok(s===NOWE.find(x=>x.k===k).b&&!await q.n('.tu'),`pusty dziennik, ${k}: „${s}”`);await q.tap('#nwp [data-a=nowe]')}await q.ctx.close();
 // bez adresu strony na uwagi nie ma o niej mowy
-q=await otworz(dane(),{'fit.ver':'1.24.0'});await q.tap('.nwo');ok(await q.n('#sheet [data-k=uwagi]')===0&&await q.n('#sheet .row')===NOWE.length-1,'„Zgłoś uwagę” jest na liście tylko u osoby, która ma adres strony');await q.ctx.close();
+q=await otworz(dane(),{'fit.ver':'1.24.0'});await q.tap('.nwo');await rozwin(q);ok(await q.n('#sheet [data-k=uwagi]')===0&&await q.n('#sheet .row')===NOWE.length-1,'„Zgłoś uwagę” jest na liście tylko u osoby, która ma adres strony');await q.ctx.close();
 // wąski telefon i ograniczony ruch
 q=await otworz(dane(),STARA,{viewport:{width:320,height:568},reducedMotion:'reduce'});const wys=()=>q.p.evaluate(()=>{const s=document.querySelector('#sheet');return document.documentElement.scrollWidth<=innerWidth&&s.scrollWidth<=s.clientWidth&&[...document.querySelectorAll('.nwk *,#sheet .row *,#nwp *')].every(e=>!e.offsetParent||e.getBoundingClientRect().right<=innerWidth)});
-const w1=await wys();await q.tap('.nwo');const w2=await wys();await q.tap('#sheet [data-k=lista]');await q.p.waitForTimeout(300);ok(w1&&w2&&await wys()&&await q.p.evaluate(()=>getComputedStyle(document.querySelector('.tu')).animationName)==='none','320 px: nic nie wystaje, a przy ograniczonym ruchu ramka nie mruga');await q.ctx.close();
+const w1=await wys();await q.tap('.nwo');await rozwin(q);const w2=await wys();await q.tap('#sheet [data-k=lista]');await q.p.waitForTimeout(300);ok(w1&&w2&&await wys()&&await q.p.evaluate(()=>getComputedStyle(document.querySelector('.tu')).animationName)==='none','320 px: nic nie wystaje, a przy ograniczonym ruchu ramka nie mruga');await q.ctx.close();
 // po angielsku: bez rzeczy, które znają tylko polskie nazwy, a reszta prowadzi do celu tak samo
-q=await otworz(dane(),STARA,{},'en/');ok(/what.s new/i.test(await q.tx('.nwk')),'en: karta po angielsku');await q.tap('.nwo');const EN=await q.p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>({k:e.dataset.k,t:e.parentNode.firstElementChild.firstChild.textContent})));
-ok(EN.length>=8&&!EN.some(x=>['paragon','zdanie','lista','lodowka','plan'].includes(x.k))&&!/[ąćęłńóśźż]/i.test(await q.tx('#sheet')),`en: ${EN.length} rzeczy z „Show”, bez polskich`);
+q=await otworz(dane(),STARA,{},'en/');ok(/what.s new/i.test(await q.tx('.nwk')),'en: karta po angielsku');await q.tap('.nwo');await rozwin(q);const EN=await q.p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>({k:e.dataset.k,t:e.parentNode.firstElementChild.firstChild.textContent})));
+ok(EN.length>=8&&!EN.some(x=>['paragon','zdanie','lista','lodowka','plan','stol'].includes(x.k))&&!/[ąćęłńóśźż]/i.test(await q.tx('#sheet')),`en: ${EN.length} rzeczy z „Show”, bez polskich`);
 await q.tap('#sheet [data-a=nwGo]');for(let i=0;i<EN.length;i++){const r=await krok(q.p,EN[i],i,EN.length);if(r.ar)await q.tap('#sheet [data-a=close]');if(i<EN.length-1)await q.tap('#nwp [data-a=nwGo]')}await q.ctx.close();
 ok(!errs.length,'bez błędów na stronie'+(errs.length?': '+errs.join(' | '):''));
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

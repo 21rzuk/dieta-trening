@@ -81,15 +81,18 @@ await jrow().click();await p.waitForSelector('#nn');await tap('#sheet [data-a=de
 ok((await jn()).length===0&&(await txt('#toast span'))==='Usunięto: '+JP+' (2 szt.)','Usuń zdejmuje cały wiersz: „Usunięto: … (2 szt.)”');
 await p.locator('#toast button').click();await p.waitForTimeout(150);ok((await items()).map(i=>i.id).join(',')===before,'Cofnij wstawia obie sztuki na stare miejsca');
 
-// 7. dodawanie kilku sztuk naraz
-await tap('[data-a=add][data-m="2"]');await p.fill('#q','jajko');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
-await p.locator('#fl [data-a=pick]',{hasText:'Jajko'}).first().click();await p.waitForSelector('#nn');
-ok((await txt('#nn'))==='1'&&(await txt('#gl')).toLowerCase()==='ilość w gramach','nowy produkt: 1 sztuka, „Ilość w gramach”');
-await tap('#sheet [data-a=nset][data-n="1"]');await tap('#sheet [data-a=nset][data-n="1"]');
-const g1=Number(await p.inputValue('#g'));ok((await txt('#pv')).toLowerCase().includes('3 × '+g1+' g'),'podgląd: 3 × '+g1+' g');
-await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});await p.waitForTimeout(150);
-const eg=(await items()).filter(i=>i.meal===2&&i.name==='Jajko');const er=sec(2).locator('[data-a=editItem]',{hasText:'Jajko'});
-ok(eg.length===3&&await er.count()===1&&(await er.innerText()).replace(/\u00a0/g,' ').includes('3 × '+g1+' g')&&await sec(2).locator('.stk i').count()===2,'Kolacja: 3 jajka jednym zapisem, jeden wiersz „3 ×”');
+// 7. trzy razy „+” to trzy sztuki w jednym wierszu, a trzy sztuki zjedzone z rysunku to jeden wpis
+const zam=async()=>{await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});await p.waitForTimeout(350)},jaj=async()=>(await items()).filter(i=>i.meal===2&&i.name==='Jajko');
+await tap('[data-a=add][data-m="2"]');for(let j=0;j<3;j++){await p.fill('#q','jajko');await p.waitForTimeout(400);await tap('#fl [data-a=quick]');await p.waitForTimeout(400)}await zam();
+const eg=await jaj(),g1=eg[0].g,er=sec(2).locator('[data-a=editItem]',{hasText:'Jajko'});
+ok(eg.length===3&&await er.count()===1&&(await er.innerText()).replace(/\u00a0/g,' ').includes('3 × '+g1+' g')&&await sec(2).locator('.stk i').count()===2,'Kolacja: trzy razy „+”, jeden wiersz „3 ×”');
+await er.click();await p.waitForSelector('#nn');await tap('#sheet [data-a=delItem]');await p.waitForTimeout(350);
+await tap('[data-a=add][data-m="2"]');await p.fill('#q','jajko');await p.waitForTimeout(400);await p.locator('#fl [data-a=pick]',{hasText:'Jajko'}).first().click();await p.waitForSelector('#sheet .kes');await p.waitForTimeout(500);
+ok(!await p.locator('#sheet .szt,#sheet .uch').count()&&(await txt('#gl')).toLowerCase()==='ilość w gramach','nowy produkt: rysunek bez przycisków ze sztukami, „Ilość w gramach”');
+const jj=await p.locator('.kes p svg').boundingBox(),kes=async()=>(await p.locator('.kes>div').innerText()).replace(/\s+/g,' ').toLowerCase();for(const x of[78,134,190]){await p.touchscreen.tap(jj.x+x/360*jj.width,jj.y+52/176*jj.height);await p.waitForTimeout(150)}await p.waitForTimeout(700);
+ok(await kes()===`3 jajka ${Math.round(1.43*3*g1)} kcal`&&Number(await p.inputValue('#g'))===3*g1,'trzy stuknięcia w trzy jajka: „'+await kes()+'”, '+await p.inputValue('#g')+' g');await shot('53a-jajka');
+await tap('[data-a=savePortion]');await p.waitForTimeout(400);await zam();const je=await jaj();ok(je.length===1&&je[0].g===3*g1,'jeden wpis: '+3*g1+' g');
+await er.click();await p.waitForSelector('#sheet .kes');await p.waitForTimeout(900);ok((await kes()).startsWith('3 jajka'),'poprawianie wpisu: dalej 3 jajka');await zam();
 
 // 8. „Jak wczoraj” w pustym obiedzie: 3× Jajko zamiast trzech nazw
 const t1=sec(1).locator('[data-a=tpl]').first();ok((await t1.innerText()).includes('3× Jajko · Pomidor'),'szablon: „3× Jajko · Pomidor”');

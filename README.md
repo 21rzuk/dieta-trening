@@ -15,6 +15,7 @@ Dane na zrzutach są zmyślone.
 **Dieta**
 
 - Ok. 38 tys. produktów z polskich sklepów w telefonie, do tego podstawowe produkty i ok. 150 domowych dań. Szukanie wybacza literówki.
+- Porcję zjada się palcem z rysunku: kawałek pizzy, pół szklanki mleka, trzy jajka. Gramy i kalorie liczą się same.
 - Cały posiłek jednym zdaniem, skaner kodów kreskowych, „Jak wczoraj” jednym stuknięciem.
 - Paragon ze zdjęcia: aplikacja czyta go w telefonie, a kupione rzeczy podpowiada przy dodawaniu posiłku.
 - Produktu nie ma w bazie? Zdjęcie tabeli z etykiety, a kalorie i makro przepisują się same.
@@ -94,9 +95,10 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | Plik | Do czego służy |
 | --- | --- |
 | `index.html` | Wygląd (CSS ze zmiennymi kolorów) i szkielet strony, który ładuje `ui/app.js` jako moduł |
-| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem), `plan-zdanie.js` (plan treningowy ze zdania albo notatek), `lodowka.js` (posiłek z kupionych rzeczy), `zakupy.js` (lista zakupów), `dania.js` i `podstawowe.js` (dania domowe i produkty z USDA, składane przez `tools/`), `jezyk.js` (język wersji) |
+| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem), `plan-zdanie.js` (plan treningowy ze zdania albo notatek), `lodowka.js` (posiłek z kupionych rzeczy), `zakupy.js` (lista zakupów), `stol.js` (święta i imprezy bez liczenia), `dania.js` i `podstawowe.js` (dania domowe i produkty z USDA, składane przez `tools/`), `jezyk.js` (język wersji) |
 | `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne); `paragon-zdjecie.js` i `paragon-watek.js`: czytanie zdjęcia paragonu w telefonie |
 | `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`); `pas.js`: liczba przesuwana palcem w bok (gramy, waga, minuty); `przesun.js`: produkt na liście dnia przesuwany jak mail (w lewo usuń, w prawo podwój) |
+| `core/kesy.js`, `ui/kesy.js`, `ui/kesy-rys.js` | „Zjedz palcem”: który rysunek pasuje do produktu i ile waży jego część (`core/kesy.js`), gest, kęsy, dźwięk i słowa (`ui/kesy.js`), same rysunki (`ui/kesy-rys.js`). Test: `tests/kesy.js` |
 | `core/nowosci.js` | Lista „Co nowego”: co doszło w której wersji i gdzie to jest |
 | `core/etykieta.js` | Własny produkt ze zdjęcia etykiety: z kawałków tekstu odczytanych przez `platform/paragon-zdjecie.js` wybiera kcal, białko, tłuszcz i węglowodany na 100 g oraz porcję z opakowania. Decyduje najniższa kara: wiersz, kolumna, nagłówek „100 g”, kolejność wierszy i rachunek kalorii z makro. Niepewne liczby są zaznaczone na ekranie. Test: `tests/etykieta.js` |
 | `core/plyty.js`, `ui/albumy.js`, `ui/okladki.js`, `ui/tasma.js` | Treningi jako płyty: tytuły i numery z historii (`plyty.js`), kafle w Historii i okładka z „Graj” (`albumy.js`), rysowanie okładek (`okladki.js`, wczytywane przy pierwszej okładce) i utwór cięty z bitu według serii i powtórzeń (`tasma.js` z `bit11.mp3`, dopiero po „Graj”). Test: `tests/plyty.js` |
@@ -122,7 +124,17 @@ Podmiana składnika: arkusz porcji pozycji z dziennika pokazuje „Zamień na, t
 
 ## Sztuki
 
-Ten sam produkt dodany do posiłku kilka razy (te same gramy) stoi w liście jako jeden wiersz: „2 × 350 g”, makro i kalorie razem. Przy 2–4 sztukach pod wierszem widać brzegi kolejnych kart jak w stosie, od 5 sztuk dochodzi znaczek z liczbą (×7). Arkusz porcji ma „Sztuki − +”: przy dodawaniu wpisuje od razu kilka sztuk, przy zmianie dokłada albo zdejmuje sztuki, a gramy (wtedy „Gramy na sztukę”), „Usuń” i „Zamień na” działają na wszystkie sztuki z wiersza. W danych zostają osobne pozycje, więc sumy, kopie, „Jak wczoraj” i eksport działają jak wcześniej; grupowanie robi tylko widok (`grpd`, `rowItem`, `grpOf` po posiłku, nazwie, gramach i kaloriach). „Jak wczoraj” pisze wtedy „3× Jajko”.
+Ten sam produkt dodany do posiłku kilka razy (te same gramy) stoi w liście jako jeden wiersz: „2 × 350 g”, makro i kalorie razem. Przy 2–4 sztukach pod wierszem widać brzegi kolejnych kart jak w stosie, od 5 sztuk dochodzi znaczek z liczbą (×7). Arkusz porcji takiego wiersza ma „Sztuki − +”: dokłada albo zdejmuje sztuki, a gramy (wtedy „Gramy na sztukę”), „Usuń” i „Zamień na” działają na wszystkie sztuki z wiersza. W danych zostają osobne pozycje, więc sumy, kopie, „Jak wczoraj” i eksport działają jak wcześniej; grupowanie robi tylko widok (`grpd`, `rowItem`, `grpOf` po posiłku, nazwie, gramach i kaloriach). „Jak wczoraj” pisze wtedy „3× Jajko”.
+
+## Zjedz palcem
+
+Arkusz porcji pojedynczego produktu pokazuje go na rysunku, a porcję się zjada: stuknięcie zjada kawałek, pociągnięcie kilka naraz albo tyle, dokąd dojedzie palec, a ruch z powrotem oddaje. Co zniknęło, to jest zjedzone, więc gramy i kalorie liczą się same. Na start jedzenie stoi całe, a zwykła porcja jest już wpisana i zaznaczona przerywaną linią, dlatego „Dodaj” to dalej jedno stuknięcie. Pole z gramami działa jak zawsze: po wpisaniu liczby rysunek ją dogania. Kilka takich samych sztuk w jednym wierszu ma arkusz ze sztukami i miarami, jak wyżej.
+
+- `kes(f)` w `core/kesy.js` wybiera rysunek ze słów w nazwie (wygrywa słowo stojące najwcześniej, a gdy żadne nie pasuje, decyduje skład: płynne do szklanki, reszta na talerz) i mówi, ile gramów waży część. Wagi części biorą się z miar domowych (`core/miary.js`) albo z opakowania. `ileTo` zamienia gramy na słowa („2 z 8 kawałków”, „½ szklanki”).
+- Rysunek w `ui/kesy-rys.js` to części z miejscem, kierunkiem i liczbą kęsów. Zjedzone wycina `clipPath`, a pod spodem czekają resztki: ości, skórka, papierek. Nowy rysunek: wpis w `RYS` i wzorzec w `core/kesy.js`.
+- Tryby: `kat` (koło z kawałkami), `os` (jedna rzecz zjadana wzdłuż albo z góry na dół), `pole` (osobne sztuki), `gesty` (kupka drobnych rzeczy, palec zbiera garść).
+- Dźwięk powstaje z szumu w telefonie, bez plików, a wyłącza go głośnik w rogu. Drgnięcie na iPhonie daje ten sam systemowy przełącznik co przy liczbach (`ui/pas.js`).
+- Klawiatura i czytnik ekranu: strzałki zjadają i oddają po kęsie, a `aria-valuetext` mówi gramy i słowa. Przy ograniczonym ruchu nie ma okruszków ani drżenia.
 
 ## Paragon i „Kupione ostatnio”
 
@@ -135,6 +147,8 @@ Zatwierdzone rzeczy trafiają na górę Dodaj jako „Kupione ostatnio”, z plu
 „Z lodówki” (`core/lodowka.js`) układa z kupionych rzeczy najbliższy posiłek dnia: wiersz przerywaną linią, jedno stuknięcie wpisuje całość, gramy poprawia się potem palcem na liście. Są najwyżej dwie propozycje, a gdy posiłek ma „Jak wczoraj”, jedna. Każda rzecz ma rolę i porcję najmniejszą, zwykłą i największą (`POR`; własna porcja z ostatniego razu wygrywa), zestawy są w `WZORY`, a gramy dobiera `dobierz` tak, żeby zbliżyć dzień do pasma kalorii i widełek białka, nigdy nie wychodząc ponad pasmo. Bez celu kalorii są same zwykłe porcje i nie ma propozycji przekąski. Zakupy z paragonu nie mają ilości, więc świeże mięso, ryba i gotowe danie przestają być proponowane po dwóch wpisach od zakupu. Rzeczy z listy zakupów mają ilość (`q`, w gramach, tylko do liczenia), więc znikają, gdy się skończą. W ciąży odpadają rzeczy, których się wtedy unika (`CIAZA`).
 
 Lista zakupów (`core/zakupy.js`, `S.lista`) powstaje jednym stuknięciem z 28 dni dziennika (od 4 dni wpisów, nowsze ważą więcej). Ugotowane rzeczy zamienia na surowe (`SUROWE`), a gramy na kubki, sztuki i opakowania (`OPAK`). Odhaczone w sklepie od razu jest w „Kupione ostatnio”, więc paragon nie jest potrzebny; odznaczenie oddaje poprzedni zakup. Rzeczy z szafki trafiają do „Sprawdź w domu”, słodycze do „Zachcianki”. Najwyżej dwie propozycje: białko do celu (nabiał albo tofu, tylko gdy ktoś je jada) i zamiana mięsa na podobne w promocji.
+
+Stół (`core/stol.js`) to święta i imprezy bez liczenia. W święto (`STALE`, `wielkanoc()`) na Diecie stoi cichy wiersz, a koło nie pokazuje „ponad cel”. Następnego dnia (do trzech dni) Szlif pyta, co było na talerzu, i otwiera stół: stuknięcie w talerz to zwykła porcja, następne to dokładka, liczbę zmienia palec w bok. Potrawa jest zwykłym wpisem w posiłku tego dnia, więc stół czyta się z dziennika; `days[k].stol` mówi tylko, jaki to stół, a `S.settings.stol` pamięta „Pomiń”. Wesele, urodziny, grill i impreza otwierają się po wpisaniu tego słowa w szukaniu (`SLOWA`). Porcje i potrawy są w `P`, stoły w `STOLY`. Skok wagi o co najmniej 0,7 kg w najwyżej tydzień dostaje kartę z przeliczeniem na pierogi (`prawda()`), nigdy w ciąży.
 
 ## Własny produkt ze zdjęcia etykiety
 
@@ -303,6 +317,7 @@ node tests/historia.js light
 node tests/nowosci.js light
 node tests/literowki.js light
 node tests/porcje.js light
+node tests/kesy.js light
 node tests/klawiatura.js
 node tests/duza-czcionka.js light
 node tests/plyty.js light
@@ -320,7 +335,9 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 `tests/literowki.js` sprawdza szukanie z jedną pomyłką w słowie („kurcak”, „serek wejski”): podobne nazwy pokazują się tylko wtedy, gdy zwykłe szukanie nic nie znajdzie, a jego wyniki i kolejność zostają bez zmian.
 
-`tests/porcje.js` sprawdza podstawowe produkty z USDA (liczba, kształt, brak duplikatów, szukanie bez polskich znaków) i porcje domowe w arkuszu porcji (sztuka, drugie stuknięcie dodaje drugą, łyżka, ręczna zmiana gramów, edycja zapisanej pozycji).
+`tests/porcje.js` sprawdza podstawowe produkty z USDA (liczba, kształt, brak duplikatów, szukanie bez polskich znaków) i zwykłe porcje (sztuka, łyżeczka, ręczna zmiana gramów, edycja zapisanej pozycji, miary przy kilku takich samych sztukach).
+
+`tests/kesy.js` sprawdza „Zjedz palcem”: rysunek i wagę części dla kilkudziesięciu produktów, a potem prawdziwe zdarzenia dotyku: stuknięcia, pociągnięcia, oddawanie, dokładkę, pole z liczbą, zapis i poprawianie wpisu, przypadkowy dotyk zaraz po otwarciu arkusza, strzałki na klawiaturze oraz napisy na trzech szerokościach ekranu.
 
 `tests/ustawienia.js` sprawdza zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez połączeń z Google, polskie znaki), sekcję O aplikacji (polityka prywatności z `polityka.html`, kontakt i wydawca jako pola do uzupełnienia, Zdrowie, Źródła danych i licencje z tekstami licencji), ostrzeżenie przy celu poniżej 1200 kcal i „Usuń wszystkie dane" (localStorage i IndexedDB, dane nie wracają po ponownym otwarciu).
 
@@ -338,7 +355,7 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 `tests/liczby.js` sprawdza, że minus, litery, dwa przecinki i za dużo zer nie wchodzą do zapisu w planie, własnym produkcie, porcji, posiłku ze zdania, serii, „Popraw serie”, celach, przerwie i cardio (komunikat z nazwą pola, przerywana obwódka, poprawna liczba dalej przechodzi). Do tego edytor planu nie gubi ćwiczeń, uszkodzony zapis albo kopia nie zatrzymuje aplikacji (`fixS` w `core/state.js`), „Zapisz” jest widoczne bez przewijania na małym iPhonie (klasa `sbar`), a drugie szybkie stuknięcie w to samo miejsce nic nie robi, gdy pod palec wjechał już inny przycisk (`shut`, `gone` i `fresh` w `ui/app.js`; ten sam przycisk, na przykład plus przy sztukach, liczy każde stuknięcie). Akcja, która usuwa wiersz z listy ponumerowanej w `data-*` albo coś włącza i wyłącza (ptaszek serii, gwiazdka), powinna wołać `gone()`. Testy, które klikają różne przyciski szybciej niż człowiek, biorą `tap` z `tests/stuk.js`.
 
-`tests/klawiatura.js` udaje klawiaturę iPhone'a, która zakrywa dół strony (podmieniony `visualViewport`), i w jedenastu arkuszach z polami, na dużym i małym iPhonie, sprawdza, że pole z kursorem i przycisk zapisu są nad nią, pole szukania nie skacze przy pisaniu, a po schowaniu klawiatury arkusz wraca na miejsce. Prawdziwej klawiatury żaden test nie widzi.
+`tests/klawiatura.js` udaje klawiaturę iPhone'a, która zakrywa dół strony (podmieniony `visualViewport`), i w jedenastu arkuszach z polami, na dużym i małym iPhonie, sprawdza, że pole z kursorem i przycisk zapisu są nad nią, pole szukania nie skacze przy pisaniu, a po schowaniu klawiatury arkusz wraca na miejsce. Sprawdza też, że palec na arkuszu nie przewija strony pod spodem. Prawdziwej klawiatury żaden test nie widzi.
 
 `tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
 
@@ -358,6 +375,8 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 `tests/plan-zdanie.js` sprawdza „Nowy plan” z tekstu: 29 wymyślonych planów (dyktowane, notatki, tabelki, dni) odczytanych co do serii, każdą nazwę z listy ćwiczeń, śmieci zamiast planu, a na ekranie poprawki, które zostają przy dalszym dyktowaniu, zapis, Cofnij i ręczny edytor. `silnik` puszcza samo czytanie tekstu.
 
+`tests/stol.js` sprawdza stół: kalendarz świąt (także ruchomych), porcje, dokładki, alkohol i surowe mięso w ciąży i poniżej 18 lat, kiedy Szlif pyta o wczoraj, skok wagi w pierogach, a na ekranie całą drogę od Wigilii do 27 grudnia. Też ma `silnik`.
+
 `tests/zakupy.js` sprawdza listę zakupów: ilości, zamianę ugotowanego na surowe, odhaczanie i oddawanie wcześniejszego zakupu, propozycje, 300 losowych dzienników oraz listę na ekranie. Też ma `silnik`.
 
 `tests/przesun.js` sprawdza przesuwanie produktu na liście dnia (`przes` w `ui/przesun.js`): pierwsze przesunięcie tylko odsłania „Usuń” albo „×2”, drugie w tę samą stronę albo stuknięcie w pole wykonuje, z powrotem zamyka. Do tego Cofnij, kilka sztuk, wpis bez gramów, granica 5000 g, przewijanie w pionie, gramy palcem na tym samym wierszu, mysz i ograniczony ruch.
@@ -370,6 +389,6 @@ Polski kod jest jedynym źródłem. `node tools/en.js` składa z niego kompletn�
 
 - Obie wersje czytają ten sam zapis (`fit.v1`). Nazwy z naszych list (ćwiczenia, plany, produkty) zamieniają się w danych przy przejściu na drugi język i wracają bez zmian (`i18n/jezyk.en.js`); nazwy wpisane ręcznie zostają. Zmiana języka: Ustawienia → O aplikacji.
 - Produkty do wyszukiwarki: `i18n/products-en.txt`, 40 tys. najczęściej skanowanych z Wielkiej Brytanii, USA, Irlandii, Kanady, Australii i Nowej Zelandii (Open Food Facts, ODbL; `tools/off_filter_en.py`).
-- Bez promocji z gazetek, paragonu, posiłku i planu jednym zdaniem, „Z lodówki” i listy zakupów: te znają tylko polskie nazwy (`POMIN` i `LATKI` w `tools/en.js`). „Kupione ostatnio” zostaje, bo zakupy dodane po polsku są we wspólnych danych, a czytnik zdjęć został dla etykiet. Polityka prywatności na razie po polsku. Jednostki: kg i g.
+- Bez promocji z gazetek, paragonu, posiłku i planu jednym zdaniem, „Z lodówki”, listy zakupów i stołu: te znają tylko polskie nazwy (`POMIN` i `LATKI` w `tools/en.js`). „Kupione ostatnio” zostaje, bo zakupy dodane po polsku są we wspólnych danych, a czytnik zdjęć został dla etykiet. Polityka prywatności na razie po polsku. Jednostki: kg i g.
 - Płyty: tytuły i zdania są w słowniku, a reguły liczą się na polskim odpowiedniku nazwy ćwiczenia, więc ten sam trening daje po angielsku tę samą płytę (`node tests/en-dane.js -v` wypisuje tytuły obok siebie).
 - Testy: `node tests/en-dane.js` (silnik i zamiana nazw), `node tests/en-ekrany.js` (wszystkie ekrany, zmiana języka, bez internetu).

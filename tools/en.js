@@ -14,12 +14,13 @@ const VER = rd('ui/app.js').match(/const VER='([\d.]+)'/)[1], stamp = (rd('i18n/
 const out = {}, miss = [], used = new Set();
 const die = m => { console.error(m); process.exit(1); };
 
-// Paragon, posiłek i plan jednym zdaniem, „Z lodówki” i lista zakupów znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
+// Paragon, posiłek i plan jednym zdaniem, „Z lodówki”, lista zakupów i stół znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych, i czytnik zdjęć, bo etykiety czyta w każdym języku (core/etykieta.js).
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js'];
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js'];
 
-// Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta i czytnik zdjęć.
-const KOPIA = ['core/cwiczenia-en.js', 'core/etykieta.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js'];
+// Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
+// i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
+const KOPIA = ['core/cwiczenia-en.js', 'core/etykieta.js', 'core/kesy.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js', 'ui/kesy-rys.js'];
 
 // Miejsca, w których angielska wersja działa inaczej niż polska. Każde musi wystąpić w kodzie dokładnie raz (albo tyle razy, ile podano).
 const LATKI = {
@@ -32,6 +33,14 @@ const LATKI = {
     ["code,product_name,product_name_pl,", "code,product_name,product_name_en,"],
     ["p.product_name_pl||p.product_name", "p.product_name_en||p.product_name"]],
   'core/miary.js': [["const nzp=n=>nz(n);", "import {plFood} from './jezyk.js?v=" + VER + "';\nconst nzp=n=>nz(plFood(n));"]],
+  'core/kesy.js': [ // angielskie słowa i rzeczowniki; produkty z listy idą przez polski odpowiednik nazwy
+    [/\/\* słowa: s = [\s\S]*?\n\n(?=\/\* rysunek: n części)/, "import {plFood} from './jezyk.js?v=" + VER + "';\n" + rd('i18n/kesy.en.js') + '\n'],
+    ["const s=nz(f.name).replace(/\\([^)]*\\)?/g,' ').trim(),kon=", "const s=nz(plFood(f.name)).replace(/\\([^)]*\\)?/g,' ').trim(),kon="],
+    ["let id='',bi=1e9;for(", "let id=ang(f),bi=1e9;if(POC.has(f.name))for("],
+    [/export const forma=[^\n]*/, "export const forma=(x,s)=>s[x>1.13?1:0];"],
+    ["return'prawie '+k.c", "return'almost '+k.c"],
+    ["`${y} z ${k.z} ${k.s[2]}`", "`${y} of ${k.z} ${k.s[1]}`"],
+    ["m:x.m||'kęs'", "m:x.m||'a bite'"]],
   'core/trening.js': [
     ["import {S,day,wsorted} from", "import {wz} from './jezyk.js?v=" + VER + "';\nimport {S,day,wsorted} from"],
     ["WDL[d].toLowerCase()", "WDL[d]"],
@@ -82,6 +91,13 @@ const LATKI = {
     [/import \{lodowka,opis\}[^\n]*\n/, ''],
     [/import \{SEK,bialko[^\n]*\n/, ''],
     ["zakCard(1)+", ''],
+    // stół zna polskie święta i polskie potrawy
+    [/import \{STOLY,[^\n]*\n/, ''],
+    ["wagaCard()+stolRow()+", ''],
+    ["stolSzuk(raw)+", ''],
+    [",sw=swieto(cur),bez=zone==='nad'&&sw; // bez: w święto bez „ponad cel”, sama liczba", ";"],
+    ["${bez?'':` / ${lo}–${hi}`}", " / ${lo}–${hi}"],
+    [/:bez\?`<b class="ok[^\n]*?kcal<\/span>`(?=:zone==='w')/, ''],
     ["zakCard()+", ''],
     [/\/\* -+ zakupy [\s\S]*?(?=let DB=null)/, ''],
     [/const zkX=[^\n]*\n/, ''],
@@ -129,6 +145,8 @@ function latki(f, s) {
   }
   return s;
 }
+// miary w tabeli rysunków muszą się nazywać tak, jak je podaje angielskie core/miary.js
+const kesy = s => s.replace(/\bm:\[[^\]]*\]|\bU\['[^']+'\]/g, x => x.replace(/'([^']+)'/g, (a, k) => { if (!D.porcje[k]) miss.push('porcje: ' + k); return `'${D.porcje[k] || k}'`; }));
 function nowa(key, raw) { // najpierw z brzegowymi spacjami (' W' to waty, 'W' to węglowodany)
   if (raw && raw !== key && raw in D.teksty) { used.add(raw); return D.teksty[raw]; }
   if (key in D.teksty) { used.add(key); return D.teksty[key]; }
@@ -186,7 +204,7 @@ function sw(s) {
 
 (async () => {
   const mods = ['core', 'platform', 'ui'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.js')).map(f => d + '/' + f));
-  for (const f of mods) if (!POMIN.includes(f)) out[f === 'ui/app.js' ? 'ui/app-en.js' : f] = KOPIA.includes(f) ? latki(f, rd(f)) : kod(f, rd(f));
+  for (const f of mods) if (!POMIN.includes(f)) out[f === 'ui/app.js' ? 'ui/app-en.js' : f] = !KOPIA.includes(f) ? kod(f, rd(f)) : f === 'core/kesy.js' ? kesy(latki(f, rd(f))) : latki(f, rd(f));
   out['core/jezyk.js'] = rd('i18n/jezyk.en.js').replace('?v=0.0.0', '?v=' + VER);
   out['index.html'] = html(rd('index.html'));
   out['sw.js'] = sw(rd('sw.js'));

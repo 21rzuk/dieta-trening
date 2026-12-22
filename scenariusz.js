@@ -1,6 +1,6 @@
 // Pierwsze przejście: czy wszystko działa, droga paragonu z wklejonego tekstu, dotyk i klawiatura.
 module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P),{js,shot,log,sleep,pilot,sh,UDID,dotyk}=P,{tap,gdzie,suw}=G;
-await P.serwuj('main');await P.palec.jest(240000);await P.strona.jest(240000);await G.pytanie();await G.laduj();
+await P.serwuj('main');await P.palec.jest(240000);await P.strona.jest(240000);await P.palec.wyslij({op:'sciezka',p:[[{x:390,y:60,t:0},{x:390,y:60,t:.06}]]},150000);await sleep(400);await G.laduj(); // stuknięcie zamyka dymek po poprzednim przebiegu
 log('przeglądarka',await js(()=>({ua:navigator.userAgent,w:innerWidth,h:innerHeight,sw:'switch' in HTMLInputElement.prototype,dpr:devicePixelRatio,gora:getComputedStyle(document.documentElement).getPropertyValue('--sat'),vv:visualViewport.height,ver:document.querySelector('script[type=module]')?.src})));
 await G.dane();await G.laduj();await sleep(800);await shot('dieta');await G.bledy();
 await tap('[data-a=add][data-m="0"]');await shot('dodaj');

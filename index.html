@@ -311,10 +311,11 @@ details.cap summary{padding:12px 0;margin:-12px 0}
 .drum b{position:absolute;inset:50% 0 auto;height:52px;margin-top:-17px;display:grid;place-items:center;font:400 44px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.01em}
 .drum::before{content:"";position:absolute;inset:50% 14px auto;height:54px;margin-top:-18px;border-block:1.5px solid;opacity:.4}
 /* produkt przesuwany jak mail (ui/przesun.js). Czerwień „Usuń” to jedyny kolor w aplikacji, na prośbę Michała, i widać ją tylko pod palcem */
-prz-n{display:block;position:relative;overflow:hidden;border-bottom:1px solid var(--line);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:height .15s ease-in}prz-n>.stk{border-bottom:0}prz-n>:first-child{background:var(--card);transition:transform .19s cubic-bezier(.2,.8,.3,1)}
-prz-n.ot>:first-child,prz-n.kon{pointer-events:none}prz-n.trz>*{transition:none}prz-n.kon{border-bottom-color:transparent}
-.pzp{position:absolute;top:0;bottom:0;width:0;overflow:hidden;transition:width .19s cubic-bezier(.2,.8,.3,1);color:#fff}.pzp.l{right:0;background:#d3141d}.pzp.r{left:0;background:var(--ink);color:var(--bg)}
-.pzp span{position:absolute;top:0;bottom:0;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 13px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.06em;transition:transform .14s ease-out}.pzp.l span{left:0}.pzp.r span{right:0}.pzp.go span{transform:scale(1.22)}
+prz-n{display:block;position:relative;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}prz-n>:first-child{position:relative;z-index:1;background:var(--card)}prz-n>.row:first-child{border-bottom:1px solid var(--line)}
+prz-n.ot>:first-child,prz-n.kon{pointer-events:none}prz-n:is(.trz,.ot,.kon)>:first-child,prz-n:is(.trz,.ot,.kon) .pzp span{will-change:transform}
+.pzp{position:absolute;inset:0;width:100%;visibility:hidden;color:#fff}.pzp.l{background:#d3141d}.pzp.r{background:var(--ink);color:var(--bg)}
+.pzp span{position:absolute;top:0;bottom:0;width:92px;display:grid;place-items:center}.pzp.l span{left:100%}.pzp.r span{right:100%}
+.pzp i{display:flex;flex-direction:column;align-items:center;font:700 13px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.06em;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}prz-n.go .pzp i{transform:scale(1.2)}
 .pzp svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3.2}.pzp b{font:400 21px/1.15 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}
 /* liczba do przesuwania w bok (ui/pas.js): podziałka pod liczbą, nad wierszem linijka */
 pas-n.gr{flex:none;position:relative;overflow:hidden;display:flex;align-items:baseline;justify-content:center;gap:3px;min-width:78px;height:44px;padding:7px 8px 0;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:3px;background:repeating-linear-gradient(90deg,var(--mut) 0 1.5px,transparent 1.5px 6px) 50% calc(100% - 3px)/62px 6px no-repeat}

@@ -14,6 +14,8 @@ import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.34.0';
 import {GRUPY,NOWE,nowsze} from '../core/nowosci.js?v=1.34.0';
 import {ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj} from '../core/historia.js?v=1.34.0';
 import {label,setTxt} from '../core/plyty.js?v=1.34.0';
+import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.34.0';
+import {qr} from '../core/qr.js?v=1.34.0';
 import * as PLY from './albumy.js?v=1.34.0';
 import * as TR from './trening.js?v=1.34.0';
 import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.34.0';
@@ -23,7 +25,7 @@ import {kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ} from './kesy.js?v
 import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.34.0';
 import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.34.0';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const IC={cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>',clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',ok2:'<svg viewBox="0 0 24 24"><path d="M2 13l4 4 8.5-9M11 16l1.2 1L22 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Favorite"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',sh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
+const IC={qr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 14v2M14 20h2M19 19h1v1"/></svg>',cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>',clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',ok2:'<svg viewBox="0 0 24 24"><path d="M2 13l4 4 8.5-9M11 16l1.2 1L22 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Favorite"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',sh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
 /* ---------- stan i zapis ----------
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
@@ -372,6 +374,7 @@ const NWG={
   porcje(){nwDod();portion({...BASE.find(f=>f.kcal===884)});return'#sheet .kes'}, // oliwa: łyżeczki zamiast 100 g
   mail(){tab='dieta';cur=today();render();return'#v prz-n'},
   trening(){trSel=null;tab='trening';render();scrollTo(0,0);return'#v .plk'},
+  podaj(){tab='trening';render();const x=rutyny()[0];if(!x){A.trPlus();return'#sheet [data-a=podSkan]'}A.editR({id:x.id});return'#sheet [data-a=podaj]'}, // bez planu: miejsce, w którym odbiera się cudzy
   ruchomy(){trSel=null;klI=null;tab='trening';render();scrollTo(0,0);if($('.klk')){klI=0;klRys();return'#v .klk.on'}return'#v .plk'},
   plyty(){tab='trening';render();if(wsorted().some(w=>w.end&&!w.kind))A.histAll({v:'p'});return'#sheet .alb'},
   liczby(){tab='postep';render();return'#v .wst .nbv'},
@@ -414,7 +417,7 @@ let DB=null,dbP=null;
 function loadDB(){
   if(dbP)return dbP;
   dbP=fetch('../i18n/products-en.txt?v='+DBV).then(res=>{if(!res.ok)throw 0;return res.text()}).then(t=>{const L=[],C=new Map;
-    for(const l of t.split('\n')){if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length<6)continue;const o={code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:'')),src:''};L.push(o);if(o.code)C.set(o.code,o)}
+    for(const l of t.split('\n')){if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length<6)continue;const o={code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:'')),...(a[8]?{firma:nz(a[1].slice(a[1].lastIndexOf('('))+' '+a[7]),cala:+a[8]}:{}),src:''};L.push(o);if(o.code)C.set(o.code,o)}
     DB={L,C};if($('#fl'))flist()}).catch(()=>{dbP=null});
   return dbP;
 }
@@ -474,7 +477,9 @@ function flist(){
   const fv=favList(rc),kup=parItem?[]:kupLista(addMeal).map(f=>({...f,fav:isFav(f.name)?1:0,szuk:q?1:0})),nk=q?0:kup.length>10&&!kupAll?8:kup.length; // kupione z paragonu: pierwsza grupa, przy szukaniu na początku
   const find=(hit,first)=>{const seen=new Set,pick=l=>l.filter(f=>{const n=nz(f.name);if(seen.has(n))return false;seen.add(n);return!q||hit(n)});
   let all=q?pick([...kup,...fv,...own,...rc]).sort((a,b)=>(b.kup||0)-(a.kup||0)||(b.fav||0)-(a.fav||0)||first(a)-first(b)).concat(pick(BASE).sort((a,b)=>first(a)-first(b))):pick([...kup.slice(0,nk),...fv,...rc.slice(0,12),...own]);
-  if(q&&DB){const more=[];for(const f of DB.L){if(more.length>=40)break;if(hit(f.n)&&!seen.has(f.n)){seen.add(f.n);more.push(f)}}all=all.concat(more.sort((a,b)=>first(a)-first(b)))}
+  if(q&&DB){const more=[];let fir=0;for(const f of DB.L){if(more.length>=40)break;if(hit(f.n)&&!seen.has(f.n)){
+    if(f.firma&&!ws.some(w=>w.length>2&&f.firma.includes(w))&&++fir>12)continue; // „burger”, „chleb”: piekarnie i sieci nie wypychają produktów ze sklepów, chyba że szukasz firmy
+    seen.add(f.n);more.push(f)}}all=all.concat(more.sort((a,b)=>first(a)-first(b)))}
   return all.slice(0,60)};
   cand=find(n=>ws.every(w=>n.includes(w)),f=>nz(f.name).startsWith(q)?0:1);
   const typo=q&&!z&&!cand.length&&(DB||!dbP);if(typo)cand=findTypo(ws,[...kup,...fv,...own,...rc].map(f=>nz(f.name)),find);
@@ -579,7 +584,7 @@ async function detector(){
   return new BarcodeDetectionAPI.BarcodeDetector({formats:FORMATS});
 }
 function stopScan(){if(!scan)return;try{scan.stream&&scan.stream.getTracks().forEach(t=>t.stop())}catch(e){}scan=null}
-async function startScan(){
+async function startScan(pod){ // pod: skaner z „Podaj”, bez kodów kreskowych
   const me=scan={stream:null},say=t=>{const el=$('#scst');if(el&&scan===me)el.textContent=t};
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('cam');
@@ -587,14 +592,15 @@ async function startScan(){
     if(scan!==me){me.stream.getTracks().forEach(t=>t.stop());return}
     const v=$('#cam');v.srcObject=me.stream;await v.play().catch(()=>{});
     say('Loading the barcode reader');
-    const det=await detector();say('Point the camera at the barcode');
+    const det=await detector(),cel=pod?'Point the camera at the code on the other phone':'Point the camera at the barcode';say(cel);
     while(scan===me){
       if(v.readyState>=2){let out=[];try{out=await det.detect(v)}catch(e){}
-        const hit=out.find(x=>/^\d{8,14}$/.test(x.rawValue));if(hit&&scan===me)return lookup(hit.rawValue)}
+        const hit=!pod&&out.find(x=>/^\d{8,14}$/.test(x.rawValue)),od=!parItem&&!swapItem&&out.find(x=>x.format==='qr_code');if(hit&&scan===me)return lookup(hit.rawValue);
+        if(od&&scan===me){try{const o=await rozbierz(od.rawValue);if(scan===me){drg();return odbior(o)}}catch(e){say(e.message)}await new Promise(ok=>setTimeout(ok,900));say(cel)}}
       await new Promise(ok=>setTimeout(ok,180));
     }
   }catch(e){
-    if(scan!==me)return;say(e&&e.message==='script'?'The barcode reader didn\'t load. Type the digits under the barcode.':'No access to the camera. Type the digits under the barcode.');
+    if(scan!==me)return;say(pod?(e&&e.message==='script'?'The code reader didn\'t load.':'No access to the camera.')+' Ask for a link and paste it below.':e&&e.message==='script'?'The barcode reader didn\'t load. Type the digits under the barcode.':'No access to the camera. Type the digits under the barcode.');
     const c=$('.cam');if(c)c.hidden=true;stopScan();
   }
 }
@@ -611,6 +617,38 @@ async function lookup(code){
   }catch(e){if($('#scst'))$('#scst').textContent='The online database isn\'t responding. Check your internet connection and tap Search.'}
 }
 
+/* ---------- Podaj: z telefonu na telefon ----------
+   Plan albo posiłek idzie kodem QR z ekranu na ekran (core/podaj.js, core/qr.js) albo tym samym w linku. Bez konta, serwera i sieci.
+   podO: rzecz, którą ktoś właśnie podał i która czeka na „Biorę”; podL: link z tego, co podaję ja. */
+let podO=null,podL='',podN=0,podBez=new Set;
+const POSB=['breakfast','lunch','dinner','snacks'];
+const pszt=t=>sheet('',t,'',undefined,'full pod');
+async function podQr(o){ // kod na ekranie; podN pilnuje, żeby starszy, wolniej policzony kod nie wszedł na nowszy
+  const n=++podN,k=await spakuj(o);if(n!==podN)return;podL=k.link;const c=$('#qrc'),q=qr(k.qr),b=$('#podb');if(!c)return;
+  if(!q){c.hidden=true;return $('#podi').textContent='That\'s too much for one code. Send a link.'}
+  const R=Math.min(3,devicePixelRatio||1),m=4,w=c.parentNode.clientWidth,s=Math.max(2,Math.floor(w*R/(q.n+2*m))),z=s*(q.n+2*m);c.hidden=false;c.width=c.height=z;c.style.width=c.style.height=z/R+'px';const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,z,z);x.fillStyle='#000';
+  for(let i=0;i<q.n;i++)for(let j=0;j<q.n;j++)if(q.d[i*q.n+j])x.fillRect((j+m)*s,(i+m)*s,s,s);if(b)b.disabled=false}
+const podEk=(h,pod,wiersz)=>pszt(`<div class="wel"><h1>${h}</h1><div class="qrb"><canvas id="qrc" role="img" aria-label="Code to scan with the other phone"></canvas></div>${pod||''}<p class="pdi" id="podi">${wiersz||'The other person taps “+ Add”, “Scan”, “Barcode” and points the camera at this code. Without Szlif, the regular camera app is enough.'}</p><div class="btns"><button class="btn" id="podb" data-a="podLink" disabled>Send a link</button></div></div>`);
+const rutyny=()=>{const k=x=>x.d==null?9:(x.d+6)%7;return Object.values(S.routines).filter(x=>x.ex.length).sort((a,b)=>k(a)-k(b)||(a.o||0)-(b.o||0))};
+const podPosl=()=>{const L=MEALS.map((m,i)=>[m,i]).filter(([,i])=>day(cur).items.some(x=>x.meal===i));return L.length?`<p class="fh" style="margin-top:22px">Share a meal</p><div class="chips">${L.map(([m,i])=>`<button data-a="podajJ" data-m="${i}">${m}</button>`).join('')}</div>`:''};
+const podDni=()=>rutyny().filter(x=>!podBez.has(x.id)).map(x=>({name:x.name,...(x.d!=null?{d:x.d}:{}),ex:x.ex.map(e=>({name:e.name,sets:Math.max(1,r(num(e.sets))),reps:String(e.reps)}))}));
+async function odbiorT(t){try{return odbior(await rozbierz(t))}catch(e){toast(e.message)}}
+const nowy=()=>isNew()&&!lsGet('fit.zdr'),podStopka=()=>nowy()?`<p class="wz">${ZDR.join(' ')}</p>`:'';
+const naIkone=o=>o.link&&'standalone'in navigator&&!navigator.standalone?'<button class="btn ghost wide" data-a="podKopia">I already have Szlif on my home screen</button>':''; // Safari i ikona mają na iPhonie osobną pamięć
+function odbior(o){podO=o;const n=nowy(),cz=n?'<p class="wk">Hi! This is Szlif.</p>':'';
+  if(o.t==='plan')return pszt(`<div class="wel">${cz}<h1>For you: a plan</h1><div class="pdl">${o.dni.map(d=>`<div><b>${d.d!=null?WD[d.d]+' · ':''}${esc(d.name)}</b><span>${d.ex.map(e=>esc(e.name)+' '+esc(goalTxt(e.sets,e.reps))).join(', ')}</span></div>`).join('')}</div><button class="btn wide" data-a="podBierz">Take it</button>${naIkone(o)}<button class="btn ghost wide" data-a="podNie">Not now</button>${podStopka()}</div>`);
+  if(o.t==='jedz')return pszt(`<div class="wel">${cz}<h1>For you: ${POSB[o.m]}</h1><p class="pdm">My portion</p>${nbx('pod',100,'My portion','%',3.2)}<div class="pdl" id="podi2"></div><div class="chips">${MEALS.map((m,i)=>`<button data-a="podPos" data-m="${i}" aria-pressed="${i===o.m}">${m}</button>`).join('')}</div><button class="btn wide" data-a="podBierz" id="podk"></button>${naIkone(o)}<button class="btn ghost wide" data-a="podNie">Not now</button>${podStopka()}</div>`),podPv();
+}
+function podPv(){const el=$('#pod');if(!el||!podO)return;const k=podP();$('#podi2').innerHTML=podO.it.map(i=>`<div class="pdw"><b>${esc(i.name)}</b><span>${i.g?gf(i.g*k)+' g':''}</span></div>`).join('');$('#podk').textContent='Take it · '+r(tot(podO.it).kcal*k)+' kcal'}
+const podP=()=>{const v=num($('#pod').value);return Math.min(300,v>0?v:100)/100};
+/* Link z # w adresie: raz przyjęty nie pyta drugi raz. W Safari na iPhonie zostaje w adresie, a manifest znika, żeby ikona dodana do ekranu początkowego zapamiętała cały adres razem z planem. */
+const safari='standalone'in navigator&&!navigator.standalone;
+const podSl=o=>{if(!o.link)return;try{sessionStorage.setItem('fit.pod',o.link)}catch(e){}lsSet('fit.pod',o.link);if(!safari)history.replaceState(null,'',location.pathname+location.search)};
+function podStart(){if(!jestPodaj(location.hash))return false;const s=slad(location.hash);let b='';try{b=sessionStorage.getItem('fit.pod')}catch(e){}if(b===s||navigator.standalone&&lsGet('fit.pod')===s)return false;
+  if(safari)document.querySelector('link[rel=manifest]')?.remove();
+  rozbierz(location.hash).then(o=>odbior({...o,link:s})).catch(e=>{toast(e.message);if(nowy())A.ob()});return true}
+addEventListener('hashchange',()=>podStart());
+
 /* ---------- edytor planu ---------- */
 /* Plan to lista klocków (ui/klocki.js) i każda zmiana zapisuje się od razu, na plakacie. Osobno zostają tylko nazwa i dzień (planSh) i lista ćwiczeń (klList).
    npl: nowy plan układany z listy, dopóki nie ma w nim ćwiczenia, nic się nie zapisuje; an: nazwa z partii, dopóki nikt jej nie zmieni. */
@@ -623,7 +661,7 @@ const klNowy=n=>{for(const x of Object.values(S.routines)){const e=x.ex.find(e=>
 const NAZ=['Push','Pull','Leg day','Upper','Lower','Full body'];
 const plNazwa=x=>{const c={g:0,p:0,n:0};for(const e of x.ex){const w=exKod(nz(e.name));if(w.includes('N'))c.n++;else if(w.includes('p'))c.p++;else if(w.includes('g'))c.g++}
   const n=c.n&&(c.g||c.p)?'Full body':c.n?'Leg day':c.g&&c.p?'Upper':c.p?'Pull':c.g?'Push':'Workout',Z=Object.values(S.routines).filter(y=>y.id!==x.id).map(y=>y.name);for(const k of['',' P',' C',' D',' E'])if(!Z.some(y=>same(y,n+k)))return n+k;return n};
-const planSh=id=>{const x=S.routines[id];if(!x)return;sheet('Name and day',`<input id="rn" data-id="${esc(id)}" value="${esc(x.name)}" maxlength="60" aria-label="Plan name"><div class="chips">${NAZ.map(n=>`<button data-a="plNaz" data-id="${esc(id)}" data-n="${n}" aria-pressed="${x.name===n}">${n}</button>`).join('')}</div><h3 class="fh" style="margin-top:20px">Day of the week</h3><div class="chips dni">${[1,2,3,4,5,6,0].map(d=>`<button data-a="plDz" data-id="${esc(id)}" data-n="${d}" aria-pressed="${x.d===d}" aria-label="${WDL[d]}">${WD[d]}</button>`).join('')}<button data-a="plDz" data-id="${esc(id)}" data-n="" aria-pressed="${x.d==null}">No day</button></div><div class="btns" style="margin-top:22px"><button class="btn sec2" data-a="delR" data-id="${esc(id)}">Delete plan</button><button class="btn" data-a="close">Done</button></div>`)};
+const planSh=id=>{const x=S.routines[id];if(!x)return;sheet('Name and day',`<input id="rn" data-id="${esc(id)}" value="${esc(x.name)}" maxlength="60" aria-label="Plan name"><div class="chips">${NAZ.map(n=>`<button data-a="plNaz" data-id="${esc(id)}" data-n="${n}" aria-pressed="${x.name===n}">${n}</button>`).join('')}</div><h3 class="fh" style="margin-top:20px">Day of the week</h3><div class="chips dni">${[1,2,3,4,5,6,0].map(d=>`<button data-a="plDz" data-id="${esc(id)}" data-n="${d}" aria-pressed="${x.d===d}" aria-label="${WDL[d]}">${WD[d]}</button>`).join('')}<button data-a="plDz" data-id="${esc(id)}" data-n="" aria-pressed="${x.d==null}">No day</button></div><button class="btn ghost wide" style="margin-top:18px" data-a="podaj">${IC.qr}Share plan</button><div class="btns"><button class="btn sec2" data-a="delR" data-id="${esc(id)}">Delete plan</button><button class="btn" data-a="close">Done</button></div>`)};
 const klOt=t=>{exE=null;exCz='';sheet(t,`<div id="klw"></div>`+exPick('Add','klWpis')+`<div class="btns sbar" id="klg"></div>`);klStan()};
 const klStan=()=>{const x=klPl(),g=$('#klg');if(!g||!x)return;g.innerHTML=klZa!=null?'':`<button class="btn" data-a="klKon"${x.ex.length?'':' disabled'}>${npl?'Next':'Done'}${x.ex.length?' · '+pl(x.ex.length,'exercise','exercises','exercises'):''}</button>`;$('#klw').innerHTML=npl&&x.ex.length?`<p class="klw">${x.ex.map(e=>esc(label(e.name))).join(' · ')}</p>`:''};
 let klZa=null; // numer zamienianego klocka albo null, gdy lista dokłada
@@ -749,19 +787,19 @@ function calcUpd(){calcRead();const o=calcRes(),el=$('#obp');if(!el)return;
   el.innerHTML=`<div class="card nag prop"><b>Suggestion: ${o.kcal} kcal a day</b><p class="cap" style="padding:4px 0 8px">Protein ${o.p[0]}–${o.p[1]} g, fat ${o.f} g, carbs ${o.c} g. You can change any number.</p>${macRows([o.kcal,o.pm,o.f,o.c])}${o.notes.map(n=>`<p class="cap" style="padding:8px 0 0">${NOTE[n]}</p>`).join('')}<p class="cap" style="padding:8px 0 0">${TXT.start}${o.goal==='red'?' '+TXT.red:''}</p></div>`}
 // Liczby bez klawiatury (1.21.0, przegląd pól z 21 gru): duża liczba, którą można stuknąć i wpisać, − i + (przytrzymanie przyspiesza), suwak przy liczeniu celu
 const NB={obage:{st:1,min:5,max:110},obh:{st:1,min:100,max:250},obw:{st:.1,min:30,max:400,dec:1,rs:.5},wt:{st:.1,min:20,max:400,dec:1},sk:{st:50,min:0,max:9950,snap:1},sp:{st:5,min:0,max:995,snap:1},sf:{st:5,min:0,max:995,snap:1},sc:{st:5,min:0,max:1995,snap:1},
- g:{st:gst,min:1,max:5000,snap:1,dec:1},eg:{st:gst,min:1,max:5000,snap:1,dec:1},ek:{st:1,min:0,max:LIM.k100},ef:{st:.1,min:0,max:100,dec:1},ec:{st:.1,min:0,max:100,dec:1},ep:{st:.1,min:0,max:100,dec:1},cmin:{st:5,min:5,max:600,snap:1},cdist:{get st(){return ctype==='Swimming'?50:.5},get dec(){return ctype!=='Swimming'},min:0,get max(){return ctype==='Swimming'?30000:500},snap:1}};
+ pod:{st:10,min:10,max:300,snap:1},g:{st:gst,min:1,max:5000,snap:1,dec:1},eg:{st:gst,min:1,max:5000,snap:1,dec:1},ek:{st:1,min:0,max:LIM.k100},ef:{st:.1,min:0,max:100,dec:1},ec:{st:.1,min:0,max:100,dec:1},ep:{st:.1,min:0,max:100,dec:1},cmin:{st:5,min:5,max:600,snap:1},cdist:{get st(){return ctype==='Swimming'?50:.5},get dec(){return ctype!=='Swimming'},min:0,get max(){return ctype==='Swimming'?30000:500},snap:1}};
 const nbSt=(c,v)=>typeof c.st==='function'?c.st(v):c.st;
 const SLR={obage:[14,90],obh:[140,210],obw:[40,160]},DEFH={K:165,M:178,X:172},DEFW={K:65,M:80,X:72},HNOTE={K:'average for women',M:'average for men',X:'average'},MAC0={sk:2000,sp:100,sf:70,sc:250};
 const MAC=[['sk','kcal','kcal',4.6],['sp','Protein','g',3.6],['sf','Fat','g',3.6],['sc','Carbs','g',3.6]];
 const nbFmt=(id,v)=>id==='g'||id==='eg'?gf(v):NB[id].dec?d1(v):String(r(v));
-const nbStart=id=>id==='wt'?lastW()||75:id==='obage'?30:id==='obh'?DEFH[ob&&ob.sex||'X']:id==='obw'?lastW()||DEFW[ob&&ob.sex||'X']:id==='g'?pick.f.g||100:id==='cmin'?45:id==='cdist'?cLast()||(ctype==='Swimming'?1000:5):MAC0[id]||0; // start, gdy pole jest puste
+const nbStart=id=>id==='wt'?lastW()||75:id==='obage'?30:id==='obh'?DEFH[ob&&ob.sex||'X']:id==='obw'?lastW()||DEFW[ob&&ob.sex||'X']:id==='g'?pick.f.g||100:id==='pod'?100:id==='cmin'?45:id==='cdist'?cLast()||(ctype==='Swimming'?1000:5):MAC0[id]||0; // start, gdy pole jest puste
 const nbx=(id,v,lab,unit,w,ph)=>`<div class="nb"><button class="ib" data-a="nstep" data-t="${id}" data-n="-1" data-rep="1" aria-label="${lab}: less">${IC.mi}</button><span class="nbv" style="--w:${w}ch"><input id="${id}" inputmode="${NB[id].dec?'decimal':'numeric'}" autocomplete="off" value="${esc(v)}"${ph?` placeholder="${ph}"`:''}${id==='wt'?' aria-label="Weight today in kg"':''}><i>${unit}</i>${SLR[id]?'':pasN('nb',`data-t="${id}" data-l="${lab}" data-u="${unit}"`)}</span><button class="ib" data-a="nstep" data-t="${id}" data-n="1" data-rep="1" aria-label="${lab}: more">${IC.plus}</button></div>`;
 const pcOf=rg=>r((rg.value-rg.min)/(rg.max-rg.min)*100)+'%';
 const slc=(id,lab,v,note,unit,w)=>{const[a,b]=SLR[id],c=Math.min(b,Math.max(a,v));
   return`<div class="sl"><div class="slh"><label for="${id}">${lab}</label><small id="${id}n">${note}</small></div>${nbx(id,nbFmt(id,v),lab,unit,w)}<div class="rg"><input type="range" id="${id}r" data-sl="${id}" min="${a}" max="${b}" step="${NB[id].rs||NB[id].st}" value="${c}" style="--pc:${r((c-a)/(b-a)*100)}%" aria-label="${lab}, slider"></div></div>`};
 function bodyF(){const y=new Date().getFullYear(),sx=ob.sex||'X',lw=lastW();ob.aD=ob.aD??!ob.by;ob.hD=ob.hD??!ob.h;ob.wD=ob.wD??!(ob.w||lw); // aD/hD/wD: wartość startowa, nikt jej jeszcze nie ruszył
   return slc('obage','Age',ob.by?y-ob.by:30,ob.aD?'set yours':'','yrs',3)+slc('obh','Height',ob.h||DEFH[sx],ob.hD?HNOTE[sx]:'','cm',3.4)+slc('obw','Weight',ob.w||lw||DEFW[sx],ob.wD?'set yours':!ob.w&&lw?'from your last weigh-in':'','kg',4.4)}
-function nbSync(el,src){const id=el.id,rg=$('#'+id+'r');if(id==='g')pv();if(id==='eg'||ETY.some(q=>q[0]===id))etyUpd(id);if(id==='cdist')document.querySelectorAll('[data-a=cdSet]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===num(el.value))));
+function nbSync(el,src){const id=el.id,rg=$('#'+id+'r');if(id==='g')pv();if(id==='pod')podPv();if(id==='eg'||ETY.some(q=>q[0]===id))etyUpd(id);if(id==='cdist')document.querySelectorAll('[data-a=cdSet]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===num(el.value))));
   if(rg){if(src!==rg){const v=num(el.value);if(v>0)rg.value=v}rg.style.setProperty('--pc',pcOf(rg))}
   if(ob&&SLR[id]){const k={obage:'aD',obh:'hD',obw:'wD'}[id];if(ob[k]){ob[k]=0;const n=$('#'+id+'n');if(n)n.textContent=''}calcUpd()}}
 function nbSex(){const sx=ob.sex||'X';for(const[id,k,D,N]of[['obh','hD',DEFH,HNOTE],['obw','wD',DEFW,null]]){const el=$('#'+id);if(!el||!ob[k])continue;
@@ -890,8 +928,27 @@ const A={
     }catch(e){ // serwer Open Food Facts potrafi odmówić anonimowego szukania po nazwie (kod 503); szukanie po kodzie kreskowym działa niezależnie
       if($('#on')===box)box.innerHTML=`<div class="empty">${e&&e.status?'The online database is limiting name searches right now. Scan the product\'s barcode or add it as your own food.':'The online database isn\'t responding. Check your internet connection.'}</div><button class="btn sec2 wide" data-a="online">Try again</button>`}
   },
-  scan(){newCode='';sheet('Scan',`${parItem||swapItem?'':skanTab('kod')}<div class="cam"><video id="cam" playsinline autoplay muted></video><i></i></div><p class="cap" id="scst" style="padding-left:0">Starting the camera</p><label for="code">Or type the digits under the barcode</label><div style="display:flex;gap:8px"><input id="code" inputmode="numeric" autocomplete="off" placeholder="e.g. 5000159407236"><button class="btn" data-a="codeGo">Search</button></div>`);startScan()},
-  codeGo(){const c=$('#code').value.replace(/\D/g,'');if(c.length<8||c.length>14)return toast('A barcode has 8 to 14 digits');lookup(c)},
+  scan(){newCode='';sheet('Scan',`${parItem||swapItem?'':skanTab('kod')}<div class="cam"><video id="cam" playsinline autoplay muted></video><i></i></div><p class="cap" id="scst" style="padding-left:0">Starting the camera</p><label for="code">Or type the digits under the barcode</label><div style="display:flex;gap:8px"><input id="code" inputmode="numeric" autocomplete="off" placeholder="e.g. 5000159407236"><button class="btn" data-a="codeGo">Search</button></div>${parItem||swapItem?'':podPosl()}`);startScan()},
+  codeGo(){if(jestPodaj($('#code').value))return odbiorT($('#code').value);const c=$('#code').value.replace(/\D/g,'');if(c.length<8||c.length>14)return toast('A barcode has 8 to 14 digits');lookup(c)},
+  podaj(){const L=rutyny();if(!L.length)return A.podSkan();podBez=new Set([...podBez].filter(id=>L.length>1&&L.some(x=>x.id===id)));if(podBez.size===L.length)podBez.clear();
+    podEk('Share plan',L.length>1?`<div class="chips pdc">${L.map(x=>`<button data-a="podDz" data-id="${esc(x.id)}" aria-pressed="${!podBez.has(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:`<p class="pdi">${esc(L[0].name)}</p>`);podQr({t:'plan',dni:podDni()})},
+  podajJ(d){const it=day(cur).items.filter(i=>i.meal===+d.m);if(!it.length)return;podEk('Share '+POSB[+d.m],`<p class="pdi"><b>${esc(names(it))}</b> · ${r(tot(it).kcal)} kcal</p>`,'The other person taps “+ Add”, “Scan”, “Barcode” and points the camera at this code. Then they set their own portion.');
+    podQr({t:'jedz',m:+d.m,it:it.map(i=>({name:i.name,g:num(i.g),kcal:i.kcal||0,p:i.p||0,f:i.f||0,c:i.c||0}))})},
+  podDz(d){const n=rutyny().length;podBez.has(d.id)?podBez.delete(d.id):podBez.size<n-1&&podBez.add(d.id);document.querySelectorAll('#sheet [data-a=podDz]').forEach(b=>b.setAttribute('aria-pressed',String(!podBez.has(b.dataset.id))));podQr({t:'plan',dni:podDni()})},
+  async podLink(){try{if(navigator.share)return await navigator.share({url:podL})}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(podL);toast('Link copied')}catch(e){toast('The link couldn\'t be sent')}},
+  podSkan(){pszt(`<div class="wel"><h1>Scan</h1><div class="cam"><video id="cam" playsinline autoplay muted></video></div><p class="pdi" id="scst" role="status">Starting the camera</p><button class="btn ghost wide" data-a="podWklej">I have a link, paste it</button></div>`);startScan(1)},
+  async podWklej(){let t='';try{t=await navigator.clipboard.readText()}catch(e){return toast('The phone didn\'t allow pasting. Tap the link in the message.')}if(!jestPodaj(t))return toast('There\'s no Szlif link in the clipboard');odbiorT(t)},
+  async podKopia(){try{await navigator.clipboard.writeText(location.href);toast('Copied. Open Szlif from its icon, tap “+ Add”, “Scan” and paste the link where you type the digits.')}catch(e){toast('The link couldn\'t be copied')}},
+  podPos(d){podO.m=+d.m;document.querySelectorAll('#sheet [data-a=podPos]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===d.m)))},
+  podNie(){const o=podO;if(o)podSl(o);podO=null;close();if(nowy())A.ob()},
+  podBierz(){const o=podO,n=nowy();if(!o)return;let un,t;
+    if(o.t==='plan'){const L=Object.values(S.routines),ids=[],zaj=new Set(L.map(x=>x.d).filter(d=>d!=null)),kl=e=>nz(e.name)+'|'+e.sets+'|'+e.reps;
+      o.dni.forEach((x,i)=>{const ta=L.find(q=>same(q.name,x.name)&&q.ex.length===x.ex.length&&q.ex.every((e,j)=>kl(e)===kl(x.ex[j])));if(ta)return; // ten sam plan już jest
+        let nm=x.name,j=2;while(Object.values(S.routines).some(q=>same(q.name,nm)))nm=x.name+' '+j++;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,c:today(),name:nm,...(x.d!=null&&!zaj.has(x.d)?{d:x.d}:{}),ex:x.ex.map(e=>({...e}))};put('routines',id);ids.push(id)}); // dzień tygodnia zajęty przez własny plan zostaje przy nim
+      tab='trening';t=ids.length?'Added: '+pl(ids.length,'workout','workouts','workouts'):'This plan is already on your list';un=ids.length&&(()=>{ids.forEach(id=>delete S.routines[id]);persist();render()})}
+    else{const k=podP();cur=today();addMeal=o.m;const d=day(cur,1),a=d.items.length;addItems(o.it.map(i=>({name:i.name,g:r1(i.g*k),kcal:i.kcal*k,p:i.p*k,f:i.f*k,c:i.c*k})));const ids=d.items.slice(a).map(i=>i.id);
+      tab='dieta';t=`Added ${POSB[o.m]}: ${r(tot(o.it).kcal*k)} kcal`;un=()=>{d.items=d.items.filter(i=>!ids.includes(i.id));put('days',d.id);render()}}
+    podSl(o);podO=null;if(n)lsSet('fit.zdr',String(Date.now()));close();render();scrollTo(0,0);toast(t,un||undefined)},
   // trening
   prog(d){const e=routineEx().find(e=>same(e.name,d.n)),p=e&&plan12(e.name,e.lo,e.hi);if(!p)return;const w1=week1(e.name),st=stepFor(e.name);
     const bwx=BWX.test(e.name),main=MAIN.test(e.name),big=bigStep(e.name,p.w,st),nwk=p.out.find(o=>o.why==='nowy'),sk=kg(st)+'\u00a0kg';
@@ -907,7 +964,7 @@ const A={
     toast(d.on==='1'?'The record counts from '+(rf[k]===today()?'today':dshort(rf[k])):'The old record is back')},
   progAll(){sheet('Progress',TR.progresAll())},
   trSel(d){trSel=d.id;klI=null;const x=($('.plb')||{}).scrollLeft||0;render();const b=$('.plb');if(b)b.scrollLeft=x},
-  trPlus(){sheet('New plan',`<div class="card"><button class="row" data-a="editR"><div>Build it yourself<small>exercises, sets and reps</small></div>${IC.go}</button><button class="row" data-a="presets"><div>Ready-made plans<small>3 or 4 days a week, push, pull, legs</small></div>${IC.go}</button></div>`)},
+  trPlus(){sheet('New plan',`<div class="card"><button class="row" data-a="editR"><div>Build it yourself<small>exercises, sets and reps</small></div>${IC.go}</button><button class="row" data-a="presets"><div>Ready-made plans<small>3 or 4 days a week, push, pull, legs</small></div>${IC.go}</button><button class="row" data-a="podSkan"><div>A plan from another phone<small>scan the code someone is showing you</small></div>${IC.go}</button></div>`)},
   presets(){sheet('Ready-made plans',`<p class="cap" style="padding-left:0">One rule for every plan: end each set with 1 or 2 reps in reserve. When you hit the top number of reps in all sets, the app will suggest ${String(STEP).replace(',','.')}\u00a0kg more next time.</p>`+
     PACKS.map((p,i)=>`<div class="card nag" style="margin-top:12px"><b>${esc(p.name)}</b><p class="cap" style="padding:4px 0 8px">${esc(p.info)}</p>${p.days.map(d=>`<div class="pk"><b>${d.d!=null?WD[d.d]+' · ':''}${esc(d.name)}</b><small>${d.ex.map(e=>esc(e[0])+' '+esc(goalTxt(e[1],e[2]))).join(', ')}</small></div>`).join('')}<div class="btns"><button class="btn" data-a="addPack" data-i="${i}">Add this plan</button></div></div>`).join(''))},
   addPack(d){const p=PACKS[+d.i];let n=0;
@@ -1279,7 +1336,7 @@ pasInit({
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id});const g=$('#g');if(g)pisz(g,1);gone(x,y)}}, // od razu klawiatura; ten dotyk nie przechodzi przez click, stąd gone
   wt:{u:'kg',min:20,max:400,st:()=>.1,val:()=>lastW(),name:()=>'Weight today',side:(el,v)=>wDif(v),save(el,v){saveWt(v)},tap(el,x,y){if(fresh(el))return;tab='postep';render();const w=$('#wt');if(w){w.scrollIntoView({block:'center'});w.focus()}gone(x,y)}},
   nb:{of(el){const id=el.dataset.t,c=NB[id],i=$('#'+id),was=i.value,b=num(was)>0?num(was):nbStart(id); // duża liczba z − i +
-    return{u:el.dataset.u,min:c.min,max:c.max,st:v=>nbSt(c,v),val:()=>b,name:()=>el.dataset.l,side:(_,v)=>id==='g'?r(pick.f.kcal*v/100*(pick.n||1))+' kcal':id==='eg'?r(num($('#ek').value)*v/100)+' kcal':id==='wt'&&lastW()?wDif(v):'',live(_,v){i.value=v===b?was:nbFmt(id,v);nbSync(i)},save(){},tap(_,x,y){if(!fresh(el)){pisz(i,1);gone(x,y)}}}}},
+    return{u:el.dataset.u,min:c.min,max:c.max,st:v=>nbSt(c,v),val:()=>b,name:()=>el.dataset.l,side:(_,v)=>id==='g'?r(pick.f.kcal*v/100*(pick.n||1))+' kcal':id==='eg'?r(num($('#ek').value)*v/100)+' kcal':id==='wt'&&lastW()?wDif(v):id==='pod'?r(tot(podO.it).kcal*v/100)+' kcal':'',live(_,v){i.value=v===b?was:nbFmt(id,v);nbSync(i)},save(){},tap(_,x,y){if(!fresh(el)){pisz(i,1);gone(x,y)}}}}},
   ew:{of(el){const f=el.dataset.f,w=f.endsWith('w'),i=$(`input[data-ew="${f}"]`),was=i.value,b=num(was);
     return{u:w?'kg':'reps',min:0,max:w?LIM.kg:100,st:()=>+el.dataset.st,val:()=>b,name:()=>el.dataset.l,live(_,v){i.value=v===b?was:cm(Math.round(v*100)/100)},save(){},tap(){if(!fresh(el))pisz(i,1)}}}},
   ai:{of(el){const x=aiRes.items[+el.dataset.i],i=$(`[data-ai="${el.dataset.i}"]`),was=i.value,b=num(was)>0?num(was):100; // gramy w wyniku ze zdjęcia
@@ -1306,7 +1363,7 @@ przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Delete',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Double',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}
 });
-tekst();await storeReady;booted=1;closeStale();tab=active()||trainOnly()?'trening':'dieta';render();loadPromo();if(!lsGet('fit.zdr')&&!active())(isNew()?A.ob():A.zdr());if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
+tekst();await storeReady;booted=1;closeStale();tab=active()||trainOnly()?'trening':'dieta';render();loadPromo();if(!podStart()&&!lsGet('fit.zdr')&&!active())(isNew()?A.ob():A.zdr());if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
 if(prevV!==VER){lsSet('fit.ver',VER);if(S.savedAt&&!$('#toast').classList.contains('on'))toast('You now have Szlif '+VER+'. Your entries are in place.')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tekst();loadPromo()}});
 upStart();

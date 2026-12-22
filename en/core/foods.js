@@ -430,13 +430,17 @@ export const unitsOf=name=>UNITS.get(nz(name))||[];
 export const gkey=i=>i.meal+'|'+nz(i.name)+'|'+r(i.g)+'|'+r(i.kcal);
 export const grpd=it=>{const m=new Map;for(const i of it){const k=gkey(i);m.has(k)?m.get(k).push(i):m.set(k,[i])}return[...m.values()]};
 export const names=it=>{const m=new Map;for(const x of it){const s=short(x.name);m.set(s,(m.get(s)||0)+1)}return[...m].map(([s,n])=>(n>1?n+'× ':'')+s).join(' · ')};
+/* Jedzenie z piekarni i sieci (tools/miejsca.txt) ma na końcu nazwy firmę w nawiasie. Nie kupuje się go w markecie,
+   więc nie łączy się z gazetkami (bagietka z szynką to nie szynka w promocji), z listą zakupów ani z paragonem. */
+export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen'];
+export const zSieci=name=>SIECI.some(s=>String(name).endsWith('('+s+')'));
 /* Promocja na owoc nie dotyczy smaku: „banan” pasuje do banana i owsianki z bananem, ale nie do skyru bananowego, soku ani kisielu.
    Dlatego słowo zaczyna się od klucza i ma po nim najwyżej dwie litery (edam to nie edamame). Mięso i ryby zostają szeroko (schabowy, z łososiem). */
 const MIES=/kurcz|indy|schab|szynk|karkow|losos|poledwic|sopock|wieprz|wolow|piers|filet|kielbas|ziemniacz/,PK=new Map,
   OWOC=/^(banan|jabl|mandaryn|pomaran|winogron|borowk|jagod|truskaw|malin|wisn|gruszk|sliwk|cytryn|brzoskw|ananas|mango|kiwi|arbuz|nektaryn)/,
   SMAK=/\b(skyr|jogurt|sere?k|kefir|maslank|napoj|nektar\b|sok|wod[ay] |herbat|kisiel|budyn|galaretk|deser|mus\b|lody|sorbet|dzem|konfitur|marmolad|powidl|baton|cukierk|zelk|czekolad|chips|guma|odzywk|izolat|bialko|shake)/;
 const pkey=(k,n)=>{if(MIES.test(k))return n.includes(k);let q=PK.get(k);if(!q)PK.set(k,q=new RegExp('(^|[^a-z0-9])'+k+'[a-z]{0,2}(?![a-z])'));return q.test(n)&&!(OWOC.test(k)&&SMAK.test(n))};
-export const pmatch=(x,name)=>{const n=nz(name).replace(/\([^)]*\)/g,' ');return(x.k||[]).some(k=>pkey(k,n))&&!(x.x||[]).some(k=>n.includes(k))};
+export const pmatch=(x,name)=>{if(zSieci(name))return false;const n=nz(name).replace(/\([^)]*\)/g,' ');return(x.k||[]).some(k=>pkey(k,n))&&!(x.x||[]).some(k=>n.includes(k))};
 export const ppro=x=>x.m&&x.g&&x.m[1]>=8?x.pr*1e4/(x.g*x.m[1]):0; // zł za 100 g białka
 export const mineP=L=>L.filter(x=>x.fav||x.hits).sort((a,b)=>b.fav-a.fav||b.hits-a.hits); // Dla Ciebie: najpierw ulubione, potem to, co jesz najczęściej
 export const when=x=>{const t=today();return x.from>t?(x.from===x.to?'only '+dshort(x.from):'from '+dshort(x.from)+' to '+dshort(x.to)):(x.to===t?'today only':'to '+dshort(x.to))};
@@ -444,7 +448,8 @@ export const offTxt=x=>typeof x.off==='number'?'−'+x.off+'%':x.off?String(x.of
 
 /* ---------- duża baza produktów ----------
    produkty.txt to wyciąg z Open Food Facts (licencja ODbL): produkty sprzedawane w Polsce i z polskim kodem kreskowym (590), z pełnymi wartościami.
-   Ładuje się przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii: kod|nazwa|kcal|B|T|W|porcja */
+   Ładuje się przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii: kod|nazwa|kcal|B|T|W|porcja|słowa do szukania|firma (1: porcja to cała sztuka, 0: bez wagi).
+   Na początku pliku produkty z piekarni i sieci (tools/miejsca.txt), bez kodu. */
 export const DBV='en-2026-12-21'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
 /* ulubione: S.favs[id] = {name, kcal, p, f, c na 100 g, g porcja, code?, off?}. Id z nazwy, więc jeden produkt to zawsze jeden wpis.
    Odznaczenie zostawia wpis z off:1 i nowszym u, żeby wczytanie starszej kopii nie przywróciło gwiazdki. */
@@ -606,7 +611,7 @@ export function offFood(p){
   const brand=String(Array.isArray(p.brands)?p.brands[0]||'':p.brands||'').split(',')[0].trim();
   return{name:(name+(brand&&!name.toLowerCase().includes(brand.toLowerCase())?' ('+brand+')':'')).slice(0,90),kcal,p:pr,f:ft,c:cb,g:num(p.serving_quantity)||100,code:String(p.code||''),src:'online'};
 }
-export const FORMATS=['ean_13','ean_8','upc_a','upc_e'];
+export const FORMATS=['ean_13','ean_8','upc_a','upc_e','qr_code'];
 
 /* ---------- literówki w szukaniu: działa dopiero, gdy zwykłe szukanie nic nie znajdzie ----------
    near(w, v): czy w to początek słowa v z najwyżej jedną pomyłką (zła, brakująca, zbędna albo przestawiona litera). 2 = całe słowo (do 2 liter końcówki), 1 = sam początek, 0 = nie. */

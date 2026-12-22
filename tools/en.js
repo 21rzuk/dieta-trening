@@ -61,6 +61,7 @@ const LATKI = {
     [/import \{ktore\}[^\n]*\n/, ''],
     [/    if\(!o&&\/\[ąć[^\n]*\n/, ''],
     ["import {zAng,zPl} from './cwiczenia-en.js?v=" + VER + "';", "import {enEx,wz} from './jezyk.js?v=" + VER + "';\nimport {zAng as zA,zPl as zP} from './cwiczenia-en.js?v=" + VER + "';\nconst naEn=o=>o&&{...o,n:enEx(o.n),alt:o.alt.map(enEx)},zAng=n=>naEn(zA(n)),zPl=n=>naEn(zP(n));"]],
+  'core/podaj.js': [["dieta-trening/'", "dieta-trening/en/'"]],
   'core/nowosci.js': [[/\/\* tylko po polsku[\s\S]*?\/\* koniec polskich \*\/\n/, ''], [",...POLSKIE", '']],
   'ui/albumy.js': [
     ["(w.imp==='Strong'?'ze ':'z ')", "'from '"],
@@ -122,6 +123,7 @@ const LATKI = {
     ["import {DRUGI,INNY,naDrugi,wJezyku} from", "import {DRUGI,INNY,naDrugi,plEx,wJezyku,wz} from"],
     ["ui\\/app\\.js", "ui\\/app-en\\.js"],
     ["'produkty.txt?v='", "'" + PRE + "i18n/products-en.txt?v='"],
+    [/<p class="cap"[^>]*>Piekarnie i sieci z gotowym jedzeniem.*?<\/p>/, ''], // tych firm nie ma w products-en.txt
     ["'polityka.html'", "'" + PRE + "polityka.html'", 2],
     // gazetek z promocjami po angielsku nie ma
     ["JSON.parse(lsGet('fit.promo')||'null')", "null"],
@@ -183,7 +185,9 @@ function lista(l, k, i, n) {
 }
 function html(s) {
   const t = k => { if (k in D.teksty) { used.add(k); return D.teksty[k]; } miss.push('index.html ' + JSON.stringify(k)); return k; };
-  s = s.replace(/<script>try\{[^<]*fit\.lang[^<]*<\/script>\n/, '').replace('<html lang="pl">', '<html lang="en">').replace('src="ui/app.js?', 'src="ui/app-en.js?')
+  // link z „Podaj” od kogoś z angielskim Szlifem: kto ma już polskiego, zostaje w swoim
+  const wroc = solo ? '' : "<script>try{if(/^#[Pp]=/.test(location.hash)&&localStorage.getItem('fit.v1')&&localStorage.getItem('fit.lang')!=='en')location.replace('../'+location.hash)}catch(e){}</script>\n";
+  s = s.replace(/<script>try\{[^<]*fit\.lang[^<]*<\/script>\n/, () => wroc).replace('<html lang="pl">', '<html lang="en">').replace('src="ui/app.js?', 'src="ui/app-en.js?')
     .replace(/(["(])(fonts|icons)\/(?=[\w-]+\.(woff2|png))/g, '$1' + PRE + '$2/')
     .replace(/(<meta name="description" content=")([^"]*)/, (a, b, c) => b + t(c));
   const i = s.indexOf('<body>');

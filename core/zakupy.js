@@ -5,7 +5,7 @@
    sek, o, n ilość ustawiona palcem, ok odhaczone, b co było w S.bought przed odhaczeniem, t rzecz dopisana ręcznie bez wartości}. Bez DOM. Test: tests/zakupy.js. */
 import {nz,r,shift,today} from './util.js?v=1.34.0';
 import {S,day,tot} from './state.js?v=1.34.0';
-import {BASE,grp,offTxt,pmatch,ppro,short,stt,sttOk,unitsOf} from './foods.js?v=1.34.0';
+import {BASE,grp,offTxt,pmatch,ppro,short,stt,sttOk,unitsOf,zSieci} from './foods.js?v=1.34.0';
 import {bandOf} from './cele.js?v=1.34.0';
 import {kid,termin} from './paragon.js?v=1.34.0';
 
@@ -69,7 +69,7 @@ export function ile(x,dni){ // ile sztuk, opakowań albo gramów na tyle dni; 0 
 export function lista(dzis=today()){const dni=7;
   const z=zwykle(dzis),L=[],moze=[];if(z.dni<4)return{L,moze,dni:z.dni};
   for(const x of z.L){const n=nz(x.f.name),k=grp(x.f.name),marka=/\(/.test(x.f.name);
-    if(NIEK.test(n)||(k==='dania'||stt(x.f.name)===2)&&!GOTOWE.test(n)&&!marka||!k&&!marka)continue;
+    if(zSieci(x.f.name)||NIEK.test(n)||(k==='dania'||stt(x.f.name)===2)&&!GOTOWE.test(n)&&!marka||!k&&!marka)continue;
     if(x.dni<2||x.dni/z.dni*dni<.45)continue; // raz na miesiąc to nie zwyczaj
     const dom=wDomu(x.f,x.gd,dzis),p={id:kid(x.f.name),name:x.f.name,kcal:x.f.kcal,p:x.f.p,f:x.f.f,c:x.f.c,g:r(x.f.g),gd:x.gd,dom,j:jedn(x.f),sek:sekcja(x.f.name),cz:x.dni};
     if(KAPRYS.has(k)){moze.push({...p,kap:1});continue}

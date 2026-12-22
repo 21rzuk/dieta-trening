@@ -23,7 +23,7 @@ const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
 await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
 const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
-const tap=s=>p.locator(s).first().click();
+const tap=require('./stuk')(p);
 const items=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D(0));
 const txt=async s=>(await p.locator(s).first().innerText()).replace(/\u00a0/g,' ');
 const sec=i=>p.locator('.sec').filter({has:p.locator(`[data-a=add][data-m="${i}"]`)});

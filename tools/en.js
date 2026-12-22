@@ -89,7 +89,7 @@ const LATKI = {
     [/  zpNew\(\)\{[\s\S]*?(?=  hsNew\(\))/, ''],
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
     // bez paragonu, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
-    ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,termin} from", "import {kid,kupLista,kupione} from"],
+    ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from", "import {kid,kupLista,kupione} from"],
     [/import \{indeks,posilek,zdanie\}[^\n]*\n/, ''],
     [/import \{lodowka,opis\}[^\n]*\n/, ''],
     [/import \{SEK,bialko[^\n]*\n/, ''],

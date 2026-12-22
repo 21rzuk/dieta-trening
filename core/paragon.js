@@ -33,7 +33,35 @@ function linie(t){ // jedna długa linia (kopiowanie bez końców linii): cięci
     .replace(/\s(OPUSTY?\b|SUMA\b|PTU\b|SPRZEDA|Sp:)/g,'\n$1').replace(/(OPUST\s+-\d+[.,]\d{2}\s?[A-G]?\s+\d+[.,]\d{2})\s/g,'$1\n').split('\n')).map(czysc).filter(Boolean);
   return a;
 }
+/* ---------- zamówienie ze zrzutu ekranu (Jush i podobne listy) ----------
+   Pod nazwą, która zajmuje 1–2 linie, stoi waga, a po prawej „2 szt.  10,98 zł”. Sztuki i cena tylko wskazują, gdzie kończy się pozycja. */
+const WAGA='(?:\\d+\\s*[x×]\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:kg|g|ml|l)',SZT='\\d+\\s*sz[tl]\\.?',ZL='\\d{1,4}\\s?[.,]\\s?\\d{2}\\s*z[łlt]';
+const DANE=new RegExp('^(?:(?:'+[WAGA,SZT,ZL].join('|')+')(?:\\s+|$))+$','i'),SZTUKI=new RegExp('^'+SZT,'i'),ZAMOW=new RegExp('^(?:'+WAGA+'\\s+)?'+SZT+'\\s+'+ZL+'$','im'),WAGI=new RegExp('^'+WAGA+'$','i');
+export const zamowienie=t=>!START.test(t)&&ZAMOW.test(String(t??'').replace(/[\u00a0\t]/g,' ').replace(/ *\r?\n */g,'\n'));
+function zZamowienia(a){ // linie → „nazwa waga”
+  const od=a.findIndex(l=>/^twoje zam[oó]wienie/i.test(l)),out=[];let n=[];
+  for(const l of a.slice(od+1)){
+    if(KONIEC.test(l))break;
+    if(!DANE.test(l)){if(!/^\S*\d{5,}\S*$|^\d{1,2}:\d{2}\b/.test(l))n.push(l);continue}
+    if(!n.length)continue; // druga linia z danymi tej samej pozycji albo początek listy ucięty na zrzucie
+    const w=l.match(new RegExp(WAGA,'i')),x=n.slice(-2).join(' ').replace(/\s*(\.{2,}|…)$/,'');n=[];
+    if(litery(x)>2&&!POMIN.test(x))out.push(x+(w&&!x.includes(w[0])?' '+w[0]:''))}
+  return out;
+}
+export function zrzut(l){ // kawałki tekstu z położeniem → tekst samej listy albo '', gdy to nie zamówienie. Odpadają napisy z opakowań na miniaturach, nagłówek i przyciski
+  const lewa=q=>q.x-q.w/2,W=q=>q.y-Math.tan(q.kat||0)*q.x,szt=l.filter(q=>SZTUKI.test(q.t)),obok=(q,p)=>Math.abs(W(q)-W(p))<p.h*.6;
+  if(!szt.length||!szt.some(q=>ZAMOW.test(q.t)||l.some(p=>p!==q&&p.x>q.x&&obok(p,q)&&new RegExp('^'+ZL+'$','i').test(p.t))))return'';
+  const wagi=szt.map(q=>l.find(p=>p.x<q.x&&obok(p,q)&&WAGI.test(p.t))).filter(Boolean);if(!wagi.length)return'';
+  const med=a=>a.sort((x,y)=>x-y)[a.length>>1],kol=med(wagi.map(lewa)),h=med(szt.map(q=>q.h)),out=[]; // nazwy i wagi stoją w jednej kolumnie, zdjęcia na lewo od niej
+  const nazwy=l.filter(q=>Math.abs(lewa(q)-kol)<h*.7&&!szt.some(s=>obok(q,s))).sort((x,y)=>W(y)-W(x));
+  for(const s of szt.sort((x,y)=>W(x)-W(y))){const n=[];let y=W(s),max=2.9; // pod nazwą w jednej linii zostaje pusta druga, więc pierwsza przerwa bywa większa
+    for(const q of nazwy){if(W(q)>y)continue;if(y-W(q)>h*max)break;n.unshift(q.t);y=W(q);max=1.7}
+    const w=wagi.find(p=>obok(p,s))||l.find(p=>obok(p,s)&&/^1[1I|]$/.test(p.t)); // „1 l” czytnik widzi jako „11”
+    if(n.length)out.push(...n,(w?w.t.replace(/^1[1I|]$/,'1 l')+' ':'')+s.t)}
+  return out.join('\n');
+}
 export function pozycje(t){ // nazwy produktów w kolejności z paragonu, bez rabatów, kaucji, podatku i płatności
+  if(zamowienie(t)){const z=zZamowienia(linie(t));if(z.length)return z}
   const a=linie(t),od=a.findIndex(l=>START.test(l)),out=[];
   a.forEach((l,i)=>{
     if(i<=od||POMIN.test(l)||FIRMA.test(l))return;
@@ -262,6 +290,22 @@ export function dopasuj(n,ix,k=3){ // [{f, s}], najlepsze pierwsze, bez powtórz
   return bezPowt(out,k);
 }
 
+/* Zamówienie podaje pełną nazwę z marką i wagą, a nie skrót z kasy, więc liczy się, ile rzadkich słów („Flamin Hot”, „Chunky”) i czy waga się zgadzają.
+   Rodzaju („Chrupki”, „Baton”) w nazwie z bazy często nie ma, dlatego dopasuj() takich nie znajduje. [{f, s, z: sama zgodność słów}] albo [] */
+export function dopasujPelna(n,ix,k=3){
+  const R=slowa(n,1).filter(w=>w.length>1),{P,by}=ix,g=sztuka(n),S1=new Map,S2=new Map;if(R.length<2)return[];
+  const t=nz(n),gr=grp(t),zero=/\b(zero|bez cukru|light)\b/.test(t),lody=/\blody\b/.test(t),waga=p=>Math.log(P.length/(1+p.length)),W=[];
+  R.forEach((r,i)=>{let ile=0;const naj=new Map;
+    for(const[w,p]of by[r[0]]||[]){const v=zgoda(r,w);if(v<(r.length>4?.75:.9))continue;ile+=p.length;for(const id of p)if((naj.get(id)||0)<v)naj.set(id,v)}
+    W[i]=Math.min(waga({length:ile}),7);for(const[id,v]of naj)S1.set(id,(S1.get(id)||0)+v*W[i])});
+  const sum=W.reduce((x,y)=>x+y,0),out=[];
+  for(const[id,v]of S1){if(v/sum<.5)continue;const x=P[id],m=x.g.filter(w=>R.some(r=>r[0]===w[0]&&zgoda(r,w)>=.75)).length;
+    const z=v/sum*.7+m/x.g.length*.3;
+    if(m)out.push({f:x.f,z,s:z+(g&&x.f.g===g?.18:0)+x.pr/2-(x.g.some(w=>STAN.test(w)&&!R.some(r=>r.slice(0,4)===w.slice(0,4)))?.2:0)
+      -(lody&&!/\blod|\bice cream/.test(nz(x.f.name))||(gr&&(x.q??=grp(x.f.name))&&gr!==x.q)?.2:0)-(zero&&x.f.kcal>12&&x.f.kcal<70?.3:0)})}
+  out.sort((x,y)=>y.s-x.s);return bezPowt(out,k);
+}
+
 /* ---------- ekran sprawdzenia: linie paragonu z propozycjami ---------- */
 export const PEWNE=.8,MOZE=.5; // od PEWNE produkt jest „Rozpoznany” (trafność ok. 97%), od MOZE najlepsza propozycja jest zaznaczona
 const DAN=new Set(DANIA.split('\n').map(l=>nz(l.split('|')[0])));
@@ -277,8 +321,12 @@ export function pamiec(n){ // {f} albo {no:1} z wcześniejszego sprawdzania; und
   return b}
 export function sprawdz(tekst,DB,byly=[]){ // [{n, m:[propozycje], c: numer wybranej albo -1 (pominięta) albo null, sek:'spr'|'ok'|'pom'}]
   const maja=new Set(byly.map(l=>klucz(l.n))),out=[];let ix;
+  const zam=zamowienie(tekst);
   for(const n of pozycje(tekst)){const k=klucz(n);if(maja.has(k))continue;maja.add(k);
-    const z=pamiec(n),nie=nieJedzenie(n),m=dopasuj(n,ix??=indeks(listy(DB)),3),f=m.map(x=>x.f);
+    const z=pamiec(n),nie=nieJedzenie(n);let m=dopasuj(n,ix??=indeks(listy(DB)),3);
+    if(zam){const q=dopasujPelna(n,ix),w=m[0],naj=q[0]&&q[0].s>=.72&&q[0]; // trafienie po pełnej nazwie idzie na początek, pewne jest przy prawie całej nazwie albo gdy oba sposoby wskazują to samo
+      if(naj)m=bezPowt([{...naj,s:naj.z>=.9||w&&w.f===naj.f&&w.s>=PEWNE&&!w.spor?1:.7},...q.slice(1).filter(x=>x.s>=.6),...m],3)}
+    const f=m.map(x=>x.f);
     if(z&&z.f){const i=f.findIndex(x=>nz(x.name)===nz(z.f.name));if(i>=0)f.splice(i,1);f.unshift(z.f);f.length=Math.min(3,f.length);out.push({n,m:f,c:0,sek:'ok'})}
     else if(z&&z.no||nie)out.push({n,m:f,c:-1,sek:'pom'});
     else{const s=m[0]?m[0].s:0;out.push({n,m:f,c:s>=MOZE?0:null,sek:s>=PEWNE&&!m[0].spor?'ok':'spr'})}}

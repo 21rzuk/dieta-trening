@@ -115,9 +115,9 @@ export function sedzia(o={}){
  function klatka(){if(!zyje)return;requestAnimationFrame(klatka);if(tryb==='przerwa')odlicz();
   if(!L||!S||!/szukam|gotow|liczy|wynik|przerwa/.test(tryb)||!V.videoWidth||V.readyState<2)return;const t=zr==='aparat'?performance.now()/1e3:V.currentTime;if(t===pt)return;if(zr==='film'&&V.paused&&!V.ended)return;pt=t;
   const k=480/Math.max(V.videoWidth,V.videoHeight),w=Math.round(V.videoWidth*k),h=Math.round(V.videoHeight*k);if(mal.width!==w||mal.height!==h){mal.width=w;mal.height=h}mx.drawImage(V,0,0,w,h);
-  const t0=performance.now();let r;try{r=L.widzi(mal);zlych=0}catch(e){if(++zlych>9)nieRusza(e);return}
+  const t0=performance.now();let r;try{r=L.widzi(mal,zr==='film'?t:undefined);zlych=0}catch(e){if(++zlych>9)nieRusza(e);return}
   pomiar.push(performance.now()-t0);if(pomiar.length>60)pomiar.shift();lm=r.landmarks[0]||null;
-  if(zr==='film'){const n=performance.now();if(n-og<1500)co+=(n-og-co)*.15;og=n;const v=Math.max(.35,Math.min(1,62/co));if(Math.abs(V.playbackRate-v)>.08)V.playbackRate=v} // słabszy telefon ogląda film wolniej, ale widzi ok. 16 klatek na sekundę ruchu: przy rzadszych gubił dół powtórzenia na granicy głębokości
+  if(zr==='film'){const n=performance.now();if(n-og<1500)co+=(n-og-co)*.15;og=n;const v=Math.max(.1,Math.min(1,62/co));if(Math.abs(Math.log(V.playbackRate/v))>.15)V.playbackRate=v} // słabszy telefon ogląda film wolniej, ale widzi ok. 16 klatek na sekundę ruchu: przy rzadszych gubił dół powtórzenia na granicy głębokości
   else if(pomiar.length===15&&pomiar.slice(3).sort((a,b)=>a-b)[6]>WOLNO)return blad('wolno','Too slow','This phone can\'t keep up with live counting. Film a set and pick the video, then the Ref can take its time.');
   if(lm){const P=lm.map(p=>[p.x*w,p.y*h]),y=P.map(p=>p[1]);slad.push({t,P,wys:Math.max(...y)-Math.min(...y)});while(slad[0].t<t-20||slad[0].t>t)slad.shift()}
   zdarz(S.krok(t,lm,r.worldLandmarks[0]||null,w/h));

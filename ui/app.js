@@ -32,7 +32,7 @@ const IC={cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.30.0';
+const VER='1.31.0';
 // zastrzeżenie zdrowotne: raz przy pierwszym uruchomieniu (potwierdzenie w localStorage fit.zdr, poza kopią) i na stałe w Ustawieniach
 const ZDR=['Aplikacja pomaga zapisywać jedzenie i treningi. Nie jest poradą medyczną ani dietetyczną i nie zastąpi lekarza, dietetyka ani trenera.',
   'Przed zmianą diety albo rozpoczęciem treningu skonsultuj się z lekarzem, zwłaszcza przy chorobach, w ciąży i po urazach.',
@@ -371,7 +371,8 @@ const nwDod=()=>{const h=new Date().getHours();tab='dieta';cur=today();render();
 // dokąd prowadzi „Pokaż”: otwiera miejsce i oddaje to, co ma się tam podświetlić
 const NWG={
   etykieta(){nwSk('etykieta');return'#sheet label.btn'},
-  porcje(){nwDod();portion({...BASE.find(f=>f.kcal===884)});return'#sheet .chips'}, // oliwa: łyżeczka i łyżka zamiast 100 g
+  palec(){nwDod();portion({...BASE.find(f=>kes(f).r==='pizza')});return'#sheet .kes'},
+  porcje(){nwDod();portion({...BASE.find(f=>f.kcal===884)});return'#sheet .kes'}, // oliwa: łyżeczki zamiast 100 g
   mail(){tab='dieta';cur=today();render();return'#v prz-n'},
   trening(){trSel=null;tab='trening';render();scrollTo(0,0);return'#v .plk'},
   plyty(){tab='trening';render();if(wsorted().some(w=>w.end&&!w.kind))A.histAll({v:'p'});return'#sheet .alb'},

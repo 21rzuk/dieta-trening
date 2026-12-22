@@ -740,7 +740,7 @@ const klZap=x=>{if(x.id&&S.routines[x.id])put('routines',x.id);klRys()};
 const klCofnij=(txt,ids)=>{const st=ids.map(id=>[id,JSON.stringify(S.routines[id])]);return()=>toast(txt,()=>{for(const[id,j]of st){S.routines[id]=JSON.parse(j);put('routines',id)}klI=null;klRys()})}; // wołane przed zmianą, oddaje komunikat z „Cofnij”
 const klNowy=n=>{for(const x of Object.values(S.routines)){const e=x.ex.find(e=>same(e.name,n));if(e)return{name:n,sets:e.sets,reps:e.reps}}return{name:n,sets:3,reps:MAIN.test(n)?'5-8':'8-12'}}; // to samo ćwiczenie w innym planie podpowiada serie i zakres
 const NAZ=['Push','Pull','Nogi','Góra','Dół','Całe ciało'];
-const plNazwa=x=>{const c={g:0,p:0,n:0};for(const e of x.ex){const w=exSl(nz(e.name));if(/nogi/.test(w))c.n++;else if(/plecy|biceps|tyl barku/.test(w))c.p++;else if(/klatka|barki|triceps/.test(w))c.g++}
+const plNazwa=x=>{const c={g:0,p:0,n:0};for(const e of x.ex){const w=exKod(nz(e.name));if(w.includes('N'))c.n++;else if(w.includes('p'))c.p++;else if(w.includes('g'))c.g++}
   const n=c.n&&(c.g||c.p)?'Całe ciało':c.n?'Nogi':c.g&&c.p?'Góra':c.p?'Pull':c.g?'Push':'Trening',Z=Object.values(S.routines).filter(y=>y.id!==x.id).map(y=>y.name);for(const k of['',' B',' C',' D',' E'])if(!Z.some(y=>same(y,n+k)))return n+k;return n};
 const planSh=id=>{const x=S.routines[id];if(!x)return;sheet('Nazwa i dzień',`<input id="rn" data-id="${esc(id)}" value="${esc(x.name)}" maxlength="60" aria-label="Nazwa planu"><div class="chips">${NAZ.map(n=>`<button data-a="plNaz" data-id="${esc(id)}" data-n="${n}" aria-pressed="${x.name===n}">${n}</button>`).join('')}</div><h3 class="fh" style="margin-top:20px">Dzień tygodnia</h3><div class="chips dni">${[1,2,3,4,5,6,0].map(d=>`<button data-a="plDz" data-id="${esc(id)}" data-n="${d}" aria-pressed="${x.d===d}" aria-label="${WDL[d]}">${WD[d]}</button>`).join('')}<button data-a="plDz" data-id="${esc(id)}" data-n="" aria-pressed="${x.d==null}">Bez dnia</button></div><div class="btns" style="margin-top:22px"><button class="btn sec2" data-a="delR" data-id="${esc(id)}">Usuń plan</button><button class="btn" data-a="close">Gotowe</button></div>`)};
 const klOt=t=>{exE=null;exCz='';sheet(t,`<div id="klw"></div>`+exPick('Dodaj','klWpis')+`<div class="btns sbar" id="klg"></div>`);klStan()};
@@ -902,19 +902,20 @@ const prepCh=()=>[['pst',(PST.find(x=>x[0]===pmeth)||[]).slice(1)],['pdt',pmeth=
 const prepUpd=()=>{const e=$('#pch');if(e)e.innerHTML=prepCh()};
 /* wybór ćwiczenia (dodaj, zamień): przy zamianie najpierw to, co na tę samą partię było już robione (cel policzy się z historii), potem podobne z biblioteki,
    dalej reszta historii i biblioteki; po literach zawęża, a słowa jak „biceps”, „ława” czy „RDL” też działają. Numer pierwszego pasującego wiersza to partia */
-const EXW=[[/^(?!uginanie|wioslow).*(lawce|lawk|skosie$)/,'lawa klatka'],[/^(?!odwrotne).*rozpietki|pompki|krzyzow/,'klatka dipy'],[/zolniersk|hantli siedzac|arnold|landmine/,'barki'],[/wznosy/,'barki'],[/face pull|odwrotne/,'tyl barku barki'],[/prostowanie ramion|francusk|poreczach/,'triceps dipy'],[/uginanie (ramion|mlot|hantli|na modl)/,'biceps'],[/wioslow|podciag|sciagan|narciarz/,'plecy grzbiet'],[/martwy|hip thrust/,'nogi posladki tyl uda rdl mc'],[/plank|allahy|unoszenie nog/,'brzuch'],[/przysiad|suwnic|(prostowanie|uginanie) nog/,'nogi uda siady'],[/palce/,'nogi lydki']];
+const EXW=[[/^(?!uginanie|wioslow).*(lawce|lawk|skosie$)/,'lawa klatka','Kg'],[/^(?!odwrotne).*rozpietki|pompki|krzyzow/,'klatka dipy','Kg'],[/zolniersk|hantli siedzac|arnold|landmine/,'barki','Bg'],[/wznosy/,'barki','Bg'],[/face pull|odwrotne/,'tyl barku barki','Bp'],[/prostowanie ramion|francusk|poreczach/,'triceps dipy','Rg'],[/uginanie (ramion|mlot|hantli|na modl)/,'biceps','Rp'],[/wioslow|podciag|sciagan|narciarz/,'plecy grzbiet','Pp'],[/martwy|hip thrust/,'nogi posladki tyl uda rdl mc','N'],[/plank|allahy|unoszenie nog/,'brzuch','Z'],[/przysiad|suwnic|(prostowanie|uginanie) nog/,'nogi uda siady','N'],[/palce/,'nogi lydki','N']];
 const exG=n=>EXW.findIndex(([re])=>re.test(nz(n)));
 let exE=null; // zamieniane ćwiczenie albo null przy dodawaniu
-const exSl=k=>EXW.filter(([re])=>re.test(k)).map(x=>x[1]).join(' '); // słowa, po których ćwiczenie się znajduje, z partią
-const CZ=[['','Wszystkie'],['klatka','Klatka'],['plecy','Plecy'],['nogi','Nogi'],['barki','Barki'],['biceps|triceps','Ręce'],['brzuch','Brzuch']];let exCz=''; // partia wybrana nad listą
-const exList=()=>{const w=active()||{id:'',ex:(klPl()||{ex:[]}).ex},cz=exCz&&new RegExp(exCz),q=nz(($('#xn')||{}).value).trim().split(/\s+/).filter(Boolean),m=new Map,put1=(n,t)=>{const k=nz(n);if(!m.has(k))m.set(k,{n,t})};
+const exW=k=>EXW.filter(([re])=>re.test(k)),exSl=k=>exW(k).map(x=>x[1]).join(' '),exKod=k=>exW(k).map(x=>x[2]).join(''); // słowa do szukania i kod partii: K klatka, P plecy, N nogi, B barki, R ręce, Z brzuch; g i p to pchanie i ciągnięcie
+const CZ=[['','Wszystkie'],['K','Klatka'],['P','Plecy'],['N','Nogi'],['B','Barki'],['R','Ręce'],['Z','Brzuch']];let exCz=''; // partia wybrana nad listą
+const exList=()=>{const w=active()||{id:'',ex:(klPl()||{ex:[]}).ex},cz=exCz,q=nz(($('#xn')||{}).value).trim().split(/\s+/).filter(Boolean),m=new Map,put1=(n,t)=>{const k=nz(n);if(!m.has(k))m.set(k,{n,t})};
   const H=Object.values(S.workouts).filter(x=>x.end&&!x.kind).sort((a,b)=>b.start-a.start).flatMap(x=>x.ex.map(e=>e.name));
   if(exE&&!q.length&&!cz){const al=alts(exE.name),g=exG(exE.name),pod=n=>al.some(a=>same(a,n));H.filter(n=>pod(n)||g>=0&&exG(n)===g).forEach(n=>put1(n,pod(n)?'podobne':'ta sama partia'));al.forEach(n=>put1(n,'podobne'))}
   [...H,...EXLIB].forEach(n=>put1(n));
-  const on=new Set(w.ex.map(e=>nz(e.name))),L=[...m.entries()].filter(([k])=>!on.has(k)&&(!cz||cz.test(exSl(k)))&&q.every(z=>(' '+k.replace(/[()]/g,' ')+' '+exSl(k)).includes(' '+z))).map(x=>x[1]).slice(0,q.length?12:cz?30:16);
+  const on=new Set(w.ex.map(e=>nz(e.name))),L=[...m.entries()].filter(([k])=>!on.has(k)&&(!cz||exKod(k).includes(cz))&&q.every(z=>(' '+k.replace(/[()]/g,' ')+' '+exSl(k)).includes(' '+z))).map(x=>x[1]).slice(0,q.length?12:cz?30:16);
   return L.length?`<div class="card">${L.map(({n,t})=>{const l=lastSets(n,w.id),b=l&&l.reduce((a,x)=>num(x.w)>num(a.w)||num(x.w)===num(a.w)&&num(x.r)>num(a.r)?x:a);return`<button class="row" data-a="${active()?'exQuick':'klPick'}" data-n="${esc(n)}"${exE&&active()?` data-e="${w.ex.indexOf(exE)}"`:''}><div>${esc(n)}${t||b?`<small>${[t,b?'ostatnio '+tg(n,num(b.w),esc(b.r)):''].filter(Boolean).join(' · ')}</small>`:''}</div>${IC.go}</button>`}).join('')}</div>`
     :`<p class="cap" style="padding-left:0">Nie ma go na liście. Wpisz pełną nazwę i stuknij przycisk niżej.</p>`};
 const exCzH=()=>`<div class="czs" id="xcz">${CZ.map(([k,t])=>`<button data-a="exCzS" data-k="${k}" aria-pressed="${exCz===k}">${t}</button>`).join('')}</div>`;
+const exCzU=k=>{exCz=k;const s=$('#xcz'),x=s.scrollLeft;s.outerHTML=exCzH();$('#xcz').scrollLeft=k?x:0};
 const exPick=(b,d)=>`${exCzH()}<input id="xn" placeholder="Szukaj albo wpisz własne" aria-label="Nazwa ćwiczenia" autocomplete="off" autocorrect="off" enterkeyhint="done"><div id="xl" style="margin-top:12px">${exList()}</div><button class="btn wide" style="margin-top:12px" id="xb" hidden data-a="${d}"${exE&&active()?` data-e="${active().ex.indexOf(exE)}"`:''}>${b}</button>`;
 const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Waga dziś','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Dzisiejsza waga jest zapisana. Zmień i zapisz, żeby poprawić.':lw?'Na start ostatnia waga. Stuknij − albo + i zapisz.':'Wpisz wagę albo stuknij + i zapisz.'}</p><button class="btn wide" data-a="saveW">Zapisz wagę</button></div>`;
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
@@ -1155,7 +1156,7 @@ const A={
   setSel(d){moveS(+d.e,+d.s)},
   setAdd(d){const w=active(),e=w.ex[+d.e],l=e.sets[e.sets.length-1];if(e.sets.every(s=>s.done))selS={x:e,s:e.sets.length};e.sets.push({w:l?l.w:'',r:l?l.r:'',done:false});put('workouts',w.id);render();nxShow()},
   setDel(d){const w=active(),e=w.ex[+d.e];e.sets.pop();put('workouts',w.id);render()},
-  exCzS(d){exCz=d.k;const s=$('#xcz'),x=s.scrollLeft;s.outerHTML=exCzH();$('#xcz').scrollLeft=x;$('#xl').innerHTML=exList()},
+  exCzS(d){$('#xn').value='';$('#xb').hidden=true;exCzU(d.k);$('#xl').innerHTML=exList()}, // albo partia, albo szukanie: tekst zawsze szuka w całej liście
   exAdd(){exE=null;exCz='';sheet('Dodaj ćwiczenie',exPick('Dodaj','exSave'))},
   exQuick(d){$('#xn').value=d.n;d.e!=null?A.exSwapSave(d):A.exSave()},
   exNote(d){const w=active(),e=w.ex[+d.e];sheet('Notatka: '+e.name,`<p class="cap" style="padding-left:0">Pokaże się przy tym ćwiczeniu w każdym treningu, np. ustawienie siedziska, chwyt albo wskazówka do techniki.</p><textarea id="exn" aria-label="Notatka" rows="3" maxlength="200" placeholder="np. siedzisko 4, chwyt szeroki">${esc(exNote(e.name))}</textarea><button class="btn wide" style="margin-top:12px" data-a="exNoteSave" data-e="${d.e}">Zapisz</button>`)},
@@ -1428,7 +1429,7 @@ document.addEventListener('input',e=>{
   else if(t.id==='fn'||t.id==='fk')$('#fg').placeholder=$('#fn').value.trim()?regula($('#fn').value,$('#fk').value?num($('#fk').value):null).g:100; // porcja z nazwy: oliwa 10 g, chleb 35 g
   else if(NB[t.id])nbSync(t,t);
   else if(t.id==='pst'||t.id==='pdt')prepUpd();
-  else if(t.id==='xn'){$('#xl').innerHTML=exList();$('#xb').hidden=!t.value.trim()}
+  else if(t.id==='xn'){if(exCz&&t.value.trim())exCzU('');$('#xl').innerHTML=exList();$('#xb').hidden=!t.value.trim()}
   else if(t.dataset.ai!=null){const x=aiRes&&aiRes.items[+t.dataset.ai];if(x){x.g=num(t.value);const el=$('#air'+t.dataset.ai);if(el)el.textContent=avTxt(av(x));aiTot()}}
   else if(t.dataset.f){const w=active();if(w){setVal(w,+t.dataset.e,+t.dataset.s,t.dataset.f,t.value.replace(',','.'),t);persist()}}
 });

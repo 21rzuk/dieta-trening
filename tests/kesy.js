@@ -51,7 +51,7 @@ test(async()=>{const q=await open(),{p}=q;await q.otworz('pizza margherita');con
   await p.locator('.ksd').tap();s=await q.stan(700);ok(s.z===0&&s.c&&!s.d&&s.g==='480','dokładka: nowa pizza na stole, zjedzona zostaje policzona '+js(s));
   await q.palec([[220,60]]);s=await q.stan();ok(s.t==='9 kawałków'&&s.g==='540','kawałek z drugiej pizzy: 540 g '+js(s));await p.locator('.kst').tap();s=await q.stan();ok(s.t==='1 z 8 kawałków'&&s.g==='60'&&!s.c,'kreska oddaje całą pizzę '+js(s));
   await q.dodaj();await p.waitForTimeout(200);const i1=await q.items();ok(i1.length===2&&i1[1].g===60&&Math.round(i1[1].kcal)===150,'zapisane 60 g i 150 kcal');
-  await p.locator('[data-a=editItem]',{hasText:'Pizza margherita'}).last().tap();s=await q.stan();ok(s.t==='1 z 8 kawałków'&&s.z===1&&/zmień porcję/i.test(await p.locator('#sheet h2').innerText()),'poprawianie wpisu zaczyna od tego, co już zjedzone '+js(s));await q.c.close()});
+  await p.locator('[data-a=editItem]',{hasText:'Pizza margherita'}).last().tap();s=await q.stan();ok(s.t==='1 z 8 kawałków'&&s.z===1&&/pizza margherita/i.test(await p.locator('#sheet h2').innerText()),'poprawianie wpisu zaczyna od tego, co już zjedzone '+js(s));await q.c.close()});
 
 test(async()=>{const q=await open(),{p}=q;await q.otworz('łosoś');await p.waitForTimeout(700);const n=await p.locator('#sheet h2').innerText(),g=(await q.stan(0)).g;await q.palec(lin([96,90],[210,90]));let s=await q.stan();const pol=+s.g;ok(pol>20&&pol<+g&&/porcji/.test(s.t),`${n}: od głowy do połowy ${pol} g z ${g} g, „${s.t}”`);
   await q.palec(lin([210,90],[320,90]));s=await q.stan(1200);ok(s.t==='Zostały ości.'&&s.g===g,'do ogona: „Zostały ości.” i cała porcja '+js(s));await p.screenshot({path:path.join(OUT,'kesy-ryba-'+arg+'.png')});
@@ -71,7 +71,7 @@ test(async()=>{const q=await open(),{p}=q;await q.otworz('pizza margherita'); //
   ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.kes')).touchAction)==='none','na rysunku palec nie przewija arkusza');await q.c.close()});
 
 test(async()=>{const it=(id,name,g,kcal)=>({id,meal:0,name,g,kcal:kcal*g/100,p:1,f:1,c:1}),q=await open({},{[D()]:{id:D(),items:[it('a','Pizza margherita',120,250),it('b','Skyr naturalny',150,62),it('c','Skyr naturalny',150,62)]}}),{p}=q;
-  await p.locator('[data-a=editItem]',{hasText:'Skyr naturalny'}).tap();await p.waitForTimeout(500);ok(await p.locator('#sheet .kes').count()===0&&await p.locator('#sheet .uch, #sheet [data-a=gset]').count()>0&&await p.locator('#nn').innerText()==='2','dwie takie same sztuki: arkusz ze sztukami i przyciskami jak dotąd');await q.c.close()});
+  await p.locator('[data-a=editItem]',{hasText:'Skyr naturalny'}).tap();await p.waitForTimeout(500);ok(await p.locator('#sheet .kes').count()===0&&await p.locator('#sheet [data-a=nstep][data-t=g]').count()===2&&await p.locator('#nn').innerText()==='2','dwie takie same sztuki: arkusz z gramami jednej i liczbą sztuk');await q.c.close()});
 
 // żaden napis nie zawija się ani nie wystaje, na wąskim i zwykłym telefonie
 for(const w of[320,375,402])test(async()=>{const q=await open({viewport:{width:w,height:740},reducedMotion:'reduce'}),{p}=q,zle=[];for(const n of['pizza margherita','mleko 2%','ser gouda','orzechy włoskie','jajko']){await q.otworz(n);await p.waitForTimeout(420);

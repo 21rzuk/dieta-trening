@@ -35,14 +35,14 @@ await a.ctx.close()}
 for(const[n,l]of[['6 pełnych dni',T.slice(0,6)],['co drugi dzień połowa jedzenia',[2400,1100,2500,1000,2300,1200,2450,900,2600,1100]],['same śniadania',Array(9).fill(600)]]){const a=await open({},dni(l)),{p}=a;
 ok(!(await a.karta()),n+': bez pytania');
 if(l.length===6){await a.tap('.sum [data-a=setGoal]');await a.wyb('goal','utrz');await a.wyb('sex','M');await a.wyb('age','30');await p.fill('#obw','80');await p.waitForTimeout(100);const t=await a.sheet();
- ok(t.includes('Za mało wpisów, żeby liczyć z nich cel: 6 z 7 pełnych dni. Na początek, od'),n+': ekran celu mówi „za mało wpisów” i liczy ze wzoru');await a.shot('cw-za-malo')}
+ ok(t.includes('Za mało wpisów, żeby liczyć z nich cel: 6 z 7 pełnych dni. Na początek dobrze jest między'),n+': ekran celu mówi „za mało wpisów” i liczy ze wzoru');await a.shot('cw-za-malo')}
 await a.ctx.close()}
 {const a=await open({},dni([1300,1250,1350,1300,1280,1320,1300,1290])),{p}=a;await a.tap('.zpk [data-a=cel][data-g=red]');await a.wyb('sex','M');await a.wyb('age','30');await p.fill('#obw','90');await p.waitForTimeout(100);const t=await a.sheet();
 ok(t.includes('Za mało wpisów')&&+(await p.inputValue('#sk'))>1900,'8 dni po ok. 1300 kcal przy 90 kg: średnia za niska, żeby jej wierzyć, cel ze wzoru ('+await p.inputValue('#sk')+' kcal)');await a.ctx.close()}
 
-// 3. „Bez celu” zamyka pytanie na zawsze, „Ustaw cel” zostaje
+// 3. „Bez celu” zamyka pytanie na zawsze, „Policz cel kalorii” zostaje
 {const a=await open({},dni(T)),{p}=a;await a.tap('.zpk [data-a=propNie]');await p.waitForTimeout(150);ok(!(await a.karta())&&(await a.st()).settings.propNie===1,'„Bez celu”: pytanie znika');
-await p.reload();await p.waitForTimeout(700);ok(!(await a.karta())&&await p.locator('.sum [data-a=setGoal]').count()===1,'po ponownym otwarciu dalej go nie ma, „Ustaw cel” zostaje');await a.ctx.close()}
+await p.reload();await p.waitForTimeout(700);ok(!(await a.karta())&&await p.locator('.sum [data-a=setGoal]').count()===1,'po ponownym otwarciu dalej go nie ma, „Policz cel kalorii” zostaje');await a.ctx.close()}
 {const a=await open({kcal:2200,p:150,f:75,c:230},dni(T)),{p}=a;await a.tap('[data-a=settings]');await a.tap('[data-a=settings][data-s=dieta]');await p.fill('#sk','');await a.tap('[data-a=saveS]');await p.waitForTimeout(200);ok(!(await a.karta()),'kto sam wykasował cel, nie dostaje pytania');await a.ctx.close()}
 for(const[n,x]of[['ciąża w profilu',{prof:{goal:'utrz',sex:'K',by:Y-30,preg:1}}],['poniżej 18 lat w profilu',{prof:{goal:'red',by:Y-16}}]]){const a=await open(x,dni(T));ok(!(await a.karta()),n+': bez pytania o cel');await a.ctx.close()}
 {const a=await open({},dni(T,{stol:1}));ok(!(await a.karta()),'dni ze „Stołu” są szacowane, więc się nie liczą');await a.ctx.close()}

@@ -7,10 +7,10 @@
    - Strong, trzy odmiany: przecinki i goły „Weight” bez jednostki (trzeba zapytać), „Weight Unit” w wierszu albo średniki, cudzysłowy i „Weight (kg)” (od 6.2.4);
      Set Order: liczba, W rozgrzewka, D drop set, F do upadku, „Rest Timer” to przerwa, nie seria
    - FitNotes (Android): Date,Exercise,Category,Weight (kgs)|(lbs),Reps,Distance,Distance Unit,Time[,Comment]; bez godziny, nazwy treningu i rozgrzewek */
-import {nz,num,pl,r,shift} from './util.js?v=1.32.0';
-import {EXLIB} from './trening.js?v=1.32.0';
-import {ktore} from './plan-zdanie.js?v=1.32.0';
-import {zAng} from './cwiczenia-en.js?v=1.32.0';
+import {nz,num,pl,r,shift} from './util.js?v=1.33.0';
+import {EXLIB} from './trening.js?v=1.33.0';
+import {ktore} from './plan-zdanie.js?v=1.33.0';
+import {zAng,zPl} from './cwiczenia-en.js?v=1.33.0';
 
 export class ZlyPlik extends Error{}
 const zle=t=>{throw new ZlyPlik(t)};
@@ -71,7 +71,7 @@ const KOL=Object.fromEntries(`data:start time|date|workout date|start|data
   dy:distance
   dj:distance unit
   kat:category`.split('\n').map(x=>x.trim().split(':')).map(([k,v])=>[k,v.split('|')]));
-const LB=.45359237,CARDIO=[[/\b(run|running|jog|jogging|sprint|treadmill|bieg\w*|bieznia)\b/,'Bieganie'],[/\b(cycling|bike|biking|spinning|rower\w*)\b/,'Rower'],[/\b(swim|swimming|plywanie|basen)\b/,'Basen'],[/\b(walk|walking|hike|hiking|spacer|marsz)\b/,'Spacer'],[/\b(elliptical|row|rowing|rower|stair\w*|step mill|jump rope|jumping rope|skipping|hiit|aerobics|boxing|climbing|skiing|ski\w*|orbitrek|cardio)\b/,'Inne cardio']];
+const LB=.45359237,CARDIO=[[/\b(run|running|jog|jogging|sprint|sprinty|treadmill|bieg\w*|bieznia)\b/,'Bieganie'],[/\b(cycling|bike|biking|spinning|rower\w*)\b/,'Rower'],[/\b(swim|swimming|plywanie|basen)\b/,'Basen'],[/\b(walk|walking|hike|hiking|spacer|marsz)\b/,'Spacer'],[/\b(elliptical|row|rowing|rower|stair\w*|step mill|jump rope|jumping rope|skipping|hiit|aerobics|boxing|climbing|skiing|ski\w*|orbitrek|cardio|aerobik|boks|skakanka|wioslarz|trekking|schodowa|nartach|lyzwach)\b/,'Inne cardio']];
 export const cardioZ=n=>{const s=klucz(n);if(/farmer|lunge|carry/.test(s))return'';for(const[re,x]of CARDIO)if(re.test(s))return x;return''};
 /* czytaj(ArrayBuffer albo tekst) = {src, W:[{t,k,h,kon,tr,raw,w,lb,r,sek,m}], jed: czy plik mówi, w czym są ciężary, rozg, pom}. Błąd: ZlyPlik z tekstem dla człowieka. */
 export function czytaj(we){const t=typeof we==='string'?we.replace(/^\ufeff/,''):tekst(we);if(!t.trim())zle('Ten plik jest pusty.');
@@ -92,13 +92,13 @@ export function czytaj(we){const t=typeof we==='string'?we.replace(/^\ufeff/,'')
   if(!W.length)zle(o.pom&&!daty?'Nie umiem odczytać dat w tym pliku. Przełącz tamtą aplikację na angielski i zrób eksport jeszcze raz.':'W tym pliku nie ma ani jednej serii.');return o}
 
 /* ---------- nazwy ---------- */
-const bezW=s=>klucz(s).replace(/\b(weighted|bodyweight|body weight)\b/g,'').replace(/\s+/g,' ').trim(); // „Pull Up” i „Pull Up (Weighted)” to jedno ćwiczenie: w Szlifie kg to dociążenie
+const bezW=s=>klucz(s).replace(/\b(weighted|bodyweight|body weight|z obciazeniem|bez obciazenia)\b/g,'').replace(/\s+/g,' ').trim(); // „Pull Up” i „Pull Up (Weighted)” to jedno ćwiczenie: w Szlifie kg to dociążenie
 /* Lista ćwiczeń z pliku, od najczęstszego: {raw, n, sure, alt, ile: treningów, kol: z czym by się skleiło, wlasna: nazwa z pliku}. zap: {nz(raw): nazwa} z poprzedniego wczytania, znane: nazwy z dziennika i planów */
 export function nazwy(P,zap={},znane=[]){const M=new Map,Z=new Map([...znane,...EXLIB].map(n=>[nz(n).trim(),n]));
   for(const x of P.W){if(!x.r&&cardioZ(x.raw))continue;let e=M.get(x.raw);if(!e)M.set(x.raw,e={raw:x.raw,dni:new Set});e.dni.add(x.k)}
   const L=[...M.values()].map(e=>({raw:e.raw,ile:e.dni.size})).sort((a,b)=>b.ile-a.ile||(a.raw<b.raw?-1:1)),uz=new Map;
-  for(const e of L){const z=zap[nz(e.raw)],w=Z.get(nz(e.raw).trim());let o=z?{n:z,sure:true,alt:[]}:w?{n:w,sure:true,alt:[]}:zAng(e.raw);
-    if(!o&&/[ąćęłńóśźż]|\b(na|ze?|do|sztang\w*|hantl\w*|lawk\w*|przysiad\w*|wyciag\w*|drazk\w*)\b/i.test(e.raw))o=ktore(nz(e.raw)); // nazwa wpisana po polsku
+  for(const e of L){const z=zap[nz(e.raw)],w=Z.get(nz(e.raw).trim());let o=z?{n:z,sure:true,alt:[]}:w?{n:w,sure:true,alt:[]}:zAng(e.raw);const h=o?null:zPl(e.raw);if(h)o=h; // polska nazwa z Hevy
+    if(!o&&/[ąćęłńóśźż]|\b(na|ze?|do|sztang\w*|hantl\w*|lawk\w*|przysiad\w*|wyciag\w*|drazk\w*)\b/i.test(e.raw)&&h!==false){o=ktore(nz(e.raw));if(o)o={...o,sure:false}} // nazwa wpisana po polsku: ktore() zgaduje z luźnego zdania, więc tu tylko pyta
     if(!o)o={n:e.raw,sure:true,alt:[],wlasna:1};
     const k=nz(o.n),b=uz.get(k);if(b&&!z&&bezW(b)!==bezW(e.raw))o={n:e.raw,sure:false,alt:[o.n],kol:b,wlasna:1};else if(!b)uz.set(k,e.raw); // dwa różne ćwiczenia z pliku nie sklejają się same: inne ciężary popsułyby cel
     Object.assign(e,o)}

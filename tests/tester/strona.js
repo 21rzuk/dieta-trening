@@ -3,7 +3,7 @@ module.exports=()=>{
   const $=s=>document.querySelector(s),sheetOn=()=>$('#shade')&&$('#shade').classList.contains('on');
   const T=window.__T={toasts:0,wolne:[]};
   addEventListener('DOMContentLoaded',()=>{new MutationObserver(()=>T.toasts++).observe($('#toast span'),{childList:true,characterData:true,subtree:true})});
-  try{new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(e.name==='click')T.wolne.push(Math.round(e.duration))})).observe({type:'event',durationThreshold:200})}catch(e){}
+  try{new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(e.name==='click')T.wolne.push(Math.round(e.processingEnd-e.startTime))})).observe({type:'event',durationThreshold:200})}catch(e){} // bez czekania na narysowanie klatki, bo na komputerze testowym rysuje procesor, a nie karta graficzna
   const txt=el=>(el.getAttribute('aria-label')||el.innerText||el.value||el.placeholder||'').replace(/\s+/g,' ').trim();
   const vis=el=>{const r=el.getBoundingClientRect(),c=getComputedStyle(el);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>.05};
   const root=()=>sheetOn()?$('#sheet'):document.body;

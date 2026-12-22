@@ -31,12 +31,12 @@ export function poprawki(k,m){if(!po||po.k!==k||po.m!==m)return'';lp=[];
   const w=day(k).items,it=w.filter(i=>po.ids.includes(i.id));if(!it.length||!po.ids.includes(w[w.length-1].id)){po=null;return''}
   const N=[...new Set(it.map(i=>i.name))],z=po.z;
   if(z){const g=it.filter(i=>i.name===z),H=zamiast(m,k,it,z),jest=new Set([...N,...H.map(i=>i.name)]);if(!g.length){po=null;return''}
-    if(N.length>1)lp.push({t:'Bez: '+short(z),z,na:null});lp.push(...H.map(i=>({t:short(i.name),z,na:i})),...foodAlts(g[0]).filter(f=>!jest.has(f.name)).slice(0,Math.max(2,5-H.length)).map(f=>({t:short(f.name),z,na:f})))}
-  else lp=[...zmiany(m,k,it).map(x=>({...x,t:!x.na?'Bez: '+short(x.z):x.z?short(x.z)+' → '+short(x.na.name):'+ '+short(x.na.name)})),...N.map(n=>({t:short(n),wyb:n}))];
-  return`<div class="chips tpz" role="group" aria-label="${z?'Zamiast: '+esc(short(z)):'Coś inaczej?'}"><span>${z?esc(short(z))+' →':'Inaczej?'}</span>${lp.map((x,j)=>`<button data-a="pop" data-j="${j}"${x.wyb?' class="sk"':''}>${esc(x.t)}</button>`).join('')}</div>`}
+    if(N.length>1)lp.push({t:'Without: '+short(z),z,na:null});lp.push(...H.map(i=>({t:short(i.name),z,na:i})),...foodAlts(g[0]).filter(f=>!jest.has(f.name)).slice(0,Math.max(2,5-H.length)).map(f=>({t:short(f.name),z,na:f})))}
+  else lp=[...zmiany(m,k,it).map(x=>({...x,t:!x.na?'Without: '+short(x.z):x.z?short(x.z)+' → '+short(x.na.name):'+ '+short(x.na.name)})),...N.map(n=>({t:short(n),wyb:n}))];
+  return`<div class="chips tpz" role="group" aria-label="${z?'Instead of: '+esc(short(z)):'Something different?'}"><span>${z?esc(short(z))+' →':'Different?'}</span>${lp.map((x,j)=>`<button data-a="pop" data-j="${j}"${x.wyb?' class="sk"':''}>${esc(x.t)}</button>`).join('')}</div>`}
 export function popraw(d){const x=lp[+d.j];if(!x||!po)return;if(x.wyb){po.z=x.wyb;U.render();return U.gone()}
   const p=po,k=p.k,dd=day(k,1),old=dd.items.slice(),G=old.filter(i=>p.ids.includes(i.id)&&i.name===x.z),n=x.na; // rzecz z historii ma swoją porcję, zamiennik z tej samej grupy bierze gramy poprzedniej
   const ile=G.length||1,nowe=n?(n.id?[{...n,id:uid(),meal:p.m}]:Array.from({length:ile},(_,j)=>{const g=G[j].g||100;return{id:uid(),meal:p.m,name:n.name,g,kcal:n.kcal*g/100,p:n.p*g/100,f:n.f*g/100,c:n.c*g/100}})):[];
   const ix=G.length?old.indexOf(G[0]):old.length;dd.items=old.filter(i=>!G.includes(i));dd.items.splice(ix,0,...nowe);po=null;U.put('days',k);U.render();U.gone();
-  U.toast(!n?'Zdjęte: '+short(x.z):x.z?short(x.z)+' → '+short(n.name):'Added: '+short(n.name),()=>{const dod=dd.items.filter(i=>!old.includes(i)&&!nowe.includes(i));dd.items=[...old,...dod];po={...p,z:null};U.put('days',k);U.render()})}
+  U.toast(!n?'Removed: '+short(x.z):x.z?short(x.z)+' → '+short(n.name):'Added: '+short(n.name),()=>{const dod=dd.items.filter(i=>!old.includes(i)&&!nowe.includes(i));dd.items=[...old,...dod];po={...p,z:null};U.put('days',k);U.render()})}
 export function kartaInit(u){U=u}

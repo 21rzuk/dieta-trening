@@ -1,9 +1,19 @@
 {
  "teksty": {
+  "{0} · {1} kcal": "{0} · {1} kcal",
+  "Bez:": "Without:",
+  "Zamiast:": "Instead of:",
+  "Coś inaczej?": "Something different?",
+  "Inaczej?": "Different?",
+  "Zdjęte:": "Removed:",
+  "g ·": "g ·",
+  "{0}{1}B {2} · T {3} · W {4}": "{0}{1}P {2} · F {3} · C {4}",
+  "kcal · makro orientacyjne": "kcal · estimated macros",
+  "Dodaj od razu {0}": "Add {0} now",
+  "Podaj kalorie": "Enter calories",
   "kcal na 100 g": "kcal per 100 g",
   "{0}~g · {1} kcal": "{0}~g · {1} kcal",
   "Cały dzień": "Whole day",
-  "{0}: propozycje, przesuń w bok": "{0}: suggestions, swipe sideways",
   "Seria {0} z {1}": "Set {0} of {1}",
   "Trening pod kciukiem": "Workout under your thumb",
   "Trening › pasek na dole": "Workout › bar at the bottom",
@@ -1958,9 +1968,10 @@
   "McDonald's"
  ],
  "kod": [
+  "class=\"sk\"",
+  "kk",
+  "#kk",
   "data-z=\"lod\"",
-  ".tpk",
-  "tpk",
   ".pis",
   "INPUT",
   ".dk",

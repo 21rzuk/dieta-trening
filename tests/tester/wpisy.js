@@ -2,8 +2,8 @@
 // Nowe pole działa bez dopisywania (liczba dostaje 100, tekst „test”), ale nie otworzy wtedy tego, co zależy od treści. Pola bez wpisu wypisuje koniec przebiegu.
 const path=require('path'),plik=(name,mimeType,t)=>({name,mimeType,buffer:Buffer.from(t)});
 module.exports={
-  '#q':['ser','jajko, banan, skyr i ryż','pizza','wigilia','zzzz'],
-  '#fn':['Domowe leczo'],'#fk':['100'],
+  '#q':['ser','jajko, banan, skyr i ryż','pizza','pizza 700 kcal','wigilia','zzzz'],
+  '#fn':['Domowe leczo'],'#fk':['100'],'#etn':['Domowe leczo'],
   '#zpt':['push: ława 4x6, OHP 3x8, rozpiętki 3x12'],
   '#prt':['SerekWiejski200g C 1 x2,99 2,99C\nJogNaturalny400g C 2 x3,49 6,98C\nBanany luz C 0,850 x5,99 5,09C\nZorblax Kwiku 90g B 1 x4,00 4,00B'],
   '#wt':['81,4','120'],

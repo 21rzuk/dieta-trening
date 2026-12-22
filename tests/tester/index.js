@@ -63,7 +63,7 @@ async function klikaj(o,nr){
     else{await tel.dotknij(p,cel.x,cel.y);kroki.push(opis)}
     let po=await p.evaluate(()=>[__T.odcisk(),__T.toast()]);
     if(po[0]===przed[0]&&!c.on&&c.tag==='BUTTON'&&!c.uchwyt&&!BEZ_ZMIAN.has(c.a)){await tel.krok(p,500);po=await p.evaluate(()=>[__T.odcisk(),__T.toast()]);
-      if(po[0]===przed[0]&&!p.bledy.length){const c2=await p.evaluate(()=>{const e=__T.ruszona;if(!e||!e.isConnected)return null;const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]});if(c2)await tel.dotknij(p,...c2,400);po=await p.evaluate(()=>[__T.odcisk(),__T.toast()])} // druga próba: człowiek też stuka jeszcze raz
+      if(po[0]===przed[0]&&!p.bledy.length){przed[0]=await p.evaluate(()=>__T.bezKursora());const c2=await p.evaluate(()=>{const e=__T.ruszona;if(!e||!e.isConnected)return null;const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]});if(c2)await tel.dotknij(p,...c2,400);po=await p.evaluate(()=>[__T.odcisk(),__T.toast()])} // druga próba: człowiek też stuka jeszcze raz
       if(po[0]===przed[0]&&!p.bledy.length&&kroki[kroki.length-2]!==opis&&!await p.evaluate(()=>__T.naGranicy()))await zglos(p,o,'martwe',ekran,c.sig,`„${c.txt}”`,kroki)}
     for(const e of p.bledy.splice(0))await zglos(p,o,'wyjatek',ekran,c.sig,e,kroki);
     const teraz=await p.evaluate(()=>[__T.ekran(),__T.zlyTekst(),window.__xss,__T.wolne.splice(0),document.documentElement.scrollWidth-innerWidth]);
@@ -88,8 +88,8 @@ async function klikaj(o,nr){
 async function przejdz(p,droga,m){m.slad=[];for(const krok of droga){m.slad.push(await p.evaluate(()=>__T.ekran())+': '+krok);const[s0,v]=Array.isArray(krok)?krok:[krok],s=s0.replace(/^\?/,''),wez=()=>p.evaluate(s=>{const e=__T.wez(s);if(!e)return null;const r=e.getBoundingClientRect(),widac=r.top>=0&&r.bottom<=innerHeight;return{...__T.cel(),widac,ma:document.activeElement===e,pole:/INPUT|TEXTAREA/.test(e.tagName)}},s);
     let c=await wez();if(!c&&s!==s0)continue;if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania==='klawiatura'){await gotowe(p);c=await wez()}if(/^komunikat/.test(c.zaslania)){m.czekanie=1;await tel.krok(p,6500);c=await wez()}if(c.zaslania)throw new Error(`${s} zasłania ${c.zaslania}`);if(!c.widac)m.przewiniecia++;
     if(typeof v==='number'){await p.evaluate(dx=>__T.ciag('',dx),v*12+Math.sign(v)*7);m.ruchy++;await tel.krok(p,400);continue}
-    if(v===undefined){await tel.dotknij(p,c.x,c.y,340);m.ruchy++;continue}
-    if(!c.ma){await tel.dotknij(p,c.x,c.y,340);m.ruchy++;if(!await p.evaluate(()=>document.activeElement===__T.ruszona))throw new Error(`${s} nie dostaje kursora`)}
+    if(v===undefined){await tel.dotknij(p,c.x,c.y,640);m.ruchy++;continue}
+    if(!c.ma){await tel.dotknij(p,c.x,c.y,640);m.ruchy++;if(!await p.evaluate(()=>document.activeElement===__T.ruszona))throw new Error(`${s} nie dostaje kursora`)}
     await p.evaluate(()=>__T.ruszona.select());await p.keyboard.type(v);m.znaki+=v.length;await tel.krok(p,1200)}}
 async function naCzas(E,O){const ktore=arg('zadanie','').split(',').filter(Boolean);return Promise.all(zadania(dzien(NOW)).filter(t=>!ktore.length||ktore.includes(t.id)).map(async t=>{const o=O.find(x=>x.id===t.osoba),proby=[];
   const D=t.drogi.map(droga=>rob(async()=>{const p=await tel.otworz(o),m={ruchy:0,znaki:0,przewiniecia:0};let ok=false,e='';try{await przejdz(p,t.przygotuj||[],{});const gotowe=async()=>t.cel(await tel.czytaj(p),p);ok=await gotowe();if(!ok){await przejdz(p,droga,m);ok=await gotowe();if(!ok)e='droga działa, ale w zapisie nie ma tego, co trzeba'}}catch(x){e=x.message.split('\n')[0]}if(!ok&&ktore.length){fs.writeFileSync(path.join(OUT,t.id+'.jpg'),await p.screenshot({type:'jpeg',quality:70}));console.log(`${t.id}: ${e}. Ślad: ${(m.slad||[]).join(' → ')}. Zrzut: ${path.join(OUT,t.id+'.jpg')}`)}await tel.zamknij(p);return{ok,e,...m,razem:m.ruchy+m.znaki}}));

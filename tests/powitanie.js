@@ -113,7 +113,7 @@ await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);
 ok(await p.locator('#sheet [data-a=ai]').count()===0&&await p.locator('#sheet [data-a=skan]').count()===1,'Dodaj: tylko „Skanuj kod lub paragon”, bez „Zdjęcie lub opis”');
 await shot('64-dodaj-bez-ai');await tap('#sheet [data-a=close]');
 await tap('[data-a=settings]');await p.waitForTimeout(150);
-const m=await sheet();ok(['Dieta','Trening','Dane','O aplikacji'].every(x=>m.includes(x))&&await p.locator('#sheet [data-a=settings][data-s]').count()===4,'Ustawienia: cztery sekcje');
+const m=await sheet();ok(['Dieta','Dane','O aplikacji'].every(x=>m.includes(x))&&await p.locator('#sheet [data-a=settings][data-s]').count()===3,'Ustawienia: trzy sekcje, bez Treningu');
 ok(m.includes('Bez celu kalorii'),'menu Ustawień: Dieta bez celu kalorii');
 await shot('65-ustawienia');
 await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);

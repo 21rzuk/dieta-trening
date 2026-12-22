@@ -67,7 +67,7 @@ function zleDane(s){const out=[],zla=v=>typeof v==='number'&&(!isFinite(v)||v<0)
   return out}
 
 // Stuknięcia, po których nic nie musi się zmienić
-const BEZ_ZMIAN=new Set(['today','upCheckNow','','setSel','gset','upNow']);
+const BEZ_ZMIAN=new Set(['today','upCheckNow','','setSel','pmul','upNow']);
 const NIE_RUSZAJ=new Set(['wipe','upNow','upCheckNow']); // „Usuń wszystkie dane” i aktualizację sprawdzają osobne testy
 
 const gotowe=async p=>{if(await p.evaluate(()=>{const a=document.activeElement;if(!a||a===document.body)return 0;a.blur();return 1}))await p.waitForTimeout(60)}; // „Gotowe” na klawiaturze

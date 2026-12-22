@@ -29,7 +29,7 @@ await p.locator('[data-a=wSame]').tap();await wait();ok((await dzis()).weight===
 await pull(p.locator('pas-n[data-k=min]'),K(3));await p.locator('[data-a=cQuick]').tap();await wait();ok(Object.values((await st()).workouts).some(w=>w.kind&&w.date===D(0)&&w.min===60),'basen: 45 → 60 min palcem i zapis');
 // gramy na liście dnia
 await p.locator('[data-a=copyDay]').tap();await wait();const it=async n=>(await dzis()).items.find(i=>i.name.startsWith(n)),chip=n=>p.locator('#v .row.it',{hasText:n}).locator('pas-n').first();
-await pull(chip('Pierś'),K(3),0,'3-gramy');let x=await it('Pierś');ok(x.g===180&&Math.abs(x.kcal-198)<.1&&Math.abs(x.p-41.4)<.1,'kurczak 150 → 180 g, kalorie i białko przeliczone');ok((await toast()).includes('180 g'),'komunikat z Cofnij');
+await pull(chip('Pierś'),K(2),0,'3-gramy');let x=await it('Pierś');ok(x.g===200&&Math.abs(x.kcal-220)<.1&&Math.abs(x.p-46)<.1,'kurczak 150 → 200 g dwoma skokami, kalorie i białko przeliczone');ok((await toast()).includes('200 g'),'komunikat z Cofnij');
 await undo();x=await it('Pierś');ok(x.g===150&&Math.abs(x.kcal-165)<.1,'Cofnij: 150 g');await pull(chip('Migdały'),K(-1));ok((await it('Migdały')).g===25,'migdały 30 → 25 g: mniejszy krok przy małych porcjach');
 const sy=await p.evaluate(()=>scrollY);await pull(chip('Brokuł'),2,-120);ok((await it('Brokuł')).g===150&&await p.evaluate(()=>scrollY)>sy,'palec w górę na liczbie przewija ekran, gramy bez zmian');
 await chip('Twaróg').tap();await wait();ok(await p.evaluate(()=>document.activeElement.id==='g'&&document.activeElement.selectionEnd===3),'stuknięcie w gramy: od razu klawiatura');await p.locator('#sheet .top [data-a=close]').tap();
@@ -39,15 +39,15 @@ const q=p.locator('#q'),pisz=async t=>{await q.fill(t);await wait(200)},meal=asy
 await p.locator('[data-a=add][data-m="2"]').tap();await wait();await q.tap();await p.waitForFunction(()=>/Wczytuję/.test(document.querySelector('#fl').textContent)===false);await wait(600);
 await pisz('dwa jajka, chleb z masłem i banan');await shot('4-zdanie');ok(await p.locator('#zdl pas-n').count()===4&&/Dodaj 4 produkty/i.test(await fl()),'zdanie z podglądu: 4 produkty i jedno „Dodaj”');
 await p.locator('#zdl [data-a=zdDel]').first().tap();await wait();ok(await p.locator('#zdl pas-n').count()===3,'krzyżyk usuwa jedną pozycję');
-await pisz('kurczak 180 ryż 100 brokuły 150');await pull(p.locator('#zdl pas-n').nth(1),K(2));ok((await p.locator('#zdl pas-n b').allInnerTexts()).join()==='180,120,150','gramy w zdaniu można poprawić palcem');
-await p.locator('[data-a=zdAdd]').tap();await wait();const m2=await meal(2);ok(m2.length===3&&m2.join().includes('180')&&m2.join().includes('120')&&!await p.locator('#shade.on').count(),'„Dodaj” zapisuje wszystko naraz: '+m2.join(', '));await undo();ok((await meal(2)).length===0,'Cofnij usuwa cały posiłek');
+await pisz('kurczak 180 ryż 100 brokuły 150');await pull(p.locator('#zdl pas-n').nth(1),K(2));ok((await p.locator('#zdl pas-n b').allInnerTexts()).join()==='180,150,150','gramy w zdaniu można poprawić palcem');
+await p.locator('[data-a=zdAdd]').tap();await wait();const m2=await meal(2);ok(m2.length===3&&m2.join().includes('180')&&m2.filter(x=>String(x).includes('150')).length===2&&!await p.locator('#shade.on').count(),'„Dodaj” zapisuje wszystko naraz: '+m2.join(', '));await undo();ok((await meal(2)).length===0,'Cofnij usuwa cały posiłek');
 await p.locator('[data-a=add][data-m="2"]').tap();await q.tap();for(const t of['ser żółty','sos do spaghetti','pizza cztery sery','kurczak z ryżem','serek wejski']){await pisz(t);ok(!await p.locator('#zdl').count()&&await p.locator('#fl [data-a=pick]').count()>0,`„${t}”: zwykłe wyniki szukania`)}
 await pisz('serek wejski');ok((await fl()).includes('Podobne nazwy'),'literówka: podpowiedzi podobnych nazw zostają');
 await pisz('jabłko i banan');ok(await p.locator('#zdl pas-n').count()===2&&(!await p.locator('#fl .fh').count()||(await fl()).toLowerCase().includes('albo jeden produkt')),'„jabłko i banan”: posiłek, a pod nim produkty o takiej nazwie');await shot('5-zdanie-i-wyniki');await p.locator('#sheet .top [data-a=close]').tap();
 // „+” przy każdym wyniku
 await p.locator('[data-a=add][data-m="2"]').tap();await q.tap();await pisz('jabł');await p.locator('#fl [data-a=quick]').first().tap();await wait();
 ok(await q.inputValue()===''&&(await p.locator('#fl .fh').first().textContent())==='Dodane'&&(await meal(2)).length===1,'„+” przy wyniku: produkt dodany, pole wolne na następny, lista „Dodane” na górze');const g0=(await dzis()).items.find(i=>i.meal===2).g;
-await pull(p.locator('#fl pas-n').first(),K(2));ok((await dzis()).items.find(i=>i.meal===2).g===Math.floor(g0/10)*10+20,'gramy dodanego produktu palcem bez wychodzenia z arkusza');await shot('6-dodane');
+await pull(p.locator('#fl pas-n').first(),K(2));const kr=[100,50,25,10,5,2,1].find(x=>x<=g0/4);ok((await dzis()).items.find(i=>i.meal===2).g===Math.floor(g0/kr)*kr+2*kr,'gramy dodanego produktu palcem bez wychodzenia z arkusza');await shot('6-dodane');
 const n0=(await meal(2)).length;await p.locator('#fl [data-a=quick]').first().tap();await wait();ok((await meal(2)).length===n0+1&&await p.locator('#fl .row.qa pas-n').count()>=2,'„+” na liście ostatnio jedzonych: w tym miejscu gramy do poprawienia');
 await p.locator('#sheet .top [data-a=close]').tap();
 // koło kg i powtórzeń (w pionie) i pas (w bok) nie wchodzą sobie w drogę
@@ -67,7 +67,7 @@ const s0=await Y(),d0=JSON.stringify(await dz2());await pull2(g2('Migdały'),4,-
 ok(s1-s0>110&&s2>s1+20&&JSON.stringify(await dz2())===d0,`iPhone: palec w górę na gramach przewija listę (${Math.round(s1-s0)} px i jeszcze ${Math.round(s2-s1)} px rozpędu), gramy bez zmian`);
 ok(await g2('Migdały').evaluate(e=>!e.querySelector('input').stary),'iPhone: po geście pod liczbą leży świeży przełącznik, więc następne stuknięcie nie przepada');
 await p2.evaluate(()=>new Promise(r=>{let y=-1;const f=()=>{if(scrollY===y)return r();y=scrollY;setTimeout(f,100)};f()}));await g2('Banan').evaluate(e=>e.scrollIntoView({block:'center'}));await p2.waitForTimeout(100);const s3=await Y(); // najpierw koniec rozpędu z poprzedniego gestu, trwa do 2,5 s
-await pull2(g2('Banan'),K(2),6);await p2.waitForTimeout(150);ok((await dz2()).items[1].g===140&&Math.abs(await Y()-s3)<5,`iPhone: palec w bok dalej zmienia gramy (${(await dz2()).items[1].g}), strona stoi (${s3}, ${await Y()})`);
+await pull2(g2('Banan'),K(2),6);await p2.waitForTimeout(150);ok((await dz2()).items[1].g===150&&Math.abs(await Y()-s3)<5,`iPhone: palec w bok dalej zmienia gramy (${(await dz2()).items[1].g}), strona stoi (${s3}, ${await Y()})`);
 await p2.locator('[data-a=add][data-m="3"]').tap();for(let i=0;i<4;i++){const q=p2.locator('#fl [data-a=quick]').nth(1);await q.evaluate(e=>e.scrollIntoView({block:'center'}));await q.tap({force:true});await p2.waitForTimeout(80)} // na „+” leży przełącznik z drgnięciem, stuknięcie oddaje przyciskowi
 const s4=await Y();await pull2(p2.locator('#fl .row.qa pas-n').last(),0,-120);await p2.waitForTimeout(500);ok(await SY()>80&&await Y()===s4,'iPhone: w arkuszu palec na gramach przewija arkusz, nie stronę pod nim');
 // zajęty telefon oddaje czasem sam początek i koniec dotyku, bez ruchów pośrodku, a przełącznik i tak wysyła kliknięcie: to dalej przewinięcie

@@ -1830,7 +1830,11 @@
   "Zgadnięte, ale podobne rzeczy bardzo się różnią. Sprawdź kalorie.": "A guess, but similar foods vary a lot. Check the calories.",
   "Podaj nazwę": "Enter a name",
   "Podaj kalorie na 100 g": "Enter calories per 100 g",
-  "Popraw ten produkt": "Edit this food"
+  "Popraw ten produkt": "Edit this food",
+  "{0} mojej porcji, {1} g": "{0} of my portion, {1} g",
+  "Moja porcja: {0} g": "My portion: {0} g",
+  "Zwykła porcja: {0} g": "Usual portion: {0} g",
+  "data-t=\"g\" data-l=\"Gramy\" data-u=\"g\"": "data-t=\"g\" data-l=\"Grams\" data-u=\"g\""
  },
  "bez": [
   "Good Lood",
@@ -2931,7 +2935,9 @@
   "#wlp",
   "#wlb",
   "#wlr",
-  "etn"
+  "etn",
+  "{0} × {1} g",
+  "[data-a=pmul]"
  ],
  "porcje": {
   "szklanka": "cup",

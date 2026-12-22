@@ -307,6 +307,9 @@ details.cap summary{padding:12px 0;margin:-12px 0}
 .doc a{color:var(--ink);font-weight:600}
 /* liczby bez klawiatury (1.21.0): duża liczba z − i +, suwaki przy liczeniu celu, wiersze kcal i makro, waga dziś */
 .nb{display:flex;align-items:center;justify-content:space-between;gap:8px}
+/* ½ · 1 · 1½ · 2 mojej porcji po bokach liczby */
+.zpo{gap:6px}.zpo .nbv{min-width:104px}.nb.zpo .ib{font:400 20px/1 Anton,"Barlow Condensed",sans-serif;color:var(--ink)}.zpo .ib[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:350px){.zpo{gap:4px}.zpo .nbv{min-width:92px}.zpo .nbv input{font-size:34px}.nb.zpo .ib{width:40px;height:44px;border-radius:20px}}
 .nb .ib{border:2px solid var(--edge);border-radius:50%;width:44px;height:44px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .nbv{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center}
 .nbv input{width:var(--w,3.4ch);min-height:0;padding:0 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;text-align:right;font:400 40px/1.15 Anton,"Barlow Condensed",sans-serif;letter-spacing:.01em}

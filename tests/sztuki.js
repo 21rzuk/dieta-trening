@@ -88,7 +88,7 @@ const eg=await jaj(),g1=eg[0].g,er=sec(2).locator('[data-a=editItem]',{hasText:'
 ok(eg.length===3&&await er.count()===1&&(await er.innerText()).replace(/\u00a0/g,' ').includes('3 × '+g1+' g')&&await sec(2).locator('.stk i').count()===2,'Kolacja: trzy razy „+”, jeden wiersz „3 ×”');
 await er.click();await p.waitForSelector('#nn');await tap('#sheet [data-a=delItem]');await p.waitForTimeout(350);
 await tap('[data-a=add][data-m="2"]');await p.fill('#q','jajko');await p.waitForTimeout(400);await p.locator('#fl [data-a=pick]',{hasText:'Jajko'}).first().click();await p.waitForSelector('#sheet .kes');await p.waitForTimeout(500);
-ok(!await p.locator('#sheet .szt,#sheet .uch').count()&&(await txt('#gl')).toLowerCase()==='ilość w gramach','nowy produkt: rysunek bez przycisków ze sztukami, „Ilość w gramach”');
+ok(!await p.locator('#sheet .szt,#sheet .uch').count()&&/^(moja|zwykła) porcja: \d+\sg$/i.test(await txt('#gl')),'nowy produkt: rysunek bez przycisków ze sztukami, porcja w gramach');
 const jj=await p.locator('.kes p svg').boundingBox(),kes=async()=>(await p.locator('.kes>div').innerText()).replace(/\s+/g,' ').toLowerCase();for(const x of[78,134,190]){await p.touchscreen.tap(jj.x+x/360*jj.width,jj.y+52/176*jj.height);await p.waitForTimeout(150)}await p.waitForTimeout(700);
 ok(await kes()===`3 jajka ${Math.round(1.43*3*g1)} kcal`&&Number(await p.inputValue('#g'))===3*g1,'trzy stuknięcia w trzy jajka: „'+await kes()+'”, '+await p.inputValue('#g')+' g');await shot('53a-jajka');
 await tap('[data-a=savePortion]');await p.waitForTimeout(400);await zam();const je=await jaj();ok(je.length===1&&je[0].g===3*g1,'jeden wpis: '+3*g1+' g');

@@ -1,5 +1,6 @@
 {
  "teksty": {
+  "Zapisz: {0}, {1} min": "Save: {0}, {1} min",
   "Posiłek jednym stuknięciem": "A meal in one tap",
   "Na dole Diety czeka jedna rzecz": "One thing waits at the bottom of Diet",
   "Najbliższy posiłek albo waga. Kalendarz i wykres wagi są pod datą u góry.": "Your next meal or your weight. The calendar and the weight chart are under the date at the top.",
@@ -2080,6 +2081,8 @@
   "McDonald's"
  ],
  "kod": [
+  "data-a=\"cQuick\" data-n=\"{0}\"",
+  ".dk [aria-pressed=true]",
   "kal",
   "data-a=\"kal\"",
   ".wh[data-w={0}]",

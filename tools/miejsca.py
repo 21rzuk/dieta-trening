@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wkłada produkty z tools/miejsca.txt (piekarnie, kawiarnie, sieci) na początek produkty.txt, bez kodu kreskowego.
 Na początku, bo wyszukiwarka bierze z pliku pierwsze 40 trafień. Można puszczać wielokrotnie: poprzedni blok jest podmieniany.
-Dziewiąte pole „1” mówi aplikacji, że waga to cała sztuka i ma być podpowiadana bez poprawek.
+Dziewiąte pole mówi aplikacji, że to produkt firmy: „1” z wagą całej sztuki (podpowiadaną bez poprawek), „0” bez wagi.
   python3 tools/miejsca.py produkty.txt            # tylko sprawdza listę
   python3 tools/miejsca.py produkty.txt --zapisz   # po każdym odświeżeniu pliku, na końcu; potem zmienić DBV"""
 import os, sys
@@ -27,7 +27,7 @@ for nr, l in enumerate(open(zrodlo, encoding='utf-8'), 1):
     n = f'{a[0]} ({marka})'
     if n.lower() in nazwy: zle.append(f'{nr}: {n} drugi raz')
     nazwy.add(n.lower())
-    out.append('|'.join(['', n, *a[1:5]] + ([a[5], '', '1'] if a[5] else [])))
+    out.append('|'.join(['', n, *a[1:5]] + ([a[5], '', '1'] if a[5] else ['', '', '0'])))
 if zle: sys.exit('Do poprawy w tools/miejsca.txt:\n' + '\n'.join(zle))
 if '--zapisz' in sys.argv:
     plik = sys.argv[1]

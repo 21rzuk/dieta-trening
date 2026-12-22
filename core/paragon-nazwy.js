@@ -109,7 +109,7 @@ Mięta świeża|mietawdonvitalfres
 Milbona High Protein Chocolate & Caramel Desert (Lidl)|highproteindeser
 MilkyWay (Mars)|batonmilkyway21
 Mix sałat|mixsalatroszpovf
-Mleko 2%|mlekoswieze2 mlekouht15
+Mleko 2%|mlekoswieze2
 Mleko 3,2%|mlekouht32
 Mleko zagęszczone 7,5% (Pilos)|mlekozageszczone
 Monster Munch Mr BIG (Lorenz)|monstermxxl
@@ -196,8 +196,6 @@ Syrop o smaku pomarańczowym z dodatkiem witamin i cynku (Herbapol)|herbapolsyro
 Szynka drobiowa|piratkiszynkadrob
 Szynka morlińska wędzona (Morliny)|szynmorlin
 Szynka wieprzowa (wędlina)|szynkawieprzbezkosci
-Śmietana 30 (Pilos)|smietmldo30
-Śmietanka 36%|zottsmietanka30
 Texas sos BBQ (Roleski)|sosbbqorigrolesk
 Tloczony sok|soktloczo
 Tuńczyk (Marinero)|tunczykmariner
@@ -211,4 +209,6 @@ Zioła prowansalskie|ziolaprowankamis
 Zupa krem z pomidorow (Jemy Jemy)|jemyjemyzupakremzpom
 Zupka chińska (sucha)|zupysamyang
 Żelki|vintersagazelk200
-Żurawina do mięs i serów (Łowicz)|mczurawinadomi`;
+Żurawina do mięs i serów (Łowicz)|mczurawinadomi
+Mleko 1,5%|mlekouht15
+Śmietanka 30%|zottsmietanka30 smietmldo30`;

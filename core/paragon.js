@@ -126,6 +126,8 @@ const FRAZY=[
   [/\b(cukierk\w*|cuk)\s+krowk\w*/,'krowki'],
   [/\bpla(st|s)\w*\.?\s+edam\w*/,'edam plastry'],
   [/\bizot\b/,'izotoniczny'],
+  [/^(mel\w*\s+)?skrob\w*\s+zie\w*/,'skrobia ziemniaczana'],
+  [/\bfint(es)+\b/,'fitness'],
   [/\bhp\b/,'high protein']];
 const SKROTY={bat:'baton',ener:'energetyczny',orz:'orzechy',makad:'makadamia',wysokobia:'wysokobialkowy',wysokobialk:'wysokobialkowy',polt:'poltlusty',poltl:'poltlusty',
   nat:'naturalny',natu:'naturalny',natur:'naturalny',wan:'wanilia',stra:'stracciatella',stracc:'stracciatella',nies:'niesolone',praz:'prazone',lusk:'luskane',smiet:'smietana',paro:'parowki',krok:'krokiety',piecz:'pieczarki',
@@ -159,12 +161,14 @@ const STAN=/^(susz|maryn|chips|skork|syrop|puszk|proszk|kandyz|konserw|kisz|prep
 // kolor i odmiana ważą mniej niż sama rzecz: „Cebula czerwona” to przede wszystkim cebula
 const KOLOR=/^(czerwon|zolt|bial|zielon|czarn|fiolet|rozow)/;
 // typowe pomyłki czytnika zdjęć: 0 w środku słowa, ł czytane jako t, W jako u, M jako N
-const popraw=s=>s.replace(/^(jab|migda|mas|broku)t(?=[kyo]|\b)/i,'$1ł').replace(/(\s)f[1l](?=\s+pie)/i,'$1fi').replace(/[×✕]/g,'x').replace(/([a-zA-Z]{2})0(?=[a-zA-Z]{2})/g,'$1o').replace(/^Tu(?=a)/,'Tw').replace(/(^|[^a-ząćęłńóśźż])m[ąĄ]k(?![a-ząćęłńóśźż])/gi,'$1mąka').replace(/prosz(ek)?do(?=[A-Z])/,'proszek do ').replace(/^(Orz)N(?=ak)/,'$1M')
+const popraw=s=>s.replace(/^t(?=oso[sś])/i,'ł').replace(/^(jab|migda|mas|broku)t(?=[kyo]|\b)/i,'$1ł').replace(/(\s)f[1l](?=\s+pie)/i,'$1fi').replace(/[×✕]/g,'x').replace(/([a-zA-Z]{2})0(?=[a-zA-Z]{2})/g,'$1o').replace(/^Tu(?=a)/,'Tw').replace(/(^|[^a-ząćęłńóśźż])m[ąĄ]k(?![a-ząćęłńóśźż])/gi,'$1mąka').replace(/prosz(ek)?do(?=[A-Z])/,'proszek do ').replace(/^(Orz)N(?=ak)/,'$1M')
   .replace(/([a-z])a?[tł]y[tł]usk/i,'$1ałyŁusk').replace(/o[.,]5\W?/i,' ');
+// tłuszcz bez znaku procentu: „Mleko UHT 1,5 1L” to 1,5%, „SmietMlDol 12 330g” to 12%
+const procent=t=>t.replace(/\bmleko\b.*/,m=>m.replace(/ (0[.,]5|1[.,]5|2|3[.,]2)(?= |$)(?! ?(g|kg|ml|l|x|szt|%)\b)/,' $1%')).replace(/\bsmietan.*/,m=>m.replace(/ (9|10|12|18|22|30|36)(?= |$)(?! ?(g|kg|ml|l|x|szt|%)\b)/,' $1%'));
 export function rozwin(n){
   let t=nz(rozetnij(popraw(n))).replace(/[.,/](?=\D|$)/g,' ').replace(/([a-z])\.(?=\d)/g,'$1 ').replace(/\s+/g,' ').trim();for(const[re,na]of FRAZY)t=t.replace(re,na);
   const w=t.split(' ').map(x=>SKROTY[x]||x),b=w.filter(x=>!MARKI.has(x));
-  return(b.some(x=>/[a-z]{3}/.test(x))?b:w).join(' ');
+  return procent((b.some(x=>/[a-z]{3}/.test(x))?b:w).join(' '));
 }
 /* chemia, kosmetyki, karma, prasa: na ekranie sprawdzenia odłożone na bok, nie wyrzucone */
 const NIEJ=new RegExp('^('+[
@@ -257,37 +261,12 @@ export function dopasuj(n,ix,k=3){ // [{f, s}], najlepsze pierwsze, bez powtórz
   return bezPowt(out,k);
 }
 
-/* Rzeczy częste na paragonach, a bez zwykłej pozycji w bazie: typowe wartości z etykiet, zaokrąglone. Format jak BASE. */
-const OGOLNE=`Bułka wieloziarnista|285|10|6|46|75
-Bułka z ziarnami|300|11|9|42|80
-Bułka mleczna|310|8.5|7|53|50
-Ciabatta|265|8.5|3.5|49|80
-Ciasto do pizzy|270|7.5|5|48|100
-Erytrytol|0|0|0|0|5
-Lody rożek|290|4|15|35|75
-Lody na patyku|280|3.5|17|28|75
-Kiełbasa śląska|260|15|22|1|100
-Pasta jajeczna|250|10|23|2|40
-Pizza hawajska|215|9.5|7|28|300
-Mix sałat|17|1.5|0.2|1.8|60
-Szynka|115|19|4|1|30
-Ser dojrzewający|360|26|28|0|30
-Czekolada z orzechami laskowymi|560|8|37|47|20
-Drożdżówka|350|7|13|51|90
-Zapiekanka|240|9|9|30|200
-Hot dog z parówką|260|9|14|24|150
-Napój gazowany|35|0|0|8.5|330
-Woda niegazowana|0|0|0|0|250
-Woda gazowana|0|0|0|0|250
-Woda mineralna|0|0|0|0|250`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
-
 /* ---------- ekran sprawdzenia: linie paragonu z propozycjami ---------- */
 export const PEWNE=.8,MOZE=.5; // od PEWNE produkt jest „Rozpoznany” (trafność ok. 97%), od MOZE najlepsza propozycja jest zaznaczona
 const DAN=new Set(DANIA.split('\n').map(l=>nz(l.split('|')[0])));
 export function listy(DB){ // własne, ulubione, kupione i jedzone wygrywają z bazą; na paragonie rzadko jest gotowe danie domowe
   const moje=[...recents(0),...Object.values(S.foods),...favOn(),...Object.values(S.bought).filter(x=>x&&x.name)];
-  const jest=new Set(BASE.map(f=>nz(f.name)).filter(n=>!DAN.has(n)));
-  return[[moje,.11],[OGOLNE.filter(f=>!jest.has(nz(f.name))),.07],[BASE.filter(f=>!DAN.has(nz(f.name))),.06],[BASE.filter(f=>DAN.has(nz(f.name))),-.02],[DB?DB.L:[],0]]}
+  return[[moje,.11],[BASE.filter(f=>!DAN.has(nz(f.name))),.06],[BASE.filter(f=>DAN.has(nz(f.name))),-.02],[DB?DB.L:[],0]]}
 // czytnik zdjęć myli pojedyncze znaki, więc klucz jest zgrubny, a trafienie dopuszcza jedną pomyłkę (dwie w długiej nazwie), ale nie w liczbach
 export const klucz=n=>nz(n).replace(/[^a-z0-9]/g,'').replace(/o/g,'0').replace(/[il]/g,'1');
 const cyfry=n=>(String(n).match(/\d+/g)||[]).join(' ');

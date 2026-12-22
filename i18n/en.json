@@ -1941,7 +1941,13 @@
   "Ostatnia waga": "Last weight",
   "w miesiącu": "a month",
   "Ceny przepisane z gazetek{0}. W Twoim sklepie mogą być inne.{1}": "Prices copied from flyers{0}. Your store may differ.{1}",
-  "{0}{1} Zdjęcie zostaje w telefonie.": "{0}{1} The photo stays on your phone."
+  "{0}{1} Zdjęcie zostaje w telefonie.": "{0}{1} The photo stays on your phone.",
+  "na stronę": "per side",
+  "sam gryf": "empty bar",
+  "za 12 tygodni": "in 12 weeks",
+  "Wszystkie ({0})": "All ({0})",
+  "Wszystkie (1)": "All (1)",
+  "Na ekranie Trening najwyżej {0}.": "Up to {0} on the Training screen."
  },
  "bez": [
   "Good Lood",

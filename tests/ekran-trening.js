@@ -15,8 +15,8 @@ const PUSH=P('a','Push',1,[LA,WZ]),NOGI=P('b','Nogi',5,[PR]),HIS=[W('w1',-7,'Pus
 let q=await open([P('s','Środa',3,[PR]),PUSH,NOGI],HIS);ok(await q.h()==='Środa'&&await q.t()==='Dziś','plan z dzisiejszym dniem jest na plakacie');await q.end();
 q=await open([PUSH,NOGI],HIS);ok(await q.h()==='Push'&&/Do nadrobienia z poniedziałku/.test(await q.t()),'wolny dzień: zaległy trening z tego tygodnia');
 ok(await q.tx('.plr b')==='62,5 × 5'&&/\+2,5 kg/.test(await q.tx('.plr small')),'cel na dziś i różnica względem ostatniego razu');
-ok(await q.p.locator('.tal').count()===4&&/62,5 kg · na stronę 21,25 kg/.test(await q.tx('.szb p')),'62,5 kg: na sztandze krążki 20 i 1,25 z każdej strony');
-await q.p.click('.plb [data-id=b]');ok(await q.h()==='Nogi'&&await q.t()==='Piątek'&&/100 kg · na stronę 40 kg/.test(await q.tx('.szb p')),'inny plan z paska: nowa nazwa, dzień i krążki');
+ok(await q.p.locator('.tal').count()===4&&/na stronę 21,25 kg/.test(await q.tx('.szb p')),'62,5 kg: na sztandze krążki 20 i 1,25 z każdej strony');
+await q.p.click('.plb [data-id=b]');ok(await q.h()==='Nogi'&&await q.t()==='Piątek'&&/na stronę 40 kg/.test(await q.tx('.szb p')),'inny plan z paska: nowa nazwa, dzień i krążki');
 const cel=await q.tx('.plr b');await q.p.click('.dk [data-a=start]');ok(cel===await q.p.locator('.set [data-f=w]').first().inputValue()+' × '+await q.p.locator('.set [data-f=r]').first().inputValue(),'Start: w seriach te same liczby co na plakacie');await q.p.click('[data-a=finish]');await q.p.waitForTimeout(600);await q.p.click('[data-a=zNic]');
 await q.p.click('#nav [data-t=dieta]');await q.p.click('#nav [data-t=trening]');ok(await q.h()==='Push','po powrocie na Trening znowu najbliższy');await q.end();
 q=await open([PUSH,NOGI],[...HIS,W('w3',-2,'Push',[[LA,62.5,5]])]);ok(await q.h()==='Nogi'&&/zrobiony w tym tygodniu/.test(await q.tx('.plb [data-id=a]')),'nic zaległego: następny plan, a zrobiony ma ptaszek');await q.end();

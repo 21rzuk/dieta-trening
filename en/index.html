@@ -152,7 +152,7 @@ nav button[aria-current=true]{color:#fff}nav button[aria-current=true]::after{co
 body.resting #toast,body.upd #toast{bottom:calc(132px + var(--sb))} /* w czasie przerwy komunikat nad paskiem przerwy, nie na nim */
 #shade.on~#toast{bottom:calc(14px + var(--sb))}#shade.on:has(.sbar)~#toast{bottom:calc(92px + var(--sb))} /* arkusz zakrywa dolny pasek, więc komunikat schodzi niżej i nie leży na „+” z listy */
 /* klawiatura iPhone'a zakrywa dół strony zamiast ją zmniejszyć: arkusz zajmuje wtedy tylko widoczną część (--kb i --kt liczy ui/app.js), a komunikat staje tuż nad nią */
-body.kb #shade{padding:var(--kt) 0 var(--kb);--sb:0px;background:linear-gradient(var(--bg),var(--bg)) bottom/min(100%,560px) var(--kb) no-repeat #000b} /* tło arkusza także pod klawiaturą, bo pasek nad nią jest półprzezroczysty, a klawiatura wjeżdża chwilę po arkuszu */
+body.kb #shade{padding:var(--kt) 0 var(--kb);--sb:0px;background:linear-gradient(var(--bg),var(--bg)) bottom/min(100%,560px) var(--kb) no-repeat #000b;box-shadow:0 60vh 0 var(--bg)} /* tło arkusza także pod klawiaturą, bo pasek nad nią jest półprzezroczysty, a klawiatura wjeżdża chwilę po arkuszu; cień: gdy iPhone sam podjedzie stroną do pola */
 body.kb #sheet{max-height:calc(100% - max(8dvh,var(--st) + var(--sx) + 6px))}
 body.kb #sheet.full{height:100%;max-height:100%}
 body.kb #sheet:has(#q){height:100%} /* pole szukania stoi w miejscu, gdy lista robi się krótsza */

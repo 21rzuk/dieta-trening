@@ -210,6 +210,49 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
   ok(rs('3x8-12') === '8-12' && rs('4 × 6–8') === '6-8' && rs('5x5') === '5-5' && rs('12-8') === '8-12' && rs('8-12') === '8-12' && rs('10') === '10-10', 'zakres: „3x8-12”, „5x5” i „12-8” czytane dobrze');
 }
 
+// 12f. „Dopisz N serii jak w planie” przy Zakończ: serie z s.p są w historii, ale celu nie podnoszą, aż ktoś odhaczy je sam
+{ const R = '5-8', three = (w, r) => [[w, r], [w, r], [w, r]];
+  const at = n => { NOW = +D(n); };                                   // zegar na dzień n
+  const zPlanu = (n, name, reps, ile = 3, zrob = 0) => { at(n); const e = A.mkEx(name, ile, reps); // trening z celem na ten dzień: „zrob” serii odhaczonych, reszta dopisana
+    e.sets.forEach((x, i) => { x.done = true; if (i >= zrob) x.p = 1; }); const w = W(n, name, []); w.ex = [e]; ctx.S.workouts[w.id] = w; return e; };
+  const cel = (n, name, reps) => { at(n); return A.nextT(name, A.range(reps).lo, A.range(reps).hi); };
+  reset([W(-7, BENCH, three(80, 6))]); const e1 = zPlanu(0, BENCH, R); t = cel(7, BENCH, R);
+  ok(e1.tw === 80 && e1.tr === 7 && eq(t, 80, 7, 'powt') && t.jak === 1, 'cały trening dopisany z planu: następnym razem ten sam cel (' + show(t) + ')');
+  ok(A.whyT(t) === A.WHY.jak && (at(7), A.mkEx(BENCH, 3, R)).jak === 1 && A.mkEx(BENCH, 3, R).note.includes('z planu'), 'i ćwiczenie mówi, dlaczego cel stoi');
+  zPlanu(7, BENCH, R); zPlanu(14, BENCH, R); t = cel(21, BENCH, R); ok(eq(t, 80, 7, 'powt'), 'trzy takie treningi z rzędu: cel dalej stoi (' + show(t) + ')');
+  { const w = W(21, BENCH, three(80, 7), { tw: 80, tr: 7, why: 'powt', jak: 1 }); ctx.S.workouts[w.id] = w; } t = cel(28, BENCH, R);
+  ok(eq(t, 80, 8, 'powt') && !t.jak, 'odhaczone ręcznie: cel idzie dalej (' + show(t) + ')');
+  // część serii odhaczona: liczą się tylko one, tak jakby reszty nie było
+  reset([W(-7, BENCH, three(80, 6))]); zPlanu(0, BENCH, R, 3, 2); t = cel(7, BENCH, R); ok(eq(t, 80, 8, 'powt') && !t.jak, 'dwie serie odhaczone, trzecia dopisana: decydują odhaczone (' + show(t) + ')');
+  reset([W(-7, BENCH, three(80, 6))]); { const e = zPlanu(0, BENCH, R, 3, 1); e.sets[0].r = 5; } t = cel(7, BENCH, R); ok(eq(t, 80, 7, 'znowu'), 'odhaczona chybiona, reszta dopisana: cel niezrobiony (' + show(t) + ')');
+  // wejście na większy ciężar i powrót po przerwie też nie przechodzą „z planu”
+  reset([W(-7, BENCH, three(80, 8))]); zPlanu(0, BENCH, R); t = cel(7, BENCH, R); ok(eq(t, 82.5, 5, 'ciezar'), 'cel z nowym ciężarem dopisany: dalej ten sam (' + show(t) + ')');
+  reset([W(-60, BENCH, three(100, 6))]); zPlanu(0, BENCH, R); t = cel(7, BENCH, R); ok(eq(t, 90, 5, 'przerwa'), 'lżejszy start po przerwie dopisany: nie wraca od razu pełny ciężar (' + show(t) + ')');
+  // obecność się liczy: bez udawanej przerwy, a tydzień rozpiski idzie dalej
+  reset([W(-38, BENCH, three(80, 6))]); zPlanu(0, BENCH, R); t = cel(7, BENCH, R); ok(eq(t, 80, 7, 'powt'), 'ostatnie odhaczone 45 dni temu, dopisane 7 dni temu: to nie jest przerwa (' + show(t) + ')');
+  reset([W(-7, BENCH, three(80, 6))]); zPlanu(0, BENCH, R); at(1); ok(A.week1(BENCH) === A.shift(A.monday(), 7), 'rozpiska 12 tygodni rusza od następnego tygodnia');
+  // „Trzymaj ciężar” włączone później wygrywa z dopisanym większym ciężarem
+  reset([W(-7, BENCH, three(80, 8))]); zPlanu(0, BENCH, R); ctx.S.settings.hold = { [A.nz(BENCH)]: 1 }; t = cel(7, BENCH, R); ok(t.w === 80 && t.r === 8, '„Trzymaj ciężar” po dopisaniu: bez większego ciężaru (' + show(t) + ')');
+  // ćwiczenie bez historii, dopisane z ciężarem wpisanym ręką
+  reset([]); { const w = W(0, ROW, three(30, 9)); w.ex[0].sets.forEach(x => { x.p = 1; }); w.ex[0].reps = '8-12'; ctx.S.workouts[w.id] = w; } t = cel(7, ROW, '8-12');
+  ok(t && t.w === 30 && t.r === 9 && t.jak === 1 && !!A.plan12(ROW, 8, 12).L.date, 'pierwszy raz i od razu dopisane: następnym razem te same liczby (' + show(t) + ')');
+  // rekord i „jak ostatnio” na liście
+  reset([W(-7, BENCH, three(80, 8))]); const b0 = A.best(BENCH); zPlanu(0, BENCH, R); ok(A.best(BENCH) === b0 && A.sessions(BENCH).length === 1 && A.lastSets(BENCH).length === 3, 'dopisane serie nie robią rekordu, a w „Ostatnio” są');
+  // co da się dopisać
+  { const w = { ex: [{ name: BENCH, sets: [{ w: '80', r: 7, done: true }, { w: '80', r: 7, done: false }, { w: '', r: 7, done: false }, { w: '85', r: '', done: false }] }, { name: PULL, sets: [{ w: '', r: 6, done: false }] }] };
+    ok(A.zPlanu(w).length === 2, 'dopisać można tylko serie nieodhaczone z kompletem liczb: ława 80×7 i podciąganie × 6'); }
+  // 2000 losowych historii: dopisany trening nigdy nie zmienia celu, a dopisana reszta serii nie zmienia nic
+  let los = 7; const L = n => (los = (los * 48271) % 2147483647) % n; let zle = 0, inne = 0, ile = 0;
+  for (let k = 0; k < 2000; k++) { const name = [BENCH, ROW, PULL, 'Wznosy bokiem', 'Przysiad ze sztangą'][L(5)], reps = ['5-8', '8-12', '12-15'][L(3)], g = A.range(reps); reset([]);
+    let d = -20 - L(120); at(d); { const w = W(d, name, three([5, 20, 60, 100][L(4)], g.lo + L(4))); w.ex[0].reps = reps; ctx.S.workouts[w.id] = w; }
+    for (let i = L(8); i-- > 0;) { d += 2 + L(L(6) ? 9 : 60); if (d >= 0) break; at(d); const e = A.mkEx(name, 3, reps); const o = L(4) ? 0 : 1 + L(3); e.sets.forEach(x => { x.done = true; x.r = Math.max(1, (+x.r || g.lo) - o + (L(5) ? 0 : 1)); }); const w = W(d, name, []); w.ex = [e]; ctx.S.workouts[w.id] = w; }
+    const n = L(20), przed = cel(n, name, reps); if (przed.why === 'nowy') continue; ile++;
+    zPlanu(n, name, reps); const po = cel(n + 1 + L(41), name, reps); if (po.w !== przed.w || po.r !== przed.r) zle++;
+    const S0 = JSON.stringify(ctx.S.workouts); const w = Object.values(ctx.S.workouts).pop(); w.ex[0].sets[0] = { ...w.ex[0].sets[0] }; delete w.ex[0].sets[0].p; const m = 3 + L(30), A1 = cel(n + m, name, reps); w.ex[0].sets.length = 1; const A2 = cel(n + m, name, reps);
+    if (A1.w !== A2.w || A1.r !== A2.r || A1.why !== A2.why) inne++; ctx.S.workouts = JSON.parse(S0); }
+  ok(!zle && ile > 1000, `losowe historie (${ile}): dopisany trening zostawia ten sam cel (zmian: ${zle})`); ok(!inne, 'losowe historie: dopisana reszta serii nie zmienia celu z odhaczonych (zmian: ' + inne + ')');
+}
+
 // 13. rozgrzewka i ciężar na stronę gryfu
 ok(nb(A.warm(BENCH, 102.5)) === 'Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).', 'ława 102,5 kg: rozgrzewka 50/70/85% i 41,25 kg na stronę z krążkami');
 ok(nb(A.warm('Przysiad ze sztangą', 45)) === 'Rozgrzewka: gryf × 10, 22,5 × 5, 30 × 3, 37,5 × 2. Na stronę gryfu: 12,5 kg (10 + 2,5).', 'przysiad 45 kg: rozgrzewka zaokrąglona w dół do 2,5 kg');

@@ -2,3 +2,4 @@ tests/zrzuty/
 node_modules/
 .DS_Store
 tests/tester/wynik/
+tests/_tmp_*

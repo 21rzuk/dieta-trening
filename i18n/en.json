@@ -1,5 +1,7 @@
 {
  "teksty": {
+  "Nie mam tego w telefonie.": "Not on this phone.",
+  "Ile to mniej więcej?": "Roughly how much?",
   "{0} · {1} kcal": "{0} · {1} kcal",
   "Bez:": "Without:",
   "Zamiast:": "Instead of:",
@@ -456,7 +458,6 @@
   "Ulubione": "Favorites",
   "Ostatnio jedzone": "Recently eaten",
   "Stuknij produkt i gwiazdkę obok jego nazwy, a trafi do ulubionych na górze tej listy.": "Tap a food and the star next to its name to keep it at the top of this list.",
-  "Nie mam tego w telefonie. Poszukaj w bazie online albo zeskanuj kod kreskowy.": "This isn't on your phone. Search the online database or scan the barcode.",
   "Wczytuję bazę produktów": "Loading the food database",
   "Zacznij pisać nazwę produktu. Tu pojawią się też ulubione i ostatnio jedzone rzeczy.": "Start typing the name of a food. Your favorites and recently eaten foods will show up here too.",
   "Szukaj w bazie online": "Search the online database",

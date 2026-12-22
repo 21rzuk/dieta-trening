@@ -15,10 +15,10 @@ module.exports=()=>{
   T.lista=()=>list().map((el,i)=>({i,a:el.dataset.a||'',s:el.dataset.s||'',tag:el.tagName,type:el.type||'',id:el.id||'',f:el.dataset.f||'',mode:el.inputMode||'',ro:!!el.readOnly,sig:sig(el),txt:txt(el).slice(0,60),
     on:el.getAttribute('aria-pressed')==='true'||el.getAttribute('aria-current')==='true',ext:el.tagName==='A'}));
   T.ruszona=null;
-  const pod=(x,y)=>{const h=document.elementFromPoint(x,y),n=h&&h.closest('hs-n');return n?n.previousElementSibling:h}; // niewidoczny przełącznik na przycisku oddaje mu stuknięcie
+  const pod=(x,y)=>{const h=document.elementFromPoint(x,y),n=h&&h.closest('hs-n'),c=h&&h.closest('.nbp');return n?n.previousElementSibling:c?c.dataset.t?$('#'+c.dataset.t):$(`[data-ew="${c.dataset.f}"]`):h}; // niewidoczny przełącznik na przycisku oddaje mu stuknięcie, a przezroczysty chwyt na liczbie swojemu polu
   const glowny=()=>[...root().querySelectorAll('.btn.wide:not(.ghost):not(.sec2),.btn[data-a^=save]')].find(vis);
   // przy otwartej klawiaturze pole z kursorem i zapis mają być nad nią
-  T.nadKlawiatura=()=>{const k=$('#klaw'),a=document.activeElement,out=[];if(!k||!sheetOn()||!a||!a.closest('#sheet'))return out;const dol=k.getBoundingClientRect().top,q=a.getBoundingClientRect(),h=document.elementFromPoint(q.left+Math.min(20,q.width/2),q.top+Math.min(24,q.height/2)),b=glowny();
+  T.nadKlawiatura=()=>{const k=$('#klaw'),a=document.activeElement,out=[];if(!k||!sheetOn()||!a||!a.closest('#sheet'))return out;const dol=k.getBoundingClientRect().top,q=a.getBoundingClientRect(),h=pod(q.left+Math.min(20,q.width/2),q.top+Math.min(24,q.height/2)),b=glowny();
     if(h!==a)out.push({el:sig(a),opis:`„${txt(a).slice(0,30)}”: przy pisaniu pola nie widać`});if(b){const r=b.getBoundingClientRect();if(r.top+r.height*.7>dol)out.push({el:sig(b),opis:`„${txt(b).slice(0,30)}”: przy pisaniu trzeba schować klawiaturę albo przewinąć ${Math.round(r.bottom-dol)} px`})}return out};
   // przewija do elementu i oddaje punkt, w który trafi palec; zaslania: co leży na wierzchu
   T.cel=i=>{const el=i==null?T.ruszona:list()[i];if(!el||!el.isConnected)return null;T.ruszona=el;let zaslania='';

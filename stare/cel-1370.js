@@ -1,0 +1,8 @@
+// „Policzmy Twój cel” u nowej osoby: czy wiek, wzrost i waga stoją nad klawiaturą, gdy ktoś stuka w liczbę, i co robi strzałka ∨. Dane zmyślone.
+module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P),{js,shot,log,sleep,pilot}=P,{tap,klik}=G;
+await P.palec.jest(240000);await P.strona.jest(240000);await G.pytanie();await P.serwuj('claude/wersja-1370');await G.laduj();await js(()=>{localStorage.clear()});await G.laduj();
+const krok=async(n,f)=>{try{await f()}catch(e){log(n+' PRZERWANE '+String(e&&e.message||e).slice(0,300));await shot('blad-'+n.replace(/ /g,'-'))}};
+await krok('ekran',async()=>{await shot('witaj');await klik('[data-a=obStart]',800);await klik('[data-a=obGoal][data-g=red]',900);await shot('cel');log('tytuł: '+await js(()=>(document.querySelector('#sheet h2')||{}).innerText))});
+for(const id of['obage','obh','obw'])await krok(id,async()=>{await tap('#'+id,0,{po:1500});await shot(id);log('stuknięcie w '+id,await G.pole());if(await js(()=>innerHeight-visualViewport.height>100)){await pilot('pisz',{t:id==='obage'?'34':id==='obh'?'181':'83,5'});await sleep(400);log('wpisane: '+await js(i=>document.querySelector('#'+i).value,id),await G.pole())}else log('klawiatury nie ma');await js(()=>document.activeElement.blur());await sleep(700)});
+await krok('strzałki',async()=>{await tap('#obage',0,{po:1500});if(!await js(()=>innerHeight-visualViewport.height>100))return log('klawiatury nie ma');for(let i=0;i<2;i++){const y=await js(()=>visualViewport.height+34);await G.xy(80,y);await sleep(1100);log('po strzałce ∨',await G.pole())}await shot('strzalki');await js(()=>document.activeElement.blur())});
+await G.bledy()};

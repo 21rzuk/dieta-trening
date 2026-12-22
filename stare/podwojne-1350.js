@@ -6,11 +6,6 @@ const dane=async()=>{await G.laduj();await G.dane();await js((w,a,b)=>{const s=J
   st=()=>js(t=>{const s=JSON.parse(localStorage['fit.v1']),d=s.days[t]||{},W=Object.values(s.workouts).filter(w=>w.date===t),o=document.querySelector('#toast'),e=window.__ev;window.__ev=[];return'pasek ['+[...document.querySelectorAll('.dzk')].map(e=>e.innerText.replace(/\s+/g,' ')).join(' ; ')+'] | waga dziś '+(d.weight||'-')+' | treningi dziś '+(W.map(w=>w.name+' '+(w.min||'')+(w.end?'':' TRWA')).join(', ')||'-')+' | strona '+Math.round(scrollY)+' | '+(o&&o.classList.contains('on')?o.innerText.replace(/\s+/g,' '):'')+' || '+e.join(' > ')},D(0));
 const p=(r,a,b)=>[{x:r.x,y:r.y,t:a},{x:r.x,y:r.y,t:b}],W='.dzk [data-a=wSame]',B='.dzk [data-a=cQuick]';
 const krok=async(n,s,f)=>{try{await dane();const r=await gdzie(s);await f(r);await sleep(1200);log(n+': '+await st())}catch(e){log(n+' PRZERWANE '+e.message)}};
-await krok('jedno stuknięcie, jedna droga',W,r=>dotyk(p(r,0,.06)));
-await krok('dwie drogi, przerwa 0,12',W,r=>dotyk(p(r,0,.06),p(r,.18,.24)));
-await krok('dwie drogi, przerwa 0,3',W,r=>dotyk(p(r,0,.06),p(r,.36,.42)));
-await krok('dwie drogi, przerwa 0,8',W,r=>dotyk(p(r,0,.06),p(r,.86,.92)));
-await krok('dwa polecenia jedno po drugim',W,async r=>{await dotyk(p(r,0,.06));await dotyk(p(r,0,.06))});
-await krok('basen, dwa polecenia jedno po drugim',B,async r=>{await dotyk(p(r,0,.06));await dotyk(p(r,0,.06))});
-await krok('basen, dwie drogi, przerwa 0,3',B,r=>dotyk(p(r,0,.06),p(r,.36,.42)));
+for(let i=1;i<=2;i++){await krok('waga, dwa stuknięcia '+i,W,async r=>{await dotyk(p(r,0,.06));await dotyk(p(r,0,.06))});await krok('basen, dwa stuknięcia '+i,B,async r=>{await dotyk(p(r,0,.06));await dotyk(p(r,0,.06))})}
+await krok('basen, a po 0,9 s waga',B,async r=>{await dotyk(p(r,0,.06));await sleep(900);await dotyk(p(r,0,.06))});
 await shot('koniec');await G.bledy()};

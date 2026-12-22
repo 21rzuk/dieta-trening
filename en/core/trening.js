@@ -1,8 +1,8 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.36.0';
-import {wz} from './jezyk.js?v=1.36.0';
-import {S,day,wsorted} from './state.js?v=1.36.0';
+import {d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.37.0';
+import {wz} from './jezyk.js?v=1.37.0';
+import {S,day,wsorted} from './state.js?v=1.37.0';
 export const EXLIB=['Barbell bench press','Incline dumbbell press','Overhead press (OHP)','Machine chest fly','Dips','Lateral raise','Triceps pushdown','Skull crusher','Deadlift','Pull-up','Barbell row','Dumbbell row','Lat pulldown','Face pull','Barbell curl','Dumbbell curl','Barbell squat','Bulgarian split squat','Leg press','Romanian deadlift','Hip thrust','Lying leg curl','Leg extension','Calf raise','Plank','Cable crunch','Hanging leg raise','Incline barbell press','Seated dumbbell press','Arnold press','Cable lateral raise','Cable chest fly','Rope triceps pushdown','Overhead triceps extension','Neutral-grip pull-up','Seated cable row','T-bar row','Machine row','Close-grip lat pulldown','Straight-arm pulldown','Cable rear delt fly','Hammer curl','Incline dumbbell curl','Preacher curl','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
@@ -59,6 +59,11 @@ export const BWX=wz(/Podciąganie|poręczach|Dipy/);
 // Ćwiczenia ze sprzętem: puste kg to brak wpisu, a nie „masa ciała”. Szlif prosi o ciężar przy odhaczaniu serii, a serie zapisane kiedyś
 // bez niego pomija w celach. Wpisane 0 znaczy naprawdę bez ciężaru, np. hip thrust z samą masą ciała.
 export const LOADED=wz(/sztang|hantl|gryf|maszyn|wyciąg|suwnic|link|bram|smith|kettl|landmine|hip thrust|modlitewnik|młotkow|martwy ciąg|wiosłowanie|wyciskanie|rozpiętki|wznosy(?! nóg)|face pull|ściąganie|narciarz|allahy|uginanie|prostowanie (ramion|nóg)|francuskie|arnolda/i);
+// Ćwiczenia, które umie liczyć Sędzia (core/sedzia.js), po nazwie. Skos, modlitewnik, Hack i jednonóż mają inny ruch, więc ich tu nie ma.
+const SEDZ=[['lawka',wz(/^(?!.*(skos|maszyn|francus|głow)).*(wyciskanie (sztangi |hantli )?(na ławce|leżąc|wąsko)|na ławce.*wyciskanie|^ława\b)/i)],['przysiad',wz(/^(?!.*(bułgar|hack|wykro|jednonóż|na jednej)).*przysiad/i)],['ciag',wz(/^(?!.*(jednonóż|na jednej)).*martwy ciąg/i)],
+  ['ohp',wz(/^(?!.*(maszyn|leżąc|francus)).*(żołniersk|OHP|(sztangi|hantli) (siedząc|stojąc)|wyciskanie.*nad głowę|Arnolda)/i)],['drazek',wz(/^(?!.*(sztang|hantl)).*podciąganie/i)],['bok',wz(/^(?!.*(wyciąg|maszyn)).*wznosy bokiem/i)],
+  ['uginanie',wz(/^(?!.*(nóg|nog|skos|modlitew|maszyn)).*uginanie/i)],['pompka',wz(/^(?!.*(poręcz|maszyn|tyłem)).*pompki/i)]];
+export const sedzR=n=>(SEDZ.find(x=>x[1].test(n))||[])[0];
 export const noKg=(n,w)=>String(w??'').trim()===''&&LOADED.test(n)&&!BWX.test(n);
 // Duży skok ciężaru: krok to ponad 20% ciężaru (5 → 7,5 kg). Próg 20%, a nie 15%, żeby krok 1 kg przy 5 kg dalej dawał 6 × dół zakresu.
 // Ćwiczenia z dociążeniem (BWX) nigdy, bo obciążeniem jest też masa ciała.

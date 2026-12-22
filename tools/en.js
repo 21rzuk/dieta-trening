@@ -20,7 +20,7 @@ const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/p
 
 // Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
 // i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
-const KOPIA = ['core/cwiczenia-en.js', 'core/etykieta.js', 'core/kesy.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js', 'ui/kesy-rys.js'];
+const KOPIA = ['core/cwiczenia-en.js', 'core/etykieta.js', 'core/kesy.js', 'platform/paragon-zdjecie.js', 'platform/paragon-watek.js', 'ui/kesy-rys.js', 'platform/poza.js', 'ui/sedzia-wyglad.js'];
 
 // Miejsca, w których angielska wersja działa inaczej niż polska. Każde musi wystąpić w kodzie dokładnie raz (albo tyle razy, ile podano).
 const LATKI = {
@@ -75,6 +75,7 @@ const LATKI = {
     ["const url = f => new URL('../fonts/'", "import {wz} from '../core/jezyk.js?v=" + VER + "';\nconst url = f => new URL('../" + PRE + "fonts/'"],
     ["/^Podciąganie/.test(a.sub", "/^Pull-up/.test(a.sub"]],
   'platform/paragon-zdjecie.js': [["'../vendor/paragon/'", "'../" + PRE + "vendor/paragon/'"]],
+  'platform/poza.js': [["'../vendor/poza/'", "'../" + PRE + "vendor/poza/'"]],
   'ui/tasma.js': [["/nog/i.test(type)", "/leg|nog/i.test(type)"]], // rodzaj treningu z nazwy: „Legs”
   'ui/app.js': [
     // plan z tekstu zna tylko polskie nazwy ćwiczeń: „Nowy plan” od razu otwiera edytor

@@ -145,4 +145,20 @@ Warzywa na patelnię (smażone)|106|3.3|4.3|13.8|250
 Hummus z warzywami|96|2.8|5.7|8.1|200
 Pieczarki smażone z cebulą|60|3.4|3.6|5.2|150
 Kurczak z warzywami na patelni|117|13.9|3.5|7.1|300
-Indyk duszony z warzywami|87|11.9|2.8|3.4|300`;
+Indyk duszony z warzywami|87|11.9|2.8|3.4|300
+Barszcz z uszkami|57|1.6|0.9|11|330
+Kapusta z grochem|114|5|4.6|14.1|150
+Kapusta z grzybami|81|1.5|5.3|7.6|150
+Kutia|260|5.6|12.9|33.9|100
+Kluski z makiem|231|5.5|10.8|29.9|100
+Opłatek wigilijny|366|10.8|1.3|77.6|2
+Karp w galarecie|88|12.4|3.5|0.9|150
+Gołąbki z kaszą i grzybami|96|2.8|4.6|12.6|150
+Faworki (chrust)|500|8.6|26.8|56.1|15
+Mazurek kajmakowy|455|7.6|23.5|54.5|60
+Jajko faszerowane|200|10.3|16.7|1.7|60
+Tatar wołowy|136|17|7.1|1.1|120
+Koreczki (ser, szynka, oliwka)|232|18.5|16.6|2|12
+Szaszłyk z karkówki|235|16.4|16.9|3.6|150
+Grzane wino|85|0.2|0|6|200
+Tort śmietankowy|302|5|15|36.3|120`;

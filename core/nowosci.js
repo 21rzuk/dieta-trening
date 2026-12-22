@@ -20,6 +20,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.32.0',k:'stol',g:'dieta',t:'Święta i imprezy bez liczenia',o:'W Wigilię odłóż telefon. Dzień później odhaczysz cały stół.',w:'Dieta › dzień po święcie, a wesele i grill: Dodaj › Szukaj',q:'wesele'},
   {v:'1.25.7',k:'plan',g:'trening',t:'Nowy plan z jednego zdania',o:'Napisz „push: ława 4x6, OHP 3x8” albo wklej plan z notatek.',w:'Trening › Nowy plan'},
   {v:'1.25.6',k:'lista',g:'dieta',t:'Lista zakupów na tydzień',o:'Z tego, co zwykle jesz. Odhaczone w sklepie jest od razu w „Kupione ostatnio”.',w:'Dieta › na samym dole',b:'Pojawi się na dole Diety, gdy będzie z czego ją ułożyć'},
   {v:'1.25.3',k:'lodowka',g:'dieta',t:'Posiłek „Z lodówki”',o:'Składa się sam z kupionych rzeczy. Jedno stuknięcie i jest w dzienniku.',w:'Dieta › najbliższy posiłek',b:'Pojawi się przy posiłku, gdy w „Kupione ostatnio” będzie z czego go złożyć'},

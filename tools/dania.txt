@@ -147,3 +147,19 @@ Hummus z warzywami|200|100|Hummus 80; Marchew surowa 60; Ogórek ze skórką 60;
 Pieczarki smażone z cebulą|150|80|Pieczarki surowe 500; Cebula surowa 100; Masło 20
 Kurczak z warzywami na patelni|300|90|Pierś z kurczaka surowa 400; Mieszanka warzyw mrożona gotowana 400; Sos sojowy 30; Olej rzepakowy 20
 Indyk duszony z warzywami|300|85|Pierś z indyka surowa 500; Marchew surowa 200; Cukinia surowa 200; Cebula surowa 100; Olej rzepakowy 20; Woda 200
+Barszcz z uszkami|330|100|Barszcz czerwony 250; Uszka z grzybami 80
+Kapusta z grochem|150|80|Kapusta kiszona 800; Groch łuskany suchy 300; Woda 700; Cebula surowa 150; Olej rzepakowy 60
+Kapusta z grzybami|150|75|Kapusta kiszona 1000; Grzyby shiitake suszone 40; Woda 300; Cebula surowa 150; Olej rzepakowy 60; Mąka pszenna 15
+Kutia|100|100|Kasza jęczmienna (pęczak) ugotowana 500; Mak 150; Woda 150; Miód 150; Orzechy włoskie 100; Rodzynki 100; Migdały 50
+Kluski z makiem|100|100|Makaron jajeczny ugotowany 600; Mak 150; Woda 150; Miód 120; Rodzynki 60; Orzechy włoskie 50; Masło 20
+Opłatek wigilijny|2|58|Mąka pszenna 100; Woda 60
+Karp w galarecie|150|85|Karp surowy 1000; Marchew surowa 150; Woda 700; Żelatyna 20
+Gołąbki z kaszą i grzybami|150|85|Kapusta biała surowa 700; Kasza gryczana ugotowana 600; Pieczarki smażone z cebulą 300; Olej rzepakowy 50
+Faworki (chrust)|15|80|Mąka pszenna 500; Jajko 110; Śmietana 18% 120; Smalec 170; Cukier puder 70
+Mazurek kajmakowy|60|90|Mąka pszenna 300; Masło 200; Cukier puder 100; Jajko 55; Kajmak (dulce de leche) 500; Orzechy włoskie 80
+Jajko faszerowane|60|100|Jajko na twardo 500; Majonez 70; Pieczarki smażone z cebulą 60; Szczypiorek 15
+Tatar wołowy|120|100|Polędwica wołowa surowa 500; Jajko 55; Cebula surowa 60; Ogórek kiszony 60; Olej rzepakowy 15
+Koreczki (ser, szynka, oliwka)|12|100|Ser żółty gouda 100; Szynka wieprzowa (wędlina) 80; Oliwki 40
+Szaszłyk z karkówki|150|70|Karkówka surowa 700; Boczek wędzony surowy 100; Papryka czerwona surowa 200; Cebula surowa 200; Olej rzepakowy 20
+Grzane wino|200|95|Wino wytrawne 1000; Miód 60; Pomarańcza 100
+Tort śmietankowy|120|92|Jajko 330; Mąka pszenna 160; Cukier 260; Śmietana 30% 600; Dżem 200

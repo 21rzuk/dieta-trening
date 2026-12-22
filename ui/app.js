@@ -284,11 +284,12 @@ const WHMX={w:999,r:100},whAt=(b,st,n)=>r((n>0?Math.floor(b/st+1e-9)*st+n*st:n<0
 const whNb=(e,f,v)=>{const R=whR(e,f,v),a=whAt(R.b,R.st,-1),z=whAt(R.b,R.st,1);return R.none?['',kg(R.b)]:[a<(f==='r'?1:0)?'':kg(a),z>WHMX[f]?'':kg(z)]}; // sąsiednie wartości w polu: mniejsza nad liczbą, większa pod nią
 function wuSet(e,ei){ // rozgrzewka i krążki do nowego ciężaru
   const wu=$('#wu'+ei),x=wuT(e);if(wu&&wu.textContent!==x){wu.textContent=x;wu.hidden=!x}}
-function setVal(w,ei,si,f,v,src){ // nowa wartość w serii; za kilogramami idą kolejne niezrobione serie z tym samym ciężarem, za powtórzeniami nic
+function setVal(w,ei,si,f,v,src){ // nowa wartość w serii; za kilogramami idą kolejne niezrobione serie z tą samą liczbą
+  // za powtórzeniami tylko przy pierwszym razie, bo wtedy dół zakresu z planu to domysł. Z celem i w pustych seriach zmiana dotyczy jednej (decyzja z 1.22.2)
   const e=w.ex[ei],old=e.sets[si][f],show=j=>{const s=e.sets[j],k=document.querySelector(`.sk[data-e="${ei}"][data-s="${j}"]`),el=document.querySelector(`input[data-f="${f}"][data-e="${ei}"][data-s="${j}"]`);
     if(k){k.querySelector('[data-p=w]').textContent=skP(e,s);k.querySelector('[data-p=r]').textContent=s.r||'–';k.setAttribute('aria-label',skA(e,s,j))}if(el&&el!==src)el.value=cm(v)};
   e.sets[si][f]=v;show(si);
-  if(f==='w')for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x.w)!==String(old))break;x.w=v;show(j)}
+  if(f==='w'||num(v)&&num(old)&&e.tw==null&&!lastSets(e.name,w.id))for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x[f])!==String(old))break;x[f]=v;show(j)}
   if(f==='w')document.querySelectorAll('.ex.on .pr').forEach(x=>x.classList.remove('pr')); // to już nie propozycja
   if(f==='w'&&!wd)wuSet(e,ei); // przy kręceniu kołem dopiero po oderwaniu palca
   const g=document.querySelector(`.set.nx[data-e="${ei}"][data-s="${si}"] .wh[data-w="${f}"]`);if(g)whNb(e,f,v).forEach((t,i)=>{g.children[i].textContent=t})}
@@ -1243,7 +1244,6 @@ const A={
     const po=!s.done&&!!odz&&odz.s===s&&Date.now()-odz.at<(odz.v===wyn(s)?2e4:6e4);if(s.done)odz={s,t:s.t,v:wyn(s),at:Date.now()};
     s.done=!s.done;gone();if(s.done)s.t=po&&odz.t||Date.now();else delete s.t;selS=s.done?nextS(w,+d.e):{x:e,s:+d.s};
     if(s.done&&selS&&selS.x===e&&nil(e.sets[selS.s].r))e.sets[selS.s].r=s.r; // następna seria bez powtórzeń zaczyna od zrobionych przed chwilą
-    if(s.done&&e.tw==null&&!lastSets(e.name,w.id)){const i=+d.s,z=[range(exReps(e)).lo,(e.sets[i-1]||{}).r].map(String);for(const x of e.sets.slice(i+1))if(!x.done&&z.includes(String(x.r)))x.r=s.r} // pierwszy raz: dół zakresu z planu to tylko domysł, więc kolejne serie przejmują zrobione powtórzenia. Z celem zmiana dotyczy jednej serii (decyzja z 1.22.2)
     put('workouts',w.id);
     if(s.done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}if(!po){restLen=restFor(e.name)*1000;restEnd=Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen)}wake(true);if(pr)toast('Nowy rekord: '+e.name);else if(po)ok()}
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();

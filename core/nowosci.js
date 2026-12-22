@@ -2,7 +2,7 @@
    Przy każdej wersji, w której ktoś zobaczy coś nowego, dopisz tu wiersz (same poprawki błędów go nie potrzebują).
    v: wersja, k: klucz (dokąd prowadzi „Pokaż”, mówi NWG w ui/app.js; bez wpisu w NWG nie ma przycisku), g: grupa na liście,
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
-export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Postęp'],['ustaw','Ustawienia']];
+export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
   {v:'1.39.0',k:'karta',g:'dieta',t:'Posiłek jednym stuknięciem',o:'Pusty posiłek podpowiada dwa zestawy z Twoich wpisów. Zaraz po wpisaniu możesz w nim zmienić jedną rzecz: „Inaczej?”.',w:'Dieta › pusty posiłek',b:'Pojawi się przy pustym posiłku, gdy będzie z czego podpowiadać'},
   {v:'1.39.0',k:'zwiniety',g:'trening',t:'Trening bez odklikiwania',o:'Otwarte jest tylko ćwiczenie, które robisz. Nieodhaczone serie dopiszesz na końcu jednym stuknięciem.',w:'W treningu › Zakończ'},
@@ -12,14 +12,14 @@ const WSPOLNE=[
   {v:'1.37.0',k:'sedzia',g:'trening',t:'Sędzia: aparat liczy powtórzenia',o:'Próbna wersja, „Pokaż” ją włącza. Postaw telefon i zrób serię. Liczy sam, połówek nie zalicza i wpisuje wynik.',w:'W treningu › ⋯ przy ćwiczeniu'},
   {v:'1.36.0',k:'kciuk',g:'trening',t:'Trening pod kciukiem',o:'Dni i Start są na dole. W trakcie treningu kilogramy, powtórzenia i ptaszek też, zawsze w tym samym miejscu. Dzień zmienisz, przesuwając plakat w bok.',w:'Trening › pasek na dole',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.35.0',k:'pasek',g:'dieta',t:'Mniej kart nad śniadaniem',o:'Waga, trening i basen stoją w jednym pasku. Ptaszek zapisuje, palec w bok zmienia liczbę. Przypomnienie o kopii jest pod posiłkami.',w:'Dieta › nad śniadaniem',b:'Pasek pokaże się, gdy będzie coś do zapisania na dziś'},
-  {v:'1.35.0',k:'sila',g:'postep',t:'Siła jest teraz w Treningu',o:'Wynik ćwiczenia i plan na 12 tygodni są w jednym miejscu. W Postępie zostają kalendarz i waga.',w:'Trening › Progres',b:'Progres pokaże się po pierwszym treningu z planu'},
+  {v:'1.35.0',k:'sila',g:'postep',t:'Siła jest teraz w Treningu',o:'Wynik ćwiczenia i plan na 12 tygodni są w jednym miejscu. Kalendarz i waga są pod datą na górze Diety.',w:'Trening › Progres',b:'Progres pokaże się po pierwszym treningu z planu'},
   {v:'1.34.0',k:'podaj',g:'trening',t:'Podaj plan albo posiłek kodem',o:'Pokazujesz kod, druga osoba celuje aparatem i ma cały plan albo ten sam obiad.',w:'Trening › ⋯ przy planie › Podaj plan, a posiłek: Dodaj › Skanuj › Kod'},
   {v:'1.33.0',k:'ruchomy',g:'trening',t:'Plan zmieniany palcem',o:'Stuknij ćwiczenie i zmień serie, powtórzenia albo ciężar. Za kropki po lewej przeciągniesz je wyżej, niżej albo na inny dzień.',w:'Trening › ćwiczenie w planie',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.31.0',k:'palec',g:'dieta',t:'Zjedz palcem',o:'Zamiast wpisywać porcję, zjedz ją z ekranu: kawałek pizzy, pół szklanki mleka, trzy jajka.',w:'Dodaj › dowolny produkt'},
   {v:'1.30.0',k:'trening',g:'trening',t:'Trening od nowa',o:'Najbliższy trening z ciężarami na dziś, progres od głównych bojów i zwykła lista treningów.',w:'Trening',b:'Pokaże się, gdy skończysz trwający trening'},
   {v:'1.28.0',k:'etykieta',g:'dieta',t:'Własny produkt ze zdjęcia etykiety',o:'Zdjęcie tabeli z opakowania, a kalorie i makro przepisują się same.',w:'Dodaj › Skanuj › Etykieta'},
   {v:'1.27.0',k:'historia',g:'ustaw',t:'Historia z Hevy, Strong i FitNotes',o:'Stare treningi z pliku, żeby cele liczyły się od razu z nich.',w:'Ustawienia › Dane'},
-  {v:'1.26.0',k:'liczby',g:'postep',t:'Duże liczby palcem w bok',o:'Gramy, waga, makro i minuty bez klawiatury. Stuknięcie w liczbę dalej pozwala ją wpisać.',w:'Postęp › Waga i każda duża liczba z − i +'},
+  {v:'1.26.0',k:'liczby',g:'postep',t:'Duże liczby palcem w bok',o:'Gramy, waga, makro i minuty bez klawiatury. Stuknięcie w liczbę dalej pozwala ją wpisać.',w:'Dieta › Waga i każda duża liczba z − i +'},
   {v:'1.26.0',k:'wybor',g:'trening',t:'Ćwiczenie z listy, z ostatnim wynikiem',o:'Przy zamianie najpierw to, co już było robione na tę samą partię.',w:'W treningu › ⋯ przy ćwiczeniu › Zamień na inne'},
   {v:'1.25.8',k:'porcje',g:'dieta',t:'Porcje, które pasują do produktu',o:'Łyżeczka oliwy, plaster sera, garść orzechów zamiast 50–250 g wszędzie.',w:'Dodaj › dowolny produkt'},
   {v:'1.25.5',k:'przerwa',g:'trening',t:'Poprawka ciężaru nie zeruje przerwy',o:'Zmień kilogramy w zrobionej serii i stuknij ptaszek, a odliczanie leci dalej.',w:'W treningu › zrobiona seria'},

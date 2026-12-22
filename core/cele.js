@@ -53,9 +53,10 @@ export const bandOf=(kcal,floor=0)=>{const half=Math.max(100,r50(0.05*kcal));ret
 // numer dnia z klucza RRRR-MM-DD (do przeglądu), niezależny od strefy czasowej
 export const dayNo=k=>Math.round(Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))/864e5);
 /* Przegląd co 4 tygodnie (dział żywieniowy, narzędzie cel.js z regułą wody 0,7 kg; decyzja z 20 gru: jako propozycja).
-   days: [{d: numer dnia, w: masa|null, kcal: suma z dziennika|null, n: liczba wpisów}]; okno 28 ostatnich dni, wszystkie po `since`
+   days: [{d: numer dnia, w: masa|null, kcal: suma z dziennika|null}]; okno 28 ostatnich dni, wszystkie po `since`
    (7 dni po każdej zmianie celu). Wynik: zawczesnie, malowazen, woda (again: 28), info (bez pełnego dziennika: sam trend),
-   bezzmian albo propozycja {k, from, to}. Pełny dziennik: 24 z 28 dni z co najmniej 3 wpisami i 60% celu; dzień ponad 2,5 × cel
+   bezzmian albo propozycja {k, from, to}. Pełny dziennik: 24 z 28 dni z co najmniej 70% celu, bez liczenia
+   wpisów (kto je dwa duże posiłki, też ma przegląd, a dziennik bez kolacji nie obniża celu); dzień ponad 2,5 × cel
    to literówka (np. 9000 kcal) i odpada. bezzmian z low: dane mówią „mniej”, ale cel jest już na dolnej granicy.
    Gdy wzór pasuje, a masa zmieniła się tak, że plan daje cel inny o 100 kcal lub więcej, też jest propozycja (k bez zmian). */
 const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
@@ -70,7 +71,7 @@ export function review({days,today,since,prof,target,plannedRate}){
   // woda: tydzień odstaje od linii o ponad 0,7 kg albo mediana skacze z tygodnia na tydzień o ponad 0,7 kg ponad trend
   const jump=P.some(([x,y],i)=>i>0&&x===P[i-1][0]+1&&Math.abs(y-P[i-1][1]-sw)>0.7);
   if(jump||P.some(([x,y])=>Math.abs(y-(b+sw*x))>0.7))return{kind:'woda',again:28};
-  const slope=sw/7,pl=plan(prof),full=L.filter(x=>x.kcal!=null&&(x.n||0)>=3&&x.kcal>=0.6*target&&x.kcal<=2.5*target);
+  const slope=sw/7,pl=plan(prof),full=L.filter(x=>x.kcal!=null&&x.kcal>=0.7*target&&x.kcal<=2.5*target);
   const out={slopeKgWk:+(slope*7).toFixed(2),plannedKgWk:+(prof.w*plannedRate/100).toFixed(2)};
   if(full.length<24)return{kind:'info',...out};
   const obs=full.reduce((a,x)=>a+x.kcal,0)/full.length-slope*7700,step=Math.max(-200,Math.min(200,(obs-pl.est)/2));

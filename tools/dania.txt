@@ -201,7 +201,15 @@ Pieczeń rzymska|150|82|Mięso mielone wieprzowe surowe 800; Jajko na twardo 200
 Tymbaliki drobiowe|150|95|Bulion drobiowy (rosół) 600; Kurczak (mięso bez skóry) gotowany 300; Marchew gotowana 100; Groszek zielony gotowany 60; Jajko na twardo 100; Żelatyna 20
 Sałatka gyros|200|100|Pierś z kurczaka smażona 300; Kapusta pekińska surowa 350; Kukurydza z puszki 200; Ogórek konserwowy (koperkowy) 200; Cebula czerwona 80; Majonez 120; Ketchup 80
 Ajerkoniak|50|97|Żółtko 140; Cukier puder 200; Mleko 3,2% 250; Wódka 400
+# Ciepłe sosy do obiadu, porcja to chochelka
+Sos pieczarkowy|80|85|Pieczarki surowe 500; Cebula surowa 100; Śmietana 18% 200; Bulion drobiowy (rosół) 200; Masło 30; Mąka pszenna 15
+Sos grzybowy|80|85|Woda 500; Grzyby shiitake suszone 40; Cebula surowa 80; Śmietana 18% 200; Masło 30; Mąka pszenna 20
+Sos pieczeniowy|80|90|Bulion drobiowy (rosół) 500; Cebula surowa 60; Masło 30; Mąka pszenna 30
+Sos śmietanowy|80|90|Śmietana 18% 300; Bulion drobiowy (rosół) 200; Masło 20; Mąka pszenna 15
+Sos koperkowy|80|90|Bulion drobiowy (rosół) 300; Śmietana 18% 200; Masło 20; Mąka pszenna 20; Koperek 20
 # Popularne dania i ciasta z cukierni, których brakowało przy wpisywaniu (23.12.2026)
+Zupa mleczna z makaronem|350|100|Mleko 2% 250; Makaron ugotowany 100; Cukier 5
+Spaghetti aglio e olio|300|100|Makaron ugotowany 250; Oliwa z oliwek 25; Czosnek 8; Natka pietruszki 5
 Makaron z pesto|300|100|Makaron ugotowany 250; Pesto 40; Parmezan 10
 Risotto z grzybami|350|100|Ryż biały średnioziarnisty ugotowany 230; Pieczarki smażone 70; Cebula smażona 15; Masło 15; Parmezan 15; Wino do gotowania 10
 Matcha latte|250|100|Mleko 2% 220; Woda 25; Cukier 5

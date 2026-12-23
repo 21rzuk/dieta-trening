@@ -198,6 +198,13 @@ Pieczeń rzymska|264|16.6|18.7|6.3|150
 Tymbaliki drobiowe|78|10.6|2.9|1.9|150
 Sałatka gyros|128|8.5|8.1|5.6|200
 Ajerkoniak|240|3.2|4.7|22.6|50
+Sos pieczarkowy|90|2.8|7.1|5|80
+Sos grzybowy|109|1.6|8.3|8|80
+Sos pieczeniowy|67|1.2|4.7|5.3|80
+Sos śmietanowy|158|2.1|14.7|4.7|80
+Sos koperkowy|121|1.9|10.6|4.8|80
+Zupa mleczna z makaronem|84|3.9|1.7|13.3|350
+Spaghetti aglio e olio|212|5|9.5|27.1|300
 Makaron z pesto|194|7|6.7|26.3|300
 Risotto z grzybami|144|3.7|5.3|19.9|350
 Matcha latte|53|3|1.8|6.3|250

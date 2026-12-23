@@ -198,6 +198,13 @@ Meatloaf with egg|264|16.6|18.7|6.3|150
 Chicken in aspic|78|10.6|2.9|1.9|150
 Gyros salad|128|8.5|8.1|5.6|200
 Advocaat|240|3.2|4.7|22.6|50
+Mushroom sauce|90|2.8|7.1|5|80
+Wild mushroom sauce|109|1.6|8.3|8|80
+Gravy|67|1.2|4.7|5.3|80
+Cream sauce|158|2.1|14.7|4.7|80
+Dill sauce|121|1.9|10.6|4.8|80
+Milk soup with pasta|84|3.9|1.7|13.3|350
+Spaghetti aglio e olio|212|5|9.5|27.1|300
 Pasta with pesto|194|7|6.7|26.3|300
 Mushroom risotto|144|3.7|5.3|19.9|350
 Matcha latte|53|3|1.8|6.3|250

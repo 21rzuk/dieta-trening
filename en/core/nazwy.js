@@ -1945,7 +1945,16 @@ export const JEDZENIE=[
 ["Śliwki węgierki","Damson plums"],
 ["Młoda kapusta","Spring cabbage"],
 ["Kebab w bułce","Kebab in a bun"],
-["Pasta z makreli","Mackerel spread"]];
+["Pasta z makreli","Mackerel spread"],
+["Sos pieczarkowy","Mushroom sauce"],
+["Sos grzybowy","Wild mushroom sauce"],
+["Sos pieczeniowy","Gravy"],
+["Sos śmietanowy","Cream sauce"],
+["Sos koperkowy","Dill sauce"],
+["Zupa mleczna z makaronem","Milk soup with pasta"],
+["Spaghetti aglio e olio","Spaghetti aglio e olio"],
+["Groszek ptysiowy","Soup puffs (choux)"],
+["Sos słodki chili","Sweet chili sauce"]];
 export const SPOSOBY=[
 ["Piekarnik","Oven"],
 ["Airfryer","Airfryer"],

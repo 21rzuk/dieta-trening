@@ -219,6 +219,7 @@ Butter cookies|480|6|20|68|20
 Potato chips|536|6.5|34|50|30
 Gummy candy|340|6|0|79|25
 Pretzel sticks|380|10|4|74|30
+Soup puffs (choux)|530|15|32|43|10
 Chocolate bar|488|8|24|59|50
 Cheesecake|300|8|17|28|120
 Poppy seed cake|380|7|15|52|80
@@ -311,6 +312,7 @@ Protein pudding|80|10|1.6|6.5|200
 Lactose-free milk 2%|49|3.3|2|4.7|250
 Heavy cream 30%|292|2.2|30|3.3|20
 Garlic sauce|350|1|34|9|20
+Sweet chili sauce|185|0.5|0.3|45|20
 Tomato pasta sauce|52|1.6|1|8.4|125
 Green pesto|400|4.6|39|7|30
 Red pesto|390|4.6|37|10|30

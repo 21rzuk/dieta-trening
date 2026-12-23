@@ -508,7 +508,7 @@ warzywa z grilla|^warzywa na 225 275
 warzywa z piekarnika i łosoś|^warzywa na 225 275; ^losos 135 165
 kolesław|^surowka z 135 165
 schabowy w chrupiącej panierce|^kotlet schabowy 135 165
-kurczak w cieście|^piers z 135 165
+kurczak w cieście|^kurczak w panierce 135 165
 kawa x2|^kawa czarna 450 550
 kawa x 2|^kawa czarna 450 550
 kawa razy dwa|^kawa czarna 450 550

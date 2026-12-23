@@ -1096,6 +1096,7 @@ const A={
   zapisz(w,full,p){wCaly=full;w.ex.forEach(e=>e.sets=e.sets.filter(s=>s.done));w.ex=wKol(w.ex.filter(e=>e.sets.length));restEnd=0;
     if(!w.ex.length&&!p){del('workouts',w.id);render();return toast('A workout with no sets wasn\'t saved',()=>{S.workouts[full.id]=full;put('workouts',full.id);render()})}
     const la=lastSet(w);delete w.keep;w.end=la&&Date.now()-la>36e5?la+12e4:Date.now(); // Zakończ długo po ostatniej serii: czas treningu do niej
+    if(lsGet('fit.kolo'))lsSet('fit.kaf','1'); // podpowiedź o kafelkach stoi najwyżej przez jeden trening, także u tych, którzy wolą sąsiednią liczbę
     put('workouts',w.id);const{rx,stp,nau}=S.settings;wNau={id:w.id,L:ucz(w)};const L=wNau.L.length;if(L)put('settings','main');
     wUndoFn=()=>{if(L){Object.assign(S.settings,{rx,stp,nau});put('settings','main')}S.workouts[full.id]=full;put('workouts',full.id);close();render()};if(p)return A.zPlanu();render();scrollTo(0,0);wsum(w,wUndoFn)},
   wUndo(){const f=wUndoFn;wUndoFn=null;if(f)f()},

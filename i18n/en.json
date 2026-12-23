@@ -1,5 +1,6 @@
 {
  "teksty": {
+  "Inna": "Other",
   "W treningu › na dole": "During a workout › at the bottom",
   "Przy pizzy, burgerze i kebabie czekają cztery liczby do wyboru. Możesz też wpisać „pizza 700 kcal”.": "Pizza, burgers and kebabs come with four numbers to pick from. You can also type “pizza 700 kcal”.",
   "Liczba obok jednym stuknięciem": "The next number in one tap",
@@ -2135,6 +2136,8 @@
   "McDonald's"
  ],
  "kod": [
+  "kin",
+  "#kin",
   "typu",
   "kal",
   "data-a=\"kal\"",

@@ -242,6 +242,7 @@ body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+
 .etw{margin:0 0 2px;border:2px solid var(--edge);border-radius:4px;overflow:hidden;background:#fff}.etw canvas{display:block;width:100%;max-height:30dvh;object-fit:contain}
 .etg{border-top:2px solid var(--edge)}.wlm{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:16px}.wlm[hidden]{display:none}.wlm u{font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.06em;text-underline-offset:3px}@media(max-width:350px){.ety .mrr .nbv{width:104px}.ety .mrr label{letter-spacing:.03em}}
 .spr label b{display:block;width:max-content;margin:2px 0 -4px;padding:2px 7px 1px;border-radius:3px;background:var(--ink);color:var(--bg);font:700 13px/1.3 var(--cond);letter-spacing:.04em;text-transform:uppercase}.spr .nbv input{text-decoration:underline dashed 2px;text-underline-offset:5px}
+.pfo.okz{height:min(30dvh,240px)}.pfo.okz img{object-fit:cover}.dk .pls label.mwb{margin:0;cursor:pointer}
 .pfo i{position:absolute;inset:0;background:linear-gradient(#fff,#fff) 0 100%/100% 3px no-repeat,#0009;transform:translateY(calc(-100% + var(--cz)*100%));transition:transform .35s ease-out}
 .hs{position:absolute;inset:0;touch-action:pan-y}.hw{position:relative;display:inline-flex}.row.qa{position:relative}.row.qa>.hs{inset:auto 6px auto auto;width:44px;height:44px}.prs .hs{inset:10px 16px auto;width:auto;height:48px}
 @media(prefers-reduced-motion:reduce){.wp,.wp .ptk,.teraz .ptk,.teraz .pn2,.gr.nowe b,.bum{animation:none!important}.pfo i{transition:none}}
@@ -398,7 +399,7 @@ body.kb .kes>p svg{width:auto;max-width:none;height:clamp(84px,calc(100dvh - var
 .plk h2{margin:10px 0 0;font:400 min(72px,18vw)/1.02 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}.plk h2.dl{font-size:min(42px,12vw)}.plo{margin-top:8px;color:#d0d0d0}
 .szb{margin:10px 0 0}.szg{display:block;width:100%;height:auto;fill:#fff}.szb p{margin-top:4px;text-align:center;font-size:14px;color:#b5b5b5}.szb p b{color:#fff}
 .tal{animation:tal .32s cubic-bezier(.2,.9,.3,1.12) calc(var(--i)*90ms + 80ms) backwards}.tal.l{--z:-1}@keyframes tal{from{opacity:0;transform:translateX(calc(var(--z,1)*46px))}}
-.dk .pls .mwb{flex:none;width:76px;height:auto;align-self:stretch;min-height:56px;background:#fff;border-color:#fff;color:#000}.mwb svg{width:30px;height:30px}.obok{flex:none;width:72px;display:flex;flex-direction:column;gap:6px}.dk .pls .obok>*{flex:1;width:100%;min-height:46px}.dk .pls .obok .mwb{margin:0}.obok .inne:not(:only-child) svg{width:16px;height:16px}.obok .mwb svg{width:26px;height:26px}
+.dk .pls .mwb{flex:none;width:76px;height:auto;align-self:stretch;min-height:56px;background:#fff;border-color:#fff;color:#000}.mwb svg{width:30px;height:30px}.obok{flex:none;width:72px;display:flex;flex-direction:column;gap:6px}.dk .pls .obok>*{flex:1;width:100%;min-height:46px}.dk .pls .obok .mwb{margin:0}.obok .inne:not(:only-child) svg{width:16px;height:16px}.obok .mwb svg{width:26px;height:26px}/* z aparatem: „+” na całą szerokość, pod nim aparat i mikrofon */.dk .pls .obok:has(label){display:grid;grid-template-columns:1fr 1fr;width:98px}.obok:has(label) .inne{grid-column:1/3}.dk .pls .obok:has(label)>.mwb{min-width:0;padding:0}
 .mwq{field-sizing:content;min-height:78px;max-height:40vh;font-size:19px!important;line-height:1.35;resize:none}#sheet.mow:has(#q:placeholder-shown) :is(#fl,#on){display:none}#sheet.mow:not(:has(#q:placeholder-shown)) .mwh{display:none}.mwh{font:700 17px var(--cond);margin:12px 0 0;text-align:center}#sheet.mow #fl{margin-top:12px}.pis .mwq{max-height:20vh}
 .pls{display:flex;align-items:center;gap:8px;margin-top:14px}.pls .btn{flex:1;min-height:56px;background:#fff;border-color:#fff;color:#000;font-size:22px}.pls .btn.b2{background:none;color:#fff}.pls:has(.b2) .btn{font-size:17px}.pls .ib{width:56px;height:56px;border:2px solid #6b6b6b;color:#fff}
 .plf .plw{margin:4px 0 0;padding:0 8px}.pls.row{border:0;padding:0;min-height:0}.pls.row pas-n{--ink:#fff;--card:#000;--edge:#fff;color:#fff}.pls.row .btn{margin:0}
@@ -474,5 +475,6 @@ h1,h2,svg,.ring,.wh,.set>input,.nbv,.pas,.kes{-webkit-text-size-adjust:100%}.bar
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Undo</button></div>
 <script type="module" src="ui/app-en.js?v=1.44.0"></script>
+<input id="okf" type="file" accept="image/*" capture="environment" hidden>
 </body>
 </html>

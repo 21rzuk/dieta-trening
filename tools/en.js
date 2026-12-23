@@ -119,7 +119,7 @@ const LATKI = {
     // trening powiedziany jednym zdaniem też zna tylko polskie słowa
     [/import \* as TZ [^\n]*\n/, ''], [/const mowT=[^\n]*\n/, "const mowT=()=>'';\n"], [/let tzW=null[^\n]*\n/, ''], [/const obcy=[^\n]*\n/, ''], [/const jedz=[^\n]*\n/, ''], [/  if\(\$\('#sheet\.mow'\)&&TZ[^\n]*\n/, ''],
     [/  \/\* Zrobiony trening mówiony[\s\S]*?  tzP\(d\)[^\n]*\n/, ''], [/  else if\(t\.id==='tzq'\)[^\n]*\n/, ''],
-    ["else if(e.target.id==='tzq'){e.preventDefault();e.target.blur()}", ''],
+    ["else if(e.target.id==='tzq'||e.target.dataset.tz){e.preventDefault();e.target.blur()}", ''],
     // stół zna polskie święta i polskie potrawy
     [/import \{STOLY,[^\n]*\n/, ''],
     [/  const zs=!\(swieto\(cur\)[^\n]*\n  if\(zs\)[^\n]*\n  const trwa=zkTrwa\(\)[^\n]*\n  if\(trwa&&!gotowe\)[^\n]*\n/, ''],

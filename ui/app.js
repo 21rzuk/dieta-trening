@@ -738,8 +738,8 @@ let garN=0; // numer garnka w karcie
 /* Jeden garnek to jeden posiłek: „na obiad kilogram ziemniaków na cztery osoby, na kolację dwa tosty” dzieli tylko obiad (d: to już sam kawałek). Bez podanych ilości nie ma czego dzielić, więc nie ma też pytania. */
 function garRozb(t,k,m,gar,d){const D0=d?null:dzienZ(t,k!==cur?1:0);if(D0&&D0.length>1)return D0.flatMap(x=>garRozb(x.txt,k,x.m>=0?x.m:m,gar,1));
   const G=garnek(t),s=G?G.txt:t,D=dzienZ(s,k!==cur?1:0)||[{m,txt:s}],q=garN++,na0=G?G.na:0;
-  let L=bezNazwy(D.flatMap(d=>zCz(d.txt,d.m>=0?d.m:m)).map(x=>({...x,k,q,...G?{gr:1}:{},il:x.il||!x.brak&&(ILE_T.test(nz(x.txt))||zJaj(x,s)||na0>1&&jedna(x))})));
-  if(G)L=L.map(x=>x.brak||x.kc||x.il?x:na0>1&&/^pizza/.test(nz(x.name))?{...x,g:x.g*1.6,il:true}:G.moje!==1?{...x,g:Math.round(x.g*G.moje),n:1}:x); // „pizza na dwie osoby” to pół całej pizzy, a „zjadłem dwie porcje” lasagne to dwie
+  let L=bezNazwy(D.flatMap(d=>zCz(d.txt,d.m>=0?d.m:m)).map(x=>({...x,k,q,...G?{gr:1}:{},il:x.il||!x.brak&&(ILE_T.test(nz(x.txt))||zJaj(x,s)||na0>1&&jedna(x))})),s);
+  if(G)L=L.map(x=>x.brak||x.kc||x.il?x:na0>1&&/^pizza/.test(nz(x.name))?{...x,g:x.g*1.6,il:true}:G.moje!==1&&!G.czesc?{...x,g:Math.round(x.g*G.moje),n:1}:x); // „pizza na dwie osoby” to pół całej pizzy, a „zjadłem dwie porcje” lasagne to dwie
   if(!G)L=doKawy(dopisz(L,t,BASE,S.settings.tl),t,S.settings.np);
   const na=G?na0||(G.wie?+lsGet('fit.osob')||0:1):1,P=G?zGarnka(L,t):L;
   if(!L.some(x=>x.il)||na===1&&(G&&G.wie||!duzo(P)))return P;

@@ -53,3 +53,17 @@ chleb z mąki żytniej|chleb zytni=40
 naleśniki z mąki gryczanej z serem|nalesniki z serem=200
 kluski w maku|kluski z makiem=100
 bułka z makiem i kawa|bulka=60;mak=10;kawa=250
+zestaw nuggetsów i cola|nugget=108;frytki=150;cola=330
+zestaw nuggetsów dziewięć sztuk z ketchupem|nugget=162;frytki=150;ketchup=20
+zestaw 9 nuggetsów z maka i cola|nugget=164;frytki srednie=114;cola=330
+zestaw stripsów z kfc trzy sztuki|strips.*kfc=96;frytki.*kfc=80
+dwa zestawy big mac|big mac=470;frytki srednie=228
+dwa zestawy nuggetsów|nugget=216;frytki=150
+byłem na macu, dwa cheeseburgery i cola|cheeseburger.*mcdonald=240;cola=330
+mcdonald's big mac i małe frytki|big mac=235;frytki male=80
+kfc: longer, frytki i cola|longer=127;frytki.*kfc=80;cola=330
+kfc twister i frytki|twister=226;frytki.*kfc=80
+mak: big mac i frytki|big mac=235;frytki srednie=114
+żabka hot dog i kawa|hot dog=150;kawa=250
+mak i miód|mak=10;miod=15
+maca z masłem|maca=5;maslo=10

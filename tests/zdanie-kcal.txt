@@ -437,3 +437,12 @@ dwa smażone jajka i chleb|260|380
 pizza i dwa żubry|1050|1350
 kebab i tyskie|950|1200
 energetyk i baton|230|400
+# cała nazwa po czymś: gdy ktoś jadł osobno podobne rzeczy, pełna nazwa dania to nadal jedna rzecz
+kawa latte, mleko 100 ml >> kawa z mlekiem|40|90
+kawa latte, mleko 100 ml >> kawusia z mlekiem i ciastko|90|220
+drożdżówka, ser feta 50 g >> drożdżówka z serem|230|340
+sałatka gyros, pierś z kurczaka pieczona >> sałatka z kurczakiem|200|420
+tuńczyk w sosie własnym, sałatka grecka >> sałatka z tuńczykiem|150|360
+tost francuski, ser gouda 30 g >> tost z serem|200|360
+naleśniki, ser na grill 80 g >> naleśniki z serem|300|480
+ryż ugotowany 150 g, jabłko >> ryż z jabłkami|250|480

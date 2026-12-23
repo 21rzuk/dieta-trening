@@ -93,9 +93,9 @@ const zgoda=(p,r)=>(/a$/.test(p)?/a$/:/e$/.test(p)?/[oeiy]$/:/[bcdfghjklmnprstwz
 /* Dania mówione kilkoma słowami, z których każde ma swój produkt. „Spaghetti z pesto” to makaron, „barszcz biały” żurek, a „sałatka z fetą” grecka. */
 const PO_Z=/^ze?$/,
   /* Miejsce po „z”, „w”, „na”: [słowo, sieć z dużej bazy albo '', drugie słowo]. „Bułka w maku” i „chleb z mąki” to nie McDonald. */
-  LOKAL=[[/^(mcdonald|makdonald|macdonald)\w*$/,"McDonald's"],[/^ma[ck][au]$/,"McDonald's"],[/^mc$/,"McDonald's",/^donald/],[/^kfc\w{0,2}$/,'KFC'],[/^orlen(u|ie)?$/,'Stop Cafe Orlen'],[/^ma(x|ks)(a|ie|u)$/,'MAX Premium Burgers'],
+  LOKAL=[[/^(mcdonald|makdonald|macdonald)\w*$/,"McDonald's"],[/^ma[ck][au]$/,"McDonald's"],[/^mc$/,"McDonald's",/^donald/],[/^kfc\w{0,2}$/,'KFC'],[/^orlen(u|ie)?$/,'Stop Cafe Orlen'],[/^ma(x|ks)(a|ie|u)$/,'MAX Premium Burgers'],[/^zabkas$/,'Żabka Cafe'],[/^taco$/,'Taco Bell',/^bell/],
     [/^burger\w*$/,'',/^king/],[/^pizz[ay]$/,'',/^hut/],[/^da$/,'',/^grass?o/],[/^(uber|bolt|wolt)a?$/,'',/^(eats?|food)\w*$/],[/^pyszne$/,'',/^pl$/],
-    [/^(zabkas|lidl[au]|biedron(ki|ce)|dino|kauflan\w+|auchana?|carrefour\w*|netto|aldi\w*|subway\w{0,2}|starbucks\w*|domino\w*|telepizz\w+|ubera?|bolta|wolta|glovo|pyszne|bk|bp|shell\w{0,2}|pizzerii|piekarni|sklepu)$/,'']];
+    [/^(lidl[au]|biedron(ki|ce)|dino|kauflan\w+|auchana?|carrefour\w*|netto|aldi\w*|subway\w{0,2}|starbucks\w*|domino\w*|telepizz\w+|ubera?|bolta|wolta|glovo|pyszne|bk|bp|shell\w{0,2}|pizzerii|piekarni|sklepu)$/,'']];
 const SIEC=/^((mc|mak|mac)donald\w*|kfc|orlen|zabkas|lidl|biedronka|starbucks|subway)$/;
 /* „mak royal”, „mc chicken”, „dwa big maki”, „wieśmak”: nazwy z McDonalda tak, jak pisze je dyktowanie i jak się je odmienia */
 const mcN=t=>nz(t).replace(/\bbig ma[ck](i|a|ow|iem|em|u)?\b/g,'big mac').replace(/\bwies ?ma[ck](i|a|ow|iem|em|u)?\b/g,'wiesmac').replace(/\b(?:mc|ma[ck]i?|mek) ?(?=r[oa][jy]al|chi[ck]+en|czik[ae]n|w?rap|doub?l|dabl|fl[ua]r+[iy]|m[ua]f+in|nug+et)/g,'mc')
@@ -122,9 +122,9 @@ function dania(T){
     const m=LOKAL.find(x=>x[0].test(n.r)&&(!x[2]||x[2].test(R(i+2))));if(!m||/^ma[ck][au]$/.test(n.r)&&(/u$/.test(n.r)?!/^(we?|na)$/.test(p.r)||T[i-1]?.t==='w':p.r[0]==='w'))continue;
     if(m[1])T.siec=m[1];const k=m[2]?3:2;if(/^zestaw/.test(R(i-1)))T[i-1].b=T[i+k-1].b;T.splice(i,k);if(T[i]?.t==='w'&&T[i].r==='s')T.splice(i,1);i--}
   // „kfc: longer i frytki”, „mcdonald's big mac”, „mak: dwa cheeseburgery”: sama nazwa miejsca obok jedzenia
-  for(let i=0;i<T.length;i++){const r=R(i),x=T[i];if(!r||x.cale||!T.some(t=>t.t==='w'&&t!==x))continue;const q=T.slice(i+1).find(t=>t.t==='w'),k=/^ma?c$/.test(r)&&/^donald/.test(R(i+1))?2:1;
+  for(let i=0;i<T.length;i++){const r=R(i),x=T[i];if(!r||x.cale||!T.some(t=>t.t==='w'&&t!==x))continue;const q=T.slice(i+1).find(t=>t.t==='w'),k=/^ma?c$/.test(r)&&/^donald/.test(R(i+1))||r==='taco'&&/^bell/.test(R(i+1))?2:1;
     if(!(k>1||SIEC.test(r)||/^ma[ck]$/.test(r)&&!T.slice(0,i).some(t=>t.t==='w')&&q&&(q.mc||/^(cheeseb|czi[sz]b|hamburg|nug)/.test(q.r))))continue;
-    const m=LOKAL.find(l=>l[1]&&l[0].test(/^ma[ck]$/.test(r)?'maka':k>1?'mcdonald':r));if(m)T.siec=m[1];T.splice(i,k);if(T[i]?.t==='w'&&T[i].r==='s')T.splice(i,1);if(T[i]?.t==='|'&&(!i||T[i-1].t==='|'))T.splice(i,1);i--}
+    const m=LOKAL.find(l=>l[1]&&l[0].test(/^ma[ck]$/.test(r)?'maka':k>1&&r!=='taco'?'mcdonald':r));if(m)T.siec=m[1];T.splice(i,k);if(T[i]?.t==='w'&&T[i].r==='s')T.splice(i,1);if(T[i]?.t==='|'&&(!i||T[i-1].t==='|'))T.splice(i,1);i--}
   for(let i=0;i<T.length-1;i++)if(T[i].t==='A'&&/^(kostka|tabliczka)$/.test(T[i].u||'')&&/^(milk[aię]|wed(el|la|lem)|wawel\w{0,2}|goplan\w|lindt\w{0,2}|ritter\w*|toblerone|studentsk\w+|alpen)$/.test(R(i+1)))T.splice(i+1,0,{...T[i+1],b:T[i+1].a,r:'czekolady',s:stem('czekolady')}); // „pięć kostek milki”
   // „zestaw big mac z colą”, „mcroyal w zestawie”: do burgera z sieci dochodzą frytki (T.zest: jak duże). „Zestaw surówek” to surówka, a „zestaw nuggetsów” nuggetsy; tylko z sushi jest osobnym daniem
   for(let i=0;i<T.length;i++){if(!/^zestaw(u|em|ie|y|ow|ik)?$/.test(R(i))||T[i].cale||/^(sushi|maki|nigiri)$/.test(R(i+1))||/^sushi/.test(R(i-1))||T[i+1]?.t==='A'&&!/^nug/.test(R(i+2)))continue;if(!T.some(t=>t.t==='w'&&t!==T[i]&&!DO_ZEST.test(t.r))){T[i]={...T[i],s:'#zestaw'};continue} // samo „zestaw z maka”: nie wiadomo jaki, więc pytanie o kalorie
@@ -754,20 +754,20 @@ export function zdanie(tekst,kandydaci){
 
 /* „mcchicken i małe frytki”: nazwy z sieci (F) są poza listą do rozpoznawania, więc kawałek, którego zdanie nie zna, porównuje się jeszcze z ich początkami. Nazwa niepełna („zinger”) prosi o sprawdzenie.
    W.siec: sieć powiedziana wprost („frytki z maka”, „w kfc”); wtedy także „nuggetsy”, „stripsy” i „lody” są stamtąd. W.zest: „zestaw big mac”, więc dochodzą frytki. */
-const slS=t=>nz(t).split(/[^a-z0-9]+/).filter(Boolean).map(stem),pamS=new WeakMap;
+const slS=t=>nz(t).split(/[^a-z0-9]+/).filter(r=>r&&!/^ze?$/.test(r)).map(stem),pamS=new WeakMap;
 const rozm=r=>DUZY.test(r)?'d':MALY.test(r)?'m':SREDNI.test(r)?'s':'';
-const ILE0=/^(\d+(?:\.\d+)?|dwa|dwie|trzy|cztery|piec|szesc|siedem|osiem|dziewiec|dziesiec|dwanascie|pol)\s+(.+)$/,ZWYKLE=/^(burger|kanapk|salat|sos|zup|kurcz|ryz|ser|pizz|kaw|herbat|wod|sok|cola|hot|tost|sernik|kukuryd|jajk|tortill)/;
+const ILE0=/^(\d+(?:\.\d+)?|dwa|dwie|trzy|cztery|piec|szesc|siedem|osiem|dziewiec|dziesiec|dwanascie|pol)\s+(.+)$/,ZWYKLE=/^(burger|kanapk|salat|sos|zup|kurcz|ryz|ser|pizz|kaw|herbat|wod|sok|cola|tost|sernik|kukuryd|jajk|tortill)/;
 export function nazwySieci(W,F,gramy){
   const lok=W.siec,zest=W.zest;
-  if(!F.length)return W;let P=pamS.get(F);if(!P)pamS.set(F,P=F.map(f=>{const m=/^(.*) \(([^)]*)\)$/.exec(f.name)||[,f.name,''],R=nz(m[1]).split(/[^a-z0-9]+/).filter(Boolean),k=R.indexOf('szt');return{f,w:R.map(stem),siec:m[2],ile:k>0?+R[k-1]:0,slow:k>0?k-1:R.length,bezR:R.filter(r=>!rozm(r)).map(stem).join(' '),roz:rozm(R.find(rozm)||'')}}));
+  if(!F.length)return W;let P=pamS.get(F);if(!P)pamS.set(F,P=F.map(f=>{const m=/^(.*) \(([^)]*)\)$/.exec(f.name)||[,f.name,''],R=nz(m[1]).split(/[^a-z0-9]+/).filter(r=>r&&!/^ze?$/.test(r)),k=R.indexOf('szt');return{f,w:R.map(stem),siec:m[2],ile:k>0?+R[k-1]:0,slow:k>0?k-1:R.length,bezR:R.filter(r=>!rozm(r)).map(stem).join(' '),roz:rozm(R.find(rozm)||'')}}));
   const siec=x=>{const s=x.brak?'':(/\(([^)]*)\)$/.exec(x.name)||[])[1];return s&&P.some(p=>p.siec===s&&p.f.name===x.name)?s:''};
   if(!lok&&!W.some(x=>x.brak||siec(x)))return W;
   const tak=(s,w)=>s===w||/^(mc)?nug/.test(s)&&/^(mc)?nug/.test(w),od=(p,q,k)=>q.every((s,i)=>tak(s,p.w[k+i]||''));
-  const znajdz=(txt,s0)=>{const m=ILE0.exec(txt=mcN(txt)),n=m?+m[1]||LICZ[m[1]]:0,q=slS(m?m[2]:txt);if(n>50||!/[a-z]{3}/.test(q.join(''))||q[0]==='kubelk'&&q.length<2)return null; // „kubełek z kfc” to kurczak, a w bazie jest tylko kubełek frytek
-    const L=P.filter(p=>(!s0||p.siec===s0)&&(od(p,q,0)||p.w[0]==='burger'&&od(p,q,1)||s0&&p.w.some((_,k)=>od(p,q,k)))).sort((a,b)=>a.slow-b.slow);if(!L.length)return null;
-    let p=L[0];if(p.ile){const G=L.filter(x=>x.siec===p.siec&&x.slow===p.slow&&x.ile);p=G.find(x=>x.ile===n)||G.find(x=>x.ile===1)||(n?G.sort((a,b)=>Math.abs(a.ile-n)-Math.abs(b.ile-n))[0]:G.find(x=>x.ile===6)||p)} // „6 nuggetsów z maka”, „pięć hot wingsów”
+  const znajdz=(txt,s0)=>{/* Żabka to też sklep, więc „szynka z żabki” to nie hot dog z szynką: liczy się tylko początek nazwy */const m=ILE0.exec(txt=mcN(txt)),n=m?+m[1]||LICZ[m[1]]:0,q=slS(m?m[2]:txt);if(n>50||!/[a-z]{3}/.test(q.join(''))||q[0]==='kubelk'&&q.length<2)return null; // „kubełek z kfc” to kurczak, a w bazie jest tylko kubełek frytek
+    const L=P.filter(p=>(!s0||p.siec===s0)&&(od(p,q,0)||p.w[0]==='burger'&&od(p,q,1)||s0&&s0!=='Żabka Cafe'&&p.w.some((_,k)=>od(p,q,k)))).sort((a,b)=>a.slow-b.slow);if(!L.length)return null;
+    let p=L[0];if(p.ile){const G=L.filter(x=>x.siec===p.siec&&x.slow===p.slow&&x.ile);p=G.find(x=>x.ile===n)||G.find(x=>x.ile===1)||(n?G.sort((a,b)=>Math.abs(a.ile-n)-Math.abs(b.ile-n))[0]:G.find(x=>x.ile===(/^churr/.test(q[0])?2:6))||p)} // „6 nuggetsów z maka”, „pięć hot wingsów”
     const ile=p=>p.ile>1?n?n/p.ile:1:p.ile?n||3:n||1,pel=q.length===p.slow,sure=p.ile?!!n&&(pel||!!s0&&p.ile===n):pel,poz=p=>({name:p.f.name,g:/^stripsy /i.test(p.f.name)&&n>1?35*n:ile(p)*gramy(p.f),kcal:p.f.kcal,p:p.f.p,f:p.f.f,c:p.f.c});return{...poz(p),n:p.ile>1||n%1?1:n||1,jed:'szt.',sure,mc:/^(mc|big mac|wiesmac)/.test(m?m[2]:txt)?1:0,pel:pel||q.length>1&&od(p,q,0),inne:sure?[]:L.filter(x=>x!==p).slice(0,3).map(poz),txt}};
-  const tx=x=>x.kan?(x.szt?x.szt+' ':'')+x.kan:x.txt,o=[];for(let i=0;i<W.length;i++){const x=W[i],y=W[i+1],r=y&&!x.brak!==!y.brak&&znajdz(tx(x)+' '+tx(y),lok); // „burger drwala”: jeden, a nie dwa
+  const tx=x=>x.kan?(x.szt?x.szt+' ':'')+x.kan:x.txt,o=[];for(let i=0;i<W.length;i++){const x=W[i],y=W[i+1],r=y&&(!x.brak!==!y.brak||lok&&y.ob==='z')&&znajdz(tx(x)+' '+tx(y),lok); // „burger drwala”, „hot dog z kabanosem z orlenu”: jeden, a nie dwa
     const pl=(r,k)=>r&&k?{...r,g:Math.round(r.g*k)}:r;if(r&&(r.sure||r.pel&&y.ob===1)){o.push(pl(r,x.pl||y.pl));i++;continue}
     const f=x.brak&&!x.gr&&(znajdz(tx(x),lok)||lok&&znajdz(tx(x)));o.push(f?pl(f,x.pl):x);if(f)while(W[i+1]?.ob==='z'&&!W[i+1].brak&&slS(W[i+1].txt).every(s=>slS(f.name).includes(s)))i++} // „kubełek na pół”; „mcwrap z kurczakiem”: kurczak już w nim jest
   // „big mac i frytki”: reszta zamówienia jest z tej samej sieci, jeśli ona to ma; bez rozmiaru średnie

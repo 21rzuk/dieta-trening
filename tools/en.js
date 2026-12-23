@@ -110,7 +110,7 @@ const LATKI = {
     [/  const zs=!\(swieto\(cur\)[^\n]*\n  if\(zs\)[^\n]*\n  const trwa=zkTrwa\(\)[^\n]*\n  if\(trwa&&!gotowe\)[^\n]*\n/, ''],
     ["  if(trwa)return lista();\n", ''],
     ["return(gotowe||new Date().getHours()>=14||dkS==='zak')&&zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a=\"zak\"','Ułóż listę zakupów')}:null}", "return null}"],
-    ["  h+=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());\n", ''],
+    ["  const pod=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());h+=pod; // dzisiejsze święto albo karta po skoku wagi\n", "  const pod='';\n"],
     ["stolSzuk(raw)+", ''],
     [",sw=swieto(cur),bez=zone==='nad'&&sw; // bez: w święto bez „ponad cel”, sama liczba", ";"],
     [/:bez\?`<b class="ok[^\n]*?kcal<\/span>`(?=:zone==='w')/, ''],

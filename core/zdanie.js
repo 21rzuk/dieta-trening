@@ -9,7 +9,7 @@ const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 const KON=/(iego|iemu|iami|iach|owie|ego|emu|ymi|imi|ami|ach|iow|iom|iem|iej|ych|ich|ow|om|em|ej|ym|im|ia|ie|iu|io|ii|a|e|i|o|u|y)$/;
 const SYN={jaj:'jajk',jajeczk:'jajk',marchewk:'marchew',marchw:'marchew',cukr:'cukier',kopr:'koperk',koper:'koperk',jogurc:'jogurt',salac:'salat',omlec:'omlet',bulc:'bulk',
   ugotowan:'gotowan',skir:'skyr',scyr:'skyr',lazani:'lasagn',lasagna:'lasagn',mozarell:'mozzarell',hamburger:'burger',grahamek:'grahamk',cieciork:'ciecierzyc',kartofl:'ziemniak',kur:'kurczak',
-  shak:'szejk',smooth:'koktajl',whey:'odzywk',czips:'chips',keczup:'ketchup',batonik:'baton',pomidorowk:'pomidorow',col:'cola',kol:'cola',peps:'cola'};
+  shak:'szejk',smooth:'koktajl',whey:'odzywk',whe:'odzywk',czips:'chips',keczup:'ketchup',batonik:'baton',pomidorowk:'pomidorow',col:'cola',kol:'cola',peps:'cola'};
 export const stem=w=>{if(/%$/.test(w))return w;let s=w,m=KON.exec(w);if(m&&w.length-m[0].length>=3)s=w.slice(0,-m[0].length);else if(m&&w.length-1>=3&&/[aeiouy]$/.test(w))s=w.slice(0,-1);
   if(s.length>=5||s==='udek')s=s.replace(/([^aeiouy])ek$/,'$1k');s=s.replace(/^wafel$/,'wafl');return SYN[s]||s};
 
@@ -35,7 +35,7 @@ const WAGA={'łyżeczka':[[/oliw|olej/,4.5],['',5]],'łyżka':[[/platki|otreb|na
 /* sztuka tam, gdzie domowa porcja z tabel USDA myli (pomidor 17 g to koktajlowy) albo jej brakuje */
 const SZT=[[/^pomidor(y|ki)? (kokt|cherry)/,15],[/^pomidor/,150],[/^ogorek( obrany| ze sk|$)/,180],[/^parowk/,50],[/^nalesnik/,75],[/^pierog/,28],[/^uszka/,8],[/^(kopytka|kluski)/,12],[/^golabk/,150],[/^placki/,50],[/^racuch/,40],[/^krokiet/,100],
   [/^kabanos/,30],[/krewet/,10],[/^migdal/,1.2],[/^orzechy wlos/,5],[/^orzech|^pistac/,1.5],[/^orzesz/,.8],[/^winogr/,5],[/^borow/,1.5],[/^malin/,4],[/^(pulpet|klops)/,45],[/nugget/,18],[/^sushi/,25],[/^jajka sadz/,50],[/^skrzyd/,90],[/^kurczak pieczony \(cal/,600],[/^kajzerk/,60],
-  [/^bulk/,60],[/^paczek/,70],[/^pizza/,480],[/^ciastk/,12],[/^mandaryn/,70],[/^pomaran/,200],[/^brokul|^kalaf|^ziemniaki got/,0],[/^ziemniak/,100],[/^cukini/,250],[/^sliwk/,45],[/^chleb tost/,25],[/^chleb/,32],[/^croiss/,60],[/^maslo/,10]];
+  [/^bulk/,60],[/^paczek/,70],[/^piernik/,15],[/^pizza/,480],[/^ciastk/,12],[/^mandaryn/,70],[/^pomaran/,200],[/^brokul|^kalaf|^ziemniaki got/,0],[/^ziemniak/,100],[/^cukini/,250],[/^sliwk/,45],[/^chleb tost/,25],[/^chleb/,32],[/^croiss/,60],[/^maslo/,10]];
 /* porcja bez podanej ilości, gdy w tabelach stoi 100 g „bo tak” albo pojedyncza sztuka */
 const PORC=[[/^(szczypior|koper|natka|kolendr|bazylia sw|mieta)/,8],[/^(omlet|jajecznica$)/,120],[/^frytki m|^frytki z p/,150],[/^(smietank|serek smiet|bita)/,30],[/^(pesto|margar|syrop|maslo n)/,15],[/^(chalw|chips|krakers|czekolad|orzesz|slonecz)/,30],[/^croiss/,60],[/^ciasto/,100],[/^(kakao r|kakao$|otreby)/,10],[/^paczek/,70],[/^brokul|^kalaf/,200],[/^odzyw/,30],[/^(pieczark|marchew)/,80]];
 
@@ -60,6 +60,7 @@ function kawalki(tekst){
     if(/^[,;.\n+&:]$/.test(r)){T.push({...x,t:'|'});i++;continue}
     if(/%$/.test(r)){T.push({...x,t:'w',r:r.replace(/\s/g,'').replace(',','.')});i++;continue}
     if(/^(4|cztery)$/.test(r)&&/^ser(y|ow|ami)$/.test(R[i+1]?.r)&&/^pizz/.test(prev?.r)){T.push({...x,r:'cztery',s:stem('cztery'),t:'w',nar:0});i++;continue} // to nazwa, a nie cztery pizze
+    if(r==='x'&&prev?.t==='w'&&num(R[i+1]?.r||'')!==undefined){i++;continue} // „tost x2”: dwa tosty
     // liczba: cyfry, słowa składane (sto osiemdziesiąt), „dwa i pół”
     let n=num(x.o)??num(r),j=i,ap=0;
     if(n!==undefined)j++;
@@ -76,7 +77,7 @@ function kawalki(tekst){
     if(n===0){i=j;continue}
     if(j>i||mm&&mm!==1&&u.length>2||uu&&!(prev?.t==='p'&&!/([ąa]|em|ami)$/.test(R[j].o))){
       if(mm||uu)j++;
-      T.push({t:'A',n:n??1,m:mm||0,u:uu||'',ap,wlk,a:x.a,b:R[j-1].b});wlk=0;i=j;continue}
+      T.push({t:'A',n:n??1,m:mm||0,u:uu||'',ap,wlk,raz:R[i-1]?.r==='x',a:x.a,b:R[j-1].b});wlk=0;i=j;continue}
     if(DUZY.test(r)||MALY.test(r)||SREDNI.test(r)){const v=DUZY.test(r)?1.3:MALY.test(r)?.7:1,nx=R[i+1]?.r||'';
       if(prev?.t==='w'&&(!/^[a-z]/.test(nx)||/^(i|oraz|plus|a)$/.test(nx)||PRZYIM.test(nx)||zgoda(r,prev.r)&&!zgoda(r,nx)))prev.wlk=v;else wlk=v;i++;continue} // „frytki duże i jajko”: duże są frytki, a nie jajko
     if(r==='po'&&/[sc]ku$/.test(R[i+1]?.r)){T.push({...x,t:'p'});i++;continue} // „fasolka po bretońsku”: to nazwa, a nie „po” jako wypełniacz
@@ -215,8 +216,10 @@ export function zdanie(tekst,kandydaci){
       W.splice(i,1,...o?[{...x,o,b:T[x.i].b}]:[],...zawiera(x))}
     else if(s==='kanapk'&&(x.o.reszta>.1&&n||x.A&&!x.A.m&&!x.A.u&&x.A.n>2)&&jedno('chleb'))W.splice(i,1,{...x,o:jedno('chleb'),A:x.A?{...x.A,u:'kromka'}:null,b:T[x.i].b},...zawiera(x))}
   // „skyr 150 migdały 20 miód 10”: goła mała liczba po produkcie to gramy, gdy inne też są w gramach albo rzecz nie ma sztuk
+  // „jajka 3, ziemniaki 200”: trzy jajka, a nie trzy gramy; w gramach są drobiazgi, których nikt nie liczy na sztuki
+  const naSzt=w=>{const n=w.o.c.n,s=zTab(SZT,n)??w.o.c.f.units?.find(u=>u[0]==='szt.')?.[1]??0;return w.A.raz||s>=18||s>=5&&w.A.n<5};
   const wGr=W.some(w=>w.A&&w.po&&!w.A.u&&!w.A.m&&w.A.n>15);
-  for(const w of W)if(w.A&&w.po&&!w.A.u&&!w.A.m&&w.A.n>=(wGr?2:5)&&w.A.n<=15&&(wGr||!zTab(SZT,w.o.c.n)&&!w.o.c.f.units?.some(u=>u[0]==='szt.')))w.A={...w.A,m:1};
+  for(const w of W)if(w.A&&w.po&&!w.A.u&&!w.A.m&&w.A.n>=(wGr?2:5)&&w.A.n<=15&&!naSzt(w)&&(wGr||!zTab(SZT,w.o.c.n)&&!w.o.c.f.units?.some(u=>u[0]==='szt.')))w.A={...w.A,m:1};
   /* „makaron z pesto 300 g”, „ziemniaki z masłem 300 g”: jedna ilość na końcu waży całe danie albo tylko dodatek („jogurt z orzechami 30 g”).
      Rozstrzyga to, do czego jest bliżej: do zwykłej porcji dodatku czy do sumy porcji. */
   for(let i=W.length-1;i>0;i--){const y=W[i],gy=!y.brak&&y.A&&y.po?y.A.m?y.A.n*y.A.m:!y.A.u&&y.A.n>15?y.A.n:0:0;if(!gy)continue;

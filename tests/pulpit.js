@@ -86,6 +86,9 @@ for(const[n,zm,co]of[['pełny dzień',s=>{caly(s);trwa(s)},'#v .card'],['pusty d
 // święta: pytanie o wczorajszy stół pierwsze, bo bez niego dzień jest pusty
 for(const d of['2026-12-25','2026-12-26']){const{p,c,zak,tap}=await otworz(d,{co:1,zm:s=>{delete s.days['2026-12-24'];delete s.days['2026-12-25']}});ok(/^\*[^,]+,Waga,Śniadanie/.test(await zak())&&/Co było na talerzu/.test(await p.locator('.dk .pls').textContent()),d+': '+await zak());for(let i=0;i<3&&await p.locator('.dk [data-a=stPom]').count();i++)await tap('.dk [data-a=stPom]');ok(!await p.locator('.dk [data-a=stPom]').count(),'  „Pomiń” chowa pytanie');await c.close()}
 {const{p,c}=await otworz('2026-12-24');ok(await p.locator('.dz [data-a=stol]').count()===1,'24 grudnia: stół jest na ekranie');await c.close()}
+// iPhone 16 Pro z wcięciami: to, co stoi pod kołem w pusty dzień, widać nad pulpitem bez przewijania (przy dużym kole wiersz „Wigilia” zaczynał się dopiero pod nim)
+for(const[n,t,zm]of[['Wigilia rano','2026-12-24'],['karta po skoku wagi','2026-12-25',s=>{s.days['2026-12-25']={id:'2026-12-25',items:[],weight:84}}]]){const{p,c}=await otworz(t,{zm},{width:402,height:874});const k=await c.newCDPSession(p);await k.send('Emulation.setSafeAreaInsetsOverride',{insets:{top:59,topMax:59,bottom:34,bottomMax:34}});await p.clock.runFor(300);
+ const y=await p.evaluate(()=>{const e=document.querySelector('.dz>.sec>*').getBoundingClientRect(),d=document.querySelector('.dk').getBoundingClientRect();return[scrollY,Math.round(innerHeight-d.bottom),Math.round(d.top-e.bottom)]});ok(!y[0]&&y[1]===98&&y[2]>=0,`${n}: widać bez przewijania, ${y[2]} px nad pulpitem`);await c.close()}
 
 // wersja angielska
 {const{p,c,zak}=await otworz(Z,{ad:'en/'});ok(!/Waga|Śniad|Obiad/.test(await zak())&&!/Śniadanie|Jak wczoraj/.test(await p.locator('.dk .pls').textContent()),'po angielsku: '+await zak());await c.close()}

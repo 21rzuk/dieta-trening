@@ -1,9 +1,9 @@
 {
- "wersja": "1.42.0",
+ "wersja": "1.43.0",
  "liczby": {
-  "blad": 1,
-  "niewygoda": 19,
-  "drobiazg": 3
+  "blad": 0,
+  "niewygoda": 13,
+  "drobiazg": 2
  },
  "czasy": {
   "start-skrot": 1,
@@ -26,18 +26,11 @@
  },
  "klucze": [
   "dlugie-przewijanie|div.top",
-  "drobny-tekst|i.kup",
-  "komunikat-przeszkadza|rano",
-  "komunikat-zaslania|[pmul]",
-  "komunikat-zaslania|[swapTo]",
-  "komunikat-zaslania|[wipeAsk]",
   "komunikat-zaslania|[zpAlt]",
-  "martwe|[parGo]",
   "martwe|[pas-n.gr k=st]",
   "martwe|[pas-n.gr k=zd]",
   "martwe|[pas-n.gr k=zk]",
   "martwe|[pas-n.gr k=zkd]",
-  "pod-klawiatura|#code",
   "schowane-pod-pulpitem|[editItem]",
   "schowane-pod-pulpitem|[exAdd]",
   "schowane-pod-pulpitem|[exOtw]",
@@ -68,7 +61,6 @@
    "nstep t=cmin"
   ],
   "Arkusz: Cel kalorii": [
-   "#obh",
    "#obw",
    "#sk",
    "#sp",
@@ -77,11 +69,9 @@
    "celM",
    "celN",
    "close",
-   "nstep n=-1 t=obh",
    "nstep n=-1 t=obw",
    "nstep n=-1 t=sk",
    "nstep n=-1 t=sp",
-   "nstep t=obh",
    "nstep t=obw",
    "nstep t=sk",
    "nstep t=sp",
@@ -101,18 +91,10 @@
    "obSet k=sex v=X",
    "saveS"
   ],
-  "Arkusz: Cel z Twoich wpisów": [
-   "cel g=masa",
-   "cel g=red",
-   "cel g=utrz",
-   "close",
-   "poczOk v=0",
-   "poczOk v=1",
-   "propNie"
-  ],
   "Arkusz: Co nowego": [
    "close",
    "nwGo k=cel",
+   "nwGo k=dni",
    "nwGo k=etykieta",
    "nwGo k=historia",
    "nwGo k=jezyk",
@@ -146,10 +128,8 @@
   "Arkusz: Dane": [
    "backup",
    "close",
-   "hsDel",
    "hsNew",
    "imp",
-   "prvAsk",
    "settings",
    "wipeAsk"
   ],
@@ -173,7 +153,6 @@
    "close",
    "kcDod",
    "kcInna",
-   "kupAll",
    "newFood",
    "online",
    "pas-n.gr k=g",
@@ -248,7 +227,6 @@
    "close"
   ],
   "Arkusz: Kalendarz": [
-   "cel",
    "close",
    "idz",
    "revOk",
@@ -313,7 +291,6 @@
    "zpRep",
    "zpRep n=5-8",
    "zpRep n=6",
-   "zpRep n=8",
    "zpRep n=max",
    "zpSave",
    "zpSer",
@@ -338,24 +315,6 @@
    "input",
    "saveEW"
   ],
-  "Arkusz: Popraw produkt": [
-   "#ec",
-   "#ef",
-   "#ek",
-   "#ep",
-   "#etn",
-   "close",
-   "delFood",
-   "etyAdd",
-   "nstep n=-1 t=ec",
-   "nstep n=-1 t=ef",
-   "nstep n=-1 t=ek",
-   "nstep n=-1 t=ep",
-   "nstep t=ec",
-   "nstep t=ef",
-   "nstep t=ek",
-   "nstep t=ep"
-  ],
   "Arkusz: Porcja": [
    "#g",
    "close",
@@ -364,32 +323,22 @@
    "kesD",
    "kesT",
    "kesZ",
-   "kupDel",
    "nset",
    "nset n=-1",
    "nstep n=-1 t=g",
    "nstep t=g",
    "pmul",
-   "prepDel",
    "savePortion",
    "swapAny",
-   "swapTo",
-   "wlEdit"
+   "swapTo"
   ],
   "Arkusz: Powitanie": [
-   "#pod",
    "close",
    "lang",
-   "nstep n=-1 t=pod",
-   "nstep t=pod",
    "obGo t=dieta",
    "obGo t=trening",
-   "podBierz",
    "podDz",
-   "podKopia",
    "podLink",
-   "podNie",
-   "podPos",
    "podWklej"
   ],
   "Arkusz: Progres": [
@@ -404,12 +353,6 @@
    "promos f=all",
    "promos f=bialko",
    "promos f=dla"
-  ],
-  "Arkusz: Przywrócić wpisy?": [
-   "backup",
-   "close",
-   "prvGo",
-   "settings s=dane"
   ],
   "Arkusz: Skanuj": [
    "#code",
@@ -427,15 +370,6 @@
    "skan k=kod",
    "skan k=paragon",
    "summary"
-  ],
-  "Arkusz: Sprawdź zakupy": [
-   "close",
-   "parAdd",
-   "parFind",
-   "parOpen",
-   "parPom",
-   "parSet j=-1",
-   "skan k=paragon"
   ],
   "Arkusz: Strona na uwagi": [
    "#uwadr",
@@ -459,10 +393,7 @@
   "Arkusz: Trening zapisany": [
    "close",
    "grajP",
-   "nauX k=k",
-   "nauX k=p",
    "wUndo",
-   "zPlanu",
    "zPlanuX"
   ],
   "Arkusz: Ustawienia": [
@@ -539,12 +470,6 @@
    "quick",
    "skan"
   ],
-  "Arkusz: Zdjęcie lub opis": [
-   "#aif",
-   "#ait",
-   "aiGo",
-   "close"
-  ],
   "Arkusz: [editW]": [
    "close",
    "delW",
@@ -601,7 +526,6 @@
    "button.pzp",
    "button.pzp s=-1",
    "cQuick",
-   "celP",
    "dkSel k=basen",
    "dkSel k=cel",
    "dkSel k=kopia",
@@ -629,7 +553,6 @@
    "pop j=6",
    "prop",
    "prop m=d",
-   "prop z=lod",
    "prz-n",
    "prz-n.ot",
    "prz-n.tu",
@@ -643,13 +566,6 @@
    "wSame",
    "wagaA",
    "zak"
-  ],
-  "Sędzia": [
-   "button s=gl",
-   "button s=ob",
-   "button s=x",
-   "button.gl s=ap",
-   "input"
   ],
   "Trening": [
    "addPack",

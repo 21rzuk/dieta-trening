@@ -199,3 +199,51 @@ Pieczeń rzymska|150|82|Mięso mielone wieprzowe surowe 800; Jajko na twardo 200
 Tymbaliki drobiowe|150|95|Bulion drobiowy (rosół) 600; Kurczak (mięso bez skóry) gotowany 300; Marchew gotowana 100; Groszek zielony gotowany 60; Jajko na twardo 100; Żelatyna 20
 Sałatka gyros|200|100|Pierś z kurczaka smażona 300; Kapusta pekińska surowa 350; Kukurydza z puszki 200; Ogórek konserwowy (koperkowy) 200; Cebula czerwona 80; Majonez 120; Ketchup 80
 Ajerkoniak|50|97|Żółtko 140; Cukier puder 200; Mleko 3,2% 250; Wódka 400
+# Popularne dania i ciasta z cukierni, których brakowało przy wpisywaniu (23.12.2026)
+Makaron z pesto|300|100|Makaron ugotowany 250; Pesto 40; Parmezan 10
+Risotto z grzybami|350|100|Ryż biały średnioziarnisty ugotowany 230; Pieczarki smażone 70; Cebula smażona 15; Masło 15; Parmezan 15; Wino do gotowania 10
+Matcha latte|250|100|Mleko 2% 220; Woda 25; Cukier 5
+Falafel w picie|320|100|Pita 80; Falafel 100; Hummus 30; Pomidor 40; Ogórek 30; Sałata lodowa 20; Tahini (pasta sezamowa) 10; Jogurt naturalny 10
+Tarta ze szpinakiem|150|88|Mąka pszenna 200; Masło 110; Jajko 220; Śmietana 18% 200; Szpinak surowy 400; Feta 150; Cebula surowa 60
+Kurczak po chińsku z ryżem|450|100|Pierś z kurczaka smażona 130; Ryż biały ugotowany 200; Papryka czerwona 40; Marchew gotowana 30; Cebula smażona 20; Sos sojowy 12; Olej rzepakowy 10; Cukier 8
+Kurczak gong bao z ryżem|450|100|Pierś z kurczaka smażona 130; Ryż biały ugotowany 200; Orzeszki ziemne prażone 20; Papryka czerwona 50; Cebula smażona 20; Sos sojowy 15; Olej rzepakowy 8; Cukier 7
+Makaron po chińsku z kurczakiem|400|100|Makaron jajeczny ugotowany 210; Pierś z kurczaka smażona 90; Kapusta pekińska surowa 35; Marchew 25; Cebula smażona 15; Olej rzepakowy 12; Sos sojowy 13
+Jajka po benedyktyńsku|250|100|Jajko w koszulce 110; Bułka kajzerka 55; Szynka 40; Masło 30; Żółtko 15
+Nachosy z serem|180|100|Nachosy (chipsy kukurydziane) 90; Mozzarella tarta 50; Salsa 40
+Tacos z wołowiną|200|100|Tortilla kukurydziana 50; Wołowina mielona 20% smażona 80; Mozzarella tarta 20; Salsa 30; Sałata lodowa 20
+Pancakes|150|88|Mąka pszenna 200; Mleko 2% 250; Jajko 110; Cukier 20; Masło 30; Olej rzepakowy 10
+Syrniki|150|90|Twaróg półtłusty 500; Jajko 110; Mąka pszenna 90; Cukier 40; Olej rzepakowy 30
+Pierogi ze szpinakiem|250|100|Mąka pszenna 500; Woda 250; Szpinak surowy 500; Feta 200; Cebula smażona 60; Masło 20
+Pierogi z truskawkami|250|100|Mąka pszenna 500; Woda 250; Truskawki 600; Cukier 50; Śmietana 18% 150
+Papryka faszerowana|300|82|Papryka czerwona surowa 800; Mięso mielone wieprzowe surowe 500; Ryż biały ugotowany 250; Cebula surowa 100; Passata pomidorowa 300; Olej rzepakowy 20
+Cukinia faszerowana|300|80|Cukinia surowa 1000; Mięso mielone wieprzowe surowe 400; Ryż biały ugotowany 200; Cebula surowa 100; Passata pomidorowa 200; Mozzarella tarta 100; Olej rzepakowy 20
+Musaka|300|85|Bakłażan surowy 700; Ziemniaki surowe 300; Wołowina mielona 20% surowa 500; Passata pomidorowa 300; Cebula surowa 100; Mleko 2% 400; Masło 40; Mąka pszenna 40; Mozzarella tarta 60; Oliwa z oliwek 40
+Camembert panierowany|120|97|Camembert 100; Bułka tarta 12; Jajko 8; Olej rzepakowy 7
+Kalafior z bułką tartą|200|100|Kalafior gotowany 185; Masło 9; Bułka tarta 8
+Kuskus z warzywami|250|100|Kuskus ugotowany 450; Cukinia gotowana 150; Papryka czerwona smażona 80; Cebula smażona 60; Pomidor 80; Oliwa z oliwek 20
+Curry z ciecierzycy|350|100|Ciecierzyca z puszki 400; Mleko kokosowe z puszki 200; Pomidory z puszki 300; Cebula smażona 100; Szpinak gotowany 100; Olej rzepakowy 15
+Dal z soczewicy|300|100|Soczewica ugotowana 600; Mleko kokosowe z puszki 120; Pomidory z puszki 250; Cebula smażona 80; Olej rzepakowy 20
+Butter chicken|350|100|Pierś z kurczaka smażona 500; Passata pomidorowa 350; Śmietanka 30% 150; Masło 35; Cebula smażona 80
+Kwaśnica|350|92|Woda 1500; Kapusta kiszona 500; Żeberka wieprzowe surowe 300; Ziemniaki surowe 300; Cebula surowa 60
+Zupa owocowa|350|95|Woda 1200; Wiśnie 500; Cukier 90; Śmietana 18% 120; Makaron suchy 80; Mąka ziemniaczana 15
+Gazpacho|300|100|Pomidor 700; Ogórek ze skórką 200; Papryka czerwona surowa 150; Cebula surowa 40; Oliwa z oliwek 35; Chleb pszenny 50
+Langosz|250|92|Mąka pszenna 500; Mleko 2% 150; Woda 150; Drożdże świeże 20; Olej rzepakowy 90; Śmietana 18% 250; Ser żółty gouda 200
+Sałatka owocowa|200|100|Jabłko 100; Banan 100; Pomarańcza 100; Kiwi 60; Winogrona 60
+Club sandwich|280|100|Chleb tostowy 85; Pierś z kurczaka pieczona 70; Boczek wędzony smażony 20; Majonez 20; Pomidor 40; Sałata lodowa 20; Jajko na twardo 25
+Napoleonka|120|100|Ciasto francuskie 35; Mleko 3,2% 60; Cukier 13; Żółtko 7; Mąka ziemniaczana 5; Masło 7
+Wuzetka|120|92|Mąka pszenna 130; Kakao 30; Jajko 220; Cukier 220; Śmietanka 30% 600; Dżem 100; Czekolada gorzka 45-59% 80
+Karpatka|120|85|Mąka pszenna 150; Masło 250; Jajko 275; Woda 250; Mleko 3,2% 750; Cukier 150; Żółtko 40; Mąka ziemniaczana 50
+Beza|20|72|Białko jaja 200; Cukier 400
+Pavlova|150|88|Białko jaja 200; Cukier 330; Śmietanka 30% 330; Mascarpone 120; Truskawki 300; Borówki 100
+Jagodzianka|110|90|Mąka pszenna 500; Mleko 3,2% 230; Cukier 110; Masło 80; Jajko 110; Drożdże świeże 30; Borówki 400
+Obwarzanek|100|86|Mąka pszenna 500; Woda 270; Cukier 30; Olej rzepakowy 20; Drożdże świeże 15; Mak 15
+Drożdżówka z kruszonką|90|88|Mąka pszenna 600; Mleko 3,2% 250; Cukier 150; Masło 170; Jajko 165; Drożdże świeże 40
+Oponki serowe|50|88|Twaróg półtłusty 500; Mąka pszenna 400; Cukier 80; Jajko 110; Śmietana 18% 50; Olej rzepakowy 110; Cukier puder 30
+Tarta z owocami|120|92|Mąka pszenna 250; Masło 130; Cukier 100; Żółtko 40; Mleko 3,2% 400; Mąka ziemniaczana 35; Truskawki 350; Borówki 100
+Aperol spritz|200|100|Prosecco 90; Wino deserowe słodkie 60; Woda gazowana 50
+Mojito|250|100|Rum 45; Cukier 15; Sok z limonki 20; Woda gazowana 170
+Owoce mieszane|100|100|Jabłko 100; Banan 60; Truskawki 80; Borówki 40; Pomarańcza 60
+Ciasto z owocami|100|88|Mąka pszenna 300; Cukier 150; Jajko 220; Olej rzepakowy 110; Truskawki 250; Śliwka 250
+Ciasto marchewkowe|100|88|Mąka pszenna 250; Cukier 200; Jajko 220; Olej rzepakowy 170; Marchew 350; Orzechy włoskie 80; Mascarpone 200; Cukier puder 40
+Bakłażan faszerowany|300|80|Bakłażan surowy 900; Mięso mielone wieprzowe surowe 400; Cebula surowa 100; Passata pomidorowa 200; Mozzarella tarta 100; Oliwa z oliwek 30
+Pieczarki faszerowane|150|78|Pieczarki surowe 500; Mozzarella tarta 120; Szynka 60; Cebula surowa 60; Bułka tarta 30; Masło 20

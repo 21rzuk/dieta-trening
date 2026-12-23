@@ -195,4 +195,51 @@ Braised red cabbage|96|2.5|5.4|10.8|150
 Meatloaf with egg|264|16.6|18.7|6.3|150
 Chicken in aspic|78|10.6|2.9|1.9|150
 Gyros salad|128|8.5|8.1|5.6|200
-Advocaat|240|3.2|4.7|22.6|50`;
+Advocaat|240|3.2|4.7|22.6|50
+Pasta with pesto|194|7|6.7|26.3|300
+Mushroom risotto|144|3.7|5.3|19.9|350
+Matcha latte|53|3|1.8|6.3|250
+Falafel in pita|221|8|9.3|26.9|320
+Spinach quiche|228|7.4|15.6|15.2|150
+Chinese-style chicken with rice|151|11.2|4.2|16|450
+Kung pao chicken with rice|171|12.4|6|16.3|450
+Chicken chow mein|152|10.3|5.6|14.7|400
+Eggs Benedict|253|11.6|16.9|13.3|250
+Nachos with cheese|324|10.5|15.9|36.9|180
+Beef tacos|199|14.9|9.7|13|200
+Pancakes|248|7.8|9.7|32.5|150
+Syrniki (cottage cheese pancakes)|222|16.3|9.3|17.9|150
+Pierogi with spinach|168|6.1|4.8|25.5|250
+Pierogi with strawberries|153|3.7|2.2|29.8|250
+Stuffed peppers|133|6.5|8|8.9|300
+Stuffed zucchini|127|7|8|7|300
+Moussaka|141|6.5|9.3|8.1|300
+Breaded camembert|342|18.2|26.6|7.5|120
+Cauliflower with buttered breadcrumbs|69|2.2|4.3|6.6|200
+Couscous with vegetables|107|2.5|4.6|14.5|250
+Chickpea curry|113|3.5|7.1|9|350
+Lentil dal|118|5.6|5.3|13|300
+Butter chicken|164|15.8|9.6|3|350
+Sauerkraut soup with pork ribs|48|2.4|2.9|3.1|350
+Fruit soup|61|1|1.3|11.7|350
+Gazpacho|55|1.2|3.2|6.2|300
+Langos with sour cream and cheese|301|9.1|15.8|30.6|250
+Fruit salad|63|0.8|0.2|16.4|200
+Club sandwich|221|14|10.8|16|280
+Napoleonka (cream slice)|245|4.1|14.1|25.4|120
+Chocolate cream cake (wuzetka)|326|5|18.3|36.3|120
+Karpatka (choux cream cake)|252|5.2|16.5|20.9|120
+Meringue|393|5.1|0.1|92.9|20
+Pavlova|247|3|12.2|31.7|150
+Blueberry bun|250|5.9|6.9|41.2|110
+Obwarzanek (Krakow pretzel)|286|7.4|4.4|54.1|100
+Sweet bun with crumble|357|7.8|14.1|49.6|90
+Cottage cheese doughnuts|326|12.9|13.9|37.2|50
+Fruit tart|222|3.9|10.4|28.7|120
+Aperol spritz|82|0.1|0|5|200
+Mojito|68|0|0|6.7|250
+Mixed fruit|54|0.7|0.2|13.8|100
+Fruit cake (sponge with fruit)|275|5.4|12.1|36.9|100
+Carrot cake|382|5.7|24.6|35.9|100
+Stuffed eggplant|140|7.6|9.9|5.7|300
+Stuffed mushrooms|133|9.8|7.4|8.3|150`;

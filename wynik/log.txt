@@ -1,0 +1,21 @@
+Kuchnia.shortcut: OK
+== anyone
+ERROR: Unrecognized attribute string flag '?' in attribute string "T@"NSString",?,R,C" for property debugDescription
+ERROR: Unrecognized attribute string flag '?' in attribute string "T@"NSString",?,R,C" for property debugDescription
+ERROR: Unrecognized attribute string flag '?' in attribute string "T@"NSString",?,R,C" for property debugDescription
+ERROR: Unrecognized attribute string flag '?' in attribute string "T@"NSString",?,R,C" for property debugDescription
+ERROR: Unrecognized attribute string flag '?' in attribute string "T@"NSString",?,R,C" for property debugDescription
+Error: In order to do this, you must be signed into iCloud.
+kod 1
+== people-who-know-me
+ERROR: Unrecognized attribute string flag '?' in attribute string "T@"NSString",?,R,C" for property debugDescription
+ERROR: Unrecognized attribute string flag '?' in attribute string "T@"NSString",?,R,C" for property debugDescription
+ERROR: Unrecognized attribute string flag '?' in attribute string "T@"NSString",?,R,C" for property debugDescription
+ERROR: Unrecognized attribute string flag '?' in attribute string "T@"NSString",?,R,C" for property debugDescription
+ERROR: Unrecognized attribute string flag '?' in attribute string "T@"NSString",?,R,C" for property debugDescription
+Error: Shortcuts are shared using iCloud. To share this shortcut, sign in to iCloud first.
+kod 1
+total 8
+drwxr-xr-x  3 runner  staff    96 Dec 23 09:45 .
+drwxr-xr-x  7 runner  staff   224 Dec 23 09:45 ..
+-rw-r--r--  1 runner  staff  1386 Dec 23 09:45 log.txt

@@ -3,21 +3,27 @@
 //   node tests/tester --zapisz            zapamiętuje wynik jako punkt odniesienia
 //   node tests/tester --tylko=zadania     część: ekrany, zadania, pola, losowo, zapis (można kilka po przecinku; --dwa to samo co --tylko=ekrany)
 //   node tests/tester --folder=/inna/wersja   albo --url=http://localhost:8123/   bada inną wersję niż ta obok
-//   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --rowno=3  mniej naraz na słabszym komputerze;  OUT=folder  gdzie raport
+//   --razem=folder1,folder2   składa wyniki części puszczonych osobno (OUT każdej z nich) w jeden raport; z --zapisz także w punkt odniesienia
+//   --po=folder   zwiedzanie następnych osób: tylko to, czego nie sprawdziła część z tego folderu (OUT osoby „wszystko”); z --tylko=pola od razu złe liczby w polach, które ona znalazła
+//   --start=en/  wersja angielska;  --osoba=nauka,zakupy  tylko te osoby w zwiedzaniu ekranów i w losowym klikaniu
+//   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --tekst=23  „Większy tekst” z iPhone'a (17 to zwykły);  --ekran=320x568  wszyscy na takim telefonie (tyle ma iPhone SE z powiększonym ekranem);  --rowno=3  mniej naraz na słabszym komputerze;  OUT=folder  gdzie raport
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. Czas aplikacji stoi (zegar.js), więc to samo ziarno daje tę samą drogę klikania.
-const fs=require('fs'),path=require('path'),osoby=require('./osoby'),telefon=require('./telefon'),ekrany=require('./ekrany'),zadania=require('./zadania'),raport=require('./raport'),{sens,roznica,bezId,zleDane}=require('./dane');
+const fs=require('fs'),path=require('path'),osoby=require('./osoby'),telefon=require('./telefon'),ekrany=require('./ekrany'),zadania=require('./zadania'),pliki=require('./pliki'),raport=require('./raport'),{sens,roznica,bezId,zleDane}=require('./dane');
 const arg=(n,d)=>{const a=process.argv.find(x=>x.startsWith('--'+n+'='));return a?a.slice(n.length+3):d};
 const KROKI=+arg('kroki',450),ROWNO=+arg('rowno',6),ZIARNO=+arg('ziarno',1),CZESCI=arg('tylko',process.argv.includes('--dwa')?'ekrany':'').split(',').filter(Boolean),robi=x=>!CZESCI.length||CZESCI.includes(x);
-const OUT=process.env.OUT||path.join(__dirname,'wynik'),BAZA=path.join(__dirname,'ostatni.json'),NOW=+new Date(arg('dzien','2026-12-21')+'T18:00:00'),dzien=now=>n=>{const d=new Date(now);d.setDate(d.getDate()+n);return osoby.iso(d)};
+const OUT=process.env.OUT||path.join(__dirname,'wynik'),BAZA=path.join(__dirname,'ostatni.json'),NOW=+new Date(arg('dzien','2026-12-21')+'T18:00:00'),RAZEM=arg('razem',''),dzien=now=>n=>{const d=new Date(now);d.setDate(d.getDate()+n);return osoby.iso(d)};
 
 // Każda reguła: rodzaj (blad, niewygoda, drobiazg) i nazwa do raportu
 const REGULY={
   'wyjatek':['blad','Błąd w kodzie po stuknięciu'],'zly-tekst':['blad','NaN, undefined albo null na ekranie'],'zle-dane':['blad','Zepsute dane w zapisie'],'zgubione-dane':['blad','Po ponownym otwarciu dane są inne'],
   'cofnij':['blad','„Cofnij” nie przywraca stanu'],'wstrzykniety-html':['blad','Nazwa wpisana przez użytkownika działa jak kod'],'zadanie-nieudane':['blad','Codziennej rzeczy nie da się zrobić'],
-  'pusty-ekran':['blad','Aplikacja nie startuje, pusty ekran'],
+  'pusty-ekran':['blad','Aplikacja nie startuje, pusty ekran'],'bez-internetu':['blad','Bez internetu aplikacja się nie otworzy'],
   'wyjscie':['blad','Aplikacja znika z ekranu'],
   'przewija-sie-w-bok':['blad','Strona ucieka w bok'],
   'dwa-razy':['blad','Szybkie podwójne stuknięcie włącza coś, czego nikt nie wybrał'],'martwe':['niewygoda','Stuknięcie nic nie robi'],'zasloniete':['niewygoda','Przycisk zasłonięty przez coś innego'],'absurd':['niewygoda','Aplikacja przyjmuje absurdalną liczbę bez pytania'],'wolno':['niewygoda','Reakcja wolniejsza niż 0,4 s'],
+  'pod-komunikatem':['niewygoda','Stuknięcie w komunikat wpisuje to, co jest pod nim'],
+  'komunikat-zaslania':['niewygoda','Komunikat leży na przycisku, którego nie da się spod niego wysunąć'],
+  'komunikat-przeszkadza':['niewygoda','Następny krok zasłania komunikat i trzeba czekać, aż zniknie'],
   'za-duzo-stukniec':['niewygoda','Codzienna rzecz wymaga za dużo ruchów'],'dluzej-niz-bylo':['niewygoda','Codzienna rzecz trwa dłużej niż w poprzedniej wersji'],'bardzo-maly-przycisk':['niewygoda','Bardzo małe pole dotyku (poniżej 36 px)'],'uciety-tekst':['niewygoda','Ucięty tekst'],'wychodzi-poza-ekran':['niewygoda','Tekst wychodzi poza ekran'],
   'slaby-kontrast':['niewygoda','Słabo widoczny tekst'],'ios-powieksza-ekran':['niewygoda','iPhone przybliży ekran przy pisaniu'],'przycisk-pod-krawedzia':['niewygoda','Główny przycisk schowany pod krawędzią'],'pod-dolnym-paskiem':['niewygoda','Przycisk pod dolnym paskiem'],'pod-klawiatura':['niewygoda','Klawiatura zasłania pole albo zapis'],
   'maly-przycisk':['drobiazg','Pole dotyku poniżej 44 px (zalecenie Apple)'],'drobny-tekst':['drobiazg','Tekst mniejszy niż 11,5 px'],'przycisk-bez-nazwy':['drobiazg','Przycisk bez nazwy dla czytnika ekranu'],'pole-bez-nazwy':['drobiazg','Pole bez nazwy dla czytnika ekranu'],
@@ -25,7 +31,7 @@ const REGULY={
 };
 const TEKSTY=['jajko','skyr','Żółć','kurczak pieczony z ryżem i warzywami na parze w sosie własnym','<img src=x onerror="window.__xss=1">','🍕','  ','"\'&','a'],LICZBY=['82,5','8','0','','-5','99999','12.5','abc','1,2,3','100'];
 
-const znalezione=new Map(),widziane=new Map(),podsumowanie=[];let akcje=0,tel;
+const znalezione=new Map(),widziane=new Map(),podsumowanie=[],losowe=new Set();let akcje=0,tel;
 async function zglos(p,o,regula,ekran,el,opis,kroki,n){
   const key=regula==='wyjatek'?regula+'|'+opis.slice(0,80):regula+'|'+el,z=znalezione.get(key);
   if(z){z.ile++;if(!z.ekrany.includes(ekran))z.ekrany.push(ekran);if(!z.osoby.includes(o.id))z.osoby.push(o.id);return}
@@ -52,7 +58,7 @@ async function klikaj(o,nr){
     let L=(await p.evaluate(()=>__T.lista())).filter(x=>!x.ext&&!NIE_RUSZAJ.has(x.a)&&x.type!=='file'&&!x.ro);
     if(wArk>14)L=L.filter(x=>x.a==='close');if(!L.length)return tel.odNowa(p);
     const waga=x=>1/(1+(lA[x.a||x.id||x.sig]||0))**1.4/(1+(lK[x.sig+x.txt]||0));let s=los()*L.reduce((a,x)=>a+waga(x),0);const c=L.find(x=>(s-=waga(x))<=0)||L[L.length-1],kto=c.a||c.id||c.sig;
-    lA[kto]=(lA[kto]||0)+1;lK[c.sig+c.txt]=(lK[c.sig+c.txt]||0)+1;akcje++;
+    lA[kto]=(lA[kto]||0)+1;if(c.a)losowe.add(c.a);lK[c.sig+c.txt]=(lK[c.sig+c.txt]||0)+1;akcje++;
     let cel=await p.evaluate(i=>__T.cel(i),c.i);if(!cel)return;if(cel.zaslania==='klawiatura'){await gotowe(p);cel=await p.evaluate(()=>__T.cel());if(!cel)return;kroki.push('schowaj klawiaturę')}if(/^komunikat/.test(cel.zaslania)){await tel.krok(p,6500);cel=await p.evaluate(()=>__T.cel());if(!cel)return}
     const przed=await p.evaluate(()=>[__T.odcisk(),__T.toast()]),stan0=sens(await tel.czytaj(p)),opis=`${ekran}: ${c.sig}${c.txt?' „'+c.txt.slice(0,30)+'”':''}`;
     if(cel.zaslania){kroki.push(opis);return zglos(p,o,'zasloniete',ekran,c.sig,`„${c.txt}”: na wierzchu jest ${cel.zaslania}`,kroki)}
@@ -71,11 +77,12 @@ async function klikaj(o,nr){
     if(teraz[2]){await zglos(p,o,'wstrzykniety-html',teraz[0],c.sig,'kod z nazwy został wykonany',kroki);await p.evaluate(()=>{delete window.__xss})}
     for(const[ms,sig,txt]of teraz[3])if(ms>400)await zglos(p,o,'wolno',ekran,sig,`„${txt}”: ${ms} ms`,kroki);
     if(teraz[4]>1)await zglos(p,o,'przewija-sie-w-bok',teraz[0],'strona',`o ${teraz[4]} px`,kroki);
-    const st=await tel.czytaj(p);for(const[r,t]of zleDane(st)){const kk=r+'|'+t;if(!poprz.has(kk)){poprz.add(kk);await zglos(p,o,r,ekran,c.sig,t,kroki)}}
+    let st=await tel.czytaj(p);const zle=()=>zleDane(st).filter(x=>!poprz.has(x.join('|')));if(zle().length){await gotowe(p);st=await tel.czytaj(p)} // liczba w trakcie pisania jeszcze się nie liczy: aplikacja poprawia ją po wyjściu z pola
+    for(const x of zle()){poprz.add(x.join('|'));await zglos(p,o,x[0],ekran,c.sig,x[1],kroki)}
     // „Cofnij” ma wrócić dokładnie do stanu sprzed stuknięcia
     if(po[1].n>przed[1].n&&po[1].cofnij&&po[1].on&&sens(st)!==stan0&&los()<.5){await tel.krok(p,250);const pasek=()=>p.evaluate(()=>{const b=document.querySelector('#toast button'),r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y);return r.width?{x,y,klaw:!!h&&h.id==='klaw'}:null});let r=await pasek();if(r&&r.klaw){await zglos(p,o,'pod-klawiatura',ekran,'#toast','„Cofnij” jest pod klawiaturą',kroki);await gotowe(p);r=await pasek()}
       if(r){await tel.dotknij(p,r.x,r.y,120);kroki.push('Cofnij');
-      const wrocil=sens(await tel.czytaj(p)),bez=x=>/^save(Food|Portion)$/.test(c.a)?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x; // własny produkt i produkt z bazy online zostają na liście, cofa się tylko wpis
+      const wrocil=sens(await tel.czytaj(p)),bez=x=>/^(save(Food|Portion)|etyAdd)$/.test(c.a)?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x; // własny produkt i produkt z bazy online zostają na liście, cofa się tylko wpis
       if(bez(bezId(wrocil))!==bez(bezId(stan0)))await zglos(p,o,'cofnij',ekran,c.sig,`po „${po[1].txt.slice(0,50)}” różni się: ${roznica(stan0,wrocil)}`,kroki)}}
     if(k%30===29){const a=sens(await tel.czytaj(p));await tel.odNowa(p);const c2=sens(await tel.czytaj(p));kroki.push('zamknięcie i ponowne otwarcie');
       const stary=new Set(Object.entries(JSON.parse(a).workouts||{}).filter(([,w])=>!w.end&&w.start<NOW-4*36e5).map(([id])=>id)),bez=x=>{const s=JSON.parse(x);s.workouts=Object.fromEntries(Object.entries(s.workouts||{}).filter(([id])=>!stary.has(id)));return JSON.stringify(s)}; // trening bez ruchu od 4 godzin aplikacja sama kończy przy starcie
@@ -86,17 +93,20 @@ async function klikaj(o,nr){
 
 // ---- zadania z zegarkiem: prawdziwy dotyk, klawiatura iPhone'a i każda znana droga ----
 async function przejdz(p,droga,m){m.slad=[];for(const krok of droga){m.slad.push(await p.evaluate(()=>__T.ekran())+': '+krok);const[s0,v]=Array.isArray(krok)?krok:[krok],s=s0.replace(/^\?/,''),wez=()=>p.evaluate(s=>{const e=__T.wez(s);if(!e)return null;const r=e.getBoundingClientRect(),widac=r.top>=0&&r.bottom<=innerHeight;return{...__T.cel(),widac,ma:document.activeElement===e,pole:/INPUT|TEXTAREA/.test(e.tagName)}},s);
-    let c=await wez();if(!c&&s!==s0)continue;if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania==='klawiatura'){await gotowe(p);c=await wez()}if(/^komunikat/.test(c.zaslania)){m.czekanie=1;await tel.krok(p,6500);c=await wez()}if(c.zaslania)throw new Error(`${s} zasłania ${c.zaslania}`);if(!c.widac)m.przewiniecia++;
+    let c=await wez();const poKomunikacie=async trwa=>{m.czekanie=s;for(let i=0;i<14&&trwa();i++){await tel.krok(p,500);m.czekal=(m.czekal||0)+.5;c=await wez()}}; // czeka tyle, ile naprawdę trwa komunikat, najwyżej 7 s
+    if(!c&&s!==s0)continue;if(!c&&(await p.evaluate(()=>__T.toast())).on)await poKomunikacie(()=>!c);if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania==='klawiatura'){await gotowe(p);c=await wez()}if(/^komunikat/.test(c.zaslania))await poKomunikacie(()=>/^komunikat/.test((c||{}).zaslania));if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania)throw new Error(`${s} zasłania ${c.zaslania}`);if(!c.widac)m.przewiniecia++;
     if(typeof v==='number'){await p.evaluate(dx=>__T.ciag('',dx),v*12+Math.sign(v)*7);m.ruchy++;await tel.krok(p,400);continue}
     if(v===undefined){await tel.dotknij(p,c.x,c.y,640);m.ruchy++;continue}
     if(!c.ma){await tel.dotknij(p,c.x,c.y,640);m.ruchy++;if(!await p.evaluate(()=>document.activeElement===__T.ruszona))throw new Error(`${s} nie dostaje kursora`)}
     await p.evaluate(()=>__T.ruszona.select());await p.keyboard.type(v);m.znaki+=v.length;await tel.krok(p,1200)}}
-async function naCzas(E,O){const ktore=arg('zadanie','').split(',').filter(Boolean);return Promise.all(zadania(dzien(NOW)).filter(t=>!ktore.length||ktore.includes(t.id)).map(async t=>{const o=O.find(x=>x.id===t.osoba),proby=[];
+async function naCzas(E,O){const ktore=arg('zadanie','').split(',').filter(Boolean),kto=new Map(),oGodz=(id,h)=>{const k=id+h;if(!kto.has(k)){const o=O.find(x=>x.id===id);kto.set(k,h?{...o,now:new Date(o.now).setHours(h,0,0,0)}:o)}return kto.get(k)};
+  return Promise.all(zadania(dzien(NOW),tel.en).filter(t=>!ktore.length||ktore.includes(t.id)).map(async t=>{const o=oGodz(t.osoba,t.godz),proby=[];
   const D=t.drogi.map(droga=>rob(async()=>{const p=await tel.otworz(o),m={ruchy:0,znaki:0,przewiniecia:0};let ok=false,e='';try{await przejdz(p,t.przygotuj||[],{});const gotowe=async()=>t.cel(await tel.czytaj(p),p);ok=await gotowe();if(!ok){await przejdz(p,droga,m);ok=await gotowe();if(!ok)e='droga działa, ale w zapisie nie ma tego, co trzeba'}}catch(x){e=x.message.split('\n')[0]}if(!ok&&ktore.length){fs.writeFileSync(path.join(OUT,t.id+'.jpg'),await p.screenshot({type:'jpeg',quality:70}));console.log(`${t.id}: ${e}. Ślad: ${(m.slad||[]).join(' → ')}. Zrzut: ${path.join(OUT,t.id+'.jpg')}`)}await tel.zamknij(p);return{ok,e,...m,razem:m.ruchy+m.znaki}}));
-  proby.push(...await Promise.all(D));let naj=proby.filter(x=>x.ok).sort((a,b)=>a.razem-b.razem)[0],nowa='';
+  proby.push(...await Promise.all(D));let naj=proby.filter(x=>x.ok).sort((a,b)=>a.razem-b.razem||!!a.czekanie-!!b.czekanie)[0],nowa='';
   if(!naj){const w=await E.zwiedzaj(o,{start:(t.przygotuj||[]).map(k=>({typ:'stuk',k:'css:'+k.replace(/^\?/,''),txt:k,moze:k[0]==='?'})),cel:t.cel,glebokosc:4,wpisz:x=>x.liczba?t.liczba:t.tekst});if(w){const k=w.kroki.slice((t.przygotuj||[]).length);nowa=JSON.stringify(k.map(E.selektor));naj={ok:true,ruchy:k.length+k.filter(x=>x.typ==='pole').length,znaki:k.reduce((a,x)=>a+(x.typ==='pole'?x.v.length:0),0),przewiniecia:0};naj.razem=naj.ruchy+naj.znaki}}
   const r={id:t.id,nazwa:t.nazwa,limit:t.limit,ok:!!naj,...(naj||{ruchy:0,znaki:0,przewiniecia:0,razem:0}),nowa,e:proby.map(x=>x.e).filter(Boolean)};
   if(nowa)console.log(`zadanie „${t.id}”: znane drogi nie działają (${r.e.join('; ')}). Znalazłem nową, do wklejenia w zadania.js: ${nowa}`);
+  if(naj&&naj.czekanie)await rob(async()=>{const p=await tel.otworz(o);await zglos(p,o,'komunikat-przeszkadza','Zadanie',t.id,`${t.nazwa}: krok „${naj.czekanie}” czeka ${String(naj.czekal).replace('.',',')} s`,[]);await tel.zamknij(p)});
   if(!naj||razemZaDuzo(r))await rob(async()=>{const p=await tel.otworz(o);await(naj?zglos(p,o,'za-duzo-stukniec','Zadanie',t.id,`${t.nazwa}: ${r.razem}, cel ${t.limit}`,[]):zglos(p,o,'zadanie-nieudane','Zadanie',t.id,`${t.nazwa}: ${r.e.join('; ')}`,[]));await tel.zamknij(p)});
   return r}))}
 const razemZaDuzo=r=>r.razem>r.limit;
@@ -108,31 +118,47 @@ async function uszkodzone(){const D=dzien(NOW),Z=[['urwany plik zapisu','{"days"
     for(const t of await p.evaluate(()=>[...document.querySelectorAll('#nav [data-t]')].map(x=>x.dataset.t))){await p.evaluate(t=>{const b=document.querySelector(`#nav [data-t="${t}"]`);if(b)b.click()},t);await tel.krok(p,100)}e.push(...p.bledy);
     if(e.length||!await p.evaluate(()=>__T.jest()))await zglos(p,o,'pusty-ekran','Start: '+nazwa,'uszkodzony zapis','jeden niepełny wpis w kopii i nic się nie pokazuje. Aplikacja sama takich wpisów nie tworzy, ale kopia poprawiona ręcznie albo z innego programu może je mieć',['Otwórz aplikację z zapisem: '+nazwa+' ('+e[0]+')']);await tel.zamknij(p)})))}
 
-(async()=>{
-  tel=await telefon({url:arg('url',''),folder:path.resolve(arg('folder',path.join(__dirname,'../..')))});fs.mkdirSync(OUT,{recursive:true});
-  const O=osoby(NOW),t0=Date.now(),E=ekrany({tel,rob,zglos}),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
-  const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else for(const x of e.co)mapa.get(k).co.add(x)};
-  await Promise.all([
-    robi('ekrany')||robi('pola')?(async()=>{const juz=new Map();dolacz(await E.zwiedzaj(kto('wszystko'),{juz}));
-      await Promise.all(['nowa','aktualizacja','tylko-trening','balagan'].map(async id=>dolacz(await E.zwiedzaj(kto(id),{juz:new Map([...juz].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}]))}))));if(robi('pola'))await E.pomylki()})():0,
-    robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('zapis')?uszkodzone():0,
-    ...(robi('losowo')?O.filter(o=>!o.tylko).map(klikaj):[])]);
-  await tel.stop();for(const e of mapa.keys())if(!widziane.has(e))widziane.set(e,new Set(['wszystko']));
-  for(const[k,z]of znalezione)if(z.regula==='wolno'&&z.ile<3)znalezione.delete(k); // jedno zacięcie to zwykle komputer testowy, nie aplikacja
-  const baza=fs.existsSync(BAZA)?JSON.parse(fs.readFileSync(BAZA,'utf8')):null,R=['blad','niewygoda','drobiazg'];
-  for(const c of czasy){c.bylo=baza&&baza.czasy[c.id];if(c.ok&&c.bylo!=null&&c.razem>c.bylo){const key='dluzej-niz-bylo|'+c.id;znalezione.set(key,{key,regula:'dluzej-niz-bylo',rodzaj:'niewygoda',el:c.id,opis:`${c.nazwa}: ${c.razem}, było ${c.bylo}`,ekrany:['Zadanie'],osoby:[],ile:1,kroki:[],zrzut:''})}}
-  const lista=[...znalezione.values()].sort((a,b)=>R.indexOf(a.rodzaj)-R.indexOf(b.rodzaj)||a.regula.localeCompare(b.regula)||b.ile-a.ile),stare=new Set(baza?baza.klucze:[]);lista.forEach(z=>z.nowe=!!baza&&!stare.has(z.key));
-  const calosc=!CZESCI.length,zniklo=baza&&calosc?baza.klucze.filter(k=>!znalezione.has(k)):[],ile=r=>lista.filter(z=>z.rodzaj===r).length;
+// ---- Wynik jednego przebiegu albo kilku scalonych (--razem=folder1,folder2): porównanie z punktem odniesienia, raport i wydruk ----
+const WSZYSTKO=['ekrany','pola','zadania','losowo','zapis'],suma=(L,f)=>L.reduce((a,x)=>a+f(x),0),zbior=(L,f)=>[...new Set(L.flatMap(f))];
+function scal(L){if(new Set(L.map(c=>c.wersja)).size>1)throw new Error('To są wyniki różnych wersji: '+L.map(c=>c.wersja).join(', '));const M=new Map(),mapa={},czasy=new Map(L.flatMap(c=>c.czasy).map(c=>[c.id,c]));
+  for(const c of L){for(const z of c.lista){const x=M.get(z.key);if(x){x.ile+=z.ile;for(const k of['ekrany','osoby'])x[k]=zbior([x,z],y=>y[k])}else M.set(z.key,z)}for(const[k,e]of Object.entries(c.mapa))mapa[k]=mapa[k]?{...mapa[k],co:zbior([mapa[k],e],x=>x.co)}:e}
+  return{...L[0],mapa,lista:[...M.values()],czasy:[...czasy.values()],osoby:L.flatMap(c=>c.osoby),urwane:L.flatMap(c=>c.urwane),...Object.fromEntries(['akcje','losowych','sekundy','otwarc'].map(k=>[k,suma(L,c=>c[k])])),...Object.fromEntries(['czesci','ekrany','istnieje','byly','bezWpisu'].map(k=>[k,zbior(L,c=>c[k])]))}}
+function koniec(c){fs.mkdirSync(OUT,{recursive:true});if(!RAZEM)fs.writeFileSync(path.join(OUT,'czesc.json'),JSON.stringify(c)); // z tego składa się wynik kilku części
+  const baza=fs.existsSync(BAZA)?JSON.parse(fs.readFileSync(BAZA,'utf8')):null,R=['blad','niewygoda','drobiazg'],lista=c.lista.filter(z=>z.regula!=='wolno'||z.ile>2); // jedno zacięcie to zwykle komputer testowy, nie aplikacja
+  for(const x of c.czasy){x.bylo=baza&&baza.czasy[x.id];if(x.ok&&x.bylo!=null&&x.razem>x.bylo)lista.push({key:'dluzej-niz-bylo|'+x.id,regula:'dluzej-niz-bylo',rodzaj:'niewygoda',el:x.id,opis:`${x.nazwa}: ${x.razem}, było ${x.bylo}`,ekrany:['Zadanie'],osoby:[],ile:1,kroki:[],zrzut:''})}
+  const stare=new Set(baza?baza.klucze:[]);lista.sort((a,b)=>R.indexOf(a.rodzaj)-R.indexOf(b.rodzaj)||a.regula.localeCompare(b.regula)||b.ile-a.ile).forEach(z=>z.nowe=!!baza&&!stare.has(z.key));
+  const calosc=WSZYSTKO.every(x=>c.czesci.includes(x)||c.czesci.some(y=>y.startsWith(x+':')&&y.includes('wszystko'))),jest=new Set(lista.map(z=>z.key)),zniklo=baza&&calosc?baza.klucze.filter(k=>!jest.has(k)):[],ile=r=>lista.filter(z=>z.rodzaj===r).length;
   // co zniknęło i co doszło od punktu odniesienia: ekrany i przyciski, niezależnie od tego, gdzie teraz stoją
-  const akcjeTeraz=[...new Set([...mapa.values()].flatMap(e=>[...e.co]))].sort(),bE=baza&&baza.ekrany||{},bA=[...new Set(Object.values(bE).flat())],roz=(a,b)=>a.filter(x=>!b.includes(x)),zmiany=mapa.size&&bA.length?{ekranyZniknely:roz(Object.keys(bE),[...mapa.keys()]),ekranyDoszly:roz([...mapa.keys()],Object.keys(bE)),przyciskiZniknely:roz(bA,akcjeTeraz),przyciskiDoszly:roz(akcjeTeraz,bA)}:null;
-  const w={wersja:tel.wersja,ziarno:ZIARNO,akcje:akcje+E.licz.przyciski,ekranow:widziane.size,sekundy:s(),otwarc:tel.otwarc,liczby:{blad:ile('blad'),niewygoda:ile('niewygoda'),drobiazg:ile('drobiazg')},baza:baza&&{wersja:baza.wersja,liczby:baza.liczby},zniklo,zmiany,osoby:podsumowanie,czasy,ekrany:[...widziane.keys()].sort(),mapa:Object.fromEntries([...mapa].map(([k,e])=>[k,{...e,co:[...e.co]}])),lista};
+  const E=Object.entries(c.mapa),teraz=zbior(E,([,e])=>e.co).sort(),bE=baza&&baza.ekrany||{},bA=zbior(Object.values(bE),x=>x),roz=(a,b)=>a.filter(x=>!b.includes(x)),ekr=E.map(([k])=>k),zmiany=E.length&&bA.length?{ekranyZniknely:roz(Object.keys(bE),ekr),ekranyDoszly:roz(ekr,Object.keys(bE)),przyciskiZniknely:roz(bA,teraz),przyciskiDoszly:roz(teraz,bA)}:null;
+  const nieznane=roz(c.istnieje,c.byly).sort(),w={wersja:c.wersja,ziarno:c.ziarno,czesci:c.czesci,akcje:c.akcje,ekranow:c.ekrany.length,sekundy:c.sekundy,otwarc:c.otwarc,liczby:{blad:ile('blad'),niewygoda:ile('niewygoda'),drobiazg:ile('drobiazg')},baza:baza&&{wersja:baza.wersja,liczby:baza.liczby},zniklo,zmiany,istnieje:c.istnieje.length,nieznane,osoby:c.osoby,czasy:c.czasy,ekrany:[...c.ekrany].sort(),mapa:c.mapa,lista};
   fs.writeFileSync(path.join(OUT,'wynik.json'),JSON.stringify({...w,lista:lista.map(({zrzut,...z})=>z)},null,1));fs.writeFileSync(path.join(OUT,'raport.html'),raport(w,REGULY));
-  if(process.argv.includes('--zapisz')&&calosc)fs.writeFileSync(BAZA,JSON.stringify({wersja:tel.wersja,liczby:w.liczby,czasy:Object.fromEntries(czasy.map(c=>[c.id,c.razem])),klucze:lista.map(z=>z.key).sort(),ekrany:Object.fromEntries([...mapa].sort(([a],[b])=>a<b?-1:1).map(([k,e])=>[k,[...e.co].sort()]))},null,1)+'\n');
+  if(process.argv.includes('--zapisz')){if(!calosc)console.log('Punkt odniesienia bez zmian: do --zapisz potrzebny jest cały przebieg albo wszystkie części naraz w --razem.');
+    else fs.writeFileSync(BAZA,JSON.stringify({wersja:c.wersja,liczby:w.liczby,czasy:Object.fromEntries(c.czasy.map(x=>[x.id,x.razem])),klucze:lista.map(z=>z.key).sort(),ekrany:Object.fromEntries(E.sort(([a],[b])=>a<b?-1:1).map(([k,e])=>[k,[...e.co].sort()]))},null,1)+'\n')}
   for(const z of lista)console.log(`${z.nowe?'NOWE ':''}${z.rodzaj} · ${REGULY[z.regula][1]} · ${z.el} · ${z.opis} · ${z.ekrany.slice(0,3).join('; ')} (${z.ile}×)`);
-  if(czasy.length)console.log('\nZadania (ruchy i znaki): '+czasy.map(c=>`${c.id} ${c.ok?c.razem:'NIE'}${c.bylo!=null&&c.bylo!==c.razem?' (było '+c.bylo+')':''}`).join(', '));
+  if(c.czasy.length)console.log('\nZadania (ruchy i znaki): '+c.czasy.map(x=>`${x.id} ${x.ok?x.razem:'NIE'}${x.bylo!=null&&x.bylo!==x.razem?' (było '+x.bylo+')':''}`).join(', '));
   if(zmiany)for(const[k,n]of[['ekranyZniknely','Ekrany, których już nie ma'],['ekranyDoszly','Nowe ekrany'],['przyciskiZniknely','Przyciski, których już nie ma'],['przyciskiDoszly','Nowe przyciski']])if(zmiany[k].length)console.log(`${n} (${zmiany[k].length}): ${zmiany[k].join(', ')}`);
-  if(E.bezWpisu.size&&mapa.size)console.log(`Pola bez własnego tekstu w wpisy.js (dostały 100 albo „test”): ${[...E.bezWpisu].join(', ')}`);
-  if(E.urwane.length)console.log(`Niesprawdzone drogi (${E.urwane.length}): ${E.urwane.slice(0,8).join(' | ')}`);
-  console.log(`\nSzlif ${tel.wersja}: błędy ${w.liczby.blad}, niewygody ${w.liczby.niewygoda}, drobiazgi ${w.liczby.drobiazg}. ${mapa.size?`${mapa.size} ekranów i ${E.licz.przyciski} stuknięć ekran po ekranie, `:''}${akcje?akcje+' losowych, ':''}${w.sekundy} s.`+(baza?` Nowe od ${baza.wersja}: ${lista.filter(z=>z.nowe).length}${calosc?', zniknęło: '+zniklo.length:''}.`:''));
-  process.exit(lista.some(z=>z.rodzaj==='blad'&&(z.nowe||!baza))?1:0);
+  if(c.bezWpisu.length&&E.length)console.log(`Pola bez własnego tekstu w wpisy.js (dostały 100 albo „test”): ${c.bezWpisu.join(', ')}`);
+  if(nieznane.length)console.log(`Przyciski, do których tester nie dotarł (${nieznane.length} z ${c.istnieje.length}): ${nieznane.join(', ')}`);
+  if(c.urwane.length)console.log(`Niesprawdzone drogi (${c.urwane.length}): ${c.urwane.slice(0,8).join(' | ')}`);
+  console.log(`\nSzlif ${c.wersja}: błędy ${w.liczby.blad}, niewygody ${w.liczby.niewygoda}, drobiazgi ${w.liczby.drobiazg}. ${E.length?`${E.length} ekranów i ${c.akcje-c.losowych} stuknięć ekran po ekranie, `:''}${c.losowych?c.losowych+' losowych, ':''}${c.sekundy} s.`+(baza?` Nowe od ${baza.wersja}: ${lista.filter(z=>z.nowe).length}${calosc?', zniknęło: '+zniklo.length:''}.`:''));
+  process.exit(lista.some(z=>z.rodzaj==='blad'&&(z.nowe||!baza))?1:0)}
+
+if(RAZEM)koniec(scal(RAZEM.split(',').map(f=>JSON.parse(fs.readFileSync(path.join(f,'czesc.json'),'utf8')))));
+else (async()=>{
+  const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,start:arg('start',''),tekst:+arg('tekst',0)});fs.mkdirSync(OUT,{recursive:true});
+  const EK=arg('ekran','').split('x').map(Number),O=osoby(NOW).map(o=>EK[1]?{...o,ekran:EK,...(o.iphone?{iphone:Math.round(o.iphone*EK[0]/o.ekran[0])}:{})}:o),t0=Date.now(),E=ekrany({tel,rob,zglos}),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
+  const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else for(const x of e.co)mapa.get(k).co.add(x)};
+  const kopia=L=>new Map([...L].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}])),po=arg('po','')&&JSON.parse(fs.readFileSync(path.join(arg('po',''),'czesc.json'),'utf8')),juz=po?kopia(po.juz):new Map(); // co już sprawdzone
+  if(po)for(const[k,x]of po.pola)E.pola.set(k,{...x,o:kto(x.o)});
+  if(!arg('url',''))for(const[f,e]of pliki(folder,arg('start','')))await zglos(null,{id:'pliki'},'bez-internetu','Pliki',f,`${f}: ${e}`,[]);
+  await Promise.all([
+    robi('ekrany')||robi('pola')?(async()=>{const T=arg('osoba',robi('ekrany')?'':'wszystko').split(',').filter(Boolean),z=id=>!T.length||T.includes(id);if(z('wszystko')&&(!po||robi('ekrany')))dolacz(await E.zwiedzaj(kto('wszystko'),{juz}));
+      await Promise.all(O.filter(o=>o.id!=='wszystko'&&(o.tylko==='ekrany'||T.length||/^(nowa|balagan)$/.test(o.id))&&z(o.id)).map(async o=>dolacz(await E.zwiedzaj(o,{juz:kopia(juz)}))));if(robi('pola'))await E.pomylki()})():0,
+    robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('zapis')?uszkodzone():0,
+    ...(robi('losowo')?O.filter(o=>!o.tylko).map((o,nr)=>arg('osoba','')&&!arg('osoba','').split(',').includes(o.id)?0:klikaj(o,nr)):[])]); // --osoba zostawia tę samą drogę, tylko bez pozostałych osób
+  const kod=mapa.size?tel.kod:'';await tel.stop();
+  // przyciski z kodu, których nikt nie zobaczył: tego tester nie sprawdził i trzeba dopisać osobę albo tekst do pola
+  const istnieje=[...new Set([...kod.replace(/<label[^>]*>/g,'').matchAll(/data-a=\\?"([A-Za-z]\w*)\\?"/g)].map(m=>m[1]))];
+  koniec({wersja:tel.wersja,ziarno:ZIARNO,czesci:CZESCI.length?arg('osoba','')?CZESCI.map(x=>x==='ekrany'?x+':'+arg('osoba',''):x):CZESCI:WSZYSTKO,akcje:akcje+E.licz.przyciski,losowych:akcje,sekundy:s(),otwarc:tel.otwarc,osoby:podsumowanie,czasy,ekrany:[...new Set([...widziane.keys(),...mapa.keys()])],
+    mapa:Object.fromEntries([...mapa].map(([k,e])=>[k,{...e,co:[...e.co]}])),istnieje,byly:[...new Set([...[...mapa.values()].flatMap(e=>[...e.co]).map(k=>k.split(' ')[0]),...losowe,...E.POMIN])],bezWpisu:[...E.bezWpisu],urwane:E.urwane,lista:[...znalezione.values()],juz:[...juz].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:[...v.t]}]),pola:[...E.pola].map(([k,x])=>[k,{...x,o:x.o.id}])});
 })().catch(e=>{console.error(e);process.exit(2)});

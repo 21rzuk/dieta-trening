@@ -19,7 +19,7 @@ import {rdzenie,szukaj} from '../core/szukaj.js?v=1.44.1';
 const stem=w=>w.replace(/e?s$/,'');
 const jednaSzt=(q,f)=>{const w=x=>nz(x).split(/[^a-z]+/)[0];return f.raz>1&&f.gs>=15&&w(q)===w(f.name)&&!/s$/.test(w(q))?f.gs:0}; // egg: jedno, eggs: tyle, co ostatnio
 import {ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj} from '../core/historia.js?v=1.44.1';
-import {label,setTxt} from '../core/plyty.js?v=1.44.1';
+import {label,prosto,setTxt} from '../core/plyty.js?v=1.44.1';
 import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.44.1';
 import {qr} from '../core/qr.js?v=1.44.1';
 import * as PLY from './albumy.js?v=1.44.1';
@@ -262,7 +262,7 @@ const wuT=e=>warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w)||prop(e
 function exRow(e,ei){const d=e.sets.filter(s=>s.done),k=d.length>0&&d.length===e.sets.length,s=e.sets.find(s=>!s.done)||e.sets[0]||{w:'',r:''};
   return`<button class="exz${k?' ok':''}" data-a="exOtw" data-e="${ei}"><span><b>${esc(label(e.name))}</b><small>${k?serTx(e.name,d):d.length?`${d.length} of ${e.sets.length}`:pl(e.sets.length,'set','sets','sets')}</small></span>${k?IC.ok:`<i>${noKg(e.name,s.w)||!num(s.r)?'':tgs(e.name,num(s.w),s.r)}</i>${IC.go}`}</button>`}
 function exOn(w,e,ei,si,soft){const l=lastSets(e.name,w.id),wu=wuT(e),s=e.sets[si],bwx=BWX.test(e.name),at=`data-e="${ei}" data-s="${si}"`,kon=e.sets.every(s=>s.done),zero=soft&&!noKg(e.name,''),q=prop(e); // zero: puste kg znaczy tu „bez dociążenia”, więc widać 0, a nie prośbę o liczbę
-  return`<div class="ex on"><button class="exn" data-a="exMenu" data-e="${ei}" aria-label="${esc(e.name)}, options"><span>${esc(e.name)}</span>${IC.dots}</button><p>${l?'Last time '+serTx(e.name,l):jp(e.name)==='s'?'First time':q?'Trial weight: leave 1–2 reps in reserve':'First time: stop with 1–2 reps in reserve'}</p>${e.jak||WHYX.has(e.why)?`<p class="up">${esc(whyT(e))}</p>`:''}${exNote(e.name)?`<p class="nt">${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p>`+
+  return`<div class="ex on"><button class="exn" data-a="exMenu" data-e="${ei}" aria-label="${esc(e.name)}, options"><span>${esc(e.name)}</span>${IC.dots}</button><p>${l?'Last time '+serTx(e.name,l):jp(e.name)==='s'?'First time':q?'Trial weight: leave 1–2 reps in reserve':'First time: stop with 1–2 reps in reserve'}</p>${!l&&!exNote(e.name)&&prosto(e.name)?`<p class="nt tr-pr">${esc(prosto(e.name))}</p>`:''}${e.jak||WHYX.has(e.why)?`<p class="up">${esc(whyT(e))}</p>`:''}${exNote(e.name)?`<p class="nt">${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p>`+
     `<div class="ser">${e.sets.map((_,i)=>sk(e,ei,i,i===si)).join('')}${kon?`<button class="sk pl" data-a="setAdd" data-e="${ei}" aria-label="One more set">${IC.plus}</button>`:''}</div>`+
     `<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Added weight in kg':'Weight in kg'}" placeholder="${q?kg(q):zero?'0':bwx?'+kg':'kg'}"${q?' class="z0 pr"':zero?' class="z0"':''} value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="${jp(e.name)==='s'?'Seconds':'Reps'}" placeholder="${jp(e.name)}" value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Set done" aria-pressed="${!!s.done}">${IC.ok}</button>${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>${soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">Another number? Tap the one next to it or slide your finger.</p>`:''}${!lsGet('fit.popr')&&!s.done&&e.sets.some(s=>s.done)?'<p class="whh">Wrong number? Tap the saved set.</p>':''}</div>`}
 function vWorkout(w){
@@ -1002,7 +1002,7 @@ const A={
     if(o.t==='plan'){const L=Object.values(S.routines),ids=[],zaj=new Set(L.map(x=>x.d).filter(d=>d!=null)),kl=e=>nz(e.name)+'|'+e.sets+'|'+e.reps;
       o.dni.forEach((x,i)=>{const ta=L.find(q=>same(q.name,x.name)&&q.ex.length===x.ex.length&&q.ex.every((e,j)=>kl(e)===kl(x.ex[j])));if(ta)return; // ten sam plan już jest
         let nm=x.name,j=2;while(Object.values(S.routines).some(q=>same(q.name,nm)))nm=x.name+' '+j++;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,c:today(),name:nm,...(x.d!=null&&!zaj.has(x.d)?{d:x.d}:{}),ex:x.ex.map(e=>({...e}))};put('routines',id);ids.push(id)}); // dzień tygodnia zajęty przez własny plan zostaje przy nim
-      tab='trening';t=ids.length?'Added: '+pl(ids.length,'workout','workouts','workouts'):'This plan is already on your list';un=ids.length&&(()=>{ids.forEach(id=>delete S.routines[id]);persist();render()})}
+      tab='trening';t=ids.length?'Plan added: '+pl(ids.length,'workout','workouts','workouts'):'This plan is already on your list';un=ids.length&&(()=>{ids.forEach(id=>delete S.routines[id]);persist();render()})}
     else{const k=podP();cur=today();addMeal=o.m;const d=day(cur,1),a=d.items.length;addItems(o.it.map(i=>({name:i.name,g:r1(i.g*k),kcal:i.kcal*k,p:i.p*k,f:i.f*k,c:i.c*k})));const ids=d.items.slice(a).map(i=>i.id);
       tab='dieta';t=`Added ${POSB[o.m]}: ${r(tot(o.it).kcal*k)} kcal`;un=()=>{d.items=d.items.filter(i=>!ids.includes(i.id));put('days',d.id);render()}}
     podSl(o);podO=null;if(n)lsSet('fit.zdr',String(Date.now()));close();render();scrollTo(0,0);toast(t,un||undefined)},
@@ -1026,7 +1026,7 @@ const A={
   addPack(d){const p=PACKS[+d.i],nowe=[],D=packD(p,Object.keys(S.routines).length?null:new Date().getDay()); // pierwszy plan zaczyna się dziś, następny trzyma swoje dni
     p.days.forEach((x,i)=>{if(Object.values(S.routines).some(q=>same(q.name,x.name)))return;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,c:today(),name:x.name,...(x.d!=null?{d:D[i]}:{}),ex:x.ex.map(e=>({name:e[0],sets:e[1],reps:e[2]}))};put('routines',id);nowe.push(id)});
     trSel=nowe[0]||(Object.values(S.routines).find(q=>same(q.name,p.days[0].name))||{}).id;klI=null;close();render();
-    toast(nowe.length?'Added: '+pl(nowe.length,'workout','workouts','workouts'):'This plan is already on your list',nowe.length?()=>{for(const id of nowe)delete S.routines[id];persist();trSel=null;render()}:undefined)},
+    toast(nowe.length?'Plan added: '+pl(nowe.length,'workout','workouts','workouts'):'This plan is already on your list',nowe.length?()=>{for(const id of nowe)delete S.routines[id];persist();trSel=null;render()}:undefined)},
   hsNew(){tab='trening';render();
     sheet('History from another app',`<p class="cap" style="padding-left:0">Hevy, Strong or FitNotes. Goals are worked out from it right away.</p><label class="btn wide" for="hsf" style="margin:12px 0 0;font-size:17px;cursor:pointer">Choose a CSV file</label><input id="hsf" type="file" hidden><p class="cap" id="hsm" role="status" style="padding-left:0"></p><h3 class="fh">Where to get the file</h3><div class="card">${[['Hevy','Profile → Settings → Export & Import Data → Export Workouts'],['Strong','Settings → Export Strong Data (Android: Export Data)'],['FitNotes','Settings → Spreadsheet Export → Workout Export (Android)']].map(([a,b])=>`<div class="row"><div>${a}<small>${b}</small></div></div>`).join('')}</div><p class="cap" style="padding-left:0">Save the file in Files, come back here and choose it.</p>`)},
   hsOpen(d){const i=+d.i;hs.open=hs.open===i?null:i;hsZ();hsKeep();gone()},
@@ -1057,7 +1057,7 @@ const A={
   klKon(){if(!npl)return close();const id=uid(),x={o:Date.now(),c:today(),...npl,id};x.name=plNazwa(x);npl=null;S.routines[id]=x;put('routines',id);trSel=id;klI=null;tab='trening';render();planSh(id)},
   pgSet(d){let w=TR.sledzone();const n=d.n;if(w.some(x=>same(x,n))){if(w.length<2)return toast('Keep at least one');w=w.filter(x=>!same(x,n))}else{if(w.length>=TR.PGN)return toast('No more than '+TR.PGN+'. Uncheck one first.');w=[...w,n]}S.settings.pgs=w;put('settings','main');render();const y=$('#sheet').scrollTop;A.progAll();$('#sheet').scrollTop=y;gone()},
   start(d){const x=d.id&&S.routines[d.id],id=uid();
-    S.workouts[id]={id,date:today(),start:Date.now(),name:x?x.name:'Workout',ex:x?x.ex.map(e=>mkEx(e.name,+e.sets||1,e.reps,e)):[]};put('workouts',id);render();scrollTo(0,0);if(!x)A.exAdd()},
+    S.workouts[id]={id,date:today(),start:Date.now(),name:x?x.name:'Workout',ex:x?x.ex.map(e=>mkEx(e.name,+e.sets||1,e.reps,e)):[]};put('workouts',id);$('#toast').classList.remove('on');render();scrollTo(0,0);if(!x)A.exAdd()}, // „Plan dodany” z poprzedniego ekranu nie leży już na „Zakończ”
   /* Poprawka zrobionej serii nie rusza przerwy, która już leci. Dwie drogi: ptaszek zdjęty, liczba zmieniona i ptaszek z powrotem (odz), albo liczba zmieniona
      w zrobionej serii i ptaszek na potwierdzenie (selS.v). Ponowny ptaszek po dłuższej chwili to już nowa seria: ponad 20 s bez zmian w liczbach albo ponad minutę ze zmianą. */
   tick(d,el){const w=active(),e=w.ex[+d.e],s=e.sets[+d.s],ok=()=>toast(restEnd>Date.now()?'Corrected, your rest keeps counting':'Corrected');

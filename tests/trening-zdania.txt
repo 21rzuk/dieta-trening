@@ -475,3 +475,4 @@ wykroki z 16 kg hantlami 3x10 i goblet 24 3x12 |  |  | ?Wykroki z hantlami: 16x1
 kolana w zwisie 3x12 |  |  | Unoszenie kolan w zwisie: -x12*3
 brzuch nogi do drążka 3x10 |  |  | Unoszenie nóg w zwisie: -x10*3
 ława 4x8 80 z zapasem na dwa, wiosło 3x10 60 |  |  | Wyciskanie sztangi na ławce: 80x8*4; ?Wiosłowanie sztangą: 60x10*3
+12 dni temu ława 5x5 100 |  | -12 | Wyciskanie sztangi na ławce: 100x5*5

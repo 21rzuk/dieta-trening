@@ -6,12 +6,26 @@
 import {S} from '../core/state.js?v=1.44.0';
 import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.44.0';
 import {BWX,best,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.44.0';
-import {trZ} from '../core/trening-zdanie.js?v=1.44.0';
-export {czyTrening} from '../core/trening-zdanie.js?v=1.44.0';
+import {czyTrening,trZ} from '../core/trening-zdanie.js?v=1.44.0';
+import {notatki} from '../core/kuchnia.js?v=1.44.0';
+export {czyTrening};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),duza=s=>s?s[0].toUpperCase()+s.slice(1):s,LIM={w:999,r:600};
 let fix={}; // poprawki z listy {klucz: {name, kg, r}}
 export const czysc=()=>{fix={}};
 export const popraw=(k,o)=>{fix[k]={...fix[k],...o}};
+
+/* ---------- powiedziane do skrótu na iPhonie, przy zamkniętym Szlifie ----------
+   Ten sam skrót służy kuchni i siłowni, więc w jednym schowku leży obiad i trening. jedz(txt): czy w notatce jest jedzenie.
+   Krótka notatka tuż po treningowej („ostatnia nie weszła”, „nie, 85 kilo”) należy do niej, nawet gdy sama nie brzmi jak trening.
+   Zwraca {jedz: notatki o jedzeniu, tr: [{t: zdanie na jeden dzień, ts: ostatnia notatka, która w nim jest}]}; wpisane już wcześniej (S.settings.kuch i kuchT, każde osobno) nie wracają. */
+export function zNotatek(raw,jedz){let o=null;const T=new Set,D=today(),tr=[];
+  notatki(raw,'',D,(t,s)=>{const j=czyTrening(t)||!!o&&o.k===s.k&&s.min-o.min<45&&!jedz(t);if(j){o=s;T.add(s.ts+t)}return j});
+  const cz=(t,s)=>T.has(s.ts+t);
+  for(const n of notatki(raw,S.settings.kuchT||'',D,cz)){if(!n.t)continue;
+    const dz=trZ(n.txt,{plan:[]}).dzien,ile=Math.round((pd(D)-pd(n.k))/864e5),d=ile-dz,p=tr[tr.length-1]; // „wczoraj” w notatce z wtorku to poniedziałek, także gdy wkleja się ją w piątek
+    const t=ile&&dz?n.txt.replace(/(^|[^\p{L}])(przed)?wczoraj(?!\p{L})/iu,'$1').replace(/^[\s,]+/,''):n.txt,sam=!ile||trZ(t,{plan:[]}).dzien; // notatka z dzisiaj i „w poniedziałek” same mówią, kiedy to było
+    if(p&&p.d===d){p.t+=', '+t;p.ts=n.ts}else tr.push({d,ts:n.ts,t:sam?t:(d===1?'wczoraj, ':d+' dni temu, ')+t})}
+  return{jedz:notatki(raw,S.settings.kuch||'',D,cz).filter(n=>!n.t),tr:tr.filter(x=>{const o=trZ(x.t,{plan:[]});return o.ex.length||o.reszta})}}
 
 const ser=n=>pl(n,'seria','serie','serii'),serB=n=>pl(n,'serię','serie','serii'),komplet=(n,s)=>s.r>0&&s.r<=LIM.r&&(s.w!=null?s.w<=LIM.w:!noKg(n,'')); // w: null to brak ciężaru, a przy ćwiczeniu z masą ciała zwykły zapis
 const zEx=e=>e.sets.filter(s=>!s.done).map(s=>({w:noKg(e.name,s.w)||String(s.w??'').trim()===''?null:num(s.w),r:num(s.r)||null}));

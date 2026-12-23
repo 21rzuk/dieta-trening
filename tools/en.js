@@ -117,7 +117,7 @@ const LATKI = {
     [/\$\{S\.settings\.kuch!==undefined\?'[^']*':''\}/, ''],
     ["kc=saNotatki(raw)?null:calo(", "kc=calo("],
     // trening powiedziany jednym zdaniem też zna tylko polskie słowa
-    [/import \* as TZ [^\n]*\n/, ''], [/const mowT=[^\n]*\n/, "const mowT=()=>'';\n"], [/let tzW=null[^\n]*\n/, ''],
+    [/import \* as TZ [^\n]*\n/, ''], [/const mowT=[^\n]*\n/, "const mowT=()=>'';\n"], [/let tzW=null[^\n]*\n/, ''], [/const obcy=[^\n]*\n/, ''], [/const jedz=[^\n]*\n/, ''], [/  if\(\$\('#sheet\.mow'\)&&TZ[^\n]*\n/, ''],
     [/  \/\* Zrobiony trening mówiony[\s\S]*?  tzP\(d\)[^\n]*\n/, ''], [/  else if\(t\.id==='tzq'\)[^\n]*\n/, ''],
     ["else if(e.target.id==='tzq'||e.target.dataset.tz){e.preventDefault();e.target.blur()}", ''],
     // stół zna polskie święta i polskie potrawy

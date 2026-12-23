@@ -172,7 +172,7 @@ const wagaP=()=>{const w=day(today()).weight;if(!w&&!lastW())return dkBtn('data-
 const mowB=()=>'';
 const mowT=()=>'';
 const okoB=()=>'';
-const posilekP=m=>{const k=ileM(m)?'':karta(cur,m);return k?`<div class="pls dkm"><div class="naCz">${k}</div><button class="inne" data-a="add" data-m="${m}" aria-label="${MEALS[m]}: something else">${IC.plus}${DKP[m]}</button>${okoB(m)}${mowB(m)}</div>`:`<div class="pls dkm"><button class="btn" data-a="add" data-m="${m}">+ ${DKP[m]}</button>${okoB(m)}${mowB(m)}</div>`};
+const posilekP=m=>{const k=ileM(m)?'':karta(cur,m);return k?`<div class="pls dkm"><div class="naCz">${k}</div><div class="obok"><button class="inne" data-a="add" data-m="${m}" aria-label="${MEALS[m]}: something else">${IC.plus}${DKP[m]}</button>${okoB(m)}${mowB(m)}</div></div>`:`<div class="pls dkm"><button class="btn" data-a="add" data-m="${m}">+ ${DKP[m]}</button>${okoB(m)}${mowB(m)}</div>`};
 const dkBtn=(a,t,x='')=>`<div class="pls"><button class="btn" ${a}>${t}</button>${x}</div>`,dkX=(a,l)=>`<button class="ib" ${a} aria-label="${l}">${IC.x}</button>`;
 function dodatek(gotowe){ // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia dopiero, gdy posiłki są wpisane, a nowa lista zakupów od 14 albo po posiłkach
   const ch=cHabit();if((gotowe||new Date().getHours()>=14)&&ch&&ch.ile>1&&ch.d===new Date().getDay()&&lsGet('fit.bas')!==today()&&!cardios().some(w=>w.date===today()))return{k:'swimming',n:ch.name,c:()=>dkBtn(`data-a="cQuick" data-n="${esc(ch.name)}"`,`Save: ${esc(ch.name)}, ${cmin||cPrev(ch.name)} min`,dkX('data-a="basX"','Skip'))}; // w dniu, w którym się go zwykle robi (od dwóch razy); rano nie zajmuje miejsca, a pominięty oddaje kolejkę zakupom

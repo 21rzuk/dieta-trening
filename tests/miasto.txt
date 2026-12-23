@@ -78,3 +78,5 @@ crunchwrap z taco bell|crunchwrap.*taco=243
 w taco bell burrito i churros|burrito.*taco=200;churros 2=71
 hot dog z kabanosem z orlenu i kawa|hot dog z kabanos.*orlen=155;kawa=250
 hot dog xxl z kiełbasą wołową z żabki|hot dog xxl.*wolow.*zabka=250
+frytki i sos ostry|frytki=150;sos ostry=80
+pizza salami, sos łagodny|pizza salami=300;sos lagodny=80

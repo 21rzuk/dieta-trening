@@ -42,7 +42,7 @@ await q.tap('#sheet .top [data-a=settings]');ok(await q.n('#sheet .row[data-a=no
 await q.ctx.close();
 
 // przycisk w komunikacie prowadzi prosto do listy; same poprawki błędów (nic nowego do pokazania) mówią tylko, która to wersja
-q=await otworz(dane(),{...STARA,'fit.nowe':NOWE[3].v});await q.p.waitForTimeout(500);await q.tap('#toast button');ok(/^co nowego$/i.test(await q.tx('#sheet h2'))&&(await q.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent)))[0]==='Nowe'&&await q.n('.ib.kro')===0&&await q.p.locator('#toast').isHidden(),'„Co nowego” w komunikacie otwiera listę z „Nowe” na górze');await q.ctx.close();
+q=await otworz(dane(),{...STARA,'fit.nowe':NOWE.find(x=>x.v!==VER).v});await q.p.waitForTimeout(500);await q.tap('#toast button');ok(/^co nowego$/i.test(await q.tx('#sheet h2'))&&(await q.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent)))[0]==='Nowe'&&await q.n('.ib.kro')===0&&await q.p.locator('#toast').isHidden(),'„Co nowego” w komunikacie otwiera listę z „Nowe” na górze');await q.ctx.close();
 q=await otworz(dane(),{'fit.ver':'1.24.0','fit.nowe':VER});ok(/Wpisy są na miejscu/.test(await q.tx('#toast'))&&await q.p.locator('#toast button').isHidden()&&await q.n('.ib.kro')===0,'wersja bez nowości: sam komunikat, bez kropki');await q.ctx.close();
 // nowa osoba: dla niej nowe jest wszystko, więc bez kropki
 q=await otworz('',{});ok(await q.ls('fit.nowe')===VER&&await q.n('.ib.kro')===0,'pierwsze uruchomienie: nic nie jest „nowe”');await q.ctx.close();
@@ -57,7 +57,7 @@ await q.tap('#sheet [data-a=close]');
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');ok((await grupy(q))[0]==='Nowe','do zamknięcia aplikacji „Nowe” zostaje na górze listy');await q.ctx.close();
 
 // „Pokaż” przy każdej rzeczy, po kolei paskiem
-q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await nowe(q);await rozwin(q);const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={pulpit:'dieta',cel:'dieta',karta:'dieta',wlasny:'dieta',menu:'dieta',palec:'dieta',etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',mow:'dieta',kuchnia:'dieta',dni:'dieta',lista:'dieta',lodowka:'dieta',stol:'dieta',miejsca:'dieta',zamowienie:'dieta',plan:'trening',plyty:'trening',sila:'trening',liczby:'dieta'};
+q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await nowe(q);await rozwin(q);const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={pulpit:'dieta',cel:'dieta',karta:'dieta',wlasny:'dieta',menu:'dieta',palec:'dieta',etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',mow:'dieta',trmow:'trening',kuchnia:'dieta',dni:'dieta',lista:'dieta',lodowka:'dieta',stol:'dieta',miejsca:'dieta',zamowienie:'dieta',plan:'trening',plyty:'trening',sila:'trening',liczby:'dieta'};
 ok(ile>=13&&NOWE.filter(x=>!K.includes(x.k)).every(x=>/^W treningu/.test(x.w)),`„Pokaż” ma ${ile} rzeczy, a bez niego są tylko te widoczne w trakcie treningu`);
 await tap('#sheet [data-a=nwGo]');
 const krok=async(p,x,i,n,pasek)=>{await p.waitForTimeout(420); // rzecz jest na ekranie, nic jej nie zasłania, a w ramce jest tylko ona

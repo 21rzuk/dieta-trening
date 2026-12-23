@@ -763,11 +763,11 @@ kurczak z ryżem, kurczak nie był duży, a ryż był suchy|^piers z kurczaka pi
 kurczak z ryżem, kurczak nie był smażony, tylko pieczony|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
 pierogi i kefir, pierogi nie były ruskie, tylko z mięsem|^pierogi z miesem 250 250; ^kefir 250 250
 schabowy z ziemniakami, ziemniaki nie były z masłem|^kotlet schabowy panie 150 150; ^ziemniaki 250 250
-rosół, w rosole był makaron|^rosol z makaronem 400 400; ^makaron ugotowany 250 250
-zupa pomidorowa, w zupie był ryż|^zupa pomidorowa 400 400; ^ryz bialy ugotowany 200 200
-kawa, w kawie było mleko|^kawa czarna 250 250; ^mleko 2. 250 250
+rosół, w rosole był makaron|^rosol z makaronem 400 400
+zupa pomidorowa, w zupie był ryż|^zupa pomidorowa z ryz 350 350
+kawa, w kawie było mleko|^kawa z mlekiem 250 250
 chleb z serem, na chlebie było masło|^chleb pszenny 35 35; ^ser zolty gouda 30 30; ^maslo 10 10
-pizza i piwo, na pizzy było salami|^pizza margherita 300 300; ^piwo jasne 500 500; ^salami twarde 30 30
+pizza i piwo, na pizzy było salami|^pizza salami 300 300; ^piwo jasne 500 500
 ryż z kurczakiem, na ryżu był sos sojowy|^ryz bialy ugotowany 200 200; ^piers z kurczaka piec 150 150; ^sos sojowy 15 15
 kurczak z ryżem, w ryżu była kurkuma i groszek|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200; ^kurkuma 3 3; ^groszek zielony 80 80
 zupa pomidorowa, w zupie nie było ryżu|^zupa pomidorowa 400 400
@@ -777,3 +777,88 @@ kawa z mlekiem i drożdżówka, kawa była bez cukru|^kawa z mlekiem 250 250; ^d
 zupa pomidorowa z ryżem i naleśniki, zupa była z makaronem|^zupa pomidorowa 400 400; ^makaron ugotowany 83 83; ^nalesniki .same. 150 150
 kurczak z ryżem i surówką, kurczak był z frytkami|^piers z kurczaka piec 150 150; ^frytki pieczone 150 150; ^surowka z kapusty .co 150 150
 ryż z warzywami, ryżu było więcej niż warzyw|^ryz z warzywami i jaj 300 300
+# dyktowanie nie wstawia przecinków: opis kończy się tam, gdzie zaczyna się następna rzecz; „w kanapce był ser” i „na niej szynka” to dodatki tej samej kanapki
+kurczak z ryżem kurczak był suchy zielona herbata|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200; ^herbata zielona 259 259
+kurczak z ryżem kurczak był suchy schabowy i surówka|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200; ^kotlet schabowy panier 150 150; ^surowka z kapusty .col 150 150
+pierogi ruskie pierogi były suche duża kawa|^pierogi ruskie 250 250; ^kawa czarna 325 325
+makaron z sosem sos był za słony do tego cola|^makaron z sosem pomido 350 350; ^cola 330 330
+jogurt i jabłko jogurt był trochę kwaśny kawa z mlekiem|^jogurt naturalny 150 150; ^jablko 180 180; ^kawa z mlekiem 250 250
+jajecznica i chleb chleb był twardy jak kamień plus woda|^jajecznica na masle 150 150; ^chleb pszenny 35 35; ^woda 250 250
+burger z frytkami burger był taki sobie kawa z mlekiem|^burger domowy 300 300; ^frytki pieczone 150 150; ^kawa z mlekiem 250 250
+schabowy z ziemniakami i surówką schabowy był od mamy kawa z mlekiem|^kotlet schabowy panier 150 150; ^ziemniaki 250 250; ^surowka z kapusty .col 150 150; ^kawa z mlekiem 250 250
+burger z frytkami i cola cola była mała a frytki duże|^burger domowy 300 300; ^frytki pieczone 195 195; ^cola 231 231
+kurczak z ryżem kurczak nie był duży a ryż był suchy|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem kurczak nie był za duży kawa z mlekiem|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200; ^kawa z mlekiem 250 250
+łosoś z kaszą, łosoś był zimny|^losos 150 150; ^kasza gryczana ugotowa 150 150
+naleśniki z serem, naleśniki były za słone, schabowy z frytkami|^nalesniki z serem 200 200; ^kotlet schabowy panier 150 150; ^frytki pieczone 150 150
+kawa i ciasto, ciasto było spalone, herbata|^kawa czarna 250 250; ^ciasto z owocami 100 100; ^herbata czarna 250 250
+kurczak z ryżem, był suchy|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem był smażony|^piers z kurczaka smazo 150 150; ^ryz bialy ugotowany 200 200
+zupa była ostra|^zupa pomidorowa 400 400
+kawa była gorąca i ciasto|^kawa czarna 250 250; ^ciasto z owocami 100 100
+schabowy był duży i ziemniaki|^kotlet schabowy panier 195 195; ^ziemniaki 250 250
+pizza była trochę przypalona|^pizza margherita 300 300
+herbata była zielona i ciastko|^herbata zielona 259 259; ^ciastka maslane 20 20
+zupa była pomidorowa|^zupa pomidorowa 400 400
+zupa była pomidorowa z makaronem kawa|^zupa pomidorowa 400 400; ^makaron ugotowany 83 83; ^kawa czarna 250 250
+śniadanie było lekkie jogurt i banan|^jogurt naturalny 150 150; ^banan 120 120
+ryż był biały, kurczak smażony|^ryz bialy ugotowany 200 200; ^piers z kurczaka smazo 150 150
+ryba to był dorsz z frytkami|^dorsz 150 150; ^frytki pieczone 150 150
+ryba to był smażony dorsz|^ryba smazona w panierc 150 150
+była gorąca herbata i chleb|^herbata czarna 250 250; ^chleb pszenny 35 35
+na obiad był schabowy z ziemniakami i był suchy|^kotlet schabowy panier 150 150; ^ziemniaki 250 250
+były ruskie z cebulką i były pyszne|^pierogi ruskie 250 250; ^cebula 60 60
+obiad był pyszny schabowy z ziemniakami|^kotlet schabowy panier 150 150; ^ziemniaki 250 250
+rosół w rosole był makaron|^rosol z makaronem 400 400
+kawa i ciastko, w kawie było mleko|^kawa z mlekiem 250 250; ^ciastka maslane 20 20
+kawa, w kawie mleko|^kawa z mlekiem 250 250
+kanapka i kawa, na kanapce był ser, a w kawie mleko|^chleb pszenny 35 35; ^ser zolty gouda 30 30; ^kawa z mlekiem 250 250
+kanapka, w kanapce była szynka, ser i pomidor|^kanapka z szynka i ser 120 120; ^pomidor 150 150
+burger z frytkami, w burgerze był bekon|^burger domowy 300 300; ^frytki pieczone 150 150
+hot dog, w hot dogu była parówka|^hot dog z parowka 150 150
+tortilla, a w środku kurczak i warzywa|^tortilla z kurczakiem 250 250
+pizza, była na niej szynka i pieczarki|^pizza z szynka i piecz 300 300
+pizza, na której była szynka i pieczarki|^pizza z szynka i piecz 300 300
+naleśniki, w środku był ser|^nalesniki z serem 200 200
+zupa, w zupie były ziemniaki i marchewka|^zupa ziemniaczana 350 350; ^marchew 80 80
+herbata, w herbacie była łyżeczka cukru|^herbata czarna 250 250; ^cukier 4 4
+chleb z serem na chlebie było masło|^chleb pszenny 35 35; ^ser zolty gouda 30 30; ^maslo 10 10
+kanapka z serem w środku|^chleb pszenny 35 35; ^ser zolty gouda 30 30
+dwie kanapki, na nich ser i szynka|^kanapka z szynka i ser 240 240
+rosół, w rosole był makaron, kompot|^rosol z makaronem 400 400; ^kompot z jablek 250 250
+rosół, w rosole był makaron i schabowy z ziemniakami|^rosol z makaronem 400 400; ^kotlet schabowy panier 150 150; ^ziemniaki 250 250
+kanapka, w kanapce był ser i kefir|^chleb pszenny 35 35; ^ser zolty gouda 30 30; ^kefir 250 250
+zupy nie zjadłem schabowy z ziemniakami|^kotlet schabowy panier 150 150; ^ziemniaki 250 250
+kompotu nie było woda|^woda 250 250
+kurczak z ryżem kurczaka było 200 g ryżu 150 g|^piers z kurczaka surow 200 200; ^ryz bialy ugotowany 150 150
+kurczak była też surówka i kawa|^piers z kurczaka piecz 150 150; ^surowka z kapusty .col 150 150; ^kawa czarna 250 250
+kurczak była duża kawa|^piers z kurczaka piecz 150 150; ^kawa czarna 325 325
+kawa była duża i banan|^kawa czarna 325 325; ^banan 120 120
+sałatka grecka w sałatce była feta|^salatka grecka 250 250; ^feta 30 30
+wszystko było pyszne, pizza i cola|^pizza margherita 300 300; ^cola 330 330
+pizza i cola, wszystko było pyszne|^pizza margherita 300 300; ^cola 330 330
+kolacja była późna, kanapka z serem|^chleb pszenny 35 35; ^ser zolty gouda 30 30
+to był duży kebab|^kebab w tortilli 520 520
+był duży kebab i mała cola|^kebab w tortilli 520 520; ^cola 231 231
+była pizza, ale zimna|^pizza margherita 300 300
+ciasto było z jabłkami|^szarlotka 125 125
+lody były czekoladowe|^lody czekoladowe 100 100
+piwo było bezalkoholowe|^piwo bezalkoholowe 501 501
+mleko było 2% i płatki|^mleko 2. 250 250; ^platki owsiane 60 60
+jajka były na miękko|^jajko 100 100
+kurczak był z piekarnika|^piers z kurczaka piecz 150 150
+ryż był z torebki|^ryz bialy ugotowany 200 200
+kurczak był w panierce|^kurczak w panierce sma 150 150
+kebab był w tortilli|^kebab w tortilli 400 400
+pizza, ale zimna, i cola|^pizza margherita 300 300; ^cola 330 330
+kurczak trochę suchy i ryż|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200
+zupa trochę za słona i chleb|^zupa pomidorowa 400 400; ^chleb pszenny 35 35
+niezbyt duża kawa|^kawa czarna 250 250
+niedobra zupa|^zupa pomidorowa 400 400
+czekolada, ale gorzka|^czekolada gorzka 70. 30 30
+kanapka z serem, ale białym|^chleb pszenny 35 35; ^twarog poltlusty 42 42
+kurczak nie był za duży i kawa|^piers z kurczaka piecz 150 150; ^kawa czarna 250 250
+kurczak z ryżem i brokuły kurczaka było 200 g ryżu 150 g brokułów 100 g|^piers z kurczaka surow 200 200; ^ryz bialy ugotowany 150 150; ^brokul 100 100
+kurczak z ryżem i kawa, a kurczak z ryżem był suchy|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200; ^kawa czarna 250 250
+był mielony i surówka|^kotlet mielony 120 120; ^surowka z kapusty .col 150 150
+na obiad była pomidorowa a na kolację był chleb|^zupa pomidorowa 400 400; ^chleb pszenny 35 35

@@ -18,8 +18,8 @@ function patelnia(x,t){const n=nz(x.name),S=(nz(x.txt).match(/[a-z]+/g)||[]).fil
 export function dopisz(L,zdanie,baza,moje){const t=nz(zdanie),ile={...ILE,...moje},o=[],f=re=>baza.find(x=>re.test(nz(x.name)));
   if(/(^|[^a-z])(bez (masla|tluszczu|oleju|smarowania)|such(y|ego|a|ej|e) (chleb|bul|krom))/.test(t)||WAGA.test(t))return L; // kto waży, ten masło też poda
   for(let i=0;i<L.length;i++){const x=L[i];o.push(x);if(x.brak||x.kc||x.gr)continue;const n=nz(x.name);
-    if(CHLEB.test(n)&&ile.m>0){let j=i+1,na=0,tl=0;for(;j<L.length&&!L[j].brak&&(L[j].ob==='z'||j>i+1);j++){const m=nz(L[j].name);if(TLUSTE.test(m))tl=1;else if(NA.test(m))na=1;else break}
-      const kr=/^bulka/.test(n)?Math.max(1,Math.round(x.g/30)):Math.max(1,Math.round(x.g/35)); // bułka ma dwie połówki
+    if(CHLEB.test(n)&&ile.m>0&&!/czosn/.test(n+nz(x.txt))&&!/wegansk/.test(t)){let j=i+1,na=0,tl=0;for(;j<L.length&&!L[j].brak&&(L[j].ob==='z'||j>i+1);j++){const m=nz(L[j].name);if(TLUSTE.test(m))tl=1;else if(NA.test(m))na=na||!(/^kielbas/.test(m)&&/^bulka/.test(n));else break} // bułka z kiełbasą jest z grilla, z musztardą
+      const kr=/^bulka/.test(n)?Math.max(1,Math.round(x.g/30)):x.g<26?.5:Math.round(x.g/35); // bułka ma dwie połówki
       if(na&&!tl)o.push(wiersz(f(/^maslo$/),Math.round(ile.m*kr*10)/10,{r:'m',na:kr},x))}
     else if(ile.o>0&&patelnia(x,t)&&!L.some((y,j)=>j!==i&&!y.brak&&/^(olej|oliwa|maslo|smalec|margaryna|ghee)( |$)/.test(nz(y.name))&&(y.k===x.k&&y.meal===x.meal)))o.push(wiersz(f(/^olej rzepakowy$/),Math.max(ile.o<5?1:5,Math.round(ile.o*x.g/100)),{r:'o',na:x.g/100},x))}
   return o.length>L.length?o:L}

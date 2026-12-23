@@ -1207,7 +1207,7 @@ Blueberries|cup:156
 Raspberries|cup:130
 Watermelon|wedge:286;cup:163
 Kiwi|pc:69;cup:190
-Avocado|cup:158
+Avocado|pc:140;cup:158
 Dried dates|pc:7.1;cup:155
 Tomato|pc:123;small pc:91;large pc:182;slice:20
 Cucumber|cup:110

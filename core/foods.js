@@ -616,13 +616,14 @@ export const prepShort=l=>l.m+(/°C|W$/.test(l.s||'')?' '+l.s:'')+(l.d?' · '+St
 /* ile waży cała sztuka, gdy to rzecz na sztuki: z miar domowych i ze zwykłej porcji na liście (bułka 57 i 60 g) */
 let porcje=null;const calaSzt=name=>{const s=unitsOf(name).find(u=>u[0]==='szt.');if(!s)return[];porcje=porcje||new Map(BASE.map(f=>[nz(f.name),f.g]));return[s[1],porcje.get(nz(name))].filter(s=>s>=40&&s<=300)};
 /* Ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta. Porcja z ostatniego razu, także gdy była w sztukach: trzy jajka, osiem pierogów
-   i dwie kromki leżą w dniu jako osobne pozycje, a g to wszystkie razem (gs: jedna, raz: ile). Pół jabłka zjedzone raz nie robi z jabłka połówki; zjedzone tak drugi raz jest już zwyczajem. */
+   i dwie kromki leżą w dniu jako osobne pozycje, a g to wszystkie razem (gs: jedna, raz: ile), jeśli weszły naraz. Trzy kawy w ciągu dnia to trzy porcje, a nie jedna duża. Pół jabłka zjedzone raz nie robi z jabłka połówki; zjedzone tak drugi raz jest już zwyczajem. */
+const NAPOJ=/^(kawa|herbata|woda|wodka|piwo|wino|cola|sok|napoj|mleko|kefir|maslanka|kakao|koktajl|shake|lemoniada|oranzada|kompot|ice tea|espresso|cydr|yerba)( |$)/,naraz=(a,b)=>!(Math.abs(parseInt(String(a).slice(0,8),36)-parseInt(String(b).slice(0,8),36))>12e4); // id zaczyna się od chwili wpisu (uid)
 export function recents(meal){
   const m=new Map,ks=Object.keys(S.days).sort().reverse().slice(0,45);
   ks.forEach((k,di)=>{const dz=new Map;for(const i of S.days[k].items){if(!(i.g>0))continue;const n=i.name.toLowerCase(),kl=n+'|'+i.meal,y=dz.get(kl);let x=m.get(n);
-    if(y&&Math.abs(y.g-i.g)<.5){y.n++;continue}
+    if(y&&Math.abs(y.g-i.g)<.5&&!NAPOJ.test(nz(n))&&naraz(y.id,i.id)){y.n++;y.id=i.id;continue}
     if(!x)m.set(n,x={name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'ostatnio',rc:1,cnt:0,cm:0,last:di,P:[]});
-    const tu=i.meal===meal,p={g:i.g,n:1,di,tu};dz.set(kl,p);if(y){x.P[x.P.indexOf(y)]=p;continue} // dwa razy jednego dnia: liczy się ta późniejsza
+    const tu=i.meal===meal,p={g:i.g,n:1,di,tu,id:i.id};dz.set(kl,p);if(y){x.P[x.P.indexOf(y)]=p;continue} // dwa razy jednego dnia: liczy się ta późniejsza
     x.P.push(p);x.cnt++;if(tu)x.cm++}});
   for(const x of m.values()){const L=x.cm?x.P.filter(p=>p.tu):x.P,ost=L.filter(p=>p.di===L[0].di).pop(),W=calaSzt(x.name),
       czesc=p=>p.n<2&&W.find(s=>[.25,1/3,.5,.75].some(u=>Math.abs(p.g-u*s)<=.6)),cala=czesc(ost),p=cala&&L.filter(p=>Math.abs(p.g-ost.g)<=.6).length<2?L.find(p=>!czesc(p))||{g:cala,n:1}:ost;

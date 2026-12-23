@@ -63,7 +63,7 @@ const KONTROLNE=[
 [0,'czekolada gorzka dwie kostki','czekolada gorz 8 40'],
 [1,'200 g skyru 1 banan 30 g granoli','skyr 200 200; ^banan 110 130; ^granola 30 30'],
 [0,'dwieście pięćdziesiąt gram twarogu łyżka śmietany i cukier','^twarog 250 250; ^smietan 10 25; ^cukier 4 12'],
-[0,'zupa ogórkowa i kanapka z szynką','zupa ogork 300 450; ^kanapka z szyn 80 200'],
+[0,'zupa ogórkowa i kanapka z szynką','zupa ogork 300 450; ^chleb psz 30 80; ^szynka 15 50'],
 ];
 
 const STROJONE=[
@@ -109,7 +109,7 @@ const STROJONE=[
 const SWIEZE=[
 [1,'Skyr 180 gram z borówkami i łyżką miodu','skyr 180 180; ^borowk 50 150; ^miod 12 25'],
 [1,'dwieście gram kurczaka sto gram ryżu i sałata z pomidorem','piers.*kurcz 200 200; ^ryz 100 100; ^salata 30 100; ^pomidor 80 200'],
-[0,'cztery kromki chleba tostowego z szynką i ser topiony','^chleb tost 90 130; ^szynka 15 60; ^ser top 15 40'],
+[0,'cztery kromki chleba tostowego z szynką i ser topiony','^chleb tost 90 130; ^szynka 50 90; ^ser top 15 40'],
 [0,'mleko 200 ml musli 50 g i kiwi','^mleko 200 200; ^musli 50 50; ^kiwi 60 90'],
 [0,'gołąbki dwie sztuki i kompot','^golabk 250 400; ^kompot 200 300'],
 [1,'zjadłam owsiankę banana i garść orzechów','^owsianka 300 330; ^banan 110 130; ^orzech 20 40'],
@@ -163,5 +163,8 @@ for(const[z,e]of[['kurczak z ryżem na pół','^piers 75 75; ^ryz 100 100'],['bu
 for(const[z,e]of[['koło 15 kawa i banan','^kawa cz 250 250; ^banan 110 130'],['kawa i banan koło 15','^kawa cz 250 250; ^banan 110 130'],['koło 7 owsianka, koło 10 banan','^owsiank 250 350; ^banan 110 130'],['po 21 lody, przed 20 jogurt','^lody 50 150; ^jogurt 100 200'],['między 12 a 13 zupa pomidorowa','^zupa pom 300 450'],['od 12 do 13 obiad schabowy','^kotlet schab 100 180'],['godzina 15 kawa','^kawa cz 250 250'],['o wpół do ósmej kawa','^kawa cz 250 250'],['7 kawa, 10 banan','^kawa cz 250 250; ^banan 110 130'],
   ['około 15 orzechów i kawa','^orzech 50 90; ^kawa cz 250 250'],['orzechy około 20 i kawa','^orzech 10 100; ^kawa cz 250 250'],['koło 10 pierogów','^pierogi 250 320'],['około 12 sushi','^sushi 280 320'],['ok. 15 migdałów','^migdal 15 20'],['ok 20 g masła i chleb','^maslo 20 20; ^chleb 35 35'],['od 10 do 15 orzechów','^orzech 40 90'],['dwie godziny później kawa i banan','^kawa cz 250 250; ^banan 110 130'],['15 minut temu banan i jogurt','^banan 110 130; ^jogurt 100 200'],
   ['2 razy dziennie po 30 g odżywki','^odzywka 60 60'],['kurczak pewnie ze 200 g i ryż powiedzmy 100 g','^piers 200 200; ^ryz bialy 100 100'],['5 piw i pizza','^piwo jasne 2500 2500; ^pizza 300 480']])ok(good(e,zdanie(z,J0)),`„${z}”: ${show(zdanie(z,J0))}`);
+// na kanapce jest to, co ktoś powiedział; „kanapki” bez liczby to dwie kromki, a dwie bułki mają dwa razy tyle dodatku. Kreatyna i witaminy nie mają kalorii
+for(const[z,e]of[['kanapka z serem','^chleb 35 35; ^ser zol 20 30'],['kanapki z serem','^chleb 70 70; ^ser zol 40 60'],['kanapki z żółtym serem, trzy sztuki','^chleb 105 105; ^ser zol 30 75'],['kanapka z szynką i serem','^kanapka z szynk 120 120'],['2 bułki z szynką i serem','^bulka 120 120; ^szynka 60 60; ^ser zol 60 60'],['2 kromki z masłem','^chleb 70 70; ^maslo 10 10'],
+  ['owsianka, kreatyna 5 g','^owsian 300 300'],['skyr, magnez, 2 jajka','^skyr 150 150; ^jajko 100 120'],['dwie kapsułki omega 3 i banan','^banan 110 130'],['witamina D, kawa','^kawa 200 250'],['woda witaminowa i banan','^woda 250 250; ^banan 110 130'],['żywiec zdrój i banan','^woda 250 250; ^banan 110 130'],['serek almette i bułka','^serek 25 200; !; ^bulka 60 60']])ok(good(e,zdanie(z,J0)),`„${z}”: ${show(zdanie(z,J0))}`);
 const t0=performance.now();for(let i=0;i<20;i++)for(const x of STROJONE)zdanie(x[1],J1);const ms=(performance.now()-t0)/20/STROJONE.length;ok(ms<15,`szybkość: ${ms.toFixed(2)} ms na zdanie`);
 console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

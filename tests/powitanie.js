@@ -158,6 +158,14 @@ await tap('.sum .ring');await p.fill('#sk','2200');await tap('[data-a=saveS]');a
 {const s=(await st()).settings;ok(s.kcal===2200&&s.p===160&&s.f===75&&s.c===220,'po zmianie kalorii tłuszcz i węglowodany liczą się od nowa ('+s.f+', '+s.c+')')}
 await ctx.close()}
 
+// 2c. zmiana samych kalorii nie rusza widełek białka (wynikają z masy ciała); znikają dopiero, gdy ktoś zmieni samo białko (próba sprzedaży, 23 gru)
+{const{ctx,p}=await seeded({settings:{kcal:2500,p:145,f:85,c:290,band:[2350,2650],pr:[125,160],rest:90,restM:150,awake:1,promo:0,prof:{goal:'utrz',sex:'M',act:'troche',tr:3,by:Y-30,h:178,at:dk(-3)}},days:{[dk(0)]:{id:dk(0),weight:80,items:[]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()});const{tap,st}=helpers(p),sum=async()=>nbs(await p.locator('.sum').textContent());
+await tap('.sum .ring');await p.fill('#sk','2300');await tap('[data-a=saveS]');await p.waitForTimeout(150);
+{const s=(await st()).settings;ok(s.kcal===2300&&s.p===145&&JSON.stringify(s.pr)==='[125,160]'&&(await sum()).includes('0 / 125–160 g'),'zmiana samych kalorii: białko dalej 125–160 g ('+await sum()+')')}
+await tap('.sum .ring');await p.fill('#sp','150');await tap('[data-a=saveS]');await p.waitForTimeout(150);
+{const s=(await st()).settings;ok(s.kcal===2300&&s.p===150&&!s.pr&&(await sum()).includes('0 / 150 g'),'zmiana białka: własna liczba zamiast widełek')}
+await ctx.close()}
+
 // 3. osoba poniżej 18 lat: bez propozycji celu
 {const{ctx,p}=await mk();const{tap,sheet,st}=helpers(p);
 await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
@@ -221,7 +229,7 @@ await ctx.close()}
   days:{[dk(0)]:{id:dk(0),weight:65,items:[]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()});const{tap,sheet,st,shot}=helpers(p);
 await tap('.sum .ring');await p.waitForTimeout(150);
 {const t=await sheet();ok(t.includes('W celu od 1700 do 1900 kcal. Białko 105–130 g.'),'pod liczbą: pasmo i widełki białka')}
-await tap('#obk [data-a=nstep][data-n="-1"]');await p.waitForTimeout(80);ok((await sheet()).includes('W celu od 1650 do 1850 kcal.')&&!(await sheet()).includes('Białko 105'),'po zmianie liczby przedział zmienia się od razu');
+await tap('#obk [data-a=nstep][data-n="-1"]');await p.waitForTimeout(80);ok((await sheet()).includes('W celu od 1650 do 1850 kcal. Białko 105–130 g.'),'po zmianie liczby przedział zmienia się od razu, widełki białka zostają');
 await tap('#sheet [data-a=cel]');await p.waitForTimeout(150);
 ok(await p.locator('#obpg').isVisible()&&await p.locator('#obpg [aria-pressed=true]').textContent()==='Nie','kobieta: pytanie o ciążę lub karmienie, domyślnie „Nie”');
 await tap('#obpg [data-v="1"]');await p.waitForTimeout(150);

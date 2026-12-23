@@ -30,7 +30,7 @@ const slowa=s=>nz(s).split(/[^a-z]+/).filter(w=>w.length>2),taSama=(a,b)=>{if(st
 /* tekst → {txt: bez tych kawałków, zmien(L): lista po odjęciu i dołożeniu} */
 export function czastki(tekst){let t=String(tekst??''),op=[];
   const wytnij=(m,na='')=>{t=(t.slice(0,m.index)+(na&&m.index?', ':'')+na+t.slice(m.index+m[0].length)).trim()};
-  for(const[a,b]of[[/(^|\s)(podw[óo]jn\p{L}+|podwojn\p{L}+) porcj\p{L}+/iu,'$1dwie porcje'],[/(^|\s)potr[óo]jn\p{L}+ porcj\p{L}+/iu,'$1trzy porcje']])t=t.replace(a,b);
+  for(const[a,b]of[[/(^|\s)(podw[óo]jn\p{L}+|podwojn\p{L}+) porcj\p{L}+/iu,'$1dwie porcje'],[/s[łl]odzon\p{L}+ (\p{L}+ [łl]y[żz]eczk\p{L}+)(?! cukru)/iu,'z $1 cukru'],[/(^|\s)potr[óo]jn\p{L}+ porcj\p{L}+/iu,'$1trzy porcje']])t=t.replace(a,b);
   {const m=new RegExp(`(^|[\\s,])${LUDZIE}(?=$|[\\s,.])`).exec(nz(t));if(m&&/(^|\s)(dojad|zjad|skonczyl|dokonczyl|podjad)/.test(nz(t)))wytnij({0:m[0],index:m.index})}
   for(let i=0;i<4;i++){let bylo=0;for(const[re,f]of W){const m=re.exec(nz(t));if(!m)continue;const o=f(m),przed=slowa(t.slice(0,m.index)),co=o.co&&t.slice(m.index,m.index+m[0].length),reszta=nz(t.slice(0,m.index)+' '+t.slice(m.index+m[0].length)),
       jest=o.co&&slowa(reszta).some(w=>taSama(w,slowa(o.co)[0])),nazwa=o.co&&co.slice(nz(co).lastIndexOf(o.co),nz(co).lastIndexOf(o.co)+o.co.length);

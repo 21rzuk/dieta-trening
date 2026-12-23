@@ -2171,6 +2171,7 @@
   ".pis",
   "INPUT",
   ".dk",
+  ".tpz",
   ".klu,.klp,pas-n",
   ".plb [data-a=trSel]",
   ".setp [data-p={0}]",

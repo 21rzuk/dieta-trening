@@ -708,7 +708,8 @@ function garRozb(t,k,m,gar,d){const D0=d?null:dzienZ(t,k!==cur?1:0);if(D0&&D0.le
 // surowe, bez kości i bez oleju, który zostaje na patelni
 const zGarnka=(L,t)=>oczysc(L.map(x=>x.ch?x:surowe(x,BASE)),t,BASE);
 // skrót na iPhonie zbiera obiad i trening do jednych notatek: po zapisaniu jednego od razu otwiera się drugie
-const zNot=raw=>{KA=KA||kandZ();return TZ.zNotatek(raw,t=>zdP(t).some(x=>!x.brak&&x.sure))},notO=()=>S.settings.kuch!==undefined||S.settings.kuchT!==undefined;
+const JE=/(^|[^a-z])(kcal|kalori\w*|gram\w*|deko|dag|ml|litr\w*|sniadani\w*|obiad\w*|kolacj\w*|posilk\w*|posilek|przekask\w*|lunch\w*|deser\w*|podwieczor\w*|dokladk\w*|resztk\w*|(z|na)?jad\w*|zjem|jem|jesc|wypi\w*|pije|pic|pilem|pilam)(?![a-z])/, // jedzenie, choć nie wiadomo jakie: „obiad u mamy”, „300 kalorii”
+  oJedz=t=>{const L=zCz(t,0).filter(x=>!x.brak&&(!x.szuk||maWsz(x.name,goly(x.txt))));return L.some(x=>x.sure)?2:L.length||JE.test(nz(t))?1:0},zNot=raw=>{KA=KA||kandZ();return TZ.zNotatek(raw,oJedz)},notO=()=>S.settings.kuch!==undefined||S.settings.kuchT!==undefined;
 function dalejN(raw,tr){const N=zNot(raw),T=N.tr[0],n=nastepnyPosilek();if(T&&(tr||!N.jedz.length))A.tzMow({...T,not:raw});else if(N.jedz.length){A.add({m:n<0?3:n});$('#q').value=raw;flist()}else return 0;return 1} // tr: najpierw trening; 0: wszystko już zapisane
 const JUZN='Te notatki są już zapisane';
 function kuchBox(raw){if(swapItem||parItem)return null;KA=KA||kandZ();const gar={};let L;garN=0;
@@ -1222,7 +1223,7 @@ const A={
   zdAdd(){if(mowZ){if(bezU($('#q').value)!==mowL)return flist();clearTimeout(mowZ);mowZ=0}if($('#sheet.mow'))lsSet('fit.mow',String((+lsGet('fit.mow')||0)+1));const L=zd.filter(x=>!x.brak),za=L.find(x=>!(x.g>0&&x.g<=LIM.g));if(za)return toast(`Popraw liczbę: ${short(za.name)} od 0 do ${LIM.g}\u00a0g`);const o=[],dni=new Set;for(const x of L){const k=x.k||cur,dd=day(k,1),n=x.n>1&&x.n%1===0&&!x.ch?x.n:1,g=x.g/n;for(let j=0;j<n;j++){const i={id:uid(),meal:x.meal??addMeal,name:x.name,...x.kc?{}:{g},...x.gr||x.cz<1?{gar:1}:{},kcal:x.kcal*g/100,p:x.p*g/100,f:x.f*g/100,c:x.c*g/100};o.push(i);dd.items.push(i)}dni.add(k)}
     for(const k of dni)put('days',k);const[k1]=dni,ts0=S.settings.kuch,ts=zd.ts,not=zd.not;if(ts){S.settings.kuch=ts;put('settings','main')}zd=null;close();render();if(not)dalejN(not);toast((dni.size<2&&k1!==cur?dzienN(k1)[0].toUpperCase()+dzienN(k1).slice(1)+': dodano ':'Dodano: ')+pl(L.length,'produkt','produkty','produktów'),()=>{for(const k of dni){const dd=day(k,1);dd.items=dd.items.filter(i=>!o.includes(i));put('days',k)}if(ts){S.settings.kuch=ts0||'';put('settings','main')}render()})},
   async kuchW(){let t='';try{t=await navigator.clipboard.readText()}catch(e){return toast('Telefon nie dał wkleić')}if(!saNotatki(t))return toast('Nie ma czego wkleić. Powiedz coś do skrótu Szlif');const q=$('#q');if(!q||!zNot(t).jedz.length){if(dalejN(t,!q))return;if(!q)return toast(JUZN)}q.value=t;flist()},
-  notTr(){dalejN($('#q').value)},
+  notTr(){dalejN($('#q').value,1)},
   fav(d,el){const f=pick&&pick.f;if(!f)return;gone();const on=!isFav(f.name),id=favId(f.name);
     if(on&&pick.ulu){S.favs[id]=pick.ulu;put('favs',id)}else{pick.ulu=on?null:S.favs[id];setFav(f,on,num(($('#g')||{}).value)||f.g||100)}
     el.setAttribute('aria-pressed',String(on));el.setAttribute('aria-label',on?'Usuń z ulubionych':'Dodaj do ulubionych');render()}, // zmianę widać po gwiazdce, a komunikat leżałby na gramach; drugie stuknięcie oddaje ulubiony z jego dawną porcją, a nie z gramami z pola; render: karta promocji w Diecie od razu uwzględnia ulubione

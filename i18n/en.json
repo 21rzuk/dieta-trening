@@ -1,5 +1,9 @@
 {
  "teksty": {
+  "W treningu › na dole": "During a workout › at the bottom",
+  "Przy pizzy, burgerze i kebabie czekają cztery liczby do wyboru. Możesz też wpisać „pizza 700 kcal”.": "Pizza, burgers and kebabs come with four numbers to pick from. You can also type “pizza 700 kcal”.",
+  "Liczba obok jednym stuknięciem": "The next number in one tap",
+  "Na kole stuknij sąsiednią liczbę, a od razu ją weźmiesz.": "Tap the number above or below on the wheel to take it.",
   "Znasz tylko kcal?": "Only know the kcal?",
   "Posiłek jednym stuknięciem": "A meal in one tap",
   "Na dole Diety czeka jedna rzecz": "One thing waits at the bottom of Diet",
@@ -14,7 +18,6 @@
   "Kalorie i makro podpowiadają się z podobnych produktów. Porcję wybierasz jednym stuknięciem: ½, 1, 1½ albo 2.": "Calories and macros are suggested from similar foods. You pick the portion in one tap: ½, 1, 1½ or 2.",
   "Dodaj › Własny produkt": "Add › My own food",
   "Same kalorie z menu": "Just the calories from a menu",
-  "Wpisz „pizza 700 kcal” albo samo „700”. Gramów nie trzeba.": "Type “pizza 700 kcal” or just “700”. No grams needed.",
   "Dodaj › Szukaj": "Add › Search",
   "Przerwa i krok ciężaru same": "Rest and weight step by themselves",
   "Szlif bierze je z Twoich treningów, więc z Ustawień zniknęła sekcja Trening. Zmienisz je przy ćwiczeniu.": "Szlif takes them from your workouts, so the Workout section is gone from Settings. You can change them next to an exercise.",
@@ -3138,7 +3141,8 @@
   "proba",
   "ga",
   "data-a=\"cQuick\" data-n=\"{0}\"",
-  ".dk [aria-pressed=true]"
+  ".dk [aria-pressed=true]",
+  "sasiad"
  ],
  "porcje": {
   "szklanka": "cup",

@@ -1868,7 +1868,10 @@ export const JEDZENIE=[
 ["Kotlet sojowy suchy","Soy cutlet, dry"],
 ["Kotlet sojowy panierowany","Soy cutlet, breaded and fried"],
 ["Kawa latte","Caffè latte"],
-["Cappuccino","Cappuccino"]];
+["Cappuccino","Cappuccino"],
+["Fish and chips","Fish and chips"],
+["Sałatka caprese","Caprese salad"],
+["Placek po węgiersku","Potato pancakes with goulash"]];
 export const SPOSOBY=[
 ["Piekarnik","Oven"],
 ["Airfryer","Airfryer"],

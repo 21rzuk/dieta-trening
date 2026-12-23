@@ -167,4 +167,7 @@ French toast|223|9.2|10.6|22|130
 Pad thai|144|8.1|6.1|14.3|350
 Soy cutlet, breaded and fried|237|15.6|12.3|14|150
 Caffè latte|41|2.6|1.6|4.1|250
-Cappuccino|37|2.3|1.4|3.8|180`;
+Cappuccino|37|2.3|1.4|3.8|180
+Fish and chips|270|9.7|13.1|28.1|350
+Caprese salad|154|7.8|12.7|2.5|250
+Potato pancakes with goulash|189|6.5|12.1|13.9|430`;

@@ -16,7 +16,7 @@ import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-z
 import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.43.0';
 import {GRUPY,NOWE,nowsze} from '../core/nowosci.js?v=1.43.0';
 import {rdzenie,szukaj} from '../core/szukaj.js?v=1.43.0';
-import {dzienZ,jednaSzt,kandydaci,nazwySieci,posilek,stem,zdanie} from '../core/zdanie.js?v=1.43.0';
+import {DANIE,DODATEK,dzienZ,jednaSzt,kandydaci,nazwySieci,posilek,stem,zdanie} from '../core/zdanie.js?v=1.43.0';
 import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,nietknieta,odhacz,pozycjeL,promo,promoTxt,sekcja,sklepy,wszystkieL,zamiana} from '../core/zakupy.js?v=1.43.0';
 import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,ustaw,zaleglyStol} from '../core/stol.js?v=1.43.0';
 import {planZ} from '../core/plan-zdanie.js?v=1.43.0';
@@ -322,6 +322,8 @@ function moveS(ei,si){ // inna seria staje się bieżąca
   const a=document.activeElement;if(a&&a.matches('.set input'))a.blur();selS={x:e,s:si,v:e.sets[si].done?wyn(e.sets[si]):''};render();nxShow();return true}
 const dolT=()=>Math.min(...['.dk','.set.nx','.fin','#rest','#nav'].flatMap(s=>[...document.querySelectorAll(s)]).filter(e=>!e.hidden&&(e.id||e.className==='dk'||getComputedStyle(e).position==='fixed')).map(e=>e.getBoundingClientRect().top)); // góra tego, co stoi na dole ekranu: pulpit, licznik przerwy, nawigacja
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+/* po stuknięciu karty z pulpitu widać, co się wpisało, i wiersz „Inaczej?”: oba stają nad komunikatem, który leży nad pulpitem */
+const tpzShow=()=>{const e=$('.tpz'),t=$('#toast');if(!e)return;const y=e.getBoundingClientRect().bottom+8-Math.min(dolT(),t.classList.contains('on')?t.getBoundingClientRect().top:1e9);if(y>0)scrollBy({top:y,behavior:calm()})};
 function nxShow(){const k=document.querySelector('.ex.on');if(!k)return;const q=k.getBoundingClientRect(),g=parseFloat(getComputedStyle(k).scrollMarginTop)||0,over=q.bottom+14-dolT(); // otwarte ćwiczenie nad pulpitem i licznikiem przerwy
   const y=q.top<g?q.top-g:over>0?Math.min(over,q.top-g):0;if(Math.abs(y)>1)scrollBy({top:y,behavior:calm()})}
 function askS(d,t){if(!moveS(+d.e,+d.s))nxShow();const g=document.querySelector(`.set.nx .wh[data-w="${t}"]`);if(g){g.classList.remove('ask');g.getBoundingClientRect();g.classList.add('ask')}} // brakuje liczby: pole miga dwa razy
@@ -610,18 +612,35 @@ const drg=()=>{if(!SW)try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}};
 const szukam=()=>!!(($('#q')||{}).value||'').trim(); // przy szukaniu klawiatura ma zostać na ekranie, więc „+” dostaje palec wprost, bez przełącznika
 let kupAll=0; // „Pokaż wszystkie” w „Kupione ostatnio”
 function addedBox(){const L=adl.map(itm).filter(Boolean);return L.length?`<p class="fh">Dodane</p><div class="card" style="margin-bottom:16px">${L.map(i=>`<div class="row qa it"><div class="qx">${esc(i.name)}</div>${i.g>0?pas('g',gf(i.g),'g',`data-id="${esc(i.id)}"`)+`<b class="kc">${r(i.kcal)}</b>`:pas('kk',r(i.kcal),'kcal',`data-id="${esc(i.id)}"`)}</div>`).join('')}</div>`:''}
+/* Rozbiór zdania nie może zatrzymać zwykłego szukania: gdy się wywróci, wyniki i tak się pokazują, a błąd trafia do konsoli */
+const calo=(f,x)=>{try{return f()}catch(e){zd=null;setTimeout(()=>{throw e});return x}};
 const zSieci2=w=>DB?nazwySieci(w,DB.F||(DB.F=DB.L.filter(f=>f.firma)),typG):w; // „big mac i frytki”: rzeczy z sieci są tylko w dużej liście
 /* „to samo co wczoraj”, „jak wczoraj i banan”, „jak wczoraj, tylko bez chleba”, „cały dzień jak przedwczoraj”: pozycje tego posiłku z tamtego dnia, a reszta zdania dalej jak zwykle */
 const WCZ=/^(?:(?:bylo|zjadl[ae]m|jadl[ae]m|mial[ea]m|znowu|znow|dzis|dzisiaj|dokladnie) +)*((?:caly dzien|wszystko) +)?(?:(?:to|tak)(?: samo)? +(?:co|jak)|to +z|jak) +(przed)?wczoraj(?:(?:[ ,]*(?:tylko|ale)?[ ,]*(bez) +| *(?:,|\+| i | plus | oraz ) *)(.+))?$/;
-function jakWczoraj(t,meal){const s=t.trim().replace(/[.!]+$/,''),m=nz(s).match(WCZ);if(!m)return null;const d=shift(cur,m[2]?-2:-1),o=[],r1=n=>stem(nz(n).split(/[^a-z]+/).find(w=>w.length>2)||'');
+const rdz1=n=>stem(nz(n).split(/[^a-z]+/).find(w=>w.length>2)||'');
+function jakWczoraj(t,meal){const s=t.trim().replace(/[.!]+$/,''),m=nz(s).match(WCZ);if(!m)return null;const d=shift(cur,m[2]?-2:-1),o=[];
   for(const i of day(d).items){if(!m[1]&&i.meal!==meal||!(i.kcal>=0))continue;const y=o.find(x=>x.meal===i.meal&&x.name===i.name&&x.i.g===i.g&&x.i.kcal===i.kcal);if(y){if(!y.kc){y.g+=i.g;y.n++}else o.push({...y});continue}
     const g=i.g>0?i.g:100,u=q=>(+i[q]||0)*100/g;o.push({i,meal:i.meal,name:i.name,g,n:1,kc:i.g>0?0:1,kcal:u('kcal'),p:u('p'),f:u('f'),c:u('c'),sure:true})}
   if(!o.length)o.push({brak:1,nic:1,meal,txt:m[2]?'Przedwczoraj':'Wczoraj'});
-  let c=m[4]?s.slice(-m[4].length):'',L=o;if(m[3]){c=c.split(/\s*(?:,|\+|\s(?:i|oraz|ani|plus)\s)\s*/i).filter((x,j)=>{const n=nz(x).replace(/^bez /,''),w=[r1(n),...zdanie(n,KA).filter(z=>z.name).map(z=>r1(z.name))],zo=L.filter(q=>!q.name||!nz(q.name).split(/[^a-z]+/).some(y=>y.length>2&&w.includes(stem(y)))),ten=zo.length<L.length;L=zo;return j&&!ten&&!/^bez /.test(nz(x))}).join(', ')} // „bez chleba i masła, za to z bananem”: co było wczoraj, wypada, reszta dochodzi
+  let c=m[4]?s.slice(-m[4].length):'',L=o;if(m[3]){c=c.split(/\s*(?:,|\+|\s(?:i|oraz|ani|plus)\s)\s*/i).filter((x,j)=>{const n=nz(x).replace(/^bez /,''),w=[rdz1(n),...zdanie(n,KA).filter(z=>z.name).map(z=>rdz1(z.name))],zo=L.filter(q=>!q.name||!nz(q.name).split(/[^a-z]+/).some(y=>y.length>2&&w.includes(stem(y)))),ten=zo.length<L.length;L=zo;return j&&!ten&&!/^bez /.test(nz(x))}).join(', ')} // „bez chleba i masła, za to z bananem”: co było wczoraj, wypada, reszta dochodzi
   return[...L,...c?zCz(c,meal):L.length?[]:[{brak:1,nic:1,meal,txt:'Wczoraj'}]]}
+/* „burrito”, „sprite”, „sos pieczarkowy”: czego zdanie nie zna, tego szuka zwykłe szukanie; pierwszy wynik prosi o sprawdzenie, a obok stoją następne */
+const RODZAJ=/^(jogurt|skyr|serek|serki|ser|piw|parowk|platk|sok|baton|woda|lod|chips|napoj|kabanos|szynk|czekolad|waf|ciast|cukier|zelk|mleko|maslo|kawa|makaron|chleb|zup|musli|granol|energet|shake|szejk|pierog|pierozk|nugget|tortil|hummus|ketchup|kefir|maslank|budyn|keks|paluszk|orzesz)/,
+  zSzuk=(t,x0)=>{const m=nz(t).match(/^(?:(\d{1,2}|dwa|dwie|trzy|cztery|piec|szesc|osiem) )?(.*?[a-z]{3}.*?)(?: (?:\d{1,2}|jedna|dwie|trzy|cztery|piec|szesc|siedem|osiem|dziewiec|dziesiec|kilka))?(?: (sztuk\w*|szt|kawal\w*|paczk\w|puszk\w|butelk\w|porcj\w))?$/);if(!m||/^owoc\S*$|slodki/.test(m[2]))return null;
+    const n=m[1]?+m[1]||{dwa:2,dwie:2,trzy:3,cztery:4,piec:5,szesc:6,osiem:8}[m[1]]:1,s=szukaj(m[2],{moje:[],BASE,L:DB&&DB.L,ile:4,dosl:1});if(s.typo||!s.L.length||!(s.s<33))return null;
+    const g0=f=>/^paczk/.test(m[3])&&/chips|lay|cheeto|dorito|pringles|crunchips/.test(nz(f.name))?140:f.n?typG(f):f.g,L0=s.L.map(f=>({name:f.name,g:(n>3?1:n)*g0(f),kcal:f.kcal,p:f.p,f:f.f,c:f.c})),L=x0?L0.filter(f=>f.kcal>x0.kcal/3&&f.kcal<x0.kcal*3):L0;if(!L.length)return null; // „piwo żywiec” to nie woda Żywiec Zdrój
+    return{...L[0],...x0&&x0.il?{g:x0.g,n:x0.n}:{n:n>3?1:n},sure:false,szuk:1,inne:L.slice(1),txt:t}};
+const goly=t=>t.replace(/^(?:(?:\d+|dwa|dwie|trzy|cztery|pięć|jeden|jedna|jedno|mały|mała|małe|duży|duża|duże|pół|puszka|puszkę|paczka|paczkę|butelka|butelkę|szklanka|szklankę|g|ml|gram\S*)\s+)+/i,''),zBrak=w=>{const o=[];for(let i=0;i<w.length;i++){const x=w[i],y=w[i+1];
+  // „jogurt activia”, „piwo lech”: rodzaj i marka to jeden produkt; gdy marki nie ma w bazie, zostaje zwykły, z prośbą o sprawdzenie
+  if(!x.brak&&y&&y.brak&&y.ob===1&&RODZAJ.test(nz(goly(x.txt)))){const f=zSzuk(goly(x.txt)+' '+y.txt,x)||zSzuk(y.txt,x);o.push(f?{...f,txt:x.txt+' '+y.txt}:{...x,sure:false});i++;continue}
+  if(!x.brak||x.nic){o.push(x);continue}
+  let f=null,k=0;if(y&&y.ob==='z'&&!y.il){f=zSzuk(x.txt+' z '+y.txt);if(f)k=1}
+  f=f||zSzuk(/^bowl$/i.test(x.txt)?'poke bowl':x.txt);if(!f){o.push(x);continue}
+  if(DANIE.test(nz(x.txt))||DANIE.test(nz(f.name)))while(w[i+k+1]&&w[i+k+1].ob==='z'&&!w[i+k+1].il&&!DODATEK.test(nz(w[i+k+1].txt)))k++; // „poke bowl z łososiem i awokado”
+  o.push(f);i+=k}return o};
 /* jeden posiłek z opowiadania: jak wczoraj, same kalorie („obiad 700 kcal”) albo zwykłe zdanie */
 function zCz(t,meal){const w=jakWczoraj(t,meal);if(w)return w;
-  const o=[],zd1=s=>{if(/[\p{L}\d]/u.test(s))for(const x of zSieci2(zdanie(s,KA)))o.push({...x,meal})};let reszta=t,m; // „pizza 700 kcal, cola”: 700 to kalorie pizzy, a nie gramy
+  const o=[],zd1=s=>{if(/[\p{L}\d]/u.test(s))for(const x of zBrak(zSieci2(zdanie(s,KA))))o.push({...x,meal})};let reszta=t,m; // „pizza 700 kcal, cola”: 700 to kalorie pizzy, a nie gramy
   while(m=reszta.match(/^(.*?\d[\s\d]*k?cal[a-z]*\.?)(?![\p{L}\d])\s*(?:[,;.+]|(?:i|oraz|plus|a)(?=\s)|$)?/iu)){
     let s=m[1],i=Math.max(s.lastIndexOf(','),s.lastIndexOf(';'),s.lastIndexOf('+'));if(!/\d/.test(s.slice(0,i)))i=-1;const przed=s.slice(0,Math.max(i,0));s=s.slice(i+1).trim();
     const y=s.match(/^(.*\d.*) (?:i|oraz|plus) (.*)$/i),k=samoK(y?y[2]:s,meal);if(!k||!k.tylko)break; // „skyr 150 g i pizza 700 kcal”
@@ -630,18 +649,19 @@ function zCz(t,meal){const w=jakWczoraj(t,meal);if(w)return w;
     zd1(przed);if(y)zd1(y[1]);o.push({...k,name:/^(U|W|Na) /.test(k.name)?MEALS[meal]+' '+k.name[0].toLowerCase()+k.name.slice(1):k.name,meal,g:100,sure:true});reszta=reszta.slice(m[0].length)}
   zd1(reszta);return o}
 const porK=raw=>{const D=dzienZ(raw);if(!D&&/\d.*\d\s*k?cal/i.test(raw)&&!swapItem&&!parItem){KA=KA||kandZ();if(zCz(raw,addMeal).length>1)return null}return!D||D.length<2&&D[0].m===addMeal&&!/^\d/.test(D[0].txt)?samoK(raw):D.length<2&&D[0].m===addMeal?samoK(D[0].txt):null}; // „na obiad 700 kcal” przy kolacji trafia do obiadu
-function zdBox(raw,nic){ // nic: szukanie nie znalazło niczego, więc pokazuje choć to, co zna. kilka produktów w jednym zdaniu (mikrofon na klawiaturze albo pisanie): lista do sprawdzenia i jedno „Dodaj”
+function zdBox(raw,nic){ // nic: wyniki zwykłego szukania, gdy jest puste albo niepewne; wtedy starczy jedno danie, które zdanie zna („sałatka z fetą”, „spaghetti z sosem bolońskim”). Kilka produktów w jednym zdaniu (mikrofon na klawiaturze albo pisanie): lista do sprawdzenia i jedno „Dodaj”
   zd=null;if(raw.length<6||swapItem||parItem)return'';KA=KA||kandZ();const D=dzienZ(raw)||(jakWczoraj(raw,addMeal)||/\d\s*k?cal/i.test(raw)&&zCz(raw,addMeal).some(x=>x.kc)?[{m:addMeal,txt:raw},0]:null);if(D)D.forEach(d=>{if(d&&/^\d{3,4}\.?$/.test(d.txt))d.txt=parseInt(d.txt)+' kcal'}); // „śniadanie 400, obiad kebab 700 kcal, kolacja 500”
-  const res=D?D.flatMap(d=>d?zCz(d.txt,d.m<0?addMeal:d.m):[]):zSieci2(zdanie(raw,KA)),p=D?res.some(x=>!x.brak||x.nic)?D.length>1?2:1:0:posilek(raw,res),q=nz(raw),jest=n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')};
-  if((nic?!res.some(x=>!x.brak):!p)||p===1&&(BASE.some(f=>jest(nz(f.name)))||Object.values(S.foods).some(f=>jest(nz(f.name)))||DB&&DB.L.some(f=>jest(f.n))))return''; // „sos do spaghetti”, „pizza cztery sery”: jeden produkt o takiej nazwie, więc zwykłe szukanie
-  res.forEach(x=>{if(x.brak||x.sure)return;const byl=new Set([nz(x.name)]);x.alt=[...x.inne||[],...x.inne?.[0]?.g?[]:foodAlts({name:x.name,meal:addMeal})].filter(a=>!byl.has(nz(a.name))&&byl.add(nz(a.name))).slice(0,3)});zd=res;zd.sam=D&&p>1;return zdHtml()}
+  const res=D?D.flatMap(d=>d?zCz(d.txt,d.m<0?addMeal:d.m):[]):zSieci2(zdanie(raw,KA)),zn=D?res:zBrak(res),dwie=!D&&/,| i | oraz | plus |\+/.test(raw)&&res.length>1&&res.some(x=>x.brak)&&zn.length>1&&zn.every(x=>!x.brak)&&!res.some(x=>x.brak&&/^\S+ow[aey]$/.test(x.txt)),p=D?res.some(x=>!x.brak||x.nic)?D.length>1?2:1:0:posilek(raw,res)||(dwie?1:0),q=nz(raw),jest=n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')},
+    lepsze=x=>!x.brak&&x.name!==nic[0].name&&!nic[0].firma&&(x.sure||nic.slice(0,3).every(f=>f.n)&&rdz1(x.name)===rdz1(raw)); // zgadywanie nie zasłania listy, w której jest coś z podstawowych; „stripsy z kfc” zostają z KFC
+  if((nic?nic.length?res.length!==1||!lepsze(res[0]):!res.some(x=>!x.brak):!p)||p===1&&(BASE.some(f=>jest(nz(f.name)))||Object.values(S.foods).some(f=>jest(nz(f.name)))||DB&&DB.L.some(f=>jest(f.n))))return''; // „sos do spaghetti”, „pizza cztery sery”: jeden produkt o takiej nazwie, więc zwykłe szukanie
+  zn.forEach(x=>{if(x.brak||x.sure)return;const byl=new Set([nz(x.name)]);x.alt=[...x.inne||[],...x.inne?.[0]?.g?[]:foodAlts({name:x.name,meal:addMeal})].filter(a=>!byl.has(nz(a.name))&&byl.add(nz(a.name))).slice(0,3)});zd=zn;zd.sam=D&&p>1;return zdHtml()}
 function zdHtml(){const L=zd.filter(x=>!x.brak),k=x=>x.kcal*x.g/100;if(!L.length&&!zd.some(x=>x.nic))return'';
   const M=[...new Set(zd.map(x=>x.meal??addMeal))],dzien=M.some(m=>m!==addMeal); // „na śniadanie…, na obiad…”: każdy posiłek pod swoją nazwą
   return M.map(m=>`${dzien?`<p class="fh">${MEALS[m]}</p>`:''}<div class="card">${zd.map((x,j)=>(x.meal??addMeal)!==m?'':x.brak?`<div class="row"><div>${esc(x.txt)}<small>${x.nic?'nic tu nie ma':'nie znam, wyszukaj osobno'}</small></div></div>`:`<div class="row qa it"><div class="qx">${esc(x.name)}${x.sure?'':'<small>sprawdź, czy o to chodzi</small>'}</div>${x.kc?'':pas('zd',gf(x.g),'g',`data-j="${j}"`)}<b class="kc">${r(k(x))}</b><button class="ib" data-a="zdDel" data-j="${j}" aria-label="Usuń: ${esc(x.name)}">${IC.x}</button></div>${x.sure||!x.alt?'':`<div class="chips zda">${x.alt.map((a,i)=>`<button data-a="zdAlt" data-j="${j}" data-i="${i}">${esc(short(a.name))}</button>`).join('')}</div>`}`).join('')}</div>`).join('')+(L.length?`<div class="zds"><button class="btn wide" data-a="zdAdd">Dodaj ${pl(L.length,'produkt','produkty','produktów')} · ${r(L.reduce((a,x)=>a+k(x),0))} kcal</button></div>`:'')}
 function flist(){
-  const raw=kalorie(($('#q')?.value||'').trim()),kc=porK(raw),q=nz(raw),rc=recents(addMeal),own=Object.values(S.foods).map(f=>({...f,src:'moje',own:1}));
+  const raw=kalorie(($('#q')?.value||'').trim()),kc=calo(()=>porK(raw),null),q=nz(raw),rc=recents(addMeal),own=Object.values(S.foods).map(f=>({...f,src:'moje',own:1}));
   const fv=favList(rc),kup=parItem?[]:kupLista(addMeal).map(f=>({...f,fav:isFav(f.name)?1:0,szuk:q?1:0})),nk=q?0:kup.length>10&&!kupAll?8:kup.length; // kupione z paragonu: pierwsza grupa, przy szukaniu na początku
-  const zb=kc?'':zdBox(raw),w=q&&!(zb&&zd.sam)?szukaj(raw,{moje:[...kup,...fv,...own,...rc],BASE,L:DB&&DB.L}):null,z=zb||(!kc&&w&&!w.L.length?zdBox(raw,1):''),typo=w&&w.typo&&!z&&!kc&&(DB||!dbP),bylo=new Set;
+  const zb=kc?'':calo(()=>zdBox(raw),''),w=q&&!(zb&&zd.sam)?szukaj(raw,{moje:[...kup,...fv,...own,...rc],BASE,L:DB&&DB.L}):null,z=zb||(!kc&&w&&(!w.L.length||!(w.s<33)&&/\s\S/.test(raw))?calo(()=>zdBox(raw,w.L),''):''),typo=w&&w.typo&&!z&&!kc&&(DB||!dbP),bylo=new Set;
   cand=w?w.typo&&!typo?[]:w.L:[...kup.slice(0,nk),...fv,...rc.slice(0,12),...own].filter(f=>{const n=nz(f.name);return!bylo.has(n)&&bylo.add(n)}).slice(0,60);
   if(kc)cand=[kc,...kc.tylko?[]:cand];
   cand=cand.map(f=>{if(f.n)return{...f,g:typG(f)};const s=q&&f.rc?jednaSzt(q,f,unitsOf(f.name)):0;return s?{...f,g:s}:f}); // w bazie porcji często nie ma; „jajko” po trzech jajkach to jedno, „jajka” to trzy
@@ -1103,7 +1123,7 @@ const A={
     put('days',k);zd=null;close();render();toast('Dodano: '+pl(L.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!o.includes(i));put('days',k);render()})},
   fav(d,el){const f=pick&&pick.f;if(!f)return;gone();const on=!isFav(f.name),g=num(($('#g')||{}).value)||f.g||100,id=favId(f.name),was=S.favs[id];
     const upd=()=>{if(!el.isConnected)return;const v=isFav(f.name);el.setAttribute('aria-pressed',String(v));el.setAttribute('aria-label',v?'Usuń z ulubionych':'Dodaj do ulubionych')};
-    setFav(f,on,g);upd();render();toast(on?'Dodano do ulubionych':'Usunięto z ulubionych',()=>{if(on)setFav(f,false);else{S.favs[id]=was;put('favs',id)}upd();render()})}, // Cofnij oddaje ulubiony z jego porcją, a nie z gramami z pola; render: karta promocji w Diecie od razu uwzględnia ulubione
+    setFav(f,on,g);upd();render();if(!on)toast('Usunięto z ulubionych',()=>{S.favs[id]=was;put('favs',id);upd();render()})}, // dodanie widać po pełnej gwiazdce, a komunikat leżałby na gramach; Cofnij oddaje ulubiony z jego porcją, a nie z gramami z pola; render: karta promocji w Diecie od razu uwzględnia ulubione
   prepDel(){const m={...(S.settings.prep||{})};delete m[nz(pick.f.name)];S.settings.prep=m;put('settings','main');render();portion(pick.f,pick.edit,pick.n);prepShow()},
   pmul(d){$('#g').value=gf(pick.por*d.x);drg();pv()},
   kesD(){kesD()},kesT(){kesT()},kesZ(){lsSet('fit.kesDzw',lsGet('fit.kesDzw')==='0'?'1':'0');kesZ()},
@@ -1612,7 +1632,7 @@ klockiInit({
    więc mierzymy ją i powiększamy swoje teksty o tyle samo, do 135%. Zwykły rozmiar i inne telefony: nic się nie zmienia. */
 function tekst(){let k=1;try{if(navigator.maxTouchPoints&&CSS.supports('font','-apple-system-body')){const e=document.createElement('i');e.id='sysf';e.style.cssText='font:-apple-system-body;-webkit-text-size-adjust:100%;position:absolute;visibility:hidden';document.body.append(e);k=Math.min(1.35,parseFloat(getComputedStyle(e).fontSize)/17||1);e.remove()}}catch(_){}
   const d=document.documentElement,on=k>1.04;d.classList.toggle('duzy',on);on?d.style.setProperty('--tx',r(k*100)+'%'):d.style.removeProperty('--tx')}
-kartaInit({render,toast,gone,put,znak:IC.ok});
+kartaInit({render,toast,gone,put,pokaz:tpzShow,znak:IC.ok});
 przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Usuń',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Podwój',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}

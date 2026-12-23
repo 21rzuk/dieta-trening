@@ -5,14 +5,14 @@
    potem to, co ma w środku: „ser” to ser żółty, nie serek i nie bułka z serem. */
 import {nz} from './util.js?v=1.43.0';
 import {typoAlts,vocab} from './foods.js?v=1.43.0';
-import {stem} from './zdanie.js?v=1.43.0';
+import {stem,zdrob} from './zdanie.js?v=1.43.0';
 
 const MALE=/^(z|ze|w|we|na|do|i)$/,klucz=q=>q.split(/\s+/).filter(w=>w&&!MALE.test(w)).map(stem).join(' ');
 /* Jak się mówi, a jak jest w bazie. Całe zapytanie po rdzeniach słów, więc odmiana nie szkodzi. Po prawej początek nazwy, która ma być pierwsza. */
 const MOWA=Object.fromEntries(Object.entries({'kurczak':'piers z kurczaka','filet z kurczaka':'piers z kurczaka','piers z indyka':'filet z indyka','indyk':'filet z indyka','ser':'ser zolty','bialy ser':'twarog poltlusty','ser bialy':'twarog poltlusty',
   'mielony':'kotlet mielony','schabowy':'kotlet schabowy','schaboszczak':'kotlet schabowy','ruskie':'pierogi ruskie','pomidorowka':'zupa pomidorowa','pomidorowa':'zupa pomidorowa','pomidorowa z makaronem':'zupa pomidorowa','pomidorowa z ryzem':'zupa pomidorowa z ryzem','paluszki':'paluszki slone','kielbasa':'kielbasa slaska','kielbaski':'kielbasa slaska','zupa dyniowa':'krem z dyni','dyniowa':'krem z dyni','zupa z dyni':'krem z dyni',
   'ogorkowa':'zupa ogorkowa','ogorkowka':'zupa ogorkowa','grzybowa':'zupa grzybowa','rosolek':'rosol','jajko gotowane':'jajko na twardo','jajko na miekko':'jajko na twardo','jajka na miekko':'jajko na twardo','jajko smazone':'jajko sadzone','kawusia':'kawa czarna','szejk':'koktajl bananowy','fryty':'frytki','browar':'piwo jasne','hotdog':'hot dog',
-  'buleczka':'bulka','schab':'schab wieprzowy','koperek':'koperek','lazania':'lasagne','czipsy':'chipsy','hamburger':'burger wolowy','whey':'odzywka bialkowa','vinaigrette':'sos winegret','sos vinaigrette':'sos winegret','winegret':'sos winegret','platki migdalowe':'migdaly blanszowane','kotlet sojowy':'kotlet sojowy panierowany','latte':'kawa latte','kapucino':'cappuccino'}).map(([a,b])=>[klucz(a),b]));
+  'buleczka':'bulka','pyry':'ziemniaki','avocado':'awokado','bekon':'boczek wedzony','placuszki':'racuchy','placuszki z jablkami':'racuchy','placki z jablkami':'racuchy','schab':'schab wieprzowy','koperek':'koperek','lazania':'lasagne','czipsy':'chipsy','hamburger':'burger wolowy','whey':'odzywka bialkowa','vinaigrette':'sos winegret','sos vinaigrette':'sos winegret','winegret':'sos winegret','platki migdalowe':'migdaly blanszowane','kotlet sojowy':'kotlet sojowy panierowany','latte':'kawa latte','kapucino':'cappuccino','whopper':'burger wolowy','caprese':'salatka caprese','ryba z frytkami':'fish and chips'}).map(([a,b])=>[klucz(a),b]));
 
 /* Nazwy z jednej listy i pamięć, które pozycje mają dane słowo albo jego odmianę. W długim zdaniu z każdą literą zmienia się tylko ostatnie słowo,
    więc resztę bierzemy z pamięci, zamiast co literę czytać całą bazę. */
@@ -32,19 +32,30 @@ export function rdzenie(BASE,L){const x=listy.get(L||BASE);if(x){R=x;return}cons
 /* Gdy całe zdanie nic nie znajduje, odpadają słowa, które nie mówią, co to za jedzenie: gdzie, z kim, kiedy i ile („pierogi u babci”). Póki coś pasuje
    do wszystkich słów, zostają: „kotlet domowy” albo „kanapka z kurczakiem” nie tracą sensu. Na końcu wystarczy samo jedzenie z początku. */
 const DOPISEK=/^(u|od|po|przy|dla|babc|mam|ciot|cioc|tesc|dziad|tat|zon|maz|kolez|koleg|sasiad|prac|biur|biurz|szkol|dom|domow|miasto|miesci|miast|restauracj|knajp|bar|wynos|spacer|wycieczk|imprez|obiad|sniadan|kolacj|lunch|deser|przekask|wczoraj|wczorajsz|dzis|dzisiaj|jutro|rano|wieczor|resztk|kawal|kawalek|kawalk|porcj|talerz|misk|miseczk|kubek|kubk|szklan|szklank|kromk|garsc|lyzk|lyzeczk|plaster|plastr|sztuk|puszk|butelk|duz|mal|sredn|spor|ciepl|zimn|goracy|gorac|swiez|pyszn|dobr|zwykl|jeden|dwa|dwie|dwoch|trzy|trzech|troche|troch)$/;
-export function szukaj(raw,o){const w=szukajW(raw,o),W=nz(raw).trim().split(/\s+/).filter(Boolean);if(W.length<2||w.s<21)return w; // s: jak dobre jest pierwsze trafienie, 20 to całe słowo na początku nazwy z listy podstawowej („mąka”), 20.5 sam początek słowa („mak” w „makaron”)
+function szukajD(raw,o){const w=szukajW(raw,o),W=nz(raw).trim().split(/\s+/).filter(Boolean);if(W.length<2||w.s<21)return w; // s: jak dobre jest pierwsze trafienie, 20 to całe słowo na początku nazwy z listy podstawowej („mąka”), 20.5 sam początek słowa („mak” w „makaron”)
   const a=W.filter(x=>!MALE.test(x)&&!DOPISEK.test(x)&&!DOPISEK.test(stem(x))&&!/^\d+$/.test(x)),x=a.length&&a.length<W.length?szukajW(a.join(' '),o):null;
-  if(x&&x.s<33)return{L:[...new Set([...x.L.slice(0,3),...(w.typo?[]:w.L),...x.L])].slice(0,o.ile||60),typo:false};
+  if(x&&x.s<33)return{L:[...new Set([...x.L.slice(0,3),...(w.typo?[]:w.L),...x.L])].slice(0,o.ile||60),typo:false,s:x.s};
   if(w.L.length)return w;
-  for(let i=a.length-1;i>0;i--){const y=szukajW(a.slice(0,i).join(' '),o);if(y.s<33)return{L:y.L,typo:false}}
+  for(let i=a.length-1;i>0;i--){const y=szukajW(a.slice(0,i).join(' '),o);if(y.s<33)return{L:y.L,typo:false,s:34}}
   return!w.L.length&&x?x:w}
 
-function szukajW(raw,{moje=[],BASE,L=null,ile=60}){
-  const q=nz(raw).trim().replace(/\bkeczup/,'ketchup'),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
+/* „kotlecik z ziemniaczkami”, „kawka”, „zupka pomidorowa”: gdy nic nie jest pewne, zdrobnienie zamienia się na zwykłe słowo z listy podstawowej.
+   Najpierw tylko słowa, których na niej nie ma („Soczek Kubuś” z dużej bazy nie przeszkadza), potem także te z środka nazw („ptasie mleczko”). */
+let podst=null,podstB=null; // rdzeń -> [słowo z listy podstawowej, czy zaczyna nazwę]
+const zwykle=(raw,B)=>{if(podstB!==B){podstB=B;podst=new Map;for(const f of B)nz(f.name).split(/[^a-z]+/).forEach((w,i)=>{if(w.length<3)return;const s=stem(w),x=podst.get(s);if(!x||!i&&!x[1]||!i===x[1]&&w.length<x[0].length)podst.set(s,[w,!i])})}
+  const W=nz(raw).trim().split(/\s+/),Z=W.map(w=>{if(w.length<4||!/^[a-z]+$/.test(w))return'';return(zdrob(w).map(z=>podst.get(z)).find(x=>x?.[1])||[''])[0]}),
+    x=W.join(' ');return[...new Set([W.map((w,i)=>podst.has(stem(w))?w:Z[i]||w).join(' '),W.map((w,i)=>Z[i]||w).join(' ')])].filter(q=>q!==x)};
+export function szukaj(raw,o){const Q=zwykle(raw,o.BASE);if(!Q.length)return szukajD(raw,o);
+  const d={...o,dosl:1},w=szukajD(raw,d);if(w.s<23)return w; // „serek”, „kawka zbożowa”: nazwa z listy, więc bez zamiany; dosl: bez kosztownego szukania literówek
+  let b=null;for(const q of Q){const y=szukajD(q,d);if(y.L.length&&y.s<(b||w).s||y.L.length&&!(b||w).L.length)b=y}
+  return b?{L:[...new Set([...b.L.slice(0,3),...(w.s<33?w.L:[]),...b.L])].slice(0,o.ile||60),typo:false,s:b.s}:szukajD(raw,o)}
+
+function szukajW(raw,{moje=[],BASE,L=null,ile=60,dosl=0}){
+  const q=nz(raw).trim().replace(/\bkeczup/,'ketchup').replace(/\b(mc) (?!d)/,'$1'),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
   if(ws.some(w=>w.length>2))rdzenie(BASE,L);
   // inne formy tego samego słowa; krótkich i liczb nie odmieniamy
   const inne=ws.map(w=>w.length<3||!/^[a-z]+$/.test(w)?[]:(R.formy.get(stem(w))||[]).filter(x=>!x.startsWith(w)&&x.startsWith(w.slice(0,2)))); // „pepsi” to nie „cola”, choć w zdaniu o posiłku tak
-  const r=przejdz(q,ws,inne,moje,BASE,L,MOWA[klucz(q)]||'',ile),wez=l=>l.map(x=>x[2]);if(r.length&&r[0][0]<33)return{L:wez(r),typo:false,s:r[0][0]};
+  const r=przejdz(q,ws,inne,moje,BASE,L,MOWA[klucz(q)]||'',ile),wez=l=>l.map(x=>x[2]);if(r.length&&r[0][0]<33||dosl)return{L:wez(r),typo:false,s:r[0]?.[0]};
   // nic albo słowo tylko w środku cudzych nazw („ryrz”): słowa bez trafień zamieniamy na podobne, a gdy to nie pomoże, wszystkie
   const moich=moje.map(f=>nz(f.name)),slo=vocab(moich),sl=slo.join(' ');let W=null;if(R.sl!==sl){R.sl=sl;R.pod=new Map}
   const zna=ws.map((w,i)=>inne[i].length>0||moich.some(n=>n.includes(w))||spisB(BASE).ma(w,BEZ).includes(1)||!!L&&spisL(L).ma(w,BEZ).includes(1)),

@@ -373,3 +373,13 @@ Chleb razowy pełnoziarnisty|40|kromka:40
 Chleb wieloziarnisty|40|kromka:40
 Ananas||plaster:84;szklanka:174
 Ginger ale|250|szklanka:250;puszka:330
+# całe dania, które bez miary wchodziły jako 100 g (talerz owsianki 71 kcal)
+Owsianka na wodzie|300|
+Fasolka po bretońsku domowa|300|
+Fasola w sosie pomidorowym (baked beans)|200|
+Fasola z wieprzowiną w sosie pomidorowym|200|
+Budyń czekoladowy na mleku 2%|250|
+Budyń waniliowy na mleku 2%|250|
+Budyń czekoladowy gotowy|150|
+Budyń waniliowy gotowy|150|
+Sałatka ziemniaczana|150|

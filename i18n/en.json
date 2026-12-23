@@ -3184,7 +3184,8 @@
   "sasiad",
   "#zpt",
   "kafelki",
-  "$1 kcal"
+  "$1 kcal",
+  ".tpz"
  ],
  "porcje": {
   "szklanka": "cup",
@@ -4967,7 +4968,10 @@
   "Kotlet sojowy suchy": "Soy cutlet, dry",
   "Kotlet sojowy panierowany": "Soy cutlet, breaded and fried",
   "Kawa latte": "Caffè latte",
-  "Cappuccino": "Cappuccino"
+  "Cappuccino": "Cappuccino",
+  "Fish and chips": "Fish and chips",
+  "Sałatka caprese": "Caprese salad",
+  "Placek po węgiersku": "Potato pancakes with goulash"
  },
  "plany": []
 }

@@ -55,7 +55,9 @@ const NA_II=t=>t.replace(r(B+'na (?:ii|drugie)(?= +(?!śniad|sniad|dani)\\p{L})'
 const KON='(?=[,;.\\n]|(?: a| i)? +(?:ja|dla mnie|mnie)(?!\\p{L})| +(?:na|do) (?:śniad|obiad|kolac|przek|podw|deser)| +'+POS+'|$)';
 const CUDZE=[r('(^|[,;.\\n]|(?:^|\\s)(?:a|i|natomiast)(?= )) *(?:a |i )?(?:mój |moja |moje |mojemu |mojej )?'+KTO+'(?!\\p{L})'+NIE_JE+'(?: (?:jadł|jadła|jedzą|jedli|je|miał|miała|woli|wolał|wolała|dostał|dostała|dostały)(?!\\p{L}))?[ :–-]+(?=\\p{L}|\\d).*?'+KON,'giu'),
   r('(^|[,;\\n:]) *[^,;\\n:.]+? '+KTO+' *(?=[,;.\\n]|$)','giu'),r('(^|[,;.\\n]|(?:^|\\s)(?:a|i)(?= )) *(?:a |i )?'+DLA+'(?!\\p{L}) .*?'+KON,'giu'),r('(^|[,;\\n:]) *[^,;\\n:.]+? '+DLA+' *(?=[,;.\\n]|$)','giu')];
-const cudze=t=>{if(/gotuj|ugotowa|garn|porcj|na (?:dwie|trzy|cztery|pięć|\d) osob/iu.test(t)||!r(KTO+'|'+DLA,'iu').test(t))return t;
+// „jajecznica dla mnie, żony i dwójki dzieci” to jeden garnek na cztery osoby (core/kuchnia.js), a nie cudze jedzenie
+const RODZINA=r('dla (?:mnie|siebie)(?:,| i| oraz)? (?:mojej |mojego )?(?:żony|męża|syna|synka|córki|córeczki|dzieci|(?:dwójki|trójki|czwórki) dzieci)(?:,? (?:i |oraz )?(?:żony|męża|syna|synka|córki|córeczki|dzieci|(?:dwójki|trójki|czwórki) dzieci))*(?=[,.;\\s]|$)|dla (?:(?:żony|męża|syna|synka|córki|córeczki),? )+i mnie(?=[,.;\\s]|$)','iu');
+const cudze=t=>{if(/gotuj|ugotowa|garn|porcj|na (?:dwie|trzy|cztery|pięć|\d) osob/iu.test(t)||RODZINA.test(t)||!r(KTO+'|'+DLA,'iu').test(t))return t;
   let o=t;CUDZE.forEach((w,j)=>{o=o.replace(w,(c,a)=>j===1&&(/(zrobi|ugotowa|upiek|kupi|przyni|zjad|dojad|dokończ|zosta|odda|dał|dost|wzi|podziel|namówi|usmaży|przygotowa)\p{L}* /iu.test(c)||/(^|\s)(z|od|u|po|przez|i) (?:mój |moja |moje )?\p{L}+ *$/iu.test(c))?c:/^(a|i|natomiast|\s+(a|i|natomiast))$/iu.test(a)?', ':a+' ')});
   return o===t?t:o.replace(r('(\\S) (?:ja|dla mnie) *(?=[,;.\\n]|$)'),'$1').replace(r('(^|[,;.\\n]) *(?:a |i )?ja(?: jadł[ea]m| zjadł[ea]m| miał[ea]m)?[ :–-]+'),'$1 ')};
 /* Zwykłe słowa: same z siebie nie nazywają jedzenia. Czasowniki poznaje się po końcówce, reszta stoi na liście (bez ogonków). */

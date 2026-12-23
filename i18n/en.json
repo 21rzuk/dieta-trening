@@ -1983,7 +1983,7 @@
   "rosłaby szybciej": "would go up faster",
   "zaczęłaby spadać": "would start going down",
   "spadałaby szybciej": "would go down faster",
-  "Jesz średnio {0} kcal. Przy {1} waga {2}, dlatego proponujemy {3}.": "You eat {0} kcal on average. At {1} your weight {2}, so we suggest {3}.",
+  "Jesz średnio {0} kcal. Przy {1} waga {2}, dlatego na razie proponujemy {3}.": "You eat {0} kcal on average. At {1} your weight {2}, so for now we suggest {3}.",
   "Twoja waga {0}, zgodnie z planem.": "Your weight {0}, as planned.",
   "Proponujemy {0} zamiast {1} kcal.": "We suggest {0} instead of {1} kcal."
  },

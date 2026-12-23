@@ -280,7 +280,7 @@ ok(await revH(p)===0,'po ponownym otwarciu karta dalej schowana');
 await ctx.close()}
 {const{ctx,p}=await seeded(revSeed({kgWk:-0.4,log:1,je:700,at:40}));const{tap}=helpers(p);
 await tap('[data-a=kal]');await p.waitForTimeout(200);const v=nbs(await p.locator('#sheet').textContent());
-ok(/Twoja waga spada o 0,4 kg tygodniowo, zgodnie z planem\. Jesz średnio 2100 kcal\. Przy 2550 waga (przestałaby spadać|spadałaby wolniej niż w planie), dlatego proponujemy \d+\./.test(v)&&!v.includes('a plan zakłada'),'waga idzie zgodnie z planem przy mniejszym jedzeniu: karta mówi, dlaczego proponuje mniej');
+ok(/Twoja waga spada o 0,4 kg tygodniowo, zgodnie z planem\. Jesz średnio 2100 kcal\. Przy 2550 waga (przestałaby spadać|spadałaby wolniej niż w planie), dlatego na razie proponujemy \d+\./.test(v)&&!v.includes('a plan zakłada'),'waga idzie zgodnie z planem przy mniejszym jedzeniu: karta mówi, dlaczego proponuje mniej');
 await ctx.close()}
 {const{ctx,p}=await seeded(revSeed({kgWk:-0.4,log:0,at:40}));const{tap,st,shot}=helpers(p);
 await tap('[data-a=kal]');await p.waitForTimeout(200);const v=nbs(await p.locator('#sheet').textContent());

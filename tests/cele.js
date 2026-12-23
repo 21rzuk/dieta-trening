@@ -57,7 +57,7 @@ ok(C.TXT.ciaza&&C.TXT.k800&&C.TXT.dolna&&!/[łl]eś\b|[łl]aś\b|\bsam[aio]?\b/.
  v=rv({w0:77.1,kgWk:-0.39,kcal:1680});ok(v.kind==='info','przegląd: dziennik bez kolacji (66% celu) nie obniża celu, choć waga spada jak w planie ('+v.kind+')');
  v=rv({w0:77.1,kgWk:0,kcal:1900});ok(v.kind==='propozycja','przegląd: dni z 75% celu się liczą, także z dwóch wpisów ('+v.kind+')');
  // powód zmiany, gdy samo tempo wagi jej nie tłumaczy (zgłoszenie testera z 23 gru: „spada o 0,4, a plan zakłada 0,4. Proponujemy mniej”)
- v=rv({w0:77.1,kgWk:-0.39,kcal:2100});let t=C.powod(v,2550);ok(v.kind==='propozycja'&&v.to<2550&&v.sr===2100&&/^ Jesz średnio 2100 kcal\. Przy 2550 waga (przestałaby spadać|spadałaby wolniej niż w planie), dlatego proponujemy \d+\.$/.test(t),'powód: waga spada jak w planie, bo ktoś je mniej niż cel ('+t+')');
+ v=rv({w0:77.1,kgWk:-0.39,kcal:2100});let t=C.powod(v,2550);ok(v.kind==='propozycja'&&v.to<2550&&v.sr===2100&&/^ Jesz średnio 2100 kcal\. Przy 2550 waga (przestałaby spadać|spadałaby wolniej niż w planie), dlatego na razie proponujemy \d+\.$/.test(t),'powód: waga spada jak w planie, bo ktoś je mniej niż cel ('+t+')');
  v=rv({w0:77.1,kgWk:0,kcal:2550});ok(C.powod(v,2550)==='','powód: waga stoi, tempo tłumaczy zmianę, bez dopisku');
  v=rv({w0:77.1,kgWk:-0.39,kcal:2550});ok(C.powod(v,2550)==='','powód: tempo i cel się zgadzają, bez dopisku');
  v=rv({w0:77.1,kgWk:-0.75,kcal:2150});t=C.powod(v,2550);ok(v.kind==='bezzmian'&&t===' Jesz średnio 2150 kcal zamiast 2550, stąd różnica. Cel zostaje bez zmian.','powód: waga spada szybciej, bo ktoś je mniej, więc cel zostaje ('+v.kind+t+')');

@@ -482,7 +482,6 @@
   "Ostatnio jedzone": "Recently eaten",
   "Stuknij produkt i gwiazdkę obok jego nazwy, a trafi do ulubionych na górze tej listy.": "Tap a food and the star next to its name to keep it at the top of this list.",
   "Wczytuję bazę produktów": "Loading the food database",
-  "Zacznij pisać nazwę produktu. Tu pojawią się też ulubione i ostatnio jedzone rzeczy.": "Start typing the name of a food. Your favorites and recently eaten foods will show up here too.",
   "Szukaj w bazie online": "Search the online database",
   "Część wyników pochodzi z bazy Open Food Facts (licencja ODbL). Porównaj wartości z etykietą.": "Some results come from Open Food Facts (ODbL license). Compare the values with the label.",
   "Nie mogę otworzyć tego zdjęcia. Wybierz inne.": "Can't open this photo. Pick another one.",
@@ -628,6 +627,7 @@
   "Wzrost": "Height",
   "ustaw swoją": "set yours",
   "Zapisz wagę": "Save weight",
+  "Zapisz {0}~kg": "Save {0}~kg",
   "Waga dziś": "Weight today",
   "Dzisiejsza waga jest zapisana. Zmień i zapisz, żeby poprawić.": "Today's weight is saved. Change it and save to correct it.",
   "Na start ostatnia waga. Stuknij − albo + i zapisz.": "Starting from your last weight. Tap − or + and save.",
@@ -2000,7 +2000,10 @@
   "spadałaby szybciej": "would go down faster",
   "Jesz średnio {0} kcal. Przy {1} waga {2}, dlatego na razie proponujemy {3}.": "You eat {0} kcal on average. At {1} your weight {2}, so for now we suggest {3}.",
   "Twoja waga {0}, zgodnie z planem.": "Your weight {0}, as planned.",
-  "Proponujemy {0} zamiast {1} kcal.": "We suggest {0} instead of {1} kcal."
+  "Proponujemy {0} zamiast {1} kcal.": "We suggest {0} instead of {1} kcal.",
+  "Plan dodany:": "Plan added:",
+  "sztanga nad głowę, na stojąco": "barbell overhead, standing",
+  "brzuch: skłony z liną, klęcząc": "abs: kneeling rope crunches"
  },
  "bez": [
   "Good Lood",
@@ -3189,7 +3192,8 @@
   "#sheet.mow",
   "content",
   "mwq",
-  "field-sizing"
+  "field-sizing",
+  "at"
  ],
  "porcje": {
   "puszka": "can",

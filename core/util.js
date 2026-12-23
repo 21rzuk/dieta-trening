@@ -1,4 +1,5 @@
 /* Rdzeń: liczby, daty i drobne pomocnicze. Bez DOM i bez localStorage, więc działa też w Node (testy) i w każdej powłoce. */
+for(const P of[Array.prototype,String.prototype])P.at||Object.defineProperty(P,'at',{configurable:true,writable:true,value(i){i=Math.trunc(i)||0;return this[i<0?i+this.length:i]}}); // iPhone sprzed iOS 15.4 nie zna .at()
 export const r=x=>Math.round(x||0), r1=x=>Math.round((x||0)*10)/10, d1=x=>String(r1(x)).replace('.',','), num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
 // Tekst z pola, którego nie wolno zapisać jako liczby: minus, litery, dwa przecinki albo więcej niż max. Puste pole jest w porządku.
 export const badNum=(v,max)=>{const s=String(v??'').trim();return s!==''&&!(/^(\d+([.,]\d*)?|[.,]\d+)$/.test(s)&&num(s)<=max)};

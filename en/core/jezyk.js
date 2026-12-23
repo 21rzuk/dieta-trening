@@ -3,7 +3,7 @@
    przy wczytaniu na angielskie, a przed powrotem do polskiej na polskie. Własne nazwy użytkownika zostają bez zmian.
    Listy par nazw są w nazwy.js (generowane). Wzorce w core/foods.js i core/trening.js są pisane pod polskie nazwy, dlatego sprawdzają
    polski odpowiednik: plFood(nazwa) i plEx(nazwa). */
-import {CW,PLANY,JEDZENIE,SPOSOBY,DLACZEGO,CEL} from './nazwy.js?v=1.44.1';
+import {CW,PLANY,JEDZENIE,SPOSOBY,DLACZEGO,CEL} from './nazwy.js?v=1.45.0';
 export const LANG='en',INNY='pl',DRUGI='../';
 try{localStorage.setItem('fit.lang','en')}catch(e){} // od teraz ikona aplikacji otwiera wersję angielską (index.html)
 const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l').trim(); // jak nz w util.js
@@ -40,9 +40,10 @@ const SLC=[[/smith/,'maszyna smitha'],[/barbell|bench press|\brow\b.*bar/,'sztan
 const SLF=[[/peanut butter|almond butter|nut butter/,'maslo orzechowe'],
   // po trochu: przyprawy, sosy, smarowidła (porcje w core/miary.js); po angielsku rzeczownik stoi na końcu nazwy, przed marką w nawiasie
   ...[['soy sauce|tamari','sos sojowy'],['hot sauce|sriracha|tabasco','sos tabasco'],['dressing|vinaigrette|dip','dressing'],['vinegar','ocet'],['pesto','pesto'],['hazelnut spread|nutella|chocolate spread','krem czekoladowy'],['tahini','tahini'],['margarine','margaryna'],['lard|ghee','smalec'],
-    ['syrup|molasses','syrop'],['jelly|preserves|marmalade|fruit spread','dzem'],['whipped cream','bita smietana'],['creamer','zabielacz'],['salt','sol'],['seasoning|spice (?:mix|blend)|spices','przyprawa'],['pepper(?<!(?:bell|red|green|yellow|sweet) pepper)','pieprz'],['cinnamon','cynamon'],['turmeric','kurkuma'],['cumin','kumin'],['oregano','oregano'],['basil','bazylia'],
+    ['syrup|molasses','syrop'],['jelly|preserves|marmalade|fruit spread','dzem'],['whipped cream','bita smietana'],['creamer','zabielacz'],['salt','sol'],['seasoning|spice (?:mix|blend)|spices','przyprawa'],['cinnamon','cynamon'],['turmeric','kurkuma'],['cumin','kumin'],['oregano','oregano'],['basil','bazylia'],
     ['sugar','cukier'],['sweetener|stevia','slodzik'],['cocoa','kakao'],['flour','maka'],['bread ?crumbs','bulka tarta'],['bouillon|stock cubes?','kostka bulion'],['baking (?:powder|soda)','proszek do pieczenia'],['raisins|sultanas','rodzynki'],['dried cranberries','zurawina suszona'],['dates','daktyle'],['olives','oliwki'],['capers','kapary'],
     ['parmesan|parmigiano|pecorino','parmezan'],['feta','feta'],['salami|pepperoni|chorizo','salami'],['crackers?','krakersy'],['pretzels?','precelki'],['popcorn','popcorn'],['creatine|bcaa','kreatyna']].map(([w,p])=>[new RegExp('\\b(?:'+w+')(?: powder| ground)? *(?:\\(|,|$)'),p]),
+  [/^(?!.*\b(?:bell|red|green|yellow|sweet) pepper).*\bpepper(?: powder| ground)? *(?:\(|,|$)/,'pieprz'], // „black pepper”, a nie „red pepper”; bez patrzenia wstecz, bo iPhone sprzed iOS 16.4 nie wczytałby całej aplikacji
   [/instant noodle|ramen/,'zupka instant ramen'],[/^(.* )?soup\b/,'zupa'],[/lasagn/,'lasagne'],[/pizza/,'pizza'],[/burger/,'burger'],[/nugget/,'nuggetsy'],[/fish (finger|stick)/,'paluszki rybne'],
   [/french fries|oven chips|\bfries\b/,'frytki'],[/potato chips|crisps|tortilla chips|nachos/,'chipsy'],[/chocolate/,'czekolada'],[/protein bar|cereal bar|granola bar|\bbar\b/,'baton'],[/cookie|biscuit/,'ciastka'],[/ice cream/,'lody'],[/candy|gumm(y|ies)/,'zelki'],[/\bcake\b|brownie|muffin/,'ciasto'],
   [/oat milk|oat drink/,'napoj owsiany'],[/almond milk|almond drink/,'napoj migdalowy'],[/soy milk|soya drink/,'napoj sojowy'],[/protein powder|whey|casein|isolate/,'odzywka wpc'],[/\bmilk\b/,'mleko'],[/skyr/,'skyr'],[/yogh?urt/,'jogurt'],[/kefir/,'kefir'],[/cottage cheese|cream cheese/,'serek'],[/sour cream|heavy cream|whipping cream/,'smietana'],[/cheese|cheddar|mozzarella/,'ser'],

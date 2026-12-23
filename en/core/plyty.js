@@ -4,7 +4,7 @@
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
 const nz = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 export const kgTxt = x => String(Math.round(x * 100) / 100).replace(',', '.');
-import {plEx} from './jezyk.js?v=1.44.1';
+import {plEx} from './jezyk.js?v=1.45.0';
 const npl = s => nz(plEx(s));
 const DAY = 864e5, days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
 const pl = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
@@ -13,11 +13,11 @@ const MIESD = ['January', 'February', 'March', 'April', 'May', 'June', 'July', '
 const MIESM = ['in January', 'in February', 'in March', 'in April', 'in May', 'in June', 'in July', 'in August', 'in September', 'in October', 'in November', 'in December'];
 
 /* ---------- nazwy ---------- */
-// [wzorzec, krótka nazwa na zablokowany ekran, nazwa w zdaniu]; pierwszy pasujący wygrywa
+// [wzorzec, krótka nazwa na zablokowany ekran, nazwa w zdaniu, zwykłymi słowami dla kogoś, kto robi to pierwszy raz]; pierwszy pasujący wygrywa
 const NAMES = [
   [/sztangi na ławce/, 'BENCH', 'Bench press'], [/hantli na ławce/, 'DB BENCH', 'Dumbbell bench press'],
   [/wyciskanie sztangi na skosie/, 'INCLINE BENCH', 'Incline barbell press'], [/wyciskanie hantli na skosie/, 'INCLINE DB', 'Incline dumbbell press'],
-  [/ohp|żołniersk/, 'OHP', 'OHP'], [/sztangi siedząc/, 'SEATED BARBELL', 'Seated barbell press'], [/hantli siedząc/, 'SEATED DB PRESS', 'Seated dumbbell press'],
+  [/ohp|żołniersk/, 'OHP', 'OHP', 'barbell overhead, standing'], [/sztangi siedząc/, 'SEATED BARBELL', 'Seated barbell press'], [/hantli siedząc/, 'SEATED DB PRESS', 'Seated dumbbell press'],
   [/arnold/, 'ARNOLD', 'Arnold press'], [/javelin/, 'JAVELIN', 'Javelin press'], [/landmine 180/, 'LANDMINE 180', 'Landmine 180°'], [/landmine/, 'LANDMINE', 'Landmine press'],
   [/odwrotne rozpiętki/, 'REAR DELTS', 'Reverse fly'], [/rozpiętki na maszynie/, 'PEC DECK', 'Machine chest fly'], [/rozpiętki na bramie/, 'CABLE FLY', 'Cable chest fly'],
   [/poręczach|dipy/, 'DIPS', 'Dips'], [/wznosy bokiem na wyciągu/, 'CABLE LATERALS', 'Cable lateral raise'], [/wznosy bokiem/, 'LATERALS', 'Lateral raise'],
@@ -30,7 +30,7 @@ const NAMES = [
   [/uginanie ramion ze sztangą/, 'BARBELL CURL', 'Barbell curl'], [/uginanie ramion z hantl/, 'DUMBBELL CURL', 'Dumbbell curl'], [/uginanie hantli na skosie/, 'INCLINE CURL', 'Incline curl'], [/młotk/, 'HAMMER CURL', 'Hammer curl'], [/modlitew/, 'PREACHER CURL', 'Preacher curl'],
   [/bułgar/, 'BULGARIAN SQUAT', 'Bulgarian split squat'], [/przysiad/, 'SQUAT', 'Squat'], [/suwnic/, 'LEG PRESS', 'Leg press'], [/hip thrust/, 'HIP THRUST', 'Hip thrust'],
   [/uginanie nóg/, 'LEG CURL', 'Leg curl'], [/prostowanie nóg/, 'LEG EXTENSION', 'Leg extension'], [/wspięcia/, 'CALVES', 'Calf raise'],
-  [/plank/, 'PLANK', 'Plank'], [/allah/, 'CABLE CRUNCH', 'Cable crunch'], [/unoszenie nóg/, 'LEG RAISES', 'Hanging leg raise'], [/kolan do klatki/, 'KNEE TUCKS', 'Knee tucks'],
+  [/plank/, 'PLANK', 'Plank'], [/allah/, 'CABLE CRUNCH', 'Cable crunch', 'abs: kneeling rope crunches'], [/unoszenie nóg/, 'LEG RAISES', 'Hanging leg raise'], [/kolan do klatki/, 'KNEE TUCKS', 'Knee tucks'],
   [/russian twist/, 'TWIST', 'Russian twist'], [/pallof/, 'PALLOF', 'Pallof press'], [/shoulder taps/, 'SHOULDER TAPS', 'Shoulder taps'],
 ];
 const nameRow = n => NAMES.find(([re]) => re.test(npl(n)));
@@ -45,6 +45,7 @@ export const shortName = name => {
   if (o.length > 16) o = o.slice(0, 15) + '.';
   return o.toLocaleUpperCase('en') || 'EXERCISE';
 };
+export const prosto = n => (nameRow(n) || [])[3] || '';
 export const label = n => { const k = nameRow(n); return k ? k[2] : String(n || 'Exercise').trim() };
 
 const BWX = /podciąganie|poręczach|dipy/;                       // masa ciała + dociążenie

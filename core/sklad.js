@@ -2,9 +2,9 @@
    sklad(lista, tekst) dostaje to, co oddało zdanie(), i zdejmuje wiersze policzone drugi raz. „Z” mówi dwie rzeczy: z czego coś jest („z kurczaka”, dopełniacz) i co leży obok („z ryżem”, narzędnik),
    więc składnik w dopełniaczu znika w daniu, a dodatek zostaje, chyba że to danie zawsze go ma (PRZEPIS).
    Nazwane danie („sałatka grecka”) wygrywa ze składnikami, a samo „sałatka” albo „koktajl” przegrywa, bo składniki mówią więcej. Rzeczy podane w gramach zostają. */
-import {nz} from './util.js?v=1.44.1';
-import {unitsOf} from './foods.js?v=1.44.1';
-import {DANIE,wDaniu} from './zdanie.js?v=1.44.1';
+import {nz} from './util.js?v=1.45.0';
+import {unitsOf} from './foods.js?v=1.45.0';
+import {DANIE,wDaniu} from './zdanie.js?v=1.45.0';
 const PIECZ=/^(\S+ )?(kromk\S* )?(chleb|bul|bagiet|tost)/; // „chleb żytni chleb pszenny” i „kromka chleba bułka kajzerka” to dwie rzeczy, choć dyktowanie nie postawiło przecinka
 const CHLEB=/^(chleb|bulk|bajg|tost|grzank|ciabat|bagiet|pumpern|chalk|pita|pieczywo|kajzer|[a-z ]*pieczywo chrup|wasa)/,
   MIESO=/^(piers|filet|udk|udzi|noga|kurcz|indyk|wolow|wieprz|schab|karkow|kaczk|krolik|cielec|boczek|szynk|poledw|mieso|kielbas|mostek)/,RYBA=/^(losos|dorsz|pstrag|makrel|tunczyk|sledz|mintaj|karp( |$)|halibut|sandacz|tilap|sola|morszczuk|fladra|szprot|sardyn)/,SER=/^(ser |fet|mozz|parmez|camem|brie|cheddar|goud|halloumi|ricott|mascarp|gorgonz|oscyp)/,

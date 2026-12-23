@@ -2,7 +2,7 @@
    Dopisany stoi w osobnym wierszu, więc widać go na liście i schodzi krzyżykiem. Bez DOM.
    Zapis: S.settings.tl {m: g masła na kromkę, o: g oleju na 100 g, n: nazwa oleju}. Brak znaczy „nic o tym nie wiem”, a 0 „usunięte krzyżykiem, już nie dopisuj”.
    Gdy ktoś nie poda ilości: porcja masła na kromkę to 5 g (BDA), a warzywa i ryby z patelni wciągają ok. 5 g oleju na 100 g (MEXT, tabela 17). */
-import {nz} from './util.js?v=1.44.1';
+import {nz} from './util.js?v=1.45.0';
 export const ILE={m:5,o:5};
 const CHLEB=/^(chleb(?! (tostowy|chrupki))|bagietka|bulka( (kajzerka|grahamka|pszenna|razowa|zytnia|wieloziarnista|wroclawska))?$)/,
   // na to się smaruje; twarożek, pasta, dżem, pasztet albo majonez to już smarowidło

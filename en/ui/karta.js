@@ -4,10 +4,10 @@
    propozycje(k, m) to samo jako lista; calyDzien(k): wiersz „Cały dzień jak wczoraj” przy pustym dniu; wpiszProp(d) to akcja data-a="prop";
    poprawki(k, m): wiersz zmian po stuknięciu karty, popraw(d) to akcja data-a="pop"; nastepnyPosilek(k) mówi, który posiłek jest teraz (-1: nic więcej).
    Na czarnym tle wszystko stoi w elemencie z klasą naCz. */
-import {pl,r,shift,today,uid} from '../core/util.js?v=1.44.1';
-import {MEALS,S,day,tot} from '../core/state.js?v=1.44.1';
-import {BASE,foodAlts,jak,names,short} from '../core/foods.js?v=1.44.1';
-import {ileInnych,typowe,zamiast,zmiany} from '../core/typowe.js?v=1.44.1';
+import {pl,r,shift,today,uid} from '../core/util.js?v=1.45.0';
+import {MEALS,S,day,tot} from '../core/state.js?v=1.45.0';
+import {BASE,foodAlts,jak,names,short} from '../core/foods.js?v=1.45.0';
+import {ileInnych,typowe,zamiast,zmiany} from '../core/typowe.js?v=1.45.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},ost={},po=null,lp=[]; // ost: propozycje takie, jak narysowane; po: świeżo wpisana karta {k, m, ids, z: składnik do zamiany}; lp: narysowane poprawki
 const TY=[0,1,2,3],Jak=k=>'S'+jak(k).slice(1);

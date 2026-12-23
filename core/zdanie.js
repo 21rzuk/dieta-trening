@@ -108,10 +108,15 @@ function dania(T){
     else if(/^tortil/.test(r)&&/^kurcz|^indyk/.test(w)&&!/^(warzyw|salat)/.test(R(i+3)||R(i+4)))mk(i,'wrap');
     else if(/^tart[aeyi]$/.test(r)&&T[i-1]?.t!=='w'&&!/^cytryn/.test(n)&&!/^orzech/.test(w))T[i]={...T[i],s:'#tarta'}; // ciasto, a nie bułka tarta
     else if(r==='krem'&&!(z(i+3)&&/^pusz/.test(R(i+4)))&&KREM.some(k=>k[0].test(w))){mk(i+1,KREM.find(k=>k[0].test(w))[1],2);mk(i,'zupa');if(/^zup/.test(R(i-1)))T.splice(i--,1)}
+    else if(/^pieczyw/.test(r)&&/^(ciemn|razow|zytni|pelno)/.test(n)||/^(ciemn|razow|zytni|pelno)/.test(r)&&/^pieczyw/.test(n)){mk(i,'chleb',2);T.splice(i+1,0,{...T[i],r:'zytni',s:stem('zytni')})}
+    else if(/^pieczyw/.test(r)&&/^(jasn|bial|pszenn)/.test(n)||/^(jasn|bial|pszenn)/.test(r)&&/^pieczyw/.test(n))mk(i,'chleb',2);
+    else if(/^kasz/.test(r)&&/^perlow/.test(n))mk(i+1,'peczak'); // to też jęczmień, a nie gryka
+    else if(/^pizz/.test(r)&&z(i+1)&&(/^ananas/.test(w)||/^szynk/.test(w)&&T[i+3]?.t==='i'&&/^ananas/.test(R(i+4)))){mk(i+1,'hawajska',/^ananas/.test(w)?(T[i+3]?.t==='i'&&/^szynk/.test(R(i+4))?4:2):4)}
     else if(/^slodki/.test(r)&&T[i-1]?.r==='cos')T[i]={...T[i],s:'#cos'};
     else if(/^(zielon|czerwon|zolt)/.test(r)&&/^jabl/.test(n))T.splice(i,1);
     if(/^zur/.test(R(i))&&z(i+1))for(let k=i+2;k<T.length&&/^[wpi]$/.test(T[k].t);k++)if(/^bial/.test(R(k))&&/^kielb/.test(R(k+1)))T.splice(k,1)} // „żurek z jajkiem i białą kiełbasą”
   // „chleb z żółtym serem trzy kromki”, „tosty z dżemem dwa”: ilość na końcu należy do pieczywa, a nie do dodatku
+  for(let i=0;i<T.length;i++)if(/^(chleb|tost|kanap|bulk|bulecz)/.test(R(i))&&!/^[AI]$/.test(T[i-1]?.t||'')){let k=i+1;while(T[k]?.t==='w')k++;if(T[k]?.t==='A'&&T[k].u!=='plaster'&&z(k+1)&&T[k+2]?.t==='w'){const A=T[k];T.splice(k,1);T.splice(i,0,A);i++}} // „chleb razowy 2 kromki z twarogiem”
   for(let i=0;i<T.length;i++)if(/^(chleb|tost|kanap|bulk|bulecz)/.test(R(i))&&z(i+1)&&!/^[AI]$/.test(T[i-1]?.t||'')){let k=i+2;while(T[k]&&(T[k].t==='w'||T[k].t==='i'&&T[k+1]?.t==='w'&&T[k+1].nar))k++;
     const A=T[k];if(A?.t==='A'&&!A.m&&k>i+2&&(A.u==='kromka'||!A.u&&A.n>=2&&A.n<=6&&A.n%1===0)&&(!T[k+1]||/^[|i]$/.test(T[k+1].t))){T.splice(k,1);T.splice(i,0,A);i++}}
   return T}
@@ -444,7 +449,7 @@ export const DANIE=/^(wrap|pad thai|poke|bowl|ramen|burger|sushi|pizza|risotto|z
 const SKLAD=/^(ser|fet[aey]|mozz?ar|parmez|twar|kurcz|kura|drob|piers|filet|indyk|wolow|wieprz|karkow|kacz|mies|szynk|salami|boczek|boczk|bekon|kielbas|chorizo|parowk|losos|tunczyk|krewet|ryb|dorsz|krab|osmiorn|kalmar|owoce morz|owocami morz|tofu|tempeh|falafel|pieczar|grzyb|borowik|kurk|trufl|warzyw|mieszanka warz|pomidor|ogor|cebul|czosn|papry|jalap|kukuryd|szpinak|brokul|kalaf|cukin|baklaz|awokado|jajk|jajec|jajem|rukol|salat[aey]|kapust|kimchi|ananas|oliwk|kapar|fasol|cieciork|ciecierz|soczew|groszk|groszek|march|mango|edamame|orzesz|sezam|kielk|imbir|glon|nori|wakame|hummus|pesto|mascarp|gorgonz|brie|burrat|ricott|szparag)/,
   SLODKIE=/^(jabl|malin|truskaw|sliw|owoc|jagod|borow|gruszk|brzoskw|wisn|porzecz|rabarb|budyn|krem|czekolad|karmel|bita|smietan|cytryn|mak|orzech|bez)/;
 const SKLADNIK=/^(szynk|kielbas|wolowin|wieprzowin|ryb|papryk|cebul|kapust|cukini|dyni|marchewk|pieczark|kukurydz|fasol|soczewic|ciecierzyc|salat$|rukol|mozzarel|gorgonzol|smietan|zurawin)/;
-export const wDaniu=(danie,co)=>SKLAD.test(co)&&!/^(salatk|sernik)/.test(co)||/^(tarta|quiche)/.test(danie)&&SLODKIE.test(co);
+export const wDaniu=(danie,co)=>/^(poke|bowl|sushi|risotto)/.test(danie)&&/^ryz/.test(co)||SKLAD.test(co)&&!/^(salatk|sernik)/.test(co)||/^(tarta|quiche)/.test(danie)&&SLODKIE.test(co);
 const CIASTO=/^(sernik|szarlot|makowiec|ciasto|tort|murzynek|babka|piernik|brownie|keks|placek|mazurek|karpatk|jablecznik|pizza|arbuz)/;
 const SKROB=/^(frytki|ryz|makaron|kasz|kuskus|bulgur|komos|ziemniak)/;
 const SUCHE=[[/^owsianka/,100,'platki owsiane'],[/^kasza jaglana na mleku/,100,'kasza jaglana sucha'],[/^kasza manna na mleku/,80,'kasza manna sucha'],[/^budyn/,60,'budyn w proszku'],[/^kisiel/,40,'kisiel w proszku'],[/^kakao na mleku/,30,'kakao']];

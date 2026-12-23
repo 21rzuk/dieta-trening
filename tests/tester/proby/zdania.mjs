@@ -22,7 +22,7 @@ porownaj('dwa razy coś i 50 g',ile(()=>{const N=[x(),x()];return[`dwa razy ${N[
 {const nowe=new Map;let n=0;for(const d of naz.map(n=>n.toLowerCase()))for(let i=3;i<=d.length;i++){const q=d.slice(0,i),p=v=>v.posilek(q,v.z(q));n++;if(!nowe.has(q)&&p(b)&&!p(a))nowe.set(q,d)}
   console.log(`początki nazw: ${n}, nowych, które wyglądają na posiłek: ${nowe.size}`);[...nowe].slice(0,25).forEach(([q,d])=>console.log(`   „${q}” (${d}) → ${T(b.z(q))}`))}
 // zdania z list: wypisane tylko te, które wychodzą inaczej
-const pliki=LISTY.length?LISTY:fs.readdirSync(path.join(NOWA,'tests')).filter(f=>/^(zdanie-kcal|dzien-lista|ilosci|zdrobnienia|sztuki)\.txt$/.test(f)).map(f=>path.join(NOWA,'tests',f)),Q=new Set(pliki.flatMap(f=>fs.readFileSync(f,'utf8').split('\n')).filter(l=>l.trim()&&!/^#/.test(l)).map(l=>l.split('|')[0].split('>>').pop().trim()));
+const pliki=LISTY.length?LISTY:fs.readdirSync(path.join(NOWA,'tests')).filter(f=>/^(zdanie-kcal|dzien-lista|ilosci|zdrobnienia|sztuki)\.txt$/.test(f)).map(f=>path.join(NOWA,'tests',f)),Q=new Set(pliki.flatMap(f=>fs.readFileSync(f,'utf8').split('\n')).filter(l=>l.trim()&&!/^#/.test(l)).map(l=>l.split('|')[0].split('>>').pop().trim().replace(/\\n/g,'\n')));
 const inne=new Set;let r=0;const rozne=(q,kto)=>{const p=T(a.z(q)),n=T(b.z(q));if(/WYWROTKA/.test(n))gorzej++;if(p===n||inne.has(q))return;inne.add(q);r++;console.log(`„${q}”${kto}\n   było: ${p}\n   jest: ${n}`)};
 for(const q of Q)rozne(q,'');console.log(`${Q.size} zdań z list, inaczej wychodzi ${r}`);
 // to samo u ludzi, którzy mają już historię: ich porcje i nazwy mają pierwszeństwo, więc wychodzi co innego niż na pustym telefonie

@@ -155,9 +155,12 @@ function kawalki(tekst,J){
     if(/^gorac/.test(r)&&/^czekolad/.test(R[i+1]?.r)){T.push({...x,b:R[i+1].b,t:'w',r:'kakao',s:stem('kakao'),nar:0});i+=2;continue} // „gorąca czekolada” to napój
     if(r==='po'&&masa(R[liczba(i+1)?.[1]]?.r||'')){kaz=1;i++;continue} // „2 kotlety po 100 g”
     if(r==='po'&&/[sc]ku$/.test(R[i+1]?.r)){T.push({...x,t:'p'});i++;continue} // „fasolka po bretońsku”: to nazwa, a nie „po” jako wypełniacz
-    if(/^all?a$/.test(r)&&/^carbon/.test(R[i+1]?.r)){i++;if(/^spag/.test(prev?.r||''))T.pop();continue}
     // jedno danie powiedziane dwoma słowami, z których każde ma swój produkt: „spaghetti carbonara”, „kebab w bułce”, „jogurt skyr pitny”, „żurek z białą kiełbasą”
-    if(/^spag/.test(r)&&/^carbon/.test(R[i+1]?.r)||/^jogurt/.test(r)&&/^sk[iy]r/.test(R[i+1]?.r)){i++;continue}
+    if(/^(spag|makaron)/.test(r)){let k=1;if(/^(all?a|ze?|po)$/.test(R[i+1]?.r))k=2;else if(R[i+1]?.r==='a'&&R[i+2]?.r==='la')k=3;if(/^sos/.test(R[i+k]?.r))k++;const y=R[i+k];
+      if(/^carbon/.test(y?.r)){i+=k;continue}
+      if(/^bolo[gn]/.test(y?.r)){T.push({...x,t:'w',r:'spaghetti',s:stem('spaghetti'),nar:0},{...y,t:'w',r:'bolognese',s:stem('bolognese'),nar:0});i+=k+1;continue}} // „makaron z sosem carbonara”, „spaghetti po bolońsku”
+    if(/^(carbon|bolo[gn])/.test(r)&&/^(pizz|gnocc)/.test(prev?.r||'')){i++;continue} // „pizza carbonara” to pizza, a nie pizza i makaron
+    if(/^jogurt/.test(r)&&/^sk[iy]r/.test(R[i+1]?.r)){i++;continue}
     if(r==='w'&&prev?.s==='kebab'&&/^(bul|pici|pit|ciesci|tortil)/.test(R[i+1]?.r)){i+=2;continue}
     if(/^cal[aey]$/.test(r)&&!/^[a-z]/.test(R[i+1]?.r||'')&&T.slice(-3).some(t=>/^pizz/.test(t.r||''))||/^cal[aey]$/.test(r)&&/^(a|i|na|oraz)$/.test(R[i+1]?.r)&&T.slice(-3).some(t=>/^pizz/.test(t.r||''))){T.push({t:'A',n:1,m:0,u:'',ap:0,wlk:0,a:x.a,b:x.b});i++;continue} // „pizza capricciosa cała”
     if(/^cal[aey]$/.test(r)&&/^pizz/.test(R[i+1]?.r)){T.push({t:'A',n:1,m:0,u:'',ap:0,wlk:0,a:x.a,b:x.b});i++;continue}
@@ -196,7 +199,7 @@ const GLOWA=/^(zup|kotlet|kasz|filet|piers|bulk)$/; // „pomidorowa”, „scha
 const GOLE=/^(zup|filet|kotlet|sos|krem|napoj|ciast|stek)$/; // samo w sobie nie mówi, co to jest: „zupa krem z dyni”, „filet z łososia”
 const STAN=/(^| )(such|ugotowan|surow|pieczon)[a-z]*/,rodzaj=n=>n.replace(/\([^)]*\)/g,' ').replace(STAN,'').trim(),STANS=/^(such|gotowan|surow|pieczon|smazon|grillowan)$/;
 /* co znaczy samo słowo: przy tych wzorcach nie szkodzi, że reszta nazwy nie padła */
-const DOM=[['latt',/^kawa latte$/],['capres',/^salatka caprese$/],['kurczak',/^(piers|filet|poledwiczki).*kurczak(?!.*(panier|skora))/],['indyk',/^(piers|filet).*indyk/],['ryz',/^ryz bialy (such|ugot)/],['kasz',/^kasza gryczana/],['makaron',/^makaron (such|ugot)/],['orzech',/^orzechy wloskie$/],['platk',/^platki owsiane/],
+const DOM=[['carbonar',/^makaron carbonara$/],['latt',/^kawa latte$/],['capres',/^salatka caprese$/],['kurczak',/^(piers|filet|poledwiczki).*kurczak(?!.*(panier|skora))/],['indyk',/^(piers|filet).*indyk/],['ryz',/^ryz bialy (such|ugot)/],['kasz',/^kasza gryczana/],['makaron',/^makaron (such|ugot)/],['orzech',/^orzechy wloskie$/],['platk',/^platki owsiane/],
   ['tunczyk',/^tunczyk w sosie wl/],['ser',/^ser zolty gouda/],['kaka',/^kakao na mleku/],['jajecznic',/^jajecznica na masle/],['ziemniak',/^ziemniaki$/],['mlek',/^mleko 2%/],['schabow',/^kotlet schabowy pan/],['mielon',/^kotlet mielony/],['cola',/^cola$/],['paluszk',/^paluszki slone/],['czekolad',/^czekolada mleczna/],['kielbas',/^kielbasa slaska/],['sledz',/^sledz w oleju$/],['daktyl',/^daktyle susz/],['frytk',/^frytki pieczone/],['szarlotk',/^szarlotka$/]];
 /* słowa, których nie ma w nazwie, a ludzie ich używają */
 const INACZEJ=[[/^surowka z kapusty *$/,['coleslaw'],20,.5],[/^pizza z szynk/,['capriccios','capricios','vesuvi'],1,.05],[/^pizza salami/,['diavol'],1,.05],[/^sos winegret/,['vinaigrett']],[/^borowki$/,['jagod']],[/^boczek$/,['bekon']],[/^pieczarki$/,['grzyb'],20,.3],[/^chleb tostowy/,['tost']],[/^odzywka bialkowa/,['szejk','wpc']],[/^koktajl/,['szejk']],[/^szynka drobiowa/,['wedlin']],[/^dzem/,['konfitur']],[/^ciastka/,['ciasteczk']],[/^ciasteczka/,['ciastk']],[/^kotlet schabowy/,['schab']],[/^kotlet z piersi kurczaka/,['drobiow'],20,.32],[/^krem z dyni/,['dyniow']],[/^krem z /,['zup'],19,.03],[/^kurczak pieczony *$/,['rozn'],20,.16],[/^kasza jaglana na mleku/,['jaglank']],[/^croissant$/,['rogal','rogalik']],[/^krem czekoladowo-orz/,['nutell'],20,1.2],[/^biszkopty z gal/,['delicj']],[/^napoj (owsian|migdal|sojow|ryzow|kokos)/,['mlek']],[/^zrazy/,['rolad']],[/^dorsz$/,['ryb'],20,.3],[/^racuch/,['pancak','pancakes','pankejk']],[/^sledz maryn/,['rolmops']],[/^podudzie z kurczaka ze skora piecz/,['palk']],[/^noga z kurczaka ze skora piecz/,['nozk']]];

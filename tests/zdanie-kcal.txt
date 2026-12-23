@@ -419,3 +419,15 @@ na obiad risotto z kurczakiem i herbata|330|520
 twaróg 200 g >> chleb z twarogiem|230|330
 frytki i colesław|480|640
 kebab z cebulą i colesław|850|1150
+# jedno danie, różnie mówione: marka sosu albo miarki to nie drugi talerz
+spaghetti carbonara|600|800
+makaron z sosem carbonara|600|800
+makaron a la carbonara i cola|750|950
+penne carbonara i herbata|600|800
+spaghetti po bolońsku|450|620
+makaron z sosem bolońskim|450|680
+makaron bolognese i sok pomarańczowy|550|760
+300 g makaronu z sosem bolońskim|400|520
+pizza carbonara i cola|800|1050
+gnocchi carbonara i woda|350|700
+shake z dwóch miarek białka i banana|300|380

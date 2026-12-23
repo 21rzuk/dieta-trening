@@ -1,13 +1,13 @@
 /* Rdzeń: lista zakupów z tego, co ktoś zwykle je. Z ostatnich 28 dni dziennika liczy, ile czego idzie dziennie, i zamienia to na sztuki,
    opakowania albo gramy na wybraną liczbę dni. Rzecz odhaczona w sklepie od razu trafia do „Kupione ostatnio” razem z ilością (q, w gramach),
    więc paragon nie jest potrzebny, a „Z lodówki” wie, ile jeszcze zostało. Nic nie wychodzi z telefonu.
-   S.lista: '_' = {id, d dzień zrobienia, dni}, 'k:'+nazwa = {id, name, kcal, p, f, c, g zwykła porcja, gd gramów dziennie, dom gramów w domu, j {g, u, st, m},
+   S.lista: '_' = {id, d dzień zrobienia, dni, sw 1: ułożona przez aplikację i nikt jej jeszcze nie ruszył}, 'k:'+nazwa = {id, name, kcal, p, f, c, g zwykła porcja, gd gramów dziennie, dom gramów w domu, j {g, u, st, m},
    sek, o, n ilość ustawiona palcem, ok odhaczone, b co było w S.bought przed odhaczeniem, t rzecz dopisana ręcznie bez wartości}. Bez DOM. Test: tests/zakupy.js. */
-import {nz,r,shift,today} from './util.js?v=1.41.0';
-import {S,day,tot} from './state.js?v=1.41.0';
-import {BASE,grp,offTxt,pmatch,ppro,short,stt,sttOk,unitsOf,zSieci} from './foods.js?v=1.41.0';
-import {bandOf} from './cele.js?v=1.41.0';
-import {kid,termin} from './paragon.js?v=1.41.0';
+import {nz,r,shift,today} from './util.js?v=1.43.0';
+import {S,day,tot} from './state.js?v=1.43.0';
+import {BASE,grp,offTxt,pmatch,ppro,short,stt,sttOk,unitsOf,zSieci} from './foods.js?v=1.43.0';
+import {bandOf} from './cele.js?v=1.43.0';
+import {kid,termin} from './paragon.js?v=1.43.0';
 
 export const SEK=['Warzywa i owoce','Pieczywo','Mięso i ryby','Nabiał i jajka','Suche i puszki','Inne']; // kolejność jak w sklepie
 const SEKG={warzywa:0,owoce:0,pieczywo:1,drob:2,mieso:2,ryby:2,wedliny:2,mleko:3,jogurty:3,twarogi:3,sery:3,smietana:3,jajka:3,tluszcze:3};
@@ -114,6 +114,8 @@ export const wszystkieL=()=>Object.values(S.lista||{}).filter(x=>x&&x.id!=='_'&&
 export const pozycjeL=()=>wszystkieL().filter(x=>!x.m); // m: czeka w „Sprawdź w domu” albo „Dorzuć”
 export const glowa=()=>{const g=(S.lista||{})._;return g&&g.dni>0&&/^\d{4}-\d\d-\d\d$/.test(g.d)?g:null};
 export const iloscL=x=>x.n!=null?x.n:ile(x,(glowa()||{}).dni||7);
+// nietknięta: nic nie odhaczone, nie dopisane, nie zmienione i nie wysłane. Taka układa się od nowa przy każdym otwarciu, więc ilości są zawsze na dziś
+export const nietknieta=()=>{const g=glowa();return!!g&&g.sw===1&&!wszystkieL().some(x=>x.ok||x.t||x.n!=null)};
 const co=x=>({name:x.name,kcal:r(x.kcal*10)/10,p:r(x.p*10)/10,f:r(x.f*10)/10,c:r(x.c*10)/10,g:x.g});
 export function odhacz(x,na,dzis=today()){ // do koszyka i z powrotem; to, co odhaczone, jest od razu w „Kupione ostatnio”
   x.ok=na?1:0;if(x.t)return;

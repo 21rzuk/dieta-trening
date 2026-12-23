@@ -163,3 +163,12 @@ Koreczki (ser, szynka, oliwka)|12|100|Ser żółty gouda 100; Szynka wieprzowa (
 Szaszłyk z karkówki|150|70|Karkówka surowa 700; Boczek wędzony surowy 100; Papryka czerwona surowa 200; Cebula surowa 200; Olej rzepakowy 20
 Grzane wino|200|95|Wino wytrawne 1000; Miód 60; Pomarańcza 100
 Tort śmietankowy|120|92|Jajko 330; Mąka pszenna 160; Cukier 260; Śmietana 30% 600; Dżem 200
+Sos boloński|200|80|Mięso mielone wieprzowe surowe 250; Wołowina mielona 10% surowa 250; Passata pomidorowa 700; Cebula surowa 150; Marchew surowa 100; Seler naciowy surowy 60; Czosnek 10; Oliwa z oliwek 20
+Tost francuski|130|90|Chleb tostowy 100; Jajko 112; Mleko 2% 60; Masło 15; Cukier 5
+Pad thai|350|95|Makaron ryżowy ugotowany 250; Krewetki surowe 100; Jajko 56; Tofu naturalne 50; Kiełki fasoli mung 60; Dymka (cebula ze szczypiorem) 20; Orzeszki ziemne 20; Sos rybny 20; Cukier 12; Olej rzepakowy 15
+Kotlet sojowy panierowany|150|90|Kotlet sojowy suchy 100; Woda 200; Jajko 56; Bułka tarta 50; Olej rzepakowy 40
+Kawa latte|250|100|Espresso 60; Mleko 2% 190
+Cappuccino|180|100|Espresso 60; Mleko 2% 120
+Fish and chips|350|100|Ryba smażona w panierce 150; Frytki smażone 200
+Sałatka caprese|250|100|Mozzarella 100; Pomidor 130; Oliwa z oliwek 12; Bazylia świeża 5
+Placek po węgiersku|430|100|Placki ziemniaczane 200; Gulasz wieprzowy 200; Śmietana 18% 30

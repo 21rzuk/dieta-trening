@@ -78,7 +78,7 @@ function zdanie({tekst,H}){
   const s=L.map(o=>o.r.sort((a,b)=>a.a-b.a).map(t=>t.t).join(' ')).join(' '),W=[],E=[],J=[];let naj=null;
   for(const m of s.matchAll(/[A-Za-zÀ-ž]{3,}/g)){const k=rodzaj(m[0]);if(k)W.push({k,i:m.index,j:m.index+m[0].length})}
   for(const m of s.matchAll(REN))for(const e of energia(m[0]))E.push({...e,i:m.index});
-  for(const m of s.matchAll(/(?<![\d,.])(\d{2,4})\s?(?:g|q|m[l1I])(?![a-z])/g))J.push({n:+m[1],i:m.index});
+  for(let m,re=/(\d{2,4})\s?(?:g|q|m[l1I])(?![a-z])/g;m=re.exec(s);)if(/[\d,.]/.test(s[m.index-1]||''))re.lastIndex=m.index+1;else J.push({n:+m[1],i:m.index}); // cała liczba, a nie końcówka większej
   const zn=k=>W.filter(w=>w.k===k).flatMap(w=>{const n=W.find(q=>q.i>w.j&&q.k!==k),m=[...s.slice(w.j,Math.min(n?n.i:1e9,w.j+45)).matchAll(RG)][0];return m?gramy(m[0]).map(g=>({g,i:w.i,l:m.index,kara:0})):[]}),C=zn('c'),P=zn('p'); // pierwsza liczba za nazwą, przed następną nazwą
   for(const f of zn('f'))for(const c of C){if(c.i<f.i||c.i-f.i>220)continue;for(const p of P){if(p.i<c.i||p.i-c.i>200)continue;
     const st=J.filter(q=>q.i<f.i).pop(),k0=.25+(f.l+c.l+p.l)*.008+(st&&st.n!==100?1:0);

@@ -1861,7 +1861,17 @@ export const JEDZENIE=[
 ["Ogórek gruntowy","Garden cucumber"],
 ["Ogórek małosolny","Half-sour pickle"],
 ["Śliwki węgierki","Damson plums"],
-["Młoda kapusta","Spring cabbage"]];
+["Młoda kapusta","Spring cabbage"],
+["Sos boloński","Bolognese sauce"],
+["Tost francuski","French toast"],
+["Pad thai","Pad thai"],
+["Kotlet sojowy suchy","Soy cutlet, dry"],
+["Kotlet sojowy panierowany","Soy cutlet, breaded and fried"],
+["Kawa latte","Caffè latte"],
+["Cappuccino","Cappuccino"],
+["Fish and chips","Fish and chips"],
+["Sałatka caprese","Caprese salad"],
+["Placek po węgiersku","Potato pancakes with goulash"]];
 export const SPOSOBY=[
 ["Piekarnik","Oven"],
 ["Airfryer","Airfryer"],

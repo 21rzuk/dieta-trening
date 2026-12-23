@@ -18,7 +18,7 @@
   "Znasz tylko kcal?": "Only know the kcal?",
   "Posiłek jednym stuknięciem": "A meal in one tap",
   "Na dole Diety czeka jedna rzecz": "One thing waits at the bottom of Diet",
-  "Najbliższy posiłek albo waga. Kalendarz, wykres wagi i lista zakupów są pod datą u góry.": "Your next meal or your weight. The calendar and the weight chart are under the date at the top.",
+  "Najbliższy posiłek albo waga. Kalendarz i wykres wagi są pod datą u góry.": "Your next meal or your weight. The calendar and the weight chart are under the date at the top.",
   "Dieta › na dole": "Diet › at the bottom",
   "Pusty posiłek podpowiada dwa zestawy z Twoich wpisów. Zaraz po wpisaniu możesz w nim zmienić jedną rzecz: „Inaczej?”.": "An empty meal suggests two sets from your own log. Right after you add one, you can change one thing in it: “Different?”.",
   "Pojawi się przy pustym posiłku, gdy będzie z czego podpowiadać": "It will show up next to an empty meal once there is something to suggest",
@@ -28,6 +28,8 @@
   "Własny produkt z samej nazwy": "Your own food from just its name",
   "Kalorie i makro podpowiadają się z podobnych produktów. Porcję wybierasz jednym stuknięciem: ½, 1, 1½ albo 2.": "Calories and macros are suggested from similar foods. You pick the portion in one tap: ½, 1, 1½ or 2.",
   "Dodaj › Własny produkt": "Add › My own food",
+  "Serie jako kafelki na dole": "Sets as tiles at the bottom",
+  "Przesuń kafelek palcem w bok, żeby zmienić powtórzenia. Zapisze je ptaszek albo „Zapisz 4”.": "Swipe a tile sideways to change the reps. The check mark or “Log 4” logs them.",
   "Same kalorie z menu": "Just the calories from a menu",
   "Dodaj › Szukaj": "Add › Search",
   "Przerwa i krok ciężaru same": "Rest and weight step by themselves",
@@ -3180,7 +3182,10 @@
   "data-a=\"cQuick\" data-n=\"{0}\"",
   ".dk [aria-pressed=true]",
   "sasiad",
-  "#zpt"
+  "#zpt",
+  "kafelki",
+  "$1 kcal",
+  ".tpz"
  ],
  "porcje": {
   "szklanka": "cup",
@@ -3209,7 +3214,8 @@
   "kieliszek 150 ml": "150 ml glass",
   "ząbek": "clove",
   "kostka": "cube",
-  "miarka": "scoop"
+  "miarka": "scoop",
+  "puszka": "can"
  },
  "produkty": {
   "Pierś z kurczaka surowa": "Chicken breast, uncooked",
@@ -4955,7 +4961,17 @@
   "Ogórek gruntowy": "Garden cucumber",
   "Ogórek małosolny": "Half-sour pickle",
   "Śliwki węgierki": "Damson plums",
-  "Młoda kapusta": "Spring cabbage"
+  "Młoda kapusta": "Spring cabbage",
+  "Sos boloński": "Bolognese sauce",
+  "Tost francuski": "French toast",
+  "Pad thai": "Pad thai",
+  "Kotlet sojowy suchy": "Soy cutlet, dry",
+  "Kotlet sojowy panierowany": "Soy cutlet, breaded and fried",
+  "Kawa latte": "Caffè latte",
+  "Cappuccino": "Cappuccino",
+  "Fish and chips": "Fish and chips",
+  "Sałatka caprese": "Caprese salad",
+  "Placek po węgiersku": "Potato pancakes with goulash"
  },
  "plany": []
 }

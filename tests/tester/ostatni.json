@@ -1,15 +1,16 @@
 {
- "wersja": "1.36.0",
+ "wersja": "1.41.0",
  "liczby": {
-  "blad": 1,
-  "niewygoda": 7,
-  "drobiazg": 4
+  "blad": 0,
+  "niewygoda": 15,
+  "drobiazg": 2
  },
  "czasy": {
   "start-skrot": 1,
   "produkt": 7,
   "jak-wczoraj": 1,
   "caly-dzien": 1,
+  "rano": 2,
   "ostatnio": 2,
   "zdanie": 27,
   "gramy": 1,
@@ -19,23 +20,28 @@
   "caly-trening": 6,
   "koniec": 1,
   "plan": 7,
-  "basen": 1,
+  "basen": 2,
   "zakupy": 2,
   "kopia": 3
  },
  "klucze": [
   "dlugie-przewijanie|div.top",
-  "dwa-razy|[nwGo k=ruchomy]",
+  "dluzej-niz-bylo|basen",
+  "komunikat-przeszkadza|rano",
+  "komunikat-zaslania|[swapTo]",
+  "komunikat-zaslania|[zpAlt]",
   "martwe|[pas-n.gr k=st]",
   "martwe|[pas-n.gr k=zd]",
   "martwe|[pas-n.gr k=zk]",
   "martwe|[pas-n.gr k=zkd]",
-  "martwe|[zkDop]",
-  "pod-klawiatura|input",
-  "przycisk-bez-nazwy|[hsOpen]",
+  "pod-klawiatura|[aiSave]",
+  "pod-klawiatura|[calcSave]",
+  "przycisk-pod-krawedzia|[zdAdd]",
   "sciana-tekstu|p.cap",
-  "sciana-tekstu|p.wz",
-  "slaby-kontrast|i"
+  "slaby-kontrast|i",
+  "uciety-tekst|b",
+  "wychodzi-poza-ekran|[trSel]",
+  "za-duzo-stukniec|basen"
  ],
  "ekrany": {
   "Arkusz: Basen i cardio": [
@@ -52,72 +58,73 @@
    "nstep t=cdist",
    "nstep t=cmin"
   ],
-  "Arkusz: Cel ze wzoru": [
-   "#obage",
+  "Arkusz: Cel kalorii": [
    "#obh",
    "#obw",
-   "#sc",
-   "#sf",
    "#sk",
    "#sp",
    "calcSave",
+   "cel",
+   "celM",
+   "celN",
    "close",
-   "div.rg",
-   "nstep n=-1 t=obage",
    "nstep n=-1 t=obh",
    "nstep n=-1 t=obw",
-   "nstep n=-1 t=sc",
-   "nstep n=-1 t=sf",
    "nstep n=-1 t=sk",
    "nstep n=-1 t=sp",
-   "nstep t=obage",
    "nstep t=obh",
    "nstep t=obw",
-   "nstep t=sc",
-   "nstep t=sf",
    "nstep t=sk",
    "nstep t=sp",
-   "obSet k=act v=fizycznie",
-   "obSet k=act v=nogi",
-   "obSet k=act v=siedze",
-   "obSet k=act v=troche",
+   "obSet k=age v=17",
+   "obSet k=age v=18",
+   "obSet k=age v=30",
+   "obSet k=age v=45",
+   "obSet k=age v=65",
    "obSet k=goal v=masa",
    "obSet k=goal v=red",
    "obSet k=goal v=utrz",
-   "obSet k=preg",
-   "obSet k=sex",
-   "obSet k=tr",
-   "settings s=dieta"
+   "obSet k=preg v=0",
+   "obSet k=preg v=1",
+   "obSet k=preg v=2",
+   "obSet k=sex v=K",
+   "obSet k=sex v=M",
+   "obSet k=sex v=X",
+   "saveS"
   ],
-  "Arkusz: Co chcesz osiągnąć?": [
+  "Arkusz: Cel z Twoich wpisów": [
    "close",
-   "obGoal g=masa",
-   "obGoal g=red",
-   "obGoal g=utrz",
-   "obPlan"
+   "poczOk v=0",
+   "poczOk v=1"
   ],
   "Arkusz: Co nowego": [
    "close",
+   "nwGo k=cel",
    "nwGo k=etykieta",
    "nwGo k=historia",
    "nwGo k=jezyk",
+   "nwGo k=karta",
    "nwGo k=kciuk",
    "nwGo k=liczby",
    "nwGo k=lista",
    "nwGo k=lodowka",
    "nwGo k=mail",
+   "nwGo k=menu",
    "nwGo k=miejsca",
    "nwGo k=palec",
    "nwGo k=paragon",
-   "nwGo k=pasek",
    "nwGo k=plan",
    "nwGo k=plyty",
    "nwGo k=podaj",
    "nwGo k=porcje",
+   "nwGo k=pulpit",
    "nwGo k=ruchomy",
+   "nwGo k=sedzia",
    "nwGo k=sila",
    "nwGo k=stol",
    "nwGo k=trening",
+   "nwGo k=wlasny",
+   "nwGo k=zamowienie",
    "nwGo k=zdanie",
    "nwSt g=dieta",
    "nwSt g=trening",
@@ -128,35 +135,43 @@
    "close",
    "hsNew",
    "imp",
-   "prvAsk",
    "settings",
    "wipeAsk"
   ],
   "Arkusz: Dieta": [
-   "#aik",
-   "#aim",
-   "#sc",
-   "#sf",
-   "#sk",
-   "#sp",
-   "aiOn",
-   "aiSave",
-   "calcOpen",
    "close",
-   "kcalFromMacros",
-   "nstep n=-1 t=sc",
-   "nstep n=-1 t=sf",
-   "nstep n=-1 t=sk",
-   "nstep n=-1 t=sp",
-   "nstep t=sc",
-   "nstep t=sf",
-   "nstep t=sk",
-   "nstep t=sp",
    "promoOff",
    "promoOn",
    "promos",
-   "saveS",
+   "setGoal",
    "settings"
+  ],
+  "Arkusz: Dla zaawansowanych": [
+   "aiOn",
+   "close",
+   "settings s=info",
+   "settings s=uwagi"
+  ],
+  "Arkusz: Dodaj": [
+   "#kin",
+   "#q",
+   "close",
+   "kcDod",
+   "kcInna",
+   "kupAll",
+   "newFood",
+   "online",
+   "pas-n.gr k=g",
+   "pas-n.gr k=kk",
+   "pas-n.gr k=zd",
+   "pick",
+   "quick",
+   "skan",
+   "stol t=wesele",
+   "stol t=wigilia",
+   "zdAdd",
+   "zdAlt",
+   "zdDel"
   ],
   "Arkusz: Dodaj do": [
    "#ec",
@@ -166,10 +181,8 @@
    "#ep",
    "#etf",
    "#etn",
-   "#q",
    "close",
    "etyAdd",
-   "newFood",
    "nstep n=-1 t=ec",
    "nstep n=-1 t=ef",
    "nstep n=-1 t=eg",
@@ -179,17 +192,7 @@
    "nstep t=ef",
    "nstep t=eg",
    "nstep t=ek",
-   "nstep t=ep",
-   "online",
-   "pas-n.gr k=g",
-   "pas-n.gr k=zd",
-   "pick",
-   "quick",
-   "skan",
-   "stol t=wesele",
-   "stol t=wigilia",
-   "zdAdd",
-   "zdDel"
+   "nstep t=ep"
   ],
   "Arkusz: Dodaj ćwiczenie": [
    "#xn",
@@ -201,15 +204,23 @@
    "klPick",
    "klWpis"
   ],
-  "Arkusz: Dół A": [
-   "close",
-   "delW",
-   "editW",
-   "grajP"
-  ],
   "Arkusz: Gotowe plany": [
    "addPack",
    "close"
+  ],
+  "Arkusz: Historia": [
+   "#hsi",
+   "close",
+   "hsAlt",
+   "hsLb",
+   "hsOpen",
+   "hsPl",
+   "hsSave",
+   "summary"
+  ],
+  "Arkusz: Historia jest w Szlifie": [
+   "close",
+   "hsUndo"
   ],
   "Arkusz: Historia treningów": [
    "close",
@@ -221,23 +232,26 @@
    "#hsf",
    "close"
   ],
-  "Arkusz: Historia ze Strong": [
-   "#hsi",
+  "Arkusz: Kalendarz": [
+   "cel",
    "close",
-   "hsAlt",
-   "hsLb",
-   "hsOpen",
-   "hsPl",
-   "hsSave",
-   "summary"
+   "idz",
+   "revOk",
+   "revWait",
+   "wagaA",
+   "zak"
   ],
-  "Arkusz: Krok ciężaru": [
+  "Arkusz: Makro ze zdjęcia": [
+   "#aik",
+   "#aim",
+   "aiSave",
    "close",
-   "exStepSet"
+   "settings s=zaaw"
   ],
-  "Arkusz: Na pewno 120 kg?": [
+  "Arkusz: Na pewno": [
    "close",
-   "saveW"
+   "saveW",
+   "wagaA v=120"
   ],
   "Arkusz: Nazwa i dzień": [
    "#rn",
@@ -246,6 +260,18 @@
    "plDz",
    "plNaz",
    "podaj"
+  ],
+  "Arkusz: Nic nie odhaczone": [
+   "close",
+   "zNic",
+   "zPlanuA"
+  ],
+  "Arkusz: Nie znam tego kodu": [
+   "#etf",
+   "#etg",
+   "close",
+   "newFood",
+   "scan"
   ],
   "Arkusz: Notatka": [
    "#exn",
@@ -271,6 +297,9 @@
    "zpNew",
    "zpOpen",
    "zpRep",
+   "zpRep n=5-8",
+   "zpRep n=6",
+   "zpRep n=8",
    "zpRep n=max",
    "zpSave",
    "zpSer",
@@ -283,53 +312,8 @@
    "ob",
    "privacy",
    "settings",
-   "settings s=uwagi",
+   "settings s=zaaw",
    "upCheckNow"
-  ],
-  "Arkusz: Oliwa z oliwek": [
-   "#g",
-   "close",
-   "fav",
-   "kesZ",
-   "nstep n=-1 t=g",
-   "nstep t=g",
-   "savePortion"
-  ],
-  "Arkusz: Opłatek wigilijny": [
-   "#g",
-   "close",
-   "fav",
-   "kesZ",
-   "nstep n=-1 t=g",
-   "nstep t=g",
-   "prepEdit",
-   "savePortion"
-  ],
-  "Arkusz: Pizza margherita": [
-   "#g",
-   "close",
-   "fav",
-   "kesZ",
-   "nstep n=-1 t=g",
-   "nstep t=g",
-   "prepEdit",
-   "savePortion"
-  ],
-  "Arkusz: Policzmy Twój cel": [
-   "#obage",
-   "#obh",
-   "#obw",
-   "close",
-   "div.rg",
-   "nstep n=-1 t=obage",
-   "nstep n=-1 t=obh",
-   "nstep n=-1 t=obw",
-   "nstep t=obage",
-   "nstep t=obh",
-   "nstep t=obw",
-   "obMove",
-   "obPlan",
-   "obSet k=sex"
   ],
   "Arkusz: Polityka prywatności": [
    "close",
@@ -340,13 +324,58 @@
    "input",
    "saveEW"
   ],
+  "Arkusz: Popraw produkt": [
+   "#ec",
+   "#ef",
+   "#ek",
+   "#ep",
+   "#etn",
+   "close",
+   "delFood",
+   "etyAdd",
+   "nstep n=-1 t=ec",
+   "nstep n=-1 t=ef",
+   "nstep n=-1 t=ek",
+   "nstep n=-1 t=ep",
+   "nstep t=ec",
+   "nstep t=ef",
+   "nstep t=ek",
+   "nstep t=ep"
+  ],
+  "Arkusz: Porcja": [
+   "#g",
+   "close",
+   "delItem",
+   "fav",
+   "kesD",
+   "kesT",
+   "kesZ",
+   "kupDel",
+   "nset",
+   "nset n=-1",
+   "nstep n=-1 t=g",
+   "nstep t=g",
+   "pmul",
+   "prepDel",
+   "savePortion",
+   "swapAny",
+   "swapTo",
+   "wlEdit"
+  ],
   "Arkusz: Powitanie": [
+   "#pod",
    "close",
    "lang",
-   "obEnd",
-   "obStart",
+   "nstep n=-1 t=pod",
+   "nstep t=pod",
+   "obGo t=dieta",
+   "obGo t=trening",
+   "podBierz",
    "podDz",
+   "podKopia",
    "podLink",
+   "podNie",
+   "podPos",
    "podWklej"
   ],
   "Arkusz: Progres": [
@@ -362,38 +391,6 @@
    "promos f=bialko",
    "promos f=dla"
   ],
-  "Arkusz: Przerwa": [
-   "close",
-   "exRestSet"
-  ],
-  "Arkusz: Przygotowanie": [
-   "#pdt",
-   "#pst",
-   "#pxt",
-   "close",
-   "pmeth",
-   "prepBack",
-   "prepSave",
-   "prepSet k=pdt",
-   "prepSet k=pst"
-  ],
-  "Arkusz: Przywrócić wpisy?": [
-   "backup",
-   "close",
-   "prvGo",
-   "settings s=dane"
-  ],
-  "Arkusz: Serek wiejski": [
-   "#g",
-   "close",
-   "fav",
-   "kesT",
-   "kesZ",
-   "nstep n=-1 t=g",
-   "nstep t=g",
-   "prepEdit",
-   "savePortion"
-  ],
   "Arkusz: Skanuj": [
    "#code",
    "#etf",
@@ -403,59 +400,71 @@
    "close",
    "codeGo",
    "newFood",
+   "parBack",
    "parGo",
    "parPaste",
+   "podajJ",
    "skan k=etykieta",
    "skan k=kod",
    "skan k=paragon",
    "summary"
   ],
-  "Arkusz: Skyr naturalny": [
-   "#g",
+  "Arkusz: Sprawdź zakupy": [
    "close",
-   "fav",
-   "kesT",
-   "kesZ",
-   "nstep n=-1 t=g",
-   "nstep t=g",
-   "prepEdit",
-   "savePortion"
+   "parAdd",
+   "parFind",
+   "parOpen",
+   "parPom",
+   "parSet",
+   "parSet j=-1",
+   "skan k=paragon"
   ],
   "Arkusz: Strona na uwagi": [
    "#uwadr",
    "close",
-   "settings s=info",
+   "settings s=zaaw",
    "uwZap"
+  ],
+  "Arkusz: Stół": [
+   "close",
+   "stGot",
+   "stInne",
+   "stPlus",
+   "stSzuk",
+   "stTal",
+   "stTroche"
   ],
   "Arkusz: Teksty licencji": [
    "close",
    "licShow"
   ],
-  "Arkusz: Trening": [
-   "#saw",
-   "close",
-   "rstSet k=sr",
-   "rstSet k=srm",
-   "saveS",
-   "settings"
-  ],
   "Arkusz: Trening zapisany": [
    "close",
    "grajP",
-   "wUndo"
+   "nauX k=k",
+   "nauX k=p",
+   "wUndo",
+   "zPlanu",
+   "zPlanuX"
   ],
   "Arkusz: Ustawienia": [
    "close",
    "nowe",
    "settings s=dane",
    "settings s=dieta",
-   "settings s=info",
-   "settings s=trening"
+   "settings s=info"
   ],
   "Arkusz: Usunąć wszystkie dane?": [
    "backup",
    "close",
    "wipe"
+  ],
+  "Arkusz: Waga": [
+   "#wt",
+   "close",
+   "nstep n=-1 t=wt",
+   "nstep t=wt",
+   "saveW"
   ],
   "Arkusz: Wczytaj kopię": [
    "#imf",
@@ -463,105 +472,54 @@
    "close",
    "impGo"
   ],
-  "Arkusz: Wesele": [
+  "Arkusz: Wynik": [
+   "ai",
+   "aiAdd",
+   "aiDrop",
    "close",
-   "stGot",
-   "stInne",
-   "stPlus",
-   "stSzuk",
-   "stTal"
-  ],
-  "Arkusz: Wesele 1 z 12": [
-   "close",
-   "pas-n.gr k=st",
-   "stGot",
-   "stInne",
-   "stTal",
-   "stZdej"
-  ],
-  "Arkusz: Wigilia": [
-   "close",
-   "stInne",
-   "stPlus",
-   "stSzuk",
-   "stTal",
-   "stTroche"
-  ],
-  "Arkusz: Wigilia 1 z 12": [
-   "close",
-   "pas-n.gr k=st",
-   "stGot",
-   "stInne",
-   "stPlus",
-   "stSzuk",
-   "stTal",
-   "stZdej"
-  ],
-  "Arkusz: Wigilia 12 z 12": [
-   "close",
-   "stGot",
-   "stInne",
-   "stTal"
-  ],
-  "Arkusz: Wigilia 2 z 12": [
-   "close",
-   "pas-n.gr k=st",
-   "stGot",
-   "stInne",
-   "stTal",
-   "stZdej"
-  ],
-  "Arkusz: Wybierz plan": [
-   "close",
-   "hsNew",
-   "obEnd",
-   "obPack"
-  ],
-  "Arkusz: Wyciskanie sztangi na ławce": [
-   "#rfd",
-   "close",
-   "exDel",
-   "exHold",
-   "exMove",
-   "exMove n=-1",
-   "exNote",
-   "exRest",
-   "exStep",
-   "exSwap",
-   "recFrom",
-   "summary"
+   "input.gin"
   ],
   "Arkusz: Własny produkt": [
+   "#ec",
+   "#ef",
+   "#eg",
+   "#ek",
+   "#ep",
    "#etf",
-   "#etg",
-   "#fc",
-   "#ff",
-   "#fg",
-   "#fk",
-   "#fn",
-   "#fp",
+   "#etn",
    "close",
-   "saveFood"
+   "etyAdd",
+   "nstep n=-1 t=ec",
+   "nstep n=-1 t=ef",
+   "nstep n=-1 t=eg",
+   "nstep n=-1 t=ek",
+   "nstep n=-1 t=ep",
+   "nstep t=ec",
+   "nstep t=ef",
+   "nstep t=eg",
+   "nstep t=ek",
+   "nstep t=ep",
+   "wlMak"
+  ],
+  "Arkusz: Z paragonu": [
+   "#q",
+   "close",
+   "newFood",
+   "online",
+   "parBack2",
+   "pick",
+   "skan"
   ],
   "Arkusz: Zakupy": [
    "#zkq",
    "close",
    "pas-n.gr k=zk",
    "pas-n.gr k=zkd",
+   "promos",
    "zkDop",
    "zkOd",
    "zkOk",
    "zkPlus",
-   "zkWys"
-  ],
-  "Arkusz: Zakupy 1 z 9": [
-   "#zkq",
-   "close",
-   "pas-n.gr k=zk",
-   "pas-n.gr k=zkd",
-   "zkDop",
-   "zkOd",
-   "zkOk",
    "zkWys"
   ],
   "Arkusz: Zamień": [
@@ -570,7 +528,6 @@
    "close",
    "exCzS",
    "exQuick",
-   "exSwapSave",
    "klPick",
    "klWpis",
    "newFood",
@@ -578,75 +535,115 @@
    "pick",
    "skan"
   ],
-  "Arkusz: Zmień porcję": [
-   "#g",
-   "close",
-   "delItem",
-   "fav",
-   "kesD",
-   "kesT",
-   "kesZ",
-   "nstep n=-1 t=g",
-   "nstep t=g",
-   "prepEdit",
-   "savePortion",
-   "swapAny",
-   "swapTo"
+  "Arkusz: Zdjęcie lub opis": [
+   "#aif",
+   "#ait",
+   "aiGo",
+   "close"
   ],
-  "Arkusz: barcode-detector, MIT": [
+  "Arkusz: [editW]": [
+   "close",
+   "delW",
+   "editW",
+   "grajP"
+  ],
+  "Arkusz: [lic]": [
    "close",
    "lic"
+  ],
+  "Arkusz: [nstep]": [
+   "#kk",
+   "close",
+   "delItem",
+   "kkSave",
+   "nstep n=-1 t=kk",
+   "nstep t=kk"
+  ],
+  "Arkusz: [recFrom]": [
+   "#rfd",
+   "close",
+   "recFrom",
+   "summary"
+  ],
+  "Arkusz: jedno po drugim": [
+   "#zkq",
+   "close",
+   "pas-n.gr k=st",
+   "pas-n.gr k=zk",
+   "pas-n.gr k=zkd",
+   "promos",
+   "stGot",
+   "stInne",
+   "stPlus",
+   "stSzuk",
+   "stTal",
+   "stZdej",
+   "zkDop",
+   "zkOd",
+   "zkOk",
+   "zkWys"
+  ],
+  "Arkusz: Ćwiczenie": [
+   "close",
+   "exHold",
+   "exNote",
+   "exSwap"
   ],
   "Dieta": [
    "add",
    "backup",
+   "basX",
    "button",
    "button.pzp",
    "button.pzp s=-1",
    "cQuick",
-   "copyDay",
-   "day",
-   "day n=-1",
+   "dkSel k=basen",
+   "dkSel k=cel",
+   "dkSel k=kopia",
+   "dkSel k=m0",
+   "dkSel k=m1",
+   "dkSel k=m2",
+   "dkSel k=m3",
+   "dkSel k=waga",
+   "dkSel k=zak",
    "editItem",
+   "kal",
    "nagLater",
    "nowe",
    "nwEnd",
    "nwGo",
-   "nwX",
    "pas-n.gr k=g",
-   "pas-n.gr k=min",
+   "pas-n.gr k=kk",
    "pas-n.gr k=wt",
-   "promos",
+   "pop j=0",
+   "pop j=1",
+   "pop j=2",
+   "pop j=3",
+   "pop j=4",
+   "pop j=5",
+   "pop j=6",
+   "prop",
+   "prop m=d",
+   "prop z=lod",
    "prz-n",
    "prz-n.ot",
-   "restAdd",
-   "restSkip",
+   "prz-n.tu",
+   "setGoal",
    "settings",
-   "startT",
+   "stWaga",
    "stol",
    "tab t=dieta",
-   "tab t=postep",
    "tab t=trening",
    "today",
-   "tpl",
    "wSame",
-   "zak"
+   "wagaA"
   ],
-  "Postęp": [
-   "#wt",
-   "button",
-   "nowe",
-   "nstep n=-1 t=wt",
-   "nstep t=wt",
-   "nwEnd",
-   "nwGo",
-   "restAdd",
-   "restSkip",
-   "saveW",
-   "settings",
-   "tab t=dieta",
-   "tab t=postep",
-   "tab t=trening"
+  "Sędzia": [
+   "button s=gl",
+   "button s=ob",
+   "button s=x",
+   "button.gl s=ap",
+   "input"
   ],
   "Trening": [
    "button",
@@ -668,34 +665,31 @@
    "pas-n.gr f=s k=kl",
    "pas-n.gr f=w k=kl",
    "pas-n.gr k=min",
-   "presets",
    "prog",
    "progAll",
    "settings",
    "showW",
    "start",
+   "start id",
    "tab t=dieta",
-   "tab t=postep",
    "tab t=trening",
    "trPlus",
-   "trSel",
-   "zpNew"
+   "trSel"
   ],
   "Trening (w trakcie)": [
    "button",
-   "cancelW",
    "exAdd",
    "exMenu",
+   "exOtw",
    "finish",
    "input f=r",
    "input f=w",
+   "input.z0 f=w",
    "restAdd",
    "restSkip",
    "setAdd",
-   "setDel",
    "setSel",
    "tab t=dieta",
-   "tab t=postep",
    "tab t=trening",
    "tick",
    "tickAll"

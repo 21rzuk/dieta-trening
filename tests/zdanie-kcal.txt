@@ -1,0 +1,448 @@
+# Zwykłe wpisy i kalorie, które powinny wyjść po jednym stuknięciu (od | do). Granice są szerokie: chodzi o wpisy, które mylą się o jedną trzecią albo więcej.
+# „>>”: najpierw ktoś zjadł to po lewej (;; osobne dni), potem wpisuje to po prawej. Sprawdza tests/zdanie-kcal.js.
+# zwykłe: napisane 23.12.2026 przed poprawką, na nich była strojona
+2 kromki chleba z masłem i szynką|230|380
+kajzerka z serem żółtym i pomidorem|220|370
+3 jajka sadzone i 2 tosty|380|480
+owsianka 60 g, mleko 200 ml, banan|380|480
+płatki kukurydziane z mlekiem|200|330
+jogurt naturalny 200 g z granolą 40 g|260|350
+serek wiejski i pomidor|180|250
+jajecznica z 4 jajek na maśle|340|480
+parówki 3 sztuki z ketchupem i bułka|480|700
+kanapka z jajkiem i majonezem|190|330
+skyr 150 g z borówkami i miodem|150|250
+tost z awokado i jajkiem|230|420
+naleśniki z serem 3 sztuki|420|750
+pół bułki z pasztetem|130|230
+szklanka mleka i drożdżówka|370|580
+schabowy z ziemniakami i kapustą|480|780
+rosół z makaronem|100|260
+pierogi ruskie 10 sztuk|480|750
+spaghetti bolognese|420|720
+kurczak 200 g, ryż 100 g, brokuł|560|720
+gulasz z kaszą gryczaną|380|720
+kebab w bułce|500|1000
+pizza 3 kawałki|650|1050
+hamburger i frytki|500|1050
+zupa pomidorowa z ryżem|100|260
+kotlet mielony z puree i buraczkami|430|700
+ryba smażona z frytkami i surówką|580|950
+łosoś 150 g, ziemniaki 200 g, szpinak 100 g|430|540
+makaron z pesto 300 g|400|750
+placki ziemniaczane 4|320|580
+bigos 300 g|270|470
+leczo 400 g z ryżem|380|640
+sushi 8 kawałków|250|430
+fasolka po bretońsku 350 g i kromka chleba|400|620
+burrito|450|950
+tortilla z kurczakiem i warzywami|330|680
+kasza jaglana 80 g, tofu 100 g, warzywa na patelnię 200 g|460|640
+filet z indyka 180 g, kuskus 60 g, sałata, pomidor, oliwa łyżka|520|660
+zupa dyniowa 400 ml i grzanki|200|420
+udko z kurczaka pieczone i ziemniaki|370|620
+twaróg 200 g ze szczypiorkiem i śmietaną|220|360
+sałatka grecka|200|450
+2 jajka na twardo, pomidor, kromka razowego|220|310
+kabanosy 50 g|160|270
+tuńczyk w sosie własnym puszka, ryż 60 g|290|400
+kefir 400 ml i bułka|320|430
+hummus 50 g z marchewką|130|220
+mozzarella 125 g z pomidorem i bazylią|290|400
+zapiekanka|280|750
+kiełbasa z grilla z musztardą i chlebem|350|680
+garść orzechów|160|230
+jabłko|60|120
+2 banany|180|270
+baton proteinowy|150|270
+snickers|200|290
+4 kostki czekolady|100|190
+łyżka masła orzechowego|80|140
+kawa z mlekiem i cukrem|25|90
+latte|80|210
+piwo|180|260
+2 piwa|370|520
+kieliszek wina|95|145
+szejk z banana, mleka i odżywki|280|410
+koktajl: banan, szpinak, 200 ml mleka|180|270
+pączek|230|330
+kawałek sernika|250|420
+lody 2 gałki|140|280
+chipsy 50 g|240|290
+paluszki 40 g|130|180
+wafle ryżowe 3 z dżemem|120|210
+zjadłem dwie bułki z serem|370|600
+jajka 3, boczek 50g, chleb 2 kromki|540|750
+kura 150 ryż 80|390|490
+150g kurczaka 100g ryżu 200g brokułów|530|630
+mięso mielone 200g makaron 100g sos pomidorowy 150g|720|1000
+wołowina 150 g, bataty 250 g|380|580
+dorsz 200 g, ryż 70 g, oliwa 10 g|450|540
+3 ziemniaki, jajko sadzone, kefir|380|580
+talerz ogórkowej|100|250
+miska żurku z kiełbasą i jajkiem|230|550
+bułka z kotletem|330|600
+pół pizzy|400|900
+cała pizza|750|1400
+mcchicken i małe frytki|560|780
+kubek kakao|150|250
+szklanka soku pomarańczowego|90|135
+puszka coli|125|150
+cola zero|0|8
+arbuz 500 g|130|180
+winogrona 200 g|120|160
+sałatka z kurczakiem|130|480
+krupnik 400 ml|140|280
+frytki duże|350|540
+ryż z jabłkami|220|520
+kaszanka z cebulą|220|520
+śledź w oleju z chlebem|230|500
+łyżka oliwy|80|140
+2 łyżki miodu|90|170
+3 plastry szynki, 2 plastry sera, 2 kromki chleba, masło|380|520
+risotto z grzybami|300|560
+pół litra mleka|230|330
+0,5 kg truskawek|140|200
+1,5 bułki|220|310
+200ml śmietany 18%|330|400
+150 g piersi z kurczaka, 50 g suchego ryżu i 200 g warzyw|370|500
+ryż ugotowany 150 g, indyk 120 g|290|370
+makaron pełnoziarnisty 80 g z sosem pomidorowym i mozzarellą|370|720
+2 szklanki kefiru|210|300
+talerz spaghetti|360|650
+kanapki z szynką 3|270|480
+pasta jajeczna 100 g, 2 kromki żytniego|320|500
+omlet z 3 jajek z szynką|230|430
+frytki 200g|480|660
+woda 500 ml|0|5
+herbata z cukrem|0|55
+kompot|50|140
+żeberka 300 g|600|1150
+kluski śląskie 200 g z sosem i roladą|450|900
+jaglanka 50 g, mleko 200 ml|265|315
+budyń 40 g, mleko 500 ml|360|440
+kakao 10 g, mleko 250 ml|140|185
+białko 30 g i banan|200|245
+masło orzechowe 20 g, 2 wafle ryżowe|170|225
+tortilla, 100 g kurczaka, sałata, sos czosnkowy|330|520
+# odłożone: napisane przed poprawką, puszczone dopiero po niej (39 z 45), potem poprawione jeszcze pięć
+owsianka 45 g, mleko 150 ml, borówki 50 g|240|300
+ryba po grecku 250 g i kromka chleba|300|460
+kasza manna 50 g, mleko 250 ml, łyżeczka masła|320|380
+makaron ze szpinakiem 350 g|330|580
+kurczak z warzywami 400 g|330|580
+jogurt z orzechami 25 g|220|330
+kawa z mlekiem 100 ml|20|65
+ziemniaki z masłem 300 g|240|370
+ryż z kurczakiem 450 g|470|730
+smoothie: mango, banan, jogurt 150 g|220|340
+koktajl z truskawek, mleka i banana|210|350
+sałatka: pomidor, ogórek, feta 50 g, oliwa łyżka|230|330
+kanapka: 2 kromki chleba, szynka 30 g, ser 20 g|250|330
+kanapka z serem i pomidorem|160|330
+2 kanapki z pasztetem|220|390
+cała tabliczka czekolady mlecznej|480|580
+pół opakowania sera feta|190|290
+kisiel 30 g, jabłko|160|230
+zupa krem z brokułów 350 ml i grzanki 20 g|190|370
+barszcz ukraiński 400 ml, kromka chleba|220|360
+schab pieczony 120 g, kasza jęczmienna 70 g, buraczki 150 g|530|710
+mielony z ziemniakami i mizerią|470|690
+kura 200 g, kasza 60 g, ogórek|400|490
+pół kurczaka z rożna|420|950
+big mac, średnie frytki i cola zero|730|900
+wrap z kurczakiem 250 g|380|620
+3 pierogi z mięsem, łyżka śmietany|180|350
+talerz makaronu z serem|400|680
+skyr 150 g, granola 30 g, pół banana|255|315
+jajecznica z dwóch jajek i bułka|330|440
+omlet z 2 jajek, 50 g szynki|200|290
+100 g makaronu pełnoziarnistego, 125 g mozzarelli, pesto 20 g|690|810
+ryż 75, kurczak 180, brokuły 150|470|550
+płatki jaglane 50 g, jogurt 200 g|270|340
+masło 5 g, chleb żytni 60 g, jajko|230|290
+herbata z miodem 10 g|20|50
+chleb z masłem 40 g|100|200
+frytki 150 g z ketchupem|380|500
+naleśniki z dżemem 200 g|360|510
+kasza kuskus 70 g z warzywami 200 g|310|490
+tuńczyk 120 g, kukurydza 50 g, majonez 15 g|240|330
+precel i kakao|250|570
+szklanka kefiru, 2 łyżki otrębów|145|205
+pół szklanki ryżu i 150 g indyka|250|540
+placek po węgiersku i kompot|380|1050
+# po czymś
+kurczak z ryżem >> kurczak 150 g, ryż 100 g|480|540
+makaron z pesto >> makaron 100 g, sos pomidorowy 150 g|400|460
+gulasz z kaszą gryczaną >> kasza gryczana 80 g, jajko sadzone|340|390
+gulasz z kaszą gryczaną >> kasza jaglana 80 g, jogurt 150 g|370|410
+kotlet mielony z puree >> mięso mielone 200g, makaron 100g|600|860
+3 kawałki pizzy, cola >> pół pizzy i cola|480|900
+pół bułki z pasztetem >> bułka i 2 jajka|300|360
+2 kawałki pizzy >> cała pizza i piwo|900|1500
+pół banana, skyr >> banan, skyr|190|230
+2 jajka, chleb >> jajko, chleb|140|200
+jajko i kromka chleba >> 3 jajka, 2 kromki chleba|360|440
+ryż 100 g, kurczak 150 g >> leczo z ryżem|280|650
+mleko 50 ml, kawa >> mleko, płatki owsiane 50 g|240|320
+łyżeczka masła, chleb >> masło 10 g, chleb 2 kromki|220|270
+ziemniaki 300 g, schabowy >> puree ziemniaczane 200 g, schabowy|480|700
+twaróg 200 g, pomidor >> twarożek, pomidor|150|300
+serek wiejski, bułka >> ser, bułka|230|320
+jogurt pitny, banan >> jogurt, banan|180|260
+schabowy z kapustą i ziemniakami >> kapusta kiszona 100 g, ziemniaki 250 g|190|240
+zupa pomidorowa z ryżem >> ryż 80 g, indyk 150 g|410|480
+pół jabłka >> jabłko i jogurt 150 g|155|210
+pierś z kurczaka pieczona 120 g, sałata >> kurczak pieczony 200 g i ryż 70 g|540|610
+kasza jaglana na mleku >> kasza gryczana 70 g i kefir|325|385
+makaron z sosem pomidorowym >> makaron 90 g, tuńczyk 100 g|400|460
+kawałek pizzy, piwo >> pół pizzy|350|950
+chleb żytni 2 kromki, masło >> chleb tostowy 2 kromki, masło|155|250
+ser biały 100 g, pomidor >> ser żółty 40 g, pomidor|150|190
+3 łyżki ryżu, ryba smażona 150 g >> ryż 100 g, łosoś 150 g|620|700
+małe frytki, burger >> średnie frytki, cola zero|350|400
+# sieci i nazwy z liczbą
+big mac, średnie frytki i cola zero|730|950
+2 cheeseburgery i cola|500|760
+drwal i frytki|1000|1400
+zinger, frytki, cola|700|1050
+wieśmac i woda|580|650
+2 big maci|1000|1150
+big mac|500|600
+twister i kukurydza|600|900
+pizza cztery sery i cola|700|1400
+50 g owsianki z bananem|280|340
+owsianka na mleku 60 g|320|390
+owsianka na mleku 300 g|290|310
+# jak ostatnio: porcja z historii, gdy ostatnio było kilka sztuk albo pół; na tych poprawiana
+pół jabłka >> jabłko|80|110
+pół bułki kajzerki >> bułka kajzerka|150|200
+ćwierć ananasa >> ananas|40|500
+2 kawałki pizzy >> pizza|500|1250
+2 kawałki pizzy i piwo >> pizza i cola|640|1400
+3 jajka >> jajka i chleb|300|480
+3 jajka >> jajko|70|95
+3 jajka, 2 kromki chleba >> jajka|200|260
+2 kromki chleba, szynka >> chleb z serem|200|420
+2 kromki chleba, masło 10 g >> chleb, masło, dżem|210|340
+cola zero >> cola|100|180
+cola zero >> cola i baton|230|420
+cola zero ;; cola zero ;; cola zero ;; cola zero >> cola|0|5
+8 pierogów ruskich >> pierogi ruskie|380|560
+2 parówki >> parówki i musztarda|230|330
+2 parówki >> parówki|220|320
+2 jabłka >> jabłko|80|110
+4 mandarynki >> mandarynki|110|190
+2 naleśniki z dżemem >> naleśniki z dżemem|250|600
+2 plastry sera, bułka >> ser i bułka|230|420
+2 tosty, masło >> tosty z dżemem|150|290
+pół awokado ;; pół awokado >> awokado|90|170
+10 migdałów >> migdały|50|120
+2 banany >> banan|90|130
+4 kostki czekolady >> czekolada|90|180
+kurczak 150 g ; ryż 100 g >> kurczak i ryż|480|640
+2 kotlety mielone, ziemniaki >> kotlet mielony|230|420
+2 kotlety mielone, ziemniaki >> 1 kotlet mielony|230|420
+5 śliwek >> śliwka|15|35
+2 kabanosy >> kabanos|90|165
+2 tosty, masło >> tost|50|90
+pół awokado >> awokado|200|330
+# jak ostatnio, odłożone: puszczone raz po poprawce (11 z 12), potem doszły kiełbaski
+pół banana >> banan|90|130
+5 pierogów z mięsem >> pierogi z mięsem|270|420
+2 kiełbaski, musztarda >> kiełbaski|250|700
+3 kromki chleba, twaróg 100 g >> chleb i twaróg|270|420
+2 bułki, masło >> bułka z szynką|170|290
+pół grejpfruta >> grejpfrut|80|160
+2 kabanosy >> kabanosy|180|330
+6 krewetek, makaron 100 g >> makaron z krewetkami|300|560
+2 gołąbki >> gołąbki|330|560
+3 śliwki >> śliwki|50|80
+2 placki ziemniaczane >> placki ziemniaczane i cola|330|620
+jogurt light >> jogurt|80|160
+# dyktowane: pełne zdania mówione do telefonu (23.12.2026), na nich poprawiana
+Na śniadanie zjadłem trzy jajka i dwie kromki chleba z masłem.|420|620
+Dzisiaj na obiad był kotlet schabowy z ziemniakami i mizerią.|480|800
+Zjadłam owsiankę na mleku z bananem i łyżką masła orzechowego.|350|620
+Wypiłem kawę z mlekiem i zjadłem drożdżówkę z serem.|280|520
+Dwa tosty z serem i szynką i do tego ketchup.|350|650
+Miska płatków z mlekiem i jakaś garść borówek.|200|420
+No to tak, pierś z kurczaka około 200 gramów, do tego ryż 100 gramów i brokuły.|480|720
+Talerz zupy pomidorowej z makaronem i kromka chleba.|180|420
+Zjadłem cały kubek skyru i jabłko.|130|260
+Na kolację sałatka z tuńczykiem, jajkiem i kukurydzą.|200|500
+Pół pizzy pepperoni i szklanka coli.|600|1100
+Duży kebab w cienkim cieście z sosem czosnkowym.|700|1250
+Trzy naleśniki z dżemem i szklanka mleka.|480|850
+Batonik proteinowy i woda.|150|260
+Dwie parówki, bułka i musztarda.|350|600
+Kanapka z łososiem wędzonym i twarożkiem.|200|420
+Na drugie śniadanie jogurt naturalny z garścią orzechów.|200|420
+Zjadłem 10 pierogów z mięsem, trochę cebulki.|480|900
+Burger z frytkami i cola zero.|600|1150
+Miska rosołu z makaronem, potem udko z kurczaka z ziemniakami.|400|900
+Łyżka oliwy, sałata, pomidor i ser feta, taka sałatka grecka.|180|450
+Dwie łyżki masła orzechowego prosto ze słoika.|150|260
+Szejk białkowy, jedna miarka na mleku.|180|360
+Dwa piwa i paczka chipsów.|700|1450
+Kawałek szarlotki i herbata bez cukru.|200|450
+Cztery kromki chleba z pasztetem i ogórkiem kiszonym.|450|850
+Jajecznica z trzech jajek na maśle z kiełbasą.|400|800
+Zjadłem wczorajsze spaghetti, taką normalną porcję.|400|750
+Makaron z kurczakiem i szpinakiem w sosie śmietanowym.|450|900
+Ziemniaki, karkówka z grilla i surówka z kapusty.|450|900
+Dwa plastry sera, trzy plastry szynki i pomidor.|150|330
+Kasza gryczana 100 g, gulasz wołowy 200 g i buraczki.|400|800
+Bułka kajzerka z masłem, szynką i żółtym serem.|280|480
+Garść migdałów i banan.|220|360
+Omlet z dwóch jajek z pieczarkami.|180|400
+Tortilla z kurczakiem i warzywami, do tego sos.|350|750
+Dwie gałki lodów waniliowych.|180|360
+Kefir, szklanka, i dwa wafle ryżowe.|150|260
+Serek wiejski z rzodkiewką i szczypiorkiem, do tego grahamka.|300|520
+Obiad w pracy: zupa ogórkowa i pierogi ruskie, tak z osiem sztuk.|450|850
+Wypiłem duże latte i zjadłem croissanta.|350|650
+Filet z dorsza pieczony, ryż i surówka z marchewki.|300|700
+Tatar wołowy i dwie kromki chleba razowego.|250|550
+Na deser trzy kostki czekolady.|100|220
+Sałatka jarzynowa, jakieś 200 gramów.|220|420
+Jedna pomarańcza, dwa kiwi i garść winogron.|170|320
+Dwie kiełbaski z grilla z chlebem i musztardą.|500|950
+Miseczka ryżu z warzywami i tofu.|250|600
+Rano tylko kawa z mlekiem owsianym.|15|130
+Ćwiartka kurczaka z rożna i frytki.|600|1150
+Szejk z banana, mleka i odżywki białkowej.|250|450
+Zapiekanka z pieczarkami i serem.|450|900
+Trzy łyżki granoli z jogurtem greckim.|200|420
+Pół awokado, jajko sadzone i tost.|280|480
+Fasolka szparagowa z bułką tartą i dwa jajka sadzone.|280|560
+Sushi, dwanaście kawałków.|380|650
+Dwie szklanki soku pomarańczowego.|180|280
+Kanapki z serem, dwie sztuki, i pomidor.|350|600
+Gołąbki, dwie sztuki, z sosem pomidorowym.|300|600
+Grochówka z kiełbasą i dwie kromki chleba.|350|700
+# dyktowane, odłożone: 80 zdań puszczonych dopiero po poprawce (31 i 32 z 40), potem poprawione jeszcze kilkanaście
+Zjadłem na śniadanie jogurt z płatkami owsianymi i garścią malin.|180|420
+Dzisiaj rano dwie kromki razowca z twarogiem i miodem.|230|430
+Na obiad miałem pierś z indyka z kaszą bulgur i ogórkiem.|320|650
+Wypiłem dwie kawy z mlekiem i zjadłem jednego pączka.|330|560
+Zupa krem z pomidorów z grzankami.|150|380
+Zjadłam trzy pierogi z kapustą i grzybami i miseczkę barszczu.|180|420
+Talerz makaronu z sosem bolońskim i trochę parmezanu.|450|850
+Pół bagietki z serem camembert i winogrona.|450|850
+Kubek kakao i dwie kromki chałki z masłem.|400|700
+Sałatka Cezar z kurczakiem, taka średnia.|300|600
+Kurczak w sosie słodko-kwaśnym z ryżem, normalna porcja.|450|850
+Zjadłem tylko jabłko i dwa wafle ryżowe.|130|200
+Dwa jajka na miękko, kromka chleba, masło i herbata.|270|430
+Wczorajsza lasagne, spory kawałek.|400|800
+Po treningu odżywka białkowa z wodą i banan.|190|280
+Trzy kotleciki z ciecierzycy z hummusem i pitą.|400|850
+Zjadłem całą tabliczkę czekolady.|480|600
+Kasza manna na mleku z sokiem malinowym.|220|480
+Sześć nuggetsów, małe frytki i ketchup.|450|750
+Ryż z jabłkami i cynamonem, duży talerz.|350|700
+Plaster arbuza i trochę borówek.|60|220
+Pstrąg z masłem, ziemniaki i sałata.|380|750
+Pięć łyżek ryżu, kotlet z piersi kurczaka i mizeria.|350|700
+Na kolację dwie kanapki z pastą jajeczną.|320|620
+Paluszki rybne, cztery sztuki, z ziemniakami.|350|650
+Barszcz czerwony z uszkami.|120|350
+Zjadłem kilka śliwek i garść orzechów włoskich.|230|420
+Wrap z falafelem i sosem czosnkowym.|400|850
+Kawałek sernika i duża kawa z mlekiem.|300|620
+Kaszanka z cebulą i dwie kromki chleba.|400|800
+Owsianka z jabłkiem, cynamonem i orzechami.|300|600
+Dwa gofry z bitą śmietaną i truskawkami.|450|950
+Wątróbka drobiowa z cebulką i ziemniaki.|320|700
+Jedna parówka, jajko i pół bułki.|230|420
+Kapuśniak, talerz, i kromka chleba.|180|420
+Ryba po grecku i kromka chleba.|200|480
+Szklanka maślanki i bułka z dżemem.|270|480
+Trzy plastry polędwicy, dwa plastry sera i pomidor.|140|330
+Leczo z kiełbasą i cukinią, duża miska.|250|650
+Kotlet mielony, tłuczone ziemniaki i kapusta zasmażana.|450|850
+Rano wypiłem szklankę soku pomarańczowego i zjadłem dwie grzanki z dżemem.|230|430
+Na lunch była kanapka z kurczakiem i sałatka z pomidorów.|280|560
+Zjadłam miseczkę zupy dyniowej i kromkę chleba z masłem.|230|480
+Wieczorem kilka krakersów z serem i kieliszek wina.|200|450
+Dzisiaj zrobiłam placki ziemniaczane, zjadłam pięć ze śmietaną.|420|850
+Po siłowni szejk z odżywki i banana, mleko 300 ml.|300|460
+Śledź w śmietanie i trzy ziemniaki.|380|680
+Pierogi z kapustą i grzybami, sześć sztuk, i barszcz.|280|560
+Kawałek makowca i filiżanka kawy z mlekiem.|270|480
+Zjadłem talerz bigosu i dwie kromki chleba żytniego.|380|680
+Karp smażony, kapusta z grzybami i dwa ziemniaki.|430|850
+Pół szklanki orzechów i dwie mandarynki.|380|650
+O siódmej rano jajecznica z dwóch jajek z boczkiem i bułka.|400|700
+W pracy zjadłem drożdżówkę z serem i wypiłem dwie kawy.|280|480
+Trochę makaronu z sosem pomidorowym i serem.|180|520
+Dwa kawałki pizzy i piwo.|650|1050
+Garść suszonych moreli i jogurt grecki.|180|360
+Zamówiłem pad thaia z kurczakiem.|450|900
+Mała porcja frytek i cheeseburger.|450|800
+Kotlet drobiowy, puree i marchewka z groszkiem.|450|850
+Zjedliśmy ze znajomymi pizzę, ja miałem cztery kawałki.|1000|1500
+Jajko sadzone, ziemniaki z koperkiem i maślanka.|350|650
+Dwie łyżki hummusu i marchewka.|100|200
+Serek homogenizowany waniliowy i bułka maślana.|350|600
+Miska sałatki greckiej i pół bułki.|280|520
+Trzy kluski śląskie z sosem i rolada wołowa.|400|800
+Kubek gorącej czekolady i dwa pierniki.|280|520
+Łosoś z piekarnika 150 gramów, ryż i brokuły.|480|800
+Do kolacji kieliszek czerwonego wina.|80|160
+Ryż z warzywami i krewetkami, sześć krewetek.|280|620
+Kasza jaglana z jabłkiem i cynamonem.|220|480
+Półtorej bułki z szynką i serem.|330|580
+Cztery parówki z musztardą i kromka chleba.|480|800
+Żurek z jajkiem i białą kiełbasą, talerz.|250|620
+Sok marchwiowy, szklanka, i garść migdałów.|220|340
+Miska chili con carne z ryżem.|450|900
+Kilka plasterków salami i oliwki.|120|350
+Tost francuski z syropem klonowym.|220|520
+Zjadłam resztę sernika, taki mały kawałek.|180|400
+Dwa liściaste sałaty z pomidorem i oliwą.|80|260
+# na pieczywie: co leży na chlebie, bułce albo bajglu, jest kładzione po trochu, a nie w porcji obiadowej; „i” zaczyna osobną rzecz
+kanapka z łososiem|130|280
+dwie kanapki z łososiem|220|380
+bułka z kurczakiem i pomidorem|220|360
+bułka z indykiem i ogórkiem|200|330
+kawa i kanapka z serkiem|130|280
+kawa i 4 kanapki z szynką|400|560
+bajgiel z łososiem i serkiem, kawa|300|450
+chleb z twarogiem i rzodkiewką|110|230
+tosty z łososiem|110|280
+zupa pomidorowa z makaronem i kanapka z serem|400|750
+zupa pomidorowa z makaronem i kanapka z kurczakiem|450|750
+zapiekanka z pieczarkami i gruszka|560|720
+na obiad risotto z kurczakiem i herbata|330|520
+twaróg 200 g >> chleb z twarogiem|230|330
+frytki i colesław|480|640
+kebab z cebulą i colesław|850|1150
+# jedno danie, różnie mówione: marka sosu albo miarki to nie drugi talerz
+spaghetti carbonara|600|800
+makaron z sosem carbonara|600|800
+makaron a la carbonara i cola|750|950
+penne carbonara i herbata|600|800
+spaghetti po bolońsku|450|620
+makaron z sosem bolońskim|450|680
+makaron bolognese i sok pomarańczowy|550|760
+300 g makaronu z sosem bolońskim|400|520
+pizza carbonara i cola|800|1050
+gnocchi carbonara i woda|350|700
+shake z dwóch miarek białka i banana|300|380
+sok z pomarańczy i bułka z serem|330|480
+świeżo wyciskany sok z pomarańczy, jajecznica z trzech jajek|360|500
+dwa smażone jajka i chleb|260|380
+pizza i dwa żubry|1050|1350
+kebab i tyskie|950|1200
+energetyk i baton|230|400
+# cała nazwa po czymś: gdy ktoś jadł osobno podobne rzeczy, pełna nazwa dania to nadal jedna rzecz
+kawa latte, mleko 100 ml >> kawa z mlekiem|40|90
+kawa latte, mleko 100 ml >> kawusia z mlekiem i ciastko|90|220
+drożdżówka, ser feta 50 g >> drożdżówka z serem|230|340
+sałatka gyros, pierś z kurczaka pieczona >> sałatka z kurczakiem|200|420
+tuńczyk w sosie własnym, sałatka grecka >> sałatka z tuńczykiem|150|360
+tost francuski, ser gouda 30 g >> tost z serem|200|360
+naleśniki, ser na grill 80 g >> naleśniki z serem|300|480
+ryż ugotowany 150 g, jabłko >> ryż z jabłkami|250|480

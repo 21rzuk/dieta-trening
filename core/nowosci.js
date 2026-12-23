@@ -4,10 +4,11 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
+  {v:'1.43.0',k:'kafelki',g:'trening',t:'Serie jako kafelki na dole',o:'Przesuń kafelek palcem w bok, żeby zmienić powtórzenia. Zapisze je ptaszek albo „Zapisz 4”.',w:'W treningu › na dole'},
   {v:'1.41.0',k:'menu',g:'dieta',t:'Same kalorie z menu',o:'Przy pizzy, burgerze i kebabie wybierasz jedną z trzech liczb albo wpisujesz swoją. Gramów nie trzeba.',w:'Dodaj › Szukaj',q:'pizza'},
   {v:'1.41.0',k:'cel',g:'dieta',t:'Cel kalorii pod kołem',o:'Stuknij koło na górze Diety i przesuń liczbę palcem.',w:'Dieta › koło'},
   {v:'1.41.0',k:'sasiad',g:'trening',t:'Liczba obok jednym stuknięciem',o:'Na kole stuknij sąsiednią liczbę, a od razu ją weźmiesz.',w:'W treningu › na dole'},
-  {v:'1.40.0',k:'pulpit',g:'dieta',t:'Na dole Diety czeka jedna rzecz',o:'Najbliższy posiłek albo waga. Kalendarz, wykres wagi i lista zakupów są pod datą u góry.',w:'Dieta › na dole'},
+  {v:'1.40.0',k:'pulpit',g:'dieta',t:'Na dole Diety czeka jedna rzecz',o:'Najbliższy posiłek albo waga. Kalendarz i wykres wagi są pod datą u góry.',w:'Dieta › na dole'},
   {v:'1.40.0',k:'proba',g:'trening',t:'Ciężar na próbę',o:'Nowe ćwiczenie dostaje propozycję z podobnych, które już robisz. Zapisze się dopiero, gdy ją odhaczysz.',w:'W treningu › nowe ćwiczenie'},
   {v:'1.39.0',k:'karta',g:'dieta',t:'Posiłek jednym stuknięciem',o:'Pusty posiłek podpowiada dwa zestawy z Twoich wpisów. Zaraz po wpisaniu możesz w nim zmienić jedną rzecz: „Inaczej?”.',w:'Dieta › na dole',b:'Pojawi się przy pustym posiłku, gdy będzie z czego podpowiadać'},
   {v:'1.39.0',k:'zwiniety',g:'trening',t:'Trening bez odklikiwania',o:'Otwarte jest tylko ćwiczenie, które robisz. Nieodhaczone serie dopiszesz na końcu jednym stuknięciem.',w:'W treningu › Zakończ'},
@@ -34,13 +35,13 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.42.0',k:'zdanie',g:'dieta',t:'Cały dzień jednym zdaniem',o:'Stuknij mikrofon na klawiaturze i mów: „na śniadanie owsianka, na obiad schabowy z ziemniakami, na kolację dwa tosty”. Posiłki rozdzielą się same.',w:'Dodaj › Szukaj',q:'na śniadanie owsianka, na obiad schabowy z ziemniakami, na kolację dwa tosty'},
   {v:'1.38.0',k:'zamowienie',g:'dieta',t:'Zakupy ze zrzutu ekranu',o:'Zrzut zamówienia ze sklepu w telefonie czyta się jak paragon. Produkty są potem pod ręką przy dodawaniu posiłku.',w:'Dodaj › Skanuj › Paragon'},
   {v:'1.35.0',k:'miejsca',g:'dieta',t:'Jedzenie z piekarni i sieci',o:'McDonald’s, KFC, MAX, Orlen, Lubaszka, Putka, Gorąco Polecam i inne: burger, kanapka albo pizza z wagą całej sztuki.',w:'Dodaj › Szukaj',q:'Lubaszka'},
   {v:'1.32.0',k:'stol',g:'dieta',t:'Święta i imprezy bez liczenia',o:'W Wigilię odłóż telefon. Dzień później odhaczysz cały stół.',w:'Dieta › dzień po święcie, a wesele i grill: Dodaj › Szukaj',q:'wesele'},
   {v:'1.25.7',k:'plan',g:'trening',t:'Nowy plan z jednego zdania',o:'Napisz „push: ława 4x6, OHP 3x8” albo wklej plan z notatek.',w:'Trening › Nowy plan'},
   {v:'1.25.6',k:'lista',g:'dieta',t:'Lista zakupów na tydzień',o:'Z tego, co zwykle jesz. Odhaczone w sklepie jest od razu w „Kupione ostatnio”.',w:'Dieta › na samym dole',b:'Pojawi się na dole Diety, gdy będzie z czego ją ułożyć'},
   {v:'1.25.3',k:'lodowka',g:'dieta',t:'Posiłek „Z lodówki”',o:'Składa się sam z kupionych rzeczy. Jedno stuknięcie i jest w dzienniku.',w:'Dieta › najbliższy posiłek',b:'Pojawi się przy posiłku, gdy w „Kupione ostatnio” będzie z czego go złożyć'},
-  {v:'1.24.0',k:'zdanie',g:'dieta',t:'Cały posiłek jednym zdaniem',o:'Wpisz albo podyktuj „dwa jajka, chleb z masłem i banan”.',w:'Dodaj › Szukaj',q:'dwa jajka, chleb z masłem i banan'},
   {v:'1.23.1',k:'paragon',g:'dieta',t:'Zakupy z paragonu',o:'Zdjęcie paragonu, a kupione rzeczy są pod ręką przy dodawaniu posiłku.',w:'Dodaj › Skanuj › Paragon'},
 ];
 /* koniec polskich */

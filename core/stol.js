@@ -3,9 +3,9 @@
    Potrawa jest zwykłym wpisem w dzienniku (ten sam posiłek i ta sama nazwa), więc stół czyta się z dziennika i nie ma osobnego zapisu.
    days[k].stol = nazwa stołu, gdy coś z niego wpisano. S.settings.stol[k] = 1: „Pomiń” przy tym dniu.
    prawda(): skok wagi po takim dniu przeliczony na to, ile trzeba by zjeść, żeby był tłuszczem. Bez DOM. Test: tests/stol.js. */
-import {nz,pd,r1,shift} from './util.js?v=1.41.0';
-import {S,tot} from './state.js?v=1.41.0';
-import {BASE} from './foods.js?v=1.41.0';
+import {nz,pd,r1,shift} from './util.js?v=1.43.0';
+import {S,tot} from './state.js?v=1.43.0';
+import {BASE} from './foods.js?v=1.43.0';
 
 // jednostka: 1, 2–4, 5 i więcej, ułamek
 const J={szt:['szt.','szt.','szt.','szt.'],tal:['talerz','talerze','talerzy','talerza'],lyz:['łyżka','łyżki','łyżek','łyżki'],kaw:['kawałek','kawałki','kawałków','kawałka'],
@@ -134,9 +134,11 @@ export function ustaw(k,t,x,v,uid){const d=S.days[k]||(S.days[k]={id:k,items:[]}
 export const dokladka=(x,v)=>v?v+(x.t<2?x.t:Math.max(x.st,Math.round(x.t/2))):x.t; // pierwsze stuknięcie to zwykła porcja, następne drugi talerz albo kawałek, a z kilku sztuk połowa
 export const poTrochu=x=>Math.max(x.st,Math.floor(x.t/2/x.st)*x.st);
 export function stan(k,t){const{L,I}=potrawy(t),a=[...L,...I].filter(x=>wpis(k,t,x));return{n:a.length,z:L.length,kcal:a.reduce((s,x)=>s+wpis(k,t,x).kcal,0)}}
+// dwa pominięcia z rzędu w dwa tygodnie: kto nie chce wpisywać świąt, nie jest pytany po każdym kolejnym dniu. Wejście zostaje na Diecie w sam dzień święta
+const dosc=(k,z)=>{for(let i=1,n=0;i<=14;i++){const d=shift(k,-i);if((S.days[d]||{}).stol)return false;if(z[d]&&++n>1)return true}return false};
 // o który dzień dziś zapytać: ostatnie święto z trzech dni, którego nie ma w dzienniku; „Pomiń” zamyka też starsze
 export function zaleglyStol(dzis){const z=S.settings.stol||{},cel=S.settings.kcal;if(!Object.keys(S.days).some(k=>k>=shift(dzis,-14)&&k<dzis&&S.days[k].items.length))return null;
-  for(let i=1;i<4;i++){const k=shift(dzis,-i),s=swieto(k);if(z[k])return null;if(!s)continue;const d=S.days[k];if(d&&(d.stol||tot(d.items).kcal>=(cel>0?.7*cel:1200)))continue;return{k,...s}}
+  for(let i=1;i<4;i++){const k=shift(dzis,-i),s=swieto(k);if(z[k])return null;if(!s)continue;const d=S.days[k];if(d&&(d.stol||tot(d.items).kcal>=(cel>0?.7*cel:1200)))continue;return dosc(k,z)?null:{k,...s}}
   return null}
 /* ---------- prawda o wadze ----------
    Kilogram tłuszczu to ok. 7700 kcal ponad potrzeby. Skok od 0,7 kg w najwyżej tydzień, na który trzeba by ponad 1200 kcal dziennie na plusie, to w większości woda i jedzenie w drodze.

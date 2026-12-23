@@ -161,4 +161,13 @@ Tatar wołowy|136|17|7.1|1.1|120
 Koreczki (ser, szynka, oliwka)|232|18.5|16.6|2|12
 Szaszłyk z karkówki|235|16.4|16.9|3.6|150
 Grzane wino|85|0.2|0|6|200
-Tort śmietankowy|302|5|15|36.3|120`;
+Tort śmietankowy|302|5|15|36.3|120
+Sos boloński|131|8.6|8.1|5.5|200
+Tost francuski|223|9.2|10.6|22|130
+Pad thai|144|8.1|6.1|14.3|350
+Kotlet sojowy panierowany|237|15.6|12.3|14|150
+Kawa latte|41|2.6|1.6|4.1|250
+Cappuccino|37|2.3|1.4|3.8|180
+Fish and chips|270|9.7|13.1|28.1|350
+Sałatka caprese|154|7.8|12.7|2.5|250
+Placek po węgiersku|189|6.5|12.1|13.9|430`;

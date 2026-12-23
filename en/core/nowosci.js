@@ -4,6 +4,7 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Calendar'],['ustaw','Settings']];
 const WSPOLNE=[
+  {v:'1.43.0',k:'kafelki',g:'trening',t:'Sets as tiles at the bottom',o:'Swipe a tile sideways to change the reps. The check mark or “Log 4” logs them.',w:'During a workout › at the bottom'},
   {v:'1.41.0',k:'menu',g:'dieta',t:'Just the calories from a menu',o:'For pizza, burgers and kebabs, pick one of three numbers or type your own. No grams needed.',w:'Add › Search',q:'pizza'},
   {v:'1.41.0',k:'cel',g:'dieta',t:'Calorie goal behind the ring',o:'Tap the ring at the top of Diet and drag the number.',w:'Diet › the ring'},
   {v:'1.41.0',k:'sasiad',g:'trening',t:'The next number in one tap',o:'Tap the number above or below on the wheel to take it.',w:'During a workout › at the bottom'},

@@ -2,7 +2,7 @@
    planZ(tekst) = {dni:[{name,wd,ex:[{name,raw,own,sure,alt,s,r,czas}]}],pom:[pominięte wiersze]}.
    Kolejność: czyszczenie i podział na wiersze, liczby i wzory serii, potem jeden przebieg po słowach: nazwa zbiera słowa, a wzór trafia do nazwy
    przed nim („ława 4x6”) albo po nim („cztery serie podciągania”). Czego nie ma w bibliotece, zostaje pod własną nazwą (own), a zgadnięte ma sure:false. */
-import {nz} from './util.js?v=1.41.0';
+import {nz} from './util.js?v=1.43.0';
 
 /* ---------- nazwa ćwiczenia ---------- */
 const HAN=/hantl|hantel|hanlt|sztangiel|\bdb\b|dumbbel/,SZT=/sztang(?!iel)|gryf|barbell|laman|\bez\b/,WYC=/wyciag|\blin(k|a|e|y|ie)|\bbram|cable|kabl|sznur/,MAS=/maszyn|machine|atlas|smith|hammer strength/,SKO=/skos|incline|dodatni/;
@@ -190,7 +190,7 @@ function komorki(L){ // tabela z notatek albo z arkusza: kolumny zamienione na �
     if(a.length>=3&&/^\d{1,2}$/.test(a[1])&&/^\d{1,2}(\s*-\s*\d{1,2})?$/.test(a[2]))W.push(a[0]+' '+a[1]+' x '+a[2]);else W.push(a.filter(Boolean).join(' '))}
   return W}
 function wiersze(tekst){
-  let t=String(tekst??'').slice(0,12000).replace(/\r/g,'').replace(/[×✕✖хХ]/g,'x').replace(/[–—−‒]/g,'-').replace(/[\u00a0\u2009\u202f]/g,' ').replace(/(https?:\/\/|www\.)\S+/gi,' ').replace(/[„”“"]/g,' ').replace(/(\d) ?\* ?(?=\d)/g,'$1x').replace(/[*_`]{1,3}(?=\S)|(?<=\S)[*_`]{1,3}/g,'').replace(/[\p{Extended_Pictographic}\ufe0f\u200d]/gu,' ').replace(/<[^>]{1,40}>/g,' ');
+  let t=String(tekst??'').slice(0,12000).replace(/\r/g,'').replace(/[×✕✖хХ]/g,'x').replace(/[–—−‒]/g,'-').replace(/[\u00a0\u2009\u202f]/g,' ').replace(/(https?:\/\/|www\.)\S+/gi,' ').replace(/[„”“"]/g,' ').replace(/(\d) ?\* ?(?=\d)/g,'$1x').replace(/[*_`]+/g,(m,i,s)=>m.length>1||/\S/.test((s[i-1]||' ')+(s[i+1]||' '))?'':m).replace(/[\p{Extended_Pictographic}\ufe0f\u200d]/gu,' ').replace(/<[^>]{1,40}>/g,' ');
   t=t.replace(/(\d)\s*(serie|serii)\s*[x]\s*/gi,'$1 $2 x ');
   t=t.replace(/(\d)[ \t]*[x*][ \t]*(?!\p{L})/giu,'$1 x ').replace(/(\d)[ \t]*x[ \t]*(?=(max|maks|amrap|do )[a-z]*)/gi,'$1 x ').replace(/(^|\s)x(?=\d)/gim,'$1x ').replace(/(super|gigant)\s?-?(seri|set)[a-ząę]*(\s*(nr\s*)?([a-d]|\d)(?![\p{L}\d]))\s*[-:.]?\s*(?=\S)/giu,'superseria ').replace(/\b(m[oó]j|aktualny|obecny)\s+max\w*\s*[-:]?\s*\d+([.,]\d+)?\s*(kg)?/giu,' ');
   t=t.replace(/(?:\|\s*|\s)(\d{1,2})\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2})(?=\s*($|\n|\s\p{L}|\s\d+[.)]))/gu,(m,a,b,c)=>+a<=10&&+c>=+b?' '+a+' x '+(b===c?b:b+'-'+c)+' ':m);

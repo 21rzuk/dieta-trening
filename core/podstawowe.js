@@ -63,10 +63,10 @@ Brukselka surowa|43|3.4|0.3|8.9|100|szklanka:93
 Brzoskwinie suszone|239|3.6|0.8|61.3|30|szklanka:169
 Brzoskwinie z puszki w soku|44|0.6|0|11.6|100|szklanka:264
 Brzoskwinie z puszki w syropie|72|0.5|0.2|18.4|100|plaster:13;szklanka:235
-Budyń czekoladowy gotowy|142|2.1|4.6|23|100|
-Budyń czekoladowy na mleku 2%|111|3.3|2.1|19.8|100|szklanka:270
-Budyń waniliowy gotowy|130|1.4|3.8|22.6|100|
-Budyń waniliowy na mleku 2%|101|2.9|1.7|18.5|100|szklanka:270
+Budyń czekoladowy gotowy|142|2.1|4.6|23|150|
+Budyń czekoladowy na mleku 2%|111|3.3|2.1|19.8|250|szklanka:270
+Budyń waniliowy gotowy|130|1.4|3.8|22.6|150|
+Budyń waniliowy na mleku 2%|101|2.9|1.7|18.5|250|szklanka:270
 Bulgur suchy|342|12.3|1.3|75.9|60|szklanka:148
 Bulgur ugotowany|83|3.1|0.2|18.6|150|łyżka:8.4;szklanka:192
 Bulion drobiowy (rosół)|6|0.6|0.2|0.4|263|szklanka:263
@@ -113,10 +113,10 @@ Chipsy z pity|457|11.8|15.2|68.3|30|
 Chipsy ziemniaczane solone|532|6.4|34|53.8|30|
 Chleb brązowy z puszki|195|5.2|1.5|43.3|45|kromka:45
 Chleb cynamonowy|253|7|5.3|44.4|28|kromka:28
-Chleb pszenno-razowy|274|10.7|4.5|47.5|29|kromka:29
-Chleb pszenny jasny|238|10.7|2.1|43.9|28|kromka:28
-Chleb razowy pełnoziarnisty|252|12.4|3.5|42.7|32|kromka:32
-Chleb wieloziarnisty|265|13.4|4.2|43.3|26|kromka:26
+Chleb pszenno-razowy|274|10.7|4.5|47.5|35|kromka:35
+Chleb pszenny jasny|238|10.7|2.1|43.9|35|kromka:35
+Chleb razowy pełnoziarnisty|252|12.4|3.5|42.7|40|kromka:40
+Chleb wieloziarnisty|265|13.4|4.2|43.3|40|kromka:40
 Chleb włoski (ciabatta)|259|9.5|2.7|48.1|29|kromka:29
 Chleb z rodzynkami|274|7.9|4.4|52.3|32|kromka:32
 Chleb ziemniaczany|266|12.5|3.1|47.1|32|kromka:32
@@ -217,9 +217,9 @@ Fasola mała biała ugotowana|140|8.2|0.6|26.1|150|szklanka:192
 Fasola mung sucha|347|23.9|1.1|62.6|60|łyżka:13;szklanka:219
 Fasola mung ugotowana|105|7|0.4|19.1|150|szklanka:213
 Fasola pinto ugotowana|143|9|0.7|26.2|150|łyżka:11;szklanka:181
-Fasola w sosie pomidorowym (baked beans)|94|4.8|0.4|21.1|100|szklanka:268
-Fasola z wieprzowiną w sosie pomidorowym|94|5.2|0.9|18.7|100|szklanka:260
-Fasolka po bretońsku domowa|155|5.5|5.2|21.6|100|szklanka:267
+Fasola w sosie pomidorowym (baked beans)|94|4.8|0.4|21.1|200|szklanka:268
+Fasola z wieprzowiną w sosie pomidorowym|94|5.2|0.9|18.7|200|szklanka:260
+Fasolka po bretońsku domowa|155|5.5|5.2|21.6|300|szklanka:267
 Fasolka szparagowa z puszki|21|1.1|0.4|4.2|100|szklanka:143
 Fasolka szparagowa zielona gotowana|35|1.9|0.3|7.9|100|szklanka:132
 Fasolka szparagowa zielona surowa|31|1.8|0.2|7|100|szklanka:106
@@ -243,7 +243,7 @@ Gęś bez skóry surowa|161|22.8|7.1|0|150|
 Gęś ze skórą pieczona|305|25.2|21.9|0|150|
 Gęś ze skórą surowa|371|15.9|33.6|0|150|
 Gin|250|0|0|0.1|47|kieliszek 50 ml:47
-Ginger ale|34|0|0|8.8|52|kieliszek 50 ml:52
+Ginger ale|34|0|0|8.8|250|szklanka:250;puszka:330
 Gluten pszenny|370|75.2|1.9|13.8|10|
 Gorczyca mielona|508|26.1|36.2|28.1|2|łyżka:6.3;łyżeczka:2
 Gouda|356|24.9|27.4|2.2|30|
@@ -684,7 +684,7 @@ Otręby pszenne|216|15.6|4.2|64.5|10|szklanka:61
 Owies|389|16.9|6.9|66.3|50|szklanka:165
 Owoce czarnego bzu|73|0.7|0.5|18.4|100|szklanka:153
 Owoce kandyzowane|322|0.3|0.1|82.7|20|
-Owsianka na wodzie|71|2.5|1.5|12|100|łyżka:15;szklanka:247
+Owsianka na wodzie|71|2.5|1.5|12|300|łyżka:15;szklanka:247
 Ozór wieprzowy duszony|271|24.1|18.6|0|100|
 Ozór wieprzowy surowy|225|16.3|17.2|0|150|
 Ozór wołowy gotowany|284|19.3|22.3|0|150|
@@ -870,7 +870,7 @@ Sałata masłowa|13|1.4|0.2|2.2|50|liść:15;główka:163;szklanka:58
 Sałata rzymska|17|1.2|0.3|3.3|50|liść:6;szklanka:50
 Sałata zielona liściasta|15|1.4|0.1|2.9|50|liść:4.8;główka:360;szklanka:38
 Sałatka z tuńczykiem|187|16|9.3|9.4|150|szklanka:217
-Sałatka ziemniaczana|143|2.7|8.2|11.2|100|szklanka:264
+Sałatka ziemniaczana|143|2.7|8.2|11.2|150|szklanka:264
 Salsa|29|1.5|0.2|6.6|30|łyżka:18;szklanka:275
 Sandacz pieczony|119|24.5|1.6|0|124|filet:124
 Sandacz surowy|93|19.1|1.2|0|159|filet:159
@@ -1189,9 +1189,9 @@ Makaron pełnoziarnisty suchy|szklanka:96
 Ziemniaki|szt.:213;mała szt.:170;duża szt.:369;szklanka:158
 Płatki owsiane|szklanka:86
 Musli|szklanka:129
-Chleb pszenny|kromka:28
-Chleb żytni|kromka:32
-Chleb pełnoziarnisty|kromka:32
+Chleb pszenny|kromka:35
+Chleb żytni|kromka:40
+Chleb pełnoziarnisty|kromka:40
 Bułka kajzerka|szt.:57
 Tortilla pszenna|szt.:48
 Wafle ryżowe|szt.:9
@@ -1207,7 +1207,7 @@ Borówki|szklanka:156
 Maliny|szklanka:130
 Arbuz|cząstka:286;szklanka:163
 Kiwi|szt.:69;szklanka:190
-Awokado|szklanka:158
+Awokado|szt.:140;szklanka:158
 Daktyle suszone|szt.:7.1;szklanka:155
 Pomidor|szt.:123;mała szt.:91;duża szt.:182;plaster:20
 Ogórek|szklanka:110
@@ -1263,7 +1263,7 @@ Kasza gryczana ugotowana|szklanka:178
 Kasza jaglana ugotowana|szklanka:184
 Komosa ryżowa sucha|szklanka:180
 Ryż brązowy suchy|szklanka:195
-Chleb tostowy|kromka:29;szklanka:48
+Chleb tostowy|kromka:25
 Pieczywo chrupkie|szt.:10;szklanka:58
 Mąka pszenna|szklanka:132
 Granola|szklanka:129
@@ -1280,7 +1280,7 @@ Rukola|liść:2;szklanka:21
 Fasola biała z puszki|szklanka:277
 Pomidory z puszki|szt.:111;mała szt.:82;duża szt.:164;łyżka:15
 Oliwki|szt.:2.7
-Ananas|plaster:175;szklanka:174
+Ananas|plaster:84;szklanka:174
 Mango|szt.:336;szklanka:174
 Śliwki|szt.:66;szklanka:174
 Brzoskwinia|szt.:150;mała szt.:130;duża szt.:175;szklanka:163

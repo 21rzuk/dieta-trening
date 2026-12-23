@@ -476,6 +476,7 @@ const NWG={
   // tylko po polsku (POLSKIE w core/nowosci.js)
   paragon(){nwSk('paragon');return'#sheet label.btn'},
   mow(){return nwDk('#v [data-a=mow]')},
+  trmow(){NWG.kciuk();return'#v [data-a=tzMow]'},
   kuchnia(x){return NWG.zdanie(x)},
   zdanie(x){nwDod();const q=$('#q');q.value=x.q;q.dispatchEvent(new Event('input',{bubbles:true}));return'#q'},
   dni(x){return NWG.zdanie(x)},

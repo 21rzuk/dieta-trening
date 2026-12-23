@@ -7,7 +7,7 @@ await c.route(u=>u.hostname!=='localhost',r=>r.abort());const p=await c.newPage(
 await p.locator('[data-a=mow]').tap();await p.clock.runFor(700);
 ok(await p.evaluate(()=>document.activeElement.id==='q'&&document.activeElement.tagName==='TEXTAREA'),'„Powiedz” otwiera pole z kursorem, więc klawiatura z mikrofonem jest od razu');
 ok(await p.locator('.mwh').count()===1,'pierwszy raz mówi, gdzie jest mikrofon');
-const roz=async s=>{await p.fill('#q',s);await p.clock.runFor(500);return p.evaluate(()=>{const b=document.querySelector('[data-a=zdAdd]');return[document.querySelector('#fl').innerText.split('Albo')[0],b?+(b.innerText.match(/(\d+)\s*kcal/i)||[])[1]:0]})};
+const roz=async s=>{await p.fill('#q',s);await p.clock.runFor(900);return p.evaluate(()=>{const b=document.querySelector('[data-a=zdAdd]');return[document.querySelector('#fl').innerText.split('Albo')[0],b?+(b.innerText.match(/(\d+)\s*kcal/i)||[])[1]:0]})};
 for(const[s,jest,brak,od,dod]of[
  ['pizza z salami, papryką i oliwkami, do tego cola',['Pizza: salami, papryka, oliwki','Cola'],['Papryka czerwona','sprawdź'],900,1200],
  ['pizza z sosem pomidorowym, mozzarellą, szynką parmeńską, rukolą i parmezanem',['Pizza: szynka parmeńska, rukola, parmezan'],['pomidor,','Mozzarella'],750,1000],
@@ -16,6 +16,7 @@ for(const[s,jest,brak,od,dod]of[
  ['pizza na cienkim cieście, sos pomidorowy, mozzarella, szynka cotto, pieczarki i rukola',['Pizza: szynka, pieczarki, rukola'],['Panna'],700,950],
  ['pizza hawajska z podwójnym serem',['Pizza hawajska, podwójny ser'],[],850,1100],['pizza quattro formaggi i piwo',['Pizza cztery sery','Piwo'],[],900,1100],
  ['dwa kawałki pizzy z salami i cola',['Pizza salami','Cola'],[],500,800],['pizza z frytkami',['Pizza margherita','Frytki'],[],1000,1250],['pizza, sałatka, piwo',['Pizza margherita','Piwo'],[],900,1400],['pizza z salami i oliwki',['Pizza salami','Oliwki'],[],720,950],
+ ['dwa kawałki pizzy z ośmiu',['Pizza margherita'],[],280,320],['trzy kawałki pizzy z salami z 8 i cola',['Pizza salami','Cola'],[],520,620],
  ['burger z bekonem i serem cheddar i cola',['Burger: bekon, ser','Cola'],['Boczek'],900,1100],['burger z wołowiną, bekonem, cheddarem i karmelizowaną cebulą, frytki i cola',['Burger: bekon, ser','Frytki','Cola'],['Cebula'],1200,1500],
  ['pizza z szynką i pieczarkami, sos czosnkowy',['Pizza z szynką i pieczarkami','Sos czosnkowy'],['czosnek'],740,820],['pizza funghi, ostry sos i cola',['Pizza funghi','Sos ostry','Cola'],['Czosnek'],950,1100],['pizza z sosem czosnkowym, kurczakiem i kukurydzą',['Pizza: kurczak, kukurydza','Sos czosnkowy'],['czosnek'],850,1000],
  ['pizza kebab, sos pomidorowy, ser, mięso kebab, cebula, sos czosnkowy',['Pizza kebab','Sos czosnkowy'],['tortilli','garmażeryjne'],850,1100],['pizza cztery pory roku',['Pizza cztery pory roku'],['Por ','sprawdź'],750,1000],['pizza prosciutto e funghi i cola',['Pizza z szynką i pieczarkami','Cola'],[],750,950],
@@ -26,4 +27,18 @@ for(const[s,jest,brak,od,dod]of[
 await roz('pizza z salami, papryką i oliwkami, do tego cola');await p.locator('[data-a=zdAdd]').tap();await p.clock.runFor(900);
 const it=await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).days['2026-11-18'].items.map(i=>i.name+' '+Math.round(i.g)));ok(it.length===2&&/^Pizza: salami/.test(it[0]),'zapis: '+it.join(' | '));
 await p.locator('[data-a=mow]').first().tap();await p.clock.runFor(700);await p.fill('#q','jajko');await p.keyboard.press('Enter');await p.clock.runFor(300);ok(await p.evaluate(()=>document.activeElement.id!=='q'&&document.querySelector('#q').value==='jajko'),'„Gotowe” na klawiaturze chowa klawiaturę i nie łamie wiersza');
+// stuknięcie obok zamyka arkusz: podyktowane ma czekać, po dodaniu pole jest puste, a po „Cofnij” zdanie wraca do poprawienia
+{const Q=()=>p.evaluate(()=>document.querySelector('#q')?.value),t='na śniadanie dwa jajka, na obiad pizza z salami i cola',mow=async()=>{await p.locator('[data-a=mow]').first().tap();await p.clock.runFor(700)};await p.fill('#q',t);await p.clock.runFor(300);await p.touchscreen.tap(195,20);await p.clock.runFor(900);ok(await Q()===undefined,'stuknięcie obok zamyka arkusz');
+await mow();ok(await Q()===t&&await p.locator('[data-a=zdAdd]').count()===1,'podyktowane czeka po przypadkowym zamknięciu');await p.locator('[data-a=zdAdd]').tap();await p.clock.runFor(900);await mow();ok(await Q()==='','po dodaniu pole jest puste');await p.locator('#sheet [data-a=close]').tap();await p.clock.runFor(900);
+await mow();await p.fill('#q','dwa jajka i kawa');await p.clock.runFor(300);await p.locator('[data-a=zdAdd]').tap();await p.clock.runFor(900);await p.locator('#toast button').tap();await p.clock.runFor(600);await mow();ok(await Q()==='dwa jajka i kawa','po „Cofnij” zdanie czeka do poprawienia');
+await p.touchscreen.tap(195,20);await p.clock.runFor(11*6e4);await mow();ok(await Q()==='','po 10 minutach stare zdanie nie wraca');
+await p.fill('#q','dwa jajka i kawa');await p.clock.runFor(300);await p.locator('#sheet .top [data-a=close]').tap();await p.clock.runFor(900);await mow();ok(await Q()==='','krzyżyk czyści pole, nowe zdanie nie klei się do starego')}
+// dyktowanie wpada słowo po słowie: po drodze lista nie pokazuje tego, czego nikt nie powiedział, a po chwili ciszy bierze całe zdanie
+{const W=()=>p.evaluate(()=>document.querySelector('#fl').innerText.replace(/\s+/g,' ').trim()),po=async(t,ms=150)=>{await p.fill('#q',t);await p.clock.runFor(ms);return W()},zle=[];let t='';
+for(const w of 'dwa jajka i dwa filety z kurczaka oraz cztery bułki'.split(' ')){t=(t+' '+w).trim();const x=await po(t);if(/podwawelsk|nie znam|Nie mam|Zacznij|Ostatnio|sadzone/i.test(x)||/filet|pierś/i.test(x)&&!/filet/.test(t)||/bułk/i.test(x)&&!/bułk/.test(t))zle.push(t+' ▸ '+x.slice(0,80))}
+ok(!zle.length,'słowo po słowie: nic obcego po drodze '+zle.join(' | '));const k=await W();ok(/Jajko/.test(k)&&/kurczak/.test(k)&&/Bułka/.test(k),'na końcu jest całe zdanie');
+ok(await po('dwa',1200)==='','samo „dwa” niczego nie szuka');ok(await po('jogurt')===''&&/Jogurt naturalny/.test(await po('jogurt',900)),'jeden produkt: lista po chwili ciszy');
+const cz=await po('dwa jajka i dwa',1200);ok(/Jajko/.test(cz)&&!/nie znam|sadzone/.test(cz),'urwane „…i dwa” zostawia listę: '+cz.slice(0,60));ok(/200/.test(await po('jajka cztery',1200)),'„jajka cztery” to cztery jajka');
+await po('dwa jajka i');await p.locator('#zdl [data-a=zdIn]').tap();await p.clock.runFor(1200);ok(await p.locator('#zdl [data-a=zdIn][aria-expanded=true]').count()===1,'stuknięta nazwa: zamienniki nie zwijają się po chwili ciszy');
+await po('dwa jajka i dwa');await p.locator('[data-a=zdAdd]').tap();await p.clock.runFor(900);const o=await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).days['2026-11-18'].items.slice(-2).map(i=>i.name+' '+i.g).join());ok(o==='Jajko 50,Jajko 50','„Dodaj” od razu po ostatnim słowie zapisuje to, co widać: '+o)}
 await b.close();ok(!errs.length,'bez błędów strony '+errs.join(' | '));console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

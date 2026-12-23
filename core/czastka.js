@@ -37,5 +37,5 @@ export function czastki(tekst){let t=String(tekst??''),op=[];
       if(!o.co&&!/[a-z]{3}/.test(reszta))continue; // samo „nie dojadłem”: nie ma czego odjąć
       if(o.n)o.k=o.co&&!jest?o.n:1+o.n/2; // „dokładka sałatki” po czymś innym to zwykła porcja sałatki
       wytnij(m,o.co&&!jest&&o.k?nazwa:'');if(o.k!==undefined)op.push({...o,przed});bylo=1;break}if(!bylo)break}
-  return{txt:t.replace(/^[\s,;.]+|[\s,;]+$/g,''),zmien(L){for(const{k,co,przed}of op){const ja=L.filter(x=>!x.brak&&!x.nic&&(co||!x.txt||slowa(x.txt).some(w=>przed.includes(w)))),c=co?ja.filter(x=>ten(x,co)).slice(-1):k>1?ja.filter(x=>!PICIE.test(nz(x.name))):ja.slice(-1);
-    if(!c.length)continue;L=L.flatMap(x=>!c.includes(x)?[x]:!k?[]:[{...x,g:x.g*k<10?Math.round(x.g*k*10)/10:Math.round(x.g*k),n:1,jed:'',...k===1?{}:{cs:k<1?1:2}}])}return L}}}
+  return{txt:t.replace(/^[\s,;.]+|[\s,;]+$/g,''),zmien(L){const{siec,zest}=L;for(const{k,co,przed}of op){const ja=L.filter(x=>!x.brak&&!x.nic&&(co||!x.txt||slowa(x.txt).some(w=>przed.includes(w)))),c=co?ja.filter(x=>ten(x,co)).slice(-1):k>1?ja.filter(x=>!PICIE.test(nz(x.name))):ja.slice(-1);
+    if(!c.length)continue;L=L.flatMap(x=>!c.includes(x)?[x]:!k?[]:[{...x,g:x.g*k<10?Math.round(x.g*k*10)/10:Math.round(x.g*k),n:1,jed:'',...k===1?{}:{cs:k<1?1:2}}])}L.siec=siec;L.zest=zest;return L}}} // sieć i zestaw jadą razem z listą (core/foods.js: nazwySieci)

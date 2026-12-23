@@ -16,7 +16,7 @@ const die = m => { console.error(m); process.exit(1); };
 
 // Paragon, posiłek i plan jednym zdaniem, „Z lodówki”, lista zakupów i stół znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych, i czytnik zdjęć, bo etykiety czyta w każdym języku (core/etykieta.js).
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/czesc.js', 'core/tluszcz.js', 'core/czastka.js', 'core/napoje.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js', 'core/trening-zdanie.js', 'ui/zdanie-trening.js'];
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/czesc.js', 'core/tluszcz.js', 'core/czastka.js', 'core/napoje.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js', 'core/poprawka.js', 'core/mowa.js', 'core/trening-zdanie.js', 'ui/zdanie-trening.js'];
 
 // Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
 // i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
@@ -118,9 +118,9 @@ const LATKI = {
     [/\$\{S\.settings\.kuch!==undefined\?'[^']*':''\}/, ''],
     ["kc=saNotatki(raw)?null:calo(", "kc=calo("],
     // trening powiedziany jednym zdaniem też zna tylko polskie słowa
-    [/import \* as TZ [^\n]*\n/, ''], [/const mowT=[^\n]*\n/, "const mowT=()=>'';\n"], [/let tzW=null[^\n]*\n/, ''],
+    [/import \* as TZ [^\n]*\n/, ''], [/const mowT=[^\n]*\n/, "const mowT=()=>'';\n"], [/let tzW=null[^\n]*\n/, ''], [/  close\(d,el\)[^\n]*\n/, '  close,\n'], [/const obcy=[^\n]*\n/, ''], [/const jedz=[^\n]*\n/, ''], [/  if\(\$\('#sheet\.mow'\)&&TZ[^\n]*\n/, ''],
     [/  \/\* Zrobiony trening mówiony[\s\S]*?  tzP\(d\)[^\n]*\n/, ''], [/  else if\(t\.id==='tzq'\)[^\n]*\n/, ''],
-    ["else if(e.target.id==='tzq'){e.preventDefault();e.target.blur()}", ''],
+    ["else if(e.target.id==='tzq'||e.target.dataset.tz){e.preventDefault();e.target.blur()}", ''],
     // stół zna polskie święta i polskie potrawy
     [/import \{STOLY,[^\n]*\n/, ''],
     [/  const zs=!\(swieto\(cur\)[^\n]*\n  if\(zs\)[^\n]*\n  const trwa=zkTrwa\(\)[^\n]*\n  if\(trwa&&!gotowe\)[^\n]*\n/, ''],
@@ -138,8 +138,10 @@ const LATKI = {
     [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
-    [/import \{zMenu\}[^\n]*\n/, ''], [/const mowB=[^\n]*\n/, "const mowB=()=>'';\n"], [/  \/\* Mówienie: [\s\S]*?pisz\(t\)\},\n/, ''],
-    [/const zSieci2=[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'',porK=raw=>samoK(raw);\n"],
+    [/import \{zMenu\}[^\n]*\n/, ''], [/import \{mowa,powtorki\}[^\n]*\n/, ''], [/import \{poprawkaZ\}[^\n]*\n/, ''], [/  popZap\(\)[\s\S]*?(?=  zdAdd\(\))/, ''], [/const mowB=[^\n]*\n/, "const mowB=()=>'';\n"], ["if(t.rows)Object.assign(mowP,{t:t.value,at:Date.now(),n:ileW()});", ''], [/  \/\* Mówienie: [\s\S]*?pisz\(t\)\},\n/, ''],
+    [/const zSieci2=[\s\S]*?(?=function flist\(trwa\))/, "const zdBox=()=>'',popZ=()=>'',zdTyt=()=>0,porK=raw=>samoK(raw);\n"],
+    [/function flist\(trwa\)[^\n]*\n[^\n]*\n/, 'function flist(){\n'], [/  if\(mow&&!txt\)[^\n]*\n/, ''], ['raw=kalorie(txt)', "raw=kalorie(($('#q')?.value||'').trim())"], [/  if\(trwa&&\([^\n]*\n/, ''], ['if(z){mowL=txt;', 'if(z){'], ['cand=[];mowL=txt;', 'cand=[];'], // czekanie na koniec mówienia
+    ['mowZ?mowTrwa():', ''], ['t.rows?mowTrwa():', ''], [/if\(mowZ\)\{if\(bezU[^{}]*mowZ=0\}/, ''],
     [/\/\* -+ paragon: [\s\S]*?(?=\/\* -+ własny produkt ze zdjęcia etykiety)/, 'const par=null;\n'],
     ["if(parItem&&!edit)return parPick(f);", ""],
     [/    lsSet\('fit\.skan',k\);loadDB\(\);[\s\S]*?(?=  parFoto\(\))/, '    A.scan()},\n'],

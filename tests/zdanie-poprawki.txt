@@ -757,11 +757,11 @@ herbata i jajko, herbata była gorąca z cytryną|^herbata czarna 250 250; ^cytr
 czekolada i banan, czekolada była gorzka|^czekolada gorzka 70. 30 30; ^banan 120 120
 twaróg i chleb, twaróg był chudy|^twarog chudy 125 125; ^chleb pszenny 35 35
 zupa i chleb, zupa była pomidorowa z ryżem|^zupa pomidorowa z ryz 350 350; ^chleb pszenny 35 35
-pierogi i kefir, pierogi były ruskie z cebulką|^pierogi ruskie 250 250; ^cebula smazona 50 50; ^kefir 250 250
+pierogi i kefir, pierogi były ruskie z cebulką|^pierogi ruskie 300 300; ^cebula smazona 50 50; ^kefir 250 250
 kurczak z ryżem, kurczak nie był duży|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
 kurczak z ryżem, kurczak nie był duży, a ryż był suchy|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
 kurczak z ryżem, kurczak nie był smażony, tylko pieczony|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
-pierogi i kefir, pierogi nie były ruskie, tylko z mięsem|^pierogi z miesem 250 250; ^kefir 250 250
+pierogi i kefir, pierogi nie były ruskie, tylko z mięsem|^pierogi z miesem 300 300; ^kefir 250 250
 schabowy z ziemniakami, ziemniaki nie były z masłem|^kotlet schabowy panie 150 150; ^ziemniaki 250 250
 rosół, w rosole był makaron|^rosol z makaronem 400 400
 zupa pomidorowa, w zupie był ryż|^zupa pomidorowa z ryz 350 350
@@ -780,7 +780,7 @@ ryż z warzywami, ryżu było więcej niż warzyw|^ryz z warzywami i jaj 300 300
 # dyktowanie nie wstawia przecinków: opis kończy się tam, gdzie zaczyna się następna rzecz; „w kanapce był ser” i „na niej szynka” to dodatki tej samej kanapki
 kurczak z ryżem kurczak był suchy zielona herbata|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200; ^herbata zielona 259 259
 kurczak z ryżem kurczak był suchy schabowy i surówka|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200; ^kotlet schabowy panier 150 150; ^surowka z kapusty .col 150 150
-pierogi ruskie pierogi były suche duża kawa|^pierogi ruskie 250 250; ^kawa czarna 325 325
+pierogi ruskie pierogi były suche duża kawa|^pierogi ruskie 300 300; ^kawa czarna 325 325
 makaron z sosem sos był za słony do tego cola|^makaron z sosem pomido 350 350; ^cola 330 330
 jogurt i jabłko jogurt był trochę kwaśny kawa z mlekiem|^jogurt naturalny 150 150; ^jablko 180 180; ^kawa z mlekiem 250 250
 jajecznica i chleb chleb był twardy jak kamień plus woda|^jajecznica na masle 150 150; ^chleb pszenny 35 35; ^woda 250 250
@@ -807,7 +807,7 @@ ryba to był dorsz z frytkami|^dorsz 150 150; ^frytki pieczone 150 150
 ryba to był smażony dorsz|^ryba smazona w panierc 150 150
 była gorąca herbata i chleb|^herbata czarna 250 250; ^chleb pszenny 35 35
 na obiad był schabowy z ziemniakami i był suchy|^kotlet schabowy panier 150 150; ^ziemniaki 250 250
-były ruskie z cebulką i były pyszne|^pierogi ruskie 250 250; ^cebula 60 60
+były ruskie z cebulką i były pyszne|^pierogi ruskie 300 300; ^cebula 60 60
 obiad był pyszny schabowy z ziemniakami|^kotlet schabowy panier 150 150; ^ziemniaki 250 250
 rosół w rosole był makaron|^rosol z makaronem 400 400
 kawa i ciastko, w kawie było mleko|^kawa z mlekiem 250 250; ^ciastka maslane 20 20
@@ -834,7 +834,7 @@ kurczak z ryżem kurczaka było 200 g ryżu 150 g|^piers z kurczaka surow 200 20
 kurczak była też surówka i kawa|^piers z kurczaka piecz 150 150; ^surowka z kapusty .col 150 150; ^kawa czarna 250 250
 kurczak była duża kawa|^piers z kurczaka piecz 150 150; ^kawa czarna 325 325
 kawa była duża i banan|^kawa czarna 325 325; ^banan 120 120
-sałatka grecka w sałatce była feta|^salatka grecka 250 250; ^feta 30 30
+sałatka grecka w sałatce była feta|^salatka grecka 350 350; ^feta 30 30
 wszystko było pyszne, pizza i cola|^pizza margherita 300 300; ^cola 330 330
 pizza i cola, wszystko było pyszne|^pizza margherita 300 300; ^cola 330 330
 kolacja była późna, kanapka z serem|^chleb pszenny 35 35; ^ser zolty gouda 30 30

@@ -89,10 +89,32 @@ kasza z gulaszem i ogórek nie dałem rady skończyć|kasza=113;gulasz=225;ogore
 kurczak z ryżem ryż zjadłem cały a kurczaka połowę|piers=75;ryz=200
 gulasz z kaszą kaszy zostawiłem połowę a gulasz zjadłem cały|gulasz=300;kasza=75
 ryba z frytkami i surówką ryby nie dokończyłem bo była sucha|dorsz=113;frytki=150;surowka=150
-kebab nie zjadłem do końca zostało trochę mięsa|kebab=285
+kebab nie zjadłem do końca zostało trochę mięsa|kebab=380
 pizza zostały dwa kawałki|pizza=360
 pizza, dwa kawałki zostawiłem|pizza=360
 dwie kiełbaski z chlebem jedną oddałem psu|kielbasa=120;chleb=35
 makaron carbonara zostawiłem jakieś jedną trzecią|makaron carbonara=233
 fasolka po bretońsku zostawiłem może ze trzy łyżki|fasolka=270
 omlet pół omleta zostawiłem|omlet=60
+# druga próba testera, 32 nowe zdania bez przecinków: za pierwszym razem dobrze 17, tu te, które były źle, i sąsiednie
+jajecznica z trzech jajek i dwie kromki chleba drugiej kromki nie ruszyłem|jajecznica=165;chleb=35
+dwa kotlety mielone z ziemniakami drugiego kotleta już nie wcisnąłem|kotlet=120;ziemniaki=250
+dwie kromki chleba, jednej nie zjadłem|chleb=35
+dwa kotlety mielone trzeciego nie zjadłem|kotlet=240
+dwa kotlety mielone i puree puree nie skończyłem|kotlet=240;puree=150
+spaghetti bolognese nie dałem rady zjeść wszystkiego została jedna czwarta|spaghetti=263
+nie dojadłem spaghetti została jedna trzecia|spaghetti=233
+schabowy z ziemniakami nie dojadłem ziemniaków została jedna trzecia|kotlet=150;ziemniaki=167
+zjadłem kebaba ale nie całego jakąś jedną trzecią wyrzuciłem|kebab=267
+sałatka grecka i kromka chleba chleba nie tknąłem|salatka=350;-chleb
+duża pizza margherita oprócz dwóch kawałków|pizza=468
+pizza poza jednym kawałkiem|pizza=420
+pizza, ale nie cała, tylko dwa kawałki|pizza=200
+zjadłem połowę obiadu schabowy ziemniaki i mizeria|kotlet=75;ziemniaki=125;mizeria=75
+schabowy ziemniaki i mizeria wszystko po połowie|kotlet=75;ziemniaki=125;mizeria=75
+kawa latte i drożdżówka drożdżówkę zjadłem do połowy|kawa=250;drozdzowka=45
+drożdżówka zjedzona do połowy|drozdzowka=45
+zjadłem wszystko oprócz ziemniaków był schabowy ziemniaki i kapusta|kotlet=150;kapusta=150;-ziemniaki
+zamówiliśmy dużą pizzę na dwóch zjadłem trzy kawałki|pizza=300
+lody trzy gałki jedna mi spadła|lody=100
+leczo najpierw pół miski a potem drugie pół|leczo=300

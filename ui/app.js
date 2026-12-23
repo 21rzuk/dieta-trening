@@ -22,6 +22,7 @@ import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,
 import {zMenu} from '../core/pizza.js?v=1.44.0';
 import {bezNazwy,garnek,notatki,potoczne,saNotatki,surowe} from '../core/kuchnia.js?v=1.44.0';
 import {oczysc,rozdaj,zJaj} from '../core/czesc.js?v=1.44.0';
+import {miaraZ,uczMiary} from '../core/moje-miary.js?v=1.44.0';
 import {planZ} from '../core/plan-zdanie.js?v=1.44.0';
 import {ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj} from '../core/historia.js?v=1.44.0';
 import {label,setTxt} from '../core/plyty.js?v=1.44.0';
@@ -146,7 +147,7 @@ function head(){const d=cur===today();return`<div class="band di"><div class="ba
 const gf=g=>String(g<10?r1(g):r(g)).replace('.',','),gst=g=>g<=20?1:g<=60?5:10, // krok gramów: orzechy i oliwa drobniej, mięso i ryż po 10
   gsl=g=>[100,50,25,10,5,2,1].find(x=>x<=g/4)||1; // na liście dnia grubiej: najwyżej ćwierć porcji, zawsze okrągło. Ze 180 na 275 g to 4 skoki zamiast 10, a dokładne gramy są pod stuknięciem
 const itm=id=>day(cur).items.find(i=>i.id===id);
-function setG(i,g){const o={...i},k=cur;for(const x of['kcal','p','f','c'])i[x]=(o[x]||0)*g/o.g;i.g=g;put('days',k);render();return()=>{Object.assign(i,o);put('days',k);render()}}
+function setG(i,g,m=1){const o={...i},k=cur;if(i.mj)i.mj=[i.mj[0],i.mj[1]*m];for(const x of['kcal','p','f','c'])i[x]=(o[x]||0)*g/o.g;i.g=g;put('days',k);render();return()=>{Object.assign(i,o);put('days',k);render()}}
 /* Wpis z samych kalorii, bez gramów („700 kcal” z menu albo „Coś innego” na karcie): na liście palec zmienia kalorie, makro idzie za nimi. */
 function setK(i,v){const g=grpOf(i),o=g.map(x=>({...x})),k=cur,m=v/i.kcal;for(const x of g)for(const q of['kcal','p','f','c'])x[q]=(x[q]||0)*m;put('days',k);render();return()=>{g.forEach((x,j)=>Object.assign(x,o[j]));put('days',k);render()}}
 /* „pizza 700 kcal”: makro z pizzy, którą znamy (najpierw własne i jedzone, potem lista podstawowa), przeliczone na tyle kalorii. Dania, którego nie znamy, nie zgadujemy ze zwykłego posiłku:
@@ -167,7 +168,7 @@ function delI(it){const d=day(cur,1),g=grpOf(it),pos=g.map(i=>d.items.indexOf(i)
 function x2(i){const d=day(cur,1),g=grpOf(i),n=g.length,nm=short(i.name); // dwa razy tyle: gramy, przy kilku sztukach sztuki, a przy wpisie bez gramów same kalorie i makro
   if(n>1){if(2*n>50)return toast('Najwięcej 50 sztuk');const c=g.map(x=>({...x,id:uid()}));d.items.splice(d.items.indexOf(g[n-1])+1,0,...c);put('days',d.id);render();
     return toast(`${nm}: ${n} → ${2*n} szt.`,()=>{d.items=d.items.filter(x=>!c.includes(x));put('days',d.id);render()})}
-  if(i.g>0){if(2*i.g>LIM.g)return toast(`Najwięcej ${LIM.g} g`);const a=gf(i.g),u=setG(i,2*i.g);return toast(`${nm}: ${a} → ${gf(i.g)} g`,u)}
+  if(i.g>0){if(2*i.g>LIM.g)return toast(`Najwięcej ${LIM.g} g`);const a=gf(i.g),u=setG(i,2*i.g,2);return toast(`${nm}: ${a} → ${gf(i.g)} g`,u)}
   const o={...i};for(const x of['kcal','p','f','c'])i[x]=2*(o[x]||0);put('days',d.id);render();toast(`${nm}: ${r(o.kcal)} → ${r(i.kcal)} kcal`,()=>{Object.assign(i,o);put('days',d.id);render()})}
 /* Pulpit Diety (grudzień 2026): na dole stoi jedna rzecz do zrobienia teraz, a pod nią wybór: waga i cztery posiłki, zawsze w tej samej kolejności i pod swoimi nazwami.
    Przed nimi najwyżej jedna rzecz ponadto (kolejka: dodatek). Nowa funkcja nie dostaje własnego miejsca na ekranie, tylko staje w tej kolejce. Budżetu pilnuje tests/budzet.js. */
@@ -590,7 +591,9 @@ function loadDB(){
 
 /* ---------- dodawanie jedzenia ---------- */
 let cand=[],oncand=[],addMeal=0,pick=null,newCode='';let adl=[],KA=null,zd=null; // adl: id pozycji dodanych w tym otwarciu arkusza; KA: produkty dla zdania; zd: rozpoznany posiłek
-const kandZ=()=>{const rc=recents(addMeal,i=>i.gar);return kandydaci([...rc,...kupLista(addMeal),...favList(rc),...Object.values(S.foods),...BASE],unitsOf)};
+const kandZ=()=>{const rc=recents(addMeal,i=>i.gar);return kandydaci([...rc,...kupLista(addMeal),...favList(rc),...Object.values(S.foods),...BASE],unitsOf,S.settings.mm)};
+// ilość poprawiona palcem zostaje na następny raz; zwraca cofnięcie
+const uczM=L=>{const a=S.settings.mm,b=L.reduce((m,x)=>uczMiary(m,...x),a);if(b===a)return()=>{};S.settings.mm=b;put('settings','main');KA=null;return()=>{if(a)S.settings.mm=a;else delete S.settings.mm;put('settings','main');KA=null}};
 function setFav(f,on,g){const id=favId(f.name);
   S.favs[id]=on?{name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g:Math.max(1,r(g||f.g||100)),...(f.code?{code:f.code}:{})}:{...(S.favs[id]||{}),name:f.name,off:1};put('favs',id)}
 let swapAlts=[],swapItem=null,parItem=null; // parItem: linia paragonu, dla której szukam produktu ręcznie
@@ -1179,11 +1182,11 @@ const A={
   kcInna(d,el){el.parentNode.innerHTML='<input id="kin" inputmode="numeric" autocomplete="off" aria-label="Kalorie" placeholder="kcal"><button data-a="kcDod">Dodaj</button>';pisz($('#kin'));gone()}, // dokładna liczba z menu, w miejscu trzech przybliżonych
   zdDel(d){zd.splice(+d.j,1);gone();if(zd.some(x=>!x.brak))$('#zdl').innerHTML=zdHtml();else{$('#q').value='';flist()}},
   zdNa(d){const g=zd.gar[d.q],n=+d.n,z=g.z;if(n>1)lsSet('fit.osob',n);const o=zd;let L=o.filter(x=>x.q==d.q),i=0;if(n>1&&!g.o){L=zGarnka(L,g.t);g.o=true}L=rozdaj(L,n,{...g,z});Object.assign(g,{na:n,z:g.moje/n});o.forEach((x,j)=>{if(x.q==d.q)o[j]=L[i++]});$('#zdl').innerHTML=zdHtml()},
-  zdAlt(d){const x=zd[+d.j],a=x&&x.alt[+d.i];if(!a)return;const{name,g,n,kcal,p,f,c}=x;Object.assign(x,{byl:[{name,g,n,kcal,p,f,c},...(x.byl||[]).filter(b=>b.name!==a.name)],name:a.name,g:zd.gar&&x.il?x.g:a.g||x.g,n:a.g?a.n||n:n,kcal:a.kcal,p:a.p,f:a.f,c:a.c,sure:true,inn:0});$('#zdl').innerHTML=zdHtml()},
+  zdAlt(d){const x=zd[+d.j],a=x&&x.alt[+d.i];if(!a)return;const{name,g,n,kcal,p,f,c}=x;Object.assign(x,{byl:[{name,g,n,kcal,p,f,c},...(x.byl||[]).filter(b=>b.name!==a.name)],name:a.name,g:zd.gar&&x.il?x.g:a.g||x.g,n:a.g?a.n||n:n,kcal:a.kcal,p:a.p,f:a.f,c:a.c,sure:true,inn:0,gp:0});$('#zdl').innerHTML=zdHtml()},
   zdIn(d){const x=zd[+d.j];if(!x)return;x.inn=x.sure&&x.inn?0:1;if(x.inn)x.alt=zdInne(x);if(x.inn&&!x.alt.length){x.inn=0;return toast('Nie znam nic podobnego. Usuń i powiedz inaczej')}$('#zdl').innerHTML=zdHtml()}, // stuknięta nazwa: czym zamienić, jak na liście dnia
   zdKc(d){const x=zd[+d.j],m=x.meal??addMeal,k=samoK(x.txt+' '+d.v+' kcal',m);if(!k)return;zd[+d.j]={...k,meal:m,k:x.k,g:100,sure:true};$('#zdl').innerHTML=zdHtml()}, // nieznana rzecz w zdaniu: jedno stuknięcie w kalorie zamiast osobnego szukania
-  zdAdd(){if($('#sheet.mow'))lsSet('fit.mow',String((+lsGet('fit.mow')||0)+1));const L=zd.filter(x=>!x.brak),za=L.find(x=>!(x.g>0&&x.g<=LIM.g));if(za)return toast(`Popraw liczbę: ${short(za.name)} od 0 do ${LIM.g}\u00a0g`);const o=[],dni=new Set;for(const x of L){const k=x.k||cur,dd=day(k,1),n=x.n>1&&x.n%1===0&&!x.ch?x.n:1,g=x.g/n;for(let j=0;j<n;j++){const i={id:uid(),meal:x.meal??addMeal,name:x.name,...x.kc?{}:{g},...x.gr||x.cz<1?{gar:1}:{},kcal:x.kcal*g/100,p:x.p*g/100,f:x.f*g/100,c:x.c*g/100};o.push(i);dd.items.push(i)}dni.add(k)}
-    for(const k of dni)put('days',k);const[k1]=dni,ts0=S.settings.kuch,ts=zd.ts;if(ts){S.settings.kuch=ts;put('settings','main')}zd=null;close();render();toast((dni.size<2&&k1!==cur?dzienN(k1)[0].toUpperCase()+dzienN(k1).slice(1)+': dodano ':'Dodano: ')+pl(L.length,'produkt','produkty','produktów'),()=>{for(const k of dni){const dd=day(k,1);dd.items=dd.items.filter(i=>!o.includes(i));put('days',k)}if(ts){S.settings.kuch=ts0||'';put('settings','main')}render()})},
+  zdAdd(){if($('#sheet.mow'))lsSet('fit.mow',String((+lsGet('fit.mow')||0)+1));const L=zd.filter(x=>!x.brak),za=L.find(x=>!(x.g>0&&x.g<=LIM.g));if(za)return toast(`Popraw liczbę: ${short(za.name)} od 0 do ${LIM.g}\u00a0g`);const o=[],dni=new Set,um=uczM(L.filter(x=>x.gp).map(x=>[x.name,miaraZ(x),x.gp,x.g]));for(const x of L){const k=x.k||cur,dd=day(k,1),n=x.n>1&&x.n%1===0&&!x.ch?x.n:1,g=x.g/n,mj=miaraZ(x);for(let j=0;j<n;j++){const i={id:uid(),meal:x.meal??addMeal,name:x.name,...x.kc?{}:{g},...x.gr||x.cz<1?{gar:1}:{},...mj?{mj:[mj[0],mj[1]/n]}:{},kcal:x.kcal*g/100,p:x.p*g/100,f:x.f*g/100,c:x.c*g/100};o.push(i);dd.items.push(i)}dni.add(k)}
+    for(const k of dni)put('days',k);const[k1]=dni,ts0=S.settings.kuch,ts=zd.ts;if(ts){S.settings.kuch=ts;put('settings','main')}zd=null;close();render();toast((dni.size<2&&k1!==cur?dzienN(k1)[0].toUpperCase()+dzienN(k1).slice(1)+': dodano ':'Dodano: ')+pl(L.length,'produkt','produkty','produktów'),()=>{for(const k of dni){const dd=day(k,1);dd.items=dd.items.filter(i=>!o.includes(i));put('days',k)}um();if(ts){S.settings.kuch=ts0||'';put('settings','main')}render()})},
   async kuchW(){let t='';try{t=await navigator.clipboard.readText()}catch(e){return toast('Telefon nie dał wkleić')}if(!saNotatki(t))return toast('Nie ma czego wkleić. Powiedz coś do skrótu Szlif');const q=$('#q');if(!q)return;q.value=t;flist()},
   fav(d,el){const f=pick&&pick.f;if(!f)return;gone();const on=!isFav(f.name),id=favId(f.name);
     if(on&&pick.ulu){S.favs[id]=pick.ulu;put('favs',id)}else{pick.ulu=on?null:S.favs[id];setFav(f,on,num(($('#g')||{}).value)||f.g||100)}
@@ -1192,7 +1195,7 @@ const A={
   pmul(d){$('#g').value=gf(pick.por*d.x);drg();pv()},
   kesD(){kesD()},kesT(){kesT()},kesZ(){lsSet('fit.kesDzw',lsGet('fit.kesDzw')==='0'?'1':'0');kesZ()},
   savePortion(){const s=scaled(),n=pick.n||1;if(wrong([[$('#g'),'gramy',LIM.g]]))return;if(s.g<=0)return toast('Podaj ilość w gramach');
-    if(pick.edit){const d=day(cur,1),g=grpOf(pick.edit);g.forEach(i=>Object.assign(i,s)); // ta sama porcja dla wszystkich sztuk
+    if(pick.edit){const d=day(cur,1),g=grpOf(pick.edit);if(n===g.length)uczM([[g[0].name,g[0].mj,g[0].g,s.g]]);g.forEach(i=>Object.assign(i,s)); // ta sama porcja dla wszystkich sztuk
       for(let j=g.length;j<n;j++)d.items.push({...g[0],id:uid()});
       if(n<g.length){const rm=g.slice(n);d.items=d.items.filter(i=>!rm.includes(i))}
       put('days',cur)}
@@ -1660,9 +1663,9 @@ const zkX=el=>S.lista[el.dataset.id];
 kesInit();
 pasInit({
   g:{u:'g',min:1,max:2000,st:gsl,val:el=>(itm(el.dataset.id)||{}).g,name:el=>short(itm(el.dataset.id).name),side:(el,v)=>{const i=itm(el.dataset.id);return r((i.kcal||0)*v/i.g)+' kcal'},live(el,v){const i=itm(el.dataset.id),b=el.parentNode.querySelector('.kc');if(b&&i)b.textContent=r((i.kcal||0)*v/i.g);if(i)flPod(el,v,(i.kcal||0)*v/i.g)},
-    save(el,v){pasZn();const i=itm(el.dataset.id),u=setG(i,v),s=inSh(el);toast(short(i.name)+': '+gf(v)+' g',()=>{u();if(s&&el.isConnected){el.querySelector('b').textContent=gf(i.g);const b=el.parentNode.querySelector('.kc');if(b)b.textContent=r(i.kcal);flPod(el,i.g,i.kcal)}})},
+    save(el,v){pasZn();const i=itm(el.dataset.id),um=uczM([[i.name,i.mj,i.g,v]]),u=setG(i,v),s=inSh(el);toast(short(i.name)+': '+gf(v)+' g',()=>{u();um();if(s&&el.isConnected){el.querySelector('b').textContent=gf(i.g);const b=el.parentNode.querySelector('.kc');if(b)b.textContent=r(i.kcal);flPod(el,i.g,i.kcal)}})},
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id});const g=$('#g');if(g)pisz(g,1);gone(x,y)}}, // od razu klawiatura; ten dotyk nie przechodzi przez click, stąd gone
-  zd:{u:'g',min:1,max:2000,st:gsl,val:el=>zd[+el.dataset.j].g,name:el=>short(zd[+el.dataset.j].name),side:(el,v)=>r(zd[+el.dataset.j].kcal*v/100)+' kcal',live(el,v){el.parentNode.querySelector('.kc').textContent=r(zd[+el.dataset.j].kcal*v/100)},save(el,v){const x=zd[+el.dataset.j];if(x.g0)x.g0*=v/x.g;Object.assign(x,{g:v,ch:1});$('#zdl').innerHTML=zdHtml()}},
+  zd:{u:'g',min:1,max:2000,st:gsl,val:el=>zd[+el.dataset.j].g,name:el=>short(zd[+el.dataset.j].name),side:(el,v)=>r(zd[+el.dataset.j].kcal*v/100)+' kcal',live(el,v){el.parentNode.querySelector('.kc').textContent=r(zd[+el.dataset.j].kcal*v/100)},save(el,v){const x=zd[+el.dataset.j];if(x.g0)x.g0*=v/x.g;Object.assign(x,{gp:x.gp||x.g,g:v,ch:1});$('#zdl').innerHTML=zdHtml()}},
   kk:{u:'kcal',min:10,max:5000,st:()=>50,val:el=>r((itm(el.dataset.id)||{}).kcal),name:el=>short(itm(el.dataset.id).name),side:()=>'',save(el,v){const i=itm(el.dataset.id),u=setK(i,v),s=inSh(el);toast(short(i.name)+': '+r(v)+' kcal',()=>{u();if(s&&el.isConnected)el.querySelector('b').textContent=r(i.kcal)})},
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id});const g=$('#kk');if(g)pisz(g,1);gone(x,y)}},
   wt:{u:'kg',min:20,max:400,st:()=>.1,val:()=>lastW(),name:()=>'Waga dziś',side:(el,v)=>wDif(v),save(el,v){saveWt(v)},tap(el,x,y){if(fresh(el))return;A.wagaA();const w=$('#wt');if(w)w.focus();gone(x,y)}},

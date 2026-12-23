@@ -109,7 +109,7 @@ const LATKI = {
     [/import \{STOLY,[^\n]*\n/, ''],
     [/  const zs=!\(swieto\(cur\)[^\n]*\n  if\(zs\)[^\n]*\n  if\(zkTrwa\(\)\)[^\n]*\n/, ''],
     ["return(gotowe||new Date().getHours()>=14||dkS==='zak')&&zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a=\"zak\"','Ułóż listę zakupów')}:null}", "return null}"],
-    ["  h+=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());\n", ''],
+    ["  const pod=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());h+=pod; // dzisiejsze święto albo karta po skoku wagi\n", "  const pod='';\n"],
     ["stolSzuk(raw)+", ''],
     [",sw=swieto(cur),bez=zone==='nad'&&sw; // bez: w święto bez „ponad cel”, sama liczba", ";"],
     [/:bez\?`<b class="ok[^\n]*?kcal<\/span>`(?=:zone==='w')/, ''],

@@ -1,6 +1,8 @@
 // Udawany telefon: otwiera aplikację z danymi wymyślonej osoby i zegarem, który stoi (zegar.js). Strony są używane ponownie, każda zaczyna od czystej pamięci.
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const fs=require('fs'),path=require('path'),http=require('http'),{pathToFileURL}=require('url'),zegar=require('./zegar'),strona=require('./strona'),iphone=require('./iphone'),{iso}=require('./osoby');
+// Aplikacja otwarta z ikony sięga pod zegar i wyspę na górze i pod kreskę na dole [px]. Chrome tych wcięć nie ma, więc ekran jest w nim wyższy, niż na telefonie
+const WCIECIA=(w,h)=>h>=850?[59,34]:h>=844?[47,34]:h>=800?[50,34]:[20,0];
 const spij=ms=>new Promise(r=>setTimeout(r,ms)),TYP={html:'text/html',js:'text/javascript',mjs:'text/javascript',json:'application/json',css:'text/css',txt:'text/plain',svg:'image/svg+xml',woff2:'font/woff2',wasm:'application/wasm',png:'image/png',jpg:'image/jpeg',webmanifest:'application/manifest+json'};
 // własny serwer z plikami trzymanymi w pamięci: nie trzeba nic uruchamiać, a wersję wybiera się folderem
 const serwer=folder=>new Promise(ok=>{const pam=new Map(),s=http.createServer((q,o)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(folder,path.normalize(u));let b=pam.get(f);
@@ -35,8 +37,11 @@ module.exports=async function telefon({url,folder,start='',tekst=0}){ // start: 
     const p=await ctx.newPage();p.o=o;p.bledy=[];p.wToku=new Set();p.on('request',r=>{if(r.isNavigationRequest()&&r.frame()===p.mainFrame())p.wToku.clear();p.wToku.add(r)});for(const z of['requestfinished','requestfailed'])p.on(z,r=>p.wToku.delete(r)); // przerwane przeładowaniem nie zawsze dostają swój koniec
     p.on('pageerror',e=>p.bledy.push(e.message.split('\n')[0]));p.on('console',m=>{if(m.type()==='error'&&!/ERR_|favicon|Failed to load resource|^INFO:/.test(m.text()))p.bledy.push(m.text().split('\n')[0])});
     p.on('dialog',d=>d.dismiss());p.on('filechooser',()=>p.plikow++);ctx.on('page',x=>{if(x!==p)x.close().catch(()=>{})});return p}
+  // wcięcia ustawia się po każdym wczytaniu strony i po każdej zmianie rozmiaru; w Safari ekran kończy się na paskach przeglądarki
+  T.wciecia=async p=>{const v=p.viewportSize(),[g,d]=p.o.safari?[0,0]:WCIECIA(v.width,v.height);p.cdp=p.cdp||await p.context().newCDPSession(p);await p.cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{top:g,topMax:g,bottom:d,bottomMax:d}});await p.evaluate(g=>{if(window.__T)__T.zegar=g},g).catch(()=>{})};
+  T.rozmiar=async(p,width,height)=>{await p.setViewportSize({width,height});await T.wciecia(p)};
   // czeka, aż aplikacja stanie na ekranie, a sieć ucichnie
-  T.jest=async p=>{for(let n=0,i=0;i<1500;i++){if(!p.wToku.size&&await p.evaluate(()=>!!window.__T&&__T.jest()).catch(()=>false)){if(++n>1)break}else n=0;await spij(5)}await T.krok(p,60)};
+  T.jest=async p=>{await T.wciecia(p);for(let n=0,i=0;i<1500;i++){if(!p.wToku.size&&await p.evaluate(()=>!!window.__T&&__T.jest()).catch(()=>false)){if(++n>1)break}else n=0;await spij(5)}await T.krok(p,60)};
   T.otworz=async o=>{const L=wolne.get(o)||[];let p=L.pop();if(p){await p.goto(URL0+'pusta-strona');await p.evaluate(()=>new Promise((ok,zle)=>{localStorage.clear();sessionStorage.clear();const q=indexedDB.deleteDatabase('fit');q.onsuccess=ok;q.onerror=zle})); // najpierw wychodzimy z aplikacji: zamykana dopisuje jeszcze swój stan
       const v=p.viewportSize();if(v.width!==o.ekran[0]||v.height!==o.ekran[1])await p.setViewportSize({width:o.ekran[0],height:o.ekran[1]})}else p=await nowy(o);
     T.otwarc++;p.wToku.clear();p.plikow=0;p.bledy.length=0;await p.goto(URL0+(o.sciezka||''));await T.jest(p);return p};

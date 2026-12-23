@@ -59,6 +59,7 @@ async function klikaj(o,nr){
     if(wArk>14)L=L.filter(x=>x.a==='close');if(!L.length)return tel.odNowa(p);
     const waga=x=>1/(1+(lA[x.a||x.id||x.sig]||0))**1.4/(1+(lK[x.sig+x.txt]||0));let s=los()*L.reduce((a,x)=>a+waga(x),0);const c=L.find(x=>(s-=waga(x))<=0)||L[L.length-1],kto=c.a||c.id||c.sig;
     lA[kto]=(lA[kto]||0)+1;if(c.a)losowe.add(c.a);lK[c.sig+c.txt]=(lK[c.sig+c.txt]||0)+1;akcje++;
+    if(/^(INPUT|TEXTAREA)$/.test(c.tag)&&await p.evaluate(()=>__Z.jedzie()))await tel.krok(p,120); // do pola nikt nie sięga w jednej dziesiątej sekundy po „Zapisz”, gdy ekran sam jedzie do złej liczby
     let cel=await p.evaluate(i=>__T.cel(i),c.i);if(!cel)return;if(cel.zaslania==='klawiatura'){await gotowe(p);cel=await p.evaluate(()=>__T.cel());if(!cel)return;kroki.push('schowaj klawiaturę')}if(/^komunikat/.test(cel.zaslania)){await tel.krok(p,6500);cel=await p.evaluate(()=>__T.cel());if(!cel)return}
     const przed=await p.evaluate(()=>[__T.odcisk(),__T.toast()]),stan0=sens(await tel.czytaj(p)),opis=`${ekran}: ${c.sig}${c.txt?' „'+c.txt.slice(0,30)+'”':''}`;
     if(cel.zaslania){kroki.push(opis);return zglos(p,o,'zasloniete',ekran,c.sig,`„${c.txt}”: na wierzchu jest ${cel.zaslania}`,kroki)}

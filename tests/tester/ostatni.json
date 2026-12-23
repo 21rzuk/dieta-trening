@@ -1,8 +1,8 @@
 {
- "wersja": "1.43.0",
+ "wersja": "1.44.0",
  "liczby": {
   "blad": 0,
-  "niewygoda": 13,
+  "niewygoda": 12,
   "drobiazg": 2
  },
  "czasy": {
@@ -26,7 +26,6 @@
  },
  "klucze": [
   "dlugie-przewijanie|div.top",
-  "komunikat-zaslania|[zpAlt]",
   "martwe|[pas-n.gr k=st]",
   "martwe|[pas-n.gr k=zd]",
   "martwe|[pas-n.gr k=zk]",
@@ -100,12 +99,14 @@
    "nwGo k=jezyk",
    "nwGo k=karta",
    "nwGo k=kciuk",
+   "nwGo k=kuchnia",
    "nwGo k=liczby",
    "nwGo k=lista",
    "nwGo k=lodowka",
    "nwGo k=mail",
    "nwGo k=menu",
    "nwGo k=miejsca",
+   "nwGo k=mow",
    "nwGo k=palec",
    "nwGo k=paragon",
    "nwGo k=plan",
@@ -118,6 +119,7 @@
    "nwGo k=sila",
    "nwGo k=stol",
    "nwGo k=trening",
+   "nwGo k=trmow",
    "nwGo k=wlasny",
    "nwGo k=zamowienie",
    "nwGo k=zdanie",
@@ -165,7 +167,9 @@
    "stol t=wigilia",
    "zdAdd",
    "zdAlt",
-   "zdDel"
+   "zdDel",
+   "zdIn",
+   "zdNa"
   ],
   "Arkusz: Dodaj do": [
    "#ec",
@@ -198,6 +202,17 @@
    "klPick",
    "klWpis"
   ],
+  "Arkusz: Dziś": [
+   "#q",
+   "close",
+   "newFood",
+   "pas-n.gr k=zd",
+   "skan",
+   "zdAdd",
+   "zdAlt",
+   "zdDel",
+   "zdIn"
+  ],
   "Arkusz: Gotowe plany": [
    "addPack",
    "close"
@@ -211,10 +226,6 @@
    "hsPl",
    "hsSave",
    "summary"
-  ],
-  "Arkusz: Historia jest w Szlifie": [
-   "close",
-   "hsUndo"
   ],
   "Arkusz: Historia treningów": [
    "close",
@@ -331,6 +342,10 @@
    "savePortion",
    "swapAny",
    "swapTo"
+  ],
+  "Arkusz: Powiedz trening": [
+   "#tzq",
+   "close"
   ],
   "Arkusz: Powitanie": [
    "close",
@@ -461,7 +476,6 @@
    "close",
    "exCzS",
    "exQuick",
-   "exSwapSave",
    "klPick",
    "klWpis",
    "newFood",
@@ -537,6 +551,7 @@
    "dkSel k=zak",
    "editItem",
    "kal",
+   "mow",
    "nagLater",
    "nowe",
    "nwEnd",
@@ -555,7 +570,6 @@
    "prop m=d",
    "prz-n",
    "prz-n.ot",
-   "prz-n.tu",
    "setGoal",
    "settings",
    "stWaga",
@@ -606,6 +620,7 @@
    "tab t=trening",
    "trPlus",
    "trSel",
+   "tzMow",
    "zpNew"
   ],
   "Trening (w trakcie)": [

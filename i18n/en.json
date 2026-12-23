@@ -323,7 +323,7 @@
   "kcal zjedzone": "kcal eaten",
   "kcal do celu": "kcal to goal",
   "W celu": "On target",
-  "kcal ponad cel": "kcal over goal",
+  "ponad cel": "over goal",
   "Cały dzień {0} · {1} kcal": "Whole day, {0} · {1} kcal",
   "+ Dodaj": "+ Add",
   "{0} Zajmuje kilka sekund i chroni Twoje wpisy.": "{0} It takes a few seconds and protects your entries.",
@@ -2001,6 +2001,8 @@
  },
  "bez": [
   "Good Lood",
+  "Taco Bell",
+  "Żabka Cafe",
   "Thai Wok",
   "Cukiernia Sowa",
   "Green Caffè Nero",

@@ -170,6 +170,7 @@ const DKP=['Breakfast','Lunch','Dinner','Snack'],ileM=m=>day(cur).items.filter(i
 const wagi=()=>Object.keys(S.days).filter(k=>S.days[k].weight).sort(),nieWazy=()=>!wagi().length&&Object.keys(S.days).filter(k=>S.days[k].items.length).length>6,wazyS=()=>{const t=today();return wagi().filter(k=>k<t&&k>=shift(t,-7)).length>=3}; // waży się regularnie: rano waga jest pierwsza. nieWazy: tydzień wpisów i ani jednej wagi, więc nie zaczepiamy (wagę zapisze w Kalendarzu)
 const wagaP=()=>{const w=day(today()).weight;if(!w&&!lastW())return dkBtn('data-a="wagaA"','+ Weight');return`<div class="pls row qa it">${wagi().length>1?`<button class="inne" data-a="wagaA">${IC.chart}Chart</button>`:''}${pas('wt',d1(w||lastW()),'kg')}${w?'':'<button class="btn" data-a="wSame">Save weight</button>'}</div>`}; // wykres po lewej, żeby palec na liczbie nie dojeżdżał do brzegu ekranu
 const mowB=()=>'';
+const mowT=()=>'';
 const posilekP=m=>{const k=ileM(m)?'':karta(cur,m);return k?`<div class="pls dkm"><div class="naCz">${k}</div><button class="inne" data-a="add" data-m="${m}" aria-label="${MEALS[m]}: something else">${IC.plus}${DKP[m]}</button>${mowB(m)}</div>`:`<div class="pls dkm"><button class="btn" data-a="add" data-m="${m}">+ ${DKP[m]}</button>${mowB(m)}</div>`};
 const dkBtn=(a,t,x='')=>`<div class="pls"><button class="btn" ${a}>${t}</button>${x}</div>`,dkX=(a,l)=>`<button class="ib" ${a} aria-label="${l}">${IC.x}</button>`;
 function dodatek(gotowe){ // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia dopiero, gdy posiłki są wpisane, a nowa lista zakupów od 14 albo po posiłkach
@@ -200,7 +201,7 @@ function vDieta(){
   const cs=celStan(),[lo,hi]=hasK?(cs.band||g.band||bandOf(g.kcal)):[0,0],zone=!hasK?'':t.kcal<lo?'pod':t.kcal>hi?'nad':'w',prg=g.pr&&g.pr.length===2?g.pr:null;
   const pbar=()=>{const top=prg?prg[0]:g.p;if(!(top>0))return bar('p','Protein',t.p,0);return`<div><div><span>Protein</span><span><b>${r(t.p)}</b> / ${prg?prg[0]+'–'+prg[1]:g.p} g</span></div><i><u style="width:${Math.min(100,t.p/top*100)}%"></u></i></div>`};
   const mac=hasK?`${pbar()}<p class="m2">Fat <b>${r(t.f)}</b>${g.f>0?' / '+g.f:''} g · Carbs <b>${r(t.c)}</b>${g.c>0?' / '+g.c:''} g</p>`:`<button class="setg" data-a="setGoal">Work out a calorie goal</button>${bar('p','Protein',t.p,g.p)}`;
-  const big=!hasK?`<b class="num">${r(t.kcal)}</b><span>kcal eaten</span>`:zone==='pod'?`<b class="num">${r(g.kcal-t.kcal)}</b><span>kcal to goal</span>`:zone==='w'?`<b class="ok">On target</b><span>${r(t.kcal)} kcal</span>`:`<b class="num">${r(t.kcal-hi)}</b><span>kcal over goal</span>`;
+  const big=!hasK?`<b class="num">${r(t.kcal)}</b><span>kcal eaten</span>`:zone==='pod'?`<b class="num">${r(g.kcal-t.kcal)}</b><span>kcal to goal</span>`:zone==='w'?`<b class="ok">On target</b><span>${r(t.kcal)} kcal</span>`:`<b class="num">${r(t.kcal-hi)}</b><span>over goal</span>`;
   let h=head()+`<div class="sum"><button class="ring" data-a="setGoal"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/g.kcal):1)} ${C}"/>`:''}</svg><div>${big}</div><span class="vh">${hasK?'Change calorie goal':'Work out a calorie goal'}</span></button><div class="mac${hasK?'':' nog'}">${mac}</div></div>${(c=>c&&`<div class="naCz">${c}</div>`)(calyDzien(cur))}</div>`; // „Cały dzień jak wczoraj” tylko w pusty dzień, tuż nad pulpitem
   const pod='';
   MEALS.forEach((m,mi)=>{const it=d.items.filter(i=>i.meal===mi);if(!it.length)return; // pusty posiłek nie zajmuje miejsca: czeka na pulpicie
@@ -215,7 +216,7 @@ function nag(){
 function vTrening(){
   const a=active();if(a)return vWorkout(a);
   const nag1=trainOnly()?nag():''; // kto nie otwiera Diety, przypomnienie o kopii widzi tutaj
-  return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC)+nag1+TR.progres()+TR.historia();
+  return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC,mowT())+nag1+TR.progres()+TR.historia();
 }
 let klI=null,klC=false; // rozwinięty klocek na plakacie; klC: rysowanie po zmianie klocka, krążki nie wjeżdżają od nowa
 let trSel=null; // plan wybrany w pasku na dole Treningu; null: aplikacja sama pokazuje najbliższy

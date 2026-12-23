@@ -241,6 +241,33 @@
 |Zapiekanka extra pepperoni (Stop Cafe Orlen)|233|11.6|9.7|24.2|195||1
 |Zapiekanka kiełbasa kabanos (Stop Cafe Orlen)|258|13.3|12.9|21.5|195||1
 |Zapiekanka kurczak teriyaki (Stop Cafe Orlen)|244|11.4|9.2|27.9|225||1
+|Hot dog z parówką (Stop Cafe Orlen)|285|10.1|15.5|25|155||1
+|Hot dog z kabanosem (Stop Cafe Orlen)|264.7|10|13|25.7|155||1
+|Hot dog z parówką italiana (Stop Cafe Orlen)|274.4|9.4|14.2|25.7|155||1
+|Hot dog z kiełbaską (Stop Cafe Orlen)|267.4|9.8|13.1|26|155||1
+|Hot dog z parówką z kurczaka (Stop Cafe Orlen)|243.9|10.3|10.9|24.8|155||1
+|Hot dog wegetariański (Stop Cafe Orlen)|222.3|7.6|7.5|28.4|155||1
+|Hot dog Mega z parówką (Stop Cafe Orlen)|273.8|10.6|14.2|25.3|250||1
+|Hot dog Mega z kabanosem (Stop Cafe Orlen)|254|10.5|11.7|26|250||1
+|Hot dog Mega z parówką italiana (Stop Cafe Orlen)|263.4|9.9|12.9|26|250||1
+|Hot dog Mega z kiełbaską (Stop Cafe Orlen)|256.6|10.3|11.8|26.2|250||1
+|Hot dog Mega z białą kiełbaską (Stop Cafe Orlen)|246.1|10.3|10.9|25.6|250||1
+|Hot dog Mega z kiełbaską z serem i oliwkami (Stop Cafe Orlen)|264.1|10.8|12.7|25.8|250||1
+|Hot dog Mega z kiełbaską 4 papryki (Stop Cafe Orlen)|256.2|10.8|11.4|26.7|250||1
+|Zapiekanka świeża margherita (Stop Cafe Orlen)|258|11|13|25|220||1
+|Zapiekanka świeża pepperoni (Stop Cafe Orlen)|272|12|15|22|240||1
+|Zapiekanka świeża kurczak chilli (Stop Cafe Orlen)|238|12|12|20|280||1
+|Zapiekanka świeża halloumi (Stop Cafe Orlen)|240|12|12|20|290||1
+|Żurek z jajkiem i białą kiełbasą (Stop Cafe Orlen)|93|8.4|6.3|1.3|400||1
+|Zupa pomidorowa z makaronem (Stop Cafe Orlen)|46|1.3|0.7|8.7|400||1
+|Rosół z makaronem (Stop Cafe Orlen)|104|4.3|6.2|7.7|350||1
+|Barszcz czerwony z uszkami (Stop Cafe Orlen)|102|3.9|2.6|15.6|300||1
+|Zupa gulaszowa (Stop Cafe Orlen)|72|9.7|1.5|5.2|400||1
+|Bigos ze sznytką (Stop Cafe Orlen)|125|5|5.4|15.3|350||1
+|Zupa grochowa (Stop Cafe Orlen)|82|4.7|3.5|9.6|400||1
+|Zupa ogórkowa (Stop Cafe Orlen)|54|1|3.2|5.7|400||1
+|Flaki (Stop Cafe Orlen)|76|9.7|3.2|2.3|400||1
+|Zupa tajska (Stop Cafe Orlen)|126|3.3|11|3.5|400||1
 |Tost brioche z kurczakiem, cheddarem i papryką (Green Caffè Nero)|215.5|9.4|8.7|24.6|365|green caffe nero|1
 |Tost brioche z camembertem, papryką i szpinakiem (Green Caffè Nero)|235|9.1|13.7|18.5|360|green caffe nero|1
 |Tost brioche z szynką cotto i mozzarellą (Green Caffè Nero)|209.3|11.5|10.2|17.4|360|green caffe nero|1
@@ -540,6 +567,122 @@
 |Bułeczki baozi z kolendrą (Thai Wok)|234|6.8|5.3|33|||0
 |Drożdżówka truskawkowa (Cukiernia Sowa)|309|4.9|14|41|135||1
 |Sernik kajmakowy (Cukiernia Sowa)|234|12|9.1|24|109||1
+|Soft Taco z chrupiącym kurczakiem (Taco Bell)|284.7|11.7|16.2|22.5|111||1
+|Crunchy Taco z wołowiną (Taco Bell)|245|10|16.2|15|80||1
+|Crunchy Taco z czarną fasolą (Taco Bell)|207.4|7.4|11.8|19.1|68||1
+|Crunchy Taco z grillowanym kurczakiem (Taco Bell)|198.8|13.8|10|16.2|80||1
+|Crunchy Taco z roślinną wołowiną (Taco Bell)|203.8|10|11.2|18.8|80||1
+|Crunchy Taco Supreme z wołowiną (Taco Bell)|207.5|8.5|14.2|12.3|106||1
+|Crunchy Taco Supreme z czarną fasolą (Taco Bell)|175.5|5.3|10.6|14.9|94||1
+|Crunchy Taco Supreme z grillowanym kurczakiem (Taco Bell)|171.7|10.4|9.4|13.2|106||1
+|Crunchy Taco Supreme roślinne (Taco Bell)|175.5|7.5|10.4|15.1|106||1
+|Soft Taco z wołowiną (Taco Bell)|216.8|10.5|11.6|17.9|95||1
+|Soft Taco z czarną fasolą (Taco Bell)|184.1|7.3|6.1|22|82||1
+|Soft Taco z grillowanym kurczakiem (Taco Bell)|177.9|12.6|5.3|18.9|95||1
+|Soft Taco z roślinną wołowiną (Taco Bell)|181.1|9.5|6.3|21.1|95||1
+|Soft Taco Supreme z wołowiną (Taco Bell)|190.1|8.3|9.9|14.9|121||1
+|Soft Taco Supreme z czarną fasolą (Taco Bell)|161.1|6.5|6.5|17.6|108||1
+|Soft Taco Supreme z grillowanym kurczakiem (Taco Bell)|158.7|10.7|5.8|15.7|121||1
+|Soft Taco Supreme roślinne (Taco Bell)|162|8.3|6.6|17.4|121||1
+|Burrito Fiesta Veggie (Taco Bell)|182|6|6.4|23.6|250||1
+|Nacho Snack Burrito z wołowiną (Taco Bell)|270.7|8.7|12|32|150||1
+|Snack Burrito z pikantnym kurczakiem (Taco Bell)|205.8|10.2|5.1|28.5|137||1
+|Serowe Snack Burrito z czarną fasolą (Taco Bell)|227.2|6.4|7.5|31.8|173||1
+|Crispy Chicken Burrito (Taco Bell)|243.5|10.9|11.3|23.8|239||1
+|Volcano Burrito z wołowiną (Taco Bell)|303.7|7.3|17|29.8|218||1
+|Volcano Burrito z czarną fasolą (Taco Bell)|294.7|5.8|15|32|206||1
+|Volcano Burrito z grillowanym kurczakiem (Taco Bell)|286.7|8.7|14.7|30.3|218||1
+|Volcano Burrito roślinne (Taco Bell)|288.5|7.3|15.1|31.2|218||1
+|Wołowe Melt Burrito (Taco Bell)|259.5|9.1|12.1|28.4|232||1
+|Mini Quesadilla (Taco Bell)|254.2|13.9|11.1|25|72||1
+|Crunchwrap Supreme z wołowiną (Taco Bell)|221|6.2|10.3|25.1|243||1
+|Crunchwrap Supreme z czarną fasolą (Taco Bell)|208.7|4.8|8.2|26.8|231||1
+|Crunchwrap Supreme z grillowanym kurczakiem (Taco Bell)|205.8|7|7.8|25.5|243||1
+|Crunchwrap Supreme roślinne (Taco Bell)|207.4|5.8|8.6|26.3|243||1
+|Quesadilla z wołowiną (Taco Bell)|295.1|13|16.2|22.7|185||1
+|Quesadilla z grillowanym kurczakiem (Taco Bell)|274.6|14.1|13.5|23.2|185||1
+|Quesadilla z czarną fasolą (Taco Bell)|284.9|11.6|14.5|25.6|172||1
+|Quesadilla z serem (Taco Bell)|326.1|12.7|16.9|29.6|142||1
+|Quesadilla roślinna (Taco Bell)|276.8|12.4|14.1|24.3|185||1
+|Serowy Roll Up (Taco Bell)|318.6|15.3|15.3|28.8|59||1
+|Frytki z sosem serowym na wierzchu (Taco Bell)|247.6|4.1|11.2|33.5|170||1
+|Nachosy z sosem serowym (Taco Bell)|385.4|4.9|21.4|46.6|103||1
+|Frytki Bell Grande (Taco Bell)|233.7|4.7|11.8|28.3|406||1
+|Frytki Supreme (Taco Bell)|221.4|5.2|12.1|23.8|248||1
+|Nachosy Bell Grande (Taco Bell)|268.3|5.7|16.3|25.6|246||1
+|Frytki duże (Taco Bell)|261.3|4.4|10.2|40.1|137||1
+|Frytki (Taco Bell)|261|4|10|40|100||1
+|Frytki XL (Taco Bell)|261|4.5|10|40|200||1
+|Frytki z sosem serowym duże (Taco Bell)|247.5|3.9|12.3|31.8|179||1
+|Frytki z sosem serowym (Taco Bell)|243.7|3.5|12.7|30.3|142||1
+|Nacho Chips duże (Taco Bell)|475.7|5.7|22.9|65.7|70||1
+|Nacho Chips (Taco Bell)|476.2|7.1|23.8|66.7|42||1
+|Nacho Chips z sosem serowym duże (Taco Bell)|373.2|4.5|21.4|43.8|112||1
+|Nacho Chips z sosem serowym (Taco Bell)|339.3|3.6|20.2|35.7|84||1
+|Guacamole (Taco Bell)|161.9|2.4|14.3|4.8|21||1
+|Jalapeños (Taco Bell)|33.3|0.8|0|5.2|21||1
+|Sos Nacho Cheese XL (Taco Bell)|203.2|2.4|19|6.3|126||1
+|Kwaśna śmietana (Taco Bell)|172.2|2.8|13.9|5.6|36||1
+|Chrupiące polędwiczki z kurczaka 2 szt. (Taco Bell)|240|18.9|11.1|15.6|90||1
+|Chrupiące polędwiczki z kurczaka 3 szt. (Taco Bell)|240|19.3|11.1|16.3|135||1
+|Chrupiące polędwiczki z kurczaka 3 szt. z kremowym sosem Cali Ranch (Taco Bell)|296.9|16.2|18.8|15|160||1
+|Chrupiące polędwiczki z kurczaka 3 szt. z kremowym sosem jalapeno (Taco Bell)|266.9|16.2|15|16.2|160||1
+|Chrupiące polędwiczki z kurczaka 3 szt. z sosem Lava (Taco Bell)|296.9|16.2|19.4|14.4|160||1
+|Chrupiące polędwiczki z kurczaka 3 szt. z sosem serowym nacho (Taco Bell)|231.1|14.7|13|13.6|177||1
+|Chrupiące polędwiczki z kurczaka 5 szt. (Taco Bell)|240|19.1|11.1|16|225||1
+|Chrupiące polędwiczki z kurczaka 5 szt. z kremowym sosem Cali Ranch (Taco Bell)|276.4|17.2|16|15.2|250||1
+|Chrupiące polędwiczki z kurczaka 5 szt. z kremowym sosem jalapeno (Taco Bell)|257.2|17.2|13.6|16|250||1
+|Chrupiące polędwiczki z kurczaka 5 szt. z sosem Lava (Taco Bell)|276.4|17.2|16.4|15.2|250||1
+|Chrupiące polędwiczki z kurczaka 5 szt. z sosem serowym nacho (Taco Bell)|234.1|16.5|12.4|14.6|267||1
+|Kurczakowe Nachos 3 szt. z sosem serowym nacho (Taco Bell)|336.1|9.7|26.4|15.3|72||1
+|Kurczakowe Nachos 5 szt. z sosem serowym nacho (Taco Bell)|326.4|10.4|25.5|16|106||1
+|20 nachosów z kurczaka do podziału (Taco Bell)|305.9|11.8|21.5|17.6|||0
+|Sos karmelowy (Taco Bell)|335.7|1.8|7.1|67.9|28||1
+|Churros 2 szt. z sosem karmelowym (Taco Bell)|345.1|2.8|11.3|59.2|71||1
+|Churros 6 szt. z sosem karmelowym (Taco Bell)|346.5|3.8|11.9|57.8|185||1
+|Cinnamon Twists duże (Taco Bell)|490.9|4.6|22.3|68|175||1
+|Cinnamon Twists (Taco Bell)|491.4|5.7|22.9|68.6|35||1
+|Dip Cali Ranch (Taco Bell)|608|4|64|8|25||1
+|Kremowy dip Jalapeño (Taco Bell)|408|4|36|16|25||1
+|Pikantny dip Lava (Taco Bell)|608|4|64|8|25||1
+|Sos serowy nacho (Taco Bell)|204.8|2.4|19|4.8|21||1
+|Hot dog z parówką (Żabka Cafe)|264.7|9.2|15.2|24.2|160|zabka|1
+|Hot dog z kiełbaską o smaku bekonu z serem (Żabka Cafe)|262|10.1|14.3|24.7|160|zabka|1
+|Hot dog z kabanosem (Żabka Cafe)|242.3|10.1|12.1|24.7|160|zabka|1
+|Hot dog bez mięsa (Żabka Cafe)|219.2|6.2|10.4|26|160|zabka|1
+|Hot dog z kiełbaską roślinną (Żabka Cafe)|208.2|5.8|6.8|31.3|155|zabka|1
+|School dog (Żabka Cafe)|244.9|8.8|11.8|26.1|160|zabka|1
+|Hot dog XXL z parówką (Żabka Cafe)|223.1|10.2|9.6|25|250|zabka|1
+|Hot dog XXL z kiełbasą morlińską (Żabka Cafe)|213.4|11.6|7.8|25.4|250|zabka|1
+|Hot dog XXL z kiełbasą grillową (Żabka Cafe)|223.1|9.8|9.2|26.3|250|zabka|1
+|Hot dog XXL z kiełbasą wyborczą (Żabka Cafe)|234.5|10.7|10|26.3|250|zabka|1
+|Hot dog XXL z kiełbasą wołową (Żabka Cafe)|222.2|10.2|8.7|26.7|250|zabka|1
+|Hot dog XXL z kiełbasą jałowcową (Żabka Cafe)|252.1|12|11.8|25.4|250|zabka|1
+|Frytki (Żabka Cafe)|224|3.3|8.7|32|150|zabka|1
+|Churros (Żabka Cafe)|331.3|5.3|18|36|150|zabka|1
+|Nuggetsy z piersi kurczaka (Żabka Cafe)|208.3|18.3|10|10.8|120|zabka|1
+|Chicken pops (Żabka Cafe)|232.9|15.7|14.3|10.7|140|zabka|1
+|Stripsy z kurczaka (Żabka Cafe)|208.3|15|10.8|11.7|120|zabka|1
+|Stripsy classic (Żabka Cafe)|200.8|18.4|10.4|9.6|125|zabka|1
+|Chrupbox frytki i chicken pops (Żabka Cafe)|228.3|9.3|11|22.1|290|zabka|1
+|Chrupbox frytki i nuggetsy (Żabka Cafe)|217|9.6|9.3|22.6|270|zabka|1
+|Nachosy chili (Żabka Cafe)|472|7|20|64|100|zabka|1
+|Corn dog (Żabka Cafe)|254.5|10.3|13.5|24.4|156|zabka|1
+|Serki w panierce nachos (Żabka Cafe)|291.9|8.8|16.9|25|148|zabka|1
+|Zapiekanka z salami i serem (Żabka Cafe)|253.8|9.9|11.8|25.9|212|zabka|1
+|Zapiekanka z kurczakiem i serem (Żabka Cafe)|251.8|13.2|10|24.1|220|zabka|1
+|Zapiekanka z pieczarkami i serem (Żabka Cafe)|211.1|8.9|8.9|24.9|225|zabka|1
+|Łódeczki ziemniaczane (Żabka Cafe)|157.3|2|6|23.3|150|zabka|1
+|Pizza Italiana Margherita (Żabka Cafe)|219.1|10|10|21.8|220|zabka|1
+|Pizza Italiana z szynką i pieczarkami (Żabka Cafe)|204.2|10.8|7.5|22.1|240|zabka|1
+|Kawa z mlekiem 200 ml (Żabka Cafe)|30.5|1.5|1.5|2.5|200|zabka|1
+|Kawa z mlekiem 400 ml (Żabka Cafe)|30.5|1.8|1.5|2.2|400|zabka|1
+|Latte macchiato 200 ml (Żabka Cafe)|46|2.5|2.5|3.5|200|zabka|1
+|Latte macchiato 400 ml (Żabka Cafe)|45.8|2.5|2.5|3.5|400|zabka|1
+|Cappuccino 200 ml (Żabka Cafe)|46|2.5|2.5|3.5|200|zabka|1
+|Cappuccino 400 ml (Żabka Cafe)|38.2|2.2|2|2.2|400|zabka|1
+|Flat white 200 ml (Żabka Cafe)|30.5|1.5|1.5|2.5|200|zabka|1
+|Flat white 400 ml (Żabka Cafe)|30.5|1.8|1.5|2.2|400|zabka|1
 80177173|Nutella (Ferrero)|539|6.3|30.9|57.5|15
 20005733|Orzechy włoskie, łuskane (Alesto)|712|15.5|69.1|3.7|30
 20724696|Migdały łuskane (Alesto)|621|24.5|53.3|4.8|30

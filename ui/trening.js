@@ -24,8 +24,9 @@ export function sztanga(w){ // gryf 20 kg, krążki od największego; wjeżdżaj
 /* ---------- plakat ---------- */
 export const serTx=(n,L)=>{const g=[];for(const s of L){const w=num(s.w)>0?(BWX.test(n)?'+':'')+kg(num(s.w)):'',l=g[g.length-1];if(l&&l.w===w)l.r.push(s.r);else g.push({w,r:[s.r]})}
   return g.map(x=>(x.w?x.w+'\u00a0×\u00a0':'')+x.r.join(', ')).join(' · ')}; // serie jednym ciągiem: 80 × 8, 8, 7 · 70 × 10
-/* Trening zapisany dziś (albo przed chwilą, mówiony za inny dzień: zap) stoi na plakacie zamiast sztangi, bo krążki na dziś są już niepotrzebne, a szuka się go właśnie tutaj. */
-const dzis=(x,zap,sam)=>{const L=wsorted().filter(w=>w.end&&!w.kind&&!w.imp&&(w.date===today()||w.id===zap));return L.find(w=>w.name===x.name)||sam&&L.find(w=>!plany().some(q=>q.name===w.name))||null};
+/* Zapisany trening stoi na plakacie swojego planu zamiast sztangi, bo szuka się go właśnie tutaj, a krążki są już niepotrzebne: dzisiejszy, dopiero co powiedziany za inny dzień (zap)
+   i ten z tego tygodnia, gdy plan ma stały dzień. Plan bez stałego dnia może wypaść drugi raz w tygodniu, więc zostaje przy nim sztanga. Trening spoza planów widać na plakacie domyślnym (sam). */
+const dzis=(x,zap,sam)=>{const L=wsorted().filter(w=>w.end&&!w.kind&&!w.imp),d=w=>w.date===today()||w.id===zap;return x&&L.find(w=>same(w.name,x.name)&&(d(w)||x.d!=null&&w.date>=monday()))||(sam||!x)&&L.find(w=>d(w)&&(!x||!plany().some(q=>same(q.name,w.name))))||null};
 const zrob=w=>{const n=w.ex.length-3;return`<button class="tr-zr" data-a="showW" data-id="${esc(w.id)}"><span><small>${w.date===today()?'Zapisane dziś':'Zapisane: '+esc(dlabel(w.date))+', '+dshort(w.date)}</small>${w.ex.slice(0,n>1?3:4).map(e=>`<span>${esc(label(e.name))} <b>${esc(serTx(e.name,e.sets))}</b></span>`).join('')}${n>1?`<small>+ ${cw(n)}</small>`:''}</span>${GO}</button>`};
 const roz=(n,t)=>{const L=t.L;if(!L)return'Twój ciężar na start';if(t.jak)return'';const d=t.w-L.w; // zmiana względem ostatniego razu, krótko
   if(t.why==='przerwa')return'lżej po przerwie';if(t.why==='lzej')return'lżejszy tydzień';
@@ -39,9 +40,9 @@ export const wiersz=(e,t)=>{const s=ser(+e.sets||1); // opis klocka: nazwa, seri
 export const szb=e=>`${sztanga(e.t.w)}<p>${esc(label(e.name))}: ${e.t.w>20?'na stronę <b>'+nb(kg((e.t.w-20)/2)+' kg')+'</b>':'sam gryf'}</p>`;
 function plakat(x,now,on,cicho,zr){ // on: rozwinięty klocek (jego ciężar stoi na sztandze), cicho: bez wjazdu krążków przy samych zmianach
   const E=x.ex.map(e=>({...e,t:cel(e)})),b=on!=null&&E[on]&&naGryf(E[on])?E[on]:E.find(naGryf),maja=new Set(x.ex.map(e=>nz(e.name)));
-  return`<div class="plk${cicho?' cicho':''}"><p class="plt"><i>${zr&&zr.name===x.name&&zr.date===today()?'Zrobiony dziś':tasma(x,now)}</i><span>${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12||slowo(x.name)>10?'dl':''}">${lam(x.name)}</h2>`+
+  return`<div class="plk${cicho?' cicho':''}"><p class="plt"><i>${zr&&same(zr.name,x.name)&&zr.date===today()?'Zrobiony dziś':tasma(x,now)}</i><span>${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12||slowo(x.name)>10?'dl':''}">${lam(x.name)}</h2>`+
     (zr?zrob(zr):b?`<div class="szb">${szb(b)}</div>`:'')+
-    `<div class="pll" data-id="${esc(x.id)}">${E.map((e,i)=>klocek(e,i,wiersz(e,e.t),on===i,maja)).join('')}</div><div class="klx"><button class="kla" data-a="klAdd">${PLUS}Dodaj ćwiczenie</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Nazwa i dzień: ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div></div>`}
+    (zr?'<p class="tr-nast">Następnym razem</p>':'')+`<div class="pll" data-id="${esc(x.id)}">${E.map((e,i)=>klocek(e,i,wiersz(e,e.t),on===i,maja)).join('')}</div><div class="klx"><button class="kla" data-a="klAdd">${PLUS}Dodaj ćwiczenie</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Nazwa i dzień: ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div></div>`}
 const cardioN=()=>{const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0];return ch?ch.name:l?l.name:'Basen'};
 function plakatC(now){ // basen albo inne cardio: minuty i zapis są na pulpicie
   const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0],n=cardioN(),tu=cardios().some(w=>w.date===today());
@@ -59,7 +60,7 @@ export function gora(sel,min,gear,on,cicho,mow='',zap){ // czarny pas: tytuł, p
   if(rs.length||cd.length)T.push({w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d===now?'Dziś':WD[ch.d]:'Cardio',ch?ch.name:'Basen',ch?doneC():ct,false)});
   const x=rs.find(x=>x.id===sel);
   return`<div class="band tr"><div class="bar"><h1 style="text-align:left;padding-left:4px">Trening</h1>${gear}</div>`+
-    (x?plakat(x,now,on,cicho,dzis(x,zap,sam)):sel==='cardio'?plakatC(now):`<div class="plk"><h2 class="dl">Wybierz plan</h2><p class="plo">Szlif policzy ciężary na każdy następny raz.</p></div><div class="tr-gps">${gotowe(3,now)}</div>`)+
+    (x?plakat(x,now,on,cicho,dzis(x,zap,sam)):sel==='cardio'?plakatC(now):`<div class="plk">${(z=>z?zrob(z):'')(dzis(null,zap))}<h2 class="dl">Wybierz plan</h2><p class="plo">Szlif policzy ciężary na każdy następny raz.</p></div><div class="tr-gps">${gotowe(3,now)}</div>`)+
     `<div class="plf">${x||sel==='cardio'?'<button class="plw" data-a="start">Bez planu</button>':''}${sel==='cardio'?'':'<button class="plw" data-a="cardio">Basen albo cardio</button>'}</div>`+
     pulpit(x,sel,min,T.length?`<div class="plb">${T.sort((a,b)=>a.w-b.w).map(t=>t.h).join('')}<button data-a="trPlus" class="pl1" aria-label="Dodaj plan">${PLUS}</button></div>`:'',mow)+`</div>`}
 const doneC=()=>cardios().some(w=>w.date>=monday());

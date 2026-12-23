@@ -124,7 +124,7 @@ plaster ananasa|1|75
 2 burgery|2|250
 2 hot dogi|2|150
 2 zapiekanki|2|225
-2 kawałki pizzy|2|120
+2 kawałki pizzy|2|100
 2 dzwonka karpia|2|120
 2 śledzie|2|80
 2 rolmopsy|2|70
@@ -168,7 +168,7 @@ szklanka popcornu|1|8
 łyżka nutelli|1|18
 łyżka serka wiejskiego|1|30
 łyżka jogurtu|1|20
-łyżka ryżu|1|20
+łyżka ryżu|1|30
 łyżka płatków owsianych|1|8
 łyżka siemienia lnianego|1|10
 łyżka chia|1|12

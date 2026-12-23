@@ -1,0 +1,62 @@
+# Basen i cardio w zdaniu o treningu (core/cardio-zdanie.js): zdanie | co ma powstać (nazwa minuty/metry, 0: nie padło) | co zostaje dla czytnika serii (puste: nie sprawdza się). Zdania wymyślone.
+basen 40 minut | Basen 40/0 | 
+pół godziny roweru | Rower 30/0 | 
+godzina basenu | Basen 60/0 | 
+półtorej godziny na rowerze | Rower 90/0 | 
+przebiegłem 5 km w 28 minut | Bieganie 28/5000 | 
+bieganie 5,5 km 30 min | Bieganie 30/5500 | 
+1h rower | Rower 60/0 | 
+basen czterdzieści pięć minut 1500 metrów | Basen 45/1500 | 
+godzinę i 15 minut spacer | Spacer 75/0 | 
+basen 1,5 h | Basen 90/0 | 
+kwadrans na bieżni | Bieganie 15/0 | 
+bieg 10km 52:30 | Bieganie 53/10000 | 
+bieżnia 1:15 | Bieganie 75/0 | 
+trzy kwadranse na orbitreku | Inne cardio 45/0 | 
+40 min. basen | Basen 40/0 | 
+basen przez godzinę | Basen 60/0 | 
+rower 20 km w godzinę dziesięć | Rower 70/20000 | 
+ława 5x5 100, potem basen 40 minut | Basen 40/0 | ława 5 x 5 100, potem
+wczoraj basen 40 minut | Basen 40/0 | wczoraj
+bieganie 5 km, 30 minut roweru | Bieganie 0/5000 Rower 30/0 | 
+basen 20 minut i rower 30 minut | Basen 20/0 Rower 30/0 | i
+20 minut bieżni, plank 3x60 s | Bieganie 20/0 | plank 3 x 60 s
+plank 60 sekund bieżnia 10 minut | Bieganie 10/0 | plank 60 sekund
+plank 3 minuty, rower | Rower 0/0 | plank 3 minuty
+rozgrzewka 10 minut na bieżni, ława 5x5 100 |  | rozgrzewka 10 minut na bieżni, ława 5x5 100
+rozgrzewka rower, ława 5x5 100 |  | rozgrzewka rower, ława 5x5 100
+basen odpuściłem, ława 5x5 100 |  | basen odpuściłem, ława 5x5 100
+bez basenu, ława 3x8 80 |  | bez basenu, ława 3x8 80
+po basenie ława 5x5 100 |  | po basenie ława 5x5 100
+marsz na bieżni 30 minut | Spacer 30/0 | 
+biegunka od rana |  | biegunka od rana
+przejechałem 25 kilometrów rowerem | Rower 0/25000 | 
+przepłynąłem kilometr | Basen 0/1000 | 
+basen 2 km godzina | Basen 60/2000 | 
+chodziłem 45 minut po bieżni | Spacer 45/0 | 
+na koniec 15 minut wioślarz | Inne cardio 15/0 | na koniec
+wiosło 3x10 60, wioślarz 10 minut | Inne cardio 10/0 | wiosło 3 x 10 60
+godzinę na rowerku stacjonarnym | Rower 60/0 | 
+cardio 25 min | Inne cardio 25/0 | 
+5 km biegu w 25 minut | Bieganie 25/5000 | 
+5 km, 30 minut biegu | Bieganie 30/5000 | 
+dwie godziny na rowerze 40 km | Rower 120/40000 | 
+biegałem godzinę | Bieganie 60/0 | 
+pływałem 45 minut i przepłynąłem 1200 metrów | Basen 45/1200 | 
+bieganie 30 minut 5 km tempo 6 minut | Bieganie 30/5000 | 
+ława 80 kg 3x8 przerwy 2 minuty, basen 30 minut | Basen 30/0 | 
+po treningu 20 minut roweru | Rower 20/0 | po treningu
+rower 45 minut 300 kalorii | Rower 45/0 | 
+bieganie | Bieganie 0/0 | 
+ława 5x5 100 basen 40 minut wiosło 3x10 60 | Basen 40/0 | ława 5 x 5 100 ,   wiosło 3 x 10 60
+spacer z psem 40 minut | Spacer 40/0 | 
+obiad po basenie |  | obiad po basenie
+marszobieg 30 minut | Bieganie 30/0 | 
+biegłem 3 km | Bieganie 0/3000 | 
+piłka nożna 90 minut | Inne cardio 90/0 | 
+tenis godzina, ława 3x8 80 | Inne cardio 60/0 | ława 3 x 8 80
+joga 60 minut | Inne cardio 60/0 | 
+rower do pracy 20 minut | Rower 20/0 | 
+jogurt 200 g |  | jogurt 200 g
+rolada 40 minut w piekarniku |  | rolada 40 minut w piekarniku
+po 30 minutach biegania banan |  | po 30 minutach biegania banan

@@ -52,3 +52,27 @@ upiekłem kurczaka, zjadłem udko => 1/1 | ^udko 130 170
 ugotowałem kilogram ziemniaków, zjadłem trzy => 1/1 | ^ziemn 280 320
 zrobiłam sałatkę grecką, zjadłam połowę => 0/1 | ^salatka grecka 170 180
 dwa jajka i boczek na czterech kromkach, na dwie osoby => 2/1 | ^jajk 45 60; ^boczek 25 35; ^chleb 65 75
+# część całości i waga z garnka (23 gru, pomiar 1.44.0)
+robię sernik kilogram twarogu pięć jajek szklanka cukru zjadłem jedną ósmą => 8/1 | ^twarog 125 125; ^jajk 30 35; ^cukier 24 30
+piekę szarlotkę, kilogram jabłek, pół kilo mąki, kostka masła, zjadłam jedną dziesiątą => 10/1 | ^jabl 100 100; ^maka 50 50; ^maslo 20 20
+gotuję pół kilo makaronu, pół kilo mięsa mielonego, zjadłem dwie trzecie => 3/2 | ^makaron.*such 333 334; mielon 333 334
+robię leczo kilo papryki pół kilo kiełbasy trzy cebule całość wyszła półtora kilo zjadłem 500 gramów => 3/1 | ^papryk 333 334; ^kielb 166 167; ^cebul 60 120
+gotuję gulasz, kilogram łopatki, dwie cebule, wyszło kilogram dwieście, nałożyłem trzysta gram => 4/1 | ^lopat 250 250; ^cebul 30 60
+garnek waży dwa kilo, zjadłem 400 g, a w środku kilogram ziemniaków i 500 g wołowiny => 5/1 | ^ziemn 200 200; wolow 100 100
+# „wyszło N, zjadłem K” (23 gru, pomiar b6801db)
+usmażyłam kilogram mielonego wyszło dziesięć kotletów zjadłam dwa => 10/2 | miel 200 200
+krupnik szklanka kaszy jęczmiennej pół kilo ziemniaków dwa udka z kurczaka wyszło osiem talerzy zjadłem dwa => 8/2 | jeczm 40 60; ^ziemn 125 125; udk 60 80
+curry 800 gram piersi z kurczaka puszka mleka kokosowego dwa woreczki ryżu podzieliłem na cztery pudełka jedno zjadłem => 4/1 | kurcz 200 200; kokos 60 110; ^ryz 50 50
+gar chili pół kilo wołowiny puszka fasoli puszka kukurydzy po ugotowaniu ważyło 1600 gram nałożyłem 400 => 4/1 | wolow 125 125; fasol 50 110; kukur 50 110
+piekę pizzę pół kilo mąki kulka mozzarelli 100 gram salami słoik passaty zjadłem trzy kawałki z ośmiu => 8/3 | ^maka 187 188; mozz 40 50; ^salami 37 38; passat 120 270
+robię muffiny, dwie szklanki mąki, dwa jajka, szklanka cukru, wyszło dwanaście sztuk, zjadłam trzy => 12/3 | ^maka 60 80; ^jajk 25 28; ^cuk 50 60
+upiekłem ciasto z pół kilo mąki i czterech jajek, pokroiłem na szesnaście kawałków, dwa zjadłem => 16/2 | ^maka 62 63; ^jajk 25 28
+gotuję zupę, kilogram ziemniaków, pół kilo marchewki, wyszło sześć misek => 6/1 | ^ziemn 166 167; ^marchew 83 84
+robię jajecznicę z dziesięciu jajek na maśle dla mnie żony i dwójki dzieci => 4/1 | ^jajk|jajeczn 100 600
+gotuję pół kilo makaronu i 400 gram kurczaka dla mnie, żony i syna => 3/1 | ^makaron.*such 166 167; kurcz 133 134
+robię kutię szklanka maku pół szklanki miodu garść orzechów garść rodzynek na osiem porcji zjadłem jedną => 8/1 | ^mak 25 35; ^miod 15 25; orzech 2 5; rodz 2 5
+placki z kilograma ziemniaków, dwanaście placków wyszło, zjadłem cztery => 12/4 | ziemn 300 340
+gulasz kilogram łopatki, dwie cebule, zamroziłem trzy porcje, zjadłem jedną => 4/1 | lopat 250 250; ^cebul 25 60
+robię lasagne pół kilo mięsa mielonego, 300 gram makaronu, sześć kawałków, zjadłem dwa => 6/2 | mielon 166 167; ^makaron.*such 100 100
+kilogram ziemniaków, 4 schabowe, dla żony, syna i mnie => 3/1 | ^ziemn 333 334; schab 190 220
+krupnik na osiem talerzy pół kilo ziemniaków dwa udka, zjadłem dwa talerze => 8/2 | ^ziemn 125 125; ^udk 50 80

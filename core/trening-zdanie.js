@@ -21,7 +21,7 @@ const KG=/^(kg|kilo|kilogram\w*|kilosow|kilosy|kil|kilko)$/,SER=/^(seri\w{0,4}|s
 
 /* ---------- tokeny ----------
    k: n liczba, kg ciężar powiedziany wprost, cz sekundy, x, po, na, ser, pow, sep, ost, nr, nie, plan, resz, brak, jakost, roz, w słowo */
-const rowno=t=>String(t??'').slice(0,4000).normalize('NFC').replace(/[×✕✖*]/g,'x').replace(/[–—−]/g,'-').replace(/[\u00a0\u2009\u202f]/g,' ').replace(/(\d)\s*[xX]\s*(?=\d)/g,'$1 x ').replace(/(^|\s)[xX](?=\d)/g,'$1x ').replace(/(\d)\s*[xX](?=\s)/g,'$1 x');
+export const rowno=t=>String(t??'').slice(0,4000).normalize('NFC').replace(/[×✕✖*]/g,'x').replace(/[–—−]/g,'-').replace(/[\u00a0\u2009\u202f]/g,' ').replace(/(\d)\s*[xX]\s*(?=\d)/g,'$1 x ').replace(/(^|\s)[xX](?=\d)/g,'$1x ').replace(/(\d)\s*[xX](?=\s)/g,'$1 x');
 // dyktowanie rozcina i przekręca słowa: „pod ciąganie”, „wy kroki”, „chantle”, „ohape”
 const SKLEJ=/^(wy|pod|przy|roz|pro|mar|wio|od|scia)$/,SLYSZ=[[/^ch(antl\w*)$/,'h$1'],[/^oh(ape|ap|a pe)$/,'ohp'],[/^(bica|bice|bicka|bicki|bicuch\w*)$/,'biceps'],[/^(trica|trice|tricka|tricki|tricuch\w*)$/,'triceps'],[/^(thrusty|trast|trasty|trust|trusty|frast)$/,'thrust'],[/^lawach?$/,'lawa'],[/^wl$/,'lawa'],[/^dips\w*$/,'dipy'],[/^sztangielk(ami|ach)$/,'hantl$1'],[/^sztangiel\w*$/,'hantli'],[/^(zrobil|robil|mial|byl|dal|wzial|cwiczyl)(zech|ech|zem|ach)$/,'zrobilem'],[/^(zech|zem)$/,'bylem']];
 /* Dyktowanie nie robi pauz: „osiemdziesiąt cztery razy osiem” to 80 kg i 4 razy 8, „sto osiemdziesiąt jeden raz” to 180 na raz, „85 serii po 5” to 80 i 5 serii, a „stówa czterdzieści” to 140.
@@ -38,7 +38,7 @@ function sklejone(T){
     if(x.k==='n'&&x.v===1&&y.r==='raz'&&!(T[i+2]&&T[i+2].k==='n'&&T[i+2].v<=30))T[i+1]={...y,r:'powt'}; // „180 jeden raz 160 trzy razy po trzy”
     if(/^(sam|sama|samym|pust\w*|gol\w*)$/.test(x.r)&&/^(gryf\w*|sztang\w*)$/.test(y.r)){let j=i+2;while(T[j]&&j<i+12&&T[j].o!=='.'&&!GL.test(T[j].r)&&!KG.test(T[j].r)&&!/^laman/.test(T[j].r)&&!(T[j].k==='n'&&T[j].v>30))j++;
       const na=T[i+2]&&/^(na|po)$/.test(T[i+2].r)&&T[i+3]&&T[i+3].k==='n'&&T[i+3].v<=30,inny=T[j]&&j<i+12&&(KG.test(T[j].r)||T[j].k==='n');if(na||!inny&&!(T[j]&&/^laman/.test(T[j].r)))T.splice(i,2,{...x,o:x.o+' '+y.o,k:'kg',v:20,b:y.b});else if(T[i+2]&&/^[,;]$/.test(T[i+2].o))T.splice(i,2)}}} // „sam gryf na 15”
-function tokeny(t){
+export function tokeny(t){
   t=rowno(t);
   const T=[],re=/\d+|\p{L}+(?:-\p{L}+)*|\S/gu;let m;while(m=re.exec(t)){const o=m[0];if(o==='¿'){if(T.length)T.at(-1).dw=1;continue}T.push({o,r:nz(o),a:m.index,b:re.lastIndex,k:/^\d/.test(o)?'n':/^\p{L}/u.test(o)?'w':'z',...(/^\d/.test(o)?{v:+o}:{})})}
   for(let i=0;i<T.length;i++)if(T[i].k==='w'){const x=T[i],y=T[i+1];if(y&&y.k==='w'&&SKLEJ.test(x.r)&&GL.test(x.r+y.r)&&!/^(wy|pod|przy|od)(lawk|skos)/.test(x.r+y.r)){T.splice(i,2,{...x,o:x.o+y.o,r:x.r+y.r,b:y.b})}else for(const[re,na]of SLYSZ)if(re.test(x.r)){x.r=x.r.replace(re,na);break}}
@@ -87,7 +87,7 @@ const ZWR=[ // [rodzaj, wzór na słowa sklejone spacją]
   ['roz',/^(na )?rozgrzew\w*( |$)/],
   ['robo',/^(robocz\w*|wlasciw\w*)( |$)/],
   ['ost',/^(w |i |a |na )?(ostatni\w*|koncow\w*)( |$)/],
-  ['pom2',/^(rpe|rir|tempo|zapas\w*|przerw(?!ie )\w*|w zapasie)( |$)/]];
+  ['pom2',/^(rpe|rir|tempo|puls\w*|tetno|zapas\w*|przerw(?!ie )\w*|w zapasie)( |$)/]];
 /* „co serię po 5 kg więcej” (rampa), „dorzuciłem piątkę” (plus), „zszedłem na 25” (kg), „w ostatniej zabrakło jednego”, „ostatnia nie weszła” (min: ta seria ma o v powtórzeń mniej albo wypada) */
 const DOKL=/^(dorzuc(il[ae]m|am|one|ony|ona)|doloz(yl[ae]m|one|ony|ona)|dokladam|dodal[ae]m|dodane)$/,COSER=/^(co|dokladal[ae]m|dorzucal[ae]m|dodawal[ae]m|zwiekszal[ae]m|dokladajac|dorzucajac)$/,ZEJSC=/^(zszedl\w*|zeszl[ae]m|zjechal\w*|zrzucil[ae]m|schodze|wskoczyl[ae]m|wszedl\w*|weszl[ae]m|podnios\w*|zrzut\w*|drop\w*|spadl[ae]m)$/;
 const ktora=x=>!x?null:x.k==='ost'?-1:x.k==='nr'?x.i:x.k==='w'&&NR.some(re=>re.test(x.r))?NR.findIndex(re=>re.test(x.r)):null;
@@ -103,7 +103,7 @@ function gwara(T,i,O){const x=T[i],r=x.r,k=j=>T[j]?T[j].k:'',num=j=>/^(n|kg)$/.t
     O.push({...x,k:'min',i:nr,v,ile,b:T[q-1].b});return q-1}
   if(r==='nie'&&T[i+1]&&/^(weszl[aoy]|poszl[aoy]|wyszl[aoy]|siadl[aoy]|dal[ae]m)$/.test(T[i+1].r)&&O.some(y=>/^(n|kg)$/.test(y.k))){const p=wstecz();if(p){O.splice(p.j);O.push({...x,k:'min',i:p.i,v:1e3,ile:p.ile,b:T[i+1].b});return T[i+2]&&T[i+2].r==='rady'?i+2:i+1}}
   return-1}
-function zwroty(T){const O=[];
+export function zwroty(T){const O=[];
   for(let i=0;i<T.length;i++){const x=T[i],pr=O[O.length-1];
     if(x.k==='w'){const j=gwara(T,i,O);if(j>=0){i=j;continue}}
     if(x.k==='n'&&/^jed(en|na|ne|no)$/.test(x.r)&&pr&&pr.r==='jeszcze'&&T[i+1]&&/^(cz|n|kg)$/.test(T[i+1].k))continue; // „i jeszcze jeden 45 sekund”

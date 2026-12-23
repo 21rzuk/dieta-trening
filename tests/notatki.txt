@@ -277,3 +277,14 @@ M|ława 5x5 100 zapiłem kreatyną i zjadłem banana|zjadłem banana|ława 5x5 1
 M|wczoraj pizza, dzisiaj owsianka i ława 5x5 100|wczoraj pizza, dzisiaj owsianka|dzisiaj ława 5x5 100
 M|w poniedziałek ława 5x5 100 i pizza|w poniedziałek pizza|w poniedziałek ława 5x5 100
 M|wczoraj ława 5x5 100, kebab, dzisiaj jajecznica|wczoraj kebab, dzisiaj jajecznica|wczoraj ława 5x5 100
+M|na obiad schabowy, potem basen 40 minut|na obiad schabowy|basen 40 minut
+M|owsianka 40 minut basenu|owsianka|40 minut basenu
+M|rano owsianka, przebiegłem 5 km w 28 minut i zjadłem dwa banany|rano owsianka, zjadłem dwa banany|przebiegłem 5 km w 28 minut
+M|ława 5x5 100, potem basen 40 minut i kebab|kebab|ława 5x5 100, potem basen 40 minut
+M|pół godziny na rowerze i jogurt|jogurt|pół godziny na rowerze
+M|spacer 30 minut i lody|lody|spacer 30 minut
+M|zjadłem kanapkę i pojechałem rowerem 20 kilometrów|zjadłem kanapkę|pojechałem rowerem 20 kilometrów
+M|owsianka na śniadanie potem bieganie 30 minut a na obiad makaron z kurczakiem|owsianka na śniadanie, na obiad makaron z kurczakiem|bieganie 30 minut
+M|wczoraj basen godzina, potem piwo|wczoraj piwo|wczoraj basen godzina
+M|trening ława 5x5 100 bieżnia 15 minut na kolację jajecznica|na kolację jajecznica|trening ława 5x5 100 bieżnia 15 minut
+M|200 gram ryżu, 30 minut orbitreka, dwa jajka|200 gram ryżu, dwa jajka|30 minut orbitreka

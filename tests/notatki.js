@@ -10,5 +10,6 @@ const fs=require('fs'),app=fs.readFileSync(__dirname+'/../ui/app.js','utf8'),V=(
   const mie=(t,ma)=>{const m=mieszane(t,jedz),w=m?m.jedz+'|'+m.tr:'';n++;if(w!==ma)zle++;if(w!==ma||process.argv[2]==='-v')console.log((w===ma?'ok   ':'FAIL ')+t+' → '+(w||'nie dzieli'))};
   for(const l of fs.readFileSync(__dirname+'/notatki.txt','utf8').split('\n'))if(l.startsWith('M|')){const[,t,j,tr]=l.split('|');mie(t,j+'|'+tr)}
   for(const l of fs.readFileSync(__dirname+'/trening-zdania.txt','utf8').split('\n'))if(l.trim()&&l[0]!=='#')mie(l.split('|')[0].trim(),'');
+  for(const l of fs.readFileSync(__dirname+'/cardio-zdania.txt','utf8').split('\n'))if(l.trim()&&l[0]!=='#')mie(l.split('|')[0].trim(),'');
   for(const l of fs.readFileSync(__dirname+'/zdanie-poprawki.txt','utf8').split('\n'))if(l.trim()&&l[0]!=='#')mie(l.split('|')[0].trim(),'');
   console.log(zle?zle+' FAILED z '+n:'ALL PASSED, '+n+' notatek');process.exit(zle?1:0)})();

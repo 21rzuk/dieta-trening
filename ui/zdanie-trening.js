@@ -5,10 +5,13 @@
    więc zostają, gdy tekst rośnie dalej przy dyktowaniu. */
 import {S} from '../core/state.js?v=1.44.0';
 import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.44.0';
-import {BWX,best,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.44.0';
-import {czyTrening,jestTr,oCzym,trZ} from '../core/trening-zdanie.js?v=1.44.0';
+import {BWX,best,cardios,cdist,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.44.0';
+import {czyTrening as czySerie,jestTr,oCzym,trZ as trS} from '../core/trening-zdanie.js?v=1.44.0';
+import {cardioZ} from '../core/cardio-zdanie.js?v=1.44.0';
 import {notatki} from '../core/kuchnia.js?v=1.44.0';
-export {czyTrening};
+// basen i bieganie wychodzą ze zdania pierwsze, serie czyta się z tego, co zostało; „kebab po basenie” nie ma minut ani kilometrów, więc to nie trening
+const trZ=(t,o)=>trS(cardioZ(t).tekst,o),czyCardio=t=>cardioZ(t).L.some(c=>c.min||c.m);
+export const czyTrening=t=>czyCardio(t)||czySerie(t);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),duza=s=>s?s[0].toUpperCase()+s.slice(1):s,LIM={w:999,r:600};
 let fix={}; // poprawki z listy {klucz: {name, kg, r}}
 export const czysc=()=>{fix={}};
@@ -17,21 +20,22 @@ export const popraw=(k,o)=>{fix[k]={...fix[k],...o}};
 /* ---------- jedno zdanie o jedzeniu i o treningu ----------
    „Na obiad schabowy, na treningu ława 5x5 100, potem shake”. Kawałki między przecinkami, „i” i „potem” rozdziela oCzym, a niejasny („ostatnia nie weszła”) idzie za poprzednim.
    „Wczoraj” obowiązuje dalej po obu stronach. Zwraca {jedz, tr}: dwa zdania, każde na swoją zakładkę, albo null, gdy to nie jest zdanie o jednym i drugim. */
-const TNIJ=/[,;](?!\d)|\.(?=\s|$)|\s+(?=(?:[ai]\s+)?(?:potem|później|następnie|po\s+treningu|przed\s+treningiem|na\s+treningu|na\s+siłowni|trening|siłownia|rano|wieczorem|(?:na\s+)?(?:drugie\s+)?(?:śniadanie|obiad|kolacj[aęe]|przekąsk[aęi]|lunch|deser)|(?:zjad|zrobi|robi|wypi|wpad|wróci|pojecha)ł[ae]m|posz(?:edł|ł[ae])[ae]?m|dziś|dzisiaj|(?:przed)?wczoraj|biceps|triceps|barki|plank|dipy)(?!\p{L})|(?:wycisk|przysiad|martw|wios[lł]|podciąg|pompk|rozpię|wznos|unosz|wykrok|suwnic|ugina|prostow|ściąga|brzuszk|ław(?:a|ę|k|c))\p{L}*)|\s+(?:i|oraz|plus|a)\s+/giu,
+const TNIJ=/[,;](?!\d)|\.(?=\s|$)|\s+(?=(?:[ai]\s+)?(?:potem|później|następnie|po\s+treningu|przed\s+treningiem|na\s+treningu|na\s+siłowni|trening|siłownia|rano|wieczorem|(?:na\s+)?(?:drugie\s+)?(?:śniadanie|obiad|kolacj[aęe]|przekąsk[aęi]|lunch|deser)|(?:zjad|zrobi|robi|wypi|wpad|wróci|pojecha)ł[ae]m|posz(?:edł|ł[ae])[ae]?m|dziś|dzisiaj|(?:przed)?wczoraj|biceps|triceps|barki|plank|dipy)(?!\p{L})|(?:wycisk|przysiad|martw|wios[lł]|podciąg|pompk|rozpię|wznos|unosz|wykrok|suwnic|ugina|prostow|ściąga|brzuszk|ław(?:a|ę|k|c)|basen|(?:prze|po)?bieg|bieżni|(?:prze)?pływ|rower|spacer|orbitrek|(?:\d+\s+(?:min\p{L}*|km|kilometr\p{L}*)|pół\s+godziny)\s+(?:na\s+)?(?:basen|bieg|bieżni|pływ|rower|spacer|orbitrek))\p{L}*)|\s+(?:i|oraz|plus|a)\s+/giu,
   DZ=/(^|[^\p{L}])((?:przed)?wczoraj|dziś|dzisiaj|we?\s+(?:poniedziałek|wtorek|środę|czwartek|piątek|sobotę|niedzielę)|(?:\d+|dwa|trzy|cztery|pięć|sześć)\s+dni\s+temu)(?!\p{L})/giu,
-  LICZBA=/(?:\d|kg|kilo)\s+(?=\p{L}{3})/giu,DALEJ=/^(na|po|razy|kost|sam|gryf|hant|sztang|talerz|płyt|krąż|maszyn|gum|kg|kilo|seri|powt|każd|ostatni|pierwsz|drug|trzeci|sek|min|reszt|jeszcze|bez|lekko|ciężko|do|od|przy|dla|nie|bardzo|bułka\s+z\s+masłem)/iu, // „ława 90 4x8 ryż 100 gram”: po liczbie zaczyna się jedzenie
+  SPORT=/^\s+(basen|bieg|bieżni|pływ|rower|spacer|orbitrek)/iu, // „40 minut basenu” to jeden kawałek
+  LICZBA=/(?:\d|kg|kilo)\s+(?=\p{L}{3})/giu,DALEJ=/^(na|po|razy|kost|sam|gryf|hant|sztang|talerz|płyt|krąż|maszyn|gum|kg|kilo|kcal|kalor|metr|km|godz|kwadr|dług|okrąż|temp|puls|seri|powt|każd|ostatni|pierwsz|drug|trzeci|sek|min|reszt|jeszcze|bez|lekko|ciężko|do|od|przy|dla|nie|bardzo|bułka\s+z\s+masłem)/iu, // „ława 90 4x8 ryż 100 gram”: po liczbie zaczyna się jedzenie
   PORA=/(^|[^\p{L}])(śniadani|obiad|kolacj|przekąsk|lunch|podwieczor|(po|przed)\s+trening)/iu;
-export function mieszane(t,jedz){if(!jestTr(t))return null;
-  const K=[];let a=0;for(const m of[...t.matchAll(TNIJ),{index:t.length,0:''}]){const x=t.slice(a,m.index);if(m[0]&&/^\s*((a|i|na|no|drugie|potem|później|rano|wieczorem|dziś|dzisiaj|(przed)?wczoraj|po\s+południu|o\s+\d+|we?\s+\p{L}+)(\s+|$))+$/iu.test(x)||/^\s+$/.test(m[0])&&/(^|\s)(na|do|ze?|we?|od|po|przy|dla|za|przed)$/iu.test(x))continue;if(/[\p{L}\d]/u.test(x)){const c=/^\s*(po|przed)\s+(trening|siłow|siłk|siłc)\p{L}*\s*$/iu.test(x)?'J':oCzym(x.trim(),jedz),k={a,b:m.index,c,bez:/^\s+$/.test(m[0])};K.push(k);
+export function mieszane(t,jedz){const trening=x=>czyCardio(x)||jestTr(x);if(!trening(t))return null;
+  const K=[];let a=0;for(const m of[...t.matchAll(TNIJ),{index:t.length,0:''}]){const x=t.slice(a,m.index);if(m[0]&&/^\s*((a|i|na|no|drugie|potem|później|rano|wieczorem|dziś|dzisiaj|(przed)?wczoraj|po\s+południu|o\s+\d+|we?\s+\p{L}+)(\s+|$))+$/iu.test(x)||/^\s+$/.test(m[0])&&/(^|\s)(na|do|ze?|we?|od|po|przy|dla|za|przed)$/iu.test(x)||/(min\p{L}*|km|kilometr\p{L}*|godzin\p{L}*)$/iu.test(x)&&SPORT.test(t.slice(m.index)))continue;if(/[\p{L}\d]/u.test(x)){const po=/^\s*(po|przed)\s+(trening|siłow|siłk|siłc)\p{L}*\s*$/iu.test(x),c=po?'':czyCardio(x)?'T':oCzym(x.trim(),jedz),k={a,b:m.index,c,po,bez:/^\s+$/.test(m[0])};K.push(k);
     if(c==='T')for(const g of x.matchAll(LICZBA)){const q=g.index+g[0].length,w=x.slice(q);if(!DALEJ.test(w)&&oCzym(w,jedz)==='J'){k.b=a+q;k.bez=true;K.push({a:a+q,b:m.index,c:'J',bez:false});break}}}a=m.index+m[0].length}
   const pom=x=>trZ(x,{plan:[]}).pom.length;let c='';
-  K.forEach((k,i)=>{if(k.c)return;let j=i;while(j&&K[j-1].c==='T')j--;if(!k.bez||j<i&&pom(t.slice(K[j].a,k.b))<=pom(t.slice(K[j].a,K[i-1].b)))k.c=K[i-1]?.c||''}); // „poszedłem na” przed „trening” i „a w domu” przed „zjadłem” idą za następnym, chyba że trening to rozumie
+  K.forEach((k,i)=>{if(k.c)return;if(k.po&&(K[i-1]?.c==='J'||k.bez&&K[i+1]?.c==='J'))return k.c='J';let j=i;while(j&&K[j-1].c==='T')j--;if(!k.bez||j<i&&pom(t.slice(K[j].a,k.b))<=pom(t.slice(K[j].a,K[i-1].b)))k.c=K[i-1]?.c||''}); // „poszedłem na” przed „trening” i „a w domu” przed „zjadłem” idą za następnym, chyba że trening to rozumie
   for(let i=K.length-2;i>=0;i--)K[i].c=K[i].c||K[i+1].c;
   const O={T:[],J:[]},dz={},dni=new Set;let d='';
   for(let i=0;i<K.length;){let j=i;while(K[j+1]&&K[j+1].c===K[i].c)j++;c=K[i].c;let x=t.slice(K[i].a,K[j].b).trim().replace(/^((a|i|potem|później|następnie)\s+)+|(\s+(a|i|potem|później|następnie|zrobił[ae]m))+$/giu,'');if(!c)return null;if(c==='T')x=x.replace(/^na\s+(treningu|siłowni)[\s:]+(?=\S)/iu,'');const dd=[...x.matchAll(DZ)].map(m=>m[2].toLowerCase());
     if(c==='J'&&O.J.length&&!PORA.test(x)&&O.J.some(y=>PORA.test(y)))x='po treningu '+x; // shake po siłowni to nie dalszy ciąg obiadu
     if(d&&dz[c]!==d&&!x.split(/[,;]/)[0].match(DZ))x=d+' '+x;if(dd.length)d=dd[dd.length-1];dz[c]=d;if(c==='T')for(const x of dd.length?dd:[d])dni.add(x);O[c].push(x);i=j+1}
-  const tr=O.T.join(', ');return O.J.length&&dni.size===1&&jestTr(tr)?{jedz:O.J.join(', '),tr}:null}
+  const tr=O.T.join(', ');return O.J.length&&dni.size===1&&trening(tr)?{jedz:O.J.join(', '),tr}:null}
 
 /* ---------- powiedziane do skrótu na iPhonie, przy zamkniętym Szlifie ----------
    Ten sam skrót służy kuchni i siłowni, więc w jednym schowku leży obiad i trening. jedz(txt): ile w notatce jest jedzenia (patrz oCzym).
@@ -39,13 +43,13 @@ export function mieszane(t,jedz){if(!jestTr(t))return null;
    Zwraca {jedz: notatki o jedzeniu, tr: [{t: zdanie na jeden dzień, ts: ostatnia notatka, która w nim jest}]}; wpisane już wcześniej (S.settings.kuch i kuchT, każde osobno) nie wracają. */
 export function zNotatek(raw,jedz){let o=null;const T=new Set,D=today(),tr=[],od=S.settings.kuchT||'';
   raw=notatki(raw,'',D,()=>true).map(s=>{const m=mieszane(s.txt,jedz);return m?`${s.ts} ${m.jedz}\n${s.ts} ${m.tr}`:`${s.ts} ${s.txt}`}).join('\n'); // jedna notatka o jednym i drugim to dwie z tej samej minuty
-  const W=[];notatki(raw,'',D,(t,s)=>{const c=oCzym(t,jedz),j=c==='T'||!c&&!!o&&o.k===s.k&&s.min-o.min<45;if(j){o=s;T.add(s.ts+t)}W.push({s,t,c,j});return j});
+  const W=[];notatki(raw,'',D,(t,s)=>{const c=czyCardio(t)?'T':oCzym(t,jedz),j=c==='T'||!c&&!!o&&o.k===s.k&&s.min-o.min<45;if(j){o=s;T.add(s.ts+t)}W.push({s,t,c,j});return j});
   for(let i=W.length-2,n=null;i>=0;i--){const x=W[i],y=W[i+1];if(y.j)n=y;if(!x.j&&!x.c&&n&&n.s.k===x.s.k&&n.s.min-x.s.min<45&&trZ(x.t+', '+n.t,{plan:[]}).pom.length<=trZ(n.t,{plan:[]}).pom.length){x.j=true;n=x;T.add(x.s.ts+x.t)}}
   const cz=(t,s)=>T.has(s.ts+t),ost=k=>{const t=W.filter(x=>x.j&&x.s.k===k&&x.s.ts<=od).map(x=>x.t).join(', '),e=t&&trZ(t,{plan:[]}).ex.pop(),w=e&&e.sets&&e.sets.length&&e.sets[e.sets.length-1].w;return e?e.raw+(w?' '+String(w).replace('.',','):'')+', ':''}; // ostatnie ćwiczenie z notatek zapisanych wcześniej
   for(const n of notatki(raw,od,D,cz)){if(!n.t)continue;
     const dz=trZ(n.txt,{plan:[]}).dzien,ile=Math.round((pd(D)-pd(n.k))/864e5),d=ile-dz,p=tr[tr.length-1]; // „wczoraj” w notatce z wtorku to poniedziałek, także gdy wkleja się ją w piątek
     const t=ile&&dz?n.txt.replace(/(^|[^\p{L}])(przed)?wczoraj(?!\p{L})/iu,'$1').replace(/^[\s,]+/,''):n.txt,sam=!ile||trZ(t,{plan:[]}).dzien; // notatka z dzisiaj i „w poniedziałek” same mówią, kiedy to było
-    if(p&&p.d===d){p.t+=', '+t;p.ts=n.ts}else tr.push({d,ts:n.ts,t:(sam?'':d===1?'wczoraj, ':d+' dni temu, ')+(/\d/.test(t)&&!trZ(t,{plan:[]}).ex.length?ost(n.k):'')+t})} // „jeszcze jedna seria 6” podyktowana po zapisaniu ławy to dalej ława
+    if(p&&p.d===d){p.t+=', '+t;p.ts=n.ts}else tr.push({d,ts:n.ts,t:(sam?'':d===1?'wczoraj, ':d+' dni temu, ')+(/\d/.test(cardioZ(t).tekst)&&!trZ(t,{plan:[]}).ex.length?ost(n.k):'')+t})} // „jeszcze jedna seria 6” podyktowana po zapisaniu ławy to dalej ława
   return{jedz:notatki(raw,S.settings.kuch||'',D,cz).filter(n=>!n.t),tr:tr.filter(x=>{const o=trZ(x.t,{plan:[]});return o.ex.length||o.reszta||/\d/.test(x.t.replace(/^\d+ dni temu, /,''))})}} // „5 razy 5 na 100” bez ćwiczenia czeka w polu na dopisanie, a nie znika
 
 const ser=n=>pl(n,'seria','serie','serii'),serB=n=>pl(n,'serię','serie','serii'),komplet=(n,s)=>s.r>0&&s.r<=LIM.r&&(s.w!=null?s.w<=LIM.w:!noKg(n,'')); // w: null to brak ciężaru, a przy ćwiczeniu z masą ciała zwykły zapis
@@ -60,21 +64,23 @@ export function nowy(tekst,id){const R=plany();if(!R.some(x=>x.id===id))id=domys
   let naj=null,ile=-1;for(const x of [...R].sort((a,b)=>juz(b)-juz(a)||(b.id===id)-(a.id===id))){const o=trZ(tekst,{plan:x.ex.map(e=>({name:e.name})),znane:[],sek}),L=o.ex.filter(e=>e.name&&!e.brak),n=L.filter(e=>x.ex.some(q=>nz(q.name)===nz(e.name))).length;
     if(n>ile){ile=n;naj={x,wsp:o.reszta||n*2>=L.length&&n>0}}}
   const x=naj&&naj.x;return{id:'',name:naj&&naj.wsp?x.name:'Trening',ex:x?x.ex.map(e=>mkEx(e.name,+e.sets||1,e.reps,e)):[]}}
-/* Zapisuje listę jako zakończony trening albo dopisuje ją do treningu z tego dnia. Zwraca {id, przed: kopia sprzed dopisania albo null, name, pr: nazwa ćwiczenia z nowym rekordem} */
-export function nowyZapis(w,o){const D=shift(today(),o.dzien),b=o.byl,przed=b&&JSON.parse(JSON.stringify(b)),t=o.dzien?+pd(D)+19*36e5:Date.now(),L=o.L.filter(x=>!x.ten).map(x=>({...x,sets:x.sets.filter(s=>komplet(x.name,s))})).filter(x=>x.sets.length); // trening z innego dnia: umownie 19:00, jak przy cardio
+/* Zapisuje listę jako zakończony trening albo dopisuje ją do treningu z tego dnia. Zwraca {id, przed: kopia sprzed dopisania albo null, name, pr: nazwa ćwiczenia z nowym rekordem, cid: basen i cardio, każde to osobny wpis, co: ich opis} */
+export function nowyZapis(w,o){const C=o.C.filter(c=>!c.ten&&c.min>0),cid=C.map((c,i)=>{const id=uid(),end=o.dzien?+pd(shift(today(),o.dzien))+19*36e5+i:Date.now()+i;S.workouts[id]={id,kind:'cardio',name:c.name,date:shift(today(),o.dzien),start:end-c.min*6e4,end,min:c.min,...(c.m?{m:c.m}:{}),ex:[]};return id}),co=C.map(c=>c.name+', '+c.min+' min').join(', ');if(!o.ile)return{id:'',przed:null,name:co,pr:'',cid,co};
+  const D=shift(today(),o.dzien),b=o.byl,przed=b&&JSON.parse(JSON.stringify(b)),t=o.dzien?+pd(D)+19*36e5:Date.now(),L=o.L.filter(x=>!x.ten).map(x=>({...x,sets:x.sets.filter(s=>komplet(x.name,s))})).filter(x=>x.sets.length); // trening z innego dnia: umownie 19:00, jak przy cardio
   const pr=L.find(x=>best(x.name)>0&&Math.max(...x.sets.map(s=>s.w>0?e1(s.w,s.r):0))>best(x.name)+.01);let id=b&&b.id;
   const E=[];L.forEach((x,i)=>{const sets=x.sets.map(q=>({w:q.w==null?'':kg(q.w),r:q.r,done:true,t:t+i})),e=E.find(e=>nz(e.name)===nz(x.name)); // t rośnie co ćwiczenie, więc w historii zostaje kolejność ze zdania
     if(e)e.sets.push(...sets);else{const{sets:_,...e}=x.e||{name:x.name};E.push({...e,sets})}});
   if(b){for(const e of E){const q=b.ex.find(q=>nz(q.name)===nz(e.name));if(q)q.sets.push(...e.sets);else b.ex.push(e)}if(b.name==='Trening')b.name=w.name}
   else{id=uid();S.workouts[id]={id,date:D,start:t,end:t,name:w.name,ex:E}}
-  return{id,przed,name:S.workouts[id].name,pr:pr?pr.name:''}}
+  return{id,przed,name:S.workouts[id].name,pr:pr?pr.name:'',cid,co}}
 
 /* Zdanie -> wiersze: {k, name, e: ćwiczenie w treningu albo null, sets:[{w,r}], z: skąd serie, sure, alt, bez, brak i brakR: w ilu seriach nie padł ciężar i powtórzenia, waga: podpowiadany ciężar, mx i duzo: podejrzany ciężar, za dużo serii albo powtórzeń} albo null, gdy to zwykłe szukanie */
 export function lista(w,tekst){
   if(!/\S\s+\S/.test(tekst.trim()))return null;
   const znane=[...new Set(Object.values(S.workouts).filter(x=>x.end&&!x.kind).sort((a,b)=>b.start-a.start).flatMap(x=>x.ex.map(e=>e.name)))];
   const o=trZ(tekst,{plan:w.ex.map(e=>{const s=e.sets[0]||{};return{name:e.name,w:num(s.w)||num(e.tw),s:e.sets.length}}),znane,sek:n=>jp(n)==='s'}),byl=zrobiony(shift(today(),o.dzien),w.name); // byl: zapisany już trening z tego samego dnia, do niego się dopisuje
-  if(!o.reszta&&!o.ex.some(e=>e.plan||e.ost||(e.sets||[]).length))return null;
+  const D=shift(today(),o.dzien),C=cardioZ(tekst).L.map((c,i)=>{const k='#'+i+c.name,f=fix[k]||{},min=c.min||Math.round(f.min||0);return{k,name:c.name,f,brak:!c.min,min:min<=600?min:0,m:c.m,ten:cardios().some(w=>w.date===D&&w.name===c.name&&w.min===min&&(w.m||0)===c.m)}}); // ten: ten sam basen jest już zapisany
+  if(!C.length&&!o.reszta&&!o.ex.some(e=>e.plan||e.ost||(e.sets||[]).length))return null;
   const L=[],bez=[],jest=n=>w.ex.find(e=>nz(e.name)===nz(n)),dodaj=(x,z,zm)=>{const k=x.raw?nz(x.raw):'='+x.name,f=fix[k]||{},name=f.name||x.name||duza(x.raw),e=jest(name);
       let sets=z==='plan'?(e?zEx(e):[]):z==='ost'?(lastSets(name,w.id)||[]).map(s=>({w:String(s.w??'').trim()===''?null:num(s.w),r:num(s.r)||null})):x.sets.map(s=>({...s}));
       for(const q of zm||[]){const s=sets[q.i<0?sets.length+q.i:q.i];if(s){if(q.w!==undefined)s.w=q.w;if(q.r!==undefined)s.r=q.r}}
@@ -83,7 +89,7 @@ export function lista(w,tekst){
       L.push({k,raw:x.raw,name,e,sets,z,dw:x.dw,sure:!!f.name||x.sure||!!x.own,own:x.own&&!f.name,alt:x.alt||[],brak,brakR,f,waga:brak&&!f.kg&&cel?cel:0,mx:mx?oddW(name,mx,e?e.tw:0):0,duzo:!z&&sets.length>10?ser(sets.length):!z&&jp(name)!=='s'&&sets.some(s=>s.r>50)?Math.max(...sets.map(s=>s.r||0))+' powtórzeń':'',...juzSa(byl&&byl.ex.find(q=>nz(q.name)===nz(name)),sets)})};
   for(const x of o.ex){if(x.brak){bez.push(x.name);continue}dodaj(x,x.plan?'plan':x.ost?'ost':'',x.zm)}
   if(o.reszta){const byl=new Set([...L.map(x=>nz(x.name)),...bez.map(nz)]);for(const e of w.ex)if(!byl.has(nz(e.name))&&e.sets.some(s=>!s.done))dodaj({name:e.name,sure:true},o.reszta===2?'ost':'plan')}
-  return{L,bez,pom:o.pom,dzien:o.dzien,byl,ile:L.reduce((n,x)=>n+(x.ten?0:x.sets.filter(s=>komplet(x.name,s)).length),0)}}
+  return{L,C,bez,pom:o.pom,dzien:o.dzien,byl,cile:C.filter(c=>!c.ten&&c.min>0).length,ile:L.reduce((n,x)=>n+(x.ten?0:x.sets.filter(s=>komplet(x.name,s)).length),0)}}
 
 const zapis=(n,L)=>{const g=[];for(const s of L){const w=s.w>0?(BWX.test(n)?'+':'')+kg(s.w):noKg(n,'')&&s.w==null?'–':'',l=g[g.length-1];if(l&&l.w===w)l.r.push(s.r??'–');else g.push({w,r:[s.r??'–']})} // 80 × 8, 8, 7 · – to brak liczby
   return g.map(x=>(x.w?x.w+'\u00a0×\u00a0':'')+x.r.join(', ')).join(' · ')+(jp(n)==='s'?'\u00a0s':'')};
@@ -93,11 +99,13 @@ function wiersz(x){
   const op=[!x.sets.length?x.z==='plan'?'nie ma tego w planie na dziś':'nie wiem, jakie serie':x.z==='plan'?'jak w planie':x.z==='ost'?'jak ostatnio':'',!x.sure&&`„${x.raw}”, sprawdź, czy o to chodzi`,x.own&&'nie ma na liście, wejdzie pod tą nazwą',x.ten?'już zapisane':x.juz&&`masz już ${ser(x.juz)}, te dojdą`,x.duzo&&`aż ${x.duzo}, sprawdź`,x.dw&&'sprawdź ciężar i serie',x.mx&&`dotąd najwięcej ${kg(x.mx)} kg, sprawdź ciężar`,zle&&x.sets.length&&`${zle===x.sets.length?'':ser(zle)+' '}bez ${bk&&br?'ciężaru i powtórzeń':bk?'ciężaru':'powtórzeń'}, dopisz, żeby się ${zle===x.sets.length||zle===1?'zapisało':'zapisały'}`].filter(Boolean);
   const ch=(x.sure?'':b(`data-n="${esc(x.name)}"`,'Tak')+x.alt.map(a=>b(`data-n="${esc(a)}"`,a)).join(''))+(x.brak?pole(x,'kg','Ile kg?','Ciężar'):'')+(x.brakR?pole(x,'r','Ile powt.?','Powtórzenia'):'')+(x.waga?b(`data-w="${x.waga}"`,`Ciężar z planu: ${kg(x.waga)} kg`):'');
   return`<div class="zpx tr-zd${x.z||x.ten?' pl':''}"><div class="row"><div>${esc(x.name)}${x.sets.length?`<b>${esc(zapis(x.name,x.sets))}</b>`:''}${op.length?`<small>${esc(duza(op.join(' · ')))}</small>`:''}</div></div>${ch?`<div class="chips zda">${ch}</div>`:''}</div>`}
+const wierszC=c=>{const op=c.ten?'już zapisane':c.min?'':'nie wiem, ile minut';
+  return`<div class="zpx tr-zd${c.ten?' pl':''}"><div class="row"><div>${esc(c.name)}<b>${esc([c.min?c.min+'\u00a0min':'',cdist(c)].filter(Boolean).join(' · '))}</b>${op?`<small>${esc(duza(op))}</small>`:''}</div></div>${c.brak?`<div class="chips zda">${pole(c,'min','Ile min?','Czas')}</div>`:''}</div>`};
 const DN=['Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'];
 export const dzienN=d=>d?d===-1?'Wczoraj':DN[pd(shift(today(),d)).getDay()]+', '+dshort(shift(today(),d)):'';
 /* Nad przyciskiem, zawsze na widoku: czego Szlif nie zrozumiał, a przy dłuższej liście także to, co się nie zapisze i co trzeba sprawdzić, bo te wiersze mogą być przewinięte. */
 const uwagi=o=>{const L=o.L.length>2?o.L:[],k=x=>x.length>60?x.slice(0,60)+'…':x,nie=L.filter(x=>!x.ten&&!x.sets.some(s=>komplet(x.name,s))),spr=L.filter(x=>!nie.includes(x)&&(!x.sure||x.duzo||x.mx||x.dw)),n=(t,l)=>l.length?t+': '+esc(l.map(x=>x.name).join(', ')):'';
-  return[o.pom.length?'Pominięte: '+esc(o.pom.map(k).join('; ')):'',n('Nie zapisze się',nie),n('Sprawdź',spr)].filter(Boolean).map(t=>`<span>${t}</span>`).join('')};
-export function rysuj(o,potem=''){const D=dzienN(o.dzien),nap=!o.ile?'Zapisz':o.byl?`Dopisz ${serB(o.ile)} do: ${esc(o.byl.name)}`:`Zapisz ${serB(o.ile)}`;
-  return`<div class="card">${o.L.map(wiersz).join('')}${o.bez.length?`<div class="row tr-bez"><div>Bez: ${esc(o.bez.join(', '))}</div></div>`:''}</div>`+
-    `<div class="btns sbar"><p class="tr-uw">${uwagi(o)}${potem}</p><button class="btn" data-a="tzNowy"${o.ile?'':' disabled'}>${nap}${D?' · '+D:''}</button></div>`}
+  return[o.pom.length?'Pominięte: '+esc(o.pom.map(k).join('; ')):'',n('Nie zapisze się',[...nie,...(o.L.length+o.C.length>2?o.C.filter(c=>!c.ten&&!c.min):[])]),n('Sprawdź',spr)].filter(Boolean).map(t=>`<span>${t}</span>`).join('')};
+export function rysuj(o,potem=''){const D=dzienN(o.dzien),cn=o.C.filter(c=>!c.ten&&c.min>0).map(c=>c.name.toLowerCase()).join(' + '),nap=!o.ile?(cn?'Zapisz '+cn:'Zapisz'):(o.byl?`Dopisz ${serB(o.ile)} do: ${esc(o.byl.name)}`:`Zapisz ${serB(o.ile)}`)+(cn?' + '+cn:'');
+  return`<div class="card">${o.L.map(wiersz).join('')}${o.C.map(wierszC).join('')}${o.bez.length?`<div class="row tr-bez"><div>Bez: ${esc(o.bez.join(', '))}</div></div>`:''}</div>`+
+    `<div class="btns sbar"><p class="tr-uw">${uwagi(o)}${potem}</p><button class="btn" data-a="tzNowy"${o.ile||o.cile?'':' disabled'}>${nap}${D?' · '+D:''}</button></div>`}

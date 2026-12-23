@@ -34,7 +34,7 @@ const LATKI = {
     ["code,product_name,product_name_pl,", "code,product_name,product_name_en,"],
     ["p.product_name_pl||p.product_name", "p.product_name_en||p.product_name"]],
   'core/szukaj.js': [ // bez polskiej odmiany i polskiej mowy potocznej: liczba mnoga i tyle
-    [/import \{stem\} from [^\n]*/, "const stem=w=>w.length<4?w:w.replace(/(ies|y)$/,'').replace(/(o|s|x|ch|sh)es$/,'$1').replace(/([^s])s$/,'$1');"],
+    [/import \{stem,zdrob\} from [^\n]*/, "const zdrob=()=>[],stem=w=>w.length<4?w:w.replace(/(ies|y)$/,'').replace(/(o|s|x|ch|sh)es$/,'$1').replace(/([^s])s$/,'$1');"],
     [/Object\.fromEntries\(Object\.entries\(\{'kurczak'[\s\S]*?\)\);/, '{};'],
     [/const MALE=[^,]*,/, 'const MALE=/^(with|and|of|in|a|the)$/,']],
   'core/miary.js': [["const nzp=n=>nz(n);", "import {plFood} from './jezyk.js?v=" + VER + "';\nconst nzp=n=>nz(plFood(n));"]],

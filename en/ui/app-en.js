@@ -167,7 +167,7 @@ const wagaP=()=>{const w=day(today()).weight;if(!w&&!lastW())return dkBtn('data-
 const posilekP=m=>{const k=ileM(m)?'':karta(cur,m);return k?`<div class="pls dkm"><div class="naCz">${k}</div><button class="inne" data-a="add" data-m="${m}" aria-label="${MEALS[m]}: something else">${IC.plus}${DKP[m]}</button></div>`:`<div class="pls dkm"><button class="btn" data-a="add" data-m="${m}">+ ${DKP[m]}</button></div>`};
 const dkBtn=(a,t,x='')=>`<div class="pls"><button class="btn" ${a}>${t}</button>${x}</div>`,dkX=(a,l)=>`<button class="ib" ${a} aria-label="${l}">${IC.x}</button>`;
 function dodatek(gotowe){ // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia dopiero, gdy posiłki są wpisane, a nowa lista zakupów od 14 albo po posiłkach
-  const ch=cHabit();if((gotowe||new Date().getHours()>=14)&&ch&&ch.d===new Date().getDay()&&!cardios().some(w=>w.date===today()))return{k:'swimming',n:ch.name,c:()=>dkBtn(`data-a="cQuick" data-n="${esc(ch.name)}"`,`Save: ${esc(ch.name)}, ${cmin||cPrev(ch.name)} min`)}; // w dniu, w którym się go zwykle robi; rano nie zajmuje miejsca
+  const ch=cHabit();if((gotowe||new Date().getHours()>=14)&&ch&&ch.ile>1&&ch.d===new Date().getDay()&&lsGet('fit.bas')!==today()&&!cardios().some(w=>w.date===today()))return{k:'swimming',n:ch.name,c:()=>dkBtn(`data-a="cQuick" data-n="${esc(ch.name)}"`,`Save: ${esc(ch.name)}, ${cmin||cPrev(ch.name)} min`,dkX('data-a="basX"','Skip'))}; // w dniu, w którym się go zwykle robi (od dwóch razy); rano nie zajmuje miejsca, a pominięty oddaje kolejkę zakupom
   if(gotowe&&kopiaT())return{k:'kopia',n:'Backup',c:()=>dkBtn('data-a="backup"','Save a backup',dkX('data-a="nagLater"','Later'))};
   if((gotowe||new Date().getHours()>=14)&&celStan().z)return{k:'cel',n:'Goal',c:()=>dkBtn('data-a="celP"',celPyt(celStan()))};
   if(gotowe&&revNow())return{k:'cel',n:'Goal',c:()=>dkBtn('data-a="kal"','See goal review')};
@@ -177,7 +177,7 @@ function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(n
   if(/^m/.test(dkS||'')&&ileM(+dkS[1])>dkI)dkS=null;
   const p=D&&(D.k==='stol'||np<0)?D.k:W&&h<11&&!day(cur).weight&&wazyS()?'waga':'m'+(np<0?3:np),x=Q.find(q=>q.k===dkS)||Q.find(q=>q.k===p);
   return`<div class="dk">${x.c()}<div class="plb" role="group" aria-label="What to log">${Q.map(q=>`<button data-a="dkSel" data-k="${q.k}" aria-pressed="${q===x}">${esc(q.n)}</button>`).join('')}</div></div>`}
-function saveWt(v){if(dkS==='waga')dkS=null;const k=today(),d=day(k,1),o=d.weight;d.weight=v;put('days',k);render();toast('Weight today: '+d1(v)+' kg',()=>{if(o)d.weight=o;else delete d.weight;put('days',k);render()})}
+function saveWt(v,ms){if(dkS==='waga')dkS=null;const k=today(),d=day(k,1),o=d.weight;d.weight=v;put('days',k);render();toast('Weight today: '+d1(v)+' kg',()=>{if(o)d.weight=o;else delete d.weight;put('days',k);render()});if(ms)tZa(ms)}
 let cmin=0;const cPrev=n=>(cardios().filter(w=>w.name===n).sort((a,b)=>b.start-a.start)[0]||{min:45}).min;
 const grpOf=i=>{const k=gkey(i),l=day(cur).items.filter(x=>gkey(x)===k);return l.includes(i)?l:[i]};
 function rowItem(g){const i=g[0],n=g.length,t=tot(g);
@@ -1067,7 +1067,7 @@ const A={
     const pb=best(e.name,w.id),t=L.reduce((a,s)=>v(s)>v(a)?s:a),pr=num(t.w)>0&&pb>0&&v(t)>Math.max(pb,...e.sets.filter(s=>s.done).map(v),0)+.01;
     const p0=[restEnd,restLen];L.slice(0,-1).forEach(s=>{s.done=true;s.t=Date.now()});A.tick(at(L[L.length-1]));
     toast((pr?'New record! ':'')+e.name+': '+pl(L.length,'set saved','sets saved','sets saved'),()=>{L.forEach((s,i)=>{s.done=false;delete s.t;if(pw)s.w=pw[i]});[restEnd,restLen]=p0;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);selS=null;put('workouts',w.id);render()})},
-  wSame(){const k=Object.keys(S.days).filter(k=>S.days[k].weight).sort().pop();if(k)saveWt(S.days[k].weight)},
+  wSame(){const k=Object.keys(S.days).filter(k=>S.days[k].weight).sort().pop();if(k)saveWt(S.days[k].weight,2600)}, // krótko, bo komunikat chowa „Cały dzień jak wczoraj”
   cQuick(d){const min=cmin||cPrev(d.n),id=uid();cmin=0;S.workouts[id]={id,kind:'cardio',name:d.n,date:today(),start:Date.now()-min*6e4,end:Date.now(),min,ex:[]};put('workouts',id);render();gone();toast('Saved: '+d.n+', '+min+' min',()=>{del('workouts',id);render()})},
   setSel(d){moveS(+d.e,+d.s)},
   exOtw(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;const i=e.sets.findIndex(s=>!s.done);moveS(+d.e,i<0?e.sets.length-1:i)}, // zwinięte ćwiczenie: pierwsza niezrobiona seria, a w skończonym ostatnia, do poprawki
@@ -1229,6 +1229,7 @@ const A={
       if(r(k)!==g.kcal||p!==g.p){if(g.kcal>0&&!k)o.propNie=1;Object.assign(o,wlasny(r(k),p),{band:null,pr:null});if(g.prof){delete g.prof.at;delete g.prof.pocz}} // własny cel: pasmo ± 5%, białko „co najmniej”, bez przeglądu
     }
     Object.assign(S.settings,o);put('settings','main');close();render();if(k!==bylo.kcal||k&&k<1200)toast(k?'Goal: '+r(k)+' kcal'+(k<1200?'. '+KLOW:''):'No calorie goal',cof)},
+  basX(){lsSet('fit.bas',today());dkS=null;render();gone();toast('Skipped for today',()=>{lsSet('fit.bas','');render()})},
   nagLater(){S.nagAt=Date.now()+3*864e5;persist();render()},
   async backup(){
     const json=JSON.stringify(S),name='szlif-'+today(),done=()=>{S.backupAt=Date.now();persist();close();render();toast('Backup ready. Keep it in Files or on a drive.')};

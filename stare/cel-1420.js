@@ -1,0 +1,17 @@
+// 1.42.0: „Policz od nowa” z wagą z klawiatury („Zapisz” ma zostać nad klawiaturą) i zmiana samych kalorii, po której widełki białka zostają. Prawdziwy palec i klawiatura, dane zmyślone.
+module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P),{js,shot,log,sleep,pilot}=P,{tap,gdzie,suw}=G,SYM=P.UDID!=='x';
+await P.palec.jest(600000);await P.strona.jest(240000);await P.serwuj();await G.laduj();
+const wolno=()=>js(()=>{if(window.__wolno)return;window.__wolno=1;const s=window.setTimeout.bind(window);window.setTimeout=(f,t,...a)=>s(f,t===6000||t===9000||t===2600?120000:t,...a)}),
+  toast=()=>js(()=>{const t=document.querySelector('#toast');return t.classList.contains('on')?t.innerText.replace(/\s+/g,' '):''}),
+  zamknij=()=>js(()=>{document.activeElement.blur();const c=document.querySelector('#sheet .top [data-a=close]');if(document.querySelector('#shade.on')&&c)c.click()}),
+  krok=async(n,f)=>{try{await f()}catch(e){log(n+' PRZERWANE '+String(e&&e.message||e).slice(0,300));await shot('blad-'+n.replace(/ /g,'-'));await zamknij();await sleep(700)}},
+  kb=()=>js(()=>Math.round(innerHeight-visualViewport.height)),
+  ust=()=>js(()=>{const s=JSON.parse(localStorage['fit.v1']).settings;return{kcal:s.kcal,p:s.p,pr:s.pr,band:s.band}}),
+  widac=(...s)=>js(s=>{const vv=visualViewport,dol=vv.offsetTop+vv.height;return s.map(s=>{const e=[...document.querySelectorAll(s)].filter(e=>e.getClientRects().length)[0];if(!e)return s+': brak';const q=e.getBoundingClientRect(),t=document.elementFromPoint(q.x+q.width/2,q.y+q.height/2);return s+': '+Math.round(q.top)+'–'+Math.round(q.bottom)+(q.top>=vv.offsetTop&&q.bottom<=dol?' widać':' POZA')+(t&&(t===e||e.contains(t)||t.contains(e))?'':' pod '+(t?t.tagName+'.'+t.className:'niczym'))}).join(' | ')+' | dół '+Math.round(dol)},s);
+await G.dane();await js(()=>localStorage.setItem('fit.pas','9'));await G.laduj();await wolno();
+await krok('policz od nowa',async()=>{await tap('.sum .ring',0,{po:1200});await tap('#sheet .zpg [data-a=cel]',0,{po:1200});await shot('policz');log('policz',await widac('#obw','#sk','#obz'));
+  for(const[k,i]of[['goal',0],['sex',1],['age',1]])if(await gdzie(`#sheet [data-a=obSet][data-k=${k}]`,i))await tap(`#sheet [data-a=obSet][data-k=${k}]`,i,{po:700});
+  await tap('#obw',0,{po:1800});log('waga, klawiatura',await kb(),await G.pole(),await widac('#obw','#obz'));await shot('waga-klawiatura');if(SYM&&await kb()<100)throw new Error('klawiatura nie wyjechała');await pilot('pisz',{t:'81'});await sleep(900);log('po wpisaniu',await widac('#obw','#obz'),await js(()=>document.querySelector('#obz').innerText));await shot('waga-wpisana');
+  await tap('#obz',0,{po:1500,wid:false});log('zapisane',await ust(),'|',await toast(),'| klawiatura',await kb());await shot('zapisane')});
+await krok('same kalorie',async()=>{await js(()=>scrollTo(0,0));await tap('.sum .ring',0,{po:1200});log('przed',await js(()=>document.querySelector('#sheet').innerText.replace(/\s+/g,' ').slice(0,220)));const q=await gdzie('#sk');await suw(q.x,q.y,q.x-44,q.y,360,{przed:120,po:160});await sleep(900);log('po palcu',await js(()=>document.querySelector('#sheet').innerText.replace(/\s+/g,' ').slice(0,220)));await shot('same-kalorie');await tap('#sheet [data-a=saveS]',0,{po:1300,wid:false});log('zapisane',await ust(),'|',await toast());await shot('widelki')});
+await shot('koniec');await G.bledy()};

@@ -19,5 +19,5 @@ A=[('dictatetext',{'UUID':D,'WFSpeechLanguage':'pl-PL','WFDictateTextStopListeni
 ('notification',{'WFNotificationActionTitle':'Mam','WFNotificationActionBody':tok(O,[out(D,'Podyktowany tekst')]),'WFNotificationActionSound':True})]
 P={'WFWorkflowActions':[{'WFWorkflowActionIdentifier':'is.workflow.actions.'+i,'WFWorkflowActionParameters':p}for i,p in A],
 'WFWorkflowClientVersion':'2605.0.5','WFWorkflowMinimumClientVersion':900,'WFWorkflowMinimumClientVersionString':'900','WFWorkflowHasOutputFallback':False,'WFWorkflowHasShortcutInputVariables':False,
-'WFWorkflowIcon':{'WFWorkflowIconStartColor':255,'WFWorkflowIconGlyphNumber':59511},'WFWorkflowImportQuestions':[],'WFWorkflowInputContentItemClasses':[],'WFWorkflowOutputContentItemClasses':[],'WFWorkflowTypes':[],'WFQuickActionSurfaces':[],'WFWorkflowName':'Kuchnia'}
+'WFWorkflowIcon':{'WFWorkflowIconStartColor':255,'WFWorkflowIconGlyphNumber':59511},'WFWorkflowImportQuestions':[],'WFWorkflowInputContentItemClasses':[],'WFWorkflowOutputContentItemClasses':[],'WFWorkflowTypes':[],'WFQuickActionSurfaces':[],'WFWorkflowName':'Szlif'}
 open(sys.argv[1],'wb').write(plistlib.dumps(P,fmt=plistlib.FMT_BINARY))

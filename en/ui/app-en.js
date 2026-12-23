@@ -278,8 +278,9 @@ function wuSet(e,ei){ // rozgrzewka i krążki do nowego ciężaru
   const wu=$('#wu'+ei),x=wuT(e);if(wu&&wu.textContent!==x){wu.textContent=x;wu.hidden=!x}}
 function setVal(w,ei,si,f,v,src){ // nowa wartość w serii; za kilogramami idą kolejne niezrobione serie z tą samą liczbą
   // za powtórzeniami tylko przy pierwszym razie, bo wtedy dół zakresu z planu to domysł. Z celem i w pustych seriach zmiana dotyczy jednej (decyzja z 1.22.2)
-  const e=w.ex[ei],old=e.sets[si][f],show=j=>{const s=e.sets[j],k=document.querySelector(`.sk[data-e="${ei}"][data-s="${j}"]`),el=document.querySelector(`input[data-f="${f}"][data-e="${ei}"][data-s="${j}"]`);
+  const e=w.ex[ei],show=j=>{const s=e.sets[j],k=document.querySelector(`.sk[data-e="${ei}"][data-s="${j}"]`),el=document.querySelector(`input[data-f="${f}"][data-e="${ei}"][data-s="${j}"]`);
     if(k){k.querySelector('[data-p=w]').textContent=skP(e,s);k.querySelector('[data-p=r]').textContent=s.r||'–';k.setAttribute('aria-label',skA(e,s,j))}if(el&&el!==src)el.value=cm(v)};
+  let old=e.sets[si][f];if(f==='r'&&src){if(!num(v)&&num(old))src.dataset.ost=old;else if(!num(old))old=src.dataset.ost} // skasowana i wpisana od nowa liczba dalej wie, co było przed skasowaniem
   e.sets[si][f]=v;show(si);
   if(f==='w'||num(v)&&num(old)&&e.tw==null&&!lastSets(e.name,w.id))for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x[f])!==String(old))break;x[f]=v;show(j)}
   if(f==='w')document.querySelectorAll('.ex.on .pr').forEach(x=>x.classList.remove('pr')); // to już nie propozycja

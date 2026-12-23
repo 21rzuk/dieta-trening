@@ -4,7 +4,7 @@
 //   node tests/tester --tylko=zadania     część: ekrany, zadania, pola, losowo, zapis (można kilka po przecinku; --dwa to samo co --tylko=ekrany)
 //   node tests/tester --folder=/inna/wersja   albo --url=http://localhost:8123/   bada inną wersję niż ta obok
 //   --razem=folder1,folder2   składa wyniki części puszczonych osobno (OUT każdej z nich) w jeden raport; z --zapisz także w punkt odniesienia
-//   --po=folder   zwiedzanie następnych osób: tylko to, czego nie sprawdziła część z tego folderu (OUT osoby „wszystko”)
+//   --po=folder   zwiedzanie następnych osób: tylko to, czego nie sprawdziła część z tego folderu (OUT osoby „wszystko”); z --tylko=pola od razu złe liczby w polach, które ona znalazła
 //   --start=en/  wersja angielska;  --osoba=nauka,zakupy  tylko te osoby w zwiedzaniu ekranów
 //   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --tekst=23  „Większy tekst” z iPhone'a (17 to zwykły);  --rowno=3  mniej naraz na słabszym komputerze;  OUT=folder  gdzie raport
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. Czas aplikacji stoi (zegar.js), więc to samo ziarno daje tę samą drogę klikania.
@@ -82,7 +82,7 @@ async function klikaj(o,nr){
     // „Cofnij” ma wrócić dokładnie do stanu sprzed stuknięcia
     if(po[1].n>przed[1].n&&po[1].cofnij&&po[1].on&&sens(st)!==stan0&&los()<.5){await tel.krok(p,250);const pasek=()=>p.evaluate(()=>{const b=document.querySelector('#toast button'),r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y);return r.width?{x,y,klaw:!!h&&h.id==='klaw'}:null});let r=await pasek();if(r&&r.klaw){await zglos(p,o,'pod-klawiatura',ekran,'#toast','„Cofnij” jest pod klawiaturą',kroki);await gotowe(p);r=await pasek()}
       if(r){await tel.dotknij(p,r.x,r.y,120);kroki.push('Cofnij');
-      const wrocil=sens(await tel.czytaj(p)),bez=x=>/^save(Food|Portion)$/.test(c.a)?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x; // własny produkt i produkt z bazy online zostają na liście, cofa się tylko wpis
+      const wrocil=sens(await tel.czytaj(p)),bez=x=>/^(save(Food|Portion)|etyAdd)$/.test(c.a)?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x; // własny produkt i produkt z bazy online zostają na liście, cofa się tylko wpis
       if(bez(bezId(wrocil))!==bez(bezId(stan0)))await zglos(p,o,'cofnij',ekran,c.sig,`po „${po[1].txt.slice(0,50)}” różni się: ${roznica(stan0,wrocil)}`,kroki)}}
     if(k%30===29){const a=sens(await tel.czytaj(p));await tel.odNowa(p);const c2=sens(await tel.czytaj(p));kroki.push('zamknięcie i ponowne otwarcie');
       const stary=new Set(Object.entries(JSON.parse(a).workouts||{}).filter(([,w])=>!w.end&&w.start<NOW-4*36e5).map(([id])=>id)),bez=x=>{const s=JSON.parse(x);s.workouts=Object.fromEntries(Object.entries(s.workouts||{}).filter(([id])=>!stary.has(id)));return JSON.stringify(s)}; // trening bez ruchu od 4 godzin aplikacja sama kończy przy starcie
@@ -93,7 +93,7 @@ async function klikaj(o,nr){
 
 // ---- zadania z zegarkiem: prawdziwy dotyk, klawiatura iPhone'a i każda znana droga ----
 async function przejdz(p,droga,m){m.slad=[];for(const krok of droga){m.slad.push(await p.evaluate(()=>__T.ekran())+': '+krok);const[s0,v]=Array.isArray(krok)?krok:[krok],s=s0.replace(/^\?/,''),wez=()=>p.evaluate(s=>{const e=__T.wez(s);if(!e)return null;const r=e.getBoundingClientRect(),widac=r.top>=0&&r.bottom<=innerHeight;return{...__T.cel(),widac,ma:document.activeElement===e,pole:/INPUT|TEXTAREA/.test(e.tagName)}},s);
-    let c=await wez();if(!c&&s!==s0)continue;if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania==='klawiatura'){await gotowe(p);c=await wez()}if(/^komunikat/.test(c.zaslania)){m.czekanie=s;await tel.krok(p,6500);c=await wez()}if(c.zaslania)throw new Error(`${s} zasłania ${c.zaslania}`);if(!c.widac)m.przewiniecia++;
+    let c=await wez();if(!c&&s!==s0)continue;if(!c&&(await p.evaluate(()=>__T.toast())).on){m.czekanie=s;await tel.krok(p,6500);c=await wez()}if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania==='klawiatura'){await gotowe(p);c=await wez()}if(/^komunikat/.test(c.zaslania)){m.czekanie=s;await tel.krok(p,6500);c=await wez()}if(c.zaslania)throw new Error(`${s} zasłania ${c.zaslania}`);if(!c.widac)m.przewiniecia++;
     if(typeof v==='number'){await p.evaluate(dx=>__T.ciag('',dx),v*12+Math.sign(v)*7);m.ruchy++;await tel.krok(p,400);continue}
     if(v===undefined){await tel.dotknij(p,c.x,c.y,640);m.ruchy++;continue}
     if(!c.ma){await tel.dotknij(p,c.x,c.y,640);m.ruchy++;if(!await p.evaluate(()=>document.activeElement===__T.ruszona))throw new Error(`${s} nie dostaje kursora`)}
@@ -147,10 +147,11 @@ else (async()=>{
   const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,start:arg('start',''),tekst:+arg('tekst',0)});fs.mkdirSync(OUT,{recursive:true});
   const O=osoby(NOW),t0=Date.now(),E=ekrany({tel,rob,zglos}),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
   const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else for(const x of e.co)mapa.get(k).co.add(x)};
-  const kopia=L=>new Map([...L].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}])),juz=arg('po','')?kopia(JSON.parse(fs.readFileSync(path.join(arg('po',''),'czesc.json'),'utf8')).juz):new Map(); // co już sprawdzone
+  const kopia=L=>new Map([...L].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}])),po=arg('po','')&&JSON.parse(fs.readFileSync(path.join(arg('po',''),'czesc.json'),'utf8')),juz=po?kopia(po.juz):new Map(); // co już sprawdzone
+  if(po)for(const[k,x]of po.pola)E.pola.set(k,{...x,o:kto(x.o)});
   if(!arg('url',''))for(const[f,e]of pliki(folder,arg('start','')))await zglos(null,{id:'pliki'},'bez-internetu','Pliki',f,`${f}: ${e}`,[]);
   await Promise.all([
-    robi('ekrany')||robi('pola')?(async()=>{const T=arg('osoba',robi('ekrany')?'':'wszystko').split(',').filter(Boolean),z=id=>!T.length||T.includes(id);if(z('wszystko'))dolacz(await E.zwiedzaj(kto('wszystko'),{juz}));
+    robi('ekrany')||robi('pola')?(async()=>{const T=arg('osoba',robi('ekrany')?'':'wszystko').split(',').filter(Boolean),z=id=>!T.length||T.includes(id);if(z('wszystko')&&(!po||robi('ekrany')))dolacz(await E.zwiedzaj(kto('wszystko'),{juz}));
       await Promise.all(O.filter(o=>o.id!=='wszystko'&&(o.tylko==='ekrany'||T.length||/^(nowa|balagan)$/.test(o.id))&&z(o.id)).map(async o=>dolacz(await E.zwiedzaj(o,{juz:kopia(juz)}))));if(robi('pola'))await E.pomylki()})():0,
     robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('zapis')?uszkodzone():0,
     ...(robi('losowo')?O.filter(o=>!o.tylko).map(klikaj):[])]);
@@ -158,5 +159,5 @@ else (async()=>{
   // przyciski z kodu, których nikt nie zobaczył: tego tester nie sprawdził i trzeba dopisać osobę albo tekst do pola
   const istnieje=[...new Set([...kod.replace(/<label[^>]*>/g,'').matchAll(/data-a=\\?"([A-Za-z]\w*)\\?"/g)].map(m=>m[1]))];
   koniec({wersja:tel.wersja,ziarno:ZIARNO,czesci:CZESCI.length?arg('osoba','')?CZESCI.map(x=>x==='ekrany'?x+':'+arg('osoba',''):x):CZESCI:WSZYSTKO,akcje:akcje+E.licz.przyciski,losowych:akcje,sekundy:s(),otwarc:tel.otwarc,osoby:podsumowanie,czasy,ekrany:[...new Set([...widziane.keys(),...mapa.keys()])],
-    mapa:Object.fromEntries([...mapa].map(([k,e])=>[k,{...e,co:[...e.co]}])),istnieje,byly:[...new Set([...[...mapa.values()].flatMap(e=>[...e.co]).map(k=>k.split(' ')[0]),...losowe,...E.POMIN])],bezWpisu:[...E.bezWpisu],urwane:E.urwane,lista:[...znalezione.values()],juz:[...juz].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:[...v.t]}])});
+    mapa:Object.fromEntries([...mapa].map(([k,e])=>[k,{...e,co:[...e.co]}])),istnieje,byly:[...new Set([...[...mapa.values()].flatMap(e=>[...e.co]).map(k=>k.split(' ')[0]),...losowe,...E.POMIN])],bezWpisu:[...E.bezWpisu],urwane:E.urwane,lista:[...znalezione.values()],juz:[...juz].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:[...v.t]}]),pola:[...E.pola].map(([k,x])=>[k,{...x,o:x.o.id}])});
 })().catch(e=>{console.error(e);process.exit(2)});

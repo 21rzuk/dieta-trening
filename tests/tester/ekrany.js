@@ -33,7 +33,7 @@ module.exports=({tel,rob,zglos})=>{const WPISY={...wpisy,...(tel.en?wpisy.en:{})
       if(inny){const stare=new Set(zleDane(s0).map(String));for(const x of zleDane(s1))if(!stare.has(String(x)))await zglos(p,o,x[0],ekran,sig,x[1],opisy)}
       if(!cel&&po.toast.on&&po.toast.n>przed.toast.n){const z=await p.evaluate(()=>__T.zakrywa());if(z)await zglos(p,o,'komunikat-zaslania',tu.ekran,`[${z.k}]`,`„${po.toast.txt.slice(0,40)}” leży na „${z.txt}”`,opisy)}
       const pod=!cel&&po.toast.on&&po.toast.n>przed.toast.n&&await p.evaluate(()=>__T.podKomunikatem()),trafiony=cel&&await cel(s1||JSON.parse(po.zapis),p),para=ost.typ==='stuk'&&(r.inne||PRZELACZNIK.has(ost.a)),v=para&&await wyglad(p);await niewygody(p,o,tu,opisy);
-      if(zmiana&&po.toast.cofnij&&po.toast.on&&po.toast.n>przed.toast.n&&await p.evaluate(()=>__T.cofnij())){await tel.krok(p);const bez=x=>/^save(Food|Portion)$/.test(ost.a||'')?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x,z2=sens(await tel.czytaj(p)); // własny produkt zostaje na liście, cofa się tylko wpis
+      if(zmiana&&po.toast.cofnij&&po.toast.on&&po.toast.n>przed.toast.n&&await p.evaluate(()=>__T.cofnij())){await tel.krok(p);const bez=x=>/^(save(Food|Portion)|etyAdd)$/.test(ost.a||'')?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x,z2=sens(await tel.czytaj(p)); // własny produkt zostaje na liście, cofa się tylko wpis
         if(bez(bezId(z2))!==bez(bezId(z0)))await zglos(p,o,'cofnij',ekran,sig,`po „${po.toast.txt.slice(0,50)}” różni się: ${roznica(z0,z2)}`,[...opisy,'„Cofnij”'])}
       if(para){licz.pary++;await tel.zamknij(p);p=await tel.otworz(o);await dojdz(p,w.kroki.slice(0,-1));await zrob(p,{...ost,razy:2});const v2=await wyglad(p),a=bezId(z1||sens(JSON.parse(po.zapis))),b=bezId(sens(await tel.czytaj(p)));
         if(a!==b||v!==v2||p.bledy.length)await zglos(p,o,'dwa-razy',ekran,sig,`${nazwa(ost)}: ${r.inne?`po pierwszym stuknięciu pod palcem jest ${r.nazwa}, a drugie go włącza`:'drugie stuknięcie cofa pierwsze'}. ${p.bledy[0]||(a!==b?roznica(a,b):v+' → '+v2)}`,[...opisy.slice(0,-1),`dwa szybkie stuknięcia w ${nazwa(ost)}`])}
@@ -68,4 +68,4 @@ module.exports=({tel,rob,zglos})=>{const WPISY={...wpisy,...(tel.en?wpisy.en:{})
     catch(e){urwane.push(`pole ${k}: ${e.message.split('\n')[0]}`)}finally{await tel.zamknij(p)}}))));
   // krok drogi w zapisie zadania.js: „tpl k=x” to [data-a="tpl"][data-k="x"]
   const selektor=k=>{const[n,...d]=k.k.split(' '),s=(/^[#.]|^(button|input|pas-n|select|textarea)\b/.test(n)?n:`[data-a="${n}"]`)+d.map(x=>{const[a,b]=x.split('=');return`[data-${a}="${b}"]`}).join('');return k.typ==='pole'?[s,k.v]:k.typ==='ciag'?[s,2*Math.sign(k.dx)]:s};
-  return{zwiedzaj,pomylki,selektor,licz,bezWpisu,urwane,POMIN}};
+  return{zwiedzaj,pomylki,selektor,licz,bezWpisu,urwane,pola,POMIN}};

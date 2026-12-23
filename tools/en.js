@@ -109,7 +109,7 @@ const LATKI = {
     [/import \{SEK,bialko[^\n]*\n/, ''],
     // gotowanie głosem i skrót na iPhone'a znają tylko polskie słowa
     [/import \{bezNazwy,garnek[^\n]*\n/, ''],
-    [/import \{oczysc[^\n]*\n/, ''],
+    [/import \{jedna,oczysc[^\n]*\n/, ''],
     [/  kuchnia\(\)\{const on=[\s\S]*?(?=  dieta\(\)\{const g)/, ''],
     ["${SKROT?`<button class=\"row\" data-a=\"settings\" data-s=\"kuchnia\"><div>Mów bez otwierania<small>Skrót na iPhone’a</small></div>${IC.go}</button>`:''}", ''],
     [/const SKROT=[^\n]*\n/, ''],

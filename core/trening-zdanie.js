@@ -13,7 +13,7 @@ const JED={jeden:1,jedna:1,jedno:1,jedne:1,jednej:1,dwa:2,dwie:2,dwoch:2,trzy:3,
   NAS={dziesiec:10,dziesieciu:10,jedenascie:11,jedenastu:11,dwanascie:12,dwunastu:12,trzynascie:13,trzynastu:13,czternascie:14,czternastu:14,pietnascie:15,pietnastu:15,szesnascie:16,szesnastu:16,siedemnascie:17,siedemnastu:17,osiemnascie:18,osiemnastu:18,dziewietnascie:19,dziewietnastu:19},
   DZI={dwadziescia:20,dwudziestu:20,trzydziesci:30,trzydziestu:30,czterdziesci:40,czterdziestu:40,piecdziesiat:50,piecdziesieciu:50,szescdziesiat:60,szescdziesieciu:60,siedemdziesiat:70,siedemdziesieciu:70,osiemdziesiat:80,osiemdziesieciu:80,dziewiecdziesiat:90,dziewiecdziesieciu:90},
   STO={sto:100,stu:100,dwiescie:200,dwustu:200,trzysta:300};
-const KRO={dwojka:2,dwojki:2,dwojke:2,trojka:3,trojki:3,trojke:3,czworka:4,czworki:4,czworke:4,piatka:5,piatki:5,piatke:5,szostka:6,szostki:6,szostke:6,siodemka:7,siodemki:7,siodemke:7,osemka:8,osemki:8,osemke:8,dziewiatka:9,dziewiatki:9,dziewiatke:9,dziesiatka:10,dziesiatki:10,dziesiatke:10,dwunastka:12,dwunastki:12,dwunastke:12,pietnastka:15,pietnastki:15,pietnastke:15,setka:100,setki:100,setke:100,stowka:100,stowki:100,stowke:100}; // „trzy ósemki”
+const KRO=Object.entries({dwojk:2,trojk:3,czwork:4,piatk:5,szostk:6,siodemk:7,osemk:8,dziewiatk:9,dziesiatk:10,dwunastk:12,czternastk:14,pietnastk:15,szesnastk:16,osiemnastk:18,dwudziestk:20,trzydziestk:30,czterdziestk:40,piecdziesiatk:50,szescdziesiatk:60,siedemdziesiatk:70,osiemdziesiatk:80,dziewiecdziesiatk:90,setk:100,stowk:100}).flatMap(([k,v])=>['a','i','e','o','ach'].map(x=>[k+x,v]).concat([[k+'ami',-v]])),kro=Object.fromEntries(KRO); // „trzy ósemki” to powtórzenia, „ósemkami” to hantle (liczba ujemna)
 const NR=[/^pierwsz(a|ej|e|y)$/,/^drug(a|iej|ie|i)$/,/^trzeci(a|ej|e)?$/,/^czwart(a|ej|e|y)$/,/^piat(a|ej|e|y)$/,/^szost(a|ej|e|y)$/];
 
 const KG=/^(kg|kilo|kilogram\w*|kilosow|kilosy|kil|kilko)$/,SER=/^(seri\w{0,4}|serje|sety?|setow|sets?|seriach)$/,POW=/^(powt\w*|reps?|repow|razy|ruch(y|ow)|p)$/,SEK=/^(s|sek|sekund\w*)$/,MIN=/^(min|minut\w*)$/,
@@ -33,7 +33,7 @@ function tokeny(t){
   const slo=x=>x&&x.k==='w'?x.r:'';
   for(let i=0;i<T.length;i++){let j=i,v=0,n=0;if(slo(T[j])in STO){v+=STO[T[j].r];j++;n++}if(slo(T[j])in DZI){v+=DZI[T[j].r];j++;n++}
     if(slo(T[j])in NAS&&(!n||n===1&&v>=100)){v+=NAS[T[j].r];j++;n++}else if(slo(T[j])in JED&&!(n===1&&v===100&&slo(T[j+1])&&/^(po|razy|x|seri)/.test(T[j+1].r))){v+=JED[T[j].r];j++;n++}
-    if(!n&&slo(T[i])in KRO){const p=T[i-1],lp=p&&p.k==='n'&&p.v<=10;if(lp||!/^(dwojk|czwork)/.test(T[i].r)){v=KRO[T[i].r];j++;n=1;if(lp&&v<100){T.splice(i,0,{o:'po',r:'po',a:T[i].a,b:T[i].a,k:'w'});i++;j++}}} // „trzy ósemki”, ale „dwójki 35 kg” to uda
+    if(!n&&slo(T[i])in kro){const p=T[i-1],lp=p&&p.k==='n'&&p.v<=10;if(kro[T[i].r]<0){T[i]={...T[i],k:'kg',v:-kro[T[i].r]};continue}if(lp||!/^(dwojk|czwork)/.test(T[i].r)){v=kro[T[i].r];j++;n=1;if(lp&&v<100){T.splice(i,0,{o:'po',r:'po',a:T[i].a,b:T[i].a,k:'w'});i++;j++}}} // „trzy ósemki”, ale „dwójki 35 kg” to uda
     if(n)T.splice(i,j-i,{o:T[i].o,r:T[i].r,a:T[i].a,b:T[j-1].b,k:'n',v,sl:1})}
   // i pół, przecinek 5; pół minuty, półtorej minuty, minuta
   for(let i=0;i<T.length;i++){const x=T[i],y=T[i+1],z=T[i+2];
@@ -49,7 +49,7 @@ function tokeny(t){
       if(MIN.test(y.r)||y.r==="'"){let v=x.v*60;i++;if(T[i+1]&&T[i+1].k==='n'&&T[i+2]&&SEK.test(T[i+2].r)){v+=T[i+1].v;i+=2}O.push({...x,k:'cz',v,b:T[i].b});continue}
       if(y.r==='%'){i++;continue}}
     if(x.k==='cz'&&x.v===60&&!(O.length&&O[O.length-1].k==='cz')&&y&&y.k==='n'&&T[i+2]&&SEK.test(T[i+2].r)){O.push({...x,v:60+y.v,b:T[i+2].b});i+=2;continue}
-    if(x.k==='n'||x.k==='cz'){O.push(x);continue}
+    if(x.k==='n'||x.k==='cz'||x.k==='kg'){O.push(x);continue}
     if(x.k==='z'){if(r==='+'&&y&&y.k==='n'){O.push({...y,k:'kg'});i++;if(T[i+1]&&KG.test(T[i+1].r))i++;continue}O.push({...x,k:/^[.;!?\n]$/.test(r)?'kon':'sep'});continue}
     O.push(r==='x'?{...x,k:'x'}:r==='razy'?{...x,k:'razy'}:r==='po'?{...x,k:'po'}:r==='na'||r==='a'&&y&&y.k==='n'&&O.length&&O[O.length-1].k==='kg'?{...x,k:'na'}:SER.test(r)?{...x,k:'ser'}:POW.test(r)?{...x,k:'pow'}:x)}
   return O}
@@ -170,7 +170,7 @@ function serie(T,ctx){ // ctx: {w: ciężar z planu, sek: na czas}
       if(!s&&W===undefined&&!wzor(i+1)&&(x>30&&!ctx.sek||!cal(x)||wz(x)&&!G.length||[...'xpnkw'].length&&/^(n|na|x|po)$/.test(k(pomin(i+2)))&&!G.length&&n(pomin(pomin(i+2)+(k(pomin(i+2))==='n'?0:1))))){ciez(x);i+=2;if(k(i)==='na'&&n(i+1)||k(i)==='x')i++;continue}
       if((x>30&&!ctx.sek||!cal(x))&&!wzor(i+1)){ciez(x);i+=2;continue}
       i++;if(!n(i+1)&&!wzor(i)){daj([x]);i++;if(k(i)==='sep'&&T[i].r==='-'&&n(i+1)&&!(k(i+2)==='sep'&&T[i+2].r==='-'))i+=2}continue}
-    if(t.k==='na'&&n(i+1)&&!wzor(i+1)){const x=v(i+1);if(x>30&&!ctx.sek||!cal(x)||G.length&&ost().w===undefined&&x>1.4*Math.max(...ost().L)){if(!pozno(x,i+2))ciez(x);i+=2;continue}i++;continue}
+    if(t.k==='na'&&n(i+1)&&!wzor(i+1)){const x=v(i+1);if(x>30&&!ctx.sek||!cal(x)||G.length&&ost().w===undefined&&(ost().rep||x>1.4*Math.max(...ost().L))){if(!pozno(x,i+2))ciez(x);i+=2;continue}i++;continue}
     if(t.k!=='n'){i++;continue}
     // liczba
     const a=t.v,y=k(i+1);
@@ -180,7 +180,7 @@ function serie(T,ctx){ // ctx: {w: ciężar z planu, sek: na czas}
       s=a;if(k(j)==='x')j++;i=j;continue}
     if(y==='x'||y==='razy'){const q=mnoz(i);if(q){i=q;continue}}
     if(y==='po'){const b=T[i+2];
-      if(b&&(b.k==='kg'||b.k==='n'&&(b.v>30&&!ctx.sek||k(i+3)==='na'&&n(i+4)&&b.v>10)&&a<=10)){s=a;ciez(b.v);i+=3;if(k(i)==='na'||k(i)==='x')i++;continue}
+      if(b&&(b.k==='kg'||b.k==='n'&&(b.v>30&&!ctx.sek||k(i+3)==='na'&&n(i+4)&&(b.v>=20||wz(b.v))&&v(i+4)<b.v)&&a<=10)){s=a;ciez(b.v);i+=3;if(k(i)==='na'||k(i)==='x')i++;continue}
       if(b&&b.k==='cz'){daj(kop(a,b.v),1);i+=3;continue}
       if(b&&b.k==='n'){let j=i+3;
         if(a>10&&!s||!cal(a)||W===undefined&&!s&&a>5&&wz(a)){ciez(a);const L=lista(i+2);daj(L.L);i=L.j;continue}
@@ -260,10 +260,11 @@ export function trZ(tekst,o={}){
       C.forEach((c,ci)=>{const sp=c.filter(x=>!SZUM.has(x.r)&&!PRZY.test(x.r));
         if(e&&sp.length&&sp.every(x=>SPRZ.test(x.r))&&!brak&&!(lb&&serie(e.T,{}).some(x=>x.w!=null))){const q=nazwa([...e.L,...c],ctx,new Set([...zaj].filter(x=>x!==nz(e.name||''))));if(q&&q.name&&(!e.name||q.name!==e.name)&&(!e.sure||e.L.length<3)){zaj.delete(nz(e.name||''));Object.assign(e,q);zaj.add(nz(q.name))}byl=1;return}
         const ost=ci===C.length-1,q=nazwa(c,ctx,zaj);
+        if(brak&&ost&&lb&&C.length>1)brak=0; // „bez skosu, boki 10 3x12”: boki mają już swoje liczby
         if(brak){if(q&&q.name){E.push({...q,raw:c.map(x=>x.o).join(' '),brak:1,T:[]});e=null;byl=1}else pom.push(src.slice(c[0].a,c.at(-1).b));return}
         if(!q&&!(ost&&lb)){pom.push(src.slice(c[0].a,c.at(-1).b));return}
         // liczba serii przed nazwą: zabrać ją poprzedniemu ćwiczeniu, gdy samo ma już komplet
-        let z=[];const P=e&&!przod?e.T:pre;if(przod&&ci===0)z=P.splice(0);else if(P.length&&ci===0){let g=P.length;if(P[g-1].k==='sep')g--;if(P[g-1]&&P[g-1].k==='ser'&&P[g-2]&&P[g-2].k==='n'){const po=T[j]&&(T[j].k==='po'||T[j].k==='kg'||T[j].k==='n'&&T[j+1]&&/^(na|x)$/.test(T[j+1].k)||T[j].k==='na');if(!e||po&&P.slice(0,g-2).some(x=>/^(n|kg|cz)$/.test(x.k)))z=P.splice(g-2)}else if(!e)z=P.splice(0)}
+        let z=[];const P=e&&!przod?e.T:pre;if(przod&&ci===0)z=P.splice(0);else if(P.length&&ci===0){let g=P.length,nm=T.findIndex((x,z)=>z>j&&(x.k==='w'&&!SZUM.has(x.r)||x.k==='kon')),wl=T.slice(j,nm<0?undefined:nm).some(x=>x.k==='ser'||x.k==='x'||x.k==='razy');if(P[g-1].k!=='sep'&&P[g-1].k==='ser'&&P[g-2]&&P[g-2].k==='n'&&!(e&&(wl||c[0]&&L[0].k==='sep'||P.slice(0,g-2).every(x=>x.k!=='n')))){const po=T[j]&&(T[j].k==='po'||T[j].k==='kg'||T[j].k==='n'&&T[j+1]&&/^(na|x)$/.test(T[j+1].k)||T[j].k==='na');if(!e||po&&P.slice(0,g-2).some(x=>/^(n|kg|cz)$/.test(x.k)))z=P.splice(g-2)}else if(!e)z=P.splice(0)}
         e=nowe(q||{name:null,sure:false,alt:[],own:1},c);e.L=c;e.grp=C.length>1?gr:0;if(roz){e.roz=1;roz=0}e.T.push(...z);byl=1});
       if(brak){const dalej=T[j]&&T[j].k==='sep';if(!dalej)brak=0}
       if(!byl&&e&&C.length===0)e.T.push({k:'w',r:(L.find(x=>x.k==='w')||{r:'i'}).r});

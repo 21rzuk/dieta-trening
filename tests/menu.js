@@ -4,7 +4,7 @@ const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0|
 (async()=>{const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[],c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block'});
 await c.addInitScript(()=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',JSON.stringify({settings:{setup:1,kcal:2500,p:150},days:{},foods:{},favs:{},workouts:{},routines:{},bought:{}}))});
 await c.route(u=>u.hostname!=='localhost',r=>r.abort());const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(2026,10,18,20,0)});await p.goto(URL0);await p.waitForSelector('#nav [aria-current]');await p.clock.runFor(2500);
-await p.locator('[data-a=mow]').tap();await p.clock.runFor(700);
+await p.locator('[data-a=add]').tap();await p.clock.runFor(700);
 ok(await p.evaluate(()=>document.activeElement.id==='q'&&document.activeElement.tagName==='TEXTAREA'),'„Powiedz” otwiera pole z kursorem, więc klawiatura z mikrofonem jest od razu');
 ok(await p.locator('.mwh').count()===1,'pierwszy raz mówi, gdzie jest mikrofon');
 const roz=async s=>{await p.fill('#q',s);await p.clock.runFor(500);return p.evaluate(()=>{const b=document.querySelector('[data-a=zdAdd]');return[document.querySelector('#fl').innerText.split('Albo')[0],b?+(b.innerText.match(/(\d+)\s*kcal/i)||[])[1]:0]})};
@@ -21,5 +21,5 @@ for(const[s,jest,brak,od,dod]of[
   const[t,k]=await roz(s),T=t.replace(/\s+/g,' ');ok(jest.every(x=>T.includes(x))&&!brak.some(x=>T.includes(x))&&k>=od&&k<=dod,`${s}: ${k} kcal`+(jest.every(x=>T.includes(x))?'':' JEST: '+T.slice(0,200)))}
 await roz('pizza z salami, papryką i oliwkami, do tego cola');await p.locator('[data-a=zdAdd]').tap();await p.clock.runFor(900);
 const it=await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).days['2026-11-18'].items.map(i=>i.name+' '+Math.round(i.g)));ok(it.length===2&&/^Pizza: salami/.test(it[0]),'zapis: '+it.join(' | '));
-await p.locator('[data-a=mow]').first().tap();await p.clock.runFor(700);await p.fill('#q','jajko');await p.keyboard.press('Enter');await p.clock.runFor(300);ok(await p.evaluate(()=>document.activeElement.id!=='q'&&document.querySelector('#q').value==='jajko'),'„Gotowe” na klawiaturze chowa klawiaturę i nie łamie wiersza');
+await p.locator('[data-a=add]').first().tap();await p.clock.runFor(700);await p.fill('#q','jajko');await p.keyboard.press('Enter');await p.clock.runFor(300);ok(await p.evaluate(()=>document.activeElement.id!=='q'&&document.querySelector('#q').value==='jajko'),'„Gotowe” na klawiaturze chowa klawiaturę i nie łamie wiersza');
 await b.close();ok(!errs.length,'bez błędów strony '+errs.join(' | '));console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

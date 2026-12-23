@@ -137,7 +137,7 @@ const LATKI = {
     [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
-    [/import \{zMenu\}[^\n]*\n/, ''], [/const mowB=[^\n]*\n/, "const mowB=()=>'';\n"], [/  \/\* Mówienie: [\s\S]*?pisz\(t\)\},\n/, ''],
+    [/import \{zMenu\}[^\n]*\n/, ''], ['coś innego">${IC.mik}', 'coś innego">${IC.plus}'], ['data-m="${m}">${IC.mik}', 'data-m="${m}">${IC.plus}'], [/\$\{\(\+lsGet\('fit\.mow'\)\|\|0\)<3\?'<p class="mwh">[^']*':''\}(?=<div class="btns" )/, ''], // po angielsku zdań nie rozpoznaje, więc bez mikrofonu
     [/const zSieci2=[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'',porK=raw=>samoK(raw);\n"],
     [/\/\* -+ paragon: [\s\S]*?(?=\/\* -+ własny produkt ze zdjęcia etykiety)/, 'const par=null;\n'],
     ["if(parItem&&!edit)return parPick(f);", ""],

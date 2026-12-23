@@ -6,13 +6,15 @@ import {stem} from './zdanie.js?v=1.44.0';
 const WTRET=/(^|[\s,])(?:żeby nie było(?: za (?:dużo|mało))?|po kolei|jakby|powiedzmy|że tak powiem|no wiesz|y{2,}|e{2,}|yhm|hmm+)(?=$|[\s,.:])/giu,
   SERY=/(^|[\s,])ser(?:em|a|u)? (moz+arel+\p{L}*|goud\p{L}*|cheddar\p{L}*|fet[aęąy]|parmezan\p{L}*|camembert\p{L}*|brie|ricott\p{L}*|halloumi|gorgonzol\p{L}*|mascarpone)(?=$|[\s,.])/giu,
   LICZ=/^(\d+([.,]\d+)?|pol|poltor[ae]j?|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|cwierc|mal[aey]|duz[aey])$/,PAUZA=/^(no|to|znaczy|wlasciwie|taki|taka|takie|tzn)$/;
+// „sałatka i kromka chleba chleba nie tknąłem”: drugi chleb to nie zająknięcie, tylko początek zdania o resztkach (core/czastka.js)
+const O_RESZTCE=/^ (?:juz |tylko |prawie )*(?:nie (?:tkn|rusz|doj|zj|jad|dop|wyp|dok|sko|wcis|zmog|dal)|polow|pol |trochę|troche|cwier|zosta|odda|wyrzuc|zjad)/;
 /* słowo powiedziane drugi raz od razu: zostaje to drugie, bo za nim stoi reszta albo ilość */
 function bezZajaknien(t){const S=[...t.matchAll(/[\p{L}\d]+/gu)].map(m=>({o:m[0],r:nz(m[0]),a:m.index,b:m.index+m[0].length})),wy=[];
   const obok=(i,j)=>/^\s+$/.test(t.slice(S[i].b,S[j].a));
   for(let i=0;i<S.length;i++){const x=S[i];if(!/^[a-z]{4,}$/.test(x.r)||LICZ.test(x.r)||PAUZA.test(x.r))continue;let j=i+1;while(S[j]&&PAUZA.test(S[j].r)&&obok(j-1,j))j++;
-    if(S[j]&&obok(j-1,j)&&S[j].r===x.r){wy.push([x.a,S[j].a]);continue}
+    if(S[j]&&obok(j-1,j)&&S[j].r===x.r){if(i&&O_RESZTCE.test(nz(t.slice(S[j].b))))wy.push([x.b,S[j].a,', ']);else wy.push([x.a,S[j].a]);continue}
     if(j===i+1&&S[j+1]&&LICZ.test(S[j].r)&&obok(i,j)&&obok(j,j+1)&&stem(S[j+1].r)===stem(x.r)&&!LICZ.test(S[i-1]?.r||''))wy.push([x.a,S[j].a])} // „pizza pół pizzy z salami”
-  for(const[a,b]of wy.reverse())t=t.slice(0,a)+t.slice(b);return t}
+  for(const[a,b,w='']of wy.reverse())t=t.slice(0,a)+w+t.slice(b);return t}
 const NIE_NA=/([\p{L}\d]),? (?:ale |tylko |a )?nie (?:na|z|ze) \p{L}+,? (?:tylko|lecz|a|ale) ((?:na|z|ze) \p{L}+)/giu, // „owsianka, ale nie na mleku, tylko na wodzie”
   NA_ROSL=/(^|\s)na (owsian|sojow|migdałow|kokosow|ryżow)ym(?=$|[\s,.])/giu; // „latte na owsianym”
 export const mowa=t=>bezZajaknien(t.replace(WTRET,'$1').replace(NIE_NA,'$1 $2').replace(NA_ROSL,'$1na mleku $2ym').replace(SERY,'$1$2').replace(/pieczyw(o|a|em) wasa/giu,(c,k)=>'pieczyw'+k+' chrupki'+({o:'e',a:'ego',em:'m'})[k.toLowerCase()]).replace(/ na (toście|grzance)(?=$|[\s,.])/giu,' i jeden tost').replace(/ na (tostach|grzankach)(?=$|[\s,.])/giu,' i dwa tosty')).replace(/\s{2,}/g,' ').replace(/^[\s,]+/,'');

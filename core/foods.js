@@ -116,9 +116,9 @@ Musztarda|100|5|5|6|10
 Sos sojowy|60|8|0|6|15
 Pizza margherita|250|11|9|31|300
 Kebab w tortilli|215|11|10|20|400
-Pierogi ruskie|190|6|5|30|250
+Pierogi ruskie|190|6|5|30|300
 Kotlet schabowy panierowany|300|20|18|13|150
-Bigos|110|6|7|5|300
+Bigos|110|6|7|5|400
 Rosół z makaronem|45|3|1.5|5|400
 Zupa pomidorowa|45|1.2|1.5|6.5|400
 Sushi maki|150|5|2|28|200
@@ -199,9 +199,9 @@ Orzechy laskowe|628|15|61|17|30
 Pistacje|560|20|45|28|30
 Wiórki kokosowe|660|7|65|24|10
 Gołąbki w sosie pomidorowym|120|6|6|10|300
-Placki ziemniaczane|220|4|12|25|150
+Placki ziemniaczane|220|4|12|25|250
 Naleśniki z serem|190|8|6|26|200
-Pierogi z mięsem|210|10|7|27|250
+Pierogi z mięsem|210|10|7|27|300
 Barszcz czerwony|20|0.5|0.2|4|250
 Żurek z kiełbasą i jajkiem|75|3.5|4.5|5|400
 Gulasz wołowy|140|14|7|5|300
@@ -212,7 +212,7 @@ Ryba po grecku|120|9|6|8|200
 Jajecznica na maśle|190|12|15|1|150
 Owsianka na mleku|100|4|3|14|300
 Frytki smażone|312|3.4|15|41|150
-Nuggetsy z kurczaka|296|15|18|16|150
+Nuggetsy z kurczaka|296|15|18|16|110
 Lody śmietankowe|207|3.5|11|24|100
 Ciastka maślane|480|6|20|68|20
 Chipsy ziemniaczane|536|6.5|34|50|30
@@ -267,7 +267,7 @@ Zapiekanka|220|9|7|30|200
 Hot dog z parówką|260|9.5|13|26|150
 Kanapka z kurczakiem|240|11.5|10|26|150
 Wrap z kurczakiem|215|10.3|9|23|200
-Sałatka z kurczakiem|145|6.5|9.5|8|250
+Sałatka z kurczakiem|145|6.5|9.5|8|300
 Sushi zestaw|150|5|3.5|24.5|250
 Paluszki rybne|190|12|9|15|100
 Kiełbasa śląska|242|15|19.5|1.5|120

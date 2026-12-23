@@ -21,7 +21,7 @@ Chłodnik litewski|300|100|Kefir 1000; Burak gotowany 300; Ogórek ze skórką 2
 Flaki wołowe (zupa)|350|90|Bulion wołowy 1200; Flaki wołowe surowe 600; Marchew surowa 150; Seler korzeniowy surowy 80; Majeranek 5; Mąka pszenna 20; Masło 20
 Zupa ziemniaczana|350|92|Woda 1500; Ziemniaki surowe 600; Marchew surowa 100; Cebula surowa 80; Boczek wędzony surowy 80; Śmietana 18% 100; Majeranek 3
 Kotlet mielony|120|85|Mięso mielone wieprzowe surowe 500; Jajko 55; Bułka tarta 60; Cebula surowa 80; Olej rzepakowy 40
-Kotlet de volaille|200|85|Pierś z kurczaka surowa 500; Masło 60; Jajko 55; Bułka tarta 80; Mąka pszenna 30; Olej rzepakowy 60
+Kotlet de volaille|150|85|Pierś z kurczaka surowa 500; Masło 60; Jajko 55; Bułka tarta 80; Mąka pszenna 30; Olej rzepakowy 60
 Kotlet z piersi kurczaka panierowany|150|85|Pierś z kurczaka surowa 500; Jajko 55; Bułka tarta 70; Mąka pszenna 30; Olej rzepakowy 50
 Schab pieczony ze śliwką|150|75|Schab surowy 1000; Suszone śliwki 100; Olej rzepakowy 20
 Karkówka pieczona|150|72|Karkówka surowa 1000; Cebula surowa 100; Olej rzepakowy 20
@@ -47,7 +47,7 @@ Ryba smażona w panierce|150|85|Dorsz surowy 500; Jajko 55; Bułka tarta 60; Mą
 Śledź w śmietanie|150|100|Śledź marynowany 400; Śmietana 18% 200; Cebula surowa 100; Jabłko 100
 Śledź w oleju z cebulą|100|100|Śledź marynowany 400; Olej rzepakowy 100; Cebula surowa 100
 Ryba po grecku z dorsza|200|90|Dorsz surowy 500; Marchew surowa 300; Seler korzeniowy surowy 100; Cebula surowa 150; Przecier pomidorowy 150; Mąka pszenna 30; Olej rzepakowy 50
-Pierogi z kapustą i grzybami|250|100|Mąka pszenna 500; Woda 250; Kapusta kiszona 600; Grzyby shiitake suszone 30; Cebula surowa 150; Olej rzepakowy 40
+Pierogi z kapustą i grzybami|300|100|Mąka pszenna 500; Woda 250; Kapusta kiszona 600; Grzyby shiitake suszone 30; Cebula surowa 150; Olej rzepakowy 40
 Pierogi z serem na słodko|250|100|Mąka pszenna 500; Woda 250; Twaróg półtłusty 500; Jajko 55; Cukier 60
 Pierogi z jagodami|250|100|Mąka pszenna 500; Woda 250; Borówki amerykańskie 600; Cukier 50; Śmietana 18% 150
 Pierogi leniwe|250|100|Twaróg półtłusty 500; Mąka pszenna 200; Jajko 110; Masło 30; Bułka tarta 30
@@ -69,8 +69,8 @@ Naleśniki (same)|150|90|Mąka pszenna 200; Mleko 2% 400; Jajko 110; Olej rzepak
 Krokiety z kapustą i grzybami|200|90|Mąka pszenna 200; Mleko 2% 400; Jajko 165; Kapusta kiszona 500; Pieczarki surowe 200; Bułka tarta 80; Olej rzepakowy 80
 Krokiety z mięsem|200|90|Mąka pszenna 200; Mleko 2% 400; Jajko 165; Mięso mielone wieprzowe surowe 400; Cebula surowa 100; Bułka tarta 80; Olej rzepakowy 80
 Gołąbki z ryżem i mięsem (bez sosu)|250|90|Kapusta biała surowa 700; Mięso mielone wieprzowe surowe 500; Ryż biały długoziarnisty suchy 120; Woda 250; Cebula surowa 100
-Fasolka po bretońsku z kiełbasą|300|90|Fasola biała sucha 400; Woda 800; Kiełbasa wędzona wieprzowa 250; Boczek wędzony surowy 100; Przecier pomidorowy 300; Cebula surowa 150; Majeranek 5
-Bigos z kiełbasą i mięsem|300|85|Kapusta kiszona 1000; Kapusta biała surowa 500; Łopatka wieprzowa surowa 400; Kiełbasa wędzona wieprzowa 300; Boczek wędzony surowy 100; Grzyby shiitake suszone 20; Suszone śliwki 60; Przecier pomidorowy 100; Cebula surowa 150
+Fasolka po bretońsku z kiełbasą|400|90|Fasola biała sucha 400; Woda 800; Kiełbasa wędzona wieprzowa 250; Boczek wędzony surowy 100; Przecier pomidorowy 300; Cebula surowa 150; Majeranek 5
+Bigos z kiełbasą i mięsem|400|85|Kapusta kiszona 1000; Kapusta biała surowa 500; Łopatka wieprzowa surowa 400; Kiełbasa wędzona wieprzowa 300; Boczek wędzony surowy 100; Grzyby shiitake suszone 20; Suszone śliwki 60; Przecier pomidorowy 100; Cebula surowa 150
 Kapusta zasmażana|200|85|Kapusta kiszona 800; Boczek wędzony surowy 80; Cebula surowa 100; Mąka pszenna 20; Olej rzepakowy 20
 Fasolka szparagowa z bułką tartą|200|100|Fasolka szparagowa zielona gotowana 500; Masło 30; Bułka tarta 30
 Mizeria|150|100|Ogórek ze skórką 500; Śmietana 18% 150; Koperek 10
@@ -78,8 +78,8 @@ Surówka z marchewki i jabłka|150|100|Marchew surowa 400; Jabłko 200; Sok z cy
 Surówka z kapusty (coleslaw)|150|100|Kapusta biała surowa 500; Marchew surowa 150; Majonez 100; Śmietana 18% 50
 Surówka z kiszonej kapusty|150|100|Kapusta kiszona 500; Marchew surowa 150; Jabłko 150; Cebula surowa 50; Olej rzepakowy 30
 Buraczki zasmażane|150|90|Burak gotowany 600; Cebula surowa 80; Masło 20; Mąka pszenna 15; Sok z cytryny 15; Cukier 10
-Sałatka grecka|250|100|Pomidor 400; Ogórek ze skórką 300; Papryka czerwona surowa 200; Cebula surowa 80; Feta 200; Oliwki czarne 80; Oliwa z oliwek 50
-Sałatka cezar z kurczakiem|300|100|Sałata rzymska 300; Pierś z kurczaka grillowana 250; Grzanki 60; Parmezan 40; Sos cezar 80
+Sałatka grecka|350|100|Pomidor 400; Ogórek ze skórką 300; Papryka czerwona surowa 200; Cebula surowa 80; Feta 200; Oliwki czarne 80; Oliwa z oliwek 50
+Sałatka cezar z kurczakiem|350|100|Sałata rzymska 300; Pierś z kurczaka grillowana 250; Grzanki 60; Parmezan 40; Sos cezar 80
 Sałatka z tuńczykiem i makaronem|300|100|Makaron ugotowany 400; Tuńczyk w sosie własnym 200; Kukurydza z puszki 150; Ogórek konserwowy (koperkowy) 100; Majonez 100
 Sałatka z jajkiem i szczypiorkiem|150|100|Jajko na twardo 300; Majonez 60; Szczypiorek 15; Kukurydza z puszki 80
 Pasta jajeczna|50|100|Jajko na twardo 300; Majonez 60; Szczypiorek 10
@@ -111,7 +111,7 @@ Pizza z szynką i pieczarkami|300|85|Mąka pszenna 300; Woda 180; Oliwa z oliwek
 Tortilla z kurczakiem i warzywami|250|100|Tortilla pszenna 70; Pierś z kurczaka grillowana 100; Sałata lodowa 30; Pomidor 50; Ogórek ze skórką 30; Sos czosnkowy 0; Jogurt naturalny 30
 Makaron z sosem pomidorowym|350|100|Makaron ugotowany 250; Sos do spaghetti (marinara) 120; Parmezan 10
 Makaron carbonara|350|100|Makaron ugotowany 280; Boczek wędzony smażony 50; Jajko 50; Parmezan 25
-Makaron ze szpinakiem i fetą|350|100|Makaron ugotowany 250; Szpinak surowy 100; Feta 50; Śmietana 12% 50; Czosnek 5; Oliwa z oliwek 10
+Makaron ze szpinakiem i fetą|300|100|Makaron ugotowany 250; Szpinak surowy 100; Feta 50; Śmietana 12% 50; Czosnek 5; Oliwa z oliwek 10
 Makaron z kurczakiem w sosie śmietanowym|350|100|Makaron ugotowany 220; Pierś z kurczaka smażona 100; Śmietana 18% 60; Pieczarki smażone 50
 Lasagne|350|90|Makaron suchy 250; Wołowina mielona 20% surowa 500; Sos do spaghetti (marinara) 600; Sos beszamelowy 500; Mozzarella twarda (do pizzy) 200; Parmezan 50
 Risotto z kurczakiem|350|90|Ryż do sushi (krótkoziarnisty) suchy 250; Bulion drobiowy (rosół) 900; Pierś z kurczaka surowa 300; Cebula surowa 80; Parmezan 50; Masło 30; Pieczarki surowe 150
@@ -162,7 +162,7 @@ Mazurek kajmakowy|60|90|Mąka pszenna 300; Masło 200; Cukier puder 100; Jajko 5
 Jajko faszerowane|60|100|Jajko na twardo 500; Majonez 70; Pieczarki smażone z cebulą 60; Szczypiorek 15
 Tatar wołowy|120|100|Polędwica wołowa surowa 500; Jajko 55; Cebula surowa 60; Ogórek kiszony 60; Olej rzepakowy 15
 Koreczki (ser, szynka, oliwka)|12|100|Ser żółty gouda 100; Szynka wieprzowa (wędlina) 80; Oliwki 40
-Szaszłyk z karkówki|150|70|Karkówka surowa 700; Boczek wędzony surowy 100; Papryka czerwona surowa 200; Cebula surowa 200; Olej rzepakowy 20
+Szaszłyk z karkówki|200|70|Karkówka surowa 700; Boczek wędzony surowy 100; Papryka czerwona surowa 200; Cebula surowa 200; Olej rzepakowy 20
 Grzane wino|200|95|Wino wytrawne 1000; Miód 60; Pomarańcza 100
 Tort śmietankowy|120|92|Jajko 330; Mąka pszenna 160; Cukier 260; Śmietana 30% 600; Dżem 200
 Sos boloński|200|80|Mięso mielone wieprzowe surowe 250; Wołowina mielona 10% surowa 250; Passata pomidorowa 700; Cebula surowa 150; Marchew surowa 100; Seler naciowy surowy 60; Czosnek 10; Oliwa z oliwek 20
@@ -223,7 +223,7 @@ Nachosy z serem|180|100|Nachosy (chipsy kukurydziane) 90; Mozzarella tarta 50; S
 Tacos z wołowiną|200|100|Tortilla kukurydziana 50; Wołowina mielona 20% smażona 80; Mozzarella tarta 20; Salsa 30; Sałata lodowa 20
 Pancakes|150|88|Mąka pszenna 200; Mleko 2% 250; Jajko 110; Cukier 20; Masło 30; Olej rzepakowy 10
 Syrniki|150|90|Twaróg półtłusty 500; Jajko 110; Mąka pszenna 90; Cukier 40; Olej rzepakowy 30
-Pierogi ze szpinakiem|250|100|Mąka pszenna 500; Woda 250; Szpinak surowy 500; Feta 200; Cebula smażona 60; Masło 20
+Pierogi ze szpinakiem|300|100|Mąka pszenna 500; Woda 250; Szpinak surowy 500; Feta 200; Cebula smażona 60; Masło 20
 Pierogi z truskawkami|250|100|Mąka pszenna 500; Woda 250; Truskawki 600; Cukier 50; Śmietana 18% 150
 Papryka faszerowana|300|82|Papryka czerwona surowa 800; Mięso mielone wieprzowe surowe 500; Ryż biały ugotowany 250; Cebula surowa 100; Passata pomidorowa 300; Olej rzepakowy 20
 Cukinia faszerowana|300|80|Cukinia surowa 1000; Mięso mielone wieprzowe surowe 400; Ryż biały ugotowany 200; Cebula surowa 100; Passata pomidorowa 200; Mozzarella tarta 100; Olej rzepakowy 20

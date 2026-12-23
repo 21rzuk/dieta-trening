@@ -19,6 +19,9 @@ for (const f of files) {
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), listed = ((sw.match(/const MODS = \[([^\]]*)\]/) || [])[1] || '').match(/'[^']+'/g) || [];
 const missing = mods.filter(m => !listed.includes(`'${m}'`)), extra = listed.map(x => x.slice(1, -1)).filter(m => !mods.includes(m));
 if (missing.length || extra.length) { console.log('sw.js MODS: brak ' + (missing.join(', ') || '-') + ', nadmiar ' + (extra.join(', ') || '-')); process.exit(1); }
+// „(?<=” i „(?<!” w wyrażeniach regularnych zna dopiero iOS 16.4: na starszym nie wczytałby się cały plik, czyli cała aplikacja
+const stare = mods.filter(m => /\(\?<[=!]/.test(fs.readFileSync(path.join(root, m), 'utf8')));
+if (stare.length) { console.log('Wyrażenia, których nie wczyta iPhone sprzed iOS 16.4: ' + stare.join(', ')); process.exit(1); }
 if (!v) { console.log(found.size === 1 ? 'Wszędzie wersja ' + [...found][0] + ', sw.js zna wszystkie moduły' : 'Różne wersje: ' + [...found].join(', ')); process.exit(found.size === 1 ? 0 : 1); }
 // „Co nowego” pokazuje się tylko przy wersjach, które mają wiersz na liście
 if (v && !fs.readFileSync(path.join(root, 'core/nowosci.js'), 'utf8').includes(`{v:'${v}'`)) console.log(`core/nowosci.js nie ma wiersza dla ${v}: dopisz, jeśli ktoś zobaczy w tej wersji coś nowego`);

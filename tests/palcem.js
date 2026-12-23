@@ -19,7 +19,8 @@ const cdp=await ctx.newCDPSession(p),T=(type,x,y)=>cdp.send('Input.dispatchTouch
 const shot=n=>p.screenshot({path:`${__dirname}/zrzuty/palcem-${scheme}-${n}.png`}),st=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1'])),dzis=async()=>(await st()).days[D(0)]||{items:[]};
 const K=n=>Math.sign(n)*(Math.abs(n)*12+7); // droga palca na n kroków
 async function pull(l,dx,dy=0,name){await l.evaluate(e=>{const q=e.getBoundingClientRect();if(q.bottom>innerHeight-150||q.top<110)e.scrollIntoView({block:'center'})});await wait(80);
-  const q=await l.boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2;await T('touchStart',x,y);for(let i=1;i<=12;i++)await T('touchMove',x+dx*i/12,y+dy*i/12);if(name){await wait(120);await shot(name)}await T('touchEnd');await wait(120)}
+  const q=await l.boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2;await p.waitForFunction(([x,y])=>!document.elementFromPoint(x,y).closest('#toast'),[x,y]); // komunikat łapie dotyk: kto go ma nad liczbą, czeka, aż zniknie
+  await T('touchStart',x,y);for(let i=1;i<=12;i++)await T('touchMove',x+dx*i/12,y+dy*i/12);if(name){await wait(120);await shot(name)}await T('touchEnd');await wait(120)}
 const undo=async()=>{await p.locator('#toast button').tap();await wait()},toast=async()=>(await p.locator('#toast').textContent()).replace(/\u00a0/g,' ');
 // waga
 const wt=p.locator('pas-n[data-k=wt]'),naWage=async()=>{await p.locator('.dk [data-k=waga]').tap();await wait()};await naWage();ok((await wt.innerText()).replace(/\s/g,'').startsWith('84,9'),'waga na pulpicie, z ostatnim pomiarem');await shot('1-dzien');

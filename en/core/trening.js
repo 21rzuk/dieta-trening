@@ -1,8 +1,8 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.40.0';
-import {wz} from './jezyk.js?v=1.40.0';
-import {S,day,wsorted} from './state.js?v=1.40.0';
+import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.41.0';
+import {wz} from './jezyk.js?v=1.41.0';
+import {S,day,wsorted} from './state.js?v=1.41.0';
 export const EXLIB=['Barbell bench press','Incline dumbbell press','Overhead press (OHP)','Machine chest fly','Dips','Lateral raise','Triceps pushdown','Skull crusher','Deadlift','Pull-up','Barbell row','Dumbbell row','Lat pulldown','Face pull','Barbell curl','Dumbbell curl','Barbell squat','Bulgarian split squat','Leg press','Romanian deadlift','Hip thrust','Lying leg curl','Leg extension','Calf raise','Plank','Cable crunch','Hanging leg raise','Incline barbell press','Seated dumbbell press','Arnold press','Cable lateral raise','Cable chest fly','Rope triceps pushdown','Overhead triceps extension','Neutral-grip pull-up','Seated cable row','T-bar row','Machine row','Close-grip lat pulldown','Straight-arm pulldown','Cable rear delt fly','Hammer curl','Incline dumbbell curl','Preacher curl','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
@@ -121,9 +121,9 @@ export function best(name,skip){let b=0;for(const w of Object.values(S.workouts)
 export const CARDIO=['Swimming','Running','Cycling','Walking','Other cardio'];
 export const cardios=()=>Object.values(S.workouts).filter(w=>w.kind==='cardio');
 export const cdist=w=>w.m?(w.name==='Swimming'?r(w.m)+'\u00a0m':d1(w.m/1000)+'\u00a0km'):'';
-export function cHabit(){ // dzień tygodnia, w który zwykle jest cardio (ostatnie 6 tygodni), i jego nazwa; null, gdy brak
+export function cHabit(){ // dzień tygodnia, w który zwykle jest cardio (ostatnie 6 tygodni), jego nazwa i ile razy (ile); null, gdy brak
   const c={},n={};for(const w of cardios().sort((a,b)=>a.start-b.start))if(w.date>=shift(today(),-42)){const d=pd(w.date).getDay();c[d]=(c[d]||0)+1;n[d]=w.name}
-  const b=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return b?{d:+b[0],name:n[b[0]]}:null}
+  const b=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return b?{d:+b[0],name:n[b[0]],ile:b[1]}:null}
 export const doneWk=name=>Object.values(S.workouts).some(w=>w.end&&w.date>=monday()&&same(w.name,name));
 /* Termin planu już załatwiony: zrobiony tego dnia albo do 3 dni wcześniej (kilka planów o tej samej nazwie: tylko tego dnia). Trening 2–3 dni przed terminem, gdy poprzedni termin
    przepadł, to odrobiona zaległość, więc ten termin zostaje. Dzień przed terminem liczy się zawsze, bo tego samego treningu nie robi się dzień po dniu. */

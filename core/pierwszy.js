@@ -7,9 +7,9 @@
    3. Najpierw ćwiczenia tego samego ruchu (pcham, ciągnę, kolano, biodro), zapas 10%. Dopiero gdy ich nie ma, reszta tej połowy, zapas 20%.
    4. Liczone na środek zakresu powtórzeń, w dół do kroku ćwiczenia, sztangą nie mniej niż gryf.
    5. Liczą się ostatnie 120 dni i trwający trening. Bez podobnych ćwiczeń nie ma propozycji. */
-import {S,active} from './state.js?v=1.40.0';
-import {e1,nz,num,pd,today} from './util.js?v=1.40.0';
-import {BAR,NOBAR,fl,ld,noKg,range,sessions,stepFor,work} from './trening.js?v=1.40.0';
+import {S,active} from './state.js?v=1.41.0';
+import {e1,nz,num,pd,today} from './util.js?v=1.41.0';
+import {BAR,NOBAR,fl,ld,noKg,range,sessions,stepFor,work} from './trening.js?v=1.41.0';
 // [nazwa, ruch, przelicznik, wielkość]; pierwszy pasujący wiersz wygrywa. Ruch: 1 pcham, 2 ciągnę, 3 kolano, 4 biodro (cyfry, bo litery z tego pliku tłumaczy tools/en.js)
 // Wielkość: 3 duże z wolnym ciężarem, 2 duże na maszynie albo wyciągu, 1 jeden staw i nogi z hantlami, 0 najmniejsze (wznosy, face pull, łydki)
 const TAB=[

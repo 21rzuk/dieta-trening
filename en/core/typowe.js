@@ -2,8 +2,8 @@
    Pięć prostych sposobów zgaduje osobno: jak ostatnio, co często ostatnio, ten sam dzień tygodnia, robocze albo weekend, co zwykle szło po poprzednim posiłku.
    Każdy dostaje wagę za to, jak zgadłby ostatnie dni tej osoby, więc karta sama się uczy, czy ktoś je w kółko to samo, na zmianę, czy gotuje na dwa dni.
    Tylko historia z telefonu. Pomiar na zmyślonych jadłospisach: pierwsza karta trafia średnio w 44% dni (sam „ostatni posiłek” 25%), jedna z pięciu w 72%. */
-import {nz,pd} from './util.js?v=1.40.0';
-import {S} from './state.js?v=1.40.0';
+import {nz,pd} from './util.js?v=1.41.0';
+import {S} from './state.js?v=1.41.0';
 const DOBA=864e5,NAUKA=14;
 const norm=m=>{let s=0;for(const v of m.values())s+=v;if(s)for(const[k,v]of m)m.set(k,v/s);return m};
 const licz=(H,w)=>{const m=new Map;for(const x of H){const v=w(x);if(v)m.set(x.z,(m.get(x.z)||0)+v)}return norm(m)};
@@ -36,7 +36,7 @@ export function zmiany(meal,k,it,ile=2){const A=new Map(it.map(i=>[nz(i.name),i.
 export function zamiast(meal,k,it,z,ile=4){const A=new Set(it.map(i=>nz(i.name))),q=nz(z),m=new Map;
   for(const[x,w]of swiezosc(historia(meal,k),k)){const N=x.it.map(i=>nz(i.name)),wsp=N.filter(n=>A.has(n)&&n!==q).length,raz=N.includes(q);for(const i of x.it){const n=nz(i.name);if(A.has(n))continue;const o=m.get(n)||{w:0};o.w+=w*(raz?.2:1)*(1+wsp);o.i=i;m.set(n,o)}}
   return[...m.values()].sort((a,b)=>b.w-a.w).slice(0,ile).map(o=>o.i)}
-export function srednio(meal,k,kcal){ // posiłek bez produktów: tyle kalorii, a makro w takich proporcjach, w jakich ktoś zwykle je ten posiłek
-  const L=historia(meal,k).slice(-14).map(x=>x.it.reduce((a,i)=>{for(const q in a)a[q]+=+i[q]||0;return a},{kcal:0,p:0,f:0,c:0})).filter(x=>x.kcal>50);
+export function srednio(meal,k,kcal,obce){ // posiłek bez produktów: tyle kalorii, a makro w takich proporcjach, w jakich ktoś zwykle je ten posiłek; obce: nieznane danie, proporcje stałe, bliskie pizzy i kebabowi
+  const L=obce?[]:historia(meal,k).slice(-14).map(x=>x.it.reduce((a,i)=>{for(const q in a)a[q]+=+i[q]||0;return a},{kcal:0,p:0,f:0,c:0})).filter(x=>x.kcal>50);
   const s=q=>L.reduce((a,x)=>a+x[q],0),K=4*s('p')+9*s('f')+4*s('c'),u=(q,w,d)=>Math.round(kcal*(L.length>3&&K?s(q)/K:d/w)*10)/10;
   return{kcal,p:u('p',4,.2),f:u('f',9,.35),c:u('c',4,.45)}}

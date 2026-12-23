@@ -88,7 +88,7 @@ const LATKI = {
     [/import \{kupione\}[^\n]*\nimport \{lodowka[^\n]*\n/, ''],
     [/function zLodowki[\s\S]*?(?=export function propozycje)/, ''],
     [/  const z=zLodowki[^\n]*\n/, ''],
-    ["?1:2).join", '?3:4).join'], ['|we)$/', '|we|with|in|on|of)$/'], // po angielsku najważniejsze słowo stoi na końcu („Chicken breast”)
+    ["?1:2)||", '?3:4)||'], ['|dla)$/', '|dla|with|in|on|of)$/'], // po angielsku najważniejsze słowo stoi na końcu („Chicken breast”)
     [".replace(/^./,x=>x.toLowerCase())", '']],
   'ui/tasma.js': [["/nog/i.test(type)", "/leg|nog/i.test(type)"]], // rodzaj treningu z nazwy: „Legs”
   'ui/app.js': [
@@ -103,7 +103,7 @@ const LATKI = {
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
     // bez paragonu, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from", "import {kid,kupLista,kupione} from"],
-    [/import \{indeks,posilek,zdanie\}[^\n]*\n/, ''],
+    [/import \{indeks,posilek,stem,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\n"],
     [/import \{SEK,bialko[^\n]*\n/, ''],
     // stół zna polskie święta i polskie potrawy
     [/import \{STOLY,[^\n]*\n/, ''],
@@ -116,7 +116,9 @@ const LATKI = {
     [/\/\* -+ zakupy [\s\S]*?(?=let DB=null)/, ''],
     [/const zkX=[^\n]*\n/, ''],
     [/  zk:\{[\s\S]*?(?=  min:\{u:'min')/, ''],
-    [/  zak\(\)\{if\(!zk[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
+    ["if(d.k==='zak'){dkS='zak';return A.zak()}", ''],
+    ['<button class="btn sec2 wide" data-a="zak">Lista zakupów</button>', ''],
+    [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
     [/function zdBox\(raw\)[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'';\n"],

@@ -239,7 +239,7 @@ W Dodaj jest „Zdjęcie lub opis”: zdjęcie talerza (zmniejszone w telefonie 
 
 - Działa na kluczu API użytkownika z [Claude Console](https://platform.claude.com/keys/api-keys), z doładowanymi kredytami. Klucz i wybrany model leżą tylko w `localStorage` pod `fit.ai`, poza obiektem `S`, więc nie trafiają do kopii.
 - Wywołanie idzie przez oficjalne SDK `@anthropic-ai/sdk` (wersja w `SDKV`), złożone w jeden moduł `vendor/anthropic-sdk.js` przez `tools/build-sdk.sh` i wczytywane dopiero przy pierwszym użyciu. Nowa wersja SDK: `tools/build-sdk.sh 1.x.y`, potem podbij `SDKV`.
-- Przycisk „Zdjęcie lub opis” jest w Dodaj tylko wtedy, gdy w telefonie jest klucz. Klucz wpisuje się w Ustawieniach, w sekcji Dieta, po „Włącz” przy „Makro ze zdjęcia”.
+- Przycisk „Zdjęcie lub opis” jest w Dodaj tylko wtedy, gdy w telefonie jest klucz. Klucz wpisuje się w Ustawieniach: O aplikacji › Dla zaawansowanych › Makro ze zdjęcia.
 - Domyślny model to Claude Opus 5.5 z `effort: 'medium'`; w Ustawieniach można wybrać Sonnet 5.5 albo Haiku 5.5 (taniej). Włączony jest serwerowy fallback (`fallbacks: 'default'`, beta `server-side-fallback-2026-07-01`): gdy model odmówi, serwer sam ponawia zapytanie na modelu zapasowym.
 - Błędy (zły klucz, brak środków, limit zapytań, brak sieci) rozpoznawane są po typach błędów SDK i pokazywane po polsku.
 

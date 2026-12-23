@@ -106,7 +106,8 @@ export function powod(v,cel){const a=v.slopeKgWk,b=v.plannedKgWk;
   if(v.masa)return` Z Twojej dzisiejszej wagi wychodzi ${v.to} zamiast ${v.from} kcal, dlatego tyle proponujemy.`;
   const mniej=v.to<v.from;if(mniej?a>b+.1:a<b-.1)return'';const p=(v.from-v.obs)/1100;
   const co=b<0?mniej?p>-.05?'przestałaby spadać':'spadałaby wolniej niż w planie':'spadałaby szybciej niż w planie':b>0?mniej?'rosłaby szybciej niż w planie':p<.05?'przestałaby rosnąć':'rosłaby wolniej niż w planie':mniej?a<.05?'zaczęłaby rosnąć':'rosłaby szybciej':a>-.05?'zaczęłaby spadać':'spadałaby szybciej';
-  return` Jesz średnio ${v.sr} kcal. Przy ${v.from} waga ${co}, dlatego proponujemy ${v.to}.`}
+  // „na razie”: przegląd zmienia cel ostrożnie (połowa różnicy, najwyżej 200 kcal), więc przy nowej liczbie waga zwykle jeszcze trochę odbiega od planu, a resztę robi następny
+  return` Jesz średnio ${v.sr} kcal. Przy ${v.from} waga ${co}, dlatego na razie proponujemy ${v.to}.`}
 // teksty bez form zależnych od płci (dział żywieniowy, synteza 20 gru)
 export const NOTE={
   niedowaga:'Przy BMI poniżej 18,5 proponujemy utrzymanie wagi zamiast redukcji.',

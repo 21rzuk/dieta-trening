@@ -106,7 +106,8 @@ export function powod(v,cel){const a=v.slopeKgWk,b=v.plannedKgWk;
   if(v.masa)return` Your current weight works out at ${v.to} instead of ${v.from} kcal, so that's what we suggest.`;
   const mniej=v.to<v.from;if(mniej?a>b+.1:a<b-.1)return'';const p=(v.from-v.obs)/1100;
   const co=b<0?mniej?p>-.05?'would stop going down':'would go down slower than planned':'would go down faster than planned':b>0?mniej?'would go up faster than planned':p<.05?'would stop going up':'would go up slower than planned':mniej?a<.05?'would start going up':'would go up faster':a>-.05?'would start going down':'would go down faster';
-  return` You eat ${v.sr} kcal on average. At ${v.from} your weight ${co}, so we suggest ${v.to}.`}
+  // „na razie”: przegląd zmienia cel ostrożnie (połowa różnicy, najwyżej 200 kcal), więc przy nowej liczbie waga zwykle jeszcze trochę odbiega od planu, a resztę robi następny
+  return` You eat ${v.sr} kcal on average. At ${v.from} your weight ${co}, so for now we suggest ${v.to}.`}
 // teksty bez form zależnych od płci (dział żywieniowy, synteza 20 gru)
 export const NOTE={
   niedowaga:'With a BMI below 18.5 we suggest keeping your weight instead of losing it.',

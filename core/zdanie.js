@@ -294,8 +294,8 @@ export function zdanie(tekst,kandydaci){
     else if(c.dolacz&&ost&&!ost.brak){const s=T[c.brak].s,k=STANS.test(s)&&ost.o.wsz.filter(x=>slowa(x.c.n).some(q=>stem(q)===s||T[c.brak].got&&s==='surow'&&stem(q)==='such')).sort((x,y)=>y.p-x.p)[0]; // „ryż 100 g ugotowany”
       if(k)ost.o={...ost.o,c:k.c},ost.stan=1;else if(!T[c.brak].got)ost.obce=1;ost.b=T[c.brak].b}
     else{const t=T[c.brak],a=c.a>=0?T[c.a].a:t.a;if(ost&&ost.brak&&ost.do===c.brak&&c.a<0){ost.b=t.b;ost.do++}else W.push(ost={brak:1,a,b:t.b,do:c.brak+1,i:c.brak})}}
-  // „szejk z odżywki”: drugie słowo mówi to samo, więc to jeden produkt
-  for(let i=1;i<W.length;i++){const x=W[i-1],y=W[i];if(!x.brak&&!y.brak&&x.o.c===y.o.c&&!(x.A&&y.A)&&T[y.i-1]?.t==='p'){x.A=x.A||y.A;x.b=y.b;W.splice(i--,1)}}
+  // „szejk z odżywki”, „shake z dwóch miarek białka”: drugie słowo mówi to samo, więc to jeden produkt
+  for(let i=1;i<W.length;i++){const x=W[i-1],y=W[i];if(!x.brak&&!y.brak&&x.o.c===y.o.c&&!(x.A&&y.A)&&T[y.i-(T[y.i-1]?.t==='A'?2:1)]?.t==='p'){x.A=x.A||y.A;x.b=y.b;W.splice(i--,1)}}
   // nagłówek posiłku nie jest osobnym produktem: „sałatka z pomidora i fety” to pomidor i feta, „kanapka z jajkiem i awokado” to kromka i dodatki
   const zawiera=x=>{const L=[];for(let k=x.i+1;k<x.o.j;){const o=T[k].t==='w'&&(od[k]||(od[k]=odcinki(T,k,J))).filter(o=>o.j<=x.o.j&&(o.glowa||o.dom)).pop();if(o){L.push({o,A:null,i:k,a:T[k].a,b:T[o.j-1].b});k=o.j}else k++}return L};
   for(let i=0;i<W.length;i++){const x=W[i],kon=x.brak?x.do:x.o.j,dw=T[kon]?.r===':';if(x.brak&&!dw)continue;const s=x.brak?'':T[x.i].s;let n=0;

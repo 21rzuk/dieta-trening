@@ -124,3 +124,58 @@
 4010442421352|Czereśnie suszone (Farmer’s Snack)
 5900238967616|Gruszka, chipsy (Crispy Natural)
 5904933580187|Truskawki liofilizowane
+# 23 gru 2026: wpisy próbne, śmieci w polu marki i nazwy nie do przeczytania po polsku
+5901234123457|-
+00007078|-
+5900259139962|Chipsy karbowane o smaku papryki (Lay's)
+5905784358178|Orzechy brazylijskie
+5904947609010|Tuńczyk (Kasprzyk)
+5902574395788|Czekolada gorzka 99% (Millennium)
+4820087822953|Snack Mood o smaku ostrego ketchupu
+5901008002780|Ogórki kiszone duże
+5900691032197|-
+4335619092976|Wiśnia z kwiatem czarnego bzu (Lidl)
+5901135011020|Rosół z kury w kostkach (Kucharek)
+5902082450986|Chicken wings hot
+20917647|Kong Strong Wild Power (Lidl)
+5906207472334|Roi du château (Biedronka)
+5907536115992|Cornetti croccante
+5901912623828|Gorzka czekolada 70% (Deliss)
+5902214008153|Karmelki twarde mleczne (Bałtyk)
+20691066|Rumianek o smaku karmelowym (Lord Nelson)
+5901486007406|Chleb wieloziarnisty złoty łan
+5905784355887|Pastylki pudrowe o smakach owocowych (Jedność)
+5900966003532|Karmelki twarde mleczne (Jedność)
+5902431568683|La Giatosa Macchiato Crunchy Cookies (Bogutti)
+5900649086142|Protein 2 in 1 Coffee (Mokate)
+5060751999188|Whey Protein Unflavored (Optimum Nutrition)
+5906453624150|Kapusta kiszona (Sobczak)
+02451084|Kapusta kiszona (Sobczak)
+5906453624303|Przecier ogórkowy (Sobczak)
+5903240358021|Suska sechlońska
+5906489239373|Chleb żytni (Biedronka)
+5908235944975|Olej rzepakowy zwyczajny (Olmaj)
+5905415000025|Mąka ziemniaczana superior (Bronisław)
+5902904700107|Chleb wiejski krojony (Pobiedziska)
+5901888014842|Veggie (Otmuchów)
+5904653775979|Kapusta kiszona młoda (Żółwia Błoć)
+5905669181020|Dumplings (Kuchnia ze smakiem)
+5905669181136|Kluski śląskie (Kuchnia ze smakiem)
+5904356912077|Pierogi ruskie (Kasia)
+5901557955728|Krówka Lasowiacka prezentowa (Łazorko)
+2249730000845|Ikra z mintaja (Dzierżyńska)
+5902241236215|Mąka pszenna (PZZ)
+5901191000969|Krakowski Śnieżek (B&G)
+5901191002086|Organza (B&G)
+5905279673076|Chleb razowy krojony (Lidl)
+2933820004768|Ciasto karpatka (Biedronka)
+5904170044800|Spicy Chicken Nuggets (Tariq Halal)
+5905868425840|Vitamin Water Blackcurrant (Oshee)
+5906881112342|Pita chlebek (Quality Goods)
+5902837747088|Pasta Sauce with pieces of Pineapple (Fitking Delicious)
+5903719240666|Gold Whey Protein (Kevin Levrone)
+5906519004339|Serek homogenizowany straciatella (Intermarché)
+5904215139935|Twaróg śmietankowy
+5907741514207|Wykwintne ciastka maślane (Iga Sarzyńska)
+5060156731062|Drożdżówka z makiem
+8594008277417|Ser z białą pleśnią na grill w papryce

@@ -1207,7 +1207,6 @@
 4088600184197|Malted Bloomer Bread (Aldi)|251|8.5|1.7|48.4|58
 0014100085478|Goldfish Cheddar|466.7|10|16.7|66.7|30
 0044000069230|Wheat Thins original (Nabisco)|451.6|6.5|16.1|71|31
-20305826|Blueberries (Lidl)|25|0.9|0.2|5.1|80
 5057373748423|Black beans (Tesco)|109|6.3|0.5|16.6
 0829696000800|Wild pacific sardines (Wild Planet)|200|21.2|11|0|85
 5000128981330|85% Cocoa Dark Chocolate (Co-op Irresistible)|625|8.8|52|26|20
@@ -1266,7 +1265,7 @@
 5025125000259|Sourdough malted ciabattini (Jason's)|231|9.6|0.8|44
 4088600446387|Houmous xxl (The Deli)|302|7.7|23.4|12.4|50
 5026489498423|Quinoa chips|482|7.3|21|62.4
-01050974|Multiseed Loaf (Sainsbury's Taste The Difference)|367|14|8.9|54.8|50
+01050974|Multiseed Loaf (Sainsbury's)|367|14|8.9|54.8|50
 5060262485286|Rice noodles Satay flavour (Itsu)|73|1.7|1.1|14|240
 5054781500421|Bran Flakes (Asda)|363|12|2.7|64
 50157655|Chef Ketchup (Heinz)|102|1.2|0.1|23.2|15
@@ -1348,7 +1347,7 @@
 20250294|Kiwi gold (Jingold)|63|1.2|0.6|12.1
 0024463061163|Sriracha hot chili sauce (Huy Fong Foods)|82.5|2|0.5|16|5
 8003340090535|Milk chocolate truffles (Lindt)|538.5|5|47|44|13
-00363174|Seeded sourdough half bloomer (Sainsbury's Taste the Difference)|274|10.2|5.2|44.5
+00363174|Seeded sourdough half bloomer (Sainsbury's)|274|10.2|5.2|44.5
 7622202225512|Original Oreo (Cadbury)|483|5.2|19.6|71.9
 4056489918868|Miso Soup (Vitasia)|129|5.6|0.7|24
 4061461855130|Dried Mango (The Foodie Market)|330|2.5|1.2|76.2|30
@@ -1464,7 +1463,6 @@
 8014601036100|Caputo Pizzeria 1kg|354|12.5|1|72
 29434725|Granola super seeded (M&s food)|474|12.3|22.5|50.8|45
 0078895300024|Panda Brand Oyster Flavoured Sauce (Lee Kum Kee)|113|1.2|0.5|27|30
-20166076|Peanut Butter creamy (Freshona)|634|25|50|18
 5010044010571|Protein Flatbreads (Warburtons)|235.2|13|4.2|33.8|62.5
 0851770008785|Collagen peptides + probiotics (Orgain)|313|90.5|0|0|21
 5060088704882|Berry Delight (Nákd)|380|6.7|14.8|57|35
@@ -1603,7 +1601,7 @@
 0072945601369|Sara Lee Honey Wheat Bread|269|7.7|3.8|50|26
 0072945601345|Sara Lee 100% Whole Wheat Bread|309.5|11.5|3.8|44.2|26
 0025293001497|Almondmilk (Silk)|12.5|0.4|1.2|0|240
-0016000264601|Crunchy Oats 'n Honey (Nature valley marca exclusiva)|448|7.1|17|69|42
+0016000264601|Crunchy Oats 'n Honey (Nature Valley)|448|7.1|17|69|42
 5059697712784|Lightly Seeded Loaf (Tesco)|254|8.9|3.6|44.6|44
 7622210021502|Oreo Original|472|5.6|19|67|22
 5013665108320|Peanut Butter (Whole Earth)|606|28.1|48.1|14.2|30
@@ -1820,7 +1818,7 @@
 0078895300017|Panda brand oyster sauce (Lee Kum Kee)|113|1.2|0.5|27|19
 5000111044202|Dark soy sauce (Amoy)|120|1.5|0.1|28.6
 0034361482953|HiPro (Danone)|53|9.5|0.1|3.6|160
-00282123|Authentic Greek Yogurt (Sainsbury's Taste the Difference)|137|6|10.7|4.1
+00282123|Authentic Greek Yogurt (Sainsbury's)|137|6|10.7|4.1
 4056489181415|Organic Ginger Turmeric Shot (Solevita)|32|0.5|0.5|5.8|150
 4069365421314|Dark Chic Coconut Clusters (Aldi Foodie Market)|583.3|12.7|43|31.3|30
 5057545744741|Baked Beans in tomato sauce (Stockwell & Co)|86.7|3.7|0.5|14.6
@@ -2565,7 +2563,7 @@
 5050083459825|Kelloggs Crunchy Nut (Kellogg's)|393|6|4.5|82|30
 4056489799009|Fusilli (Combino)|359|12|1.9|72|170
 4335619180901|Banana Chips (Alesto)|500|2.1|27.1|60|30
-00252751|White Sourdough Half Bloomer (Sainsbury's Taste The Difference)|266|9.2|3.3|48.9
+00252751|White Sourdough Half Bloomer (Sainsbury's)|266|9.2|3.3|48.9
 7622210584717|Ginger 60% Cocoa Bar (Green & Black's)|508|6|30|51|18
 0096619199747|Organic Chia Seeds (Kirkland)|466.7|13.3|30|40|15
 0021000615261|American (Kraft Singles)|263.2|15.8|15.8|10.5|19
@@ -2573,7 +2571,7 @@
 0077013615576|Lightly Breaded Chicken Breast Bites (Just Bare)|190.5|19|8.3|10.7|84
 20018924|Ginger Nuts (Tower Gate)|460|6|16|72|10
 0898999010526|Original coconut water (Vita Coco)|18|0|0|4.5|330
-01708752|Just Snax Tortilla Chips (Sainsbury's basics)|480|5.8|21|64.6|30
+01708752|Just Snax Tortilla Chips (Sainsbury's)|480|5.8|21|64.6|30
 4099100207149|Rolled Oats Old Fashioned (Millville)|375|12.5|6.2|67.5|40
 5000128739160|Classic Houmous (Co-op)|302|7.7|24|11
 5038862302500|Fruit smoothie STRAWBERRIES, BANANAS & APPLES (Innocent)|48|0.5|0.1|11|150
@@ -3510,7 +3508,7 @@
 9421901881009|Peanut Butter Crunchy (Pic's)|603.9|26.3|49|11.3|30
 5000436802389|Tortilla Chips (Tesco)|492|6|23.2|63.2|25
 9300641001079|Organic vanilla bean extract (Tailor & Colledge)|191|0|0|0
-0018627597612|Honey Almond Flax, GO LEAN Crunch (Kashi 🇺🇸Solana Beach California)|402.8|16.7|9.7|65.3|72
+0018627597612|Honey Almond Flax, GO LEAN Crunch (Kashi)|402.8|16.7|9.7|65.3|72
 20126018|Rice Snaps (Crownfield)|385|7.2|1.5|85
 7622201416140|Soft sponge cake with chocolate filling (Mondelez)|396|5.2|16|60
 00487641|Olive Spread (Sainsbury's)|381|0.5|42|0.5|10
@@ -3681,7 +3679,7 @@
 5000147030149|Robinsons Apple & Blackcurrant|2|0|0|0|250
 29308859|Granola Almond and Honey (Marks & Spencers)|406|11.2|8.7|67.5|45
 7610900296668|Strawberry Yogurt (Onken)|73.3|4.6|0.5|12.6
-20917647|KONG STRONG Wild Power (Urban Classic Energy Drinklidl)|44|0.3|0|10.2
+20917647|Kong Strong Wild Power (Lidl)|44|0.3|0|10.2
 50300839|Ranch Dressing (Newman's Own)|417|1|41.7|9.5
 0068437389754|Acai & Blueberry Flavors (Brookside)|433.3|3.3|16.7|73.3|30
 5056138201845|Suckies raspberry (The Collective)|78|3.8|2.8|9.6
@@ -4040,7 +4038,7 @@
 0041420081309|Organic Gummy Bears (Black Forest)|318.2|4.5|0|77.3|22
 4335619312951|Plant! Middle Eastern Falafel (Lidl)|233|8.8|8.6|25.5|85
 4000539670503|Gold Bunny Dark Chocolate (Lindt)|569|7.1|39|43|25
-0018627114833|Kashi GO LEAN Original Cereal (Kashi Solana Beach California 🇺🇸USA)|346.2|19.2|2.9|71.2|52
+0018627114833|Kashi GO LEAN Original Cereal (Kashi)|346.2|19.2|2.9|71.2|52
 0063667201012|Organic Gluten-Free Oat Beverage (Natura)|48|1.2|1.4|8|250
 8710532469511|Peanut Butter Smooth (Nuts About Nature)|604|27|48|12
 5010044000565|12 White Rolls (Warburtons)|265|9.7|3.9|46.6|55
@@ -4304,7 +4302,7 @@
 5018735224931|Banana Lunchbox Loaves (Soreen)|310|8|2|63.3|30
 02101402|Philadelphia|258.1|6.5|22.6|6.5|31
 0025500304212|Classic Roast Ground Coffee (Folgers)|396.6|14.4|15.4|40.2|177
-4088600141596|Free Range 6 Golden Yolk Eggs (Waitrose & Partners)|131|12.6|9|0|60
+4088600141596|Free Range 6 Golden Yolk Eggs (Waitrose)|131|12.6|9|0|60
 5060512670943|Apple & Elderflower Organic Kombucha (Hip Pop)|16|0.9|0.3|2.5|330
 0040000533214|Peanut m&m's chocolate candies|500|7.1|28.2|60|28.3
 5060262485583|Chicken Gyoza Dinner Dumplings (Itsu)|155|8.2|4.4|20|20
@@ -4487,7 +4485,7 @@
 00514316|Super Soft Wholemeal medium sliced (Trader Joe's)|223|13.5|2.2|43.2|74
 5060367181151|Crunchy Dark Roast Peanut Butter (Pip & Nut)|594|27|48|11|15
 8901262202220|Dahi Yogurt (Amul)|65|4|3.1|4.6|170
-5000169595176|Kefir Natural (Waitrose & Partners)|59.2|3.5|2.9|4.6|250
+5000169595176|Kefir Natural (Waitrose)|59.2|3.5|2.9|4.6|250
 0604695000033|Roll Butter (Amish Country)|714|0|78.6|0|14
 5011546415499|Nescafe Original (Nestlé)|299.1|19.6|1.1|43.1|1.8
 0029000073456|Dry Roasted Honey Roasted Peanuts (Planters)|607.1|25|46.4|25|28
@@ -4798,7 +4796,7 @@
 5037412002464|Bruschetta Garlic & Parsley (Great food affairs)|528|8.8|30.4|52.8|37.5
 5060567680201|Shore sweet sriracha seaweed chips|460|6|23.3|61.8
 5025840004846|Good ness Kefir (Graham’s)|62.6|3.2|2.6|6.6
-5000169163894|Bircher Muesli (Waitrose & Partners)|373|10.9|8|60.6
+5000169163894|Bircher Muesli (Waitrose)|373|10.9|8|60.6
 5000169410738|Spelt Sourdough Bread (Waitrose)|241|9.4|1.2|46
 01834901|High Fibre Bran (Sainsbury's)|350|13.8|4|54|40
 5000234052801|Brazilian Smoky Beans (Whitworths)|101|8.3|0.4|13.2|250
@@ -5249,7 +5247,7 @@
 9414942010750|Weet-Bix (Sanitarium)|353.7|12|1.4|67|30
 8711200496501|Marmite crunchy peanut butter|580|28|44.9|11.9
 5039303005677|Pad thai sauce (Wagamama)|130|1|0.9|29.2|60
-01875546|Medjool dates (Sainsbury's taste the difference)|213.3|2|1.7|47|30
+01875546|Medjool dates (Sainsbury's)|213.3|2|1.7|47|30
 6003770000953|PERi-PERi SAUCE Medium (Nando's)|50|0.6|4.2|1.4|20
 8713621140858|Stroopwafels (Daelmans)|429|3.5|16|67|29
 9300652808339|Weet-Bix Cholesterol Lowering (Sanitarium)|358.3|10.5|4.8|60.7
@@ -5531,7 +5529,7 @@
 4061459318050|Coconut milk classic (Asia Green Garden)|148|0.8|15|1.4
 8445290420985|Apricot wheats (Nestlé)|347|8|1.4|71.3
 29481392|Authentic Greek Yogurt Natural (Marks & Spencers)|96|8.8|5|4|125
-5063334035143|White Rolls With Sourdough (Sainsbury’s Taste The Difference)|235|8.7|0.6|47.1
+5063334035143|White Rolls With Sourdough (Sainsbury's)|235|8.7|0.6|47.1
 5010044011561|Fibre Fix (Warburtons)|120|6.2|2.6|16|50
 5055958709265|Banana Bread Bites (Graze)|383.3|5|19.3|40|30
 4061459565751|Garlic & Rosemary Mixed Nuts & Seeds (The Foodie Market)|620|23.3|53|7.7|30
@@ -5755,7 +5753,7 @@
 5060283763509|WIN BIG with your MIND hourly prizes honda Vibes P (Proper)|475|11|20|60|20
 0025317775328|Uncured beef hot dog (Applegate organics)|212.8|14.9|17|0|47
 0063211055702|Original V8|19.2|0.6|0|4.5|156
-5063210059287|8 Large Wholemeal Tortilla Wraps (Waitrose & Partners)|282|9.2|6.4|43.4
+5063210059287|8 Large Wholemeal Tortilla Wraps (Waitrose)|282|9.2|6.4|43.4
 00339254|Baked Sesame Pretzel Thins (M&S Food)|441|10.9|13|68.4|80
 0036632032737|Light & Fit Flavored Greek Yogurt (Light + Fit)|52.9|8.2|0|5.9|170
 5051277423325|4 Extra Fruity Hot Cross Buns (TESCO finest)|253.8|7.4|2.8|47.8|80
@@ -5962,7 +5960,7 @@
 8710482070621|Kelderman Rye Bread, German Style (Kelderman German style rye bread)|191|6.1|1.1|35
 9310055536364|Sultana Bran (Kellogg's)|345.2|9.5|1.7|62.9|45
 01136470|Multiseed Bread (Sainsbury's)|229.5|8.4|6.9|40.9|50
-01050578|4 Fruity Hot Cross Buns (Sainsbury's Taste the Difference)|272.9|7|3.4|51.6|70
+01050578|4 Fruity Hot Cross Buns (Sainsbury's)|272.9|7|3.4|51.6|70
 5060132284322|Peanut butter Crunchy (Meridian)|606|26|47|16
 90474514|White Peach (Red Bull)|45|0|0|11|250
 5010251720072|All Bran Flakes (Morrisons)|359|12|2.5|64
@@ -6793,7 +6791,7 @@
 4061461057558|Medjool Dates (Aldi)|263.3|2.3|0.7|58.7|30
 8425930142231|Sardinillas (Baymar)|251|17|20|0
 5050974509530|Snack It Prawn Cocktail (Ryvita)|442.9|11.4|15.7|61.4|7
-5063210087976|Protein Boost Super Plant Blend Savoury Mix (Waitrose & Partners)|463|23.9|24|30.1
+5063210087976|Protein Boost Super Plant Blend Savoury Mix (Waitrose)|463|23.9|24|30.1
 3800233686715|Hazelnut Cocoa Spread (Bett'r)|611|8.8|42|45
 0811130034410|Vanilla Ultra Filtered Milk Shake (Nurri)|46.1|9.2|0.8|0.6|325.3
 0015000045203|Puffs strawberry apple grain snack (Gerber)|0|0|0|6|7
@@ -7136,7 +7134,7 @@
 4088600132280|Mint dark chocolate (Moser Roth)|552|5.8|34.6|50.6
 5057753936075|4 Yogurt Pouches (Creamfields)|61|3|3|9.2
 4061462073502|Salted Pretzels (Snackrite)|390.9|9.9|4.1|77.4|22
-5000169020067|Mayonnaise (Essential waitrose & partners)|694|1.3|75.1|3.3
+5000169020067|Mayonnaise (Waitrose)|694|1.3|75.1|3.3
 5017838811314|Original (Seriously)|252|14|20|4
 4099100195774|Marinara pasta sauce (Simply Nature)|44.2|1.8|0|8.8|113
 0096619866267|Parmigiano Reggiano Cheese (Kirkland Signature)|392.9|32.1|28.6|3.6|28
@@ -7262,7 +7260,7 @@
 5088722225968|Screen malt loaf (Samworth Brothers)|299|9.6|2.3|57.5
 4088600451565|Sweet Chilli Rice Crackers (Aldi)|427|7.2|6.6|83.5
 00457811|Milk from Jersey Cows (Sainsbury's)|75|3.6|4.8|4.4|200
-00356268|Sunflower and Pumpkin Soft Farmhouse (Sainsburys Taste the Difference)|291|12.2|10.6|32.1|50
+00356268|Sunflower and Pumpkin Soft Farmhouse (Sainsbury's)|291|12.2|10.6|32.1|50
 5060201625223|Granola (Fuel)|438|15.4|13.2|68.2|50
 4088600242033|Stong White Bread Flour (Aldi)|366|11.5|1.4|75.3
 4056489519744|Salad cream (Batts)|201|1.1|15.8|13.4
@@ -7271,7 +7269,7 @@
 4088600471785|Spicy Bean Burger (Aldi)|182.9|6.2|9.5|24.3|105
 4056489438281|Soft thick wholemeal (Rowan hill)|225|10.7|2.3|37.3|44
 4056489430810|Peanut Butter (Lidl)|655|29.4|53.7|13.4
-5000169614846|Bean burgers (Waitrose & partners)|242|6.7|10|28.1|113
+5000169614846|Bean burgers (Waitrose)|242|6.7|10|28.1|113
 5059697385681|Root Vegetables (Tesco)|523|6.7|35.1|40.1
 00373425|Sun dried tomatoe and grilled obergine (Sainsbury's)|53|1.2|2.4|5.6
 5018095011264|Mexican style grains (Merchant Gourmet)|164|3.7|2.6|30
@@ -7328,7 +7326,7 @@
 01844184|Organic Extra Mature Cheese (Sainsbury's)|416|25.4|34.9|0.5|35
 5011308900935|2 Korma Paste Pots (Patak's)|228|3|15.4|14.8|70
 5024121436116|Soft Oaty Bar Strawberry & Apple (Organix)|409|5.8|15|59
-5000169199183|Duchy Organic Mayonnaise (Waitrose & Partners)|717|0.9|77|5.1
+5000169199183|Duchy Organic Mayonnaise (Waitrose)|717|0.9|77|5.1
 9350271000102|Organic Kombucha ginger lemon (Remedy)|2.8|0|0|1.5|250
 4088600112527|Vegetable Oil (Solesta)|828|0.5|92|0.5
 5057753097721|Orange juice smooth (The grower's harvest)|47|0.5|0.1|10.5|150
@@ -7389,7 +7387,7 @@
 00369848|Tarka Dal (Marks & Spencer)|166|5.4|10.2|10.5
 5021812004906|Green Cordial Plump Summer Raspberry|19|0|0|4.5
 8410076482501|Tortilla chips (Old El Paso)|498|6.3|26.2|56.8
-5000169288832|Salted Tortilla Chips (Essential Waitrose & Partners)|489|5.7|22.1|64.5
+5000169288832|Salted Tortilla Chips (Waitrose)|489|5.7|22.1|64.5
 0061308400107|Iodized Sea Salt (Kalas)|0|0|0|0|1.1
 00360616|Vegan Green Thai Curry & Jasmine Rice (Marks And Spencer)|128|3.7|4.6|16.9
 00355766|British Chargrilled Chicken Slices (Marks & Spencer)|136|28.9|2.1|0.1|120
@@ -7436,7 +7434,7 @@
 7622210574992|165 g Maynards BASSETTS LIQUORICE. NATURAL ALSORTS|349|2.8|3.5|76
 0034000312733|Simply 5 Syrup (Hershey's)|236.8|0|0|63.2|19
 5010477320858|Crunchy Oat Granola Fruit & Nut (Jordans)|414|10|11|65
-00512220|Garlic And Olive Oil Ciabatta (Sainsbury's Taste The Difference)|330|8.4|14.6|40|127
+00512220|Garlic And Olive Oil Ciabatta (Sainsbury's)|330|8.4|14.6|40|127
 00435154|Basil and Pine Nut Ravioli (Sainsbury's)|244.8|8.8|8.2|32.2|125
 00480642|Lentil triangles, lightly salted (Sainsbury's)|475|10.3|20.9|60.1
 00369626|Clear Honey (Sainsbury's)|329|0.5|0.5|81.5
@@ -7948,7 +7946,7 @@
 4088600245270|30 Chicken Nuggets (Aldi)|265|15|14|20
 0035900264429|Dark Chocolate Sea Salt Caramels (Sanders)|450|5|17.5|70|40
 4088600553801|Acti leaf oat no sugars (Aldi)|41|0.6|1.4|6.3
-5000169579633|Greek style natural yogurt (Essential Waitrose & Partners)|98.3|3.9|7.3|4.4
+5000169579633|Greek style natural yogurt (Waitrose)|98.3|3.9|7.3|4.4
 01024388|British potato, carrot, and Swede mash (Sainsbury's)|72|1|2.2|13.2|200
 5010251830351|Mor Scottish Rough Oatcakes 250g (Morrisons)|456|9.9|20|54.7|21
 5056138200459|Kefir coconut cultured drink (The collective great dairy)|57|3|2.6|8.2|250
@@ -8165,7 +8163,7 @@
 5056297000006|Chicken katsu curry with rice (Wasabi)|155.1|4.8|6|21.1|450
 0021000081059|Real mayo (Kraft)|707.7|0.8|76.9|2.3|13
 9352042002100|Peanut Butter (Simply Nuts by Burge)|599.9|27.7|50.5|10|22
-5000169119990|Coconut Milk (Essential Waitrose & Partners)|174|0.2|18.1|2.4|200
+5000169119990|Coconut Milk (Waitrose)|174|0.2|18.1|2.4|200
 5060232813514|Coconut Water (Vita Coco)|13|0|0|3.3|1000
 8001060024649|Vegan Basil Pesto (Saclà)|342|2.8|32|9.6
 5036589254232|Yeo kefir raspberry (Yeo Valley)|76|5.3|1.8|9.4
@@ -8190,7 +8188,7 @@
 0055653173151|Chocolate Chip Cookies (Dare)|466.7|3.3|16.7|73.3|30
 0052000001693|Electrolyte Water Beverage (Propel)|0|0|0|0|500
 0060885000489|Everything Bread (Country Harvest)|275|12.5|6.2|43.8|80
-0018627112877|Strawberry 7-Grain Soft-Baked Cereal Bars (Kashi 🇺🇸Solana Beach California)|371.4|2.9|8.6|71.4|35
+0018627112877|Strawberry 7-Grain Soft-Baked Cereal Bars (Kashi)|371.4|2.9|8.6|71.4|35
 06717401|Dasani Water (Coca-Cola)|0|0|0|0
 0068700011009|Homogenized Milk (Dairyland)|64|3.2|3.2|4.8|250
 0029145006050|Sprouted Grain Loaf (Premiere Moisson)|287.5|10|6.2|47.5|80
@@ -8234,7 +8232,7 @@
 5034124007664|Thai Green Vegetable Soup (Tideford Organics)|41|1.4|1.9|4.1|560
 5018357804726|Porridge Simply Vanilla Flavour (Dorset cereals)|365|9.4|5.2|66.4|52
 5063089173183|Green Pesto (Asda)|434|5.5|44|3
-01745566|Pomodoro sauce (Sainsburys taste the difference)|58|1.8|2.7|5.9|200
+01745566|Pomodoro sauce (Sainsbury's)|58|1.8|2.7|5.9|200
 5060198648380|Chocolate & Hazelnut Baci (Croatia & Mollica)|550|7.2|33|55
 4056489823964|Roasted And Salted Peanuts (Alesto)|615|27.1|51.2|7.3
 5059604610318|Dr Will's Mayo (Holland & Barrett)|657|0.5|71|4.2
@@ -8250,7 +8248,7 @@
 4088600541884|Winter Grains (World Wide Foods)|182|4.7|2.5|32.9
 00485272|Aloo Gobi Bakes (Plant Pioneers)|162|4.5|5.9|19.3
 4056489648932|Peppermint Tea (Knightsbridge)|0|0|0|0
-5000169320495|Soft White Farmhouse (Waitrose & Partners)|234|7.9|1.2|46.4|50
+5000169320495|Soft White Farmhouse (Waitrose)|234|7.9|1.2|46.4|50
 5057172878833|4 wholemeal sourdough rolls (Asda)|228|9.8|2.9|36
 5060746960513|Gluten Free Multi Seeded Farmhouse (Genius)|244|6.5|8.5|29.9|70
 5059697769313|Fruit Muesli (Tesco)|344|7.8|3.4|66.9
@@ -8385,7 +8383,7 @@
 20897673|Quinoa (Goldensun)|400|15.6|7.8|64.4|45
 3124480184337|Orangina - Cool Can|42|0.1|0|10|330
 96147450|Fresh root ginger (Booster)|49|0.8|0.5|10.5|60
-5063334008055|Santerella Cherry Tomato Soup (Sainsbury's taste the difference)|52|1.2|2.6|5.5
+5063334008055|Santerella Cherry Tomato Soup (Sainsbury's)|52|1.2|2.6|5.5
 5010477367532|Country Crisp (Flame Raisins) (Jordans)|416|8|11|68|45
 8720892384096|Tiba Tempeh Mince|183|22|8|5
 5011308505062|Butter Chicken Cooking Sauce (Patak's)|101|2.2|6.6|8.7|112.5
@@ -8451,7 +8449,7 @@
 5018420550031|8 Chapattis (Elephant Atta)|311|8.8|7.4|49|45
 00372749|Wholemeal Tortilla Wraps (M&S Food)|285.5|8.8|8.7|42.9
 0829515308582|Garden Veggie Straws Original|480|2|26|60
-00526401|Cracked Black Pepper White Sourdough Half Bloomers (Sainsbury's Taste The Difference)|254|9.1|3.2|46.5
+00526401|Cracked Black Pepper White Sourdough Half Bloomers (Sainsbury's)|254|9.1|3.2|46.5
 00253444|Berries & Cherries Granola (Sainsbury's)|435|0|12.8|65.6
 00405256|Low Sugar Berry Granola (Sainsbury's)|439|12.3|6.5|60.9|45
 01893953|Glaze with balsamic vinegar of Modena (Sainsbury's)|278|0.5|0.5|69
@@ -8818,7 +8816,7 @@
 4056489166948|Dried Figs (Alesto)|304|3.1|2.9|57.8
 0064042007144|Butter Cookies Dark Chocolate (Leclerc)|500|6.7|23.3|66.7|30
 5060150940217|Egg Whites (Two chicks)|48|10.9|0|0|30
-0016000457232|Protein Chewy Bars (Nature valley marca exclusiva)|492|25|30|38|40
+0016000457232|Protein Chewy Bars (Nature Valley)|492|25|30|38|40
 0692752200014|Organic Coconut Oil, Virgin (Nutiva)|800|0|93.3|0|15
 5901067403764|Dr witt multivitamin|20|0|0|4.9|250
 5997523315757|Soba noodles duck (Nissin)|203|4.4|8.8|25.7|87
@@ -9567,7 +9565,7 @@
 5015285811123|PLJ Lemon (Rayner's)|4|0.1|0|1.1|25
 00104975|Single Origin - Intense Dark Cacao (Marks & Spencer)|620|12.5|54|13.2|20
 5000354910913|Fine Egg Noodles (Sharwood's)|348|12|1.7|70
-00351560|Falafels (Sainsbury’s Plant Pioneers)|290|12.5|15.2|21.5
+00351560|Falafels (Sainsbury's)|290|12.5|15.2|21.5
 5060336500044|Malt Vinegar (Sarson's)|9|1|0.3|0.5
 4088600054452|Tomato and pancetta pasta sauce (Specially Selected)|77|4|3.7|6.2
 5052910596918|British Wafer Thin Honey Roast Ham (Tesco)|119|21.3|2.5|2.2|16
@@ -9667,7 +9665,7 @@
 5000116109357|Creamy cheese vegetable penne pasta (Birds Eye)|122|5|3.7|16
 5060023970969|Spanish Lemon Cheesecake (Gü)|364|3.7|24|35|90
 5018374314253|Pitted green olives (Tesco)|144|0.9|15|0|15
-5000169247266|Soft Cheese (Essential Waitrose & Partners)|251|4.5|24.5|3
+5000169247266|Soft Cheese (Waitrose)|251|4.5|24.5|3
 5057545828885|French Brie (Creamfields)|364|17|32.4|1|16
 1230000022071|Halo top birthday cake|59|4|2|12|118
 03249659|Gala apples (Tesco)|53|0.4|0.1|11.8|133
@@ -9731,7 +9729,7 @@
 5000119304940|Wholemeal Batch Rolls (Tesco)|239.7|11|3.4|38.7|68
 5034467001251|Scrambled Tofu (The Tofoo Co)|149|15.4|8.3|2.7
 5070000550053|Sicilian citrus kombucha|14|0|0|2.6
-5000169677155|Soft White Farmhouse Loaf (Waitrose & Partners)|236.4|8.2|1.5|47|33
+5000169677155|Soft White Farmhouse Loaf (Waitrose)|236.4|8.2|1.5|47|33
 0058854431105|Organic Herbamare Original (A.Vogel)|0|0|0|0|1
 4056489255246|Tuna chunks in sunflower oil (Lidl)|168|28.8|5.7|0.1
 0013764028418|Oat-rageous honey almond (Dave's Killer Bread)|440|8|22|64|50
@@ -9932,7 +9930,7 @@
 8000500366073|Nutella biscuits (Ferrero)|515|7.9|24.8|64|13.8
 0070162958693|Golden Wheat Bread (Artesano)|263|10.5|1.5|47.4|38
 9310988019200|Sea salt potato chips (Kettle)|497.1|6.2|26|56.1
-00405270|Fruit & Nut Granola (Sainsbury's Taste The Difference)|444.4|9.8|15.3|64|45
+00405270|Fruit & Nut Granola (Sainsbury's)|444.4|9.8|15.3|64|45
 0078354311516|Reduced Fat Greek Yogurt Plain (Cabot Creamery)|76.5|9.4|2.1|4.7|170
 19737263|Wholesome Grain Loaf (Kirkland Signature)|266.7|9.3|6.7|41.3|75
 4088600207230|Sweet Chilli Houmous (The Deli)|256|7.2|17.1|15.9|50
@@ -10521,7 +10519,7 @@
 90490705|Fanta exotic (Coca Cola)|53|0|0|13.1
 0747479000611|Pizza (Rao's Homemade)|75|1.7|5|5|60
 0072250021098|Classic Hamburger Buns (Wonder)|283|7.5|4.7|52.8|53
-5000169024812|Extra Virgin Olive Oil (Waitrose & Partners)|823|0|91.4|0
+5000169024812|Extra Virgin Olive Oil (Waitrose)|823|0|91.4|0
 20071929|Granola WISHFUL COCONUT (Crownfield)|445|9.5|14.7|65.5|59
 0046100001134|Sharp Cheddar Sliced Cheddar Cheese (Sargento)|381|23.8|33.3|0|21
 4061464431454|Milk chocolate (Dairyfine)|528|6.4|30|57.6|25
@@ -10767,7 +10765,7 @@
 0073731071519|Street tacos flour tortillas (Mission)|288.5|7.7|6.7|50|52
 0059749931922|Chunk Light Tuna (Selection)|109.1|23.6|0.4|0|55
 5013635312108|Chopped Tomatoes (KTC)|19.6|1|0.1|3
-00351218|Chorizo style shroomdogs (Sainsbury's PLANT PIONEERS)|145.5|6|6.6|16|40
+00351218|Chorizo style shroomdogs (Sainsbury's)|145.5|6|6.6|16|40
 5052449330625|Fat Free Greek Style Yogurt (Asda)|65.6|7|0.5|8
 5051399360447|Wholewheat Couscous (Tesco)|163.8|6.5|1|30|80
 5010338014964|Coconut Cream (Blue Dragon)|206|3.4|20|1.9
@@ -11008,7 +11006,7 @@
 4056489710738|Prawn Crackers (Lidl)|542|1.5|32|61.5|25
 8002270396885|Melograno & Arancia Italian Sparkling Drink (Nestlé)|20.3|0.1|0|4.5|330
 5000171057211|Kippers (John west)|238|19|18|0
-00304566|Gluten free honey hoops (FREE FROM by Sainsbury's)|389|4.8|0.7|90.3
+00304566|Gluten free honey hoops (Sainsbury's)|389|4.8|0.7|90.3
 5060366570802|Organic red miso rich soybean paste (Miso Tasty)|208|10|5.6|25.3
 0283519002004|Brown sourdough bloomer (Tesco)|235|9.3|0.6|44.8
 00162678|Long grain rice (Sainsbury's)|135|2.8|0.5|30|195
@@ -11110,7 +11108,7 @@
 4088600231372|Scotch Pancakes (Village Bakery)|272|5.9|5|50.1|32
 5032722314382|Mild Odourless Coconut Oil Cuisine (Biona)|900|0|100|0
 5060426811333|Coconut Collaborative Salted Caramel Choc Pots 4 x (The coconut collab)|270|2.2|15|31|45
-5000169055472|Basil Pesto (Waitrose & Partners)|453|4.5|46.9|2.3
+5000169055472|Basil Pesto (Waitrose)|453|4.5|46.9|2.3
 5051413459478|Asda Organic Free Range Eggs|140|12.7|9.8|0.3
 01368888|Mushy peas (Hubbards)|71|4.5|0.5|11.2
 0604565053749|Elderflower kombucha (Momo)|19|0.1|0.1|2.8
@@ -11344,7 +11342,7 @@
 10066157|Red seedless grapes (Tesco)|73.4|0.8|0.5|16.6
 0018627114970|Organic Autumn Wheat (Kashi)|333.3|11.1|1.9|77.8|54
 5057008100664|Tesco Nut & Maple Crisp|447|9|15.9|63.4
-0018627597490|Toasted Berry Crisp, GO LEAN Cereal (Kashi 🇺🇸Solana Beach California)|383.6|16.4|8.2|68.5|73
+0018627597490|Toasted Berry Crisp, GO LEAN Cereal (Kashi)|383.6|16.4|8.2|68.5|73
 9310055536340|Corn Flakes (Kellogg's)|387.2|7.9|1.8|81.4
 5060925290776|Huel black Ready to Drink|80|7|3.4|4.6|500
 0094922351258|Bare Smooth Almond Butter (Barney Butter)|562.5|21.9|50|21.9|32
@@ -11527,7 +11525,7 @@
 8001250120878|Cavatappi (De Cecco)|351|14|1.5|69
 4099100092516|California Raisins (Southern Grove)|90|0.5|0|22
 5027952015321|Brioche Hot Dog Roll Imp (St.Pierre)|320|10|7.8|51.1|45
-5063210003037|Cheddar Cheese Twist (Waitrose & Partners)|503|13.6|26.5|50.8
+5063210003037|Cheddar Cheese Twist (Waitrose)|503|13.6|26.5|50.8
 7622202050749|Cadbury Animals|487.4|7.5|20.1|65.3|19.9
 20107277|Bevanda ACE (Solevita)|20|0.3|0|4.2
 27348048|Medium free range eggs (Asda)|131|12.6|9|0
@@ -11591,7 +11589,7 @@
 0722252606426|Builders Protein (Clif)|290|20|9|31|68
 4034900008268|Butterschmalz (Meggle)|898|0|99.8|0|15
 5000354916618|Super Noodles (Batchelors)|134.6|2.5|5.7|17.9|350
-00389327|Scottish smoked salmon (Sainsbury's SO Organic)|386|9.6|2.5|79.6|82.5
+00389327|Scottish smoked salmon (Sainsbury's)|386|9.6|2.5|79.6|82.5
 4052917878261|Gluten Free Fusilli (Baresa)|358|6.5|1.5|79
 5000354911903|Self rising flour|330|9.9|1.4|67.9
 0068200465715|UltraPur (Lactantia)|52|8|0.1|4|250
@@ -11694,7 +11692,7 @@
 5054781965107|Sweet potato and red chilli soul (Asda)|50|0.5|2.2|6.8
 5054402849366|Chicken & bacon caesar salad (Tesco)|140|9.2|4.7|14.9|265
 5000129381443|Buttermilk pancakes (Co Op Irresistible)|250|7.3|6.6|40|70
-5063334039943|Ugandan Single Origin Dark Chocolate (Sainsbury's Taste the Difference)|644|10|55.8|20.3
+5063334039943|Ugandan Single Origin Dark Chocolate (Sainsbury's)|644|10|55.8|20.3
 4061459412451|British salted butter (Cowbelle)|745|0.6|82.2|0.6
 4335619133259|Meatballs (Dulana)|299|13|23|9.5|20
 0078742083186|Dry Roasted Peanuts Seasoned with Sea Salt (Great Value)|634.9|28.2|52.9|14.1|28.3
@@ -11983,7 +11981,7 @@
 4260487729078|Whey Protein (Neosupps)|380|72|5.3|11|30
 8410076473974|Gluten Free Tortillas (Old El Paso)|266.7|1.9|1.4|59.2|36
 0747479001502|Four cheese (Rao's homemade)|72|1.6|4.8|3.2|125
-00030182|Blackcurrant Preserve (Sainsbury's taste the difference)|462.5|6.8|26.2|56.5|40
+00030182|Blackcurrant Preserve (Sainsbury's)|462.5|6.8|26.2|56.5|40
 20083786|Goody Cao Bellarom|384|5.4|3.3|78.9|10
 0071142000555|Cold Brew Coffee (STōK)|0|0|0|0
 0013764028487|Organic Sprouted Whole Grains Thin-Sliced (Dave's Killer Bread)|250|9.4|4.7|53.1|32
@@ -12193,7 +12191,7 @@
 4056489822769|Berry Fruit & Nut Bar (Alesto)|387|10|14|62|35
 5010292973123|Crispy Bacon Style Strips (Squeaky Bean)|344|27|18.6|13|50
 5010044010786|Authentic Brioche Bun (Warburtons)|310.4|8.8|7.1|52|62.5
-5000169149836|Highland All Butter Shortbread Rounds (Waitrose & Partners Dutch organic)|518|6.1|26.9|62.2
+5000169149836|Highland All Butter Shortbread Rounds (Waitrose)|518|6.1|26.9|62.2
 0281515001656|4 Ciabatta Rolls (Tesco)|248|9|2.1|47
 0021000026791|REAL MAYO Creamy & Smooth MAYONNAISE (Kraft)|692.3|0|76.9|5.3|13
 5059319035895|Oaties Choco crunch (Kellogg's)|380|10|4.9|70
@@ -12714,7 +12712,7 @@
 0052000135152|Gatorade Thirst Quencher Lemon-Lime|23|0|0|6.1|355
 4335619181366|Smooth Peanut Butter (Maribel)|626.7|26.7|50|14|15
 4061462050930|Wheaties Choco (Harvest Morn)|370|9.8|1.8|75.2|40
-5063210015375|Low sugar berry granola (Waitrose & partners)|433|10.3|16.1|57.3|73
+5063210015375|Low sugar berry granola (Waitrose)|433|10.3|16.1|57.3|73
 9318471000667|Roasted chickpeas (The Happy Snack Company)|420|17.6|16|47.6|25
 0810030519775|Cookies and Cream Protein Shake (Allan)|45.1|8.5|0.8|1.7|355
 5063250548734|Garlic baguettes (Tesco)|327.1|7.8|12.9|44.2|48
@@ -13195,7 +13193,7 @@
 5057753466657|Stockwell Sugar free Lemonade (Stockwell & Co)|1|0|0|0
 5060503501744|Peach banana melty sticks (Ella's Kitchen)|418|6.1|15.2|62.1
 7622210761231|Black's Organic Tasting Collection Boxed Chocolates (Green and Black's)|564|9|39|41|15
-5000169217887|8 Seeded Tortilla Wraps (Waitrose & Partners)|283|9.3|5.3|46
+5000169217887|8 Seeded Tortilla Wraps (Waitrose)|283|9.3|5.3|46
 3415581520927|Fruit Collection (Häagen-Dazs)|223.5|3.6|13.6|21.6|81
 54051294|Dessert vanilla flavour (Alpro)|87|3.2|1.8|14|125
 5024121822308|Raspberry & apple Soft Oaty Bar (Organix)|406|5.6|15|59
@@ -13587,7 +13585,7 @@
 5010251920113|Mor Shortbread Fingers 210g (Morrisons)|515|5.6|27.6|60|17.5
 9300624017585|Mount Franklin|0|0|0|0|250
 5060201180883|Wafers (Pink Panther)|532.5|3.9|30|61.8
-01835588|Granola (Sainsbury's SO Organic)|428.9|10.1|10.4|67.3|45
+01835588|Granola (Sainsbury's)|428.9|10.1|10.4|67.3|45
 8445291882737|Blue Riband (Nestlé)|517|4.5|25.8|65.7
 8801073211223|Buldak hot chicken flavor ramen (Samyang)|428.6|10|15.7|61.4|70
 0071464306502|Protein Plus (Bolthouse Farms)|330|30|6|37|450
@@ -13690,7 +13688,7 @@
 4069365419090|Chocolate Covered Pistachios|91.5|1.1|5.5|8
 7622202294488|Dairy Milk Biscoff (Cadbury)|524.1|6.9|28.3|60.7|29
 0039047700390|Wee Shorties Choc Chip (Walkers)|516|5.2|27.5|61
-5063210053490|Digestive Biscuits (Essential Waitrose & Partners)|480.5|6.5|20.8|64.9|15.4
+5063210053490|Digestive Biscuits (Waitrose)|480.5|6.5|20.8|64.9|15.4
 8003340808369|Lindt lindor milk chocolate bar|600|5.8|43|47|38
 4061463218292|Wild Pacific Pink Salmon (The Fishmonger)|123|19.7|5|0
 9415077379163|Standard milk (Pams value)|63|3.3|3.4|4.8|250
@@ -13701,7 +13699,7 @@
 4061462826788|Classic Sticky Rice (Worldwide Foods)|176|2.8|1.2|38|125
 03232545|Butternut squash (Tesco)|18|1.8|0.4|2.7
 4069365337882|Wafer Thin British Cooked Chicken (Ashfields)|208.9|36.2|5.2|4.1|56
-5063334016630|British Wildflower Set Honey (Sainsbury’s Taste The Difference)|329|0.5|0.5|81.5
+5063334016630|British Wildflower Set Honey (Sainsbury's)|329|0.5|0.5|81.5
 5063250549502|Finely Sliced Wiltshire Cured Ham (Tesco finest)|126|24.7|2.9|0.1
 4061461258849|White Fish Fillets (Aldi Essentials)|98|22.7|0.2|1
 5900259353276|377004 Ketchup flavoured (Cheetos)|492|6.3|24|62
@@ -13900,7 +13898,7 @@
 3700417302571|Chicken gyoza (Ajinomoto)|169|7.5|6.6|19
 0190569537793|Antioxidant Blend (Green Giant)|50.5|1.5|2.5|5.6|198
 00004901|Bush’s Brown Sugar Hickory Baked Beans (Full circle market)|20|2|0.5|3|85
-0016000277076|Sweet & Salty Nut Peanut Granola Bars (Nature valley marca exclusiva)|481|8.8|24|59|34
+0016000277076|Sweet & Salty Nut Peanut Granola Bars (Nature Valley)|481|8.8|24|59|34
 4335619099609|Bread product|438|10.4|14.8|63.4
 7622202379444|Dairy milk (Cadbury)|533.1|7.3|30.3|57.8|28.7
 4335619300866|Wholewheat Wheat Bread Rolls (Δωδωνη)|280|11.3|4.3|50.1
@@ -13962,7 +13960,7 @@
 5032490051106|Spicy Chicken Milanese & Mozzarella on Sourdough (Coco di mama)|243.7|11.8|9.8|28.4|300
 0078000037708|Zero Sugar Strawberries & Cream (Dr Pepper)|0|0|0|0|355
 00757584|Grilled Chimichurri Chicken Thigh Skewers (Trader Joe's)|141.4|19.2|6.1|5.1|99
-5063210047734|Garlic & parsley chicken kyiv (Waitrose & partners)|234.4|17.5|13.7|11.1|160
+5063210047734|Garlic & parsley chicken kyiv (Waitrose)|234.4|17.5|13.7|11.1|160
 8682304243509|Hydrolyzed Collagen Peptides (Kiperin)|360|90|0|0|10
 5011053022272|Gummies 57g Bazooka roja (Brynild)|358|3.6|0.8|84
 4070765041781|Chickpea waffles, dark chocolate (DmBio)|490|11|24|55|16.6
@@ -14087,7 +14085,7 @@
 4068706740664|Skyr vanilla taste (Milsani)|76|8.8|0.5|9.3
 9350177000169|Tuna springwater (Sirena)|109.9|24.9|1.4|0|70
 4044889004571|White Vanilla (IChoc)|599|0.3|42|56|3.3
-0016000277069|Sweet & Salty nut Chewy Granola Bars ALMOND (Nature valley marca exclusiva)|484|8.8|21|62|34
+0016000277069|Sweet & Salty nut Chewy Granola Bars ALMOND (Nature Valley)|484|8.8|21|62|34
 7700304462490|Hojuelas (Fioco)|380|4|0|93.3|30
 5000168040929|Family Circle (McVitie's)|490|6.1|22|65.2|12
 4068134122674|Protein bar vanilla flavour Rossmann|359|32|15|27|35
@@ -14279,7 +14277,7 @@
 5011546491332|Frankfurter (Herta)|207.1|15.4|15|2.1|70
 00560481|Creamy No Stir Peanut Butter Spread (Trader Joe's)|593.8|21.9|46.9|25|32
 01192377|Lighter Mozzarella (Sainsbury's)|161|18.9|9|1.1|30
-5063334012236|Sourdough White Loaf (Sainsbury's TTD)|239|8|1.6|46.3|50
+5063334012236|Sourdough White Loaf (Sainsbury's)|239|8|1.6|46.3|50
 5052320752782|Orzo (TESCO finest*)|177|6.9|0.4|35.4|75
 0078742095226|Mountain Trail Mix (Great Value)|473.7|13.3|26.7|50|30
 4061459165197|Milk Chocolate (Everyday Essentials)|512|5.6|26|63.6|25
@@ -14380,7 +14378,7 @@
 0036593110192|Sweet potato crackers (We Garcia)|535.7|7.1|28.6|64.3|28
 0850044112807|Protein Cereal (Catalina crunch)|417|30.6|16.7|41.7|36
 20802264|Lidl cheese (Simply)|417|25|34.4|1.5|30
-5000169015322|Essential Waitrose Semi-skimmed Milk 1.7% Fat 4 Pints (Essential waitrose & partners)|50|3.6|1.8|4.8
+5000169015322|Essential Waitrose Semi-skimmed Milk 1.7% Fat 4 Pints (Waitrose)|50|3.6|1.8|4.8
 4061461998073|Protein Porridge Golden Syrup Flavour (Golden Bridge)|120|6.4|1.2|20.1|220
 5000246729661|Milk (Arla)|56|3|3.6|2.6|30
 9310052123239|Spreadable Supersoft (Western Star)|478|1|58.4|1|5
@@ -14911,7 +14909,7 @@
 5000168038391|Crispy Slices Apple Flavoured (McVitie's)|386.2|5.3|7.1|71.3|43.5
 5000119410368|Pickled sliced beetroot (Tesco)|28|1|0.2|4.3
 29402397|Milk chocolate (Marks & Spencer)|566|7.1|36.4|51.5
-00403917|Red Onion & Cheddar Cheese Flatbread (Sainsburys Taste The Difference)|296|9.8|9.4|41.7|63
+00403917|Red Onion & Cheddar Cheese Flatbread (Sainsbury's)|296|9.8|9.4|41.7|63
 0852629004583|Plant-based patties (Beyond burger)|203.5|18.6|12.4|7.1|113
 4088600191126|British Chestnut Mushrooms (Nature's Pick)|8|1|0.2|0.5
 0044946082157|Fresh Ready to Cook Tortillas (Tortilla Land)|297.9|6.4|8.5|48.9|47
@@ -15145,7 +15143,7 @@
 0893869000713|Maple pecans glazed mix (Sahale snacks)|518.5|7.4|37|51.9
 8809063751216|Roasted Seaweed (Sea friend)|560|20|40|8|5
 7622201769932|TimeOut|526|4.9|28|62
-01033137|Chocolate malted milk biscuits (By sainsbury's)|497|7|22.9|64.5
+01033137|Chocolate malted milk biscuits (Sainsbury's)|497|7|22.9|64.5
 4088600195643|Garlic Baguette|352|8.3|14|46
 5056315500341|Skinny Crunch Mint and Dark Chocolate (Skinny Bars)|384.2|5.3|12.1|51.6|19
 5017838819211|Vintage Cheddar Spread (Seriously Strong)|252|14|20|4
@@ -15174,7 +15172,7 @@
 4088700038505|Natural Australian Spring Water (Northbrook)|0|0|0|0
 8850206010028|Mushroom Soy Sauce (Healthy boy brand)|48|6.9|0|5
 5060947545601|Monster Energy Ultra Peachy Keen|2.6|0|0|0.7|500
-00393775|Blueberry Pancakes (Sainsbury's Taste the Difference)|258.3|7.2|6.3|41.9
+00393775|Blueberry Pancakes (Sainsbury's)|258.3|7.2|6.3|41.9
 5022111000545|White Rolls With Sourdough (McGhee’s)|259|10.6|1|53.6
 00253574|Lightly Coated Sweet Potato Fries (Sainsbury's)|241|3.3|7.6|37|166
 0034800600962|Royal Fillets Mackerel Mediterranean Style (King Oscar)|275|18.8|22.5|0|80
@@ -15212,7 +15210,7 @@
 5060076101655|Hemp Barista Seed Milk|45|0.3|2.7|4.6
 7622201495336|Creme eggs|441|3.1|15|72
 5063089337837|Barley & Oat Loaf (The Health Menu)|233|12|3.2|34
-5000169076347|BEETROOT in a sweet chilli marinade (Waitrose & partners)|88.4|2.4|0.5|17.8
+5000169076347|BEETROOT in a sweet chilli marinade (Waitrose)|88.4|2.4|0.5|17.8
 8711327651418|Twister (Ice Lolly)|100|0.5|0.6|22|43.5
 5000168032016|Mini BN|462|0.7|21.8|65.7
 5011579451501|Thick soft white loaf (Robinson's Cheshire)|234|8.6|1|45.7
@@ -15388,7 +15386,7 @@
 4061459060553|Chilli Chicken Miso Ramen (Inspired Cuisine)|57.7|6.5|0.8|5.5|310
 29441730|Vanilla Kefir (M&S)|72|4.6|1.8|9.4
 29428892|Brain Ball (M&S Food)|427|13.4|24.4|29.8
-5000169611630|Mango Amba Sauce (Waitrose & Partners)|161|1|2.7|32.1
+5000169611630|Mango Amba Sauce (Waitrose)|161|1|2.7|32.1
 4056489364610|Pork Medallions (Birchwood)|132|22.7|4.6|0
 5010338104047|BLUE DRAG SWEET TERIYAKI vegan -sance 22 mild (Blue Dragon)|343|1.6|0.5|84
 5010338000240|Mild Sweet Chili Sauce (Blue Dragon)|219|0.5|0.5|55
@@ -16052,7 +16050,7 @@
 5060120285393|Crunchy almond granola (Rude health)|448|10|17|61|40
 4335619100817|Tortilla chips (Snack Day)|476|8|21.2|60.4|25
 5070000222400|Matcha (Perfect ted)|324|30.6|5.3|38.5|2.5
-00457637|100% Pure Canadian Red Maple Syrup (Sainsbury's Taste the Difference)|266.7|0|0|65.3|15
+00457637|100% Pure Canadian Red Maple Syrup (Sainsbury's)|266.7|0|0|65.3|15
 00473293|Pork Sausages (Sainsbury's)|198.7|27.2|9.1|2.2
 0036602079175|Ricola - Original Natural Herb Cough Drops|17|0|0|4
 5012121004237|Brioche Style Wraps (Deli Kitchen)|310|7.4|5|57.7|61
@@ -16584,7 +16582,7 @@
 5000116128976|The Birds Eye Waffle Fries waffiy versatile golden|175|2.8|6.2|27|125
 7316641817185|Smash Burgers (Oumph)|211|16|15|3.6
 0038000845253|Sour Cream & Onion (Pringles)|535.7|3.5|31.7|60|28.3
-5063334040666|Belgian dark chocolate (Sainsbury’s Taste The Difference)|588|11.8|44.7|29.9|30
+5063334040666|Belgian dark chocolate (Sainsbury's)|588|11.8|44.7|29.9|30
 0070847000303|Energy Drink (Monster)|170|0|0|44|354.9
 5018374121035|All Butter Pastry Mince Pies with Brandy & Port (Tesco)|383|4.2|14.2|58.9|53
 5010477369734|Jordans County Crisp Crunchy Oat Clusters Chunky Nuts|462.2|10.9|19.1|60|45
@@ -16648,7 +16646,7 @@
 5060084348325|Chicken tikka masala (The gym kitchen)|96|8|1.6|11|400
 7622202258121|White buttons (Cadbury)|535|4.8|29|63|25
 00093538|Spanish Serrano Ham & Cheese Rollitos (M&S Food)|355|26|27.9|0.5|33
-5000169634936|Pumpkin and Pine Nut Fiorelli (Waitrose & Partners)|187|8.8|6.2|23
+5000169634936|Pumpkin and Pine Nut Fiorelli (Waitrose)|187|8.8|6.2|23
 7622300743703|Cadbury Dairy Milk Caramel 45g (Sltd)|482|4.7|23|62|45
 4060800310002|Refreshing 7up taste. zero sugar up zero sugar fr (Pepsi)|2|0|0|0
 4099100021356|Kombucha (VitaLife)|19|0|0|4.9|473
@@ -17118,7 +17116,7 @@
 0753214711971|Teriyaki Stir-fry Udon (Pulmuone)|173.3|3.6|2.3|33.3|219.2
 5059697740046|Red curry paste (Tesco)|78|1.2|2.7|10.9
 8721161523987|Chewy Bar (Hollie's)|380|23|15|44|35
-5063210018215|High Protein Vanilla Yogurt With Granola (Waitrose & Partners)|135.7|11.4|3.8|14.1|185
+5063210018215|High Protein Vanilla Yogurt With Granola (Waitrose)|135.7|11.4|3.8|14.1|185
 0788434106757|Maple Glazed Doughnut Protein Bar (ONE)|366.7|33.3|11.7|41.7|60
 5056215600677|Puy lentils|148|11|1.7|19|125
 5059697390418|Roast beef (Tesco)|122|24.7|2.5|0.2
@@ -17701,7 +17699,7 @@
 5057780031606|Oat Flakes (Amazon)|375|14|7|59|40
 5063210029433|Fruit & Fibre Wheat Flakes (Waitrose)|380|7.9|6.7|67.9|40
 3800237480029|Bruschette Royal Crab Flavour (Maretti)|447|8.8|14|70|140
-01609523|Onion bhajis (Sainsburys taste the difference)|233|3.4|12.9|23.8
+01609523|Onion bhajis (Sainsbury's)|233|3.4|12.9|23.8
 0041570158791|Artisan Nut Thins (Blue Diamon Almonds)|433.3|10|11.7|73.3|30
 0056800510515|Drinkable Greek Yogurt Mixed Berries (Oikos Pro)|53.3|8|0.7|4.3|300
 0096619140480|Organic Blueberries (Kirkland Signature)|50|0.7|0.7|12.1|140
@@ -17878,7 +17876,7 @@
 0856461008938|Vanilla Shake (Owyn)|60.6|9.7|1.8|1.8|330
 5000129321616|Custard Doughnuts (Co-Op bakery)|311|5.1|13.7|41.1|73
 0856017003387|Organic Classic Pancake & Waffle Mix (Birch Benders)|350|10|0|72.5|40
-00631419|Baked Beans & Pork Sausages by Sainsbury's (Sainsburys Sainsbury's)|240|12|8.1|33.1
+00631419|Baked Beans & Pork Sausages by Sainsbury's (Sainsbury's)|240|12|8.1|33.1
 0069299221961|Battered Haddock (Janes)|232|10.4|12.8|18.4|125
 0051500025123|Caramel flavored syrup (Smucker's Drizzle)|250|0|0|65|40
 0099482446789|Whole Milk Yogurt Plain (365 Whole Foods Market)|75|4|4|5.7|227
@@ -18375,7 +18373,7 @@
 0049200904862|Premium Pure Cane Dark Brown Sugar (Domino)|375|0|0|100|4
 0748404422362|Organic Protein Bowl Garden Pesto (Seeds of Change)|164.7|5.1|4.7|25.1|255
 0073472003701|Sprouted Corn Tortillas (Food For Life)|250|4.2|3.1|54.2|48
-0018627114314|Dark Mocha Almond. Product of 🇺🇸USA (Kashi 🇺🇸Solana Beach California)|400|8.6|14.3|65.7
+0018627114314|Dark Mocha Almond. Product of 🇺🇸USA (Kashi)|400|8.6|14.3|65.7
 5030101029599|Indian spiced veg quinoa and rice (Jamie Oliver)|141|3.7|4.3|19.9
 5057967576265|Finest spicy garlic king prawn pizza (Tesco)|212|10.4|6.6|26.8
 5059697724619|Jalapeno Houmous (Tesco)|296|5.2|25.5|9.7
@@ -18410,7 +18408,7 @@
 5060298572073|Manuka (Hilltop)|307|0.5|0.5|76
 01137033|Taste the Difference Multiseed Loaf (Sainsbury's)|289|12.1|7.2|40.9
 5053990174065|Pringles sour cream & onion|525|6|30|56|30
-01668568|Added Fibre Fusilli (By Sainsbury's)|145.5|5|0.5|27.5|200
+01668568|Added Fibre Fusilli (Sainsbury's)|145.5|5|0.5|27.5|200
 4061462017216|Peanut Butter Smooth (Bramwells)|616.6|26|44.5|23.5|20
 0856069005476|Soft Baked Almond Flour Bars Dark Chocolate Almond (Simple Mills)|500|11.8|35.3|41.2|34
 4088600555249|Mexican style Chicken Pieces (Ashfields)|126|22.8|2.5|1.7
@@ -18510,7 +18508,7 @@
 5017764004941|Lightly Salted Ridge Cut Potato Chips (Kettle Krinkle)|508|5.7|28.9|54
 0092227555128|Breakfast Bites (Emylu)|188.2|16.5|11.8|1.2|85
 7622201681487|Cadbury crunchie egg imp|463|3|17|75
-01126365|Cheese rolls (Sainsbury's bakery)|300.9|8.2|16|29.4
+01126365|Cheese rolls (Sainsbury's)|300.9|8.2|16|29.4
 4088600385044|Organic mamia (Aldi)|52|0.5|0.5|10|120
 5063210048212|Carrot And Parsnip Soup (Duchy Organic)|28|0.5|0.6|4.6|300
 4335619179189|Greek Style Yoghurt (Milbona)|150|4.4|11.5|6.9|125
@@ -18762,7 +18760,7 @@
 0034000003129|Hersheys syrup choc (Hershey's)|237|1.6|1|63.1|19
 5022313332154|Orange Juice With Bits (Tropicana)|41|0.8|0|9.3|150
 00394475|Long Life Milk (Sainsbury's)|64|3.4|3.6|4.6
-5063334012168|Crusty Rolls (Sainsburys Taste The Difference)|300|9.3|0.9|61.5|300
+5063334012168|Crusty Rolls (Sainsbury's)|300|9.3|0.9|61.5|300
 0065302000011|Wild Sockeye Salmon (Ocean's)|145.5|23.6|5.5|0|55
 0039978039576|Steel Cut Oats (Bob's Red Mill)|386.4|9.1|8|70.5|44
 0810028295988|Sour patch blue raspberry (Ghost)|1.1|0|0|0.2|473.2
@@ -18851,7 +18849,7 @@
 20069711|Olives piment ail (Deluxe Lidl)|175|1|18|0.8|50
 0041800227006|100% grape juice white grape (Welch's)|61.7|0.4|0|15.4|226.8
 0014100074649|Pepperidge farm cookies|406.2|3.1|14.1|68.8|32
-5000169229668|Mackerel fillets in olive oil (Essential Waitrose & Partners)|222.4|21.3|21.3|0
+5000169229668|Mackerel fillets in olive oil (Waitrose)|222.4|21.3|21.3|0
 5035766049463|Cider (Strongbow)|37|0|0|2.9|440
 0815099021689|Organic Sea Salt Dippers Tortilla Chips (Late July)|535.7|7.1|25|60.7|28
 0060410079980|Ridged Potato Chips - Magic Masala (Lay's)|540|6|34|54|50
@@ -18960,7 +18958,7 @@
 5060136256240|Mature Cheddar & Spinach Mini Muffins (Higgidy)|264|10.8|15.1|20.7
 4056489902355|Crunch chocolate orange (Crownfield)|347.4|3.7|6.3|55.8|19
 5063334003289|Golden Yolk Free Range British Eggs (Taste The Difference)|143|14.1|9.6|0
-5063334010447|Organic Strawberry & Apple Oaty Bars (Sainsbury’s Little Ones)|382|8.3|14|49.7|23
+5063334010447|Organic Strawberry & Apple Oaty Bars (Sainsbury's)|382|8.3|14|49.7|23
 5060853640834|Kefir Drink Vanilla (Bio & Me)|62|3.6|3.3|4.6
 4061461313517|Buffalo Mozzarella (Aldi Specially Selected)|270|13|24|0.7|30
 3415584409922|Blueberry Ice Cream (Hagen Das)|224|3.6|13.6|20.8|383
@@ -19117,7 +19115,7 @@
 4056489851523|Caramelized Onion Chutney (Lidl Deluxe)|211.3|0.7|0.5|50.6
 5060482842876|Kombucha Ginger, Mint & Lime (Plants)|18|0.5|0.2|3.7
 5000129340235|French Stick (Co Op)|258|8.6|0.5|54|90
-00485678|Tofu Burrito (Sainsbury's Plant Pioneers)|164|6.4|4.6|21.9|400
+00485678|Tofu Burrito (Sainsbury's)|164|6.4|4.6|21.9|400
 5060960660725|Brilliant Broth Miso Ramen (Itsu)|30|1.1|2|2
 8719956494475|Dark Orange Choco Cookie Bites (Tony’s Chocolonely)|513|5.3|30|51
 4088600354934|Wonky mixed Peppers (Aldi)|20|0.8|0|3.8
@@ -19254,7 +19252,7 @@
 8720701140059|Tonys Chocolate milk pecan caramel crunch (Tony's Chocolonely)|555|7.7|35|51
 5054781993520|2 British Aberdeen Angus Beef Steak Burgers (Asda)|209|23|12|2.6
 5000169528655|Santo Domingo Chocolate Ice Cream (Waitrose)|333.4|4.5|24.8|22.8
-00391443|Pink Pickled Slaw (By sainsbury's)|43|0.9|0.5|8.7
+00391443|Pink Pickled Slaw (Sainsbury's)|43|0.9|0.5|8.7
 0604565349552|Mayonnaise 100% Olive Oil Classic (Hunter & Gather)|743|1.5|83|0
 5900259122001|Lays strong (Lay's)|538|6.1|32|53|30
 0078742333748|Caramel Macchiato Non-Dairy Coffee Creamer (Great Value)|500|0|16.7|66.7|12
@@ -19348,7 +19346,7 @@
 4056489207498|Wild pacific pink salmon (Nixe)|131|22|4.3|0.7
 5057753894436|8 meat free burgers (Plant Chef)|124|17.6|3|3.5|48
 5050854275159|ASDA British Organic Milk|50|3.6|1.8|4.8
-00298551|Rice pop FREE FROM (By sainsbury's)|391|1.9|0.5|88
+00298551|Rice pop FREE FROM (Sainsbury's)|391|1.9|0.5|88
 4088600300252|Tuna Chunks in sunflower oil (The Fishmonger)|159|25.4|6.4|0|51
 4088600388786|100% fruit smoothies|50|0.5|0.5|12
 00954730|Mixed beans (M&S Food)|109|7.6|0.7|14.3|135
@@ -19365,7 +19363,7 @@
 4056489439301|Brown Sauce (Lidl)|86|0.5|0.1|20.4
 7622201796464|Sour Patch Kids|326|2.8|0.2|77
 5060120285782|Roasted almond oat drink imp (Rude health)|62|1.3|2.1|9
-00305723|30 Day Matured Beef Burgers (Sainsbury's taste the difference)|213|21.6|12.1|4
+00305723|30 Day Matured Beef Burgers (Sainsbury's)|213|21.6|12.1|4
 4088600289212|Crumbly Oaties (Belmont)|470|7.4|20|62|15
 01292824|British pork and apple sausages (Sainsbury's)|227.3|11.8|17|6.4|132
 5900820005757|Semi Fat Curd Cheese (Mlekpol mazurski smak)|118|17|4|3.5
@@ -19448,7 +19446,7 @@
 5060088706084|Apple danish (Nakd)|98|1.8|1.4|18.8|30
 5060036011581|Fruit Stars (The Fruit Factory)|350|0.5|1.4|82.6|20
 10011294|Oranges (Jaffa)|41|0.8|0.2|8.2
-5000169165034|Giant wholewheat couscous (Waitrose & partners)|129|5.2|0.8|22.7|75
+5000169165034|Giant wholewheat couscous (Waitrose)|129|5.2|0.8|22.7|75
 54008083|Lightly sparkling (Appletiser)|47|0|0|11|150
 5012389670045|Dunns river mild curry powder 100g|370|15|20|25
 20913892|Ridge cut sea salted potato crisps (Lidl)|533|4.4|33.2|52.2
@@ -19505,7 +19503,7 @@
 5010102240391|Fruit Creations Exotic Pineapple, Mango & Passion Fruit (Robinsons)|3|0|0|0
 20978365|Granny Smith Apples (Lidl)|51|0.6|0.5|11.6
 4088600248905|Juicy Raisins (The Pantry)|276.7|3|1|62.7|30
-01227901|German Salami Slices (By sainsbury's)|310|20|25|1
+01227901|German Salami Slices (Sainsbury's)|310|20|25|1
 5060139431521|Fruity goodness (Albert Heijn)|45|0.9|0.2|9.1
 8711200426218|Hellmans mayonnaise (Hellmann's)|726|1.1|79|1.4|14
 01187847|Greek style salad cheese (Sainsbury's be good to yourself)|196|22|11.5|1|30
@@ -19556,7 +19554,7 @@
 8006515026230|7-Veg Tomato Sauce (Jamie Oliver)|54|1.3|1.8|7.6
 20376680|Cheese & Chive (Snaktastic)|491|4|25|61|25
 5010525017365|Margherita with pesto pizza (Morrisons)|251|9.7|9.9|29.7|212
-5000169579794|Houmous (Essential Waitrose & Partners)|271|5.9|22.5|9.3|50
+5000169579794|Houmous (Waitrose)|271|5.9|22.5|9.3|50
 5000119115928|Skimmed milk (Tesco)|37|3.6|0.3|5|200
 4099100195767|Tomato & Basil Pasta Sauce (Simply Nature)|39.8|1.8|0|8|113
 5013665114895|Crunchy dark roasted peanut butter imp (Whole Earth)|594|28.9|46.3|10.3
@@ -19809,7 +19807,7 @@
 8032817246045|Salsa Ciliegino Basilico (Agromonte)|31|1.2|0.2|5.6|110
 7622210400079|Eclairs Classic Chocolate Bag (Cadbury)|454|4.2|17|71
 0099482486488|Peanut Butter Pretzel Nuggets (Whole Foods Market)|464.3|14.3|17.9|60.7|28
-01145090|Black cherry yogurt (Sainsbury's Taste The Difference)|121.3|2.5|6|14.1|150
+01145090|Black cherry yogurt (Sainsbury's)|121.3|2.5|6|14.1|150
 0073410003435|Country Style Sourdough Bread (Arnold)|265.3|8.2|4.1|46.9|49
 5017764003159|Potato Chips (Kettle)|512|6.2|29.3|54.1
 5060100600208|Coconut milk (Koko)|32|1.2|2.5|0.9
@@ -20004,7 +20002,7 @@
 5000128581820|Authentic Natural Greek Yogurt (Co-op)|128|6.3|9.8|3.8
 5010251457626|Fat free Greek style Yogurt (Morrisons)|61.6|7|0.1|8|125
 5054402717320|0% Fat Greek Style Yoghurts (Tesco)|34.8|3.3|0.2|5
-01463491|Low Fat Natural Yogurt (Sainsbury's basic)|60|4.8|1.6|6.4
+01463491|Low Fat Natural Yogurt (Sainsbury's)|60|4.8|1.6|6.4
 5060360506838|Actimel Kids - Strawberry Banana|62|3.3|1.4|8.9
 0059000003122|2% M.F. Evaporated Partly Skimmed Milk (Carnation)|100|6.7|2|13.3|15
 0014113700016|Pistachios - Roasted and Salted (no shells) (Wonderful)|571.4|21.4|46.4|28.6|28
@@ -21333,7 +21331,7 @@
 5055958709968|Cashews (Marmite)|577|21|44|21
 00833721|Garlic Butter Nut Mix (Trader Joe's)|566.7|13.3|43.3|33.3|30
 0016000354265|Wafer Bar (Nature Valley)|527.8|5.6|33.3|58.3|36
-5000169547700|Mexican Style Rice (Waitrose & Partners)|157|4.1|2.3|27.9|125
+5000169547700|Mexican Style Rice (Waitrose)|157|4.1|2.3|27.9|125
 8606019650179|Nutrino lab peach|84|0.7|0.6|17
 9350271003769|Sodaly Blood Orange (Remedy)|3.2|0|0|0.4|250
 0016000215559|Chex Mix Cheddar|419.4|6.7|11.7|76.7|30
@@ -21449,7 +21447,7 @@
 5060638520214|Peanut Butter Puffs (Inventure Foods)|419|11|11.2|67|40
 5059604694639|Truffle Chickpeas Roasted Snack (H&B)|420|21.7|13.7|46.7|30
 5010431601061|Ye old oak hotdogs|169.6|9.4|7.7|8.3|23
-5000169120002|Reduced Fat Coconut Milk (Essential Waitrose & Partners)|66|0.2|6.2|2.1|200
+5000169120002|Reduced Fat Coconut Milk (Waitrose)|66|0.2|6.2|2.1|200
 5010251694649|Morrisons|343|9.4|1.3|71.6
 0078336510968|Extra Virgin Olive Oil (Olive Green)|800|0|90|0|10
 0282372001551|Crusty White Sandwich Bread Sliced (Tesco)|257.9|9.7|1.3|50.5|38
@@ -21612,7 +21610,7 @@
 00795081|Meyer lemon & cream yogurt (Trader Joe's)|123.9|3.5|5.3|15.9|113
 0628308290024|Porta Brick Oven Pizza (Uncured Pepperoni)|212.9|10.3|7.7|26.5|155
 5059697402227|Keralan Inspired Chicken Soup (Tesco)|58.3|2.3|3|5.3|300
-01710083|Harissa Paste (Inspired To Cook by Sainsbury's)|171|2.1|14|7.1
+01710083|Harissa Paste (Sainsbury's)|171|2.1|14|7.1
 0850221001580|Organic Sweet Cream Coffee Creamer (High Meadow)|200|0|6.7|33.3|15
 00074742|Taste the Difference Raspberry Conserve (Sainsbury's)|240|0.8|0.8|56.1|23
 5011177000033|Salted Welsh Butter (Castle Dairies)|725|0.6|80|0.6
@@ -22819,7 +22817,7 @@
 5000354928468|Mexican Smoky BBQ Fajita Sauce and Salsa Kit (The Spice Tailor)|170|2.7|7.2|22.2
 4061463657947|Butter Chicken (Aldi)|174.9|13.5|10.7|5.3|219
 0027000372449|Movie Theater Butter Gourmet Popping Corn (Orville Redenbacher's)|470.6|5.9|29.4|50|34
-0018627104810|Honey Almond Flax, Chewy Granola Bar (Kashi 🇺🇸Solana Beach California)|400|8.6|14.3|65.7
+0018627104810|Honey Almond Flax, Chewy Granola Bar (Kashi)|400|8.6|14.3|65.7
 5063334026714|Salted Caramel Cereal Bars (Sainsbury's)|343|6.9|6.7|51.7|19
 5392000060616|Trout Pate|387.2|13.7|36.8|1.4
 0078742158785|Egg Whites (Great Value)|54.3|10.9|0|0|46
@@ -23039,7 +23037,7 @@
 5060298881939|Mango passionfruit orgabic coconut milk kefir (COCOS organic)|95|1.4|5.5|11|200
 5013665116134|Kallo|373|2.3|26.3|31.3
 5000234049764|Raisins (Whitworths)|293|2.1|0.4|69.3|30
-00414401|12 mini meringues (Sainsbury's Taste The Difference)|386|4.8|0.5|91.2
+00414401|12 mini meringues (Sainsbury's)|386|4.8|0.5|91.2
 5054775147069|Skinless and boneless cooked sliced chicken breast fillets (Tesco)|108|23|1.4|0.7
 5056484800068|Clayland custard creams|474|5.5|19|68.8
 5060853640148|Gut loving porridge|398|12.2|15|45.3
@@ -23103,7 +23101,7 @@
 4002359041242|Veggie Packed Pasta (Dolmio)|90.8|3.8|2.1|13.2|250
 5010084703266|Classic pizza base (Jus-Rol)|192|5.7|3.2|31.5
 00491815|Smoked Honey, Orange & Chilli Chicken Kebabs (Sainsbury's)|138|22.9|1.4|8.6
-5000169128534|Scottish mild oak smoked salmon (Waitrose & partners)|184|23.3|9.9|0.5|50
+5000169128534|Scottish mild oak smoked salmon (Waitrose)|184|23.3|9.9|0.5|50
 0039978019554|Organic High Fiber Oat Bran Hot Cereal (Bob's Red Mill)|400|15|7.5|65|40
 7622202041020|Croissant Double 5 Pack (7 Day)|457|5.5|29|43|37
 0044738102346|Mae ploy Red curry paste 400g|136|6.1|1.6|24.2|10
@@ -23681,7 +23679,7 @@
 0817946020548|Apple-Pear Raspberry Fruit Rolls (Bear)|300|0|0|65|20
 5070002997016|Miso & Sesame Dressing (All Dressed Up)|347|3.7|28|19
 5063250532467|Nuggets (Tesco)|250|13.4|12.6|19.9
-00524872|Hot & Spicy Cooked Chicken Breast (Stamford Street Co. By Sainsbury’s)|120|22.8|1.6|3.5|80
+00524872|Hot & Spicy Cooked Chicken Breast (Sainsbury's)|120|22.8|1.6|3.5|80
 5035272201416|Chicken Katsu Bites (Taiko)|284.4|20|16.7|12.2|90
 5000205047539|Omega 3 fish (Chip shop)|216.5|10.3|12.4|15.7|91
 03223000|Pomegranate (Tesco)|55|1.3|0.2|11.8|80
@@ -23732,7 +23730,7 @@
 0073416533400|Jasmine Rice (Lundberg Family Farms)|171.8|3.1|0.4|38.3|227
 4056489904113|Slow Cooked Gammon Shanks (Birchwood)|135|17.4|2.8|9.8
 0850023066527|Granola Butter (Oat Haus)|531.2|6.2|37.5|46.9|32
-5000169381069|Green pea pasta (WAITROSE & PARTNERS freefrom)|163.4|10.5|0.9|24.1
+5000169381069|Green pea pasta (Waitrose)|163.4|10.5|0.9|24.1
 00992480|Multigrain Bread (Trader Joe's)|255.8|10|3.8|55|40
 0030000261903|Fiber Instant Oatmeal Maple & Brown Sugar (Quaker)|355.6|8.9|4.4|77.8|45
 0810133449627|Squeezed to death (Liquid death)|2.8|0|0|0.6
@@ -23819,7 +23817,7 @@
 5000328251950|Nobbys Nuts Unit S / C 40g|569|14.2|39.3|38.4|40
 6009712300679|Hot Dogs (Like)|178|16|10|5.8|45
 4061459216875|Cornish sardines (Specialty Selected ALDI)|129|14.5|7.1|1.5
-5063334004149|2 No Chicken Kyivs (Sainsbury's Plant Pioneers)|226.4|4.6|14.8|17.3|140
+5063334004149|2 No Chicken Kyivs (Sainsbury's)|226.4|4.6|14.8|17.3|140
 5391537430121|Tomato Ketchup (Mama Bear)|66|1.1|0|14
 5051622956126|Honey & Mustard Dressing (Tesco)|220|0.8|15.2|18.8
 0194346210015|Plant based original macaroni and cheeze (Better goods)|300|8|9|47
@@ -24135,7 +24133,7 @@
 0042800114006|Party Pizza Pepperoni (Totino's)|248.3|6.2|13.1|26.2|145
 0854442007482|A2/a2 organic 100% grass-fed probiotic whole kefir (Alexandre FAMILY FARM)|75|4.2|3.8|3.8|240
 5017764003128|Sea Salt & Balsamic Vinegar of Modena Potato Chips (Kettle)|513|6.2|29.3|54.1|25
-5063210049851|Smooth Almond Butter (Waitrose & Partners)|640|28.3|54.3|6.2|15
+5063210049851|Smooth Almond Butter (Waitrose)|640|28.3|54.3|6.2|15
 0042421161540|Turkey Pepperoni (Boar's Head)|250|31.9|12.5|3.6|28
 4061462014017|British Oak Smoked Ham (Ashfields)|121|24.4|2.3|0.6|34
 0687456283104|Organic Soft Baked Cookie Bites chocolate chip (MadeGood)|500|4.2|25|58.3|24
@@ -24379,7 +24377,7 @@
 5063210048779|High Protein Tofu Quinoa Bowl (Waitrose)|108.2|6.7|3.5|11.5|400
 5059697385971|British chicken Breast Filers (Tesco)|115|21.5|3.3|0
 5000354926631|Fiery Szechuan Sauce (The Spice Tailor)|81|1.9|2.1|13.4
-5063210016808|Scottish Oats (Waitrose & Partners)|149|4.9|2.9|23.8|40
+5063210016808|Scottish Oats (Waitrose)|149|4.9|2.9|23.8|40
 4056489570509|Diet Lemonade (Freezer fruits)|1.2|0|0|0|250
 5060482843446|Roasted Peanut Instant Overnight Oats (Deliciously Ella)|382.2|10|10|62.2|45
 90457999|Red bull (Redbull energy original)|46|0|0|11
@@ -24606,7 +24604,7 @@
 8718564135480|Multi grain Baguette (Slooow)|286|9.8|4.5|50
 4056489257844|Yeast Pastry Twists (Duc de Coeur)|486|13|23|55
 5056025471368|Brewdo brewed in ellon black heart fiercely def dr (Brewdog)|25|0.3|0.1|6|440
-00482974|Roast Butternut Squash Risotto (Sainsbury's Flourish)|80|2.2|1.4|13.7
+00482974|Roast Butternut Squash Risotto (Sainsbury's)|80|2.2|1.4|13.7
 01374476|Tikka Masala Fragrant Cooking Sauce (Sainsbury's)|86|1.2|4.8|9.1|125
 29352449|Vegan Mixed Bean Chilli (Marks & Spencer)|94|3.1|1.1|15.9|300
 5060054130110|Apple & Mango Juice (Cawston Press)|27|0.1|0.1|6.2|200
@@ -24659,7 +24657,7 @@
 29232833|Oyster Sauce (Marks & Spencers)|88|0.3|0.5|21.7
 4056489823698|Deluxe Creamy Coleslaw (Lidl)|213|1.2|20.7|3.9
 5060384263076|Sour Shox (Candy Kittens)|349|0.9|0.1|84|140
-5000169625972|Apple & Mango High juice (Waitrose & Partners)|5|0|0|1.1
+5000169625972|Apple & Mango High juice (Waitrose)|5|0|0|1.1
 5000354922510|Hovis Best of Both Bread flour|333|13.4|0.8|64.7
 5056357908044|Twix gluten free 4 individually wrapped chocolate|485|5|24|61|30
 4088600501888|Naga naga rice (Aldi)|144|4|2.3|25.8
@@ -24808,7 +24806,7 @@
 5059697695803|Curry Flavour Instant Noodles (Hearty Food Co)|165|3.1|7.5|20.3
 4088600518343|Cinnamon churros (Aldi)|406|7|8.7|71.8
 4056489656418|Chunky mushroom pasta sauces (Baresa)|48|2.1|0.4|8
-00457873|Coconut, Mango & Lime stir fry sauce (By sainsbury's)|91|0.7|4.2|12.3
+00457873|Coconut, Mango & Lime stir fry sauce (Sainsbury's)|91|0.7|4.2|12.3
 5000128822879|Feta and beetroot salad|125|5.3|4.9|13
 01894752|Toasted Pumpkin & Sunflower Seeds (Sainsburys)|644|28.2|56.2|1.4|30
 5391511421459|Tempting tomato rissotto|86|1.4|3|12.1
@@ -25000,7 +24998,7 @@
 5000225006059|Chicken chasseur (Schwartz)|326|9.8|0.9|68
 5057172515431|Crunchy Peanut Butter (Asda)|632|23|53|13
 00103183|French style vinaigrette (Sainsbury's)|432|0.6|36.7|23.9
-5000169581704|Reduced sugar and salt tomato ketchup (Essential Waitrose & Partners)|77|1.5|0.5|17.2|15
+5000169581704|Reduced sugar and salt tomato ketchup (Waitrose)|77|1.5|0.5|17.2|15
 5010251425816|Creamed Rice Pudding (Morrisons)|73|2.9|0.8|13.4
 4088600137261|Tropical blast zero sugar pineapple & grapefruit (Vive)|13|0.5|0.5|0.5
 4088600282527|Cheese Triangles (Emporium)|215|13.5|15.2|6|17
@@ -25016,7 +25014,7 @@
 7613035280946|Water|0|0|0|0
 00387491|Custard|73|2.7|0.7|14
 01774528|Salad Cream (Sainsbury's)|144|1.4|9.3|13.3
-01892437|Organic Cashew Nuts (Sainsburys organic)|610|20.3|49|18.7
+01892437|Organic Cashew Nuts (Sainsbury's)|610|20.3|49|18.7
 5032722307513|Cranberry pure pressed juice (Biona Organic)|24|0.5|0.5|5
 4088600298924|Chopped Tomatoes (Aldi)|18|1|0.5|2.7|200
 8006013016689|Gnocchi (Bertagni)|141|3.9|0.7|28.7
@@ -25048,7 +25046,7 @@
 29126361|Wholegrain 3 Seed Beetroot Lightly Salted Crackers (M&S Food)|480|0.7|22|60|25
 8016129000847|Parmigiano Reggiano (Parmareggio)|402|32|30|0
 5060719920186|Montezumas royal mint (Montezuma's)|588|10|44|33
-01062335|Custard Doughnuts (Sainsbury's bakery)|298|5.7|9.9|46
+01062335|Custard Doughnuts (Sainsbury's)|298|5.7|9.9|46
 5057172445653|Protect (Asda)|67|0.5|0.5|15
 00374491|Chicken & gravy shortcrust pastry pie 500g (Sainsbury's)|256|9.2|12.6|25.6
 3495566234926|Baguettes (Bake at home)|239|7.8|0.8|49
@@ -25112,7 +25110,7 @@
 01149340|Mayonnaise (Hubbard's Foodstore)|279|0.7|25.3|12.1|15
 5054781712718|Medjoul dates (Asda)|265|2.4|0.6|59
 00355377|Alcohol Free Merlot (Marks & Spencer)|22|0|0|4.9
-01142273|Blueberry Muffins (By Sainsbury's)|398|4.4|20.2|49.2
+01142273|Blueberry Muffins (Sainsbury's)|398|4.4|20.2|49.2
 5060238482189|Organic Turmeric Superblend (Naturya)|305|9.3|0.9|54
 5000128990950|Fresh semi-skimmed milk (Coop)|50|3.6|1.8|4.8
 5018374314093|Sliced Black Olives (Tesco)|125|0.5|13|0|10
@@ -25142,7 +25140,7 @@
 5032722315495|Biona coconut cream|218|2|22|2.6
 5050854275166|British milk (Asda)|66|3.5|3.7|4.7
 5055958701801|Lemon Blueberry Superfood Bites with Baobab and Whole Oats (Graze)|428|6|21|46|30
-5000169547663|Basmati Rice (Waitrose & Partners)|154.4|3.4|0.8|32.6|250
+5000169547663|Basmati Rice (Waitrose)|154.4|3.4|0.8|32.6|250
 5057753908973|Herby bangers (Tesco)|171|16.9|8.5|4
 5010482759568|Slimming World Chips|104|3.3|0.3|20.9
 5034083000331|Gruyere & Spianch Twists|488|13.1|23.7|53.2
@@ -25200,7 +25198,7 @@
 8410076472328|Soft Tortilla Boats (Old El Paso)|312.5|8.8|7.1|52.1|24
 20913465|Multivitamin Juice (Lidl)|53|0.3|0.1|12.5
 5052449168044|Honey nut crunch (Asda)|412.5|20|11.8|65|40
-5000169578766|Orzo (Waitrose & Partners)|191|7.4|0.8|37.5|180
+5000169578766|Orzo (Waitrose)|191|7.4|0.8|37.5|180
 03264614|Vegetable Samosas (Tesco)|219|5.3|9.1|27.6
 4088600255446|Microwave Popcorn (Snackrite)|444|11|18|54
 7613038977638|KitKat Family Pack 14pk (Nestlé)|502.4|6.8|24.6|62.3|20.7
@@ -25361,7 +25359,7 @@
 5010061242573|Peeled Plum Tomateos (Napolina)|22|1.3|0.2|3.4
 5051790966378|British Wilsthire Cured Back Bacon (Tesco Finest)|191|18.9|12.8|0.1|60
 5010251510642|Cherries & Berries (Morrisons)|1|0|0|0.2|250
-01716184|British double cream (Sainsbury's Organic)|483|1.5|52.3|1.6|30
+01716184|British double cream (Sainsbury's)|483|1.5|52.3|1.6|30
 10066126|Selection of seedles grapes (Tesco)|73|0.6|0.1|17
 5000169061787|Waitrose Free range eggs|123.1|12.2|8.3|0|65
 5204564002288|Breadsticks with sunflower seeds|503|13.6|28.8|44.5
@@ -25758,7 +25756,7 @@
 00330329|2 Scottish Salmon, Spinach & Cheddar En Croute (Sainsbury's)|271|9.3|16.2|21.7|190
 4061459803556|Chicken & Bacon Tortelloni (Cucina)|189|8|5.1|27.1|216
 00170482|Rustica Passata (Sainsbury's)|47|1.6|2.2|4.8
-00454230|Iced Coffee Ice Cream (Sainsbury's Taste the Difference)|216|3.7|12.5|21.9
+00454230|Iced Coffee Ice Cream (Sainsbury's)|216|3.7|12.5|21.9
 01146417|Triple Belgian Chocolate Cookies (Sainsbury's)|472|5.1|22.5|61.9|42
 01897883|Pesto & Parmesan Pasta (Sainsbury's)|205|6.5|10|21.6
 01363289|Roast chicken gravy (Sainsbury's)|59.6|5.9|1.7|4.8|112.5
@@ -25931,7 +25929,7 @@
 18813975|Cinnamon Chip Muffin (Kirkland)|434|4.7|24.5|50.9|106
 0072250011181|Wheat Enriched Bread (Home Pride)|241.4|8|1.2|52.5|26
 8901648019725|Ghee (Mother Dairy)|897|0|99.7|0
-5000169644539|Waitrose Crumpets (Waitrose & Partners)|189|5.7|0.7|38.6|55
+5000169644539|Waitrose Crumpets (Waitrose)|189|5.7|0.7|38.6|55
 0060383992545|Regular Potato Chips (No Name)|520|8|32|54|50
 0021908142876|Mixed Berry Cereal (Cascadian Farm)|416.7|7.1|9.5|62.8|60
 29387304|Nacho cheese corn 'masa' tortillas (M&s food)|480|5.4|22.3|60.4
@@ -26563,7 +26561,7 @@
 0718791821161|Best mango|68|0|0|17|240
 87177756|7up|19|0|0|4.6|330
 5054070150290|Mozzarella slices (Asda)|258|19|20|0.5|22
-00298889|4 British Breaded Chicken Steaks (By Stamford street co sainsbury's)|228|11.6|12.7|15.5|126
+00298889|4 British Breaded Chicken Steaks (Sainsbury's)|228|11.6|12.7|15.5|126
 5000328031866|Lea And Perrins Worcester Sauce Flavour Potato Crisps (Walkers)|508|6.4|29.2|52|25
 5012035970444|Fizzy strawberry flavour gums (Haribo)|344|0.6|0.5|86
 4002359020315|Bolognese (Dolmio)|45|1.3|0.6|8
@@ -27976,7 +27974,7 @@
 7622210989192|Flake (Cadbury)|525|7.3|28|59
 0078742048765|Honey Roasted Peanuts (Great Value)|633.3|23.3|46.7|23.3|28
 4056489975519|Wild Power - Sugar Free (Kong Strong)|4|0.4|0|0|250
-5063210068142|British Roast Chicken Breast (Waitrose & Partners)|107|22.5|1.7|0
+5063210068142|British Roast Chicken Breast (Waitrose)|107|22.5|1.7|0
 0036632036407|Danonino (Danimals)|65|2.1|0.5|11.8|93
 0074880020021|Wasabi Paste Tube (S&B)|300|0|10|40|5
 00979085|Japanese Style Fried Rice with Edamame, Tofu and Hijiki Seaweed (Trader Joe's)|188.9|5|3.9|32.2|180
@@ -28064,7 +28062,7 @@
 0055742559934|Cottage Cheese (Compliments)|80|11.2|0.8|6.4
 0072730211100|Vitamin D Milk (Prairie Farms Dairy)|62|3.3|3.3|4.6|240
 3870085010068|UHT Trajno mlijeko 3,2% m.m|61|3.4|3.2|4.6
-5000169663370|Duchy Organic Dried Apricots (Waitrose & Partners)|213.3|6.7|1.7|43.3|30
+5000169663370|Duchy Organic Dried Apricots (Waitrose)|213.3|6.7|1.7|43.3|30
 5000116127801|Bird's eye (Birds Eye)|43|2.7|0.6|4.9
 00442862|Ginger snaps (Sainsbury's)|444|5.7|13.4|74.1|30
 00126304|Cheddar Cheese & Onion Crispbakes (Marks & Spencers)|260|6.3|15|24.2
@@ -28621,7 +28619,7 @@
 0056757210001|CHEEZIES corn snacks (Hawkins)|560|6|34|56|50
 5060384264103|Lucky Cherry (Candy Kittens)|347|0.4|0.2|85|5.8
 0891756000785|Jalfrezi Curry Indian Simmer Sauce Sweet Red Pepper & Tomato (Maya Kaimal)|89.3|1.3|7.9|7.9|56
-5000169090916|Pearl Barley (Waitrose & Partners)|118|3.9|0.5|22.3|180
+5000169090916|Pearl Barley (Waitrose)|118|3.9|0.5|22.3|180
 0850042519653|All in one protein smoothie powder (FlavCity)|372.1|58.1|7|20.9|43
 8594071653132|Honey Cake (Marlenka)|419|5.8|22|47
 0859539007000|Super Chai Fuel (Remedy Organics)|47.9|5.6|1.3|3.9|354.9
@@ -29011,7 +29009,7 @@
 5012389673732|The Original Nurishment|96|5|2.7|12.9|400
 8717677339891|Chocolonely Dark Milk Pretzel Toffee (Tony's Chocolonely)|535|8.1|33|49
 5010477201102|Organic Porridge Oats (Jordans)|379|12.5|7.2|70
-01208443|Full fat milk (Sainsbury’s Organic)|68|3.4|4|4.7
+01208443|Full fat milk (Sainsbury's)|68|3.4|4|4.7
 5010251431022|Greek Style Yogurt with honey (Morrisons)|142|3|8.4|13.6|150
 0613008719302|Arizona Classic Half & Half Iced Tea Lemonade|22.5|0|0|5.9|355
 0021000064991|Chipotle Aioli (Kraft)|571.4|0|64.3|0|14
@@ -29030,7 +29028,7 @@
 5060021928160|Breaded Chunky Cod Fillet (Russells)|201|13.4|7.3|18.4|175
 7622201436315|Giant buttons (Dairy Milk)|535|7.3|30|57
 5000372030778|Chickpeas in Salted Water (Lupa Foods)|123|6.3|2.5|15.8
-5063210057474|Scottish Peppered Hot Smoked Mackerel (Waitrose & Partners)|283.9|20.1|22.1|1|93
+5063210057474|Scottish Peppered Hot Smoked Mackerel (Waitrose)|283.9|20.1|22.1|1|93
 5022313136707|Orange Smooth (Tropicana)|41|0.8|0|9.3
 5000237088296|Skips Prawn Cocktail Flavour (KP Snacks)|543|4.7|32|57|40
 5057172086399|British Porridge Oats (Asda)|369|12|6.1|61|40
@@ -29078,7 +29076,7 @@
 00976619|Chicken Piccata - trader joe (Trader Giotto's)|171.8|15.4|9.7|6.2|227
 00092951|Fusilli (Trader Joe's)|375|12.5|1.8|78.6|56
 0048400000022|Hot sauce (Baumer Foods)|0|0|0|0|5
-5063334032197|Mushroom & Mascarpone Lasagne (Taste The Difference Sainsbury’s)|133|5|5.9|14|350
+5063334032197|Mushroom & Mascarpone Lasagne (Sainsbury's)|133|5|5.9|14|350
 5000436435457|Chocolate Cake (Tesco finest*)|405|4.3|20.4|49.9|74
 4069366542117|Butter Chicken Sauce (Aldi)|115|1.4|8|8.5
 00492676|Reduced Fat Ready Salted Crisps (M&S Food)|477|5.9|21.3|62.9|30
@@ -29902,7 +29900,7 @@
 0615019000004|Yellowfin Tuna in olive oil (Campos)|376.3|23.5|30.6|1.2|85
 4088600118123|Skyr Passion Fruit (Aldi)|34|5.3|0.1|3|150
 5050854598258|Smartprice Chocolate Hazelnut Spread (Asda)|568|1.5|36|59
-0018627104179|Organic Blueberry Bliss, Oat Granola (Kashi 🇺🇸Solana Beach California)|388.9|9.3|3.7|81.5|54
+0018627104179|Organic Blueberry Bliss, Oat Granola (Kashi)|388.9|9.3|3.7|81.5|54
 0058496424893|Snickers : Bites (Mars Canada)|463.4|9.8|22|61|41
 0064819327307|Framboises Raspberry (Dora)|166.7|0.7|0|46.7
 5000169584859|British Beef Mince 20% Fat (Waitrose)|255|18.1|19.9|0.5
@@ -30358,7 +30356,7 @@
 00321570|Conchiglie (Sainsbury's)|364.4|12.2|1.6|73.8|90
 0771098011482|Maple cream cookies (Canada true)|478.3|4.3|21.7|69.6|23
 5016845004788|Sweer chilli handcooked crisps (The London Crisp Co)|502.5|6.5|28.8|51.8|40
-5063334020859|Organic Balsamic Vinegar of Modena (Sainsbury's SO Organic)|141|0|0|34.4|15
+5063334020859|Organic Balsamic Vinegar of Modena (Sainsbury's)|141|0|0|34.4|15
 4061462249785|Protein Green Smoothie Mix (Four Seasons)|109|5.9|4.7|9|150
 5010388803501|Sparkling Zero Calorie Fruit Drink (Shloer)|4|0|0|0.6|250
 9339687345120|Black chia seeds (Macro)|440|24|30|6.7|15
@@ -30496,7 +30494,7 @@
 0849819000197|Original Lemonade (Nature's Twist)|0|0|0|0|453.6
 0078742054209|Whipped Cream Cheese (Great Value)|238|4.8|21.4|9.5|21
 0071012060092|Buttermilk pancake mix (King Arthur Baking)|390.2|12.2|9.8|65.9|41
-5063210048359|Spinach Falafels (Waitrose & Partners)|312|7.7|22.9|16|18
+5063210048359|Spinach Falafels (Waitrose)|312|7.7|22.9|16|18
 5000128909303|Salted Bretzel Sticks|99|2.6|1.1|19
 9311493003296|Root bear (Bundaberg)|19|0|0|4.7
 5063089519370|Passion asda extra special for est. 2001 quality g|561|7.2|37|47|10
@@ -30782,7 +30780,7 @@
 5034467001923|Soy & Ginger Tempeh Marinated Pieces (The Tofoo Co)|308|14|23|8.9|90
 4070308116150|Puten-brustfilet (Ja!)|104|21|2|0.6
 4056489238928|Mango juce drink (Naturis)|18|0.1|0.1|4|200
-01163575|Chopped tomatoes in tomato juice (Sainsbury's Basics)|19|0.9|0.5|3.1
+01163575|Chopped tomatoes in tomato juice (Sainsbury's)|19|0.9|0.5|3.1
 29074884|Fusili pasta (Marks & Spencer)|351|11.4|1.2|72.2
 9310653105696|Greek Yogurt Vanilla Bean Blended (Chobani)|93.8|7.8|2.6|9.5|160
 0194346532834|Hamburger Buns (Bettergoods)|320|8|6|58|50
@@ -30897,7 +30895,7 @@
 7613036127097|Instant noodles curry flavour (Maggi)|87|2|3.4|11.6|60
 5000169661772|Mozzarella & Roasted Tomato (Waitrose)|234|8.6|10.5|25.2
 5000129378450|‘Nduja & Hot Honey Flavoured Crisps (Coop)|505|5.9|28|55
-5063334034832|No Beef Burgers (Sainsbury's Plant Pioneers)|214.3|23|8.3|15.9
+5063334034832|No Beef Burgers (Sainsbury's)|214.3|23|8.3|15.9
 0039978533005|Whole Wheat Flour (Bob's Red Mill)|368.4|15.8|1.3|71.1|38
 5000328041711|Max Paprika (Walkers)|507.4|6.3|28.9|51.9|27
 0027000442050|Manwich|62.5|1.6|0|14.1|64
@@ -31921,7 +31919,7 @@
 0761898715789|Ground Sesame Mixed With Salt (ChoripDong)|678|19|56|19
 0634158938689|DIET PROTEIN Chocolate Dessert (Applied Nutrition)|428|80|7.7|4|25
 5059572001101|Diet Cloudy Lemonade (Marks & Spencer)|4|0|0|0.5|500
-00518420|Thai green vegetable soup (Sainsbury's taste THE DIFFERENCE)|46|1.5|1.9|5.6|380
+00518420|Thai green vegetable soup (Sainsbury's)|46|1.5|1.9|5.6|380
 9310140283869|Brown Rice Medium Grain (SunRice)|355.1|7.6|2.6|72.6|70
 0062287077502|Mighty Caesar (Renee's Gourmet)|533.3|1.3|60|0
 9310174025084|Hash Browns (McCain)|162.5|3.5|8.7|16.4|75
@@ -31963,7 +31961,7 @@
 9339687387168|Four Bean Mix (Woolworths)|100|6.7|1.3|13.1|75
 29308187|Gluten Free Special Flakes (M&S Food)|308.9|6.9|2.1|66.1
 0042272003525|Burrito Non-Dairy (Amy's)|173.1|5.1|4.5|27.6|156
-5063210049875|100% Peanuts Crunchy Peanut Butter (Waitrose & Partners)|618|29.3|48.7|12.7|15
+5063210049875|100% Peanuts Crunchy Peanut Butter (Waitrose)|618|29.3|48.7|12.7|15
 00821933|Italian Pasta Rustica (Marks & Spencer)|36|2|0.5|4.9|125
 9310061122865|Baking Powder (McKenzie's)|183|2.7|0.3|38.3|5
 0071757077775|Yakisoba Japanese-Style Stir Fried Noodles with Crisp Vegetables & Savoury Sauce (Ajinomot|176.5|5.9|4.7|27.8|255
@@ -32007,7 +32005,7 @@
 0667888082049|Smoked Oysters (Gourmet D)|200|20|10.9|5.5|55
 00301435|Chopped and shaped British chicken pieces in a breadcrumb coating (Sainsbury's)|252.6|13.2|14.4|16.6|135
 0055712100142|Whole Grain Cereal (Weetabix)|339.6|9.4|1.9|79.2|53
-00506045|Mature Cheddar Coleslaw (Sainsbury's taste the difference)|259|4.1|23.9|6.4|75
+00506045|Mature Cheddar Coleslaw (Sainsbury's)|259|4.1|23.9|6.4|75
 0850010613130|Classic Beef Bone Broth (Kettle & Fire)|16.7|4.2|0|0|240
 7622201682378|Dairy Milk Salted Caramel (Cadbury)|485|4.9|24|62|20
 5060593391232|Kombucha (Los Bros)|3|0|0|0|330
@@ -32032,8 +32030,8 @@
 4335619232020|Paella (Chef Select)|94.9|4.7|2|13.3|375
 7622202338052|SWEETCLEM Cadbury creme egg MILK STO SUPPORTING SU|534|7.5|30|57|25
 20000769|Chopped apricots (Unicorn grocery)|45.9|0.8|0.2|9
-01270624|Lincolnshire sausages (Sainsbury's taste the difference)|240|16.5|17.8|2.9
-5000169326565|Cherry Vine Tomatoes (Waitrose & Partners)|20|1.1|0.5|3.6
+01270624|Lincolnshire sausages (Sainsbury's)|240|16.5|17.8|2.9
+5000169326565|Cherry Vine Tomatoes (Waitrose)|20|1.1|0.5|3.6
 0048000732675|Yellowfin Tuna in Olive Oil (Genova)|185.9|25.6|9.6|0|156
 03499504|Ice Breakers Sours (The Hershey Company)|5|0|0|1|5
 4099100083453|Spinach (Little Salad Bar)|23.5|2.4|0|3.5|85
@@ -32081,7 +32079,7 @@
 5059697763922|Ground Almonds (Tesco)|632|21.1|55.8|6.9
 5060549640711|Amarena Cherry Gelato (Remeo)|130|2.1|5.6|17.5
 0079893110554|Granola Strawberry Vanilla (Open nature)|451.6|8.1|14.5|74.2|62
-5063210063956|4 All Butter Sultana Scones (Waitrose & Partners)|338|7|10.8|52.4|75
+5063210063956|4 All Butter Sultana Scones (Waitrose)|338|7|10.8|52.4|75
 01830750|Large King Prawns (Sainsbury's)|62|14.6|0.2|0|150
 0072220008487|Honey Oat & Nut (Franz)|275|10|5|50|40
 0037600305419|P.b. bites double peanut butter (Skippy)|571.4|17.9|35.7|42.9|28
@@ -32229,7 +32227,7 @@
 00104302|Fruity Blueberry Muffin (M&s food)|335.4|4.3|15.2|44.9|65
 0044700000045|Wieners (Oscar mayer)|263.2|12.3|22.8|3.5|57
 0037466023427|Intense orange dark chocolate (Lindt)|533.3|6.7|33.3|56.7|30
-5000169015926|Avocados (Waitrose & partners)|198|1.9|19.5|1.9
+5000169015926|Avocados (Waitrose)|198|1.9|19.5|1.9
 8720182088277|Original Mayonaise (Hellmann's)|234.9|1.2|25.6|1.2
 0081363208203|Sea Salt Pita Chips (New York Style)|464.3|10.7|17.9|64.3|28
 0031200006769|Tropical Punch (Ocean Spray)|4.2|0|0|0.8|240
@@ -32278,7 +32276,7 @@
 0716270001554|Almonds & Sea Salt in Dark Chocolate (Chocolove)|500|6.7|36.7|50|30
 00260602|Home Style Chips (Marks & Spencers)|133|2.1|4.5|19.7
 20397425|Rice Pudding (Belbake)|79|2.8|0.7|15.1|200
-5063210091812|Leckford Fruit &Seed Hot Cross Bun (Waitrose & Partners)|292|8.2|6|49
+5063210091812|Leckford Fruit &Seed Hot Cross Bun (Waitrose)|292|8.2|6|49
 0037466083049|Ecuador Dark Lindt Excellence|566|9.5|41|35
 5900344504248|Salad (Lisner)|228|1.5|20|9.5
 0846548086553|Probiotic Mixed Berry Yoggies (Nature's Garden)|400|5|12.5|75|20
@@ -32641,7 +32639,7 @@
 5063210071999|British Flamegrilled Chicken Pieces (Waitrose)|138|27.7|2.7|0.6
 29460090|Super Fruit Medley (Marks & Spencers)|312|3.2|1.2|70|25
 4069365159477|Salmon En Croute (Aldi)|281.6|11.5|17.5|19.4|185
-5000169662069|Roasted and Salted Cashew Nuts (Waitrose & Partners)|620|20.8|50.4|18.8|25
+5000169662069|Roasted and Salted Cashew Nuts (Waitrose)|620|20.8|50.4|18.8|25
 5070000565118|Tomato And Red Pepper Soup (Soul Kitchen)|27.5|1.2|0.4|5.9|275
 5060055255744|Guiness Bacon|182.4|16.4|11.1|4.4
 4335619209190|Almond Barista (Vemondo)|23|0.5|0.3|2.5
@@ -32966,7 +32964,7 @@
 4061459801859|Cauliflower cheese grills (Aldi)|222|6.2|10.7|24.2|92
 5000129339284|Thai Style Green Chicken Curry (Co-Op)|106.8|5.5|2.3|15.8|400
 4061464701700|Pork Shoulder Steaks (Aldi)|186|18|12.5|0.4
-00503273|Fresh Pappardelle (Sainsburys Taste the difference)|157|6.5|2|27.6|259
+00503273|Fresh Pappardelle (Sainsbury's)|157|6.5|2|27.6|259
 5059697679438|Tesco summer edition 4 pineapple. coconut & lime l|109|0.5|2.8|20|74
 5000129352870|Country Cream Icecream (Coop)|273.2|3.4|16|28
 5059697707384|No-lamb minted koftas (Tesco)|207|14.4|12.1|6.9|54
@@ -33117,7 +33115,7 @@
 96200575|Very Lazy Jerk Paste|70|1.5|0.5|13.3|20
 5000169550427|Ploughman's Pickle (Waitrose)|143|0.6|0.5|33.7|20
 4088600301471|Tuna Steaks in Brine (The Fishmonger)|109|24.9|1|0
-5000169635704|Virgin Cold Pressed Coconut Oil (Waitrose & Partners Duchy Organic)|900|0|100|0
+5000169635704|Virgin Cold Pressed Coconut Oil (Waitrose)|900|0|100|0
 5059697703348|Minted lamb kebabs (Fire pit tesco)|213.5|18.6|12.4|6.1|74
 4088600222615|Apple Juice (Everyday Essentials)|44|0.2|0|10.8|150
 8001665723497|Prawn, burrata and lemon zest (Rana)|213|8|9.6|22
@@ -33141,7 +33139,7 @@
 4088600557946|Summer edition macarons (Aldi)|444|7.8|20.2|57.6|66
 29326211|Smoked roasted & salted marcona almonds (Marks & Spencer)|619|25.4|53.6|4.2
 5000169638132|Tomato puree (Duchy organic)|83|4.3|0.5|14.3
-01893755|Diced Stem Ginger in Sugar Syrup (By sainsbury's)|179.3|0.7|0.7|42
+01893755|Diced Stem Ginger in Sugar Syrup (Sainsbury's)|179.3|0.7|0.7|42
 29311637|Taste buds cereal (Marks & Spencer)|354|11.2|2.4|62.5
 4061464687752|Chicken Rogan Josh (Aldi Bilash)|111.8|6.1|3.2|13.5|400
 4056489335801|Cracked black pepper cheese (Lidl)|400|26|31|4
@@ -33264,7 +33262,7 @@
 5059697765421|Butterhead Salad (Tesco)|15|1.6|0.2|1.1
 5059697386992|Red velvet cake (Tesco)|429|3.5|21|56
 5056138201784|Banana & cocoa yoghurt (The Collective)|73.3|4.8|2.9|8.3
-00458153|Quarter Louder Beef Steak Burgers (Saintsbury's : Taste the Difference)|149.8|15.2|9.1|1.3|113.5
+00458153|Quarter Louder Beef Steak Burgers (Sainsbury's)|149.8|15.2|9.1|1.3|113.5
 5059697387821|3 houmous (Tesco)|230|6.1|16.6|11.9
 4088600531106|Lentil shepards pie|73|1.9|1.2|12.3
 5000168034850|TUCs|523|7|30.2|54.6|4.9
@@ -33285,13 +33283,13 @@
 4088600396613|Decaf Blend smooth roast|0|0|0|0
 5057967370450|Roast chicken breast with pork, sage & onion stuffing (Tesco’s)|149|24.4|4.6|2.1|30
 4088600342085|Mamia tomato pasta|52|1.6|1.1|8.3
-00286183|40 Lincolnshire Mini Sausage Rolls (By sainsbury's)|351|9.5|22.2|27.1
+00286183|40 Lincolnshire Mini Sausage Rolls (Sainsbury's)|351|9.5|22.2|27.1
 5060334710261|Eggs|140|12.7|9.8|0.3
 5010525170411|Cranberry sauce (Morrisons)|195|0.2|0.5|47|15
 5010251725657|Cauliflower cheese (Morrisons)|91|3.2|5.9|5.6
 5056357905869|Maltesers truffles|561.1|7.2|36.1|50.6|18
 5010525151885|Hot chocolate (Morrisons)|87|4|2.1|12.8
-5000169622414|Chia Seeds (Waitrose & Partners)|428|25.1|27.8|3.3
+5000169622414|Chia Seeds (Waitrose)|428|25.1|27.8|3.3
 4056489175568|Irish stew (Lidl)|75|7.3|2|6.5|200
 5020934520080|Beet It (James White)|36|0.6|0|8.4
 5060087960777|Salt dog|504|6.9|26.9|56.7
@@ -33366,7 +33364,7 @@
 8718226401793|Low Calorie Sweetener (Splenda)|395|0|0|98.8
 29178919|Belgian milk chocolate florentines (Marks & Spencer)|531|7.1|35|46.9
 4056489648154|Big Dog: Hotdog Sausages (Lidl)|282.2|14|23.3|3.7|146
-00448543|Protein powder (By sainsbury's)|43|7.7|0.7|1.3
+00448543|Protein powder (Sainsbury's)|43|7.7|0.7|1.3
 5010238020546|No artificial colours, flavours or preservatives 4 (Nestlé)|276.7|2.2|13.8|35|60
 5060482841558|Crunchy Granola (Deliciously Ella)|400|11.4|14.4|53.7
 5010525202341|Chia Seeds (Morrisons Market Street)|442|16.5|30.7|7.7|40
@@ -33460,7 +33458,7 @@
 4056489173632|Mini ice rings (Lidl)|438|4.7|11.7|77.6
 4056489621829|Garlic sausage (Lidl)|245|11|21|3
 5000129317275|Brownie bites (Coop)|469|4.5|25|56|11
-00366946|Bavarian Rosted Ham (By sainsbury's)|138|19.6|6.1|0.8
+00366946|Bavarian Rosted Ham (Sainsbury's)|138|19.6|6.1|0.8
 5059319013992|Rice Krispies Multigrain Shapes Blueberry and Apple (Kellogg's)|364|8.6|2.8|68
 4088600478616|Satay flavour rice (Worldwide foods)|155.2|3.2|2.4|29.2|125
 5057172032969|Sweet Chilli Salmon (Asda)|277|23|19|3.3
@@ -33593,7 +33591,7 @@
 5000128939294|Pitted Queen Green Olives With Garlic (Coop)|136|1.5|13|1.3|50
 8680923210780|Raisins|334|3.7|1|75
 20181291|Welsh Mature Cheddar (Valley Spire)|428|25.4|34.9|3|30
-5000169514252|Dark Chocolate Chips (Waitrose & Partners)|511|7|26.8|57.2
+5000169514252|Dark Chocolate Chips (Waitrose)|511|7|26.8|57.2
 20942014|Spaghetti in rich tomato sauce (Lidl)|66|1.5|0.3|13.6
 29055845|Pickled red onions (M&S Food)|101|0.4|0.1|23.6|30
 4088600140612|Scones|394|2.9|20.4|48.7
@@ -33670,7 +33668,7 @@
 5057373869647|Sour cream & chive (Tesco)|466|4.4|18.8|67.9
 5054781312796|Gravey (Asda)|31|0.5|2.1|2.9|5
 5057545716021|Cod fish cake|181|8.6|7|20.3
-01131963|Celery (Sainsburys SO Organic)|10|0.5|0.5|1.3
+01131963|Celery (Sainsbury's)|10|0.5|0.5|1.3
 5010238019328|Oreo ice cream with oreo cookie pieces|322|5.4|11|49|33
 20995140|Sausage mix|321|6.7|2|65.6
 5000354915604|Best Onion Gravy (Bisto)|351|2.9|5.5|72
@@ -33731,7 +33729,7 @@
 5054781025276|Wholewheat Penne Pasta (Asda)|147|4.8|0.9|28|83
 4088600301143|Fish pie mix (Aldi The Fishmonger)|140|23.4|5.1|0
 00610605|Bramley Apple Sauce (Marks & Spencer)|84|0.1|0.5|19.2
-00381628|Soya drink (By sainsbury's)|41.6|3.5|1.6|3.1|250
+00381628|Soya drink (Sainsbury's)|41.6|3.5|1.6|3.1|250
 4088600168777|Folded rice noodles (Aldi)|119|2.1|0.1|26.7
 5057753921750|Sliced Sweet & Smoky Chicken (Tesco)|115|21.6|2.1|1.8
 5060468520507|Cocoa & Sea Salt Recovery Shake (Tribe)|354|53|2.2|29
@@ -33858,7 +33856,7 @@
 5060178332223|Vegetable stock (Potts')|15|0.7|0.2|2.3
 5000119407283|Salted Butter (Tesco)|725|0.6|80|0.6
 4088600136288|Light Latte Macchiato (Cow Belle)|43|3|0.7|6.1
-00359405|Ricotta stuffed cherry peppers (By Sainsbury's)|147|3.8|7.1|15.8
+00359405|Ricotta stuffed cherry peppers (Sainsbury's)|147|3.8|7.1|15.8
 10063972|Organic mixed nuts (Tesco)|649|21.1|58.4|6.2
 00492539|Grated Parmigiano Reggiano DOP (Sainsbury's)|402|32.4|29.7|0.5
 4088600144948|Breaded chicken mini fillets (Aldi)|246|21|10|17
@@ -34003,7 +34001,7 @@
 5000169567739|Italian Mozzarella (Waitrose)|238|18|18|1
 0051000232625|Well yes! chicken noodle soup (Cambells)|43.7|3.3|1|5.5|245
 5000157078407|Sausage and vegetable Big soup (Heinz)|69|2.7|2.5|8.3|200
-00318440|Coffe whitener (By sainsbury's)|528|2|30|62.5|3
+00318440|Coffe whitener (Sainsbury's)|528|2|30|62.5|3
 5060146372732|Moma oat original imp|47|0.8|1.2|8.2
 5051399038643|British Dry Cured Streaky Bacon 16 Rashers (TESCO finest)|183.3|18|12|0.3|30
 4088600295756|Tex Mex Dips (Sainsburys)|186|8.7|8.6|17
@@ -34168,7 +34166,7 @@
 5000436802433|Crisp (Tesco)|489|6.5|21.9|64.5
 5032015002293|Belgian chocolate vegan fudge (Mrs Tilly’s)|446|0.5|14|80
 5000382024033|American Cream Soda Can (A.G. Barr)|1|0|0|0
-01095340|5 prosciutto crudo slices (By sainsbury's)|295|28|20|0.5
+01095340|5 prosciutto crudo slices (Sainsbury's)|295|28|20|0.5
 4088600261263|Devonshire style fudge yogurt (Specially selected Aldi)|128|3.1|6.5|14
 01730227|Mixed vegetables with peppers (Sainsbury's)|70|1.8|3.9|5.8
 4088600047119|Mascarpone (Emporium)|442|4.7|45|3.5
@@ -34237,7 +34235,7 @@
 4088600099590|45% Reduced Fat Pork Sausages (8) (Aldi)|182|16|9.2|7.9|42
 00061575|Strong white bread flour (Sainsbury's)|344|13.4|1.3|68.2
 0070177225476|Cold Infuse Tea. Watermelon, Strawberry & Mint (Twinings)|2|0|0|0
-00133432|Sainsbury’s Wafer Thin Brunswick Ham slices (By Sainsbury's)|158|21.2|7.8|0.6|37.5
+00133432|Sainsbury’s Wafer Thin Brunswick Ham slices (Sainsbury's)|158|21.2|7.8|0.6|37.5
 8718692786868|Vegetarian Little Willies (The Vegetarian Butcher)|151|15|8.8|6
 57030609|Fudge (Cadbury)|445.5|1.8|15.5|77.3|22
 5010251628910|Mini Italian breadsticks (Morrisons)|409|11.5|7.6|71.6
@@ -34465,7 +34463,7 @@
 5032722315358|Egg Free Mayo (Biona)|509.4|0.4|52.1|10
 5000157074027|Lentil & bacon soup (Heinz)|62.2|2.7|1.4|8.4|200
 0066721006967|Rice Crackers (Good Thins)|433.3|10|5|85|20
-5000169157428|Greek feta (Essential waitrose & partners)|276.7|16.5|23|0.7
+5000169157428|Greek feta (Waitrose)|276.7|16.5|23|0.7
 00491280|Sunflower Seeds (Sainsbury's)|630|23|47|16
 5000225033253|Chinese 5 Spice Seasoning (Schwartz)|295|7|3.1|54
 5000362112903|Stuffed vine leaves (Cypressa)|158|2.1|10|14.9
@@ -34845,7 +34843,7 @@
 20441609|Choco Cookie (Crownfield)|377|8.9|2.5|75.5|50
 5000108028697|Oat Crisp (Quaker Oats)|375|13|6.5|58
 5018374566867|Sultana Bran (Tesco)|346|10.3|2.1|65.3|40
-0018627597636|GO Lean Crunch Cereal (Kashi 🇺🇸Solana Beach California USA)|378.4|16.2|6.1|71.6|74
+0018627597636|GO Lean Crunch Cereal (Kashi)|378.4|16.2|6.1|71.6|74
 5099801005005|Quick Oats Original (Flahavan's)|367.6|11.2|6.6|60.6
 5000127153950|Frosties (Kellogg's)|381|4.5|0.6|87|30
 0075002120162|Clover Honey Blend (Local Hive)|285.7|0|0|81|21
@@ -36347,7 +36345,7 @@
 4602248015493|Buckwheat Groats (Yarmarka)|307.5|12.5|3.2|63.8|80
 0051000286413|Roasted Garlic Alfredo Sauce (Prego)|133.3|1.7|10|6.7|60
 4061463843104|Specially Selected Roasted Garlic & Mozzarella Flatbread (Aldi)|277|10.3|8.7|38.2|59
-5063210044535|Chicken Breast Fillets (Waitrose & Partners)|107|22.9|1.6|0.5
+5063210044535|Chicken Breast Fillets (Waitrose)|107|22.9|1.6|0.5
 0029000078628|Trail mix Nuts & Chocolate (Planters)|545.5|15.2|33.3|42.4|33
 0016000507043|OREO Muddy Buddies Cookies & Cream|470.6|2.9|14.7|79.4|34
 0016000507326|Chex Mix Muddy Buddies Peanut Butter & Chocolate (General Mills)|464|7.1|14.3|71.4|28
@@ -36558,7 +36556,7 @@
 0041716882368|String Cheese - Frigo CheeseHeads|280|21|20|4
 0043000042977|Decaf House Blend Ground Coffee (Gevalia)|396.6|14.4|15.4|40.2
 00745581|Organic Almond Beverage Unsweetened Vanilla (Trader Joe's)|16.7|0.4|1.2|0.8|240
-01537932|Soured Cream & Chive Dip (Sainsburys Be Good To Yourself)|142|4.5|11|6.3|50
+01537932|Soured Cream & Chive Dip (Sainsbury's)|142|4.5|11|6.3|50
 9415142003580|White toast (TIP TOP Bakery)|243.8|9.2|2.2|44.8|74
 0850015096143|Brown Butter Peach Cobbler Ice Cream (Alec’s)|213.1|3.3|12.3|25.4|122
 0099482489588|Oven ready boom boom shrimp (Whole Foods Market)|176.5|10.6|8.2|15.3|85
@@ -36883,7 +36881,7 @@
 0041196133073|Italian-Style Bean & Pasta Soup (Progresso)|57.1|3.6|0.7|9.9|524
 0046600350053|Jalapeño & Cheddar Smoked Sausage (Eckrich)|392.9|10.8|27.7|9.2|65
 0043192104002|Plain Nonfat Yogurt (Nancy's)|41.2|5.3|0|5.3|170
-5063210083008|High Protein Natural Yogurt (Waitrose & Partners)|75.1|11.5|0.5|5.9
+5063210083008|High Protein Natural Yogurt (Waitrose)|75.1|11.5|0.5|5.9
 0044500984798|Oven Roasted Turkey Breast (Hillside Farm)|107.1|21.4|0.9|1.8
 5056182400102|Chia seed|490|20|30|6.5
 0859982007268|Yogurt|29.2|6.2|0|2.5
@@ -37221,7 +37219,7 @@
 4255719319400|Protein Satisbites More Dark Chocolate Hazelnut Praline|398|32|20|30
 0037600672009|Oven Roasted Deli Turkey (Hormel Natural Choice)|107.1|23.2|1|1|56
 9313839001348|Sliced jalapenos (Sand Hurst)|18|0.6|0.2|3.3|30
-00399050|All butter baked savoury Cheddar cheese biscuits (Sainsbury's Taste the Difference)|565|14.6|38.1|39.8
+00399050|All butter baked savoury Cheddar cheese biscuits (Sainsbury's)|565|14.6|38.1|39.8
 9310015228360|Sea salt potato chips (Red rock deli)|486.4|7.9|22.9|60.4|28
 0688267589324|Organic Colombian Whole Bean Coffee (Nature's Promise)|396.6|14.4|15.4|40.2
 0753656709529|Brownie Crunch Protein Bar (Think!)|383.3|33.3|13.3|40|60
@@ -37677,7 +37675,7 @@
 5390394017988|Dark & Milk Choc Blend (Lily O’Brien’s)|516|5.4|29|58|40
 5010251476634|Cream of tomato soup (Morrisons)|53|0.8|2.6|6.2
 5010251508250|Pitted green olives (Morrisons)|162|1|17|0.5
-5063334048068|Authentic greek yogurt (Sainsbury's taste the difference)|129|5.9|9.7|4.6
+5063334048068|Authentic greek yogurt (Sainsbury's)|129|5.9|9.7|4.6
 0748485100098|Century tuna hot and spicy|191.1|12.5|12.5|7.1|56
 9310055537217|COCO pops CHEX (Kellogg's)|382.4|6|1.5|83.3|30
 0869707000283|Tex-mex pinto sofrito (Fillo's)|112.7|5.6|2.5|17.6|142
@@ -38335,7 +38333,7 @@
 03283615|Tenderstem Broccoli (Tesco)|32.5|3.2|0.2|3.4|80
 5052449668681|Asda madras sauce|60|1|2.7|7.5
 4070765082876|Sportness Popcorn Salted Caramel Protein 30% (Dm)|403|30|19|37|40
-5063334007300|Ultimate Steak Pie (Sainsburys Taste The Difference)|251.6|10.2|14.2|20.1|250
+5063334007300|Ultimate Steak Pie (Sainsbury's)|251.6|10.2|14.2|20.1|250
 5063445785463|Breaded Chunky Hake Fillets (Tesco)|170.5|14.2|5.8|14.8|146
 5010034518209|Wholegrain rice (Uncle Ben's)|164|3.7|2.6|30.5
 9339687041480|Great Start 5 Grain & Seeds (Woolworths)|429.6|12.2|12|63.2
@@ -38412,7 +38410,7 @@
 9346430002308|Paleo Granola (Farmer Jo)|619|18.8|52.6|14.8|50
 9346430002315|Gluten Free Keto Granola with Cinnamon Spice|631|17.8|54.2|10.2
 5060822240096|Keto granola (Keto Hana)|593.3|14.3|56.7|16.7|30
-5000169545850|Egg noodles (Waitrose & partners)|117.8|4.1|1.4|22.3|137.5
+5000169545850|Egg noodles (Waitrose)|117.8|4.1|1.4|22.3|137.5
 0860004004462|Pancake Sandwich (Mason Dixie)|231.3|10.4|11.9|22.4|134
 0036632040992|Light & Fit Greek Birthday Cake (Dannon)|53.3|8|0|6|150
 0194346624102|Black Cherry Sparkling Water Beverage (Clear American)|1.4|0|0|0|360
@@ -38654,7 +38652,7 @@
 5063089125014|Oven baked dry cured ham (Asda)|115|21|2.2|2.2|25
 0070162958624|Brioche Style Buns (Artesano)|280.7|10.5|3.5|50.9|57
 00315845|Italian Chopped Tomatoes (Sainsbury's)|24|1.2|0.5|3.5|113
-01488401|Spanish Diced Chorizo (Inspired to Cook by Sainsbury's)|326|22.3|24.6|3.4|75
+01488401|Spanish Diced Chorizo (Sainsbury's)|326|22.3|24.6|3.4|75
 5063334037048|Three Cheese And Wild Garlic Fritatta (Sainsbury's)|175|7.3|11.2|10.7|87.5
 0838766104553|Play Protein Powder (Vega)|400|62.9|7.1|20|35
 0070552900318|Coconut Oil (WinCo Foods)|800|0|93.3|0
@@ -38670,7 +38668,7 @@
 8710482535052|Havermout To Go Banaan (Bolletje)|101|1.9|1.2|17
 5201168515213|Heavenly Cheese Thins (Dodoni)|456|17|20|52
 4056489438359|Soft and pitted dates (Alesto)|288|2.5|0.2|65.2
-01613490|Crème Fraîche d'Isigny (Sainsbury's Taste the Difference)|375|2.4|40|2.9
+01613490|Crème Fraîche d'Isigny (Sainsbury's)|375|2.4|40|2.9
 5060146373425|Oat drink semi unsweetened|46|1.2|1.2|7.6
 5059944011028|Jacks pop corn sweet salted|390.4|5.2|12.3|62.9
 5000128752213|880 IRRESISTIBLE Crisp & Fluffy Thick Cut Chunky C (Co-op)|106|2|2.5|18
@@ -39019,7 +39017,7 @@
 00116343|Collection perfectly matured Christmas Pudding (Marks & Spencer)|104|7.9|0.6|14.8
 0011115157138|Salt-free Margarine (Becel)|700|0|80|0|10
 0016000139787|Cookie brownie bars mix (Betty Crocker Delights)|387.1|3.2|6.5|83.9|31
-01707045|Spinach & Ricotta Cannelloni Ready Meal For 1 (Sainsbury's Be Good to Yourself)|96|3.9|2.4|14|400
+01707045|Spinach & Ricotta Cannelloni Ready Meal For 1 (Sainsbury's)|96|3.9|2.4|14|400
 0194346266173|Orange Juice (Great Value)|50|0.8|0|10.4|240
 7613037505641|Latte macchiato (Dolce gusto)|40|2|2|3.5|220
 5010525189642|Reduced fat Garlic and Herb Soft cheese - Morrisons|153.3|9|9.7|7|30
@@ -39216,7 +39214,7 @@
 5060088700761|Protein Flapjack Cocoa Oat (Trek)|454|18|22|44|50
 0888109110642|Donettes crunch mini donuts (Hostess)|448.3|3.4|20.7|62.1|58
 5033038000389|Veggie Favourites (Yo Sushi)|159.8|4.2|3.1|28.4|204
-5063334034221|Sunsoaked Tomatoes (Sainsbury’s Taste The difference)|136.1|3.1|9.1|8|48.5
+5063334034221|Sunsoaked Tomatoes (Sainsbury's)|136.1|3.1|9.1|8|48.5
 9310130375116|Benefiber (Wheat Dextrin Fibre Supplement)|222.8|0|0|14.2|3.5
 9415246000898|LACTOSE FREE NZ Yoghurt NATURAL (Cyclops)|88.2|5.2|4.6|6.5|160
 90454035|The Summer Edition: Juneberry (Redbull)|45|0|0|11|250
@@ -39955,7 +39953,7 @@
 5000242112108|Melton Mowbray Pork Pie (Pork Farms)|441.9|9.6|33.1|26.4
 0840370902517|Pepper Jack (Kraft)|392.9|25|32.1|0|28
 5054267016590|Orangina|8|0|0|1.4|330
-00449182|Cherry on the vine tomatoes (Sainsbury's SO Organic)|25|1.1|0.5|3.4
+00449182|Cherry on the vine tomatoes (Sainsbury's)|25|1.1|0.5|3.4
 5060971861500|Banoffee Cheesecake (Gü)|355.8|3.4|23.3|33.7|86
 00341417|Breaded cod fillet (Marks & Spencer)|179|14.4|6.9|14.2
 5056555204870|Abe blue Lagoon (All Black Everything)|0|0|0|0|330

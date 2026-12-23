@@ -12,7 +12,10 @@ POCZ = re.compile(r'^(the (?=.+ compan)|(okręgowa |średzka |krajowa )?spółdz
 MARKI = [(r'mars\b.*(wrigley|polska|uk|inc).*', 'Mars'), (r'coca[- ]cola\b.+|.*\bthe coca[- ]cola company.*', 'Coca-Cola'), (r'cereal partners.*', 'Nestlé'), (r'mondel[eē]z .+', 'Mondelez'),
          (r'ferrero (?!rocher).+', 'Ferrero'), (r'nestl[eé] .+', 'Nestlé'), (r'danone .+', 'Danone'), (r'pepsico .+', 'PepsiCo'), (r'unilever .+', 'Unilever'), (r'olimp (sport nutrition|laboratories).*', 'Olimp'),
          (r'(?=.{16}).*\bcarrefour\b.*', 'Carrefour'), (r'auchan .+', 'Auchan'), (r'maspex .+', 'Maspex'), (r'zott polska.*', 'Zott'), (r'oshee polska.*', 'Oshee'), (r'carlsberg .+', 'Carlsberg'),
-         (r'trec nutrition.*', 'Trec'), (r'makłowicz i synowie', 'Makłowicz'), (r'monster energy company', 'Monster'), (r'jeronimo martins.*', 'Biedronka'), (r'(\S.*?)[ -]+biedronka', r'\1'), (r'bonduelle restauration', 'Bonduelle')]
+         (r'trec nutrition.*', 'Trec'), (r'makłowicz i synowie', 'Makłowicz'), (r'monster energy company', 'Monster'), (r'jeronimo martins.*', 'Biedronka'), (r'(\S.*?)[ -]+biedronka', r'\1'), (r'bonduelle restauration', 'Bonduelle'),
+         (r'connoisseur seafood collection', 'Connoisseur'), (r'kevin levrone signature series', 'Kevin Levrone'), (r'regionalne polskie (szlaki|smaki)( ?/? ?lidl)?', 'Lidl'),
+         (r'.*\bsain?t?sbury[’\']?s\b.+|.+\bsainsbury[’\']?s', "Sainsbury's"), (r'(essential )?waitrose & partners( .+)?', 'Waitrose'), (r'nature valley marca exclusiva', 'Nature Valley'),
+         (r'kashi .*solana beach.*', 'Kashi'), (r'pikok od krajana.*', 'Pikok'), (r'pasieki rodziny sadowskich|manufaktura rodziny sadowskich', 'Sadowscy')]
 
 def marka(m):
     s = html.unescape(m + ';' if re.search(r'&\w+$', m) else m).replace('"', '').replace('„', '').replace('”', '').strip()

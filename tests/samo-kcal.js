@@ -11,6 +11,7 @@ const otworz=async days=>{const c=await b.newContext({viewport:{width:390,height
 {const{c,p,tap,it,pis,wyn}=await otworz(dni);await tap('[data-a=add][data-m="1"]');
  await pis('700 kcal');let w=await wyn();ok(w.length===1&&w[0]==='Obiad 700 kcal · makro orientacyjne','„700 kcal”: jeden wynik ('+w.join(' | ')+')');ok(await p.locator('#sheet [data-a=online]').count()===0,'bez „Szukaj w bazie online”');await p.screenshot({path:`${__dirname}/zrzuty/samo-kcal-${arg}.png`});
  await pis('pizza u Zosi za 850kcal');w=await wyn();ok(w.length===1&&w[0].startsWith('Pizza u Zosi 850 kcal'),'nazwa przed liczbą zostaje: '+w);
+ for(const q of['700 kal','700 kalorii','700kcal']){await pis(q);w=await wyn();ok(w[0].startsWith('Obiad 700 kcal'),`„${q}”: to samo (${w[0]})`)}
  await pis('700');w=await wyn();ok(w[0].startsWith('Obiad 700 kcal'),'samo „700”: też, na pierwszym miejscu');
  for(const s of['skyr','kasza 100 g','2 jajka','12 kcal','9999 kcal']){await pis(s);w=await wyn();ok(!w.some(x=>/orientacyjne/.test(x)),`„${s}”: zwykłe szukanie`)}
  await pis('pizza');ok(await p.locator('#fl .kcr').count()===1&&await p.locator('#fl .card>:nth-child(3).kcr').count()===1,'„pizza”: pod dwoma wynikami „Znasz tylko kcal?” '+cz(await p.locator('.kcr').innerText()));await p.screenshot({path:`${__dirname}/zrzuty/pizza-${arg}.png`});

@@ -28,6 +28,7 @@ import * as PLY from './albumy.js?v=1.43.0';
 import * as TR from './trening.js?v=1.43.0';
 import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.43.0';
 import {drgIn,pas,pasInit,pasN} from './pas.js?v=1.43.0';
+import * as TZ from './zdanie-trening.js?v=1.43.0';
 import {kes} from '../core/kesy.js?v=1.43.0';
 import {kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ} from './kesy.js?v=1.43.0';
 import {srednio} from '../core/typowe.js?v=1.43.0';
@@ -1077,7 +1078,8 @@ const exList=()=>{const w=active()||{id:'',ex:(klPl()||{ex:[]}).ex},cz=exCz,q=nz
     :`<p class="cap" style="padding-left:0">Nie ma go na liście. Wpisz pełną nazwę i stuknij przycisk niżej.</p>`};
 const exCzH=()=>`<div class="czs" id="xcz">${CZ.map(([k,t])=>`<button data-a="exCzS" data-k="${k}" aria-pressed="${exCz===k}">${t}</button>`).join('')}</div>`;
 const exCzU=k=>{exCz=k;const s=$('#xcz'),x=s.scrollLeft;s.outerHTML=exCzH();$('#xcz').scrollLeft=k?x:0};
-const exPick=(b,d)=>`${exCzH()}<input id="xn" placeholder="Szukaj albo wpisz własne" aria-label="Nazwa ćwiczenia" autocomplete="off" autocorrect="off" enterkeyhint="done"><div id="xl" style="margin-top:12px">${exList()}</div><button class="btn wide" style="margin-top:12px" id="xb" hidden data-a="${d}"${exE&&active()?` data-e="${active().ex.indexOf(exE)}"`:''}>${b}</button>`;
+const xnRys=()=>{const v=$('#xn').value,o=active()&&!exE&&TZ.lista(active(),v);$('#xcz').hidden=!!o;$('#xl').innerHTML=o?TZ.rysuj(o):exList();$('#xb').hidden=!!o||!v.trim();return o}; // zdanie o zrobionym treningu zamiast szukania: ui/zdanie-trening.js
+const exPick=(b,d)=>`${exCzH()}<input id="xn" placeholder="${active()&&!exE?'Szukaj albo powiedz cały trening':'Szukaj albo wpisz własne'}" aria-label="Nazwa ćwiczenia" autocomplete="off" autocorrect="off" enterkeyhint="done"><div id="xl" style="margin-top:12px">${exList()}</div><button class="btn wide" style="margin-top:12px" id="xb" hidden data-a="${d}"${exE&&active()?` data-e="${active().ex.indexOf(exE)}"`:''}>${b}</button>`;
 const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Waga dziś','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Dzisiejsza jest już zapisana.':lw?'Ostatnia waga':''}</p><button class="btn wide" data-a="saveW">Zapisz wagę</button></div>`;
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
 const A={
@@ -1329,7 +1331,11 @@ const A={
   exOtw(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;const i=e.sets.findIndex(s=>!s.done);moveS(+d.e,i<0?e.sets.length-1:i)}, // zwinięte ćwiczenie: pierwsza niezrobiona seria, a w skończonym ostatnia, do poprawki
   setAdd(d){const w=active(),e=w.ex[+d.e],l=e.sets[e.sets.length-1];if(e.sets.every(s=>s.done))selS={x:e,s:e.sets.length};e.sets.push({w:l?l.w:'',r:l?l.r:'',done:false});put('workouts',w.id);render();nxShow()},
   exCzS(d){$('#xn').value='';$('#xb').hidden=true;exCzU(d.k);$('#xl').innerHTML=exList()}, // albo partia, albo szukanie: tekst zawsze szuka w całej liście
-  exAdd(){exE=null;exCz='';sheet('Dodaj ćwiczenie',exPick('Dodaj','exSave'))},
+  exAdd(){exE=null;exCz='';TZ.czysc();sheet('Dodaj ćwiczenie',exPick('Dodaj','exSave'))},
+  tzP(d){TZ.popraw(d.k,d.n?{name:d.n}:{kg:+d.w});const y=$('#sheet').scrollTop;xnRys();$('#sheet').scrollTop=y;gone()},
+  tzZap(){const w=active(),full=w&&JSON.parse(JSON.stringify(w)),o=w&&TZ.lista(w,$('#xn').value);if(!o||!o.ile)return;TZ.wpisz(w,o);TZ.czysc();selS=null;put('workouts',w.id);close();
+    if(o.dzien)return A.zapisz(w,full); // „wczoraj”: od razu zakończony, z „Cofnij zakończenie”
+    render();nxShow();toast('Zapisane: '+pl(o.ile,'seria','serie','serii'),()=>{S.workouts[full.id]=full;selS=null;put('workouts',full.id);render()})},
   exQuick(d){$('#xn').value=d.n;d.e!=null?A.exSwapSave(d):A.exSave()},
   exNote(d){const w=active(),e=w.ex[+d.e];sheet('Notatka: '+e.name,`<textarea id="exn" aria-label="Notatka" rows="3" maxlength="200" placeholder="np. siedzisko 4, chwyt szeroki">${esc(exNote(e.name))}</textarea><button class="btn wide" style="margin-top:12px" data-a="exNoteSave" data-e="${d.e}">Zapisz</button>`)},
   exNoteSave(d){const w=active(),e=w.ex[+d.e],v=$('#exn').value.trim().slice(0,200),m={...(S.settings.exn||{})};if(v)m[nz(e.name)]=v;else delete m[nz(e.name)];S.settings.exn=m;put('settings','main');close();render();toast(v?'Notatka zapisana':'Notatka usunięta')},
@@ -1571,7 +1577,7 @@ document.addEventListener('input',e=>{
   if(t.id==='q'){if(t.value)$('#toast').classList.remove('on');flist()}else if(t.id==='g')pv(); // komunikat o poprzednim produkcie nie zasłania nowych wyników
   else if(t.id==='etn'&&ety&&ety.wl)wlLicz('etn');
   else if(NB[t.id])nbSync(t,t);
-  else if(t.id==='xn'){if(exCz&&t.value.trim())exCzU('');$('#xl').innerHTML=exList();$('#xb').hidden=!t.value.trim()}
+  else if(t.id==='xn'){if(exCz&&t.value.trim())exCzU('');xnRys()}
   else if(t.dataset.ai!=null){const x=aiRes&&aiRes.items[+t.dataset.ai];if(x){x.g=num(t.value);const el=$('#air'+t.dataset.ai);if(el)el.textContent=avTxt(av(x));aiTot()}}
   else if(t.dataset.f){const w=active(),f=t.dataset.f,v=t.value.replace(',','.'),s=w&&((w.ex[+t.dataset.e]||{}).sets||[])[+t.dataset.s];if(s&&!(s.done&&badNum(v,f==='w'?LIM.kg:LIM.r))){setVal(w,+t.dataset.e,+t.dataset.s,f,v,t);persist()}} // zrobiona seria jest już zapisem: zła liczba nie wchodzi do niego nawet na czas pisania
 });
@@ -1586,7 +1592,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='prf'){const f=t.files&&t.files[0];t.value='';if(f)parPhoto(f)}
   else if(t.id==='aif'){aiFile=t.files&&t.files[0]||null;const im=$('#aip');if(im){if(im.src)URL.revokeObjectURL(im.src);if(aiFile){im.src=URL.createObjectURL(aiFile);im.hidden=false}else{im.removeAttribute('src');im.hidden=true}}}
 });
-document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){e.target.blur();if(!zd)A.online()}else if(e.target.id==='code')A.codeGo();else if(e.target.id==='zkq')A.zkDop();else if(e.target.id==='kin')A.kcDod({},e.target)}); // cały posiłek jest już rozpoznany: „Szukaj” na klawiaturze tylko ją chowa
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){e.target.blur();if(!zd)A.online()}else if(e.target.id==='code')A.codeGo();else if(e.target.id==='zkq')A.zkDop();else if(e.target.id==='xn'&&$('#xl .tr-zd'))e.target.blur();else if(e.target.id==='kin')A.kcDod({},e.target)}); // cały posiłek jest już rozpoznany: „Szukaj” na klawiaturze tylko ją chowa
 document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.f)t.dataset.was=t.value; // liczba sprzed pisania
   if(t.matches&&t.matches('input[inputmode=numeric],input[inputmode=decimal]')){t.select();setTimeout(()=>{if(document.activeElement===t)try{t.select()}catch(_){}},0)}}); // stuknięcie w liczbę zaznacza ją: nowa wartość zastępuje starą bez kasowania
 const inSh=el=>!!el.closest('#sheet'),wDif=v=>{const x=r1(v-lastW());return x?(x>0?'+':'−')+d1(Math.abs(x))+' kg':'bez zmian'};

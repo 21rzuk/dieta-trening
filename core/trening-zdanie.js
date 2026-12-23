@@ -122,10 +122,11 @@ function nazwa(raw,ctx,zajete){
 
 /* Ciąg słów między liczbami -> nazwy ćwiczeń. „ławka i wiosło” to dwa, „wyciskanie hantli na ławce” jedno */
 function podziel(L,ctx,zaj){
-  const O=[];let c=[];const kon=()=>{while(c.length&&SZUM.has(c[0].r))c.shift();while(c.length&&SZUM.has(c.at(-1).r))c.pop();if(c.length)O.push(c);c=[]};
+  const O=[];let c=[],bo=0;const kon=()=>{while(c.length&&SZUM.has(c[0].r))c.shift();while(c.length&&SZUM.has(c.at(-1).r))c.pop();if(c.length)O.push(c);c=[]};
   L.forEach((x,i)=>{const p=L[i-1];
-    if(x.k==='sep'||x.k==='kon'||/^(i|oraz|a|potem|pozniej|nastepnie|plus)$/.test(x.r)&&x.k!=='na'){kon();return}
-    const w=popraw(x.r);if(c.length&&GL.test(w)&&c.some(q=>AKC.test(popraw(q.r)))&&AKC.test(w)&&!(p&&(PRZY.test(p.r)||p.k==='na'))&&!/^(francu|prostow|zolniersk|bulgar)/.test(w)&&nazwa(c,ctx,zaj))kon();
+    if(x.k==='sep'||x.k==='kon'||/^(i|oraz|a|potem|pozniej|nastepnie|plus)$/.test(x.r)&&x.k!=='na'){kon();bo=0;return}
+    const w=popraw(x.r);if(x.r==='bo'){kon();bo=1;return}if(bo&&!AKC.test(w))return;bo=0; // „wiosło odpuściłam, bo plecy”
+    if(c.length&&GL.test(w)&&c.some(q=>AKC.test(popraw(q.r)))&&AKC.test(w)&&!(p&&(PRZY.test(p.r)||p.k==='na'))&&!/^(francu|prostow|zolniersk|bulgar)/.test(w)&&nazwa(c,ctx,zaj))kon();
     c.push(x)});kon();return O}
 
 /* ---------- liczby jednego ćwiczenia -> serie ---------- */
@@ -167,7 +168,9 @@ function serie(T,ctx){ // ctx: {w: ciężar z planu, sek: na czas}
       if(n(i+1)&&ost()&&ost().L.length===1&&!ost().rep){ost().L=kop(v(i+1),ost().L[0]);ost().rep=1;i+=2;continue}i++;continue}
     if(t.k==='po'&&(n(i+1)||cz(i+1))){ // „po 8”, „hantle po 24”
       const x=v(i+1);if(cz(i+1)){i+=1;continue}
-      if(!s&&W===undefined&&!wzor(i+1)&&(x>30&&!ctx.sek||!cal(x)||wz(x)&&!G.length||[...'xpnkw'].length&&/^(n|na|x|po)$/.test(k(pomin(i+2)))&&!G.length&&n(pomin(pomin(i+2)+(k(pomin(i+2))==='n'?0:1))))){ciez(x);i+=2;if(k(i)==='na'&&n(i+1)||k(i)==='x')i++;continue}
+      if(!s&&W===undefined&&!G.length&&!wzor(i+1)){const q=pomin(i+2); // „hantle po 24 na 10”, „po 16 trzy po 10”, „po 22, pierwsza 10”: to ciężar; „po 8 8 7” rozstrzyga lista niżej
+        if(x>30&&!ctx.sek||!cal(x)||wz(x)||k(q)==='nr'||/^(na|x)$/.test(k(q))&&n(q+1)||wzor(q)||k(q)==='po'&&n(q+1)){ciez(x);i+=2;if(k(i)==='na'&&n(i+1)||k(i)==='x')i++;continue}
+        if(n(q)){i++;continue}}
       if((x>30&&!ctx.sek||!cal(x))&&!wzor(i+1)){ciez(x);i+=2;continue}
       i++;if(!n(i+1)&&!wzor(i)){daj([x]);i++;if(k(i)==='sep'&&T[i].r==='-'&&n(i+1)&&!(k(i+2)==='sep'&&T[i+2].r==='-'))i+=2}continue}
     if(t.k==='na'&&n(i+1)&&!wzor(i+1)){const x=v(i+1);if(x>30&&!ctx.sek||!cal(x)||G.length&&ost().w===undefined&&(ost().rep||x>1.4*Math.max(...ost().L))){if(!pozno(x,i+2))ciez(x);i+=2;continue}i++;continue}
@@ -206,7 +209,8 @@ function serie(T,ctx){ // ctx: {w: ciężar z planu, sek: na czas}
         daj([a]);i=L.j;continue}
       if(ctx.sek){daj(q);i=L.j;continue}
       const maW=W!==undefined&&!popr;
-      const rowne=re.length>1&&re[0]===re[1],pierw=a>30||!cal(a)||!maW&&(a>mx*1.5&&a>12||a>=13&&a>mx&&rowne||wz(a)&&a!==re[0]&&(a>12||a<re[0])||wz(a)&&re.length>=2&&Math.abs(a-ctx.w)<.01&&(!ctx.s||re.length<=ctx.s+1)||a*1.4<=Math.min(...re)&&re.length>1&&!(a<=5&&re.length===2&&re[1]>15));
+      const rowne=re.length>1&&re[0]===re[1],A=L.at,ciasno=re.length>1&&T[A[0]].b<T[A[1]].a&&k(A[0]+1)!=='sep'&&k(A[1]+1)==='sep'&&T[A[1]+1].a===T[A[1]].b, // „12 12/12/10”: lista jest sklejona, więc pierwsza liczba to ciężar
+        pierw=a>30||!maW&&ciasno||!cal(a)||!maW&&(a>mx*1.5&&a>12||a>=13&&a>mx&&rowne||wz(a)&&a!==re[0]&&(a>12||a<re[0])||wz(a)&&re.length>=2&&Math.abs(a-ctx.w)<.01&&(!ctx.s||re.length<=ctx.s+1)||a*1.4<=Math.min(...re)&&re.length>1&&!(a<=5&&re.length===2&&re[1]>15));
       if(!pierw&&!maW&&q.length===3&&a<=5&&q[2]>=13&&q[2]>q[1]*1.4){s=0;W=q[2];daj(kop(a,q[1]),1);i=L.j;continue} // 3 10 60
       if(!pierw&&q.length===2&&a<=4&&q[1]>a+1&&!s){daj(kop(a,q[1]),1);i=L.j;continue} // 60 3 10
       if(pierw){ciez(a);if(re.length===2&&re[0]<=4&&re[1]>re[0]+1&&!s){daj(kop(re[0],re[1]),1);i=L.j;continue}i=i+1;while(k(i)==='sep')i++;continue}
@@ -261,7 +265,7 @@ export function trZ(tekst,o={}){
         if(e&&sp.length&&sp.every(x=>SPRZ.test(x.r))&&!brak&&!(lb&&serie(e.T,{}).some(x=>x.w!=null))){const q=nazwa([...e.L,...c],ctx,new Set([...zaj].filter(x=>x!==nz(e.name||''))));if(q&&q.name&&(!e.name||q.name!==e.name)&&(!e.sure||e.L.length<3)){zaj.delete(nz(e.name||''));Object.assign(e,q);zaj.add(nz(q.name))}byl=1;return}
         const ost=ci===C.length-1,q=nazwa(c,ctx,zaj);
         if(brak&&ost&&lb&&C.length>1)brak=0; // „bez skosu, boki 10 3x12”: boki mają już swoje liczby
-        if(brak){if(q&&q.name){E.push({...q,raw:c.map(x=>x.o).join(' '),brak:1,T:[]});e=null;byl=1}else pom.push(src.slice(c[0].a,c.at(-1).b));return}
+        if(brak){if(q&&q.name){if(!E.some(x=>x.name===q.name))E.push({...q,raw:c.map(x=>x.o).join(' '),brak:1,T:[]});e=null;byl=1}else pom.push(src.slice(c[0].a,c.at(-1).b));return}
         if(!q&&!(ost&&lb)){pom.push(src.slice(c[0].a,c.at(-1).b));return}
         // liczba serii przed nazwą: zabrać ją poprzedniemu ćwiczeniu, gdy samo ma już komplet
         let z=[];const P=e&&!przod?e.T:pre;if(przod&&ci===0)z=P.splice(0);else if(P.length&&ci===0){let g=P.length,nm=T.findIndex((x,z)=>z>j&&(x.k==='w'&&!SZUM.has(x.r)||x.k==='kon')),wl=T.slice(j,nm<0?undefined:nm).some(x=>x.k==='ser'||x.k==='x'||x.k==='razy');if(P[g-1].k!=='sep'&&P[g-1].k==='ser'&&P[g-2]&&P[g-2].k==='n'&&!(e&&(wl||c[0]&&L[0].k==='sep'||P.slice(0,g-2).every(x=>x.k!=='n')))){const po=T[j]&&(T[j].k==='po'||T[j].k==='kg'||T[j].k==='n'&&T[j+1]&&/^(na|x)$/.test(T[j+1].k)||T[j].k==='na');if(!e||po&&P.slice(0,g-2).some(x=>/^(n|kg|cz)$/.test(x.k)))z=P.splice(g-2)}else if(!e)z=P.splice(0)}

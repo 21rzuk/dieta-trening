@@ -3,9 +3,9 @@
    Potrawa jest zwykłym wpisem w dzienniku (ten sam posiłek i ta sama nazwa), więc stół czyta się z dziennika i nie ma osobnego zapisu.
    days[k].stol = nazwa stołu, gdy coś z niego wpisano. S.settings.stol[k] = 1: „Pomiń” przy tym dniu.
    prawda(): skok wagi po takim dniu przeliczony na to, ile trzeba by zjeść, żeby był tłuszczem. Bez DOM. Test: tests/stol.js. */
-import {nz,pd,r1,shift} from './util.js?v=1.44.0';
-import {S,tot} from './state.js?v=1.44.0';
-import {BASE} from './foods.js?v=1.44.0';
+import {nz,pd,r1,shift} from './util.js?v=1.44.1';
+import {S,tot} from './state.js?v=1.44.1';
+import {BASE} from './foods.js?v=1.44.1';
 
 // jednostka: 1, 2–4, 5 i więcej, ułamek
 const J={szt:['szt.','szt.','szt.','szt.'],tal:['talerz','talerze','talerzy','talerza'],lyz:['łyżka','łyżki','łyżek','łyżki'],kaw:['kawałek','kawałki','kawałków','kawałka'],

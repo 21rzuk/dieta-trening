@@ -1,13 +1,20 @@
 /* Zdanie tak, jak się mówi, a nie pisze: wtrącenia, zająknięcia i doprecyzowanie. Działa przed i po zwykłym rozumieniu zdania (core/zdanie.js).
    mowa(tekst): bez „jakby”, „po kolei” i słowa powtórzonego od razu („chleb chleb z twarogiem”, „jogurt no jogurt”, „pizza pół pizzy z salami”).
    powtorki(lista, tekst): „kurczak z ryżem, 200 g ryżu” to jeden ryż, ten z ilością. „I jeszcze ryż” zostaje drugą porcją. */
-import {nz} from './util.js?v=1.44.0';
-import {stem} from './zdanie.js?v=1.44.0';
+import {nz} from './util.js?v=1.44.1';
+import {stem} from './zdanie.js?v=1.44.1';
 const WTRET=/(^|[\s,])(?:żeby nie było(?: za (?:dużo|mało))?|po kolei|jakby|powiedzmy|że tak powiem|no wiesz|y{2,}|e{2,}|yhm|hmm+)(?=$|[\s,.:])/giu,
   SERY=/(^|[\s,])ser(?:em|a|u)? (moz+arel+\p{L}*|goud\p{L}*|cheddar\p{L}*|fet[aęąy]|parmezan\p{L}*|camembert\p{L}*|brie|ricott\p{L}*|halloumi|gorgonzol\p{L}*|mascarpone)(?=$|[\s,.])/giu,
   LICZ=/^(\d+([.,]\d+)?|pol|poltor[ae]j?|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|cwierc|mal[aey]|duz[aey])$/,PAUZA=/^(no|to|znaczy|wlasciwie|taki|taka|takie|tzn)$/;
 // „sałatka i kromka chleba chleba nie tknąłem”: drugi chleb to nie zająknięcie, tylko początek zdania o resztkach (core/czastka.js)
 const O_RESZTCE=/^ (?:juz |tylko |prawie )*(?:nie (?:tkn|rusz|doj|zj|jad|dop|wyp|dok|sko|wcis|zmog|dal)|polow|pol |trochę|troche|cwier|zosta|odda|wyrzuc|zjad)/;
+/* „cola oj nie woda”, „cola nie czekaj woda”, „cola nie nie woda”, „cola pomyliłem się woda”: ktoś się poprawia, więc dalej idzie „cola, nie, woda”, które zdanie.js już zna.
+   „Oj nie jadłem śniadania”, „ryż źle ugotowany” i „kawa, a nie herbata” to co innego. */
+const CZEKAJ='(?:nie|dobra|(?:po)?czekaj(?:cie)?|moment(?:cik)?|sekund[aęe]|sekundkę|chwil[aęe]|chwileczkę|zaraz|stop)',
+  CZYN='(?:(?:z?jad|wypi[lłj]|by[lł]|mia[lł]|pami|chc|licz|wpis|dodaj|dodaw|zapis|zapom|wszystk)\\p{L}*|(?!biał|kawał)\\p{L}{2,}[aieyą]ł(?:[ea]m|[aoyi])?|z?jem|pi[lł](?:[ea]m)?|pij[ęe]|mam|wiem|trzeba|by[cć]|ma|za|tylko|tak|ca[lł](?:y|e|a|ą|ego|ej)|du[zż]o|bo|ale|a|i|lecz|no)(?!\\p{L})',
+  WAHA=new RegExp(`([\\p{L}\\d%])[\\s,.]+(?:(?:(?:oj+|ojej|o|no|kurde|kurcz[eę]|kurna|cholera|hm+|albo)[\\s,]+)+nie(?:[\\s,]+${CZEKAJ})*|nie(?:[\\s,]+${CZEKAJ})+|źle(?![\\s,]+(?:się|(?!banan|śmietan)\\p{L}+(?:on|an|ęt|ąt)[yaei])(?!\\p{L}))|pomyli[lł][ea]m się)(?:[\\s,]+(?:to[\\s,]+)?(?:jednak|znaczy))?[\\s,]+(?!${CZYN})(?=[\\p{L}\\d])`,'giu'),
+  /* „…pomyliłem się, nie ziemniaki, tylko ryż”, „oj nie z frytkami, tylko z sałatką”: „nie” należy już do następnego słowa */
+  popr=(c,a,o,s)=>{const d=s.slice(o+c.length);return a+(/^nie\s/i.test(d)?', ':/^(?:[^\s,.]+[\s,]+){1,4}tylko\s/i.test(d)?', nie ':', nie, ')};
 /* słowo powiedziane drugi raz od razu: zostaje to drugie, bo za nim stoi reszta albo ilość */
 function bezZajaknien(t){const S=[...t.matchAll(/[\p{L}\d]+/gu)].map(m=>({o:m[0],r:nz(m[0]),a:m.index,b:m.index+m[0].length})),wy=[];
   const obok=(i,j)=>/^\s+$/.test(t.slice(S[i].b,S[j].a));
@@ -15,8 +22,8 @@ function bezZajaknien(t){const S=[...t.matchAll(/[\p{L}\d]+/gu)].map(m=>({o:m[0]
     if(S[j]&&obok(j-1,j)&&S[j].r===x.r){if(i&&O_RESZTCE.test(nz(t.slice(S[j].b))))wy.push([x.b,S[j].a,', ']);else wy.push([x.a,S[j].a]);continue}
     if(j===i+1&&S[j+1]&&LICZ.test(S[j].r)&&obok(i,j)&&obok(j,j+1)&&stem(S[j+1].r)===stem(x.r)&&!LICZ.test(S[i-1]?.r||''))wy.push([x.a,S[j].a])} // „pizza pół pizzy z salami”
   for(const[a,b,w='']of wy.reverse())t=t.slice(0,a)+w+t.slice(b);return t}
-export const mowa=t=>bezZajaknien(t.replace(WTRET,'$1').replace(SERY,'$1$2').replace(/pieczyw(o|a|em) wasa/giu,(c,k)=>'pieczyw'+k+' chrupki'+({o:'e',a:'ego',em:'m'})[k.toLowerCase()]).replace(/ na (toście|grzance)(?=$|[\s,.])/giu,' i jeden tost').replace(/ na (tostach|grzankach)(?=$|[\s,.])/giu,' i dwa tosty')).replace(/\s{2,}/g,' ').replace(/^[\s,]+/,'');
+export const mowa=t=>bezZajaknien(t.replace(WTRET,'$1').replace(WAHA,popr).replace(SERY,'$1$2').replace(/pieczyw(o|a|em) wasa/giu,(c,k)=>'pieczyw'+k+' chrupki'+({o:'e',a:'ego',em:'m'})[k.toLowerCase()]).replace(/ na (toście|grzance)(?=$|[\s,.])/giu,' i jeden tost').replace(/ na (tostach|grzankach)(?=$|[\s,.])/giu,' i dwa tosty')).replace(/\s{2,}/g,' ').replace(/^[\s,]+/,'');
 const ILE=/(^|\s)(\d|pol|poltor|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|cwierc)/;
 export function powtorki(w,tekst){const T=nz(tekst);let od=0;const P=w.map(x=>{const t=nz(x.txt||''),i=t?T.indexOf(t,od):-1;if(i>=0)od=i+t.length;return{i,k:od,ile:ILE.test(t)}}); // gdzie w zdaniu stoi każda rzecz
   const o=w.filter((x,a)=>{if(x.brak||P[a].i<0||P[a].ile||!x.name)return 1;
-    const b=w.findIndex((y,j)=>j>a&&y.name===x.name&&!y.brak&&P[j].i>=0&&P[j].ile&&y.g>0);return b<0||!/^[^a-z]*,\s*(no |to |czyli |z tego |tak |jakies |moze |okolo |ze )*$/.test(T.slice(P[b-1].k,P[b].i))||/jeszcze|potem|pozniej|dokladk|drug/.test(T.slice(P[a].k,P[b].k))});o.siec=w.siec;o.zest=w.zest;return o} // lista z zdanie() niesie też sieć i zestaw
+    const b=w.findIndex((y,j)=>j>a&&y.name===x.name&&!y.brak&&P[j].i>=0&&P[j].ile&&y.g>0);return b<0||!(b===a+1&&x.ob==='z'?/^[^a-z]*(no |to |czyli |z tego |tak |jakies |moze |okolo |ze )*$/:/^[^a-z]*,\s*(no |to |czyli |z tego |tak |jakies |moze |okolo |ze )*$/).test(T.slice(P[b-1].k,P[b].i))||/jeszcze|potem|pozniej|dokladk|drug/.test(T.slice(P[a].k,P[b].k))});o.siec=w.siec;o.zest=w.zest;return o} // lista z zdanie() niesie też sieć i zestaw

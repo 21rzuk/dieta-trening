@@ -2,9 +2,9 @@
    sklad(lista, tekst) dostaje to, co oddało zdanie(), i zdejmuje wiersze policzone drugi raz. „Z” mówi dwie rzeczy: z czego coś jest („z kurczaka”, dopełniacz) i co leży obok („z ryżem”, narzędnik),
    więc składnik w dopełniaczu znika w daniu, a dodatek zostaje, chyba że to danie zawsze go ma (PRZEPIS).
    Nazwane danie („sałatka grecka”) wygrywa ze składnikami, a samo „sałatka” albo „koktajl” przegrywa, bo składniki mówią więcej. Rzeczy podane w gramach zostają. */
-import {nz} from './util.js?v=1.44.0';
-import {unitsOf} from './foods.js?v=1.44.0';
-import {DANIE,wDaniu} from './zdanie.js?v=1.44.0';
+import {nz} from './util.js?v=1.44.1';
+import {unitsOf} from './foods.js?v=1.44.1';
+import {DANIE,wDaniu} from './zdanie.js?v=1.44.1';
 const CHLEB=/^(chleb|bulk|bajg|tost|grzank|ciabat|bagiet|pumpern|chalk|pita|pieczywo|kajzer|[a-z ]*pieczywo chrup|wasa)/,
   MIESO=/^(piers|filet|udk|udzi|noga|kurcz|indyk|wolow|wieprz|schab|karkow|kaczk|krolik|cielec|boczek|szynk|poledw|mieso|kielbas|mostek)/,RYBA=/^(losos|dorsz|pstrag|makrel|tunczyk|sledz|mintaj|karp( |$)|halibut|sandacz|tilap|sola|morszczuk|fladra|szprot|sardyn)/,SER=/^(ser |fet|mozz|parmez|camem|brie|cheddar|goud|halloumi|ricott|mascarp|gorgonz|oscyp|twarog)/,
   WARZYWO=/^(marchew|pietrusz|seler|por( |$)|cebul|czosn|cukin|kapust|natk|koper|brokul|kalaf|papryk|pomidor|groszek|fasolk|szpinak|dyni|batat|ziemniak|burak|pasternak|dymk)/,
@@ -34,7 +34,7 @@ const RAZEM=/(^|[^a-z])(taka|taki|takie|czyli|razem|wszystko|z tego|jako|w formi
   LACZNIK=/^[\s,+]*((i|a|oraz|plus|do tego|z|ze)\s+)*[\s,+]*$/,OGOLNE=/^(salatk|surowk|koktajl|smoothie|shake|szejk|miks|mix|misk|bowl)[a-z]*$/;
 export function sklad(L,tekst){if(!L||L.length<2)return L;const T=nz(tekst),{siec,zest}=L;let od=0;
   const W=L.map(x=>{const t=nz(x.txt||''),i=t?T.indexOf(t,od):-1;if(i>=0)od=i+t.length;return{x,nie:i<0,a:i<0?od:i,b:od,n:nz(x.name||''),t}}),oryg=String(tekst),precz=new Set;
-  const luka=i=>W[i-1].nie||W[i].nie?'|':T.slice(W[i-1].b,W[i].a),gramy=w=>w.x.il&&!w.x.szt&&!w.x.jed,tx=i=>oryg.slice(W[i].a,W[i].b),dop=i=>!obok(tx(i),/(^|\s)ze?\s*$/.test(luka(i))),ost=w=>oryg.slice(w.a,w.b).split(/\s/).at(-1),zostaw=(d,x)=>{Object.assign(W[d].x,x)};
+  const luka=i=>W[i-1].nie||W[i].nie?'|':T.slice(W[i-1].b,W[i].a),gramy=w=>w.x.il&&!w.x.szt&&!w.x.jed&&/\d|gram|dag|dek|litr|kilo|(^| )(ml|kg|g)( |$)/.test(w.t),tx=i=>oryg.slice(W[i].a,W[i].b),dop=i=>!obok(tx(i),/(^|\s)ze?\s*$/.test(luka(i))),ost=w=>oryg.slice(w.a,w.b).split(/\s/).at(-1),zostaw=(d,x)=>{Object.assign(W[d].x,x)};
   /* rzeczy po daniu: {typ: 'z' z czego jest, 'o' co obok, '(' w nawiasie, ':' po dwukropku, i: które} */
   const po=d=>{const o=[],luzno=OGOLNE.test(W[d].t.split(' ')[0]);let typ='',naw=0,kropka=0;for(let i=d+1;i<W.length;i++){const l=luka(i);
       if(i===d+1){const m=(/^zupa (warzyw|jarzyn)/.test(W[d].n||W[d].t)?/^\s*([(:.]|-\s|–)?\s*(z|ze)?\s*$/:/^\s*([(:]|-\s|–)?\s*(z|ze)?\s*$/).exec(l);if(m&&(m[1]||m[2])){kropka=m[1]==='.';naw=m[1]==='(';typ=m[1]?m[1]==='('?'(':':':dop(i)?'z':'o'}else if((/ ze? /.test(W[d].t)?/^\s*((,|i|oraz|\+)\s*(z|ze)?|ze?)\s*$/:/^\s*ze? [a-z ,]*((,| i| oraz|\+)\s*(z|ze)?|\sze?)\s*$/).test(l)&&!(dop(i)&&nowa(tx(i),luzno)))typ=dop(i)?'z':'o';else if(/^\s+$/.test(l)&&/ ze? /.test(W[d].t)&&ciag(tx(i),obok(ost(W[d]))?'o':'z',luzno))typ=obok(ost(W[d]))?'o':'z';else break}
@@ -47,13 +47,15 @@ export function sklad(L,tekst){if(!L||L.length<2)return L;const T=nz(tekst),{sie
       o.push({i,typ})}
     return kropka&&o.length<3?[]:o};
   for(let d=0;d<W.length;d++){const D=W[d];if(precz.has(d)||D.nie)continue;const P=po(d).filter(p=>!precz.has(p.i)),z=P.filter(p=>p.typ!=='o'),zn=P.filter(p=>!W[p.i].x.brak),usun=f=>P.forEach(p=>{if(!W[p.i].x.brak&&f(W[p.i],p))precz.add(p.i)});
+    // „zupa warzywna (marchew, por, cukinia)”, gdy „warzywna” trafiło do marchwi
+    if(/^zup[aeyę]$/.test(D.t)&&d+3<W.length&&/^(warzywn|jarzynow)/.test(W[d+1].t)&&[1,2,3].every(i=>WARZYWO.test(W[d+i].n))){precz.add(d);continue}
     // nieznane danie, ale wiadomo, z czego jest: „frittata z trzech jajek z ziemniakami”
     if(D.x.brak){if(/^(miks|mix|mieszank[ai])$/.test(D.t)&&d+1<W.length&&/^\s*$/.test(luka(d+1)))precz.add(d); // „miks sałat”
       if(zn.length>1&&!D.x.gr&&!D.x.il&&(P[0].typ!=='o'||/^(zup|salat|surow|koktajl|smoothie|krem|miks|mix|misk)/.test(D.t)))precz.add(d);continue}
     // chleb nazwany dwa razy: „dwie kanapki z chleba razowego”, „chlebkiem razowym wasa”
-    const chl=d+1<W.length&&CHLEB.test(W[d+1].n)&&(/^\s*[(:]?\s*((z|ze|na|w)\s+)?$/.test(luka(d+1))||W[d+1].nie&&/^\s*(z|ze|na)\s+(\S+\s+)?(chleb|pieczyw)/.test(T.slice(D.b)))?d+1:/^(\S+ )?(kanap|sandw)/.test(D.t)?(P.find(p=>/[(:]/.test(p.typ)&&CHLEB.test(W[p.i].n))||{}).i:0;
-    if(CHLEB.test(D.n)&&chl&&(/^(\S+ )?(kanap|krom|sandw|chleb|pieczyw|tost|pajd|grzank)/.test(D.t)||D.x.jed==='kromka')){const y=W[chl];if(/^bul/.test(y.n)&&/chleb/.test(D.t)&&!/bul/.test(y.t)){precz.add(chl);continue} // „chleba gryczanego”, a w bazie jest tylko bułka
-      if(!y.x.il||y.nie){const n=D.x.jed==='kromka'?D.x.n:Math.max(1,Math.round(D.x.g/35)),bulka=/^(bulk|kajzer|bajg|ciabat)/.test(y.n)&&/bul|graham|kajzer|bajg|ciabat/.test(y.t),kr=unitsOf(y.x.name).find(u=>u[0]==='kromka')?.[1]||(/chrup|wasa/.test(y.n)?10:35),g=gramy(D)?D.x.g:bulka?Math.max(1,Math.round(n/2))*60:n*kr;
+    const chl=d+1<W.length&&CHLEB.test(W[d+1].n)&&(/^\s*[(:]?\s*((z|ze|na|w)\s+((ciemn|jasn|bial|swiez|dobr|mal|duz)\S*\s+)?)?$/.test(luka(d+1))||W[d+1].nie&&/^\s*(z|ze|na)\s+(\S+\s+)?(chleb|pieczyw)/.test(T.slice(D.b)))?d+1:/^(\S+ )?(kanap|sandw)/.test(D.t)?(P.find(p=>/[(:]/.test(p.typ)&&CHLEB.test(W[p.i].n))||{}).i:0;
+    if(CHLEB.test(D.n)&&chl&&(/^(\S+ )?(kanap|krom|sandw|chleb|pieczyw|tost|pajd|grzank)/.test(D.t)||D.x.jed==='kromka'||/^(\S+ )?bul/.test(D.t)&&/^(graham|kajzer|ciabat|bajg)/.test(W[chl].t))){const y=W[chl];if(/^bul/.test(y.n)&&/chleb/.test(D.t)&&!/bul/.test(y.t)){precz.add(chl);continue} // „chleba gryczanego”, a w bazie jest tylko bułka
+      if(!y.x.il||y.nie||!/\d/.test(y.t)&&y.x.jed==='szt.'){const bb=/^(\S+ )?bul/.test(D.t),n=D.x.jed==='kromka'?D.x.n:Math.max(1,Math.round(D.x.g/35)),bulka=/^(bulk|kajzer|bajg|ciabat)/.test(y.n)&&/bul|graham|kajzer|bajg|ciabat/.test(y.t),kr=unitsOf(y.x.name).find(u=>u[0]==='kromka')?.[1]||(/chrup|wasa/.test(y.n)?10:35),g=gramy(D)||bb?D.x.g:bulka?Math.max(1,Math.round(n/2))*60:n*kr;
         y.x={...y.x,g,n:bulka||gramy(D)?1:n,jed:bulka||gramy(D)?'':'kromka',il:D.x.il}}
       precz.add(d);continue}
     // „ziemniaki puree”, „ryba łosoś”, „mięso (kurczak)”, „owoce: jabłko i banan”: słowo ogólne i zaraz to, o co chodzi

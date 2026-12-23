@@ -1,6 +1,6 @@
 /* Twoja kawa: kto raz powie „kawa z mlekiem i łyżeczką cukru”, temu samo „kawa” dopisuje cukier osobnym wierszem. Bierze się to tylko z tego, co ktoś sam powiedział, nigdy z domysłu.
    Samo mleko siedzi w nazwie („Kawa z mlekiem”) i pamięta je historia. Zapis: S.settings.np {k: kawa, h: herbata: [[nazwa, g na kubek, kcal, białko, tłuszcz, węgle]…]}. Bez DOM. */
-import {nz} from './util.js?v=1.44.0';
+import {nz} from './util.js?v=1.44.1';
 const RODZ=[['k',/^kawa/],['h',/^herbata(?! mroz)/]],DOD=/^(cukier|miod|syrop|smietank|mleko|napoj (owsian|sojow|migdal|kokos|ryzow))/,BIALE=/^(smietank|mleko|napoj)/,BEZ=/(^|[^a-z])(bez (cukru|miodu|niczego|dodatkow)|nieslodzon[a-z]*|gorzk[a-z]*)/;
 const rodz=x=>x.brak||x.kc?0:(RODZ.find(r=>r[1].test(nz(x.name)))||[])[0],kubki=x=>x.n>1&&x.n%1===0?x.n:1,r1=v=>Math.round(v*10)/10;
 // dodatki tuż za napojem: cukier zawsze, reszta tylko, gdy ktoś powiedział „z miodem”, a nie „kawa, mleko”

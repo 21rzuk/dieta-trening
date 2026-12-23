@@ -16,7 +16,7 @@ const die = m => { console.error(m); process.exit(1); };
 
 // Paragon, posiłek i plan jednym zdaniem, „Z lodówki”, lista zakupów i stół znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych, i czytnik zdjęć, bo etykiety czyta w każdym języku (core/etykieta.js).
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js'];
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js'];
 
 // Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
 // i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
@@ -107,6 +107,14 @@ const LATKI = {
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from", "import {kid,kupLista,kupione} from"],
     [/import \{DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,posilek,przymiotnik,stem,wDaniu,zamiastListy,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\nconst jednaSzt=(q,f)=>{const w=x=>nz(x).split(/[^a-z]+/)[0];return f.raz>1&&f.gs>=15&&w(q)===w(f.name)&&!/s$/.test(w(q))?f.gs:0}; // egg: jedno, eggs: tyle, co ostatnio\n"],
     [/import \{SEK,bialko[^\n]*\n/, ''],
+    // gotowanie głosem i skrót na iPhone'a znają tylko polskie słowa
+    [/import \{bezNazwy,garnek[^\n]*\n/, ''],
+    [/  kuchnia\(\)\{const on=[\s\S]*?(?=  dieta\(\)\{const g)/, ''],
+    ["${SKROT?`<button class=\"row\" data-a=\"settings\" data-s=\"kuchnia\"><div>Mów bez otwierania<small>Skrót na iPhone’a</small></div>${IC.go}</button>`:''}", ''],
+    [/const SKROT=[^\n]*\n/, ''],
+    [/  kuchOn\(\)[^\n]*\n  kuchOff\(\)[^\n]*\n/, ''],
+    [/\$\{S\.settings\.kuch!==undefined\?'[^']*':''\}/, ''],
+    ["kc=saNotatki(raw)?null:calo(", "kc=calo("],
     // stół zna polskie święta i polskie potrawy
     [/import \{STOLY,[^\n]*\n/, ''],
     [/  const zs=!\(swieto\(cur\)[^\n]*\n  if\(zs\)[^\n]*\n  const trwa=zkTrwa\(\)[^\n]*\n  if\(trwa&&!gotowe\)[^\n]*\n/, ''],

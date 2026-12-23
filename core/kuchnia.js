@@ -1,0 +1,75 @@
+/* Gotowanie głosem. Bez DOM i bez sieci.
+   garnek(zdanie): „gotuję dwa filety i cztery bułki na cztery osoby” to garnek dla wszystkich, a do dziennika idzie jedna porcja.
+     Zwraca {na: ile osób albo porcji (0: nie wiadomo), moje: ile z tych porcji jem, got: ktoś powiedział, że gotuje, txt: zdanie bez słów o porcjach} albo null.
+   podziel(rzeczy, na, moje): dzieli tylko to, co ma podaną ilość („cztery bułki”); „sałata” bez ilości i tak jest zwykłą porcją dla jednej osoby.
+   notatki(tekst): to, co skrót „Szlif” na iPhonie zapisał przez dzień („2026-12-23 17:40 dwa filety…”), z dniem i posiłkiem według godziny. */
+const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l');
+const ILU={jedn:1,dwie:2,dwa:2,dwoch:2,dwojga:2,dwojk:2,trzy:3,trzech:3,trojga:3,trojk:3,cztery:4,czterech:4,czworga:4,czwork:4,piec:5,pieciu:5,pieciorga:5,piatk:5,szesc:6,szesciu:6,szesciorga:6,szostk:6,siedem:7,siedmiu:7,siedmiorga:7,osiem:8,osmiu:8,osmiorga:8,dziesiec:10,dziesieciu:10,dwanascie:12,dwunastu:12},
+  L='(\\d{1,2}|jedn[aąeo][jg]?o?|dwie|dwa|dwoch|dwojga|trzy|trzech|trojga|cztery|czterech|czworga|piec|pieciu|pieciorga|szesc|szesciu|szesciorga|siedem|siedmiu|siedmiorga|osiem|osmiu|osmiorga|dziesieciu|dziesiec|dwunastu|dwanascie)',
+  ile=t=>/^\d/.test(t)?+t:ILU[t]||(/^jedn/.test(t)?1:0);
+const B='(^|[^a-z\\d])',K='(?![a-z\\d])';
+// na ile to jest: „na cztery osoby”, „dla czworga”, „dla naszej trójki”, „wyszły cztery porcje”, „dla mnie i żony”
+const NA=[[new RegExp(`${B}(?:(?:to |tego )?(?:jest |bedzie |starczy |wystarczy |wyszl[yo] |wyjdzie |wychodz[ia] )?)(?:na|dla|po dzieleniu na) (?:nas )?${L} (?:osob[yae]?|osobach|ludzi|porcj[eiai]|porcji|domownikow|gosci|talerz[ye]|czesci)${K}`),m=>ile(m[2])],
+  [new RegExp(`${B}(?:wyszl[yo]|wyjdzie|wyjda|wychodz[ia]|mam z tego|bedzie z tego|jest z tego|to(?: jest)?) (?:mi |nam |z tego )?${L} porcj[eiai]+${K}`),m=>ile(m[2])],
+  [new RegExp(`${B}(?:dla|na) (?:nas )?(dwojga|trojga|czworga|pieciorga|szesciorga|siedmiorga|osmiorga|dwoch|trzech|czterech|pieciu|szesciu)${K}(?! (?:kaw|lyz|kost|plast|sztuk|jaj))`),m=>ile(m[2])],
+  [new RegExp(`${B}(?:dla|na) (?:nas |naszej |calej )*(dwojk|trojk|czwork|piatk|szostk)[iea]${K}`),m=>ile(m[2])],
+  [new RegExp(`${B}dla (?:mnie|siebie) (?:i|oraz) (?:dla )?(?:mojej |mojego |moich )?(?:zony|meza|syna|corki|dziewczyny|chlopaka|partnerki|partnera|mamy|taty|brata|siostry|kolegi|kolezanki|narzeczonej|narzeczonego|babci|dziadka|dziecka)${K}`),()=>2],
+  // ile osób, nie wiadomo: aplikacja pyta albo bierze to, co ostatnio
+  [new RegExp(`${B}dla (?:(?:calej |mojej |naszej )*(?:rodziny|rodzinki|ekipy)|nas(?: wszystkich)?|wszystkich|domownikow|gosci|(?:mnie|siebie) i (?:dla )?(?:dzieci|rodziny|rodzicow|znajomych|dzieciakow))${K}`),()=>0]];
+// ile z tego jem: „zjadłem jedną porcję”, „ja zjem dwie”, „dla mnie jedna”, „zjadłem ćwiartkę”
+const JEM='(?:(?:ja |z tego |sam |sama )*(?:zjadl[ae]m|zjem|jem|biore|wzial[ea]m|wzielam|nalozyl[ae]m|bede jadl[a]?|moj[ae]?(?: jest| to)?)(?: z tego| sobie| tylko)*|dla mnie|ja(?: tylko)?)',
+  MOJE=[[new RegExp(`${B}${JEM} (?:${L}|(pol|poltorej)|(swoja|swoje|normalna|zwykla))? ?porcj[aeią]+${K}`),m=>m[2]?ile(m[2]):m[3]?m[3]==='pol'?.5:1.5:1],
+  [new RegExp(`${B}${JEM} (?:tylko )?(jedna|dwie)(?= *(?:$|[,.;]))`),m=>ile(m[2])],
+  [new RegExp(`${B}${JEM} (?:(polowe|polowa|pol(?= (?:tego|z tego|garnka|blachy|patelni)))|(cwiartk[ea]|cwierc|jedna czwart[ae])|(jedna trzeci[ae]|trzecia czesc)|(jedna piat[ae])|(jedna szost[ae]))(?: (?:z tego|tego|calosci|garnka|blachy|patelni))?${K}`),m=>({cz:m[2]?2:m[3]?4:m[4]?3:m[5]?5:6})]];
+const GOT=new RegExp(`${B}(?:(?:dzis |dzisiaj |teraz |wlasnie |ja |sobie )*(?:u?gotuj[ea](?:my)?|(?:u)?gotowal[ae]m|robi[ea](?: sobie)?|robimy|zrobil[ae]m|s?maz[ea](?:my)?|smazymy|usmazyl[ae]m|piek[ea]|pieczemy|upiekl[ae]m|dus[zi][ea]|przygotowuj[ea](?:my)?|przygotowal[ae]m|wrzuc(?:am|ilem|ilam)|dorzuc(?:am|ilem|ilam)|dolewam|dosypuj[ea]|kroj[ea]|wbijam|siekam|obieram)(?: (?:sobie|teraz|dzis|dzisiaj|do tego|jeszcze|z tego|to))*(?: (?:do garnka|na patelnie|do miski|do piekarnika|do zupy|do sosu))?|do garnka(?: (?:idzie|ida|leci|leca))?|na patelnie(?: (?:idzie|ida|leci|leca))|do tego(?: (?:idzie|ida|leci|leca))?|(?:idzie|ida|leci|leca) (?:do tego|do garnka|na patelnie)) *[:–-]?${K}`,'g');
+/* „Robię kanapki, osiem kromek chleba, szynka 200 g”: pierwsze słowo to nazwa tego, co powstaje, a nie jeszcze jedna rzecz, gdy po nim są co najmniej dwa składniki z ilością. */
+const DANIE=/^(kanapk|burger|hamburger|zup|rosol|zurek|barszcz|bigos|leczo|gulasz|spaghetti|makaron z|lasagn|pizz|zapiekank|risotto|curry|chili|salatk|surowk|omlet|jajecznic|nalesnik|placki|placek|racuch|pancake|pierog|kopytka|golabk|kotlet|klops|pulpet|kurczak w|kurczak z|kurczak curry|gofry|ciasto|szarlotk|sernik|babk|piernik|chleb|sos|krokiet|tortill|wrap|burrito|quesadill|tacos|fasolk|potrawk|owsiank)/;
+const CYF=/\d|(^|[^a-z])(jed[ne]|dw[aoiu]|trz[ye]|czter|piec|szes[cz]|siedem|osiem|dziewi|dziesi|dwana|pol |pol$|poltor|kil[oa]|litr|gars|lyz|szklan|pusz|worecz)/,ZJE=/(^|[^a-z])(?:(?:ja|a|z tego|sam|sama) )*(?:zjadl[ae]m|zjem|nalozyl[ae]m|wzial[ea]m|wzielam|biore)(?: (?:z tego|sobie|tylko|sam|sama))*(?![a-z])/;
+const pop=s=>s.replace(/\s{2,}/g,' ').replace(/\s+([,.;:])/g,'$1').replace(/([,;:.])(?:\s*[,;:.])+/g,'$1').replace(/^[\s,.;:–-]+|[\s,;:–-]+$/g,'').replace(/^(?:i|a|oraz|to|no)\s+/i,'').replace(/[\s,]+(?:i|a|oraz|to|z tego|no)$/i,'').trim();
+export function garnek(tekst){
+  let src=String(tekst??'').normalize('NFC');if(nz(src).length!==src.length)src=nz(src);
+  let na=null,moje=null,got=0;const zdejmij=(m,od=m[1].length)=>{const a=m.index+od;src=src.slice(0,a)+' , '+src.slice(m.index+m[0].length)};
+  for(const[re,f]of MOJE){const m=re.exec(nz(src));if(m){moje=f(m);zdejmij(m);break}}
+  for(const[re,f]of NA){const m=re.exec(nz(src));if(m){na=f(m);zdejmij(m);break}}
+  if(moje&&moje.cz){na=moje.cz;moje=1}
+  if(moje===null){const m=ZJE.exec(nz(src)),r=m&&src.slice(m.index+m[0].length);if(m&&nz(src).slice(0,m.index).search(GOT)>=0){ // „wrzucam sześć udek i kilo ziemniaków, zjem dwa udka”: wiadomo wprost, co jest moje
+    if(/^\s*(wszystko|calosc|sam|sama)(?![a-z])/.test(nz(r))){src=src.slice(0,m.index);na=1}else if(/[a-z]{3}/.test(nz(r))&&!/^\s*(troche|kawalek)\W*$/.test(nz(r)))return{na:1,moje:1,got:1,wie:true,txt:pop(r)}}}
+  {const N=nz(src),m=[...N.matchAll(GOT)].pop();if(m&&CYF.test(N.slice(0,m.index))){const r=N.slice(m.index+m[0].length).trim();if(!CYF.test(r)&&!/[,;]/.test(r)&&DANIE.test(r))src=src.slice(0,m.index+m[0].length)}} // „trzy jajka, dwa plastry boczku, robię jajecznicę”: na końcu nazwa dania, a nie następna rzecz
+  const G=[...nz(src).matchAll(GOT)].reverse();for(const m of G){got=1;const a=m.index+m[1].length;src=src.slice(0,a)+', '+src.slice(m.index+m[0].length)}
+  if(got||na!==null)src=src.replace(/(^|[\s,])(?:ca[łl]y |du[żz]y |wielki )?(?:gar|garnek|garnka|gara)(?=[\s,.]|$)/gi,'$1');
+  if(na===null&&!got&&moje===null)return null;
+  if(na===null&&moje!==null&&!got)return null; // „zjadłem jedną porcję lodów”: zwykły wpis
+  src=pop(src);if(got)src=src.replace(/^(?:shake|szejk|koktajl)[’'a-z]*\s*[,:]\s*/i,''); // „robię szejka, banan, mleko, miarka odżywki”
+  return{na:na||0,moje:moje||1,got,wie:na!==null,txt:src}}
+
+/* Samo „dwa filety” w polskiej kuchni to pierś z kurczaka; „filet z dorsza”, „filet rybny” i „filet śledziowy” zostają sobą. */
+const DALEJ='(?=\\s*(?:$|[,.;+\\d])|\\s+(?:i|oraz|plus|na|dla|do|dwa|dwie|trzy|cztery|pięć|sześć|osiem|pół|kilo|kilogram)(?:\\s|$))',FILET=new RegExp('(^|\\s)(filet(?:y|ów|a|em|ami|ka|ki|ków)?)'+DALEJ,'giu');
+// słowa, które przy gotowaniu wpadają same i nie są jedzeniem
+const WTRACE=/(^|[\s,.])(?:kurw[aeyoę]+|kurde|kurczę|cholera|jeba[nć]\S*|w chuj|wiesz|no wiesz|nie wiem|tam|yyy+|eee+|hmm+)(?=$|[\s,.])/giu;
+// „cztery burgery, cztery bułki”: skoro bułki są osobno, burger to sam kotlet
+const kotlet=t=>/bu[łl](?:k|ek)/i.test(t)?t.replace(/(dwa|trzy|cztery|pięć|sześć|osiem|\d+) (?:ham)?burger(?:y|ów)(?=$|[\s,.])/gi,'$1 kotlety wołowe'):t;
+export const potoczne=t=>kotlet(String(t??'')).replace(WTRACE,'$1').replace(FILET,'$1piersi z kurczaka').replace(/(^|\s)(dwie|trzy|cztery|\d) (pietruszk[ai])(?=$|[\s,.])/giu,'$1$2 korzeń pietruszki');
+
+/* W garnku waży się przed gotowaniem: „pół kilo makaronu” to suchy makaron, a „kilogram piersi” surowa. Zamienia tylko to, co podano na wagę. */
+const RODZ=[[/^makaron pelno.*ugot/,'makaron pelnoziarnisty suchy'],[/^makaron ugot/,'makaron suchy'],[/^ryz brazowy ugot/,'ryz brazowy suchy'],[/^ryz bialy ugot/,'ryz bialy suchy'],[/^kasza gryczana ugot/,'kasza gryczana sucha'],[/^kasza jaglana ugot/,'kasza jaglana sucha'],[/^bulgur ugot/,'bulgur suchy'],[/^kuskus ugot/,'kuskus suchy'],[/^kasza jeczmienna \(peczak\) ugot/,'kasza jeczmienna (peczak) sucha'],[/^komosa ryzowa \(quinoa\) ugot/,'komosa ryzowa (quinoa) sucha'],[/^soczewica ugot/,'soczewica sucha'],[/^piers z kurczaka pieczona/,'piers z kurczaka surowa']],
+  WAGA=/(^|[^a-z])(\d+ ?(g|gr|kg|dag|dkg)|gram\w*|kil[oa]\w*|dek[ao]\w*|dekagram\w*|opakowan\w+|paczk\w+|szklan\w+|worecz\w+)(?![a-z])/;
+export function surowe(x,baza){if(x.brak||!WAGA.test(nz(x.txt)))return x;const r=RODZ.find(r=>r[0].test(nz(x.name))),f=r&&baza.find(f=>nz(f.name)===r[1]);return f?{...x,name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c,sure:true,inne:[]}:x}
+
+// z: z ilu porcji liczono dotąd (po poprawce palcem zostaje proporcja), k: moja część całości
+export function podziel(L,na,moje=1,z=1){const k=moje/(na||1);return L.map(x=>{if(x.brak||x.kc||!x.il||k===z)return x;const g=(x.g0??x.g/z)*k;return{...x,g0:x.g0??x.g/z,g:g<10?Math.round(g*10)/10:Math.round(g),n:1}})}
+
+export const bezNazwy=L=>L.length>2&&!L[0].brak&&!L[0].il&&!L[0].kc&&DANIE.test(nz(L[0].name))&&L.slice(1).filter(x=>x.il).length>1?L.slice(1):L;
+
+/* ---------- notatki ze skrótu „Szlif” ----------
+   Każde uruchomienie skrótu dopisuje „RRRR-MM-DD GG:MM to, co ktoś powiedział”. Pole tekstowe i schowek potrafią zgubić końce wierszy, więc dzieli się po datach, a nie po wierszach.
+   Notatki z tego samego dnia i posiłku, między którymi minęło mniej niż 45 minut, to jedno gotowanie: „na cztery osoby” albo „nie, trzy jajka” z drugiej dotyczy też pierwszej. */
+const NOT=/(\d{4})-(\d{2})-(\d{2})[ T]+(\d{1,2})[:.](\d{2})(?::\d{2})?[ \t]*[:|–-]?/g;
+export const saNotatki=t=>new RegExp(NOT.source).test(String(t??''));
+// pomin(txt): prawda dla notatki, która nie jest o jedzeniu (np. o treningu); taka wraca osobno, z t: 1, i nie łączy się z sąsiednimi
+export function notatki(tekst,od='',dzis='',pomin=()=>false){
+  const t=String(tekst??''),M=[...t.matchAll(NOT)],S=[],O=[];
+  M.forEach((m,i)=>{const h=+m[4],mi=+m[5],k=`${m[1]}-${m[2]}-${m[3]}`,ts=`${k} ${String(h).padStart(2,'0')}:${m[5]}`,txt=t.slice(m.index+m[0].length,M[i+1]?.index??t.length).replace(/\s+/g,' ').trim().replace(/[\s.;,]+$/,'');
+    if(!txt||h>23||mi>59||+m[2]<1||+m[2]>12||+m[3]<1||+m[3]>31||ts<=od||dzis&&k>dzis)return;S.push({k,ts,min:h*60+mi,m:h<4?3:h<11?0:h<17?1:2,txt})});
+  S.sort((a,b)=>a.ts<b.ts?-1:a.ts>b.ts?1:0);
+  for(const s of S){if(pomin(s.txt)){O.push({...s,do:s.min,t:1});continue}const p=O.filter(x=>!x.t).pop();if(p&&p.txt.split(', ').includes(s.txt)&&p.ts===s.ts)continue;if(p&&p.k===s.k&&s.min-p.do<45){p.txt+=', '+s.txt;p.do=s.min;p.ts=s.ts}else O.push({...s,do:s.min})}
+  return O}

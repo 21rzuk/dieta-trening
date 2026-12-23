@@ -103,7 +103,7 @@ const LATKI = {
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
     // bez paragonu, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from", "import {kid,kupLista,kupione} from"],
-    [/import \{indeks,posilek,zdanie\}[^\n]*\n/, ''],
+    [/import \{indeks,posilek,stem,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\n"],
     [/import \{SEK,bialko[^\n]*\n/, ''],
     // stół zna polskie święta i polskie potrawy
     [/import \{STOLY,[^\n]*\n/, ''],

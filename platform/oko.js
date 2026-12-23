@@ -2,7 +2,7 @@
    Model TinyCLIP (Microsoft, MIT) działa przez ten sam onnxruntime-web i ten sam wątek co czytnik paragonów (paragon-watek.js).
    Pliki (27 MB i 15 MB silnika, jeśli nie ma go już z paragonów) pobierają się przy pierwszym zdjęciu, potem działa bez internetu.
    wektor(plik, postep) → 512 liczb dla core/oko.js; opisy() → {W, nazwy}. */
-import {DANIA} from '../core/oko-dania.js?v=1.44.0';
+import {DANIA} from '../core/oko-dania.js?v=1.45.0';
 const PV='m1',OV='o1',V=n=>new URL('../vendor/'+n,import.meta.url).href,url=n=>V('paragon/'+n)+'?v='+PV; // PV takie jak w paragon-zdjecie.js; zmień OV po podmianie plików w vendor/oko
 const PLIKI={ort:url('ort.wasm.min.mjs'),mjs:url('ort-wasm-simd-threaded.mjs'),wasm:[url('ort-wasm-simd-threaded.wasm'),14848852],modele:{oko:[V('oko/oko.onnx')+'?v='+OV,26906112]}};
 const S=224,SR=[.48145466,.4578275,.40821073],OD=[.26862954,.26130258,.27577711];
@@ -13,7 +13,7 @@ const pytaj=(o,q,dane)=>new Promise((tak,nie)=>{const id=++nr;o.cz.set(id,{tak,n
 export const opisy=()=>op??=fetch(V('oko/dania.bin')+'?v='+OV).then(r=>{if(!r.ok)throw new Error('dania '+r.status);return r.arrayBuffer()}).then(b=>({W:new Int8Array(b),nazwy:DANIA})).catch(e=>{op=null;throw e});
 export function przygotuj(maks=16384){
   clearTimeout(cisza);if(wt)return wt.gotowy;
-  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.44.0',import.meta.url),{type:'module'}),cz:new Map};
+  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.45.0',import.meta.url),{type:'module'}),cz:new Map};
   o.w.onmessage=({data:d})=>{if(d.ile!=null)return slucha&&slucha(d.ile/1048576,d.z/1048576);const c=o.cz.get(d.id);o.cz.delete(d.id);if(c)d.ok?c.tak(d):c.nie(new Error(d.blad))};
   o.w.onerror=e=>{if(wt===o)zamknij(new Error(e.message||'wątek'))};
   o.gotowy=Promise.all([opisy(),pytaj(o,{typ:'start',pliki:PLIKI,maks})]).then(()=>o).catch(e=>{if(wt===o)zamknij(e);throw e});

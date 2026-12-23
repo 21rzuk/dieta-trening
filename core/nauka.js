@@ -7,9 +7,9 @@
    b) dwa razy bierzesz więcej, niż wypadało z celu, i trafiasz w rzadszą siatkę (60 zamiast 57,5): ta rzadsza siatka,
    c) trzy razy zostajesz przy ciężarze mimo kompletu powtórzeń, bo następnego nie ma na stosie: następny większy krok.
    Wartości trafiają tam, gdzie zawsze (settings.rx i settings.stp), a settings.nau[ćwiczenie] pamięta, od kiedy liczyć na nowo ({t}) i czego nie ruszać ({x:1}, po Cofnij). */
-import {num,nz,same} from './util.js?v=1.44.0';
-import {S,wsorted} from './state.js?v=1.44.0';
-import {MAIN,exReps,range,restDef,restFor,stepDef,stepFor,work} from './trening.js?v=1.44.0';
+import {num,nz,same} from './util.js?v=1.45.0';
+import {S,wsorted} from './state.js?v=1.45.0';
+import {MAIN,exReps,range,restDef,restFor,stepDef,stepFor,work} from './trening.js?v=1.45.0';
 export const KROKI=[5,2.5,2,1.25,1];
 const ILE=3,med=L=>{const s=[...L].sort((a,b)=>a-b),i=s.length>>1;return s.length%2?s[i]:(s[i-1]+s[i])/2};
 const stan=(n,co)=>((S.settings.nau||{})[nz(n)]||{})[co]||{};

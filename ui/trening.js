@@ -1,13 +1,13 @@
 /* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
-import {S,wsorted} from '../core/state.js?v=1.44.0';
-import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.44.0';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.44.0';
-import {label,setTxt} from '../core/plyty.js?v=1.44.0';
-import {albumOf,count} from './albumy.js?v=1.44.0';
-import {pas} from './pas.js?v=1.44.0';
-import {klocek} from './klocki.js?v=1.44.0';
+import {S,wsorted} from '../core/state.js?v=1.45.0';
+import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.45.0';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.45.0';
+import {label,setTxt} from '../core/plyty.js?v=1.45.0';
+import {albumOf,count} from './albumy.js?v=1.45.0';
+import {pas} from './pas.js?v=1.45.0';
+import {klocek} from './klocki.js?v=1.45.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));

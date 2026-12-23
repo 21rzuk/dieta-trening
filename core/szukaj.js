@@ -3,9 +3,9 @@
    moje: kupione, ulubione, własne i ostatnio jedzone, już w swojej kolejności. BASE: lista podstawowa. L: duża baza (n = nazwa bez ogonków z polskimi słowami).
    Słowo pasuje dosłownie (kawałek nazwy) albo odmienione: „mleka”, „kanapkę z szynką”. Najpierw to, czym produkt JEST (słowo na początku nazwy),
    potem to, co ma w środku: „ser” to ser żółty, nie serek i nie bułka z serem. */
-import {nz} from './util.js?v=1.44.0';
-import {typoAlts,vocab} from './foods.js?v=1.44.0';
-import {stem,zdrob} from './zdanie.js?v=1.44.0';
+import {nz} from './util.js?v=1.45.0';
+import {typoAlts,vocab} from './foods.js?v=1.45.0';
+import {stem,zdrob} from './zdanie.js?v=1.45.0';
 
 const MALE=/^(z|ze|w|we|na|do|i)$/,klucz=q=>q.split(/\s+/).filter(w=>w&&!MALE.test(w)).map(stem).join(' ');
 /* Jak się mówi, a jak jest w bazie. Całe zapytanie po rdzeniach słów, więc odmiana nie szkodzi. Po prawej początek nazwy, która ma być pierwsza. */

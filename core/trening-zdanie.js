@@ -4,9 +4,9 @@
    Zasada: niczego nie dopowiadać. Czego zdanie nie mówi, to null, a serii jest tyle, ile z niego wynika. plan: „jak w planie”, ost: „jak ostatnio”, brak: „bez wiosła”,
    zm: poprawka do planu („jak w planie, tylko ostatnia 6”; i=-1 to ostatnia seria). Czego czytnik nie rozumie, trafia do pom i widać to na liście.
    Kolejność: słowa i liczby (tokeny), zwroty (jak w planie, ostatnia, nie), nazwy, na końcu liczby każdego ćwiczenia (serie). */
-import {nz} from './util.js?v=1.44.0';
-import {ktore} from './plan-zdanie.js?v=1.44.0';
-import {CW} from './cwiczenia.js?v=1.44.0';
+import {nz} from './util.js?v=1.45.0';
+import {ktore} from './plan-zdanie.js?v=1.45.0';
+import {CW} from './cwiczenia.js?v=1.45.0';
 
 /* ---------- liczby słowami ---------- */
 const JED={jeden:1,jedna:1,jedno:1,jedne:1,jednej:1,dwa:2,dwie:2,dwoch:2,trzy:3,trzech:3,cztery:4,czterech:4,piec:5,pieciu:5,szesc:6,szesciu:6,siedem:7,siedmiu:7,osiem:8,osmiu:8,dziewiec:9,dziewieciu:9},

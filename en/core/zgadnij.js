@@ -6,8 +6,8 @@
    Pomiar na produktach ze sklepów, każdy udaje nieznany (tools/zgadnij-pomiar.mjs): z samej nazwy połowa trafia w kalorie co do 10%, a gdy w bazie nie ma nic
    o prawie tej samej nazwie, co do 19%. Z nazwą i kaloriami połowa trafia w białko co do 1–1,5 g na 100 g.
    Bez DOM. Test: tests/zgadnij.js. */
-import {nz,r,r1} from './util.js?v=1.44.0';
-import {regula} from './miary.js?v=1.44.0';
+import {nz,r,r1} from './util.js?v=1.45.0';
+import {regula} from './miary.js?v=1.45.0';
 
 const STOP=new Set('with and the for from new homemade home made mom style flavor flavored fresh piece serving'.split(' '));
 const rdz=w=>w.length>6?w.slice(0,w.length>8?6:5):w.length>4?w.slice(0,w.length-1):w; // bez końcówki: „pomidorowa” i „pomidorowy” to jedno słowo

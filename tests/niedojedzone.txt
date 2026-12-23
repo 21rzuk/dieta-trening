@@ -74,3 +74,25 @@ zrobiłam lasagne, połowa dla męża, połowa dla mnie|lasagne=175
 ryba z ziemniakami, zostawiłem ziemniaki i pół ryby|dorsz=75;-ziemniaki
 schabowy z ziemniakami, zjadłem mięso, ziemniaki zostawiłem|kotlet=150;-ziemniaki
 owsianka z bananem i kawa, nie dojadłam|owsianka=225;kawa=250
+# bez przecinków, bo dyktowanie po polsku zwykle ich nie stawia; z 70 nowych takich zdań za pierwszym razem dobrze było 48
+schabowy z ziemniakami i surówką zostawiłem połowę|kotlet=75;ziemniaki=125;surowka=75
+schabowy z ziemniakami i surówką zostawiłem połowę ziemniaków|kotlet=150;ziemniaki=125;surowka=150
+owsianka nie dojadłam kawa z mlekiem|owsianka=225;kawa=250
+zupa pomidorowa zostawiłem trochę|zupa pomidorowa=320
+makaron z sosem nie dałem rady zjeść wszystkiego|makaron=263
+dwa piwa drugiego nie dopiłem|piwo=875
+dwie bułki z serem jednej nie dojadłem|bulka=105;ser=53
+schabowy ziemniaków tylko połowę zjadłem|kotlet=150;ziemniaki=125
+burger i frytki frytek zostawiłem połowę|burger=300;frytki=75
+burger z frytkami frytki zjadła mi córka|burger=300;-frytki
+kasza z gulaszem i ogórek nie dałem rady skończyć|kasza=113;gulasz=225;ogorek=113
+kurczak z ryżem ryż zjadłem cały a kurczaka połowę|piers=75;ryz=200
+gulasz z kaszą kaszy zostawiłem połowę a gulasz zjadłem cały|gulasz=300;kasza=75
+ryba z frytkami i surówką ryby nie dokończyłem bo była sucha|dorsz=113;frytki=150;surowka=150
+kebab nie zjadłem do końca zostało trochę mięsa|kebab=285
+pizza zostały dwa kawałki|pizza=360
+pizza, dwa kawałki zostawiłem|pizza=360
+dwie kiełbaski z chlebem jedną oddałem psu|kielbasa=120;chleb=35
+makaron carbonara zostawiłem jakieś jedną trzecią|makaron carbonara=233
+fasolka po bretońsku zostawiłem może ze trzy łyżki|fasolka=270
+omlet pół omleta zostawiłem|omlet=60

@@ -630,9 +630,9 @@ function addedBox(){const L=adl.map(itm).filter(Boolean);return L.length?`<p cla
 const calo=(f,x)=>{try{return f()}catch(e){zd=null;setTimeout(()=>{throw e});return x}};
 const zSieci2=w=>DB?nazwySieci(w,DB.F||(DB.F=DB.L.filter(f=>f.firma)),typG):w; // „big mac i frytki”: rzeczy z sieci są tylko w dużej liście
 /* „nie, trzy jajka” po zapisie: jeden przycisk zmienia to, co już stoi na liście */
-let popW=null;
-const popZ=raw=>{popW=raw.length<6||swapItem||parItem?null:poprawkaZ(raw,day(cur).items,t=>{KA=KA||kandZ();return zdP(t)});if(!popW)return'';const{stara:a,na:b}=popW,il=x=>x.g?`${gf(x.g)}\u00a0g`:`${r(x.kcal)}\u00a0kcal`;
-  return`<div class="card"><div class="row"><div>${esc(b&&b.name!==a.name?`${short(a.name)} → ${short(b.name)}`:short(a.name))}<small>${b?`było ${il(a)}, będzie ${il(b)}`:`${il(a)} · ${r(a.kcal)} kcal`}</small></div>${b?`<b class="kc">${r(b.kcal)}</b>`:''}</div></div><div class="zds"><button class="btn wide" data-a="popZap">${b?'Popraw wpis':'Usuń wpis'}</button></div>`};
+let popW=null,popNie='';
+const popZ=raw=>{popW=raw===popNie||raw.length<6||swapItem||parItem?null:poprawkaZ(raw,day(cur).items,t=>{KA=KA||kandZ();return zdP(t)});if(!popW)return'';const{stara:a,na:b}=popW,il=x=>x.g?`${gf(x.g)}\u00a0g`:`${r(x.kcal)}\u00a0kcal`;
+  return`<div class="card"><div class="row"><div>${esc(b&&b.name!==a.name?`${short(a.name)} → ${short(b.name)}`:short(a.name))}<small>${b?`było ${il(a)}, będzie ${il(b)}`:`${il(a)} · ${r(a.kcal)} kcal`}</small></div>${b?`<b class="kc">${r(b.kcal)}</b>`:''}</div></div><div class="zds"><button class="btn wide" data-a="popZap">${b?'Popraw wpis':'Usuń wpis'}</button><button class="btn sec2 wide" style="margin-top:8px" data-a="popNowe">To coś nowego</button></div>`};
 const zdP=s=>{const m=mowa(s);return powtorki(zMenu(m,t=>zdanie(t,KA),BASE),m)}; // pizza czytana z menu to jedna pizza z dodatkami
 const jedz=s=>{if(s.trim().length<6||/(^|[^a-z])(seri[aei]|powt|nogi|trening|cwicz|silown)/.test(nz(s)))return false;KA=KA||kandZ();const L=zdP(s),n=L.filter(x=>!x.brak&&x.sure).length;return n>1||n===1&&L.length===1}; // powiedziane przy treningu, a to jedzenie; „trzy serie” w połowie zdania to nie trzy sery
 /* „to samo co wczoraj”, „jak wczoraj i banan”, „jak wczoraj, tylko bez chleba”, „cały dzień jak przedwczoraj”: pozycje tego posiłku z tamtego dnia, a reszta zdania dalej jak zwykle */
@@ -1211,6 +1211,7 @@ const A={
   zdAlt(d){const x=zd[+d.j],a=x&&x.alt[+d.i];if(!a)return;const{name,g,n,kcal,p,f,c}=x;Object.assign(x,{byl:[{name,g,n,kcal,p,f,c},...(x.byl||[]).filter(b=>b.name!==a.name)],name:a.name,g:zd.gar&&x.il?x.g:a.g||x.g,n:a.g?a.n||n:n,kcal:a.kcal,p:a.p,f:a.f,c:a.c,sure:true,inn:0});zdRys()},
   zdIn(d){const x=zd[+d.j];if(!x)return;x.inn=x.sure&&x.inn?0:1;if(x.inn)x.alt=zdInne(x);if(x.inn&&!x.alt.length){x.inn=0;return toast('Nie znam nic podobnego. Usuń i powiedz inaczej')}zdRys()}, // stuknięta nazwa: czym zamienić, jak na liście dnia
   zdKc(d){const x=zd[+d.j],m=x.meal??addMeal,k=samoK(x.txt+' '+d.v+' kcal',m);if(!k)return;zd[+d.j]={...k,meal:m,k:x.k,g:100,sure:true};zdRys()}, // nieznana rzecz w zdaniu: jedno stuknięcie w kalorie zamiast osobnego szukania
+  popNowe(){popNie=kalorie($('#q').value.trim());flist()},
   popZap(){if(!popW)return;const{ids,na,stara}=popW,d=day(cur,1),byly=d.items,i=byly.findIndex(x=>ids.includes(x.id));popW=null;if(i<0)return flist(); // „Cofnij” oddaje starą listę
     const L=byly.filter(x=>!ids.includes(x.id));if(na)L.splice(byly.slice(0,i).filter(x=>!ids.includes(x.id)).length,0,{id:uid(),...na});d.items=L;put('days',d.id);close();render();
     toast((na?'Poprawiono: ':'Usunięto: ')+short(na?na.name:stara.name),()=>{day(cur,1).items=byly;put('days',cur);render()})},

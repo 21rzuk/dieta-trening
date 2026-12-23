@@ -16,7 +16,7 @@ const die = m => { console.error(m); process.exit(1); };
 
 // Paragon, posiłek i plan jednym zdaniem, „Z lodówki”, lista zakupów i stół znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych, i czytnik zdjęć, bo etykiety czyta w każdym języku (core/etykieta.js).
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/czesc.js', 'core/tluszcz.js', 'core/czastka.js', 'core/napoje.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js', 'core/poprawka.js', 'core/mowa.js', 'core/sklad.js', 'core/trening-zdanie.js', 'ui/zdanie-trening.js'];
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/czesc.js', 'core/tluszcz.js', 'core/czastka.js', 'core/notka.js', 'core/napoje.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js', 'core/poprawka.js', 'core/mowa.js', 'core/sklad.js', 'core/trening-zdanie.js', 'ui/zdanie-trening.js'];
 
 // Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
 // i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
@@ -110,7 +110,7 @@ const LATKI = {
     // gotowanie głosem i skrót na iPhone'a znają tylko polskie słowa
     [/import \{bezNazwy,garnek[^\n]*\n/, ''],
     [/import \{oczysc[^\n]*\n/, ''],
-    [/import \{dopisz,naStale\}[^\n]*\nimport \{czastki,naPotem\}[^\n]*\nimport \{dodaj as doKawy[^\n]*\n/, ''], [/\/\/ tłuszcz dopisany[^\n]*\nconst uczN=[^\n]*\nconst uczT=[^\n]*\n/, ''],
+    [/import \{dopisz,naStale\}[^\n]*\nimport \{czastki,naPotem\}[^\n]*\nimport \{dodaj as doKawy[^\n]*\nimport \{bezGadki[^\n]*\n/, ''], [/\/\/ tłuszcz dopisany[^\n]*\nconst uczN=[^\n]*\nconst uczT=[^\n]*\n/, ''],
     [/  kuchnia\(\)\{const on=[\s\S]*?(?=  dieta\(\)\{const g)/, ''],
     ["${SKROT?`<button class=\"row\" data-a=\"settings\" data-s=\"kuchnia\"><div>Mów bez otwierania<small>Skrót na iPhone’a</small></div>${IC.go}</button>`:''}", ''],
     [/const SKROT=[^\n]*\n/, ''],

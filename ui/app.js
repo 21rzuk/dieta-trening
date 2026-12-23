@@ -205,7 +205,7 @@ function vDieta(){
   h+=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());
   MEALS.forEach((m,mi)=>{const it=d.items.filter(i=>i.meal===mi);if(!it.length)return; // pusty posiłek nie zajmuje miejsca: czeka na pulpicie
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${r(tot(it).kcal)} kcal</span><button class="ib shp" data-a="add" data-m="${mi}" aria-label="Dopisz: ${m}">${IC.plus}</button></div><div class="card">`+grpd(it).map(g=>przes(esc(g[0].id),rowItem(g))).join('')+`</div>${poprawki(cur,mi)}</div>`});
-  return`<div class="dz${d.items.length?'':' pusty'}">${h}${dietaP()}</div>`;
+  return`<div class="dz${d.items.length?'':' pusty'}">${h}${zakLink()}${dietaP()}</div>`;
 }
 const kopiaT=()=>{const n=Object.values(S.days).filter(d=>d.items.length).length+Object.values(S.workouts).length;return!(n<5||Date.now()-(S.backupAt||0)<7*864e5||Date.now()<(S.nagAt||0))};
 function nag(){
@@ -365,7 +365,7 @@ function revCard(v){if(!v)return'';
 const wykW=()=>line(yr(wagi().slice(-60).map(k=>({x:dshort(k),y:S.days[k].weight,k}))),v=>d1(v));
 const wagaZm=()=>{const L=wagi(),w=lastW(),o=L.length>1?r1(w)-r1(S.days[L.slice(-60)[0]].weight):0;return w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''};
 const kalS=()=>sheet('Kalendarz',revCard(revNow())+regular()+ // pod datą na górze Diety; dni otwierają się stuknięciem
-  `<div class="btns"><label class="btn sec2 inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label><button class="btn sec2" data-a="wagaA">${lastW()?'Waga '+wagaZm():'Zapisz wagę'}</button></div><button class="btn sec2 wide" data-a="zak">Lista zakupów</button>`,'',null,'kal');
+  `<div class="btns"><label class="btn sec2 inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label><button class="btn sec2" data-a="wagaA">${lastW()?'Waga '+wagaZm():'Zapisz wagę'}</button></div>`,'',null,'kal');
 function render(){
   whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():vTrening();
   $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');
@@ -497,6 +497,7 @@ const PR=()=>S.settings.promo&&PROMO&&PROMO.items||[];
 const zkWid=()=>pozycjeL().filter(x=>x.t||x.ok||iloscL(x)>0),zkTrwa=()=>{const g=glowa();if(!g||shift(g.d,Math.max(g.dni,7))<today())return false;const L=zkWid();return L.length>0&&L.some(x=>!x.ok)};
 let zkN=null; // propozycja nowej listy: liczona raz na dzień i po zmianie wpisów
 function zkNowa(){const k=today()+S.savedAt;if(!zkN||zkN.key!==k)zkN={key:k,...lista()};return zkN}
+const zakLink=()=>cur===today()&&(dodatek(nastepnyPosilek(cur)<0)||{}).k!=='zak'&&(zkWid().length||zkNowa().L.length)?'<button class="zkl" data-a="zak">Lista zakupów</button>':''; // na końcu dnia, bo tam jej szukają; gdy stoi na pulpicie albo nie ma z czego jej ułożyć, znika
 function zakCard(){if(cur!==today()||zkTrwa())return false;const g=glowa();if(g&&zkWid().length&&shift(g.d,g.dni-1)>today())return false;
   const L=zkNowa().L.filter(x=>ile(x,7)>0).sort((a,b)=>b.cz-a.cz);return L.length>=4}
 const krotko=n=>short(n).replace(/ (surow[aey]|naturaln[aey]|such[aey]|biał[aey] such[aey])$/,'');

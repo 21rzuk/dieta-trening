@@ -117,7 +117,7 @@ const LATKI = {
     [/const zkX=[^\n]*\n/, ''],
     [/  zk:\{[\s\S]*?(?=  min:\{u:'min')/, ''],
     ["if(d.k==='zak'){dkS='zak';return A.zak()}", ''],
-    ['<button class="btn sec2 wide" data-a="zak">Lista zakupów</button>', ''],
+    ['${zakLink()}', ''],
     [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],

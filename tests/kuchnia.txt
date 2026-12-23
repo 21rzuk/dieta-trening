@@ -52,3 +52,10 @@ upiekłem kurczaka, zjadłem udko => 1/1 | ^udko 130 170
 ugotowałem kilogram ziemniaków, zjadłem trzy => 1/1 | ^ziemn 280 320
 zrobiłam sałatkę grecką, zjadłam połowę => 0/1 | ^salatka grecka 170 180
 dwa jajka i boczek na czterech kromkach, na dwie osoby => 2/1 | ^jajk 45 60; ^boczek 25 35; ^chleb 65 75
+# część całości i waga z garnka (23 gru, pomiar 1.44.0)
+robię sernik kilogram twarogu pięć jajek szklanka cukru zjadłem jedną ósmą => 8/1 | ^twarog 125 125; ^jajk 30 35; ^cukier 24 30
+piekę szarlotkę, kilogram jabłek, pół kilo mąki, kostka masła, zjadłam jedną dziesiątą => 10/1 | ^jabl 100 100; ^maka 50 50; ^maslo 20 20
+gotuję pół kilo makaronu, pół kilo mięsa mielonego, zjadłem dwie trzecie => 3/2 | ^makaron.*such 333 334; mielon 333 334
+robię leczo kilo papryki pół kilo kiełbasy trzy cebule całość wyszła półtora kilo zjadłem 500 gramów => 3/1 | ^papryk 333 334; ^kielb 166 167; ^cebul 60 120
+gotuję gulasz, kilogram łopatki, dwie cebule, wyszło kilogram dwieście, nałożyłem trzysta gram => 4/1 | ^lopat 250 250; ^cebul 30 60
+garnek waży dwa kilo, zjadłem 400 g, a w środku kilogram ziemniaków i 500 g wołowiny => 5/1 | ^ziemn 200 200; wolow 100 100

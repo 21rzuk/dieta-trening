@@ -227,3 +227,16 @@ burger z wołowiny, awokado|burger domowy=300;awokado=100
 bułka z serem, twaróg|bulka kajzerka=60;ser zolty gouda=30;twarog chudy=125
 bułka z serem twaróg|bulka kajzerka=60;ser zolty gouda=30;twarog chudy=125
 sałatka grecka sałatka owocowa|salatka grecka=350;salatka owocowa=200
+# dodatek podany w gramach nie zabiera dania; danie znika tylko przy tym, co jest w nim główne
+schabowy z 200 g ziemniaków|kotlet schabowy=150;ziemniaki=200
+schabowy z 200 g ziemniaków i 100 g mizerii|kotlet schabowy=150;ziemniaki=200;mizeria=100
+mielony ze 150 g buraczków|kotlet mielony=120;buraczki=150
+pulpety z 150 g ryżu|pulpety w sosie pomidorowym=250;ryz bialy ugotowany=150
+gulasz z 150 g kaszy gryczanej|gulasz wolowy=300;kasza gryczana ugotowana=150
+zupa pomidorowa z 50 g makaronu|zupa pomidorowa=400;makaron suchy=50
+zupa pomidorowa z 100 g kurczaka|zupa pomidorowa=400;piers z kurczaka surowa=100
+rosół z 60 g makaronu|rosol z makaronem=400;makaron suchy=60
+naleśniki z 100 g twarogu i 30 g dżemu|nalesniki=150;twarog chudy=100;dzem=30
+gulasz z 300 g wołowiny i 200 g ziemniaków|wolowina mielona=300;ziemniaki=200
+zupa z 200 g marchewki i 100 g selera|marchew=200;seler=100
+musli z jogurtem i suszonymi śliwkami|musli=50;jogurt naturalny=150;sliwki suszone=30

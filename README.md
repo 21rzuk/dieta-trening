@@ -364,6 +364,7 @@ node tests/przesun.js light
 node tests/zdanie.js
 node tests/zdanie-kcal.js
 node tests/dzien-zdaniem.js
+node tests/przyklady.js light
 node tests/dzien-lista.js
 node tests/zdrobnienia.js
 node tests/bez-przecinkow.js              # zdania bez przecinków, tak jak je stawia dyktowanie: pary rzeczy, całe posiłki i spisane zdania

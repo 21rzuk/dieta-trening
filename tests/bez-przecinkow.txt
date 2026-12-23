@@ -473,3 +473,8 @@ kanapki zapiekane z pomidorami|Chleb pszenny 70 + Pomidor 150
 bułki grahamki|Bułka grahamka 120
 zupa warzywna i dwie kromki chleba|Zupa jarzynowa 350 + Chleb pszenny 70
 kiełbasa 2 chleb 3 kromki|Kiełbasa śląska 240 + Chleb pszenny 105
+masło chleb tostowy 2 kromki|Masło 10 + Chleb tostowy 50
+masło chleb z serem trzy kromki|Masło 10 + Chleb pszenny 105 + Ser żółty gouda 60
+jajko chleb z szynką dwie kromki kawa|Jajko 56 + Chleb pszenny 70 + Szynka 45 + Kawa czarna 250
+jajecznica chleb z masłem dwie kromki pomidor|Jajecznica na maśle 150 + Chleb pszenny 70 + Masło 10 + Pomidor 150
+kawa z mlekiem chleb z dżemem dwie kromki|Kawa z mlekiem 250 + Chleb pszenny 70 + Dżem 20

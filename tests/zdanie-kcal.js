@@ -5,7 +5,7 @@ const fs=require('fs'),path=require('path');let fails=0;const ok=(c,m)=>{console
 globalThis.localStorage={getItem(){return null},setItem(){}};
 (async()=>{
 const R=path.join(__dirname,'..'),V='?v='+(fs.readFileSync(path.join(R,'ui/app.js'),'utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V);
-const{zdanie,posilek,kandydaci,nazwySieci}=await I('zdanie.js'),{BASE,unitsOf,recents}=await I('foods.js'),{szukaj}=await I('szukaj.js'),{typG}=await I('miary.js'),St=await I('state.js'),{nz,shift,today}=await I('util.js'),L=[];
+const{zdanie,posilek,kandydaci,nazwySieci,jednaSzt}=await I('zdanie.js'),{BASE,unitsOf,recents}=await I('foods.js'),{szukaj}=await I('szukaj.js'),{typG}=await I('miary.js'),St=await I('state.js'),{nz,shift,today}=await I('util.js'),L=[];
 for(const l of fs.readFileSync(path.join(R,'produkty.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length<6)continue;
   L.push({code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:'')),...(a[8]?{firma:nz(a[1].slice(a[1].lastIndexOf('('))+' '+a[7]),cala:+a[8]}:{})})}
 const nazwy=[...BASE.map(f=>nz(f.name)),...L.map(f=>f.n)],F=L.filter(f=>f.firma),v=process.argv.includes('-v');
@@ -13,15 +13,15 @@ St.setS({settings:{},days:{},foods:{},favs:{},workouts:{},routines:{},bought:{}}
 function wpis(q,K){const res=nazwySieci(zdanie(q,K),F,typG),p=posilek(q,res),z=nz(q),jest=n=>{const i=n.indexOf(z);return i>=0&&!/[\p{L}\d%]/u.test(n[i+z.length]||'')},it=[];
   if(p&&!(p===1&&nazwy.some(jest))){for(const x of res)if(!x.brak){const n=x.n>1&&x.n%1===0?x.n:1;for(let j=0;j<n;j++)it.push({meal:1,name:x.name,g:x.g/n,kcal:x.kcal*x.g/n/100,p:x.p*x.g/n/100,f:x.f*x.g/n/100,c:x.c*x.g/n/100})}
     return{it,uwaga:res.some(x=>x.brak||!x.sure),op:res.map(x=>x.brak?`[? ${x.txt}]`:`${x.name} ${Math.round(x.g*10)/10} g${x.sure?'':' ?'}`).join(' + ')}}
-  const w=szukaj(q,{moje:recents(1),BASE,L}),f=w.L[0];if(!f)return{it,uwaga:true,op:'nic'};const g=f.n?typG(f):f.g;
+  const w=szukaj(q,{moje:recents(1),BASE,L}),f=w.L[0];if(!f)return{it,uwaga:true,op:'nic'};const g=f.n?typG(f):f.rc&&jednaSzt(q,f,unitsOf(f.name))||f.g;
   return{it:[{meal:1,name:f.name,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}],uwaga:!!w.typo,op:`szukanie: ${f.name} ${g} g`}}
 const lista=()=>kandydaci([...recents(1),...BASE],unitsOf),pusta=lista(),D={};let dz='';
 for(const l of fs.readFileSync(path.join(__dirname,'zdanie-kcal.txt'),'utf8').split('\n')){if(l[0]==='#'){dz=l.slice(2).split(':')[0];continue}if(!l)continue;
   const[z,a,b]=l.split('|'),[h,q]=z.includes('>>')?z.split('>>').map(s=>s.trim()):['',z],y=D[dz]||(D[dz]={n:0,d:0,c:0,u:0});let K=pusta;St.S.days={};
-  if(h){const k=shift(today(),-1),it=[];for(const x of h.split(';'))it.push(...wpis(x.trim(),pusta).it);St.S.days[k]={id:k,items:it};K=lista()}
+  if(h){const H=h.split(';;');H.forEach((dzien,i)=>{const k=shift(today(),i-H.length),it=[];for(const x of dzien.split(';'))it.push(...wpis(x.trim(),pusta).it);St.S.days[k]={id:k,items:it}});K=lista()}
   const w=wpis(q,K),kc=w.it.reduce((s,i)=>s+i.kcal,0),git=kc>=+a&&kc<=+b;y.n++;if(git){y.d++;if(w.uwaga)y.u++}else if(!w.uwaga)y.c++;
   if(!git||v)console.log(`     ${git?'':w.uwaga?'źle, ale pyta: ':'ŹLE PO CICHU: '}${z} → ${Math.round(kc)} (${a}–${b}): ${w.op}`)}
-for(const[k,min,c]of[['zwykłe',112,8],['odłożone',43,2],['po czymś',24,3],['sieci i nazwy z liczbą',11,0]]){const y=D[k];ok(y.d>=min,`${k}: dobre kalorie ${y.d} z ${y.n}, z tego ${y.u} prosi o sprawdzenie`);ok(y.c<=c,`${k}: złe po cichu ${y.c}`)}
+for(const[k,min,c]of[['zwykłe',112,8],['odłożone',43,2],['po czymś',24,3],['sieci i nazwy z liczbą',11,0],['jak ostatnio',25,0],['jak ostatnio, odłożone',12,0]]){const y=D[k];ok(y.d>=min,`${k}: dobre kalorie ${y.d} z ${y.n}, z tego ${y.u} prosi o sprawdzenie`);ok(y.c<=c,`${k}: złe po cichu ${y.c}`)}
 // Co stoi pod „sprawdź, czy o to chodzi”: najpierw to, o co najpewniej chodziło, a nie inne kasze
 St.S.days={};const co=(q,K=pusta)=>nazwySieci(zdanie(q,K),F,typG).filter(x=>!x.brak);
 for(const[q,n,po]of[['ryż 100 g i brokuł','Ryż biały suchy','Ryż biały ugotowany'],['kurczak 200 g, sałata','Pierś z kurczaka surowa','Pierś z kurczaka pieczona'],['mięso mielone 200 g, makaron','Mięso mielone wieprzowe','Mięso mielone drobiowe'],['zinger i woda','Zinger Burger (KFC)','Zinger Max (KFC)']]){

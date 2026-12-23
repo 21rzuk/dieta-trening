@@ -1,0 +1,99 @@
+# zdanie po zapisie|oczekiwane: nazwa=gramy, nazwa=* (podmiana), nazwa=0 (usunięte), nazwa=kcal900, - (to nie poprawka). Na liście: Jajko 100, Chleb pszenny 70, Masło 10, Kawa z mlekiem 250, Pierś z kurczaka pieczona 150, Ryż biały ugotowany 200, Jogurt naturalny 150, Banan 120, Ser żółty gouda 30, Szynka 30, Ziemniaki 250, Pizza margherita 300, Piwo jasne 500
+jajek było trzy|Jajko=150
+a nie, jednak trzy jajka|Jajko=150
+kurczaka było 200 gram|kurczak=200
+kurczaka było dwieście gramów|kurczak=200
+ryżu było mniej, jakieś 150|Ryż=150
+ryżu tylko 100 gramów|Ryż=100
+nie 200 gramów ryżu tylko 300|Ryż=300
+popraw ryż na 300 gramów|Ryż=300
+zmień kurczaka na indyka|indyk=*
+to był indyk a nie kurczak|indyk=*
+nie kurczak, indyk|indyk=*
+zamiast ryżu była kasza|Kasza=*
+zamiast ryżu kasza gryczana|Kasza gryczana=*
+kawa była bez mleka|Kawa czarna=*
+kawa była czarna|Kawa czarna=*
+chleb był razowy|razowy=*
+usuń banana|Banan=0
+banana nie było|Banan=0
+banana nie jadłem|Banan=0
+nie zjadłem banana|Banan=0
+jednak nie zjadłem banana|Banan=0
+wyrzuć piwo|Piwo=0
+piwa były dwa|Piwo=1000
+dwa piwa, nie jedno|Piwo=1000
+jednak dwa piwa|Piwo=1000
+pizzy było pół|Pizza=240
+pizza była cała|Pizza=480
+pizza miała 900 kalorii|Pizza=kcal900
+pizza była z salami|Pizza salami=*
+masła było więcej, 20 gramów|Masło=20
+jogurt był 200 gramów|Jogurt=200
+jogurt był grecki|Jogurt grecki=*
+ziemniaków było 300|Ziemniaki=300
+ziemniaki to było 300 gramów|Ziemniaki=300
+połowa ziemniaków została|Ziemniaki=125
+ser był biały|Twaróg=*
+trzy kromki chleba, nie dwie|Chleb=105
+chleba były trzy kromki|Chleb=105
+pomyliłem się, jajka były trzy|Jajko=150
+źle, trzy jajka|Jajko=150
+przepraszam, trzy jajka|Jajko=150
+kurczak 200 a nie 150|kurczak=200
+kurczaka 200, nie 150|kurczak=200
+kawę wypiłem tylko pół|Kawa=125
+nie jadłem jednak pizzy|Pizza=0
+pizzy nie było, tylko zapiekanka|Zapiekanka=*
+to nie był banan, tylko jabłko|Jabłko=*
+jeszcze jedno jajko|-
+jeszcze trzy jajka|-
+i jeszcze kawa|-
+druga kawa|-
+drugie piwo|-
+dwa piwa|-
+na kolację był kurczak 200 gramów|-
+był kurczak z ryżem|-
+nie wiem ile, ale pizza|-
+nie tylko kawa, ale też banan|-
+nie tylko pizza, ale i piwo|-
+nie jadłem nic oprócz banana|-
+nie piłem nic oprócz kawy|-
+nie był to duży obiad, ryż z kurczakiem|-
+nie za dużo, pół banana|-
+kurczak był dobry, 200 gram|-
+kanapka z szynką, ale bez masła|-
+jogurt z bananem, a nie z truskawkami|-
+kawa, ale nie z cukrem, tylko z mlekiem|-
+kolacja była 500 kalorii|-
+pizza, ale nie cała, tylko dwa kawałki|-
+bułka, nie chleb, z serem|-
+schabowy, a nie mielony, z ziemniakami|-
+nie był dobry ten kurczak, ale zjadłem, z ryżem|-
+nie jadłem śniadania, dopiero obiad, ryż z kurczakiem|-
+jajka były dwa, chleb i masło|-
+do kawy był banan|-
+nie miałem czasu, banan i jogurt|-
+nie, kurczaka było 180|kurczak=180
+sorry, dwa banany|Banan=240
+nie ser a twaróg|Twaróg=*
+kawy były dwie|Kawa=500
+banana zjadłem tylko pół|Banan=60
+kurczak był z indyka|-
+piwo było bezalkoholowe|bezalk=*
+pizza była pyszna|-
+kawa była zimna|-
+jogurt był z owocami|-
+chleb był z masłem|-
+nie masło, margaryna|Marg=*
+ryż był brązowy|brązowy=*
+usuń ser|Ser=0
+ryżu nie było, była kasza gryczana|Kasza gryczana=*
+nie mam ochoty na nic, banan|-
+nie wiem, banan|-
+nie, dziękuję|-
+nie zjadłem całej pizzy|-
+nie było chleba, była bułka|Bułka=*
+na śniadanie jajka były trzy|-
+jajka, ale nie z chlebem|-
+nie 200, tylko 100 g ryżu|Ryż=100

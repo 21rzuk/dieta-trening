@@ -3,11 +3,11 @@
    więc paragon nie jest potrzebny, a „Z lodówki” wie, ile jeszcze zostało. Nic nie wychodzi z telefonu.
    S.lista: '_' = {id, d dzień zrobienia, dni}, 'k:'+nazwa = {id, name, kcal, p, f, c, g zwykła porcja, gd gramów dziennie, dom gramów w domu, j {g, u, st, m},
    sek, o, n ilość ustawiona palcem, ok odhaczone, b co było w S.bought przed odhaczeniem, t rzecz dopisana ręcznie bez wartości}. Bez DOM. Test: tests/zakupy.js. */
-import {nz,r,shift,today} from './util.js?v=1.38.0';
-import {S,day,tot} from './state.js?v=1.38.0';
-import {BASE,grp,offTxt,pmatch,ppro,short,stt,sttOk,unitsOf,zSieci} from './foods.js?v=1.38.0';
-import {bandOf} from './cele.js?v=1.38.0';
-import {kid,termin} from './paragon.js?v=1.38.0';
+import {nz,r,shift,today} from './util.js?v=1.41.1';
+import {S,day,tot} from './state.js?v=1.41.1';
+import {BASE,grp,offTxt,pmatch,ppro,short,stt,sttOk,unitsOf,zSieci} from './foods.js?v=1.41.1';
+import {bandOf} from './cele.js?v=1.41.1';
+import {kid,termin} from './paragon.js?v=1.41.1';
 
 export const SEK=['Warzywa i owoce','Pieczywo','Mięso i ryby','Nabiał i jajka','Suche i puszki','Inne']; // kolejność jak w sklepie
 const SEKG={warzywa:0,owoce:0,pieczywo:1,drob:2,mieso:2,ryby:2,wedliny:2,mleko:3,jogurty:3,twarogi:3,sery:3,smietana:3,jajka:3,tluszcze:3};

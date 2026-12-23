@@ -27,6 +27,7 @@ const LATKI = {
   'core/foods.js': [
     ["import {S} from", "import {plFood} from './jezyk.js?v=" + VER + "';\nimport {S} from"],
     ["export const grpAt=n=>{const s=nz(n)", "export const grpAt=n=>{const s=nz(plFood(n))"],
+    ["const danie=n=>{const s=nz(n)", "const danie=n=>{const s=nz(plFood(n))"],
     ["export const stt=n=>{const s=nz(n)", "export const stt=n=>{const s=nz(plFood(n))"],
     ["return{own:1,ls:[o]};const s=nz(n);", "return{own:1,ls:[o]};n=plFood(n);const s=nz(n);"],
     [/export const DBV='[^']*'/, "export const DBV='en-" + stamp + "'"],
@@ -72,9 +73,11 @@ const LATKI = {
     ["(w.imp==='Strong'?'ze ':'z ')", "'from '"],
     ["/^(Dziś|Wczoraj)$/", "/^(Today|Yesterday)$/"],
     ["'bit11.mp3?v=1'", "'" + PRE + "bit11.mp3?v=1'"]],
+  'core/pierwszy.js': [["import {S,active}", "import {plEx} from './jezyk.js?v=" + VER + "';\nimport {S,active}"], ['x[0].test(n)', 'x[0].test(plEx(n))']],
   'ui/trening.js': [
     ["(w.imp==='Strong'?'ze ':'z ')", "'from '"],
-    ['data-a="zpNew">Nowy plan', 'data-a="editR">Nowy plan'],
+    ['WD[d].toLowerCase()).join', 'WD[d]).join'],
+    ['data-a="zpNew">Mam swój plan', 'data-a="editR">Mam swój plan'],
     ["const boj=", "import {plEx} from '../core/jezyk.js?v=" + VER + "';\nconst boj="], ["BOJE.findIndex(re=>re.test(n))", "BOJE.findIndex(re=>re.test(plEx(n)))"]],
   'ui/okladki.js': [
     ["const url = f => new URL('../fonts/'", "import {wz} from '../core/jezyk.js?v=" + VER + "';\nconst url = f => new URL('../" + PRE + "fonts/'"],
@@ -85,6 +88,7 @@ const LATKI = {
     [/import \{kupione\}[^\n]*\nimport \{lodowka[^\n]*\n/, ''],
     [/function zLodowki[\s\S]*?(?=export function propozycje)/, ''],
     [/  const z=zLodowki[^\n]*\n/, ''],
+    ["?1:2)||", '?3:4)||'], ['|dla)$/', '|dla|with|in|on|of)$/'], // po angielsku najważniejsze słowo stoi na końcu („Chicken breast”)
     [".replace(/^./,x=>x.toLowerCase())", '']],
   'ui/tasma.js': [["/nog/i.test(type)", "/leg|nog/i.test(type)"]], // rodzaj treningu z nazwy: „Legs”
   'ui/app.js': [
@@ -99,21 +103,22 @@ const LATKI = {
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
     // bez paragonu, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from", "import {kid,kupLista,kupione} from"],
-    [/import \{indeks,posilek,zdanie\}[^\n]*\n/, ''],
+    [/import \{indeks,posilek,stem,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\n"],
     [/import \{SEK,bialko[^\n]*\n/, ''],
-    [",zakD()].filter(Boolean),w", "].filter(Boolean),w"],
     // stół zna polskie święta i polskie potrawy
     [/import \{STOLY,[^\n]*\n/, ''],
-    ["const zs=cur===today()&&zalStol(),[gora='',...dol]=(cur===today()?[zs,wagaCard(),pasek(),zs?'':stolRow()]:[stolRow()]).filter(Boolean);", "const gora=cur===today()?pasek():'',dol=[];"],
+    [/  const zs=!\(swieto\(cur\)[^\n]*\n  if\(zs\)[^\n]*\n  if\(zkTrwa\(\)\)[^\n]*\n/, ''],
+    ["return(gotowe||new Date().getHours()>=14||dkS==='zak')&&zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a=\"zak\"','Ułóż listę zakupów')}:null}", "return null}"],
+    ["  h+=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());\n", ''],
     ["stolSzuk(raw)+", ''],
     [",sw=swieto(cur),bez=zone==='nad'&&sw; // bez: w święto bez „ponad cel”, sama liczba", ";"],
-    ["${bez?'':` / ${lo}–${hi}`}", " / ${lo}–${hi}"],
     [/:bez\?`<b class="ok[^\n]*?kcal<\/span>`(?=:zone==='w')/, ''],
-    ["z=zakCard()", "z=''"],
     [/\/\* -+ zakupy [\s\S]*?(?=let DB=null)/, ''],
     [/const zkX=[^\n]*\n/, ''],
     [/  zk:\{[\s\S]*?(?=  min:\{u:'min')/, ''],
-    [/  zak\(\)\{if\(!zk[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
+    ["if(d.k==='zak'){dkS='zak';return A.zak()}", ''],
+    ['<button class="btn sec2 wide" data-a="zak">Lista zakupów</button>', ''],
+    [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
     [/function zdBox\(raw\)[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'';\n"],
@@ -134,7 +139,6 @@ const LATKI = {
     // gazetek z promocjami po angielsku nie ma
     ["JSON.parse(lsGet('fit.promo')||'null')", "null"],
     ["if(Date.now()-promoAt<36e5)return;", "return;"],
-    ["+(g.promo?' · promocje':'')", ""],
     [/<div class="card nag" style="margin-top:18px"><b>Promocje z gazetek<\/b>.*?<\/button>'}<\/div><\/div>/, ""],
     ["getJSON(u('pl'))", "getJSON(u('world'))"],
     ["if(!j||!(j.products||[]).length)j=await getJSON(u('world'));", ""],

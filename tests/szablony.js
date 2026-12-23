@@ -28,29 +28,30 @@ const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
 const tap=require('./stuk')(p);
 const today=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D(0));
 const txt=async s=>(await p.locator(s).first().innerText()).replace(/\u00a0/g,' ');
-const sec=i=>p.locator('.sec').filter({has:p.locator(`[data-a=add][data-m="${i}"]`)});
+const wyb=async i=>{await require('./stuk').posilek(p,i);await p.waitForTimeout(150)},prop=p.locator('.dk [data-a=prop]');
 
 // 1. pusty dzień: cały dzień jak wczoraj na górze, w posiłkach wiersze z ostatnim składem
-const all=[...A(),...OB()],t0=sec(0).locator('[data-a=prop]:not(.tpd)'),cd=p.locator('.tpd'),czysc=x=>x.replace(/\u00a0/g,' ');
-ok(await t0.count()===2&&await sec(0).locator('.tpk').count()===1,'śniadanie: dwie propozycje');
-ok(czysc(await t0.nth(0).innerText()).includes('Płatki owsiane · Skyr naturalny · Orzechy włoskie · Banan')&&(await t0.nth(0).locator('.tl').innerText()).toLowerCase()==='jak wczoraj','pierwsza: „Jak wczoraj” z listą produktów');
+const all=[...A(),...OB()],t0=prop,cd=p.locator('.tpd'),czysc=x=>x.replace(/\u00a0/g,' ');
+await wyb(0);ok(await t0.count()===2&&await p.locator('.dk .tpk').count()===1,'śniadanie: dwie propozycje');
+ok(czysc(await t0.nth(0).innerText()).includes('Płatki, skyr, orzechy, banan')&&/Płatki owsiane · Skyr naturalny · Orzechy włoskie · Banan/.test(await t0.nth(0).getAttribute('aria-label'))&&(await t0.nth(0).locator('.tl').innerText()).toLowerCase()==='jak wczoraj','pierwsza: „Jak wczoraj” z listą produktów');
 ok((await t0.nth(0).locator('.tk b').evaluate(e=>e.firstChild.textContent))===String(kcal(A())),'śniadanie: kalorie propozycji');
-ok((await t0.nth(1).locator('.tl').innerText()).toLowerCase()==='jak przedwczoraj'&&(await t0.nth(1).innerText()).includes('Chleb żytni · Jajko · Pomidor'),'druga: „Jak przedwczoraj”');
-ok(await cd.count()===1&&czysc(await cd.innerText())===`Cały dzień jak wczoraj · ${kcal(all)} kcal`,'pod nimi jeden wiersz „Cały dzień jak wczoraj” z kaloriami całego dnia');
+ok((await t0.nth(1).locator('.tl').innerText()).toLowerCase()==='jak przedwczoraj'&&(await t0.nth(1).innerText()).includes('Chleb, jajko, pomidor'),'druga: „Jak przedwczoraj”');
+ok(await cd.count()===1&&czysc(await cd.textContent())===`Cały dzień jak wczoraj · ${kcal(all)} kcal`,'pod nimi jeden wiersz „Cały dzień jak wczoraj” z kaloriami całego dnia');
 ok(await t0.evaluateAll(l=>l.every(e=>getComputedStyle(e).borderTopStyle==='dashed'&&!e.closest('.card'))),'propozycje są obwiedzione przerywaną linią i stoją poza kartą z wpisami');
-const q0=await t0.nth(0).boundingBox(),q1=await t0.nth(1).boundingBox();ok(q0.y===q1.y&&Math.abs(q0.width-q1.width)<1&&q0.x>=16&&q1.x+q1.width<=374&&q1.x>q0.x+q0.width,'obie widać naraz, obok siebie, równej szerokości');
-ok(await sec(1).locator('[data-a=prop]').count()===1&&await sec(2).locator('[data-a=prop]').count()===0&&await sec(3).locator('[data-a=prop]').count()===0,'obiad ma jedną propozycję, kolacja i przekąski żadnej');
+const q0=await t0.nth(0).boundingBox(),q1=await t0.nth(1).boundingBox();ok(q0.y===q1.y&&Math.abs(q0.width-q1.width)<1&&q0.x>=16&&q1.x+q1.width<=300&&q1.x>q0.x+q0.width,'obie widać naraz, obok siebie, równej szerokości');
+const ilP=[];for(const i of[1,2,3,0]){await wyb(i);ilP.push(await prop.count())}ok(ilP.join()==='1,0,0,2','obiad ma jedną propozycję, kolacja i przekąski żadnej');
 await shot('30-tpl');
+await p.evaluate(()=>document.querySelector('#toast').classList.add('on'));await p.locator('#toast span').tap();await p.waitForTimeout(350);ok(await p.locator('#toast').isHidden()&&!(await today()).length,'stuknięcie w komunikat, który leży na tym wierszu, tylko go chowa');
 await cd.tap();await p.waitForTimeout(150);ok((await today()).length===7&&await p.locator('.tpz').count()===0,'Cały dzień jak wczoraj: 7 pozycji, bez poprawek');
-await p.locator('#toast button').click();await p.waitForTimeout(400);ok((await today()).length===0&&await cd.count()===1,'Cofnij: dzień znowu pusty');
+await p.locator('#toast button').click();await p.waitForTimeout(400);ok((await today()).length===0&&await cd.count()===1,'Cofnij: dzień znowu pusty');await wyb(0);
 
 // 2. jedno dotknięcie: śniadanie jak wczoraj
 await t0.nth(0).click();await p.waitForTimeout(150);let t=await today();
 ok(t.length===4&&t.every(i=>i.meal===0)&&t.map(i=>i.name).join(',')==='Płatki owsiane,Skyr naturalny,Orzechy włoskie,Banan','jednym dotknięciem całe śniadanie (4 produkty, te same gramy)');
 ok((await txt('#toast span'))==='Śniadanie jak wczoraj: 4 produkty','komunikat: Śniadanie jak wczoraj: 4 produkty');
-ok(await sec(0).locator('[data-a=prop]').count()===0&&await cd.count()===0,'po dodaniu propozycje śniadania i cały dzień znikają');
+ok(await p.locator('.dk [data-k=m0][aria-pressed=true]').count()===0&&await cd.count()===0,'po dodaniu propozycje śniadania i cały dzień znikają');
 await shot('31-tpl-added');
-await p.locator('#toast button').click();await p.waitForTimeout(150);ok((await today()).length===0&&await t0.count()===2&&await p.locator('.tpz').count()===0,'Cofnij usuwa całe śniadanie, propozycje wracają');
+await p.locator('#toast button').click();await p.waitForTimeout(150);await wyb(0);ok((await today()).length===0&&await t0.count()===2&&await p.locator('.tpz').count()===0,'Cofnij usuwa całe śniadanie, propozycje wracają');
 await t0.nth(0).click();await p.waitForTimeout(400);
 
 // 3. podmiana składnika: te same gramy, inna grupa produktów nie wchodzi
@@ -78,7 +79,7 @@ await p.locator('#fl [data-a=pick]',{hasText:'Pistacje'}).first().click();await 
 ok(x.name==='Pistacje'&&x.g===30&&Math.abs(x.kcal-560*0.3)<0.01&&t.length===4&&await p.locator('#sheet .top').count()===0,'z wyszukiwarki: Pistacje 30 g w miejscu orzechów, bez dodatkowej pozycji');
 
 // 5. stan produktu: suchy ryż nie zamienia się na ugotowany ani na ziemniaki
-await sec(1).locator('[data-a=prop]').first().click();await p.waitForTimeout(150);
+await wyb(1);await prop.first().click();await p.waitForTimeout(150);
 await p.locator('[data-a=editItem]',{hasText:'Ryż biały suchy'}).click();await p.waitForSelector('#sheet .swap');
 const rc=await p.locator('#sheet .swap .chips button').allInnerTexts();
 ok(rc.length===4&&rc.includes('Kasza gryczana sucha')&&!rc.some(c=>/ugotowan|Ziemniaki/.test(c)),'suchy ryż: zamienniki tylko suche kasze i makaron ('+rc.join(', ')+')');
@@ -93,6 +94,9 @@ await p.reload();await p.waitForTimeout(600);
 await p.locator('[data-a=editItem]',{hasText:'Cukier'}).click();await p.waitForSelector('#sheet .swap');
 ok((await p.locator('#sheet .swap .chips button').allInnerTexts()).join(',')==='Szukaj innego','produkt bez grupy (cukier): tylko „Szukaj innego”');
 await tap('[data-a=close]');
+// 7. krótkie nazwy na karcie: przyimek ani sam przymiotnik nie zostaje na końcu
+{const X=await p.evaluate(async()=>{const{krotka}=await import(new URL('ui/karta.js',location.href)),{BASE}=await import(new URL('core/foods.js',location.href));return{zle:BASE.flatMap(f=>[2,3].map(n=>krotka(f.name,n))).filter(x=>!x||/ (z|ze|na|w|we|po|de|do|bez|od|pod|dla|typu)$/.test(x)),L:[['Ryba po grecku',2],['Fasolka po bretońsku z kiełbasą',3],['Kotlet de volaille',2],['Mleko bez laktozy 2%',2],['Frytki do pieczenia (placki tarte) mrożone',2],['Grzane wino',3],['Biała kiełbasa (bratwurst) pieczona',3],['Czerwone porzeczki',3],['Pierś z kurczaka pieczona',3],['Masło orzechowe',3],['Cola zero',3],['Big Mac (McDonald\'s)',3],['Kanapka z kurczakiem (Lubaszka)',3],['Ryż i Strips Teriyaki (KFC)',3],['Tortilla proteinowa z burgerem z batata i mozzarellą (Green Caffè Nero)',3],['Kotlet babci Zosi',3],['Hot dog z kabanosem (Caffe MOYA)',3],['Kajzerka z szynką i serem (Piekarnia Putka)',3],['7 Days',3],['Pierś z kurczaka (Cedrob)',2]].map(a=>krotka(...a)).join(', ')}});
+ ok(!X.zle.length,'żadna krótka nazwa nie kończy się przyimkiem '+X.zle.slice(0,5));ok(X.L==='Ryba po grecku, Fasolka po bretońsku, Kotlet de volaille, Mleko, Frytki, Grzane wino, Biała kiełbasa, Czerwone porzeczki, Kurczak, Masło orzechowe, Cola zero, Big Mac, Kanapka z kurczakiem, Ryż i Strips, Tortilla proteinowa, Kotlet babci Zosi, Hot dog, Kajzerka z szynką, 7 Days, Kurczak',X.L)}
 ok(!errs.length,'brak błędów w konsoli'+(errs.length?': '+errs.join(' | '):''));
 console.log(fails?`${fails} FAILED`:'ALL PASSED');await b.close();process.exit(fails?1:0);
 })().catch(e=>{console.log('CRASH',e.message);process.exit(2)});

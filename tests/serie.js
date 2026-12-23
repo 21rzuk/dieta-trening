@@ -44,11 +44,11 @@ ok(await p.locator('.whh').count()===0&&await p.evaluate(()=>localStorage['fit.k
 await by('w',-1);ok(await col('w',0)==='40 40 40 40','krok w dół odejmuje');
 await p.waitForTimeout(400);ok((await saved()).ex[0].sets.every(s=>num(s.w)===40),'ciężar jest zapisany');
 await by('w',8);ok(await col('w',0)==='60 60 60 60','osiem kroków jednym ruchem: 60 kg');
-await by('r',1);await p.waitForTimeout(350);ok(await col('r',0)==='6 5 5 5'&&await col('w',0)==='60 60 60 60','powtórzenia: 6 w tej serii, następne zostają przy 5, kilogramy wspólne');
+await by('r',1);await p.waitForTimeout(350);ok(await col('r',0)==='6 6 6 6'&&await col('w',0)==='60 60 60 60','pierwszy raz: powtórzenia i kilogramy idą na następne serie');
 // odhaczenie: koła przechodzą na następną serię i nie chowają się pod licznikiem przerwy
 await tick(0,0).tap();await p.waitForTimeout(500);ok(await at()==='0:1'&&await zrob()===1&&await p.locator('#rest').isVisible()&&await seen(),'po odhaczeniu bieżąca jest druga seria, nad licznikiem przerwy');
 await by('w',1);ok(await col('w',0)==='60 62,5 62,5 62,5','kilogramy: zmiana w drugiej serii idzie na kolejne, a zrobiona zostaje (60)');
-await by('r',2);await p.waitForTimeout(350);ok(await col('r',0)==='6 7 5 5'&&(await saved()).ex[0].sets.map(s=>num(s.r)).join(' ')==='6 7 5 5','powtórzenia: zmiana w drugiej serii zostaje tylko w niej, też w zapisie');
+await by('r',1);await p.waitForTimeout(350);ok(await col('r',0)==='6 7 7 7'&&(await saved()).ex[0].sets.map(s=>num(s.r)).join(' ')==='6 7 7 7','powtórzenia: zmiana w drugiej serii idzie na kolejne, zrobiona zostaje, tak samo w zapisie');
 await tick(0,1).tap();await p.waitForTimeout(500);await tick(0,2).tap();await p.waitForTimeout(600);ok(await at()==='0:3'&&await seen(),'czwarta seria: dalej widoczna nad licznikiem przerwy');
 // poprawka zrobionej serii: pierwsze stuknięcie w liczbę tylko wybiera serię
 await K(0,0).tap();await p.waitForTimeout(400);ok(await at()==='0:0'&&await act()==='BODY'&&/Poprawiasz serię 1/i.test(await p.locator('.dkt').innerText()),'stuknięcie w kafelek zapisanej serii: pulpit mówi, że ją poprawiasz, bez klawiatury');
@@ -104,7 +104,7 @@ for(const f of['w','r']){const[x,y]=await grab(f),box=new Set(),row=new Set(),q=
 const v=async()=>num((await col('w',0)).split(' ')[0]);let w0=await v();await roll('w',80,4);const fast=await v()-w0;w0=await v();await roll('w',80,60);const slow=await v()-w0;ok(Math.abs(fast-slow)<=2.5&&fast>=7.5,`${n}ten sam ruch szybko i wolno daje tyle samo (+${fast} i +${slow} kg na 80 px)`);
 // po długim ruchu cofnięcie jest znów dokładne: 24 px na krok
 {const[x,y]=await grab('w');await T('touchStart',x,y);for(let i=1;i<=40;i++){await T('touchMove',x,y-5*i);await p.waitForTimeout(8)}const a=await v();for(let i=1;i<=12;i++){await T('touchMove',x,y-200+4*i);await p.waitForTimeout(8)}const z=await v();await T('touchEnd');await p.waitForTimeout(420);ok((a-z)/2.5===2,`${n}cofnięcie o 48 px po długim ruchu to dwa kroki (${a} na ${z})`)}
-for(let i=0;i<3;i++)await roll('r',-400,40);ok(await col('r',0)==='1 5 5 5'&&await nb('r')==='|2',n+'powtórzenia nie schodzą poniżej 1, tylko w tej serii');await by('r',5);ok(num((await saved()).ex[0].sets[0].r)===6,n+'zapisane po oderwaniu palca');
+for(let i=0;i<3;i++)await roll('r',-400,40);ok(await col('r',0)==='1 1 1 1'&&await nb('r')==='|2',n+'powtórzenia nie schodzą poniżej 1, przy pierwszym razie idą na następne serie');await by('r',5);ok(num((await saved()).ex[0].sets[0].r)===6,n+'zapisane po oderwaniu palca');
 // klawiatura tylko po krótkim stuknięciu; przytrzymanie pokazuje okienko i nic nie zmienia
 {const[x,y]=await grab('r');await T('touchStart',x,y);await p.waitForTimeout(500);const d=await drum();await T('touchMove',x+2,y+2);await T('touchEnd');await p.waitForTimeout(420);ok(d.t==='4 5 6 7 8'&&await act()==='BODY'&&(await col('r',0)).startsWith('6 '),n+'przytrzymanie pokazuje okienko, bez zmiany i bez klawiatury')}
 await wh('w').tap();await p.waitForTimeout(150);ok(await act()==='w0decimal',n+'stuknięcie bez ruchu otwiera klawiaturę');
@@ -115,16 +115,17 @@ await by('w',1);ok(await col('w',0)==='62,5 62,5 62,5 62,5',n+'z wartości spoza
 ok(a[0]===mid[0]&&a[0]===z[0]&&a[1]===mid[1]&&z[2]<a[2],`${n}tekst rozgrzewki zmienia się po oderwaniu palca (${a[1]} na ${z[1]} px), a wiersz zostaje na ${z[0]} px`);await roll('w',px(16),50)}
 // ekran narysowany od nowa pod palcem (✓ drugim palcem): okienko znika, a następny ruch działa
 {const[x,y]=await grab('r');await T('touchStart',x,y);for(let i=1;i<=8;i++){await T('touchMove',x,y-4*i);await p.waitForTimeout(8)}const d1=await p.locator('.drum').count();await p.evaluate(()=>document.querySelector('[data-a=tick][data-e="0"][data-s="0"]').click());const d2=await p.locator('.drum').count();await T('touchMove',x,y-60);await T('touchEnd');await p.waitForTimeout(420);
-ok(d1===1&&d2===0&&await at()==='0:1'&&await zrob()===1,n+'odhaczenie w trakcie ruchu: okienko nie zostaje na ekranie');const c0=await col('r',0);await by('r',2);ok(await col('r',0)===c0.replace(/^(\S+) 5/,'$1 7'),n+'druga seria: następny ruch działa, powtórzenia zmieniają się tylko w niej')}
+ok(d1===1&&d2===0&&await at()==='0:1'&&await zrob()===1,n+'odhaczenie w trakcie ruchu: okienko nie zostaje na ekranie');const c0=await col('r',0);await by('r',2);const l=c0.split(' ');for(let i=1;i<l.length;i++)l[i]=+l[i]+2;ok(await col('r',0)===l.join(' '),n+'druga seria: następny ruch działa, zrobiona się nie zmienia')}
 await p.setViewportSize({width:390,height:600});await p.waitForTimeout(200);{const q=await K(0,3).boundingBox(),x=q.x+q.width/2,y=q.y+20,y0=await p.evaluate(()=>scrollY),c0=await col('w',0);await T('touchStart',x,y);for(let i=1;i<=14;i++){await T('touchMove',x,y-150*i/14);await p.waitForTimeout(16)}await T('touchEnd');await p.waitForTimeout(400);
 ok(await p.evaluate(()=>scrollY)>y0+90&&await col('w',0)===c0&&await at()==='0:1',n+'palec na kafelku innej serii przewija ekran i nic nie zmienia')}await p.setViewportSize({width:390,height:844});
-await p.evaluate(()=>scrollTo(0,0));await K(0,3).tap();await p.waitForTimeout(300);ok(await at()==='0:3'&&await p.locator('.wh').count()===2&&await act()==='BODY',n+'stuknięcie w inną serię przenosi na nią koła');await by('r',-1);ok((await col('r',0)).endsWith(' 7 5 4'),n+'czwarta seria: o jedno mniej');
+await p.evaluate(()=>scrollTo(0,0));await K(0,3).tap();await p.waitForTimeout(300);ok(await at()==='0:3'&&await p.locator('.wh').count()===2&&await act()==='BODY',n+'stuknięcie w inną serię przenosi na nią koła');const l=(await col('r',0)).split(' ');await by('r',-1);l[3]-=1;ok(await col('r',0)===l.join(' '),n+'czwarta seria: o jedno mniej');
 if(!sw)await p.screenshot({path:'/tmp/kolo-'+scheme+'.png'});await ctx.close()}
 // 3. komputer z klawiaturą: pola działają jak dawniej
 {const{ctx,p,I,K,otw,col,at}=await open(seed(0),false);
 await p.click('#nav [data-t=trening]');await p.click('[data-a=start][data-id]');await I('w',0,0).fill('50');await K(0,2).click();await I('r',0,2).click();
 ok(await at()==='0:2'&&await p.evaluate(()=>document.activeElement.dataset.f+document.activeElement.dataset.s)==='r2'&&!await p.locator('.wh,.whh').count(),'bez dotyku: kliknięcie w kafelek, a potem w pole, bez kół');
-await p.keyboard.type('7');ok(await col('r',0)==='5 5 7 5'&&await col('w',0)==='50 50 50 50','wpisywanie z klawiatury bez zmian');
+await p.keyboard.type('7');ok(await col('r',0)==='5 5 7 7'&&await col('w',0)==='50 50 50 50','wpisywanie z klawiatury: przy pierwszym razie liczba idzie na następne serie');
+await p.keyboard.press('Backspace');await p.keyboard.press('Backspace');ok(await col('r',0)==='5 5  7','skasowanie liczby nie czyści następnych serii');await p.keyboard.type('12');ok(await col('r',0)==='5 5 12 12','skasowana i wpisana od nowa też idzie na następne');
 await p.click('.exz[data-e="2"]');await p.click('[data-a=tick][data-e="2"][data-s="0"]');ok((await p.locator('#toast').textContent()).startsWith('Wpisz ciężar (0'),'bez kilogramów: „Wpisz ciężar”');await ctx.close()}
 ok(!errs.length,'brak błędów w konsoli '+errs.join(' | '));
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.log('CRASH '+e.message);process.exit(1)});

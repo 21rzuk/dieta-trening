@@ -4,11 +4,11 @@
    Zakupy z paragonu nie mają ilości, więc świeże mięso, ryba i gotowe danie znikają z propozycji po dwóch wpisach od zakupu. Rzeczy z listy zakupów mają (q)
    i znikają, gdy się skończą, a porcja nie jest większa niż to, co zostało.
    Bez DOM i bez sieci. Test: tests/lodowka.js. */
-import {nz,r,shift,today} from './util.js?v=1.38.0';
-import {S,day,tot} from './state.js?v=1.38.0';
-import {grp,recents,short,stt} from './foods.js?v=1.38.0';
-import {bandOf} from './cele.js?v=1.38.0';
-import {kupione} from './paragon.js?v=1.38.0';
+import {nz,r,shift,today} from './util.js?v=1.41.1';
+import {S,day,tot} from './state.js?v=1.41.1';
+import {grp,recents,short,stt} from './foods.js?v=1.41.1';
+import {bandOf} from './cele.js?v=1.41.1';
+import {kupione} from './paragon.js?v=1.41.1';
 
 /* ---------- co czym jest w posiłku ----------
    rola(nazwa) = [rola, najmniej, zwykle, najwięcej, krok, nazwa sztuki?]. Przy sztukach krok to jedna sztuka.
@@ -118,7 +118,7 @@ export function lodowka({h=new Date().getHours(),nie=[],ile=2,dzis=today()}={}){
   if(ma){[lo,hi]=s.band||bandOf(s.kcal);if(hi-t.kcal<80||t.kcal>=lo&&t.p>=pLo)return pusty; // dzień jest już w celu albo ponad nim
     const u=udzialy(dzis),reszta=[0,1,2,3].filter(x=>x>=m&&(x===m||!it.some(i=>i.meal===x))&&!(m===2&&x===3)),czesc=u[m]/reszta.reduce((a,x)=>a+u[x],0)||1, // kolacja zamyka dzień
       naRaz=Math.max(.4,u[m]*1.3); // nadrabianie całego dnia jednym posiłkiem to nie jest zwykła porcja
-    cel={kcal:Math.min(Math.max(0,(lo+hi)/2-t.kcal)*czesc,s.kcal*naRaz),p:Math.min(Math.max(0,pMid-t.p)*czesc,pMid*naRaz),max:hi-t.kcal}}
+    cel={kcal:Math.min(Math.max(0,s.kcal-t.kcal)*czesc,s.kcal*naRaz),p:Math.min(Math.max(0,pMid-t.p)*czesc,pMid*naRaz),max:hi-t.kcal}}
   else if(m===3)return pusty; // bez celu nie ma powodu namawiać na przekąskę
   const L=polka(dzis,preg,s.kcal);if(!L.length)return pusty;
   const byly=new Set(nie.map(a=>a.map(klucz).sort().join('|'))),W=[];

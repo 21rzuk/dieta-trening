@@ -241,6 +241,8 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
   // co da się dopisać
   { const w = { ex: [{ name: BENCH, sets: [{ w: '80', r: 7, done: true }, { w: '80', r: 7, done: false }, { w: '', r: 7, done: false }, { w: '85', r: '', done: false }] }, { name: PULL, sets: [{ w: '', r: 6, done: false }] }] };
     ok(A.zPlanu(w).length === 2, 'dopisać można tylko serie nieodhaczone z kompletem liczb: ława 80×7 i podciąganie × 6'); }
+  { const w = { ex: [{ name: BENCH, sets: [['-5', 5], ['abc', 9], ['82,5', '1,2,3'], ['99999', 5], ['82,5', '-3'], ['82,5', 99999], ['82,5', 6]].map(([w, r]) => ({ w, r, done: false })) }] };
+    ok(A.zPlanu(w).map(x => x.s.w + '×' + x.s.r).join() === '82,5×6', 'dopisać da się tylko to, co przyjąłby ptaszek: -5, „abc”, „1,2,3” i 99999 odpadają'); }
   // 2000 losowych historii: dopisany trening nigdy nie zmienia celu, a dopisana reszta serii nie zmienia nic
   let los = 7; const L = n => (los = (los * 48271) % 2147483647) % n; let zle = 0, inne = 0, ile = 0;
   for (let k = 0; k < 2000; k++) { const name = [BENCH, ROW, PULL, 'Wznosy bokiem', 'Przysiad ze sztangą'][L(5)], reps = ['5-8', '8-12', '12-15'][L(3)], g = A.range(reps); reset([]);

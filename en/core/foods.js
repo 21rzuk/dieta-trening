@@ -1,10 +1,10 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.38.0';
-import {plFood} from './jezyk.js?v=1.38.0';
-import {S} from './state.js?v=1.38.0';
-import {PODST,JEDN} from './podstawowe.js?v=1.38.0';
-import {DANIA} from './dania.js?v=1.38.0';
+import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.41.1';
+import {plFood} from './jezyk.js?v=1.41.1';
+import {S} from './state.js?v=1.41.1';
+import {PODST,JEDN} from './podstawowe.js?v=1.41.1';
+import {DANIA} from './dania.js?v=1.41.1';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Chicken breast, uncooked|110|23|1.5|0|150
 Chicken breast, baked|165|31|3.6|0|150
@@ -522,10 +522,17 @@ export const sttOk=(a,b)=>{const x=stt(a),y=stt(b);return x===y||x*y===0&&x+y===
 export const short=n=>String(n).replace(/\s*\([^)]*\)\s*$/,'').trim()||String(n);
 export const WLOC=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 export const jak=k=>k===shift(today(),-1)?'same as yesterday':k===shift(today(),-2)?'same as two days ago':k<today()&&k>=shift(today(),-6)?'same as '+WLOC[pd(k).getDay()]:'same as '+dshort(k);
-export function foodAlts(i){ // do 6 produktów z tej samej grupy co pozycja i, na 100 g
+/* Rodzaj dania: zamiast zupy proponujemy zupę, a nie pizzę. Liczy się wzorzec stojący w nazwie najwcześniej. */
+const DANIE=[/\b(zup\w*|rosol|barszcz|zurek|krupnik|kapusniak|flaki|chlodnik|krem z|grochowka|fasolowka|ogorkowa|pomidorowa)\b/,/\b(kotlet\w*|schabow\w*|pulpet\w*|klops\w*|zrazy|pieczen|golonka|zeberka|karkowka|gulasz|strogonow)\b/,
+  /\b(pierog\w*|uszka|kopytka|kluski|pyzy|knedle|gnocchi|nalesnik\w*|racuch\w*|placki|krokiet\w*)\b/,/\b(pizz\w*|kebab|burger|hamburger|cheeseburger|hot dog|zapiekanka|tost|kanapka|wrap|tortilla|rollo)\b/,
+  /\b(spaghetti|lasagne|makaron|risotto|ryz|chili|curry)\b/,/\b(salatka|surowka|mizeria)\b/,/\b(jajecznica|omlet|szakszuka|owsianka|jajka)\b/];
+const danie=n=>{const s=nz(plFood(n));let b=1e9,k=-1;DANIE.forEach((re,j)=>{const m=re.exec(s);if(m&&m.index<b){b=m.index;k=j}});return k};
+export function foodAlts(i){ // do 6 produktów z tej samej grupy co pozycja i, na 100 g; przy daniach najpierw to samo słowo na początku, potem ten sam rodzaj
   const k=grp(i.name);if(!k)return[];const seen=new Set([nz(i.name)]),out=[];
-  const add=f=>{const n=nz(f.name);if(out.length>=6||seen.has(n)||!(f.kcal>=0)||grp(f.name)!==k||k!=='dania'&&!sttOk(f.name,i.name))return;seen.add(n);out.push({name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c})};
-  recents(i.meal).forEach(add);favOn().forEach(add);BASE.forEach(add);return out}
+  const add=f=>{const n=nz(f.name);if(seen.has(n)||!(f.kcal>=0)||grp(f.name)!==k||k!=='dania'&&!sttOk(f.name,i.name))return;seen.add(n);out.push({name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c})};
+  recents(i.meal).forEach(add);favOn().forEach(add);BASE.forEach(add);
+  const d=danie(i.name),w=nz(i.name).split(' ')[0];if(k!=='dania'&&(d<0||d===4))return out.slice(0,6); // suchy ryż i makaron to składnik, a nie danie: tam zostają też kasze
+  const st=f=>nz(f.name).split(' ')[0]===w?0:d>=0&&danie(f.name)===d?1:2;return out.map((f,j)=>[st(f),j,f]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2])}
 /* ---------- przygotowanie: typowy czas i temperatura (orientacyjnie, na opakowaniu może być inaczej) ----------
    Wzorce sprawdzane na nazwie bez polskich znaków (nz), pierwszy pasujący wygrywa. Sposób to 'Rodzaj|ustawienie|czas'.
    Własny sposób przepisany z opakowania: settings.prep[nz(nazwa)] = {m, s, d, x}; ma pierwszeństwo przed tabelą. */

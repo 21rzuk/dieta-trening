@@ -4,15 +4,25 @@
    propozycje(k, m) to samo jako lista; calyDzien(k): wiersz „Cały dzień jak wczoraj” przy pustym dniu; wpiszProp(d) to akcja data-a="prop";
    poprawki(k, m): wiersz zmian po stuknięciu karty, popraw(d) to akcja data-a="pop"; nastepnyPosilek(k) mówi, który posiłek jest teraz (-1: nic więcej).
    Na czarnym tle wszystko stoi w elemencie z klasą naCz. */
-import {pl,r,shift,today,uid} from '../core/util.js?v=1.38.0';
-import {MEALS,S,day,tot} from '../core/state.js?v=1.38.0';
-import {foodAlts,jak,names,short} from '../core/foods.js?v=1.38.0';
-import {ileInnych,typowe,zamiast,zmiany} from '../core/typowe.js?v=1.38.0';
+import {pl,r,shift,today,uid} from '../core/util.js?v=1.41.1';
+import {MEALS,S,day,tot} from '../core/state.js?v=1.41.1';
+import {BASE,foodAlts,jak,names,short} from '../core/foods.js?v=1.41.1';
+import {ileInnych,typowe,zamiast,zmiany} from '../core/typowe.js?v=1.41.1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},ost={},po=null,lp=[]; // ost: propozycje takie, jak narysowane; po: świeżo wpisana karta {k, m, ids, z: składnik do zamiany}; lp: narysowane poprawki
 const TY=[0,1,2,3],Jak=k=>'S'+jak(k).slice(1);
+/* Na karcie ma być widać cały zestaw, więc nazwy są jak w mowie: „Kurczak, ryż, brokuł”. Sposób przygotowania, procenty i gramy widać na liście zaraz po stuknięciu. */
+const CECHA=/^(surow|such|ugotowan|gotowan|pieczon|smażon|duszon|grillowan|wędzon|panierowan|naturaln|śwież|domow|biał|żółt|czarn|pszenn|chud|półtłust|tłust|drobiow|kremow|mrożon|instant)(y|a|e|i)?$|%$/i;
+const DWA=/^(masło|hot|ice|(ptasi|czekoladow|młod|grzan|biał|bit|czarn|czerwon|zielon|żółt|suszon|wegańsk|kruch|dzik|domow|śwież|pieczon|smażon|gotowan|duszon|wędzon|kiszon|marynowan|mrożon|słodk|mał|duż|gorąc|zimn)(y|a|e|i|ie)) /i; // pierwsze słowo samo nic nie mówi
+let ZNANE;
+export const krotka=(n,ile)=>{const s=short(n).replace(/ \([^)]*\)/g,'').split(',')[0].replace(/\s+/g,' ').trim()||n,m=/^(?:pierś|filet|udko|udka|udo|podudzie|polędwiczki) (?:z|ze) (kurczak|indyk)a/i.exec(s);if(m)return m[1][0].toUpperCase()+m[1].slice(1);const d=/^(?:kotlet|zupa) (\p{L}+[ya])(?= |$)/iu.exec(s);if(d)return d[1][0].toUpperCase()+d[1].slice(1); // „Schabowy”, „Pomidorowa”
+  const po=/^\S+ (?:po|de) \S+/.exec(s);if(po)return po[0]; // „Ryba po grecku”: bez końca to inne danie
+  const w=s.split(' '),swoj=!(ZNANE||(ZNANE=new Set(BASE.map(f=>f.name)))).has(n);if(swoj&&w.length<4)return s; // „Big Mac”, „Kotlet babci Zosi”: nazwę spoza listy podstawowej zna tylko ten, kto ją je, więc zostają trzy słowa
+  const i=w.findIndex((x,j)=>j&&/^(z|ze|na|w|we|do|bez|od|pod|dla|with|in|on|of)$/.test(x));if(swoj)return w.slice(0,i===1?4:i>1?Math.min(i,3):3).join(' ').replace(/( (z|ze|na|w|we|do|bez|i|\d+|[^\p{L}\d]+))+$/u,'');return w.slice(0,i>0?i:w.length).filter((x,j)=>!j||!CECHA.test(x)&&x!=='typu').filter((x,j)=>j<(ile>2&&!DWA.test(s)?3:4)||/^(zero|light)$/i.test(x)).join(' ')}; // „Cola zero” to nie cola
+const zestaw=it=>{const N=new Set(it.map(i=>i.name));return N.size<2?names(it):names(it.map(i=>({name:krotka(i.name,N.size)}))).split(' · ').map((x,j)=>j?x.replace(/^\p{Lu}(?=\p{Ll})/u,c=>c.toLowerCase()):x).join(', ')};
 export function propozycje(k,m){ // [{l, tx, it, kcal}], najwyżej dwie
-  const T=typowe(m,k),a=T[0],b=a&&(T.slice(1).find(t=>ileInnych(a.it,t.it)>1)||T[1]),L=[a,b].filter(Boolean).map(t=>({l:Jak(t.k),tx:names(t.it),it:t.it,kcal:tot(t.it).kcal,k:t.k}));
+  const T=typowe(m,k),a=T[0],b=a&&(T.slice(1).find(t=>ileInnych(a.it,t.it)>1)||T[1]),L=[a,b].filter(Boolean).map(t=>({l:Jak(t.k),tx:zestaw(t.it),cz:names(t.it),it:t.it,kcal:tot(t.it).kcal,k:t.k}));
+  if(L.length>1&&L[0].tx===L[1].tx)L.forEach(t=>t.tx=t.cz); // dwa różne zestawy nie mogą nazywać się tak samo
   return L.slice(0,2)}
 const zwykle=(m,k)=>{const D=Object.keys(S.days).filter(x=>x<k&&S.days[x].items.length&&!S.days[x].stol).sort().slice(-14);return D.length>0&&D.filter(x=>S.days[x].items.some(i=>i.meal===m)).length*2>=D.length}; // co najmniej co drugi dzień
 export function nastepnyPosilek(k=today(),h=new Date().getHours()){ // dziś: pierwszy pusty po ostatnim wpisanym i nie wcześniejszy niż pora dnia; dzień wstecz: pierwszy pusty, który ktoś zwykle je
@@ -20,7 +30,7 @@ export function nastepnyPosilek(k=today(),h=new Date().getHours()){ // dziś: pi
   for(let m=od;m<3;m++)if(!je(m)&&(dz||zwykle(m,k)))return m;
   return!je(3)&&zwykle(3,k)?3:-1}
 export function karta(k,m){const L=ost[m]=propozycje(k,m);if(!L.length)return'';
-  return`<div class="tpk">${L.map((t,j)=>`<button class="tpc" data-a="prop" data-k="${k}" data-m="${m}" data-j="${j}"${t.lod?' data-z="lod"':''}><b class="tl">${esc(t.l)}</b><span class="tx">${esc(t.tx)}</span><span class="tk"><b>${r(t.kcal)}<small>kcal</small></b><i aria-hidden="true">${U.znak}</i></span></button>`).join('')}</div>`}
+  return`<div class="tpk">${L.map((t,j)=>`<button class="tpc" data-a="prop" data-k="${k}" data-m="${m}" data-j="${j}"${t.lod?' data-z="lod"':''} aria-label="${esc(`${t.l}: ${t.cz}, ${r(t.kcal)} kcal`)}"><b class="tl">${esc(t.l)}</b><span class="tx">${esc(t.tx)}</span><span class="tk"><b>${r(t.kcal)}<small>kcal</small></b><i aria-hidden="true">${U.znak}</i></span></button>`).join('')}</div>`}
 export function calyDzien(k){const w=shift(k,-1),y=day(w);if(day(k).items.length||y.stol||new Set(y.items.map(i=>i.meal)).size<2)return'';
   ost.d=[{l:'Whole day '+jak(w),it:y.items,dzien:1}];return`<button class="tpd" data-a="prop" data-k="${k}" data-m="d" data-j="0">${esc(ost.d[0].l)} · ${r(tot(y.items).kcal)} kcal</button>`}
 export function wpiszProp(d){const m=+d.m,k=d.k,t=(ost[d.m]||[])[+d.j];if(!t)return;

@@ -37,7 +37,7 @@ const s0=sec(0);
 ok(await s0.locator('[data-a=editItem]').count()===3,'śniadanie: 4 pozycje w danych, 3 wiersze na ekranie');
 ok(await s0.locator('.stk').count()===1&&await s0.locator('.stk i').count()===1,'dwa jogurty: jeden wiersz jak stos (jedna karta pod spodem)');
 const r1=(await jrow().innerText()).replace(/\u00a0/g,' ');
-ok(r1.includes('2 × 350 g · B 46 · T 16 · W 70')&&(await jrow().locator(':scope > b').innerText())==='616','wiersz: „2 × 350 g”, makro i 616 kcal razem ('+r1.replace(/\n/g,' | ')+')');
+ok(/2 × 350 g$/m.test(r1)&&(await jrow().locator(':scope > b').innerText())==='616','wiersz: „2 × 350 g” i 616 kcal razem ('+r1.replace(/\n/g,' | ')+')');
 ok(await jrow().locator('.cnt').count()===0,'przy 2 sztukach bez liczby z boku');
 ok(await s0.locator('.stk').count()===1&&!(await p.locator('[data-a=editItem]',{hasText:'Pizza proteinowa'}).innerText()).includes('×'),'pojedynczy produkt wygląda jak dotąd');
 ok((await s0.locator('.sh span').innerText()).replace(/\D/g,'')===String(Math.round(2*308+803.2+327)),'suma śniadania liczy obie sztuki');
@@ -95,7 +95,7 @@ await tap('[data-a=savePortion]');await p.waitForTimeout(400);await zam();const 
 await er.click();await p.waitForSelector('#sheet .kes');await p.waitForTimeout(900);ok((await kes()).startsWith('3 jajka'),'poprawianie wpisu: dalej 3 jajka');await zam();
 
 // 8. „Jak wczoraj” w pustym obiedzie: 3× Jajko zamiast trzech nazw
-const t1=sec(1).locator('[data-a=prop]').first();ok((await t1.innerText()).includes('3× Jajko · Pomidor'),'szablon: „3× Jajko · Pomidor”');
+await p.locator('.dk [data-k=m1]').click();const t1=p.locator('.dk [data-a=prop]').first();ok((await t1.innerText()).includes('3× Jajko, pomidor')&&(await t1.getAttribute('aria-label')).includes('3× Jajko · Pomidor'),'szablon: „3× Jajko, pomidor”');
 await t1.click();await p.waitForTimeout(150);ok(await sec(1).locator('.stk').count()===1&&(await items()).filter(i=>i.meal===1&&i.name==='Jajko').length===3,'po „Jak wczoraj” trzy jajka w jednym wierszu');
 
 // 9. galeria do podglądu: 2, 3, 4 i 7 sztuk

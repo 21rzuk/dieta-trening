@@ -3,11 +3,11 @@
    l: gramy jednej garści, talerza albo porcji, gdy sztuk nikt nie liczy, z: ile części ma całość, gdy to coś znaczy („3 z 8 kawałków”), reszta to słowa z J}.
    Rysunek wybiera rzeczownik, który stoi w nazwie najwcześniej i przed „z”, „w”, „o” (jak regula() w core/miary.js), a gdy żaden nie pasuje, grupa produktu.
    Waga części: miara zapisana przy produkcie (kromka, szt., szklanka), a bez niej taka, żeby zwykła porcja była równą liczbą części. Bez DOM. Test: tests/kesy.js. */
-import {nz} from './util.js?v=1.38.0';
-import {BASE,grpAt} from './foods.js?v=1.38.0';
-import {miary,regula,typG} from './miary.js?v=1.38.0';
+import {nz} from './util.js?v=1.41.1';
+import {BASE,grpAt} from './foods.js?v=1.41.1';
+import {miary,regula,typG} from './miary.js?v=1.41.1';
 
-import {plFood} from './jezyk.js?v=1.38.0';
+import {plFood} from './jezyk.js?v=1.41.1';
 /* słowa: s = [1, 2 i więcej], c = całość, m = odrobina, k = co mówi pusty talerz. Ten blok wstawia tools/en.js zamiast polskiego (źródło: i18n/kesy.en.js). */
 const sl=(a,b,c,k,m)=>({s:[a,b||a+'s'],c,k,m});
 const J={

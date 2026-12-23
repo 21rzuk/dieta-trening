@@ -169,3 +169,6 @@ Pad thai|350|95|Makaron ryżowy ugotowany 250; Krewetki surowe 100; Jajko 56; To
 Kotlet sojowy panierowany|150|90|Kotlet sojowy suchy 100; Woda 200; Jajko 56; Bułka tarta 50; Olej rzepakowy 40
 Kawa latte|250|100|Espresso 60; Mleko 2% 190
 Cappuccino|180|100|Espresso 60; Mleko 2% 120
+Fish and chips|350|100|Ryba smażona w panierce 150; Frytki smażone 200
+Sałatka caprese|250|100|Mozzarella 100; Pomidor 130; Oliwa z oliwek 12; Bazylia świeża 5
+Placek po węgiersku|430|100|Placki ziemniaczane 200; Gulasz wieprzowy 200; Śmietana 18% 30

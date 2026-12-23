@@ -12,7 +12,7 @@ const MALE=/^(z|ze|w|we|na|do|i)$/,klucz=q=>q.split(/\s+/).filter(w=>w&&!MALE.te
 const MOWA=Object.fromEntries(Object.entries({'kurczak':'piers z kurczaka','filet z kurczaka':'piers z kurczaka','piers z indyka':'filet z indyka','indyk':'filet z indyka','ser':'ser zolty','bialy ser':'twarog poltlusty','ser bialy':'twarog poltlusty',
   'mielony':'kotlet mielony','schabowy':'kotlet schabowy','schaboszczak':'kotlet schabowy','ruskie':'pierogi ruskie','pomidorowka':'zupa pomidorowa','pomidorowa':'zupa pomidorowa','pomidorowa z makaronem':'zupa pomidorowa','pomidorowa z ryzem':'zupa pomidorowa z ryzem','paluszki':'paluszki slone','kielbasa':'kielbasa slaska','kielbaski':'kielbasa slaska','zupa dyniowa':'krem z dyni','dyniowa':'krem z dyni','zupa z dyni':'krem z dyni',
   'ogorkowa':'zupa ogorkowa','ogorkowka':'zupa ogorkowa','grzybowa':'zupa grzybowa','rosolek':'rosol','jajko gotowane':'jajko na twardo','jajko na miekko':'jajko na twardo','jajka na miekko':'jajko na twardo','jajko smazone':'jajko sadzone','kawusia':'kawa czarna','szejk':'koktajl bananowy','fryty':'frytki','browar':'piwo jasne','hotdog':'hot dog',
-  'buleczka':'bulka','pyry':'ziemniaki','avocado':'awokado','bekon':'boczek wedzony','placuszki':'racuchy','placuszki z jablkami':'racuchy','placki z jablkami':'racuchy','schab':'schab wieprzowy','koperek':'koperek','lazania':'lasagne','czipsy':'chipsy','hamburger':'burger wolowy','whey':'odzywka bialkowa','vinaigrette':'sos winegret','sos vinaigrette':'sos winegret','winegret':'sos winegret','platki migdalowe':'migdaly blanszowane','kotlet sojowy':'kotlet sojowy panierowany','latte':'kawa latte','kapucino':'cappuccino'}).map(([a,b])=>[klucz(a),b]));
+  'buleczka':'bulka','pyry':'ziemniaki','avocado':'awokado','bekon':'boczek wedzony','placuszki':'racuchy','placuszki z jablkami':'racuchy','placki z jablkami':'racuchy','schab':'schab wieprzowy','koperek':'koperek','lazania':'lasagne','czipsy':'chipsy','hamburger':'burger wolowy','whey':'odzywka bialkowa','vinaigrette':'sos winegret','sos vinaigrette':'sos winegret','winegret':'sos winegret','platki migdalowe':'migdaly blanszowane','kotlet sojowy':'kotlet sojowy panierowany','latte':'kawa latte','kapucino':'cappuccino','whopper':'burger wolowy','caprese':'salatka caprese','ryba z frytkami':'fish and chips'}).map(([a,b])=>[klucz(a),b]));
 
 /* Nazwy z jednej listy i pamięć, które pozycje mają dane słowo albo jego odmianę. W długim zdaniu z każdą literą zmienia się tylko ostatnie słowo,
    więc resztę bierzemy z pamięci, zamiast co literę czytać całą bazę. */
@@ -51,7 +51,7 @@ export function szukaj(raw,o){const Q=zwykle(raw,o.BASE);if(!Q.length)return szu
   return b?{L:[...new Set([...b.L.slice(0,3),...(w.s<33?w.L:[]),...b.L])].slice(0,o.ile||60),typo:false,s:b.s}:szukajD(raw,o)}
 
 function szukajW(raw,{moje=[],BASE,L=null,ile=60,dosl=0}){
-  const q=nz(raw).trim().replace(/\bkeczup/,'ketchup'),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
+  const q=nz(raw).trim().replace(/\bkeczup/,'ketchup').replace(/\b(mc) (?!d)/,'$1'),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
   if(ws.some(w=>w.length>2))rdzenie(BASE,L);
   // inne formy tego samego słowa; krótkich i liczb nie odmieniamy
   const inne=ws.map(w=>w.length<3||!/^[a-z]+$/.test(w)?[]:(R.formy.get(stem(w))||[]).filter(x=>!x.startsWith(w)&&x.startsWith(w.slice(0,2)))); // „pepsi” to nie „cola”, choć w zdaniu o posiłku tak

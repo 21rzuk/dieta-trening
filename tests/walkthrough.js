@@ -113,7 +113,7 @@ await tap('[data-a=add][data-m="0"]');await p.fill('#q','skyr');await p.waitForF
 await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
 await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');const favName=(await p.locator('#sheet h2').textContent()).trim();
 await p.fill('#g','150');await tap('#sheet [data-a=fav]');
-ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='true'&&(await p.locator('#toast span').textContent())==='Dodano do ulubionych','gwiazdka dodaje produkt do ulubionych ('+favName+')');await shot('07d-star');await tap('[data-a=close]');
+ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='true'&&!/ulubion/.test(await p.locator('#toast.on span').allTextContents()),'gwiazdka dodaje produkt do ulubionych, bez komunikatu na gramach ('+favName+')');await shot('07d-star');await tap('[data-a=close]');
 await tap('[data-a=add][data-m="1"]');
 ok((await p.locator('#fl .fh').first().textContent())==='Ulubione'&&(await p.locator('#fl .row').first().textContent()).includes(favName)&&await p.locator('#fl .row').first().locator('.st').count()===1&&await p.locator('#fl .fhint').count()===0,'ulubione na górze listy, z gwiazdką');await shot('07e-favs');
 let d0=(await items())[today].items.length;await tap('#fl [data-a=quick]');await p.waitForTimeout(200);let dq=(await items())[today].items,lq=dq[dq.length-1];

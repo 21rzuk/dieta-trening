@@ -386,6 +386,12 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 Wynik to liczba błędów, niewygód i drobiazgów, lista ekranów i przycisków, które zniknęły albo doszły, oraz `tests/tester/wynik/raport.html` ze zrzutami. Wszystko jest porównane z `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia. Części puszczone osobno (`OUT=a node tests/tester --tylko=zadania,zapis,losowo`, `OUT=b … --tylko=ekrany,pola`) składa w jeden raport `node tests/tester --razem=a,b`, też z `--zapisz`. Osobę dołożoną później (`--osoba=nauka`) `--po=b` prowadzi tylko tam, gdzie nie był jeszcze nikt z części `b`: kilkanaście sekund zamiast trzech minut. Klawiatury, aparatu i drgań prawdziwego iPhone'a tester nie widzi.
 
+Trzy próby w `tests/tester/proby` sprawdzają to, czego klikanie nie pokaże, każda w kilka sekund, na dowolnym folderze z wersją:
+
+- `stara-nowa.js /stara /nowa`: w telefonie jest prawdziwa stara wersja, na serwerze pojawia się nowa, a potem znika internet. Wpisy zostają, zakładki i szukanie działają (z `en/` po angielsku).
+- `terminy.mjs /wersja`: 30 tysięcy dni na sześciu planach, z opuszczonymi i odrobionymi treningami. Obiecane „jutro, …” ma się zgadzać z tym, co jest nazajutrz.
+- `przeglad-celu.mjs /wersja`: wszystkie zdania, jakie przegląd celu mówi czterem tysiącom wymyślonych osób, do przeczytania jednym ciągiem.
+
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
 
 `tests/literowki.js` sprawdza szukanie z jedną pomyłką w słowie („kurcak”, „serek wejski”): podobne nazwy pokazują się tylko wtedy, gdy zwykłe szukanie nic nie znajdzie, a jego wyniki i kolejność zostają bez zmian.

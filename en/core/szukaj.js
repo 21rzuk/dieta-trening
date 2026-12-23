@@ -22,6 +22,8 @@ const spisB=BASE=>spis(BASE,f=>nz(f.name)),spisL=L=>spis(L,f=>f.n),BEZ=new Set;
 
 const glowy=new WeakMap; // produkt -> słowa nazwy bez marki
 const slowa=f=>{let x=glowy.get(f);if(!x){const n=(f.n||nz(f.name)).replace(/\([^)]*\)?/g,' ');x=n.split(/[^a-z0-9,%]+/).filter(Boolean);glowy.set(f,x)}return x};
+/* „pepsi”, „lion”, „knoppers”: sama marka to zwykła odmiana, a nie „Pepsi Max Soda Mix”. Nazwa bez nawiasu, wielkości opakowania i słowa „classic”; z kilku takich odpada ta o kaloriach daleko od reszty (Pepsi z 2 kcal to pewnie zero). */
+const ROZM=/\([^)]*\)?|(^| )\d+([.,]\d+)? ?(x|szt|er|st|g|gr|kg|ml|cl|l)?(?![a-z0-9%.,])|\b(puszka|butelka|classic|klasyczn[a-z]*|original|oryginaln[a-z]*)\b/g,sama=n=>{const x=nz(n).replace(ROZM,' ');return/(?![a-z])\p{L}|%/u.test(x)?'':x.replace(/[^a-z0-9]+/g,' ').trim()},mediana=l=>l.sort((a,b)=>a-b)[l.length>>1];
 const listy=new WeakMap;let R={formy:new Map,wsz:new Set,pod:new Map,sl:''}; // formy: rdzeń -> słowa z nazw, wsz: te słowa, pod: słowo z literówką -> o które mogło chodzić; liczone raz dla każdej listy
 export function rdzenie(BASE,L){const x=listy.get(L||BASE);if(x){R=x;return}const wsz=new Set,formy=new Map;for(const f of BASE)for(const w of nz(f.name).split(/[^a-z]+/))if(w.length>2)wsz.add(w);if(L)for(const f of L)for(const w of f.n.split(/[^a-z]+/))if(w.length>2)wsz.add(w);
   for(const w of wsz){const s=stem(w),a=formy.get(s);if(a)a.push(w);else formy.set(s,[w])}spisB(BASE);if(L)spisL(L);listy.set(L||BASE,R={formy,wsz,pod:new Map,sl:''})}
@@ -75,5 +77,7 @@ function przejdz(q,ws,inne,moje,BASE,L,wzor,ile){
   const maja=S=>{const M=ws.map((w,i)=>S.ma(w,zb[i]));return i=>{for(const b of M)if(!b[i])return false;return true}},mB=maja(SB);
   for(let i=0;i<BASE.length;i++){const f=BASE[i],n=SB.N[i];if(wzor&&n.startsWith(wzor))daj(f,n,10);else if(mB(i))daj(f,n,n.startsWith(q)&&!/[a-z0-9]/.test(n[q.length]||'')||ws.length<2&&zb[0].has(slowa(f)[0])?20:n.startsWith(q)?20.5:21+stopien(f)*10+(ws.every(w=>n.includes(w))?0:1))}
   if(L){let fir=0;const m=[],mL=maja(spisL(L));for(let i=0;i<L.length;i++)if(mL(i)){const f=L[i];if(f.firma&&!ws.some(w=>w.length>2&&f.firma.includes(w))&&++fir>12)continue;const s=stopien(f);m.push([s,m.length,f])} // „burger”: piekarnie i sieci nie wypychają produktów ze sklepów
+    const G=q.length<3?[]:m.filter(([s,,f])=>!s&&f.n.startsWith(q)&&sama(f.name)===q),sr=mediana(G.map(x=>x[2].kcal)),po=mediana(G.map(x=>x[2].g).filter(g=>g!==100));
+    G.forEach((x,j)=>{const{kcal,g}=x[2],d=Math.abs(kcal-sr);if(d<=Math.max(5,.4*sr))x[0]=.03*j+(g!==100?Math.abs(g-po)/po:.05)+.3*d/(sr||1)-9}); // przodem popularna, o zwykłych kaloriach i zwykłej porcji (Snickers 50 g, a nie pół dużego)
     m.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);for(const[s,,f]of m.slice(0,40))daj(f,f.n,f.n.startsWith(q)?25:s?s*10+26:ws.some(w=>slowa(f)[0].startsWith(w))?26:32.5)}
   return o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,ile)}

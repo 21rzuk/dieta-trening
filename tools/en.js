@@ -28,6 +28,8 @@ const LATKI = {
     ["import {S} from", "import {plFood} from './jezyk.js?v=" + VER + "';\nimport {S} from"],
     ["export const grpAt=n=>{const s=nz(n)", "export const grpAt=n=>{const s=nz(plFood(n))"],
     ["const danie=n=>{const s=nz(n)", "const danie=n=>{const s=nz(plFood(n))"],
+    ["const potrawa=n=>{const s=nz(n)", "const potrawa=n=>{const s=nz(plFood(n))"],
+    ["const slodkie=n=>{const s=nz(n)", "const slodkie=n=>{const s=nz(plFood(n))"],
     ["export const stt=n=>{const s=nz(n)", "export const stt=n=>{const s=nz(plFood(n))"],
     ["return{own:1,ls:[o]};const s=nz(n);", "return{own:1,ls:[o]};n=plFood(n);const s=nz(n);"],
     [/export const DBV='[^']*'/, "export const DBV='en-" + stamp + "'"],

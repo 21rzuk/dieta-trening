@@ -340,7 +340,7 @@ bułeczki|^bul|45|110
 rogalik|^rogal|40|150
 pączka|^pacz(ek|ki)|50|100
 drożdżówki|^drozdzowka|60|150
-czekoladki|^czekolad|10|50
+czekoladki|czekolad|10|50
 batonika|baton|20|70
 lodów|^lody|50|200
 żelków|^zelki|15|60

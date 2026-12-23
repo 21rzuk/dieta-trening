@@ -113,10 +113,10 @@ Chipsy z pity|457|11.8|15.2|68.3|30|
 Chipsy ziemniaczane solone|532|6.4|34|53.8|30|
 Chleb brązowy z puszki|195|5.2|1.5|43.3|45|kromka:45
 Chleb cynamonowy|253|7|5.3|44.4|28|kromka:28
-Chleb pszenno-razowy|274|10.7|4.5|47.5|29|kromka:29
-Chleb pszenny jasny|238|10.7|2.1|43.9|28|kromka:28
-Chleb razowy pełnoziarnisty|252|12.4|3.5|42.7|32|kromka:32
-Chleb wieloziarnisty|265|13.4|4.2|43.3|26|kromka:26
+Chleb pszenno-razowy|274|10.7|4.5|47.5|35|kromka:35
+Chleb pszenny jasny|238|10.7|2.1|43.9|35|kromka:35
+Chleb razowy pełnoziarnisty|252|12.4|3.5|42.7|40|kromka:40
+Chleb wieloziarnisty|265|13.4|4.2|43.3|40|kromka:40
 Chleb włoski (ciabatta)|259|9.5|2.7|48.1|29|kromka:29
 Chleb z rodzynkami|274|7.9|4.4|52.3|32|kromka:32
 Chleb ziemniaczany|266|12.5|3.1|47.1|32|kromka:32
@@ -243,7 +243,7 @@ Gęś bez skóry surowa|161|22.8|7.1|0|150|
 Gęś ze skórą pieczona|305|25.2|21.9|0|150|
 Gęś ze skórą surowa|371|15.9|33.6|0|150|
 Gin|250|0|0|0.1|47|kieliszek 50 ml:47
-Ginger ale|34|0|0|8.8|52|kieliszek 50 ml:52
+Ginger ale|34|0|0|8.8|250|szklanka:250;puszka:330
 Gluten pszenny|370|75.2|1.9|13.8|10|
 Gorczyca mielona|508|26.1|36.2|28.1|2|łyżka:6.3;łyżeczka:2
 Gouda|356|24.9|27.4|2.2|30|
@@ -1189,9 +1189,9 @@ Makaron pełnoziarnisty suchy|szklanka:96
 Ziemniaki|szt.:213;mała szt.:170;duża szt.:369;szklanka:158
 Płatki owsiane|szklanka:86
 Musli|szklanka:129
-Chleb pszenny|kromka:28
-Chleb żytni|kromka:32
-Chleb pełnoziarnisty|kromka:32
+Chleb pszenny|kromka:35
+Chleb żytni|kromka:40
+Chleb pełnoziarnisty|kromka:40
 Bułka kajzerka|szt.:57
 Tortilla pszenna|szt.:48
 Wafle ryżowe|szt.:9
@@ -1263,7 +1263,7 @@ Kasza gryczana ugotowana|szklanka:178
 Kasza jaglana ugotowana|szklanka:184
 Komosa ryżowa sucha|szklanka:180
 Ryż brązowy suchy|szklanka:195
-Chleb tostowy|kromka:29;szklanka:48
+Chleb tostowy|kromka:25
 Pieczywo chrupkie|szt.:10;szklanka:58
 Mąka pszenna|szklanka:132
 Granola|szklanka:129
@@ -1280,7 +1280,7 @@ Rukola|liść:2;szklanka:21
 Fasola biała z puszki|szklanka:277
 Pomidory z puszki|szt.:111;mała szt.:82;duża szt.:164;łyżka:15
 Oliwki|szt.:2.7
-Ananas|plaster:175;szklanka:174
+Ananas|plaster:84;szklanka:174
 Mango|szt.:336;szklanka:174
 Śliwki|szt.:66;szklanka:174
 Brzoskwinia|szt.:150;mała szt.:130;duża szt.:175;szklanka:163

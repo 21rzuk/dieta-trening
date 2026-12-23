@@ -429,7 +429,8 @@ Cebula czerwona|40|1.1|0.1|9.3|60
 Ogórek gruntowy|15|0.7|0.1|3.6|80
 Ogórek małosolny|12|0.7|0.1|2.2|80
 Śliwki węgierki|46|0.7|0.3|11.4|100
-Młoda kapusta|25|1.3|0.1|5.8|150`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
+Młoda kapusta|25|1.3|0.1|5.8|150
+Kotlet sojowy suchy|321|49|1.4|20|25`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
 /* porcje domowe: [[etykieta, gramy], ...], np. [['szt.',118],['łyżka',15],['szklanka',250]]. Szukane po nazwie (nz), więc działają
    też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE. */
 const units=s=>s?s.split(';').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}):[];

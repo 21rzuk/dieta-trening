@@ -63,10 +63,10 @@ Brussels sprouts, raw|43|3.4|0.3|8.9|100|cup:93
 Peaches, dried|239|3.6|0.8|61.3|30|cup:169
 Peaches, canned in juice|44|0.6|0|11.6|100|cup:264
 Peaches, canned in syrup|72|0.5|0.2|18.4|100|slice:13;cup:235
-Chocolate pudding, ready to eat|142|2.1|4.6|23|100|
-Chocolate pudding made with 2% milk|111|3.3|2.1|19.8|100|cup:270
-Vanilla pudding, ready to eat|130|1.4|3.8|22.6|100|
-Vanilla pudding made with 2% milk|101|2.9|1.7|18.5|100|cup:270
+Chocolate pudding, ready to eat|142|2.1|4.6|23|150|
+Chocolate pudding made with 2% milk|111|3.3|2.1|19.8|250|cup:270
+Vanilla pudding, ready to eat|130|1.4|3.8|22.6|150|
+Vanilla pudding made with 2% milk|101|2.9|1.7|18.5|250|cup:270
 Bulgur, dry|342|12.3|1.3|75.9|60|cup:148
 Bulgur, cooked|83|3.1|0.2|18.6|150|tbsp:8.4;cup:192
 Chicken broth|6|0.6|0.2|0.4|263|cup:263
@@ -217,9 +217,9 @@ Navy beans, cooked|140|8.2|0.6|26.1|150|cup:192
 Mung beans, dry|347|23.9|1.1|62.6|60|tbsp:13;cup:219
 Mung beans, cooked|105|7|0.4|19.1|150|cup:213
 Pinto beans, cooked|143|9|0.7|26.2|150|tbsp:11;cup:181
-Baked beans in tomato sauce|94|4.8|0.4|21.1|100|cup:268
-Beans and pork in tomato sauce|94|5.2|0.9|18.7|100|cup:260
-Baked beans, homemade|155|5.5|5.2|21.6|100|cup:267
+Baked beans in tomato sauce|94|4.8|0.4|21.1|200|cup:268
+Beans and pork in tomato sauce|94|5.2|0.9|18.7|200|cup:260
+Baked beans, homemade|155|5.5|5.2|21.6|300|cup:267
 Green beans, canned|21|1.1|0.4|4.2|100|cup:143
 Green beans, cooked|35|1.9|0.3|7.9|100|cup:132
 Green beans, raw|31|1.8|0.2|7|100|cup:106
@@ -684,7 +684,7 @@ Wheat bran|216|15.6|4.2|64.5|10|cup:61
 Oats|389|16.9|6.9|66.3|50|cup:165
 Elderberries|73|0.7|0.5|18.4|100|cup:153
 Candied fruit|322|0.3|0.1|82.7|20|
-Oatmeal made with water|71|2.5|1.5|12|100|tbsp:15;cup:247
+Oatmeal made with water|71|2.5|1.5|12|300|tbsp:15;cup:247
 Pork tongue, braised|271|24.1|18.6|0|100|
 Pork tongue, raw|225|16.3|17.2|0|150|
 Beef tongue, cooked|284|19.3|22.3|0|150|
@@ -870,7 +870,7 @@ Butterhead lettuce|13|1.4|0.2|2.2|50|leaf:15;head:163;cup:58
 Romaine lettuce|17|1.2|0.3|3.3|50|leaf:6;cup:50
 Green leaf lettuce|15|1.4|0.1|2.9|50|leaf:4.8;head:360;cup:38
 Tuna salad|187|16|9.3|9.4|150|cup:217
-Potato salad|143|2.7|8.2|11.2|100|cup:264
+Potato salad|143|2.7|8.2|11.2|150|cup:264
 Salsa|29|1.5|0.2|6.6|30|tbsp:18;cup:275
 Pike-perch, baked|119|24.5|1.6|0|124|fillet:124
 Pike-perch, raw|93|19.1|1.2|0|159|fillet:159

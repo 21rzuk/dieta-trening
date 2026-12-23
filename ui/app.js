@@ -16,7 +16,7 @@ import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-z
 import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.41.1';
 import {GRUPY,NOWE,nowsze} from '../core/nowosci.js?v=1.41.1';
 import {rdzenie,szukaj} from '../core/szukaj.js?v=1.41.1';
-import {indeks,posilek,stem,zdanie} from '../core/zdanie.js?v=1.41.1';
+import {kandydaci,nazwySieci,posilek,stem,zdanie} from '../core/zdanie.js?v=1.41.1';
 import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,odhacz,pozycjeL,promo,promoTxt,sekcja,sklepy,wszystkieL,zamiana} from '../core/zakupy.js?v=1.41.1';
 import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,ustaw,zaleglyStol} from '../core/stol.js?v=1.41.1';
 import {planZ} from '../core/plan-zdanie.js?v=1.41.1';
@@ -567,7 +567,7 @@ function loadDB(){
 
 /* ---------- dodawanie jedzenia ---------- */
 let cand=[],oncand=[],addMeal=0,pick=null,newCode='';let adl=[],KA=null,zd=null; // adl: id pozycji dodanych w tym otwarciu arkusza; KA: produkty dla zdania; zd: rozpoznany posiłek
-const kandZ=()=>{const rc=recents(addMeal),seen=new Set,o=[];for(const f of[...rc,...kupLista(addMeal),...favList(rc),...Object.values(S.foods),...BASE]){const n=nz(f.name);if(!seen.has(n)&&f.g>0){seen.add(n);o.push({...f,units:unitsOf(f.name)})}}indeks(o);return o};
+const kandZ=()=>{const rc=recents(addMeal);return kandydaci([...rc,...kupLista(addMeal),...favList(rc),...Object.values(S.foods),...BASE],unitsOf)};
 function setFav(f,on,g){const id=favId(f.name);
   S.favs[id]=on?{name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g:Math.max(1,r(g||f.g||100)),...(f.code?{code:f.code}:{})}:{...(S.favs[id]||{}),name:f.name,off:1};put('favs',id)}
 let swapAlts=[],swapItem=null,parItem=null; // parItem: linia paragonu, dla której szukam produktu ręcznie
@@ -601,10 +601,11 @@ const drg=()=>{if(!SW)try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}};
 const szukam=()=>!!(($('#q')||{}).value||'').trim(); // przy szukaniu klawiatura ma zostać na ekranie, więc „+” dostaje palec wprost, bez przełącznika
 let kupAll=0; // „Pokaż wszystkie” w „Kupione ostatnio”
 function addedBox(){const L=adl.map(itm).filter(Boolean);return L.length?`<p class="fh">Dodane</p><div class="card" style="margin-bottom:16px">${L.map(i=>`<div class="row qa it"><div class="qx">${esc(i.name)}</div>${i.g>0?pas('g',gf(i.g),'g',`data-id="${esc(i.id)}"`)+`<b class="kc">${r(i.kcal)}</b>`:pas('kk',r(i.kcal),'kcal',`data-id="${esc(i.id)}"`)}</div>`).join('')}</div>`:''}
+const zSieci2=w=>DB?nazwySieci(w,DB.F||(DB.F=DB.L.filter(f=>f.firma)),typG):w; // „big mac i frytki”: rzeczy z sieci są tylko w dużej liście
 function zdBox(raw){ // kilka produktów w jednym zdaniu (mikrofon na klawiaturze albo pisanie): lista do sprawdzenia i jedno „Dodaj”
-  zd=null;if(raw.length<6||swapItem||parItem)return'';const res=zdanie(raw,KA||(KA=kandZ())),p=posilek(raw,res),q=nz(raw),jest=n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')};
+  zd=null;if(raw.length<6||swapItem||parItem)return'';const res=zSieci2(zdanie(raw,KA||(KA=kandZ()))),p=posilek(raw,res),q=nz(raw),jest=n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')};
   if(!p||p===1&&(BASE.some(f=>jest(nz(f.name)))||Object.values(S.foods).some(f=>jest(nz(f.name)))||DB&&DB.L.some(f=>jest(f.n))))return''; // „sos do spaghetti”, „pizza cztery sery”: jeden produkt o takiej nazwie, więc zwykłe szukanie
-  res.forEach(x=>{if(!x.brak&&!x.sure)x.alt=foodAlts({name:x.name,meal:addMeal}).slice(0,3)});zd=res;return zdHtml()}
+  res.forEach(x=>{if(x.brak||x.sure)return;const byl=new Set([nz(x.name)]);x.alt=[...x.inne||[],...x.inne?.[0]?.g?[]:foodAlts({name:x.name,meal:addMeal})].filter(a=>!byl.has(nz(a.name))&&byl.add(nz(a.name))).slice(0,3)});zd=res;return zdHtml()}
 function zdHtml(){const L=zd.filter(x=>!x.brak),k=x=>x.kcal*x.g/100;if(!L.length)return'';
   return`<div class="card">${zd.map((x,j)=>x.brak?`<div class="row"><div>${esc(x.txt)}<small>nie znam, wyszukaj osobno</small></div></div>`:`<div class="row qa it"><div class="qx">${esc(x.name)}${x.sure?'':'<small>sprawdź, czy o to chodzi</small>'}</div>${pas('zd',gf(x.g),'g',`data-j="${j}"`)}<b class="kc">${r(k(x))}</b><button class="ib" data-a="zdDel" data-j="${j}" aria-label="Usuń: ${esc(x.name)}">${IC.x}</button></div>${x.sure||!x.alt?'':`<div class="chips zda">${x.alt.map((a,i)=>`<button data-a="zdAlt" data-j="${j}" data-i="${i}">${esc(short(a.name))}</button>`).join('')}</div>`}`).join('')}</div><div class="zds"><button class="btn wide" data-a="zdAdd">Dodaj ${pl(L.length,'produkt','produkty','produktów')} · ${r(L.reduce((a,x)=>a+k(x),0))} kcal</button></div>`}
 function flist(){
@@ -1067,7 +1068,7 @@ const A={
     const f=samoK($('#q').value.trim()+' '+v+' kcal');if(!f)return;cand=[f];A.quick({i:0},el)}, // nieznane danie: nazwa zostaje, kalorie jednym stuknięciem
   kcInna(d,el){el.parentNode.innerHTML='<input id="kin" inputmode="numeric" autocomplete="off" aria-label="Kalorie" placeholder="kcal"><button data-a="kcDod">Dodaj</button>';pisz($('#kin'));gone()}, // dokładna liczba z menu, w miejscu trzech przybliżonych
   zdDel(d){zd.splice(+d.j,1);gone();if(zd.some(x=>!x.brak))$('#zdl').innerHTML=zdHtml();else{$('#q').value='';flist()}},
-  zdAlt(d){const x=zd[+d.j],a=x&&x.alt[+d.i];if(!a)return;Object.assign(x,{name:a.name,kcal:a.kcal,p:a.p,f:a.f,c:a.c,sure:true});$('#zdl').innerHTML=zdHtml()},
+  zdAlt(d){const x=zd[+d.j],a=x&&x.alt[+d.i];if(!a)return;Object.assign(x,{name:a.name,g:a.g||x.g,kcal:a.kcal,p:a.p,f:a.f,c:a.c,sure:true});$('#zdl').innerHTML=zdHtml()},
   zdAdd(){const L=zd.filter(x=>!x.brak),za=L.find(x=>!(x.g>0&&x.g<=LIM.g));if(za)return toast(`Popraw liczbę: ${short(za.name)} od 0 do ${LIM.g}\u00a0g`);const dd=day(cur,1),k=cur,o=[];for(const x of L){const n=x.n>1&&x.n%1===0&&!x.ch?x.n:1,g=x.g/n;for(let j=0;j<n;j++){const i={id:uid(),meal:addMeal,name:x.name,g,kcal:x.kcal*g/100,p:x.p*g/100,f:x.f*g/100,c:x.c*g/100};o.push(i);dd.items.push(i)}}
     put('days',k);zd=null;close();render();toast('Dodano: '+pl(L.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!o.includes(i));put('days',k);render()})},
   fav(d,el){const f=pick&&pick.f;if(!f)return;gone();const on=!isFav(f.name),g=num(($('#g')||{}).value)||f.g||100,id=favId(f.name),was=S.favs[id];

@@ -31,6 +31,7 @@ import * as PLY from './albumy.js?v=1.44.0';
 import * as TR from './trening.js?v=1.44.0';
 import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.44.0';
 import {drgIn,pas,pasInit,pasN} from './pas.js?v=1.44.0';
+import * as TZ from './zdanie-trening.js?v=1.44.0';
 import {kes} from '../core/kesy.js?v=1.44.0';
 import {kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ} from './kesy.js?v=1.44.0';
 import {srednio} from '../core/typowe.js?v=1.44.0';
@@ -175,6 +176,7 @@ const DKP=['Śniadanie','Obiad','Kolacja','Przekąska'],ileM=m=>day(cur).items.f
 const wagi=()=>Object.keys(S.days).filter(k=>S.days[k].weight).sort(),nieWazy=()=>!wagi().length&&Object.keys(S.days).filter(k=>S.days[k].items.length).length>6,wazyS=()=>{const t=today();return wagi().filter(k=>k<t&&k>=shift(t,-7)).length>=3}; // waży się regularnie: rano waga jest pierwsza. nieWazy: tydzień wpisów i ani jednej wagi, więc nie zaczepiamy (wagę zapisze w Kalendarzu)
 const wagaP=()=>{const w=day(today()).weight;if(!w&&!lastW())return dkBtn('data-a="wagaA"','+ Waga');return`<div class="pls row qa it">${wagi().length>1?`<button class="inne" data-a="wagaA">${IC.chart}Wykres</button>`:''}${pas('wt',d1(w||lastW()),'kg')}${w?'':'<button class="btn" data-a="wSame">Zapisz wagę</button>'}</div>`}; // wykres po lewej, żeby palec na liczbie nie dojeżdżał do brzegu ekranu
 const mowB=m=>`<button class="ib mwb" data-a="mow" data-m="${m}" aria-label="Powiedz, co było">${IC.mik}</button>`; // mówienie stoi pod prawym kciukiem przy każdym posiłku, także obok gotowych zestawów
+const mowT=()=>`<button class="ib mwb" data-a="tzMow" aria-label="Powiedz zrobiony trening">${IC.mik}</button>`; // trening zrobiony bez telefonu, mówiony po powrocie: ui/zdanie-trening.js
 const posilekP=m=>{const k=ileM(m)?'':karta(cur,m);return k?`<div class="pls dkm"><div class="naCz">${k}</div><button class="inne" data-a="add" data-m="${m}" aria-label="${MEALS[m]}: coś innego">${IC.plus}${DKP[m]}</button>${mowB(m)}</div>`:`<div class="pls dkm"><button class="btn" data-a="add" data-m="${m}">+ ${DKP[m]}</button>${mowB(m)}</div>`};
 const dkBtn=(a,t,x='')=>`<div class="pls"><button class="btn" ${a}>${t}</button>${x}</div>`,dkX=(a,l)=>`<button class="ib" ${a} aria-label="${l}">${IC.x}</button>`;
 function dodatek(gotowe){ // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia dopiero, gdy posiłki są wpisane, a nowa lista zakupów od 14 albo po posiłkach
@@ -225,7 +227,7 @@ function nag(){
 function vTrening(){
   const a=active();if(a)return vWorkout(a);
   const nag1=trainOnly()?nag():''; // kto nie otwiera Diety, przypomnienie o kopii widzi tutaj
-  return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC)+nag1+TR.progres()+TR.historia();
+  return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC,mowT())+nag1+TR.progres()+TR.historia();
 }
 let klI=null,klC=false; // rozwinięty klocek na plakacie; klC: rysowanie po zmianie klocka, krążki nie wjeżdżają od nowa
 let trSel=null; // plan wybrany w pasku na dole Treningu; null: aplikacja sama pokazuje najbliższy
@@ -1125,6 +1127,7 @@ const exList=()=>{const w=active()||{id:'',ex:(klPl()||{ex:[]}).ex},cz=exCz,q=nz
     :`<p class="cap" style="padding-left:0">Nie ma go na liście. Wpisz pełną nazwę i stuknij przycisk niżej.</p>`};
 const exCzH=()=>`<div class="czs" id="xcz">${CZ.map(([k,t])=>`<button data-a="exCzS" data-k="${k}" aria-pressed="${exCz===k}">${t}</button>`).join('')}</div>`;
 const exCzU=k=>{exCz=k;const s=$('#xcz'),x=s.scrollLeft;s.outerHTML=exCzH();$('#xcz').scrollLeft=k?x:0};
+let tzW=null,tzT='';const tzRys=()=>{const v=tzT=$('#tzq').value,o=v.trim()?(tzW=TZ.nowy(v,trSel),TZ.lista(tzW,v)):null;$('#tzl').innerHTML=o?TZ.rysuj(o):v.trim().length>12?'<p class="cap" style="padding-left:0">Jeszcze nic nie rozumiem. Potrzebne są ćwiczenie, serie i ciężar.</p>':'';return o}; // tzT: tekst zostaje, gdy arkusz zamknie się przypadkiem
 const exPick=(b,d)=>`${exCzH()}<input id="xn" placeholder="Szukaj albo wpisz własne" aria-label="Nazwa ćwiczenia" autocomplete="off" autocorrect="off" enterkeyhint="done"><div id="xl" style="margin-top:12px">${exList()}</div><button class="btn wide" style="margin-top:12px" id="xb" hidden data-a="${d}"${exE&&active()?` data-e="${active().ex.indexOf(exE)}"`:''}>${b}</button>`;
 const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Waga dziś','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Dzisiejsza jest już zapisana.':lw?'Ostatnia waga':''}</p><button class="btn wide" data-a="saveW">Zapisz wagę</button></div>`;
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
@@ -1387,6 +1390,11 @@ const A={
   setAdd(d){const w=active(),e=w.ex[+d.e],l=e.sets[e.sets.length-1];if(e.sets.every(s=>s.done))selS={x:e,s:e.sets.length};e.sets.push({w:l?l.w:'',r:l?l.r:'',done:false});put('workouts',w.id);render();nxShow()},
   exCzS(d){$('#xn').value='';$('#xb').hidden=true;exCzU(d.k);$('#xl').innerHTML=exList()}, // albo partia, albo szukanie: tekst zawsze szuka w całej liście
   exAdd(){exE=null;exCz='';sheet('Dodaj ćwiczenie',exPick('Dodaj','exSave'))},
+  /* Zrobiony trening mówiony po powrocie: duże pole, klawiatura z mikrofonem, a pod polem rośnie lista serii. Jak A.mow na Diecie. d.t: gotowy tekst, na przykład notatka ze skrótu. */
+  tzMow(d){TZ.czysc();sheet('Powiedz trening',`<textarea id="tzq" rows="3" autocomplete="off" enterkeyhint="done" aria-label="Co było na treningu" placeholder="Na przykład: 5x8 ława, 100 kilo każda seria, 4x10 wiosło 80"></textarea>${(+lsGet('fit.mow')||0)<3?'<p class="mwh">Stuknij mikrofon na klawiaturze i mów</p>':''}<div id="tzl"></div>`,'',null,'tr-mow');const q=$('#tzq');q.value=d&&d.t||tzT;if(q.value)tzRys();if(!(d&&d.t))pisz(q)},
+  tzNowy(){const o=tzRys();if(!o||!o.ile)return;const x=TZ.nowyZapis(tzW,o);TZ.czysc();tzT='';lsSet('fit.mow',String((+lsGet('fit.mow')||0)+1));put('workouts',x.id);trSel=null;close();render();
+    toast((x.pr?'Nowy rekord: '+x.pr+'. ':'')+(x.przed?'Dopisane do: ':'Zapisane: ')+x.name+', '+pl(o.ile,'seria','serie','serii'),()=>{if(x.przed){S.workouts[x.id]=x.przed;put('workouts',x.id)}else del('workouts',x.id);render()})},
+  tzP(d){TZ.popraw(d.k,d.n?{name:d.n}:{kg:+d.w});const y=$('#sheet').scrollTop;tzRys();$('#sheet').scrollTop=y;gone()},
   exQuick(d){$('#xn').value=d.n;d.e!=null?A.exSwapSave(d):A.exSave()},
   exNote(d){const w=active(),e=w.ex[+d.e];sheet('Notatka: '+e.name,`<textarea id="exn" aria-label="Notatka" rows="3" maxlength="200" placeholder="np. siedzisko 4, chwyt szeroki">${esc(exNote(e.name))}</textarea><button class="btn wide" style="margin-top:12px" data-a="exNoteSave" data-e="${d.e}">Zapisz</button>`)},
   exNoteSave(d){const w=active(),e=w.ex[+d.e],v=$('#exn').value.trim().slice(0,200),m={...(S.settings.exn||{})};if(v)m[nz(e.name)]=v;else delete m[nz(e.name)];S.settings.exn=m;put('settings','main');close();render();toast(v?'Notatka zapisana':'Notatka usunięta')},
@@ -1627,6 +1635,7 @@ document.addEventListener('input',e=>{
   if(t.id==='q'){if(t.value)$('#toast').classList.remove('on');flist()}else if(t.id==='g')pv(); // komunikat o poprzednim produkcie nie zasłania nowych wyników
   else if(t.id==='etn'&&ety&&ety.wl)wlLicz('etn');
   else if(NB[t.id])nbSync(t,t);
+  else if(t.id==='tzq')tzRys();
   else if(t.id==='xn'){if(exCz&&t.value.trim())exCzU('');$('#xl').innerHTML=exList();$('#xb').hidden=!t.value.trim()}
   else if(t.dataset.ai!=null){const x=aiRes&&aiRes.items[+t.dataset.ai];if(x){x.g=num(t.value);const el=$('#air'+t.dataset.ai);if(el)el.textContent=avTxt(av(x));aiTot()}}
   else if(t.dataset.f){const w=active(),f=t.dataset.f,v=t.value.replace(',','.'),s=w&&((w.ex[+t.dataset.e]||{}).sets||[])[+t.dataset.s];if(s&&!(s.done&&badNum(v,f==='w'?LIM.kg:LIM.r))){setVal(w,+t.dataset.e,+t.dataset.s,f,v,t);persist()}} // zrobiona seria jest już zapisem: zła liczba nie wchodzi do niego nawet na czas pisania
@@ -1642,7 +1651,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='prf'){const f=t.files&&t.files[0];t.value='';if(f)parPhoto(f)}
   else if(t.id==='aif'){aiFile=t.files&&t.files[0]||null;const im=$('#aip');if(im){if(im.src)URL.revokeObjectURL(im.src);if(aiFile){im.src=URL.createObjectURL(aiFile);im.hidden=false}else{im.removeAttribute('src');im.hidden=true}}}
 });
-document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){const mow=e.target.rows;if(mow)e.preventDefault();e.target.blur();if(!zd&&!mow)A.online()}else if(e.target.id==='code')A.codeGo();else if(e.target.id==='zkq')A.zkDop();else if(e.target.id==='kin')A.kcDod({},e.target)}); // cały posiłek jest już rozpoznany: „Szukaj” na klawiaturze tylko ją chowa
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){const mow=e.target.rows;if(mow)e.preventDefault();e.target.blur();if(!zd&&!mow)A.online()}else if(e.target.id==='code')A.codeGo();else if(e.target.id==='zkq')A.zkDop();else if(e.target.id==='tzq'){e.preventDefault();e.target.blur()}else if(e.target.id==='kin')A.kcDod({},e.target)}); // cały posiłek jest już rozpoznany: „Szukaj” na klawiaturze tylko ją chowa
 document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.f)t.dataset.was=t.value; // liczba sprzed pisania
   if(t.matches&&t.matches('input[inputmode=numeric],input[inputmode=decimal]')){t.select();setTimeout(()=>{if(document.activeElement===t)try{t.select()}catch(_){}},0)}}); // stuknięcie w liczbę zaznacza ją: nowa wartość zastępuje starą bez kasowania
 const inSh=el=>!!el.closest('#sheet'),wDif=v=>{const x=r1(v-lastW());return x?(x>0?'+':'−')+d1(Math.abs(x))+' kg':'bez zmian'};

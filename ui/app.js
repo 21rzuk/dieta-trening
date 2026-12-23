@@ -84,8 +84,8 @@ function closeStale(){ // trening bez ruchu od 4 godzin (zapomniane Zakończ): z
 /* Komunikat zasłania to, co pod nim, więc łapie dotyk na całej szerokości: stuknięcie w napis albo ruch palcem tylko go chowa. Gaśnie ćwierć sekundy (klasa ga)
    i tyle jeszcze trzyma dotyk, więc spóźnione albo podwójne stuknięcie nie trafia w rzecz, która była pod spodem. Palec na przycisku zatrzymuje znikanie. */
 let tT;const tZa=ms=>{clearTimeout(tT);$('#toast').classList.remove('ga');tT=setTimeout(tKon,ms)},tKon=()=>{clearTimeout(tT);$('#toast').classList.add('ga');tT=setTimeout(()=>$('#toast').classList.remove('on','ga'),250)};
-function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Cofnij';b.onclick=e=>{if(e.detail&&fresh(b))return;undo();t.classList.remove('on')};b.onpointerdown=()=>tZa(2000);t.classList.add('on');tZa(co?9000:undo?6000:2600)}
-for(const n of['click','touchmove'])$('#toast').addEventListener(n,e=>{if(!e.target.closest('button')&&!(n==='click'&&fresh($('#toast'))))tKon()},{passive:true}); // fresh: drugie szybkie stuknięcie w przycisk, po którym komunikat wyjechał, jeszcze go nie chowa
+function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Cofnij';b.onclick=e=>{if(e.detail&&fresh(b,20))return;undo();t.classList.remove('on')};b.onpointerdown=()=>tZa(2000);t.classList.add('on');tZa(co?9000:undo?6000:2600)}
+for(const n of['click','touchmove'])$('#toast').addEventListener(n,e=>{if(!e.target.closest('button')&&!(n==='click'&&fresh($('#toast'),20)))tKon()},{passive:true}); // fresh: drugie szybkie stuknięcie w przycisk, po którym komunikat wyjechał, jeszcze go nie chowa
 /* Klawiatura telefonu zakrywa dół strony zamiast ją zmniejszyć. --kb i --kt: ile okna ubywa z dołu i z góry (style: body.kb). Miary są z visualViewport, a nie
    z getBoundingClientRect: gdy iPhone sam podjedzie stroną do pola, prostokąty na niej liczą się już od góry widocznej części i miejsce ubywałoby dwa razy.
    Pole w arkuszu dostaje kursor przez pisz(): arkusz najpierw robi miejsce na klawiaturę (jej wysokość pamięta fit.kb0 dla liter i fit.kb1 dla liczb), a dopiero potem
@@ -133,7 +133,7 @@ const setBad=(ei,si)=>wrong(['w','r'].map(f=>[document.querySelector(`input[data
 // gone: drugie stuknięcie ma nie działać, nawet gdy data-* są takie same: wiersze listy mają numery, a ptaszek serii i gwiazdka by się odznaczyły. fresh: liczba do przesuwania (pas-n) albo „Cofnij”, które właśnie wjechały pod palec. performance.now, bo zegar telefonu może się przestawić.
 const shut={t:-1e3,x:0,y:0,k:''},gone=(x=shut.x,y=shut.y)=>Object.assign(shut,{t:performance.now(),x,y,k:null});
 const dwaR=el=>!el?300:el.closest('.dz .pls')?600:el.closest('.set.nx')?450:300; // na pulpicie Diety i na pulpicie treningu w miejsce zapisanej rzeczy wjeżdża następna, z takim samym ptaszkiem pod palcem: drugie stuknięcie czeka dłużej. Serie odhaczane jedna po drugiej co pół sekundy mają wejść wszystkie
-const fresh=el=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<dwaR(el)&&shut.x>q.left&&shut.x<q.right&&shut.y>q.top&&shut.y<q.bottom};
+const fresh=(el,m=0)=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<dwaR(el)&&shut.x>q.left-m&&shut.x<q.right+m&&shut.y>q.top-m&&shut.y<q.bottom+m}; // m: tyle px obok też się liczy, bo palec nie trafia dwa razy w ten sam punkt
 const close=()=>{if($('#shade').classList.contains('on'))gone();stopScan();PLY.stop();swapItem=null;parItem=null;ety=null;$('#shade').classList.remove('on');$('#v').inert=false;$('#sheet').innerHTML='';$('#sheet').className='';kbSpr()}; // inert: strzałka nad klawiaturą nie wejdzie w pole serii schowane pod arkuszem
 
 /* ---------- widoki ---------- */

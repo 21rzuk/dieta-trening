@@ -22,6 +22,12 @@ const otworz=async(t,o={},ekran={width:390,height:844})=>{const c=await br.newCo
   return{p,c,tap,st,zak,wyb}};
 const Z='2026-11-18',CZ='Śniadanie,Obiad,Kolacja,Przekąski';
 
+// „+” tuż nad „Cofnij”, a drugie szybkie stuknięcie kilka pikseli niżej: wpis zostaje
+{const{p,c,tap,st}=await otworz(Z);await tap('.dk [data-a=add]');await p.locator('#sheet input').first().fill('ser');await p.clock.runFor(900);const ile=async()=>((await st()).days[Z]||{items:[]}).items.length;
+ const m=await p.evaluate(()=>{const t=document.querySelector('#toast');t.classList.add('on');t.querySelector('button').hidden=false;const b=t.querySelector('button').getBoundingClientRect();t.classList.remove('on');const s=document.querySelector('#sheet'),q=[...s.querySelectorAll('[data-a=quick]')].pop().getBoundingClientRect();s.scrollTop+=q.top+q.height/2-(b.top-6);const e=[...s.querySelectorAll('[data-a=quick]')].pop().getBoundingClientRect();return{x:e.left+e.width/2,y:e.top+e.height/2,gora:b.top}});
+ await p.touchscreen.tap(m.x,m.y);await p.clock.runFor(60);const po=await ile(),pod=await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.textContent,[m.x,m.gora+4]);await p.touchscreen.tap(m.x,m.gora+4);await p.clock.runFor(60);
+ ok(po===1&&pod==='Cofnij'&&await ile()===1,`drugie szybkie stuknięcie obok pierwszego nie cofa wpisu: ${po}, ${pod}, ${await ile()}`);await p.clock.runFor(400);await tap('#toast button');ok(!await ile(),'po chwili „Cofnij” działa');await c.close()}
+
 {const{p,c,tap,st,zak,wyb}=await otworz(Z);ok(await zak()==='Waga,*Śniadanie,Obiad,Kolacja,Przekąski','rano: '+await zak());
  const m=await p.evaluate(()=>{const c=[...document.querySelectorAll('.dk button,.dk pas-n,.di button')].filter(e=>e.getBoundingClientRect().left<innerWidth-60||!e.closest('.tpk')).map(e=>e.getBoundingClientRect());return{min:Math.round(Math.min(...c.map(q=>Math.min(q.width,q.height)))),dol:Math.round(document.querySelector('.dk').getBoundingClientRect().bottom-document.querySelector('#nav').getBoundingClientRect().top),h:document.documentElement.scrollHeight-innerHeight,bok:document.documentElement.scrollWidth-innerWidth}});
  ok(m.min>=44&&Math.abs(m.dol)<=2&&m.h<=0&&m.bok<=0,'pulpit stoi na nawigacji, ekran się nie przewija, wszystko co najmniej 44 px: '+JSON.stringify(m));await p.screenshot({path:`${__dirname}/zrzuty/pulpit-${arg}.png`});

@@ -324,7 +324,7 @@ function trafienia(t,J){
 
 /* wszystkie produkty zaczynające się w kawałku s: [koniec, kandydat, punkty, ...] */
 function odcinki(T,s,J){
-  const out=[];let A=null,przy=0,ii=0,ile=0,op=0;
+  const out=[];let A=null,przy=0,ii=0,ile=0,op=0,pel=0; // pel: dokąd sięga cała nazwa z kilku słów
   for(let j=s;j<T.length&&ile<7;j++){const t=T[j];
     if(t.t==='p'){przy=1;continue}if(t.t==='i'){ii=1;continue}if(t.t!=='w')break;
     let m=trafienia(t,J),B=new Map;if(m&&t.bez)m=new Map([...m].filter(([c])=>/ bez /.test(c.n)));
@@ -334,10 +334,10 @@ function odcinki(T,s,J){
     A=B;ile++;let b=null;const wsz=[];
     for(const[c,y]of A){if(!y.tr||!y.rdzen&&!y.dom||ii&&!c.spoj||y.lit&&ile<2&&!(y.b&1))continue;
       // samo „kurczak” to pierś z kurczaka, więc nieobecna głowa nazwy nic nie kosztuje
-      const p=y.v-(y.dom===1&&ile<2?y.kara:c.P)-c.kol-op+(y.dom?.25+(y.b&1||ile<2?0:c.kg):0)-(y.rdzen&&y.zw&&!przy?.3:0)-(y.pz&&y.rdzen&&!y.dom?.4:0),w={c,p,y};wsz.push(w);if(!b||p>b.p)b=w}
+      const p=y.v-(y.dom===1&&ile<2?y.kara:c.P)-c.kol-op+(y.dom?.25+(y.b&1||ile<2?0:c.kg):0)-(y.rdzen&&y.zw&&!przy?.3:0)-(y.pz&&y.rdzen&&!y.dom?.4:0),w={c,p,y};wsz.push(w);if(ile>1&&c.P-y.kara<.011)pel=j+1;if(!b||p>b.p)b=w}
     if(b&&ile<2&&b.p<.55)b=null; // samo „owoce” to nie owoce kandyzowane
     if(b)out.push({j:j+1,c:b.c,p:b.p,reszta:b.c.P-b.y.kara,ile,lit:b.y.lit,dom:b.y.dom,glowa:b.y.b&1,lekka:b.c.kg<.4,wsz})}
-  return out}
+  out.pel=pel;return out}
 
 /* „Zimne piwo”, „wiejska kiełbasa”, „panierowany kalafior”: przymiotnik stoi przy jedzeniu, a razem nie ma ich w żadnej nazwie. Sam dostałby osobny produkt
    (nóżki w galarecie, serek wiejski, schabowy), więc odpada, a jedzenie prosi o sprawdzenie, gdy przymiotnik naprawdę coś zmienia. */
@@ -390,6 +390,7 @@ export function zdanie(tekst,kandydaci){
         daj(f(i+1,dolacz?m===3?2:m===5?4:m:t.opc&&(m===2||m===4)?m:0,d),t.bez||t.opc?-.05:dolacz&&STANS.test(t.s)?-.1:-.55,t.bez||t.opc&&m!==1?null:{brak:i,dolacz,a:m===1?a:-1});
         const pr=T[i-1]?.t==='p'?T[i-1].r:'',dz=(m===2||m===4)&&fraza(T[i-1],t)?.8:0,z=t.bez?-2:pr[0]==='z'&&i>1?t.nar===1||T[i-2].t==='A'?0:t.nar?-.15:T[i-2].s==='zup'?-1.4:-.5:pr[0]==='w'?-.3:0;
         for(const o of t.opc&&pr?[]:od[i]||(od[i]=odcinki(T,i,J))){if(etyk&&o.ile<2&&!o.dom&&!o.c.f.rc)continue;let v=o.p-.3+z-dz-(przym&&!o.glowa&&!o.dom?o.lekka?m===2&&!pr?1.25:0:m===2||m===4?1:.5:0)-(STANS.test(t.s)&&(m===2||m===4)?.3:0)-(o.ile<2&&!o.dom&&GOLE.test(t.s)?.4:0),nd=d; // „skyr waniliowy” to nie skyr i wafle waniliowe
+          if(o.j<od[i].pel)v-=.4; // „kawa z mlekiem”: cała nazwa z listy, więc nie dzieli się jej na dwie rzeczy z wczoraj
           if(m===1&&!szt(T[a])){v-=(d===2?T[a].u?.1:.3:0)+(nom(t)?T[a].u||T[a].m?.45:.15:0);nd=1}
           daj(f(o.j,m===1?4:2,nd),v,{prod:o,i,a:m===1?a:-1})}}}
     memo.set(key,best);return best}

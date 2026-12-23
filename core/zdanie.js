@@ -77,6 +77,7 @@ const zgoda=(p,r)=>(/a$/.test(p)?/a$/:/e$/.test(p)?/[oeiy]$/:/[bcdfghjklmnprstwz
 
 /* Dania mówione kilkoma słowami, z których każde ma swój produkt. „Spaghetti z pesto” to makaron, „barszcz biały” żurek, a „sałatka z fetą” grecka. */
 const PO_Z=/^ze?$/,LOKAL=/^(kfc|orlenu?|zabki|zabce|mcdonald\w*|maka|maca|lidla|biedronki|subwaya?|burger|pizzerii|piekarni|sklepu)$/;
+const KREM=[[/^pomidor/,'pomidorowa'],[/^brokul/,'brokulowa'],[/^kalafior/,'kalafiorowa'],[/^(grzyb|pieczar)/,'grzybowa'],[/^(ziemniak|kartofl)/,'ziemniaczana']];
 const SOKI=[[/^pomarancz/,'pomaranczowy'],[/^jabl/,'jablkowy'],[/^grejpfrut/,'grejpfrutowy'],[/^pomidor/,'pomidorowy'],[/^ananas/,'ananasowy'],[/^winogron/,'winogronowy'],[/^zurawin/,'zurawinowy']],NASOK=/^(marchew|marchwi|burak|malin|porzeczk|wisni|aroni|brzoskwin|grusz|seler|mango|truskaw|banan|jagod|borowk|kapust|ogork)/;
 const PIWA=/^(tyski(e|ego|ch)|zubr(a|y|ow)?|lech(a|y|ow)?|harnas(ia|ie|iow)?|perl(a|y|e)|warki?|warke|tatr(a|y|e)|okocim(ia|y|ie)?|kasztelan(a|y)?|heineken(a|y)?|carlsberg(a|i)?|coron(a|y|e)|lomz(a|y|e)|specjal(a|e|y)?|wojak(a|i)?|guinness(a|y)?|zywiec|zywca|zywce|browar(a|y|ek|ki|ka|ow)?|pilsner(a|y)?|budweiser(a|y)?)$/;
 function dania(T){
@@ -105,10 +106,13 @@ function dania(T){
     else if(/^salatk/.test(r)&&w==='feta')mk(i+1,'grecka',2);
     else if(/^tortil/.test(r)&&/^kurcz|^indyk/.test(w)&&!/^(warzyw|salat)/.test(R(i+3)||R(i+4)))mk(i,'wrap');
     else if(/^tart[aeyi]$/.test(r)&&T[i-1]?.t!=='w'&&!/^cytryn/.test(n)&&!/^orzech/.test(w))T[i]={...T[i],s:'#tarta'}; // ciasto, a nie bułka tarta
-    else if(r==='krem'&&/^pomidor/.test(w)){mk(i+1,'pomidorowa',2);mk(i,'zupa');if(/^zup/.test(R(i-1)))T.splice(i--,1)}
+    else if(r==='krem'&&!(z(i+3)&&/^pusz/.test(R(i+4)))&&KREM.some(k=>k[0].test(w))){mk(i+1,KREM.find(k=>k[0].test(w))[1],2);mk(i,'zupa');if(/^zup/.test(R(i-1)))T.splice(i--,1)}
     else if(/^slodki/.test(r)&&T[i-1]?.r==='cos')T[i]={...T[i],s:'#cos'};
     else if(/^(zielon|czerwon|zolt)/.test(r)&&/^jabl/.test(n))T.splice(i,1);
     if(/^zur/.test(R(i))&&z(i+1))for(let k=i+2;k<T.length&&/^[wpi]$/.test(T[k].t);k++)if(/^bial/.test(R(k))&&/^kielb/.test(R(k+1)))T.splice(k,1)} // „żurek z jajkiem i białą kiełbasą”
+  // „chleb z żółtym serem trzy kromki”, „tosty z dżemem dwa”: ilość na końcu należy do pieczywa, a nie do dodatku
+  for(let i=0;i<T.length;i++)if(/^(chleb|tost|kanap|bulk|bulecz)/.test(R(i))&&z(i+1)&&!/^[AI]$/.test(T[i-1]?.t||'')){let k=i+2;while(T[k]&&(T[k].t==='w'||T[k].t==='i'&&T[k+1]?.t==='w'&&T[k+1].nar))k++;
+    const A=T[k];if(A?.t==='A'&&!A.m&&k>i+2&&(A.u==='kromka'||!A.u&&A.n>=2&&A.n<=6&&A.n%1===0)&&(!T[k+1]||/^[|i]$/.test(T[k+1].t))){T.splice(k,1);T.splice(i,0,A);i++}}
   return T}
 
 /* Tekst -> kawałki: {t:'w'} słowo, {t:'A'} ilość, {t:'p'} przyimek, {t:'i'} spójnik, {t:'f'} wypełniacz, {t:'|'} przecinek. */
@@ -336,7 +340,9 @@ export function zdanie(tekst,kandydaci){
       ost.A=ost.A?{...ost.A,n:ost.A.n/2}:s>=100?{...A,u:'szt.'}:A.pol>1?null:{...A,u:'porcja'};ost.po=ost.A?1:0;ost.b=A.b}
     else if(c.po!==undefined){const A=T[c.po];ost.A=A.kaz&&ost.A&&!ost.A.m?{...A,n:A.n*ost.A.n}:A;ost.po=1;ost.b=T[c.po].b}
     else if(c.dolacz&&ost&&!ost.brak){const s=T[c.brak].s,k=STANS.test(s)&&ost.o.wsz.filter(x=>slowa(x.c.n).some(q=>stem(q)===s||T[c.brak].got&&s==='surow'&&stem(q)==='such')).sort((x,y)=>y.p-x.p)[0]; // „ryż 100 g ugotowany”
-      if(k)ost.o={...ost.o,c:k.c},ost.stan=1;else if(!T[c.brak].got)ost.obce=1;ost.b=T[c.brak].b}
+      if(k)ost.o={...ost.o,c:k.c},ost.stan=1;else if(!T[c.brak].got){
+        if((PIECZYWO.test(ost.o.c.n)||/^kanap/.test(ost.o.c.n))&&T[c.brak-1]?.t==='p'&&PO_Z.test(T[c.brak-1].r)&&(/e$/.test(T[c.brak].r)||!PRZYM.test(T[c.brak].r))&&!T[c.brak].bez&&T[c.brak+1]?.t!=='w'){const ch=/^kanap/.test(ost.o.c.n)&&jedno('chleb');if(ch)ost.o={...ch,j:ost.i+1},ost.b=T[ost.i].b;W.push(ost={brak:1,a:T[c.brak].a,b:T[c.brak].b,do:c.brak+1,i:c.brak});continue} // „kanapka z almette”: dodatku nie wolno zgubić bez słowa
+        ost.obce=1}ost.b=T[c.brak].b}
     else{const t=T[c.brak];if(ost&&ost.brak&&ost.do===c.brak&&c.a<0){ost.b=t.b;ost.do++}
       else{let k=c.brak;if(c.a<0)while(T[k-1]?.t==='w'&&GOLE.test(T[k-1].s)&&!(ost&&T[k-1].a<ost.b))k--; // „ciasto drożdżowe”: szuka się całości, a nie samego „drożdżowe”
         W.push(ost={brak:1,a:c.a>=0?T[c.a].a:T[k].a,b:t.b,do:c.brak+1,i:c.brak})}}}

@@ -837,4 +837,5 @@ export function posilek(tekst,wynik){
   if(T.some(t=>t.t==='A'||t.ile))return tak(P>B||P>1);
   if(P===1&&!B&&T.some(t=>(t.op||t.t==='f'&&(WROC.test(t.r)||/^(nie|zamiast|ani|jednak)$/.test(t.r)))&&t.b<String(tekst).length))return 1; // samo na końcu może być początkiem „deserowa”
   if(P===1&&!B&&/bez (?!gluten|laktoz)[a-z]+ (i|ani|oraz) [a-z]{3}/.test(nz(tekst)))return 1; // „kawa bez cukru i mleka”
+  if(P===1&&!B&&wynik[0].roz&&wynik[0].roz!==1)return 1; // „mała pizza”: na liście jest zwykła, więc stuknięcie wpisałoby za dużo
   return tak(P>2&&P>B||P>1&&P>B&&T.some(t=>t.t==='|')||P>1&&!B&&(i||T.some(t=>t.t==='f'))||P===2&&!B&&zDod(T,wynik))} // z przecinkiem wystarczą dwa znane produkty na jeden nieznany

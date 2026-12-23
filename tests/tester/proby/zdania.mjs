@@ -1,5 +1,5 @@
 // Czy zmiana w rozpoznawaniu zdań czegoś nie zepsuła: node tests/tester/proby/zdania.mjs /stara /nowa [lista.txt …]
-// Te same zdania idą przez obie wersje, bez przeglądarki, ok. 10 s. Każdy produkt z podstawowej bazy musi dać się wpisać tak samo jak wcześniej, sam i obok innych.
+// Te same zdania idą przez obie wersje, bez przeglądarki, ok. 15 s. Każdy produkt z podstawowej bazy musi dać się wpisać tak samo jak wcześniej, sam i obok innych.
 // Bez list bierze zdania z tests/*.txt nowej wersji i wypisuje, co się zmieniło: to do przeczytania, bo zmiana bywa poprawą. Kod 1: jakaś nazwa jest gorsza.
 import fs from 'fs';import path from 'path';globalThis.localStorage={getItem(){return null},setItem(){}};
 const[STARA,NOWA,...LISTY]=process.argv.slice(2);if(!NOWA){console.log('node tests/tester/proby/zdania.mjs /stara /nowa [lista.txt …]');process.exit(2)}
@@ -21,6 +21,14 @@ porownaj('dwa razy coś i 50 g',ile(()=>{const N=[x(),x()];return[`dwa razy ${N[
 // samo wpisywanie nazwy, litera po literze, ma zostać szukaniem, a nie posiłkiem zasłaniającym wyniki
 {const nowe=new Map;let n=0;for(const d of naz.map(n=>n.toLowerCase()))for(let i=3;i<=d.length;i++){const q=d.slice(0,i),p=v=>v.posilek(q,v.z(q));n++;if(!nowe.has(q)&&p(b)&&!p(a))nowe.set(q,d)}
   console.log(`początki nazw: ${n}, nowych, które wyglądają na posiłek: ${nowe.size}`);[...nowe].slice(0,25).forEach(([q,d])=>console.log(`   „${q}” (${d}) → ${T(b.z(q))}`))}
+// zdania złożone jak mówione: ilość, rzecz znana albo nie, „z” i dodatek, dzielenie na pół. Na listach nie ma wszystkich połączeń, a jedno wywrócone zdanie gasi cały wpis
+{const z=L=>L[los(L.length)],moze=(p,f)=>los(100)<p?f():'',NZ=['almette','hajduczek','nduja','pastrami','bieluch','danio','oshee','sosem od mamy','goudą wędzoną','wędliną z lidla','kimczi','surimi','czymś'],
+  DOD=['serem','szynką','masłem','dżemem','kurczakiem','ryżem','ziemniakami','surówką','jajkiem','pomidorem','twarogiem','mlekiem','miodem','bananem','sosem','śmietaną','łososiem','awokado','makaronem','frytkami','warzywami','rodzynkami'],G=['kanapka','chleb','bułka','tosty','bajgiel','sałatka','szejk','zupa','2 kotlety','makaron','ryż','kurczak','owsianka','jogurt','pizza','burger','naleśniki','pierogi','jajecznica','tortilla','kawa','piwo','sok','ciasto'],
+  IL=()=>z([()=>String(1+los(15)),()=>10*(1+los(40))+z([' g','g',' gram','',' ml','']),()=>z(['pół','półtora','ćwierć','dwa','kilka','duży','mała','cały','1/2','0,5']),()=>z(['łyżka','2 łyżki','pół szklanki','talerz','miska','garść','dwie kromki','3 plastry','kubek','puszka','kawałek','dwie porcje'])])(),
+  KON=['na pół','na pół z żoną','na spółkę z bratem','na dwie osoby','na wynos','na zimno','bez cukru','po 100 g','po 2 plastry','każda z masłem','razem 300 g','około 200 g'],
+  rzecz=()=>{let q=moze(45,()=>IL()+' ')+z([()=>x(),()=>z(G),()=>z(G),()=>z(NZ)])();for(let k=los(3);k>0;k--)q+=z([' z ',' z ',' i ',', ',' oraz ',' bez ',' na '])+moze(20,()=>IL()+' ')+z([()=>z(DOD),()=>z(DOD),()=>z(NZ),()=>x()])();return q+moze(35,()=>z([' ',', '])+IL())+moze(25,()=>' '+z(KON))},w=new Map;
+  for(let n=0;n<6000;n++){let q=moze(20,()=>z(['na śniadanie ','na obiad ','kolacja: ','zjadłem ']))+rzecz();for(let k=los(3);k>0;k--)q+=z([', ',' i ',' plus ','\n',' a potem ',' '])+rzecz();const o=b.z(q),e=o.length===1&&/^WYWROTKA/.test(o[0].txt||'')?o[0].txt:o.some(x=>!x.brak&&!(x.g>0&&x.g<1e6))?'bez gramów':'';if(e&&(!w.has(e)||w.get(e).length>q.length))w.set(e,q)}
+  console.log(`6000 zdań złożonych jak mówione: rodzajów wywrotek ${w.size}`);for(const[e,q]of w){gorzej++;console.log(`   ${e}: „${q}”`)}}
 // zdania z list: wypisane tylko te, które wychodzą inaczej
 const pliki=LISTY.length?LISTY:fs.readdirSync(path.join(NOWA,'tests')).filter(f=>/^(zdanie-kcal|dzien-lista|ilosci|zdrobnienia|sztuki)\.txt$/.test(f)).map(f=>path.join(NOWA,'tests',f)),Q=new Set(pliki.flatMap(f=>fs.readFileSync(f,'utf8').split('\n')).filter(l=>l.trim()&&!/^#/.test(l)).map(l=>l.split('|')[0].split('>>').pop().trim().replace(/\\n/g,'\n')));
 const inne=new Set;let r=0;const rozne=(q,kto)=>{const p=T(a.z(q)),n=T(b.z(q));if(/WYWROTKA/.test(n))gorzej++;if(p===n||inne.has(q))return;inne.add(q);r++;console.log(`„${q}”${kto}\n   było: ${p}\n   jest: ${n}`)};

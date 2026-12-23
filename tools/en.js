@@ -105,11 +105,11 @@ const LATKI = {
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
     // bez paragonu, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from", "import {kid,kupLista,kupione} from"],
-    [/import \{DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,posilek,przymiotnik,stem,wDaniu,zamiastListy,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\nconst jednaSzt=(q,f)=>{const w=x=>nz(x).split(/[^a-z]+/)[0];return f.raz>1&&f.gs>=15&&w(q)===w(f.name)&&!/s$/.test(w(q))?f.gs:0}; // egg: jedno, eggs: tyle, co ostatnio\n"],
+    [/import \{DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,zamiastListy,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\nconst jednaSzt=(q,f)=>{const w=x=>nz(x).split(/[^a-z]+/)[0];return f.raz>1&&f.gs>=15&&w(q)===w(f.name)&&!/s$/.test(w(q))?f.gs:0}; // egg: jedno, eggs: tyle, co ostatnio\n"],
     [/import \{SEK,bialko[^\n]*\n/, ''],
     // gotowanie głosem i skrót na iPhone'a znają tylko polskie słowa
     [/import \{bezNazwy,garnek[^\n]*\n/, ''],
-    [/import \{czesc,oczysc[^\n]*\n/, ''],
+    [/import \{oczysc[^\n]*\n/, ''],
     [/  kuchnia\(\)\{const on=[\s\S]*?(?=  dieta\(\)\{const g)/, ''],
     ["${SKROT?`<button class=\"row\" data-a=\"settings\" data-s=\"kuchnia\"><div>Mów bez otwierania<small>Skrót na iPhone’a</small></div>${IC.go}</button>`:''}", ''],
     [/const SKROT=[^\n]*\n/, ''],

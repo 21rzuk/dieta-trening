@@ -935,3 +935,7 @@ export function posilek(tekst,wynik){
   if(P===1&&!B&&/bez (?!gluten|laktoz)[a-z]+ (i|ani|oraz) [a-z]{3}/.test(nz(tekst)))return 1; // „kawa bez cukru i mleka”
   if(P===1&&!B&&wynik[0].roz&&wynik[0].roz!==1)return 1; // „mała pizza”: na liście jest zwykła, więc stuknięcie wpisałoby za dużo
   return tak(P>2&&P>B||P>1&&P>B&&T.some(t=>t.t==='|')||P>1&&!B&&(i||T.some(t=>t.t==='f'))||P===2&&!B&&zDod(T,wynik))} // z przecinkiem wystarczą dwa znane produkty na jeden nieznany
+/* „Nic nie jadłem”, „na śniadanie nic”, „kolacji nie było”: nie ma czego szukać ani zapisywać. Samo „nic” to jeszcze początek nazwy. */
+const NIC_ZJ=(()=>{const c='(?:dzis\\w*|wczoraj|przedwczoraj|jeszcze|rano|wieczorem|na razie|w poludnie)',p='(?:(?:na )?(?:sniadani\\w+|obiad\\w*|kolacj\\w+|przekask\\w+))';
+  return new RegExp(`^(?:(?:${c}|${p}) )*(?:(?:nic|niczego)(?: ${c})*(?: nie)?(?: (?:z?jadl\\w*|jem|bylo))(?: (?:${c}|${p}))*|nie (?:z?jadl\\w*|jem|bylo)(?: (?:nic|niczego|${c}|${p}))*)$|^(?:${c} )*na \\w+ (?:nic|niczego)$|^${p} nie bylo$|^(?:${c} )*(?:pominal\\w*|pominel\\w*|opuscil\\w*) ${p}$`)})();
+export const nicZj=t=>NIC_ZJ.test(nz(t).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim());

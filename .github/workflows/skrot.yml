@@ -1,0 +1,14 @@
+name: podpis skrotu
+on: {push: {branches: [claude/skrot-kuchnia]}}
+permissions: {contents: write}
+jobs:
+  podpis:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p wynik; plutil -lint Kuchnia.shortcut | tee wynik/log.txt
+          for m in anyone people-who-know-me; do echo "== $m" >> wynik/log.txt; perl -e 'alarm 120; exec @ARGV' shortcuts sign --mode $m --input Kuchnia.shortcut --output wynik/$m.shortcut >> wynik/log.txt 2>&1 || echo "kod $?" >> wynik/log.txt; done
+          ls -la wynik >> wynik/log.txt
+          git config user.name szlif; git config user.email noreply@github.com; git checkout --orphan w; git rm -rfq --cached .; git add -f wynik; git commit -qm wynik; git push -f origin w:claude/skrot-kuchnia-wynik

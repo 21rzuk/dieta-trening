@@ -10,7 +10,8 @@ module.exports=()=>{
   T.jest=()=>!!$('#v')&&$('#v').children.length>0; // aplikacja stoi na ekranie
   T.kreci=()=>[...document.querySelectorAll('.spin')].some(vis); // coś się jeszcze wczytuje
   const txt=el=>(el.getAttribute('aria-label')||el.innerText||el.value||el.placeholder||'').replace(/\s+/g,' ').trim();
-  const vis=el=>{const r=el.getBoundingClientRect(),c=getComputedStyle(el);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>.05};
+  const vis=el=>{if(el.checkVisibility&&!el.checkVisibility())return false; // zwinięte „details” ma wymiary, choć go nie widać
+    const r=el.getBoundingClientRect(),c=getComputedStyle(el);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>.05};
   const root=()=>$('#sdz')||(sheetOn()?$('#sheet'):document.body); // #sdz: ekran Sędziego przykrywa wszystko
   const ACT='button,[data-a],a[href],select,input,textarea,summary,.rg,pas-n:not(.nbp)';
   const list=()=>[...root().querySelectorAll(ACT)].filter(el=>!el.disabled&&vis(el)&&!(el.type==='range')&&!(el.closest('#toast')&&!$('#toast').classList.contains('on')));

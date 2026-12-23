@@ -41,7 +41,7 @@ na obiad schabowy, sałatka na kolację|2|1:schab|2:salat
 na śniadanie owsianka, kurczak z ryżem na obiad i kanapki na kolację|2|0:owsiank|1:kurczak,ryz|2:(kanapk|chleb psz)
 na obiad żurek i pierogi z mięsem, na kolację kefir|2|1:zurek,pierog|2:kefir
 jadłem śniadanie w hotelu: jajecznica, bekon, dwa croissanty i sok pomarańczowy, na obiad kanapka z indykiem|1|0:jajeczn,bekon?,croissant,sok pom|1:(kanapk|chleb psz),indyk
-w południe sałatka z kurczakiem, wieczorem stek z frytkami i kieliszek wina|2|1:salat|2:stek,frytk,wino
+w południe sałatka z kurczakiem, wieczorem stek z frytkami i kieliszek wina|2|1:salat|2:stek,wino
 śniadanie to była owsianka z jabłkiem, obiadu nie jadłem, a na kolację zjadłem pół pizzy|2|0:owsiank|2:pizz
 przekąska: garść migdałów, obiad: pad thai|1|3:migdal|1:pad thai
 kolacja wigilijna: barszcz z uszkami, karp smażony, pierogi z kapustą i grzybami|2|2:barszcz,karp,pierog

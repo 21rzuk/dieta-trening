@@ -337,9 +337,9 @@ export function nazwySieci(W,F,gramy){
 /* ---------- gramy ---------- */
 /* „jajko” po trzech jajkach to jedno jajko, a „jajka” tyle, co ostatnio. Oddaje wagę jednej sztuki, gdy słowo jest w liczbie pojedynczej, a poprzednia porcja to było kilka sztuk; inaczej 0.
    150 g brokułu to nie pięć różyczek po 31 g, dlatego porcja musi być ich wielokrotnością. Chleb, ser i pizza sztuk nie mają. */
-export function jednaSzt(q,f,units){const n=nz(f.name),g=slowa(n)[0],r=slowa(nz(q))[0],s=units?.find(u=>u[0]==='szt.')?.[1]||0,k=f.g/s;
+export function jednaSzt(q,f,units){const n=nz(f.name),g=slowa(n)[0],r0=slowa(nz(q))[0],r=/em$/.test(r0||'')&&g&&stem(r0)===stem(g)?g:r0,s=units?.find(u=>u[0]==='szt.')?.[1]||0,k=f.g/s;
   if(!r||/[iy]$/.test(r)||zTab(SZT,n)===0||/^pizza/.test(n))return 0;
-  if(f.raz>1&&(r==='tost'?/^(chleb )?tost/.test(n):r!==g?/[iy]$/.test(g)&&stem(r)===stem(g):f.gs>=60))return f.gs>=15?f.gs:0; // „śliwka” po pięciu śliwkach, „kotlet mielony” po dwóch
+  if(f.raz>1&&(r==='tost'?/^(chleb )?tost/.test(n):r!==g?/[iy]$/.test(g)&&stem(r)===stem(g):f.gs>=60))return f.gs>=15?f.gs:0; // „śliwka” po pięciu śliwkach, „kotlet mielony” po dwóch, „z jajkiem” po dwóch jajkach
   return s>=15&&k>1.4&&(f.raz>1||s>=40&&Math.abs(k-Math.round(k))<.02*k)&&r===g?f.raz>1?f.gs:s:0}
 /* Mała liczba gramów przy gotowym daniu to suchy produkt przed zalaniem: „owsianka 60 g” to płatki, „budyń 40 g” proszek. [gotowe, do ilu gramów, suche] */
 const CIASTO=/^(sernik|szarlot|makowiec|ciasto|tort|murzynek|babka|piernik|brownie|keks|placek|mazurek|karpatk|jablecznik|pizza|arbuz)/;
@@ -365,8 +365,8 @@ function ilosc(w,T,J){
   const f=c.f,n=c.n,wl=l=>f.units?.find(u=>u[0]===l)?.[1],brat=()=>w.o.wsz.filter(x=>!x.c.f.rc&&!x.c.f.fav).sort((x,y)=>y.p-x.p)[0]?.c.f.units?.find(u=>u[0]==='szt.')?.[1],
     // porcja z ostatniego razu to mogły być trzy jajka naraz, więc „dwa jajka” liczymy od wagi sztuki, choćby z produktu z wbudowanej listy
     szt=()=>{if(w.kot)return 90;const x=zTab(SZT,n);return x===undefined?wl('szt.')||znany&&brat()||(f.raz>1?f.gs:(A?.n>=5&&f.g>=100&&!/^(kawa|herbat|piwo|cola|jogurt|skyr|mleko|sok|woda)/.test(n)&&(sure=false),f.g)):x||f.g}; // „8 czegoś” bez znanej wagi sztuki: porcja razy osiem, więc lepiej zapytać
-  // wczorajsze „pół bułki” nie robi z bułki połówki; mniej niż 40 g to łyżeczka albo plasterek, więc zostaje tak, jak ktoś je
-  const cala=()=>{const s=szt(),j=A?0:jednaSzt(S[0].r,f,f.units);return roz&&f.dg>0?f.dg:j?j:!f.raz&&s>=40&&s<=250&&[.25,1/3,.5,.75].some(u=>Math.abs(f.g-u*s)<=.6)?s:f.g};
+  // wczorajsze „pół bułki” nie robi z bułki połówki; mniej niż 40 g to łyżeczka albo plasterek, więc zostaje tak, jak ktoś je; bez słów (S) jest chleb dołożony do „kawa i kanapka z serkiem”
+  const cala=()=>{const s=szt(),j=A||!S.length?0:jednaSzt(S[0].r,f,f.units);return roz&&f.dg>0?f.dg:j?j:!f.raz&&s>=40&&s<=250&&[.25,1/3,.5,.75].some(u=>Math.abs(f.g-u*s)<=.6)?s:f.g};
   const porc=znany?cala():zTab(PORC,n)||f.g||100;let g,k=1,jed='';
   if(!A)g=w.dok?60:porc*wlk*(w.zup&&porc>=100?1/3:!znany&&w.razy||1);
   else if(gr){g=gr;if(/ such/.test(n)&&g>150)sure=false}

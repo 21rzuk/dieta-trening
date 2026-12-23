@@ -366,6 +366,7 @@ node tests/zdanie-kcal.js
 node tests/dzien-zdaniem.js
 node tests/dzien-lista.js
 node tests/zdrobnienia.js
+node tests/litery.js                      # zdania wpisywane litera po literze, z historią i bez: rozbiór nie może się wywrócić
 node tests/plan-zdanie.js light
 node tests/klocki.js light
 node tests/kciuk.js light

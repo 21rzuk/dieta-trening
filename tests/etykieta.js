@@ -57,7 +57,8 @@ ok(await p.inputValue('#etn')==='Granola Kukułka','nazwa z bazy jest już wpisa
 await tap('[data-a=nstep][data-t=ep][data-n="1"]');ok(await p.inputValue('#ep')==='11,1'&&!await p.locator('#sheet .spr').count(),'poprawiona liczba nie jest już zaznaczona');
 await p.fill('#ep','140');await tap('#eta');ok(await p.locator('#ep[aria-invalid]').count()===1&&!(await S()).foods.length,'liczba niemożliwa nie wchodzi do zapisu');
 await p.fill('#ep','11');await p.fill('#eg','60');await tap('#eta');await p.waitForTimeout(300);s=await S();ok(s.foods[0].code==='2000000000015'&&s.foods[0].p===11&&s.foods[0].g===60&&s.items[0].g===60,'produkt zapisany z kodem i porcją');
-await tap('[data-a=skan]');await p.fill('#code','2000000000015');await tap('[data-a=codeGo]');await p.waitForSelector('#g');ok(await p.inputValue('#g')==='60','następny skan tego kodu znajduje produkt');
+await tap('[data-a=skan]');await p.fill('#code','2000');await tap('[data-a=codeGo]');ok(await p.locator('label[for=code]').textContent()==='Kod ma od 8 do 14 cyfr'&&!await p.locator('#toast.on').count()&&await p.evaluate(()=>document.activeElement.id)==='code','za krótki kod: napis nad polem, a nie komunikat na nim');
+await p.fill('#code','2000000000015');await tap('[data-a=codeGo]');await p.waitForSelector('#g');ok(await p.inputValue('#g')==='60','następny skan tego kodu znajduje produkt');
 // bez nazwy, z zera i ze zdjęciem bez tabeli
 await nowa();await tap('[data-a=add][data-m="0"]');await tap('[data-a=skan]');await tap('.skt [data-k=etykieta]');
 const pusty=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=300;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,300,300);return c.toDataURL('image/png').split(',')[1]});

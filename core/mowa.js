@@ -16,5 +16,5 @@ function bezZajaknien(t){const S=[...t.matchAll(/[\p{L}\d]+/gu)].map(m=>({o:m[0]
 export const mowa=t=>bezZajaknien(t.replace(WTRET,'$1').replace(SERY,'$1$2').replace(/pieczyw(o|a|em) wasa/giu,(c,k)=>'pieczyw'+k+' chrupki'+({o:'e',a:'ego',em:'m'})[k.toLowerCase()]).replace(/ na (toście|grzance)(?=$|[\s,.])/giu,' i jeden tost').replace(/ na (tostach|grzankach)(?=$|[\s,.])/giu,' i dwa tosty')).replace(/\s{2,}/g,' ').replace(/^[\s,]+/,'');
 const ILE=/(^|\s)(\d|pol|poltor|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|cwierc)/;
 export function powtorki(w,tekst){const T=nz(tekst);let od=0;const P=w.map(x=>{const t=nz(x.txt||''),i=t?T.indexOf(t,od):-1;if(i>=0)od=i+t.length;return{i,k:od,ile:ILE.test(t)}}); // gdzie w zdaniu stoi każda rzecz
-  return w.filter((x,a)=>{if(x.brak||P[a].i<0||P[a].ile||!x.name)return 1;
-    const b=w.findIndex((y,j)=>j>a&&y.name===x.name&&!y.brak&&P[j].i>=0&&P[j].ile&&y.g>0);return b<0||!/^[^a-z]*,\s*(no |to |czyli |z tego |tak |jakies |moze |okolo |ze )*$/.test(T.slice(P[b-1].k,P[b].i))||/jeszcze|potem|pozniej|dokladk|drug/.test(T.slice(P[a].k,P[b].k))})}
+  const o=w.filter((x,a)=>{if(x.brak||P[a].i<0||P[a].ile||!x.name)return 1;
+    const b=w.findIndex((y,j)=>j>a&&y.name===x.name&&!y.brak&&P[j].i>=0&&P[j].ile&&y.g>0);return b<0||!/^[^a-z]*,\s*(no |to |czyli |z tego |tak |jakies |moze |okolo |ze )*$/.test(T.slice(P[b-1].k,P[b].i))||/jeszcze|potem|pozniej|dokladk|drug/.test(T.slice(P[a].k,P[b].k))});o.siec=w.siec;o.zest=w.zest;return o} // lista z zdanie() niesie też sieć i zestaw

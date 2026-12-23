@@ -862,3 +862,15 @@ kurczak z ryżem i brokuły kurczaka było 200 g ryżu 150 g brokułów 100 g|^p
 kurczak z ryżem i kawa, a kurczak z ryżem był suchy|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200; ^kawa czarna 250 250
 był mielony i surówka|^kotlet mielony 120 120; ^surowka z kapusty .col 150 150
 na obiad była pomidorowa a na kolację był chleb|^zupa pomidorowa 400 400; ^chleb pszenny 35 35
+kurczak i ryż, kurczak był z grilla|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200
+kurczak i ryż kurczak był z grilla|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem, kurczak był na parze|^piers z kurczaka gotow 150 150; ^ryz bialy ugotowany 200 200
+schabowy z ziemniakami, ziemniaki były z wody|^kotlet schabowy panier 150 150; ^ziemniaki gotowane 150 260
+owsianka i kawa, owsianka była na wodzie|^owsianka na wodzie 300 300; ^kawa czarna 250 250
+frytki i burger, frytki były z piekarnika i chrupiące|^frytki 150 150; ^burger domowy 300 300
+kurczak był soczysty i z grilla, do tego ryż|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200
+pizza i cola, pizza była gruba i chrupiąca|^pizza margherita 300 300; ^cola 330 330
+pizza i cola, pizza była zwykła i chrupiąca|^pizza margherita 300 300; ^cola 330 330
+pizza i cola, pizza była malutka i chrupiąca|^pizza margherita 210 210; ^cola 330 330
+zupa nie była pomidorowa, tylko ogórkowa|^zupa ogorkowa 350 350
+zupa z ryżem, zupa nie była pomidorowa, tylko ogórkowa|^zupa ogorkowa 350 350; ^ryz bialy ugotowany 67 67

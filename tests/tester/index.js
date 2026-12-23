@@ -93,7 +93,8 @@ async function klikaj(o,nr){
 
 // ---- zadania z zegarkiem: prawdziwy dotyk, klawiatura iPhone'a i każda znana droga ----
 async function przejdz(p,droga,m){m.slad=[];for(const krok of droga){m.slad.push(await p.evaluate(()=>__T.ekran())+': '+krok);const[s0,v]=Array.isArray(krok)?krok:[krok],s=s0.replace(/^\?/,''),wez=()=>p.evaluate(s=>{const e=__T.wez(s);if(!e)return null;const r=e.getBoundingClientRect(),widac=r.top>=0&&r.bottom<=innerHeight;return{...__T.cel(),widac,ma:document.activeElement===e,pole:/INPUT|TEXTAREA/.test(e.tagName)}},s);
-    let c=await wez();if(!c&&s!==s0)continue;if(!c&&(await p.evaluate(()=>__T.toast())).on){m.czekanie=s;await tel.krok(p,6500);c=await wez()}if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania==='klawiatura'){await gotowe(p);c=await wez()}if(/^komunikat/.test(c.zaslania)){m.czekanie=s;await tel.krok(p,6500);c=await wez()}if(c.zaslania)throw new Error(`${s} zasłania ${c.zaslania}`);if(!c.widac)m.przewiniecia++;
+    let c=await wez();const poKomunikacie=async trwa=>{m.czekanie=s;for(let i=0;i<14&&trwa();i++){await tel.krok(p,500);m.czekal=(m.czekal||0)+.5;c=await wez()}}; // czeka tyle, ile naprawdę trwa komunikat, najwyżej 7 s
+    if(!c&&s!==s0)continue;if(!c&&(await p.evaluate(()=>__T.toast())).on)await poKomunikacie(()=>!c);if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania==='klawiatura'){await gotowe(p);c=await wez()}if(/^komunikat/.test(c.zaslania))await poKomunikacie(()=>/^komunikat/.test((c||{}).zaslania));if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania)throw new Error(`${s} zasłania ${c.zaslania}`);if(!c.widac)m.przewiniecia++;
     if(typeof v==='number'){await p.evaluate(dx=>__T.ciag('',dx),v*12+Math.sign(v)*7);m.ruchy++;await tel.krok(p,400);continue}
     if(v===undefined){await tel.dotknij(p,c.x,c.y,640);m.ruchy++;continue}
     if(!c.ma){await tel.dotknij(p,c.x,c.y,640);m.ruchy++;if(!await p.evaluate(()=>document.activeElement===__T.ruszona))throw new Error(`${s} nie dostaje kursora`)}
@@ -105,7 +106,7 @@ async function naCzas(E,O){const ktore=arg('zadanie','').split(',').filter(Boole
   if(!naj){const w=await E.zwiedzaj(o,{start:(t.przygotuj||[]).map(k=>({typ:'stuk',k:'css:'+k.replace(/^\?/,''),txt:k,moze:k[0]==='?'})),cel:t.cel,glebokosc:4,wpisz:x=>x.liczba?t.liczba:t.tekst});if(w){const k=w.kroki.slice((t.przygotuj||[]).length);nowa=JSON.stringify(k.map(E.selektor));naj={ok:true,ruchy:k.length+k.filter(x=>x.typ==='pole').length,znaki:k.reduce((a,x)=>a+(x.typ==='pole'?x.v.length:0),0),przewiniecia:0};naj.razem=naj.ruchy+naj.znaki}}
   const r={id:t.id,nazwa:t.nazwa,limit:t.limit,ok:!!naj,...(naj||{ruchy:0,znaki:0,przewiniecia:0,razem:0}),nowa,e:proby.map(x=>x.e).filter(Boolean)};
   if(nowa)console.log(`zadanie „${t.id}”: znane drogi nie działają (${r.e.join('; ')}). Znalazłem nową, do wklejenia w zadania.js: ${nowa}`);
-  if(naj&&naj.czekanie)await rob(async()=>{const p=await tel.otworz(o);await zglos(p,o,'komunikat-przeszkadza','Zadanie',t.id,`${t.nazwa}: krok „${naj.czekanie}” czeka 6 s`,[]);await tel.zamknij(p)});
+  if(naj&&naj.czekanie)await rob(async()=>{const p=await tel.otworz(o);await zglos(p,o,'komunikat-przeszkadza','Zadanie',t.id,`${t.nazwa}: krok „${naj.czekanie}” czeka ${String(naj.czekal).replace('.',',')} s`,[]);await tel.zamknij(p)});
   if(!naj||razemZaDuzo(r))await rob(async()=>{const p=await tel.otworz(o);await(naj?zglos(p,o,'za-duzo-stukniec','Zadanie',t.id,`${t.nazwa}: ${r.razem}, cel ${t.limit}`,[]):zglos(p,o,'zadanie-nieudane','Zadanie',t.id,`${t.nazwa}: ${r.e.join('; ')}`,[]));await tel.zamknij(p)});
   return r}))}
 const razemZaDuzo=r=>r.razem>r.limit;

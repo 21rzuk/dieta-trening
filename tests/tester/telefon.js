@@ -32,20 +32,20 @@ module.exports=async function telefon({url,folder,start='',tekst=0}){ // start: 
     if(tekst)await ctx.addInitScript(px=>{const m=CSS.supports.bind(CSS),g=getComputedStyle.bind(window);CSS.supports=(...a)=>a[1]==='-apple-system-body'||m(...a);window.getComputedStyle=(e,p)=>e.id==='sysf'?{fontSize:px+'px'}:g(e,p)},tekst); // Chrome nie zna czcionki systemowej iPhone'a, a aplikacja właśnie ją mierzy
     const stan=typeof o.stan==='string'?o.stan:o.stan&&JSON.stringify({savedAt:o.now-6e4,...jezyk.wJezyku(structuredClone(o.stan))}); // tekst: zapis dokładnie taki, jaki jest (uszkodzony)
     await ctx.addInitScript(({stan,ls})=>{if(sessionStorage.__juz||location.pathname.endsWith('/pusta-strona'))return;sessionStorage.__juz=1;for(const k in ls)localStorage[k]=ls[k];if(stan)localStorage['fit.v1']=stan},{stan,ls:{...(o.nowa?{}:{'fit.zdr':'1','fit.ver':T.wersja,'fit.nowe':T.wersja}),...o.ls}});
-    const p=await ctx.newPage();p.o=o;p.bledy=[];p.siec=0;p.on('request',()=>p.siec++);p.on('requestfinished',()=>p.siec--);p.on('requestfailed',()=>p.siec--);
+    const p=await ctx.newPage();p.o=o;p.bledy=[];p.wToku=new Set();p.on('request',r=>{if(r.isNavigationRequest()&&r.frame()===p.mainFrame())p.wToku.clear();p.wToku.add(r)});for(const z of['requestfinished','requestfailed'])p.on(z,r=>p.wToku.delete(r)); // przerwane przeładowaniem nie zawsze dostają swój koniec
     p.on('pageerror',e=>p.bledy.push(e.message.split('\n')[0]));p.on('console',m=>{if(m.type()==='error'&&!/ERR_|favicon|Failed to load resource|^INFO:/.test(m.text()))p.bledy.push(m.text().split('\n')[0])});
     p.on('dialog',d=>d.dismiss());p.on('filechooser',()=>p.plikow++);ctx.on('page',x=>{if(x!==p)x.close().catch(()=>{})});return p}
   // czeka, aż aplikacja stanie na ekranie, a sieć ucichnie
-  T.jest=async p=>{for(let n=0,i=0;i<1500;i++){if(p.siec<=0&&await p.evaluate(()=>!!window.__T&&__T.jest()).catch(()=>false)){if(++n>1)break}else n=0;await spij(5)}await T.krok(p,60)};
+  T.jest=async p=>{for(let n=0,i=0;i<1500;i++){if(!p.wToku.size&&await p.evaluate(()=>!!window.__T&&__T.jest()).catch(()=>false)){if(++n>1)break}else n=0;await spij(5)}await T.krok(p,60)};
   T.otworz=async o=>{const L=wolne.get(o)||[];let p=L.pop();if(p){await p.goto(URL0+'pusta-strona');await p.evaluate(()=>new Promise((ok,zle)=>{localStorage.clear();sessionStorage.clear();const q=indexedDB.deleteDatabase('fit');q.onsuccess=ok;q.onerror=zle})); // najpierw wychodzimy z aplikacji: zamykana dopisuje jeszcze swój stan
       const v=p.viewportSize();if(v.width!==o.ekran[0]||v.height!==o.ekran[1])await p.setViewportSize({width:o.ekran[0],height:o.ekran[1]})}else p=await nowy(o);
-    T.otwarc++;p.siec=p.plikow=0;p.bledy.length=0;await p.goto(URL0+(o.sciezka||''));await T.jest(p);return p};
+    T.otwarc++;p.wToku.clear();p.plikow=0;p.bledy.length=0;await p.goto(URL0+(o.sciezka||''));await T.jest(p);return p};
   T.zamknij=async p=>{if(p.isClosed())return;wolne.has(p.o)?wolne.get(p.o).push(p):wolne.set(p.o,[p])};
   T.odNowa=async p=>{await p.reload();await T.jest(p)}; // zamknięcie aplikacji i ponowne otwarcie, z tą samą pamięcią
   T.wroc=async p=>{await p.goto(URL0);await T.jest(p)};
   // czas aplikacji idzie o ms do przodu; to, co naprawdę trwa (plik z internetu, czytanie zdjęcia), dostaje tyle czasu, ile potrzebuje
-  T.krok=async(p,ms=640)=>{for(let i=0;i<1200;i++){const kreci=await p.evaluate(async ms=>{await __Z.idz(ms);return __T.kreci()},ms);if(!kreci&&p.siec<=0)return;ms=20;await spij(kreci?50:5)}};
+  T.krok=async(p,ms=640)=>{const od=Date.now();for(let i=0;i<1200;i++){const kreci=await p.evaluate(async ms=>{await __Z.idz(ms);return __T.kreci()},ms);if(!kreci&&!p.wToku.size)return;if(!kreci&&Date.now()-od>1e4){console.log(`${p.o.id}: bez odpowiedzi od 10 s, idę dalej: ${[...p.wToku].map(r=>r.url()).join(', ').slice(0,300)}`);p.wToku.clear();return}ms=20;await spij(kreci?50:5)}};
   T.czytaj=async p=>JSON.parse(await p.evaluate(()=>{dispatchEvent(new Event('pagehide'));return localStorage['fit.v1']||'{}'})); // pagehide każe aplikacji od razu dopisać to, co czeka na zapis (suwaki), jak przy schowaniu jej do tła
   // prawdziwy dotyk w punkcie
   T.dotknij=async(p,x,y,ms=90)=>{const n=await p.evaluate(()=>[__T.klik,__T.dotyk]);await p.touchscreen.tap(x,y);await p.evaluate(n=>__T.poDotyku(n),n).catch(()=>{});await T.krok(p,ms)};
-  T.stop=async()=>{await b.close();srv.stop()};return T};
+  let koniec=false;T.stop=async()=>{koniec=true;await b.close();srv.stop()};b.on('disconnected',()=>{if(koniec)return;console.log('Przeglądarka zamknęła się w trakcie, wynik jest niepełny.');process.exit(1)});return T};

@@ -17,6 +17,7 @@ import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.41.1';
 import {GRUPY,NOWE,nowsze} from '../core/nowosci.js?v=1.41.1';
 import {rdzenie,szukaj} from '../core/szukaj.js?v=1.41.1';
 const stem=w=>w.replace(/e?s$/,'');
+const jednaSzt=(q,f)=>{const w=x=>nz(x).split(/[^a-z]+/)[0];return f.raz>1&&f.gs>=15&&w(q)===w(f.name)&&!/s$/.test(w(q))?f.gs:0}; // egg: jedno, eggs: tyle, co ostatnio
 import {ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj} from '../core/historia.js?v=1.41.1';
 import {label,setTxt} from '../core/plyty.js?v=1.41.1';
 import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.41.1';
@@ -526,7 +527,7 @@ function flist(){
   const w=q?szukaj(raw,{moje:[...kup,...fv,...own,...rc],BASE,L:DB&&DB.L}):null,typo=w&&w.typo&&!z&&!kc&&(DB||!dbP),bylo=new Set;
   cand=w?w.typo&&!typo?[]:w.L:[...kup.slice(0,nk),...fv,...rc.slice(0,12),...own].filter(f=>{const n=nz(f.name);return!bylo.has(n)&&bylo.add(n)}).slice(0,60);
   if(kc)cand=[kc,...kc.tylko?[]:cand];
-  cand=cand.map(f=>f.n?{...f,g:typG(f)}:f); // w bazie porcji często nie ma
+  cand=cand.map(f=>{if(f.n)return{...f,g:typG(f)};const s=q&&f.rc?jednaSzt(q,f,unitsOf(f.name)):0;return s?{...f,g:s}:f}); // w bazie porcji często nie ma; „jajko” po trzech jajkach to jedno, „jajka” to trzy
   const fromDB=q&&cand.some(f=>f.n),nf=q?0:nk+cand.slice(nk).filter(f=>f.fav).length,rows=(a,b)=>cand.slice(a,b).map((f,j)=>rowFood(f,a+j)).join('');
   if(z){$('#fl').innerHTML=`<div id="zdl">${z}</div>`+(cand.length?`<p class="fh">Or a single food</p><div class="card">${rows(0,cand.length)}</div>`:'');$('#on').innerHTML='';return} // posiłek na górze, zwykłe wyniki dalej pod nim
   $('#fl').innerHTML=(q?'':addedBox())+(nf?(nk?`<p class="fh">Bought recently</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Show all (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Favorites</p><div class="card">${rows(nk,nf)}</div>`:'')+`${cand.length>nf?`<p class="fh">Recently eaten</p><div class="card">${rows(nf,cand.length)}</div>`:''}`

@@ -8,7 +8,7 @@ const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
    Rdzeń słowa: jedna końcówka mniej i bez ruchomego e (bułek = bułka, ogórek = ogórka). Po obu stronach ten sam, więc nie musi być ładny. */
 const KON=/(iego|iemu|iami|iach|owie|ego|emu|ymi|imi|ami|ach|iow|iom|iem|iej|ych|ich|ow|om|em|ej|ym|im|ia|ie|iu|io|ii|a|e|i|o|u|y)$/;
 const SYN={jaj:'jajk',jajeczk:'jajk',marchewk:'marchew',marchw:'marchew',cukr:'cukier',kopr:'koperk',koper:'koperk',jogurc:'jogurt',salac:'salat',omlec:'omlet',bulc:'bulk',
-  ugotowan:'gotowan',skir:'skyr',scyr:'skyr',lazani:'lasagn',lasagna:'lasagn',mozarell:'mozzarell',hamburger:'burger',grahamek:'grahamk',cieciork:'ciecierzyc',kartofl:'ziemniak',kur:'kurczak',
+  ugotowan:'gotowan',skir:'skyr',scyr:'skyr',lazani:'lasagn',lasagna:'lasagn',mozarell:'mozzarell',hamburger:'burger',grahamek:'grahamk',cieciork:'ciecierzyc',kartofl:'ziemniak',kur:'kurczak',kielbask:'kielbas',
   shak:'szejk',smooth:'koktajl',whey:'odzywk',whe:'odzywk',czips:'chips',keczup:'ketchup',batonik:'baton',pomidorowk:'pomidorow',col:'cola',kol:'cola',peps:'cola'};
 export const stem=w=>{if(/%$/.test(w))return w;let s=w,m=KON.exec(w);if(m&&w.length-m[0].length>=3)s=w.slice(0,-m[0].length);else if(m&&w.length-1>=3&&/[aeiouy]$/.test(w))s=w.slice(0,-1);
   if(s.length>=5||s==='udek')s=s.replace(/([^aeiouy])ek$/,'$1k');s=s.replace(/^wafel$/,'wafl');return SYN[s]||s};
@@ -34,7 +34,7 @@ const WAGA={'łyżeczka':[[/oliw|olej/,4.5],['',5]],'łyżka':[[/platki|otreb|na
   'kawałek':[[/pizz/,120],[/sushi/,25],['',0]],'tabliczka':[['',100]],'szczypta':[['',.5]],'liść':[['',8]],jajko:[['',55]]};
 /* sztuka tam, gdzie domowa porcja z tabel USDA myli (pomidor 17 g to koktajlowy) albo jej brakuje */
 const SZT=[[/^pomidor(y|ki)? (kokt|cherry)/,15],[/^pomidor/,150],[/^ogorek( obrany| ze sk|$)/,180],[/^parowk/,50],[/^nalesnik/,75],[/^pierog/,28],[/^uszka/,8],[/^(kopytka|kluski)/,12],[/^golabk/,150],[/^placki/,50],[/^racuch/,40],[/^krokiet/,100],
-  [/^kabanos/,30],[/krewet/,10],[/^migdal/,1.2],[/^orzechy wlos/,5],[/^orzech|^pistac/,1.5],[/^orzesz/,.8],[/^winogr/,5],[/^borow/,1.5],[/^malin/,4],[/^(pulpet|klops)/,45],[/nugget/,18],[/^sushi/,25],[/^jajka sadz/,50],[/^skrzyd/,90],[/^kurczak pieczony \(cal/,600],[/^kajzerk/,60],
+  [/^kabanos/,30],[/krewet/,10],[/^migdal/,1.2],[/^orzechy wlos/,5],[/^orzech|^pistac/,1.5],[/^orzesz/,.8],[/^winogr/,5],[/^borow/,1.5],[/^malin/,4],[/^(pulpet|klops)/,45],[/nugget/,18],[/^sushi/,25],[/^jajka sadz/,50],[/^skrzyd/,90],[/^kurczak pieczony \(cal/,600],[/^awokado/,140],[/^kielbasa (slas|bial|gril|smaz|wieprz)/,100],[/^ananas$/,900],[/^kajzerk/,60],
   [/^bulk/,60],[/^paczek/,70],[/^piernik/,15],[/^pizza/,480],[/^ciastk/,12],[/^mandaryn/,70],[/^pomaran/,200],[/^brokul|^kalaf|^ziemniaki got/,0],[/^ziemniak/,100],[/^cukini/,250],[/^sliwk/,45],[/^chleb tost/,25],[/^chleb/,32],[/^croiss/,60],[/^maslo/,10]];
 /* porcja bez podanej ilości, gdy w tabelach stoi 100 g „bo tak” albo pojedyncza sztuka */
 const PORC=[[/^(szczypior|koper|natka|kolendr|bazylia sw|mieta)/,8],[/^(omlet|jajecznica$)/,120],[/^frytki m|^frytki z p/,150],[/^(smietank|serek smiet|bita)/,30],[/^(pesto|margar|syrop|maslo n)/,15],[/^(chalw|chips|krakers|czekolad|orzesz|slonecz)/,30],[/^croiss/,60],[/^ciasto/,100],[/^(kakao r|kakao$|otreby)/,10],[/^paczek/,70],[/^brokul|^kalaf/,200],[/^odzyw/,30],[/^(pieczark|marchew)/,80]];
@@ -109,7 +109,7 @@ const GOLE=/^(zup|filet|kotlet|sos|krem|napoj|ciast|stek)$/; // samo w sobie nie
 const STAN=/(^| )(such|ugotowan|surow|pieczon)[a-z]*/,rodzaj=n=>n.replace(/\([^)]*\)/g,' ').replace(STAN,'').trim(),STANS=/^(such|gotowan|surow|pieczon|smazon|grillowan)$/;
 /* co znaczy samo słowo: przy tych wzorcach nie szkodzi, że reszta nazwy nie padła */
 const DOM=[['kurczak',/^(piers|filet|poledwiczki).*kurczak(?!.*(panier|skora))/],['indyk',/^(piers|filet).*indyk/],['ryz',/^ryz bialy (such|ugot)/],['kasz',/^kasza gryczana/],['makaron',/^makaron (such|ugot)/],['orzech',/^orzechy wloskie$/],['platk',/^platki owsiane/],
-  ['tunczyk',/^tunczyk w sosie wl/],['ser',/^ser zolty gouda/],['kaka',/^kakao na mleku/],['jajecznic',/^jajecznica na masle/],['ziemniak',/^ziemniaki$/],['mlek',/^mleko 2%/],['schabow',/^kotlet schabowy pan/],['mielon',/^kotlet mielony/],['cola',/^cola$/],['paluszk',/^paluszki slone/]];
+  ['tunczyk',/^tunczyk w sosie wl/],['ser',/^ser zolty gouda/],['kaka',/^kakao na mleku/],['jajecznic',/^jajecznica na masle/],['ziemniak',/^ziemniaki$/],['mlek',/^mleko 2%/],['schabow',/^kotlet schabowy pan/],['mielon',/^kotlet mielony/],['cola',/^cola$/],['paluszk',/^paluszki slone/],['czekolad',/^czekolada mleczna/],['kielbas',/^kielbasa slaska/]];
 /* słowa, których nie ma w nazwie, a ludzie ich używają */
 const INACZEJ=[[/^kawa z mlekiem$/,['latt','cappuccin'],20,.16],[/^borowki$/,['jagod']],[/^chleb tostowy/,['tost']],[/^odzywka bialkowa/,['szejk','wpc']],[/^koktajl/,['szejk']],[/^szynka drobiowa/,['wedlin']],[/^dzem/,['konfitur']],[/^ciastka/,['ciasteczk']],[/^ciasteczka/,['ciastk']],[/^kotlet schabowy/,['schab']],[/^krem z dyni/,['dyniow']],[/^kurczak pieczony *$/,['rozn'],20,.16],[/^kasza jaglana na mleku/,['jaglank']]];
 const DANIA=/^(kurczak|indyk|ryz|makaron|kasz|ziemniak)$/; // „Kurczak z ryżem i warzywami” z wczoraj to danie, a nie to, co ktoś dziś nazywa kurczakiem
@@ -249,6 +249,10 @@ export function nazwySieci(W,F,gramy){
 
 /* ---------- gramy ---------- */
 /* Mała liczba gramów przy gotowym daniu to suchy produkt przed zalaniem: „owsianka 60 g” to płatki, „budyń 40 g” proszek. [gotowe, do ilu gramów, suche] */
+/* „jajko” po trzech jajkach to jedno jajko, a „jajka” tyle, co ostatnio. Oddaje wagę jednej sztuki, gdy słowo jest w liczbie pojedynczej, a poprzednia porcja to było kilka sztuk; inaczej 0.
+   150 g brokułu to nie pięć różyczek po 31 g, dlatego porcja musi być ich wielokrotnością. Chleb, ser i pizza sztuk nie mają. */
+export function jednaSzt(q,f,units){const n=nz(f.name),r=slowa(nz(q))[0],s=units?.find(u=>u[0]==='szt.')?.[1]||0,k=f.g/s;
+  return s>=15&&k>1.4&&(f.raz>1||s>=40&&Math.abs(k-Math.round(k))<.02*k)&&zTab(SZT,n)!==0&&r===slowa(n)[0]&&!/[iy]$/.test(r)?f.raz>1?f.gs:s:0}
 const SUCHE=[[/^owsianka/,100,'platki owsiane'],[/^kasza jaglana na mleku/,100,'kasza jaglana sucha'],[/^kasza manna na mleku/,80,'kasza manna sucha'],[/^budyn/,60,'budyn w proszku'],[/^kisiel/,40,'kisiel w proszku'],[/^kakao na mleku/,30,'kakao']];
 const zTab=(L,n)=>{const x=L.find(x=>x[0]===''||x[0].test(n));return x?x[1]:undefined};
 function ilosc(w,T,J){
@@ -257,7 +261,7 @@ function ilosc(w,T,J){
   if(w.sucha&&!w.zPlynem)sure=false;
   // bez historii nie wiadomo, czy ryż jest suchy, czy z garnka: kto podaje gramy, ten ważył, a waży się zwykle przed gotowaniem; bez gramów liczy się to, co na talerzu
   // z historią też, gdy tam jest ugotowany ze zwykłą porcją z listy (dg) albo łyżka: nikt go wtedy nie ważył, tylko „kurczak z ryżem” dostał 150 g
-  if(c.stan&&(!znany||gr&&/ ugotowan/.test(c.n)&&(f0.dg===f0.g||f0.g<60))&&!w.stan&&!S.some(t=>STANS.test(t.s))){sure=false;
+  if(c.stan&&(!znany||gr&&/ ugotowan/.test(c.n)&&(f0.dg===f0.g||(f0.gs||f0.g)<60))&&!w.stan&&!S.some(t=>STANS.test(t.s))){sure=false;
     const rod=J.rody.get(rodzaj(c.n))||[],su=rod.find(x=>/ (such|surow)/.test(x.n)),got=rod.find(x=>/ (ugotowan|pieczon)/.test(x.n));
     c=(gr&&(gr<=120||!/ such/.test(su?.n||''))?su:got)||c}
   // samo „warzywa” to nie warzywa smażone na patelni, a „mięso mielone” bez słowa jakie to najczęściej wieprzowe
@@ -271,7 +275,7 @@ function ilosc(w,T,J){
     // porcja z ostatniego razu to mogły być trzy jajka naraz, więc „dwa jajka” liczymy od wagi sztuki, choćby z produktu z wbudowanej listy
     szt=()=>{const x=zTab(SZT,n);return x===undefined?wl('szt.')||znany&&brat()||f.g:x||f.g};
   // wczorajsze „pół bułki” nie robi z bułki połówki; mniej niż 40 g to łyżeczka albo plasterek, więc zostaje tak, jak ktoś je
-  const cala=()=>{const s=szt();return roz&&f.dg>0?f.dg:s>=40&&s<=250&&[.25,1/3,.5,.75].some(u=>Math.abs(f.g-u*s)<=.6)?s:f.g};
+  const cala=()=>{const s=szt(),j=A?0:jednaSzt(S[0].r,f,f.units);return roz&&f.dg>0?f.dg:j?j:!f.raz&&s>=40&&s<=250&&[.25,1/3,.5,.75].some(u=>Math.abs(f.g-u*s)<=.6)?s:f.g};
   const porc=znany?cala():zTab(PORC,n)||f.g||100;let g,k=1,jed='';
   if(!A)g=porc*wlk;
   else if(gr){g=gr;if(/ such/.test(n)&&g>150)sure=false}

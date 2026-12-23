@@ -1,5 +1,5 @@
 # Zwykłe wpisy i kalorie, które powinny wyjść po jednym stuknięciu (od | do). Granice są szerokie: chodzi o wpisy, które mylą się o jedną trzecią albo więcej.
-# „>>”: najpierw ktoś zjadł to po lewej, potem wpisuje to po prawej. Sprawdza tests/zdanie-kcal.js.
+# „>>”: najpierw ktoś zjadł to po lewej (;; osobne dni), potem wpisuje to po prawej. Sprawdza tests/zdanie-kcal.js.
 # zwykłe: napisane 23.12.2026 przed poprawką, na nich była strojona
 2 kromki chleba z masłem i szynką|230|380
 kajzerka z serem żółtym i pomidorem|220|370
@@ -214,3 +214,43 @@ pizza cztery sery i cola|700|1400
 50 g owsianki z bananem|280|340
 owsianka na mleku 60 g|320|390
 owsianka na mleku 300 g|290|310
+# jak ostatnio: porcja z historii, gdy ostatnio było kilka sztuk albo pół; na tych poprawiana
+pół jabłka >> jabłko|80|110
+pół bułki kajzerki >> bułka kajzerka|150|200
+ćwierć ananasa >> ananas|40|500
+2 kawałki pizzy >> pizza|500|1250
+2 kawałki pizzy i piwo >> pizza i cola|640|1400
+3 jajka >> jajka i chleb|300|480
+3 jajka >> jajko|70|95
+3 jajka, 2 kromki chleba >> jajka|200|260
+2 kromki chleba, szynka >> chleb z serem|200|420
+2 kromki chleba, masło 10 g >> chleb, masło, dżem|210|340
+cola zero >> cola|100|180
+cola zero >> cola i baton|230|420
+cola zero ;; cola zero ;; cola zero ;; cola zero >> cola|0|5
+8 pierogów ruskich >> pierogi ruskie|380|560
+2 parówki >> parówki i musztarda|230|330
+2 parówki >> parówki|220|320
+2 jabłka >> jabłko|80|110
+4 mandarynki >> mandarynki|110|190
+2 naleśniki z dżemem >> naleśniki z dżemem|250|600
+2 plastry sera, bułka >> ser i bułka|230|420
+2 tosty, masło >> tosty z dżemem|150|290
+pół awokado ;; pół awokado >> awokado|90|170
+10 migdałów >> migdały|50|120
+2 banany >> banan|90|130
+4 kostki czekolady >> czekolada|90|180
+kurczak 150 g ; ryż 100 g >> kurczak i ryż|480|640
+# jak ostatnio, odłożone: puszczone raz po poprawce (11 z 12), potem doszły kiełbaski
+pół banana >> banan|90|130
+5 pierogów z mięsem >> pierogi z mięsem|270|420
+2 kiełbaski, musztarda >> kiełbaski|250|700
+3 kromki chleba, twaróg 100 g >> chleb i twaróg|270|420
+2 bułki, masło >> bułka z szynką|170|290
+pół grejpfruta >> grejpfrut|80|160
+2 kabanosy >> kabanosy|180|330
+6 krewetek, makaron 100 g >> makaron z krewetkami|300|560
+2 gołąbki >> gołąbki|330|560
+3 śliwki >> śliwki|50|80
+2 placki ziemniaczane >> placki ziemniaczane i cola|330|620
+jogurt light >> jogurt|80|160

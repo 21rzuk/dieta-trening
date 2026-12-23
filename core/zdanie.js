@@ -864,6 +864,7 @@ export function nazwySieci(W,F,gramy){
 /* ---------- gramy ---------- */
 /* „jajko” po trzech jajkach to jedno jajko, a „jajka” tyle, co ostatnio. Oddaje wagę jednej sztuki, gdy słowo jest w liczbie pojedynczej, a poprzednia porcja to było kilka sztuk; inaczej 0.
    150 g brokułu to nie pięć różyczek po 31 g, dlatego porcja musi być ich wielokrotnością. Chleb, ser i pizza sztuk nie mają. */
+export const sztWazy=nazwa=>zTab(SZT,nz(nazwa)); // jedna sztuka w gramach albo 0
 export function jednaSzt(q,f,units){const n=nz(f.name),g=slowa(n)[0],r0=slowa(nz(q))[0],r=/em$/.test(r0||'')&&g&&stem(r0)===stem(g)?g:r0,s=units?.find(u=>u[0]==='szt.')?.[1]||0,k=f.g/s;
   if(!r||/[iy]$/.test(r)||zTab(SZT,n)===0||/^pizza/.test(n))return 0;
   if(f.raz>1&&(r==='tost'?/^(chleb )?tost/.test(n):r!==g?/[iy]$/.test(g)&&stem(r)===stem(g):f.gs>=60))return f.gs>=15?f.gs:0; // „śliwka” po pięciu śliwkach, „kotlet mielony” po dwóch, „z jajkiem” po dwóch jajkach

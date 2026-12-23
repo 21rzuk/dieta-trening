@@ -41,3 +41,36 @@ nie dopiłem piwa|piwo=375
 schabowy z kapustą, kapusty połowę zostawiłem, i kompot|kotlet=150;kapusta=75;kompot=250
 kanapka z serem i herbata, herbaty nie dopiłam|chleb=35;ser=30;herbata=188
 sernik, tylko połowę|sernik=60
+# od testera, 23.12.2026: wszystkie wychodziły źle
+kurczak z ryżem, bez dokładki|piers=150;ryz=200
+kurczak z ryżem, nie brałem dokładki|piers=150;ryz=200
+nie zjadłem całej pizzy, tylko połowę|pizza=240
+nie zjadłem całej pizzy, tylko trzy kawałki|pizza=300
+zjadłem pół pizzy, resztę zostawiłem na jutro|pizza=240
+burger z frytkami, zjadłem tylko burgera|burger=300;-frytki
+schabowy z ziemniakami, zjadłem samego schabowego|kotlet=150;-ziemniaki
+burger z frytkami, córka zjadła mi połowę frytek|burger=300;frytki=75
+burger z frytkami, frytek połowę oddałem synowi|burger=300;frytki=75
+burger z frytkami, frytkami podzieliłem się z synem|burger=300;frytki=75
+schabowy z ziemniakami i surówką, zostawiłem połowę|kotlet=75;ziemniaki=125;surowka=75
+kurczak z ryżem, pół porcji|piers=75;ryz=100
+nie dokończyłem zupy|zupa=300
+dwa piwa, drugiego nie dopiłem|piwo=875
+# nasze nowe: na pierwszych 30 dobrze było 15, na następnych 20 (już po poprawce) 13; potem poprawione
+rosół i schabowy z ziemniakami, zostawiłem połowę|rosol=400;kotlet=75;ziemniaki=125
+filet z kurczaka z frytkami, zjadłem wszystko oprócz frytek|piers=150;-frytki
+schabowy z ziemniakami i kapustą, bez ziemniaków|kotlet=150;kapusta=150;-ziemniaki
+burger z frytkami i cola, coli nie dopiłem|burger=300;frytki=150;cola=248
+makaron z pesto, ledwo połowę zjadłem|makaron=150
+placki ziemniaczane, dwa oddałem bratu|placki=150
+schabowy, ziemniaków tylko połowę zjadłem|kotlet=150;ziemniaki=125
+jajecznica z chlebem, chleba nie ruszyłem|jajecznica=150;-chleb
+pół pizzy zjadłem, pół zostawiłem|pizza=240
+kurczak z ryżem i warzywami, warzywa zostawiłam na talerzu|kurczak z ryzem=300
+zamówiłem dwa burgery, jednego zostawiłem na później|burger=300
+leczo z chlebem, chleb oddałem psu|leczo=300;-chleb
+jajecznica, nie zjadłam całej, może połowę|jajecznica=75
+zrobiłam lasagne, połowa dla męża, połowa dla mnie|lasagne=175
+ryba z ziemniakami, zostawiłem ziemniaki i pół ryby|dorsz=75;-ziemniaki
+schabowy z ziemniakami, zjadłem mięso, ziemniaki zostawiłem|kotlet=150;-ziemniaki
+owsianka z bananem i kawa, nie dojadłam|owsianka=225;kawa=250

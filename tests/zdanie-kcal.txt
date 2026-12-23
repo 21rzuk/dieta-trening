@@ -437,3 +437,13 @@ dwa smażone jajka i chleb|260|380
 pizza i dwa żubry|1050|1350
 kebab i tyskie|950|1200
 energetyk i baton|230|400
+# czyje: „babci Zosi”, „od Basi” i „mamy” to nie osobny produkt
+sernik babci Zosi i kawa|300|430
+pierogi cioci Krysi i barszcz|430|620
+sałatka jarzynowa mamy i chleb|260|420
+sernik od Basi i kawa|300|430
+gulasz babci Heli i ogórek kiszony|330|470
+karp wujka Staszka z ziemniakami|300|460
+schabowy u Marka i surówka|480|640
+bigos teściowej i chleb|330|480
+makaron od mamy i dwa jajka|460|600

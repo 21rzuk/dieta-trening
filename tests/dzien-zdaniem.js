@@ -28,7 +28,7 @@ await tap('[data-a=add][data-m="2"]');await pis('śniadanie to samo co wczoraj')
 await pis('jak wczoraj');ok(/nic tu nie ma/.test((await wiersze()).join())&&await p.locator('[data-a=zdAdd]').count()===0,'wczoraj bez kolacji: mówi to wprost');
 await pis('wszystko jak wczoraj');ok((await wiersze()).length===3,'„wszystko jak wczoraj”: trzy wiersze z dwóch posiłków');
 ok(!/albo jeden/i.test(await p.locator('#fl').innerText()),'pod całym dniem nie ma już przypadkowych produktów');
-await pis('na śniadanie jak wczoraj, tylko bez chleba i z bananem');await pis('na śniadanie jak wczoraj, tylko bez chleba i banan');ok((await wiersze()).join(' | ')==='Jajko 150 g 216 | Banan 120 g 107','bez chleba, za to z bananem: '+(await wiersze()).join(' | '));
+for(const q of['na śniadanie jak wczoraj, tylko bez chleba i z bananem','na śniadanie jak wczoraj bez chleba, banan']){await pis(q);ok((await wiersze()).join(' | ')==='Jajko 150 g 216 | Banan 120 g 107',`„${q}”: ${(await wiersze()).join(' | ')}`)}
 await pis('śniadanie to samo co wczoraj bez chleba i jajek');ok(/nic tu nie ma/.test((await wiersze()).join())&&await p.locator('[data-a=zdAdd]').count()===0,'bez wszystkiego nie zostaje nic');
 await pis('śniadanie 400, obiad 800, kolacja 500');ok((await wiersze()).join(' | ')==='Śniadanie 400 | Obiad 800 | Kolacja 500','same liczby po nazwach posiłków to też kalorie');
 await pis('śniadanie 400 kcal, obiad 800 kcal, kolacja 500 kcal');ok((await wiersze()).join(' | ')==='Śniadanie 400 | Obiad 800 | Kolacja 500','same kalorie: '+(await wiersze()).join(' | '));

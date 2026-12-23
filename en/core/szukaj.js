@@ -20,7 +20,7 @@ export function rdzenie(BASE,L){if(formy&&dla===L)return;dla=L;wsz=new Set;for(c
 /* Gdy całe zdanie nic nie znajduje, odpadają słowa, które nie mówią, co to za jedzenie: gdzie, z kim, kiedy i ile („pierogi u babci”). Póki coś pasuje
    do wszystkich słów, zostają: „kotlet domowy” albo „kanapka z kurczakiem” nie tracą sensu. Na końcu wystarczy samo jedzenie z początku. */
 const DOPISEK=/^(u|od|po|przy|dla|babc|mam|ciot|cioc|tesc|dziad|tat|zon|maz|kolez|koleg|sasiad|prac|biur|biurz|szkol|dom|domow|miasto|miesci|miast|restauracj|knajp|bar|wynos|spacer|wycieczk|imprez|obiad|sniadan|kolacj|lunch|deser|przekask|wczoraj|wczorajsz|dzis|dzisiaj|jutro|rano|wieczor|resztk|kawal|kawalek|kawalk|porcj|talerz|misk|miseczk|kubek|kubk|szklan|szklank|kromk|garsc|lyzk|lyzeczk|plaster|plastr|sztuk|puszk|butelk|duz|mal|sredn|spor|ciepl|zimn|goracy|gorac|swiez|pyszn|dobr|zwykl|jeden|dwa|dwie|dwoch|trzy|trzech|troche|troch)$/;
-export function szukaj(raw,o){const w=szukajW(raw,o),W=nz(raw).trim().split(/\s+/).filter(Boolean);if(W.length<2||w.s<=20)return w; // s: jak dobre jest pierwsze trafienie, 20 to początek nazwy z listy podstawowej
+export function szukaj(raw,o){const w=szukajW(raw,o),W=nz(raw).trim().split(/\s+/).filter(Boolean);if(W.length<2||w.s<21)return w; // s: jak dobre jest pierwsze trafienie, 20 to całe słowo na początku nazwy z listy podstawowej („mąka”), 20.5 sam początek słowa („mak” w „makaron”)
   const a=W.filter(x=>!MALE.test(x)&&!DOPISEK.test(x)&&!DOPISEK.test(stem(x))&&!/^\d+$/.test(x)),x=a.length&&a.length<W.length?szukajW(a.join(' '),o):null;
   if(x&&x.s<33)return{L:[...new Set([...x.L.slice(0,3),...(w.typo?[]:w.L),...x.L])].slice(0,o.ile||60),typo:false};
   if(w.L.length)return w;
@@ -48,7 +48,7 @@ function przejdz(q,ws,inne,moje,BASE,L,wzor,ile){
   const stopien=f=>{const s=slowa(f);return!s.length?3:pocz(s[0])?0:s.some(pelne)?1:2};
   const daj=(f,n,k)=>{if(seen.has(n))return;seen.add(n);o.push([k,o.length,f])};
   for(const f of moje){const n=nz(f.name);if(hit(n))daj(f,n,(f.kup?0:f.fav?1:2)+(stopien(f)>1?3:0))} // swoje rzeczy przed obcymi
-  for(const f of BASE){const n=nz(f.name);if(wzor&&n.startsWith(wzor))daj(f,n,10);else if(hit(n))daj(f,n,n.startsWith(q)||ws.length<2&&zb[0].has(slowa(f)[0])?20:21+stopien(f)*10+(ws.every(w=>n.includes(w))?0:1))}
+  for(const f of BASE){const n=nz(f.name);if(wzor&&n.startsWith(wzor))daj(f,n,10);else if(hit(n))daj(f,n,n.startsWith(q)&&!/[a-z0-9]/.test(n[q.length]||'')||ws.length<2&&zb[0].has(slowa(f)[0])?20:n.startsWith(q)?20.5:21+stopien(f)*10+(ws.every(w=>n.includes(w))?0:1))}
   if(L){let fir=0;const m=[];for(const f of L)if(hit(f.n)){if(f.firma&&!ws.some(w=>w.length>2&&f.firma.includes(w))&&++fir>12)continue;const s=stopien(f);m.push([s,m.length,f])} // „burger”: piekarnie i sieci nie wypychają produktów ze sklepów
     m.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);for(const[s,,f]of m.slice(0,40))daj(f,f.n,f.n.startsWith(q)?25:s?s*10+26:ws.some(w=>slowa(f)[0].startsWith(w))?26:32.5)}
   return o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,ile)}

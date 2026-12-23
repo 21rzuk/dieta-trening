@@ -33,6 +33,33 @@ kawa z mlekiem|^kawa z mlekiem|150|350
 biała kawa|^kawa z mlekiem|150|350
 kawa biała|^kawa z mlekiem|150|350
 białą kawę|^kawa z mlekiem|150|350
+mała czarna|^kawa czarna|150|350
+duża czarna|^kawa czarna|150|350
+słodka herbata|^herbata z cukrem|200|300
+herbata słodzona|^herbata z cukrem|200|300
+słodka bułka|^drozdzowka|60|120
+bułka słodka|^drozdzowka|60|120
+żur|^zurek|300|450
+zapieksa|^zapiekanka|150|300
+frytasy|^frytki|100|200
+cycki z kurczaka|^piers z kurczaka|100|200
+kurak|^piers z kurczaka|100|200
+kurczak z rożna|^kurczak pieczony|150|300
+pałka z kurczaka|^podudzie z kurczaka|80|200
+kluchy|^kluski slaskie|200|300
+pampuchy|^kluski na parze|150|250
+szagówki|^kopytka|200|300
+kiełbacha|^kielbasa slaska|80|150
+ogóras|^ogorek|50|200
+grule|^ziemniaki|200|300
+gzik|^twarozek ze szczyp|80|150
+kaszka|^kasza manna|50|300
+zupa mleczna|^zupa mleczna|250|400
+chińszczyzna|^kurczak po chinsku|300|500
+kolesław|^surowka z kapusty|100|200
+kaszanka z grilla|^kaszanka|100|200
+kebab na talerzu|^kebab z frytkami|400|600
+koktajl owocowy|^koktajl truskawk|200|350
 herbata|^herbata|150|350
 woda|^woda|150|600
 cola|^(coca.cola|cola)|200|500

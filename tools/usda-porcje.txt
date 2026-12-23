@@ -384,3 +384,12 @@ Budyń czekoladowy gotowy|150|
 Budyń waniliowy gotowy|150|
 Sałatka ziemniaczana|150|
 Babka piaskowa|70|szt.:70
+# ryba na talerzu to filet albo cała sztuka, a nie amerykański filecik; ryż na mleku to miska
+Pstrąg pieczony|150|
+Pstrąg surowy|150|
+Pstrąg hodowlany pieczony|150|
+Pstrąg hodowlany surowy|150|
+Okoń pieczony|150|
+Okoń słodkowodny pieczony|150|
+Tilapia pieczona|150|
+Ryż na mleku (deser)|250|

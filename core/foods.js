@@ -218,6 +218,7 @@ Ciastka maślane|480|6|20|68|20
 Chipsy ziemniaczane|536|6.5|34|50|30
 Żelki|340|6|0|79|25
 Paluszki słone|380|10|4|74|30
+Groszek ptysiowy|530|15|32|43|10
 Baton czekoladowy|488|8|24|59|50
 Sernik|300|8|17|28|120
 Makowiec|380|7|15|52|80
@@ -310,6 +311,7 @@ Pudding proteinowy|80|10|1.6|6.5|200
 Mleko bez laktozy 2%|49|3.3|2|4.7|250
 Śmietana 30%|292|2.2|30|3.3|20
 Sos czosnkowy|350|1|34|9|20
+Sos słodki chili|185|0.5|0.3|45|20
 Sos pomidorowy do makaronu|52|1.6|1|8.4|125
 Pesto zielone|400|4.6|39|7|30
 Pesto czerwone|390|4.6|37|10|30

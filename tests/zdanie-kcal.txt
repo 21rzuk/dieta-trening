@@ -521,3 +521,283 @@ pół gorzkiej czekolady|250|330
 paczka ciastek|550|800
 chleb z ziarnami i masło|150|220
 schabowy, ziemniaki i surówka z białej kapusty|700|900
+# codzienne: 279 wpisów ze śniadań, obiadów i barów (23.12.2026), za pierwszym razem dobrych było 153
+kebab w cienkim cieście z sosem czosnkowym i cola|850|1150
+kebab w grubym cieście|550|750
+kebab na cienkim cieście|750|950
+kebab na talerzu z frytkami|750|1000
+pizza na cienkim cieście i piwo|900|1100
+pizza na grubym cieście|700|1000
+pizza pół na pół margherita i hawajska|900|1200
+burger w bułce z frytkami|800|1200
+hot dog w bułce i cola|450|600
+hot dog z żabki|250|450
+zapiekanka z pieczarkami i serem|400|700
+kawałek pizzy i cola|300|450
+dwa kawałki pizzy pepperoni|400|650
+duża pizza na pół|350|900
+pół pizzy|350|650
+trzy kawałki pizzy i piwo|600|1150
+owsianka z bananem i orzechami|400|650
+płatki owsiane na mleku z rodzynkami|300|500
+jogurt naturalny z borówkami i miodem|150|300
+jogurt grecki z miodem i orzechami|250|450
+serek wiejski z rzodkiewką i szczypiorkiem|150|280
+serek wiejski z pomidorem i chleb|200|350
+jajecznica z trzech jaj na maśle z chlebem|350|550
+jajecznica z dwóch jaj ze szczypiorkiem i bułka|320|500
+dwa jajka sadzone i chleb z masłem|280|450
+omlet z serem i szynką|300|550
+tosty z serem i keczupem|250|500
+dwa tosty z szynką i serem|300|650
+kanapka z żółtym serem i pomidorem|150|350
+trzy kanapki z szynką|330|600
+bułka z masłem i dżemem|250|400
+naleśniki z twarogiem dwie sztuki|300|600
+naleśniki z nutellą|350|800
+racuchy z jabłkami i cukrem pudrem|300|650
+pierogi ruskie dziesięć sztuk|500|850
+pierogi z mięsem osiem sztuk ze smażoną cebulką|450|900
+placki ziemniaczane ze śmietaną|350|750
+kopytka z sosem pieczarkowym|350|650
+gołąbki dwa z sosem pomidorowym|350|700
+kotlet schabowy z ziemniakami i mizerią|650|950
+filet z kurczaka z ryżem i brokułami|400|650
+pierś z indyka z kaszą i surówką|400|650
+łosoś pieczony z ziemniakami i szpinakiem|450|750
+dorsz z ziemniakami i surówką z kiszonej kapusty|380|700
+spaghetti bolognese duża porcja|600|1000
+makaron z kurczakiem i szpinakiem|450|850
+makaron z sosem pomidorowym i parmezanem|350|700
+ryż z warzywami i kurczakiem|350|700
+risotto z grzybami|350|650
+gulasz wołowy z kaszą gryczaną i ogórkiem|450|750
+leczo z kiełbasą i chlebem|300|600
+rosół z makaronem|150|350
+pomidorowa z ryżem|120|350
+żurek z jajkiem i kiełbasą|300|550
+barszcz czerwony z uszkami|120|400
+krupnik i kromka chleba|200|400
+ogórkowa i dwie kromki chleba|250|450
+zupa krem z dyni z grzankami|150|400
+sałatka grecka i bagietka|300|600
+sałatka cezar z kurczakiem|350|650
+sałatka z tuńczykiem i jajkiem|200|500
+sałatka jarzynowa i chleb|250|500
+wrap z kurczakiem|350|650
+tortilla z kurczakiem i warzywami|300|650
+sushi dwanaście kawałków|350|700
+ramen z wieprzowiną|450|900
+pad thai z krewetkami|500|900
+kurczak curry z ryżem|450|800
+frytki z keczupem|250|500
+nuggetsy 6 sztuk i frytki|500|850
+lody dwie gałki|150|350
+lody w wafelku|120|350
+gofr z bitą śmietaną i owocami|250|600
+ciasto drożdżowe i kawa z mlekiem|200|500
+sernik i herbata|250|450
+kawałek szarlotki na ciepło z lodami|300|600
+kostka czekolady|20|60
+cztery kostki gorzkiej czekolady|120|280
+batonik proteinowy i banan|250|400
+garść orzechów włoskich|150|250
+garść migdałów i jabłko|200|330
+jabłko i dwie mandarynki|120|260
+miska truskawek z jogurtem|100|300
+koktajl z bananem i szpinakiem|120|350
+szejk proteinowy na mleku|200|400
+odżywka białkowa z wodą|90|160
+dwie kawy z mlekiem i cukrem|60|200
+kawa latte i croissant|300|550
+herbata z miodem i cytryną|30|110
+szklanka soku pomarańczowego|90|150
+puszka coli zero|0|10
+dwa piwa i chipsy|500|800
+kieliszek wina i sery|150|450
+drink z wódką i colą|120|300
+owsianka proteinowa z masłem orzechowym i bananem|400|700
+płatki kukurydziane z mlekiem|200|350
+jaglanka z jabłkiem i cynamonem|250|450
+kasza manna z sokiem malinowym|180|400
+tost z awokado i jajkiem sadzonym|250|480
+bajgiel z łososiem i serkiem|300|500
+jajka po benedyktyńsku|350|700
+szakszuka z chlebem|300|550
+twarożek z rzodkiewką i dwie kromki chleba żytniego|250|400
+parówki trzy sztuki z musztardą i bułka|400|650
+kiełbaski na gorąco z chlebem|300|600
+frankfurterki dwie z keczupem|150|400
+zupa mleczna z makaronem|200|400
+bułka maślana z dżemem|200|350
+kakao i chałka z masłem|350|600
+croissant z szynką i serem|250|450
+drugie śniadanie: jogurt pitny i banan|200|350
+serek homogenizowany waniliowy|180|280
+baton musli i jabłko|180|280
+wafle ryżowe z dżemem trzy sztuki|100|250
+wafle ryżowe 4 sztuki z serkiem|100|350
+marchewka i hummus|100|280
+orzechy nerkowca garść|150|200
+koktajl truskawkowy na maślance|100|300
+kanapka z subwaya|250|700
+obiad w pracy: kurczak w sosie słodko-kwaśnym z ryżem|350|650
+karkówka z grilla z sałatką|450|750
+żeberka z ziemniakami i kapustą|800|1300
+golonka z chrzanem i chlebem|500|1400
+kaczka z jabłkami i kopytkami|600|1100
+pieczeń rzymska z puree|500|800
+klopsy w sosie pomidorowym z kaszą|450|800
+sztuka mięsa w sosie chrzanowym|300|700
+wątróbka z cebulą i ziemniakami|350|700
+ryba smażona z frytkami i surówką|650|1100
+pstrąg pieczony z warzywami|250|500
+śledź w śmietanie z ziemniakami|400|700
+paluszki rybne z puree|350|650
+kotlet z piersi kurczaka z ziemniakami i sałatą|500|800
+kotlety mielone dwa z buraczkami i ziemniakami|850|1200
+de volaille z frytkami|650|1100
+stek z frytkami i sosem pieprzowym|600|1250
+krokiety z kapustą i grzybami dwa i barszcz|350|700
+łazanki z kapustą i kiełbasą|400|700
+fasolka szparagowa z bułką tartą i masłem|120|350
+kalafior z bułką tartą|100|350
+szparagi z jajkiem i masłem|150|400
+placek po węgiersku z surówką|600|1100
+zapiekanka ziemniaczana z mięsem|400|700
+naleśniki ze szpinakiem i fetą|300|600
+pierogi z kapustą i grzybami 10 sztuk|400|650
+pierogi leniwe z masłem i cukrem|400|700
+knedle ze śliwkami pięć|400|700
+kluski śląskie z gulaszem|600|900
+makaron z serem białym i cukrem|400|650
+makaron z truskawkami i śmietaną|350|650
+spaghetti aglio e olio|400|700
+penne arrabiata|350|650
+tagliatelle z łososiem w sosie śmietanowym|500|900
+lasagne bolognese kawałek|400|700
+gnocchi z pesto|400|700
+risotto z kurczakiem i groszkiem|350|700
+kasza pęczak z grzybami|200|500
+quinoa z warzywami i tofu|300|600
+curry z ciecierzycy z ryżem|400|700
+chili con carne z ryżem|500|800
+tacos trzy sztuki|400|750
+falafel w picie|400|750
+sajgonki 4 sztuki z sosem|400|700
+zupa pho|300|600
+tom yum z krewetkami i ryż|300|600
+krem z brokułów z groszkiem ptysiowym|150|400
+zupa gulaszowa z bułką|300|600
+flaki z bułką|300|600
+zupa cebulowa z grzanką i serem|250|550
+chłodnik z jajkiem|150|350
+kapuśniak i chleb|200|450
+fasolowa z kiełbasą|250|500
+sałatka z burakiem, kozim serem i orzechami|300|600
+sałatka z kurczakiem i awokado|350|700
+sałatka caprese z oliwą|250|500
+hamburger z frytkami i colą|1000|1400
+mcchicken i małe frytki|600|800
+dwa kawałki kurczaka z kfc i frytki|600|1200
+zinger z frytkami|650|1000
+kawałek tortu czekoladowego|300|550
+pączek z różą i kawa|250|400
+galaretka z owocami|80|250
+budyń waniliowy z sokiem|200|400
+kisiel i dwa herbatniki|120|300
+lody magnum|200|350
+mleczna kanapka i kakao|230|450
+trzy ciasteczka owsiane|150|350
+rogalik z czekoladą i sok|250|500
+piwo, orzeszki i paluszki|400|750
+dwa kieliszki wina czerwonego|200|280
+gin z tonikiem|150|280
+mąka 200 g, 2 jajka i szklanka mleka|900|1150
+pół kebaba i cola|480|620
+gyros z frytkami|600|1100
+jajko sadzone z ziemniakami i kefirem|330|620
+kaszanka z ziemniakami i kapustą kiszoną|450|950
+tost z serem i ketchupem|150|380
+2 tosty z szynką i serem|300|640
+parówki z musztardą i bułka|350|640
+kefir i drożdżówka|350|600
+zapiekanka z sosem czosnkowym|480|780
+frytki z majonezem|350|680
+frytki z ketchupem|270|480
+kurczak w panierce z frytkami|550|950
+ryba smażona z ziemniakami i surówką|450|800
+zupa ogórkowa z chlebem|180|400
+bułka z dżemem i herbata z cukrem|200|380
+sałatka grecka i chleb|250|520
+spaghetti z mięsem i serem|500|800
+makaron z twarogiem|350|650
+ryż z jabłkami i cynamonem|300|560
+jogurt owocowy i banan|200|330
+garść winogron|30|120
+trzy mandarynki|80|180
+dwa plastry arbuza|60|260
+kawa z cukrem i mlekiem|25|110
+lody waniliowe dwie gałki|180|340
+kawałek pizzy|180|380
+trzy kawałki pizzy|550|1000
+mała pizza|480|1000
+duże frytki|380|560
+schabowy bez panierki z ryżem|350|720
+pierś z indyka z kaszą i brokułami|300|620
+stek z sałatką|300|700
+żeberka w sosie bbq z frytkami|650|1200
+udko pieczone z ziemniakami|400|900
+bigos i dwie kromki chleba|300|620
+placki ziemniaczane z cukrem|350|720
+budyń z sokiem|180|420
+kisiel i jabłko|150|330
+chipsy i piwo|350|620
+orzeszki solone garść|150|320
+paluszki i cola|200|480
+baton i kawa|200|360
+kawałek ciasta i kawa z mlekiem|250|560
+czekolada pół tabliczki|230|310
+trzy kostki czekolady|90|190
+lampka wina|90|160
+dwa kieliszki wódki|180|270
+kieliszek wódki i ogórek|90|140
+szklanka soku jabłkowego|90|140
+woda z cytryną|0|25
+twaróg z rzodkiewką i szczypiorkiem|120|330
+jajecznica z trzech jajek z boczkiem|350|620
+omlet z dwóch jajek z serem|250|480
+owsianka na mleku z bananem|350|620
+musli z jogurtem|250|520
+kanapka z pasztetem i ogórkiem|120|320
+chleb z pastą jajeczną|120|330
+wrap z hummusem|250|560
+uszka z barszczem|180|500
+kotlet mielony z buraczkami i ziemniakami|450|850
+gołąbki w sosie pomidorowym z ziemniakami|350|750
+zupa krem z pomidorów z grzankami|180|420
+rosół z makaronem i natką|100|320
+tatar z cebulą i ogórkiem|180|460
+śledzie w śmietanie z ziemniakami|350|800
+pasta z makreli i chleb|180|460
+łosoś z piekarnika z ryżem i szparagami|450|850
+sushi 12 kawałków|350|720
+2 łyżki mąki|50|100
+szklanka mąki|380|650
+8 maki|200|420
+maki z łososiem|200|420
+nuggetsy z sosem sweet chili|330|560
+ryż z sosem słodkim chili|250|400
+kebab z ostrym sosem|700|950
+kebab z sosem czosnkowym i ostrym i cola|820|1150
+kotlet z białym sosem|330|620
+sos własny z ziemniakami|200|380
+herbata z sokiem malinowym|30|90
+piwo z sokiem|200|330
+makaron z mięsem|400|700
+schabowy bez panierki z ryżem|450|760
+wrap z hummusem|230|520
+wrap z falafelem|330|650
+jogurt z płatkami migdałowymi|200|360
+chleb z makiem|80|190
+pierogi ruskie z cebulką|430|800

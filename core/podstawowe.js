@@ -645,8 +645,8 @@ Odżywka białkowa sojowa|388|55.6|5.6|28.9|30|
 Ogórek konserwowy (koperkowy)|12|0.5|0.3|2.4|35|szt.:35;duża szt.:135;plaster:7;szklanka:151
 Ogórek obrany|10|0.6|0.2|2.2|201|szt.:201;mała szt.:158;duża szt.:280;plaster:7
 Ogórek ze skórką|15|0.7|0.1|3.6|100|szklanka:110
-Okoń pieczony|117|24.9|1.2|0|46|filet:46
-Okoń słodkowodny pieczony|146|24.2|4.7|0|62|filet:62
+Okoń pieczony|117|24.9|1.2|0|150|filet:46
+Okoń słodkowodny pieczony|146|24.2|4.7|0|150|filet:62
 Okoń słodkowodny surowy|114|18.9|3.7|0|79|filet:79
 Okoń surowy|91|19.4|0.9|0|60|filet:60
 Okra surowa|33|1.9|0.2|7.5|100|szklanka:106
@@ -817,10 +817,10 @@ Przekąska owocowa (skórka)|359|1|2.7|82.8|20|
 Przepiórka pieczona|227|25.1|14.1|0|150|
 Przepiórka surowa|192|19.6|12.1|0|150|
 Przyprawa do tacos|322|4.5|0|58|2.9|łyżeczka:2.9
-Pstrąg hodowlany pieczony|168|23.8|7.4|0|71|filet:71
-Pstrąg hodowlany surowy|141|19.9|6.2|0|79|filet:79
-Pstrąg pieczony|190|26.6|8.5|0|62|filet:62
-Pstrąg surowy|148|20.8|6.6|0|79|filet:79
+Pstrąg hodowlany pieczony|168|23.8|7.4|0|150|filet:71
+Pstrąg hodowlany surowy|141|19.9|6.2|0|150|filet:79
+Pstrąg pieczony|190|26.6|8.5|0|150|filet:62
+Pstrąg surowy|148|20.8|6.6|0|150|filet:79
 Pumpernikiel|250|8.7|3.1|47.5|26|kromka:26
 Puree z dyni z puszki|34|1.1|0.3|8.1|100|szklanka:259
 Puree ziemniaczane z mlekiem i masłem|113|1.9|4.2|16.8|100|szklanka:222
@@ -852,7 +852,7 @@ Ryż dziki suchy|357|14.7|1.1|74.9|60|szklanka:169
 Ryż dziki ugotowany|101|4|0.3|21.3|150|szklanka:173
 Ryż kleisty suchy|370|6.8|0.6|81.7|60|szklanka:195
 Ryż kleisty ugotowany|97|2|0.2|21.1|150|szklanka:184
-Ryż na mleku (deser)|108|3.2|2.1|18.4|100|szklanka:182
+Ryż na mleku (deser)|108|3.2|2.1|18.4|250|szklanka:182
 Ryż parboiled suchy|374|7.5|1|80.9|60|szklanka:195
 Ryż parboiled ugotowany|123|2.9|0.4|26.1|150|szklanka:167
 Ryż preparowany (dmuchany)|402|6.3|0.5|89.8|30|szklanka:15
@@ -1036,7 +1036,7 @@ Tarta cytrynowa z bezą|268|1.5|8.7|47.2|113|szt.:113
 Tarta z orzechami pekan|407|4.5|16.7|59.6|100|
 Tempeh|192|20.3|10.8|7.6|100|szklanka:175
 Tempeh gotowany|195|19.9|11.4|7.6|150|
-Tilapia pieczona|128|26.1|2.6|0|87|filet:87
+Tilapia pieczona|128|26.1|2.6|0|150|filet:87
 Tilapia surowa|96|20.1|1.7|0|116|filet:116
 Toffi|560|1.1|32.8|64.7|24|szt.:12
 Tofu miękkie|61|7.2|3.7|1.2|120|szt.:120;szklanka:262

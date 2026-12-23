@@ -645,8 +645,8 @@ Soy protein powder|388|55.6|5.6|28.9|30|
 Dill pickles|12|0.5|0.3|2.4|35|pc:35;large pc:135;slice:7;cup:151
 Cucumber, peeled|10|0.6|0.2|2.2|201|pc:201;small pc:158;large pc:280;slice:7
 Cucumber with peel|15|0.7|0.1|3.6|100|cup:110
-Ocean perch, baked|117|24.9|1.2|0|46|fillet:46
-Freshwater perch, baked|146|24.2|4.7|0|62|fillet:62
+Ocean perch, baked|117|24.9|1.2|0|150|fillet:46
+Freshwater perch, baked|146|24.2|4.7|0|150|fillet:62
 Freshwater perch, raw|114|18.9|3.7|0|79|fillet:79
 Ocean perch, raw|91|19.4|0.9|0|60|fillet:60
 Okra, raw|33|1.9|0.2|7.5|100|cup:106
@@ -817,10 +817,10 @@ Fruit leather|359|1|2.7|82.8|20|
 Quail, cooked|227|25.1|14.1|0|150|
 Quail, raw|192|19.6|12.1|0|150|
 Taco seasoning|322|4.5|0|58|2.9|tsp:2.9
-Farmed trout, baked|168|23.8|7.4|0|71|fillet:71
-Farmed trout, raw|141|19.9|6.2|0|79|fillet:79
-Trout, baked|190|26.6|8.5|0|62|fillet:62
-Trout, raw|148|20.8|6.6|0|79|fillet:79
+Farmed trout, baked|168|23.8|7.4|0|150|fillet:71
+Farmed trout, raw|141|19.9|6.2|0|150|fillet:79
+Trout, baked|190|26.6|8.5|0|150|fillet:62
+Trout, raw|148|20.8|6.6|0|150|fillet:79
 Pumpernickel bread|250|8.7|3.1|47.5|26|slice:26
 Pumpkin puree, canned|34|1.1|0.3|8.1|100|cup:259
 Mashed potatoes with milk and butter|113|1.9|4.2|16.8|100|cup:222
@@ -852,7 +852,7 @@ Wild rice, dry|357|14.7|1.1|74.9|60|cup:169
 Wild rice, cooked|101|4|0.3|21.3|150|cup:173
 Sticky rice, dry|370|6.8|0.6|81.7|60|cup:195
 Sticky rice, cooked|97|2|0.2|21.1|150|cup:184
-Rice pudding|108|3.2|2.1|18.4|100|cup:182
+Rice pudding|108|3.2|2.1|18.4|250|cup:182
 Parboiled rice, dry|374|7.5|1|80.9|60|cup:195
 Parboiled rice, cooked|123|2.9|0.4|26.1|150|cup:167
 Puffed rice|402|6.3|0.5|89.8|30|cup:15
@@ -1036,7 +1036,7 @@ Lemon meringue pie|268|1.5|8.7|47.2|113|pc:113
 Pecan pie|407|4.5|16.7|59.6|100|
 Tempeh|192|20.3|10.8|7.6|100|cup:175
 Tempeh, cooked|195|19.9|11.4|7.6|150|
-Tilapia, baked|128|26.1|2.6|0|87|fillet:87
+Tilapia, baked|128|26.1|2.6|0|150|fillet:87
 Tilapia, raw|96|20.1|1.7|0|116|fillet:116
 Toffee|560|1.1|32.8|64.7|24|pc:12
 Soft tofu|61|7.2|3.7|1.2|120|pc:120;cup:262

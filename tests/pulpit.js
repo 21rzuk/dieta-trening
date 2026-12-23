@@ -49,6 +49,7 @@ for(const e of[{width:320,height:568},{width:375,height:667}]){const{p,c,tap,wyb
 
 // do listy zakupów da się dojść o każdej porze: rano nie ma jej na pulpicie, jest pod datą, także na innym dniu i u kogoś bez wpisów
 for(const o of[{},{h:15},{zm:s=>{s.days={};s.workouts={}}}]){const{p,c,tap}=await otworz(Z,o);await tap('.di h1 button');await tap('#sheet [data-a=zak]');ok(/^Zakupy/.test(await p.locator('#sheet h2').first().textContent()),'lista zakupów spod daty, próba '+JSON.stringify(Object.keys(o)));if(o.zm)ok(/lista ułoży się sama/.test(await p.locator('#zkc').textContent())&&await p.locator('[data-a=zkOd]').count()===0&&await p.locator('#zkq').count()===1,'bez wpisów lista jest pusta: jedno zdanie, skąd się weźmie, i pole do dopisania');await c.close()}
+{const{c,zak}=await otworz(Z,{h:15,zm:s=>{delete s.workouts.b14;s.lista={_:{id:'_',d:Object.keys(s.days).sort().pop(),dni:7}}}});ok(/Zakupy/.test(await zak()),'pusta lista z dzisiejszą datą nie chowa zakładki „Zakupy”: '+await zak());await c.close()}
 // wczoraj i jutro palcem, kalendarz pod datą
 // po wadze komunikat nie leży na „Cały dzień jak wczoraj”, a dotknięty niczego nie wpisuje (dotyk przechodził przez niego do przycisku pod spodem)
 for(const[w,h]of[[375,667],[390,844],[430,932]]){const{p,c,tap,st}=await otworz(Z,{co:1},{width:w,height:h});if(!await p.locator('[data-a=wSame]').count())await tap('.dk [data-k=waga]');await tap('[data-a=wSame]');

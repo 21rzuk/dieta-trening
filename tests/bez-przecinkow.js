@@ -4,15 +4,16 @@ const fs=require('fs'),path=require('path');let fails=0;const ok=(c,m)=>{console
 globalThis.localStorage={getItem(){return null},setItem(){}};
 (async()=>{
 const R=path.join(__dirname,'..'),V='?v='+(fs.readFileSync(path.join(R,'ui/app.js'),'utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V);
-const{zdanie,kandydaci}=await I('zdanie.js'),{BASE,unitsOf}=await I('foods.js'),{mowa,powtorki}=await I('mowa.js'),{zMenu}=await I('pizza.js');
-const K=kandydaci(BASE,unitsOf),czytaj=t=>{const m=mowa(t);return powtorki(zMenu(m,x=>zdanie(x,K),BASE),m)}; // tak samo jak zdP w ui/app.js
+const{zdanie,kandydaci}=await I('zdanie.js'),{BASE,unitsOf}=await I('foods.js'),{mowa,powtorki}=await I('mowa.js'),{zMenu}=await I('pizza.js'),{sklad}=await I('sklad.js'),{czastki}=await I('czastka.js');
+const K=kandydaci(BASE,unitsOf),czytaj=t=>{const c=czastki(mowa(t));return c.zmien(powtorki(sklad(zMenu(c.txt,x=>zdanie(x,K),BASE),c.txt),c.txt))}; // tak samo jak zdP w ui/app.js
 const kc=L=>L.reduce((a,x)=>a+(x.brak?0:x.kcal*x.g/100),0),znane=L=>L.filter(x=>!x.brak).length,wsp=L=>L.map(x=>x.brak?'? '+x.txt:x.name+' '+Math.round(x.g)),jak=L=>wsp(L).sort().join(' + ');
 
 // 1. pary: gdy bez przecinka jest mniej rzeczy i mniej kalorii, coś zniknęło bez słowa
 const N=`zupa;rosół;żurek;barszcz;krupnik;pomidorowa;ogórkowa;kotlet;schabowy;mielony;stek;kurczak;indyk;ryba;łosoś;dorsz;gulasz;bigos;gołąbki;pierogi;naleśniki;placki ziemniaczane;ziemniaki;ryż;kasza;makaron;frytki;surówka;sałatka;mizeria;buraczki;kapusta;ogórek;pomidor;papryka;brokuły;marchewka;chleb;bułka;kanapka;tost;bagietka;grahamka;kajzerka;rogalik;croissant;masło;ser;szynka;kiełbasa;parówki;pasztet;twaróg;serek wiejski;jogurt;skyr;kefir;mleko;płatki owsiane;owsianka;musli;jajko;jajecznica;omlet;kawa;kawa z mlekiem;herbata;woda;sok;cola;piwo;wino;kompot;kakao;ciasto;sernik;szarlotka;ciastko;pączek;czekolada;baton;lody;chipsy;orzechy;banan;jabłko;gruszka;pomarańcza;truskawki;winogrona;pizza;burger;kebab;sushi;tortilla;zapiekanka;lasagne;hummus;awokado;tuńczyk`.split(';');
 const sam=N.filter(n=>!znane(czytaj(n))||czytaj(n).some(x=>x.brak));ok(!sam.length,`każda z ${N.length} rzeczy jest znana sama${sam.length?': nie '+sam.join(', '):''}`);
 const Z=[];let par=0;for(const a of N)for(const b of N){if(a===b)continue;par++;const w=czytaj(a+' '+b),p=czytaj(a+', '+b);if(znane(w)<znane(p)&&kc(w)<kc(p)*.97)Z.push(a+' '+b)}
-ok(Z.length<=75,`${par} par bez przecinka: rzecz znika w ${Z.length} (dania takie jak „makaron truskawki”), granica 75${Z.length>75?': '+Z.join(', '):''}`);
+// siedem z nich to jedna rzecz nazwana dwa razy: „ryba łosoś”, „kanapka grahamka”, „makaron lasagne” (core/sklad.js)
+ok(Z.length<=82,`${par} par bez przecinka: rzecz znika w ${Z.length} (dania takie jak „makaron truskawki”), granica 82${Z.length>82?': '+Z.join(', '):''}`);
 const MUSI='kotlet ziemniaki;zupa chleb;ciasto kawa;stek ziemniaki;schabowy pomidorowa;karkówka pomidorowa;kawa pomidorowa;kiełbasa ogórkowa;sałatka stek;surówka ryż;kanapka jogurt;kanapka schabowy;ciasto schabowy;zupa makaron;zupa schabowy;kotlet ryż;kotlet kasza;stek frytki sałatka'.split(';').filter(q=>{const w=q.split(' ');return znane(czytaj(q))<Math.min(2,w.length)});
 ok(!MUSI.length,`pary, które padały w 1.44.0, mają obie rzeczy${MUSI.length?': nie '+MUSI.join(', '):''}`);
 

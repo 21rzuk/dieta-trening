@@ -1,0 +1,141 @@
+# Niedojedzone, dokładka i połówki: zdanie|co ma wyjść (początek nazwy=gramy, bez liczby: ma być, minus: ma nie być). Zmyślone przez działy, nie nagrane u ludzi.
+schabowy z ziemniakami, zostawiłem połowę ziemniaków|kotlet schabowy=150;ziemniaki=125
+schabowy z ziemniakami, ale ziemniaków zostawiłem połowę|kotlet schabowy=150;ziemniaki=125
+frytek zostawiłem połowę, burger cały|frytki=75;burger=300
+nie dojadłem zupy|zupa=300
+talerz makaronu, ale nie dojadłem|makaron=188
+rosół z dokładką|rosol=600
+bigos i dokładka|bigos=600
+podwójna porcja ryżu|ryz=400
+większość burgera|burger=225
+pizza, zjadłem trzy kawałki, resztę zostawiłem|pizza=300
+burger i pół frytek|burger=300;frytki=75
+schabowy, połowa ziemniaków i surówka|kotlet;ziemniaki=125;surowka=150
+dojadłem po dziecku pół naleśnika|nalesniki=38
+# te zdania powstały po napisaniu poprawki: za pierwszym razem dobrze było 19 z 23, przedtem 3
+kebab, ale połowę zostawiłam|kebab=200
+kurczak z ryżem i surówką, surówki nie dojadłam|piers;ryz=200;surowka=113
+pierogi ruskie, nie zjadłem połowy|pierogi=150
+lasagne, zostawiłem trochę|lasagne=280
+dwa kotlety mielone i puree, puree nie skończyłem|kotlet mielony=240;puree=150
+zupa pomidorowa z dokładką i kompot|zupa=600;kompot=250
+spaghetti i jeszcze dokładka|spaghetti=525
+schabowy, ziemniaki i dokładka ziemniaków|kotlet=150;ziemniaki=375
+gulasz z kaszą i wziąłem dokładkę kaszy|gulasz;kasza=225
+żurek, dwie dokładki|zurek=800
+burger z frytkami, frytki zostawiłem|burger=300;-frytki
+burger z frytkami, ale nie dałem rady skończyć frytek|burger=300;frytki=113
+owsianka, nie dojadłam, kawa z mlekiem|owsianka=225;kawa=250
+piwo, połowy nie wypiłem|piwo=250
+sałatka grecka i bułka, zostawiłem pół bułki|salatka grecka=350;bulka=30
+naleśniki z serem, jednego nie dojadłem|nalesniki
+karkówka z grilla, chleb i pół ogórków|karkowka;chleb;ogorek
+jajecznica i pół kromki chleba|jajecznica;chleb=18
+pizza, zostawiłem brzegi|pizza=300
+obiad to ryba z frytkami, połowę frytek zostawiłem na talerzu|dorsz;frytki=75
+makaron z sosem pomidorowym, zostawiłem jedną trzecią|makaron=233
+dojadłam po synku resztę zupy|zupa
+potrójna porcja frytek|frytki=450
+zjadłem pół porcji lasagne i dokładkę sałatki|lasagne=175;salatka=150
+nie dopiłem piwa|piwo=375
+schabowy z kapustą, kapusty połowę zostawiłem, i kompot|kotlet=150;kapusta=75;kompot=250
+kanapka z serem i herbata, herbaty nie dopiłam|chleb=35;ser=30;herbata=188
+sernik, tylko połowę|sernik=60
+# od testera, 23.12.2026: wszystkie wychodziły źle
+kurczak z ryżem, bez dokładki|piers=150;ryz=200
+kurczak z ryżem, nie brałem dokładki|piers=150;ryz=200
+nie zjadłem całej pizzy, tylko połowę|pizza=240
+nie zjadłem całej pizzy, tylko trzy kawałki|pizza=300
+zjadłem pół pizzy, resztę zostawiłem na jutro|pizza=240
+burger z frytkami, zjadłem tylko burgera|burger=300;-frytki
+schabowy z ziemniakami, zjadłem samego schabowego|kotlet=150;-ziemniaki
+burger z frytkami, córka zjadła mi połowę frytek|burger=300;frytki=75
+burger z frytkami, frytek połowę oddałem synowi|burger=300;frytki=75
+burger z frytkami, frytkami podzieliłem się z synem|burger=300;frytki=75
+schabowy z ziemniakami i surówką, zostawiłem połowę|kotlet=75;ziemniaki=125;surowka=75
+kurczak z ryżem, pół porcji|piers=75;ryz=100
+nie dokończyłem zupy|zupa=300
+dwa piwa, drugiego nie dopiłem|piwo=875
+# nasze nowe: na pierwszych 30 dobrze było 15, na następnych 20 (już po poprawce) 13; potem poprawione
+rosół i schabowy z ziemniakami, zostawiłem połowę|rosol=400;kotlet=75;ziemniaki=125
+filet z kurczaka z frytkami, zjadłem wszystko oprócz frytek|piers=150;-frytki
+schabowy z ziemniakami i kapustą, bez ziemniaków|kotlet=150;kapusta=150;-ziemniaki
+burger z frytkami i cola, coli nie dopiłem|burger=300;frytki=150;cola=248
+makaron z pesto, ledwo połowę zjadłem|makaron=150
+placki ziemniaczane, dwa oddałem bratu|placki=150
+schabowy, ziemniaków tylko połowę zjadłem|kotlet=150;ziemniaki=125
+jajecznica z chlebem, chleba nie ruszyłem|jajecznica=150;-chleb
+pół pizzy zjadłem, pół zostawiłem|pizza=240
+kurczak z ryżem i warzywami, warzywa zostawiłam na talerzu|kurczak z ryzem=300
+zamówiłem dwa burgery, jednego zostawiłem na później|burger=300
+leczo z chlebem, chleb oddałem psu|leczo=300;-chleb
+jajecznica, nie zjadłam całej, może połowę|jajecznica=75
+zrobiłam lasagne, połowa dla męża, połowa dla mnie|lasagne=175
+ryba z ziemniakami, zostawiłem ziemniaki i pół ryby|dorsz=75;-ziemniaki
+schabowy z ziemniakami, zjadłem mięso, ziemniaki zostawiłem|kotlet=150;-ziemniaki
+owsianka z bananem i kawa, nie dojadłam|owsianka=225;kawa=250
+# bez przecinków, bo dyktowanie po polsku zwykle ich nie stawia; z 70 nowych takich zdań za pierwszym razem dobrze było 48
+schabowy z ziemniakami i surówką zostawiłem połowę|kotlet=75;ziemniaki=125;surowka=75
+schabowy z ziemniakami i surówką zostawiłem połowę ziemniaków|kotlet=150;ziemniaki=125;surowka=150
+owsianka nie dojadłam kawa z mlekiem|owsianka=225;kawa=250
+zupa pomidorowa zostawiłem trochę|zupa pomidorowa=320
+makaron z sosem nie dałem rady zjeść wszystkiego|makaron=263
+dwa piwa drugiego nie dopiłem|piwo=875
+dwie bułki z serem jednej nie dojadłem|bulka=105;ser=53
+schabowy ziemniaków tylko połowę zjadłem|kotlet=150;ziemniaki=125
+burger i frytki frytek zostawiłem połowę|burger=300;frytki=75
+burger z frytkami frytki zjadła mi córka|burger=300;-frytki
+kasza z gulaszem i ogórek nie dałem rady skończyć|kasza=113;gulasz=225;ogorek=113
+kurczak z ryżem ryż zjadłem cały a kurczaka połowę|piers=75;ryz=200
+gulasz z kaszą kaszy zostawiłem połowę a gulasz zjadłem cały|gulasz=300;kasza=75
+ryba z frytkami i surówką ryby nie dokończyłem bo była sucha|dorsz=113;frytki=150;surowka=150
+kebab nie zjadłem do końca zostało trochę mięsa|kebab=380
+pizza zostały dwa kawałki|pizza=360
+pizza, dwa kawałki zostawiłem|pizza=360
+dwie kiełbaski z chlebem jedną oddałem psu|kielbasa=120;chleb=35
+makaron carbonara zostawiłem jakieś jedną trzecią|makaron carbonara=233
+fasolka po bretońsku zostawiłem może ze trzy łyżki|fasolka=270
+omlet pół omleta zostawiłem|omlet=60
+# druga próba testera, 32 nowe zdania bez przecinków: za pierwszym razem dobrze 17, tu te, które były źle, i sąsiednie
+jajecznica z trzech jajek i dwie kromki chleba drugiej kromki nie ruszyłem|jajecznica=165;chleb=35
+dwa kotlety mielone z ziemniakami drugiego kotleta już nie wcisnąłem|kotlet=120;ziemniaki=250
+dwie kromki chleba, jednej nie zjadłem|chleb=35
+dwa kotlety mielone trzeciego nie zjadłem|kotlet=240
+dwa kotlety mielone i puree puree nie skończyłem|kotlet=240;puree=150
+spaghetti bolognese nie dałem rady zjeść wszystkiego została jedna czwarta|spaghetti=263
+nie dojadłem spaghetti została jedna trzecia|spaghetti=233
+schabowy z ziemniakami nie dojadłem ziemniaków została jedna trzecia|kotlet=150;ziemniaki=167
+zjadłem kebaba ale nie całego jakąś jedną trzecią wyrzuciłem|kebab=267
+sałatka grecka i kromka chleba chleba nie tknąłem|salatka=350;-chleb
+duża pizza margherita oprócz dwóch kawałków|pizza=468
+pizza poza jednym kawałkiem|pizza=420
+pizza, ale nie cała, tylko dwa kawałki|pizza=200
+zjadłem połowę obiadu schabowy ziemniaki i mizeria|kotlet=75;ziemniaki=125;mizeria=75
+schabowy ziemniaki i mizeria wszystko po połowie|kotlet=75;ziemniaki=125;mizeria=75
+kawa latte i drożdżówka drożdżówkę zjadłem do połowy|kawa=250;drozdzowka=45
+drożdżówka zjedzona do połowy|drozdzowka=45
+zjadłem wszystko oprócz ziemniaków był schabowy ziemniaki i kapusta|kotlet=150;kapusta=150;-ziemniaki
+zamówiliśmy dużą pizzę na dwóch zjadłem trzy kawałki|pizza=300
+lody trzy gałki jedna mi spadła|lody=100
+leczo najpierw pół miski a potem drugie pół|leczo=300
+# danie z dodatkiem w nazwie: sam stek, same frytki
+stek z frytkami i sałatką, zjadłem tylko stek|stek=254;-frytki
+stek z frytkami zjadłem tylko stek|stek=254
+stek z frytkami, zjadłem tylko frytki|frytki smazone=146;-stek
+stek z frytkami, zostawiłem połowę frytek|stek z frytkami=327
+stek z frytkami, wszystko oprócz frytek|stek=254;-frytki
+stek z frytkami, z dokładką frytek|stek z frytkami=473
+stek z frytkami, zjadłem pół steka|stek=127;frytki smazone=146
+dwa steki z frytkami, frytki zostawiłem|stek=508
+kebab z frytkami frytki oddałam synowi|kebab=377
+kebab na talerzu z frytkami, zjadłem samo mięso|kebab=377
+kurczak curry z ryżem, ryżu nie ruszyłem|kurczak curry=218;-ryz
+kurczak po chińsku z ryżem ryżu prawie nie ruszyłem|kurczak po chinsku z ryzem=286
+kurczak po chińsku z ryżem, nie dojadłem|kurczak po chinsku z ryzem=338
+kurczak tikka masala bez ryżu|kurczak tikka masala=295
+udko pieczone z ziemniakami i mizerią, ziemniaki zostawiłem|udko pieczone=213;mizeria=150
+rosół z makaronem, makaronu nie jadłem|rosol=343
+zupa pomidorowa z ryżem, zostawiłem ryż|zupa pomidorowa=288
+burger bez frytek i cola|burger=300;cola=330
+łosoś ryż szparagi ryżu było pół porcji|losos=150;ryz bialy ugotowany=100;szparagi=100
+kawa z mlekiem, nie, jednak bez mleka|kawa czarna=250

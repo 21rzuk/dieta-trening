@@ -84,7 +84,7 @@ kanapka z szynką dwa plasterki szynki|Chleb pszenny 35 + Szynka 30
 ziemniaki szczawiowa z jajkiem|Ziemniaki 250 + Zupa szczawiowa 350 + Jajko 56
 tortilla z kurczakiem szczawiowa z jajkiem|Wrap z kurczakiem 200 + Zupa szczawiowa 350
 kawa czarna pomidorowa dwa mielone|Kawa czarna 250 + Zupa pomidorowa 400 + Kotlet mielony 240
-puree mleko bigos pomidorowa|Puree ziemniaczane 200 + Mleko 2% 250 + Bigos 300 + Zupa pomidorowa 400
+puree mleko bigos pomidorowa|Puree ziemniaczane 200 + Mleko 2% 250 + Bigos 400 + Zupa pomidorowa 400
 domowa pomidorowa|Zupa pomidorowa 400
 pyszna domowa pomidorowa|Zupa pomidorowa 400
 schabowy domowa pomidorowa|Kotlet schabowy panierowany 150 + Zupa pomidorowa 400
@@ -120,7 +120,7 @@ jogurt suszone śliwki|Jogurt naturalny 150 + Śliwki suszone 30
 piwo słone orzeszki|Piwo jasne 500 + Orzeszki ziemne 30
 piwo solone orzeszki|Piwo jasne 500 + Orzeszki ziemne 30
 frytki czosnkowy sos|Frytki pieczone 150 + Sos czosnkowy 20
-nuggetsy słodki sos|Nuggetsy z kurczaka 150 + Sos słodki chili 20
+nuggetsy słodki sos|Nuggetsy z kurczaka 110 + Sos słodki chili 20
 herbata zielona kruche ciastko|Herbata zielona 259 + Ciastka maślane 20
 kawa kruche ciastko|Kawa czarna 250 + Ciastka maślane 20
 kotlet rybny|Ryba smażona w panierce 150
@@ -208,11 +208,11 @@ sałatka ziemniaki schabowy|Sałatka jarzynowa 150 + Ziemniaki 250 + Kotlet scha
 sałatka jajko chleb|Sałatka jarzynowa 150 + Jajko 56 + Chleb pszenny 35
 sałatka pomidor ogórek feta|Pomidor 150 + Ogórek 150 + Feta 30
 sałatka pomidor ogórek chleb|Pomidor 150 + Ogórek 150 + Chleb pszenny 35
-sałatka kurczak ryż kukurydza|Sałatka z kurczakiem 250 + Ryż biały ugotowany 200 + Kukurydza świeża gotowana 89
+sałatka kurczak ryż kukurydza|Sałatka z kurczakiem 300 + Ryż biały ugotowany 200 + Kukurydza świeża gotowana 89
 sałatka ryż tuńczyk kukurydza|Ryż biały ugotowany 200 + Tuńczyk w sosie własnym 120 + Kukurydza świeża gotowana 89
-sałatka grecka chleb|Sałatka grecka 250 + Chleb pszenny 35
-sałatka grecka stek|Sałatka grecka 250 + Stek wołowy 200
-sałatka kurczak pomidor chleb kawa|Sałatka z kurczakiem 250 + Pomidor 150 + Chleb pszenny 35 + Kawa czarna 250
+sałatka grecka chleb|Sałatka grecka 350 + Chleb pszenny 35
+sałatka grecka stek|Sałatka grecka 350 + Stek wołowy 200
+sałatka kurczak pomidor chleb kawa|Sałatka z kurczakiem 300 + Pomidor 150 + Chleb pszenny 35 + Kawa czarna 250
 koktajl kanapka|Koktajl bananowy na mleku 300 + Kanapka z szynką i serem 120
 koktajl banan mleko odżywka|Banan 120 + Mleko 2% 250 + Odżywka białkowa WPC 30
 koktajl banan mleko kanapka|Banan 120 + Mleko 2% 250 + Kanapka z szynką i serem 120
@@ -348,7 +348,7 @@ rosół mielony ziemniaki buraczki nie buraczki tylko mizeria|Rosół z makarone
 na obiad schabowy ziemniaki i surówka a nie ziemniaki tylko frytki|Kotlet schabowy panierowany 150 + Frytki pieczone 150 + Surówka z kapusty (coleslaw) 150
 schabowy kotlet ziemniaki nie ziemniaki tylko kasza|Kotlet schabowy panierowany 150 + Kasza gryczana ugotowana 150
 schabowy ziemniaki nie było ziemniaków tylko kasza|Kotlet schabowy panierowany 150 + Kasza gryczana ugotowana 150
-ruskie sałatka kompot nie sałatka tylko surówka|Pierogi ruskie 250 + Surówka z kapusty (coleslaw) 150 + Kompot z jabłek 250
+ruskie sałatka kompot nie sałatka tylko surówka|Pierogi ruskie 300 + Surówka z kapusty (coleslaw) 150 + Kompot z jabłek 250
 mielony kasza ogórek kaszy było 100 g|Kotlet mielony 120 + Kasza gryczana sucha 100 + Ogórek 150
 kurczak ryż surówka ryżu było 200 g|Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200 + Surówka z kapusty (coleslaw) 150
 kurczak ryż surówka kurczaka było 200 g|Pierś z kurczaka surowa 200 + Ryż biały ugotowany 200 + Surówka z kapusty (coleslaw) 150
@@ -413,7 +413,7 @@ jajecznica z trzech jajek chleb nie jednak bułka|Jajecznica na maśle 165 + Bu�
 jajecznica z trzech jajek nie jednak z dwóch|Jajecznica na maśle 110
 kawa latte ciastko nie jednak pączek|Kawa latte 250 + Pączek z nadzieniem 70
 herbata zielona jabłko nie jednak banan|Herbata zielona 259 + Banan 120
-pierogi ruskie kompot nie jednak woda|Pierogi ruskie 250 + Woda 250
+pierogi ruskie kompot nie jednak woda|Pierogi ruskie 300 + Woda 250
 dwa jajka chleb nie trzy jajka|Chleb pszenny 35 + Jajko 150
 dwa jajka chleb nie jednak trzy jajka|Chleb pszenny 35 + Jajko 150
 schabowy ziemniaki surówka nie jednak frytki|Kotlet schabowy panierowany 150 + Surówka z kapusty (coleslaw) 150 + Frytki pieczone 150

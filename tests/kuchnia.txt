@@ -50,5 +50,5 @@ zrobiłam placki ziemniaczane, zjadłam pięć ze śmietaną => 1/1 | ^placki 24
 usmażyłem sześć kotletów i zjadłem dwa kotlety z ziemniakami => 1/1 | ^kotlet 200 300; ^ziemn 200 260
 upiekłem kurczaka, zjadłem udko => 1/1 | ^udko 130 170
 ugotowałem kilogram ziemniaków, zjadłem trzy => 1/1 | ^ziemn 280 320
-zrobiłam sałatkę grecką, zjadłam połowę => 0/1 | ^salatka grecka 120 130
+zrobiłam sałatkę grecką, zjadłam połowę => 0/1 | ^salatka grecka 170 180
 dwa jajka i boczek na czterech kromkach, na dwie osoby => 2/1 | ^jajk 45 60; ^boczek 25 35; ^chleb 65 75

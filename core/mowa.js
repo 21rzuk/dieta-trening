@@ -6,6 +6,8 @@ import {stem} from './zdanie.js?v=1.45.0';
 const WTRET=/(^|[\s,])(?:żeby nie było(?: za (?:dużo|mało))?|po kolei|jakby|powiedzmy|że tak powiem|no wiesz|y{2,}|e{2,}|yhm|hmm+)(?=$|[\s,.:])/giu,
   SERY=/(^|[\s,])ser(?:em|a|u)? (moz+arel+\p{L}*|goud\p{L}*|cheddar\p{L}*|fet[aęąy]|parmezan\p{L}*|camembert\p{L}*|brie|ricott\p{L}*|halloumi|gorgonzol\p{L}*|mascarpone)(?=$|[\s,.])/giu,
   LICZ=/^(\d+([.,]\d+)?|pol|poltor[ae]j?|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|cwierc|mal[aey]|duz[aey])$/,PAUZA=/^(no|to|znaczy|wlasciwie|taki|taka|takie|tzn)$/;
+// „sałatka i kromka chleba chleba nie tknąłem”: drugi chleb to nie zająknięcie, tylko początek zdania o resztkach (core/czastka.js)
+const O_RESZTCE=/^ (?:juz |tylko |prawie )*(?:nie (?:tkn|rusz|doj|zj|jad|dop|wyp|dok|sko|wcis|zmog|dal)|polow|pol |trochę|troche|cwier|zosta|odda|wyrzuc|zjad)/;
 /* „cola oj nie woda”, „cola nie czekaj woda”, „cola nie nie woda”, „cola pomyliłem się woda”: ktoś się poprawia, więc dalej idzie „cola, nie, woda”, które zdanie.js już zna.
    „Oj nie jadłem śniadania”, „ryż źle ugotowany” i „kawa, a nie herbata” to co innego. */
 const CZEKAJ='(?:nie|dobra|(?:po)?czekaj(?:cie)?|moment(?:cik)?|sekund[aęe]|sekundkę|chwil[aęe]|chwileczkę|zaraz|stop)',
@@ -17,11 +19,19 @@ const CZEKAJ='(?:nie|dobra|(?:po)?czekaj(?:cie)?|moment(?:cik)?|sekund[aęe]|sek
 function bezZajaknien(t){const S=[...t.matchAll(/[\p{L}\d]+/gu)].map(m=>({o:m[0],r:nz(m[0]),a:m.index,b:m.index+m[0].length})),wy=[];
   const obok=(i,j)=>/^\s+$/.test(t.slice(S[i].b,S[j].a));
   for(let i=0;i<S.length;i++){const x=S[i];if(!/^[a-z]{4,}$/.test(x.r)||LICZ.test(x.r)||PAUZA.test(x.r))continue;let j=i+1;while(S[j]&&PAUZA.test(S[j].r)&&obok(j-1,j))j++;
-    if(S[j]&&obok(j-1,j)&&S[j].r===x.r){wy.push([x.a,S[j].a]);continue}
+    if(S[j]&&obok(j-1,j)&&S[j].r===x.r){if(i&&O_RESZTCE.test(nz(t.slice(S[j].b))))wy.push([x.b,S[j].a,', ']);else wy.push([x.a,S[j].a]);continue}
     if(j===i+1&&S[j+1]&&LICZ.test(S[j].r)&&obok(i,j)&&obok(j,j+1)&&stem(S[j+1].r)===stem(x.r)&&!LICZ.test(S[i-1]?.r||''))wy.push([x.a,S[j].a])} // „pizza pół pizzy z salami”
-  for(const[a,b]of wy.reverse())t=t.slice(0,a)+t.slice(b);return t}
-export const mowa=t=>bezZajaknien(t.replace(WTRET,'$1').replace(WAHA,popr).replace(SERY,'$1$2').replace(/(chrupki(?:e|ego|m|emu)) (pieczyw(?:o|a|em))(?!\p{L})/giu,'$2 $1').replace(/(zup\p{L}{1,2}) warzywn/giu,'$1 jarzynow').replace(/pieczyw(o|a|em) wasa/giu,(c,k)=>'pieczyw'+k+' chrupki'+({o:'e',a:'ego',em:'m'})[k.toLowerCase()]).replace(/ na (toście|grzance)(?=$|[\s,.])/giu,' i jeden tost').replace(/ na (tostach|grzankach)(?=$|[\s,.])/giu,' i dwa tosty')).replace(/\s{2,}/g,' ').replace(/^[\s,]+/,'');
+  for(const[a,b,w='']of wy.reverse())t=t.slice(0,a)+w+t.slice(b);return t}
+const NIE_NA=/([\p{L}\d]),? (?:ale |tylko |a )?nie (?:na|z|ze) (\p{L}+),? (?:tylko|lecz|a|ale) ((?:na|z|ze) \p{L}+)/giu, // „owsianka, ale nie na mleku, tylko na wodzie”
+  NA_ROSL=/(^|\s)na (owsian|sojow|migdałow|kokosow|ryżow)ym(?=$|[\s,.])/giu; // „latte na owsianym”
+export const mowa=t=>bezZajaknien(t.replace(WTRET,'$1').replace(WAHA,popr).replace(NIE_NA,(c,a,x,b,i,s)=>s.slice(0,i+1).toLowerCase().includes(x.toLowerCase())?c:a+' '+b).replace(NA_ROSL,'$1na mleku $2ym').replace(SERY,'$1$2').replace(/(chrupki(?:e|ego|m|emu)) (pieczyw(?:o|a|em))(?!\p{L})/giu,'$2 $1').replace(/(zup\p{L}{1,2}) warzywn/giu,'$1 jarzynow').replace(/pieczyw(o|a|em) wasa/giu,(c,k)=>'pieczyw'+k+' chrupki'+({o:'e',a:'ego',em:'m'})[k.toLowerCase()]).replace(/ na (toście|grzance)(?=$|[\s,.])/giu,' i jeden tost').replace(/ na (tostach|grzankach)(?=$|[\s,.])/giu,' i dwa tosty')).replace(/\s{2,}/g,' ').replace(/^[\s,]+/,'');
 const ILE=/(^|\s)(\d|pol|poltor|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|cwierc)/;
-export function powtorki(w,tekst){const T=nz(tekst);let od=0;const P=w.map(x=>{const t=nz(x.txt||''),i=t?T.indexOf(t,od):-1;if(i>=0)od=i+t.length;return{i,k:od,ile:ILE.test(t)}}); // gdzie w zdaniu stoi każda rzecz
+/* „Latte na mleku owsianym” to jedna kawa, w której mleko krowie zastępuje napój roślinny. Udział mleka jest typowy, więc to szacunek. */
+const Z_MLEKIEM=[[/^kawa latte/,.75],[/^(cappuccino|flat white)/,.65],[/^kawa z mlekiem/,.2],[/^owsianka na mleku/,.75],[/^kakao/,.9]],MLEKO={kcal:50,p:3.4,f:2,c:4.8};
+function naMleku(w,T){const wy=new Set,o=w.map((x,i)=>{const y=w[i+1],u=y&&!x.brak&&!y.brak&&x.name&&y.name&&(Z_MLEKIEM.find(m=>m[0].test(nz(x.name)))||[])[1];
+    if(!u||!/^(napoj (owsian|sojow|migdal|kokos|ryzow)|mleko(?! kokos))/.test(nz(y.name))||!/^((?!,| i | oraz | plus | do tego ).)*(na (mleku|napoju)|z mlekiem)( |$)/.test(T.slice(Math.max(0,T.indexOf(nz(x.txt||''))))))return x;
+    wy.add(y);const q=k=>Math.max(0,x[k]+u*(y[k]-MLEKO[k]));return/^mleko/.test(nz(y.name))?x:{...x,name:`${x.name.replace(/ na mleku(?= |$)/,'')} (${y.name[0].toLowerCase()+y.name.slice(1)})`,kcal:q('kcal'),p:q('p'),f:q('f'),c:q('c'),alt:null}});
+  const r=o.filter(x=>!wy.has(x));r.siec=w.siec;r.zest=w.zest;return wy.size?r:w}
+export function powtorki(w,tekst){const T=nz(tekst);w=naMleku(w,T);let od=0;const P=w.map(x=>{const t=nz(x.txt||''),i=t?T.indexOf(t,od):-1;if(i>=0)od=i+t.length;return{i,k:od,ile:ILE.test(t)}}); // gdzie w zdaniu stoi każda rzecz
   const o=w.filter((x,a)=>{if(x.brak||P[a].i<0||P[a].ile||!x.name)return 1;
     const b=w.findIndex((y,j)=>j>a&&y.name===x.name&&!y.brak&&P[j].i>=0&&P[j].ile&&y.g>0);return b<0||!(b===a+1&&x.ob==='z'?/^[^a-z]*(no |to |czyli |z tego |tak |jakies |moze |okolo |ze )*$/:/^[^a-z]*,\s*(no |to |czyli |z tego |tak |jakies |moze |okolo |ze )*$/).test(T.slice(P[b-1].k,P[b].i))||/jeszcze|potem|pozniej|dokladk|drug/.test(T.slice(P[a].k,P[b].k))});o.siec=w.siec;o.zest=w.zest;return o} // lista z zdanie() niesie też sieć i zestaw

@@ -16,7 +16,7 @@ const die = m => { console.error(m); process.exit(1); };
 
 // Paragon, posiłek i plan jednym zdaniem, „Z lodówki”, lista zakupów i stół znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych, i czytnik zdjęć, bo etykiety czyta w każdym języku (core/etykieta.js).
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/czesc.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js', 'core/poprawka.js', 'core/mowa.js', 'core/trening-zdanie.js', 'ui/zdanie-trening.js'];
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/czesc.js', 'core/tluszcz.js', 'core/czastka.js', 'core/notka.js', 'core/napoje.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js', 'core/poprawka.js', 'core/mowa.js', 'core/sklad.js', 'core/trening-zdanie.js', 'ui/zdanie-trening.js'];
 
 // Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
 // i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
@@ -110,6 +110,7 @@ const LATKI = {
     // gotowanie głosem i skrót na iPhone'a znają tylko polskie słowa
     [/import \{bezNazwy,garnek[^\n]*\n/, ''],
     [/import \{oczysc[^\n]*\n/, ''],
+    [/import \{dopisz,naStale\}[^\n]*\nimport \{czastki,naPotem\}[^\n]*\nimport \{dodaj as doKawy[^\n]*\nimport \{bezGadki[^\n]*\n/, ''], [/\/\/ tłuszcz dopisany[^\n]*\nconst uczN=[^\n]*\nconst uczT=[^\n]*\n/, ''],
     [/  kuchnia\(\)\{const on=[\s\S]*?(?=  dieta\(\)\{const g)/, ''],
     ["${SKROT?`<button class=\"row\" data-a=\"settings\" data-s=\"kuchnia\"><div>Mów bez otwierania<small>Skrót na iPhone’a</small></div>${IC.go}</button>`:''}", ''],
     [/const SKROT=[^\n]*\n/, ''],
@@ -137,7 +138,7 @@ const LATKI = {
     [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
-    [/import \{zMenu\}[^\n]*\n/, ''], [/import \{mowa,powtorki\}[^\n]*\n/, ''], [/import \{poprawkaZ\}[^\n]*\n/, ''], [/  popNowe\(\)[\s\S]*?(?=  zdAdd\(\))/, ''], [/const mowB=[^\n]*\n/, "const mowB=()=>'';\n"], ["if(t.rows)Object.assign(mowP,{t:t.value,at:Date.now(),n:ileW()});", ''], [/  \/\* Mówienie: [\s\S]*?pisz\(t\)\},\n/, ''],
+    [/import \{zMenu\}[^\n]*\n/, ''], [/import \{mowa,powtorki\}[^\n]*\n/, ''], [/import \{sklad\}[^\n]*\n/, ''], [/import \{poprawkaZ\}[^\n]*\n/, ''], [/  popNowe\(\)[\s\S]*?(?=  zdAdd\(\))/, ''], [/const mowB=[^\n]*\n/, "const mowB=()=>'';\n"], ["if(t.rows)Object.assign(mowP,{t:t.value,at:Date.now(),n:ileW()});", ''], [/  \/\* Mówienie: [\s\S]*?pisz\(t\)\},\n/, ''],
     [/const zSieci2=[\s\S]*?(?=function flist\(trwa\))/, "const zdBox=()=>'',popZ=()=>'',zdTyt=()=>0,porK=raw=>samoK(raw);\n"],
     [/function flist\(trwa\)[^\n]*\n[^\n]*\n/, 'function flist(){\n'], [/  if\(mow&&!txt\)[^\n]*\n/, ''], ['raw=kalorie(txt)', "raw=kalorie(($('#q')?.value||'').trim())"], [/  if\(trwa&&\([^\n]*\n/, ''], ['if(z){mowL=txt;', 'if(z){'], ['cand=[];mowL=txt;', 'cand=[];'], // czekanie na koniec mówienia
     ['mowZ?mowTrwa():', ''], ['t.rows?mowTrwa():', ''], [/if\(mowZ\)\{if\(bezU[^{}]*mowZ=0\}/, ''],

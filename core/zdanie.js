@@ -364,7 +364,7 @@ export function zdanie(tekst,kandydaci){
     else if(s==='owsiank'&&!x.A&&W.some(y=>!y.brak&&y.A&&T[y.i].s==='platk')||/^(salatk|surowk)$/.test(s)&&x.o.reszta>.1&&(n>1||n&&T[W[i+1].i-(T[W[i+1].i-1]?.t==='A'?2:1)]?.t==='p'&&!T[W[i+1].i].nar&&!NIEODM.test(T[W[i+1].i].r)))W.splice(i,1,...zawiera(x)); // „sałatka z pomidorów” to pomidory, a nie jarzynowa
     else if(/^(szejk|koktajl)$/.test(s)&&n&&/^koktajl/.test(x.o.c.n)){const zB=s==='szejk'||/bialk|protein/.test(x.o.c.n)&&T.slice(x.i,x.o.j).some(t=>/^(bialkow|proteinow)/.test(t.s)),o=zB&&!W.some(y=>!y.brak&&/^odzywka/.test(y.o.c.n))&&jedno('odżywka');
       W.splice(i,1,...o?[{...x,o:{...o,j:x.i+1},b:T[x.i].b}]:[],...zawiera(x))}
-    else if(s==='kanapk'&&(x.o.reszta>.1&&(n||x.A&&!x.A.m&&x.A.n>=1)||x.A&&!x.A.m&&!x.A.u&&x.A.n>2)&&jedno('chleb'))W.splice(i,1,{...x,o:{...jedno('chleb'),j:x.i+1},A:x.A?{...x.A,u:'kromka'}:null,b:T[x.i].b},...zawiera(x))}
+    else if(s==='kanapk'&&(x.o.reszta>.1&&(n||x.A&&!x.A.m&&x.A.n>=1)||x.A&&!x.A.m&&!x.A.u&&x.A.n>2)&&jedno('chleb'))W.splice(i,1,{...x,o:{...jedno('chleb'),j:x.i+1},A:x.A?x.A.m?x.A:{...x.A,u:'kromka'}:null,b:T[x.i].b},...zawiera(x))}
   // „leczo z kiełbasą i cukinią, duża miska”, „pierogi z mięsem i cebulką, 8 sztuk”: ilość za przecinkiem mówi o całym daniu, a nie o ostatnim dodatku
   const zlacze=(x,y)=>{if(x.brak||y.brak)return false;const m=T.slice(x.o.j,y.i);return m.length===1&&(m[0].t==='p'&&/^ze?$/.test(m[0].r)||m[0].t==='i'&&(!!T[y.i].nar||NIEODM.test(T[y.i].r)))};
   for(let i=W.length-1;i>0;i--){const y=W[i];if(y.brak||!y.A||!y.po||y.A.m||!/^(miska|talerz)$/.test(y.A.u)&&T[y.o.j]?.t!=='|')continue;
@@ -395,7 +395,7 @@ export function zdanie(tekst,kandydaci){
   const osobno=y=>T[y.i].nar===.7&&T[y.i-1]?.t==='i'&&!SKLADNIK.test(T[y.i].s); // bez ogonków „zupa z makaronem i kanapka” to dwie rzeczy, a „i cebula” to dodatek w środku
   for(let i=0,zup=0,kr=0,chl=0;i<W.length;i++){const w=W[i];if(w.brak){zup=kr=chl=0;continue}
     if(i&&zlacze(W[i-1],w)&&!osobno(w)){if(!w.A)if(zup)w.zup=1;else{if(chl&&NACHLEB.test(w.o.c.n)&&!(w.o.ile>1&&/^serek wiejski/.test(w.o.c.n)))w.nac=1;if(kr>2)w.razy=kr/2}}else{zup=ZUPA.test(w.o.c.n);kr=chl=0}
-    if(PIECZYWO.test(w.o.c.n)){chl=1;kr=w.A?.u==='kromka'?w.A.n:0}}
+    if(PIECZYWO.test(w.o.c.n)){chl=1;kr=w.A?.u==='kromka'&&!w.A.m?w.A.n:0}}
   /* ob: 1 to słowo stoi zaraz za poprzednią rzeczą („jogurt activia”), 'z' jest z nią złączone („bowl z łososiem”); po tym widać, że to jeden produkt */
   const koniec=x=>x.brak?x.do:x.o.j;for(let i=1;i<W.length;i++){const m=T.slice(koniec(W[i-1]),W[i].i);W[i].ob=W[i-1].po?0:!m.length?1:m.length===1&&(m[0].t==='p'&&PO_Z.test(m[0].r)||m[0].t==='i'&&(W[i-1].ob==='z'||T.slice(W[i-1].i,koniec(W[i-1])).some(t=>t.t==='p'&&PO_Z.test(t.r)))&&(!!T[W[i].i].nar||NIEODM.test(T[W[i].i].r)))?'z':0}
   // „ryż z kurczakiem curry”: ryż jest już w nazwie „Kurczak curry z ryżem”

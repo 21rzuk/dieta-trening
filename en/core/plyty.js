@@ -4,7 +4,7 @@
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
 const nz = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 export const kgTxt = x => String(Math.round(x * 100) / 100).replace(',', '.');
-import {plEx} from './jezyk.js?v=1.41.0';
+import {plEx} from './jezyk.js?v=1.41.1';
 const npl = s => nz(plEx(s));
 const DAY = 864e5, days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
 const pl = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;

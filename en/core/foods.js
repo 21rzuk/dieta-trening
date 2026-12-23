@@ -270,7 +270,7 @@ Chicken wrap|215|10.3|9|23|200
 Chicken salad with vegetables|145|6.5|9.5|8|250
 Sushi set|150|5|3.5|24.5|250
 Fish sticks|190|12|9|15|100
-Silesian sausage|242|15|19.5|1.5|100
+Silesian sausage|242|15|19.5|1.5|120
 Podwawelska sausage|240|15|19|1.7|60
 Krakowska sausage|185|26|8.5|1|30
 Zywiecka sausage|215|23|13|1|30

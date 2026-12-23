@@ -1943,7 +1943,9 @@ export const JEDZENIE=[
 ["Ogórek gruntowy","Garden cucumber"],
 ["Ogórek małosolny","Half-sour pickle"],
 ["Śliwki węgierki","Damson plums"],
-["Młoda kapusta","Spring cabbage"]];
+["Młoda kapusta","Spring cabbage"],
+["Kebab w bułce","Kebab in a bun"],
+["Pasta z makreli","Mackerel spread"]];
 export const SPOSOBY=[
 ["Piekarnik","Oven"],
 ["Airfryer","Airfryer"],

@@ -497,3 +497,27 @@ tuńczyk w sosie własnym, sałatka grecka >> sałatka z tuńczykiem|150|360
 tost francuski, ser gouda 30 g >> tost z serem|200|360
 naleśniki, ser na grill 80 g >> naleśniki z serem|300|480
 ryż ugotowany 150 g, jabłko >> ryż z jabłkami|250|480
+# z czego zrobione: składnik albo nadzienie to nie druga rzecz, a „kapusta” do kotleta jest zasmażana
+kotlet mielony z puree z ziemniaków i mizerią|560|740
+naleśniki z dżemem z truskawek|280|420
+kompot z truskawek i pierogi ruskie|450|640
+drożdżówka z budyniem i kawa|260|380
+dwa pączki z różą|460|620
+rogalik z czekoladą i kakao|380|560
+rogal z makiem|480|660
+kanapka z pastą z jajek|170|260
+chleb z pastą z makreli|180|280
+zupa z pomidorów i chleb|220|330
+zupa z grochu|250|420
+zupa z buraków i krokiet|180|330
+kurczak w sosie słodko-kwaśnym z ryżem i cola|520|760
+schabowy z kapustą|520|680
+mielony z kapustą i ziemniakami|600|780
+kiełbasa z ogniska i chleb|320|470
+pizza pepperoni i piwo|800|1050
+kebab w picie i cola|700|900
+cała czekolada|480|590
+pół gorzkiej czekolady|250|330
+paczka ciastek|550|800
+chleb z ziarnami i masło|150|220
+schabowy, ziemniaki i surówka z białej kapusty|700|900

@@ -288,3 +288,7 @@ M|owsianka na śniadanie potem bieganie 30 minut a na obiad makaron z kurczakiem
 M|wczoraj basen godzina, potem piwo|wczoraj piwo|wczoraj basen godzina
 M|trening ława 5x5 100 bieżnia 15 minut na kolację jajecznica|na kolację jajecznica|trening ława 5x5 100 bieżnia 15 minut
 M|200 gram ryżu, 30 minut orbitreka, dwa jajka|200 gram ryżu, dwa jajka|30 minut orbitreka
+M|na siłowni ława 80 kilo 4 razy 8 po siłowni shake białkowy i banan|po siłowni shake białkowy i banan|ława 80 kilo 4 razy 8
+M|przed siłownią banan i kawa na siłowni przysiad 100 5 razy 5 po siłowni kurczak z ryżem|przed siłownią banan i kawa, po siłowni kurczak z ryżem|przysiad 100 5 razy 5
+M|przed bieganiem banan bieganie 6 km 35 minut po bieganiu jajecznica|przed bieganiem banan, po bieganiu jajecznica|bieganie 6 km 35 minut
+M|po bieganiu rower 20 minut i shake|shake|po bieganiu rower 20 minut

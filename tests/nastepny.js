@@ -25,6 +25,12 @@ stan(FBW, [['Całe ciało A', 12]], 12); for (const x of Object.values(St.S.rout
 const GD = [['Góra', 4], ['Dół', 5]];
 stan(GD, [['Dół', 17]], 17); ok(Tr.nextPlan() === 'Góra, do nadrobienia', 'w czwartek zrobiony piątkowy: Góra nie znika (' + Tr.nextPlan() + ')'); dzis(18); ok(nazwa() === 'Góra' && zal() === 'Góra', 'i w piątek stoi na plakacie');
 stan(GD, [['Góra', 18]], 18); ok(Tr.nextPlan() === 'Dół, do nadrobienia', 'w piątek odrobiony czwartkowy: Dół nie znika (' + Tr.nextPlan() + ')'); dzis(19); ok(nazwa() === 'Dół' && zal() === 'Dół', 'i w sobotę stoi na plakacie');
+// zamiana o cztery dni i więcej, po całym poprzednim tygodniu: zrobiony wcześniej nie wraca w swoim dniu, a ten zamieniony czeka
+const PT = [['Całe ciało A', 7], ['Całe ciało B', 9], ['Całe ciało C', 11]], GSO = [['Góra', 2], ['Dół', 6]];
+stan(FBW, [...PT, ['Całe ciało C', 14]], 14); ok(Tr.nextPlan() === 'Całe ciało A, do nadrobienia', 'w poniedziałek zrobiony piątkowy: A czeka (' + Tr.nextPlan() + ')');
+stan(FBW, [...PT, ['Całe ciało C', 14], ['Całe ciało A', 15], ['Całe ciało B', 16]], 18); ok(nazwa() === 'Całe ciało A' && !zal(), 'i w piątek C nie wraca drugi raz w tym tygodniu (' + nazwa() + ')');
+stan(GSO, [['Góra', 8], ['Dół', 12], ['Dół', 15]], 15); ok(Tr.nextPlan() === 'Góra, do nadrobienia', 'we wtorek zrobiony sobotni Dół: następna jest Góra (' + Tr.nextPlan() + ')'); dzis(19); ok(nazwa() === 'Góra', 'a gdy nikt jej nie odrobił, w sobotę stoi Góra, nie drugi Dół');
+stan(FBW, [['Całe ciało C', 7], ['Całe ciało A', 9], ['Całe ciało B', 11], ['Całe ciało C', 14]], 18); ok(nazwa() !== 'Całe ciało C', 'zamiana co tydzień działa tak samo (' + nazwa() + ')');
 stan(GD, [['Bez planu', 17]], 17); dzis(18); ok(zal() === '', 'trening spoza planu zrobiony w czwartek dalej zastępuje czwartkowy');
 stan([['A', 1], ['B', 1], ['C', 4]], [['A', 14]], 14); ok(Tr.nextPlan() === 'czwartek, C', 'dwa plany na poniedziałek to wybór: po A następny jest czwartkowy (' + Tr.nextPlan() + ')'); dzis(15); ok(zal() === '', 'i B nie jest do nadrobienia');
 stan(GD, [['Góra', 17]], 17); teraz = +new RD(2026, 11, 18, 0, 14); ok(Tr.nextPlan() === 'dziś, Dół', 'skończony po północy: następny jest dzisiejszy (' + Tr.nextPlan() + ')');

@@ -362,6 +362,7 @@ node tests/palcem.js light
 node tests/liczba-palcem.js light
 node tests/przesun.js light
 node tests/zdanie.js
+node tests/zdanie-kcal.js
 node tests/plan-zdanie.js light
 node tests/klocki.js light
 node tests/kciuk.js light
@@ -438,7 +439,7 @@ Cztery próby w `tests/tester/proby` sprawdzają to, czego klikanie nie pokaże,
 
 `tests/nauka.js` (bez przeglądarki) sprawdza uczenie się przerwy i kroku ciężaru, także na 800 losowych osobach, a `tests/przerwa-krok.js` to samo na ekranie: zmiana w podsumowaniu, Cofnij i nowy licznik na następnym treningu.
 
-`tests/palcem.js` sprawdza liczby przesuwane palcem w bok (gramy na liście dnia, waga i minuty basenu na Diecie, Cofnij, przewijanie w pionie bez zmiany liczby), cały posiłek jednym zdaniem i „+” przy każdym wyniku szukania. `tests/zdanie.js` sprawdza bez przeglądarki samo rozpoznawanie zdań (95 zdań) i to, że nazwa jednego produktu wpisana w szukanie nie jest brana za posiłek.
+`tests/palcem.js` sprawdza liczby przesuwane palcem w bok (gramy na liście dnia, waga i minuty basenu na Diecie, Cofnij, przewijanie w pionie bez zmiany liczby), cały posiłek jednym zdaniem i „+” przy każdym wyniku szukania. `tests/zdanie.js` sprawdza bez przeglądarki samo rozpoznawanie zdań (95 zdań) i to, że nazwa jednego produktu wpisana w szukanie nie jest brana za posiłek. `tests/zdanie-kcal.js` pilnuje kalorii: ponad dwieście zwykłych wpisów (część odłożona przed poprawką, część po wcześniejszym posiłku w historii, część z sieci) ma granice „od–do” w `tests/zdanie-kcal.txt`, a test liczy, ile wychodzi po jednym stuknięciu dobrze i ile myli się po cichu, bez „sprawdź, czy o to chodzi”. Nowy wpis, który wyszedł źle, dopisuje się tam razem z granicami, a sieci (`firma` w `produkty.txt`) dochodzą w `nazwySieci`.
 
 `tests/liczba-palcem.js` sprawdza to samo na dużych liczbach z − i + (porcja, waga, cele, minuty i dystans cardio) i w „Popraw serie”: na zwykłym polu leży przezroczysty chwyt (`pasN` w `ui/pas.js`), palec w bok zmienia liczbę, stuknięcie otwiera klawiaturę, przerwany gest oddaje poprzednią wartość. Do tego przerwy i przygotowanie z przycisków oraz listę ćwiczeń w „Dodaj” i „Zamień”. Cała droga dwa razy, drugi raz z udawanym przełącznikiem iPhone'a.
 

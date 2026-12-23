@@ -1,0 +1,217 @@
+# Krótkie notatki ze skrótu na iPhonie (oCzym w core/trening-zdanie.js). Zdania wymyślone.
+# T: trening albo „nie wiadomo” (wtedy decydują notatki obok), nigdy jedzenie. J: jedzenie. ?: rzecz spoza listy podstawowej albo niejasna, byle nie trening.
+T|jeszcze jedna seria 6
+T|jeszcze jedna seria po 6 powtórzeń
+T|dołożyłem serię 90 na 8
+T|ostatnia seria 4 powtórzenia
+T|w ostatniej tylko 4
+T|nie weszła
+T|nie, 105
+T|jednak 105
+T|plus jedna seria 8
+T|dorzucam piątkę
+T|za ciężko, schodzę na 90
+T|90 na 8
+T|przerwa 3 minuty
+T|3 serie
+T|8 8 7
+T|druga seria 7
+T|trzecia seria 6
+T|ostatnie dwie po 6
+T|z zapasem dwóch
+T|ciężko było
+T|łokieć mnie boli
+T|teraz klatka
+T|teraz nogi
+T|teraz plecy
+T|teraz łydki
+T|teraz brzuch
+T|łopatki 3x15
+T|uda 4x12 40
+T|dwójki 3x12 45
+T|czwórki 3x15 50
+T|pośladki 4x10 80
+T|żebro mnie boli
+T|hantle 20
+T|sztanga 60
+T|koło 60 kilo
+T|rozciąganie 10 minut
+T|bieżnia 20 minut
+T|rower 30 minut
+T|skakanka 5 minut
+T|koniec treningu
+T|wracam do domu
+T|trening skończony
+T|3 minuty deski
+T|deska minuta
+T|deska 3 razy po minucie
+T|pompki do upadku
+T|drążek 3x8
+T|drążek 8 7 6
+T|kaptury 4x12 30
+T|motyle 3x12 35
+T|bramka 3x15 20
+T|brama 3x15 20
+T|młotki 3x10 14
+T|modlitewnik 3x10 25
+T|francuz 3x10 30
+T|suwnica 4x10 150
+T|hack 4x10 80
+T|żuraw 3x5
+T|serie łączone
+T|dropset na koniec 60 na 12
+T|rozgrzewka 60 na 10
+T|rozgrzewka
+T|seria rozgrzewkowa 40 na 15
+T|w pierwszej serii 6
+T|bez pasa
+T|na raz 120
+T|rekord 120 na raz
+T|spacer farmera 3x40 po 30
+T|kettle 16 3x20
+T|kulka 16 kilo 3x20
+J|obiad u mamy
+J|obiad u mamy 700 kalorii
+J|pół kebaba
+?|coś słodkiego
+J|300 kalorii
+J|posiłek 600 kcal
+J|batonik
+J|koktajl
+J|odżywka
+J|białko
+J|izotonik
+J|energetyk
+J|kreatyna 5 gramów
+J|zupa mamy
+J|dokładka
+J|resztki z wczoraj
+J|kanapka z wczoraj
+J|makaron z czymś
+J|ciasto teściowej
+J|garść orzechów
+J|dwa żelki
+?|gainer
+J|shake z odżywki i mleka
+J|jedno piwo
+J|szejk
+J|proteinowy pudding
+J|trzy wafle ryżowe
+J|jajka 4
+J|4 jajka
+J|200 gram twarogu
+J|kurczak 200
+J|ryż 100
+J|ziemniaki i coś tam
+J|lody
+J|hot dog z żabki
+J|skyr
+J|zjadłem banana
+J|wypiłem shake
+J|jem ryż z kurczakiem
+J|zjadłem coś na mieście
+J|byłem na kebabie
+J|pizza z chłopakami
+J|frytki
+J|owsianka jak zwykle
+J|śniadanie jak zwykle
+?|to samo co wczoraj
+J|woda
+J|litr wody
+?|red bull
+?|monster
+?|snickers
+?|knoppers
+?|big mac
+?|zestaw big mac
+?|cheeseburger z maka
+?|dwa stripsy z kfc
+?|sprite 500 ml
+?|prince polo
+J|serek wiejski
+J|twaróg z miodem
+J|bułka z szynką
+J|obiad 700 kcal
+J|przekąska 200 kcal
+J|kawa po treningu
+J|po treningu banan i shake
+J|kawa przed treningiem
+J|dwa piwa z kolegami po siłowni
+?|jak wczoraj
+J|kolacja jak wczoraj
+J|kurczak z ryżem 400 gram
+J|300 g kurczaka i 100 g ryżu
+J|ryż 3x100 g
+J|mleko 2x250 ml
+J|3x jajko
+J|2x banan
+J|kiełbasa z grilla
+J|udko z kurczaka
+J|łopatka wieprzowa pieczona
+J|noga z kurczaka
+J|nóżki w galarecie
+J|żeberka
+J|dwa udka
+J|karkówka
+J|golonka
+T|kettle 16 kilo
+T|zaczynam trening
+T|trening nóg
+T|dzień nóg
+T|dzień klaty i tricepsu
+T|robię plecy
+T|idę na siłownię
+T|jestem na siłowni
+T|nogi zrobione
+T|plecy i biceps
+T|barki
+T|góra
+T|dół
+T|push
+T|pull
+T|legs
+T|full body
+T|rozgrzewka rower 10 minut
+T|5x5 100
+T|5 razy 5 na 100
+T|100 kilo
+T|to był przysiad
+T|2 serie rozgrzewkowe
+T|cztery serie po osiem
+T|trzy razy dwanaście
+T|ostatnia 6 powtórzeń
+T|ostatnia seria do upadku
+T|dokładam 5 kilo
+T|zmniejszam ciężar
+T|zmieniam na hantle
+T|maszyna zajęta
+T|sztanga krzywa
+T|bez zmian
+T|tak samo jak ostatnio
+T|wszystko według planu
+T|w planie
+T|zgodnie z planem
+T|przerwa 2 minuty
+T|ostatnie ćwiczenie
+T|jeszcze brzuch 3x20
+T|na koniec plank minuta
+T|plank 60 sekund
+T|rozciąganie
+T|sauna 15 minut
+T|prysznic
+T|basen
+T|schody 10 minut
+T|orbitrek 15 minut
+T|kardio 20 minut
+T|brzuch nogi do drążka 3x10
+T|martwy ciąg sumo 50kg x10 60kg x10
+T|siłownia zrobiona według planu
+J|kurczak z ryżem według planu
+J|szklanka świeżo wyciskanego soku z pomarańczy
+J|2 łyżki miodu
+J|placki ziemniaczane 4
+J|ciasto francuskie 100 g
+?|mc flurry lion
+J|kawałek sernika po siłowni
+J|trzy sery
+J|4 plastry sera

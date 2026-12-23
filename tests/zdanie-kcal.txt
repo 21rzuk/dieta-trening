@@ -241,6 +241,12 @@ pół awokado ;; pół awokado >> awokado|90|170
 2 banany >> banan|90|130
 4 kostki czekolady >> czekolada|90|180
 kurczak 150 g ; ryż 100 g >> kurczak i ryż|480|640
+2 kotlety mielone, ziemniaki >> kotlet mielony|230|420
+2 kotlety mielone, ziemniaki >> 1 kotlet mielony|230|420
+5 śliwek >> śliwka|15|35
+2 kabanosy >> kabanos|90|165
+2 tosty, masło >> tost|50|90
+pół awokado >> awokado|200|330
 # jak ostatnio, odłożone: puszczone raz po poprawce (11 z 12), potem doszły kiełbaski
 pół banana >> banan|90|130
 5 pierogów z mięsem >> pierogi z mięsem|270|420

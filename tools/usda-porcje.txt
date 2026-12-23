@@ -361,3 +361,4 @@ Sok grejpfrutowy|250|szklanka:261
 Espresso|30|-
 Herbata oolong|250|
 Zupa z kurczakiem i makaronem z puszki|250|
+Awokado||szt.:140;szklanka:158

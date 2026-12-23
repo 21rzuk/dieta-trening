@@ -531,7 +531,7 @@ export function foodAlts(i){ // do 6 produktów z tej samej grupy co pozycja i, 
   const k=grp(i.name);if(!k)return[];const seen=new Set([nz(i.name)]),out=[];
   const add=f=>{const n=nz(f.name);if(seen.has(n)||!(f.kcal>=0)||grp(f.name)!==k||k!=='dania'&&!sttOk(f.name,i.name))return;seen.add(n);out.push({name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c})};
   recents(i.meal).forEach(add);favOn().forEach(add);BASE.forEach(add);
-  const d=danie(i.name),w=nz(i.name).split(' ')[0];if(k!=='dania'&&d<0)return out.slice(0,6);
+  const d=danie(i.name),w=nz(i.name).split(' ')[0];if(k!=='dania'&&(d<0||d===4))return out.slice(0,6); // suchy ryż i makaron to składnik, a nie danie: tam zostają też kasze
   const st=f=>nz(f.name).split(' ')[0]===w?0:d>=0&&danie(f.name)===d?1:2;return out.map((f,j)=>[st(f),j,f]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2])}
 /* ---------- przygotowanie: typowy czas i temperatura (orientacyjnie, na opakowaniu może być inaczej) ----------
    Wzorce sprawdzane na nazwie bez polskich znaków (nz), pierwszy pasujący wygrywa. Sposób to 'Rodzaj|ustawienie|czas'.

@@ -125,11 +125,26 @@ export function cHabit(){ // dzień tygodnia, w który zwykle jest cardio (ostat
   const c={},n={};for(const w of cardios().sort((a,b)=>a.start-b.start))if(w.date>=shift(today(),-42)){const d=pd(w.date).getDay();c[d]=(c[d]||0)+1;n[d]=w.name}
   const b=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return b?{d:+b[0],name:n[b[0]]}:null}
 export const doneWk=name=>Object.values(S.workouts).some(w=>w.end&&w.date>=monday()&&same(w.name,name));
+/* Termin planu już załatwiony: zrobiony tego dnia albo do 3 dni wcześniej (kilka planów o tej samej nazwie: tylko tego dnia). Trening 2–3 dni przed terminem, gdy poprzedni termin
+   przepadł, to odrobiona zaległość, więc ten termin zostaje. Dzień przed terminem liczy się zawsze, bo tego samego treningu nie robi się dzień po dniu. */
+export const tuz=(name,d)=>{const R=Object.values(S.routines).filter(x=>same(x.name,name)),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date<=d&&same(w.name,name)).map(w=>w.date).sort(),e=W[W.length-1];
+  if(e===d)return true;if(!e||R.length>1||e<shift(d,-3))return false;if(e===shift(d,-1))return true;
+  const c=(R[0]||{}).c,byl=c?c<=shift(d,-7):W.length>1;return!byl||W.some(x=>x<e&&x>=shift(d,-10))};
 export function missed(){ // plany do nadrobienia w tym tygodniu, najświeższy pierwszy; plan dodany w tym tygodniu (c, data dodania) liczy się od następnego
   const p=(new Date().getDay()+6)%7,m=monday(),g=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date>=m);
-  return Object.values(S.routines).filter(x=>x.d!=null&&!(x.c>=m)&&(x.d+6)%7<p&&!g.some(w=>same(w.name,x.name)||w.date===shift(m,(x.d+6)%7))).sort((a,b)=>(b.d+6)%7-(a.d+6)%7||(a.o||0)-(b.o||0))}
+  return Object.values(S.routines).filter(x=>x.d!=null&&!(x.c>=m)&&(x.d+6)%7<p&&!g.some(w=>same(w.name,x.name)||w.date===shift(m,(x.d+6)%7))&&!tuz(x.name,shift(m,(x.d+6)%7))).sort((a,b)=>(b.d+6)%7-(a.d+6)%7||(a.o||0)-(b.o||0))}
 export function nextPlan(){ // najbliższy trening z planu po dzisiejszym dniu
-  const now=new Date().getDay();for(let i=1;i<=7;i++){const d=(now+i)%7,x=Object.values(S.routines).filter(x=>x.d===d).sort((a,b)=>(a.o||0)-(b.o||0))[0];if(x)return(i===1?'tomorrow':WDL[d])+', '+x.name}return''}
+  const now=new Date().getDay();for(let i=1;i<=7;i++){const d=(now+i)%7,x=Object.values(S.routines).filter(x=>x.d===d&&!tuz(x.name,shift(today(),i))).sort((a,b)=>(a.o||0)-(b.o||0))[0];if(x)return(i===1?'tomorrow':WDL[d])+', '+x.name}return''}
+/* ---------- który trening ---------- */
+export const wkP=x=>x.d==null?9:(x.d+6)%7;
+export const plany=()=>Object.values(S.routines).sort((x,y)=>wkP(x)-wkP(y)||(x.o||0)-(y.o||0));
+export function domyslny(rs=plany()){ // dzisiejszy plan, dzisiejszy basen, w wolny dzień zaległy, a potem najbliższy; plany bez dni idą po kolei
+  const t=today(),now=new Date().getDay(),ws=Object.values(S.workouts).filter(w=>w.end&&w.date===t),ch=cHabit();
+  const dz=rs.find(x=>x.d===now&&!tuz(x.name,t));if(dz)return dz.id;
+  if(!ws.length){if(ch&&ch.d===now)return'cardio';const m=missed()[0];if(m)return m.id}
+  const za=x=>(x.d-now+6)%7,D=rs.filter(x=>x.d!=null).sort((a,b)=>za(a)-za(b)||(a.o||0)-(b.o||0)),nx=D.find(x=>!tuz(x.name,shift(t,za(x)+1)))||D[0];if(nx)return nx.id; // zrobiony wczoraj zamiast jutro nie wraca od razu
+  const i=(w=>w?rs.findIndex(x=>same(x.name,w.name)):-1)(wsorted().find(w=>w.end&&!w.kind&&rs.some(x=>same(x.name,w.name))));
+  return rs.length?rs[(i+1)%rs.length].id:null}
 const TYPO=8; // tyle razy ciężar musi się różnić od zwykłego, żeby uznać go za literówkę (zgubiony przecinek albo cyfra to 10 razy)
 export function sessions(name){ // zakończone treningi z tym ćwiczeniem, od najnowszego, z serią roboczą (w, r) i zakresem (lo, hi), gdy był
   const out=[],o=ld(name),all=[];
@@ -216,5 +231,5 @@ export function regular(){ // seria dni z wpisanym jedzeniem (bez jedzenia: tygo
   if(to){let m=mon;n=0;if(!has(m))m=shift(m,-7);while(has(m)){n++;m=shift(m,-7)}} // bieżący tydzień bez treningu nie przerywa serii
   const wk=ws.filter(w=>w.date>=mon&&w.date<=t).length,plan=Object.values(S.routines).filter(x=>x.d!=null).length;
   const cells=[...Array(28)].map((_,i)=>{const k=shift(start,i),f=day(k).items.length>0,w=ws.some(x=>x.date===k),c=!w&&cs.some(x=>x.date===k);return`<button data-a="idz" data-k="${k}"${k>t?' disabled':''} class="${[k>t?'x':'',f?'f':'',w?'w':'',c?'c':'',k===t?'t':''].filter(Boolean).join(' ')}" aria-label="${dshort(k)}">${pd(k).getDate()}</button>`}).join('');
-  return`<div class="sec"><div class="sh"><h2>Consistency</h2></div><div class="card"><div class="stat"><div><b class="num">${n}</b><span>${to?pl(n,'week','weeks','weeks').replace(/^\d+\s/,'')+' in a row with a workout':(n===1?'day':'days')+' in a row with food logged'}</span></div><div><b class="num">${wk}${plan?' / '+plan:''}</b><span>${plan?'workouts this week, of those planned':'workouts this week'}${cw.length?', plus '+cw.length+'\u00a0×\u00a0'+(cw.every(x=>x.name==='Swimming')?'swimming':'cardio'):''}</span></div></div><div class="cal">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}${cells}</div><div class="cap">${to?'A thick outline is a workout, a dashed one is swimming or cardio.':'A filled day means food was logged, a thick outline is a workout, a dashed one is swimming or cardio.'}</div></div></div>`;
+  return`<div class="sec"><div class="sh"><h2>Consistency</h2></div><div class="card"><div class="stat"><div><b class="num">${n}</b><span>${to?pl(n,'week','weeks','weeks').replace(/^\d+\s/,'')+' in a row with a workout':(n===1?'day':'days')+' logged in a row'}</span></div><div><b class="num">${wk}${plan?' / '+plan:''}</b><span>${plan?'workouts this week':'workouts this week'}${cw.length?', plus '+cw.length+'\u00a0×\u00a0'+(cw.every(x=>x.name==='Swimming')?'swimming':'cardio'):''}</span></div></div><div class="cal">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}${cells}</div><div class="cap">${to?'A thick outline is a workout, a dashed one is swimming or cardio.':'Filled: food. Thick outline: workout. Dashed: cardio.'}</div></div></div>`;
 }

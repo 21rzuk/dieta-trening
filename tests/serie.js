@@ -48,7 +48,7 @@ await by('r',1);await p.waitForTimeout(350);ok(await col('r',0)==='6 5 5 5'&&awa
 // odhaczenie: koła przechodzą na następną serię i nie chowają się pod licznikiem przerwy
 await tick(0,0).tap();await p.waitForTimeout(500);ok(await at()==='0:1'&&await zrob()===1&&await p.locator('#rest').isVisible()&&await seen(),'po odhaczeniu bieżąca jest druga seria, nad licznikiem przerwy');
 await by('w',1);ok(await col('w',0)==='60 62,5 62,5 62,5','kilogramy: zmiana w drugiej serii idzie na kolejne, a zrobiona zostaje (60)');
-await by('r',2);await p.waitForTimeout(350);ok(await col('r',0)==='6 7 5 5'&&(await saved()).ex[0].sets.map(s=>num(s.r)).join(' ')==='6 7 5 5','powtórzenia: zmiana w drugiej serii zostaje tylko w niej, też w zapisie');
+ok(await col('r',0)==='6 6 6 6','pierwszy raz: po odhaczeniu 6 następne serie też mają 6');await by('r',1);await p.waitForTimeout(350);ok(await col('r',0)==='6 7 6 6'&&(await saved()).ex[0].sets.map(s=>num(s.r)).join(' ')==='6 7 6 6','powtórzenia: zmiana w drugiej serii zostaje tylko w niej, też w zapisie');
 await tick(0,1).tap();await p.waitForTimeout(500);await tick(0,2).tap();await p.waitForTimeout(600);ok(await at()==='0:3'&&await seen(),'czwarta seria: dalej widoczna nad licznikiem przerwy');
 // poprawka zrobionej serii: pierwsze stuknięcie w liczbę tylko wybiera serię
 await K(0,0).tap();await p.waitForTimeout(400);ok(await at()==='0:0'&&await act()==='BODY'&&/Poprawiasz serię 1/i.test(await p.locator('.dkt').innerText()),'stuknięcie w kafelek zapisanej serii: pulpit mówi, że ją poprawiasz, bez klawiatury');
@@ -115,10 +115,10 @@ await by('w',1);ok(await col('w',0)==='62,5 62,5 62,5 62,5',n+'z wartości spoza
 ok(a[0]===mid[0]&&a[0]===z[0]&&a[1]===mid[1]&&z[2]<a[2],`${n}tekst rozgrzewki zmienia się po oderwaniu palca (${a[1]} na ${z[1]} px), a wiersz zostaje na ${z[0]} px`);await roll('w',px(16),50)}
 // ekran narysowany od nowa pod palcem (✓ drugim palcem): okienko znika, a następny ruch działa
 {const[x,y]=await grab('r');await T('touchStart',x,y);for(let i=1;i<=8;i++){await T('touchMove',x,y-4*i);await p.waitForTimeout(8)}const d1=await p.locator('.drum').count();await p.evaluate(()=>document.querySelector('[data-a=tick][data-e="0"][data-s="0"]').click());const d2=await p.locator('.drum').count();await T('touchMove',x,y-60);await T('touchEnd');await p.waitForTimeout(420);
-ok(d1===1&&d2===0&&await at()==='0:1'&&await zrob()===1,n+'odhaczenie w trakcie ruchu: okienko nie zostaje na ekranie');const c0=await col('r',0);await by('r',2);ok(await col('r',0)===c0.replace(/^(\S+) 5/,'$1 7'),n+'druga seria: następny ruch działa, powtórzenia zmieniają się tylko w niej')}
+ok(d1===1&&d2===0&&await at()==='0:1'&&await zrob()===1,n+'odhaczenie w trakcie ruchu: okienko nie zostaje na ekranie');const c0=await col('r',0);await by('r',2);const l=c0.split(' ');l[1]=+l[1]+2;ok(await col('r',0)===l.join(' '),n+'druga seria: następny ruch działa, powtórzenia zmieniają się tylko w niej')}
 await p.setViewportSize({width:390,height:600});await p.waitForTimeout(200);{const q=await K(0,3).boundingBox(),x=q.x+q.width/2,y=q.y+20,y0=await p.evaluate(()=>scrollY),c0=await col('w',0);await T('touchStart',x,y);for(let i=1;i<=14;i++){await T('touchMove',x,y-150*i/14);await p.waitForTimeout(16)}await T('touchEnd');await p.waitForTimeout(400);
 ok(await p.evaluate(()=>scrollY)>y0+90&&await col('w',0)===c0&&await at()==='0:1',n+'palec na kafelku innej serii przewija ekran i nic nie zmienia')}await p.setViewportSize({width:390,height:844});
-await p.evaluate(()=>scrollTo(0,0));await K(0,3).tap();await p.waitForTimeout(300);ok(await at()==='0:3'&&await p.locator('.wh').count()===2&&await act()==='BODY',n+'stuknięcie w inną serię przenosi na nią koła');await by('r',-1);ok((await col('r',0)).endsWith(' 7 5 4'),n+'czwarta seria: o jedno mniej');
+await p.evaluate(()=>scrollTo(0,0));await K(0,3).tap();await p.waitForTimeout(300);ok(await at()==='0:3'&&await p.locator('.wh').count()===2&&await act()==='BODY',n+'stuknięcie w inną serię przenosi na nią koła');const l=(await col('r',0)).split(' ');await by('r',-1);l[3]-=1;ok(await col('r',0)===l.join(' '),n+'czwarta seria: o jedno mniej');
 if(!sw)await p.screenshot({path:'/tmp/kolo-'+scheme+'.png'});await ctx.close()}
 // 3. komputer z klawiaturą: pola działają jak dawniej
 {const{ctx,p,I,K,otw,col,at}=await open(seed(0),false);

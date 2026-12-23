@@ -6,7 +6,7 @@ Dieta i trening w jednej prostej aplikacji na telefon. Liczysz kalorie i białko
 
 | Dieta | Trening | Kalendarz |
 | :---: | :---: | :---: |
-| <img src="docs/dieta.png" width="250" alt="Dzień w Diecie: ile kalorii brakuje do celu, białko i lista posiłków"> | <img src="docs/trening.png" width="250" alt="Trening: cel na dziś, serie z kilogramami i powtórzeniami, licznik przerwy"> | <img src="docs/postep.png" width="250" alt="Postęp: kalendarz regularności i wykres wagi"> |
+| <img src="docs/dieta.png" width="250" alt="Dzień w Diecie: ile kalorii brakuje do celu, białko, lista posiłków, a na dole dwa zestawy na kolację do wpisania jednym stuknięciem"> | <img src="docs/trening.png" width="250" alt="Trening: cel na dziś, serie z kilogramami i powtórzeniami, licznik przerwy"> | <img src="docs/postep.png" width="250" alt="Kalendarz: dni z wpisanym jedzeniem i treningi, pod nim wykres wagi"> |
 
 Dane na zrzutach są zmyślone.
 
@@ -16,16 +16,16 @@ Dane na zrzutach są zmyślone.
 
 - Ok. 38 tys. produktów z polskich sklepów w telefonie, do tego podstawowe produkty i ok. 150 domowych dań. Szukanie wybacza literówki.
 - Porcję zjada się palcem z rysunku: kawałek pizzy, pół szklanki mleka, trzy jajka. Gramy i kalorie liczą się same.
-- Cały posiłek jednym zdaniem, skaner kodów kreskowych, „Jak wczoraj” jednym stuknięciem.
+- Pusty posiłek podpowiada dwa zestawy z Twoich wpisów, każdy na jedno stuknięcie. Do tego cały posiłek jednym zdaniem, skaner kodów kreskowych i same kalorie z menu („pizza 700 kcal”).
 - Paragon ze zdjęcia: aplikacja czyta go w telefonie, a kupione rzeczy podpowiada przy dodawaniu posiłku.
-- Produktu nie ma w bazie? Zdjęcie tabeli z etykiety, a kalorie i makro przepisują się same.
+- Produktu nie ma w bazie? Wystarczy nazwa, a kalorie i makro podpowiadają się z podobnych produktów, albo zdjęcie tabeli z etykiety.
 - Cel kalorii i białka policzony ze wzoru albo własny. Można też nie liczyć kalorii wcale.
 
 **Trening**
 
 - Gotowe plany albo własny, z celem na każdy trening i rozpiską na 12 tygodni, liczoną z tego, co naprawdę zostało zrobione.
 - Kilogramy i powtórzenia ustawiane palcem, bez klawiatury. Licznik przerwy, rozgrzewka i krążki na gryf.
-- Sędzia (próbna wersja, w menu ćwiczenia): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
+- Sędzia (próbna wersja, do włączenia w Ustawieniach › Co nowego): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
 - Basen i cardio, rekordy, a po treningu okładka płyty z Twoich serii.
 
 **Kalendarz** (data na górze Diety)
@@ -272,6 +272,7 @@ W trakcie treningu:
 - Ciężar na stronę gryfu ma rozpisane krążki (25, 20, 15, 10, 5, 2,5 i 1,25 kg, od największych; `plates`).
 - W menu ćwiczenia (trzy kropki): „Zamień na inne”, gdy sprzęt jest zajęty (podpowiedzi podobnych ćwiczeń z tablicy `ALT`; zrobione serie zostają przy starym ćwiczeniu, pozostałe przechodzą na nowe z celem z jego historii), oraz notatka do ćwiczenia (`settings.exn`), widoczna przy nim w każdym treningu, np. ustawienie maszyny.
 - Podsumowanie po treningu pokazuje, ile celów na dziś wyszło (i które nie), oraz zmianę objętości względem poprzedniego treningu o tej samej nazwie. W czasie przerwy komunikaty pojawiają się nad paskiem przerwy.
+- Ćwiczenie bez historii dostaje ciężar na próbę (`core/pierwszy.js`): przelicznik z podobnych ćwiczeń tej samej połowy ciała, z zapasem 10% i w dół. Kafle i pole mają wtedy przerywaną ramkę, a do zapisu liczba wchodzi dopiero z ptaszkiem. Bez podobnych ćwiczeń Szlif dalej prosi o ciężar.
 - Przerwa i krok ciężaru uczą się same (`core/nauka.js`, `ucz` po każdym Zakończ), więc nie ma ich ani w ustawieniach, ani w menu. Przerwa zmienia się, gdy w trzech kolejnych treningach odpoczynek przy ćwiczeniu (różnica pól `t` sąsiednich serii minus sama seria) był o ponad 25% dłuższy albo krótszy niż licznik. Krok zmienia się, gdy ktoś bierze ciężary, których krok nie zna (12 i 14 kg przy 2,5), dwa razy trafia wyżej niż cel w rzadszą siatkę albo trzy razy zostaje przy ciężarze mimo kompletu powtórzeń. Podsumowanie mówi, co było i co jest, z „Cofnij”, po którym Szlif tej wartości już nie rusza. Wartości leżą tam, gdzie dawniej ustawione ręką (`settings.rx`, `settings.stp`), a `settings.nau` pamięta, od kiedy liczyć na nowo.
 - „Trzymaj ciężar: tak/nie” w menu ćwiczenia (`settings.hold`, od 1.20.0): przy „tak” kilogramy nie rosną same, a cel na dziś przelicza się od razu w niezrobionych seriach, których nikt nie zmieniał ręcznie.
 - Ekran nie gaśnie przez cały trening. Puszcza dopiero po kwadransie bez dotyku i bez przerwy (zostawiony telefon). Kto wyłączył to w starszej wersji (`settings.awake` 0), ma dalej wyłączone.

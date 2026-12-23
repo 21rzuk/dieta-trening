@@ -1,10 +1,11 @@
-/* „Co nowego”: co doszło do aplikacji i gdzie to jest. Karta u góry ekranu pokazuje rzeczy nowsze niż ostatnio obejrzane, cała lista jest w Ustawieniach.
+/* „Co nowego”: co doszło do aplikacji i gdzie to jest. Po aktualizacji prowadzi do tego przycisk w komunikacie, potem kropka przy zębatce, a cała lista jest w Ustawieniach.
    Przy każdej wersji, w której ktoś zobaczy coś nowego, dopisz tu wiersz (same poprawki błędów go nie potrzebują).
    v: wersja, k: klucz (dokąd prowadzi „Pokaż”, mówi NWG w ui/app.js; bez wpisu w NWG nie ma przycisku), g: grupa na liście,
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
   {v:'1.40.0',k:'pulpit',g:'dieta',t:'Na dole Diety czeka jedna rzecz',o:'Najbliższy posiłek albo waga. Kalendarz i wykres wagi są pod datą u góry.',w:'Dieta › na dole'},
+  {v:'1.40.0',k:'proba',g:'trening',t:'Ciężar na próbę',o:'Nowe ćwiczenie dostaje propozycję z podobnych, które już robisz. Zapisze się dopiero, gdy ją odhaczysz.',w:'W treningu › nowe ćwiczenie'},
   {v:'1.39.0',k:'karta',g:'dieta',t:'Posiłek jednym stuknięciem',o:'Pusty posiłek podpowiada dwa zestawy z Twoich wpisów. Zaraz po wpisaniu możesz w nim zmienić jedną rzecz: „Inaczej?”.',w:'Dieta › na dole',b:'Pojawi się przy pustym posiłku, gdy będzie z czego podpowiadać'},
   {v:'1.39.0',k:'zwiniety',g:'trening',t:'Trening bez odklikiwania',o:'Otwarte jest tylko ćwiczenie, które robisz. Nieodhaczone serie dopiszesz na końcu jednym stuknięciem.',w:'W treningu › Zakończ'},
   {v:'1.39.0',k:'wlasny',g:'dieta',t:'Własny produkt z samej nazwy',o:'Kalorie i makro podpowiadają się z podobnych produktów. Porcję wybierasz jednym stuknięciem: ½, 1, 1½ albo 2.',w:'Dodaj › Własny produkt'},

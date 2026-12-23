@@ -1,10 +1,11 @@
-/* „Co nowego”: co doszło do aplikacji i gdzie to jest. Karta u góry ekranu pokazuje rzeczy nowsze niż ostatnio obejrzane, cała lista jest w Ustawieniach.
+/* „Co nowego”: co doszło do aplikacji i gdzie to jest. Po aktualizacji prowadzi do tego przycisk w komunikacie, potem kropka przy zębatce, a cała lista jest w Ustawieniach.
    Przy każdej wersji, w której ktoś zobaczy coś nowego, dopisz tu wiersz (same poprawki błędów go nie potrzebują).
    v: wersja, k: klucz (dokąd prowadzi „Pokaż”, mówi NWG w ui/app.js; bez wpisu w NWG nie ma przycisku), g: grupa na liście,
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Calendar'],['ustaw','Settings']];
 const WSPOLNE=[
   {v:'1.40.0',k:'pulpit',g:'dieta',t:'One thing waits at the bottom of Diet',o:'Your next meal or your weight. The calendar and the weight chart are under the date at the top.',w:'Diet › at the bottom'},
+  {v:'1.40.0',k:'proba',g:'trening',t:'A weight to try',o:'A new exercise gets a suggestion based on similar ones you already do. It is saved only when you tick it.',w:'In a workout › new exercise'},
   {v:'1.39.0',k:'karta',g:'dieta',t:'A meal in one tap',o:'An empty meal suggests two sets from your own log. Right after you add one, you can change one thing in it: “Different?”.',w:'Diet › at the bottom',b:'It will show up next to an empty meal once there is something to suggest'},
   {v:'1.39.0',k:'zwiniety',g:'trening',t:'Workouts without the ticking',o:'Only the exercise you are doing is open. Sets you didn\'t tick off can be added at the end in one tap.',w:'During a workout › Finish'},
   {v:'1.39.0',k:'wlasny',g:'dieta',t:'Your own food from just its name',o:'Calories and macros are suggested from similar foods. You pick the portion in one tap: ½, 1, 1½ or 2.',w:'Add › My own food'},

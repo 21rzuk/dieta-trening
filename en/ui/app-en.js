@@ -7,6 +7,7 @@ import {regula,typG} from '../core/miary.js?v=1.40.0';
 import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.40.0';
 import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDL,WHY,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,exNote,exReps,goalTxt,hitT,holdOn,jp,kg,lastSets,ld,mkEx,nextPlan,nextT,noKg,oddW,packD,plan12,range,regular,restFor,sedzR,routineEx,sessions,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.40.0';
 import {cofnijNauke,ucz} from '../core/nauka.js?v=1.40.0';
+import {pierwszy} from '../core/pierwszy.js?v=1.40.0';
 import {DRUGI,INNY,naDrugi,plEx,wJezyku,wz} from '../core/jezyk.js?v=1.40.0';
 import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.40.0';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.40.0';
@@ -76,7 +77,11 @@ function closeStale(){ // trening bez ruchu od 4 godzin (zapomniane Zakończ): z
   if(!w.ex.length){del('workouts',w.id);return toast('Removed the empty workout '+w.name+' of '+dshort(w.date),back)}
   w.end=la?la+12e4:w.start+Math.min(Date.now()-w.start,36e5);put('workouts',w.id);
   toast('Saved the unfinished workout '+w.name+(la?', last set '+ago(la):' of '+dshort(w.date)),back)}
-let tT;function toast(msg,undo){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.onclick=e=>{if(e.detail&&fresh(b))return;undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),undo?6000:2600)}
+/* Komunikat zasłania to, co pod nim, więc łapie dotyk na całej szerokości: stuknięcie w napis albo ruch palcem tylko go chowa. Gaśnie ćwierć sekundy (klasa ga)
+   i tyle jeszcze trzyma dotyk, więc spóźnione albo podwójne stuknięcie nie trafia w rzecz, która była pod spodem. Palec na przycisku zatrzymuje znikanie. */
+let tT;const tZa=ms=>{clearTimeout(tT);$('#toast').classList.remove('ga');tT=setTimeout(tKon,ms)},tKon=()=>{clearTimeout(tT);$('#toast').classList.add('ga');tT=setTimeout(()=>$('#toast').classList.remove('on','ga'),250)};
+function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Undo';b.onclick=e=>{if(e.detail&&fresh(b))return;undo();t.classList.remove('on')};b.onpointerdown=()=>tZa(2000);t.classList.add('on');tZa(co?9000:undo?6000:2600)}
+for(const n of['click','touchmove'])$('#toast').addEventListener(n,e=>{if(!e.target.closest('button')&&!(n==='click'&&fresh($('#toast'))))tKon()},{passive:true}); // fresh: drugie szybkie stuknięcie w przycisk, po którym komunikat wyjechał, jeszcze go nie chowa
 /* Klawiatura telefonu zakrywa dół strony zamiast ją zmniejszyć. --kb i --kt: ile okna ubywa z dołu i z góry (style: body.kb). Miary są z visualViewport, a nie
    z getBoundingClientRect: gdy iPhone sam podjedzie stroną do pola, prostokąty na niej liczą się już od góry widocznej części i miejsce ubywałoby dwa razy.
    Pole w arkuszu dostaje kursor przez pisz(): arkusz najpierw robi miejsce na klawiaturę (jej wysokość pamięta fit.kb0 dla liter i fit.kb1 dla liczb), a dopiero potem
@@ -128,8 +133,8 @@ const fresh=el=>{const q=el.getBoundingClientRect();return performance.now()-shu
 const close=()=>{if($('#shade').classList.contains('on'))gone();stopScan();PLY.stop();swapItem=null;parItem=null;ety=null;$('#shade').classList.remove('on');$('#v').inert=false;$('#sheet').innerHTML='';$('#sheet').className='';kbSpr()}; // inert: strzałka nad klawiaturą nie wejdzie w pole serii schowane pod arkuszem
 
 /* ---------- widoki ---------- */
-// Na dziś w tytule leży niewidoczne pole daty, więc stuknięcie otwiera kalendarz telefonu; w innym dniu stuknięcie w tytuł wraca do dziś.
-function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="tab" data-t="postep">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Today</button>'}<button class="ib" data-a="settings" aria-label="Settings">${IC.gear}</button></div>`}
+// Stuknięcie daty otwiera Kalendarz; w innym dniu obok stoi „Dziś”.
+function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="kal">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Today</button>'}${zeb()}</div>`}
 const gf=g=>String(g<10?r1(g):r(g)).replace(',','.'),gst=g=>g<=20?1:g<=60?5:10, // krok gramów: orzechy i oliwa drobniej, mięso i ryż po 10
   gsl=g=>[100,50,25,10,5,2,1].find(x=>x<=g/4)||1; // na liście dnia grubiej: najwyżej ćwierć porcji, zawsze okrągło. Ze 180 na 275 g to 4 skoki zamiast 10, a dokładne gramy są pod stuknięciem
 const itm=id=>day(cur).items.find(i=>i.id===id);
@@ -150,13 +155,14 @@ function x2(i){const d=day(cur,1),g=grpOf(i),n=g.length,nm=short(i.name); // dwa
 let dkS=null,dkI=0; // wybrana zakładka pulpitu (null: wybiera aplikacja) i liczba produktów w tym posiłku, gdy ją wybrano: po dopisaniu wybór znów należy do aplikacji
 const DKP=['Breakfast','Lunch','Dinner','Snack'],ileM=m=>day(cur).items.filter(i=>i.meal===m).length;
 const wagi=()=>Object.keys(S.days).filter(k=>S.days[k].weight).sort(),nieWazy=()=>!wagi().length&&Object.keys(S.days).filter(k=>S.days[k].items.length).length>6,wazyS=()=>{const t=today();return wagi().filter(k=>k<t&&k>=shift(t,-7)).length>=3}; // waży się regularnie: rano waga jest pierwsza. nieWazy: tydzień wpisów i ani jednej wagi, więc nie zaczepiamy (wagę zapisze w Kalendarzu)
-const wagaP=()=>{const w=day(today()).weight;if(!w&&!lastW())return dkBtn('data-a="wagaA"','+ Weight');return`<div class="pls row qa it"><button class="inne" data-a="wagaA">${IC.chart}Chart</button>${pas('wt',d1(w||lastW()),'kg')}${w?'':'<button class="btn" data-a="wSame">Save weight</button>'}</div>`}; // wykres po lewej, żeby palec na liczbie nie dojeżdżał do brzegu ekranu
+const wagaP=()=>{const w=day(today()).weight;if(!w&&!lastW())return dkBtn('data-a="wagaA"','+ Weight');return`<div class="pls row qa it">${wagi().length>1?`<button class="inne" data-a="wagaA">${IC.chart}Chart</button>`:''}${pas('wt',d1(w||lastW()),'kg')}${w?'':'<button class="btn" data-a="wSame">Save weight</button>'}</div>`}; // wykres po lewej, żeby palec na liczbie nie dojeżdżał do brzegu ekranu
 const posilekP=m=>{const k=ileM(m)?'':karta(cur,m);return k?`<div class="pls dkm"><div class="naCz">${k}</div><button class="inne" data-a="add" data-m="${m}" aria-label="${MEALS[m]}: something else">${IC.plus}${DKP[m]}</button></div>`:`<div class="pls dkm"><button class="btn" data-a="add" data-m="${m}">+ ${DKP[m]}</button></div>`};
 const dkBtn=(a,t,x='')=>`<div class="pls"><button class="btn" ${a}>${t}</button>${x}</div>`,dkX=(a,l)=>`<button class="ib" ${a} aria-label="${l}">${IC.x}</button>`;
 function dodatek(gotowe){ // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia dopiero, gdy posiłki są wpisane, a nowa lista zakupów od 14 albo po posiłkach
+  const ch=cHabit();if((gotowe||new Date().getHours()>=14)&&ch&&ch.d===new Date().getDay()&&!cardios().some(w=>w.date===today()))return{k:'swimming',n:ch.name,c:()=>dkBtn(`data-a="cQuick" data-n="${esc(ch.name)}"`,`Save: ${esc(ch.name)}, ${cmin||cPrev(ch.name)} min`)}; // w dniu, w którym się go zwykle robi; rano nie zajmuje miejsca
   if(gotowe&&kopiaT())return{k:'kopia',n:'Backup',c:()=>dkBtn('data-a="backup"','Save a backup',dkX('data-a="nagLater"','Later'))};
   if((gotowe||new Date().getHours()>=14)&&celStan().z)return{k:'cel',n:'Goal',c:()=>dkBtn('data-a="celP"',celPyt(celStan()))};
-  if(gotowe&&revNow())return{k:'cel',n:'Goal',c:()=>dkBtn('data-a="tab" data-t="postep"','See goal review')};
+  if(gotowe&&revNow())return{k:'cel',n:'Goal',c:()=>dkBtn('data-a="kal"','See goal review')};
   return null}
 function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(np<0),W=dz&&!nieWazy(),h=new Date().getHours();
   const Q=[...(D?[D]:[]),...(W?[{k:'waga',n:'Weight',c:wagaP}]:[]),...MEALS.map((n,m)=>({k:'m'+m,n,c:()=>posilekP(m)}))];
@@ -176,12 +182,12 @@ function vDieta(){
   // cel 0 = bez celu (nowa osoba bez profilu i bez własnego celu): w kole zjedzone kcal, obok białko bez liczby docelowej i „Policz cel kalorii”
   const bar=(n,l,v,goal)=>goal>0?`<div><div><span>${l}</span><span><b>${r(v)}</b> / ${goal} g</span></div><i><u style="width:${Math.min(100,v/goal*100)}%"></u></i></div>`:`<div><div><span>${l}</span><span><b>${r(v)}</b> g</span></div></div>`;
   // z celem (decyzja działu żywieniowego): kalorie jako pasmo (cel ± 5%, co najmniej ± 100 kcal), białko jako widełki
-  // albo „co najmniej” przy własnym celu, tłuszcz i węglowodany małym drukiem; w kole: ile do pasma, „W celu” albo ile ponad
+  // albo „co najmniej” przy własnym celu, tłuszcz i węglowodany małym drukiem; w kole: poniżej pasma ile brakuje do zapisanej liczby (jedna zasada, bo dół pasma myliła każda osoba w próbie), w pasmie „W celu”, wyżej ile ponad pasmo
   const cs=celStan(),[lo,hi]=hasK?(cs.band||g.band||bandOf(g.kcal)):[0,0],zone=!hasK?'':t.kcal<lo?'pod':t.kcal>hi?'nad':'w',prg=g.pr&&g.pr.length===2?g.pr:null;
   const pbar=()=>{const top=prg?prg[0]:g.p;if(!(top>0))return bar('p','Protein',t.p,0);return`<div><div><span>Protein</span><span><b>${r(t.p)}</b> / ${prg?prg[0]+'–'+prg[1]:g.p} g</span></div><i><u style="width:${Math.min(100,t.p/top*100)}%"></u></i></div>`};
   const mac=hasK?`${pbar()}<p class="m2">Fat <b>${r(t.f)}</b>${g.f>0?' / '+g.f:''} g · Carbs <b>${r(t.c)}</b>${g.c>0?' / '+g.c:''} g</p>`:`<button class="setg" data-a="setGoal">Work out a calorie goal</button>${bar('p','Protein',t.p,g.p)}`;
-  const big=!hasK?`<b class="num">${r(t.kcal)}</b><span>kcal eaten</span>`:zone==='pod'?`<b class="num">${r(lo-t.kcal)}</b><span>kcal to goal${cs.band?' to\u00a0start':''}</span>`:zone==='w'?`<b class="ok">On target</b><span>${r(t.kcal)} kcal</span>`:`<b class="num">${r(t.kcal-hi)}</b><span>kcal over goal</span>`;
-  let h=head()+`<div class="sum"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/lo):1)} ${C}"/>`:''}</svg><div>${big}</div></div><div class="mac${hasK?'':' nog'}">${mac}</div></div>${(c=>c&&`<div class="naCz">${c}</div>`)(calyDzien(cur))}</div>`; // „Cały dzień jak wczoraj” tylko w pusty dzień, tuż nad pulpitem
+  const big=!hasK?`<b class="num">${r(t.kcal)}</b><span>kcal eaten</span>`:zone==='pod'?`<b class="num">${r(g.kcal-t.kcal)}</b><span>kcal to goal</span>`:zone==='w'?`<b class="ok">On target</b><span>${r(t.kcal)} kcal</span>`:`<b class="num">${r(t.kcal-hi)}</b><span>kcal over goal</span>`;
+  let h=head()+`<div class="sum"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/g.kcal):1)} ${C}"/>`:''}</svg><div>${big}</div></div><div class="mac${hasK?'':' nog'}">${mac}</div></div>${(c=>c&&`<div class="naCz">${c}</div>`)(calyDzien(cur))}</div>`; // „Cały dzień jak wczoraj” tylko w pusty dzień, tuż nad pulpitem
   MEALS.forEach((m,mi)=>{const it=d.items.filter(i=>i.meal===mi);if(!it.length)return; // pusty posiłek nie zajmuje miejsca: czeka na pulpicie
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${r(tot(it).kcal)} kcal</span><button class="ib shp" data-a="add" data-m="${mi}" aria-label="Add to: ${m}">${IC.plus}</button></div><div class="card">`+grpd(it).map(g=>przes(esc(g[0].id),rowItem(g))).join('')+`</div>${poprawki(cur,mi)}</div>`});
   return`<div class="dz${d.items.length?'':' pusty'}">${h}${dietaP()}</div>`;
@@ -189,12 +195,12 @@ function vDieta(){
 const kopiaT=()=>{const n=Object.values(S.days).filter(d=>d.items.length).length+Object.values(S.workouts).length;return!(n<5||Date.now()-(S.backupAt||0)<7*864e5||Date.now()<(S.nagAt||0))};
 function nag(){
   if(!kopiaT())return'';
-  return`<div class="sec"><div class="card nag">${S.backupAt?'Your last backup is over a week old.':'You don\'t have a backup yet.'} It takes a few seconds and protects your entries.<div class="btns"><button class="btn sec2" data-a="nagLater">Later</button><button class="btn" data-a="backup">Back up</button></div></div></div>`;
+  return`<div class="sec"><div class="card nag">${S.backupAt?'Your last backup is over a week old.':'You don\'t have a backup yet.'}<div class="btns"><button class="btn sec2" data-a="nagLater">Later</button><button class="btn" data-a="backup">Back up</button></div></div></div>`;
 }
 function vTrening(){
   const a=active();if(a)return vWorkout(a);
   const nag1=trainOnly()?nag():''; // kto nie otwiera Diety, przypomnienie o kopii widzi tutaj
-  return TR.gora(trSel,n=>cmin||cPrev(n),`<button class="ib" data-a="settings" aria-label="Settings">${IC.gear}</button>`,klI,klC)+nag1+TR.progres()+TR.historia();
+  return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC)+nag1+TR.progres()+TR.historia();
 }
 let klI=null,klC=false; // rozwinięty klocek na plakacie; klC: rysowanie po zmianie klocka, krążki nie wjeżdżają od nowa
 let trSel=null; // plan wybrany w pasku na dole Treningu; null: aplikacja sama pokazuje najbliższy
@@ -208,7 +214,7 @@ function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętoś
   const prev=wsorted().find(x=>x.end&&x.id!==w.id&&!x.imp&&!x.kind&&same(x.name,w.name)&&x.start<w.start),pv=prev&&prev.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0);
   const cmp=pv>0&&vol>0?' Volume '+(vol>=pv?'+':'−')+Math.abs(r((vol/pv-1)*100))+'% vs the previous workout '+esc(w.name)+' ('+dshort(prev.date)+').':'';
   sheet('Workout saved',`<div class="card"><div class="stat${bezC?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'set','sets','sets').replace(/^\d+ /,'')}</span></div><div><b class="num">${r(vol).toLocaleString('en')}</b><span>kg of volume</span></div></div><p class="cap">This week: ${pl(wk,'workout','workouts','workouts')}${plan?' of '+plan+' planned':''}.${nx?' Next: '+esc(nx)+'.':''}${cmp}</p></div>`+restaT(w)+naukaT(w)+
-    (ts.length?`<div class="card" style="margin-top:10px"><div class="row"><div>Goals for today<small>${miss.length?'Done '+(ts.length-miss.length)+' of '+ts.length+'. Where you missed, the goal stays the same next time.':'All done ('+ts.length+' of '+ts.length+'). They go up next time.'}</small></div><b class="num" style="font-size:28px">${ts.length-miss.length}/${ts.length}</b></div>${miss.map(t=>`<div class="row"><div>${esc(t.e.name)}<small>goal ${tgo(t.e.name,{w:t.e.tw,r:t.e.tr,why:t.e.why})}, done ${t.x?tg(t.e.name,t.x.w,t.x.r):'nothing'}</small></div></div>`).join('')}</div>`:'')+
+    (ts.length?`<div class="card" style="margin-top:10px"><div class="row"><div>Goals for today<small>${miss.length?'Where you fell short, the goal stays the same next time.':'They go up next time.'}</small></div><b class="num" style="font-size:28px">${ts.length-miss.length}/${ts.length}</b></div>${miss.map(t=>`<div class="row"><div>${esc(t.e.name)}<small>goal ${tgo(t.e.name,{w:t.e.tw,r:t.e.tr,why:t.e.why})}, done ${t.x?tg(t.e.name,t.x.w,t.x.r):'nothing'}</small></div></div>`).join('')}</div>`:'')+
     (prs.length?`<div class="card" style="margin-top:10px">${prs.map(e=>`<div class="row"><div>New record<small>${esc(e.name)}</small></div>${e.top?`<b>${esc(setTxt(e.name,e.top.w,e.top.r))}</b>`:''}</div>`).join('')}</div>`:'')+
     (al?`<h3 class="fh" style="margin-top:20px">The album of this workout</h3>${PLY.big(al,1)}`:'')+
     `<button class="btn wide" style="margin-top:14px" data-a="close">Done</button><button class="btn ghost wide" data-a="wUndo">Undo finishing</button>`)}
@@ -228,16 +234,21 @@ function restaT(w){const n=zPlN(w),L=n||!wCaly||wCaly.id!==w.id?[]:zPlanu(wCaly)
    Odhacza się w jednym miejscu, na pulpicie (.set.nx), a „Zakończ” stoi pod listą. */
 const serTx=(n,L)=>{const g=[];for(const s of L){const w=num(s.w)>0?(BWX.test(n)?'+':'')+kg(num(s.w)):'',l=g[g.length-1];if(l&&l.w===w)l.r.push(s.r);else g.push({w,r:[s.r]})}
   return g.map(x=>(x.w?x.w+'\u00a0×\u00a0':'')+x.r.join(', ')).join(' · ')}; // serie jednym ciągiem: 80 × 8, 8, 7 · 70 × 10
-const skP=(e,s)=>noKg(e.name,s.w)?'– kg':String(s.w??'').trim()===''?jp(e.name):(BWX.test(e.name)&&num(s.w)>0?'+':'')+cm(s.w)+'\u00a0kg',skA=(e,s,i)=>`Set ${i+1}: ${num(s.w)>0?cm(s.w)+' kg × ':''}${s.r===''?'–':s.r}${s.done?', done':''}`;
-const sk=(e,ei,si,on)=>{const s=e.sets[si];return`<button class="sk${s.done?' ok':''}${on?' on':''}" data-a="setSel" data-e="${ei}" data-s="${si}"${on?' aria-current="true"':''} aria-label="${esc(skA(e,s,si))}"><small data-p="w">${esc(skP(e,s))}</small><b data-p="r">${esc(s.r)||'–'}</b>${s.done?IC.ok:''}</button>`};
+/* Pierwszy ciężar na próbę (core/pierwszy.js): dopóki przy ćwiczeniu bez historii nie ma żadnych kilogramów, kafle i pole pokazują propozycję w przerywanej ramce.
+   Do zapisu wchodzi dopiero z ptaszkiem, a pierwszy ruch kołem albo wpis zamienia ją w zwykłą liczbę. */
+let prK='',prM={};const prop=e=>{const w=active();if(!w||e.tw!=null||!noKg(e.name,'')||e.sets.some(s=>!noKg(e.name,s.w)))return 0;
+  const k=w.id+w.ex.reduce((n,x)=>n+x.sets.filter(s=>s.done).length,0);if(k!==prK){prK=k;prM={}}return prM[e.name+exReps(e)]??=lastSets(e.name,w.id)?0:pierwszy(e.name,exReps(e))};
+const prBierz=(w,ei)=>{const e=w.ex[ei],q=prop(e);if(q)e.sets.forEach((s,j)=>{if(!s.done)setVal(w,ei,j,'w',kg(q))})};
+const skP=(e,s)=>noKg(e.name,s.w)?prop(e)?kg(prop(e))+'\u00a0kg':'– kg':String(s.w??'').trim()===''?jp(e.name):(BWX.test(e.name)&&num(s.w)>0?'+':'')+cm(s.w)+'\u00a0kg',skA=(e,s,i)=>`Set ${i+1}: ${num(s.w)>0?cm(s.w)+' kg × ':''}${s.r===''?'–':s.r}${s.done?', done':''}`;
+const sk=(e,ei,si,on)=>{const s=e.sets[si];return`<button class="sk${s.done?' ok':''}${on?' on':''}${prop(e)?' pr':''}" data-a="setSel" data-e="${ei}" data-s="${si}"${on?' aria-current="true"':''} aria-label="${esc(skA(e,s,si))}"><small data-p="w">${esc(skP(e,s))}</small><b data-p="r">${esc(s.r)||'–'}</b>${s.done?IC.ok:''}</button>`};
 const WHYX=new Set(['reczny','ciaza','trzymaj','nowy','lzej','jakost','powrot','znowu','zakres','przerwa','trudniej']); // powód celu tylko wtedy, gdy to nie jest zwykły krok w górę
-const wuT=e=>warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w),e.sets.some(s=>s.done));
+const wuT=e=>warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w)||prop(e),e.sets.some(s=>s.done));
 function exRow(e,ei){const d=e.sets.filter(s=>s.done),k=d.length>0&&d.length===e.sets.length,s=e.sets.find(s=>!s.done)||e.sets[0]||{w:'',r:''};
   return`<button class="exz${k?' ok':''}" data-a="exOtw" data-e="${ei}"><span><b>${esc(label(e.name))}</b><small>${k?serTx(e.name,d):d.length?`${d.length} of ${e.sets.length}`:pl(e.sets.length,'set','sets','sets')}</small></span>${k?IC.ok:`<i>${noKg(e.name,s.w)||!num(s.r)?'':tgs(e.name,num(s.w),s.r)}</i>${IC.go}`}</button>`}
-function exOn(w,e,ei,si,soft){const l=lastSets(e.name,w.id),wu=wuT(e),s=e.sets[si],bwx=BWX.test(e.name),at=`data-e="${ei}" data-s="${si}"`,kon=e.sets.every(s=>s.done),zero=soft&&!noKg(e.name,''); // zero: puste kg znaczy tu „bez dociążenia”, więc widać 0, a nie prośbę o liczbę
-  return`<div class="ex on"><button class="exn" data-a="exMenu" data-e="${ei}" aria-label="${esc(e.name)}, options"><span>${esc(e.name)}</span>${IC.dots}</button><p>${l?'Last time '+serTx(e.name,l):jp(e.name)==='s'?'First time':'First time: stop with 1–2 reps in reserve'}</p>${e.jak||WHYX.has(e.why)?`<p class="up">${esc(whyT(e))}</p>`:''}${exNote(e.name)?`<p class="nt">${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p>`+
+function exOn(w,e,ei,si,soft){const l=lastSets(e.name,w.id),wu=wuT(e),s=e.sets[si],bwx=BWX.test(e.name),at=`data-e="${ei}" data-s="${si}"`,kon=e.sets.every(s=>s.done),zero=soft&&!noKg(e.name,''),q=prop(e); // zero: puste kg znaczy tu „bez dociążenia”, więc widać 0, a nie prośbę o liczbę
+  return`<div class="ex on"><button class="exn" data-a="exMenu" data-e="${ei}" aria-label="${esc(e.name)}, options"><span>${esc(e.name)}</span>${IC.dots}</button><p>${l?'Last time '+serTx(e.name,l):jp(e.name)==='s'?'First time':q?'Trial weight: leave 1–2 reps in reserve':'First time: stop with 1–2 reps in reserve'}</p>${e.jak||WHYX.has(e.why)?`<p class="up">${esc(whyT(e))}</p>`:''}${exNote(e.name)?`<p class="nt">${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p>`+
     `<div class="ser">${e.sets.map((_,i)=>sk(e,ei,i,i===si)).join('')}${kon?`<button class="sk pl" data-a="setAdd" data-e="${ei}" aria-label="One more set">${IC.plus}</button>`:''}</div>`+
-    `<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Added weight in kg':'Weight in kg'}" placeholder="${zero?'0':bwx?'+kg':'kg'}"${zero?' class="z0"':''} value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="${jp(e.name)==='s'?'Seconds':'Reps'}" placeholder="${jp(e.name)}" value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Set done" aria-pressed="${!!s.done}">${IC.ok}</button>${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>${soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">At the bottom, slide your finger up or down on the number. A tap opens the keyboard.</p>`:''}${!lsGet('fit.popr')&&!s.done&&e.sets.some(s=>s.done)?'<p class="whh">Wrong number? Tap the saved set.</p>':''}</div>`}
+    `<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Added weight in kg':'Weight in kg'}" placeholder="${q?kg(q):zero?'0':bwx?'+kg':'kg'}"${q?' class="z0 pr"':zero?' class="z0"':''} value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="${jp(e.name)==='s'?'Seconds':'Reps'}" placeholder="${jp(e.name)}" value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Set done" aria-pressed="${!!s.done}">${IC.ok}</button>${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>${soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">Another number? Tap the one next to it or slide your finger.</p>`:''}${!lsGet('fit.popr')&&!s.done&&e.sets.some(s=>s.done)?'<p class="whh">Wrong number? Tap the saved set.</p>':''}</div>`}
 function vWorkout(w){
   const cur=curS(w),soft=coarse(),n=w.ex.reduce((n,e)=>n+e.sets.length,0),z=w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0); // bieżąca seria: jej liczby są kołami (na ekranie dotykowym)
   return`<div class="band"><div class="bar wbr"><h1 class="wn${TR.slowo(w.name)>11?' dl':''}">${TR.lam(w.name)}<small><span id="el"></span>${n?` · ${z} of ${pl(n,'sets','sets','sets')}`:''}</small></h1></div></div>`+
@@ -259,7 +270,7 @@ const curS=w=>{const i=selS?w.ex.indexOf(selS.x):-1;if(i>=0&&w.ex[i].sets[selS.s
 const nextS=(w,ei)=>{const x=[w.ex[ei],...w.ex.slice(ei+1)].find(e=>e&&e.sets.some(s=>!s.done));return x?{x,s:x.sets.findIndex(s=>!s.done)}:null}; // po odhaczeniu: dalej to samo ćwiczenie, potem następne
 function whR(e,f,v){ // koło: krok, wartość, od której rusza, i czy pole jest jeszcze puste (wtedy start: 40 kg sztangą, 10 kg hantlami, dół zakresu powtórzeń)
   const n=e.name;if(f==='r'){const none=nil(v);return{st:1,none,b:none?range(exReps(e)).lo||8:num(v)}}
-  const st=stepFor(n),none=noKg(n,v);return{st,none,b:none?(isBar(n)?40:st<=1?5:wz(/hantl|młotkow|Arnolda/i).test(n)?10:20):num(v)}}
+  const st=stepFor(n),none=noKg(n,v),q=none?prop(e):0;return{st,none:none&&!q,b:q||none?q||(isBar(n)?40:st<=1?5:wz(/hantl|młotkow|Arnolda/i).test(n)?10:20):num(v)}}
 const isBar=n=>BAR.test(n)&&!NOBAR.test(n);
 const WHMX={w:999,r:100},whAt=(b,st,n)=>r((n>0?Math.floor(b/st+1e-9)*st+n*st:n<0?Math.ceil(b/st-1e-9)*st+n*st:b)*100)/100; // wartość n kroków od b, po wielokrotnościach kroku
 const whNb=(e,f,v)=>{const R=whR(e,f,v),a=whAt(R.b,R.st,-1),z=whAt(R.b,R.st,1);return R.none?['',kg(R.b)]:[a<(f==='r'?1:0)?'':kg(a),z>WHMX[f]?'':kg(z)]}; // sąsiednie wartości w polu: mniejsza nad liczbą, większa pod nią
@@ -270,6 +281,7 @@ function setVal(w,ei,si,f,v,src){ // nowa wartość w serii; za kilogramami idą
     if(k){k.querySelector('[data-p=w]').textContent=skP(e,s);k.querySelector('[data-p=r]').textContent=s.r||'–';k.setAttribute('aria-label',skA(e,s,j))}if(el&&el!==src)el.value=cm(v)};
   e.sets[si][f]=v;show(si);
   if(f==='w')for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x.w)!==String(old))break;x.w=v;show(j)}
+  if(f==='w')document.querySelectorAll('.ex.on .pr').forEach(x=>x.classList.remove('pr')); // to już nie propozycja
   if(f==='w'&&!wd)wuSet(e,ei); // przy kręceniu kołem dopiero po oderwaniu palca
   const g=document.querySelector(`.set.nx[data-e="${ei}"][data-s="${si}"] .wh[data-w="${f}"]`);if(g)whNb(e,f,v).forEach((t,i)=>{g.children[i].textContent=t})}
 const qVal=(e,f,x)=>f==='r'?String(r(x)):x>0||LOADED.test(e.name)&&!BWX.test(e.name)?kg(x):''; // 0 kg przy masie ciała to puste pole
@@ -322,7 +334,7 @@ function celStan(){const g=S.settings,pr=g.prof||{},y=new Date().getFullYear();
   if(!pr.pocz||!pr.at||dayNo(today())-dayNo(pr.at)>=14)return{};
   const P=fromProf(pr,lastW(),y),o=plan(P);if(o.blocked)return{};const z=zDni(10,pr.at),e=zTygodnia(o.est,z,pr.goal);if(!e)return{band:pr.pocz};
   const k=e/o.tdeeF,np=plan({...P,k});return Math.abs(np.kcal-g.kcal)<100?{}:{band:pr.pocz,np,k,z}}
-const celPyt=c=>c.np?`Goal ${c.np.kcal} instead of ${S.settings.kcal}?`:`You eat ${r(c.z.sr/10)*10} kcal on average`,celPS=c=>sheet('Goal from your diary',`<p>You eat ${r(c.z.sr/10)*10} kcal on average. ${c.np?celPyt(c):'What next?'}</p><div class="btns">${c.np?'<button class="btn sec2" data-a="poczOk" data-v="0">Keep</button><button class="btn" data-a="poczOk" data-v="1">Change</button>':OBG.map(([k,t])=>`<button class="btn sec2" data-a="cel" data-g="${k}">${t}</button>`).join('')}</div>${c.np?'':'<button class="btn ghost wide" data-a="propNie">No goal</button>'}`);
+const celPyt=c=>c.np?`Goal ${c.np.kcal} instead of ${S.settings.kcal}?`:`You eat ${r(c.z.sr/10)*10} kcal on average`,celPS=c=>sheet('Goal from your diary',`<p>You eat ${r(c.z.sr/10)*10} kcal on average. ${c.np?celPyt(c):'What next?'}</p><div class="btns" style="margin-top:14px">${c.np?'<button class="btn sec2" data-a="poczOk" data-v="0">Keep</button><button class="btn" data-a="poczOk" data-v="1">Change</button>':OBG.map(([k,t])=>`<button class="btn sec2" data-a="cel" data-g="${k}">${t}</button>`).join('')}</div>${c.np?'':'<button class="btn ghost wide" data-a="propNie">No goal</button>'}`);
 const kgw=x=>d1(Math.abs(x))+'\u00a0kg';
 const trendTxt=v=>{const a=v.slopeKgWk,pl=v.plannedKgWk,dir=Math.abs(a)<0.05?'is steady':(a<0?'is going down by ':'is going up by ')+kgw(a)+' a week';
   return`Your weight ${dir}, and the plan assumes ${pl?(pl<0?'losing ':'gaining ')+kgw(pl)+' a week':'keeping your weight'}.`};
@@ -333,14 +345,12 @@ function revCard(v){if(!v)return'';
     :trendTxt(v)+` We suggest ${v.to} instead of ${v.from} kcal.${(v.np.notes||[]).includes('podloga')?' '+TXT.dolna:''}`;
   return`<div class="sec"><div class="sh"><h2>Goal review</h2></div><div class="card nag"><p class="cap" style="padding:0">${t}</p><div class="btns">${v.kind==='height'?'<button class="btn sec2" data-a="setGoal">Add height</button>':v.kind==='propozycja'?'<button class="btn sec2" data-a="revOk">Accept</button><button class="btn sec2" data-a="revWait">Wait 4 weeks</button>':'<button class="btn sec2" data-a="revWait">OK</button>'}</div></div></div>`}
 const wykW=()=>line(yr(wagi().slice(-60).map(k=>({x:dshort(k),y:S.days[k].weight,k}))),v=>d1(v));
-function vPostep(){ // Kalendarz: stuknięcie daty na górze Diety
-  const L=wagi(),w=L.length&&S.days[L[L.length-1]].weight,o=L.length>1&&w-S.days[L.slice(-60)[0]].weight;
-  return`<div class="band plain"><div class="bar"><h1 style="text-align:left;padding-left:4px">Calendar</h1><button class="ib" data-a="settings" aria-label="Settings">${IC.gear}</button></div></div>`+revCard(revNow())+
-    regular()+`<div class="sec" style="margin-top:12px"><label class="btn sec2 wide inny">Another day<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Pick another day"></label></div>`+
-    `<div class="sec"><div class="sh"><h2>Weight</h2><span>${w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''}</span></div>${w?`<button class="card wykB" data-a="wagaA" aria-label="Weight: chart and entry">${wykW()||'<span class="empty">Log your weight on a second day to see a chart.</span>'}</button>`:'<button class="btn sec2 wide" data-a="wagaA">Save weight</button>'}</div>`}
+const wagaZm=()=>{const L=wagi(),w=lastW(),o=L.length>1?w-S.days[L.slice(-60)[0]].weight:0;return w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''};
+const kalS=()=>sheet('Calendar',revCard(revNow())+regular()+ // pod datą na górze Diety; dni otwierają się stuknięciem
+  `<div class="btns"><label class="btn sec2 inny">Another day<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Pick another day"></label><button class="btn sec2" data-a="wagaA">${lastW()?'Weight '+wagaZm():'Save weight'}</button></div>`,'',null,'kal');
 function render(){
-  whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():tab==='trening'?vTrening():vPostep();
-  $('#nav').innerHTML=[['dieta','Diet',IC.food],['trening','Workout',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]||tab==='postep'&&t[0]==='dieta'}">${t[2]}${t[1]}</button>`).join('');
+  whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():vTrening();
+  $('#nav').innerHTML=[['dieta','Diet',IC.food],['trening','Workout',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');
   tick();upBar();PLY.paint($('#v'));
 }
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
@@ -386,7 +396,7 @@ function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&
 function upGo(){lsSet('fit.upd',up.v);flushNow();location.reload()}
 function upBar(){const on=!!up.v&&!active(),nw=nwI>=0&&!on&&!active();$('#upd').hidden=!on;$('#nwp').hidden=!nw;if(nw){const n=nwKol().length;$('#nwt').textContent=`What's new: ${nwI+1}\u00a0of\u00a0${n}`;$('#nwp [data-a=nwGo]').textContent=nwI+1<n?'Next':'Done'}document.body.classList.toggle('upd',on||nw)}
 function upDraw(){upBar();const c=$('#verc');if(c)c.innerHTML=verCard()}
-const verCard=()=>`<b>Version ${VER}</b>`+(NATIVE?'':`<p class="cap" style="padding:4px 0 0" role="status">${up.v?`New version ${up.v} is ready.${active()?' Your workout will stay as it is.':''}`:up.dl?`There is a new version ${up.dl}, downloading it.`:up.busy?'Checking for a newer version.':up.err?'Couldn\'t check, probably no internet.':up.at?`This is the latest version, checked at ${hm(up.at)}.`:''}</p><p class="cap" style="padding:6px 0 0">Szlif checks this by itself when you open it and refreshes when no workout is running. Updates don't touch your entries.</p><div class="btns">${up.v?'<button class="btn" data-a="upNow">Refresh now</button>':`<button class="btn sec2" data-a="upCheckNow"${up.busy?' disabled':''}>Check now</button>`}</div>`);
+const verCard=()=>`<b>Version ${VER}</b>`+(NATIVE?'':`<p class="cap" style="padding:4px 0 0" role="status">${up.v?`New version ${up.v} is ready.${active()?' Your workout will stay as it is.':''}`:up.dl?`There is a new version ${up.dl}, downloading it.`:up.busy?'Checking for a newer version.':up.err?'Couldn\'t check, probably no internet.':up.at?`This is the latest version, checked at ${hm(up.at)}.`:''}</p><div class="btns">${up.v?'<button class="btn" data-a="upNow">Refresh now</button>':`<button class="btn sec2" data-a="upCheckNow"${up.busy?' disabled':''}>Check now</button>`}</div>`);
 function upStart(){if(NATIVE)return;const t=lsGet('fit.upd');if(t){lsSet('fit.upd','');if(vNew(t,VER))up.no=t}
   ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{up.touch=1},{capture:true,passive:true}));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)return;up.touch=0;if(up.v)upAuto();else upCheck()});
@@ -394,14 +404,15 @@ function upStart(){if(NATIVE)return;const t=lsGet('fit.upd');if(t){lsSet('fit.up
   setTimeout(upCheck,1500);setInterval(()=>{if(!document.hidden)upCheck()},18e5)}
 
 /* ---------- co nowego ----------
-   Lista jest w core/nowosci.js. Karta stoi u góry każdej zakładki, dopóki ktoś jej nie otworzy albo nie schowa (fit.nowe: do której wersji nowości są obejrzane);
-   w trakcie treningu jej nie ma. „Pokaż” prowadzi prosto do rzeczy i podświetla ją, a pasek nad nawigacją idzie do następnej, więc całość można obejrzeć po kolei.
-   Kto pierwszy raz uruchamia Szlif, nie widzi karty: dla niego nowe jest wszystko. */
+   Lista jest w core/nowosci.js i czeka w Ustawieniach. Po aktualizacji prowadzi do niej przycisk w komunikacie, a potem kropka przy zębatce, dopóki ktoś listy nie otworzy
+   (fit.nowe: do której wersji nowości są obejrzane). „Pokaż” prowadzi prosto do rzeczy i podświetla ją, a pasek nad nawigacją idzie do następnej, więc całość można obejrzeć po kolei.
+   Kto pierwszy raz uruchamia Szlif, nie widzi kropki: dla niego nowe jest wszystko. */
 let nwOd=lsGet('fit.nowe')||(prevV?'0':VER),nwS=[],nwI=-1; // nwS: rzeczy nowe w tej sesji, stoją na górze listy; nwI: która jest teraz pokazywana
 if(!lsGet('fit.nowe')&&!prevV)lsSet('fit.nowe',VER);
-const nwMa=x=>x.k!=='uwagi'||!!uwAdr(),nwOk=()=>{nwOd=VER;lsSet('fit.nowe',VER)};
-const nwR=new Set,nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<7&&nwS.includes(x))),nwIle=(g,L)=>nwR.has(g)||L.length<5?L.length:3; // lista rośnie z każdą wersją, więc starsze rzeczy w grupie czekają pod „Starsze” (nwR: grupy rozwinięte)
-const nwKol=()=>[...(nwS.length<7?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
+const nwMa=x=>x.k!=='uwagi'||!!uwAdr(),nwOk=()=>{nwOd=VER;lsSet('fit.nowe',VER)},nwIl=()=>nowsze(nwOd).filter(nwMa).length;
+const zeb=()=>{const n=nwIl();return`<button class="ib${n?' kro':''}" data-a="settings" aria-label="${n?'Settings, there is something new':'Settings'}">${IC.gear}</button>`};
+const nwR=new Set,nwPr=x=>x.k==='sedzia'&&!S.settings.sedz,nwGr=g=>NOWE.filter(x=>x.g===g&&nwMa(x)&&!(nwS.length<10&&nwS.includes(x))).sort((a,b)=>nwPr(b)-nwPr(a)),nwIle=(g,L)=>nwR.has(g)||L.length<5?L.length:3; // lista rośnie z każdą wersją, więc starsze rzeczy w grupie czekają pod „Starsze” (nwR: grupy rozwinięte). nwPr: niewłączona próba stoi w grupie pierwsza, bo „Pokaż” jest jej jedynym włącznikiem
+const nwKol=()=>[...(nwS.length<10?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
 const nwRow=x=>`<div class="row"><div>${esc(x.t)}<small>${esc(x.o)}</small><small class="gdz">${esc(x.w)}</small></div>${NWG[x.k]?`<button class="btn sec2" data-a="nwGo" data-k="${x.k}">Show</button>`:''}</div>`;
 const nwSek=(t,L,g)=>{const n=g?nwIle(g,L):L.length;return L.length?`<p class="fh">${t}</p><div class="card">${L.slice(0,n).map(nwRow).join('')}${n<L.length?`<button class="row" data-a="nwSt" data-g="${g}"><div>Older (${L.length-n})</div></button>`:''}</div>`:''};
 const nwDod=()=>{const h=new Date().getHours();tab='dieta';cur=today();render();A.add({m:h<11?0:h<17?1:2})},nwSk=k=>{const b=lsGet('fit.skan')||'';nwDod();A.skan({k});lsSet('fit.skan',b)}; // samo oglądanie nie zmienia zapamiętanej zakładki skanowania
@@ -422,7 +433,7 @@ const NWG={
   ruchomy(){trSel=null;klI=null;tab='trening';render();scrollTo(0,0);if($('.klk')){klI=0;klRys();return'#v .klk.on'}return'#v .plk'},
   plyty(){tab='trening';render();if(wsorted().some(w=>w.end&&!w.kind))A.histAll({v:'p'});return'#sheet .alb'},
   sila(){trSel=null;tab='trening';render();return'#v .pg'},
-  liczby(){tab='postep';render();A.wagaA();return'#sheet .nbv'},
+  liczby(){tab='dieta';cur=today();render();A.wagaA();return'#sheet .nbv'},
   sedzia(){if(!S.settings.sedz){S.settings.sedz=1;put('settings','main');toast('The Ref is on. In a workout: ⋯ next to an exercise')}return NWG.kciuk()}, // to jedyny włącznik: dopóki nikt nie sprawdził go na prawdziwych seriach, sam się nie pokazuje
   historia(){SET.dane();return'#sheet [data-a=hsNew]'},
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
@@ -448,7 +459,7 @@ function promos(){ // promocje aktualne i nadchodzące, z liczbą razy, gdy w os
   return(PROMO&&PROMO.items||[]).filter(x=>x.to>=t).map(x=>({...x,hits:names.filter(n=>pmatch(x,n)).length,fav:fv.some(n=>pmatch(x,n))?1:0,pp:ppro(x)}));
 }
 function promoRow(x){
-  const extra=[x.fav?'matches your favorites':'',x.pp?'about '+zl(x.pp)+' per 100 g of protein':'',x.hits?'in your meals '+pl(x.hits,'time','times','times')+' in the last month':''].filter(Boolean).join(' · ');
+  const extra=[x.fav?'matches your favorites':'',x.pp?'about '+zl(x.pp)+' per 100 g of protein':'',x.hits?'jesz '+pl(x.hits,'time','times','times')+' a month':''].filter(Boolean).join(' · ');
   return`<div class="row"><div>${x.fav?IC.st:''}${nb(esc(x.n))}<small>${esc(x.s)} · ${when(x)}${x.cond?' · '+esc(x.cond):''}</small>${extra?`<small class="hot">${extra}</small>`:''}</div><div class="pp"><b>${zl(x.pr)}</b><small>per ${esc(x.u)}${offTxt(x)?' · '+offTxt(x):''}</small></div></div>`;
 }
 let DB=null,dbP=null;
@@ -476,6 +487,11 @@ function prepCard(f){const p=prepFor(f.name);
   return`<div class="card prep"><b>${p.own?'Your way':'Cooking'}</b>${p.ls.map(l=>`<p>${esc(prepLine(l))}</p>`).join('')}${p.x?`<p class="px">${esc(p.x)}</p>`:''}${p.own?'':'<p class="px">Typical values, the package may say otherwise.</p>'}${p.own?'<button class="btn ghost" data-a="prepDel">Remove my way</button>':''}</div>`} // własny: zapisany przed 1.38.0, gdy dało się przepisać czas z opakowania
 const prepShow=()=>{const c=$('#sheet .prep');if(c)c.scrollIntoView({block:'nearest'})};
 const favBtn=name=>{const on=isFav(name);return`<button class="ib fav" data-a="fav" aria-pressed="${on}" aria-label="${on?'Remove from favorites':'Add to favorites'}">${IC.star}</button>`};
+/* danie z miasta, którego nikt nie waży: pod dwoma pierwszymi wynikami cztery liczby kalorii, wokół zwykłej porcji. Gdy to danie już było jedzone, wystarczy tamta porcja. */
+const MIASTO=/pizz|burger|kebab|ramen|pad thai|spaghetti|carbonar|burrit|gyros|falafel|risott|lasagn|lazani|zapiekan|(^| )(poke|pho|taco\w*|curry|sushi)( |$)|quesad|shawarm/;
+const kcCh=L=>L.map(v=>`<button data-a="kcDod" data-v="${v}">${v}</button>`).join(''),
+  kcRow=(q,w)=>{if(!w||swapItem||parItem||/\d/.test(q)||!MIASTO.test(q))return'';const f=cand[0],k=f&&BASE.includes(f)?f.kcal*f.g/100:0;if(f&&!f.n&&!k)return'';const s=k>400?r(k/100)*100-200:300;return`<div class="kcr"><p>Only know the kcal?</p><div class="chips">${kcCh([s,s+200,s+400,s+600])}</div></div>`};
+const flPod=(el,g,k)=>{const s=el.parentNode.querySelector('#fl .qx small');if(s)s.textContent=`${gf(g)}\u00a0g · ${r(k)} kcal`}; // podpis produktu na liście idzie za porcją przesuniętą obok
 const rowFood=(f,i,o)=>{const g=swapItem&&swapItem.g||f.g||100, // wiersz mówi to, co wpisze „+”, a przy zamianie to, co wyjdzie przy tych samych gramach
   b=`<div>${f.fav?IC.st:''}${esc(f.name)}${f.kup&&f.szuk?' <i class="kup">Bought</i>':''}<small>${f.kc?r(f.kcal)+' kcal · estimated macros':parItem?r(f.kcal)+' kcal per 100 g':`${gf(g)}\u00a0g · ${r(f.kcal*g/100)} kcal`}</small></div>`;
   return!o&&!swapItem&&!parItem?`<div class="row qa"><button class="qx" data-a="pick" data-i="${i}">${b}</button><button class="ib qadd" data-a="quick" data-i="${i}" aria-label="Add ${f.kc?r(f.kcal)+' kcal':gf(g)+' g'} now">${IC.plus}</button>${szukam()?'':drgIn()}</div>`
@@ -501,7 +517,7 @@ function flist(){
   const fromDB=q&&cand.some(f=>f.n),nf=q?0:nk+cand.slice(nk).filter(f=>f.fav).length,rows=(a,b)=>cand.slice(a,b).map((f,j)=>rowFood(f,a+j)).join('');
   if(z){$('#fl').innerHTML=`<div id="zdl">${z}</div>`+(cand.length?`<p class="fh">Or a single food</p><div class="card">${rows(0,cand.length)}</div>`:'');$('#on').innerHTML='';return} // posiłek na górze, zwykłe wyniki dalej pod nim
   $('#fl').innerHTML=(q?'':addedBox())+(nf?(nk?`<p class="fh">Bought recently</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Show all (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Favorites</p><div class="card">${rows(nk,nf)}</div>`:'')+`${cand.length>nf?`<p class="fh">Recently eaten</p><div class="card">${rows(nf,cand.length)}</div>`:''}`
-    :cand.length?(typo?`<p class="cap fhint">No exact match. Similar names:</p>`:'')+`<div class="card">${rows(0,cand.length)}</div>`:`<div class="card"><div class="empty">${q?(DB?'Not on this phone.'+(swapItem||parItem?'':` Roughly how many kcal?<div class="chips" style="justify-content:center">${[300,500,700,900].map(v=>`<button data-a="kcDod" data-v="${v}">${v}</button>`).join('')}</div>`):'<span class="spin"></span> Loading the food database'):'Start typing the name of a food. Your favorites and recently eaten foods will show up here too.'}</div></div>`);
+    :cand.length?(typo?`<p class="cap fhint">No exact match. Similar names:</p>`:'')+`<div class="card">${rows(0,2)}${kcRow(q,w)}${rows(2,cand.length)}</div>`:`<div class="card"><div class="empty">${q?(DB?'Not on this phone.'+(swapItem||parItem?'':` Roughly how many kcal?<div class="chips" style="justify-content:center">${kcCh([300,500,700,900])}</div>`):'<span class="spin"></span> Loading the food database'):'Start typing the name of a food. Your favorites and recently eaten foods will show up here too.'}</div></div>`);
   $('#on').innerHTML=(raw.length>1&&!kc?`<button class="btn sec2 wide" data-a="online">Search the online database</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Data from Open Food Facts and other sources. Check it against the label.</p>`:'');
 }
 const par=null;
@@ -730,7 +746,7 @@ function hsCele(){ // najbliższy trening z planu, w którym jest coś z histori
   const w=wsorted().find(w=>w.end&&!w.kind);if(!w)return null;return{name:w.name,L:w.ex.map(e=>{const x=work(e);return x&&{n:e.name,t:ma({name:e.name,reps:zakres(x.r)})}}).filter(e=>e&&e.t)}}
 function hsPo(b){const c=hsCele(),n=b.w.length,pr=c&&c.L.some(e=>e.t.why==='przerwa');hsUn=b;
   sheet('Your history is in Szlif',`<div class="card"><div class="row"><div>Added ${pl(n,'workout','workouts','workouts')}${b.r.length?` and ${pl(b.r.length,'plan','plans','plans')}`:''}<small>Your earlier entries haven't changed.</small></div></div></div>`+
-    (c&&c.L.length?`<h3 class="fh">Goals: ${esc(c.name)}</h3><div class="card">${c.L.map(e=>`<div class="row"><div>${esc(e.n)}<small>last time ${dshort(e.t.L.date)}: ${tg(e.n,e.t.L.w,e.t.L.r)}</small></div><b class="zpn">${tgo(e.n,e.t)}</b></div>`).join('')}</div><p class="cap" style="padding-left:0">${pr?'After a break of more than 6 weeks, goals start lighter. ':''}Calculated from your history. They update after every workout.</p>`:'')+
+    (c&&c.L.length?`<h3 class="fh">Goals: ${esc(c.name)}</h3><div class="card">${c.L.map(e=>`<div class="row"><div>${esc(e.n)}<small>last time ${dshort(e.t.L.date)}: ${tg(e.n,e.t.L.w,e.t.L.r)}</small></div><b class="zpn">${tgo(e.n,e.t)}</b></div>`).join('')}</div><p class="cap" style="padding-left:0">${pr?'After a break of more than 6 weeks, goals start lighter. ':''}Based on your history.</p>`:'')+
     `<button class="btn wide" style="margin-top:14px" data-a="close">Done</button><button class="btn ghost wide" data-a="hsUndo">Undo import</button>`)}
 let hsUn=null;const zA=x=>'from '+x; // „z Hevy”, ale „ze Strong”
 
@@ -771,15 +787,15 @@ const uwRow=()=>uwAdr()?`<a class="row uwr" style="color:inherit;text-decoration
 const SET={
   uwagi(){sheet('Feedback page',`<label for="uwadr">Page address</label><input id="uwadr" type="url" inputmode="url" autocomplete="off" placeholder="https://claude.ai/…" value="${esc(uwAdr())}"><p class="cap" style="padding:6px 0 0">For people who have their own feedback page in Claude. The address stays on this phone, and “Send feedback” will appear in Settings.</p><button class="btn wide" data-a="uwZap">Save</button>`,'','info')},
   dieta(){const g=S.settings,pr=g.prof;
-    sheet('Diet',`${macRows(['kcal','p'].map(k=>g[k]>0?g[k]:''),'none')}${g.kcal>0?`<p class="cap" style="padding:8px 0 0">The screen shows a range of ${(g.band||bandOf(g.kcal)).join('–')} kcal${g.pr?', protein '+g.pr[0]+'–'+g.pr[1]+' g':g.p>0?', protein at least '+g.p+' g':''}.</p>`:''}${pr&&pr.preg?`<p class="cap" style="padding:8px 0 0">${TXT.ciaza}</p>`:''}${g.kcal>0&&g.kcal<1200?`<p class="cap" style="padding:8px 0 0">${KLOW}</p>`:''}<div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="cel" data-s="1">${g.kcal>0?'Recalculate':'Work it out for me'}</button><button class="btn" data-a="saveS">Save</button></div>
+    sheet('Diet',`${macRows(['kcal','p'].map(k=>g[k]>0?g[k]:''),'none')}${g.kcal>0?`<p class="cap" style="padding:8px 0 0">On target: ${(g.band||bandOf(g.kcal)).join('–')} kcal${g.pr?', protein '+g.pr[0]+'–'+g.pr[1]+' g':''}.</p>`:''}${pr&&pr.preg?`<p class="cap" style="padding:8px 0 0">${TXT.ciaza}</p>`:''}${g.kcal>0&&g.kcal<1200?`<p class="cap" style="padding:8px 0 0">${KLOW}</p>`:''}<div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="cel" data-s="1">${g.kcal>0?'Recalculate':'Work it out for me'}</button><button class="btn" data-a="saveS">Save</button></div>
 
-${NATIVE?'':aiCfg().key||aiOpen?aiCard():`<div class="card nag" style="margin-top:12px"><b>Macros from a photo</b><p class="cap" style="padding:4px 0 0">For people with their own Anthropic API key: Claude calculates macros from a photo of your plate or a description.</p><div class="btns"><button class="btn sec2" data-a="aiOn">Turn on</button></div></div>`}`,'','')},
+${NATIVE?'':aiCfg().key||aiOpen?aiCard():`<div class="card nag" style="margin-top:12px"><b>Macros from a photo</b><p class="cap" style="padding:4px 0 0">Needs your own Anthropic API key.</p><div class="btns"><button class="btn sec2" data-a="aiOn">Turn on</button></div></div>`}`,'','')},
   dane(){const nd=Object.values(S.days).filter(d=>d.items.length||d.weight).length,nw=Object.values(S.workouts).filter(w=>w.end).length;
-    sheet('Data',`<div class="card nag"><b>Your data</b><p class="cap" style="padding:4px 0 0">${store.ok?'It is saved on this device right after every change.':'Warning: saving on this device isn\'t working right now. Make a backup file.'} You have ${pl(nd,'day','days','days')} with entries, ${pl(nw,'workout','workouts','workouts')} and ${pl(Object.keys(S.foods).length,'food of your own','foods of your own','foods of your own')}. Last saved: ${S.savedAt?ago(S.savedAt):'nothing logged yet'}.</p><p class="cap" style="padding:6px 0 0">Backup: ${S.backupAt?ago(S.backupAt):'not made yet'}. You'll need it if you change phones or delete the app icon.</p><div class="btns"><button class="btn sec2" data-a="backup">Back up</button><button class="btn sec2" data-a="imp">Load backup</button></div></div><div class="card" style="margin-top:12px"><button class="row" data-a="hsNew"><div>History from another app<small>Workouts from Hevy, Strong or FitNotes</small></div>${IC.go}</button>${[...new Set(Object.values(S.workouts).map(w=>w.imp).filter(x=>typeof x==='string'))].map(x=>`<div class="row"><div>Imported ${esc(zA(x))}<small>${pl(Object.values(S.workouts).filter(w=>w.imp===x).length,'workout','workouts','workouts')}</small></div><button class="btn sec2" data-a="hsDel" data-n="${esc(x)}">Delete</button></div>`).join('')}</div><div id="prv"></div><button class="btn ghost wide" style="margin-top:12px" data-a="wipeAsk">Delete all data</button>`,'','');
+    sheet('Data',`<div class="card nag"><b>Backup</b><p class="cap" style="padding:4px 0 0">${store.ok?'':'Warning: saving on this device isn\'t working right now. Make a backup file. '}${S.backupAt?'Last: '+ago(S.backupAt):'Not made yet'}. On this phone: ${pl(nd,'day','days','days')} logged and ${pl(nw,'workout','workouts','workouts')}. Removing the icon deletes your entries.</p><div class="btns"><button class="btn sec2" data-a="backup">Back up</button><button class="btn sec2" data-a="imp">Load backup</button></div></div><div class="card" style="margin-top:12px"><button class="row" data-a="hsNew"><div>History from another app<small>Workouts from Hevy, Strong or FitNotes</small></div>${IC.go}</button>${[...new Set(Object.values(S.workouts).map(w=>w.imp).filter(x=>typeof x==='string'))].map(x=>`<div class="row"><div>Imported ${esc(zA(x))}<small>${pl(Object.values(S.workouts).filter(w=>w.imp===x).length,'workout','workouts','workouts')}</small></div><button class="btn sec2" data-a="hsDel" data-n="${esc(x)}">Delete</button></div>`).join('')}</div><div id="prv"></div><button class="btn ghost wide" style="margin-top:12px" data-a="wipeAsk">Delete all data</button>`,'','');
     beforeUpdate().then(L=>{const el=$('#prv');prvL=L;if(!el||!L.length)return; // kopie, które aplikacja odkłada sama przed aktualizacją
-      el.innerHTML=`<div class="card nag" style="margin-top:12px"><b>Before updates</b><p class="cap" style="padding:4px 0 0">With every new version Szlif sets aside a copy of your entries by itself. The last three are kept, only on this device.</p>${L.map((x,i)=>`<div class="row"><div>${esc(prvAt(x))}<small>${esc(prvTxt(x))}</small></div><button class="btn sec2" data-a="prvAsk" data-i="${i}">Restore</button></div>`).join('')}</div>`})},
+      el.innerHTML=`<div class="card nag" style="margin-top:12px"><b>Before updates</b><p class="cap" style="padding:4px 0 0">The last three backups Szlif made on its own.</p>${L.map((x,i)=>`<div class="row"><div>${esc(prvAt(x))}<small>${esc(prvTxt(x))}</small></div><button class="btn sec2" data-a="prvAsk" data-i="${i}">Restore</button></div>`).join('')}</div>`})},
   info(){const em=INFO.email,mail=/^[^\s@\[]+@[^\s@]+$/.test(em);
-    sheet('About',`<div class="card nag" id="verc" style="margin-bottom:12px">${verCard()}</div><div class="card"><button class="row" data-a="privacy"><div>Privacy policy (in Polish)<small>What the app stores and what it connects to</small></div>${IC.go}</button><button class="row" data-a="ob" data-demo="1"><div>Welcome screen<small>A preview of what a new person sees. Nothing will be saved.</small></div>${IC.go}</button><button class="row" data-a="settings" data-s="uwagi"><div>Feedback page<small>${uwAdr()?'Connected':'Not connected'}</small></div>${IC.go}</button><button class="row" data-a="lang"><div>Wersja polska<small>The same app in Polish, with the same entries</small></div>${IC.go}</button><div class="row"><div>Contact<small>${mail?`<a href="mailto:${esc(em)}">${esc(em)}</a>`:esc(em)} · the app is provided by ${esc(INFO.wydawca)}</small></div></div></div>
+    sheet('About',`<div class="card nag" id="verc" style="margin-bottom:12px">${verCard()}</div><div class="card"><button class="row" data-a="privacy"><div>Privacy policy (in Polish)</div>${IC.go}</button><button class="row" data-a="ob" data-demo="1"><div>Welcome screen</div>${IC.go}</button><button class="row" data-a="settings" data-s="uwagi"><div>Feedback page<small>${uwAdr()?'Connected':'Not connected'}</small></div>${IC.go}</button><button class="row" data-a="lang"><div>Wersja polska</div>${IC.go}</button><div class="row"><div>Contact<small>${mail?`<a href="mailto:${esc(em)}">${esc(em)}</a>`:esc(em)} · the app is provided by ${esc(INFO.wydawca)}</small></div></div></div>
 <div class="card nag" style="margin-top:12px"><b>Health</b><p class="cap" style="padding:4px 0 0">${ZDR.join(' ')}</p></div><div class="card nag" style="margin-top:12px"><b>Data sources and licenses</b><p class="cap" style="padding:4px 0 0">Food database: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, license <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. The data is entered by users, so it may contain mistakes: compare it with the label.</p><p class="cap" style="padding:6px 0 0">Basic foods and household portions (piece, tablespoon, 250 ml cup): tables from <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener">USDA FoodData Central</a>, public domain (CC0), with names prepared for this app. These are average values, a specific product may differ.</p><button class="btn ghost wide" data-a="lic">License texts</button></div>`,'','');if(Date.now()-up.at>6e4)upCheck(true)}};
 // polityka prywatności z pliku polityka.html (ta sama strona służy jako adres dla App Store)
 async function privacyHtml(){const res=await fetch('../polityka.html',{cache:'no-cache'}).catch(()=>caches.match('../polityka.html'));if(!res||!res.ok)throw new Error('none');
@@ -812,7 +828,7 @@ function calcUpd(){calcRead();const o=calcRes(),bl=o.blocked,nie=bl==='ponizej18
   $('#obhb').hidden=!oWzr();for(const id of['obw','obh'])$('#'+id).placeholder=nbStart(id); // na szaro zwykła waga i wzrost, od nich rusza palec
   $('#obk').hidden=!!bl&&!ob.own;$('#obs').hidden=!bl||nie||!!ob.own;$('#obz').textContent=nie?'Save without a goal':'Save';if(!ob.own)$('#sk').value=bl?'':o.kcal;
   const pas=bl||ob.own||o.wl||o.k!==1?0:bandPocz(o.kcal,o.floor),bia=bl?'':` Protein ${o.p[0]}–${o.p[1]} g.`,L=nie?[bl==='ciaza'?TXT.ciaza:TXT.ponizej18]:ob.own?['Your own number.']:bl?[]:
-    [(pas&&z&&z.ile?`Not enough entries to base a goal on: ${z.ile} of 7 full days. `:'')+(o.wl?`From your diary: ${r(z.sr/10)*10} kcal a day on average.`:pas?`To start with, anywhere from ${pas[0]} to ${pas[1]} is good.`:'Based on your weight and entries.')+bia,...o.notes.map(n=>NOTE[n])];
+    [(!pas||!z||!z.ile?'':z.dosc?`You average ${r(z.sr/10)*10} kcal. That is too low for a goal, so we use the formula. `:`Not enough entries to base a goal on: ${z.ile} of 7 full days. `)+(o.wl?`From your diary: ${r(z.sr/10)*10} kcal a day on average.`:pas?`To start with, anywhere from ${pas[0]} to ${pas[1]} is good.`:'Based on your weight and entries.')+bia,...o.notes.map(n=>NOTE[n])];
   if(!nie&&(!bl||ob.own)){if(ob.goal==='red')L.push(TXT.red);L.push(TXT.dla)}$('#obt').innerHTML=L.map(x=>`<p class="cap">${x}</p>`).join('')}
 // Liczby bez klawiatury (1.21.0, przegląd pól z 21 gru): duża liczba, którą można stuknąć i wpisać, − i + (przytrzymanie przyspiesza), suwak przy liczeniu celu
 const NB={kk:{st:50,min:10,max:5000,snap:1},obh:{st:1,min:100,max:250},obw:{st:.5,min:30,max:400,dec:1,snap:1},wt:{st:.1,min:20,max:400,dec:1},sk:{st:50,min:0,max:9950,snap:1},sp:{st:5,min:0,max:995,snap:1},
@@ -849,17 +865,19 @@ const exList=()=>{const w=active()||{id:'',ex:(klPl()||{ex:[]}).ex},cz=exCz,q=nz
 const exCzH=()=>`<div class="czs" id="xcz">${CZ.map(([k,t])=>`<button data-a="exCzS" data-k="${k}" aria-pressed="${exCz===k}">${t}</button>`).join('')}</div>`;
 const exCzU=k=>{exCz=k;const s=$('#xcz'),x=s.scrollLeft;s.outerHTML=exCzH();$('#xcz').scrollLeft=k?x:0};
 const exPick=(b,d)=>`${exCzH()}<input id="xn" placeholder="Search or type your own" aria-label="Exercise name" autocomplete="off" autocorrect="off" enterkeyhint="done"><div id="xl" style="margin-top:12px">${exList()}</div><button class="btn wide" style="margin-top:12px" id="xb" hidden data-a="${d}"${exE&&active()?` data-e="${active().ex.indexOf(exE)}"`:''}>${b}</button>`;
-const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Weight today','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Today\'s weight is saved. Change it and save to correct it.':lw?'Starting from your last weight. Tap − or + and save.':'Type your weight or tap + and save.'}</p><button class="btn wide" data-a="saveW">Save weight</button></div>`;
+const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Weight today','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Today\'s is already saved.':lw?'Last weight':''}</p><button class="btn wide" data-a="saveW">Save weight</button></div>`;
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
 const A={
   skan(d){const k=d&&d.k||(parItem||swapItem?'kod':lsGet('fit.skan')||'kod');if(k==='kod')return A.scan();
-    if(k==='etykieta'){newCode='';newName='';return sheet('Scan',skanTab(k)+etyIn('Take a photo of the label')+etyGal()+`<p class="cap" style="padding-left:0">${lsGet('fit.ocr')?'Reading the photo was interrupted last time. If it happens again, type the numbers in. ':''}Calories and macros per 100 g fill in by themselves. ${etyRada} The photo never leaves your phone.<span id="prm"></span></p><button class="btn sec2 wide" data-a="newFood" data-k="1">Type it in</button>`),pobranie()}
+    if(k==='etykieta'){newCode='';newName='';return sheet('Scan',skanTab(k)+etyIn('Take a photo of the label')+etyGal()+`<p class="cap" style="padding-left:0">${lsGet('fit.ocr')?'Reading the photo was interrupted last time. If it happens again, type the numbers in. ':''}${etyRada} The photo stays on your phone.<span id="prm"></span></p><button class="btn sec2 wide" data-a="newFood" data-k="1">Type it in</button>`),pobranie()}
     A.scan()},
   parFoto(){przygotuj().catch(()=>{})}, // czytnik rusza od razu, zanim zdjęcie będzie gotowe
   kupAll(){kupAll=1;flist()},
   kupDel(){const k=kid(pick.f.name),x=S.bought[k];if(!x)return;S.bought[k]={...x,off:1};put('bought',k);A.add({m:addMeal});toast('Removed from bought: '+x.name,()=>{S.bought[k]=x;put('bought',k);if($('#fl'))flist()})},
-  dkSel(d){dkS=d.k;dkI=/^m/.test(d.k)?ileM(+d.k[1]):0;render()},
-  idz(d){cur=d.k;$('#toast').classList.remove('on');dkS=null;tab='dieta';render();scrollTo(0,0)},
+  dkSel(d){const m=/^m/.test(d.k)?+d.k[1]:-1;if(m>=0&&!(ileM(m)?'':karta(cur,m))){dkS=d.k;dkI=ileM(m);render();return A.add({m})} // bez propozycji zakładka miałaby tylko „+”, więc od razu otwiera „Dodaj”
+    dkS=d.k;dkI=/^m/.test(d.k)?ileM(+d.k[1]):0;render();const b=$('.dk [aria-pressed=true]');if(b)b.scrollIntoView({inline:'nearest',block:'nearest'})},
+  kal(){kalS()},
+  idz(d){close();cur=d.k;$('#toast').classList.remove('on');dkS=null;tab='dieta';render();scrollTo(0,0)},
   tab(d){if(tab!==d.t){trSel=null;dkS=null;$('#toast').classList.remove('on')}else if(d.t==='dieta'&&cur!==today())cur=today();tab=d.t;render();scrollTo(0,0)},
   day(d){dkS=null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()},
   close,
@@ -871,7 +889,7 @@ const A={
     drg();const q=$('#q');if(q&&q.value){q.value='';pisz(q);flist();gone();return toast('Added: '+f.name+', '+il,()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',dd.id);render();if($('#fl'))flist()}})} // z wyszukiwania: pole od razu wolne na następny produkt
     if(el.nextElementSibling)el.nextElementSibling.remove();el.outerHTML=pas('g',gf(g),'g',`data-id="${esc(it.id)}"`);el=document.querySelector(`#fl pas-n[data-id="${it.id}"]`);el.classList.add('nowe'); // z listy: w miejscu „+” staje porcja do poprawienia palcem
     toast('Added: '+f.name+', '+gf(g)+' g',()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',dd.id);render()}
-      if(el&&el.isConnected)el.outerHTML=`<button class="ib qadd" data-a="quick" data-i="${d.i}" aria-label="Add ${r(g)} g right away">${IC.plus}</button>${drgIn()}`})},
+      if(el&&el.isConnected){flPod(el,g,f.kcal*g/100);el.outerHTML=`<button class="ib qadd" data-a="quick" data-i="${d.i}" aria-label="Add ${r(g)} g right away">${IC.plus}</button>${drgIn()}`}})},
   kcDod(d,el){const f=samoK($('#q').value.trim()+' '+d.v+' kcal');if(!f)return;cand=[f];A.quick({i:0},el)}, // nieznane danie: nazwa zostaje, kalorie jednym stuknięciem
   fav(d,el){const f=pick&&pick.f;if(!f)return;gone();const on=!isFav(f.name),g=num(($('#g')||{}).value)||f.g||100,id=favId(f.name),was=S.favs[id];
     const upd=()=>{if(!el.isConnected)return;const v=isFav(f.name);el.setAttribute('aria-pressed',String(v));el.setAttribute('aria-label',v?'Remove from favorites':'Add to favorites')};
@@ -901,7 +919,7 @@ const A={
     const F={dla:'For you',bialko:'Cheapest protein',Lidl:'Lidl',Biedronka:'Biedronka',all:'All'},CAT=['meat','ryby','cold cuts','dairy','owoce','warzywa'],ci=x=>{const i=CAT.indexOf(x.cat);return i<0?9:i};
     const l=pf==='dla'?mineP(L):pf==='bialko'?L.filter(x=>x.pp).sort((a,b)=>a.pp-b.pp):L.filter(x=>pf==='all'||x.s===pf).sort((a,b)=>ci(a)-ci(b)||a.pr-b.pr);
     const src=(PROMO&&PROMO.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.store)} leaflet</a>`).join(' · ');
-    sheet('Deals',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Once you log meals or add foods to your favorites, deals on the things you eat most will show up here.':'No deals in this group right now.'}</div>`}</div><p class="cap" style="padding-left:0">Prices copied from the Lidl and Biedronka leaflets${PROMO&&PROMO.updated?', as of '+dshort(PROMO.updated):''}. Many of them need the store's app, and the offer may differ between stores. The price per 100 g of protein is approximate.${src?' Sources: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Hide deals</button>`)},
+    sheet('Deals',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Once you log meals or add foods to your favorites, deals on the things you eat most will show up here.':'No deals in this group right now.'}</div>`}</div><p class="cap" style="padding-left:0">Prices copied from flyers${PROMO&&PROMO.updated?', as of '+dshort(PROMO.updated):''}. Your store may differ.${src?' Sources: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Hide deals</button>`)},
   promoOff(){const inSet=$('#sheet .top h2')&&$('#sheet .top h2').textContent==='Diet';S.settings.promo=0;put('settings','main');close();render();if(inSet)SET.dieta();toast('Deals hidden. You can turn them on in Settings, in the Diet section.')},
   promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Deals are next to the shopping list')},
   prop:wpiszProp,pop:popraw,
@@ -965,7 +983,7 @@ const A={
       '</p><p class="cap" style="padding-left:0">If something hurts or your form breaks down, stay with the lighter weight.',
       wiecej='The goal stays the same next time'+(main?', and getting back in shape slows down: for 4 workouts reps go up, not kilograms. Goal missed twice in a row: a lighter week, then back to the weight you had before it.':'. Goal missed twice in a row: the goal is your last result, without taking weight off.')+
       '</p><p class="cap" style="padding-left:0">The schedule is recalculated after every workout, so it always starts from your last result.'+(p.hold?'':' If you don\'t want more kilograms, turn on “Hold weight” during a workout, in the ⋯ menu of the exercise.');
-    sheet(e.name,`<p class="cap" style="padding-left:0">${esc(e.day)}, ${goalTxt(e.sets,e.lo+'-'+e.hi)}. Last time ${dshort(p.L.date)}: ${tg(e.name,p.L.w,p.L.r)}.${p.rec?' Record: est. max '+r(p.rec)+'\u00a0kg'+(p.o?' with body weight ('+d1(p.o)+'\u00a0kg)':'')+'.':''}${bwx&&!p.o?' Save your body weight in Diet and I\'ll also calculate your way back to weighted reps.':''}</p><div class="card">${p.out.map(row).join('')}</div><p class="cap" style="padding-left:0">The goal applies to all working sets. ${rule}</p><details class="chg"><summary>If you miss the goal</summary><p class="cap" style="padding-left:0">${wiecej}</p></details>${MAIN.test(e.name)?(p.rf?`<p class="cap" style="padding-left:0">The record counts from ${p.rf===today()?'today':dshort(p.rf)+(p.rf.slice(0,4)!==today().slice(0,4)?' '+p.rf.slice(0,4):'')}, without older results.</p><button class="btn ghost wide" data-a="recFrom" data-n="${esc(e.name)}" data-on="0">Go back to the old record</button>`:p.rec?`<div class="rfx"><label for="rfd">Count the record from</label><select id="rfd">${rfOpts(e.name)}</select></div><button class="btn ghost wide" data-a="recFrom" data-n="${esc(e.name)}" data-on="1">Count the record from the selected day</button><p class="cap" style="padding-left:0">After changing your technique or after an injury, pick the first workout done the new way. Older results won't pull your goals towards the old weights.</p>`:''):''}`)},
+    sheet(e.name,`<p class="cap" style="padding-left:0">${esc(e.day)}, ${goalTxt(e.sets,e.lo+'-'+e.hi)}. Last time ${dshort(p.L.date)}: ${tg(e.name,p.L.w,p.L.r)}.${p.rec?' Record: est. max '+r(p.rec)+'\u00a0kg'+(p.o?' with body weight ('+d1(p.o)+'\u00a0kg)':'')+'.':''}${bwx&&!p.o?' Save your body weight in Diet and I\'ll also calculate your way back to weighted reps.':''}</p><div class="card">${p.out.map(row).join('')}</div><p class="cap" style="padding-left:0">The goal applies to all working sets. ${rule}</p><details class="chg"><summary>If you miss the goal</summary><p class="cap" style="padding-left:0">${wiecej}</p></details>${MAIN.test(e.name)?(p.rf?`<p class="cap" style="padding-left:0">The record counts from ${p.rf===today()?'today':dshort(p.rf)+(p.rf.slice(0,4)!==today().slice(0,4)?' '+p.rf.slice(0,4):'')}, without older results.</p><button class="btn ghost wide" data-a="recFrom" data-n="${esc(e.name)}" data-on="0">Go back to the old record</button>`:p.rec?`<div class="rfx"><label for="rfd">Count the record from</label><select id="rfd">${rfOpts(e.name)}</select></div><button class="btn ghost wide" data-a="recFrom" data-n="${esc(e.name)}" data-on="1">Count the record from the selected day</button><p class="cap" style="padding-left:0">After an injury or a change of technique. Older results then stop counting towards goals.</p>`:''):''}`)},
   recFrom(d){const k=nz(d.n),rf={...(S.settings.rf||{})},v=($('#rfd')||{}).value||'';if(d.on==='1')rf[k]=/^\d{4}-\d\d-\d\d$/.test(v)&&v<=today()?v:today();else delete rf[k];S.settings.rf=rf;put('settings','main');render();A.prog({n:d.n});
     toast(d.on==='1'?'The record counts from '+(rf[k]===today()?'today':dshort(rf[k])):'The old record is back')},
   progAll(){sheet('Progress',TR.progresAll())},
@@ -977,7 +995,7 @@ const A={
     trSel=nowe[0]||(Object.values(S.routines).find(q=>same(q.name,p.days[0].name))||{}).id;klI=null;close();render();
     toast(nowe.length?'Added: '+pl(nowe.length,'workout','workouts','workouts'):'This plan is already on your list',nowe.length?()=>{for(const id of nowe)delete S.routines[id];persist();trSel=null;render()}:undefined)},
   hsNew(){tab='trening';render();
-    sheet('History from another app',`<p class="cap" style="padding-left:0">Workouts from Hevy, Strong or FitNotes go into History, and your targets are worked out from them right away.</p><label class="btn wide" for="hsf" style="margin:12px 0 0;font-size:17px;cursor:pointer">Choose a CSV file</label><input id="hsf" type="file" hidden><p class="cap" id="hsm" role="status" style="padding-left:0"></p><h3 class="fh">Where to get the file</h3><div class="card">${[['Hevy','Profile → Settings → Export & Import Data → Export Workouts'],['Strong','Settings → Export Strong Data (Android: Export Data)'],['FitNotes','Settings → Spreadsheet Export → Workout Export (Android)']].map(([a,b])=>`<div class="row"><div>${a}<small>${b}</small></div></div>`).join('')}</div><p class="cap" style="padding-left:0">Save the file in Files, come back here and choose it.</p>`)},
+    sheet('History from another app',`<p class="cap" style="padding-left:0">Hevy, Strong or FitNotes. Goals are worked out from it right away.</p><label class="btn wide" for="hsf" style="margin:12px 0 0;font-size:17px;cursor:pointer">Choose a CSV file</label><input id="hsf" type="file" hidden><p class="cap" id="hsm" role="status" style="padding-left:0"></p><h3 class="fh">Where to get the file</h3><div class="card">${[['Hevy','Profile → Settings → Export & Import Data → Export Workouts'],['Strong','Settings → Export Strong Data (Android: Export Data)'],['FitNotes','Settings → Spreadsheet Export → Workout Export (Android)']].map(([a,b])=>`<div class="row"><div>${a}<small>${b}</small></div></div>`).join('')}</div><p class="cap" style="padding-left:0">Save the file in Files, come back here and choose it.</p>`)},
   hsOpen(d){const i=+d.i;hs.open=hs.open===i?null:i;hsZ();hsKeep();gone()},
   hsAlt(d){const e=hsE(d.i);e.n=d.n;e.sure=true;hs.open=null;hsZ();hsKeep();gone()},
   hsLb(d){hs.lb=d.v==='1';hsZ();hsKeep()},
@@ -1011,6 +1029,7 @@ const A={
      w zrobionej serii i ptaszek na potwierdzenie (selS.v). Ponowny ptaszek po dłuższej chwili to już nowa seria: ponad 20 s bez zmian w liczbach albo ponad minutę ze zmianą. */
   tick(d,el){const w=active(),e=w.ex[+d.e],s=e.sets[+d.s],ok=()=>toast(restEnd>Date.now()?'Corrected, your rest keeps counting':'Corrected');
     if(s.done&&selS&&selS.x===e&&selS.s===+d.s&&selS.v&&selS.v!==wyn(s)&&num(s.r)&&!noKg(e.name,s.w)&&!badNum(s.w,LIM.kg)&&!badNum(s.r,LIM.r)){gone();selS=nextS(w,+d.e);const a=document.activeElement;if(a&&a.blur)a.blur();render();nxShow();return ok()}
+    if(!s.done)prBierz(w,+d.e);
     if(!s.done&&noKg(e.name,s.w)){askS(d,'w');return toast((coarse()?'Slide the kg field to set the weight':'Enter the weight')+(isBar(e.name)?'':' (0 if no weight)'))} // inaczej następny cel wyszedłby „masa ciała”
     if(!s.done&&!num(s.r)){askS(d,'r');return toast(jp(e.name)==='s'?'Set the seconds':coarse()?'Slide the reps field to set the reps':'Enter the reps')}
     if(!s.done&&(badNum(s.w,LIM.kg)||badNum(s.r,LIM.r))){moveS(+d.e,+d.s);setBad(+d.e,+d.s);return}
@@ -1019,13 +1038,14 @@ const A={
     const po=!s.done&&!!odz&&odz.s===s&&Date.now()-odz.at<(odz.v===wyn(s)?2e4:6e4);if(s.done)odz={s,t:s.t,v:wyn(s),at:Date.now()};
     s.done=!s.done;gone();if(s.done)s.t=po&&odz.t||Date.now();else delete s.t;selS=s.done?nextS(w,+d.e):{x:e,s:+d.s};
     if(s.done&&selS&&selS.x===e&&nil(e.sets[selS.s].r))e.sets[selS.s].r=s.r; // następna seria bez powtórzeń zaczyna od zrobionych przed chwilą
+    if(s.done&&e.tw==null&&!lastSets(e.name,w.id)){const i=+d.s,z=[range(exReps(e)).lo,(e.sets[i-1]||{}).r].map(String);for(const x of e.sets.slice(i+1))if(!x.done&&z.includes(String(x.r)))x.r=s.r} // pierwszy raz: dół zakresu z planu to tylko domysł, więc kolejne serie przejmują zrobione powtórzenia. Z celem zmiana dotyczy jednej serii (decyzja z 1.22.2)
     put('workouts',w.id);
     if(s.done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}if(!po){restLen=restFor(e.name)*1000;restEnd=Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen)}wake(true);if(pr)toast('New record: '+e.name);else if(po)ok()}
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();
     const f=!curS(w)&&$('.fin');if(f&&!coarse())f.scrollIntoView({behavior:calm(),block:'center'});else nxShow()},
   tickOk(d){const w=active(),e=w&&w.ex[+d.e],s=e&&e.sets[+d.s];close();if(!s||s.done)return;e.okw=num(s.w);d.all?A.tickAll(d):A.tick(d)},
   tickNo(d){close();askS(d,'w')},
-  tickAll(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;whDrop(); // reszta serii naraz, gdy ktoś wpisuje dopiero po ćwiczeniu; poprawki zostają pod palcem jak zawsze
+  tickAll(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;whDrop();prBierz(w,+d.e); // reszta serii naraz, gdy ktoś wpisuje dopiero po ćwiczeniu; poprawki zostają pod palcem jak zawsze
     const L=e.sets.filter(s=>!s.done),at=s=>({e:d.e,s:String(e.sets.indexOf(s))}),v=s=>e1(num(s.w),num(s.r));if(!L.length)return;
     const miss=L.find(s=>noKg(e.name,s.w)||!num(s.r)||badNum(s.w,LIM.kg)||badNum(s.r,LIM.r));if(miss)return A.tick(at(miss)); // brakuje liczby albo jest niemożliwa: ten sam komunikat co przy jednej serii
     const h=L.reduce((a,s)=>num(s.w)>num(a.w)?s:a),mx=num(h.w)<=e.okw?0:oddW(e.name,num(h.w),e.tw);if(mx)return askW(e,{...at(h),all:1},num(h.w),mx); // jedno pytanie o najcięższą
@@ -1040,7 +1060,7 @@ const A={
   exCzS(d){$('#xn').value='';$('#xb').hidden=true;exCzU(d.k);$('#xl').innerHTML=exList()}, // albo partia, albo szukanie: tekst zawsze szuka w całej liście
   exAdd(){exE=null;exCz='';sheet('Add exercise',exPick('Add','exSave'))},
   exQuick(d){$('#xn').value=d.n;d.e!=null?A.exSwapSave(d):A.exSave()},
-  exNote(d){const w=active(),e=w.ex[+d.e];sheet('Note: '+e.name,`<p class="cap" style="padding-left:0">It will show up with this exercise in every workout, e.g. seat setting, grip or a technique cue.</p><textarea id="exn" aria-label="Note" rows="3" maxlength="200" placeholder="e.g. seat 4, wide grip">${esc(exNote(e.name))}</textarea><button class="btn wide" style="margin-top:12px" data-a="exNoteSave" data-e="${d.e}">Save</button>`)},
+  exNote(d){const w=active(),e=w.ex[+d.e];sheet('Note: '+e.name,`<textarea id="exn" aria-label="Note" rows="3" maxlength="200" placeholder="e.g. seat 4, wide grip">${esc(exNote(e.name))}</textarea><button class="btn wide" style="margin-top:12px" data-a="exNoteSave" data-e="${d.e}">Save</button>`)},
   exNoteSave(d){const w=active(),e=w.ex[+d.e],v=$('#exn').value.trim().slice(0,200),m={...(S.settings.exn||{})};if(v)m[nz(e.name)]=v;else delete m[nz(e.name)];S.settings.exn=m;put('settings','main');close();render();toast(v?'Note saved':'Note deleted')},
   exSwap(d){const w=active(),e=w.ex[+d.e],dn=e.sets.filter(s=>s.done).length;exE=e;exCz='';
     sheet('Swap: '+e.name,`${dn?`<p class="cap" style="padding-left:0">Finished sets (${dn}) stay with this exercise.</p>`:''}${exPick('Swap','exSwapSave')}`)},
@@ -1072,11 +1092,11 @@ const A={
     put('workouts',w.id);const{rx,stp,nau}=S.settings;wNau={id:w.id,L:ucz(w)};const L=wNau.L.length;if(L)put('settings','main');
     wUndoFn=()=>{if(L){Object.assign(S.settings,{rx,stp,nau});put('settings','main')}S.workouts[full.id]=full;put('workouts',full.id);close();render()};if(p)return A.zPlanu();render();scrollTo(0,0);wsum(w,wUndoFn)},
   wUndo(){const f=wUndoFn;wUndoFn=null;if(f)f()},
-  histAll(d){const p=!!d&&d.v==='p';sheet('Workout history',`<div class="chips" style="margin:0 0 14px"><button data-a="histAll" data-v="l" aria-pressed="${!p}">List</button><button data-a="histAll" data-v="p" aria-pressed="${p}">Covers</button></div>${p?`<p class="cap" style="padding:0 0 12px">Szlif turns every workout into an album: a cover and a track made from your sets, as a keepsake. Tap one to listen.</p>${PLY.shelf()}`:TR.historiaAll()}`)},
+  histAll(d){const p=!!d&&d.v==='p';sheet('Workout history',`<div class="chips" style="margin:0 0 14px"><button data-a="histAll" data-v="l" aria-pressed="${!p}">List</button><button data-a="histAll" data-v="p" aria-pressed="${p}">Covers</button></div>${p?`<p class="cap" style="padding:0 0 12px">Every workout is a cover and a track made from your sets. Tap to listen.</p>${PLY.shelf()}`:TR.historiaAll()}`)},
   grajP(d){PLY.play(d.id,toast);gone()},
   showW(d){const w=S.workouts[d.id];if(!w)return;if(w.kind)return sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.min}\u00a0min${w.m?' · '+cdist(w):''}</p><div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="delW" data-id="${esc(w.id)}">Delete</button></div>`);const al=PLY.albumOf(w.id);sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.imp===true||w.imp===1?'copied from notes':[w.end-w.start>6e4&&r((w.end-w.start)/60000)+' min',w.imp&&esc(zA(w.imp)),zPlN(w)&&pl(zPlN(w),'set','sets','sets')+' from the plan'].filter(Boolean).join(' · ')}</p>${al?PLY.tracks(al,1):`<div class="card">${w.ex.map(e=>`<div class="row"><div>${esc(e.name)}<small>${e.sets.map(s=>tg(e.name,num(s.w),esc(s.r))).join(' · ')}</small></div></div>`).join('')}</div>`}<div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="editW" data-id="${esc(w.id)}">Edit sets</button><button class="btn sec2" data-a="delW" data-id="${esc(w.id)}">Delete workout</button></div>${al?`<h3 class="fh" style="margin-top:24px">The album of this workout</h3>${PLY.big(al)}`:''}`)},
   editW(d){const w=S.workouts[d.id];if(!w)return;
-    sheet('Edit: '+w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)}. Slide your finger sideways on a number, or tap and type. Zero reps deletes the set. Goals for the next workouts will be recalculated from the corrected results.</p>`+
+    sheet('Edit: '+w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)}. Zero reps removes the set.</p>`+
       w.ex.map((e,ei)=>`<div class="ex ewx"><h3><span>${esc(e.name)}</span></h3><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>${jp(e.name)}</span><span></span></div>${e.sets.map((s,si)=>`<div class="set"><span>${si+1}</span><input inputmode="decimal" aria-label="${esc(e.name)}, set ${si+1}: weight" value="${esc(String(s.w).replace(',','.'))}" data-ew="${ei}:${si}:w"><input inputmode="numeric" aria-label="${esc(e.name)}, set ${si+1}: reps" value="${esc(s.r)}" data-ew="${ei}:${si}:r"><span></span>${['w','r'].map(f=>pasN('ew',`data-f="${ei}:${si}:${f}" data-l="Set ${si+1}, ${esc(short(e.name))}" data-st="${f==='w'?stepFor(e.name):1}"`)).join('')}</div>`).join('')}</div>`).join('')+
       `<div class="sbar"><button class="btn wide" data-a="saveEW" data-id="${esc(w.id)}">Save changes</button></div>`)},
   saveEW(d){const w=S.workouts[d.id];if(!w)return;
@@ -1089,7 +1109,7 @@ const A={
   cardio(d){const last=cardios().sort((a,b)=>b.start-a.start);ctype=d&&d.n||last[0]&&last[0].name||'Swimming';if(!CARDIO.includes(ctype))ctype='Swimming';cday=0;
     sheet('Swimming and cardio',`<div class="chips" style="margin-top:0">${CARDIO.map(t=>`<button data-a="ctype" data-n="${t}" aria-pressed="${t===ctype}">${t}</button>`).join('')}</div><div id="cbd">${cBody()}</div>
       <label>When</label><div class="chips"><button data-a="cday" data-v="0" aria-pressed="true">Today</button><button data-a="cday" data-v="-1" aria-pressed="false">Yesterday</button></div>
-      <button class="btn wide" style="margin-top:14px" data-a="cardioSave">Save</button><p class="cap" style="padding-left:0">Swimming and other cardio show up in the Calendar, separately from planned workouts.</p>`)},
+      <button class="btn wide" style="margin-top:14px" data-a="cardioSave">Save</button>`)},
   ctype(d){ctype=d.n;document.querySelectorAll('[data-a=ctype]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===ctype)));$('#cbd').innerHTML=cBody()},
   cdSet(d){const i=$('#cdist');i.value=num(i.value)===+d.v?'':nbFmt('cdist',+d.v);nbSync(i)}, // drugie stuknięcie w to samo czyści
   cday(d){cday=+d.v;document.querySelectorAll('[data-a=cday]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===cday)))},
@@ -1101,18 +1121,18 @@ const A={
   restAdd(){if(restEnd<Date.now()){restEnd=Date.now();restLen=0}restEnd+=30000;restLen+=30000;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);tick()},
   restSkip(){restEnd=0;lsSet('fit.rest',0);tick()},
   // postęp i ustawienia
-  wagaA(e){const w=day(today()).weight;sheet('Weight',(wagi().length>1?`<div class="card" style="margin-bottom:14px">${wykW()}</div>`:'')+wBox(w,lastW()));if(e&&e.v)$('#wt').value=d1(+e.v)},
+  wagaA(e){const w=day(today()).weight;sheet('Weight',(wagi().length>1?`<div class="card wykW" style="margin-bottom:14px">${wykW()}</div>`:'')+wBox(w,lastW()));if(e&&e.v)$('#wt').value=d1(+e.v)},
   saveW(d){const v=d&&d.ok?+d.ok:num($('#wt').value);if(v<20||v>400)return toast('Enter your weight in kilograms');const lw=oddBw(v);if(lw&&!(d&&d.ok))return askBw(v,lw);close();saveWt(v)},
   uwZap(){const v=$('#uwadr').value.trim().split(/[?#]/)[0];if(v&&!uwOk(v))return toast('Paste the full address, starting with https://claude.ai/');lsSet('fit.uwagi',v);toast(v?'Address saved':'Address removed');A.settings()},
   nowe(d){for(const x of nowsze(nwOd))if(nwMa(x)&&!nwS.includes(x))nwS.push(x);nwOk();render();
-    sheet('What\'s new',nwSek('New',nwS.length<7?nwS:[])+GRUPY.map(([g,t])=>nwSek(t,nwGr(g),g)).join('')+'<p class="cap" style="padding-left:0">This list is always in Settings.</p>','',d&&d.u?'':null,'nws')},
+    sheet('What\'s new',nwSek('New',nwS.length<10?nwS:[])+GRUPY.map(([g,t])=>nwSek(t,nwGr(g),g)).join(''),'',d&&d.u?'':null,'nws')},
   nwSt(d,el){const L=nwGr(d.g);nwR.add(d.g);el.outerHTML=L.slice(3).map(nwRow).join('');gone()},
   nwGo(d){const K=nwKol();nwI=d.k?K.findIndex(x=>x.k===d.k):nwI+1;const x=K[nwI];close();$('#toast').classList.remove('on');if(!x)return A.nwEnd();const s=NWG[x.k](x),el=$(s);upBar();if(!el)return toast(x.b||x.w);tu(el);if(x.k==='mail')pokazPrzes(el)},
   nwEnd(){nwI=-1;upBar()},
   settings(d){const sec=d&&d.s;if(sec&&SET[sec])return SET[sec]();const g=S.settings;
     sheet('Settings',`<div class="card">${[['dieta','Diet',dietTxt(g)],
-      ['dane','Data',(store.ok?'Saving works':'Saving doesn\'t work')+' · backup '+(S.backupAt?ago(S.backupAt):'not made yet')],
-      ['info','About',`Version ${VER}${up.v?', newer one ready':up.at&&!up.dl?', up to date':''} · privacy · contact · licenses`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="nowe" data-u="1"><div>What's new<small>What has been added and where it is</small></div>${IC.go}</button>${uwRow()}</div>`)},
+      ['dane','Data',(store.ok?'':'Saving is not working · ')+'Backup '+(S.backupAt?ago(S.backupAt):'not made yet')],
+      ['info','About',`Version ${VER}${up.v?', newer one ready':up.at&&!up.dl?', up to date':''} · privacy`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="nowe" data-u="1"><div>What's new<i class="krw"${nwIl()?'':' hidden'}></i>${nwIl()?`<small>${pl(nwIl(),'new thing','new things','new things')}</small>`:''}</div>${IC.go}</button>${uwRow()}</div>`)},
   ob(d){const demo=!!(d&&d.demo),z=demo?' data-demo="1"':''; // demo: podgląd z „O aplikacji”, niczego nie zapisuje. Bez pytań: cel jest pod „Policz cel kalorii”, plany w Treningu
     sheet('',`<div class="wel zpw"><div>${demo?'<p class="obs">Preview, nothing will be saved</p>':''}<h1>Training and macros. That's it.</h1><p>No account. Your entries stay on your phone.</p></div><button class="btn wide" data-a="obGo" data-t="dieta"${z}>Log a meal</button><button class="btn wide" data-a="obGo" data-t="trening"${z}>Start training</button>${demo?'':'<button class="btn ghost wide" data-a="lang">Wersja polska</button>'}<p class="wz">${ZDRK}</p></div>`,'',undefined,'full')},
   obGo(d){close();if(d.demo)return toast('That was a preview. Your data hasn\'t changed.');lsSet('fit.zdr',String(Date.now()));if(d.t==='trening'){tab='trening';render()}else nwDod()},
@@ -1148,7 +1168,7 @@ const A={
     put1(JSON.parse(JSON.stringify(x.o)));toast('Restored entries from '+prvAt(x),()=>put1(was))},
   upNow(){upGo()},
   upCheckNow(){upCheck(true)},
-  wipeAsk(){sheet('Delete all data?',`<p class="cap" style="padding-left:0">Your whole diary, workouts, plans and settings will be deleted from this device${NATIVE?', including the daily copies in the Copies folder':''}. This can't be undone.</p><p class="cap" style="padding-left:0">Backup: ${S.backupAt?ago(S.backupAt):'not made yet'}. To keep your entries, make a backup first.</p><div class="btns"><button class="btn sec2" data-a="backup">Back up</button><button class="btn" data-a="wipe">Delete everything</button></div>`)},
+  wipeAsk(){sheet('Delete all data?',`<p class="cap" style="padding-left:0">Your whole diary, workouts, plans and settings will be deleted from this device${NATIVE?', including the daily copies in the Copies folder':''}. This can't be undone.</p><p class="cap" style="padding-left:0">Backup: ${S.backupAt?ago(S.backupAt):'not made yet'}.</p><div class="btns"><button class="btn sec2" data-a="backup">Back up</button><button class="btn" data-a="wipe">Delete everything</button></div>`)},
   async wipe(){ // wszystko z tego urządzenia: stan (localStorage fit.v1 i IndexedDB), klucz API, przerwa, zapamiętane promocje, potwierdzenie zastrzeżenia
     restEnd=0;restLen=0;try{wake(false)}catch(e){}
     await wipeAll(); // localStorage fit.*, IndexedDB, a w aplikacji natywnej pliki stanu i kopie dzienne
@@ -1179,8 +1199,8 @@ const A={
   propNie(){close();S.settings.propNie=1;put('settings','main');render()},
   celP(){const c=celStan();if(c.z)celPS(c)},
   poczOk(d){close();const c=celStan(),pr=S.settings.prof;if(!pr)return;if(+d.v&&c.np)celNp(c.np,c.k);else{delete pr.pocz;put('settings','main');render()}},
-  revOk(){const v=revNow();if(!v||v.kind!=='propozycja')return render();celNp(v.np,v.k)},
-  revWait(){const pr=S.settings.prof;if(!pr)return;pr.next=shift(today(),28);put('settings','main');render()},
+  revOk(){close();const v=revNow();if(!v||v.kind!=='propozycja')return render();celNp(v.np,v.k)},
+  revWait(){close();const pr=S.settings.prof;if(!pr)return;pr.next=shift(today(),28);put('settings','main');render()},
   saveS(){const o={},el=id=>$('#'+id);let k=0;
     if(goalBad())return;
     if(el('sk')){k=num(el('sk').value);if(k>0&&k<800)return toast(TXT.k800);
@@ -1217,7 +1237,8 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
    W bieżącej serii na kilogramach i powtórzeniach leży przezroczysty chwyt (.wh) z sąsiednimi wartościami. Palec w górę dokłada, w dół odejmuje po kroku
    ćwiczenia. Okienko z kręcącymi się liczbami stoi przez cały gest w jednym miejscu: nad wierszem, po stronie drugiej liczby, więc palec go nie zasłania
    (w 1.22.3 jechało za palcem i przeskakiwało, gdy brakowało miejsca). W trakcie gestu nic na stronie się nie przesuwa: rozgrzewka zmienia tekst i trening się
-   zapisuje dopiero po oderwaniu palca, a otwarta klawiatura chowa się na końcu. Krótkie stuknięcie bez ruchu otwiera klawiaturę, przytrzymanie pokazuje okienko.
+   zapisuje dopiero po oderwaniu palca, a otwarta klawiatura chowa się na końcu. Stuknięcie w dużą liczbę otwiera klawiaturę, w sąsiednią nad nią albo pod nią
+   (górne i dolne 28 px) wybiera ją od razu, a przytrzymanie pokazuje okienko.
    Drgnięcie przy każdym kroku: Android ma navigator.vibrate. Safari go nie ma, ale iPhone drga, gdy palec przeciąga systemowy przełącznik (input switch)
    przez środek, więc w chwycie leży niewidoczny przełącznik i przy kroku przeskakuje na drugą stronę palca. WebKit śledzi go dopiero po ok. 0,2 s dotyku. */
 const SW='switch'in HTMLInputElement.prototype;
@@ -1225,11 +1246,12 @@ let wd=null;
 const whSw=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'',whIn=(e,s)=>['w','r'].map(f=>{const n=whNb(e,f,s[f]);return`<div class="wh" data-w="${f}" aria-hidden="true"><i>${n[0]}</i><i>${n[1]}</i><em>${f==='r'?jp(e.name):BWX.test(e.name)?'+kg':'kg'}</em>${whSw()}</div>`}).join('');
 const whVal=(o,n)=>whAt(o.b,o.st,n),whSet=o=>{setVal(o.w,o.ei,o.si,o.f,qVal(o.e,o.f,whVal(o,o.n)));whTick(o)};
 const whPx=(run,dy)=>{const a=Math.abs(run);return run*dy<0||a<48?24:a<168?15:9}; // droga palca na krok (px): dwa pierwsze kroki spokojnie, im dalej w jedną stronę, tym gęściej, a cofnięcie znów spokojnie
+const whOb=(g,y)=>{const q=g.getBoundingClientRect(),k=y<q.top+28?0:y>q.bottom-28?1:-1;return k<0||!g.children[k].textContent?0:k?1:-1}; // -1, 1: stuknięta sąsiednia liczba, 0: duża albo sąsiedniej nie ma
 const whT=(o,e)=>Array.from(e.changedTouches).find(t=>t.identifier===o.id);
 document.addEventListener('touchstart',e=>{if(wd&&!Array.from(e.touches).some(t=>t.identifier===wd.id))whDrop();
   const t0=!wd&&e.target.closest?e.target:null,g=t0&&(t0.closest('.wh')||t0.matches('.set.nx.pis>input[data-f]')&&t0.parentNode.querySelector(`.wh[data-w=${t0.dataset.f}]`)),row=g&&g.closest('.set'),w=row&&active();if(!w)return; // przy klawiaturze koło przepuszcza palec do pola (strzałki ∧∨), więc ruch zaczyna się wtedy na samym polu
   const ei=+row.dataset.e,si=+row.dataset.s,x=w.ex[ei],s=x&&x.sets[si];if(!s)return;const f=g.dataset.w,{st,none,b}=whR(x,f,s[f]),t=e.changedTouches[0],k=1e-9;
-  const o=wd={g,row,w,e:x,ei,si,f,b,st,none,id:t.identifier,y:t.clientY,t0:performance.now(),pos:0,run:0,n:0,on:0,
+  const o=wd={g,row,w,e:x,ei,si,f,b,st,none,id:t.identifier,y:t.clientY,t0:performance.now(),pos:0,run:0,n:0,on:0,ob:t0.closest('.wh')?whOb(g,t.clientY):0,
     lo:Math.ceil((f==='r'?1:0)/st-k)-Math.ceil(b/st-k),hi:Math.floor(WHMX[f]/st+k)-Math.floor(b/st+k)};o.ht=setTimeout(()=>{if(wd===o&&!o.on)whOpen(o)},260)},{passive:true});
 document.addEventListener('touchmove',e=>{const o=wd,t=o&&whT(o,e);if(!t)return;let dy=o.y-t.clientY;
   if(!o.on){if(Math.abs(dy)<6)return;dy-=Math.sign(dy)*5;whOpen(o)} // do 6 px to jeszcze stuknięcie
@@ -1246,10 +1268,12 @@ function whClose(o){ // koniec gestu: zapis, rozgrzewka do nowego ciężaru, kla
   clearTimeout(o.ht);clearTimeout(o.tt);wd=null;if(!o.on)return;const a=document.activeElement;
   o.in.classList.remove('dw');o.g.style.cssText='';put('workouts',o.w.id);if(a&&a.matches('.set input'))a.blur();if(o.f==='w')wuSet(o.e,o.ei);if(o.run&&!lsGet('fit.kolo')){lsSet('fit.kolo','1');const h=$('#whh');if(h)h.remove()}}
 function whDrop(){const o=wd;if(!o)return;whClose(o);if(o.dr)o.dr.remove()} // ekran rysuje się od nowa pod palcem albo koniec dotyku nie dotarł
-const whEnd=e=>{const o=wd;if(!o||!whT(o,e))return;whClose(o);
+const whEnd=e=>{const o=wd;if(!o||!whT(o,e))return;const ob=!o.on&&e.type==='touchend'&&o.row.isConnected&&o.ob;
+  if(ob){whOpen(o);o.dr.getBoundingClientRect();o.run=ob;if(!o.none){o.n=ob;whSet(o)}} // okienko obraca się o jeden krok i gaśnie, jak po ruchu palca; kliknięcie idzie dalej do przełącznika, żeby iPhone drgnął
+  whClose(o);
   if(o.on){o.pos=o.n;o.dr.classList.add('off');whDraw(o);o.g.style.cssText='';setTimeout(()=>o.dr.remove(),320);if(!o.run&&e.cancelable)e.preventDefault()}
   else if(e.type==='touchend'&&o.row.isConnected){e.preventDefault();const i=o.row.querySelector(`input[data-f="${o.f}"]`);if(coarse()&&o.row.matches('.set.nx'))o.row.classList.add('pis');i.focus();i.select()} // z touchend iPhone też otwiera klawiaturę. Wiersz wraca na listę przed focus(), bo iPhone właśnie wtedy liczy, dokąd dosunąć stronę, i dosuwałby do miejsca na dole, którego już nie ma
-  if(SW)setTimeout(()=>{const s=o.g.isConnected&&o.g.querySelector('input');if(s)s.outerHTML=whSw()})}; // świeży przełącznik na następny ruch
+  if(SW)setTimeout(()=>{const s=o.g.isConnected&&!(ob&&wd&&wd.g===o.g)&&o.g.querySelector('input');if(s)s.outerHTML=whSw()},ob?400:0)}; // świeży przełącznik na następny ruch
 document.addEventListener('touchend',whEnd,{passive:false});document.addEventListener('touchcancel',whEnd);
 function whTick(o){ // jedno drgnięcie
   if(!SW){try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}return}
@@ -1271,7 +1295,7 @@ document.addEventListener('input',e=>{
   else if(NB[t.id])nbSync(t,t);
   else if(t.id==='xn'){if(exCz&&t.value.trim())exCzU('');$('#xl').innerHTML=exList();$('#xb').hidden=!t.value.trim()}
   else if(t.dataset.ai!=null){const x=aiRes&&aiRes.items[+t.dataset.ai];if(x){x.g=num(t.value);const el=$('#air'+t.dataset.ai);if(el)el.textContent=avTxt(av(x));aiTot()}}
-  else if(t.dataset.f){const w=active();if(w){setVal(w,+t.dataset.e,+t.dataset.s,t.dataset.f,t.value.replace(',','.'),t);persist()}}
+  else if(t.dataset.f){const w=active(),f=t.dataset.f,v=t.value.replace(',','.'),s=w&&((w.ex[+t.dataset.e]||{}).sets||[])[+t.dataset.s];if(s&&!(s.done&&badNum(v,f==='w'?LIM.kg:LIM.r))){setVal(w,+t.dataset.e,+t.dataset.s,f,v,t);persist()}} // zrobiona seria jest już zapisem: zła liczba nie wchodzi do niego nawet na czas pisania
 });
 document.addEventListener('change',e=>{
   const t=e.target;
@@ -1289,8 +1313,8 @@ document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset
 const inSh=el=>!!el.closest('#sheet'),wDif=v=>{const x=r1(v-lastW());return x?(x>0?'+':'−')+d1(Math.abs(x))+' kg':'no change'};
 kesInit();
 pasInit({
-  g:{u:'g',min:1,max:2000,st:gsl,val:el=>(itm(el.dataset.id)||{}).g,name:el=>short(itm(el.dataset.id).name),side:(el,v)=>{const i=itm(el.dataset.id);return r((i.kcal||0)*v/i.g)+' kcal'},live(el,v){const i=itm(el.dataset.id),b=el.parentNode.querySelector('.kc');if(b&&i)b.textContent=r((i.kcal||0)*v/i.g)},
-    save(el,v){pasZn();const i=itm(el.dataset.id),u=setG(i,v),s=inSh(el);toast(short(i.name)+': '+gf(v)+' g',()=>{u();if(s&&el.isConnected){el.querySelector('b').textContent=gf(i.g);const b=el.parentNode.querySelector('.kc');if(b)b.textContent=r(i.kcal)}})},
+  g:{u:'g',min:1,max:2000,st:gsl,val:el=>(itm(el.dataset.id)||{}).g,name:el=>short(itm(el.dataset.id).name),side:(el,v)=>{const i=itm(el.dataset.id);return r((i.kcal||0)*v/i.g)+' kcal'},live(el,v){const i=itm(el.dataset.id),b=el.parentNode.querySelector('.kc');if(b&&i)b.textContent=r((i.kcal||0)*v/i.g);if(i)flPod(el,v,(i.kcal||0)*v/i.g)},
+    save(el,v){pasZn();const i=itm(el.dataset.id),u=setG(i,v),s=inSh(el);toast(short(i.name)+': '+gf(v)+' g',()=>{u();if(s&&el.isConnected){el.querySelector('b').textContent=gf(i.g);const b=el.parentNode.querySelector('.kc');if(b)b.textContent=r(i.kcal);flPod(el,i.g,i.kcal)}})},
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id});const g=$('#g');if(g)pisz(g,1);gone(x,y)}}, // od razu klawiatura; ten dotyk nie przechodzi przez click, stąd gone
   kk:{u:'kcal',min:10,max:5000,st:()=>50,val:el=>r((itm(el.dataset.id)||{}).kcal),name:el=>short(itm(el.dataset.id).name),side:()=>'',save(el,v){const i=itm(el.dataset.id),u=setK(i,v),s=inSh(el);toast(short(i.name)+': '+r(v)+' kcal',()=>{u();if(s&&el.isConnected)el.querySelector('b').textContent=r(i.kcal)})},
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id});const g=$('#kk');if(g)pisz(g,1);gone(x,y)}},
@@ -1331,7 +1355,7 @@ przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   r:{html:'<b>×2</b>Double',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}
 });
 tekst();await storeReady;booted=1;closeStale();tab=active()||trainOnly()?'trening':'dieta';render();loadPromo();if(!podStart()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
-if(prevV!==VER){lsSet('fit.ver',VER);if(S.savedAt&&!$('#toast').classList.contains('on'))toast('You now have Szlif '+VER+'. Your entries are in place.')}
+if(prevV!==VER){lsSet('fit.ver',VER);if(S.savedAt&&!$('#toast').classList.contains('on'))nwIl()?toast('You now have Szlif '+VER,()=>A.nowe({}),'What\'s new'):toast('You now have Szlif '+VER+'. Your entries are in place.')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tekst();loadPromo()}});
 upStart();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});

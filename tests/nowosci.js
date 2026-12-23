@@ -1,4 +1,4 @@
-// „Co nowego” (core/nowosci.js): karta po aktualizacji, lista w Ustawieniach i „Pokaż”, które prowadzi prosto do rzeczy. Dane wymyślone.
+// „Co nowego” (core/nowosci.js): komunikat po aktualizacji, kropka przy zębatce, lista w Ustawieniach i „Pokaż”, które prowadzi prosto do rzeczy. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/nowosci.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const fs=require('fs'),U=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';
@@ -26,23 +26,26 @@ const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/goog
 const otworz=async(st,ls={},o={},ad='')=>{const ctx=await b.newContext({viewport:{width:402,height:874},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block',...o});
   await ctx.addInitScript(([s,ls])=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('test')){localStorage.setItem('test','1');if(s)localStorage.setItem('fit.v1',s);for(const k in ls)localStorage.setItem(k,ls[k])}},[st,ls]);
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(U+ad);await p.waitForSelector('nav [data-t]');await p.waitForTimeout(250);
-  const tap=require('./stuk')(p),n=s=>p.locator(s).count(),tx=s=>p.locator(s).first().innerText();return{p,ctx,tap,n,tx,ls:k=>p.evaluate(k=>localStorage.getItem(k),k),zak:x=>tap(x==='postep'?'[data-t=postep]':`nav [data-t=${x}]`)}};
+  const tap=require('./stuk')(p),n=s=>p.locator(s).count(),tx=s=>p.locator(s).first().innerText();return{p,ctx,tap,n,tx,ls:k=>p.evaluate(k=>localStorage.getItem(k),k),zak:x=>tap(x==='postep'?'[data-a=kal]':`nav [data-t=${x}]`)}};
 const STARA={'fit.ver':'1.24.0','fit.uwagi':'https://claude.ai/artifact/przyklad'};
 
 const nowe=async q=>{await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]')};
 const rozwin=async q=>{while(await q.n('#sheet [data-a=nwSt]'))await q.tap('#sheet [data-a=nwSt]')};
-// po aktualizacji: żaden ekran nie dostaje karty, lista czeka w Ustawieniach
-let q=await otworz(dane(),STARA);
-for(const x of['dieta','trening','postep']){await q.zak(x);ok(!/co nowego/i.test(await q.tx('#v')),x+': bez reklamy nowości')}
-await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');const grupy=async z=>z.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent));
+// po aktualizacji: żaden ekran nie dostaje karty; do listy prowadzi komunikat, a potem kropka
+let q=await otworz(dane(),STARA);const kom=await q.tx('#toast');ok(kom.includes('Masz teraz Szlif '+VER)&&/co nowego/i.test(kom),'po aktualizacji komunikat mówi, która to wersja, i ma przycisk „Co nowego”: '+kom.replace(/\s+/g,' '));
+for(const x of['trening','dieta','postep']){await q.zak(x);ok(!/co nowego/i.test(await q.tx(x==='postep'?'#sheet':'#v'))&&await q.n('.ib.kro')===1,x+': bez reklamy nowości, tylko kropka przy zębatce')}
+await q.tap('#sheet .top [data-a=close]');await q.tap('[data-a=settings]');ok(/nowych rzeczy|nowe rzeczy/.test(await q.tx('#sheet .row[data-a=nowe]'))&&await q.p.locator('#sheet .row[data-a=nowe] .krw').isVisible(),'Ustawienia: ta sama kropka i liczba nowych rzeczy stoją przy „Co nowego”');await q.tap('#sheet .row[data-a=nowe]');await q.tap('#sheet .top [data-a=settings]');ok(await q.n('.ib.kro')===0&&await q.p.locator('#sheet .krw').isHidden(),'po otwarciu listy obie kropki znikają');await q.tap('#sheet .row[data-a=nowe]');const grupy=async z=>z.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent));
 const G=g=>NOWE.filter(x=>x.g===g).length,widac=['dieta','trening','postep','ustaw'].reduce((a,g)=>a+(G(g)<5?G(g):3),0);
 ok((await grupy(q)).join()==='Dieta,Trening,Kalendarz,Ustawienia'&&await q.n('#sheet div.row')===widac&&widac<NOWE.length,`Ustawienia → „Co nowego”: lista według miejsc, w dużych grupach trzy najnowsze (${widac} z ${NOWE.length})`);
 await rozwin(q);ok(await q.n('#sheet div.row')===NOWE.length&&await q.n('#sheet [data-a=nwSt]')===0&&await q.p.evaluate(()=>document.querySelector('#sheet').scrollTop)>0,'„Starsze” dokłada resztę na miejscu, a lista nie skacze na górę');
 await q.tap('#sheet .top [data-a=settings]');ok(await q.n('#sheet .row[data-a=nowe]')===1,'strzałka wraca z listy do Ustawień');
 await q.ctx.close();
 
-// nowa osoba: dla niej nowe jest wszystko, więc bez karty
-q=await otworz('',{});ok(await q.ls('fit.nowe')===VER,'pierwsze uruchomienie: nic nie jest „nowe”');await q.ctx.close();
+// przycisk w komunikacie prowadzi prosto do listy; same poprawki błędów (nic nowego do pokazania) mówią tylko, która to wersja
+q=await otworz(dane(),{...STARA,'fit.nowe':NOWE[3].v});await q.p.waitForTimeout(500);await q.tap('#toast button');ok(/^co nowego$/i.test(await q.tx('#sheet h2'))&&(await q.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent)))[0]==='Nowe'&&await q.n('.ib.kro')===0&&await q.p.locator('#toast').isHidden(),'„Co nowego” w komunikacie otwiera listę z „Nowe” na górze');await q.ctx.close();
+q=await otworz(dane(),{'fit.ver':'1.24.0','fit.nowe':VER});ok(/Wpisy są na miejscu/.test(await q.tx('#toast'))&&await q.p.locator('#toast button').isHidden()&&await q.n('.ib.kro')===0,'wersja bez nowości: sam komunikat, bez kropki');await q.ctx.close();
+// nowa osoba: dla niej nowe jest wszystko, więc bez kropki
+q=await otworz('',{});ok(await q.ls('fit.nowe')===VER&&await q.n('.ib.kro')===0,'pierwsze uruchomienie: nic nie jest „nowe”');await q.ctx.close();
 // w trakcie treningu
 q=await otworz(dane({trening:1}),STARA);await q.zak('dieta');
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');await q.tap('#sheet [data-a=nwGo][data-k=liczby]');ok(await q.p.locator('#nwp').isHidden(),'w trakcie treningu pasek nie zajmuje miejsca, bo nad nawigacją jest przerwa');await q.ctx.close();
@@ -67,7 +70,7 @@ for(let i=0;i<ile;i++){const r=await krok(p,NOWE.find(x=>x.k===K[i]),i,ile,`Co n
   if(r.ar)await tap('#sheet [data-a=close]');if(i<ile-1)await tap('#nwp [data-a=nwGo]')}
 ok(/^koniec$/i.test(await q.tx('#nwp [data-a=nwGo]')),'ostatnia rzecz: zamiast „Dalej” jest „Koniec”');
 await tap('#nwp [data-a=nowe]');ok(await q.n('#sheet [data-a=nwGo]')===ile,'„Lista” na pasku wraca do listy, rozwiniętej tak samo');await tap('#sheet [data-a=close]');
-const nad=await p.evaluate(()=>{const a=document.querySelector('#nwp').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect();scrollTo(0,1e6);const L=[...document.querySelectorAll('#v .sec')].pop().getBoundingClientRect();return[Math.round(a.bottom-n.top),L.bottom<=a.top+1]});ok(Math.abs(nad[0])<4&&nad[1],'pasek stoi nad nawigacją i nie zasłania dołu strony ('+nad+')'); // w ciemnym nawigacja ma jeszcze linię u góry
+const nad=await p.evaluate(()=>{const a=document.querySelector('#nwp').getBoundingClientRect(),n=(document.querySelector('#v .dk')||document.querySelector('nav')).getBoundingClientRect();scrollTo(0,1e6);const L=[...document.querySelectorAll('#v .sec')].pop().getBoundingClientRect();return[Math.round(a.bottom-n.top),L.bottom<=a.top+1]});ok(Math.abs(nad[0])<4&&nad[1],'pasek stoi nad nawigacją i nie zasłania dołu strony ('+nad+')'); // w ciemnym nawigacja ma jeszcze linię u góry
 await tap('#nwp [data-a=nwGo]');ok(await p.locator('#nwp').isHidden()&&!await p.evaluate(()=>document.body.classList.contains('upd')),'„Koniec” chowa pasek');
 ok(await q.ls('fit.skan')==='kod'&&await p.evaluate(k=>{const s=JSON.parse(localStorage.getItem('fit.v1'));return s.days[k].items.length===1&&Object.keys(s.routines).join()==='g'},t),'samo oglądanie niczego nie dopisuje i nie zmienia zapamiętanej zakładki skanowania');
 await p.waitForTimeout(3200);ok(await q.n('.tu')===0,'ramka znika sama');await q.ctx.close();

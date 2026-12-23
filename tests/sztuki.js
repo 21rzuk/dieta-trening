@@ -95,7 +95,7 @@ await tap('[data-a=savePortion]');await p.waitForTimeout(400);await zam();const 
 await er.click();await p.waitForSelector('#sheet .kes');await p.waitForTimeout(900);ok((await kes()).startsWith('3 jajka'),'poprawianie wpisu: dalej 3 jajka');await zam();
 
 // 8. „Jak wczoraj” w pustym obiedzie: 3× Jajko zamiast trzech nazw
-await p.locator('.dk [data-k=m1]').click();const t1=p.locator('.dk [data-a=prop]').first();ok((await t1.innerText()).includes('3× Jajko · Pomidor'),'szablon: „3× Jajko · Pomidor”');
+await p.locator('.dk [data-k=m1]').click();const t1=p.locator('.dk [data-a=prop]').first();ok((await t1.innerText()).includes('3× Jajko, pomidor')&&(await t1.getAttribute('aria-label')).includes('3× Jajko · Pomidor'),'szablon: „3× Jajko, pomidor”');
 await t1.click();await p.waitForTimeout(150);ok(await sec(1).locator('.stk').count()===1&&(await items()).filter(i=>i.meal===1&&i.name==='Jajko').length===3,'po „Jak wczoraj” trzy jajka w jednym wierszu');
 
 // 9. galeria do podglądu: 2, 3, 4 i 7 sztuk

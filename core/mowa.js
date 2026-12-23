@@ -7,7 +7,7 @@ const WTRET=/(^|[\s,])(?:żeby nie było(?: za (?:dużo|mało))?|po kolei|jakby|
   SERY=/(^|[\s,])ser(?:em|a|u)? (moz+arel+\p{L}*|goud\p{L}*|cheddar\p{L}*|fet[aęąy]|parmezan\p{L}*|camembert\p{L}*|brie|ricott\p{L}*|halloumi|gorgonzol\p{L}*|mascarpone)(?=$|[\s,.])/giu,
   LICZ=/^(\d+([.,]\d+)?|pol|poltor[ae]j?|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|cwierc|mal[aey]|duz[aey])$/,PAUZA=/^(no|to|znaczy|wlasciwie|taki|taka|takie|tzn)$/;
 // „sałatka i kromka chleba chleba nie tknąłem”: drugi chleb to nie zająknięcie, tylko początek zdania o resztkach (core/czastka.js)
-const O_RESZTCE=/^ (?:juz |tylko |prawie )*(?:nie (?:tkn|rusz|doj|zj|jad|dop|wyp|dok|sko|wcis|zmog|dal)|polow|pol |trochę|troche|cwier|zosta|odda|wyrzuc|zjad)/;
+const O_RESZTCE=/^ (?:juz |tylko |prawie |mi |niestety |jednak |cal[aey] |i [a-z]+ (?=zosta))*(?:nietkn|nierusz|niezj|niewyp|zjedz|wypit|nie (?:tkn|rusz|doj|zj|jad|dop|wyp|dok|sko|wcis|zmog|dal)|polow|pol |trochę|troche|cwier|zosta|odda|wyrzuc|zjad)/;
 /* „cola oj nie woda”, „cola nie czekaj woda”, „cola nie nie woda”, „cola pomyliłem się woda”: ktoś się poprawia, więc dalej idzie „cola, nie, woda”, które zdanie.js już zna.
    „Oj nie jadłem śniadania”, „ryż źle ugotowany” i „kawa, a nie herbata” to co innego. */
 const CZEKAJ='(?:nie|dobra|(?:po)?czekaj(?:cie)?|moment(?:cik)?|sekund[aęe]|sekundkę|chwil[aęe]|chwileczkę|zaraz|stop)',

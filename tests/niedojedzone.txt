@@ -139,3 +139,34 @@ zupa pomidorowa z ryżem, zostawiłem ryż|zupa pomidorowa=288
 burger bez frytek i cola|burger=300;cola=330
 łosoś ryż szparagi ryżu było pół porcji|losos=150;ryz bialy ugotowany=100;szparagi=100
 kawa z mlekiem, nie, jednak bez mleka|kawa czarna=250
+# „frytki zostały”: rzecz już padła, więc znika, a nie dochodzi druga raz
+stek z frytkami, frytki zostały|stek=254;-frytki
+stek z frytkami, zostały mi frytki|stek=254;-frytki
+schabowy z ziemniakami i surówką, surówka mi została|kotlet=150;ziemniaki=250;-surowka
+schabowy z ziemniakami i surówką, surówka i ziemniaki zostały|kotlet=150;-ziemniaki;-surowka
+schabowy z ziemniakami i surówką, zostały ziemniaki i surówka|kotlet=150;-ziemniaki;-surowka
+schabowy z ziemniakami i surówką, surówkę i ziemniaki zostawiłem|kotlet=150;-ziemniaki;-surowka
+owsianka z bananem, banan został|owsianka;-banan=120
+burger z frytkami, zjedzony sam burger|burger=300;-frytki
+burger z frytkami, sam burger zjedzony|burger=300;-frytki
+kurczak, ryż i brokuły, brokuły nieruszone|piers=150;ryz=200;-brokul
+kurczak z ryżem i brokułami, ryż został, brokuły zjedzone|piers=150;brokul=200;-ryz
+dwie kanapki z szynką, jedna została|chleb=35;szynka=45
+rosół, kotlet z ziemniakami i kompot, kompot niewypity|rosol=400;kotlet=120;ziemniaki=250;-kompot
+stek z frytkami frytki zostały|stek=254;-frytki
+stek z frytkami zostały mi frytki|stek=254;-frytki
+schabowy z ziemniakami i surówką surówka mi została|kotlet=150;ziemniaki=250;-surowka
+schabowy z ziemniakami i surówką surówka i ziemniaki zostały|kotlet=150;-ziemniaki;-surowka
+schabowy z ziemniakami i surówką zostały ziemniaki i surówka|kotlet=150;-ziemniaki;-surowka
+schabowy z ziemniakami i surówką surówkę i ziemniaki zostawiłem|kotlet=150;-ziemniaki;-surowka
+owsianka z bananem banan został|owsianka;-banan=120
+burger z frytkami zjedzony sam burger|burger=300;-frytki
+burger z frytkami sam burger zjedzony|burger=300;-frytki
+kurczak ryż i brokuły brokuły nieruszone|piers=150;ryz=200;-brokul
+kurczak z ryżem i brokułami ryż został brokuły zjedzone|piers=150;brokul=200;-ryz
+dwie kanapki z szynką jedna została|chleb=35;szynka=45
+rosół kotlet z ziemniakami i kompot kompot niewypity|rosol=400;kotlet=120;ziemniaki=250;-kompot
+zostały mi pierogi z wczoraj|pierogi=300
+rosół, a potem zostały mi pierogi z wczoraj|rosol=400;pierogi=300
+schabowy z ziemniakami, ziemniaki zostały z wczoraj|kotlet=150;ziemniaki=250
+na obiad pierogi, które zostały z wczoraj|pierogi=300

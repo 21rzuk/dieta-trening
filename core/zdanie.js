@@ -837,6 +837,7 @@ function ilosc(w,T,J){
   else if(jeden)g=jeden*wlk;else if(!A)g=w.dok?60:porc*wlk*(porc<100?1:w.zup?1/3:w.nac&&(!znany||/^(losos|piers|filet|schab|indyk|kurczak)/.test(n))?w.nac:1)*(!znany&&w.razy||1);
   else if(gr){g=gr;if(/ such/.test(n)&&g>150)sure=false}
   else if(A.u==='trochę'){g=porc>15?porc/2:porc;sure=false}
+  else if(A.n<1&&!A.u&&(CIASTO.test(n)?szt()<porc:/[^aeiouy]$/.test(S[0]?.r||'')&&szt()<porc*.6))g=A.n*wlk*porc; // „pół frytek”, „połowa ziemniaków”, „pół sernika”: pół porcji, a nie pół jednej sztuki
   else if(!A.u||A.u==='szt.'){k=A.n;jed='szt.';g=k*wlk*(/^chleb/.test(n)&&k<1?500:szt());if(/^chleb/.test(n)&&!(/^chleb tost/.test(n)&&T[w.o.j]?.t==='p'&&PO_Z.test(T[w.o.j].r)))sure=false}
   else{k=A.n;jed=A.u==='jajko'?'':A.u;const u=wl(A.u)||zTab(WAGA[A.u],n);g=k*wlk*(u||(A.u==='talerz'||znany?f.g:porc));if(A.u==='jajko')k=1;
     if(/^(opak|kawa|puszka|woreczek|miska|talerz|pudeł|rządek|pasek)/.test(A.u)&&(!u||A.u==='opak.'&&!wl(A.u))&&!f.rc&&!(A.u[0]==='k'?CIASTO.test(n):A.u!=='opak.'&&porc>=200))sure=false} // „kawałek sernika” i „talerz bigosu” to zwykła porcja

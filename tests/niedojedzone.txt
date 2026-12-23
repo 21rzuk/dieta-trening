@@ -1,0 +1,43 @@
+# Niedojedzone, dokładka i połówki: zdanie|co ma wyjść (początek nazwy=gramy, bez liczby: ma być, minus: ma nie być). Zmyślone przez działy, nie nagrane u ludzi.
+schabowy z ziemniakami, zostawiłem połowę ziemniaków|kotlet schabowy=150;ziemniaki=125
+schabowy z ziemniakami, ale ziemniaków zostawiłem połowę|kotlet schabowy=150;ziemniaki=125
+frytek zostawiłem połowę, burger cały|frytki=75;burger=300
+nie dojadłem zupy|zupa=300
+talerz makaronu, ale nie dojadłem|makaron=188
+rosół z dokładką|rosol=600
+bigos i dokładka|bigos=450
+podwójna porcja ryżu|ryz=400
+większość burgera|burger=225
+pizza, zjadłem trzy kawałki, resztę zostawiłem|pizza=300
+burger i pół frytek|burger=300;frytki=75
+schabowy, połowa ziemniaków i surówka|kotlet;ziemniaki=125;surowka=150
+dojadłem po dziecku pół naleśnika|nalesniki=38
+# te zdania powstały po napisaniu poprawki: za pierwszym razem dobrze było 19 z 23, przedtem 3
+kebab, ale połowę zostawiłam|kebab=200
+kurczak z ryżem i surówką, surówki nie dojadłam|piers;ryz=200;surowka=113
+pierogi ruskie, nie zjadłem połowy|pierogi=125
+lasagne, zostawiłem trochę|lasagne=280
+dwa kotlety mielone i puree, puree nie skończyłem|kotlet mielony=240;puree=150
+zupa pomidorowa z dokładką i kompot|zupa=600;kompot=250
+spaghetti i jeszcze dokładka|spaghetti=525
+schabowy, ziemniaki i dokładka ziemniaków|kotlet=150;ziemniaki=375
+gulasz z kaszą i wziąłem dokładkę kaszy|gulasz;kasza=225
+żurek, dwie dokładki|zurek=800
+burger z frytkami, frytki zostawiłem|burger=300;-frytki
+burger z frytkami, ale nie dałem rady skończyć frytek|burger=300;frytki=113
+owsianka, nie dojadłam, kawa z mlekiem|owsianka=225;kawa=250
+piwo, połowy nie wypiłem|piwo=250
+sałatka grecka i bułka, zostawiłem pół bułki|salatka grecka=250;bulka=30
+naleśniki z serem, jednego nie dojadłem|nalesniki
+karkówka z grilla, chleb i pół ogórków|karkowka;chleb;ogorek
+jajecznica i pół kromki chleba|jajecznica;chleb=18
+pizza, zostawiłem brzegi|pizza=300
+obiad to ryba z frytkami, połowę frytek zostawiłem na talerzu|dorsz;frytki=75
+makaron z sosem pomidorowym, zostawiłem jedną trzecią|makaron=233
+dojadłam po synku resztę zupy|zupa
+potrójna porcja frytek|frytki=450
+zjadłem pół porcji lasagne i dokładkę sałatki|lasagne=175;salatka=150
+nie dopiłem piwa|piwo=375
+schabowy z kapustą, kapusty połowę zostawiłem, i kompot|kotlet=150;kapusta=75;kompot=250
+kanapka z serem i herbata, herbaty nie dopiłam|chleb=35;ser=30;herbata=188
+sernik, tylko połowę|sernik=60

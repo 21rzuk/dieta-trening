@@ -47,7 +47,9 @@ function przejdz(q,ws,inne,moje,BASE,L,wzor,ile){
   // 0 nazwa zaczyna się od szukanego słowa, 1 całe słowo dalej, 2 reszta
   const stopien=f=>{const s=slowa(f);return!s.length?3:pocz(s[0])?0:s.some(pelne)?1:2};
   const daj=(f,n,k)=>{if(seen.has(n))return;seen.add(n);o.push([k,o.length,f])};
-  for(const f of moje){const n=nz(f.name);if(hit(n))daj(f,n,(f.kup?0:f.fav?1:2)+(stopien(f)>1?3:0))} // swoje rzeczy przed obcymi
+  // „cola” po jednej coli zero to jeszcze nie cola zero: gdy na liście jest produkt o dokładnie takiej nazwie i innych kaloriach, własny ustępuje mu, aż stanie się zwyczajem
+  const goly=BASE.find(f=>f.name.length===q.length&&nz(f.name)===q),rzadki=(f,n)=>goly&&f.rc&&!f.fav&&!f.kup&&f.cnt<3&&n!==q&&Math.abs(goly.kcal-f.kcal)>Math.max(25,.25*goly.kcal);
+  for(const f of moje){const n=nz(f.name);if(hit(n))daj(f,n,rzadki(f,n)?20.2:(f.kup?0:f.fav?1:2)+(stopien(f)>1?3:0))} // swoje rzeczy przed obcymi
   for(const f of BASE){const n=nz(f.name);if(wzor&&n.startsWith(wzor))daj(f,n,10);else if(hit(n))daj(f,n,n.startsWith(q)&&!/[a-z0-9]/.test(n[q.length]||'')||ws.length<2&&zb[0].has(slowa(f)[0])?20:n.startsWith(q)?20.5:21+stopien(f)*10+(ws.every(w=>n.includes(w))?0:1))}
   if(L){let fir=0;const m=[];for(const f of L)if(hit(f.n)){if(f.firma&&!ws.some(w=>w.length>2&&f.firma.includes(w))&&++fir>12)continue;const s=stopien(f);m.push([s,m.length,f])} // „burger”: piekarnie i sieci nie wypychają produktów ze sklepów
     m.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);for(const[s,,f]of m.slice(0,40))daj(f,f.n,f.n.startsWith(q)?25:s?s*10+26:ws.some(w=>slowa(f)[0].startsWith(w))?26:32.5)}

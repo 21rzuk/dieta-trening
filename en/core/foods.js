@@ -1,6 +1,6 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.41.0';
+import {dshort,num,nz,pd,r,r1,same,shift,today} from './util.js?v=1.41.0';
 import {plFood} from './jezyk.js?v=1.41.0';
 import {S} from './state.js?v=1.41.0';
 import {PODST,JEDN} from './podstawowe.js?v=1.41.0';
@@ -614,12 +614,20 @@ export function prepFor(n){const o=(S.settings.prep||{})[nz(n)];if(o&&o.m)return
   for(const[re,ls,x]of PREP)if(re.test(s))return{ls:ls.map(l=>{const[m,st,d]=l.split('|');return{m,s:st,d}}),x};return null}
 export const prepLine=l=>[l.m,l.s,l.d,l.x].filter(Boolean).join(' · ');
 export const prepShort=l=>l.m+(/°C|W$/.test(l.s||'')?' '+l.s:'')+(l.d?' · '+String(l.d).split(', ')[0]:'');
-export function recents(meal){ // ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta; porcja z ostatniego razu
+/* ile waży cała sztuka, gdy to rzecz na sztuki: z miar domowych i ze zwykłej porcji na liście (bułka 57 i 60 g) */
+let porcje=null;const calaSzt=name=>{const s=unitsOf(name).find(u=>u[0]==='pc');if(!s)return[];porcje=porcje||new Map(BASE.map(f=>[nz(f.name),f.g]));return[s[1],porcje.get(nz(name))].filter(s=>s>=40&&s<=300)};
+/* Ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta. Porcja z ostatniego razu, także gdy była w sztukach: trzy jajka, osiem pierogów
+   i dwie kromki leżą w dniu jako osobne pozycje, a g to wszystkie razem (gs: jedna, raz: ile). Pół jabłka zjedzone raz nie robi z jabłka połówki; zjedzone tak drugi raz jest już zwyczajem. */
+export function recents(meal){
   const m=new Map,ks=Object.keys(S.days).sort().reverse().slice(0,45);
-  ks.forEach((k,di)=>{for(const i of S.days[k].items){if(!(i.g>0))continue;const n=i.name.toLowerCase();let x=m.get(n);
-    if(!x)m.set(n,x={name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'recent',rc:1,cnt:0,cm:0,last:di});
-    x.cnt++;const tu=i.meal===meal;if(tu?!x.cm||x.md===di:!x.cm&&x.last===di)x.g=i.g; // dwa razy jednego dnia: liczy się ta późniejsza
-    if(tu){x.md=di;x.cm++}}});
+  ks.forEach((k,di)=>{const dz=new Map;for(const i of S.days[k].items){if(!(i.g>0))continue;const n=i.name.toLowerCase(),kl=n+'|'+i.meal,y=dz.get(kl);let x=m.get(n);
+    if(y&&Math.abs(y.g-i.g)<.5){y.n++;continue}
+    if(!x)m.set(n,x={name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'recent',rc:1,cnt:0,cm:0,last:di,P:[]});
+    const tu=i.meal===meal,p={g:i.g,n:1,di,tu};dz.set(kl,p);if(y){x.P[x.P.indexOf(y)]=p;continue} // dwa razy jednego dnia: liczy się ta późniejsza
+    x.P.push(p);x.cnt++;if(tu)x.cm++}});
+  for(const x of m.values()){const L=x.cm?x.P.filter(p=>p.tu):x.P,ost=L.filter(p=>p.di===L[0].di).pop(),W=calaSzt(x.name),
+      czesc=p=>p.n<2&&W.find(s=>[.25,1/3,.5,.75].some(u=>Math.abs(p.g-u*s)<=.6)),cala=czesc(ost),p=cala&&L.filter(p=>Math.abs(p.g-ost.g)<=.6).length<2?L.find(p=>!czesc(p))||{g:cala,n:1}:ost;
+    x.gs=p.g;x.raz=p.n;x.g=p.n>1?r1(p.g*p.n):p.g;delete x.P}
   return[...m.values()].sort((a,b)=>b.cm-a.cm||b.cnt-a.cnt||a.last-b.last)}
 
 /* ---------- baza online: Open Food Facts (darmowa, bez klucza) ----------

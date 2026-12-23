@@ -15,12 +15,20 @@ stan(FBW, [['Całe ciało A', 14]], 14); ok(Tr.nextPlan() === 'środa, Całe cia
 stan(FBW, [['Całe ciało A', 14], ['Całe ciało B', 15]], 15); ok(Tr.nextPlan() === 'piątek, Całe ciało C' && nazwa() === 'Całe ciało C', 'środowy trening zrobiony we wtorek: następny jest piątkowy, a nie „jutro” ten sam (' + Tr.nextPlan() + ')');
 dzis(16); ok(nazwa() === 'Całe ciało C' && !zal(), 'w środę też nie wraca'); dzis(17); ok(!zal(), 'i nie jest „do nadrobienia”');
 stan(FBW, [['Całe ciało A', 13]], 13); ok(Tr.nextPlan() === 'środa, Całe ciało B', 'poniedziałkowy zrobiony w niedzielę: następny jest środowy'); dzis(15); ok(!zal(), 'a we wtorek nic nie jest do nadrobienia');
-stan(FBW, [['Całe ciało C', 14]], 14); ok(Tr.nextPlan() === 'środa, Całe ciało B', 'zaległy piątkowy zrobiony w poniedziałek: dalej środowy'); dzis(18); ok(nazwa() === 'Całe ciało C', '4 dni przed terminem to jeszcze poprzedni tydzień: w piątek normalnie stoi C');
+stan(FBW, [['Całe ciało C', 14]], 14); ok(Tr.nextPlan() === 'środa, Całe ciało B', 'zaległy piątkowy zrobiony w poniedziałek zajmuje jego miejsce: następny jest środowy'); dzis(15); ok(!zal(), 'a we wtorek nie ma nic do nadrobienia, bo tydzień miałby cztery treningi'); dzis(18); ok(nazwa() === 'Całe ciało C', '4 dni przed terminem to jeszcze poprzedni tydzień: w piątek normalnie stoi C');
 stan(FBW, [['Całe ciało A', 7], ['Całe ciało B', 9], ['Całe ciało C', 11], ['Całe ciało A', 12]], 12); ok(Tr.nextPlan() === 'środa, Całe ciało B', 'poniedziałkowy zrobiony w sobotę z wyprzedzeniem: następny jest środowy (' + Tr.nextPlan() + ')');
 stan(FBW, [['Całe ciało B', 9], ['Całe ciało C', 11], ['Całe ciało A', 12]], 12); ok(Tr.nextPlan() === 'poniedziałek, Całe ciało A' && nazwa() === 'Całe ciało A', 'zaległy poniedziałkowy odrobiony w sobotę: następny poniedziałek zostaje (' + Tr.nextPlan() + ')');
 dzis(14); ok(nazwa() === 'Całe ciało A' && !zal(), 'i w poniedziałek stoi na plakacie'); dzis(15); ok(zal() === 'Całe ciało A', 'a opuszczony jest do nadrobienia');
 stan(FBW, [['Całe ciało B', 9], ['Całe ciało C', 11], ['Całe ciało A', 13]], 13); ok(Tr.nextPlan() === 'środa, Całe ciało B', 'odrobiony w niedzielę: tego samego nie ma dzień po dniu, następny jest środowy');
 stan(FBW, [['Całe ciało A', 12]], 12); for (const x of Object.values(St.S.routines)) x.c = '2026-12-12'; ok(Tr.nextPlan() === 'środa, Całe ciało B', 'nowy plan zaczęty w sobotę od poniedziałkowego: następny jest środowy');
+// zamiana kolejności: czwartek Góra, piątek Dół
+const GD = [['Góra', 4], ['Dół', 5]];
+stan(GD, [['Dół', 17]], 17); ok(Tr.nextPlan() === 'Góra, do nadrobienia', 'w czwartek zrobiony piątkowy: Góra nie znika (' + Tr.nextPlan() + ')'); dzis(18); ok(nazwa() === 'Góra' && zal() === 'Góra', 'i w piątek stoi na plakacie');
+stan(GD, [['Góra', 18]], 18); ok(Tr.nextPlan() === 'Dół, do nadrobienia', 'w piątek odrobiony czwartkowy: Dół nie znika (' + Tr.nextPlan() + ')'); dzis(19); ok(nazwa() === 'Dół' && zal() === 'Dół', 'i w sobotę stoi na plakacie');
+stan(GD, [['Bez planu', 17]], 17); dzis(18); ok(zal() === '', 'trening spoza planu zrobiony w czwartek dalej zastępuje czwartkowy');
+stan([['A', 1], ['B', 1], ['C', 4]], [['A', 14]], 14); ok(Tr.nextPlan() === 'czwartek, C', 'dwa plany na poniedziałek to wybór: po A następny jest czwartkowy (' + Tr.nextPlan() + ')'); dzis(15); ok(zal() === '', 'i B nie jest do nadrobienia');
+stan(GD, [['Góra', 17]], 17); teraz = +new RD(2026, 11, 18, 0, 14); ok(Tr.nextPlan() === 'dziś, Dół', 'skończony po północy: następny jest dzisiejszy (' + Tr.nextPlan() + ')');
+stan([['Góra A', 1], ['Dół A', 2], ['Góra B', 4], ['Dół B', 5]], [['Dół A', 15]], 15); ok(Tr.nextPlan() === 'Góra A, do nadrobienia', 'opuszczony poniedziałek, wtorek zrobiony: następny to ten do nadrobienia, tak jak na plakacie w środę');
 stan([['FBW', 1], ['FBW', 3], ['FBW', 5]], [['FBW', 14]], 15); ok(Tr.nextPlan() === 'jutro, FBW', 'trzy plany o tej samej nazwie: poniedziałkowy nie zabiera środowego');
 stan([['Góra', 3]], [['Góra', 15]], 15); ok(Tr.nextPlan() === '' && nazwa() === 'Góra', 'jeden plan w tygodniu, zrobiony dzień wcześniej: bez „jutro”, na plakacie dalej stoi');
 stan([['Push'], ['Pull'], ['Legs']], [['Push', 14], ['Pull', 15]], 16); ok(nazwa() === 'Legs' && Tr.nextPlan() === '', 'plany bez dni dalej idą po kolei');

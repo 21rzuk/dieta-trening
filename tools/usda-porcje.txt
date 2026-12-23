@@ -362,3 +362,14 @@ Espresso|30|-
 Herbata oolong|250|
 Zupa z kurczakiem i makaronem z puszki|250|
 Awokado||szt.:140;szklanka:158
+# kromka z polskiego bochenka: środek porcji podanych na etykietach w produkty.txt (112 chlebów 33 g, 38 żytnich 40 g, 42 tostowe 23 g), a nie amerykańskie 28 g
+Chleb pszenny||kromka:35
+Chleb żytni||kromka:40
+Chleb pełnoziarnisty||kromka:40
+Chleb tostowy||kromka:25
+Chleb pszenno-razowy|35|kromka:35
+Chleb pszenny jasny|35|kromka:35
+Chleb razowy pełnoziarnisty|40|kromka:40
+Chleb wieloziarnisty|40|kromka:40
+Ananas||plaster:84;szklanka:174
+Ginger ale|250|szklanka:250;puszka:330

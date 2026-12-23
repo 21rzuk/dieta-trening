@@ -3180,6 +3180,7 @@
   "#zpt"
  ],
  "porcje": {
+  "puszka": "can",
   "szklanka": "cup",
   "szt.": "pc",
   "plaster": "slice",
@@ -4598,6 +4599,13 @@
   "Fasolówka": "White bean soup with sausage",
   "Zupa jarzynowa": "Mixed vegetable soup (Polish)",
   "Zupa grzybowa": "Mushroom soup (creamy)",
+  "Sos boloński": "Bolognese sauce",
+  "Tost francuski": "French toast",
+  "Pad thai": "Pad thai",
+  "Kotlet sojowy suchy": "Soy cutlet, dry",
+  "Kotlet sojowy panierowany": "Soy cutlet, breaded and fried",
+  "Kawa latte": "Caffè latte",
+  "Cappuccino": "Cappuccino",
   "Zupa szczawiowa": "Sorrel soup",
   "Zupa brokułowa (krem)": "Broccoli soup (cream)",
   "Krem z dyni": "Pumpkin soup (cream)",

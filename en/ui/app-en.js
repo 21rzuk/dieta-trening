@@ -216,9 +216,10 @@ function nag(){
 function vTrening(){
   const a=active();if(a)return vWorkout(a);
   const nag1=trainOnly()?nag():''; // kto nie otwiera Diety, przypomnienie o kopii widzi tutaj
-  return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC,mowT())+nag1+TR.progres()+TR.historia();
+  return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC,mowT(),trZap)+nag1+TR.progres()+TR.historia();
 }
 let klI=null,klC=false; // rozwinięty klocek na plakacie; klC: rysowanie po zmianie klocka, krążki nie wjeżdżają od nowa
+let trZap=null; // trening dopiero co powiedziany: stoi na plakacie, także gdy był za inny dzień
 let trSel=null; // plan wybrany w pasku na dole Treningu; null: aplikacja sama pokazuje najbliższy
 let ctype='Swimming',cday=0;
 let wUndoFn=null;
@@ -248,8 +249,7 @@ function restaT(w){const n=zPlN(w),L=n||!wCaly||wCaly.id!==w.id?[]:zPlanu(wCaly)
     :L.length?`<div class="card tr-dop"><div class="row"><div>Not ticked off: ${pl(L.length,'set','sets','sets')}<small>${zPlC(L)}</small></div><button class="btn ghost" data-a="zPlanu" aria-label="${zPl(L.length)}">Add ${L.length}</button></div></div>`:''}
 /* Trening w toku: otwarte jest tylko bieżące ćwiczenie, a jego serie to jeden rząd kafelków. Pozostałe ćwiczenia mają po jednym wierszu.
    Odhacza się w jednym miejscu, na pulpicie (.set.nx), a „Zakończ” stoi pod listą. */
-const serTx=(n,L)=>{const g=[];for(const s of L){const w=num(s.w)>0?(BWX.test(n)?'+':'')+kg(num(s.w)):'',l=g[g.length-1];if(l&&l.w===w)l.r.push(s.r);else g.push({w,r:[s.r]})}
-  return g.map(x=>(x.w?x.w+'\u00a0×\u00a0':'')+x.r.join(', ')).join(' · ')}; // serie jednym ciągiem: 80 × 8, 8, 7 · 70 × 10
+const serTx=TR.serTx;
 /* Pierwszy ciężar na próbę (core/pierwszy.js): dopóki przy ćwiczeniu bez historii nie ma żadnych kilogramów, kafle i pole pokazują propozycję w przerywanej ramce.
    Do zapisu wchodzi dopiero z ptaszkiem, a pierwszy ruch kołem albo wpis zamienia ją w zwykłą liczbę. */
 let prK='',prM={};const prop=e=>{const w=active();if(!w||e.tw!=null||!noKg(e.name,'')||e.sets.some(s=>!noKg(e.name,s.w)))return 0;
@@ -532,16 +532,18 @@ let kupAll=0; // „Pokaż wszystkie” w „Kupione ostatnio”
 function addedBox(){const L=adl.map(itm).filter(Boolean);return L.length?`<p class="fh">Added</p><div class="card" style="margin-bottom:16px">${L.map(i=>`<div class="row qa it"><div class="qx">${esc(i.name)}</div>${i.g>0?pas('g',gf(i.g),'g',`data-id="${esc(i.id)}"`)+`<b class="kc">${r(i.kcal)}</b>`:pas('kk',r(i.kcal),'kcal',`data-id="${esc(i.id)}"`)}</div>`).join('')}</div>`:''}
 /* Rozbiór zdania nie może zatrzymać zwykłego szukania: gdy się wywróci, wyniki i tak się pokazują, a błąd trafia do konsoli */
 const calo=(f,x)=>{try{return f()}catch(e){zd=null;setTimeout(()=>{throw e});return x}};
-const zdBox=()=>'',porK=raw=>samoK(raw);
+const zdBox=()=>'',popZ=()=>'',zdTyt=()=>0,porK=raw=>samoK(raw);
 function flist(){
-  const raw=kalorie(($('#q')?.value||'').trim()),kc=calo(()=>porK(raw),null),q=nz(raw),rc=recents(addMeal),own=Object.values(S.foods).map(f=>({...f,src:'mine',own:1}));
+  const raw=kalorie(($('#q')?.value||'').trim()),pop=calo(()=>popZ(raw),'');if(pop){zd=null;cand=[];$('#fl').innerHTML=pop;$('#on').innerHTML='';return zdTyt()}
+  const kc=calo(()=>porK(raw),null),q=nz(raw),rc=recents(addMeal),own=Object.values(S.foods).map(f=>({...f,src:'mine',own:1}));
   const fv=favList(rc),kup=parItem?[]:kupLista(addMeal).map(f=>({...f,fav:isFav(f.name)?1:0,szuk:q?1:0})),nk=q?0:kup.length>10&&!kupAll?8:kup.length; // kupione z paragonu: pierwsza grupa, przy szukaniu na początku
   const zb=kc?'':calo(()=>zdBox(raw),''),w=q&&!(zb&&zd.sam)?szukaj(raw,{moje:[...kup,...fv,...own,...rc],BASE,L:DB&&DB.L}):null,z=zb||(!kc&&w&&(!w.L.length||/\s\S/.test(raw)&&(!(w.s<33)||w.s>=25&&w.L.slice(0,3).every(f=>f.n)))?calo(()=>zdBox(raw,w),''):''),typo=w&&w.typo&&!z&&!kc&&(DB||!dbP),bylo=new Set;
   cand=w?w.typo&&!typo?[]:w.L:[...kup.slice(0,nk),...fv,...rc.slice(0,12),...own].filter(f=>{const n=nz(f.name);return!bylo.has(n)&&bylo.add(n)}).slice(0,60);
   if(kc)cand=[kc,...kc.tylko?[]:cand];
   cand=cand.map(f=>{if(f.n)return{...f,g:typG(f)};const s=q&&f.rc?jednaSzt(q,f,unitsOf(f.name)):0;return s?{...f,g:s}:f}); // w bazie porcji często nie ma; „jajko” po trzech jajkach to jedno, „jajka” to trzy
   const fromDB=q&&cand.some(f=>f.n),nf=q?0:nk+cand.slice(nk).filter(f=>f.fav).length,rows=(a,b)=>cand.slice(a,b).map((f,j)=>rowFood(f,a+j)).join('');
-  if(z){$('#fl').innerHTML=`<div id="zdl">${z}</div>`+(cand.length&&!zd.sam&&!$('#sheet.mow')?`<p class="fh">Or a single food</p><div class="card">${rows(0,cand.length)}</div>`:'');$('#on').innerHTML='';return} // posiłek na górze, zwykłe wyniki dalej pod nim
+  if(z){$('#fl').innerHTML=`<div id="zdl">${z}</div>`+(cand.length&&!zd.sam&&!$('#sheet.mow')?`<p class="fh">Or a single food</p><div class="card">${rows(0,cand.length)}</div>`:'');$('#on').innerHTML='';return zdTyt(1)} // posiłek na górze, zwykłe wyniki dalej pod nim
+  zdTyt();
   $('#fl').innerHTML=(q?'':addedBox())+(nf?(nk?`<p class="fh">Bought recently</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Show all (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Favorites</p><div class="card">${rows(nk,nf)}</div>`:'')+`${cand.length>nf?`<p class="fh">Recently eaten</p><div class="card">${rows(nf,cand.length)}</div>`:''}`
     :cand.length?(typo?`<p class="cap fhint">No exact match. Similar names:</p>`:'')+`<div class="card">${rows(0,2)}${kcRow(q,w)}${rows(2,cand.length)}</div>`:`<div class="card"><div class="empty">${q?(DB?'Not on this phone.'+(swapItem||parItem?'':` Roughly how many kcal?<div class="chips" style="justify-content:center">${kcCh([300,500,700,900])}</div>`):'<span class="spin"></span> Loading the food database'):'Start typing the name of a food. Your favorites and recently eaten foods will show up here too.'}</div></div>`);
   $('#on').innerHTML=(raw.length>1&&!kc?`<button class="btn sec2 wide" data-a="online">Search the online database</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Data from Open Food Facts and other sources. Check it against the label.</p>`:'');
@@ -891,6 +893,8 @@ const exList=()=>{const w=active()||{id:'',ex:(klPl()||{ex:[]}).ex},cz=exCz,q=nz
     :`<p class="cap" style="padding-left:0">It's not on the list. Type the full name and tap the button below.</p>`};
 const exCzH=()=>`<div class="czs" id="xcz">${CZ.map(([k,t])=>`<button data-a="exCzS" data-k="${k}" aria-pressed="${exCz===k}">${t}</button>`).join('')}</div>`;
 const exCzU=k=>{exCz=k;const s=$('#xcz'),x=s.scrollLeft;s.outerHTML=exCzH();$('#xcz').scrollLeft=k?x:0};
+/* Pole do mówienia rośnie razem z tekstem, a zaczyna od dwóch wierszy, bo przy otwartej klawiaturze lista pod nim ma na iPhonie jakieś 250 px. Nowe Safari robi to samo (field-sizing). */
+const rosnie=t=>{if(CSS.supports('field-sizing','content'))return;t.style.height='0';t.style.height=t.scrollHeight+t.offsetHeight-t.clientHeight+'px'};
 const exPick=(b,d)=>`${exCzH()}<input id="xn" placeholder="Search or type your own" aria-label="Exercise name" autocomplete="off" autocorrect="off" enterkeyhint="done"><div id="xl" style="margin-top:12px">${exList()}</div><button class="btn wide" style="margin-top:12px" id="xb" hidden data-a="${d}"${exE&&active()?` data-e="${active().ex.indexOf(exE)}"`:''}>${b}</button>`;
 const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Weight today','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Today\'s is already saved.':lw?'Last weight':''}</p><button class="btn wide" data-a="saveW">Save weight</button></div>`;
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
@@ -1123,7 +1127,7 @@ const A={
   wUndo(){const f=wUndoFn;wUndoFn=null;if(f)f()},
   histAll(d){const p=!!d&&d.v==='p';sheet('Workout history',`<div class="chips" style="margin:0 0 14px"><button data-a="histAll" data-v="l" aria-pressed="${!p}">List</button><button data-a="histAll" data-v="p" aria-pressed="${p}">Covers</button></div>${p?`<p class="cap" style="padding:0 0 12px">Every workout is a cover and a track made from your sets. Tap to listen.</p>${PLY.shelf()}`:TR.historiaAll()}`)},
   grajP(d){PLY.play(d.id,toast);gone()},
-  showW(d){const w=S.workouts[d.id];if(!w)return;if(w.kind)return sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.min}\u00a0min${w.m?' · '+cdist(w):''}</p><div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="delW" data-id="${esc(w.id)}">Delete</button></div>`);const al=PLY.albumOf(w.id);sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.imp===true||w.imp===1?'copied from notes':[w.end-w.start>6e4&&r((w.end-w.start)/60000)+' min',w.imp&&esc(zA(w.imp)),zPlN(w)&&pl(zPlN(w),'set','sets','sets')+' from the plan'].filter(Boolean).join(' · ')}</p>${al?PLY.tracks(al,1):`<div class="card">${w.ex.map(e=>`<div class="row"><div>${esc(e.name)}<small>${e.sets.map(s=>tg(e.name,num(s.w),esc(s.r))).join(' · ')}</small></div></div>`).join('')}</div>`}<div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="editW" data-id="${esc(w.id)}">Edit sets</button><button class="btn sec2" data-a="delW" data-id="${esc(w.id)}">Delete workout</button></div>${al?`<h3 class="fh" style="margin-top:24px">The album of this workout</h3>${PLY.big(al)}`:''}`)},
+  showW(d){const w=S.workouts[d.id];if(!w)return;if(w.kind)return sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)} · ${w.min}\u00a0min${w.m?' · '+cdist(w):''}</p><div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="delW" data-id="${esc(w.id)}">Delete</button></div>`);const al=PLY.albumOf(w.id);sheet(w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)}${w.imp===true||w.imp===1?' · '+'copied from notes':[w.end-w.start>6e4&&r((w.end-w.start)/60000)+' min',w.imp&&esc(zA(w.imp)),zPlN(w)&&pl(zPlN(w),'set','sets','sets')+' from the plan'].filter(Boolean).map(x=>' · '+x).join('')}</p>${al?PLY.tracks(al,1):`<div class="card">${w.ex.map(e=>`<div class="row"><div>${esc(e.name)}<small>${e.sets.map(s=>tg(e.name,num(s.w),esc(s.r))).join(' · ')}</small></div></div>`).join('')}</div>`}<div class="btns" style="margin-top:12px"><button class="btn sec2" data-a="editW" data-id="${esc(w.id)}">Edit sets</button><button class="btn sec2" data-a="delW" data-id="${esc(w.id)}">Delete workout</button></div>${al?`<h3 class="fh" style="margin-top:24px">The album of this workout</h3>${PLY.big(al)}`:''}`)},
   editW(d){const w=S.workouts[d.id];if(!w)return;
     sheet('Edit: '+w.name,`<p class="cap" style="padding-left:0">${esc(dlabel(w.date))}, ${dshort(w.date)}. Zero reps removes the set.</p>`+
       w.ex.map((e,ei)=>`<div class="ex ewx"><h3><span>${esc(e.name)}</span></h3><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':'kg'}</span><span>${jp(e.name)}</span><span></span></div>${e.sets.map((s,si)=>`<div class="set"><span>${si+1}</span><input inputmode="decimal" aria-label="${esc(e.name)}, set ${si+1}: weight" value="${esc(String(s.w).replace(',','.'))}" data-ew="${ei}:${si}:w"><input inputmode="numeric" aria-label="${esc(e.name)}, set ${si+1}: reps" value="${esc(s.r)}" data-ew="${ei}:${si}:r"><span></span>${['w','r'].map(f=>pasN('ew',`data-f="${ei}:${si}:${f}" data-l="Set ${si+1}, ${esc(short(e.name))}" data-st="${f==='w'?stepFor(e.name):1}"`)).join('')}</div>`).join('')}</div>`).join('')+
@@ -1321,7 +1325,7 @@ document.addEventListener('click',e=>{
   if(e.detail)shut.t=performance.now(); // liczone od końca rysowania: na wolnym telefonie drugie stuknięcie czeka w kolejce
 });
 document.addEventListener('input',e=>{
-  const t=e.target;t.removeAttribute('aria-invalid');
+  const t=e.target;t.removeAttribute('aria-invalid');if(t.className==='mwq')rosnie(t);
   if(t.id==='rn'){const x=S.routines[t.dataset.id],n=t.value.trim();if(x&&n){x.name=n;put('routines',x.id);klRys();document.querySelectorAll('[data-a=plNaz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n))}return}
   if(t.dataset.hn!=null){const n=t.value.trim(),e=hs&&hsE(t.dataset.hn);if(n&&e){e.n=n;e.sure=true;t.closest('.zpx').querySelector('.row>div').firstChild.textContent=n}return}
   if(t.id==='q'){if(t.value)$('#toast').classList.remove('on');flist()}else if(t.id==='g')pv(); // komunikat o poprzednim produkcie nie zasłania nowych wyników

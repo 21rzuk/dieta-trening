@@ -35,19 +35,19 @@ const PRZYBL=/^(kilk|par[eu]$)/; // „parę” to nie liczba, więc wynik zosta
 const MASA=[[/^(g|gr|gram(y|a|ow|ami)?)$/,1],[/^(ml|mililitr\w*)$/,1],[/^(dag|dkg|dek[ao]|dekagram\w*)$/,10],[/^setk[aei]$/,100],[/^(kg|kil[oa]|kilogram\w*)$/,1000],[/^(l|litr\w*)$/,1000]];
 /* „piwo 0,5” i „cola 0,33” to litry, a „mleko 1,5” i „śmietana 18” to tłuszcz z etykiety */
 const LITRY=/^(ale|piw|cola|wod|wodk|win|sok|napoj|sprit|fant|tonik|lemoniad|oranzad|kompot|cydr|radler|energetyk|szampan|prosecc)$/,TLUSZCZ={mlek:[.5,1.5,2,3.2,3.5,3.8],smietan:[12,18],smietank:[10,12,18,30,36]};
-const JEDN=[['łyżeczka',/^lyzecz(k\w+|ek)$/],['łyżka',/^lyz(k\w+|ek|ce)$/],['szklanka',/^szklan(k\w+|ek|ce)$/],['kubek',/^kub(ek|k[iae]|kow|kiem|kami|eczek|eczk\w+)$/],['garść',/^gars(c|ci|cia|cie|ciami|tk\w+|teczk\w+)$/],
-  ['kromka',/^(krom(k\w+|ek|eczk\w+)|skibk\w+|pajd\w+)$/],['plaster',/^plast(er|ry|ra|row|rem|rami|erek|erk\w+)$/],['miska',/^mi(sk[aie]|sek|seczk\w+)$/],['talerz',/^talerz\w*$/],['porcja',/^porcj\w+$/],
-  ['opak.',/^(opakowan\w+|paczk[aie]|paczuszk\w+|saszet\w+|kartonik\w*)$/],['woreczek',/^(worecz\w+|torebk\w+)$/],['puszka',/^pusz(k[aie]|ek)$/],['szt.',/^szt(uk[aie]?|uk)?$/],['kostka',/^kost(k[aie]|ek)$/],['główka',/^glow(k[aie]|ek)$/],['ząbek',/^zab(ek|k[iae]|kow)$/],
+const JEDN=[['łyżeczka',/^lyzecz(k\w+|ek)$/],['łyżka',/^(lyz(k\w+|ek|ce)|lych[aeyi]|lycho?m?)$/],['szklanka',/^szklan(k\w+|ek|ce)$/],['kubek',/^kub(ek|k[iae]|kow|kiem|kami|eczek|eczk\w+)$/],['garść',/^gars(c|ci|cia|cie|ciami|tk\w+|teczk\w+)$/],
+  ['kromka',/^(krom(k\w+|ek|eczk\w+)|skibk\w+|pajd\w*|pietk\w+)$/],['plaster',/^plast(er|ry|ra|row|rem|rami|erek|erk\w+)$/],['miska',/^mi(sk[aie]|sek|seczk\w+|ch[aeyi])$/],['talerz',/^talerz\w*$/],['porcja',/^porcj\w+$/],
+  ['opak.',/^(opakowan\w+|paczk[aie]|paczuszk\w+|saszet\w+|kartonik\w*)$/],['woreczek',/^(worecz\w+|torebk\w+)$/],['puszka',/^pusz(k[aie]|ek)$/],['szt.',/^(szt(uk[aie]?|uk)?|pet(ko|ka|ek|o|a))$/],['kostka',/^kost(k[aie]|ek)$/],['główka',/^glow(k[aie]|ek)$/],['ząbek',/^zab(ek|k[iae]|kow)$/],
   ['butelka',/^butel(k[aie]|ek)$/],['kieliszek',/^(kielisz\w+|lampk[aie])$/],['filiżanka',/^filizan\w+$/],['kufel',/^kuf(el|l[ae])$/],['gałka',/^(gal(k[aie]|ek)|kul(k[aie]|ek))$/],['miarka',/^(miar(k[aie]|ek)|scoop\w*)$/],
-  ['kawałek',/^(kawal(ek|k[iae]|kow|eczek)|dzwon(ek|k[oai]))$/],['kolba',/^kolb[aeyi]?$/],['słoik',/^sloi(k|ki|czek)$/],['tabliczka',/^tablicz(k[aie]|ek)$/],['szczypta',/^szczypt[aye]$/],['liść',/^lisc(ie|i)?$/],['trochę',/^(troch[ey]|troszk[ey]|troszeczk[ey]|odrobin\w+|ciut)$/]];
+  ['kawałek',/^(kawal(|y|ow|ek|k[iae]|kow|eczek)|dzwon(ek|k[oai])|trojka(t|ty|tow|cik\w*)|slajs\w*)$/],['rządek',/^(rzad(ek|k[iu]|kow)?|rzed(y|ow))$/],['pasek',/^pas(ek|k[iu]|kow)$/],['kęs',/^(kes(y|ow|ek|k[ia])?|gryz(y|ow|a|ek|k[ia])?)$/],['chochla',/^choch(l[aeio]?|el|elk\w+)$/],['pudełko',/^(pudel(ko|ka|ek)|wiader(ko|ka))$/],['kapka',/^(kapk[aei]|kropelk\w+)$/],['kolba',/^kolb[aeyi]?$/],['słoik',/^sloi(k|ki|czek)$/],['tabliczka',/^tablicz(k[aie]|ek)$/],['szczypta',/^szczypt[aye]$/],['liść',/^lisc(ie|i)?$/],['trochę',/^(troch[ey]|troszk[ey]|troszeczk[ey]|odrobin\w+|ciut)$/]];
 /* gramy jednostki, gdy produkt nie ma własnej: pierwszy pasujący wzorzec na nz(nazwa), '' = domyślnie, 0 = porcja produktu */
-const WAGA={'łyżeczka':[[/oliw|olej/,4.5],['',5]],'łyżka':[[/platki|otreb|nasion|siemi|pestk|slonecz|sezam|kakao|odzywk|maka|bulka tarta|wiork|rodzyn|parmezan/,10],[/^(ryz|kasza|makaron)/,20],['',15]],
+const WAGA={'łyżeczka':[[/oliw|olej/,4.5],['',5]],'łyżka':[[/platki|otreb|nasion|siemi|pestk|slonecz|sezam|kakao|odzywk|maka|bulka tarta|wiork|rodzyn|parmezan/,10],[/^(ryz|kasza|makaron)/,30],[/^(ziemniak|puree|kopytk)/,45],[/^(surowk|salatk|mizeri|groszek|kukuryd|fasol|ciecierz|soczewic|buraczk|kapusta|marchew|warzyw)/,30],['',15]],
   'szklanka':[[/platki|musli|granol/,90],[/borow|malin|truskaw|winogr|jagod/,150],['',250]],'kubek':[[/skyr|jogurt|serek|smietan/,0],['',250]],'garść':[[/borow|malin|truskaw|winogr|jagod|czeresn|wisni/,60],[/szpinak|salat|rukol|roszpon/,25],['',30]],
-  'kromka':[[/tost/,25],['',35]],'plaster':[[/^ser|gouda|edam|cheddar|mozzar/,20],[/^(arbuz|melon)/,250],[/^ogorek/,6],[/szynk|poledw|wedlin|kielb|salam/,15],[/boczek/,15],[/chleb/,35],[/karkow/,100],[/schab|piecz/,60],['',20]],
+  'kromka':[[/tost/,25],[/chrupk/,10],['',35]],'plaster':[[/^ser|gouda|edam|cheddar|mozzar/,20],[/^(arbuz|melon)/,250],[/^ogorek/,6],[/szynk|poledw|wedlin|kielb|salam/,15],[/boczek/,15],[/chleb/,35],[/karkow/,100],[/schab|piecz/,60],['',20]],
   'miska':[[/^kutia/,150],[/platki|musli|granol/,60],[/popcorn|chips|paluszk|krakers|chrupk|precelk/,40],[/salat[ay]|rukol/,80],['',300]],'talerz':[[/zupa|rosol|barszcz|zurek|krem|flaki/,350],['',0]],'porcja':[['',0]],'opak.':[[/feta|camemb|brie|plesn/,150],[/mozzar/,125],[/^twarog/,250],[/^serek wiej/,200],[/^(skyr|jogurt)/,150],[/^kabanos/,120],[/^parowk/,250],[/^tofu/,180],[/hummus/,200],[/^chips/,140],[/^paluszki sl/,200],[/^(orzech|migdal|pestk|rodzyn)/,150],[/^(szynka|ser zol)/,150],[/^zelk/,100],[/^orzesz|^pistac/,140],[/^(ciastk|herbatn|markiz|biszkopt)/,150],[/^(krakers|chrupk|precel|popcorn|wafle ryz|nachos)/,100],['',0]],'woreczek':[[/^(ryz|kasza)/,100],['',0]],
   'puszka':[[/cola|napoj/,330],[/piwo/,500],[/fasol|cieciez|ciecierz|kukur|grosz/,240],[/pomidor/,400],['',0]],'kostka':[[/czekol/,6],[/^(ser )?feta/,200],[/^twarog/,250],[/^tofu/,180],[/maslo|margar/,200],[/cukier/,4],['',0]],'kolba':[['',90]],'słoik':[[/^(dzem|powid|konfit)/,280],[/^(maslo orz|krem|pesto|hummus)/,300],[/ogork|papryk|oliwk/,350],['',500]],'ząbek':[['',4]],'główka':[[/brokul/,300],[/kapust/,1000],[/czosn/,40],['',400]],
   'butelka':[[/wino|prosec/,750],['',500]],'kieliszek':[[/wodk|whisk|rum|gin/,50],['',150]],'filiżanka':[[/espresso/,40],['',150]],'kufel':[['',500]],'gałka':[[/odzywk/,30],[/mozzar/,125],['',50]],'miarka':[['',30]],
-  'kawałek':[[/pizz/,120],[/sushi/,25],['',0]],'tabliczka':[['',100]],'szczypta':[['',.5]],'liść':[['',8]],jajko:[['',55]]};
+  'kawałek':[[/pizz/,100],[/sushi/,25],['',0]],'rządek':[[/czekol/,20],['',0]],'pasek':[[/czekol/,20],[/bocz|bekon/,10],[/kurcz|piers|indyk/,35],['',0]],'kęs':[['',20]],'chochla':[[/^sos/,60],['',150]],'pudełko':[[/^lody/,300],[/^(truskaw|malin|borow|jagod)/,250],['',0]],'kapka':[['',5]],'tabliczka':[['',100]],'szczypta':[['',.5]],'liść':[['',8]],jajko:[['',55]]};
 /* sztuka tam, gdzie domowa porcja z tabel USDA myli (pomidor 17 g to koktajlowy) albo jej brakuje */
 const SZT=[[/^tortilla pszen/,62],[/^pomidor(y|ki)? (kokt|cherry)/,15],[/^pomidory susz/,7],[/^pomidor/,150],[/^ogorek( obrany| ze sk|$)/,180],[/^parowk/,50],[/^nalesniki ze? /,100],[/^nalesnik/,75],[/^pierog/,28],[/^uszka/,8],[/^kluski slas/,28],[/^(kopytka|kluski)/,12],[/^(pyzy|knedl)/,65],[/^zraz/,110],[/^golabk/,150],[/^placki/,50],[/^racuch/,40],[/^krokiet/,100],
   [/^kabanos/,30],[/^paluszki ryb/,28],[/^(paluszki krab|surimi)/,17],[/^paluszki slone/,1.5],[/^chips/,2],[/^frytki/,6],[/^rodzynk/,.5],[/^(chrupki|precelki)/,3],[/^zelk/,3],[/^pianki/,6],[/^ptasie/,12],[/^biszkopty z gal/,12],[/^biszkopt/,5],[/^herbatnik/,7],[/^sucharek|^sucharki/,10],[/krewet/,10],[/^migdal/,1.2],[/^orzechy wlos/,5],[/^pistac/,.7],[/^orzech/,1.5],[/^orzesz/,.8],[/^winogr/,5],[/^borow/,1.5],[/^malin/,4],[/^jezyn/,5],[/^agrest/,4],[/^wisni/,6],[/^morela$/,40],[/^morele susz/,7],[/^(sliwki susz|suszone sliw)/,8],[/^kasztan/,10],[/^szparag/,18],[/^brukselk/,17],[/^rzodkiewk/,10],[/^arbuz/,2800],[/^melon/,800],[/^(mozzarella( swi| light|$)|ser camem|camem)/,125],[/^twarog/,250],[/^bagietka czos/,175],[/^bagietk/,250],[/^sledz (maryn|w oleju$)/,80],[/^(pulpet|klops)/,45],[/nugget/,18],[/^sushi/,25],[/^jajka sadz/,50],[/^skrzyd/,45],[/^kurczak pieczony \(cal/,600],[/^awokado/,140],[/^kielbasa slas/,120],[/^kielbasa (bial|gril|smaz|wieprz)/,100],[/^ananas$/,900],[/^kajzerk/,60],[/^grzanki$/,25],
@@ -125,7 +125,7 @@ function dania(T){
   for(let i=0;i<T.length;i++){const r=R(i),x=T[i];if(!r||x.cale||!T.some(t=>t.t==='w'&&t!==x))continue;const q=T.slice(i+1).find(t=>t.t==='w'),k=/^ma?c$/.test(r)&&/^donald/.test(R(i+1))||r==='taco'&&/^bell/.test(R(i+1))?2:1;
     if(!(k>1||SIEC.test(r)||/^ma[ck]$/.test(r)&&!T.slice(0,i).some(t=>t.t==='w')&&q&&(q.mc||/^(cheeseb|czi[sz]b|hamburg|nug)/.test(q.r))))continue;
     const m=LOKAL.find(l=>l[1]&&l[0].test(/^ma[ck]$/.test(r)?'maka':k>1&&r!=='taco'?'mcdonald':r));if(m)T.siec=m[1];T.splice(i,k);if(T[i]?.t==='w'&&T[i].r==='s')T.splice(i,1);if(T[i]?.t==='|'&&(!i||T[i-1].t==='|'))T.splice(i,1);i--}
-  for(let i=0;i<T.length-1;i++)if(T[i].t==='A'&&/^(kostka|tabliczka)$/.test(T[i].u||'')&&/^(milk[aię]|wed(el|la|lem)|wawel\w{0,2}|goplan\w|lindt\w{0,2}|ritter\w*|toblerone|studentsk\w+|alpen)$/.test(R(i+1)))T.splice(i+1,0,{...T[i+1],b:T[i+1].a,r:'czekolady',s:stem('czekolady')}); // „pięć kostek milki”
+  for(let i=0;i<T.length-1;i++)if(T[i].t==='A'&&/^(kostka|tabliczka|rządek|pasek)$/.test(T[i].u||'')&&/^(milk[aię]|wed(el|la|lem)|wawel\w{0,2}|goplan\w|lindt\w{0,2}|ritter\w*|toblerone|studentsk\w+|alpen)$/.test(R(i+1)))T.splice(i+1,0,{...T[i+1],b:T[i+1].a,r:'czekolady',s:stem('czekolady')}); // „pięć kostek milki”
   // „zestaw big mac z colą”, „mcroyal w zestawie”: do burgera z sieci dochodzą frytki (T.zest: jak duże). „Zestaw surówek” to surówka, a „zestaw nuggetsów” nuggetsy; tylko z sushi jest osobnym daniem
   for(let i=0;i<T.length;i++){if(!/^zestaw(u|em|ie|y|ow|ik)?$/.test(R(i))||T[i].cale||/^(sushi|maki|nigiri)$/.test(R(i+1))||/^sushi/.test(R(i-1))||T[i+1]?.t==='A'&&!/^nug/.test(R(i+2)))continue;if(!T.some(t=>t.t==='w'&&t!==T[i]&&!DO_ZEST.test(t.r))){T[i]={...T[i],s:'#zestaw'};continue} // samo „zestaw z maka”: nie wiadomo jaki, więc pytanie o kalorie
     let a=i,b=i+1,w=T[i].wlk||1;if(DO_ZEST.test(R(a-1))){if(/^powiek/.test(R(a-1)))w=1.3;a--}while(DO_ZEST.test(R(b))){if(/^powiek/.test(R(b)))w=1.3;b++}if(T[a-1]?.t==='p'&&T[a-1].r==='w')a--;
@@ -134,6 +134,8 @@ function dania(T){
     if(!r)continue;const n=R(i+1),w=z(i+1)?R(i+2):'',wW=T[i+1]?.t==='p'&&T[i+1].r==='w'?R(i+2):'';
     if(/^(kebab|doner|gyros)/.test(r)){let k=i+1;while(T[k]&&T[k].t!=='|'&&T[k].t!=='A'&&k<i+8&&!/^sos/.test(R(k)))k++;
       if(/^sos/.test(R(k))&&T[k-1]?.t!=='A'){const PS=/^(czosnk|ostr|lagodn|mieszan|pikantn|jogurt|majonez|koktajl|bial|czerwon|sredni|tysiac|wysp|barbec|bbq)/;let a=k,b=k+1;while(a>i+1&&(PS.test(R(a-1))||T[a-1].t==='i'&&PS.test(R(a-2))))a--;while(PS.test(R(b))||T[b]?.t==='i'&&PS.test(R(b+1)))b++;if(z(a-1)||T[a-1]?.t==='p'&&T[a-1].r==='w'||T[a-1]?.t==='i')a--;if(a>i)T.splice(a,b-a)}} // sos jest już w kebabie
+    if(/^kurcz/.test(r)&&!T[i].cale&&!/^(skrzyd|udk|piers|filet)/.test(w||n)){const cal=/^cal(y|ego)$/.test(R(i-1))||T[i-1]?.t==='f'&&/^ca[łl](y|ego)$/i.test(T[i-1].o||'');if(cal)T[i-1]={...T[i-1],t:'A',n:1,m:0,u:'szt.',ap:1,wlk:0,kaz:0};const p=/^pieczon/.test(R(i-1))||T[i-1]?.t==='p'&&T[i-1].r==='z'?i-2:i-1,A=T[p]?.t==='A'&&!T[p].m&&(!T[p].u||T[p].u==='szt.')&&(T[p].n<1||cal); // „cały kurczak”, „pół kurczaka”, „ćwiartka pieczonego kurczaka”: z całego kurczaka, a nie z piersi
+      if(A){if(p<i-1){T.splice(i-1,1);i--}if(/^pieczon/.test(R(i+1)))T.splice(i+1,1);if(!/^rozn/.test(w))T.splice(i+1,0,{...T[i],t:'p',r:'z'},{...T[i],r:'rozna',s:stem('rozna'),nar:0});i+=2;continue}}
     if(/^(penne|tagliatelle|fusilli|farfalle|rigatoni|fettuc+ine|linguine)$/.test(r))mk(i,'makaron');
     else if(/^dewolaj|^devolaj|^devolay/.test(r))mk(i,'volaille');
     else if(/^platk/.test(r)&&/^(migdal|kokos)/.test(n)&&!T[i].cale)mk(i,/^mig/.test(n)?'migdaly':'wiorki',/^mig/.test(n)?2:1); // „płatki migdałowe” to migdały, a nie owsiane
@@ -202,7 +204,8 @@ function dania(T){
     else if(/^ser(a|em)?$/.test(r)&&/^wiejsk/.test(n))mk(i,'serek');
     else if(/^plac(ek|ka|ki|kiem|kami|kow)$/.test(r)&&/^ziemniacz/.test(n)&&T[i+2]?.r==='po'&&/^wegiersk/.test(R(i+3)))T.splice(i+1,1);
     else if(r==='curry'&&/^kurcz/.test(w)&&T[i-1]?.t!=='w')[T[i],T[i+2]]=[{...T[i+2],nar:t0(i)},T[i]]; // „curry z kurczakiem i ryżem” to kurczak curry z ryżem, a nie przyprawa
-    else if(/^chil+i$/.test(r)&&!/^(con|sin)$/.test(n)&&T[i-2]?.t==='w'&&(T[i-1].t==='i'&&T[i-2].nar&&T.some((t,k)=>k<i&&t.t==='p'&&/^ze?$/.test(t.r))||T[i-1].t==='p'&&/^ze?$/.test(T[i-1].r)&&!/^(ryz|nach|ziemn|frytk|kasz|tortil|bulk|quesad|burrit|taco|hot|chleb)/.test(T[i-2].r)))T.splice(i,0,{...T[i],r:'papryczka',s:stem('papryczka')}),i++; // „makaron z krewetkami i chili”: papryczka, a nie miska chili con carne
+    else if(/^platk/.test(r)&&/^chil+i$/.test(n)||/^chil+i$/.test(r)&&(/^(mielon|suszon)/.test(n)||T[i+1]?.r==='w'&&/^platk/.test(T[i+2]?.r||'')))T.splice(i,T[i+1].t==='w'?2:3,{...T[i],r:'chili',s:stem('chili')},{...T[i],t:'p',r:'w'},{...T[i],r:'proszku',s:stem('proszku'),nar:0}); // „płatki chili”, „chili mielone”: szczypta przyprawy
+    else if(/^chil+i$/.test(r)&&!/^(con|sin)$/.test(n)&&!(T[i+1]?.r==='w'&&/^proszk/.test(T[i+2]?.r||''))&&T[i-2]?.t==='w'&&(T[i-1].t==='i'&&T[i-2].nar&&T.some((t,k)=>k<i&&t.t==='p'&&/^ze?$/.test(t.r))||T[i-1].t==='p'&&/^ze?$/.test(T[i-1].r)&&!/^(ryz|nach|ziemn|frytk|kasz|tortil|bulk|quesad|burrit|taco|hot|chleb)/.test(T[i-2].r)))T.splice(i,0,{...T[i],r:'papryczka',s:stem('papryczka')}),i++; // „makaron z krewetkami i chili”: papryczka, a nie miska chili con carne
     else if(/^barszcz/.test(r)&&/^bial(y|ego|ym)$/.test(n)||/^bial(y|ego|ym)$/.test(r)&&/^barszcz/.test(n))mk(i,'zurek',2);
     else if(/^salatk/.test(r)&&w==='feta')mk(i+1,'grecka',2);
     else if(/^(ciast(o|a|em|u)|plac(ek|ka|kiem))$/.test(r)&&/^jabl/.test(w))mk(i,'szarlotka',3);
@@ -375,6 +378,99 @@ function popraw(T,J){
         if(z===q1&&T[z-1].m&&z-1>q&&ile(l0,a)<0)z--} // „makaron nie ryż z kurczakiem”, „ryż nie kasza 200 g”: kurczak i 200 g zostają
       T.splice(a,z-a);i=a-1}}
   for(let k=0;k<T.length;k++)if(T[k].t==='|'&&(!k||T[k-1].t==='|'))T.splice(k--,1)}
+/* ---------- dopowiedzenie o rzeczy, która już padła ----------
+   „dorsz z frytkami i kapusta, a nie, zamiast frytek były ziemniaki”, „…, ale kurczak był smażony, nie pieczony”, „…, ryżu było 200 g”, „…, kompotu nie było”.
+   Zdanie jest pisane od nowa tak, jakby ktoś od razu powiedział dobrze: poprawiona rzecz stoi na swoim miejscu, a druga taka sama nie dochodzi. Gdy wcześniej jej nie było, nic się nie zmienia. */
+const DOPOW=/(^|[^a-z])(zamiast|byl[aoy]?|nie|przepraszam|sorry|sory|sorki|pardon|wroc|poprawka|pomylka|znaczy|tzn|czyli)(?![a-z])/,BYL=/^byl[aoy]?$/,PRZED=/^(a|ale|nie|oj|no|o|jednak|tylko|znaczy|tzn|czyli|przepraszam|sorry|sory|sorki|wroc|poprawka|pomylka|sumie|t(en|a|o|e))$/,
+  STANY=[/^(pieczon|smazon|got|ugot|surow|duszon|grillow|wedzon|panier)/,/^(bial|czarn|zolt|razow|pszenn|zytn|tostow)/,/%$/],
+  /* co zwykle stoi na tym samym miejscu talerza: „kurczak z ryżem i surówką, a nie, indyk” to indyk zamiast kurczaka, a nie zamiast surówki, która padła ostatnia */
+  MIEJSCA=[/^(kurcza|indy|schab|kotlet|mielon|wolow|wieprz|stek|ryb|dorsz|losos|tunczyk|pstrag|karpi?(a|em|u)?$|sledz|krewet|kaczk|ges$|karkow|golonk|zeber|kielbas|parow|tofu|pulpet|klops|gulasz)/,/^(ryz|kasz|ziemnia|fryt|makaron|pure|klus|kopyt|pyz|batat|peczak|kuskus|bulgur|quino)/,/^(surow|salat|mizeri|kapust|burak|buracz|brokul|fasol|marchew|ogor|pomidor|kalafior|szpinak|warzyw|coleslaw)/,
+    /^(kaw|herbat|sok|cola|coli|pepsi|wod|piw|win|kompot|lemoniad|kakao|sprit|fant)/,/^(chleb|bulk|bulec|bagiet|tost|kajzer|graham|rogal|pieczyw|chalk)/,/^(jabl|banan|grusz|pomarancz|mandaryn|truskaw|malin|borow|winogron|kiwi|arbuz|sliw|brzoskw)/,/^(szynk|poledwic|salam|wedlin|kabanos|pasztet|ser$|sera$|serem$|twarog|twaroz)/];
+/* „kurczak był suchy”, „zupa była gorąca”: opis, choć to samo słowo stoi w czyjejś nazwie („Gorąca czekolada”, „Biały ser”) */
+const OPIS=/^(such|gorac|tward|ostr|chud|chrup(iac|k)|kruch|bial|lekk|gorzk|slodk|slon|solon|kwasn|zimn|rzadk|gest|miekk|mieciutk|ciepl|cieplutk|mokr|mlod|star|swiez|dojrzal|cal|tlust|prost|zlot|szar|dobr|pyszn|smaczn|swietn|spor|ogromn)(y|i|a|e|ie)$/;
+/* „ziemniaki” → „ziemniakami”: rzecz wstawiona po „z” musi wyglądać jak dodatek. Końcówka nie musi być ładna, bo tego tekstu nikt nie widzi. */
+const zCzym=w=>NIEODM.test(nz(w))||/(ów|ej|ego|ych|ich|ą|em|mi)$/.test(w)?w:/[aę]$/.test(w)?w.slice(0,-1)+'ą':/[yie]$/.test(w)?w.slice(0,-1)+'ami':(/o$/.test(w)?w.slice(0,-1):/...ek$/.test(w)?w.slice(0,-2)+'k':w).replace(/([kg])$/,'$1i')+'em';
+export function dopow(tekst,kandydaci){tekst=String(tekst??'');if(!DOPOW.test(nz(tekst)))return tekst;const J=ix(kandydaci);
+  for(let n=0;n<8;n++){const t=raz(tekst,J);if(t===null||t===tekst)break;tekst=t}return tekst}
+function raz(s,J){
+  const T=kawalki(s,J,1),r=i=>T[i]?.r||'',f=i=>T[i]?.t==='f',sl=i=>T[i]?.t==='w',ze=i=>T[i]?.t==='p'&&/^ze?$/.test(r(i)),
+    zna=i=>sl(i)&&!T[i].bez&&!!trafienia({...T[i],traf:undefined},J),cecha=i=>sl(i)&&!T[i].bez&&!J.rzecz.has(T[i].s)&&(T[i].opc||STANY.some(x=>x.test(r(i)))||PRZYM.test(r(i))||/[sc]kie$/.test(r(i))), // „banana” wygląda jak przymiotnik, ale to rzecz
+    glowna=i=>zna(i)&&(!cecha(i)||!sl(i-1)&&!sl(i+1)), // „mielony” sam to kotlet, a w „kotlet mielony” tylko cecha
+    rzecz=k=>{let h=k;while(cecha(h)&&sl(h+1))h++;if(!glowna(h))return null;let b=h+1;while(cecha(b))b++;return{a:k,h,b}}, // „kiszonej kapusty”, „ryż biały”
+    faza=h=>{let a=h,b=h+1;while(cecha(a-1))a--;while(cecha(b))b++;return{a,h,b}},
+    cechy=(a,b,h)=>T.slice(a,b).filter((t,q)=>a+q!==h).map(t=>t.s), // „chleb wieloziarnisty, nie chleb pszenny, tylko…”: to nie ten sam chleb
+    gdzie=(x,od)=>{const X=cechy(x.a??x.h,x.b,x.h);let e=null;for(let i=0;i<od;i++)if(sl(i)&&T[i].s===T[x.h].s&&glowna(i)){const E=faza(i),C=cechy(E.a,E.b,i),w=C.some(c=>X.includes(c));if(X.length&&!w&&(C.length||ze(E.b)))continue;if(w||!e)e=E;else if(!e.w)e=E;if(w)e.w=1}return e},
+    prawa=k=>{while(T[k]&&!/^[|i]$/.test(T[k].t)&&!(f(k)&&(T[k].je||/^(nie|zamiast|a|ale|lecz|tylko|bo|potem|jeszcze)$/.test(r(k))||WROC.test(r(k)))))k++;return k},
+    cof=k=>{while(k>0&&(/^[|i]$/.test(T[k-1].t)||f(k-1)&&PRZED.test(r(k-1))))k--;return k}, // gdzie zaczyna się dopowiedzenie
+    tk=(a,b)=>s.slice(T[a].a,T[b-1].b),
+    odW=a=>T[a].a-(/(?:duż|mał|średni|wielk|ogromn)\p{L}*\s+$/iu.exec(s.slice(a?T[a-1].b:0,T[a].a))?.[0].length||0), // początek razem ze słowem „duża”
+    pisz=(c0,c1,...E)=>{let t=s.slice(0,T[c0-1].b)+s.slice(T[c1-1].b);for(const[a,b,x]of E.sort((x,y)=>y[0]-x[0]))t=t.slice(0,a)+x+t.slice(b);return t.replace(/([,;])(\s*[,;])+/g,'$1').replace(/^[\s,;]+/,'')},
+    ile=E=>T[E.a-1]?.t==='A'?E.a-1:T[E.b]?.t==='A'&&!sl(E.b+1)?E.b:-1, // ilość przed rzeczą albo tuż za nią
+    zam=(E,y0,y1,c0,c1)=>{let{a,b}=E;const A=ile(E);if(ze(y0)&&T[A===a-1?a-2:a-1]?.t==='p')y0++;const q=T[A],h=T.slice(y0,y1).findIndex((t,k)=>glowna(y0+k)),y=y0+Math.max(0,h);
+      if(q&&(T.slice(y0,y1).some(t=>t.t==='A')||!(q.m||q.n===1||(!q.u||q.u==='szt.')&&/[yi]$/.test(r(y))))){a=Math.min(a,A);b=Math.max(b,A+1)}
+      const nar=T[E.h].nar===1&&T[y0].t==='w',w=odW(y0);return pisz(c0,c1,[w<T[y0].a?odW(a):T[a].a,T[b-1].b,nar?s.slice(w,T[y].a)+zCzym(T[y].o)+s.slice(T[y].b,T[y1-1].b):s.slice(w,T[y1-1].b)])},
+    bezCzego=E=>{let{a,b}=E;const A=ile(E);if(A>=0){a=Math.min(a,A);b=Math.max(b,A+1)}if(T[a-1]?.t==='p'&&T[b]?.t==='i'&&T[b+1]?.nar===1)b++;else if(/^[ip]$/.test(T[a-1]?.t))a--;return[T[a].a,T[b-1].b,'']}; // „z ziemniakami i mizerią” bez ziemniaków to „z mizerią”
+  // „kurczaka było 200 g, a ryżu 150”, „cola była mała, a frytki duże”: drugie „było” domyślne
+  for(let i=1;i<T.length;i++)if(f(i)&&BYL.test(r(i))){let q=prawa(i+1);if(T[q]?.t==='|')q++;if(!f(q)||r(q)!=='a')continue;const x=rzecz(q+1),E=x&&gdzie({h:x.h,b:x.h+1},i),ce=x&&x.b>x.h+1,h=ce?x.h:x&&x.b-1,t=E&&s.slice(T[h].b);
+    if(t&&(ce||T[x.b]?.t==='A'||/^\s*(duż|mał|średni|wielk|ogromn)/i.test(t)||/^\s+\p{L}+\s*([,.;]|$)/u.test(t)&&!glowna(x.b)))return s.slice(0,T[h].b)+' było'+t}
+  for(let i=0;i<T.length;i++){
+    // „dwa jajka i chleb, nie, trzy jajka”, „dorsz z frytkami i surówką, a nie, to były ziemniaki”: poprawka czegoś, co nie padło jako ostatnie (ostatnie poprawia popraw niżej)
+    if(f(i)&&(r(i)==='nie'?!T[i+1]||T[i+1].t==='|'||WROC.test(r(i+1))||r(i+1)==='to'&&BYL.test(r(i+2))||T[i+1].t==='A'&&!/^a$/.test(r(i-1)):WROC.test(r(i))||r(i)==='to'&&BYL.test(r(i+1))&&T[i-1]?.t==='|')){
+      let y=i+1;while(T[y]&&(T[y].t==='|'||f(y)&&(r(y)==='nie'?!sl(y+1):PRZED.test(r(y))||BYL.test(r(y)))))y++;const c0=cof(i),y1=prawa(y);let h=y;while(h<y1&&!glowna(h))h++;
+      if(h<y1&&c0&&!(T[c0-1].t==='f')&&(T[i+1]?.t!=='A'||T[y].t==='A')){let E=gdzie({h,b:h+1},c0);const g=MIEJSCA.find(g=>g.test(r(h)));
+        if(!E&&g){const L=[];for(let q=0;q<c0;q++)if(glowna(q)&&g.test(r(q)))L.push(q);if(L.length===1)E=faza(L[0])}
+        let l=c0;while(l>0&&!/^[|ip]$/.test(T[l-1].t))l--;
+        if(E&&E.h<l&&(r(i)!=='nie'||T[i+1]?.t!=='A'||ile(E)>=0&&T[E.h].s===T[h].s)){
+          if(T.slice(h,y1).some(t=>t.t==='p')){while(T[E.b]?.t==='p'&&sl(E.b+1)&&E.b<c0){E.b+=2;while(cecha(E.b))E.b++}}
+          if(E.b<=c0)return zam(E,y,y1,c0,y1)}}}
+    if(r(i)==='zamiast'){let k=i+1;while(f(k)&&/^t(ych|ego|ej)$/.test(r(k)))k++;if(T[k]?.t==='A')k++;const x=rzecz(k),c0=cof(i),E=x&&gdzie(x,c0);if(!E||E.b>c0)continue;
+      let y=x.b;while(f(y)&&!/^(potem|jeszcze|tez|a|ale|zamiast)$/.test(r(y)))y++;if(T[y]?.t==='|'&&zna(y+1))y++;const y1=prawa(y);
+      if(y<y1&&T.slice(y,y1).some((t,q)=>zna(y+q)))return zam(E,y,y1,c0,y1);
+      let l=i;while(l>0&&!/^[|i]$/.test(T[l-1].t)&&!f(l-1))l--;if(E.b<=l&&l<i&&T.slice(l,i).some((t,q)=>zna(l+q)))return pisz(i,x.b,bezCzego(E));continue} // „z ziemniakami i mizerią, ale frytki zamiast ziemniaków”
+    if(r(i)==='nie'&&f(i)){let k=i+1;while(f(k)&&(BYL.test(r(k))||r(k)==='to'||NIEJ.test(r(k))))k++;const je=k>i+1&&NIEJ.test(r(k-1));if(ze(k))k++;const cale=je&&CALE.test(r(k));if(cale)while(f(k)||T[k]?.t==='A'||CALE.test(r(k)))k++;else if(CALE.test(r(k)))continue;const x=rzecz(k),c0=cof(i),E=x&&gdzie(x,c0);if(!E||E.b>c0)continue;if(cale){if(!T[x.b]||/^[|i]$/.test(T[x.b].t))return pisz(c0,x.b);continue} // „nie zjadłem całego chleba”: było go mniej, a nie jeszcze jeden
+      
+      let y=x.b;if(T[y]?.t==='|')y++;const ale=f(y)&&/^(tylko|ale|lecz|a)$/.test(r(y));if(ale){y++;while(f(y)&&(BYL.test(r(y))||r(y)==='to'))y++}const y1=prawa(y);
+      if(ale&&y<y1&&T.slice(y,y1).some((t,q)=>zna(y+q)))return zam(E,y,y1,c0,y1); // „a nie frytki, tylko ziemniaki”
+      if(!T[x.b]||/^[|i]$/.test(T[x.b].t)){if(je)return pisz(c0,x.b,bezCzego(E)); // „nie piłem kompotu”
+        let l=c0;while(l>0&&T[l-1].t!=='|')l--;let y0=l;while(f(y0)&&(BYL.test(r(y0))||PRZED.test(r(y0))))y0++;const c=cof(l);if(l&&E.b<=c&&y0<c0&&zna(y0)&&T.slice(y0,c0).every(t=>t.t==='w'||t.t==='A'))return zam(E,y0,c0,c,x.b)}continue} // „…, to był indyk, nie kurczak”
+    if(!sl(i))continue;
+    if(T[i-1]?.t==='p'){const x=rzecz(i),c0=cof(i-1); // „rosół, w rosole był makaron”, „chleb z serem, na chlebie było masło”: tam coś było, więc rosół i chleb zostają, a drugi nie dochodzi
+      if(x&&!ze(i-1)&&r(i-1)!=='bez'&&f(x.b)&&BYL.test(r(x.b))&&T[x.b+1]&&T[c0-1]?.t!=='f'&&gdzie(x,c0))return s.slice(0,T[i-1].a)+s.slice(T[x.b].b).trimStart();continue}
+    const x=rzecz(i);if(!x)continue;let c0=cof(i);const nowa=T[c0-1]?.t==='f'||f(i-1)&&!PRZED.test(r(i-1)),E=nowa?null:gdzie(x,c0); // „na kolację jajka były na miękko”, „potem kawa była z mlekiem”: to już druga
+    if(!E||E.b>c0){if(f(x.b)&&BYL.test(r(x.b))&&T[x.b+1]?.t==='p'&&/^(ze?|bez)$/.test(r(x.b+1))&&sl(x.b+2))return s.slice(0,T[x.b-1].b)+s.slice(T[x.b].b);continue} // „kawa była z mlekiem” to kawa z mlekiem
+    let k=x.b;if(r(k)==='jednak')k++;
+    if(r(k)==='nie'&&f(k)&&f(k+1)&&/^byl[ay]?$/.test(r(k+1))){const y1=prawa(k+2);let q=y1;if(T[q]?.t==='|')q++; // „kurczak nie był duży”: opis, a nie brak kurczaka (o braku mówi się „kurczaka nie było”)
+      if(f(q)&&/^(tylko|lecz|ale|a)$/.test(r(q))&&(cecha(q+1)||ze(q+1)))return s.slice(0,T[k].a)+'był '+s.slice(T[q+1].a); // „nie był smażony, tylko pieczony”
+      return s.slice(0,T[c0-1].b)+(T[y1]?s.slice(T[y1].a):'')}
+    if(r(k)==='nie'&&f(k)&&f(k+1)&&NIEJ.test(r(k+1))){let y=k+2;if(CALE.test(r(y))){if(!T[y+1]||/^[|i]$/.test(T[y+1].t))return pisz(c0,y+1);continue} // „jajek nie zjadłem wszystkich”
+      if(T[y]?.t==='|')y++;const ale=f(y)&&/^(tylko|ale|lecz)$/.test(r(y)),y0=y+1,y1=prawa(y0);
+      if(ale&&y0<y1&&T.slice(y0,y1).some((t,q)=>zna(y0+q)))return zam(E,y0,y1,c0,y1); // „ziemniaków nie było, tylko frytki”
+      if(!T[k+2]||/^[|i]$/.test(T[k+2].t)||f(k+2))return pisz(c0,k+2,bezCzego(E));continue} // „kompotu nie było”
+    if(r(k)==='to')k++;if(!f(k)||!BYL.test(r(k)))continue;const on=r(k)==='byl',zg=on?/[yi]$/:r(k)==='byla'?/a$/:/[eyi]$/,w0=T[k].b;k++;while(f(k)&&!/^(nie|a|ale|tylko|zamiast|potem|jeszcze|tez)$/.test(r(k)))if(r(k++)==='niz')return pisz(c0,Math.max(k,prawa(k))); // „ryżu było więcej niż warzyw”: porównanie
+    const roz=/^\s*(?:taki\p{L}*\s+)?((?:duż|mał|średni|wielk|ogromn)\p{L}*)(?=\s*(?:[,.;]|$))/iu.exec(s.slice(w0));if(roz)return s.slice(0,T[E.a].a)+roz[1]+' '+s.slice(T[E.a].a,T[c0-1].b)+s.slice(w0+roz[0].length); // „frytki były duże”
+    let y1=prawa(k);if(y1<=k)return pisz(c0,k);
+    /* opis, a nie jedzenie: „suchy”, „za gorąca”, „trochę za słona”, „suchy jak wiór”, „chrupiące i słone”, „smaczny, ale suchy” */
+    const opis=(i,dal)=>sl(i)?OPIS.test(r(i))||!zna(i)||!dal&&(cecha(i)||on&&zg.test(r(i))):T[i]?.t==='A'?/^(tro(ch|sz)|odrobin|ciut)/i.test(tk(i,i+1))&&!!T[i+1]&&!/^[|i]$/.test(T[i+1].t):f(i),
+      sam=(a,b,dal)=>T.slice(a,b).some((t,q)=>t.t==='w'&&zg.test(t.r)&&opis(a+q,dal))&&T.slice(a,b).every((t,q)=>opis(a+q,dal));
+    if(sam(k,y1))for(let q,e;;y1=e){q=y1;while(T[q]&&(/^[|i]$/.test(T[q].t)||/^(ale|lecz|choc|chociaz|a|i)$/.test(r(q))))q++;e=prawa(q);if(q===y1||e<=q||!sam(q,e,1))break}
+    else if(sl(k)&&T[k+1]?.t==='p'){if(cecha(k)&&!OPIS.test(r(k)))return pisz(c0,y1,[T[E.b-1].b,T[E.b-1].b,' '+tk(k,y1)]);if(opis(k,1))k++} // „zupa była pomidorowa z ryżem”, „herbata była gorąca z cytryną”
+    const Y=T.slice(k,y1); // „a chleb był świeży”, „kawa była rano”: o tej samej rzeczy, więc nie druga
+    let c1=y1;{let q=c1;if(T[q]?.t==='|')q++;if(f(q)&&r(q)==='a')q++;if(f(q)&&r(q)==='nie'){let z=q+1;while(cecha(z))z++;if(z>q+1&&(!T[z]||/^[|i]$/.test(T[z].t)))c1=z}} // „…, nie pieczony”
+    if(Y.every((t,q)=>cecha(k+q))){const L=[];for(let q=E.a;q<E.b;q++)if(q!==E.h&&STANY.some(g=>g.test(r(q))&&Y.some(t=>g.test(t.r))))L.push([T[q].a,T[q].b,'']);return pisz(c0,c1,[T[E.b-1].b,T[E.b-1].b,' '+tk(k,y1)],...L)} // „kurczak był smażony”
+    if(sam(k,Math.min(y1,prawa(k)))&&!Y.every((t,q)=>cecha(k+q))){ // „kurczak był suchy”: jeśli jest taki produkt („czekolada była gorzka”), to on, a jeśli nie, nic nowego
+      const G=trafienia({...T[E.h],traf:undefined},J),W=/^(ryz|makaron|kasz)/.test(r(E.h)),D=Y.filter(t=>t.t==='w'&&!(W&&/^such/.test(t.r))&&[...trafienia({...t,traf:undefined},J)||[]].some(([c,v])=>!v.lit&&G?.has(c)&&!G.get(c).lit));
+      return pisz(c0,c1,...(D.length?[[T[E.b-1].b,T[E.b-1].b,' '+D.map(t=>t.o).join(' ')]]:[]))}
+    if(Y[0].t==='A'&&Y.length===1||ze(k)&&Y[1]?.t==='A'&&Y.length===2){const A=ile(E),t=tk(y1-1,y1);return A>=0?pisz(c0,c1,[T[A].a,T[A].b,t]):pisz(c0,c1,[T[E.a].a,T[E.a].a,t+' '])} // „ryżu było 200 g”
+    if(Y[0].t==='p'){while(r(k)==='bez'&&T[y1]?.t==='i'&&sl(y1+1)&&UJETE.test(r(y1+1))&&T[y1+2]?.t!=='A')y1+=2; // „kawa była bez mleka i cukru”
+      const L=[];if(r(k)==='bez')for(let q=E.b;q<c0&&!/^[|A]$/.test(T[q].t)&&!f(q);q++)if(sl(q)&&T.slice(k,y1).some(t=>t.t==='w'&&t.s===T[q].s))L.push(bezCzego(faza(q)));
+      if(L.length)return pisz(c0,Math.max(c1,y1),...L); // „kawa z mlekiem i cukrem, kawa była bez cukru”
+      if(ze(k)){if(ze(E.b)&&sl(E.b+1)&&(T[k+1]?.nar!==1&&T[E.b+1].nar!==1||MIEJSCA[1].test(r(k+1))&&MIEJSCA[1].test(r(E.b+1))))return pisz(c0,c1,[T[E.b].a,T[E.b+1].b,tk(k,y1)]); // „surówka z kapusty, surówka była z marchewki”
+        if(T[E.h].s!=='zup')for(let q=E.h+1;q<E.b;q++)if(!STANY.some(g=>g.test(r(q)))||/^czarn/.test(r(q))&&/^mlek/.test(r(k+1)))L.push([T[q].a,T[q].b,''])} // „pierogi ruskie, a nie, pierogi były z mięsem”
+      let g=E.b;if(r(k)==='bez')while(ze(g)&&sl(g+1)&&g+1<c0){g+=2;while(cecha(g)&&g<c0)g++} // „kawa z mlekiem bez cukru”, a nie „kawa bez cukru z mlekiem”
+      return pisz(c0,Math.max(c1,y1),[T[g-1].b,T[g-1].b,' '+tk(k,y1)],...L)}
+    if(zna(k)&&!cecha(k))return zam(E,k,y1,c0,c1); // „ryba to był dorsz”
+    if(!Y.some((t,q)=>zna(k+q)))return pisz(c0,c1)} // „kurczak był pyszny”: nic nowego, więc nie drugi kurczak
+  return null}
 /* „piwo i jeszcze jedno”, „kawa, a potem druga”: to samo jeszcze raz */
 function znowu(T){const kr=i=>!T[i]||/^[|i]$/.test(T[i].t);
   for(let i=2;i<T.length;i++){const t=T[i];if(!kr(i+1)||!(t.t==='f'&&/^(drug(a|i|ie)|trzeci[ae]?)$/.test(t.r)||t.t==='A'&&t.n===1&&!t.m&&!t.u&&T[i-1].t==='f'))continue;
@@ -397,7 +493,7 @@ function para(T,J){for(let i=0;i<T.length;i++){const t=T[i];if(t.t!=='w'||t.nar=
 /* Tekst -> kawałki: {t:'w'} słowo, {t:'A'} ilość, {t:'p'} przyimek, {t:'i'} spójnik, {t:'f'} wypełniacz, {t:'|'} przecinek. */
 /* „kreatyna 5 g”, „dwie kapsułki omega 3”, „magnez i witamina D”: tabletki i kreatyna nie mają kalorii, więc nie pytamy o nie */
 const SUPLE=/(^|[\s,;(+])((?:(?:\d+(?:[.,]\d+)?|jedn\p{L}+|dwie|dwa|trzy|cztery|pół|pol|g|gr|mg|gram\p{L}*|(?:łyżeczk|lyzeczk|miark|tabletk|kapsu[łl]k|saszetk|porcj)\p{L}*)\s+)*(?:kreatyn\p{L}*|witamin[yaęeąi]?(?:\s+[a-ek]\s?\d{0,2}(?![\p{L}\d]))?|magnez\p{L}{0,2}|omeg[aęeąi]?(?:[\s-]*3)?|cynk\p{L}{0,2}|probiotyk\p{L}{0,2}|elektrolit\p{L}{0,3}|melatonin\p{L}?|(?:tabletk|kapsu[łl]k)[aięeą])(?:\s+\d+(?:[.,]\d+)?\s*(?:g|gr|mg|µg|mcg|iu|jm|gram\p{L}*|(?:łyżeczk|lyzeczk|miark|tabletk|kapsu[łl]k|saszetk)\p{L}*))?)(?![\p{L}\d])/giu;
-function kawalki(tekst,J){
+function kawalki(tekst,J,surowe){
   const src=String(tekst??'').slice(0,600).replace(/(^|\s)(?:(?:o\s+)?w\s?pół\s+do\s+[a-zóą]+|kwadrans\s+(?:po|przed)\s+[a-zóą]+|za\s+(?:pięć|dziesięć|piętnaście|kwadrans|dwadzieścia)\s+[a-zóą]+a|między\s+\d{1,2}(?:[:.]\d\d)?\s+a\s+\d{1,2}(?:[:.]\d\d)?|o\s+\d{1,2}(?:[:.]\d\d)?|\d{1,2}:\d\d)(?=[\s,;]|$)/gi,m=>' '.repeat(m.length)).replace(SUPLE,(m,p,x)=>p+' '.repeat(x.length)).replace(/ (?:od (?:\p{L}+ )?kur(?:y|ek|ki)?(?: z wolnego wybiegu)?|z (?:wolnego )?wybiegu)(?!\p{L})/giu,m=>' '.repeat(m.length)).replace(/(kebab\p{L}*) na talerzu(?! z fryt)/giu,'$1 z frytkami').replace(/(kebab\p{L}*) na talerzu/giu,'$1           ').replace(/żywiec zdrój|zywiec zdroj/gi,m=>'woda'.padEnd(m.length)),R=[],re=/\d+(?:[.,]\d+)?\s*%|\d+\/\d+|\d+(?:[.,]\d+)?|[½¼¾]|\p{L}+|[,;.\n+&:]/gu;let m;
   while(m=re.exec(src))R.push({o:m[0].toLowerCase(),r:nz(m[0]),a:m.index,b:re.lastIndex,k:R.length});
   if(!R.some(x=>/^czosn/.test(x.r)))for(const x of R)if(/^zab(k[aieo]|ce)$/.test(x.r))x.r='zabkas'; // Żabka, a nie ząbek czosnku
@@ -454,12 +550,12 @@ function kawalki(tekst,J){
     if(n===0){i=j;continue}
     if(j>i||mm&&mm!==1&&u.length>2||uu&&!(prev?.t==='p'&&!/([ąa]|em|ami)$/.test(R[j].o))){
       if(!(j>i)&&uu==='trochę'&&/^(ponad|mniej|wiecej|powyzej|ponizej)$/.test(R[j+1]?.r)){i++;continue} // „trochę ponad 100 g”
-      if(mm||uu)j++;if(/^ły/.test(uu)&&/^(stolow|plask)/.test(R[j]?.r||''))j++; // „łyżka stołowa”
+      if(uu&&/^(pajd|lych|mich|kawal(y|ow)?$|pet[oa]$)/.test(u))wlk=(wlk||1)*(/^pe/.test(u)?2.5:/^p/.test(u)?1.6:1.3);if(/^paski$/.test(u||'')&&n==null)n=4;if(mm||uu)j++;if(/^ły/.test(uu)&&/^(stolow|plask)/.test(R[j]?.r||''))j++; // „łyżka stołowa”
       const gz=R[i-(R[i-1]?.r==='.'?2:1)]?.r;
       T.push({t:'A',n:n??1,m:mm||0,u:uu||'',ap,wlk,kaz,raz:/^(x|razy)$/.test(R[i-1]?.r||''),h:!mm&&!uu&&n>=5&&n<=24?/^(po|przed|od|godz\w*)$/.test(gz)?2:/^(kolo|okolo|ok)$/.test(gz)?1:0:0,a:x.a,b:R[j-1].b});wlk=kaz=0;i=j;continue}
     if(DUZY.test(r)||MALY.test(r)||SREDNI.test(r)){const nie=/^(nie|niezbyt)$/.test(R[i-1]?.r)||/^(za|zbyt)$/.test(R[i-1]?.r)&&R[i-2]?.r==='nie',v=nie?1:DUZY.test(r)?1.3:MALY.test(r)?.7:1,nx=R[i+1]?.r||'';
       if(prev?.t==='w'&&(!/^[a-z]/.test(nx)||/^(i|oraz|plus|a)$/.test(nx)||PRZYIM.test(nx)||zgoda(r,prev.r)&&!zgoda(r,nx)))prev.wlk=v;else wlk=v;i++;continue} // „frytki duże i jajko”: duże są frytki, a nie jajko
-    if(/^(grub|cienk|peln|solidn|porzadn|ladn)/.test(r)&&R[i+1]&&jedn(R[i+1].r)){wlk=/^grub/.test(r)?1.3:/^cienk/.test(r)?.7:wlk;i++;continue} // „gruba kromka chleba”, „pełna miska zupy”
+    if(/^(grub|cienk|peln|solidn|porzadn|ladn|plask)/.test(r)&&R[i+1]&&jedn(R[i+1].r)){wlk=/^grub/.test(r)?1.3:/^cienk/.test(r)?.7:wlk;i++;continue} // „gruba kromka chleba”, „pełna miska zupy”
     if(r==='mini'&&!x.cale&&/^[a-z]{3}/.test(R[i+1]?.r||'')&&!/^(i|oraz|z|ze|marchew\w*)$/.test(R[i+1].r)){wlk=.5;i++;continue} // „mini pizza” to nie marchewka mini
     if(/^gorac/.test(r)&&/^czekolad/.test(R[i+1]?.r)){T.push({...x,b:R[i+1].b,t:'w',r:'kakao',s:stem('kakao'),nar:0});i+=2;continue} // „gorąca czekolada” to napój
     if(r==='po'&&masa(R[liczba(i+1)?.[1]]?.r||'')){kaz=1;i++;continue} // „2 kotlety po 100 g”
@@ -512,6 +608,7 @@ function kawalki(tekst,J){
     if(PRZYIM.test(r)){T.push({...x,t:'p'});i++;continue}
     slowo(x);i++}
   for(const x of T)if(x.t==='w'&&!x.s)x.s=x.r;
+  if(surowe)return T;
   if(J)popraw(T,J),znowu(T),albo(T,J),para(T,J);
   for(let i=T.length-2;i>0;i--)if(T[i].opc&&T[i-1].t==='|'&&T[i+1].t==='|')T.splice(i,2); // „serek wiejski, cały, 200 g”
   // „jajecznica z trzech jajek”: jajka mówią, ile jest jajecznicy, nie są osobnym produktem
@@ -558,7 +655,8 @@ export function indeks(kandydaci){
     for(const[re,ss,k=0,kara=c.kg]of INACZEJ)if(re.test(gl))for(const s of ss)(post.get(s)||post.set(s,[]).get(s)).push({c,k,r:s,kara,rdzen:1});
     for(const[s,re]of DOM)if(re.test(gl))(c.dom||(c.dom=[])).push(s);
     if(c.stan&&!f.rc){const rod=rodzaj(n);rody.has(rod)?rody.get(rod).push(c):rody.set(rod,[c])}});
-  return{post,rody,naz,glowy,cale,bezy,voc:[...post.keys()].filter(s=>s.length>=4)}}
+  const rzecz=new Set([...glowy].filter(g=>!/^(czekoladowe|grzane|bita|czarne|czerwone|suszon[ae]|weganski|zrazowa)$/.test(g)).map(stem));
+  return{post,rody,naz,glowy,rzecz,cale,bezy,voc:[...post.keys()].filter(s=>s.length>=4)}}
 // „kanapka z łososiem”, „bułka z kurczakiem i pomidorem”: na pieczywie leży trochę, a nie porcja obiadowa. Twaróg albo serek, który ktoś już wpisywał, zostaje w jego porcji, a „serek wiejski” do bułki to cały kubek
 const PIECZYWO=/^(chleb|bulk|bajg|tost|grzank|ciabat|bagiet|pumpern|chalk|pita|rogal|croissant|tortilla p)/,NACHLEB=/^(losos|tunczyk|makrel|pstrag|piers|filet|schab|indyk|kurczak \(|kurczak pieczon|poledwic|karkowk|twarog|serek|pomidor|ogorek|papryk|rzodkiew)/;
 const PLASTRY=/^(ser (zolt|goud|edam|chedd|mozz|topiony w)|szynk|salami|poledwic|wedlin|baleron|filet z (kurczaka|indyka) wedlin)/; // plasterki: jeden na kromkę, a na pierwszą półtora
@@ -621,6 +719,7 @@ function okreslenia(T,J){
   return T}
 
 export function zdanie(tekst,kandydaci){
+  tekst=dopow(tekst,kandydaci);
   const J=ix(kandydaci),T=okreslenia(kawalki(tekst,J),J),memo=new Map,od=[];
   T.kino=/(^|[^a-z])kin(o|ie|a)([^a-z]|$)/.test(nz(tekst));
   for(const t of T)if(t.nar===.7&&!J.glowy.has(t.r))t.nar=0; // „z szynka” to mianownik bez ogonka, „z kurczaka” na pewno dopełniacz
@@ -829,14 +928,14 @@ function ilosc(w,T,J){
   const cala=()=>{const s=szt(),j=A||!S.length?0:jednaSzt(S[0].r,f,f.units);return roz&&f.dg>0?f.dg:j?j:!f.raz&&s>=40&&s<=250&&[.25,1/3,.5,.75].some(u=>Math.abs(f.g-u*s)<=.6)?s:f.g};
   const porc=znany?cala():zTab(PORC,n)||f.g||100;let g,k=1,jed='';
   // „naleśnik z dżemem”, „parówka”: słowo w liczbie pojedynczej to jedna sztuka
-  const jeden=!A&&S.length&&!znany&&!/[iy]$|^(kartofl|grul)e$|^jajka$/.test(S[0].r)&&/[iy]$|^jajka$/.test(slowa(n)[0])&&stem(S[0].r)===stem(slowa(n)[0])&&zTab(SZT,n)>=15?zTab(SZT,n):0;
+  const jeden=!A&&S.length&&!znany&&!/[iy]$|^(kartofl|grul)e$|^(jajka|skrzydelka|skrzydelek)$/.test(S[0].r)&&/[iy]$|^(jajka|skrzydelka)$/.test(slowa(n)[0])&&stem(S[0].r)===stem(slowa(n)[0])&&zTab(SZT,n)>=15?zTab(SZT,n):0;
   const kino=!A&&!znany&&/^popcorn/.test(n)&&(roz||T.kino);if(kino){g=wlk<1?60:wlk>1?150:100;sure=false} // „średni popcorn”: kubełek z kina, a nie garść
   else if(jeden)g=jeden*wlk;else if(!A)g=w.dok?60:porc*wlk*(porc<100?1:w.zup?1/3:w.nac&&(!znany||/^(losos|piers|filet|schab|indyk|kurczak)/.test(n))?w.nac:1)*(!znany&&w.razy||1);
   else if(gr){g=gr;if(/ such/.test(n)&&g>150)sure=false}
   else if(A.u==='trochę'){g=porc>15?porc/2:porc;sure=false}
   else if(!A.u||A.u==='szt.'){k=A.n;jed='szt.';g=k*wlk*(/^chleb/.test(n)&&k<1?500:szt());if(/^chleb/.test(n)&&!(/^chleb tost/.test(n)&&T[w.o.j]?.t==='p'&&PO_Z.test(T[w.o.j].r)))sure=false}
   else{k=A.n;jed=A.u==='jajko'?'':A.u;const u=wl(A.u)||zTab(WAGA[A.u],n);g=k*wlk*(u||(A.u==='talerz'||znany?f.g:porc));if(A.u==='jajko')k=1;
-    if(/^(opak|kawa|puszka|woreczek|miska|talerz)/.test(A.u)&&(!u||A.u==='opak.'&&!wl(A.u))&&!f.rc&&!(A.u[0]==='k'?CIASTO.test(n):A.u!=='opak.'&&porc>=200))sure=false} // „kawałek sernika” i „talerz bigosu” to zwykła porcja
+    if(/^(opak|kawa|puszka|woreczek|miska|talerz|pudeł|rządek|pasek)/.test(A.u)&&(!u||A.u==='opak.'&&!wl(A.u))&&!f.rc&&!(A.u[0]==='k'?CIASTO.test(n):A.u!=='opak.'&&porc>=200))sure=false} // „kawałek sernika” i „talerz bigosu” to zwykła porcja
   return{name:f.name,g:g<10?Math.round(g*10)/10:Math.round(g),kcal:f.kcal,p:f.p,f:f.f,c:f.c,n:k,jed,roz,...w.gole?.length?{sure:false,inne:w.gole.slice(0,2).map(f=>({name:f.name,g:Math.round(f.g*k),kcal:f.kcal,p:f.p,f:f.f,c:f.c}))}:{sure:!!sure,inne:sure?[]:inne(w,c,gr,J,dwa)}}}
 /* Co podsunąć pod „sprawdź, czy o to chodzi”: przy podanych gramach to samo po ugotowaniu albo przed nim, potem inne produkty o tych słowach. Bez tych, które mają prawie te same kalorie, bo taka zamiana nic nie zmienia. */
 function inne(w,c,gr,J,dwa){const drugi=/ (such|surow)/.test(c.n)?/ (ugotowan|pieczon)/:/ (such|surow)/,o=[],rozne=x=>x.f!==c.f&&!o.includes(x.f)&&Math.abs(x.f.kcal-c.f.kcal)>.1*c.f.kcal&&(gr||!c.stan||!drugi.test(x.n)); // bez gramów porcja jest z talerza, więc tyle samo suchego ryżu to byłoby trzy razy za dużo

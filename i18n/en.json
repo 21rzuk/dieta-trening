@@ -1619,6 +1619,9 @@
   "· na stronę": "· per side",
   "Edytuj plan {0}": "Edit plan {0}",
   "Zrobione dziś": "Done today",
+  "Zrobiony dziś": "Done today",
+  "Zapisane dziś": "Logged today",
+  "Zapisane:": "Logged:",
   "Cardio": "Cardio",
   "Dystans, inny dzień albo inne cardio": "Distance, another day or other cardio",
   ", zrobiony w tym tygodniu": ", done this week",
@@ -3183,7 +3186,10 @@
   "#zpt",
   "$1 kcal",
   "$1 $2 kcal",
-  "#sheet.mow"
+  "#sheet.mow",
+  "content",
+  "mwq",
+  "field-sizing"
  ],
  "porcje": {
   "puszka": "can",

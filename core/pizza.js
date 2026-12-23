@@ -35,6 +35,8 @@ const slowa=t=>{const o=[],re=/[\p{L}]+|\d+|[,:+-]/gu;let m;while(m=re.exec(t))o
 function pizzaMenu(tekst){
   const caly=tekst,pory=/pory roku/i.test(tekst);tekst=nazwy(tekst);if(!/pizz/i.test(tekst))return null;
   tekst=tekst.replace(/(^|[\s,])na (?:bardzo )?(?:cienk|grub|włosk|klasyczn|puszyst)\p{L}* (?:cie[sś]cie|spodzie)/giu,'$1').replace(/(pizz\p{L}+) (?:quat?tro form+ag+i|4 sery)/giu,'$1 cztery sery'); // ciasto nie zmienia składu, a zagubione robiło z pizzy osiem rzeczy
+  // „dwa kawałki pizzy z ośmiu”: ktoś sam powiedział, na ile była pokrojona
+  tekst=tekst.replace(/(^|[\s,])(\d|jeden|dwa|trzy|cztery|pięć|sześć)? ?kawał\p{L}* (pizz[^,]*?) z(?:e)? (\d+|czterech|sześciu|ośmiu|dziesięciu|dwunastu)(?: kawałków)?(?=$|[\s,.])/giu,(c,a,n,p,z)=>{const N=+n||1+['jeden','dwa','trzy','cztery','pięć','sześć'].indexOf((n||'jeden').toLowerCase()),Z=+z||{czterech:4,sześciu:6,ośmiu:8,dziesięciu:10,dwunastu:12}[z.toLowerCase()];return Z>=4&&Z<=16&&N<=Z?a+Math.round(N/Z*CALA)+' g '+p:c});
   const T=slowa(tekst),P=[];let wy='',od=0;
   for(let i=0;i<T.length;i++){if(!/^pizz(a|e|y|ke|ka|ki)$/.test(T[i].r))continue;
     let j=i+1;const im=[];if(ZNANE[T[j]?.r])im.push(T[j++]);while(T[j]&&im.length<3&&NAZWA.test(T[j].r)&&!LACZ.test(T[j].r)&&!SPOD.test(T[j].r)&&!OPIS.test(T[j].r)&&!DOD.some(d=>d[0].test(T[j].r)))im.push(T[j++]); // „capricciosa”, „quattro stagioni”
@@ -84,4 +86,4 @@ function burgerDodaj(w,P,BASE){let i=0;
   return w.map(x=>{if(x.brak||x.name!=='Burger domowy'||!P[i])return x;const D=P[i++].map(d=>({...d,g:d.g*Math.max(1,Math.round(x.g/300)),f:BASE.find(f=>f.name===d.p)})).filter(d=>d.f),g=x.g+D.reduce((s,d)=>s+d.g,0),na=k=>(x[k]*x.g+D.reduce((s,d)=>s+d.f[k]*d.g,0))/g;if(!D.length)return{...x,sure:1};
     return{...x,sure:1,name:'Burger: '+D.map(d=>d.n).join(', '),g:Math.round(g/5)*5,kcal:na('kcal'),p:na('p'),f:na('f'),c:na('c'),pz:1}})}
 /* zdanie z menu → rozpoznane rzeczy; czytaj(tekst) to zwykłe rozumienie zdania */
-export function zMenu(s,czytaj,BASE){s=s.replace(/(^|[\s,])steak(?! fries)/gi,'$1stek');const b=burgerMenu(s),p=pizzaMenu(b?b.txt:s);let w=czytaj(p?p.txt:b?b.txt:s);if(p)w=pizzaDodaj(w,p.P,BASE);return b?burgerDodaj(w,b.P,BASE):w}
+export function zMenu(s,czytaj,BASE){s=s.replace(/(^|[\s,])steak(?! fries)/gi,'$1stek');const b=burgerMenu(s),p=pizzaMenu(b?b.txt:s);let w=czytaj(p?p.txt:b?b.txt:s);const{siec,zest}=w;if(p)w=pizzaDodaj(w,p.P,BASE);if(b)w=burgerDodaj(w,b.P,BASE);w.siec=siec;w.zest=zest;return w}

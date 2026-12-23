@@ -158,7 +158,7 @@ pół świeżej bagietki|^bagietka 113 138
 100 g dobrego sera|^ser zolty 90 110
 dwa świeże ogórki|^ogorek 324 396
 kawa i kawałek pysznego sernika|^kawa czarna 225 275; ^sernik 108 132
-kawa i dwa kawałki domowej pizzy|^kawa czarna 225 275; ^pizza margherita 216 264
+kawa i dwa kawałki domowej pizzy|^kawa czarna 225 275; ^pizza margherita 160 264
 dwa zimne piwa|^piwo jasne 900 1100
 dwa dojrzałe banany|^banan 212 260
 dwie słabe herbaty|^herbata czarna 450 550
@@ -244,7 +244,7 @@ po drugiej kawa i ciastko|^kawa czarna 225 275; ^ciastka maslane 18 22
 drugi kotlet i ziemniaki|^kotlet mielony 108 132; ^ziemniaki 225 275
 druga kanapka z serem|^chleb pszenny 32 39; ^ser zolty 27 33
 druga porcja zupy pomidorowej|^zupa pomidorowa 360 440
-trzeci kawałek pizzy|^pizza margherita 108 132
+trzeci kawałek pizzy|^pizza margherita 80 132
 drugi kawałek sernika|^sernik 108 132
 druga szklanka mleka|^mleko 2 234 286
 kawa, a potem druga|^kawa czarna 225 275; ^kawa czarna 225 275
@@ -618,3 +618,162 @@ jajka kurze|^jajko 90 110
 jajka przepiórcze|^jajko przepiorcze 16 20
 pizza czy coś|^pizza margherita 270 330
 kawa czy tam herbata|^kawa czarna 225 275
+# dopowiedzenie o rzeczy, która już padła, choć nie jako ostatnia: podmienia ją na miejscu, a nie dokłada drugiej
+na obiad był dorsz z frytkami i kiszona kapusta, a nie, zamiast frytek były ziemniaki|^dorsz 150 150; ^ziemniaki 250 250; ^kapusta kiszona 100 100
+na obiad dorsz z frytkami i kiszona kapusta, zamiast frytek były ziemniaki|^dorsz 150 150; ^ziemniaki 250 250; ^kapusta kiszona 100 100
+dorsz z frytkami, a nie, zamiast frytek ziemniaki|^dorsz 150 150; ^ziemniaki 250 250
+dorsz z frytkami, zamiast frytek ziemniaki|^dorsz 150 150; ^ziemniaki 250 250
+dorsz z frytkami i surówką, a nie frytki tylko ziemniaki|^dorsz 150 150; ^ziemniaki 250 250; ^surowka z kapusty .col 150 150
+dorsz z frytkami i surówką, nie frytki tylko ziemniaki|^dorsz 150 150; ^ziemniaki 250 250; ^surowka z kapusty .col 150 150
+dorsz z frytkami i surówką, nie z frytkami tylko z ziemniakami|^dorsz 150 150; ^ziemniaki 250 250; ^surowka z kapusty .col 150 150
+kurczak z ryżem i brokułami, ale kurczak był smażony, nie pieczony|^piers z kurczaka smazo 150 150; ^ryz bialy ugotowany 200 200; ^brokul 200 200
+kurczak z ryżem i brokułami, kurczak był smażony|^piers z kurczaka smazo 150 150; ^ryz bialy ugotowany 200 200; ^brokul 200 200
+kurczak z ryżem i brokułami, ale kurczak był smażony|^piers z kurczaka smazo 150 150; ^ryz bialy ugotowany 200 200; ^brokul 200 200
+kurczak pieczony z ryżem, ale kurczak był smażony, nie pieczony|^piers z kurczaka smazo 150 150; ^ryz bialy ugotowany 200 200
+jajka na miękko i chleb z masłem, jajka były sadzone|^jajka sadzone .2 szt.. 100 100; ^chleb pszenny 35 35; ^maslo 10 10
+schabowy z ziemniakami i mizerią, ale zamiast ziemniaków frytki|^kotlet schabowy panier 150 150; ^frytki pieczone 150 150; ^mizeria 150 150
+schabowy z ziemniakami i mizerią, zamiast mizerii surówka z kapusty|^kotlet schabowy panier 150 150; ^ziemniaki 250 250; ^surowka z kapusty .col 150 150
+kanapka z serem i kawa z mlekiem, ale kawa była bez mleka|^chleb pszenny 35 35; ^ser zolty gouda 30 30; ^kawa czarna 250 250
+owsianka z bananem i kawa, zamiast banana jabłko|^owsianka z jablkiem i 300 300; ^kawa czarna 250 250
+owsianka z bananem i kawa, a nie, zamiast banana było jabłko|^owsianka z jablkiem i 300 300; ^kawa czarna 250 250
+rosół, schabowy z ziemniakami i kompot, a nie, kompotu nie było|^rosol z makaronem 400 400; ^kotlet schabowy panier 150 150; ^ziemniaki 250 250
+rosół, schabowy z ziemniakami i kompot, kompotu nie było|^rosol z makaronem 400 400; ^kotlet schabowy panier 150 150; ^ziemniaki 250 250
+rosół, schabowy z ziemniakami i kompot, ale kompotu nie piłem|^rosol z makaronem 400 400; ^kotlet schabowy panier 150 150; ^ziemniaki 250 250
+frytki zamiast ziemniaków|^frytki pieczone 150 150
+schabowy, zamiast ziemniaków frytki|^kotlet schabowy panier 150 150; ^frytki pieczone 150 150
+burger, zamiast frytek sałatka|^burger domowy 300 300; ^salatka jarzynowa 150 150
+dwa jajka i bułka, zamiast bułki dwie kromki chleba|^jajko 100 100; ^chleb pszenny 70 70
+kurczak z ryżem, zamiast ryżu 200 g kaszy|^piers z kurczaka piecz 150 150; ^kasza gryczana ugotowa 200 200
+kurczak z ryżem 150 g, zamiast ryżu kasza|^piers z kurczaka piecz 150 150; ^kasza gryczana ugotowa 150 150
+kurczak z ryżem i brokułami, ryżu było 200 g|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200; ^brokul 200 200
+kurczak z ryżem i brokułami, kurczaka było ze 150 gram|^piers z kurczaka surow 150 150; ^ryz bialy ugotowany 200 200; ^brokul 200 200
+kurczak z ryżem i brokułami, kurczaka było 200 g, a ryżu 150|^piers z kurczaka surow 200 200; ^ryz bialy ugotowany 150 150; ^brokul 200 200
+jajka i chleb z masłem, jajka były trzy|^jajko 150 150; ^chleb pszenny 35 35; ^maslo 10 10
+jajka i chleb z masłem, chleba były dwie kromki|^jajko 100 100; ^chleb pszenny 70 70; ^maslo 10 10
+kawa i kanapka z serem, kawa była z mlekiem|^kawa z mlekiem 250 250; ^chleb pszenny 35 35; ^ser zolty gouda 30 30
+kawa z cukrem i kanapka z serem, kawa była z mlekiem|^kawa z mlekiem i cukre 250 250; ^chleb pszenny 35 35; ^ser zolty gouda 30 30
+kawa z mlekiem i cukrem i kanapka, kawa była bez cukru|^kawa z mlekiem 250 250; ^kanapka z szynka i ser 120 120
+kawa i kanapka, kawa była pyszna|^kawa czarna 250 250; ^kanapka z szynka i ser 120 120
+kurczak z ryżem, kurczak był dobry|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem ale kurczak był smażony|^piers z kurczaka smazo 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem kurczak był smażony|^piers z kurczaka smazo 150 150; ^ryz bialy ugotowany 200 200
+ryba z frytkami i surówką, ryba to był dorsz|^dorsz 150 150; ^frytki pieczone 150 150; ^surowka z kapusty .col 150 150
+zupa i dwie kromki chleba, zupa była pomidorowa|^zupa pomidorowa 400 400; ^chleb pszenny 70 70
+schabowy z ziemniakami i mizerią, ziemniaków nie było, tylko frytki|^kotlet schabowy panier 150 150; ^frytki pieczone 150 150; ^mizeria 150 150
+schabowy z ziemniakami i mizerią, ziemniaków nie jadłem|^kotlet schabowy panier 150 150; ^mizeria 150 150
+schabowy z ziemniakami i mizerią, nie jadłem ziemniaków|^kotlet schabowy panier 150 150; ^mizeria 150 150
+schabowy z ziemniakami i mizerią, ale nie było mizerii|^kotlet schabowy panier 150 150; ^ziemniaki 250 250
+schabowy z ziemniakami i mizerią, frytki zamiast ziemniaków|^kotlet schabowy panier 150 150; ^mizeria 150 150; ^frytki pieczone 150 150
+schabowy z ziemniakami i mizerią, ale frytki zamiast ziemniaków|^kotlet schabowy panier 150 150; ^mizeria 150 150; ^frytki pieczone 150 150
+jajka i chleb, jajek nie zjadłem wszystkich|^jajko 100 100; ^chleb pszenny 35 35
+jajka i chleb, nie zjadłem całego chleba|^jajko 100 100; ^chleb pszenny 35 35
+kawa, kanapka, potem kawa była z mlekiem|^kawa czarna 250 250; ^kanapka z szynka i ser 120 120; ^kawa z mlekiem 250 250
+dwa jajka i dwie bułki, zamiast bułek rogale|^jajko 100 100; ^croissant 120 120
+pierogi ruskie i surówka, a nie, pierogi były z mięsem|^pierogi z miesem 250 250; ^surowka z kapusty .col 150 150
+pierogi i surówka, pierogi były z mięsem|^pierogi z miesem 250 250; ^surowka z kapusty .col 150 150
+kanapka z szynką i herbata, zamiast szynki był ser|^chleb pszenny 35 35; ^ser zolty gouda 30 30; ^herbata czarna 250 250
+kanapka z szynką i serem i herbata, zamiast szynki był indyk|^chleb pszenny 35 35; ^filet z indyka 50 50; ^ser zolty gouda 30 30; ^herbata czarna 250 250
+makaron z sosem pomidorowym, a nie, zamiast makaronu był ryż|^ryz bialy ugotowany 200 200; ^sos pomidorowy do maka 125 125
+makaron z kurczakiem, a nie kurczak tylko indyk|^makaron ugotowany 250 250; ^filet z indyka 150 150
+makaron z kurczakiem a nie z kurczakiem tylko z indykiem|^makaron ugotowany 250 250; ^filet z indyka 150 150
+nie jadłem frytek tylko ziemniaki|^ziemniaki 250 250
+nie było ziemniaków tylko ryż|^ryz bialy ugotowany 200 200
+nie było ziemniaków i kurczak był smażony|^piers z kurczaka smazo 150 150
+kawa bez mleka i kanapka, mleka nie było|^kawa czarna 250 250; ^kanapka z szynka i ser 120 120
+tost z serem i szynką, szynki nie było|^tost z serem 100 100
+sałatka z kurczakiem i jajkiem, zamiast jajka był ser feta|^salatka z kurczakiem 250 250; ^ser feta 50 50
+ryż z warzywami i kurczakiem, ryż był brązowy|^ryz brazowy ugotowany 150 150; ^mieszanka warzyw mrozo 200 200; ^piers z kurczaka piecz 150 150
+chleb z masłem i szynką, chleb był razowy|^chleb pszenno-razowy 35 35; ^maslo 10 10; ^szynka 30 30
+dwie kromki chleba z masłem i szynką, chleb był razowy|^chleb pszenno-razowy 70 70; ^maslo 10 10; ^szynka 45 45
+mleko i płatki, mleko było 2%|^mleko 2. 250 250; ^platki owsiane 60 60
+jogurt z owocami i granolą, jogurt był grecki|^jogurt grecki 150 150; ^owoce mieszane 100 100; ^granola 50 50
+200 g kurczaka i ryż, zamiast kurczaka był indyk|^filet z indyka 200 200; ^ryz bialy ugotowany 200 200
+200 g ryżu z kurczakiem, zamiast ryżu kasza jaglana|^kasza jaglana ugotowan 200 200; ^piers z kurczaka piecz 150 150
+pizza i cola, cola była zero|^pizza margherita 300 300; ^cola zero 330 330
+pizza i cola, pizza była hawajska|^pizza hawajska 300 300; ^cola 330 330
+burger z frytkami i cola, cola była zero, a frytki były z batatów|^burger domowy 300 300; ^frytki z batatow 150 150; ^cola zero 330 330
+burger z frytkami i cola, frytki były duże|^burger domowy 300 300; ^frytki pieczone 195 195; ^cola 330 330
+kotlet z ziemniakami i surówką z kapusty, surówka była z marchewki|^kotlet mielony 120 120; ^ziemniaki 250 250; ^surowka z marchewki i 150 150
+kawa z mlekiem i kanapka, kawa była bez mleka i cukru|^kawa czarna 250 250; ^kanapka z szynka i ser 120 120
+jajka i chleb, nie zjadłem wszystkich jajek|^jajko 100 100; ^chleb pszenny 35 35
+nie zjadłem całej pizzy|^pizza margherita 300 300
+burger z frytkami i cola, cola była mała, a frytki duże|^burger domowy 300 300; ^frytki pieczone 195 195; ^cola 231 231
+kurczak z ryżem i surówką, to był indyk, nie kurczak|^filet z indyka 150 150; ^ryz bialy ugotowany 200 200; ^surowka z kapusty .col 150 150
+kurczak z ryżem i surówką, to był indyk a nie kurczak|^filet z indyka 150 150; ^ryz bialy ugotowany 200 200; ^surowka z kapusty .col 150 150
+kurczak z ryżem i surówką, indyk, a nie kurczak|^filet z indyka 150 150; ^ryz bialy ugotowany 200 200; ^surowka z kapusty .col 150 150
+kurczak z ryżem i surówką, a nie, to był indyk|^filet z indyka 150 150; ^ryz bialy ugotowany 200 200; ^surowka z kapusty .col 150 150
+kawa była z mlekiem|^kawa z mlekiem 250 250
+na śniadanie kawa była z mlekiem i cukrem|^kawa z mlekiem i cukre 250 250
+kurczak był smażony z ryżem|^piers z kurczaka smazo 150 150; ^ryz bialy ugotowany 200 200
+200 g kurczaka z ryżem i brokułami|^piers z kurczaka surow 200 200; ^ryz bialy ugotowany 200 200; ^brokul 200 200
+kawa czarna i ciasto, kawa była z mlekiem|^kawa z mlekiem 250 250; ^ciasto z owocami 100 100
+kurczak z ryżem i surówką, w sumie to zamiast ryżu była kasza|^piers z kurczaka piecz 150 150; ^kasza gryczana ugotowa 150 150; ^surowka z kapusty .col 150 150
+kurczak z ryżem i surówką, znaczy nie ryż tylko kasza|^piers z kurczaka piecz 150 150; ^kasza gryczana ugotowa 150 150; ^surowka z kapusty .col 150 150
+kurczak z ryżem i surówką, przepraszam, zamiast ryżu była kasza i do tego kompot|^piers z kurczaka piecz 150 150; ^kasza gryczana ugotowa 150 150; ^surowka z kapusty .col 150 150; ^kompot z jablek 250 250
+kurczak z ryżem i surówką i jeszcze kompot, zamiast surówki były buraczki|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200; ^buraczki zasmazane 150 150; ^kompot z jablek 250 250
+dwa jajka i chleb, nie, trzy jajka|^jajko 150 150; ^chleb pszenny 35 35
+dwa jajka i chleb z masłem, a nie, trzy jajka|^jajko 150 150; ^chleb pszenny 35 35; ^maslo 10 10
+jajecznica z trzech jajek i dwie kromki chleba, nie, z czterech jajek|^jajecznica na masle 220 220; ^chleb pszenny 70 70
+dorsz z frytkami i surówką, a nie, to były ziemniaki|^dorsz 150 150; ^ziemniaki 250 250; ^surowka z kapusty .col 150 150
+dorsz z frytkami i surówką, a nie, ziemniaki|^dorsz 150 150; ^ziemniaki 250 250; ^surowka z kapusty .col 150 150
+kurczak z ryżem i surówką, a nie, indyk|^filet z indyka 150 150; ^ryz bialy ugotowany 200 200; ^surowka z kapusty .col 150 150
+kurczak z ryżem i surówką, sorry, indyk|^filet z indyka 150 150; ^ryz bialy ugotowany 200 200; ^surowka z kapusty .col 150 150
+kurczak z ryżem i kawa, przepraszam, herbata|^piers z kurczaka piecz 150 150; ^ryz bialy ugotowany 200 200; ^herbata czarna 250 250
+kurczak z ryżem i kawa, a nie, z kaszą|^piers z kurczaka piecz 150 150; ^kasza gryczana ugotowa 150 150; ^kawa czarna 250 250
+100 g ryżu i 200 g kurczaka, nie, 150 g ryżu|^ryz bialy ugotowany 150 150; ^piers z kurczaka surow 200 200
+bułka z szynką i kawa z mlekiem, a nie, dwie bułki|^bulka kajzerka 120 120; ^szynka 60 60; ^kawa z mlekiem 250 250
+bułka z szynką i kawa z mlekiem, znaczy bułka z serem|^bulka kajzerka 60 60; ^ser zolty gouda 30 30; ^kawa z mlekiem 250 250
+schabowy z ziemniakami i surówką, a nie, mielony|^kotlet mielony 120 120; ^ziemniaki 250 250; ^surowka z kapusty .col 150 150
+schabowy z ziemniakami i surówką, a nie, z frytkami|^kotlet schabowy panier 150 150; ^frytki pieczone 150 150; ^surowka z kapusty .col 150 150
+owsianka i banan, nie, dwa banany|^owsianka na mleku 300 300; ^banan 236 236
+owsianka, banan i kawa, nie, dwa banany|^owsianka na mleku 300 300; ^banan 236 236; ^kawa czarna 250 250
+jajka i chleb, jajka były dobre, a chleb świeży|^jajko 100 100; ^chleb pszenny 35 35
+jajka i chleb, chleb był świeży|^jajko 100 100; ^chleb pszenny 35 35
+ser i chleb, zamiast świeżego chleba była bułka|^ser zolty gouda 30 30; ^bulka kajzerka 60 60
+jajka i kurczak z ryżem, jajka były sadzone, a kurczak smażony|^jajka sadzone .2 szt.. 100 100; ^piers z kurczaka smazo 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem i brokułami, kurczaka było 200 g a ryżu 150 g i do tego kawa|^piers z kurczaka surow 200 200; ^ryz bialy ugotowany 150 150; ^brokul 200 200; ^kawa czarna 250 250
+tarta ze szpinakiem i chili w proszku|^tarta ze szpinakiem 150 150; ^chili w proszku 3 3
+pizza z salami i chili w proszku|^pizza salami 300 300; ^chili w proszku 3 3
+jajecznica i płatki chili|^jajecznica na masle 150 150; ^chili w proszku 3 3
+makaron ze szpinakiem i chili w płatkach|^makaron ugotowany 250 250; ^szpinak 100 100; ^chili w proszku 3 3
+makaron z krewetkami i chili|^makaron ugotowany 250 250; ^krewetki 100 100; ^papryczka chili czerwo 15 15
+# „był suchy” to opis, a „w rosole był makaron” to miejsce: rzecz, która już padła, nie znika i nie dochodzi drugi raz
+kurczak z ryżem, kurczak był suchy|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem, kurczak był trochę suchy|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem, kurczak był suchy jak wiór|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem, kurczak był suchy i twardy|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem, kurczak był suchy, twardy i zimny|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem, kurczak był smaczny, ale suchy|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem, a ten kurczak to był suchy|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem, kurczak był suchy, zielona herbata|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200; ^herbata zielona 259 259
+kurczak z ryżem, kurczak był suchy, schabowy i surówka|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200; ^kotlet schabowy panie 150 150; ^surowka z kapusty .co 150 150
+ryż z kurczakiem, ryż był suchy|^ryz bialy ugotowany 200 200; ^piers z kurczaka piec 150 150
+zupa i chleb, zupa była gorąca|^zupa pomidorowa 400 400; ^chleb pszenny 35 35
+zupa i chleb, zupa była trochę za słona|^zupa pomidorowa 400 400; ^chleb pszenny 35 35
+kawa i ciasto, ciasto było suche i twarde|^kawa czarna 250 250; ^ciasto z owocami 100 100
+frytki i cola, frytki były chrupiące i słone|^frytki pieczone 150 150; ^cola 330 330
+chleb z szynką, chleb był biały|^chleb pszenny 35 35; ^szynka 30 30
+herbata i jajko, herbata była gorąca z cytryną|^herbata czarna 250 250; ^cytryna 60 60; ^jajko 56 56
+czekolada i banan, czekolada była gorzka|^czekolada gorzka 70. 30 30; ^banan 120 120
+twaróg i chleb, twaróg był chudy|^twarog chudy 125 125; ^chleb pszenny 35 35
+zupa i chleb, zupa była pomidorowa z ryżem|^zupa pomidorowa z ryz 350 350; ^chleb pszenny 35 35
+pierogi i kefir, pierogi były ruskie z cebulką|^pierogi ruskie 250 250; ^cebula smazona 50 50; ^kefir 250 250
+kurczak z ryżem, kurczak nie był duży|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem, kurczak nie był duży, a ryż był suchy|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
+kurczak z ryżem, kurczak nie był smażony, tylko pieczony|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200
+pierogi i kefir, pierogi nie były ruskie, tylko z mięsem|^pierogi z miesem 250 250; ^kefir 250 250
+schabowy z ziemniakami, ziemniaki nie były z masłem|^kotlet schabowy panie 150 150; ^ziemniaki 250 250
+rosół, w rosole był makaron|^rosol z makaronem 400 400; ^makaron ugotowany 250 250
+zupa pomidorowa, w zupie był ryż|^zupa pomidorowa 400 400; ^ryz bialy ugotowany 200 200
+kawa, w kawie było mleko|^kawa czarna 250 250; ^mleko 2. 250 250
+chleb z serem, na chlebie było masło|^chleb pszenny 35 35; ^ser zolty gouda 30 30; ^maslo 10 10
+pizza i piwo, na pizzy było salami|^pizza margherita 300 300; ^piwo jasne 500 500; ^salami twarde 30 30
+ryż z kurczakiem, na ryżu był sos sojowy|^ryz bialy ugotowany 200 200; ^piers z kurczaka piec 150 150; ^sos sojowy 15 15
+kurczak z ryżem, w ryżu była kurkuma i groszek|^piers z kurczaka piec 150 150; ^ryz bialy ugotowany 200 200; ^kurkuma 3 3; ^groszek zielony 80 80
+zupa pomidorowa, w zupie nie było ryżu|^zupa pomidorowa 400 400
+kawa z mlekiem, to znaczy duża kawa z mlekiem|^kawa z mlekiem 325 325
+kurczak z ryżem, to znaczy mały kurczak|^piers z kurczaka piec 105 105; ^ryz bialy ugotowany 200 200
+kawa z mlekiem i drożdżówka, kawa była bez cukru|^kawa z mlekiem 250 250; ^drozdzowka 90 90
+zupa pomidorowa z ryżem i naleśniki, zupa była z makaronem|^zupa pomidorowa 400 400; ^makaron ugotowany 83 83; ^nalesniki .same. 150 150
+kurczak z ryżem i surówką, kurczak był z frytkami|^piers z kurczaka piec 150 150; ^frytki pieczone 150 150; ^surowka z kapusty .co 150 150
+ryż z warzywami, ryżu było więcej niż warzyw|^ryz z warzywami i jaj 300 300

@@ -377,8 +377,10 @@ const kalS=()=>sheet('Kalendarz',revCard(revNow())+regular()+ // pod datą na g�
 function render(){
   whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():vTrening();
   $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');
-  tick();upBar();PLY.paint($('#v'));
+  tick();upBar();zakl();PLY.paint($('#v'));
 }
+// zakładki na dole: wybrana jest cała na ekranie, z kawałkiem sąsiedniej (długa nazwa planu, „Większy tekst” na iPhonie)
+function zakl(x){const b=$('.plb'),c=b&&b.querySelector('[aria-pressed=true]');if(!c)return;if(x)b.scrollLeft=x;const q=c.getBoundingClientRect(),v=q.left<40?q.left-60:q.right>innerWidth-40?Math.min(q.right-innerWidth+60,q.left-20):0;if(v)b.scrollLeft+=v}
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
 let wlp=false;
 let ruch=0;addEventListener('pointerdown',()=>{ruch=Date.now()},true); // ostatni dotyk ekranu
@@ -1246,7 +1248,7 @@ const A={
   recFrom(d){const k=nz(d.n),rf={...(S.settings.rf||{})},v=($('#rfd')||{}).value||'';if(d.on==='1')rf[k]=/^\d{4}-\d\d-\d\d$/.test(v)&&v<=today()?v:today();else delete rf[k];S.settings.rf=rf;put('settings','main');render();A.prog({n:d.n});
     toast(d.on==='1'?'Rekord liczy się od '+(rf[k]===today()?'dziś':dshort(rf[k])):'Wrócił dawny rekord')},
   progAll(){sheet('Progres',TR.progresAll())},
-  trSel(d){trSel=d.id;klI=null;const x=($('.plb')||{}).scrollLeft||0;render();const b=$('.plb'),c=b&&b.querySelector('[aria-pressed=true]');if(!c)return;b.scrollLeft=x;const q=c.getBoundingClientRect(),v=q.left<40?q.left-60:q.right>innerWidth-40?q.right-innerWidth+60:0;if(v)b.scrollLeft=x+v}, // wybrany dzień cały na ekranie, z kawałkiem następnego
+  trSel(d){trSel=d.id;klI=null;const x=($('.plb')||{}).scrollLeft||0;render();zakl(x)},
   trPlus(){sheet('Nowy plan',`<div class="card"><button class="row" data-a="zpNew"><div>Powiedz albo wklej swój plan<small>jedno zdanie albo całe notatki</small></div>${IC.go}</button><button class="row" data-a="presets"><div>Gotowe plany<small>3 albo 4 dni w tygodniu, push, pull, legs</small></div>${IC.go}</button><button class="row" data-a="podSkan"><div>Plan z drugiego telefonu<small>zeskanuj kod, który ktoś Ci pokazuje</small></div>${IC.go}</button></div>`)},
   presets(){sheet('Gotowe plany',TR.gotowe(4))},
   addPack(d){const p=PACKS[+d.i],nowe=[],D=packD(p,Object.keys(S.routines).length?null:new Date().getDay()); // pierwszy plan zaczyna się dziś, następny trzyma swoje dni

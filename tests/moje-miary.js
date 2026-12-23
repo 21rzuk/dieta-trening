@@ -28,6 +28,8 @@ const przed=await mie();await otworz('dwie kromki chleba i garść orzechów');a
 const id=(await it()).find(i=>/^Orzechy/.test(i.name)).id;await pull(p.locator(`pas-n[data-k=g][data-id="${id}"]`),2);const o=(await it()).find(i=>i.id===id);ok(o.g>30&&JSON.parse(await mie())['orzechy wloskie']?.['garść']===o.g,`garść orzechów poprawiona na liście dnia na ${o.g} g też zostaje`);await cofnij();ok((await mie())===przed,'Cofnij na liście zabiera i to');
 // gramy wpisane po stuknięciu
 await p.locator(`#v [data-a=editItem][data-id="${id}"]`).first().tap();await wait(300);await p.locator('#g').fill('50');await p.locator('[data-a=savePortion]').tap();await wait(300);ok(JSON.parse(await mie())['orzechy wloskie']?.['garść']===50,'gramy wpisane po stuknięciu też zostają: '+await mie());
+// poprawka powiedziana po zapisie (core/poprawka.js) uczy tak samo jak palec
+await otworz('miska rosołu');await dodaj();const ros=(await it()).at(-1).g,mr=await mie();await otworz('rosołu było '+(ros+90));await p.locator('[data-a=popZap]').tap();await wait(300);ok(Object.values(JSON.parse(await mie())).some(m=>m.miska===ros+90)&&(await it()).some(i=>i.g===ros+90&&i.mj),`„rosołu było ${ros+90}” po „misce rosołu” też zostaje`);await cofnij();ok((await mie())===mr,'Cofnij zabiera i to');
 // po ponownym otwarciu
 await p.reload();await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(400);await otworz('miska owsianki');ok(+await widac()===g1,'po ponownym otwarciu dalej '+await widac());
 ok(!errs.length,'bez błędów'+(errs.length?': '+errs[0]:''));await b.close();console.log(fails?fails+' błędów':'Wszystko dobrze');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

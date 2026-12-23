@@ -431,3 +431,9 @@ makaron bolognese i sok pomarańczowy|550|760
 pizza carbonara i cola|800|1050
 gnocchi carbonara i woda|350|700
 shake z dwóch miarek białka i banana|300|380
+sok z pomarańczy i bułka z serem|330|480
+świeżo wyciskany sok z pomarańczy, jajecznica z trzech jajek|360|500
+dwa smażone jajka i chleb|260|380
+pizza i dwa żubry|1050|1350
+kebab i tyskie|950|1200
+energetyk i baton|230|400

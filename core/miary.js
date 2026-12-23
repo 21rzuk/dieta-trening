@@ -4,8 +4,8 @@
    to śledź), dlatego wygrywa wzorzec, który stoi w nazwie najwcześniej, a słowa po „z”, „w”, „o” i nawiasy się nie liczą. Czego nie ma w tabeli, bierze porcję swojej grupy (ZWYKLE).
    miary(f): miary domowe produktu w gramach, z nich core/kesy.js bierze wagę części rysunku. typG(f): porcja na start.
    Bez DOM. Test: tests/porcje.js. */
-import {nz,r} from './util.js?v=1.42.0';
-import {grpAt,unitsOf} from './foods.js?v=1.42.0';
+import {nz,r} from './util.js?v=1.43.0';
+import {grpAt,unitsOf} from './foods.js?v=1.43.0';
 
 const nzp=n=>nz(n); // w angielskiej wersji: polski odpowiednik nazwy
 const M={sz:'szczypta',lc:'łyżeczka',l:'łyżka',zab:'ząbek',pl:'plaster',kr:'kromka',szt:'szt.',ko:'kostka',ga:'garść',mi:'miarka',gal:'gałka',wor:'woreczek',szk:'szklanka',k5:'kieliszek 50 ml',k15:'kieliszek 150 ml',b5:'butelka 0,5 l'};

@@ -34,6 +34,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.43.0',k:'dni',g:'dieta',t:'Kilka dni w jednym zdaniu',o:'„Wczoraj na kolację pizza, dziś owsianka” albo „w Wigilię barszcz i karp”: każda rzecz trafia do swojego dnia. Nieznanemu daniu dajesz kalorie jednym stuknięciem.',w:'Dodaj › Szukaj',q:'wczoraj na kolację pizza, dziś owsianka'},
   {v:'1.42.0',k:'zdanie',g:'dieta',t:'Cały dzień jednym zdaniem',o:'Stuknij mikrofon na klawiaturze i mów: „na śniadanie owsianka, na obiad schabowy z ziemniakami, na kolację dwa tosty”. Posiłki rozdzielą się same.',w:'Dodaj › Szukaj',q:'na śniadanie owsianka, na obiad schabowy z ziemniakami, na kolację dwa tosty'},
   {v:'1.38.0',k:'zamowienie',g:'dieta',t:'Zakupy ze zrzutu ekranu',o:'Zrzut zamówienia ze sklepu w telefonie czyta się jak paragon. Produkty są potem pod ręką przy dodawaniu posiłku.',w:'Dodaj › Skanuj › Paragon'},
   {v:'1.35.0',k:'miejsca',g:'dieta',t:'Jedzenie z piekarni i sieci',o:'McDonald’s, KFC, MAX, Orlen, Lubaszka, Putka, Gorąco Polecam i inne: burger, kanapka albo pizza z wagą całej sztuki.',w:'Dodaj › Szukaj',q:'Lubaszka'},

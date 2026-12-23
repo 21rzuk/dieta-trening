@@ -1,0 +1,203 @@
+Kotlet schabowy panierowany|breaded pork cutlet with potatoes;breaded fried cutlet;schnitzel
+Kotlet mielony|fried minced meat patties;minced pork cutlet with potatoes
+Kotlet de volaille|chicken kiev, breaded chicken roll with butter
+Pierogi ruskie|polish pierogi dumplings with fried onion;boiled dumplings pierogi
+Pierogi leniwe|cottage cheese dumplings with butter
+Bigos|bigos, sauerkraut stew with sausage
+Gołąbki w sosie pomidorowym|stuffed cabbage rolls in tomato sauce
+Żurek z kiełbasą i jajkiem|zurek, white sour soup with egg and sausage
+Rosół z makaronem|clear chicken broth soup with noodles
+Zupa pomidorowa|tomato soup
+Barszcz czerwony|clear red beetroot soup
+Barszcz ukraiński|borscht with vegetables and sour cream
+Chłodnik litewski|cold pink beetroot soup with egg
+Zupa ogórkowa|pickled cucumber soup with potatoes
+Krupnik|barley soup with vegetables
+Grochówka|pea soup with sausage
+Zupa jarzynowa|vegetable soup
+Krem z dyni|pumpkin cream soup
+Zupa brokułowa (krem)|cream of broccoli soup
+Zupa grzybowa|mushroom soup
+Zupa rybna|fish soup
+Zupa cebulowa|onion soup with cheese toast
+Kapuśniak|cabbage soup
+Dal z soczewicy|lentil soup;lentil dal
+Flaki wołowe (zupa)|tripe soup
+Placki ziemniaczane|potato pancakes
+Placek po węgiersku|potato pancake with goulash
+Kopytka|potato dumplings gnocchi
+Kluski śląskie|round potato dumplings with gravy
+Naleśniki z serem|thin crepes rolled with filling;crepes
+Racuchy z jabłkami|apple pancakes fritters with powdered sugar
+Pancakes|stack of pancakes with syrup
+Gofr z bitą śmietaną i owocami|waffle with whipped cream and fruit
+Gofry|waffles
+Tost francuski|french toast
+Gulasz wieprzowy|meat goulash stew
+Golonka pieczona|roasted pork knuckle
+Żeberka pieczone w miodzie|pork ribs with glaze
+Karkówka pieczona|grilled pork neck steak
+Pieczeń wieprzowa|slices of roast pork
+Pieczeń rzymska|meatloaf slices
+Zrazy wołowe zawijane|beef rouladen roll with gravy
+Klopsiki w sosie koperkowym|meatballs in sauce
+Stek z frytkami|steak with french fries
+Stek wołowy|beef steak
+Udko z kurczaka ze skórą|roast chicken leg with skin
+Pierś z kurczaka pieczona|grilled chicken breast fillet
+Kurczak z ryżem i warzywami|chicken with rice and vegetables
+Kurczak curry z ryżem|chicken curry with rice
+Kurczak w sosie śmietanowym|chicken in creamy sauce
+Kurczak po chińsku z ryżem|chinese stir-fried chicken with vegetables
+Nuggetsy z kurczaka|chicken nuggets;chicken fingers strips
+Skrzydełka z kurczaka|fried chicken wings;fried chicken
+Szaszłyk z karkówki|grilled meat skewers shashlik
+Łosoś pieczony z warzywami|baked salmon fillet with vegetables
+Łosoś wędzony|smoked salmon slices
+Ryba smażona w panierce|fried breaded fish fillet
+Fish and chips|fish and chips
+Śledź w oleju z cebulą|herring in oil with onion
+Krewetki|shrimps prawns
+Tatar wołowy|steak tartare with egg yolk
+Kiełbasa śląska|grilled sausage
+Parówki na gorąco (2 szt.)|boiled frankfurters with mustard
+Kaszanka smażona z cebulą|fried blood sausage with onion
+Leczo|vegetable and pepper stew with sausage
+Fasolka po bretońsku z kiełbasą|baked beans in tomato sauce
+Papryka faszerowana|stuffed peppers
+Musaka|moussaka
+Jajecznica na maśle|scrambled eggs
+Jajka sadzone (2 szt.)|fried eggs sunny side up;bacon and eggs breakfast
+Jajko|boiled eggs
+Omlet z warzywami|omelette
+Szakszuka|shakshuka eggs in tomato sauce
+Jajka po benedyktyńsku|eggs benedict
+Owsianka na mleku|oatmeal porridge with fruit
+Granola|yogurt with granola and berries
+Płatki kukurydziane|breakfast cereal with milk
+Jogurt naturalny|bowl of plain yogurt
+Twarożek ze szczypiorkiem|cottage cheese with chives
+Kanapka z szynką i serem|ham sandwich;ham and cheese sandwich
+Kanapka z twarożkiem|open sandwich with cream cheese and vegetables
+Kanapka z kurczakiem|chicken sandwich
+Club sandwich|club sandwich;BLT sandwich
+Tost z serem|grilled melted cheese toast
+Zapiekanka z pieczarkami|open-faced baguette with mushrooms and melted cheese
+Pasta z tuńczyka|tuna sandwich
+Awokado|avocado toast;avocado
+Bułka kajzerka|bread rolls buns
+Chleb pszenny|sliced bread loaf
+Bajgiel|bagel
+Croissant|croissant
+Drożdżówka|sweet yeast bun pastry
+Pizza margherita|pizza with cheese and tomato
+Pizza salami|pepperoni pizza
+Pizza z szynką i pieczarkami|pizza with ham and mushrooms
+Burger wołowy|hamburger
+Hot dog|hot dog
+Kebab w bułce|doner kebab in bread;kebab sandwich
+Kebab z frytkami (talerz)|kebab plate with fries and salad
+Kebab w tortilli|kebab wrap durum
+Tortilla z kurczakiem i warzywami|chicken wrap tortilla
+Burrito z kurczakiem|burrito
+Tacos z wołowiną|tacos
+Quesadilla z kurczakiem|quesadilla
+Nachosy z serem|nachos with cheese
+Falafel|falafel
+Frytki smażone|french fries
+Frytki z batatów|sweet potato fries
+Spaghetti bolognese|spaghetti bolognese
+Makaron carbonara|spaghetti carbonara
+Makaron z sosem pomidorowym|pasta with tomato sauce
+Makaron ze szpinakiem i fetą|pasta with cream and spinach
+Makaron z pesto|pasta with green pesto
+Makaron z kurczakiem w sosie śmietanowym|creamy chicken pasta
+Lasagne|lasagna
+Zapiekanka makaronowa z brokułem|pasta casserole baked with cheese
+Zapiekanka ziemniaczana z kiełbasą|potato casserole baked with cheese
+Risotto z grzybami|risotto
+Ryż biały ugotowany|bowl of steamed white rice
+Ryż z warzywami i jajkiem (smażony)|fried rice with egg and vegetables
+Makaron po chińsku z kurczakiem|stir-fried noodles chow mein
+Pad thai|pad thai
+Ramen z wieprzowiną|ramen noodle soup with egg
+Pho z wołowiną|vietnamese pho noodle soup
+Sushi zestaw|sushi set
+Sushi maki|sushi maki rolls
+Gyoza smażone|fried gyoza dumplings
+Sajgonki smażone|spring rolls
+Poke bowl z łososiem|poke bowl with salmon
+Bibimbap z wołowiną|bibimbap
+Butter chicken|butter chicken, tikka masala
+Chili con carne domowe|chili con carne with beans
+Ziemniaki gotowane z koperkiem|boiled potatoes with dill
+Puree ziemniaczane|mashed potatoes
+Ziemniaki opiekane|roasted potatoes wedges
+Kasza gryczana ugotowana|buckwheat groats
+Kuskus z warzywami|couscous with vegetables
+Sałatka cezar z kurczakiem|caesar salad
+Sałatka grecka|greek salad with feta and olives
+Sałatka jarzynowa|vegetable salad with mayonnaise, olivier salad
+Sałatka z tuńczykiem i makaronem|tuna salad
+Sałatka z kurczakiem|chicken salad
+Mix sałat|green leaf salad
+Sałatka caprese|caprese salad with mozzarella and tomato
+Sałatka makaronowa z kurczakiem|pasta salad
+Surówka z kapusty (coleslaw)|coleslaw
+Mizeria|sliced cucumbers in cream
+Surówka z marchewki i jabłka|grated carrot salad
+Buraczki zasmażane|grated beetroot
+Ogórek kiszony|pickled cucumbers
+Kapusta kiszona|sauerkraut
+Pomidor|sliced tomatoes
+Hummus z warzywami|hummus dip
+Warzywa na patelnię (smażone)|stir-fried vegetables;steamed vegetables
+Brokuł|steamed broccoli
+Tarta ze szpinakiem|quiche
+Sernik|cheesecake slice
+Szarlotka domowa|apple pie
+Makowiec|poppy seed roll cake
+Piernik (ciasto)|gingerbread cake
+Pierniki|gingerbread cookies
+Pączek z nadzieniem|polish paczki doughnut with jam
+Donut z lukrem|ring doughnut with glaze
+Faworki (chrust)|angel wings pastry with powdered sugar
+Babka marmurkowa|babka bundt cake
+Tiramisu|tiramisu
+Brownie|chocolate brownie
+Murzynek|chocolate cake
+Ciasto marchewkowe|carrot cake
+Placek drożdżowy ze śliwkami|plum cake
+Tort śmietankowy|birthday layer cake with cream
+Ciasto z owocami|strawberry cake;fruit cake
+Tarta z owocami|fruit tart
+Lody śmietankowe|ice cream scoops
+Panna cotta|panna cotta
+Budyń na mleku|pudding dessert in a cup
+Beza|meringue
+Ciastka maślane|cookies
+Czekolada mleczna|chocolate bar
+Chipsy ziemniaczane|potato chips
+Popcorn bez tłuszczu|popcorn
+Banan|banana
+Jabłko|apple
+Pomarańcza|orange fruit
+Truskawki|strawberries
+Winogrona|grapes
+Borówki|blueberries
+Arbuz|watermelon slices
+Sałatka owocowa|fruit salad bowl
+Orzechy włoskie|walnuts
+Migdały|almonds
+Koktajl truskawkowy z jogurtem|fruit smoothie;milkshake
+Kawa latte|cup of coffee latte
+Kawa czarna|cup of black coffee
+Herbata czarna|cup of tea
+Piwo jasne|glass of beer
+Wino wytrawne|glass of wine
+Sok pomarańczowy|glass of orange juice
+Cola|glass of cola
+Baton proteinowy|protein bar
+-paragon|a photo of a paper receipt
+-etykieta|a nutrition facts label on a package;a barcode
+-nic|a person;a room interior;a street;a computer screen;a hand;an empty plate;a table;a dog;a cat;a blank wall;a document

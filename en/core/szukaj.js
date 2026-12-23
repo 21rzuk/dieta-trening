@@ -54,7 +54,7 @@ export function szukaj(raw,o){const Q=zwykle(raw,o.BASE);if(!Q.length)return szu
   return b?{L:[...new Set([...b.L.slice(0,3),...(w.s<33?w.L:[]),...b.L])].slice(0,o.ile||60),typo:false,s:b.s}:szukajD(raw,o)}
 
 function szukajW(raw,{moje=[],BASE,L=null,ile=60,dosl=0}){
-  const q=nz(raw).trim().replace(/\bkeczup/,'ketchup').replace(/\b(mc) (?!d)/,'$1'),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
+  const q=nz(raw).trim().replace(/\bkeczup/,'ketchup').replace(/\b(mc) (?!d)/,'$1').replace(/\b(7 up|7 days|4 move|3 bit)/,x=>x.replace(' ','')),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
   if(ws.some(w=>w.length>2))rdzenie(BASE,L);
   // inne formy tego samego słowa; krótkich i liczb nie odmieniamy
   const inne=ws.map(w=>w.length<3||!/^[a-z]+$/.test(w)?[]:(R.formy.get(stem(w))||[]).filter(x=>!x.startsWith(w)&&x.startsWith(w.slice(0,2)))); // „pepsi” to nie „cola”, choć w zdaniu o posiłku tak
@@ -79,7 +79,7 @@ function przejdz(q,ws,inne,moje,BASE,L,wzor,ile){
   const SB=spisB(BASE),goly=BASE.find((f,i)=>SB.N[i]===q&&f.name.length===q.length),rzadki=(f,n)=>goly&&f.rc&&!f.fav&&!f.kup&&f.cnt<3&&n!==q&&Math.abs(goly.kcal-f.kcal)>Math.max(25,.25*goly.kcal);
   for(const f of moje){const n=nz(f.name);if(hit(n))daj(f,n,rzadki(f,n)?20.2:(f.kup?0:f.fav?1:2)+(stopien(f)>1?3:0))} // swoje rzeczy przed obcymi
   const maja=S=>{const M=ws.map((w,i)=>S.ma(w,zb[i]));return i=>{for(const b of M)if(!b[i])return false;return true}},mB=maja(SB);
-  for(let i=0;i<BASE.length;i++){const f=BASE[i],n=SB.N[i];if(wzor&&n.startsWith(wzor))daj(f,n,10);else if(mB(i))daj(f,n,n===q&&ws.length>1?19.9:n.startsWith(q)&&!/[a-z0-9]/.test(n[q.length]||'')||ws.length<2&&zb[0].has(slowa(f)[0])?20:n.startsWith(q)?20.5:21+stopien(f)*10+(ws.every(w=>n.includes(w))?0:1))}
+  for(let i=0;i<BASE.length;i++){const f=BASE[i],n=SB.N[i];if(wzor&&n.startsWith(wzor))daj(f,n,10);else if(mB(i))daj(f,n,n===q&&(ws.length>1||/^(gin|whisky)$/.test(q))?19.9:n.startsWith(q)&&!/[a-z0-9]/.test(n[q.length]||'')||ws.length<2&&zb[0].has(slowa(f)[0])?20:n.startsWith(q)?20.5:21+stopien(f)*10+(ws.every(w=>n.includes(w))?0:1))}
   if(L){let fir=0;const m=[],mL=maja(spisL(L));for(let i=0;i<L.length;i++)if(mL(i)){const f=L[i];if(f.firma&&!ws.some(w=>w.length>2&&f.firma.includes(w))&&++fir>12)continue;const s=stopien(f);m.push([s,m.length,f])} // „burger”: piekarnie i sieci nie wypychają produktów ze sklepów
     const G=q.length<3?[]:m.filter(([s,,f])=>!s&&f.n.startsWith(q)&&sama(f.name)===q),sr=mediana(G.map(x=>x[2].kcal)),po=mediana(G.map(x=>x[2].g).filter(g=>g!==100));
     G.forEach((x,j)=>{const{kcal,g}=x[2],d=Math.abs(kcal-sr);if(d<=Math.max(5,.4*sr))x[0]=.03*j+(g!==100?Math.abs(g-po)/po:.05)+.3*d/(sr||1)-9}); // przodem popularna, o zwykłych kaloriach i zwykłej porcji (Snickers 50 g, a nie pół dużego)

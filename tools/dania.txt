@@ -257,3 +257,15 @@ Ciasto z owocami|100|88|Mąka pszenna 300; Cukier 150; Jajko 220; Olej rzepakowy
 Ciasto marchewkowe|100|88|Mąka pszenna 250; Cukier 200; Jajko 220; Olej rzepakowy 170; Marchew 350; Orzechy włoskie 80; Mascarpone 200; Cukier puder 40
 Bakłażan faszerowany|300|80|Bakłażan surowy 900; Mięso mielone wieprzowe surowe 400; Cebula surowa 100; Passata pomidorowa 200; Mozzarella tarta 100; Oliwa z oliwek 30
 Pieczarki faszerowane|150|78|Pieczarki surowe 500; Mozzarella tarta 120; Szynka 60; Cebula surowa 60; Bułka tarta 30; Masło 20
+Drink z wódką i colą|240|100|Wódka 40; Cola 200
+Gin z tonikiem|250|100|Gin 45; Tonik 200; Cytryna 5
+Whisky z colą|240|100|Whisky 40; Cola 200
+Cuba libre|240|100|Rum 50; Cola 180; Sok z limonki 10
+Krwawa Mary|200|100|Wódka 45; Sok pomidorowy 145; Sok z cytryny 10
+Sex on the beach|250|100|Wódka 40; Likier kokosowy 20; Sok pomarańczowy 100; Sok żurawinowy 90
+Kamikaze|120|100|Wódka 65; Cukier 14; Sok z cytryny 30; Woda 15
+Long Island|250|100|Wódka 15; Rum 15; Gin 15; Tequila 15; Likier ziołowy 15; Sok z cytryny 25; Cola 100; Woda 50
+Tequila sunrise|240|100|Tequila 45; Sok pomarańczowy 170; Syrop owocowy 15; Woda 10
+Sangria|200|100|Wino czerwone wytrawne 750; Sok pomarańczowy 250; Cukier 60; Pomarańcza 150; Jabłko 100
+Wściekły pies|60|100|Wódka 40; Syrop owocowy 15; Woda 5
+Babka ziemniaczana|250|80|Ziemniaki surowe 1000; Boczek wędzony surowy 150; Cebula surowa 150; Jajko 110; Mąka pszenna 40; Olej rzepakowy 20

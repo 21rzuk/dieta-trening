@@ -343,6 +343,10 @@ Napój białkowy|62|10|0.5|4.5|330
 Kawa mrożona latte|65|3|2|8.8|250
 Ice tea|19|0|0|4.6|330
 Prosecco|75|0.1|0|2|125
+Koniak|235|0|0|0.1|40
+Tequila|231|0|0|0|40
+Likier ziołowy|250|0|0|13|40
+Likier kokosowy|200|0|0|22|40
 Cydr|45|0|0|4|400
 Woda niegazowana|0|0|0|0|250
 Woda gazowana|0|0|0|0|250

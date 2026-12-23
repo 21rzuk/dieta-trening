@@ -344,6 +344,10 @@ Protein drink|62|10|0.5|4.5|330
 Iced latte|65|3|2|8.8|250
 Iced tea (sweetened)|19|0|0|4.6|330
 Prosecco|75|0.1|0|2|125
+Cognac|235|0|0|0.1|40
+Tequila|231|0|0|0|40
+Herbal liqueur|250|0|0|13|40
+Coconut liqueur|200|0|0|22|40
 Cider|45|0|0|4|400
 Still water|0|0|0|0|250
 Sparkling water|0|0|0|0|250

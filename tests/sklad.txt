@@ -26,7 +26,7 @@ dwie kanapki z chleba razowego z serem|chleb pszenno-razowy=70;ser zolty gouda=3
 trzy kanapki z chlebem razowym, szynką i serem|chleb pszenno-razowy=105;szynka=30;ser zolty gouda=30
 kanapka na ciemnym pieczywie z szynką|chleb zytni=40;szynka=30
 trzy kanapki (ciemne pieczywo) z szynką|chleb zytni=120;szynka=30
-kanapki z bułki grahamki z serem|bulka grahamka=120;ser zolty gouda=60
+kanapki z bułki grahamki z serem|bulka grahamka=60;ser zolty gouda=30
 dwie kromki chleba gryczanego z serem|chleb pszenny=70;ser zolty gouda=30
 mięso z rosołu (kurczak) i ziemniaki|piers z kurczaka pieczona=150;ziemniaki=250
 ryba łosoś z ryżem|losos=150;ryz bialy ugotowany=200

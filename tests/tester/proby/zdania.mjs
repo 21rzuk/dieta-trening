@@ -1,10 +1,11 @@
 // Czy zmiana w rozpoznawaniu zdań czegoś nie zepsuła: node tests/tester/proby/zdania.mjs /stara /nowa [lista.txt …]
-// Te same zdania idą przez obie wersje, bez przeglądarki, ok. 30 s. Każdy produkt z podstawowej bazy musi dać się wpisać tak samo jak wcześniej, sam i obok innych.
+// Te same zdania idą przez obie wersje, bez przeglądarki, ok. 10 s. Każdy produkt z podstawowej bazy musi dać się wpisać tak samo jak wcześniej, sam i obok innych.
 // Bez list bierze zdania z tests/*.txt nowej wersji i wypisuje, co się zmieniło: to do przeczytania, bo zmiana bywa poprawą. Kod 1: jakaś nazwa jest gorsza.
 import fs from 'fs';import path from 'path';globalThis.localStorage={getItem(){return null},setItem(){}};
 const[STARA,NOWA,...LISTY]=process.argv.slice(2);if(!NOWA){console.log('node tests/tester/proby/zdania.mjs /stara /nowa [lista.txt …]');process.exit(2)}
 const wczyt=async R=>{R=path.resolve(R);const V='?v='+(fs.readFileSync(R+'/ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import(R+'/core/'+f+V),Z=await I('zdanie.js'),F=await I('foods.js'),St=await I('state.js');
-  St.setS({settings:{},days:{},foods:{},favs:{},workouts:{},routines:{},bought:{}});const K=Z.kandydaci([...F.BASE],F.unitsOf);return{z:q=>{try{return Z.zdanie(q,K)}catch(e){return[{brak:1,txt:'WYWROTKA '+e.message}]}},posilek:(q,w)=>!!Z.posilek(q,w),BASE:F.BASE}};
+  const lista=days=>{St.setS({settings:{},days,foods:{},favs:{},workouts:{},routines:{},recipes:{},bought:{}});const rc=F.recents(1);return Z.kandydaci([...rc,...F.favList(rc),...F.BASE],F.unitsOf)};let K=lista({});
+  return{z:q=>{try{return Z.zdanie(q,K)}catch(e){return[{brak:1,txt:'WYWROTKA '+e.message}]}},kto:days=>{K=lista(days)},posilek:(q,w)=>!!Z.posilek(q,w),BASE:F.BASE}};
 const a=await wczyt(STARA),b=await wczyt(NOWA),T=L=>L.map(x=>x.brak?`[? ${x.txt}]`:`${x.name} ${Math.round(x.g*10)/10} g${x.sure?'':' ?'}`).join(' + ')||'(nic)',naz=[...new Set(b.BASE.map(f=>f.name))];let gorzej=0;
 const porownaj=(tyt,L)=>{let oa=0,ob=0;const zle=[];for(const[q,N,g]of L){const r=v=>{const w=v.z(q);return[w.length===N.length&&N.every(n=>w.some(x=>!x.brak&&x.name.toLowerCase()===n.toLowerCase()&&(!g||x.name.toLowerCase()!==N[0].toLowerCase()||Math.abs(x.g-g)<1))),w]},[x]=r(a),[y,w]=r(b);oa+=x;ob+=y;if(x&&!y)zle.push(`„${q}” → ${T(w)}`)}
   console.log(`${tyt}: dobrze było ${oa}, jest ${ob} z ${L.length}; gorszych ${zle.length}`);zle.slice(0,25).forEach(x=>console.log('   GORZEJ '+x));gorzej+=zle.length};
@@ -13,7 +14,7 @@ porownaj('nazwa, ilość i coś po przecinku',naz.map(n=>[`${n.toLowerCase()} 15
 porownaj('ilość, nazwa i coś po „i”',naz.map(n=>[`150 g ${n.toLowerCase()} i banan`,[n,'Banan'],150]));
 porownaj('coś i nazwa',naz.map(n=>[`banan i ${n.toLowerCase()}`,[n,'Banan'],0]));
 // nazwy losowo złożone w zdania (zawsze te same)
-let s=7;const los=n=>(s=(s*1103515245+12345)%2147483648)%n,kr=naz.filter(n=>n.length<26&&!/[(),%]/.test(n)).map(n=>n.toLowerCase()),x=()=>kr[los(kr.length)],ile=f=>Array.from({length:900},f);
+let s=7;const los=n=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return Math.floor(((t^t>>>14)>>>0)/4294967296*n)},kr=naz.filter(n=>n.length<26&&!/[(),%]/.test(n)).map(n=>n.toLowerCase()),x=()=>kr[los(kr.length)],ile=f=>Array.from({length:900},f);
 porownaj('trzy rzeczy z gramami',ile(()=>{const N=[x(),x(),x()];return[`${N[0]} 100 g, ${N[1]} 200 g, ${N[2]}`,N,100]}));
 porownaj('na obiad trzy rzeczy',ile(()=>{const N=[x(),x(),x()];return[`na obiad ${N[0]}, ${N[1]} i ${N[2]}`,N,0]}));
 porownaj('dwa razy coś i 50 g',ile(()=>{const N=[x(),x()];return[`dwa razy ${N[0]} i 50 g ${N[1]}`,N,0]}));
@@ -22,5 +23,12 @@ porownaj('dwa razy coś i 50 g',ile(()=>{const N=[x(),x()];return[`dwa razy ${N[
   console.log(`początki nazw: ${n}, nowych, które wyglądają na posiłek: ${nowe.size}`);[...nowe].slice(0,25).forEach(([q,d])=>console.log(`   „${q}” (${d}) → ${T(b.z(q))}`))}
 // zdania z list: wypisane tylko te, które wychodzą inaczej
 const pliki=LISTY.length?LISTY:fs.readdirSync(path.join(NOWA,'tests')).filter(f=>/^(zdanie-kcal|dzien-lista|ilosci|zdrobnienia|sztuki)\.txt$/.test(f)).map(f=>path.join(NOWA,'tests',f)),Q=new Set(pliki.flatMap(f=>fs.readFileSync(f,'utf8').split('\n')).filter(l=>l.trim()&&!/^#/.test(l)).map(l=>l.split('|')[0].split('>>').pop().trim()));
-let r=0;for(const q of Q){const p=T(a.z(q)),n=T(b.z(q));if(p!==n){r++;console.log(`„${q}”\n   było: ${p}\n   jest: ${n}`)}}console.log(`${Q.size} zdań z list, inaczej wychodzi ${r}`);
+const inne=new Set;let r=0;const rozne=(q,kto)=>{const p=T(a.z(q)),n=T(b.z(q));if(/WYWROTKA/.test(n))gorzej++;if(p===n||inne.has(q))return;inne.add(q);r++;console.log(`„${q}”${kto}\n   było: ${p}\n   jest: ${n}`)};
+for(const q of Q)rozne(q,'');console.log(`${Q.size} zdań z list, inaczej wychodzi ${r}`);
+// to samo u ludzi, którzy mają już historię: ich porcje i nazwy mają pierwszeństwo, więc wychodzi co innego niż na pustym telefonie
+r=0;const ZWYKLE=/^(jajk|jajecz|chleb|bułka|tost|skyr|jogurt|twaróg|serek|ser |masło|szynka|pierś|kurczak|ryż|makaron|ziemniak|kasza|pomidor|ogórek|banan|jabłko|kawa|mleko|płatki|owsianka|odżywka|piwo|wino|sok|zupa|kotlet|łosoś|tuńczyk|pierogi|naleśniki|pizza|burger|kebab|frytki|sałatka|surówka|kiełbasa|kanapka|chipsy|ciast)/i,zwykle=b.BASE.filter(f=>f.g>0&&ZWYKLE.test(f.name)),dzis=Date.UTC(2026,11,22);
+for(let o=0;o<20;o++){const je=Array.from({length:32},()=>zwykle[los(zwykle.length)]),days={};for(let d=0;d<18;d++){const id=new Date(dzis-d*864e5).toISOString().slice(0,10);
+    days[id]={id,items:Array.from({length:10},(_,k)=>{const m=k/3|0,f=je[m*8+los(8)],g=f.g*[.5,1,1,1,2][los(5)],u=x=>x*g/100;return{id:id+k,name:f.name,g,kcal:u(f.kcal),p:u(f.p),f:u(f.f),c:u(f.c),meal:m}})}}
+  a.kto(days);b.kto(days);for(const q of Q)rozne(q,` (osoba ${o+1} z historią)`)}
+console.log(`u 20 zmyślonych osób z historią inaczej wychodzi jeszcze ${r}`);
 process.exit(gorzej?1:0);

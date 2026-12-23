@@ -4,6 +4,7 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
+  {v:'1.43.0',k:'kafelki',g:'trening',t:'Serie jako kafelki na dole',o:'Przesuń kafelek palcem w bok, żeby zmienić powtórzenia. Zapisze je ptaszek albo „Zapisz 4”.',w:'W treningu › na dole'},
   {v:'1.41.0',k:'menu',g:'dieta',t:'Same kalorie z menu',o:'Przy pizzy, burgerze i kebabie wybierasz jedną z trzech liczb albo wpisujesz swoją. Gramów nie trzeba.',w:'Dodaj › Szukaj',q:'pizza'},
   {v:'1.41.0',k:'cel',g:'dieta',t:'Cel kalorii pod kołem',o:'Stuknij koło na górze Diety i przesuń liczbę palcem.',w:'Dieta › koło'},
   {v:'1.41.0',k:'sasiad',g:'trening',t:'Liczba obok jednym stuknięciem',o:'Na kole stuknij sąsiednią liczbę, a od razu ją weźmiesz.',w:'W treningu › na dole'},

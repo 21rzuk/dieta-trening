@@ -300,6 +300,11 @@ function dania(T,J){
     else if(/^zimn/.test(r)&&/^nozk/.test(n))mk(i,'galareta',2);
     else if(/^galaret/.test(r)&&T[i-1]?.t==='w'&&wczes(i,/^nozk/))T.splice(i--,1);
     else if(/^galare/.test(wW)&&/^nozk/.test(r)||/^galaret/.test(r)&&/^noz/.test(w))mk(i,'galareta',3);
+    else if(T[i+1]?.t==='w'&&/^(ud(k[oai]|kiem|ek|o|a|em)|podudzi\w*|skrzyde?l\w*|pal(k[aie]|ek|kami)|no(g[aie]|gami)|nozk\w*|watrobk\w*|zoladk\w*)$/.test(r)&&/^(kurczaka|kury|indyka)$/.test(n)){T.splice(i+1,0,{...T[i],t:'p',r:'z'});i--} // „udko kurczaka” to udko z kurczaka, a nie udko i pierś
+    else if(/^(watrobk|zoladk)/.test(r)&&/^(kurcz|kury|indyk|drob)/.test(w))mk(i,r,3); // „wątróbka z kurczaka”: kurczaka już nie ma osobno
+    else if(/^ud(o|a|em)$/.test(r)&&/^kurcz/.test(w))mk(i,'udko');
+    else if(/^(nog|nozk|palk|palek)/.test(r)&&/^indyk/.test(w))mk(i,'podudzie');
+    else if(/^skrzyd/.test(r)&&/^indyk/.test(w))mk(i,'skrzydlo');
     else if(/^nozk/.test(r)&&/^(kurcz|indyk)/.test(w||n))mk(i,'noga');
     else if(/^galare/.test(wW)&&/^ryb/.test(r))mk(i,'karp');
     else if(/^galare/.test(wW)&&/^(kurcz|indyk|drob)/.test(r))mk(i,'tymbalik',3);

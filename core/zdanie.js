@@ -542,14 +542,15 @@ function inne(w,c,gr,J,dwa){const drugi=/ (such|surow)/.test(c.n)?/ (ugotowan|pi
 const POS='(?:drugi(?:e|ego)|ii|2[.]?) sniadani[ea]|sniadani(?:e|a|u|em)|sniadank(?:o|a|u|iem)|obiadokolacj[aei]|obiad(?:u|em|ek|ku|kiem)?|obiedzie|lunch(?:u|em)?|kolacj[aei]|kolacyjk[aei]|przekask[aei]|podwieczor(?:ek|ku|kiem)|deser(?:u|em|ek|ku)?|wigili[aei](?! (?:firm|klas|prac|szkol|w (?:prac|firm|szkol|biur)))|wieczerz[aye]';
 const PORA='po ?poludniu|przed poludniem|(?:w|kolo|okolo) poludni[ea]|przed snem|po pracy|(?:po|przed) (?:trening(?:u|iem)|silown(?:i|ia)|basen(?:ie|em)|biegani(?:u|em))|miedzy (?:posilkami|[a-z]+ (?:a|i) [a-z]+)|w miedzyczasie|w ciagu dnia|w nocy|z(?: samego)? rana|rano|nad ranem|wieczorem|(?:na|pod) wieczor';
 const PORY=[[/^(drugi|ii|2)/,3],[/^sniada/,0],[/^(obi|lunch)/,1],[/^(kolac|wigil|wieczerz)/,2],[/ran(o|a|em)$/,0],[/^(w|kolo|okolo) poludni|^po pracy/,1],[/(^| )wiecz/,2],[/^/,3]],KTORY=t=>PORY.find(p=>p[0].test(t))[1];
-const DZIEN=new RegExp(`(?:(${PORA})|(?:(na|do|w|w czasie|w porze|podczas|po|przed|przy|z|ze|od) +)?(${POS}))(?![a-z])(?: *[:–-] *|(?: +[a-z]+){1,3} *: *)?`,'g');
+const DZIEN=new RegExp(`(?:(${PORA})|(?:(na|do|w|w czasie|w porze|podczas|po|przed|przy|z|ze|od) +)?(${POS}))(?![a-z])(?: *[:–-] *|((?: +[a-z]+){1,3}) *: *)?`,'g'),INNY_POS=new RegExp(`(?:^| )(?:${POS}|${PORA})(?![a-z])`);
 const TOSAMO=new RegExp(`(?:(?:to|tak) samo|\\bto|\\btak),? +(?:co|jak) +(?:(?:na|w|przy) +)?(${POS})(?![a-z])`),JAK=/(^| )((to|tak) samo|(?:to|tak),? (?:co|jak) (?:na|w|przy) [a-z]+|(co|jak) (wczoraj|zwykle|zawsze|codziennie|ostatnio)|\d+ ?(kcal|kalorii))( |$)/;
 export function dzienZ(tekst,pora){ // pora: samo „wieczorem” albo „rano” też wskazuje posiłek (gdy mowa o innym dniu)
   let src=String(tekst??'').normalize('NFC');const N=nz(src);if(N.length!==src.length)src=N; // wzorce są bez ogonków, a miejsca muszą się zgadzać z tekstem
   const tresc=s=>/^\W*\d{3,4}\W*$/.test(s)||JAK.test(nz(s))||kawalki(s).some(t=>t.t==='w'),cos=s=>tresc(s)||/(^|[^a-z])(nic|nie|brak)([^a-z]|$)/.test(nz(s)),spoj=s=>/^\s*(i|oraz)\s*$/.test(s);
   let H=[],x,lista=0;DZIEN.lastIndex=0;
-  while(x=DZIEN.exec(N)){const przed=N.slice(0,x.index),t=x[1]||x[3],po=/^(po|przed)$/.test(x[2]||''),dw=/[:–-] *$/.test(x[0]);
+  while(x=DZIEN.exec(N)){const przed=N.slice(0,x.index),t=x[1]||x[3],po=/^(po|przed)$/.test(x[2]||'');
     if(/[a-z\d]$/.test(przed)){DZIEN.lastIndex=x.index+1;continue} // w środku słowa się nie liczy
+    let dw=/[:–-] *$/.test(x[0]);if(x[4]){const k=x.index+x[0].lastIndexOf(x[4]);if(INNY_POS.test(x[4])||tresc(src.slice(k,k+x[4].length))){DZIEN.lastIndex=k;dw=false}} // „obiad u mamy: rosół” to nagłówek, a „śniadanie owsianka obiad: schabowy” ma przed dwukropkiem jedzenie
     const co=/(?:^| )(?:(to|tak) samo|to|tak),? +(?:co|jak) *$/.exec(przed);if(/^(ze?|od|przy)$/.test(x[2])||co&&(co[1]||H.length))continue; // „makaron z obiadu”, „to samo co na śniadanie”, „na kolację to, co na obiad”
     // gołe „obiad” zaczyna kawałek zdania („…, obiad kurczak”, „jadłem śniadanie w hotelu”), a w spisie posiłków może stać gdziekolwiek („śniadanie owsianka obiad spaghetti”)
     if(!x[1]&&!x[2]&&!dw&&(/^deser/.test(t)||!(lista&&/[eak]$|obiad$|lunch$/.test(t))&&tresc(src.slice(H.length?H[H.length-1].b:0,x.index).split(/[,.;\n]|(?:^|\s)(?:i|a|oraz|potem)(?=\s*$)/).pop())))continue;
@@ -587,7 +588,7 @@ const TYG=['niedziele','poniedzialek','wtorek','srode','czwartek','piatek','sobo
   KIEDY=new RegExp(`(^|[^a-z\\d])(?:(przed)?wczoraj(?:sz(?:y|a|e|ego|ej|ym|emu)(?= (?:${POS})(?![a-z]))|(?! ${ZROB}))|(dzisiaj|dzis)|we? (?:(?:zeszl[yae]|ostatni[aą]?|minion[yaą]) )?(poniedzialek|wtorek|srode|czwartek|piatek|sobote|niedziele)|(dwa|trzy|cztery|piec|szesc|siedem|[2-7]) dni temu|(tydzien temu)|(?:na )?(po)?jutr(?:o|ze))(?![a-z])`,'g'),
   NIE_DZIEN=new RegExp(`(?:^|[^a-z])(?:(?:jak|co|ktor[aey]|niz)(?: [a-z]+){0,2}|z|ze|od|sprzed|${ZROB}) *$`),
   /* „kolacja z wczoraj: pizza”, „wtorek: na obiad ryż”, „poniedziałek obiad pierogi”: dzień w nagłówku; „rosół z niedzieli” dalej jest dzisiaj */
-  NAGL=new RegExp(`(^|[,;.\\n] *)(?:((?:${POS}) )(?:ze?|sprzed) (?:(przed)?wczoraj|(poniedzialku|wtorku|srody|czwartku|piatku|soboty|niedzieli))|(poniedzialek|wtorek|sroda|czwartek|piatek|sobota|niedziela)(?= *[:–-]| +(?:${POS})(?![a-z]))(?: *[:–-])?)(?![a-z])`,'g'),KTORY_DZ=t=>TYG.findIndex(x=>x.slice(0,3)===t.slice(0,3));
+  NAGL=new RegExp(`(^|[,;.\\n] *|(?:^| )(?:a|i|oraz|potem) )(?:((?:${POS}) )(?:ze?|sprzed) (?:(przed)?wczoraj|(poniedzialku|wtorku|srody|czwartku|piatku|soboty|niedzieli))|(poniedzialek|wtorek|sroda|czwartek|piatek|sobota|niedziela)(?= *[:–-]| +(?:${POS})(?![a-z]))(?: *[:–-])?)(?![a-z])`,'g'),KTORY_DZ=t=>TYG.findIndex(x=>x.slice(0,3)===t.slice(0,3));
 /* „na wigilii barszcz i karp” wpisane w pierwszy dzień świąt: święto też mówi, który to dzień, jeśli było najwyżej dziewięć dni temu. Wigilia w pracy to nie ta wigilia, a słowo zostaje w zdaniu, bo wskazuje też kolację. */
 const SWIETO=/(^|[^a-z\d])(?:(?:we?|na) )?(?:(wigili[aei])(?! (?:firm|klas|prac|szkol|w (?:prac|firm|szkol|biur)))|(?:(?:pierwsz(?:y|ego)|1[.]?|i)|(drug(?:i|iego)|2[.]?|ii)) dz(?:ien|nia) swiat|boze narodzenie|(sylwestra)|(nowy rok))(?![a-z])/g;
 const swieto=(m,d)=>{const[mc,dn]=m[2]?[11,24]:m[3]?[11,26]:m[4]?[11,31]:m[5]?[0,1]:[11,25];return[0,-1].map(r=>Math.round((new Date(d.getFullYear()+r,mc,dn)-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)).find(q=>q<=0&&q>-10)};
@@ -596,14 +597,18 @@ export function dniZ(tekst,dzis=new Date){ // dzis: data albo sam dzień tygodni
   let src=String(tekst??'').normalize('NFC');const N=nz(src);if(N.length!==src.length)src=N;
   const L=[];for(const m of N.matchAll(KIEDY)){const a=m.index+m[1].length;if(NIE_DZIEN.test(N.slice(0,a)))continue;
     L.push({a,b:m.index+m[0].length,dz:m[4]?-((dzis-TYG.indexOf(m[4])+7)%7||7):m[5]?-(ILE_DNI[m[5]]||+m[5]):m[6]?-7:/jutr(o|ze)$/.test(m[0])?m[7]?2:1:m[3]?0:m[2]?-2:-1})}
-  for(const m of N.matchAll(NAGL))L.push({a:m.index+m[1].length+(m[2]||'').length,b:m.index+m[0].length,dz:m[4]||m[5]?-((dzis-KTORY_DZ(m[4]||m[5])+7)%7||(m[4]?7:0)):m[3]?-2:-1});
+  for(const m of N.matchAll(NAGL))L.push({a:m.index+m[1].length+(m[2]||'').length,b:m.index+m[0].length,dz:m[4]||m[5]?-((dzis-KTORY_DZ(m[4]||m[5])+7)%7||(m[4]?7:0)):m[3]?-2:-1,nag:1});
   if(data)for(const m of N.matchAll(SWIETO)){const a=m.index+m[1].length,b=m.index+m[0].length,dz=swieto(m,data);
     if(dz===undefined||NIE_DZIEN.test(N.slice(0,a))||L.some(l=>!N.slice(l.b,a).trim()&&l.b<=a||!N.slice(b,l.a).trim()&&b<=l.a))continue;L.push({a,b,dz,zost:m[2]})} // „wczoraj na wigilii”: wystarczy samo „wczoraj”
   L.sort((x,y)=>x.a-y.a);
   if(!L.length)return null;
-  const cos=s=>/\d{3}/.test(s)||JAK.test(nz(s))||kawalki(nz(s).replace(DZIEN,' ')).some(t=>t.t==='w'),O=[],daj=(dz,s)=>{s=s.replace(/^[\s,.;:–-]+|[\s,;:–-]+$/g,'').replace(/^(a|i|oraz|to|no)\s+/i,'').replace(/\s+(a|i|oraz|to)$/i,'').replace(/\s{2,}/g,' ');if(!cos(s))return;const o=O.find(o=>o.dz===dz);if(o)o.txt+=', '+s;else O.push({dz,txt:s})};
+  const cos=s=>/\d{3}/.test(s)||JAK.test(nz(s))||kawalki(nz(s).replace(DZIEN,(m,a,b,c,d)=>' '+(d||''))).some(t=>t.t==='w'),O=[],daj=(dz,s)=>{s=s.replace(/^[\s,.;:–-]+|[\s,;:–-]+$/g,'').replace(/^(a|i|oraz|to|no)\s+/i,'').replace(/[\s,;]+(a|i|oraz|to)$/i,'').replace(/\s{2,}/g,' ');if(!cos(s))return;const o=O.find(o=>o.dz===dz);if(o)o.txt+=', '+s;else O.push({dz,txt:s})};
+  // „pizza wczoraj na kolację, owsianka dziś”: dzień stoi po jedzeniu, gdy w jego kawałku zdania dalej już nic do jedzenia nie ma
+  const kl=(a,b)=>[...N.slice(a,b).matchAll(/[,.;\n]|(?:^|\s)(?:a potem|potem|a)(?=\s)/g)].map(m=>a+m.index+m[0].length);
+  L.forEach((x,i)=>{const p=i?L[i-1].b:0,n=L[i+1]?.a??N.length;x.po=!x.nag&&!cos(src.slice(x.b,kl(x.b,n)[0]??n))&&cos(src.slice(kl(p,x.a).pop()??p,x.a))});
   let od=0;L.forEach((x,i)=>{ // zdanie o nowym dniu zaczyna się przy ostatnim przecinku przed nim, jeśli po przecinku nie ma jedzenia: „owsianka, na kolację wczoraj pizza”; inaczej dzień dotyczy też tego, co przed nim: „jajka i chleb wczoraj”
     let g=i?x.a:od;for(const m of N.slice(od,x.a).matchAll(/[,.;\n]|(?:^|\s)(?:a potem|potem|a|i|oraz)(?=\s)/g)){const k=od+m.index+m[0].length;if(!cos(src.slice(k,x.a))&&cos(src.slice(od,od+m.index))){g=k;break}}
+    if(i&&x.po){const s=kl(L[i-1].b,x.a);g=(L[i-1].po?s[0]:s.pop())??g}
     if(g>od)daj(i?L[i-1].dz:null,src.slice(od,g));x.g=g;od=g;if(!x.zost)src=src.slice(0,x.a)+' '.repeat(x.b-x.a)+src.slice(x.b)});
   daj(L[L.length-1].dz,src.slice(od));return O.length?O:null}
 

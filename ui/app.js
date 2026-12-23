@@ -24,7 +24,7 @@ import {mowa,powtorki} from '../core/mowa.js?v=1.45.0';
 import {sklad} from '../core/sklad.js?v=1.45.0';
 import {poprawkaZ} from '../core/poprawka.js?v=1.45.0';
 import {bezNazwy,garnek,potoczne,saNotatki,surowe} from '../core/kuchnia.js?v=1.45.0';
-import {oczysc,rozdaj,zJaj} from '../core/czesc.js?v=1.45.0';
+import {jedna,oczysc,rozdaj,zJaj} from '../core/czesc.js?v=1.45.0';
 import {miaraZ,uczMiary} from '../core/moje-miary.js?v=1.45.0';
 import {dopisz,naStale} from '../core/tluszcz.js?v=1.45.0';
 import {czastki,naPotem} from '../core/czastka.js?v=1.45.0';
@@ -735,12 +735,12 @@ let garN=0; // numer garnka w karcie
 /* Jeden garnek to jeden posiłek: „na obiad kilogram ziemniaków na cztery osoby, na kolację dwa tosty” dzieli tylko obiad (d: to już sam kawałek). Bez podanych ilości nie ma czego dzielić, więc nie ma też pytania. */
 function garRozb(t,k,m,gar,d){const D0=d?null:dzienZ(t,k!==cur?1:0);if(D0&&D0.length>1)return D0.flatMap(x=>garRozb(x.txt,k,x.m>=0?x.m:m,gar,1));
   const G=garnek(t),s=G?G.txt:t,D=dzienZ(s,k!==cur?1:0)||[{m,txt:s}],q=garN++,na0=G?G.na:0;
-  let L=bezNazwy(D.flatMap(d=>zCz(d.txt,d.m>=0?d.m:m)).map(x=>({...x,k,q,...G?{gr:1}:{},il:x.il||!x.brak&&(ILE_T.test(nz(x.txt))||zJaj(x,s))})));
+  let L=bezNazwy(D.flatMap(d=>zCz(d.txt,d.m>=0?d.m:m)).map(x=>({...x,k,q,...G?{gr:1}:{},il:x.il||!x.brak&&(ILE_T.test(nz(x.txt))||zJaj(x,s)||na0>1&&jedna(x))})));
   if(G)L=L.map(x=>x.brak||x.kc||x.il?x:na0>1&&/^pizza/.test(nz(x.name))?{...x,g:x.g*1.6,il:true}:G.moje!==1?{...x,g:Math.round(x.g*G.moje),n:1}:x); // „pizza na dwie osoby” to pół całej pizzy, a „zjadłem dwie porcje” lasagne to dwie
   if(!G)L=doKawy(dopisz(L,t,BASE,S.settings.tl),t,S.settings.np);
   const na=G?na0||(G.wie?+lsGet('fit.osob')||0:1):1,P=G?zGarnka(L,t):L;
   if(!L.some(x=>x.il)||na===1&&(G&&G.wie||!duzo(P)))return P;
-  gar[q]={na,moje:G?G.moje:1,z:1,t,o:!!G,por:/porcj|talerz/.test(nz(t))};if(!na)return P;gar[q].z=gar[q].moje/na;return rozdaj(P,na,{...gar[q],z:1})}
+  gar[q]={na,moje:G?G.moje:1,z:1,t,o:!!G,por:!!(G&&(G.wag||G.czesc))||/porcj|talerz/.test(nz(t)),wag:G&&G.wag};if(!na)return P;gar[q].z=gar[q].moje/na;return rozdaj(P,na,{...gar[q],z:1})}
 // surowe, bez kości i bez oleju, który zostaje na patelni
 const zGarnka=(L,t)=>oczysc(L.map(x=>x.ch?x:surowe(x,BASE)),t,BASE);
 // skrót na iPhonie zbiera obiad i trening do jednych notatek: po zapisaniu jednego od razu otwiera się drugie
@@ -754,7 +754,7 @@ function kuchBox(raw){if(swapItem||parItem)return null;KA=KA||kandZ();const gar=
   if(!L.some(x=>!x.brak))return null;alty(L);zd=L;zd.raw=raw;zd.gar=gar;zd.sam=true;return zdHtml()}
 const garUw=x=>{const n=nz(x.name),t=x.n>1&&x.n%1===0&&x.g>0&&!x.ch&&!x.kc?`${x.n} × ${gf(x.g/x.n)} g`:x.dop?'dopisane':x.cs?x.cs>1?'z dokładką':'bez reszty':x.wsi?'tyle wsiąka':!x.jad?'':/^ziemniak/.test(n)?'bez obierek':/^(skrzydel|udk|podudz|zeberk)/.test(n)?'bez kości':'';return t&&`<small>${t}</small>`}; // dlaczego z kilograma na cztery osoby jest 200 g, a nie 250
 const garMoje=()=>zd.gar&&zd.every(x=>x.brak||(zd.gar[x.q]||{}).na>1); // cała karta to garnek na kilka osób: przycisk mówi, że gramy są już podzielone
-const garHtml=q=>{const g=zd.gar&&zd.gar[q];if(!g)return'';const N=[1,2,3,4,5,6];if(g.na>6)N.push(g.na);return`<div class="gar"><p>${g.moje!==1?`Na ile porcji? Jesz ${d1(g.moje)}`:g.por?'Na ile porcji?':'Dla ilu osób?'}</p><div class="chips">${N.map(n=>`<button data-a="zdNa" data-q="${q}" data-n="${n}" aria-pressed="${g.na===n}">${n}</button>`).join('')}</div></div>`};
+const garHtml=q=>{const g=zd.gar&&zd.gar[q];if(!g)return'';if(g.wag)return`<div class="gar"><p>Twoje ${gf(g.wag[0])} z ${gf(g.wag[1])} g</p></div>`;const N=[1,2,3,4,5,6];if(g.na>6)N.push(g.na);return`<div class="gar"><p>${g.moje!==1?`Na ile porcji? Jesz ${d1(g.moje)}`:g.por?'Na ile porcji?':'Dla ilu osób?'}</p><div class="chips">${N.map(n=>`<button data-a="zdNa" data-q="${q}" data-n="${n}" aria-pressed="${g.na===n}">${n}</button>`).join('')}</div></div>`};
 function zdBox(raw,nic){ // nic: wyniki zwykłego szukania, gdy jest puste albo niepewne; wtedy starczy jedno danie, które zdanie zna („sałatka z fetą”, „spaghetti z sosem bolońskim”). Kilka produktów w jednym zdaniu (mikrofon na klawiaturze albo pisanie): lista do sprawdzenia i jedno „Dodaj”
   zd=null;if(raw.length<6&&!zdPot||swapItem||parItem)return'';if(nicZj(raw)){zd=[];zd.sam=true;return'<div class="card"><div class="empty">Nic do zapisania.</div></div>'}raw=naPotem(zwNa(potoczne(saNotatki(raw)?raw:notka(raw))));const kb=kuchBox(raw);if(kb!==null)return kb;KA=KA||kandZ();const W=inneDni(raw),D=W?W.flatMap(w=>(dzienZ(w.txt,1)||[{m:-1,txt:w.txt}]).map(d=>({...d,k:w.k}))):dzienZ(raw)||(jakWczoraj(raw,addMeal)||/\d\s*k?cal/i.test(raw)&&zCz(raw,addMeal).some(x=>x.kc)?[{m:addMeal,txt:raw},0]:null);if(D)D.forEach(d=>{if(d&&/^\d{3,4}\.?$/.test(d.txt))d.txt=parseInt(d.txt)+' kcal'}); // „śniadanie 400, obiad kebab 700 kcal, kolacja 500”
   const dop=L=>doKawy(dopisz(L,raw,BASE,S.settings.tl),raw,S.settings.np),res=D?D.flatMap(d=>d?zCz(d.txt,d.m>=0?d.m:d.k&&d.k!==cur?bezPos(d.k):addMeal).map(x=>d.k?{...x,k:d.k}:x):[]):zSieci2(zdP(raw)),zn=D?res:zBrak(res),dwie=!D&&zn.length===1&&zn[0].ilz||!D&&$('#sheet.mow')&&/,| i | oraz | plus |\+/.test(raw)&&zn.length>1&&zn.some(x=>!x.brak)||!D&&(/,| i | oraz | plus |\+/.test(raw)||res.some((x,i)=>i&&x.ob==='z')&&/^(chleb|bulk|bajg|tost)/.test(nz(res[0].name||'')))&&res.length>1&&res.some(x=>x.brak)&&zn.length>1&&zn.every(x=>!x.brak)&&!res.some(x=>x.brak&&/^\S+ow[aey]$/.test(x.txt)),p=D?res.some(x=>!x.brak||x.nic)?W||D.length>1?2:1:0:res.some(x=>x.pz||x.cs)||zn.some(x=>x.za&&!x.brak)?2:posilek(raw,res)||(dwie||$('#sheet.mow')&&res.length>1&&res.every(x=>!x.brak)&&res.some(x=>x.sure)&&!res.some((x,i)=>i&&(x.ob==='z'||res.findIndex(y=>y.name===x.name)<i))?1:0),q=nz(raw),jest=n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')};

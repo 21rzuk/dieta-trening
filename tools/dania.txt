@@ -172,3 +172,20 @@ Cappuccino|180|100|Espresso 60; Mleko 2% 120
 Fish and chips|350|100|Ryba smażona w panierce 150; Frytki smażone 200
 Sałatka caprese|250|100|Mozzarella 100; Pomidor 130; Oliwa z oliwek 12; Bazylia świeża 5
 Placek po węgiersku|430|100|Placki ziemniaczane 200; Gulasz wieprzowy 200; Śmietana 18% 30
+# Restauracja: typowa miska albo talerz. Bulion do ramenu liczony z dodatkiem tłuszczu, który w nim pływa.
+Ramen z wieprzowiną|550|100|Bulion drobiowy (rosół) 200; Makaron jajeczny ugotowany 190; Karkówka duszona 70; Jajko na twardo 50; Sos sojowy 15; Olej sezamowy 15; Kiełki fasoli mung 20; Dymka (cebula ze szczypiorem) 8; Nori (wodorosty) 2
+Pho z wołowiną|550|100|Bulion wołowy 260; Makaron ryżowy ugotowany 200; Stek z rostbefu grillowany 60; Kiełki fasoli mung 25; Dymka (cebula ze szczypiorem) 10
+Tom yum z krewetkami|400|100|Bulion drobiowy (rosół) 260; Krewetki gotowane 60; Pieczarki surowe 40; Mleko kokosowe z puszki 30; Pomidor 20; Sos rybny 8; Cukier 3
+Gyros w picie|300|100|Pita 80; Udko z kurczaka bez skóry pieczone 110; Tzatziki 50; Pomidor 30; Cebula czerwona 15; Sałata lodowa 15
+Burrito z kurczakiem|380|100|Tortilla pszenna 75; Pierś z kurczaka smażona 90; Ryż biały ugotowany 90; Fasola czerwona z puszki 50; Mozzarella tarta 25; Salsa 35; Śmietana 18% 20
+Quesadilla z kurczakiem|230|100|Tortilla pszenna 75; Pierś z kurczaka smażona 75; Mozzarella tarta 60; Papryka czerwona 15; Olej rzepakowy 5
+Gyoza smażone|150|95|Ciasto na pierożki wonton 60; Mięso mielone wieprzowe surowe 45; Kapusta pekińska surowa 40; Olej rzepakowy 8; Sos sojowy 5
+Poke bowl z łososiem|450|100|Ryż do sushi (krótkoziarnisty) ugotowany 200; Łosoś 90; Awokado 40; Ogórek 40; Edamame gotowane 30; Marchew 25; Sos sojowy 15; Sezam 5; Majonez 5
+Carpaccio wołowe|110|100|Polędwica wołowa 70; Rukola 15; Parmezan 10; Oliwa z oliwek 12; Sok z cytryny 3
+Tiramisu|130|100|Mascarpone 50; Biszkopty (podłużne) 25; Jajko 22; Cukier 10; Espresso 20; Kakao 3
+Kurczak teriyaki z ryżem|400|100|Pierś z kurczaka smażona 130; Ryż biały ugotowany 200; Sos sojowy 20; Miód 15; Brokuł gotowany 35
+Kurczak tikka masala z ryżem|450|100|Pierś z kurczaka smażona 130; Ryż biały ugotowany 180; Passata pomidorowa 70; Śmietanka 30% 40; Cebula smażona 25; Olej rzepakowy 5
+Stek z frytkami|400|100|Stek z rostbefu grillowany 200; Frytki smażone 170; Masło 10; Rukola 20
+Bibimbap z wołowiną|450|100|Ryż biały ugotowany 220; Wołowina mielona 10% smażona 70; Jajko sadzone 46; Marchew 30; Kiełki fasoli mung 30; Szpinak 25; Pieczarki smażone 20; Olej sezamowy 6; Sos sojowy 5
+Sajgonki smażone|150|100|Ciasto na pierożki wonton 55; Mięso mielone wieprzowe smażone 30; Kapusta biała 35; Marchew 15; Olej rzepakowy 15
+Panna cotta|130|100|Śmietanka 30% 80; Mleko 2% 25; Cukier 10; Truskawki 15

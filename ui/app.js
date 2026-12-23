@@ -721,7 +721,7 @@ function zdBox(raw,nic){ // nic: wyniki zwykłego szukania, gdy jest puste albo 
   alty(zn);zd=zn;zd.sam=D&&p>1;if(!D){zn.forEach(x=>{x.q=0;x.il=x.il||!x.brak&&ILE_T.test(nz(x.txt))});if(duzo(zn))zd.gar={0:{na:1,moje:1,z:1,t:raw}}}return zdHtml()}
 const gd=x=>(x.k||cur)+'|'+(x.meal??addMeal);
 function zdTyt(jest){ // tytuł okna mówi, dokąd to trafi: „na kolację dwa jajka” w oknie „Obiad” to „Kolacja”, a kilka posiłków naraz to dzień
-  const h=$('#sheet h2');if(!h)return;h.dataset.t??=h.textContent;const M=jest?[...new Set(zd.map(gd))]:[],D=[...new Set(M.map(m=>m.split('|')[0]))],[k,m]=(M[0]||'').split('|');
+  const h=$('#sheet h2');if(!h||parItem||swapItem)return;h.dataset.t??=h.textContent;const M=jest?[...new Set(zd.map(gd))]:[],D=[...new Set(M.map(m=>m.split('|')[0]))],[k,m]=(M[0]||'').split('|');
   h.textContent=!M.length||M.length===1&&M[0]===cur+'|'+addMeal?h.dataset.t:M.length===1?(k!==cur?dzienN(k)+' · ':'')+MEALS[m]:D.length>2?'Kilka dni':D.map(dzienN).join(' i ')}
 const zdRys=()=>{$('#zdl').innerHTML=zdHtml();zdTyt(1)};
 function zdHtml(){const L=zd.filter(x=>!x.brak),k=x=>x.kcal*x.g/100;if(!L.length&&!zd.some(x=>x.nic))return'';

@@ -630,9 +630,9 @@ const RODZAJ=/^(jogurt|skyr|serek|serki|ser|piw|parowk|platk|sok|baton|woda|lod|
   zSzuk=(t,x0,oba)=>{const m=nz(t).match(/^(?:(\d{1,2}|dwa|dwie|trzy|cztery|piec|szesc|osiem) )?(.*?[a-z]{3}.*?)(?: (?:\d{1,2}|jedna|dwie|trzy|cztery|piec|szesc|siedem|osiem|dziewiec|dziesiec|kilka))?(?: (sztuk\w*|szt|kawal\w*|paczk\w|puszk\w|butelk\w|porcj\w))?$/);if(!m||/^owoc\S*$|slodki/.test(m[2]))return null;
     const n=m[1]?+m[1]||{dwa:2,dwie:2,trzy:3,cztery:4,piec:5,szesc:6,osiem:8}[m[1]]:1,s=szukaj(m[2],{moje:[],BASE,L:DB&&DB.L,ile:oba?12:4,dosl:1});if(s.typo||!s.L.length||!(s.s<33))return null;
     const g0=f=>/^paczk/.test(m[3])&&/chips|lay|cheeto|dorito|pringles|crunchips/.test(nz(f.name))?140:f.n?typG(f):f.g,sam=!/ /.test(m[2])&&przymiotnik(m[2]),krotka=f=>(nz(f.name).replace(/\(.*/,'').match(/[a-z]{3,}/g)||[]).length<m[2].split(' ').length+2,
-      L0=s.L.map(f=>({name:f.name,g:(n>3?1:n)*g0(f),kcal:f.kcal,p:f.p,f:f.f,c:f.c})),L=oba?L0.filter(f=>maWsz(f.name,m[2])&&krotka(f)).slice(0,3):x0?L0.filter(f=>f.kcal>x0.kcal/3&&f.kcal<x0.kcal*3):sam?L0.filter(f=>stem(nz(f.name).split(/[^a-z]+/)[0])===stem(m[2])):L0;if(!L.length)return null; // „piwo żywiec” to nie woda Żywiec Zdrój, a samo „zimne” to nie nóżki w galarecie
+      L0=s.L.map(f=>({name:f.name,g:(n>3?1:n)*g0(f),kcal:f.kcal,p:f.p,f:f.f,c:f.c})),L=oba?L0.filter(f=>maWsz(f.name,m[2])&&krotka(f)).slice(0,3):x0?L0.filter(f=>f.kcal>x0.kcal/(/^piw/.test(nz(x0.name))&&!BEZ_ALK.test(nz(t))?1.3:3)&&f.kcal<x0.kcal*3):sam?L0.filter(f=>stem(nz(f.name).split(/[^a-z]+/)[0])===stem(m[2])):L0;if(!L.length)return null; // „piwo żywiec” to nie woda Żywiec Zdrój, „piwo lech” to nie Lech Free, a samo „zimne” to nie nóżki w galarecie
     return{...L[0],...x0&&x0.il?{g:x0.g,n:x0.n}:{n:n>3?1:n},sure:false,szuk:1,inne:L.slice(1),txt:t}};
-const goly=t=>t.replace(/^(?:(?:\d+|dwa|dwie|trzy|cztery|pięć|jeden|jedna|jedno|mały|mała|małe|duży|duża|duże|pół|puszka|puszkę|paczka|paczkę|butelka|butelkę|szklanka|szklankę|g|ml|gram\S*)\s+)+/i,''),zBrak=w=>{const o=[];for(let i=0;i<w.length;i++){const x=w[i],y=w[i+1];
+const BEZ_ALK=/bezalk|\bfree\b|\b0[.,]0/,goly=t=>t.replace(/^(?:(?:\d+|dwa|dwie|trzy|cztery|pięć|jeden|jedna|jedno|mały|mała|małe|duży|duża|duże|pół|puszka|puszkę|paczka|paczkę|butelka|butelkę|szklanka|szklankę|g|ml|gram\S*)\s+)+/i,''),zBrak=w=>{const o=[];for(let i=0;i<w.length;i++){const x=w[i],y=w[i+1];
   // „jogurt activia”, „piwo lech”: rodzaj i marka to jeden produkt; gdy marki nie ma w bazie, zostaje zwykły, z prośbą o sprawdzenie
   if(!x.brak&&y&&y.brak&&y.ob===1&&RODZAJ.test(nz(goly(x.txt)))){const f=zSzuk(goly(x.txt)+' '+y.txt,x)||zSzuk(y.txt,x);o.push(f?{...f,txt:x.txt+' '+y.txt}:{...x,sure:false});i++;continue}
   // „wiejska kiełbasa”, „panierowany kalafior”: przymiotnik spoza listy; duża baza może znać całość, a gdy nie zna, zostaje zwykłe jedzenie z prośbą o sprawdzenie
@@ -641,6 +641,7 @@ const goly=t=>t.replace(/^(?:(?:\d+|dwa|dwie|trzy|cztery|pięć|jeden|jedna|jedn
   let f=null,k=0;if(y&&y.ob==='z'&&!y.il){f=zSzuk(x.txt+' z '+y.txt);if(f)k=1}
   f=f||zSzuk(/^bowl$/i.test(x.txt)?'poke bowl':x.txt)||(x.rz?zSzuk(x.rz):null);if(!f){o.push(x);continue}
   const wSrodku=n=>n&&n.ob==='z'&&(!n.il||/ (kawalek|porcja|talerz|miska)$/.test(nz(n.txt)))&&(maWsz(f.name,n.txt)||(DANIE.test(nz(x.txt))||DANIE.test(nz(f.name)))&&wDaniu(nz(f.name),nz(n.txt)));while(wSrodku(w[i+k+1]))k++; // „poke bowl z łososiem i awokado”
+  if(x.ob==='z'&&f.g>30&&/^(chleb|bul|tost|bajg|kanap|croiss)/.test(nz(w[i-1]?.name||'')))f={...f,g:30}; // „kanapka z almette”: porcja na chleb, a nie całe opakowanie
   o.push(f);i+=k}return o};
 /* jeden posiłek z opowiadania: jak wczoraj, same kalorie („obiad 700 kcal”) albo zwykłe zdanie */
 function zCz(t,meal){const w=jakWczoraj(t,meal);if(w)return w;

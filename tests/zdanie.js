@@ -5,7 +5,7 @@
 const fs=require('fs');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 (async()=>{
 const V=(fs.readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+'?v='+V);
-const {zdanie,posilek,indeks}=await I('zdanie.js'),{BASE,unitsOf}=await I('foods.js'),{nz}=await I('util.js');
+const {zdanie,posilek,indeks,nicZj}=await I('zdanie.js'),{BASE,unitsOf}=await I('foods.js'),{nz}=await I('util.js');
 const full=f=>({...f,units:unitsOf(f.name)});
 const HIST=`Skyr naturalny (Piątnica)|64|12|0|4|200
 Banan|89|1.1|0.3|23|120
@@ -180,4 +180,7 @@ for(const[z,e]of[['kanapka z serem','^chleb 35 35; ^ser zol 20 30'],['kanapki z 
 for(const[z,e]of[['filet z kurczaka z ryżem i brokułami','^piers z kurczaka 150 180; ^ryz 150 250; ^brokul 100 250'],['200 g fileta z kurczaka i ziemniaki','^piers z kurczaka 200 200; ^ziemniak 200 250'],['chleb z masłem i filetem z kurczaka','^chleb 35 35; ^maslo 5 15; ^filet z kurczaka wedl 30 30'],
   ['dwa plastry filetu z kurczaka i bułka','^filet z kurczaka wedl 20 40; ^bulka 60 60']])ok(good(e,zdanie(z,J0)),`„${z}”: ${show(zdanie(z,J0))}`);
 const t0=performance.now();for(let i=0;i<20;i++)for(const x of STROJONE)zdanie(x[1],J1);const ms=(performance.now()-t0)/20/STROJONE.length;ok(ms<15,`szybkość: ${ms.toFixed(2)} ms na zdanie`);
+// „nic nie jadłem”: nie ma czego szukać; samo „nic” i zdania, w których coś jednak było, idą zwykłą drogą
+for(const q of['nic nie jadłem','Dzisiaj nic nie jadłam.','na śniadanie nic','nie jadłem nic na kolację','śniadania nie było','pominęłam obiad','jeszcze nic nie jadłem','nie jem dziś kolacji'])ok(nicZj(q),'nic do zapisania: '+q);
+for(const q of['nic',"nick's",'na śniadanie nic, na obiad pizza','nie jadłem obiadu tylko banan','nie jadłem mięsa','nic specjalnego, kanapka z serem','obiad bez ziemniaków','kolacja'])ok(!nicZj(q),'jest co zapisać: '+q);
 console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

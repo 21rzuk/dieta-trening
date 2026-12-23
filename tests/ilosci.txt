@@ -119,3 +119,9 @@ Po treningu 40 g odżywki i dwa wafle ryżowe.|odzywk=40;wafl=18
 Karkówka z grilla, dwa plastry, i sałatka grecka.|karkow=220;greck
 Dwie szklanki soku jabłkowego.|sok=500
 Zjadłem gotowaną marchewkę 200 g i pierś z kurczaka 170 g.|march=200;kurcz=170
+masło 10 i chleb|maslo=10;chleb=35
+chleb z masłem orzechowym 15|chleb=35;maslo orzech=15
+5 masła i bułka|maslo=5;bulk=60
+masło 2 i chleb|maslo=20;chleb=35
+kotlet mielony, bułka tarta 10|kotlet=120;bulka tarta=10
+pomidory suszone 5 i mozzarella|pomidory susz=35;mozz=60

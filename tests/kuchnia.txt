@@ -38,3 +38,17 @@ cztery kromki, masło, szynka cztery plasterki, dla dwojga => 2/1 | ^chleb 60 80
 gotuję spaghetti, makaron pół kilo, mięso mielone pół kilo, passata, na pięć osób, nałożyłem dwie porcje => 5/2 | ^makaron.*such 200 200; mielon 200 200; ^passat 100 250
 robię shake'a, banan, mleko trzysta mililitrów, miarka odżywki => 0/1 | ^banan 110 130; ^mleko 300 300; ^odzywka 25 35
 dwie pizze na cztery osoby => 4/1 | ^pizza 200 280
+# „zrobiłem…, zjadłem…”: to, co zrobione, nie może zniknąć, a liczba po „zjadłem” mówi, ile było moje
+zrobiłam osiem naleśników, zjadłam trzy => 1/1 | ^nalesnik 220 230
+zrobiłem osiem naleśników na cztery osoby, zjadłem trzy => 1/1 | ^nalesnik 220 230
+usmażyłem trzy jajka i zjadłem z chlebem => 0/1 | ^jajk 140 170; ^chleb 30 40
+zrobiłam sobie kawę i zjadłam batona => 0/1 | ^kawa 240 260; ^baton 50 70
+zrobiłam pizzę, zjadłam trzy kawałki => 1/1 | ^pizza 350 370
+upiekłem blachę sernika, zjadłem dwa kawałki => 1/1 | ^sernik 230 250
+zrobiłem kanapki, zjadłem dwie z szynką i serem => 1/1 | ^kanapka 230 250
+zrobiłam placki ziemniaczane, zjadłam pięć ze śmietaną => 1/1 | ^placki 240 260
+usmażyłem sześć kotletów i zjadłem dwa kotlety z ziemniakami => 1/1 | ^kotlet 200 300; ^ziemn 200 260
+upiekłem kurczaka, zjadłem udko => 1/1 | ^udko 130 170
+ugotowałem kilogram ziemniaków, zjadłem trzy => 1/1 | ^ziemn 280 320
+zrobiłam sałatkę grecką, zjadłam połowę => 0/1 | ^salatka grecka 120 130
+dwa jajka i boczek na czterech kromkach, na dwie osoby => 2/1 | ^jajk 45 60; ^boczek 25 35; ^chleb 65 75

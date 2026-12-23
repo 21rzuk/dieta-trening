@@ -158,7 +158,7 @@ pół świeżej bagietki|^bagietka 113 138
 100 g dobrego sera|^ser zolty 90 110
 dwa świeże ogórki|^ogorek 324 396
 kawa i kawałek pysznego sernika|^kawa czarna 225 275; ^sernik 108 132
-kawa i dwa kawałki domowej pizzy|^kawa czarna 225 275; ^pizza margherita 160 264
+kawa i dwa kawałki domowej pizzy|^kawa czarna 225 275; ^pizza margherita 216 264
 dwa zimne piwa|^piwo jasne 900 1100
 dwa dojrzałe banany|^banan 212 260
 dwie słabe herbaty|^herbata czarna 450 550
@@ -244,7 +244,7 @@ po drugiej kawa i ciastko|^kawa czarna 225 275; ^ciastka maslane 18 22
 drugi kotlet i ziemniaki|^kotlet mielony 108 132; ^ziemniaki 225 275
 druga kanapka z serem|^chleb pszenny 32 39; ^ser zolty 27 33
 druga porcja zupy pomidorowej|^zupa pomidorowa 360 440
-trzeci kawałek pizzy|^pizza margherita 80 132
+trzeci kawałek pizzy|^pizza margherita 108 132
 drugi kawałek sernika|^sernik 108 132
 druga szklanka mleka|^mleko 2 234 286
 kawa, a potem druga|^kawa czarna 225 275; ^kawa czarna 225 275

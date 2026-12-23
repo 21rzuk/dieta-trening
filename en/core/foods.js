@@ -454,7 +454,7 @@ export const grpd=it=>{const m=new Map;for(const i of it){const k=gkey(i);m.has(
 export const names=it=>{const m=new Map;for(const x of it){const s=short(x.name);m.set(s,(m.get(s)||0)+1)}return[...m].map(([s,n])=>(n>1?n+'× ':'')+s).join(' · ')};
 /* Jedzenie z piekarni i sieci (tools/miejsca.txt) ma na końcu nazwy firmę w nawiasie. Nie kupuje się go w markecie,
    więc nie łączy się z gazetkami (bagietka z szynką to nie szynka w promocji), z listą zakupów ani z paragonem. */
-export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen','Green Caffè Nero','Piekarnia Putka','Gorąco Polecam','Caffe MOYA','MAX Premium Burgers','Berlin Döner Kebap','Biedronka wypieki','Good Lood','Thai Wok','Cukiernia Sowa'];
+export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen','Green Caffè Nero','Piekarnia Putka','Gorąco Polecam','Caffe MOYA','MAX Premium Burgers','Berlin Döner Kebap','Biedronka wypieki','Good Lood','Thai Wok','Cukiernia Sowa','Taco Bell','Żabka Cafe'];
 export const zSieci=name=>SIECI.some(s=>String(name).endsWith('('+s+')'));
 /* Promocja na owoc nie dotyczy smaku: „banan” pasuje do banana i owsianki z bananem, ale nie do skyru bananowego, soku ani kisielu.
    Dlatego słowo zaczyna się od klucza i ma po nim najwyżej dwie litery (edam to nie edamame). Mięso i ryby zostają szeroko (schabowy, z łososiem). */
@@ -629,9 +629,9 @@ let porcje=null;const calaSzt=name=>{const s=unitsOf(name).find(u=>u[0]==='pc');
 /* Ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta. Porcja z ostatniego razu, także gdy była w sztukach: trzy jajka, osiem pierogów
    i dwie kromki leżą w dniu jako osobne pozycje, a g to wszystkie razem (gs: jedna, raz: ile), jeśli weszły naraz. Trzy kawy w ciągu dnia to trzy porcje, a nie jedna duża. Pół jabłka zjedzone raz nie robi z jabłka połówki; zjedzone tak drugi raz jest już zwyczajem. */
 const NAPOJ=/^(kawa|herbata|woda|wodka|piwo|wino|cola|sok|napoj|mleko|kefir|maslanka|kakao|koktajl|shake|lemoniada|oranzada|kompot|ice tea|espresso|cydr|yerba)( |$)/,naraz=(a,b)=>!(Math.abs(parseInt(String(a).slice(0,8),36)-parseInt(String(b).slice(0,8),36))>12e4); // id zaczyna się od chwili wpisu (uid)
-export function recents(meal){
+export function recents(meal,nie){ // nie(pozycja): czego nie brać pod uwagę
   const m=new Map,ks=Object.keys(S.days).sort().reverse().slice(0,45);
-  ks.forEach((k,di)=>{const dz=new Map;for(const i of S.days[k].items){if(!(i.g>0))continue;const n=i.name.toLowerCase(),kl=n+'|'+i.meal,y=dz.get(kl);let x=m.get(n);
+  ks.forEach((k,di)=>{const dz=new Map;for(const i of S.days[k].items){if(!(i.g>0)||nie&&nie(i))continue;const n=i.name.toLowerCase(),kl=n+'|'+i.meal,y=dz.get(kl);let x=m.get(n);
     if(y&&Math.abs(y.g-i.g)<.5&&!NAPOJ.test(nz(n))&&naraz(y.id,i.id)){y.n++;y.id=i.id;continue}
     if(!x)m.set(n,x={name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'recent',rc:1,cnt:0,cm:0,last:di,P:[]});
     const tu=i.meal===meal,p={g:i.g,n:1,di,tu,id:i.id};dz.set(kl,p);if(y){x.P[x.P.indexOf(y)]=p;continue} // dwa razy jednego dnia: liczy się ta późniejsza

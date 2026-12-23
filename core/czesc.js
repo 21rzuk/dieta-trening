@@ -1,21 +1,18 @@
 /* Garnek dla kilku osób: ile z niego zjada jedna i co z tego, co trafiło do garnka, w ogóle jest jedzone. Bez DOM i bez pytań.
    Surowe i ugotowane: przy dzieleniu garnka nie trzeba niczego przeliczać. Woda nie ma kalorii, więc ćwierć surowego ma tyle samo kcal co ćwierć ugotowanego.
    Zasady policzone na zmyślonych rodzinach (pamięć projektu: garnek-porcja.md):
-   - „na cztery osoby”: część według celu kalorii, a pozostali liczą się po 2000 kcal. Po równo zaniża obiad mężczyzny o jakieś 140 kcal dziennie, bo je więcej niż dzieci;
-   - „na cztery porcje” i „zjadłem dwie”: po równo, bo porcje są nałożone;
+   - po równo, bo tak dzieli to każdy w głowie (część według celu kalorii była dokładniejsza o jakieś 140 kcal dziennie, ale z kilograma na cztery osoby robiła 235 g i trzeba było to tłumaczyć na ekranie);
    - kotlety, bułki, jajka i inne rzeczy na sztuki: całe sztuki. */
 const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l');
-export const INNI=2000;
-export const czesc=(na,cel)=>na<2?1:cel>0?(c=>c/(c+INNI*(na-1)))(Math.min(4500,Math.max(1200,cel))):1/na;
 
 /* To, co się rozdaje na sztuki. Jajka w cieście albo w naleśnikach już nie są na sztuki. */
 const SZT=/^(kotlet|mielon|burger|hamburger|bulk|chleb|bagiet|tost|udk|podudz|skrzyd|piers|filet|jajk|pierog|nalesn|plac|kielbas|parow|golab|krokiet|pulpet|klops|racuch|gofr|zapiekank)/,
   ile=x=>x.ile??(!SZT.test(nz(x.name))?0:x.szt||(/^(szt|krom|kawal)/.test(nz(x.jed))&&x.n>1?x.n:0)),
   udzial=(x,na,s,ciasto)=>{const n=ciasto&&/^jajk/.test(nz(x.name))?0:ile(x);return n<1?s:n<=na?1/na:Math.min(n,Math.max(1,Math.round(n*s)))/n};
 
-/* L: rzeczy z całego garnka, na: ile osób albo porcji, moje: ile porcji jem, cel: kcal dziennie (0: nie wiadomo, wtedy po równo), por: podano porcje, a nie osoby,
+/* L: rzeczy z całego garnka, na: ile osób albo porcji, moje: ile porcji jem, por: podano porcje, a nie osoby (wtedy sztuki też po równo, bo porcje są nałożone),
    z: część, w której rzeczy są teraz (po poprawce palcem zostaje proporcja). Rzecz bez podanej ilości („sałata”) i tak jest porcją dla jednego. */
-export function rozdaj(L,na,{moje=1,cel=0,por=0,z=1}={}){const s=por||moje!==1?moje/(na||1):czesc(na||1,cel),ciasto=L.some(x=>/^maka/.test(nz(x.name)));
+export function rozdaj(L,na,{moje=1,por=0,z=1}={}){const s=moje/(na||1),ciasto=L.some(x=>/^maka/.test(nz(x.name)));
   return L.map(x=>{if(x.brak||x.kc||!x.il)return x;const c=x.g0??x.g/(x.cz||z),cz=por||moje!==1||na<2?s:udzial(x,na,s,ciasto),g=c*cz;return{...x,g0:c,cz,ile:ile(x),g:g<10?Math.round(g*10)/10:Math.round(g),n:1}})}
 
 /* Kości i obierki: tylko przy wadze ze sklepu („kilogram udek”), bo „sześć udek” ma w bazie wagę mięsa. Udziały: ReFED/USDA (udka 32%, skrzydełka 38%, żeberka 30%, ziemniaki 25%, w domu obiera się cieniej). */

@@ -67,3 +67,14 @@ mak: big mac i frytki|big mac=235;frytki srednie=114
 żabka hot dog i kawa|hot dog=150;kawa=250
 mak i miód|mak=10;miod=15
 maca z masłem|maca=5;maslo=10
+hot dog z żabki|hot dog.*zabka=160
+hot dog z orlenu i kawa|hot dog.*orlen=155;kawa=250
+dwa hot dogi z żabki|hot dog.*zabka=320
+hot dog mega z orlenu|hot dog mega.*orlen=250
+zapiekanka z salami z żabki|zapiekanka.*salami.*zabka=212
+szynka z żabki i bułka|szynka=30;bulka=60
+mleko z żabki|mleko=250
+crunchwrap z taco bell|crunchwrap.*taco=243
+w taco bell burrito i churros|burrito.*taco=200;churros 2=71
+hot dog z kabanosem z orlenu i kawa|hot dog z kabanos.*orlen=155;kawa=250
+hot dog xxl z kiełbasą wołową z żabki|hot dog xxl.*wolow.*zabka=250

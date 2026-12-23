@@ -11,7 +11,7 @@ const B='(^|[^a-z\\d])',K='(?![a-z\\d])';
 // na ile to jest: „na cztery osoby”, „dla czworga”, „dla naszej trójki”, „wyszły cztery porcje”, „dla mnie i żony”
 const NA=[[new RegExp(`${B}(?:(?:to |tego )?(?:jest |bedzie |starczy |wystarczy |wyszl[yo] |wyjdzie |wychodz[ia] )?)(?:na|dla|po dzieleniu na) (?:nas )?${L} (?:osob[yae]?|osobach|ludzi|porcj[eiai]|porcji|domownikow|gosci|talerz[ye]|czesci)${K}`),m=>ile(m[2])],
   [new RegExp(`${B}(?:wyszl[yo]|wyjdzie|wyjda|wychodz[ia]|mam z tego|bedzie z tego|jest z tego|to(?: jest)?) (?:mi |nam |z tego )?${L} porcj[eiai]+${K}`),m=>ile(m[2])],
-  [new RegExp(`${B}(?:dla|na) (?:nas )?(dwojga|trojga|czworga|pieciorga|szesciorga|siedmiorga|osmiorga|dwoch|trzech|czterech|pieciu|szesciu)${K}(?! (?:kaw|lyz|kost|plast|sztuk|jaj))`),m=>ile(m[2])],
+  [new RegExp(`${B}(?:dla|na) (?:nas )?(dwojga|trojga|czworga|pieciorga|szesciorga|siedmiorga|osmiorga|dwoch|trzech|czterech|pieciu|szesciu)${K}(?! (?:kaw|lyz|kost|plast|sztuk|jaj))(?!(?: [a-z]+){0,2} [a-z]+ach(?![a-z]))`),m=>ile(m[2])], // „dwa jajka na trzech kromkach chleba” to nie trzy osoby
   [new RegExp(`${B}(?:dla|na) (?:nas |naszej |calej )*(dwojk|trojk|czwork|piatk|szostk)[iea]${K}`),m=>ile(m[2])],
   [new RegExp(`${B}dla (?:mnie|siebie) (?:i|oraz) (?:dla )?(?:mojej |mojego |moich )?(?:zony|meza|syna|corki|dziewczyny|chlopaka|partnerki|partnera|mamy|taty|brata|siostry|kolegi|kolezanki|narzeczonej|narzeczonego|babci|dziadka|dziecka)${K}`),()=>2],
   // ile osób, nie wiadomo: aplikacja pyta albo bierze to, co ostatnio
@@ -25,18 +25,27 @@ const GOT=new RegExp(`${B}(?:(?:dzis |dzisiaj |teraz |wlasnie |ja |sobie )*(?:u?
 /* „Robię kanapki, osiem kromek chleba, szynka 200 g”: pierwsze słowo to nazwa tego, co powstaje, a nie jeszcze jedna rzecz, gdy po nim są co najmniej dwa składniki z ilością. */
 const DANIE=/^(kanapk|burger|hamburger|zup|rosol|zurek|barszcz|bigos|leczo|gulasz|spaghetti|makaron z|lasagn|pizz|zapiekank|risotto|curry|chili|salatk|surowk|omlet|jajecznic|nalesnik|placki|placek|racuch|pancake|pierog|kopytka|golabk|kotlet|klops|pulpet|kurczak w|kurczak z|kurczak curry|gofry|ciasto|szarlotk|sernik|babk|piernik|chleb|sos|krokiet|tortill|wrap|burrito|quesadill|tacos|fasolk|potrawk|owsiank|frytk)/;
 const CYF=/\d|(^|[^a-z])(jed[ne]|dw[aoiu]|trz[ye]|czter|piec|szes[cz]|siedem|osiem|dziewi|dziesi|dwana|pol |pol$|poltor|kil[oa]|litr|gars|lyz|szklan|pusz|worecz)/,ZJE=/(^|[^a-z])(?:(?:ja|a|z tego|sam|sama) )*(?:zjadl[ae]m|zjem|nalozyl[ae]m|wzial[ea]m|wzielam|biore)(?: (?:z tego|sobie|tylko|sam|sama))*(?![a-z])/;
+/* „Sześć udek…, zjem dwa udka”: po „zjem” stoi to samo jedzenie, co w garnku. Porównuje same spółgłoski, więc „udek” to „udka”, a „jajek” to „jajko”; patrzy tylko na pierwszą rzecz, bo „zjadłem dwa z ziemniakami” mówi o kotletach. Udko i skrzydełko są z upieczonego kurczaka. */
+const LICZ='\\d{1,2}|jeden|jedna|jedno|jednego|dwa|dwie|trzy|cztery|piec|szesc|siedem|osiem|dziewiec|dziesiec|jedenascie|dwanascie|kilka|pare',
+  ILE_Z=new RegExp(`^\\s*(${LICZ})( (?:kawal\\w+|sztuk\\w*))?(?=\\s*(?:$|[,.;])| (?:z|ze|i)(?![a-z]))`),ILOSC=new RegExp(`(?:^|\\s)(?:${LICZ}|\\d+|pietnascie|dwadziescia|trzydziesci|czterdziesci|(?:pol |poltora )?(?:kilo|kilogram\\w*))(?![a-z])`),
+  szk=w=>w[0]+w.slice(1).replace(/[aeiouy]/g,''),rzeczy=t=>(t.match(/[a-z]{3,}/g)||[]).filter(w=>!CYF.test(' '+w+' ')&&!/^(kawal|sztuk|porcj|talerz|misk|plast|krom|jeszcze|tylko|sobie|tego|troch|reszt|oraz)/.test(w)),
+  toSamo=(przed,po)=>{const glowa=rzeczy(po.split(/[,;.]| (?:z|ze|i|oraz|do|na|w|od) /)[0]).map(w=>[w,szk(w)]);return rzeczy(przed.replace(GOT,' ')).some(w=>{const s=szk(w);return glowa.some(([v,x])=>x===s?s.length>2||v.slice(0,2)===w.slice(0,2):Math.min(x.length,s.length)>2&&(x.startsWith(s)||s.startsWith(x)))})||/(^|[^a-z])(kurcza|kaczk|indyk|ges)/.test(przed)&&glowa.some(([v])=>/^(ud(o|k)|skrzyd|piers|nozk|noge)/.test(v))};
 const pop=s=>s.replace(/\s{2,}/g,' ').replace(/\s+([,.;:])/g,'$1').replace(/([,;:.])(?:\s*[,;:.])+/g,'$1').replace(/^[\s,.;:–-]+|[\s,;:–-]+$/g,'').replace(/^(?:i|a|oraz|to|no)\s+/i,'').replace(/[\s,]+(?:i|a|oraz|to|z tego|no)$/i,'').trim();
 export function garnek(tekst){
   let src=String(tekst??'').normalize('NFC');if(nz(src).length!==src.length)src=nz(src);
   let na=null,moje=null,got=0;const zdejmij=(m,od=m[1].length)=>{const a=m.index+od;src=src.slice(0,a)+' , '+src.slice(m.index+m[0].length)};
-  for(const[re,f]of MOJE){const m=re.exec(nz(src));if(m){moje=f(m);zdejmij(m);break}}
+  const src0=src;for(const[re,f]of MOJE){const m=re.exec(nz(src));if(m){moje=f(m);zdejmij(m);break}}
   for(const[re,f]of NA){const m=re.exec(nz(src));if(m){na=f(m);zdejmij(m);break}}
-  if(moje&&moje.cz){na=moje.cz;moje=1}
-  if(moje===null){const m=ZJE.exec(nz(src)),r=m&&src.slice(m.index+m[0].length);if(m&&nz(src).slice(0,m.index).search(GOT)>=0){ // „wrzucam sześć udek i kilo ziemniaków, zjem dwa udka”: wiadomo wprost, co jest moje
-    if(/^\s*(wszystko|calosc|sam|sama)(?![a-z])/.test(nz(r))){src=src.slice(0,m.index);na=1}else if(/[a-z]{3}/.test(nz(r))&&!/^\s*(troche|kawalek)\W*$/.test(nz(r)))return{na:1,moje:1,got:1,wie:true,txt:pop(r)}}}
+  if(na===null&&(moje===1||moje===2)&&!/porcj/.test(nz(src0))){src=src0;moje=null} // „zrobiłem kanapki z serem, zjadłem dwie”: dwie kanapki, a nie dwie porcje
+  if(moje&&moje.cz){if(CYF.test(nz(src))){na=moje.cz;moje=1}else{src=src0;moje=null}} // „zjadłem ćwiartkę arbuza” bez żadnej wagi w garnku liczy zwykłe zdanie: zna wagę całego arbuza i całej pizzy
+  if(moje===null){const m=ZJE.exec(nz(src)),r=m&&src.slice(m.index+m[0].length),przed=m?nz(src).slice(0,m.index):'',g=[...przed.matchAll(GOT)].pop();if(g){const po=nz(r),n=ILE_Z.exec(po);
+    if(/^\s*(wszystko|calosc|sam|sama)(?![a-z])/.test(po)){src=src.slice(0,m.index);na=1}
+    else if(toSamo(przed,po))return{na:1,moje:1,got:1,wie:true,txt:pop(r)}; // „wrzucam sześć udek i kilo ziemniaków, zjem dwa udka”: wiadomo wprost, co jest moje
+    else if(n){na=1;const b=g.index+g[0].length,rz=src.slice(b,m.index).replace(/^[\s:–-]+|(?:[\s,]+(?:i|a|ale|potem|z tego))?[\s,]*$/gi,''),l=ILOSC.exec(nz(rz)); // „zrobiłam osiem naleśników, zjadłam trzy”: do dnia idą trzy naleśniki
+      if(rz&&!/[,;]| i /.test(rz)&&(l?!l.index:!n[2]))src=src.slice(0,b)+' '+n[1]+(n[2]||'')+' '+(l?rz.slice(l[0].length):rz)+r.slice(n[0].length)}}} // cała reszta („zjadłem z chlebem”, „i zjadłam batona”) to dalszy ciąg tego samego posiłku
   {const N=nz(src),m=[...N.matchAll(GOT)].pop();if(m&&CYF.test(N.slice(0,m.index))){const r=N.slice(m.index+m[0].length).trim();if(!CYF.test(r)&&!/[,;]/.test(r)&&DANIE.test(r))src=src.slice(0,m.index+m[0].length)}} // „trzy jajka, dwa plastry boczku, robię jajecznicę”: na końcu nazwa dania, a nie następna rzecz
   const G=[...nz(src).matchAll(GOT)].reverse();for(const m of G){got=1;const a=m.index+m[1].length;src=src.slice(0,a)+', '+src.slice(m.index+m[0].length)}
-  if(got||na!==null)src=src.replace(/(^|[\s,])(?:ca[łl]y |du[żz]y |wielki )?(?:gar|garnek|garnka|gara)(?=[\s,.]|$)/gi,'$1');
+  if(got||na!==null)src=src.replace(/(^|[\s,])(?:ca[łl]y |du[żz]y |wielki )?(?:gar|garnek|garnka|gara|blach[eę]|blaszk[eę]|patelni[eę]|brytfann[eę])(?=[\s,.]|$)/gi,'$1');
   if(na===null&&!got&&moje===null)return null;
   if(na===null&&moje!==null&&!got)return null; // „zjadłem jedną porcję lodów”: zwykły wpis
   src=pop(src);if(got)src=src.replace(/^(?:shake|szejk|koktajl)[’'a-z]*\s*[,:]\s*/i,''); // „robię szejka, banan, mleko, miarka odżywki”

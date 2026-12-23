@@ -4,7 +4,7 @@
 import {S,wsorted} from '../core/state.js?v=1.45.0';
 import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.45.0';
 import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.45.0';
-import {label,setTxt} from '../core/plyty.js?v=1.45.0';
+import {label,prosto,setTxt} from '../core/plyty.js?v=1.45.0';
 import {albumOf,count} from './albumy.js?v=1.45.0';
 import {pas} from './pas.js?v=1.45.0';
 import {klocek} from './klocki.js?v=1.45.0';
@@ -36,7 +36,7 @@ const ser=n=>pl(n,'set','sets','sets'),cw=n=>pl(n,'exercise','exercises','exerci
 const tasma=(x,now)=>{const zr=doneWk(x.name);return x.d===now&&!zr?'Today':zr?'Done this week':missed().some(m=>m.id===x.id)?'Missed on '+WDG[x.d]:x.d!=null?((x.d-now+7)%7===1?'Tomorrow':WDL[x.d]):'Next in line'};
 export const gryf=n=>BAR.test(n)&&!NOBAR.test(n),naGryf=e=>e.t&&e.t.w>=20&&BAR.test(e.name)&&!NOBAR.test(e.name);
 export const wiersz=(e,t)=>{const s=ser(+e.sets||1); // opis klocka: nazwa, serie ze zmianą i cel na dziś
-  return t?{nazwa:label(e.name),pod:[s,t.why==='nowy'?'new weight, as many as you can':roz(e.name,t)].filter(Boolean).join(' · '),cel:tgso(e.name,t)}:{nazwa:label(e.name),pod:'first time',cel:esc(goalTxt(e.sets,e.reps)),brak:1}};
+  return t?{nazwa:label(e.name),pod:[s,t.why==='nowy'?'new weight, as many as you can':roz(e.name,t)].filter(Boolean).join(' · '),cel:tgso(e.name,t)}:{nazwa:label(e.name),pod:esc(prosto(e.name))||'first time',cel:esc(goalTxt(e.sets,e.reps)),brak:1}};
 export const szb=e=>`${sztanga(e.t.w)}<p>${esc(label(e.name))}: ${e.t.w>20?'per side <b>'+nb(kg((e.t.w-20)/2)+' kg')+'</b>':'empty bar'}</p>`;
 function plakat(x,now,on,cicho,zr){ // on: rozwinięty klocek (jego ciężar stoi na sztandze), cicho: bez wjazdu krążków przy samych zmianach
   const E=x.ex.map(e=>({...e,t:cel(e)})),b=on!=null&&E[on]&&naGryf(E[on])?E[on]:E.find(naGryf),maja=new Set(x.ex.map(e=>nz(e.name)));
@@ -54,14 +54,14 @@ export const gotowe=(ile,od)=>PACKO.slice(0,ile).map((i,n)=>{const p=PACKS[i],D=
 const pulpit=(x,sel,min,dni,mow)=>`<div class="dk">`+(x?`<div class="pls"><button class="btn" data-a="start" data-id="${esc(x.id)}"${x.ex.length?'':' disabled'}>Start</button>${mow}</div>`:sel==='cardio'?(n=>`<div class="pls row qa it">${pas('min',min(n),'min')}<button class="btn" data-a="cQuick" data-n="${esc(n)}">Save</button></div>`)(cardioN()):`<div class="pls"><button class="btn b2" data-a="editR">My own plan</button><button class="btn b2" data-a="start">No plan</button>${mow}</div>`)+dni+`</div>`;
 export function gora(sel,min,gear,on,cicho,mow='',zap){ // czarny pas: tytuł, plakat wybranego treningu i pulpit z paskiem planów
   const rs=plany(),now=new Date().getDay(),ms=new Set(missed().map(x=>x.id)),ch=cHabit(),cd=cardios(),ct=cd.some(w=>w.date===today());
-  const sam=sel!=='cardio'&&!rs.some(x=>x.id===sel);if(sam)sel=domyslny(rs);
+  const sam=sel==='cardio'?!cd.length:!rs.some(x=>x.id===sel);if(sam)sel=domyslny(rs);
   const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id}" class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${esc(n)}${done?'<span class="vh">, done this week</span>':miss?'<span class="vh">, missed</span>':''}</button>`;
   const T=rs.map(x=>({w:wkP(x),h:tab(x.id,x.d===now?'Today':x.d!=null?WD[x.d]:'Plan',x.name,doneWk(x.name),ms.has(x.id))}));
-  if(rs.length||cd.length)T.push({w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d===now?'Today':WD[ch.d]:'Cardio',ch?ch.name:'Swimming',ch?doneC():ct,false)});
+  if(cd.length)T.push( /* basen ma jedno miejsce: przed pierwszym wpisem odnośnik niżej, potem zakładkę */{w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d===now?'Today':WD[ch.d]:'Cardio',ch?ch.name:'Swimming',ch?doneC():ct,false)});
   const x=rs.find(x=>x.id===sel);
   return`<div class="band tr"><div class="bar"><h1 style="text-align:left;padding-left:4px">Workout</h1>${gear}</div>`+
     (x?plakat(x,now,on,cicho,dzis(x,zap,sam)):sel==='cardio'?plakatC(now):`<div class="plk">${(z=>z?zrob(z):'')(dzis(null,zap))}<h2 class="dl">Pick a plan</h2><p class="plo">Szlif works out the weights for every next time.</p></div><div class="tr-gps">${gotowe(3,now)}</div>`)+
-    `<div class="plf">${x||sel==='cardio'?'<button class="plw" data-a="start">No plan</button>':''}${sel==='cardio'?'':'<button class="plw" data-a="cardio">Swimming or cardio</button>'}</div>`+
+    `<div class="plf">${x||sel==='cardio'?'<button class="plw" data-a="start">No plan</button>':''}${cd.length?'':'<button class="plw" data-a="cardio">Swimming or cardio</button>'}</div>`+
     pulpit(x,sel,min,T.length?`<div class="plb">${T.sort((a,b)=>a.w-b.w).map(t=>t.h).join('')}<button data-a="trPlus" class="pl1" aria-label="Add a plan">${PLUS}</button></div>`:'',mow)+`</div>`}
 const doneC=()=>cardios().some(w=>w.date>=monday());
 

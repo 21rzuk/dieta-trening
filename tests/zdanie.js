@@ -157,5 +157,8 @@ for(const[z,e]of[['zimne piwo i chipsy','^piwo jasne 500 500; ^chips 30 30'],['w
 // dzieli się całe danie z dodatkami, a nieznany dodatek z ilością niczego nie wywraca
 for(const[z,e]of[['kurczak z ryżem na pół','^piers 75 75; ^ryz 100 100'],['bułka z masłem na pół z żoną','^bulka 30 30; ^maslo 5 5'],['sałatka z pomidorów, ogórka i fety na pół','^pomidor 75 75; ^ogorek 75 75; ^feta 15 15'],['pół kanapki z szynką i pomidorem','^chleb 17 18; ^szynka 15 15; ^pomidor 25 25'],['ziemniaki na dwie osoby','^ziemniak 250 250'],['ryż 200 g na pół','^ryz bialy ugot 100 100'],
   ['bułka z almette 8','^bulka 60 60; !'],['kanapka z almette na pół','^chleb 17 18; !']])ok(good(e,zdanie(z,J0)),`„${z}”: ${show(zdanie(z,J0))}`);
+// „filet z kurczaka” na obiad to pierś, a na chlebie wędlina
+for(const[z,e]of[['filet z kurczaka z ryżem i brokułami','^piers z kurczaka 150 180; ^ryz 150 250; ^brokul 100 250'],['200 g fileta z kurczaka i ziemniaki','^piers z kurczaka 200 200; ^ziemniak 200 250'],['chleb z masłem i filetem z kurczaka','^chleb 35 35; ^maslo 5 15; ^filet z kurczaka wedl 30 30'],
+  ['dwa plastry filetu z kurczaka i bułka','^filet z kurczaka wedl 20 40; ^bulka 60 60']])ok(good(e,zdanie(z,J0)),`„${z}”: ${show(zdanie(z,J0))}`);
 const t0=performance.now();for(let i=0;i<20;i++)for(const x of STROJONE)zdanie(x[1],J1);const ms=(performance.now()-t0)/20/STROJONE.length;ok(ms<15,`szybkość: ${ms.toFixed(2)} ms na zdanie`);
 console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

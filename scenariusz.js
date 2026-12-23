@@ -1,5 +1,5 @@
 // Kilka scenariuszy po kolei na wersji z GAL. Wynik każdego zaczyna się od „#”.
-const GAL='claude/zryw',LISTA=['karty-1400',['kolo-1410','claude/zryw-141']]; // [nazwa, gałąź], gdy inna niż GAL
+const GAL='claude/zryw',LISTA=[['cel-1410','claude/zryw-141']]; // [nazwa, gałąź], gdy inna niż GAL
 module.exports=async P=>{
 for(const x of LISTA){const[n,g=GAL]=[].concat(x),Q={...P,serwuj:()=>P.serwuj(g)};const m=require.resolve('./stare/'+n);delete require.cache[m];delete require.cache[require.resolve('./stare/pomoc')];delete require.cache[require.resolve('./pomoc')];P.log('# '+n);
   try{await require(m)(Q)}catch(e){P.log(n+' PRZERWANY '+String(e&&e.message||e).slice(0,300));try{await P.shot('przerwany-'+n)}catch(_){}}}

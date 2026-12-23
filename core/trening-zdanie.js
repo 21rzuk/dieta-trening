@@ -339,7 +339,7 @@ const DNI=['niedziele','poniedzialek','wtorek','srode','czwartek','piatek','sobo
 function kiedy(src,dow){const t=nz(src);if(t.length!==src.length)return{dzien:/\bprzedwczoraj/.test(t)?-2:/\bwczoraj/.test(t)?-1:0,tekst:src};
   let dzien=0,tekst=src,m;const pop=t.match(/\b(?:przed)?wczoraj (?:nie |znaczy |to znaczy |sorry |a nie |a )+(przedwczoraj|wczoraj)\b/);if(pop)return{dzien:pop[1]==='wczoraj'?-1:-2,tekst:src.slice(0,pop.index)+' '.repeat(pop[0].length)+src.slice(pop.index+pop[0].length)};
   const zdejmij=x=>{tekst=tekst.slice(0,x.index)+' '.repeat(x[0].length)+tekst.slice(x.index+x[0].length)};
-  if((m=t.match(/\b(\d|dwa|trzy|cztery|piec|szesc) dni temu\b/))){dzien=-(ILD[m[1]]||+m[1]);zdejmij(m)}
+  if((m=t.match(/\b(\d{1,2}|dwa|trzy|cztery|piec|szesc) dni temu\b/))){dzien=-(ILD[m[1]]||+m[1]);zdejmij(m)}
   else if((m=t.match(/\bwe? (?:(?:ostatni[aą]?|zeszl[yaą]|ubiegl[yaą]) )?(niedziele|poniedzialek|wtorek|srode|czwartek|piatek|sobote)\b/))){const d=(dow-DNI.indexOf(m[1])+7)%7;dzien=-(d||7);zdejmij(m)}
   else if((m=t.match(/\b(przed)?wczoraj\w*/))&&!/\bdzis(iaj)?\b/.test(t.slice(0,m.index))){dzien=m[1]?-2:-1;zdejmij(m)}
   return{dzien:dzien||0,tekst}}

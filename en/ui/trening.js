@@ -2,8 +2,8 @@
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
 import {S,wsorted} from '../core/state.js?v=1.44.0';
-import {dshort,e1,monday,nz,pd,pl,r,same,today} from '../core/util.js?v=1.44.0';
-import {BAR,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.44.0';
+import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.44.0';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.44.0';
 import {label,setTxt} from '../core/plyty.js?v=1.44.0';
 import {albumOf,count} from './albumy.js?v=1.44.0';
 import {pas} from './pas.js?v=1.44.0';
@@ -22,6 +22,11 @@ export function sztanga(w){ // gryf 20 kg, krążki od największego; wjeżdżaj
   return`<svg class="szg" viewBox="0 0 340 84" aria-hidden="true"><path d="M2 39h78v6H2zM260 39h78v6h-78zM80 40.5h180v3H80zM78 33h4v18h-4zM258 33h4v18h-4z"/>${g}</svg>`}
 
 /* ---------- plakat ---------- */
+export const serTx=(n,L)=>{const g=[];for(const s of L){const w=num(s.w)>0?(BWX.test(n)?'+':'')+kg(num(s.w)):'',l=g[g.length-1];if(l&&l.w===w)l.r.push(s.r);else g.push({w,r:[s.r]})}
+  return g.map(x=>(x.w?x.w+'\u00a0×\u00a0':'')+x.r.join(', ')).join(' · ')}; // serie jednym ciągiem: 80 × 8, 8, 7 · 70 × 10
+/* Trening zapisany dziś (albo przed chwilą, mówiony za inny dzień: zap) stoi na plakacie zamiast sztangi, bo krążki na dziś są już niepotrzebne, a szuka się go właśnie tutaj. */
+const dzis=(x,zap,sam)=>{const L=wsorted().filter(w=>w.end&&!w.kind&&!w.imp&&(w.date===today()||w.id===zap));return L.find(w=>w.name===x.name)||sam&&L.find(w=>!plany().some(q=>q.name===w.name))||null};
+const zrob=w=>{const n=w.ex.length-3;return`<button class="tr-zr" data-a="showW" data-id="${esc(w.id)}"><span><small>${w.date===today()?'Logged today':'Logged: '+esc(dlabel(w.date))+', '+dshort(w.date)}</small>${w.ex.slice(0,n>1?3:4).map(e=>`<span>${esc(label(e.name))} <b>${esc(serTx(e.name,e.sets))}</b></span>`).join('')}${n>1?`<small>+ ${cw(n)}</small>`:''}</span>${GO}</button>`};
 const roz=(n,t)=>{const L=t.L;if(!L)return'your starting weight';if(t.jak)return'';const d=t.w-L.w; // zmiana względem ostatniego razu, krótko
   if(t.why==='przerwa')return'lighter after a break';if(t.why==='lzej')return'lighter week';
   if(d>1e-6)return'+'+nb(kg(d)+' kg');if(d<-1e-6)return'−'+nb(kg(-d)+' kg');
@@ -32,10 +37,10 @@ export const gryf=n=>BAR.test(n)&&!NOBAR.test(n),naGryf=e=>e.t&&e.t.w>=20&&BAR.t
 export const wiersz=(e,t)=>{const s=ser(+e.sets||1); // opis klocka: nazwa, serie ze zmianą i cel na dziś
   return t?{nazwa:label(e.name),pod:[s,t.why==='nowy'?'new weight, as many as you can':roz(e.name,t)].filter(Boolean).join(' · '),cel:tgso(e.name,t)}:{nazwa:label(e.name),pod:'first time',cel:esc(goalTxt(e.sets,e.reps)),brak:1}};
 export const szb=e=>`${sztanga(e.t.w)}<p>${esc(label(e.name))}: ${e.t.w>20?'per side <b>'+nb(kg((e.t.w-20)/2)+' kg')+'</b>':'empty bar'}</p>`;
-function plakat(x,now,on,cicho){ // on: rozwinięty klocek (jego ciężar stoi na sztandze), cicho: bez wjazdu krążków przy samych zmianach
+function plakat(x,now,on,cicho,zr){ // on: rozwinięty klocek (jego ciężar stoi na sztandze), cicho: bez wjazdu krążków przy samych zmianach
   const E=x.ex.map(e=>({...e,t:cel(e)})),b=on!=null&&E[on]&&naGryf(E[on])?E[on]:E.find(naGryf),maja=new Set(x.ex.map(e=>nz(e.name)));
-  return`<div class="plk${cicho?' cicho':''}"><p class="plt"><i>${tasma(x,now)}</i><span>${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12||slowo(x.name)>10?'dl':''}">${lam(x.name)}</h2>`+
-    (b?`<div class="szb">${szb(b)}</div>`:'')+
+  return`<div class="plk${cicho?' cicho':''}"><p class="plt"><i>${zr&&zr.name===x.name&&zr.date===today()?'Done today':tasma(x,now)}</i><span>${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12||slowo(x.name)>10?'dl':''}">${lam(x.name)}</h2>`+
+    (zr?zrob(zr):b?`<div class="szb">${szb(b)}</div>`:'')+
     `<div class="pll" data-id="${esc(x.id)}">${E.map((e,i)=>klocek(e,i,wiersz(e,e.t),on===i,maja)).join('')}</div><div class="klx"><button class="kla" data-a="klAdd">${PLUS}Add exercise</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Name and day: ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div></div>`}
 const cardioN=()=>{const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0];return ch?ch.name:l?l.name:'Swimming'};
 function plakatC(now){ // basen albo inne cardio: minuty i zapis są na pulpicie
@@ -46,15 +51,15 @@ function plakatC(now){ // basen albo inne cardio: minuty i zapis są na pulpicie
 export const gotowe=(ile,od)=>PACKO.slice(0,ile).map((i,n)=>{const p=PACKS[i],D=packD(p,od);return`<button class="tr-gp" data-a="addPack" data-i="${i}"><i>${p.ile}</i><span><b>${esc(p.name)}</b><small>${n?'':'simplest ·  '}${D[0]==null?'in order, no fixed days':D.map(d=>d===od?'today':WD[d]).join(', ')}</small></span></button>`}).join('');
 /* pulpit: wszystko, czego się używa, stoi na dole w zasięgu kciuka (Start albo minuty i zapis, pod nim dni). Trzyma się nad nawigacją, dopóki widać plakat (position:sticky), a przy Progresie i Historii odjeżdża razem z nim. */
 const pulpit=(x,sel,min,dni,mow)=>`<div class="dk">`+(x?`<div class="pls"><button class="btn" data-a="start" data-id="${esc(x.id)}"${x.ex.length?'':' disabled'}>Start</button>${mow}</div>`:sel==='cardio'?(n=>`<div class="pls row qa it">${pas('min',min(n),'min')}<button class="btn" data-a="cQuick" data-n="${esc(n)}">Save</button></div>`)(cardioN()):`<div class="pls"><button class="btn b2" data-a="editR">My own plan</button><button class="btn b2" data-a="start">No plan</button>${mow}</div>`)+dni+`</div>`;
-export function gora(sel,min,gear,on,cicho,mow=''){ // czarny pas: tytuł, plakat wybranego treningu i pulpit z paskiem planów
+export function gora(sel,min,gear,on,cicho,mow='',zap){ // czarny pas: tytuł, plakat wybranego treningu i pulpit z paskiem planów
   const rs=plany(),now=new Date().getDay(),ms=new Set(missed().map(x=>x.id)),ch=cHabit(),cd=cardios(),ct=cd.some(w=>w.date===today());
-  if(sel!=='cardio'&&!rs.some(x=>x.id===sel))sel=domyslny(rs);
+  const sam=sel!=='cardio'&&!rs.some(x=>x.id===sel);if(sam)sel=domyslny(rs);
   const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id}" class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${esc(n)}${done?'<span class="vh">, done this week</span>':miss?'<span class="vh">, missed</span>':''}</button>`;
   const T=rs.map(x=>({w:wkP(x),h:tab(x.id,x.d===now?'Today':x.d!=null?WD[x.d]:'Plan',x.name,doneWk(x.name),ms.has(x.id))}));
   if(rs.length||cd.length)T.push({w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d===now?'Today':WD[ch.d]:'Cardio',ch?ch.name:'Swimming',ch?doneC():ct,false)});
   const x=rs.find(x=>x.id===sel);
   return`<div class="band tr"><div class="bar"><h1 style="text-align:left;padding-left:4px">Workout</h1>${gear}</div>`+
-    (x?plakat(x,now,on,cicho):sel==='cardio'?plakatC(now):`<div class="plk"><h2 class="dl">Pick a plan</h2><p class="plo">Szlif works out the weights for every next time.</p></div><div class="tr-gps">${gotowe(3,now)}</div>`)+
+    (x?plakat(x,now,on,cicho,dzis(x,zap,sam)):sel==='cardio'?plakatC(now):`<div class="plk"><h2 class="dl">Pick a plan</h2><p class="plo">Szlif works out the weights for every next time.</p></div><div class="tr-gps">${gotowe(3,now)}</div>`)+
     `<div class="plf">${x||sel==='cardio'?'<button class="plw" data-a="start">No plan</button>':''}${sel==='cardio'?'':'<button class="plw" data-a="cardio">Swimming or cardio</button>'}</div>`+
     pulpit(x,sel,min,T.length?`<div class="plb">${T.sort((a,b)=>a.w-b.w).map(t=>t.h).join('')}<button data-a="trPlus" class="pl1" aria-label="Add a plan">${PLUS}</button></div>`:'',mow)+`</div>`}
 const doneC=()=>cardios().some(w=>w.date>=monday());

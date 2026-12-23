@@ -1437,7 +1437,7 @@ const A={
     toast((x.pr?'Nowy rekord: '+x.pr+'. ':'')+(x.przed?'Dopisane do: ':'Zapisane: ')+x.name+(x.id?', '+pl(o.ile,'seria','serie','serii')+(x.co?', '+x.co:''):''),()=>{for(const c of x.cid)del('workouts',c);if(x.przed){S.workouts[x.id]=x.przed;put('workouts',x.id)}else if(x.id)del('workouts',x.id);if(N){S.settings.kuchT=ts0||'';put('settings','main')}const nast=$('#tzq');if(!nast){tzT=t0;tzN=N}render();if(nast&&N)A.tzMow({...N,t:t0})})}, // po „Cofnij” zdanie czeka w polu, więc poprawia się słowo, a nie mówi od nowa
   mowTr(){const t=$('#q').value;mowP.t='';A.tzMow({t})},
   mowJe(){const t=tzT,n=nastepnyPosilek();tzT='';cur=today();A.mow({m:n<0?3:n,t})},
-  tzP(d){TZ.popraw(d.k,d.n?{name:d.n}:{kg:+d.w});const y=$('#sheet').scrollTop;tzRys();$('#sheet').scrollTop=y;gone()},
+  tzP(d){TZ.popraw(d.k,d.n?{name:d.n}:d.o?{odc:d.o}:{kg:+d.w});const y=$('#sheet').scrollTop;tzRys();$('#sheet').scrollTop=y;gone()},
   exQuick(d){$('#xn').value=d.n;d.e!=null?A.exSwapSave(d):A.exSave()},
   exNote(d){const w=active(),e=w.ex[+d.e];sheet('Notatka: '+e.name,`<textarea id="exn" aria-label="Notatka" rows="3" maxlength="200" placeholder="np. siedzisko 4, chwyt szeroki">${esc(exNote(e.name))}</textarea><button class="btn wide" style="margin-top:12px" data-a="exNoteSave" data-e="${d.e}">Zapisz</button>`)},
   exNoteSave(d){const w=active(),e=w.ex[+d.e],v=$('#exn').value.trim().slice(0,200),m={...(S.settings.exn||{})};if(v)m[nz(e.name)]=v;else delete m[nz(e.name)];S.settings.exn=m;put('settings','main');close();render();toast(v?'Notatka zapisana':'Notatka usunięta')},

@@ -512,3 +512,16 @@ przysiad 3s x 5p x 100kg |  |  | Przysiad ze sztangą: 100x5*3
 przy mojej wadze 82 kg ława 4x5x90 |  |  | Wyciskanie sztangi na ławce: 90x5*4
 fronty 4x6 70, wyciskanie sztangi nad głowę 4x6 40 |  |  | Przysiad ze sztangą z przodu: 70x6*4; Wyciskanie żołnierskie (OHP): 40x6*4
 prostowanie nóg 4x8 6 kostek |  |  | Prostowanie nóg siedząc: 6x8*4
+przysiad 40kg/50kg/60kg 10/10/8 |  |  | Przysiad ze sztangą: 40x10 50x10 60x8
+wspięcia na palce 20/30/40 kg 15/12/10 |  |  | Wspięcia na palce: 20x15 30x12 40x10
+martwy ciąg - 60kg/80kg/100kg /8/6/4 |  |  | Martwy ciąg: 60x8 80x6 100x4
+pompki 25x3 |  |  | Pompki: -x25*3
+brzuszki 90 |  |  | ?własne brzuszki: -x90
+pull upy 3x8 |  |  | Podciąganie na drążku: -x8*3
+wiosło sztangą 60-65-70x10 |  |  | Wiosłowanie sztangą: 60x10 65x10 70x10
+wyciskanie hantli na ławce (4x10): 2x20/2x22/2x22/2x24 |  |  | Wyciskanie hantli na ławce: 20x10 22x10*2 24x10
+wykroki 2x12kg x10,10,8 na nogę |  |  | ?Wykroki z hantlami: 12x10*2 12x8
+uginanie na modlitewniku (3x12/10/8): 20/25/30 |  |  | Uginanie na modlitewniku: 20x12 25x10 30x8
+suwnica 2xF 150kg - 14/11 |  |  | Wypychanie na suwnicy: 150x14 150x11
+thruster 40 3x8 |  |  | ?własne thruster: 40x8*3
+podciąganie kolan w zwisie 4x12 |  |  | Unoszenie kolan w zwisie: -x12*4

@@ -11,6 +11,8 @@ const P='(?:^|[\\s,;.]+)(?:(?:ale|a|i|oraz|tylko|no|bo|przy czym|z czego|jednak|
   NIED='(?:nie (?:dojadl|dopil|skonczyl|dokonczyl|domeczyl)[a-z]*|nie (?:zjadl|wypil|zmogl)[a-z]* (?:do konca|calego|calej|calych|calosci|wszystkiego)|nie dal[a-z]* rady(?: (?:zjesc|skonczyc|dojesc|dopic))?(?: (?:do konca|calego|calej|calosci|wszystkiego))?)',
   OS='(?:(?:moj[a-z]*|nasz[a-z]*) )?(?:cor(?:ka|ce|eczka|eczce)|syn(?:owi|ek|kowi)?|zon(?:a|ie)|maz|mezowi|pies|psu|kot(?:u|owi)?|brat(?:u)?|siostr(?:a|ze)|dzieck[ou]|dzieci(?:om|aki|akom)?|mam(?:a|ie)|ta(?:ta|to|cie)|kole(?:ga|dze)|kump(?:el|lowi|ela)|kolezan(?:ka|ce)|dziewczyn(?:a|ie)|chlopak(?:owi)?|mal[aey](?:mu|j)?|mlod[aey](?:mu|j)?|babci?a?|dziad(?:ek|kowi)|wnu(?:k|kowi|czka|czce)|ktos|komus)',
   OSN='(?:(?:moj[a-z]*|nasz[a-z]*) )?(?:cor(?:ka|eczka)|syn(?:em|kiem)|zona|mezem|psem|kotem|bratem|siostra|dzieckiem|dziecmi|dzieciakami|mama|tata|kolega|kumplem|kolezanka|kims|dziewczyna|chlopakiem|babcia|dziadkiem|wnukiem|wnuczka)',
+  // „frytki zostały”, „surówka nietknięta”: liczy się tylko, gdy ta rzecz już padła, bo „zostały mi pierogi z wczoraj” to zwykły wpis
+  LEZY='(?:zostal[aoy]?|zostawion[aey]|nie ?(?:tkniet|ruszon|zjedzon|wypit)[aey])',WCZ='(?: (?:z|ze|od|po) (?:wczoraj[a-z]*|obiadu|kolacji|sniadania|soboty|niedzieli|wigilii|swiat|swietach))',
   LUDZIE='po (?:dziecku|dzieciach|dzieciakach|synu|synku|corce|coreczce|mezu|zonie|malym|mlodym|malej|siostrze|bracie|wnuku|wnuczce)';
 const zjadl=u=>/^(polow|pol)/.test(u)?.5:/trzeci/.test(u)?1/3:/^wieksz/.test(u)?.75:/^(cw|jedna czw)/.test(u)?.25:1/3; // „zjadłem tylko pół”, na odwrót niż przy „zostawiłem”
 const zjedz=u=>/^(polow|pol)/.test(u)?.5:/^(cw|jedna czw)/.test(u)?.75:/trzeci/.test(u)?2/3:/^wieksz/.test(u)?.25:.8;
@@ -37,7 +39,10 @@ const W=[
   [`${P}(?:zjadl[a-z]* )?(?:to )?(?:wszystk[a-z]+|calosc|kazde(?:go)?|wszedzie) (?:zjadl[a-z]* |tylko )*(?:po|do|na) pol(?:owie|owy)?${KN}`,()=>({k:.5})], // „wszystko po połowie”
   [`${P}${RAZY}(?: ${CO})? (?:mi |nam )*(?:spadl|upadl|wypadl|wylecial)[a-z]*(?: mi)?${K}`,m=>({k:.5,minus:ileRazy(m[1]),co:m[2],tu:1})],
   [`${P}(?:zjadl[a-z]* (tylko |jedynie |samo )?mieso|(samo|tylko) mieso zjadl[a-z]*)${K}`,m=>({mieso:1,...m[1]||m[2]?{tylko:1,k:1}:{}})],
-  [`${P}(?:zjadl[a-z]* (?:tylko|jedynie|sam(?:ego|a|o|e|ych)?)|(?:tylko|jedynie) zjadl[a-z]*) ${CO}${K}`,m=>({tylko:1,k:1,co:m[1],tu:1})],
+  [`${P}(?:(?:zjadl[a-z]*|zjedzon[aey]) (?:tylko|jedynie|sam(?:ego|a|o|e|ych)?)|(?:tylko|jedynie) (?:zjadl[a-z]*|zjedzon[aey])) ${CO}${K}`,m=>({tylko:1,k:1,co:m[1],tu:1})],
+  [`(?:^|[\\s,;.]+)(?:tylko|jedynie|sam(?:ego|a|o|e|ych)?) ${CO} (?:zjadl[a-z]*|zjedzon[aey])${K}`,m=>({tylko:1,k:1,co:m[1],tu:1})], // „burger z frytkami, sam burger zjedzony”
+  [`${P}(?:${CO} (?:zostal[aoy]?|byl[aoy]?)${WCZ}|zostal[aoy]? ${CO}${WCZ}|${CO} (?:zjedzon|wypit)[aey](?: (?:cal[aey]|w calosci))?)${K}`,m=>({co:m[1]||m[2]||m[3],tu:1})],
+  [`${P}ktor[aey] (?:mi )?(?:zostal[aoy]?|byl[aoy]?)(?: mi)?${WCZ}${K}`,()=>({})], // „…, ziemniaki zostały z wczoraj” tylko mówi, skąd są
   [`${P}${CO} (?:zjadl|wypil)[a-z]* (?:tylko |jedynie |moze )?${ILE}${K}`,m=>({k:zjadl(m[2]),co:m[1],tu:1})],
   [`${P}(?:zjadl|wypil)[a-z]* (?:tylko |jedynie |moze )?${ILE} ${CO}${K}`,m=>({k:zjadl(m[1]),co:m[2],tu:1})],
   [`${P}${CO} ${MOZE}${ILE} (?:zjadl|wypil)[a-z]*${K}`,m=>({k:zjadl(m[2]),co:m[1],tu:1})],
@@ -48,7 +53,7 @@ const W=[
   [`${P}${CO} (prawie |ledwo )?nie (?:ruszyl|tkn[ae]l|jadl)[a-z]*${K}`,m=>({k:m[2]?.15:0,co:m[1],tu:1})],
   [`${P}nie (?:ruszyl|tkn[ae]l)[a-z]* ${CO}${K}`,m=>({k:0,co:m[1],tu:1,lista:1})],
   [`(?:[,;.] *|[,;.]? ale )(?:tylko )?bez ${CO}${K}`,m=>({k:0,co:m[1],tu:1,lista:1,bez:1})],
-  [`${P}${RAZY}(?: ${CO})? (?:zostawil|oddal|dal|odstapil|odlozyl|schowal)[a-z]*(?: ${OS})?${K}`,m=>({k:.5,minus:ileRazy(m[1]),co:m[2],tu:1})],
+  [`${P}${RAZY}(?: ${CO})? (?:mi )?(?:(?:zostawil|oddal|dal|odstapil|odlozyl|schowal)[a-z]*|zostal[aoy]?)(?: ${OS}| mi)?(?!${WCZ})${K}`,m=>({k:.5,minus:ileRazy(m[1]),co:m[2],tu:1})],
   [`${P}(?:(?:zostawil|oddal|dal|odstapil|odlozyl|schowal)[a-z]*|zostal[aoy]?)(?: mi)?(?: ${OS})? ${RAZY}(?! (?:trzeci|czwart|piat|lyz|lyk|kes|gryz|wid|godz|min|dni|osob))(?: ${CO})?${K}`,m=>({k:.5,minus:ileRazy(m[1]),co:m[2],tu:1})],
   [`${P}${CO} (?:tylko|jedynie) ${ILE}${KN}`,m=>({k:zjadl(m[2]),co:m[1],tu:1})],
   [`${P}${RAZY}(?: ${CO})? (?:zjadl|wzial|wypil|porwal)[a-z]* (?:mi )?${OS}${K}`,m=>({k:.5,minus:ileRazy(m[1]),co:m[2],tu:1})],
@@ -67,7 +72,9 @@ const W=[
   [`${P}${NIED}${K}`,()=>({k:.75,dom:1})],
   [`${P}nie (?:do konca|cal(?:ego|ej|ych|y|a|e))${KN}`,()=>({k:.75,dom:1})],
   [`${P}zostawil[a-z]* ${CO}${K}`,m=>({k:0,co:m[1],lista:1})],
-  [`${P}${CO} zostawil[a-z]*${K}`,m=>({k:0,co:m[1]})],
+  [`${P}${CO} zostawil[a-z]*${K}`,m=>({k:0,co:m[1],wstecz:1})],
+  [`${P}(?:cal[aey] )?${CO}(?: (?:mi|cal[aey]|niestety|jednak))* ${LEZY}(?: (?:mi|cal[aey]))*${K}`,m=>({k:0,co:m[1],tu:1,wstecz:1})],
+  [`${P}${LEZY}(?: (?:mi|cal[aey]|sam[aey]?|tylko))* ${CO}${K}`,m=>({k:0,co:m[1],tu:1,lista:1})],
   [`${P}(?:zjadl[a-z]* |wypil[a-z]* )?wiekszosc ${CO}${K}`,m=>({k:.75,co:m[1]})],
   [`(?:^|[\\s,;.]+)(?:(?:z|i|oraz|plus|a|potem|jeszcze|do tego|byla|wzial[a-z]*|wziel[a-z]*|zjadl[a-z]*|bral[a-z]*) )*(?:(dwie|dwiema|dwoma|trzy) )?dokladk[a-z]*(?: ${CO})?(?=$|[\\s,;.])`,m=>({n:m[1]?m[1]==='trzy'?3:2:1,co:m[2]})]].map(([w,f])=>[new RegExp(w),f]);
 const ZJEDZONE=/(^|[^a-z])(pol|polow[aey]|polowke|cwierc|trzy czwarte)( [a-z]+)? (zjadl|wypil)|(zjadl|wypil)[a-z]* (tylko |moze |jakies )?(pol|polow|cwierc|trzy czwarte)/,PICIE=/^(kawa|herbat|sok|kompot|woda|cola|piwo|wino|mleko|napoj|kefir|maslanka)/;
@@ -121,6 +128,8 @@ function przecinki(t){const n=nz(t),G=new Set();
     if(/[,;.]\s*$/.test(pop)||/(^|\s)(a|ale)\s$/.test(pop)||/(^|\s)(i|oraz)\s$/.test(pop)&&/(ow|u|ej|ego|ych|frytek)$/.test(w))continue; // „…, ryżu nie dojadłem”
     const osobno=/(ow|frytek|u)$/.test(w)&&!/(^|\s)(z|ze|w|na|do|od|po|bez|nie [a-z]+|\d+|(dw|trz|czter|piec|szes|siedem|osiem|dziewi|dziesi|kilk|par[ea]|porcj|talerz|misk|misecz|kawal|szklan|kub[ek]|filizan|lyz|gars|pacz|puszk|sloi|butel|krom|plast|sztuk|duz|mal|cal|spor|troch|pol)[a-z]*)\s$/.test(pop); // „schabowy ziemniaków zostawiłem połowę”
     G.add(przed.some(x=>taSama(x,w))||osobno||/^zostawil[a-z]*$/.test(m[2])&&/^\s*($|[,;.])/.test(n.slice(m.index+m[0].length))?m.index:m.index+w.length)}
+  for(const m of n.matchAll(new RegExp(`(?:^|\\s)(?:cal[aey] )?([a-z]+)(?: (?:mi|cal[aey]|niestety|jednak))* (?:${LEZY}|(?:zjedzon|wypit)[aey])(?=$|[\\s,;.])`,'g'))){const i=m.index+(m[0][0]===' '?1:0),pop=n.slice(0,i);if(slowa(pop).some(x=>taSama(x,m[1]))&&!/(^|\s)(i|oraz|a|ale|tylko|sam[aey]?|jedynie|polow[aey]|troche|jed(en|na|no)|dwa|dwie|trzy)\s$/.test(pop))G.add(i)} // „stek z frytkami frytki zostały”
+  for(const m of n.matchAll(new RegExp(`[a-z]( )(?:${LEZY}(?: (?:mi|cal[aey]|sam[aey]?|tylko))* |zjedzon[aey] (?:tylko|jedynie|sam[aey]?) |(?:tylko|jedynie|sam[aey]?) (?=[a-z]+ zjedzon))${CO}(?=$|[\\s,;.])`,'g')))if(!slowa(n.slice(0,m.index+1)).slice(0,-1).some(x=>taSama(x,slowa(n.slice(0,m.index+1)).at(-1)))&&slowa(n.slice(0,m.index+1)).some(x=>taSama(x,slowa(m[2])[0]))&&!/(^|\s)(i|oraz|a|ale)$/.test(n.slice(0,m.index+1)))G.add(m.index+1);
   for(const m of n.matchAll(new RegExp(`[a-z]( )bez ${CO}(?=$|[\\s,;.])`,'g')))if(!/(^|\s)(nie|ale|tylko|by[lł][a-z]*|jest|sa|i|a|oraz)$/.test(n.slice(0,m.index+1))&&(BEZ_BOKU.test(m[2])||slowa(n.slice(0,m.index+1)).some(x=>taSama(x,slowa(m[2])[0]))))G.add(m.index+1);
   for(const m of n.matchAll(/nie dojadl[a-z]*(?= (?:kawa|herbat|sok|kompot|woda|cola|piwo|wino))/g))G.add(m.index+m[0].length); // „nie dojadłam kawa z mlekiem”: kawa to już następna rzecz
   for(const i of[...G].sort((a,b)=>b-a))if(!/[,;.]\s*$/.test(t.slice(0,i)))t=t.slice(0,i).trimEnd()+', '+t.slice(i).trimStart();return t}
@@ -137,6 +146,7 @@ export function czastki(tekst){let t=przecinki(odLiczby(naPotem(tekst))),op=[];
       if(!o.co&&!o.zj&&!o.n&&o.k<1&&ZJEDZONE.test(nz(t.slice(0,m.index))))o.k=undefined; // „pół zjadłem, pół zostawiłem”: to jedna i ta sama połowa
       if(o.n&&/dwie porcje/.test(nz(t.slice(0,m.index))))o.k=undefined;else if(o.n)o.k=o.co&&!jest?o.n:1+o.n/2; // „dokładka sałatki” po czymś innym to zwykła porcja sałatki
       wytnij(m,o.co&&!jest&&o.k?o.dom?zOw(nazwa):nazwa:'');if(o.k!==undefined)op.push({...o,przed,pij:/(dopi|wypi)/.test(m[0])});
+      if(o.wstecz&&/(^|\s)(i|oraz)[\s,]+$/.test(nz(t.slice(0,m.index)+' '+(/^[\s,;.]*((i|oraz) )?/.exec(nz(m[0]))||[''])[0])))for(let x;x=new RegExp(`(?:^|[\\s,;.])(?:(?:i|oraz) )?${CO}(?: (?:i|oraz))?[\\s,]*$`).exec(nz(t.slice(0,m.index)));){const p=slowa(t.slice(0,x.index));if(!p.some(w=>taSama(w,slowa(x[1])[0])))break;t=t.slice(0,x.index)+t.slice(m.index);m.index=x.index;op.push({k:0,co:x[1],przed:p})} // „surówka i ziemniaki zostały”
       if(o.lista)for(let x;x=new RegExp(`^ ?(?:i|ani|oraz) (?:${ILE} )?${CO}(?=$|[\\s,;.])`).exec(nz(t).slice(m.index).replace(/^\s+/,' '));){if(!przed.some(w=>taSama(w,slowa(x[2])[0])))break;const g=t.slice(m.index),b=g.length-g.replace(/^\s+/,' ').length;t=(t.slice(0,m.index)+g.slice(b+x[0].length)).trim();op.push({k:x[1]?zjedz(x[1]):o.k,co:x[2],przed})}
       bylo=1;break}if(!bylo)break}
   if(op.length)t=t.replace(/[ ,]+bo (?:(?:ju[żz]|mi|si[ęe]|nie|by[łl]\p{L}*|za|jaki[śs]\p{L}*|troch[ęe]) )+\p{L}+(?=$|[,.;]| (?:a|i|potem) )/giu,''); // „bo była sucha”, „bo się spieszyłam”

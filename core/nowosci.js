@@ -34,6 +34,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.45.0',k:'oko',g:'dieta',t:'Zrób zdjęcie obiadu',o:'Szlif pokazuje, co to może być, a Ty stukasz w dobre. Zdjęcie zostaje w telefonie, a Twoje dania poznaje coraz lepiej.',w:'Dieta › aparat na dole'},
   {v:'1.44.0',k:'trmow',g:'trening',t:'Powiedz trening po powrocie',o:'„5x8 ława, 100 kilo każda seria”. Mikrofon obok „Start” robi z tego gotowe serie.',w:'Trening › na dole'},
   {v:'1.44.0',k:'mow',g:'dieta',t:'Powiedz, co było',o:'Mikrofon obok „+” otwiera pole do mówienia. Pizza przeczytana z menu to jedna rzecz, a „nie, trzy jajka” poprawia, zamiast dodawać.',w:'Dieta › na dole'},
   {v:'1.44.0',k:'kuchnia',g:'dieta',t:'Gotujesz dla kilku osób',o:'„Gotuję dwa filety i cztery bułki na cztery osoby”: do dnia wchodzi tylko Twoja porcja.',w:'Dodaj › Szukaj',q:'gotuję dwa filety i cztery bułki na cztery osoby'},

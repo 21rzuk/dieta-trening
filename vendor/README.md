@@ -17,3 +17,5 @@ Oficjalne SDK Anthropic do liczenia makro ze zdjęcia lub opisu (wczytuje się d
 - `poza-lite.task` to `pose_landmarker_lite` z MediaPipe (float16, 33 punkty ciała).
 
 Razem 15 MB, pobierane dopiero przy pierwszym użyciu Sędziego. Po podmianie plików zmień `PV` i rozmiary w `platform/poza.js`.
+
+`oko/` rozpoznaje danie na zdjęciu (platform/oko.js, core/oko.js): `oko.onnx` to część od obrazu z TinyCLIP ViT-39M/16 uczonego na YFCC15M (Microsoft, MIT), wagi po 4 bity; `dania.bin` to opisy dań z `tools/oko-dania.txt`. Oba składa `tools/oko.py`. Silnik jest wspólny z `paragon/`.

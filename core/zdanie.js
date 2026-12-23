@@ -104,6 +104,8 @@ function dania(T){
     else if(r==='curry'&&/^kurcz/.test(w)&&T[i-1]?.t!=='w')[T[i],T[i+2]]=[{...T[i+2],nar:t0(i)},T[i]]; // „curry z kurczakiem i ryżem” to kurczak curry z ryżem, a nie przyprawa
     else if(/^barszcz/.test(r)&&/^bial(y|ego|ym)$/.test(n)||/^bial(y|ego|ym)$/.test(r)&&/^barszcz/.test(n))mk(i,'zurek',2);
     else if(/^salatk/.test(r)&&w==='feta')mk(i+1,'grecka',2);
+    else if(/^plac(ek|ka|kiem)$/.test(r)&&!n&&(T[i-1]?.t!=='w'||/y$/.test(T[i-1].r))&&T[i+1]?.r!=='po'&&!/^(gulasz|mies|sos|smiet|losos|kurcz)/.test(w)){const y=T[i];T.splice(i+1,0,{...y,r:'drozdzowy',s:stem('drozdzowy')})} // „kawa i placek” to ciasto, a nie placek po węgiersku
+    else if(/^bigos/.test(r)&&/^kielb/.test(w)&&T[i+3]?.t!=='A'&&!/^mies/.test(R(i+4)))mk(i+2,'miesem'); // „bigos z kiełbasą” to jedno danie: „Bigos z kiełbasą i mięsem”
     else if(/^tortil/.test(r)&&/^kurcz|^indyk/.test(w)&&!/^(warzyw|salat)/.test(R(i+3)||R(i+4)))mk(i,'wrap');
     else if(/^tart[aeyi]$/.test(r)&&T[i-1]?.t!=='w'&&!/^cytryn/.test(n)&&!/^orzech/.test(w))T[i]={...T[i],s:'#tarta'}; // ciasto, a nie bułka tarta
     else if(r==='krem'&&!(z(i+3)&&/^pusz/.test(R(i+4)))&&KREM.some(k=>k[0].test(w))){mk(i+1,KREM.find(k=>k[0].test(w))[1],2);mk(i,'zupa');if(/^zup/.test(R(i-1)))T.splice(i--,1)}

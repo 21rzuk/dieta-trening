@@ -402,3 +402,18 @@ Kilka plasterków salami i oliwki.|120|350
 Tost francuski z syropem klonowym.|220|520
 Zjadłam resztę sernika, taki mały kawałek.|180|400
 Dwa liściaste sałaty z pomidorem i oliwą.|80|260
+# na pieczywie: co leży na chlebie, bułce albo bajglu, jest kładzione po trochu, a nie w porcji obiadowej; „i” zaczyna osobną rzecz
+kanapka z łososiem|130|280
+dwie kanapki z łososiem|220|380
+bułka z kurczakiem i pomidorem|220|360
+bułka z indykiem i ogórkiem|200|330
+kawa i kanapka z serkiem|130|280
+kawa i 4 kanapki z szynką|400|560
+bajgiel z łososiem i serkiem, kawa|300|450
+chleb z twarogiem i rzodkiewką|110|230
+tosty z łososiem|110|280
+zupa pomidorowa z makaronem i kanapka z serem|400|750
+zupa pomidorowa z makaronem i kanapka z kurczakiem|450|750
+zapiekanka z pieczarkami i gruszka|560|720
+na obiad risotto z kurczakiem i herbata|330|520
+twaróg 200 g >> chleb z twarogiem|230|330

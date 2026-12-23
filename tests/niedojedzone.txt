@@ -118,3 +118,22 @@ zjadłem wszystko oprócz ziemniaków był schabowy ziemniaki i kapusta|kotlet=1
 zamówiliśmy dużą pizzę na dwóch zjadłem trzy kawałki|pizza=300
 lody trzy gałki jedna mi spadła|lody=100
 leczo najpierw pół miski a potem drugie pół|leczo=300
+# danie z dodatkiem w nazwie: sam stek, same frytki
+stek z frytkami i sałatką, zjadłem tylko stek|stek=254;-frytki
+stek z frytkami zjadłem tylko stek|stek=254
+stek z frytkami, zjadłem tylko frytki|frytki smazone=146;-stek
+stek z frytkami, zostawiłem połowę frytek|stek z frytkami=327
+stek z frytkami, wszystko oprócz frytek|stek=254;-frytki
+stek z frytkami, z dokładką frytek|stek z frytkami=473
+stek z frytkami, zjadłem pół steka|stek=127;frytki smazone=146
+dwa steki z frytkami, frytki zostawiłem|stek=508
+kebab z frytkami frytki oddałam synowi|kebab=377
+kebab na talerzu z frytkami, zjadłem samo mięso|kebab=377
+kurczak curry z ryżem, ryżu nie ruszyłem|kurczak curry=218;-ryz
+kurczak po chińsku z ryżem ryżu prawie nie ruszyłem|kurczak po chinsku z ryzem=286
+kurczak po chińsku z ryżem, nie dojadłem|kurczak po chinsku z ryzem=338
+kurczak tikka masala bez ryżu|kurczak tikka masala=295
+udko pieczone z ziemniakami i mizerią, ziemniaki zostawiłem|udko pieczone=213;mizeria=150
+rosół z makaronem, makaronu nie jadłem|rosol=343
+zupa pomidorowa z ryżem, zostawiłem ryż|zupa pomidorowa=288
+burger bez frytek i cola|burger=300;cola=330

@@ -39,13 +39,13 @@ const W=[
   [`${P}(?:zjadl[a-z]* (tylko |jedynie |samo )?mieso|(samo|tylko) mieso zjadl[a-z]*)${K}`,m=>({mieso:1,...m[1]||m[2]?{tylko:1,k:1}:{}})],
   [`${P}(?:zjadl[a-z]* (?:tylko|jedynie|sam(?:ego|a|o|e|ych)?)|(?:tylko|jedynie) zjadl[a-z]*) ${CO}${K}`,m=>({tylko:1,k:1,co:m[1],tu:1})],
   [`${P}${CO} (?:zjadl|wypil)[a-z]* (?:tylko |jedynie |moze )?${ILE}${K}`,m=>({k:zjadl(m[2]),co:m[1],tu:1})],
-  [`${P}(?:zjadl|wypil)[a-z]* (?:tylko|jedynie) ${ILE} ${CO}${K}`,m=>({k:zjadl(m[1]),co:m[2],tu:1})],
+  [`${P}(?:zjadl|wypil)[a-z]* (?:tylko |jedynie |moze )?${ILE} ${CO}${K}`,m=>({k:zjadl(m[1]),co:m[2],tu:1})],
   [`${P}${CO} ${MOZE}${ILE} (?:zjadl|wypil)[a-z]*${K}`,m=>({k:zjadl(m[2]),co:m[1],tu:1})],
   [`${P}(?:zjadl|wypil)[a-z]* ${MOZE}${ILE}${KN}`,m=>({k:zjadl(m[1]),zj:1})],
   [`(?:[,;.] *| (?:i|a|ale|no) )(?:ale |a |no )?${MOZE}${ILE} (?:zjadl|wypil)[a-z]*${KN}`,m=>({k:zjadl(m[1]),zj:1})],
   [`${P}(?:${CO} (?:zjadl|wypil)[a-z]* (?:cal[aey]|w calosci|do konca|wszystk[a-z]+)|(?:zjadl|wypil)[a-z]* cal[aey] ${CO})${K}`,m=>({co:m[1]||m[2],tu:1})], // „kaszy zostawiłem połowę, a gulasz zjadłem cały”: gulasz już jest
   [`${P}${CO} zostawil[a-z]* (prawie )?(?:cal[aey]|wszystk[a-z]+)${K}`,m=>({k:m[2]?.15:0,co:m[1],tu:1})],
-  [`${P}${CO} nie (?:ruszyl|tkn[ae]l|jadl)[a-z]*${K}`,m=>({k:0,co:m[1],tu:1})],
+  [`${P}${CO} (prawie |ledwo )?nie (?:ruszyl|tkn[ae]l|jadl)[a-z]*${K}`,m=>({k:m[2]?.15:0,co:m[1],tu:1})],
   [`${P}nie (?:ruszyl|tkn[ae]l)[a-z]* ${CO}${K}`,m=>({k:0,co:m[1],tu:1,lista:1})],
   [`(?:[,;.] *|[,;.]? ale )(?:tylko )?bez ${CO}${K}`,m=>({k:0,co:m[1],tu:1,lista:1,bez:1})],
   [`${P}${RAZY}(?: ${CO})? (?:zostawil|oddal|dal|odstapil|odlozyl|schowal)[a-z]*(?: ${OS})?${K}`,m=>({k:.5,minus:ileRazy(m[1]),co:m[2],tu:1})],
@@ -103,6 +103,13 @@ export function naPotem(tekst){let t=String(tekst??'').replace(DOSC,'');
 const odLiczby=t=>{const m=/(^|[\s,])(?:ale |no )?nie (?:(?:zjadl|dojadl|wypil|skonczyl)[a-z]* )?cal(?:ego|ej|ych|y|a|e)((?: (?!tylko|moze|jakies)[a-z]+)?[, ]+)(?:(?:ale|a|lecz) )?(?:tylko|moze|jakies)(?= )/.exec(nz(t));if(!m)return t;const i=m.index+m[0].lastIndexOf(m[2]);return(t.slice(0,m.index)+m[1]+t.slice(i).trimStart()).replace(/,\s*,/,',')};
 // „warzywa zostawiłem” przy daniu „Kurczak z ryżem i warzywami”: zostaje danie, tylko mniejsze o ćwiartkę
 const czolo=s=>slowa(nz(s).split(/ (?:z|ze|i|w|na) /)[0]),glowna=(x,co)=>[x.txt||'',x.name].some(s=>{const C=czolo(s);return C.some(w=>taSama(w,slowa(co)[0]))||/^(filet|piers|udk|udzi|noga|skrzydel|krem|zupa|sok)/.test(C[0]||'')});
+/* „Stek z frytkami” to w bazie jedno danie, a człowiek potrafi zjeść sam stek albo same frytki. Ile było dodatku, mówią węglowodany: przyjęte 85% węglowodanów takiego dania, a przy kurczaku w sosie 75%.
+   dodatek(danie, co) → {bok: sam dodatek, bez(ile): danie bez tej części dodatku} albo null */
+const BOKI=[['fryt','Frytki smażone',312,3.4,15,41],['ryz','Ryż biały ugotowany',130,2.7,.3,28],['ziemn','Ziemniaki opiekane',136,2.5,5,21.3],['makaron','Makaron ugotowany',150,5.5,.9,30]];
+const BEZ_BOKU=/^(ryz|fryt|makaron)/; // „kurczak tikka masala bez ryżu”: ryż jest dopiero w nazwie dania z bazy
+const dodatek=(x,co)=>{const n=nz(x.name),m=/^([a-z -]+?) z (fryt|ryz|ziemn|makaron)[a-z]*/.exec(n);if(!m||!x.g||!x.c||/^(salat|zapiek|zupa mlecz|czekol|golab)/.test(n)||co&&!nz(co).startsWith(m[2]))return null;
+  const[,name,kcal,p,f,c]=BOKI.find(b=>b[0]===m[2]),bg=Math.min(.7*x.g,(/^kurczak/.test(n)?.75:.85)*x.c*x.g/c),w={kcal,p,f,c};
+  return{bok:{...x,name,kcal,p,f,c,g:Math.round(bg),n:1,jed:'',cs:1},bez:u=>{const d=bg*u,g=x.g-d,o={...x,name:u===1?x.name.slice(0,m[1].length):x.name,g:Math.round(g),n:1,jed:'',cs:u<0?2:1};for(const k in w)o[k]=Math.max(0,Math.round(10*(x[k]*x.g-w[k]*d)/g)/10);o.kcal=Math.round(o.kcal);return o}}};
 /* Dyktowanie po polsku zwykle nie stawia przecinków, a „schabowy z ziemniakami zostawiłem połowę” to nie to samo co „ziemniaki zostawiłem”. Przecinek staje przed słowami o resztkach,
    chyba że tuż przed nimi rzecz pada drugi raz („…z ziemniakami ziemniaków nie dojadłem”): wtedy przed nią. */
 const LACZY=/^(i|a|ale|oraz|no|bo|tylko|nie|na|do|w|z|ze|o|po|co|to|juz|chyba|jednak|niestety|prawie|potem|zjadl.*|wypil.*|jadl.*|mi|ja|troche|polow.*|pol|jeszcze|tez|przy|czym|czego|moze|jakies|ledwo|jedynie|zamowil.*|kawal.*|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|(drugi|trzeci|czwart|ostatni|jedn)(ego|iego|iej|ej))$/,
@@ -114,7 +121,7 @@ function przecinki(t){const n=nz(t),G=new Set();
     if(/[,;.]\s*$/.test(pop)||/(^|\s)(a|ale)\s$/.test(pop)||/(^|\s)(i|oraz)\s$/.test(pop)&&/(ow|u|ej|ego|ych|frytek)$/.test(w))continue; // „…, ryżu nie dojadłem”
     const osobno=/(ow|frytek|u)$/.test(w)&&!/(^|\s)(z|ze|w|na|do|od|po|bez|nie [a-z]+|\d+|(dw|trz|czter|piec|szes|siedem|osiem|dziewi|dziesi|kilk|par[ea]|porcj|talerz|misk|misecz|kawal|szklan|kub[ek]|filizan|lyz|gars|pacz|puszk|sloi|butel|krom|plast|sztuk|duz|mal|cal|spor|troch|pol)[a-z]*)\s$/.test(pop); // „schabowy ziemniaków zostawiłem połowę”
     G.add(przed.some(x=>taSama(x,w))||osobno||/^zostawil[a-z]*$/.test(m[2])&&/^\s*($|[,;.])/.test(n.slice(m.index+m[0].length))?m.index:m.index+w.length)}
-  for(const m of n.matchAll(new RegExp(`[a-z]( )bez ${CO}(?=$|[\\s,;.])`,'g')))if(!/(^|\s)(nie|ale|tylko|by[lł][a-z]*|jest|sa|i|a|oraz)$/.test(n.slice(0,m.index+1))&&slowa(n.slice(0,m.index+1)).some(x=>taSama(x,slowa(m[2])[0])))G.add(m.index+1);
+  for(const m of n.matchAll(new RegExp(`[a-z]( )bez ${CO}(?=$|[\\s,;.])`,'g')))if(!/(^|\s)(nie|ale|tylko|by[lł][a-z]*|jest|sa|i|a|oraz)$/.test(n.slice(0,m.index+1))&&(BEZ_BOKU.test(m[2])||slowa(n.slice(0,m.index+1)).some(x=>taSama(x,slowa(m[2])[0]))))G.add(m.index+1);
   for(const m of n.matchAll(/nie dojadl[a-z]*(?= (?:kawa|herbat|sok|kompot|woda|cola|piwo|wino))/g))G.add(m.index+m[0].length); // „nie dojadłam kawa z mlekiem”: kawa to już następna rzecz
   for(const i of[...G].sort((a,b)=>b-a))if(!/[,;.]\s*$/.test(t.slice(0,i)))t=t.slice(0,i).trimEnd()+', '+t.slice(i).trimStart();return t}
 /* tekst → {txt: bez tych kawałków, zmien(L): lista po odjęciu i dołożeniu} */
@@ -125,7 +132,7 @@ export function czastki(tekst){let t=przecinki(odLiczby(naPotem(tekst))),op=[];
   {const m=new RegExp(`(^|[\\s,])${LUDZIE}(?=$|[\\s,.])`).exec(nz(t));if(m&&/(^|\s)(dojad|zjad|skonczyl|dokonczyl|podjad)/.test(nz(t)))wytnij({0:m[0],index:m.index})}
   for(let i=0;i<4;i++){let bylo=0;for(const[re,f]of W){const m=re.exec(nz(t));if(!m)continue;const o={...f(m)},przed=slowa(t.slice(0,m.index)),co=o.co&&t.slice(m.index,m.index+m[0].length),reszta=nz(t.slice(0,m.index)+' '+t.slice(m.index+m[0].length)),
       jest=o.co&&slowa(reszta).some(w=>taSama(w,slowa(o.co)[0])),nazwa=o.co&&co.slice(nz(co).lastIndexOf(o.co),nz(co).lastIndexOf(o.co)+o.co.length);
-      if(o.tu&&o.co&&!przed.some(w=>taSama(w,slowa(o.co)[0]))||(!o.co||o.tu)&&!przed.some(w=>!/^(zjadl|wypil|jadl|pil|bylo|dzis|nie$)/.test(w))||o.bez&&przed.at(-1)==='nie')continue; // samo „nie dojadłem” albo „córka zjadła pół pizzy”: nie ma czego odjąć
+      if(o.tu&&o.co&&!przed.some(w=>taSama(w,slowa(o.co)[0]))&&!(o.bez&&BEZ_BOKU.test(o.co))||(!o.co||o.tu)&&!przed.some(w=>!/^(zjadl|wypil|jadl|pil|bylo|dzis|nie$)/.test(w))||o.bez&&przed.at(-1)==='nie')continue; // samo „nie dojadłem” albo „córka zjadła pół pizzy”: nie ma czego odjąć
       if(o.zj&&/pizz/.test(nz(t.slice(0,m.index)).split(/[,;.]/).pop()))continue; // „pizza, zjadłem połowę” to pół całej pizzy, liczy to samo zdanie
       if(!o.co&&!o.zj&&!o.n&&o.k<1&&ZJEDZONE.test(nz(t.slice(0,m.index))))o.k=undefined; // „pół zjadłem, pół zostawiłem”: to jedna i ta sama połowa
       if(o.n&&/dwie porcje/.test(nz(t.slice(0,m.index))))o.k=undefined;else if(o.n)o.k=o.co&&!jest?o.n:1+o.n/2; // „dokładka sałatki” po czymś innym to zwykła porcja sałatki
@@ -135,10 +142,11 @@ export function czastki(tekst){let t=przecinki(odLiczby(naPotem(tekst))),op=[];
   if(op.length)t=t.replace(/[ ,]+bo (?:(?:ju[żz]|mi|si[ęe]|nie|by[łl]\p{L}*|za|jaki[śs]\p{L}*|troch[ęe]) )+\p{L}+(?=$|[,.;]| (?:a|i|potem) )/giu,''); // „bo była sucha”, „bo się spieszyłam”
   // „nie dałem rady wszystkiego, została jedna czwarta” mówi o tym samym dwa razy: liczy się podana ilość
   for(const d of op.filter(o=>o.dom)){const o=op.find(o=>!o.dom&&!o.szt&&o.k<1&&[o.przed,d.przed].every((A,i,R)=>A.every(w=>R[1-i].includes(w)||/^(nie|dal.*|rady|juz|ale|zje.*|zjad.*|doja.*|dopi.*|wypi.*|(do|s)koncz.*|zmog.*|wszystk.*|cal.*|konca|jakas|jakies|tylko|polow.*|jedna|trzecia|czwarta|zosta.*)$/.test(w)||(d.co||o.co)&&taSama(w,slowa(d.co||o.co)[0])))&&(!o.co||!d.co||taSama(slowa(o.co)[0],slowa(d.co)[0])));if(o){o.co=o.co||d.co;op.splice(op.indexOf(d),1)}}
-  return{txt:t.replace(/^[\s,;.]+|[\s,;]+$/g,''),zmien(L){const{siec,zest}=L;for(const{k,co,przed,tylko,szt,minus,nr,pij,mieso,kaw}of op){
+  return{txt:t.replace(/^[\s,;.]+|[\s,;]+$/g,''),zmien(L){const{siec,zest}=L;for(const{k,co,przed,tylko,szt,minus,nr,pij,mieso,kaw,dom}of op){
     if(kaw){L=L.map(x=>/^pizza/.test(nz(x.name))&&!(x.n>1)?{...x,g:Math.round((480-60*kaw)*(x.g<200?1:x.g<480?x.g/300:x.g/480)),n:1,jed:'',cs:1}:x);continue} // „pizza, zostały dwa kawałki”: z ośmiu, a cała ma 480 g (SZT w core/zdanie.js)
-    if(mieso){const J=L.filter(x=>!x.brak&&slowa(x.txt||'').some(w=>przed.includes(w))),b=x=>x.p*x.g,w=J.reduce((a,x)=>!a||b(x)>b(a)?x:a,null);L=L.filter(x=>x===w||!J.includes(x)||PICIE.test(nz(x.name)));continue} // „zjadłem samo mięso”: zostaje to, co ma najwięcej białka
-    if(tylko){if(L.some(x=>!x.brak&&ten(x,co)))L=L.filter(x=>x.brak||PICIE.test(nz(x.name))||ten(x,co)||!slowa(x.txt||'').some(w=>przed.includes(w)));continue}
+    if(mieso){const J=L.filter(x=>!x.brak&&slowa(x.txt||'').some(w=>przed.includes(w))),b=x=>x.p*x.g,w=J.reduce((a,x)=>!a||b(x)>b(a)?x:a,null);L=L.filter(x=>x===w||!J.includes(x)||PICIE.test(nz(x.name))).map(x=>x===w&&dodatek(x)?.bez(1)||x);continue} // „zjadłem samo mięso”: zostaje to, co ma najwięcej białka
+    if(tylko){if(L.some(x=>!x.brak&&ten(x,co)))L=L.filter(x=>x.brak||PICIE.test(nz(x.name))||ten(x,co)||!slowa(x.txt||'').some(w=>przed.includes(w))).map(x=>{const d=ten(x,co)&&dodatek(x);return!d?x:glowna(x,co)?d.bez(1):dodatek(x,co)?.bok||x});continue} // „zjadłem tylko stek” przy „stek z frytkami”
     const ja=L.filter(x=>!x.nic&&(!x.brak||x.txt&&!x.gr)&&(co||!x.txt||slowa(x.txt).some(w=>przed.includes(w)))),c=co?ja.filter(x=>ten(x,co)).slice(-1):minus?[ja.filter(x=>x.n>minus).at(-1)||ja.at(-1)].filter(Boolean):talerz(ja,k>1,pij);
-    if(!c.length||nr&&!(sztuk(c[0])>=nr))continue;L=L.flatMap(x=>{if(!c.includes(x))return[x];const obok=co&&k<1&&!glowna(x,co);if(!k&&!obok)return[];
+    if(!c.length||nr&&!(sztuk(c[0])>=nr))continue;L=L.flatMap(x=>{if(!c.includes(x))return[x];const bezD=co&&k!==1&&!szt&&!minus&&dodatek(x,co),obok=co&&k<1&&(bezD||!glowna(x,co));if(!k&&!obok)return[];if(bezD)return[bezD.bez(1-k)];
+      {const d=co&&k<1&&!szt&&!minus&&!dom&&glowna(x,co)&&dodatek(x);if(d){const b=d.bez(1);return[{...b,g:Math.round(b.g*k)},d.bok]}} // „stek z frytkami, zjadłem pół steka”: frytki zostają w całości
       const N=Math.max(...c.map(y=>y.n||1)),waga=sztWazy(x.name),u=szt?1-(1-k)/Math.max(N,2):minus?sztuk(x)>minus?1-minus/sztuk(x):waga&&waga*minus<x.g?1-waga*minus/x.g:.5:obok?1-(1-k)/4:k,g=x.g*u;if(x.brak)return[{...x,pl:(x.pl||1)*u,cs:k<1?1:2}];return[{...x,pl:(x.pl||1)*u,g:g<10?Math.round(g*10)/10:Math.round(g),n:1,jed:'',...k===1?{}:{cs:k<1?1:2}}]})}L.siec=siec;L.zest=zest;return L}}} // sieć i zestaw jadą razem z listą (core/foods.js: nazwySieci)

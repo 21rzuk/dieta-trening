@@ -251,4 +251,16 @@ Owoce mieszane|54|0.7|0.2|13.8|100
 Ciasto z owocami|275|5.4|12.1|36.9|100
 Ciasto marchewkowe|382|5.7|24.6|35.9|100
 Bakłażan faszerowany|140|7.6|9.9|5.7|300
-Pieczarki faszerowane|133|9.8|7.4|8.3|150`;
+Pieczarki faszerowane|133|9.8|7.4|8.3|150
+Drink z wódką i colą|74|0|0|8.8|240
+Gin z tonikiem|73|0|0|7.2|250
+Whisky z colą|77|0|0|8.9|240
+Cuba libre|81|0|0|8.3|240
+Krwawa Mary|65|0.6|0.2|2.9|200
+Sex on the beach|88|0.4|0.1|10.2|250
+Kamikaze|172|0.1|0|13|120
+Long Island|91|0|0|5.7|250
+Tequila sunrise|97|0.5|0.1|12.4|240
+Sangria|85|0.3|0.1|10.4|200
+Wściekły pies|239|0|0|21.3|60
+Babka ziemniaczana|161|5.1|7.5|18.6|250`;

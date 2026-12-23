@@ -392,9 +392,9 @@ koktajl z truskawek i banana|^truskawki 135 165; ^banan 108 132
 shake z bananem|^koktajl bananowy 270 330
 szejk truskawkowy|^koktajl truskawkowy 270 330
 smoothie|^koktajl bananowy 270 330
-koktajl i kanapka|^koktajl bananowy 270 330; ^kanapka z 135 165
+koktajl i kanapka|^koktajl bananowy 270 330; ^kanapka z 108 165
 zupa i koktajl|^zupa pomidorowa 360 440; ^koktajl bananowy 270 330
-koktajl bananowy i kanapka|^koktajl bananowy 270 330; ^kanapka z 135 165
+koktajl bananowy i kanapka|^koktajl bananowy 270 330; ^kanapka z 108 165
 koktajl truskawkowy i dwie kanapki|^koktajl truskawkowy 270 330; ^chleb pszenny 63 77
 szejk owocowy, kanapka z serem|^koktajl truskawkowy 270 330; ^chleb pszenny 32 39; ^ser zolty 27 33
 koktajl białkowy i banan|^koktajl bialkowy 360 440; ^banan 108 132
@@ -426,11 +426,11 @@ sałatka i pierś z kurczaka i ryż|^salatka jarzynowa 135 165; ^piers z 135 165
 sałatka i bułka i jajko|^salatka jarzynowa 135 165; ^bulka kajzerka 54 66; ^jajko 50 62
 sałatka i zupa|^salatka jarzynowa 135 165; ^zupa pomidorowa 360 440
 szejk i banan|^odzywka bialkowa 27 33; ^banan 108 132
-szejk i kanapka|^odzywka bialkowa 27 33; ^kanapka z 135 165
+szejk i kanapka|^odzywka bialkowa 27 33; ^kanapka z 108 165
 koktajl i dwie kanapki|^koktajl bananowy 270 330; ^chleb pszenny 63 77
 koktajl i bułka z serem|^koktajl bananowy 270 330; ^bulka kajzerka 54 66; ^ser zolty 27 33
 koktajl i jajko i chleb|^koktajl bananowy 270 330; ^jajko 50 62; ^chleb pszenny 32 39
-szejk, kanapka|^odzywka bialkowa 27 33; ^kanapka z 135 165
+szejk, kanapka|^odzywka bialkowa 27 33; ^kanapka z 108 165
 koktajl, bułka z serem|^koktajl bananowy 270 330; ^bulka kajzerka 54 66; ^ser zolty 27 33
 sałatka, kotlet, ziemniaki|^salatka jarzynowa 135 165; ^kotlet mielony 108 132; ^ziemniaki 225 275
 surówka, ryż i kurczak|^surowka z 135 165; ^ryz bialy 180 220; ^piers z 135 165
@@ -444,7 +444,7 @@ sałatka grecka i kurczak i ryż|^salatka grecka 225 275; ^piers z 135 165; ^ryz
 szejk białkowy i banan|^odzywka bialkowa 27 33; ^banan 108 132
 szejk i owsianka z bananem|^odzywka bialkowa 27 33; ^owsianka na 270 330
 koktajl i owsianka|^koktajl bananowy 270 330; ^owsianka na 270 330
-kanapka i jogurt i banan|^kanapka z 135 165; ^jogurt naturalny 135 165; ^banan 108 132
+kanapka i jogurt i banan|^kanapka z 108 165; ^jogurt naturalny 135 165; ^banan 108 132
 sałatka|^salatka jarzynowa 135 165
 surówka|^surowka z 135 165
 zupa|^zupa pomidorowa 360 440
@@ -464,7 +464,7 @@ zupa z makaronem|^rosol z 360 440
 zupa z kurczakiem|^rosol z 360 440
 zupa z kurczakiem i makaronem|^rosol z 360 440
 zupa z puszki|^zupa grochowa 247 301
-zupa z makaronem i kanapka|^rosol z 360 440; ^kanapka z 135 165
+zupa z makaronem i kanapka|^rosol z 360 440; ^kanapka z 108 165
 ryba|^dorsz 135 165
 ryba po grecku|^ryba po 180 220
 ryba smażona|^ryba smazona 135 165
@@ -562,7 +562,7 @@ dwa tosty z dżemem|^chleb tostowy 45 55; ^dzem 18 22
 kurak z ryżem|^piers z 135 165; ^ryz bialy 180 220
 cycki z kurczaka i ryż|^piers z 135 165; ^ryz bialy 180 220
 frytasy i cola|^frytki pieczone 135 165; ^cola 297 363
-ogóras i kanapka|^ogorek 135 165; ^kanapka z 135 165
+ogóras i kanapka|^ogorek 135 165; ^kanapka z 108 165
 kebs i cola|^kebab w 360 440; ^cola 297 363
 szagówki z masłem|^kopytka 225 275; ^maslo 9 11
 kiełbacha z chlebem|^kielbasa slaska 108 132; ^chleb pszenny 32 39
@@ -611,7 +611,7 @@ kawa albo|^kawa czarna 225 275
 dwie kawy albo trzy herbaty|^kawa czarna 450 550
 piwo czy dwa|^piwo jasne 450 550
 jakieś piwo albo dwa|^piwo jasne 450 550
-sok albo woda, kanapka|^sok pomaranczowy 225 275; ^kanapka z 135 165
+sok albo woda, kanapka|^sok pomaranczowy 225 275; ^kanapka z 108 165
 jogurt pitny lub kefir|^jogurt pitny 225 275
 100 g ryżu albo kaszy|^ryz bialy 90 110
 jajka kurze|^jajko 90 110

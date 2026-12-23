@@ -801,3 +801,29 @@ wrap z falafelem|330|650
 jogurt z płatkami migdałowymi|200|360
 chleb z makiem|80|190
 pierogi ruskie z cebulką|430|800
+# sylwester: drinki, kieliszki i mocne słowa (23.12.2026)
+gin z tonikiem|120|260
+gin tonic|120|260
+whisky z colą|130|300
+3 shoty|250|360
+dwa drinki|280|450
+wódka z sokiem pomarańczowym|180|280
+cuba libre|150|260
+butelka wina|500|680
+kieliszek szampana|80|130
+baileys|120|220
+koniak|70|130
+2 tequile|150|240
+malibu z mlekiem|150|260
+ćwiartka wódki|500|620
+pół litra wódki|1050|1250
+aperol i orzeszki|280|420
+mojito|130|220
+margarita i cola|700|1050
+grzane wino i piernik|230|480
+dwa radlery|300|520
+szampan i truskawki|100|200
+wódka i śledź|180|380
+bochenek chleba|1100|1400
+babka ziemniaczana ze śmietaną|350|620
+jajecznica z kiełbasą|350|650

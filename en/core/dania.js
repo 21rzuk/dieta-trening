@@ -251,4 +251,16 @@ Mixed fruit|54|0.7|0.2|13.8|100
 Fruit cake (sponge with fruit)|275|5.4|12.1|36.9|100
 Carrot cake|382|5.7|24.6|35.9|100
 Stuffed eggplant|140|7.6|9.9|5.7|300
-Stuffed mushrooms|133|9.8|7.4|8.3|150`;
+Stuffed mushrooms|133|9.8|7.4|8.3|150
+Vodka and cola|74|0|0|8.8|240
+Gin and tonic|73|0|0|7.2|250
+Whiskey and cola|77|0|0|8.9|240
+Cuba libre|81|0|0|8.3|240
+Bloody Mary|65|0.6|0.2|2.9|200
+Sex on the beach (cocktail)|88|0.4|0.1|10.2|250
+Kamikaze (shots)|172|0.1|0|13|120
+Long Island iced tea|91|0|0|5.7|250
+Tequila sunrise|97|0.5|0.1|12.4|240
+Sangria|85|0.3|0.1|10.4|200
+Mad dog (vodka shot)|239|0|0|21.3|60
+Potato babka|161|5.1|7.5|18.6|250`;

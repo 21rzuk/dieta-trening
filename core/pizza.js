@@ -24,6 +24,8 @@ const slowa=t=>{const o=[],re=/[\p{L}]+|\d+|[,:+-]/gu;let m;while(m=re.exec(t))o
 function pizzaMenu(tekst){
   if(!/pizz/i.test(tekst))return null;
   const caly=tekst;tekst=tekst.replace(/(^|[\s,])na (?:bardzo )?(?:cienk|grub|włosk|klasyczn|puszyst)\p{L}* (?:cie[sś]cie|spodzie)/giu,'$1').replace(/(pizz\p{L}+) (?:quat?tro form+ag+i|4 sery)/giu,'$1 cztery sery'); // ciasto nie zmienia składu, a zagubione robiło z pizzy osiem rzeczy
+  // „dwa kawałki pizzy z ośmiu”: ktoś sam powiedział, na ile była pokrojona
+  tekst=tekst.replace(/(^|[\s,])(\d|jeden|dwa|trzy|cztery|pięć|sześć)? ?kawał\p{L}* (pizz[^,]*?) z(?:e)? (\d+|czterech|sześciu|ośmiu|dziesięciu|dwunastu)(?: kawałków)?(?=$|[\s,.])/giu,(c,a,n,p,z)=>{const N=+n||1+['jeden','dwa','trzy','cztery','pięć','sześć'].indexOf((n||'jeden').toLowerCase()),Z=+z||{czterech:4,sześciu:6,ośmiu:8,dziesięciu:10,dwunastu:12}[z.toLowerCase()];return Z>=4&&Z<=16&&N<=Z?a+Math.round(N/Z*CALA)+' g '+p:c});
   const T=slowa(tekst),P=[];let wy='',od=0;
   for(let i=0;i<T.length;i++){if(!/^pizz(a|e|y|ke|ka|ki)$/.test(T[i].r))continue;
     let j=i+1;const im=[];if(ZNANE[T[j]?.r])im.push(T[j++]);while(T[j]&&im.length<3&&NAZWA.test(T[j].r)&&!LACZ.test(T[j].r)&&!SPOD.test(T[j].r)&&!OPIS.test(T[j].r)&&!DOD.some(d=>d[0].test(T[j].r)))im.push(T[j++]); // „capricciosa”, „quattro stagioni”

@@ -204,7 +204,8 @@ function dania(T){
     else if(/^ser(a|em)?$/.test(r)&&/^wiejsk/.test(n))mk(i,'serek');
     else if(/^plac(ek|ka|ki|kiem|kami|kow)$/.test(r)&&/^ziemniacz/.test(n)&&T[i+2]?.r==='po'&&/^wegiersk/.test(R(i+3)))T.splice(i+1,1);
     else if(r==='curry'&&/^kurcz/.test(w)&&T[i-1]?.t!=='w')[T[i],T[i+2]]=[{...T[i+2],nar:t0(i)},T[i]]; // „curry z kurczakiem i ryżem” to kurczak curry z ryżem, a nie przyprawa
-    else if(/^chil+i$/.test(r)&&!/^(con|sin)$/.test(n)&&T[i-2]?.t==='w'&&(T[i-1].t==='i'&&T[i-2].nar&&T.some((t,k)=>k<i&&t.t==='p'&&/^ze?$/.test(t.r))||T[i-1].t==='p'&&/^ze?$/.test(T[i-1].r)&&!/^(ryz|nach|ziemn|frytk|kasz|tortil|bulk|quesad|burrit|taco|hot|chleb)/.test(T[i-2].r)))T.splice(i,0,{...T[i],r:'papryczka',s:stem('papryczka')}),i++; // „makaron z krewetkami i chili”: papryczka, a nie miska chili con carne
+    else if(/^platk/.test(r)&&/^chil+i$/.test(n)||/^chil+i$/.test(r)&&(/^(mielon|suszon)/.test(n)||T[i+1]?.r==='w'&&/^platk/.test(T[i+2]?.r||'')))T.splice(i,T[i+1].t==='w'?2:3,{...T[i],r:'chili',s:stem('chili')},{...T[i],t:'p',r:'w'},{...T[i],r:'proszku',s:stem('proszku'),nar:0}); // „płatki chili”, „chili mielone”: szczypta przyprawy
+    else if(/^chil+i$/.test(r)&&!/^(con|sin)$/.test(n)&&!(T[i+1]?.r==='w'&&/^proszk/.test(T[i+2]?.r||''))&&T[i-2]?.t==='w'&&(T[i-1].t==='i'&&T[i-2].nar&&T.some((t,k)=>k<i&&t.t==='p'&&/^ze?$/.test(t.r))||T[i-1].t==='p'&&/^ze?$/.test(T[i-1].r)&&!/^(ryz|nach|ziemn|frytk|kasz|tortil|bulk|quesad|burrit|taco|hot|chleb)/.test(T[i-2].r)))T.splice(i,0,{...T[i],r:'papryczka',s:stem('papryczka')}),i++; // „makaron z krewetkami i chili”: papryczka, a nie miska chili con carne
     else if(/^barszcz/.test(r)&&/^bial(y|ego|ym)$/.test(n)||/^bial(y|ego|ym)$/.test(r)&&/^barszcz/.test(n))mk(i,'zurek',2);
     else if(/^salatk/.test(r)&&w==='feta')mk(i+1,'grecka',2);
     else if(/^(ciast(o|a|em|u)|plac(ek|ka|kiem))$/.test(r)&&/^jabl/.test(w))mk(i,'szarlotka',3);

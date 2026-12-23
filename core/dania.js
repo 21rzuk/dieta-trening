@@ -186,4 +186,13 @@ Kurczak tikka masala z ryżem|153|11.2|5.9|12.9|450
 Stek z frytkami|253|16.3|12.7|17.6|400
 Bibimbap z wołowiną|138|7.8|4.9|15.2|450
 Sajgonki smażone|264|9.1|14.8|23.6|150
-Panna cotta|224|2.1|18.9|11.6|130`;
+Panna cotta|224|2.1|18.9|11.6|130
+Zupa rybna|53|4.2|2.5|3.4|350
+Paszteciki z kapustą i grzybami|238|6|10.3|31|100
+Paszteciki z mięsem|331|14.5|16|31.8|100
+Piernik (ciasto)|351|6.1|10.8|58.1|70
+Modra kapusta|96|2.5|5.4|10.8|150
+Pieczeń rzymska|264|16.6|18.7|6.3|150
+Tymbaliki drobiowe|78|10.6|2.9|1.9|150
+Sałatka gyros|128|8.5|8.1|5.6|200
+Ajerkoniak|240|3.2|4.7|22.6|50`;

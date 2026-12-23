@@ -14,7 +14,7 @@ Ribeye steak, lean, raw|154|21.9|7.4|0|150|
 Ribeye steak with fat, grilled|271|24.9|19|0|251|steak:251
 Ribeye steak with fat, raw|228|19.3|16.7|0.1|150|steak:326
 Anise seed|337|17.6|15.9|50|2.1|tbsp:6.7;tsp:2.1
-Pound cake|389|5.2|17.9|52.5|30|pc:30
+Pound cake|389|5.2|17.9|52.5|70|pc:70
 Baguette|272|10.8|2.4|51.9|100|
 Cinnamon raisin bagel|274|9.8|1.7|55.2|105|pc:105;small pc:69;large pc:131
 Plain bagel|250|10.2|1.5|48.9|98|pc:98
@@ -1059,7 +1059,7 @@ Turbot, raw|95|16.1|3|0|150|
 Dry curd cottage cheese, low-fat|72|10.3|0.3|6.7|150|cup:153
 Thyme, dried|276|9.1|7.4|63.9|1|tbsp:2.7;tsp:1
 Thyme, fresh|101|5.6|1.7|24.4|0.8|tsp:0.8
-Duck leg, roasted|217|26.8|11.4|0|92|leg:92
+Duck leg, roasted|217|26.8|11.4|0|130|leg:130
 Chicken thigh without skin, stewed|195|25|9.8|0|110|thigh:55
 Chicken thigh without skin, roasted|179|24.8|8.2|0|116|thigh:116
 Chicken thigh without skin, fried|218|28.2|10.3|1.2|104|thigh:52

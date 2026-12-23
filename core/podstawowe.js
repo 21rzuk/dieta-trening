@@ -3,7 +3,7 @@
    PODST: nazwa|kcal|B|T|W na 100 g|typowa porcja g|porcje domowe (etykieta:gramy;...). Szklanka = 250 ml.
    JEDN: porcje domowe dla produktów z wbudowanej listy BASE (core/foods.js). */
 export const PODST=`Agrest|44|0.9|0.6|10.2|100|szklanka:158
-Ajerkoniak (eggnog)|88|4.5|4.2|8.1|268|szklanka:268
+Eggnog (napój jajeczny)|88|4.5|4.2|8.1|268|szklanka:268
 Amarantus suchy|371|13.6|7|65.2|60|szklanka:204
 Amarantus ugotowany|102|3.8|1.6|18.7|150|szklanka:260
 Ananas z puszki (w soku)|60|0.5|0.1|15.6|26|szt.:26;szklanka:191
@@ -14,7 +14,7 @@ Antrykot (rib eye) surowy|154|21.9|7.4|0|150|
 Antrykot z tłuszczem grillowany|271|24.9|19|0|251|stek:251
 Antrykot z tłuszczem surowy|228|19.3|16.7|0.1|150|stek:326
 Anyż|337|17.6|15.9|50|2.1|łyżka:6.7;łyżeczka:2.1
-Babka piaskowa|389|5.2|17.9|52.5|30|szt.:30
+Babka piaskowa|389|5.2|17.9|52.5|70|szt.:70
 Bagietka|272|10.8|2.4|51.9|100|
 Bajgiel cynamonowy z rodzynkami|274|9.8|1.7|55.2|105|szt.:105;mała szt.:69;duża szt.:131
 Bajgiel pszenny|250|10.2|1.5|48.9|98|szt.:98
@@ -1059,7 +1059,7 @@ Turbot surowy|95|16.1|3|0|150|
 Twarożek chudy (bez śmietanki)|72|10.3|0.3|6.7|150|szklanka:153
 Tymianek suszony|276|9.1|7.4|63.9|1|łyżka:2.7;łyżeczka:1
 Tymianek świeży|101|5.6|1.7|24.4|0.8|łyżeczka:0.8
-Udko kacze pieczone|217|26.8|11.4|0|92|noga:92
+Udko kacze pieczone|217|26.8|11.4|0|130|noga:130
 Udko z kurczaka bez skóry gotowane|195|25|9.8|0|110|udko:55
 Udko z kurczaka bez skóry pieczone|179|24.8|8.2|0|116|udko:116
 Udko z kurczaka bez skóry smażone|218|28.2|10.3|1.2|104|udko:52

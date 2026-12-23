@@ -189,3 +189,13 @@ Stek z frytkami|400|100|Stek z rostbefu grillowany 200; Frytki smażone 170; Mas
 Bibimbap z wołowiną|450|100|Ryż biały ugotowany 220; Wołowina mielona 10% smażona 70; Jajko sadzone 46; Marchew 30; Kiełki fasoli mung 30; Szpinak 25; Pieczarki smażone 20; Olej sezamowy 6; Sos sojowy 5
 Sajgonki smażone|150|100|Ciasto na pierożki wonton 55; Mięso mielone wieprzowe smażone 30; Kapusta biała 35; Marchew 15; Olej rzepakowy 15
 Panna cotta|130|100|Śmietanka 30% 80; Mleko 2% 25; Cukier 10; Truskawki 15
+# Święta i Sylwester: reszta tego, co stoi na stole
+Zupa rybna|350|92|Woda 1400; Karp surowy 500; Ziemniaki surowe 250; Marchew surowa 150; Seler korzeniowy surowy 60; Por surowy 50; Cebula surowa 60; Śmietana 18% 100; Masło 15
+Paszteciki z kapustą i grzybami|100|82|Mąka pszenna 500; Mleko 2% 200; Jajko 110; Masło 100; Drożdże świeże 30; Cukier 10; Kapusta kiszona 600; Grzyby shiitake suszone 30; Cebula surowa 100; Olej rzepakowy 40
+Paszteciki z mięsem|100|85|Mąka pszenna 500; Mleko 2% 200; Jajko 110; Masło 100; Drożdże świeże 30; Cukier 10; Mięso mielone wieprzowe smażone 400; Cebula smażona 100
+Piernik (ciasto)|70|88|Mąka pszenna 500; Miód 250; Cukier 100; Jajko 165; Masło 125; Mleko 2% 150; Kakao 15; Powidła jabłkowe 200; Czekolada gorzka 45-59% 60
+Modra kapusta|150|85|Kapusta czerwona surowa 800; Boczek wędzony surowy 80; Cebula surowa 100; Jabłko 100; Olej rzepakowy 20; Cukier 20
+Pieczeń rzymska|150|82|Mięso mielone wieprzowe surowe 800; Jajko na twardo 200; Jajko 55; Bułka kajzerka 60; Cebula surowa 100; Bułka tarta 30; Woda 60
+Tymbaliki drobiowe|150|95|Bulion drobiowy (rosół) 600; Kurczak (mięso bez skóry) gotowany 300; Marchew gotowana 100; Groszek zielony gotowany 60; Jajko na twardo 100; Żelatyna 20
+Sałatka gyros|200|100|Pierś z kurczaka smażona 300; Kapusta pekińska surowa 350; Kukurydza z puszki 200; Ogórek konserwowy (koperkowy) 200; Cebula czerwona 80; Majonez 120; Ketchup 80
+Ajerkoniak|50|97|Żółtko 140; Cukier puder 200; Mleko 3,2% 250; Wódka 400

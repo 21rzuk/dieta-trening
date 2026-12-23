@@ -194,7 +194,7 @@ Podudzie z kurczaka w panierce|72|podudzie:72
 Udko z kurczaka bez skóry gotowane|110|udko:55
 Udko z kurczaka bez skóry smażone|104|udko:52
 Udko z kurczaka w panierce|86|udko:86
-Udko kacze pieczone|92|noga:92
+Udko kacze pieczone|130|noga:130
 Skrzydełka barbecue mrożone|116|
 Skrzydełka z kurczaka w panierce|98|skrzydełko:49
 Skórka z kurczaka pieczona|30|
@@ -383,3 +383,4 @@ Budyń waniliowy na mleku 2%|250|
 Budyń czekoladowy gotowy|150|
 Budyń waniliowy gotowy|150|
 Sałatka ziemniaczana|150|
+Babka piaskowa|70|szt.:70

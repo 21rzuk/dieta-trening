@@ -82,8 +82,8 @@ function closeStale(){ // trening bez ruchu od 4 godzin (zapomniane Zakończ): z
 /* Komunikat zasłania to, co pod nim, więc łapie dotyk na całej szerokości: stuknięcie w napis albo ruch palcem tylko go chowa. Gaśnie ćwierć sekundy (klasa ga)
    i tyle jeszcze trzyma dotyk, więc spóźnione albo podwójne stuknięcie nie trafia w rzecz, która była pod spodem. Palec na przycisku zatrzymuje znikanie. */
 let tT;const tZa=ms=>{clearTimeout(tT);$('#toast').classList.remove('ga');tT=setTimeout(tKon,ms)},tKon=()=>{clearTimeout(tT);$('#toast').classList.add('ga');tT=setTimeout(()=>$('#toast').classList.remove('on','ga'),250)};
-function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Undo';b.onclick=e=>{if(e.detail&&fresh(b))return;undo();t.classList.remove('on')};b.onpointerdown=()=>tZa(2000);t.classList.add('on');tZa(co?9000:undo?6000:2600)}
-for(const n of['click','touchmove'])$('#toast').addEventListener(n,e=>{if(!e.target.closest('button')&&!(n==='click'&&fresh($('#toast'))))tKon()},{passive:true}); // fresh: drugie szybkie stuknięcie w przycisk, po którym komunikat wyjechał, jeszcze go nie chowa
+function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Undo';b.onclick=e=>{if(e.detail&&fresh(b,20))return;undo();t.classList.remove('on')};b.onpointerdown=()=>tZa(2000);t.classList.add('on');tZa(co?9000:undo?6000:2600)}
+for(const n of['click','touchmove'])$('#toast').addEventListener(n,e=>{if(!e.target.closest('button')&&!(n==='click'&&fresh($('#toast'),20)))tKon()},{passive:true}); // fresh: drugie szybkie stuknięcie w przycisk, po którym komunikat wyjechał, jeszcze go nie chowa
 /* Klawiatura telefonu zakrywa dół strony zamiast ją zmniejszyć. --kb i --kt: ile okna ubywa z dołu i z góry (style: body.kb). Miary są z visualViewport, a nie
    z getBoundingClientRect: gdy iPhone sam podjedzie stroną do pola, prostokąty na niej liczą się już od góry widocznej części i miejsce ubywałoby dwa razy.
    Pole w arkuszu dostaje kursor przez pisz(): arkusz najpierw robi miejsce na klawiaturę (jej wysokość pamięta fit.kb0 dla liter i fit.kb1 dla liczb), a dopiero potem
@@ -131,7 +131,7 @@ const setBad=(ei,si)=>wrong(['w','r'].map(f=>[document.querySelector(`input[data
 // gone: drugie stuknięcie ma nie działać, nawet gdy data-* są takie same: wiersze listy mają numery, a ptaszek serii i gwiazdka by się odznaczyły. fresh: liczba do przesuwania (pas-n) albo „Cofnij”, które właśnie wjechały pod palec. performance.now, bo zegar telefonu może się przestawić.
 const shut={t:-1e3,x:0,y:0,k:''},gone=(x=shut.x,y=shut.y)=>Object.assign(shut,{t:performance.now(),x,y,k:null});
 const dwaR=el=>!el?300:el.closest('.dz .pls')?600:el.closest('.set.nx')?450:300; // na pulpicie Diety i na pulpicie treningu w miejsce zapisanej rzeczy wjeżdża następna, z takim samym ptaszkiem pod palcem: drugie stuknięcie czeka dłużej. Serie odhaczane jedna po drugiej co pół sekundy mają wejść wszystkie
-const fresh=el=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<dwaR(el)&&shut.x>q.left&&shut.x<q.right&&shut.y>q.top&&shut.y<q.bottom};
+const fresh=(el,m=0)=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<dwaR(el)&&shut.x>q.left-m&&shut.x<q.right+m&&shut.y>q.top-m&&shut.y<q.bottom+m}; // m: tyle px obok też się liczy, bo palec nie trafia dwa razy w ten sam punkt
 const close=()=>{if($('#shade').classList.contains('on'))gone();stopScan();PLY.stop();swapItem=null;parItem=null;ety=null;$('#shade').classList.remove('on');$('#v').inert=false;$('#sheet').innerHTML='';$('#sheet').className='';kbSpr()}; // inert: strzałka nad klawiaturą nie wejdzie w pole serii schowane pod arkuszem
 
 /* ---------- widoki ---------- */
@@ -153,7 +153,7 @@ function makroZ(n,v,meal=addMeal){if(!n||POSN.test(nz(n)))return srednio(meal,cu
   return srednio(meal,cur,v,1)}
 /* Dyktowanie pisze „700 kalorii”, a czasem „osiemset kalorii” */
 const SETKI={sto:100,dwieście:200,trzysta:300,czterysta:400,pięćset:500,sześćset:600,siedemset:700,osiemset:800,dziewięćset:900,tysiąc:1000},
-  kalorie=s=>s.replace(/(^|\s)(sto|dwieście|trzysta|czterysta|pięćset|sześćset|siedemset|osiemset|dziewięćset|tysiąc)(\s+pięćdziesiąt)?(?=\s+(?:kcal|(?:kilo)?kalori))/gi,(_,a,b,c)=>a+(SETKI[b.toLowerCase()]+(c?50:0))).replace(/(\d)\s*(?:kilo)?kalori[a-zęą]+/gi,'$1 kcal');
+  kalorie=s=>s.replace(/(^|\s)(sto|dwieście|trzysta|czterysta|pięćset|sześćset|siedemset|osiemset|dziewięćset|tysiąc)(\s+pięćdziesiąt)?(?=\s+(?:kcal|(?:kilo)?kalori))/gi,(_,a,b,c)=>a+(SETKI[b.toLowerCase()]+(c?50:0))).replace(/(\d)\s*(?:(?:kilo)?kalori[a-zęą]+|k?kal(?:or?)?(?![\p{L}]))/giu,'$1 kcal');
 function samoK(raw,meal=addMeal){const m=raw.match(/^(.*?)[\s,:=~]*(\d{2,4})(?:[.,]\d+)?\s*(k?cal\w*\.?)?$/i),v=m?+m[2]:0;if(!m||swapItem||parItem||v<30||v>5000||!m[3]&&(m[1]&&!POSN.test(nz(m[1]))||v<100))return null; // samo „700” i „obiad 700” też, ale wtedy zwykłe wyniki zostają pod spodem
   const n=m[1].replace(/\s*\b(za|ok\.?|około|jakieś|z)$/i,'').trim();return{name:n?n[0].toUpperCase()+n.slice(1,80):MEALS[meal],...makroZ(n,v,meal),kc:1,tylko:!!m[3]}}
 function delI(it){const d=day(cur,1),g=grpOf(it),pos=g.map(i=>d.items.indexOf(i)),nm=g[0].name;d.items=d.items.filter(i=>!g.includes(i));put('days',cur);render();

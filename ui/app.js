@@ -16,7 +16,7 @@ import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-z
 import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.43.0';
 import {GRUPY,NOWE,nowsze} from '../core/nowosci.js?v=1.43.0';
 import {rdzenie,szukaj} from '../core/szukaj.js?v=1.43.0';
-import {DANIE,DODATEK,dzienZ,jednaSzt,kandydaci,nazwySieci,posilek,stem,zdanie} from '../core/zdanie.js?v=1.43.0';
+import {DANIE,dzienZ,jednaSzt,kandydaci,nazwySieci,posilek,przymiotnik,stem,wDaniu,zdanie} from '../core/zdanie.js?v=1.43.0';
 import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,nietknieta,odhacz,pozycjeL,promo,promoTxt,sekcja,sklepy,wszystkieL,zamiana} from '../core/zakupy.js?v=1.43.0';
 import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,ustaw,zaleglyStol} from '../core/stol.js?v=1.43.0';
 import {planZ} from '../core/plan-zdanie.js?v=1.43.0';
@@ -84,8 +84,8 @@ function closeStale(){ // trening bez ruchu od 4 godzin (zapomniane Zakończ): z
 /* Komunikat zasłania to, co pod nim, więc łapie dotyk na całej szerokości: stuknięcie w napis albo ruch palcem tylko go chowa. Gaśnie ćwierć sekundy (klasa ga)
    i tyle jeszcze trzyma dotyk, więc spóźnione albo podwójne stuknięcie nie trafia w rzecz, która była pod spodem. Palec na przycisku zatrzymuje znikanie. */
 let tT;const tZa=ms=>{clearTimeout(tT);$('#toast').classList.remove('ga');tT=setTimeout(tKon,ms)},tKon=()=>{clearTimeout(tT);$('#toast').classList.add('ga');tT=setTimeout(()=>$('#toast').classList.remove('on','ga'),250)};
-function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Cofnij';b.onclick=e=>{if(e.detail&&fresh(b))return;undo();t.classList.remove('on')};b.onpointerdown=()=>tZa(2000);t.classList.add('on');tZa(co?9000:undo?6000:2600)}
-for(const n of['click','touchmove'])$('#toast').addEventListener(n,e=>{if(!e.target.closest('button')&&!(n==='click'&&fresh($('#toast'))))tKon()},{passive:true}); // fresh: drugie szybkie stuknięcie w przycisk, po którym komunikat wyjechał, jeszcze go nie chowa
+function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Cofnij';b.onclick=e=>{if(e.detail&&fresh(b,20))return;undo();t.classList.remove('on')};b.onpointerdown=()=>tZa(2000);t.classList.add('on');tZa(co?9000:undo?6000:2600)}
+for(const n of['click','touchmove'])$('#toast').addEventListener(n,e=>{if(!e.target.closest('button')&&!(n==='click'&&fresh($('#toast'),20)))tKon()},{passive:true}); // fresh: drugie szybkie stuknięcie w przycisk, po którym komunikat wyjechał, jeszcze go nie chowa
 /* Klawiatura telefonu zakrywa dół strony zamiast ją zmniejszyć. --kb i --kt: ile okna ubywa z dołu i z góry (style: body.kb). Miary są z visualViewport, a nie
    z getBoundingClientRect: gdy iPhone sam podjedzie stroną do pola, prostokąty na niej liczą się już od góry widocznej części i miejsce ubywałoby dwa razy.
    Pole w arkuszu dostaje kursor przez pisz(): arkusz najpierw robi miejsce na klawiaturę (jej wysokość pamięta fit.kb0 dla liter i fit.kb1 dla liczb), a dopiero potem
@@ -133,7 +133,7 @@ const setBad=(ei,si)=>wrong(['w','r'].map(f=>[document.querySelector(`input[data
 // gone: drugie stuknięcie ma nie działać, nawet gdy data-* są takie same: wiersze listy mają numery, a ptaszek serii i gwiazdka by się odznaczyły. fresh: liczba do przesuwania (pas-n) albo „Cofnij”, które właśnie wjechały pod palec. performance.now, bo zegar telefonu może się przestawić.
 const shut={t:-1e3,x:0,y:0,k:''},gone=(x=shut.x,y=shut.y)=>Object.assign(shut,{t:performance.now(),x,y,k:null});
 const dwaR=el=>!el?300:el.closest('.dz .pls')?600:el.closest('.set.nx')?450:300; // na pulpicie Diety i na pulpicie treningu w miejsce zapisanej rzeczy wjeżdża następna, z takim samym ptaszkiem pod palcem: drugie stuknięcie czeka dłużej. Serie odhaczane jedna po drugiej co pół sekundy mają wejść wszystkie
-const fresh=el=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<dwaR(el)&&shut.x>q.left&&shut.x<q.right&&shut.y>q.top&&shut.y<q.bottom};
+const fresh=(el,m=0)=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<dwaR(el)&&shut.x>q.left-m&&shut.x<q.right+m&&shut.y>q.top-m&&shut.y<q.bottom+m}; // m: tyle px obok też się liczy, bo palec nie trafia dwa razy w ten sam punkt
 const close=()=>{if($('#shade').classList.contains('on'))gone();stopScan();PLY.stop();swapItem=null;parItem=null;ety=null;$('#shade').classList.remove('on');$('#v').inert=false;$('#sheet').innerHTML='';$('#sheet').className='';kbSpr()}; // inert: strzałka nad klawiaturą nie wejdzie w pole serii schowane pod arkuszem
 
 /* ---------- widoki ---------- */
@@ -155,7 +155,7 @@ function makroZ(n,v,meal=addMeal){if(!n||POSN.test(nz(n)))return srednio(meal,cu
   return srednio(meal,cur,v,1)}
 /* Dyktowanie pisze „700 kalorii”, a czasem „osiemset kalorii” */
 const SETKI={sto:100,dwieście:200,trzysta:300,czterysta:400,pięćset:500,sześćset:600,siedemset:700,osiemset:800,dziewięćset:900,tysiąc:1000},
-  kalorie=s=>s.replace(/(^|\s)(sto|dwieście|trzysta|czterysta|pięćset|sześćset|siedemset|osiemset|dziewięćset|tysiąc)(\s+pięćdziesiąt)?(?=\s+(?:kcal|(?:kilo)?kalori))/gi,(_,a,b,c)=>a+(SETKI[b.toLowerCase()]+(c?50:0))).replace(/(\d)\s*(?:kilo)?kalori[a-zęą]+/gi,'$1 kcal');
+  kalorie=s=>s.replace(/(^|\s)(sto|dwieście|trzysta|czterysta|pięćset|sześćset|siedemset|osiemset|dziewięćset|tysiąc)(\s+pięćdziesiąt)?(?=\s+(?:kcal|(?:kilo)?kalori))/gi,(_,a,b,c)=>a+(SETKI[b.toLowerCase()]+(c?50:0))).replace(/(\d)\s*(?:(?:kilo)?kalori[a-zęą]+|k?kal(?:or?)?(?![\p{L}]))/giu,'$1 kcal');
 function samoK(raw,meal=addMeal){const m=raw.match(/^(.*?)[\s,:=~]*(\d{2,4})(?:[.,]\d+)?\s*(k?cal\w*\.?)?$/i),v=m?+m[2]:0;if(!m||swapItem||parItem||v<30||v>5000||!m[3]&&(m[1]&&!POSN.test(nz(m[1]))||v<100))return null; // samo „700” i „obiad 700” też, ale wtedy zwykłe wyniki zostają pod spodem
   const n=m[1].replace(/\s*\b(za|ok\.?|około|jakieś|z)$/i,'').trim();return{name:n?n[0].toUpperCase()+n.slice(1,80):MEALS[meal],...makroZ(n,v,meal),kc:1,tylko:!!m[3]}}
 function delI(it){const d=day(cur,1),g=grpOf(it),pos=g.map(i=>d.items.indexOf(i)),nm=g[0].name;d.items=d.items.filter(i=>!g.includes(i));put('days',cur);render();
@@ -626,18 +626,23 @@ function jakWczoraj(t,meal){const s=t.trim().replace(/[.!]+$/,''),m=nz(s).match(
   return[...L,...c?zCz(c,meal):L.length?[]:[{brak:1,nic:1,meal,txt:'Wczoraj'}]]}
 /* „burrito”, „sprite”, „sos pieczarkowy”: czego zdanie nie zna, tego szuka zwykłe szukanie; pierwszy wynik prosi o sprawdzenie, a obok stoją następne */
 const RODZAJ=/^(jogurt|skyr|serek|serki|ser|piw|parowk|platk|sok|baton|woda|lod|chips|napoj|kabanos|szynk|czekolad|waf|ciast|cukier|zelk|mleko|maslo|kawa|makaron|chleb|zup|musli|granol|energet|shake|szejk|pierog|pierozk|nugget|tortil|hummus|ketchup|kefir|maslank|budyn|keks|paluszk|orzesz)/,
-  zSzuk=(t,x0)=>{const m=nz(t).match(/^(?:(\d{1,2}|dwa|dwie|trzy|cztery|piec|szesc|osiem) )?(.*?[a-z]{3}.*?)(?: (?:\d{1,2}|jedna|dwie|trzy|cztery|piec|szesc|siedem|osiem|dziewiec|dziesiec|kilka))?(?: (sztuk\w*|szt|kawal\w*|paczk\w|puszk\w|butelk\w|porcj\w))?$/);if(!m||/^owoc\S*$|slodki/.test(m[2]))return null;
-    const n=m[1]?+m[1]||{dwa:2,dwie:2,trzy:3,cztery:4,piec:5,szesc:6,osiem:8}[m[1]]:1,s=szukaj(m[2],{moje:[],BASE,L:DB&&DB.L,ile:4,dosl:1});if(s.typo||!s.L.length||!(s.s<33))return null;
-    const g0=f=>/^paczk/.test(m[3])&&/chips|lay|cheeto|dorito|pringles|crunchips/.test(nz(f.name))?140:f.n?typG(f):f.g,L0=s.L.map(f=>({name:f.name,g:(n>3?1:n)*g0(f),kcal:f.kcal,p:f.p,f:f.f,c:f.c})),L=x0?L0.filter(f=>f.kcal>x0.kcal/3&&f.kcal<x0.kcal*3):L0;if(!L.length)return null; // „piwo żywiec” to nie woda Żywiec Zdrój
+  maWsz=(name,q)=>{const N=nz(name).split(/[^a-z]+/).map(stem);return nz(q).split(/[^a-z]+/).every(w=>w.length<3||N.includes(stem(w)))},
+  zSzuk=(t,x0,oba)=>{const m=nz(t).match(/^(?:(\d{1,2}|dwa|dwie|trzy|cztery|piec|szesc|osiem) )?(.*?[a-z]{3}.*?)(?: (?:\d{1,2}|jedna|dwie|trzy|cztery|piec|szesc|siedem|osiem|dziewiec|dziesiec|kilka))?(?: (sztuk\w*|szt|kawal\w*|paczk\w|puszk\w|butelk\w|porcj\w))?$/);if(!m||/^owoc\S*$|slodki/.test(m[2]))return null;
+    const n=m[1]?+m[1]||{dwa:2,dwie:2,trzy:3,cztery:4,piec:5,szesc:6,osiem:8}[m[1]]:1,s=szukaj(m[2],{moje:[],BASE,L:DB&&DB.L,ile:oba?12:4,dosl:1});if(s.typo||!s.L.length||!(s.s<33))return null;
+    const g0=f=>/^paczk/.test(m[3])&&/chips|lay|cheeto|dorito|pringles|crunchips/.test(nz(f.name))?140:f.n?typG(f):f.g,sam=!/ /.test(m[2])&&przymiotnik(m[2]),krotka=f=>(nz(f.name).replace(/\(.*/,'').match(/[a-z]{3,}/g)||[]).length<m[2].split(' ').length+2,
+      L0=s.L.map(f=>({name:f.name,g:(n>3?1:n)*g0(f),kcal:f.kcal,p:f.p,f:f.f,c:f.c})),L=oba?L0.filter(f=>maWsz(f.name,m[2])&&krotka(f)).slice(0,3):x0?L0.filter(f=>f.kcal>x0.kcal/(/^piw/.test(nz(x0.name))&&!BEZ_ALK.test(nz(t))?1.3:3)&&f.kcal<x0.kcal*3):sam?L0.filter(f=>stem(nz(f.name).split(/[^a-z]+/)[0])===stem(m[2])):L0;if(!L.length)return null; // „piwo żywiec” to nie woda Żywiec Zdrój, „piwo lech” to nie Lech Free, a samo „zimne” to nie nóżki w galarecie
     return{...L[0],...x0&&x0.il?{g:x0.g,n:x0.n}:{n:n>3?1:n},sure:false,szuk:1,inne:L.slice(1),txt:t}};
-const goly=t=>t.replace(/^(?:(?:\d+|dwa|dwie|trzy|cztery|pięć|jeden|jedna|jedno|mały|mała|małe|duży|duża|duże|pół|puszka|puszkę|paczka|paczkę|butelka|butelkę|szklanka|szklankę|g|ml|gram\S*)\s+)+/i,''),zBrak=w=>{const o=[];for(let i=0;i<w.length;i++){const x=w[i],y=w[i+1];
+const BEZ_ALK=/bezalk|\bfree\b|\b0[.,]0/,goly=t=>t.replace(/^(?:(?:\d+|dwa|dwie|trzy|cztery|pięć|jeden|jedna|jedno|mały|mała|małe|duży|duża|duże|pół|puszka|puszkę|paczka|paczkę|butelka|butelkę|szklanka|szklankę|g|ml|gram\S*)\s+)+/i,''),zBrak=w=>{const o=[],pol=(f,x)=>x.pl?{...f,g:Math.max(1,Math.round(f.g*x.pl)),n:1}:f;for(let i=0;i<w.length;i++){const x=w[i],y=w[i+1];
   // „jogurt activia”, „piwo lech”: rodzaj i marka to jeden produkt; gdy marki nie ma w bazie, zostaje zwykły, z prośbą o sprawdzenie
-  if(!x.brak&&y&&y.brak&&y.ob===1&&RODZAJ.test(nz(goly(x.txt)))){const f=zSzuk(goly(x.txt)+' '+y.txt,x)||zSzuk(y.txt,x);o.push(f?{...f,txt:x.txt+' '+y.txt}:{...x,sure:false});i++;continue}
+  if(!x.brak&&y&&y.brak&&y.ob===1&&RODZAJ.test(nz(goly(x.txt)))){const f=zSzuk(goly(x.txt)+' '+y.txt,x)||zSzuk(y.txt,x);o.push(pol(f?{...f,txt:x.txt+' '+y.txt}:{...x,sure:false},y));i++;continue}
+  // „wiejska kiełbasa”, „panierowany kalafior”: przymiotnik spoza listy; duża baza może znać całość, a gdy nie zna, zostaje zwykłe jedzenie z prośbą o sprawdzenie
+  if(!x.brak&&x.okr){const f=zSzuk(goly(x.txt),x,1);o.push(f?{...x.il?f:pol(f,x),inne:[{name:x.name,g:x.g,kcal:x.kcal,p:x.p,f:x.f,c:x.c},...f.inne],txt:x.txt}:x);continue}
   if(!x.brak||x.nic){o.push(x);continue}
   let f=null,k=0;if(y&&y.ob==='z'&&!y.il){f=zSzuk(x.txt+' z '+y.txt);if(f)k=1}
-  f=f||zSzuk(/^bowl$/i.test(x.txt)?'poke bowl':x.txt);if(!f){o.push(x);continue}
-  if(DANIE.test(nz(x.txt))||DANIE.test(nz(f.name)))while(w[i+k+1]&&w[i+k+1].ob==='z'&&!w[i+k+1].il&&!DODATEK.test(nz(w[i+k+1].txt)))k++; // „poke bowl z łososiem i awokado”
-  o.push(f);i+=k}return o};
+  f=f||zSzuk(/^bowl$/i.test(x.txt)?'poke bowl':x.txt)||(x.rz?zSzuk(x.rz):null);if(!f){o.push(x);continue}
+  const wSrodku=n=>n&&n.ob==='z'&&(!n.il||/ (kawalek|porcja|talerz|miska)$/.test(nz(n.txt)))&&(maWsz(f.name,n.txt)||(DANIE.test(nz(x.txt))||DANIE.test(nz(f.name)))&&wDaniu(nz(f.name),nz(n.txt)));while(wSrodku(w[i+k+1]))k++; // „poke bowl z łososiem i awokado”
+  if(x.ob==='z'&&f.g>30&&/^(chleb|bul|tost|bajg|kanap|croiss)/.test(nz(w[i-1]?.name||'')))f={...f,g:30}; // „kanapka z almette”: porcja na chleb, a nie całe opakowanie
+  o.push(pol(f,x));i+=k}return o};
 /* jeden posiłek z opowiadania: jak wczoraj, same kalorie („obiad 700 kcal”) albo zwykłe zdanie */
 function zCz(t,meal){const w=jakWczoraj(t,meal);if(w)return w;
   const o=[],zd1=s=>{if(/[\p{L}\d]/u.test(s))for(const x of zBrak(zSieci2(zdanie(s,KA))))o.push({...x,meal})};let reszta=t,m; // „pizza 700 kcal, cola”: 700 to kalorie pizzy, a nie gramy
@@ -654,7 +659,7 @@ function zdBox(raw,nic){ // nic: wyniki zwykłego szukania, gdy jest puste albo 
   const res=D?D.flatMap(d=>d?zCz(d.txt,d.m<0?addMeal:d.m):[]):zSieci2(zdanie(raw,KA)),zn=D?res:zBrak(res),dwie=!D&&/,| i | oraz | plus |\+/.test(raw)&&res.length>1&&res.some(x=>x.brak)&&zn.length>1&&zn.every(x=>!x.brak)&&!res.some(x=>x.brak&&/^\S+ow[aey]$/.test(x.txt)),p=D?res.some(x=>!x.brak||x.nic)?D.length>1?2:1:0:posilek(raw,res)||(dwie?1:0),q=nz(raw),jest=n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')},
     lepsze=x=>!x.brak&&x.name!==nic[0].name&&!nic[0].firma&&(x.sure||nic.slice(0,3).every(f=>f.n)&&rdz1(x.name)===rdz1(raw)); // zgadywanie nie zasłania listy, w której jest coś z podstawowych; „stripsy z kfc” zostają z KFC
   if((nic?nic.length?res.length!==1||!lepsze(res[0]):!res.some(x=>!x.brak):!p)||p===1&&(BASE.some(f=>jest(nz(f.name)))||Object.values(S.foods).some(f=>jest(nz(f.name)))||DB&&DB.L.some(f=>jest(f.n))))return''; // „sos do spaghetti”, „pizza cztery sery”: jeden produkt o takiej nazwie, więc zwykłe szukanie
-  zn.forEach(x=>{if(x.brak||x.sure)return;const byl=new Set([nz(x.name)]);x.alt=[...x.inne||[],...x.inne?.[0]?.g?[]:foodAlts({name:x.name,meal:addMeal})].filter(a=>!byl.has(nz(a.name))&&byl.add(nz(a.name))).slice(0,3)});zd=zn;zd.sam=D&&p>1;return zdHtml()}
+  zn.forEach(x=>{if(x.brak||x.sure)return;const byl=new Set([nz(short(x.name))]),nowe=a=>{const n=nz(short(a.name));return!byl.has(n)&&byl.add(n)};x.alt=[...x.inne||[],...x.inne?.[0]?.g?[]:foodAlts({name:x.name,meal:addMeal})].filter(nowe).slice(0,3)});zd=zn;zd.sam=D&&p>1;return zdHtml()}
 function zdHtml(){const L=zd.filter(x=>!x.brak),k=x=>x.kcal*x.g/100;if(!L.length&&!zd.some(x=>x.nic))return'';
   const M=[...new Set(zd.map(x=>x.meal??addMeal))],dzien=M.some(m=>m!==addMeal); // „na śniadanie…, na obiad…”: każdy posiłek pod swoją nazwą
   return M.map(m=>`${dzien?`<p class="fh">${MEALS[m]}</p>`:''}<div class="card">${zd.map((x,j)=>(x.meal??addMeal)!==m?'':x.brak?`<div class="row"><div>${esc(x.txt)}<small>${x.nic?'nic tu nie ma':'nie znam, wyszukaj osobno'}</small></div></div>`:`<div class="row qa it"><div class="qx">${esc(x.name)}${x.sure?'':'<small>sprawdź, czy o to chodzi</small>'}</div>${x.kc?'':pas('zd',gf(x.g),'g',`data-j="${j}"`)}<b class="kc">${r(k(x))}</b><button class="ib" data-a="zdDel" data-j="${j}" aria-label="Usuń: ${esc(x.name)}">${IC.x}</button></div>${x.sure||!x.alt?'':`<div class="chips zda">${x.alt.map((a,i)=>`<button data-a="zdAlt" data-j="${j}" data-i="${i}">${esc(short(a.name))}</button>`).join('')}</div>`}`).join('')}</div>`).join('')+(L.length?`<div class="zds"><button class="btn wide" data-a="zdAdd">Dodaj ${pl(L.length,'produkt','produkty','produktów')} · ${r(L.reduce((a,x)=>a+k(x),0))} kcal</button></div>`:'')}

@@ -528,12 +528,15 @@ const DANIE=[/\b(zup\w*|rosol|barszcz|zurek|krupnik|kapusniak|flaki|chlodnik|kre
   /\b(pierog\w*|uszka|kopytka|kluski|pyzy|knedle|gnocchi|nalesnik\w*|racuch\w*|placki|krokiet\w*)\b/,/\b(pizz\w*|kebab|burger|hamburger|cheeseburger|hot dog|zapiekanka|tost|kanapka|wrap|tortilla|rollo)\b/,
   /\b(spaghetti|lasagne|makaron|risotto|ryz|chili|curry)\b/,/\b(salatka|surowka|mizeria)\b/,/\b(jajecznica|omlet|szakszuka|owsianka|jajka)\b/];
 const danie=n=>{const s=nz(plFood(n));let b=1e9,k=-1;DANIE.forEach((re,j)=>{const m=re.exec(s);if(m&&m.index<b){b=m.index;k=j}});return k};
+/* „Makaron carbonara”, „Ryż z jabłkami”, „Fasolka po bretońsku” to danie, choć nazwa zaczyna się od kaszy albo warzywa: zamiast niego inny makaron, a nie ziemniaki. */
+const potrawa=n=>{const s=nz(plFood(n));return/^(makaron|ryz) (ze?|na|carbonara) |^makaron carbonara$|^(lasagn|leczo|fasolka po )/.test(s)},pol=n=>potrawa(n)?'dania':grp(n);
+const slodkie=n=>{const s=nz(plFood(n));return/ (z|na) .*(cukr|slodk|truskaw|jablk|jagod|dzem)|deser/.test(s)}; // zamiast makaronu ze szpinakiem najpierw inny obiadowy, a potem ten z truskawkami
 export function foodAlts(i){ // do 6 produktów z tej samej grupy co pozycja i, na 100 g; przy daniach najpierw to samo słowo na początku, potem ten sam rodzaj
-  const k=grp(i.name);if(!k)return[];const seen=new Set([nz(i.name)]),out=[];
-  const add=f=>{const n=nz(f.name);if(seen.has(n)||!(f.kcal>=0)||grp(f.name)!==k||k!=='dania'&&!sttOk(f.name,i.name))return;seen.add(n);out.push({name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c})};
+  const k=pol(i.name);if(!k)return[];const seen=new Set([nz(i.name)]),out=[];
+  const add=f=>{const n=nz(f.name);if(seen.has(n)||!(f.kcal>=0)||pol(f.name)!==k||k!=='dania'&&!sttOk(f.name,i.name))return;seen.add(n);out.push({name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c})};
   recents(i.meal).forEach(add);favOn().forEach(add);BASE.forEach(add);
   const d=danie(i.name),w=nz(i.name).split(' ')[0];if(k!=='dania'&&(d<0||d===4))return out.slice(0,6); // suchy ryż i makaron to składnik, a nie danie: tam zostają też kasze
-  const st=f=>nz(f.name).split(' ')[0]===w?0:d>=0&&danie(f.name)===d?1:2;return out.map((f,j)=>[st(f),j,f]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2])}
+  const st=f=>(nz(f.name).split(' ')[0]===w?0:d>=0&&danie(f.name)===d?1:2)+(slodkie(f.name)!==slodkie(i.name)?1.2:0);return out.map((f,j)=>[st(f),j,f]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2])}
 /* ---------- przygotowanie: typowy czas i temperatura (orientacyjnie, na opakowaniu może być inaczej) ----------
    Wzorce sprawdzane na nazwie bez polskich znaków (nz), pierwszy pasujący wygrywa. Sposób to 'Rodzaj|ustawienie|czas'.
    Własny sposób przepisany z opakowania: settings.prep[nz(nazwa)] = {m, s, d, x}; ma pierwszeństwo przed tabelą. */

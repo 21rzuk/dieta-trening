@@ -6,7 +6,7 @@
 //   --razem=folder1,folder2   składa wyniki części puszczonych osobno (OUT każdej z nich) w jeden raport; z --zapisz także w punkt odniesienia
 //   --po=folder   zwiedzanie następnych osób: tylko to, czego nie sprawdziła część z tego folderu (OUT osoby „wszystko”); z --tylko=pola od razu złe liczby w polach, które ona znalazła
 //   --start=en/  wersja angielska;  --osoba=nauka,zakupy  tylko te osoby w zwiedzaniu ekranów i w losowym klikaniu
-//   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --tekst=23  „Większy tekst” z iPhone'a (17 to zwykły);  --ekran=320x568  wszyscy na takim telefonie (tyle ma iPhone SE z powiększonym ekranem);  --rowno=3  mniej naraz na słabszym komputerze;  OUT=folder  gdzie raport
+//   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --tekst=23  „Większy tekst” z iPhone'a (17 to zwykły);  --ekran=320x568  wszyscy na takim telefonie (tyle ma iPhone SE z powiększonym ekranem);  --rowno=3  mniej naraz na słabszym komputerze;  --czas=150  po tylu sekundach zwiedzanie kończy się raportem z tego, co zdążyło;  OUT=folder  gdzie raport
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. Czas aplikacji stoi (zegar.js), więc to samo ziarno daje tę samą drogę klikania.
 const fs=require('fs'),path=require('path'),osoby=require('./osoby'),telefon=require('./telefon'),ekrany=require('./ekrany'),zadania=require('./zadania'),pliki=require('./pliki'),raport=require('./raport'),{sens,roznica,bezId,zleDane}=require('./dane');
 const arg=(n,d)=>{const a=process.argv.find(x=>x.startsWith('--'+n+'='));return a?a.slice(n.length+3):d};
@@ -65,7 +65,8 @@ async function klikaj(o,nr){
     if(c.tag==='SELECT'){const n=await p.evaluate(()=>__T.ruszona.options.length);await p.evaluate(j=>{const e=__T.ruszona;e.selectedIndex=j;e.dispatchEvent(new Event('change',{bubbles:true}))},Math.floor(los()*n));kroki.push(opis+' → inna opcja');await tel.krok(p,90)}
     else if(c.tag==='PAS-N'&&los()<.7){const n=wyb([-9,-3,-1,1,2,6,14]);await p.evaluate(dx=>__T.ciag('',dx),n*12+Math.sign(n)*7);kroki.push(opis+` → przesuń o ${n}`);await tel.krok(p,300)}
     else if(c.tag==='INPUT'||c.tag==='TEXTAREA'){const v=wyb(/numeric|decimal/.test(c.mode)?LICZBY:TEKSTY);await tel.dotknij(p,cel.x,cel.y,40);
-      if(await p.evaluate(()=>document.activeElement===__T.ruszona)){await p.evaluate(()=>__T.ruszona.select&&__T.ruszona.select());await p.keyboard.press('Delete');await p.keyboard.type(v);if(o.iphone){await tel.krok(p,120);for(const u of await p.evaluate(()=>__T.nadKlawiatura()))await zglos(p,o,'pod-klawiatura',ekran,u.el,u.opis,[...kroki,opis])}if(!o.iphone||los()<.5)await gotowe(p)}kroki.push(opis+` → wpisz „${v}”`);await tel.krok(p,90)}
+      if(await p.evaluate(()=>document.activeElement===__T.ruszona)){await p.evaluate(()=>__T.ruszona.select&&__T.ruszona.select());await p.keyboard.press('Delete');await p.keyboard.type(v);if(o.iphone){const zakryte=()=>p.evaluate(()=>__T.nadKlawiatura());await tel.krok(p,120);let Z=await zakryte();if(Z.length){await tel.krok(p,700);Z=await zakryte()} // arkusz przewija się do pola płynnie, więc pierwszy pomiar bywa za wczesny
+        for(const u of Z)await zglos(p,o,'pod-klawiatura',ekran,u.el,u.opis,[...kroki,opis])}if(!o.iphone||los()<.5)await gotowe(p)}kroki.push(opis+` → wpisz „${v}”`);await tel.krok(p,90)}
     else{await tel.dotknij(p,cel.x,cel.y);kroki.push(opis)}
     let po=await p.evaluate(()=>[__T.odcisk(),__T.toast()]);
     if(po[0]===przed[0]&&!c.on&&c.tag==='BUTTON'&&!c.uchwyt&&!BEZ_ZMIAN.has(c.a)){await tel.krok(p,500);po=await p.evaluate(()=>[__T.odcisk(),__T.toast()]);
@@ -146,7 +147,7 @@ function koniec(c){fs.mkdirSync(OUT,{recursive:true});if(!RAZEM)fs.writeFileSync
 if(RAZEM)koniec(scal(RAZEM.split(',').map(f=>JSON.parse(fs.readFileSync(path.join(f,'czesc.json'),'utf8')))));
 else (async()=>{
   const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,start:arg('start',''),tekst:+arg('tekst',0)});fs.mkdirSync(OUT,{recursive:true});
-  const EK=arg('ekran','').split('x').map(Number),O=osoby(NOW).map(o=>EK[1]?{...o,ekran:EK,...(o.iphone?{iphone:Math.round(o.iphone*EK[0]/o.ekran[0])}:{})}:o),t0=Date.now(),E=ekrany({tel,rob,zglos}),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
+  const EK=arg('ekran','').split('x').map(Number),O=osoby(NOW).map(o=>EK[1]?{...o,ekran:EK,...(o.iphone?{iphone:Math.round(o.iphone*EK[0]/o.ekran[0])}:{})}:o),t0=Date.now(),E=ekrany({tel,rob,zglos,czas:+arg('czas',0)}),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
   const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else for(const x of e.co)mapa.get(k).co.add(x)};
   const kopia=L=>new Map([...L].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}])),po=arg('po','')&&JSON.parse(fs.readFileSync(path.join(arg('po',''),'czesc.json'),'utf8')),juz=po?kopia(po.juz):new Map(); // co już sprawdzone
   if(po)for(const[k,x]of po.pola)E.pola.set(k,{...x,o:kto(x.o)});

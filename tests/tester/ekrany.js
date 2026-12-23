@@ -11,7 +11,7 @@ const nazwa=k=>k.typ==='pole'?`wpisz „${String(k.v).split('\n')[0].slice(0,40)
 const wyglad=async p=>(p.plikow?'okno wyboru pliku, ':'')+await p.evaluate(()=>{const on=document.querySelector('#shade').classList.contains('on'),s=document.querySelector('#sheet'),h=s.querySelector('.top h2');
   return[__T.ekran(),on?(h?h.textContent:'arkusz'):'',on?[...s.querySelectorAll('input:not([type=range]),select,textarea')].map(x=>x.value).join('|')+' '+s.querySelectorAll('[data-a]').length+[...s.querySelectorAll('.gpl')].map(x=>/^Graj/.test(x.getAttribute('aria-label'))?' cisza':' gra'):'',document.querySelector('h1')?.textContent.replace(/\d+:\d\d/,'')].join(' / ')}); // bez zegara treningu
 
-module.exports=({tel,rob,zglos})=>{const WPISY={...wpisy,...(tel.en?wpisy.en:{})},t0=Date.now(),licz={przyciski:0,pary:0,osoby:{},drogi:{}},zmierzone=new Set(),podKom=new Set(),bezWpisu=new Set(),urwane=[],pola=new Map();
+module.exports=({tel,rob,zglos,czas=0})=>{const WPISY={...wpisy,...(tel.en?wpisy.en:{})},t0=Date.now(),licz={przyciski:0,pary:0,osoby:{},drogi:{}},zmierzone=new Set(),podKom=new Set(),bezWpisu=new Set(),urwane=[],bezCzasu=new Map(),pola=new Map();
   async function zrob(p,k){let w;
     if(k.typ==='plik'){const e=(await p.evaluateHandle(k=>__T.znajdz(k),k.k)).asElement();if(!e)return null;await e.setInputFiles(k.v);w={}}
     else if(k.typ==='wypelnij'){for(const c of k.wyb){await p.evaluate(c=>__T.stuk('css:'+c,1),c);await tel.krok(p)}for(const x of k.pola)await p.evaluate(x=>__T.wpisz(x.k,x.v),x);w={}}
@@ -21,7 +21,7 @@ module.exports=({tel,rob,zglos})=>{const WPISY={...wpisy,...(tel.en?wpisy.en:{})
   const dojdz=async(p,kroki)=>{for(const k of kroki){const w=await zrob(p,k);if(!w&&k.moze)continue;if(!w||w.zaslania)throw new Error(`droga się nie powtórzyła przy ${nazwa(k)}`)}p.bledy.length=0};
 
   // jedna droga: dojdź, zrób ostatni krok, sprawdź go i opisz, co jest na ekranie
-  const wejdz=(o,w,cel)=>rob(async()=>{let p=await tel.otworz(o);const ost=w.kroki[w.kroki.length-1],opisy=w.kroki.map(nazwa);
+  const wejdz=(o,w,cel)=>rob(async()=>{if(!cel&&czas&&Date.now()-t0>czas*1e3){bezCzasu.set(o.id,(bezCzasu.get(o.id)||0)+1);return null}let p=await tel.otworz(o);const ost=w.kroki[w.kroki.length-1],opisy=w.kroki.map(nazwa);
     try{if(!ost){for(const e of p.bledy.splice(0))await zglos(p,o,'wyjatek','Start','start',e,[]);const tu=await p.evaluate(()=>__T.akcje());await niewygody(p,o,tu,opisy);return{...w,...tu,cel:cel&&await cel(await tel.czytaj(p),p)}}
       await dojdz(p,w.kroki.slice(0,-1));const ekran=await p.evaluate(k=>{__T.ruszona=__T.znajdz(k);if(__T.ruszona)__T.cel();return __T.ekran()},ost.k),przed=await stan(p),r=await zrob(p,ost),sig=`[${ost.k}]`;licz.przyciski++;licz.osoby[o.id]=(licz.osoby[o.id]||0)+1;
       if(!r&&ost.moze){const tu=await p.evaluate(()=>__T.akcje());await niewygody(p,o,tu,opisy);return{...w,...tu}}if(!r)throw new Error('zniknęło '+nazwa(ost));if(r.zaslania){await zglos(p,o,'zasloniete',ekran,sig,`${nazwa(ost)}: na wierzchu jest ${r.zaslania}`,opisy);return null}
@@ -60,7 +60,7 @@ module.exports=({tel,rob,zglos})=>{const WPISY={...wpisy,...(tel.en?wpisy.en:{})
           licz.drogi[tu.ekran]=(licz.drogi[tu.ekran]||0)+1;poziom.push({kroki:[...tu.kroki,k],zmian:tu.zmian,dop:dop??tu.dop})};
         for(const x of tu.L)for(const k of doZrobienia(x,wpisz))dodaj(k,k.typ==='pole'?'✎'+(formularz.length>1?'':k.v.slice(0,14)):undefined);
         if((formularz.length>1||tu.wyb.length)&&!tu.dop&&!cel)dodaj({typ:'wypelnij',k:'pola',txt:'',wyb:tu.wyb,pola:formularz.map(x=>({k:x.k,v:(WPISY[x.k]||[x.liczba?'100':'test'])[0]}))},'wypełnione')}}
-    return cel?null:ekrany}
+    if(!cel&&bezCzasu.has(o.id))urwane.push(`${o.id}: na ${bezCzasu.get(o.id)} dróg zabrakło czasu (--czas=${czas})`);return cel?null:ekrany}
   // Pomyłki w liczbach (minus, litery, za dużo zer): każde pole na liczbę, które znalazło zwiedzanie, i zapis najbliższym przyciskiem
   const pomylki=()=>Promise.all([...pola].flatMap(([k,{o,ekran,kroki}])=>['-5','99999','1,2,3'].map(v=>rob(async()=>{const p=await tel.otworz(o);try{await dojdz(p,kroki);const stare=new Set(zleDane(await tel.czytaj(p)).map(String));
     if(!await p.evaluate(([k,v])=>__T.wpisz(k,v),[k,v]))throw new Error('nie ma pola');await tel.krok(p);const b=await p.evaluate(k=>__T.zatwierdz(k),k);if(b){await p.evaluate(()=>__T.stuk('',1));await tel.krok(p)}licz.przyciski++;

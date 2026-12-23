@@ -20,7 +20,7 @@ function bezZajaknien(t){const S=[...t.matchAll(/[\p{L}\d]+/gu)].map(m=>({o:m[0]
     if(S[j]&&obok(j-1,j)&&S[j].r===x.r){wy.push([x.a,S[j].a]);continue}
     if(j===i+1&&S[j+1]&&LICZ.test(S[j].r)&&obok(i,j)&&obok(j,j+1)&&stem(S[j+1].r)===stem(x.r)&&!LICZ.test(S[i-1]?.r||''))wy.push([x.a,S[j].a])} // „pizza pół pizzy z salami”
   for(const[a,b]of wy.reverse())t=t.slice(0,a)+t.slice(b);return t}
-export const mowa=t=>bezZajaknien(t.replace(WTRET,'$1').replace(WAHA,popr).replace(SERY,'$1$2').replace(/pieczyw(o|a|em) wasa/giu,(c,k)=>'pieczyw'+k+' chrupki'+({o:'e',a:'ego',em:'m'})[k.toLowerCase()]).replace(/ na (toście|grzance)(?=$|[\s,.])/giu,' i jeden tost').replace(/ na (tostach|grzankach)(?=$|[\s,.])/giu,' i dwa tosty')).replace(/\s{2,}/g,' ').replace(/^[\s,]+/,'');
+export const mowa=t=>bezZajaknien(t.replace(WTRET,'$1').replace(WAHA,popr).replace(SERY,'$1$2').replace(/(chrupki(?:e|ego|m|emu)) (pieczyw(?:o|a|em))(?!\p{L})/giu,'$2 $1').replace(/(zup\p{L}{1,2}) warzywn/giu,'$1 jarzynow').replace(/pieczyw(o|a|em) wasa/giu,(c,k)=>'pieczyw'+k+' chrupki'+({o:'e',a:'ego',em:'m'})[k.toLowerCase()]).replace(/ na (toście|grzance)(?=$|[\s,.])/giu,' i jeden tost').replace(/ na (tostach|grzankach)(?=$|[\s,.])/giu,' i dwa tosty')).replace(/\s{2,}/g,' ').replace(/^[\s,]+/,'');
 const ILE=/(^|\s)(\d|pol|poltor|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|cwierc)/;
 export function powtorki(w,tekst){const T=nz(tekst);let od=0;const P=w.map(x=>{const t=nz(x.txt||''),i=t?T.indexOf(t,od):-1;if(i>=0)od=i+t.length;return{i,k:od,ile:ILE.test(t)}}); // gdzie w zdaniu stoi każda rzecz
   const o=w.filter((x,a)=>{if(x.brak||P[a].i<0||P[a].ile||!x.name)return 1;

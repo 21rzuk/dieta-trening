@@ -459,3 +459,17 @@ bagietka z masłem trzy kromki kawa|Bagietka 105 + Masło 15 + Kawa czarna 250
 pieczywo wasa trzy kromki i kawa|Pieczywo chrupkie 30 + Kawa czarna 250
 pieczywo chrupkie z serem trzy kromki kawa|Pieczywo chrupkie 30 + Ser żółty gouda 30 + Kawa czarna 250
 pieczywo chrupkie dwie kromki szynka|Pieczywo chrupkie 20 + Szynka 30
+kawa latte ciastko|Kawa latte 250 + Ciastka maślane 20
+matcha latte jajko|Matcha latte 250 + Jajko 56
+ser provolone jajko|Ser provolone 28 + Jajko 56
+tofu wędzone jajko|Tofu wędzone 100 + Jajko 56
+jajka 3 chleb 1 kromka|Jajko 150 + Chleb pszenny 35
+mandarynki 2 banan 1|Mandarynka 140 + Banan 118
+wafle ryżowe 3 jogurt 1|Wafle ryżowe 27 + Jogurt naturalny 150
+jajka 3 chleb 2 kromki szynka 40 g|Jajko 150 + Chleb pszenny 70 + Szynka 40
+chrupkie pieczywo trzy kromki|Pieczywo chrupkie 30
+dwie kromki chrupkiego pieczywa|Pieczywo chrupkie 20
+kanapki zapiekane z pomidorami|Chleb pszenny 70 + Pomidor 150
+bułki grahamki|Bułka grahamka 120
+zupa warzywna i dwie kromki chleba|Zupa jarzynowa 350 + Chleb pszenny 70
+kiełbasa 2 chleb 3 kromki|Kiełbasa śląska 240 + Chleb pszenny 105

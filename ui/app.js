@@ -189,7 +189,7 @@ function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(n
   if(/^m/.test(dkS||'')&&ileM(+dkS[1])>dkI)dkS=null;
   const p=D&&(D.k==='stol'||np<0)?D.k:W&&h<11&&!day(cur).weight&&wazyS()?'waga':'m'+(np<0?3:np),x=Q.find(q=>q.k===dkS)||Q.find(q=>q.k===p);
   return`<div class="dk">${x.c()}<div class="plb" role="group" aria-label="Co zapisać">${Q.map(q=>`<button data-a="dkSel" data-k="${q.k}" aria-pressed="${q===x}">${esc(q.n)}</button>`).join('')}</div></div>`}
-function saveWt(v,ms){if(dkS==='waga')dkS=null;const k=today(),d=day(k,1),o=d.weight;d.weight=v;put('days',k);render();toast('Waga na dziś: '+d1(v)+' kg',()=>{if(o)d.weight=o;else delete d.weight;put('days',k);render()});if(ms)tZa(ms)}
+function saveWt(v){if(dkS==='waga')dkS=null;const k=today(),d=day(k,1),o=d.weight;d.weight=v;put('days',k);render();toast('Waga na dziś: '+d1(v)+' kg',()=>{if(o)d.weight=o;else delete d.weight;put('days',k);render()})}
 let cmin=0;const cPrev=n=>(cardios().filter(w=>w.name===n).sort((a,b)=>b.start-a.start)[0]||{min:45}).min;
 const grpOf=i=>{const k=gkey(i),l=day(cur).items.filter(x=>gkey(x)===k);return l.includes(i)?l:[i]};
 function rowItem(g){const i=g[0],n=g.length,t=tot(g);
@@ -1330,7 +1330,7 @@ const A={
     const pb=best(e.name,w.id),t=L.reduce((a,s)=>v(s)>v(a)?s:a),pr=num(t.w)>0&&pb>0&&v(t)>Math.max(pb,...e.sets.filter(s=>s.done).map(v),0)+.01;
     const p0=[restEnd,restLen];L.slice(0,-1).forEach(s=>{s.done=true;s.t=Date.now()});A.tick(at(L[L.length-1]));
     toast((pr?'Nowy rekord! ':'')+e.name+': '+pl(L.length,'seria zapisana','serie zapisane','serii zapisanych'),()=>{L.forEach((s,i)=>{s.done=false;delete s.t;if(pw)s.w=pw[i]});[restEnd,restLen]=p0;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);selS=null;put('workouts',w.id);render()})},
-  wSame(){const k=Object.keys(S.days).filter(k=>S.days[k].weight).sort().pop();if(k)saveWt(S.days[k].weight,2600)}, // krótko, bo komunikat chowa „Cały dzień jak wczoraj”
+  wSame(){const k=Object.keys(S.days).filter(k=>S.days[k].weight).sort().pop();if(k)saveWt(S.days[k].weight)},
   cQuick(d){const min=cmin||cPrev(d.n),id=uid();cmin=0;S.workouts[id]={id,kind:'cardio',name:d.n,date:today(),start:Date.now()-min*6e4,end:Date.now(),min,ex:[]};put('workouts',id);render();gone();toast('Zapisano: '+d.n+', '+min+' min',()=>{del('workouts',id);render()})},
   setSel(d){moveS(+d.e,+d.s)},
   exOtw(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;const i=e.sets.findIndex(s=>!s.done);moveS(+d.e,i<0?e.sets.length-1:i)}, // zwinięte ćwiczenie: pierwsza niezrobiona seria, a w skończonym ostatnia, do poprawki

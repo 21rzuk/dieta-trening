@@ -161,7 +161,7 @@ body.kb #sheet:has(#q:not(:placeholder-shown)):has(#fl .row)>:is(.btns,.chips){d
 body.kb #sheet:has(#prt) :is(#prl,#prw){display:none}
 body.kb #sheet:has(#code)::after{content:'';display:block;height:76px} /* „Zamień” kończy się polem na kod: bez zapasu komunikat „Kod ma od 8 do 14 cyfr” leżał na nim */
 /* zapis zawsze nad klawiaturą, nawet gdy lista albo formularz są dłuższe; „Dodaj 5 produktów” na dole arkusza także bez klawiatury, bo cały dzień jednym zdaniem jest dłuższy niż ekran */
-.zds{position:sticky;bottom:-84px;z-index:1;margin:0 -16px;padding:8px 16px 10px;background:var(--bg)}body.kb .zds{bottom:-20px}.zds:after{content:'';position:absolute;inset:100% 0 auto;height:var(--sb);background:var(--bg)}#zdl~*{position:relative;z-index:1}
+.zds{position:sticky;bottom:-84px;z-index:1;margin:0 -16px;padding:8px 16px 10px;background:var(--bg)}body.kb .zds{bottom:-20px}.ptm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zds .ptm{font-size:14px;line-height:1.3;margin:0 0 8px}.zds:after{content:'';position:absolute;inset:100% 0 auto;height:var(--sb);background:var(--bg)}#zdl~*{position:relative;z-index:1}
 body.kb :is(#sheet,#prbox)>.btn.wide:not(.sec2,.ghost){position:sticky;bottom:-8px;z-index:1;box-shadow:0 0 0 12px var(--bg)}
 body.kb #sheet{scroll-padding-bottom:84px}#prt{min-height:140px}body.kb #prt{min-height:88px}
 body.kb #shade~#toast.on{bottom:calc(var(--kb) + 10px)}#shade.on:has(#sheet.tr-mow)~#toast.on{bottom:auto;top:calc(var(--st) + var(--sx) + 10px)} /* nad listą serii do sprawdzenia, nie na niej */

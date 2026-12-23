@@ -81,12 +81,13 @@ const KREM=[[/^pomidor/,'pomidorowa'],[/^brokul/,'brokulowa'],[/^kalafior/,'kala
 const SOKI=[[/^pomarancz/,'pomaranczowy'],[/^jabl/,'jablkowy'],[/^grejpfrut/,'grejpfrutowy'],[/^pomidor/,'pomidorowy'],[/^ananas/,'ananasowy'],[/^winogron/,'winogronowy'],[/^zurawin/,'zurawinowy']],NASOK=/^(marchew|marchwi|burak|malin|porzeczk|wisni|aroni|brzoskwin|grusz|seler|mango|truskaw|banan|jagod|borowk|kapust|ogork)/;
 const PIWA=/^(tyski(e|ego|ch)|zubr(a|y|ow)?|lech(a|y|ow)?|harnas(ia|ie|iow)?|perl(a|y|e)|warki?|warke|tatr(a|y|e)|okocim(ia|y|ie)?|kasztelan(a|y)?|heineken(a|y)?|carlsberg(a|i)?|coron(a|y|e)|lomz(a|y|e)|specjal(a|e|y)?|wojak(a|i)?|guinness(a|y)?|zywiec|zywca|zywce|browar(a|y|ek|ki|ka|ow)?|pilsner(a|y)?|budweiser(a|y)?)$/;
 function dania(T){
-  const mk=(i,r,ile=1)=>{const t=T[i],o=T[i+ile-1];T.splice(i,ile,{...t,t:'w',r,s:stem(r),b:o.b})},R=i=>T[i]?.t==='w'?T[i].r:'',z=i=>T[i]?.t==='p'&&PO_Z.test(T[i].r),t0=i=>T[i].nar;
+  const mk=(i,r,ile=1)=>{const t=T[i],o=T[i+ile-1];T.splice(i,ile,{...t,t:'w',r,s:stem(r),b:o.b})},R=i=>T[i]?.t==='w'?T[i].r:'',z=i=>T[i]?.t==='p'&&PO_Z.test(T[i].r),t0=i=>T[i].nar,wczes=(i,re)=>{while(--i>=0&&T[i].t!=='|')if(re.test(R(i)))return true;return false};
   for(let i=0;i<T.length;i++){const r=R(i);
     if(z(i)&&T[i+1]&&LOKAL.test(T[i+1].r||'')&&!(T[i+1].r==='burger')){T.splice(i--,2);continue} // „stripsy z kfc”
     if(!r)continue;const n=R(i+1),w=z(i+1)?R(i+2):'';
     if(/^(penne|tagliatelle|fusilli|farfalle|rigatoni|fettuc+ine|linguine)$/.test(r))mk(i,'makaron');
     else if(/^dewolaj|^devolaj|^devolay/.test(r))mk(i,'volaille');
+    else if(/^file[tc]/.test(r)&&!T[i].cale&&(/^kurcz/.test(w)||/^(kurcz|drobiow)/.test(n))&&T[i-1]?.u!=='plaster'&&!wczes(i,/^(chleb|bul[ek]|kanap|tost|grzank|pieczyw|masl)/)&&!T.slice(i+2,i+5).some(t=>/^(wedl|wedz|plast)/.test(t.r||''))){mk(i,'piers');if(/^drobiow/.test(n))mk(i+1,'kurczaka')} // „filet z kurczaka z ryżem” to pierś na obiad, a nie plasterek wędliny
     else if(/^smazon/.test(r)&&!/y$/.test(r)&&/^jaj(k|ek|a)/.test(n)){const j=T[i+1];T.splice(i,2,{...j,a:T[i].a},{...T[i],r:'sadzone',s:stem('sadzone')})}
     else if(/^jaj(k|ek|a)/.test(r)&&/^smazon/.test(n)&&!/y$/.test(n)){if(r==='jajkiem')mk(i,'jajko');mk(i+1,'sadzone')} // „ryż z jajkiem (smażony)” to smażony ryż
     else if(PIWA.test(r)&&!/^wod/.test(R(i-1))){const bez=/^(free|zero|bezalk)/.test(n);if(/^piw/.test(R(i-1)))T.splice(i--,1);else mk(i,'piwo');if(bez)mk(i+1,'bezalkoholowe')} // „pizza i dwa żubry”, „piwo lech”

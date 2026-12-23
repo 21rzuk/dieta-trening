@@ -25,6 +25,13 @@ export function typowe(meal,k,ile=5){ // [{k: ostatni taki dzień, it: jego skł
   SPOSOBY.forEach((f,j)=>dod(f(H,d),Math.exp(w[j]-mx)));dod(SPOSOBY[1](H,d),.05);
   const ost=new Map;for(const x of H)ost.set(x.z,x);
   return[...m].sort((a,b)=>b[1]-a[1]||(ost.get(a[0]).k<ost.get(b[0]).k?1:-1)).slice(0,ile).map(([z])=>({k:ost.get(z).k,it:ost.get(z).it}))}
+/* „Jak zwykle”: co ktoś najczęściej je na ten posiłek, a nie co najpewniej zje teraz (to mówią karty). Zestaw liczy się od trzeciego razu; dni z tego samego rodzaju (robocze albo wolne) ważą podwójnie.
+   Gdy żaden zestaw się nie powtarza, zostają rzeczy, które są w co najmniej połowie dni. [] znaczy, że jeszcze nie wiadomo. [{k, it}]: najczęstszy i ewentualnie drugi. */
+export function zwykle(meal,k){const d=dzien(k),H=historia(meal,k,42).map(x=>({...x,w:sw(d.n-x.n,28)*(wolny(x.t)===wolny(d.t)?2:1)})),W=H.reduce((a,x)=>a+x.w,0),m=new Map;
+  for(const x of H){const o=m.get(x.z)||{n:0,w:0};o.n++;o.w+=x.w;o.it=x.it;o.k=x.k;m.set(x.z,o)}
+  const Z=[...m.values()].filter(o=>o.n>2&&o.w>W*.12).sort((a,b)=>b.w-a.w).slice(0,2);if(Z.length||H.length<4)return Z.map(({k,it})=>({k,it}));
+  const R=new Map;for(const x of H)for(const n of new Set(x.it.map(i=>nz(i.name)))){const o=R.get(n)||{w:0};o.w+=x.w;o.it=x.it.filter(i=>nz(i.name)===n);R.set(n,o)}
+  const it=[...R.values()].filter(o=>o.w>=W/2).sort((a,b)=>b.w-a.w).flatMap(o=>o.it);return it.length?[{k:H[H.length-1].k,it}]:[]}
 export const ileInnych=(a,b)=>{const A=new Set(a.map(i=>nz(i.name))),B=new Set(b.map(i=>nz(i.name)));return Math.max([...A].filter(x=>!B.has(x)).length,[...B].filter(x=>!A.has(x)).length)}; // ile rzeczy trzeba zmienić, żeby z jednego zestawu zrobić drugi
 /* Poprawka zaraz po wpisaniu zestawu it. Pary „to → tamto” biorą się z dni, które różniły się od niego jedną rzeczą; świeższe ważą więcej.
    zmiany: najwyżej ile gotowych par [{z: nazwa do zdjęcia albo '', na: rzecz z historii albo null}]. zamiast: co wpisać za rzecz o nazwie z, z porcją z ostatniego razu. */

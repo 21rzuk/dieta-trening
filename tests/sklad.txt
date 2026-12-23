@@ -27,6 +27,8 @@ trzy kanapki z chlebem razowym, szynką i serem|chleb pszenno-razowy=105;szynka=
 kanapka na ciemnym pieczywie z szynką|chleb zytni=40;szynka=30
 trzy kanapki (ciemne pieczywo) z szynką|chleb zytni=120;szynka=30
 kanapki z bułki grahamki z serem|bulka grahamka=60;ser zolty gouda=30
+dwie kanapki z ciemnej bułki z serem|bulka kajzerka=60;ser zolty gouda=60
+pół bułki kajzerki|bulka kajzerka=30
 dwie kromki chleba gryczanego z serem|chleb pszenny=70;ser zolty gouda=30
 mięso z rosołu (kurczak) i ziemniaki|piers z kurczaka pieczona=150;ziemniaki=250
 ryba łosoś z ryżem|losos=150;ryz bialy ugotowany=200
@@ -36,8 +38,8 @@ kurczak z sosem czosnkowym (jogurt, czosnek)|piers z kurczaka pieczona=150;sos c
 sos z jogurtu i czosnku do kurczaka|jogurt naturalny=150;czosnek=5;piers z kurczaka pieczona=150
 makaron z mąki orkiszowej z pesto|makaron z pesto=300
 baton musli z żurawiną|baton musli twardy=21
-zupa warzywna z marchewką, porem i cukinią|marchew=80;por=100;cukinia=200
-zupa warzywna (marchew, por, cukinia, ziemniaki)|marchew=80;por=100;cukinia=200;ziemniaki=250
+zupa warzywna z marchewką, porem i cukinią|zupa jarzynowa=350
+zupa warzywna (marchew, por, cukinia, ziemniaki)|zupa jarzynowa=350
 rosół z marchewką i makaronem|rosol z makaronem=400
 leczo z cukinią, papryką i kiełbasą|leczo=300
 jabłko/pomarańcza i kawa|jablko=180;kawa czarna=250
@@ -83,7 +85,7 @@ pasta jajeczna z jajek i majonezu na chlebie|pasta jajeczna=50;chleb pszenny=35
 omlet z trzech białek i jednego całego jajka z pieczarkami|omlet=149;pieczarki=80
 jajecznica z trzech jajek z cebulą i boczkiem|jajecznica na masle=165;cebula=60;boczek=30
 jajecznica z dwóch jajek ze szczypiorkiem i dwie kromki chleba|jajecznica ze szczypiorkiem=110;chleb pszenny=70
-omlet z jednego jajka dwóch białek i twarogu|omlet=55;bialko jaja=66;twarog chudy=125
+omlet z jednego jajka dwóch białek i twarogu|omlet=121;twarog chudy=125
 kanapki z białego pieczywa z pasztetem i ogórkiem|chleb pszenny=70;pasztet=30;ogorek=50
 tosty z chleba tostowego z serem i szynką|chleb tostowy=50;ser zolty gouda=30;szynka=30
 pulpety z wieprzowiny w sosie koperkowym z ryżem|pulpety w sosie pomidorowym=250;ryz bialy ugotowany=200
@@ -154,6 +156,18 @@ chleb z szynką, serem i pomidorem|chleb pszenny=35;szynka=30;ser zolty gouda=30
 chleb i bułka z serem|chleb pszenny=35;bulka kajzerka=60;ser zolty gouda=30
 dwie kromki chleba, bułka kajzerka z dżemem|chleb pszenny=70;bulka kajzerka=60;dzem=20
 chleb żytni, chleb pszenny|chleb zytni=40;chleb pszenny=35
+omlet z dwóch jajek trzech białek|omlet=209
+gulasz z wołowiny marchewki i cebuli z kaszą|gulasz wolowy=300;kasza gryczana=150
+naleśniki z mąki szklanka kefiru|nalesniki=150;kefir=257
+2 kromki chrupkiego pieczywa z serkiem wiejskim|pieczywo chrupkie=20;serek wiejski=200
+kanapki zapiekane z pomidorami i mozzarellą|chleb pszenny=70;pomidor=150;mozzarella=60
+szklanka mleka owsianego banan|napoj owsiany=250;banan=120
+tosty chleb tostowy ser|chleb tostowy=25;ser zolty gouda=30
+ziemniaki puree z dyni|ziemniaki=250;puree z dyni=100
+chleb ser twaróg|chleb pszenny=35;ser zolty gouda=30;twarog chudy=125
+chleb grahamka|chleb pszenny=35;bulka grahamka=60
+chleb żytni chleb pszenny|chleb zytni=40;chleb pszenny=35
+dwie kromki chleba bułka kajzerka z dżemem|chleb pszenny=70;bulka kajzerka=60;dzem=20
 tost z serem i szynką|tost z szynka i serem=120
 makaron z pesto i kurczakiem|makaron z pesto=300;piers z kurczaka pieczona=150
 makaron z serem i szpinakiem|makaron ugotowany=250;ser zolty gouda=30;szpinak=100
@@ -195,3 +209,21 @@ polędwica z indyka i chleb|poledwica z indyka=30;chleb pszenny=35
 placuszki z płatków owsianych i jajka|platki owsiane=60;jajko=56
 kanapka z grahamki z szynką drobiową|bulka grahamka=60;szynka=30
 muffinki z bananów płatków owsianych i jajek|platki owsiane=60;jajko=56
+# po daniu „z czegoś” stoi następna rzecz: zostaje, także bez przecinka
+zupa z soczewicy, kromka chleba|zupa soczewicowa=262;chleb pszenny=35
+zupa z soczewicy i kromka chleba|zupa soczewicowa=262;chleb pszenny=35
+zupa z soczewicy kromka chleba|zupa soczewicowa=262;chleb pszenny=35
+krem z pomidorów, ryba, puree|zupa pomidorowa=400;dorsz=150;puree ziemniaczane=200
+krem z pomidorów, porcja lasagne|zupa pomidorowa=400;lasagne=350
+krem z pomidorów, kanapka z serem|zupa pomidorowa=400;chleb pszenny=35;ser zolty gouda=30
+zupa z soczewicy, tortilla z kurczakiem|zupa soczewicowa=262;wrap z kurczakiem=200
+zupa z soczewicy, cebula, bułka|zupa soczewicowa=262;cebula=60;bulka kajzerka=60
+zupa z soczewicy, marchewka i jabłko|zupa soczewicowa=262;marchew=80;jablko=180
+krem z dyni, plaster szynki|krem z dyni=350;szynka=15
+pierogi z mięsa, ryba|pierogi z miesem=300;dorsz=150
+gołąbki z kaszy, kromka chleba|golabki z kasza=150;chleb pszenny=35
+placki z cukinii, wędlina|placki z cukinii=150;szynka drobiowa=30
+burger z wołowiny, awokado|burger domowy=300;awokado=100
+bułka z serem, twaróg|bulka kajzerka=60;ser zolty gouda=30;twarog chudy=125
+bułka z serem twaróg|bulka kajzerka=60;ser zolty gouda=30;twarog chudy=125
+sałatka grecka sałatka owocowa|salatka grecka=350;salatka owocowa=200

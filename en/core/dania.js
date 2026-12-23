@@ -20,7 +20,7 @@ Lithuanian cold beet soup|52|3.4|2.1|5.1|300
 Beef tripe soup|49|4.9|2.3|2.1|350
 Potato soup|46|1.2|2.2|5.6|350
 Polish meat patty (kotlet mielony)|323|16|24.7|8.2|120
-Chicken Kyiv|302|20.4|19|12|200
+Chicken Kyiv|302|20.4|19|12|150
 Breaded chicken cutlet|242|22.4|11.2|12.1|150
 Roast pork loin with prunes|220|25.7|9.2|7.6|150
 Roast pork neck|258|21.7|17.9|1.2|150
@@ -46,7 +46,7 @@ Baked salmon with vegetables|145|10.4|9.5|5|350
 Herring in cream|189|7.9|13.5|8.6|150
 Herring in oil with onions|329|9.7|28.7|8|100
 Greek-style cod (Polish)|107|8.7|4.8|7.6|200
-Pierogi with sauerkraut and mushrooms|148|3.9|3|26.6|250
+Pierogi with sauerkraut and mushrooms|148|3.9|3|26.6|300
 Pierogi with sweet cheese|196|10.8|2.5|32.2|250
 Pierogi with blueberries|162|3.7|2.2|32.4|250
 Lazy pierogi (cheese dumplings)|210|14.7|7.1|21.3|250
@@ -68,8 +68,8 @@ Crepes (plain)|185|7.2|6.3|25|150
 Croquettes with sauerkraut and mushrooms|156|5.2|7.7|16.8|200
 Croquettes with meat|252|10.4|15.2|18.1|200
 Stuffed cabbage rolls (no sauce)|131|6.9|7.2|9.7|250
-Baked beans with sausage (Polish)|149|8|6.2|15.9|300
-Bigos with sausage and meat|129|6.4|8.8|6.4|300
+Baked beans with sausage (Polish)|149|8|6.2|15.9|400
+Bigos with sausage and meat|129|6.4|8.8|6.4|400
 Braised cabbage|87|2.6|6|5.9|200
 Green beans with breadcrumbs|92|2.4|4.9|10.9|200
 Cucumber salad with sour cream|54|1.2|4.2|3.7|150
@@ -77,8 +77,8 @@ Carrot and apple slaw|50|0.7|0.2|12.3|150
 Coleslaw|120|1.3|10.6|5.9|150
 Sauerkraut salad|59|0.9|3.6|6.5|150
 Braised beets|81|1.9|2.7|13.4|150
-Greek salad|97|2.9|7.9|4.5|250
-Chicken Caesar salad|173|14|9.6|7.8|300
+Greek salad|97|2.9|7.9|4.5|350
+Chicken Caesar salad|173|14|9.6|7.8|350
 Tuna pasta salad|170|8.1|8.7|15.4|300
 Egg and chive salad|205|9|17.1|3.6|150
 Egg spread|237|10.5|20.8|1.3|50
@@ -110,7 +110,7 @@ Ham and mushroom pizza|235|11|9.4|26.6|300
 Chicken and vegetable wrap|130|12.4|2.9|13.6|250
 Pasta with tomato sauce|125|4.9|1.8|22.1|350
 Pasta carbonara|203|11.6|7.9|21|350
-Pasta with spinach and feta|149|5.5|6.3|18.1|350
+Pasta with spinach and feta|149|5.5|6.3|18.1|300
 Pasta with chicken in cream sauce|149|11.3|4.1|16.4|350
 Lasagna, homemade|193|10.9|10|14.2|350
 Chicken risotto|111|7.1|2.9|13.5|350
@@ -161,7 +161,7 @@ Mazurek (caramel shortcrust cake)|455|7.6|23.5|54.5|60
 Stuffed egg|200|10.3|16.7|1.7|60
 Beef tartare|136|17|7.1|1.1|120
 Party skewers (cheese, ham, olive)|232|18.5|16.6|2|12
-Grilled pork neck skewer|235|16.4|16.9|3.6|150
+Grilled pork neck skewer|235|16.4|16.9|3.6|200
 Mulled wine|85|0.2|0|6|200
 Cream layer cake|302|5|15|36.3|120
 Bolognese sauce|131|8.6|8.1|5.5|200
@@ -218,7 +218,7 @@ Nachos with cheese|324|10.5|15.9|36.9|180
 Beef tacos|199|14.9|9.7|13|200
 Pancakes|248|7.8|9.7|32.5|150
 Syrniki (cottage cheese pancakes)|222|16.3|9.3|17.9|150
-Pierogi with spinach|168|6.1|4.8|25.5|250
+Pierogi with spinach|168|6.1|4.8|25.5|300
 Pierogi with strawberries|153|3.7|2.2|29.8|250
 Stuffed peppers|133|6.5|8|8.9|300
 Stuffed zucchini|127|7|8|7|300

@@ -117,9 +117,9 @@ Mustard|100|5|5|6|10
 Soy sauce|60|8|0|6|15
 Pizza Margherita|250|11|9|31|300
 Kebab wrap|215|11|10|20|400
-Potato and cheese pierogi|190|6|5|30|250
+Potato and cheese pierogi|190|6|5|30|300
 Breaded pork cutlet|300|20|18|13|150
-Hunter's stew (bigos)|110|6|7|5|300
+Hunter's stew (bigos)|110|6|7|5|400
 Chicken noodle soup|45|3|1.5|5|400
 Tomato soup|45|1.2|1.5|6.5|400
 Maki sushi|150|5|2|28|200
@@ -200,9 +200,9 @@ Hazelnuts|628|15|61|17|30
 Pistachios|560|20|45|28|30
 Shredded coconut|660|7|65|24|10
 Cabbage rolls in tomato sauce|120|6|6|10|300
-Potato pancakes|220|4|12|25|150
+Potato pancakes|220|4|12|25|250
 Crepes with sweet cheese|190|8|6|26|200
-Meat pierogi|210|10|7|27|250
+Meat pierogi|210|10|7|27|300
 Beet soup (borscht)|20|0.5|0.2|4|250
 Sour rye soup with sausage and egg|75|3.5|4.5|5|400
 Beef goulash|140|14|7|5|300
@@ -213,7 +213,7 @@ Fish in vegetable sauce (Greek style)|120|9|6|8|200
 Scrambled eggs in butter|190|12|15|1|150
 Oatmeal with milk|100|4|3|14|300
 Deep-fried french fries|312|3.4|15|41|150
-Chicken nuggets|296|15|18|16|150
+Chicken nuggets|296|15|18|16|110
 Ice cream|207|3.5|11|24|100
 Butter cookies|480|6|20|68|20
 Potato chips|536|6.5|34|50|30
@@ -268,7 +268,7 @@ Zapiekanka (open-faced baguette)|220|9|7|30|200
 Hot dog with sausage|260|9.5|13|26|150
 Chicken sandwich (packaged)|240|11.5|10|26|150
 Chicken wrap|215|10.3|9|23|200
-Chicken salad with vegetables|145|6.5|9.5|8|250
+Chicken salad with vegetables|145|6.5|9.5|8|300
 Sushi set|150|5|3.5|24.5|250
 Fish sticks|190|12|9|15|100
 Silesian sausage|242|15|19.5|1.5|120

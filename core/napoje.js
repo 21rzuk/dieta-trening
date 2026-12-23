@@ -6,7 +6,7 @@ const rodz=x=>x.brak||x.kc?0:(RODZ.find(r=>r[1].test(nz(x.name)))||[])[0],kubki=
 // dodatki tuż za napojem: cukier zawsze, reszta tylko, gdy ktoś powiedział „z miodem”, a nie „kawa, mleko”
 const dodatki=(L,i)=>{const o=[];for(let j=i+1;j<L.length&&!L[j].brak&&!L[j].dop;j++){const n=nz(L[j].name);if(!DOD.test(n)||!(L[j].ob==='z'||/^cukier/.test(n)||/em$/.test(nz(L[j].txt))))break;o.push(L[j])}return o};
 export function dodaj(L,zdanie,moje){const t=nz(zdanie),o=[];
-  L.forEach((x,i)=>{const k=rodz(x),s=nz(x.txt);if(/^mleko/.test(nz(x.name))&&/^mlekiem$/.test(s)&&!x.il&&L.slice(0,i).some(y=>rodz(y)==='k'))x={...x,g:Math.min(x.g,60)}; // „kawa z cukrem i mlekiem”: mleko do kawy, a nie szklanka
+  L.forEach((x,i)=>{const k=!x.i&&rodz(x),s=nz(x.txt);if(/^mleko/.test(nz(x.name))&&/^mlekiem$/.test(s)&&!x.il&&L.slice(0,i).some(y=>rodz(y)==='k'))x={...x,g:Math.min(x.g,60)}; // „kawa z cukrem i mlekiem”: mleko do kawy, a nie szklanka
     o.push(x);const m=k&&moje&&moje[k];if(!m||!m.length||BEZ.test(t)||/ ze? /.test(' '+s)||/cukrem|miodem/.test(nz(x.name))&&!/ ze? /.test(s)||dodatki(L,i).length)return;
     for(const[name,g,kcal,p,f,c]of m)if(!(BIALE.test(nz(name))&&/czarn/.test(s)))o.push({name,g:r1(g*kubki(x)),kcal,p,f,c,n:1,jed:'',txt:'',sure:true,inne:[],il:false,dop:{r:k,na:kubki(x),co:name},...x.k?{k:x.k}:{},...x.meal===undefined?{}:{meal:x.meal},...x.q===undefined?{}:{q:x.q}})});
   return o}

@@ -53,7 +53,7 @@ if(arg==='silnik'){console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(
 /* ---------- ekran ---------- */
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
-const naZak=async p=>{const z=p.locator('.dk [data-k=zak][aria-pressed=false]');if(await z.count()){await z.tap();await p.clock.runFor(400)}}; // zakładka „Zakupy” na pulpicie
+const naZak=async p=>{const z=p.locator('.dk [data-k=zak][aria-pressed=false]');if(await z.count()){await z.tap();await p.clock.runFor(400);await p.locator('#sheet [data-a=close]').first().tap();await p.clock.runFor(900)}}; // zakładka „Zakupy” na pulpicie
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/',br=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[];
 const otworz=async(ile,set=CEL,zmien,ios)=>{S(ile,set);ST.S.days[t]={id:t,items:DZ[0].slice(0,2).map(x=>({...x}))};zmien&&zmien(ST.S);const zapis=JSON.stringify({...ST.S,savedAt:1}),c=await br.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block'});
   await c.addInitScript(([s,p,ios])=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.promo',p);if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);if(!ios)return; // iPhone oddaje dotyk systemowemu przełącznikowi
@@ -62,7 +62,7 @@ const otworz=async(ile,set=CEL,zmien,ios)=>{S(ile,set);ST.S.days[t]={id:t,items:
   const st=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1'])),tap=async(l,ms=500)=>{await posilek(p,l);await p.locator(l).first().tap();await p.clock.runFor(ms)},cdp=await c.newCDPSession(p);
   const palec=async(l,dx,dy=0)=>{await p.locator(l).first().evaluate(e=>{const s=document.querySelector('#sheet');s.scrollTop+=e.getBoundingClientRect().top-innerHeight/2});const q=await p.locator(l).first().boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2,T=(type,k)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:x+dx*k,y:y+dy*k,id:1}]});
     await T('touchStart',0);for(let i=1;i<=12;i++){await T('touchMove',i/12);await p.clock.runFor(16)}await T('touchEnd');await p.clock.runFor(500)};return{p,st,tap,palec}};
-{const{p,st,tap}=await otworz(28);await naZak(p);const w=p.locator('[data-a=zak]');ok(await w.count()===1&&/Ułóż listę/.test(await w.textContent()),'propozycja listy: jedna, na pulpicie');ok(await p.locator('[data-z=lod]').count()===0,'przed zakupami nie ma „Z lodówki”');
+{const{p,st,tap}=await otworz(28);ok(await p.locator('.dk [data-k=zak]').count()===1&&await p.locator('[data-a=zak]').count()===0,'propozycja listy: jedna, zakładka na pulpicie');ok(await p.locator('[data-z=lod]').count()===0,'przed zakupami nie ma „Z lodówki”');
  await naZak(p);await tap('[data-a=zak]');const zk=p.locator('.zk');ok(await zk.count()>=7,'jedno stuknięcie: '+await zk.count()+' rzeczy na liście');await p.screenshot({path:`${__dirname}/zrzuty/zakupy-${arg}.png`});
  const qx=await p.locator('.zk .ptk').first().evaluate(e=>{const a=e.getBoundingClientRect(),b=e.nextElementSibling.getBoundingClientRect();return a.right<=b.left&&Math.abs(a.y+a.height/2-b.y-b.height/2)<4});ok(qx,'ptaszek stoi przed nazwą');
  const K='.zk[data-id="k:piers z kurczaka surowa"]',R='.zk[data-id="k:brokul"]';await tap(K+' .qx');await tap(R+' .qx');let x=await st();ok(x.bought['k:piers z kurczaka surowa'].q===700&&(await p.locator('#sheet .top h2').textContent())==='Zakupy 2 z '+await zk.count(),'ptaszek od razu w „Kupione”, licznik w tytule');
@@ -87,5 +87,5 @@ for(const ios of[0,1]){const{p,st,tap,palec}=await otworz(28,CEL,null,ios),w=ios
  x=(await st()).lista;ok(['pomidor','chleb zytni','jajko'].every(n=>x['k:'+n].ok),w+'trzy ptaszki szybko po sobie: wszystkie trzy odhaczone')}
 {const{p}=await otworz(3);ok(await p.locator('.dk [data-k=zak]').count()===0,'po trzech dniach wpisów nie ma jeszcze listy')}
 {const{p,tap}=await otworz(28,{...CEL,promo:0});await naZak(p);await tap('[data-a=zak]');ok(!/Market/.test(await p.locator('#sheet').textContent()),'wyłączone promocje: na liście też ich nie ma')}
-{const{p}=await otworz(28,CEL,s=>{wez();s.lista._.d=shift(t,-8)});await naZak(p);ok(/Ułóż listę/.test(await p.locator('[data-a=zak]').textContent()),'po ośmiu dniach zamiast starej listy propozycja nowej')}
+{const{p}=await otworz(28,CEL,s=>{wez();s.lista._.d=shift(t,-8)});await naZak(p);ok(/^Lista zakupów · 0 z/.test(await p.locator('.dk [data-a=zak]').textContent()),'po ośmiu dniach zamiast starej listy nowa')}
 ok(!errs.length,'bez błędów w konsoli '+errs.join(' | '));console.log(fails?fails+' FAILED':'ALL PASSED');await br.close();process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

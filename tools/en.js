@@ -116,7 +116,9 @@ const LATKI = {
     [/\/\* -+ zakupy [\s\S]*?(?=let DB=null)/, ''],
     [/const zkX=[^\n]*\n/, ''],
     [/  zk:\{[\s\S]*?(?=  min:\{u:'min')/, ''],
-    [/  zak\(\)\{if\(!zk[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
+    ["if(d.k==='zak'){dkS='zak';return A.zak()}", ''],
+    ['<button class="btn sec2 wide" data-a="zak">Lista zakupów</button>', ''],
+    [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
     [/function zdBox\(raw\)[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'';\n"],

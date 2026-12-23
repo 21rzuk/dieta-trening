@@ -195,4 +195,51 @@ Modra kapusta|96|2.5|5.4|10.8|150
 Pieczeń rzymska|264|16.6|18.7|6.3|150
 Tymbaliki drobiowe|78|10.6|2.9|1.9|150
 Sałatka gyros|128|8.5|8.1|5.6|200
-Ajerkoniak|240|3.2|4.7|22.6|50`;
+Ajerkoniak|240|3.2|4.7|22.6|50
+Makaron z pesto|194|7|6.7|26.3|300
+Risotto z grzybami|144|3.7|5.3|19.9|350
+Matcha latte|53|3|1.8|6.3|250
+Falafel w picie|221|8|9.3|26.9|320
+Tarta ze szpinakiem|228|7.4|15.6|15.2|150
+Kurczak po chińsku z ryżem|151|11.2|4.2|16|450
+Kurczak gong bao z ryżem|171|12.4|6|16.3|450
+Makaron po chińsku z kurczakiem|152|10.3|5.6|14.7|400
+Jajka po benedyktyńsku|253|11.6|16.9|13.3|250
+Nachosy z serem|324|10.5|15.9|36.9|180
+Tacos z wołowiną|199|14.9|9.7|13|200
+Pancakes|248|7.8|9.7|32.5|150
+Syrniki|222|16.3|9.3|17.9|150
+Pierogi ze szpinakiem|168|6.1|4.8|25.5|250
+Pierogi z truskawkami|153|3.7|2.2|29.8|250
+Papryka faszerowana|133|6.5|8|8.9|300
+Cukinia faszerowana|127|7|8|7|300
+Musaka|141|6.5|9.3|8.1|300
+Camembert panierowany|342|18.2|26.6|7.5|120
+Kalafior z bułką tartą|69|2.2|4.3|6.6|200
+Kuskus z warzywami|107|2.5|4.6|14.5|250
+Curry z ciecierzycy|113|3.5|7.1|9|350
+Dal z soczewicy|118|5.6|5.3|13|300
+Butter chicken|164|15.8|9.6|3|350
+Kwaśnica|48|2.4|2.9|3.1|350
+Zupa owocowa|61|1|1.3|11.7|350
+Gazpacho|55|1.2|3.2|6.2|300
+Langosz|301|9.1|15.8|30.6|250
+Sałatka owocowa|63|0.8|0.2|16.4|200
+Club sandwich|221|14|10.8|16|280
+Napoleonka|245|4.1|14.1|25.4|120
+Wuzetka|326|5|18.3|36.3|120
+Karpatka|252|5.2|16.5|20.9|120
+Beza|393|5.1|0.1|92.9|20
+Pavlova|247|3|12.2|31.7|150
+Jagodzianka|250|5.9|6.9|41.2|110
+Obwarzanek|286|7.4|4.4|54.1|100
+Drożdżówka z kruszonką|357|7.8|14.1|49.6|90
+Oponki serowe|326|12.9|13.9|37.2|50
+Tarta z owocami|222|3.9|10.4|28.7|120
+Aperol spritz|82|0.1|0|5|200
+Mojito|68|0|0|6.7|250
+Owoce mieszane|54|0.7|0.2|13.8|100
+Ciasto z owocami|275|5.4|12.1|36.9|100
+Ciasto marchewkowe|382|5.7|24.6|35.9|100
+Bakłażan faszerowany|140|7.6|9.9|5.7|300
+Pieczarki faszerowane|133|9.8|7.4|8.3|150`;

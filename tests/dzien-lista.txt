@@ -28,7 +28,7 @@ zjadłam dzisiaj owsiankę, potem na obiad dorsza z ziemniakami a wieczorem trzy
 wczoraj na kolację była pizza|1|2:pizz
 na obiad i na kolację pierogi z mięsem|1|1:pierog|2:pierog
 kolacja: chleb żytni 2 kromki, masło, szynka, pomidor|0|2:chleb zyt,masl,szynk,pomidor
-na deser lody, a na obiad było risotto z grzybami|1|3:lody|1:risotto,(grzyb|pieczark)
+na deser lody, a na obiad było risotto z grzybami|1|3:lody|1:risotto.*grzyb
 na śniadanie kanapka z jajkiem, w szkole drożdżówka, na obiad ryba z frytkami, na kolację tosty|2|0:(kanapk|chleb psz),jajk?|0/3:drozdz|1:dorsz,frytk|2:tost
 na śniadanie jogurt z granolą i borówkami, na lunch wrap z kurczakiem, na podwieczorek baton proteinowy, na kolację omlet z dwóch jajek|2|0:jogurt,granol|0:borowk|1:wrap|3:baton|2:omlet
 rano bułka z serem, po południu obiad u mamy, rosół i schabowy z kapustą, wieczorem już tylko herbata|2|0:bulk,ser|1:rosol,schab,kapust|2:herbat
@@ -69,7 +69,7 @@ na sniadanie platki z mlekiem, na obiad schabowy z ziemniakami i kapusta, na kol
 tosty z dżemem na śniadanie, makaron ze szpinakiem na obiad, a wieczorem po kolacji jeszcze garść chipsów|2|0:tost,dzem|1:makaron,szpinak|2/3:chips
 zjadłem dwa pączki w pracy, na obiad był gulasz z kopytkami, na kolację nie miałem już ochoty|2|0/3/2:pacz|1:gulasz,kopytk
 kawa z mlekiem i ciastko, na lunch poke bowl z łososiem, na kolację zupa krem z dyni z grzankami|2|0/2:kaw|0/2:ciast|1:losos,poke?|2:krem z dyni,grzank
-na śniadanko jogurcik z musli, na obiadek pomidorówka z ryżem, na kolacyjkę tościki z serem|2|0:jogurt,musli|1:pomidorow,ryz|2:tost
+na śniadanko jogurcik z musli, na obiadek pomidorówka z ryżem, na kolacyjkę tościki z serem|2|0:jogurt,musli|1:pomidorow.*ryz|2:tost
 wczoraj wieczorem pizza, dwa kawałki, i cola|2|2:pizz,cola
 obiad: zupa jarzynowa 400 ml, potem naleśniki z dżemem 3 sztuki, kolacja: nic|2|1:jarzynow,nalesnik
 obiad pierogi z kapustą i grzybami dziesięć sztuk na kolację kanapka z pasztetem i ogórkiem kiszonym|2|1:pierog|2:(kanapk|chleb psz),pasztet,ogorek

@@ -16,7 +16,7 @@ const die = m => { console.error(m); process.exit(1); };
 
 // Paragon, posiłek i plan jednym zdaniem, „Z lodówki”, lista zakupów i stół znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych, i czytnik zdjęć, bo etykiety czyta w każdym języku (core/etykieta.js).
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/czesc.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js', 'core/poprawka.js', 'core/mowa.js', 'core/trening-zdanie.js', 'core/cardio-zdanie.js', 'ui/zdanie-trening.js'];
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/czesc.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js', 'core/poprawka.js', 'core/mowa.js', 'core/trening-zdanie.js', 'core/poprawka-trening.js', 'core/cardio-zdanie.js', 'ui/zdanie-trening.js'];
 
 // Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
 // i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
@@ -117,7 +117,7 @@ const LATKI = {
     [/\$\{notO\(\)\?'[^']*':''\}/, ''],
     ["kc=zdPot||saNotatki(raw)?null:calo(", "kc=calo("], ["pop=zdPot?'':calo(", "pop=calo("],
     // trening powiedziany jednym zdaniem też zna tylko polskie słowa
-    [/import \* as TZ [^\n]*\n/, ''], [/const mowT=[^\n]*\n/, "const mowT=()=>'';\n"], [/let tzW=null[^\n]*\n/, ''], [/  close\(d,el\)[^\n]*\n/, '  close,\n'], [/const obcy=[^\n]*\n/, ''], [/const jedz=[^\n]*\n/, ''], [/  if\(!mow\)zdPot=[^\n]*\n/, ''], [/const potemH=[^\n]*\n/, ''],
+    [/import \* as TZ [^\n]*\n/, ''], [/const mowT=[^\n]*\n/, "const mowT=()=>'';\n"], [/const tzCisza=[^\n]*\n/, ''], [/let tzW=null[^\n]*\n/, ''], [/  close\(d,el\)[^\n]*\n/, '  close,\n'], [/const obcy=[^\n]*\n/, ''], [/const jedz=[^\n]*\n/, ''], [/  if\(!mow\)zdPot=[^\n]*\n/, ''], [/const potemH=[^\n]*\n/, ''],
     [/  \/\* Zrobiony trening mówiony[\s\S]*?  tzP\(d\)[^\n]*\n/, ''], [/  else if\(t\.id==='tzq'\)[^\n]*\n/, ''],
     ["else if(e.target.id==='tzq'||e.target.dataset.tz){e.preventDefault();e.target.blur()}", ''],
     // stół zna polskie święta i polskie potrawy

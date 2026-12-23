@@ -80,13 +80,13 @@ await p.screenshot({path:'/tmp/serie-'+scheme+'.png'});await ctx.close()}
 ok(await I('w',0,0).inputValue()==='61,25'&&await col('w',0)==='61,25 61,25 61,25 61,25'&&await nb('w')==='60|62,5','z historią: kilogramy celu są wpisane, obok sąsiednie wielokrotności kroku');
 await tick(0,0).tap();await p.waitForTimeout(200);ok(await zrob()===1&&await at()==='0:1','jedno stuknięcie zapisuje serię');
 await by('w',1);ok((await col('w',0)).startsWith('61,25 62,5 62,5'),'krok z ciężaru spoza kroku idzie do najbliższej wielokrotności (62,5 kg)');await ctx.close()}
-// 2b. nowe ćwiczenie bez powtórzeń: po odhaczeniu następna seria zaczyna od zrobionych, a zmiana w niej dotyczy tylko jej
+// 2b. nowe ćwiczenie bez powtórzeń: pierwsza liczba wypełnia puste serie, a zmiana w kolejnej idzie dalej i nie rusza zrobionych
 {const{ctx,p,col,at,nb,tick,by,toast}=await open(seed(0));
 await p.locator('#nav [data-t=trening]').tap();await p.locator('[data-a=start]:not([data-id])').tap();await p.fill('#xn','Wyciskanie na maszynie');await p.locator('[data-a=exSave]').tap();await p.waitForTimeout(200);
 ok(await col('r',0)==='  '&&await nb('r')==='|8','nowe ćwiczenie: powtórzenia puste we wszystkich seriach, start od 8');
-await by('w',1);await tick(0,0).tap();ok((await toast()).includes('Ustaw powtórzenia palcem'),'bez powtórzeń seria się nie zapisze');await by('r',2);const a=await col('r',0);ok(a==='10  ','powtórzenia wpisują się tylko w pierwszej serii ('+a.trim()+')');
-await tick(0,0).tap();await p.waitForTimeout(300);ok(await at()==='0:1'&&await col('r',0)==='10 10 ','po odhaczeniu druga seria zaczyna od tej samej liczby, trzecia czeka pusta');
-await by('r',-1);ok(await col('r',0)==='10 9 ','w drugiej serii o jedno mniej: pierwsza i trzecia bez zmian');await ctx.close()}
+await by('w',1);await tick(0,0).tap();ok((await toast()).includes('Ustaw powtórzenia palcem'),'bez powtórzeń seria się nie zapisze');await by('r',2);const a=await col('r',0);ok(a==='10 10 10','powtórzenia z pierwszej serii wypełniają puste ('+a.trim()+')');
+await tick(0,0).tap();await p.waitForTimeout(300);ok(await at()==='0:1'&&await col('r',0)==='10 10 10','po odhaczeniu bieżąca jest druga, liczby stoją');
+await by('r',-1);ok(await col('r',0)==='10 9 9','w drugiej serii o jedno mniej: trzecia idzie za nią, zrobiona zostaje');await ctx.close()}
 // 2c. okienko z liczbami i drgnięcia; drugi raz z przełącznikiem, który w iPhonie daje drgnięcia; góra ekranu jak w iPhonie z wyspą
 for(const sw of[0,1]){const{ctx,p,T,zrob,wh,nb,grab,roll,by,I,K,col,at,tick,saved,act,go}=await open(seed(0),true,sw,':root{--st:62px;--sb:34px}'),n=sw?'przełącznik: ':'koło: ';await go();
 ok(await p.locator('.wh').count()===2&&await p.locator('.wh input').count()===sw*2,n+'chwyt tylko na dwóch liczbach bieżącej serii');

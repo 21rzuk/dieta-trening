@@ -145,12 +145,16 @@ function setG(i,g){const o={...i},k=cur;for(const x of['kcal','p','f','c'])i[x]=
 function setK(i,v){const g=grpOf(i),o=g.map(x=>({...x})),k=cur,m=v/i.kcal;for(const x of g)for(const q of['kcal','p','f','c'])x[q]=(x[q]||0)*m;put('days',k);render();return()=>{g.forEach((x,j)=>Object.assign(x,o[j]));put('days',k);render()}}
 /* „pizza 700 kcal”: makro z pizzy, którą znamy (najpierw własne i jedzone, potem lista podstawowa), przeliczone na tyle kalorii. Dania, którego nie znamy, nie zgadujemy ze zwykłego posiłku:
    dostaje stałe proporcje. Zwykły posiłek liczy się tylko dla samego „700” i „obiad 700”: „obiad u mamy” to już nie to, co zwykle. */
-function makroZ(n,v,meal=addMeal){if(!n||/^(sniad|obiad|kolac|lunch|posil|przek|breakfast|dinner|supper|snack|meal)[a-z]*$/.test(nz(n)))return srednio(meal,cur,v);
+const POSN=/^(sniad|obiad|kolac|lunch|posil|przek|breakfast|dinner|supper|snack|meal)[a-z]*$/;
+function makroZ(n,v,meal=addMeal){if(!n||POSN.test(nz(n)))return srednio(meal,cur,v);
   const w=nz(n).split(/[^a-z]+/)[0],g=x=>stem(nz(x).replace(/^(kotlet|zupa) (?=[a-z])/,'').split(/[^a-z]+/)[0]),mi=MIASTO.test(nz(n));
   if(w.length>2){const f=szukaj(n,{moje:[...Object.values(S.foods),...recents(meal)].filter(f=>f.g>0&&!f.kc&&f.kcal>20),BASE}).L[0],m=f&&nz(f.name);
     if(f&&f.kcal>20&&!/przyprawa/.test(m)&&!(mi&&BASE.includes(f)&&f.kcal*f.g<3e4)&&(g(m)===g(n)||stem(m.split(/[^a-z]+/)[0])===stem(w)||mi&&m.split(/[^a-z]+/).some(x=>stem(x)===stem(w)))){const u=q=>r1((+f[q]||0)*v/f.kcal);return{kcal:v,p:u('p'),f:u('f'),c:u('c')}}} // danie z miasta poniżej 300 kcal w porcji to dodatek: przyprawa do tacos, bułka do burgera
   return srednio(meal,cur,v,1)}
-function samoK(raw,meal=addMeal){const m=raw.match(/^(.*?)[\s,:=~]*(\d{2,4})(?:[.,]\d+)?\s*(k?cal\w*\.?)?$/i),v=m?+m[2]:0;if(!m||swapItem||parItem||v<30||v>5000||!m[3]&&(m[1]||v<100))return null; // samo „700” też, ale wtedy zwykłe wyniki zostają pod spodem
+/* Dyktowanie pisze „700 kalorii”, a czasem „osiemset kalorii” */
+const SETKI={sto:100,dwieście:200,trzysta:300,czterysta:400,pięćset:500,sześćset:600,siedemset:700,osiemset:800,dziewięćset:900,tysiąc:1000},
+  kalorie=s=>s.replace(/(^|\s)(sto|dwieście|trzysta|czterysta|pięćset|sześćset|siedemset|osiemset|dziewięćset|tysiąc)(\s+pięćdziesiąt)?(?=\s+(?:kcal|(?:kilo)?kalori))/gi,(_,a,b,c)=>a+(SETKI[b.toLowerCase()]+(c?50:0))).replace(/(\d)\s*(?:kilo)?kalori[a-zęą]+/gi,'$1 kcal');
+function samoK(raw,meal=addMeal){const m=raw.match(/^(.*?)[\s,:=~]*(\d{2,4})(?:[.,]\d+)?\s*(k?cal\w*\.?)?$/i),v=m?+m[2]:0;if(!m||swapItem||parItem||v<30||v>5000||!m[3]&&(m[1]&&!POSN.test(nz(m[1]))||v<100))return null; // samo „700” i „obiad 700” też, ale wtedy zwykłe wyniki zostają pod spodem
   const n=m[1].replace(/\s*\b(za|ok\.?|około|jakieś|z)$/i,'').trim();return{name:n?n[0].toUpperCase()+n.slice(1,80):MEALS[meal],...makroZ(n,v,meal),kc:1,tylko:!!m[3]}}
 function delI(it){const d=day(cur,1),g=grpOf(it),pos=g.map(i=>d.items.indexOf(i)),nm=g[0].name;d.items=d.items.filter(i=>!g.includes(i));put('days',cur);render();
   toast('Deleted: '+nm+(g.length>1?` (${g.length} pcs)`:''),()=>{g.forEach((i,j)=>d.items.splice(pos[j],0,i));put('days',d.id);render()})}
@@ -522,14 +526,14 @@ let kupAll=0; // „Pokaż wszystkie” w „Kupione ostatnio”
 function addedBox(){const L=adl.map(itm).filter(Boolean);return L.length?`<p class="fh">Added</p><div class="card" style="margin-bottom:16px">${L.map(i=>`<div class="row qa it"><div class="qx">${esc(i.name)}</div>${i.g>0?pas('g',gf(i.g),'g',`data-id="${esc(i.id)}"`)+`<b class="kc">${r(i.kcal)}</b>`:pas('kk',r(i.kcal),'kcal',`data-id="${esc(i.id)}"`)}</div>`).join('')}</div>`:''}
 const zdBox=()=>'',porK=raw=>samoK(raw);
 function flist(){
-  const raw=($('#q')?.value||'').trim(),kc=porK(raw),q=nz(raw),rc=recents(addMeal),own=Object.values(S.foods).map(f=>({...f,src:'mine',own:1}));
+  const raw=kalorie(($('#q')?.value||'').trim()),kc=porK(raw),q=nz(raw),rc=recents(addMeal),own=Object.values(S.foods).map(f=>({...f,src:'mine',own:1}));
   const fv=favList(rc),kup=parItem?[]:kupLista(addMeal).map(f=>({...f,fav:isFav(f.name)?1:0,szuk:q?1:0})),nk=q?0:kup.length>10&&!kupAll?8:kup.length; // kupione z paragonu: pierwsza grupa, przy szukaniu na początku
   const w=q?szukaj(raw,{moje:[...kup,...fv,...own,...rc],BASE,L:DB&&DB.L}):null,z=kc?'':zdBox(raw)||(w&&!w.L.length?zdBox(raw,1):''),typo=w&&w.typo&&!z&&!kc&&(DB||!dbP),bylo=new Set;
   cand=w?w.typo&&!typo?[]:w.L:[...kup.slice(0,nk),...fv,...rc.slice(0,12),...own].filter(f=>{const n=nz(f.name);return!bylo.has(n)&&bylo.add(n)}).slice(0,60);
   if(kc)cand=[kc,...kc.tylko?[]:cand];
   cand=cand.map(f=>{if(f.n)return{...f,g:typG(f)};const s=q&&f.rc?jednaSzt(q,f,unitsOf(f.name)):0;return s?{...f,g:s}:f}); // w bazie porcji często nie ma; „jajko” po trzech jajkach to jedno, „jajka” to trzy
   const fromDB=q&&cand.some(f=>f.n),nf=q?0:nk+cand.slice(nk).filter(f=>f.fav).length,rows=(a,b)=>cand.slice(a,b).map((f,j)=>rowFood(f,a+j)).join('');
-  if(z){$('#fl').innerHTML=`<div id="zdl">${z}</div>`+(cand.length?`<p class="fh">Or a single food</p><div class="card">${rows(0,cand.length)}</div>`:'');$('#on').innerHTML='';return} // posiłek na górze, zwykłe wyniki dalej pod nim
+  if(z){$('#fl').innerHTML=`<div id="zdl">${z}</div>`+(cand.length&&!zd.sam?`<p class="fh">Or a single food</p><div class="card">${rows(0,cand.length)}</div>`:'');$('#on').innerHTML='';return} // posiłek na górze, zwykłe wyniki dalej pod nim
   $('#fl').innerHTML=(q?'':addedBox())+(nf?(nk?`<p class="fh">Bought recently</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Show all (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Favorites</p><div class="card">${rows(nk,nf)}</div>`:'')+`${cand.length>nf?`<p class="fh">Recently eaten</p><div class="card">${rows(nf,cand.length)}</div>`:''}`
     :cand.length?(typo?`<p class="cap fhint">No exact match. Similar names:</p>`:'')+`<div class="card">${rows(0,2)}${kcRow(q,w)}${rows(2,cand.length)}</div>`:`<div class="card"><div class="empty">${q?(DB?'Not on this phone.'+(swapItem||parItem?'':` Roughly how many kcal?<div class="chips" style="justify-content:center">${kcCh([300,500,700,900])}</div>`):'<span class="spin"></span> Loading the food database'):'Start typing the name of a food. Your favorites and recently eaten foods will show up here too.'}</div></div>`);
   $('#on').innerHTML=(raw.length>1&&!kc?`<button class="btn sec2 wide" data-a="online">Search the online database</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Data from Open Food Facts and other sources. Check it against the label.</p>`:'');

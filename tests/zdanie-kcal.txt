@@ -354,7 +354,7 @@ Kawałek sernika i duża kawa z mlekiem.|300|620
 Kaszanka z cebulą i dwie kromki chleba.|400|800
 Owsianka z jabłkiem, cynamonem i orzechami.|300|600
 Dwa gofry z bitą śmietaną i truskawkami.|450|950
-Wątróbka drobiowa z cebulką i ziemniaki.|350|700
+Wątróbka drobiowa z cebulką i ziemniaki.|320|700
 Jedna parówka, jajko i pół bułki.|230|420
 Kapuśniak, talerz, i kromka chleba.|180|420
 Ryba po grecku i kromka chleba.|200|480

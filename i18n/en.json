@@ -3177,7 +3177,8 @@
   "data-a=\"cQuick\" data-n=\"{0}\"",
   ".dk [aria-pressed=true]",
   "sasiad",
-  "#zpt"
+  "#zpt",
+  "$1 kcal"
  ],
  "porcje": {
   "puszka": "can",

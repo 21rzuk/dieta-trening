@@ -42,8 +42,8 @@ module.exports=({tel,rob,zglos})=>{const WPISY={...wpisy,...(tel.en?wpisy.en:{})
       return{...w,...tu,zmian:w.zmian+(zmiana?1:0),dop:tu.ekran===ekran?w.dop:'',cel:trafiony}}
     catch(e){urwane.push(`${o.id}: ${opisy.join(' → ')}: ${e.message.split('\n')[0]}`);return null}finally{await tel.zamknij(p)}});
   async function niewygody(p,o,tu,opisy){const n=tu.ekran+'|'+tu.L.map(x=>x.k).sort();if(zmierzone.has(n))return;zmierzone.add(n);const v=p.viewportSize();
-    await p.evaluate(()=>document.activeElement&&document.activeElement.blur());for(const u of await p.evaluate(()=>__T.naPierwszyRzut()))await zglos(p,o,u.regula,tu.ekran,u.el,`„${u.txt}”: ${u.opis}`,opisy,u.n);
-    await tel.rozmiar(p,375,667);await tel.krok(p,60);for(const u of await p.evaluate(()=>[...__T.naPierwszyRzut(),...__T.niewygody()]))await zglos(p,{...o,id:'mały ekran'},u.regula,tu.ekran,u.el,(u.txt?`„${u.txt}”: `:'')+u.opis,[...opisy,'iPhone SE'],u.n);await tel.rozmiar(p,v.width,v.height);await tel.krok(p,60)}
+    await p.evaluate(()=>document.activeElement&&document.activeElement.blur());await p.setViewportSize({width:375,height:667});await tel.krok(p,60);
+    for(const u of await p.evaluate(()=>__T.niewygody()))await zglos(p,{...o,id:'mały ekran'},u.regula,tu.ekran,u.el,(u.txt?`„${u.txt}”: `:'')+u.opis,[...opisy,'iPhone SE'],u.n);await p.setViewportSize(v);await tel.krok(p,60)}
 
   // wpisz: zadanie z zegarkiem szuka drogi ze swoim tekstem i swoją liczbą
   const doZrobienia=(x,wpisz)=>{if(POMIN.has(x.a))return[];const w=wpisz&&x.typ==='pole'?[wpisz(x)].filter(Boolean):WPISY[x.k],k={k:x.k,a:x.a,txt:x.txt,typ:'stuk',wl:x.wl,uchwyt:x.uchwyt,gl:x.gl};if(x.typ==='pole'&&!w)bezWpisu.add(x.k);

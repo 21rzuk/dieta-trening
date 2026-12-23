@@ -34,7 +34,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
-  {v:'1.42.0',k:'zdanie',g:'dieta',t:'Powiedz posiłek własnymi słowami',o:'Stuknij mikrofon na klawiaturze i mów: „kurczak, tak około 200 gramów, trochę ryżu i pół awokado”.',w:'Dodaj › Szukaj',q:'kurczak, tak około 200 gramów, trochę ryżu i pół awokado'},
+  {v:'1.42.0',k:'zdanie',g:'dieta',t:'Cały dzień jednym zdaniem',o:'Stuknij mikrofon na klawiaturze i mów: „na śniadanie owsianka, na obiad schabowy z ziemniakami, na kolację dwa tosty”. Posiłki rozdzielą się same.',w:'Dodaj › Szukaj',q:'na śniadanie owsianka, na obiad schabowy z ziemniakami, na kolację dwa tosty'},
   {v:'1.38.0',k:'zamowienie',g:'dieta',t:'Zakupy ze zrzutu ekranu',o:'Zrzut zamówienia ze sklepu w telefonie czyta się jak paragon. Produkty są potem pod ręką przy dodawaniu posiłku.',w:'Dodaj › Skanuj › Paragon'},
   {v:'1.35.0',k:'miejsca',g:'dieta',t:'Jedzenie z piekarni i sieci',o:'McDonald’s, KFC, MAX, Orlen, Lubaszka, Putka, Gorąco Polecam i inne: burger, kanapka albo pizza z wagą całej sztuki.',w:'Dodaj › Szukaj',q:'Lubaszka'},
   {v:'1.32.0',k:'stol',g:'dieta',t:'Święta i imprezy bez liczenia',o:'W Wigilię odłóż telefon. Dzień później odhaczysz cały stół.',w:'Dieta › dzień po święcie, a wesele i grill: Dodaj › Szukaj',q:'wesele'},

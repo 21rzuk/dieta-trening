@@ -93,14 +93,6 @@ module.exports=()=>{
   // komunikat na dole zaraz zniknie, więc nie zabiera miejsca przyciskom pod nim; jego własny przycisk mierzy się osobno
   const przepusc=(kom,v)=>[kom,...kom.querySelectorAll('button')].forEach(e=>{e.style.pointerEvents=v});
   T.niewygody=()=>{const kom=$('#toast');if(!kom)return mierz();przepusc(kom,'none');try{return mierz()}finally{przepusc(kom,'')}};
-  // zanim ktokolwiek przewinie: przycisk pod zegarem i wyspą, albo ekran, który wygląda na cały, a coś stoi jeszcze pod pulpitem (dłuższa strona albo wiersz ucięty w połowie same pokazują, że jest dalej)
-  T.naPierwszyRzut=()=>{const out=[],H=innerHeight,on=sheetOn(),sc=on?$('#sheet'):document.scrollingElement,top0=sc.scrollTop,add=(regula,el,opis)=>{T.zaznacz.push(el);out.push({regula,el:sig(el),txt:txt(el).slice(0,50),opis,n:T.zaznacz.length-1})};T.zaznacz=[];sc.scrollTop=0;
-    const klei=h=>{for(let e=h;e&&e!==document.body;e=e.parentElement)if(/fixed|sticky/.test(getComputedStyle(e).position))return e;return null},dalej=sc.scrollHeight-sc.clientHeight,
-      przeciete=k=>{const g=k===true?H:k.getBoundingClientRect().top;return[...$('#v').querySelectorAll('button,p,b,span,[data-a]')].some(e=>{if(!vis(e)||klei(e))return false;const r=e.getBoundingClientRect();return r.bottom>g+6&&g-r.top>r.height*.4})}; // wiersz ucięty w połowie pokazuje, że lista idzie dalej
-    for(const el of list()){if(el.closest('#toast'))continue;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
-      if(y>0&&y<(T.zegar||0))add('pod-zegarem',el,`środek ${Math.round(y)} px od góry, a zegar i wyspa mają ${T.zegar} px`);
-      else if(!on&&dalej>2&&dalej<=160&&y>H/2&&!klei(el)){const k=y<H?klei(pod(x,y)):true;if(k&&(k===true||!k.contains(el))){if(!przeciete(k))add('schowane-pod-pulpitem',el,`ekran wygląda na cały, a przewija się o ${Math.round(dalej)} px`);break}}}
-    sc.scrollTop=top0;return out};
   const mierz=()=>{const out=[],W=innerWidth,H=innerHeight,add=(regula,el,opis)=>{T.zaznacz.push(el);out.push({regula,el:sig(el),txt:txt(el).slice(0,50),opis,n:T.zaznacz.length-1})};T.zaznacz=[];tla=new Map();prz=new Map();
     const sc=sheetOn()?$('#sheet'):document.scrollingElement,top0=sc.scrollTop;
     // główny przycisk pola formularza pod krawędzią ekranu

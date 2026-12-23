@@ -22,7 +22,7 @@ module.exports=function osoby(now){
   return[
     {id:'nowa',opis:'Nowa osoba, pierwszy raz w aplikacji',ekran:[390,844],tryb:'light',nowa:1,stan:null},
     {id:'trening',opis:'Tylko trenuje, mały iPhone SE, tryb ciemny',ekran:[375,667],iphone:304,tryb:'dark',stan:{settings:{promo:0},routines:plany(),workouts:treningi(8)}},
-    {id:'dieta',opis:'Tylko liczy kalorie, 30 dni wpisów, promocje włączone, pisze na klawiaturze iPhone’a',ekran:[402,874],iphone:336,tryb:'light',stan:{settings:{...cel,promo:1},days:jedzenie(30),favs:{}}},
+    {id:'dieta',opis:'Tylko liczy kalorie, 30 dni wpisów, promocje włączone, pisze na klawiaturze iPhone’a',ekran:[390,844],iphone:336,tryb:'light',stan:{settings:{...cel,promo:1},days:jedzenie(30),favs:{}}},
     {id:'wszystko',opis:'Dieta i trening od pół roku, duży iPhone, cel ze wzoru, tryb ciemny',ekran:[430,932],iphone:346,tryb:'dark',
       stan:{settings:{...cel,promo:1,band:[2350,2650],pr:[140,180],prof:{goal:'red',sex:'M',by:1995,h:180,act:'troche',tr:4,at:D(-40)}},days:jedzenie(60,['dlugi','twarog']),routines:plany(),workouts:{...treningi(24),...basen(6)}}},
     {id:'balagan',opis:'Bałagan w danych: stary zapis, puste pola, trening niezakończony wczoraj, mały ekran, klawiatura iPhone’a i brak zgody na aparat',ekran:[375,667],iphone:304,tryb:'light',aparat:false,

@@ -63,17 +63,23 @@ const DUZY=/^(duz|wielk|wieksz|spor|ogromn|czubat|kopiast)[aeyi]/,MALY=/^(mal|ma
 const zgoda=(p,r)=>(/a$/.test(p)?/a$/:/e$/.test(p)?/[oeiy]$/:/[bcdfghjklmnprstwz]$/).test(r); // przymiotnik pasuje rodzajem do rzeczownika: „duża cola”, „duże frytki”, „duży banan”
 
 /* Tekst -> kawałki: {t:'w'} słowo, {t:'A'} ilość, {t:'p'} przyimek, {t:'i'} spójnik, {t:'f'} wypełniacz, {t:'|'} przecinek. */
-function kawalki(tekst){
+function kawalki(tekst,J){
   const src=String(tekst??'').slice(0,600).replace(/(^|\s)(?:o\s+\d{1,2}(?:[:.]\d\d)?|\d{1,2}:\d\d)(?=[\s,;]|$)/gi,m=>' '.repeat(m.length)),R=[],re=/\d+(?:[.,]\d+)?\s*%|\d+\/\d+|\d+(?:[.,]\d+)?|[½¼¾]|\p{L}+|[,;.\n+&:]/gu;let m;
   while(m=re.exec(src))R.push({o:m[0].toLowerCase(),r:nz(m[0]),a:m.index,b:re.lastIndex});
   const ogonki=/[ąćęłńóśźż]/i.test(src),num=r=>/^\d+\/\d+$/.test(r)?r.split('/').reduce((x,y)=>x/y):/^\d/.test(r)&&!/%$/.test(r)?+r.replace(',','.'):{'½':.5,'¼':.25,'¾':.75}[r];
   const masa=r=>{const x=MASA.find(x=>x[0].test(r));return x&&x[1]},jedn=r=>{const x=JEDN.find(x=>x[1].test(r));return x&&x[0]};
   /* liczba od słowa k: cyfry, słowa składane („sto osiemdziesiąt”), „trzy czwarte”. Oddaje [ile, następne słowo, czy to tylko „kilka”]. */
-  const liczba=k=>{const x=R[k];if(!x)return null;let n=num(x.o)??num(x.r);if(n!==undefined)return[n,k+1,0];if((n=LICZ[x.r])===undefined)return null;k++;
+  const liczba=k=>{const x=R[k];if(!x)return null;let n=num(x.o)??num(x.r);if(n!==undefined)return[n,k+1,0];if((n=LICZ[x.r])===undefined||x.o==='piec'&&x.b===src.length)return null; // „zapiekanka z piec…”: dopiero się pisze
+    k++;
     while(n>=20&&LICZ[R[k]?.r]>=1&&(n%100===0?LICZ[R[k].r]<100:n%10===0&&LICZ[R[k].r]<10))n+=LICZ[R[k++].r];
     const u=n<=3&&/^(trzeci|czwart)(a|e|ie|ych|ich)$/.exec(R[k]?.r||'');return[u?n/(u[1]==='trzeci'?3:4):n,u?k+1:k,PRZYBL.test(x.r)]};
   const samaIlosc=k=>{for(let q;q=liczba(k);)k=q[1];if(R[k]&&(masa(R[k].r)||jedn(R[k].r)))k++;return!R[k]||/^([,;.\n+&:]|i|oraz)$/.test(R[k].r)||WYP.test(R[k].r)}; // liczba, za którą nie ma nazwy
-  const T=[];let wlk=0,kaz=0;const wczesniej=(re,j)=>{let k=T.length-1;while(T[k]?.kl)k--;if(T[k]?.t==='|'&&samaIlosc(j))k--;for(let n=0;n<4&&(T[k]?.t==='w'||T[k]?.kl);n++,k--)if(T[k].t==='w'&&re.test(T[k].s))return true;return false}; // „piwo bezalkoholowe 0,5”, „piwo, takie 0,5”
+  // „łosoś wędzony na zimno”, „frytki z piekarnika”, „deser z tapioki”: gdy stoi cała nazwa z listy, żadne jej słowo nie jest mową dookoła
+  if(J)for(let i=0;i<R.length;i++)for(const N of J.cale.get(stem(R[i].r))||[])if(N.every((s,k)=>R[i+k]&&(R[i+k].r===s||stem(R[i+k].r)===s)))for(let k=0;k<N.length;k++)R[i+k].cale=1;
+  const T=[];let wlk=0,kaz=0;const slowo=x=>{const prev=T[T.length-1];T.push({...x,t:'w',s:stem(x.r),opc:OPC.test(x.r),bez:prev?.t==='p'&&prev.r==='bez',wlk,
+    // „z masłem” dokłada produkt (narzędnik), „z kurczaka” mówi, z czego jest poprzedni; bez ogonków „z szynka” rozstrzyga potem lista nazw
+    nar:/(ą|em|ami|mi|ym|im)$/.test(x.o)?1:!ogonki&&/a$/.test(x.o)?.7:0});wlk=0};
+  const wczesniej=(re,j)=>{let k=T.length-1;while(T[k]?.kl)k--;if(T[k]?.t==='|'&&samaIlosc(j))k--;for(let n=0;n<4&&(T[k]?.t==='w'||T[k]?.kl);n++,k--)if(T[k].t==='w'&&re.test(T[k].s))return true;return false}; // „piwo bezalkoholowe 0,5”, „piwo, takie 0,5”
   for(let i=0;i<R.length;){
     const x=R[i],r=x.r,prev=T[T.length-1];
     if(/^[,;.\n+&:]$/.test(r)){T.push({...x,t:'|'});i++;continue}
@@ -108,6 +114,7 @@ function kawalki(tekst){
     if(r==='po'&&masa(R[liczba(i+1)?.[1]]?.r||'')){kaz=1;i++;continue} // „2 kotlety po 100 g”
     if(r==='po'&&/[sc]ku$/.test(R[i+1]?.r)){T.push({...x,t:'p'});i++;continue} // „fasolka po bretońsku”: to nazwa, a nie „po” jako wypełniacz
     if(/^cal[aey]$/.test(r)&&/^pizz/.test(R[i+1]?.r)){T.push({t:'A',n:1,m:0,u:'',ap:0,wlk:0,a:x.a,b:x.b});i++;continue}
+    if(x.cale){if(r==='i')T.push({...x,t:'i'});else if(PRZYIM.test(r)||/^(po|do|o)$/.test(r))T.push({...x,t:'p'});else slowo(x);i++;continue}
     const got=R[i+1]&&prev&&!/^(klusk|pampuch|bul[ek]|owsiank|kaszk|tunczyk)/.test(prev.s||'')&&GOTOW.find(g=>g[0].test(r+' '+R[i+1].r));
     if(got){T.push({...x,b:R[i+1].b,t:'w',r:got[1],s:got[1],nar:0,got:1});i+=2;continue}
     if(R[i+1]&&/^(we?|na|u|do|po|przed|przy|ze?|od)$/.test(r)&&(GDZIE.test(R[i+1].r)||r==='na'&&prev?.t!=='w'&&/^(pateln|grill|talerz$)/.test(R[i+1].r))){T.push({...x,b:R[i+1].b,t:'f',op:!/^(do|ze?|od)$/.test(r),kl:R[i+1].r==='oko'});i+=2;continue}
@@ -117,9 +124,7 @@ function kawalki(tekst){
     if(r==='i'){T.push({...x,t:'i'});i++;continue}
     if(prev?.s==='cola'&&(r==='bez'&&/^cuk(ru|ier)$/.test(R[i+1]?.r)||r==='light')){T.push({...x,b:R[r==='bez'?i+1:i].b,t:'w',r:'zero',s:stem('zero'),nar:0});i+=r==='bez'?2:1;continue} // „cola bez cukru”
     if(PRZYIM.test(r)){T.push({...x,t:'p'});i++;continue}
-    T.push({...x,t:'w',s:stem(r),opc:OPC.test(r),bez:prev?.t==='p'&&prev.r==='bez',wlk,
-      // „z masłem” dokłada produkt (narzędnik), „z kurczaka” mówi, z czego jest poprzedni; bez ogonków „z szynka” rozstrzyga potem lista nazw
-      nar:/(ą|em|ami|mi|ym|im)$/.test(x.o)?1:!ogonki&&/a$/.test(x.o)?.7:0});wlk=0;i++}
+    slowo(x);i++}
   for(const x of T)if(x.t==='w'&&!x.s)x.s=x.r;
   for(let i=T.length-2;i>0;i--)if(T[i].opc&&T[i-1].t==='|'&&T[i+1].t==='|')T.splice(i,2); // „serek wiejski, cały, 200 g”
   // „jajecznica z trzech jajek”: jajka mówią, ile jest jajecznicy, nie są osobnym produktem
@@ -154,18 +159,19 @@ const slowa=s=>s.replace(/(\d),(\d)/g,'$1.$2').match(/\d+(?:\.\d+)?%|[a-z]+/g)||
 export function kandydaci(lista,miary){const m=new Map,o=[];for(const f of lista){const n=nz(f.name),x=m.get(n);if(x)x.dg=f.g;else if(f.g>0){const k={...f,units:miary(f.name)};m.set(n,k);o.push(k)}}indeks(o);return o}
 export function indeks(kandydaci){
   if(kandydaci&&kandydaci.post)return kandydaci;
-  const post=new Map,rody=new Map,naz=new Map,glowy=new Set,L=kandydaci.length;
+  const post=new Map,rody=new Map,naz=new Map,glowy=new Set,cale=new Map,bezy=new Map,L=kandydaci.length;
   kandydaci.forEach((f,i)=>{const n=nz(f.name),gl=n.replace(/\([^)]*\)/g,' '),c={f,n,i,P:0,spoj:/ i /.test(n),kg:0,kol:.05*i/L+(f.rc?-.2:f.fav?-.1:0),dom:null,stan:STAN.test(gl)};
-    if(!naz.has(n))naz.set(n,c);let k=0,po=0;
+    if(!naz.has(n))naz.set(n,c);const mb=/^(.+) bez ([a-z]+)$/.exec(n);if(mb)bezy.set(mb[1],stem(mb[2]));let k=0,po=0;
+    const N=slowa(gl);if(N.length>1&&N.length<9&&N.some(r=>/^(we?|na|u|do|po|przed|przy|ze?|od)$/.test(r)||WYP.test(r)||JADL.test(r))){const w=N.map(r=>r.length<3?r:stem(r)),x=cale.get(w[0]);x?x.push(w):cale.set(w[0],[w])}
     let bez=0;const add=(r,kara,rdzen)=>{const s=stem(r),x={c,k:k++,r,kara,rdzen,bez};c.P+=kara;post.has(s)?post.get(s).push(x):post.set(s,[x])};
     for(const r of slowa(gl)){if(r==='i'||r==='po'||r==='o')continue;if(PRZYIM.test(r)||r==='do'){po=1;bez=r==='bez';continue}
       const s=stem(r),pierwsze=!k;if(pierwsze){glowy.add(r);c.kg=GLOWA.test(s)?.12:.4}
-      add(r,LEKKIE.test(s)||r.length<2?.03:ZMIENIA.test(s)&&!(f.rc&&SMAK.test(s))?.4:pierwsze?c.kg:po?f.rc?.08:.16:.12,!po||LEKKIE.test(s)?1:0)}
+      add(r,LEKKIE.test(s)||r.length<2?.03:ZMIENIA.test(s)&&!(f.rc&&SMAK.test(s))?.4:pierwsze?c.kg:po?f.rc?.08:.16:.12,!po||LEKKIE.test(s)?1:0);bez=false}
     for(const p of n.match(/\([^)]*\)/g)||[])for(const r of slowa(p))if(!PRZYIM.test(r)&&r.length>2)add(r,.01,0);
     for(const[re,ss,k=0,kara=c.kg]of INACZEJ)if(re.test(gl))for(const s of ss)(post.get(s)||post.set(s,[]).get(s)).push({c,k,r:s,kara,rdzen:1});
     for(const[s,re]of DOM)if(re.test(gl))(c.dom||(c.dom=[])).push(s);
     if(c.stan&&!f.rc){const rod=rodzaj(n);rody.has(rod)?rody.get(rod).push(c):rody.set(rod,[c])}});
-  return{post,rody,naz,glowy,voc:[...post.keys()].filter(s=>s.length>=4)}}
+  return{post,rody,naz,glowy,cale,bezy,voc:[...post.keys()].filter(s=>s.length>=4)}}
 const ZUPA=/^(zup|rosol|barszcz|zurek|krem z|kapusniak|grochowk|krupnik|flaki|chlodnik|bulion)/;
 const pamiec=new WeakMap;
 const ix=k=>k.post?k:pamiec.get(k)||(pamiec.set(k,indeks(k)),pamiec.get(k));
@@ -199,7 +205,7 @@ function odcinki(T,s,J){
   return out}
 
 export function zdanie(tekst,kandydaci){
-  const J=ix(kandydaci),T=kawalki(tekst),N=T.length,memo=new Map,od=[];
+  const J=ix(kandydaci),T=kawalki(tekst,J),N=T.length,memo=new Map,od=[];
   for(const t of T)if(t.nar===.7&&!J.glowy.has(t.r))t.nar=0; // „z szynka” to mianownik bez ogonka, „z kurczaka” na pewno dopełniacz
   const nom=t=>t&&t.t==='w'&&J.glowy.has(t.r),dop=t=>t&&t.t==='w'&&!nom(t)&&!!trafienia(t,J);
   const szt=a=>!a.m&&(!a.u&&a.n<=15||a.u==='trochę');
@@ -231,7 +237,7 @@ export function zdanie(tekst,kandydaci){
           if(m===1&&!szt(T[a])){v-=(d===2?T[a].u?.1:.3:0)+(nom(t)?T[a].u||T[a].m?.45:.15:0);nd=1}
           daj(f(o.j,m===1?4:2,nd),v,{prod:o,i,a:m===1?a:-1})}}}
     memo.set(key,best);return best}
-  const jedno=x=>odcinki(kawalki(x),0,J)[0]||null,out=[],W=[];let ost=null;
+  const jedno=x=>odcinki(kawalki(x,J),0,J)[0]||null,out=[],W=[];let ost=null;
   for(let x=f(0,0,0);x;x=x.dalej)if(x.co){const c=x.co;
     if(c.prod)W.push(ost={o:c.prod,A:c.a>=0?T[c.a]:null,i:c.i,a:c.a>=0?T[c.a].a:T[c.i].a,b:T[c.prod.j-1].b});
     else if(c.po!==undefined){const A=T[c.po];ost.A=A.kaz&&ost.A&&!ost.A.m?{...A,n:A.n*ost.A.n}:A;ost.po=1;ost.b=T[c.po].b}
@@ -275,6 +281,7 @@ export function zdanie(tekst,kandydaci){
   // „pomidorowa z makaronem”: w talerzu zupy pływa garść makaronu, a nie cała porcja; „4 kromki z pasztetem”: dodatku jest dwa razy tyle, co na dwie
   // „2 kromki, każda z plasterkiem sera”: plasterki są dwa; „jajecznica z 4 jajek na łyżce masła”: masło jest już w „jajecznicy na maśle”
   for(let i=1,kz=0;i<W.length;i++){const y=W[i-1],w=W[i];if(w.brak||y.brak){kz=0;continue}const M=T.slice(y.o.j,w.i);
+    if(M.length===1&&M[0].t==='p'&&!w.A&&w.o.ile<2&&J.bezy.get(y.o.c.n)===T[w.i].s){W.splice(i--,1);continue} // jest „leczo bez kiełbasy”, więc zwykłe leczo ma ją w sobie
     if(/ na masle/.test(y.o.c.n)&&/^maslo( |$)/.test(w.o.c.n)&&M.some(t=>t.r==='na')){W.splice(i--,1);continue}
     if(!w.A&&/^(kawa|herbata|espresso)/.test(y.o.c.n)&&/^(mleko|napoj (owsian|migdal|sojow|ryzow|kokos))/.test(w.o.c.n)&&M.length===1&&M[0].t==='p')w.dok=1; // „kawa z mlekiem owsianym”: mleka jest trochę, a nie szklanka
     kz=M.some(t=>/^kazd/.test(t.r))&&y.A&&!y.A.m?y.A.n:zlacze(y,w)?kz:0;if(kz>1&&kz<=10)if(w.A)w.A={...w.A,n:w.A.n*kz};else w.razy=kz}
@@ -377,5 +384,5 @@ export function posilek(tekst,wynik){
   const T=kawalki(tekst),P=wynik.filter(x=>!x.brak).length,B=wynik.length-P,i=T.some(t=>t.t==='i'||t.t==='|'),tak=x=>x?P>1&&i?2:1:0;if(!P)return 0;
   if(T.some(t=>t.je)&&P>=B)return tak(true);
   if(T.some(t=>t.t==='A'||t.ile))return tak(P>B||P>1);
-  if(P===1&&!B&&T.some(t=>t.op))return 1;
+  if(P===1&&!B&&T.some(t=>t.op&&t.b<String(tekst).length))return 1; // samo na końcu może być początkiem „deserowa”
   return tak(P>2&&P>B||P>1&&P>B&&T.some(t=>t.t==='|')||P>1&&!B&&(i||T.some(t=>t.t==='f'))||P===2&&!B&&zDod(T,wynik))} // z przecinkiem wystarczą dwa znane produkty na jeden nieznany

@@ -3,8 +3,8 @@
    moje: kupione, ulubione, własne i ostatnio jedzone, już w swojej kolejności. BASE: lista podstawowa. L: duża baza (n = nazwa bez ogonków z polskimi słowami).
    Słowo pasuje dosłownie (kawałek nazwy) albo odmienione: „mleka”, „kanapkę z szynką”. Najpierw to, czym produkt JEST (słowo na początku nazwy),
    potem to, co ma w środku: „ser” to ser żółty, nie serek i nie bułka z serem. */
-import {nz} from './util.js?v=1.44.0';
-import {typoAlts,vocab} from './foods.js?v=1.44.0';
+import {nz} from './util.js?v=1.44.1';
+import {typoAlts,vocab} from './foods.js?v=1.44.1';
 const zdrob=()=>[],stem=w=>w.length<4?w:w.replace(/(ies|y)$/,'').replace(/(o|s|x|ch|sh)es$/,'$1').replace(/([^s])s$/,'$1');
 
 const MALE=/^(with|and|of|in|a|the)$/,klucz=q=>q.split(/\s+/).filter(w=>w&&!MALE.test(w)).map(stem).join(' ');

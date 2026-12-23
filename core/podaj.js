@@ -3,7 +3,7 @@
    w wysłanym linku #p= (base64url, bo komunikatory gubią znaki $ + . na końcu). Po znaku = stoi numer formatu, potem dane, na końcu zawsze Z albo z (ucięty link da się poznać).
    Rzeczy: {t:'plan',dni:[{name,d?,ex:[{name,sets,reps}]}]}, {t:'jedz',m,it:[{name,g,kcal,p,f,c}]} (kcal i makro na całą porcję). Kto podaje, w kodzie nie stoi.
    Wszystko, co przychodzi, jest obce: rozbierz() przepisuje tylko znane pola, przycina teksty i nie puszcza liczb spoza granic. */
-import {CW} from './cwiczenia.js?v=1.44.0';
+import {CW} from './cwiczenia.js?v=1.44.1';
 const ADR='https://21rzuk.github.io/dieta-trening/',FMT=1,MAX=60000,A41='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$+-./';
 const NOWSZA='Ten kod jest z nowszej wersji. Zaktualizuj Szlif i spróbuj jeszcze raz.';
 export class Zly extends Error{} // message: co pokazać

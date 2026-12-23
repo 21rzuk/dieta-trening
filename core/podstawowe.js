@@ -1207,7 +1207,7 @@ Borówki|szklanka:156
 Maliny|szklanka:130
 Arbuz|cząstka:286;szklanka:163
 Kiwi|szt.:69;szklanka:190
-Awokado|szklanka:158
+Awokado|szt.:140;szklanka:158
 Daktyle suszone|szt.:7.1;szklanka:155
 Pomidor|szt.:123;mała szt.:91;duża szt.:182;plaster:20
 Ogórek|szklanka:110

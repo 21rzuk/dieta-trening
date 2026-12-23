@@ -1,0 +1,25 @@
+// Danie i jego składniki liczą się raz (core/sklad.js, tests/sklad.txt). node tests/sklad.js [light|dark], serwer na 8123.
+let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'),fs=require('fs'),path=require('path');
+const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/',scheme=process.argv[2]||'light';let fails=0;const ok=(c,t)=>{console.log((c?'ok   ':'FAIL ')+t);if(!c)fails++};
+(async()=>{globalThis.localStorage={getItem(){return null},setItem(){}};
+const V=(fs.readFileSync(path.join(__dirname,'../ui/app.js'),'utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+'?v='+V),{zdanie,kandydaci}=await I('zdanie.js'),{potoczne}=await I('kuchnia.js'),{BASE,unitsOf}=await I('foods.js'),{nz}=await I('util.js'),{czastki,naPotem}=await I('czastka.js'),{mowa,powtorki}=await I('mowa.js'),{sklad}=await I('sklad.js'),K=kandydaci(BASE,unitsOf);
+// tą samą drogą co zdP w ui/app.js
+const droga=(q,s=sklad)=>{const c=czastki(mowa(naPotem(potoczne(q))));return c.zmien(powtorki(s(zdanie(c.txt,K),c.txt),c.txt))},pokaz=L=>L.map(x=>x.brak?'nie zna: '+x.txt:x.name+' '+Math.round(x.g)).join(', ');
+for(const l of fs.readFileSync(path.join(__dirname,'sklad.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;const[q,o]=l.split('|'),L=droga(q),O=o.split(';');
+  ok(!L.some(x=>x.brak)&&L.length===O.length&&O.every(x=>{const[a,g]=x.split('='),y=L.find(z=>nz(z.name).startsWith(a));return y&&Math.abs(y.g-g)<=.06*g+1}),`„${q}”: ${pokaz(L)}`)}
+// zwykłe zdania z innych list: zmienia się tylko to, co naprawdę było policzone dwa razy
+{const DWA=/sałatka (z tuńczykiem|caprese|grecka)|leczo|rosół|omlet z jajka|gulasz|burger|ramen|pho |bowl|barszcz|owsiank|twarożek|gofr|flaki|zupa|kanapk|placki|pasta/i,zle=[];let n=0,z=0;for(const p of ['zdanie-kcal.txt','zdanie-poprawki.txt','ilosci.txt','miasto.txt','na-oko.txt','kuchnia.txt','niedojedzone.txt'])for(const l of fs.readFileSync(path.join(__dirname,p),'utf8').split('\n')){const q=l.split('|')[0].trim();if(!q||q[0]==='#')continue;n++;const a=pokaz(droga(q,x=>x)),b=pokaz(droga(q));if(a!==b){z++;if(!DWA.test(q))zle.push(`${q}: ${a} → ${b}`)}}ok(!zle.length&&z<=.02*n,`${n} innych zdań, zmienionych ${z}${zle.length?': '+zle.slice(0,6).join('; '):''}`)}
+// danie nieznane bazie wewnętrznej zostaje, gdy obok stoją dodatki: „couscous z papryka” znajdzie potem duża baza
+for(const q of['couscous z papryka i cieciorka','zestaw mcroyal z frytkami i colą'])ok(droga(q).some(x=>x.brak),`„${q}”: ${pokaz(droga(q))}`);
+// w aplikacji, razem z podziałem na posiłki
+const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[],ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:scheme,serviceWorkers:'block'});
+await ctx.addInitScript(()=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',JSON.stringify({settings:{kcal:2400,p:150,f:80,c:260,promo:0},days:{},foods:{},favs:{},routines:{},workouts:{}}))});await ctx.route(x=>/openfoodfacts|anthropic/.test(x.hostname),r=>r.abort());
+const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(500);
+const wait=(n=200)=>p.waitForTimeout(n),it=async()=>Object.values(await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).days)).flatMap(d=>d.items||[]).map(i=>i.meal+' '+i.name+' '+i.g).join(', '),W=async()=>(await p.locator('#zdl .row').allInnerTexts()).map(x=>x.replace(/\s+/g,' ')).join(' | ');
+const pisz=async t=>{await p.locator('#q').fill(t);await wait(400)};
+await posilek(p,1);await p.locator('[data-a=add][data-m="1"]').tap();await p.locator('#q').tap();
+for(const[t,jest,nie]of[['sałata, pomidor, feta, taka sałatka grecka',/^Sałatka grecka[^|]*350 g[^|]*$/,/Feta|Sałata |Pomidor /],['śniadanie: koktajl (jabłko, banan, mleko sojowe), obiad: pulpety z kurczaka i kaszy kuskus',/Jabłko.*Banan.*Napój sojowy.*Pulpety/,/Koktajl|kuskus|Pierś/i],['na kolację dwie kanapki z chleba razowego z serem',/Chleb pszenno-razowy[^|]*70 g/,/Chleb pszenny/],['obiad: pizza z szynką i pieczarkami',/Pizza/,/\| Szynka|\| Pieczarki/],['kurczak z ryżem i surówką',/kurczaka.*Ryż.*Surówka/,/nie znam/]]){await pisz(t);const w=await W();ok(jest.test(w)&&!nie.test(w),`„${t}” → ${w}`)}
+await pisz('na śniadanie omlet z dwóch białek i jednego jajka, na obiad rosół z kurczaka z makaronem');ok(/Omlet[^|]*116 g[^|]*\| Rosół z makaronem[^|]*$/.test(await W()),'każdy posiłek osobno: '+await W());if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/sklad-'+scheme+'.png'});
+await p.locator('[data-a=zdAdd]').tap();await wait(300);ok(await it()==='0 Omlet 116, 1 Rosół z makaronem 400','w dzienniku: '+await it());
+ok(!errs.length,'bez błędów'+(errs.length?': '+errs[0]:''));await b.close();console.log(fails?fails+' błędów':'Wszystko dobrze');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

@@ -6,7 +6,7 @@
 import {S} from '../core/state.js?v=1.44.0';
 import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.44.0';
 import {BWX,best,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.44.0';
-import {czyTrening,oCzym,trZ} from '../core/trening-zdanie.js?v=1.44.0';
+import {czyTrening,jestTr,oCzym,trZ} from '../core/trening-zdanie.js?v=1.44.0';
 import {notatki} from '../core/kuchnia.js?v=1.44.0';
 export {czyTrening};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),duza=s=>s?s[0].toUpperCase()+s.slice(1):s,LIM={w:999,r:600};
@@ -14,11 +14,31 @@ let fix={}; // poprawki z listy {klucz: {name, kg, r}}
 export const czysc=()=>{fix={}};
 export const popraw=(k,o)=>{fix[k]={...fix[k],...o}};
 
+/* ---------- jedno zdanie o jedzeniu i o treningu ----------
+   „Na obiad schabowy, na treningu ława 5x5 100, potem shake”. Kawałki między przecinkami, „i” i „potem” rozdziela oCzym, a niejasny („ostatnia nie weszła”) idzie za poprzednim.
+   „Wczoraj” obowiązuje dalej po obu stronach. Zwraca {jedz, tr}: dwa zdania, każde na swoją zakładkę, albo null, gdy to nie jest zdanie o jednym i drugim. */
+const TNIJ=/[,;](?!\d)|\.(?=\s|$)|\s+(?=(?:[ai]\s+)?(?:potem|później|następnie|po\s+treningu|przed\s+treningiem|na\s+treningu|na\s+siłowni|trening|siłownia|rano|wieczorem|(?:na\s+)?(?:drugie\s+)?(?:śniadanie|obiad|kolacj[aęe]|przekąsk[aęi]|lunch|deser)|(?:zjad|zrobi|robi|wypi|wpad|wróci|pojecha)ł[ae]m|posz(?:edł|ł[ae])[ae]?m|dziś|dzisiaj|(?:przed)?wczoraj|biceps|triceps|barki|plank|dipy)(?!\p{L})|(?:wycisk|przysiad|martw|wios[lł]|podciąg|pompk|rozpię|wznos|unosz|wykrok|suwnic|ugina|prostow|ściąga|brzuszk|ław(?:a|ę|k|c))\p{L}*)|\s+(?:i|oraz|plus|a)\s+/giu,
+  DZ=/(^|[^\p{L}])((?:przed)?wczoraj|dziś|dzisiaj|we?\s+(?:poniedziałek|wtorek|środę|czwartek|piątek|sobotę|niedzielę)|(?:\d+|dwa|trzy|cztery|pięć|sześć)\s+dni\s+temu)(?!\p{L})/giu,
+  LICZBA=/(?:\d|kg|kilo)\s+(?=\p{L}{3})/giu,DALEJ=/^(na|po|razy|kost|sam|gryf|hant|sztang|talerz|płyt|krąż|maszyn|gum|kg|kilo|seri|powt|każd|ostatni|pierwsz|drug|trzeci|sek|min|reszt|jeszcze|bez|lekko|ciężko|do|od|przy|dla|nie|bardzo|bułka\s+z\s+masłem)/iu, // „ława 90 4x8 ryż 100 gram”: po liczbie zaczyna się jedzenie
+  PORA=/(^|[^\p{L}])(śniadani|obiad|kolacj|przekąsk|lunch|podwieczor|(po|przed)\s+trening)/iu;
+export function mieszane(t,jedz){if(!jestTr(t))return null;
+  const K=[];let a=0;for(const m of[...t.matchAll(TNIJ),{index:t.length,0:''}]){const x=t.slice(a,m.index);if(m[0]&&/^\s*((a|i|na|no|drugie|potem|później|rano|wieczorem|dziś|dzisiaj|(przed)?wczoraj|po\s+południu|o\s+\d+|we?\s+\p{L}+)(\s+|$))+$/iu.test(x)||/^\s+$/.test(m[0])&&/(^|\s)(na|do|ze?|we?|od|po|przy|dla|za|przed)$/iu.test(x))continue;if(/[\p{L}\d]/u.test(x)){const c=/^\s*(po|przed)\s+(trening|siłow|siłk|siłc)\p{L}*\s*$/iu.test(x)?'J':oCzym(x.trim(),jedz),k={a,b:m.index,c,bez:/^\s+$/.test(m[0])};K.push(k);
+    if(c==='T')for(const g of x.matchAll(LICZBA)){const q=g.index+g[0].length,w=x.slice(q);if(!DALEJ.test(w)&&oCzym(w,jedz)==='J'){k.b=a+q;k.bez=true;K.push({a:a+q,b:m.index,c:'J',bez:false});break}}}a=m.index+m[0].length}
+  const pom=x=>trZ(x,{plan:[]}).pom.length;let c='';
+  K.forEach((k,i)=>{if(k.c)return;let j=i;while(j&&K[j-1].c==='T')j--;if(!k.bez||j<i&&pom(t.slice(K[j].a,k.b))<=pom(t.slice(K[j].a,K[i-1].b)))k.c=K[i-1]?.c||''}); // „poszedłem na” przed „trening” i „a w domu” przed „zjadłem” idą za następnym, chyba że trening to rozumie
+  for(let i=K.length-2;i>=0;i--)K[i].c=K[i].c||K[i+1].c;
+  const O={T:[],J:[]},dz={},dni=new Set;let d='';
+  for(let i=0;i<K.length;){let j=i;while(K[j+1]&&K[j+1].c===K[i].c)j++;c=K[i].c;let x=t.slice(K[i].a,K[j].b).trim().replace(/^((a|i|potem|później|następnie)\s+)+|(\s+(a|i|potem|później|następnie|zrobił[ae]m))+$/giu,'');if(!c)return null;if(c==='T')x=x.replace(/^na\s+(treningu|siłowni)[\s:]+(?=\S)/iu,'');const dd=[...x.matchAll(DZ)].map(m=>m[2].toLowerCase());
+    if(c==='J'&&O.J.length&&!PORA.test(x)&&O.J.some(y=>PORA.test(y)))x='po treningu '+x; // shake po siłowni to nie dalszy ciąg obiadu
+    if(d&&dz[c]!==d&&!x.split(/[,;]/)[0].match(DZ))x=d+' '+x;if(dd.length)d=dd[dd.length-1];dz[c]=d;if(c==='T')for(const x of dd.length?dd:[d])dni.add(x);O[c].push(x);i=j+1}
+  const tr=O.T.join(', ');return O.J.length&&dni.size===1&&jestTr(tr)?{jedz:O.J.join(', '),tr}:null}
+
 /* ---------- powiedziane do skrótu na iPhonie, przy zamkniętym Szlifie ----------
    Ten sam skrót służy kuchni i siłowni, więc w jednym schowku leży obiad i trening. jedz(txt): ile w notatce jest jedzenia (patrz oCzym).
    Krótka notatka tuż po treningowej („ostatnia nie weszła”, „nie, 85 kilo”) należy do niej, nawet gdy sama nie brzmi jak trening. Tuż przed treningową („100 kilo”, a potem „ława 5x5”) tylko wtedy, gdy trening ją rozumie.
    Zwraca {jedz: notatki o jedzeniu, tr: [{t: zdanie na jeden dzień, ts: ostatnia notatka, która w nim jest}]}; wpisane już wcześniej (S.settings.kuch i kuchT, każde osobno) nie wracają. */
 export function zNotatek(raw,jedz){let o=null;const T=new Set,D=today(),tr=[],od=S.settings.kuchT||'';
+  raw=notatki(raw,'',D,()=>true).map(s=>{const m=mieszane(s.txt,jedz);return m?`${s.ts} ${m.jedz}\n${s.ts} ${m.tr}`:`${s.ts} ${s.txt}`}).join('\n'); // jedna notatka o jednym i drugim to dwie z tej samej minuty
   const W=[];notatki(raw,'',D,(t,s)=>{const c=oCzym(t,jedz),j=c==='T'||!c&&!!o&&o.k===s.k&&s.min-o.min<45;if(j){o=s;T.add(s.ts+t)}W.push({s,t,c,j});return j});
   for(let i=W.length-2,n=null;i>=0;i--){const x=W[i],y=W[i+1];if(y.j)n=y;if(!x.j&&!x.c&&n&&n.s.k===x.s.k&&n.s.min-x.s.min<45&&trZ(x.t+', '+n.t,{plan:[]}).pom.length<=trZ(n.t,{plan:[]}).pom.length){x.j=true;n=x;T.add(x.s.ts+x.t)}}
   const cz=(t,s)=>T.has(s.ts+t),ost=k=>{const t=W.filter(x=>x.j&&x.s.k===k&&x.s.ts<=od).map(x=>x.t).join(', '),e=t&&trZ(t,{plan:[]}).ex.pop(),w=e&&e.sets&&e.sets.length&&e.sets[e.sets.length-1].w;return e?e.raw+(w?' '+String(w).replace('.',','):'')+', ':''}; // ostatnie ćwiczenie z notatek zapisanych wcześniej
@@ -78,6 +98,6 @@ export const dzienN=d=>d?d===-1?'Wczoraj':DN[pd(shift(today(),d)).getDay()]+', '
 /* Nad przyciskiem, zawsze na widoku: czego Szlif nie zrozumiał, a przy dłuższej liście także to, co się nie zapisze i co trzeba sprawdzić, bo te wiersze mogą być przewinięte. */
 const uwagi=o=>{const L=o.L.length>2?o.L:[],k=x=>x.length>60?x.slice(0,60)+'…':x,nie=L.filter(x=>!x.ten&&!x.sets.some(s=>komplet(x.name,s))),spr=L.filter(x=>!nie.includes(x)&&(!x.sure||x.duzo||x.mx||x.dw)),n=(t,l)=>l.length?t+': '+esc(l.map(x=>x.name).join(', ')):'';
   return[o.pom.length?'Pominięte: '+esc(o.pom.map(k).join('; ')):'',n('Nie zapisze się',nie),n('Sprawdź',spr)].filter(Boolean).map(t=>`<span>${t}</span>`).join('')};
-export function rysuj(o){const D=dzienN(o.dzien),nap=!o.ile?'Zapisz':o.byl?`Dopisz ${serB(o.ile)} do: ${esc(o.byl.name)}`:`Zapisz ${serB(o.ile)}`;
+export function rysuj(o,potem=''){const D=dzienN(o.dzien),nap=!o.ile?'Zapisz':o.byl?`Dopisz ${serB(o.ile)} do: ${esc(o.byl.name)}`:`Zapisz ${serB(o.ile)}`;
   return`<div class="card">${o.L.map(wiersz).join('')}${o.bez.length?`<div class="row tr-bez"><div>Bez: ${esc(o.bez.join(', '))}</div></div>`:''}</div>`+
-    `<div class="btns sbar"><p class="tr-uw">${uwagi(o)}</p><button class="btn" data-a="tzNowy"${o.ile?'':' disabled'}>${nap}${D?' · '+D:''}</button></div>`}
+    `<div class="btns sbar"><p class="tr-uw">${uwagi(o)}${potem}</p><button class="btn" data-a="tzNowy"${o.ile?'':' disabled'}>${nap}${D?' · '+D:''}</button></div>`}

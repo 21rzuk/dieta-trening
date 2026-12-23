@@ -9,7 +9,7 @@ for(let i=0;i<4000;i++){const sex=los()<.5?'M':'K',h=Math.round((sex==='M'?178:1
  const tr=trendTxt(v),t=v.kind==='bezzmian'?tr+(v.low?' (dolna granica)':C.powod(v,target)||` Cel ${target} kcal pasuje, zostaje bez zmian.`):tr+(C.powod(v)||` Proponujemy ${v.to} zamiast ${v.from} kcal.`);
  const wz=t.replace(/\d+(,\d+)?/g,'#');if(!Z.has(wz))Z.set(wz,[0,t]);Z.get(wz)[0]++;
  // sprzeczności
- const m=/Jesz średnio (\d+) kcal\. Przy (\d+) waga (.*?), dlatego proponujemy (\d+)/.exec(t);if(m){const[,sr,od,co,na]=m,prz=(od-praw)/1100;if(Math.abs(sr-od)<60)flag('je tyle, ile cel, a cel się zmienia „bo przy nim…”',t);
+ const m=/Jesz średnio (\d+) kcal\. Przy (\d+) waga (.*?), dlatego (?:na razie )?proponujemy (\d+)/.exec(t);if(m){const[,sr,od,co,na]=m,prz=(od-praw)/1100;if(Math.abs(sr-od)<60)flag('je tyle, ile cel, a cel się zmienia „bo przy nim…”',t);
   if(/przestałaby spadać/.test(co)&&prz<-.2)flag('„przestałaby spadać”, a naprawdę dalej by spadała',t+` [prawda ${prz.toFixed(2)}/tydz.]`);if(/przestałaby rosnąć/.test(co)&&prz>.2)flag('„przestałaby rosnąć”, a naprawdę dalej by rosła',t+` [prawda ${prz.toFixed(2)}]`);
   if(/spada/.test(tr)&&/zaczęłaby spadać/.test(co))flag('spada, a „zaczęłaby spadać”',t);if(/rośnie/.test(tr)&&/zaczęłaby rosnąć/.test(co))flag('rośnie, a „zaczęłaby rosnąć”',t);if(/spadałaby wolniej/.test(co)&&+na>+od)flag('wolniej, a cel w górę',t);if(goal==='red'&&+na>+sr+150&&v.slopeKgWk>-.1&&+na>+od)flag('nie chudnie, a proponuje jeść dużo więcej niż teraz',t)}
  if(v.kind==='propozycja'&&!m&&!v.masa){const szybciej=v.slopeKgWk<v.plannedKgWk;if((v.to<v.from)===szybciej)flag('proponuje w złą stronę bez powodu',t)}}

@@ -395,7 +395,7 @@ Ryż z warzywami i krewetkami, sześć krewetek.|280|620
 Kasza jaglana z jabłkiem i cynamonem.|220|480
 Półtorej bułki z szynką i serem.|330|580
 Cztery parówki z musztardą i kromka chleba.|480|800
-Żurek z jajkiem i białą kiełbasą, talerz.|280|620
+Żurek z jajkiem i białą kiełbasą, talerz.|250|620
 Sok marchwiowy, szklanka, i garść migdałów.|220|340
 Miska chili con carne z ryżem.|450|900
 Kilka plasterków salami i oliwki.|120|350

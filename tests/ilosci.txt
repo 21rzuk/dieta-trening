@@ -125,3 +125,6 @@ chleb z masłem orzechowym 15|chleb=35;maslo orzech=15
 masło 2 i chleb|maslo=20;chleb=35
 kotlet mielony, bułka tarta 10|kotlet=120;bulka tarta=10
 pomidory suszone 5 i mozzarella|pomidory susz=35;mozz=60
+makaron z krewetkami i chili|makaron=250;krewet=100;papryczka chili=15
+ryż z chili|ryz=200;chili con=350
+zupa pomidorowa i chili con carne|pomidorowa=400;chili con=350

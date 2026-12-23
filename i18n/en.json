@@ -3183,7 +3183,8 @@
   ".dk [aria-pressed=true]",
   "sasiad",
   "#zpt",
-  "kafelki"
+  "kafelki",
+  "$1 kcal"
  ],
  "porcje": {
   "szklanka": "cup",
@@ -3212,7 +3213,8 @@
   "kieliszek 150 ml": "150 ml glass",
   "ząbek": "clove",
   "kostka": "cube",
-  "miarka": "scoop"
+  "miarka": "scoop",
+  "puszka": "can"
  },
  "produkty": {
   "Pierś z kurczaka surowa": "Chicken breast, uncooked",
@@ -4958,7 +4960,14 @@
   "Ogórek gruntowy": "Garden cucumber",
   "Ogórek małosolny": "Half-sour pickle",
   "Śliwki węgierki": "Damson plums",
-  "Młoda kapusta": "Spring cabbage"
+  "Młoda kapusta": "Spring cabbage",
+  "Sos boloński": "Bolognese sauce",
+  "Tost francuski": "French toast",
+  "Pad thai": "Pad thai",
+  "Kotlet sojowy suchy": "Soy cutlet, dry",
+  "Kotlet sojowy panierowany": "Soy cutlet, breaded and fried",
+  "Kawa latte": "Caffè latte",
+  "Cappuccino": "Cappuccino"
  },
  "plany": []
 }

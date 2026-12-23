@@ -113,10 +113,10 @@ Pita chips|457|11.8|15.2|68.3|30|
 Potato chips, salted|532|6.4|34|53.8|30|
 Boston brown bread, canned|195|5.2|1.5|43.3|45|slice:45
 Cinnamon bread|253|7|5.3|44.4|28|slice:28
-Wheat bread|274|10.7|4.5|47.5|29|slice:29
-White bread, soft|238|10.7|2.1|43.9|28|slice:28
-Whole wheat bread|252|12.4|3.5|42.7|32|slice:32
-Multigrain bread|265|13.4|4.2|43.3|26|slice:26
+Wheat bread|274|10.7|4.5|47.5|35|slice:35
+White bread, soft|238|10.7|2.1|43.9|35|slice:35
+Whole wheat bread|252|12.4|3.5|42.7|40|slice:40
+Multigrain bread|265|13.4|4.2|43.3|40|slice:40
 Italian bread (ciabatta)|259|9.5|2.7|48.1|29|slice:29
 Raisin bread|274|7.9|4.4|52.3|32|slice:32
 Potato bread|266|12.5|3.1|47.1|32|slice:32
@@ -243,7 +243,7 @@ Goose without skin, raw|161|22.8|7.1|0|150|
 Goose with skin, roasted|305|25.2|21.9|0|150|
 Goose with skin, raw|371|15.9|33.6|0|150|
 Gin|250|0|0|0.1|47|50 ml shot:47
-Ginger ale|34|0|0|8.8|52|50 ml shot:52
+Ginger ale|34|0|0|8.8|250|cup:250;can:330
 Wheat gluten|370|75.2|1.9|13.8|10|
 Mustard powder|508|26.1|36.2|28.1|2|tbsp:6.3;tsp:2
 Gouda|356|24.9|27.4|2.2|30|
@@ -1189,9 +1189,9 @@ Whole wheat pasta, dry|cup:96
 Potatoes|pc:213;small pc:170;large pc:369;cup:158
 Rolled oats|cup:86
 Muesli|cup:129
-White bread|slice:28
-Rye bread|slice:32
-Whole grain bread|slice:32
+White bread|slice:35
+Rye bread|slice:40
+Whole grain bread|slice:40
 Kaiser roll|pc:57
 Flour tortilla|pc:48
 Rice cakes|pc:9
@@ -1263,7 +1263,7 @@ Buckwheat groats, cooked|cup:178
 Millet, cooked|cup:184
 Quinoa, dry|cup:180
 Brown rice, dry|cup:195
-Toast bread|slice:29;cup:48
+Toast bread|slice:25
 Crispbread|pc:10;cup:58
 Wheat flour|cup:132
 Granola|cup:129
@@ -1280,7 +1280,7 @@ Arugula|leaf:2;cup:21
 Canned white beans|cup:277
 Canned tomatoes|pc:111;small pc:82;large pc:164;tbsp:15
 Olives|pc:2.7
-Pineapple|slice:175;cup:174
+Pineapple|slice:84;cup:174
 Mango|pc:336;cup:174
 Plums|pc:66;cup:174
 Peach|pc:150;small pc:130;large pc:175;cup:163

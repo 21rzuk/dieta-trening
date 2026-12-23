@@ -1,0 +1,176 @@
+# Ile waży jedna sztuka, plaster albo łyżka: wpis | ile sztuk | gramy jednej. Zapisane 23.12.2026 przed poprawką z tego, co naprawdę leży na talerzu; źle, gdy wyjdzie ponad 1,7 raza więcej albo mniej. Sprawdza tests/zdanie-kcal.js.
+4 paluszki rybne|4|28
+5 paluszków krabowych|5|17
+3 pyzy z mięsem|3|65
+4 knedle ze śliwkami|4|65
+6 klusek śląskich|6|28
+10 kopytek|10|10
+2 zrazy|2|110
+2 kotlety mielone|2|110
+2 kotlety schabowe|2|150
+2 gołąbki|2|160
+3 placki ziemniaczane|3|55
+3 racuchy|3|45
+3 naleśniki|3|75
+2 krokiety|2|100
+3 pancakes|3|40
+3 pankejki|3|40
+2 gofry|2|80
+4 sajgonki|4|60
+5 falafeli|5|18
+8 nuggetsów|8|18
+6 skrzydełek|6|45
+2 pałki z kurczaka|2|90
+2 udka z kurczaka|2|140
+5 krewetek|5|10
+3 parówki|3|50
+2 kabanosy|2|28
+2 frankfurterki|2|50
+2 kiełbaski|2|100
+3 jajka przepiórcze|3|9
+6 szparagów|6|18
+5 pieczarek|5|18
+4 rzodkiewki|4|10
+5 pomidorków koktajlowych|5|15
+2 ogórki kiszone|2|65
+3 ogórki konserwowe|3|40
+2 ziemniaki|2|100
+2 marchewki|2|70
+2 papryki|2|170
+3 ząbki czosnku|3|4
+2 cebule|2|100
+2 buraki|2|100
+2 kolby kukurydzy|2|120
+5 brukselek|5|17
+10 oliwek|10|4
+3 morele|3|40
+4 śliwki|4|45
+10 wiśni|10|6
+10 czereśni|10|7
+5 truskawek|5|14
+10 winogron|10|5
+10 malin|10|4
+10 borówek|10|1.5
+5 jeżyn|5|5
+2 figi|2|50
+3 figi suszone|3|9
+5 daktyli|5|10
+5 suszonych śliwek|5|8
+5 moreli suszonych|5|7
+2 mandarynki|2|72
+2 nektarynki|2|135
+2 brzoskwinie|2|140
+2 kiwi|2|72
+2 gruszki|2|165
+10 migdałów|10|1.2
+5 orzechów włoskich|5|4
+10 orzechów laskowych|10|1.5
+10 orzechów nerkowca|10|1.5
+10 pistacji|10|0.8
+10 orzeszków ziemnych|10|0.8
+3 ciastka|3|13
+5 herbatników|5|7
+5 krakersów|5|3.5
+10 chipsów|10|2
+10 paluszków|10|2
+3 delicje|3|12
+3 ptasie mleczka|3|12
+5 żelków|5|4
+5 cukierków|5|11
+3 krówki|3|16
+3 pianki|3|6
+5 biszkoptów|5|5
+2 pączki|2|70
+2 eklery|2|70
+3 pierniki|3|17
+5 faworków|5|13
+2 muffinki|2|85
+2 drożdżówki|2|95
+2 rogale|2|68
+2 croissanty|2|60
+2 bułki|2|60
+2 bajgle|2|98
+2 pity|2|62
+2 tortille|2|58
+3 sucharki|3|10
+3 wafle ryżowe|3|9
+3 kromki chleba|3|35
+3 tosty|3|27
+2 bagietki|2|250
+pół bagietki|1|125
+2 batony|2|50
+3 kostki czekolady|3|5
+kulka mozzarelli|1|125
+pół mozzarelli|1|62
+pół camemberta|1|60
+2 serki topione|2|22
+2 serki wiejskie|2|200
+2 jogurty|2|150
+2 plastry arbuza|2|250
+plaster ananasa|1|75
+2 plasterki sera|2|20
+4 plasterki szynki|4|15
+3 plasterki salami|3|7
+2 plasterki boczku|2|12
+2 plastry schabu|2|55
+3 plasterki pomidora|3|18
+3 plasterki ogórka|3|6
+2 plasterki łososia|2|22
+8 uszek|8|8
+5 pierogów|5|32
+6 kawałków sushi|6|25
+3 pulpety|3|45
+2 klopsy|2|60
+2 burgery|2|250
+2 hot dogi|2|150
+2 zapiekanki|2|225
+2 kawałki pizzy|2|120
+2 dzwonka karpia|2|120
+2 śledzie|2|80
+2 rolmopsy|2|70
+ćwiartka arbuza|1|700
+pół grejpfruta|1|120
+pół melona|1|400
+pół ananasa|1|450
+pół mango|1|100
+pół cukinii|1|125
+pół ogórka|1|90
+pół papryki|1|85
+pół główki sałaty|1|150
+garść rodzynek|1|30
+garść orzechów|1|30
+garść szpinaku|1|25
+garść malin|1|60
+garść chipsów|1|25
+paczka żelków|1|100
+paczka paluszków|1|180
+paczka orzeszków|1|140
+paczka chipsów|1|140
+tabliczka czekolady|1|100
+puszka tuńczyka|1|120
+puszka kukurydzy|1|240
+słoik ogórków|1|500
+miseczka truskawek|1|200
+miska popcornu|1|30
+szklanka popcornu|1|8
+łyżka śmietany|1|18
+łyżka cukru|1|12
+łyżeczka cukru|1|5
+łyżeczka miodu|1|8
+łyżka miodu|1|22
+łyżka masła|1|14
+łyżeczka masła|1|5
+łyżka oliwy|1|10
+łyżka majonezu|1|20
+łyżeczka majonezu|1|7
+łyżka ketchupu|1|17
+łyżka dżemu|1|20
+łyżka nutelli|1|18
+łyżka serka wiejskiego|1|30
+łyżka jogurtu|1|20
+łyżka ryżu|1|20
+łyżka płatków owsianych|1|8
+łyżka siemienia lnianego|1|10
+łyżka chia|1|12
+łyżka parmezanu|1|6
+łyżka kakao|1|7

@@ -159,8 +159,8 @@ body.kb #sheet.full{height:100%;max-height:100%}
 body.kb #sheet:has(#q){height:100%} /* pole szukania stoi w miejscu, gdy lista robi się krótsza */
 body.kb #sheet:has(#q:not(:placeholder-shown)):has(#fl .row)>:is(.btns,.chips){display:none}body.kb #sheet:has(#q:not(:placeholder-shown)):has(#fl .row) #fl{margin-top:8px} /* są wyniki: cały posiłek i „Dodaj” mieszczą się nad klawiaturą */
 body.kb #sheet:has(#prt) :is(#prl,#prw){display:none}
-/* zapis zawsze nad klawiaturą, nawet gdy lista albo formularz są dłuższe */
-.zds{padding:12px 0}body.kb .zds{position:sticky;bottom:-20px;z-index:1;margin:0 -16px;padding:8px 16px 10px;background:var(--bg)}
+/* zapis zawsze nad klawiaturą, nawet gdy lista albo formularz są dłuższe; „Dodaj 5 produktów” na dole arkusza także bez klawiatury, bo cały dzień jednym zdaniem jest dłuższy niż ekran */
+.zds{position:sticky;bottom:-84px;z-index:1;margin:0 -16px;padding:8px 16px 10px;background:var(--bg)}body.kb .zds{bottom:-20px}.zds:after{content:'';position:absolute;inset:100% 0 auto;height:var(--sb);background:var(--bg)}#zdl~*{position:relative;z-index:1}
 body.kb :is(#sheet,#prbox)>.btn.wide:not(.sec2,.ghost){position:sticky;bottom:-8px;z-index:1;box-shadow:0 0 0 12px var(--bg)}
 body.kb #sheet{scroll-padding-bottom:84px}#prt{min-height:140px}body.kb #prt{min-height:88px}
 body.kb #shade~#toast.on{bottom:calc(var(--kb) + 10px)}

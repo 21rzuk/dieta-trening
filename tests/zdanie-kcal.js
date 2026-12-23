@@ -21,7 +21,26 @@ for(const l of fs.readFileSync(path.join(__dirname,'zdanie-kcal.txt'),'utf8').sp
   if(h){const H=h.split(';;');H.forEach((dzien,i)=>{const k=shift(today(),i-H.length),it=[];for(const x of dzien.split(';'))it.push(...wpis(x.trim(),pusta).it);St.S.days[k]={id:k,items:it}});K=lista()}
   const w=wpis(q,K),kc=w.it.reduce((s,i)=>s+i.kcal,0),git=kc>=+a&&kc<=+b;y.n++;if(git){y.d++;if(w.uwaga)y.u++}else if(!w.uwaga)y.c++;
   if(!git||v)console.log(`     ${git?'':w.uwaga?'źle, ale pyta: ':'ŹLE PO CICHU: '}${z} → ${Math.round(kc)} (${a}–${b}): ${w.op}`)}
-for(const[k,min,c]of[['zwykłe',112,8],['odłożone',43,2],['po czymś',24,3],['sieci i nazwy z liczbą',11,0],['jak ostatnio',25,0],['jak ostatnio, odłożone',12,0]]){const y=D[k];ok(y.d>=min,`${k}: dobre kalorie ${y.d} z ${y.n}, z tego ${y.u} prosi o sprawdzenie`);ok(y.c<=c,`${k}: złe po cichu ${y.c}`)}
+for(const[k,min,c]of[['zwykłe',115,8],['odłożone',43,2],['po czymś',24,3],['sieci i nazwy z liczbą',11,0],['jak ostatnio',25,0],['jak ostatnio, odłożone',12,0],['dyktowane',55,4],['dyktowane, odłożone',74,1]]){const y=D[k];ok(y.d>=min,`${k}: dobre kalorie ${y.d} z ${y.n}, z tego ${y.u} prosi o sprawdzenie`);ok(y.c<=c,`${k}: złe po cichu ${y.c}`)}
+// To samo bez kropek i przecinków, bo dyktowanie nie zawsze je stawia
+{let d=0,n=0,on=0;for(const l of fs.readFileSync(path.join(__dirname,'zdanie-kcal.txt'),'utf8').split('\n')){if(l[0]==='#'){on=l.startsWith('# dyktowane:');continue}if(!on||!l)continue;const[z,a,b]=l.split('|'),kc=wpis(z.replace(/[.,](?!\d)/g,''),pusta).it.reduce((s,i)=>s+i.kcal,0);n++;if(kc>=+a&&kc<=+b)d++}
+  ok(n===60&&d>=55,`dyktowane bez przecinków: dobre kalorie ${d} z ${n}`)}
+// Waga jednej sztuki, plastra i łyżki: tests/sztuki.txt
+{let n=0;const zle=[];for(const l of fs.readFileSync(path.join(__dirname,'sztuki.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;const[q,ile,g]=l.split('|'),r=nazwySieci(zdanie(q,pusta),F,typG),x=r[0],w=x&&!x.brak&&r.length===1?x.g/ile/g:0;n++;if(!(w>1/1.7&&w<1.7))zle.push(`${q}: ${x&&!x.brak?`${x.name} po ${Math.round(x.g/ile*10)/10} g`:'nieznane'}, a nie ${g}`)}
+  ok(zle.length<=3,`waga jednej sztuki: dobra w ${n-zle.length} z ${n}${zle.length?`; złe: ${zle.join('; ')}`:''}`)}
+// Ilości mówione zwykłym językiem: tests/ilosci.txt
+{let n=0;const zle=[];for(const l of fs.readFileSync(path.join(__dirname,'ilosci.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;n++;const k=l.indexOf('|'),q=l.slice(0,k),r=nazwySieci(zdanie(q,pusta),F,typG),R0=r.filter(x=>!x.brak),uz=new Set;let bl=r.length>R0.length;
+    for(const c of l.slice(k+1).split(';')){const[re,g]=c.split('='),x=R0.find(x=>!uz.has(x)&&new RegExp(re).test(nz(x.name)));if(!x||g&&(x.g>g*1.3||x.g<g/1.3))bl=true;if(x)uz.add(x)}
+    if(bl||uz.size<R0.length)zle.push(`${q} → ${r.map(x=>x.brak?`[? ${x.txt}]`:`${x.name} ${x.g} g`).join(' + ')}`)}
+  for(const z of zle)console.log('     '+z);ok(n-zle.length>=115,`ilości mówione zwykłym językiem: dobre ${n-zle.length} z ${n}`)}
+// Cała nazwa z listy wygrywa z „mową dookoła”, a „bez” w nazwie dotyczy tylko następnego słowa: każda nazwa w zdaniu z bananem
+{const zle=[],nz1=[...new Set(BASE.map(f=>f.name))];for(const n of nz1){const r=zdanie(`${n.toLowerCase()} 150 g, banan`,pusta),x=r.find(x=>!x.brak&&x.name===n);if(!(x&&Math.abs(x.g-150)<1&&r.length===2))zle.push(n)}
+  ok(zle.length<=31,`„X 150 g, banan”: ${nz1.length-zle.length} z ${nz1.length} nazw`);
+  for(const n of ['Łosoś wędzony na zimno','Sernik na zimno','Frytki z piekarnika','Deser z tapioki','Udko z kurczaka bez skóry pieczone'])ok(!zle.includes(n),`„${n}” zostaje sobą`);
+  // „brokułem” kończy się jak czasownik („zepsułem”), a nie może zniknąć po cichu; „makaron z obiadu 200 g” ma 200 g
+  for(const[q,o]of[['ryż z kurczakiem i brokułem','Ryż biały ugotowany, Pierś z kurczaka pieczona, Brokuł'],['kasza i migdałem','Kasza gryczana ugotowana, Migdały']]){const w=zdanie(q,pusta).map(x=>x.brak?'?'+x.txt:x.name).join(', ');ok(w===o,`„${q}” → ${w}`)}
+  {const w=zdanie('makaron z obiadu 200 g',pusta);ok(w.length===1&&w[0].g===200,`„makaron z obiadu 200 g” → ${w.map(x=>(x.name||x.txt)+' '+x.g).join(', ')}`)}
+  const l=zdanie('leczo z kiełbasą',pusta);ok(l.length===1&&l[0].name==='Leczo','„leczo z kiełbasą” to leczo, bo ma ją w przepisie')}
 // Co stoi pod „sprawdź, czy o to chodzi”: najpierw to, o co najpewniej chodziło, a nie inne kasze
 St.S.days={};const co=(q,K=pusta)=>nazwySieci(zdanie(q,K),F,typG).filter(x=>!x.brak);
 for(const[q,n,po]of[['ryż 100 g i brokuł','Ryż biały suchy','Ryż biały ugotowany'],['kurczak 200 g, sałata','Pierś z kurczaka surowa','Pierś z kurczaka pieczona'],['mięso mielone 200 g, makaron','Mięso mielone wieprzowe','Mięso mielone drobiowe'],['zinger i woda','Zinger Burger (KFC)','Zinger Max (KFC)']]){

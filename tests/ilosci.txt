@@ -1,0 +1,121 @@
+# Ilości mówione zwykłym językiem: wpis | co ma wyjść (kawałek nazwy bez ogonków = gramy; bez gramów: ma tylko być). Źle, gdy gramy odbiegają ponad 1,3 raza, czegoś brakuje, coś jest dodatkowo albo „nie znam”. Napisane 23.12.2026 przed puszczeniem: w 1.41.1 dobrych było 62 ze 120, po poprawce 116; ostatnie 30 puszczone po niej pierwszy raz miało 22 dobre, wcześniej 15. Sprawdza tests/zdanie-kcal.js.
+Zjadłem dwieście gramów kurczaka i jakieś sto gramów ryżu.|kurczak=200;ryz=100
+Kurczaka było ze sto osiemdziesiąt gram, ryżu osiemdziesiąt.|kurczak=180;ryz=80
+Owsianka z sześćdziesięciu gramów płatków, do tego banan i łyżka masła orzechowego.|platk|owsian=60;banan=118;maslo orzech=16
+Na śniadanie skyr, około 150 gramów, i garść borówek.|skyr=150;borow=60
+Wypiłem jakieś pół litra mleka.|mleko=500
+Wypiłem 300 ml kefiru i zjadłem dwie bułki.|kefir=300;bulk|kajzer=120
+Zjadłem 3 kromki chleba, na nich jakieś 60 gramów sera żółtego.|chleb=84;ser=60
+Twarogu zjadłem całą kostkę, 250 gramów.|twarog=250
+Pół kostki twarogu i łyżka miodu.|twarog=125;miod=21
+Dwieście pięćdziesiąt gramów twarogu z łyżką śmietany i szczypiorkiem.|twarog=250;smietan=15;szczyp
+Makaronu miałem 100 g, a sosu bolońskiego 200 g.|makaron=100;bolo|sos=200
+Zjadłam ze trzy pierogi z mięsem i pół ogórka.|pierog=84;ogorek=100
+Kawa z mlekiem, ale mleka tylko 50 ml.|kawa;mleko=50
+Udko z kurczaka, z 200 gramów bez kości.|kurczak|udk=200
+Ziemniaków było sporo, tak z 350 gramów, i kotlet mielony.|ziemniak=350;mielon=110
+Zjadłem 2 jajka na twardo, 50 g szynki i 2 kromki chleba.|jajk=100;szynk=50;chleb=56
+Odżywka białkowa jedna miarka na 300 ml mleka.|odzywk=30;mleko=300
+Shake: 40 gramów odżywki, banan, 250 ml mleka, 30 g płatków owsianych.|odzywk=40;banan=118;mleko=250;platk=30
+Łosoś pieczony 180 gramów, ziemniaki 250 gramów, brokuły 150.|losos=180;ziemniak=250;brokul=150
+Sałatka: 100 g sałaty, pomidor, ogórek, 50 g fety, łyżka oliwy.|salat=100;pomidor;ogorek;feta=50;oliw=14
+Półtorej bułki z masłem i dżemem.|bulk|kajzer=90;maslo;dzem
+Dwa plastry szynki, jeden plaster sera, kromka chleba.|szynk=30;ser=20;chleb=28
+Garść orzechów, tak ze 30 gramów.|orzech=30
+Zjadłem pół pizzy, takiej 32 cm.|pizza=225
+Trzy czwarte szklanki ryżu.|ryz=150
+Dwie łyżki oliwy i łyżeczka soli do sałatki z pomidorów.|oliw=28;^sol;pomidor
+Jogurt naturalny 400 g i 2 łyżki miodu.|jogurt=400;miod=42
+Sto gram płatków kukurydzianych i 300 mililitrów mleka.|platk=100;mleko=300
+Pierś z indyka 220 g, kasza gryczana 80 g, surówka 150 g.|indyk=220;kasza=80;surowk=150
+Jajecznica z czterech jajek na łyżce masła.|jajeczn|jajk=220
+Zjadłem jakieś dziesięć pierogów ruskich ze śmietaną.|pierog=280;smietan
+Dwa razy po 30 g odżywki.|odzywk=60
+Rano 80 gramów owsianki, wieczorem 200 gramów kurczaka z ryżem.|owsian|platk=80;kurczak=200;ryz
+Mięso mielone 150 gramów, fasola czerwona 100 gramów, kukurydza 50.|miel=150;fasol=100;kukuryd=50
+Chleb żytni 2 kromki, każda z plasterkiem sera.|chleb=60;ser=40
+Kawałek sernika, jakieś 120 gramów.|sernik=120
+Zupa pomidorowa, talerz, ze 400 ml.|pomidorow=400
+4 kostki gorzkiej czekolady i mandarynka.|czekolad=24;mandaryn
+Pół paczki chipsów, tak z 70 gramów.|chips=70
+Lody, dwie gałki.|lody=100
+Cztery parówki, każda po 50 gramów.|parowk=200
+Stek wołowy 300 gramów i frytki 200.|stek|wolow=300;frytk=200
+Cała puszka tuńczyka i 2 wafle ryżowe.|tunczyk;wafl=18
+Dwieście mililitrów soku pomarańczowego i croissant.|sok=200;croiss=60
+Sto pięćdziesiąt gramów łososia i sto gramów ryżu na sucho.|losos=150;ryz=100
+Wołowina 200 gram, makaron ryżowy 75 gram, warzywa mrożone 200 gram.|wolow=200;makaron=75;warzyw=200
+Kapusta kiszona około 100 gramów, kiełbasa z 150 gramów i chleb.|kapust=100;kielbas=150;chleb
+Zjadłem prawie całego banana i pół jabłka.|banan;jablk=90
+Tofu wędzone pół kostki.|tofu=90
+Piwo pół litra i orzeszki, z 50 gramów.|piwo=500;orzesz|orzech=50
+Wypiłem duże piwo i zjadłem pół paczki orzeszków.|piwo=650;orzesz|orzech=70
+Dwie garści chrupek kukurydzianych.|chrupk
+Trzydzieści gramów masła orzechowego na dwóch waflach ryżowych.|orzech=30;wafl=18
+Kurczak curry z ryżem, mięsa ze 150 gramów, ryżu tyle samo.|kurcz=150;ryz
+Zjadłem dziś dwa razy po dwa jajka.|jajk=200
+Na kolację trzy kanapki, każda z łososiem.|chleb=84;losos
+Talerz krupniku i dwie kromki chleba.|krupnik=350;chleb=56
+Filet z dorsza 160 g, pieczony, do tego ziemniaki z wody 200 g.|dorsz=160;ziemniak=200
+Trochę ponad 100 gramów makaronu i sos pomidorowy.|makaron=100;sos|pomidor
+Skyr 150 gram, a do niego 30 gram granoli.|skyr=150;granol=30
+Banan i dwa kiwi, wszystko razem jakieś 300 gramów.|banan;kiwi
+Wypiłem litr wody i pół litra coli zero.|woda=1000;cola=500
+200 gramów piersi z indyka, 200 gramów batatów, 200 gramów fasolki szparagowej.|indyk=200;batat=200;fasol=200
+Schab pieczony, cztery plastry, i sto gramów kiszonej kapusty.|schab=240;kapust=100
+Miseczka lodów waniliowych, ze trzy gałki.|lod=150
+Zjadłem całe opakowanie hummusu z dwiema marchewkami.|hummus=200;march=130
+Półtora opakowania makaronu, 150 gramów suchego.|makaron=150
+Kilka krewetek i sto dwadzieścia gramów ryżu.|krewet;ryz=120
+Jeden mały jogurt i dwie duże gruszki.|jogurt=105;grusz=460
+Pół kilo ziemniaków z łyżką oliwy.|ziemniak=500;oliw=14
+Dwa plasterki szynki po 20 gramów i bułka.|szynk=40;bulk|kajzer=60
+Dwadzieścia pięć gramów płatków migdałowych.|migdal=25
+Sto gram borówek plus dwieście gram jogurtu greckiego.|borow=100;jogurt=200
+Kawałek pizzy i pół szklanki coli.|pizza=120;cola=125
+Mam na talerzu 170 g łososia, 60 g rukoli i łyżkę sosu vinaigrette.|losos=170;rukol=60;vinai|winegr=15
+Wołowina mielona ćwierć kilo.|wolow=250
+Trzy łyżki kaszy jaglanej i trzy łyżki gulaszu.|kasz=60;gulasz
+Budyń czekoladowy z pół litra mleka.|budyn;mleko=500
+Szklanka maślanki i pięć śliwek.|maslank=250;sliw=200
+Dziesięć deko szynki i dwie kajzerki.|szynk=100;kajzer=120
+Zjadłam 1 kotlet sojowy, 2 ziemniaki i łyżkę sosu.|soj;ziemniak=230;sos
+Omlet z 3 jajek, 50 g szynki i 30 g sera.|omlet|jajk=165;szynk=50;ser=30
+Dzisiaj 2 kawy z mlekiem po 200 ml.|kawa=400
+Tortilla, w środku 100 g kurczaka i warzywa.|tortill=60;kurcz=100;warzyw
+Jabłko 200 g, 2 mandarynki po 70 g.|jablk=200;mandaryn=140
+Do kawy 100 ml mleka 3,2.|kawa;mleko=100
+Porcja frytek, taka na oko 200 gramów, i cola 0,4.|frytk=200;cola=400
+Zjadłem 0,5 kg truskawek ze 100 g śmietany.|truskaw=500;smietan=100
+Kasza bulgur sto gramów po ugotowaniu.|bulgur=100
+Łyżka stołowa oliwy i mała łyżeczka miodu.|oliw=14;miod
+Wrzuciłem na patelnię 3 jajka i 40 gramów boczku, do tego kromka chleba.|jajk=150;bocz=40;chleb=28
+Zjadłem miskę płatków, jakieś 70 gramów, z mlekiem 250 ml.|platk=70;mleko=250
+Obiad: kurczak 180 g, ryż 90 g suchego, fasolka szparagowa.|kurcz=180;ryz=90;fasol
+Dwie parówki z musztardą i dwie kromki razowca.|parowk=100;musztard;chleb=60
+Kotlety mielone, dwa, z buraczkami.|mielon=230;burak|buracz
+Ser biały 150 gramów, rzodkiewki, 5 sztuk, i szczypiorek.|twarog|ser bial=150;rzodk=50;szczyp
+Wypiłem trzy kawy, każda z łyżeczką cukru.|kawa=750;cukier=15
+Pół litra maślanki i dwa banany.|maslank=500;banan=240
+Garść winogron, tak z piętnaście sztuk.|winogr=75
+Pizza, trzy kawałki, i pepsi pół litra.|pizza=360;cola|pepsi=500
+Sałatka z 200 gramów kurczaka, sałaty i dwóch łyżek majonezu.|kurcz=200;salat;majon=30
+Schabowy, taki spory, ziemniaków ze 300 gramów i surówka.|schab;ziemniak=300;surowk
+Jedna bułka grahamka, 30 gramów masła, dwa plasterki sera.|graham=65;maslo=30;ser=40
+Kefir, cały kubek, i garść malin.|kefir=250;malin=60
+Zupa ogórkowa, dwa talerze.|ogorkow=700
+Makaron pełnoziarnisty 80 gramów, pesto dwie łyżki, parmezan łyżka.|makaron=80;pesto=30;parmez=10
+Ziemniaki pieczone, jakieś 350 g, i kefir.|ziemniak=350;kefir
+Trzy pierniczki i szklanka mleka.|pierni=21;mleko=250
+Indyk 250 g, 50 g kuskusu, papryka.|indyk=250;kuskus=50;papryk
+Wieczorem jeszcze serek wiejski, cały, 200 g.|wiejsk=200
+Banan, jabłko i dwie mandarynki.|banan;jabl;mandaryn=140
+Naleśniki, cztery, z dżemem.|nalesnik=300;dzem
+Leczo, jakieś pół kilo, i kromka chleba.|leczo=500;chleb=28
+Twaróg, 200 gramów, ze śmietaną 18, dwie łyżki.|twarog=200;smietan=30
+Kasza jaglana, pół szklanki suchej.|jaglan=90
+Batonik proteinowy 60 gramów i kawa.|baton=60;kawa
+Po treningu 40 g odżywki i dwa wafle ryżowe.|odzywk=40;wafl=18
+Karkówka z grilla, dwa plastry, i sałatka grecka.|karkow=220;greck
+Dwie szklanki soku jabłkowego.|sok=500
+Zjadłem gotowaną marchewkę 200 g i pierś z kurczaka 170 g.|march=200;kurcz=170

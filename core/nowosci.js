@@ -4,7 +4,8 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
-  {v:'1.41.0',k:'menu',g:'dieta',t:'Same kalorie z menu',o:'Przy pizzy, burgerze i kebabie czekają cztery liczby do wyboru. Możesz też wpisać „pizza 700 kcal”.',w:'Dodaj › Szukaj',q:'pizza'},
+  {v:'1.41.0',k:'menu',g:'dieta',t:'Same kalorie z menu',o:'Przy pizzy, burgerze i kebabie wybierasz jedną z trzech liczb albo wpisujesz swoją. Gramów nie trzeba.',w:'Dodaj › Szukaj',q:'pizza'},
+  {v:'1.41.0',k:'cel',g:'dieta',t:'Cel kalorii pod kołem',o:'Stuknij koło na górze Diety i przesuń liczbę palcem.',w:'Dieta › koło'},
   {v:'1.41.0',k:'sasiad',g:'trening',t:'Liczba obok jednym stuknięciem',o:'Na kole stuknij sąsiednią liczbę, a od razu ją weźmiesz.',w:'W treningu › na dole'},
   {v:'1.40.0',k:'pulpit',g:'dieta',t:'Na dole Diety czeka jedna rzecz',o:'Najbliższy posiłek albo waga. Kalendarz i wykres wagi są pod datą u góry.',w:'Dieta › na dole'},
   {v:'1.40.0',k:'proba',g:'trening',t:'Ciężar na próbę',o:'Nowe ćwiczenie dostaje propozycję z podobnych, które już robisz. Zapisze się dopiero, gdy ją odhaczysz.',w:'W treningu › nowe ćwiczenie'},

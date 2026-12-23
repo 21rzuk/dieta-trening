@@ -4,7 +4,8 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Calendar'],['ustaw','Settings']];
 const WSPOLNE=[
-  {v:'1.41.0',k:'menu',g:'dieta',t:'Just the calories from a menu',o:'Pizza, burgers and kebabs come with four numbers to pick from. You can also type “pizza 700 kcal”.',w:'Add › Search',q:'pizza'},
+  {v:'1.41.0',k:'menu',g:'dieta',t:'Just the calories from a menu',o:'For pizza, burgers and kebabs, pick one of three numbers or type your own. No grams needed.',w:'Add › Search',q:'pizza'},
+  {v:'1.41.0',k:'cel',g:'dieta',t:'Calorie goal behind the ring',o:'Tap the ring at the top of Diet and drag the number.',w:'Diet › the ring'},
   {v:'1.41.0',k:'sasiad',g:'trening',t:'The next number in one tap',o:'Tap the number above or below on the wheel to take it.',w:'During a workout › at the bottom'},
   {v:'1.40.0',k:'pulpit',g:'dieta',t:'One thing waits at the bottom of Diet',o:'Your next meal or your weight. The calendar and the weight chart are under the date at the top.',w:'Diet › at the bottom'},
   {v:'1.40.0',k:'proba',g:'trening',t:'A weight to try',o:'A new exercise gets a suggestion based on similar ones you already do. It is saved only when you tick it.',w:'In a workout › new exercise'},

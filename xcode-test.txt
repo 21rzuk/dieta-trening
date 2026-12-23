@@ -1,0 +1,37 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Pilot.xcodeproj -scheme Pilot -destination id=84580152-07FE-46A4-9F6A-F9B165C1FE69 -derivedDataPath /tmp/dd
+
+2026-12-23 10:18:20.650495+0000 UITests-Runner[20155:63760] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-23 10:18:20.723344+0000 UITests-Runner[20155:63760] [Default] Running tests...
+2026-12-23 10:18:20.924560+0000 UITests-Runner[20155:64112] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+2026-12-23 10:18:27.988462+0000 UITests-Runner[20155:65385] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'All tests' started at 2026-12-23 10:18:32.631.
+Test Suite 'UITests.xctest' started at 2026-12-23 10:18:32.634.
+Test Suite 'Pilot' started at 2026-12-23 10:18:32.636.
+Test Case '-[UITests.Pilot testPilot]' started.
+    t =     0.01s Start Test at 2026-12-23 10:18:32.646
+    t =     3.92s Set Up
+    t =     3.94s Open pl.szlif.test.Host
+    t =     3.94s     Launch pl.szlif.test.Host
+    t =    20.66s         Setting up automation session
+    t =    30.56s         Wait for pl.szlif.test.Host to idle
+    t =   161.62s Type 'pizza z salami, pa...' into Target Application 'pl.szlif.test.Host'
+    t =   161.62s     Wait for pl.szlif.test.Host to idle
+    t =   161.63s     Find the Target Application 'pl.szlif.test.Host'
+    t =   184.60s     Check for interrupting elements affecting "Host" Application
+    t =   185.96s     Synthesize event
+    t =   187.06s     Wait for pl.szlif.test.Host to idle
+    t =   224.38s Type '
+' into Target Application 'pl.szlif.test.Host'
+    t =   224.38s     Wait for pl.szlif.test.Host to idle
+    t =   224.40s     Find the Target Application 'pl.szlif.test.Host'
+    t =   224.57s     Check for interrupting elements affecting "Host" Application
+    t =   224.84s     Synthesize event
+    t =   225.11s     Wait for pl.szlif.test.Host to idle
+    t =   258.73s Type 'gotuje dwa filety ...' into Target Application 'pl.szlif.test.Host'
+    t =   258.74s     Wait for pl.szlif.test.Host to idle
+    t =   258.80s     Find the Target Application 'pl.szlif.test.Host'
+    t =   259.03s     Check for interrupting elements affecting "Host" Application
+    t =   259.31s     Synthesize event
+    t =   260.51s     Wait for pl.szlif.test.Host to idle

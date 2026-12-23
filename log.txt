@@ -1,0 +1,18 @@
+0.1 # mow-1440
+555.2 serwuję claude/nastepna 14d8644
+634.9 # po stuknięciu mikrofonu: klawiatura 380 px po 8988 ms, kursor w TEXTAREA#q
+639.4 # pole {"el":"TEXTAREA#q","pole":[163,267],"widac":[159,494],"ok":true,"nad":"","sc":0,"kb":"pis kb","off":0,"sy":0,"ark":[94,494]}
+702.4 # pizza:  || osoby brak || Dodaj brak || pole 163–267 WIDAĆ || ekran do 494, klawiatura 380
+735.5 # po „gotowe”: Pizza: salami, papryka, oliwki 380 g 911  | Cola 330 g 139  || osoby brak || Dodaj 688–736 WIDAĆ || pole 437–541 WIDAĆ || ekran do 874, klawiatura 0
+735.5 # tekst "pizza z salami, papryka i oliwkami, do tego cola"
+752.0 # dodane 0:Pizza: salami, papryka, oliwki 380g 911, 0:Cola 330g 139 | Dodano: 2 produkty COFNIJ
+763.7 # po stuknięciu mikrofonu: klawiatura 380 px po 1579 ms, kursor w TEXTAREA#q
+764.6 # pole {"el":"TEXTAREA#q","pole":[163,267],"widac":[159,494],"ok":true,"nad":"","sc":0,"kb":"pis kb","off":0,"sy":0,"ark":[94,494]}
+770.5 # na cztery: Pierś z kurczaka surowa 100 g 99  | Bułka kajzerka 60 g 174  || osoby 314–358 WIDAĆ || Dodaj 436–484 WIDAĆ || pole 163–267 WIDAĆ || ekran do 494, klawiatura 380
+786.5 # na dwie: Pierś z kurczaka surowa 200 g 198  | Bułka kajzerka 120 g 348  || osoby 461–505 WIDAĆ || Dodaj 688–736 WIDAĆ || pole 310–414 WIDAĆ || ekran do 874, klawiatura 0
+796.6 # dodane 0:Pizza: salami, papryka, oliwki 380g 911, 0:Cola 330g 139, 2:Pierś z kurczaka surowa 200g 198, 2:Bułka kajzerka 120g 348 | Dodano: 2 produkty COFNIJ
+798.0 UWAGA zasłonięte: .dk [data-a=mow] przez div.row qa
+806.4 # po stuknięciu mikrofonu: klawiatura 0 px po 8372 ms, kursor w BODY#
+807.3 # pole {"el":"BODY#","pole":[0,999],"widac":[159,874],"ok":false,"nad":"DIV.on","sc":0,"kb":"","off":0,"sy":0,"ark":[94,874]}
+807.3 # dla rodziny PRZERWANE klawiatura nie wyjechała
+822.3 projekt zapisany

@@ -4,8 +4,8 @@
    to śledź), dlatego wygrywa wzorzec, który stoi w nazwie najwcześniej, a słowa po „z”, „w”, „o” i nawiasy się nie liczą. Czego nie ma w tabeli, bierze porcję swojej grupy (ZWYKLE).
    miary(f): miary domowe produktu w gramach, z nich core/kesy.js bierze wagę części rysunku. typG(f): porcja na start.
    Bez DOM. Test: tests/porcje.js. */
-import {nz,r} from './util.js?v=1.41.1';
-import {grpAt,unitsOf} from './foods.js?v=1.41.1';
+import {nz,r} from './util.js?v=1.44.0';
+import {grpAt,unitsOf} from './foods.js?v=1.44.0';
 
 const nzp=n=>nz(n); // w angielskiej wersji: polski odpowiednik nazwy
 const M={sz:'szczypta',lc:'łyżeczka',l:'łyżka',zab:'ząbek',pl:'plaster',kr:'kromka',szt:'szt.',ko:'kostka',ga:'garść',mi:'miarka',gal:'gałka',wor:'woreczek',szk:'szklanka',k5:'kieliszek 50 ml',k15:'kieliszek 150 ml',b5:'butelka 0,5 l'};
@@ -77,6 +77,7 @@ const POR=[
   [/\b(ser\w*|krem) topion\w*/,20,{pl:20}],
   [/\bserek\b.*(wanil|truskaw|homog|owoc|czekol|straciat|brzoskw|malin|jagod|kakao|toffi)|\bdanio\b/,150,{},0,240],
   [/\bser(ek|ki)\b|\bser (kremow|smarown|smietank|twarogow)\w*/,25,{lc:5,l:15},165],
+  [/\b(philadelphia|almette)\b|\bserek (twarogow|smietank|kanapk|kremow)\w*.*(light|lekk)/,25,{lc:5,l:15},90],
   [/\bserek\b/,150,{}],
   [na(/(ser )?(mascarpone|ricott\w*)\b/),30,{lc:5,l:15}],
   [na(/(ser )?(parmezan\w*|parmigian\w*|grana padano|pecorino)\b/),10,{l:5}],

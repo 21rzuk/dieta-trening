@@ -84,6 +84,7 @@ Sałatka z tuńczykiem i makaronem|300|100|Makaron ugotowany 400; Tuńczyk w sos
 Sałatka z jajkiem i szczypiorkiem|150|100|Jajko na twardo 300; Majonez 60; Szczypiorek 15; Kukurydza z puszki 80
 Pasta jajeczna|50|100|Jajko na twardo 300; Majonez 60; Szczypiorek 10
 Pasta z tuńczyka|50|100|Tuńczyk w sosie własnym 200; Serek śmietankowy 100; Cebula surowa 30
+Pasta z makreli|50|100|Makrela wędzona 200; Twaróg półtłusty 100; Majonez 30; Cebula surowa 30
 Twarożek ze szczypiorkiem|100|100|Twaróg półtłusty 250; Śmietana 18% 60; Rzodkiewka 60; Szczypiorek 15
 Sałatka śledziowa (pod pierzynką)|200|100|Śledź marynowany 300; Ziemniaki gotowane 300; Marchew gotowana 200; Burak gotowany 200; Jajko na twardo 110; Majonez 150
 Sałatka makaronowa z kurczakiem|300|100|Makaron ugotowany 400; Pierś z kurczaka grillowana 250; Kukurydza z puszki 150; Papryka czerwona surowa 150; Majonez 100; Jogurt naturalny 100
@@ -118,6 +119,7 @@ Ryż z warzywami i jajkiem (smażony)|300|95|Ryż biały długoziarnisty ugotowa
 Kurczak słodko-kwaśny z ryżem|350|95|Pierś z kurczaka surowa 400; Ryż biały długoziarnisty ugotowany 600; Papryka czerwona surowa 150; Ananas z puszki (w soku) 150; Sos słodko-kwaśny 200; Mąka ziemniaczana 20; Olej rzepakowy 30
 Chili con carne domowe|350|90|Wołowina mielona 20% surowa 500; Fasola czerwona z puszki 400; Pomidory z puszki 400; Kukurydza z puszki 150; Cebula surowa 150; Papryka czerwona surowa 150; Olej rzepakowy 20
 Kebab z frytkami (talerz)|500|100|Kurczak (mięso bez skóry) pieczony 180; Frytki z piekarnika 200; Sałata lodowa 40; Pomidor 50; Sos czosnkowy 0; Majonez 30; Jogurt naturalny 30
+Kebab w bułce|350|100|Kurczak (mięso bez skóry) pieczony 140; Chleb pita 100; Sałata lodowa 40; Pomidor 30; Majonez 15; Jogurt naturalny 25
 Burger domowy|300|100|Bułka do hamburgerów 80; Wołowina mielona 20% smażona 120; Ser topiony w plastrach 20; Sałata lodowa 15; Pomidor 30; Ketchup 15
 Zapiekanka ziemniaczana z kiełbasą|300|85|Ziemniaki surowe 800; Kiełbasa wędzona wieprzowa 250; Śmietana 18% 200; Gouda 150; Cebula surowa 100
 Zapiekanka makaronowa z brokułem|300|90|Makaron ugotowany 500; Brokuł gotowany 300; Sos beszamelowy 300; Gouda 120
@@ -163,3 +165,107 @@ Koreczki (ser, szynka, oliwka)|12|100|Ser żółty gouda 100; Szynka wieprzowa (
 Szaszłyk z karkówki|150|70|Karkówka surowa 700; Boczek wędzony surowy 100; Papryka czerwona surowa 200; Cebula surowa 200; Olej rzepakowy 20
 Grzane wino|200|95|Wino wytrawne 1000; Miód 60; Pomarańcza 100
 Tort śmietankowy|120|92|Jajko 330; Mąka pszenna 160; Cukier 260; Śmietana 30% 600; Dżem 200
+Sos boloński|200|80|Mięso mielone wieprzowe surowe 250; Wołowina mielona 10% surowa 250; Passata pomidorowa 700; Cebula surowa 150; Marchew surowa 100; Seler naciowy surowy 60; Czosnek 10; Oliwa z oliwek 20
+Tost francuski|130|90|Chleb tostowy 100; Jajko 112; Mleko 2% 60; Masło 15; Cukier 5
+Pad thai|350|95|Makaron ryżowy ugotowany 250; Krewetki surowe 100; Jajko 56; Tofu naturalne 50; Kiełki fasoli mung 60; Dymka (cebula ze szczypiorem) 20; Orzeszki ziemne 20; Sos rybny 20; Cukier 12; Olej rzepakowy 15
+Kotlet sojowy panierowany|150|90|Kotlet sojowy suchy 100; Woda 200; Jajko 56; Bułka tarta 50; Olej rzepakowy 40
+Kawa latte|250|100|Espresso 60; Mleko 2% 190
+Cappuccino|180|100|Espresso 60; Mleko 2% 120
+Fish and chips|350|100|Ryba smażona w panierce 150; Frytki smażone 200
+Sałatka caprese|250|100|Mozzarella 100; Pomidor 130; Oliwa z oliwek 12; Bazylia świeża 5
+Placek po węgiersku|430|100|Placki ziemniaczane 200; Gulasz wieprzowy 200; Śmietana 18% 30
+# Restauracja: typowa miska albo talerz. Bulion do ramenu liczony z dodatkiem tłuszczu, który w nim pływa.
+Ramen z wieprzowiną|550|100|Bulion drobiowy (rosół) 200; Makaron jajeczny ugotowany 190; Karkówka duszona 70; Jajko na twardo 50; Sos sojowy 15; Olej sezamowy 15; Kiełki fasoli mung 20; Dymka (cebula ze szczypiorem) 8; Nori (wodorosty) 2
+Pho z wołowiną|550|100|Bulion wołowy 260; Makaron ryżowy ugotowany 200; Stek z rostbefu grillowany 60; Kiełki fasoli mung 25; Dymka (cebula ze szczypiorem) 10
+Tom yum z krewetkami|400|100|Bulion drobiowy (rosół) 260; Krewetki gotowane 60; Pieczarki surowe 40; Mleko kokosowe z puszki 30; Pomidor 20; Sos rybny 8; Cukier 3
+Gyros w picie|300|100|Pita 80; Udko z kurczaka bez skóry pieczone 110; Tzatziki 50; Pomidor 30; Cebula czerwona 15; Sałata lodowa 15
+Burrito z kurczakiem|380|100|Tortilla pszenna 75; Pierś z kurczaka smażona 90; Ryż biały ugotowany 90; Fasola czerwona z puszki 50; Mozzarella tarta 25; Salsa 35; Śmietana 18% 20
+Quesadilla z kurczakiem|230|100|Tortilla pszenna 75; Pierś z kurczaka smażona 75; Mozzarella tarta 60; Papryka czerwona 15; Olej rzepakowy 5
+Gyoza smażone|150|95|Ciasto na pierożki wonton 60; Mięso mielone wieprzowe surowe 45; Kapusta pekińska surowa 40; Olej rzepakowy 8; Sos sojowy 5
+Poke bowl z łososiem|450|100|Ryż do sushi (krótkoziarnisty) ugotowany 200; Łosoś 90; Awokado 40; Ogórek 40; Edamame gotowane 30; Marchew 25; Sos sojowy 15; Sezam 5; Majonez 5
+Carpaccio wołowe|110|100|Polędwica wołowa 70; Rukola 15; Parmezan 10; Oliwa z oliwek 12; Sok z cytryny 3
+Tiramisu|130|100|Mascarpone 50; Biszkopty (podłużne) 25; Jajko 22; Cukier 10; Espresso 20; Kakao 3
+Kurczak teriyaki z ryżem|400|100|Pierś z kurczaka smażona 130; Ryż biały ugotowany 200; Sos sojowy 20; Miód 15; Brokuł gotowany 35
+Kurczak tikka masala z ryżem|450|100|Pierś z kurczaka smażona 130; Ryż biały ugotowany 180; Passata pomidorowa 70; Śmietanka 30% 40; Cebula smażona 25; Olej rzepakowy 5
+Stek z frytkami|400|100|Stek z rostbefu grillowany 200; Frytki smażone 170; Masło 10; Rukola 20
+Bibimbap z wołowiną|450|100|Ryż biały ugotowany 220; Wołowina mielona 10% smażona 70; Jajko sadzone 46; Marchew 30; Kiełki fasoli mung 30; Szpinak 25; Pieczarki smażone 20; Olej sezamowy 6; Sos sojowy 5
+Sajgonki smażone|150|100|Ciasto na pierożki wonton 55; Mięso mielone wieprzowe smażone 30; Kapusta biała 35; Marchew 15; Olej rzepakowy 15
+Panna cotta|130|100|Śmietanka 30% 80; Mleko 2% 25; Cukier 10; Truskawki 15
+# Święta i Sylwester: reszta tego, co stoi na stole
+Zupa rybna|350|92|Woda 1400; Karp surowy 500; Ziemniaki surowe 250; Marchew surowa 150; Seler korzeniowy surowy 60; Por surowy 50; Cebula surowa 60; Śmietana 18% 100; Masło 15
+Paszteciki z kapustą i grzybami|100|82|Mąka pszenna 500; Mleko 2% 200; Jajko 110; Masło 100; Drożdże świeże 30; Cukier 10; Kapusta kiszona 600; Grzyby shiitake suszone 30; Cebula surowa 100; Olej rzepakowy 40
+Paszteciki z mięsem|100|85|Mąka pszenna 500; Mleko 2% 200; Jajko 110; Masło 100; Drożdże świeże 30; Cukier 10; Mięso mielone wieprzowe smażone 400; Cebula smażona 100
+Piernik (ciasto)|70|88|Mąka pszenna 500; Miód 250; Cukier 100; Jajko 165; Masło 125; Mleko 2% 150; Kakao 15; Powidła jabłkowe 200; Czekolada gorzka 45-59% 60
+Modra kapusta|150|85|Kapusta czerwona surowa 800; Boczek wędzony surowy 80; Cebula surowa 100; Jabłko 100; Olej rzepakowy 20; Cukier 20
+Pieczeń rzymska|150|82|Mięso mielone wieprzowe surowe 800; Jajko na twardo 200; Jajko 55; Bułka kajzerka 60; Cebula surowa 100; Bułka tarta 30; Woda 60
+Tymbaliki drobiowe|150|95|Bulion drobiowy (rosół) 600; Kurczak (mięso bez skóry) gotowany 300; Marchew gotowana 100; Groszek zielony gotowany 60; Jajko na twardo 100; Żelatyna 20
+Sałatka gyros|200|100|Pierś z kurczaka smażona 300; Kapusta pekińska surowa 350; Kukurydza z puszki 200; Ogórek konserwowy (koperkowy) 200; Cebula czerwona 80; Majonez 120; Ketchup 80
+Ajerkoniak|50|97|Żółtko 140; Cukier puder 200; Mleko 3,2% 250; Wódka 400
+# Ciepłe sosy do obiadu, porcja to chochelka
+Sos pieczarkowy|80|85|Pieczarki surowe 500; Cebula surowa 100; Śmietana 18% 200; Bulion drobiowy (rosół) 200; Masło 30; Mąka pszenna 15
+Sos grzybowy|80|85|Woda 500; Grzyby shiitake suszone 40; Cebula surowa 80; Śmietana 18% 200; Masło 30; Mąka pszenna 20
+Sos pieczeniowy|80|90|Bulion drobiowy (rosół) 500; Cebula surowa 60; Masło 30; Mąka pszenna 30
+Sos śmietanowy|80|90|Śmietana 18% 300; Bulion drobiowy (rosół) 200; Masło 20; Mąka pszenna 15
+Sos koperkowy|80|90|Bulion drobiowy (rosół) 300; Śmietana 18% 200; Masło 20; Mąka pszenna 20; Koperek 20
+# Popularne dania i ciasta z cukierni, których brakowało przy wpisywaniu (23.12.2026)
+Zupa mleczna z makaronem|350|100|Mleko 2% 250; Makaron ugotowany 100; Cukier 5
+Spaghetti aglio e olio|300|100|Makaron ugotowany 250; Oliwa z oliwek 25; Czosnek 8; Natka pietruszki 5
+Makaron z pesto|300|100|Makaron ugotowany 250; Pesto 40; Parmezan 10
+Risotto z grzybami|350|100|Ryż biały średnioziarnisty ugotowany 230; Pieczarki smażone 70; Cebula smażona 15; Masło 15; Parmezan 15; Wino do gotowania 10
+Matcha latte|250|100|Mleko 2% 220; Woda 25; Cukier 5
+Falafel w picie|320|100|Pita 80; Falafel 100; Hummus 30; Pomidor 40; Ogórek 30; Sałata lodowa 20; Tahini (pasta sezamowa) 10; Jogurt naturalny 10
+Tarta ze szpinakiem|150|88|Mąka pszenna 200; Masło 110; Jajko 220; Śmietana 18% 200; Szpinak surowy 400; Feta 150; Cebula surowa 60
+Kurczak po chińsku z ryżem|450|100|Pierś z kurczaka smażona 130; Ryż biały ugotowany 200; Papryka czerwona 40; Marchew gotowana 30; Cebula smażona 20; Sos sojowy 12; Olej rzepakowy 10; Cukier 8
+Kurczak gong bao z ryżem|450|100|Pierś z kurczaka smażona 130; Ryż biały ugotowany 200; Orzeszki ziemne prażone 20; Papryka czerwona 50; Cebula smażona 20; Sos sojowy 15; Olej rzepakowy 8; Cukier 7
+Makaron po chińsku z kurczakiem|400|100|Makaron jajeczny ugotowany 210; Pierś z kurczaka smażona 90; Kapusta pekińska surowa 35; Marchew 25; Cebula smażona 15; Olej rzepakowy 12; Sos sojowy 13
+Jajka po benedyktyńsku|250|100|Jajko w koszulce 110; Bułka kajzerka 55; Szynka 40; Masło 30; Żółtko 15
+Nachosy z serem|180|100|Nachosy (chipsy kukurydziane) 90; Mozzarella tarta 50; Salsa 40
+Tacos z wołowiną|200|100|Tortilla kukurydziana 50; Wołowina mielona 20% smażona 80; Mozzarella tarta 20; Salsa 30; Sałata lodowa 20
+Pancakes|150|88|Mąka pszenna 200; Mleko 2% 250; Jajko 110; Cukier 20; Masło 30; Olej rzepakowy 10
+Syrniki|150|90|Twaróg półtłusty 500; Jajko 110; Mąka pszenna 90; Cukier 40; Olej rzepakowy 30
+Pierogi ze szpinakiem|250|100|Mąka pszenna 500; Woda 250; Szpinak surowy 500; Feta 200; Cebula smażona 60; Masło 20
+Pierogi z truskawkami|250|100|Mąka pszenna 500; Woda 250; Truskawki 600; Cukier 50; Śmietana 18% 150
+Papryka faszerowana|300|82|Papryka czerwona surowa 800; Mięso mielone wieprzowe surowe 500; Ryż biały ugotowany 250; Cebula surowa 100; Passata pomidorowa 300; Olej rzepakowy 20
+Cukinia faszerowana|300|80|Cukinia surowa 1000; Mięso mielone wieprzowe surowe 400; Ryż biały ugotowany 200; Cebula surowa 100; Passata pomidorowa 200; Mozzarella tarta 100; Olej rzepakowy 20
+Musaka|300|85|Bakłażan surowy 700; Ziemniaki surowe 300; Wołowina mielona 20% surowa 500; Passata pomidorowa 300; Cebula surowa 100; Mleko 2% 400; Masło 40; Mąka pszenna 40; Mozzarella tarta 60; Oliwa z oliwek 40
+Camembert panierowany|120|97|Camembert 100; Bułka tarta 12; Jajko 8; Olej rzepakowy 7
+Kalafior z bułką tartą|200|100|Kalafior gotowany 185; Masło 9; Bułka tarta 8
+Kuskus z warzywami|250|100|Kuskus ugotowany 450; Cukinia gotowana 150; Papryka czerwona smażona 80; Cebula smażona 60; Pomidor 80; Oliwa z oliwek 20
+Curry z ciecierzycy|350|100|Ciecierzyca z puszki 400; Mleko kokosowe z puszki 200; Pomidory z puszki 300; Cebula smażona 100; Szpinak gotowany 100; Olej rzepakowy 15
+Dal z soczewicy|300|100|Soczewica ugotowana 600; Mleko kokosowe z puszki 120; Pomidory z puszki 250; Cebula smażona 80; Olej rzepakowy 20
+Butter chicken|350|100|Pierś z kurczaka smażona 500; Passata pomidorowa 350; Śmietanka 30% 150; Masło 35; Cebula smażona 80
+Kwaśnica|350|92|Woda 1500; Kapusta kiszona 500; Żeberka wieprzowe surowe 300; Ziemniaki surowe 300; Cebula surowa 60
+Zupa owocowa|350|95|Woda 1200; Wiśnie 500; Cukier 90; Śmietana 18% 120; Makaron suchy 80; Mąka ziemniaczana 15
+Gazpacho|300|100|Pomidor 700; Ogórek ze skórką 200; Papryka czerwona surowa 150; Cebula surowa 40; Oliwa z oliwek 35; Chleb pszenny 50
+Langosz|250|92|Mąka pszenna 500; Mleko 2% 150; Woda 150; Drożdże świeże 20; Olej rzepakowy 90; Śmietana 18% 250; Ser żółty gouda 200
+Sałatka owocowa|200|100|Jabłko 100; Banan 100; Pomarańcza 100; Kiwi 60; Winogrona 60
+Club sandwich|280|100|Chleb tostowy 85; Pierś z kurczaka pieczona 70; Boczek wędzony smażony 20; Majonez 20; Pomidor 40; Sałata lodowa 20; Jajko na twardo 25
+Napoleonka|120|100|Ciasto francuskie 35; Mleko 3,2% 60; Cukier 13; Żółtko 7; Mąka ziemniaczana 5; Masło 7
+Wuzetka|120|92|Mąka pszenna 130; Kakao 30; Jajko 220; Cukier 220; Śmietanka 30% 600; Dżem 100; Czekolada gorzka 45-59% 80
+Karpatka|120|85|Mąka pszenna 150; Masło 250; Jajko 275; Woda 250; Mleko 3,2% 750; Cukier 150; Żółtko 40; Mąka ziemniaczana 50
+Beza|20|72|Białko jaja 200; Cukier 400
+Pavlova|150|88|Białko jaja 200; Cukier 330; Śmietanka 30% 330; Mascarpone 120; Truskawki 300; Borówki 100
+Jagodzianka|110|90|Mąka pszenna 500; Mleko 3,2% 230; Cukier 110; Masło 80; Jajko 110; Drożdże świeże 30; Borówki 400
+Obwarzanek|100|86|Mąka pszenna 500; Woda 270; Cukier 30; Olej rzepakowy 20; Drożdże świeże 15; Mak 15
+Drożdżówka z kruszonką|90|88|Mąka pszenna 600; Mleko 3,2% 250; Cukier 150; Masło 170; Jajko 165; Drożdże świeże 40
+Oponki serowe|50|88|Twaróg półtłusty 500; Mąka pszenna 400; Cukier 80; Jajko 110; Śmietana 18% 50; Olej rzepakowy 110; Cukier puder 30
+Tarta z owocami|120|92|Mąka pszenna 250; Masło 130; Cukier 100; Żółtko 40; Mleko 3,2% 400; Mąka ziemniaczana 35; Truskawki 350; Borówki 100
+Aperol spritz|200|100|Prosecco 90; Wino deserowe słodkie 60; Woda gazowana 50
+Mojito|250|100|Rum 45; Cukier 15; Sok z limonki 20; Woda gazowana 170
+Owoce mieszane|100|100|Jabłko 100; Banan 60; Truskawki 80; Borówki 40; Pomarańcza 60
+Ciasto z owocami|100|88|Mąka pszenna 300; Cukier 150; Jajko 220; Olej rzepakowy 110; Truskawki 250; Śliwka 250
+Ciasto marchewkowe|100|88|Mąka pszenna 250; Cukier 200; Jajko 220; Olej rzepakowy 170; Marchew 350; Orzechy włoskie 80; Mascarpone 200; Cukier puder 40
+Bakłażan faszerowany|300|80|Bakłażan surowy 900; Mięso mielone wieprzowe surowe 400; Cebula surowa 100; Passata pomidorowa 200; Mozzarella tarta 100; Oliwa z oliwek 30
+Pieczarki faszerowane|150|78|Pieczarki surowe 500; Mozzarella tarta 120; Szynka 60; Cebula surowa 60; Bułka tarta 30; Masło 20
+Drink z wódką i colą|240|100|Wódka 40; Cola 200
+Gin z tonikiem|250|100|Gin 45; Tonik 200; Cytryna 5
+Whisky z colą|240|100|Whisky 40; Cola 200
+Cuba libre|240|100|Rum 50; Cola 180; Sok z limonki 10
+Krwawa Mary|200|100|Wódka 45; Sok pomidorowy 145; Sok z cytryny 10
+Sex on the beach|250|100|Wódka 40; Likier kokosowy 20; Sok pomarańczowy 100; Sok żurawinowy 90
+Kamikaze|120|100|Wódka 65; Cukier 14; Sok z cytryny 30; Woda 15
+Long Island|250|100|Wódka 15; Rum 15; Gin 15; Tequila 15; Likier ziołowy 15; Sok z cytryny 25; Cola 100; Woda 50
+Tequila sunrise|240|100|Tequila 45; Sok pomarańczowy 170; Syrop owocowy 15; Woda 10
+Sangria|200|100|Wino czerwone wytrawne 750; Sok pomarańczowy 250; Cukier 60; Pomarańcza 150; Jabłko 100
+Wściekły pies|60|100|Wódka 40; Syrop owocowy 15; Woda 5
+Babka ziemniaczana|250|80|Ziemniaki surowe 1000; Boczek wędzony surowy 150; Cebula surowa 150; Jajko 110; Mąka pszenna 40; Olej rzepakowy 20

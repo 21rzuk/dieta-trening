@@ -3,7 +3,7 @@
    PODST: nazwa|kcal|B|T|W na 100 g|typowa porcja g|porcje domowe (etykieta:gramy;...). Szklanka = 250 ml.
    JEDN: porcje domowe dla produktów z wbudowanej listy BASE (core/foods.js). */
 export const PODST=`Agrest|44|0.9|0.6|10.2|100|szklanka:158
-Ajerkoniak (eggnog)|88|4.5|4.2|8.1|268|szklanka:268
+Eggnog (napój jajeczny)|88|4.5|4.2|8.1|268|szklanka:268
 Amarantus suchy|371|13.6|7|65.2|60|szklanka:204
 Amarantus ugotowany|102|3.8|1.6|18.7|150|szklanka:260
 Ananas z puszki (w soku)|60|0.5|0.1|15.6|26|szt.:26;szklanka:191
@@ -14,7 +14,7 @@ Antrykot (rib eye) surowy|154|21.9|7.4|0|150|
 Antrykot z tłuszczem grillowany|271|24.9|19|0|251|stek:251
 Antrykot z tłuszczem surowy|228|19.3|16.7|0.1|150|stek:326
 Anyż|337|17.6|15.9|50|2.1|łyżka:6.7;łyżeczka:2.1
-Babka piaskowa|389|5.2|17.9|52.5|30|szt.:30
+Babka piaskowa|389|5.2|17.9|52.5|70|szt.:70
 Bagietka|272|10.8|2.4|51.9|100|
 Bajgiel cynamonowy z rodzynkami|274|9.8|1.7|55.2|105|szt.:105;mała szt.:69;duża szt.:131
 Bajgiel pszenny|250|10.2|1.5|48.9|98|szt.:98
@@ -63,10 +63,10 @@ Brukselka surowa|43|3.4|0.3|8.9|100|szklanka:93
 Brzoskwinie suszone|239|3.6|0.8|61.3|30|szklanka:169
 Brzoskwinie z puszki w soku|44|0.6|0|11.6|100|szklanka:264
 Brzoskwinie z puszki w syropie|72|0.5|0.2|18.4|100|plaster:13;szklanka:235
-Budyń czekoladowy gotowy|142|2.1|4.6|23|100|
-Budyń czekoladowy na mleku 2%|111|3.3|2.1|19.8|100|szklanka:270
-Budyń waniliowy gotowy|130|1.4|3.8|22.6|100|
-Budyń waniliowy na mleku 2%|101|2.9|1.7|18.5|100|szklanka:270
+Budyń czekoladowy gotowy|142|2.1|4.6|23|150|
+Budyń czekoladowy na mleku 2%|111|3.3|2.1|19.8|250|szklanka:270
+Budyń waniliowy gotowy|130|1.4|3.8|22.6|150|
+Budyń waniliowy na mleku 2%|101|2.9|1.7|18.5|250|szklanka:270
 Bulgur suchy|342|12.3|1.3|75.9|60|szklanka:148
 Bulgur ugotowany|83|3.1|0.2|18.6|150|łyżka:8.4;szklanka:192
 Bulion drobiowy (rosół)|6|0.6|0.2|0.4|263|szklanka:263
@@ -113,10 +113,10 @@ Chipsy z pity|457|11.8|15.2|68.3|30|
 Chipsy ziemniaczane solone|532|6.4|34|53.8|30|
 Chleb brązowy z puszki|195|5.2|1.5|43.3|45|kromka:45
 Chleb cynamonowy|253|7|5.3|44.4|28|kromka:28
-Chleb pszenno-razowy|274|10.7|4.5|47.5|29|kromka:29
-Chleb pszenny jasny|238|10.7|2.1|43.9|28|kromka:28
-Chleb razowy pełnoziarnisty|252|12.4|3.5|42.7|32|kromka:32
-Chleb wieloziarnisty|265|13.4|4.2|43.3|26|kromka:26
+Chleb pszenno-razowy|274|10.7|4.5|47.5|35|kromka:35
+Chleb pszenny jasny|238|10.7|2.1|43.9|35|kromka:35
+Chleb razowy pełnoziarnisty|252|12.4|3.5|42.7|40|kromka:40
+Chleb wieloziarnisty|265|13.4|4.2|43.3|40|kromka:40
 Chleb włoski (ciabatta)|259|9.5|2.7|48.1|29|kromka:29
 Chleb z rodzynkami|274|7.9|4.4|52.3|32|kromka:32
 Chleb ziemniaczany|266|12.5|3.1|47.1|32|kromka:32
@@ -217,9 +217,9 @@ Fasola mała biała ugotowana|140|8.2|0.6|26.1|150|szklanka:192
 Fasola mung sucha|347|23.9|1.1|62.6|60|łyżka:13;szklanka:219
 Fasola mung ugotowana|105|7|0.4|19.1|150|szklanka:213
 Fasola pinto ugotowana|143|9|0.7|26.2|150|łyżka:11;szklanka:181
-Fasola w sosie pomidorowym (baked beans)|94|4.8|0.4|21.1|100|szklanka:268
-Fasola z wieprzowiną w sosie pomidorowym|94|5.2|0.9|18.7|100|szklanka:260
-Fasolka po bretońsku domowa|155|5.5|5.2|21.6|100|szklanka:267
+Fasola w sosie pomidorowym (baked beans)|94|4.8|0.4|21.1|200|szklanka:268
+Fasola z wieprzowiną w sosie pomidorowym|94|5.2|0.9|18.7|200|szklanka:260
+Fasolka po bretońsku domowa|155|5.5|5.2|21.6|300|szklanka:267
 Fasolka szparagowa z puszki|21|1.1|0.4|4.2|100|szklanka:143
 Fasolka szparagowa zielona gotowana|35|1.9|0.3|7.9|100|szklanka:132
 Fasolka szparagowa zielona surowa|31|1.8|0.2|7|100|szklanka:106
@@ -243,7 +243,7 @@ Gęś bez skóry surowa|161|22.8|7.1|0|150|
 Gęś ze skórą pieczona|305|25.2|21.9|0|150|
 Gęś ze skórą surowa|371|15.9|33.6|0|150|
 Gin|250|0|0|0.1|47|kieliszek 50 ml:47
-Ginger ale|34|0|0|8.8|52|kieliszek 50 ml:52
+Ginger ale|34|0|0|8.8|250|szklanka:250;puszka:330
 Gluten pszenny|370|75.2|1.9|13.8|10|
 Gorczyca mielona|508|26.1|36.2|28.1|2|łyżka:6.3;łyżeczka:2
 Gouda|356|24.9|27.4|2.2|30|
@@ -645,8 +645,8 @@ Odżywka białkowa sojowa|388|55.6|5.6|28.9|30|
 Ogórek konserwowy (koperkowy)|12|0.5|0.3|2.4|35|szt.:35;duża szt.:135;plaster:7;szklanka:151
 Ogórek obrany|10|0.6|0.2|2.2|201|szt.:201;mała szt.:158;duża szt.:280;plaster:7
 Ogórek ze skórką|15|0.7|0.1|3.6|100|szklanka:110
-Okoń pieczony|117|24.9|1.2|0|46|filet:46
-Okoń słodkowodny pieczony|146|24.2|4.7|0|62|filet:62
+Okoń pieczony|117|24.9|1.2|0|150|filet:46
+Okoń słodkowodny pieczony|146|24.2|4.7|0|150|filet:62
 Okoń słodkowodny surowy|114|18.9|3.7|0|79|filet:79
 Okoń surowy|91|19.4|0.9|0|60|filet:60
 Okra surowa|33|1.9|0.2|7.5|100|szklanka:106
@@ -684,7 +684,7 @@ Otręby pszenne|216|15.6|4.2|64.5|10|szklanka:61
 Owies|389|16.9|6.9|66.3|50|szklanka:165
 Owoce czarnego bzu|73|0.7|0.5|18.4|100|szklanka:153
 Owoce kandyzowane|322|0.3|0.1|82.7|20|
-Owsianka na wodzie|71|2.5|1.5|12|100|łyżka:15;szklanka:247
+Owsianka na wodzie|71|2.5|1.5|12|300|łyżka:15;szklanka:247
 Ozór wieprzowy duszony|271|24.1|18.6|0|100|
 Ozór wieprzowy surowy|225|16.3|17.2|0|150|
 Ozór wołowy gotowany|284|19.3|22.3|0|150|
@@ -817,10 +817,10 @@ Przekąska owocowa (skórka)|359|1|2.7|82.8|20|
 Przepiórka pieczona|227|25.1|14.1|0|150|
 Przepiórka surowa|192|19.6|12.1|0|150|
 Przyprawa do tacos|322|4.5|0|58|2.9|łyżeczka:2.9
-Pstrąg hodowlany pieczony|168|23.8|7.4|0|71|filet:71
-Pstrąg hodowlany surowy|141|19.9|6.2|0|79|filet:79
-Pstrąg pieczony|190|26.6|8.5|0|62|filet:62
-Pstrąg surowy|148|20.8|6.6|0|79|filet:79
+Pstrąg hodowlany pieczony|168|23.8|7.4|0|150|filet:71
+Pstrąg hodowlany surowy|141|19.9|6.2|0|150|filet:79
+Pstrąg pieczony|190|26.6|8.5|0|150|filet:62
+Pstrąg surowy|148|20.8|6.6|0|150|filet:79
 Pumpernikiel|250|8.7|3.1|47.5|26|kromka:26
 Puree z dyni z puszki|34|1.1|0.3|8.1|100|szklanka:259
 Puree ziemniaczane z mlekiem i masłem|113|1.9|4.2|16.8|100|szklanka:222
@@ -852,7 +852,7 @@ Ryż dziki suchy|357|14.7|1.1|74.9|60|szklanka:169
 Ryż dziki ugotowany|101|4|0.3|21.3|150|szklanka:173
 Ryż kleisty suchy|370|6.8|0.6|81.7|60|szklanka:195
 Ryż kleisty ugotowany|97|2|0.2|21.1|150|szklanka:184
-Ryż na mleku (deser)|108|3.2|2.1|18.4|100|szklanka:182
+Ryż na mleku (deser)|108|3.2|2.1|18.4|250|szklanka:182
 Ryż parboiled suchy|374|7.5|1|80.9|60|szklanka:195
 Ryż parboiled ugotowany|123|2.9|0.4|26.1|150|szklanka:167
 Ryż preparowany (dmuchany)|402|6.3|0.5|89.8|30|szklanka:15
@@ -870,7 +870,7 @@ Sałata masłowa|13|1.4|0.2|2.2|50|liść:15;główka:163;szklanka:58
 Sałata rzymska|17|1.2|0.3|3.3|50|liść:6;szklanka:50
 Sałata zielona liściasta|15|1.4|0.1|2.9|50|liść:4.8;główka:360;szklanka:38
 Sałatka z tuńczykiem|187|16|9.3|9.4|150|szklanka:217
-Sałatka ziemniaczana|143|2.7|8.2|11.2|100|szklanka:264
+Sałatka ziemniaczana|143|2.7|8.2|11.2|150|szklanka:264
 Salsa|29|1.5|0.2|6.6|30|łyżka:18;szklanka:275
 Sandacz pieczony|119|24.5|1.6|0|124|filet:124
 Sandacz surowy|93|19.1|1.2|0|159|filet:159
@@ -1036,7 +1036,7 @@ Tarta cytrynowa z bezą|268|1.5|8.7|47.2|113|szt.:113
 Tarta z orzechami pekan|407|4.5|16.7|59.6|100|
 Tempeh|192|20.3|10.8|7.6|100|szklanka:175
 Tempeh gotowany|195|19.9|11.4|7.6|150|
-Tilapia pieczona|128|26.1|2.6|0|87|filet:87
+Tilapia pieczona|128|26.1|2.6|0|150|filet:87
 Tilapia surowa|96|20.1|1.7|0|116|filet:116
 Toffi|560|1.1|32.8|64.7|24|szt.:12
 Tofu miękkie|61|7.2|3.7|1.2|120|szt.:120;szklanka:262
@@ -1059,7 +1059,7 @@ Turbot surowy|95|16.1|3|0|150|
 Twarożek chudy (bez śmietanki)|72|10.3|0.3|6.7|150|szklanka:153
 Tymianek suszony|276|9.1|7.4|63.9|1|łyżka:2.7;łyżeczka:1
 Tymianek świeży|101|5.6|1.7|24.4|0.8|łyżeczka:0.8
-Udko kacze pieczone|217|26.8|11.4|0|92|noga:92
+Udko kacze pieczone|217|26.8|11.4|0|130|noga:130
 Udko z kurczaka bez skóry gotowane|195|25|9.8|0|110|udko:55
 Udko z kurczaka bez skóry pieczone|179|24.8|8.2|0|116|udko:116
 Udko z kurczaka bez skóry smażone|218|28.2|10.3|1.2|104|udko:52
@@ -1189,9 +1189,9 @@ Makaron pełnoziarnisty suchy|szklanka:96
 Ziemniaki|szt.:213;mała szt.:170;duża szt.:369;szklanka:158
 Płatki owsiane|szklanka:86
 Musli|szklanka:129
-Chleb pszenny|kromka:28
-Chleb żytni|kromka:32
-Chleb pełnoziarnisty|kromka:32
+Chleb pszenny|kromka:35
+Chleb żytni|kromka:40
+Chleb pełnoziarnisty|kromka:40
 Bułka kajzerka|szt.:57
 Tortilla pszenna|szt.:48
 Wafle ryżowe|szt.:9
@@ -1207,7 +1207,7 @@ Borówki|szklanka:156
 Maliny|szklanka:130
 Arbuz|cząstka:286;szklanka:163
 Kiwi|szt.:69;szklanka:190
-Awokado|szklanka:158
+Awokado|szt.:140;szklanka:158
 Daktyle suszone|szt.:7.1;szklanka:155
 Pomidor|szt.:123;mała szt.:91;duża szt.:182;plaster:20
 Ogórek|szklanka:110
@@ -1263,7 +1263,7 @@ Kasza gryczana ugotowana|szklanka:178
 Kasza jaglana ugotowana|szklanka:184
 Komosa ryżowa sucha|szklanka:180
 Ryż brązowy suchy|szklanka:195
-Chleb tostowy|kromka:29;szklanka:48
+Chleb tostowy|kromka:25
 Pieczywo chrupkie|szt.:10;szklanka:58
 Mąka pszenna|szklanka:132
 Granola|szklanka:129
@@ -1280,7 +1280,7 @@ Rukola|liść:2;szklanka:21
 Fasola biała z puszki|szklanka:277
 Pomidory z puszki|szt.:111;mała szt.:82;duża szt.:164;łyżka:15
 Oliwki|szt.:2.7
-Ananas|plaster:175;szklanka:174
+Ananas|plaster:84;szklanka:174
 Mango|szt.:336;szklanka:174
 Śliwki|szt.:66;szklanka:174
 Brzoskwinia|szt.:150;mała szt.:130;duża szt.:175;szklanka:163

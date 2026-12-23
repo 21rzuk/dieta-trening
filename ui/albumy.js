@@ -1,10 +1,10 @@
 /* Treningi jako płyty: okładki w Historii, okładka z utworem po treningu i w szczegółach treningu.
    Same liczenie i tytuły są w core/plyty.js. Rysowanie (okladki.js) wczytuje się przy pierwszej okładce, a muzyka (tasma.js i bit11.mp3)
    dopiero po „Graj”, więc start aplikacji na nic z tego nie czeka. Dźwięk nigdy nie rusza sam. */
-import {S,wsorted} from '../core/state.js?v=1.41.1';
-import {dlabel,dshort,num,pl} from '../core/util.js?v=1.41.1';
-import {cdist} from '../core/trening.js?v=1.41.1';
-import {albums,setTxt} from '../core/plyty.js?v=1.41.1';
+import {S,wsorted} from '../core/state.js?v=1.44.0';
+import {dlabel,dshort,num,pl} from '../core/util.js?v=1.44.0';
+import {cdist} from '../core/trening.js?v=1.44.0';
+import {albums,setTxt} from '../core/plyty.js?v=1.44.0';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
 
@@ -17,7 +17,7 @@ export const albumOf=(id,bez)=>{if(!bez)count();return A[id]||null};
 
 /* ---------- okładki ---------- */
 let draw=null,loading=null;const done=new Map;
-const load=()=>loading??=import('./okladki.js?v=1.41.1').then(async m=>{await m.ready();draw=m.cover}).catch(()=>{loading=null}); // bez sieci i bez pamięci: zostaje czarny kwadrat z tytułem
+const load=()=>loading??=import('./okladki.js?v=1.44.0').then(async m=>{await m.ready();draw=m.cover}).catch(()=>{loading=null}); // bez sieci i bez pamięci: zostaje czarny kwadrat z tytułem
 const px=el=>Math.round(el.clientWidth*Math.min(devicePixelRatio||1,3));
 function put(el){const a=A[el.dataset.cv];if(!a||!el.clientWidth)return;const n=px(el),k=[a.id,a.nr,a.title,a.reps,a.kg,a.rec,n].join('|');
   let c=done.get(k);if(!c||c.isConnected&&c.parentNode!==el){c=document.createElement('canvas');draw(c,a,n);done.set(k,c);if(done.size>12)done.delete(done.keys().next().value)}
@@ -50,7 +50,7 @@ function silence(){ // 50 ms ciszy: play() w chwili dotknięcia odblokowuje dźw
   return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
 let quiet;
 async function song(a){const k=a.id+'|'+a.reps+'|'+a.kg+'|'+a.sets;if(mem.has(k))return mem.get(k);
-  const T=await import('./tasma.js?v=1.41.1');
+  const T=await import('./tasma.js?v=1.44.0');
   bit??=(async()=>{const q=await fetch('bit11.mp3?v=1');if(!q.ok)throw new Error('bit '+q.status);return T.loadBit(new File([await q.blob()],'bit11.mp3'))})();
   let b;try{b=await bit}catch(e){bit=null;throw e}
   const x=await T.flip(b,a);x.url=URL.createObjectURL(x.blob);mem.set(k,x);

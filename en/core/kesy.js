@@ -3,11 +3,11 @@
    l: gramy jednej garści, talerza albo porcji, gdy sztuk nikt nie liczy, z: ile części ma całość, gdy to coś znaczy („3 z 8 kawałków”), reszta to słowa z J}.
    Rysunek wybiera rzeczownik, który stoi w nazwie najwcześniej i przed „z”, „w”, „o” (jak regula() w core/miary.js), a gdy żaden nie pasuje, grupa produktu.
    Waga części: miara zapisana przy produkcie (kromka, szt., szklanka), a bez niej taka, żeby zwykła porcja była równą liczbą części. Bez DOM. Test: tests/kesy.js. */
-import {nz} from './util.js?v=1.41.1';
-import {BASE,grpAt} from './foods.js?v=1.41.1';
-import {miary,regula,typG} from './miary.js?v=1.41.1';
+import {nz} from './util.js?v=1.44.0';
+import {BASE,grpAt} from './foods.js?v=1.44.0';
+import {miary,regula,typG} from './miary.js?v=1.44.0';
 
-import {plFood} from './jezyk.js?v=1.41.1';
+import {plFood} from './jezyk.js?v=1.44.0';
 /* słowa: s = [1, 2 i więcej], c = całość, m = odrobina, k = co mówi pusty talerz. Ten blok wstawia tools/en.js zamiast polskiego (źródło: i18n/kesy.en.js). */
 const sl=(a,b,c,k,m)=>({s:[a,b||a+'s'],c,k,m});
 const J={
@@ -121,6 +121,9 @@ const T=[
   [/\b(serek|serki)\b.*(kanapk|smietank|kremow|topion|ziol|almette|czosn|szczyp|chrzan)|\bser (smietank|kremow|smarown|topion\w*(?!.*plast))\w*/,'lyzka:krem'],
   [/\b(mak[ai]|skrobi\w*|cukier|cukru|ksylitol|erytr\w*|stewi\w*|slodzik\w*|proszek|soda|drozdze|zelatyn\w*|bulk\w* tart\w*|panko|panierk\w*|przypraw\w*|sol|pieprz|cynamon|kurkum\w*|oregano|bazyli\w*|tymianek|rozmaryn|majeranek|kmin\w*|kumin|kardamon|gozdziki|anyz|estragon|szalwi\w*|kolendr\w*|koper\w*|natka|pietruszk\w*|szczypior\w*|miet[ay]|imbir|czosnek|chili|curry|kakao(?! na mlek)|otreb\w*|zarodki|blonnik|siemie|sezam|chia|mak|wiork\w*|kreatyn\w*|parmezan|pecorino|grana padano|mleko w proszku|kapary)\b/,'lyzka:proszek'],[/\bpapryk\w* .*(mielon|wedzona)/,'lyzka:proszek'],
   // dania do ręki i na talerz
+  [/\b(tacos?|quesadill\w*)\b|\bfalafel\w* w (pic|tortil|bul)/,'wrap'],[/\b(kwasnica|pho|tom yum|dal|butter chicken)\b|\bcurry z ciecierz/,'miska:zupa'],[/\bgyoza/,'kupka:pierog'],
+  [/\b(napoleonk\w*|kremowk\w*|wuzetk\w*|karpatk\w*|bez[ay]|pavlova|tiramisu|mazurek)\b/,'ciasto'],[/\bjagodziank\w*/,'bulka'],[/\bobwarzan\w*/,'paczek:donut'],
+  [/\baperol\w*/,'wino'],[/\bajerkoniak/,'wino:setka'],[/\b(mojito|drink z|gin z tonikiem|whisky z cola|cuba libre|krwawa mary|sex on the beach|long island|tequila sunrise)\b/,'szklanka:sok'],[/\b(kamikaze|wsciekly pies)\b/,'wino:setka'],[/^sangria/,'wino'],
   [/\b(pizz\w+|pinsa)/,'pizza'],[/\b(hot ?dog\w*|zapiekank\w*)/,'wrap:hotdog'],[/\b(kebab|rollo|wrap\w*|burrito|gyros)|\btortill\w* (z|ze) /,'wrap'],[/\btortill\w*/,'placki:tortilla'],[/\b(hamburger|cheeseburger|burger)\w*/,'burger'],[/\b(kanapk\w*|sandwich|panini)|\b(tosty?|bajgiel) (z|ze) /,'burger:kanapka'],[/\b(sushi|maki|nigiri)\b/,'sushi'],
   [/\b(pierogi leniwe|leniwe|kopytk\w*|gnocchi)/,'kupka:kluska'],[/\b(pierog\w*|pierozk\w*|uszka|knedl\w*)/,'kupka:pierog'],[/\b(pyz\w*|kluski (slask|na parze)\w*|pulpet\w*|klops\w*|falafel\w*|kulki)/,'kupka:kulka'],[/\bnalesnik\w*/,'placki:nalesnik'],[/\b(placki|placuszk\w*|racuch\w*|pancake\w*|krokiet\w*|syrnik\w*)/,'placki'],
   [/\b(frytk\w*|paluszki (rybne|krabow|serow)\w*)/,'frytki'],[/\b(ziemniak\w*|batat\w*)\b(?!.*(puree|zupa|salat))/,'kupka:ziemniak'],[/\b(zup[ay]|rosol|barszcz\w*|zurek|krupnik|kapusniak|flaki|chlodnik|gazpacho|bulion\w*|grochowk\w*|fasolowk\w*|krem (z|ze)|leczo|gulasz\w*|fasolk\w* po bret\w*)\b/,'miska:zupa'],[/\bsalatk\w*|\bsurowk\w*|\bmizeria|\bsalat[ay]\b/,'miska:salata'],

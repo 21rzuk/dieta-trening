@@ -1,0 +1,69 @@
+# Jedzenie na mieście i nazwy z sieci, tak jak się je mówi: wpis | co ma wyjść (kawałek nazwy bez ogonków = gramy; bez gramów: ma tylko być). Źle, gdy gramy odbiegają ponad 1,3 raza, czegoś brakuje, coś jest dodatkowo albo „nie znam”. Sprawdza tests/zdanie-kcal.js.
+big mac i frytki|big mac=235;frytki srednie=114
+zestaw big mac|big mac=235;frytki srednie=114
+zestaw big mac z colą zero|big mac=235;frytki srednie=114;cola zero=330
+powiększony zestaw big mac i cola|big mac=235;frytki duze=150;cola=330
+zestaw mcroyal z frytkami i colą|mcroyal=214;frytki srednie=114;cola=330
+big mac w zestawie|big mac=235;frytki srednie=114
+dwa big maki i frytki|big mac=470;frytki srednie=114
+big maka i frytki|big mac=235;frytki srednie=114
+wieśmak i małe frytki|wiesmac=233;frytki male=80
+mac royal i frytki|mcroyal=214;frytki srednie=114
+mc chicken i cola|mcchicken=189;cola=330
+mak wrap z kurczakiem|mcwrap.*kurcz=274
+mc double i duże frytki|mcdouble=162;frytki duze=150
+dwa cheeseburgery i małe frytki|cheeseburger=240;frytki male=80
+hamburger z mcdonalda|hamburger=106
+nuggetsy z maka 6 sztuk|mcnuggets 6=109
+sześć nuggetsów z maka i sos barbecue|mcnuggets 6=109;sos barbecue=29
+mc flurry lion|mcflurry lion=159
+lody z maka|lody.*mcdonald=151
+duże frytki z maka|frytki duze.*mcdonald=150
+kawa i mc muffin|kawa=250;mcmuffin=117
+w macu cheeseburger i frytki|cheeseburger=120;frytki srednie=114
+w kfc longer i frytki|longer=127;frytki.*kfc=80
+trzy stripsy z kfc|strips.*kfc=96
+pięć hot wingsów|hot wings.*kfc=180
+zestaw zinger|zinger=170;frytki.*kfc=80
+kebab box|kebab box=312
+hot dog ze stacji|hot dog=150
+zapiekanka z żabki|zapiekanka=200
+pizza z dominos|pizza=300
+latte ze starbucksa|latte=250
+burger z burger kinga|burger=300
+zestaw whopper|burger wolowy=220;frytki=150
+zestaw burger i cola|burger=300;frytki=150;cola=330
+zestaw sushi|sushi zestaw=250
+schabowy, ziemniaki i zestaw surówek|schabowy=150;ziemniaki=250;surowka=150
+sub z kurczakiem|kanapka z kurczakiem=150
+średni popcorn i cola|popcorn=100;cola=330
+duży popcorn w kinie i cola zero|popcorn=150;cola zero=330
+popcorn w kinie|popcorn=100
+kawa i popcorn|kawa=250;popcorn=30
+kurczak w cieście z ryżem i surówką|kurczak w panierce=150;ryz=200;surowka=150
+kawa i mini pizza|kawa=250;pizza=150
+muffinka i kawa|muffinka z borowkami=113;kawa=250
+muffinka angielska z jajkiem|muffinka angielska=57;jajko=56
+sznycel z ziemniakami|schabowy=150;ziemniaki=250
+sznycel cielęcy 150 g|cielecy=150
+ziemniaki z jajkiem sadzonym|ziemniaki=250;sadzon=50
+szpinak z dwoma jajkami sadzonymi|szpinak=100;sadzon=100
+pierożki chińskie 6 sztuk|gyoza=150
+chleb z mąki żytniej|chleb zytni=40
+naleśniki z mąki gryczanej z serem|nalesniki z serem=200
+kluski w maku|kluski z makiem=100
+bułka z makiem i kawa|bulka=60;mak=10;kawa=250
+zestaw nuggetsów i cola|nugget=108;frytki=150;cola=330
+zestaw nuggetsów dziewięć sztuk z ketchupem|nugget=162;frytki=150;ketchup=20
+zestaw 9 nuggetsów z maka i cola|nugget=164;frytki srednie=114;cola=330
+zestaw stripsów z kfc trzy sztuki|strips.*kfc=96;frytki.*kfc=80
+dwa zestawy big mac|big mac=470;frytki srednie=228
+dwa zestawy nuggetsów|nugget=216;frytki=150
+byłem na macu, dwa cheeseburgery i cola|cheeseburger.*mcdonald=240;cola=330
+mcdonald's big mac i małe frytki|big mac=235;frytki male=80
+kfc: longer, frytki i cola|longer=127;frytki.*kfc=80;cola=330
+kfc twister i frytki|twister=226;frytki.*kfc=80
+mak: big mac i frytki|big mac=235;frytki srednie=114
+żabka hot dog i kawa|hot dog=150;kawa=250
+mak i miód|mak=10;miod=15
+maca z masłem|maca=5;maslo=10

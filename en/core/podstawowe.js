@@ -14,7 +14,7 @@ Ribeye steak, lean, raw|154|21.9|7.4|0|150|
 Ribeye steak with fat, grilled|271|24.9|19|0|251|steak:251
 Ribeye steak with fat, raw|228|19.3|16.7|0.1|150|steak:326
 Anise seed|337|17.6|15.9|50|2.1|tbsp:6.7;tsp:2.1
-Pound cake|389|5.2|17.9|52.5|30|pc:30
+Pound cake|389|5.2|17.9|52.5|70|pc:70
 Baguette|272|10.8|2.4|51.9|100|
 Cinnamon raisin bagel|274|9.8|1.7|55.2|105|pc:105;small pc:69;large pc:131
 Plain bagel|250|10.2|1.5|48.9|98|pc:98
@@ -63,10 +63,10 @@ Brussels sprouts, raw|43|3.4|0.3|8.9|100|cup:93
 Peaches, dried|239|3.6|0.8|61.3|30|cup:169
 Peaches, canned in juice|44|0.6|0|11.6|100|cup:264
 Peaches, canned in syrup|72|0.5|0.2|18.4|100|slice:13;cup:235
-Chocolate pudding, ready to eat|142|2.1|4.6|23|100|
-Chocolate pudding made with 2% milk|111|3.3|2.1|19.8|100|cup:270
-Vanilla pudding, ready to eat|130|1.4|3.8|22.6|100|
-Vanilla pudding made with 2% milk|101|2.9|1.7|18.5|100|cup:270
+Chocolate pudding, ready to eat|142|2.1|4.6|23|150|
+Chocolate pudding made with 2% milk|111|3.3|2.1|19.8|250|cup:270
+Vanilla pudding, ready to eat|130|1.4|3.8|22.6|150|
+Vanilla pudding made with 2% milk|101|2.9|1.7|18.5|250|cup:270
 Bulgur, dry|342|12.3|1.3|75.9|60|cup:148
 Bulgur, cooked|83|3.1|0.2|18.6|150|tbsp:8.4;cup:192
 Chicken broth|6|0.6|0.2|0.4|263|cup:263
@@ -113,10 +113,10 @@ Pita chips|457|11.8|15.2|68.3|30|
 Potato chips, salted|532|6.4|34|53.8|30|
 Boston brown bread, canned|195|5.2|1.5|43.3|45|slice:45
 Cinnamon bread|253|7|5.3|44.4|28|slice:28
-Wheat bread|274|10.7|4.5|47.5|29|slice:29
-White bread, soft|238|10.7|2.1|43.9|28|slice:28
-Whole wheat bread|252|12.4|3.5|42.7|32|slice:32
-Multigrain bread|265|13.4|4.2|43.3|26|slice:26
+Wheat bread|274|10.7|4.5|47.5|35|slice:35
+White bread, soft|238|10.7|2.1|43.9|35|slice:35
+Whole wheat bread|252|12.4|3.5|42.7|40|slice:40
+Multigrain bread|265|13.4|4.2|43.3|40|slice:40
 Italian bread (ciabatta)|259|9.5|2.7|48.1|29|slice:29
 Raisin bread|274|7.9|4.4|52.3|32|slice:32
 Potato bread|266|12.5|3.1|47.1|32|slice:32
@@ -217,9 +217,9 @@ Navy beans, cooked|140|8.2|0.6|26.1|150|cup:192
 Mung beans, dry|347|23.9|1.1|62.6|60|tbsp:13;cup:219
 Mung beans, cooked|105|7|0.4|19.1|150|cup:213
 Pinto beans, cooked|143|9|0.7|26.2|150|tbsp:11;cup:181
-Baked beans in tomato sauce|94|4.8|0.4|21.1|100|cup:268
-Beans and pork in tomato sauce|94|5.2|0.9|18.7|100|cup:260
-Baked beans, homemade|155|5.5|5.2|21.6|100|cup:267
+Baked beans in tomato sauce|94|4.8|0.4|21.1|200|cup:268
+Beans and pork in tomato sauce|94|5.2|0.9|18.7|200|cup:260
+Baked beans, homemade|155|5.5|5.2|21.6|300|cup:267
 Green beans, canned|21|1.1|0.4|4.2|100|cup:143
 Green beans, cooked|35|1.9|0.3|7.9|100|cup:132
 Green beans, raw|31|1.8|0.2|7|100|cup:106
@@ -243,7 +243,7 @@ Goose without skin, raw|161|22.8|7.1|0|150|
 Goose with skin, roasted|305|25.2|21.9|0|150|
 Goose with skin, raw|371|15.9|33.6|0|150|
 Gin|250|0|0|0.1|47|50 ml shot:47
-Ginger ale|34|0|0|8.8|52|50 ml shot:52
+Ginger ale|34|0|0|8.8|250|cup:250;can:330
 Wheat gluten|370|75.2|1.9|13.8|10|
 Mustard powder|508|26.1|36.2|28.1|2|tbsp:6.3;tsp:2
 Gouda|356|24.9|27.4|2.2|30|
@@ -645,8 +645,8 @@ Soy protein powder|388|55.6|5.6|28.9|30|
 Dill pickles|12|0.5|0.3|2.4|35|pc:35;large pc:135;slice:7;cup:151
 Cucumber, peeled|10|0.6|0.2|2.2|201|pc:201;small pc:158;large pc:280;slice:7
 Cucumber with peel|15|0.7|0.1|3.6|100|cup:110
-Ocean perch, baked|117|24.9|1.2|0|46|fillet:46
-Freshwater perch, baked|146|24.2|4.7|0|62|fillet:62
+Ocean perch, baked|117|24.9|1.2|0|150|fillet:46
+Freshwater perch, baked|146|24.2|4.7|0|150|fillet:62
 Freshwater perch, raw|114|18.9|3.7|0|79|fillet:79
 Ocean perch, raw|91|19.4|0.9|0|60|fillet:60
 Okra, raw|33|1.9|0.2|7.5|100|cup:106
@@ -684,7 +684,7 @@ Wheat bran|216|15.6|4.2|64.5|10|cup:61
 Oats|389|16.9|6.9|66.3|50|cup:165
 Elderberries|73|0.7|0.5|18.4|100|cup:153
 Candied fruit|322|0.3|0.1|82.7|20|
-Oatmeal made with water|71|2.5|1.5|12|100|tbsp:15;cup:247
+Oatmeal made with water|71|2.5|1.5|12|300|tbsp:15;cup:247
 Pork tongue, braised|271|24.1|18.6|0|100|
 Pork tongue, raw|225|16.3|17.2|0|150|
 Beef tongue, cooked|284|19.3|22.3|0|150|
@@ -817,10 +817,10 @@ Fruit leather|359|1|2.7|82.8|20|
 Quail, cooked|227|25.1|14.1|0|150|
 Quail, raw|192|19.6|12.1|0|150|
 Taco seasoning|322|4.5|0|58|2.9|tsp:2.9
-Farmed trout, baked|168|23.8|7.4|0|71|fillet:71
-Farmed trout, raw|141|19.9|6.2|0|79|fillet:79
-Trout, baked|190|26.6|8.5|0|62|fillet:62
-Trout, raw|148|20.8|6.6|0|79|fillet:79
+Farmed trout, baked|168|23.8|7.4|0|150|fillet:71
+Farmed trout, raw|141|19.9|6.2|0|150|fillet:79
+Trout, baked|190|26.6|8.5|0|150|fillet:62
+Trout, raw|148|20.8|6.6|0|150|fillet:79
 Pumpernickel bread|250|8.7|3.1|47.5|26|slice:26
 Pumpkin puree, canned|34|1.1|0.3|8.1|100|cup:259
 Mashed potatoes with milk and butter|113|1.9|4.2|16.8|100|cup:222
@@ -852,7 +852,7 @@ Wild rice, dry|357|14.7|1.1|74.9|60|cup:169
 Wild rice, cooked|101|4|0.3|21.3|150|cup:173
 Sticky rice, dry|370|6.8|0.6|81.7|60|cup:195
 Sticky rice, cooked|97|2|0.2|21.1|150|cup:184
-Rice pudding|108|3.2|2.1|18.4|100|cup:182
+Rice pudding|108|3.2|2.1|18.4|250|cup:182
 Parboiled rice, dry|374|7.5|1|80.9|60|cup:195
 Parboiled rice, cooked|123|2.9|0.4|26.1|150|cup:167
 Puffed rice|402|6.3|0.5|89.8|30|cup:15
@@ -870,7 +870,7 @@ Butterhead lettuce|13|1.4|0.2|2.2|50|leaf:15;head:163;cup:58
 Romaine lettuce|17|1.2|0.3|3.3|50|leaf:6;cup:50
 Green leaf lettuce|15|1.4|0.1|2.9|50|leaf:4.8;head:360;cup:38
 Tuna salad|187|16|9.3|9.4|150|cup:217
-Potato salad|143|2.7|8.2|11.2|100|cup:264
+Potato salad|143|2.7|8.2|11.2|150|cup:264
 Salsa|29|1.5|0.2|6.6|30|tbsp:18;cup:275
 Pike-perch, baked|119|24.5|1.6|0|124|fillet:124
 Pike-perch, raw|93|19.1|1.2|0|159|fillet:159
@@ -1036,7 +1036,7 @@ Lemon meringue pie|268|1.5|8.7|47.2|113|pc:113
 Pecan pie|407|4.5|16.7|59.6|100|
 Tempeh|192|20.3|10.8|7.6|100|cup:175
 Tempeh, cooked|195|19.9|11.4|7.6|150|
-Tilapia, baked|128|26.1|2.6|0|87|fillet:87
+Tilapia, baked|128|26.1|2.6|0|150|fillet:87
 Tilapia, raw|96|20.1|1.7|0|116|fillet:116
 Toffee|560|1.1|32.8|64.7|24|pc:12
 Soft tofu|61|7.2|3.7|1.2|120|pc:120;cup:262
@@ -1059,7 +1059,7 @@ Turbot, raw|95|16.1|3|0|150|
 Dry curd cottage cheese, low-fat|72|10.3|0.3|6.7|150|cup:153
 Thyme, dried|276|9.1|7.4|63.9|1|tbsp:2.7;tsp:1
 Thyme, fresh|101|5.6|1.7|24.4|0.8|tsp:0.8
-Duck leg, roasted|217|26.8|11.4|0|92|leg:92
+Duck leg, roasted|217|26.8|11.4|0|130|leg:130
 Chicken thigh without skin, stewed|195|25|9.8|0|110|thigh:55
 Chicken thigh without skin, roasted|179|24.8|8.2|0|116|thigh:116
 Chicken thigh without skin, fried|218|28.2|10.3|1.2|104|thigh:52
@@ -1189,9 +1189,9 @@ Whole wheat pasta, dry|cup:96
 Potatoes|pc:213;small pc:170;large pc:369;cup:158
 Rolled oats|cup:86
 Muesli|cup:129
-White bread|slice:28
-Rye bread|slice:32
-Whole grain bread|slice:32
+White bread|slice:35
+Rye bread|slice:40
+Whole grain bread|slice:40
 Kaiser roll|pc:57
 Flour tortilla|pc:48
 Rice cakes|pc:9
@@ -1207,7 +1207,7 @@ Blueberries|cup:156
 Raspberries|cup:130
 Watermelon|wedge:286;cup:163
 Kiwi|pc:69;cup:190
-Avocado|cup:158
+Avocado|pc:140;cup:158
 Dried dates|pc:7.1;cup:155
 Tomato|pc:123;small pc:91;large pc:182;slice:20
 Cucumber|cup:110
@@ -1263,7 +1263,7 @@ Buckwheat groats, cooked|cup:178
 Millet, cooked|cup:184
 Quinoa, dry|cup:180
 Brown rice, dry|cup:195
-Toast bread|slice:29;cup:48
+Toast bread|slice:25
 Crispbread|pc:10;cup:58
 Wheat flour|cup:132
 Granola|cup:129
@@ -1280,7 +1280,7 @@ Arugula|leaf:2;cup:21
 Canned white beans|cup:277
 Canned tomatoes|pc:111;small pc:82;large pc:164;tbsp:15
 Olives|pc:2.7
-Pineapple|slice:175;cup:174
+Pineapple|slice:84;cup:174
 Mango|pc:336;cup:174
 Plums|pc:66;cup:174
 Peach|pc:150;small pc:130;large pc:175;cup:163

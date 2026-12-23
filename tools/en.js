@@ -16,7 +16,7 @@ const die = m => { console.error(m); process.exit(1); };
 
 // Paragon, posiłek i plan jednym zdaniem, „Z lodówki”, lista zakupów i stół znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych, i czytnik zdjęć, bo etykiety czyta w każdym języku (core/etykieta.js).
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js'];
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js'];
 
 // Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
 // i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
@@ -28,13 +28,15 @@ const LATKI = {
     ["import {S} from", "import {plFood} from './jezyk.js?v=" + VER + "';\nimport {S} from"],
     ["export const grpAt=n=>{const s=nz(n)", "export const grpAt=n=>{const s=nz(plFood(n))"],
     ["const danie=n=>{const s=nz(n)", "const danie=n=>{const s=nz(plFood(n))"],
+    ["const potrawa=n=>{const s=nz(n)", "const potrawa=n=>{const s=nz(plFood(n))"],
+    ["const slodkie=n=>{const s=nz(n)", "const slodkie=n=>{const s=nz(plFood(n))"],
     ["export const stt=n=>{const s=nz(n)", "export const stt=n=>{const s=nz(plFood(n))"],
     ["return{own:1,ls:[o]};const s=nz(n);", "return{own:1,ls:[o]};n=plFood(n);const s=nz(n);"],
     [/export const DBV='[^']*'/, "export const DBV='en-" + stamp + "'"],
     ["code,product_name,product_name_pl,", "code,product_name,product_name_en,"],
     ["p.product_name_pl||p.product_name", "p.product_name_en||p.product_name"]],
   'core/szukaj.js': [ // bez polskiej odmiany i polskiej mowy potocznej: liczba mnoga i tyle
-    [/import \{stem\} from [^\n]*/, "const stem=w=>w.length<4?w:w.replace(/(ies|y)$/,'').replace(/(o|s|x|ch|sh)es$/,'$1').replace(/([^s])s$/,'$1');"],
+    [/import \{stem,zdrob\} from [^\n]*/, "const zdrob=()=>[],stem=w=>w.length<4?w:w.replace(/(ies|y)$/,'').replace(/(o|s|x|ch|sh)es$/,'$1').replace(/([^s])s$/,'$1');"],
     [/Object\.fromEntries\(Object\.entries\(\{'kurczak'[\s\S]*?\)\);/, '{};'],
     [/const MALE=[^,]*,/, 'const MALE=/^(with|and|of|in|a|the)$/,']],
   'core/miary.js': [["const nzp=n=>nz(n);", "import {plFood} from './jezyk.js?v=" + VER + "';\nconst nzp=n=>nz(plFood(n));"]],
@@ -103,8 +105,16 @@ const LATKI = {
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
     // bez paragonu, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from", "import {kid,kupLista,kupione} from"],
-    [/import \{kandydaci,nazwySieci,posilek,stem,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\n"],
+    [/import \{DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,posilek,przymiotnik,stem,wDaniu,zamiastListy,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\nconst jednaSzt=(q,f)=>{const w=x=>nz(x).split(/[^a-z]+/)[0];return f.raz>1&&f.gs>=15&&w(q)===w(f.name)&&!/s$/.test(w(q))?f.gs:0}; // egg: jedno, eggs: tyle, co ostatnio\n"],
     [/import \{SEK,bialko[^\n]*\n/, ''],
+    // gotowanie głosem i skrót na iPhone'a znają tylko polskie słowa
+    [/import \{bezNazwy,garnek[^\n]*\n/, ''],
+    [/  kuchnia\(\)\{const on=[\s\S]*?(?=  dieta\(\)\{const g)/, ''],
+    ["${SKROT?`<button class=\"row\" data-a=\"settings\" data-s=\"kuchnia\"><div>Mów bez otwierania<small>Skrót na iPhone’a</small></div>${IC.go}</button>`:''}", ''],
+    [/const SKROT=[^\n]*\n/, ''],
+    [/  kuchOn\(\)[^\n]*\n  kuchOff\(\)[^\n]*\n/, ''],
+    [/\$\{S\.settings\.kuch!==undefined\?'[^']*':''\}/, ''],
+    ["kc=saNotatki(raw)?null:calo(", "kc=calo("],
     // stół zna polskie święta i polskie potrawy
     [/import \{STOLY,[^\n]*\n/, ''],
     [/  const zs=!\(swieto\(cur\)[^\n]*\n  if\(zs\)[^\n]*\n  const trwa=zkTrwa\(\)[^\n]*\n  if\(trwa&&!gotowe\)[^\n]*\n/, ''],
@@ -118,11 +128,12 @@ const LATKI = {
     [/const zkX=[^\n]*\n/, ''],
     [/  zk:\{[\s\S]*?(?=  min:\{u:'min')/, ''],
     ["if(d.k==='zak'){dkS='zak';return A.zak()}", ''],
-    ['<button class="btn sec2 wide" data-a="zak">Lista zakupów</button>', ''],
+    ['${zakLink()}', ''],
     [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
-    [/const zSieci2=[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'';\n"],
+    [/import \{zMenu\}[^\n]*\n/, ''], [/const mowB=[^\n]*\n/, "const mowB=()=>'';\n"], [/  \/\* Mówienie: [\s\S]*?pisz\(t\)\},\n/, ''],
+    [/const zSieci2=[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'',porK=raw=>samoK(raw);\n"],
     [/\/\* -+ paragon: [\s\S]*?(?=\/\* -+ własny produkt ze zdjęcia etykiety)/, 'const par=null;\n'],
     ["if(parItem&&!edit)return parPick(f);", ""],
     [/    lsSet\('fit\.skan',k\);loadDB\(\);[\s\S]*?(?=  parFoto\(\))/, '    A.scan()},\n'],

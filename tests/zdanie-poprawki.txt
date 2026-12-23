@@ -1,0 +1,620 @@
+# Wpis zdaniem: poprawianie się w trakcie mówienia, „domowy” i „świeży”, „druga kawa”. wpis|wzorzec od do gramów; … (sprawdza tests/zdanie.js)
+# ktoś się poprawia albo mówi, czego nie było
+dwa jajka, nie, trzy jajka|^jajko 140 175
+dwa jajka nie trzy jajka i chleb|^jajko 140 175; ^chleb 30 40
+dwa jajka, nie, trzy|^jajko 140 175
+ryż 100 gramów, nie, 150 gramów|^ryz 150 150
+kawa, znaczy herbata|^herbata 250 250
+kawa to znaczy herbata z cytryną|^herbata 250 250; ^cytryna 5 70
+pizza, to znaczy pół pizzy|^pizza 150 250
+pizza, to znaczy pół|^pizza 150 250
+kawa, przepraszam, herbata|^herbata 250 250
+banan, nie, jabłko|^jablko 150 200
+banan a nie jabłko|^banan 110 130
+nie banan tylko jabłko|^jablko 150 200
+kawa i banan, nie, jabłko|^kawa 200 300; ^jablko 150 200
+zamiast ziemniaków frytki i schabowy|^frytki 100 200; ^kotlet schab 100 180
+schabowy z frytkami zamiast ziemniaków|^kotlet schab 100 180; ^frytki 100 200
+schabowy z ziemniakami bez surówki|^kotlet schab 100 180; ^ziemniak 200 300
+nie jadłem chleba, tylko zupa pomidorowa|^zupa pom 300 450
+nie piłem kawy, tylko herbatę|^herbata 250 250
+kawa bez mleka i cukru|^kawa czarna 250 250
+burger bez bułki i frytki|^burger 200 350; ^frytki 100 200
+ani chleba ani masła, tylko dwa jajka|^jajko 100 120
+miał być kurczak, ale była ryba|^(dorsz|ryba|losos|filet) 100 200
+chciałem pizzę, ale zjadłem sałatkę grecką|^salatka grec 100 400
+zero cukru, kawa|^kawa czarna 250 250
+kawa z mlekiem, nie, bez mleka|^kawa czarna 250 250
+kanapka z szynką, nie, z serem|^chleb 30 40; ^ser zol 20 30
+makaron z kurczakiem, znaczy z indykiem|^makaron 200 300; ^(filet|piers|indyk|mieso).*indyk 100 200
+100 g ryżu, nie, kaszy gryczanej|^kasza grycz 100 100
+schabowy z ziemniakami, nie, mielony|^kotlet miel 80 180; ^ziemniak 200 300
+nie cała pizza, tylko pół|^pizza 150 250
+nie dwa jajka, tylko trzy|^jajko 140 175
+obiad, to znaczy schabowy i ziemniaki|^kotlet schab 100 180; ^ziemniak 200 300
+nie tylko kawa, ale też banan|^kawa 200 300; ^banan 110 130
+nie jadłem nic oprócz jabłka|^jablko 150 200
+kawa nie słodzona|^kawa czarna 250 250
+jajko sadzone, nie gotowane|^jajko sadz 40 70
+frytki, a właściwie ziemniaki|^ziemniak 200 300
+kawa, jednak herbata|^herbata 250 250
+nie było ziemniaków, był ryż i kurczak|^ryz 50 200; ^piers 100 200
+zupa, czyli pomidorowa|^zupa pom 300 450
+kanapka, czyli chleb z masłem i szynką|^chleb 30 40; ^maslo 5 15; ^szynk 15 40
+prawie nic, tylko jabłko|^jablko 150 200
+sok jabłkowy, nie, pomarańczowy|^sok pom 200 300
+chleb z masłem, nie, z margaryną|^chleb 30 40; ^margar 5 15
+znaczy się kanapka z serem|^chleb 30 40; ^ser zol 20 30
+to znaczy banan|^banan 110 130
+jednak zjadłem pizzę|^pizza 250 500
+nie pamiętam ile, z 200 g ryżu|^ryz 200 200
+kawa i nic więcej|^kawa czarna 250 250
+nie słodziłem kawy|^kawa czarna 250 250
+w końcu nie zjadłem ziemniaków, sam schabowy|^kotlet schab 100 180
+makaronu nie za dużo, 80 g|^makaron 80 80
+parówki, sorry, kabanosy|^kabanos 20 100
+herbata, wróć, kawa z mlekiem|^kawa z mlek 200 300
+trzy kromki, nie, dwie kromki chleba z masłem|^chleb 65 75; ^maslo 5 20
+skyr 150, nie 200|^skyr 200 200
+jogurt naturalny, to znaczy grecki|^jogurt grec 100 200
+nie makaron, tylko ryż z kurczakiem|^ryz 50 200; ^piers 100 200
+nie schabowy, ale mielony z ziemniakami|^kotlet miel 80 180; ^ziemniak 200 300
+zamiast kawy herbata i drożdżówka|^herbata 250 250; ^drozdzowk 80 120
+zamiast masła margaryna na chlebie|^chleb 30 80; ^margar 5 15
+kebab, ale bez sosu i cebuli|^kebab 300 450
+hamburger bez sera i ogórka|^(hamburger|burger) 100 350
+kawa bez cukru i mleka, i banan|^kawa czarna 250 250; ^banan 110 130
+nie jadłam dziś mięsa, tylko pierogi ruskie|^pierogi rus 200 320
+nie piłem coli, woda|^woda 200 500
+miałem zjeść sałatkę, a zjadłem burgera|^(hamburger|burger) 100 350
+chciałam jogurt, ale wzięłam skyr|^skyr 140 200
+dwie bułki, przepraszam, jedna bułka z serem|^bulka 55 65; ^ser zol 20 40
+ryż sto gram, nie, sto dwadzieścia|^ryz 120 120
+banan, jabłko, nie, gruszka|^banan 110 130; ^gruszka 120 200
+płatki owsiane z mlekiem, a raczej z jogurtem|^(platki ows|owsiank) 40 80; ^jogurt 100 250
+kurczak 200 g, znaczy 150|^piers 150 150
+sernik, w sensie szarlotka|^(szarlot|jablecz) 80 150
+bez chleba, dwa jajka i pomidor|^jajko 100 120; ^pomidor 80 200
+nie było chleba, więc tosty z dżemem|^(tost|chleb tost) 25 110; ^dzem 10 40
+frytki nie ziemniaki i kotlet schabowy|^frytki 100 200; ^kotlet schab 100 180
+kakao, nie kawa|^kakao 200 300
+ziemniaków nie jadłem, tylko schabowy i mizeria|^kotlet schab 100 180; ^mizeria 100 200
+kawa, ale mleka nie dodawałem|^kawa czarna 250 250
+dwa piwa, nie, jedno piwo i chipsy|^piwo jas 500 500; ^chips 20 60
+pół pizzy, nie, całą pizzę|^pizza 250 500
+sałatka grecka bez oliwek i cebuli|^salatka grec 150 400
+rosół bez makaronu|^rosol 300 450
+jajecznica z dwóch, nie, z trzech jajek|^jajecznica 140 200
+makaron 80, nie, 100 g i sos pomidorowy|^makaron 100 100; ^sos pom 50 150
+obiadu nie jadłem, na kolację pizza|^pizza 250 500
+zupy nie zjadłem, schabowy z ziemniakami|^kotlet schab 100 180; ^ziemniak 200 300
+herbata bez cukru, ale z miodem|^herbata 250 250; ^miod 5 25
+kanapka bez masła, z szynką i pomidorem|^chleb 30 40; ^szynk 15 40; ^pomidor 30 150
+nie pizza a zapiekanka|^zapiekan 150 400
+kawa nie herbata|^kawa czarna 225 275
+makaron nie ryż z kurczakiem|^makaron ugotowany 225 275; ^piers z 135 165
+ryż nie kasza 200 g|^ryz bialy 180 220
+schabowy, a nie mielony, z ziemniakami|^kotlet schabowy 135 165; ^ziemniaki 225 275
+chleb nie bułka z masłem|^chleb pszenny 32 39; ^maslo 9 11
+ser biały nie żółty|^twarog poltlusty 113 138
+piwo bez alkoholu i chipsy|^piwo bezalkoholowe 451 551; ^chipsy ziemniaczane 27 33
+dwa piwa bez alkoholu|^piwo bezalkoholowe 902 1102
+ryż, znaczy się biały|^ryz bialy 180 220
+ryż 100 g, znaczy się brązowy|^ryz brazowy 90 110
+kawa, nie, czarna|^kawa czarna 225 275
+piwo, nie, bezalkoholowe|^piwo bezalkoholowe 451 551
+jajko, nie, sadzone|^jajko sadzone 41 51
+makaron pełnoziarnisty, to znaczy razowy, 80 g|^makaron suchy 72 88
+kotlet schabowy, nie, mielony|^kotlet mielony 108 132
+kotlet schabowy z ziemniakami, nie, mielony|^ziemniaki 225 275; ^kotlet mielony 108 132
+ser żółty, nie, biały|^twarog poltlusty 113 138
+chleb, przepraszam, żytni|^chleb zytni 36 44
+wino czerwone, nie, białe|^wino biale 134 164
+cola, znaczy zero|^cola zero 297 363
+ryż, znaczy się biały, i kurczak|^ryz bialy 180 220; ^piers z 135 165
+czekolada mleczna, nie, gorzka|^czekolada gorzka 27 33
+ryż brązowy, nie, biały 100 g|^ryz bialy 90 110
+wino, znaczy białe|^wino biale 134 164
+oliwki zielone, nie, czarne|^oliwki czarne 27 33
+kanapka z serem żółtym, nie, białym|^chleb pszenny 32 39; ^twarog poltlusty 38 46
+czerwona papryka, nie, żółta|^papryka zolta 167 205
+ser żółty, nie, biały chudy|^twarog chudy 113 138
+kanapka z szynką wiejską, nie, drobiową|^chleb pszenny 32 39; ^szynka drobiowa 27 33
+dwa jajka sadzone, nie, gotowane|^jajko 90 110
+sałatka grecka i kawa czarna, nie, biała|^salatka grecka 225 275; ^kawa z 225 275
+200 g ryżu białego, nie, brązowego|^ryz brazowy 180 220
+duża kawa czarna, nie, biała|^kawa z 293 358
+jajko gotowane, nie, sadzone, i chleb|^jajko sadzone 41 51; ^chleb pszenny 32 39
+kawa biała|^kawa z 225 275
+biała kawa i ciastko|^kawa z 225 275; ^ciastka maslane 18 22
+kawa biała i ciastko|^kawa z 225 275; ^ciastka maslane 18 22
+biała kawa bez cukru|^kawa z 225 275
+mleko 2%, nie, 3,2%|^mleko 3,2 225 275
+dwie kanapki z serem, czyli 4 kromki|^chleb pszenny 126 154; ^ser zolty 68 83
+kanapka, czyli bułka z szynką i serem|^bulka kajzerka 54 66; ^szynka 27 33; ^ser zolty 27 33
+burger, czyli bułka, wołowina i ser|^bulka kajzerka 54 66; ^wolowina mielona 135 165; ^ser zolty 27 33
+dwie białe kawy|^kawa z 450 550
+# słowa, których nie ma w nazwie produktu
+kawałek domowego ciasta|^ciasto z 90 110
+talerz domowego rosołu|^rosol z 315 385
+talerz domowej zupy ogórkowej|^zupa ogorkowa 315 385
+200 g świeżych truskawek|^truskawki 180 220
+garść świeżych malin|^maliny 54 66
+dwa świeże pączki|^paczek z 126 154
+dwa domowe pączki|^paczek z 126 154
+dwie domowe kanapki z szynką|^chleb pszenny 63 77; ^szynka 41 50
+miska domowego bigosu|^bigos 270 330
+kubek dobrej kawy|^kawa czarna 225 275
+szklanka domowego kompotu|^kompot z 225 275
+trzy pyszne naleśniki z dżemem|^nalesniki z 270 330
+dwa całe jabłka|^jablko 328 400
+słoik domowego dżemu|^dzem 252 308
+puszka dobrego piwa|^piwo jasne 450 550
+dwie łyżki domowego smalcu i chleb|^smalec 23 29; ^chleb pszenny 32 39
+150 g domowej szynki|^szynka 135 165
+trzy świeże bułki z masłem|^bulka kajzerka 162 198; ^maslo 27 33
+pół świeżej bagietki|^bagietka 113 138
+2 domowe kotlety mielone|^kotlet mielony 216 264
+100 g dobrego sera|^ser zolty 90 110
+dwa świeże ogórki|^ogorek 324 396
+kawa i kawałek pysznego sernika|^kawa czarna 225 275; ^sernik 108 132
+kawa i dwa kawałki domowej pizzy|^kawa czarna 225 275; ^pizza margherita 216 264
+dwa zimne piwa|^piwo jasne 900 1100
+dwa dojrzałe banany|^banan 212 260
+dwie słabe herbaty|^herbata czarna 450 550
+słaba herbata i ciastko|^herbata czarna 225 275; ^ciastka maslane 18 22
+kawa, mocna|^kawa czarna 225 275
+dwie grube kromki chleba z serem|^chleb pszenny 82 100; ^ser zolty 41 50
+dwie cienkie kromki chleba|^chleb pszenny 44 54
+gruba kromka chleba z masłem|^chleb pszenny 41 51; ^maslo 9 11
+cienki plaster szynki i chleb|^szynka 10 12; ^chleb pszenny 32 39
+trzy cienkie plastry szynki|^szynka 28 34
+pełna miska płatków z mlekiem|^platki owsiane 54 66; ^mleko 2 225 275
+solidna porcja frytek|^frytki pieczone 135 165
+gęsta zupa pomidorowa|^zupa pomidorowa 360 440
+gęsty jogurt i banan|^jogurt naturalny 135 165; ^banan 108 132
+świeżutkie bułeczki z masłem|^bulka kajzerka 108 132; ^maslo 18 22
+dwie świeże kromki chleba|^chleb pszenny 63 77
+dwa białe wina|^wino biale 268 328
+dwa duże piwa|^piwo jasne 1170 1430
+trzy żółte jaja|^jajko 135 165
+grube kotlety dwa|^kotlet mielony 216 264
+gruby plaster sera i bułka|^ser zolty 23 29; ^bulka kajzerka 54 66
+kawa, mocna, bez cukru, i banan|^kawa czarna 225 275; ^banan 108 132
+herbata, gorąca i ciastko|^herbata czarna 225 275; ^ciastka maslane 18 22
+kotlet, gruby, i ziemniaki|^kotlet mielony 108 132; ^ziemniaki 225 275
+pizza, zimna|^pizza margherita 270 330
+pełny talerz makaronu z sosem|^makaron z 315 385
+ciasto domowe i herbata|^ciasto z 90 110; ^herbata czarna 225 275
+domowe ciasto i kawa|^ciasto z 90 110; ^kawa czarna 225 275
+pyszne ciasto|^ciasto z 90 110
+ciasto świeże, kawa|^ciasto z 90 110; ^kawa czarna 225 275
+ciasto i kawa|^ciasto z 90 110; ^kawa czarna 225 275
+ciasto domowe z jabłkami|^szarlotka 113 138
+pierogi domowe z mięsem|^pierogi z 225 275
+bigos domowy z kiełbasą|^bigos z 270 330
+zupa domowa z dyni|^krem z 315 385
+kanapka domowa z serem|^chleb pszenny 32 39; ^ser zolty 27 33
+naleśniki domowe z serem|^nalesniki z 180 220
+burger domowy z frytkami|^burger domowy 270 330; ^frytki pieczone 135 165
+lody domowe z owocami|^lody smietankowe 90 110; ^owoce mieszane 90 110
+makaron domowy z sosem|^makaron z 315 385
+pizza domowa z szynką|^pizza z 270 330
+kotlet domowy z ziemniakami|^kotlet mielony 108 132; ^ziemniaki 225 275
+sałatka domowa z tuńczykiem|^salatka z 135 165
+zapiekanka domowa z pieczarkami|^zapiekanka z 225 275
+chleb domowy ze smalcem|^chleb pszenny 32 39; ^smalec 12 14
+fasolka po bretońsku domowa z chlebem|^fasolka po 270 330; ^chleb pszenny 32 39
+kakao domowe z bitą śmietaną|^kakao na 225 275; ^bita smietana 27 33
+# „ten”, „wszystkie”, „druga”, „jeszcze jedno”
+ten kurczak i ryż|^piers z 135 165; ^ryz bialy 180 220
+ta kanapka z serem i kawa|^chleb pszenny 32 39; ^ser zolty 27 33; ^kawa czarna 225 275
+te pierogi i kompot|^pierogi ruskie 225 275; ^kompot z 225 275
+tę zupę pomidorową i chleb|^zupa pomidorowa 360 440; ^chleb pszenny 32 39
+tą pizzę i colę|^pizza margherita 270 330; ^cola 297 363
+tej pizzy pół|^pizza margherita 216 264
+tych pierogów osiem|^pierogi ruskie 202 246
+te same pierogi co wczoraj i kawa|^pierogi ruskie 225 275; ^kawa czarna 225 275
+ten sam jogurt i banan|^jogurt naturalny 135 165; ^banan 108 132
+ta sama owsianka i kawa|^owsianka na 270 330; ^kawa czarna 225 275
+zjadłem wszystkie pierogi|^pierogi ruskie 225 275
+wszystkie pierogi i kompot|^pierogi ruskie 225 275; ^kompot z 225 275
+wszystkich pierogów nie zjadłem, sześć|^pierogi ruskie 151 185
+nasza zupa pomidorowa i chleb|^zupa pomidorowa 360 440; ^chleb pszenny 32 39
+nasz bigos i chleb|^bigos 270 330; ^chleb pszenny 32 39
+oba jabłka i banan|^jablko 328 400; ^banan 108 132
+obie kanapki z serem i herbata|^chleb pszenny 63 77; ^ser zolty 41 50; ^herbata czarna 225 275
+dwa te batony i kawa|^baton proteinowy 108 132; ^kawa czarna 225 275
+któryś batonik i kawa|^baton proteinowy 54 66; ^kawa czarna 225 275
+druga kawa i banan|^kawa czarna 225 275; ^banan 108 132
+trzecia kawa dzisiaj|^kawa czarna 225 275
+pierwsza kawa i drożdżówka|^kawa czarna 225 275; ^drozdzowka 81 99
+ostatni pączek i kawa|^paczek z 63 77; ^kawa czarna 225 275
+druga kawa|^kawa czarna 225 275
+trzecia kawa|^kawa czarna 225 275
+ostatni pączek|^paczek z 63 77
+wszystkie pierogi|^pierogi ruskie 225 275
+oba jabłka|^jablko 328 400
+obie bułki z masłem|^bulka kajzerka 108 132; ^maslo 18 22
+obydwa banany|^banan 212 260
+na pierwsze zupa pomidorowa, na drugie schabowy z ziemniakami|^zupa pomidorowa 360 440; ^kotlet schabowy 135 165; ^ziemniaki 225 275
+na pierwsze danie rosół, na drugie danie kotlet mielony z ziemniakami i surówką|^rosol z 360 440; ^kotlet mielony 108 132; ^ziemniaki 225 275; ^surowka z 135 165
+pierwsze danie zupa ogórkowa drugie danie schabowy|^zupa ogorkowa 315 385; ^kotlet schabowy 135 165
+po drugiej kawa i ciastko|^kawa czarna 225 275; ^ciastka maslane 18 22
+drugi kotlet i ziemniaki|^kotlet mielony 108 132; ^ziemniaki 225 275
+druga kanapka z serem|^chleb pszenny 32 39; ^ser zolty 27 33
+druga porcja zupy pomidorowej|^zupa pomidorowa 360 440
+trzeci kawałek pizzy|^pizza margherita 108 132
+drugi kawałek sernika|^sernik 108 132
+druga szklanka mleka|^mleko 2 234 286
+kawa, a potem druga|^kawa czarna 225 275; ^kawa czarna 225 275
+kawa i jeszcze jedna|^kawa czarna 225 275; ^kawa czarna 225 275
+piwo i drugie|^piwo jasne 450 550; ^piwo jasne 450 550
+do tego wszystkiego kawa|^kawa czarna 225 275
+ten jogurt co wczoraj|^jogurt naturalny 135 165
+ta ostatnia kawa z mlekiem|^kawa z 225 275
+piwo i jeszcze jedno i chipsy|^piwo jasne 450 550; ^piwo jasne 450 550; ^chipsy ziemniaczane 27 33
+dwa piwa i jeszcze jedno|^piwo jasne 900 1100; ^piwo jasne 450 550
+kawa z mlekiem, potem jeszcze jedna|^kawa z 225 275; ^kawa z 225 275
+kawa z mlekiem i ciastko, i jeszcze jedno|^kawa z 225 275; ^ciastka maslane 18 22; ^ciastka maslane 18 22
+schabowy, drugi i ziemniaki|^kotlet schabowy 135 165; ^kotlet schabowy 135 165; ^ziemniaki 225 275
+jabłko i drugie jabłko|^jablko 162 198; ^jablko 162 198
+kawa, druga, trzecia|^kawa czarna 225 275; ^kawa czarna 225 275; ^kawa czarna 225 275
+danie główne schabowy|^kotlet schabowy 135 165
+drugi dzień z rzędu pizza|^pizza margherita 270 330
+wszystkiego po trochu: ryż, kurczak, brokuł|^ryz bialy 180 220; ^piers z 135 165; ^brokul 180 220
+naleśnik z dżemem i jeszcze jeden|^nalesniki z 90 110; ^nalesniki z 90 110
+kanapka z szynką i serem i jeszcze jedna|^kanapka z 108 132; ^kanapka z 108 132
+skyr 150 g i jeszcze jeden|^skyr naturalny 135 165; ^skyr naturalny 135 165
+cola z lodem|^cola 297 363
+whisky z lodem|^whisky 42 52
+woda z lodem i cytryną|^woda 225 275; ^cytryna 54 66
+kawa mrożona z lodem|^kawa mrozona 225 275
+zjadłem loda|^lody smietankowe 90 110
+jajka i chleb|^jajko 90 110; ^chleb pszenny 32 39
+jajka na boczku i chleb|^jajko 90 110; ^boczek 27 33; ^chleb pszenny 32 39
+jajka gotowane i chleb|^jajko 90 110; ^chleb pszenny 32 39
+jajka 3 i chleb|^jajko 135 165; ^chleb pszenny 32 39
+trzy jajka i chleb|^jajko 135 165; ^chleb pszenny 32 39
+jajka na miękko, 3 sztuki|^jajko 135 165
+bułki z serem i kawa|^bulka kajzerka 108 132; ^ser zolty 54 66; ^kawa czarna 225 275
+bułki z masłem i dżemem|^bulka kajzerka 108 132; ^maslo 18 22; ^dzem 36 44
+świeże bułki z szynką|^bulka kajzerka 108 132; ^szynka 54 66
+tosty z serem i herbata|^tost z 180 220; ^herbata czarna 225 275
+banany i jogurt|^banan 212 260; ^jogurt naturalny 135 165
+sałatka z jajkami|^salatka warzywna 225 275
+jabłka z cynamonem|^jablko 328 400; ^cynamon 2 3
+ziemniaki i jajka sadzone|^ziemniaki 225 275; ^jajka sadzone 90 110
+jajka sadzone, ziemniaki|^jajka sadzone 90 110; ^ziemniaki 225 275
+pół jabłka i kawa|^jablko 82 100; ^kawa czarna 225 275
+nic oprócz jabłka|^jablko 162 198
+wafle ryżowe z dżemem|^wafle ryzowe 16 20; ^dzem 18 22
+wafle ryżowe i kawa|^wafle ryzowe 16 20; ^kawa czarna 225 275
+batony proteinowe i kawa|^baton proteinowy 108 132; ^kawa czarna 225 275
+wafelki i kawa|^wafelek w 63 77; ^kawa czarna 225 275
+pączki i kawa|^paczek z 126 154; ^kawa czarna 225 275
+paczki chipsów i cola|^chipsy ziemniaczane 126 154; ^cola 297 363
+jajka i banany|^jajko 90 110; ^banan 212 260
+jajka, bułki, pomidory|^jajko 90 110; ^bulka kajzerka 108 132; ^pomidor 135 165
+kaszka i banan|^kasza manna 54 66; ^banan 108 132
+kaszka manna z owocami|^kasza manna 270 330; ^owoce mieszane 90 110
+kaszka kukurydziana i mleko|^kasza kukurydziana 45 55; ^mleko 2 225 275
+mandarynki i orzechy|^mandarynka 126 154; ^orzechy wloskie 27 33
+żur z jajkiem i chleb|^zurek z 360 440; ^chleb pszenny 32 39
+żur z białą kiełbasą|^zurek z 360 440
+zapieksa i cola|^zapiekanka 180 220; ^cola 297 363
+mała czarna i ciastko|^kawa czarna 158 193; ^ciastka maslane 18 22
+czarna bez cukru i pączek|^kawa czarna 225 275; ^paczek z 63 77
+czarna herbata i ciastko|^herbata czarna 225 275; ^ciastka maslane 18 22
+herbata czarna i banan|^herbata czarna 225 275; ^banan 108 132
+czarna porzeczka i jogurt|^czarne porzeczki 90 110; ^jogurt naturalny 135 165
+czarne oliwki i feta|^oliwki czarne 27 33; ^feta 27 33
+słodka herbata i chleb|^herbata z 225 275; ^chleb pszenny 32 39
+zsiadłe mleko i ziemniaki|!; ^ziemniaki 225 275
+zupa mleczna i chleb|^zupa mleczna 315 385; ^chleb pszenny 32 39
+pampuchy z jagodami|^kluski na 180 220; ^borowki 90 110
+lemoniada z lodem|^lemoniada 235 287
+szarlotka z lodami|^szarlotka 113 138; ^lody smietankowe 90 110
+kawa z lodami|^kawa czarna 225 275; ^lody smietankowe 90 110
+gałka lodów i kawa|^lody smietankowe 45 55; ^kawa czarna 225 275
+lody i kawa|^lody smietankowe 90 110; ^kawa czarna 225 275
+sok z lodem i jabłko|^sok pomaranczowy 225 275; ^jablko 162 198
+cola z lodem, burger|^cola 297 363; ^burger domowy 270 330
+jajka z chlebem|^jajko 90 110; ^chleb pszenny 32 39
+jajka po benedyktyńsku i kawa|^jajka po 225 275; ^kawa czarna 225 275
+jajka faszerowane i chleb|^jajko faszerowane 108 132; ^chleb pszenny 32 39
+sałatka z jajka i pora|^salatka warzywna 225 275; ^por 90 110
+jajeczka i chleb|^jajko 90 110; ^chleb pszenny 32 39
+zjadłem jajka z boczkiem|^jajko 90 110; ^boczek 27 33
+omlet z jajka i mleko|^omlet 108 132; ^jajko 50 62; ^mleko 2 225 275
+kanapki z jajkiem|^chleb pszenny 63 77; ^jajko 50 62
+kanapka z jajka|^chleb pszenny 32 39; ^jajko 50 62
+jajka w majonezie|^jajko 90 110; ^majonez 14 17
+bułki maślane i kakao|^bulka maslana 108 132; ^kakao na 225 275
+tosty francuskie i kawa|^tost francuski 234 286; ^kawa czarna 225 275
+bułki|^bulka kajzerka 108 132
+banany|^banan 212 260
+jajka|^jajko 90 110
+dwie bułki i kakao|^bulka kajzerka 108 132; ^kakao na 225 275
+dwie bułki maślane i kakao|^bulka maslana 108 132; ^kakao na 225 275
+dwie bułki z serem i kakao|^bulka kajzerka 108 132; ^ser zolty 54 66; ^kakao na 225 275
+dwie bułki z serem i jogurt|^bulka kajzerka 108 132; ^ser zolty 54 66; ^jogurt naturalny 135 165
+dwie kromki chleba i jajko|^chleb pszenny 63 77; ^jajko 50 62
+dwie bułki i jabłko|^bulka kajzerka 108 132; ^jablko 162 198
+dwie bułki i pomidor|^bulka kajzerka 108 132; ^pomidor 135 165
+dwie bułki maślane i kawa|^bulka maslana 108 132; ^kawa czarna 225 275
+dwie bułki i mleko|^bulka kajzerka 108 132; ^mleko 2 225 275
+dwie bułki maślane i mleko|^bulka maslana 108 132; ^mleko 2 225 275
+dwie kanapki z szynką i jogurt|^chleb pszenny 63 77; ^szynka 41 50; ^jogurt naturalny 135 165
+dwie kanapki i banan|^chleb pszenny 63 77; ^banan 108 132
+trzy kromki chleba z masłem i kakao|^chleb pszenny 95 116; ^maslo 14 17; ^kakao na 225 275
+dwa tosty i kakao|^chleb tostowy 45 55; ^kakao na 225 275
+dwie bułki maślane i banan|^bulka maslana 108 132; ^banan 108 132
+dwie bułki maślane, kakao|^bulka maslana 108 132; ^kakao na 225 275
+dwie bułki z masłem i kakao|^bulka kajzerka 108 132; ^maslo 18 22; ^kakao na 225 275
+trzy bułki i sok|^bulka kajzerka 162 198; ^sok pomaranczowy 225 275
+owsianka z bananem i kakao|^owsianka na 270 330; ^kakao 9 11
+trzy kromki z serem i kakao|^chleb pszenny 95 116; ^ser zolty 54 66; ^kakao na 225 275
+płatki z mlekiem i kakao|^platki owsiane 54 66; ^mleko 2 225 275; ^kakao 9 11
+owsianka z kakao|^owsianka na 270 330; ^kakao 9 11
+owsianka z kakao i bananem|^owsianka na 270 330; ^kakao 9 11; ^banan 108 132
+jogurt z kakao|^jogurt naturalny 135 165; ^kakao 9 11
+skyr z bananem i kakao|^skyr naturalny 135 165; ^banan 108 132; ^kakao 9 11
+twaróg z kakao|^twarog chudy 113 138; ^kakao 9 11
+jogurt z orzechami i kakao|^jogurt naturalny 135 165; ^orzechy wloskie 27 33; ^kakao 9 11
+banan z kakao|^banan 108 132; ^kakao 9 11
+naleśniki z serem i kakao|^nalesniki z 180 220; ^kakao na 225 275
+płatki owsiane, mleko, kakao|^platki owsiane 54 66; ^mleko 2 225 275; ^kakao na 225 275
+owsianka i kakao|^owsianka na 270 330; ^kakao na 225 275
+owsianka, kakao|^owsianka na 270 330; ^kakao na 225 275
+łyżka kakao|^kakao 5 6
+owsianka z łyżką kakao|^owsianka na 270 330; ^kakao 5 6
+kakao|^kakao na 225 275
+mleko z kakao|^kakao na 238 290
+omlet z bananem i kakao|^omlet 108 132; ^banan 108 132; ^kakao 9 11
+koktajl z bananem i kakao|^banan 108 132; ^kakao 9 11
+kakao 10 g|^kakao 9 11
+kakao 200 ml|^kakao na 180 220
+2 łyżeczki kakao i mleko|^kakao 9 11; ^mleko 2 225 275
+bułka z serem i kakao|^bulka kajzerka 54 66; ^ser zolty 27 33; ^kakao na 225 275
+bułka z masłem, kakao|^bulka kajzerka 54 66; ^maslo 9 11; ^kakao na 225 275
+dwie łyżki kakao, skyr|^kakao 10 12; ^skyr naturalny 135 165
+kakao i bułka|^kakao na 225 275; ^bulka kajzerka 54 66
+owsianka na mleku z kakao i orzechami|^owsianka na 270 330; ^kakao 9 11; ^orzechy wloskie 27 33
+koktajl z bananem|^koktajl bananowy 270 330
+koktajl z truskawek|^koktajl truskawkowy 270 330
+koktajl bananowy|^koktajl bananowy 270 330
+koktajl|^koktajl bananowy 270 330
+koktajl owocowy|^koktajl truskawkowy 270 330
+koktajl białkowy|^koktajl bialkowy 360 440
+koktajl z bananem i mlekiem|^banan 108 132; ^mleko 2 225 275
+koktajl z truskawek i banana|^truskawki 135 165; ^banan 108 132
+shake z bananem|^koktajl bananowy 270 330
+szejk truskawkowy|^koktajl truskawkowy 270 330
+smoothie|^koktajl bananowy 270 330
+koktajl i kanapka|^koktajl bananowy 270 330; ^kanapka z 108 165
+zupa i koktajl|^zupa pomidorowa 360 440; ^koktajl bananowy 270 330
+koktajl bananowy i kanapka|^koktajl bananowy 270 330; ^kanapka z 108 165
+koktajl truskawkowy i dwie kanapki|^koktajl truskawkowy 270 330; ^chleb pszenny 63 77
+szejk owocowy, kanapka z serem|^koktajl truskawkowy 270 330; ^chleb pszenny 32 39; ^ser zolty 27 33
+koktajl białkowy i banan|^koktajl bialkowy 360 440; ^banan 108 132
+koktajl bananowy z mlekiem i odżywką|^koktajl bananowy 270 330; ^odzywka bialkowa 27 33
+koktajl: banan, mleko, odżywka|^banan 108 132; ^mleko 2 225 275; ^odzywka bialkowa 27 33
+szejk z banana, mleka i odżywki|^banan 108 132; ^mleko 2 225 275; ^odzywka bialkowa 27 33
+koktajl truskawkowy|^koktajl truskawkowy 270 330
+koktajl z truskawkami i jogurtem|^truskawki 135 165; ^jogurt naturalny 135 165
+koktajl z truskawek, bułka z serem|^truskawki 135 165; ^bulka kajzerka 54 66; ^ser zolty 27 33
+sałatka z pomidora i fety|^pomidor 135 165; ^feta 27 33
+sałatka z kurczakiem i kotlet|^salatka z 225 275; ^kotlet mielony 108 132
+surówka z marchewki i jabłka, schabowy|^surowka z 135 165; ^kotlet schabowy 135 165
+sałatka: pomidor, ogórek, feta|^pomidor 135 165; ^ogorek 135 165; ^feta 27 33
+zupa z kluseczkami|^rosol z 360 440
+zupa jarzynowa z makaronem|^zupa jarzynowa 315 385; ^makaron ugotowany 75 91
+chleb z serem i jajka|^chleb pszenny 32 39; ^ser zolty 27 33; ^jajko 90 110
+sałatka z pora i jajka|^por 90 110; ^jajko 50 62
+sok z marchewki i jabłka|!
+mus z gruszki i jabłka|!
+chleb, masło i jajka|^chleb pszenny 32 39; ^maslo 9 11; ^jajko 90 110
+pasta z tuńczyka i jajka|^pasta z 45 55; ^jajko 50 62
+jogurt i jabłka|^jogurt naturalny 135 165; ^jablko 328 400
+kanapki z pastą z jajka i szynki|^chleb pszenny 63 77; ^pasta jajeczna 45 55; ^szynka 27 33
+sałatka i kotlet i ziemniaki|^salatka jarzynowa 135 165; ^kotlet mielony 108 132; ^ziemniaki 225 275
+sałatka i kotlet z ziemniakami|^salatka jarzynowa 135 165; ^kotlet mielony 108 132; ^ziemniaki 225 275
+surówka i kotlet i ziemniaki|^surowka z 135 165; ^kotlet mielony 108 132; ^ziemniaki 225 275
+surówka i schabowy z ziemniakami|^surowka z 135 165; ^kotlet schabowy 135 165; ^ziemniaki 225 275
+sałatka i pierś z kurczaka i ryż|^salatka jarzynowa 135 165; ^piers z 135 165; ^ryz bialy 180 220
+sałatka i bułka i jajko|^salatka jarzynowa 135 165; ^bulka kajzerka 54 66; ^jajko 50 62
+sałatka i zupa|^salatka jarzynowa 135 165; ^zupa pomidorowa 360 440
+szejk i banan|^odzywka bialkowa 27 33; ^banan 108 132
+szejk i kanapka|^odzywka bialkowa 27 33; ^kanapka z 108 165
+koktajl i dwie kanapki|^koktajl bananowy 270 330; ^chleb pszenny 63 77
+koktajl i bułka z serem|^koktajl bananowy 270 330; ^bulka kajzerka 54 66; ^ser zolty 27 33
+koktajl i jajko i chleb|^koktajl bananowy 270 330; ^jajko 50 62; ^chleb pszenny 32 39
+szejk, kanapka|^odzywka bialkowa 27 33; ^kanapka z 108 165
+koktajl, bułka z serem|^koktajl bananowy 270 330; ^bulka kajzerka 54 66; ^ser zolty 27 33
+sałatka, kotlet, ziemniaki|^salatka jarzynowa 135 165; ^kotlet mielony 108 132; ^ziemniaki 225 275
+surówka, ryż i kurczak|^surowka z 135 165; ^ryz bialy 180 220; ^piers z 135 165
+koktajl z kefiru i truskawek|^kefir 225 275; ^truskawki 135 165
+koktajl z bananem i masłem orzechowym|^banan 108 132; ^maslo orzechowe 18 22
+sałatka i chleb i masło|^salatka jarzynowa 135 165; ^chleb pszenny 32 39; ^maslo 9 11
+sałatka, chleb i masło|^salatka jarzynowa 135 165; ^chleb pszenny 32 39; ^maslo 9 11
+sałatka jarzynowa i chleb i szynka|^salatka jarzynowa 135 165; ^chleb pszenny 32 39; ^szynka 27 33
+surówka z marchewki i kotlet i ziemniaki|^marchew 72 88; ^kotlet mielony 108 132; ^ziemniaki 225 275
+sałatka grecka i kurczak i ryż|^salatka grecka 225 275; ^piers z 135 165; ^ryz bialy 180 220
+szejk białkowy i banan|^odzywka bialkowa 27 33; ^banan 108 132
+szejk i owsianka z bananem|^odzywka bialkowa 27 33; ^owsianka na 270 330
+koktajl i owsianka|^koktajl bananowy 270 330; ^owsianka na 270 330
+kanapka i jogurt i banan|^kanapka z 108 165; ^jogurt naturalny 135 165; ^banan 108 132
+sałatka|^salatka jarzynowa 135 165
+surówka|^surowka z 135 165
+zupa|^zupa pomidorowa 360 440
+ciasto|^ciasto z 90 110
+sałatka i kotlet|^salatka jarzynowa 135 165; ^kotlet mielony 108 132
+kotlet i sałatka|^kotlet mielony 108 132; ^salatka jarzynowa 135 165
+schabowy, ziemniaki, sałatka|^kotlet schabowy 135 165; ^ziemniaki 225 275; ^salatka jarzynowa 135 165
+kotlet z sałatką|^kotlet mielony 108 132; ^salatka jarzynowa 135 165
+obiad: kurczak, ryż, sałatka|^piers z 135 165; ^ryz bialy 180 220; ^salatka jarzynowa 135 165
+sałatka, grzanka|^salatka jarzynowa 135 165; ^grzanki 23 28
+kurczak z warzywami|^kurczak z 270 330
+kurczak z ryżem i warzywami|^kurczak z 360 440
+kurczak z warzywami i ryżem|^kurczak z 360 440
+kurczak z warzywami na parze|^piers z 135 165; ^mieszanka warzyw 90 110
+ryż z kurczakiem i warzywami|^ryz bialy 180 220; ^piers z 135 165; ^mieszanka warzyw 180 220
+zupa z makaronem|^rosol z 360 440
+zupa z kurczakiem|^rosol z 360 440
+zupa z kurczakiem i makaronem|^rosol z 360 440
+zupa z puszki|^zupa grochowa 247 301
+zupa z makaronem i kanapka|^rosol z 360 440; ^kanapka z 108 165
+ryba|^dorsz 135 165
+ryba po grecku|^ryba po 180 220
+ryba smażona|^ryba smazona 135 165
+ryba w panierce|^ryba smazona 135 165
+ryba z ryżem|^dorsz 135 165; ^ryz bialy 180 220
+sałatka z tuńczykiem|^salatka z 135 165
+sałatka cezar|^salatka cezar 270 330
+kawa i ciasto|^kawa czarna 225 275; ^ciasto z 90 110
+makaron z warzywami|^makaron ugotowany 225 275; ^mieszanka warzyw 180 220
+indyk z warzywami|^indyk duszony 270 330
+kurczak pieczony z warzywami|^piers z 135 165; ^mieszanka warzyw 180 220
+kurczak z warzywami z patelni|^piers z 135 165; ^warzywa na 225 275
+pizza na cienkim cieście|^pizza margherita 270 330
+pizza na grubym|^pizza margherita 270 330
+pół pizzy na cienkim cieście i cola|^pizza margherita 216 264; ^cola 297 363
+kebab na cienkim cieście z sosem czosnkowym|^kebab w 360 440
+kebab w cienkim cieście|^kebab w 360 440
+kebab w grubym cieście i cola|^kebab w 315 385; ^cola 297 363
+kebab na talerzu|^kebab z 450 550
+kebab na talerzu z frytkami|^kebab z 450 550
+kebab na talerzu z frytkami i cola|^kebab z 450 550; ^cola 297 363
+talerz kebaba|^kebab z 450 550
+pizza na cienkim cieście z szynką|^pizza z 270 330
+pizza salami na grubym cieście|^pizza salami 270 330
+duży kebab na cienkim|^kebab w 468 572
+kebab z kurczakiem w cienkim cieście|^kebab w 360 440
+pizza margherita na cienkim spodzie i cola|^pizza margherita 270 330; ^cola 297 363
+pizza na cienkim i piwo|^pizza margherita 270 330; ^piwo jasne 450 550
+pizza z szynką i pieczarkami na cienkim cieście, sos czosnkowy|^pizza z 270 330; ^sos czosnkowy 18 22
+sernik na kruchym spodzie|^sernik 108 132
+szarlotka na kruchym cieście i kawa|^szarlotka 113 138; ^kawa czarna 225 275
+sernik na zimno na kruchym spodzie|^sernik na 108 132
+chleb w grubych kromkach|^chleb pszenny 32 39
+kiełbasa w cieście|^kielbasa slaska 108 132
+parówka w cieście francuskim|^parowki 45 55
+kawałek szarlotki na kruchym cieście|^szarlotka 113 138
+kebab w bułce|^kebab w 315 385
+kebab w tortilli|^kebab w 360 440
+kebab w picie z frytkami|^kebab w 315 385; ^frytki pieczone 135 165
+warzywa z grilla|^warzywa na 225 275
+warzywa z piekarnika i łosoś|^warzywa na 225 275; ^losos 135 165
+kolesław|^surowka z 135 165
+schabowy w chrupiącej panierce|^kotlet schabowy 135 165
+kurczak w cieście|^kurczak w panierce 135 165
+kawa x2|^kawa czarna 450 550
+kawa x 2|^kawa czarna 450 550
+kawa razy dwa|^kawa czarna 450 550
+2x kawa|^kawa czarna 450 550
+2 x kawa|^kawa czarna 450 550
+banan x 3|^banan 319 389
+banan x3 i kawa|^banan 319 389; ^kawa czarna 225 275
+jajko x2, chleb|^jajko 90 110; ^chleb pszenny 32 39
+3x jajko|^jajko 135 165
+pierogi x10|^pierogi ruskie 252 308
+kawa razy 2|^kawa czarna 450 550
+2 razy kawa|^kawa czarna 450 550
+kanapka z serem x2|^chleb pszenny 63 77; ^ser zolty 41 50
+kanapka z serem x 3 i herbata|^chleb pszenny 95 116; ^ser zolty 54 66; ^herbata czarna 225 275
+piwo x2|^piwo jasne 900 1100
+jogurt x2 i banan|^jogurt naturalny 270 330; ^banan 108 132
+bułka z szynką razy dwa|^bulka kajzerka 108 132; ^szynka 54 66
+kawa × 2|^kawa czarna 450 550
+kawa *2|^kawa czarna 450 550
+baton (2x)|^baton proteinowy 108 132
+kawa (2)|^kawa czarna 450 550
+jajka (3)|^jajko 135 165
+skyr 2x|^skyr naturalny 270 330
+kawa 2x|^kawa czarna 450 550
+chleb 3x|^chleb pszenny 95 116
+chleb x3|^chleb pszenny 95 116
+kawa z mlekiem x2|^kawa z 450 550
+kawa z mlekiem razy dwa|^kawa z 450 550
+jajko na miękko x2|^jajko 90 110
+jajko na miękko razy trzy i chleb|^jajko 135 165; ^chleb pszenny 32 39
+mleko 2|^mleko 2 225 275
+mleko 2%|^mleko 2 225 275
+kawa z mlekiem 2|^kawa czarna 225 275; ^mleko 2 54 66
+dwa razy kawa i razy dwa banan|^kawa czarna 450 550; ^banan 212 260
+dwa razy dwa jajka|^jajko 180 220
+kawa trzy razy|^kawa czarna 675 825
+kawa trzy razy dziennie|^kawa czarna 675 825
+2 razy po 100 g ryżu|^ryz bialy 180 220
+bułka z szynką razy dwa, kawa|^bulka kajzerka 108 132; ^szynka 54 66; ^kawa czarna 225 275
+piwo razy 3|^piwo jasne 1350 1650
+skyr razy 2 i banan|^skyr naturalny 270 330; ^banan 108 132
+kebab razy dwa|^kebab w 720 880
+chleb razy cztery|^chleb pszenny 126 154
+kanapki z serem razy trzy|^chleb pszenny 95 116; ^ser zolty 54 66
+jajka razy 4|^jajko 180 220
+kawa x dwa|^kawa czarna 450 550
+warzywa pieczone|^warzywa na 225 275
+pieczone warzywa i kurczak|^warzywa na 225 275; ^piers z 135 165
+tosty z dżemem|^chleb tostowy 45 55; ^dzem 18 22
+dwa tosty z dżemem|^chleb tostowy 45 55; ^dzem 18 22
+kurak z ryżem|^piers z 135 165; ^ryz bialy 180 220
+cycki z kurczaka i ryż|^piers z 135 165; ^ryz bialy 180 220
+frytasy i cola|^frytki pieczone 135 165; ^cola 297 363
+ogóras i kanapka|^ogorek 135 165; ^kanapka z 108 165
+kebs i cola|^kebab w 360 440; ^cola 297 363
+szagówki z masłem|^kopytka 225 275; ^maslo 9 11
+kiełbacha z chlebem|^kielbasa slaska 108 132; ^chleb pszenny 32 39
+gzik i pyry|^twarozek ze 90 110; ^ziemniaki 225 275
+pałka z kurczaka i ziemniaki|^podudzie z 95 116; ^ziemniaki 225 275
+kurczak z rożna i frytki|^kurczak pieczony 180 220; ^frytki pieczone 135 165
+grule z zsiadłym mlekiem|^ziemniaki 225 275; !
+słodka bułka i kawa|^drozdzowka 81 99; ^kawa czarna 225 275
+bułka słodka|^drozdzowka 81 99
+herbata słodzona i kanapka z serem|^herbata z 225 275; ^chleb pszenny 32 39; ^ser zolty 27 33
+banany, trzy|^banan 319 389
+bułki, dwie|^bulka kajzerka 108 132
+jabłka, jedno|^jablko 164 200
+banany, 3|^banan 319 389
+kawa, dwie|^kawa czarna 450 550
+pierogi, osiem|^pierogi ruskie 202 246
+pierogi, osiem, i kawa|^pierogi ruskie 202 246; ^kawa czarna 225 275
+jajka, trzy, i chleb|^jajko 135 165; ^chleb pszenny 32 39
+kawa, 2, ciasto|^kawa czarna 450 550; ^ciasto z 90 110
+naleśniki z serem, dwa|^nalesniki z 180 220
+kotlet, jeden, i ziemniaki|^kotlet mielony 108 132; ^ziemniaki 225 275
+chleb, dwie kromki|^chleb pszenny 63 77
+jajka lub twaróg|^jajko 90 110
+jajka albo twaróg|^jajko 90 110
+kawa albo herbata|^kawa czarna 225 275
+kawa lub herbata|^kawa czarna 225 275
+kawa czy herbata|^kawa czarna 225 275
+kawa ewentualnie herbata|^kawa czarna 225 275
+jajka od kur z wolnego wybiegu|^jajko 90 110
+jajka z wolnego wybiegu i chleb|^jajko 90 110; ^chleb pszenny 32 39
+jajka od szczęśliwych kur|^jajko 90 110
+jajka wiejskie i chleb|^jajko 90 110; ^chleb pszenny 32 39
+jajka zerówki|^jajko 90 110
+jajko od kury|^jajko 50 62
+piwo, dwa|^piwo jasne 900 1100
+piwo, dwa, pizza|^piwo jasne 900 1100; ^pizza margherita 270 330
+jogurt, jeden|^jogurt naturalny 135 165
+banan, dwa jajka|^banan 108 132; ^jajko 90 110
+schabowy albo kotlet mielony z ziemniakami|^kotlet schabowy 135 165; ^ziemniaki 225 275
+dwa albo trzy jajka|^jajko 113 138
+kanapka z szynką albo serem|^chleb pszenny 32 39; ^szynka 27 33
+ryż lub kasza i kurczak|^ryz bialy 180 220; ^piers z 135 165
+albo kawa|^kawa czarna 225 275
+kawa albo|^kawa czarna 225 275
+2 kawy albo 3|^kawa czarna 450 550
+dwie kawy albo trzy herbaty|^kawa czarna 450 550
+piwo czy dwa|^piwo jasne 450 550
+jakieś piwo albo dwa|^piwo jasne 450 550
+sok albo woda, kanapka|^sok pomaranczowy 225 275; ^kanapka z 108 165
+jogurt pitny lub kefir|^jogurt pitny 225 275
+100 g ryżu albo kaszy|^ryz bialy 90 110
+jajka kurze|^jajko 90 110
+jajka przepiórcze|^jajko przepiorcze 16 20
+pizza czy coś|^pizza margherita 270 330
+kawa czy tam herbata|^kawa czarna 225 275

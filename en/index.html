@@ -83,7 +83,7 @@ body.resting main,body.upd main{padding-bottom:calc(156px + var(--sb))} /* pasek
 .sh span{margin-left:auto;font-size:13px;color:var(--mut);font-weight:600}
 .card{background:var(--card);border:2px solid var(--edge);border-radius:4px;box-shadow:var(--sh);overflow:hidden}
 .row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 14px;min-height:48px;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
+.row:last-child,.row:has(+.zda){border-bottom:0}
 .row>div{flex:1}.row small{display:block;color:var(--mut);font-size:13px}
 .row>b{font:400 19px Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em;flex:none}
 .row em{font-style:normal;font-size:13px;color:var(--mut);flex:none;text-align:right}
@@ -159,8 +159,9 @@ body.kb #sheet.full{height:100%;max-height:100%}
 body.kb #sheet:has(#q){height:100%} /* pole szukania stoi w miejscu, gdy lista robi się krótsza */
 body.kb #sheet:has(#q:not(:placeholder-shown)):has(#fl .row)>:is(.btns,.chips){display:none}body.kb #sheet:has(#q:not(:placeholder-shown)):has(#fl .row) #fl{margin-top:8px} /* są wyniki: cały posiłek i „Dodaj” mieszczą się nad klawiaturą */
 body.kb #sheet:has(#prt) :is(#prl,#prw){display:none}
-/* zapis zawsze nad klawiaturą, nawet gdy lista albo formularz są dłuższe */
-.zds{padding:12px 0}body.kb .zds{position:sticky;bottom:-20px;z-index:1;margin:0 -16px;padding:8px 16px 10px;background:var(--bg)}
+body.kb #sheet:has(#code)::after{content:'';display:block;height:76px} /* „Zamień” kończy się polem na kod: bez zapasu komunikat „Kod ma od 8 do 14 cyfr” leżał na nim */
+/* zapis zawsze nad klawiaturą, nawet gdy lista albo formularz są dłuższe; „Dodaj 5 produktów” na dole arkusza także bez klawiatury, bo cały dzień jednym zdaniem jest dłuższy niż ekran */
+.zds{position:sticky;bottom:-84px;z-index:1;margin:0 -16px;padding:8px 16px 10px;background:var(--bg)}body.kb .zds{bottom:-20px}.zds:after{content:'';position:absolute;inset:100% 0 auto;height:var(--sb);background:var(--bg)}#zdl~*{position:relative;z-index:1}
 body.kb :is(#sheet,#prbox)>.btn.wide:not(.sec2,.ghost){position:sticky;bottom:-8px;z-index:1;box-shadow:0 0 0 12px var(--bg)}
 body.kb #sheet{scroll-padding-bottom:84px}#prt{min-height:140px}body.kb #prt{min-height:88px}
 body.kb #shade~#toast.on{bottom:calc(var(--kb) + 10px)}
@@ -172,7 +173,7 @@ svg.ch text{font:600 11px Barlow,sans-serif;fill:var(--mut);letter-spacing:.04em
 .dz{display:flex;flex-direction:column;min-height:calc(100dvh - 64px - var(--sb))}.dz>.dk{margin-top:auto}.dz>*{flex:none}.di .bar{justify-content:center}.di h1 button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;min-height:52px;padding:0 20px}
 .dz .plb button{min-height:46px;font-size:16px}.di .bar{position:relative}.di .bar{width:100%}.di .bar>.ib{position:absolute;right:0}.di .plw{position:absolute;left:0;margin:0}
 .dz.pusty>.di{flex:1;display:flex;flex-direction:column}.pusty .sum{flex:1;flex-direction:column;justify-content:center;gap:28px;width:100%}.pusty .ring{width:min(62vw,30vh,264px);height:auto;aspect-ratio:1}.pusty .ring b{font-size:min(20vw,84px)}.pusty .ring b.ok{font-size:44px}.pusty .ring span{font-size:16px}.pusty .mac{flex:none;width:100%}.pusty .setg{justify-self:center}.pusty .nog{text-align:center}.pusty>.dk{margin-top:0}
-body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+.dk){margin-bottom:22px}body:is(.upd,.resting) .dz:not(.pusty)>:has(+.dk){margin-bottom:78px}body:is(.upd,.resting) .dz.pusty>.di{padding-bottom:58px} /* pasek przerwy i pasek nowej wersji stoją nad pulpitem, więc koniec dnia wysuwa się nad nie */
+body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+.dk){margin-bottom:22px}body:is(.upd,.resting) .dz:not(.pusty)>:has(+.dk){margin-bottom:78px}.dz:not(.pusty)>.sec:has(>.tpz):has(+.dk){margin-bottom:66px}body:is(.upd,.resting) .dz:not(.pusty)>.sec:has(>.tpz):has(+.dk){margin-bottom:122px}body:is(.upd,.resting) .dz.pusty>.di{padding-bottom:58px} /* pasek przerwy i pasek nowej wersji stoją nad pulpitem, więc koniec dnia wysuwa się nad nie; wiersz „Inaczej?” na końcu dnia ma pod sobą jeszcze miejsce na komunikat, bo inaczej nie da się go nad komunikat przewinąć */
 .dz .plb{overflow-x:auto;scrollbar-width:none}.dz .plb::-webkit-scrollbar{display:none}.dz .plb [data-k=waga]{margin-right:8px}.dz .plb:has(>:nth-child(6)){gap:4px;padding-inline:10px}.dz .plb:has(>:nth-child(6)) button{padding-inline:3px;font-size:14.5px}.dz .plb:has(>:nth-child(6)) [data-k=waga]{margin-right:4px}.dz .plb button{flex:1 0 auto;min-width:44px;padding-inline:5px;letter-spacing:0;white-space:nowrap}.dz .pls{height:104px;align-items:stretch}.dz .pls>:is(.btn,.ib,pas-n){min-height:0;height:auto}
 .dkm .naCz{flex:1;min-width:0}.dz .naCz .tpk{margin:0;height:100%}.naCz .tpc{min-height:0;height:100%}.naCz .tpc .tl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dz .naCz .tpd{margin:0 0 4px}
 .dz .pls pas-n{align-items:center;padding-top:0}.dz .pls.row :is(.ib,pas-n){margin:0}
@@ -189,6 +190,9 @@ body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+
 .row small.prt{color:var(--ink);font-size:12px}
 /* karta pustego posiłku (ui/karta.js): jedna propozycja, następne z boku; naCz: na czarnym pasie w obu motywach */
 .tpk{display:flex;gap:8px;margin:0 0 10px}.tpc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;min-height:96px;padding:9px 10px 7px 12px;border:2px dashed var(--mut);border-radius:4px;background:none;color:var(--ink);text-align:left;font-size:15px;line-height:1.25}.tpc:active{background:var(--line)}.tpc .tl{font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.tpc .tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.tpc .tk{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.tpc .tk b{font:400 19px Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}.tpc .tk small{margin-left:3px;font:700 12px var(--cond);letter-spacing:.04em}.tpc .tk i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid currentColor}.tpc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3.4}
+.zkl{display:block;min-height:44px;margin:0 auto;padding:0 16px;border:0;background:none;color:var(--mut);font:600 14px var(--cond);text-decoration:underline;text-underline-offset:4px}.pusty>.zkl{width:100%;background:#000;color:#b5b5b5}.pusty:has(>.zkl)>.di,body:is(.upd,.resting) .dz.pusty:has(>.zkl)>.di{border-bottom:0;padding-bottom:0}.pusty:has(>.zkl) .sum{gap:16px}.pusty:has(>.zkl) .ring{width:min(62vw,max(27vh,170px),264px)}body:is(.upd,.resting) .pusty>.zkl{min-height:102px;padding-bottom:58px}
+@media(max-height:830px){.pusty .ring{width:min(62vw,27vh)}.pusty:has(>.zkl) .ring{width:min(62vw,25.5vh)}.pusty .ring b{font-size:min(18vw,70px)}} /* iPhone mini i Plus */
+@media(max-height:700px){.pusty .ring,.pusty:has(>.zkl) .ring{width:min(140px,29vh)}.pusty .ring b{font-size:min(52px,11vh)}.pusty .ring b.ok{font-size:34px}.pusty .ring span{font-size:12px}.pusty .sum,.pusty:has(>.zkl) .sum{gap:10px}} /* iPhone SE: „Cały dzień jak wczoraj” i „Lista zakupów” mieszczą się bez przewijania */
 .tpd{display:block;width:100%;min-height:44px;margin:0 0 6px;padding:0;border:0;background:none;color:var(--ink);font:700 14px var(--cond);letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px}.tpz{align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -16px 10px;padding:0 16px}.tpz::-webkit-scrollbar{display:none}.tpz>*{flex:none}.tpz>span{font:700 13px var(--cond);color:var(--mut)}.tpz .skl{border-style:dashed}
 .naCz .tpc,.naCz .tpd{color:#fff;border-color:#b5b5b5}.naCz .tpc .tl,.naCz .tpz>span{color:#b5b5b5}.naCz .tpc:active{background:#222}.dkm .tpc{padding-inline:9px 7px}.dkm .tpc .tx{font-size:14px;margin-right:-4px}@media(max-width:350px){.dkm .tpc .tk small{display:none}}
 .row.tpl{border:2px dashed var(--mut);border-radius:4px;margin:0 0 10px;color:var(--mut);font-size:15px;line-height:1.3}.row.tpl .tl{display:block;font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}.tpp{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);color:var(--ink)}.tpp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3}
@@ -251,6 +255,8 @@ body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+
 .fhint{padding:0 0 8px}
 .chk{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:500 15px/1.35 Barlow,sans-serif;color:var(--ink);text-transform:none;letter-spacing:0}.chk input{width:22px;height:22px;min-height:22px;flex:none;margin:0;accent-color:var(--ink)}
 .kcr{padding:10px 14px 12px;border-bottom:1px solid var(--line)}.kcr p{margin:0;color:var(--mut);font-size:14px}.kcr .chips button{flex:1;padding:4px 0}#fl .chips input{flex:1.6;width:0;min-width:0;height:44px;padding:0 14px;text-align:center}
+.kst{margin:14px 0;padding-left:22px;line-height:1.4}.kst li{margin-bottom:12px}.kst .btn{margin-top:8px}
+.gar{margin:12px 0}.gar p{margin:0;font-weight:600}.gar .chips{margin-top:6px}.gar .chips button{flex:1;padding:4px 0}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .cap a{color:var(--ink);font-weight:600}
 .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 0}.stat.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:38px;display:block}.stat span{display:block;margin-top:5px;font:700 13px/1.25 var(--cond);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
@@ -391,6 +397,7 @@ body.kb .kes>p svg{width:auto;max-width:none;height:clamp(84px,calc(100dvh - var
 .plk h2{margin:10px 0 0;font:400 min(72px,18vw)/1.02 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}.plk h2.dl{font-size:min(42px,12vw)}.plo{margin-top:8px;color:#d0d0d0}
 .szb{margin:10px 0 0}.szg{display:block;width:100%;height:auto;fill:#fff}.szb p{margin-top:4px;text-align:center;font-size:14px;color:#b5b5b5}.szb p b{color:#fff}
 .tal{animation:tal .32s cubic-bezier(.2,.9,.3,1.12) calc(var(--i)*90ms + 80ms) backwards}.tal.l{--z:-1}@keyframes tal{from{opacity:0;transform:translateX(calc(var(--z,1)*46px))}}
+.dk .pls .mwb{flex:none;width:76px;height:auto;align-self:stretch;min-height:56px;background:#fff;border-color:#fff;color:#000}.mwb svg{width:30px;height:30px}#sheet.mow #q{field-sizing:content;min-height:104px;max-height:40vh;font-size:19px;line-height:1.35;resize:none}#sheet.mow:has(#q:placeholder-shown) :is(#fl,#on){display:none}#sheet.mow:not(:has(#q:placeholder-shown)) .mwh{display:none}.mwh{font:700 17px var(--cond);margin:12px 0 0;text-align:center}#sheet.mow #fl{margin-top:12px}
 .pls{display:flex;align-items:center;gap:8px;margin-top:14px}.pls .btn{flex:1;min-height:56px;background:#fff;border-color:#fff;color:#000;font-size:22px}.pls .btn.b2{background:none;color:#fff}.pls:has(.b2) .btn{font-size:17px}.pls .ib{width:56px;height:56px;border:2px solid #6b6b6b;color:#fff}
 .plf .plw{margin:4px 0 0;padding:0 8px}.pls.row{border:0;padding:0;min-height:0}.pls.row pas-n{--ink:#fff;--card:#000;--edge:#fff;color:#fff}.pls.row .btn{margin:0}
 .pll{margin-top:10px}.plr{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 0;text-align:left;border-top:1px solid #333}.plr:first-child{border-top:0}.plr span{flex:1;font-size:16px;font-weight:600;line-height:1.25}.plr small{display:block;font-size:13px;font-weight:400;color:#b5b5b5}.plr b{flex:none;font:400 22px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}.plr b.n{font-size:17px;color:#b5b5b5}
@@ -424,8 +431,8 @@ body:has(.set.nx) main{padding-bottom:calc(64px + 296px + var(--sb))}body:has(.f
 body:has(.set.nx) .rest{bottom:calc(64px + 152px + var(--sb))}body:has(.set.nx.pis) :is(.rest,#nav){visibility:hidden}body:has(.fin) .rest{bottom:calc(64px + 78px + var(--sb))}
 body:has(.set.nx):not(:has(#shade.on)) #toast{bottom:calc(64px + 164px + var(--sb))}body.resting:has(.set.nx):not(:has(#shade.on)) #toast{bottom:calc(64px + 220px + var(--sb))}body:has(.fin):not(:has(#shade.on)) #toast{bottom:calc(64px + 88px + var(--sb))}body.resting:has(.fin):not(:has(#shade.on)) #toast{bottom:calc(64px + 146px + var(--sb))}
 /* pulpit Diety jest wyższy niż pulpit Treningu */
-body:has(.dz) .rest{bottom:calc(64px + 182px + var(--sb))}body:has(.dz .dk):not(:has(#shade.on)) #toast{bottom:calc(64px + 188px + var(--sb))}body:is(.upd,.resting):has(.dz .dk):not(:has(#shade.on)) #toast{bottom:calc(64px + 244px + var(--sb))}
-body:has(#toast.on) .tpd{visibility:hidden} /* „Cały dzień jak wczoraj” czeka, aż zniknie komunikat: leżał pod nim, a dotyk przechodził przez komunikat i wpisywał cały dzień */
+body:has(.dz) .rest{bottom:calc(64px + 182px + var(--sb))}body:has(.dz .dk):not(:has(#shade.on)) #toast{bottom:calc(64px + 188px + var(--nad,0px) + var(--sb))}body:is(.upd,.resting):has(.dz .dk):not(:has(#shade.on)) #toast{bottom:calc(64px + 244px + var(--nad,0px) + var(--sb))}
+body:has(.tpd){--nad:46px}body:has(.pusty>.zkl):has(.tpd){--nad:90px} /* na pustym dniu komunikat stoi nad wierszem „Cały dzień jak wczoraj”, na samych zerach, więc po zapisaniu wagi od razu widać następny krok */
 }
 .czs{margin:0 -16px 10px;padding:0 16px}.czs button{border-color:var(--edge);background:var(--card)}.czs [aria-pressed=true]{background:var(--ink);color:var(--bg)}.klw{margin:0 0 12px;font-weight:600}.dni button{border-radius:4px;flex:1 0 21%}
 .pgw{display:flex;border-bottom:1px solid var(--line)}.pgw:last-child{border-bottom:0}.pgw .row{flex:1;min-width:0;border:0;padding-left:0}.pgk{flex:none;width:56px;display:grid;place-items:center}.pgk i{width:26px;height:26px;border:2px solid var(--ink);border-radius:4px;display:grid;place-items:center}.pgk svg{width:18px;height:18px;fill:none;stroke:var(--bg);stroke-width:4;visibility:hidden}.pgk[aria-pressed=true] i{background:var(--ink)}.pgk[aria-pressed=true] svg{visibility:visible}
@@ -464,6 +471,6 @@ h1,h2,svg,.ring,.wh,.set>input,.nbv,.pas,.kes{-webkit-text-size-adjust:100%}.bar
 <nav id="nav"></nav>
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Undo</button></div>
-<script type="module" src="ui/app-en.js?v=1.41.1"></script>
+<script type="module" src="ui/app-en.js?v=1.44.0"></script>
 </body>
 </html>

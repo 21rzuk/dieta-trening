@@ -1,8 +1,8 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.41.1';
-import {wz} from './jezyk.js?v=1.41.1';
-import {S,day,wsorted} from './state.js?v=1.41.1';
+import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.44.0';
+import {wz} from './jezyk.js?v=1.44.0';
+import {S,day,wsorted} from './state.js?v=1.44.0';
 export const EXLIB=['Barbell bench press','Incline dumbbell press','Overhead press (OHP)','Machine chest fly','Dips','Lateral raise','Triceps pushdown','Skull crusher','Deadlift','Pull-up','Barbell row','Dumbbell row','Lat pulldown','Face pull','Barbell curl','Dumbbell curl','Barbell squat','Bulgarian split squat','Leg press','Romanian deadlift','Hip thrust','Lying leg curl','Leg extension','Calf raise','Plank','Cable crunch','Hanging leg raise','Incline barbell press','Seated dumbbell press','Arnold press','Cable lateral raise','Cable chest fly','Rope triceps pushdown','Overhead triceps extension','Neutral-grip pull-up','Seated cable row','T-bar row','Machine row','Close-grip lat pulldown','Straight-arm pulldown','Cable rear delt fly','Hammer curl','Incline dumbbell curl','Preacher curl','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
@@ -125,11 +125,11 @@ export function cHabit(){ // dzień tygodnia, w który zwykle jest cardio (ostat
   const c={},n={};for(const w of cardios().sort((a,b)=>a.start-b.start))if(w.date>=shift(today(),-42)){const d=pd(w.date).getDay();c[d]=(c[d]||0)+1;n[d]=w.name}
   const b=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return b?{d:+b[0],name:n[b[0]],ile:b[1]}:null}
 export const doneWk=name=>Object.values(S.workouts).some(w=>w.end&&w.date>=monday()&&same(w.name,name));
-/* Termin planu już załatwiony: zrobiony tego dnia albo do 3 dni wcześniej (kilka planów o tej samej nazwie: tylko tego dnia). Trening 2–3 dni przed terminem, gdy poprzedni termin
-   przepadł, to odrobiona zaległość, więc ten termin zostaje. Dzień przed terminem liczy się zawsze, bo tego samego treningu nie robi się dzień po dniu. */
-export const tuz=(name,d)=>{const R=Object.values(S.routines).filter(x=>same(x.name,name)),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date<=d&&same(w.name,name)).map(w=>w.date).sort(),e=W[W.length-1];
-  if(e===d)return true;if(!e||R.length>1||e<shift(d,-3))return false;if(e===shift(d,-1))return true;
-  const c=(R[0]||{}).c,byl=c?c<=shift(d,-7):W.length>1;return!byl||W.some(x=>x<e&&x>=shift(d,-10))};
+/* Termin planu już załatwiony: zrobiony tego dnia, do 3 dni wcześniej albo wcześniej w tym samym tygodniu (kilka planów o tej samej nazwie: tylko tego dnia). Kto we wtorek zrobił sobotni Dół,
+   w sobotę ma Górę, a nie drugi raz to samo. Trening zrobiony przed terminem, gdy poprzedni termin przepadł, to odrobiona zaległość, więc ten termin zostaje. Dzień przed terminem liczy się zawsze, bo tego samego treningu nie robi się dzień po dniu. */
+export const tuz=(name,d)=>{const R=Object.values(S.routines).filter(x=>same(x.name,name)),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date<=d&&same(w.name,name)).map(w=>w.date).sort(),e=W[W.length-1],pn=shift(d,-((pd(d).getDay()+6)%7)); // pn: poniedziałek tygodnia z terminem
+  if(e===d)return true;if(!e||R.length>1||e<shift(d,-3)&&e<pn)return false;if(e===shift(d,-1))return true;
+  const c=(R[0]||{}).c,byl=c?c<=shift(d,-7):W.length>1;return!byl||W.some(x=>x<e&&(x>=shift(d,-10)||x>=shift(pn,-7)))};
 /* W dniu planu x zrobiony trening w z planu na inny dzień tego tygodnia (wcześniejszy zaległy albo późniejszy z wyprzedzeniem): to zamiana kolejności, więc x dalej czeka.
    Zaległość z poprzedniego tygodnia zajmuje dzień x, bo inaczej treningów byłoby więcej niż w planie. Dwa plany na ten sam dzień to wybór, jeden wystarczy. */
 const zamiana=(w,x)=>Object.values(S.routines).some(y=>{if(y.d==null||y.d===x.d||!same(y.name,w.name))return false;const t=shift(monday(),(y.d+6)%7);return t<w.date||tuz(y.name,t)});
@@ -236,6 +236,6 @@ export function regular(){ // seria dni z wpisanym jedzeniem (bez jedzenia: tygo
   const to=trainOnly(),has=m=>[...ws,...cs].some(w=>w.date>=m&&w.date<shift(m,7));
   if(to){let m=mon;n=0;if(!has(m))m=shift(m,-7);while(has(m)){n++;m=shift(m,-7)}} // bieżący tydzień bez treningu nie przerywa serii
   const wk=ws.filter(w=>w.date>=mon&&w.date<=t).length,plan=Object.values(S.routines).filter(x=>x.d!=null).length;
-  const cells=[...Array(28)].map((_,i)=>{const k=shift(start,i),f=day(k).items.length>0,w=ws.some(x=>x.date===k),c=!w&&cs.some(x=>x.date===k);return`<button data-a="idz" data-k="${k}"${k>t?' disabled':''} class="${[k>t?'x':'',f?'f':'',w?'w':'',c?'c':'',k===t?'t':''].filter(Boolean).join(' ')}" aria-label="${dshort(k)}">${pd(k).getDate()}</button>`}).join('');
+  const cells=[...Array(28)].map((_,i)=>{const k=shift(start,i),f=day(k).items.length>0,w=ws.some(x=>x.date===k),c=!w&&cs.some(x=>x.date===k);return`<button data-a="idz" data-k="${k}"${k>t&&!f?' disabled':''} class="${[k>t&&!f?'x':'',f?'f':'',w?'w':'',c?'c':'',k===t?'t':''].filter(Boolean).join(' ')}" aria-label="${dshort(k)}">${pd(k).getDate()}</button>`}).join('');
   return`<div class="sec"><div class="sh"><h2>Consistency</h2></div><div class="card"><div class="stat"><div><b class="num">${n}</b><span>${to?pl(n,'week','weeks','weeks').replace(/^\d+\s/,'')+' in a row with a workout':(n===1?'day':'days')+' logged in a row'}</span></div><div><b class="num">${wk}${plan?' / '+plan:''}</b><span>${plan?'workouts this week':'workouts this week'}${cw.length?', plus '+cw.length+'\u00a0×\u00a0'+(cw.every(x=>x.name==='Swimming')?'swimming':'cardio'):''}</span></div></div><div class="cal">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}${cells}</div><div class="cap">${to?'A thick outline is a workout, a dashed one is swimming or cardio.':'Filled: food. Thick outline: workout. Dashed: cardio.'}</div></div></div>`;
 }

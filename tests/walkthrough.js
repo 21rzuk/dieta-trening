@@ -113,7 +113,7 @@ await tap('[data-a=add][data-m="0"]');await p.fill('#q','skyr');await p.waitForF
 await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
 await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');const favName=(await p.locator('#sheet h2').textContent()).trim();
 await p.fill('#g','150');await tap('#sheet [data-a=fav]');
-ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='true'&&(await p.locator('#toast span').textContent())==='Dodano do ulubionych','gwiazdka dodaje produkt do ulubionych ('+favName+')');await shot('07d-star');await tap('[data-a=close]');
+ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='true'&&!/ulubion/.test(await p.locator('#toast.on span').allTextContents()),'gwiazdka dodaje produkt do ulubionych, bez komunikatu na gramach ('+favName+')');await shot('07d-star');await tap('[data-a=close]');
 await tap('[data-a=add][data-m="1"]');
 ok((await p.locator('#fl .fh').first().textContent())==='Ulubione'&&(await p.locator('#fl .row').first().textContent()).includes(favName)&&await p.locator('#fl .row').first().locator('.st').count()===1&&await p.locator('#fl .fhint').count()===0,'ulubione na górze listy, z gwiazdką');await shot('07e-favs');
 let d0=(await items())[today].items.length;await tap('#fl [data-a=quick]');await p.waitForTimeout(200);let dq=(await items())[today].items,lq=dq[dq.length-1];
@@ -125,7 +125,7 @@ await promo();await tap('#sheet [data-a=promos][data-f=dla]');
 ok(await p.locator('#sheet .card .row').count()===2&&(await p.locator('#sheet .card .row').first().textContent()).includes('Banany')&&(await p.locator('#sheet .card .row').first().textContent()).includes('pasuje do ulubionych')&&await p.locator('#sheet .card .row').first().locator('.st').count()===1,'promocja na ulubiony produkt na górze Dla Ciebie, z gwiazdką');await shot('07f-promo-fav');await tap('[data-a=close]');
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','banan');await p.locator('#fl .row').first().locator('[data-a=pick]').click();await p.waitForSelector('#g');
 ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='true','ulubiony produkt ma zaznaczoną gwiazdkę');await tap('#sheet [data-a=fav]');
-ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='false'&&(await p.locator('#toast span').textContent())==='Usunięto z ulubionych','druga gwiazdka usuwa z ulubionych');await tap('[data-a=close]');
+ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='false'&&!/ulubion/.test(await p.locator('#toast span').textContent()),'druga gwiazdka usuwa z ulubionych, bez komunikatu na gramach');await tap('[data-a=close]');
 await promo();await tap('#sheet [data-a=promos][data-f=dla]');ok(await p.locator('#sheet .card .row').count()===1,'po usunięciu z ulubionych promocja znika z Dla Ciebie');await tap('[data-a=close]');
 // 4d. przygotowanie: typowy czas i temperatura przy produkcie i w liście posiłków; własny sposób z opakowania ma pierwszeństwo
 const nbs=x=>String(x).replace(/\u00a0/g,' '),CH='Pierś z kurczaka surowa',chRow=()=>p.locator('[data-a=editItem]',{hasText:CH});

@@ -1,7 +1,7 @@
 /* Rdzeń: stan danych S (dni, produkty, plany, treningi, ulubione, ustawienia) i proste odczyty. S zmienia się przez adopt albo setS;
    inne moduły dostają S jako żywe powiązanie, więc zawsze widzą aktualny stan. Bez DOM. */
-import {wJezyku} from './jezyk.js?v=1.41.1';
-import {dk} from './util.js?v=1.41.1';
+import {wJezyku} from './jezyk.js?v=1.44.0';
+import {dk} from './util.js?v=1.44.0';
 export const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
 export const DEF={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1,promo:0}; // promocje z gazetek włącza się w Ustawieniach (od 1.16.0)
 // Cele 0 = bez celu (od 1.17.0): nowa osoba bez profilu i bez własnego celu widzi tylko zjedzone kcal i białko.

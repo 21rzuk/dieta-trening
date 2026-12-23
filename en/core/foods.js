@@ -1,10 +1,10 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,same,shift,today} from './util.js?v=1.41.1';
-import {plFood} from './jezyk.js?v=1.41.1';
-import {S} from './state.js?v=1.41.1';
-import {PODST,JEDN} from './podstawowe.js?v=1.41.1';
-import {DANIA} from './dania.js?v=1.41.1';
+import {dshort,num,nz,pd,r,r1,same,shift,today} from './util.js?v=1.44.0';
+import {plFood} from './jezyk.js?v=1.44.0';
+import {S} from './state.js?v=1.44.0';
+import {PODST,JEDN} from './podstawowe.js?v=1.44.0';
+import {DANIA} from './dania.js?v=1.44.0';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Chicken breast, uncooked|110|23|1.5|0|150
 Chicken breast, baked|165|31|3.6|0|150
@@ -219,6 +219,7 @@ Butter cookies|480|6|20|68|20
 Potato chips|536|6.5|34|50|30
 Gummy candy|340|6|0|79|25
 Pretzel sticks|380|10|4|74|30
+Soup puffs (choux)|530|15|32|43|10
 Chocolate bar|488|8|24|59|50
 Cheesecake|300|8|17|28|120
 Poppy seed cake|380|7|15|52|80
@@ -270,7 +271,7 @@ Chicken wrap|215|10.3|9|23|200
 Chicken salad with vegetables|145|6.5|9.5|8|250
 Sushi set|150|5|3.5|24.5|250
 Fish sticks|190|12|9|15|100
-Silesian sausage|242|15|19.5|1.5|100
+Silesian sausage|242|15|19.5|1.5|120
 Podwawelska sausage|240|15|19|1.7|60
 Krakowska sausage|185|26|8.5|1|30
 Zywiecka sausage|215|23|13|1|30
@@ -311,6 +312,7 @@ Protein pudding|80|10|1.6|6.5|200
 Lactose-free milk 2%|49|3.3|2|4.7|250
 Heavy cream 30%|292|2.2|30|3.3|20
 Garlic sauce|350|1|34|9|20
+Sweet chili sauce|185|0.5|0.3|45|20
 Tomato pasta sauce|52|1.6|1|8.4|125
 Green pesto|400|4.6|39|7|30
 Red pesto|390|4.6|37|10|30
@@ -342,6 +344,10 @@ Protein drink|62|10|0.5|4.5|330
 Iced latte|65|3|2|8.8|250
 Iced tea (sweetened)|19|0|0|4.6|330
 Prosecco|75|0.1|0|2|125
+Cognac|235|0|0|0.1|40
+Tequila|231|0|0|0|40
+Herbal liqueur|250|0|0|13|40
+Coconut liqueur|200|0|0|22|40
 Cider|45|0|0|4|400
 Still water|0|0|0|0|250
 Sparkling water|0|0|0|0|250
@@ -430,7 +436,8 @@ Red onion|40|1.1|0.1|9.3|60
 Garden cucumber|15|0.7|0.1|3.6|80
 Half-sour pickle|12|0.7|0.1|2.2|80
 Damson plums|46|0.7|0.3|11.4|100
-Spring cabbage|25|1.3|0.1|5.8|150`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
+Spring cabbage|25|1.3|0.1|5.8|150
+Soy cutlet, dry|321|49|1.4|20|25`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
 /* porcje domowe: [[etykieta, gramy], ...], np. [['szt.',118],['łyżka',15],['szklanka',250]]. Szukane po nazwie (nz), więc działają
    też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE. */
 const units=s=>s?s.split(';').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}):[];
@@ -527,12 +534,15 @@ const DANIE=[/\b(zup\w*|rosol|barszcz|zurek|krupnik|kapusniak|flaki|chlodnik|kre
   /\b(pierog\w*|uszka|kopytka|kluski|pyzy|knedle|gnocchi|nalesnik\w*|racuch\w*|placki|krokiet\w*)\b/,/\b(pizz\w*|kebab|burger|hamburger|cheeseburger|hot dog|zapiekanka|tost|kanapka|wrap|tortilla|rollo)\b/,
   /\b(spaghetti|lasagne|makaron|risotto|ryz|chili|curry)\b/,/\b(salatka|surowka|mizeria)\b/,/\b(jajecznica|omlet|szakszuka|owsianka|jajka)\b/];
 const danie=n=>{const s=nz(plFood(n));let b=1e9,k=-1;DANIE.forEach((re,j)=>{const m=re.exec(s);if(m&&m.index<b){b=m.index;k=j}});return k};
+/* „Makaron carbonara”, „Ryż z jabłkami”, „Fasolka po bretońsku” to danie, choć nazwa zaczyna się od kaszy albo warzywa: zamiast niego inny makaron, a nie ziemniaki. */
+const potrawa=n=>{const s=nz(plFood(n));return/^(makaron|ryz) (ze?|na|carbonara) |^makaron carbonara$|^(lasagn|leczo|fasolka po )/.test(s)},pol=n=>potrawa(n)?'dania':grp(n);
+const slodkie=n=>{const s=nz(plFood(n));return/ (z|na) .*(cukr|slodk|truskaw|jablk|jagod|dzem)|deser/.test(s)}; // zamiast makaronu ze szpinakiem najpierw inny obiadowy, a potem ten z truskawkami
 export function foodAlts(i){ // do 6 produktów z tej samej grupy co pozycja i, na 100 g; przy daniach najpierw to samo słowo na początku, potem ten sam rodzaj
-  const k=grp(i.name);if(!k)return[];const seen=new Set([nz(i.name)]),out=[];
-  const add=f=>{const n=nz(f.name);if(seen.has(n)||!(f.kcal>=0)||grp(f.name)!==k||k!=='dania'&&!sttOk(f.name,i.name))return;seen.add(n);out.push({name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c})};
+  const k=pol(i.name);if(!k)return[];const seen=new Set([nz(i.name)]),out=[];
+  const add=f=>{const n=nz(f.name);if(seen.has(n)||!(f.kcal>=0)||pol(f.name)!==k||k!=='dania'&&!sttOk(f.name,i.name))return;seen.add(n);out.push({name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c})};
   recents(i.meal).forEach(add);favOn().forEach(add);BASE.forEach(add);
   const d=danie(i.name),w=nz(i.name).split(' ')[0];if(k!=='dania'&&(d<0||d===4))return out.slice(0,6); // suchy ryż i makaron to składnik, a nie danie: tam zostają też kasze
-  const st=f=>nz(f.name).split(' ')[0]===w?0:d>=0&&danie(f.name)===d?1:2;return out.map((f,j)=>[st(f),j,f]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2])}
+  const st=f=>(nz(f.name).split(' ')[0]===w?0:d>=0&&danie(f.name)===d?1:2)+(slodkie(f.name)!==slodkie(i.name)?1.2:0);return out.map((f,j)=>[st(f),j,f]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2])}
 /* ---------- przygotowanie: typowy czas i temperatura (orientacyjnie, na opakowaniu może być inaczej) ----------
    Wzorce sprawdzane na nazwie bez polskich znaków (nz), pierwszy pasujący wygrywa. Sposób to 'Rodzaj|ustawienie|czas'.
    Własny sposób przepisany z opakowania: settings.prep[nz(nazwa)] = {m, s, d, x}; ma pierwszeństwo przed tabelą. */
@@ -614,12 +624,21 @@ export function prepFor(n){const o=(S.settings.prep||{})[nz(n)];if(o&&o.m)return
   for(const[re,ls,x]of PREP)if(re.test(s))return{ls:ls.map(l=>{const[m,st,d]=l.split('|');return{m,s:st,d}}),x};return null}
 export const prepLine=l=>[l.m,l.s,l.d,l.x].filter(Boolean).join(' · ');
 export const prepShort=l=>l.m+(/°C|W$/.test(l.s||'')?' '+l.s:'')+(l.d?' · '+String(l.d).split(', ')[0]:'');
-export function recents(meal){ // ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta; porcja z ostatniego razu
+/* ile waży cała sztuka, gdy to rzecz na sztuki: z miar domowych i ze zwykłej porcji na liście (bułka 57 i 60 g) */
+let porcje=null;const calaSzt=name=>{const s=unitsOf(name).find(u=>u[0]==='pc');if(!s)return[];porcje=porcje||new Map(BASE.map(f=>[nz(f.name),f.g]));return[s[1],porcje.get(nz(name))].filter(s=>s>=40&&s<=300)};
+/* Ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta. Porcja z ostatniego razu, także gdy była w sztukach: trzy jajka, osiem pierogów
+   i dwie kromki leżą w dniu jako osobne pozycje, a g to wszystkie razem (gs: jedna, raz: ile), jeśli weszły naraz. Trzy kawy w ciągu dnia to trzy porcje, a nie jedna duża. Pół jabłka zjedzone raz nie robi z jabłka połówki; zjedzone tak drugi raz jest już zwyczajem. */
+const NAPOJ=/^(kawa|herbata|woda|wodka|piwo|wino|cola|sok|napoj|mleko|kefir|maslanka|kakao|koktajl|shake|lemoniada|oranzada|kompot|ice tea|espresso|cydr|yerba)( |$)/,naraz=(a,b)=>!(Math.abs(parseInt(String(a).slice(0,8),36)-parseInt(String(b).slice(0,8),36))>12e4); // id zaczyna się od chwili wpisu (uid)
+export function recents(meal){
   const m=new Map,ks=Object.keys(S.days).sort().reverse().slice(0,45);
-  ks.forEach((k,di)=>{for(const i of S.days[k].items){if(!(i.g>0))continue;const n=i.name.toLowerCase();let x=m.get(n);
-    if(!x)m.set(n,x={name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'recent',rc:1,cnt:0,cm:0,last:di});
-    x.cnt++;const tu=i.meal===meal;if(tu?!x.cm||x.md===di:!x.cm&&x.last===di)x.g=i.g; // dwa razy jednego dnia: liczy się ta późniejsza
-    if(tu){x.md=di;x.cm++}}});
+  ks.forEach((k,di)=>{const dz=new Map;for(const i of S.days[k].items){if(!(i.g>0))continue;const n=i.name.toLowerCase(),kl=n+'|'+i.meal,y=dz.get(kl);let x=m.get(n);
+    if(y&&Math.abs(y.g-i.g)<.5&&!NAPOJ.test(nz(n))&&naraz(y.id,i.id)){y.n++;y.id=i.id;continue}
+    if(!x)m.set(n,x={name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'recent',rc:1,cnt:0,cm:0,last:di,P:[]});
+    const tu=i.meal===meal,p={g:i.g,n:1,di,tu,id:i.id};dz.set(kl,p);if(y){x.P[x.P.indexOf(y)]=p;continue} // dwa razy jednego dnia: liczy się ta późniejsza
+    x.P.push(p);x.cnt++;if(tu)x.cm++}});
+  for(const x of m.values()){const L=x.cm?x.P.filter(p=>p.tu):x.P,ost=L.filter(p=>p.di===L[0].di).pop(),W=calaSzt(x.name),
+      czesc=p=>p.n<2&&W.find(s=>[.25,1/3,.5,.75].some(u=>Math.abs(p.g-u*s)<=.6)),cala=czesc(ost),p=cala&&L.filter(p=>Math.abs(p.g-ost.g)<=.6).length<2?L.find(p=>!czesc(p))||{g:cala,n:1}:ost;
+    x.gs=p.g;x.raz=p.n;x.g=p.n>1?r1(p.g*p.n):p.g;delete x.P}
   return[...m.values()].sort((a,b)=>b.cm-a.cm||b.cnt-a.cnt||a.last-b.last)}
 
 /* ---------- baza online: Open Food Facts (darmowa, bez klucza) ----------

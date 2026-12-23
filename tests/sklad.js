@@ -7,7 +7,9 @@ const V=(fs.readFileSync(path.join(__dirname,'../ui/app.js'),'utf8').match(/cons
 // tą samą drogą co zdP w ui/app.js
 const droga=(q,s=sklad)=>{const c=czastki(mowa(naPotem(potoczne(q))));return c.zmien(powtorki(s(zdanie(c.txt,K),c.txt),c.txt))},pokaz=L=>L.map(x=>x.brak?'nie zna: '+x.txt:x.name+' '+Math.round(x.g)).join(', ');
 for(const l of fs.readFileSync(path.join(__dirname,'sklad.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;const[q,o]=l.split('|'),L=droga(q),O=o.split(';');
-  ok(!L.some(x=>x.brak)&&L.length===O.length&&O.every(x=>{const[a,g]=x.split('='),y=L.find(z=>nz(z.name).startsWith(a));return y&&Math.abs(y.g-g)<=.06*g+1}),`„${q}”: ${pokaz(L)}`)}
+  const dobrze=L=>!L.some(x=>x.brak)&&L.length===O.length&&O.every(x=>{const[a,g]=x.split('='),y=L.find(z=>nz(z.name).startsWith(a));return y&&Math.abs(y.g-g)<=.06*g+1});ok(dobrze(L),`„${q}”: ${pokaz(L)}`);
+  // iPhone nie stawia przecinków przy dyktowaniu, więc bez nich ma wyjść to samo
+  if(/,(?!\d)/.test(q)&&!/^(tortilla z kurczakiem, warzywami|ryba, łosoś|sałatka z feta,)/.test(q)){const b=q.replace(/,(?!\d)/g,''),M=droga(b);ok(dobrze(M),`„${b}”: ${pokaz(M)}`)}}
 // zwykłe zdania z innych list: zmienia się tylko to, co naprawdę było policzone dwa razy
 {const DWA=/sałatka (z tuńczykiem|caprese|grecka)|leczo|rosół|omlet z jajka|gulasz|burger|ramen|pho |bowl|barszcz|owsiank|twarożek|gofr|flaki|zupa|kanapk|placki|pasta|bułki kajzerki/i,zle=[];let n=0,z=0;for(const p of ['zdanie-kcal.txt','zdanie-poprawki.txt','ilosci.txt','miasto.txt','na-oko.txt','kuchnia.txt','niedojedzone.txt'])for(const l of fs.readFileSync(path.join(__dirname,p),'utf8').split('\n')){const q=l.split('|')[0].trim();if(!q||q[0]==='#')continue;n++;const a=pokaz(droga(q,x=>x)),b=pokaz(droga(q));if(a!==b){z++;if(!DWA.test(q))zle.push(`${q}: ${a} → ${b}`)}}ok(!zle.length&&z<=.02*n,`${n} innych zdań, zmienionych ${z}${zle.length?': '+zle.slice(0,6).join('; '):''}`)}
 // każde danie z każdą następną rzeczą: z przecinkiem, z „i” i bez niczego nic nie ginie

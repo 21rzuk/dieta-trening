@@ -85,7 +85,7 @@ pasta jajeczna z jajek i majonezu na chlebie|pasta jajeczna=50;chleb pszenny=35
 omlet z trzech białek i jednego całego jajka z pieczarkami|omlet=149;pieczarki=80
 jajecznica z trzech jajek z cebulą i boczkiem|jajecznica na masle=165;cebula=60;boczek=30
 jajecznica z dwóch jajek ze szczypiorkiem i dwie kromki chleba|jajecznica ze szczypiorkiem=110;chleb pszenny=70
-omlet z jednego jajka dwóch białek i twarogu|omlet=55;bialko jaja=66;twarog chudy=125
+omlet z jednego jajka dwóch białek i twarogu|omlet=121;twarog chudy=125
 kanapki z białego pieczywa z pasztetem i ogórkiem|chleb pszenny=70;pasztet=30;ogorek=50
 tosty z chleba tostowego z serem i szynką|chleb tostowy=50;ser zolty gouda=30;szynka=30
 pulpety z wieprzowiny w sosie koperkowym z ryżem|pulpety w sosie pomidorowym=250;ryz bialy ugotowany=200
@@ -156,6 +156,16 @@ chleb z szynką, serem i pomidorem|chleb pszenny=35;szynka=30;ser zolty gouda=30
 chleb i bułka z serem|chleb pszenny=35;bulka kajzerka=60;ser zolty gouda=30
 dwie kromki chleba, bułka kajzerka z dżemem|chleb pszenny=70;bulka kajzerka=60;dzem=20
 chleb żytni, chleb pszenny|chleb zytni=40;chleb pszenny=35
+omlet z dwóch jajek trzech białek|omlet=209
+gulasz z wołowiny marchewki i cebuli z kaszą|gulasz wolowy=300;kasza gryczana=150
+naleśniki z mąki szklanka kefiru|nalesniki=150;kefir=257
+2 kromki chrupkiego pieczywa z serkiem wiejskim|pieczywo chrupkie=20;serek wiejski=200
+kanapki zapiekane z pomidorami i mozzarellą|chleb pszenny=70;pomidor=150;mozzarella=60
+szklanka mleka owsianego banan|napoj owsiany=250;banan=120
+tosty chleb tostowy ser|chleb tostowy=25;ser zolty gouda=30
+ziemniaki puree z dyni|ziemniaki=250;puree z dyni=100
+chleb żytni chleb pszenny|chleb zytni=40;chleb pszenny=35
+dwie kromki chleba bułka kajzerka z dżemem|chleb pszenny=70;bulka kajzerka=60;dzem=20
 tost z serem i szynką|tost z szynka i serem=120
 makaron z pesto i kurczakiem|makaron z pesto=300;piers z kurczaka pieczona=150
 makaron z serem i szpinakiem|makaron ugotowany=250;ser zolty gouda=30;szpinak=100

@@ -1,7 +1,7 @@
 /* Pizza przeczytana z menu: „pizza capricciosa, sos pomidorowy, mozzarella, szynka, pieczarki” albo „pizza z salami, papryką i oliwkami”.
    To jedna pizza, a nie pizza i pięć osobnych produktów. Spód, sos i mozzarella są już w margherycie, a dodatki dokładają się w takiej ilości, jaka leży na pizzy.
    Każdy dodatek: wzorzec na słowo bez ogonków, nazwa w podpisie, produkt z listy podstawowej (stąd kalorie i makro), gramy na całej pizzy (480 g). */
-import {nz} from './util.js?v=1.44.0';
+import {nz} from './util.js?v=1.44.1';
 const CALA=480,DOD=[
   [/^(salami|salame|peperoni|pepperoni)$/,'salami','Salami twarde',50],[/^chorizo$/,'chorizo','Chorizo',50],[/^(nduj\w*|spianat\w+|soppressat\w+|ventricin\w+)$/,'pikantne salami','Salami włoskie',40],
   [/^(prosciutto|parmensk\w+|crudo)$/,'szynka parmeńska','Szynka parmeńska',50],[/^szynk(a|e|i|ami)$/,'szynka','Szynka',70],[/^(boczek|boczki\w*|bekon\w*|pancett\w+|guancial\w+)$/,'boczek','Boczek',50],

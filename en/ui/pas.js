@@ -8,7 +8,7 @@
    pasN to ten sam chwyt, tylko przezroczysty: leży na zwykłym polu z liczbą (duża liczba z − i +, serie w „Popraw serie”).
    hs-n (drgIn) to samo drgnięcie przy zwykłym przycisku: niewidoczny przełącznik leży na nim, a stuknięcie przechodzi na przycisk tuż przed hs-n.
    Safari po ruchu palca i tak wysyła z przełącznika kliknięcie, dlatego koniec dotyku po ruchu jest odwoływany: lista się przewija, nic się nie naciska. */
-import {lsGet,lsSet} from '../platform/store.js?v=1.44.0';
+import {lsGet,lsSet} from '../platform/store.js?v=1.44.1';
 const PX=12,SW='switch'in HTMLInputElement.prototype,fm=x=>String(Math.round(x*100)/100).replace(',','.');
 let K={},o=null,rz=0; // rz: numer rozpędu, każdy nowy dotyk go zatrzymuje
 const swi=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'';

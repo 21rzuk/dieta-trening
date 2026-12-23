@@ -1,6 +1,6 @@
 /* Moja miska: ilość raz poprawiona zostaje na następny raz. „Miska owsianki” to 300 g tylko do pierwszej poprawki na 450; potem znaczy 450, a „dwie miski” 900. Bez DOM.
    Zapis w S.settings.mm: nazwa produktu → {miara: gramy jednej}. Najwyżej 150 produktów, najdawniej poprawiane wypadają. */
-import {nz} from './util.js?v=1.44.0';
+import {nz} from './util.js?v=1.44.1';
 export const LIMIT=150;
 // miara wpisu ze zdania: [nazwa miary, ile ich]; „trochę” i „kilka” to nie miara, a porcję z garnka ustala liczba osób
 export const miaraZ=x=>!x.jed||/^(trochę|porcja|g)$/.test(x.jed)||x.gr||x.kc||x.cz<1||!(x.n>0)||/(^|[^a-z])(kilk|pare |paru )/.test(nz(x.txt))?null:[x.jed,x.n*(x.wlk||1)];

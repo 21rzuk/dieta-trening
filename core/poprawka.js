@@ -1,8 +1,8 @@
 /* Poprawka powiedziana już po zapisie: „nie, trzy jajka”, „kurczaka było 200”, „nie ser, tylko twaróg”, „kawy nie było”. Zmienia to, co stoi na liście dnia, zamiast dopisywać drugi raz.
    poprawkaZ(tekst, pozycje dnia, czytaj) → null, gdy to nie poprawka albo gdy takiej rzeczy na liście nie ma: wtedy zdanie wpisuje się zwyczajnie.
    Wynik: {ids: pozycje, które znikają, na: pozycja, która wchodzi na miejsce pierwszej, albo null, stara, nowa: do pokazania}. czytaj(tekst) to zwykłe rozumienie zdania. */
-import {nz} from './util.js?v=1.44.0';
-import {stem} from './zdanie.js?v=1.44.0';
+import {nz} from './util.js?v=1.44.1';
+import {stem} from './zdanie.js?v=1.44.1';
 const L='(?:\\d+(?:[.,]\\d+)?|pół|półtora|półtorej|jed(?:en|na|no|ną)|dwa|dwie|trzy|cztery|pięć|sześć|siedem|osiem|dziewięć|dziesięć|sto|dwieście|trzysta|czterysta|pięćset|ćwierć)',
   LICZBA=new RegExp('(?:^|\\s)'+L+'(?![\\p{L}])','iu'),BYL='(?:był[aoy]?|byli|miał[aoy]?|ważył[aoy]?)',
   NR=new RegExp('^'+L+'(?:\\s\\p{L}+)?$','iu'),

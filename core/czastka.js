@@ -1,8 +1,8 @@
 /* Niedojedzone i dokładka: „schabowy z ziemniakami, zostawiłem połowę ziemniaków”, „nie dojadłem zupy”, „rosół z dokładką”. Bez DOM.
    Taki kawałek zdania znika, zanim zdanie rozpozna produkty, a potem zmienia ilość tego, o czym mówi. Gdy nie nazywa rzeczy, chodzi o cały talerz bez picia, a zupa, owoc i deser to osobne talerze (talerz).
    „Nie dojadłem” bez liczby to trzy czwarte, a dokładka pół porcji: to przyjęte, nie zmierzone, więc na liście jest dopisek i gramy do przesunięcia. */
-import {nz} from './util.js?v=1.44.0';
-import {stem,sztWazy} from './zdanie.js?v=1.44.0';
+import {nz} from './util.js?v=1.44.1';
+import {stem,sztWazy} from './zdanie.js?v=1.44.1';
 const P='(?:^|[\\s,;.]+)(?:(?:ale|a|i|oraz|tylko|no|bo|przy czym|z czego|jednak|niestety) )*',K='(?: (?:na talerzu|w misce|w miseczce|na pozniej|na jutro|psu))?(?=$|[\\s,;.])',
   KN='(?: (?:na talerzu|w misce|w miseczce|na pozniej|na jutro))?(?=$|[,;.]| (?:i|a|oraz|potem|bo|ale|reszt[aey]|na|do tego|plus) )', // gdy rzecz nie jest nazwana, za spacją nie może stać jej nazwa: „zjadłem pół paczki orzeszków”
   ILE='(polow[aeky]|polowke|pol|cwiartk[eia]|cwierc|jedna trzecia|trzecia czesc|jedna czwarta|troche|troszke|troszeczke|kawalek|kawaleczek|odrobine|resztke|wiekszosc)',

@@ -1,7 +1,7 @@
 /* Notatka z całego dnia, tak jak ludzie ją prowadzą: numery punktów, godziny, „II śn”, kalorie w nagłówku, „mniam”, porcje reszty rodziny. Bez DOM.
    notka(tekst) porządkuje tekst, zanim zdanie rozpozna produkty. gadka(tekst): same zwykłe słowa, w których nie ma jedzenia, więc nie ma czego szukać w bazie.
    Zasada: lepiej coś pominąć, niż dopisać kalorie, których nikt nie zjadł. */
-import {nz} from './util.js?v=1.44.0';
+import {nz} from './util.js?v=1.44.1';
 const POS='(?:(?:drugi[ea]|ii|i|pierwsz[ea]|1|2)[.]? +)?(?:śniada|sniada|śniadanko|sniadanko|obiad|obiado|lunch|kolac|przekąs|przekas|podwiecz|deser)',
   GR='(?! *(?:g|gr|gram\\p{L}*|dag|dkg|deko|kg|ml|l|litr\\p{L}*|szt\\p{L}*|kcal|cal|kalori\\p{L}*|km|min|zł|%|x|razy)(?![\\p{L}]))',
   B='(^|[\\s,;.(])',r=(s,f='giu')=>new RegExp(s,f);

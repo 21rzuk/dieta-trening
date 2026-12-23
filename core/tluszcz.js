@@ -1,7 +1,7 @@
 /* Tłuszcz, o którym nikt nie mówi: masło pod szynką i olej z patelni. Bez pytania dopisuje osobny wiersz, więc widać go na liście i schodzi krzyżykiem. Bez DOM.
    Kto raz go usunie, temu już się nie dopisuje; kto zmieni ilość, ma swoją (S.settings.tl: {m: g masła na kromkę, o: g oleju na 100 g}, 0 to „nie używam”).
    Liczby: chleb czymś smaruje 86–93% badanych (dwie małe polskie próby, 140 i 115 osób), porcja masła to 5 g (BDA), warzywa i ryby z patelni wciągają ok. 5 g oleju na 100 g (MEXT, tabela 17). */
-import {nz} from './util.js?v=1.44.0';
+import {nz} from './util.js?v=1.44.1';
 export const ILE={m:5,o:5};
 const CHLEB=/^(chleb(?! (tostowy|chrupki))|bagietka|bulka( (kajzerka|grahamka|pszenna|razowa|zytnia|wieloziarnista|wroclawska))?$)/,
   // na to się smaruje; twarożek, pasta, dżem, pasztet albo majonez to już smarowidło

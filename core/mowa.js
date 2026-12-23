@@ -1,8 +1,8 @@
 /* Zdanie tak, jak się mówi, a nie pisze: wtrącenia, zająknięcia i doprecyzowanie. Działa przed i po zwykłym rozumieniu zdania (core/zdanie.js).
    mowa(tekst): bez „jakby”, „po kolei” i słowa powtórzonego od razu („chleb chleb z twarogiem”, „jogurt no jogurt”, „pizza pół pizzy z salami”).
    powtorki(lista, tekst): „kurczak z ryżem, 200 g ryżu” to jeden ryż, ten z ilością. „I jeszcze ryż” zostaje drugą porcją. */
-import {nz} from './util.js?v=1.44.0';
-import {stem} from './zdanie.js?v=1.44.0';
+import {nz} from './util.js?v=1.44.1';
+import {stem} from './zdanie.js?v=1.44.1';
 const WTRET=/(^|[\s,])(?:żeby nie było(?: za (?:dużo|mało))?|po kolei|jakby|powiedzmy|że tak powiem|no wiesz|y{2,}|e{2,}|yhm|hmm+)(?=$|[\s,.:])/giu,
   SERY=/(^|[\s,])ser(?:em|a|u)? (moz+arel+\p{L}*|goud\p{L}*|cheddar\p{L}*|fet[aęąy]|parmezan\p{L}*|camembert\p{L}*|brie|ricott\p{L}*|halloumi|gorgonzol\p{L}*|mascarpone)(?=$|[\s,.])/giu,
   LICZ=/^(\d+([.,]\d+)?|pol|poltor[ae]j?|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|cwierc|mal[aey]|duz[aey])$/,PAUZA=/^(no|to|znaczy|wlasciwie|taki|taka|takie|tzn)$/;

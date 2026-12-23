@@ -754,6 +754,8 @@ const slowa=s=>s.replace(/(\d),(\d)/g,'$1.$2').match(/\d+(?:\.\d+)?%|[a-z]+/g)||
 /* Lista do rozpoznawania: najpierw to, co ktoś je, potem wbudowana. Ta sama nazwa drugi raz zostawia przy pierwszej swoją porcję (dg): po niej widać, czy porcja z historii jest czyjaś, czy tylko zwykła z listy. */
 // moje: miary poprawione przez człowieka (core/moje-miary.js), wygrywają z tabelami
 export function kandydaci(lista,miary,moje){const m=new Map,o=[];for(const f of lista){const n=nz(f.name),x=m.get(n);if(x)x.dg=f.g;else if(f.g>0){const u=miary(f.name),mo=moje&&moje[n],k={...f,units:mo?[...Object.entries(mo),...(u||[]).filter(x=>!mo[x[0]])]:u,moje:mo};m.set(n,k);o.push(k)}}indeks(o);return o}
+/* czy słowo (bez ogonków) stoi w jakiejś nazwie z listy, także jako zdrobnienie */
+export const znane=(n,K)=>{const J=ix(K);return J.post.has(stem(n))||zdrob(n).some(s=>J.post.has(s))};
 export function indeks(kandydaci){
   if(kandydaci&&kandydaci.post)return kandydaci;
   const post=new Map,rody=new Map,naz=new Map,glowy=new Set,cale=new Map,bezy=new Map,L=kandydaci.length;

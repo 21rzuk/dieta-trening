@@ -1,39 +1,39 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.41.0';
-import {DEF,KINDS,MEALS,S,active,adopt,blank,day,fixS,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.41.0';
-import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,recents,short,unitsOf,when} from '../core/foods.js?v=1.41.0';
-import {regula,typG} from '../core/miary.js?v=1.41.0';
-import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.41.0';
-import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDL,WHY,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,exNote,exReps,goalTxt,hitT,holdOn,jp,kg,lastSets,ld,mkEx,nextPlan,nextT,noKg,oddW,packD,plan12,range,regular,restFor,sedzR,routineEx,sessions,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.41.0';
-import {cofnijNauke,ucz} from '../core/nauka.js?v=1.41.0';
-import {pierwszy} from '../core/pierwszy.js?v=1.41.0';
-import {DRUGI,INNY,naDrugi,wJezyku} from '../core/jezyk.js?v=1.41.0';
-import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.41.0';
-import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.41.0';
-import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from '../core/paragon.js?v=1.41.0';
-import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.41.0';
-import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.41.0';
-import {GRUPY,NOWE,nowsze} from '../core/nowosci.js?v=1.41.0';
-import {rdzenie,szukaj} from '../core/szukaj.js?v=1.41.0';
-import {indeks,posilek,stem,zdanie} from '../core/zdanie.js?v=1.41.0';
-import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,nietknieta,odhacz,pozycjeL,promo,promoTxt,sekcja,sklepy,wszystkieL,zamiana} from '../core/zakupy.js?v=1.41.0';
-import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,ustaw,zaleglyStol} from '../core/stol.js?v=1.41.0';
-import {planZ} from '../core/plan-zdanie.js?v=1.41.0';
-import {ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj} from '../core/historia.js?v=1.41.0';
-import {label,setTxt} from '../core/plyty.js?v=1.41.0';
-import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.41.0';
-import {qr} from '../core/qr.js?v=1.41.0';
-import * as PLY from './albumy.js?v=1.41.0';
-import * as TR from './trening.js?v=1.41.0';
-import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.41.0';
-import {drgIn,pas,pasInit,pasN} from './pas.js?v=1.41.0';
-import {kes} from '../core/kesy.js?v=1.41.0';
-import {kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ} from './kesy.js?v=1.41.0';
-import {srednio} from '../core/typowe.js?v=1.41.0';
-import {calyDzien,karta,kartaInit,nastepnyPosilek,poprawki,popraw,wpiszProp} from './karta.js?v=1.41.0';
-import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.41.0';
-import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.41.0';
+import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.41.1';
+import {DEF,KINDS,MEALS,S,active,adopt,blank,day,fixS,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.41.1';
+import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,recents,short,unitsOf,when} from '../core/foods.js?v=1.41.1';
+import {regula,typG} from '../core/miary.js?v=1.41.1';
+import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.41.1';
+import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDL,WHY,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,exNote,exReps,goalTxt,hitT,holdOn,jp,kg,lastSets,ld,mkEx,nextPlan,nextT,noKg,oddW,packD,plan12,range,regular,restFor,sedzR,routineEx,sessions,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.41.1';
+import {cofnijNauke,ucz} from '../core/nauka.js?v=1.41.1';
+import {pierwszy} from '../core/pierwszy.js?v=1.41.1';
+import {DRUGI,INNY,naDrugi,wJezyku} from '../core/jezyk.js?v=1.41.1';
+import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.41.1';
+import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.41.1';
+import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from '../core/paragon.js?v=1.41.1';
+import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.41.1';
+import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.41.1';
+import {GRUPY,NOWE,nowsze} from '../core/nowosci.js?v=1.41.1';
+import {rdzenie,szukaj} from '../core/szukaj.js?v=1.41.1';
+import {kandydaci,nazwySieci,posilek,stem,zdanie} from '../core/zdanie.js?v=1.41.1';
+import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,odhacz,pozycjeL,promo,promoTxt,sekcja,sklepy,wszystkieL,zamiana} from '../core/zakupy.js?v=1.41.1';
+import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,ustaw,zaleglyStol} from '../core/stol.js?v=1.41.1';
+import {planZ} from '../core/plan-zdanie.js?v=1.41.1';
+import {ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj} from '../core/historia.js?v=1.41.1';
+import {label,setTxt} from '../core/plyty.js?v=1.41.1';
+import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.41.1';
+import {qr} from '../core/qr.js?v=1.41.1';
+import * as PLY from './albumy.js?v=1.41.1';
+import * as TR from './trening.js?v=1.41.1';
+import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.41.1';
+import {drgIn,pas,pasInit,pasN} from './pas.js?v=1.41.1';
+import {kes} from '../core/kesy.js?v=1.41.1';
+import {kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ} from './kesy.js?v=1.41.1';
+import {srednio} from '../core/typowe.js?v=1.41.1';
+import {calyDzien,karta,kartaInit,nastepnyPosilek,poprawki,popraw,wpiszProp} from './karta.js?v=1.41.1';
+import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.41.1';
+import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.41.1';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IC={qr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 14v2M14 20h2M19 19h1v1"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor"/></svg>',cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>',clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M10.0 5.3L10.2 2.6L13.8 2.6L14.0 5.3L15.3 5.8L17.4 4.1L19.9 6.6L18.2 8.7L18.7 10.0L21.4 10.2L21.4 13.8L18.7 14.0L18.2 15.3L19.9 17.4L17.4 19.9L15.3 18.2L14.0 18.7L13.8 21.4L10.2 21.4L10.0 18.7L8.7 18.2L6.6 19.9L4.1 17.4L5.8 15.3L5.3 14.0L2.6 13.8L2.6 10.2L5.3 10.0L5.8 8.7L4.1 6.6L6.6 4.1L8.7 5.8z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',ok2:'<svg viewBox="0 0 24 24"><path d="M2 13l4 4 8.5-9M11 16l1.2 1L22 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',sh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
@@ -41,7 +41,7 @@ const IC={qr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM1
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.41.0';
+const VER='1.41.1';
 // zastrzeżenie zdrowotne: jedno zdanie na powitaniu (ZDRK), pełne na stałe w Ustawieniach (ZDR). Bez osobnego okna i „Rozumiem”: żaden przepis go nie wymaga.
 // fit.zdr w localStorage, poza kopią: powitanie już było
 const ZDRK='Szlif to dziennik, nie porada medyczna. Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza.';
@@ -172,11 +172,13 @@ const dkBtn=(a,t,x='')=>`<div class="pls"><button class="btn" ${a}>${t}</button>
 function dodatek(gotowe){ // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia dopiero, gdy posiłki są wpisane, a nowa lista zakupów od 14 albo po posiłkach
   const zs=!(swieto(cur)&&day(cur).stol)&&zaleglyStol(cur);
   if(zs)return{k:'stol',n:'Stół',c:()=>dkBtn(`data-a="stol" data-k="${zs.k}"`,`<span>Co było na talerzu?<small>${esc(zs.n)}</small></span>`,dkX(`data-a="stPom" data-k="${zs.k}"`,'Pomiń'))};
-  if(zkTrwa()){const L=zkWid(),n=L.filter(x=>x.ok).length;return{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"',`Lista zakupów${n?` · ${n} z ${L.length}`:''}`)}}
+  const trwa=zkTrwa(),lista=()=>{const L=zkWid(),n=L.filter(x=>x.ok).length;return{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"',`Lista zakupów · ${n} z ${L.length}`)}};
+  if(trwa&&!gotowe)return lista(); // zaczęta stoi pierwsza do wieczora; jeden nieodhaczony wiersz chowałby inaczej kopię, basen i przegląd celu przez cały tydzień
   const ch=cHabit();if((gotowe||new Date().getHours()>=14)&&ch&&ch.ile>1&&ch.d===new Date().getDay()&&lsGet('fit.bas')!==today()&&!cardios().some(w=>w.date===today()))return{k:'basen',n:ch.name,c:()=>dkBtn(`data-a="cQuick" data-n="${esc(ch.name)}"`,`Zapisz: ${esc(ch.name)}, ${cmin||cPrev(ch.name)} min`,dkX('data-a="basX"','Pomiń'))}; // w dniu, w którym się go zwykle robi (od dwóch razy); rano nie zajmuje miejsca, a pominięty oddaje kolejkę zakupom
   if(gotowe&&kopiaT())return{k:'kopia',n:'Kopia',c:()=>dkBtn('data-a="backup"','Zapisz kopię wpisów',dkX('data-a="nagLater"','Później'))};
   if((gotowe||new Date().getHours()>=14)&&celStan().z)return{k:'cel',n:'Cel',c:()=>dkBtn('data-a="celP"',celPyt(celStan()))};
   if(gotowe&&revNow())return{k:'cel',n:'Cel',c:()=>dkBtn('data-a="kal"','Zobacz przegląd celu')};
+  if(trwa)return lista();
   return(gotowe||new Date().getHours()>=14||dkS==='zak')&&zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"','Ułóż listę zakupów')}:null}
 function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(np<0),W=dz&&!nieWazy(),h=new Date().getHours();
   const Q=[...(D?[D]:[]),...(W?[{k:'waga',n:'Waga',c:wagaP}]:[]),...MEALS.map((n,m)=>({k:'m'+m,n,c:()=>posilekP(m)}))];
@@ -202,10 +204,10 @@ function vDieta(){
   const mac=hasK?`${pbar()}<p class="m2">Tłuszcz <b>${r(t.f)}</b>${g.f>0?' / '+g.f:''} g · Węgl. <b>${r(t.c)}</b>${g.c>0?' / '+g.c:''} g</p>`:`<button class="setg" data-a="setGoal">Policz cel kalorii</button>${bar('p','Białko',t.p,g.p)}`;
   const big=!hasK?`<b class="num">${r(t.kcal)}</b><span>kcal zjedzone</span>`:zone==='pod'?`<b class="num">${r(g.kcal-t.kcal)}</b><span>kcal do celu</span>`:bez?`<b class="ok${sw.r.length>8?' dl':sw.r.length>6?' sr':''}">${sw.r}</b><span>${r(t.kcal)} kcal</span>`:zone==='w'?`<b class="ok">W celu</b><span>${r(t.kcal)} kcal</span>`:`<b class="num">${r(t.kcal-hi)}</b><span>kcal ponad cel</span>`;
   let h=head()+`<div class="sum"><button class="ring" data-a="setGoal"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="11"/>${hasK?`<circle cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(zone==='pod'?Math.min(1,t.kcal/g.kcal):1)} ${C}"/>`:''}</svg><div>${big}</div><span class="vh">${hasK?'Zmień cel kalorii':'Policz cel kalorii'}</span></button><div class="mac${hasK?'':' nog'}">${mac}</div></div>${(c=>c&&`<div class="naCz">${c}</div>`)(calyDzien(cur))}</div>`; // „Cały dzień jak wczoraj” tylko w pusty dzień, tuż nad pulpitem
-  h+=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());
+  const pod=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());h+=pod; // dzisiejsze święto albo karta po skoku wagi
   MEALS.forEach((m,mi)=>{const it=d.items.filter(i=>i.meal===mi);if(!it.length)return; // pusty posiłek nie zajmuje miejsca: czeka na pulpicie
     h+=`<div class="sec"><div class="sh"><h2>${m}</h2><span>${r(tot(it).kcal)} kcal</span><button class="ib shp" data-a="add" data-m="${mi}" aria-label="Dopisz: ${m}">${IC.plus}</button></div><div class="card">`+grpd(it).map(g=>przes(esc(g[0].id),rowItem(g))).join('')+`</div>${poprawki(cur,mi)}</div>`});
-  return`<div class="dz${d.items.length?'':' pusty'}">${h}${dietaP()}</div>`;
+  return`<div class="dz${d.items.length||pod?'':' pusty'}">${h}${dietaP()}</div>`; // pusty: koło na cały ekran. Gdy coś pod nim stoi, góra jest mała jak przy wpisach, bo na iPhonie wiersz „Wigilia” chował się pod pulpitem
 }
 const kopiaT=()=>{const n=Object.values(S.days).filter(d=>d.items.length).length+Object.values(S.workouts).length;return!(n<5||Date.now()-(S.backupAt||0)<7*864e5||Date.now()<(S.nagAt||0))};
 function nag(){
@@ -494,18 +496,16 @@ function promoRow(x){
    Lista z tego, co zwykle się je. Odhaczone w sklepie jest od razu w „Kupione ostatnio”, więc paragon nie jest potrzebny. Niedokończona lista stoi na pulpicie Diety,
    a propozycja nowej od 14 albo po wpisaniu posiłków (dodatek). Promocje są pod listą. */
 const PR=()=>S.settings.promo&&PROMO&&PROMO.items||[];
-// lista w trakcie stoi na pulpicie pierwsza; tylko otwarta i nietknięta najwyżej do jutra, potem wraca na swoje miejsce w kolejce
-const zkWid=()=>pozycjeL().filter(x=>x.t||x.ok||iloscL(x)>0),zkTrwa=()=>{const g=glowa();if(!g||shift(g.d,nietknieta()?1:Math.max(g.dni,7))<today())return false;const L=zkWid();return L.length>0&&L.some(x=>!x.ok)};
+const zkWid=()=>pozycjeL().filter(x=>x.t||x.ok||iloscL(x)>0),zkTrwa=()=>{const g=glowa();if(!g||shift(g.d,Math.max(g.dni,7))<today())return false;const L=zkWid();return L.length>0&&L.some(x=>!x.ok)};
 let zkN=null; // propozycja nowej listy: liczona raz na dzień i po zmianie wpisów
 function zkNowa(){const k=today()+S.savedAt;if(!zkN||zkN.key!==k)zkN={key:k,...lista()};return zkN}
-function zakCard(){if(cur!==today()||zkTrwa())return false;const g=glowa();if(g&&!nietknieta()&&zkWid().length&&shift(g.d,g.dni-1)>today())return false;
+function zakCard(){if(cur!==today()||zkTrwa())return false;const g=glowa();if(g&&zkWid().length&&shift(g.d,g.dni-1)>today())return false;
   const L=zkNowa().L.filter(x=>ile(x,7)>0).sort((a,b)=>b.cz-a.cz);return L.length>=4}
 const krotko=n=>short(n).replace(/ (surow[aey]|naturaln[aey]|such[aey]|biał[aey] such[aey])$/,'');
 const zkIl=(x,dni)=>x.n!=null?x.n:ile(x,dni||glowa().dni),zkL=n=>String(Math.round(n*100)/100).replace('.',',');
 function zkRow(x,teraz){const p=x.t?null:promo(x.name,PR()),mr=!x.t&&x.sek===2&&glowa().dni>4&&/^(drob|mieso|ryby)$/.test(grp(x.name))&&termin(x.name)<=4&&zkIl(x)*x.j.g>=500;
   return`<div class="row qa zk${x.ok?' ok':''}${teraz?' teraz':''}" data-id="${esc(x.id)}"><button class="qx" data-a="zkOk" data-id="${esc(x.id)}" aria-pressed="${!!x.ok}"><span class="ptk">${IC.ok}</span><span><span class="pn2">${esc(krotko(x.name))}</span>${p?`<small class="hot">${esc(promoTxt(p))}</small>`:''}${mr?'<small>część od razu zamroź</small>':''}</span></button>${drgIn()}${x.t?'':pas('zk',zkL(zkIl(x)),jm(x.j),`data-id="${esc(x.id)}"`)}</div>`}
 const zkTyt=()=>{const L=zkWid(),n=L.filter(x=>x.ok).length;return n?`Zakupy ${n} z ${L.length}`:'Zakupy'};
-const zkRusz=()=>{const g=glowa();if(g)delete g.sw}; // odhaczenie, ilość i dopisana rzecz widać w samej liście (nietknieta w core/zakupy.js), resztę zmian trzeba zaznaczyć
 let zkB=null,zkZ=null,zkNie=new Set; // propozycje: białko do celu i zamiana na mięso w promocji; zkNie: odrzucone albo już wzięte
 function zakShow(top){const g=glowa();if(!g)return;const W=wszystkieL(),L=zkWid(),sk=sklepy(L.filter(x=>!x.t),PR()),kosz=L.filter(x=>x.ok).length,maja=new Set(L.map(x=>x.id)),y=top?0:$('#sheet').scrollTop;
   zkB=!kosz&&!zkNie.has('b')?bialko(g.dni,PR(),today(),maja):null;zkZ=!kosz&&!zkNie.has('z')?zamiana(L,PR()):null;
@@ -520,7 +520,7 @@ function zakShow(top){const g=glowa();if(!g)return;const W=wszystkieL(),L=zkWid(
     (sz.length?`<label>Sprawdź w domu, czy jest</label><div class="chips zkh">${sz.map(chip).join('')}</div>`:'')+(jest.length?`<label>Pewnie jeszcze masz</label><div class="chips zkh">${jest.map(chip).join('')}</div>`:'')+(kap.length?`<label>Zachcianki</label><div class="chips zkh">${kap.map(chip).join('')}</div>`:'')+
     `${W.length?'<button class="btn ghost wide" data-a="zkOd" style="margin-top:14px">Ułóż listę od nowa</button>':''}${S.settings.promo&&promos().length?'<button class="btn ghost wide" data-a="promos">Wszystkie promocje</button>':''}`,`<button class="ib" data-a="zkWys" aria-label="Wyślij listę">${IC.sh}</button>`);
   if(y)$('#sheet').scrollTop=y}
-function zkZrob(){const z=zkNowa();S.lista={_:{id:'_',d:today(),dni:(glowa()||{}).dni||7,sw:1}};let o=0;for(const x of z.L)S.lista[x.id]={...x,o:o++};for(const x of z.moze)S.lista[x.id]={...x,m:1,o:o++};zkNie=new Set;persist()}
+function zkZrob(){const z=zkNowa();S.lista={_:{id:'_',d:today(),dni:(glowa()||{}).dni||7}};let o=0;for(const x of z.L)S.lista[x.id]={...x,o:o++};for(const x of z.moze)S.lista[x.id]={...x,m:1,o:o++};zkNie=new Set;persist()}
 /* ---------- stół: święta i imprezy bez liczenia (core/stol.js) ----------
    W sam dzień cichy wiersz, następnego pytanie, a pod nim stół: talerz na potrawę, stuknięcie to zwykła porcja, następne to dokładka.
    Pusty talerz na końcu jest na to, czego na stole brakuje. Stół stoi w miejscu: zmienia się tylko stuknięty talerz i pasek na dole. */
@@ -569,7 +569,7 @@ function loadDB(){
 
 /* ---------- dodawanie jedzenia ---------- */
 let cand=[],oncand=[],addMeal=0,pick=null,newCode='';let adl=[],KA=null,zd=null; // adl: id pozycji dodanych w tym otwarciu arkusza; KA: produkty dla zdania; zd: rozpoznany posiłek
-const kandZ=()=>{const rc=recents(addMeal),seen=new Set,o=[];for(const f of[...rc,...kupLista(addMeal),...favList(rc),...Object.values(S.foods),...BASE]){const n=nz(f.name);if(!seen.has(n)&&f.g>0){seen.add(n);o.push({...f,units:unitsOf(f.name)})}}indeks(o);return o};
+const kandZ=()=>{const rc=recents(addMeal);return kandydaci([...rc,...kupLista(addMeal),...favList(rc),...Object.values(S.foods),...BASE],unitsOf)};
 function setFav(f,on,g){const id=favId(f.name);
   S.favs[id]=on?{name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g:Math.max(1,r(g||f.g||100)),...(f.code?{code:f.code}:{})}:{...(S.favs[id]||{}),name:f.name,off:1};put('favs',id)}
 let swapAlts=[],swapItem=null,parItem=null; // parItem: linia paragonu, dla której szukam produktu ręcznie
@@ -603,10 +603,11 @@ const drg=()=>{if(!SW)try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}};
 const szukam=()=>!!(($('#q')||{}).value||'').trim(); // przy szukaniu klawiatura ma zostać na ekranie, więc „+” dostaje palec wprost, bez przełącznika
 let kupAll=0; // „Pokaż wszystkie” w „Kupione ostatnio”
 function addedBox(){const L=adl.map(itm).filter(Boolean);return L.length?`<p class="fh">Dodane</p><div class="card" style="margin-bottom:16px">${L.map(i=>`<div class="row qa it"><div class="qx">${esc(i.name)}</div>${i.g>0?pas('g',gf(i.g),'g',`data-id="${esc(i.id)}"`)+`<b class="kc">${r(i.kcal)}</b>`:pas('kk',r(i.kcal),'kcal',`data-id="${esc(i.id)}"`)}</div>`).join('')}</div>`:''}
+const zSieci2=w=>DB?nazwySieci(w,DB.F||(DB.F=DB.L.filter(f=>f.firma)),typG):w; // „big mac i frytki”: rzeczy z sieci są tylko w dużej liście
 function zdBox(raw){ // kilka produktów w jednym zdaniu (mikrofon na klawiaturze albo pisanie): lista do sprawdzenia i jedno „Dodaj”
-  zd=null;if(raw.length<6||swapItem||parItem)return'';const res=zdanie(raw,KA||(KA=kandZ())),p=posilek(raw,res),q=nz(raw),jest=n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')};
+  zd=null;if(raw.length<6||swapItem||parItem)return'';const res=zSieci2(zdanie(raw,KA||(KA=kandZ()))),p=posilek(raw,res),q=nz(raw),jest=n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')};
   if(!p||p===1&&(BASE.some(f=>jest(nz(f.name)))||Object.values(S.foods).some(f=>jest(nz(f.name)))||DB&&DB.L.some(f=>jest(f.n))))return''; // „sos do spaghetti”, „pizza cztery sery”: jeden produkt o takiej nazwie, więc zwykłe szukanie
-  res.forEach(x=>{if(!x.brak&&!x.sure)x.alt=foodAlts({name:x.name,meal:addMeal}).slice(0,3)});zd=res;return zdHtml()}
+  res.forEach(x=>{if(x.brak||x.sure)return;const byl=new Set([nz(x.name)]);x.alt=[...x.inne||[],...x.inne?.[0]?.g?[]:foodAlts({name:x.name,meal:addMeal})].filter(a=>!byl.has(nz(a.name))&&byl.add(nz(a.name))).slice(0,3)});zd=res;return zdHtml()}
 function zdHtml(){const L=zd.filter(x=>!x.brak),k=x=>x.kcal*x.g/100;if(!L.length)return'';
   return`<div class="card">${zd.map((x,j)=>x.brak?`<div class="row"><div>${esc(x.txt)}<small>nie znam, wyszukaj osobno</small></div></div>`:`<div class="row qa it"><div class="qx">${esc(x.name)}${x.sure?'':'<small>sprawdź, czy o to chodzi</small>'}</div>${pas('zd',gf(x.g),'g',`data-j="${j}"`)}<b class="kc">${r(k(x))}</b><button class="ib" data-a="zdDel" data-j="${j}" aria-label="Usuń: ${esc(x.name)}">${IC.x}</button></div>${x.sure||!x.alt?'':`<div class="chips zda">${x.alt.map((a,i)=>`<button data-a="zdAlt" data-j="${j}" data-i="${i}">${esc(short(a.name))}</button>`).join('')}</div>`}`).join('')}</div><div class="zds"><button class="btn wide" data-a="zdAdd">Dodaj ${pl(L.length,'produkt','produkty','produktów')} · ${r(L.reduce((a,x)=>a+k(x),0))} kcal</button></div>`}
 function flist(){
@@ -920,7 +921,7 @@ function sedzOtw(ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz')||!w
   const gdzie=r=>{const w=active(),c=w&&curS(w),i=w?[w.ex.indexOf(e0),c?c[0]:-1,...w.ex.keys()].find(i=>i>=0&&sedzR(w.ex[i].name)===r&&w.ex[i].sets.some(s=>!s.done&&!byl.has(s))):undefined;return i===undefined?null:{i,e:w.ex[i],n:w.ex[i].sets.findIndex(s=>!s.done&&!byl.has(s))}};
   const kgs=s=>num(s.w)>0?kg(num(s.w))+'\u00a0kg':'',opis=g=>{if(!g)return'';const s=g.e.sets[g.n];return[g.e.name,`seria ${g.n+1} z ${g.e.sets.length}`,kgs(s),num(s.r)?`cel ${s.r}`:''].filter(Boolean).join(' · ')};
   const tekst=()=>{const{g,s,bez,n}=ost,co=`${g.e.name}: ${kgs(s)?kgs(s)+'\u00a0×\u00a0':''}${n}`;return!n?'Nic nie wpisane.':bez?`${co}. Brakuje ciężaru: wpisz go potem i odhacz serię.`:`${co}. Wpisane, seria ${g.n+1} z ${g.e.sets.length}.`};
-  import('./sedzia.js?v=1.41.0').then(m=>{sedzCz=0;m.sedzia({ac:actx,znam:lsGet('fit.sedz')==='1',naStart(){lsSet('fit.sedz','1')},
+  import('./sedzia.js?v=1.41.1').then(m=>{sedzCz=0;m.sedzia({ac:actx,znam:lsGet('fit.sedz')==='1',naStart(){lsSet('fit.sedz','1')},
     ruchy:[...new Set(w0.ex.map(e=>sedzR(e.name)).filter(Boolean))],celDla:r=>opis(gdzie(r)),teraz(){const w=active(),c=w&&curS(w),e=w&&w.ex.includes(e0)&&e0.sets.some(s=>!s.done)?e0:c&&w.ex[c[0]];return e?sedzR(e.name):null},
     naSerie(n,k){ost=null;const g=gdzie(k.ruch);if(!g)return{tekst:'Wszystkie serie tego ćwiczenia są już zrobione, więc nic nie wpisuję.'};
       const s=g.e.sets[g.n],r0=s.r,bez=noKg(g.e.name,s.w);s.r=String(n);
@@ -1069,7 +1070,7 @@ const A={
     const f=samoK($('#q').value.trim()+' '+v+' kcal');if(!f)return;cand=[f];A.quick({i:0},el)}, // nieznane danie: nazwa zostaje, kalorie jednym stuknięciem
   kcInna(d,el){el.parentNode.innerHTML='<input id="kin" inputmode="numeric" autocomplete="off" aria-label="Kalorie" placeholder="kcal"><button data-a="kcDod">Dodaj</button>';pisz($('#kin'));gone()}, // dokładna liczba z menu, w miejscu trzech przybliżonych
   zdDel(d){zd.splice(+d.j,1);gone();if(zd.some(x=>!x.brak))$('#zdl').innerHTML=zdHtml();else{$('#q').value='';flist()}},
-  zdAlt(d){const x=zd[+d.j],a=x&&x.alt[+d.i];if(!a)return;Object.assign(x,{name:a.name,kcal:a.kcal,p:a.p,f:a.f,c:a.c,sure:true});$('#zdl').innerHTML=zdHtml()},
+  zdAlt(d){const x=zd[+d.j],a=x&&x.alt[+d.i];if(!a)return;Object.assign(x,{name:a.name,g:a.g||x.g,kcal:a.kcal,p:a.p,f:a.f,c:a.c,sure:true});$('#zdl').innerHTML=zdHtml()},
   zdAdd(){const L=zd.filter(x=>!x.brak),za=L.find(x=>!(x.g>0&&x.g<=LIM.g));if(za)return toast(`Popraw liczbę: ${short(za.name)} od 0 do ${LIM.g}\u00a0g`);const dd=day(cur,1),k=cur,o=[];for(const x of L){const n=x.n>1&&x.n%1===0&&!x.ch?x.n:1,g=x.g/n;for(let j=0;j<n;j++){const i={id:uid(),meal:addMeal,name:x.name,g,kcal:x.kcal*g/100,p:x.p*g/100,f:x.f*g/100,c:x.c*g/100};o.push(i);dd.items.push(i)}}
     put('days',k);zd=null;close();render();toast('Dodano: '+pl(L.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!o.includes(i));put('days',k);render()})},
   fav(d,el){const f=pick&&pick.f;if(!f)return;gone();const on=!isFav(f.name),g=num(($('#g')||{}).value)||f.g||100,id=favId(f.name),was=S.favs[id];
@@ -1104,7 +1105,7 @@ const A={
   promoOff(){const inSet=$('#sheet .top h2')&&$('#sheet .top h2').textContent==='Dieta';S.settings.promo=0;put('settings','main');close();render();if(inSet)SET.dieta();toast('Promocje ukryte. Włączysz je w Ustawieniach, w sekcji Dieta.')},
   promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Promocje są przy liście zakupów')},
   prop:wpiszProp,pop:popraw,
-  zak(){const g=glowa();if(nietknieta()&&zkNowa().L.length||!zkTrwa()&&!(g&&shift(g.d,g.dni-1)>today()&&zkWid().length))zkZrob();zakShow(1);render()},
+  zak(){const g=glowa();if(!zkTrwa()&&!(g&&shift(g.d,g.dni-1)>today()&&zkWid().length))zkZrob();zakShow(1);render()},
   stol(d){const k=d.k||cur,t=d.t||(swieto(k)||{}).t;if(!STOLY[t])return;sT={k,t,o:'',wz:new Set,inne:0,sz:stan(k,t).n>=12};stolShow(1)},
   stTal(d){const x=stX(d.n);if(!x)return;const v=ileNa(sT.k,sT.t,x);if(v>=50)return;stUst(x,dokladka(x,v));sT.o=x.k;drg();stOdsw(x)},
   stZdej(){const x=stX(sT.o);if(!x)return;const v=ileNa(sT.k,sT.t,x),t=sT;stUst(x,0);stOdsw(x);gone();toast('Zdjęte: '+x.k,()=>{if(sT!==t)return;stUst(x,v);stOdsw(x)})},
@@ -1118,15 +1119,15 @@ const A={
   stWaga(){S.settings.stol={...S.settings.stol,['w'+today()]:1};persist();render();gone()},
   zkOk(d,el){const x=S.lista[d.id];if(!x)return;odhacz(x,!x.ok);persist();drg();gone();const w=el.closest('.zk');w.outerHTML=zkRow(x,x.ok);$('#sheet .top h2').textContent=zkTyt();const L=zkWid();
     $('#zkc').textContent=L.every(x=>x.ok)?'Wszystko w koszyku. Posiłki z tych rzeczy czekają już na Diecie.':'Odhaczone jest od razu w „Kupione ostatnio”. Paragon niepotrzebny.';render()},
-  zkPlus(d){const x=S.lista[d.id];if(!x)return;zkRusz();delete x.m;if(!(iloscL(x)>0))x.n=x.j.m>1&&x.j.g>1?6:Math.max(x.j.st,x.j.g===1?200:0);persist();zakShow();gone();toast('Na liście: '+krotko(x.name)+' '+ilTxt(iloscL(x),x.j))},
-  zkBialko(){if(!zkB)return;zkRusz();const x=zkB.x,o=S.lista[x.id],z=o?{...o}:null;zkNie.add('b');S.lista[x.id]=o?{...o,m:0,n:iloscL(o)+ile(x,glowa().dni)}:{...x,o:Object.keys(S.lista).length};persist();zakShow();gone();
+  zkPlus(d){const x=S.lista[d.id];if(!x)return;delete x.m;if(!(iloscL(x)>0))x.n=x.j.m>1&&x.j.g>1?6:Math.max(x.j.st,x.j.g===1?200:0);persist();zakShow();gone();toast('Na liście: '+krotko(x.name)+' '+ilTxt(iloscL(x),x.j))},
+  zkBialko(){if(!zkB)return;const x=zkB.x,o=S.lista[x.id],z=o?{...o}:null;zkNie.add('b');S.lista[x.id]=o?{...o,m:0,n:iloscL(o)+ile(x,glowa().dni)}:{...x,o:Object.keys(S.lista).length};persist();zakShow();gone();
     toast('Na liście: '+krotko(x.name)+' '+ilTxt(iloscL(S.lista[x.id]),x.j),()=>{if(z)S.lista[x.id]=z;else delete S.lista[x.id];zkNie.delete('b');persist();zakShow()})},
-  zkZam(){if(!zkZ)return;zkRusz();const{z,x}=zkZ;zkNie.add('z');delete S.lista[z.id];S.lista[x.id]={...x,o:z.o};persist();zakShow();gone();toast(krotko(z.name)+' → '+krotko(x.name),()=>{delete S.lista[x.id];S.lista[z.id]=z;zkNie.delete('z');persist();zakShow()})},
+  zkZam(){if(!zkZ)return;const{z,x}=zkZ;zkNie.add('z');delete S.lista[z.id];S.lista[x.id]={...x,o:z.o};persist();zakShow();gone();toast(krotko(z.name)+' → '+krotko(x.name),()=>{delete S.lista[x.id];S.lista[z.id]=z;zkNie.delete('z');persist();zakShow()})},
   zkDop(){const q=$('#zkq'),v=q.value.trim().replace(/\s+/g,' ');if(!v)return pisz(q);const n=nz(v),f=[...recents(0),...favOn(),...BASE].find(f=>nz(f.name)===n||nz(krotko(f.name))===n),o=Object.keys(S.lista).length;
     if(f){const id=kid(f.name),x=S.lista[id];if(x){delete x.m;if(!(iloscL(x)>0))x.n=x.j.st}else{const j=jedn(f);S.lista[id]={id,name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c,g:f.g,gd:0,dom:0,j,n:j.m>1&&j.g>1?j.m:j.g===1?Math.max(j.st,200):j.st,sek:sekcja(f.name),o}}}
     else S.lista['t:'+n]={id:'t:'+n,name:v[0].toUpperCase()+v.slice(1),t:1,sek:5,o};
     persist();zakShow();pisz($('#zkq'))},
-  async zkWys(){zkRusz();persist();const text=listaTxt();try{if(navigator.share)return await navigator.share({text})}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(text);toast('Lista skopiowana')}catch(e){toast('Nie udało się wysłać listy')}},
+  async zkWys(){const text=listaTxt();try{if(navigator.share)return await navigator.share({text})}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(text);toast('Lista skopiowana')}catch(e){toast('Nie udało się wysłać listy')}},
   zkOd(){const b=S.lista;zkZrob();zakShow(1);gone();toast('Lista ułożona od nowa',()=>{S.lista=b;persist();zakShow(1)})},
   swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
   swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Zamień: '+short(i.name);onlyKod()},

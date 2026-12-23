@@ -1,7 +1,7 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.41.0';
-import {S,day,wsorted} from './state.js?v=1.41.0';
+import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.41.1';
+import {S,day,wsorted} from './state.js?v=1.41.1';
 export const EXLIB=['Wyciskanie sztangi na ławce','Wyciskanie hantli na skosie','Wyciskanie żołnierskie (OHP)','Rozpiętki na maszynie','Pompki na poręczach','Wznosy bokiem','Prostowanie ramion na wyciągu','Wyciskanie francuskie','Martwy ciąg','Podciąganie na drążku','Wiosłowanie sztangą','Wiosłowanie hantlem','Ściąganie drążka wyciągu','Face pull','Uginanie ramion ze sztangą','Uginanie ramion z hantlami','Przysiad ze sztangą','Przysiad bułgarski','Wypychanie na suwnicy','Martwy ciąg rumuński','Hip thrust','Uginanie nóg leżąc','Prostowanie nóg siedząc','Wspięcia na palce','Plank','Allahy','Unoszenie nóg w zwisie','Wyciskanie sztangi na skosie','Wyciskanie hantli siedząc','Wyciskanie Arnolda','Wznosy bokiem na wyciągu','Rozpiętki na bramie','Prostowanie ramion z linkami','Prostowanie ramion nad głową','Podciąganie chwytem neutralnym','Wiosłowanie na wyciągu dolnym','Wiosłowanie T-sztangą','Wiosłowanie na maszynie','Ściąganie drążka wąsko','Narciarz na wyciągu','Odwrotne rozpiętki na wyciągu','Uginanie młotkowe','Uginanie hantli na skosie','Uginanie na modlitewniku','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
@@ -129,11 +129,17 @@ export const doneWk=name=>Object.values(S.workouts).some(w=>w.end&&w.date>=monda
 export const tuz=(name,d)=>{const R=Object.values(S.routines).filter(x=>same(x.name,name)),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date<=d&&same(w.name,name)).map(w=>w.date).sort(),e=W[W.length-1];
   if(e===d)return true;if(!e||R.length>1||e<shift(d,-3))return false;if(e===shift(d,-1))return true;
   const c=(R[0]||{}).c,byl=c?c<=shift(d,-7):W.length>1;return!byl||W.some(x=>x<e&&x>=shift(d,-10))};
+/* W dniu planu x zrobiony trening w z planu na inny dzień tego tygodnia (wcześniejszy zaległy albo późniejszy z wyprzedzeniem): to zamiana kolejności, więc x dalej czeka.
+   Zaległość z poprzedniego tygodnia zajmuje dzień x, bo inaczej treningów byłoby więcej niż w planie. Dwa plany na ten sam dzień to wybór, jeden wystarczy. */
+const zamiana=(w,x)=>Object.values(S.routines).some(y=>{if(y.d==null||y.d===x.d||!same(y.name,w.name))return false;const t=shift(monday(),(y.d+6)%7);return t<w.date||tuz(y.name,t)});
 export function missed(){ // plany do nadrobienia w tym tygodniu, najświeższy pierwszy; plan dodany w tym tygodniu (c, data dodania) liczy się od następnego
   const p=(new Date().getDay()+6)%7,m=monday(),g=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date>=m);
-  return Object.values(S.routines).filter(x=>x.d!=null&&!(x.c>=m)&&(x.d+6)%7<p&&!g.some(w=>same(w.name,x.name)||w.date===shift(m,(x.d+6)%7))&&!tuz(x.name,shift(m,(x.d+6)%7))).sort((a,b)=>(b.d+6)%7-(a.d+6)%7||(a.o||0)-(b.o||0))}
-export function nextPlan(){ // najbliższy trening z planu po dzisiejszym dniu
-  const now=new Date().getDay();for(let i=1;i<=7;i++){const d=(now+i)%7,x=Object.values(S.routines).filter(x=>x.d===d&&!tuz(x.name,shift(today(),i))).sort((a,b)=>(a.o||0)-(b.o||0))[0];if(x)return(i===1?'jutro':WDL[d].toLowerCase())+', '+x.name}return''}
+  return Object.values(S.routines).filter(x=>x.d!=null&&!(x.c>=m)&&(x.d+6)%7<p&&!g.some(w=>same(w.name,x.name)||w.date===shift(m,(x.d+6)%7)&&!zamiana(w,x))&&!tuz(x.name,shift(m,(x.d+6)%7))).sort((a,b)=>(b.d+6)%7-(a.d+6)%7||(a.o||0)-(b.o||0))}
+export function nextPlan(){ // następny trening z planu, gdy dzisiejszy jest skończony: jutrzejszy, a gdy jutro nic nie ma, to zaległy z tego tygodnia
+  const now=new Date().getDay(),t=today(),R=Object.values(S.routines),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date===t),dz=R.filter(x=>x.d===now&&!tuz(x.name,t)&&!doneWk(x.name)).sort((a,b)=>(a.o||0)-(b.o||0));
+  if(dz[0]&&!W.length)return'dziś'+', '+dz[0].name; // skończony po północy: nowy dzień ma swój plan
+  const zal=now?[...dz.filter(x=>W.every(w=>zamiana(w,x))),...missed()]:[]; // w niedzielę tydzień się kończy, a z nim zaległości
+  for(let i=1;i<=7;i++){const d=(now+i)%7,x=R.filter(x=>x.d===d&&!tuz(x.name,shift(t,i))).sort((a,b)=>(a.o||0)-(b.o||0))[0];if(x&&(i===1||!zal.length))return(i===1?'jutro':WDL[d].toLowerCase())+', '+x.name;if(zal.length)return zal[0].name+', do nadrobienia'}return''}
 /* ---------- który trening ---------- */
 export const wkP=x=>x.d==null?9:(x.d+6)%7;
 export const plany=()=>Object.values(S.routines).sort((x,y)=>wkP(x)-wkP(y)||(x.o||0)-(y.o||0));

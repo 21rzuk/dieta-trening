@@ -103,13 +103,14 @@ const LATKI = {
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
     // bez paragonu, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from", "import {kid,kupLista,kupione} from"],
-    [/import \{indeks,posilek,stem,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\n"],
+    [/import \{kandydaci,nazwySieci,posilek,stem,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\n"],
     [/import \{SEK,bialko[^\n]*\n/, ''],
     // stół zna polskie święta i polskie potrawy
     [/import \{STOLY,[^\n]*\n/, ''],
-    [/  const zs=!\(swieto\(cur\)[^\n]*\n  if\(zs\)[^\n]*\n  if\(zkTrwa\(\)\)[^\n]*\n/, ''],
+    [/  const zs=!\(swieto\(cur\)[^\n]*\n  if\(zs\)[^\n]*\n  const trwa=zkTrwa\(\)[^\n]*\n  if\(trwa&&!gotowe\)[^\n]*\n/, ''],
+    ["  if(trwa)return lista();\n", ''],
     ["return(gotowe||new Date().getHours()>=14||dkS==='zak')&&zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a=\"zak\"','Ułóż listę zakupów')}:null}", "return null}"],
-    ["  h+=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());\n", ''],
+    ["  const pod=(cur===today()?wagaCard():'')+(cur===today()&&zaleglyStol(cur)?'':stolRow());h+=pod; // dzisiejsze święto albo karta po skoku wagi\n", "  const pod='';\n"],
     ["stolSzuk(raw)+", ''],
     [",sw=swieto(cur),bez=zone==='nad'&&sw; // bez: w święto bez „ponad cel”, sama liczba", ";"],
     [/:bez\?`<b class="ok[^\n]*?kcal<\/span>`(?=:zone==='w')/, ''],
@@ -121,7 +122,7 @@ const LATKI = {
     [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
-    [/function zdBox\(raw\)[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'';\n"],
+    [/const zSieci2=[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'';\n"],
     [/\/\* -+ paragon: [\s\S]*?(?=\/\* -+ własny produkt ze zdjęcia etykiety)/, 'const par=null;\n'],
     ["if(parItem&&!edit)return parPick(f);", ""],
     [/    lsSet\('fit\.skan',k\);loadDB\(\);[\s\S]*?(?=  parFoto\(\))/, '    A.scan()},\n'],

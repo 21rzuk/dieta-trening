@@ -6,8 +6,8 @@
    Na start jedzenie stoi całe, a zwykła porcja jest zaznaczona przerywaną linią i wpisana w gramy. Pierwszy dotyk zaczyna jedzenie od zera. Oddanie wszystkiego przywraca propozycję.
    Stuknięcie zjada albo oddaje całą część, pociągnięcie po częściach zjada każdą dotkniętą, a ruch w jednej części to tyle kęsów, jak głęboko jest palec.
    Drgnięcie na iPhonie jak w ui/pas.js: systemowy przełącznik pod palcem. */
-import {RYS} from './kesy-rys.js?v=1.41.0';
-import {ileTo} from '../core/kesy.js?v=1.41.0';
+import {RYS} from './kesy-rys.js?v=1.41.1';
+import {ileTo} from '../core/kesy.js?v=1.41.1';
 const SW='switch'in HTMLInputElement.prototype,f1=x=>Math.round(x*10)/10,swi=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'';
 const RAD=Math.PI/180,los=(a,b)=>{const x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)};
 let Z=null,H={},SPOK=matchMedia('(prefers-reduced-motion:reduce)');

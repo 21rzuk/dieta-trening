@@ -3,14 +3,14 @@
    moje: kupione, ulubione, własne i ostatnio jedzone, już w swojej kolejności. BASE: lista podstawowa. L: duża baza (n = nazwa bez ogonków z polskimi słowami).
    Słowo pasuje dosłownie (kawałek nazwy) albo odmienione: „mleka”, „kanapkę z szynką”. Najpierw to, czym produkt JEST (słowo na początku nazwy),
    potem to, co ma w środku: „ser” to ser żółty, nie serek i nie bułka z serem. */
-import {nz} from './util.js?v=1.41.0';
-import {typoAlts,vocab} from './foods.js?v=1.41.0';
-import {stem} from './zdanie.js?v=1.41.0';
+import {nz} from './util.js?v=1.41.1';
+import {typoAlts,vocab} from './foods.js?v=1.41.1';
+import {stem} from './zdanie.js?v=1.41.1';
 
 const MALE=/^(z|ze|w|we|na|do|i)$/,klucz=q=>q.split(/\s+/).filter(w=>w&&!MALE.test(w)).map(stem).join(' ');
 /* Jak się mówi, a jak jest w bazie. Całe zapytanie po rdzeniach słów, więc odmiana nie szkodzi. Po prawej początek nazwy, która ma być pierwsza. */
 const MOWA=Object.fromEntries(Object.entries({'kurczak':'piers z kurczaka','filet z kurczaka':'piers z kurczaka','piers z indyka':'filet z indyka','indyk':'filet z indyka','ser':'ser zolty','bialy ser':'twarog poltlusty','ser bialy':'twarog poltlusty',
-  'mielony':'kotlet mielony','schabowy':'kotlet schabowy','schaboszczak':'kotlet schabowy','ruskie':'pierogi ruskie','pomidorowka':'zupa pomidorowa','pomidorowa':'zupa pomidorowa','pomidorowa z makaronem':'zupa pomidorowa','pomidorowa z ryzem':'zupa pomidorowa z ryzem',
+  'mielony':'kotlet mielony','schabowy':'kotlet schabowy','schaboszczak':'kotlet schabowy','ruskie':'pierogi ruskie','pomidorowka':'zupa pomidorowa','pomidorowa':'zupa pomidorowa','pomidorowa z makaronem':'zupa pomidorowa','pomidorowa z ryzem':'zupa pomidorowa z ryzem','paluszki':'paluszki slone','zupa dyniowa':'krem z dyni','dyniowa':'krem z dyni','zupa z dyni':'krem z dyni',
   'ogorkowa':'zupa ogorkowa','ogorkowka':'zupa ogorkowa','grzybowa':'zupa grzybowa','rosolek':'rosol','jajko gotowane':'jajko na twardo','jajko na miekko':'jajko na twardo','jajka na miekko':'jajko na twardo','jajko smazone':'jajko sadzone','kawusia':'kawa czarna','szejk':'koktajl bananowy','fryty':'frytki','browar':'piwo jasne','hotdog':'hot dog',
   'buleczka':'bulka','schab':'schab wieprzowy','koperek':'koperek','lazania':'lasagne','czipsy':'chipsy','hamburger':'burger wolowy','whey':'odzywka bialkowa'}).map(([a,b])=>[klucz(a),b]));
 

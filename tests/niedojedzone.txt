@@ -137,3 +137,5 @@ udko pieczone z ziemniakami i mizerią, ziemniaki zostawiłem|udko pieczone=213;
 rosół z makaronem, makaronu nie jadłem|rosol=343
 zupa pomidorowa z ryżem, zostawiłem ryż|zupa pomidorowa=288
 burger bez frytek i cola|burger=300;cola=330
+łosoś ryż szparagi ryżu było pół porcji|losos=150;ryz bialy ugotowany=100;szparagi=100
+kawa z mlekiem, nie, jednak bez mleka|kawa czarna=250

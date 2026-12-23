@@ -52,7 +52,7 @@ const W=[
   [`${P}(?:(?:zostawil|oddal|dal|odstapil|odlozyl|schowal)[a-z]*|zostal[aoy]?)(?: mi)?(?: ${OS})? ${RAZY}(?! (?:trzeci|czwart|piat|lyz|lyk|kes|gryz|wid|godz|min|dni|osob))(?: ${CO})?${K}`,m=>({k:.5,minus:ileRazy(m[1]),co:m[2],tu:1})],
   [`${P}${CO} (?:tylko|jedynie) ${ILE}${KN}`,m=>({k:zjadl(m[2]),co:m[1],tu:1})],
   [`${P}${RAZY}(?: ${CO})? (?:zjadl|wzial|wypil|porwal)[a-z]* (?:mi )?${OS}${K}`,m=>({k:.5,minus:ileRazy(m[1]),co:m[2],tu:1})],
-  [`${P}(?:to )?(?:byla |bylo )?(?:pol|polowa) porcji${KN}`,()=>({k:.5})],
+  [`${P}(?:to )?(?:byla |bylo )?(?:pol|polowa) porcji${KN}`,()=>({k:.5,pp:1})], // pp: „łosoś ryż, ryżu było pół porcji” mówi o samym ryżu i poprawia go zdanie.js
   [`${P}(?:drugi|trzeci|czwart|ostatni|jedn)(?:ego|iego|iej|ej) ${NIED}${K}`,()=>({k:.75,szt:1})],
   [`${P}(?:zostawil[a-z]*|zostal[aoy]?)(?: mi)? (?:(?:troche |resztke )?na dnie|(?:${RAZY}|kilka|pare) (?:lyz|lyk|kes|gryz|wid)[a-z]*)${K}`,()=>({k:.9})],
   [`(?:[,;.] *| )(?:a |ale )${CO} (?:tylko )?${ILE}(?=$|[,;.])`,m=>({k:zjadl(m[2]),co:m[1],tu:1})], // „ryż zjadłem cały, a kurczaka połowę”
@@ -132,7 +132,7 @@ export function czastki(tekst){let t=przecinki(odLiczby(naPotem(tekst))),op=[];
   {const m=new RegExp(`(^|[\\s,])${LUDZIE}(?=$|[\\s,.])`).exec(nz(t));if(m&&/(^|\s)(dojad|zjad|skonczyl|dokonczyl|podjad)/.test(nz(t)))wytnij({0:m[0],index:m.index})}
   for(let i=0;i<4;i++){let bylo=0;for(const[re,f]of W){const m=re.exec(nz(t));if(!m)continue;const o={...f(m)},przed=slowa(t.slice(0,m.index)),co=o.co&&t.slice(m.index,m.index+m[0].length),reszta=nz(t.slice(0,m.index)+' '+t.slice(m.index+m[0].length)),
       jest=o.co&&slowa(reszta).some(w=>taSama(w,slowa(o.co)[0])),nazwa=o.co&&co.slice(nz(co).lastIndexOf(o.co),nz(co).lastIndexOf(o.co)+o.co.length);
-      if(o.tu&&o.co&&!przed.some(w=>taSama(w,slowa(o.co)[0]))&&!(o.bez&&BEZ_BOKU.test(o.co))||(!o.co||o.tu)&&!przed.some(w=>!/^(zjadl|wypil|jadl|pil|bylo|dzis|nie$)/.test(w))||o.bez&&przed.at(-1)==='nie')continue; // samo „nie dojadłem” albo „córka zjadła pół pizzy”: nie ma czego odjąć
+      if(o.tu&&o.co&&!przed.some(w=>taSama(w,slowa(o.co)[0]))&&!(o.bez&&BEZ_BOKU.test(o.co))||(!o.co||o.tu)&&!przed.some(w=>!/^(zjadl|wypil|jadl|pil|bylo|dzis|nie$)/.test(w))||o.bez&&/^(nie|jednak|znaczy|sorry|przepraszam)$/.test(przed.at(-1))||o.pp&&przed.slice(0,-1).some(w=>taSama(w,przed.at(-1))))continue; // samo „nie dojadłem” albo „córka zjadła pół pizzy”: nie ma czego odjąć
       if(o.zj&&/pizz/.test(nz(t.slice(0,m.index)).split(/[,;.]/).pop()))continue; // „pizza, zjadłem połowę” to pół całej pizzy, liczy to samo zdanie
       if(!o.co&&!o.zj&&!o.n&&o.k<1&&ZJEDZONE.test(nz(t.slice(0,m.index))))o.k=undefined; // „pół zjadłem, pół zostawiłem”: to jedna i ta sama połowa
       if(o.n&&/dwie porcje/.test(nz(t.slice(0,m.index))))o.k=undefined;else if(o.n)o.k=o.co&&!jest?o.n:1+o.n/2; // „dokładka sałatki” po czymś innym to zwykła porcja sałatki

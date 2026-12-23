@@ -28,7 +28,7 @@ kanapka na ciemnym pieczywie z szynką|chleb zytni=40;szynka=30
 trzy kanapki (ciemne pieczywo) z szynką|chleb zytni=120;szynka=30
 kanapki z bułki grahamki z serem|bulka grahamka=60;ser zolty gouda=30
 dwie kanapki z ciemnej bułki z serem|bulka kajzerka=60;ser zolty gouda=60
-pół bułki kajzerki|kajzerka=30
+pół bułki kajzerki|bulka kajzerka=30
 dwie kromki chleba gryczanego z serem|chleb pszenny=70;ser zolty gouda=30
 mięso z rosołu (kurczak) i ziemniaki|piers z kurczaka pieczona=150;ziemniaki=250
 ryba łosoś z ryżem|losos=150;ryz bialy ugotowany=200
@@ -38,8 +38,8 @@ kurczak z sosem czosnkowym (jogurt, czosnek)|piers z kurczaka pieczona=150;sos c
 sos z jogurtu i czosnku do kurczaka|jogurt naturalny=150;czosnek=5;piers z kurczaka pieczona=150
 makaron z mąki orkiszowej z pesto|makaron z pesto=300
 baton musli z żurawiną|baton musli twardy=21
-zupa warzywna z marchewką, porem i cukinią|marchew=80;por=100;cukinia=200
-zupa warzywna (marchew, por, cukinia, ziemniaki)|marchew=80;por=100;cukinia=200;ziemniaki=250
+zupa warzywna z marchewką, porem i cukinią|zupa jarzynowa=350
+zupa warzywna (marchew, por, cukinia, ziemniaki)|zupa jarzynowa=350
 rosół z marchewką i makaronem|rosol z makaronem=400
 leczo z cukinią, papryką i kiełbasą|leczo=300
 jabłko/pomarańcza i kawa|jablko=180;kawa czarna=250
@@ -164,6 +164,8 @@ kanapki zapiekane z pomidorami i mozzarellą|chleb pszenny=70;pomidor=150;mozzar
 szklanka mleka owsianego banan|napoj owsiany=250;banan=120
 tosty chleb tostowy ser|chleb tostowy=25;ser zolty gouda=30
 ziemniaki puree z dyni|ziemniaki=250;puree z dyni=100
+chleb ser twaróg|chleb pszenny=35;ser zolty gouda=30;twarog chudy=125
+chleb grahamka|chleb pszenny=35;bulka grahamka=60
 chleb żytni chleb pszenny|chleb zytni=40;chleb pszenny=35
 dwie kromki chleba bułka kajzerka z dżemem|chleb pszenny=70;bulka kajzerka=60;dzem=20
 tost z serem i szynką|tost z szynka i serem=120

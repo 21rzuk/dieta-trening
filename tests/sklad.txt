@@ -195,3 +195,21 @@ polędwica z indyka i chleb|poledwica z indyka=30;chleb pszenny=35
 placuszki z płatków owsianych i jajka|platki owsiane=60;jajko=56
 kanapka z grahamki z szynką drobiową|bulka grahamka=60;szynka=30
 muffinki z bananów płatków owsianych i jajek|platki owsiane=60;jajko=56
+# po daniu „z czegoś” stoi następna rzecz: zostaje, także bez przecinka
+zupa z soczewicy, kromka chleba|zupa soczewicowa=262;chleb pszenny=35
+zupa z soczewicy i kromka chleba|zupa soczewicowa=262;chleb pszenny=35
+zupa z soczewicy kromka chleba|zupa soczewicowa=262;chleb pszenny=35
+krem z pomidorów, ryba, puree|zupa pomidorowa=400;dorsz=150;puree ziemniaczane=200
+krem z pomidorów, porcja lasagne|zupa pomidorowa=400;lasagne=350
+krem z pomidorów, kanapka z serem|zupa pomidorowa=400;chleb pszenny=35;ser zolty gouda=30
+zupa z soczewicy, tortilla z kurczakiem|zupa soczewicowa=262;wrap z kurczakiem=200
+zupa z soczewicy, cebula, bułka|zupa soczewicowa=262;cebula=60;bulka kajzerka=60
+zupa z soczewicy, marchewka i jabłko|zupa soczewicowa=262;marchew=80;jablko=180
+krem z dyni, plaster szynki|krem z dyni=350;szynka=15
+pierogi z mięsa, ryba|pierogi z miesem=300;dorsz=150
+gołąbki z kaszy, kromka chleba|golabki z kasza=150;chleb pszenny=35
+placki z cukinii, wędlina|placki z cukinii=150;szynka drobiowa=30
+burger z wołowiny, awokado|burger domowy=300;awokado=100
+bułka z serem, twaróg|bulka kajzerka=60;ser zolty gouda=30;twarog chudy=125
+bułka z serem twaróg|bulka kajzerka=60;ser zolty gouda=30;twarog chudy=125
+sałatka grecka sałatka owocowa|salatka grecka=350;salatka owocowa=200

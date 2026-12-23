@@ -456,3 +456,6 @@ wafle ryżowe z dżemem trzy sztuki|Wafle ryżowe 27 + Dżem 20
 chleb z serem trzy kromki kawa|Chleb pszenny 105 + Ser żółty gouda 60 + Kawa czarna 250
 chleb graham z twarogiem dwie kromki i herbata|Chleb pełnoziarnisty 80 + Twaróg chudy 42 + Herbata czarna 250
 bagietka z masłem trzy kromki kawa|Bagietka 105 + Masło 15 + Kawa czarna 250
+pieczywo wasa trzy kromki i kawa|Pieczywo chrupkie 30 + Kawa czarna 250
+pieczywo chrupkie z serem trzy kromki kawa|Pieczywo chrupkie 30 + Ser żółty gouda 30 + Kawa czarna 250
+pieczywo chrupkie dwie kromki szynka|Pieczywo chrupkie 20 + Szynka 30

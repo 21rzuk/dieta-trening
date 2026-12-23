@@ -12,7 +12,7 @@ const MALE=/^(z|ze|w|we|na|do|i)$/,klucz=q=>q.split(/\s+/).filter(w=>w&&!MALE.te
 const MOWA=Object.fromEntries(Object.entries({'kurczak':'piers z kurczaka','filet z kurczaka':'piers z kurczaka','piers z indyka':'filet z indyka','indyk':'filet z indyka','ser':'ser zolty','bialy ser':'twarog poltlusty','ser bialy':'twarog poltlusty',
   'mielony':'kotlet mielony','schabowy':'kotlet schabowy','schaboszczak':'kotlet schabowy','ruskie':'pierogi ruskie','pomidorowka':'zupa pomidorowa','pomidorowa':'zupa pomidorowa','pomidorowa z makaronem':'zupa pomidorowa','pomidorowa z ryzem':'zupa pomidorowa z ryzem','paluszki':'paluszki slone','zupa dyniowa':'krem z dyni','dyniowa':'krem z dyni','zupa z dyni':'krem z dyni',
   'ogorkowa':'zupa ogorkowa','ogorkowka':'zupa ogorkowa','grzybowa':'zupa grzybowa','rosolek':'rosol','jajko gotowane':'jajko na twardo','jajko na miekko':'jajko na twardo','jajka na miekko':'jajko na twardo','jajko smazone':'jajko sadzone','kawusia':'kawa czarna','szejk':'koktajl bananowy','fryty':'frytki','browar':'piwo jasne','hotdog':'hot dog',
-  'buleczka':'bulka','schab':'schab wieprzowy','koperek':'koperek','lazania':'lasagne','czipsy':'chipsy','hamburger':'burger wolowy','whey':'odzywka bialkowa','vinaigrette':'sos winegret','sos vinaigrette':'sos winegret','winegret':'sos winegret','platki migdalowe':'migdaly blanszowane','kotlet sojowy':'kotlet sojowy panierowany','latte':'kawa latte','kapucino':'cappuccino'}).map(([a,b])=>[klucz(a),b]));
+  'buleczka':'bulka','schab':'schab wieprzowy','koperek':'koperek','lazania':'lasagne','czipsy':'chipsy','hamburger':'burger wolowy','whey':'odzywka bialkowa','vinaigrette':'sos winegret','sos vinaigrette':'sos winegret','winegret':'sos winegret','platki migdalowe':'migdaly blanszowane','kotlet sojowy':'kotlet sojowy panierowany','latte':'kawa latte','kapucino':'cappuccino','whopper':'burger wolowy','caprese':'salatka caprese','ryba z frytkami':'fish and chips'}).map(([a,b])=>[klucz(a),b]));
 
 const glowy=new WeakMap; // produkt -> słowa nazwy bez marki
 const slowa=f=>{let x=glowy.get(f);if(!x){const n=(f.n||nz(f.name)).replace(/\([^)]*\)?/g,' ');x=n.split(/[^a-z0-9,%]+/).filter(Boolean);glowy.set(f,x)}return x};
@@ -31,7 +31,7 @@ export function szukaj(raw,o){const w=szukajW(raw,o),W=nz(raw).trim().split(/\s+
   return!w.L.length&&x?x:w}
 
 function szukajW(raw,{moje=[],BASE,L=null,ile=60}){
-  const q=nz(raw).trim().replace(/\bkeczup/,'ketchup'),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
+  const q=nz(raw).trim().replace(/\bkeczup/,'ketchup').replace(/\b(mc) (?!d)/,'$1'),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
   if(ws.some(w=>w.length>2))rdzenie(BASE,L);
   // inne formy tego samego słowa; krótkich i liczb nie odmieniamy
   const inne=ws.map(w=>w.length<3||!/^[a-z]+$/.test(w)?[]:(formy.get(stem(w))||[]).filter(x=>!x.startsWith(w)&&x.startsWith(w.slice(0,2)))); // „pepsi” to nie „cola”, choć w zdaniu o posiłku tak

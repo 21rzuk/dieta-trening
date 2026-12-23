@@ -78,6 +78,7 @@ const POR=[
   [/\b(ser\w*|krem) topion\w*/,20,{pl:20}],
   [/\bserek\b.*(wanil|truskaw|homog|owoc|czekol|straciat|brzoskw|malin|jagod|kakao|toffi)|\bdanio\b/,150,{},0,240],
   [/\bser(ek|ki)\b|\bser (kremow|smarown|smietank|twarogow)\w*/,25,{lc:5,l:15},165],
+  [/\b(philadelphia|almette)\b|\bserek (twarogow|smietank|kanapk|kremow)\w*.*(light|lekk)/,25,{lc:5,l:15},90],
   [/\bserek\b/,150,{}],
   [na(/(ser )?(mascarpone|ricott\w*)\b/),30,{lc:5,l:15}],
   [na(/(ser )?(parmezan\w*|parmigian\w*|grana padano|pecorino)\b/),10,{l:5}],

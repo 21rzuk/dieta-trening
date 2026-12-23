@@ -1128,9 +1128,9 @@ const A={
   zdAlt(d){const x=zd[+d.j],a=x&&x.alt[+d.i];if(!a)return;Object.assign(x,{name:a.name,g:a.g||x.g,kcal:a.kcal,p:a.p,f:a.f,c:a.c,sure:true});$('#zdl').innerHTML=zdHtml()},
   zdAdd(){const L=zd.filter(x=>!x.brak),za=L.find(x=>!(x.g>0&&x.g<=LIM.g));if(za)return toast(`Popraw liczbę: ${short(za.name)} od 0 do ${LIM.g}\u00a0g`);const dd=day(cur,1),k=cur,o=[];for(const x of L){const n=x.n>1&&x.n%1===0&&!x.ch?x.n:1,g=x.g/n;for(let j=0;j<n;j++){const i={id:uid(),meal:x.meal??addMeal,name:x.name,...x.kc?{}:{g},kcal:x.kcal*g/100,p:x.p*g/100,f:x.f*g/100,c:x.c*g/100};o.push(i);dd.items.push(i)}}
     put('days',k);zd=null;close();render();toast('Dodano: '+pl(L.length,'produkt','produkty','produktów'),()=>{dd.items=dd.items.filter(i=>!o.includes(i));put('days',k);render()})},
-  fav(d,el){const f=pick&&pick.f;if(!f)return;gone();const on=!isFav(f.name),g=num(($('#g')||{}).value)||f.g||100,id=favId(f.name),was=S.favs[id];
-    const upd=()=>{if(!el.isConnected)return;const v=isFav(f.name);el.setAttribute('aria-pressed',String(v));el.setAttribute('aria-label',v?'Usuń z ulubionych':'Dodaj do ulubionych')};
-    setFav(f,on,g);upd();render();if(!on)toast('Usunięto z ulubionych',()=>{S.favs[id]=was;put('favs',id);upd();render()})}, // dodanie widać po pełnej gwiazdce, a komunikat leżałby na gramach; Cofnij oddaje ulubiony z jego porcją, a nie z gramami z pola; render: karta promocji w Diecie od razu uwzględnia ulubione
+  fav(d,el){const f=pick&&pick.f;if(!f)return;gone();const on=!isFav(f.name),id=favId(f.name);
+    if(on&&pick.ulu){S.favs[id]=pick.ulu;put('favs',id)}else{pick.ulu=on?null:S.favs[id];setFav(f,on,num(($('#g')||{}).value)||f.g||100)}
+    el.setAttribute('aria-pressed',String(on));el.setAttribute('aria-label',on?'Usuń z ulubionych':'Dodaj do ulubionych');render()}, // zmianę widać po gwiazdce, a komunikat leżałby na gramach; drugie stuknięcie oddaje ulubiony z jego dawną porcją, a nie z gramami z pola; render: karta promocji w Diecie od razu uwzględnia ulubione
   prepDel(){const m={...(S.settings.prep||{})};delete m[nz(pick.f.name)];S.settings.prep=m;put('settings','main');render();portion(pick.f,pick.edit,pick.n);prepShow()},
   pmul(d){$('#g').value=gf(pick.por*d.x);drg();pv()},
   kesD(){kesD()},kesT(){kesT()},kesZ(){lsSet('fit.kesDzw',lsGet('fit.kesDzw')==='0'?'1':'0');kesZ()},

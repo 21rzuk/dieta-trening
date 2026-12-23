@@ -8,7 +8,7 @@ const STAN={settings:{setup:1,kcal:2500,p:150},days:{},foods:{},favs:{},workouts
 const otworz=async(w,h,stan=STAN)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true,colorScheme:arg,locale:'pl-PL',timezoneId:'Europe/Warsaw',serviceWorkers:'block'}),p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>errs.push(e.message));await c.route(u=>u.hostname!=='localhost',r=>r.abort());
   await p.addInitScript(s=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(stan));await p.clock.install({time:new Date('2026-11-18T18:00:00')});await p.goto(URL0);await p.waitForSelector('#nav [aria-current]');await p.clock.runFor(2500);
   const tap=async l=>{await p.locator(l).first().tap();await p.clock.runFor(900)};return{p,c,tap}};
-const pole=(p,id)=>p.evaluate(id=>{const q=document.getElementById(id);return{prz:q.placeholder,wys:q.offsetHeight,miesci:q.scrollHeight<=q.clientHeight+1}},id),tekst=x=>x.prz.replace(/^Na przykład: |[„”]/g,'').trim();
+const pole=(p,id)=>p.evaluate(id=>{const q=document.getElementById(id);return{prz:q.placeholder,wys:q.offsetHeight,miesci:q.scrollHeight<=q.clientHeight+1}},id),tekst=x=>x.prz.replace(/\u00a0/g,' ').replace(/^Na przykład: |[„”]/g,'').trim();
 for(const[w,h]of[[390,844],[320,568]])for(const[id,otw,zapisz,wynik]of[['q','[data-a=mow]','zdAdd','#fl'],['tzq','[data-a=tzMow]','tzNowy','#tzl']]){
   const{p,c,tap}=await otworz(w,h),byly=[];if(id==='tzq')await tap('#nav [data-t=trening]');
   const powiedz=async t=>{const q=p.locator('#'+id);await q.fill(t.split(' ')[0]);await p.clock.runFor(60);const w1=await pole(p,id);await q.fill(t);await p.clock.runFor(900);return w1.wys};

@@ -412,3 +412,11 @@ export function trZ(tekst,o={}){
 
 /* Czy to notatka o treningu, a nie o jedzeniu: „ława 5x8 100”. Pewne ćwiczenie nazwane słowem z siłowni i serie z powtórzeniami; „łydka z indyka 200 g” ani „boczek, 3 plastry” tego nie mają. */
 export const czyTrening=(t,o)=>trZ(t,o).ex.some(x=>!x.own&&(x.sure||x.alt&&x.alt.length)&&(x.sets||[]).some(s=>s.r>0)&&(x.sets.length>1||x.sets.some(s=>s.w>0))&&nz(x.raw).split(' ').some(w=>AKC.test(w)||/^(lawce|lawie|arnold\w*|lydki|barki|klat[aey]|klatke|bica|trica|biceps\w*|triceps\w*|ohape|ohap|rumunski\w*|sumo|kolana?|hantl\w*|sztang\w*|suwnic\w*)$/.test(w)));
+
+/* O czym jest krótka notatka ze skrótu: 'T' trening, 'J' jedzenie, '' nie wiadomo, wtedy decydują notatki obok. jedz(t): 2 pewny produkt, 1 coś z jedzenia, 0 nic.
+   „Jeszcze jedna seria 6” to nie ser, a „trening nóg” to nie udko. „Kurczak 200, ryż 100” po siłowni to obiad, chociaż nie wiadomo, czy ważony po ugotowaniu. */
+const SERIA=/(^|[^a-z])(seri(a|e|i|om|ach|ami)|powtorze\w*|powt)(?![a-z])/,SCHEMAT=/\d ?(kg ?|kilo )?(x|razy) ?\d+(?!\d|[.,]\d| ?(g(?![a-z])|gr|ml|dag|deko|szt|plast|kromk|lyz))/,
+  SALA=/(^|[^a-z])(trening\w*|silowni\w*|silk[aie]|cwicz\w*|rozgrzewk\w*|rozgrzewkow\w*|sztang\w*|hantl\w*|kettl\w*|maszyn\w*|desk[aie]|deske|plank\w*)(?![a-z])/,KIEDY=/(^|[^a-z])(po|przed) (trening\w*|silowni\w*|silk\w*|cwicz\w*)/g,PLAN=/(^|[^\p{L}])(według planu|zgodnie z planem|(jak )?w planie|jak zawsze|jak zwykle)(?!\p{L})/giu,
+  PARTIA=/^(nog|nog[iae]|klat\w*|plec\w*|grzbiet\w*|bark\w*|bic\w*|tric\w*|brzuch\w*|lydk\w*|lydek|ud[ao]|posladk\w*|ramion\w*|rec[ey]|rak|gora|gore|dol|push|pull|legs)$/;
+const partia=n=>{const W=n.split(/[^a-z0-9]+/).filter(w=>w&&!SZUM.has(w)&&!/^(dzien|dnia|robie|robimy|ide|lece|zrobion\w*)$/.test(w)&&!SALA.test(w));return W.length>0&&W.every(w=>PARTIA.test(w))};
+export function oCzym(t,jedz){const t1=t.replace(PLAN,' ').trim(),n=nz(t);if(!/[\p{L}\d]/u.test(t1)||czyTrening(t,{plan:[]})||SERIA.test(n)||partia(n))return'T';const j=jedz(t1),s=SCHEMAT.test(n),W=n.split(/[^a-z]+/);return j>1&&!(s&&(AKC.test(W[0])||W.some(w=>/^(ciag|drazk|nogi$)/.test(w))))?'J':s||SALA.test(n.replace(KIEDY,' '))?'T':j?'J':''}

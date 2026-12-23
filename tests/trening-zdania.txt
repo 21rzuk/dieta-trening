@@ -164,7 +164,7 @@ w piątek byłam na siłowni i zrobiłam 4x10 hip thrust 80 kilo 3x12 odwodzenie
 to z przedwczoraj 5 razy 5 wyciskanie żołnierskie 50 kilo 4 razy 10 arnoldki po 16 kilo 4 razy 15 wznosy bokiem po 10 kilo |  | -2 | Wyciskanie żołnierskie (OHP): 50x5*5; Wyciskanie Arnolda: 16x10*4; Wznosy bokiem: 10x15*4
 wczoraj 4x12 hip thrust 90 kilo 3x15 przywodzenie nóg na maszynie 40 kilo i na koniec 3x20 brzuszki |  | -1 | Hip thrust: 90x12*4; Przywodzenie nóg na maszynie: 40x15*3; ?własne brzuszki: -x20*3
 wyciskanie hantli na ławce 4 razy 10 po 30 kilo rozpiętki na maszynie 3 razy 12 50 kilo wyciskanie hantli siedząc 3 razy 10 po 22 kilo |  |  | Wyciskanie hantli na ławce: 30x10*4; Rozpiętki na maszynie: 50x12*3; Wyciskanie hantli siedząc: 22x10*3
-W środę zrobiłam 3x12 ściąganie drążka 35 kilo 3x12 wiosło na wyciągu dolnym 30 kilo 3x15 face pull 15 kilo 3x10 biceps ze sztangą 20 kilo |  |  | Ściąganie drążka wyciągu: 35x12*3; Wiosłowanie na wyciągu dolnym: 30x12*3; Face pull: 15x15*3; Uginanie ramion ze sztangą: 20x10*3
+W środę zrobiłam 3x12 ściąganie drążka 35 kilo 3x12 wiosło na wyciągu dolnym 30 kilo 3x15 face pull 15 kilo 3x10 biceps ze sztangą 20 kilo |  | -7 | Ściąganie drążka wyciągu: 35x12*3; Wiosłowanie na wyciągu dolnym: 30x12*3; Face pull: 15x15*3; Uginanie ramion ze sztangą: 20x10*3
 4x8 ława 80 kilo ostatnia seria tylko 6 potem 3x10 wiosło 60 kilo | A |  | Wyciskanie sztangi na ławce: 80x8*3 80x6; Wiosłowanie sztangą: 60x10*3
 Suwnica 3x12 120 kg, 3x12 uginanie nóg leżąc 30 kg, prostowanie nóg 3x15 40 kg | B |  | Wypychanie na suwnicy: 120x12*3; Uginanie nóg leżąc: 30x12*3; Prostowanie nóg siedząc: 40x15*3
 cztery po osiem ława 85 kilo trzy po dziesięć wiosło 65 kilo trzy po dwanaście biceps hantlami po czternaście kilo | A |  | Wyciskanie sztangi na ławce: 85x8*4; Wiosłowanie sztangą: 65x10*3; Uginanie ramion z hantlami: 14x12*3
@@ -314,3 +314,78 @@ goblet 3 x 12 24 kg wykroki 3 x 10 16 kg |  |  | Przysiad goblet: 24x12*3; ?Wykr
 przysiady 5 po 5 na 140 |  |  | Przysiad ze sztangą: 140x5*5
 podciąganie 4 x 8 wiosło sztangą 4 x 8 80 kg ściąganie drążka wąsko 3 x 12 60 kg biceps hantlami 3 x 12 14 kg |  |  | Podciąganie na drążku: -x8*4; Wiosłowanie sztangą: 80x8*4; Ściąganie drążka wąsko: 60x12*3; Uginanie ramion z hantlami: 14x12*3
 dipy 4 x 12 pompki 3 x 25 plank 3 x 60 sekund |  |  | Pompki na poręczach: -x12*4; Pompki: -x25*3; Plank: -x60*3
+Klata na skosie sztangą cztery serie po osiem na siedemdziesiąt ostatnia nie weszła zrobiłem sześć |  |  | Wyciskanie sztangi na skosie: 70x8*3 70x6
+Wczoraj siady rampą 60 na 8 80 na 6 100 na 4 i na koniec 110 na 2 |  | -1 | Przysiad ze sztangą: 60x8 80x6 100x4 110x2
+dobra to byłem na siłce i zrobiłem martwy 5 x 5 120 kg plecy czuję ale poszło |  |  | Martwy ciąg: 120x5*5
+No to tak lawa płaska 4 x 8 82,5 kg a potem wyciskanie chantli na skosie 3 × 10 po 26 |  |  | Wyciskanie sztangi na ławce: 82.5x8*4; Wyciskanie hantli na skosie: 26x10*3
+przy siad ze sztangą trzy, nie, cztery serie po 10 na pięćdziesiąt kilo |  |  | Przysiad ze sztangą: 50x10*4
+Hip trast 3 × 12 80 KG w ogóle było dużo ludzi i czekałam na ławkę chyba z 15 minut |  |  | Hip thrust: 80x12*3
+W środę robiłam nogi czyli suwnica 4 serie po 12 sto dwadzieścia kilo i wykroki 3 x 10 na nogę z hantlami po 8 kg |  | -7 | Wypychanie na suwnicy: 120x12*4; ?Wykroki z hantlami: 8x10*3
+pod ciąganie 8 7 6 5 bez ciężaru ta ostatnia to już ledwo ledwo |  |  | Podciąganie na drążku: -x8 -x7 -x6 -x5
+ohape trzy serie po pięć na pięćdziesiątce i zrzut na czterdzieści jeszcze dziewięć zrobiłem |  |  | Wyciskanie żołnierskie (OHP): 50x5*3 40x9
+Bica i trica dzisiaj, sztanga łamana na biceps 3 x 10 30 kg a triceps na wyciągu 3 x 12 25 kg |  |  | Uginanie ramion ze sztangą: 30x10*3; Prostowanie ramion na wyciągu: 25x12*3
+Martwy ciąg Rumuński cztery Serie po 8 powtórzenie 70 KG |  |  | Martwy ciąg rumuński: 70x8*4
+dwa dni temu klata płaska sztanga zacząłem od 60 na dziesięć i co serię dokładałem po 5 kg razem cztery serie po dziesięć tylko w ostatniej weszło osiem |  | -2 | Wyciskanie sztangi na ławce: 60x10 65x10 70x10 75x8
+siady pierwsza seria setka na pięć potem dorzuciłem piątkę i znowu pięć potem jeszcze raz piątkę i już tylko cztery |  |  | Przysiad ze sztangą: 100x5 105x5 110x4
+Wiosłowanie hantlem 3 x 10 na każdą rękę 32 kg lewa słabsza ale też dała radę |  |  | Wiosłowanie hantlem: 32x10*3
+Plank 3 razy po minucie i jeszcze jeden 45 sekund bo już nie miałam siły |  |  | Plank: -x60*3 -x45
+Byłam pierwszy raz i trener kazał mi ściągać drążek do klatki 3 serie po 12 25 kg i to prostowanie nóg na maszynie też 3 po 12 tylko że 20 kg |  |  | Ściąganie drążka wyciągu: 25x12*3; Prostowanie nóg siedząc: 20x12*3
+ława dzisiaj na maksa 120 weszło na raz a wcześniej zrobiłem 100 na 5 i 110 na 3 |  |  | Wyciskanie sztangi na ławce: 120x1 100x5 110x3
+arnoldki 3 x 12 po 14 kg i wznosy bokiem 4 x 15 ósemkami ale mnie bark bolał więc na tym skończyłem |  |  | Wyciskanie Arnolda: 14x12*3; Wznosy bokiem: 8x15*4
+Martwy trzy serie po pięć sto czterdzieści znaczy nie sto trzydzieści było |  |  | Martwy ciąg: 130x5*3
+fejs pul trzy razy piętnaście dwadzieścia kilo i rozpiętki na bramie trzy razy dwanaście dziesięć kilo |  |  | Face pull: 20x15*3; Rozpiętki na bramie: 10x12*3
+w poniedziałek ława 5 x 5 90 kg tylko w piątej serii zabrakło mi jednego powtórzenia |  | -2 | Wyciskanie sztangi na ławce: 90x5*4 90x4
+Dipy z dychą przy pasie osiem osiem siedem a potem bez ciężaru jeszcze dwanaście |  |  | Pompki na poręczach: 10x8*2 10x7 -x12
+przysiad bułgarski 3 serie po 8 na nogę z hantlami po 16 boże jak ja tego nienawidzę |  |  | Przysiad bułgarski: 16x8*3
+Uginanie nóg leżąc 4 x 12 35 kg i wspięcia na palce na stojąco 4 x 20 60 kg |  |  | Uginanie nóg leżąc: 35x12*4; Wspięcia na palce: 60x20*4
+Hantle na płaskiej 30 kg na 10 potem trzydzieści dwa i pół na 8 potem 35 na 6 i na koniec zszedłem na 25 i zrobiłem 12 |  |  | Wyciskanie hantli na ławce: 30x10 32.5x8 35x6 25x12
+osiemdziesiąt dwa i pół na klatę sztangą na płaskiej trzy razy sześć czwarta już nie weszła cała cztery zrobiłem |  |  | Wyciskanie sztangi na ławce: 82.5x6*3 82.5x4
+Wczoraj w domu pompki 20 15 12 i plank dwie minuty |  | -1 | Pompki: -x20 -x15 -x12; Plank: -x120
+siady 80 90 100 wszystko po pięć powtórzeń i na końcu 110 ale tylko trzy razy wstałem |  |  | Przysiad ze sztangą: 80x5 90x5 100x5 110x3
+wiosłowanie sztangą cztery serie po 10 na 60 ale w ostatniej zszedłem na 50 bo mi chwyt puszczał |  |  | Wiosłowanie sztangą: 60x10*3 50x10
+W sobotę hip thrusty 60 kg 70 kg 80 kg i 90 kg wszystko po 10 jestem z siebie dumna |  | -4 | Hip thrust: 60x10 70x10 80x10 90x10
+Wiosło wanie na wyciągu dolnym 3 x 12 45 KG i unoszenie nóg w zwisie trzy po dziesięć |  |  | Wiosłowanie na wyciągu dolnym: 45x12*3; Unoszenie nóg w zwisie: -x10*3
+francuz łamaną 25 kilo dwanaście dziesięć dziewięć i tyle bo mi zamykali |  |  | Wyciskanie francuskie: 25x12 25x10 25x9
+Żołnierskie stojąc czterdzieści kilo dwie serie po osiem trzecia siedem czwarta sześć zabrakło pary |  |  | Wyciskanie żołnierskie (OHP): 40x8*2 40x7 40x6
+wyciskanie chantli na barki siedząc 22,5 kg 3 x 8 i na końcu zrzut 15 kg na 12 |  |  | Wyciskanie hantli siedząc: 22.5x8*3 15x12
+biceps z hantlami 3 x 10 a nie czekaj 3 x 12 po czternaście no i słuchawki mi padły w połowie masakra |  |  | Uginanie ramion z hantlami: 14x12*3
+We wtorek siady 3 x 8 70 kg uginanie nóg siedząc 4 x 10 40 kg i łydki siedząc na maszynie 3 x 15 30 kg |  | -1 | Przysiad ze sztangą: 70x8*3; Uginanie nóg siedząc: 40x10*4; Wspięcia na palce siedząc: 30x15*3
+podciąganie z ciężarem najpierw 5 kg na pięć powtórzeń potem 10 kg też pięć a z piętnastką tylko trzy |  |  | Podciąganie na drążku: 5x5 10x5 15x3
+rozpiętki z chantlami po 10 kilo trzy serie po piętnaście nie sorry po dwanaście |  |  | Rozpiętki z hantlami: 10x12*3
+rumuński setka trzy serie po osiem i czwarta na sto dziesięć też osiem a jakiś gość się cały czas gapił |  |  | Martwy ciąg rumuński: 100x8*3 110x8
+przedwczoraj suwnica 100 na 15 potem dorzuciłem dwudziestkę na 12 i jeszcze jedną dwudziestkę na 10 |  | -2 | Wypychanie na suwnicy: 100x15 120x12 140x10
+wiosło sztangą 4x10 osiem dych |  |  | Wiosłowanie sztangą: 80x10*4
+ława 5x8 na stówie |  |  | Wyciskanie sztangi na ławce: 100x8*5
+5x8 na stówie ława |  |  | Wyciskanie sztangi na ławce: 100x8*5
+ława pięć serii po osiem, cały czas stówa |  |  | Wyciskanie sztangi na ławce: 100x8*5
+ława pięć serii po osiem, cały czas stówka, wiosło 4x10 siedem dych |  |  | Wyciskanie sztangi na ławce: 100x8*5; ?Wiosłowanie sztangą: 70x10*4
+przysiad 5x5 120 i brzuch |  |  | Przysiad ze sztangą: 120x5*5; ?Unoszenie nóg w zwisie: 
+przysiad 5x5 120, wy kroki z hantlami 3x10 po 14 |  |  | Przysiad ze sztangą: 120x5*5; Wykroki z hantlami: 14x10*3
+ława 5 na 5 100, skos hantle 4 na 10 po 30, rozpiętki 3 na 15 po 14 |  |  | Wyciskanie sztangi na ławce: 100x5*5; Wyciskanie hantli na skosie: 30x10*4; ?Rozpiętki na bramie: 14x15*3
+podciąganie 4x6 z dychą |  |  | Podciąganie na drążku: 10x6*4
+martwy ciąg 180 na raz |  |  | Martwy ciąg: 180x1
+klata na skosie 4x8 70 |  |  | ?Wyciskanie sztangi na skosie: 70x8*4
+martwy setka 5x5 i dorzuciłem piątkę na 3 |  |  | Martwy ciąg: 100x5*5 105x3
+ława 5x5 100, ostatnia seria nie weszła, wiosło 4x10 80 |  |  | Wyciskanie sztangi na ławce: 100x5*4; ?Wiosłowanie sztangą: 80x10*4
+ława 5x5 100 ostatnie dwie nie weszły potem wiosło 4x10 80 |  |  | Wyciskanie sztangi na ławce: 100x5*3; ?Wiosłowanie sztangą: 80x10*4
+ława 5x5 100, w ostatniej zabrakło dwóch powtórzeń |  |  | Wyciskanie sztangi na ławce: 100x5*4 100x3
+ława 5x5 100, zabrakło jednego powtórzenia w ostatniej serii, wiosło 4x10 80 |  |  | Wyciskanie sztangi na ławce: 100x5*4 100x4; ?Wiosłowanie sztangą: 80x10*4
+przysiad 3x5 co serię dokładałem 10 kilo, zacząłem od 100 |  |  | Przysiad ze sztangą: 100x5 110x5 120x5
+przysiad 100 3x5 co serię 10 kilo więcej |  |  | Przysiad ze sztangą: 100x5 110x5 120x5
+nie zrobiłem brzucha, ława 5x5 100 |  |  | bez Unoszenie nóg w zwisie; Wyciskanie sztangi na ławce: 100x5*5
+wiosło nie weszło, ława 5x5 100 |  |  | bez Wiosłowanie sztangą; Wyciskanie sztangi na ławce: 100x5*5
+bica 3x12 po 14, trica 3x15 na wyciągu 25 |  |  | ?Uginanie ramion z hantlami: 14x12*3; ?Prostowanie ramion na wyciągu: 25x15*3
+ława dwie dychy na 20 |  |  | Wyciskanie sztangi na ławce: 20x20
+ława osiem dych na osiem, osiem i siedem |  |  | Wyciskanie sztangi na ławce: 80x8*2 80x7
+wczoraj nogi: przysiad 5x5 100, suwnica 3x12 200 |  | -1 | Przysiad ze sztangą: 100x5*5; Wypychanie na suwnicy: 200x12*3
+klata, ława 5x5 100, plecy, wiosło 4x10 80, brzuch |  |  | Wyciskanie sztangi na ławce: 100x5*5; ?Wiosłowanie sztangą: 80x10*4; ?Unoszenie nóg w zwisie: 
+ława 5x8 80, dołożyłem do 90 i 3x5 |  |  | Wyciskanie sztangi na ławce: 80x8*5 90x5*3
+dorzuciłem jeszcze 3 serie brzuszków po 20 |  |  | ?własne brzuszków: -x20*3
+ława 80 na 8 dorzuciłem 5 i 6 powtórzeń |  |  | Wyciskanie sztangi na ławce: 80x8 85x6
+zszedłem na 60 ława 3x12 |  |  | Wyciskanie sztangi na ławce: 60x12*3
+ława 100 kilo, trzy na osiem |  |  | Wyciskanie sztangi na ławce: 100x8*3
+ława trzy serie po osiem dych |  |  | Wyciskanie sztangi na ławce: 80x-*3
+biceps 3x12 dwanaście i pół |  |  | ?Uginanie ramion ze sztangą: 12.5x12*3
+stówa na klatę pięć razy pięć |  |  | ?Wyciskanie sztangi na ławce: 100x5*5
+pół stówy wiosło 4x10 |  |  | ?Wiosłowanie sztangą: 50x10*4
+4x10 wiosło po osiem dych i 3x15 wznosy bokiem dycha |  |  | ?Wiosłowanie sztangą: 80x10*4; Wznosy bokiem: 10x15*3

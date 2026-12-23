@@ -447,3 +447,44 @@ karp wujka Staszka z ziemniakami|300|460
 schabowy u Marka i surówka|480|640
 bigos teściowej i chleb|330|480
 makaron od mamy i dwa jajka|460|600
+# święta: Wigilia, święta i Sylwester (23.12.2026), na tych poprawiana
+barszcz z uszkami, karp smażony i ziemniaki|560|800
+kapusta wigilijna z grzybami i ziemniaki|240|420
+makiełki i kompot z suszu|300|480
+makowiec, piernik i sernik|700|1050
+trzy pierniki i mleko|240|380
+piernik z powidłami i herbata|200|330
+dorsz smażony, frytki i surówka|700|1000
+szuba i chleb|380|560
+śledź pod pierzynką i dwie kromki chleba|450|680
+śledź w śmietanie z jabłkiem i ziemniaki|380|560
+pasztet z żurawiną i chleb|170|290
+indyk pieczony i żurawina|200|320
+owsianka z żurawiną i orzechami|430|650
+lampka szampana i mandarynki|110|220
+grzaniec i pierniczki|230|400
+czekoladki, pięć sztuk|240|360
+kompot z suszonych owoców i makowiec|360|520
+paszteciki z mięsem i barszcz|250|460
+barszcz czerwony i dwa paszteciki|220|420
+kapuśniaczki trzy sztuki i barszcz|300|520
+zupa rybna i chleb|220|360
+strucla z makiem i herbata|240|380
+ryba w galarecie i chrzan|100|200
+kurczak w galarecie i chleb|170|280
+zimne nóżki z octem|250|420
+galareta i chleb|330|540
+pieczeń rzymska z jajkiem i ziemniaki|480|720
+udko z kaczki, puree i czerwona kapusta|400|640
+kaczka pieczona z żurawiną i kluski śląskie|750|1000
+rolada śląska, kluski i modra kapusta|640|920
+sałatka gyros i piwo|380|600
+ćwikła z chrzanem i szynka|45|110
+makowiec z lukrem 150 g|500|640
+strudel z jabłkami i kawa|170|330
+kluski z makiem i bakaliami|200|360
+ajerkoniak 50 ml|100|160
+na świąteczne śniadanie żurek, jajko, biała kiełbasa i babka|800|1150
+kompot wigilijny i kutia|320|480
+w pierwszy dzień świąt schab i ziemniaki|420|620
+na wigilii firmowej barszcz i pierogi|440|660

@@ -170,4 +170,29 @@ Caffè latte|41|2.6|1.6|4.1|250
 Cappuccino|37|2.3|1.4|3.8|180
 Fish and chips|270|9.7|13.1|28.1|350
 Caprese salad|154|7.8|12.7|2.5|250
-Potato pancakes with goulash|189|6.5|12.1|13.9|430`;
+Potato pancakes with goulash|189|6.5|12.1|13.9|430
+Pork ramen|121|6.3|6.5|9.1|550
+Beef pho|66|4.5|1.1|9|550
+Tom yum with shrimp|41|4.2|1.9|1.9|400
+Gyros in pita|163|12.5|4.8|16.7|300
+Chicken burrito|180|12.8|4.8|20.2|380
+Chicken quesadilla|260|19.8|11.2|19|230
+Gyoza, pan-fried|249|9.6|12.3|24.2|150
+Salmon poke bowl|143|6.7|6|15.7|450
+Beef carpaccio|229|16.7|17.7|0.7|110
+Tiramisu|283|6.2|19.1|22.6|130
+Chicken teriyaki with rice|144|12.8|1.7|18.1|400
+Chicken tikka masala with rice|153|11.2|5.9|12.9|450
+Steak with fries|253|16.3|12.7|17.6|400
+Beef bibimbap|138|7.8|4.9|15.2|450
+Spring rolls, fried|264|9.1|14.8|23.6|150
+Panna cotta|224|2.1|18.9|11.6|130
+Fish soup|53|4.2|2.5|3.4|350
+Pastries with cabbage and mushrooms|238|6|10.3|31|100
+Meat pastries|331|14.5|16|31.8|100
+Gingerbread cake|351|6.1|10.8|58.1|70
+Braised red cabbage|96|2.5|5.4|10.8|150
+Meatloaf with egg|264|16.6|18.7|6.3|150
+Chicken in aspic|78|10.6|2.9|1.9|150
+Gyros salad|128|8.5|8.1|5.6|200
+Advocaat|240|3.2|4.7|22.6|50`;

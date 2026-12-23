@@ -327,7 +327,7 @@
 171257|Śmietana 18%
 171256|Śmietana 12%
 173443|Śmietana light
-171258|Ajerkoniak (eggnog)
+171258|Eggnog (napój jajeczny)
 171277|Kakao na mleku
 171284|Jogurt naturalny
 171287|Jajko

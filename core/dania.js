@@ -170,4 +170,29 @@ Kawa latte|41|2.6|1.6|4.1|250
 Cappuccino|37|2.3|1.4|3.8|180
 Fish and chips|270|9.7|13.1|28.1|350
 Sałatka caprese|154|7.8|12.7|2.5|250
-Placek po węgiersku|189|6.5|12.1|13.9|430`;
+Placek po węgiersku|189|6.5|12.1|13.9|430
+Ramen z wieprzowiną|121|6.3|6.5|9.1|550
+Pho z wołowiną|66|4.5|1.1|9|550
+Tom yum z krewetkami|41|4.2|1.9|1.9|400
+Gyros w picie|163|12.5|4.8|16.7|300
+Burrito z kurczakiem|180|12.8|4.8|20.2|380
+Quesadilla z kurczakiem|260|19.8|11.2|19|230
+Gyoza smażone|249|9.6|12.3|24.2|150
+Poke bowl z łososiem|143|6.7|6|15.7|450
+Carpaccio wołowe|229|16.7|17.7|0.7|110
+Tiramisu|283|6.2|19.1|22.6|130
+Kurczak teriyaki z ryżem|144|12.8|1.7|18.1|400
+Kurczak tikka masala z ryżem|153|11.2|5.9|12.9|450
+Stek z frytkami|253|16.3|12.7|17.6|400
+Bibimbap z wołowiną|138|7.8|4.9|15.2|450
+Sajgonki smażone|264|9.1|14.8|23.6|150
+Panna cotta|224|2.1|18.9|11.6|130
+Zupa rybna|53|4.2|2.5|3.4|350
+Paszteciki z kapustą i grzybami|238|6|10.3|31|100
+Paszteciki z mięsem|331|14.5|16|31.8|100
+Piernik (ciasto)|351|6.1|10.8|58.1|70
+Modra kapusta|96|2.5|5.4|10.8|150
+Pieczeń rzymska|264|16.6|18.7|6.3|150
+Tymbaliki drobiowe|78|10.6|2.9|1.9|150
+Sałatka gyros|128|8.5|8.1|5.6|200
+Ajerkoniak|240|3.2|4.7|22.6|50`;

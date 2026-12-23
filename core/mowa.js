@@ -1,0 +1,20 @@
+/* Zdanie tak, jak się mówi, a nie pisze: wtrącenia, zająknięcia i doprecyzowanie. Działa przed i po zwykłym rozumieniu zdania (core/zdanie.js).
+   mowa(tekst): bez „jakby”, „po kolei” i słowa powtórzonego od razu („chleb chleb z twarogiem”, „jogurt no jogurt”, „pizza pół pizzy z salami”).
+   powtorki(lista, tekst): „kurczak z ryżem, 200 g ryżu” to jeden ryż, ten z ilością. „I jeszcze ryż” zostaje drugą porcją. */
+import {nz} from './util.js?v=1.44.0';
+import {stem} from './zdanie.js?v=1.44.0';
+const WTRET=/(^|[\s,])(?:żeby nie było(?: za (?:dużo|mało))?|po kolei|jakby|powiedzmy|że tak powiem|no wiesz|y{2,}|e{2,}|yhm|hmm+)(?=$|[\s,.:])/giu,
+  SERY=/(^|[\s,])ser(?:em|a|u)? (moz+arel+\p{L}*|goud\p{L}*|cheddar\p{L}*|fet[aęąy]|parmezan\p{L}*|camembert\p{L}*|brie|ricott\p{L}*|halloumi|gorgonzol\p{L}*|mascarpone)(?=$|[\s,.])/giu,
+  LICZ=/^(\d+([.,]\d+)?|pol|poltor[ae]j?|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|cwierc|mal[aey]|duz[aey])$/,PAUZA=/^(no|to|znaczy|wlasciwie|taki|taka|takie|tzn)$/;
+/* słowo powiedziane drugi raz od razu: zostaje to drugie, bo za nim stoi reszta albo ilość */
+function bezZajaknien(t){const S=[...t.matchAll(/[\p{L}\d]+/gu)].map(m=>({o:m[0],r:nz(m[0]),a:m.index,b:m.index+m[0].length})),wy=[];
+  const obok=(i,j)=>/^\s+$/.test(t.slice(S[i].b,S[j].a));
+  for(let i=0;i<S.length;i++){const x=S[i];if(!/^[a-z]{4,}$/.test(x.r)||LICZ.test(x.r)||PAUZA.test(x.r))continue;let j=i+1;while(S[j]&&PAUZA.test(S[j].r)&&obok(j-1,j))j++;
+    if(S[j]&&obok(j-1,j)&&S[j].r===x.r){wy.push([x.a,S[j].a]);continue}
+    if(j===i+1&&S[j+1]&&LICZ.test(S[j].r)&&obok(i,j)&&obok(j,j+1)&&stem(S[j+1].r)===stem(x.r)&&!LICZ.test(S[i-1]?.r||''))wy.push([x.a,S[j].a])} // „pizza pół pizzy z salami”
+  for(const[a,b]of wy.reverse())t=t.slice(0,a)+t.slice(b);return t}
+export const mowa=t=>bezZajaknien(t.replace(WTRET,'$1').replace(SERY,'$1$2').replace(/pieczyw(o|a|em) wasa/giu,(c,k)=>'pieczyw'+k+' chrupki'+({o:'e',a:'ego',em:'m'})[k.toLowerCase()]).replace(/ na (toście|grzance)(?=$|[\s,.])/giu,' i jeden tost').replace(/ na (tostach|grzankach)(?=$|[\s,.])/giu,' i dwa tosty')).replace(/\s{2,}/g,' ').replace(/^[\s,]+/,'');
+const ILE=/(^|\s)(\d|pol|poltor|jed(en|na|no)|dwa|dwie|trzy|cztery|piec|szesc|cwierc)/;
+export function powtorki(w,tekst){const T=nz(tekst);let od=0;const P=w.map(x=>{const t=nz(x.txt||''),i=t?T.indexOf(t,od):-1;if(i>=0)od=i+t.length;return{i,k:od,ile:ILE.test(t)}}); // gdzie w zdaniu stoi każda rzecz
+  return w.filter((x,a)=>{if(x.brak||P[a].i<0||P[a].ile||!x.name)return 1;
+    const b=w.findIndex((y,j)=>j>a&&y.name===x.name&&!y.brak&&P[j].i>=0&&P[j].ile&&y.g>0);return b<0||!/^[^a-z]*,\s*(no |to |czyli |z tego |tak |jakies |moze |okolo |ze )*$/.test(T.slice(P[b-1].k,P[b].i))||/jeszcze|potem|pozniej|dokladk|drug/.test(T.slice(P[a].k,P[b].k))})}

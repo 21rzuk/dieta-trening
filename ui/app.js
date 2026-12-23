@@ -16,7 +16,7 @@ import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-z
 import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.42.0';
 import {GRUPY,NOWE,nowsze} from '../core/nowosci.js?v=1.42.0';
 import {rdzenie,szukaj} from '../core/szukaj.js?v=1.42.0';
-import {dzienZ,jednaSzt,kandydaci,nazwySieci,posilek,stem,zdanie} from '../core/zdanie.js?v=1.42.0';
+import {DANIE,DODATEK,dzienZ,jednaSzt,kandydaci,nazwySieci,posilek,stem,zdanie} from '../core/zdanie.js?v=1.42.0';
 import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,nietknieta,odhacz,pozycjeL,promo,promoTxt,sekcja,sklepy,wszystkieL,zamiana} from '../core/zakupy.js?v=1.42.0';
 import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,ustaw,zaleglyStol} from '../core/stol.js?v=1.42.0';
 import {planZ} from '../core/plan-zdanie.js?v=1.42.0';
@@ -624,9 +624,19 @@ function jakWczoraj(t,meal){const s=t.trim().replace(/[.!]+$/,''),m=nz(s).match(
   let c=m[4]?s.slice(-m[4].length):'',L=o;if(m[3]){c=c.split(/\s*(?:,|\+|\s(?:i|oraz|ani|plus)\s)\s*/i).filter((x,j)=>{const n=nz(x).replace(/^bez /,''),w=[r1(n),...zdanie(n,KA).filter(z=>z.name).map(z=>r1(z.name))],zo=L.filter(q=>!q.name||!nz(q.name).split(/[^a-z]+/).some(y=>y.length>2&&w.includes(stem(y)))),ten=zo.length<L.length;L=zo;return j&&!ten&&!/^bez /.test(nz(x))}).join(', ')} // „bez chleba i masła, za to z bananem”: co było wczoraj, wypada, reszta dochodzi
   return[...L,...c?zCz(c,meal):L.length?[]:[{brak:1,nic:1,meal,txt:'Wczoraj'}]]}
 /* „burrito”, „sprite”, „sos pieczarkowy”: czego zdanie nie zna, tego szuka zwykłe szukanie; pierwszy wynik prosi o sprawdzenie, a obok stoją następne */
-const zBrak=w=>w.map(x=>{if(!x.brak||x.nic||/^owoc\S*$/i.test(x.txt))return x;const m=nz(x.txt).match(/^(?:(\d{1,2}|dwa|dwie|trzy) )?(.*[a-z]{3}.*)$/);if(!m)return x;
-  const n=m[1]?+m[1]||(m[1][0]==='t'?3:2):1,s=szukaj(m[2],{moje:[],BASE,L:DB&&DB.L,ile:4,dosl:1});if(s.typo||!s.L.length||!(s.s<33))return x;
-  const L=s.L.map(f=>({name:f.name,g:n*(f.n?typG(f):f.g),kcal:f.kcal,p:f.p,f:f.f,c:f.c}));return{...L[0],n,sure:false,szuk:1,inne:L.slice(1),txt:x.txt}});
+const RODZAJ=/^(jogurt|skyr|serek|serki|ser|piw|parowk|platk|sok|baton|woda|lod|chips|napoj|kabanos|szynk|czekolad|waf|ciast|cukier|zelk|mleko|maslo|kawa|makaron|chleb|zup|musli|granol|energet|shake|szejk|pierog|pierozk|nugget|tortil|hummus|ketchup|kefir|maslank|budyn|keks|paluszk|orzesz)/,
+  zSzuk=(t,x0)=>{const m=nz(t).match(/^(?:(\d{1,2}|dwa|dwie|trzy|cztery|piec|szesc|osiem) )?(.*?[a-z]{3}.*?)(?: (?:\d{1,2}|jedna|dwie|trzy|cztery|piec|szesc|siedem|osiem|dziewiec|dziesiec|kilka))?(?: (sztuk\w*|szt|kawal\w*|paczk\w|puszk\w|butelk\w|porcj\w))?$/);if(!m||/^owoc\S*$|slodki/.test(m[2]))return null;
+    const n=m[1]?+m[1]||{dwa:2,dwie:2,trzy:3,cztery:4,piec:5,szesc:6,osiem:8}[m[1]]:1,s=szukaj(m[2],{moje:[],BASE,L:DB&&DB.L,ile:4,dosl:1});if(s.typo||!s.L.length||!(s.s<33))return null;
+    const g0=f=>/^paczk/.test(m[3])&&/chips|lay|cheeto|dorito|pringles|crunchips/.test(nz(f.name))?140:f.n?typG(f):f.g,L0=s.L.map(f=>({name:f.name,g:(n>3?1:n)*g0(f),kcal:f.kcal,p:f.p,f:f.f,c:f.c})),L=x0?L0.filter(f=>f.kcal>x0.kcal/3&&f.kcal<x0.kcal*3):L0;if(!L.length)return null; // „piwo żywiec” to nie woda Żywiec Zdrój
+    return{...L[0],...x0&&x0.il?{g:x0.g,n:x0.n}:{n:n>3?1:n},sure:false,szuk:1,inne:L.slice(1),txt:t}};
+const goly=t=>t.replace(/^(?:(?:\d+|dwa|dwie|trzy|cztery|pięć|jeden|jedna|jedno|mały|mała|małe|duży|duża|duże|pół|puszka|puszkę|paczka|paczkę|butelka|butelkę|szklanka|szklankę|g|ml|gram\S*)\s+)+/i,''),zBrak=w=>{const o=[];for(let i=0;i<w.length;i++){const x=w[i],y=w[i+1];
+  // „jogurt activia”, „piwo lech”: rodzaj i marka to jeden produkt; gdy marki nie ma w bazie, zostaje zwykły, z prośbą o sprawdzenie
+  if(!x.brak&&y&&y.brak&&y.ob===1&&RODZAJ.test(nz(goly(x.txt)))){const f=zSzuk(goly(x.txt)+' '+y.txt,x)||zSzuk(y.txt,x);o.push(f?{...f,txt:x.txt+' '+y.txt}:{...x,sure:false});i++;continue}
+  if(!x.brak||x.nic){o.push(x);continue}
+  let f=null,k=0;if(y&&y.ob==='z'&&!y.il){f=zSzuk(x.txt+' z '+y.txt);if(f)k=1}
+  f=f||zSzuk(/^bowl$/i.test(x.txt)?'poke bowl':x.txt);if(!f){o.push(x);continue}
+  if(DANIE.test(nz(x.txt))||DANIE.test(nz(f.name)))while(w[i+k+1]&&w[i+k+1].ob==='z'&&!w[i+k+1].il&&!DODATEK.test(nz(w[i+k+1].txt)))k++; // „poke bowl z łososiem i awokado”
+  o.push(f);i+=k}return o};
 /* jeden posiłek z opowiadania: jak wczoraj, same kalorie („obiad 700 kcal”) albo zwykłe zdanie */
 function zCz(t,meal){const w=jakWczoraj(t,meal);if(w)return w;
   const o=[],zd1=s=>{if(/[\p{L}\d]/u.test(s))for(const x of zBrak(zSieci2(zdanie(s,KA))))o.push({...x,meal})};let reszta=t,m; // „pizza 700 kcal, cola”: 700 to kalorie pizzy, a nie gramy
@@ -640,7 +650,7 @@ function zCz(t,meal){const w=jakWczoraj(t,meal);if(w)return w;
 const porK=raw=>{const D=dzienZ(raw);if(!D&&/\d.*\d\s*k?cal/i.test(raw)&&!swapItem&&!parItem){KA=KA||kandZ();if(zCz(raw,addMeal).length>1)return null}return!D||D.length<2&&D[0].m===addMeal&&!/^\d/.test(D[0].txt)?samoK(raw):D.length<2&&D[0].m===addMeal?samoK(D[0].txt):null}; // „na obiad 700 kcal” przy kolacji trafia do obiadu
 function zdBox(raw,nic){ // nic: szukanie nie znalazło niczego, więc pokazuje choć to, co zna. kilka produktów w jednym zdaniu (mikrofon na klawiaturze albo pisanie): lista do sprawdzenia i jedno „Dodaj”
   zd=null;if(raw.length<6||swapItem||parItem)return'';KA=KA||kandZ();const D=dzienZ(raw)||(jakWczoraj(raw,addMeal)||/\d\s*k?cal/i.test(raw)&&zCz(raw,addMeal).some(x=>x.kc)?[{m:addMeal,txt:raw},0]:null);if(D)D.forEach(d=>{if(d&&/^\d{3,4}\.?$/.test(d.txt))d.txt=parseInt(d.txt)+' kcal'}); // „śniadanie 400, obiad kebab 700 kcal, kolacja 500”
-  const res=D?D.flatMap(d=>d?zCz(d.txt,d.m<0?addMeal:d.m):[]):zSieci2(zdanie(raw,KA)),zn=D?res:zBrak(res),dwie=!D&&/,| i | oraz | plus |\+/.test(raw)&&res.length>1&&res.some(x=>x.brak)&&zn.every(x=>!x.brak)&&!res.some(x=>x.brak&&/^\S+ow[aey]$/.test(x.txt)),p=D?res.some(x=>!x.brak||x.nic)?D.length>1?2:1:0:posilek(raw,res)||(dwie?1:0),q=nz(raw),jest=n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')};
+  const res=D?D.flatMap(d=>d?zCz(d.txt,d.m<0?addMeal:d.m):[]):zSieci2(zdanie(raw,KA)),zn=D?res:zBrak(res),dwie=!D&&/,| i | oraz | plus |\+/.test(raw)&&res.length>1&&res.some(x=>x.brak)&&zn.length>1&&zn.every(x=>!x.brak)&&!res.some(x=>x.brak&&/^\S+ow[aey]$/.test(x.txt)),p=D?res.some(x=>!x.brak||x.nic)?D.length>1?2:1:0:posilek(raw,res)||(dwie?1:0),q=nz(raw),jest=n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')};
   if((nic?!res.some(x=>!x.brak):!p)||p===1&&(BASE.some(f=>jest(nz(f.name)))||Object.values(S.foods).some(f=>jest(nz(f.name)))||DB&&DB.L.some(f=>jest(f.n))))return''; // „sos do spaghetti”, „pizza cztery sery”: jeden produkt o takiej nazwie, więc zwykłe szukanie
   zn.forEach(x=>{if(x.brak||x.sure)return;const byl=new Set([nz(x.name)]);x.alt=[...x.inne||[],...x.inne?.[0]?.g?[]:foodAlts({name:x.name,meal:addMeal})].filter(a=>!byl.has(nz(a.name))&&byl.add(nz(a.name))).slice(0,3)});zd=zn;zd.sam=D&&p>1;return zdHtml()}
 function zdHtml(){const L=zd.filter(x=>!x.brak),k=x=>x.kcal*x.g/100;if(!L.length&&!zd.some(x=>x.nic))return'';

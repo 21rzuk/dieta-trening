@@ -103,7 +103,7 @@ const LATKI = {
     [/  if\(zp&&zpPole\(t\)\)return;\n/, ''],
     // bez paragonu, posiłku zdaniem, „Z lodówki” i listy zakupów (POMIN)
     ["import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from", "import {kid,kupLista,kupione} from"],
-    [/import \{jednaSzt,kandydaci,nazwySieci,posilek,stem,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\nconst jednaSzt=(q,f)=>{const w=x=>nz(x).split(/[^a-z]+/)[0];return f.raz>1&&f.gs>=15&&w(q)===w(f.name)&&!/s$/.test(w(q))?f.gs:0}; // egg: jedno, eggs: tyle, co ostatnio\n"],
+    [/import \{dzienZ,jednaSzt,kandydaci,nazwySieci,posilek,stem,zdanie\}[^\n]*\n/, "const stem=w=>w.replace(/e?s$/,'');\nconst jednaSzt=(q,f)=>{const w=x=>nz(x).split(/[^a-z]+/)[0];return f.raz>1&&f.gs>=15&&w(q)===w(f.name)&&!/s$/.test(w(q))?f.gs:0}; // egg: jedno, eggs: tyle, co ostatnio\n"],
     [/import \{SEK,bialko[^\n]*\n/, ''],
     // stół zna polskie święta i polskie potrawy
     [/import \{STOLY,[^\n]*\n/, ''],

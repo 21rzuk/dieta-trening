@@ -1,0 +1,23 @@
+// Cały dzień jednym zdaniem: „na śniadanie…, na obiad…” trafia do właściwych posiłków. node tests/dzien-zdaniem.js (light|dark), serwer na 8123.
+let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'),fs=require('fs'),path=require('path');
+const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';let fails=0;const ok=(c,t)=>{console.log((c?'ok   ':'FAIL ')+t);if(!c)fails++};
+(async()=>{globalThis.localStorage={getItem(){return null},setItem(){}};
+const V=(fs.readFileSync(path.join(__dirname,'../ui/app.js'),'utf8').match(/const VER='([0-9.]+)'/)||[])[1],{dzienZ}=await import('../core/zdanie.js?v='+V),w=q=>(dzienZ(q)||[]).map(x=>x.m+' '+x.txt.replace(/[.,]$/,'')).join(' | ');
+for(const[q,o]of[['na śniadanie owsianka z bananem, na obiad schabowy z ziemniakami, na kolację dwa tosty','0 owsianka z bananem | 1 schabowy z ziemniakami | 2 dwa tosty'],
+ ['owsianka na śniadanie, schabowy na obiad, twaróg na kolację','0 owsianka | 1 schabowy | 2 twaróg'],['śniadanie: 2 jajka, chleb. obiad: kurczak 200 g. kolacja: skyr','0 2 jajka, chleb | 1 kurczak 200 g | 2 skyr'],
+ ['śniadanie owsianka obiad spaghetti kolacja kanapki','0 owsianka | 1 spaghetti | 2 kanapki'],['rano kawa, w południe zupa, po obiedzie ciastko, wieczorem kanapka','0 kawa | 1 zupa | 3 ciastko | 2 kanapka'],
+ ['kawa, a na obiad pizza','-1 kawa | 1 pizza'],['kebab na obiad a na kolację tylko herbata','1 kebab | 2 tylko herbata'],['zjadłem banana, na obiad schabowy, na wieczór chipsy','0 zjadłem banana | 1 schabowy | 2 chipsy'],['na śniadanie nic, na obiad burger, a kolacji nie było','1 burger'],
+ ['kurczak z ryżem na obiad','1 kurczak z ryżem'],['dziś rano kawa z mlekiem',''],['wieczorem garść orzechów',''],['zestaw obiadowy',''],['deser czekoladowy',''],['sos do obiadu',''],['ryż 100 g i kurczak','']])ok(w(q)===o,`„${q}” → ${w(q)||'jeden posiłek'}`);
+const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[],c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block'});
+await c.addInitScript(()=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',JSON.stringify({settings:{setup:1,kcal:2500,p:150},days:{},foods:{},favs:{},workouts:{},routines:{},bought:{}}))});
+await c.route(u=>u.hostname!=='localhost',r=>r.abort());const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(2026,11,22,20,0)});await p.goto(URL0);await p.waitForSelector('#nav [aria-current]');await p.clock.runFor(800);
+const tap=async s=>{await posilek(p,s);await p.locator(s).first().tap();await p.clock.runFor(700)},pis=async s=>{await p.fill('#q',s);await p.clock.runFor(400)},it=()=>p.evaluate(()=>(JSON.parse(localStorage['fit.v1']).days['2026-12-22']||{items:[]}).items);
+await tap('[data-a=add][data-m="2"]');await pis('na śniadanie owsianka i banan, na obiad schabowy z ziemniakami, na kolację dwa tosty z serem');
+ok((await p.locator('#zdl .fh').allTextContents()).join()==='Śniadanie,Obiad,Kolacja','lista podzielona na trzy posiłki');fs.mkdirSync(__dirname+'/zrzuty',{recursive:true});await p.screenshot({path:`${__dirname}/zrzuty/dzien-zdaniem-${arg}.png`});
+await tap('#zdl [data-a=zdDel]');ok(await p.locator('#zdl .row').count()===4,'usunięcie jednej rzeczy zostawia resztę na miejscach');
+await tap('[data-a=zdAdd]');let l=await it();ok([0,1,2].map(m=>l.filter(i=>i.meal===m).length).join()==='1,2,2'&&l.every(i=>i.kcal>0),'każda rzecz w swoim posiłku: '+l.map(i=>i.meal+' '+i.name).join(', '));
+await tap('#toast button');ok((await it()).length===0,'„Cofnij” zdejmuje cały dzień');
+await tap('[data-a=add][data-m="2"]');await pis('kurczak 200 g i ryż 100 g na obiad');ok((await p.locator('#zdl .fh').allTextContents()).join()==='Obiad','jeden posiłek inny niż otwarty: widać, dokąd trafi');await tap('[data-a=zdAdd]');l=await it();ok(l.length===2&&l.every(i=>i.meal===1),'i trafia do obiadu');
+await tap('[data-a=add][data-m="2"]');await pis('na kolację skyr 150 g i banan');ok(await p.locator('#zdl .row').count()===2&&await p.locator('#zdl .fh').count()===0,'ten sam posiłek: bez nagłówka');
+for(const s of['na kolację pół pizzy','śniadanie mistrzów','obiad'])await pis(s);ok(!errs.length,'bez błędów '+errs.join('; '));await b.close();console.log(fails?`\n${fails} FAIL`:'\nWszystko OK');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

@@ -21,7 +21,7 @@ const open=async s=>{const ctx=await b.newContext({viewport:{width:390,height:84
 ok(await a.tab()==='trening','otwiera się na Treningu');
 ok((await a.txt()).includes('nie masz jeszcze kopii zapasowej'),'przypomnienie o kopii jest w Treningu');
 await a.go('postep');const t=await a.txt();
-ok(!t.includes('wpisów z rzędu')&&!t.includes('Czarny: jedzenie'),'Postęp bez licznika jedzenia');
+ok(!t.includes('wpisów z rzędu')&&!t.includes('Pełny: jedzenie'),'Postęp bez licznika jedzenia');
 ok(t.includes('3 tygodnie z rzędu z treningiem'),'3 tygodnie z rzędu z treningiem');
 await a.ctx.close()}
 // 2. bieżący tydzień jeszcze bez treningu nie zeruje licznika

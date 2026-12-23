@@ -28,3 +28,20 @@ wydaje mi się|o ile pamiętam|jeśli dobrze pamiętam
 # ludzie
 ja|my|sam|sama|sobie|z żoną|z mężem|z dziewczyną|z chłopakiem|z dziećmi|z dzieckiem|z synem|z córką|z kolegą|z koleżanką|z kumplem|z ekipą|z rodziną|z rodzicami|z mamą
 z tatą|z babcią|z siostrą|z bratem|z szefem|z klientem|od mamy|od babci|od teściowej|od koleżanki|od szefa|od sąsiadki
+# imiona, bez tych, które są też jedzeniem albo marką (Grześki, Inka, Milka)
+z Anią|z Tomkiem|z Kasią|z Markiem|z Olą|z Wojtkiem|z Magdą|z Bartkiem|z Pawłem|z Piotrkiem|z Moniką|z Kubą|z Michałem|z Karoliną|z Natalią|z Julką|z Zosią|z Hanią|z Asią|z Gosią
+u Ani|u Tomka|u Kasi|u Marka|u Oli|u Wojtka|u Magdy|u Bartka|u Pawła|u Piotrka|u Moniki|u Kuby|u Michała|u Karoliny|u Natalii|u Julki|u Zosi|u Hani|u Asi|u Gosi
+od Ani|od Tomka|od Kasi|od Marka|od Oli|od Wojtka|od Magdy|od Basi|od Pawła|od Ewy|dla Ani|dla Tomka|dla Kasi|dla Oli|dla Kuby|z Adamem|z Adrianem|z Andrzejem|z Antkiem|z Arkiem
+z Arturem|z Damianem|z Danielem|z Darkiem|z Dawidem|z Dominikiem|z Filipem|z Frankiem|z Hubertem|z Igorem|z Jackiem|z Jankiem|z Jarkiem|z Jurkiem|z Kacprem|z Kamilem|z Karolem|z Konradem|z Krzyśkiem|z Leszkiem
+z Łukaszem|z Maćkiem|z Marcinem|z Mariuszem|z Mateuszem|z Mirkiem|z Olkiem|z Oskarem|z Patrykiem|z Przemkiem|z Radkiem|z Rafałem|z Robertem|z Sebastianem|z Sławkiem|z Staszkiem|z Szymonem|z Tadkiem|z Tymkiem|z Wiktorem
+z Witkiem|ze Zbyszkiem|z Agatą|z Agnieszką|z Alicją|z Alą|z Amelią|z Anetą|z Basią|z Beatą|z Dominiką|z Dorotą|z Elą|z Emilią|z Ewą|z Haliną|z Heleną|z Iwoną|z Izą|z Joanną
+z Jolą|z Julią|z Justyną|z Kingą|z Klaudią|z Krysią|z Laurą|z Leną|z Mają|z Marleną|z Martą|z Marysią|z Mileną|z Niną|z Patrycją|z Pauliną|z Renatą|z Sylwią|z Tosią|z Weroniką
+z Wiktorią|z Zuzią|z Zuzą
+# kto zrobił i gdzie to było
+mama zrobiła|mama mi zrobiła|mama ugotowała|babcia upiekła|babcia dała mi|tata usmażył|tata zrobił|żona zrobiła|żona ugotowała|mąż usmażył|mąż zrobił|mąż kupił|córka upiekła|syn zostawił|siostra przyniosła|brat zamówił
+teściowa upiekła|ciocia poczęstowała|kolega przyniósł|kolega z pracy przyniósł|koleżanka poczęstowała mnie|koleżanka z pracy upiekła|sąsiadka przyniosła|szef postawił|szefowa kupiła|klient przyniósł|ktoś przyniósł|znajomi zamówili|znajomi zrobili|dzieci nie zjadły|dzieci zostawiły|dziewczyna zrobiła
+chłopak zrobił|partner ugotował|Ania zrobiła|Kasia upiekła|Tomek przyniósł|Marek zamówił|Magda poczęstowała|Michał kupił|Ola dała mi|Wojtek usmażył|zrobiła mama|zrobiony przez mamę|zrobiona przez żonę|od kolegi z pracy|u kolegi|u koleżanki
+u siostry|u brata|u teściów|u znajomych|w gościach|na urodzinach Ani|na imieninach u cioci|na grillu u Marka|na domówce|na parapetówce|na komunii|na chrzcinach|na weselu u kuzyna|na osiemnastce|z okazji urodzin|na urodzinach kolegi
+u Ani na urodzinach|z kolegami z pracy|ze znajomymi z pracy|z rodziną u babci|w pracy ktoś przyniósł|w pracy były|urodziny Kuby|imieniny Ani|grill u Marka|impreza u Kasi|domówka u Tomka|obiad u teściów|kolacja u Ani|spotkanie z Anią|randka z Kasią|wyjazd z Tomkiem
+zakupy z mamą|kino z dziewczyną|mecz z kolegami|trening z Markiem|poszliśmy z Anią na|byłem z Tomkiem na|wyszedłem z kolegami na|umówiłem się z Kasią na|spotkałam się z Olą na|byliśmy u Ani na|pojechaliśmy do babci na|wpadł Tomek|przyszła Ania|przyszli znajomi|zadzwoniła mama|była u mnie Kasia
+razem z Anią|razem z mężem|we dwoje z żoną|wspólnie z rodziną

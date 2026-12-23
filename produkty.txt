@@ -820,7 +820,6 @@
 5900617038265|Peanut Butter - Crunchy (Go On)|603|27|48|12|15|orzeszki ziemne arachidowe masło chrupiący
 5900617037152|Sante gold granola|469|9.8|18|61
 5901384506582|Nouilles de blé poulet teriyaki (Ajinomoto)|242|4.9|11|30|180|pszenny kurczak
-5901234123457|Test Product (La lumbre)|197|2.8|18|6
 3560071482732|Crunchy Ciemna czekolada Orzech laskowy (Carrefour)|450|9.3|19|54
 5000157072023|5 rodzajów fasoli w sosie pomidorowym (Heinz)|87|5.4|0.2|13.6
 3560071504069|Toast crock' Pszenica (Carrefour)|372|11|2.8|74
@@ -1148,7 +1147,7 @@
 4056489069553|Sonnenblumenöl (Vita d'Or)|828|0|92|0
 5901384506643|Ramen saveur poulet shio (Oyakata)|81|1.8|3.6|10|350|makaron kurczak
 3560070942688|Orzeszki ziemne PRAŻONE I SOLONE (Carrefour)|622|27|51|10
-20917647|KONG STRONG Wild Power (Urban Classic Energy Drinklidl)|44|0.3|0|10.2
+20917647|Kong Strong Wild Power (Lidl)|44|0.3|0|10.2
 3560070546848|Farfalle (Carrefour)|355|13|1.9|70|75
 5900531004735|Skyr jogurt typu islandzkiego (Piątnica)|64|12|0|4.1
 5902884465850|Fruit Granola (One day more)|395|11.3|8.4|62.9|80
@@ -1713,7 +1712,7 @@
 8936020052557|Coconaut original taste (Gohigher!)|22|0|0|5.5
 4061458084185|Do NOT add English If Barcode is not sold in English-speaking countries (Aldi)|166|0.6|0.5|39
 2002070069886|High Protein Pudding (Aldi)|80|10|1.5|6.7|100|białko proteinowy budyń
-5902574395788|Шоколад 99% чорний (MILLENNIUM chocolate factory)|587|13.5|51.8|16.7
+5902574395788|Czekolada gorzka 99% (Millennium)|587|13.5|51.8|16.7
 4056489774761|Javorový sirup (Maribel)|355|0|0|87
 5900783009557|Ketchup pikantny (Heinz)|108|1.2|0.1|25.6|455
 20363963|Pasztet z mielonym mięsem (Pikok)|269|10.4|24|2.8
@@ -2136,7 +2135,6 @@
 4820193091342|Хлібці гречані (День у день)|379|11|2.7|78
 5901958612367|Truskawkowo Mus jabłkowo-truskawkowy (Owolovo)|51|0.5|0.5|13
 5900672302042|Active Peanut Butter (PrimaVika)|580|26|46|12|470|orzeszki ziemne arachidowe masło
-00007078|Test|35|0|1|5
 5900020049322|Nesquik truskawka (Nestlé)|380|8.2|2.9|76.5
 8001876012588|Extra Virgin Olive Oil (Colavita)|822|0|91|0
 4056489581024|Protein Tvarohová Svačinka (Lidl)|97|8|3.9|7.3|125
@@ -2625,7 +2623,7 @@
 5900120011601|Mleko UHT (OSM Łowicz)|60|3|3.2|4.7
 7613038887333|Nescafe Frappe 3 in 1 (Nescafé)|379|10.2|3|76.2|16
 4025500260187|Müllermilch Shake|90|3.4|3.5|11|100|mleko mleczny koktajl shake
-5906207472334|Roi du château (Roi du ChateauBiedronkaLactalis)|353|16|32|0.5|25
+5906207472334|Roi du château (Biedronka)|353|16|32|0.5|25
 5902596191634|Mozzarella (Sottile Gusto)|234|17|18|1|25
 5901005000239|Serek wiejski (Włoszczowa)|95|10|5|2.5
 20933449|Sok pomarańczowy (Solevita)|44|0.7|0.1|9.8|250
@@ -4337,7 +4335,7 @@
 5903895632491|Tuńczyk w stylu Mexicana z warzywami (Graal)|135|8.5|7.2|8.1|280
 5902335331376|Sałatka z tuńczykiem z komosą ryżową, soczewicą i suszonymi pomidorami (Marinero)|211|9.2|14|12
 4823077650871|Classic Biscuits (Roshen)|453|7.1|17.2|65.9|100|ciastka
-5907536115992|Cornetti croccante (ZakladProdukcji Cukiemiczej)|562|2.8|35|60|112
+5907536115992|Cornetti croccante|562|2.8|35|60|112
 7622210369444|Bubbly Alpine milk (Milka)|541|6.5|32|56|100|mleko mleczny
 5902377002173|Ser topiony z szynką (Światowid)|203|11|15|6.1
 9002490290214|Redbull Lilac 250ml|3|0|0|0
@@ -4419,7 +4417,7 @@
 4335619307148|Kong Strong Napój energetyczny bez cukru|4|0.4|0|0
 8690526954806|Wafer with Cocoa Cream and Peanut Pieces (Dare)|532|8.7|30|56|29|wafel wafelki czekolada czekoladowy śmietana krem orzeszki ziemne arachidowe
 4056489784999|Kwasek cytrynowy (Belbake)|0|0|0|0
-5901912623828|Gorzka czekolada Deliss (Gorzka czekolada Deliss 70%)|544|8.4|40|32
+5901912623828|Gorzka czekolada 70% (Deliss)|544|8.4|40|32
 5900857008998|Radamer Ser żółty (Serenada)|343|26|26|1.3
 5900910011484|Monti Peanut (Candi)|489|8.6|23|60|100|orzeszki ziemne arachidowe
 5902837811833|Płatki drożdżowe nieaktywne (Pięć przemian)|343|45|4|21
@@ -5305,7 +5303,7 @@
 5904645001727|Chrzan tarty (Madero)|157|2.7|9.8|12|10
 5900437205175|Pizza 4 Cheese (Dr. Oetker)|283.6|9.6|12.5|34.1|335|pizza ser
 5905477001008|Masło extra (Mleczna Dolina)|744|0.7|82|0.7|10
-5902214008153|Karmelki twarde mleczne (Zakłady Przemysłu Cukierniczego Bałtyk)|406|0.6|4.6|91|5.5
+5902214008153|Karmelki twarde mleczne (Bałtyk)|406|0.6|4.6|91|5.5
 5902899140742|Ser żółty w plastrach Maasdamer (Hochland)|342|27|26|0|135
 5901939020105|Serek śmietankowy w plastrach ziołowy (Delikate)|276|10|24|5|18.8
 5900749650977|Ba! Energy bar (Bakalland)|401|6.5|12|61|30|energetyk napój energetyczny baton
@@ -5451,7 +5449,7 @@
 5900552089193|Ultra Black|11|0|0|2.5
 5903895640779|Sardines (Graal)|122|14|6|3|110
 5904061001332|Sauerkraut (Moryn)|15|0.6|0|2.3
-5901135011020|Chicken boulillon (Rosół z kury w kostkach Kucharek)|227|3.4|14|20|100|kurczak
+5901135011020|Rosół z kury w kostkach (Kucharek)|227|3.4|14|20|100|kurczak
 5900244010054|Wieprzowina w sosie własnym (Krakus)|191|18|13|0.5
 5901489224213|Sardines (King Oscar John West)|253|19|19|0.8
 5900437002415|Chocolate SOS (Dr. Oetker)|340|1.3|4.9|71.1
@@ -6162,7 +6160,7 @@
 4335619190146|Kasza jęczmienna wiejska (Kuchnia Lidla)|331|9.1|1.2|66
 5000112679663|Coca cola lime zero (0.5)|1|0|0|0
 5901886048238|Sok pomarańczowy (Fortuna)|43|0.6|0.5|9.7
-4820087822953|Snack mood (зі смаком гострого кетчупу)|470|5|27|53|100|przekąska
+4820087822953|Snack Mood o smaku ostrego ketchupu|470|5|27|53|100|przekąska
 5900259128959|Lays MAX serowa quesadilla (Lay's)|516|6.5|30|52
 5905868424669|Lemonade raspberry-grapefruit flavour (Oshee)|19|0|0|4.6|100|cytryna cytrynowy lemoniada malina malinowy
 5908267104736|Kasza Gryczana Biała (Plon Natury)|346|13|3|64
@@ -6729,7 +6727,7 @@
 5903548004262|Roślinna kaszanka (Dobra kaloria)|231|5|16|14|45
 5900749115049|Popcorn solony|405|8.5|17|51|90
 4056489716174|Chleb Tostowy Wieloziarnisty (Lidl)|276|7.6|2.5|54|22
-5900259139962|Chipsy lays max karbowane o smaku papryki (Lays pierwszy twórca produktu w tej aplikacji T|517|6.6|30|52|125
+5900259139962|Chipsy karbowane o smaku papryki (Lay's)|517|6.6|30|52|125
 5904716012782|Gouda (Światowid)|344|26|26|1.4|20.8
 5908234813814|Wafle Z Kremem Arachidowym (Happy Fitpro)|462|17|28|42|95
 5900664011143|Champignons émincés (Mania)|20|2.3|0.5|0.5|100|pieczarki grzyby
@@ -7103,7 +7101,7 @@
 4065059001824|Buraczki zasmażane z cebulą (Aldi)|84|1.4|1.7|15
 4065059003729|Ogórki kiszone (Aldi)|11|0.7|0.5|1
 59071853|Mikołaj Z Czekolady (Wolność)|543|3|32|62|60
-5901576050930|Krewetki w oleju o smaku czosnku z natką pietruszki (Connoisseur seafood collection)|480|7.5|50|0
+5901576050930|Krewetki w oleju o smaku czosnku z natką pietruszki (Connoisseur)|480|7.5|50|0
 4335619184466|Sok 100% Tłoczony Marchewka (Solevita)|32|0.6|0.1|6.4|330
 4335619307476|Sok 100% Tłoczony Z Pomarańcza (Solevita)|41|0.7|0|9
 20637156|Chleb Pszenno Żytni 900gr (Biedronka)|231|7.3|1.2|47
@@ -7322,7 +7320,7 @@
 4056489766407|Rzodkiew kiszona (Freshona)|13|0.7|0.1|1.8
 4056489622048|Premium Musli Owoce, Orzechy I Pestki Dyni (Crownfield)|411|8.2|12.6|62.1
 4056489879312|Słonecznik łuskany (Alesto)|618|21|52|12
-20691066|Rumianek o smaku karmelowym (Skarby zielnika Lord Nelson)|2|0.4|0.1|0.5
+20691066|Rumianek o smaku karmelowym (Lord Nelson)|2|0.4|0.1|0.5
 4335619094901|Schab z Liściem Laurowym (Pikok)|137|18|7|0.6
 28070900|Pasta curry (Aldi)|274|2|22|14
 5906395043002|Kapusta kiszona (Product polski)|20|0.5|0.1|2.5
@@ -8039,8 +8037,7 @@
 20325763|Świeże jaja (Złota niosa)|139.7|12.5|9.7|0.6
 5901713003911|Sos słodko-kwaśny z ananasem (Dawtona)|85|0.7|0.5|19
 20224783|Klasyczny (Bluedino)|303|8|27|7
-5901486007406|Chleb wieloziarnisty złoty łan (Spółdzielnia piekarsko ciastkarska w Warszawie)|274|9.9|5.7|43
-5900691032197|Spoldzielnia-mleczarska-w-gostyniu (Spoldzielnia Mleczarska w Gostyniu)|109|7.3|4|11
+5901486007406|Chleb wieloziarnisty złoty łan|274|9.9|5.7|43
 8712100414350|Delma extra maślany smak|346|0|39|0|10
 5906660158035|Woda mineralna niegazowana (Polaris)|0|0|0|0
 5900238413526|Wafle przekładane nadzieniem o smaku krówkowym (Danopol)|541|3.3|21|63
@@ -9094,7 +9091,7 @@
 5902978002732|Clown (Skawa)|504|12|25|56
 5906245779020|Kiełbasa Myśliwska (Kraina Wędlin)|200.2|28.3|9.5|0.5|45
 5900073021672|Czipsy jalapeno (Top)|541|5.4|35|49|150
-5900512987538|Wędzone przysmaki z podhala (Regionalne Polskie Szlaki / Lidl)|271|25|19|0
+5900512987538|Wędzone przysmaki z podhala (Lidl)|271|25|19|0
 5906660190196|Olej Z Czarnuszki (Olandia)|828|0|92|0
 5904215156062|Weganska jeglanka na kokosie (Auchan)|133|1.8|6.6|16
 5900672001631|Zielona Cebulka Maxi (Eurosnack)|545|2.3|35|55|30
@@ -9141,7 +9138,7 @@
 5900852041655|Пюре овочево-м'ясне "Овочі з індичкою" (Milupa)|60|1.8|1.8|7.3
 5904215138099|Dżem brzoskwiniowy (Auchan)|147|0.5|0.5|36
 5907707056505|Sos de capsuni (Dr. Oetker)|248|0.3|0.7|60
-5905784358178|Orzechy brazylijskie (???)|684|14|66|4.8
+5905784358178|Orzechy brazylijskie|684|14|66|4.8
 3560071357627|Herbatniki z czekoladą (Carrefour)|485.4|8.6|28|45.4
 3560071472320|Saszetki Decafeinato (Carrefour)|4.4|0.1|0.2|0.6
 5905187105300|X cut Mushroom (Crunchips)|514|5.6|31|51
@@ -9159,7 +9156,7 @@
 5907707056512|Sos de caramel (Dr. Oetker)|318|2.4|4.1|68
 5900512984797|Instant wbc 80 whey protein concentrate (Mlekovita)|396.7|76.7|6|9|30
 5901067409759|Unknown|43|0|0|11
-5904947609010|Тунець (Konshurt m. kasprzyk sp. к)|201|29|10|0
+5904947609010|Tuńczyk (Kasprzyk)|201|29|10|0
 5906207510340|Camembert (Président)|357|17|32|0.2|90
 5907180334381|Czekolada mleczna (Meltie)|554|7.6|34|53
 5901104004084|Plantun pineapple & mango (Planton)|89|0.8|4.2|12
@@ -9906,7 +9903,7 @@
 5060896625461|Monster Lewis Hamilton Zero Cukru|3|0|0|0.8
 5900552083382|Black energy citrus|41|0|0|9.9
 5903895634235|Sałatka z tuńczykiem z kuskusem i suszonymi pomidorami (Marinero)|155|10|5.8|14|160
-5900168530751|Twaróg Klinek z pomidorami i bazylią (Regionalne Polskie Smaki)|152|16|8|3.9|250
+5900168530751|Twaróg Klinek z pomidorami i bazylią (Lidl)|152|16|8|3.9|250
 8003938012932|Cappuccino desert (GustoBello)|271|3.9|11|36|90
 5903496038739|Śledź po kaszubsku (Marinero)|274|11|22|6.8
 8003938012949|Cioccolato e caramello desert (GustoBello)|256|3.6|9|37|90|czekolada czekoladowy karmel karmelowy deser
@@ -10505,7 +10502,7 @@
 5905386407144|Onigiri z łososiem pieczonym (Sushi&Food Factor)|164|5.4|4.2|25
 4047196057964|Rodzynki (Rossmann)|324|2.7|0.9|74
 5903738866342|Kebab Cu Vita Legume Si Sos Usturoi (Froo)|254|9.4|14|21|280
-5904933580224|Wiśnie liofilizowane (Manufaktura rodziny Sadowskich)|356|6.2|0.4|75
+5904933580224|Wiśnie liofilizowane (Sadowscy)|356|6.2|0.4|75
 5901380000329|Polskie Żyto (Max piekarnia)|237|6.3|4.1|42
 5900125001539|Wafle ryżowe musli (Pano)|384|8.7|3.6|79|5.6
 5904358552523|Sos Sojowy Ciemny (House Of Asia)|48|4.8|0|7.3
@@ -10682,7 +10679,7 @@
 5900699109990|Bez & jabłko (Żywiec)|21|0|0|5.4|500
 5904988310197|Lody (Dzik)|154|10|3|20|300
 5905784350080|Wafle Ryżowe (Classic)|372|7|1.5|82|9
-4335619035003|Kruche ciastka (Regionalne Polskie Szlaki)|421|4|16|65|13
+4335619035003|Kruche ciastka (Lidl)|421|4|16|65|13
 5906190370105|Kiełbasa z Podbeskidzia (Kraina Wędlin)|229|16|18|0.8
 8410171042082|Clementina (Limenita)|44|0.3|0.1|9.9
 3415583001837|Lody truskawkowo-malinowe z sosem malinowym i kawałkami makaronika (8,5%) (Nestlé)|257|4|14.9|26.1|87
@@ -10793,7 +10790,7 @@
 5900587019028|Keto chleb (Bakal)|601|18|53|5.3
 2050401780160|Keto chleb (Bakal)|601|18|53|5.3
 5904960012521|Olej Iniany z witaminą D tłoczony na zimno (Solej)|837|0|93|0
-5904933582723|Roślinna odżywka białkowa protein (Manufaktura rodziny Sadowskich)|385|75|6.7|5.7
+5904933582723|Roślinna odżywka białkowa protein (Sadowscy)|385|75|6.7|5.7
 5201193700028|Linguini (Melissa)|354|12|1.5|72
 5903548002404|Mini batoniki snickers (Dobra Kaloria)|422.2|12.2|19.4|45.6|18
 3560071431976|Espresso Forte (Carrefour)|1|0.1|0|0
@@ -10906,7 +10903,7 @@
 5900741604893|Lasagne bolognese (Come a casa)|139|7.3|6.9|11
 5901713002037|Sok wielowarzywny (Dawtona)|18|0.8|0|3.3|330
 5900552053170|Pomarańczowy mix (Frugo)|30|0|0|7.1|500
-5060751999188|Whey Protein (Optimum Nutrition Unflavored)|374|80|4|4.2
+5060751999188|Whey Protein Unflavored (Optimum Nutrition)|374|80|4|4.2
 8002330001148|Mezze Penne Rigate (Esselunga Bio)|351|11.5|1.6|71
 5906642085434|EHE Sport Magnez i Witaminy|21|0|0|4.8|250
 4335619439801|Roślinne Klopsiki z papryczką Jalapeño (Vemondo)|255|11|19|7
@@ -11356,7 +11353,7 @@
 5907029000040|Paluszki solone (Aksam)|392|9.1|8.2|68
 4335619094109|Prażynki solone (Snack Day)|519|1.7|28|64|110
 5902121032678|Icecream (Oshee)|100|0|0|25|65
-4335619094604|Bekon Pieczony (Pikok Od Krajana)|198|22.5|12|0.5
+4335619094604|Bekon Pieczony (Pikok)|198|22.5|12|0.5
 5904378647285|Kapary w zalewie (El toro roja)|26|2|0.5|2.4|10
 5907810567103|Chrupki Kukurydziane Toffi (Jura)|473|5.5|19.3|67.3
 4820045704543|Сир кисломолочний, 0.2% жиру (Молокія)|73|16|0.2|1.8|350
@@ -12358,7 +12355,7 @@
 5901713027788|Bubble Squeeze Lime (Dawtona)|64|0.5|0.5|14|150
 5901576058424|Capelin Caviar (Aackermann)|68|7.2|3.4|2.2
 5906259716035|ISAO sushi set (Lidl)|143|4.3|4.6|20.3|237
-4335619260269|Leszcz w sosie pomidorowym (Regionalne Polskie Szlaki)|135|12|6.4|6.4|170
+4335619260269|Leszcz w sosie pomidorowym (Lidl)|135|12|6.4|6.4|170
 4820177030695|Zefir Z Nadzieniem Mleka Skondensowanego (Żako)|324|1.5|1.1|77.2
 5900552089797|Budyń pudding waniliowy (Bakello)|96|3|1.7|17
 4047905926314|Buraki Gotowane (K Classic)|45|0.9|0.5|9.2
@@ -12469,9 +12466,9 @@
 20933692|Filety śledziowe wiejskie (Nautica)|212|7.3|17.3|6.5|200
 5902267000272|Ogórki kiszone (Frutico)|11|0.6|0.2|1.2|80
 8018440050129|Olio Extre Vergine Do Oliva Grecale|828|0|92|0
-5906453624150|Kapusta kiszona (Gospodarstwo Rolno-Warzywne Aleksy Sobczak)|24|0.5|0.1|5.8
+5906453624150|Kapusta kiszona (Sobczak)|24|0.5|0.1|5.8
 4335619093614|Pulpety w sosie pomidorowym (Kania)|68|4.6|2.2|7.1
-02451084|Kapusta kiszona (Gospodarstwo Rolno-Warzywne Aleksy Sobczak)|24|0.5|0.1|5.8
+02451084|Kapusta kiszona (Sobczak)|24|0.5|0.1|5.8
 5902180300107|Ryż Dziki (Cenią)|358|12.8|1.6|70.8
 5904123526391|Polędwica Suszona (Zmb białystok)|206|26|11|1.6
 5900749023184|Mieszanka Studencka (Bakallans)|535.4|17|35|35
@@ -12631,7 +12628,7 @@
 59002147|Pryncytorcik (Dr Gerard)|539|6.6|33|54
 5903769567812|Pierogi z miesem kurczaka (Mooroz)|217|10.4|6.5|28.6
 5902335332687|Proteinowa Sałatka Z Tuńczykiem (GoAkctive By)|169|12|8.8|8.4|160
-5906453624303|Przecier ogórkowy (Gospodarstwo Rolno-Warzywne Aleksy Sobczak)|20|1|0.1|2.5
+5906453624303|Przecier ogórkowy (Sobczak)|20|1|0.1|2.5
 5905784349879|Makaron Świderski Z Soczewicy (Carrefour)|143|9.1|5.5|13|400
 5907468141762|Serek Wiejski lekki (FarmMilk)|81|11|3|2.4
 5902121019570|Osełka Lodowa (Koral)|182|3.6|9.6|20|227
@@ -12966,9 +12963,9 @@
 5904978670003|Krem Z Pistacji (Good Noot)|594|10.9|44.2|36.1|15
 8445290576613|Żurek (Winiary)|309.1|7.3|3.6|60|11
 5900552088189|Frugo Mango|9|0|0|2.3
-4335619008786|Zimne Nóżki W Galarecie Drobiowe (Regionalne Polskie Szlaki)|95|12.9|4|1.5
+4335619008786|Zimne Nóżki W Galarecie Drobiowe (Lidl)|95|12.9|4|1.5
 5907468138878|Serek śmietankowy (FarmMilk)|227|6.3|21|3.1|10
-5903240358021|Suska Sechlońska (Stowarzyszenie Producentów Owoców i Warzyw w Ujanowicach)|250|2.5|1|52.6
+5903240358021|Suska sechlońska|250|2.5|1|52.6
 5905475050565|Pulpeciki drobiowe w sosie koperkowym z kaszą jęczmienną i buraczkami z jabłkiem (Body Chi|115|5.9|5.3|10.3|530
 4056489662464|Pierogi Ruskie (Chef Select)|156|5|4|23.2
 4056489654247|Owsianka jabłko-cynamon z chia (Crownfield)|363|14|5|59.9|65
@@ -13148,7 +13145,7 @@
 5904915793772|Pad Thai noodles (Goong)|216|4.4|6.8|32|90
 5901713024060|Mus owocowy o smaku czekolady (Dawtona)|109|11|0.5|13
 4335619006997|Buraczki (Ryneczek Lidla)|99|1.7|4.4|11.8|300
-4335619092976|Regionalne Polskie Szlaki (Wiśnia Z Kwiatem Czarnego Bzu)|145|0.5|0.5|36
+4335619092976|Wiśnia z kwiatem czarnego bzu (Lidl)|145|0.5|0.5|36
 5900497312509|Pepsi classic (PepsiCo)|28|0|0|7|250
 5201193199402|Passata Di Pomodoro Con Peperoncino (Primo Gusto)|27|1.8|0.2|4.6|100|pomidor pomidorowy
 5900197032707|Satino deser jogurtowy o smaku sernika z mango i liczi|139|2.4|5.5|19.8|145
@@ -13218,7 +13215,7 @@
 4056489260301|Salad mix (Ryneczek Lidla)|28|1.5|0.5|3.6
 4001724046103|La Mia Grande Salame Piccante (Dr. Oetker)|249|12|10|26|380|ostry pikantny
 4335619095588|Orzeszki Arachidowe W Czekoladzie XXL (Mister Choc)|570|16.5|40.5|31.2|40
-5906489239373|Chleb żytni (Biedronka piekarnia gwóźdź)|262|7.6|5.7|43|35
+5906489239373|Chleb żytni (Biedronka)|262|7.6|5.7|43|35
 5900344005868|Śledź filety a'la matjas w oleju rzepakowym (Marinero)|189.1|12.4|15.5|0|80
 5900531001062|Śmietana jogurtowa|116|3|10|3.6|10
 5907750627394|Mix z młodych listków (Eisberg)|33|2.4|0.5|3.7
@@ -13483,7 +13480,7 @@
 5449000295002|Sprite (Coca-Cola)|47|0|0|11.8|320
 7613287666819|Nestle Sinlac|431|15.3|11.5|64.6
 5900512901114|Mascarpone (Biedronka)|384|3.4|40|2.6
-4335619094635|Szynka Wedzona Dymem Czereśniowym (Pikok Od Krajana)|117|17|5|1
+4335619094635|Szynka Wedzona Dymem Czereśniowym (Pikok)|117|17|5|1
 5900281000568|Pieczarki Marynowane (Bonduelle)|37|2.9|0.5|3.8
 5903766142500|Sezam łuskany (Promienie Słońca)|638|18|50|23
 5903766141008|Kostka sojowa (Promienie Słońca)|332|49|1.2|27
@@ -15141,7 +15138,7 @@
 5903246877397|Protein peanut butter (Feel Fit)|534|17.3|41|31|100|białko proteinowy orzeszki ziemne arachidowe masło
 5907476533863|Antipasti - papryczki czereśniowe nadziewane serkiem (Donatello)|160|3|12|11
 5904215155515|Napój wieloowocowy mango (Auchan)|36|0.5|0.5|8.6
-5908235944975|Olej rzepakowy zwyczajny (PPHU OLMAJ Sławomir Majewski)|899|0|100|0|10
+5908235944975|Olej rzepakowy zwyczajny (Olmaj)|899|0|100|0|10
 5905187118010|Crunchips X-Cut Zielona Cebulka (Lorenz)|515|5.8|31|51
 8445290062185|Vegetarian grilled fillets (Garden Gourmet)|179|15.5|7|10
 5903839075292|Smoothie witalność (Swigo)|50.5|0.4|0.2|11.3
@@ -15367,7 +15364,7 @@
 20931452|Mini Śledziki w sosie śmietanowym (Nautica Lidl)|293|6.4|27|6.1|110
 5900617014054|Crisp bread (Sante)|19|0.6|0.3|3.3|1|chrupiący chleb pieczywo
 5900120064294|Ser Gouda (Swiatowid)|335|23|27|0.1|500
-5907602017861|Miód Nektarowy Wielokwiatowy z Pomarańczą i Goździkami (Pasieki Rodziny Sadowskich)|337|0.9|0|82
+5907602017861|Miód Nektarowy Wielokwiatowy z Pomarańczą i Goździkami (Sadowscy)|337|0.9|0|82
 5902991102327|Chleb Zbójecki (Familijna)|275|8|7.5|41
 8436019238424|Black pitted olives (Coolives)|133.3|0|13.3|6.7|15
 5902837739236|NUTLOVE white choco peanut|534|13|40|39|100|biały czekolada czekoladowy orzeszki ziemne arachidowe
@@ -15669,7 +15666,7 @@
 5900749440646|Orzechy Nerkowca (BakaD'Or)|587|20|45|24|25
 5900486011055|Ser Gouda Light (Dolina Narwi)|291|30|19|0.5
 5905187114784|Crunchips Pikanta Papryka i Ser (Lorenz)|535.7|7.1|35.7|46.4|140
-5907602017922|PASIEKI MIÓD z truskawka (Pasieki rodziny sadowskich)|332|0.6|0|82
+5907602017922|PASIEKI MIÓD z truskawka (Sadowscy)|332|0.6|0|82
 5904215139034|Surówka Colesław (Auchan)|98|0.8|5.8|10
 5900820007874|Twaróg chudy (Mlekpol)|83|17|0|3.8
 5901044023916|Ketchup Premium Jalapeño (Roleski)|125|2|0.5|27|100|ketchup
@@ -16272,7 +16269,7 @@
 5900956005683|Herbatka owocowo-ziołowa o smaku czarnej porzeczki z cytryną (Herbaciany Ogród)|1|0|0|0|2
 5902121022204|Lody śmietankowe z ciasteczkami (Bracia Koral)|271|3.9|15|30
 5904215130659|Jaja L (Auchan)|140|12.7|9.8|0.3
-5905415000025|Mąka ziemniaczana superior (Przedsiębiorstwo Przemysłu Ziemniaczanego Bronisław)|321|0.5|0|80
+5905415000025|Mąka ziemniaczana superior (Bronisław)|321|0.5|0|80
 7622210068071|Alpejskie Mleczko Carmel (Milka)|435.2|3.6|21|58|350
 5902137501021|Kaszka manna na mleku z sosem wiśniowym (20%) (Delicata)|127|2.9|4.8|17.8|130
 5900749610445|Owsianka z jabłkiem i cynamonem (Ba!)|366|13|4.5|65|47
@@ -16466,7 +16463,7 @@
 5051007013147|Kefir naturalny 0 % (Tesco)|33|3.4|0|4.9|225
 5900820014735|Masło extra (Mlekpol)|753|0.6|83|0.8
 5900749624954|Ba! 5 owoców leśnych (Bakalland)|407|4.7|9.5|74|40
-5902904700107|Chleb wiejski krojony (Zakład piekarniczo-cukierniczy w Pobiedziskach)|225|5.7|0.9|49
+5902904700107|Chleb wiejski krojony (Pobiedziska)|225|5.7|0.9|49
 5900983003478|Delecta Karpatka|350|5.2|23.6|28.9|63
 5904341989060|Chleb Baltonowski krojony (Piekarnia Pod Rogalem)|322|7.2|1|68
 5901828934513|Chleb wieloziarnisty (Piekarnia Bochenek)|248|7.7|4.3|46
@@ -17880,7 +17877,7 @@
 5905704103093|Pierogi z mięsem (Anita)|253|10.3|7.3|35.6|250
 5907632637206|Sok 100%|40|0.5|0.1|9.2
 5900331500031|Kabanos|511|28|43|3
-4056489811435|Smalec z boczkiem i cebula (Regionalne Polskie Szlaki)|697|4.4|75|1.1|20
+4056489811435|Smalec z boczkiem i cebula (Lidl)|697|4.4|75|1.1|20
 5900334012791|Tymbark sok 100% pomarancza|45|0.6|0|10
 5906507001753|Energia|46|0|0|11
 5900130035437|Cono kit kat (Nestlé)|312|3.7|14|42
@@ -17918,7 +17915,7 @@
 5906207370074|Camembert orzech (Lactalis)|357|17|32|0.5
 5900020019721|Barrette fitness ai cereali|318|6.1|4.4|52.4
 8001120753977|Scorzette di Arancia di Sicilia Fior Fiore (Coop)|396|1.8|9.6|71|10|pomarańcza pomarańczowy
-5901576051418|Filetti di salmone al naturale (CONNOISSEUR seafood collection)|163|16|11|0|100|łosoś naturalny
+5901576051418|Filetti di salmone al naturale (Connoisseur)|163|16|11|0|100|łosoś naturalny
 7622210653147|Moments (Milka)|549|5.4|33|57|8.4
 5901126010704|Kremowy z szynką (Lactima)|301|7.4|27|7.1
 8000215204592|Napój sojowy bio (Alinor)|36|3.5|1.7|1.3|250
@@ -18001,7 +17998,7 @@
 5901067471015|Kubus play|37|0|0|8.8
 5902353020573|Beczka śledzi Filety (Seko)|195|8.4|15|6.9
 5906395043019|Ogórki Kiszone (Charsznickie)|11|0.5|0.1|1.4
-5900649086142|Mokate (Protein 2 In 1 Coffee Sachets)|449|16|18|54|10
+5900649086142|Protein 2 in 1 Coffee (Mokate)|449|16|18|54|10
 5908230534195|Beef Kabanos (Tarczynski)|558|28|48|3.3
 5900585002084|Chleb proteinowy (Mestemacher)|116|11|4.1|6.8|50
 5904328000030|Kapusta Kiszona Sałatkowa (Dyspol)|24|1|0.1|4.1
@@ -18156,7 +18153,7 @@
 5900334006196|Sok 100% (Tymbark)|45|0|0|11
 5900353615966|Cherrissimo (Mieszko)|449.1|4.3|21.9|58.7
 5906395587339|Fast power|21|0|0|4.9
-5900966003532|Karmelki twarde mleczne (Cukiernicza Spółdzielnia Inwalidów Jedność)|411|0.7|4.9|92|5
+5900966003532|Karmelki twarde mleczne (Jedność)|411|0.7|4.9|92|5
 5900966009138|Karmelki twarde kawowe o smaku espresso (Candy Land)|442|1|6.3|90|5
 5900983000200|Budino alla vaniglia (Delecta)|99|3.1|1.8|18|143|wanilia waniliowy
 5900084229609|Musztarda Dijon (Kamis)|184|8.1|12|8.2
@@ -19489,7 +19486,7 @@
 5900353618486|Cherrissimo Classic (Mieszko Pralines)|427|3|21|56
 5900617001146|Kasza jaglana (Sante)|349.2|11|3|68
 4335619199316|Chocolate Pralines (Duc De Coeur)|569|5.3|38.3|48.9|13.5|czekolada czekoladowy
-4335619033597|Śliwka Węgierka W Czekoladzie (Regionalne Polskie Smaki Lidl)|388|2.6|11.6|66.3|250
+4335619033597|Śliwka Węgierka W Czekoladzie (Lidl)|388|2.6|11.6|66.3|250
 8002333017474|Grissini Torinesi (Unigriss)|415|13|7.4|72|250
 8002333012103|Premium Wholegrain Grissini (Unigriss)|439|13|13|64
 5601009983063|Ciecierzyca (Nasza Spiżarnia)|115|6.2|2.2|14|80
@@ -19550,9 +19547,9 @@
 5903154548341|Italian mix (Vici)|33|2.1|0.3|4|200
 5900910000761|Cappucino (La festa)|438|2.8|11.4|80
 5902431279558|Mimolette (DeliQ)|320|25|24|0
-5902431568683|Bogutti (La Giatosa Macchiato Crunchy Cookies)|470.6|5.9|26.5|58.8|17
+5902431568683|La Giatosa Macchiato Crunchy Cookies (Bogutti)|470.6|5.9|26.5|58.8|17
 5900658717501|Contrella Gingerbread (Lambertz)|366|4.5|6|72|200
-5903719201520|Gold Whey (Kevin Levrone Signature Series)|393|75|4.1|14
+5903719201520|Gold Whey (Kevin Levrone)|393|75|4.1|14
 5902837739328|NutLove (Allnutrition)|507|33|33|27
 5901177153597|Vobro Cherry Roses Wi?nie W Likierze 90G|444|3.9|21|59
 5900512320601|Mleko UHT 0,5% (Mleczna Dolina)|35|3|0.5|4.7
@@ -19675,7 +19672,7 @@
 5906974035473|Shot antiox (Andros)|58|0.5|0.5|13|55
 5901044021356|Sos Do Tortilli I Kanapel (Rolewski)|291|1.6|22|21
 5907751601041|Sezamki (Majami)|499|11|29|46
-5901888014842|Veggie (Zaklady przemysľu Cukiemiczego OTMUCHÓW)|332|1.8|3.6|70|40
+5901888014842|Veggie (Otmuchów)|332|1.8|3.6|70|40
 5900552070917|4move watermelon|17|0|0|3.9|750
 5905741542152|EatyX mango (Oshee)|101|7|2.8|11|300
 5902802807687|Płatki drożdżowe|335|45|5|27.5
@@ -20026,7 +20023,7 @@
 8594162114122|Croissant with cocoa filling (Agiberia)|451|8.8|26|48|100|rogalik croissant czekolada czekoladowy nadzienie nadziewany
 5060727121742|Creatine (#hiro.lab)|0|0|0|0
 5902114084868|Protein 100 (Trec)|396|71|3.3|19
-5907741514207|Wykwintne ciastka maślane (Iga Sarzyńska Wzrusza Toruń)|503|7.9|27|54
+5907741514207|Wykwintne ciastka maślane (Iga Sarzyńska)|503|7.9|27|54
 5901947669129|Galaretka Brzowskiniowa (KFD)|9|2.3|0|0|200
 5906425146758|Sos z czosnkiem i oliwą (Develey)|341|0.8|34|8.2
 5902175840113|Morale Doskonate (Dolce Dorre)|390|3.8|13|62
@@ -20672,7 +20669,7 @@
 5900587044037|Orzeszki Ziemne Prażone (Bakallino)|594|27|49|5.5
 5903732000834|Śmietana (Osm Nowy Sącz)|186|2.4|18|3.2
 5902162004498|Pizza Eccellente (Żabka)|229|9.5|10|24
-2871938001241|Łosoś COHO wędzony na gorąco z pieprzem (Connoisseur Seafood Collection)|248|21|18|0.5
+2871938001241|Łosoś COHO wędzony na gorąco z pieprzem (Connoisseur)|248|21|18|0.5
 5904539000270|Kasza Manna (Kros)|358|8.7|1.3|76.7
 5900820020910|Serek śmietankowy smak indyjski z konopiami i czarnuszką (Mlepol)|241|7.5|21|5.5
 5200369610246|Beczkowa Feta (Paparhanasiou)|327|19.1|27.8|0
@@ -20793,7 +20790,7 @@
 4050373702854|Łosoś atlantycki (Lidl)|174|20|10|0
 5905669265256|Skippy krem o smaku orzechowym|594|21.9|50|21.9|32
 5900605183106|Kleik (Human Protect)|353.3|7.1|0.7|77.8|30
-4335619406971|Podgrzybki Marynowane (Regionalne Polskie Szlaki)|42|2|0.6|5.5
+4335619406971|Podgrzybki Marynowane (Lidl)|42|2|0.6|5.5
 2811687003028|Szynka wieprzowa (Dulano)|137|19.7|6|1
 5905617008669|Orzechy pekan prażone, solone (Helio)|718|11|70|5.2
 5000112678772|Fanta 0.85|17|0|0|4.1
@@ -20964,7 +20961,7 @@
 9002490303044|Napój energetyczny (Red Bull)|46|0|0|11|250
 3800020403273|KitKat (Nestlé)|533.3|5.8|30|57.6|33
 5906730601331|Łosoś wędzony plastrowany (Suempol)|170|20|10|0.5
-5904215139935|Twaróg śmietankowy (Awska spółdzielnia mleczarska)|202|11|16|2.4|250
+5904215139935|Twaróg śmietankowy|202|11|16|2.4|250
 5901888031788|Żelki z sokiem limonkowym (Candi)|320|6|0|73.3|30
 5904378186944|Turkey Strips|227|8.1|13|18
 5908308912351|Grilliwany kurczak (Szam amm)|83|8|2.9|5.8
@@ -20983,7 +20980,7 @@
 5903292000381|Buraki obiadowe (Edmal)|41|1.8|0.1|7.1
 5902767144872|Kanapka z kurczakiem (Rumińscy)|264|14.7|7.2|35|210
 4056489783732|Kabanosy wieprzowe z czosnkiem (Lidl)|493|23|41|7.3
-5901008002780|מלפפונים כבושים (מלפפונים כבושים במלח- גדולים)|11|1|0|1.4|45
+5901008002780|Ogórki kiszone duże|11|1|0|1.4|45
 5903933913292|Owsianka (OstroVit)|372|12|6.8|62|50
 5902578001609|Puffed Quinoa (Rossman)|369|9.1|4.1|71
 5900864789101|Bułeczki tostowe wieloziarniste (Dan Cake)|223.2|8.4|3.2|37.5|56
@@ -21204,7 +21201,7 @@
 5906040064765|Jogurt pitny typu islandzkiego Mango (Zott)|86|6.6|1.5|10.4|250
 2818118001370|Porcja łososia ze skórą, pieczona MIX (Lidl)|237|22.4|15.4|2.1
 8715331032164|Beyond Burger (Beyond Meat)|196|16|12|5.6|113
-5905669181020|Dumplings (Kuchnia ze smakiem Jacek Gmurczyk)|196|7|6.4|27|38
+5905669181020|Dumplings (Kuchnia ze smakiem)|196|7|6.4|27|38
 5904358553896|Wheat-Corn Tortilla Wrap (Casa Del Sur)|290|7.8|6|50|60
 5900056019498|Dark Chocolate Covered Gingerbread with Orange Flavoured Filling (Kopernik)|379|5.3|11|62|100|gorzka ciemna czekolada czekoladowy piernik pomarańcza pomarańczowy nadzienie nadziewany
 5900977012103|Ryż biały długi Emata (Cenos)|341|7.4|0.5|77
@@ -21946,7 +21943,7 @@
 5906190370846|Filet pieczony z kurczaka (Biedronka)|105|22|1.4|1.2
 5908308912993|Fete Pasta (Yamee Froo)|147|5.3|4.9|19|400
 3493140919535|Mango strips, dried (Alesto)|293.3|3|0.3|64.7|30
-5905784355887|Pastylki pudrowe o smakach owocowych (Cukiernicza Spółdzielnia Inwalidów Jedność)|388|0|0|97
+5905784355887|Pastylki pudrowe o smakach owocowych (Jedność)|388|0|0|97
 2258290001483|Hollandse geitenkaas ChOG (Carrefour)|371|21|31|0
 2260110001382|Półtwardy ser podpuszczkowy, dojrzewający z pomidorami, czosnkiem i oregano (Carrefour)|388|23|33|0
 2258370002584|Półtwardy ser podpuszczkowy, dojrzewający (Carrefour)|368|26|29|0
@@ -21996,7 +21993,7 @@
 5900340018275|Toastový chlieb maslový (Fresh)|259|8.6|3|50
 4630061955740|Оладьи печёночные (Creative Kitchen)|146.2|8.5|8.2|9.7|150
 5901067412995|Owoce Ogrodu Jabłko Banan Czerwona Porzeczka (Kubuś)|63|0.6|0.5|13
-4335619260283|Pstrąg z Pomorza w sosie musztardowym (Regionalne Polskie Szlaki)|162|14|9.8|4.1|170
+4335619260283|Pstrąg z Pomorza w sosie musztardowym (Lidl)|162|14|9.8|4.1|170
 5900344041743|Tuńczyk na parze w dressingu z dodatkiem czarnych oliwek (Lisner)|211|16|16|0.7
 5904941751869|BCAA 2500mg Mixed Berry (Go amino)|4|0.8|0|0|330
 5900562150319|Kabanos sausage (Sokolow)|350|19|30|1|50
@@ -22240,7 +22237,7 @@
 5904335725995|Napój mleczno-kawowy o smaku pumpkin spice (GBS)|49|2|1.9|5.8|250
 4607162079149|Творог с вишней и черешней «Ты + Protein» (Ростагрокомплекс)|91.3|8.8|1.7|10.2|130
 5901947663622|WPC 80 Regular Whey Protein Concentrate (KFD)|390|76.7|4.3|4.3|30
-5902241236215|Maka Pszenna (Przedsiębiorstwo Zbożowo-Młynarskie PZZ)|347|11|1.6|71
+5902241236215|Mąka pszenna (PZZ)|347|11|1.6|71
 5906259718404|Marinerad Laxportion Provencal (Mowi)|191|16|14|0.6
 5907464584693|Mąka 500 (Aro)|344|11|1.5|70
 5905186422187|Bezmięsne Filety (BezMięsny)|190|18|9.7|6.6|170
@@ -22338,7 +22335,7 @@
 5907471415171|Artur choco smile (Dr Gerard)|474|6.6|24|58
 5901028919051|Mieszanka w stylu azjatyckim (K-Classic)|75|2.5|3.4|6.9
 5906063861693|Carb Loader Watermelon (Yava Labs)|389|0|0|97.3|25
-2249730000845|Ikra z mintaja (Przetwórstwo i Wędzenie Ryb Małgorzata Dzierżyńska)|337|59|6.7|9.8
+2249730000845|Ikra z mintaja (Dzierżyńska)|337|59|6.7|9.8
 5907707052996|Mix Dekoracija Unicorn (Dr. Oetker)|405|0.4|2.1|96
 5905617001066|Żurawina suszona, dro (Bikello)|329|0.5|0.5|85
 5902627459320|Drozdówka Malinowo Owocowa (Good Mood)|278|5.8|4.7|52
@@ -22620,7 +22617,7 @@
 5902528000515|Bezalkoholowe (Kormoran)|33|0.3|0.1|7.4|500
 05907468|Chleb tostowy pszenny z mąką pełnoziarnistą graham (Po prostu)|252.2|9.6|2.2|43.5|23
 5903453005392|Mini anja jungle Bio herbatniki kakaowe (BioAnia)|437|4.9|14|69
-5904653775979|Kapusta Kiszona Młoda z Żółwiej Błoci (Gospodarstwo Rolne Romuald Cios)|21|1.7|0.1|3.3
+5904653775979|Kapusta kiszona młoda (Żółwia Błoć)|21|1.7|0.1|3.3
 5906732622020|Ogórki Kiszone (Krokus)|11|0|0|2.7
 5905386401869|Sushi Tomoni (Sushi 4you)|167|5|5.4|24
 5901888026586|Bebeto Sport Mix|328|6.6|0.1|74
@@ -22673,7 +22670,7 @@
 5900512905303|Twaróg Polski półtłusty (Sm mlekovita)|120|17|4|4
 5901450005629|Chleb z żurawiną (Społem)|287|4.6|1.4|61
 2855108011759|Kiełbasa wieprzowa (Lidl)|296|12|27|0.9
-5901557955728|Krówka Lasowiacka prezentowa (Mleko Łazorko Lucjan Łazorko)|401|3.9|9.7|74
+5901557955728|Krówka Lasowiacka prezentowa (Łazorko)|401|3.9|9.7|74
 5905711538598|Peanuts Nutterz Toffy|469|7.2|25.8|51.9|40
 5900512904320|Protein milk shake (cinnamon roll) (Mlekovita)|57.4|7.5|1|4.5|265|białko proteinowy mleko mleczny koktajl shake cynamon
 5903661235307|Darłowskie Bezalkoholowy Napój Piwny|42|0|0|10.4|500
@@ -22719,7 +22716,7 @@
 5902596496180|Syrop z wiśni (Bioone)|179|0.6|0.3|43|330
 4335619351875|Chicker Gold (Chef Select)|285|11|14|27|172
 5903260266825|Polędwica Pieczona (Balcerzak)|110|19.5|3|1.3
-4335619260276|Pstrąg z pomorza (Regionalne Polskie Szlaki)|160|14|8.9|5.4|170
+4335619260276|Pstrąg z pomorza (Lidl)|160|14|8.9|5.4|170
 5906827002409|Jęczmienna kasza nazurska (Melvit)|338|7|2.2|69
 5904804127312|Babka o smaku pomarańczowym (Amicare)|404|14|21|39
 5907029012944|Precelki|441|12|8|79
@@ -22885,7 +22882,7 @@
 5906259715984|Łosoś atlantycki ze skórą z dodatkiem kopru wędzona na gorąco (Mowi)|212|20.2|14.6|0
 2927253008202|Królewski Gourmet Cheese, Grated (Sierpc)|352|26|27|1.2|100|ser
 5900130046280|Lody Zielona Budka Owocowe Mango (Froneri)|158|1.6|4.7|27
-5904356912077|Pierogi Ruskie (Zakład Gastronomiczny Kasia Katarzyna Kacprzycka)|149|6.1|2.4|24.6
+5904356912077|Pierogi ruskie (Kasia)|149|6.1|2.4|24.6
 5902768996135|Czekolada biała z truskawkami i wanilią (Mirosław Pelczar)|549|6.2|32.8|56.9|80
 5908456872309|Wysokobiałkowe ciastko z nadzieniem o smaku karmelowym z czekoladą oraz orzeszkami arachid|407|24|23|16
 5900056018583|Katarzynki gorzka czekolada|399|6.6|11|64
@@ -22908,7 +22905,7 @@
 5903895629651|Filety z makreli w sosie pomidorowym (Lewiatan)|245|9.2|21|4.8|170
 2172399006456|Le gruyère aop surchoix (Migros)|405|27|33|0
 5902487147535|Yellow Curry (Kitchen Joy)|146|5.6|5.6|18|400
-5903719268103|Gold Whey (Kevin Levrone Signature Series)|406|77.8|4.1|14.2
+5903719268103|Gold Whey (Kevin Levrone)|406|77.8|4.1|14.2
 5901044038521|Sos amerykański keto (Roleski)|431|1.6|44|7.8
 8859758300601|Aisu Mochi Ice Cream (Mochi Aisu)|220|0|7.3|39|120|lody śmietana krem
 5907683687236|Mąka Luksusowa Pszenna Typ 550 (Biedronka)|346|11|1.1|71
@@ -23348,7 +23345,7 @@
 5907654410030|Zuckerwatte|405|0|0|100
 2818170003763|Filet Wędzony Z Piersi Kurczaka (Pikok)|105|20|1.8|2
 5907468148754|Szynka z fileta z kurczaka (Well done)|90|18|1.3|1.2
-2815362003501|Szynka Wieprzowa, Wędzona, Parzona (Pikok Od Krajana)|124|21.2|3.6|1.4
+2815362003501|Szynka Wieprzowa, Wędzona, Parzona (Pikok)|124|21.2|3.6|1.4
 5900120066328|Edamer (Pilos)|334|25|26|0.1
 5902578713496|Płatki Drozdżowe (Agnex)|335|49|5|33.5
 5905454281799|IPA Free Beer (Nowy Browar Gdański)|21|0.2|0|4.9|100|piwo
@@ -23941,7 +23938,7 @@
 5902533426546|Lód O Smaku Śmietankowym (Good Mood)|104|1.7|5.2|12
 5901713026088|Mus jabłkowo-mango|54|1.5|0.5|11
 5901067410847|Duży Mus Banan Jabłko (Kubuś)|82|0.8|0.5|18|200
-5904170044800|LChicken Nuggets (Tariq Halal Spicy Chicken Nuggets)|224|19|13|7.7
+5904170044800|Spicy Chicken Nuggets (Tariq Halal)|224|19|13|7.7
 5903111899660|Sezam Biały (Coco Farm)|631|20|61|12|10
 5902837740409|F**king delicious granola fruity (All nutrition)|448|14|16|58
 5902162345317|Warzywa Na Patelnię Po Hiszpańsku (Proste Historie)|47|1.8|0.7|7.3|450
@@ -24323,7 +24320,7 @@
 5906013004439|Ogórki Konserwowe Z Chili (Bono Lan)|26|0.2|0.5|5.4
 4335619008120|Borówka Cała Premium (Maribel)|119|0|0|29
 5900500049514|Sok 100 % Jablko (Hortex)|43|0|0|10.6
-2815361005261|Synecka (Pikok Od Krajana)|124|21.2|3.6|1.4
+2815361005261|Synecka (Pikok)|124|21.2|3.6|1.4
 5901529103768|Filet Z Piersi Kaczki Z Sosem Żurawinowym (Sztuka Mięsa)|189|17|13|1|400
 5900531001208|Serek Wiejski z Porzeczkami (Piątnica)|110|8.6|4|10|150
 5903195011125|Karstai rūkytas kiaulienos kumpis|115|18|3.9|1.6
@@ -24602,7 +24599,7 @@
 5904653182807|Sushi Etap Krewetka Z Mango (Sushi Tokyo)|130.3|5.8|0.5|25|200
 5902353034266|Ryba W Sosie Po Włosku (Fish& Chili)|73|5.3|3.7|5.1|300
 5901957052362|Szerek Naturalny (OSM Garwolin)|102|8|6|4
-2836890003351|Kiełbasa Krucha (Pikok Od Krajana)|251|16|20|1.3
+2836890003351|Kiełbasa Krucha (Pikok)|251|16|20|1.3
 3517736514017|Chorizo Cular (Oliver&Co)|393|22|33|1.9|50
 5904215174912|Salami Pepperoni (Auchan)|433|15|41|1
 5904353193141|Potato Chips Chocalate (Dream Choco)|529|6|31|56
@@ -25015,7 +25012,7 @@
 2830663004828|Shynka Wieprzowa (Wedliniania)|132|19|6.1|0.5|46
 5900857011448|Gouda Z Kozieradką (Sery Z Radzynia Podlaskiego)|344|26|26|1.6
 5900477020486|Super Smoothie Odporność (Hortex)|52|0.8|0.5|9.8
-5905868425840|Drink (Oshee Vitamin Water Blackcurrant-berry)|20|0|0|5|550|napój
+5905868425840|Vitamin Water Blackcurrant (Oshee)|20|0|0|5|550|napój
 5901289464499|Gołąbki Z Kaszą Gryczaną I Pieczarkami (Kuchnia Polki)|98|2.6|5|8.6|380
 5904215153092|Łazanki Z Kapustą I Grzybami (Auchan)|128|2.7|5.2|16
 2259680003506|Ptysie koktajlowe (Carrefour)|175|3.1|7.4|24
@@ -25091,7 +25088,7 @@
 5902054025631|Bagietka Pszenna (Inter Europol)|247|8.4|1.9|48|140
 09268027|Tricolour chips salted (Deluxe Lidl)|484|7.5|24|56.6|50|chipsy solony sól
 5904310522595|Melon Yellow (Kraina Owoców)|38|0.9|0.3|8.4|250
-2836900003937|Szybka Krucha (Pikok Od Krajana Lidl)|145|21|6.5|0.5
+2836900003937|Szybka Krucha (Pikok)|145|21|6.5|0.5
 5900125007432|Corn Cakes (Chilli & Lime Flavour) (Good Food)|419|7.3|8.8|76|8.6|kukurydza ciasto ostry pikantny limonka
 2890236001043|Pstrąg Tęczowy wędzony na gorąco z Koprem (Nautica)|210|21|14|0
 5905198000939|Platki gryczane (Bio Babalscy)|346|10.5|2.9|68.4
@@ -25342,7 +25339,7 @@
 5906881112014|Pita (Nwm)|261.4|7.9|0.9|54.4|70
 5903263804109|Salami Z Pistacjami (Bell)|423|21|36|3.3|70
 2764622003112|Galaretka Z Nóg Wieprzowych (Boltimpek)|123|12|7.7|1.7
-5906519004339|Serek homogenizowany straciatella (Intermarché z mlecznej drogi)|156|6.2|7|17|150
+5906519004339|Serek homogenizowany straciatella (Intermarché)|156|6.2|7|17|150
 5601069113516|Madalenas (Biedronka)|427|4.8|19|59
 2948886002344|Makrela Filet Pieczony (Marinero)|249|16.1|20|0.6
 5906747117719|Mix Salami Starokijowskie (Ukrainoczka)|355|14|33|1.5|300
@@ -26380,7 +26377,7 @@
 5901549238181|Pork Mince (Kaufland)|185|19|12|0.5|100|wieprzowina
 5902335331789|Sałatka Z Tuńczykiem W Stylu Meksykańskim (EvraFish)|173|14|9.1|6.8|160
 4063367377037|Irish Angus Burger (Westfalenland Fleischwaren)|239|18|19|0|130
-5905669181136|Kluski Śląskie (Kuchnia Ze Smakiem Jacek Gmurczyk)|141|1.6|0.5|32|400
+5905669181136|Kluski śląskie (Kuchnia ze smakiem)|141|1.6|0.5|32|400
 5905669503730|Sok jabłko gruszka (Sadvit)|48|0|0|12
 5907368806907|Whey Protein With Marine Collagen (Activlab)|351|72|6.8|0.5|30|białko serwatkowe odżywka proteinowy
 5907368806846|Whey Protein (Activlab)|351|72|6.8|0.5|30
@@ -26447,8 +26444,8 @@
 5900876000034|Domowe Nóżki Wieprzowe W Galarecie (Scan-Pem)|108|12.1|6.4|0.6
 5900352016115|Familijne (Jutrzenka)|528|6.5|29|59|15.5
 5901793416137|Lody O Smaku: Ciasta Bananowego Z Marakują (Willisch)|208|3.9|8.3|29|380
-2894330004610|Szynka wędzona jabłonią (Pikok od Krajana Polskie smaki)|235|24|15|0.9
-2822398005201|Boczek pieczony (Pikok od Krajana Polskie Smaki)|350|19|30|0.9
+2894330004610|Szynka wędzona jabłonią (Pikok)|235|24|15|0.9
+2822398005201|Boczek pieczony (Pikok)|350|19|30|0.9
 5901028919198|Truskawka Mrożona (Mroźna Kraina)|31|0.6|0.2|5.9|150
 6095501965914|Ryż basmati, suchy / Basmati rice, dry (Zauk)|334|6.5|1.1|75.5
 5904988310548|Dzik Energy Sour Apple 0 Sugar No Caffein (Wk Dzik)|3|0|0|0|500|energetyk napój energetyczny kwaśny jabłko jabłkowy cukier
@@ -26546,7 +26543,7 @@
 5905386401173|Sushi Supreme Box 970|169|5.2|5.5|24|970
 4901306005675|Ever Egg (2foods)|60|0.8|4|6|130
 5903661293109|Maliny Mrożone (Greenset)|35|1.1|0.4|5.3
-4335619140400|Ogórki Po Kaszubsku (Regionalne Polskie Szlaki)|35|0.8|0.6|6|850
+4335619140400|Ogórki Po Kaszubsku (Lidl)|35|0.8|0.6|6|850
 0799729006072|Maraneo (Loison)|514.3|8.6|22.9|65.7|35
 5902768064315|Brazil Nuts In Raw Chocolate|637|11|56|16|70|orzechy czekolada czekoladowy
 5900477019718|Super Śniadanie (z Mango) (Hortex)|92|1.4|2.6|15|300
@@ -27791,7 +27788,7 @@
 5902114042226|Boogie whey (Boh)|377|77|3.3|9.9|30
 5901486005884|Chleb Żytni (SPC)|206|5|1.1|42|25
 5900477018223|Warzywa Po Wiejsku (Hortex)|58|2.1|1.3|8.2|450
-5902837747088|Fitking Delicious (Pasta Sauce with pieces of Pineapple)|4.3|0|0|0
+5902837747088|Pasta Sauce with pieces of Pineapple (Fitking Delicious)|4.3|0|0|0
 5902461014945|Nuggets|205|12|9.7|18|1
 5902837745091|Salsa Mexicana (Fitking Delicious)|4.2|0|0|0
 5904215176312|Twaróg Bez Laktozy (Auchan)|115|16|4|3.8|250
@@ -27838,7 +27835,7 @@
 5904310510189|Ciastka Kruche (Żabka)|481|10.2|30|42
 5905630052830|Kolesław (Julianex)|122|1.6|9.2|10.7
 5903686535376|Chicken Wings Marinated (Grill & Fun)|198|24|8.9|4.6|100|kurczak
-5902082450986|Chicken wings hot (Ô!!! my casse-dalle)|134|14|1|14|100|kurczak ostry pikantny
+5902082450986|Chicken wings hot|134|14|1|14|100|kurczak ostry pikantny
 5902487123645|Émincé de poulet tikka (The Fame)|107|19|2.5|1.8|100|kurczak
 8445290699558|Galaretka gruszkowa (Winiary)|60|2.2|0|12.5|140
 5907771443119|Kiełki Koniczyny (Vital Fresh)|24|4.3|0.3|0.7
@@ -28524,7 +28521,7 @@
 5907468123461|Chleb tostowy pełnoziarnisty (Home Food)|239|8.2|2.5|43
 5907180326041|Zupa fasolowa z pomidorami i szpinakiem (Biedronka)|36|2.2|0.5|3.8
 5907632943918|Sałatka z kaszą gryczaną (Le'Frog)|144|4.1|8.1|15|290
-5901191000969|Krakowski Śnieżek (Zakład Cukierniczo - Spożywczy B&G Jan Biernacki)|191|3.4|8.5|25.2|180
+5901191000969|Krakowski Śnieżek (B&G)|191|3.4|8.5|25.2|180
 5902487133866|Emince poulet khadispal (HSC)|81|16|1|2|100|kurczak
 5903760704216|Lewiatan Smoothie Energia - sok jabłko, banan, winogrono, cytryna (Sokpol)|63|0.3|0.5|15
 5905784350394|Spaghetti makaron pełnoziarnisty (Carrefour)|346|14|2.9|61|50
@@ -29104,7 +29101,7 @@
 5902884464716|Premium müsli (One Day More)|390|10.1|9.5|60|100|musli płatki owsianka
 5900617029072|Pasztet z fasolą i pestkami dyni (Sante)|246|6.7|17|14
 5900197023941|Andruty|366|10|3.3|73|11
-5901191002086|Organza (Zakład cukierniczo spożywczy B&G)|105|0.6|1.7|21.8|160
+5901191002086|Organza (B&G)|105|0.6|1.7|21.8|160
 5900907009340|Kaszotto (Go Vege)|84|2.7|2.5|11
 5907377116622|Lody o smaku waniliowo-truskawkowo-czekoladowym (Diuna)|158|2.7|5.8|24|92
 5902533421015|Lody o smaku czekoladowym i śmietankowym (Diuna)|205|3.2|11|23|59
@@ -29353,7 +29350,7 @@
 5902377000377|Ser topiony (Polskie mleko)|203|11|15|6.1
 5906827016000|Pełnoziarniste płatki orkiszowe (Plony natury)|361.7|13|3.3|64|50
 5900749631891|BA! Baton proteinowy Banan/Arachid/Czekolada (Bakalland)|437.1|24.9|15.1|48.6|35
-5905279673076|Chleb razowy krojony (Piekarnia Concord MDJ Lidl)|281.8|6.4|1.5|57.9|33
+5905279673076|Chleb razowy krojony (Lidl)|281.8|6.4|1.5|57.9|33
 2873095004516|Kiełbasa z boczkiem (Grill & Fun Lidl)|263.7|16|21|2.2|113
 20859237|Frankfurterki z szynki (Pikok Pure Lidl)|261.9|16.9|21|1.4|42
 20900427|Kiełbasa śląska z szynki (Pikok Pure Lidl)|245|17|19|1.4|80
@@ -30432,7 +30429,7 @@
 5202178011658|Halloumi (Olympus)|317|20|25|3
 5900102024018|Malaga|466|3.2|22|60
 5902734320506|Cooking spray|0|0|0|0
-4335619007505|Śląska Krajanka 6 jajeczna (Regionalne Polskie Szlaki Lidl)|375|13.9|3.4|71|50
+4335619007505|Śląska Krajanka 6 jajeczna (Lidl)|375|13.9|3.4|71|50
 5900531105043|Twaróg Chudy (Piątnica)|82|17|0|3.5
 5902082412946|Crispy wings classic|145|14|6.7|9.8
 7840078001027|Yerba Mate Soluble (Selecta)|0|0|0|0
@@ -30732,7 +30729,7 @@
 5901518001013|Pomarańczowy|49|0|0|12.2
 5902978042295|Wafelek w Czekoladzie Mlecznej (Rijo!)|526|6.6|28|61|38
 2818118001516|Łosoś Pieczony Z Papryczką Chili (Nautica)|223|21.1|15|0.9
-2933820004768|Ciasto Karpatka (Biedronka Leks Cukiernia Poleca)|210|2.6|11|25
+2933820004768|Ciasto karpatka (Biedronka)|210|2.6|11|25
 5907126001216|Przysmak Świętokrzyski (Bis)|339|10|1.2|70
 5900512982281|Salatos (Mlekovita)|300|21|23|1.1
 5900649069510|Millet Porridge|351|13|3.2|65
@@ -31353,7 +31350,7 @@
 5906259714826|Poke Bowl Marinovaný Losos (Mowi)|136|4.6|3.1|22
 5902448295909|Badass whey (Bad Ass)|380|75|4.1|14|30
 5900587047991|Kimchi cashews (BakaDOr)|608|20|49|21|30
-5903719258241|Levro Legandary Mass (Kevin Levrone Signature Series)|370|20|2|68
+5903719258241|Levro Legandary Mass (Kevin Levrone)|370|20|2|68
 5901947667873|Whey Protein (KFD)|373|80|4.7|3.7|30
 5908259342498|Lehmakomm (Krowki)|409|4.6|9.6|76
 5900857012612|Safir Special (Cheesemakers Treasure)|368|28|28|1.1
@@ -31457,7 +31454,7 @@
 5902241239797|Corn Flakes (Fine Life)|388.9|8.5|1.9|82|30
 5902021563142|Krówka Torunska Piernikowa (Pierniczki)|376|5|5.6|76.7
 5901882014787|Lunch box kimchi steam cooked rice noodles (Vifon)|63|0.8|1|13|85
-5903719218863|KL Gold ISO (Kevin Levrone Signature Series)|363|80|2|6.7|30
+5903719218863|KL Gold ISO (Kevin Levrone)|363|80|2|6.7|30
 5904358552745|Pasta Zupa Pho (House Of Asia)|116|1.8|0.7|24
 5900500047015|Pomeranč 100% (Vitalka)|46|0.6|0|11
 5902448299198|100% Whey Isolate (Premium Nutrition)|375|90|1|1.5|30
@@ -31591,7 +31588,7 @@
 5907467727844|Dzem Z Czarnych Porzeczek (Messis)|143|0.5|0.1|35
 5907368895154|Protein (Activlab)|409|69.7|4.5|22.1|33
 5901947661741|Galaretka Trafycyjna FIT (O Smaku Wiśniowym) (KFD)|9|1.8|0|0|200
-5903719240666|Protein (Gold Whey By Kevin Levrone)|400|76.7|4|14|30
+5903719240666|Gold Whey Protein (Kevin Levrone)|400|76.7|4|14|30
 5902605414129|Black Quinoa (Bio Planet)|353|14|6.1|57
 5902385242875|Whey Isolate (Fit Max)|367|85|1.7|3
 5900120072961|Quark 7,5% (Pilos)|144|15|7.5|4
@@ -33187,7 +33184,7 @@
 4046869000719|Syrop z agawy (Kaufland Bio)|300|0|0|75
 5902768514544|Kombucha bio, brzoskwinia + trawa cytrynowa (Dobra karma)|16|0|0.5|3.9|330
 4335619190092|Makaron ryżowy z kurczakiem w sosie w stylu azjatyckim z nasionami sezamu (Chef Select)|136.2|7.5|4.2|16.6|400
-5906881112342|Pita chlebek (Quakity Goods Polska Do. z o.o)|261|7.8|0.9|54.5
+5906881112342|Pita chlebek (Quality Goods)|261|7.8|0.9|54.5
 28066804|Pasta kanapkowa z mozzarellą i pomidorami (Wonnemeyer Feinkost)|312|12|26|6.8|50
 5900120072244|Twaróg klinek półtłusty (Delikate)|44.4|6.4|1.4|1.5|250
 4056489446064|Chrupiące ciastka jaglane (Sondey)|543|12.7|34.1|42.9
@@ -33390,7 +33387,7 @@
 0065633185937|Chewy Granola Bar (Nature Valley)|384.6|7.7|11.5|73.1|26|musli płatki owsianka baton
 0810014671345|Whey Protein Concentrate Chocolate PB (Nutricost)|368.4|65.8|7.9|10.5|38|białko serwatkowe odżywka proteinowy czekolada czekoladowy
 9341816005737|WPC Banoffee Pie (Bulk Nutrients peanut)|404.7|76.8|6.8|8.4|30
-00359573|Orzo (dry) (Sainsbury's taste THE DIFFERENCE)|178|6.8|0.9|34.6|200
+00359573|Orzo (dry) (Sainsbury's)|178|6.8|0.9|34.6|200
 4070765031799|Pierniczki w kształcie serc z nadzieniem malinowym (DmBio)|383|4.2|14|58
 4013182024241|Mango Curry (Nabio)|183|6.5|11|13
 0850000223080|Mocha Chip (Oats Overnight)|371.8|25.6|7.7|53.8|78
@@ -33409,7 +33406,7 @@
 9310146972149|Smart Pasta - Protein Spirals (Vetta Smart)|344.2|24.9|2.2|60.5
 4311596029167|Whey Protein Iced Coffee (Max balance)|363|77|2.7|6.6|30|białko serwatkowe odżywka proteinowy mrożona kawa
 5900073020231|Prażynki Reksio (Przysnacki)|524|3|30|59|30
-00506571|Prawn Sandwich (Sainsbury's Taste the Difference)|214|9.2|10.4|20.1|255
+00506571|Prawn Sandwich (Sainsbury's)|214|9.2|10.4|20.1|255
 0037600431804|Gochujan Spam|327.3|14.5|29.1|3.6|55
 0056210261090|Potato Patty (Cavendish Farms)|200|1.7|10|23.3|60
 4066447442441|Kasza manna orkiszowa (DmBio)|350|12|2|69
@@ -37793,7 +37790,7 @@
 6925434700576|Prawn Samosa (Pearl Of Seas)|151|9.8|2.1|22.6|15
 2749098004672|Cielaszki (Jbb)|243|12|20|3.1
 2729530004750|Kielbasa Mysliwska (Lukullus)|344|20|29|0.5|80
-5060156731062|Drozdzowka Z Makiem (Brioche With Poppyseed Filling)|331|9.1|8.3|54
+5060156731062|Drożdżówka z makiem|331|9.1|8.3|54
 5033126960311|Brownie (Mobberley Cakes)|447.8|5.6|17.8|65.6|90
 4062139019168|Zero Sugar Peach (Rockstar)|1.4|0|0|0|500
 5065016729234|Hydro Strawberry Kewi (Beast Pharm)|0|0|0|0|6|truskawka truskawkowy
@@ -38331,7 +38328,7 @@
 02177900|Marilky čokoládové|547|5.4|33.9|55.2|47
 0850020195091|Lady Boba Classic Bubble Tea (Madam Hong)|40|0.6|0.7|7.9|100|herbata
 8712566186136|Fix potato pancakes (Knorr)|373|7|0.9|81
-8594008277417|Na Grill (Sýr s bílou plísní na povrchu v paprikovém koření)|241|21|17|1.6
+8594008277417|Ser z białą pleśnią na grill w papryce|241|21|17|1.6
 8588001884925|Kysané zelí bílé (Karlova Koruna)|27|1.2|0.3|3.9
 8594046806242|Boruvky, jagody (Frigo)|51|0.7|0.6|8.9
 8586001542845|Bánovecká minikoliba neúdená (Milsy)|290|24.2|20.6|1.9

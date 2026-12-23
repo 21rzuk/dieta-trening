@@ -114,10 +114,10 @@ const LATKI = {
     ["${SKROT?`<button class=\"row\" data-a=\"settings\" data-s=\"kuchnia\"><div>Mów bez otwierania<small>Skrót na iPhone’a</small></div>${IC.go}</button>`:''}", ''],
     [/const SKROT=[^\n]*\n/, ''],
     [/  kuchOn\(\)[^\n]*\n  kuchOff\(\)[^\n]*\n/, ''],
-    [/\$\{S\.settings\.kuch!==undefined\?'[^']*':''\}/, ''],
-    ["kc=saNotatki(raw)?null:calo(", "kc=calo("],
+    [/\$\{notO\(\)\?'[^']*':''\}/, ''],
+    ["kc=zdPot||saNotatki(raw)?null:calo(", "kc=calo("], ["pop=zdPot?'':calo(", "pop=calo("],
     // trening powiedziany jednym zdaniem też zna tylko polskie słowa
-    [/import \* as TZ [^\n]*\n/, ''], [/const mowT=[^\n]*\n/, "const mowT=()=>'';\n"], [/let tzW=null[^\n]*\n/, ''], [/  close\(d,el\)[^\n]*\n/, '  close,\n'], [/const obcy=[^\n]*\n/, ''], [/const jedz=[^\n]*\n/, ''], [/  if\(\$\('#sheet\.mow'\)&&TZ[^\n]*\n/, ''],
+    [/import \* as TZ [^\n]*\n/, ''], [/const mowT=[^\n]*\n/, "const mowT=()=>'';\n"], [/let tzW=null[^\n]*\n/, ''], [/  close\(d,el\)[^\n]*\n/, '  close,\n'], [/const obcy=[^\n]*\n/, ''], [/const jedz=[^\n]*\n/, ''], [/  if\(!mow\)zdPot=[^\n]*\n/, ''], [/const potemH=[^\n]*\n/, ''],
     [/  \/\* Zrobiony trening mówiony[\s\S]*?  tzP\(d\)[^\n]*\n/, ''], [/  else if\(t\.id==='tzq'\)[^\n]*\n/, ''],
     ["else if(e.target.id==='tzq'||e.target.dataset.tz){e.preventDefault();e.target.blur()}", ''],
     // stół zna polskie święta i polskie potrawy

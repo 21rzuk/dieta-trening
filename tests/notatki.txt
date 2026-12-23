@@ -1,0 +1,279 @@
+# Krótkie notatki ze skrótu na iPhonie (oCzym w core/trening-zdanie.js). Zdania wymyślone.
+# T: trening albo „nie wiadomo” (wtedy decydują notatki obok), nigdy jedzenie. J: jedzenie. ?: rzecz spoza listy podstawowej albo niejasna, byle nie trening.
+T|jeszcze jedna seria 6
+T|jeszcze jedna seria po 6 powtórzeń
+T|dołożyłem serię 90 na 8
+T|ostatnia seria 4 powtórzenia
+T|w ostatniej tylko 4
+T|nie weszła
+T|nie, 105
+T|jednak 105
+T|plus jedna seria 8
+T|dorzucam piątkę
+T|za ciężko, schodzę na 90
+T|90 na 8
+T|przerwa 3 minuty
+T|3 serie
+T|8 8 7
+T|druga seria 7
+T|trzecia seria 6
+T|ostatnie dwie po 6
+T|z zapasem dwóch
+T|ciężko było
+T|łokieć mnie boli
+T|teraz klatka
+T|teraz nogi
+T|teraz plecy
+T|teraz łydki
+T|teraz brzuch
+T|łopatki 3x15
+T|uda 4x12 40
+T|dwójki 3x12 45
+T|czwórki 3x15 50
+T|pośladki 4x10 80
+T|żebro mnie boli
+T|hantle 20
+T|sztanga 60
+T|koło 60 kilo
+T|rozciąganie 10 minut
+T|bieżnia 20 minut
+T|rower 30 minut
+T|skakanka 5 minut
+T|koniec treningu
+T|wracam do domu
+T|trening skończony
+T|3 minuty deski
+T|deska minuta
+T|deska 3 razy po minucie
+T|pompki do upadku
+T|drążek 3x8
+T|drążek 8 7 6
+T|kaptury 4x12 30
+T|motyle 3x12 35
+T|bramka 3x15 20
+T|brama 3x15 20
+T|młotki 3x10 14
+T|modlitewnik 3x10 25
+T|francuz 3x10 30
+T|suwnica 4x10 150
+T|hack 4x10 80
+T|żuraw 3x5
+T|serie łączone
+T|dropset na koniec 60 na 12
+T|rozgrzewka 60 na 10
+T|rozgrzewka
+T|seria rozgrzewkowa 40 na 15
+T|w pierwszej serii 6
+T|bez pasa
+T|na raz 120
+T|rekord 120 na raz
+T|spacer farmera 3x40 po 30
+T|kettle 16 3x20
+T|kulka 16 kilo 3x20
+J|obiad u mamy
+J|obiad u mamy 700 kalorii
+J|pół kebaba
+?|coś słodkiego
+J|300 kalorii
+J|posiłek 600 kcal
+J|batonik
+J|koktajl
+J|odżywka
+J|białko
+J|izotonik
+J|energetyk
+J|kreatyna 5 gramów
+J|zupa mamy
+J|dokładka
+J|resztki z wczoraj
+J|kanapka z wczoraj
+J|makaron z czymś
+J|ciasto teściowej
+J|garść orzechów
+J|dwa żelki
+?|gainer
+J|shake z odżywki i mleka
+J|jedno piwo
+J|szejk
+J|proteinowy pudding
+J|trzy wafle ryżowe
+J|jajka 4
+J|4 jajka
+J|200 gram twarogu
+J|kurczak 200
+J|ryż 100
+J|ziemniaki i coś tam
+J|lody
+J|hot dog z żabki
+J|skyr
+J|zjadłem banana
+J|wypiłem shake
+J|jem ryż z kurczakiem
+J|zjadłem coś na mieście
+J|byłem na kebabie
+J|pizza z chłopakami
+J|frytki
+J|owsianka jak zwykle
+J|śniadanie jak zwykle
+?|to samo co wczoraj
+J|woda
+J|litr wody
+?|red bull
+?|monster
+?|snickers
+?|knoppers
+?|big mac
+?|zestaw big mac
+?|cheeseburger z maka
+?|dwa stripsy z kfc
+?|sprite 500 ml
+?|prince polo
+J|serek wiejski
+J|twaróg z miodem
+J|bułka z szynką
+J|obiad 700 kcal
+J|przekąska 200 kcal
+J|kawa po treningu
+J|po treningu banan i shake
+J|kawa przed treningiem
+J|dwa piwa z kolegami po siłowni
+?|jak wczoraj
+J|kolacja jak wczoraj
+J|kurczak z ryżem 400 gram
+J|300 g kurczaka i 100 g ryżu
+J|ryż 3x100 g
+J|mleko 2x250 ml
+J|3x jajko
+J|2x banan
+J|kiełbasa z grilla
+J|udko z kurczaka
+J|łopatka wieprzowa pieczona
+J|noga z kurczaka
+J|nóżki w galarecie
+J|żeberka
+J|dwa udka
+J|karkówka
+J|golonka
+T|kettle 16 kilo
+T|zaczynam trening
+T|trening nóg
+T|dzień nóg
+T|dzień klaty i tricepsu
+T|robię plecy
+T|idę na siłownię
+T|jestem na siłowni
+T|nogi zrobione
+T|plecy i biceps
+T|barki
+T|góra
+T|dół
+T|push
+T|pull
+T|legs
+T|full body
+T|rozgrzewka rower 10 minut
+T|5x5 100
+T|5 razy 5 na 100
+T|100 kilo
+T|to był przysiad
+T|2 serie rozgrzewkowe
+T|cztery serie po osiem
+T|trzy razy dwanaście
+T|ostatnia 6 powtórzeń
+T|ostatnia seria do upadku
+T|dokładam 5 kilo
+T|zmniejszam ciężar
+T|zmieniam na hantle
+T|maszyna zajęta
+T|sztanga krzywa
+T|bez zmian
+T|tak samo jak ostatnio
+T|wszystko według planu
+T|w planie
+T|zgodnie z planem
+T|przerwa 2 minuty
+T|ostatnie ćwiczenie
+T|jeszcze brzuch 3x20
+T|na koniec plank minuta
+T|plank 60 sekund
+T|rozciąganie
+T|sauna 15 minut
+T|prysznic
+T|basen
+T|schody 10 minut
+T|orbitrek 15 minut
+T|kardio 20 minut
+T|brzuch nogi do drążka 3x10
+T|martwy ciąg sumo 50kg x10 60kg x10
+T|siłownia zrobiona według planu
+J|kurczak z ryżem według planu
+J|szklanka świeżo wyciskanego soku z pomarańczy
+J|2 łyżki miodu
+J|placki ziemniaczane 4
+J|ciasto francuskie 100 g
+?|mc flurry lion
+J|kawałek sernika po siłowni
+J|trzy sery
+J|4 plastry sera
+# M: jedno zdanie o jedzeniu i o treningu (mieszane w ui/zdanie-trening.js), dalej: część na Dietę i część na Trening.
+M|ława 5x5 100, potem kurczak z ryżem|kurczak z ryżem|ława 5x5 100
+M|kurczak z ryżem, ława 4x8 80 i wiosło 4x10 60|kurczak z ryżem|ława 4x8 80 i wiosło 4x10 60
+M|ława 5x5 100, wiosło 4x10 60 i banan|banan|ława 5x5 100, wiosło 4x10 60
+M|przysiad 5x5 100 i pizza|pizza|przysiad 5x5 100
+M|na obiad schabowy, na treningu ława 5x5 100, potem shake|na obiad schabowy, po treningu shake|ława 5x5 100
+M|wczoraj ława 5x5 100, potem kebab|wczoraj kebab|wczoraj ława 5x5 100
+M|dziś zjadłem owsiankę, zrobiłem ławkę 5x5 100 i wypiłem dwa piwa|dziś zjadłem owsiankę, wypiłem dwa piwa|dziś zrobiłem ławkę 5x5 100
+M|rano jajecznica, trening: przysiad 100 5x5, martwy 120 3x5, wieczorem pizza|rano jajecznica, wieczorem pizza|trening: przysiad 100 5x5, martwy 120 3x5
+M|podciąganie 4x8, dipy 3x10, po treningu banan i odżywka|po treningu banan i odżywka|podciąganie 4x8, dipy 3x10
+M|śniadanie owsianka obiad kurczak z ryżem trening ława 5x5 100 kolacja kanapki|śniadanie owsianka obiad kurczak z ryżem, kolacja kanapki|trening ława 5x5 100
+M|byłem na siłowni ława 5x5 100 a potem zjadłem kebaba|zjadłem kebaba|byłem na siłowni ława 5x5 100
+M|ława 5x5 100 i zjadłem kebaba|zjadłem kebaba|ława 5x5 100
+M|najpierw kawa, potem ława 80 na 8, 80 na 8, 80 na 7, potem kurczak z ryżem|najpierw kawa, kurczak z ryżem|ława 80 na 8, 80 na 8, 80 na 7
+M|owsianka, kawa, ława 5x5 100, wiosło 4x10 60, kurczak z ryżem, piwo|owsianka, kawa, kurczak z ryżem, piwo|ława 5x5 100, wiosło 4x10 60
+M|dzisiaj trening nóg: przysiad 5x5 120, suwnica 3x12 200, łydki 4x15, a na obiad makaron z kurczakiem|dzisiaj na obiad makaron z kurczakiem|dzisiaj trening nóg: przysiad 5x5 120, suwnica 3x12 200, łydki 4x15
+M|zrobiłem klatę, ława 5x5 100, skos 3x8 80, zjadłem dwa jajka i chleb|zjadłem dwa jajka i chleb|zrobiłem klatę, ława 5x5 100, skos 3x8 80
+M|na obiad schabowy na treningu ława 5x5 100 potem shake|na obiad schabowy, po treningu shake|ława 5x5 100
+M|owsianka na śniadanie potem trening ława 5 razy 5 na 100 wiosło 4 razy 10 na 60 a na obiad makaron z kurczakiem|owsianka na śniadanie, na obiad makaron z kurczakiem|trening ława 5 razy 5 na 100 wiosło 4 razy 10 na 60
+M|wczoraj na kolację pizza i trening przysiad 5x5 100|wczoraj na kolację pizza|wczoraj trening przysiad 5x5 100
+M|ława 100 na 5 na 5 na 5 wypiłem shake|wypiłem shake|ława 100 na 5 na 5 na 5
+M|zjadłem kurczaka z ryżem i zrobiłem trening ława 5x5 100|zjadłem kurczaka z ryżem|zrobiłem trening ława 5x5 100
+M|kończę trening, ława 5x8 100 kilo każda seria, a w domu zjadłem kurczaka z ryżem|w domu zjadłem kurczaka z ryżem|kończę trening, ława 5x8 100 kilo każda seria
+M|wróciłem z siłki, robiłem plecy, martwy 140 5x3, wiosło 80 4x8, i po drodze wciągnąłem batona i colę zero|po drodze wciągnąłem batona i colę zero|wróciłem z siłki, robiłem plecy, martwy 140 5x3, wiosło 80 4x8
+M|rano owsianka z bananem, o 17 siłownia klata i triceps, ława 5x5 90, dipy 3x12, wieczorem trzy kanapki z szynką|rano owsianka z bananem, wieczorem trzy kanapki z szynką|o 17 siłownia klata i triceps, ława 5x5 90, dipy 3x12
+M|zjadłem dziś dwa jajka na śniadanie, na obiad kebaba a na treningu zrobiłem przysiad 4x8 100|zjadłem dziś dwa jajka na śniadanie, na obiad kebaba|dziś zrobiłem przysiad 4x8 100
+M|przysiad 4x8 100 kilo i martwy ciąg 3x5 140 a potem kebab i piwo|kebab i piwo|przysiad 4x8 100 kilo i martwy ciąg 3x5 140
+M|dzisiaj był trening pleców wiosło 4x10 70 podciąganie 3x8 no i zjadłem skyra z bananem|dzisiaj zjadłem skyra z bananem|dzisiaj był trening pleców wiosło 4x10 70 podciąganie 3x8 no
+M|na siłowni ława 80 kilo 4 razy 8, po siłowni shake białkowy i banan|po siłowni shake białkowy i banan|ława 80 kilo 4 razy 8
+M|kurczak z ryżem i brokułami przed treningiem potem ława 5x5 100 i po treningu odżywka|kurczak z ryżem i brokułami przed treningiem, po treningu odżywka|ława 5x5 100
+M|śniadanie jajecznica z trzech jajek, trening wyciskanie hantli 4x10 po 30, rozpiętki 3x15 po 12, obiad spaghetti, kolacja twaróg|śniadanie jajecznica z trzech jajek, obiad spaghetti, kolacja twaróg|trening wyciskanie hantli 4x10 po 30, rozpiętki 3x15 po 12
+M|wczoraj wieczorem pizza, dzisiaj rano ława 5x5 100|wczoraj wieczorem pizza|dzisiaj rano ława 5x5 100
+M|wypiłem kawę, poszedłem na trening, zrobiłem przysiad 5x5 120 i wróciłem na obiad, schabowy z ziemniakami|wypiłem kawę, na obiad, schabowy z ziemniakami|poszedłem na trening, zrobiłem przysiad 5x5 120 i wróciłem
+M|dwie bułki z serem i kawa a na treningu przysiad 120 na 5 i na 5 i na 5|dwie bułki z serem i kawa|przysiad 120 na 5 i na 5 i na 5
+M|zrobiłem 4 serie ławki po 8 powtórzeń na 90 kilo i zjadłem 200 gram kurczaka i 100 gram ryżu|zjadłem 200 gram kurczaka i 100 gram ryżu|zrobiłem 4 serie ławki po 8 powtórzeń na 90 kilo
+M|200 g kurczaka 100 g ryżu i trening ława 4x8 90|200 g kurczaka 100 g ryżu|trening ława 4x8 90
+M|ława 90 4x8 ryż 100 gram kurczak 200 gram|ryż 100 gram kurczak 200 gram|ława 90 4x8
+M|trening nóg przysiad 4x8 120 wykroki 3x12 20 i na kolację dwa serki wiejskie|na kolację dwa serki wiejskie|trening nóg przysiad 4x8 120 wykroki 3x12 20
+M|zjadłem baton proteinowy przed treningiem, martwy ciąg 5x5 150|zjadłem baton proteinowy przed treningiem|martwy ciąg 5x5 150
+M|barki 3x12 po 14 i biceps 3x12 po 12, potem frytki i burger|frytki i burger|barki 3x12 po 14 i biceps 3x12 po 12
+M|jedna seria ławki do upadku 80 na 15 i trzy kromki chleba z dżemem|trzy kromki chleba z dżemem|jedna seria ławki do upadku 80 na 15
+M|ławka 100 na 8 na 8 na 7, obiad ryż z kurczakiem, kolacja jajecznica|obiad ryż z kurczakiem, kolacja jajecznica|ławka 100 na 8 na 8 na 7
+M|rano jajecznica z trzech jaj i dwie kromki chleba potem siłownia ława 80 na 8 90 na 6 100 na 4 a potem w domu schabowy|rano jajecznica z trzech jaj i dwie kromki chleba, w domu schabowy|siłownia ława 80 na 8 90 na 6 100 na 4
+M|zjadłem owsiankę poszedłem na siłkę zrobiłem plecy wiosło 70 4x10 ściąganie drążka 60 4x12 wróciłem i zjadłem makaron z kurczakiem|zjadłem owsiankę, zjadłem makaron z kurczakiem|poszedłem na siłkę zrobiłem plecy wiosło 70 4x10 ściąganie drążka 60 4x12 wróciłem
+M|wczoraj zrobiłem trening nóg przysiad 5x5 110 i wieczorem zjadłem pizzę|wczoraj wieczorem zjadłem pizzę|wczoraj zrobiłem trening nóg przysiad 5x5 110
+M|dzisiaj tylko banan przed treningiem i ława 5x5 100|dzisiaj tylko banan przed treningiem|dzisiaj ława 5x5 100
+M|przysiad 5x5 120 po treningu wypiłem shake'a i zjadłem dwa banany|po treningu wypiłem shake'a i zjadłem dwa banany|przysiad 5x5 120
+M|ława 5x5 100 ostatnia nie weszła potem kurczak z ryżem|kurczak z ryżem|ława 5x5 100 ostatnia nie weszła
+M|ława 5x5 100 kilo każda seria a na kolację jajecznica z trzech jajek|na kolację jajecznica z trzech jajek|ława 5x5 100 kilo każda seria
+M|kawa z mlekiem trening martwy ciąg 150 3x5 i kebab w bułce|kawa z mlekiem, kebab w bułce|trening martwy ciąg 150 3x5
+M|obiad: rosół i schabowy. trening: ława 5x5 100, wiosło 4x10 60. kolacja: kanapki z serem|obiad: rosół i schabowy, kolacja: kanapki z serem|trening: ława 5x5 100, wiosło 4x10 60
+M|na śniadanie płatki z mlekiem na obiad kotlet mielony z ziemniakami i surówką trening przysiad 4x8 100 na kolację serek wiejski|na śniadanie płatki z mlekiem na obiad kotlet mielony z ziemniakami i surówką, na kolację serek wiejski|trening przysiad 4x8 100
+M|zrobiłem klatkę ława 4x8 85 i rozpiętki 3x12 14, zjadłem dwie piersi z kurczaka i ryż|zjadłem dwie piersi z kurczaka i ryż|zrobiłem klatkę ława 4x8 85 i rozpiętki 3x12 14
+M|przed treningiem dwa wafle ryżowe z dżemem w trakcie izotonik ława 5x5 90 po treningu twaróg|przed treningiem dwa wafle ryżowe z dżemem w trakcie izotonik, po treningu twaróg|ława 5x5 90
+M|biceps z hantlami 3x12 po 14 i skyr|skyr|biceps z hantlami 3x12 po 14
+M|uginanie ramion 3x12 14 kilo, batonik proteinowy, woda|batonik proteinowy, woda|uginanie ramion 3x12 14 kilo
+M|siłownia o 18 martwy ciąg 4x6 130 kolacja o 20 łosoś z kaszą|kolacja o 20 łosoś z kaszą|siłownia o 18 martwy ciąg 4x6 130
+M|ławka 5 serii po 5 na 100 kilo i 250 gram twarogu|250 gram twarogu|ławka 5 serii po 5 na 100 kilo
+M|ława 5x5 100 zapiłem kreatyną i zjadłem banana|zjadłem banana|ława 5x5 100 zapiłem kreatyną
+M|wczoraj pizza, dzisiaj owsianka i ława 5x5 100|wczoraj pizza, dzisiaj owsianka|dzisiaj ława 5x5 100
+M|w poniedziałek ława 5x5 100 i pizza|w poniedziałek pizza|w poniedziałek ława 5x5 100
+M|wczoraj ława 5x5 100, kebab, dzisiaj jajecznica|wczoraj kebab, dzisiaj jajecznica|wczoraj ława 5x5 100

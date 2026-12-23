@@ -77,11 +77,11 @@ const NOT=/(\d{4})-(\d{2})-(\d{2})[ T]+(\d{1,2})[:.](\d{2})(?::\d{2})?[ \t]*[:|�
 const MIES=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paz','lis','gru'],
   iso=t=>String(t??'').replace(/[\u00a0\u202f]/g,' ').replace(/(\d{1,2})(?:\.(\d{1,2})\.| ([a-ząćęłńóśźż]{3,12})\.? )(\d{4})(?: ?r\.)?,?(?: o| at)? (\d{1,2}[:.]\d{2})(?!\d)/gi,(c,d,m,n,r,g)=>{const k=m?+m:MIES.indexOf(n.toLowerCase()==='maja'?'maj':nz(n).slice(0,3))+1;return k>0?`${r}-${String(k).padStart(2,'0')}-${d.padStart(2,'0')} ${g}`:c});
 export const saNotatki=t=>new RegExp(NOT.source).test(iso(t));
-// pomin(txt, notatka): prawda dla notatki, która nie jest o jedzeniu (np. o treningu); taka wraca osobno, z t: 1, i nie łączy się z sąsiednimi
+// pomin(txt): prawda dla notatki, która nie jest o jedzeniu (np. o treningu); taka wraca osobno, z t: 1, i nie łączy się z sąsiednimi
 export function notatki(tekst,od='',dzis='',pomin=()=>false){
   const t=iso(tekst),M=[...t.matchAll(NOT)],S=[],O=[];
   M.forEach((m,i)=>{const h=+m[4],mi=+m[5],k=`${m[1]}-${m[2]}-${m[3]}`,ts=`${k} ${String(h).padStart(2,'0')}:${m[5]}`,txt=t.slice(m.index+m[0].length,M[i+1]?.index??t.length).replace(/\s+/g,' ').trim().replace(/[\s.;,]+$/,'');
     if(!txt||h>23||mi>59||+m[2]<1||+m[2]>12||+m[3]<1||+m[3]>31||ts<=od||dzis&&k>dzis)return;S.push({k,ts,min:h*60+mi,m:h<4?3:h<11?0:h<17?1:2,txt})});
   S.sort((a,b)=>a.ts<b.ts?-1:a.ts>b.ts?1:0);
-  for(const s of S){if(pomin(s.txt,s)){O.push({...s,do:s.min,t:1});continue}const p=O.filter(x=>!x.t).pop();if(p&&p.txt.split(', ').includes(s.txt)&&p.ts===s.ts)continue;if(p&&p.k===s.k&&s.min-p.do<45){p.txt+=', '+s.txt;p.do=s.min;p.ts=s.ts}else O.push({...s,do:s.min})}
+  for(const s of S){if(pomin(s.txt)){O.push({...s,do:s.min,t:1});continue}const p=O.filter(x=>!x.t).pop();if(p&&p.txt.split(', ').includes(s.txt)&&p.ts===s.ts)continue;if(p&&p.k===s.k&&s.min-p.do<45){p.txt+=', '+s.txt;p.do=s.min;p.ts=s.ts}else O.push({...s,do:s.min})}
   return O}

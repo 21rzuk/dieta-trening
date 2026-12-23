@@ -339,7 +339,7 @@ const DNI=['niedziele','poniedzialek','wtorek','srode','czwartek','piatek','sobo
 function kiedy(src,dow){const t=nz(src);if(t.length!==src.length)return{dzien:/\bprzedwczoraj/.test(t)?-2:/\bwczoraj/.test(t)?-1:0,tekst:src};
   let dzien=0,tekst=src,m;const pop=t.match(/\b(?:przed)?wczoraj (?:nie |znaczy |to znaczy |sorry |a nie |a )+(przedwczoraj|wczoraj)\b/);if(pop)return{dzien:pop[1]==='wczoraj'?-1:-2,tekst:src.slice(0,pop.index)+' '.repeat(pop[0].length)+src.slice(pop.index+pop[0].length)};
   const zdejmij=x=>{tekst=tekst.slice(0,x.index)+' '.repeat(x[0].length)+tekst.slice(x.index+x[0].length)};
-  if((m=t.match(/\b(\d{1,2}|dwa|trzy|cztery|piec|szesc) dni temu\b/))){dzien=-(ILD[m[1]]||+m[1]);zdejmij(m)}
+  if((m=t.match(/\b(\d|dwa|trzy|cztery|piec|szesc) dni temu\b/))){dzien=-(ILD[m[1]]||+m[1]);zdejmij(m)}
   else if((m=t.match(/\bwe? (?:(?:ostatni[aą]?|zeszl[yaą]|ubiegl[yaą]) )?(niedziele|poniedzialek|wtorek|srode|czwartek|piatek|sobote)\b/))){const d=(dow-DNI.indexOf(m[1])+7)%7;dzien=-(d||7);zdejmij(m)}
   else if((m=t.match(/\b(przed)?wczoraj\w*/))&&!/\bdzis(iaj)?\b/.test(t.slice(0,m.index))){dzien=m[1]?-2:-1;zdejmij(m)}
   return{dzien:dzien||0,tekst}}
@@ -412,11 +412,3 @@ export function trZ(tekst,o={}){
 
 /* Czy to notatka o treningu, a nie o jedzeniu: „ława 5x8 100”. Pewne ćwiczenie nazwane słowem z siłowni i serie z powtórzeniami; „łydka z indyka 200 g” ani „boczek, 3 plastry” tego nie mają. */
 export const czyTrening=(t,o)=>trZ(t,o).ex.some(x=>!x.own&&(x.sure||x.alt&&x.alt.length)&&(x.sets||[]).some(s=>s.r>0)&&(x.sets.length>1||x.sets.some(s=>s.w>0))&&nz(x.raw).split(' ').some(w=>AKC.test(w)||/^(lawce|lawie|arnold\w*|lydki|barki|klat[aey]|klatke|bica|trica|biceps\w*|triceps\w*|ohape|ohap|rumunski\w*|sumo|kolana?|hantl\w*|sztang\w*|suwnic\w*)$/.test(w)));
-
-/* O czym jest krótka notatka ze skrótu: 'T' trening, 'J' jedzenie, '' nie wiadomo, wtedy decydują notatki obok. jedz(t): 2 pewny produkt, 1 coś z jedzenia, 0 nic.
-   „Jeszcze jedna seria 6” to nie ser, a „trening nóg” to nie udko. „Kurczak 200, ryż 100” po siłowni to obiad, chociaż nie wiadomo, czy ważony po ugotowaniu. */
-const SERIA=/(^|[^a-z])(seri(a|e|i|om|ach|ami)|powtorze\w*|powt)(?![a-z])/,SCHEMAT=/\d ?(kg ?|kilo )?(x|razy) ?\d+(?!\d|[.,]\d| ?(g(?![a-z])|gr|ml|dag|deko|szt|plast|kromk|lyz))/,
-  SALA=/(^|[^a-z])(trening\w*|silowni\w*|silk[aie]|cwicz\w*|rozgrzewk\w*|rozgrzewkow\w*|sztang\w*|hantl\w*|kettl\w*|maszyn\w*|desk[aie]|deske|plank\w*)(?![a-z])/,KIEDY=/(^|[^a-z])(po|przed) (trening\w*|silowni\w*|silk\w*|cwicz\w*)/g,PLAN=/(^|[^\p{L}])(według planu|zgodnie z planem|(jak )?w planie|jak zawsze|jak zwykle)(?!\p{L})/giu,
-  PARTIA=/^(nog|nog[iae]|klat\w*|plec\w*|grzbiet\w*|bark\w*|bic\w*|tric\w*|brzuch\w*|lydk\w*|lydek|ud[ao]|posladk\w*|ramion\w*|rec[ey]|rak|gora|gore|dol|push|pull|legs)$/;
-const partia=n=>{const W=n.split(/[^a-z0-9]+/).filter(w=>w&&!SZUM.has(w)&&!/^(dzien|dnia|robie|robimy|ide|lece|zrobion\w*)$/.test(w)&&!SALA.test(w));return W.length>0&&W.every(w=>PARTIA.test(w))};
-export function oCzym(t,jedz){const t1=t.replace(PLAN,' ').trim(),n=nz(t);if(!/[\p{L}\d]/u.test(t1)||czyTrening(t,{plan:[]})||SERIA.test(n)||partia(n))return'T';const j=jedz(t1),s=SCHEMAT.test(n),W=n.split(/[^a-z]+/);return j>1&&!(s&&(AKC.test(W[0])||W.some(w=>/^(ciag|drazk|nogi$)/.test(w))))?'J':s||SALA.test(n.replace(KIEDY,' '))?'T':j?'J':''}

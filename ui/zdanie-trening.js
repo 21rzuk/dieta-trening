@@ -6,27 +6,12 @@
 import {S} from '../core/state.js?v=1.44.0';
 import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.44.0';
 import {BWX,best,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.44.0';
-import {czyTrening,oCzym,trZ} from '../core/trening-zdanie.js?v=1.44.0';
-import {notatki} from '../core/kuchnia.js?v=1.44.0';
-export {czyTrening};
+import {trZ} from '../core/trening-zdanie.js?v=1.44.0';
+export {czyTrening} from '../core/trening-zdanie.js?v=1.44.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),duza=s=>s?s[0].toUpperCase()+s.slice(1):s,LIM={w:999,r:600};
 let fix={}; // poprawki z listy {klucz: {name, kg, r}}
 export const czysc=()=>{fix={}};
 export const popraw=(k,o)=>{fix[k]={...fix[k],...o}};
-
-/* ---------- powiedziane do skrótu na iPhonie, przy zamkniętym Szlifie ----------
-   Ten sam skrót służy kuchni i siłowni, więc w jednym schowku leży obiad i trening. jedz(txt): ile w notatce jest jedzenia (patrz oCzym).
-   Krótka notatka tuż po treningowej („ostatnia nie weszła”, „nie, 85 kilo”) należy do niej, nawet gdy sama nie brzmi jak trening. Tuż przed treningową („100 kilo”, a potem „ława 5x5”) tylko wtedy, gdy trening ją rozumie.
-   Zwraca {jedz: notatki o jedzeniu, tr: [{t: zdanie na jeden dzień, ts: ostatnia notatka, która w nim jest}]}; wpisane już wcześniej (S.settings.kuch i kuchT, każde osobno) nie wracają. */
-export function zNotatek(raw,jedz){let o=null;const T=new Set,D=today(),tr=[],od=S.settings.kuchT||'';
-  const W=[];notatki(raw,'',D,(t,s)=>{const c=oCzym(t,jedz),j=c==='T'||!c&&!!o&&o.k===s.k&&s.min-o.min<45;if(j){o=s;T.add(s.ts+t)}W.push({s,t,c,j});return j});
-  for(let i=W.length-2,n=null;i>=0;i--){const x=W[i],y=W[i+1];if(y.j)n=y;if(!x.j&&!x.c&&n&&n.s.k===x.s.k&&n.s.min-x.s.min<45&&trZ(x.t+', '+n.t,{plan:[]}).pom.length<=trZ(n.t,{plan:[]}).pom.length){x.j=true;n=x;T.add(x.s.ts+x.t)}}
-  const cz=(t,s)=>T.has(s.ts+t),ost=k=>{const t=W.filter(x=>x.j&&x.s.k===k&&x.s.ts<=od).map(x=>x.t).join(', '),e=t&&trZ(t,{plan:[]}).ex.pop(),w=e&&e.sets&&e.sets.length&&e.sets[e.sets.length-1].w;return e?e.raw+(w?' '+String(w).replace('.',','):'')+', ':''}; // ostatnie ćwiczenie z notatek zapisanych wcześniej
-  for(const n of notatki(raw,od,D,cz)){if(!n.t)continue;
-    const dz=trZ(n.txt,{plan:[]}).dzien,ile=Math.round((pd(D)-pd(n.k))/864e5),d=ile-dz,p=tr[tr.length-1]; // „wczoraj” w notatce z wtorku to poniedziałek, także gdy wkleja się ją w piątek
-    const t=ile&&dz?n.txt.replace(/(^|[^\p{L}])(przed)?wczoraj(?!\p{L})/iu,'$1').replace(/^[\s,]+/,''):n.txt,sam=!ile||trZ(t,{plan:[]}).dzien; // notatka z dzisiaj i „w poniedziałek” same mówią, kiedy to było
-    if(p&&p.d===d){p.t+=', '+t;p.ts=n.ts}else tr.push({d,ts:n.ts,t:(sam?'':d===1?'wczoraj, ':d+' dni temu, ')+(/\d/.test(t)&&!trZ(t,{plan:[]}).ex.length?ost(n.k):'')+t})} // „jeszcze jedna seria 6” podyktowana po zapisaniu ławy to dalej ława
-  return{jedz:notatki(raw,S.settings.kuch||'',D,cz).filter(n=>!n.t),tr:tr.filter(x=>{const o=trZ(x.t,{plan:[]});return o.ex.length||o.reszta||/\d/.test(x.t.replace(/^\d+ dni temu, /,''))})}} // „5 razy 5 na 100” bez ćwiczenia czeka w polu na dopisanie, a nie znika
 
 const ser=n=>pl(n,'seria','serie','serii'),serB=n=>pl(n,'serię','serie','serii'),komplet=(n,s)=>s.r>0&&s.r<=LIM.r&&(s.w!=null?s.w<=LIM.w:!noKg(n,'')); // w: null to brak ciężaru, a przy ćwiczeniu z masą ciała zwykły zapis
 const zEx=e=>e.sets.filter(s=>!s.done).map(s=>({w:noKg(e.name,s.w)||String(s.w??'').trim()===''?null:num(s.w),r:num(s.r)||null}));

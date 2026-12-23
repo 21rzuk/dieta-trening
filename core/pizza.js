@@ -86,4 +86,4 @@ function burgerDodaj(w,P,BASE){let i=0;
   return w.map(x=>{if(x.brak||x.name!=='Burger domowy'||!P[i])return x;const D=P[i++].map(d=>({...d,g:d.g*Math.max(1,Math.round(x.g/300)),f:BASE.find(f=>f.name===d.p)})).filter(d=>d.f),g=x.g+D.reduce((s,d)=>s+d.g,0),na=k=>(x[k]*x.g+D.reduce((s,d)=>s+d.f[k]*d.g,0))/g;if(!D.length)return{...x,sure:1};
     return{...x,sure:1,name:'Burger: '+D.map(d=>d.n).join(', '),g:Math.round(g/5)*5,kcal:na('kcal'),p:na('p'),f:na('f'),c:na('c'),pz:1}})}
 /* zdanie z menu → rozpoznane rzeczy; czytaj(tekst) to zwykłe rozumienie zdania */
-export function zMenu(s,czytaj,BASE){s=s.replace(/(^|[\s,])steak(?! fries)/gi,'$1stek');const b=burgerMenu(s),p=pizzaMenu(b?b.txt:s);let w=czytaj(p?p.txt:b?b.txt:s);if(p)w=pizzaDodaj(w,p.P,BASE);return b?burgerDodaj(w,b.P,BASE):w}
+export function zMenu(s,czytaj,BASE){s=s.replace(/(^|[\s,])steak(?! fries)/gi,'$1stek');const b=burgerMenu(s),p=pizzaMenu(b?b.txt:s);let w=czytaj(p?p.txt:b?b.txt:s);const{siec,zest}=w;if(p)w=pizzaDodaj(w,p.P,BASE);if(b)w=burgerDodaj(w,b.P,BASE);w.siec=siec;w.zest=zest;return w}

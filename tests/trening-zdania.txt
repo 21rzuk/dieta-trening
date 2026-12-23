@@ -525,3 +525,11 @@ uginanie na modlitewniku (3x12/10/8): 20/25/30 |  |  | Uginanie na modlitewniku:
 suwnica 2xF 150kg - 14/11 |  |  | Wypychanie na suwnicy: 150x14 150x11
 thruster 40 3x8 |  |  | ?własne thruster: 40x8*3
 podciąganie kolan w zwisie 4x12 |  |  | Unoszenie kolan w zwisie: -x12*4
+suwnica 120 kilo 4 serie po 10 czwórki 60 kilo 3 serie po 15 dwójki 40 3 po 12 |  |  | Wypychanie na suwnicy: 120x10*4; Prostowanie nóg siedząc: 60x15*3; Uginanie nóg leżąc: 40x12*3
+ławka 70 na 10 10 9 czwórki 50 na 12 12 11 |  |  | Wyciskanie sztangi na ławce: 70x10*2 70x9; Prostowanie nóg siedząc: 50x12*2 50x11
+przysiad 120 trzy dwójki 130 dwie jedynki |  |  | Przysiad ze sztangą: 120x2*3 130x1*2
+wznosy bokiem 15 15 13 na 8 uginanie młotkowe 2x12 14 |  |  | Wznosy bokiem: 8x15*2 8x13; Uginanie młotkowe: 14x12*2
+bez basenu ława 3x8 80 |  |  | Wyciskanie sztangi na ławce: 80x8*3
+bez skosu boki 10 3x12 | A |  | bez Wyciskanie hantli na skosie; Wznosy bokiem: 10x12*3
+hip thrust 1 x rozgrzewka 20kg 3 x 12 50kg |  |  | Hip thrust: 50x12*3
+przysiady 4 serie po 8 za każdym razem 90 kilo |  |  | Przysiad ze sztangą: 90x8*4

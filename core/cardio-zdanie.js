@@ -30,7 +30,7 @@ export function cardioZ(tekst){const src=rowno(tekst);if(!/basen|p[lł]yw|p[lł]
       if(/^(sep|kon)$/.test(T[j].k)&&(!m&&droga(T,j+1)||!min&&czas(T,j+1,src))){j++;continue}break}
     if(T[j]&&/^(brak|brakp)$/.test(T[j].k)&&!min&&!m)continue;
     // po lewej tylko to, czego brakuje: „40 minut basenu”, „5 km biegu w 25 minut”
-    const z=[];let d=-1;for(j=i-1;j>=0&&(!min||!m);j--){if(U.has(j))break;let ok=0;for(const n of[4,3,2,1]){const a=j-n+1;if(a<0||U.has(a))continue;if(!min&&(q=czas(T,a,src))&&q[1]===n){min=q[0];ok=n}else if(!m&&(q=droga(T,a))&&q[1]===n){m=q[0];ok=n}if(ok)break}
+    const z=[];let d=-1;for(j=i-1;j>=0&&(!min||!m);j--){if(U.has(j))break;let ok=0;for(const n of[4,3,2,1]){const a=j-n+1;if(a<0||U.has(a))continue;if(!min&&(q=czas(T,a,src))&&q[1]===n&&!(T[a-1]&&/^(plank\w*|desk[aie]|deske)$/.test(T[a-1].r))){min=q[0];ok=n}else if(!m&&(q=droga(T,a))&&q[1]===n){m=q[0];ok=n}if(ok)break}
       if(ok){for(let x=0;x<ok;x++)w.add(j-x);j-=ok-1;d=j;continue}
       if(T[j].k==='na'||T[j].k==='po'||T[j].k==='w'&&FIL.test(T[j].r)){if(USUN.test(T[j].r))w.add(j);continue}if(T[j].k==='kon'&&T[j-1]&&T[j-1].k==='cz')continue;if(T[j].k==='sep'&&d>=0&&!m&&droga(T,j-2))continue;break}
     if(d>0&&/^(po|przed)$/.test(T[d-1].r))continue; // „po 30 minutach biegania banan”

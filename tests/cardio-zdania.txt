@@ -60,3 +60,5 @@ rower do pracy 20 minut | Rower 20/0 |
 jogurt 200 g |  | jogurt 200 g
 rolada 40 minut w piekarniku |  | rolada 40 minut w piekarniku
 po 30 minutach biegania banan |  | po 30 minutach biegania banan
+plank 3 minuty rower | Rower 0/0 | plank 3 minuty
+plank 3 minuty rower 20 minut | Rower 20/0 | plank 3 minuty

@@ -121,7 +121,7 @@ czerwona papryka, nie, żółta|^papryka zolta 167 205
 ser żółty, nie, biały chudy|^twarog chudy 113 138
 kanapka z szynką wiejską, nie, drobiową|^chleb pszenny 32 39; ^szynka drobiowa 27 33
 dwa jajka sadzone, nie, gotowane|^jajko 90 110
-sałatka grecka i kawa czarna, nie, biała|^salatka grecka 225 275; ^kawa z 225 275
+sałatka grecka i kawa czarna, nie, biała|^salatka grecka 315 385; ^kawa z 225 275
 200 g ryżu białego, nie, brązowego|^ryz brazowy 180 220
 duża kawa czarna, nie, biała|^kawa z 293 358
 jajko gotowane, nie, sadzone, i chleb|^jajko sadzone 41 51; ^chleb pszenny 32 39
@@ -191,8 +191,8 @@ pyszne ciasto|^ciasto z 90 110
 ciasto świeże, kawa|^ciasto z 90 110; ^kawa czarna 225 275
 ciasto i kawa|^ciasto z 90 110; ^kawa czarna 225 275
 ciasto domowe z jabłkami|^szarlotka 113 138
-pierogi domowe z mięsem|^pierogi z 225 275
-bigos domowy z kiełbasą|^bigos z 270 330
+pierogi domowe z mięsem|^pierogi z 270 330
+bigos domowy z kiełbasą|^bigos z 360 440
 zupa domowa z dyni|^krem z 315 385
 kanapka domowa z serem|^chleb pszenny 32 39; ^ser zolty 27 33
 naleśniki domowe z serem|^nalesniki z 180 220
@@ -209,19 +209,19 @@ kakao domowe z bitą śmietaną|^kakao na 225 275; ^bita smietana 27 33
 # „ten”, „wszystkie”, „druga”, „jeszcze jedno”
 ten kurczak i ryż|^piers z 135 165; ^ryz bialy 180 220
 ta kanapka z serem i kawa|^chleb pszenny 32 39; ^ser zolty 27 33; ^kawa czarna 225 275
-te pierogi i kompot|^pierogi ruskie 225 275; ^kompot z 225 275
+te pierogi i kompot|^pierogi ruskie 270 330; ^kompot z 225 275
 tę zupę pomidorową i chleb|^zupa pomidorowa 360 440; ^chleb pszenny 32 39
 tą pizzę i colę|^pizza margherita 270 330; ^cola 297 363
 tej pizzy pół|^pizza margherita 216 264
 tych pierogów osiem|^pierogi ruskie 202 246
-te same pierogi co wczoraj i kawa|^pierogi ruskie 225 275; ^kawa czarna 225 275
+te same pierogi co wczoraj i kawa|^pierogi ruskie 270 330; ^kawa czarna 225 275
 ten sam jogurt i banan|^jogurt naturalny 135 165; ^banan 108 132
 ta sama owsianka i kawa|^owsianka na 270 330; ^kawa czarna 225 275
-zjadłem wszystkie pierogi|^pierogi ruskie 225 275
-wszystkie pierogi i kompot|^pierogi ruskie 225 275; ^kompot z 225 275
+zjadłem wszystkie pierogi|^pierogi ruskie 270 330
+wszystkie pierogi i kompot|^pierogi ruskie 270 330; ^kompot z 225 275
 wszystkich pierogów nie zjadłem, sześć|^pierogi ruskie 151 185
 nasza zupa pomidorowa i chleb|^zupa pomidorowa 360 440; ^chleb pszenny 32 39
-nasz bigos i chleb|^bigos 270 330; ^chleb pszenny 32 39
+nasz bigos i chleb|^bigos 360 440; ^chleb pszenny 32 39
 oba jabłka i banan|^jablko 328 400; ^banan 108 132
 obie kanapki z serem i herbata|^chleb pszenny 63 77; ^ser zolty 41 50; ^herbata czarna 225 275
 dwa te batony i kawa|^baton proteinowy 108 132; ^kawa czarna 225 275
@@ -233,7 +233,7 @@ ostatni pączek i kawa|^paczek z 63 77; ^kawa czarna 225 275
 druga kawa|^kawa czarna 225 275
 trzecia kawa|^kawa czarna 225 275
 ostatni pączek|^paczek z 63 77
-wszystkie pierogi|^pierogi ruskie 225 275
+wszystkie pierogi|^pierogi ruskie 270 330
 oba jabłka|^jablko 328 400
 obie bułki z masłem|^bulka kajzerka 108 132; ^maslo 18 22
 obydwa banany|^banan 212 260
@@ -405,7 +405,7 @@ koktajl truskawkowy|^koktajl truskawkowy 270 330
 koktajl z truskawkami i jogurtem|^truskawki 135 165; ^jogurt naturalny 135 165
 koktajl z truskawek, bułka z serem|^truskawki 135 165; ^bulka kajzerka 54 66; ^ser zolty 27 33
 sałatka z pomidora i fety|^pomidor 135 165; ^feta 27 33
-sałatka z kurczakiem i kotlet|^salatka z 225 275; ^kotlet mielony 108 132
+sałatka z kurczakiem i kotlet|^salatka z 270 330; ^kotlet mielony 108 132
 surówka z marchewki i jabłka, schabowy|^surowka z 135 165; ^kotlet schabowy 135 165
 sałatka: pomidor, ogórek, feta|^pomidor 135 165; ^ogorek 135 165; ^feta 27 33
 zupa z kluseczkami|^rosol z 360 440
@@ -440,7 +440,7 @@ sałatka i chleb i masło|^salatka jarzynowa 135 165; ^chleb pszenny 32 39; ^mas
 sałatka, chleb i masło|^salatka jarzynowa 135 165; ^chleb pszenny 32 39; ^maslo 9 11
 sałatka jarzynowa i chleb i szynka|^salatka jarzynowa 135 165; ^chleb pszenny 32 39; ^szynka 27 33
 surówka z marchewki i kotlet i ziemniaki|^marchew 72 88; ^kotlet mielony 108 132; ^ziemniaki 225 275
-sałatka grecka i kurczak i ryż|^salatka grecka 225 275; ^piers z 135 165; ^ryz bialy 180 220
+sałatka grecka i kurczak i ryż|^salatka grecka 315 385; ^piers z 135 165; ^ryz bialy 180 220
 szejk białkowy i banan|^odzywka bialkowa 27 33; ^banan 108 132
 szejk i owsianka z bananem|^odzywka bialkowa 27 33; ^owsianka na 270 330
 koktajl i owsianka|^koktajl bananowy 270 330; ^owsianka na 270 330
@@ -471,7 +471,7 @@ ryba smażona|^ryba smazona 135 165
 ryba w panierce|^ryba smazona 135 165
 ryba z ryżem|^dorsz 135 165; ^ryz bialy 180 220
 sałatka z tuńczykiem|^salatka z 135 165
-sałatka cezar|^salatka cezar 270 330
+sałatka cezar|^salatka cezar 315 385
 kawa i ciasto|^kawa czarna 225 275; ^ciasto z 90 110
 makaron z warzywami|^makaron ugotowany 225 275; ^mieszanka warzyw 180 220
 indyk z warzywami|^indyk duszony 270 330
@@ -669,8 +669,8 @@ jajka i chleb, jajek nie zjadłem wszystkich|^jajko 100 100; ^chleb pszenny 35 3
 jajka i chleb, nie zjadłem całego chleba|^jajko 100 100; ^chleb pszenny 35 35
 kawa, kanapka, potem kawa była z mlekiem|^kawa czarna 250 250; ^kanapka z szynka i ser 120 120; ^kawa z mlekiem 250 250
 dwa jajka i dwie bułki, zamiast bułek rogale|^jajko 100 100; ^croissant 120 120
-pierogi ruskie i surówka, a nie, pierogi były z mięsem|^pierogi z miesem 250 250; ^surowka z kapusty .col 150 150
-pierogi i surówka, pierogi były z mięsem|^pierogi z miesem 250 250; ^surowka z kapusty .col 150 150
+pierogi ruskie i surówka, a nie, pierogi były z mięsem|^pierogi z miesem 300 300; ^surowka z kapusty .col 150 150
+pierogi i surówka, pierogi były z mięsem|^pierogi z miesem 300 300; ^surowka z kapusty .col 150 150
 kanapka z szynką i herbata, zamiast szynki był ser|^chleb pszenny 35 35; ^ser zolty gouda 30 30; ^herbata czarna 250 250
 kanapka z szynką i serem i herbata, zamiast szynki był indyk|^chleb pszenny 35 35; ^filet z indyka 50 50; ^ser zolty gouda 30 30; ^herbata czarna 250 250
 makaron z sosem pomidorowym, a nie, zamiast makaronu był ryż|^ryz bialy ugotowany 200 200; ^sos pomidorowy do maka 125 125
@@ -681,7 +681,7 @@ nie było ziemniaków tylko ryż|^ryz bialy ugotowany 200 200
 nie było ziemniaków i kurczak był smażony|^piers z kurczaka smazo 150 150
 kawa bez mleka i kanapka, mleka nie było|^kawa czarna 250 250; ^kanapka z szynka i ser 120 120
 tost z serem i szynką, szynki nie było|^tost z serem 100 100
-sałatka z kurczakiem i jajkiem, zamiast jajka był ser feta|^salatka z kurczakiem 250 250; ^ser feta 50 50
+sałatka z kurczakiem i jajkiem, zamiast jajka był ser feta|^salatka z kurczakiem 300 300; ^ser feta 50 50
 ryż z warzywami i kurczakiem, ryż był brązowy|^ryz brazowy ugotowany 150 150; ^mieszanka warzyw mrozo 200 200; ^piers z kurczaka piecz 150 150
 chleb z masłem i szynką, chleb był razowy|^chleb pszenno-razowy 35 35; ^maslo 10 10; ^szynka 30 30
 dwie kromki chleba z masłem i szynką, chleb był razowy|^chleb pszenno-razowy 70 70; ^maslo 10 10; ^szynka 45 45

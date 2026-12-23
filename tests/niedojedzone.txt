@@ -5,7 +5,7 @@ frytek zostawiłem połowę, burger cały|frytki=75;burger=300
 nie dojadłem zupy|zupa=300
 talerz makaronu, ale nie dojadłem|makaron=188
 rosół z dokładką|rosol=600
-bigos i dokładka|bigos=450
+bigos i dokładka|bigos=600
 podwójna porcja ryżu|ryz=400
 większość burgera|burger=225
 pizza, zjadłem trzy kawałki, resztę zostawiłem|pizza=300
@@ -15,7 +15,7 @@ dojadłem po dziecku pół naleśnika|nalesniki=38
 # te zdania powstały po napisaniu poprawki: za pierwszym razem dobrze było 19 z 23, przedtem 3
 kebab, ale połowę zostawiłam|kebab=200
 kurczak z ryżem i surówką, surówki nie dojadłam|piers;ryz=200;surowka=113
-pierogi ruskie, nie zjadłem połowy|pierogi=125
+pierogi ruskie, nie zjadłem połowy|pierogi=150
 lasagne, zostawiłem trochę|lasagne=280
 dwa kotlety mielone i puree, puree nie skończyłem|kotlet mielony=240;puree=150
 zupa pomidorowa z dokładką i kompot|zupa=600;kompot=250
@@ -27,7 +27,7 @@ burger z frytkami, frytki zostawiłem|burger=300;-frytki
 burger z frytkami, ale nie dałem rady skończyć frytek|burger=300;frytki=113
 owsianka, nie dojadłam, kawa z mlekiem|owsianka=225;kawa=250
 piwo, połowy nie wypiłem|piwo=250
-sałatka grecka i bułka, zostawiłem pół bułki|salatka grecka=250;bulka=30
+sałatka grecka i bułka, zostawiłem pół bułki|salatka grecka=350;bulka=30
 naleśniki z serem, jednego nie dojadłem|nalesniki
 karkówka z grilla, chleb i pół ogórków|karkowka;chleb;ogorek
 jajecznica i pół kromki chleba|jajecznica;chleb=18

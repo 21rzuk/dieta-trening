@@ -17,6 +17,6 @@ const pisz=async t=>{await p.locator('#q').fill(t);await wait(400)};
 await posilek(p,1);await p.locator('[data-a=add][data-m="1"]').tap();await p.locator('#q').tap();
 await pisz('schabowy z ziemniakami, zostawiłem połowę ziemniaków');ok(/Kotlet schabowy[^|]*150 g[^|]*\| Ziemniaki bez reszty 125 g/i.test(await W()),'lista z dopiskiem: '+await W());if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/niedojedzone-'+scheme+'.png'});
 await pisz('burger, połowę zostawiłem');ok(/^Burger domowy bez reszty 150 g/i.test(await W()),'jedna rzecz też: '+await W());
-await pisz('na śniadanie owsianka, nie dojadłem, na obiad pierogi z dokładką');ok(/Owsianka[^|]*225 g[^|]*\| Pierogi ruskie z dokładką 375 g/i.test(await W()),'każdy posiłek osobno: '+await W());
-await p.locator('[data-a=zdAdd]').tap();await wait(300);ok(/0 Owsianka na mleku 225, 1 Pierogi ruskie 375/.test(await it()),'w dzienniku: '+await it());
+await pisz('na śniadanie owsianka, nie dojadłem, na obiad pierogi z dokładką');ok(/Owsianka[^|]*225 g[^|]*\| Pierogi ruskie z dokładką 450 g/i.test(await W()),'każdy posiłek osobno: '+await W());
+await p.locator('[data-a=zdAdd]').tap();await wait(300);ok(/0 Owsianka na mleku 225, 1 Pierogi ruskie 450/.test(await it()),'w dzienniku: '+await it());
 ok(!errs.length,'bez błędów'+(errs.length?': '+errs[0]:''));await b.close();console.log(fails?fails+' błędów':'Wszystko dobrze');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

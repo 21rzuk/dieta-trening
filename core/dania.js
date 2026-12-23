@@ -20,7 +20,7 @@ Chłodnik litewski|52|3.4|2.1|5.1|300
 Flaki wołowe (zupa)|49|4.9|2.3|2.1|350
 Zupa ziemniaczana|46|1.2|2.2|5.6|350
 Kotlet mielony|323|16|24.7|8.2|120
-Kotlet de volaille|302|20.4|19|12|200
+Kotlet de volaille|302|20.4|19|12|150
 Kotlet z piersi kurczaka panierowany|242|22.4|11.2|12.1|150
 Schab pieczony ze śliwką|220|25.7|9.2|7.6|150
 Karkówka pieczona|258|21.7|17.9|1.2|150
@@ -46,7 +46,7 @@ Ryba smażona w panierce|215|18.1|10.6|11|150
 Śledź w śmietanie|189|7.9|13.5|8.6|150
 Śledź w oleju z cebulą|329|9.7|28.7|8|100
 Ryba po grecku z dorsza|107|8.7|4.8|7.6|200
-Pierogi z kapustą i grzybami|148|3.9|3|26.6|250
+Pierogi z kapustą i grzybami|148|3.9|3|26.6|300
 Pierogi z serem na słodko|196|10.8|2.5|32.2|250
 Pierogi z jagodami|162|3.7|2.2|32.4|250
 Pierogi leniwe|210|14.7|7.1|21.3|250
@@ -68,8 +68,8 @@ Naleśniki (same)|185|7.2|6.3|25|150
 Krokiety z kapustą i grzybami|156|5.2|7.7|16.8|200
 Krokiety z mięsem|252|10.4|15.2|18.1|200
 Gołąbki z ryżem i mięsem (bez sosu)|131|6.9|7.2|9.7|250
-Fasolka po bretońsku z kiełbasą|149|8|6.2|15.9|300
-Bigos z kiełbasą i mięsem|129|6.4|8.8|6.4|300
+Fasolka po bretońsku z kiełbasą|149|8|6.2|15.9|400
+Bigos z kiełbasą i mięsem|129|6.4|8.8|6.4|400
 Kapusta zasmażana|87|2.6|6|5.9|200
 Fasolka szparagowa z bułką tartą|92|2.4|4.9|10.9|200
 Mizeria|54|1.2|4.2|3.7|150
@@ -77,8 +77,8 @@ Surówka z marchewki i jabłka|50|0.7|0.2|12.3|150
 Surówka z kapusty (coleslaw)|120|1.3|10.6|5.9|150
 Surówka z kiszonej kapusty|59|0.9|3.6|6.5|150
 Buraczki zasmażane|81|1.9|2.7|13.4|150
-Sałatka grecka|97|2.9|7.9|4.5|250
-Sałatka cezar z kurczakiem|173|14|9.6|7.8|300
+Sałatka grecka|97|2.9|7.9|4.5|350
+Sałatka cezar z kurczakiem|173|14|9.6|7.8|350
 Sałatka z tuńczykiem i makaronem|170|8.1|8.7|15.4|300
 Sałatka z jajkiem i szczypiorkiem|205|9|17.1|3.6|150
 Pasta jajeczna|237|10.5|20.8|1.3|50
@@ -110,7 +110,7 @@ Pizza z szynką i pieczarkami|235|11|9.4|26.6|300
 Tortilla z kurczakiem i warzywami|130|12.4|2.9|13.6|250
 Makaron z sosem pomidorowym|125|4.9|1.8|22.1|350
 Makaron carbonara|203|11.6|7.9|21|350
-Makaron ze szpinakiem i fetą|149|5.5|6.3|18.1|350
+Makaron ze szpinakiem i fetą|149|5.5|6.3|18.1|300
 Makaron z kurczakiem w sosie śmietanowym|149|11.3|4.1|16.4|350
 Lasagne|193|10.9|10|14.2|350
 Risotto z kurczakiem|111|7.1|2.9|13.5|350
@@ -161,7 +161,7 @@ Mazurek kajmakowy|455|7.6|23.5|54.5|60
 Jajko faszerowane|200|10.3|16.7|1.7|60
 Tatar wołowy|136|17|7.1|1.1|120
 Koreczki (ser, szynka, oliwka)|232|18.5|16.6|2|12
-Szaszłyk z karkówki|235|16.4|16.9|3.6|150
+Szaszłyk z karkówki|235|16.4|16.9|3.6|200
 Grzane wino|85|0.2|0|6|200
 Tort śmietankowy|302|5|15|36.3|120
 Sos boloński|131|8.6|8.1|5.5|200
@@ -218,7 +218,7 @@ Nachosy z serem|324|10.5|15.9|36.9|180
 Tacos z wołowiną|199|14.9|9.7|13|200
 Pancakes|248|7.8|9.7|32.5|150
 Syrniki|222|16.3|9.3|17.9|150
-Pierogi ze szpinakiem|168|6.1|4.8|25.5|250
+Pierogi ze szpinakiem|168|6.1|4.8|25.5|300
 Pierogi z truskawkami|153|3.7|2.2|29.8|250
 Papryka faszerowana|133|6.5|8|8.9|300
 Cukinia faszerowana|127|7|8|7|300

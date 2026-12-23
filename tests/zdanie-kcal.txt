@@ -331,7 +331,7 @@ Zjadłam trzy pierogi z kapustą i grzybami i miseczkę barszczu.|180|420
 Talerz makaronu z sosem bolońskim i trochę parmezanu.|450|850
 Pół bagietki z serem camembert i winogrona.|450|850
 Kubek kakao i dwie kromki chałki z masłem.|400|700
-Sałatka Cezar z kurczakiem, taka średnia.|300|600
+Sałatka Cezar z kurczakiem, taka średnia.|350|700
 Kurczak w sosie słodko-kwaśnym z ryżem, normalna porcja.|450|850
 Zjadłem tylko jabłko i dwa wafle ryżowe.|130|200
 Dwa jajka na miękko, kromka chleba, masło i herbata.|270|430
@@ -445,7 +445,7 @@ sernik od Basi i kawa|300|430
 gulasz babci Heli i ogórek kiszony|330|470
 karp wujka Staszka z ziemniakami|300|460
 schabowy u Marka i surówka|480|640
-bigos teściowej i chleb|330|480
+bigos teściowej i chleb|380|600
 makaron od mamy i dwa jajka|460|600
 # święta: Wigilia, święta i Sylwester (23.12.2026), na tych poprawiana
 barszcz z uszkami, karp smażony i ziemniaki|560|800
@@ -492,7 +492,7 @@ na wigilii firmowej barszcz i pierogi|440|660
 kawa latte, mleko 100 ml >> kawa z mlekiem|40|90
 kawa latte, mleko 100 ml >> kawusia z mlekiem i ciastko|90|220
 drożdżówka, ser feta 50 g >> drożdżówka z serem|230|340
-sałatka gyros, pierś z kurczaka pieczona >> sałatka z kurczakiem|200|420
+sałatka gyros, pierś z kurczaka pieczona >> sałatka z kurczakiem|250|550
 tuńczyk w sosie własnym, sałatka grecka >> sałatka z tuńczykiem|150|360
 tost francuski, ser gouda 30 g >> tost z serem|200|360
 naleśniki, ser na grill 80 g >> naleśniki z serem|300|480
@@ -580,7 +580,7 @@ barszcz czerwony z uszkami|120|400
 krupnik i kromka chleba|200|400
 ogórkowa i dwie kromki chleba|250|450
 zupa krem z dyni z grzankami|150|400
-sałatka grecka i bagietka|300|600
+sałatka grecka i bagietka|350|700
 sałatka cezar z kurczakiem|350|650
 sałatka z tuńczykiem i jajkiem|200|500
 sałatka jarzynowa i chleb|250|500
@@ -748,7 +748,7 @@ pierś z indyka z kaszą i brokułami|300|620
 stek z sałatką|300|700
 żeberka w sosie bbq z frytkami|650|1200
 udko pieczone z ziemniakami|400|900
-bigos i dwie kromki chleba|300|620
+bigos i dwie kromki chleba|400|720
 placki ziemniaczane z cukrem|350|720
 budyń z sokiem|180|420
 kisiel i jabłko|150|330

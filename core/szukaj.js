@@ -60,7 +60,7 @@ export function szukaj(raw,o){const Q=zwykle(raw,o.BASE);if(!Q.length)return szu
   return b?{L:[...new Set([...b.L.slice(0,3),...(w.s<33?w.L:[]),...b.L])].slice(0,o.ile||60),typo:false,s:b.s}:szukajD(raw,o)}
 
 function szukajW(raw,{moje=[],BASE,L=null,ile=60,dosl=0}){
-  const q=nz(raw).trim().replace(/\bkeczup/,'ketchup').replace(/\b(mc) (?!d)/,'$1'),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
+  const q=nz(raw).trim().replace(/\bkeczup/,'ketchup').replace(/\b(mc) (?!d)/,'$1').replace(/\b(7 up|7 days|4 move|3 bit)/,x=>x.replace(' ','')),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
   if(ws.some(w=>w.length>2))rdzenie(BASE,L);
   // inne formy tego samego słowa; krótkich i liczb nie odmieniamy
   const inne=ws.map(w=>w.length<3||!/^[a-z]+$/.test(w)?[]:(R.formy.get(stem(w))||[]).filter(x=>!x.startsWith(w)&&x.startsWith(w.slice(0,2)))); // „pepsi” to nie „cola”, choć w zdaniu o posiłku tak

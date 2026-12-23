@@ -1,5 +1,8 @@
 {
  "teksty": {
+  "Dla zaawansowanych": "Advanced",
+  "Klucz API zapisany": "API key saved",
+  "Z własnym kluczem API Anthropic": "With your own Anthropic API key",
   "Inna": "Other",
   "W treningu › na dole": "During a workout › at the bottom",
   "Przy pizzy, burgerze i kebabie czekają cztery liczby do wyboru. Możesz też wpisać „pizza 700 kcal”.": "Pizza, burgers and kebabs come with four numbers to pick from. You can also type “pizza 700 kcal”.",
@@ -2136,6 +2139,7 @@
   "McDonald's"
  ],
  "kod": [
+  "zaaw",
   "kin",
   "#kin",
   "typu",

@@ -116,6 +116,8 @@ ok(await p.locator('#sheet [data-a=skan]').count()===1&&await p.locator('#sheet 
 await p.locator('#sheet [data-a=close]').click();await p.waitForTimeout(150);
 await p.locator('[data-a=settings]').first().click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=dieta]').click();await p.waitForTimeout(150);
 {const t=await p.locator('#sheet').textContent();ok(t.includes('Promocje z gazetek')&&!t.includes('Makro ze zdjęcia')&&await p.locator('#aik,[data-a=aiOn]').count()===0,'aplikacja: w Ustawieniach (Dieta) bez makro ze zdjęcia')}
+await p.locator('#sheet .top [data-a=settings]').click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=info]').click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=zaaw]').click();await p.waitForTimeout(150);
+ok(await p.locator('#sheet [data-s=uwagi]').count()===1&&await p.locator('[data-a=aiOn]').count()===0,'aplikacja: „Dla zaawansowanych” też bez makro ze zdjęcia');await p.locator('#sheet .top [data-a=settings]').click();await p.waitForTimeout(150);
 await p.locator('#sheet .top [data-a=settings]').click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=dane]').click();await p.waitForTimeout(150);
 await p.locator('[data-a=wipeAsk]').click();await p.waitForTimeout(150);
 {const t=await p.locator('#sheet').textContent();ok(t.includes('kopie dzienne z folderu Kopie')&&!t.includes('klucz API'),'aplikacja: „Usuń wszystkie dane” mówi o kopiach dziennych')}

@@ -302,7 +302,7 @@ await tap('[data-a=finish]');await p.waitForTimeout(300);ok((await p.locator('#s
 // 12. makro ze zdjęcia lub opisu (Claude podstawiony)
 await tap('[data-t=dieta]');await tap('[data-a=add][data-m="2"]');
 ok(await p.locator('#sheet [data-a=ai]').count()===0,'AI bez klucza: w Dodaj nie ma „Zdjęcie lub opis”');await tap('#sheet [data-a=close]');
-await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=aiOn]');
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=info]');await tap('[data-a=settings][data-s=zaaw]');await tap('[data-a=aiOn]');
 const KEY='sk-ant-test-'+'0'.repeat(24);await p.fill('#aik',KEY);await tap('[data-a=aiSave]');
 ok(!(await p.evaluate(k=>(localStorage.getItem('fit.v1')||'').includes(k),KEY))&&(await p.evaluate(()=>JSON.parse(localStorage.getItem('fit.ai')).model))==='claude-opus-5-5','klucz API tylko w fit.ai, nie w danych ani kopii; domyślnie Opus 5.5');
 await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.fill('#ait','2 jajka sadzone i kromka chleba');await tap('[data-a=aiGo]');

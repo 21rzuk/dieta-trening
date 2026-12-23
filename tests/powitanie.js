@@ -122,10 +122,11 @@ const m=await sheet();ok(['Dieta','Dane','O aplikacji'].every(x=>m.includes(x))&
 ok(m.includes('Bez celu kalorii'),'menu Ustawień: Dieta bez celu kalorii');
 await shot('65-ustawienia');
 await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
-ok(await p.locator('#sheet #aik').count()===0&&await p.locator('#sheet [data-a=aiOn]').count()===1&&await p.locator('#sheet [data-a=promoOn]').count()===1,'Dieta: makro ze zdjęcia i promocje do włączenia');
+ok(await p.locator('#sheet #aik,#sheet [data-a=aiOn]').count()===0&&await p.locator('#sheet [data-a=promoOn]').count()===1,'Dieta: promocje do włączenia, bez klucza API');
 ok(await p.locator('#sheet #sk').count()===0&&/Cel kalorii\s*Bez celu/.test(await sheet()),'Dieta: bez celu jeden wiersz „Bez celu”, bez pustych pól');
 await shot('66-ustawienia-dieta');
-await tap('[data-a=aiOn]');await p.waitForTimeout(150);ok(await p.locator('#sheet #aik').count()===1,'„Włącz” pokazuje pole klucza API');
+await tap('#sheet .top [data-a=settings]');await tap('[data-a=settings][data-s=info]');ok(!/klucz|uwagi/i.test(await sheet()),'O aplikacji: bez klucza i strony na uwagi, jest „Dla zaawansowanych”');await tap('[data-a=settings][data-s=zaaw]');await p.waitForTimeout(150);await shot('66-zaawansowane');
+await tap('[data-a=aiOn]');await p.waitForTimeout(150);ok(await p.locator('#sheet #aik').count()===1,'„Makro ze zdjęcia” pokazuje pole klucza API');await tap('#sheet .top [data-a=settings]');ok(await p.locator('#sheet [data-a=aiOn]').count()===1,'strzałka wraca o jeden arkusz');await tap('[data-a=aiOn]');
 await p.fill('#aik','sk-ant-test-'+'0'.repeat(24));await tap('[data-a=aiSave]');await p.waitForTimeout(150);
 await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);ok(await p.locator('#sheet [data-a=ai]').count()===1,'z kluczem „Zdjęcie lub opis” wraca do Dodaj');await tap('#sheet [data-a=close]');
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=promoOn]');await p.waitForTimeout(300);

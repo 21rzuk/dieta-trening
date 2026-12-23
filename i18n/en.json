@@ -1,5 +1,8 @@
 {
  "teksty": {
+  "aria-label=\"Moja porcja w procentach\"": "aria-label=\"My portion in percent\"",
+  "Ktoś je to samo? Pokaż kod": "Someone eating the same? Show a code",
+  "Przy pierwszym zdjęciu pobierze się do {0} MB, potem działa bez internetu.": "The first photo downloads up to {0} MB, then it works offline.",
   "Dla zaawansowanych": "Advanced",
   "Klucz API zapisany": "API key saved",
   "Z własnym kluczem API Anthropic": "With your own Anthropic API key",
@@ -1514,7 +1517,6 @@
   "Pompki": "Push-up",
   "Pompki tyłem": "Bench dip",
   "PaddleOCR (modele), Apache 2.0": "PaddleOCR (models), Apache 2.0",
-  "Pierwsze zdjęcie pobierze czytnik (do {0} MB), potem działa bez internetu.": "The first photo downloads the reader (up to {0} MB), then it works offline.",
   "Kod": "Barcode",
   "Etykieta": "Label",
   "Kalorie": "Calories",
@@ -1795,7 +1797,6 @@
   "Pokazujesz kod, druga osoba celuje aparatem i ma cały plan albo ten sam obiad.": "You show a code, the other person points their camera at it and has the whole plan or the same lunch.",
   "Trening › ⋯ przy planie › Podaj plan, a posiłek: Dodaj › Skanuj › Kod": "Workout › ⋯ next to a plan › Share plan, and a meal: Add › Scan › Barcode",
   "{0}Podaj plan": "{0}Share plan",
-  "Podaj komuś posiłek": "Share a meal",
   "Najpierw zapisz zmiany w planie": "Save your changes to the plan first",
   "Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Bez Szlifu wystarczy zwykły aparat.": "The other person taps “+ Add”, “Scan”, “Barcode” and points the camera at this code. Without Szlif, the regular camera app is enough.",
   "Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Potem ustawia swoją porcję.": "The other person taps “+ Add”, “Scan”, “Barcode” and points the camera at this code. Then they set their own portion.",

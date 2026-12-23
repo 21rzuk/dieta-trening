@@ -476,3 +476,39 @@ kolana w zwisie 3x12 |  |  | Unoszenie kolan w zwisie: -x12*3
 brzuch nogi do drążka 3x10 |  |  | Unoszenie nóg w zwisie: -x10*3
 ława 4x8 80 z zapasem na dwa, wiosło 3x10 60 |  |  | Wyciskanie sztangi na ławce: 80x8*4; ?Wiosłowanie sztangą: 60x10*3
 12 dni temu ława 5x5 100 |  | -12 | Wyciskanie sztangi na ławce: 100x5*5
+# zapis z kartki
+ława 3x55 3x65 3x75 |  |  | Wyciskanie sztangi na ławce: 55x3 65x3 75x3
+ława 1x90 1x95 1x100kg |  |  | Wyciskanie sztangi na ławce: 90x1 95x1 100x1
+ława 3x 55/8 |  |  | Wyciskanie sztangi na ławce: 55x8*3
+ohp 30/9, 30/8, 30/6, 27,5/8 |  |  | Wyciskanie żołnierskie (OHP): 30x9 30x8 30x6 27.5x8
+ściąganie drążka 70/8, /7, /6 |  |  | Ściąganie drążka wyciągu: 70x8 70x7 70x6
+ława 12/60, 10/70, 8/80 |  |  | Wyciskanie sztangi na ławce: 60x12 70x10 80x8
+ława 80kg/8, 85kg/6 |  |  | Wyciskanie sztangi na ławce: 80x8 85x6
+ława 8/8/7/6 80 kg |  |  | Wyciskanie sztangi na ławce: 80x8*2 80x7 80x6
+wykroki 3x 10/10 20 kg |  |  | ?Wykroki z hantlami: 20x10*3
+ława 3x8/12 60 kg |  |  | Wyciskanie sztangi na ławce: 60x8*3
+podciąganie 8/8/7 |  |  | Podciąganie na drążku: -x8*2 -x7
+przysiad 20x12p 30x12p 40x12p |  |  | Przysiad ze sztangą: 20x12 30x12 40x12
+ława 7,5x12 10x10 12,5x8 |  |  | Wyciskanie sztangi na ławce: 7.5x12 10x10 12.5x8
+wyciskanie sztangielek na skosie 24x9x2 28x7 |  |  | Wyciskanie hantli na skosie: 24x9*2 28x7
+przysiad 5x3-5 70x5/80x5/90x4/95x3/100x2 |  |  | Przysiad ze sztangą: 70x5 80x5 90x4 95x3 100x2
+ława 4x8 60kg/65kg/70kg/75kg x6 |  |  | Wyciskanie sztangi na ławce: 60x8 65x8 70x8 75x6
+ława 4x6 ---> 70kg x 6,6,5,5 |  |  | Wyciskanie sztangi na ławce: 70x6*2 70x5*2
+wyciskanie żołnierskie 3x5 40 -> 42,5 -> 45 |  |  | Wyciskanie żołnierskie (OHP): 40x5 42.5x5 45x5
+wznosy bokiem 14kg x9x9, 10kg x12x12 |  |  | Wznosy bokiem: 14x9*2 10x12*2
+przysiad 100kg x5x5, martwy 120kg x8x3 |  |  | Przysiad ze sztangą: 100x5*5; Martwy ciąg: 120x8*3
+podciąganie nachwytem: x6x5x5x4 |  |  | Podciąganie na drążku: -x6 -x5*2 -x4
+wyciskanie hantli siedząc 12/16/20/20 kg x 6 |  |  | Wyciskanie hantli siedząc: 12x6 16x6 20x6*2
+wznosy bokiem 6kg x12 powt. x4 s. |  |  | Wznosy bokiem: 6x12*4
+ława: a) 60kgx10 b) 70kgx8 c) 80kgx6 |  |  | Wyciskanie sztangi na ławce: 60x10 70x8 80x6
+ława 90 kg - 10 pow. 95 kg - 8 pow. 95 kg - 7 pow. |  |  | Wyciskanie sztangi na ławce: 90x10 95x8 95x7
+dipsy 8x CC, 8x 5 kg, 6x 7,5 kg |  |  | Pompki na poręczach: -x8 5x8 7.5x6
+drążek cc+7,5kg x 6,6,5 |  |  | Podciąganie na drążku: 7.5x6*2 7.5x5
+WL: 55x10 65x8 75x5 |  |  | Wyciskanie sztangi na ławce: 55x10 65x8 75x5
+hip thrust 1 x rozgrzewka 20kg, 3 x 12 50kg |  |  | Hip thrust: 50x12*3
+prostowanie przedramion na wyciągu górnym 3x12 25 |  |  | Prostowanie ramion na wyciągu: 25x12*3
+uginanie nadgarstków na wyciągu 3x15 20 |  |  | ?własne uginanie nadgarstków na wyciągu: 20x15*3
+przysiad 3s x 5p x 100kg |  |  | Przysiad ze sztangą: 100x5*3
+przy mojej wadze 82 kg ława 4x5x90 |  |  | Wyciskanie sztangi na ławce: 90x5*4
+fronty 4x6 70, wyciskanie sztangi nad głowę 4x6 40 |  |  | Przysiad ze sztangą z przodu: 70x6*4; Wyciskanie żołnierskie (OHP): 40x6*4
+prostowanie nóg 4x8 6 kostek |  |  | Prostowanie nóg siedząc: 6x8*4

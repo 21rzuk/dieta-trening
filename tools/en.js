@@ -88,7 +88,7 @@ const LATKI = {
     [/import \{kupione\}[^\n]*\nimport \{lodowka[^\n]*\n/, ''],
     [/function zLodowki[\s\S]*?(?=export function propozycje)/, ''],
     [/  const z=zLodowki[^\n]*\n/, ''],
-    ["?1:2).join", '?3:4).join'], ['|we)$/', '|we|with|in|on|of)$/'], // po angielsku najważniejsze słowo stoi na końcu („Chicken breast”)
+    ["?1:2)||", '?3:4)||'], ['|dla)$/', '|dla|with|in|on|of)$/'], // po angielsku najważniejsze słowo stoi na końcu („Chicken breast”)
     [".replace(/^./,x=>x.toLowerCase())", '']],
   'ui/tasma.js': [["/nog/i.test(type)", "/leg|nog/i.test(type)"]], // rodzaj treningu z nazwy: „Legs”
   'ui/app.js': [

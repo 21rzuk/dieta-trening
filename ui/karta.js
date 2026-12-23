@@ -14,13 +14,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},ost={},po=null,lp=[]; // ost: propozycje takie, jak narysowane; po: świeżo wpisana karta {k, m, ids, z: składnik do zamiany}; lp: narysowane poprawki
 const TY=[0,1,2,3],Jak=k=>'J'+jak(k).slice(1);
 /* Na karcie ma być widać cały zestaw, więc nazwy są jak w mowie: „Kurczak, ryż, brokuł”. Sposób przygotowania, procenty i gramy widać na liście zaraz po stuknięciu. */
-const CECHA=/^(surow|such|ugotowan|gotowan|pieczon|smażon|duszon|grillowan|wędzon|panierowan|naturaln|śwież|domow|biał|żółt|czarn|pszenn|chud|półtłust|tłust|drobiow|kremow|light|mrożon|instant)(y|a|e|i)?$|%$/i;
+const CECHA=/^(surow|such|ugotowan|gotowan|pieczon|smażon|duszon|grillowan|wędzon|panierowan|naturaln|śwież|domow|biał|żółt|czarn|pszenn|chud|półtłust|tłust|drobiow|kremow|mrożon|instant)(y|a|e|i)?$|%$/i;
 const DWA=/^(masło|hot|ice|(ptasi|czekoladow|młod|grzan|biał|bit|czarn|czerwon|zielon|żółt|suszon|wegańsk|kruch|dzik|domow|śwież|pieczon|smażon|gotowan|duszon|wędzon|kiszon|marynowan|mrożon|słodk|mał|duż|gorąc|zimn)(y|a|e|i|ie)) /i; // pierwsze słowo samo nic nie mówi
 let ZNANE;
 export const krotka=(n,ile)=>{const s=short(n).replace(/ \([^)]*\)/g,'').split(',')[0].replace(/\s+/g,' ').trim()||n,m=/^(?:pierś|filet|udko|udka|udo|podudzie|polędwiczki) (?:z|ze) (kurczak|indyk)a/i.exec(s);if(m)return m[1][0].toUpperCase()+m[1].slice(1);const d=/^(?:kotlet|zupa) (\p{L}+[ya])(?= |$)/iu.exec(s);if(d)return d[1][0].toUpperCase()+d[1].slice(1); // „Schabowy”, „Pomidorowa”
   const po=/^\S+ (?:po|de) \S+/.exec(s);if(po)return po[0]; // „Ryba po grecku”: bez końca to inne danie
   const w=s.split(' '),swoj=!(ZNANE||(ZNANE=new Set(BASE.map(f=>f.name)))).has(n);if(swoj&&w.length<4)return s; // „Big Mac”, „Kotlet babci Zosi”: nazwę spoza listy podstawowej zna tylko ten, kto ją je, więc zostają trzy słowa
-  const i=w.findIndex((x,j)=>j&&/^(z|ze|na|w|we|do|bez|od|pod|dla)$/.test(x));if(swoj)return w.slice(0,i===1?4:i>1?Math.min(i,3):3).join(' ').replace(/( (z|ze|na|w|we|do|bez|i|\d+|[^\p{L}\d]+))+$/u,'');return w.slice(0,i>0?i:w.length).filter((x,j)=>!j||!CECHA.test(x)&&x!=='typu').slice(0,ile>2&&!DWA.test(s)?1:2).join(' ')};
+  const i=w.findIndex((x,j)=>j&&/^(z|ze|na|w|we|do|bez|od|pod|dla)$/.test(x));if(swoj)return w.slice(0,i===1?4:i>1?Math.min(i,3):3).join(' ').replace(/( (z|ze|na|w|we|do|bez|i|\d+|[^\p{L}\d]+))+$/u,'');return w.slice(0,i>0?i:w.length).filter((x,j)=>!j||!CECHA.test(x)&&x!=='typu').filter((x,j)=>j<(ile>2&&!DWA.test(s)?1:2)||/^(zero|light)$/i.test(x)).join(' ')}; // „Cola zero” to nie cola
 const zestaw=it=>{const N=new Set(it.map(i=>i.name));return N.size<2?names(it):names(it.map(i=>({name:krotka(i.name,N.size)}))).split(' · ').map((x,j)=>j?x.replace(/^\p{Lu}(?=\p{Ll})/u,c=>c.toLowerCase()):x).join(', ')};
 function zLodowki(k){ // tylko dziś i tylko przy najbliższym posiłku
   if(k!==today()||!kupione().length)return{L:[]};return lodowka({nie:TY.flatMap(m=>typowe(m,k).map(t=>t.it.map(i=>i.name)))})}

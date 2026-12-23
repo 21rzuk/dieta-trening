@@ -349,6 +349,25 @@ function inne(w,c,gr,J,dwa){const drugi=/ (such|surow)/.test(c.n)?/ (ugotowan|pi
   for(const x of[...w.o.wsz].sort((a,b)=>b.p-a.p))if(o.length<2&&x.p>w.o.p-.4&&rozne(x.c))o.push(x.c.f);
   return o.map(({name,kcal,p,f,c})=>({name,kcal,p,f,c}))}
 
+/* „na śniadanie owsianka, na obiad schabowy, wieczorem jogurt”: cały dzień naraz. Oddaje [{m: posiłek jak w MEALS, txt}] albo null, gdy nikt nie mówi, do czego to było.
+   m = -1: słowa sprzed pierwszej nazwy posiłku, czyli ten, do którego ktoś właśnie dodaje. Same pory („rano kawa”) liczą się dopiero obok drugiej pory albo posiłku. */
+const PORY=[[/^drugie sniadani/,3,1],[/^(po (sniadaniu|obiedzie|kolacji)|przed snem|miedzy posilkami|w miedzyczasie|po poludniu)$/,3,0],[/^sniadani/,0,1],[/^(obiad|lunch)/,1,1],[/^kolacj/,2,1],[/^(przekask|podwieczor|deser)/,3,1],[/^(z rana|rano|nad ranem)$/,0,0],[/^w poludnie$/,1,0],[/^(wieczorem|na wieczor)$/,2,0]];
+export function dzienZ(tekst){
+  const src=String(tekst??''),re=/(?<![\p{L}\d])(?:(na|do|w|w czasie|podczas)\s+)?(drugie śniadanie|drugie sniadanie|drugiego śniadania|śniadani[eau]|sniadani[eau]|obiad(?:u|em)?|obiedzie|lunch(?:u|em)?|kolacj[aęeią]|przekąsk[aęiąe]|przekask[aeio]|podwieczor(?:ek|ku|kiem)|deser(?:u|em)?|po śniadaniu|po sniadaniu|po obiedzie|po kolacji|przed snem|między posiłkami|w międzyczasie|po południu|po poludniu|z rana|rano|w południe|w poludnie|wieczorem|na wieczór|na wieczor)(?![\p{L}])(\s*[:\-–]\s*)?/giu;
+  let H=[],x,wykaz=0;while(x=re.exec(src)){const t=nz(x[2]),p=PORY.find(p=>p[0].test(t));if(!p)continue;
+    const przod=/(^|[.,;\n]|\bi|\ba|\boraz|\bpotem)\s*$/i.test(src.slice(0,x.index)); // „obiad: kurczak”, „…, obiad kurczak”, „śniadanie owsianka obiad spaghetti”
+    const gola=p[2]&&!x[1]&&!x[3];if(gola&&(/^deser/.test(t)||!przod&&!wykaz))continue;if(gola)wykaz=1;
+    H.push({m:p[1],a:x.index,b:re.lastIndex,pewna:p[2]&&x[1]?.toLowerCase()!=='do'})}
+  if(new Set(H.map(h=>h.m)).size<2)H=H.filter(h=>h.pewna);
+  if(!H.length)return null;
+  const tresc=s=>slowa(nz(s)).some(r=>!WYP.test(r)&&!JADL.test(r)&&!PRZYIM.test(r)&&!/^(i|nic|nie|brak)$/.test(r)),pop=s=>s.replace(/^[\s,.;:–-]+|[\s,;:–-]+$/g,'').replace(/[\s,.;]+(a|i|oraz|potem|a potem|to)$/i,'').replace(/[\s,;]+$/,'');
+  const O=[],daj=(m,s)=>{s=pop(s);if(!tresc(s))return;const o=O.find(o=>o.m===m);if(o)o.txt+=', '+s;else O.push({m,txt:s})};
+  const przed=src.slice(0,H[0].a),za=src.slice(H[H.length-1].b);
+  if(tresc(przed)&&!tresc(za))H.forEach((h,i)=>daj(h.m,src.slice(i?H[i-1].b:0,h.a))); // „owsianka na śniadanie, schabowy na obiad”
+  // „kebab na obiad, a na kolację herbata”: kebab do obiadu; „zjadłem banana, na obiad…, na kolację…”: to, co przed obiadem, było śniadaniem
+  else{daj(H.length>1&&!tresc(src.slice(H[0].b,H[1].a))?H[0].m:H.length>1&&H[0].m===1?0:H.length>1||/[,.;]\s*(a|i|oraz|potem|a potem)?\s*$/i.test(przed)?-1:H[0].m,przed);H.forEach((h,i)=>daj(h.m,src.slice(h.b,H[i+1]?.a)))}
+  return O.length?O:null}
+
 /* Czy pole ma pokazać listę do dodania obok zwykłego szukania. Dwa produkty bez żadnego sygnału („jogurt truskawka”, „tortilla z kurczakiem”)
    to dalej szukanie jednego; sygnałem jest ilość, „i”, przecinek, „zjadłem” albo trzeci produkt.
    0: szukanie, 1: posiłek, chyba że jest produkt o takiej nazwie („pizza cztery sery”), 2: posiłek, bo części rozdziela „i” albo przecinek. */

@@ -137,7 +137,7 @@ const LATKI = {
     [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
-    [/import \{zMenu\}[^\n]*\n/, ''], [/import \{mowa,powtorki\}[^\n]*\n/, ''], [/import \{poprawkaZ\}[^\n]*\n/, ''], [/  popZap\(\)[\s\S]*?(?=  zdAdd\(\))/, ''], [/const mowB=[^\n]*\n/, "const mowB=()=>'';\n"], [/  \/\* Mówienie: [\s\S]*?pisz\(t\)\},\n/, ''],
+    [/import \{zMenu\}[^\n]*\n/, ''], [/import \{mowa,powtorki\}[^\n]*\n/, ''], [/import \{poprawkaZ\}[^\n]*\n/, ''], [/  popNowe\(\)[\s\S]*?(?=  zdAdd\(\))/, ''], [/const mowB=[^\n]*\n/, "const mowB=()=>'';\n"], [/  \/\* Mówienie: [\s\S]*?pisz\(t\)\},\n/, ''],
     [/const zSieci2=[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'',popZ=()=>'',porK=raw=>samoK(raw);\n"],
     [/\/\* -+ paragon: [\s\S]*?(?=\/\* -+ własny produkt ze zdjęcia etykiety)/, 'const par=null;\n'],
     ["if(parItem&&!edit)return parPick(f);", ""],

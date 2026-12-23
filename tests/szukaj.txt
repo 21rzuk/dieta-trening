@@ -413,3 +413,12 @@ pizza z kolegami|^pizza|150|450
 lody na spacerze|^lody|50|200
 pączek w biurze|^paczek|50|100
 ciasto od sąsiadki|^ciasto|50|150
+baton mars|^mars( |$)|40|60
+baton snickers|^snickers|40|60
+baton twix|^twix|40|60
+wafelek prince polo|^prince polo|15|60
+energetyk monster|^monster( |$)(?!munch)|200|600
+sok kubuś|^kubus|100|350
+woda muszynianka|^muszynianka|200|600
+jogurt activia|activia|100|200
+chipsy lays|^lays|20|60

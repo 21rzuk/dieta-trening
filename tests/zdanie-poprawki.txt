@@ -874,3 +874,9 @@ pizza i cola, pizza była zwykła i chrupiąca|^pizza margherita 300 300; ^cola 
 pizza i cola, pizza była malutka i chrupiąca|^pizza margherita 210 210; ^cola 330 330
 zupa nie była pomidorowa, tylko ogórkowa|^zupa ogorkowa 350 350
 zupa z ryżem, zupa nie była pomidorowa, tylko ogórkowa|^zupa ogorkowa 350 350; ^ryz bialy ugotowany 67 67
+# „Udko kurczaka” to udko z kurczaka, a nie udko i pierś; przy wątróbce i skrzydełkach zwierzę też nie jest drugą rzeczą
+udko kurczaka i ryż|^udko z kurczaka 120 180; ^ryz bialy 180 220
+dwa udka kurczaka i frytki|^udko z kurczaka 240 360; ^frytki 100 200
+wątróbka z kurczaka i ziemniaki|^watrobka 80 160; ^ziemniaki 180 300
+skrzydełka z indyka i surówka|^skrzydlo indyka 150 250; ^surowka 100 200
+udo z kurczaka i kasza|^udko z kurczaka 120 180; ^kasza 130 220

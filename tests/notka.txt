@@ -68,3 +68,16 @@ ser biały 200 g (2 sztuki) i miód => Twaróg półtłusty 200, Miód 15
 2. bigos => Bigos 400
 piwo 4.5 % i chipsy => Piwo jasne 500, Chipsy ziemniaczane 30
 chleb ciemny z ziarnami i twaróg => Chleb pszenny 35, Twaróg chudy 125
+# Ilość „około 10”, „koło 8”, „ok. 15” to sztuki, a nie godzina; godzina z minutami, kreską albo nazwą posiłku dalej wypada
+około 10 pierogów i kefir => Pierogi ruskie 280, Kefir 250
+na obiad koło 8 jajek => ob: Jajko 400
+ok. 15 migdałów i kawa => Migdały 18, Kawa czarna 250
+około 3 kromki chleba, jabłko => Chleb pszenny 105, Jabłko 180
+po 5 orzechów i banan => Orzechy włoskie 25, Banan 120
+koło 13 obiad rosół, około 19:30 kolacja kanapka z serem => ob: Rosół z makaronem 400 | kol: Chleb pszenny 35, Ser żółty gouda 30
+# Mąż i żona jedzą też rzeczy na „z”, „mi” i „i”, a po dziecku dojadam ja
+mąż zupa pomidorowa, ja rosół => Rosół z makaronem 400
+ja schabowy, mąż mielony, dzieci frytki => Kotlet schabowy panierowany 150
+żona mizeria, a ja bigos => Bigos 400
+dokończyłem makaron po córce => Makaron ugotowany 250
+siostra zamówiła sushi, zjadłem 8 kawałków => Sushi maki 200

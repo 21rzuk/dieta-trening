@@ -19,7 +19,7 @@ const promo=now=>{const D=n=>{const d=new Date(now);d.setDate(d.getDate()+n);ret
 const aparat=jest=>{if(!navigator.mediaDevices)return;navigator.mediaDevices.getUserMedia=async()=>{if(!jest)throw new DOMException('brak zgody','NotAllowedError');const c=document.createElement('canvas');c.width=1280;c.height=720;c.getContext('2d').fillRect(0,0,1280,720);return c.captureStream(0)};
   HTMLVideoElement.prototype.play=async()=>{};window.BarcodeDetector=class{static async getSupportedFormats(){return['ean_13','qr_code']}async detect(){return[]}}};
 
-module.exports=async function telefon({url,folder,start='',tekst=0}){folder=folder&&path.resolve(folder); // start: podkatalog z inną wersją językową („en/”); tekst: rozmiar z Ustawień iPhone'a › Większy tekst w px (17 to zwykły)
+module.exports=async function telefon({url,folder,start='',tekst=0}){ // start: podkatalog z inną wersją językową („en/”); tekst: rozmiar z Ustawień iPhone'a › Większy tekst w px (17 to zwykły)
   const srv=url?{url,stop(){}}:await serwer(folder),URL0=srv.url+start,exe=[process.env.CHROME,'/usr/bin/google-chrome'].find(x=>x&&fs.existsSync(x)),wolne=new Map();
   const b=await chromium.launch({...(exe?{executablePath:exe}:{}),args:['--no-sandbox','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE '+new URL(URL0).hostname]}); // żadne zapytanie nie wychodzi poza ten komputer
   const APP=((await(await fetch(URL0)).text()).match(/src="(ui\/app[^"?]*\.js)/)||[])[1]||'ui/app.js',T={URL0,wersja:((await(await fetch(URL0+APP)).text()).match(/VER='([^']+)'/)||[])[1],otwarc:0,spij,en:start==='en/'}; // wersja angielska ma ui/app-en.js

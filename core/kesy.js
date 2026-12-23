@@ -3,9 +3,9 @@
    l: gramy jednej garści, talerza albo porcji, gdy sztuk nikt nie liczy, z: ile części ma całość, gdy to coś znaczy („3 z 8 kawałków”), reszta to słowa z J}.
    Rysunek wybiera rzeczownik, który stoi w nazwie najwcześniej i przed „z”, „w”, „o” (jak regula() w core/miary.js), a gdy żaden nie pasuje, grupa produktu.
    Waga części: miara zapisana przy produkcie (kromka, szt., szklanka), a bez niej taka, żeby zwykła porcja była równą liczbą części. Bez DOM. Test: tests/kesy.js. */
-import {nz} from './util.js?v=1.41.1';
-import {BASE,grpAt} from './foods.js?v=1.41.1';
-import {miary,regula,typG} from './miary.js?v=1.41.1';
+import {nz} from './util.js?v=1.42.0';
+import {BASE,grpAt} from './foods.js?v=1.42.0';
+import {miary,regula,typG} from './miary.js?v=1.42.0';
 
 /* słowa: s = [1, 2, 5 sztuk, „pół …”], c = całość, m = odrobina, k = co mówi pusty talerz. */
 const J={

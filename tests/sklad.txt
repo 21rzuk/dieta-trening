@@ -1,0 +1,197 @@
+# Danie i jego składniki liczą się raz (core/sklad.js, node tests/sklad.js). Zdania wymyślone. zdanie|początek nazwy=gramy;…
+# składniki przy daniu
+omlet z dwóch białek i jednego jajka|omlet=116
+omlet z trzech jajek i dwóch białek ze szpinakiem|omlet=231;szpinak=100
+omlet z jajek i sera żółtego|omlet=120;ser zolty gouda=30
+omlet z dwóch jajek z szynką i serem|omlet=110;szynka=30;ser zolty gouda=30
+jajecznica z dwóch jajek i jednego białka na maśle|jajecznica na masle=143
+koktajl (jabłko, banan, mleko sojowe)|jablko=180;banan=120;napoj sojowy=257
+banan, truskawki i mleko zmiksowane na koktajl|banan=120;truskawki=150;mleko 2%=250
+jabłko, banan, łyżka płatków owsianych, 200 ml mleka, wszystko zmiksowane na koktajl|jablko=180;banan=120;platki owsiane=10;mleko 2%=200
+smoothie: banan, ananas, jogurt grecki|banan=120;ananas=150;jogurt grecki=150
+pulpety z kurczaka i kaszy kuskus|pulpety w sosie pomidorowym=250
+klopsiki z indyka i ryżu w sosie pomidorowym|klopsiki mrozone=100;sos pomidorowy do makaronu=125
+placki z banana i dwóch jajek|banan=120;jajko=100
+naleśniki z mąki owsianej z dżemem|nalesniki=150;dzem=20
+sałatka: feta, pomidor, cebula, sałata lodowa|feta=30;pomidor=150;cebula=60;salata lodowa=50
+sałatka (feta, pomidor, ogórek, oliwki)|feta=30;pomidor=150;ogorek=150;oliwki=30
+sałatka feta pomidor ogórek oliwki|feta=30;pomidor=150;ogorek=150;oliwki=30
+sałata, pomidor, feta, taka sałatka grecka|salatka grecka=350
+sałata pomidor feta czyli sałatka grecka|salatka grecka=350
+100 g fety, pomidor i ogórek, taka sałatka grecka|feta=100;pomidor=150;ogorek=150
+sałatka grecka z fetą, oliwkami i ogórkiem|salatka grecka=350
+sałatka gyros: kurczak, kapusta, kukurydza, ogórek|piers z kurczaka pieczona=150;kapusta biala=100;kukurydza swieza gotowana=89;ogorek=150
+sałatka jarzynowa z majonezem|salatka jarzynowa=150
+dwie kanapki z chleba razowego z serem|chleb pszenno-razowy=70;ser zolty gouda=30
+trzy kanapki z chlebem razowym, szynką i serem|chleb pszenno-razowy=105;szynka=30;ser zolty gouda=30
+kanapka na ciemnym pieczywie z szynką|chleb zytni=40;szynka=30
+trzy kanapki (ciemne pieczywo) z szynką|chleb zytni=120;szynka=30
+kanapki z bułki grahamki z serem|bulka grahamka=120;ser zolty gouda=60
+dwie kromki chleba gryczanego z serem|chleb pszenny=70;ser zolty gouda=30
+mięso z rosołu (kurczak) i ziemniaki|piers z kurczaka pieczona=150;ziemniaki=250
+ryba łosoś z ryżem|losos=150;ryz bialy ugotowany=200
+mięso kurczak i ryż|piers z kurczaka pieczona=150;ryz bialy ugotowany=200
+ziemniaki puree i kotlet mielony|puree ziemniaczane=200;kotlet mielony=120
+kurczak z sosem czosnkowym (jogurt, czosnek)|piers z kurczaka pieczona=150;sos czosnkowy=20
+sos z jogurtu i czosnku do kurczaka|jogurt naturalny=150;czosnek=5;piers z kurczaka pieczona=150
+makaron z mąki orkiszowej z pesto|makaron z pesto=300
+baton musli z żurawiną|baton musli twardy=21
+zupa warzywna z marchewką, porem i cukinią|marchew=80;por=100;cukinia=200
+zupa warzywna (marchew, por, cukinia, ziemniaki)|marchew=80;por=100;cukinia=200;ziemniaki=250
+rosół z marchewką i makaronem|rosol z makaronem=400
+leczo z cukinią, papryką i kiełbasą|leczo=300
+jabłko/pomarańcza i kawa|jablko=180;kawa czarna=250
+gulasz z wołowiny, marchewki i cebuli z kaszą|gulasz wolowy=300;kasza gryczana ugotowana=150
+spaghetti z mięsem mielonym i sosem pomidorowym|spaghetti bolognese=350
+burrito z ryżem, fasolą i kurczakiem|burrito z kurczakiem=380
+tosty z chleba tostowego, sera i szynki|chleb tostowy=50;ser zolty gouda=30;szynka=30
+owsianka z płatków owsianych, mleka i banana|owsianka na mleku=300;banan=120
+owsianka z 50 g płatków, mleka i banana|platki owsiane=50;mleko 2%=250;banan=120
+jaglanka z jabłkiem (50 g kaszy jaglanej, jabłko, łyżeczka cukru)|kasza jaglana sucha=50;jablko=180;cukier=4
+hummus z ciecierzycy z chlebem|hummus=50;chleb pszenny=35
+pasta z awokado i jajka na chlebie|guacamole=30;jajko=56;chleb pszenny=35
+# drugi zestaw
+omlet na dwóch jajkach i jednym białku z pomidorem|omlet=110;bialko jaja=33;pomidor=150
+zrobiłem omlet z czterech białek i łyżki mąki|bialko jaja=132;maka pszenna=10
+naleśniki z mąki gryczanej i jajek z twarogiem|nalesniki=150;twarog chudy=125
+pieczeń rzymska z mięsa mielonego i jajek|pieczen rzymska=150
+kanapki na chlebie żytnim z szynką i sałatą|chleb zytni=80;szynka=30;salata=50
+cztery kanapki z pieczywa chrupkiego z twarożkiem|pieczywo chrupkie=40;twarozek ze szczypiorkiem=200
+szejk z mleka banana i masła orzechowego|mleko 2%=250;banan=120;maslo orzechowe=20
+truskawki jogurt i miód zblendowane na koktajl|truskawki=150;jogurt naturalny=150;miod=15
+kurczak ryż kukurydza ananas i majonez taka sałatka|piers z kurczaka pieczona=150;ryz bialy ugotowany=200;kukurydza swieza gotowana=89;ananas=150;majonez=15
+pomidor mozzarella bazylia i oliwa czyli caprese|salatka caprese=250
+sałata kurczak parmezan grzanki sałatka cezar|salatka cezar z kurczakiem=350
+sałatka cezar z kurczakiem i grzankami|salatka cezar z kurczakiem=350
+sałatka z kurczakiem ogórkiem pomidorem i sosem winegret|salatka z kurczakiem=300
+zupa krem z dyni marchewki i imbiru|krem z dyni=350
+barszcz z buraków z uszkami|barszcz czerwony=250;uszka z grzybami=50
+kapuśniak z kiełbasą i ziemniakami|kapusniak=350
+fasolka po bretońsku z kiełbasą i chlebem|fasolka po bretonsku z kielbasa=400;chleb pszenny=35
+chili con carne z mięsem mielonym fasolą i ryżem|chili con carne domowe=350;ryz bialy ugotowany=200
+tortilla z kurczakiem sałatą i pomidorem|tortilla pszenna=62;piers z kurczaka pieczona=100;salata=50;pomidor=150
+gołąbki z mięsa i ryżu w sosie pomidorowym|golabki z ryzem i miesem=250;sos pomidorowy do makaronu=125
+pierogi z ziemniaków i sera|pierogi ruskie=300
+kopytka z ziemniaków z masłem|kopytka=250;maslo=10
+owsianka na mleku z płatków owsianych z borówkami|owsianka na mleku=300;borowki=100
+kasza jaglana z jabłkiem i cynamonem|kasza jaglana ugotowana=150;jablko=180;cynamon=3
+ryba dorsz z ziemniakami|dorsz=150;ziemniaki=250
+wędlina szynka z indyka na dwóch kromkach|szynka z indyka chuda=30;chleb pszenny=70
+makaron spaghetti z sosem bolońskim|spaghetti bolognese=350
+pasta jajeczna z jajek i majonezu na chlebie|pasta jajeczna=50;chleb pszenny=35
+# trzeci zestaw
+omlet z trzech białek i jednego całego jajka z pieczarkami|omlet=149;pieczarki=80
+jajecznica z trzech jajek z cebulą i boczkiem|jajecznica na masle=165;cebula=60;boczek=30
+jajecznica z dwóch jajek ze szczypiorkiem i dwie kromki chleba|jajecznica ze szczypiorkiem=110;chleb pszenny=70
+omlet z jednego jajka dwóch białek i twarogu|omlet=55;bialko jaja=66;twarog chudy=125
+kanapki z białego pieczywa z pasztetem i ogórkiem|chleb pszenny=70;pasztet=30;ogorek=50
+tosty z chleba tostowego z serem i szynką|chleb tostowy=50;ser zolty gouda=30;szynka=30
+pulpety z wieprzowiny w sosie koperkowym z ryżem|pulpety w sosie pomidorowym=250;ryz bialy ugotowany=200
+placki z cukinii i jajka ze śmietaną|placki z cukinii=150;smietana 18%=30
+placek po węgiersku z gulaszem i surówką|placek po wegiersku=430;surowka z kapusty=150
+racuchy z jabłkami i cukrem pudrem|racuchy z jablkami=150;cukier puder=8
+naleśniki z twarogiem i jogurtem|nalesniki z serem=200;jogurt naturalny=150
+naleśniki z mleka i mąki z dżemem truskawkowym|nalesniki=150;dzem=20
+gofr z bitą śmietaną i truskawkami|gofr z bita smietana i owocami=150
+koktajl białkowy z bananem i mlekiem|odzywka bialkowa wpc=30;banan=120;mleko 2%=250
+banan szpinak i mleko zmiksowane|banan=120;szpinak=100;mleko 2%=250
+sałatka z rukoli, buraka i koziego sera|rukola=30;burak=100;ser kozi miekki=30
+sałatka z makaronem, kurczakiem i ananasem|makaron ugotowany=250;piers z kurczaka pieczona=150;ananas=150
+sałatka owocowa: kiwi, pomarańcza, winogrona|kiwi=75;pomarancza=200;winogrona=150
+pomidory z mozzarellą i bazylią|pomidor=150;mozzarella=60;bazylia swieza=8
+ogórek pomidor sałata ser feta i oliwki sałatka grecka|salatka grecka=350
+sałatka grecka z fetą i oliwkami i bagietka|salatka grecka=350;bagietka=100
+ziemniaki, jajko, marchewka, groszek i majonez, taka sałatka jarzynowa|salatka jarzynowa=150
+zupa pomidorowa z ryżem|zupa pomidorowa z ryzem=350
+zupa ogórkowa z ziemniakami i chleb|zupa ogorkowa=350;chleb pszenny=35
+zupa jarzynowa (marchew, kalafior, ziemniaki)|zupa jarzynowa=350
+rosół z kurczaka z makaronem|rosol z makaronem=400
+żurek z białą kiełbasą i jajkiem|zurek z kielbasa i jajkiem=400
+krem z brokułów z grzankami|zupa brokulowa=350;grzanki=20
+leczo z cukinii papryki i kiełbasy z ryżem|leczo=300;ryz bialy ugotowany=200
+spaghetti z mięsem mielonym i sosem pomidorowym|spaghetti bolognese=350
+makaron z sosem pomidorowym i mięsem mielonym|makaron z sosem pomidorowym=350;mieso mielone wieprzowe=150
+makaron penne z kurczakiem i szpinakiem|makaron ugotowany=250;piers z kurczaka pieczona=150;szpinak=100
+risotto z grzybami i parmezanem|risotto z grzybami=350
+owsianka z płatków owsianych, mleka i banana|owsianka na mleku=300;banan=120
+owsianka z 60 g płatków, 200 ml mleka i jabłkiem|platki owsiane=60;mleko 2%=200;jablko=180
+jaglanka z kaszy jaglanej z malinami|kasza jaglana na mleku=300;maliny=100
+granola z orzechami i jogurtem|granola=50;jogurt naturalny=150
+ryba łosoś pieczona z ryżem|losos dziki pieczony=150;ryz bialy ugotowany=200
+mięso kurczak z ryżem i surówką|piers z kurczaka pieczona=150;ryz bialy ugotowany=200;surowka z kapusty=150
+pasta z awokado i jajka na chlebie|guacamole=30;jajko=56;chleb pszenny=35
+pasta z ciecierzycy na kromce chleba|hummus=50;chleb pszenny=35
+twarożek z rzodkiewką i szczypiorkiem z chlebem|twarozek ze szczypiorkiem=100;chleb pszenny=35
+burger z wołowiny z bułką sałatą i pomidorem|burger domowy=300
+burger z frytkami|burger domowy=300;frytki pieczone=150
+tortilla z kurczakiem, warzywami i sosem czosnkowym|tortilla pszenna=62;piers z kurczaka pieczona=100;mieszanka warzyw mrozona=200;sos czosnkowy=20
+wrap z tuńczykiem i kukurydzą|tortilla pszenna=62;tunczyk w sosie wlasnym=80;kukurydza swieza gotowana=89
+pierogi z kapustą i grzybami ze śmietaną|pierogi z kapusta i grzybami=300;smietana 18%=30
+gołąbki z ryżem i mięsem i ziemniaki|golabki z ryzem i miesem=250;ziemniaki=250
+# tu nic nie może zniknąć
+omlet z dwóch jajek, chleb z masłem i kawa|omlet=110;chleb pszenny=35;maslo=10;kawa czarna=250
+omlet i dwa jajka na twardo|omlet=120;jajko na twardo=100
+jajecznica z trzech jajek i chleb|jajecznica na masle=165;chleb pszenny=35
+jajecznica i bułka z masłem|jajecznica na masle=150;bulka kajzerka=60;maslo=10
+schabowy z ziemniakami i surówką|kotlet schabowy panierowany=150;ziemniaki=250;surowka z kapusty=150
+kurczak z ryżem i brokułami|piers z kurczaka pieczona=150;ryz bialy ugotowany=200;brokul=200
+kurczak z makaronem i sosem|piers z kurczaka pieczona=150;makaron ugotowany=250;sos czosnkowy=20
+kotlet mielony z ziemniakami i buraczkami|kotlet mielony=120;ziemniaki=250;buraczki zasmazane=150
+pulpety z ryżem i surówką|pulpety w sosie pomidorowym=250;ryz bialy ugotowany=200;surowka z kapusty=150
+pulpety z kurczaka i ryż|pulpety w sosie pomidorowym=250;ryz bialy ugotowany=200
+gulasz z kaszą i ogórkiem|gulasz wolowy=300;kasza gryczana ugotowana=150;ogorek=150
+sałatka grecka z chlebem|salatka grecka=350;chleb pszenny=35
+sałatka grecka i kurczak|salatka grecka=350;piers z kurczaka pieczona=150
+pierogi z mięsem i kapustą|pierogi z miesem=300;kapusta zasmazana=150
+leczo z ryżem|leczo=300;ryz bialy ugotowany=200
+rosół z makaronem i kurczak z ziemniakami|rosol z makaronem=400;piers z kurczaka pieczona=150;ziemniaki=250
+zupa ogórkowa i naleśniki z serem|zupa ogorkowa=350;nalesniki z serem=200
+owsianka z bananem i orzechami|owsianka na wodzie z bananem=300;orzechy wloskie=30
+owsianka z mlekiem i jabłkiem|owsianka na mleku=300;jablko=180
+jogurt z granolą i borówkami|jogurt naturalny=150;granola=50;borowki=100
+granola z jogurtem i owocami|granola=50;jogurt naturalny=150;owoce mieszane=100
+chleb z szynką, serem i pomidorem|chleb pszenny=35;szynka=30;ser zolty gouda=30;pomidor=150
+chleb i bułka z serem|chleb pszenny=35;bulka kajzerka=60;ser zolty gouda=30
+dwie kromki chleba, bułka kajzerka z dżemem|chleb pszenny=70;bulka kajzerka=60;dzem=20
+chleb żytni, chleb pszenny|chleb zytni=40;chleb pszenny=35
+tost z serem i szynką|tost z szynka i serem=120
+makaron z pesto i kurczakiem|makaron z pesto=300;piers z kurczaka pieczona=150
+makaron z serem i szpinakiem|makaron ugotowany=250;ser zolty gouda=30;szpinak=100
+naleśniki z serem i dżemem|nalesniki z serem=200;dzem=20
+placki ziemniaczane z gulaszem|placki ziemniaczane=250;gulasz wolowy=300
+placki ziemniaczane ze śmietaną|placki ziemniaczane ze smietana=250
+burger z frytkami i colą|burger domowy=300;frytki pieczone=150;cola=330
+kawa, sałata, pomidor, feta i chleb|kawa czarna=250;salata=50;pomidor=150;feta=30;chleb pszenny=35
+banan i koktajl truskawkowy|banan=120;koktajl truskawkowy z jogurtem=300
+banan, a potem koktajl|banan=120;koktajl bananowy na mleku=300
+jabłko, banan i sałatka grecka|jablko=180;banan=120;salatka grecka=350
+pomidor, ogórek i sałatka jarzynowa|pomidor=150;ogorek=150;salatka jarzynowa=150
+ziemniaki z masłem i koperkiem|ziemniaki=250;maslo=10;koperek=8
+ziemniaki, puree z dyni|ziemniaki=250;puree z dyni z puszki=100
+ryba z frytkami|dorsz=150;frytki pieczone=150
+ryba, łosoś i ryż|dorsz=150;losos=150;ryz bialy ugotowany=200
+ser żółty i feta|ser zolty gouda=30;feta=30
+mięso z ziemniakami|mieso garmazeryjne=100;ziemniaki=250
+frytki z sosem czosnkowym|frytki pieczone=150;sos czosnkowy=20
+sos czosnkowy, jogurt i czosnek|sos czosnkowy=20;jogurt naturalny=150;czosnek=5
+zupa krem z dyni z grzankami i pestkami|krem z dyni=350;grzanki=20;pestki dyni=20
+zupa pomidorowa z ryżem i śmietaną|zupa pomidorowa z ryzem=350;smietana 18%=30
+bigos z chlebem i kiełbasą|bigos=400;chleb pszenny=35;kielbasa slaska=120
+hot dog z parówką i ketchupem|hot dog z parowka=150;ketchup=20
+pizza z szynką i pieczarkami, sos czosnkowy i cola|pizza z szynka i pieczarkami=300;sos czosnkowy=20;cola=330
+kebab z frytkami i surówką|kebab z frytkami=500;surowka z kapusty=150
+chili con carne z ryżem|chili con carne domowe=350;ryz bialy ugotowany=200
+risotto z grzybami i parmezanem|risotto z grzybami=350
+twaróg z rzodkiewką i szczypiorkiem|twarog chudy=125;rzodkiewka=50;szczypiorek=8
+dwie kanapki z szynką i serem oraz jajko|kanapka z szynka i serem=240;jajko=56
+masło orzechowe z bananem na chlebie|maslo orzechowe=20;banan=120;chleb pszenny=35
+mleko i migdały|mleko 2%=250;migdaly=30
+olej i pestki dyni do sałatki|olej rzepakowy=10;pestki dyni=20;salatka jarzynowa=150
+owoce, jogurt i miód|owoce mieszane=100;jogurt naturalny=150;miod=15
+warzywa na patelnię z kurczakiem i ryżem|warzywa na patelnie=250;piers z kurczaka pieczona=150;ryz bialy ugotowany=200
+frittata z trzech jajek z ziemniakami i cebulą|jajko=150;ziemniaki=250;cebula=50
+burger z wołowiny z frytkami|burger=300;frytki=150
+polędwica z indyka i chleb|poledwica z indyka=30;chleb pszenny=35
+placuszki z płatków owsianych i jajka|platki owsiane=60;jajko=56
+kanapka z grahamki z szynką drobiową|bulka grahamka=60;szynka=30
+muffinki z bananów płatków owsianych i jajek|platki owsiane=60;jajko=56

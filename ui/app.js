@@ -21,6 +21,7 @@ import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,nietknieta,odha
 import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,ustaw,zaleglyStol} from '../core/stol.js?v=1.44.0';
 import {zMenu} from '../core/pizza.js?v=1.44.0';
 import {mowa,powtorki} from '../core/mowa.js?v=1.44.0';
+import {sklad} from '../core/sklad.js?v=1.44.0';
 import {poprawkaZ} from '../core/poprawka.js?v=1.44.0';
 import {bezNazwy,garnek,notatki,potoczne,saNotatki,surowe} from '../core/kuchnia.js?v=1.44.0';
 import {oczysc,rozdaj,zJaj} from '../core/czesc.js?v=1.44.0';
@@ -642,7 +643,7 @@ const zSieci2=w=>DB?nazwySieci(w,DB.F||(DB.F=DB.L.filter(f=>f.firma)),typG):w; /
 let popW=null,popNie='';
 const popZ=raw=>{popW=raw===popNie||raw.length<6||swapItem||parItem?null:poprawkaZ(raw,day(cur).items,t=>{KA=KA||kandZ();return zdP(t)});if(!popW)return'';const{stara:a,na:b}=popW,il=x=>x.g?`${gf(x.g)}\u00a0g`:`${r(x.kcal)}\u00a0kcal`;
   return`<div class="card"><div class="row"><div>${esc(b&&b.name!==a.name?`${short(a.name)} → ${short(b.name)}`:short(a.name))}<small>${b?`było ${il(a)}, będzie ${il(b)}`:`${il(a)} · ${r(a.kcal)} kcal`}</small></div>${b?`<b class="kc">${r(b.kcal)}</b>`:''}</div></div><div class="zds"><button class="btn wide" data-a="popZap">${b?'Popraw wpis':'Usuń wpis'}</button><button class="btn sec2 wide" style="margin-top:8px" data-a="popNowe">To coś nowego</button></div>`};
-const zdP=s=>{const c=czastki(mowa(s));return c.zmien(powtorki(zMenu(c.txt,t=>zdanie(t,KA),BASE),c.txt))}; // pizza czytana z menu to jedna pizza z dodatkami
+const zdP=s=>{const c=czastki(mowa(s));return c.zmien(powtorki(sklad(zMenu(c.txt,t=>zdanie(t,KA),BASE),c.txt),c.txt))}; // sklad: danie i jego składniki liczą się raz; pizza czytana z menu to jedna pizza z dodatkami
 const jedz=s=>{if(s.trim().length<6||/(^|[^a-z])(seri[aei]|powt|nogi|trening|cwicz|silown)/.test(nz(s)))return false;KA=KA||kandZ();const L=zdP(s),n=L.filter(x=>!x.brak&&x.sure).length;return n>1||n===1&&L.length===1}; // powiedziane przy treningu, a to jedzenie; „trzy serie” w połowie zdania to nie trzy sery
 /* „to samo co wczoraj”, „jak wczoraj i banan”, „jak wczoraj, tylko bez chleba”, „cały dzień jak przedwczoraj”: pozycje tego posiłku z tamtego dnia, a reszta zdania dalej jak zwykle */
 const WCZ=/^(?:(?:bylo|zjadl[ae]m|jadl[ae]m|mial[ea]m|znowu|znow|dzis|dzisiaj|dokladnie) +)*((?:caly dzien|wszystko) +)?(?:(?:to|tak)(?: samo)? +(?:co|jak)|to +z|jak) +(przed)?wczoraj(?:(?:[ ,]*(?:tylko|ale)?[ ,]*(bez) +| *(?:,|\+| i | plus | oraz ) *)(.+))?$/;

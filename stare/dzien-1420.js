@@ -1,0 +1,30 @@
+// 1.42.0: cały dzień jednym zdaniem, „jak wczoraj, tylko bez banana” i same kalorie, pisane na prawdziwej klawiaturze; „Dodaj N” nad klawiaturą i na dole arkusza bez niej. Dane zmyślone.
+module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P),{js,shot,log,sleep,pilot}=P,{tap,D}=G,SYM=P.UDID!=='x';
+await P.palec.jest(600000);await P.strona.jest(240000);await P.serwuj();await G.laduj();
+const wolno=()=>js(()=>{if(window.__wolno)return;window.__wolno=1;const s=window.setTimeout.bind(window);window.setTimeout=(f,t,...a)=>s(f,t===6000||t===9000||t===2600?120000:t,...a)}),
+  toast=()=>js(()=>{const t=document.querySelector('#toast');return t.classList.contains('on')?t.innerText.replace(/\s+/g,' '):''}),
+  zgas=async()=>{await js(()=>{const t=document.querySelector('#toast');if(t.classList.contains('on'))t.querySelector('span').click()});await sleep(700)},
+  zamknij=()=>js(()=>{document.activeElement.blur();const c=document.querySelector('#sheet .top [data-a=close]');if(document.querySelector('#shade.on')&&c)c.click()}),
+  kl=()=>js(()=>Math.round(innerHeight-visualViewport.height)),
+  ark=()=>js(()=>document.querySelector('#shade.on')?document.querySelector('#sheet').innerText.replace(/\s+/g,' ').slice(0,300):'(bez arkusza)'),
+  dzis=()=>js(D=>{const d=(JSON.parse(localStorage['fit.v1']||'{}').days||{})[D]||{items:[]};return d.items.map(i=>i.meal+':'+i.name.slice(0,26)+' '+Math.round(i.g||0)+'g '+Math.round(i.kcal)).join(', ')||'pusto'},D(0)),
+  lis=()=>js(()=>{const l=JSON.parse(localStorage['fit.v1']||'{}').lista||{},p=Object.values(l).filter(x=>x.id!=='_'&&!x.m);return'lista: '+p.length+' rzeczy, odhaczone '+p.filter(x=>x.ok).length+', '+JSON.stringify(l._||null)}),
+  odn=n=>js(n=>{const q=e=>{const r=e.getBoundingClientRect();return Math.round(r.top)+'–'+Math.round(r.bottom)},a=document.querySelector('.zkl'),d=document.querySelector('.dk'),r=a&&a.getBoundingClientRect(),k=d.getBoundingClientRect();
+    return n+': '+(a?'odnośnik '+q(a)+(r.bottom<=k.top?' WIDAĆ':' pod pulpitem'):'bez odnośnika')+' | pulpit '+q(d)+' „'+(d.querySelector('.pls')||d).innerText.replace(/\s+/g,' ').slice(0,60)+'” | zakładki '+[...d.querySelectorAll('.plb button')].map(b=>(b.getAttribute('aria-pressed')==='true'?'*':'')+b.textContent).join(', ')+' | y '+Math.round(scrollY)+' z '+(document.documentElement.scrollHeight-innerHeight)},n).then(t=>log(t)),
+  wgore=async()=>{await G.suw(200,470,200,120,260);await sleep(1300);await G.suw(200,470,200,120,260);await sleep(1500)},
+  krok=async(n,f)=>{try{await f()}catch(e){log(n+' PRZERWANE '+String(e&&e.message||e).slice(0,300));await shot('blad-'+n.replace(/ /g,'-'));await zamknij();await sleep(800)}},
+  pisz=async t=>{for(let i=0;SYM&&i<40&&await kl()<100;i++)await sleep(500);if(SYM&&await kl()<100)throw new Error('klawiatura nie wyjechała');await pilot('pisz',{t});await sleep(1700)},
+  wpisy=async dzisiaj=>{let u=0;const F=(meal,name,g,k,p,f,c)=>({id:'l'+(++u),meal,name,g,kcal:k*g/100,p:p*g/100,f:f*g/100,c:c*g/100}),days={};
+    for(let i=1;i<=24;i++)days[D(-i)]={id:D(-i),items:[F(0,'Owsianka na wodzie',300,71,2.5,1.5,12),F(0,'Banan',120,89,1.1,.3,23),...(i===1?[...Array(8)].map(()=>F(1,'Pierogi ruskie',28,200,6,6,30)):[F(1,'Pierś z kurczaka surowa',200,99,22,1.3,0),F(1,'Ryż biały suchy',100,350,7,.7,78),F(1,'Brokuł',250,34,2.8,.4,4)]),F(2,'Jajko',56,140,12.5,9.7,.6),F(2,'Jajko',56,140,12.5,9.7,.6),F(2,'Chleb żytni',80,225,5.6,1.3,47)]};
+    if(dzisiaj)days[D(0)]={id:D(0),items:[F(0,'Owsianka na wodzie',300,71,2.5,1.5,12),F(0,'Banan',120,89,1.1,.3,23)]};
+    await js(s=>{localStorage.clear();localStorage.setItem('fit.v1',s);localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.pas','9')},JSON.stringify({settings:{kcal:2300,p:140,pr:[125,150],f:75,c:270,rest:90,awake:1,wazy:0},days,foods:{},favs:{},routines:{},workouts:{},bought:{},par:{},savedAt:Date.now(),backupAt:Date.now()}));await G.laduj();await wolno();await sleep(900)};
+const zd=n=>js(n=>{const z=document.querySelector('.zds button'),r=z&&z.getBoundingClientRect(),v=visualViewport,s=document.querySelector('#sheet').getBoundingClientRect(),e=z&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+    return n+': '+[...document.querySelectorAll('#zdl .fh,#zdl .row')].map(e=>e.className==='fh'?'['+e.textContent+']':e.innerText.replace(/\s+/g,' ')).join(' | ')+' || '+(z?z.textContent+' '+Math.round(r.top)+'–'+Math.round(r.bottom)+(e===z?' WIDAĆ':' ZASŁONIĘTY'):'bez przycisku')+', ekran do '+Math.round(v.height+v.offsetTop)+', arkusz '+Math.round(s.top)+'–'+Math.round(s.bottom)+', klawiatura '+Math.round(innerHeight-v.height)+(/albo jeden/i.test(document.querySelector('#fl').innerText)?', pod spodem „Albo jeden produkt”':'')},n).then(t=>log(t)),
+  otworz=async m=>{await tap('.dk [data-k=m'+m+']',0,{po:900,wid:false});await tap('.dk [data-a=add]',0,{po:1700,wid:false});await tap('#q',0,{po:2500,wid:false})};
+await krok('cały dzień',async()=>{await wpisy(0);await otworz(2);await pisz('na sniadanie owsianka, na obiad schabowy z ziemniakami, na kolacje dwa tosty');await zd('z klawiaturą');await shot('dzien-klawiatura');
+  await G.suw(200,430,200,250,260);await sleep(1200);await zd('po przewinięciu');await shot('dzien-przewiniety');
+  await pilot('pisz',{t:'\n'});await sleep(1800);await zd('bez klawiatury');await shot('dzien-bez');await tap('.zds button',0,{po:1600,wid:false});log('dodane',await dzis(),'|',await toast());await shot('dzien-dodany');
+  await tap('#toast button',0,{po:1200,wid:false});log('cofnięte',await dzis())});
+await krok('jak wczoraj',async()=>{await otworz(0);await pisz('jak wczoraj, tylko bez banana');await zd('jak wczoraj');await shot('wczoraj');await tap('.zds button',0,{po:1600,wid:false});log('dodane',await dzis(),'|',await toast());await tap('#toast button',0,{po:1200,wid:false})});
+await krok('same kalorie',async()=>{await otworz(1);await pisz('sniadanie 400, obiad 700 kalorii, kolacja 500');await zd('kalorie');await shot('kalorie');await tap('.zds button',0,{po:1600,wid:false});log('dodane',await dzis(),'|',await toast());await shot('kalorie-dodane')});
+await G.bledy()};

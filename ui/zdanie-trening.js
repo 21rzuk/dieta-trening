@@ -7,6 +7,7 @@ import {S} from '../core/state.js?v=1.44.0';
 import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.44.0';
 import {BWX,best,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.44.0';
 import {trZ} from '../core/trening-zdanie.js?v=1.44.0';
+export {czyTrening} from '../core/trening-zdanie.js?v=1.44.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),duza=s=>s?s[0].toUpperCase()+s.slice(1):s,LIM={w:999,r:600};
 let fix={}; // poprawki stuknięte na liście {klucz: {name, kg}}
 export const czysc=()=>{fix={}};

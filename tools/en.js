@@ -117,7 +117,7 @@ const LATKI = {
     [/\$\{S\.settings\.kuch!==undefined\?'[^']*':''\}/, ''],
     ["kc=saNotatki(raw)?null:calo(", "kc=calo("],
     // trening powiedziany jednym zdaniem też zna tylko polskie słowa
-    [/import \* as TZ [^\n]*\n/, ''], [/const mowT=[^\n]*\n/, "const mowT=()=>'';\n"], [/let tzW=null[^\n]*\n/, ''],
+    [/import \* as TZ [^\n]*\n/, ''], [/const mowT=[^\n]*\n/, "const mowT=()=>'';\n"], [/let tzW=null[^\n]*\n/, ''], [/const obcy=[^\n]*\n/, ''], [/const jedz=[^\n]*\n/, ''], [/  if\(\$\('#sheet\.mow'\)&&TZ[^\n]*\n/, ''],
     [/  \/\* Zrobiony trening mówiony[\s\S]*?  tzP\(d\)[^\n]*\n/, ''], [/  else if\(t\.id==='tzq'\)[^\n]*\n/, ''],
     ["else if(e.target.id==='tzq'){e.preventDefault();e.target.blur()}", ''],
     // stół zna polskie święta i polskie potrawy
@@ -137,7 +137,7 @@ const LATKI = {
     [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
-    [/import \{zMenu\}[^\n]*\n/, ''], [/const mowB=[^\n]*\n/, "const mowB=()=>'';\n"], [/  \/\* Mówienie: [\s\S]*?pisz\(t\)\},\n/, ''],
+    [/import \{zMenu\}[^\n]*\n/, ''], [/const mowB=[^\n]*\n/, "const mowB=()=>'';\n"], ["if(t.rows)Object.assign(mowP,{t:t.value,at:Date.now(),n:ileW()});", ''], [/  \/\* Mówienie: [\s\S]*?pisz\(t\)\},\n/, ''],
     [/const zSieci2=[\s\S]*?(?=function flist\(\))/, "const zdBox=()=>'',porK=raw=>samoK(raw);\n"],
     [/\/\* -+ paragon: [\s\S]*?(?=\/\* -+ własny produkt ze zdjęcia etykiety)/, 'const par=null;\n'],
     ["if(parItem&&!edit)return parPick(f);", ""],

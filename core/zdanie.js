@@ -828,13 +828,13 @@ export function zdanie(tekst,kandydaci){
   const dziel=A=>{let k=W.length-1;while(k>0&&zZ(W[k-1],W[k]))k--;if(ost.brak)ost.do=T.indexOf(A)+1;else ost.b=A.b;const x=W[k],s=x.brak||x.A?0:zTab(SZT,x.o.c.n)??x.o.c.f.units?.find(u=>u[0]==='szt.')?.[1]??0;
     if(s>=100&&s<=1000&&s>=x.o.c.f.g){x.A={...A,u:'szt.'};x.po=1;k++}for(;k<W.length;k++)if(W[k].A||A.pol<2)W[k].pl=.5};
   for(let x=f(0,0,0);x;x=x.dalej)if(x.co){const c=x.co;
-    if(c.prod){W.push(ost={o:c.prod,A:c.a>=0?T[c.a]:null,i:c.i,a:c.a>=0?T[c.a].a:T[c.i].a,b:T[c.prod.j-1].b});if(T.slice(c.i,c.prod.j).some(t=>t.obc))ost.obce=ost.okr=1}
+    if(c.prod){W.push(ost={o:c.prod,A:c.a>=0?T[c.a]:null,i:c.i,a:c.a>=0?T[c.a].a:T[c.i].a,b:T[c.prod.j-1].b});if(T.slice(c.i,c.prod.j).some(t=>t.obc&&!CECHA_Z.test(t.r)))ost.obce=ost.okr=1}
     else if(ost&&T[c.po??c.brak].pol)dziel(T[c.po??c.brak]);
     else if(c.po!==undefined){const A=T[c.po];ost.A=A.kaz&&ost.A&&!ost.A.m?{...A,n:A.n*ost.A.n}:A;ost.po=1;ost.b=T[c.po].b}
     else if(c.dolacz&&ost&&!ost.brak){const s=T[c.brak].s,k=STANS.test(s)&&ost.o.wsz.filter(x=>slowa(x.c.n).some(q=>stem(q)===s||T[c.brak].got&&s==='surow'&&stem(q)==='such')).sort((x,y)=>y.p-x.p)[0]; // „ryż 100 g ugotowany”
       if(k)ost.o={...ost.o,c:k.c},ost.stan=1;else if(!T[c.brak].got){
         if((PIECZYWO.test(ost.o.c.n)||/^kanap/.test(ost.o.c.n))&&T[c.brak-1]?.t==='p'&&PO_Z.test(T[c.brak-1].r)&&(/e$/.test(T[c.brak].r)||!PRZYM.test(T[c.brak].r))&&!T[c.brak].bez&&T[c.brak+1]?.t!=='w'){const ch=/^kanap/.test(ost.o.c.n)&&jedno('chleb');if(ch)ost.o={...ch,j:ost.i+1},ost.b=T[ost.i].b;W.push(ost={brak:1,a:T[c.brak].a,b:T[c.brak].b,do:c.brak+1,i:c.brak});continue} // „kanapka z almette”: dodatku nie wolno zgubić bez słowa
-        ost.obce=1}ost.b=T[c.brak].b}
+        if(!CECHA_Z.test(T[c.brak].r))ost.obce=1}ost.b=T[c.brak].b}
     else{const t=T[c.brak];if(ost&&ost.brak&&ost.do===c.brak&&c.a<0){ost.b=t.b;ost.do++}
       else{let k=c.brak;if(c.a<0)while(T[k-1]?.t==='w'&&GOLE.test(T[k-1].s)&&!(ost&&T[k-1].a<ost.b))k--; // „ciasto drożdżowe”: szuka się całości, a nie samego „drożdżowe”
         W.push(ost={brak:1,a:c.a>=0?T[c.a].a:T[k].a,b:t.b,do:c.brak+1,i:c.brak})}}}
@@ -971,13 +971,15 @@ const CIASTO=/^(sernik|szarlot|makowiec|ciasto|tort|murzynek|babka|piernik|brown
 const SKROB=/^(frytki|ryz|makaron|kasz|kuskus|bulgur|komos|ziemniak)/;
 const SUCHE=[[/^owsianka/,100,'platki owsiane'],[/^kasza jaglana na mleku/,100,'kasza jaglana sucha'],[/^kasza manna na mleku/,80,'kasza manna sucha'],[/^budyn/,60,'budyn w proszku'],[/^kisiel/,40,'kisiel w proszku'],[/^kakao na mleku/,30,'kakao']];
 const zTab=(L,n)=>{const x=L.find(x=>x[0]===''||x[0].test(n));return x?x[1]:undefined};
+/* Kolor, krojenie i gatunek przy znanym jedzeniu („pokrojona papryka”, „chleb orkiszowy”) nie zmieniają kalorii na tyle, żeby pytać. Smażone i panierowane zmieniają. */
+const CECHA_Z=/^((po|na|roz)?krojon|start|tart|siekan|obran|umyt|swiez|mrozon|surow|dojrzal|soczyst|chrupiac|pyszn|dobr|domow|wlasn|zwykl|mal|duz|spor|bial|czerwon|zielon|zolt|czarn|fioletow|rozow|ciemn|jasn|razow|orkiszow|zytni|pszenn|ziarnist|wiejsk[aeio]*$|pieczon|gotowan|duszon|grillowan|parzon|ciepl|zimn|gorac|letni|babcin|swojsk|ekologiczn|polsk|kruch|mlod|slodk|kwasn)/;
 function ilosc(w,T,J){
   const S=T.slice(w.i,w.o.j).filter(t=>t.t==='w'),A=w.A&&!(w.A.para&&/[iy]$|^jajka/.test(slowa(w.o.c.n)[0]))?w.A:S.find(t=>t.ile)?.ile||null,roz=A?.wlk||S.find(t=>t.wlk)?.wlk,wlk=roz||1,gr=A?A.m?A.n*A.m:!A.u&&A.n>15?A.n:0:0;
   let c=w.o.c,sure=!w.kot&&!w.o.lit&&!w.obce&&!A?.ap&&!S.some(t=>t.np)&&(w.o.glowa||w.o.dom||w.o.p>.8*w.o.ile);const f0=c.f,znany=f0.rc||f0.fav;
   if(w.sucha&&!w.zPlynem)sure=false;
   // bez historii nie wiadomo, czy ryż jest suchy, czy z garnka: kto podaje gramy, ten ważył, a waży się zwykle przed gotowaniem; bez gramów liczy się to, co na talerzu
   // z historią też, gdy tam jest ugotowany ze zwykłą porcją z listy (dg) albo łyżka: nikt go wtedy nie ważył, tylko „kurczak z ryżem” dostał 150 g
-  if(c.stan&&!/^(kaczka|ges) /.test(c.n)&&(!znany||gr&&/ ugotowan/.test(c.n)&&(f0.dg===f0.g||(f0.gs||f0.g)<60)||/^(miska|talerz)$/.test(A?.u||'')&&/ such/.test(c.n))&&!w.stan&&!S.some(t=>STANS.test(t.s))){if(gr||!SKROB.test(c.n)||/^(szklanka|woreczek|opak)/.test(A?.u||''))sure=false; // „schabowy z ryżem”: na talerzu ryż jest ugotowany i nie ma o co pytać
+  if(c.stan&&!/^(kaczka|ges) /.test(c.n)&&(!znany||gr&&/ ugotowan/.test(c.n)&&(f0.dg===f0.g||(f0.gs||f0.g)<60)||/^(miska|talerz)$/.test(A?.u||'')&&/ such/.test(c.n))&&!w.stan&&!S.some(t=>STANS.test(t.s))){if(gr||!SKROB.test(c.n)||/^(szklanka|woreczek|opak)/.test(A?.u||''))sure=!gr&&/^piers z kurczaka/.test(c.n)&&sure; // „schabowy z ryżem”: na talerzu ryż jest ugotowany i nie ma o co pytać
     const rod=J.rody.get(rodzaj(c.n))||[],su=rod.find(x=>/ (such|surow)/.test(x.n)),got=rod.find(x=>/ (ugotowan|pieczon)/.test(x.n));
     c=(gr&&(gr<=120||!/ such/.test(su?.n||''))?su:got)||c}
   // samo „warzywa” to nie warzywa smażone na patelni, a „mięso mielone” bez słowa jakie to najczęściej wieprzowe
@@ -987,6 +989,7 @@ function ilosc(w,T,J){
   const goly=znany&&!(f0.cnt>2)&&J.naz.get(S.map(t=>t.r).join(' ')),dwa=goly&&goly!==c&&Math.abs(goly.f.kcal-c.f.kcal)>Math.max(25,.25*c.f.kcal)?goly:null;if(dwa)sure=false;
   // drugi równie dobry kandydat o wyraźnie innej kaloryczności to zgadywanie
   if(!znany||w.o.wsz.some(x=>x.c!==w.o.c&&x.c.f.rc&&x.p>w.o.p-.05))if(!w.o.dom&&w.o.reszta>.04&&w.o.wsz.some(x=>x.p>w.o.p-.06&&Math.abs(x.c.f.kcal-c.f.kcal)>Math.max(25,.25*c.f.kcal)))sure=false;
+  if(!gr&&!dwa&&!w.obce&&!w.kot&&!znany&&S.length===1&&(S[0].s==='kurczak'||S[0].s==='surowk'))sure=true; // „kurczak”, „surówka”: na talerzu pieczona pierś i coleslaw, bez pytania
   const f=c.f,n=c.n,wl=l=>f.units?.find(u=>u[0]===l)?.[1],brat=()=>w.o.wsz.filter(x=>!x.c.f.rc&&!x.c.f.fav).sort((x,y)=>y.p-x.p)[0]?.c.f.units?.find(u=>u[0]==='szt.')?.[1],
     // porcja z ostatniego razu to mogły być trzy jajka naraz, więc „dwa jajka” liczymy od wagi sztuki, choćby z produktu z wbudowanej listy
     szt=()=>{if(f.moje?.['szt.'])return f.moje['szt.'];if(w.kot)return 90;const x=zTab(SZT,n);return x===undefined?wl('szt.')||znany&&brat()||(f.raz>1?f.gs:(A?.n>=5&&f.g>=100&&!/^(kawa|herbat|piwo|cola|jogurt|skyr|mleko|sok|woda)/.test(n)&&(sure=false),f.g)):x||f.g}; // „8 czegoś” bez znanej wagi sztuki: porcja razy osiem, więc lepiej zapytać

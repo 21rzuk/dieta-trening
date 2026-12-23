@@ -633,7 +633,7 @@ function zCz(t,meal){const w=jakWczoraj(t,meal);if(w)return w;
   zd1(reszta);return o}
 const porK=raw=>{const D=dzienZ(raw);if(!D&&/\d.*\d\s*k?cal/i.test(raw)&&!swapItem&&!parItem){KA=KA||kandZ();if(zCz(raw,addMeal).length>1)return null}return!D||D.length<2&&D[0].m===addMeal&&!/^\d/.test(D[0].txt)?samoK(raw):D.length<2&&D[0].m===addMeal?samoK(D[0].txt):null}; // „na obiad 700 kcal” przy kolacji trafia do obiadu
 function zdBox(raw,nic){ // nic: szukanie nie znalazło niczego, więc pokazuje choć to, co zna. kilka produktów w jednym zdaniu (mikrofon na klawiaturze albo pisanie): lista do sprawdzenia i jedno „Dodaj”
-  zd=null;if(raw.length<6||swapItem||parItem)return'';KA=KA||kandZ();const D=dzienZ(raw)||(jakWczoraj(raw,addMeal)||/\d\s*k?cal/i.test(raw)&&zCz(raw,addMeal).some(x=>x.kc)?[{m:addMeal,txt:raw},0]:null);if(D&&D.every(d=>d&&/^\d{3,4}\.?$/.test(d.txt)))D.forEach(d=>d.txt=parseInt(d.txt)+' kcal'); // „śniadanie 400, obiad 700, kolacja 500”
+  zd=null;if(raw.length<6||swapItem||parItem)return'';KA=KA||kandZ();const D=dzienZ(raw)||(jakWczoraj(raw,addMeal)||/\d\s*k?cal/i.test(raw)&&zCz(raw,addMeal).some(x=>x.kc)?[{m:addMeal,txt:raw},0]:null);if(D)D.forEach(d=>{if(d&&/^\d{3,4}\.?$/.test(d.txt))d.txt=parseInt(d.txt)+' kcal'}); // „śniadanie 400, obiad kebab 700 kcal, kolacja 500”
   const res=D?D.flatMap(d=>d?zCz(d.txt,d.m<0?addMeal:d.m):[]):zSieci2(zdanie(raw,KA)),p=D?res.some(x=>!x.brak||x.nic)?D.length>1?2:1:0:posilek(raw,res),q=nz(raw),jest=n=>{const i=n.indexOf(q);return i>=0&&!/[\p{L}\d%]/u.test(n[i+q.length]||'')};
   if((nic?!res.some(x=>!x.brak):!p)||p===1&&(BASE.some(f=>jest(nz(f.name)))||Object.values(S.foods).some(f=>jest(nz(f.name)))||DB&&DB.L.some(f=>jest(f.n))))return''; // „sos do spaghetti”, „pizza cztery sery”: jeden produkt o takiej nazwie, więc zwykłe szukanie
   res.forEach(x=>{if(x.brak||x.sure)return;const byl=new Set([nz(x.name)]);x.alt=[...x.inne||[],...x.inne?.[0]?.g?[]:foodAlts({name:x.name,meal:addMeal})].filter(a=>!byl.has(nz(a.name))&&byl.add(nz(a.name))).slice(0,3)});zd=res;zd.sam=D&&p>1;return zdHtml()}
@@ -643,7 +643,7 @@ function zdHtml(){const L=zd.filter(x=>!x.brak),k=x=>x.kcal*x.g/100;if(!L.length
 function flist(){
   const raw=kalorie(($('#q')?.value||'').trim()),kc=porK(raw),q=nz(raw),rc=recents(addMeal),own=Object.values(S.foods).map(f=>({...f,src:'moje',own:1}));
   const fv=favList(rc),kup=parItem?[]:kupLista(addMeal).map(f=>({...f,fav:isFav(f.name)?1:0,szuk:q?1:0})),nk=q?0:kup.length>10&&!kupAll?8:kup.length; // kupione z paragonu: pierwsza grupa, przy szukaniu na początku
-  const w=q?szukaj(raw,{moje:[...kup,...fv,...own,...rc],BASE,L:DB&&DB.L}):null,z=kc?'':zdBox(raw)||(w&&!w.L.length?zdBox(raw,1):''),typo=w&&w.typo&&!z&&!kc&&(DB||!dbP),bylo=new Set;
+  const zb=kc?'':zdBox(raw),w=q&&!(zb&&zd.sam)?szukaj(raw,{moje:[...kup,...fv,...own,...rc],BASE,L:DB&&DB.L}):null,z=zb||(!kc&&w&&!w.L.length?zdBox(raw,1):''),typo=w&&w.typo&&!z&&!kc&&(DB||!dbP),bylo=new Set;
   cand=w?w.typo&&!typo?[]:w.L:[...kup.slice(0,nk),...fv,...rc.slice(0,12),...own].filter(f=>{const n=nz(f.name);return!bylo.has(n)&&bylo.add(n)}).slice(0,60);
   if(kc)cand=[kc,...kc.tylko?[]:cand];
   cand=cand.map(f=>{if(f.n)return{...f,g:typG(f)};const s=q&&f.rc?jednaSzt(q,f,unitsOf(f.name)):0;return s?{...f,g:s}:f}); // w bazie porcji często nie ma; „jajko” po trzech jajkach to jedno, „jajka” to trzy

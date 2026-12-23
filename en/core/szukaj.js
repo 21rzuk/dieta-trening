@@ -11,11 +11,20 @@ const MALE=/^(with|and|of|in|a|the)$/,klucz=q=>q.split(/\s+/).filter(w=>w&&!MALE
 /* Jak się mówi, a jak jest w bazie. Całe zapytanie po rdzeniach słów, więc odmiana nie szkodzi. Po prawej początek nazwy, która ma być pierwsza. */
 const MOWA={};
 
+/* Nazwy z jednej listy i pamięć, które pozycje mają dane słowo albo jego odmianę. W długim zdaniu z każdą literą zmienia się tylko ostatnie słowo,
+   więc resztę bierzemy z pamięci, zamiast co literę czytać całą bazę. */
+const spisy=new WeakMap;
+function spis(T,nazwa){let s=spisy.get(T);if(s)return s;const N=T.map(nazwa),gdzie=new Map,pam=new Map; // gdzie: słowo -> numery pozycji
+  N.forEach((n,i)=>{for(const x of n.split(/[^a-z0-9,%]+/))if(/^[a-z]{3,}$/.test(x)){const a=gdzie.get(x);if(a)a.push(i);else gdzie.set(x,[i])}});
+  s={N,ma(w,odm){const k=w+' '+[...odm].join(' ');let b=pam.get(k);if(b)pam.delete(k);else{b=new Uint8Array(N.length);for(let i=0;i<N.length;i++)if(N[i].includes(w))b[i]=1;for(const x of odm)for(const i of gdzie.get(x)||[])b[i]=1;
+    if(pam.size>99)pam.delete(pam.keys().next().value)}pam.set(k,b);return b}};spisy.set(T,s);return s}
+const spisB=BASE=>spis(BASE,f=>nz(f.name)),spisL=L=>spis(L,f=>f.n),BEZ=new Set;
+
 const glowy=new WeakMap; // produkt -> słowa nazwy bez marki
 const slowa=f=>{let x=glowy.get(f);if(!x){const n=(f.n||nz(f.name)).replace(/\([^)]*\)?/g,' ');x=n.split(/[^a-z0-9,%]+/).filter(Boolean);glowy.set(f,x)}return x};
-let formy=null,dla=null,wsz=null; // rdzeń -> słowa z nazw; liczone raz dla wczytanej bazy
-export function rdzenie(BASE,L){if(formy&&dla===L)return;dla=L;wsz=new Set;for(const f of BASE)for(const w of nz(f.name).split(/[^a-z]+/))if(w.length>2)wsz.add(w);if(L)for(const f of L)for(const w of f.n.split(/[^a-z]+/))if(w.length>2)wsz.add(w);
-  formy=new Map;for(const w of wsz){const s=stem(w),a=formy.get(s);if(a)a.push(w);else formy.set(s,[w])}}
+const listy=new WeakMap;let R={formy:new Map,wsz:new Set,pod:new Map,sl:''}; // formy: rdzeń -> słowa z nazw, wsz: te słowa, pod: słowo z literówką -> o które mogło chodzić; liczone raz dla każdej listy
+export function rdzenie(BASE,L){const x=listy.get(L||BASE);if(x){R=x;return}const wsz=new Set,formy=new Map;for(const f of BASE)for(const w of nz(f.name).split(/[^a-z]+/))if(w.length>2)wsz.add(w);if(L)for(const f of L)for(const w of f.n.split(/[^a-z]+/))if(w.length>2)wsz.add(w);
+  for(const w of wsz){const s=stem(w),a=formy.get(s);if(a)a.push(w);else formy.set(s,[w])}spisB(BASE);if(L)spisL(L);listy.set(L||BASE,R={formy,wsz,pod:new Map,sl:''})}
 
 /* Gdy całe zdanie nic nie znajduje, odpadają słowa, które nie mówią, co to za jedzenie: gdzie, z kim, kiedy i ile („pierogi u babci”). Póki coś pasuje
    do wszystkich słów, zostają: „kotlet domowy” albo „kanapka z kurczakiem” nie tracą sensu. Na końcu wystarczy samo jedzenie z początku. */
@@ -42,10 +51,12 @@ function szukajW(raw,{moje=[],BASE,L=null,ile=60,dosl=0}){
   const q=nz(raw).trim().replace(/\bkeczup/,'ketchup'),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
   if(ws.some(w=>w.length>2))rdzenie(BASE,L);
   // inne formy tego samego słowa; krótkich i liczb nie odmieniamy
-  const inne=ws.map(w=>w.length<3||!/^[a-z]+$/.test(w)?[]:(formy.get(stem(w))||[]).filter(x=>!x.startsWith(w)&&x.startsWith(w.slice(0,2)))); // „pepsi” to nie „cola”, choć w zdaniu o posiłku tak
+  const inne=ws.map(w=>w.length<3||!/^[a-z]+$/.test(w)?[]:(R.formy.get(stem(w))||[]).filter(x=>!x.startsWith(w)&&x.startsWith(w.slice(0,2)))); // „pepsi” to nie „cola”, choć w zdaniu o posiłku tak
   const r=przejdz(q,ws,inne,moje,BASE,L,MOWA[klucz(q)]||'',ile),wez=l=>l.map(x=>x[2]);if(r.length&&r[0][0]<33||dosl)return{L:wez(r),typo:false,s:r[0]?.[0]};
   // nic albo słowo tylko w środku cudzych nazw („ryrz”): słowa bez trafień zamieniamy na podobne, a gdy to nie pomoże, wszystkie
-  const nazwy=[...moje,...BASE].map(f=>nz(f.name)).concat(L?L.map(f=>f.n):[]),W=[...new Set(vocab(nazwy.slice(0,moje.length)).concat([...wsz||[]].filter(w=>w.length>2)))],zna=ws.map((w,i)=>inne[i].length>0||nazwy.some(n=>n.includes(w))),pod=ws.map(w=>typoAlts(w,W));
+  const moich=moje.map(f=>nz(f.name)),slo=vocab(moich),sl=slo.join(' ');let W=null;if(R.sl!==sl){R.sl=sl;R.pod=new Map}
+  const zna=ws.map((w,i)=>inne[i].length>0||moich.some(n=>n.includes(w))||spisB(BASE).ma(w,BEZ).includes(1)||!!L&&spisL(L).ma(w,BEZ).includes(1)),
+    pod=ws.map(w=>{let a=R.pod.get(w);if(!a)R.pod.set(w,a=typoAlts(w,W=W||[...new Set(slo.concat([...R.wsz]))]));return a});
   if(!pod.some(a=>a.length))return{L:wez(r),typo:false};
   for(const luz of[0,1]){const t=przejdz(q,ws,ws.map((w,i)=>zna[i]&&!luz?inne[i]:[...inne[i],...pod[i]]),moje,BASE,L,'',ile);if(r.length?t.length&&t[0][0]<33:t.length)return{L:[...new Set([...wez(t).slice(0,r.length?5:ile),...wez(r)])].slice(0,ile),typo:!r.length}}
   return{L:wez(r),typo:false}}
@@ -59,9 +70,10 @@ function przejdz(q,ws,inne,moje,BASE,L,wzor,ile){
   const stopien=f=>{const s=slowa(f);return!s.length?3:pocz(s[0])?0:s.some(pelne)?1:2};
   const daj=(f,n,k)=>{if(seen.has(n))return;seen.add(n);o.push([k,o.length,f])};
   // „cola” po jednej coli zero to jeszcze nie cola zero: gdy na liście jest produkt o dokładnie takiej nazwie i innych kaloriach, własny ustępuje mu, aż stanie się zwyczajem
-  const goly=BASE.find(f=>f.name.length===q.length&&nz(f.name)===q),rzadki=(f,n)=>goly&&f.rc&&!f.fav&&!f.kup&&f.cnt<3&&n!==q&&Math.abs(goly.kcal-f.kcal)>Math.max(25,.25*goly.kcal);
+  const SB=spisB(BASE),goly=BASE.find((f,i)=>SB.N[i]===q&&f.name.length===q.length),rzadki=(f,n)=>goly&&f.rc&&!f.fav&&!f.kup&&f.cnt<3&&n!==q&&Math.abs(goly.kcal-f.kcal)>Math.max(25,.25*goly.kcal);
   for(const f of moje){const n=nz(f.name);if(hit(n))daj(f,n,rzadki(f,n)?20.2:(f.kup?0:f.fav?1:2)+(stopien(f)>1?3:0))} // swoje rzeczy przed obcymi
-  for(const f of BASE){const n=nz(f.name);if(wzor&&n.startsWith(wzor))daj(f,n,10);else if(hit(n))daj(f,n,n.startsWith(q)&&!/[a-z0-9]/.test(n[q.length]||'')||ws.length<2&&zb[0].has(slowa(f)[0])?20:n.startsWith(q)?20.5:21+stopien(f)*10+(ws.every(w=>n.includes(w))?0:1))}
-  if(L){let fir=0;const m=[];for(const f of L)if(hit(f.n)){if(f.firma&&!ws.some(w=>w.length>2&&f.firma.includes(w))&&++fir>12)continue;const s=stopien(f);m.push([s,m.length,f])} // „burger”: piekarnie i sieci nie wypychają produktów ze sklepów
+  const maja=S=>{const M=ws.map((w,i)=>S.ma(w,zb[i]));return i=>{for(const b of M)if(!b[i])return false;return true}},mB=maja(SB);
+  for(let i=0;i<BASE.length;i++){const f=BASE[i],n=SB.N[i];if(wzor&&n.startsWith(wzor))daj(f,n,10);else if(mB(i))daj(f,n,n.startsWith(q)&&!/[a-z0-9]/.test(n[q.length]||'')||ws.length<2&&zb[0].has(slowa(f)[0])?20:n.startsWith(q)?20.5:21+stopien(f)*10+(ws.every(w=>n.includes(w))?0:1))}
+  if(L){let fir=0;const m=[],mL=maja(spisL(L));for(let i=0;i<L.length;i++)if(mL(i)){const f=L[i];if(f.firma&&!ws.some(w=>w.length>2&&f.firma.includes(w))&&++fir>12)continue;const s=stopien(f);m.push([s,m.length,f])} // „burger”: piekarnie i sieci nie wypychają produktów ze sklepów
     m.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);for(const[s,,f]of m.slice(0,40))daj(f,f.n,f.n.startsWith(q)?25:s?s*10+26:ws.some(w=>slowa(f)[0].startsWith(w))?26:32.5)}
   return o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,ile)}

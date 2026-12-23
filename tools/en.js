@@ -16,7 +16,7 @@ const die = m => { console.error(m); process.exit(1); };
 
 // Paragon, posiłek i plan jednym zdaniem, „Z lodówki”, lista zakupów i stół znają tylko polskie nazwy, więc po angielsku ich nie ma: ani na ekranie, ani w plikach.
 // Zostaje „Kupione ostatnio”, bo zakupy dodane po polsku są we wspólnych danych, i czytnik zdjęć, bo etykiety czyta w każdym języku (core/etykieta.js).
-const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/czesc.js', 'core/tluszcz.js', 'core/czastka.js', 'core/notka.js', 'core/napoje.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js', 'core/poprawka.js', 'core/mowa.js', 'core/sklad.js', 'core/trening-zdanie.js', 'core/poprawka-trening.js', 'core/cardio-zdanie.js', 'ui/zdanie-trening.js'];
+const POMIN = ['core/jezyk.js', 'core/zdanie.js', 'core/kuchnia.js', 'core/czesc.js', 'core/tluszcz.js', 'core/czastka.js', 'core/notka.js', 'core/napoje.js', 'core/plan-zdanie.js', 'core/paragon-nazwy.js', 'core/lodowka.js', 'core/zakupy.js', 'core/stol.js', 'core/pizza.js', 'core/poprawka.js', 'core/mowa.js', 'core/sklad.js', 'core/trening-zdanie.js', 'core/poprawka-trening.js', 'core/cardio-zdanie.js', 'ui/zdanie-trening.js', 'core/oko.js', 'core/oko-dania.js', 'platform/oko.js'];
 
 // Kod bez tekstów na ekran, kopiowany bez tłumaczenia: słownik angielskich nazw ćwiczeń na polskie nazwy Szlifu, etykieta, czytnik zdjęć
 // i jedzenie palcem (słowa i angielskie rzeczowniki wstawiają LATKI z i18n/kesy.en.js).
@@ -138,6 +138,8 @@ const LATKI = {
     [/  zak\(\)\{const g[\s\S]*?(?=  swapTo\(d\))/, ''], // akcje listy zakupów i stołu
     [/const kandZ=[^\n]*\n/, ''],
     ["['paragon','Paragon'],", ''],
+    // rozpoznawanie dań ze zdjęcia zna tylko polskie nazwy
+    [/import \{naTekst,wybierz[^\n]*\n/, ''], [/import \* as OKO[^\n]*\n/, ''], [/const okoB=[^\n]*\n/, "const okoB=()=>'';\n"], [/  okoS\(d\)[^\n]*\n/, ''], ['okoUcz(list[0].name);', ''], [/  else if\(t\.id==='okf'\)[^\n]*\n/, ''], [/  if\(oko&&!q&&!parItem[^\n]*\n/, ''], ['{adl=[];oko=null}', 'adl=[];'], ['ety=null;oko=null;', 'ety=null;'],
     [/import \{zMenu\}[^\n]*\n/, ''], [/import \{mowa,powtorki\}[^\n]*\n/, ''], [/import \{sklad\}[^\n]*\n/, ''], [/import \{poprawkaZ\}[^\n]*\n/, ''], [/  popNowe\(\)[\s\S]*?(?=  zdAdd\(\))/, ''], [/\/\* Co można powiedzieć:[\s\S]*?(?=const mowB=)/, ''], [/const mowB=[^\n]*\n/, "const mowB=()=>'';\n"], ["if(t.rows)Object.assign(mowP,{t:t.value,at:Date.now(),n:ileW()});", ''], [/  \/\* Mówienie: [\s\S]*?pisz\(t\)\},\n/, ''],
     [/const zSieci2=[\s\S]*?(?=function flist\(trwa\))/, "const zdBox=()=>'',popZ=()=>'',zdTyt=()=>0,porK=raw=>samoK(raw);\n"],
     [/function flist\(trwa\)[^\n]*\n[^\n]*\n/, 'function flist(){\n'], [/  if\(mow&&!txt\)[^\n]*\n/, ''], ['raw=kalorie(txt)', "raw=kalorie(($('#q')?.value||'').trim())"], [/  if\(trwa&&\([^\n]*\n/, ''], ['if(z){mowL=txt;', 'if(z){'], ['cand=[];mowL=txt;', 'cand=[];'], // czekanie na koniec mówienia

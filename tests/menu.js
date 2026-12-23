@@ -16,6 +16,7 @@ for(const[s,jest,brak,od,dod]of[
  ['pizza na cienkim cieście, sos pomidorowy, mozzarella, szynka cotto, pieczarki i rukola',['Pizza: szynka, pieczarki, rukola'],['Panna'],700,950],
  ['pizza hawajska z podwójnym serem',['Pizza hawajska, podwójny ser'],[],850,1100],['pizza quattro formaggi i piwo',['Pizza cztery sery','Piwo'],[],900,1100],
  ['dwa kawałki pizzy z salami i cola',['Pizza salami','Cola'],[],500,800],['pizza z frytkami',['Pizza margherita','Frytki'],[],1000,1250],['pizza, sałatka, piwo',['Pizza margherita','Piwo'],[],900,1400],['pizza z salami i oliwki',['Pizza salami','Oliwki'],[],720,950],
+ ['dwa kawałki pizzy z ośmiu',['Pizza margherita'],[],280,320],['trzy kawałki pizzy z salami z 8 i cola',['Pizza salami','Cola'],[],520,620],
  ['burger z bekonem i serem cheddar i cola',['Burger: bekon, ser','Cola'],['Boczek'],900,1100],['burger z wołowiną, bekonem, cheddarem i karmelizowaną cebulą, frytki i cola',['Burger: bekon, ser','Frytki','Cola'],['Cebula'],1200,1500],
  ['burger z frytkami i cola',['Burger domowy','Frytki','Cola'],[],1050,1300],['na obiad pizza hawajska z jalapeno, na kolację dwa jajka',['Pizza hawajska, jalapeño','Jajko'],[],850,1100]]){
   const[t,k]=await roz(s),T=t.replace(/\s+/g,' ');ok(jest.every(x=>T.includes(x))&&!brak.some(x=>T.includes(x))&&k>=od&&k<=dod,`${s}: ${k} kcal`+(jest.every(x=>T.includes(x))?'':' JEST: '+T.slice(0,200)))}

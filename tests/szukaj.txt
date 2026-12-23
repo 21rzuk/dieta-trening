@@ -30,6 +30,9 @@ serek wiejski|^serek wiejski( |$)|150|250
 kefir|^kefir( |$)|150|450
 kawa|^kawa|100|350
 kawa z mlekiem|^kawa z mlekiem|150|350
+biała kawa|^kawa z mlekiem|150|350
+kawa biała|^kawa z mlekiem|150|350
+białą kawę|^kawa z mlekiem|150|350
 herbata|^herbata|150|350
 woda|^woda|150|600
 cola|^(coca.cola|cola)|200|500

@@ -65,6 +65,8 @@ for(const[n,o]of[['rano',{}],['pusty dzień',{zm:s=>{const d=s.days[Object.keys(
 // „+” i mikrofon stoją jeden nad drugim, więc nie zabierają szerokości gotowym zestawom, a mówienie zostaje przy wybranym posiłku
 for(const w of[375,390]){const{p,c,tap}=await otworz(Z,{h:13},{width:w,height:844});await tap('.dk [data-k=m1]');const m=await p.evaluate(()=>{const R=s=>{const q=document.querySelector(s).getBoundingClientRect();return{l:q.left,r:q.right,t:q.top,b:q.bottom,h:q.height}},a=R('.obok .inne'),b=R('.obok .mwb'),k=R('.dkm .naCz');return{jeden:a.l===b.l&&a.b<=b.t,h:Math.min(a.h,b.h),kar:Math.round(k.r-k.l),W:innerWidth}});
  ok(m.jeden&&m.h>=44&&m.kar>=m.W-32-72-10,w+' px: dwa przyciski w jednej kolumnie obok kart: '+JSON.stringify(m));await tap('.dk [data-a=mow]');ok(await p.locator('#sheet .top h2').textContent()==='Obiad','mówienie: tytuł mówi, do którego posiłku trafi');await c.close()}
+// kilka pewnych produktów ze zdania: pod „Dodaj” nie ma już listy „Albo jeden produkt”
+{const{p,c,tap}=await otworz(Z);await tap('.dk [data-a=add]');await p.locator('#q').fill('pizza z salami i papryką, do tego cola');await p.clock.runFor(900);const x=await p.locator('#fl').innerText();ok(/Dodaj 2 produkty/i.test(x)&&!/Albo jeden/i.test(x),'pewny posiłek ze zdania: samo „Dodaj 2 produkty”, bez listy pod spodem');await c.close()}
 // wczoraj i jutro palcem, kalendarz pod datą
 // po wadze komunikat nie leży na „Cały dzień jak wczoraj”, a dotknięty niczego nie wpisuje (dotyk przechodził przez niego do przycisku pod spodem)
 for(const[w,h]of[[375,667],[390,844],[430,932]]){const{p,c,tap,st}=await otworz(Z,{co:1},{width:w,height:h});if(!await p.locator('[data-a=wSame]').count())await tap('.dk [data-k=waga]');await tap('[data-a=wSame]');

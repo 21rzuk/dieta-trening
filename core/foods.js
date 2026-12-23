@@ -1,9 +1,9 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,r1,same,shift,today} from './util.js?v=1.42.0';
-import {S} from './state.js?v=1.42.0';
-import {PODST,JEDN} from './podstawowe.js?v=1.42.0';
-import {DANIA} from './dania.js?v=1.42.0';
+import {dshort,num,nz,pd,r,r1,same,shift,today} from './util.js?v=1.43.0';
+import {S} from './state.js?v=1.43.0';
+import {PODST,JEDN} from './podstawowe.js?v=1.43.0';
+import {DANIA} from './dania.js?v=1.43.0';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -269,7 +269,7 @@ Wrap z kurczakiem|215|10.3|9|23|200
 Sałatka z kurczakiem|145|6.5|9.5|8|250
 Sushi zestaw|150|5|3.5|24.5|250
 Paluszki rybne|190|12|9|15|100
-Kiełbasa śląska|242|15|19.5|1.5|100
+Kiełbasa śląska|242|15|19.5|1.5|120
 Kiełbasa podwawelska|240|15|19|1.7|60
 Kiełbasa krakowska|185|26|8.5|1|30
 Kiełbasa żywiecka|215|23|13|1|30

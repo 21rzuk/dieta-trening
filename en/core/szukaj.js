@@ -3,8 +3,8 @@
    moje: kupione, ulubione, własne i ostatnio jedzone, już w swojej kolejności. BASE: lista podstawowa. L: duża baza (n = nazwa bez ogonków z polskimi słowami).
    Słowo pasuje dosłownie (kawałek nazwy) albo odmienione: „mleka”, „kanapkę z szynką”. Najpierw to, czym produkt JEST (słowo na początku nazwy),
    potem to, co ma w środku: „ser” to ser żółty, nie serek i nie bułka z serem. */
-import {nz} from './util.js?v=1.42.0';
-import {typoAlts,vocab} from './foods.js?v=1.42.0';
+import {nz} from './util.js?v=1.43.0';
+import {typoAlts,vocab} from './foods.js?v=1.43.0';
 const zdrob=()=>[],stem=w=>w.length<4?w:w.replace(/(ies|y)$/,'').replace(/(o|s|x|ch|sh)es$/,'$1').replace(/([^s])s$/,'$1');
 
 const MALE=/^(with|and|of|in|a|the)$/,klucz=q=>q.split(/\s+/).filter(w=>w&&!MALE.test(w)).map(stem).join(' ');
@@ -31,7 +31,11 @@ export function rdzenie(BASE,L){const x=listy.get(L||BASE);if(x){R=x;return}cons
 /* Gdy całe zdanie nic nie znajduje, odpadają słowa, które nie mówią, co to za jedzenie: gdzie, z kim, kiedy i ile („pierogi u babci”). Póki coś pasuje
    do wszystkich słów, zostają: „kotlet domowy” albo „kanapka z kurczakiem” nie tracą sensu. Na końcu wystarczy samo jedzenie z początku. */
 const DOPISEK=/^(u|od|po|przy|dla|babc|mam|ciot|cioc|tesc|dziad|tat|zon|maz|kolez|koleg|sasiad|prac|biur|biurz|szkol|dom|domow|miasto|miesci|miast|restauracj|knajp|bar|wynos|spacer|wycieczk|imprez|obiad|sniadan|kolacj|lunch|deser|przekask|wczoraj|wczorajsz|dzis|dzisiaj|jutro|rano|wieczor|resztk|kawal|kawalek|kawalk|porcj|talerz|misk|miseczk|kubek|kubk|szklan|szklank|kromk|garsc|lyzk|lyzeczk|plaster|plastr|sztuk|puszk|butelk|duz|mal|sredn|spor|ciepl|zimn|goracy|gorac|swiez|pyszn|dobr|zwykl|swiateczn|wigilijn|noworoczn|jeden|dwa|dwie|dwoch|trzy|trzech|troche|troch)$/;
+/* „baton mars”, „wafelek prince polo”: to słowo mówi tylko, co to jest, a produkt w bazie nazywa się samą marką. „Grecki jogurt” i „gorzka czekolada” są na liście podstawowej, więc marki się nie szuka */
+const RODZAJ=/^(baton(ik)?|wafel(ek)?|cukierki?|czekolad[ae]|ciast(ko|ka)|chipsy|czipsy|chrupki|napoj|energetyk|woda|lody?|guma|sok|platki)$/;
+function marka(W,o){const b=RODZAJ.test(W[0])?W.slice(1):RODZAJ.test(W[W.length-1])?W.slice(0,-1):[],q=b.join(' '),r=q.length>2&&szukajW(q,{...o,dosl:1});return r&&r.L.length&&sama(r.L[0].name)===q?r:null}
 function szukajD(raw,o){const w=szukajW(raw,o),W=nz(raw).trim().split(/\s+/).filter(Boolean);if(W.length<2||w.s<21)return w; // s: jak dobre jest pierwsze trafienie, 20 to całe słowo na początku nazwy z listy podstawowej („mąka”), 20.5 sam początek słowa („mak” w „makaron”)
+  const m=(w.typo||w.L.every(f=>f.n))&&marka(W,o);if(m)return{L:[...new Set([...m.L.slice(0,5),...(w.typo?[]:w.L),...m.L])].slice(0,o.ile||60),typo:false,s:m.s};
   const a=W.filter(x=>!MALE.test(x)&&!DOPISEK.test(x)&&!DOPISEK.test(stem(x))&&!/^\d+$/.test(x)),x=a.length&&a.length<W.length?szukajW(a.join(' '),o):null;
   if(x&&x.s<33)return{L:[...new Set([...x.L.slice(0,3),...(w.typo?[]:w.L),...x.L])].slice(0,o.ile||60),typo:false,s:x.s};
   if(w.L.length)return w;

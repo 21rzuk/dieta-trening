@@ -83,6 +83,7 @@ Sałatka z tuńczykiem i makaronem|170|8.1|8.7|15.4|300
 Sałatka z jajkiem i szczypiorkiem|205|9|17.1|3.6|150
 Pasta jajeczna|237|10.5|20.8|1.3|50
 Pasta z tuńczyka|176|17.1|11|2.5|50
+Pasta z makreli|263|16.3|20.8|2|50
 Twarożek ze szczypiorkiem|117|12.3|5.8|3.7|100
 Sałatka śledziowa (pod pierzynką)|190|5.4|14.2|10.3|200
 Sałatka makaronowa z kurczakiem|162|9.4|7.9|13.8|300
@@ -117,6 +118,7 @@ Ryż z warzywami i jajkiem (smażony)|144|4.3|5.2|19.8|300
 Kurczak słodko-kwaśny z ryżem|135|7.6|2.6|20|350
 Chili con carne domowe|136|8|7.9|8|350
 Kebab z frytkami (talerz)|173|11.3|8.9|11.9|500
+Kebab w bułce|184|14.5|6.6|15.8|350
 Burger domowy|231|15.9|10.9|16.4|300
 Zapiekanka ziemniaczana z kiełbasą|183|7|11.6|12.7|300
 Zapiekanka makaronowa z brokułem|136|7|4.2|18.1|300

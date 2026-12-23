@@ -84,6 +84,7 @@ Sałatka z tuńczykiem i makaronem|300|100|Makaron ugotowany 400; Tuńczyk w sos
 Sałatka z jajkiem i szczypiorkiem|150|100|Jajko na twardo 300; Majonez 60; Szczypiorek 15; Kukurydza z puszki 80
 Pasta jajeczna|50|100|Jajko na twardo 300; Majonez 60; Szczypiorek 10
 Pasta z tuńczyka|50|100|Tuńczyk w sosie własnym 200; Serek śmietankowy 100; Cebula surowa 30
+Pasta z makreli|50|100|Makrela wędzona 200; Twaróg półtłusty 100; Majonez 30; Cebula surowa 30
 Twarożek ze szczypiorkiem|100|100|Twaróg półtłusty 250; Śmietana 18% 60; Rzodkiewka 60; Szczypiorek 15
 Sałatka śledziowa (pod pierzynką)|200|100|Śledź marynowany 300; Ziemniaki gotowane 300; Marchew gotowana 200; Burak gotowany 200; Jajko na twardo 110; Majonez 150
 Sałatka makaronowa z kurczakiem|300|100|Makaron ugotowany 400; Pierś z kurczaka grillowana 250; Kukurydza z puszki 150; Papryka czerwona surowa 150; Majonez 100; Jogurt naturalny 100
@@ -118,6 +119,7 @@ Ryż z warzywami i jajkiem (smażony)|300|95|Ryż biały długoziarnisty ugotowa
 Kurczak słodko-kwaśny z ryżem|350|95|Pierś z kurczaka surowa 400; Ryż biały długoziarnisty ugotowany 600; Papryka czerwona surowa 150; Ananas z puszki (w soku) 150; Sos słodko-kwaśny 200; Mąka ziemniaczana 20; Olej rzepakowy 30
 Chili con carne domowe|350|90|Wołowina mielona 20% surowa 500; Fasola czerwona z puszki 400; Pomidory z puszki 400; Kukurydza z puszki 150; Cebula surowa 150; Papryka czerwona surowa 150; Olej rzepakowy 20
 Kebab z frytkami (talerz)|500|100|Kurczak (mięso bez skóry) pieczony 180; Frytki z piekarnika 200; Sałata lodowa 40; Pomidor 50; Sos czosnkowy 0; Majonez 30; Jogurt naturalny 30
+Kebab w bułce|350|100|Kurczak (mięso bez skóry) pieczony 140; Chleb pita 100; Sałata lodowa 40; Pomidor 30; Majonez 15; Jogurt naturalny 25
 Burger domowy|300|100|Bułka do hamburgerów 80; Wołowina mielona 20% smażona 120; Ser topiony w plastrach 20; Sałata lodowa 15; Pomidor 30; Ketchup 15
 Zapiekanka ziemniaczana z kiełbasą|300|85|Ziemniaki surowe 800; Kiełbasa wędzona wieprzowa 250; Śmietana 18% 200; Gouda 150; Cebula surowa 100
 Zapiekanka makaronowa z brokułem|300|90|Makaron ugotowany 500; Brokuł gotowany 300; Sos beszamelowy 300; Gouda 120

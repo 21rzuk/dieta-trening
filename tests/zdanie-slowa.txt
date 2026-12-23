@@ -23,7 +23,7 @@ poszłam na|wyskoczyłem na|wpadło|wpadł|wleciało|wleciał|wjechało|wjechał
 dodałam|dorzuciłem|dorzuciłam|dołożyłem|dołożyłam|jem|piję|zjem|wypiję|będzie|będę jeść|mam|planuję|chcę|chcę dodać|chciałbym|chciałabym|dodaj|dopisz|wpisz|zapisz|zanotuj
 policz|proszę|proszę dodać|proszę wpisać|poproszę|zapomniałem o|zapomniałam o|zapomniałem wpisać|zapomniałam wpisać|zapomniałem dodać|zapomniałam dodać|zapomniałem dopisać
 nie wpisałem|nie zapisałem|musiałem zjeść|udało mi się zjeść|pozwoliłem sobie na|pozwoliłam sobie na|tyle co|to był|to była|to było|to wszystko|i to wszystko|i tyle
-i koniec|i już|a potem|a później|a następnie|a na koniec|po czym|no to|no więc|więc|czyli|to znaczy|znaczy|okej|ok|dobra|dobrze|tak|nie wiem|nie pamiętam|zdaje się
+i koniec|i już|a potem|a później|a następnie|a na koniec|po czym|no to|no więc|więc|okej|ok|dobra|dobrze|tak|nie wiem|nie pamiętam|zdaje się
 wydaje mi się|o ile pamiętam|jeśli dobrze pamiętam
 # ludzie
 ja|my|sam|sama|sobie|z żoną|z mężem|z dziewczyną|z chłopakiem|z dziećmi|z dzieckiem|z synem|z córką|z kolegą|z koleżanką|z kumplem|z ekipą|z rodziną|z rodzicami|z mamą

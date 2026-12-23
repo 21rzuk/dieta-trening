@@ -83,6 +83,7 @@ Tuna pasta salad|170|8.1|8.7|15.4|300
 Egg and chive salad|205|9|17.1|3.6|150
 Egg spread|237|10.5|20.8|1.3|50
 Tuna spread|176|17.1|11|2.5|50
+Mackerel spread|263|16.3|20.8|2|50
 Cottage cheese with chives|117|12.3|5.8|3.7|100
 Layered herring salad|190|5.4|14.2|10.3|200
 Chicken pasta salad|162|9.4|7.9|13.8|300
@@ -117,6 +118,7 @@ Fried rice with egg and vegetables|144|4.3|5.2|19.8|300
 Sweet and sour chicken with rice|135|7.6|2.6|20|350
 Chili con carne, homemade|136|8|7.9|8|350
 Kebab plate with fries|173|11.3|8.9|11.9|500
+Kebab in a bun|184|14.5|6.6|15.8|350
 Homemade burger|231|15.9|10.9|16.4|300
 Potato bake with sausage|183|7|11.6|12.7|300
 Pasta bake with broccoli|136|7|4.2|18.1|300

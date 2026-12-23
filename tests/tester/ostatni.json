@@ -1,9 +1,9 @@
 {
- "wersja": "1.41.0",
+ "wersja": "1.42.0",
  "liczby": {
-  "blad": 0,
-  "niewygoda": 15,
-  "drobiazg": 2
+  "blad": 1,
+  "niewygoda": 19,
+  "drobiazg": 3
  },
  "czasy": {
   "start-skrot": 1,
@@ -26,17 +26,22 @@
  },
  "klucze": [
   "dlugie-przewijanie|div.top",
-  "dluzej-niz-bylo|basen",
+  "drobny-tekst|i.kup",
   "komunikat-przeszkadza|rano",
+  "komunikat-zaslania|[pmul]",
   "komunikat-zaslania|[swapTo]",
+  "komunikat-zaslania|[wipeAsk]",
   "komunikat-zaslania|[zpAlt]",
+  "martwe|[parGo]",
   "martwe|[pas-n.gr k=st]",
   "martwe|[pas-n.gr k=zd]",
   "martwe|[pas-n.gr k=zk]",
   "martwe|[pas-n.gr k=zkd]",
-  "pod-klawiatura|[aiSave]",
-  "pod-klawiatura|[calcSave]",
-  "przycisk-pod-krawedzia|[zdAdd]",
+  "pod-klawiatura|#code",
+  "schowane-pod-pulpitem|[editItem]",
+  "schowane-pod-pulpitem|[exAdd]",
+  "schowane-pod-pulpitem|[exOtw]",
+  "schowane-pod-pulpitem|[stWaga]",
   "sciana-tekstu|p.cap",
   "slaby-kontrast|i",
   "uciety-tekst|b",
@@ -44,6 +49,10 @@
   "za-duzo-stukniec|basen"
  ],
  "ekrany": {
+  "Arkusz: Basen": [
+   "close",
+   "delW"
+  ],
   "Arkusz: Basen i cardio": [
    "#cdist",
    "#cmin",
@@ -93,9 +102,13 @@
    "saveS"
   ],
   "Arkusz: Cel z Twoich wpisów": [
+   "cel g=masa",
+   "cel g=red",
+   "cel g=utrz",
    "close",
    "poczOk v=0",
-   "poczOk v=1"
+   "poczOk v=1",
+   "propNie"
   ],
   "Arkusz: Co nowego": [
    "close",
@@ -133,8 +146,10 @@
   "Arkusz: Dane": [
    "backup",
    "close",
+   "hsDel",
    "hsNew",
    "imp",
+   "prvAsk",
    "settings",
    "wipeAsk"
   ],
@@ -238,8 +253,7 @@
    "idz",
    "revOk",
    "revWait",
-   "wagaA",
-   "zak"
+   "wagaA"
   ],
   "Arkusz: Makro ze zdjęcia": [
    "#aik",
@@ -391,6 +405,12 @@
    "promos f=bialko",
    "promos f=dla"
   ],
+  "Arkusz: Przywrócić wpisy?": [
+   "backup",
+   "close",
+   "prvGo",
+   "settings s=dane"
+  ],
   "Arkusz: Skanuj": [
    "#code",
    "#etf",
@@ -400,7 +420,6 @@
    "close",
    "codeGo",
    "newFood",
-   "parBack",
    "parGo",
    "parPaste",
    "podajJ",
@@ -415,7 +434,6 @@
    "parFind",
    "parOpen",
    "parPom",
-   "parSet",
    "parSet j=-1",
    "skan k=paragon"
   ],
@@ -472,13 +490,6 @@
    "close",
    "impGo"
   ],
-  "Arkusz: Wynik": [
-   "ai",
-   "aiAdd",
-   "aiDrop",
-   "close",
-   "input.gin"
-  ],
   "Arkusz: Własny produkt": [
    "#ec",
    "#ef",
@@ -501,15 +512,6 @@
    "nstep t=ep",
    "wlMak"
   ],
-  "Arkusz: Z paragonu": [
-   "#q",
-   "close",
-   "newFood",
-   "online",
-   "parBack2",
-   "pick",
-   "skan"
-  ],
   "Arkusz: Zakupy": [
    "#zkq",
    "close",
@@ -528,11 +530,13 @@
    "close",
    "exCzS",
    "exQuick",
+   "exSwapSave",
    "klPick",
    "klWpis",
    "newFood",
    "online",
    "pick",
+   "quick",
    "skan"
   ],
   "Arkusz: Zdjęcie lub opis": [
@@ -597,6 +601,7 @@
    "button.pzp",
    "button.pzp s=-1",
    "cQuick",
+   "celP",
    "dkSel k=basen",
    "dkSel k=cel",
    "dkSel k=kopia",
@@ -636,7 +641,8 @@
    "tab t=trening",
    "today",
    "wSame",
-   "wagaA"
+   "wagaA",
+   "zak"
   ],
   "Sędzia": [
    "button s=gl",
@@ -646,17 +652,24 @@
    "input"
   ],
   "Trening": [
+   "addPack",
+   "backup",
    "button",
    "button.klu",
    "cQuick",
    "cardio",
    "editR",
+   "exAdd",
+   "exOtw",
+   "finish",
    "histAll",
+   "hsNew",
    "klAdd",
    "klDel",
    "klInne",
    "klOpen",
    "klZam",
+   "nagLater",
    "nowe",
    "nwEnd",
    "nwGo",
@@ -667,6 +680,8 @@
    "pas-n.gr k=min",
    "prog",
    "progAll",
+   "restAdd",
+   "restSkip",
    "settings",
    "showW",
    "start",
@@ -674,7 +689,8 @@
    "tab t=dieta",
    "tab t=trening",
    "trPlus",
-   "trSel"
+   "trSel",
+   "zpNew"
   ],
   "Trening (w trakcie)": [
    "button",

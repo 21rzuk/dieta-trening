@@ -3,7 +3,7 @@
 const fs=require('fs'),path=require('path');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 (async()=>{
 const R=path.join(__dirname,'..'),V='?v='+(fs.readFileSync(path.join(R,'ui/app.js'),'utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V);
-const{BASE}=await I('foods.js'),{typG}=await I('miary.js'),{nz}=await I('util.js'),{szukaj}=await I('szukaj.js'),L=[];
+const{BASE,foodAlts}=await I('foods.js'),{typG}=await I('miary.js'),{nz}=await I('util.js'),{szukaj}=await I('szukaj.js'),L=[];
 for(const l of fs.readFileSync(path.join(R,'produkty.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length<6)continue;
   L.push({code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:'')),...(a[8]?{firma:nz(a[1].slice(a[1].lastIndexOf('('))+' '+a[7]),cala:+a[8]}:{})})}
 const go=(q,moje=[])=>szukaj(q,{moje,BASE,L});let n=0,p1=0,por=0;const zle=[];
@@ -16,5 +16,6 @@ ok(go('kotlety',M).L[0]===M[0],'własny produkt też po odmianie i przed listą'
 ok(go('kotlet babic',M).L[0]===M[0],'literówka we własnym produkcie');
 ok(go('xqzwv').L.length===0,'bełkot bez wyników');ok(go('z').L.length>0&&go('mleko 2%').L[0].name==='Mleko 2%','jedna litera i procenty');
 const w=go('burger').L;ok(w.filter(f=>f.firma).length<=12,'najwyżej 12 z piekarni i sieci');ok(new Set(go('ser').L.map(f=>nz(f.name))).size===go('ser').L.length,'bez powtórzeń');
+for(const[n,re]of[['Zupa pomidorowa',/^zupa/],['Rosół z makaronem',/^(zupa|barszcz|zurek)/],['Kotlet mielony',/^kotlet/],['Pierogi ruskie',/^pierogi/],['Surówka z kapusty (coleslaw)',/^surowka|^pomidor/]]){const l=foodAlts({name:n,meal:1}).slice(0,3).map(f=>f.name);ok(l.length===3&&l.every(x=>re.test(nz(x))),`zamiast „${n}”: ${l.join(', ')}`)}
 let t=performance.now();for(const q of['k','ku','kur','kurcz','kurczak z ryzem'])go(q);ok(performance.now()-t<600,'pięć szukań w '+Math.round(performance.now()-t)+' ms');
 console.log(fails?`\n${fails} FAIL`:'\nWszystko OK');process.exit(fails?1:0)})();

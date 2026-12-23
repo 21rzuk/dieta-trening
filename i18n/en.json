@@ -1,5 +1,6 @@
 {
  "teksty": {
+  "Znasz tylko kcal?": "Only know the kcal?",
   "Posiłek jednym stuknięciem": "A meal in one tap",
   "Na dole Diety czeka jedna rzecz": "One thing waits at the bottom of Diet",
   "Najbliższy posiłek albo waga. Kalendarz i wykres wagi są pod datą u góry.": "Your next meal or your weight. The calendar and the weight chart are under the date at the top.",
@@ -1933,7 +1934,40 @@
   "Ciężar na próbę: zostaw zapas 1–2 powtórzeń": "Trial weight: leave 1–2 reps in reserve",
   "Ciężar na próbę": "A weight to try",
   "Nowe ćwiczenie dostaje propozycję z podobnych, które już robisz. Zapisze się dopiero, gdy ją odhaczysz.": "A new exercise gets a suggestion based on similar ones you already do. It is saved only when you tick it.",
-  "W treningu › nowe ćwiczenie": "In a workout › new exercise"
+  "W treningu › nowe ćwiczenie": "In a workout › new exercise",
+  "wpisów z rzędu": "logged in a row",
+  "Pełny: jedzenie. Gruba obwódka: trening. Przerywana: cardio.": "Filled: food. Thick outline: workout. Dashed: cardio.",
+  "Dzisiejsza jest już zapisana.": "Today's is already saved.",
+  "Ostatnia waga": "Last weight",
+  "w miesiącu": "a month",
+  "Ceny przepisane z gazetek{0}. W Twoim sklepie mogą być inne.{1}": "Prices copied from flyers{0}. Your store may differ.{1}",
+  "{0}{1} Zdjęcie zostaje w telefonie.": "{0}{1} The photo stays on your phone.",
+  "na stronę": "per side",
+  "sam gryf": "empty bar",
+  "za 12 tygodni": "in 12 weeks",
+  "Wszystkie ({0})": "All ({0})",
+  "Wszystkie (1)": "All (1)",
+  "Na ekranie Trening najwyżej {0}.": "Up to {0} on the Training screen.",
+  "Gdzie nie wyszło, następnym razem ten sam cel.": "Where you fell short, the goal stays the same next time.",
+  "Następnym razem idą w górę.": "They go up next time.",
+  "{0}, {1}. Zero powtórzeń usuwa serię.": "{0}, {1}. Zero reps removes the set.",
+  "{0}Policzone z Twojej historii.": "{0}Based on your history.",
+  "Po kontuzji albo zmianie techniki. Starsze wyniki przestają się wtedy liczyć do celów.": "After an injury or a change of technique. Older results then stop counting towards goals.",
+  "Hevy, Strong albo FitNotes. Cele policzą się z niej od razu.": "Hevy, Strong or FitNotes. Goals are worked out from it right away.",
+  "Każdy trening to okładka i utwór z Twoich serii. Stuknij, żeby posłuchać.": "Every workout is a cover and a track made from your sets. Tap to listen.",
+  "W celu: {0} kcal{1}.": "On target: {0} kcal{1}.",
+  "Potrzebny własny klucz API Anthropic.": "Needs your own Anthropic API key.",
+  "{0}{1}. W telefonie {2} z wpisami i {3}. Usunięcie ikony kasuje wpisy.": "{0}{1}. On this phone: {2} logged and {3}. Removing the icon deletes your entries.",
+  "Ostatnia:": "Last:",
+  "Jeszcze nie zrobiona": "Not made yet",
+  "Co nowego{0}": "What's new{0}",
+  "Kopia zapasowa": "Backup",
+  "Trzy ostatnie kopie, które Szlif zrobił sam.": "The last three backups Szlif made on its own.",
+  "Zapis nie działa ·": "Saving is not working ·",
+  "Wersja {0}{1} · prywatność": "Version {0}{1} · privacy",
+  "Kopia zapasowa: {0}.": "Backup: {0}.",
+  "Zapisz: {0}, {1} min": "Save: {0}, {1} min",
+  "{0}: {1}, {2} kcal": "{0}: {1}, {2} kcal"
  },
  "bez": [
   "Good Lood",
@@ -2080,6 +2114,8 @@
   "McDonald's"
  ],
  "kod": [
+  "kal",
+  "data-a=\"kal\"",
   ".wh[data-w={0}]",
   ".set.nx.pis>input[data-f]",
   "class=\"skl\"",
@@ -3103,7 +3139,9 @@
   "fit.kaf",
   ".sk[data-e=\"{0}\"][data-s=\"{1}\"] [data-p=r]",
   ".row,.nb,.set,.klg,.ser",
-  "ga"
+  "ga",
+  "data-a=\"cQuick\" data-n=\"{0}\"",
+  ".dk [aria-pressed=true]"
  ],
  "porcje": {
   "szklanka": "cup",

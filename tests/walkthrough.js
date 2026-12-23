@@ -238,8 +238,8 @@ const wsets=()=>p.evaluate(id=>JSON.parse(localStorage['fit.v1']).workouts[id].e
 ok(await wsets()==='100x8,100x8,100x7','poprawione serie zapisane, seria z 0 powtórzeń usunięta');
 await tap('#toast button');await p.waitForTimeout(300);ok(await wsets()==='100x8,100x8,100x8,100x8','Cofnij przywraca serie sprzed poprawki');
 // 10. reszta ekranów
-await tap('[data-t=postep]');await tap('[data-a=wagaA]');await p.fill('#wt','84,6');await tap('[data-a=saveW]');await shot('11-progress');
-ok((await p.locator('.stat b').first().innerText()).replace(/\u00a0/g,' ')==='1'&&await p.locator('.cal .f').count()===1&&await p.locator('.cal .w').count()===1,'regularność: seria dni, kalendarz z jedzeniem i treningiem');
+await tap('[data-a=kal]');await tap('[data-a=wagaA]');await p.fill('#wt','84,6');await tap('[data-a=saveW]');await shot('11-progress');
+await tap('[data-a=kal]');await p.waitForTimeout(250);ok((await p.locator('.stat b').first().innerText()).replace(/\u00a0/g,' ')==='1'&&await p.locator('.cal .f').count()===1&&await p.locator('.cal .w').count()===1,'regularność: seria dni, kalendarz z jedzeniem i treningiem');await tap('#sheet .top [data-a=close]');
 await tap('[data-t=trening]');await plan('Pull');await tap('.klx [data-a=editR]');await tap(`[data-a=plDz][data-n="${new Date().getDay()}"]`);await tap('#sheet .btns [data-a=close]');await p.waitForTimeout(350);
 await tap('[data-t=trening]');await tap('.dk [data-a=start]');ok((await p.locator('.band h1').textContent()).replace(/\u00a0/g,' ').includes('Pull'),'Start na pulpicie uruchamia dzisiejszy plan');await shot('14-today');await porzuc();
 // 11. historia z notatek i progres: OHP 63x5 dwa miesiące temu, teraz 50x8 -> odbudowa formy, cel 52,5 x 8;
@@ -265,7 +265,7 @@ await wz.click();const wzr=p.locator('#sheet .row');ok(await wzr.count()===2&&nb
 await plan('Pull');await tap('[data-a=start][data-id]');ok(await p.locator('input[data-f=w]').getAttribute('aria-label')==='Dociążenie w kg'&&(await p.locator('input[data-f=w]').first().inputValue())==='2,5','podciąganie w treningu: pole na dociążenie i cel z dociążeniem');await porzuc();
 await plan('Push');await tap('[data-a=start][data-id]');ok(nb(await p.locator('.exz').first().innerText()).includes('52,5 × '),'trening podpowiada cel z rozpiski: '+nb(await p.locator('.exz').first().innerText()).replace(/\n/g,', '));
 await p.locator('.exz',{hasText:'Wznosy bokiem'}).first().click();const wzx=p.locator('.ex.on');ok((await wzx.locator('input[data-f=w]').first().inputValue())==='5'&&(await wzx.locator('input[data-f=r]').first().inputValue())===''&&nb(await wzx.locator('p.up').innerText()).includes('każdy wynik jest dobry'),'trening: wznosy z nowym ciężarem 5 kg, powtórzenia do wpisania po serii');await shot('16e-new-weight-workout');await porzuc();
-await tap('[data-t=postep]');ok(await p.locator('#pex').count()===0&&await p.locator('.bars').count()===0&&await p.locator('.cal').count()===1&&await p.locator('.wykB').count()===1,'Postęp: kalendarz i waga, siła jest w Treningu');await shot('17-strength');
+await tap('[data-a=kal]');ok(await p.locator('#pex').count()===0&&await p.locator('.bars').count()===0&&await p.locator('.cal').count()===1&&await p.locator('#sheet [data-a=wagaA]').count()===1,'Kalendarz: kalendarz i waga, siła jest w Treningu');await shot('17-strength');await tap('#sheet .top [data-a=close]');
 // 11b. basen: tydzień temu w ten sam dzień tygodnia -> przypomnienie w Diecie, zapis, historia, kalendarz
 await tap('[data-t=trening]');const bas=p.locator('.plb button',{hasText:'Basen'});ok(await bas.count()===1&&/dziś/i.test(await bas.textContent()),'w dniu basenu Trening ma go na pulpicie');await bas.click();const nudge=p.locator('.dk pas-n[data-k=min]').locator('..');
 await nudge.locator('pas-n').click();ok((await p.inputValue('#cmin'))==='45'&&(await p.locator('#sheet [data-a=ctype][aria-pressed=true]').textContent())==='Basen','arkusz basenu podpowiada ostatni czas (45 min)');
@@ -273,7 +273,7 @@ await p.fill('#cmin','50');await p.fill('#cdist','1500');await shot('18-cardio')
 const cws=await p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).workouts).filter(w=>w.kind==='cardio').map(w=>w.name+':'+w.min+':'+(w.m||0)).sort().join(','));
 ok(cws==='Basen:45:0,Basen:50:1500','basen zapisany (50 min, 1500 m)');
 await tap('[data-t=trening]');ok((await p.locator('[data-a=showW]',{hasText:'Basen'}).first().textContent()).replace(/\u00a0/g,' ').includes('50 min · 1500 m')&&(await p.locator('.plb button',{hasText:'Basen'}).textContent()).includes('zrobiony w tym tygodniu'),'basen w historii i na liście planów');
-await tap('[data-t=postep]');ok(await p.locator('.cal .c').count()>=1&&(await p.locator('.stat').first().textContent()).replace(/\u00a0/g,' ').includes('i 1 × basen'),'basen w kalendarzu Regularności i w liczniku tygodnia');await shot('19-regularity-cardio');
+await tap('[data-a=kal]');ok(await p.locator('.cal .c').count()>=1&&(await p.locator('.stat').first().textContent()).replace(/\u00a0/g,' ').includes('i 1 × basen'),'basen w Kalendarzu i w liczniku tygodnia');await shot('19-regularity-cardio');await tap('#sheet .top [data-a=close]');
 // 11c. ekran nie gaśnie przez cały trening, bez przełącznika
 await tap('[data-t=trening]');await tap('[data-a=settings]');ok(await p.locator('#sheet [data-s=trening]').count()===0,'Ustawienia bez sekcji Trening');await tap('#sheet [data-a=close]');const wl0=await p.evaluate(()=>__wl.length);
 await tap('[data-a=start][data-id]');await p.waitForTimeout(1300);ok((await p.evaluate(n=>__wl.slice(n).join(','),wl0))==='req:screen','ekran nie gaśnie od startu, jeszcze przed pierwszą przerwą');
@@ -323,7 +323,7 @@ ok(im.type==='image'&&im.source.media_type==='image/jpeg'&&dim[0]===1280&&dim[1]
 aiMode='401';await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.fill('#ait','banan');await tap('[data-a=aiGo]');
 await p.waitForFunction(()=>/Klucz API nie działa/.test((document.querySelector('#aist')||{}).textContent||''),null,{timeout:20000}).then(()=>ok(true,'AI: zły klucz daje jasny komunikat'),()=>ok(false,'AI: zły klucz daje jasny komunikat'));await tap('[data-a=close]');aiMode='ok';for(let i=errs.length-1;i>=0;i--)if(/status of 401/.test(errs[i]))errs.splice(i,1); // 401 był celowy
 const nonGray=[]; // wygląd 1.6.0: czerń, biel i szarości, bez żadnego koloru
-for(const t of ['dieta','trening','postep']){await tap(`[data-t=${t}]`);await p.waitForTimeout(200);
+for(const t of ['trening','dieta','postep']){await tap(t==='postep'?'[data-a=kal]':`[data-t=${t}]`);await p.waitForTimeout(200);
   nonGray.push(...await p.evaluate(()=>{const out=[],rx=/rgba?\(([^)]+)\)/g;
     for(const el of document.querySelectorAll('body *')){const cs=getComputedStyle(el);
       const v=[cs.color,cs.backgroundColor,cs.borderTopColor,cs.borderBottomColor,cs.borderLeftColor,cs.borderRightColor,cs.boxShadow,cs.backgroundImage,cs.fill,cs.stroke,cs.outlineColor].join(' ');

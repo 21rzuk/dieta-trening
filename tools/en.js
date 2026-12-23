@@ -27,6 +27,7 @@ const LATKI = {
   'core/foods.js': [
     ["import {S} from", "import {plFood} from './jezyk.js?v=" + VER + "';\nimport {S} from"],
     ["export const grpAt=n=>{const s=nz(n)", "export const grpAt=n=>{const s=nz(plFood(n))"],
+    ["const danie=n=>{const s=nz(n)", "const danie=n=>{const s=nz(plFood(n))"],
     ["export const stt=n=>{const s=nz(n)", "export const stt=n=>{const s=nz(plFood(n))"],
     ["return{own:1,ls:[o]};const s=nz(n);", "return{own:1,ls:[o]};n=plFood(n);const s=nz(n);"],
     [/export const DBV='[^']*'/, "export const DBV='en-" + stamp + "'"],
@@ -87,6 +88,7 @@ const LATKI = {
     [/import \{kupione\}[^\n]*\nimport \{lodowka[^\n]*\n/, ''],
     [/function zLodowki[\s\S]*?(?=export function propozycje)/, ''],
     [/  const z=zLodowki[^\n]*\n/, ''],
+    ["?1:2).join", '?3:4).join'], ['|we)$/', '|we|with|in|on|of)$/'], // po angielsku najważniejsze słowo stoi na końcu („Chicken breast”)
     [".replace(/^./,x=>x.toLowerCase())", '']],
   'ui/tasma.js': [["/nog/i.test(type)", "/leg|nog/i.test(type)"]], // rodzaj treningu z nazwy: „Legs”
   'ui/app.js': [
@@ -135,7 +137,6 @@ const LATKI = {
     // gazetek z promocjami po angielsku nie ma
     ["JSON.parse(lsGet('fit.promo')||'null')", "null"],
     ["if(Date.now()-promoAt<36e5)return;", "return;"],
-    ["+(g.promo?' · promocje':'')", ""],
     [/<div class="card nag" style="margin-top:18px"><b>Promocje z gazetek<\/b>.*?<\/button>'}<\/div><\/div>/, ""],
     ["getJSON(u('pl'))", "getJSON(u('world'))"],
     ["if(!j||!(j.products||[]).length)j=await getJSON(u('world'));", ""],

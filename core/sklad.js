@@ -19,6 +19,10 @@ const PRZEPIS=[[/^salatka grecka/,/^(salat|pomidor|ogor|fet|ser salatk|oliw|cebu
   [/^owsianka/,/^(platki ows|woda)/],[/^owsianka na mleku/,/^mleko/],[/^kasza jaglana na mleku/,/^(kasza jaglana|mleko)/],[/^kasza manna na mleku/,/^(kasza manna|mleko)/],[/^(nalesnik|gofr|racuch)/,/^(maka( |$)|jajk|mleko)/],[/^(placki ziem|kopytk|kluski)/,/^(ziemniak|maka( |$)|jajk|cebul)/],[/^pizza/,/^(maka( |$)|ciasto)/],[/^placki/,/^(maka( |$)|jajk|cebul)/],[/^placek po weg/,/^(gulasz|sos)/],[/^gofr z bita/,/^(truskaw|malin|borow|jagod|owoc|bita|smietan)/],[/^sernik/,/^(ser |twarog|rodzyn)/],[/^szarlot/,/^(jabl|cynam)/],
   [/^guacamole/,/^(awokad|limon|cebul|pomidor)/],[/^hummus/,/^(ciecierz|tahin|pasta sezam)/],[/^pesto/,/^(bazyl|parmez|orzesz)/],[/^(burger|hamburger|cheeseburger)/,/^(bulk|wolow|salat|pomidor|ogor|cebul)/],[/^(ramen|pho)/,/^(makaron|jajk|boczek)/],[/^hot dog/,/^(bulk|parowk)/],[/^pasta jajeczna/,/^(jajk|majonez|szczyp|musztard)/],[/^pasta (z )?(tunczyk|rybn|makrel)/,/^(tunczyk|makrel|majonez|cebul|jajk)/],[/^twarozek/,/^(smietan|jogurt|rzodkiew|szczyp|twarog)/],[/^jajecznica na masle/,/^maslo( |$)/],[/^koktajl bananowy na mleku/,/^(banan|mleko)/],[/^tost z serem/,/^(ser|chleb tost)/]];
 const wPrzepisie=(d,x)=>{const a=nz(d.name),b=nz(x.name);return PRZEPIS.some(([p,q])=>p.test(a)&&q.test(b))||DANIE.test(a)&&!/^pizza/.test(a)&&d.g>=50&&!/^sos/.test(b)&&wDaniu(a,b)}; // pizzę z dodatkami składa core/pizza.js
+/* „Schabowy z 200 g ziemniaków”: po gramach zawsze stoi dopełniacz, więc końcówka nie powie, czy to dodatek. Mówi to rzecz: ziemniaki, ryż i surówka leżą obok,
+   a danie znika tylko przy tym, co jest w nim główne („pulpety z 500 g mięsa”). W zupie dopiero przy dwóch podanych wagach albo przy tym, co ma w nazwie („krem z 300 g dyni”). */
+const DODATEK=/^(ziemniak|puree|frytk|ryz|kasz|kuskus|makaron|spaghetti|klusk|kopytk|chleb|bulk|surowk|salat|mizeri|coleslaw|warzyw|buracz|kapust|brokul|kalafior|fasolk|marchew|szpinak|ogor|pomidor|papryk|sos)/,
+  GLOWNE=/^(mies|mielon|maka( |$)|twarog|soczewic|ciecierz|fasola)/,ZUPA=/^(zup|krem z|krupnik|rosol|barszcz|zurek|kapusniak|grochow|flak|chlodnik)/;
 const LICZEBNIK=/^(\d|pol$|pol |polow|poltor|jed|dw|trz(?!u)|czter|piec(?!z)|szes|siedem|osiem|kilk|par[ey]|troch|lyz|garsc|szklan|plast|kawal|duz|mal[aey]|sredni|cal(?!z))/;
 // „serem”, „szynką”, „ciemnym chlebem” to dodatek obok, a „sera”, „szynki”, „mąki” mówi, z czego jest danie
 const slowo=t=>(t.toLowerCase().match(/[\p{L}\d]+/gu)||[]).filter(w=>!LICZEBNIK.test(nz(w)))[0]||'';
@@ -47,13 +51,13 @@ export function sklad(L,tekst){if(!L||L.length<2)return L;const T=nz(tekst),{sie
       else{const m=/^\s*(?:,|\+|i|oraz)?\s*(z|ze|na|w)?\s*$/.exec(l);if(!m)break;if(!m[1]&&!/\S/.test(l)){if(!ciag(tx(i),typ,luzno))break;o.push({i,typ});continue}if(m[1]){if(!/^ze?$/.test(m[1]))break;typ=dop(i)?'z':'o'}else if(typ==='z'&&(!dop(i)||nowa(tx(i),luzno)))break;else if(typ==='o'&&dop(i))break}
       if(kropka&&!WARZYWO.test(W[i].n))break; // „zupa warzywna. marchew, por, cukinia” to skład, a „zupa warzywna. ryba” już nie
       o.push({i,typ})}
-    return kropka&&o.length<3?[]:o};
+    if(kropka&&o.length<3)return[];let wg=0;return o.map(p=>{const w=W[p.i];wg||=gramy(w);return wg&&p.typ==='z'&&!w.x.brak&&DODATEK.test(w.n)&&!wPrzepisie(W[d].x,w.x)?{...p,typ:'o'}:p})};
   for(let d=0;d<W.length;d++){const D=W[d];if(precz.has(d)||D.nie)continue;const P=po(d).filter(p=>!precz.has(p.i)),z=P.filter(p=>p.typ!=='o'),zn=P.filter(p=>!W[p.i].x.brak),usun=f=>P.forEach(p=>{if(!W[p.i].x.brak&&f(W[p.i],p))precz.add(p.i)});
     // „zupa warzywna (marchew, por, cukinia)”, gdy „warzywna” trafiło do marchwi
     if(/^zup[aeyę]$/.test(D.t)&&d+3<W.length&&/^(warzywn|jarzynow)/.test(W[d+1].t)&&[1,2,3].every(i=>WARZYWO.test(W[d+i].n))){precz.add(d);continue}
     // nieznane danie, ale wiadomo, z czego jest: „frittata z trzech jajek z ziemniakami”
     if(D.x.brak){if(/^(miks|mix|mieszank[ai])$/.test(D.t)&&d+1<W.length&&/^\s*$/.test(luka(d+1)))precz.add(d); // „miks sałat”
-      if(zn.length>1&&!D.x.gr&&!D.x.il&&(P[0].typ!=='o'||/^(zup|salat|surow|koktajl|smoothie|krem|miks|mix|misk)/.test(D.t)))precz.add(d);continue}
+      if(zn.length>1&&!D.x.gr&&!D.x.il&&(P.some(p=>p.typ!=='o')||/^(zup|salat|surow|koktajl|smoothie|krem|miks|mix|misk)/.test(D.t)))precz.add(d);continue}
     // chleb nazwany dwa razy: „dwie kanapki z chleba razowego”, „chlebkiem razowym wasa”
     const chl=d+1<W.length&&CHLEB.test(W[d+1].n)&&(/^\s*[(:]?\s*((z|ze|na|w)\s+((ciemn|jasn|bial|swiez|dobr|mal|duz)\S*\s+)?)?$/.test(luka(d+1))||W[d+1].nie&&/^\s*(z|ze|na)\s+(\S+\s+)?(chleb|pieczyw)/.test(T.slice(D.b)))?d+1:/^(\S+ )?(kanap|sandw)/.test(D.t)?(P.find(p=>/[(:]/.test(p.typ)&&CHLEB.test(W[p.i].n))||{}).i:0;
     if(CHLEB.test(D.n)&&chl&&!(/^\s*$/.test(luka(chl))&&PIECZ.test(D.t)&&(PIECZ.test(W[chl].t)||/^(graham|kajzer)k/.test(W[chl].t))&&!(/^chleb tost/.test(W[chl].n)&&/tost/.test(D.t)))&&(/^(\S+ )?(kanap|krom|sandw|chleb|pieczyw|tost|pajd|grzank)/.test(D.t)||D.x.jed==='kromka'||/^(\S+ )?bul/.test(D.t)&&/^(graham|kajzer|ciabat|bajg)/.test(W[chl].t))){const y=W[chl];if(/^bul/.test(y.n)&&/chleb/.test(D.t)&&!/bul/.test(y.t)){precz.add(chl);continue} // „chleba gryczanego”, a w bazie jest tylko bułka
@@ -80,14 +84,15 @@ export function sklad(L,tekst){if(!L||L.length<2)return L;const T=nz(tekst),{sie
     // „owsianka z 50 g płatków”, „jaglanka (50 g kaszy, jabłko)”: podana waga suchego mówi więcej niż zwykła miska
     if(/^(owsianka|kasza (jaglana|manna) na)/.test(D.n)&&P.some(p=>gramy(W[p.i])&&/^(platki|kasza)/.test(W[p.i].n))){precz.add(d);const N=P.map(p=>W[p.i].x.name);P.forEach((p,i)=>{if(N.indexOf(W[p.i].x.name,i+1)>0&&!W[p.i].x.il)precz.add(p.i)});continue}
     // placuszki, racuchy, muffiny z podanej mąki albo z banana i płatków: liczą się składniki, a „naleśniki z mleka i mąki” to zwykłe naleśniki
-    if(/^(racuch|placki|nalesnik|pancake|gofr|muffin|ciast)/.test(D.n)&&z.filter(p=>!W[p.i].x.brak).length>1&&z.some(p=>BAZA.test(W[p.i].n))){if(z.some(p=>W[p.i].x.il||/^(platki|otreby|odzywk|twarog|serek|banan|soczewic|ciecierz)/.test(W[p.i].n)))precz.add(d);else usun((w,p)=>p.typ!=='o'&&/^(maka( |$)|mleko|jajk|cukier|woda|drozdz|maslo|olej)/.test(w.n));continue}
+    if(/^(racuch|placki|nalesnik|pancake|gofr|muffin|ciast)/.test(D.n)&&z.filter(p=>!W[p.i].x.brak).length>1&&z.some(p=>BAZA.test(W[p.i].n))&&(!z.some(p=>gramy(W[p.i]))||z.some(p=>/^(maka( |$)|platki|kasza|otreby|odzywk|skrobi|soczewic|ciecierz|jajk)/.test(W[p.i].n)))){if(z.some(p=>W[p.i].x.il||/^(platki|otreby|odzywk|twarog|serek|banan|soczewic|ciecierz)/.test(W[p.i].n)))precz.add(d);else usun((w,p)=>p.typ!=='o'&&/^(maka( |$)|mleko|jajk|cukier|woda|drozdz|maslo|olej)/.test(w.n));continue}
     // mielone, faszerowane i sosy: składniki są w środku
-    if(/^(pulpet|klops|kotlet|mielon|burger|nugget|golabk|pierog|krokiet|zraz|pasztet|kielbas|falafel|szaszlyk|gulasz|sos|zup|krem z|farsz|krupnik|kopytk|kluski|rosol|barszcz|zurek|kapusniak|grochow|flak|chlodnik|pieczen|risotto)/.test(D.n)){if(z.some(p=>gramy(W[p.i]))&&!/^sos/.test(D.n)){precz.add(d);continue} // „pulpety z 500 g mięsa”: podana waga mówi więcej
-      usun((w,p)=>p.typ!=='o'&&(p.typ!==':'||/^sos|^zup/.test(D.n)))}
+    if(/^(pulpet|klops|kotlet|mielon|burger|nugget|golabk|pierog|krokiet|zraz|pasztet|kielbas|falafel|szaszlyk|gulasz|sos|zup|krem z|farsz|krupnik|kopytk|kluski|rosol|barszcz|zurek|kapusniak|grochow|flak|chlodnik|pieczen|risotto)/.test(D.n)){const wz=z.map(p=>W[p.i]).filter(gramy);if(!/^(sos|kielbas|risotto)/.test(D.n)&&(ZUPA.test(D.n)?wz.length>1||wz.some(w=>WARZYWO.test(w.n)&&D.n.includes(w.n.slice(0,4))):wz.some(w=>MIESO.test(w.n)||RYBA.test(w.n)||GLOWNE.test(w.n)||wPrzepisie(D.x,w.x)))){precz.add(d);continue} // „pulpety z 500 g mięsa”: podana waga mówi więcej
+      usun((w,p)=>p.typ!=='o'&&(p.typ!==':'||/^sos|^zup/.test(D.n))&&(!gramy(w)||/^risotto/.test(D.n)&&wPrzepisie(D.x,w.x)))}
     // „olej z pestek dyni”, „ser z orzechów nerkowca”, „makaron z mąki orkiszowej”
     if(/^(olej|ser|maslo|mleko|napoj|pasta|krem|mus|sok|chipsy|syrop|ocet|dzem|powidl|konfitur|tofu|hummus|maka( |$)|guacamole)/.test(D.n)&&z[0]?.typ==='z'&&z[0].i===d+1&&!W[d+1].x.il&&/^\s*ze?\s*$/.test(luka(d+1)))precz.add(d+1);
     if(/ w sosie/.test(D.n)&&d+1<W.length&&/^sos/.test(W[d+1].n)&&/^\s*w\s*$/.test(luka(d+1)))precz.add(d+1); // „pulpety w sosie koperkowym”, a w bazie są już z sosem
-    usun(w=>!gramy(w)&&wPrzepisie(D.x,w.x));
+    const obce=/^(musli|granola)/.test(D.n)?P.findIndex(p=>!wPrzepisie(D.x,W[p.i].x)):-1; // „musli z jogurtem i śliwkami”: śliwki dołożone po jogurcie
+    usun((w,p)=>!gramy(w)&&wPrzepisie(D.x,w.x)&&(obce<0||P.indexOf(p)<obce));
   }
   // „pizza na cieście z mąki pełnoziarnistej”, „chleb z mąki żytniej”: mąki nikt nie je osobno
   for(let i=1;i<W.length;i++)if(/^maka( |$)/.test(W[i].n)&&!W[i].x.il&&/(^|\s)ze?\s*$/.test(luka(i)))precz.add(i);

@@ -11,6 +11,7 @@ const T='2026-12-23 08:05 dwie kromki chleba z serem\n2026-12-23 17:40 dwa filet
 ok(N.map(x=>x.m+' '+x.txt).join(' | ')==='0 dwie kromki chleba z serem | 2 dwa filety cztery bułki, na cztery osoby | 2 garść orzechów','notatki: '+N.map(x=>x.m+' '+x.txt).join(' | '));
 ok(notatki(T.replace(/\n/g,'')).length===3,'bez końców wierszy (wklejone w pole) to samo');ok(notatki(T,N[1].ts).length===1&&notatki(T,N[2].ts).length===0,'drugi raz ta sama notatka nie wchodzi');
 {const M=notatki('2026-12-23 17:40 ryż\n2026-12-23 17:50 ława 5x8\n2026-12-23 17:55 dwa filety','','',t=>/ława/.test(t));ok(M.map(x=>x.t?'T '+x.txt:x.txt).join('|')==='ryż, dwa filety|T ława 5x8','notatka o treningu stoi osobno')}
+for(const d of['23 gru 2026, 17:40','23 gru 2026 o 17:40','23.12.2026, 17:40','23 grudnia 2026 17:40','23 gru 2026 at 17:40','23\u00a0gru 2026,\u202f17:40'])ok(saNotatki(d+' dwa filety')&&notatki(d+' dwa filety'+d.replace('17:','19:')+' skyr').map(x=>x.ts+x.txt).join()==='2026-12-23 17:40dwa filety,2026-12-23 19:40skyr','data tak, jak wstawia ją iPhone: '+d);
 ok(!saNotatki('kawa 12:30 i banan')&&saNotatki(T)&&notatki('2026-13-40 25:99 kawa').length===0&&notatki('2026-12-25 10:00 kawa','','2026-12-23').length===0,'zwykły tekst i zła data to nie notatki');
 ok(potoczne('dwa filety cztery bułki')==='dwa piersi z kurczaka cztery bułki'&&['filet z dorsza','filet rybny','filety śledziowe','dwa filety łososia'].every(x=>potoczne(x)===x),'filet bez dopisku to kurczak');
 console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

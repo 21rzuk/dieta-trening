@@ -64,10 +64,13 @@ export const bezNazwy=L=>L.length>2&&!L[0].brak&&!L[0].il&&!L[0].kc&&DANIE.test(
    Każde uruchomienie skrótu dopisuje „RRRR-MM-DD GG:MM to, co ktoś powiedział”. Pole tekstowe i schowek potrafią zgubić końce wierszy, więc dzieli się po datach, a nie po wierszach.
    Notatki z tego samego dnia i posiłku, między którymi minęło mniej niż 45 minut, to jedno gotowanie: „na cztery osoby” albo „nie, trzy jajka” z drugiej dotyczy też pierwszej. */
 const NOT=/(\d{4})-(\d{2})-(\d{2})[ T]+(\d{1,2})[:.](\d{2})(?::\d{2})?[ \t]*[:|–-]?/g;
-export const saNotatki=t=>new RegExp(NOT.source).test(String(t??''));
+// skrót złożony ręcznie wstawia datę tak, jak pokazuje ją iPhone: „23 gru 2026, 17:40”, „23.12.2026 17:40”, „23 grudnia 2026 o 17:40”
+const MIES=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paz','lis','gru'],
+  iso=t=>String(t??'').replace(/[\u00a0\u202f]/g,' ').replace(/(\d{1,2})(?:\.(\d{1,2})\.| ([a-ząćęłńóśźż]{3,12})\.? )(\d{4})(?: ?r\.)?,?(?: o| at)? (\d{1,2}[:.]\d{2})(?!\d)/gi,(c,d,m,n,r,g)=>{const k=m?+m:MIES.indexOf(n.toLowerCase()==='maja'?'maj':nz(n).slice(0,3))+1;return k>0?`${r}-${String(k).padStart(2,'0')}-${d.padStart(2,'0')} ${g}`:c});
+export const saNotatki=t=>new RegExp(NOT.source).test(iso(t));
 // pomin(txt): prawda dla notatki, która nie jest o jedzeniu (np. o treningu); taka wraca osobno, z t: 1, i nie łączy się z sąsiednimi
 export function notatki(tekst,od='',dzis='',pomin=()=>false){
-  const t=String(tekst??''),M=[...t.matchAll(NOT)],S=[],O=[];
+  const t=iso(tekst),M=[...t.matchAll(NOT)],S=[],O=[];
   M.forEach((m,i)=>{const h=+m[4],mi=+m[5],k=`${m[1]}-${m[2]}-${m[3]}`,ts=`${k} ${String(h).padStart(2,'0')}:${m[5]}`,txt=t.slice(m.index+m[0].length,M[i+1]?.index??t.length).replace(/\s+/g,' ').trim().replace(/[\s.;,]+$/,'');
     if(!txt||h>23||mi>59||+m[2]<1||+m[2]>12||+m[3]<1||+m[3]>31||ts<=od||dzis&&k>dzis)return;S.push({k,ts,min:h*60+mi,m:h<4?3:h<11?0:h<17?1:2,txt})});
   S.sort((a,b)=>a.ts<b.ts?-1:a.ts>b.ts?1:0);

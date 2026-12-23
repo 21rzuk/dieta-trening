@@ -1,0 +1,458 @@
+# Zdania bez przecinków, tak jak je stawia dyktowanie. zdanie|wynik (sprawdza tests/bez-przecinkow.js)
+dwie kromki masło szynka i pomidor|Chleb pszenny 70 + Masło 10 + Szynka 30 + Pomidor 150
+cztery kromki masło szynka cztery plasterki|Chleb pszenny 140 + Masło 10 + Szynka 60
+dwie kromki szynka ser|Chleb pszenny 70 + Szynka 30 + Ser żółty gouda 30
+dwie kromki masło orzechowe banan|Chleb pszenny 70 + Masło orzechowe 20 + Banan 120
+dwie kromki herbata|Chleb pszenny 70 + Herbata czarna 250
+zupa pomidorowa dwie kromki herbata|Zupa pomidorowa 400 + Chleb pszenny 70 + Herbata czarna 250
+kromka ciemnego|Chleb pszenny 35
+kromka białego z masłem|Chleb pszenny 35 + Masło 10
+kromka chałki|Chałka 40
+kromka bagietki|Bagietka 35
+dwie kromki chałki z dżemem|Chałka 80 + Dżem 20
+kromka razowego masło|Chleb pszenno-razowy 35 + Masło 10
+chleb razowy dwie kromki masło szynka|Chleb pszenno-razowy 70 + Masło 10 + Szynka 30
+chleb dwie kromki masło|Chleb pszenny 70 + Masło 10
+bagietka trzy kromki masło|Bagietka 105 + Masło 10
+trzy kromki jajecznica z dwóch jaj|Chleb pszenny 105 + Jajecznica na maśle 110
+jajecznica z trzech jaj dwie kromki kawa|Jajecznica na maśle 165 + Chleb pszenny 70 + Kawa czarna 250
+rosół kromka schabowy|Rosół z makaronem 400 + Chleb pszenny 35 + Kotlet schabowy panierowany 150
+dwie kromki|Chleb pszenny 70
+kromka|Chleb pszenny 35
+kromka z masłem|Chleb pszenny 35 + Masło 10
+kromka żytniego ser|Chleb żytni 40 + Ser żółty gouda 30
+trzy kromki pasztet ogórek|Chleb pszenny 105 + Pasztet 30 + Ogórek 150
+dwie kromki parówka musztarda|Chleb pszenny 70 + Parówki 50 + Musztarda 10
+kromka tostowego dżem|Chleb tostowy 25 + Dżem 20
+żurek dwie kromki|Żurek z kiełbasą i jajkiem 400 + Chleb pszenny 70
+kromka wiejskiego masło|Chleb pszenny 35 + Masło 10
+dwie kromki ciemnego pieczywa ser|Chleb żytni 80 + Ser żółty gouda 30
+dwie kromki pieczywa masło ser|Chleb pszenny 70 + Masło 10 + Ser żółty gouda 30
+kromka ciasta|Ciasto z owocami 35
+kromka piernika|Piernik (ciasto) 35
+dwie kromki grahama masło|Chleb pełnoziarnisty 80 + Masło 10
+dwie kromki tostów|Chleb tostowy 50
+chleb z masłem dwie kromki|Chleb pszenny 70 + Masło 10
+kromka świeżego chleba masło|Chleb pszenny 35 + Masło 10
+kromka domowego chleba z miodem|Chleb pszenny 35 + Miód 15
+kromka wiejskiego chleba szynka|Chleb pszenny 35 + Szynka 30
+serek wiejski dwie kromki|Serek wiejski 200 + Chleb pszenny 70
+serek wiejski dwie kromki pomidor|Serek wiejski 200 + Chleb pszenny 70 + Pomidor 150
+jajka sadzone dwie kromki herbata z cukrem|Jajka sadzone (2 szt.) 100 + Chleb pszenny 70 + Herbata z cukrem 250
+trzy kromki z pasztetem|Chleb pszenny 105 + Pasztet 45
+kromka chrupkiego pieczywa|Pieczywo chrupkie 10
+dwie kromki pieczywa chrupkiego|Pieczywo chrupkie 20
+kromka na zakwasie masło|Chleb pszenny 35 + Masło 10
+zupa ogórkowa kromka|Zupa ogórkowa 350 + Chleb pszenny 35
+dwie kromki i trzy jajka|Chleb pszenny 70 + Jajko 150
+kiełbasa dwie kromki musztarda|Kiełbasa śląska 120 + Chleb pszenny 70 + Musztarda 10
+trzy kromki chrupkiego z serkiem|Pieczywo chrupkie 30 + Serek wiejski 200
+dwie kromki chrupkiego|Pieczywo chrupkie 20
+zupa krem pomidorowa|Zupa pomidorowa 400
+zupa krem z dyni|Krem z dyni 350
+zupa krem|Krem z dyni 350
+zupa krem brokułowa|Zupa brokułowa (krem) 350
+talerz zupy krem z pomidorów|Zupa pomidorowa 350
+zupa krem z brokułów chleb|Zupa brokułowa (krem) 350 + Chleb pszenny 35
+stek kiszona kapusta sok jabłkowy|Stek wołowy 200 + Kapusta kiszona 100 + Sok jabłkowy 250
+stek kapusta kiszona|Stek wołowy 200 + Kapusta kiszona 100
+stek pieczone ziemniaki|Stek wołowy 200 + Ziemniaki pieczone w mundurkach 173
+chłodnik stek pieczone ziemniaki|Chłodnik litewski 300 + Stek wołowy 200 + Ziemniaki pieczone w mundurkach 173
+stek ziemniaki pieczone|Stek wołowy 200 + Ziemniaki pieczone w mundurkach 173
+stek ziemniaki|Stek wołowy 200 + Ziemniaki 250
+żurek dwa kotlety pieczone ziemniaki kapusta zasmażana|Żurek z kiełbasą i jajkiem 400 + Kotlet mielony 240 + Ziemniaki pieczone w mundurkach 173 + Kapusta zasmażana 150
+dwa kotlety pieczone ziemniaki|Kotlet mielony 240 + Ziemniaki pieczone w mundurkach 173
+kotlet pieczone ziemniaki|Kotlet mielony 120 + Ziemniaki pieczone w mundurkach 173
+łyżka surówki croissant|Surówka z kapusty (coleslaw) 30 + Croissant 60
+łyżka surówki maślanka|Surówka z kapusty (coleslaw) 30 + Maślanka 250
+dwie łyżki surówki kompot|Surówka z kapusty (coleslaw) 60 + Kompot z jabłek 250
+surówka croissant|Surówka z kapusty (coleslaw) 150 + Croissant 60
+budyń shake białkowy kawa ser|Budyń na mleku 250 + Odżywka białkowa WPC 30 + Kawa czarna 250 + Ser żółty gouda 30
+kawa ser|Kawa czarna 250 + Ser żółty gouda 30
+shake białkowy kawa|Odżywka białkowa WPC 30 + Kawa czarna 250
+karkówka pomidorowa i kawa z mlekiem|Karkówka 150 + Zupa pomidorowa 400 + Kawa z mlekiem 250
+karkówka pomidorowa|Karkówka 150 + Zupa pomidorowa 400
+kotlet drobiowy szczawiowa z jajkiem|Kotlet z piersi kurczaka panierowany 150 + Zupa szczawiowa 350 + Jajko 56
+gruszka ogórkowa|Gruszka 170 + Zupa ogórkowa 350
+schabowy ogórkowa|Kotlet schabowy panierowany 150 + Zupa ogórkowa 350
+ziemniaki ogórkowa|Ziemniaki 250 + Zupa ogórkowa 350
+kasza pomidorowa|Kasza gryczana ugotowana 150 + Zupa pomidorowa 400
+ryż jarzynowa|Ryż biały ugotowany 200 + Zupa jarzynowa 350
+pstrąg pieczone ziemniaki|Pstrąg 150 + Ziemniaki pieczone w mundurkach 173
+dwie kanapki z serem dwa plasterki sera omlet|Chleb pszenny 70 + Ser żółty gouda 40 + Omlet 120
+kanapka z szynką dwa plasterki szynki|Chleb pszenny 35 + Szynka 30
+ziemniaki szczawiowa z jajkiem|Ziemniaki 250 + Zupa szczawiowa 350 + Jajko 56
+tortilla z kurczakiem szczawiowa z jajkiem|Wrap z kurczakiem 200 + Zupa szczawiowa 350
+kawa czarna pomidorowa dwa mielone|Kawa czarna 250 + Zupa pomidorowa 400 + Kotlet mielony 240
+puree mleko bigos pomidorowa|Puree ziemniaczane 200 + Mleko 2% 250 + Bigos 300 + Zupa pomidorowa 400
+domowa pomidorowa|Zupa pomidorowa 400
+pyszna domowa pomidorowa|Zupa pomidorowa 400
+schabowy domowa pomidorowa|Kotlet schabowy panierowany 150 + Zupa pomidorowa 400
+talerz pomidorowej|Zupa pomidorowa 350
+zupa pomidorowa|Zupa pomidorowa 400
+kawa z mlekiem pomidorowa|Kawa z mlekiem 250 + Zupa pomidorowa 400
+kawa z mlekiem mała pomidorowa|Kawa z mlekiem 250 + Zupa pomidorowa 280
+miska pomidorowa|Zupa pomidorowa 300
+duża pomidorowa|Zupa pomidorowa 520
+warzywa na patelnię ogórkowa|Warzywa na patelnię (smażone) 250 + Zupa ogórkowa 350
+kiełbasa biała chleb|Kiełbasa biała 100 + Chleb pszenny 35
+ser żółty biała kiełbasa|Ser żółty gouda 30 + Kiełbasa biała 100
+kanapka żółty ser|Chleb pszenny 35 + Ser żółty gouda 30
+kanapka z szynką żółty ser|Chleb pszenny 35 + Szynka 30 + Ser żółty gouda 30
+bułka z masłem żółty ser|Bułka kajzerka 60 + Masło 10 + Ser żółty gouda 30
+udko z kurczaka pieczone ziemniaki|Udko z kurczaka bez skóry pieczone 116 + Ziemniaki 250
+udko z kurczaka smażony ryż|Udko z kurczaka bez skóry 150 + Ryż z warzywami i jajkiem (smażony) 300
+filet z kurczaka smażony ryż|Pierś z kurczaka smażona 150 + Ryż biały ugotowany 200
+filet z kurczaka gotowany ryż|Pierś z kurczaka gotowana 150 + Ryż biały ugotowany 200
+kurczak pieczony ziemniaki gotowane|Pierś z kurczaka pieczona 150 + Ziemniaki gotowane 167
+kurczak pieczone ziemniaki|Pierś z kurczaka pieczona 150 + Ziemniaki pieczone w mundurkach 173
+łosoś zielona sałata|Łosoś 150 + Sałata zielona liściasta 50
+łosoś zielone szparagi|Łosoś 150 + Szparagi 100
+makaron zielone pesto|Makaron ugotowany 250 + Pesto zielone 15
+jajko sadzone kiszony ogórek|Jajko sadzone 46 + Ogórek kiszony 60
+parówki kiszony ogórek|Parówki 100 + Ogórek kiszony 60
+ziemniaki kiszony ogórek|Ziemniaki 250 + Ogórek kiszony 60
+ziemniaki czerwona kapusta|Ziemniaki 250 + Kapusta czerwona gotowana 100
+ryż brązowy tofu wędzone|Ryż brązowy ugotowany 150 + Tofu wędzone 100
+kurczak curry|Kurczak curry z ryżem 350
+owsianka świeże truskawki|Owsianka na mleku 300 + Truskawki 150
+jogurt suszone śliwki|Jogurt naturalny 150 + Śliwki suszone 30
+piwo słone orzeszki|Piwo jasne 500 + Orzeszki ziemne 30
+piwo solone orzeszki|Piwo jasne 500 + Orzeszki ziemne 30
+frytki czosnkowy sos|Frytki pieczone 150 + Sos czosnkowy 20
+nuggetsy słodki sos|Nuggetsy z kurczaka 150 + Sos słodki chili 20
+herbata zielona kruche ciastko|Herbata zielona 259 + Ciastka maślane 20
+kawa kruche ciastko|Kawa czarna 250 + Ciastka maślane 20
+kotlet rybny|Ryba smażona w panierce 150
+kotlety rybne|Ryba smażona w panierce 150
+dwa kotlety rybne ziemniaki|Ryba smażona w panierce 300 + Ziemniaki 250
+filet rybny|Dorsz 150
+paluszki rybne|Paluszki rybne 100
+piwo bezalkoholowe wafle ryżowe i lody|Piwo bezalkoholowe 501 + Wafle ryżowe 18 + Lody śmietankowe 100
+piwo bezalkoholowe|Piwo bezalkoholowe 501
+dwa piwa bezalkoholowe|Piwo bezalkoholowe 1002
+szarlotka majonez jajka na miękko i ser|Szarlotka 125 + Majonez 15 + Jajko 100 + Ser żółty gouda 30
+jajka na miękko tost|Jajko 100 + Chleb tostowy 25
+jajka na miękko|Jajko 100
+tost jajka na miękko|Chleb tostowy 25 + Jajko 100
+surówka z marchewki schabowy|Surówka z marchewki i jabłka 150 + Kotlet schabowy panierowany 150
+surówka z marchewki ziemniaki|Surówka z marchewki i jabłka 150 + Ziemniaki 250
+schabowy surówka z marchewki ziemniaki|Kotlet schabowy panierowany 150 + Surówka z marchewki i jabłka 150 + Ziemniaki 250
+surówka z marchewki|Surówka z marchewki i jabłka 150
+surówka z kiszonej kapusty schabowy|Surówka z kiszonej kapusty 150 + Kotlet schabowy panierowany 150
+zupa dwa kotlety marchewka z groszkiem|Zupa pomidorowa 400 + Kotlet mielony 240 + Marchew 80 + Groszek zielony 80
+surówka sos czosnkowy|Surówka z kapusty (coleslaw) 150 + Sos czosnkowy 20
+zupa ogórkowa naleśniki z serem|Zupa ogórkowa 350 + Naleśniki z serem 200
+ciasto czekoladowe herbata|Murzynek 80 + Herbata czarna 250
+kurczak pieczony sok jabłkowy|Pierś z kurczaka pieczona 150 + Sok jabłkowy 250
+kanapka jogurt banan|Kanapka z szynką i serem 120 + Jogurt naturalny 150 + Banan 120
+kanapka banan|Kanapka z szynką i serem 120 + Banan 120
+kanapka jabłko|Kanapka z szynką i serem 120 + Jabłko 180
+kanapka kawa|Kanapka z szynką i serem 120 + Kawa czarna 250
+kanapka herbata|Kanapka z szynką i serem 120 + Herbata czarna 250
+kanapka zupa|Kanapka z szynką i serem 120 + Zupa pomidorowa 400
+kanapka omlet|Kanapka z szynką i serem 120 + Omlet 120
+kanapka płatki|Kanapka z szynką i serem 120 + Płatki owsiane 60
+kanapka owsianka|Kanapka z szynką i serem 120 + Owsianka na mleku 300
+kanapka skyr|Kanapka z szynką i serem 120 + Skyr naturalny 150
+kanapka ser|Chleb pszenny 35 + Ser żółty gouda 30
+kanapka szynka|Chleb pszenny 35 + Szynka 30
+kanapka szynka ser|Chleb pszenny 35 + Szynka 30 + Ser żółty gouda 30
+kanapka pomidor|Chleb pszenny 35 + Pomidor 150
+kanapka baton|Kanapka z szynką i serem 120 + Baton proteinowy 60
+kanapka sok|Kanapka z szynką i serem 120 + Sok pomarańczowy 250
+kanapka ciasto|Kanapka z szynką i serem 120 + Ciasto z owocami 100
+kanapka twarożek|Kanapka z twarożkiem 120
+kanapka tuńczyk|Chleb pszenny 35 + Tuńczyk w sosie własnym 120
+kanapka łosoś|Chleb pszenny 35 + Łosoś 150
+kanapka dżem|Chleb pszenny 35 + Dżem 20
+kanapka nutella|Chleb pszenny 35 + Krem czekoladowo-orzechowy 20
+kanapka sałatka|Kanapka z szynką i serem 120 + Sałatka jarzynowa 150
+kanapka sałata|Chleb pszenny 35 + Sałata 50
+kanapka kabanos|Chleb pszenny 35 + Kabanosy 30
+kanapka frytki|Kanapka z szynką i serem 120 + Frytki pieczone 150
+kanapka drożdżówka|Kanapka z szynką i serem 120 + Drożdżówka 90
+kanapki kawa|Kanapka z szynką i serem 120 + Kawa czarna 250
+jajecznica kanapka|Jajecznica na maśle 150 + Kanapka z szynką i serem 120
+jajecznica dwie kanapki|Jajecznica na maśle 150 + Chleb pszenny 70
+duża kanapka|Kanapka z szynką i serem 156
+domowa kanapka|Kanapka z szynką i serem 120
+moja kanapka|Kanapka z szynką i serem 120
+zupa kanapka kawa|Zupa pomidorowa 400 + Kanapka z szynką i serem 120 + Kawa czarna 250
+kanapka z serem kawa|Chleb pszenny 35 + Ser żółty gouda 30 + Kawa czarna 250
+kanapka z szynką jabłko|Chleb pszenny 35 + Szynka 30 + Jabłko 180
+kanapka z jajkiem ogórek|Chleb pszenny 35 + Jajko 56 + Ogórek 150
+ciasto kawa|Ciasto z owocami 100 + Kawa czarna 250
+kawa ciasto|Kawa czarna 250 + Ciasto z owocami 100
+ciasto jabłko|Ciasto z owocami 100 + Jabłko 180
+ciasto czekoladowe|Murzynek 80
+ciasto marchewkowe|Ciasto marchewkowe 100
+ciasto sernik|Sernik 120
+sernik ciasto|Sernik 120
+ciasto śliwki|Ciasto z owocami 100 + Śliwki 100
+ciasto ze śliwkami|Ciasto z owocami 100
+obiad ciasto kawa|Ciasto z owocami 100 + Kawa czarna 250
+ciasto drożdżowe|Drożdżówka 90
+ciasto|Ciasto z owocami 100
+kawałek ciasta kawa|Ciasto z owocami 100 + Kawa czarna 250
+kawa kawałek ciasta|Kawa czarna 250 + Ciasto z owocami 100
+dwa kawałki ciasta herbata|Ciasto z owocami 200 + Herbata czarna 250
+schabowy ziemniaki ciasto|Kotlet schabowy panierowany 150 + Ziemniaki 250 + Ciasto z owocami 100
+surówka ryż i kurczak|Surówka z kapusty (coleslaw) 150 + Ryż biały ugotowany 200 + Pierś z kurczaka pieczona 150
+surówka ryż kurczak|Surówka z kapusty (coleslaw) 150 + Ryż biały ugotowany 200 + Pierś z kurczaka pieczona 150
+surówka marchewka jabłko|Surówka z marchewki i jabłka 150
+surówka kapusta marchewka jabłko|Surówka z kapusty (coleslaw) 150 + Marchew 80 + Jabłko 180
+surówka z marchewki i jabłka|Surówka z marchewki i jabłka 150
+sałatka stek ziemniaki|Sałatka jarzynowa 150 + Stek wołowy 200 + Ziemniaki 250
+sałatka ziemniaki schabowy|Sałatka jarzynowa 150 + Ziemniaki 250 + Kotlet schabowy panierowany 150
+sałatka jajko chleb|Sałatka jarzynowa 150 + Jajko 56 + Chleb pszenny 35
+sałatka pomidor ogórek feta|Pomidor 150 + Ogórek 150 + Feta 30
+sałatka pomidor ogórek chleb|Pomidor 150 + Ogórek 150 + Chleb pszenny 35
+sałatka kurczak ryż kukurydza|Sałatka z kurczakiem 250 + Ryż biały ugotowany 200 + Kukurydza świeża gotowana 89
+sałatka ryż tuńczyk kukurydza|Ryż biały ugotowany 200 + Tuńczyk w sosie własnym 120 + Kukurydza świeża gotowana 89
+sałatka grecka chleb|Sałatka grecka 250 + Chleb pszenny 35
+sałatka grecka stek|Sałatka grecka 250 + Stek wołowy 200
+sałatka kurczak pomidor chleb kawa|Sałatka z kurczakiem 250 + Pomidor 150 + Chleb pszenny 35 + Kawa czarna 250
+koktajl kanapka|Koktajl bananowy na mleku 300 + Kanapka z szynką i serem 120
+koktajl banan mleko odżywka|Banan 120 + Mleko 2% 250 + Odżywka białkowa WPC 30
+koktajl banan mleko kanapka|Banan 120 + Mleko 2% 250 + Kanapka z szynką i serem 120
+szejk banan mleko|Odżywka białkowa WPC 30 + Banan 120 + Mleko 2% 250
+szejk kanapka|Odżywka białkowa WPC 30 + Kanapka z szynką i serem 120
+szejk białkowy kanapka|Odżywka białkowa WPC 30 + Kanapka z szynką i serem 120
+kanapka koktajl|Kanapka z szynką i serem 120 + Koktajl bananowy na mleku 300
+kanapka szynka ser jogurt|Chleb pszenny 35 + Szynka 30 + Ser żółty gouda 30 + Jogurt naturalny 150
+dwie kanapki szynka ser kawa|Chleb pszenny 70 + Szynka 30 + Ser żółty gouda 30 + Kawa czarna 250
+kanapka ser pomidor jogurt banan|Chleb pszenny 35 + Ser żółty gouda 30 + Pomidor 150 + Jogurt naturalny 150 + Banan 120
+dwie kanapki jajko pomidor skyr|Chleb pszenny 70 + Jajko 56 + Pomidor 150 + Skyr naturalny 150
+schabowy ziemniaki surówka ryż|Kotlet schabowy panierowany 150 + Ziemniaki 250 + Surówka z kapusty (coleslaw) 150 + Ryż biały ugotowany 200
+kurczak ryż sałatka jogurt|Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200 + Sałatka jarzynowa 150 + Jogurt naturalny 150
+sałatka kawa|Sałatka jarzynowa 150 + Kawa czarna 250
+sałatka i kawa|Sałatka jarzynowa 150 + Kawa czarna 250
+pół sałatki kawa|Sałatka jarzynowa 75 + Kawa czarna 250
+kanapka z serem i pomidorem jogurt|Chleb pszenny 35 + Ser żółty gouda 30 + Pomidor 50 + Jogurt naturalny 150
+mleko dwa pączki|Mleko 2% 250 + Pączek z nadzieniem 140
+mleko dwa procent|Mleko 2% 250
+mleko 2%|Mleko 2% 250
+mleko 2|Mleko 2% 250
+mleko pół procent|Mleko 0,5% 250
+mleko półtora procent|Mleko 1,5% 250
+mleko dwa jajka|Mleko 2% 250 + Jajko 100
+mleko 2 jajka|Mleko 2% 250 + Jajko 100
+mleko 2 kanapki|Mleko 2% 250 + Chleb pszenny 70
+mleko pół bułki|Mleko 2% 250 + Bułka kajzerka 30
+mleko pół pizzy|Mleko 2% 250 + Pizza margherita 240
+mleko pół litra|Mleko 2% 500
+mleko dwie szklanki|Mleko 2% 520
+mleko dwa kubki|Mleko 2% 500
+mleko 2 procent szklanka|Mleko 2% 260
+kawa z mlekiem dwa pączki|Kawa z mlekiem 250 + Pączek z nadzieniem 140
+kawa z mlekiem pół bułki|Kawa z mlekiem 250 + Bułka kajzerka 30
+kawa z mlekiem dwie kanapki|Kawa z mlekiem 250 + Chleb pszenny 70
+kawa z mlekiem 2 jajka|Kawa z mlekiem 250 + Jajko 100
+płatki z mlekiem dwa jajka|Płatki owsiane 60 + Mleko 2% 250 + Jajko 100
+płatki z mlekiem dwa banany|Płatki owsiane 60 + Mleko 2% 250 + Banan 236
+owsianka na mleku dwa jajka|Owsianka na mleku 300 + Jajko 100
+mleko dwa i pół jajka|Mleko 2% 250 + Jajko 125
+mleko 200|Mleko 2% 200
+mleko dwa ciastka|Mleko 2% 250 + Ciastka maślane 24
+mleko 2 ciastka|Mleko 2% 250 + Ciastka maślane 24
+śmietana 18|Śmietana 18% 30
+śmietana 12 pierogów|Śmietana 18% 30 + Pierogi ruskie 336
+śmietana 18 pierogów|Śmietana 18% 30 + Pierogi ruskie 504
+śmietana osiemnaście|Śmietana 18% 30
+mleko 2 szklanki|Mleko 2% 520
+mleko 2 płatki|Mleko 2% 250 + Płatki owsiane 120
+schabowy ziemniaki kapusta|Kotlet schabowy panierowany 150 + Ziemniaki 250 + Kapusta zasmażana 150
+schabowy ziemniaki sos|Kotlet schabowy panierowany 150 + Ziemniaki 250 + Sos pieczeniowy 80
+kurczak ryż sos|Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200 + Sos czosnkowy 20
+zupa z makaronem|Rosół z makaronem 400
+zupa makaron|Zupa pomidorowa 400 + Makaron ugotowany 250
+płatki migdały jogurt|Płatki owsiane 60 + Migdały 30 + Jogurt naturalny 150
+płatki migdałowe|Migdały 30
+schabowy sos ziemniaki|Kotlet schabowy panierowany 150 + Sos pieczeniowy 80 + Ziemniaki 250
+czosnkowy sos|Sos czosnkowy 20
+mielony sos ziemniaki|Kotlet mielony 120 + Sos pieczeniowy 80 + Ziemniaki 250
+frytki sos|Frytki pieczone 150 + Sos czosnkowy 20
+stek sos|Stek wołowy 200 + Sos czosnkowy 20
+golonka kapusta ziemniaki|Golonka pieczona 350 + Kapusta zasmażana 150 + Ziemniaki 250
+wrap kurczak kapusta sos|Wrap z kurczakiem 200 + Kapusta biała 100 + Sos czosnkowy 20
+zupa schabowy ziemniaki mizeria|Zupa pomidorowa 400 + Kotlet schabowy panierowany 150 + Ziemniaki 250 + Mizeria 150
+zupa mielony ziemniaki buraczki|Zupa pomidorowa 400 + Kotlet mielony 120 + Ziemniaki 250 + Buraczki zasmażane 150
+zupa grahamka|Zupa pomidorowa 400 + Bułka grahamka 60
+zupa wędlina|Zupa pomidorowa 400 + Szynka drobiowa 30
+zupa szczawiowa|Zupa szczawiowa 350
+zupa ogórkowa schabowy ziemniaki|Zupa ogórkowa 350 + Kotlet schabowy panierowany 150 + Ziemniaki 250
+zupa rosół z makaronem|Rosół z makaronem 400
+zupa mleczna|Zupa mleczna z makaronem 350
+zupa jarzynowa chleb|Zupa jarzynowa 350 + Chleb pszenny 35
+zupa gulaszowa|Zupa gulaszowa 350
+zupa fasolowa|Fasolówka 350
+kotlet schabowy ziemniaki|Kotlet schabowy panierowany 150 + Ziemniaki 250
+kotlet mielony kasza|Kotlet mielony 120 + Kasza gryczana ugotowana 150
+kotlet drobiowy ryż|Kotlet z piersi kurczaka panierowany 150 + Ryż biały ugotowany 200
+kotlet sojowy|Kotlet sojowy suchy 25
+kotlet z kurczaka ryż|Kotlet z piersi kurczaka panierowany 150 + Ryż biały ugotowany 200
+filet z kurczaka ryż|Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200
+filet drobiowy ryż surówka|Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200 + Surówka z kapusty (coleslaw) 150
+stek wołowy frytki|Stek wołowy 200 + Frytki pieczone 150
+ciasto drożdżowe kawa|Drożdżówka 90 + Kawa czarna 250
+ciasto marchewkowe herbata|Ciasto marchewkowe 100 + Herbata czarna 250
+ciasto kruche|Ciasto kruche (spód) surowe 100
+ciasto francuskie|Ciasto francuskie 100
+ciasto z jabłkami kawa|Szarlotka 125 + Kawa czarna 250
+napój gazowany|Napój gazowany 330
+napój pomarańczowy kanapka z serem|Sok pomarańczowy 250 + Chleb pszenny 35 + Ser żółty gouda 30
+sos czosnkowy pizza|Sos czosnkowy 20 + Pizza margherita 300
+sos pomidorowy makaron|Sos pomidorowy do makaronu 125
+krem z brokułów grzanki|Zupa brokułowa (krem) 350 + Grzanki 20
+krem czekoladowy|Krem czekoladowo-orzechowy 20
+ciasto domowe kawa|Ciasto z owocami 100 + Kawa czarna 250
+zupa domowa chleb|Zupa pomidorowa 400 + Chleb pszenny 35
+zupa dnia kotlet ziemniaki|Zupa pomidorowa 400 + Kotlet mielony 120 + Ziemniaki 250
+zupa babci chleb|Zupa pomidorowa 400 + Chleb pszenny 35
+dwa jajka żurek|Jajko 100 + Żurek z kiełbasą i jajkiem 400
+dwa jajka sałatka|Jajko 100 + Sałatka jarzynowa 150
+200 g kurczaka sałatka|Pierś z kurczaka surowa 200 + Sałatka jarzynowa 150
+dwie parówki hot dog|Parówki 100 + Hot dog 150
+jabłko kompot|Jabłko 180 + Kompot z jabłek 250
+szynka zupa|Szynka 30 + Zupa pomidorowa 400
+kurczak sałatka|Pierś z kurczaka pieczona 150 + Sałatka jarzynowa 150
+frytki kebab|Frytki pieczone 150 + Kebab w tortilli 400
+kapusta młoda|Młoda kapusta 150
+młoda kapusta|Młoda kapusta 150
+kapusta biała|Kapusta biała 100
+curry kurczak|Curry (przyprawa) 2 + Pierś z kurczaka pieczona 150
+truskawki makaron|Truskawki 150 + Makaron ugotowany 250
+masło kasza|Masło 10 + Kasza gryczana ugotowana 150
+jajko żurek|Jajko 56 + Żurek z kiełbasą i jajkiem 400
+kiełbasa żurek|Kiełbasa śląska 120 + Żurek z kiełbasą i jajkiem 400
+200 ml coca coli|Cola 200
+dwie coca cole|Cola 660
+hot dog z kabanosem|Hot dog 150 + Kabanosy 30
+ser pizza|Ser żółty gouda 30 + Pizza margherita 300
+krem z brokułów|Zupa brokułowa (krem) 350
+krem z pomidorów|Zupa pomidorowa 400
+krem z pieczarek|Zupa grzybowa 350
+schabowy ziemniaki mizeria nie ziemniaki tylko ryż|Kotlet schabowy panierowany 150 + Ryż biały ugotowany 200 + Mizeria 150
+mielony ziemniaki nie ziemniaki tylko kasza|Kotlet mielony 120 + Kasza gryczana ugotowana 150
+schabowy ziemniaki mizeria nie mizeria tylko surówka|Kotlet schabowy panierowany 150 + Ziemniaki 250 + Surówka z kapusty (coleslaw) 150
+schabowy ziemniaki mizeria nie schabowy tylko mielony|Kotlet mielony 120 + Ziemniaki 250 + Mizeria 150
+schabowy ziemniaki mizeria nie schabowy a mielony|Kotlet mielony 120 + Ziemniaki 250 + Mizeria 150
+schabowy ziemniaki zamiast ziemniaków ryż|Kotlet schabowy panierowany 150 + Ryż biały ugotowany 200
+schabowy ziemniaki mizeria zamiast ziemniaków był ryż|Kotlet schabowy panierowany 150 + Ryż biały ugotowany 200 + Mizeria 150
+schabowy ziemniaki ziemniaki były pieczone|Kotlet schabowy panierowany 150 + Ziemniaki pieczone w mundurkach 173
+schabowy ziemniaki ziemniaków było 300 g|Kotlet schabowy panierowany 150 + Ziemniaki 300
+pomidorowa schabowy ziemniaki nie pomidorowa tylko ogórkowa|Zupa ogórkowa 350 + Kotlet schabowy panierowany 150 + Ziemniaki 250
+pomidorowa schabowy ziemniaki kompot nie kompot tylko woda|Zupa pomidorowa 400 + Kotlet schabowy panierowany 150 + Ziemniaki 250 + Woda 250
+rosół mielony ziemniaki buraczki nie buraczki tylko mizeria|Rosół z makaronem 400 + Kotlet mielony 120 + Ziemniaki 250 + Mizeria 150
+na obiad schabowy ziemniaki i surówka a nie ziemniaki tylko frytki|Kotlet schabowy panierowany 150 + Frytki pieczone 150 + Surówka z kapusty (coleslaw) 150
+schabowy kotlet ziemniaki nie ziemniaki tylko kasza|Kotlet schabowy panierowany 150 + Kasza gryczana ugotowana 150
+schabowy ziemniaki nie było ziemniaków tylko kasza|Kotlet schabowy panierowany 150 + Kasza gryczana ugotowana 150
+ruskie sałatka kompot nie sałatka tylko surówka|Pierogi ruskie 250 + Surówka z kapusty (coleslaw) 150 + Kompot z jabłek 250
+mielony kasza ogórek kaszy było 100 g|Kotlet mielony 120 + Kasza gryczana sucha 100 + Ogórek 150
+kurczak ryż surówka ryżu było 200 g|Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200 + Surówka z kapusty (coleslaw) 150
+kurczak ryż surówka kurczaka było 200 g|Pierś z kurczaka surowa 200 + Ryż biały ugotowany 200 + Surówka z kapusty (coleslaw) 150
+schabowy ziemniaki mizeria nie ziemniaki tylko 200 g ryżu|Kotlet schabowy panierowany 150 + Ryż biały ugotowany 200 + Mizeria 150
+kawa sernik ser nie ser tylko dwa jajka|Kawa czarna 250 + Sernik 120 + Jajko 100
+kotlet z ziemniakami ziemniaków było 300 g|Kotlet mielony 120 + Ziemniaki 300
+indyk kasza brokuł kasza to było 80 g|Filet z indyka 150 + Kasza gryczana sucha 80 + Brokuł 200
+łosoś ryż szparagi ryżu było pół porcji|Łosoś 150 + Ryż biały ugotowany 100 + Szparagi 100
+omlet chleb masło chleba były dwie kromki|Omlet 120 + Chleb pszenny 70 + Masło 10
+zupa chleb zupy było pół talerza|Zupa pomidorowa 175 + Chleb pszenny 35
+pizza z szynką a do tego frytki nie jednak sałatka|Pizza z szynką i pieczarkami 300 + Sałatka jarzynowa 150
+pizza z szynką do tego frytki nie jednak sałatka|Pizza z szynką i pieczarkami 300 + Sałatka jarzynowa 150
+pizza do tego frytki nie jednak ziemniaki|Pizza margherita 300 + Ziemniaki 250
+pizza do tego frytki|Pizza margherita 300 + Frytki pieczone 150
+pizza do tego frytki przepraszam ziemniaki|Pizza margherita 300 + Ziemniaki 250
+pizza i do tego frytki nie jednak ziemniaki|Pizza margherita 300 + Ziemniaki 250
+schabowy do tego ziemniaki nie jednak frytki|Kotlet schabowy panierowany 150 + Frytki pieczone 150
+schabowy z ziemniakami do tego cola nie jednak woda|Kotlet schabowy panierowany 150 + Ziemniaki 250 + Woda 250
+owsianka do tego banan nie jednak jabłko|Owsianka na mleku 300 + Jabłko 180
+owsianka potem banan nie jednak jabłko|Owsianka na mleku 300 + Jabłko 180
+owsianka na to banan nie jednak jabłko|Owsianka na mleku 300 + Jabłko 180
+owsianka plus banan nie jednak jabłko|Owsianka na mleku 300 + Jabłko 180
+owsianka oprócz tego banan nie jednak jabłko|Owsianka na mleku 300 + Jabłko 180
+owsianka a na deser lody nie jednak ciasto|Owsianka na mleku 300 + Ciasto z owocami 100
+owsianka na deser lody nie jednak ciasto|Owsianka na mleku 300 + Ciasto z owocami 100
+owsianka a potem kawa nie jednak herbata|Owsianka na mleku 300 + Herbata czarna 250
+owsianka i jeszcze kawa nie jednak herbata|Owsianka na mleku 300 + Herbata czarna 250
+owsianka jeszcze kawa nie jednak herbata|Owsianka na mleku 300 + Herbata czarna 250
+owsianka popiłem kawą nie jednak herbatą|Owsianka na mleku 300 + Herbata czarna 250
+owsianka wypiłem kawę nie jednak herbatę|Owsianka na mleku 300 + Herbata czarna 250
+owsianka zjadłem banana nie jednak jabłko|Owsianka na mleku 300 + Jabłko 180
+owsianka do picia kawa nie jednak herbata|Owsianka na mleku 300 + Herbata czarna 250
+owsianka a do picia kawa nie jednak herbata|Owsianka na mleku 300 + Herbata czarna 250
+schabowy ziemniaki surówka nie jednak ogórek kiszony|Kotlet schabowy panierowany 150 + Ziemniaki 250 + Ogórek kiszony 60
+kurczak ryż cola nie jednak woda|Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200 + Woda 250
+owsianka banan nie jednak jabłko|Owsianka na mleku 300 + Jabłko 180
+dwa jajka chleb z masłem kawa nie jednak herbata|Jajko 100 + Chleb pszenny 35 + Masło 10 + Herbata czarna 250
+kawa z mlekiem owsianka nie jednak jajecznica|Kawa z mlekiem 250 + Jajecznica na maśle 150
+owsianka z bananem kawa z mlekiem nie jednak bez mleka|Owsianka na wodzie z bananem 300 + Kawa czarna 250
+schabowy z ziemniakami nie jednak mielony|Ziemniaki 250 + Kotlet mielony 120
+schabowy z ziemniakami i surówką nie jednak mizeria|Kotlet schabowy panierowany 150 + Ziemniaki 250 + Mizeria 150
+kurczak curry frytki nie jednak ryż|Kurczak curry z ryżem 350 + Ryż biały ugotowany 200
+ser feta oliwki nie jednak pomidor|Feta 30 + Pomidor 150
+ryż 100 g kurczak 200 g nie jednak 150 g|Ryż biały suchy 100 + Pierś z kurczaka surowa 150
+schabowy 150 g ziemniaki 200 g nie 300 g|Kotlet schabowy panierowany 150 + Ziemniaki 300
+schabowy 150 g ziemniaki 200 g nie jednak 300 g|Kotlet schabowy panierowany 150 + Ziemniaki 300
+chleb dwa jajka nie trzy jajka|Chleb pszenny 35 + Jajko 150
+chleb dwa jajka nie trzy|Chleb pszenny 35 + Jajko 150
+chleb dwa jajka nie jednak trzy|Chleb pszenny 35 + Jajko 150
+pizza dwa piwa nie jednak trzy piwa|Pizza margherita 300 + Piwo jasne 1500
+pizza dwa piwa nie jednak jedno|Pizza margherita 300 + Piwo jasne 500
+dwie kanapki z szynką i jabłko przepraszam gruszka|Chleb pszenny 70 + Szynka 45 + Gruszka 170
+dwie kanapki z szynką jabłko przepraszam gruszka|Chleb pszenny 70 + Szynka 45 + Gruszka 170
+kanapka z szynką jabłko znaczy gruszka|Chleb pszenny 35 + Szynka 30 + Gruszka 170
+owsianka jabłko kawa z mlekiem znaczy herbata z cytryną|Owsianka na mleku 300 + Jabłko 180 + Herbata czarna 250 + Cytryna 60
+owsianka na śniadanie jabłko nie jednak gruszka|Owsianka na mleku 300 + Gruszka 170
+kurczak z ryżem i warzywami cola nie jednak woda|Kurczak z ryżem i warzywami 400 + Woda 250
+makaron z sosem cola zero nie jednak piwo|Makaron z sosem pomidorowym 350 + Piwo jasne 500
+kotlet mielony ziemniaki buraczki nie jednak kapusta kiszona|Kotlet mielony 120 + Ziemniaki 250 + Kapusta kiszona 100
+schabowy ziemniaki 300 g mizeria nie jednak surówka z marchewki|Kotlet schabowy panierowany 150 + Ziemniaki 300 + Surówka z marchewki i jabłka 150
+jajecznica z trzech jajek chleb nie jednak bułka|Jajecznica na maśle 165 + Bułka kajzerka 60
+jajecznica z trzech jajek nie jednak z dwóch|Jajecznica na maśle 110
+kawa latte ciastko nie jednak pączek|Kawa latte 250 + Pączek z nadzieniem 70
+herbata zielona jabłko nie jednak banan|Herbata zielona 259 + Banan 120
+pierogi ruskie kompot nie jednak woda|Pierogi ruskie 250 + Woda 250
+dwa jajka chleb nie trzy jajka|Chleb pszenny 35 + Jajko 150
+dwa jajka chleb nie jednak trzy jajka|Chleb pszenny 35 + Jajko 150
+schabowy ziemniaki surówka nie jednak frytki|Kotlet schabowy panierowany 150 + Surówka z kapusty (coleslaw) 150 + Frytki pieczone 150
+schabowy ryż kompot nie jednak ziemniaki|Kotlet schabowy panierowany 150 + Kompot z jabłek 250 + Ziemniaki 250
+schabowy ziemniaki kompot nie jednak dwa kompoty|Kotlet schabowy panierowany 150 + Ziemniaki 250 + Kompot z jabłek 500
+kawa jajecznica bułka nie jednak herbata|Jajecznica na maśle 150 + Bułka kajzerka 60 + Herbata czarna 250
+owsianka banan kawa przepraszam dwa banany|Owsianka na mleku 300 + Kawa czarna 250 + Banan 236
+kanapki z serem trzy sztuki|Chleb pszenny 105 + Ser żółty gouda 60
+naleśniki z serem trzy sztuki|Naleśniki z serem 300
+białko jaja|Białko jaja 33
+białko jaja banan|Białko jaja 33 + Banan 120
+dwa białka jaja|Białko jaja 66
+chleb z żółtym serem trzy kromki|Chleb pszenny 105 + Ser żółty gouda 60
+chleb żytni z pastą jajeczną dwie kromki|Chleb żytni 80 + Pasta jajeczna 50
+jajecznica z boczkiem dwie kromki|Jajecznica z boczkiem 150 + Chleb pszenny 70
+szklanka mleka owsianego banan|Napój owsiany 250 + Banan 120
+łyżka masła orzechowego kefir|Masło orzechowe 16 + Kefir 250
+plaster sera żółtego chleb|Ser żółty gouda 20 + Chleb pszenny 35
+kebab rollo frytki|Rollo kebab 300 + Frytki pieczone 150
+surówka z marchewki bajgiel ketchup|Surówka z marchewki i jabłka 150 + Bajgiel 85 + Ketchup 20
+bataty makaron z sosem sałatka|Bataty 200 + Makaron z sosem pomidorowym 350 + Sałatka jarzynowa 150
+koktajl kawa|Koktajl bananowy na mleku 300 + Kawa czarna 250
+koktajl truskawki|Koktajl truskawkowy z jogurtem 300
+koktajl banan jogurt|Koktajl białkowy z bananem 400 + Jogurt naturalny 150
+dwie bułki jajka na miękko lemoniada i kawałek ciasta|Bułka kajzerka 120 + Jajko 100 + Lemoniada 261 + Ciasto z owocami 100
+pół bułki kajzerki|Bułka kajzerka 30
+dwie bułki kajzerki|Bułka kajzerka 120
+pół tosta|Chleb tostowy 13
+kawałek ciasta szynka twaróg dwie kromki pomidor|Ciasto z owocami 100 + Szynka 30 + Twaróg chudy 125 + Chleb pszenny 70 + Pomidor 150
+papryka mielony|Papryka czerwona 150 + Kotlet mielony 120
+mielony papryka ziemniaki|Kotlet mielony 120 + Papryka czerwona 150 + Ziemniaki 250
+szynka mielony|Szynka 30 + Kotlet mielony 120
+łyżka surówki zielona herbata|Surówka z kapusty (coleslaw) 30 + Herbata zielona 259
+łyżka surówki serek wiejski winogrona|Surówka z kapusty (coleslaw) 30 + Serek wiejski 200 + Winogrona 150
+sernik dwie kromki zielona herbata jogurt|Sernik 120 + Chleb pszenny 70 + Herbata zielona 259 + Jogurt naturalny 150
+pomidorowa surówka pieczone ziemniaki kapusta zasmażana kurczak|Zupa pomidorowa 400 + Surówka z kapusty (coleslaw) 150 + Ziemniaki pieczone w mundurkach 173 + Kapusta zasmażana 150 + Pierś z kurczaka pieczona 150
+trzy kromki chrupkiego z serkiem|Pieczywo chrupkie 30 + Serek wiejski 200
+tosty z serem dwa i sok|Tost z serem 200 + Sok pomarańczowy 250
+wafle ryżowe z dżemem trzy sztuki|Wafle ryżowe 27 + Dżem 20
+chleb z serem trzy kromki kawa|Chleb pszenny 105 + Ser żółty gouda 60 + Kawa czarna 250
+chleb graham z twarogiem dwie kromki i herbata|Chleb pełnoziarnisty 80 + Twaróg chudy 42 + Herbata czarna 250
+bagietka z masłem trzy kromki kawa|Bagietka 105 + Masło 15 + Kawa czarna 250

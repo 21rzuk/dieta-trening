@@ -34,6 +34,9 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.45.0',k:'zwykle',g:'dieta',t:'„Śniadanie jak zwykle”',o:'Wpisuje to, co jesz najczęściej. Drugi częsty zestaw podmienisz jednym stuknięciem.',w:'Dieta › mikrofon',q:'śniadanie jak zwykle'},
+  {v:'1.45.0',k:'resztki',g:'dieta',t:'Coś zostało na talerzu',o:'„Stek z frytkami, frytki zostały” albo „pizza, dwa kawałki zostały”: liczy się tylko to, co zjedzone.',w:'Dieta › mikrofon',q:'stek z frytkami, frytki zostały'},
+  {v:'1.45.0',k:'cardio',g:'trening',t:'Basen i bieganie też na głos',o:'„Ława 3 serie po 10, 60 kilo, potem 20 minut basenu”. Jedzenie z tego samego zdania trafia na Dietę.',w:'Trening › mikrofon na dole'},
   {v:'1.44.0',k:'trmow',g:'trening',t:'Powiedz trening po powrocie',o:'„5x8 ława, 100 kilo każda seria”. Mikrofon obok „Start” robi z tego gotowe serie.',w:'Trening › na dole'},
   {v:'1.44.0',k:'mow',g:'dieta',t:'Powiedz, co było',o:'Mikrofon obok „+” otwiera pole do mówienia. Pizza przeczytana z menu to jedna rzecz, a „nie, trzy jajka” poprawia, zamiast dodawać.',w:'Dieta › na dole'},
   {v:'1.44.0',k:'kuchnia',g:'dieta',t:'Gotujesz dla kilku osób',o:'„Gotuję dwa filety i cztery bułki na cztery osoby”: do dnia wchodzi tylko Twoja porcja.',w:'Dodaj › Szukaj',q:'gotuję dwa filety i cztery bułki na cztery osoby'},

@@ -220,7 +220,7 @@ export function indeks(kandydaci){
     for(const[s,re]of DOM)if(re.test(gl))(c.dom||(c.dom=[])).push(s);
     if(c.stan&&!f.rc){const rod=rodzaj(n);rody.has(rod)?rody.get(rod).push(c):rody.set(rod,[c])}});
   return{post,rody,naz,glowy,cale,bezy,voc:[...post.keys()].filter(s=>s.length>=4)}}
-// „kanapka z łososiem”, „bułka z kurczakiem i pomidorem”: na pieczywie leży trochę, a nie porcja obiadowa. Twaróg albo serek, który ktoś już wpisywał, zostaje w jego porcji
+// „kanapka z łososiem”, „bułka z kurczakiem i pomidorem”: na pieczywie leży trochę, a nie porcja obiadowa. Twaróg albo serek, który ktoś już wpisywał, zostaje w jego porcji, a „serek wiejski” do bułki to cały kubek
 const PIECZYWO=/^(chleb|bulk|bajg|tost|grzank|ciabat|bagiet|pumpern|chalk|pita|rogal|croissant)/,NACHLEB=/^(losos|tunczyk|makrel|pstrag|piers|filet|schab|indyk|kurczak \(|kurczak pieczon|poledwic|karkowk|twarog|serek|pomidor|ogorek|papryk|rzodkiew)/;
 const ZUPA=/^(zup|rosol|barszcz|zurek|krem z|kapusniak|grochowk|krupnik|flaki|chlodnik|bulion)/;
 const pamiec=new WeakMap;
@@ -338,7 +338,7 @@ export function zdanie(tekst,kandydaci){
     kz=M.some(t=>/^kazd/.test(t.r))&&y.A&&!y.A.m?y.A.n:zlacze(y,w)?kz:0;if(kz>1&&kz<=10)if(w.A)w.A={...w.A,n:w.A.n*kz};else w.razy=kz}
   const osobno=y=>T[y.i].nar===.7&&T[y.i-1]?.t==='i'&&!SKLADNIK.test(T[y.i].s); // bez ogonków „zupa z makaronem i kanapka” to dwie rzeczy, a „i cebula” to dodatek w środku
   for(let i=0,zup=0,kr=0,chl=0;i<W.length;i++){const w=W[i];if(w.brak){zup=kr=chl=0;continue}
-    if(i&&zlacze(W[i-1],w)&&!osobno(w)){if(!w.A)if(zup)w.zup=1;else{if(chl&&NACHLEB.test(w.o.c.n))w.nac=1;if(kr>2)w.razy=kr/2}}else{zup=ZUPA.test(w.o.c.n);kr=chl=0}
+    if(i&&zlacze(W[i-1],w)&&!osobno(w)){if(!w.A)if(zup)w.zup=1;else{if(chl&&NACHLEB.test(w.o.c.n)&&!(w.o.ile>1&&/^serek wiejski/.test(w.o.c.n)))w.nac=1;if(kr>2)w.razy=kr/2}}else{zup=ZUPA.test(w.o.c.n);kr=chl=0}
     if(PIECZYWO.test(w.o.c.n)){chl=1;kr=w.A?.u==='kromka'?w.A.n:0}}
   /* ob: 1 to słowo stoi zaraz za poprzednią rzeczą („jogurt activia”), 'z' jest z nią złączone („bowl z łososiem”); po tym widać, że to jeden produkt */
   const koniec=x=>x.brak?x.do:x.o.j;for(let i=1;i<W.length;i++){const m=T.slice(koniec(W[i-1]),W[i].i);W[i].ob=W[i-1].po?0:!m.length?1:m.length===1&&(m[0].t==='p'&&PO_Z.test(m[0].r)||m[0].t==='i'&&(W[i-1].ob==='z'||T.slice(W[i-1].i,koniec(W[i-1])).some(t=>t.t==='p'&&PO_Z.test(t.r)))&&(!!T[W[i].i].nar||NIEODM.test(T[W[i].i].r)))?'z':0}

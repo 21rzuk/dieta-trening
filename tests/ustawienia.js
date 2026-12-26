@@ -60,7 +60,7 @@ ok(st.includes('Źródła danych i licencje')&&st.includes('Open Food Facts')&&s
 ok(await p.locator('#sheet a[href="https://world.openfoodfacts.org"]').count()===1&&await p.locator('#sheet a[href*="odbl"]').count()===1,'linki do Open Food Facts i tekstu ODbL');
 await p.locator('#sheet [data-a=lic]').scrollIntoViewIfNeeded();await shot('41-ustawienia-zrodla');
 await tap('#sheet [data-a=lic]');await p.waitForTimeout(150);
-ok((await title())==='teksty licencji'&&await p.locator('#sheet [data-a=licShow]').count()===10,'„Teksty licencji”: 10 pozycji');
+ok((await title())==='teksty licencji'&&await p.locator('#sheet [data-a=licShow]').count()===11,'„Teksty licencji”: 11 pozycji');
 const LF=['vendor/LICENSE-barcode-detector.txt','vendor/LICENSE-zxing-wasm.txt','vendor/LICENSE-zxing-cpp.txt','vendor/LICENSE-anthropic-sdk.txt','fonts/OFL-Anton.txt','fonts/OFL-Barlow.txt','fonts/OFL-Barlow-Condensed.txt'];
 const lics=await p.evaluate(async L=>{const r=[];for(const f of L){const q=await fetch(f);r.push(q.status+' '+f)}return r},LF);
 const bad=lics.filter(x=>!x.startsWith('200 '));ok(!bad.length,'wszystkie pliki licencji są na serwerze'+(bad.length?' (brak: '+bad.join(', ')+')':''));

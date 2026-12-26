@@ -34,6 +34,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.45.0',k:'oko',g:'dieta',t:'Zrób zdjęcie obiadu',o:'Szlif pokazuje, co to może być, a Ty stukasz w dobre. Zdjęcie zostaje w telefonie, a Twoje dania poznaje coraz lepiej.',w:'Dieta › aparat na dole'},
   {v:'1.45.0',k:'zwykle',g:'dieta',t:'„Śniadanie jak zwykle”',o:'Wpisuje to, co jesz najczęściej. Drugi częsty zestaw podmienisz jednym stuknięciem.',w:'Dieta › mikrofon',q:'śniadanie jak zwykle'},
   {v:'1.45.0',k:'resztki',g:'dieta',t:'Coś zostało na talerzu',o:'„Stek z frytkami, frytki zostały” albo „pizza, dwa kawałki zostały”: liczy się tylko to, co zjedzone.',w:'Dieta › mikrofon',q:'stek z frytkami, frytki zostały'},
   {v:'1.45.0',k:'cardio',g:'trening',t:'Basen i bieganie też na głos',o:'„Ława 3 serie po 10, 60 kilo, potem 20 minut basenu”. Jedzenie z tego samego zdania trafia na Dietę.',w:'Trening › mikrofon na dole'},

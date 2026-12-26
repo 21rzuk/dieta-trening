@@ -486,6 +486,8 @@ const NWG={
   sedzia(){if(!S.settings.sedz){S.settings.sedz=1;put('settings','main');toast('The Ref is on. In a workout: ⋯ next to an exercise')}return NWG.kciuk()}, // to jedyny włącznik: dopóki nikt nie sprawdził go na prawdziwych seriach, sam się nie pokazuje
   dokoncz(){tab='trening';render();const w=wsorted().find(w=>w.end&&!w.kind);if(w)A.editW({id:w.id});return $('#sheet .ewx .set:not(.done):not(.sethead)')?'#sheet .ewx .set:not(.done):not(.sethead)':'#sheet .tr-ewc'}, // ostatni trening: brakująca seria, a gdy żadnej nie brakuje, „+ Seria”
   piec(x){return NWG.menu(x)},
+  rece(){const r=rutyny().find(r=>r.ex.some(e=>naReke(e.name)));klI=null;trSel=r?r.id:null;tab='trening';render();scrollTo(0,0);if(r&&$('.klk')){klI=klPl().ex.findIndex(e=>naReke(e.name));klRys()}return'#v .klk.on'},
+  superseria(){NWG.ruchomy();return $('#v .klk.on [data-a=ssX]')?'#v .klk.on [data-a=ssX]':'#v .klk.on [data-a=ssOt]'},
   historia(){SET.dane();return'#sheet [data-a=hsNew]'},
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
   uwagi(){A.settings();return'#sheet .uwr'},

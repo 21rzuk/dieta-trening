@@ -2065,7 +2065,14 @@
   "Dodaj mrożoną pizzę, frytki albo paluszki, a obok „Cofnij” stanie „Minutnik”. Dzwoni, gdy Szlif zostaje na ekranie.": "Add a frozen pizza, fries or fish fingers and a timer button appears next to “Undo”. It rings while Szlif stays on the screen.",
   "mrożona pizza": "frozen pizza",
   "Wyszukaj „minutnik” (po angielsku „Start Timer”) i dodaj czynność Zegara, która go włącza.": "Search for “timer” and add the Clock action that starts it.",
-  "W miejscu liczby minut wybierz dane wejściowe skrótu (po angielsku „Shortcut Input”).": "For the number of minutes choose Shortcut Input."
+  "W miejscu liczby minut wybierz dane wejściowe skrótu (po angielsku „Shortcut Input”).": "For the number of minutes choose Shortcut Input.",
+  "Hantle na jedną rękę": "Dumbbells: weight per hand",
+  "Przy rozpiętkach, wznosach bokiem i innych hantlach stoi teraz, że liczba to jeden hantel. Dawne wpisy zostają bez zmian.": "Flyes, lateral raises and other dumbbell moves now say that the number is one dumbbell. Your old entries stay as they were.",
+  "Trening › ćwiczenie z hantlami": "Training › an exercise with dumbbells",
+  "Pokaże się przy ćwiczeniu z hantlami": "Shows up on an exercise with dumbbells",
+  "Superseria do wyboru": "Supersets, if you want them",
+  "Dwa ćwiczenia na zmianę, na przykład biceps i triceps, a przerwa dopiero po obu.": "Two exercises back to back, for example biceps and triceps, with a rest only after both.",
+  "Trening › ćwiczenie w planie, a w trakcie: ⋯ przy ćwiczeniu": "Training › an exercise in your plan, or ⋯ next to an exercise during a workout"
  },
  "bez": [
   "Good Lood",
@@ -3302,7 +3309,11 @@
   "#sheet .tr-ewc",
   "dokoncz",
   "class=\"tr-rk\"",
-  "tr-s"
+  "tr-s",
+  "rece",
+  "superseria",
+  "#v .klk.on [data-a=ssX]",
+  "#v .klk.on [data-a=ssOt]"
  ],
  "porcje": {
   "puszka": "can",

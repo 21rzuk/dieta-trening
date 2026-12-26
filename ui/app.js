@@ -651,7 +651,7 @@ let kupAll=0; // „Pokaż wszystkie” w „Kupione ostatnio”
 function addedBox(){const L=adl.map(itm).filter(Boolean);return L.length?`<p class="fh">Dodane</p><div class="card" style="margin-bottom:16px">${L.map(i=>`<div class="row qa it"><div class="qx">${esc(i.name)}</div>${i.g>0?pas('g',gf(i.g),'g',`data-id="${esc(i.id)}"`)+`<b class="kc">${r(i.kcal)}</b>`:pas('kk',r(i.kcal),'kcal',`data-id="${esc(i.id)}"`)}</div>`).join('')}</div>`:''}
 /* Rozbiór zdania nie może zatrzymać zwykłego szukania: gdy się wywróci, wyniki i tak się pokazują, a błąd trafia do konsoli */
 const calo=(f,x)=>{try{return f()}catch(e){zd=null;setTimeout(()=>{throw e});return x}};
-const zSieci2=(w,zdSl='')=>DB?nazwySieci(w,DB.F||(DB.F=DB.L.filter(f=>f.firma)),typG).map(x=>x.brak||x.kc||w.includes(x)||!niePokarm(x.txt,x.name,zdSl)?x:grZ(x)):w; // „big mac i frytki”: rzeczy z sieci są tylko w dużej liście
+const zSieci2=(w,zdSl='')=>{if(!DB)return w;const n=nazwySieci(w,DB.F||(DB.F=DB.L.filter(f=>f.firma)),typG),o=n.map(x=>x.brak||x.kc||w.includes(x)||!niePokarm(x.txt,x.name,zdSl)?x:grZ(x));o.siec=n.siec;o.zest=n.zest;return o}; // siec: samo „burger z maka” to burger z McDonald's, a nie lista burgerów; „big mac i frytki”: rzeczy z sieci są tylko w dużej liście
 /* „nie, trzy jajka” po zapisie: jeden przycisk zmienia to, co już stoi na liście */
 let popW=null,popNie='';
 const popZ=raw=>{popW=raw===popNie||raw.length<6||swapItem||parItem?null:poprawkaZ(raw,day(cur).items,t=>{KA=KA||kandZ();return zdP(t)});if(!popW)return'';const{stara:a,na:b}=popW,il=x=>x.g?`${gf(x.g)}\u00a0g`:`${r(x.kcal)}\u00a0kcal`;

@@ -2011,8 +2011,6 @@
   "Minutnik iPhone’a": "iPhone timer",
   "Szlif w tle nie może zadzwonić. Minutnik iPhone’a może, także przy zablokowanym ekranie. Szlif włączy go przez skrót, który składasz raz:": "Szlif can’t ring in the background. The iPhone timer can, even with the screen locked. Szlif starts it through a shortcut you build once:",
   "W aplikacji Skróty stuknij + i nazwij skrót „Szlif minutnik”.": "In the Shortcuts app tap + and name the shortcut “Szlif minutnik”.",
-  "Wyszukaj „minutnik” i dodaj czynność Zegara, która go włącza.": "Search for “timer” and add the Clock action that starts it.",
-  "W miejscu liczby minut wybierz dane wejściowe skrótu.": "For the number of minutes choose Shortcut Input.",
   "Wypróbuj na 1 minutę": "Try it for 1 minute",
   "Wróć do minutnika w Szlifie": "Back to the timer in Szlif",
   "Działa, używaj go": "It works, use it",
@@ -2048,7 +2046,9 @@
   "Pokaże się po pierwszym zapisanym treningu": "Shows up after your first saved workout",
   "Minutnik do mrożonej pizzy": "Timer for a frozen pizza",
   "Dodaj mrożoną pizzę, frytki albo paluszki, a obok „Cofnij” stanie „Minutnik”. Dzwoni, gdy Szlif zostaje na ekranie.": "Add a frozen pizza, fries or fish fingers and a timer button appears next to “Undo”. It rings while Szlif stays on the screen.",
-  "mrożona pizza": "frozen pizza"
+  "mrożona pizza": "frozen pizza",
+  "Wyszukaj „minutnik” (po angielsku „Start Timer”) i dodaj czynność Zegara, która go włącza.": "Search for “timer” and add the Clock action that starts it.",
+  "W miejscu liczby minut wybierz dane wejściowe skrótu (po angielsku „Shortcut Input”).": "For the number of minutes choose Shortcut Input."
  },
  "bez": [
   "Good Lood",
@@ -2190,6 +2190,7 @@
   "onnxruntime-web, MIT",
   "ml",
   "MediaPipe Pose, Apache 2.0",
+  "TinyCLIP (model), MIT",
   "· {0} kcal",
   "KFC",
   "Stop Cafe Orlen",
@@ -2198,6 +2199,8 @@
   "Pizza"
  ],
  "kod": [
+  "okf",
+  "#v [data-a=okoS]",
   "#v .ring",
   "zaaw",
   "kin",

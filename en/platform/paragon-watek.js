@@ -1,5 +1,5 @@
-/* Osobny wątek czytnika zdjęć paragonu (uruchamia go paragon-zdjecie.js): pobiera modele i liczy, żeby ekran się nie zacinał.
-   Wiadomości: {typ:'start', pliki, maks} → {ile, z} (postęp w bajtach) → {id, ok:1}; {typ:'linie'|'litery', dane, dims} → {id, ok:1, dane, dims}. */
+/* Osobny wątek czytnika zdjęć paragonu (paragon-zdjecie.js) i rozpoznawania dań (oko.js): pobiera modele i liczy, żeby ekran się nie zacinał.
+   Wiadomości: {typ:'start', pliki, maks} → {ile, z} (postęp w bajtach) → {id, ok:1}; {typ: nazwa z pliki.modele, dane, dims} → {id, ok:1, dane, dims}. */
 let sesje=null,ort=null;
 /* onnxruntime rezerwuje do 4 GB pamięci współdzielonej i Safari na iPhonie potrafi odmówić. Limit 1 GB, a przy odmowie po połowie.
    Bardzo małe maksima (sprawdzanie możliwości przeglądarki) przechodzą bez zmian. */
@@ -17,18 +17,18 @@ async function pobierz(adres,bajty,postep){ // serwer kompresuje pliki, więc po
   if(i!==bajty)throw new Error('rozmiar '+adres);return o;
 }
 async function start({pliki,maks}){
-  limit(maks);const z=pliki.linie[1]+pliki.litery[1]+pliki.wasm[1];let ile=0,byl=0;
+  limit(maks);const M=Object.entries(pliki.modele),z=M.reduce((a,m)=>a+m[1][1],pliki.wasm[1]);let ile=0,byl=0;
   const p=n=>{ile+=n;if(ile-byl>2e5||ile===z){byl=ile;postMessage({ile,z})}};
-  const [m,a,b,w]=await Promise.all([import(pliki.ort),pobierz(...pliki.linie,p),pobierz(...pliki.litery,p),pobierz(...pliki.wasm,p)]);
+  const [m,w,...dane]=await Promise.all([import(pliki.ort),pobierz(...pliki.wasm,p),...M.map(x=>pobierz(...x[1],p))]);
   ort=m;Object.assign(ort.env.wasm,{wasmPaths:{mjs:pliki.mjs},wasmBinary:w,numThreads:1});
   const o={executionProviders:['wasm'],enableCpuMemArena:false,enableMemPattern:false};
-  sesje={linie:await ort.InferenceSession.create(a,o),litery:await ort.InferenceSession.create(b,o)};
+  sesje={};for(let i=0;i<M.length;i++){sesje[M[i][0]]=await ort.InferenceSession.create(dane[i],o);dane[i]=null}
   ort.env.wasm.wasmBinary=undefined;
 }
 onmessage=async({data:q})=>{
   try{
     if(q.typ==='start'){await start(q);return postMessage({id:q.id,ok:1})}
-    const w=await sesje[q.typ].run({x:new ort.Tensor('float32',q.dane,q.dims)}),t=Object.values(w)[0],dane=new Float32Array(t.data);
+    const s=sesje[q.typ],w=await s.run({[s.inputNames[0]]:new ort.Tensor('float32',q.dane,q.dims)}),t=Object.values(w)[0],dane=new Float32Array(t.data);
     postMessage({id:q.id,ok:1,dane,dims:t.dims},[dane.buffer]);
   }catch(e){postMessage({id:q.id,blad:String(e&&e.message||e)})}
 };

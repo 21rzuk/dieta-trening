@@ -5,7 +5,7 @@ const arg=process.argv[2]||'light',CEL={kcal:2100,p:125,pr:[115,135],f:65,c:250,
 (async()=>{
 const V='?v='+(fs.readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V);
 const ST=await I('state.js'),{BASE,grp}=await I('foods.js'),Z=await I('zakupy.js'),{today,shift,nz}=await I('util.js'),{kid}=await I('paragon.js'),{lodowka}=await I('lodowka.js');
-const t=today(),B=new Map(BASE.map(f=>[f.name,f])),F=n=>{const f=B.get(n);if(!f)throw Error('nie ma w bazie: '+n);return f};let nr=0;
+let t=today();const B=new Map(BASE.map(f=>[f.name,f])),F=n=>{const f=B.get(n);if(!f)throw Error('nie ma w bazie: '+n);return f};let nr=0;
 const je=(meal,n,g)=>{const f=F(n);return{id:'x'+(++nr),meal,name:n,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}};
 const DZ=[[je(0,'Skyr naturalny',150),je(0,'Banan',120),je(1,'Pierś z kurczaka surowa',200),je(1,'Ryż biały suchy',100),je(1,'Brokuł',250),je(1,'Oliwa z oliwek',10),je(2,'Jajko',168),je(2,'Chleb żytni',80)],
  [je(0,'Jajko',112),je(0,'Chleb żytni',80),je(0,'Pomidor',100),je(1,'Wołowina mielona 10%',150),je(1,'Makaron suchy',100),je(2,'Skyr naturalny',150),je(3,'Czekolada mleczna',25)]];
@@ -35,7 +35,7 @@ ST.S.lista.zla={id:'zla',name:'Bez jednostki',gd:5};ST.S.lista.pusta={id:'pusta'
 Z.odhacz(ST.S.lista['t:papier'],1);ok(!ST.S.bought['t:papier'],'papier toaletowy nie trafia do jedzenia');
 
 // białko do celu, zamiana i promocje
-const PR=[{s:'Market A',n:'Filet z indyka',pr:17.99,u:'kg',g:1000,off:35,m:[105,23,1.5,0],k:['indyk'],from:shift(t,-1),to:shift(t,2)},{s:'Market B',n:'Skyr 150 g',pr:1.99,u:'szt.',g:150,off:30,m:[64,12,0,4],k:['skyr'],from:t,to:t},{s:'Market C',n:'Brokuł',pr:2.99,u:'szt.',g:500,off:50,m:[34,2.8,.4,7],k:['brokul'],from:shift(t,-9),to:shift(t,-1)}];
+const PROMO=()=>[{s:'Market A',n:'Filet z indyka',pr:17.99,u:'kg',g:1000,off:35,m:[105,23,1.5,0],k:['indyk'],from:shift(t,-1),to:shift(t,2)},{s:'Market B',n:'Skyr 150 g',pr:1.99,u:'szt.',g:150,off:30,m:[64,12,0,4],k:['skyr'],from:t,to:t},{s:'Market C',n:'Brokuł',pr:2.99,u:'szt.',g:500,off:50,m:[34,2.8,.4,7],k:['brokul'],from:shift(t,-9),to:shift(t,-1)}];let PR=PROMO();
 S();z=wez();ok(Z.promo('Skyr naturalny',PR)===PR[1]&&!Z.promo('Brokuł',PR),'promocja po terminie się nie liczy');ok(JSON.stringify(Z.sklepy(z.L,PR))==='[["Market B",1]]','sklepy z promocjami na rzeczy z listy');
 const zm=Z.zamiana(z.L,PR);ok(zm&&/kurczaka/.test(zm.z.name)&&/indyk/.test(zm.x.name),'kurczak → indyk w promocji');z.L.find(x=>/kurczaka/.test(x.name)).n=500;ok(!Z.zamiana(z.L.map(x=>/kurczaka/.test(x.name)?x:x),PR),'ilość ustawiona ręcznie: bez zamiany');
 S(28,{...CEL,p:140,pr:[130,150],kcal:1600});let b=Z.bialko(7,PR);ok(b&&b.br>=8&&/Skyr|Twaróg|Serek/.test(b.x.name)&&Z.ile(b.x,7)<=7,'brak białka: '+(b&&b.br+' g, '+b.x.name+' '+Z.ilTxt(Z.ile(b.x,7),b.x.j)));
@@ -54,6 +54,7 @@ if(arg==='silnik'){console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const naZak=async p=>{const z=p.locator('.dk [data-k=zak][aria-pressed=false]');if(await z.count()){await z.tap();await p.clock.runFor(400);await p.locator('#sheet [data-a=close]').first().tap();await p.clock.runFor(900)}}; // zakładka „Zakupy” na pulpicie
+t=shift(t,-require('./zwykly-dzien'));PR=PROMO(); // na ekranie zwykły dzień, bez pytania o świąteczny stół
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/',br=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[];
 const otworz=async(ile,set=CEL,zmien,ios)=>{S(ile,set);ST.S.days[t]={id:t,items:DZ[0].slice(0,2).map(x=>({...x}))};zmien&&zmien(ST.S);const zapis=JSON.stringify({...ST.S,savedAt:1}),c=await br.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block'});
   await c.addInitScript(([s,p,ios])=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.promo',p);if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);if(!ios)return; // iPhone oddaje dotyk systemowemu przełącznikowi

@@ -75,6 +75,7 @@ const LATKI = {
     ["(w.imp==='Strong'?'ze ':'z ')", "'from '"],
     ["/^(Dziś|Wczoraj)$/", "/^(Today|Yesterday)$/"],
     ["'bit11.mp3?v=1'", "'" + PRE + "bit11.mp3?v=1'"]],
+  'core/rece.js': [["const PARA=", "import {plEx} from './jezyk.js?v=" + VER + "';\nconst PARA="], ["PARA.test(n)&&!NIE.test(n)", "PARA.test(plEx(n))&&!NIE.test(plEx(n))"]],
   'core/pierwszy.js': [["import {S,active}", "import {plEx} from './jezyk.js?v=" + VER + "';\nimport {S,active}"], ['x[0].test(n)', 'x[0].test(plEx(n))']],
   'ui/trening.js': [
     ["(w.imp==='Strong'?'ze ':'z ')", "'from '"],

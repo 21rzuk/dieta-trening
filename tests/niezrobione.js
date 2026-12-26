@@ -1,4 +1,4 @@
-// Test: serie, których nie odhaczono przed „Zakończ”: zostają przy treningu, dają się uzupełnić także po ponownym otwarciu aplikacji, a „Zabrakło sił” zatrzymuje cel. Dane wymyślone.
+// Test: serie, których nie odhaczono przed „Zakończ”: zostają przy treningu, dają się uzupełnić także po ponownym otwarciu aplikacji, a „Zabrakło sił” zatrzymuje cel. Do tego ciężar na jedną rękę. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/niezrobione.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
@@ -11,8 +11,11 @@ const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobi
 await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage['fit.v1'])localStorage.setItem('fit.v1',s)},JSON.stringify(DANE));
 const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));const wait=(ms=650)=>p.waitForTimeout(ms),tap=async s=>{await p.locator(s).first().click();await wait()},jest=s=>p.locator(s).count(),tx=async s=>(await p.locator(s).first().textContent()).replace(/\u00a0/g,' ');
 const otw=async()=>{await p.goto(url);await wait(300);await p.click('#nav [data-t=trening]');await wait(200)},trening=()=>p.evaluate(()=>{const W=Object.values(JSON.parse(localStorage['fit.v1']).workouts).filter(w=>w.id!=='w1'&&!w.kind);return W[W.length-1]}),pisz=async(s,v)=>{await p.locator(s).evaluate((i,v)=>{i.focus();i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.blur()},v);await wait(150)};
-await otw();await tap('.dk [data-a=start]');for(let i=0;i<3;i++)await tap('.set.nx .ok');
-await tap('.set.nx .ok');
+await otw();ok(await p.evaluate(async()=>{const{naReke}=await import('./core/rece.js?v='+document.querySelector('script[src*="app.js"]').src.split('v=')[1]);
+  const T=['Wznosy bokiem','Wyciskanie hantli na skosie','Wyciskanie Arnolda','Uginanie ramion z hantlami','Uginanie młotkowe','Rozpiętki z hantlami','Rozpiętki na bramie','Wykroki z hantlami','Przysiad bułgarski','Wznosy bokiem na wyciągu'],N=['Wyciskanie sztangi na ławce','Rozpiętki na maszynie','Wznosy bokiem na maszynie','Wiosłowanie hantlem','Przysiad goblet','Uginanie młotkowe na wyciągu','Prostowanie ramion na wyciągu','Uginanie na modlitewniku','Wykroki ze sztangą','Face pull','Podciąganie na drążku'];
+  return T.every(naReke)&&!N.some(naReke)}),'na rękę liczą się hantle po jednym w każdej ręce i brama, a nie maszyny, sztanga i jeden hantel');
+await tap('.dk [data-a=start]');for(let i=0;i<3;i++)await tap('.set.nx .ok');
+ok(/Ostatnio na rękę: 9 × 13/.test(await tx('.ex.on p'))&&/kg na\s*rękę/.test(await tx('.set.nx .wh[data-w=w] em')),'wznosy bokiem: przy ciężarze stoi „na rękę”');await tap('.set.nx .ok');
 await tap('.wkb [data-a=finish]');ok(!(await trening()).end&&/Nieodhaczone: 8 serii\. Przytrzymaj/.test(await tx('#toast')),'jedno stuknięcie w „Zakończ” przy brakujących seriach nie kończy treningu, tylko mówi, ile ich zostało');
 const trzymaj=async ms=>{await p.locator('.wkb [data-a=finish]').scrollIntoViewIfNeeded();const q=await p.locator('.wkb [data-a=finish]').boundingBox(),c=await p.context().newCDPSession(p),P=[{x:q.x+q.width/2,y:q.y+q.height/2}];await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:P});await wait(ms);await c.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait()};
 await c.clock.runFor(7000);await trzymaj(650);ok(!!(await trening()).end&&await jest('#shade.on #sheet [data-a=nieSil]')===1,'przytrzymanie kończy i pokazuje podsumowanie');
@@ -22,8 +25,8 @@ ok(/Nieodhaczone: 8 serii/.test(t)&&await jest('[data-a=zPlanu]')===1&&await jes
 await tap('[data-a=nieSil]');t=await tx('#sheet');ok((await trening()).nie.every(e=>e.zs)&&/1\/2/.test(t)&&/zabrakło sił/.test(t)&&!await jest('[data-a=zPlanu]'),'„Zabrakło sił”: cel wznosów liczy się jako niezrobiony');
 await tap('#sheet [data-a=close]');ok(/9 × 14/.test(await tx('.plr[data-i="1"]')),'następnym razem ten sam cel, a nie wyższy');
 // ponowne otwarcie aplikacji: niczego nie trzeba pamiętać
-await otw();await tap('.tr-zr');ok(/Zabrakło sił: 8 serii/.test(await tx('#sheet'))&&/9 × 14/.test(await tx('#sheet')),'po ponownym otwarciu aplikacji niezrobione serie dalej są w treningu');
-await tap('.tr-dop [data-a=editW]');ok(await jest('.ewx')===4&&await jest('.ewx .set.done')===4&&await jest('.ewx .set:not(.done):not(.sethead)')===8,'poprawianie: zrobione z ptaszkiem, brakujące czekają z liczbami z planu');
+await otw();await tap('.tr-zr');ok(/Zabrakło sił: 8 serii/.test(await tx('#sheet'))&&/na rękę 9 × 14/.test(await tx('#sheet')),'po ponownym otwarciu aplikacji niezrobione serie dalej są w treningu');
+await tap('.tr-dop [data-a=editW]');ok(await jest('.ewx')===4&&await jest('.ewx .set.done')===4&&await jest('.ewx .set:not(.done):not(.sethead)')===8&&/kg na rękę/.test(await tx('.ewx:has(h3 span:text-is("'+WZ+'")) .sethead')),'poprawianie: zrobione z ptaszkiem, brakujące czekają z liczbami z planu');
 const E=n=>`.ewx:has(h3 span:text-is("${n}"))`;await tap(E(WZ)+' .set:not(.done) .ok');ok(await jest(E(WZ)+' .set.done')===2,'ptaszek przy brakującej serii: zrobiona');
 await pisz(E(BI)+' .set:nth-of-type(2) input[data-ew$=r]','8');ok(await jest(E(BI)+' .set.done')===1,'wpisane powtórzenia: ptaszek sam');
 await tap(E(TR)+' .set:not(.done) .ok');ok(await jest(E(TR)+' .set.done')===0&&await p.evaluate(()=>document.activeElement.dataset.ew||'').then(x=>/:w$/.test(x)),'bez ciężaru ptaszka nie ma, a kursor stoi w polu z ciężarem');

@@ -1,6 +1,7 @@
 /* Treningi jako płyty: okładki w Historii, okładka z utworem po treningu i w szczegółach treningu.
    Same liczenie i tytuły są w core/plyty.js. Rysowanie (okladki.js) wczytuje się przy pierwszej okładce, a muzyka (tasma.js i bit11.mp3)
    dopiero po „Graj”, więc start aplikacji na nic z tego nie czeka. Dźwięk nigdy nie rusza sam. */
+import {naReke} from '../core/rece.js?v=1.46.0';
 import {S,wsorted} from '../core/state.js?v=1.46.0';
 import {dlabel,dshort,num,pl} from '../core/util.js?v=1.46.0';
 import {cdist} from '../core/trening.js?v=1.46.0';
@@ -40,7 +41,7 @@ export function shelf(){ // cała historia, miesiąc po miesiącu
 
 /* ---------- okładka z „Graj” i lista serii ---------- */
 export const big=(a,isNew)=>`<div class="lp${isNew?' new':''}">${box(a)}<div class="lpb"><button class="gpl" data-a="grajP" data-id="${esc(a.id)}" aria-label="Play album ${esc(a.title)}">${PLAY}</button><p><b>Album ${a.nr}</b>${esc(a.sub)}</p><i><u class="gp"></u></i></div></div>`;
-export const tracks=(a,bez)=>`<div class="card">${a.tracks.map((t,i)=>`<div class="row"><div>${esc(t.name)}${t.rec&&!bez?' <b class="okc">Record</b>':''}<small class="ses">${t.sets.map((s,j)=>`<span data-k="${i}-${j}">${esc(setTxt(t.name,s.w,s.r)).replace(/ /g,'\u00a0')}</span>`).join(' ')}</small></div></div>`).join('')}</div>`;
+export const tracks=(a,bez)=>`<div class="card">${a.tracks.map((t,i)=>`<div class="row"><div>${esc(t.name)}${t.rec&&!bez?' <b class="okc">Record</b>':''}<small class="ses">${naReke(t.name)?'per hand ':''}${t.sets.map((s,j)=>`<span data-k="${i}-${j}">${esc(setTxt(t.name,s.w,s.r)).replace(/ /g,'\u00a0')}</span>`).join(' ')}</small></div></div>`).join('')}</div>`;
 
 /* ---------- muzyka ---------- */
 let au=null,bit=null,bitT=0,now=null,tok=0,raf=0;const mem=new Map;

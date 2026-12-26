@@ -144,7 +144,7 @@ pulpety z kurczaka i ryż|pulpety w sosie pomidorowym=250;ryz bialy ugotowany=20
 gulasz z kaszą i ogórkiem|gulasz wolowy=300;kasza gryczana ugotowana=150;ogorek=150
 sałatka grecka z chlebem|salatka grecka=350;chleb pszenny=35
 sałatka grecka i kurczak|salatka grecka=350;piers z kurczaka pieczona=150
-pierogi z mięsem i kapustą|pierogi z miesem=300;kapusta zasmazana=150
+pierogi z mięsem i kapustą|pierogi z miesem=300
 leczo z ryżem|leczo=300;ryz bialy ugotowany=200
 rosół z makaronem i kurczak z ziemniakami|rosol z makaronem=400;piers z kurczaka pieczona=150;ziemniaki=250
 zupa ogórkowa i naleśniki z serem|zupa ogorkowa=350;nalesniki z serem=200
@@ -334,3 +334,42 @@ kawa/herbata|kawa czarna=250
 jabłko/pomarańcza|jablko=180
 naleśniki z sera, banana i orzechów|nalesniki z serem=200;banan=120;orzechy wloskie=30
 kanapka z orzechów, ogórka i pomidora|chleb pszenny=35;orzechy wloskie=30;ogorek=150;pomidor=150
+# przepis opowiedziany po daniu, nadzienie i zwykłe listy, z których nic nie może zginąć
+ciasteczka owsiane, robiłam z bananów, rodzynek i płatków owsianych|ciasteczka owsiane=25
+placek drożdżowy upieczony z mąki, jajek, masła i cukru, do tego kawa|drozdzowka=90;kawa czarna=250
+sernik na zimno, zrobiony z jogurtu i galaretki|sernik na zimno=120
+gulasz, robiłam z 500 g wołowiny, cebuli i papryki|gulasz wolowy=300
+pancakes zrobione z 50 g mąki, banana i jajka|maka pszenna=50;banan=120;jajko=100
+lasagne, robiłam z mięsem mielonym i szpinakiem|lasagne=350
+sernik, robiłam z twarogu i cukru, jabłko|sernik=120;jablko=180
+leczo, robiłam z cukinii i papryki, ser|leczo=300;ser zolty gouda=30
+schabowy robiony na smalcu z ziemniakami|kotlet schabowy panierowany=150;smalec=13;ziemniaki=250
+kurczak zrobiony z ryżem|piers z kurczaka pieczona=150;ryz bialy ugotowany=200
+leczo, składniki: papryka, cukinia, kiełbasa|leczo=300
+chili con carne, składniki: fasola, mięso mielone, kukurydza, a do tego ryż|chili con carne domowe=350;ryz bialy ugotowany=200
+ciasto marchewkowe, składniki: mąka, jajka, cukier, kurczak|ciasto marchewkowe=100;piers z kurczaka pieczona=150
+koktajl, składniki: kefir, truskawki, banan|kefir=250;truskawki=150;banan=120
+sałatka grecka pomidor ogórek feta oliwki|salatka grecka=350
+sałatka grecka, chleb, oliwki|salatka grecka=350;chleb pszenny=35;oliwki=30
+naleśniki mąka mleko jajko dżem|nalesniki (same)=150;dzem=20
+jajecznica trzy jajka masło szczypiorek|jajecznica na masle=165;szczypiorek=8
+jajecznica, dwa jajka na miękko|jajecznica na masle=150;jajko=100
+omlet, dwa jajka, szynka|omlet=110;szynka=30
+burger bułka wołowina ser sałata|bulka kajzerka=60;wolowina mielona 10%=150;ser zolty gouda=30;salata=50
+burger, bułka, szynka, ser|burger domowy=300;bulka kajzerka=60;szynka=30;ser zolty gouda=30
+burger, ser, ogórek, boczek|burger domowy=300;ser zolty gouda=30;ogorek=150;boczek=30
+zapiekanka, ser, boczek, papryka|zapiekanka=200;ser zolty gouda=30;boczek=30;papryka czerwona=150
+owsianka płatki owsiane mleko banan|platki owsiane=60;mleko 2%=250;banan=120
+wrap tortilla kurczak sałata sos czosnkowy|tortilla pszenna=62;piers z kurczaka pieczona=150;salata=50;sos czosnkowy=20
+pierogi z soczewicą|pierogi ruskie=300
+pierogi ze szpinakiem i fetą|pierogi ze szpinakiem=300
+pierogi z mięsem i jabłko|pierogi z miesem=300;jablko=180
+pierogi z mięsem i kapustą zasmażaną|pierogi z miesem=300;kapusta zasmazana=150
+pierogi z mięsem i surówką z kapusty|pierogi z miesem=300;surowka z kapusty (coleslaw)=150
+pierogi z jagodami i śmietaną|pierogi z jagodami=250;smietana 18%=30
+krokiety z kapustą i pieczarkami|krokiety z kapusta i grzybami=200
+krokiety z mięsem i ser|krokiety z miesem=200;ser zolty gouda=30
+papryka faszerowana mięsem mielonym i ryżem|papryka faszerowana=300
+papryka faszerowana i ryż|papryka faszerowana=300;ryz bialy ugotowany=200
+gołąbki z mięsem i ziemniakami|golabki z ryzem i miesem (bez sosu)=250;ziemniaki=250
+kapusta z grochem i grzybami|kapusta z grochem=150

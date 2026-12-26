@@ -231,7 +231,7 @@ function sw(s) {
   for (const f of POMIN.slice(1)) z(`, '${f}'`, '');
   z("html.includes('ui/app.js?v='", "html.includes('ui/app-en.js?v='");
   z("k !== CACHE && !k.startsWith('szlif-en')", "k !== CACHE && k.startsWith('szlif-en')"); // polska wersja ma swoją pamięć
-  z(" && !/\\/en\\/(index\\.html)?$/.test(url.pathname)", " && !!url.pathname.startsWith(new URL('./', location).pathname)");
+  z(" && !/\\/(en|lot)\\/(index\\.html)?$/.test(url.pathname)", " && !!url.pathname.startsWith(new URL('./', location).pathname)");
   z("'polityka.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'", ['polityka.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'].map(x => `'${PRE + x}'`).join(', '));
   z("'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm'", `'${PRE}vendor/barcode-detector.js', '${PRE}vendor/zxing_reader.wasm'`);
   z("'fonts/' + f", `'${PRE}fonts/' + f`);

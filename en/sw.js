@@ -81,7 +81,7 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // en/ to osobna, angielska wersja z własnym service workerem: jej strona nigdy nie idzie z tej pamięci
+  // en/ to osobna, angielska wersja, a lot/ osobna gra, obie z własnym service workerem: ich strony nigdy nie idą z tej pamięci
   const app = url.origin === location.origin && /\/(index\.html)?$/.test(url.pathname) && !!url.pathname.startsWith(new URL('./', location).pathname);
   if (app || req.mode === 'navigate') {
     // no-cache: przeglądarka zawsze pyta serwer, czy jest nowsza wersja (bez tego trzymałaby starą do 10 minut)

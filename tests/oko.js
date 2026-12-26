@@ -20,6 +20,9 @@ let r=5;const szum=()=>jeden(Float32Array.from({length:DL},()=>{r=(r*1103515245+
 const w5=(n,k)=>wybierz(foto(n),W,DANIA,{znane:k}).L.slice(0,5).includes(n),stare=T.slice(0,20),nowe=T.slice(20).filter(n=>w5(n,[])),P=stare.reduce((P,n)=>zapisz(P,foto(n),n),[]),ile=nowe.filter(n=>w5(n,P)).length;
 ok(nowe.length>50&&ile>nowe.length*.9,'dwadzieścia dań zapamiętanych przy tym samym stole nie wypycha nowych z piątki',[ile,nowe.length]);
 ok(stare.every(n=>wybierz(foto(n),W,DANIA,{znane:P}).L[0]===n),'a każde z nich przy drugim zdjęciu jest pierwsze',stare.filter(n=>wybierz(foto(n),W,DANIA,{znane:P}).L[0]!==n))}
+{ // zdjęcia z różnych miejsc: podobne w 0,7 wygrywa, a cztery podobne w 0,6 mu w tym nie przeszkadzają
+let r=9;const q=jeden(op('Sernik')),bok=()=>{const s=Float32Array.from({length:DL},()=>{r=(r*1103515245+12345)%2147483648;return r/2147483648-.5}),d=s.reduce((a,x,i)=>a+x*q[i],0);return jeden(s.map((x,i)=>x-d*q[i]))},pod=a=>{const s=bok();return q.map((x,i)=>x*a+s[i]*Math.sqrt(1-a*a))};
+const P=[.6,.6,.6,.6,.7].reduce((P,a,i)=>zapisz(P,pod(a),'Danie '+i),[]);ok(wybierz(q,W,DANIA,{znane:P}).L[0]==='Danie 4','przy zdjęciach z różnych miejsc wskazane danie wraca na górę',wybierz(q,W,DANIA,{znane:P}).L.slice(0,3))}
 const t=zTekstu(naTekst(z));ok(t.length===1&&t[0].n==='Zupa babci'&&t[0].v.every((x,i)=>x===z[0].v[i]),'zapis i odczyt nic nie gubi');
 ok(zapisz(z,v,'Zupa babci').length===1,'to samo zdjęcie nie zajmuje miejsca drugi raz');let d=[];for(let i=0;i<130;i++)d=zapisz(d,op(DANIA[i]),'x'+i);ok(d.length===120&&d[119].n==='x129','najwyżej 120 zdjęć, najstarsze wypadają');
 ok(zTekstu('śmieci').length===0&&zTekstu(null).length===0,'zepsuty zapis to pusta pamięć');

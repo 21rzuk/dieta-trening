@@ -13,10 +13,11 @@ function dl(W){let d=dlug.get(W);if(!d){d=new Float32Array(W.length/DL);for(let 
 export function wybierz(v,W,nazwy,{jadl=()=>false,znane=[]}={}){
   const q=norm(v),D=dl(W),m=new Map;let nic=null,ns=-1,js=-1;
   nazwy.forEach((n,i)=>{const s=ilo(q,W,i*DL)/D[i];if(n[0]==='-'){if(s>ns){ns=s;nic=n.slice(1)}}else{js=Math.max(js,s);m.set(n,s+(jadl(n)?PREMIA:0))}});
-  const naj=new Map;for(const z of znane){const s=ilo(q,norm(z.v));if(s>(naj.get(z.n)||OD))naj.set(z.n,s)}
+  const naj=new Map;for(const z of znane){const s=ilo(q,norm(z.v));if(!(naj.get(z.n)>=s))naj.set(z.n,s)}
   /* Zdjęcia robione przy tym samym stole są podobne same z siebie (różne talerze 0,77, ten sam 0,97), więc przy trzech i więcej liczy się tylko to, co ponad środek.
-     Bez tego po 20 zapamiętanych daniach nowe danie mieściło się w piątce 51 razy na 100 zamiast 87. */
-  const A=[...new Set([...naj.values()].map(s=>s.toFixed(4)))].sort(),tlo=A.length>2?+A[A.length>>1]+.03:OD;
+     Bez tego po 20 zapamiętanych daniach nowe danie mieściło się w piątce 51 razy na 100 zamiast 87. Przy zdjęciach z różnych miejsc (środek ok. 0,56) próg zostaje na OD,
+     a między 0,6 i 0,7 przesuwa się płynnie: podnoszony zawsze, na 760 zdjęciach z sieci zabierał z piątki ok. 2 na 100 dań już raz wskazanych. */
+  const A=[...new Set([...naj.values()].map(s=>s.toFixed(4)))].map(Number).sort((a,b)=>a-b),med=A.length>2?A[A.length>>1]:0,tlo=OD+Math.min(1,Math.max(0,(med-.6)/.1))*Math.max(0,med+.03-OD);
   for(const[n,s]of naj)if(s>PEWNE||s>tlo)m.set(n,(m.get(n)??js-.02)+WAGA*(s-(s>PEWNE?OD:tlo))); // własny produkt nie ma opisu, więc startuje tuż pod najlepszym
   return{nic:ns>js&&!([...naj.values()].some(s=>s>.8))?nic:null,L:[...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}}
 /* Pamięć wskazanych zdjęć: same wektory (po 512 bajtów), bez zdjęć. Tekst, bo leży w localStorage. */

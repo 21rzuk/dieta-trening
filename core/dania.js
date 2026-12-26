@@ -11,6 +11,19 @@ Zupa grzybowa|48|1.4|1.9|6.8|350
 Zupa szczawiowa|29|0.9|1.3|3.6|350
 Zupa brokułowa (krem)|37|1.3|1.7|4.7|350
 Krem z dyni|39|0.8|2.1|5|350
+Krem z cukinii|33|1|1.6|4|350
+Krem z pora|47|1|1.9|6.9|350
+Krem z marchewki|45|0.8|2.2|6|350
+Krem z buraków|42|1.1|1.7|6|350
+Krem z białych warzyw|37|1|1.7|4.9|350
+Krem z zielonego groszku|50|2.1|1.6|7|350
+Krem z batatów|59|1|2.3|9.1|350
+Krem z selera|42|1|1.8|5.8|350
+Krem ze szpinaku|39|1.4|1.9|4.6|350
+Krem ze szparagów|35|1.3|1.7|4.3|350
+Krem z papryki|33|0.8|1.5|4.7|350
+Krem z kukurydzy|47|1.3|1.8|7.4|350
+Zupa miso|19|1.7|0.8|1.6|300
 Zupa cebulowa|69|3|3.4|6.7|350
 Zupa gulaszowa|57|4.5|2.2|5|350
 Zupa koperkowa|37|1.2|1.6|4.5|350

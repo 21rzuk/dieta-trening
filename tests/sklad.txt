@@ -291,3 +291,26 @@ tost pół na pół (żółty ser, masło orzechowe)|chleb tostowy=25;ser zolty 
 sok z pomarańczy, kiwi|sok pomaranczowy=250;kiwi=75
 chleb z pestkami słonecznika, orzechy włoskie|chleb wieloziarnisty=40;orzechy wloskie=30
 chleb z pestkami dyni i słonecznika z masłem|chleb wieloziarnisty=40;maslo=10
+krem z cukinii|krem z cukinii=350
+krem z porów i ziemniaków|krem z pora=350
+krem z marchewki z imbirem i grzankami|krem z marchewki=350;grzanki=20
+krem marchewkowy|krem z marchewki=350
+krem z buraka|krem z burakow=350
+krem z buraków z kozim serem|krem z burakow=350;ser kozi miekki=30
+krem z białych warzyw|krem z bialych warzyw=350
+krem z groszku|krem z zielonego groszku=350
+krem z batatów|krem z batatow=350
+krem z selera|krem z selera=350
+krem z papryki|krem z papryki=350
+zupa cukiniowa|krem z cukinii=350
+zupa szparagowa|krem ze szparagow=350
+zupa ze szpinaku|krem ze szpinaku=350
+zupa kukurydziana|krem z kukurydzy=350
+na obiad porowa i kotlet|krem z pora=350;kotlet mielony=120
+krem z cukinii, makaron z cukinią|krem z cukinii=350;makaron ugotowany=250;cukinia=200
+krem z cukinii i ciasto marchewkowe|krem z cukinii=350;ciasto marchewkowe=100
+zupa miso z tofu|zupa miso=300
+200 g kremu z cukinii|krem z cukinii=200
+krem czekoladowy|krem czekoladowo-orzechowy=20
+krem z soczewicy|zupa soczewicowa z szynka=262
+krem z cebuli|zupa cebulowa=350

@@ -12,6 +12,19 @@ Zupa grzybowa|350|92|Woda 1500; Grzyby shiitake suszone 40; Pieczarki surowe 300
 Zupa szczawiowa|350|92|Woda 1500; Szpinak surowy 300; Ziemniaki surowe 300; Marchew surowa 100; Śmietana 18% 150; Jajko na twardo 0
 Zupa brokułowa (krem)|350|92|Bulion warzywny 1200; Brokuł surowy 500; Ziemniaki surowe 200; Cebula surowa 80; Śmietana 12% 150; Masło 15
 Krem z dyni|350|92|Bulion warzywny 1000; Dynia surowa 800; Ziemniaki surowe 150; Cebula surowa 80; Mleko kokosowe z puszki 150; Masło 10; Imbir świeży 10
+Krem z cukinii|350|92|Bulion warzywny 1000; Cukinia surowa 800; Ziemniaki surowe 200; Cebula surowa 80; Śmietana 12% 150; Masło 15
+Krem z pora|350|92|Bulion warzywny 1200; Por surowy 400; Ziemniaki surowe 350; Śmietana 12% 150; Masło 20
+Krem z marchewki|350|92|Bulion warzywny 1000; Marchew surowa 700; Ziemniaki surowe 150; Cebula surowa 80; Mleko kokosowe z puszki 150; Masło 10; Imbir świeży 10
+Krem z buraków|350|92|Bulion warzywny 1000; Burak surowy 700; Ziemniaki surowe 150; Cebula surowa 80; Śmietana 12% 150; Masło 15
+Krem z białych warzyw|350|92|Bulion warzywny 1200; Kalafior surowy 300; Seler korzeniowy surowy 150; Por surowy 100; Ziemniaki surowe 200; Śmietana 12% 150; Masło 15
+Krem z zielonego groszku|350|92|Bulion warzywny 1000; Groszek zielony surowy 500; Ziemniaki surowe 150; Cebula surowa 80; Śmietana 12% 100; Masło 15
+Krem z batatów|350|92|Bulion warzywny 1000; Bataty 700; Cebula surowa 80; Mleko kokosowe z puszki 150; Masło 10; Imbir świeży 10
+Krem z selera|350|92|Bulion warzywny 1000; Seler korzeniowy surowy 500; Ziemniaki surowe 200; Cebula surowa 80; Śmietana 12% 150; Masło 15
+Krem ze szpinaku|350|92|Bulion warzywny 1000; Szpinak surowy 400; Ziemniaki surowe 250; Cebula surowa 80; Śmietana 12% 150; Masło 15
+Krem ze szparagów|350|92|Bulion warzywny 1000; Szparagi surowe 600; Ziemniaki surowe 200; Cebula surowa 80; Śmietana 12% 150; Masło 15
+Krem z papryki|350|92|Bulion warzywny 1000; Papryka czerwona surowa 700; Ziemniaki surowe 150; Cebula surowa 80; Śmietana 12% 100; Masło 15
+Krem z kukurydzy|350|92|Bulion warzywny 1000; Kukurydza z puszki 600; Ziemniaki surowe 150; Cebula surowa 80; Śmietana 12% 100; Masło 15
+Zupa miso|300|95|Woda 1000; Miso 60; Tofu miękkie 150; Wakame (wodorosty) 20; Szczypiorek 15
 Zupa cebulowa|350|90|Bulion wołowy 1200; Cebula surowa 600; Masło 40; Mąka pszenna 20; Bagietka 100; Ser szwajcarski (ementaler) 80
 Zupa gulaszowa|350|90|Woda 1200; Łopatka wołowa surowa 400; Ziemniaki surowe 400; Papryka czerwona surowa 200; Cebula surowa 150; Przecier pomidorowy 150; Olej rzepakowy 30; Papryka słodka mielona 10
 Zupa koperkowa|350|92|Bulion drobiowy (rosół) 1500; Ziemniaki surowe 300; Marchew surowa 100; Koperek 50; Śmietana 18% 150; Mąka pszenna 15

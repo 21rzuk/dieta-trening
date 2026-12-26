@@ -491,7 +491,7 @@ export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęsts
    tylko z takim samym, surowy z nieopisanym. */
 export const GRP=[
   ['pasty',/maslo orzech|krem.*orzech|pasta orzech|nutell/],
-  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
+  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|^krem ze? |rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
   ['napoje',/^(sok|woda|wino|kawa|piwo)( |$)|(^|[^a-z])cola([^a-z]|$)|^napoj(?! (owsian|sojow|migdal|ryzow|kokos))|lemoniad|^herbat(?!ni)|energetyk|izoton|wodka/],
   ['orzechy',/orzech|orzeszk|migdal|nerkow|pistacj|makadami|pekan/],
   ['pestki',/pestk|slonecznik|siemie|(^| )chia|sezam|nasiona/],
@@ -551,7 +551,7 @@ export const COOKED=/pieczon|gotowan|z grilla|grillowan|sous vide|suszon|w plast
 export const PO='Center at least 74°C, no pink.',MI='Center at least 71°C.',WP='Center at least 63°C, rest for 3 min.',RY='Center 63°C, the flesh flakes easily.',MZ='Straight from the freezer.';
 export const PREP=[
   [/^zupka|zupa.*(instant|blyskawiczn|chinsk|w kubku)|nudle|noodle|ramen|(zupa|makaron|danie).*instant|instant.*(zupa|nudel|nudle|noodle)/,['Pour boiling water over||3–5 min covered']],
-  [/^(zupa|krem z (pomidor|dyni|brokul|marchew|pieczar|ziemniak|warzyw|cukini|kalafior|soczew|grosz|papryk|burak|seler|por)|barszcz|zurek|rosol|pomidorowa|ogorkowa|grochowka|kapusniak|flaki)/,['Pot|medium heat|5–8 min, stirring','Microwave|800 W|3–4 min, stir halfway through']],
+  [/^(zupa|krem ze? (pomidor|dyni|brokul|marchew|pieczar|ziemniak|warzyw|bialych warzyw|cukini|kalafior|soczew|grosz|zielonego grosz|papryk|burak|seler|por|szpinak|szparag|kukuryd|batat)|barszcz|zurek|rosol|pomidorowa|ogorkowa|grochowka|kapusniak|flaki)/,['Pot|medium heat|5–8 min, stirring','Microwave|800 W|3–4 min, stir halfway through']],
   [/^(bigos|golabk|gulasz|klopsik|pulpet|fasolka po bretonsku|leczo)/,['Pot|low heat|8–10 min, stirring','Microwave|800 W|3–5 min, stir halfway through']],
   [/lasagn/,['Oven|180°C|35–45 min from frozen, 25–30 min from the fridge','Microwave|800 W|5–7 min, pierce the film']],
   [/^(danie|dania)|(gotowe|mrozone) danie|danie gotowe/,['Microwave|800 W|4–6 min, pierce the film, stir halfway through','Oven|180°C|25–35 min'],'It should be hot in the center.'],

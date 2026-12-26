@@ -11,6 +11,19 @@ Mushroom soup (creamy)|48|1.4|1.9|6.8|350
 Sorrel soup|29|0.9|1.3|3.6|350
 Broccoli soup (cream)|37|1.3|1.7|4.7|350
 Pumpkin soup (cream)|39|0.8|2.1|5|350
+Zucchini soup (cream)|33|1|1.6|4|350
+Leek soup (cream)|47|1|1.9|6.9|350
+Carrot soup (cream)|45|0.8|2.2|6|350
+Beet soup (cream)|42|1.1|1.7|6|350
+White vegetable soup (cream)|37|1|1.7|4.9|350
+Green pea soup (cream)|50|2.1|1.6|7|350
+Sweet potato soup (cream)|59|1|2.3|9.1|350
+Celery root soup (cream)|42|1|1.8|5.8|350
+Spinach soup (cream)|39|1.4|1.9|4.6|350
+Asparagus soup (cream)|35|1.3|1.7|4.3|350
+Bell pepper soup (cream)|33|0.8|1.5|4.7|350
+Corn soup (cream)|47|1.3|1.8|7.4|350
+Miso soup|19|1.7|0.8|1.6|300
 French onion soup|69|3|3.4|6.7|350
 Goulash soup|57|4.5|2.2|5|350
 Dill soup|37|1.2|1.6|4.5|350

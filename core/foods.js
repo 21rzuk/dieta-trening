@@ -490,7 +490,7 @@ export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęsts
    tylko z takim samym, surowy z nieopisanym. */
 export const GRP=[
   ['pasty',/maslo orzech|krem.*orzech|pasta orzech|nutell/],
-  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
+  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|^krem ze? |rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
   ['napoje',/^(sok|woda|wino|kawa|piwo)( |$)|(^|[^a-z])cola([^a-z]|$)|^napoj(?! (owsian|sojow|migdal|ryzow|kokos))|lemoniad|^herbat(?!ni)|energetyk|izoton|wodka/],
   ['orzechy',/orzech|orzeszk|migdal|nerkow|pistacj|makadami|pekan/],
   ['pestki',/pestk|slonecznik|siemie|(^| )chia|sezam|nasiona/],
@@ -550,7 +550,7 @@ export const COOKED=/pieczon|gotowan|z grilla|grillowan|sous vide|suszon|w plast
 export const PO='W środku min. 74°C, bez różowego.',MI='W środku min. 71°C.',WP='W środku min. 63°C, odpocząć 3 min.',RY='W środku 63°C, mięso się rozwarstwia.',MZ='Prosto z zamrażarki.';
 export const PREP=[
   [/^zupka|zupa.*(instant|blyskawiczn|chinsk|w kubku)|nudle|noodle|ramen|(zupa|makaron|danie).*instant|instant.*(zupa|nudel|nudle|noodle)/,['Zalać wrzątkiem||3–5 min pod przykryciem']],
-  [/^(zupa|krem z (pomidor|dyni|brokul|marchew|pieczar|ziemniak|warzyw|cukini|kalafior|soczew|grosz|papryk|burak|seler|por)|barszcz|zurek|rosol|pomidorowa|ogorkowa|grochowka|kapusniak|flaki)/,['Garnek|średni ogień|5–8 min, mieszając','Mikrofala|800 W|3–4 min, zamieszać w połowie']],
+  [/^(zupa|krem ze? (pomidor|dyni|brokul|marchew|pieczar|ziemniak|warzyw|bialych warzyw|cukini|kalafior|soczew|grosz|zielonego grosz|papryk|burak|seler|por|szpinak|szparag|kukuryd|batat)|barszcz|zurek|rosol|pomidorowa|ogorkowa|grochowka|kapusniak|flaki)/,['Garnek|średni ogień|5–8 min, mieszając','Mikrofala|800 W|3–4 min, zamieszać w połowie']],
   [/^(bigos|golabk|gulasz|klopsik|pulpet|fasolka po bretonsku|leczo)/,['Garnek|mały ogień|8–10 min, mieszając','Mikrofala|800 W|3–5 min, zamieszać w połowie']],
   [/lasagn/,['Piekarnik|180°C|35–45 min z zamrażarki, 25–30 min z lodówki','Mikrofala|800 W|5–7 min, nakłuć folię']],
   [/^(danie|dania)|(gotowe|mrozone) danie|danie gotowe/,['Mikrofala|800 W|4–6 min, nakłuć folię, zamieszać w połowie','Piekarnik|180°C|25–35 min'],'Ma być gorące w środku.'],

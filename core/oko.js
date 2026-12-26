@@ -3,9 +3,9 @@
      jadl(nazwa): czy to danie było już w dzienniku; takie dostaje małą premię
      znane: [{v: wektor, n: nazwa}] ze zdjęć, przy których człowiek sam wskazał danie; podobne zdjęcie od razu podpowiada to samo, także własny produkt spoza listy
    Pomiar na 760 zdjęciach 76 dań z internetu (Food500Cap), 200 możliwych odpowiedzi, dobre danie na pierwszym miejscu, w trójce i w piątce:
-   samo zdjęcie 66, 87 i 91%; gdy danie jest w dzienniku 78, 93 i 95%; po trzech wskazanych zdjęciach takiego dania 87, 96 i 98%. Bez DOM. Test: tests/oko.js. */
+   samo zdjęcie 66, 87 i 91%; gdy danie jest w dzienniku 78, 93 i 95%; po trzech wskazanych zdjęciach takiego dania (i po trzy z 25 innych) 84, 94 i 96%. Bez DOM. Test: tests/oko.js. */
 export const DL=512;
-const PREMIA=.02,OD=.55,PEWNE=.9,WAGA=.25; // OD: od tego podobieństwa zapamiętane zdjęcie się liczy, PEWNE: od tego jest prawie takie samo
+const PREMIA=.02,OD=.55,TLO=.63,PEWNE=.9,WAGA=.4; // OD: niżej dwa zdjęcia nie mają ze sobą nic wspólnego, TLO: tyle ma zwykle inne danie, PEWNE: od tego zdjęcie jest prawie takie samo
 const norm=v=>{let s=0;for(const x of v)s+=x*x;s=Math.sqrt(s)||1;return Float32Array.from(v,x=>x/s)};
 const ilo=(a,b,p=0)=>{let s=0;for(let i=0;i<DL;i++)s+=a[i]*b[p+i];return s};
 const dlug=new WeakMap; // długości wektorów opisów liczą się raz
@@ -14,11 +14,12 @@ export function wybierz(v,W,nazwy,{jadl=()=>false,znane=[]}={}){
   const q=norm(v),D=dl(W),m=new Map;let nic=null,ns=-1,js=-1;
   nazwy.forEach((n,i)=>{const s=ilo(q,W,i*DL)/D[i];if(n[0]==='-'){if(s>ns){ns=s;nic=n.slice(1)}}else{js=Math.max(js,s);m.set(n,s+(jadl(n)?PREMIA:0))}});
   const naj=new Map;for(const z of znane){const s=ilo(q,norm(z.v));if(!(naj.get(z.n)>=s))naj.set(z.n,s)}
-  /* Zdjęcia robione przy tym samym stole są podobne same z siebie (różne talerze 0,77, ten sam 0,97), więc przy trzech i więcej liczy się tylko to, co ponad środek.
-     Bez tego po 20 zapamiętanych daniach nowe danie mieściło się w piątce 51 razy na 100 zamiast 87. Przy zdjęciach z różnych miejsc (środek ok. 0,56) próg zostaje na OD,
-     a między 0,6 i 0,7 przesuwa się płynnie: podnoszony zawsze, na 760 zdjęciach z sieci zabierał z piątki ok. 2 na 100 dań już raz wskazanych. */
-  const A=[...new Set([...naj.values()].map(s=>s.toFixed(4)))].map(Number).sort((a,b)=>a-b),med=A.length>2?A[A.length>>1]:0,tlo=OD+Math.min(1,Math.max(0,(med-.6)/.1))*Math.max(0,med+.03-OD);
-  for(const[n,s]of naj)if(s>PEWNE||s>tlo)m.set(n,(m.get(n)??js-.02)+WAGA*(s-(s>PEWNE?OD:tlo))); // własny produkt nie ma opisu, więc startuje tuż pod najlepszym
+  /* Zdjęcia robione przy tym samym stole są podobne same z siebie (różne talerze 0,77, ten sam 0,97), a z różnych miejsc nie (ok. 0,56), więc liczy się to, o ile zapamiętane danie
+     jest bliżej niż pięć innych najbliższych. Pięć, a nie środek całej pamięci, bo ludzie jedzą w domu i poza domem: przy 20 zapamiętanych z domu i 60 spoza niego nowe danie w domu
+     mieści się w piątce 87 razy na 100, ze środkiem 44. Gdy innych jest mniej niż dwa, brakujące mają TLO, bo inaczej pierwsze wskazane danie stałoby na górze przy każdym następnym zdjęciu. */
+  const A=[...naj].map(([n,s])=>[n,Math.max(s,OD)]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  for(const[n,s]of naj){const I=A.filter(x=>x[0]!==n).slice(0,5).map(x=>x[1]);while(I.length<2)I.push(TLO);const t=I.reduce((a,x)=>a+x,0)/I.length;
+    if(s>t)m.set(n,(m.get(n)??js-.02)+WAGA*(s-t)+2*Math.max(0,s-PEWNE))} // własny produkt nie ma opisu, więc startuje tuż pod najlepszym
   return{nic:ns>js&&!([...naj.values()].some(s=>s>.8))?nic:null,L:[...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}}
 /* Pamięć wskazanych zdjęć: same wektory (po 512 bajtów), bez zdjęć. Tekst, bo leży w localStorage. */
 export const zapisz=(L,v,n,ile=120)=>{const q=norm(v);let m=0;for(const x of q)m=Math.max(m,Math.abs(x));return[...L.filter(z=>!(z.n===n&&ilo(q,norm(z.v))>.97)),{n,v:Int8Array.from(q,x=>Math.round(x/m*127))}].slice(-ile)};

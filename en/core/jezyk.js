@@ -26,7 +26,7 @@ function zmien(o,M){if(!o||typeof o!=='object')return o;
   if(o.bought&&typeof o.bought==='object')for(const k of Object.keys(o.bought)){const x=o.bought[k];if(!x||!x.name)continue;const n=zam(M.je,x.name);if(n===x.name)continue; // „Kupione ostatnio”: klucz jak kid() w core/paragon.js
     const q='k:'+nz(n).replace(/\s+/g,' ');x.name=n;if(q===k)continue;const old=o.bought[q];if(!old||(x.u||0)>=(old.u||0)){o.bought[q]=x;x.id=q}delete o.bought[k]}
   for(const x of obj(o.routines)){x.name=zam(M.pl,x.name);if(Array.isArray(x.ex))for(const e of x.ex)if(e)e.name=zam(M.cw,e.name)}
-  for(const w of obj(o.workouts)){w.name=zam(M.pl,w.name);if(Array.isArray(w.ex))for(const e of w.ex)if(e){e.name=zam(M.cw,e.name);if(e.note)e.note=nota(e.note,M)}}
+  for(const w of obj(o.workouts)){w.name=zam(M.pl,w.name);if(Array.isArray(w.ex))for(const e of w.ex)if(e){e.name=zam(M.cw,e.name);if(e.note)e.note=nota(e.note,M)};if(Array.isArray(w.nie))for(const e of w.nie)if(e)e.name=zam(M.cw,e.name)}
   const g=o.settings;if(g&&typeof g==='object'){for(const k of['exn','rx','stp','hold','rf'])klucze(g[k],M.cw);klucze(g.prep,M.je);if(g.imN&&typeof g.imN==='object')for(const k of Object.keys(g.imN))g.imN[k]=zam(M.cw,g.imN[k]);for(const p of obj(g.prep))if(p.m)p.m=zam(M.sp,p.m)}
   return o}
 export const enEx=n=>zam(NAEN.cw,n); // polska nazwa ćwiczenia z naszych list -> angielska

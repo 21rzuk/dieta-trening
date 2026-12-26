@@ -46,7 +46,7 @@ const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|ERR_INTERNET_DISCONNECTED|status of 503/.test(m.text()))errs.push('CONSOLE '+m.text())});
 await p.goto(URL0);await p.waitForTimeout(500);
 const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
-const tap=require('./stuk')(p);
+const tap=require('./stuk')(p),koniec=async()=>{await tap('[data-a=finish]');await p.waitForTimeout(350);if(!await p.locator('#shade.on').count()&&await p.locator('.wkb [data-a=finish]').count())await tap('.wkb [data-a=finish]')}; // gdy zostały nieodhaczone serie, kończy dopiero przytrzymanie albo drugie stuknięcie (tests/niezrobione.js)
 const porzuc=async()=>{await tap('[data-a=finish]');await p.waitForTimeout(500);if(await p.locator('[data-a=zNic]').count())await tap('[data-a=zNic]')}; // trening bez żadnej odhaczonej serii: „Nie zapisuj treningu”
 const items=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']).days);
 await shot('01-empty');
@@ -157,7 +157,7 @@ await p.waitForTimeout(500);await p.locator('input[data-f=w]').fill('82,5');awai
 await p.waitForTimeout(600);await p.reload();await p.waitForTimeout(500);
 ok(await p.locator('[data-a=finish]').count()===1,'po ponownym otwarciu aplikacja wraca do trwającego treningu');
 ok(await p.locator('.sk.ok').count()===2,'zrobione serie przetrwały przeładowanie');
-await tap('[data-a=finish]');await p.waitForTimeout(600);
+await koniec();await p.waitForTimeout(600);
 ok((await p.evaluate(()=>__wl.slice(-1)[0]))==='rel','po treningu blokada ekranu zwolniona');
 ok((await p.locator('#sheet h2').textContent())==='Trening zapisany'&&(await p.locator('#sheet .stat').textContent()).includes('serie'),'po treningu podsumowanie: czas, serie, objętość');await shot('08c-summary');
 // 7. localStorage wyczyszczony -> dane wracają z IndexedDB
@@ -184,10 +184,10 @@ const nb1=s=>s.replace(/\u00a0/g,' ');
 // 9b. progresja: komplet powtórzeń -> następnym razem 2,5 kg więcej
 await tap('[data-t=trening]');await plan('Push');await tap('[data-a=start][data-id]');
 for(let i=0;i<4;i++){await p.locator('input[data-f=w]').fill('100');await p.locator('input[data-f=r]').fill('8');await p.locator('[data-a=tick]').click();await p.waitForTimeout(500);}
-await tap('[data-a=finish]');await p.waitForTimeout(300);ok((await p.locator('#sheet').innerText()).includes('Nowy rekord'),'podsumowanie: nowy rekord na ławce');
+await koniec();await p.waitForTimeout(300);ok((await p.locator('#sheet').innerText()).includes('Nowy rekord'),'podsumowanie: nowy rekord na ławce');
 const sm=(await p.locator('#sheet').textContent()).replace(/\u00a0/g,' ');ok(sm.includes('Cele na dziś')&&sm.includes('1/1')&&sm.includes('względem poprzedniego treningu Push'),'podsumowanie: zrobione cele i objętość względem poprzedniego treningu');await shot('12a-summary-goals');
-await tap('[data-a=wUndo]');ok(await p.locator('[data-a=finish]').count()===1&&nb1(await p.locator('.exz.ok small').innerText())==='100 × 8, 8, 8, 8','podsumowanie: Cofnij zakończenie wraca do treningu');
-await tap('[data-a=finish]');await p.waitForTimeout(300);await tap('[data-a=close]');await plan('Push');await tap('[data-a=start][data-id]');
+await tap('[data-a=wUndo]');ok(await p.locator('[data-a=finish]').count()===1&&nb1(await p.locator('.exz.ok small').innerText())==='100 × 8, 8, 8, 8','podsumowanie: „Wróć do treningu” wraca do treningu');
+await koniec();await p.waitForTimeout(300);await tap('[data-a=close]');await plan('Push');await tap('[data-a=start][data-id]');
 ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5','po komplecie powtórzeń aplikacja proponuje 2,5 kg więcej i dół zakresu');
 ok(await p.locator('.ex p.up').count()===0&&nb1(await p.locator('.ex p').first().innerText())==='Ostatnio 100 × 8, 8, 8, 8','zwykły krok w górę nie potrzebuje objaśnienia: widać ostatni wynik i nowe serie');await shot('12-progression');
 const nb0=s=>s.replace(/\u00a0/g,' ');
@@ -227,12 +227,12 @@ ok(await p.locator('.fin').count()===1&&await p.locator('.set.nx').count()===0&&
 await tap('.exz[data-e="0"]');await tap('[data-a=tick][data-e="0"][data-s="3"]');ok(await p.locator('.fin').count()===0,'odznaczona seria chowa kartę końca');
 await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(500);await tap('[data-a=tick][data-e="0"][data-s="3"]');await p.waitForTimeout(900);
 const fr=await p.locator('.fin').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight});ok(fr,'po ostatniej serii ekran przewija do Zakończ trening');await shot('12d-finish-card');
-await tap('[data-a=finish]');await tap('#sheet [data-a=close]');await p.waitForTimeout(400);await p.locator('[data-a=showW]').first().click();await tap('[data-a=delW]');await p.waitForTimeout(400);
+await koniec();await tap('#sheet [data-a=close]');await p.waitForTimeout(400);await p.locator('[data-a=showW]').first().click();await tap('[data-a=delW]');await p.waitForTimeout(400);
 await plan('Push');await tap('.klx [data-a=editR]');ok(await p.inputValue('#rn')==='Push'&&await p.locator('[data-a=plDz][data-n="1"]').getAttribute('aria-pressed')==='true','nazwa i dzień planu');await shot('13-editor');await tap('#sheet .btns [data-a=close]');await p.waitForTimeout(350);
 const kn=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).routines).find(r=>r.name==='Push').ex.map(e=>e.name)),k0=await kn();await p.locator('.klk[data-i="0"] .klu').focus();await p.keyboard.press('ArrowDown');await p.waitForTimeout(100);const k1=await kn();
 ok(k1[0]===k0[1]&&k1[1]===k0[0]&&k1.length===k0.length,'plan: zmiana kolejności ćwiczeń strzałką na uchwycie');await p.keyboard.press('ArrowUp');await p.waitForTimeout(100);ok((await kn()).join()===k0.join(),'i z powrotem');
-await p.locator('[data-a=showW]').first().click();const wid=await p.locator('[data-a=editW]').getAttribute('data-id');await tap('[data-a=editW]');
-ok(await p.locator('[data-ew]').count()===8,'poprawianie zapisanego treningu: ciężar i powtórzenia każdej serii');
+await p.locator('[data-a=showW]').first().click();const wid=await p.locator('.btns [data-a=editW]').getAttribute('data-id');await tap('.btns [data-a=editW]');
+ok(await p.locator('.set.done [data-ew]').count()===8,'poprawianie zapisanego treningu: ciężar i powtórzenia każdej serii');
 await p.fill('[data-ew="0:3:r"]','7');await p.fill('[data-ew="0:2:r"]','0');await shot('13b-edit');await tap('[data-a=saveEW]');await p.waitForTimeout(300);
 const wsets=()=>p.evaluate(id=>JSON.parse(localStorage['fit.v1']).workouts[id].ex[0].sets.map(s=>s.w+'x'+s.r).join(','),wid);
 ok(await wsets()==='100x8,100x8,100x7','poprawione serie zapisane, seria z 0 powtórzeń usunięta');
@@ -298,7 +298,7 @@ await p.reload();await p.waitForTimeout(700);const st=await p.evaluate(()=>JSON.
 ok(st&&st.end===t5+12e4&&st.ex[0].sets.length===2&&(await p.locator('#toast').textContent()).includes('Zapisany niezakończony trening Pull, ostatnia seria')&&await p.locator('[data-a=finish]').count()===0,'zapomniane Zakończ: po 4 godzinach trening zapisany z godziną ostatniej serii, bez niezrobionej serii');await shot('21-stale-saved');
 await tap('#toast button');await p.waitForTimeout(200);ok(await p.locator('[data-a=finish]').count()===1&&await p.locator('.sk.ok').count()===2,'Cofnij przywraca otwarty trening');
 await p.reload();await p.waitForTimeout(600);ok(await p.locator('[data-a=finish]').count()===1,'po Cofnij trening zostaje otwarty także po ponownym otwarciu aplikacji');
-await tap('[data-a=finish]');await p.waitForTimeout(300);ok((await p.locator('#sheet .stat b').first().textContent())==='62'&&!('keep' in await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).workouts.st1)),'Zakończ długo po ostatniej serii: czas treningu liczony do niej (62 min)');await tap('[data-a=close]');
+await koniec();await p.waitForTimeout(300);ok((await p.locator('#sheet .stat b').first().textContent())==='62'&&!('keep' in await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).workouts.st1)),'Zakończ długo po ostatniej serii: czas treningu liczony do niej (62 min)');await tap('[data-a=close]');
 // 12. makro ze zdjęcia lub opisu (Claude podstawiony)
 await tap('[data-t=dieta]');await tap('[data-a=add][data-m="2"]');
 ok(await p.locator('#sheet [data-a=ai]').count()===0,'AI bez klucza: w Dodaj nie ma „Zdjęcie lub opis”');await tap('#sheet [data-a=close]');

@@ -20,8 +20,8 @@ await tap('#nav [data-t=trening]');await start();
 
 // część odhaczona: ławka cała, z podciągania jedna seria
 await tap('[data-a=tickAll]');await tap('.set.nx [data-a=tick]');ok(ile(await nowy())==='111 100 000 000','ławka odhaczona cała, z podciągania jedna seria');
-await tap('[data-a=finish]');let t=await arkusz(),w=await nowy();ok(ile(w)==='111 1'&&!!w.end,'Zakończ zapisuje tylko odhaczone serie, jak dotąd');
-ok(/Nieodhaczone: 5 serii\s+Podciąganie, Biceps hantlami\s+DOPISZ 5/i.test(t)&&!t.includes('Hip thrust')&&await p.locator('[data-a=zPlanu]').getAttribute('aria-label')==='Dopisz 5 serii jak w planie'&&await p.locator('#sheet .btn.ghost[data-a=zPlanu]').count()===1,'arkusz mówi, ile serii i z czego dopisze; hip thrust bez ciężaru odpada');
+await tap('[data-a=finish]');await tap('[data-a=finish]');let t=await arkusz(),w=await nowy();ok(ile(w)==='111 1'&&!!w.end,'Zakończ zapisuje tylko odhaczone serie, jak dotąd');
+ok(/Nieodhaczone: 8 serii\s+Podciąganie, Biceps hantlami, Hip thrust\s+DOPISZ 5\s+ZABRAKŁO SIŁ\s+UZUPEŁNIJ/i.test(t)&&await p.locator('[data-a=zPlanu]').getAttribute('aria-label')==='Dopisz 5 serii jak w planie'&&await p.locator('#sheet .tr-nie [data-a=zPlanu]').count()===1,'arkusz mówi, ile serii zostało i ile dopisze; hip thrust bez ciężaru zostaje do uzupełnienia');
 await p.screenshot({path:__dirname+'/zrzuty/z-planu.png'});
 await tap('[data-a=zPlanu]');t=await arkusz();w=await nowy();ok(ile(w)==='111 1pp ppp'&&w.ex.map(e=>e.name).join()===[B,P,H].join()&&!w.ex[1].sets[1].t,'jedno stuknięcie: reszta w historii, w swojej kolejności, bez zmyślonej godziny ('+ile(w)+')');
 ok(t.includes('Dopisane z planu: 5 serii')&&t.includes('Nie podnoszą celu')&&!await jest('[data-a=zPlanu]')&&/\b9\s+SERII/i.test(t),'podsumowanie liczy 9 serii i mówi, które są z planu');
@@ -50,6 +50,6 @@ await tap('[data-a=zPlanuX]');ok(ile(await nowy())==='000 000 000 000'&&!(await 
 await tap('[data-a=finish]');await tap('[data-a=zNic]');ok(!(await nowy())||(await nowy()).id===id,'„Nie zapisuj treningu” wyrzuca');await tap('#toast button');ok(ile(await nowy())==='000 000 000 000','i da się to cofnąć');
 // wszystko odhaczone: nie ma czego dopisywać
 for(let i=0;i<20&&await jest('.set.nx:not(.done) [data-a=tick]');i++){const e=+await p.locator('.set.nx').getAttribute('data-e');if(e===3)break;await tap(await jest('[data-a=tickAll]')?'[data-a=tickAll]':'.set.nx [data-a=tick]')}
-await p.evaluate(()=>scrollTo(0,9999));await tap('[data-a=finish]');ok(!await jest('[data-a=zPlanu]')&&ile(await nowy())==='111 111 111','odhaczone wszystko, co miało liczby: bez propozycji');
+await p.evaluate(()=>scrollTo(0,9999));await tap('[data-a=finish]');await tap('[data-a=finish]');ok(!await jest('[data-a=zPlanu]')&&ile(await nowy())==='111 111 111','odhaczone wszystko, co miało liczby: bez propozycji');
 ok(!errs.length,'bez błędów w konsoli '+errs.join(' | '));
 console.log(fails?fails+' FAILED':'ALL PASSED');await b.close();process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

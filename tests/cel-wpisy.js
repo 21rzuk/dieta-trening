@@ -4,8 +4,7 @@
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',fs=require('fs'),path=require('path'),OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++},nbs=s=>String(s).replace(/\u00a0/g,' ');
-const TERAZ=()=>{const d=new Date();return d.getMonth()===11&&d.getDate()>19||d.getMonth()===0&&d.getDate()<16?new Date(d.getFullYear()-(d.getMonth()?0:1),10,25,15):d}; // w święta na dole Diety najpierw stoi pytanie o stół, a nie „Co dalej?”
-const Y=TERAZ().getFullYear(),dk=n=>{const d=TERAZ();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const COF=require('./zwykly-dzien'),TERAZ=()=>{const d=new Date();d.setDate(d.getDate()-COF);return d},Y=TERAZ().getFullYear(),dk=n=>{const d=TERAZ();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dzien=(n,kcal,x={})=>({[dk(-n)]:{id:dk(-n),items:kcal?[{id:'a'+n,meal:0,name:'Owsianka z bananem',g:300,kcal:r(kcal*.4),p:20,f:12,c:90},{id:'b'+n,meal:1,name:'Pierogi ruskie',g:400,kcal:r(kcal*.6),p:30,f:25,c:120}]:[],...x}}),r=Math.round;
 const dni=(l,x)=>Object.assign({},...l.map((k,i)=>dzien(i+1,k,x)));
 (async()=>{

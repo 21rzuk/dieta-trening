@@ -4,6 +4,8 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
+  {v:'1.46.0',k:'dokoncz',g:'trening',t:'Zapisany trening da się dokończyć',o:'Brakujące serie czekają w „Popraw serie”, wystarczy ptaszek. Dopiszesz tam też serię, ćwiczenie albo „Zabrakło sił”.',w:'Trening › zapisany trening › Popraw serie',b:'Pokaże się po pierwszym zapisanym treningu'},
+  {v:'1.46.0',k:'piec',g:'dieta',t:'Minutnik do mrożonej pizzy',o:'Dodaj mrożoną pizzę, frytki albo paluszki, a obok „Cofnij” stanie „Minutnik”. Dzwoni, gdy Szlif zostaje na ekranie.',w:'Dodaj › Szukaj',q:'mrożona pizza'},
   {v:'1.41.0',k:'menu',g:'dieta',t:'Same kalorie z menu',o:'Przy pizzy, burgerze i kebabie wybierasz jedną z trzech liczb albo wpisujesz swoją. Gramów nie trzeba.',w:'Dodaj › Szukaj',q:'pizza'},
   {v:'1.41.0',k:'cel',g:'dieta',t:'Cel kalorii pod kołem',o:'Stuknij koło na górze Diety i przesuń liczbę palcem.',w:'Dieta › koło'},
   {v:'1.41.0',k:'sasiad',g:'trening',t:'Liczba obok jednym stuknięciem',o:'Na kole stuknij sąsiednią liczbę, a od razu ją weźmiesz.',w:'W treningu › na dole'},

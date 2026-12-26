@@ -314,3 +314,23 @@ zupa miso z tofu|zupa miso=300
 krem czekoladowy|krem czekoladowo-orzechowy=20
 krem z soczewicy|zupa soczewicowa z szynka=262
 krem z cebuli|zupa cebulowa=350
+barszcz z łyżką ziemniaków|barszcz czerwony=250;ziemniaki=45
+schabowy z dwiema łyżkami ziemniaków|kotlet schabowy panierowany=150;ziemniaki=90
+zupa pomidorowa z łyżką ryżu|zupa pomidorowa=400;ryz bialy ugotowany=30
+schabowy z kawałkiem sera|kotlet schabowy panierowany=150;ser zolty gouda=30
+burger z plastrem sera|burger domowy=300;ser zolty gouda=20
+gulasz z kawałkiem chleba|gulasz wolowy=300;chleb pszenny=35
+żurek z łyżką kapusty|zurek z kielbasa i jajkiem=400;kapusta biala=30
+zupa z kawałkami kurczaka|zupa pomidorowa=400
+surówka z buraków, ogórków i cebuli|burak=100;ogorek=150;cebula=60
+surówka z buraka, cebuli i pora|burak=100;cebula=60;por=100
+surówka z selera, jabłka i rodzynek|seler korzeniowy=100;jablko=364;rodzynki=30
+mięso / ryż / warzywa|mieso garmazeryjne=100;ryz bialy ugotowany=200;mieszanka warzyw mrozona=200
+jabłka / banany / batonik|jablko=364;banan=236;baton proteinowy=60
+kurczak/ryż/brokuł|piers z kurczaka pieczona=150;ryz bialy ugotowany=200;brokul=200
+kurczak/ryż|piers z kurczaka pieczona=150;ryz bialy ugotowany=200
+kawa / herbata|kawa czarna=250;herbata czarna=250
+kawa/herbata|kawa czarna=250
+jabłko/pomarańcza|jablko=180
+naleśniki z sera, banana i orzechów|nalesniki z serem=200;banan=120;orzechy wloskie=30
+kanapka z orzechów, ogórka i pomidora|chleb pszenny=35;orzechy wloskie=30;ogorek=150;pomidor=150

@@ -23,6 +23,7 @@ import {zMenu} from '../core/pizza.js?v=1.46.0';
 import {mowa,powtorki} from '../core/mowa.js?v=1.46.0';
 import {sklad} from '../core/sklad.js?v=1.46.0';
 import {poprawkaZ} from '../core/poprawka.js?v=1.46.0';
+import {piec,piecUcz,pieczone} from '../core/piec.js?v=1.46.0';
 import {bezNazwy,garnek,potoczne,saNotatki,surowe} from '../core/kuchnia.js?v=1.46.0';
 import {jedna,oczysc,rozdaj,zJaj} from '../core/czesc.js?v=1.46.0';
 import {miaraZ,uczMiary} from '../core/moje-miary.js?v=1.46.0';
@@ -98,7 +99,7 @@ function closeStale(){ // trening bez ruchu od 4 godzin (zapomniane Zakończ): z
 /* Komunikat zasłania to, co pod nim, więc łapie dotyk na całej szerokości: stuknięcie w napis albo ruch palcem tylko go chowa. Gaśnie ćwierć sekundy (klasa ga)
    i tyle jeszcze trzyma dotyk, więc spóźnione albo podwójne stuknięcie nie trafia w rzecz, która była pod spodem. Palec na przycisku zatrzymuje znikanie. */
 let tT;const tZa=ms=>{clearTimeout(tT);$('#toast').classList.remove('ga');tT=setTimeout(tKon,ms)},tKon=()=>{clearTimeout(tT);$('#toast').classList.add('ga');tT=setTimeout(()=>$('#toast').classList.remove('on','ga'),250)};
-function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Cofnij';b.onclick=e=>{if(e.detail&&fresh(b))return;undo();t.classList.remove('on')};b.onpointerdown=()=>tZa(2000);t.classList.add('on');tZa(co?9000:undo?6000:2600)}
+function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.classList.remove('pie');if($('#toastp'))$('#toastp').remove();t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Cofnij';b.onclick=e=>{if(e.detail&&fresh(b))return;undo();t.classList.remove('on')};b.onpointerdown=()=>tZa(2000);t.classList.add('on');tZa(co?9000:undo?6000:2600)}
 for(const n of['click','touchmove'])$('#toast').addEventListener(n,e=>{if(!e.target.closest('button')&&!(n==='click'&&fresh($('#toast'))))tKon()},{passive:true}); // fresh: drugie szybkie stuknięcie w przycisk, po którym komunikat wyjechał, jeszcze go nie chowa
 /* Klawiatura telefonu zakrywa dół strony zamiast ją zmniejszyć. --kb i --kt: ile okna ubywa z dołu i z góry (style: body.kb). Miary są z visualViewport, a nie
    z getBoundingClientRect: gdy iPhone sam podjedzie stroną do pola, prostokąty na niej liczą się już od góry widocznej części i miejsce ubywałoby dwa razy.
@@ -406,21 +407,33 @@ function render(){
 function zakl(x){const b=$('.plb'),c=b&&b.querySelector('[aria-pressed=true]');if(!c)return;if(x)b.scrollLeft=x;const q=c.getBoundingClientRect(),v=q.left<40?q.left-60:q.right>innerWidth-40?Math.min(q.right-innerWidth+60,q.left-20):0;if(v)b.scrollLeft+=v}
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
 let wlp=false;
-let ruch=0;addEventListener('pointerdown',()=>{ruch=Date.now()},true); // ostatni dotyk ekranu
+let ruch=0;addEventListener('pointerdown',()=>{ruch=Date.now();if(pc)try{actx=actx||new(window.AudioContext||window.webkitAudioContext);if(actx.state!=='running')actx.resume()}catch(e){}},true); // ostatni dotyk ekranu
 async function wake(on){ // w czasie treningu ekran nie gaśnie, więc odliczanie zostaje na wierzchu (iOS 18.4+ także w aplikacji z ekranu początkowego)
   if(wlp)return;wlp=true;
   try{if(on&&S.settings.awake!==0&&'wakeLock' in navigator&&!document.hidden){if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}
     else if(!on&&wl){const w=wl;wl=null;await w.release()}}catch(e){wl=null}finally{wlp=false}}
 function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.35)}catch(e){}}
+/* Minutnik do piekarnika (core/piec.js). Strona na iPhonie nie działa w tle, więc dzwoni tylko wtedy, gdy Szlif jest na ekranie: dlatego ekran nie gaśnie.
+   Kto chce odkładać telefon, składa raz skrót „Szlif minutnik” i od tej pory włącza się minutnik iPhone'a (fit.piecI). pc: {co, name, end, m} albo null. */
+let pc=null;try{pc=JSON.parse(lsGet('fit.piec')||'null');if(!pc||!(Date.now()-pc.end<72e5))pc=null}catch(e){}
+const pcD=()=>pc&&Date.now()>=pc.end,pcS=()=>lsSet('fit.piec',JSON.stringify(pc)),IOS=/iP(hone|ad|od)/.test(navigator.userAgent),aSes=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
+const skrM=m=>'shortcuts://run-shortcut?name='+encodeURIComponent('Szlif minutnik')+'&input=text&text='+m;
+function dzwon(){try{if(!actx)return;aSes('playback');actx.resume();[0,.22,.44].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+d;o.type='triangle';o.frequency.value=1175;g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.21)});if(navigator.vibrate)navigator.vibrate(300)}catch(e){}}
+function piecT(){const e=$('#piec');if(!pc){e.hidden=true;return}
+  const d=pc.end-Date.now(),k=d<=0,s=Math.abs(k?Math.floor(d/1000):Math.ceil(d/1000));e.hidden=false;e.classList.toggle('end',k);
+  $('#piecl').textContent=pc.co;$('#piect').textContent=(k?'+':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('#piecp').style.width=k?'0%':Math.min(100,d/pc.m/600)+'%';$('#piecm').hidden=k;$('#piecs').textContent=k?'Mam':'Stop';if(k&&d>-18e4)dzwon()}
+/* propozycja w tym samym komunikacie, co „Dodano”: bez nowego ekranu, sama znika */
+function piecP(L,txt){if(pc||cur!==today())return;const x=pieczone(L.map(i=>({name:i.name,kod:DB&&DB.L.some(f=>f.code&&f.name===i.name)||Object.values(S.foods).some(f=>f.code&&f.name===i.name)})),txt);if(!x)return;
+  const b=document.createElement('button');b.id='toastp';$('#toast').append(b);b.textContent=`Minutnik ${x.m} min`;b.onclick=e=>{if(e.detail&&fresh(b))return;A.piecOn({n:x.name,co:x.co,m:x.m,s:x.s})};b.onpointerdown=()=>tZa(4000);$('#toast').classList.add('pie');tZa(15000)}
 function tick(){
   const a=active(),el=$('#el');if(a&&el){const s=Math.floor((Date.now()-a.start)/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-  const left=Math.ceil((restEnd-Date.now())/1000),rb=$('#rest');
+  piecT();const left=Math.ceil((restEnd-Date.now())/1000),rb=$('#rest');
   const over=Date.now()-restEnd,end=!(left>0)&&!!a&&restEnd>0&&over<18e4; // po przerwie przez 3 minuty licznik czasu ponad przerwę
   if(left>0&&a){rb.hidden=false;rb.classList.remove('end');$('#restl').textContent='Przerwa';$('#restt').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#restp').style.width=(restLen>0?Math.max(0,Math.min(100,(restEnd-Date.now())/restLen*100)):0)+'%'}
   else if(end){rb.hidden=false;rb.classList.add('end');$('#restl').textContent='Koniec przerwy';$('#restt').textContent='+'+Math.floor(over/6e4)+':'+String(Math.floor(over/1e3)%60).padStart(2,'0');$('#restp').style.width='0%';if(resting)beep()}
   else{rb.hidden=true;rb.classList.remove('end');if(resting&&a&&restEnd)beep()}
-  resting=left>0&&!!a;document.body.classList.toggle('resting',resting||end);
-  if(a&&(resting||Date.now()-Math.max(ruch,restEnd)<9e5)){if(!wl||wl.released)wake(true)}else if(wl)wake(false); // kwadrans bez dotyku to zostawiony telefon; awake 0 (wyłączone w starszej wersji) dalej znaczy nie
+  resting=left>0&&!!a;if(pc&&!rb.hidden){if(pcD())rb.hidden=true;else $('#piec').hidden=true}document.body.classList.toggle('resting',resting||end||!!pc);
+  if(a&&(resting||Date.now()-Math.max(ruch,restEnd)<9e5)||pc&&Date.now()-pc.end<18e4){if(!wl||wl.released)wake(true)}else if(wl)wake(false); // kwadrans bez dotyku to zostawiony telefon; awake 0 (wyłączone w starszej wersji) dalej znaczy nie
 }
 setInterval(tick,1000);
 
@@ -625,9 +638,10 @@ function doSwap(i,f){ // ta sama gramatura, makro z nowego produktu, przy kilku 
   const k=cur,g=i.g||100,gs=grpOf(i),old=gs.map(x=>({name:x.name,kcal:x.kcal,p:x.p,f:x.f,c:x.c}));
   gs.forEach(x=>Object.assign(x,{name:f.name,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}));swapItem=null;put('days',k);close();render();
   toast('Zamienione na: '+short(f.name),()=>{gs.forEach((x,j)=>Object.assign(x,old[j]));put('days',k);render()})}
+const piecB=f=>{const x=piec(f.name,{kod:f.code||DB&&DB.L.some(y=>y.code&&y.name===f.name)});return x?`<button class="btn sec2 wide" data-a="piecOn" data-n="${esc(f.name)}" data-co="${x.co}" data-m="${x.m}" data-s="${x.s}">Minutnik ${x.m} min</button>${IOS?`<button class="btn ghost" data-a="piecI">${lsGet('fit.piecI')?'Dzwoni iPhone. Zmień':'Ma dzwonić przy zablokowanym'}</button>`:''}`:''};
 function prepCard(f){const p=prepFor(f.name);
   if(!p)return'';
-  return`<div class="card prep"><b>${p.own?'Twój sposób':'Przygotowanie'}</b>${p.ls.map(l=>`<p>${esc(prepLine(l))}</p>`).join('')}${p.x?`<p class="px">${esc(p.x)}</p>`:''}${p.own?'':'<p class="px">Typowe wartości, na opakowaniu może być inaczej.</p>'}${p.own?'<button class="btn ghost" data-a="prepDel">Usuń mój sposób</button>':''}</div>`} // własny: zapisany przed 1.38.0, gdy dało się przepisać czas z opakowania
+  return`<div class="card prep"><b>${p.own?'Twój sposób':'Przygotowanie'}</b>${p.ls.map(l=>`<p>${esc(prepLine(l))}</p>`).join('')}${p.x?`<p class="px">${esc(p.x)}</p>`:''}${p.own?'':'<p class="px">Typowe wartości, na opakowaniu może być inaczej.</p>'}${p.own?'<button class="btn ghost" data-a="prepDel">Usuń mój sposób</button>':''}${piecB(f)}</div>`} // własny: zapisany przed 1.38.0, gdy dało się przepisać czas z opakowania
 const prepShow=()=>{const c=$('#sheet .prep');if(c)c.scrollIntoView({block:'nearest'})};
 const favBtn=name=>{const on=isFav(name);return`<button class="ib fav" data-a="fav" aria-pressed="${on}" aria-label="${on?'Usuń z ulubionych':'Dodaj do ulubionych'}">${IC.star}</button>`};
 /* danie z miasta, którego nikt nie waży: pod dwoma pierwszymi wynikami trzy liczby kalorii, wokół zwykłej porcji, i „Inna” na dokładną z menu. Gdy to danie już było jedzone, wystarczy tamta porcja. */
@@ -1251,13 +1265,13 @@ const A={
   /* Mówienie: od razu duże pole i klawiatura, a na niej mikrofon iPhone'a. Własnego mikrofonu nie ma, bo rozpoznawanie mowy w aplikacji z ikony na iPhonie zawodzi (WebKit 225298 i 321436), a to z klawiatury działa. */
   mow(d){A.add({m:d.m});const q=$('#q'),t=document.createElement('textarea'),n=+lsGet('fit.mow')||0;t.id='q';t.className='mwq';t.rows=2;t.autocomplete='off';t.enterKeyHint='done';t.placeholder=przyk('q');t.setAttribute('aria-label','Powiedz, co było');
     $('#sheet').className='mow';$('#sheet .btns').remove();if(d.dz){const h=$('#sheet h2');h.dataset.t=h.textContent='Dziś, '+MEALS[addMeal].toLowerCase()}q.replaceWith(t);if(n<3)t.insertAdjacentHTML('afterend','<p class="mwh">Stuknij mikrofon na klawiaturze i mów</p>');t.value=d.t||(mowP.n===ileW()&&Date.now()-mowP.at<6e5?mowP.t:'');if(t.value){rosnie(t);flist()}if(!d.t)pisz(t)},
-  pick(d,el){if(!d.o&&cand[+d.i]&&cand[+d.i].kc)return A.quick(d,el);portion({...(d.o?oncand:cand)[+d.i]})},
+  pick(d,el){if(!d.o&&cand[+d.i]&&cand[+d.i].kc)return A.quick(d,el);const q=$('#q')&&$('#q').value;portion({...(d.o?oncand:cand)[+d.i]});if(pick)pick.q=q},
   quick(d,el){const f=cand[+d.i];if(!f)return;if(parItem)return parPick(f);if(swapItem)return doSwap(swapItem,f);const g=f.kc?0:f.g||100,dd=day(cur,1),il=f.kc?r(f.kcal)+' kcal':gf(g)+' g'; // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
     addItems([f.kc?{name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c}:{name:f.name,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}]);const it=dd.items[dd.items.length-1];render();adl=[it.id,...adl];
-    drg();const q=$('#q');if(q&&q.value){q.value='';pisz(q);flist();gone();return toast('Dodano: '+f.name+', '+il,()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',dd.id);render();if($('#fl'))flist()}})} // z wyszukiwania: pole od razu wolne na następny produkt
+    drg();const q=$('#q');if(q&&q.value){q.dataset.b=q.value;q.value='';pisz(q);flist();gone();const sq=q.dataset.b;toast('Dodano: '+f.name+', '+il,()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',dd.id);render();if($('#fl'))flist()}});return piecP([it],sq)} // z wyszukiwania: pole od razu wolne na następny produkt
     if(el.nextElementSibling)el.nextElementSibling.remove();el.outerHTML=pas('g',gf(g),'g',`data-id="${esc(it.id)}"`);el=document.querySelector(`#fl pas-n[data-id="${it.id}"]`);el.classList.add('nowe'); // z listy: w miejscu „+” staje porcja do poprawienia palcem
     toast('Dodano: '+f.name+', '+gf(g)+' g',()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',dd.id);render()}
-      if(el&&el.isConnected){flPod(el,g,f.kcal*g/100);el.outerHTML=`<button class="ib qadd" data-a="quick" data-i="${d.i}" aria-label="Dodaj od razu ${r(g)} g">${IC.plus}</button>${drgIn()}`}})},
+      if(el&&el.isConnected){flPod(el,g,f.kcal*g/100);el.outerHTML=`<button class="ib qadd" data-a="quick" data-i="${d.i}" aria-label="Dodaj od razu ${r(g)} g">${IC.plus}</button>${drgIn()}`}});piecP([it])},
   kcDod(d,el){const p=$('#kin');if(!d.v&&wrong([[p,'kalorie',5000]]))return;const v=d.v||r(num(p.value));if(!(v>=30))return toast('Podaj kalorie');
     const f=samoK($('#q').value.trim()+' '+v+' kcal');if(!f)return;cand=[f];A.quick({i:0},el)}, // nieznane danie: nazwa zostaje, kalorie jednym stuknięciem
   kcInna(d,el){el.parentNode.innerHTML='<input id="kin" inputmode="numeric" autocomplete="off" aria-label="Kalorie" placeholder="kcal"><button data-a="kcDod">Dodaj</button>';pisz($('#kin'));gone()}, // dokładna liczba z menu, w miejscu trzech przybliżonych
@@ -1273,7 +1287,7 @@ const A={
     const L=byly.filter(x=>!ids.includes(x.id)),{mj,g,name}=byly[i],um=na&&na.name===name&&ids.length===1&&na.g?uczM([[name,mj,g,na.g]]):()=>{};if(na)L.splice(byly.slice(0,i).filter(x=>!ids.includes(x.id)).length,0,{id:uid(),...na,...mj&&na.name===name&&ids.length===1?{mj}:{}});d.items=L;put('days',d.id);close();render();
     toast((na?'Poprawiono: ':'Usunięto: ')+short(na?na.name:stara.name),()=>{day(cur,1).items=byly;put('days',cur);um();render()})},
   zdAdd(){const pot=zdPot;if(mowZ){if(bezU(mowJ())!==mowL)return flist();clearTimeout(mowZ);mowZ=0}if($('#sheet.mow')){lsSet('fit.mow',String((+lsGet('fit.mow')||0)+1));przDalej('q')}const L=zd.filter(x=>!x.brak),za=L.find(x=>!(x.g>0&&x.g<=LIM.g));if(za)return toast(`Popraw liczbę: ${short(za.name)} od 0 do ${LIM.g}\u00a0g`);const o=[],dni=new Set,um=uczM(L.filter(x=>x.gp&&!x.dop).map(x=>[x.name,miaraZ(x),x.gp,x.g])),ut=uczT(L.filter(x=>x.gp&&x.dop&&!x.dop.co).map(x=>[x.dop,x.g]),L,zd.raw||''),un=uczN(L,zd.raw||'');for(const x of L){const k=x.k||cur,dd=day(k,1),n=x.n>1&&x.n%1===0&&!x.ch?x.n:1,g=x.g/n,mj=miaraZ(x);for(let j=0;j<n;j++){const i={id:uid(),meal:x.meal??addMeal,name:x.name,...x.kc?{}:{g},...x.gr||x.cz<1?{gar:1}:{},...mj?{mj:[mj[0],mj[1]/n]}:{},kcal:x.kcal*g/100,p:x.p*g/100,f:x.f*g/100,c:x.c*g/100};o.push(i);dd.items.push(i)}dni.add(k)}
-    for(const k of dni)put('days',k);const[k1]=dni,ts0=S.settings.kuch,ts=zd.ts,not=zd.not;if(ts){S.settings.kuch=ts;put('settings','main')}zd=null;close();render();if(not)dalejN(not);else if(pot)A.tzMow({t:pot});toast((dni.size<2&&k1!==cur?dzienN(k1)[0].toUpperCase()+dzienN(k1).slice(1)+': dodano ':'Dodano: ')+pl(L.length,'produkt','produkty','produktów'),()=>{for(const k of dni){const dd=day(k,1);dd.items=dd.items.filter(i=>!o.includes(i));put('days',k)}um();ut();un();if(ts){S.settings.kuch=ts0||'';put('settings','main')}render()})},
+    for(const k of dni)put('days',k);const[k1]=dni,raw=zd.raw||'',ts0=S.settings.kuch,ts=zd.ts,not=zd.not;if(ts){S.settings.kuch=ts;put('settings','main')}zd=null;close();render();if(not)dalejN(not);else if(pot)A.tzMow({t:pot});toast((dni.size<2&&k1!==cur?dzienN(k1)[0].toUpperCase()+dzienN(k1).slice(1)+': dodano ':'Dodano: ')+pl(L.length,'produkt','produkty','produktów'),()=>{for(const k of dni){const dd=day(k,1);dd.items=dd.items.filter(i=>!o.includes(i));put('days',k)}um();ut();un();if(ts){S.settings.kuch=ts0||'';put('settings','main')}render()});if(!ts&&k1===today())piecP(o,raw)},
   async kuchW(){let t='';try{t=await navigator.clipboard.readText()}catch(e){return toast('Telefon nie dał wkleić')}if(!saNotatki(t))return toast('Nie ma czego wkleić. Powiedz coś do skrótu Szlif');const q=$('#q');if(!q||!zNot(t).jedz.length){if(dalejN(t,!q))return;if(!q)return toast(JUZN)}q.value=t;flist()},
   notTr(){dalejN($('#q').value,1)},
   fav(d,el){const f=pick&&pick.f;if(!f)return;gone();const on=!isFav(f.name),id=favId(f.name);
@@ -1291,7 +1305,7 @@ const A={
       if(f.src==='online'&&!Object.values(S.foods).some(x=>(f.code&&x.code===f.code)||same(x.name,f.name))){const id=uid();S.foods[id]={id,u:Date.now(),name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g:s.g,...(f.code?{code:f.code}:{})}}
       const dd=day(cur,1),n0=dd.items.length;addItems(Array.from({length:n},()=>({name:f.name,...s})));const added=dd.items.slice(n0);
       adl=[...added.map(i=>i.id),...adl];render();A.add({m:addMeal,keep:1});const q=$('#q');if(q)pisz(q); // arkusz „Dodaj” zostaje otwarty z polem szukania: następny produkt bez ponownego „+ Dodaj”
-      return toast('Dodano: '+f.name+', '+gf(s.g)+' g'+(n>1?' × '+n:''),()=>{dd.items=dd.items.filter(i=>!added.includes(i));put('days',dd.id);render();if($('#fl'))flist()})}
+      toast('Dodano: '+f.name+', '+gf(s.g)+' g'+(n>1?' × '+n:''),()=>{dd.items=dd.items.filter(i=>!added.includes(i));put('days',dd.id);render();if($('#fl'))flist()});return piecP(added,pick.q)}
     close();render()},
   nset(d){pick.n=Math.max(1,Math.min(50,(pick.n||1)+(+d.n)));$('#nn').textContent=pick.n;$('#gl').textContent=pick.n>1?'Gramy na sztukę':'Ilość w gramach';pv()},
   kkSave(){const i=pick&&pick.edit;if(!i||wrong([[$('#kk'),'kalorie',5000]]))return;const v=num($('#kk').value);if(!(v>0))return toast('Podaj kalorie');close();setK(i,v)},
@@ -1550,6 +1564,13 @@ const A={
   delW(d){const w=S.workouts[d.id];del('workouts',w.id);close();render();toast('Usunięto trening',()=>{S.workouts[w.id]=w;put('workouts',w.id);render()})},
   restAdd(){if(restEnd<Date.now()){restEnd=Date.now();restLen=0}restEnd+=30000;restLen+=30000;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);tick()},
   restSkip(){restEnd=0;lsSet('fit.rest',0);tick()},
+  piecOn(d){const m=+d.m;if(lsGet('fit.piecI')){$('#toast').classList.remove('on');location.href=skrM(m);return}
+    try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}
+    pc={co:d.co,name:d.n,m,end:Date.now()+m*6e4};pcS();close();tick();toast(`${d.co}: ${m} min w ${d.s}°C. Zadzwoni, gdy Szlif zostanie na ekranie`,IOS?()=>A.piecI():null,'A przy zablokowanym?');if(IOS)$('#toast').classList.add('pie')},
+  piecM(d){if(!pc)return;const v=+d.v;if(v<0&&pc.end-Date.now()<=6e4)return;if(pcD()){pc.end=Date.now();aSes('auto')}pc.end+=v*6e4;pc.m=Math.max(1,pc.m+v);pcS();piecUcz(pc.name,pc.m);put('settings','main');tick()}, // poprawiony czas zostaje dla tego produktu
+  piecS(){pc=null;lsSet('fit.piec','');aSes('auto');tick()},
+  piecI(){const on=lsGet('fit.piecI');sheet('Minutnik iPhone’a',`<p class="cap" style="padding:0 0 8px">Szlif w tle nie może zadzwonić. Minutnik iPhone’a może, także przy zablokowanym ekranie. Szlif włączy go przez skrót, który składasz raz:</p><ol class="kst"><li>W aplikacji Skróty stuknij + i nazwij skrót „Szlif minutnik”.</li><li>Wyszukaj „minutnik” i dodaj czynność Zegara, która go włącza.</li><li>W miejscu liczby minut wybierz dane wejściowe skrótu.</li></ol><a class="btn sec2 wide" href="${skrM(1)}">Wypróbuj na 1 minutę</a><button class="btn wide" style="margin-top:10px" data-a="piecIz" data-v="${on?'':1}">${on?'Wróć do minutnika w Szlifie':'Działa, używaj go'}</button>`)},
+  piecIz(d){lsSet('fit.piecI',d.v);close();if(d.v&&pc){const m=Math.max(1,Math.round((pc.end-Date.now())/6e4));A.piecS();location.href=skrM(m)}else toast(d.v?'Od teraz włącza się minutnik iPhone’a':'Od teraz odlicza Szlif')},
   // postęp i ustawienia
   wagaA(e){const w=day(today()).weight;sheet('Waga',(wagi().length>1?`<div class="card wykW" style="margin-bottom:14px">${wykW()}</div>`:'')+wBox(w,lastW()));if(e&&e.v)$('#wt').value=d1(+e.v)},
   saveW(d){const v=d&&d.ok?+d.ok:num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');const lw=oddBw(v);if(lw&&!(d&&d.ok))return askBw(v,lw);close();saveWt(v)},

@@ -3,6 +3,7 @@
 import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.45.0';
 import {wz} from './jezyk.js?v=1.45.0';
 import {S,day,wsorted} from './state.js?v=1.45.0';
+import {sily} from './niezrobione.js?v=1.45.0';
 export const EXLIB=['Barbell bench press','Incline dumbbell press','Overhead press (OHP)','Machine chest fly','Dips','Lateral raise','Triceps pushdown','Skull crusher','Deadlift','Pull-up','Barbell row','Dumbbell row','Lat pulldown','Face pull','Barbell curl','Dumbbell curl','Barbell squat','Bulgarian split squat','Leg press','Romanian deadlift','Hip thrust','Lying leg curl','Leg extension','Calf raise','Plank','Cable crunch','Hanging leg raise','Incline barbell press','Seated dumbbell press','Arnold press','Cable lateral raise','Cable chest fly','Rope triceps pushdown','Overhead triceps extension','Neutral-grip pull-up','Seated cable row','T-bar row','Machine row','Close-grip lat pulldown','Straight-arm pulldown','Cable rear delt fly','Hammer curl','Incline dumbbell curl','Preacher curl','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
@@ -160,7 +161,7 @@ export function sessions(name){ // zakończone treningi z tym ćwiczeniem, od na
   for(let{w,e,x}of all){if(x.d.some(typo)){x=work({...e,sets:x.d.filter(s=>!typo(s))});if(!x)continue}
     const g=range(exReps(e));
     out.push({date:w.date,mx:Math.max(...x.d.map(s=>num(s.w))),...(g.hi>0?{lo:g.lo,hi:g.hi}:{}),imp:!!w.imp,w:x.w,r:x.r,rec:o===null?0:Math.max(0,...x.d.filter(s=>num(s.r)<=15).map(s=>e1(num(s.w)+o,num(s.r)))),
-      ...(e.tr!=null?{tw:e.tw,tr:e.tr,why:e.why,miss:!hitT(x,e,o)}:{})})}
+      ...(e.tr!=null?{tw:e.tw,tr:e.tr,why:e.why,miss:!hitT(x,e,o)||sily(w,name)}:{}),...(sily(w,name)?{zs:1}:{})})}
   return out;
 }
 // Serie, które da się dopisać po treningu: nieodhaczone, z kompletem liczb. Zwraca {e, s}; nowy ciężar „ile dasz radę” nie ma powtórzeń, więc odpada.
@@ -203,11 +204,12 @@ function zHist(name,lo,hi){ // cel z odhaczonych serii
     return{...(B&&!B.miss&&B.w>t.w&&B.w<=L.w&&(Date.now()-pd(L.date))/864e5<=120?{w:B.w,r:lo}:t),why:'przerwa',...base}}
   if(L.why==='lzej'){const P=ss.find(s=>s.why!=='lzej')||L,again=ss.slice(1,8).filter(s=>s.why==='lzej').length>0; // po lżejszym tygodniu: powrót do ciężaru sprzed niego
     return{w:again&&P.w>step&&!bigStep(name,P.w,step)?P.w-step:P.w,r:Math.min(Math.max(P.r,lo-2,1),hi),why:'powrot',...base}}
-  const miss=(a,b)=>!a||a.why==='lzej'?false:a.tr!=null?a.miss:!a.imp&&!!b&&!b.imp&&b.tr==null&&(t=>a.w<t.w||(a.w===t.w&&a.r<t.r))(adv({w:b.w,r:Math.min(b.r,hi)},lo,hi,step,rec,main,o,nw,name));
+  const miss=(a,b)=>!a||a.why==='lzej'?false:a.zs?true:a.tr!=null?a.miss:!a.imp&&!!b&&!b.imp&&b.tr==null&&(t=>a.w<t.w||(a.w===t.w&&a.r<t.r))(adv({w:b.w,r:Math.min(b.r,hi)},lo,hi,step,rec,main,o,nw,name));
   if(miss(ss[0],ss[1])&&miss(ss[1],ss[2]))return main?{...lighter(L),why:'lzej',...base}:{w:L.w,r:Math.min(L.r,hi),why:'jakost',...base}; // pomocnicze (małe mięśnie): bez lżejszego tygodnia, cel to ostatni wynik
   // w ciąży i przy „Trzymaj ciężar” bez automatycznego dokładania ciężaru (dział treningowy i żywieniowy, 20 i 21 gru)
   const keep=t=>(hold||preg())&&t.w>L.w?{w:L.w,r:Math.min(Math.max(L.r,lo),hi),why:hold?'trzymaj':'ciaza'}:t;
   if(L.miss)return{...keep(L.why==='nowy'?{w:L.tw,r:1,why:'nowy'}:{w:L.tw,r:L.tr,why:'znowu'}),...base}; // cel nie wyszedł: ten sam cel jeszcze raz
+  if(L.zs)return{...keep({w:L.w,r:Math.min(L.r,hi)}),why:'znowu',...base}; // zabrakło sił, a celu jeszcze nie było
   return{...keep(adv({w:L.w,r:Math.min(L.r,hi)},lo,hi,step,rec,reb,o,nw,name)),...base};
 }
 export function plan12(name,lo,hi){ // rozpiska na 12 tygodni; po nowym ciężarze „ile dasz radę” wynik jest nieznany, więc dalej tylko ten ciężar ('dalej', r 0)

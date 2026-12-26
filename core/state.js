@@ -20,7 +20,7 @@ export function fixS(){
   for(const k of KINDS){if(!isO(S[k]))S[k]={};for(const id of Object.keys(S[k]))if(!isO(S[k][id])||k==='days'&&!isD(id))delete S[k][id];if(NAMED.has(k))named(Object.values(S[k]))}
   for(const d of Object.values(S.days))d.items=named(list(d.items));
   for(const x of[...Object.values(S.routines),...Object.values(S.workouts)])x.ex=named(list(x.ex));
-  for(const[id,w]of Object.entries(S.workouts)){for(const e of w.ex)e.sets=list(e.sets);if(!isD(w.date)){if(w.start>0)w.date=dk(new Date(w.start));else delete S.workouts[id]}}}
+  for(const[id,w]of Object.entries(S.workouts)){if(w.nie)w.nie=named(list(w.nie));for(const e of[...w.ex,...w.nie||[]])e.sets=list(e.sets);if(!isD(w.date)){if(w.start>0)w.date=dk(new Date(w.start));else delete S.workouts[id]}}}
 export function adopt(o){if(!o||typeof o!=='object')return false;o=wJezyku(o);S={...S,...o};S.settings={...DEF,...(o.settings||{})};
   if(o.settings&&typeof o.settings==='object'&&!('promo' in o.settings))S.settings.promo=1; // zapis sprzed 1.16.0: promocje były domyślnie włączone i tak zostają
   fixS();return true}

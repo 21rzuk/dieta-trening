@@ -33,13 +33,14 @@ const obok=(tekst,nazwa,zdanie)=>{const t=nz(tekst),n=nz(nazwa),z=slowa(zdanie).
   const G=(n.replace(/\([^)]*\)/g,' ').match(/[a-z]+/g)||[]).filter(w=>w.length>2&&!opis(w)&&!Z.test(w)&&!MIARA.test(w)).map(stem),x=slowa(tekst).map(nz);
   return z.some(w=>!x.includes(w)&&!Z.test(w)&&!opis(w)&&G[0]===stem(w))};
 /* czy w tekście nie ma ani jednej nazwy rzeczy. zdanie: całość, z której tekst pochodzi. nazwa: co z tego wyszło; gdy tekst mówi ją od słowa do słowa („Krwawa Mary”), to jednak nazwa */
-export function niePokarm(tekst,nazwa,zdanie){if(/pącz/i.test(String(tekst).normalize('NFC'))||nazwa&&zdanie&&obok(tekst,nazwa,zdanie))return false;const S0=slowa(tekst).filter(w=>!MIARA.test(nz(w))),W=S0.filter(w=>!gadka(w)).map(nz);
+export function niePokarm(tekst,nazwa,zdanie){if(nazwa&&/^\s*drugie\s*$/i.test(tekst))return true; // „zupa i drugie”: jakieś drugie danie, a nie druga zupa
+  if(/pącz/i.test(String(tekst).normalize('NFC'))||nazwa&&zdanie&&obok(tekst,nazwa,zdanie))return false;const S0=slowa(tekst).filter(w=>!MIARA.test(nz(w))),W=S0.filter(w=>!gadka(w)).map(nz);
   if(nazwa){const G=(nz(nazwa).match(/[a-z]+/g)||[]).filter(n=>!opis(n)).map(stem);if(S0.map(nz).some(w=>!Z.test(w)&&!opis(w)&&G.includes(stem(w))))return false} // „masłem orzechowym”, „brokuł”: końcówka jak w „zjadł”, a to jednak rzecz
   if(!W.length)return!nazwa||S0.length>0&&S0.every(w=>gadka(nz(w))); // „z masłem” kończy się jak „zjadłem”, a „dalej” to nie dal
   if(!W.every(w=>Z.test(w)||opis(w,!nazwa)))return false;if(!nazwa)return true;const N=(nz(nazwa).replace(/\([^)]*\)/g,' ').match(/[a-z]+/g)||[]).filter(n=>n.length>2),S=W.map(stem);
   return!(N.length>1&&N.every(n=>S.includes(stem(n))))}
 /* same zwykłe słowa, bez przymiotników: nie ma o co pytać */
-export const zwykle1=t=>{if(/pącz/i.test(String(t).normalize('NFC')))return false;if(/^\s*(jedn[aąo]|jeden|drug[aąi]|drugie)\s*$/iu.test(t))return true;const W=slowa(t).map(nz).filter(w=>!MIARA.test(w));return W.length>0&&W.every(w=>Z.test(w)||gadka(w))};
+export const zwykle1=t=>{if(/pącz/i.test(String(t).normalize('NFC')))return false;if(/^\s*(jedn[aąo]|jeden|drug[aąi])\s*$/iu.test(t))return true;const W=slowa(t).map(nz).filter(w=>!MIARA.test(w));return W.length>0&&W.every(w=>Z.test(w)||gadka(w))};
 /* duża baza ma dziesiątki tysięcy nazw, także obcych i z literówkami. Jedno słowo znaczy w niej coś dopiero, gdy zaczyna się od niego kilka nazw albo to marka: „sprite”, „burrito”, „oshee”. */
 const MARKI=/^(szczypior[a-z]*|knopers[a-z]*|was(a|y|e)|winegret[a-z]*|fuet[a-z]*|milk(a|i|e)|kinder[a-z]*|bount[a-z]*|raffaello|toffifee|merci|nutell[a-z]*|pringles[a-z]*|cheetos[a-z]*|dorit[a-z]*|lays[a-z]*|haribo|oreo|lion[a-z]*|kitkat[a-z]*|twix[a-z]*|snickers[a-z]*|mars[a-z]?|princ(essa|esse|essy)|prince polo|pawelk[a-z]*|delicj[a-z]*|ptasie|monte|danio|activi[a-z]*|jogobell[a-z]*|kubus[a-z]*|tymbark[a-z]*|tiger[a-z]*|red bull|philadelphi[a-z]*|almette|piatnic[a-z]*|skyr[a-z]*)$/; // znane z nazwy, choć w bazie bywają raz albo inaczej zapisane
 export function rzadka(slowo,DB){const W=slowa(slowo).map(nz).filter(w=>!MIARA.test(w)&&!gadka(w));if(W.length!==1||/\d/.test(slowo)||MARKI.test(W[0]))return false; // z cyfrą w środku to już nazwa: „3bit”, „7up”

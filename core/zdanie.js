@@ -208,6 +208,8 @@ function dania(T,J){
     else if(/^jaj/.test(r)&&T[i+1]?.r==='na'&&T[i+2]?.r==='miekko')T[i].b=T[i+2].b,T.splice(i+1,2); // „jajka na miękko, 3 sztuki”: ilość ma się czego trzymać
     else if(/^smazon/.test(r)&&!/y$/.test(r)&&/^jaj(k|ek|a)/.test(n)){const j=T[i+1];T.splice(i,2,{...j,a:T[i].a},{...T[i],r:'sadzone',s:stem('sadzone')})}
     else if(/^jaj(k|ek|a)/.test(r)&&/^smazon/.test(n)&&!/y$/.test(n)){if(r==='jajkiem')mk(i,'jajko');mk(i+1,'sadzone')} // „ryż z jajkiem (smażony)” to smażony ryż
+    else if(r==='kremem'&&z(i-1)&&!z(i+1)&&T[i+1]?.t!=='w'&&/^(tort|biszkopt|babecz|rolad|muf)/.test(R(i-2))){T.splice(i-1,2);i-=2} // „tort z kremem” ma go już w środku
+    else if(r==='kremem'&&z(i-1)&&!z(i+1)&&T[i+1]?.t!=='w'&&/^(bulk|bulecz|nalesnik|rogal|gofr|pancak|placusz|racuch|chleb|tost|kanapk|croiss|krois)/.test(R(i-2)))T.splice(i+1,0,{...T[i],r:'orzechowym',s:stem('orzechowym'),np:1}); // „naleśniki z kremem”: krem do smarowania z prośbą o sprawdzenie, a nie zupa z dyni
     else if(PIWA.test(r)&&!/^wod/.test(R(i-1))){const bez=/^(free|zero|bezalk)/.test(n);if(/^piw/.test(R(i-1)))T.splice(i--,1);else mk(i,'piwo');if(bez)mk(i+1,'bezalkoholowe')} // „pizza i dwa żubry”, „piwo lech”
     else if(/^(energetyk|izotonik)/.test(r)){const y=T[i];T.splice(i,1,{...y,r:'napoj',s:stem('napoj')},{...y,r:r[0]==='e'?'energetyczny':'izotoniczny',s:stem(r[0]==='e'?'energetyczny':'izotoniczny')})}
     else if(/^(sok|nektar|mus)(u|iem|em|i)?$/.test(r)&&z(i+1)){let k=i+2;while(/^(swiez|wycis|czarn|czerwon|domow|kiszon)/.test(R(k)))k++;const o=SOKI.find(x=>x[0].test(R(k)));

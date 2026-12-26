@@ -17,7 +17,7 @@ const dane=(o={})=>{ST.setS(ST.blank());const s=ST.S;Object.assign(s.settings,{k
   if(!o.pusto){for(let i=1;i<=28;i++){const d=shift(t,-i);s.days[d]={id:d,items:DZ[i%2].map(x=>({...x})),...(i%3?{}:{weight:75})}}s.days[t]={id:t,items:[je(0,'Banan',120)]};
     ['Pierś z kurczaka surowa','Ryż biały suchy','Brokuł'].forEach((n,i)=>s.bought['k:'+nz(n)]={...B.get(n),d:shift(t,-1),x:shift(t,9),o:i});
     for(let i=6;i>0;i--){const d=new Date();d.setHours(10,0,0,0);d.setDate(d.getDate()-i*3);s.workouts['w'+i]={id:'w'+i,name:'Góra',date:shift(t,-i*3),start:+d,end:+d+36e5,ex:[{name:'Wyciskanie sztangi na ławce',sets:[1,2,3].map(()=>({w:'60',r:'5',done:true}))}]}}}
-  if(!o.pusto)s.routines.g={id:'g',name:'Góra',u:1,ex:[{name:'Wyciskanie sztangi na ławce',sets:3,reps:'5-8'}]};
+  if(!o.pusto)s.routines.g={id:'g',name:'Góra',u:1,ex:[{name:'Wyciskanie sztangi na ławce',sets:3,reps:'5-8'},{name:'Wznosy bokiem',sets:3,reps:'12-15'}]};
   if(o.trening)s.workouts.a={id:'a',name:'Góra',date:t,start:Date.now()-6e5,ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'60',r:'5',done:true},{w:'60',r:'5'}]}]};
   s.savedAt=Date.now();return JSON.stringify(s)};
 /* ---------- ekran ---------- */

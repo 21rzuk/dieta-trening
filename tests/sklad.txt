@@ -373,3 +373,11 @@ papryka faszerowana mięsem mielonym i ryżem|papryka faszerowana=300
 papryka faszerowana i ryż|papryka faszerowana=300;ryz bialy ugotowany=200
 gołąbki z mięsem i ziemniakami|golabki z ryzem i miesem (bez sosu)=250;ziemniaki=250
 kapusta z grochem i grzybami|kapusta z grochem=150
+curry, składniki: kurczak, mleko kokosowe, papryka, ryż|curry (przyprawa)=2;piers z kurczaka pieczona=150;mleko kokosowe swieze=254;papryka czerwona=150;ryz bialy ugotowany=200
+omlet, składniki: szpinak, feta|omlet=120;szpinak=100;feta=30
+owsianka robiona z płatków i mleka, banan|owsianka na mleku=300;banan=120
+owsianka, składniki: płatki owsiane, jogurt, maliny|platki owsiane=60;jogurt naturalny=150;maliny=100
+makaron, składniki: ser, szpinak, kurczak|makaron ugotowany=250;ser zolty gouda=30;szpinak=100;piers z kurczaka pieczona=150
+kurczak, składniki: papryka, cebula|piers z kurczaka pieczona=150;papryka czerwona=150;cebula=60
+pierogi z kurczakiem i szpinakiem|pierogi ruskie=300
+pierogi z mięsem i kurczak|pierogi z miesem=300;piers z kurczaka pieczona=150

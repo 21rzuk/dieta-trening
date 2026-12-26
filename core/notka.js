@@ -12,6 +12,7 @@ const LK='\\d(?:[\\d ]{0,4}\\d)?(?![\\d,])',KCAL=' *(?:k?cal(?!\\p{L})|(?:kilo)?
   WYP='(?: (?:wyszł[ao]|wychodzi|był[ao]|jest|mam|to|mi|się|z|za|na|cały|dzień|dnia|dziś|dzisiaj|dzienn\\p{L}+|kalorii|kalorie|kalorycznie|kcal|zjedzon\\p{L}+|spożyt\\p{L}+|zjadł[ea]m|około|jeszcze|do|tylko|aż)){0,4}',
   dzien=(s,i,c)=>+(/\d[\d ]*/.exec(c)||[''])[0].replace(/ /g,'')>=1000&&(s.slice(0,i).match(r(POS))||[]).length>1, // dwa posiłki przed liczbą i co najmniej tysiąc: to cały dzień
   wNaglowkach=s=>(s.match(r('(?:^|\\n)[^\\S\\n]*'+NAG+KC+'[^\\S\\n]*\\n(?=\\s*\\p{L})(?!\\s*(?:na |do )?'+POS+')'))||[]).filter(x=>!/deser|przek|lunch/i.test(x)).length>1, // „obiad 700 kcal⏎kawa” to dwie rzeczy; dopiero dwa takie wiersze to nagłówki posiłków
+  ZLOZ=[['jogurt','jogurt|skyr'],['makaron','makaron|spaghetti|penne'],['kasza','kasz'],['ryż','ryż'],['omlet|jajecznica','jaj|biał'],['owsianka','płatk|otręb|owsian'],['kanapk','chle|buł|bagiet|pieczyw|grahamk|kajzer|tost|kromk','chleb'],['wrap|tortilla','tortill|plac','tortilla'],['(?:ham|cheese)?burger','buł|bun','bułka'],['tost','chle|tost|buł','chleb tostowy']],
   zjadl=(s,i)=>/\p{L}{3}/u.test(s.slice(0,i)); // przed sumą stoi coś do zjedzenia, bo samo „razem 700 kcal” to szybki wpis
 // kto je, gdy nie ja; „mąż zrobił naleśniki” to dalej moje naleśniki
 const KTO='(?:mąż|mężowi|małżonek|żona|żonie|narzeczon\\p{L}+|chłopak|dziewczyna|syn|synek|synowi|córka|córeczka|córce|dziecko|dziecku|dzieci|dzieciaki|dzieciom|teściowa|teściow[iy]|teść|brat|siostra|współlokator\\p{L}*|(?:cała )?rodzin(?:a|ka|ie|ce)|reszta (?:rodziny|domu|towarzystwa)|domownicy|domownikom|goście|gościom|wnuk\\p{L}*|wnuczka)',
@@ -49,7 +50,7 @@ const KROKI=[
   [r(NAG+KC+'[^\\S\\n]*(?::|[–-] |\\n)(?=\\s*\\p{L})(?!\\s*(?:na |do )?'+POS+')'),(c,a,...x)=>/\n$/.test(c)&&!wNaglowkach(x.at(-1))?c:a.replace(/[ :–-]*$/,'')+': '], // „śniadanie 350 kcal: owsianka”
   // suma dnia, limit, spalone i makro na końcu to liczby o jedzeniu, a nie jedzenie
   [r('(^|\\n) *(?:(?:dzień \\d+|dieta|jadłospis)[ ,:(–-]*(?:na )?'+OK+LK+KCAL+'\\)?[ :,.–-]*|(?:dziś|dzisiaj) *[:–-]? *'+OK+LK+KCAL+' *:)(?=\\n*[^\\n]*\\p{L}{3})'),'$1'],
-  [r('(^|[\\n.;,(]) *(?:'+SUMA+')'+WYP+' *[:=–-]? *'+OK+LK+'(?:'+KCAL+'|(?= *(?:$|[\\n.;,)])))[.!)]*'),(c,a,i,s)=>zjadl(s,i)&&(/k?cal/i.test(c)||+c.replace(/\D/g,'')>=500)?a.replace('(',''):c],
+  [r('(^|[\\n.;,(]) *(?:'+SUMA+')'+WYP+' *[:=–-]? *'+OK+LK+'(?:'+KCAL+'|(?= *(?:$|[\\n.;,)])))(?:[ ,;/]*(?:i |oraz )?'+MAK+')*[.!)]*'),(c,a,i,s)=>zjadl(s,i)&&(/k?cal/i.test(c)||+c.replace(/\D/g,'')>=500)?a.replace('(',''):c],
   [r('( )(?:'+SUMA+')'+WYP+' *[:=–-]? *'+OK+LK+KCAL+'(?= *(?:[.!)]*$|\\n))'),(c,a,i,s)=>dzien(s,i,c)?a:c], // bez przecinka: „na obiad schabowy razem 1450 kcal”, ale nie „obiad pizza i cola razem 900 kcal”
   [r('( )(?:(?:na|w|po) (?:rower|spacer|siłown|trening|basen|bieżn|bieg)\\p{L}* )?(?:'+LIMIT.replace('|cel|','|')+')'+WYP+' *[:=–-]? *'+OK+LK+KCAL),(c,a,i,s)=>zjadl(s,i)?a:c],
   [r('([\\n.;,(]) *'+OK+LK+KCAL+' (?:'+SUMA+')(?!\\p{L})[.!)]*'),(c,a,i,s)=>zjadl(s,i)?a.replace('(',''):c],
@@ -63,6 +64,8 @@ const KROKI=[
   [r(B+'(?:ciemn)(\\p{L}+) (chleb|pieczyw|buł)'),(c,a,k,ch)=>a+'razow'+({ego:'ego',ym:'ym',ymi:'ymi',ych:'ych',y:'y',e:'e',a:'a',ą:'ą',ej:'ej'}[k.toLowerCase()]||'y')+' '+ch],
   [r('(sok(?:u|i|iem)?) owocow(?:y|ego|ym)(?!\\p{L})'),'$1'],
   [r('((?:chleb|kromk|kromecz|grzank|pieczyw)\\p{L}* (?!z )\\p{L}+(?: \\p{L}+)?) z (?:ziarnami|ziarnem|ziarenkami)'),'$1'],[r('(chleb\\p{L}*(?: (?!z )\\p{L}+)?) z płatkami owsianymi'),'$1'],
+  // „kanapka: szynka, ser” to też chleb, a „omlet: szpinak, feta” to też jajka
+  [r('((?:^|[\\n.;,:] *)(?:(?:na |do )?(?:śniadanie|obiad|kolacj[aę]|lunch|przekąsk[aę]|deser|podwieczorek) +)?)(jogurt\\p{L}*|makaron|kasza|ryż|omlet|jajecznica|owsianka|kanapk[ai]|wrapy?|tortilla|(?:ham|cheese)?burger|tosty?)(?: *:|,? *(?:skład|składniki|przepis) *:) *([^\\n.;:]*\\p{L})(?!\\p{L}|[^\\n.;]*:)'),(c,a,d,l)=>{const z=ZLOZ.find(z=>r('^(?:'+z[0]+')').test(d));return!z||r('(?:^|[^\\p{L}])(?:'+z[1]+')').test(l)?c:a+(z[2]||d)+', '+l}],
   [r('((?:pierog|krokiet|naleśnik|uszk)\\p{L}*(?: \\p{L}+)?) (?:nadziewan|faszerowan)\\p{L}+ '),'$1 z '],[r('((?:pierog|krokiet|naleśnik|uszk|pyz)\\p{L}*(?: \\p{L}+)?) z (?:farszem|nadzieniem) (?:mięsnym|z mięs[ae])(?!\\p{L})'),'$1 z mięsem'],[r('((?:pierog|krokiet|naleśnik|uszk|pyz)\\p{L}*(?: \\p{L}+)?) z (?:farszem|nadzieniem) (?=ze? )'),'$1 '],[r('(pierog\\p{L}*) z (?:(?:białym )?(?:serem|twarogiem) i ziemniakami|ziemniakami i (?:białym )?(?:serem|twarogiem))(?!\\p{L})'),'$1 ruskie'], // „pierogi nadziewane mięsem”, „krokiety z farszem z kapusty”
   [r('(?:zapiekan|pieczon)(\\p{L}+) w (?:piekarniku|piecu)'),'pieczon$1'],[r(' na wolnym ogniu(?!\\p{L})'),''],[r('[(]? *(?:nigdy )?nie słodzę(?: nigdy)? *[)]?'),' '],
   [r(',? *(?:i |z |ze |oraz )?przypraw(?:y|a|ą|ami|ę)(?!\\p{L})(?! do)'),''],

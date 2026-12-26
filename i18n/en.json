@@ -2012,8 +2012,6 @@
   "Minutnik iPhone’a": "iPhone timer",
   "Szlif w tle nie może zadzwonić. Minutnik iPhone’a może, także przy zablokowanym ekranie. Szlif włączy go przez skrót, który składasz raz:": "Szlif can’t ring in the background. The iPhone timer can, even with the screen locked. Szlif starts it through a shortcut you build once:",
   "W aplikacji Skróty stuknij + i nazwij skrót „Szlif minutnik”.": "In the Shortcuts app tap + and name the shortcut “Szlif minutnik”.",
-  "Wyszukaj „minutnik” i dodaj czynność Zegara, która go włącza.": "Search for “timer” and add the Clock action that starts it.",
-  "W miejscu liczby minut wybierz dane wejściowe skrótu.": "For the number of minutes choose Shortcut Input.",
   "Wypróbuj na 1 minutę": "Try it for 1 minute",
   "Wróć do minutnika w Szlifie": "Back to the timer in Szlif",
   "Działa, używaj go": "It works, use it",
@@ -2027,7 +2025,9 @@
   "Zapiekanka": "Baguette",
   "Mam": "Got it",
   "+1 min": "+1 min",
-  "Stop": "Stop"
+  "Stop": "Stop",
+  "Wyszukaj „minutnik” (po angielsku „Start Timer”) i dodaj czynność Zegara, która go włącza.": "Search for “timer” and add the Clock action that starts it.",
+  "W miejscu liczby minut wybierz dane wejściowe skrótu (po angielsku „Shortcut Input”).": "For the number of minutes choose Shortcut Input."
  },
  "bez": [
   "Good Lood",

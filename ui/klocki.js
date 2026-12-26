@@ -4,6 +4,7 @@
    albo przenosi go na inny plan w pasku na górze. Tu jest rysowanie i przeciąganie, zapis jest w ui/app.js (akcje kl…).
    Format planów jest ten sam co wcześniej: reps to dalej tekst („5-8”, „max”, „45 s”), więc stare plany działają bez przepisywania. */
 import {BWX,LOADED,alts,cel,kg,range} from '../core/trening.js?v=1.47.0';
+import {naReke} from '../core/rece.js?v=1.47.0';
 import {nz} from '../core/util.js?v=1.47.0';
 import {pas} from './pas.js?v=1.47.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -18,7 +19,7 @@ const pole=(f,lab,v,u,cl='')=>`<label class="klf ${cl}"><span>${lab}</span>${pas
 export function klocek(e,i,{nazwa,pod,cel:c,brak},on,maja){ // maja: nazwy, które już są w planie, więc nie ma ich w zamiennikach
   const z=zakres(e),t=on?cel(e):null,A=on?alts(e.name).filter(n=>!maja.has(nz(n))).slice(0,3):[];
   return`<div class="klk${on?' on':''}" data-i="${i}"><div class="klr"><button class="klu" data-i="${i}" aria-label="Przesuń: ${esc(nazwa)}. Strzałki w górę i w dół zmieniają kolejność">${UCH}</button><button class="plr" data-a="klOpen" data-i="${i}" aria-expanded="${!!on}"><span>${esc(nazwa)}<small>${pod}</small></span><b${brak?' class="n"':''}>${c}</b></button></div>`+
-    (on?`<div class="klp"><div class="klg">${pole('s','Serie',+e.sets||1,'')}${zCiezarem(e.name)?pole('w','Ciężar',t?kg(t.w):'–','kg'):''}${pole('lo','Powtórzenia od',z.lo,'')}${pole('hi','Powtórzenia do',z.hi,'')}</div><p class="klt">Zamień na</p><div class="klz">${A.map(n=>`<button data-a="klZam" data-n="${esc(n)}">${esc(n)}</button>`).join('')}<button data-a="klInne">Inne z listy</button></div><div class="klb"><button class="plw" data-a="klDel">Usuń z planu</button><button class="plw" data-a="klOpen" data-i="${i}">Gotowe</button></div></div>`:'')+`</div>`}
+    (on?`<div class="klp"><div class="klg">${pole('s','Serie',+e.sets||1,'')}${zCiezarem(e.name)?pole('w',naReke(e.name)?'Ciężar na rękę':'Ciężar',t?kg(t.w):'–','kg'):''}${pole('lo','Powtórzenia od',z.lo,'')}${pole('hi','Powtórzenia do',z.hi,'')}</div><p class="klt">Zamień na</p><div class="klz">${A.map(n=>`<button data-a="klZam" data-n="${esc(n)}">${esc(n)}</button>`).join('')}<button data-a="klInne">Inne z listy</button></div><div class="klb"><button class="plw" data-a="klDel">Usuń z planu</button><button class="plw" data-a="klOpen" data-i="${i}">Gotowe</button></div></div>`:'')+`</div>`}
 
 /* ---------- przeciąganie za uchwyt ---------- */
 let g=null,cb=null;

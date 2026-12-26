@@ -418,7 +418,7 @@ async function upCheck(force){
   up.busy=0;upDraw();upAuto()}
 function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&&!par&&!$('#sdz')&&!$('#shade').classList.contains('on'))upGo()} // par: niedokończone sprawdzanie paragonu jest tylko w pamięci strony
 function upGo(){lsSet('fit.upd',up.v);flushNow();location.reload()}
-function upBar(){const on=!!up.v&&!active(),nw=nwI>=0&&!on&&!active();$('#upd').hidden=!on;$('#nwp').hidden=!nw;if(nw){const n=nwKol().length;$('#nwt').textContent=`What's new: ${nwI+1}\u00a0of\u00a0${n}`;$('#nwp [data-a=nwGo]').textContent=nwI+1<n?'Next':'Done'}document.body.classList.toggle('upd',on||nw)}
+function upBar(){const on=!!up.v&&!active(),nw=nwI>=0&&!on&&!active();$('#upd').hidden=!on;$('#nwp').hidden=!nw;if(nw){const n=nwL.length;$('#nwt').textContent=`What's new: ${nwI+1}\u00a0of\u00a0${n}`;$('#nwp [data-a=nwGo]').textContent=nwI+1<n?'Next':'Done'}document.body.classList.toggle('upd',on||nw)}
 function upDraw(){upBar();const c=$('#verc');if(c)c.innerHTML=verCard()}
 const verCard=()=>`<b>Version ${VER}</b>`+(NATIVE?'':`<p class="cap" style="padding:4px 0 0" role="status">${up.v?`New version ${up.v} is ready.${active()?' Your workout will stay as it is.':''}`:up.dl?`There is a new version ${up.dl}, downloading it.`:up.busy?'Checking for a newer version.':up.err?'Couldn\'t check, probably no internet.':up.at?`This is the latest version, checked at ${hm(up.at)}.`:''}</p><div class="btns">${up.v?'<button class="btn" data-a="upNow">Refresh now</button>':`<button class="btn sec2" data-a="upCheckNow"${up.busy?' disabled':''}>Check now</button>`}</div>`);
 function upStart(){if(NATIVE)return;const t=lsGet('fit.upd');if(t){lsSet('fit.upd','');if(vNew(t,VER))up.no=t}
@@ -431,7 +431,7 @@ function upStart(){if(NATIVE)return;const t=lsGet('fit.upd');if(t){lsSet('fit.up
    Lista jest w core/nowosci.js i czeka w Ustawieniach. Po aktualizacji prowadzi do niej przycisk w komunikacie, a potem kropka przy zębatce, dopóki ktoś listy nie otworzy
    (fit.nowe: do której wersji nowości są obejrzane). „Pokaż” prowadzi prosto do rzeczy i podświetla ją, a pasek nad nawigacją idzie do następnej, więc całość można obejrzeć po kolei.
    Kto pierwszy raz uruchamia Szlif, nie widzi kropki: dla niego nowe jest wszystko. */
-let nwOd=lsGet('fit.nowe')||(prevV?'0':VER),nwS=[],nwI=-1; // nwS: rzeczy nowe w tej sesji, stoją na górze listy; nwI: która jest teraz pokazywana
+let nwOd=lsGet('fit.nowe')||(prevV?'0':VER),nwS=[],nwI=-1,nwL=[]; // nwS: rzeczy nowe w tej sesji, stoją na górze listy; nwI: która jest teraz pokazywana; nwL: kolejność z chwili stuknięcia „Pokaż”, bo włączenie próby przestawia listę i „Dalej” pomijałoby następną rzecz. Samo „Dalej” próby nie włącza, tylko jej własne „Pokaż”
 if(!lsGet('fit.nowe')&&!prevV)lsSet('fit.nowe',VER);
 const nwMa=x=>x.k!=='uwagi'||!!uwAdr(),nwOk=()=>{nwOd=VER;lsSet('fit.nowe',VER)},nwIl=()=>nowsze(nwOd).filter(nwMa).length;
 const zeb=()=>{const n=nwIl();return`<button class="ib${n?' kro':''}" data-a="settings" aria-label="${n?'Settings, there is something new':'Settings'}">${IC.gear}</button>`};
@@ -1163,7 +1163,7 @@ const A={
   nowe(d){for(const x of nowsze(nwOd))if(nwMa(x)&&!nwS.includes(x))nwS.push(x);nwOk();render();
     sheet('What\'s new',nwSek('New',nwS.length<10?nwS:[])+GRUPY.map(([g,t])=>nwSek(t,nwGr(g),g)).join(''),'',d&&d.u?'':null,'nws')},
   nwSt(d,el){const L=nwGr(d.g);nwR.add(d.g);el.outerHTML=L.slice(3).map(nwRow).join('');gone()},
-  nwGo(d){const K=nwKol();nwI=d.k?K.findIndex(x=>x.k===d.k):nwI+1;const x=K[nwI];close();$('#toast').classList.remove('on');if(!x)return A.nwEnd();const s=NWG[x.k](x),el=$(s);upBar();if(!el)return toast(x.b||x.w);tu(el);if(x.k==='mail')pokazPrzes(el)},
+  nwGo(d){if(d.k)nwL=nwKol().filter(x=>x.k===d.k||!nwPr(x));nwI=d.k?nwL.findIndex(x=>x.k===d.k):nwI+1;const x=nwL[nwI];close();$('#toast').classList.remove('on');if(!x)return A.nwEnd();const s=NWG[x.k](x),el=$(s);upBar();if(!el)return toast(x.b||x.w);tu(el);if(x.k==='mail')pokazPrzes(el)},
   nwEnd(){nwI=-1;upBar()},
   settings(d){const sec=d&&d.s;if(sec&&SET[sec])return SET[sec]();const g=S.settings;
     sheet('Settings',`<div class="card">${[['dieta','Diet',dietTxt(g)],

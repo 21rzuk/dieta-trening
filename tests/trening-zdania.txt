@@ -533,3 +533,27 @@ bez basenu ława 3x8 80 |  |  | Wyciskanie sztangi na ławce: 80x8*3
 bez skosu boki 10 3x12 | A |  | bez Wyciskanie hantli na skosie; Wznosy bokiem: 10x12*3
 hip thrust 1 x rozgrzewka 20kg 3 x 12 50kg |  |  | Hip thrust: 50x12*3
 przysiady 4 serie po 8 za każdym razem 90 kilo |  |  | Przysiad ze sztangą: 90x8*4
+# Zapisane przez program od mowy, a nie wpisane (syntezator czyta, otwarty program słucha, 23 grudnia): „osiemnaście kilo trzy razy dziesięć” przychodzi jako „18,3 x 10”, „pięć pięć pięć” jako „555”. Trzy ostatnie mają zostać takie, jak są.
+Wyciskanie Arnolda 18,3 x 10, face pull 20,3 x 15 |  |  | Wyciskanie Arnolda: 18x10*3; Face pull: 20x15*3
+Wiosłowanie hantlem 34,3 kg serię po 10 na rękę. Potem wyciąb dolny siedząc 60,3 kg serię po 12. |  |  | Wiosłowanie hantlem: 34x10*3; Wiosłowanie na wyciągu dolnym: 60x12*3
+Nabica sztanga 35,3 kg po 10 i młotki hantlami po 14,3 kg po 12. |  |  | Uginanie ramion ze sztangą: 35x10*3; Uginanie młotkowe: 14x12*3
+Trening pleców. Tebar 50,4 x10, drążyk wąsko 60,3 x12. Uginanie na modlitewniku 27,53 x10. |  |  | Wiosłowanie T-sztangą: 50x10*4; Ściąganie drążka wąsko: 60x12*3; Uginanie na modlitewniku: 27.5x10*3
+Zrobiły koblet 24,3x12, wykroki z hantlami 3x10 po 14 kg. |  |  | Przysiad goblet: 24x12*3; Wykroki z hantlami: 14x10*3
+Noławka poszła 90 na 555 i ostatnia tylko 4. |  |  | Wyciskanie sztangi na ławce: 90x5*3 90x4
+Klata dzisiaj słabo ława 82,5 na 6,65. |  |  | Wyciskanie sztangi na ławce: 82.5x6*2 82.5x5
+Wyciskanie żołnierskie 50,8876. |  |  | Wyciskanie żołnierskie (OHP): 50x8*2 50x7 50x6
+Ława 100x1, 90x3, 80x88. |  |  | Wyciskanie sztangi na ławce: 100x1 90x3 80x8*2
+podciąganie na drążku 10976 bez obciążenia i ściąganie drążka 3x12x55 |  |  | Podciąganie na drążku: -x10 -x9 -x7 -x6; Ściąganie drążka wyciągu: 55x12*3
+Wyciskanie na skosie, handle 30x8x8x6, a potem bramka rozpiętki 15kg, 3x15. |  |  | Wyciskanie hantli na skosie: 30x8*2 30x6; Rozpiętki na bramie: 15x15*3
+Przysiadł najpierw rozgrzewka 60x8, potem robocze 130x33 serie. |  |  | Przysiad ze sztangą: 60x8 130x3*3
+Przysiad 5x5 po 115 i wykroki ze sztangą 40 kg czy serie po 10. |  |  | Przysiad ze sztangą: 115x5*5; Wykroki ze sztangą: 40x10*3
+Triceps na linkach czy serię 12 powtórzeń 27,5 kg i modlitewnik 25,3 kg. |  |  | Prostowanie ramion z linkami: 27.5x12*3; Uginanie na modlitewniku: 25.3x-
+Wyciskanie na maszynie Smica 70x10 serie i rozpiętki handlami 14x12 serie. |  |  | Wyciskanie na ławce na maszynie Smitha: 70x10*3; Rozpiętki z hantlami: 14x12*3
+i łydki na suwnicy 120 na 23 razy |  |  | Wspięcia na palce na suwnicy: 120x20*3
+FIP Trust 140 na 10, 4 serie i Bułgary z handlami po 16, 3x10 na nogę. |  |  | Hip thrust: 140x10*4; Przysiad bułgarski: 16x10*3
+Dzisiaj tylko pompki 4 serie po 25 i brzucha lachy 3 po 15x40. |  |  | Pompki: -x25*4; Allahy: 40x15*3
+Podciąganie pod chwytem z dychą 4x6. |  |  | Podciąganie podchwytem: 10x6*4
+Szluksy handlami 36, 3 x 15 |  |  | Szrugsy z hantlami: 36x15*3
+Ława 3x8,3x10 |  |  | Wyciskanie sztangi na ławce: -x8*3 -x10*3
+ława 80 8,8,3x10 |  |  | Wyciskanie sztangi na ławce: 80x8*2 80x10*3
+suwnica 4x10 po 122,5 kg |  |  | Wypychanie na suwnicy: 122.5x10*4

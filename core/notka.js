@@ -23,6 +23,7 @@ const KROKI=[
   // drugie śniadanie: „2. śniadanie”, „IIśniadanie”, „Śniadanie 2:”, „Drugie:”, a w notatce także samo „II:”
   [r('(^|[\\s,;.(*-])(?:ii|2) *[.)]? *(?=śniadani)'),(c,a,i,s)=>!/[.)]/.test(c.slice(a.length))||/śniada/i.test(s.slice(0,i))?a+'drugie ':a+'\n'],
   [r('(śniadani[ea]) *2(?= *[:–-])'),'drugie $1'],[r('(^|\\n) *i *(?=:)'),'$1śniadanie'],[r('(^|\\n) *(?:ii|drugie) *(?=[:–-])'),(c,a,i,s)=>/śniada/i.test(s.slice(0,i))?a+'drugie śniadanie':c],
+  [r('((?:zup|rosó|rosoł|barszcz|żur|krupnik|kapuśniak|pomidorow)\\p{L}*(?: \\p{L}+)?) i drugie(?= *(?:$|[,;.\\n]))'),'$1, drugie danie'], // „zupa i drugie”: jakieś drugie danie, a nie druga zupa
   [r('odbiad'),'obiad'],[r(B+'(?:napoje|napój|płyny|picie|do picia) *[:–-] *'),'$1'],
   // numery punktów: „jabłko 3. obiad”, „1) owsianka”
   [r(B+'[1-9][0-9]?[.)] *(?='+POS+')'),'$1\n'],

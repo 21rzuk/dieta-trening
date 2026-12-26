@@ -177,8 +177,8 @@ Czerwone porzeczki|56|1.4|0.2|13.8|100|szklanka:118
 Czosnek granulowany|331|16.6|0.7|72.7|3.1|łyżka:9.7;łyżeczka:3.1
 Daktyle medjool|277|1.8|0.1|75|24|szt.:24
 Deser z tapioki|130|1.9|3.9|21.7|100|
-Donut w polewie czekoladowej|452|4.9|25.2|51.3|43|szt.:43
-Donut z lukrem|426|5.2|22.9|50.8|45|szt.:45
+Donut w polewie czekoladowej|452|4.9|25.2|51.3|60|szt.:60
+Donut z lukrem|426|5.2|22.9|50.8|60|szt.:60
 Dorsz pieczony|105|22.8|0.9|0|180|filet:180
 Dorsz surowy|82|17.8|0.7|0|231|filet:231
 Dorsz suszony solony|290|62.8|2.4|0|80|szt.:80

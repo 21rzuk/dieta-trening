@@ -9,7 +9,7 @@ const WSPOLNE=[
   {v:'1.41.0',k:'sasiad',g:'trening',t:'Liczba obok jednym stuknięciem',o:'Na kole stuknij sąsiednią liczbę, a od razu ją weźmiesz.',w:'W treningu › na dole'},
   {v:'1.40.0',k:'pulpit',g:'dieta',t:'Na dole Diety czeka jedna rzecz',o:'Najbliższy posiłek albo waga. Kalendarz i wykres wagi są pod datą u góry.',w:'Dieta › na dole'},
   {v:'1.40.0',k:'proba',g:'trening',t:'Ciężar na próbę',o:'Nowe ćwiczenie dostaje propozycję z podobnych, które już robisz. Zapisze się dopiero, gdy ją odhaczysz.',w:'W treningu › nowe ćwiczenie'},
-  {v:'1.39.0',k:'karta',g:'dieta',t:'Posiłek jednym stuknięciem',o:'Pusty posiłek podpowiada dwa zestawy z Twoich wpisów. Zaraz po wpisaniu możesz w nim zmienić jedną rzecz: „Inaczej?”.',w:'Dieta › na dole',b:'Pojawi się przy pustym posiłku, gdy będzie z czego podpowiadać'},
+  {v:'1.39.0',k:'karta',g:'dieta',t:'Posiłek jednym stuknięciem',o:'Pusty posiłek podpowiada dwa zestawy z Twoich wpisów. Zaraz po wpisaniu możesz w nim jednym stuknięciem coś zamienić albo zdjąć.',w:'Dieta › na dole',b:'Pojawi się przy pustym posiłku, gdy będzie z czego podpowiadać'},
   {v:'1.39.0',k:'zwiniety',g:'trening',t:'Trening bez odklikiwania',o:'Otwarte jest tylko ćwiczenie, które robisz. Nieodhaczone serie dopiszesz na końcu jednym stuknięciem.',w:'W treningu › Zakończ'},
   {v:'1.39.0',k:'wlasny',g:'dieta',t:'Własny produkt z samej nazwy',o:'Kalorie i makro podpowiadają się z podobnych produktów. Porcję wybierasz jednym stuknięciem: ½, 1, 1½ albo 2.',w:'Dodaj › Własny produkt'},
   {v:'1.39.0',k:'nauka',g:'trening',t:'Przerwa i krok ciężaru same',o:'Szlif bierze je z Twoich treningów, więc z Ustawień zniknęła sekcja Trening. Zmienisz je przy ćwiczeniu.',w:'W treningu › ⋯ przy ćwiczeniu'},
@@ -34,6 +34,9 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.45.0',k:'zwykle',g:'dieta',t:'„Śniadanie jak zwykle”',o:'Wpisuje to, co jesz najczęściej. Drugi częsty zestaw podmienisz jednym stuknięciem.',w:'Dieta › mikrofon',q:'śniadanie jak zwykle'},
+  {v:'1.45.0',k:'resztki',g:'dieta',t:'Coś zostało na talerzu',o:'„Stek z frytkami, frytki zostały” albo „pizza, dwa kawałki zostały”: liczy się tylko to, co zjedzone.',w:'Dieta › mikrofon',q:'stek z frytkami, frytki zostały'},
+  {v:'1.45.0',k:'cardio',g:'trening',t:'Basen i bieganie też na głos',o:'„Ława 3 serie po 10, 60 kilo, potem 20 minut basenu”. Jedzenie z tego samego zdania trafia na Dietę.',w:'Trening › mikrofon na dole'},
   {v:'1.44.0',k:'trmow',g:'trening',t:'Powiedz trening po powrocie',o:'„5x8 ława, 100 kilo każda seria”. Mikrofon obok „Start” robi z tego gotowe serie.',w:'Trening › na dole'},
   {v:'1.44.0',k:'mow',g:'dieta',t:'Powiedz, co było',o:'Mikrofon obok „+” otwiera pole do mówienia. Pizza przeczytana z menu to jedna rzecz, a „nie, trzy jajka” poprawia, zamiast dodawać.',w:'Dieta › na dole'},
   {v:'1.44.0',k:'kuchnia',g:'dieta',t:'Gotujesz dla kilku osób',o:'„Gotuję dwa filety i cztery bułki na cztery osoby”: do dnia wchodzi tylko Twoja porcja.',w:'Dodaj › Szukaj',q:'gotuję dwa filety i cztery bułki na cztery osoby'},

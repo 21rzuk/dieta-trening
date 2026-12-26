@@ -24,7 +24,7 @@ async function przebieg(b,ios){const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+
   await stuk(nb('g'));ok(await p.evaluate(()=>document.activeElement.id==='g'&&document.activeElement.selectionEnd-document.activeElement.selectionStart===2),'stuknięcie w liczbę: klawiatura i zaznaczona stara wartość');await p.keyboard.type('82,5');await p.evaluate(()=>document.activeElement.blur());
   await tap('[data-a=savePortion]');await wait();ok((await st()).days[D(0)].items[0].g===82.5,'wpisana ręcznie 82,5 g zapisuje się bez zaokrąglenia');
   // basen i cardio
-  await tap('#nav [data-t=trening]');await tap('[data-a=cardio]');await wait(300);await pull(nb('cmin'),K(3));ok(await val('#cmin')==='60','minuty basenu palcem: 45 → 60');
+  await tap('#nav [data-t=trening]');await tap('.plb [data-id=cardio]');await tap('[data-a=cardio]');await wait(300);await pull(nb('cmin'),K(3));ok(await val('#cmin')==='60','minuty basenu palcem: 45 → 60');
   await pull(nb('cdist'),K(1));ok(await val('#cdist')==='1250','pusty dystans: palec zaczyna od ostatniego (1200 m) i idzie co 50 m');await tap('[data-a=cdSet] >> nth=0');const a=await p.getAttribute('[data-a=cdSet] >> nth=0','aria-pressed'),d1=await val('#cdist');await wait(300);await tap('[data-a=cdSet] >> nth=0');
   ok(a==='true'&&d1==='1200'&&await val('#cdist')==='','ostatni dystans jednym stuknięciem, drugie czyści');await tap('[data-a=ctype][data-n=Rower]');await tap('[data-a=cdSet][data-v="5"]');await tap('[data-a=nstep][data-t=cdist][data-n="1"]');ok(await val('#cdist')==='5,5','rower: kilometry co pół');
   await tap('[data-a=cardioSave]');await wait();const r=Object.values((await st()).workouts).find(w=>w.name==='Rower');ok(r&&r.m===5500&&r.min===45,'cardio zapisane: '+JSON.stringify(r&&[r.min,r.m]));

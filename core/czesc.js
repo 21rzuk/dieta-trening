@@ -19,6 +19,9 @@ export function rozdaj(L,na,{moje=1,por=0,z=1}={}){const s=moje/(na||1),ciasto=L
 const ODPAD=[[/^skrzydelk/,.62],[/^(udk|podudz)/,.68],[/^zeberk.*surow/,.7],[/^ziemniaki$/,.8]],WAGA=/(^|[^a-z])(\d+ ?(g|gr|kg|dag|dkg)|gram\w*|kil[oa]\w*|dek[ao]\w*)(?![a-z])/;
 export const jadalne=L=>L.map(x=>{const t=nz(x.txt),o=!x.brak&&!x.ch&&!x.szt&&!x.jad&&WAGA.test(t)&&!/bez kosci|obran|mundur|skork|mlod|mrozon/.test(t)&&ODPAD.find(o=>o[0].test(nz(x.name)));return o?{...x,g:x.g*o[1],jad:1}:x});
 
+/* „Osiem jajek i kiełbasę na cztery osoby”, „por i kurczak 300 gram na sześć porcji”: jedna rzecz bez liczby, której porcja w bazie to cała sztuka, jest jedna na cały garnek. „Kapusta zasmażana” i „sałata” dalej są porcją dla jednej osoby. */
+export const jedna=x=>!x.brak&&!x.il&&/^(kielbas[ae]|cebul[ae]|pora?|marchewk?[ae]|papryk[ae]|cukini[ae]|pomidora?|ogor(ek|ka)|cytryn[ae]|jablk[oa])$/.test(nz(x.txt).trim());
+
 // „jajecznica z sześciu jajek dla dwojga”: ilość stoi w nazwie dania, więc to też się dzieli
 export const zJaj=(x,zdanie)=>!x.brak&&/^(jajecznic|omlet)/.test(nz(x.name))&&/(jajecznic|omlet)\S* (na masle |na boczku )?z (\S+ ){1,2}(jaj|jajek)/.test(nz(zdanie));
 

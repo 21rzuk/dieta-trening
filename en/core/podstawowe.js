@@ -177,8 +177,8 @@ Red currants|56|1.4|0.2|13.8|100|cup:118
 Garlic powder|331|16.6|0.7|72.7|3.1|tbsp:9.7;tsp:3.1
 Medjool dates|277|1.8|0.1|75|24|pc:24
 Tapioca pudding|130|1.9|3.9|21.7|100|
-Chocolate-glazed donut|452|4.9|25.2|51.3|43|pc:43
-Glazed cake donut|426|5.2|22.9|50.8|45|pc:45
+Chocolate-glazed donut|452|4.9|25.2|51.3|60|pc:60
+Glazed cake donut|426|5.2|22.9|50.8|60|pc:60
 Cod, baked|105|22.8|0.9|0|180|fillet:180
 Cod, raw|82|17.8|0.7|0|231|fillet:231
 Cod, dried and salted|290|62.8|2.4|0|80|pc:80

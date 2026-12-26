@@ -321,6 +321,8 @@ Guma do żucia|3|
 Guma do żucia bez cukru|2|
 Pączek drożdżowy z lukrem|64|szt.:64
 Pączek francuski (cruller)|60|
+Donut z lukrem|60|szt.:60
+Donut w polewie czekoladowej|60|szt.:60
 Chipsy krewetkowe|30|
 Chipsy lekko solone|30|
 Chipsy paprykowe|30|

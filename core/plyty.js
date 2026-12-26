@@ -11,11 +11,11 @@ const MIESD = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'li
 const MIESM = ['w styczniu', 'w lutym', 'w marcu', 'w kwietniu', 'w maju', 'w czerwcu', 'w lipcu', 'w sierpniu', 'we wrześniu', 'w październiku', 'w listopadzie', 'w grudniu'];
 
 /* ---------- nazwy ---------- */
-// [wzorzec, krótka nazwa na zablokowany ekran, nazwa w zdaniu]; pierwszy pasujący wygrywa
+// [wzorzec, krótka nazwa na zablokowany ekran, nazwa w zdaniu, zwykłymi słowami dla kogoś, kto robi to pierwszy raz]; pierwszy pasujący wygrywa
 const NAMES = [
   [/sztangi na ławce/, 'ŁAWKA', 'Ławka'], [/hantli na ławce/, 'ŁAWKA HANTLE', 'Ławka hantlami'],
   [/wyciskanie sztangi na skosie/, 'SKOS SZTANGA', 'Skos sztangą'], [/wyciskanie hantli na skosie/, 'SKOS HANTLE', 'Skos hantlami'],
-  [/ohp|żołniersk/, 'OHP', 'OHP'], [/sztangi siedząc/, 'BARKI SZTANGA', 'Sztanga nad głowę siedząc'], [/hantli siedząc/, 'BARKI HANTLE', 'Hantle nad głowę siedząc'],
+  [/ohp|żołniersk/, 'OHP', 'OHP', 'sztanga nad głowę, na stojąco'], [/sztangi siedząc/, 'BARKI SZTANGA', 'Sztanga nad głowę siedząc'], [/hantli siedząc/, 'BARKI HANTLE', 'Hantle nad głowę siedząc'],
   [/arnold/, 'ARNOLD', 'Wyciskanie Arnolda'], [/javelin/, 'JAVELIN', 'Javelin press'], [/landmine 180/, 'LANDMINE 180', 'Landmine 180°'], [/landmine/, 'LANDMINE', 'Landmine press'],
   [/odwrotne rozpiętki/, 'TYŁ BARKU', 'Odwrotne rozpiętki'], [/rozpiętki na maszynie/, 'ROZPIĘTKI', 'Rozpiętki na maszynie'], [/rozpiętki na bramie/, 'BRAMA', 'Rozpiętki na bramie'],
   [/poręczach|dipy/, 'DIPY', 'Pompki na poręczach'], [/wznosy bokiem na wyciągu/, 'BOKI WYCIĄG', 'Wznosy bokiem na wyciągu'], [/wznosy bokiem/, 'BOKI', 'Wznosy bokiem'],
@@ -28,7 +28,7 @@ const NAMES = [
   [/uginanie ramion ze sztangą/, 'BICEPS SZTANGA', 'Biceps sztangą'], [/uginanie ramion z hantl/, 'BICEPS HANTLE', 'Biceps hantlami'], [/uginanie hantli na skosie/, 'BICEPS SKOS', 'Biceps na skosie'], [/młotk/, 'MŁOTKI', 'Uginanie młotkowe'], [/modlitew/, 'MODLITEWNIK', 'Uginanie na modlitewniku'],
   [/bułgar/, 'BUŁGARSKI', 'Przysiad bułgarski'], [/przysiad/, 'PRZYSIAD', 'Przysiad'], [/suwnic/, 'SUWNICA', 'Suwnica'], [/hip thrust/, 'HIP THRUST', 'Hip thrust'],
   [/uginanie nóg/, 'DWÓJKI', 'Uginanie nóg'], [/prostowanie nóg/, 'CZWÓRKI', 'Prostowanie nóg'], [/wspięcia/, 'ŁYDKI', 'Wspięcia na palce'],
-  [/plank/, 'PLANK', 'Plank'], [/allah/, 'ALLAHY', 'Allahy'], [/unoszenie nóg/, 'NOGI W ZWISIE', 'Unoszenie nóg w zwisie'], [/kolan do klatki/, 'KOLANA', 'Przyciąganie kolan'],
+  [/plank/, 'PLANK', 'Plank'], [/allah/, 'ALLAHY', 'Allahy', 'brzuch: skłony z liną, klęcząc'], [/unoszenie nóg/, 'NOGI W ZWISIE', 'Unoszenie nóg w zwisie'], [/kolan do klatki/, 'KOLANA', 'Przyciąganie kolan'],
   [/russian twist/, 'TWIST', 'Russian twist'], [/pallof/, 'PALLOF', 'Pallof press'], [/shoulder taps/, 'SHOULDER TAPS', 'Shoulder taps'],
 ];
 const nameRow = n => NAMES.find(([re]) => re.test(nz(n)));
@@ -43,6 +43,7 @@ export const shortName = name => {
   if (o.length > 16) o = o.slice(0, 15) + '.';
   return o.toLocaleUpperCase('pl') || 'ĆWICZENIE';
 };
+export const prosto = n => (nameRow(n) || [])[3] || '';
 export const label = n => { const k = nameRow(n); return k ? k[2] : String(n || 'Ćwiczenie').trim() };
 
 const BWX = /podciąganie|poręczach|dipy/;                       // masa ciała + dociążenie

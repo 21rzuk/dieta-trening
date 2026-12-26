@@ -33,8 +33,7 @@ const obok=(tekst,nazwa,zdanie)=>{const t=nz(tekst),n=nz(nazwa),z=slowa(zdanie).
   const G=(n.replace(/\([^)]*\)/g,' ').match(/[a-z]+/g)||[]).filter(w=>w.length>2&&!opis(w)&&!Z.test(w)&&!MIARA.test(w)).map(stem),x=slowa(tekst).map(nz);
   return z.some(w=>!x.includes(w)&&!Z.test(w)&&!opis(w)&&G[0]===stem(w))};
 /* czy w tekście nie ma ani jednej nazwy rzeczy. zdanie: całość, z której tekst pochodzi. nazwa: co z tego wyszło; gdy tekst mówi ją od słowa do słowa („Krwawa Mary”), to jednak nazwa */
-export function niePokarm(tekst,nazwa,zdanie){if(nazwa&&/^\s*drugie\s*$/i.test(tekst))return true; // „zupa i drugie”: jakieś drugie danie, a nie druga zupa
-  if(/pącz/i.test(String(tekst).normalize('NFC'))||nazwa&&zdanie&&obok(tekst,nazwa,zdanie))return false;const S0=slowa(tekst).filter(w=>!MIARA.test(nz(w))),W=S0.filter(w=>!gadka(w)).map(nz);
+export function niePokarm(tekst,nazwa,zdanie){if(/pącz/i.test(String(tekst).normalize('NFC'))||nazwa&&zdanie&&obok(tekst,nazwa,zdanie))return false;const S0=slowa(tekst).filter(w=>!MIARA.test(nz(w))),W=S0.filter(w=>!gadka(w)).map(nz);
   if(nazwa){const G=(nz(nazwa).match(/[a-z]+/g)||[]).filter(n=>!opis(n)).map(stem);if(S0.map(nz).some(w=>!Z.test(w)&&!opis(w)&&G.includes(stem(w))))return false} // „masłem orzechowym”, „brokuł”: końcówka jak w „zjadł”, a to jednak rzecz
   if(!W.length)return!nazwa||S0.length>0&&S0.every(w=>gadka(nz(w))); // „z masłem” kończy się jak „zjadłem”, a „dalej” to nie dal
   if(!W.every(w=>Z.test(w)||opis(w,!nazwa)))return false;if(!nazwa)return true;const N=(nz(nazwa).replace(/\([^)]*\)/g,' ').match(/[a-z]+/g)||[]).filter(n=>n.length>2),S=W.map(stem);

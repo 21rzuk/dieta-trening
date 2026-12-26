@@ -14,7 +14,7 @@ const ZWYKLE=`chociaz ramach john prof metr(a|ow|y|o)? polowi[a-z]* mow(a|y|e) p
  poezj[a-z]* artur kujawsk[a-z]* torun[a-z]* ladowan[a-z]* alternatyw[a-z]* poduszk[a-z]* szlak[a-z]* skarb[a-z]* beczk[a-z]* dary choink[a-z]* klasyczn[a-z]* kropl[a-z]* promieni[a-z]* figurk[a-z]* bukiet[a-z]* fantazj[a-z]* indi[a-z]* konkret[a-z]*
  polic(zek|zk[a-z]*) trend[a-z]* mieszani[ae] wyciekl[a-z]* pizzeri[a-z]* bystr[a-z]* komin[a-z]* szale[a-z]* bilion[a-z]* cukierni[a-z]* kucyk[a-z]* pirat[a-z]* przysmak[a-z]* sokol(a|y)? karma sag[a-z]* sultan[a-z]* kolami helen[a-z]* duma dud[aąy] pilot[a-z]*
  dalej dalek[a-z]* musi nadziej[a-z]* przeciez sum(a|ie|e|y) maci(e|ej) seri(a|i|e) budyn(ek|k[a-z]*) licz(y|a|e)? pok[i] podroz[a-z]* ryzyk[a-z]* sal(a|i|e|ach) serc(e|u|em) kolej[a-z]* kole(go|dz[a-z]*|zank[a-z]*|s)
- kol(o|em|e) pad(a|l[a-z]*) pann(a|y|e) win(ny|nych|ie) mari(a|i|e|o) mary? brazyli[a-z]* bruksel[ai] agres[a-z]* pierwsi school grand[a-z]* min(a|e|y|ie) gin(ie|a) pietr[a-z]* berlin[a-z]* solo ramie[a-z]* ramion[a-z]*
+ kol(o|em|e) pad(a|l[a-z]*) pann(a|y|e) win(ny|nych|ie) mari(a|i|e|o) mary? brazyli[a-z]* bruksel[ai] agres[a-z]* pierwsi school grand(e|a)? min(a|e|y|ie) gin(ie|a) pietr[a-z]* berlin[a-z]* solo ramie[a-z]* ramion[a-z]*
  nog(a|i|e|ach|ami) finlandi[a-z]* islandi[a-z]* island better tom(a|ek|ka|em|u|y|ie|ow) wzgorz[a-z]* patryk[a-z]* zarob[a-z]* lecz(y|a|e)? siem(a|ka) sled(cz|zt)[a-z]* bulgari[a-z]* chodnik[a-z]* mego misi(a|e|u) pastor[a-z]* sexy
  express make rywal[a-z]* mas(a|e|ie|y) czast[a-z]* slon(ia|ie|) drozsz[a-z]* lakier[a-z]* pieczec[a-z]* burke koszyk[a-z]* napoleon[a]? nation morning bit[ye] kronik[a-z]* szampon[a-z]* choraz[a-z]* lapk[a-z]* sieje przeciek[a-z]*
  kopert[a-z]* kuri[a-z]* por(a|e) nora pak[i] tatarz[a-z]* banaln[a-z]* powiodl[a-z]* zarowk[a-z]* kentucky surowc[a-z]* surowiec rodzin[a-z]* absolwent[a-z]* bojowk[a-z]* chinczyk[a-z]* siec[a-z]* fitness roll posil(ek|k[a-z]*)
@@ -27,16 +27,21 @@ const ZWYKLE=`chociaz ramach john prof metr(a|ow|y|o)? polowi[a-z]* mow(a|y|e) p
 const Z=new RegExp(`^(${ZWYKLE.split(/\s+/).join('|')})$`);
 const slowa=t=>String(t??'').normalize('NFC').match(/\p{L}+/gu)||[],MIARA=/^(g|kg|ml|l|dag|gram[a-z]*|szt[a-z]*|lyz[a-z]*|szklan[a-z]*|kromk[a-z]*|krom[a-z]*|plast[a-z]*|garsc[a-z]*|misk[a-z]*|talerz[a-z]*|butel[a-z]*|puszk[a-z]*|opakow[a-z]*|paczk[aei]|pol|dwa|dwie|dwoch|trzy|trzech|cztery|piec|szesc|siedem|osiem|jed[a-z]*|mal[aeyo][a-z]*|duz[aeyo][a-z]*|sredni[a-z]*|z|ze|w|we|na|do|i|od|po|u|dla|bez|przed|przy)$/;
 const opis=(n,luz)=>!SAMO.test(n)&&(OPIS.test(n)||!luz&&PRZ.test(n)&&/(sk|ck|n|ow)(i|y|a|e|ie|ego|iego|ej|iej|ych|ich|ym|im|ymi|imi)$/.test(n));
-/* czy w tekście nie ma ani jednej nazwy rzeczy. nazwa: co z tego wyszło; gdy tekst mówi ją od słowa do słowa („Krwawa Mary”), to jednak nazwa */
-export function niePokarm(tekst,nazwa){const S0=slowa(tekst).filter(w=>!MIARA.test(nz(w))),W=S0.filter(w=>!gadka(w)).map(nz);
+/* „dwa smażone jajka”, „cola, znaczy zero”: rzeczownik stoi obok w zdaniu. „Dwie kromki żytniego”, „mała czarna”, „sałatka z pora”: tak się po prostu mówi. */
+const obok=(tekst,nazwa,zdanie)=>{const t=nz(tekst),n=nz(nazwa),z=slowa(zdanie).map(nz),Z0=z.join(' ');
+  if(/^chleb/.test(n)&&/(^| )(krom(k|ecz)|pajd|skibk|tost|grzank)/.test(Z0)||/^kawa czarna/.test(n)&&/(^| )czarn(a|ej)( |$)/.test(t+' ')||/^por( |$)/.test(n)&&/(^| )(z|i|oraz|plus|bez) por(a|em|y|ow)?( |$)(?!na |spac|isc|zeby|juz)/.test(Z0))return true;
+  const G=(n.replace(/\([^)]*\)/g,' ').match(/[a-z]+/g)||[]).filter(w=>w.length>2&&!opis(w)&&!Z.test(w)&&!MIARA.test(w)).map(stem),x=slowa(tekst).map(nz);
+  return z.some(w=>!x.includes(w)&&!Z.test(w)&&!opis(w)&&G[0]===stem(w))};
+/* czy w tekście nie ma ani jednej nazwy rzeczy. zdanie: całość, z której tekst pochodzi. nazwa: co z tego wyszło; gdy tekst mówi ją od słowa do słowa („Krwawa Mary”), to jednak nazwa */
+export function niePokarm(tekst,nazwa,zdanie){if(/pącz/i.test(String(tekst).normalize('NFC'))||nazwa&&zdanie&&obok(tekst,nazwa,zdanie))return false;const S0=slowa(tekst).filter(w=>!MIARA.test(nz(w))),W=S0.filter(w=>!gadka(w)).map(nz);
   if(nazwa){const G=(nz(nazwa).match(/[a-z]+/g)||[]).filter(n=>!opis(n)).map(stem);if(S0.map(nz).some(w=>!Z.test(w)&&!opis(w)&&G.includes(stem(w))))return false} // „masłem orzechowym”, „brokuł”: końcówka jak w „zjadł”, a to jednak rzecz
   if(!W.length)return!nazwa||S0.length>0&&S0.every(w=>gadka(nz(w))); // „z masłem” kończy się jak „zjadłem”, a „dalej” to nie dal
   if(!W.every(w=>Z.test(w)||opis(w,!nazwa)))return false;if(!nazwa)return true;const N=(nz(nazwa).replace(/\([^)]*\)/g,' ').match(/[a-z]+/g)||[]).filter(n=>n.length>2),S=W.map(stem);
   return!(N.length>1&&N.every(n=>S.includes(stem(n))))}
 /* same zwykłe słowa, bez przymiotników: nie ma o co pytać */
-export const zwykle1=t=>{const W=slowa(t).map(nz).filter(w=>!MIARA.test(w));return W.length>0&&W.every(w=>Z.test(w)||gadka(w))};
+export const zwykle1=t=>{if(/pącz/i.test(String(t).normalize('NFC')))return false;const W=slowa(t).map(nz).filter(w=>!MIARA.test(w));return W.length>0&&W.every(w=>Z.test(w)||gadka(w))};
 /* duża baza ma dziesiątki tysięcy nazw, także obcych i z literówkami. Jedno słowo znaczy w niej coś dopiero, gdy zaczyna się od niego kilka nazw albo to marka: „sprite”, „burrito”, „oshee”. */
-const MARKI=/^(knopers[a-z]*|was(a|y|e)|winegret[a-z]*|fuet[a-z]*|milk(a|i|e)|kinder[a-z]*|bount[a-z]*|raffaello|toffifee|merci|nutell[a-z]*|pringles[a-z]*|cheetos[a-z]*|dorit[a-z]*|lays[a-z]*|haribo|oreo|lion[a-z]*|kitkat[a-z]*|twix[a-z]*|snickers[a-z]*|mars[a-z]?|princ(essa|esse|essy)|prince polo|pawelk[a-z]*|delicj[a-z]*|ptasie|monte|danio|activi[a-z]*|jogobell[a-z]*|kubus[a-z]*|tymbark[a-z]*|tiger[a-z]*|red bull|philadelphi[a-z]*|almette|piatnic[a-z]*|skyr[a-z]*)$/; // znane z nazwy, choć w bazie bywają raz albo inaczej zapisane
+const MARKI=/^(szczypior[a-z]*|knopers[a-z]*|was(a|y|e)|winegret[a-z]*|fuet[a-z]*|milk(a|i|e)|kinder[a-z]*|bount[a-z]*|raffaello|toffifee|merci|nutell[a-z]*|pringles[a-z]*|cheetos[a-z]*|dorit[a-z]*|lays[a-z]*|haribo|oreo|lion[a-z]*|kitkat[a-z]*|twix[a-z]*|snickers[a-z]*|mars[a-z]?|princ(essa|esse|essy)|prince polo|pawelk[a-z]*|delicj[a-z]*|ptasie|monte|danio|activi[a-z]*|jogobell[a-z]*|kubus[a-z]*|tymbark[a-z]*|tiger[a-z]*|red bull|philadelphi[a-z]*|almette|piatnic[a-z]*|skyr[a-z]*)$/; // znane z nazwy, choć w bazie bywają raz albo inaczej zapisane
 export function rzadka(slowo,DB){const W=slowa(slowo).map(nz).filter(w=>!MIARA.test(w)&&!gadka(w));if(W.length!==1||MARKI.test(W[0]))return false;
   if(!DB.H){DB.H=new Map;DB.R=new Map;const d=k=>DB.H.set(k,(DB.H.get(k)||0)+1);for(const f of DB.L){const n=nz(f.name),b=/\(([^()]*)\)\s*$/.exec(n),g=(b?n.slice(0,b.index):n).match(/[a-z0-9]+/);if(g){d(g[0]);d('~'+stem(g[0]))}if(b)for(const m of b[1].match(/[a-z0-9]+/g)||[])d(m)}}
   const w=W[0],s=stem(w);return!((DB.H.get(w)||0)>2||s.length>4&&(DB.H.get('~'+s)||0)>2||s.length>5&&(DB.H.get(s)||0)>2)}

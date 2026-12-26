@@ -27,7 +27,7 @@ const r=(w,f='giu')=>new RegExp(w,f),P='(^|[^\\p{L}\\d])',K='(?!\\p{L})',MIARY='
 const STALE=[[r(P+'czy(?= '+MIARY+K+')'),(c,a,i,t)=>/(wiem|sprawd\p{L}*|zależy|pamiętam)[\s,]*$/iu.test(t.slice(0,i))||/ czy /i.test(t.slice(i+4))?c:a+'trzy'],[r('(^|[^\\p{L}])(?!nie |wiem |albo |ani )(\\p{L}{3,}(?:ki|ka|ty|ny|gi)) czy(?=$|[,;.\\n]| (?:na|i|oraz|do|a|z|w) )'),'$1trzy $2'],
   [r(P+'(?:s?kryr|skir|z kir)(em|u|y|a)?'+K),'$1skyr$2'],[r(P+'[kh]an[ao]mber(t?)(em|a|y)?'+K),'$1camembert$3'],[r(P+'szak(iem|em|a|i)'+K),(c,a,k)=>a+'szejk'+({em:'iem'}[k]||k)],
   [r(P+'(?:o|a) shea'+K),'$1oshee'],[r(P+'(?:kola|cola)kolacj(a|ę|i)'+K),'$1cola na kolację']];
-const WYJ=/^(miseczk|szklank|szklan|kawalecz|kromk|kromecz|lyz|lyzecz|plaster|garsc)/;
+const WYJ=/^(zerowk|jedynk|dwojk|trojk|czwork|miseczk|szklank|szklan|kawalecz|kromk|kromecz|lyz|lyzecz|plaster|garsc)/;
 /* zna(slowo bez ogonków): czy to słowo stoi w jakiejś nazwie. Oddaje tekst i słowa po zmianie. */
 export function slysze(tekst,zna){let t=tekst;for(const[w,na]of STALE)t=t.replace(w,na);const nowe=[];
   t=t.replace(/\p{L}{4,}/gu,w=>{const n=nz(w);if(/^\p{Lu}{2,}$/u.test(w)||gadka(w)||WYJ.test(n)||zna(n))return w;const p=podobne(w);if(!p)return w;nowe.push(nz(p));return p});return{t,nowe}}

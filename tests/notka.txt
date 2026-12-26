@@ -116,3 +116,14 @@ jogurt: granola, banan => Jogurt naturalny 150, Granola 50, Banan 120
 na obiad makaron: szpinak, kurczak => ob: Makaron ugotowany 250, Szpinak 100, Pierś z kurczaka pieczona 150
 owsianka: płatki owsiane, mleko, banan => Płatki owsiane 60, Mleko 2% 250, Banan 120
 kanapka z szynką, rosół, bilans 1700 kcal, 95 g białka => Chleb pszenny 35, Szynka 30, Rosół z makaronem 400
+# po dwukropku ilość albo rodzaj, a nie składniki: danie zostaje daniem
+burger: 1 sztuka => Burger domowy 300
+burger: mały, frytki => Burger domowy 300, Frytki pieczone 105
+wrap: z KFC, cola => Wrap z kurczakiem 200, Cola 330
+kanapki: trzy z szynką => Chleb pszenny 105, Szynka 30
+kanapki: szynka, ser => Chleb pszenny 70, Szynka 30, Ser żółty gouda 30
+kanapki: z szynką i serem, kawa => Kanapka z szynką i serem 120, Kawa czarna 250
+tosty: szynka, ser => Chleb tostowy 50, Szynka 30, Ser żółty gouda 30
+śniadanie: kanapka: szynka, ser ⏎ kolacja: kanapka: pomidor, ser => śn: Chleb pszenny 35, Szynka 30, Ser żółty gouda 30 | kol: Chleb pszenny 35, Pomidor 150, Ser żółty gouda 30
+# dwie rzeczy z białkiem w nazwie to jedzenie, a nie makro
+owsianka, białko 30 g, białko jaj 100 g => Owsianka na mleku 300, Odżywka białkowa WPC 30, Białko jaja 100

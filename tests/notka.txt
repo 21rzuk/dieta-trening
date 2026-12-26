@@ -109,3 +109,10 @@ pierogi nadziewane mięsem => Pierogi z mięsem 300
 krokiety z farszem z kapusty i grzybów => Krokiety z kapustą i grzybami 200
 pierogi z serem i ziemniakami, kefir => Pierogi ruskie 300, Kefir 250
 owsianka, 80 g białka jaj => Owsianka na mleku 300, Białko jaja 80
+# „kanapka: szynka, ser” to też chleb
+kanapka: szynka, ser, pomidor => Chleb pszenny 35, Szynka 30, Ser żółty gouda 30, Pomidor 150
+omlet: szpinak, feta => Omlet 120, Szpinak 100, Feta 30
+jogurt: granola, banan => Jogurt naturalny 150, Granola 50, Banan 120
+na obiad makaron: szpinak, kurczak => ob: Makaron ugotowany 250, Szpinak 100, Pierś z kurczaka pieczona 150
+owsianka: płatki owsiane, mleko, banan => Płatki owsiane 60, Mleko 2% 250, Banan 120
+kanapka z szynką, rosół, bilans 1700 kcal, 95 g białka => Chleb pszenny 35, Szynka 30, Rosół z makaronem 400

@@ -240,3 +240,54 @@ naleśniki z 100 g twarogu i 30 g dżemu|nalesniki=150;twarog chudy=100;dzem=30
 gulasz z 300 g wołowiny i 200 g ziemniaków|wolowina mielona=300;ziemniaki=200
 zupa z 200 g marchewki i 100 g selera|marchew=200;seler=100
 musli z jogurtem i suszonymi śliwkami|musli=50;jogurt naturalny=150;sliwki suszone=30
+# to, z czego coś jest, liczy się w środku: sok, sos, panierka, pizza, zapiekanka, placki, pieczywo z ziarnami, curry
+sok z pomarańczy, jabłek i marchewki|sok pomaranczowy=250
+sok z jabłek, selera i imbiru|sok jablkowy=250
+kompot z jabłek i śliwek|kompot z jablek=250
+placki z kaszy jaglanej|placki ziemniaczane=250
+placki z jabłkami i cukrem pudrem|racuchy=150;cukier puder=8
+placki z płatków owsianych|pancakes=150
+placuszki z serka wiejskiego|pancakes=150
+placek z bananów|pancakes=150
+wegański smalec z fasoli na chlebie|fasola biala ugotowana=30;chleb pszenny=35
+sałatka a la grecka|salatka grecka=350
+sałatka w stylu greckim|salatka grecka=350
+prosta sałatka (sałata, pomidor, ogórek)|salata=50;pomidor=150;ogorek=150
+sałatka z kurczakiem i awokado|salatka z kurczakiem=300;awokado=100
+domowa sałatka z kurczaka, sałaty i sera|salatka z kurczakiem=300
+surówka z kapusty kiszonej, marchewki i oleju|surowka z kiszonej kapusty=150
+spaghetti z cukinii|cukinia=200
+makaron z cukinii z sosem pomidorowym|cukinia=200;sos pomidorowy do makaronu=125
+ryż z kalafiora z kurczakiem|kalafior=200;piers z kurczaka pieczona=150
+puree z kalafiora i kotlet|kalafior=200;kotlet mielony=120
+lasagne z cukinii|lasagne=350
+makaron z sosem z dyni i sera|makaron z sosem pomidorowym=350
+kurczak z sosem z jogurtu i czosnku|kurczak w sosie smietanowym=250
+kurczak panierowany w płatkach owsianych z ryżem|weganski kurczak panierowany=108;ryz bialy ugotowany=200
+indyk w panierce z sezamu i sałatka|filet z indyka=150;salatka jarzynowa=150
+suszone pomidory w oliwie i ser|pomidory suszone=30;ser zolty gouda=30
+kurczak w mleku kokosowym z ryżem|piers z kurczaka pieczona=150;mleko kokosowe swieze=80;ryz bialy ugotowany=200
+owsianka na mleku kokosowym|owsianka na mleku=300
+curry z ryżem|kurczak curry z ryzem=350
+czerwone curry z krewetkami i ryżem|kurczak curry z ryzem=350
+curry z warzyw i ryż|kurczak curry z ryzem=350
+curry z kurczaka z mlekiem kokosowym i ryżem|kurczak curry z ryzem=350;mleko kokosowe swieze=80
+chleb ze słonecznikiem|chleb pszenny=35
+bułka z makiem i masłem|bulka kajzerka=60;maslo=10
+chleb z pestkami słonecznika i dyni z masłem|chleb wieloziarnisty=40;maslo=10
+chleb z oliwą|chleb pszenny=35;oliwa z oliwek=10
+pizza ser pieczarki|pizza margherita=300
+pizza domowa ser pieczarki|pizza margherita=300
+pizza (szynka, ser, papryka)|pizza margherita=300
+pizza: salami, papryka, oliwki|pizza salami=300
+pizza domowa z szynką, pieczarkami i kukurydzą|pizza z szynka i pieczarkami=300
+pizza, sałata, ser|pizza margherita=300;salata=50;ser zolty gouda=30
+pizza z szynką i colą|pizza z szynka i pieczarkami=300;cola=330
+zapiekanka makaron kurczak ser|makaron ugotowany=250;piers z kurczaka pieczona=150;ser zolty gouda=30
+zapiekanka z makaronu, kurczaka i brokułów|zapiekanka makaronowa z brokulem=300
+zapiekanka z ziemniaków i boczku|zapiekanka ziemniaczana z kielbasa=300
+pulpety z indyka w sosie pomidorowym z kaszą|pulpety w sosie pomidorowym=250;kasza gryczana ugotowana=150
+tost pół na pół (żółty ser, masło orzechowe)|chleb tostowy=25;ser zolty gouda=30;maslo orzechowe=20
+sok z pomarańczy, kiwi|sok pomaranczowy=250;kiwi=75
+chleb z pestkami słonecznika, orzechy włoskie|chleb wieloziarnisty=40;orzechy wloskie=30
+chleb z pestkami dyni i słonecznika z masłem|chleb wieloziarnisty=40;maslo=10

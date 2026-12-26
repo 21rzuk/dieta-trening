@@ -624,7 +624,7 @@ function loadDB(){
 }
 
 /* ---------- dodawanie jedzenia ---------- */
-let cand=[],oncand=[],addMeal=0,pick=null,newCode='';let adl=[],KA=null,zd=null; // adl: id pozycji dodanych w tym otwarciu arkusza; KA: produkty dla zdania; zd: rozpoznany posiłek
+let cand=[],oncand=[],addMeal=0,pick=null,newCode='';let adl=[],KA=null,zd=null,okoW=null; // okoW: cofa naukę ze zdjęcia, gdy ktoś stuknie „Cofnij”; adl: id pozycji dodanych w tym otwarciu arkusza; KA: produkty dla zdania; zd: rozpoznany posiłek
 const kandZ=()=>{const rc=recents(addMeal,i=>i.gar);return kandydaci([...rc,...kupLista(addMeal),...favList(rc),...Object.values(S.foods),...BASE],unitsOf,S.settings.mm)};
 // ilość poprawiona palcem zostaje na następny raz; zwraca cofnięcie
 // tłuszcz dopisany do kanapki i patelni: usunięty nie wraca, zmieniona ilość zostaje
@@ -801,7 +801,7 @@ let mowZ=0,mowL='',zdPot='';const mowJ=()=>{const v=$('#q').value,m=$('#sheet.mo
    Wskazane danie zostaje w pamięci jako wektor (fit.oko), więc przy podobnym zdjęciu od razu jest na górze. Samo zdjęcie nigdzie się nie zapisuje. */
 let oko=null,okoM=0;
 const okoL=()=>{const rc=recents(addMeal),W=[...rc,...Object.values(S.foods).map(f=>({...f,src:'moje',own:1})),...BASE],o=[];for(const n of oko.L){const q=nz(n),f=W.find(x=>nz(x.name)===q&&!x.kc);if(f)o.push({...f,g:f.g||typG(f)});if(o.length>4)break}return o};
-function okoUcz(n){if(oko&&oko.v&&$('#shade.on'))lsSet('fit.oko',naTekst(zapisz(zTekstu(lsGet('fit.oko')),oko.v,n)))}
+function okoUcz(n){okoW=null;if(!oko||!oko.v||!$('#shade.on'))return;const b=lsGet('fit.oko')||'';lsSet('fit.oko',naTekst(zapisz(zTekstu(b),oko.v,n)));okoW=()=>{lsSet('fit.oko',b);okoW=null}}
 async function okoFoto(file){
   A.add({m:okoM});const my=oko={v:null,L:[]},q=$('#q'),nowy=!await OKO.wPamieci();if(oko!==my||!q.isConnected)return;
   $('#sheet .top h2').textContent='Co to jest?';$('#sheet .btns').remove();q.placeholder='Coś innego? Wpisz';
@@ -1284,9 +1284,9 @@ const A={
   pick(d,el){if(!d.o&&cand[+d.i]&&cand[+d.i].kc)return A.quick(d,el);const q=$('#q')&&$('#q').value;portion({...(d.o?oncand:cand)[+d.i]});if(pick)pick.q=q},
   quick(d,el){const f=cand[+d.i];if(!f)return;if(parItem)return parPick(f);if(swapItem)return doSwap(swapItem,f);const g=f.kc?0:f.g||100,dd=day(cur,1),il=f.kc?r(f.kcal)+' kcal':gf(g)+' g'; // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
     addItems([f.kc?{name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c}:{name:f.name,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}]);const it=dd.items[dd.items.length-1];render();adl=[it.id,...adl];
-    drg();const q=$('#q');if(q&&q.value){q.dataset.b=q.value;q.value='';pisz(q);flist();gone();const sq=q.dataset.b;toast('Dodano: '+f.name+', '+il,()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',dd.id);render();if($('#fl'))flist()}});return piecP([it],sq)} // z wyszukiwania: pole od razu wolne na następny produkt
+    drg();const q=$('#q');if(q&&q.value){q.dataset.b=q.value;q.value='';pisz(q);flist();gone();const sq=q.dataset.b;toast('Dodano: '+f.name+', '+il,()=>{const ix=dd.items.indexOf(it);if(ix>=0){okoW&&okoW();dd.items.splice(ix,1);put('days',dd.id);render();if($('#fl'))flist()}});return piecP([it],sq)} // z wyszukiwania: pole od razu wolne na następny produkt
     if(el.nextElementSibling)el.nextElementSibling.remove();el.outerHTML=pas('g',gf(g),'g',`data-id="${esc(it.id)}"`);el=document.querySelector(`#fl pas-n[data-id="${it.id}"]`);el.classList.add('nowe'); // z listy: w miejscu „+” staje porcja do poprawienia palcem
-    toast('Dodano: '+f.name+', '+gf(g)+' g',()=>{const ix=dd.items.indexOf(it);if(ix>=0){dd.items.splice(ix,1);put('days',dd.id);render()}
+    toast('Dodano: '+f.name+', '+gf(g)+' g',()=>{const ix=dd.items.indexOf(it);if(ix>=0){okoW&&okoW();dd.items.splice(ix,1);put('days',dd.id);render()}
       if(el&&el.isConnected){flPod(el,g,f.kcal*g/100);el.outerHTML=`<button class="ib qadd" data-a="quick" data-i="${d.i}" aria-label="Dodaj od razu ${r(g)} g">${IC.plus}</button>${drgIn()}`}});piecP([it])},
   kcDod(d,el){const p=$('#kin');if(!d.v&&wrong([[p,'kalorie',5000]]))return;const v=d.v||r(num(p.value));if(!(v>=30))return toast('Podaj kalorie');
     const f=samoK($('#q').value.trim()+' '+v+' kcal');if(!f)return;cand=[f];A.quick({i:0},el)}, // nieznane danie: nazwa zostaje, kalorie jednym stuknięciem
@@ -1321,7 +1321,7 @@ const A={
       if(f.src==='online'&&!Object.values(S.foods).some(x=>(f.code&&x.code===f.code)||same(x.name,f.name))){const id=uid();S.foods[id]={id,u:Date.now(),name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g:s.g,...(f.code?{code:f.code}:{})}}
       const dd=day(cur,1),n0=dd.items.length;addItems(Array.from({length:n},()=>({name:f.name,...s})));const added=dd.items.slice(n0);
       adl=[...added.map(i=>i.id),...adl];render();A.add({m:addMeal,keep:1});const q=$('#q');if(q)pisz(q); // arkusz „Dodaj” zostaje otwarty z polem szukania: następny produkt bez ponownego „+ Dodaj”
-      toast('Dodano: '+f.name+', '+gf(s.g)+' g'+(n>1?' × '+n:''),()=>{dd.items=dd.items.filter(i=>!added.includes(i));put('days',dd.id);render();if($('#fl'))flist()});return piecP(added,pick.q)}
+      toast('Dodano: '+f.name+', '+gf(s.g)+' g'+(n>1?' × '+n:''),()=>{okoW&&okoW();dd.items=dd.items.filter(i=>!added.includes(i));put('days',dd.id);render();if($('#fl'))flist()});return piecP(added,pick.q)}
     close();render()},
   nset(d){pick.n=Math.max(1,Math.min(50,(pick.n||1)+(+d.n)));$('#nn').textContent=pick.n;$('#gl').textContent=pick.n>1?'Gramy na sztukę':'Ilość w gramach';pv()},
   kkSave(){const i=pick&&pick.edit;if(!i||wrong([[$('#kk'),'kalorie',5000]]))return;const v=num($('#kk').value);if(!(v>0))return toast('Podaj kalorie');close();setK(i,v)},

@@ -9,6 +9,7 @@ for(const t of['posiłek','piekarnika','z dodatkami','poprostu','ulubiony','rodz
 for(const[t,n,z]of[['dwa smażone','Jajka sadzone (2 szt.)','dwa smażone jajka i kawa'],['zero','Cola zero','cola, znaczy zero'],['2 kromki żytniego','Chleb żytni','pasta jajeczna, 2 kromki żytniego'],['mała czarna','Kawa czarna','mała czarna i sernik'],['pora','Por','sałatka z pora i jajka'],['dwa świeże pączki','Pączek z nadzieniem','dwa świeże pączki']])ok(!N.niePokarm(t,n,z),`„${z}”: ${n} zostaje`);
 for(const[t,n,z]of[['dziki','Dzik pieczony','ryż dziki i kurczak'],['pora','Por','jajko, teraz pora na sen'],['gotowy','Kisiel gotowy','gotowy obiad z pudełka']])ok(N.niePokarm(t,n,z),`„${z}”: to nie ${n}`);
 const DB={L:fs.readFileSync(__dirname+'/../produkty.txt','utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>({name:l.split('|')[1]||'',n:nz(l.split('|')[1]||'')}))};
-for(const t of['sprite','oshee','twix','snickersa','frugo','grześki','almette','monster','tortellini'])ok(!N.niePokarm(t)&&!N.rzadka(t,DB),`„${t}” idzie do szukania`);
+for(const t of['sprite','oshee','twix','snickersa','frugo','grześki','almette','monster','tortellini','3bit'])ok(!N.niePokarm(t)&&!N.rzadka(t,DB),`„${t}” idzie do szukania`);
 for(const t of['uklad','postacie','spróbuj','wniosek'])ok(N.rzadka(t,DB),`„${t}”: jedna taka nazwa w bazie to za mało`);
+ok(N.zwykle1('jedna')&&!N.zwykle1('kawa'),'„jedna i druga kawa”: o „jedna” nie ma co pytać');
 console.log(zle?zle+' FAILED':'ALL PASSED');process.exit(zle?1:0)})();

@@ -3,7 +3,7 @@
      jadl(nazwa): czy to danie było już w dzienniku; takie dostaje małą premię
      znane: [{v: wektor, n: nazwa}] ze zdjęć, przy których człowiek sam wskazał danie; podobne zdjęcie od razu podpowiada to samo, także własny produkt spoza listy
    Pomiar na 760 zdjęciach 76 dań z internetu (Food500Cap), 200 możliwych odpowiedzi, dobre danie na pierwszym miejscu, w trójce i w piątce:
-   samo zdjęcie 66, 87 i 91%; gdy danie jest w dzienniku 78, 93 i 95%; po trzech wskazanych zdjęciach takiego dania 87, 96 i 98%. Bez DOM. Test: tests/oko.js. */
+   samo zdjęcie 66, 87 i 91%; gdy danie jest w dzienniku 78, 93 i 95%; po trzech wskazanych zdjęciach takiego dania (i po trzy z 25 innych) 85, 95 i 97%. Bez DOM. Test: tests/oko.js. */
 export const DL=512;
 const PREMIA=.02,OD=.55,PEWNE=.9,WAGA=.6; // OD: od tego podobieństwa zapamiętane zdjęcie się liczy, PEWNE: od tego jest prawie takie samo
 const norm=v=>{let s=0;for(const x of v)s+=x*x;s=Math.sqrt(s)||1;return Float32Array.from(v,x=>x/s)};

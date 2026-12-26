@@ -2041,7 +2041,14 @@
   "{0}: zrobiona": "{0}: done",
   "Trening trwa dalej": "Workout resumed",
   "Nieodhaczone:": "Not ticked off:",
-  ". Przytrzymaj „Zakończ” albo stuknij jeszcze raz": ". Hold “Finish” or tap again"
+  ". Przytrzymaj „Zakończ” albo stuknij jeszcze raz": ". Hold “Finish” or tap again",
+  "Zapisany trening da się dokończyć": "Finish a saved workout",
+  "Brakujące serie czekają w „Popraw serie”, wystarczy ptaszek. Dopiszesz tam też serię, ćwiczenie albo „Zabrakło sił”.": "Missing sets are waiting in “Edit sets”, just tick them. You can also add a set, an exercise or “Too tired” there.",
+  "Trening › zapisany trening › Popraw serie": "Training › saved workout › Edit sets",
+  "Pokaże się po pierwszym zapisanym treningu": "Shows up after your first saved workout",
+  "Minutnik do mrożonej pizzy": "Timer for a frozen pizza",
+  "Dodaj mrożoną pizzę, frytki albo paluszki, a obok „Cofnij” stanie „Minutnik”. Dzwoni, gdy Szlif zostaje na ekranie.": "Add a frozen pizza, fries or fish fingers and a timer button appears next to “Undo”. It rings while Szlif stays on the screen.",
+  "mrożona pizza": "frozen pizza"
  },
  "bez": [
   "Good Lood",
@@ -3263,7 +3270,11 @@
   ".ewx",
   "data-f=\"{0}:{1}:{2}\" data-l=\"{3}\" data-st=\"{4}\"",
   ".wkb [data-a=finish]",
-  "tr-trz"
+  "tr-trz",
+  "piec",
+  "#sheet .ewx .set:not(.done):not(.sethead)",
+  "#sheet .tr-ewc",
+  "dokoncz"
  ],
  "porcje": {
   "puszka": "can",

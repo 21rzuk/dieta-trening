@@ -8,7 +8,7 @@ const POS='(?:(?:drugi[ea]|ii|i|pierwsz[ea]|1|2)[.]? +)?(?:śniada|sniada|śniad
 const NAG='((?:śniadani[ea]|obiad|obiadokolacj[ae]|lunch|kolacj[ae]|przekąsk[aię]|podwieczorek|deser)[^\\S\\n]*[:–-]?[^\\S\\n]*)',KC='(?:ok(?:oło|[.])? *|~ *|razem *|= *)?\\d{2,4} *k?cal\\p{L}*[.]?';
 // kto je, gdy nie ja; „mąż zrobił naleśniki” to dalej moje naleśniki
 const KTO='(?:mąż|mężowi|małżonek|żona|żonie|narzeczon\\p{L}+|chłopak|dziewczyna|syn|synek|synowi|córka|córeczka|córce|dziecko|dziecku|dzieci|dzieciaki|dzieciom|teściowa|teściow[iy]|teść|brat|siostra|współlokator\\p{L}*|(?:cała )?rodzin(?:a|ka|ie|ce)|reszta (?:rodziny|domu|towarzystwa)|domownicy|domownikom|goście|gościom|wnuk\\p{L}*|wnuczka)',
-  DLA='dla (?:męża|żony|syna|synka|córki|córeczki|dziecka|dzieci|dzieciaków|brata|siostry|teściów|rodziny|rodzinki|gości|domowników|psa|kota)',
+  DLA='dla (?:męża|żony|syna|synka|córki|córeczki|dziecka|dzieci|dzieciaków|brata|siostry|teściów|(?:rodziny|rodzinki|gości|domowników)(?=.*(?:dla mnie|[ ,]ja ))|psa|kota)',
   // „mąż zupa”, „żona mizeria”: „z”, „mi” i „i” to całe słowa, a nie początki nazw jedzenia; „siostra zamówiła sushi” to dalej moje sushi
   NIE_JE='(?![^,;.\\n]* (?:ze mną|z nami)(?!\\p{L}))(?![^.\\n]*[ ,](?:ja|mnie|mi) (?:drug|reszt|też|pół|poło|tyle|pozosta|to samo|dojad|dokoń|po nim|po niej))(?! *(?!(?:zjad|dojad|wypi)(?:ł|ła|ło|ły|li)(?!\\p{L})|zjedli)(?:(?:mi|mnie|też|z|ze|i|nie|się|był|była|było|ma)(?!\\p{L})|z\\p{L}*(?:ł|ła|ło|li|ły)(?!\\p{L})|(?:zrobi|ugotowa|upiek|usmaży|kupi|przyni|przygotowa|poda|namówi|zjad|dojad|dojeść|odda|zabra|wzi|podziel|mówi|robi|gotuj|dał|przywi)\\p{L}*))';
 const KROKI=[

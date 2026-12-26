@@ -29,7 +29,8 @@ const REGULY={
   'maly-przycisk':['drobiazg','Pole dotyku poniżej 44 px (zalecenie Apple)'],'drobny-tekst':['drobiazg','Tekst mniejszy niż 11,5 px'],'przycisk-bez-nazwy':['drobiazg','Przycisk bez nazwy dla czytnika ekranu'],'pole-bez-nazwy':['drobiazg','Pole bez nazwy dla czytnika ekranu'],
   'dlugie-przewijanie':['drobiazg','Bardzo długi ekran'],'sciana-tekstu':['drobiazg','Ściana tekstu'],
 };
-const TEKSTY=['jajko','skyr','Żółć','kurczak pieczony z ryżem i warzywami na parze w sosie własnym','<img src=x onerror="window.__xss=1">','🍕','  ','"\'&','a'],LICZBY=['82,5','8','0','','-5','99999','12.5','abc','1,2,3','100'];
+// po angielsku „egg”: polską nazwę wersja angielska sama tłumaczy przy następnym otwarciu, co wyglądałoby na zmianę danych po „Cofnij”
+const TEKSTY=[arg('start','').startsWith('en')?'egg':'jajko','skyr','Żółć','kurczak pieczony z ryżem i warzywami na parze w sosie własnym','<img src=x onerror="window.__xss=1">','🍕','  ','"\'&','a'],LICZBY=['82,5','8','0','','-5','99999','12.5','abc','1,2,3','100'];
 
 const znalezione=new Map(),widziane=new Map(),podsumowanie=[],losowe=new Set();let akcje=0,tel;
 async function zglos(p,o,regula,ekran,el,opis,kroki,n){

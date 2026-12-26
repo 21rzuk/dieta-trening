@@ -5,7 +5,7 @@
    Pomiar na 760 zdjęciach 76 dań z internetu (Food500Cap), 200 możliwych odpowiedzi, dobre danie na pierwszym miejscu, w trójce i w piątce:
    samo zdjęcie 66, 87 i 91%; gdy danie jest w dzienniku 78, 93 i 95%; po trzech wskazanych zdjęciach takiego dania 87, 96 i 98%. Bez DOM. Test: tests/oko.js. */
 export const DL=512;
-const PREMIA=.02,OD=.55,WAGA=.25; // OD: od tego podobieństwa dwa zdjęcia uchodzą za to samo danie
+const PREMIA=.02,OD=.55,PEWNE=.9,WAGA=.25; // OD: od tego podobieństwa zapamiętane zdjęcie się liczy, PEWNE: od tego jest prawie takie samo
 const norm=v=>{let s=0;for(const x of v)s+=x*x;s=Math.sqrt(s)||1;return Float32Array.from(v,x=>x/s)};
 const ilo=(a,b,p=0)=>{let s=0;for(let i=0;i<DL;i++)s+=a[i]*b[p+i];return s};
 const dlug=new WeakMap; // długości wektorów opisów liczą się raz
@@ -13,8 +13,11 @@ function dl(W){let d=dlug.get(W);if(!d){d=new Float32Array(W.length/DL);for(let 
 export function wybierz(v,W,nazwy,{jadl=()=>false,znane=[]}={}){
   const q=norm(v),D=dl(W),m=new Map;let nic=null,ns=-1,js=-1;
   nazwy.forEach((n,i)=>{const s=ilo(q,W,i*DL)/D[i];if(n[0]==='-'){if(s>ns){ns=s;nic=n.slice(1)}}else{js=Math.max(js,s);m.set(n,s+(jadl(n)?PREMIA:0))}});
-  const naj=new Map;for(const z of znane){const s=ilo(q,norm(z.v));if(s>OD)naj.set(z.n,Math.max(naj.get(z.n)||0,s))}
-  for(const[n,s]of naj)m.set(n,(m.get(n)??js-.02)+WAGA*(s-OD)); // własny produkt nie ma opisu, więc startuje tuż pod najlepszym
+  const naj=new Map;for(const z of znane){const s=ilo(q,norm(z.v));if(s>(naj.get(z.n)||OD))naj.set(z.n,s)}
+  /* Zdjęcia robione przy tym samym stole są podobne same z siebie (różne talerze 0,77, ten sam 0,97), więc przy trzech i więcej liczy się tylko to, co ponad środek.
+     Bez tego po 20 zapamiętanych daniach nowe danie mieściło się w piątce 51 razy na 100 zamiast 87. */
+  const A=[...new Set([...naj.values()].map(s=>s.toFixed(4)))].sort(),tlo=A.length>2?+A[A.length>>1]+.03:OD;
+  for(const[n,s]of naj)if(s>PEWNE||s>tlo)m.set(n,(m.get(n)??js-.02)+WAGA*(s-(s>PEWNE?OD:tlo))); // własny produkt nie ma opisu, więc startuje tuż pod najlepszym
   return{nic:ns>js&&!([...naj.values()].some(s=>s>.8))?nic:null,L:[...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}}
 /* Pamięć wskazanych zdjęć: same wektory (po 512 bajtów), bez zdjęć. Tekst, bo leży w localStorage. */
 export const zapisz=(L,v,n,ile=120)=>{const q=norm(v);let m=0;for(const x of q)m=Math.max(m,Math.abs(x));return[...L.filter(z=>!(z.n===n&&ilo(q,norm(z.v))>.97)),{n,v:Int8Array.from(q,x=>Math.round(x/m*127))}].slice(-ile)};

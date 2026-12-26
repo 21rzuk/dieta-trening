@@ -15,6 +15,11 @@ const v=mix('Gulasz wieprzowy','Leczo',.49);ok(wybierz(v,W,DANIA).L[0]==='Gulasz
 ok(wybierz(v,W,DANIA,{jadl:n=>n==='Leczo'}).L[0]==='Leczo','przy prawie remisie wygrywa to, co już było w dzienniku');
 const z=zapisz([],v,'Zupa babci');ok(wybierz(v,W,DANIA,{znane:z}).L[0]==='Zupa babci','wskazany własny produkt wraca na górę przy takim samym zdjęciu');
 ok(wybierz(op('Sernik'),W,DANIA,{znane:z}).L[0]==='Sernik','a przy innym zdjęciu nie przeszkadza');
+{ // Ten sam stół: zdjęcia mają wspólne tło (podobieństwo ok. 0,78, jak na 30 prawdziwych talerzach z jednego stołu), a zapamiętane dania nie mogą wypchnąć nowego z piątki.
+let r=5;const szum=()=>jeden(Float32Array.from({length:DL},()=>{r=(r*1103515245+12345)%2147483648;return r/2147483648-.5})),T=DANIA.filter(n=>n[0]!=='-'),stol=szum(),jak=Object.fromEntries(T.map(n=>[n,szum()])),foto=(n,z=.18)=>{const o=jeden(op(n)),s=szum();return o.map((x,i)=>x*.2+stol[i]*.87+jak[n][i]*.45+s[i]*z)};
+const w5=(n,k)=>wybierz(foto(n),W,DANIA,{znane:k}).L.slice(0,5).includes(n),stare=T.slice(0,20),nowe=T.slice(20).filter(n=>w5(n,[])),P=stare.reduce((P,n)=>zapisz(P,foto(n),n),[]),ile=nowe.filter(n=>w5(n,P)).length;
+ok(nowe.length>50&&ile>nowe.length*.9,'dwadzieścia dań zapamiętanych przy tym samym stole nie wypycha nowych z piątki',[ile,nowe.length]);
+ok(stare.every(n=>wybierz(foto(n),W,DANIA,{znane:P}).L[0]===n),'a każde z nich przy drugim zdjęciu jest pierwsze',stare.filter(n=>wybierz(foto(n),W,DANIA,{znane:P}).L[0]!==n))}
 const t=zTekstu(naTekst(z));ok(t.length===1&&t[0].n==='Zupa babci'&&t[0].v.every((x,i)=>x===z[0].v[i]),'zapis i odczyt nic nie gubi');
 ok(zapisz(z,v,'Zupa babci').length===1,'to samo zdjęcie nie zajmuje miejsca drugi raz');let d=[];for(let i=0;i<130;i++)d=zapisz(d,op(DANIA[i]),'x'+i);ok(d.length===120&&d[119].n==='x129','najwyżej 120 zdjęć, najstarsze wypadają');
 ok(zTekstu('śmieci').length===0&&zTekstu(null).length===0,'zepsuty zapis to pusta pamięć');

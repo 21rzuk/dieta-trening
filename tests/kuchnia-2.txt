@@ -1,0 +1,12 @@
+# garnek: zdania, w których nazwa dania, domownicy albo dwie porcje mylą zwykły wpis (osobno, bo inne testy czytają kuchnia.txt bez rozdzielania garnka)
+# druga runda (26 gru, garnek-7)
+ulepiłam pierogów z kilograma mąki i kilograma twarogu wyszło sto sztuk zjadłam osiem => 100/8 | ^maka 80 80; ^twarog 80 80
+naleśniki z 400 gram mąki trzech jajek i pół litra mleka wyszło piętnaście mąż zjadł sześć a ja cztery => 15/4 | ^maka 106 107; ^jajk 40 45; ^mleko 133 134
+gotuję kaszotto dwa woreczki kaszy pęczak 300 gram pieczarek kostka fety na trzy porcje zjem jedną teraz jedną wieczorem => 3/2 | jeczm 130 135; pieczar 200 200; feta 130 190
+usmażyłem dwanaście jajek i dwadzieścia plasterków boczku dla całej rodziny jest nas czworo => 4/1 | ^jajk 140 160; ^boczek 40 120
+pulled pork z dwóch kilo karkówki po upieczeniu zostało kilo dwieście zjadłem trzysta gramów => 4/1 | karkow 500 500
+zrobiłam sałatkę grecką z dwóch ogórków czterech pomidorów i kostki fety zjadłam jedną trzecią resztę zjadł mąż => 3/1 | ^ogor 80 140; ^pomidor 150 210; ^feta 60 95
+makaron z tuńczykiem pół kilo makaronu dwie puszki tuńczyka słoik sosu pomidorowego podzieliłam na pięć pudełek zjadłam jedno => 5/1 | ^makaron.*such 100 100; tunczyk 45 75; sos pomid 60 110
+ciasto czekoladowe tabliczka gorzkiej czekolady kostka masła cztery jajka szklanka cukru pokrojone na szesnaście kawałków zjadłem trzy => 16/3 | czekol 18 20; ^maslo 37 38; ^jajk 37 42; ^cukier 38 43
+gotuję zupę ziemniaki pół kilo marchewka dwie sztuki i kurczak 300 gram na sześć osób => 6/1 | ^ziemn 83 84; ^marchew 13 40; kurcz 50 50
+fasolka pół kilo, kiełbasa 300 gram, na cztery osoby => 4/1 | ^fasol 125 125; ^kielb 75 75

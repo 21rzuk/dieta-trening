@@ -557,3 +557,4 @@ Szluksy handlami 36, 3 x 15 |  |  | Szrugsy z hantlami: 36x15*3
 Ława 3x8,3x10 |  |  | Wyciskanie sztangi na ławce: -x8*3 -x10*3
 ława 80 8,8,3x10 |  |  | Wyciskanie sztangi na ławce: 80x8*2 80x10*3
 suwnica 4x10 po 122,5 kg |  |  | Wypychanie na suwnicy: 122.5x10*4
+wznosy bokiem 3x12 po 7,5 kg na jedną rękę |  |  | Wznosy bokiem: 7.5x12*3

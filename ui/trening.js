@@ -1,13 +1,15 @@
 /* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
-import {S,wsorted} from '../core/state.js?v=1.45.0';
-import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.45.0';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.45.0';
-import {label,prosto,setTxt} from '../core/plyty.js?v=1.45.0';
-import {albumOf,count} from './albumy.js?v=1.45.0';
-import {pas} from './pas.js?v=1.45.0';
-import {klocek} from './klocki.js?v=1.45.0';
+import {S,wsorted} from '../core/state.js?v=1.47.0';
+import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.47.0';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.47.0';
+import {label,prosto,setTxt} from '../core/plyty.js?v=1.47.0';
+import {albumOf,count} from './albumy.js?v=1.47.0';
+import {pas} from './pas.js?v=1.47.0';
+import {para} from '../core/superseria.js?v=1.47.0';
+import {ileNie} from '../core/niezrobione.js?v=1.47.0';
+import {klocek} from './klocki.js?v=1.47.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
@@ -27,7 +29,7 @@ export const serTx=(n,L)=>{const g=[];for(const s of L){const w=num(s.w)>0?(BWX.
 /* Zapisany trening stoi na plakacie swojego planu zamiast sztangi, bo szuka się go właśnie tutaj, a krążki są już niepotrzebne: dzisiejszy, dopiero co powiedziany za inny dzień (zap)
    i ten z tego tygodnia, gdy plan ma stały dzień. Plan bez stałego dnia może wypaść drugi raz w tygodniu, więc zostaje przy nim sztanga. Trening spoza planów widać na plakacie domyślnym (sam). */
 const dzis=(x,zap,sam)=>{const L=wsorted().filter(w=>w.end&&!w.kind&&!w.imp),d=w=>w.date===today()||w.id===zap;return x&&L.find(w=>same(w.name,x.name)&&(d(w)||x.d!=null&&w.date>=monday()))||(sam||!x)&&L.find(w=>d(w)&&(!x||!plany().some(q=>same(q.name,w.name))))||null};
-const zrob=w=>{const n=w.ex.length-3;return`<button class="tr-zr" data-a="showW" data-id="${esc(w.id)}"><span><small>${w.date===today()?'Zapisane dziś':'Zapisane: '+esc(dlabel(w.date))+', '+dshort(w.date)}</small>${w.ex.slice(0,n>1?3:4).map(e=>`<span>${esc(label(e.name))} <b>${esc(serTx(e.name,e.sets))}</b></span>`).join('')}${n>1?`<small>+ ${cw(n)}</small>`:''}</span>${GO}</button>`};
+const zrob=w=>{const n=w.ex.length-3;return`<button class="tr-zr" data-a="showW" data-id="${esc(w.id)}"><span><small>${w.date===today()?'Zapisane dziś':'Zapisane: '+esc(dlabel(w.date))+', '+dshort(w.date)}</small>${w.ex.slice(0,n>1?3:4).map(e=>`<span>${esc(label(e.name))} <b>${esc(serTx(e.name,e.sets))}</b></span>`).join('')}${n>1?`<small>+ ${cw(n)}</small>`:''}${(w.nie||[]).some(e=>!e.zs)?`<small>Nieodhaczone: ${ser(ileNie(w))}</small>`:''}</span>${GO}</button>`};
 const roz=(n,t)=>{const L=t.L;if(!L)return'Twój ciężar na start';if(t.jak)return'';const d=t.w-L.w; // zmiana względem ostatniego razu, krótko
   if(t.why==='przerwa')return'lżej po przerwie';if(t.why==='lzej')return'lżejszy tydzień';
   if(d>1e-6)return'+'+nb(kg(d)+' kg');if(d<-1e-6)return'−'+nb(kg(-d)+' kg');
@@ -42,7 +44,7 @@ function plakat(x,now,on,cicho,zr){ // on: rozwinięty klocek (jego ciężar sto
   const E=x.ex.map(e=>({...e,t:cel(e)})),b=on!=null&&E[on]&&naGryf(E[on])?E[on]:E.find(naGryf),maja=new Set(x.ex.map(e=>nz(e.name)));
   return`<div class="plk${cicho?' cicho':''}"><p class="plt"><i>${zr&&same(zr.name,x.name)&&zr.date===today()?'Zrobiony dziś':tasma(x,now)}</i><span>${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12||slowo(x.name)>10?'dl':''}">${lam(x.name)}</h2>`+
     (zr?zrob(zr):b?`<div class="szb">${szb(b)}</div>`:'')+
-    (zr?'<p class="tr-nast">Następnym razem</p>':'')+`<div class="pll" data-id="${esc(x.id)}">${E.map((e,i)=>klocek(e,i,wiersz(e,e.t),on===i,maja)).join('')}</div><div class="klx"><button class="kla" data-a="klAdd">${PLUS}Dodaj ćwiczenie</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Nazwa i dzień: ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div></div>`}
+    (zr?'<p class="tr-nast">Następnym razem</p>':'')+`<div class="pll" data-id="${esc(x.id)}">${E.map((e,i)=>{const j=para(E,i);return klocek(e,i,wiersz(e,e.t),on===i,maja,j<0?0:j>i?1:2)}).join('')}</div><div class="klx"><button class="kla" data-a="klAdd">${PLUS}Dodaj ćwiczenie</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Nazwa i dzień: ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div></div>`}
 const cardioN=()=>{const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0];return ch?ch.name:l?l.name:'Basen'};
 function plakatC(now){ // basen albo inne cardio: minuty i zapis są na pulpicie
   const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0],n=cardioN(),tu=cardios().some(w=>w.date===today());

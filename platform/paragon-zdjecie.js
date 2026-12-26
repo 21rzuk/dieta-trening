@@ -4,16 +4,16 @@
    czytajZdjecie(plik, postep) oddaje tekst linia po linii, taki sam jak wklejony, do sprawdz(tekst).
    uklad(kawałki) może oddać własny tekst, gdy to nie paragon (zrzut z core/paragon.js: lista zamówienia). */
 const PV='m1',VP=new URL('../vendor/paragon/',import.meta.url).href,url=n=>VP+n+'?v='+PV; // zmień PV po podmianie plików w vendor/paragon
-const PLIKI={ort:url('ort.wasm.min.mjs'),mjs:url('ort-wasm-simd-threaded.mjs'),wasm:[url('ort-wasm-simd-threaded.wasm'),14848852],linie:[url('linie.onnx'),1780590],litery:[url('litery.onnx'),8066518]};
+const PLIKI={ort:url('ort.wasm.min.mjs'),mjs:url('ort-wasm-simd-threaded.mjs'),wasm:[url('ort-wasm-simd-threaded.wasm'),14848852],modele:{linie:[url('linie.onnx'),1780590],litery:[url('litery.onnx'),8066518]}};
 export const MB=25;
-export const wPamieci=async()=>{try{return(await Promise.all([PLIKI.wasm[0],PLIKI.linie[0],PLIKI.litery[0]].map(u=>caches.match(u)))).every(Boolean)}catch(e){return false}}; // czy pliki są już pobrane
+export const wPamieci=async()=>{try{return(await Promise.all([PLIKI.wasm[0],PLIKI.modele.linie[0],PLIKI.modele.litery[0]].map(u=>caches.match(u)))).every(Boolean)}catch(e){return false}}; // czy pliki są już pobrane
 let wt=null,nr=0,cisza=0; // wt: {w: Worker, cz: czekający, gotowy, znaki, ile}
 function zamknij(e){const o=wt;wt=null;if(o){o.w.terminate();for(const c of o.cz.values())c.nie(e||new Error('zamknięty'))}}
 function pytaj(o,q,dane){return new Promise((tak,nie)=>{const id=++nr;o.cz.set(id,{tak,nie});o.w.postMessage({...q,id,dane},dane?[dane.buffer]:[])})}
 let slucha=null;
 export function przygotuj(maks=16384){ // maks: limit pamięci czytnika w stronach po 64 KB (16384 = 1 GB)
   if(wt)return wt.gotowy;
-  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.45.0',import.meta.url),{type:'module'}),cz:new Map};
+  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.47.0',import.meta.url),{type:'module'}),cz:new Map};
   o.w.onmessage=({data:d})=>{if(d.ile!=null)return slucha&&slucha(d.ile,d.z);const c=o.cz.get(d.id);o.cz.delete(d.id);if(c)d.ok?c.tak(d):c.nie(new Error(d.blad))};
   o.w.onerror=e=>{if(wt===o)zamknij(new Error(e.message||'wątek'))};
   o.gotowy=Promise.all([fetch(url('litery.txt')).then(r=>{if(!r.ok)throw new Error('litery '+r.status);return r.text()}),pytaj(o,{typ:'start',pliki:PLIKI,maks})])

@@ -144,7 +144,7 @@ pulpety z kurczaka i ryż|pulpety w sosie pomidorowym=250;ryz bialy ugotowany=20
 gulasz z kaszą i ogórkiem|gulasz wolowy=300;kasza gryczana ugotowana=150;ogorek=150
 sałatka grecka z chlebem|salatka grecka=350;chleb pszenny=35
 sałatka grecka i kurczak|salatka grecka=350;piers z kurczaka pieczona=150
-pierogi z mięsem i kapustą|pierogi z miesem=300;kapusta zasmazana=150
+pierogi z mięsem i kapustą|pierogi z miesem=300
 leczo z ryżem|leczo=300;ryz bialy ugotowany=200
 rosół z makaronem i kurczak z ziemniakami|rosol z makaronem=400;piers z kurczaka pieczona=150;ziemniaki=250
 zupa ogórkowa i naleśniki z serem|zupa ogorkowa=350;nalesniki z serem=200
@@ -291,3 +291,93 @@ tost pół na pół (żółty ser, masło orzechowe)|chleb tostowy=25;ser zolty 
 sok z pomarańczy, kiwi|sok pomaranczowy=250;kiwi=75
 chleb z pestkami słonecznika, orzechy włoskie|chleb wieloziarnisty=40;orzechy wloskie=30
 chleb z pestkami dyni i słonecznika z masłem|chleb wieloziarnisty=40;maslo=10
+krem z cukinii|krem z cukinii=350
+krem z porów i ziemniaków|krem z pora=350
+krem z marchewki z imbirem i grzankami|krem z marchewki=350;grzanki=20
+krem marchewkowy|krem z marchewki=350
+krem z buraka|krem z burakow=350
+krem z buraków z kozim serem|krem z burakow=350;ser kozi miekki=30
+krem z białych warzyw|krem z bialych warzyw=350
+krem z groszku|krem z zielonego groszku=350
+krem z batatów|krem z batatow=350
+krem z selera|krem z selera=350
+krem z papryki|krem z papryki=350
+zupa cukiniowa|krem z cukinii=350
+zupa szparagowa|krem ze szparagow=350
+zupa ze szpinaku|krem ze szpinaku=350
+zupa kukurydziana|krem z kukurydzy=350
+na obiad porowa i kotlet|krem z pora=350;kotlet mielony=120
+krem z cukinii, makaron z cukinią|krem z cukinii=350;makaron ugotowany=250;cukinia=200
+krem z cukinii i ciasto marchewkowe|krem z cukinii=350;ciasto marchewkowe=100
+zupa miso z tofu|zupa miso=300
+200 g kremu z cukinii|krem z cukinii=200
+krem czekoladowy|krem czekoladowo-orzechowy=20
+krem z soczewicy|zupa soczewicowa z szynka=262
+krem z cebuli|zupa cebulowa=350
+barszcz z łyżką ziemniaków|barszcz czerwony=250;ziemniaki=45
+schabowy z dwiema łyżkami ziemniaków|kotlet schabowy panierowany=150;ziemniaki=90
+zupa pomidorowa z łyżką ryżu|zupa pomidorowa=400;ryz bialy ugotowany=30
+schabowy z kawałkiem sera|kotlet schabowy panierowany=150;ser zolty gouda=30
+burger z plastrem sera|burger domowy=300;ser zolty gouda=20
+gulasz z kawałkiem chleba|gulasz wolowy=300;chleb pszenny=35
+żurek z łyżką kapusty|zurek z kielbasa i jajkiem=400;kapusta biala=30
+zupa z kawałkami kurczaka|zupa pomidorowa=400
+surówka z buraków, ogórków i cebuli|burak=100;ogorek=150;cebula=60
+surówka z buraka, cebuli i pora|burak=100;cebula=60;por=100
+surówka z selera, jabłka i rodzynek|seler korzeniowy=100;jablko=364;rodzynki=30
+mięso / ryż / warzywa|mieso garmazeryjne=100;ryz bialy ugotowany=200;mieszanka warzyw mrozona=200
+jabłka / banany / batonik|jablko=364;banan=236;baton proteinowy=60
+kurczak/ryż/brokuł|piers z kurczaka pieczona=150;ryz bialy ugotowany=200;brokul=200
+kurczak/ryż|piers z kurczaka pieczona=150;ryz bialy ugotowany=200
+kawa / herbata|kawa czarna=250;herbata czarna=250
+kawa/herbata|kawa czarna=250
+jabłko/pomarańcza|jablko=180
+naleśniki z sera, banana i orzechów|nalesniki z serem=200;banan=120;orzechy wloskie=30
+kanapka z orzechów, ogórka i pomidora|chleb pszenny=35;orzechy wloskie=30;ogorek=150;pomidor=150
+# przepis opowiedziany po daniu, nadzienie i zwykłe listy, z których nic nie może zginąć
+ciasteczka owsiane, robiłam z bananów, rodzynek i płatków owsianych|ciasteczka owsiane=25
+placek drożdżowy upieczony z mąki, jajek, masła i cukru, do tego kawa|drozdzowka=90;kawa czarna=250
+sernik na zimno, zrobiony z jogurtu i galaretki|sernik na zimno=120
+gulasz, robiłam z 500 g wołowiny, cebuli i papryki|gulasz wolowy=300
+pancakes zrobione z 50 g mąki, banana i jajka|maka pszenna=50;banan=120;jajko=100
+lasagne, robiłam z mięsem mielonym i szpinakiem|lasagne=350
+sernik, robiłam z twarogu i cukru, jabłko|sernik=120;jablko=180
+leczo, robiłam z cukinii i papryki, ser|leczo=300;ser zolty gouda=30
+schabowy robiony na smalcu z ziemniakami|kotlet schabowy panierowany=150;smalec=13;ziemniaki=250
+kurczak zrobiony z ryżem|piers z kurczaka pieczona=150;ryz bialy ugotowany=200
+leczo, składniki: papryka, cukinia, kiełbasa|leczo=300
+chili con carne, składniki: fasola, mięso mielone, kukurydza, a do tego ryż|chili con carne domowe=350;ryz bialy ugotowany=200
+ciasto marchewkowe, składniki: mąka, jajka, cukier, kurczak|ciasto marchewkowe=100;piers z kurczaka pieczona=150
+koktajl, składniki: kefir, truskawki, banan|kefir=250;truskawki=150;banan=120
+sałatka grecka pomidor ogórek feta oliwki|salatka grecka=350
+sałatka grecka, chleb, oliwki|salatka grecka=350;chleb pszenny=35;oliwki=30
+naleśniki mąka mleko jajko dżem|nalesniki (same)=150;dzem=20
+jajecznica trzy jajka masło szczypiorek|jajecznica na masle=165;szczypiorek=8
+jajecznica, dwa jajka na miękko|jajecznica na masle=150;jajko=100
+omlet, dwa jajka, szynka|omlet=110;szynka=30
+burger bułka wołowina ser sałata|bulka kajzerka=60;wolowina mielona 10%=150;ser zolty gouda=30;salata=50
+burger, bułka, szynka, ser|burger domowy=300;bulka kajzerka=60;szynka=30;ser zolty gouda=30
+burger, ser, ogórek, boczek|burger domowy=300;ser zolty gouda=30;ogorek=150;boczek=30
+zapiekanka, ser, boczek, papryka|zapiekanka=200;ser zolty gouda=30;boczek=30;papryka czerwona=150
+owsianka płatki owsiane mleko banan|platki owsiane=60;mleko 2%=250;banan=120
+wrap tortilla kurczak sałata sos czosnkowy|tortilla pszenna=62;piers z kurczaka pieczona=150;salata=50;sos czosnkowy=20
+pierogi z soczewicą|pierogi ruskie=300
+pierogi ze szpinakiem i fetą|pierogi ze szpinakiem=300
+pierogi z mięsem i jabłko|pierogi z miesem=300;jablko=180
+pierogi z mięsem i kapustą zasmażaną|pierogi z miesem=300;kapusta zasmazana=150
+pierogi z mięsem i surówką z kapusty|pierogi z miesem=300;surowka z kapusty (coleslaw)=150
+pierogi z jagodami i śmietaną|pierogi z jagodami=250;smietana 18%=30
+krokiety z kapustą i pieczarkami|krokiety z kapusta i grzybami=200
+krokiety z mięsem i ser|krokiety z miesem=200;ser zolty gouda=30
+papryka faszerowana mięsem mielonym i ryżem|papryka faszerowana=300
+papryka faszerowana i ryż|papryka faszerowana=300;ryz bialy ugotowany=200
+gołąbki z mięsem i ziemniakami|golabki z ryzem i miesem (bez sosu)=250;ziemniaki=250
+kapusta z grochem i grzybami|kapusta z grochem=150
+curry, składniki: kurczak, mleko kokosowe, papryka, ryż|curry (przyprawa)=2;piers z kurczaka pieczona=150;mleko kokosowe swieze=254;papryka czerwona=150;ryz bialy ugotowany=200
+omlet, składniki: szpinak, feta|omlet=120;szpinak=100;feta=30
+owsianka robiona z płatków i mleka, banan|owsianka na mleku=300;banan=120
+owsianka, składniki: płatki owsiane, jogurt, maliny|platki owsiane=60;jogurt naturalny=150;maliny=100
+makaron, składniki: ser, szpinak, kurczak|makaron ugotowany=250;ser zolty gouda=30;szpinak=100;piers z kurczaka pieczona=150
+kurczak, składniki: papryka, cebula|piers z kurczaka pieczona=150;papryka czerwona=150;cebula=60
+pierogi z kurczakiem i szpinakiem|pierogi ruskie=300
+pierogi z mięsem i kurczak|pierogi z miesem=300;piers z kurczaka pieczona=150

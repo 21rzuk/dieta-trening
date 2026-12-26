@@ -4,6 +4,10 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Diet'],['trening','Workout'],['postep','Calendar'],['ustaw','Settings']];
 const WSPOLNE=[
+  {v:'1.47.0',k:'rece',g:'trening',t:'Dumbbells: weight per hand',o:'Flyes, lateral raises and other dumbbell moves now say that the number is one dumbbell. Your old entries stay as they were.',w:'Training › an exercise with dumbbells',b:'Shows up on an exercise with dumbbells'},
+  {v:'1.47.0',k:'superseria',g:'trening',t:'Supersets, if you want them',o:'Two exercises back to back, for example biceps and triceps, with a rest only after both.',w:'Training › an exercise in your plan, or ⋯ next to an exercise during a workout',b:'Shows up on an exercise in your plan'},
+  {v:'1.46.0',k:'dokoncz',g:'trening',t:'Finish a saved workout',o:'Missing sets are waiting in “Edit sets”, just tick them. You can also add a set, an exercise or “Too tired” there.',w:'Training › saved workout › Edit sets',b:'Shows up after your first saved workout'},
+  {v:'1.46.0',k:'piec',g:'dieta',t:'Timer for a frozen pizza',o:'Add a frozen pizza, fries or fish fingers and a timer button appears next to “Undo”. It rings while Szlif stays on the screen.',w:'Add › Search',q:'frozen pizza'},
   {v:'1.41.0',k:'menu',g:'dieta',t:'Just the calories from a menu',o:'For pizza, burgers and kebabs, pick one of three numbers or type your own. No grams needed.',w:'Add › Search',q:'pizza'},
   {v:'1.41.0',k:'cel',g:'dieta',t:'Calorie goal behind the ring',o:'Tap the ring at the top of Diet and drag the number.',w:'Diet › the ring'},
   {v:'1.41.0',k:'sasiad',g:'trening',t:'The next number in one tap',o:'Tap the number above or below on the wheel to take it.',w:'During a workout › at the bottom'},

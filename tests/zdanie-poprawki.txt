@@ -880,3 +880,9 @@ dwa udka kurczaka i frytki|^udko z kurczaka 240 360; ^frytki 100 200
 wątróbka z kurczaka i ziemniaki|^watrobka 80 160; ^ziemniaki 180 300
 skrzydełka z indyka i surówka|^skrzydlo indyka 150 250; ^surowka 100 200
 udo z kurczaka i kasza|^udko z kurczaka 120 180; ^kasza 130 220
+tort z kremem i kawa|^tort 100 150; ^kawa czarna 250 250
+biszkopt z kremem|^biszkopt 30 50
+pączek z kremem i kawa|^paczek z kremem 60 90; ^kawa czarna 250 250
+ciastka kakaowe z kremem i mleko|^ciastka kakaowe z kremem 20 40; ^mleko 200 260
+naleśniki z kremem|^nalesnik 100 200; ^krem czekolad 10 40
+krem z dyni i grzanki|^krem z dyni 250 450; ^(grzank|chleb) 10 80

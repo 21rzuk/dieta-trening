@@ -1,10 +1,10 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,r1,same,shift,today} from './util.js?v=1.45.0';
-import {plFood} from './jezyk.js?v=1.45.0';
-import {S} from './state.js?v=1.45.0';
-import {PODST,JEDN} from './podstawowe.js?v=1.45.0';
-import {DANIA} from './dania.js?v=1.45.0';
+import {dshort,num,nz,pd,r,r1,same,shift,today} from './util.js?v=1.47.0';
+import {plFood} from './jezyk.js?v=1.47.0';
+import {S} from './state.js?v=1.47.0';
+import {PODST,JEDN} from './podstawowe.js?v=1.47.0';
+import {DANIA} from './dania.js?v=1.47.0';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Chicken breast, uncooked|110|23|1.5|0|150
 Chicken breast, baked|165|31|3.6|0|150
@@ -491,7 +491,7 @@ export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęsts
    tylko z takim samym, surowy z nieopisanym. */
 export const GRP=[
   ['pasty',/maslo orzech|krem.*orzech|pasta orzech|nutell/],
-  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
+  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|^krem ze? |rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
   ['napoje',/^(sok|woda|wino|kawa|piwo)( |$)|(^|[^a-z])cola([^a-z]|$)|^napoj(?! (owsian|sojow|migdal|ryzow|kokos))|lemoniad|^herbat(?!ni)|energetyk|izoton|wodka/],
   ['orzechy',/orzech|orzeszk|migdal|nerkow|pistacj|makadami|pekan/],
   ['pestki',/pestk|slonecznik|siemie|(^| )chia|sezam|nasiona/],
@@ -551,14 +551,14 @@ export const COOKED=/pieczon|gotowan|z grilla|grillowan|sous vide|suszon|w plast
 export const PO='Center at least 74°C, no pink.',MI='Center at least 71°C.',WP='Center at least 63°C, rest for 3 min.',RY='Center 63°C, the flesh flakes easily.',MZ='Straight from the freezer.';
 export const PREP=[
   [/^zupka|zupa.*(instant|blyskawiczn|chinsk|w kubku)|nudle|noodle|ramen|(zupa|makaron|danie).*instant|instant.*(zupa|nudel|nudle|noodle)/,['Pour boiling water over||3–5 min covered']],
-  [/^(zupa|krem z (pomidor|dyni|brokul|marchew|pieczar|ziemniak|warzyw|cukini|kalafior|soczew|grosz|papryk|burak|seler|por)|barszcz|zurek|rosol|pomidorowa|ogorkowa|grochowka|kapusniak|flaki)/,['Pot|medium heat|5–8 min, stirring','Microwave|800 W|3–4 min, stir halfway through']],
+  [/^(zupa|krem ze? (pomidor|dyni|brokul|marchew|pieczar|ziemniak|warzyw|bialych warzyw|cukini|kalafior|soczew|grosz|zielonego grosz|papryk|burak|seler|por|szpinak|szparag|kukuryd|batat)|barszcz|zurek|rosol|pomidorowa|ogorkowa|grochowka|kapusniak|flaki)/,['Pot|medium heat|5–8 min, stirring','Microwave|800 W|3–4 min, stir halfway through']],
   [/^(bigos|golabk|gulasz|klopsik|pulpet|fasolka po bretonsku|leczo)/,['Pot|low heat|8–10 min, stirring','Microwave|800 W|3–5 min, stir halfway through']],
   [/lasagn/,['Oven|180°C|35–45 min from frozen, 25–30 min from the fridge','Microwave|800 W|5–7 min, pierce the film']],
   [/^(danie|dania)|(gotowe|mrozone) danie|danie gotowe/,['Microwave|800 W|4–6 min, pierce the film, stir halfway through','Oven|180°C|25–35 min'],'It should be hot in the center.'],
   [/mieszanka (warzyw|chinsk|meksyk|wlosk|orient|azjat|jarzyn|kompot)|warzywa (na patelni|mrozon)|mrozon.*warzyw|bukiet warzyw/,['Pan|medium heat|8–10 min, no thawing','Boiling|salted boiling water|6–8 min','Microwave|800 W|5–6 min, cover']],
   [/kurczakiem|indykiem|korma|pad thai|tikka|teriyaki|gyros|w sosie|potrawk|w bulce|hot ?dog|^lazanki z|sweet chili|slodko-kwasn|po (chinsku|tajsku|meksykansku|azjatycku)| z (puree|pure|ziemniak|ryzem|kasza|makaronem|warzywami|buraczk|frytkami)/,['Microwave|800 W|3–4 min, stir halfway through','Pan|medium heat|5–7 min, stirring'],'Ready meal: it should be hot in the center.'],
   [/nugget/,['Oven|200°C|15–20 min, turn halfway through','Airfryer|200°C|10–12 min'],MZ],
-  [/paluszki rybne|fish ?finger/,['Oven|220°C|15–18 min','Pan|medium heat|3–4 min per side','Airfryer|200°C|10 min'],MZ],
+  [/paluszki rybne|fish ?finger/,['Oven|220°C|13–18 min','Pan|medium heat|3–4 min per side','Airfryer|200°C|10 min'],MZ],
   [/frytki smazone/,['Deep fryer|175°C|3–4 min']],
   [/frytk|fries/,['Oven|220°C|15–20 min, turn halfway through','Airfryer|200°C|12–15 min'],MZ],
   [/pizz/,['Oven|220°C|12–15 min, preheated, middle rack'],'Frozen: straight from the freezer; thick crust usually takes longer.'],

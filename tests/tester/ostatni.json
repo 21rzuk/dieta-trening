@@ -1,8 +1,8 @@
 {
- "wersja": "1.45.0",
+ "wersja": "1.47.0",
  "liczby": {
   "blad": 0,
-  "niewygoda": 13,
+  "niewygoda": 12,
   "drobiazg": 2
  },
  "czasy": {
@@ -18,7 +18,7 @@
   "waga": 1,
   "seria": 2,
   "caly-trening": 6,
-  "koniec": 1,
+  "koniec": 2,
   "plan": 7,
   "basen": 2,
   "zakupy": 2,
@@ -26,14 +26,13 @@
  },
  "klucze": [
   "dlugie-przewijanie|div.top",
-  "komunikat-zaslania|[wipeAsk]",
+  "dluzej-niz-bylo|koniec",
   "martwe|[pas-n.gr k=zd]",
   "martwe|[pas-n.gr k=zk]",
   "martwe|[pas-n.gr k=zkd]",
   "schowane-pod-pulpitem|[editItem]",
   "schowane-pod-pulpitem|[exAdd]",
   "schowane-pod-pulpitem|[exOtw]",
-  "schowane-pod-pulpitem|[stWaga]",
   "sciana-tekstu|p.cap",
   "slaby-kontrast|[tickAll]",
   "slaby-kontrast|i",
@@ -62,7 +61,6 @@
    "#sp",
    "calcSave",
    "cel",
-   "celM",
    "celN",
    "close",
    "nstep n=-1 t=obw",
@@ -92,6 +90,7 @@
    "nwGo k=cardio",
    "nwGo k=cel",
    "nwGo k=dni",
+   "nwGo k=dokoncz",
    "nwGo k=etykieta",
    "nwGo k=historia",
    "nwGo k=jezyk",
@@ -105,18 +104,22 @@
    "nwGo k=menu",
    "nwGo k=miejsca",
    "nwGo k=mow",
+   "nwGo k=oko",
    "nwGo k=palec",
    "nwGo k=paragon",
+   "nwGo k=piec",
    "nwGo k=plan",
    "nwGo k=plyty",
    "nwGo k=podaj",
    "nwGo k=porcje",
    "nwGo k=pulpit",
+   "nwGo k=rece",
    "nwGo k=resztki",
    "nwGo k=ruchomy",
    "nwGo k=sedzia",
    "nwGo k=sila",
    "nwGo k=stol",
+   "nwGo k=superseria",
    "nwGo k=trening",
    "nwGo k=trmow",
    "nwGo k=wlasny",
@@ -130,10 +133,8 @@
   "Arkusz: Dane": [
    "backup",
    "close",
-   "hsDel",
    "hsNew",
    "imp",
-   "prvAsk",
    "settings",
    "wipeAsk"
   ],
@@ -154,6 +155,7 @@
   "Arkusz: Dodaj": [
    "#kin",
    "#q",
+   "#q b=pizza",
    "close",
    "kcDod",
    "kcInna",
@@ -197,6 +199,7 @@
   "Arkusz: Dodaj ćwiczenie": [
    "#xn",
    "close",
+   "ewWez",
    "exCzS",
    "exQuick",
    "exSave",
@@ -228,10 +231,6 @@
    "hsPl",
    "hsSave",
    "summary"
-  ],
-  "Arkusz: Historia jest w Szlifie": [
-   "close",
-   "hsUndo"
   ],
   "Arkusz: Historia treningów": [
    "close",
@@ -289,29 +288,19 @@
   ],
   "Arkusz: Nowy plan": [
    "#xn",
-   "#zpi",
    "#zpt",
    "close",
    "editR",
    "exCzS",
    "input",
-   "klKon",
    "klPick",
-   "klWpis",
    "podSkan",
    "presets",
    "select",
    "zpAlt",
-   "zpDel",
    "zpNew",
    "zpOpen",
-   "zpRep",
-   "zpRep n=5-8",
-   "zpRep n=6",
-   "zpRep n=max",
-   "zpSave",
-   "zpSer",
-   "zpSer n=-1"
+   "zpSave"
   ],
   "Arkusz: O aplikacji": [
    "close",
@@ -329,6 +318,10 @@
   ],
   "Arkusz: Popraw": [
    "close",
+   "ewCw",
+   "ewOk",
+   "ewSer",
+   "ewSil",
    "input",
    "saveEW"
   ],
@@ -355,7 +348,6 @@
   ],
   "Arkusz: Powitanie": [
    "close",
-   "lang",
    "obGo t=dieta",
    "obGo t=trening",
    "podDz",
@@ -374,12 +366,6 @@
    "promos f=all",
    "promos f=bialko",
    "promos f=dla"
-  ],
-  "Arkusz: Przywrócić wpisy?": [
-   "backup",
-   "close",
-   "prvGo",
-   "settings s=dane"
   ],
   "Arkusz: Skanuj": [
    "#code",
@@ -406,11 +392,20 @@
   ],
   "Arkusz: Stół": [
    "close",
+   "stGot",
    "stInne",
    "stPlus",
    "stSzuk",
    "stTal",
    "stTroche"
+  ],
+  "Arkusz: Superseria": [
+   "#xn",
+   "close",
+   "exCzS",
+   "ssInne",
+   "ssWez",
+   "ssZ"
   ],
   "Arkusz: Teksty licencji": [
    "close",
@@ -487,7 +482,6 @@
    "close",
    "exCzS",
    "exQuick",
-   "exSwapSave",
    "klPick",
    "klWpis",
    "newFood",
@@ -539,9 +533,11 @@
    "close",
    "exHold",
    "exNote",
-   "exSwap"
+   "exSwap",
+   "ssOt"
   ],
   "Dieta": [
+   "#okf",
    "add",
    "backup",
    "basX",
@@ -566,7 +562,6 @@
    "nwEnd",
    "nwGo",
    "pas-n.gr k=g",
-   "pas-n.gr k=kk",
    "pas-n.gr k=wt",
    "pop j=0",
    "pop j=1",
@@ -579,6 +574,7 @@
    "prop m=d",
    "prz-n",
    "prz-n.ot",
+   "prz-n.tu",
    "setGoal",
    "settings",
    "stWaga",
@@ -590,17 +586,13 @@
    "zak"
   ],
   "Trening": [
-   "addPack",
+   "#okf",
    "button",
    "button.klu",
    "cQuick",
    "cardio",
    "editR",
-   "exAdd",
-   "exOtw",
-   "finish",
    "histAll",
-   "hsNew",
    "klAdd",
    "klDel",
    "klInne",
@@ -616,20 +608,20 @@
    "pas-n.gr k=min",
    "prog",
    "progAll",
-   "restAdd",
-   "restSkip",
    "settings",
    "showW",
+   "ssOt",
+   "ssX",
    "start",
    "start id",
    "tab t=dieta",
    "tab t=trening",
    "trPlus",
    "trSel",
-   "tzMow",
-   "zpNew"
+   "tzMow"
   ],
   "Trening (w trakcie)": [
+   "#okf",
    "button",
    "exAdd",
    "exMenu",
@@ -640,7 +632,6 @@
    "input.z0 f=w",
    "restAdd",
    "restSkip",
-   "setAdd",
    "setSel",
    "tab t=dieta",
    "tab t=trening",

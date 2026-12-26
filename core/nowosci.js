@@ -4,6 +4,10 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
+  {v:'1.47.0',k:'rece',g:'trening',t:'Hantle na jedną rękę',o:'Przy rozpiętkach, wznosach bokiem i innych hantlach stoi teraz, że liczba to jeden hantel. Dawne wpisy zostają bez zmian.',w:'Trening › ćwiczenie z hantlami',b:'Pokaże się przy ćwiczeniu z hantlami'},
+  {v:'1.47.0',k:'superseria',g:'trening',t:'Superseria do wyboru',o:'Dwa ćwiczenia na zmianę, na przykład biceps i triceps, a przerwa dopiero po obu.',w:'Trening › ćwiczenie w planie, a w trakcie: ⋯ przy ćwiczeniu',b:'Pokaże się przy ćwiczeniu w planie'},
+  {v:'1.46.0',k:'dokoncz',g:'trening',t:'Zapisany trening da się dokończyć',o:'Brakujące serie czekają w „Popraw serie”, wystarczy ptaszek. Dopiszesz tam też serię, ćwiczenie albo „Zabrakło sił”.',w:'Trening › zapisany trening › Popraw serie',b:'Pokaże się po pierwszym zapisanym treningu'},
+  {v:'1.46.0',k:'piec',g:'dieta',t:'Minutnik do mrożonej pizzy',o:'Dodaj mrożoną pizzę, frytki albo paluszki, a obok „Cofnij” stanie „Minutnik”. Dzwoni, gdy Szlif zostaje na ekranie.',w:'Dodaj › Szukaj',q:'mrożona pizza'},
   {v:'1.41.0',k:'menu',g:'dieta',t:'Same kalorie z menu',o:'Przy pizzy, burgerze i kebabie wybierasz jedną z trzech liczb albo wpisujesz swoją. Gramów nie trzeba.',w:'Dodaj › Szukaj',q:'pizza'},
   {v:'1.41.0',k:'cel',g:'dieta',t:'Cel kalorii pod kołem',o:'Stuknij koło na górze Diety i przesuń liczbę palcem.',w:'Dieta › koło'},
   {v:'1.41.0',k:'sasiad',g:'trening',t:'Liczba obok jednym stuknięciem',o:'Na kole stuknij sąsiednią liczbę, a od razu ją weźmiesz.',w:'W treningu › na dole'},
@@ -34,6 +38,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.47.0',k:'oko',g:'dieta',t:'Zrób zdjęcie obiadu',o:'Szlif pokazuje, co to może być, a Ty stukasz w dobre. Zdjęcie nie wychodzi z telefonu. Za pierwszym razem pobiera się 40 MB.',w:'Dieta › aparat na dole'},
   {v:'1.45.0',k:'zwykle',g:'dieta',t:'„Śniadanie jak zwykle”',o:'Wpisuje to, co jesz najczęściej. Drugi częsty zestaw podmienisz jednym stuknięciem.',w:'Dieta › mikrofon',q:'śniadanie jak zwykle'},
   {v:'1.45.0',k:'resztki',g:'dieta',t:'Coś zostało na talerzu',o:'„Stek z frytkami, frytki zostały” albo „pizza, dwa kawałki zostały”: liczy się tylko to, co zjedzone.',w:'Dieta › mikrofon',q:'stek z frytkami, frytki zostały'},
   {v:'1.45.0',k:'cardio',g:'trening',t:'Basen i bieganie też na głos',o:'„Ława 3 serie po 10, 60 kilo, potem 20 minut basenu”. Jedzenie z tego samego zdania trafia na Dietę.',w:'Trening › mikrofon na dole'},

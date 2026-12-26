@@ -28,6 +28,7 @@ const zam=async()=>{await p.locator('#sheet .top [data-a=close]').tap();await p.
 await foto('Bigos');let L=await wiersze();ok(L.length===5&&/^Bigos/.test(L[0]),'zdjęcie: pięć propozycji, bigos pierwszy',L);
 await p.locator('#fl .qadd').first().tap();await p.waitForTimeout(500);ok(/Dodano: Bigos/.test(await p.locator('#toast').innerText()),'jedno stuknięcie wpisuje');ok(await p.locator('#sheet').isVisible(),'arkusz zostaje na drugą rzecz z talerza');
 ok(await p.evaluate(()=>JSON.parse(localStorage['fit.oko']).map(x=>x[0]).join())==='Bigos','wskazane danie zostaje w pamięci bez zdjęcia');
+{const n=()=>p.evaluate(()=>JSON.parse(localStorage['fit.oko']).map(x=>x[0]).join());await p.waitForTimeout(600);await p.locator('#fl .qadd').first().tap();await p.waitForTimeout(500);const po=await n();await p.waitForTimeout(500);await p.locator('#toast button').first().tap();await p.waitForTimeout(400);ok(po!=='Bigos'&&await n()==='Bigos','„Cofnij” zdejmuje też pomyłkę z pamięci zdjęć',[po,await n()])}
 await p.fill('#q','jabłko');await p.waitForTimeout(400);ok((await wiersze()).some(x=>/^Jabłko/.test(x)),'pole nad listą szuka jak zwykle');await zam();
 await foto('-paragon');ok(/paragon/.test(await p.locator('#oks').innerText())&&!(await wiersze()).length,'paragon: podpowiedź zamiast zgadywania');await zam();
 await foto('blad');ok(/Nie udało się/.test(await p.locator('#oks').innerText()),'gdy model zawiedzie, zostaje wpisywanie');ok(await p.locator('#q').isVisible(),'  i pole do wpisania');await zam();

@@ -558,7 +558,7 @@ export const PREP=[
   [/mieszanka (warzyw|chinsk|meksyk|wlosk|orient|azjat|jarzyn|kompot)|warzywa (na patelni|mrozon)|mrozon.*warzyw|bukiet warzyw/,['Pan|medium heat|8–10 min, no thawing','Boiling|salted boiling water|6–8 min','Microwave|800 W|5–6 min, cover']],
   [/kurczakiem|indykiem|korma|pad thai|tikka|teriyaki|gyros|w sosie|potrawk|w bulce|hot ?dog|^lazanki z|sweet chili|slodko-kwasn|po (chinsku|tajsku|meksykansku|azjatycku)| z (puree|pure|ziemniak|ryzem|kasza|makaronem|warzywami|buraczk|frytkami)/,['Microwave|800 W|3–4 min, stir halfway through','Pan|medium heat|5–7 min, stirring'],'Ready meal: it should be hot in the center.'],
   [/nugget/,['Oven|200°C|15–20 min, turn halfway through','Airfryer|200°C|10–12 min'],MZ],
-  [/paluszki rybne|fish ?finger/,['Oven|220°C|15–18 min','Pan|medium heat|3–4 min per side','Airfryer|200°C|10 min'],MZ],
+  [/paluszki rybne|fish ?finger/,['Oven|220°C|13–18 min','Pan|medium heat|3–4 min per side','Airfryer|200°C|10 min'],MZ],
   [/frytki smazone/,['Deep fryer|175°C|3–4 min']],
   [/frytk|fries/,['Oven|220°C|15–20 min, turn halfway through','Airfryer|200°C|12–15 min'],MZ],
   [/pizz/,['Oven|220°C|12–15 min, preheated, middle rack'],'Frozen: straight from the freezer; thick crust usually takes longer.'],

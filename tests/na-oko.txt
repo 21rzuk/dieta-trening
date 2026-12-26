@@ -60,3 +60,10 @@ porcja frytek|300|520
 miska owsianki|220|400
 kubek kakao|140|230
 szklanka soku|95|130
+# nazwy kaw: jedna kawa, a nie dwie, i żadnego amerykańskiego sosu
+americano i sernik|340|400
+dwa americano i ciastko|90|130
+kawa cappuccino i rogalik|290|330
+kawa z pianką i szarlotka|330|390
+bawarka i dwa tosty|150|190
+cortado i croissant|270|310

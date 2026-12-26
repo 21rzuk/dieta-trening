@@ -381,7 +381,6 @@
   "nic": "nothing",
   "Nowy rekord": "New record",
   "Gotowe": "Done",
-  "Cofnij zakończenie": "Undo finishing",
   "Ostatnio {0}: {1}": "Last time {0}: {1}",
   "za 12 tyg.": "in 12 weeks",
   "Progres": "Progress",
@@ -2027,7 +2026,22 @@
   "Zapiekanka": "Baguette",
   "Mam": "Got it",
   "+1 min": "+1 min",
-  "Stop": "Stop"
+  "Stop": "Stop",
+  "cel {0}, {1}": "goal {0}, {1}",
+  "zabrakło sił": "too tired",
+  "zrobione": "done",
+  "Zabrakło sił": "Too tired",
+  "Uzupełnij": "Fill in",
+  "Nieodhaczone": "Not ticked off",
+  "Wpisz, ile sekund": "Enter the seconds",
+  "+ Seria": "+ Set",
+  "{0}, seria {1}": "{0}, set {1}",
+  "{0}: ciężar": "{0}: weight",
+  "{0}: powtórzenia": "{0}: reps",
+  "{0}: zrobiona": "{0}: done",
+  "Trening trwa dalej": "Workout resumed",
+  "Nieodhaczone:": "Not ticked off:",
+  ". Przytrzymaj „Zakończ” albo stuknij jeszcze raz": ". Hold “Finish” or tap again"
  },
  "bez": [
   "Good Lood",
@@ -3241,7 +3255,15 @@
   "zapiekank",
   "pizz",
   "frytk",
-  "toastp"
+  "toastp",
+  "ewWpis",
+  "ewWez",
+  ".ok",
+  "[data-ew=\"{0}:{1}:{2}\"]",
+  ".ewx",
+  "data-f=\"{0}:{1}:{2}\" data-l=\"{3}\" data-st=\"{4}\"",
+  ".wkb [data-a=finish]",
+  "tr-trz"
  ],
  "porcje": {
   "puszka": "can",

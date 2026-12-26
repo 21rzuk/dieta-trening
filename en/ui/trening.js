@@ -7,6 +7,7 @@ import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdis
 import {label,prosto,setTxt} from '../core/plyty.js?v=1.46.0';
 import {albumOf,count} from './albumy.js?v=1.46.0';
 import {pas} from './pas.js?v=1.46.0';
+import {ileNie} from '../core/niezrobione.js?v=1.46.0';
 import {klocek} from './klocki.js?v=1.46.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
@@ -27,7 +28,7 @@ export const serTx=(n,L)=>{const g=[];for(const s of L){const w=num(s.w)>0?(BWX.
 /* Zapisany trening stoi na plakacie swojego planu zamiast sztangi, bo szuka się go właśnie tutaj, a krążki są już niepotrzebne: dzisiejszy, dopiero co powiedziany za inny dzień (zap)
    i ten z tego tygodnia, gdy plan ma stały dzień. Plan bez stałego dnia może wypaść drugi raz w tygodniu, więc zostaje przy nim sztanga. Trening spoza planów widać na plakacie domyślnym (sam). */
 const dzis=(x,zap,sam)=>{const L=wsorted().filter(w=>w.end&&!w.kind&&!w.imp),d=w=>w.date===today()||w.id===zap;return x&&L.find(w=>same(w.name,x.name)&&(d(w)||x.d!=null&&w.date>=monday()))||(sam||!x)&&L.find(w=>d(w)&&(!x||!plany().some(q=>same(q.name,w.name))))||null};
-const zrob=w=>{const n=w.ex.length-3;return`<button class="tr-zr" data-a="showW" data-id="${esc(w.id)}"><span><small>${w.date===today()?'Logged today':'Logged: '+esc(dlabel(w.date))+', '+dshort(w.date)}</small>${w.ex.slice(0,n>1?3:4).map(e=>`<span>${esc(label(e.name))} <b>${esc(serTx(e.name,e.sets))}</b></span>`).join('')}${n>1?`<small>+ ${cw(n)}</small>`:''}</span>${GO}</button>`};
+const zrob=w=>{const n=w.ex.length-3;return`<button class="tr-zr" data-a="showW" data-id="${esc(w.id)}"><span><small>${w.date===today()?'Logged today':'Logged: '+esc(dlabel(w.date))+', '+dshort(w.date)}</small>${w.ex.slice(0,n>1?3:4).map(e=>`<span>${esc(label(e.name))} <b>${esc(serTx(e.name,e.sets))}</b></span>`).join('')}${n>1?`<small>+ ${cw(n)}</small>`:''}${(w.nie||[]).some(e=>!e.zs)?`<small>Not ticked off: ${ser(ileNie(w))}</small>`:''}</span>${GO}</button>`};
 const roz=(n,t)=>{const L=t.L;if(!L)return'your starting weight';if(t.jak)return'';const d=t.w-L.w; // zmiana względem ostatniego razu, krótko
   if(t.why==='przerwa')return'lighter after a break';if(t.why==='lzej')return'lighter week';
   if(d>1e-6)return'+'+nb(kg(d)+' kg');if(d<-1e-6)return'−'+nb(kg(-d)+' kg');

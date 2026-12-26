@@ -100,7 +100,8 @@ const SIEC=/^((mc|mak|mac)donald\w*|kfc|orlen|zabkas|lidl|biedronka|starbucks|su
 /* „mak royal”, „mc chicken”, „dwa big maki”, „wieśmak”: nazwy z McDonalda tak, jak pisze je dyktowanie i jak się je odmienia */
 const mcN=t=>nz(t).replace(/\bbig ma[ck](i|a|ow|iem|em|u)?\b/g,'big mac').replace(/\bwies ?ma[ck](i|a|ow|iem|em|u)?\b/g,'wiesmac').replace(/\b(?:mc|ma[ck]i?|mek) ?(?=r[oa][jy]al|chi[ck]+en|czik[ae]n|w?rap|doub?l|dabl|fl[ua]r+[iy]|m[ua]f+in|nug+et)/g,'mc')
   .replace(/\bmcr[oa][jy]al/g,'mcroyal').replace(/\bmc(?:chi[ck]+en|czik[ae]n)/g,'mcchicken').replace(/\bmcrap/g,'mcwrap').replace(/\bmc(?:dabl|doub?l)/g,'mcdoubl').replace(/\bmcfl[ua]r+[iy]/g,'mcflurry').replace(/\bmcm[ua]f+in(k\w*)?/g,'mcmuffin').replace(/\bmcnug+et/g,'mcnugget');
-const KREM=[[/^pomidor/,'pomidorowa'],[/^brokul/,'brokulowa'],[/^kalafior/,'kalafiorowa'],[/^(grzyb|pieczar)/,'grzybowa'],[/^(ziemniak|kartofl)/,'ziemniaczana']];
+const KREM=[[/^pomidor/,'pomidorowa'],[/^brokul/,'brokulowa'],[/^kalafior/,'kalafiorowa'],[/^(grzyb|pieczar)/,'grzybowa'],[/^(ziemniak|kartofl)/,'ziemniaczana'],[/^cebul/,'cebulowa'],[/^soczewic/,'soczewicowa']],
+  KREM_Z=[[/^cukini[ao]/,'cukinii'],[/^porow[aey]/,'pora'],[/^marchewkow/,'marchewki'],[/^burac(z|zk)[ao]/,'burakow'],[/^szpinakow/,'szpinaku'],[/^szparagow/,'szparagow'],[/^kukurydzian/,'kukurydzy'],[/^selerow/,'selera'],[/^paprykow/,'papryki'],[/^batatow/,'batatow'],[/^groszkow/,'groszku']]; // „zupa porowa”, „krem marchewkowy” to „krem z pora” i „krem z marchewki”
 const SOKI=[[/^pomarancz/,'pomaranczowy'],[/^jabl/,'jablkowy'],[/^grejpfrut/,'grejpfrutowy'],[/^pomidor/,'pomidorowy'],[/^ananas/,'ananasowy'],[/^winogron/,'winogronowy'],[/^zurawin/,'zurawinowy']],NASOK=/^(marchew|marchwi|burak|malin|porzeczk|wisni|aroni|brzoskwin|grusz|seler|mango|truskaw|banan|jagod|borowk|kapust|ogork)/;
 const PIWA=/^(tyski(e|ego|ch)|zubr(a|y|ow)?|lech(a|y|ow)?|harnas(ia|ie|iow)?|perl(a|y|e)|warki?|warke|tatr(a|y|e)|okocim(ia|y|ie)?|kasztelan(a|y)?|heineken(a|y)?|carlsberg(a|i)?|coron(a|y|e)|lomz(a|y|e)|specjal(a|e|y)?|wojak(a|i)?|guinness(a|y)?|zywiec|zywca|zywce|browar(a|y|ek|ki|ka|ow)?|pilsner(a|y)?|budweiser(a|y)?)$/;
 /* to, co się kładzie na ciasto albo wsypuje do środka, jest już w jego kaloriach */
@@ -321,6 +322,9 @@ function dania(T,J){
     else if(/^kompot/.test(r)&&/^suszon/.test(w))mk(i+2,'suszu',/^(owoc|sliw|jabl|grusz)/.test(R(i+3))?2:1);
     else if(/^sos/.test(r)&&/^zurawin/.test(w))mk(i+1,'zurawinowy',2);
     else if(/^zup[aey]$/.test(r)&&/^krem(u|em)?$/.test(n)&&T[i+2]?.t==='w')T.splice(i--,1); // „zupa krem pomidorowa”
+    else if(/^zup[aey]$/.test(r)&&z(i+1)&&/^(cukinii|pora|porow|marchewki|marchwi|szpinaku|szparagow|kukurydzy|selera|papryki|batat(a|ow)|groszku)$/.test(w))mk(i,'krem');
+    else if(r==='porowa'&&T[i-1]?.t!=='w'){const y=T[i];T.splice(i,1,{...y,r:'krem',s:stem('krem')},{...y,t:'p',r:'z'},{...y,r:'pora',s:stem('pora')})} // „na obiad porowa”
+    else if(/^(zup[aey]|krem(u|em)?)$/.test(r)&&T[i+1]?.t==='w'&&KREM_Z.some(k=>k[0].test(n))){const y=T[i+1],c=KREM_Z.find(k=>k[0].test(n))[1];mk(i,'krem');T.splice(i+1,1,{...y,t:'p',r:'z'},{...y,r:c,s:stem(c)})}
     else if(/^zup[aey]$/.test(r)&&!T[i].cale&&Z_ZUPY.test(n)&&osobna(T[i+1]))T.splice(i+1,0,{...T[i],t:'|',r:','});
     else if(/^zup[aey]$/.test(r)&&!T[i].cale&&Z_ZUPY.test(R(i-1))&&osobna(T[i-1]))T.splice(i++,0,{...T[i],t:'|',r:','}); // „zupa makaron z kurczakiem”: dwa dania, a nie mleczna z makaronem
     else if(/^zurawin[aeyo]?$/.test(r)&&!/^(swiez|susz|mroz)/.test(n)&&T[i-1]?.t!=='A'&&wczes(i,DO_MIES)){const y=T[i];T.splice(i,1,{...y,r:'sos',s:stem('sos')},{...y,r:'zurawinowy',s:stem('zurawinowy')})} // do mięsa i serów łyżka ze słoika, a do owsianki suszona

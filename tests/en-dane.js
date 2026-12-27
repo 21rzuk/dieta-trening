@@ -1,8 +1,8 @@
 // Test angielskiej wersji bez przeglądarki: składnia, zgodność silnika i wzorców z polską wersją, zamiana nazw w danych tam i z powrotem.
 // node tests/en-dane.js   (najpierw node tools/en.js)
-const path=require('path'),{pathToFileURL}=require('url'),R=path.join(__dirname,'..'),L=(d,f)=>import(pathToFileURL(path.join(R,d,f)).href+q);
-const VER=require('fs').readFileSync(path.join(R,'ui/app.js'),'utf8').match(/const VER='([\d.]+)'/)[1];
-const q='?v='+VER;let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++},J=x=>JSON.stringify(x),kopia=x=>JSON.parse(J(x));
+const path=require('path'),{pathToFileURL}=require('url'),R=path.join(__dirname,'..'),L=(d,f)=>import(pathToFileURL(path.join(R,d,f)).href+'?v='+VER[d]);
+const nr=f=>require('fs').readFileSync(path.join(R,f),'utf8').match(/const VER='([\d.]+)'/)[1],VER={'.':nr('ui/app.js'),en:nr('en/ui/app-en.js')}; // angielska kopia jest zamrożona i stoi na swoim numerze
+let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++},J=x=>JSON.stringify(x),kopia=x=>JSON.parse(J(x));
 (async()=>{
 const M=async d=>({t:await L(d,'core/trening.js'),f:await L(d,'core/foods.js'),s:await L(d,'core/state.js'),u:await L(d,'core/util.js'),c:await L(d,'core/cele.js'),j:await L(d,'core/jezyk.js'),a:await L(d,'core/plyty.js'),k:await L(d,'core/paragon.js')});
 const P=await M('.'),E=await M('en'),N=await L('en','core/nazwy.js'),ex=new Map(N.CW),fd=new Map(N.JEDZENIE);

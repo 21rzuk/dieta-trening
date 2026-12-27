@@ -1,6 +1,6 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.47.0';
+import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,yr,zl} from '../core/util.js?v=1.47.0';
 import {DEF,KINDS,MEALS,S,active,adopt,blank,day,fixS,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.47.0';
 import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,recents,short,unitsOf,when} from '../core/foods.js?v=1.47.0';
 import {regula,typG} from '../core/miary.js?v=1.47.0';
@@ -13,7 +13,6 @@ import {ileNie,nieOd,odetnij,sily,wznow,zNie} from '../core/niezrobione.js?v=1.4
 import {naReke} from '../core/rece.js?v=1.47.0';
 import * as SS from '../core/superseria.js?v=1.47.0';
 import * as PT from './popraw-trening.js?v=1.47.0';
-import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.47.0';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.47.0';
 import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from '../core/paragon.js?v=1.47.0';
 import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.47.0';
@@ -75,7 +74,8 @@ const INFO={wydawca:'[WYDAWCA]',email:'[E-MAIL]'};
 // teksty licencji dołączonych części, pokazywane w Ustawieniach
 const LICS=[['barcode-detector, MIT','vendor/LICENSE-barcode-detector.txt'],['zxing-wasm, MIT','vendor/LICENSE-zxing-wasm.txt'],['ZXing-C++, Apache 2.0','vendor/LICENSE-zxing-cpp.txt'],
   ['onnxruntime-web, MIT','vendor/paragon/LICENSE-onnxruntime.txt'],['PaddleOCR (modele), Apache 2.0','vendor/paragon/LICENSE-modele.txt'],['TinyCLIP (model), MIT','vendor/oko/LICENSE.txt'],['MediaPipe Pose, Apache 2.0','vendor/poza/LICENSE.txt'],
-  ['SDK Anthropic, Apache 2.0','vendor/LICENSE-anthropic-sdk.txt'],['Anton, SIL OFL 1.1','fonts/OFL-Anton.txt'],['Barlow, SIL OFL 1.1','fonts/OFL-Barlow.txt'],['Barlow Condensed, SIL OFL 1.1','fonts/OFL-Barlow-Condensed.txt']];
+  ['Anton, SIL OFL 1.1','fonts/OFL-Anton.txt'],['Barlow, SIL OFL 1.1','fonts/OFL-Barlow.txt'],['Barlow Condensed, SIL OFL 1.1','fonts/OFL-Barlow-Condensed.txt']];
+try{localStorage.removeItem('fit.ai')}catch(e){} // klucz API do makra ze zdjęcia, z wersji do 1.47.0; tej funkcji już nie ma
 loadLocal(); // stan z localStorage od razu; IndexedDB i plik (aplikacja natywna) dochodzą w startStore
 let warned=0;
 function warn(){if(warned++)return;setTimeout(()=>toast('Nie mogę zapisać danych w pamięci urządzenia. Zrób kopię w Ustawieniach.'),0)}
@@ -916,44 +916,6 @@ function etyUpd(id){if(!$('#eta'))return;if(id&&ety.wl){const el=$('#'+id);ety.r
   if(m&&!$('#sheet .spr'))$('#ett').textContent=`Na 100 ${ety.o.ml?'ml':'g'}. Porównaj ze zdjęciem.`;
   const g=$('#eg')&&num($('#eg').value);document.querySelectorAll('[data-a=etySet]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===g)));
   $('#eta').textContent=$('#eg')?`Dodaj ${gf(g)} ${ety.o.ml?'ml':'g'} · ${r(num($('#ek').value)*g/100)} kcal`:ety.id?'Zapisz':'Zapisz produkt';if(ety.wl){const el=$('#eta');if(!$('#etn').value.trim())el.textContent='Podaj nazwę';else if(!$('#ek').value.trim())el.textContent='Podaj kalorie na 100 g'}}
-const aiCfg=()=>{let o={};try{o=JSON.parse(lsGet('fit.ai')||'{}')||{}}catch(e){}return{key:typeof o.key==='string'?o.key:'',model:AIM[o.model]?o.model:'claude-opus-5-5'}};
-let SDK=null,aiRes=null,aiFile=null,aiBusy=0;
-const sdk=async()=>SDK||(SDK=(await import(new URL('vendor/anthropic-sdk.js?v='+SDKV,document.baseURI).href)).default);
-function shrink(file){ // zdjęcie z telefonu: dłuższy bok najwyżej 1280 px, JPEG; większe nie poprawia oceny, a kosztuje więcej
-  return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();
-    i.onload=()=>{const k=Math.min(1,1280/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));
-      c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82).split(',')[1])};
-    i.onerror=()=>{URL.revokeObjectURL(u);rej({pl:'Nie mogę otworzyć tego zdjęcia. Wybierz inne.'})};i.src=u})}
-async function aiAsk(content){ // jedno zapytanie do Claude; zwraca {items,note,cost,model} albo rzuca {pl: komunikat po polsku}
-  const cfg=aiCfg();let E;
-  try{E=await sdk()}catch(e){throw{pl:'Nie mogę wczytać modułu AI. Sprawdź internet i spróbuj jeszcze raz.'}}
-  const client=new E({apiKey:cfg.key,dangerouslyAllowBrowser:true,maxRetries:1,timeout:120000});
-  let m;
-  try{ // fallbacks 'default': gdy model odmówi, serwer sam powtarza zapytanie na modelu zapasowym
-    m=await client.beta.messages.create({model:cfg.model,max_tokens:8000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
-      system:AI_SYS,output_config:{effort:'medium',format:{type:'json_schema',schema:AI_SCHEMA}},messages:[{role:'user',content}]});
-  }catch(e){
-    throw{pl:e instanceof E.AuthenticationError?'Klucz API nie działa. Sprawdź go w Ustawieniach.'
-      :e instanceof E.PermissionDeniedError?'Ten klucz nie ma dostępu do wybranego modelu. Zmień model albo klucz w Ustawieniach.'
-      :e instanceof E.PaymentRequiredError?'Na koncie API brakuje środków. Doładuj kredyty w Claude Console.'
-      :e instanceof E.RateLimitError?'Za dużo zapytań naraz. Spróbuj za minutę.'
-      :e instanceof E.BadRequestError?'Serwer odrzucił zapytanie'+(e.apiMessage?': '+e.apiMessage:'.')
-      :e instanceof E.InternalServerError?'Serwer AI jest teraz przeciążony. Spróbuj za chwilę.'
-      :e instanceof E.APIConnectionError?'Brak połączenia z serwerem AI. Sprawdź internet.'
-      :e instanceof E.APIError?'Błąd serwera AI ('+e.status+'). Spróbuj za chwilę.':'Nie udało się policzyć. Spróbuj jeszcze raz.'}}
-  if(m.stop_reason==='refusal')throw{pl:'Model odmówił oceny tego posiłku. Spróbuj innego zdjęcia albo opisu.'};
-  if(m.stop_reason==='max_tokens')throw{pl:'Odpowiedź się nie zmieściła. Spróbuj jeszcze raz albo opisz mniej rzeczy naraz.'};
-  const t=(m.content||[]).find(b=>b.type==='text');let o;try{o=JSON.parse(t.text)}catch(e){throw{pl:'Nie umiem odczytać odpowiedzi. Spróbuj jeszcze raz.'}}
-  const pr=AIM[m.model]||AIM[cfg.model],u=m.usage||{},tin=(u.input_tokens||0)+(u.cache_creation_input_tokens||0)+(u.cache_read_input_tokens||0);
-  return{items:(Array.isArray(o.items)?o.items:[]).filter(x=>x&&x.name&&num(x.grams)>0).map(x=>{const g=num(x.grams);return{name:String(x.name).slice(0,80),g:r(g),k:num(x.kcal)/g,p:num(x.protein)/g,f:num(x.fat)/g,c:num(x.carbs)/g}}),
-    note:String(o.note||''),cost:(tin*pr[2]+(u.output_tokens||0)*pr[3])/1e6,model:m.model||cfg.model}
-}
-function aiTot(){const el=$('#aitot');if(!el||!aiRes)return;const t=tot(aiRes.items.map(av));el.innerHTML=`<b>${r(t.kcal)} kcal</b>${mp(t)}`}
-function aiCard(){const ai=aiCfg();
-  return`<div class="card nag"><p class="cap" style="padding:0">Zdjęcie albo opis posiłku liczy Claude od Anthropic, na Twoim kluczu API. Płacisz tylko za użycie, zwykle kilka centów za posiłek. Klucz zostaje w tym telefonie i nie trafia do kopii.</p><label for="aik">Klucz API${ai.key?', zapisany (końcówka '+esc(ai.key.slice(-4))+')':''}</label><input id="aik" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ai.key?'Zostaw puste, żeby nie zmieniać':'sk-ant-…'}"><label for="aim">Model</label><select id="aim">${Object.entries(AIM).map(([k,v])=>`<option value="${k}"${k===ai.model?' selected':''}>${v[0]}, ${v[1]}</option>`).join('')}</select><div class="btns"><button class="btn sec2" data-a="aiSave">Zapisz</button>${ai.key?'<button class="btn sec2" data-a="aiForget">Usuń klucz</button>':''}</div><p class="cap" style="padding:8px 0 0">Klucz założysz w <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">Claude Console</a>: konto, doładowanie kredytów (wystarczy kilka dolarów) i najlepiej limit wydatków.</p></div>`}
-function aiShow(){const R=aiRes,mn=AIM[R.model]?AIM[R.model][0]:R.model;
-  sheet('Wynik: '+MEALS[addMeal],R.items.length?`<div class="card">${R.items.map((x,i)=>`<div class="row"><div>${esc(x.name)}<small id="air${i}">${avTxt(av(x))}</small></div><span class="gw"><input class="gin" inputmode="decimal" aria-label="Gramy: ${esc(x.name)}" data-ai="${i}" value="${x.g}">${pasN('ai',`data-i="${i}"`)}</span><span class="gu">g</span><button class="ib" data-a="aiDrop" data-i="${i}" aria-label="Usuń: ${esc(x.name)}">${IC.x}</button></div>`).join('')}</div><div class="aitot" id="aitot"></div>${R.note?`<p class="cap" style="padding-left:0">${esc(R.note)}</p>`:''}<button class="btn wide" style="margin-top:6px" data-a="aiAdd">Dodaj do: ${MEALS[addMeal]}</button><div class="btns" style="margin-top:8px"><button class="btn sec2" data-a="ai">Jeszcze raz</button></div><p class="cap" style="padding-left:0">To szacunek, więc popraw gramy, jeśli wiesz lepiej. Koszt tego zapytania: ${usd(R.cost)} (${esc(mn)}).</p>`
-    :`<div class="empty">${R.n0?'Lista jest pusta.':esc(R.note||'Nie widzę tu jedzenia.')}</div><button class="btn sec2 wide" data-a="ai">Spróbuj jeszcze raz</button>`);aiTot()}
 /* Moja porcja: środkowa z pięciu ostatnich razy, więc jedna wyjątkowo duża jej nie zmienia. 0, gdy tego jeszcze nie jadłem.
    ½ · 1 · 1½ · 2 mojej porcji myli się w tygodniu mniej niż gramy na oko; na wagę kuchenną zostaje liczba w środku, palcem albo z klawiatury. */
 function mojaP(n,bez){const l=n.toLowerCase(),o=[];for(const k of Object.keys(S.days).sort().reverse().slice(0,45))for(const i of S.days[k].items)if(o.length<5&&i.g>0&&(!bez||i.id!==bez.id)&&i.name.toLowerCase()===l)o.push(i.g);return o.sort((a,b)=>a-b)[o.length>>1]||0}
@@ -1161,7 +1123,7 @@ function sedzOtw(ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz')||!w
 
 /* ---------- akcje ---------- */
 /* ---------- Ustawienia w trzech sekcjach ----------
-   Dieta (cele, cel ze wzoru, promocje, makro ze zdjęcia), Dane (zapis, kopia, usuwanie),
+   Dieta (cele, cel ze wzoru, promocje), Dane (zapis, kopia, usuwanie),
    O aplikacji (polityka prywatności, kontakt, zdrowie, źródła i licencje, wersja). Każda sekcja ma Wróć do menu. */
 const dietTxt=g=>g.kcal>0?`${g.kcal} kcal · B ${g.p} · T ${g.f} · W ${g.c}`:'Bez celu kalorii'+(g.p>0?` · białko ${g.p} g`:''); // podpis Diety w menu Ustawień
 const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')},ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -1171,7 +1133,7 @@ const uwOk=v=>/^https:\/\/claude\.ai\/[\w/-]+$/.test(v),uwAdr=()=>{const v=lsGet
 const uwRow=()=>uwAdr()?`<a class="row uwr" style="color:inherit;text-decoration:none" href="${esc(uwAdr()+'#szlif-'+VER.replace(/\./g,'-')+'-'+tab)}" target="_blank" rel="noopener"><div>Zgłoś uwagę<small>Co się zepsuło albo wkurza</small></div>${IC.go}</a>`:'';
 const SKROT=''; // adres podpisanego skrótu „Szlif” (źródło: kuchnia/skrot/buduj.py w plikach projektu); dopóki pusty, ekranu „Mów bez otwierania” nie ma w Ustawieniach
 const SET={
-  uwagi(){sheet('Strona na uwagi',`<label for="uwadr">Adres strony</label><input id="uwadr" type="url" inputmode="url" autocomplete="off" placeholder="https://claude.ai/…" value="${esc(uwAdr())}"><p class="cap" style="padding:6px 0 0">Dla osób, które mają własną stronę na uwagi w Claude. Adres zostaje w tym telefonie, a w Ustawieniach pojawi się „Zgłoś uwagę”.</p><button class="btn wide" data-a="uwZap">Zapisz</button>`,'','zaaw')},
+  uwagi(){sheet('Strona na uwagi',`<label for="uwadr">Adres strony</label><input id="uwadr" type="url" inputmode="url" autocomplete="off" placeholder="https://claude.ai/…" value="${esc(uwAdr())}"><p class="cap" style="padding:6px 0 0">Dla osób, które mają własną stronę na uwagi w Claude. Adres zostaje w tym telefonie, a w Ustawieniach pojawi się „Zgłoś uwagę”.</p><button class="btn wide" data-a="uwZap">Zapisz</button>`,'','info')},
   kuchnia(){const on=S.settings.kuch!==undefined;sheet('Mów bez otwierania',`<div class="card nag"><p style="margin:0">Mówisz do telefonu, a Szlif zostaje zamknięty. Wieczorem wklejasz cały dzień naraz.</p></div>
 <ol class="kst"><li>Dodaj skrót „Szlif”.<a class="btn sec2 wide" href="${SKROT}">Pobierz skrót</a></li><li>Ustaw go pod przyciskiem czynności, pod stuknięciem w tył telefonu albo na ekranie blokady.</li><li>Uruchom go i powiedz: „dwa filety i cztery bułki na cztery osoby” albo „ława 5x8 100 kilo”.</li><li>Wieczorem w Szlifie: Dodaj › Podyktowane.</li></ol><button class="btn wide" data-a="kuchOn">${on?'Gotowe':'Pokaż przycisk „Podyktowane”'}</button>${on?'<button class="btn ghost wide" data-a="kuchOff">Schowaj przycisk</button>':''}<p class="cap" style="padding-left:0">Mowę na tekst zamienia Apple. Notatki leżą w pliku kuchnia.txt, zwykle w Twoim iCloud, i tam je usuwasz.</p>`,'','dieta')},
   dieta(){const g=S.settings,pr=g.prof;
@@ -1181,10 +1143,8 @@ const SET={
     sheet('Dane',`<div class="card nag"><b>Kopia zapasowa</b><p class="cap" style="padding:4px 0 0">${store.ok?'':'Uwaga: zapis w pamięci urządzenia teraz nie działa. Zrób kopię do pliku. '}${S.backupAt?'Ostatnia: '+ago(S.backupAt):'Jeszcze nie zrobiona'}. W telefonie ${pl(nd,'dzień','dni','dni')} z wpisami i ${pl(nw,'trening','treningi','treningów')}. Usunięcie ikony kasuje wpisy.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn sec2" data-a="imp">Wczytaj kopię</button></div></div><div class="card" style="margin-top:12px"><button class="row" data-a="hsNew"><div>Historia z innej aplikacji<small>Treningi z Hevy, Strong albo FitNotes</small></div>${IC.go}</button>${[...new Set(Object.values(S.workouts).map(w=>w.imp).filter(x=>typeof x==='string'))].map(x=>`<div class="row"><div>Wczytane ${esc(zA(x))}<small>${pl(Object.values(S.workouts).filter(w=>w.imp===x).length,'trening','treningi','treningów')}</small></div><button class="btn sec2" data-a="hsDel" data-n="${esc(x)}">Usuń</button></div>`).join('')}</div><div id="prv"></div><button class="btn ghost wide" style="margin-top:12px" data-a="wipeAsk">Usuń wszystkie dane</button>`,'','');
     beforeUpdate().then(L=>{const el=$('#prv');prvL=L;if(!el||!L.length)return; // kopie, które aplikacja odkłada sama przed aktualizacją
       el.innerHTML=`<div class="card nag" style="margin-top:12px"><b>Sprzed aktualizacji</b><p class="cap" style="padding:4px 0 0">Trzy ostatnie kopie, które Szlif zrobił sam.</p>${L.map((x,i)=>`<div class="row"><div>${esc(prvAt(x))}<small>${esc(prvTxt(x))}</small></div><button class="btn sec2" data-a="prvAsk" data-i="${i}">Przywróć</button></div>`).join('')}</div>`})},
-  // rzeczy, które ustawia się raz i tylko z czymś własnym; w ślepej próbie nikt nie wiedział, czym są, więc stoją osobno
-  zaaw(){sheet('Dla zaawansowanych',`<div class="card">${NATIVE?'':`<button class="row" data-a="aiOn"><div>Makro ze zdjęcia<small>${aiCfg().key?'Klucz API zapisany':'Z własnym kluczem API Anthropic'}</small></div>${IC.go}</button>`}<button class="row" data-a="settings" data-s="uwagi"><div>Strona na uwagi<small>${uwAdr()?'Podłączona':'Niepodłączona'}</small></div>${IC.go}</button></div>`,'','info')},
   info(){const em=INFO.email,mail=/^[^\s@\[]+@[^\s@]+$/.test(em);
-    sheet('O aplikacji',`<div class="card nag" id="verc" style="margin-bottom:12px">${verCard()}</div><div class="card"><button class="row" data-a="privacy"><div>Polityka prywatności</div>${IC.go}</button><button class="row" data-a="ob" data-demo="1"><div>Ekran powitalny</div>${IC.go}</button><button class="row" data-a="settings" data-s="zaaw"><div>Dla zaawansowanych</div>${IC.go}</button><button class="row" data-a="lang"><div>English version</div>${IC.go}</button><div class="row"><div>Kontakt<small>${mail?`<a href="mailto:${esc(em)}">${esc(em)}</a>`:esc(em)} · aplikację udostępnia ${esc(INFO.wydawca)}</small></div></div></div>
+    sheet('O aplikacji',`<div class="card nag" id="verc" style="margin-bottom:12px">${verCard()}</div><div class="card"><button class="row" data-a="privacy"><div>Polityka prywatności</div>${IC.go}</button><button class="row" data-a="ob" data-demo="1"><div>Ekran powitalny</div>${IC.go}</button><button class="row" data-a="settings" data-s="uwagi"><div>Dla zaawansowanych</div>${IC.go}</button><button class="row" data-a="lang"><div>English version</div>${IC.go}</button><div class="row"><div>Kontakt<small>${mail?`<a href="mailto:${esc(em)}">${esc(em)}</a>`:esc(em)} · aplikację udostępnia ${esc(INFO.wydawca)}</small></div></div></div>
 <div class="card nag" style="margin-top:12px"><b>Zdrowie</b><p class="cap" style="padding:4px 0 0">${ZDR.join(' ')}</p></div><div class="card nag" style="margin-top:12px"><b>Źródła danych i licencje</b><p class="cap" style="padding:4px 0 0">Baza produktów: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, licencja <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Dane wpisują użytkownicy, więc mogą mieć błędy: porównuj je z etykietą.</p><p class="cap" style="padding:6px 0 0">Piekarnie i sieci z gotowym jedzeniem (nazwa firmy w nawiasie): wartości ze stron tych firm. Szlif nie jest z nimi powiązany.</p><p class="cap" style="padding:6px 0 0">Podstawowe produkty i porcje domowe (sztuka, łyżka, szklanka): tabele <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener">USDA FoodData Central</a>, domena publiczna (CC0), nazwy po polsku przygotowane do tej aplikacji. To średnie wartości, konkretny produkt może się różnić.</p><button class="btn ghost wide" data-a="lic">Teksty licencji</button></div>`,'','');if(Date.now()-up.at>6e4)upCheck(true)}};
 // polityka prywatności z pliku polityka.html (ta sama strona służy jako adres dla App Store)
 async function privacyHtml(){const res=await fetch('polityka.html',{cache:'no-cache'}).catch(()=>caches.match('polityka.html'));if(!res||!res.ok)throw new Error('brak');
@@ -1298,7 +1258,7 @@ const A={
   day(d){dkS=null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()},
   close(d,el){if(el&&el.closest('.top')){if($('#tzq')){const N=tzN,t=tzT,ts0=S.settings.kuchT;tzT='';tzN=null;TZ.czysc();if(N){S.settings.kuchT=N.ts;put('settings','main');close();return toast('Pominięty trening z notatek',()=>{S.settings.kuchT=ts0||'';put('settings','main');A.tzMow({...N,t})})}}if($('#sheet.mow'))mowP.t=''}close()}, // krzyżyk to świadome „nie”: podyktowane znika, żeby nowe zdanie nie kleiło się do starego; po przypadkowym zamknięciu (tło, przeciągnięcie) czeka
   today(){dkS=null;cur=today();tab='dieta';render()}, // telefon otwiera kalendarz sam, komputer dopiero na prośbę
-  add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];KA=null;if(!d.keep){adl=[];oko=null}loadDB();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj</button><button class="btn sec2" data-a="newFood">Własny produkt</button>${notO()?'<button class="btn sec2" data-a="kuchW">Podyktowane</button>':''}${aiCfg().key&&!NATIVE?'<button class="btn sec2" data-a="ai">Zdjęcie lub opis</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
+  add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];KA=null;if(!d.keep){adl=[];oko=null}loadDB();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj</button><button class="btn sec2" data-a="newFood">Własny produkt</button>${notO()?'<button class="btn sec2" data-a="kuchW">Podyktowane</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
   /* Mówienie: od razu duże pole i klawiatura, a na niej mikrofon iPhone'a. Własnego mikrofonu nie ma, bo rozpoznawanie mowy w aplikacji z ikony na iPhonie zawodzi (WebKit 225298 i 321436), a to z klawiatury działa. */
   okoS(d){okoM=+d.m;OKO.przygotuj().catch(()=>{})}, // model wczytuje się już w czasie celowania
   mow(d){A.add({m:d.m});const q=$('#q'),t=document.createElement('textarea'),n=+lsGet('fit.mow')||0;t.id='q';t.className='mwq';t.rows=2;t.autocomplete='off';t.enterKeyHint='done';t.placeholder=przyk('q');t.setAttribute('aria-label','Powiedz, co było');
@@ -1665,7 +1625,6 @@ const A={
     naDrugi(S);persist();flushNow();location.href=DRUGI},
   privacy(){sheet('Polityka prywatności','<p class="cap" id="pvl" style="padding-left:0"><span class="spin"></span> Wczytuję</p>','','info');
     privacyHtml().then(h=>{if($('#pvl'))sheet('Polityka prywatności',`<div class="doc">${h}</div>`,'','info')}).catch(()=>{if($('#pvl')){SET.info();toast('Nie mogę otworzyć polityki bez internetu')}})},
-  aiOn(){if(!NATIVE)sheet('Makro ze zdjęcia',aiCard(),'','zaaw')},
   prvAsk(d){const x=prvL[+d.i];if(!x)return;
     sheet('Przywrócić wpisy?',`<p class="cap" style="padding-left:0">Wróci stan z ${esc(prvAt(x))}: ${esc(prvTxt(x))}. Wpisy zrobione później znikną, więc jeśli są ważne, najpierw zrób kopię.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn" data-a="prvGo" data-i="${d.i}">Przywróć</button></div>`,'','dane')},
   prvGo(d){const x=prvL[+d.i];if(!x)return;const put1=o=>{setS(blank());adopt(o);persist();cur=today();close();render()},was=JSON.parse(JSON.stringify(S));
@@ -1673,32 +1632,13 @@ const A={
   upNow(){upGo()},
   upCheckNow(){upCheck(true)},
   wipeAsk(){sheet('Usunąć wszystkie dane?',`<p class="cap" style="padding-left:0">Z tego urządzenia zniknie cały dziennik, treningi, plany i ustawienia${NATIVE?', także kopie dzienne z folderu Kopie':''}. Tego nie da się cofnąć.</p><p class="cap" style="padding-left:0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn" data-a="wipe">Usuń wszystko</button></div>`)},
-  async wipe(){ // wszystko z tego urządzenia: stan (localStorage fit.v1 i IndexedDB), klucz API, przerwa, zapamiętane promocje, potwierdzenie zastrzeżenia
+  async wipe(){ // wszystko z tego urządzenia: stan (localStorage fit.v1 i IndexedDB), przerwa, zapamiętane promocje, potwierdzenie zastrzeżenia
     restEnd=0;restLen=0;try{wake(false)}catch(e){}
     await wipeAll(); // localStorage fit.*, IndexedDB, a w aplikacji natywnej pliki stanu i kopie dzienne
     setS(blank());cur=today();tab='dieta';close();render();tick();toast('Wszystkie dane usunięte z tego urządzenia')},
   lic(){sheet('Teksty licencji',`<div class="card">${LICS.map(([t],i)=>`<button class="row" data-a="licShow" data-i="${i}"><div>${esc(t)}</div></button>`).join('')}</div>`)},
   licShow(d){const[t,f]=LICS[+d.i]||[];if(!f)return;fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
     .then(x=>sheet(t,`<pre class="lic">${esc(x)}</pre><button class="btn sec2 wide" data-a="lic">Wróć do listy</button>`)).catch(()=>toast('Nie mogę otworzyć tego pliku bez internetu'))},
-  ai(){if(NATIVE)return;if(aiBusy)return toast('Jeszcze liczę poprzedni posiłek');const cfg=aiCfg();
-    if(!cfg.key)return sheet('Zdjęcie lub opis',`<p class="cap" style="padding-left:0">Tu Claude policzy makro ze zdjęcia talerza albo z opisu, np. „2 jajka sadzone i 2 kromki chleba”. Działa na Twoim kluczu API: płacisz tylko za użycie, zwykle kilka centów za posiłek.</p><button class="btn wide" data-a="aiOn">Wpisz klucz w Ustawieniach</button>`);
-    aiFile=null;
-    sheet('Zdjęcie lub opis',`<label class="btn sec2 wide" for="aif" style="margin:0;font-size:16px">Zrób albo wybierz zdjęcie</label><input id="aif" type="file" accept="image/*" hidden><img id="aip" class="aiimg" alt="Wybrane zdjęcie" hidden><label for="ait">Opis, przy zdjęciu nieobowiązkowy, ale poprawia wynik</label><textarea id="ait" placeholder="np. 200 g ryżu, pierś z kurczaka z patelni, surówka z marchewki"></textarea><button class="btn wide" style="margin-top:12px" data-a="aiGo">Policz makro</button><p class="cap" id="aist" style="padding-left:0">${esc(AIM[cfg.model][0])}. Zdjęcie i opis idą do Anthropic przez Twój klucz.</p>`)},
-  async aiGo(){if(aiBusy)return;const txt=$('#ait').value.trim();if(!aiFile&&!txt)return toast('Dodaj zdjęcie albo opis');
-    const st=$('#aist'),btn=document.querySelector('[data-a=aiGo]');aiBusy=1;btn.disabled=true;st.innerHTML='<span class="spin"></span> Liczę, zwykle 10 do 30 sekund';
-    try{const content=[];if(aiFile)content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await shrink(aiFile)}});
-      content.push({type:'text',text:txt?'Opis posiłku: '+txt:'Policz makro posiłku ze zdjęcia.'});
-      const res=await aiAsk(content);aiBusy=0;if($('#aist')!==st)return; // arkusz zamknięty w trakcie liczenia
-      aiRes={...res,n0:res.items.length};aiShow();
-    }catch(e){aiBusy=0;if($('#aist')===st){st.textContent=(e&&e.pl)||'Nie udało się policzyć. Spróbuj jeszcze raz.';btn.disabled=false}}
-  },
-  aiDrop(d){aiRes.items.splice(+d.i,1);aiShow();gone()},
-  aiAdd(){if(wrong([...document.querySelectorAll('[data-ai]')].map(i=>[i,'gramy',LIM.g])))return;const l=aiRes.items.filter(x=>x.g>0).map(av);if(!l.length)return toast('Lista jest pusta');
-    addItems(l.map(x=>({...x,kcal:r(x.kcal),p:r1(x.p),f:r1(x.f),c:r1(x.c)})));aiRes=null;close();render();toast('Dodano: '+pl(l.length,'pozycja','pozycje','pozycji'))},
-  aiSave(){const o=aiCfg(),k=$('#aik').value.trim();if(k)o.key=k;o.model=$('#aim').value;
-    if(!o.key)return toast('Wklej klucz API');if(o.key.length<20||/\s/.test(o.key))return toast('To nie wygląda na klucz API');
-    lsSet('fit.ai',JSON.stringify(o));close();toast('Zapisano. Makro policzysz w Diecie, w Dodaj.')},
-  aiForget(){try{localStorage.removeItem('fit.ai')}catch(e){}close();toast('Klucz usunięty z telefonu')},
   setGoal(d){S.settings.kcal>0?A.celM():A.cel({s:d&&d.s})}, // koło na Diecie i wiersz w Ustawieniach: jest cel, więc od razu liczba do przesunięcia; nie ma, więc pytania
   celM(){const g=S.settings,k=g.kcal>0;ob=null;
     sheet('Cel kalorii',`<div id="obk" class="zpz">${nbx('sk',k?g.kcal:'','Cel','kcal dziennie',4.6,'?')}</div>${pasH()}<div id="zpt"></div><div class="mr"><div class="mrr"><label for="sp">Białko</label>${nbx('sp',g.p>0?g.p:'','Białko','g',3.6,'?')}</div></div><div class="sbar"><button class="btn wide" data-a="saveS">Zapisz</button></div><div class="btns zpg"><button class="btn ghost" data-a="cel" data-s="1">${k?'Policz od nowa':'Policz za mnie'}</button>${k?'<button class="btn ghost" data-a="celN">Bez celu</button>':''}</div>`);
@@ -1812,7 +1752,6 @@ document.addEventListener('input',e=>{
   else if(t.id==='tzq'){tzRys();const L=$('#tzl');if(!L)return;L.classList.add('trwa');clearTimeout(mowZ);mowZ=setTimeout(()=>{mowZ=0;L.classList.remove('trwa');tzCisza();pewne('#tzl','tzNowy')},700)}else if(t.dataset.tz){TZ.popraw(t.dataset.k,{[t.dataset.tz]:num(t.value)||0});tzRys(1)} // ostrzeżenia czekają na chwilę ciszy
   else if(t.id==='xn'){if(exCz&&t.value.trim())exCzU('');$('#xl').innerHTML=exList();$('#xb').hidden=!t.value.trim()}
   else if(t.dataset.ew)ewZm(t);
-  else if(t.dataset.ai!=null){const x=aiRes&&aiRes.items[+t.dataset.ai];if(x){x.g=num(t.value);const el=$('#air'+t.dataset.ai);if(el)el.textContent=avTxt(av(x));aiTot()}}
   else if(t.dataset.f){const w=active(),f=t.dataset.f,v=t.value.replace(',','.'),s=w&&((w.ex[+t.dataset.e]||{}).sets||[])[+t.dataset.s];if(s&&!(s.done&&badNum(v,f==='w'?LIM.kg:LIM.r))){setVal(w,+t.dataset.e,+t.dataset.s,f,v,t);persist()}} // zrobiona seria jest już zapisem: zła liczba nie wchodzi do niego nawet na czas pisania
 });
 document.addEventListener('change',e=>{
@@ -1825,7 +1764,6 @@ document.addEventListener('change',e=>{
   else if(t.id==='okf'){const f=t.files&&t.files[0];t.value='';if(f)okoFoto(f)}
   else if(t.id==='etf'||t.id==='etg'){const f=t.files&&t.files[0];t.value='';if(f)etyFoto(f)}
   else if(t.id==='prf'){const f=t.files&&t.files[0];t.value='';if(f)parPhoto(f)}
-  else if(t.id==='aif'){aiFile=t.files&&t.files[0]||null;const im=$('#aip');if(im){if(im.src)URL.revokeObjectURL(im.src);if(aiFile){im.src=URL.createObjectURL(aiFile);im.hidden=false}else{im.removeAttribute('src');im.hidden=true}}}
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){const mow=e.target.rows;if(mow)e.preventDefault();e.target.blur();if(!zd&&!mow)A.online()}else if(e.target.id==='code')A.codeGo();else if(e.target.id==='zkq')A.zkDop();else if(e.target.id==='tzq'||e.target.dataset.tz){e.preventDefault();e.target.blur()}else if(e.target.id==='kin')A.kcDod({},e.target)}); // cały posiłek jest już rozpoznany: „Szukaj” na klawiaturze tylko ją chowa
 document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.f)t.dataset.was=t.value; // liczba sprzed pisania
@@ -1845,8 +1783,6 @@ pasInit({
     return{u:el.dataset.u,min:c.min,max:c.max,st:v=>nbSt(c,v),val:()=>b,name:()=>el.dataset.l,side:(_,v)=>id==='g'?r(pick.f.kcal*v/100*(pick.n||1))+' kcal':id==='eg'?r(num($('#ek').value)*v/100)+' kcal':id==='wt'&&lastW()?wDif(v):id==='pod'?r(tot(podO.it).kcal*v/100)+' kcal':'',live(_,v){i.value=v===b&&was?was:nbFmt(id,v);nbSync(i)},save(){pasZn()},tap(_,x,y){if(!fresh(el)){pasZn();pisz(i,1);gone(x,y)}}}}},
   ew:{of(el){const f=el.dataset.f,w=f.endsWith('w'),i=$(`input[data-ew="${f}"]`),was=i.value,b=num(was);
     return{u:w?'kg':'powt.',min:0,max:w?LIM.kg:100,st:()=>+el.dataset.st,val:()=>b,name:()=>el.dataset.l,live(_,v){i.value=v===b?was:cm(Math.round(v*100)/100);ewZm(i)},save(){},tap(){if(!fresh(el))pisz(i,1)}}}},
-  ai:{of(el){const x=aiRes.items[+el.dataset.i],i=$(`[data-ai="${el.dataset.i}"]`),was=i.value,b=num(was)>0?num(was):100; // gramy w wyniku ze zdjęcia
-    return{u:'g',min:1,max:LIM.g,st:gst,val:()=>b,name:()=>short(x.name),side:(_,v)=>r(x.k*v)+' kcal',live(_,v){i.value=v===b?was:gf(v);i.dispatchEvent(new Event('input',{bubbles:true}))},save(){},tap(){if(!fresh(el))pisz(i,1)}}}},
   kl:{of(el){const f=el.dataset.f,x=klPl(),e=x&&x.ex[klI];if(!e)return{val:()=>-1}; // liczby klocka: serie, zakres powtórzeń i ciężar na najbliższy raz
     const z=klZ(e),t=cel(e),b=f==='s'?+e.sets||1:f==='lo'?z.lo:f==='hi'?z.hi:t?t.w:TR.gryf(e.name)?20:10,st=f==='w'?stepFor(e.name):1;
     const na=v=>{const n=zmien(e,f,v);if(f==='w')n.kd=kdOf(e.name);return n},pokaz=(n)=>{const c=cel(n),q=TR.wiersz(n,c),k=$('.klk.on');if(!k)return;k.querySelector('.plr b').textContent=q.cel.replace(/&#(\d+);/g,(m,a)=>String.fromCharCode(a));k.querySelector('.plr small').textContent=q.pod;

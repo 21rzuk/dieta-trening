@@ -122,13 +122,10 @@ const m=await sheet();ok(['Dieta','Dane','O aplikacji'].every(x=>m.includes(x))&
 ok(m.includes('Bez celu kalorii'),'menu Ustawień: Dieta bez celu kalorii');
 await shot('65-ustawienia');
 await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
-ok(await p.locator('#sheet #aik,#sheet [data-a=aiOn]').count()===0&&await p.locator('#sheet [data-a=promoOn]').count()===1,'Dieta: promocje do włączenia, bez klucza API');
+ok(await p.locator('#sheet [data-a=aiOn],#sheet [data-a=ai]').count()===0&&await p.locator('#sheet [data-a=promoOn]').count()===1,'Dieta: promocje do włączenia, bez klucza API');
 ok(await p.locator('#sheet #sk').count()===0&&/Cel kalorii\s*Bez celu/.test(await sheet()),'Dieta: bez celu jeden wiersz „Bez celu”, bez pustych pól');
 await shot('66-ustawienia-dieta');
-await tap('#sheet .top [data-a=settings]');await tap('[data-a=settings][data-s=info]');ok(!/klucz|uwagi/i.test(await sheet()),'O aplikacji: bez klucza i strony na uwagi, jest „Dla zaawansowanych”');await tap('[data-a=settings][data-s=zaaw]');await p.waitForTimeout(150);await shot('66-zaawansowane');
-await tap('[data-a=aiOn]');await p.waitForTimeout(150);ok(await p.locator('#sheet #aik').count()===1,'„Makro ze zdjęcia” pokazuje pole klucza API');await tap('#sheet .top [data-a=settings]');ok(await p.locator('#sheet [data-a=aiOn]').count()===1,'strzałka wraca o jeden arkusz');await tap('[data-a=aiOn]');
-await p.fill('#aik','sk-ant-test-'+'0'.repeat(24));await tap('[data-a=aiSave]');await p.waitForTimeout(150);
-await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);ok(await p.locator('#sheet [data-a=ai]').count()===1,'z kluczem „Zdjęcie lub opis” wraca do Dodaj');await tap('#sheet [data-a=close]');
+await tap('#sheet .top [data-a=settings]');await tap('[data-a=settings][data-s=info]');ok(!/klucz|uwagi/i.test(await sheet()),'O aplikacji: bez klucza i strony na uwagi, jest „Dla zaawansowanych”');await tap('[data-a=settings][data-s=uwagi]');await p.waitForTimeout(150);ok(await p.locator('#uwadr').count()===1,'„Dla zaawansowanych” otwiera stronę na uwagi');await tap('#sheet .top [data-a=settings]');ok((await title())==='o aplikacji','strzałka wraca do O aplikacji');await tap('#sheet [data-a=close]');
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=promoOn]');await p.waitForTimeout(300);
 ok((await st()).settings.promo===1&&await p.locator('.sec h2',{hasText:'Promocje'}).count()===0,'włączone w Ustawieniach promocje nie zajmują miejsca na Diecie');
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('#sheet [data-a=promoOff]');await p.waitForTimeout(200);
@@ -147,7 +144,6 @@ ok((await st()).settings.kcal===1000&&(await tos(p)).includes('Cel: 1000 kcal. P
 await tap('.sum .ring');await tap('[data-a=celN]');await p.waitForTimeout(200);
 {const s=await st();ok(nbs(await p.locator('.sum').textContent()).includes('kcal zjedzone')&&s.settings.kcal===0&&s.settings.p===0&&s.settings.f===0&&s.settings.c===0,'„Bez celu”: znowu same zjedzone kalorie')}
 await tap('#toast button');await p.waitForTimeout(150);ok((await st()).settings.kcal===1000,'„Cofnij” przywraca cel');
-await p.evaluate(()=>localStorage.removeItem('fit.ai'));
 await ctx.close()}
 
 // 2b. cel z makro wpisanym ręcznie w starszej wersji: zapis bez zmian go nie rusza, zmiana kalorii liczy resztę od nowa

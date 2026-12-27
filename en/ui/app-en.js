@@ -1,6 +1,6 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,usd,yr,zl} from '../core/util.js?v=1.47.0';
+import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,yr,zl} from '../core/util.js?v=1.47.0';
 import {DEF,KINDS,MEALS,S,active,adopt,blank,day,fixS,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.47.0';
 import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,recents,short,unitsOf,when} from '../core/foods.js?v=1.47.0';
 import {regula,typG} from '../core/miary.js?v=1.47.0';
@@ -13,7 +13,6 @@ import {ileNie,nieOd,odetnij,sily,wznow,zNie} from '../core/niezrobione.js?v=1.4
 import {naReke} from '../core/rece.js?v=1.47.0';
 import * as SS from '../core/superseria.js?v=1.47.0';
 import * as PT from './popraw-trening.js?v=1.47.0';
-import {AIM,AI_SCHEMA,AI_SYS,SDKV,av,avTxt} from '../core/ai.js?v=1.47.0';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.47.0';
 import {kid,kupLista,kupione} from '../core/paragon.js?v=1.47.0';
 import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.47.0';
@@ -58,7 +57,8 @@ const INFO={wydawca:'[PUBLISHER]',email:'[E-MAIL]'};
 // teksty licencji dołączonych części, pokazywane w Ustawieniach
 const LICS=[['barcode-detector, MIT','../vendor/LICENSE-barcode-detector.txt'],['zxing-wasm, MIT','../vendor/LICENSE-zxing-wasm.txt'],['ZXing-C++, Apache 2.0','../vendor/LICENSE-zxing-cpp.txt'],
   ['onnxruntime-web, MIT','../vendor/paragon/LICENSE-onnxruntime.txt'],['PaddleOCR (models), Apache 2.0','../vendor/paragon/LICENSE-modele.txt'],['TinyCLIP (model), MIT','../vendor/oko/LICENSE.txt'],['MediaPipe Pose, Apache 2.0','../vendor/poza/LICENSE.txt'],
-  ['Anthropic SDK, Apache 2.0','../vendor/LICENSE-anthropic-sdk.txt'],['Anton, SIL OFL 1.1','../fonts/OFL-Anton.txt'],['Barlow, SIL OFL 1.1','../fonts/OFL-Barlow.txt'],['Barlow Condensed, SIL OFL 1.1','../fonts/OFL-Barlow-Condensed.txt']];
+  ['Anton, SIL OFL 1.1','../fonts/OFL-Anton.txt'],['Barlow, SIL OFL 1.1','../fonts/OFL-Barlow.txt'],['Barlow Condensed, SIL OFL 1.1','../fonts/OFL-Barlow-Condensed.txt']];
+try{localStorage.removeItem('fit.ai')}catch(e){} // klucz API do makra ze zdjęcia, z wersji do 1.47.0; tej funkcji już nie ma
 loadLocal(); // stan z localStorage od razu; IndexedDB i plik (aplikacja natywna) dochodzą w startStore
 let warned=0;
 function warn(){if(warned++)return;setTimeout(()=>toast('Can\'t save data on this device. Make a backup in Settings.'),0)}
@@ -619,44 +619,6 @@ function etyUpd(id){if(!$('#eta'))return;if(id&&ety.wl){const el=$('#'+id);ety.r
   if(m&&!$('#sheet .spr'))$('#ett').textContent=`Per 100 ${ety.o.ml?'ml':'g'}. Compare with the photo.`;
   const g=$('#eg')&&num($('#eg').value);document.querySelectorAll('[data-a=etySet]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===g)));
   $('#eta').textContent=$('#eg')?`Add ${gf(g)} ${ety.o.ml?'ml':'g'} · ${r(num($('#ek').value)*g/100)} kcal`:ety.id?'Save':'Save food';if(ety.wl){const el=$('#eta');if(!$('#etn').value.trim())el.textContent='Enter a name';else if(!$('#ek').value.trim())el.textContent='Enter calories per 100 g'}}
-const aiCfg=()=>{let o={};try{o=JSON.parse(lsGet('fit.ai')||'{}')||{}}catch(e){}return{key:typeof o.key==='string'?o.key:'',model:AIM[o.model]?o.model:'claude-opus-5-5'}};
-let SDK=null,aiRes=null,aiFile=null,aiBusy=0;
-const sdk=async()=>SDK||(SDK=(await import(new URL('vendor/anthropic-sdk.js?v='+SDKV,document.baseURI).href)).default);
-function shrink(file){ // zdjęcie z telefonu: dłuższy bok najwyżej 1280 px, JPEG; większe nie poprawia oceny, a kosztuje więcej
-  return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();
-    i.onload=()=>{const k=Math.min(1,1280/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));
-      c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82).split(',')[1])};
-    i.onerror=()=>{URL.revokeObjectURL(u);rej({pl:'Can\'t open this photo. Pick another one.'})};i.src=u})}
-async function aiAsk(content){ // jedno zapytanie do Claude; zwraca {items,note,cost,model} albo rzuca {pl: komunikat po polsku}
-  const cfg=aiCfg();let E;
-  try{E=await sdk()}catch(e){throw{pl:'Can\'t load the AI module. Check your internet connection and try again.'}}
-  const client=new E({apiKey:cfg.key,dangerouslyAllowBrowser:true,maxRetries:1,timeout:120000});
-  let m;
-  try{ // fallbacks 'default': gdy model odmówi, serwer sam powtarza zapytanie na modelu zapasowym
-    m=await client.beta.messages.create({model:cfg.model,max_tokens:8000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
-      system:AI_SYS,output_config:{effort:'medium',format:{type:'json_schema',schema:AI_SCHEMA}},messages:[{role:'user',content}]});
-  }catch(e){
-    throw{pl:e instanceof E.AuthenticationError?'The API key doesn\'t work. Check it in Settings.'
-      :e instanceof E.PermissionDeniedError?'This key has no access to the selected model. Change the model or the key in Settings.'
-      :e instanceof E.PaymentRequiredError?'Your API account is out of credit. Add credits in Claude Console.'
-      :e instanceof E.RateLimitError?'Too many requests at once. Try again in a minute.'
-      :e instanceof E.BadRequestError?'The server rejected the request'+(e.apiMessage?': '+e.apiMessage:'.')
-      :e instanceof E.InternalServerError?'The AI server is overloaded right now. Try again in a moment.'
-      :e instanceof E.APIConnectionError?'No connection to the AI server. Check your internet connection.'
-      :e instanceof E.APIError?'AI server error ('+e.status+'). Try again in a moment.':'Couldn\'t calculate it. Try again.'}}
-  if(m.stop_reason==='refusal')throw{pl:'The model declined to assess this meal. Try another photo or description.'};
-  if(m.stop_reason==='max_tokens')throw{pl:'The answer didn\'t fit. Try again or describe fewer things at once.'};
-  const t=(m.content||[]).find(b=>b.type==='text');let o;try{o=JSON.parse(t.text)}catch(e){throw{pl:'Can\'t read the answer. Try again.'}}
-  const pr=AIM[m.model]||AIM[cfg.model],u=m.usage||{},tin=(u.input_tokens||0)+(u.cache_creation_input_tokens||0)+(u.cache_read_input_tokens||0);
-  return{items:(Array.isArray(o.items)?o.items:[]).filter(x=>x&&x.name&&num(x.grams)>0).map(x=>{const g=num(x.grams);return{name:String(x.name).slice(0,80),g:r(g),k:num(x.kcal)/g,p:num(x.protein)/g,f:num(x.fat)/g,c:num(x.carbs)/g}}),
-    note:String(o.note||''),cost:(tin*pr[2]+(u.output_tokens||0)*pr[3])/1e6,model:m.model||cfg.model}
-}
-function aiTot(){const el=$('#aitot');if(!el||!aiRes)return;const t=tot(aiRes.items.map(av));el.innerHTML=`<b>${r(t.kcal)} kcal</b>${mp(t)}`}
-function aiCard(){const ai=aiCfg();
-  return`<div class="card nag"><p class="cap" style="padding:0">Claude by Anthropic calculates the photo or description of a meal, using your own API key. You pay only for usage, usually a few cents per meal. The key stays on this phone and is not included in backups.</p><label for="aik">API key${ai.key?', saved (ends in '+esc(ai.key.slice(-4))+')':''}</label><input id="aik" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ai.key?'Leave empty to keep it':'sk-ant-…'}"><label for="aim">Model</label><select id="aim">${Object.entries(AIM).map(([k,v])=>`<option value="${k}"${k===ai.model?' selected':''}>${v[0]}, ${v[1]}</option>`).join('')}</select><div class="btns"><button class="btn sec2" data-a="aiSave">Save</button>${ai.key?'<button class="btn sec2" data-a="aiForget">Remove key</button>':''}</div><p class="cap" style="padding:8px 0 0">Get a key in <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">Claude Console</a>: an account, some credit (a few dollars is enough) and preferably a spending limit.</p></div>`}
-function aiShow(){const R=aiRes,mn=AIM[R.model]?AIM[R.model][0]:R.model;
-  sheet('Result: '+MEALS[addMeal],R.items.length?`<div class="card">${R.items.map((x,i)=>`<div class="row"><div>${esc(x.name)}<small id="air${i}">${avTxt(av(x))}</small></div><span class="gw"><input class="gin" inputmode="decimal" aria-label="Grams: ${esc(x.name)}" data-ai="${i}" value="${x.g}">${pasN('ai',`data-i="${i}"`)}</span><span class="gu">g</span><button class="ib" data-a="aiDrop" data-i="${i}" aria-label="Remove: ${esc(x.name)}">${IC.x}</button></div>`).join('')}</div><div class="aitot" id="aitot"></div>${R.note?`<p class="cap" style="padding-left:0">${esc(R.note)}</p>`:''}<button class="btn wide" style="margin-top:6px" data-a="aiAdd">Add to: ${MEALS[addMeal]}</button><div class="btns" style="margin-top:8px"><button class="btn sec2" data-a="ai">Again</button></div><p class="cap" style="padding-left:0">This is an estimate, so correct the grams if you know better. Cost of this request: ${usd(R.cost)} (${esc(mn)}).</p>`
-    :`<div class="empty">${R.n0?'The list is empty.':esc(R.note||'I can\'t see any food here.')}</div><button class="btn sec2 wide" data-a="ai">Try again</button>`);aiTot()}
 /* Moja porcja: środkowa z pięciu ostatnich razy, więc jedna wyjątkowo duża jej nie zmienia. 0, gdy tego jeszcze nie jadłem.
    ½ · 1 · 1½ · 2 mojej porcji myli się w tygodniu mniej niż gramy na oko; na wagę kuchenną zostaje liczba w środku, palcem albo z klawiatury. */
 function mojaP(n,bez){const l=n.toLowerCase(),o=[];for(const k of Object.keys(S.days).sort().reverse().slice(0,45))for(const i of S.days[k].items)if(o.length<5&&i.g>0&&(!bez||i.id!==bez.id)&&i.name.toLowerCase()===l)o.push(i.g);return o.sort((a,b)=>a-b)[o.length>>1]||0}
@@ -835,7 +797,7 @@ function sedzOtw(ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz')||!w
 
 /* ---------- akcje ---------- */
 /* ---------- Ustawienia w trzech sekcjach ----------
-   Dieta (cele, cel ze wzoru, promocje, makro ze zdjęcia), Dane (zapis, kopia, usuwanie),
+   Dieta (cele, cel ze wzoru, promocje), Dane (zapis, kopia, usuwanie),
    O aplikacji (polityka prywatności, kontakt, zdrowie, źródła i licencje, wersja). Każda sekcja ma Wróć do menu. */
 const dietTxt=g=>g.kcal>0?`${g.kcal} kcal · P ${g.p} · F ${g.f} · C ${g.c}`:'No calorie goal'+(g.p>0?` · protein ${g.p} g`:''); // podpis Diety w menu Ustawień
 const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')},ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -844,7 +806,7 @@ let prvL=[];const prvAt=x=>dshort(ymd(x.at))+', '+hm(x.at),prvTxt=x=>(x.ver?'ver
 const uwOk=v=>/^https:\/\/claude\.ai\/[\w/-]+$/.test(v),uwAdr=()=>{const v=lsGet('fit.uwagi')||'';return uwOk(v)?v:''};
 const uwRow=()=>uwAdr()?`<a class="row uwr" style="color:inherit;text-decoration:none" href="${esc(uwAdr()+'#szlif-'+VER.replace(/\./g,'-')+'-'+tab)}" target="_blank" rel="noopener"><div>Send feedback<small>What's broken or annoying</small></div>${IC.go}</a>`:'';
 const SET={
-  uwagi(){sheet('Feedback page',`<label for="uwadr">Page address</label><input id="uwadr" type="url" inputmode="url" autocomplete="off" placeholder="https://claude.ai/…" value="${esc(uwAdr())}"><p class="cap" style="padding:6px 0 0">For people who have their own feedback page in Claude. The address stays on this phone, and “Send feedback” will appear in Settings.</p><button class="btn wide" data-a="uwZap">Save</button>`,'','zaaw')},
+  uwagi(){sheet('Feedback page',`<label for="uwadr">Page address</label><input id="uwadr" type="url" inputmode="url" autocomplete="off" placeholder="https://claude.ai/…" value="${esc(uwAdr())}"><p class="cap" style="padding:6px 0 0">For people who have their own feedback page in Claude. The address stays on this phone, and “Send feedback” will appear in Settings.</p><button class="btn wide" data-a="uwZap">Save</button>`,'','info')},
   dieta(){const g=S.settings,pr=g.prof;
     sheet('Diet',`<div class="card"><button class="row" data-a="setGoal" data-s="1"><div>Calorie goal<small>${g.kcal>0?`${g.kcal} kcal a day${g.p>0?` · protein ${g.p} g`:''}`:'No goal'}</small></div>${IC.go}</button></div>${pr&&pr.preg?`<p class="cap" style="padding:8px 0 0">${TXT.ciaza}</p>`:''}
 `,'','')},
@@ -852,10 +814,8 @@ const SET={
     sheet('Data',`<div class="card nag"><b>Backup</b><p class="cap" style="padding:4px 0 0">${store.ok?'':'Warning: saving on this device isn\'t working right now. Make a backup file. '}${S.backupAt?'Last: '+ago(S.backupAt):'Not made yet'}. On this phone: ${pl(nd,'day','days','days')} logged and ${pl(nw,'workout','workouts','workouts')}. Removing the icon deletes your entries.</p><div class="btns"><button class="btn sec2" data-a="backup">Back up</button><button class="btn sec2" data-a="imp">Load backup</button></div></div><div class="card" style="margin-top:12px"><button class="row" data-a="hsNew"><div>History from another app<small>Workouts from Hevy, Strong or FitNotes</small></div>${IC.go}</button>${[...new Set(Object.values(S.workouts).map(w=>w.imp).filter(x=>typeof x==='string'))].map(x=>`<div class="row"><div>Imported ${esc(zA(x))}<small>${pl(Object.values(S.workouts).filter(w=>w.imp===x).length,'workout','workouts','workouts')}</small></div><button class="btn sec2" data-a="hsDel" data-n="${esc(x)}">Delete</button></div>`).join('')}</div><div id="prv"></div><button class="btn ghost wide" style="margin-top:12px" data-a="wipeAsk">Delete all data</button>`,'','');
     beforeUpdate().then(L=>{const el=$('#prv');prvL=L;if(!el||!L.length)return; // kopie, które aplikacja odkłada sama przed aktualizacją
       el.innerHTML=`<div class="card nag" style="margin-top:12px"><b>Before updates</b><p class="cap" style="padding:4px 0 0">The last three backups Szlif made on its own.</p>${L.map((x,i)=>`<div class="row"><div>${esc(prvAt(x))}<small>${esc(prvTxt(x))}</small></div><button class="btn sec2" data-a="prvAsk" data-i="${i}">Restore</button></div>`).join('')}</div>`})},
-  // rzeczy, które ustawia się raz i tylko z czymś własnym; w ślepej próbie nikt nie wiedział, czym są, więc stoją osobno
-  zaaw(){sheet('Advanced',`<div class="card">${NATIVE?'':`<button class="row" data-a="aiOn"><div>Macros from a photo<small>${aiCfg().key?'API key saved':'With your own Anthropic API key'}</small></div>${IC.go}</button>`}<button class="row" data-a="settings" data-s="uwagi"><div>Feedback page<small>${uwAdr()?'Connected':'Not connected'}</small></div>${IC.go}</button></div>`,'','info')},
   info(){const em=INFO.email,mail=/^[^\s@\[]+@[^\s@]+$/.test(em);
-    sheet('About',`<div class="card nag" id="verc" style="margin-bottom:12px">${verCard()}</div><div class="card"><button class="row" data-a="privacy"><div>Privacy policy (in Polish)</div>${IC.go}</button><button class="row" data-a="ob" data-demo="1"><div>Welcome screen</div>${IC.go}</button><button class="row" data-a="settings" data-s="zaaw"><div>Advanced</div>${IC.go}</button><button class="row" data-a="lang"><div>Wersja polska</div>${IC.go}</button><div class="row"><div>Contact<small>${mail?`<a href="mailto:${esc(em)}">${esc(em)}</a>`:esc(em)} · the app is provided by ${esc(INFO.wydawca)}</small></div></div></div>
+    sheet('About',`<div class="card nag" id="verc" style="margin-bottom:12px">${verCard()}</div><div class="card"><button class="row" data-a="privacy"><div>Privacy policy (in Polish)</div>${IC.go}</button><button class="row" data-a="ob" data-demo="1"><div>Welcome screen</div>${IC.go}</button><button class="row" data-a="settings" data-s="uwagi"><div>Advanced</div>${IC.go}</button><button class="row" data-a="lang"><div>Wersja polska</div>${IC.go}</button><div class="row"><div>Contact<small>${mail?`<a href="mailto:${esc(em)}">${esc(em)}</a>`:esc(em)} · the app is provided by ${esc(INFO.wydawca)}</small></div></div></div>
 <div class="card nag" style="margin-top:12px"><b>Health</b><p class="cap" style="padding:4px 0 0">${ZDR.join(' ')}</p></div><div class="card nag" style="margin-top:12px"><b>Data sources and licenses</b><p class="cap" style="padding:4px 0 0">Food database: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, license <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. The data is entered by users, so it may contain mistakes: compare it with the label.</p><p class="cap" style="padding:6px 0 0">Basic foods and household portions (piece, tablespoon, 250 ml cup): tables from <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener">USDA FoodData Central</a>, public domain (CC0), with names prepared for this app. These are average values, a specific product may differ.</p><button class="btn ghost wide" data-a="lic">License texts</button></div>`,'','');if(Date.now()-up.at>6e4)upCheck(true)}};
 // polityka prywatności z pliku polityka.html (ta sama strona służy jako adres dla App Store)
 async function privacyHtml(){const res=await fetch('../polityka.html',{cache:'no-cache'}).catch(()=>caches.match('../polityka.html'));if(!res||!res.ok)throw new Error('none');
@@ -949,7 +909,7 @@ const A={
   day(d){dkS=null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()},
   close,
   today(){dkS=null;cur=today();tab='dieta';render()}, // telefon otwiera kalendarz sam, komputer dopiero na prośbę
-  add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];KA=null;if(!d.keep)adl=[];loadDB();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Search foods" aria-label="Search for a food" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Scan</button><button class="btn sec2" data-a="newFood">My own food</button>${aiCfg().key&&!NATIVE?'<button class="btn sec2" data-a="ai">Photo or description</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
+  add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];KA=null;if(!d.keep)adl=[];loadDB();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Search foods" aria-label="Search for a food" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Scan</button><button class="btn sec2" data-a="newFood">My own food</button></div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
   pick(d,el){if(!d.o&&cand[+d.i]&&cand[+d.i].kc)return A.quick(d,el);const q=$('#q')&&$('#q').value;portion({...(d.o?oncand:cand)[+d.i]});if(pick)pick.q=q},
   quick(d,el){const f=cand[+d.i];if(!f)return;if(swapItem)return doSwap(swapItem,f);const g=f.kc?0:f.g||100,dd=day(cur,1),il=f.kc?r(f.kcal)+' kcal':gf(g)+' g'; // jedno dotknięcie: ta sama porcja co ostatnio, arkusz zostaje otwarty
     addItems([f.kc?{name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c}:{name:f.name,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}]);const it=dd.items[dd.items.length-1];render();adl=[it.id,...adl];
@@ -1252,7 +1212,6 @@ const A={
     naDrugi(S);persist();flushNow();location.href=DRUGI},
   privacy(){sheet('Privacy policy (in Polish)','<p class="cap" id="pvl" style="padding-left:0"><span class="spin"></span> Loading</p>','','info');
     privacyHtml().then(h=>{if($('#pvl'))sheet('Privacy policy (in Polish)',`<div class="doc">${h}</div>`,'','info')}).catch(()=>{if($('#pvl')){SET.info();toast('Can\'t open the policy without internet')}})},
-  aiOn(){if(!NATIVE)sheet('Macros from a photo',aiCard(),'','zaaw')},
   prvAsk(d){const x=prvL[+d.i];if(!x)return;
     sheet('Restore entries?',`<p class="cap" style="padding-left:0">This brings back the state from ${esc(prvAt(x))}: ${esc(prvTxt(x))}. Entries made later will disappear, so if they matter, make a backup first.</p><div class="btns"><button class="btn sec2" data-a="backup">Back up</button><button class="btn" data-a="prvGo" data-i="${d.i}">Restore</button></div>`,'','dane')},
   prvGo(d){const x=prvL[+d.i];if(!x)return;const put1=o=>{setS(blank());adopt(o);persist();cur=today();close();render()},was=JSON.parse(JSON.stringify(S));
@@ -1260,32 +1219,13 @@ const A={
   upNow(){upGo()},
   upCheckNow(){upCheck(true)},
   wipeAsk(){sheet('Delete all data?',`<p class="cap" style="padding-left:0">Your whole diary, workouts, plans and settings will be deleted from this device${NATIVE?', including the daily copies in the Copies folder':''}. This can't be undone.</p><p class="cap" style="padding-left:0">Backup: ${S.backupAt?ago(S.backupAt):'not made yet'}.</p><div class="btns"><button class="btn sec2" data-a="backup">Back up</button><button class="btn" data-a="wipe">Delete everything</button></div>`)},
-  async wipe(){ // wszystko z tego urządzenia: stan (localStorage fit.v1 i IndexedDB), klucz API, przerwa, zapamiętane promocje, potwierdzenie zastrzeżenia
+  async wipe(){ // wszystko z tego urządzenia: stan (localStorage fit.v1 i IndexedDB), przerwa, zapamiętane promocje, potwierdzenie zastrzeżenia
     restEnd=0;restLen=0;try{wake(false)}catch(e){}
     await wipeAll(); // localStorage fit.*, IndexedDB, a w aplikacji natywnej pliki stanu i kopie dzienne
     setS(blank());cur=today();tab='dieta';close();render();tick();toast('All data deleted from this device')},
   lic(){sheet('License texts',`<div class="card">${LICS.map(([t],i)=>`<button class="row" data-a="licShow" data-i="${i}"><div>${esc(t)}</div></button>`).join('')}</div>`)},
   licShow(d){const[t,f]=LICS[+d.i]||[];if(!f)return;fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
     .then(x=>sheet(t,`<pre class="lic">${esc(x)}</pre><button class="btn sec2 wide" data-a="lic">Back to the list</button>`)).catch(()=>toast('Can\'t open this file without internet'))},
-  ai(){if(NATIVE)return;if(aiBusy)return toast('Still calculating the previous meal');const cfg=aiCfg();
-    if(!cfg.key)return sheet('Photo or description',`<p class="cap" style="padding-left:0">Claude will calculate macros here from a photo of your plate or a description, e.g. “2 fried eggs and 2 slices of bread”. It uses your own API key: you pay only for usage, usually a few cents per meal.</p><button class="btn wide" data-a="aiOn">Enter the key in Settings</button>`);
-    aiFile=null;
-    sheet('Photo or description',`<label class="btn sec2 wide" for="aif" style="margin:0;font-size:16px">Take or choose a photo</label><input id="aif" type="file" accept="image/*" hidden><img id="aip" class="aiimg" alt="Selected photo" hidden><label for="ait">Description, optional with a photo but it improves the result</label><textarea id="ait" placeholder="e.g. 200 g of rice, pan-fried chicken breast, carrot salad"></textarea><button class="btn wide" style="margin-top:12px" data-a="aiGo">Calculate macros</button><p class="cap" id="aist" style="padding-left:0">${esc(AIM[cfg.model][0])}. The photo and description go to Anthropic with your key.</p>`)},
-  async aiGo(){if(aiBusy)return;const txt=$('#ait').value.trim();if(!aiFile&&!txt)return toast('Add a photo or description');
-    const st=$('#aist'),btn=document.querySelector('[data-a=aiGo]');aiBusy=1;btn.disabled=true;st.innerHTML='<span class="spin"></span> Calculating, usually 10 to 30 seconds';
-    try{const content=[];if(aiFile)content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await shrink(aiFile)}});
-      content.push({type:'text',text:txt?'Meal description: '+txt:'Calculate the macros of the meal in the photo.'});
-      const res=await aiAsk(content);aiBusy=0;if($('#aist')!==st)return; // arkusz zamknięty w trakcie liczenia
-      aiRes={...res,n0:res.items.length};aiShow();
-    }catch(e){aiBusy=0;if($('#aist')===st){st.textContent=(e&&e.pl)||'Couldn\'t calculate it. Try again.';btn.disabled=false}}
-  },
-  aiDrop(d){aiRes.items.splice(+d.i,1);aiShow();gone()},
-  aiAdd(){if(wrong([...document.querySelectorAll('[data-ai]')].map(i=>[i,'grams',LIM.g])))return;const l=aiRes.items.filter(x=>x.g>0).map(av);if(!l.length)return toast('The list is empty');
-    addItems(l.map(x=>({...x,kcal:r(x.kcal),p:r1(x.p),f:r1(x.f),c:r1(x.c)})));aiRes=null;close();render();toast('Added: '+pl(l.length,'item','items','items'))},
-  aiSave(){const o=aiCfg(),k=$('#aik').value.trim();if(k)o.key=k;o.model=$('#aim').value;
-    if(!o.key)return toast('Paste your API key');if(o.key.length<20||/\s/.test(o.key))return toast('This doesn\'t look like an API key');
-    lsSet('fit.ai',JSON.stringify(o));close();toast('Saved. You can calculate macros in Diet, under Add.')},
-  aiForget(){try{localStorage.removeItem('fit.ai')}catch(e){}close();toast('Key removed from the phone')},
   setGoal(d){S.settings.kcal>0?A.celM():A.cel({s:d&&d.s})}, // koło na Diecie i wiersz w Ustawieniach: jest cel, więc od razu liczba do przesunięcia; nie ma, więc pytania
   celM(){const g=S.settings,k=g.kcal>0;ob=null;
     sheet('Calorie goal',`<div id="obk" class="zpz">${nbx('sk',k?g.kcal:'','Goal','kcal a day',4.6,'?')}</div>${pasH()}<div id="zpt"></div><div class="mr"><div class="mrr"><label for="sp">Protein</label>${nbx('sp',g.p>0?g.p:'','Protein','g',3.6,'?')}</div></div><div class="sbar"><button class="btn wide" data-a="saveS">Save</button></div><div class="btns zpg"><button class="btn ghost" data-a="cel" data-s="1">${k?'Recalculate':'Work it out for me'}</button>${k?'<button class="btn ghost" data-a="celN">No goal</button>':''}</div>`);
@@ -1397,7 +1337,6 @@ document.addEventListener('input',e=>{
   else if(NB[t.id])nbSync(t,t);
   else if(t.id==='xn'){if(exCz&&t.value.trim())exCzU('');$('#xl').innerHTML=exList();$('#xb').hidden=!t.value.trim()}
   else if(t.dataset.ew)ewZm(t);
-  else if(t.dataset.ai!=null){const x=aiRes&&aiRes.items[+t.dataset.ai];if(x){x.g=num(t.value);const el=$('#air'+t.dataset.ai);if(el)el.textContent=avTxt(av(x));aiTot()}}
   else if(t.dataset.f){const w=active(),f=t.dataset.f,v=t.value.replace(',','.'),s=w&&((w.ex[+t.dataset.e]||{}).sets||[])[+t.dataset.s];if(s&&!(s.done&&badNum(v,f==='w'?LIM.kg:LIM.r))){setVal(w,+t.dataset.e,+t.dataset.s,f,v,t);persist()}} // zrobiona seria jest już zapisem: zła liczba nie wchodzi do niego nawet na czas pisania
 });
 document.addEventListener('change',e=>{
@@ -1408,7 +1347,6 @@ document.addEventListener('change',e=>{
   else if(t.id==='dzien'){if(/^20\d\d-\d\d-\d\d$/.test(t.value)){t.blur();A.idz({k:t.value})}}
   else if(t.id==='hsf'){const f=t.files&&t.files[0];t.value='';if(f)f.arrayBuffer().then(hsPlik)}
   else if(t.id==='etf'||t.id==='etg'){const f=t.files&&t.files[0];t.value='';if(f)etyFoto(f)}
-  else if(t.id==='aif'){aiFile=t.files&&t.files[0]||null;const im=$('#aip');if(im){if(im.src)URL.revokeObjectURL(im.src);if(aiFile){im.src=URL.createObjectURL(aiFile);im.hidden=false}else{im.removeAttribute('src');im.hidden=true}}}
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){const mow=e.target.rows;if(mow)e.preventDefault();e.target.blur();if(!zd&&!mow)A.online()}else if(e.target.id==='code')A.codeGo();else if(e.target.id==='zkq')A.zkDop();else if(e.target.id==='kin')A.kcDod({},e.target)}); // cały posiłek jest już rozpoznany: „Szukaj” na klawiaturze tylko ją chowa
 document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.f)t.dataset.was=t.value; // liczba sprzed pisania
@@ -1426,8 +1364,6 @@ pasInit({
     return{u:el.dataset.u,min:c.min,max:c.max,st:v=>nbSt(c,v),val:()=>b,name:()=>el.dataset.l,side:(_,v)=>id==='g'?r(pick.f.kcal*v/100*(pick.n||1))+' kcal':id==='eg'?r(num($('#ek').value)*v/100)+' kcal':id==='wt'&&lastW()?wDif(v):id==='pod'?r(tot(podO.it).kcal*v/100)+' kcal':'',live(_,v){i.value=v===b&&was?was:nbFmt(id,v);nbSync(i)},save(){pasZn()},tap(_,x,y){if(!fresh(el)){pasZn();pisz(i,1);gone(x,y)}}}}},
   ew:{of(el){const f=el.dataset.f,w=f.endsWith('w'),i=$(`input[data-ew="${f}"]`),was=i.value,b=num(was);
     return{u:w?'kg':'reps',min:0,max:w?LIM.kg:100,st:()=>+el.dataset.st,val:()=>b,name:()=>el.dataset.l,live(_,v){i.value=v===b?was:cm(Math.round(v*100)/100);ewZm(i)},save(){},tap(){if(!fresh(el))pisz(i,1)}}}},
-  ai:{of(el){const x=aiRes.items[+el.dataset.i],i=$(`[data-ai="${el.dataset.i}"]`),was=i.value,b=num(was)>0?num(was):100; // gramy w wyniku ze zdjęcia
-    return{u:'g',min:1,max:LIM.g,st:gst,val:()=>b,name:()=>short(x.name),side:(_,v)=>r(x.k*v)+' kcal',live(_,v){i.value=v===b?was:gf(v);i.dispatchEvent(new Event('input',{bubbles:true}))},save(){},tap(){if(!fresh(el))pisz(i,1)}}}},
   kl:{of(el){const f=el.dataset.f,x=klPl(),e=x&&x.ex[klI];if(!e)return{val:()=>-1}; // liczby klocka: serie, zakres powtórzeń i ciężar na najbliższy raz
     const z=klZ(e),t=cel(e),b=f==='s'?+e.sets||1:f==='lo'?z.lo:f==='hi'?z.hi:t?t.w:TR.gryf(e.name)?20:10,st=f==='w'?stepFor(e.name):1;
     const na=v=>{const n=zmien(e,f,v);if(f==='w')n.kd=kdOf(e.name);return n},pokaz=(n)=>{const c=cel(n),q=TR.wiersz(n,c),k=$('.klk.on');if(!k)return;k.querySelector('.plr b').textContent=q.cel.replace(/&#(\d+);/g,(m,a)=>String.fromCharCode(a));k.querySelector('.plr small').textContent=q.pod;

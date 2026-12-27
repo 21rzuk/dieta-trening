@@ -423,7 +423,8 @@ body.kb .kes>p svg{width:auto;max-width:none;height:clamp(84px,calc(100dvh - var
 .drg~*{pointer-events:none}.band.tr:has(.drg) .dk .pls{opacity:.25}
 .klx{display:flex;align-items:center;border-top:1px solid #333}.klx .kla{border:0;flex:1}.klx .ib{margin-right:-11px;color:#d0d0d0}
 .plb .nad{background:#fff;color:#000;border-color:#fff}.plb .nad small{color:#444}
-body:has(.dk) .rest{bottom:calc(64px + 136px + var(--sb))}body:has(.dk):not(:has(#shade.on)) #toast{bottom:calc(64px + 146px + var(--sb))}body:is(.upd,.resting):has(.dk):not(:has(#shade.on)) #toast{bottom:calc(64px + 202px + var(--sb))}
+body{--dt:136px}body:has(.tr .zw){--dt:72px} /* zw: pasek zwinięty, zostają same zakładki */
+body:has(.dk) .rest{bottom:calc(64px + var(--dt) + var(--sb))}body:has(.dk):not(:has(#shade.on)) #toast{bottom:calc(74px + var(--dt) + var(--sb))}body:is(.upd,.resting):has(.dk):not(:has(#shade.on)) #toast{bottom:calc(130px + var(--dt) + var(--sb))}
 @media(pointer:coarse){
 .set.nx:not(.pis),.fin{position:fixed;z-index:5;left:max(0px,50vw - 280px);right:max(0px,50vw - 280px);bottom:calc(64px + var(--sb));margin:0;background:#000;color:#fff;border-top:2px solid #fff;--ink:#fff;--card:#000;--bg:#000;--line:#3a3a3a;--edge:#fff;--mut:#b5b5b5}
 .set.nx:not(.pis){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px;padding:8px 16px 10px;gap:6px 8px}
@@ -434,7 +435,7 @@ body:has(.set.nx) main{padding-bottom:calc(64px + 296px + var(--sb))}body:has(.f
 body:has(.set.nx) .rest{bottom:calc(64px + 152px + var(--sb))}body:has(.set.nx.pis) :is(.rest,#nav){visibility:hidden}body:has(.fin) .rest{bottom:calc(64px + 78px + var(--sb))}
 body:has(.set.nx):not(:has(#shade.on)) #toast{bottom:calc(64px + 164px + var(--sb))}body.resting:has(.set.nx):not(:has(#shade.on)) #toast{bottom:calc(64px + 220px + var(--sb))}body:has(.fin):not(:has(#shade.on)) #toast{bottom:calc(64px + 88px + var(--sb))}body.resting:has(.fin):not(:has(#shade.on)) #toast{bottom:calc(64px + 146px + var(--sb))}
 /* pulpit Diety jest wyższy niż pulpit Treningu */
-body{--dk:182px}body:has(.dz .zw){--dk:70px} /* zw: pasek wagi zwinięty, zostają same zakładki */
+body{--dk:182px}body:has(.dz .zw){--dk:70px}
 body:has(.dz) .rest{bottom:calc(64px + var(--dk) + var(--sb))}body:has(.dz .dk):not(:has(#shade.on)) #toast{bottom:calc(70px + var(--dk) + var(--nad,0px) + var(--sb))}body:is(.upd,.resting):has(.dz .dk):not(:has(#shade.on)) #toast{bottom:calc(126px + var(--dk) + var(--nad,0px) + var(--sb))}
 body:has(.tpd){--nad:46px}body:has(.pusty>.zkl):has(.tpd){--nad:90px} /* na pustym dniu komunikat stoi nad wierszem „Cały dzień jak wczoraj”, na samych zerach, więc po zapisaniu wagi od razu widać następny krok */
 }

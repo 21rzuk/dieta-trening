@@ -188,7 +188,8 @@ function x2(i){const d=day(cur,1),g=grpOf(i),n=g.length,nm=short(i.name); // dwa
   const o={...i};for(const x of['kcal','p','f','c'])i[x]=2*(o[x]||0);put('days',d.id);render();toast(`${nm}: ${r(o.kcal)} → ${r(i.kcal)} kcal`,()=>{Object.assign(i,o);put('days',d.id);render()})}
 /* Pulpit Diety (grudzień 2026): na dole stoi jedna rzecz do zrobienia teraz, a pod nią wybór: waga i cztery posiłki, zawsze w tej samej kolejności i pod swoimi nazwami.
    Przed nimi najwyżej jedna rzecz ponadto (kolejka: dodatek). Nowa funkcja nie dostaje własnego miejsca na ekranie, tylko staje w tej kolejce. Budżetu pilnuje tests/budzet.js. */
-let dkS=null,dkI=0,dkCz=-1e3; // wybrana zakładka pulpitu (null: wybiera aplikacja, '': pasek wagi zwinięty, zostają same zakładki) i liczba produktów w tym posiłku, gdy ją wybrano: po dopisaniu wybór znów należy do aplikacji
+let dkS=null,dkI=0,dkZ=''; // dkS: wybrana zakładka pulpitu (null: wybiera aplikacja, '': pasek zwinięty, zostają same zakładki). dkI: liczba produktów w tym posiłku, gdy ją wybrano, bo po dopisaniu wybór znów należy do aplikacji. dkZ: która zakładka zwinęła pasek
+let zaC=-1e3,zaK='';const dwaZ=k=>{const n=performance.now(),z=n-zaC<400&&zaK===k;if(!z){zaC=n;zaK=k}return z}; // szybkie podwójne stuknięcie zakładki (tu i w Treningu) to jedno stuknięcie, inaczej pasek zwinąłby się i od razu rozwinął
 const DKP=['Śniadanie','Obiad','Kolacja','Przekąska'],ileM=m=>day(cur).items.filter(i=>i.meal===m).length;
 const wagi=()=>Object.keys(S.days).filter(k=>S.days[k].weight).sort(),nieWazy=()=>!wagi().length&&Object.keys(S.days).filter(k=>S.days[k].items.length).length>6,wazyS=()=>{const t=today();return wagi().filter(k=>k<t&&k>=shift(t,-7)).length>=3}; // waży się regularnie: rano waga jest pierwsza. nieWazy: tydzień wpisów i ani jednej wagi, więc nie zaczepiamy (wagę zapisze w Kalendarzu)
 const wagaP=()=>{const w=day(today()).weight;if(!w&&!lastW())return dkBtn('data-a="wagaA"','+ Waga');return`<div class="pls row qa it">${wagi().length>1?`<button class="inne" data-a="wagaA">${IC.chart}Wykres</button>`:''}${pas('wt',d1(w||lastW()),'kg')}${w?'':`<button class="btn" data-a="wSame">Zapisz ${d1(lastW())}\u00a0kg</button>`}</div>`}; // wykres po lewej, żeby palec na liczbie nie dojeżdżał do brzegu ekranu
@@ -252,11 +253,12 @@ function nag(){
 function vTrening(){
   const a=active();if(a)return vWorkout(a);
   const nag1=trainOnly()?nag():''; // kto nie otwiera Diety, przypomnienie o kopii widzi tutaj
-  return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC,mowT(),trZap)+nag1+TR.progres()+TR.historia();
+  return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC,mowT(),trZap,trZw)+nag1+TR.progres()+TR.historia();
 }
 let klI=null,klC=false; // rozwinięty klocek na plakacie; klC: rysowanie po zmianie klocka, krążki nie wjeżdżają od nowa
 let trZap=null; // trening dopiero co powiedziany: stoi na plakacie, także gdy był za inny dzień
 let trSel=null; // plan wybrany w pasku na dole Treningu; null: aplikacja sama pokazuje najbliższy
+let trZw=null; // plan, przy którym pasek ze „Start” i mikrofonem jest zwinięty. Przy innym planie pasek stoi rozwinięty, także gdy aplikacja sama pokaże inny
 let ctype='Basen',cday=0;
 let wUndoFn=null;
 function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętość, rekordy i co dalej
@@ -356,7 +358,7 @@ const dkT=(e,ei,si)=>`<div class="dkt"><b>${esc(label(e.name))}</b><span>${e.set
 function moveS(ei,si){ // inna seria staje się bieżąca
   const w=active(),e=w&&w.ex[ei],c=w&&curS(w);if(!e||!e.sets[si]||c&&c[0]===ei&&c[1]===si)return false;
   const a=document.activeElement;if(a&&a.matches('.set input'))a.blur();if(e.sets[si].done)lsSet('fit.popr','1');selS={x:e,s:si,v:e.sets[si].done?wyn(e.sets[si]):''};render();nxShow();return true}
-const dolT=()=>Math.min(...['.dk','.set.nx','.fin','#rest','#nav'].flatMap(s=>[...document.querySelectorAll(s)]).filter(e=>!e.hidden&&(e.id||e.className==='dk'||getComputedStyle(e).position==='fixed')).map(e=>e.getBoundingClientRect().top)); // góra tego, co stoi na dole ekranu: pulpit, licznik przerwy, nawigacja
+const dolT=()=>Math.min(...['.dk','.set.nx','.fin','#rest','#nav'].flatMap(s=>[...document.querySelectorAll(s)]).filter(e=>!e.hidden&&(e.id||e.matches('.dk')||getComputedStyle(e).position==='fixed')).map(e=>e.getBoundingClientRect().top)); // góra tego, co stoi na dole ekranu: pulpit, licznik przerwy, nawigacja
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 /* po stuknięciu karty z pulpitu widać, co się wpisało, i wiersz „Zamień:”: oba stają nad komunikatem, który leży nad pulpitem */
 const tpzShow=()=>{const e=$('.tpz'),t=$('#toast');if(!e)return;const y=e.getBoundingClientRect().bottom+8-Math.min(dolT(),t.classList.contains('on')?t.getBoundingClientRect().top:1e9);if(y>0)scrollBy({top:y,behavior:calm()})};
@@ -416,7 +418,7 @@ function render(){
   tick();upBar();zakl();PLY.paint($('#v'));
 }
 // zakładki na dole: wybrana jest cała na ekranie, z kawałkiem sąsiedniej (długa nazwa planu, „Większy tekst” na iPhonie)
-function zakl(x){const b=$('.plb'),c=b&&b.querySelector('[aria-pressed=true]');if(!c)return;if(x)b.scrollLeft=x;const q=c.getBoundingClientRect(),v=q.left<40?q.left-60:q.right>innerWidth-40?Math.min(q.right-innerWidth+60,q.left-20):0;if(v)b.scrollLeft+=v}
+function zakl(x){const b=$('.plb'),c=b&&b.querySelector('[aria-pressed=true]');if(b&&x)b.scrollLeft=x;if(!c)return;const q=c.getBoundingClientRect(),v=q.left<40?q.left-60:q.right>innerWidth-40?Math.min(q.right-innerWidth+60,q.left-20):0;if(v)b.scrollLeft+=v}
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
 let wlp=false;
 let ruch=0;addEventListener('pointerdown',()=>{ruch=Date.now();if(pc)try{actx=actx||new(window.AudioContext||window.webkitAudioContext);if(actx.state!=='running')actx.resume()}catch(e){}},true); // ostatni dotyk ekranu
@@ -507,7 +509,7 @@ const NWG={
   mail(){tab='dieta';cur=today();render();return'#v prz-n'},
   trening(){trSel=null;tab='trening';render();scrollTo(0,0);return'#v .plk'},
   podaj(){tab='trening';render();const x=rutyny()[0];if(!x){A.trPlus();return'#sheet [data-a=podSkan]'}A.editR({id:x.id});return'#sheet [data-a=podaj]'}, // bez planu: miejsce, w którym odbiera się cudzy
-  kciuk(){trSel=null;klI=null;tab='trening';render();scrollTo(0,0);return'#v .dk'},
+  kciuk(){trSel=trZw=klI=null;tab='trening';render();scrollTo(0,0);return'#v .dk'},
   ruchomy(){trSel=null;klI=null;tab='trening';render();scrollTo(0,0);if($('.klk')){klI=0;klRys();return'#v .klk.on'}return'#v .plk'},
   plyty(){tab='trening';render();if(wsorted().some(w=>w.end&&!w.kind))A.histAll({v:'p'});return'#sheet .alb'},
   sila(){trSel=null;tab='trening';render();return'#v .pg'},
@@ -1229,13 +1231,14 @@ const A={
     toast('Dodano do kupionych: '+pl(n,'produkt','produkty','produktów'),()=>{S.bought=b;S.par=m;persist();par=was;parShow(0)})},
   kupAll(){kupAll=1;flist()},
   kupDel(){const k=kid(pick.f.name),x=S.bought[k];if(!x)return;S.bought[k]={...x,off:1};put('bought',k);A.add({m:addMeal});toast('Usunięto z kupionych: '+x.name,()=>{S.bought[k]=x;put('bought',k);if($('#fl'))flist()})},
-  dkSel(d,el){if(d.k==='waga'&&!lastW()){dkS=d.k;render();return A.wagaA()}
-    if(d.k==='waga'){const n=performance.now(),z=el.getAttribute('aria-pressed')==='true';if(n-dkCz<400)return;dkCz=n;lsSet('fit.wagZ',z?today():'');if(z){dkS='';return render()}} // „Waga” drugi raz zwija swój pasek, następny raz rozwija; szybkie podwójne stuknięcie to jedno stuknięcie
-    const m=/^m/.test(d.k)?+d.k[1]:-1;if(m>=0&&!(ileM(m)?'':karta(cur,m))){dkS=d.k;dkI=ileM(m);render();return A.add({m})}if(d.k==='zak'){dkS='zak';return A.zak()} // bez propozycji zakładka miałaby tylko „+”, więc od razu otwiera „Dodaj”
-    dkS=d.k;dkI=/^m/.test(d.k)?ileM(+d.k[1]):0;render();const b=$('.dk [aria-pressed=true]');if(b)b.scrollIntoView({inline:'nearest',block:'nearest'})},
+  /* Wybrana zakładka stuknięta jeszcze raz zwija swój pasek, a następne stuknięcie tylko go rozwija. Inna zakładka działa od razu: gdy miałaby w pasku samo „+” (posiłek bez propozycji, zakupy, pierwsza waga), otwiera to, do czego prowadzi. */
+  dkSel(d,el){if(dwaZ(d.k))return;const x=($('.plb')||{}).scrollLeft||0,z=el.getAttribute('aria-pressed')==='true',roz=dkS===''&&dkZ===d.k,m=/^m/.test(d.k)?+d.k[1]:-1;if(d.k==='waga')lsSet('fit.wagZ',z?today():'');
+    if(z){dkZ=d.k;dkS='';render();return zakl(x)}
+    dkS=d.k;dkI=m<0?0:ileM(m);if(!roz){if(d.k==='zak')return A.zak();if(m<0?d.k==='waga'&&!lastW():dkI||!karta(cur,m)){render();return m<0?A.wagaA():A.add({m})}}
+    render();zakl(x);const b=$('.dk [aria-pressed=true]');if(b)b.scrollIntoView({inline:'nearest',block:'nearest'})},
   kal(){kalS()},
   idz(d){close();cur=d.k;$('#toast').classList.remove('on');dkS=null;tab='dieta';render();scrollTo(0,0)},
-  tab(d){if(tab!==d.t){trSel=null;dkS=null;$('#toast').classList.remove('on')}else if(d.t==='dieta'&&cur!==today())cur=today();tab=d.t;render();scrollTo(0,0)},
+  tab(d){if(tab!==d.t){trSel=trZw=dkS=null;$('#toast').classList.remove('on')}else if(d.t==='dieta'&&cur!==today())cur=today();tab=d.t;render();scrollTo(0,0)},
   day(d){dkS=null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()},
   close(d,el){if(el&&el.closest('.top')){if($('#tzq')){const N=tzN,t=tzT,ts0=S.settings.kuchT;tzT='';tzN=null;TZ.czysc();if(N){S.settings.kuchT=N.ts;put('settings','main');close();return toast('Pominięty trening z notatek',()=>{S.settings.kuchT=ts0||'';put('settings','main');A.tzMow({...N,t})})}}if($('#sheet.mow'))mowP.t=''}close()}, // krzyżyk to świadome „nie”: podyktowane znika, żeby nowe zdanie nie kleiło się do starego; po przypadkowym zamknięciu (tło, przeciągnięcie) czeka
   today(){dkS=null;cur=today();tab='dieta';render()}, // telefon otwiera kalendarz sam, komputer dopiero na prośbę
@@ -1383,7 +1386,9 @@ const A={
   recFrom(d){const k=nz(d.n),rf={...(S.settings.rf||{})},v=($('#rfd')||{}).value||'';if(d.on==='1')rf[k]=/^\d{4}-\d\d-\d\d$/.test(v)&&v<=today()?v:today();else delete rf[k];S.settings.rf=rf;put('settings','main');render();A.prog({n:d.n});
     toast(d.on==='1'?'Rekord liczy się od '+(rf[k]===today()?'dziś':dshort(rf[k])):'Wrócił dawny rekord')},
   progAll(){sheet('Progres',TR.progresAll())},
-  trSel(d){trSel=d.id;klI=null;const x=($('.plb')||{}).scrollLeft||0;render();zakl(x)},
+  trSel(d,el){const zw=!!$('.tr .zw');if(el&&dwaZ(d.id))return;
+    if(el&&el.getAttribute('aria-pressed')==='true'){trZw=zw?null:d.id;return klRys()} // wybrany trening stuknięty jeszcze raz zwija pasek ze „Start” i mikrofonem, następne stuknięcie go rozwija
+    trSel=d.id;trZw=zw&&!el?d.id:null;klI=null;const x=($('.plb')||{}).scrollLeft||0;render();zakl(x)}, // bez el: plakat przesunięty palcem, zwinięty pasek zostaje zwinięty
   trPlus(){sheet('Nowy plan',`<div class="card"><button class="row" data-a="zpNew"><div>Powiedz albo wklej swój plan<small>jedno zdanie albo całe notatki</small></div>${IC.go}</button><button class="row" data-a="presets"><div>Gotowe plany<small>3 albo 4 dni w tygodniu, push, pull, legs</small></div>${IC.go}</button><button class="row" data-a="podSkan"><div>Plan z drugiego telefonu<small>zeskanuj kod, który ktoś Ci pokazuje</small></div>${IC.go}</button></div>`)},
   presets(){sheet('Gotowe plany',TR.gotowe(4))},
   addPack(d){const p=PACKS[+d.i],nowe=[],D=packD(p,Object.keys(S.routines).length?null:new Date().getDay()); // pierwszy plan zaczyna się dziś, następny trzyma swoje dni

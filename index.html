@@ -153,6 +153,8 @@ nav button[aria-current=true]{color:#fff}nav button[aria-current=true]::after{co
 #toast{position:fixed;left:16px;right:16px;bottom:calc(76px + var(--sb));z-index:20;margin:0 auto;max-width:420px;background:var(--ink);color:var(--bg);border:2px solid var(--bg);border-radius:4px;box-shadow:3px 3px 0 var(--ink);padding:6px 6px 6px 16px;display:none;align-items:center;gap:8px;min-height:48px}
 body.resting #toast,body.upd #toast{bottom:calc(132px + var(--sb))} /* w czasie przerwy komunikat nad paskiem przerwy, nie na nim */
 #shade.on~#toast{bottom:calc(14px + var(--sb))}#shade.on:has(.sbar)~#toast{bottom:calc(92px + var(--sb))} /* arkusz zakrywa dolny pasek, więc komunikat schodzi niżej i nie leży na „+” z listy */
+/* nis: pod arkuszem też zostaje pas w kolorze tła dokumentu, więc lista nie urywa się nad nim w połowie wiersza, tylko gaśnie na wysokości wcięcia, gdzie nie stoi żaden przycisk */
+.nis #shade::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:var(--sb);background:linear-gradient(#efefef00,var(--bg) 88%);pointer-events:none}@media(prefers-color-scheme:dark){.nis #shade::after{background:linear-gradient(#0000,#000 88%)}}
 /* klawiatura iPhone'a zakrywa dół strony zamiast ją zmniejszyć: arkusz zajmuje wtedy tylko widoczną część (--kb i --kt liczy ui/app.js), a komunikat staje tuż nad nią */
 body.kb #shade{padding:var(--kt) 0 var(--kb);--sb:0px;background:linear-gradient(var(--bg),var(--bg)) bottom/min(100%,560px) var(--kb) no-repeat #000b;box-shadow:0 60vh 0 var(--bg)} /* tło arkusza także pod klawiaturą, bo pasek nad nią jest półprzezroczysty, a klawiatura wjeżdża chwilę po arkuszu; cień: gdy iPhone sam podjedzie stroną do pola */
 body.kb #sheet{max-height:calc(100% - max(8dvh,var(--st) + var(--sx) + 6px))}

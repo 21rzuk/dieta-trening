@@ -38,7 +38,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
-  {v:'1.48.0',k:'zwin',g:'dieta',t:'Pasek wagi się zwija',o:'Stuknij „Waga” jeszcze raz, a wykres i zapis się schowają i na listę zostanie więcej miejsca. Następne stuknięcie je rozwija.',w:'Dieta › Waga na dole',b:'Waga jest też w kalendarzu: stuknij datę na górze'},
+  {v:'1.49.0',k:'zwin',g:'dieta',t:'Paski na dole się zwijają',o:'Stuknij wybrany przycisk jeszcze raz: „Obiad”, „Waga” albo swój trening. Zostaną same przyciski i więcej miejsca na listę. Następne stuknięcie rozwija pasek.',w:'Dieta i Trening › na dole'},
   {v:'1.47.0',k:'oko',g:'dieta',t:'Zrób zdjęcie obiadu',o:'Szlif pokazuje, co to może być, a Ty stukasz w dobre. Zdjęcie nie wychodzi z telefonu. Za pierwszym razem pobiera się 40 MB.',w:'Dieta › aparat na dole'},
   {v:'1.45.0',k:'zwykle',g:'dieta',t:'„Śniadanie jak zwykle”',o:'Wpisuje to, co jesz najczęściej. Drugi częsty zestaw podmienisz jednym stuknięciem.',w:'Dieta › mikrofon',q:'śniadanie jak zwykle'},
   {v:'1.45.0',k:'resztki',g:'dieta',t:'Coś zostało na talerzu',o:'„Stek z frytkami, frytki zostały” albo „pizza, dwa kawałki zostały”: liczy się tylko to, co zjedzone.',w:'Dieta › mikrofon',q:'stek z frytkami, frytki zostały'},

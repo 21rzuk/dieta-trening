@@ -27,7 +27,7 @@ export function klocek(e,i,{nazwa,pod,cel:c,brak},on,maja,pr){ // maja: nazwy, k
 let g=null,cb=null;
 const S=()=>document.scrollingElement;
 function start(u,e){const el=u.closest('.klk'),list=el.parentNode;list.classList.add('drg');el.classList.add('wez'); // rozwinięte pole chowa się na czas przesuwania
-  const pb=document.querySelector('.plb'),inne=pb?[...pb.querySelectorAll('[data-a=trSel]')].filter(b=>b.dataset.id!=='cardio'&&b.getAttribute('aria-pressed')!=='true'):[];
+  const pb=document.querySelector('.plb'),inne=pb?[...pb.querySelectorAll('[data-a=trSel]')].filter(b=>b.dataset.id!=='cardio'&&!b.hasAttribute('aria-expanded')):[];
   if(inne.length)pb.classList.add('cel'); // pasek planów stoi na dole, nad nawigacją
   const R=[...list.querySelectorAll('.klk')].map(x=>{const q=x.getBoundingClientRect();return{x,t:q.top+S().scrollTop,h:q.height}}),i=R.findIndex(r=>r.x===el);
   g={u,el,list,R,i,n:i,st:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st'))||0,pid:e.pointerId,x:e.clientX,y:e.clientY,pb:inne.length?pb:null,inne,cel:null,c0:R[i].t+R[i].h/2};

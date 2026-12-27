@@ -123,6 +123,11 @@ final class Most: NSObject {
         odpowiedz(c, ["id": id, "v": "\"ok\""])
         continue
       }
+      if let s = o["styl"] as? String { // {styl: "dark"}: ciemny wygląd telefonu
+        (w.window ?? w).overrideUserInterfaceStyle = s == "dark" ? .dark : .light
+        odpowiedz(c, ["id": id, "v": "\"ok\""])
+        continue
+      }
       if o["tlo"] != nil {
         odpowiedz(c, ["id": id, "v": "\"pod stroną \(opis(w.underPageBackgroundColor)), przewijak \(opis(w.scrollView.backgroundColor))\""])
         continue

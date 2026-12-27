@@ -12,7 +12,7 @@ const start=()=>new Promise(res=>{srv=http.createServer((q,s)=>{
   const u=new URL(q.url,URL0);if(broken&&broken.test(q.url)){s.writeHead(503);return s.end()}
   let f=path.join(ROOT,decodeURIComponent(u.pathname));if(f.endsWith(path.sep))f+='index.html';
   fs.readFile(f,(e,b)=>{if(e){s.writeHead(404);return s.end()}
-    if(next&&/(index\.html|sw\.js|[\\/](ui|core|platform)[\\/]\w+\.js)$/.test(f))b=Buffer.from(b.toString('utf8').split(VER).join(NEXT));
+    if(next&&/(index\.html|sw\.js|[\\/](ui|core|platform)[\\/][\w-]+\.js)$/.test(f))b=Buffer.from(b.toString('utf8').split(VER).join(NEXT));
     s.writeHead(200,{'Content-Type':T[path.extname(f)]||'application/octet-stream','Cache-Control':'max-age=600'});s.end(b)})}).listen(PORT,res);
   srv.on('connection',c=>{socks.add(c);c.on('close',()=>socks.delete(c))})});
 const stop=()=>new Promise(res=>{socks.forEach(c=>c.destroy());srv.close(res)});

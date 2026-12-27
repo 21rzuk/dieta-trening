@@ -1,9 +1,9 @@
-/* Karta pustego posiłku: dwie propozycje obok siebie, jedno stuknięcie wpisuje całość. Więcej kart nie ma celowo: każda następna kosztuje więcej czasu, niż oszczędza.
+/* Propozycje pustego posiłku: dwie karty obok siebie na górze listy „Dodaj”, jedno stuknięcie wpisuje całość i zamyka listę. Na głównym ekranie ich nie ma: tam są tylko wpisy i przyciski, a wybór jest tam, gdzie się wybiera.
+   Więcej kart nie ma celowo: każda następna kosztuje więcej czasu, niż oszczędza.
    Pierwsza jest najpewniejsza (core/typowe.js), druga różni się od niej więcej niż jedną rzeczą albo jest „Z lodówki”. Jedną inną rzecz załatwia wiersz poprawek zaraz po wpisaniu.
-   kartaInit({render, toast, gone, put, pokaz, znak}) raz na starcie (znak: ptaszek, który zapisuje; pokaz: przewija do wiersza „Zamień:”); karta(k, m) oddaje HTML propozycji na dzień k i posiłek m albo '';
+   kartaInit({render, toast, gone, close, put, pokaz, znak}) raz na starcie (znak: ptaszek, który zapisuje; close: zamyka listę; pokaz: przewija do wiersza „Zamień:”); karta(k, m) oddaje HTML propozycji na dzień k i posiłek m albo '';
    propozycje(k, m) to samo jako lista; calyDzien(k): wiersz „Cały dzień jak wczoraj” przy pustym dniu; wpiszProp(d) to akcja data-a="prop";
-   poprawki(k, m): wiersz zmian po stuknięciu karty, popraw(d) to akcja data-a="pop"; nastepnyPosilek(k) mówi, który posiłek jest teraz (-1: nic więcej).
-   Na czarnym tle wszystko stoi w elemencie z klasą naCz. */
+   poprawki(k, m): wiersz zmian po stuknięciu karty, popraw(d) to akcja data-a="pop"; nastepnyPosilek(k) mówi, który posiłek jest teraz (-1: nic więcej). */
 import {pl,r,shift,today,uid} from '../core/util.js?v=1.49.2';
 import {MEALS,S,day,tot} from '../core/state.js?v=1.49.2';
 import {BASE,foodAlts,jak,names,short} from '../core/foods.js?v=1.49.2';
@@ -35,11 +35,11 @@ export function nastepnyPosilek(k=today(),h=new Date().getHours()){ // dziś: pi
   for(let m=od;m<3;m++)if(!je(m)&&(dz||zwykle(m,k)))return m;
   return!je(3)&&zwykle(3,k)?3:-1}
 export function karta(k,m){const L=ost[m]=propozycje(k,m);if(!L.length)return'';
-  return`<div class="tpk">${L.map((t,j)=>`<button class="tpc" data-a="prop" data-k="${k}" data-m="${m}" data-j="${j}"${t.lod?' data-z="lod"':''} aria-label="${esc(`${t.l}: ${t.cz}, ${r(t.kcal)} kcal`)}"><b class="tl">${esc(t.l)}</b><span class="tx">${esc(t.tx)}</span><span class="tk"><b>${r(t.kcal)}<small>kcal</small></b><i aria-hidden="true">${U.znak}</i></span></button>`).join('')}</div>`}
+  return`<div class="tpk" role="group" aria-label="Propozycje">${L.map((t,j)=>`<button class="tpc" data-a="prop" data-k="${k}" data-m="${m}" data-j="${j}"${t.lod?' data-z="lod"':''} aria-label="${esc(`${t.l}: ${t.cz}, ${r(t.kcal)} kcal`)}"><b class="tl">${esc(t.l)}</b><span class="tx">${esc(t.tx)}</span><span class="tk"><b>${r(t.kcal)}<small>kcal</small></b><i aria-hidden="true">${U.znak}</i></span></button>`).join('')}</div>`}
 export function calyDzien(k){const w=shift(k,-1),y=day(w);if(day(k).items.length||y.stol||new Set(y.items.map(i=>i.meal)).size<2)return'';
   ost.d=[{l:'Cały dzień '+jak(w),it:y.items,dzien:1}];return`<button class="tpd" data-a="prop" data-k="${k}" data-m="d" data-j="0">${esc(ost.d[0].l)} · ${r(tot(y.items).kcal)} kcal</button>`}
 export function wpiszProp(d){const m=+d.m,k=d.k,t=(ost[d.m]||[])[+d.j];if(!t)return;
-  const dd=day(k,1),ids=t.it.map(i=>{const id=uid();dd.items.push({...i,id,meal:t.dzien?i.meal:m});return id});po=t.dzien?null:{k,m,ids};U.put('days',k);U.render();U.gone();
+  const dd=day(k,1),ids=t.it.map(i=>{const id=uid();dd.items.push({...i,id,meal:t.dzien?i.meal:m});return id});po=t.dzien?null:{k,m,ids};U.put('days',k);U.close();U.render();U.gone();
   U.toast((t.dzien?t.l:MEALS[m]+' '+t.l.split(' · ')[0].replace(/^./,x=>x.toLowerCase()))+': '+pl(ids.length,'produkt','produkty','produktów'),()=>{po=null;dd.items=dd.items.filter(i=>!ids.includes(i.id));U.put('days',k);U.render()});U.pokaz()}
 /* Wiersz poprawek: najpierw gotowe zmiany z historii, potem składniki. Stuknięty składnik pokazuje w tym samym miejscu, co zamiast niego. Znika po poprawce i po wpisaniu czegoś innego. */
 export function poprawki(k,m){if(!po||po.k!==k||po.m!==m)return'';lp=[];

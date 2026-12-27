@@ -200,14 +200,15 @@ const PRZ={q:[['dwa jajka i kawa z mlekiem','rosół i pierogi ruskie','dwie kan
   przN=id=>+lsGet('fit.prz.'+id)||0,przDalej=id=>lsSet('fit.prz.'+id,String(przN(id)+1)),
   planOk=()=>{const o=calo(()=>TZ.lista(TZ.nowy(PRZ_PLAN,trSel),PRZ_PLAN),null);return!!o&&o.L.length>1&&o.L.every(x=>x.sure&&!x.brak&&!x.brakR)},
   przyk=id=>{const n=przN(id),p=PRZ[id][n],t=id==='q'&&!n?p[addMeal]:id==='tzq'&&n===2&&planOk()?PRZ_PLAN:p;return t?`Na przykład: „${t.replace(/ (z|i|na|po|5|4) /g,' $1\u00a0')}”`:' '};
-const mowB=(m,x='')=>`<button class="ib mwb" data-a="mow" data-m="${m}"${x} aria-label="Powiedz, co było">${IC.mik}</button>`,mowP={t:'',at:0,n:0},ileW=()=>Object.values(S.days).reduce((a,d)=>a+(d.items?d.items.length:0),0); // mowP: podyktowane i niedodane czeka 10 minut, gdy arkusz zamknie się przypadkiem albo ktoś cofnie zapis; mówienie stoi pod prawym kciukiem przy każdym posiłku, a obok gotowych zestawów pod „+”, żeby nie zabierać im szerokości
+const mowB=(m,x='')=>`<button class="ib mwb" data-a="mow" data-m="${m}"${x} aria-label="Powiedz, co było">${IC.mik}</button>`,mowP={t:'',at:0,n:0},ileW=()=>Object.values(S.days).reduce((a,d)=>a+(d.items?d.items.length:0),0); // mowP: podyktowane i niedodane czeka 10 minut, gdy arkusz zamknie się przypadkiem albo ktoś cofnie zapis; mówienie stoi pod prawym kciukiem przy każdym posiłku
 const mowT=()=>`<button class="ib mwb" data-a="tzMow" aria-label="Powiedz zrobiony trening">${IC.mik}</button>`; // trening zrobiony bez telefonu, mówiony po powrocie: ui/zdanie-trening.js
 const okoB=m=>`<label class="ib mwb" role="button" for="okf" data-a="okoS" data-m="${m}" aria-label="Zrób zdjęcie jedzenia">${IC.cam}</label>`; // samo pole (#okf) stoi w index.html, poza ekranem: gdyby ekran przerysował się przy otwartym aparacie, zdjęcie by przepadło
-const posilekP=m=>{const k=ileM(m)?'':karta(cur,m);return k?`<div class="pls dkm"><div class="naCz">${k}</div><div class="obok"><button class="inne" data-a="add" data-m="${m}" aria-label="${MEALS[m]}: coś innego">${IC.plus}${DKP[m]}</button>${okoB(m)}${mowB(m)}</div></div>`:`<div class="pls dkm"><button class="btn" data-a="add" data-m="${m}">+ ${DKP[m]}</button>${okoB(m)}${mowB(m)}</div>`};
-const dkBtn=(a,t,x='')=>`<div class="pls"><button class="btn" ${a}>${t}</button>${x}</div>`,dkX=(a,l)=>`<button class="ib" ${a} aria-label="${l}">${IC.x}</button>`;
+const posilekP=m=>`<div class="pls"><button class="btn" data-a="add" data-m="${m}">+ ${DKP[m]}</button>${okoB(m)}${mowB(m)}</div>`; // propozycje posiłku stoją na górze listy, którą otwiera „+”
+const propL=()=>oko||swapItem||parItem||$('#sheet.mow')||ileM(addMeal)?'':karta(cur,addMeal);
+const dkBtn=(a,t,x='')=>`<div class="pls"><button class="btn${t.length>24&&t[0]!=='<'?' dl':''}" ${a}>${t}</button>${x}</div>`,dkX=(a,l)=>`<button class="ib" ${a} aria-label="${l}">${IC.x}</button>`;
 function dodatek(np){const gotowe=np<0; // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia dopiero, gdy posiłki są wpisane, a nowa lista zakupów od 14 albo po posiłkach
   const zs=!(swieto(cur)&&day(cur).stol)&&zaleglyStol(cur);
-  if(zs)return{k:'stol',n:'Stół',c:()=>dkBtn(`data-a="stol" data-k="${zs.k}"`,`<span>Co było na talerzu?<small>${esc(zs.n)}</small></span>`,`<div class="obok">${dkX(`data-a="stPom" data-k="${zs.k}"`,'Pomiń')}${okoB(gotowe?3:np)}${mowB(gotowe?3:np,' data-dz="1"')}</div>`)}; // pytanie o wczorajszy stół stoi przed posiłkami, więc aparat i mikrofon na dzisiejsze jedzenie zostają obok
+  if(zs)return{k:'stol',n:'Stół',c:()=>dkBtn(`data-a="stol" data-k="${zs.k}"`,`<span>Co było na talerzu?<small>${esc(zs.n)}</small></span>`,dkX(`data-a="stPom" data-k="${zs.k}"`,'Pomiń')+okoB(gotowe?3:np)+mowB(gotowe?3:np,' data-dz="1"'))}; // pytanie o wczorajszy stół stoi przed posiłkami, więc aparat i mikrofon na dzisiejsze jedzenie zostają obok
   const trwa=zkTrwa(),lista=()=>{const L=zkWid(),n=L.filter(x=>x.ok).length;return{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"',`Lista zakupów${n?` · ${n} z ${L.length}`:''}`)}};
   if(trwa&&!gotowe)return lista(); // zaczęta stoi pierwsza do wieczora; jeden nieodhaczony wiersz chowałby inaczej kopię, basen i przegląd celu przez cały tydzień
   const ch=cHabit();if((gotowe||new Date().getHours()>=14)&&ch&&ch.ile>1&&ch.d===new Date().getDay()&&lsGet('fit.bas')!==today()&&!cardios().some(w=>w.date===today()))return{k:'basen',n:ch.name,c:()=>dkBtn(`data-a="cQuick" data-n="${esc(ch.name)}"`,`Zapisz: ${esc(ch.name)}, ${cmin||cPrev(ch.name)} min`,dkX('data-a="basX"','Pomiń'))}; // w dniu, w którym się go zwykle robi (od dwóch razy); rano nie zajmuje miejsca, a pominięty oddaje kolejkę zakupom
@@ -493,13 +494,14 @@ const nwR=new Set,nwPr=x=>x.k==='sedzia'&&!S.settings.sedz,nwGr=g=>NOWE.filter(x
 const nwKol=()=>[...(nwS.length<10?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
 const nwRow=x=>`<div class="row"><div>${esc(x.t)}<small>${esc(x.o)}</small><small class="gdz">${esc(x.w)}</small></div>${NWG[x.k]?`<button class="btn sec2" data-a="nwGo" data-k="${x.k}">Pokaż</button>`:''}</div>`;
 const nwSek=(t,L,g)=>{const n=g?nwIle(g,L):L.length;return L.length?`<p class="fh">${t}</p><div class="card">${L.slice(0,n).map(nwRow).join('')}${n<L.length?`<button class="row" data-a="nwSt" data-g="${g}"><div>Starsze (${L.length-n})</div></button>`:''}</div>`:''};
-const nwDod=()=>{const h=new Date().getHours();tab='dieta';cur=today();render();A.add({m:h<11?0:h<17?1:2})},nwSk=k=>{const b=lsGet('fit.skan')||'';nwDod();A.skan({k});lsSet('fit.skan',b)}; // samo oglądanie nie zmienia zapamiętanej zakładki skanowania
+const nwDod=m=>{const h=new Date().getHours();tab='dieta';cur=today();render();A.add({m:m??(h<11?0:h<17?1:2)})},nwSk=k=>{const b=lsGet('fit.skan')||'';nwDod();A.skan({k});lsSet('fit.skan',b)}; // samo oglądanie nie zmienia zapamiętanej zakładki skanowania
 const nwDk=s=>{tab='dieta';cur=today();for(let m=0;m<4;m++){dkS='m'+m;render();if($(s))return s}dkS=null;render();return s}; // na pulpicie widać jeden posiłek naraz: wybiera pierwszy, przy którym to jest
+const nwProp=s=>{for(const m of[0,1,2,3]){nwDod(m);if($(s))return s}close();return s}; // propozycje stoją na liście pustego posiłku
 // dokąd prowadzi „Pokaż”: otwiera miejsce i oddaje to, co ma się tam podświetlić
 const NWG={
   pulpit(){dkS=null;tab='dieta';cur=today();render();return'#v .dk'},
   cel(){dkS=null;tab='dieta';cur=today();render();return'#v .ring'},
-  karta(){return nwDk('#v [data-a=prop]')},
+  karta(){return nwProp('#fl [data-a=prop]')},
   oko(){return nwDk('#v [data-a=okoS]')},
   wlasny(){nwDod();A.newFood();return'#etn'},
   menu(x){nwDod();const q=$('#q');q.value=x.q;q.dispatchEvent(new Event('input',{bubbles:true}));return'#q'},
@@ -534,7 +536,7 @@ const NWG={
   zdanie(x){nwDod();const q=$('#q');q.value=x.q;q.dispatchEvent(new Event('input',{bubbles:true}));return'#q'},
   dni(x){return NWG.zdanie(x)},
   lista(){tab='dieta';cur=today();dkS='zak';render();return'#v [data-a=zak]'},
-  lodowka(){return nwDk('#v [data-z=lod]')},
+  lodowka(){return nwProp('#fl [data-z=lod]')},
   plan(){tab='trening';render();A.zpNew();return'#zpt'},
   stol(x){nwDod();const q=$('#q');q.value=x.q;q.dispatchEvent(new Event('input',{bubbles:true}));return'#q'}, // ramka na polu: wyniki pod nim rysują się drugi raz, gdy wczyta się baza
   miejsca(x){return NWG.stol(x)},
@@ -615,7 +617,7 @@ function loadDB(){
   if(dbP)return dbP;
   dbP=fetch('produkty.txt?v='+DBV).then(res=>{if(!res.ok)throw 0;return res.text()}).then(t=>{const L=[],C=new Map;
     for(const l of t.split('\n')){if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length<6)continue;const o={code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:'')),...(a[8]?{firma:nz(a[1].slice(a[1].lastIndexOf('('))+' '+a[7]),cala:+a[8]}:{}),src:''};L.push(o);if(o.code)C.set(o.code,o)}
-    DB={L,C};if($('#fl'))mowZ?mowTrwa():flist();setTimeout(()=>rdzenie(BASE,L),300)}).catch(()=>{dbP=null});
+    DB={L,C};if($('#fl')&&$('#q')&&$('#q').value.trim())mowZ?mowTrwa():flist();setTimeout(()=>rdzenie(BASE,L),300)}).catch(()=>{dbP=null});
   return dbP;
 }
 
@@ -827,7 +829,7 @@ function flist(trwa){ // trwa: ktoś jeszcze mówi
   if(trwa&&(!z||zd.length&&(zd.at(-1).brak||!zd.at(-1).sure))){zd=zd0;cand=cand0;return} // zostaje to, co już widać
   if(z){mowL=txt;$('#fl').innerHTML=`<div id="zdl">${z}</div>`+(cand.length&&!zd.sam&&!$('#sheet.mow')&&!(zd.length>1&&zd.every(x=>x.sure))?`<p class="fh">Albo jeden produkt</p><div class="card">${rows(0,cand.length)}</div>`:'');$('#on').innerHTML='';return zdTyt(1)} // posiłek na górze, zwykłe wyniki dalej pod nim
   zdTyt();
-  $('#fl').innerHTML=stolSzuk(raw)+(q?'':addedBox())+(nf?(nk?`<p class="fh">Kupione ostatnio</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Pokaż wszystkie (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Ulubione</p><div class="card">${rows(nk,nf)}</div>`:'')+`${cand.length>nf?`<p class="fh">Ostatnio jedzone</p><div class="card">${rows(nf,cand.length)}</div>`:''}`
+  $('#fl').innerHTML=stolSzuk(raw)+(q?'':addedBox()+propL())+(nf?(nk?`<p class="fh">Kupione ostatnio</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Pokaż wszystkie (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Ulubione</p><div class="card">${rows(nk,nf)}</div>`:'')+`${cand.length>nf?`<p class="fh">Ostatnio jedzone</p><div class="card">${rows(nf,cand.length)}</div>`:''}`
     :cand.length?(typo?`<p class="cap fhint">Nic nie pasuje dokładnie. Podobne nazwy:</p>`:'')+`<div class="card">${rows(0,2)}${kcRow(q,w)}${rows(2,cand.length)}</div>`:!q?'':`<div class="card"><div class="empty">${DB?'Nie mam tego w telefonie.'+(swapItem||parItem?'':` Ile to mniej więcej kcal?<div class="chips" style="justify-content:center">${kcCh([300,500,700,900])}</div>`):'<span class="spin"></span> Wczytuję bazę produktów'}</div></div>`);
   $('#on').innerHTML=(raw.length>1&&!kc?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Dane między innymi z Open Food Facts. Sprawdź z etykietą.</p>`:'');
 }
@@ -1788,7 +1790,7 @@ klockiInit({
    więc mierzymy ją i powiększamy swoje teksty o tyle samo, do 135%. Zwykły rozmiar i inne telefony: nic się nie zmienia. */
 function tekst(){let k=1;try{if(navigator.maxTouchPoints&&CSS.supports('font','-apple-system-body')){const e=document.createElement('i');e.id='sysf';e.style.cssText='font:-apple-system-body;-webkit-text-size-adjust:100%;position:absolute;visibility:hidden';document.body.append(e);k=Math.min(1.35,parseFloat(getComputedStyle(e).fontSize)/17||1);e.remove()}}catch(_){}
   const d=document.documentElement,on=k>1.04;d.classList.toggle('duzy',on);on?d.style.setProperty('--tx',r(k*100)+'%'):d.style.removeProperty('--tx')}
-kartaInit({render,toast,gone,put,pokaz:tpzShow,znak:IC.ok});
+kartaInit({render,toast,gone,close,put,pokaz:tpzShow,znak:IC.ok});
 przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Usuń',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Podwój',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}

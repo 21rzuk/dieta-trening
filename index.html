@@ -103,8 +103,6 @@ body.resting main,body.upd main{padding-bottom:calc(156px + var(--sb))} /* pasek
 input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--ink);border-radius:4px;background:var(--card);font-size:16px}
 textarea{min-height:92px;resize:vertical}
 label{display:block;font:700 13px var(--cond);color:var(--mut);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.08em}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chips button{min-width:44px;min-height:44px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);font-size:14px;font-weight:600}
 /* trening */
@@ -208,7 +206,6 @@ body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+
 .swap{margin:0 0 4px}.swap .chips{margin-top:0}.swap .more{border-style:dashed;background:none}.prt svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2.4}
 .prep{margin-top:14px;padding:12px 14px 4px}.prep b{display:block;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}.prep p{font-size:15px;margin:4px 0}.prep p.px{font-size:13px;color:var(--mut)}.prep .btn{padding-left:0;min-height:44px}
 .okc{background:var(--ink);color:var(--bg);font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;padding:1px 5px}
-.tbd{border:1.5px solid var(--ink);color:var(--ink);font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;padding:0 4px}
 .kup{font:700 11px/1 var(--cond);font-style:normal;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:var(--card);padding:3px 5px 2px;border-radius:2px;vertical-align:2px}
 .skt{margin:0 0 12px}.skt button{flex:1}
 .prw{border-bottom:1px solid var(--line)}.prw:last-child{border-bottom:0}.prw .row{border-bottom:0}.prw.off .row>div{color:var(--mut)}.prc{margin:0;padding:2px 14px 12px}.prc button{text-align:left;min-height:44px}.prc button small{color:inherit;opacity:.7}.prc .more{border-style:dashed;background:none}.prc .more[aria-pressed=true]{background:var(--ink)}
@@ -257,7 +254,6 @@ body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+
 .fh{display:inline-block;font:400 15px/1 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:5px 8px 4px;transform:rotate(-1.5deg);transform-origin:left bottom;margin:4px 0 9px}
 .card+.fh{margin-top:18px}
 .fhint{padding:0 0 8px}
-.chk{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:500 15px/1.35 Barlow,sans-serif;color:var(--ink);text-transform:none;letter-spacing:0}.chk input{width:22px;height:22px;min-height:22px;flex:none;margin:0;accent-color:var(--ink)}
 .kcr{padding:10px 14px 12px;border-bottom:1px solid var(--line)}.kcr p{margin:0;color:var(--mut);font-size:14px}.kcr .chips button{flex:1;padding:4px 0}#fl .chips input{flex:1.6;width:0;min-width:0;height:44px;padding:0 14px;text-align:center}
 .kst{margin:14px 0;padding-left:22px;line-height:1.4}.kst li{margin-bottom:12px}.kst .btn{margin-top:8px}
 .gar{margin:12px 0}.gar p{margin:0;font-weight:600}.gar .chips{margin-top:6px}.gar .chips button{flex:1;padding:4px 0}
@@ -273,12 +269,11 @@ body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.btn:active{transform:none}}
 @media(prefers-color-scheme:dark){.band:not(.plain){border-bottom:2px solid var(--edge)}nav{border-top:2px solid var(--edge)}}
 /* ekran powitalny, cel ze wzoru, Ustawienia w sekcjach i polityka prywatności (1.16.0) */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .obs{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 8px}
 .row>svg.go{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:miter}
 /* ekran powitalny bez pytań, przyciski przy kciuku, i krótki ekran celu (zp…) */
 .zpw{min-height:calc(100dvh - 90px - var(--st) - var(--sb));display:flex;flex-direction:column}.zpw>div{margin:auto 0}.zpw h1{margin-bottom:14px}.zpw>div p:last-child{margin:0;font-size:17px;line-height:1.4}.zpw .wz{margin-top:12px}
-.zpc button{flex:1 1 auto;padding-inline:8px}@media(max-width:350px){.zpc{gap:4px}.zpc button{padding-inline:4px;font-size:13px}}#obt .cap,#zpt .cap{padding:8px 0 0}#zpt{text-align:center;min-height:30px}.zpg{margin-top:4px}button.ring{color:inherit;-webkit-tap-highlight-color:transparent}button.ring:active{opacity:.7}#obk{border-top:1px solid var(--line);padding-top:8px;margin-top:6px}#obk.zpz{border:0;padding-top:0;margin-top:0}#obk .nb{justify-content:center}#obk .nbv{flex:none;min-width:190px}#obk .nbv input{font-size:52px}#obk .nbv i{width:5.4em;line-height:1.1;flex:none}#obk .nbp{background-position-x:33px}.nbv #obw::placeholder,.nbv #obh::placeholder{font:inherit;opacity:.45}.zpr{text-align:center}#sheet:has(#obw:focus,#obh:focus) #obs{display:none}.zpk>b{display:block;font:400 21px/1.2 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}
+.zpc button{flex:1 1 auto;padding-inline:8px}@media(max-width:350px){.zpc{gap:4px}.zpc button{padding-inline:4px;font-size:13px}}#obt .cap,#zpt .cap{padding:8px 0 0}#zpt{text-align:center;min-height:30px}.zpg{margin-top:4px}button.ring{color:inherit;-webkit-tap-highlight-color:transparent}button.ring:active{opacity:.7}#obk{border-top:1px solid var(--line);padding-top:8px;margin-top:6px}#obk.zpz{border:0;padding-top:0;margin-top:0}#obk .nb{justify-content:center}#obk .nbv{flex:none;min-width:190px}#obk .nbv input{font-size:52px}#obk .nbv i{width:5.4em;line-height:1.1;flex:none}#obk .nbp{background-position-x:33px}.nbv #obw::placeholder,.nbv #obh::placeholder{font:inherit;opacity:.45}.zpr{text-align:center}#sheet:has(#obw:focus,#obh:focus) #obs{display:none}
 body:not(.kb) #sheet:has(>#fl){padding-bottom:calc(84px + var(--sb))} /* ostatni „+” z listy da się przewinąć nad komunikat z „Cofnij” */
 #sheet.full{max-width:none;height:100dvh;max-height:100dvh;border-radius:0;border-top:0;background:#000 radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px) 0 0/7px 7px;color:#fff;padding-top:calc(8px + var(--st) + var(--sx))}
 #sheet.full .top{background:transparent}

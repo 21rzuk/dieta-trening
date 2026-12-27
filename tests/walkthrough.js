@@ -23,14 +23,6 @@ await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{
   if(u.pathname.includes('5900512300108'))return json({status:1,product:P('5900512300108','Mleko łaciate 2%','Mlekpol',50,3.2,2,4.7,250)});
   return route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'});
 });
-const aiReqs=[];let aiMode='ok';
-const AIOUT={items:[{name:'Jajko sadzone',grams:100,kcal:196,protein:13.6,fat:15,carbs:0.8},{name:'Chleb żytni',grams:70,kcal:170,protein:5.5,fat:1.2,carbs:33}],note:'Najmniej pewny jest tłuszcz do smażenia.'};
-await ctx.route(u=>u.hostname==='api.anthropic.com',route=>{const q=route.request(),cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'POST, OPTIONS'};
-  if(q.method()==='OPTIONS')return route.fulfill({status:204,headers:cors});
-  aiReqs.push({url:q.url(),h:q.headers(),body:q.postDataJSON()});
-  if(aiMode==='401')return route.fulfill({status:401,contentType:'application/json',headers:cors,body:JSON.stringify({type:'error',error:{type:'authentication_error',message:'invalid x-api-key'}})});
-  return route.fulfill({status:200,contentType:'application/json',headers:cors,body:JSON.stringify({id:'msg_test',type:'message',role:'assistant',model:'claude-opus-5-5',content:[{type:'text',text:JSON.stringify(AIOUT)}],stop_reason:'end_turn',stop_sequence:null,usage:{input_tokens:1800,output_tokens:900}})});
-});
 const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const PROMO={updated:D(0),sources:[{store:'Lidl',url:'https://www.lidl.pl/'}],items:[
   {s:'Biedronka',n:'Jaja M, 30 szt.',cat:'nabiał',pr:14.99,u:'opak.',g:1500,off:20,from:D(-1),to:D(2),m:[143,12.5,9.7,0.7],k:['jaj']},
@@ -299,29 +291,10 @@ ok(st&&st.end===t5+12e4&&st.ex[0].sets.length===2&&(await p.locator('#toast').te
 await tap('#toast button');await p.waitForTimeout(200);ok(await p.locator('[data-a=finish]').count()===1&&await p.locator('.sk.ok').count()===2,'Cofnij przywraca otwarty trening');
 await p.reload();await p.waitForTimeout(600);ok(await p.locator('[data-a=finish]').count()===1,'po Cofnij trening zostaje otwarty także po ponownym otwarciu aplikacji');
 await koniec();await p.waitForTimeout(300);ok((await p.locator('#sheet .stat b').first().textContent())==='62'&&!('keep' in await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).workouts.st1)),'Zakończ długo po ostatniej serii: czas treningu liczony do niej (62 min)');await tap('[data-a=close]');
-// 12. makro ze zdjęcia lub opisu (Claude podstawiony)
-await tap('[data-t=dieta]');await tap('[data-a=add][data-m="2"]');
-ok(await p.locator('#sheet [data-a=ai]').count()===0,'AI bez klucza: w Dodaj nie ma „Zdjęcie lub opis”');await tap('#sheet [data-a=close]');
-await tap('[data-a=settings]');await tap('[data-a=settings][data-s=info]');await tap('[data-a=settings][data-s=zaaw]');await tap('[data-a=aiOn]');
-const KEY='sk-ant-test-'+'0'.repeat(24);await p.fill('#aik',KEY);await tap('[data-a=aiSave]');
-ok(!(await p.evaluate(k=>(localStorage.getItem('fit.v1')||'').includes(k),KEY))&&(await p.evaluate(()=>JSON.parse(localStorage.getItem('fit.ai')).model))==='claude-opus-5-5','klucz API tylko w fit.ai, nie w danych ani kopii; domyślnie Opus 5.5');
-await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.fill('#ait','2 jajka sadzone i kromka chleba');await tap('[data-a=aiGo]');
-await p.waitForSelector('#aitot',{timeout:20000});const rq=aiReqs[aiReqs.length-1];
-ok(rq&&/\/v1\/messages/.test(rq.url)&&rq.h['authorization']==='Bearer '+KEY&&(rq.h['anthropic-beta']||'').includes('server-side-fallback-2026-07-01')&&rq.h['anthropic-dangerous-direct-browser-access']==='true','AI: zapytanie przez SDK z kluczem i fallbackiem');
-ok(rq&&rq.body.model==='claude-opus-5-5'&&rq.body.fallbacks==='default'&&rq.body.output_config.format.type==='json_schema'&&rq.body.output_config.effort==='medium'&&rq.body.messages[0].content[0].text.includes('jajka')&&!('thinking' in rq.body),'AI: model, wynik w schemacie JSON, effort medium, opis w treści');
-ok(await p.locator('#sheet [data-ai]').count()===2&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('366 kcal')&&(await p.locator('#sheet').innerText()).replace(/\u00a0/g,' ').includes('ok. 0,03 USD'),'AI: wynik z dwiema pozycjami, sumą i kosztem');
-await p.locator('#sheet [data-ai="1"]').fill('140');ok((await p.locator('#air1').innerText()).replace(/\u00a0/g,' ').startsWith('340 kcal')&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('536 kcal'),'AI: zmiana gramów przelicza pozycję i sumę');await shot('19-ai-result');
-{const q=await p.locator('#sheet [data-k=ai][data-i="1"]').boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2,bok=async n=>{const d=n*12+Math.sign(n)*5;await p.mouse.move(x,y);await p.mouse.down();for(let j=1;j<=8;j++)await p.mouse.move(x+d*j/8,y);await p.mouse.up();await p.waitForTimeout(80);return[await p.locator('#sheet [data-ai="1"]').inputValue(),(await p.locator('#air1').innerText()).replace(/\u00a0/g,' ')]};
-const a=await bok(2),b=await bok(-2);ok(a[0]==='160'&&a[1].startsWith('389 kcal')&&b[0]==='140'&&b[1].startsWith('340 kcal'),'AI: gramy palcem w bok przeliczają pozycję: '+[a,b].join(' | '))}
-await tap('#sheet [data-a=aiDrop][data-i="0"]');ok(await p.locator('#sheet [data-ai]').count()===1&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('340 kcal'),'AI: usunięcie pozycji');
-await tap('[data-a=aiAdd]');ok(await p.locator('[data-a=editItem]',{hasText:'Chleb żytni'}).count()===1&&(await p.locator('.row.it',{hasText:'Chleb żytni'}).locator('pas-n').innerText()).replace(/\s+/g,' ').includes('140 g'),'AI: pozycja trafia do Kolacji z poprawionymi gramami');
-const big=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=3000;c.height=2000;const x=c.getContext('2d');x.fillStyle='#e8d5b0';x.fillRect(0,0,3000,2000);x.fillStyle='#c0392b';x.beginPath();x.arc(1500,1000,700,0,7);x.fill();return c.toDataURL('image/jpeg',.8).split(',')[1]});
-await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.setInputFiles('#aif',{name:'talerz.jpg',mimeType:'image/jpeg',buffer:Buffer.from(big,'base64')});await p.waitForTimeout(300);
-ok(await p.locator('#aip').isVisible(),'AI: podgląd wybranego zdjęcia');await shot('18-ai-sheet');await tap('[data-a=aiGo]');await p.waitForSelector('#aitot',{timeout:20000});
-const im=aiReqs[aiReqs.length-1].body.messages[0].content[0],dim=im.type==='image'?await p.evaluate(async d=>{const i=new Image();i.src='data:image/jpeg;base64,'+d;await i.decode();return[i.naturalWidth,i.naturalHeight]},im.source.data):[0,0];
-ok(im.type==='image'&&im.source.media_type==='image/jpeg'&&dim[0]===1280&&dim[1]===853,'AI: zdjęcie zmniejszone do 1280 px i wysłane jako JPEG ('+dim.join('×')+')');await tap('[data-a=close]');
-aiMode='401';await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.fill('#ait','banan');await tap('[data-a=aiGo]');
-await p.waitForFunction(()=>/Klucz API nie działa/.test((document.querySelector('#aist')||{}).textContent||''),null,{timeout:20000}).then(()=>ok(true,'AI: zły klucz daje jasny komunikat'),()=>ok(false,'AI: zły klucz daje jasny komunikat'));await tap('[data-a=close]');aiMode='ok';for(let i=errs.length-1;i>=0;i--)if(/status of 401/.test(errs[i]))errs.splice(i,1); // 401 był celowy
+// 12. klucz API z wersji do 1.47.0 znika przy starcie, a w Dodaj nie ma po nim śladu
+await p.evaluate(()=>localStorage.setItem('fit.ai','{"key":"sk-ant-atrapa"}'));await p.reload();await p.waitForTimeout(600);
+ok(await p.evaluate(()=>localStorage.getItem('fit.ai'))===null,'stary klucz API usunięty z telefonu przy starcie');
+await tap('[data-t=dieta]');await tap('[data-a=add][data-m="2"]');ok(!/klucz|Zdjęcie lub opis/i.test(await p.locator('#sheet').innerText()),'w Dodaj nie ma makro na kluczu');await tap('#sheet [data-a=close]');
 const nonGray=[]; // wygląd 1.6.0: czerń, biel i szarości, bez żadnego koloru
 for(const t of ['trening','dieta','postep']){await tap(t==='postep'?'[data-a=kal]':`[data-t=${t}]`);await p.waitForTimeout(200);
   nonGray.push(...await p.evaluate(()=>{const out=[],rx=/rgba?\(([^)]+)\)/g;

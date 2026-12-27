@@ -1,0 +1,8 @@
+# Pliki, które wyszukiwanie (ripgrep, Claude) pomija, żeby wyniki były krótkie. Git ich NIE pomija.
+# Szukanie także tutaj: rg --no-ignore
+en/
+i18n/
+vendor/
+tools/acorn/
+lot/
+produkty.txt

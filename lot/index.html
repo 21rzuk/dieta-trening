@@ -46,12 +46,13 @@ ul{list-style:none;padding:0;margin:0 0 16px}li{padding:7px 0;border-top:1px sol
 #mg header{display:flex;align-items:center;gap:10px;flex:none}
 #mg header button{width:auto;min-height:44px;padding:0 14px;background:#ffffff26;color:#fff;font-size:16px;border-radius:12px}
 #mg header b{flex:1;font-size:21px;font-weight:800;line-height:1.1}#mg header span{font-size:16px;font-weight:600;flex:none}
-#mg .inf{flex:none;margin:12px 0 10px;font-size:16px;font-weight:500;min-height:2.7em;line-height:1.35}
+#mg .inf{flex:none;margin:12px 0 10px;font-size:16px;font-weight:500;min-height:4.2em;line-height:1.35}#mg .inf b{display:block;margin-top:2px;font-weight:800;color:#ffe08a}
+.ko{width:100%;max-width:440px}.ko h2,.kol h2{color:#fff;text-align:center}
 #bd{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
 #ft{flex:none;display:flex;gap:10px;margin-top:12px}#ft button{background:#ffffff26;color:#fff;min-height:52px}#ft button.on{background:#fff;color:var(--ink)}
 #mn{flex:1;min-height:0;overflow-y:auto;margin:14px -16px 0;padding:0 16px 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start;-webkit-overflow-scrolling:touch}
 #mn button{min-height:146px;padding:12px 14px;text-align:left;color:#fff;display:flex;flex-direction:column;border-radius:20px;font-size:18px;line-height:1.15;touch-action:pan-y}
-#mn svg{width:60px;height:60px;margin-bottom:auto}#mn small{font-weight:500;font-size:14px;margin-top:3px;opacity:.95}
+#mn svg{width:52px;height:52px;margin-bottom:auto}#mn small{font-weight:500;font-size:14px;margin-top:3px;opacity:.95}
 .gr{display:grid;gap:var(--g,6px)}.gr button,.t{min-height:0;padding:0;border-radius:10px;width:auto;text-align:center}
 .wys{animation:wys .3s}@keyframes wys{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .res{position:absolute;inset:auto 0 0;background:#fff;color:var(--ink);border-radius:24px;padding:22px 20px;text-align:center;animation:up .25s;box-shadow:0 0 0 100vmax #0b2f2588}@keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -61,8 +62,8 @@ ul{list-style:none;padding:0;margin:0 0 16px}li{padding:7px 0;border-top:1px sol
 .tb button.s{transform:translateY(-14px);border-color:#fff}.tb button.d{border-color:var(--gold)}.tb i{height:25%;width:100%;flex:none}.tb i:first-child{border-radius:0 0 17px 17px}
 .sg{position:relative}.sg button{position:absolute;min-height:0;padding:0;border-radius:9px;transition:top .2s,left .2s,opacity .15s,transform .15s;box-shadow:inset 0 -5px #00000026}
 .pp{background:#ffffff14}.pp svg{width:100%;height:100%;display:block;transition:transform .14s}.pp path{stroke:#ffffff70;stroke-width:14;fill:none;stroke-linecap:round}.pp .h{fill:#ffffff70}.pp.on path{stroke:var(--gold)}.pp.on .h{fill:var(--gold)}
-.k{background:#ffffff26;color:var(--ink);font-size:15px;line-height:1.15;padding:4px!important;overflow-wrap:anywhere;hyphens:auto}.k.o{background:#fff}.k.z{background:var(--gold)}
-.kar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:440px}.kar button{min-height:210px;background:#fff;padding:16px 12px;text-align:center;font-size:17px}.kar b{display:block;font-size:27px;font-weight:800;margin:2px 0 10px}.kar em{font-style:normal;display:block;min-height:1.4em;margin-top:4px}
+.k{background:#00000038;color:var(--ink);font-size:15px;line-height:1.15;padding:4px!important;overflow-wrap:anywhere;hyphens:auto}.k.j{background:#ffffff59}.k:not(.o):not(.z){color:#ffffffb0;font-size:22px}.k.o{background:#fff}.k.z{background:var(--gold)}
+.kar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:440px}.kar button{min-height:210px;background:#fff;padding:16px 12px;text-align:center;font-size:17px}.kar b{display:block;font-size:27px;font-weight:800;margin:14px 0 0}.kar em{font-style:normal;display:block;min-height:1.4em;margin-top:4px}
 .kol{width:100%;max-width:440px}.kol button{margin-bottom:9px;min-height:54px;background:#ffffff24;color:#fff}.kol button.z{background:#fff;color:var(--ink)}
 .sum{font-size:50px;font-weight:800;line-height:1;text-align:center;margin-bottom:6px}.kc{width:100%;max-width:400px}.kc .gr button{min-height:76px;background:#ffffff24;color:#fff;font-size:26px}.kc .gr small{display:block;font-size:14px;font-weight:500}.kc .gr button.z{background:var(--gold);color:var(--ink)}
 .qz{width:100%;max-width:520px;align-self:flex-start;max-height:100%;overflow:auto;background:#fff;color:var(--ink);border-radius:22px;padding:18px 16px}.qz button{min-height:52px;margin-bottom:8px;padding:9px 16px}.qz .why{min-height:0}
@@ -1247,7 +1248,8 @@ const PA=[["LTV", "kredyt do wartości"],
  ["Rosną stopy", "Wyższa stopa bazowa", "Wyższe odsetki", "Niższy DSCR", "Złamany kowenant", "Rozmowa z bankiem"]];
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},rg=n=>Array.from({length:n},(_,i)=>i);
 let rid=0,G0=null;const later=(ms,f)=>{const k=rid;setTimeout(()=>{if(k===rid)f()},ms)};
-const inf=t=>$('inf').textContent=t,box=()=>[$('bd').clientWidth,$('bd').clientHeight];
+/* zasada na górze, stan gry osobno pod nią */
+const inf=(t,st='')=>$('inf').innerHTML=`${esc(t)}${st?`<b>${esc(st)}</b>`:''}`,box=()=>[$('bd').clientWidth,$('bd').clientHeight];
 const foot=a=>{$('ft').innerHTML=a.map((x,i)=>`<button id="f${i}">${esc(x[0])}</button>`).join('');a.forEach((x,i)=>$('f'+i).onclick=x[1])};
 const tapB=f=>$('bd').onclick=e=>{const b=e.target.closest('[data-i]');if(b)f(+b.dataset.i,b)};
 const wys=e=>{if(e){e.classList.remove('wys');void e.offsetWidth;e.classList.add('wys')}};
@@ -1262,10 +1264,11 @@ const kMove=(t,a,b)=>{const A=t[a],B=t[b];if(a===b||!A.length||B.length===4)retu
 function kSolve(t0){const seen=new Set();let n=0;const go=t=>{if(kEnd(t))return true;if(++n>6000)return false;const key=t.map(x=>x.join('')).sort().join('|');if(seen.has(key))return false;seen.add(key);
   for(let a=0;a<t.length;a++){const A=t[a];if(!A.length||A.length===4&&A.every(c=>c===A[0]))continue;const one=A.every(c=>c===A[0]);let emp=false;for(let b=0;b<t.length;b++){if(!t[b].length){if(emp||one)continue;emp=true}const u=t.map(x=>x.slice());if(kMove(u,a,b)&&go(u))return true}}return false};return go(t0)}
 function kaskada(l){const k=Math.min(3+Math.floor(l/2),9);let t;do{const a=sh(rg(k*4).map(i=>i%k));t=rg(k).map(i=>a.slice(i*4,i*4+4)).concat([[],[]])}while(kEnd(t)||!kSolve(t));
-  const t0=t.map(x=>x.slice());let sel=-1,his=[],bad=0;inf('Stuknij konto, potem drugie. W każdym ma zostać jeden kolor.');
+  const t0=t.map(x=>x.slice());let sel=-1,his=[],bad=0;const say=x=>inf('Przelewaj, aż w każdej probówce zostanie jeden kolor. Kolor wchodzi na taki sam albo do pustej.',x);say('Stuknij probówkę, z której przelewasz');
+  const stuck=()=>!t.some((A,a)=>A.length&&!(A.every(c=>c===A[0])&&A.length===4)&&t.some((B,b)=>a!==b&&(B.length?B.length<4&&B[B.length-1]===A[A.length-1]:!A.every(c=>c===A[0]))));
   const dr=()=>{$('bd').innerHTML=`<div class="tb">${t.map((x,i)=>`<button data-i="${i}" aria-label="Konto ${i+1}" class="${i===sel?'s':''} ${x.length===4&&x.every(c=>c===x[0])?'d':''}">${x.map(c=>`<i style="background:${HUE[c]}"></i>`).join('')}</button>`).join('')}</div>`};
-  tapB(i=>{if(sel<0){if(t[i].length)sel=i}else{const b=t.map(x=>x.slice());if(kMove(t,sel,i)){his.push(b);sel=-1}else sel=sel===i?-1:t[i].length?i:-1}dr();if(kEnd(t))later(350,()=>win(bad?bad<3?2:1:3))});
-  foot([['Cofnij',()=>{if(his.length){t=his.pop();sel=-1;bad+=.34;dr()}}],['Od nowa',()=>{t=t0.map(x=>x.slice());his=[];sel=-1;bad++;dr()}]]);dr()}
+  tapB(i=>{if(sel<0){if(t[i].length)sel=i}else{const b=t.map(x=>x.slice());if(kMove(t,sel,i)){his.push(b);sel=-1}else sel=sel===i?-1:t[i].length?i:-1}dr();say(sel>=0?'Teraz tę, do której przelewasz':stuck()&&!kEnd(t)?'Nie ma już ruchu. Cofnij albo zacznij od nowa':`Gotowe kolory: ${t.filter(x=>x.length===4&&x.every(c=>c===x[0])).length} z ${k}`);if(kEnd(t))later(350,()=>win(bad?bad<3?2:1:3))});
+  foot([['Cofnij',()=>{if(his.length){t=his.pop();sel=-1;bad+=.34;dr();say('Cofnięte')}}],['Od nowa',()=>{t=t0.map(x=>x.slice());his=[];sel=-1;bad++;dr();say('Stuknij probówkę, z której przelewasz')}]]);dr()}
 
 /* 2. Wyburzanie: grupy tego samego koloru */
 const wG=(g,c,r,i)=>{const col=g[i],o=[i],s=new Set(o);for(const p of o)for(const[dx,dy]of DIR){const x=p%c+dx,y=(p/c|0)+dy,q=y*c+x;if(x>=0&&x<c&&y>=0&&y<r&&!s.has(q)&&g[q]&&col&&g[q].c===col.c){s.add(q);o.push(q)}}return o};
@@ -1273,7 +1276,7 @@ const wDrop=(g,c,r)=>{const cs=[];for(let x=0;x<c;x++){const a=[];for(let y=r-1;
 const wAny=(g,c,r)=>g.findIndex((v,i)=>v&&wG(g,c,r,i).length>1);
 function wyburz(l){const c=Math.min(6+Math.floor(l/4),9),r=Math.min(7+Math.floor(l/3),11),k=l<5?3:l<14?4:5,g=rg(c*r).map(i=>({c:R()*k|0,i})),pr=[];
   for(let z=0;z<24;z++){const h=g.slice();let n=c*r;for(;;){const m=[],s=new Set();h.forEach((v,i)=>{if(v&&!s.has(i)){const q=wG(h,c,r,i);q.forEach(p=>s.add(p));if(q.length>1)m.push(q)}});if(!m.length)break;const q=pick(m);q.forEach(p=>h[p]=null);n-=q.length;wDrop(h,c,r)}pr.push(n)}
-  pr.sort((a,b)=>a-b);const best=pr[0],T=Math.max(best+2,pr[9]),s=cell(c,r,60,4);let left=c*r;const say=()=>inf(`Stukaj grupy tego samego koloru. Zostaw najwyżej ${T}. Teraz: ${left}`);say();
+  pr.sort((a,b)=>a-b);const best=pr[0],T=Math.max(best+2,pr[9])+Math.max(0,4-l)*2,s=cell(c,r,60,4);let left=c*r;const say=()=>inf('Stuknij grupę w jednym kolorze, a zniknie. Pojedynczego bloku nie ruszysz.',`Zostało ${left}, ma zostać najwyżej ${T}`);say();
   $('bd').innerHTML=`<div class="sg" style="width:${c*(s+4)-4}px;height:${r*(s+4)-4}px">${g.map((v,i)=>`<button data-i="${v.i}" aria-label="Kolor ${v.c+1}" style="width:${s}px;height:${s}px;background:${HUE[v.c]}"></button>`).join('')}</div>`;
   const E={};$('bd').querySelectorAll('button').forEach(b=>E[b.dataset.i]=b);const pl0=()=>g.forEach((v,i)=>{if(v){E[v.i].style.left=i%c*(s+4)+'px';E[v.i].style.top=(i/c|0)*(s+4)+'px'}});pl0();
   tapB((id,b)=>{const i=g.findIndex(v=>v&&v.i===id);if(i<0)return;const q=wG(g,c,r,i);if(q.length<2)return wys(b);q.forEach(p=>{const e=E[g[p].i];e.style.opacity=0;e.style.transform='scale(.4)';e.style.pointerEvents='none';g[p]=null});left-=q.length;wDrop(g,c,r);pl0();say();
@@ -1287,81 +1290,84 @@ function rury(l){const c=Math.min(4+Math.floor(l/4),7),r=Math.min(4+Math.floor((
   let taps=0;const s=cell(c,r,78,3),pth=v=>DIR.map(([x,y],d)=>v>>d&1?`M50 50L${50+x*50} ${50+y*50}`:'').join('');
   grid(c,r,s,cur.map((v,i)=>`<button class="pp" data-i="${i}" aria-label="Rura"><svg viewBox="0 0 100 100"><path d="${pth(v)}"/>${i===src?'<rect class="h" x="24" y="24" width="52" height="52" rx="8" style="fill:#fff"/>':[1,2,4,8].includes(v)?'<circle class="h" cx="50" cy="50" r="22"/>':''}</svg></button>`).join(''),'',3);
   const B=[...$('bd').querySelectorAll('button')],lit=()=>{const o=[src],q=new Set(o);for(const p of o)DIR.forEach(([dx,dy],d)=>{const x=p%c+dx,y=(p/c|0)+dy,z=y*c+x;if(cur[p]>>d&1&&x>=0&&x<c&&y>=0&&y<r&&cur[z]>>(d+2)%4&1&&!q.has(z)){q.add(z);o.push(z)}});B.forEach((b,i)=>b.classList.toggle('on',q.has(i)));return q.size};
-  const say=k=>inf(`Obracaj rury, aż prąd dojdzie wszędzie. Podłączone ${k} z ${n}`);say(lit());let end=0;
+  const say=k=>inf('Stuknij kabel, żeby go obrócić. Prąd z białego kwadratu ma dojść do każdego pola.',`Podłączone ${k} z ${n}`);say(lit());let end=0;
   tapB((i,b)=>{if(end)return;cur[i]=rot(cur[i]);T[i]++;taps++;b.firstChild.style.transform=`rotate(${T[i]*90}deg)`;const k=lit();say(k);if(k===n){end=1;later(500,()=>win(taps<=min*1.35+2?3:taps<=min*2+4?2:1))}});foot([])}
 
 /* 4. Pary: skrót i znaczenie */
 function pary(l){const k=Math.min(4+Math.floor((l-1)/2),9),p=sh(PA).slice(0,k),a=sh(p.flatMap((x,i)=>[[x[0],i],[x[1],i]])),c=3,r=Math.ceil(a.length/c),[w,h]=box(),cw=Math.floor(Math.min(150,(w-16)/3)),ch=Math.floor(Math.min(110,(h-8*(r-1))/r));let op=[],ok=0,bad=0,seen=new Set();
-  inf('Znajdź pary: pojęcie i jego znaczenie.');$('bd').innerHTML=`<div class="gr" style="--g:8px;grid-template-columns:repeat(3,${cw}px);grid-auto-rows:${ch}px">${a.map((x,i)=>`<button class="k" lang="pl" data-i="${i}" aria-label="Karta ${i+1}"></button>`).join('')}</div>`;
-  const B=[...$('bd').querySelectorAll('button')],hid=()=>{op.forEach(i=>{B[i].textContent='';B[i].classList.remove('o')});op=[]};
+  const RU='Odkryj jasną kartę z pojęciem i ciemną z jego znaczeniem. Zapamiętuj, co gdzie leży.';inf(RU,`Pary: 0 z ${k}`);$('bd').innerHTML=`<div class="gr" style="--g:8px;grid-template-columns:repeat(3,${cw}px);grid-auto-rows:${ch}px">${a.map((x,i)=>`<button class="k${x[0]===p[x[1]][0]?' j':''}" lang="pl" data-i="${i}">?</button>`).join('')}</div>`;
+  const B=[...$('bd').querySelectorAll('button')],hid=()=>{op.forEach(i=>{B[i].textContent='?';B[i].classList.remove('o')});op=[]};
   tapB(i=>{if(B[i].classList.contains('z')||op.includes(i))return;if(op.length===2)hid();op.push(i);B[i].textContent=a[i][0];B[i].classList.add('o');
-    if(op.length===2){const[x,y]=op;if(a[x][1]===a[y][1]){B[x].classList.add('z');B[y].classList.add('z');op=[];ok++;inf(`${p[a[x][1]][0]}: ${p[a[x][1]][1]}`);if(ok===k)later(700,()=>win(bad<=k*.5?3:bad<=k*1.2?2:1))}else{if(seen.has(x)||seen.has(y))bad++;later(1300,()=>{if(op[0]===x&&op[1]===y)hid()})}seen.add(x);seen.add(y)}});foot([])}
+    if(op.length===2){const[x,y]=op;if(a[x][1]===a[y][1]){B[x].classList.add('z');B[y].classList.add('z');op=[];ok++;inf(`Para! ${p[a[x][1]][0]} to ${p[a[x][1]][1]}.`,`Pary: ${ok} z ${k}`);if(ok===k)later(700,()=>win(bad<=k*.5?3:bad<=k*1.2?2:1))}else{if(seen.has(x)||seen.has(y))bad++;later(1300,()=>{if(op[0]===x&&op[1]===y)hid()})}seen.add(x);seen.add(y)}});foot([])}
 
 /* 5. Nocna zmiana: gaszenie okien */
 function noc(l){const n=l<4?3:l<12?4:l<24?5:6,k=Math.min(2+Math.floor(l*.6),n*n>>1),g=Array(n*n).fill(0),fl=i=>{const x=i%n,y=i/n|0;[[0,0],...DIR].forEach(([a,b])=>{const u=x+a,v=y+b;if(u>=0&&u<n&&v>=0&&v<n)g[v*n+u]^=1})};
   let sol;do{g.fill(0);sol=new Set(sh(rg(n*n)).slice(0,k));[...sol].slice(0,k).forEach(fl)}while(!g.some(v=>v));const g0=g.slice(),sol0=[...sol];let taps=0,re=0;const xo=i=>sol.has(i)?sol.delete(i):sol.add(i);const s=cell(n,n,92,10);grid(n,n,s,g.map((v,i)=>`<button data-i="${i}" aria-label="Okno"></button>`).join(''),'',10);const B=[...$('bd').querySelectorAll('button')];
-  const dr=()=>{B.forEach((b,i)=>b.style.background=g[i]?'#ffd884':'#ffffff1f');inf(`Zgaś wszystkie okna. Każde stuknięcie zmienia też sąsiadów. Ruchy: ${taps}`)};dr();
-  tapB(i=>{if(!g.some(v=>v))return;fl(i);xo(i);taps++;dr();if(!g.some(v=>v))later(400,()=>win(!re&&taps<=k*2?3:re<4&&taps<=k*4?2:1))});
-  foot([['Podpowiedź',()=>{const i=[...sol][0];if(i===undefined)return;re++;const b=B[i];b.style.outline='4px solid #fff';later(1200,()=>b.style.outline='')}],['Od nowa',()=>{g0.forEach((v,i)=>g[i]=v);sol=new Set(sol0);taps=0;re++;dr()}]])}
+  const dr=()=>{B.forEach((b,i)=>b.style.background=g[i]?'#ffd884':'#ffffff1f');inf('Zgaś wszystkie światła. Stuknięcie przełącza okno i te tuż obok: nad, pod, z lewej i z prawej.',`Świeci się ${g.filter(v=>v).length}, ruchy: ${taps}`)};dr();
+  tapB(i=>{if(!g.some(v=>v))return;B[i].style.outline='';fl(i);xo(i);taps++;dr();if(!g.some(v=>v))later(400,()=>win(!re&&taps<=k*2?3:re<4&&taps<=k*4?2:1))});
+  foot([['Podpowiedź',()=>{const i=[...sol][0];if(i===undefined)return;re++;const b=B[i];B.forEach(e=>e.style.outline='');b.style.outline='4px solid #fff'}],['Od nowa',()=>{g0.forEach((v,i)=>g[i]=v);sol=new Set(sol0);taps=0;re++;dr()}]])}
 
 /* 6. Plac budowy: ciężarówki wyjeżdżają, gdy mają wolną drogę */
 function plac(l){const n=Math.min(5+Math.floor(l/3),9),occ=Array(n*n).fill(-1),v=[],inn=(x,y)=>x>=0&&x<n&&y>=0&&y<n;
   const path=(x,y,d,f)=>{const[a,b]=DIR[d];x+=a;y+=b;while(inn(x,y)){if(f(y*n+x))return false;x+=a;y+=b}return true};
   for(let t=0;t<n*n*14;t++){const L=R()<.35?1:R()<.7?2:3,d=R()*4|0,x=R()*n|0,y=R()*n|0,c=[];for(let k=0;k<L;k++){const a=x-DIR[d][0]*k,b=y-DIR[d][1]*k;if(!inn(a,b)||occ[b*n+a]>=0)break;c.push(b*n+a)}if(c.length<L||!path(x,y,d,p=>occ[p]>=0||c.includes(p)))continue;c.forEach(p=>occ[p]=v.length);v.push({x,y,d,L,c})}
-  const G=4,s=cell(n,n,72,G),u=s+G;let hp=3,left=v.length;const say=()=>inf(`Wypuść wszystkie ciężarówki. Każda jedzie w stronę strzałki. Zostało ${left}, stłuczki: ${3-hp} z 3`);say();
+  const G=4,s=cell(n,n,72,G),u=s+G;let hp=3,left=v.length;const say=()=>inf('Stuknij ciężarówkę, która ma wolną drogę aż do krawędzi. Jedzie tam, gdzie strzałka.',`Zostało ${left}, stłuczki ${3-hp} z 3`);say();
   $('bd').innerHTML=`<div class="sg" style="width:${n*u-G}px;height:${n*u-G}px;background:#00000022;border-radius:14px">${v.map((c,i)=>{const x=Math.min(c.x,c.x-DIR[c.d][0]*(c.L-1)),y=Math.min(c.y,c.y-DIR[c.d][1]*(c.L-1)),hz=c.d%2;return`<button data-i="${i}" aria-label="Ciężarówka" style="left:${x*u}px;top:${y*u}px;width:${hz?c.L*u-G:s}px;height:${hz?s:c.L*u-G}px;background:${HUE[[0,2,3,4,6][i%5]]};transition:transform .45s cubic-bezier(.5,0,1,.6),opacity .45s;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="${s*.62}" height="${s*.62}" style="transform:rotate(${c.d*90}deg)"><path d="M12 3l8 9h-5v9H9v-9H4z" fill="#0b2f25"/></svg></button>`}).join('')}</div>`;
   tapB((i,b)=>{const c=v[i];if(!c||c.go||hp<1)return;if(path(c.x,c.y,c.d,p=>occ[p]>=0&&occ[p]!==i)){c.go=1;c.c.forEach(p=>occ[p]=-1);b.style.transform=`translate(${DIR[c.d][0]*n*u}px,${DIR[c.d][1]*n*u}px)`;b.style.opacity=0;b.style.pointerEvents='none';left--;say();if(!left)later(500,()=>win(hp))}
-    else{hp--;b.animate&&!calm&&b.animate([{transform:'none'},{transform:`translate(${DIR[c.d][0]*7}px,${DIR[c.d][1]*7}px)`},{transform:'none'}],160);say();if(!hp)later(400,()=>lose('Trzecia stłuczka. Zacznij od tych przy krawędzi.'))}});foot([])}
+    else{let X=c.x+DIR[c.d][0],Y=c.y+DIR[c.d][1];while(inn(X,Y)&&(occ[Y*n+X]<0||occ[Y*n+X]===i)){X+=DIR[c.d][0];Y+=DIR[c.d][1]}wys($('bd').querySelector(`[data-i="${occ[Y*n+X]}"]`));hp--;b.animate&&!calm&&b.animate([{transform:'none'},{transform:`translate(${DIR[c.d][0]*7}px,${DIR[c.d][1]*7}px)`},{transform:'none'}],160);say();if(!hp)later(400,()=>lose('Trzecia stłuczka. Zacznij od tych przy krawędzi.'))}});foot([])}
 
 /* 7. Grunt: saper */
 function grunt(l){const c=Math.min(6+Math.floor(l/5),8),r=Math.min(7+Math.floor(l/4),11),n=c*r,M=Math.round(n*Math.min(.11+l*.004,.19));let mine=null,fl=new Set(),op=new Set(),mode_=0,hp=2;const nb=i=>{const o=[];for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const x=i%c+a,y=(i/c|0)+b;if((a||b)&&x>=0&&x<c&&y>=0&&y<r)o.push(y*c+x)}return o};
   const s=cell(c,r,60,3);grid(c,r,s,rg(n).map(i=>`<button data-i="${i}" aria-label="Pole" style="font-size:${s*.5}px;border-radius:7px"></button>`).join(''),'',3);const B=[...$('bd').querySelectorAll('button')],NC=['','#1c5fa8','#127a55','#b3372a','#5b3a94','#8a4b12','#0b2f25','#0b2f25','#0b2f25'];
-  const say=()=>inf(`Liczba mówi, ile starych murów jest obok. Do omijania: ${M-fl.size}. ${hp>1?'Możesz pomylić się raz.':'Druga pomyłka kończy.'}`);
-  const dr=()=>{B.forEach((b,i)=>{const o=op.has(i),k=o&&!mine.has(i)?nb(i).filter(x=>mine.has(x)).length:0;b.style.background=o?(mine.has(i)?'#b3372a':'#f4e6cf'):'#ffffff38';b.style.color=NC[k];b.innerHTML=fl.has(i)?'<svg viewBox="0 0 24 24" width="62%" height="62%" style="margin:auto;display:block"><path d="M7 3v18" stroke="#fff" stroke-width="2.5"/><path d="M8 3l11 5-11 5z" fill="#e9b63f"/></svg>':o&&mine.has(i)?'<svg viewBox="0 0 24 24" width="70%" height="70%" style="margin:auto;display:block" fill="#fff"><path d="M3 5h8v4H3zM13 5h8v4h-8zM3 15h8v4H3zM13 15h8v4h-8zM7 10h10v4H7z"/></svg>':k||''});say()};
+  const say=()=>inf(op.size?'Liczba mówi, ile niewypałów leży wokół tego pola. Odkop całą resztę, a niewypały omiń.':'Pod ziemią leżą niewypały. Stuknij gdziekolwiek, pierwsze pole jest bezpieczne.',`Niewypały ${M}, flagi ${fl.size}, ${hp>1?'pomyłki 0 z 2':'pomyłki 1 z 2'}`);
+  const dr=()=>{B.forEach((b,i)=>{const o=op.has(i),k=o&&!mine.has(i)?nb(i).filter(x=>mine.has(x)).length:0;b.style.background=o?(mine.has(i)?'#b3372a':'#f4e6cf'):'#ffffff38';b.style.color=NC[k];b.innerHTML=fl.has(i)?'<svg viewBox="0 0 24 24" width="62%" height="62%" style="margin:auto;display:block"><path d="M7 3v18" stroke="#fff" stroke-width="2.5"/><path d="M8 3l11 5-11 5z" fill="#e9b63f"/></svg>':o&&mine.has(i)?'<svg viewBox="0 0 24 24" width="70%" height="70%" style="margin:auto;display:block" fill="#fff"><circle cx="11" cy="14" r="7"/><path d="M15 8l3-4 3 1" stroke="#fff" stroke-width="2.4" fill="none"/></svg>':k||''});say()};
   const dig=i=>{const o=[i];for(const p of o){if(op.has(p)||fl.has(p))continue;op.add(p);if(!nb(p).some(x=>mine.has(x)))o.push(...nb(p).filter(x=>!op.has(x)))}};
   tapB(i=>{if(hp<1)return;if(!mine){const no=new Set([i,...nb(i)]);mine=new Set(sh(rg(n).filter(x=>!no.has(x))).slice(0,M));mode_=0;mb()}
     if(op.has(i)){const a=nb(i);if(!mine.has(i)&&a.filter(x=>fl.has(x)||op.has(x)&&mine.has(x)).length===a.filter(x=>mine.has(x)).length)a.filter(x=>!fl.has(x)&&!op.has(x)).forEach(hit)}
     else if(mode_){fl.has(i)?fl.delete(i):fl.add(i)}else if(!fl.has(i))hit(i);dr();
-    if(hp<1)later(700,()=>lose('Dwa razy trafiłeś na mury. Archeolog wstrzymał budowę.'));else if(rg(n).every(x=>op.has(x)||mine.has(x)))later(400,()=>win(hp>1?3:2))});
-  const hit=i=>{if(mine.has(i)){if(!op.has(i)){op.add(i);hp--}}else dig(i)},mb=()=>foot([[mode_?'Oznaczasz mury. Wróć do kopania':'Kopiesz. Przełącz na oznaczanie',()=>{mode_^=1;mb()}]]);mb();const ini=mine;mine=mine||new Set();dr();mine=ini;}
+    if(hp<1)later(700,()=>lose('Drugi niewypał. Gdy liczba zgadza się z liczbą zakrytych pól obok, wszystkie te pola są groźne.'));else if(rg(n).every(x=>op.has(x)||mine.has(x)))later(400,()=>win(hp>1?3:2))});
+  const hit=i=>{if(mine.has(i)){if(!op.has(i)){op.add(i);hp--}}else dig(i)},mb=()=>{foot([['Kop',()=>{mode_=0;mb()}],['Stawiaj flagi',()=>{mode_=1;mb()}]]);$('f'+mode_).classList.add('on')};mb();const ini=mine;mine=mine||new Set();dr();mine=ini;}
 
 /* 8. Szybka wycena: co jest lepsze */
 function wycena(l){const z=1+Math.max(.06,.55-l*.03),N=8;let i=0,good=0;
+  const RU=['Wartość to NOI podzielone przez yield. Niższy yield, wyższa cena.','Zapas to czynsz podzielony przez ratę, czyli DSCR.','LTV to kredyt podzielony przez wartość.','Kredyt 20 mln zł. Marżę płacisz co roku, prowizję raz.'];
   const mk=()=>{const t=R()*Math.min(4,1+l/2)|0,q=z*(1+R()*.12);
-    if(t===0){const y1=pick([5,5.5,6,6.5,7,8]),y2=pick([5,6,7,7.5,8,9]),v=rnd(30,120,5),a=[r1(v*y1/100),y1],b=[r1(v*q*y2/100),y2],V=x=>x[0]/x[1]*100;return['Który budynek jest wart więcej?',a,b,x=>`<b>${nf(x[0])} mln</b>NOI rocznie<b>${nf(x[1])}%</b>yield`,V,x=>'Wart '+nf(V(x),0)+' mln',1]}
-    if(t===1){const d1=rnd(2,9),d2=rnd(2,9),d=1.05+R()*.4,a=[r1(d1*d),d1],b=[r1(d2*d*q),d2],V=x=>x[0]/x[1];return['Gdzie bank śpi spokojniej?',a,b,x=>`<b>${nf(x[0])} mln</b>czynsz netto<b>${x[1]} mln</b>rata z odsetkami`,V,x=>'DSCR '+nf(V(x),2),1]}
-    if(t===2){const v1=rnd(40,150,10),v2=rnd(40,150,10),L=.42+R()*.1,a=[r1(v1*L),v1],b=[r1(v2*L*q),v2],V=x=>x[0]/x[1];return['Który kredyt ma niższe LTV?',a,b,x=>`<b>${nf(x[0])} mln</b>kredyt<b>${x[1]} mln</b>wartość`,V,x=>'LTV '+nf(V(x)*100,0)+'%',-1]}
-    const k=20,m=pick([2.2,2.4,2.6,2.8]),f=pick([.5,1,1.5]),c=(m*2+f)*q,f2=pick([.5,1,1.5,2]),a=[m,f],b=[Math.round((c-f2)/2*10)/10,f2],V=x=>x[0]*2+x[1];return['Co jest tańsze na 2 lata przy 20 mln zł?',a,b,x=>`<b>${nf(x[0])} p.p.</b>marża<b>${nf(x[1])}%</b>prowizja`,V,x=>'Razem '+nf(V(x)*k/100,2)+' mln',-1]};
-  const go=()=>{let q;do q=mk();while(Math.abs(q[4](q[1])/q[4](q[2])-1)<.035||String(q[5](q[1]))===String(q[5](q[2])));const o=R()<.5?[q[1],q[2]]:[q[2],q[1]],w=(q[4](o[0])>q[4](o[1]))===(q[6]>0)?0:1;inf(`${q[0]} ${i+1} z ${N}`);
-    $('bd').innerHTML=`<div class="kar">${o.map((x,k)=>`<button data-i="${k}">${q[3](x)}<em></em></button>`).join('')}</div>`;let done_=0;foot([]);
-    tapB((k,b)=>{if(done_)return;done_=1;const ok=k===w;if(ok)good++;const B=$('bd').querySelectorAll('button');B[w].classList.add('ok');if(!ok)b.classList.add('no');B.forEach((e,j)=>e.querySelector('em').textContent=q[5](o[j]));const nx=()=>++i<N?go():good>=5?win(good===N?3:good===N-1?2:1):lose(`${good} z ${N}. Trzeba przynajmniej 5.`);foot([['Dalej',nx]]);if(ok)later(1100,nx)})};go()}
+    if(t===0){const y1=pick([5,5.5,6,6.5,7,8]),y2=pick([5,6,7,7.5,8,9]),v=rnd(30,120,5),a=[r1(v*y1/100),y1],b=[r1(v*q*y2/100),y2],V=x=>x[0]/x[1]*100;return['Który budynek jest wart więcej?',a,b,x=>`<b>${nf(x[0])} mln</b>NOI rocznie<b>${nf(x[1])}%</b>yield`,V,x=>'Wart '+nf(V(x),0)+' mln',1,0]}
+    if(t===1){const d1=rnd(2,9),d2=rnd(2,9),d=1.05+R()*.4,a=[r1(d1*d),d1],b=[r1(d2*d*q),d2],V=x=>x[0]/x[1];return['Który budynek ma większy zapas na ratę?',a,b,x=>`<b>${nf(x[0])} mln</b>czynsz netto<b>${x[1]} mln</b>rata z odsetkami`,V,x=>'DSCR '+nf(V(x),2),1,1]}
+    if(t===2){const v1=rnd(40,150,10),v2=rnd(40,150,10),L=.42+R()*.1,a=[r1(v1*L),v1],b=[r1(v2*L*q),v2],V=x=>x[0]/x[1];return['Który kredyt ma niższe LTV?',a,b,x=>`<b>${nf(x[0])} mln</b>kredyt<b>${x[1]} mln</b>wartość`,V,x=>'LTV '+nf(V(x)*100,0)+'%',-1,2]}
+    const k=20,m=pick([2.2,2.4,2.6,2.8]),f=pick([.5,1,1.5]),c=(m*2+f)*q,f2=pick([.5,1,1.5,2]),a=[m,f],b=[Math.round((c-f2)/2*10)/10,f2],V=x=>x[0]*2+x[1];return['Który kredyt jest tańszy przez 2 lata?',a,b,x=>`<b>${nf(x[0])} p.p.</b>marża<b>${nf(x[1])}%</b>prowizja`,V,x=>'Razem '+nf(V(x)*k/100,2)+' mln',-1,3]};
+  const go=()=>{let q;do q=mk();while(Math.abs(q[4](q[1])/q[4](q[2])-1)<.035||String(q[5](q[1]))===String(q[5](q[2])));const o=R()<.5?[q[1],q[2]]:[q[2],q[1]],w=(q[4](o[0])>q[4](o[1]))===(q[6]>0)?0:1;inf(RU[q[7]],`Karta ${i+1} z ${N}, dobre: ${good}. Trzeba 5`);
+    $('bd').innerHTML=`<div class="ko"><h2>${q[0]}</h2><div class="kar">${o.map((x,k)=>`<button data-i="${k}">${q[3](x)}<em></em></button>`).join('')}</div></div>`;let done_=0;foot([]);
+    tapB((k,b)=>{if(done_)return;done_=1;const ok=k===w;if(ok)good++;const B=$('bd').querySelectorAll('button');B[w].classList.add('ok');if(!ok)b.classList.add('no');B.forEach((e,j)=>e.querySelector('em').textContent=q[5](o[j]));const nx=()=>++i<N?go():good>=5?win(good===N?3:good===N-1?2:1):lose(`${good} z ${N}. Trzeba przynajmniej 5.`);foot([['Dalej',nx]]);if(ok)later(1700,nx)})};go()}
 
 /* 9. Domknij budżet: suma co do miliona */
-function budzet(l){const N=3;let i=0,hints=0;const LB=['Kredyt','Wkład','Obligacje','Mezzanine','Wpłaty','Grunt','Pożyczka','Dotacja','Fundusz'];
+function budzet(l){const N=3;let i=0,hints=0;const LB=['Kredyt','Wkład','Obligacje','Mezzanine','Wpłaty','Aport','Pożyczka','Dotacja','Fundusz'];
   const go=()=>{const n=Math.min(6+Math.floor(l/3)+i,12),k=Math.min(2+Math.floor((l+i+1)/3),5),mx=Math.min(12+l*3,45),a=[];while(a.length<n)a.push(rnd(2,mx));const key=sh(rg(n)).slice(0,k),T=key.reduce((s,x)=>s+a[x],0),on=new Set();let end=0;
     $('bd').innerHTML=`<div class="kc"><div class="sum" id="su"></div><div class="gr" style="--g:9px;grid-template-columns:repeat(3,minmax(0,1fr))">${a.map((v,j)=>`<button data-i="${j}">${v}<small>${LB[j%9]}</small></button>`).join('')}</div></div>`;const B=[...$('bd').querySelectorAll('button')];
-    const dr=()=>{const s=[...on].reduce((x,j)=>x+a[j],0);$('su').textContent=s+' z '+T;inf(s>T?`Za dużo o ${s-T} mln. Odznacz coś.`:`Zbierz dokładnie ${T} mln. Budżet ${i+1} z ${N}`);B.forEach((b,j)=>b.classList.toggle('z',on.has(j)));if(s===T&&!end){end=1;inf('Źródła równe wydatkom.');later(700,()=>++i<N?go():win(Math.max(1,3-hints)))}};
+    const dr=()=>{const s=[...on].reduce((x,j)=>x+a[j],0);$('su').textContent=s+' z '+T;inf(s>T?`Za dużo o ${s-T} mln. Stuknij zaznaczoną kwotę, żeby ją odjąć.`:`Stukaj kwoty, aż ich suma wyniesie dokładnie ${T} mln.`,`Budżet ${i+1} z ${N}`);B.forEach((b,j)=>b.classList.toggle('z',on.has(j)));if(s===T&&!end){end=1;inf('Źródła równe wydatkom.');later(700,()=>++i<N?go():win(Math.max(1,3-hints)))}};
     tapB(j=>{if(end)return;on.has(j)?on.delete(j):on.add(j);dr()});foot([['Podpowiedź',()=>{if(end)return;const bad=[...on].find(j=>!key.includes(j)),miss=key.find(j=>!on.has(j));if(bad!==undefined)on.delete(bad);else if(miss!==undefined)on.add(miss);hints++;dr()}]]);dr()};go()}
 
 /* 10. Komitet: ABCD */
 function abQ(){const n=fresh(1),q=n.length?pick(n):oldest(Q.filter(q=>q.t===1)),z=form(q);if(!S.q[q.id])S.q[q.id]=[0,S.t+10];z.k=z.o.indexOf(z.a);return z}
 function komitet(l){const N=8,need=Math.min(4+Math.floor(l/3),7);let i=0,good=0,h=1,sw=1;
-  const go=()=>{const q=abQ();save();let done_=0;inf(`Pytanie ${i+1} z ${N}. Dobre: ${good}. Komitet wymaga ${need}.`);$('bd').innerHTML=`<div class="qz"><h2>${esc(q.q)}</h2>${q.o.map((x,k)=>`<button data-i="${k}">${'ABCD'[k]}. ${esc(x)}</button>`).join('')}<div id="wy"></div></div>`;const B=[...$('bd').querySelectorAll('button')];
+  const go=()=>{const q=abQ();save();let done_=0;inf(`Komitet da kredyt za ${need} dobrych odpowiedzi z ${N}.`,`Pytanie ${i+1} z ${N}, dobre: ${good}`);$('bd').innerHTML=`<div class="qz"><h2>${esc(q.q)}</h2>${q.o.map((x,k)=>`<button data-i="${k}">${'ABCD'[k]}. ${esc(x)}</button>`).join('')}<div id="wy"></div></div>`;const B=[...$('bd').querySelectorAll('button')];
     const ft=()=>foot([...(h?[['50 na 50',()=>{h=0;sh([0,1,2,3].filter(k=>k!==q.k)).slice(0,2).forEach(k=>{B[k].disabled=true;B[k].style.opacity=.25});ft()}]]:[]),...(sw?[['Inne pytanie',()=>{sw=0;go()}]]:[])]);ft();
     tapB((k,b)=>{if(done_||b.disabled)return;done_=1;const ok=k===q.k;if(ok)good++;mark(q,ok);save();B[q.k].classList.add('ok');if(!ok)b.classList.add('no');$('wy').innerHTML=`<div class="why">${esc(q.w)}</div>`;$('wy').scrollIntoView({block:'nearest'});foot([['Dalej',()=>++i<N?go():good>=need?win(good===N?3:good===N-1?2:1):lose(`${good} z ${N}. Komitet chciał ${need}.`)]])})};go()}
 
 /* 11. Neon: powtórz kolejność */
 function neon(l){const n=l<6?2:3,L=Math.min(3+Math.floor((l+1)/2),12);let hp=3,rd=0,seq=[],at=0,play_=1;const s=cell(n,n,n===2?150:108,12);grid(n,n,s,rg(n*n).map(i=>`<button data-i="${i}" aria-label="Neon ${i+1}" style="background:${HUE[i]};opacity:.42;border-radius:20px;transition:opacity .12s,transform .12s"></button>`).join(''),'',12);const B=[...$('bd').querySelectorAll('button')],lit=(i,t=300)=>{B[i].style.opacity=1;B[i].style.transform='scale(1.06)';later(t,()=>{B[i].style.opacity=.42;B[i].style.transform='none'})};
-  const show=()=>{play_=1;at=0;inf('Patrz…');const g=Math.max(330,560-l*12);seq.forEach((x,k)=>later(600+k*g,()=>lit(x,g*.62)));later(600+seq.length*g,()=>{play_=0;inf(`Teraz Ty. Runda ${rd+1} z 3, pomyłki ${3-hp} z 3`)})};
+  const show=()=>{play_=1;at=0;inf('Patrz, w jakiej kolejności zapalają się światła. Potem stuknij je tak samo.',`Patrz. Runda ${rd+1} z 3`);const g=Math.max(330,560-l*12),d0=rd||hp<3?700:l<3?1900:900;seq.forEach((x,k)=>later(d0+k*g,()=>lit(x,g*.62)));later(d0+seq.length*g,()=>{play_=0;inf('Stukaj światła w tej samej kolejności.',`Teraz Ty. Runda ${rd+1} z 3, pomyłki ${3-hp} z 3`)})};
   const next_=()=>{const k=Math.max(2,L-2+rd);while(seq.length<k)seq.push(R()*n*n|0);show()};
-  tapB(i=>{if(play_)return;lit(i,170);if(i===seq[at]){if(++at===seq.length){play_=1;if(++rd<3)later(500,next_);else later(500,()=>win(hp))}}else{wys(B[i]);play_=1;if(!--hp)later(500,()=>lose('Trzy pomyłki. Spróbuj nucić kolejność.'));else{inf('Nie ta. Pokażę jeszcze raz.');later(900,show)}}});foot([]);next_()}
+  tapB(i=>{if(play_)return;lit(i,170);if(i===seq[at]){if(++at===seq.length){play_=1;if(++rd<3)later(500,next_);else later(500,()=>win(hp))}}else{wys(B[i]);play_=1;if(!--hp)later(500,()=>lose('Trzy pomyłki. Spróbuj nucić kolejność.'));else{inf('Nie to światło. Zaraz pokażę kolejność jeszcze raz.');later(900,show)}}});foot([]);next_()}
 
 /* 12. Po kolei */
 function kolej(l){const N=2;let i=0,bad=0;const u=KO.map((_,k)=>k).filter(k=>!(S.ko||[]).includes(k)),p=sh(u.length>=N?u:rg(KO.length)).slice(0,N);S.ko=[...(u.length>=N?S.ko||[]:[]),...p];save();
-  const go=()=>{const z=KO[p[i]],t=z.slice(1),a=sh(rg(t.length));let at=0;inf(`${z[0]}: stukaj od pierwszego do ostatniego.`);$('bd').innerHTML=`<div class="kol">${a.map(k=>`<button data-i="${k}">${esc(t[k])}</button>`).join('')}</div>`;
-    tapB((k,b)=>{if(b.classList.contains('z'))return;if(k===at){b.classList.add('z');b.textContent=(at+1)+'. '+t[k];if(++at===t.length)later(900,()=>++i<N?go():win(bad<1?3:bad<4?2:1))}else{bad++;wys(b)}});foot([])};go()}
+  const go=()=>{const z=KO[p[i]],t=z.slice(1),a=sh(rg(t.length));let at=0;const say=()=>inf('Stukaj w kolejności, od pierwszego do ostatniego.',`Lista ${i+1} z ${N}, teraz numer ${Math.min(at+1,t.length)}`);say();$('bd').innerHTML=`<div class="kol"><h2>${esc(z[0])}</h2>${a.map(k=>`<button data-i="${k}">${esc(t[k])}</button>`).join('')}</div>`;
+    tapB((k,b)=>{if(b.classList.contains('z'))return;if(k===at){b.classList.add('z');b.textContent=(at+1)+'. '+t[k];at++;say();if(at===t.length)later(900,()=>++i<N?go():win(bad<1?3:bad<4?2:1))}else{bad++;wys(b)}});foot([])};go()}
 
 const ic=s=>`<svg viewBox="0 0 60 60" aria-hidden="true">${s}</svg>`;
+/* opis w menu i warunek na trzy gwiazdki */
+const OP={kask:['Przelewaj kolory','cofaj jak najmniej'],plac:['Wypuść ciężarówki','bez żadnej stłuczki'],wyb:['Zbijaj grupy kolorów','zostaw mniej bloków, niż trzeba'],rury:['Podłącz prąd','obracaj bez zbędnych stuknięć'],kom:['Pytania ABCD','odpowiedz na wszystko dobrze'],grunt:['Omijaj niewypały','nie traf na żaden'],noc:['Zgaś światła','bez podpowiedzi i w niewielu ruchach'],bud:['Traf w sumę','bez podpowiedzi'],wyc:['Wybierz lepszą kartę','wszystkie karty dobrze'],pary:['Połącz pojęcia','zapamiętaj karty i rzadko się myl'],neon:['Zapamiętaj kolejność','bez pomyłki'],kol:['Ułóż od początku','bez pomyłki']};
 const MG=[
 ['kask','Kaskada','#27506a',kaskada,'<path d="M8 8v32a9 9 0 0018 0V8M34 8v32a9 9 0 0018 0V8" fill="#ffffff30" stroke="#fff" stroke-width="3"/><path d="M10 30h14v10a7 7 0 01-14 0z" fill="#e9b63f"/><path d="M36 20h14v11H36z" fill="#d1495b"/><path d="M36 31h14v9a7 7 0 01-14 0z" fill="#2fa58f"/>'],
 ['plac','Plac budowy','#b0492f',plac,'<rect x="6" y="8" width="30" height="13" rx="4" fill="#e9b63f"/><rect x="41" y="8" width="13" height="30" rx="4" fill="#f4efe4"/><rect x="6" y="27" width="13" height="26" rx="4" fill="#2fa58f"/><rect x="25" y="42" width="29" height="12" rx="4" fill="#4a7fd0"/>'],
@@ -1377,11 +1383,11 @@ const MG=[
 ['kol','Po kolei','#3c6b45',kolej,'<rect x="6" y="40" width="14" height="14" rx="3" fill="#fff"/><rect x="23" y="25" width="14" height="29" rx="3" fill="#ffffff99"/><rect x="40" y="8" width="14" height="46" rx="3" fill="#e9b63f"/>']];
 const lev=k=>(S.mg&&S.mg[k])||[1,0],star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.6 7.1L12 17.6l-6.4 3.7 1.6-7.1L1.8 9.4 9 8.6z" fill="${on?'#e9b63f':'#dbe5df'}"/></svg>`;
 function menu(){rid++;G0=null;mode='mini';hide();cancelAnimationFrame(raf);raf=0;let e=$('mg');if(!e){e=document.createElement('div');e.id='mg';$('app').append(e)}e.style.setProperty('--mc','#0b2f25');const all=MG.reduce((a,g)=>a+lev(g[0])[1],0);
-  e.innerHTML=`<header><button id="mx">Miasto</button><b>Minigry</b><span>${all} ${pl(all,'gwiazdka','gwiazdki','gwiazdek')}</span></header><div id="mn">${MG.map((g,i)=>`<button id="m${i}" style="background:${g[2]}">${ic(g[4])}${g[1]}<small>Poziom ${lev(g[0])[0]}</small></button>`).join('')}</div>`;
+  e.innerHTML=`<header><button id="mx">Miasto</button><b>Minigry</b><span>${all} ${pl(all,'gwiazdka','gwiazdki','gwiazdek')}</span></header><div id="mn">${MG.map((g,i)=>`<button id="m${i}" style="background:${g[2]}">${ic(g[4])}${g[1]}<small>${OP[g[0]][0]}</small><small>Poziom ${lev(g[0])[0]}</small></button>`).join('')}</div>`;
   $('mx').onclick=()=>{rid++;$('mg').remove();city()};MG.forEach((g,i)=>$('m'+i).onclick=()=>play(g))}
 function play(g){rid++;G0=g;const l=lev(g[0])[0],e=$('mg');e.style.setProperty('--mc',g[2]);e.innerHTML=`<header><button id="mx">Wróć</button><b>${g[1]}</b><span>Poziom ${l}</span></header><div class="inf" id="inf"></div><div id="bd"></div><div id="ft"></div>`;$('mx').onclick=menu;$('ft').style.minHeight='52px';g[3](l)}
 function res(h){$('bd').onclick=null;$('ft').innerHTML='';const d=document.createElement('div');d.className='res';d.innerHTML=h;$('bd').append(d);later(350,()=>$('rg').onclick=()=>play(G0))}
-function win(s){s=cl(Math.round(s),1,3);const k=G0[0],[l,n]=lev(k),p=r1(cl(net()*.0025*s,.1*s,5*s));S.mg=S.mg||{};S.mg[k]=[l+1,n+s];S.k=r1(S.k+p);save();res(`${[1,2,3].map(i=>star(i<=s)).join('')}<h1>Poziom ${l} zrobiony</h1><p>${nf(p)} mln zł trafia do Twojego miasta.</p><button class="go" id="rg">Poziom ${l+1}</button>`)}
+function win(s){s=cl(Math.round(s),1,3);const k=G0[0],[l,n]=lev(k),p=r1(cl(net()*.0025*s,.1*s,5*s));S.mg=S.mg||{};S.mg[k]=[l+1,n+s];S.k=r1(S.k+p);save();res(`${[1,2,3].map(i=>star(i<=s)).join('')}<h1>Poziom ${l} zrobiony</h1><p>${nf(p)} mln zł trafia do Twojego miasta.${s<3?` Na trzy gwiazdki: ${OP[k][1]}.`:''}</p><button class="go" id="rg">Poziom ${l+1}</button>`)}
 function lose(t){res(`<h1>Jeszcze raz?</h1><p>${esc(t)}</p><button class="go" id="rg">Zagraj ponownie</button>`)}
 
 /* ---- palec ---- */

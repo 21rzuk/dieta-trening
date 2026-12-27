@@ -1237,9 +1237,9 @@ const A={
     dkS=d.k;dkI=m<0?0:ileM(m);if(!roz){if(d.k==='zak')return A.zak();if(m<0?d.k==='waga'&&!lastW():dkI||!karta(cur,m)){render();return m<0?A.wagaA():A.add({m})}}
     render();zakl(x);const b=$('.dk [aria-pressed=true]');if(b)b.scrollIntoView({inline:'nearest',block:'nearest'})},
   kal(){kalS()},
-  idz(d){close();cur=d.k;$('#toast').classList.remove('on');dkS=null;tab='dieta';render();scrollTo(0,0)},
+  idz(d){close();cur=d.k;$('#toast').classList.remove('on');dkS=dkS&&null;tab='dieta';render();scrollTo(0,0)},
   tab(d){if(tab!==d.t){trSel=trZw=dkS=null;$('#toast').classList.remove('on')}else if(d.t==='dieta'&&cur!==today())cur=today();tab=d.t;render();scrollTo(0,0)},
-  day(d){dkS=null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()},
+  day(d){dkS=dkS&&null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()}, // dkS&&null: wybór zakładki należał do tamtego dnia, a zwinięty pasek ('') zostaje zwinięty także na następnym
   close(d,el){if(el&&el.closest('.top')){if($('#tzq')){const N=tzN,t=tzT,ts0=S.settings.kuchT;tzT='';tzN=null;TZ.czysc();if(N){S.settings.kuchT=N.ts;put('settings','main');close();return toast('Pominięty trening z notatek',()=>{S.settings.kuchT=ts0||'';put('settings','main');A.tzMow({...N,t})})}}if($('#sheet.mow'))mowP.t=''}close()}, // krzyżyk to świadome „nie”: podyktowane znika, żeby nowe zdanie nie kleiło się do starego; po przypadkowym zamknięciu (tło, przeciągnięcie) czeka
   today(){dkS=null;cur=today();tab='dieta';render()}, // telefon otwiera kalendarz sam, komputer dopiero na prośbę
   add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];KA=null;if(!d.keep){adl=[];oko=null}loadDB();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj</button><button class="btn sec2" data-a="newFood">Własny produkt</button>${notO()?'<button class="btn sec2" data-a="kuchW">Podyktowane</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},

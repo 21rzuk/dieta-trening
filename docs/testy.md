@@ -72,7 +72,7 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 - `przecinki.mjs /stara /nowa`: też po każdej zmianie w `core/zdanie.js`. iPhone przy dyktowaniu po polsku nie stawia przecinków, więc prawie 29 tysięcy zdań idzie z przecinkami i bez, a wypisane są te, które bez przecinków wychodziły tak samo, a już nie wychodzą (na 1.44.1 przed poprawką „szklanka mleka owsianego banan” dawała dwa mleka).
 - `przeglad-celu.mjs /wersja`: wszystkie zdania, jakie przegląd celu mówi czterem tysiącom wymyślonych osób, do przeczytania jednym ciągiem.
 
-`tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
+`tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza propozycje na górze listy „Dodaj” (karty, kalorie, wpis jednym stuknięciem, „Zamień:”, „Cofnij”, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
 
 `tests/literowki.js` sprawdza szukanie z jedną pomyłką w słowie („kurcak”, „serek wejski”): podobne nazwy pokazują się tylko wtedy, gdy zwykłe szukanie nic nie znajdzie, a jego wyniki i kolejność zostają bez zmian.
 

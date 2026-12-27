@@ -40,6 +40,7 @@
 html{-webkit-text-size-adjust:var(--tx,100%)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:#000;z-index:8}
+.nis{background:#000}.nis body{background:linear-gradient(var(--bg),var(--bg));min-height:100dvh} /* nis: pod niskim oknem (skrypt na końcu head) zostaje pas w kolorze tła dokumentu, więc tło jest czarne jak nawigacja, a kolor strony maluje body */
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -465,6 +466,8 @@ body:has(.tpd){--nad:46px}body:has(.pusty>.zkl):has(.tpd){--nad:90px} /* na pust
 h1,h2,svg,.ring,.wh,.set>input,.nbv,.pas,.kes{-webkit-text-size-adjust:100%}.bar h1 small,.nbv i{-webkit-text-size-adjust:var(--tx,100%)}
 .duzy .mac>div>div,.duzy .mac>div:last-child{flex-wrap:wrap;gap:0 8px}.duzy .nbv i{font-size:13px}
 </style>
+<script>/* iPhone daje czasem aplikacji z ikony okno niższe o pasek z godziną (bugs.webkit.org 313800). Pod nawigacją zostaje wtedy pas, na którym strona nic nie narysuje: bierze kolor jej tła, zapamiętany przy starcie. Dlatego telefon, na którym to się raz zdarzyło, ma odtąd tło w kolorze nawigacji od początku (klasa nis) */
+try{const d=document.documentElement,nis=()=>{if(!navigator.standalone)return;const H=(innerWidth>innerHeight?Math.min:Math.max)(screen.width,screen.height);if(H-d.clientHeight>10)localStorage.setItem('fit.nis','1');d.classList.toggle('nis',!!localStorage.getItem('fit.nis'))};nis();for(const n of['resize','pageshow'])addEventListener(n,nis);document.addEventListener('visibilitychange',nis)}catch(e){}</script>
 </head>
 <body>
 <main id="v"></main>

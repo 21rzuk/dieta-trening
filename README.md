@@ -119,7 +119,7 @@ Moduły importują się nawzajem z tym samym `?v=WERSJA` w adresie, więc telefo
 
 ## Pulpit Diety i limit rzeczy na ekranie
 
-Każdy ekran ma trzy strefy: u góry stan dnia, w środku to, co już wpisane, a na dole, pod kciukiem, czarny pulpit z jedną rzeczą do zrobienia (`dietaP` w `ui/app.js`, w Treningu `ui/trening.js`). Pod nią są zakładki: waga i cztery posiłki. Pulpit sam wybiera pierwszą: najbliższy pusty posiłek, a przed 11 wagę, jeśli ktoś ważył się co najmniej trzy razy w ostatnich siedmiu dniach. Przy posiłku stoją dwie propozycje z `ui/karta.js` i „+” z nazwą posiłku. Wybrana zakładka stuknięta jeszcze raz zwija pasek nad zakładkami, a następne stuknięcie go rozwija; tak samo działają dni w Treningu.
+Każdy ekran ma trzy strefy: u góry stan dnia, w środku to, co już wpisane, a na dole, pod kciukiem, czarny pulpit z jedną rzeczą do zrobienia (`dietaP` w `ui/app.js`, w Treningu `ui/trening.js`). Pod nią są zakładki: waga i cztery posiłki. Pulpit sam wybiera pierwszą: najbliższy pusty posiłek, a przed 11 wagę, jeśli ktoś ważył się co najmniej trzy razy w ostatnich siedmiu dniach. Przy posiłku stoją dwie propozycje z `ui/karta.js` i „+” z nazwą posiłku. Stuknięcie zakładki tylko przełącza pasek nad zakładkami i nigdy samo nie otwiera listy: pierwsze pokazuje pasek, następne go zwija. Tak samo działają dni w Treningu.
 
 Wszystko inne (pytanie o święta, zaczęte zakupy, kopia, przegląd celu, nowa lista zakupów) czeka w jednej kolejce `dodatek`. Na pulpicie jest z niej najwyżej jedna zakładka, reszta pojawia się, gdy ta zniknie.
 

@@ -50,7 +50,7 @@ if(arg==='silnik'){console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(
 /* ---------- ekran ---------- */
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
-const naZak=async p=>{const z=p.locator('.dk [data-k=zak][aria-pressed=false]');if(await z.count()){await z.tap();await p.clock.runFor(400);await p.locator('#sheet [data-a=close]').first().tap();await p.clock.runFor(900)}}; // zakładka „Zakupy” na pulpicie
+const naZak=async p=>{const z=p.locator('.dk [data-k=zak][aria-pressed=false]');if(await z.count()){await z.tap();await p.clock.runFor(900)}}; // zakładka „Zakupy” na pulpicie
 t=shift(t,-require('./zwykly-dzien'));// na ekranie zwykły dzień, bez pytania o świąteczny stół
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/',br=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[];
 const otworz=async(ile,set=CEL,zmien,ios)=>{S(ile,set);ST.S.days[t]={id:t,items:DZ[0].slice(0,2).map(x=>({...x}))};zmien&&zmien(ST.S);const zapis=JSON.stringify({...ST.S,savedAt:1}),c=await br.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block'});
@@ -91,5 +91,5 @@ for(const ios of[0,1]){const{p,st,tap,palec}=await otworz(28,CEL,null,ios),w=ios
  a=await otworz(28,CEL,stara(3));ok(await pul(a)==='Ułóż listę zakupów','po trzech dniach nietknięta nie jest już zaczętą listą, tylko zwykłą propozycją');
  for(const[n,zm]of[['odhaczoną rzeczą',l=>{l['k:banan'].ok=1}],['zmienioną ilością',l=>{l['k:banan'].n=2}],['dopisaną rzeczą',l=>{l['t:gabki']={id:'t:gabki',name:'Gąbki',t:1,sek:5,o:99}}],['wysłaniem',l=>{delete l._.sw}]]){a=await otworz(28,CEL,stara(3,zm));const g=await gd(a);await a.tap(Z1);ok(await gd(a)===g,'lista z '+n+' zostaje, jaka była')}
  a=await otworz(28,CEL,stara(0));await a.tap(Z1);ok((await a.st()).lista._.sw===1,'samo otwarcie nic nie zmienia');await a.tap('[data-a=zkPlus]');ok(!(await a.st()).lista._.sw,'dołożenie ze „Sprawdź w domu” liczy się jako zmiana')}
-{const{p,st}=await otworz(28,CEL,s=>{wez();s.lista._.d=shift(t,-8)});await naZak(p);ok(await p.locator('.dk [data-a=zak]').textContent()==='Lista zakupów'&&(await st()).lista._.d===t,'po ośmiu dniach zamiast starej listy nowa')}
+{const{p,st,tap}=await otworz(28,CEL,s=>{wez();s.lista._.d=shift(t,-8)});await naZak(p);await tap('.dk [data-a=zak]');await tap('#sheet [data-a=close]');ok(await p.locator('.dk [data-a=zak]').textContent()==='Lista zakupów'&&(await st()).lista._.d===t,'po ośmiu dniach zamiast starej listy nowa')}
 ok(!errs.length,'bez błędów w konsoli '+errs.join(' | '));console.log(fails?fails+' FAILED':'ALL PASSED');await br.close();process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

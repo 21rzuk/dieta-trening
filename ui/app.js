@@ -188,7 +188,7 @@ function x2(i){const d=day(cur,1),g=grpOf(i),n=g.length,nm=short(i.name); // dwa
   const o={...i};for(const x of['kcal','p','f','c'])i[x]=2*(o[x]||0);put('days',d.id);render();toast(`${nm}: ${r(o.kcal)} → ${r(i.kcal)} kcal`,()=>{Object.assign(i,o);put('days',d.id);render()})}
 /* Pulpit Diety (grudzień 2026): na dole stoi jedna rzecz do zrobienia teraz, a pod nią wybór: waga i cztery posiłki, zawsze w tej samej kolejności i pod swoimi nazwami.
    Przed nimi najwyżej jedna rzecz ponadto (kolejka: dodatek). Nowa funkcja nie dostaje własnego miejsca na ekranie, tylko staje w tej kolejce. Budżetu pilnuje tests/budzet.js. */
-let dkS=null,dkI=0,dkZ=''; // dkS: wybrana zakładka pulpitu (null: wybiera aplikacja, '': pasek zwinięty, zostają same zakładki). dkI: liczba produktów w tym posiłku, gdy ją wybrano, bo po dopisaniu wybór znów należy do aplikacji. dkZ: która zakładka zwinęła pasek
+let dkS=null,dkI=0; // dkS: wybrana zakładka pulpitu (null: wybiera aplikacja, '': pasek zwinięty, zostają same zakładki). dkI: liczba produktów w tym posiłku, gdy ją wybrano, bo po dopisaniu wybór znów należy do aplikacji
 let zaC=-1e3,zaK='';const dwaZ=k=>{const n=performance.now(),z=n-zaC<400&&zaK===k;if(!z){zaC=n;zaK=k}return z}; // szybkie podwójne stuknięcie zakładki (tu i w Treningu) to jedno stuknięcie, inaczej pasek zwinąłby się i od razu rozwinął
 const DKP=['Śniadanie','Obiad','Kolacja','Przekąska'],ileM=m=>day(cur).items.filter(i=>i.meal===m).length;
 const wagi=()=>Object.keys(S.days).filter(k=>S.days[k].weight).sort(),nieWazy=()=>!wagi().length&&Object.keys(S.days).filter(k=>S.days[k].items.length).length>6,wazyS=()=>{const t=today();return wagi().filter(k=>k<t&&k>=shift(t,-7)).length>=3}; // waży się regularnie: rano waga jest pierwsza. nieWazy: tydzień wpisów i ani jednej wagi, więc nie zaczepiamy (wagę zapisze w Kalendarzu)
@@ -1231,11 +1231,9 @@ const A={
     toast('Dodano do kupionych: '+pl(n,'produkt','produkty','produktów'),()=>{S.bought=b;S.par=m;persist();par=was;parShow(0)})},
   kupAll(){kupAll=1;flist()},
   kupDel(){const k=kid(pick.f.name),x=S.bought[k];if(!x)return;S.bought[k]={...x,off:1};put('bought',k);A.add({m:addMeal});toast('Usunięto z kupionych: '+x.name,()=>{S.bought[k]=x;put('bought',k);if($('#fl'))flist()})},
-  /* Wybrana zakładka stuknięta jeszcze raz zwija swój pasek, a następne stuknięcie tylko go rozwija. Inna zakładka działa od razu: gdy miałaby w pasku samo „+” (posiłek bez propozycji, zakupy, pierwsza waga), otwiera to, do czego prowadzi. */
-  dkSel(d,el){if(dwaZ(d.k))return;const x=($('.plb')||{}).scrollLeft||0,z=el.getAttribute('aria-pressed')==='true',roz=dkS===''&&dkZ===d.k,m=/^m/.test(d.k)?+d.k[1]:-1;if(d.k==='waga')lsSet('fit.wagZ',z?today():'');
-    if(z){dkZ=d.k;dkS='';render();return zakl(x)}
-    dkS=d.k;dkI=m<0?0:ileM(m);if(!roz){if(d.k==='zak')return A.zak();if(m<0?d.k==='waga'&&!lastW():dkI||!karta(cur,m)){render();return m<0?A.wagaA():A.add({m})}}
-    render();zakl(x);const b=$('.dk [aria-pressed=true]');if(b)b.scrollIntoView({inline:'nearest',block:'nearest'})},
+  /* Zakładka tylko przełącza pasek nad zakładkami i nigdy sama nie otwiera listy ani zapisu: stuknięta pierwszy raz pokazuje swój pasek, jeszcze raz go zwija. Listę otwiera dopiero przycisk w pasku albo „+” przy posiłku. */
+  dkSel(d,el){if(dwaZ(d.k))return;const x=($('.plb')||{}).scrollLeft||0,z=el.getAttribute('aria-pressed')==='true';if(d.k==='waga')lsSet('fit.wagZ',z?today():'');
+    dkS=z?'':d.k;dkI=/^m/.test(dkS)?ileM(+d.k[1]):0;render();zakl(x);const b=$('.dk [aria-pressed=true]');if(b)b.scrollIntoView({inline:'nearest',block:'nearest'})},
   kal(){kalS()},
   idz(d){close();cur=d.k;$('#toast').classList.remove('on');dkS=dkS&&null;tab='dieta';render();scrollTo(0,0)},
   tab(d){if(tab!==d.t){trSel=trZw=dkS=null;$('#toast').classList.remove('on')}else if(d.t==='dieta'&&cur!==today())cur=today();tab=d.t;render();scrollTo(0,0)},

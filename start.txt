@@ -5,3 +5,4 @@
 2026-12-27 11:30:12 zwin-1490
 1.49.2 mały Start 20:03
 1.50.0 propozycje na liście 21:53
+1.50.0 propozycje drugi raz 22:10

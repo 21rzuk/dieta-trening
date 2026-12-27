@@ -60,8 +60,9 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
     await c.close()}
 
   // 2. powrót do aplikacji z tła: odświeża się sama, dane zostają, bez sieci otwiera się nowa wersja
-  {const{c,p}=await open(seed());const s0=await state(p);next=1;const n0=nav;await resume(p);await p.waitForFunction(v=>{const s=document.querySelector('script[type=module]');return s&&s.getAttribute('src').endsWith(v)&&document.querySelector('#nav button')},NEXT,{timeout:20000}).catch(()=>{});await p.waitForTimeout(2500);
+  {const{c,p}=await open(seed());const s0=await state(p);await p.evaluate(v=>caches.open('dieta-trening-v2').then(c=>c.put('core/dawny.js?v='+v,new Response(''))),VER);next=1;const n0=nav;await resume(p);await p.waitForFunction(v=>{const s=document.querySelector('script[type=module]');return s&&s.getAttribute('src').endsWith(v)&&document.querySelector('#nav button')},NEXT,{timeout:20000}).catch(()=>{});await p.waitForTimeout(2500);
     ok(await ver(p)===NEXT&&nav===n0+1,'powrót z tła: aplikacja sama się odświeżyła ('+(nav-n0)+' raz)');ok(await state(p)===s0,'wpisy bajt w bajt te same');
+    const q=await cached(p);ok(q.n===NMOD&&q.v==='?v='+NEXT,'w pamięci tylko komplet '+NEXT+', bez modułu, którego już nie ma ('+q.n+')');
     ok(await p.locator('#upd').isHidden(),'po odświeżeniu bez paska');
     await stop();await p.reload().catch(()=>{});await p.waitForSelector('text=Skyr naturalny',{timeout:15000}).catch(()=>{});
     ok(await ver(p).catch(()=>'')===NEXT&&await p.locator('text=Skyr naturalny').count()>0,'bez sieci otwiera się '+NEXT+' z wpisami');await start();await c.close()}

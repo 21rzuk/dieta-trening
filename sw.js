@@ -43,9 +43,9 @@ self.addEventListener('activate', e => {
     .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /fonts\.(googleapis|gstatic)\.com/.test(k.url)).map(k => c.delete(k)))))
     // ceny z gazetek i biblioteka do makra na własnym kluczu (do 1.47.0)
     .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /\/(promocje\.json|vendor\/anthropic-sdk\.js)$/.test(new URL(k.url).pathname)).map(k => c.delete(k)))))
-    // moduły z poprzednich wersji
+    // moduły z poprzednich wersji, także te, których już nie ma
     .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => {
-      const u = new URL(k.url); return MODS.some(m => u.pathname.endsWith('/' + m)) && u.search !== '?v=' + V;
+      const u = new URL(k.url); return /\/(core|ui|platform)\/[^/]+\.js$/.test(u.pathname) && u.search !== '?v=' + V;
     }).map(k => c.delete(k)))))
     .then(() => self.clients.claim()));
 });

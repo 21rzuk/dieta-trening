@@ -5,7 +5,6 @@ const fs=require('fs'),U=process.env.URL0||'http://localhost:8123/',arg=process.
 (async()=>{
 const V='?v='+(fs.readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V),ST=await I('state.js'),{BASE}=await I('foods.js'),{shift}=await I('util.js');
 const F=n=>BASE.find(f=>f.name===n),je=(meal,n,g)=>{const f=F(n);return{id:'i'+Math.random(),meal,name:n,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}},ms=k=>{const[Y,M,D]=k.split('-').map(Number);return+new Date(Y,M-1,D,18,0)};
-const PROMO=t=>[{s:'Market',n:'Pierś z kurczaka surowa, kg',c:15.99,j:'kg',from:shift(t,-1),to:shift(t,3),p:23,kcal:110}];
 const br=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']}),errs=[];
 // miesiąc wpisów, waga wczoraj, plan na dziś, basen co tydzień w ten sam dzień, waga tylko wczoraj albo codziennie (co)
 const dane=(t,{plan=1,basen=1,waga=1,co=0,zm}={})=>{ST.setS(ST.blank());const s=ST.S;Object.assign(s.settings,{kcal:2300,p:140,pr:[130,150],f:75,c:260,promo:0});

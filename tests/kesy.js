@@ -27,7 +27,6 @@ ok([1,2,2.5,5,8,.5].map(sl).join()==='1 z 8 kawałków,2 z 8 kawałków,2½ z 8 
 // ---- palec, na ekranie iPhone'a ----
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[];
 const open=async(o={},days={})=>{const c=await b.newContext({viewport:{width:402,height:874},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block',...o});
-  await c.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:'{"items":[]}'}));
   await c.addInitScript(()=>{const A=window.AudioContext;window.__ac=[];window.AudioContext=class extends A{constructor(...a){super(...a);__ac.push(this)}}});
   await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify({settings:{promo:0},days,foods:{},routines:{},workouts:{},favs:{},savedAt:1}));
   const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL0);await p.waitForSelector('[data-a=add]');const cdp=await c.newCDPSession(p),q={c,p};

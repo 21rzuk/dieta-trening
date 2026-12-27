@@ -24,13 +24,6 @@ await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{
   return route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'});
 });
 const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const PROMO={updated:D(0),sources:[{store:'Lidl',url:'https://www.lidl.pl/'}],items:[
-  {s:'Biedronka',n:'Jaja M, 30 szt.',cat:'nabiał',pr:14.99,u:'opak.',g:1500,off:20,from:D(-1),to:D(2),m:[143,12.5,9.7,0.7],k:['jaj']},
-  {s:'Lidl',n:'Filet z piersi kurczaka',cat:'mięso',pr:12.99,u:'kg',g:1000,off:47,from:D(0),to:D(3),cond:'z Lidl Plus',m:[110,23,1.5,0],k:['piers z kurcz','filet z kurcz']},
-  {s:'Lidl',n:'Banany',cat:'owoce',pr:2.99,u:'kg',g:1000,off:57,from:D(1),to:D(1),m:[89,1.1,0.3,23],k:['banan']},
-  {s:'Lidl',n:'Mleko UHT 3,2% 1 l',cat:'nabiał',pr:1.99,u:'szt.',g:1000,off:40,from:D(-1),to:D(2),m:[61,3.2,3.2,4.7],k:['mleko','mleka']},
-  {s:'Lidl',n:'Stara promocja',cat:'owoce',pr:1,u:'kg',from:D(-5),to:D(-1),k:['jablk']}]};
-await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(PROMO)}));
 await ctx.route(u=>/jsdelivr/.test(u.hostname),r=>{console.log('CDN requested (unexpected)');r.abort()});
 // Screen Wake Lock podstawiony, żeby sprawdzić, kiedy aplikacja trzyma ekran włączony
 await ctx.addInitScript(()=>{window.__wl=[];Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:async t=>{__wl.push('req:'+t);const o={released:false,async release(){o.released=true;__wl.push('rel')},addEventListener(){}};return o}}})});
@@ -84,22 +77,16 @@ ok(offCalls.length===n0&&(await pc.locator('#sheet h2').textContent()).replace(/
 await bc.close();
 await p.waitForTimeout(2800);await shot('07-diet');
 let d=await items();const today=Object.keys(d)[0];ok(d[today].items.length===3,'3 pozycje w dzienniku: '+d[today].items.map(i=>i.name).join(', '));
-const promo=async()=>{await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('#sheet [data-a=promos]')}; // promocje: z Ustawień albo spod listy zakupów
-await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=promoOn]');await p.waitForTimeout(300);
-await promo();ok(await p.locator('#sheet .card .row').count()===1,'promocje: zakładka Dla Ciebie (jajka; masło marki Mlekovita nie łapie promocji na mleko)');
-await tap('[data-a=promos][data-f=bialko]');ok((await p.locator('#sheet .card .row').first().innerText()).replace(/\u00a0/g,' ').includes('kurczaka'),'promocje: najtańsze białko na górze');await shot('07b-promos');
-await tap('[data-a=promos][data-f=all]');ok(await p.locator('#sheet .card .row').count()===4,'promocje: przeterminowane ukryte, przyszłe widoczne');await tap('[data-a=close]');
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','piers kurcz');{const w=(await p.locator('#fl .row small').first().innerText()).replace(/\u00a0/g,' '),g=(await p.locator('#fl .qadd').first().getAttribute('aria-label')).match(/[\d,]+ g/)[0];ok(w.startsWith(g+' · ')&&/^[\d,]+ g · \d+ kcal$/.test(w)&&await p.locator('#fl .row').first().locator('small').count()===1,'wiersz szukania mówi tylko to, co doda plus: '+w)}
 await p.fill('#q','zolty');ok((await p.locator('#fl .row').first().innerText()).replace(/\u00a0/g,' ').includes('żółty'),'szukanie bez polskich znaków');
-await p.fill('#q','skyr mlekovita');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});ok(!(await p.locator('#fl').innerText()).includes('Promocja'),'promocja na mleko nie przykleja się do marki Mlekovita');
-await p.fill('#q','mleko');ok(!(await p.locator('#fl').innerText()).includes('Promocja'),'przy szukaniu bez cen z gazetek, są w Zakupach');await tap('[data-a=close]');
+await p.fill('#q','skyr mlekovita');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});await tap('[data-a=close]');
 // 4b. ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, z porcją z ostatniego razu; dodanie jednym dotknięciem
 await tap('[data-a=add][data-m="3"]');const r0=(await p.locator('#fl .row').first().innerText()).replace(/\u00a0/g,' ');
 ok(r0.includes('Skyr')&&r0.replace(/\u00a0/g,' ').includes('150 g · '),'ostatnio jedzone: w Przekąskach najpierw skyr, z porcją 150 g');
 await tap('#fl [data-a=quick]');await p.waitForTimeout(200);d=await items();
 ok(d[today].items.length===4&&await p.locator('#sheet').isVisible()&&await p.locator('#fl .row.qa pas-n').count()===1,'szybkie dodanie: pozycja w dzienniku, lista zostaje otwarta, w miejscu „+” gramy do przesuwania');await shot('07c-quick');
 await p.locator('#toast button').click();await p.waitForTimeout(150);d=await items();ok(d[today].items.length===3&&await p.locator('#fl pas-n').count()===0,'szybkie dodanie: Cofnij usuwa pozycję');await tap('[data-a=close]');
-// 4c. ulubione: gwiazdka w arkuszu porcji, lista Ulubione na górze, szybkie dodanie, promocje na ulubione
+// 4c. ulubione: gwiazdka w arkuszu porcji, lista Ulubione na górze, szybkie dodanie
 await tap('[data-a=add][data-m="0"]');await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
 
 await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
@@ -113,12 +100,9 @@ ok(dq.length===d0+1&&lq.name===favName&&lq.meal===1&&lq.g>0,'ulubiony produkt do
 await p.locator('#toast button').click();await p.waitForTimeout(150);ok((await items())[today].items.length===d0,'Cofnij usuwa szybko dodany ulubiony');
 await p.fill('#q','sky');ok((await p.locator('#fl .row').first().textContent()).includes(favName)&&await p.locator('#fl .row').first().locator('.st').count()===1,'w wyszukiwaniu ulubione są pierwsze');
 await p.fill('#q','banan');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');await tap('#sheet [data-a=fav]');await tap('[data-a=close]');
-await promo();await tap('#sheet [data-a=promos][data-f=dla]');
-ok(await p.locator('#sheet .card .row').count()===2&&(await p.locator('#sheet .card .row').first().textContent()).includes('Banany')&&(await p.locator('#sheet .card .row').first().textContent()).includes('pasuje do ulubionych')&&await p.locator('#sheet .card .row').first().locator('.st').count()===1,'promocja na ulubiony produkt na górze Dla Ciebie, z gwiazdką');await shot('07f-promo-fav');await tap('[data-a=close]');
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','banan');await p.locator('#fl .row').first().locator('[data-a=pick]').click();await p.waitForSelector('#g');
 ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='true','ulubiony produkt ma zaznaczoną gwiazdkę');await tap('#sheet [data-a=fav]');
 ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='false'&&!/ulubion/.test(await p.locator('#toast span').textContent()),'druga gwiazdka usuwa z ulubionych, bez komunikatu na gramach');await tap('[data-a=close]');
-await promo();await tap('#sheet [data-a=promos][data-f=dla]');ok(await p.locator('#sheet .card .row').count()===1,'po usunięciu z ulubionych promocja znika z Dla Ciebie');await tap('[data-a=close]');
 // 4d. przygotowanie: typowy czas i temperatura przy produkcie i w liście posiłków; własny sposób z opakowania ma pierwszeństwo
 const nbs=x=>String(x).replace(/\u00a0/g,' '),CH='Pierś z kurczaka surowa',chRow=()=>p.locator('[data-a=editItem]',{hasText:CH});
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','pierś z kurczaka surowa');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});

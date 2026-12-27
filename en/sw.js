@@ -42,6 +42,8 @@ self.addEventListener('activate', e => {
     .then(keys => Promise.all(keys.filter(k => k !== CACHE && k.startsWith('szlif-en')).map(k => caches.delete(k))))
     // fonty ładowane kiedyś z Google (do 1.12.0) nie są już potrzebne
     .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /fonts\.(googleapis|gstatic)\.com/.test(k.url)).map(k => c.delete(k)))))
+    // ceny z gazetek (do 1.47.0)
+    .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => new URL(k.url).pathname.endsWith('/promocje.json')).map(k => c.delete(k)))))
     // moduły z poprzednich wersji
     .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => {
       const u = new URL(k.url); return MODS.some(m => u.pathname.endsWith('/' + m)) && u.search !== '?v=' + V;
@@ -69,15 +71,6 @@ self.addEventListener('fetch', e => {
       }
       return res;
     })));
-    return;
-  }
-
-  // promocje.json zmienia się co kilka dni: najpierw sieć, bez sieci ostatnia zapisana wersja
-  if (url.origin === location.origin && url.pathname.endsWith('.json')) {
-    e.respondWith(fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(url.pathname, copy)); }
-      return res;
-    }).catch(() => caches.match(url.pathname).then(hit => hit || Response.error())));
     return;
   }
 

@@ -159,10 +159,6 @@ const LATKI = {
     ["'produkty.txt?v='", "'" + PRE + "i18n/products-en.txt?v='"],
     [/<p class="cap"[^>]*>Piekarnie i sieci z gotowym jedzeniem.*?<\/p>/, ''], // tych firm nie ma w products-en.txt
     ["'polityka.html'", "'" + PRE + "polityka.html'", 2],
-    // gazetek z promocjami po angielsku nie ma
-    ["JSON.parse(lsGet('fit.promo')||'null')", "null"],
-    ["if(Date.now()-promoAt<36e5)return;", "return;"],
-    [/<div class="card nag" style="margin-top:18px"><b>Promocje z gazetek<\/b>.*?<\/button>'}<\/div><\/div>/, ""],
     ["getJSON(u('pl'))", "getJSON(u('world'))"],
     ["if(!j||!(j.products||[]).length)j=await getJSON(u('world'));", ""],
     // partie w wyborze ćwiczenia: wzorce EXW na polskim odpowiedniku nazwy

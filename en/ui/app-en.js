@@ -1,8 +1,8 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,yr,zl} from '../core/util.js?v=1.47.0';
+import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid,yr} from '../core/util.js?v=1.47.0';
 import {DEF,KINDS,MEALS,S,active,adopt,blank,day,fixS,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.47.0';
-import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,mineP,names,offFood,offTxt,pmatch,ppro,prepFor,prepLine,recents,short,unitsOf,when} from '../core/foods.js?v=1.47.0';
+import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,names,offFood,prepFor,prepLine,recents,short,unitsOf} from '../core/foods.js?v=1.47.0';
 import {regula,typG} from '../core/miary.js?v=1.47.0';
 import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.47.0';
 import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,STEP,WD,WDL,WHY,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,exNote,exReps,goalTxt,hitT,holdOn,jp,kg,lastSets,ld,mkEx,nextPlan,nextT,noKg,oddW,packD,plan12,range,regular,restFor,sedzR,routineEx,sessions,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.47.0';
@@ -58,7 +58,7 @@ const INFO={wydawca:'[PUBLISHER]',email:'[E-MAIL]'};
 const LICS=[['barcode-detector, MIT','../vendor/LICENSE-barcode-detector.txt'],['zxing-wasm, MIT','../vendor/LICENSE-zxing-wasm.txt'],['ZXing-C++, Apache 2.0','../vendor/LICENSE-zxing-cpp.txt'],
   ['onnxruntime-web, MIT','../vendor/paragon/LICENSE-onnxruntime.txt'],['PaddleOCR (models), Apache 2.0','../vendor/paragon/LICENSE-modele.txt'],['TinyCLIP (model), MIT','../vendor/oko/LICENSE.txt'],['MediaPipe Pose, Apache 2.0','../vendor/poza/LICENSE.txt'],
   ['Anton, SIL OFL 1.1','../fonts/OFL-Anton.txt'],['Barlow, SIL OFL 1.1','../fonts/OFL-Barlow.txt'],['Barlow Condensed, SIL OFL 1.1','../fonts/OFL-Barlow-Condensed.txt']];
-try{localStorage.removeItem('fit.ai')}catch(e){} // klucz API do makra ze zdjęcia, z wersji do 1.47.0; tej funkcji już nie ma
+for(const k of['fit.ai','fit.promo'])try{localStorage.removeItem(k)}catch(e){} // klucz API i ceny z gazetek z wersji do 1.47.0: tych funkcji już nie ma
 loadLocal(); // stan z localStorage od razu; IndexedDB i plik (aplikacja natywna) dochodzą w startStore
 let warned=0;
 function warn(){if(warned++)return;setTimeout(()=>toast('Can\'t save data on this device. Make a backup in Settings.'),0)}
@@ -496,25 +496,6 @@ function tu(el){const sh=$('#sheet'),w=sh.contains(el),q=el.getBoundingClientRec
   if(w){const s=sh.getBoundingClientRect();if(q.top<s.top+60||q.bottom>s.bottom-20)sh.scrollTop+=q.top-s.top-s.height/3}else scrollTo({top:scrollY+q.top-innerHeight/3,behavior:calm()});
   document.querySelectorAll('.tu').forEach(e=>e.classList.remove('tu'));el.classList.add('tu');setTimeout(()=>el.classList.remove('tu'),3e3)}
 
-/* ---------- promocje z gazetek ----------
-   Plik promocje.json leży obok aplikacji i aktualizuję go dwa razy w tygodniu. Dopasowanie do tego,
-   co jesz, liczy się w telefonie: dziennik nigdzie nie wychodzi. */
-let PROMO=null,promoAt=0,pf='';
-try{PROMO=null}catch(e){}
-async function loadPromo(){
-  return;promoAt=Date.now();
-  try{const res=await fetch('promocje.json',{cache:'no-cache'});if(!res.ok)throw 0;const j=await res.json();if(!j||!Array.isArray(j.items))throw 0;
-    const ch=JSON.stringify(j)!==JSON.stringify(PROMO);PROMO=j;lsSet('fit.promo',JSON.stringify(j));if(ch&&tab==='dieta')softRender()}catch(e){promoAt=0}
-}
-function promos(){ // promocje aktualne i nadchodzące, z liczbą razy, gdy w ostatnich 30 dniach w dzienniku było coś pasującego, i z oznaczeniem ulubionych
-  const t=today(),from=shift(t,-30),names=[],fv=favOn().map(f=>f.name);
-  for(const k in S.days)if(k>=from&&k<=t)for(const i of S.days[k].items)names.push(i.name);
-  return(PROMO&&PROMO.items||[]).filter(x=>x.to>=t).map(x=>({...x,hits:names.filter(n=>pmatch(x,n)).length,fav:fv.some(n=>pmatch(x,n))?1:0,pp:ppro(x)}));
-}
-function promoRow(x){
-  const extra=[x.fav?'matches your favorites':'',x.pp?'about '+zl(x.pp)+' per 100 g of protein':'',x.hits?'jesz '+pl(x.hits,'time','times','times')+' a month':''].filter(Boolean).join(' · ');
-  return`<div class="row"><div>${x.fav?IC.st:''}${nb(esc(x.n))}<small>${esc(x.s)} · ${when(x)}${x.cond?' · '+esc(x.cond):''}</small>${extra?`<small class="hot">${extra}</small>`:''}</div><div class="pp"><b>${zl(x.pr)}</b><small>per ${esc(x.u)}${offTxt(x)?' · '+offTxt(x):''}</small></div></div>`;
-}
 let DB=null,dbP=null;
 function loadDB(){
   if(dbP)return dbP;
@@ -797,7 +778,7 @@ function sedzOtw(ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz')||!w
 
 /* ---------- akcje ---------- */
 /* ---------- Ustawienia w trzech sekcjach ----------
-   Dieta (cele, cel ze wzoru, promocje), Dane (zapis, kopia, usuwanie),
+   Dieta (cele, cel ze wzoru), Dane (zapis, kopia, usuwanie),
    O aplikacji (polityka prywatności, kontakt, zdrowie, źródła i licencje, wersja). Każda sekcja ma Wróć do menu. */
 const dietTxt=g=>g.kcal>0?`${g.kcal} kcal · P ${g.p} · F ${g.f} · C ${g.c}`:'No calorie goal'+(g.p>0?` · protein ${g.p} g`:''); // podpis Diety w menu Ustawień
 const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')},ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -922,7 +903,7 @@ const A={
   kcInna(d,el){el.parentNode.innerHTML='<input id="kin" inputmode="numeric" autocomplete="off" aria-label="Calories" placeholder="kcal"><button data-a="kcDod">Add</button>';pisz($('#kin'));gone()}, // dokładna liczba z menu, w miejscu trzech przybliżonych
   fav(d,el){const f=pick&&pick.f;if(!f)return;gone();const on=!isFav(f.name),id=favId(f.name);
     if(on&&pick.ulu){S.favs[id]=pick.ulu;put('favs',id)}else{pick.ulu=on?null:S.favs[id];setFav(f,on,num(($('#g')||{}).value)||f.g||100)}
-    el.setAttribute('aria-pressed',String(on));el.setAttribute('aria-label',on?'Remove from favorites':'Add to favorites');render()}, // zmianę widać po gwiazdce, a komunikat leżałby na gramach; drugie stuknięcie oddaje ulubiony z jego dawną porcją, a nie z gramami z pola; render: karta promocji w Diecie od razu uwzględnia ulubione
+    el.setAttribute('aria-pressed',String(on));el.setAttribute('aria-label',on?'Remove from favorites':'Add to favorites');render()}, // zmianę widać po gwiazdce, a komunikat leżałby na gramach; drugie stuknięcie oddaje ulubiony z jego dawną porcją, a nie z gramami z pola
   prepDel(){const m={...(S.settings.prep||{})};delete m[nz(pick.f.name)];S.settings.prep=m;put('settings','main');render();portion(pick.f,pick.edit,pick.n);prepShow()},
   pmul(d){$('#g').value=gf(pick.por*d.x);drg();pv()},
   kesD(){kesD()},kesT(){kesT()},kesZ(){lsSet('fit.kesDzw',lsGet('fit.kesDzw')==='0'?'1':'0');kesZ()},
@@ -944,13 +925,6 @@ const A={
     const g=i.g||100;addMeal=i.meal;const na=v=>(v||0)/g*100;portion({name:i.name,g,kcal:na(i.kcal),p:na(i.p),f:na(i.f),c:na(i.c)},i)},
   delItem(){const i=pick.edit;close();delI(i)},
   startT(d){tab='trening';A.start(d)},
-  promos(d){const L=promos();pf=d&&d.f||pf||(L.some(x=>x.hits||x.fav)?'dla':'bialko');
-    const F={dla:'For you',bialko:'Cheapest protein',Lidl:'Lidl',Biedronka:'Biedronka',all:'All'},CAT=['meat','ryby','cold cuts','dairy','owoce','warzywa'],ci=x=>{const i=CAT.indexOf(x.cat);return i<0?9:i};
-    const l=pf==='dla'?mineP(L):pf==='bialko'?L.filter(x=>x.pp).sort((a,b)=>a.pp-b.pp):L.filter(x=>pf==='all'||x.s===pf).sort((a,b)=>ci(a)-ci(b)||a.pr-b.pr);
-    const src=(PROMO&&PROMO.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.store)} leaflet</a>`).join(' · ');
-    sheet('Deals',`<div class="chips" style="margin:0 0 10px">${Object.entries(F).map(([k,v])=>`<button data-a="promos" data-f="${k}" aria-pressed="${pf===k}">${v}</button>`).join('')}</div><div class="card">${l.length?l.map(promoRow).join(''):`<div class="empty">${pf==='dla'?'Once you log meals or add foods to your favorites, deals on the things you eat most will show up here.':'No deals in this group right now.'}</div>`}</div><p class="cap" style="padding-left:0">Prices copied from flyers${PROMO&&PROMO.updated?', as of '+dshort(PROMO.updated):''}. Your store may differ.${src?' Sources: '+src+'.':''}</p><button class="btn ghost wide" data-a="promoOff">Hide deals</button>`)},
-  promoOff(){const inSet=$('#sheet .top h2')&&$('#sheet .top h2').textContent==='Diet';S.settings.promo=0;put('settings','main');close();render();if(inSet)SET.dieta();toast('Deals hidden. You can turn them on in Settings, in the Diet section.')},
-  promoOn(){S.settings.promo=1;put('settings','main');close();render();toast('Deals are next to the shopping list')},
   prop:wpiszProp,pop:popraw,
   swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
   swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Swap: '+short(i.name);onlyKod()},
@@ -1219,7 +1193,7 @@ const A={
   upNow(){upGo()},
   upCheckNow(){upCheck(true)},
   wipeAsk(){sheet('Delete all data?',`<p class="cap" style="padding-left:0">Your whole diary, workouts, plans and settings will be deleted from this device${NATIVE?', including the daily copies in the Copies folder':''}. This can't be undone.</p><p class="cap" style="padding-left:0">Backup: ${S.backupAt?ago(S.backupAt):'not made yet'}.</p><div class="btns"><button class="btn sec2" data-a="backup">Back up</button><button class="btn" data-a="wipe">Delete everything</button></div>`)},
-  async wipe(){ // wszystko z tego urządzenia: stan (localStorage fit.v1 i IndexedDB), przerwa, zapamiętane promocje, potwierdzenie zastrzeżenia
+  async wipe(){ // wszystko z tego urządzenia: stan (localStorage fit.v1 i IndexedDB), przerwa, potwierdzenie zastrzeżenia
     restEnd=0;restLen=0;try{wake(false)}catch(e){}
     await wipeAll(); // localStorage fit.*, IndexedDB, a w aplikacji natywnej pliki stanu i kopie dzienne
     setS(blank());cur=today();tab='dieta';close();render();tick();toast('All data deleted from this device')},
@@ -1259,7 +1233,7 @@ const A={
   async impGo(){let f=$('#imf').files[0],t='';
     try{t=f?await f.text():$('#imt').value;const o=JSON.parse(t);if(!o||typeof o!=='object'||!KINDS.some(k=>o[k]&&typeof o[k]==='object'))throw 0;wJezyku(o);let n=0;
       for(const k of KINDS)for(const id of Object.keys(o[k]||{})){const a=S[k][id],b=o[k][id];if(b&&typeof b==='object'&&(!a||(b.u||0)>=(a.u||0))){S[k][id]=b;n++}}
-      if(o.settings&&(o.settings.u||0)>=(S.settings.u||0))S.settings={...DEF,...('promo' in o.settings?{}:{promo:1}),...o.settings};
+      if(o.settings&&(o.settings.u||0)>=(S.settings.u||0))S.settings={...DEF,...o.settings};
       fixS();persist();close();render();toast('Loaded '+pl(n,'entry','entries','entries'));
     }catch(e){if(/[,;\t]/.test(t.slice(0,300).split('\n')[0])&&!/^\s*[{[]/.test(t)&&await hsPlik(f?await f.arrayBuffer():t))return; // plik z treningami z innej aplikacji
       toast('This doesn\'t look like a backup')}
@@ -1393,8 +1367,8 @@ przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Delete',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Double',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}
 });
-tekst();await storeReady;booted=1;closeStale();tab=active()||trainOnly()?'trening':'dieta';render();loadPromo();if(!podStart()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
+tekst();await storeReady;booted=1;closeStale();tab=active()||trainOnly()?'trening':'dieta';render();if(!podStart()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
 if(prevV!==VER){lsSet('fit.ver',VER);if(S.savedAt&&!$('#toast').classList.contains('on'))nwIl()?toast('You now have Szlif '+VER,()=>A.nowe({}),'What\'s new'):toast('You now have Szlif '+VER+'. Your entries are in place.')}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){tekst();loadPromo()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tekst()});
 upStart();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});

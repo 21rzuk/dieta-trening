@@ -13,7 +13,6 @@ const FOOD=n=>({[dk(D(n))]:{items:[{id:'i1',name:'Banan',g:100,kcal:89,p:1,f:0,c
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[];
 const open=async s=>{const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true});await ctx.clock.setFixedTime(NOW);
   await ctx.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(s&&!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},s&&JSON.stringify(s));
-  await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:'{"items":[]}'}));
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8123/');await p.waitForSelector('#nav [aria-current=true]');
   return{ctx,p,tab:()=>p.locator('#nav [aria-current=true]').innerText().then(t=>t.trim().toLowerCase()),go:async t=>{if(t==='postep')await p.click('#nav [data-t=dieta]');await p.click(t==='postep'?'[data-a=kal]':`[data-t=${t}]`);await p.waitForTimeout(300)},txt:async()=>p.locator(await p.locator('#shade.on').count()?'#sheet':'#v').innerText().then(t=>t.replace(/\s+/g,' ').toLowerCase())}};
 // 1. tylko trening: 6 treningów, tygodnie 4 sty, 11 sty i 18 sty (bieżący) z rzędu, wcześniej przerwa

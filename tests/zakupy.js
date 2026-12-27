@@ -1,7 +1,7 @@
 // Lista zakupów (core/zakupy.js): z tego, co ktoś zwykle je. Dane wymyślone, dzienniki losowane z wbudowanej bazy.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/zakupy.js [light|dark]   (sam silnik, bez przeglądarki: node tests/zakupy.js silnik)
 const fs=require('fs');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
-const arg=process.argv[2]||'light',CEL={kcal:2100,p:125,pr:[115,135],f:65,c:250,promo:1};
+const arg=process.argv[2]||'light',CEL={kcal:2100,p:125,pr:[115,135],f:65,c:250};
 (async()=>{
 const V='?v='+(fs.readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V);
 const ST=await I('state.js'),{BASE,grp}=await I('foods.js'),Z=await I('zakupy.js'),{today,shift,nz}=await I('util.js'),{kid}=await I('paragon.js'),{lodowka}=await I('lodowka.js');
@@ -34,13 +34,10 @@ S();wez();P('Pomidor').ok=1;P('Banan').n=0;ST.S.lista['t:papier']={id:'t:papier'
 ST.S.lista.zla={id:'zla',name:'Bez jednostki',gd:5};ST.S.lista.pusta={id:'pusta'};ok(!Z.wszystkieL().some(x=>/zla|pusta/.test(x.id))&&Z.glowa(),'niepełna pozycja z poprawianej kopii jest pomijana');{const g=ST.S.lista._;ST.S.lista._={id:'_'};ok(!Z.glowa(),'niepełny nagłówek: nie ma listy');ST.S.lista._=g}
 Z.odhacz(ST.S.lista['t:papier'],1);ok(!ST.S.bought['t:papier'],'papier toaletowy nie trafia do jedzenia');
 
-// białko do celu, zamiana i promocje
-const PROMO=()=>[{s:'Market A',n:'Filet z indyka',pr:17.99,u:'kg',g:1000,off:35,m:[105,23,1.5,0],k:['indyk'],from:shift(t,-1),to:shift(t,2)},{s:'Market B',n:'Skyr 150 g',pr:1.99,u:'szt.',g:150,off:30,m:[64,12,0,4],k:['skyr'],from:t,to:t},{s:'Market C',n:'Brokuł',pr:2.99,u:'szt.',g:500,off:50,m:[34,2.8,.4,7],k:['brokul'],from:shift(t,-9),to:shift(t,-1)}];let PR=PROMO();
-S();z=wez();ok(Z.promo('Skyr naturalny',PR)===PR[1]&&!Z.promo('Brokuł',PR),'promocja po terminie się nie liczy');ok(JSON.stringify(Z.sklepy(z.L,PR))==='[["Market B",1]]','sklepy z promocjami na rzeczy z listy');
-const zm=Z.zamiana(z.L,PR);ok(zm&&/kurczaka/.test(zm.z.name)&&/indyk/.test(zm.x.name),'kurczak → indyk w promocji');z.L.find(x=>/kurczaka/.test(x.name)).n=500;ok(!Z.zamiana(z.L.map(x=>/kurczaka/.test(x.name)?x:x),PR),'ilość ustawiona ręcznie: bez zamiany');
-S(28,{...CEL,p:140,pr:[130,150],kcal:1600});let b=Z.bialko(7,PR);ok(b&&b.br>=8&&/Skyr|Twaróg|Serek/.test(b.x.name)&&Z.ile(b.x,7)<=7,'brak białka: '+(b&&b.br+' g, '+b.x.name+' '+Z.ilTxt(Z.ile(b.x,7),b.x.j)));
-S(28,{...CEL,p:80,pr:[70,90]});ok(!Z.bialko(7,PR),'białka dość: bez propozycji');S(28,{...CEL,kcal:0,p:0,pr:null});ok(!Z.bialko(7,PR),'bez celu: bez propozycji');
-S(28,{...CEL,p:180,pr:[160,200]},()=>[je(0,'Banan',200),je(1,'Ryż biały suchy',300),je(1,'Pierś z kurczaka surowa',200),je(2,'Oliwa z oliwek',50)]);ok(!Z.bialko(7,PR),'kto nie je nabiału ani tofu, nie dostaje nabiału');
+// białko do celu
+S(28,{...CEL,p:140,pr:[130,150],kcal:1600});let b=Z.bialko(7);ok(b&&b.br>=8&&/Skyr|Twaróg|Serek/.test(b.x.name)&&Z.ile(b.x,7)<=7,'brak białka: '+(b&&b.br+' g, '+b.x.name+' '+Z.ilTxt(Z.ile(b.x,7),b.x.j)));
+S(28,{...CEL,p:80,pr:[70,90]});ok(!Z.bialko(7),'białka dość: bez propozycji');S(28,{...CEL,kcal:0,p:0,pr:null});ok(!Z.bialko(7),'bez celu: bez propozycji');
+S(28,{...CEL,p:180,pr:[160,200]},()=>[je(0,'Banan',200),je(1,'Ryż biały suchy',300),je(1,'Pierś z kurczaka surowa',200),je(2,'Oliwa z oliwek',50)]);ok(!Z.bialko(7),'kto nie je nabiału ani tofu, nie dostaje nabiału');
 
 // losowe dzienniki: żadnych dziwnych ilości, ta sama rzecz raz, więcej dni to nie mniej zakupów
 {let sd=3;const u=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/2**32},zle=[];let n=0;const J=BASE.filter(f=>f.kcal>0&&f.g>0);
@@ -54,11 +51,11 @@ if(arg==='silnik'){console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const naZak=async p=>{const z=p.locator('.dk [data-k=zak][aria-pressed=false]');if(await z.count()){await z.tap();await p.clock.runFor(400);await p.locator('#sheet [data-a=close]').first().tap();await p.clock.runFor(900)}}; // zakładka „Zakupy” na pulpicie
-t=shift(t,-require('./zwykly-dzien'));PR=PROMO(); // na ekranie zwykły dzień, bez pytania o świąteczny stół
+t=shift(t,-require('./zwykly-dzien'));// na ekranie zwykły dzień, bez pytania o świąteczny stół
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/',br=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[];
 const otworz=async(ile,set=CEL,zmien,ios)=>{S(ile,set);ST.S.days[t]={id:t,items:DZ[0].slice(0,2).map(x=>({...x}))};zmien&&zmien(ST.S);const zapis=JSON.stringify({...ST.S,savedAt:1}),c=await br.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block'});
-  await c.addInitScript(([s,p,ios])=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.promo',p);if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);if(!ios)return; // iPhone oddaje dotyk systemowemu przełącznikowi
-    Object.defineProperty(HTMLInputElement.prototype,'switch',{value:false,writable:true});addEventListener('touchstart',e=>{if(e.target.matches('input[switch]'))e.preventDefault()},{passive:false,capture:true});addEventListener('touchend',e=>{if(e.target.matches('input[switch]')&&!e.defaultPrevented)e.target.click()})},[zapis,JSON.stringify({updated:t,items:PR}),ios]);await c.route(u=>/openfoodfacts|anthropic/.test(u.hostname),r=>r.abort());await c.route(/promocje\.json/,r=>r.fulfill({json:{updated:t,items:PR}}));
+  await c.addInitScript(([s,ios])=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);if(!ios)return; // iPhone oddaje dotyk systemowemu przełącznikowi
+    Object.defineProperty(HTMLInputElement.prototype,'switch',{value:false,writable:true});addEventListener('touchstart',e=>{if(e.target.matches('input[switch]'))e.preventDefault()},{passive:false,capture:true});addEventListener('touchend',e=>{if(e.target.matches('input[switch]')&&!e.defaultPrevented)e.target.click()})},[zapis,ios]);await c.route(u=>/openfoodfacts|anthropic/.test(u.hostname),r=>r.abort());
   const p=await c.newPage();p.setDefaultTimeout(4000);p.on('pageerror',e=>errs.push(e.message));const[Y,M,D]=t.split('-').map(Number);await p.clock.install({time:new Date(Y,M-1,D,14,30)});await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');await p.clock.runFor(400);
   const st=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1'])),tap=async(l,ms=500)=>{await posilek(p,l);await p.locator(l).first().tap();await p.clock.runFor(ms)},cdp=await c.newCDPSession(p);
   const palec=async(l,dx,dy=0)=>{await p.locator(l).first().evaluate(e=>{const s=document.querySelector('#sheet');s.scrollTop+=e.getBoundingClientRect().top-innerHeight/2});const q=await p.locator(l).first().boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2,T=(type,k)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:x+dx*k,y:y+dy*k,id:1}]});
@@ -87,7 +84,6 @@ for(const ios of[0,1]){const{p,st,tap,palec}=await otworz(28,CEL,null,ios),w=ios
  await naSr(K('chleb zytni'));for(const n of['pomidor','chleb zytni','jajko'])await stuk(K(n)+' .qx',60);await p.clock.runFor(400);
  x=(await st()).lista;ok(['pomidor','chleb zytni','jajko'].every(n=>x['k:'+n].ok),w+'trzy ptaszki szybko po sobie: wszystkie trzy odhaczone')}
 {const{p}=await otworz(3);ok(await p.locator('.dk [data-k=zak]').count()===0,'po trzech dniach wpisów nie ma jeszcze listy')}
-{const{p,tap}=await otworz(28,{...CEL,promo:0});await naZak(p);await tap('[data-a=zak]');ok(!/Market/.test(await p.locator('#sheet').textContent()),'wyłączone promocje: na liście też ich nie ma')}
 // lista tylko otwarta: układa się od nowa, a na pulpicie stoi pierwsza najwyżej do jutra (tester, 23 gru: osiem dni prosiła o te same jajka)
 {const J='k:jajko',stara=(d,zm)=>s=>{wez();s.lista._.sw=1;s.backupAt=9e12;s.lista._.d=shift(t,-d);s.lista[J].gd*=3;s.days[t].items=[0,1,2,3].map(m=>je(m,'Banan',100));zm&&zm(s.lista)},gd=async a=>(await a.st()).lista[J].gd,Z1='.dk [data-a=zak]',pul=a=>a.p.locator(Z1).textContent();
  let a=await otworz(28,CEL,stara(1));const g0=await gd(a);ok(await pul(a)==='Lista zakupów','wczorajsza nietknięta lista czeka na pulpicie, bez „0 z 12”');await a.tap(Z1);const g1=await gd(a);ok(g1<g0*.5&&(await a.st()).lista._.d===t,'otwarta: ilości na dziś ('+g0.toFixed(0)+' → '+g1.toFixed(0)+' g jajek dziennie)');

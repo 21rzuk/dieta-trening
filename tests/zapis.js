@@ -113,7 +113,6 @@ await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').click();await p.w
 ok(await p.locator('#sheet [data-a=skan]').count()===1,'aplikacja: w Dodaj jest skaner');
 await p.locator('#sheet [data-a=close]').click();await p.waitForTimeout(150);
 await p.locator('[data-a=settings]').first().click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=dieta]').click();await p.waitForTimeout(150);
-{const t=await p.locator('#sheet').textContent();ok(t.includes('Promocje z gazetek'),'aplikacja: w Ustawieniach (Dieta) są promocje')}
 await p.locator('#sheet .top [data-a=settings]').click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=dane]').click();await p.waitForTimeout(150);
 await p.locator('[data-a=wipeAsk]').click();await p.waitForTimeout(150);
 {const t=await p.locator('#sheet').textContent();ok(t.includes('kopie dzienne z folderu Kopie')&&!t.includes('klucz API'),'aplikacja: „Usuń wszystkie dane” mówi o kopiach dziennych')}

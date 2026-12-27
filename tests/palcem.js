@@ -23,7 +23,7 @@ async function pull(l,dx,dy=0,name){await l.evaluate(e=>{const q=e.getBoundingCl
   await T('touchStart',x,y);for(let i=1;i<=12;i++)await T('touchMove',x+dx*i/12,y+dy*i/12);if(name){await wait(120);await shot(name)}await T('touchEnd');await wait(120)}
 const undo=async()=>{await p.locator('#toast button').tap();await wait()},toast=async()=>(await p.locator('#toast').textContent()).replace(/\u00a0/g,' ');
 // waga
-const wt=p.locator('pas-n[data-k=wt]'),naWage=async()=>{await p.locator('.dk [data-k=waga]').tap();await wait()};await naWage();ok((await wt.innerText()).replace(/\s/g,'').startsWith('84,9'),'waga na pulpicie, z ostatnim pomiarem');await shot('1-dzien');
+const wt=p.locator('pas-n[data-k=wt]'),naWage=async()=>{if(!await wt.count())await p.locator('.dk [data-k=waga]').tap();await wait()};await naWage();ok((await wt.innerText()).replace(/\s/g,'').startsWith('84,9'),'waga na pulpicie, z ostatnim pomiarem');await shot('1-dzien');
 await pull(wt,K(-5),0,'2-waga');ok((await dzis()).weight===84.4&&!await wt.count(),'waga 5 kroków w lewo: 84,4 kg zapisane, pulpit wraca do posiłku');await undo();ok(!(await dzis()).weight,'Cofnij: wagi znowu nie ma');await naWage();
 await pull(wt,4,0);ok(!(await dzis()).weight,'drgnięcie palca o 4 px nic nie zapisuje');if(await p.locator('#shade.on').count())await p.locator('#sheet [data-a=close]').first().tap();await naWage();
 await p.locator('[data-a=wSame]').tap();await wait();ok((await dzis()).weight===84.9,'„Bez zmian”: waga z ostatniego dnia');

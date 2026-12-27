@@ -80,7 +80,7 @@ loadLocal(); // stan z localStorage od razu; IndexedDB i plik (aplikacja natywna
 let warned=0;
 function warn(){if(warned++)return;setTimeout(()=>toast('Nie mogę zapisać danych w pamięci urządzenia. Zrób kopię w Ustawieniach.'),0)}
 function softRender(){const a=document.activeElement;if(!$('#shade').classList.contains('on')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}
-let booted=0;const prevV=lsGet('fit.ver'); // numer wersji z poprzedniego uruchomienia
+let booted=0;const prevV=lsGet('fit.verpl')||lsGet('fit.ver'); // numer wersji z poprzedniego uruchomienia. Angielska kopia stoi na 1.48.0 i pamięta swój w fit.ver: przy wspólnym każda zmiana języka wyglądałaby jak aktualizacja, a kopie „przed aktualizacją” wypychałyby te prawdziwe
 const storeReady=startStore({warn,adopted:()=>{if(booted)softRender()},prev:prevV===VER?null:prevV||''}); // w aplikacji natywnej plik jest czytany przed pierwszym rysowaniem
 let lastDay=today();
 document.addEventListener('visibilitychange',()=>{
@@ -1796,7 +1796,7 @@ przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   r:{html:'<b>×2</b>Podwój',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}
 });
 tekst();await storeReady;booted=1;closeStale();tab=active()||trainOnly()?'trening':'dieta';render();if(!podStart()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
-if(prevV!==VER){lsSet('fit.ver',VER);if(S.savedAt&&!$('#toast').classList.contains('on'))nwIl()?toast('Masz teraz Szlif '+VER,()=>A.nowe({}),'Co nowego'):toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')}
+if(prevV!==VER){lsSet('fit.verpl',VER);if(S.savedAt&&!$('#toast').classList.contains('on'))nwIl()?toast('Masz teraz Szlif '+VER,()=>A.nowe({}),'Co nowego'):toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tekst()});
 upStart();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});

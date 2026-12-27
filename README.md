@@ -44,7 +44,7 @@ Nowe wersje pobierają się same. Nie usuwaj ikony bez kopii, bo razem z nią zn
 
 Wpisy zostają w Twoim telefonie. Nie ma konta ani serwera, który by je zbierał. Aplikacja łączy się z internetem tylko po to, żeby:
 
-- pobrać siebie, nowe wersje i promocje z GitHub Pages,
+- pobrać siebie i nowe wersje z GitHub Pages,
 - znaleźć produkt w Open Food Facts, gdy szukasz online albo kodu kreskowego nie ma w telefonie (wysyła wpisaną nazwę albo kod).
 
 Szlif podaje wartości orientacyjne i nie zastępuje lekarza ani dietetyka.
@@ -65,7 +65,7 @@ Notatki techniczne do pracy nad aplikacją. Szlif nazywał się wcześniej „Di
 
 Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Co i kiedy wychodzi z telefonu, opisuje „Prywatność” wyżej. Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach, w sekcji Dane, jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
 
-„Usuń wszystkie dane" (Ustawienia, sekcja Dane) po potwierdzeniu czyści z urządzenia stan w localStorage i IndexedDB, zapamiętane promocje i potwierdzenie zastrzeżenia zdrowotnego (wszystkie klucze `fit.*`). Plików aplikacji i bazy produktów nie rusza, bo to nie są dane użytkownika.
+„Usuń wszystkie dane" (Ustawienia, sekcja Dane) po potwierdzeniu czyści z urządzenia stan w localStorage i IndexedDB i potwierdzenie zastrzeżenia zdrowotnego (wszystkie klucze `fit.*`). Plików aplikacji i bazy produktów nie rusza, bo to nie są dane użytkownika.
 
 W aplikacji na iPhone'a (wersja z Capacitor, w przygotowaniu) dochodzi trzecie miejsce: plik. Zapis robi `platform/store.js` przez wtyczkę Filesystem: najpierw `stan.tmp.json`, potem poprzedni `stan.json` staje się `stan.prev.json`, a nowy plik zajmuje jego miejsce, więc przerwany zapis nie psuje danych. Gdy nowy stan jest ponad dwa razy mniejszy od poprzedniego dużego, stary trafia jeszcze do `stan.duzy.json`. Raz dziennie aplikacja zapisuje kopię `Kopie/dieta-trening-RRRR-MM-DD.json` w Dokumentach (zostaje 14 najnowszych). Przy starcie wygrywa najnowszy poprawny stan z pliku, localStorage i IndexedDB, a pierwszy ekran czeka na plik, więc wyczyszczona przez iOS pamięć przeglądarki nie pokaże pustej aplikacji. Pliki są w folderze Library, który wchodzi do kopii iCloud telefonu; folder bez kopii (`LIBRARY_NO_CLOUD`) to decyzja przed wydaniem. W przeglądarce wszystko działa jak dotąd.
 
@@ -95,7 +95,7 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | Plik | Do czego służy |
 | --- | --- |
 | `index.html` | Wygląd (CSS ze zmiennymi kolorów) i szkielet strony, który ładuje `ui/app.js` jako moduł |
-| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem), `plan-zdanie.js` (plan treningowy ze zdania albo notatek), `lodowka.js` (posiłek z kupionych rzeczy), `zakupy.js` (lista zakupów), `cwiczenia.js` (stałe numery ćwiczeń), `podaj.js` i `qr.js` (plan albo posiłek w kodzie QR), `stol.js` (święta i imprezy bez liczenia), `dania.js` i `podstawowe.js` (dania domowe i produkty z USDA, składane przez `tools/`), `jezyk.js` (język wersji) |
+| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem), `plan-zdanie.js` (plan treningowy ze zdania albo notatek), `lodowka.js` (posiłek z kupionych rzeczy), `zakupy.js` (lista zakupów), `cwiczenia.js` (stałe numery ćwiczeń), `podaj.js` i `qr.js` (plan albo posiłek w kodzie QR), `stol.js` (święta i imprezy bez liczenia), `dania.js` i `podstawowe.js` (dania domowe i produkty z USDA, składane przez `tools/`), `jezyk.js` (język wersji) |
 | `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne); `paragon-zdjecie.js` i `paragon-watek.js`: czytanie zdjęcia paragonu w telefonie |
 | `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`); `pas.js`: liczba przesuwana palcem w bok (gramy, waga, minuty); `przesun.js`: produkt na liście dnia przesuwany jak mail (w lewo usuń, w prawo podwój) |
 | `core/kesy.js`, `ui/kesy.js`, `ui/kesy-rys.js` | „Zjedz palcem”: który rysunek pasuje do produktu i ile waży jego część (`core/kesy.js`), gest, kęsy, dźwięk i słowa (`ui/kesy.js`), same rysunki (`ui/kesy-rys.js`). Test: `tests/kesy.js` |
@@ -110,7 +110,6 @@ Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 g
 | `vendor/` | Czytnik kodów kreskowych dla iPhone'a z tekstami licencji, oraz modele do paragonów (`vendor/paragon/`). Od 1.18.2 czytnik nie ma zapasowej kopii z CDN (jsDelivr): gdy się nie wczyta, skaner prosi o wpisanie cyfr spod kodu |
 | `fonts/` | Fonty Anton, Barlow i Barlow Condensed (woff2, alfabet łaciński z polskimi znakami) z licencją SIL OFL 1.1 |
 | `produkty.txt` | Duża baza produktów: ok. 38 tys. produktów sprzedawanych w Polsce, z polskim kodem kreskowym albo z polską nazwą, z wartościami na 100 g |
-| `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
 | `en/`, `i18n/` | Wersja angielska: `en/` składa `node tools/en.js`, tłumaczenia i angielska baza produktów są w `i18n/` |
 | `docs/` | Zrzuty ekranu do tego README |
 | `tools/` | Skrypty, którymi powstaje `produkty.txt`, podgląd dopasowań przygotowania (`prep_check.js`) i grup podmiany (`grp_check.js`) oraz zmiana i sprawdzenie wersji modułów (`wersja.js`) |
@@ -162,7 +161,7 @@ Pusty posiłek ma dwie propozycje obok siebie (`ui/karta.js`), jedno stuknięcie
 
 „Z lodówki” (`core/lodowka.js`) układa z kupionych rzeczy najbliższy posiłek dnia: druga z dwóch propozycji, jedno stuknięcie wpisuje całość, gramy poprawia się potem palcem na liście. Są najwyżej dwie propozycje, a gdy posiłek ma „Jak wczoraj”, jedna. Każda rzecz ma rolę i porcję najmniejszą, zwykłą i największą (`POR`; własna porcja z ostatniego razu wygrywa), zestawy są w `WZORY`, a gramy dobiera `dobierz` tak, żeby zbliżyć dzień do pasma kalorii i widełek białka, nigdy nie wychodząc ponad pasmo. Bez celu kalorii są same zwykłe porcje i nie ma propozycji przekąski. Zakupy z paragonu nie mają ilości, więc świeże mięso, ryba i gotowe danie przestają być proponowane po dwóch wpisach od zakupu. Rzeczy z listy zakupów mają ilość (`q`, w gramach, tylko do liczenia), więc znikają, gdy się skończą. W ciąży odpadają rzeczy, których się wtedy unika (`CIAZA`).
 
-Lista zakupów (`core/zakupy.js`, `S.lista`) powstaje jednym stuknięciem z 28 dni dziennika (od 4 dni wpisów, nowsze ważą więcej). Ugotowane rzeczy zamienia na surowe (`SUROWE`), a gramy na kubki, sztuki i opakowania (`OPAK`). Odhaczone w sklepie od razu jest w „Kupione ostatnio”, więc paragon nie jest potrzebny; odznaczenie oddaje poprzedni zakup. Rzeczy z szafki trafiają do „Sprawdź w domu”, słodycze do „Zachcianki”. Najwyżej dwie propozycje: białko do celu (nabiał albo tofu, tylko gdy ktoś je jada) i zamiana mięsa na podobne w promocji.
+Lista zakupów (`core/zakupy.js`, `S.lista`) powstaje jednym stuknięciem z 28 dni dziennika (od 4 dni wpisów, nowsze ważą więcej). Ugotowane rzeczy zamienia na surowe (`SUROWE`), a gramy na kubki, sztuki i opakowania (`OPAK`). Odhaczone w sklepie od razu jest w „Kupione ostatnio”, więc paragon nie jest potrzebny; odznaczenie oddaje poprzedni zakup. Rzeczy z szafki trafiają do „Sprawdź w domu”, słodycze do „Zachcianki”. Najwyżej jedna propozycja: białko do celu (nabiał albo tofu, tylko gdy ktoś je jada).
 
 Stół (`core/stol.js`) to święta i imprezy bez liczenia. W święto (`STALE`, `wielkanoc()`) na Diecie stoi cichy wiersz, a koło nie pokazuje „ponad cel”. Następnego dnia (do trzech dni) Szlif pyta, co było na talerzu, i otwiera stół: stuknięcie w talerz to zwykła porcja, następne to dokładka, liczbę zmienia palec w bok. Potrawa jest zwykłym wpisem w posiłku tego dnia, więc stół czyta się z dziennika; `days[k].stol` mówi tylko, jaki to stół, a `S.settings.stol` pamięta „Pomiń”. Wesele, urodziny, grill i impreza otwierają się po wpisaniu tego słowa w szukaniu (`SLOWA`). Porcje i potrawy są w `P`, stoły w `STOLY`. Skok wagi o co najmniej 0,7 kg w najwyżej tydzień dostaje kartę z przeliczeniem na pierogi (`prawda()`), nigdy w ciąży.
 
@@ -231,12 +230,6 @@ Na początku `produkty.txt` są produkty z piekarni i sieci z gotowym jedzeniem 
 Po podmianie pliku trzeba zmienić `DBV` w `core/foods.js`, żeby telefony pobrały nową wersję.
 
 Produkty spoza tej bazy można znaleźć online w Open Food Facts. Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie działa na opublikowanej stronie, ale serwer potrafi odmówić go anonimowym klientom z niektórych sieci i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.
-
-## Promocje
-
-`promocje.json` zawiera ręcznie przepisane promocje z gazetek (sklep, cena, daty, warunki typu Lidl Plus albo Moja Biedronka), a przy każdej pozycji fragmenty nazw do dopasowania (`k`, wykluczenia w `x`) i typowe makro na 100 g (`m`), z których liczy się cena 100 g białka. Aplikacja pokazuje na ekranie Dieta promocje na ulubione produkty (na górze, z gwiazdką i dopiskiem „pasuje do ulubionych”) i na rzeczy z Twojego dziennika z ostatnich 30 dni, a gdy takich nie ma, najtańsze źródła białka. Dopasowanie liczy się w telefonie i patrzy na nazwę produktu bez marki w nawiasie (masło Mlekovita nie łapie promocji na mleko). Przeterminowane pozycje znikają same.
-
-Od 1.16.0 promocje są u nowych osób wyłączone (`DEF.promo` 0) i włącza się je w Ustawieniach, w sekcji Dieta. Zapis sprzed 1.16.0 nie ma tego ustawienia, więc `adopt` (i wczytanie kopii) zostawia wtedy promocje włączone, jak były.
 
 ## Trening
 
@@ -371,7 +364,6 @@ node tests/sedzia.js light
 node tests/klawiatura.js
 node tests/duza-czcionka.js light
 node tests/plyty.js light
-node tests/promocje.js
 node tests/aktualizacja.js
 node tools/wersja.js
 node tests/tester
@@ -410,7 +402,7 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 
 `tests/ustawienia.js` sprawdza zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez połączeń z Google, polskie znaki), sekcję O aplikacji (polityka prywatności z `polityka.html`, kontakt i wydawca jako pola do uzupełnienia, Zdrowie, Źródła danych i licencje z tekstami licencji), ostrzeżenie przy celu poniżej 1200 kcal i „Usuń wszystkie dane" (localStorage i IndexedDB, dane nie wracają po ponownym otwarciu).
 
-`tests/powitanie.js` sprawdza ekran powitalny (trzy kroki, propozycja 2550 kcal dla mężczyzny 30 lat, 180 cm, 77,1 kg, redukcja, jak u działu żywieniowego, zapis profilu, wagi i planu), pominięcie, osobę poniżej 18 lat, „Policz ze wzoru” w Ustawieniach, nowy plan bez „do nadrobienia” w pierwszym tygodniu i z nim od następnego, promocje wyłączone u nowej osoby i włączone u osoby z zapisem sprzed 1.16.0.
+`tests/powitanie.js` sprawdza ekran powitalny (trzy kroki, propozycja 2550 kcal dla mężczyzny 30 lat, 180 cm, 77,1 kg, redukcja, jak u działu żywieniowego, zapis profilu, wagi i planu), pominięcie, osobę poniżej 18 lat, „Policz ze wzoru” w Ustawieniach, nowy plan bez „do nadrobienia” w pierwszym tygodniu i z nim od następnego.
 
 `tests/paragon.js` sprawdza czytanie tekstu z paragonu (zmyślone zakupy; także nazwy i ceny osobno), ekran sprawdzenia, ręczny wybór, „Kupione ostatnio”, „+”, Cofnij, pamięć poprawek i znikanie po terminie.
 
@@ -466,6 +458,6 @@ Polski kod jest jedynym źródłem. `node tools/en.js` składa z niego kompletn�
 
 - Obie wersje czytają ten sam zapis (`fit.v1`). Nazwy z naszych list (ćwiczenia, plany, produkty) zamieniają się w danych przy przejściu na drugi język i wracają bez zmian (`i18n/jezyk.en.js`); nazwy wpisane ręcznie zostają. Zmiana języka: Ustawienia → O aplikacji.
 - Produkty do wyszukiwarki: `i18n/products-en.txt`, 40 tys. najczęściej skanowanych z Wielkiej Brytanii, USA, Irlandii, Kanady, Australii i Nowej Zelandii (Open Food Facts, ODbL; `tools/off_filter_en.py`).
-- Bez promocji z gazetek, paragonu, posiłku i planu jednym zdaniem, „Z lodówki”, listy zakupów i stołu: te znają tylko polskie nazwy (`POMIN` i `LATKI` w `tools/en.js`). „Kupione ostatnio” zostaje, bo zakupy dodane po polsku są we wspólnych danych, a czytnik zdjęć został dla etykiet. Polityka prywatności na razie po polsku. Jednostki: kg i g.
+- Bez paragonu, posiłku i planu jednym zdaniem, „Z lodówki”, listy zakupów i stołu: te znają tylko polskie nazwy (`POMIN` i `LATKI` w `tools/en.js`). „Kupione ostatnio” zostaje, bo zakupy dodane po polsku są we wspólnych danych, a czytnik zdjęć został dla etykiet. Polityka prywatności na razie po polsku. Jednostki: kg i g.
 - Płyty: tytuły i zdania są w słowniku, a reguły liczą się na polskim odpowiedniku nazwy ćwiczenia, więc ten sam trening daje po angielsku tę samą płytę (`node tests/en-dane.js -v` wypisuje tytuły obok siebie).
 - Testy: `node tests/en-dane.js` (silnik i zamiana nazw), `node tests/en-ekrany.js` (wszystkie ekrany, zmiana języka, bez internetu).

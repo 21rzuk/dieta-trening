@@ -14,7 +14,6 @@ const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),err
 const open=async(s,touch=true,sw=0,css='')=>{const ctx=await b.newContext({viewport:{width:390,height:844},colorScheme:scheme,hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
   await ctx.addInitScript(s=>{if(s){localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)}},s&&JSON.stringify(s));
   await ctx.addInitScript(sw=>{window.__vib=0;navigator.vibrate=()=>{__vib++;return true};if(sw)Object.defineProperty(HTMLInputElement.prototype,'switch',{configurable:true,get(){return this.hasAttribute('switch')}})},sw); // sw: jak w Safari z systemowym przełącznikiem
-  await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:'{"items":[]}'}));
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');if(css)await p.addStyleTag({content:css});
   const cdp=touch&&await ctx.newCDPSession(p),T=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y==null?[]:[{x:Math.round(x),y:Math.round(y)}]});
   const swipe=async(x0,y0,x1,y1,n=14)=>{await T('touchStart',x0,y0);for(let i=1;i<=n;i++){await T('touchMove',x0+(x1-x0)*i/n,y0+(y1-y0)*i/n);await p.waitForTimeout(16)}

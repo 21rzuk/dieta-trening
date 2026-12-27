@@ -314,7 +314,7 @@ Aktualizacja w telefonie (od 1.21.2): przy otwarciu i powrocie z tła, najwyżej
 
 Po aktualizacji, która coś dodaje, u góry każdej zakładki stoi karta „Co nowego” (poza trwającym treningiem). Znika po otwarciu albo schowaniu, a `fit.nowe` pamięta, do której wersji nowości są obejrzane. Cała lista jest w Ustawieniach: co doszło, po co i gdzie to jest, a „Pokaż” otwiera to miejsce i obwodzi je ramką. Pasek nad nawigacją prowadzi do następnej rzeczy.
 
-Lista to `core/nowosci.js`. W każdej wersji, w której ktoś zobaczy coś nowego, trzeba dopisać tam wiersz z numerem wersji (`tools/wersja.js` przypomina), a w `NWG` w `ui/app.js` funkcję, która otwiera to miejsce i oddaje selektor do obwiedzenia. Rzeczy widoczne tylko w trakcie treningu nie mają „Pokaż”, wystarczy opis miejsca. To, czego nie ma po angielsku, idzie do `POLSKIE`. `node tests/nowosci.js` przechodzi przez każde „Pokaż” i sprawdza, czy rzecz naprawdę widać.
+Lista to `core/nowosci.js`. W każdej wersji, w której ktoś zobaczy coś nowego, trzeba dopisać tam wiersz z numerem wersji (`tools/wersja.js` przypomina), a w `NWG` w `ui/app.js` funkcję, która otwiera to miejsce i oddaje selektor do obwiedzenia. Rzeczy widoczne tylko w trakcie treningu nie mają „Pokaż”, wystarczy opis miejsca. Nowe wiersze idą do `POLSKIE`, bo angielska wersja nowości nie dostaje. `node tests/nowosci.js` przechodzi przez każde „Pokaż” i sprawdza, czy rzecz naprawdę widać.
 
 ## Test
 
@@ -454,7 +454,9 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 
 ## Wersja angielska (en/)
 
-Polski kod jest jedynym źródłem. `node tools/en.js` składa z niego kompletną angielską wersję w katalogu `en/`; nic w `en/` nie poprawiaj ręcznie. `tools/wersja.js` robi to sam po zmianie numeru, a po każdej innej zmianie w `core/`, `platform/`, `ui/`, `index.html` albo `sw.js` trzeba uruchomić `node tools/en.js`. Nowy polski tekst bez tłumaczenia zostaje po polsku i wypisuje się z miejscem w kodzie: dopisz go do `i18n/en.json` (klucz to polski tekst, wstawki `{0}`, twarda spacja `~`). `node tools/en.js --sprawdz` kończy się kodem 1, gdy czegoś brakuje.
+**Od 1.48.0 zamrożona:** działa dalej, ale nie dostaje nowości ani tłumaczeń, a `tools/wersja.js` już jej nie składa. Ma własne kopie modułów (`en/core`, `en/ui`), a wspólne z polską są pliki spoza nich (`vendor/`, `fonts/`, `icons/`, `polityka.html`, `i18n/products-en.txt`) i zapis `fit.v1`. Zmiana kształtu danych albo któregoś z tych plików wymaga więc sprawdzenia `node tests/en-dane.js` i `node tests/en-ekrany.js`. Reszta tego rozdziału opisuje, jak składać ją od nowa, gdyby miała wrócić.
+
+Polski kod jest jedynym źródłem. `node tools/en.js` składa z niego kompletną angielską wersję w katalogu `en/`; nic w `en/` nie poprawiaj ręcznie. Nowy polski tekst bez tłumaczenia zostaje po polsku i wypisuje się z miejscem w kodzie: dopisz go do `i18n/en.json` (klucz to polski tekst, wstawki `{0}`, twarda spacja `~`). `node tools/en.js --sprawdz` kończy się kodem 1, gdy czegoś brakuje.
 
 - Obie wersje czytają ten sam zapis (`fit.v1`). Nazwy z naszych list (ćwiczenia, plany, produkty) zamieniają się w danych przy przejściu na drugi język i wracają bez zmian (`i18n/jezyk.en.js`); nazwy wpisane ręcznie zostają. Zmiana języka: Ustawienia → O aplikacji.
 - Produkty do wyszukiwarki: `i18n/products-en.txt`, 40 tys. najczęściej skanowanych z Wielkiej Brytanii, USA, Irlandii, Kanady, Australii i Nowej Zelandii (Open Food Facts, ODbL; `tools/off_filter_en.py`).

@@ -290,7 +290,7 @@ body:not(.kb) #sheet:has(>#fl){padding-bottom:calc(84px + var(--sb))} /* ostatni
 .qrb{display:grid;place-items:center;width:min(100%,48vh);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:4px;overflow:hidden}.qrb canvas{display:block;image-rendering:pixelated}
 .pdi{margin:16px 0 4px;font-size:16px;line-height:1.4;color:var(--mut)}.pdi b{color:var(--ink)}.pdc{justify-content:center;margin-top:16px}
 .pdl{border-top:2px solid #fff;margin:18px 0 8px}.pdl>div{padding:11px 0;border-bottom:1px solid var(--line)}.pdl b{display:block;font:700 19px/1.2 var(--cond);letter-spacing:.02em}.pdl span{color:var(--mut);font-size:14px;line-height:1.4}.pdl .pdw{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:9px 0}.pdl .pdw span{flex:none;font-size:15px}
-.pdm{margin:0 0 4px;text-align:center;font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}#sheet.pod .chips button{background:none}#sheet.pod .chips button[aria-pressed=true]{background:#fff;color:#000}#sheet.pod .btn:disabled{opacity:.4}#sheet.pod .btn.sec2{background:none;color:#fff}#sheet.pod .btns{margin-top:6px}#sheet.pod [data-a=podBierz]{position:sticky;bottom:6px;z-index:1;box-shadow:0 0 0 10px #000}
+.pdm{margin:0 0 4px;text-align:center;font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}#sheet.pod .chips button{background:none}#sheet.pod .chips button[aria-pressed=true]{background:#fff;color:#000}#sheet.pod .btn:disabled,#slZ .btn:disabled{opacity:.4}#sheet.pod .btn.sec2{background:none;color:#fff}#sheet.pod .btns{margin-top:6px}#sheet.pod [data-a=podBierz]{position:sticky;bottom:6px;z-index:1;box-shadow:0 0 0 10px #000}
 .wel .wz{font-size:12px;line-height:1.45;opacity:.7;margin:20px 0 0}
 details.chg{margin-top:10px}
 details.chg summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:44px;font:700 15px var(--cond);text-transform:uppercase;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
@@ -477,7 +477,7 @@ try{const d=document.documentElement,nis=()=>{if(!navigator.standalone)return;co
 <nav id="nav"></nav>
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>
-<script type="module" src="ui/app.js?v=1.51.0"></script>
+<script type="module" src="ui/app.js?v=1.51.1"></script>
 <input id="okf" type="file" accept="image/*" capture="environment" hidden>
 </body>
 </html>

@@ -75,10 +75,11 @@ Etykiety z USA („Nutrition Facts”) podają wartości na porcję, więc na ra
 
 ## Dzień z telefonu („Ślady”, wersja próbna)
 
-Ustawienia → Dieta → „Dzień z telefonu”. Automatyzacje iPhone'a dopisują do notatki „Ślady” wiersze z datą: płatność zbliżeniowa (sklep i kwota) i otwarcie aplikacji MultiSport. „Wklej notatkę” czyta schowek i otwiera listę zdarzeń, a nic nie zapisuje się bez „Zapisz”. Po pierwszym wklejeniu (`S.settings.slad`) na Diecie jest też przycisk „Telefon”.
+Ustawienia → Dieta → „Dzień z telefonu”. Automatyzacje iPhone'a dopisują do notatki „Ślady” wiersze z datą: płatność zbliżeniowa (sklep i kwota) i otwarcie aplikacji MultiSport. „Wklej notatkę” czyta schowek i otwiera listę zdarzeń, a nic nie zapisuje się bez „Zapisz”. Po pierwszym wklejeniu (`S.settings.slad`) na końcu rzędu na Diecie jest zakładka „Telefon”, a w jej pasku „Wklej notatkę”. Jak każda zakładka tylko zmienia pasek.
 
-- `core/slad.js` czyta notatkę: daty po polsku i angielsku, zmienne w jednym wierszu albo pod sobą. Kwota wstawiona wprost do notatki zostaje w niej plikiem i ginie przy kopiowaniu, więc w notatce „Ślady” sama data z nazwą to płatność bez kwoty: Szlif pyta, ale niczego się z niej nie uczy.
+- `core/slad.js` czyta notatkę: daty po polsku i angielsku, zmienne w jednym wierszu albo pod sobą. Dzieli ją po datach, a nie po wierszach (schowek potrafi zgubić końce wierszy), i z każdego zapisu ogląda tylko początek, więc czas rośnie razem z notatką. Wyrażenie, które szuka zapisu w całej notatce naraz, przy 160 płatnościach zawieszało ekran na kilka sekund. Kwota wstawiona wprost do notatki zostaje w niej plikiem i ginie przy kopiowaniu, więc w notatce „Ślady” sama data z nazwą to płatność bez kwoty: Szlif pyta, ale niczego się z niej nie uczy.
 - Znana kwota w znanym miejscu ma od razu treść, resztę rozstrzyga pytanie „Co to było?”. iPhone zapisuje też odrzucone przyłożenia: ta sama kwota (albo brak kwot) w ciągu 5 minut to jeden zakup, „3 próby kartą, liczę raz”; inna kwota zaraz potem daje przycisk „Karta odrzucona”.
-- MultiSport to zawsze pytanie „Co było na treningu?”, bo aplikację otwiera się też poza siłownią. Jedno na dzień, dopiero godzinę po otwarciu i tylko gdy w tym dniu nie ma żadnego treningu. Pierwszy jest plan z tego dnia tygodnia albo zwykłe cardio (`cHabit`).
+- MultiSport to zawsze pytanie „Co było na treningu?”, bo aplikację otwiera się też poza siłownią. Jedno na dzień, dopiero godzinę po otwarciu i tylko gdy w tym dniu nie ma żadnego treningu. Wcześniej mówi, od której zapyta (`x.czeka`), i nie uznaje śladu za załatwiony. Pierwszy jest plan z tego dnia tygodnia albo zwykłe cardio (`cHabit`).
+- Słowa wpisane w pytaniu zamieniają „Zapisz” na „Dalej”: najpierw widać, co z nich wyszło, a dopiero drugie stuknięcie zapisuje.
 - Ślady starsze niż 14 dni się nie liczą, a obsłużone (`slad.ok`) tyle samo dni się pamięta.
 - `core/reguly.js` podsuwa zwyczaj z warunkiem („W dzień treningu”), zawsze niezaznaczony.

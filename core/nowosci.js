@@ -37,6 +37,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.51.0',k:'slady',g:'dieta',t:'Dzień z telefonu, próba',o:'iPhone zapisuje w notatce, gdzie płacisz i kiedy otwierasz MultiSport. Wieczorem ją wklejasz, a Szlif pyta tylko o to, czego nie zna.',w:'Ustawienia › Dieta › Dzień z telefonu'},
   {v:'1.50.0',k:'karta',g:'dieta',t:'Propozycje posiłku są na liście',o:'Stuknij „+ Obiad”: na górze czekają dwa zestawy z Twoich wpisów. Jedno stuknięcie wpisuje całość, a zaraz potem możesz coś w nim zamienić albo zdjąć.',w:'Dodaj › na górze listy',b:'Pojawią się przy pustym posiłku, gdy będzie z czego podpowiadać'},
   {v:'1.49.0',k:'zwin',g:'dieta',t:'Paski na dole się zwijają',o:'Stuknij wybrany przycisk jeszcze raz: „Obiad”, „Waga” albo swój trening. Zostaną same przyciski i więcej miejsca na listę. Następne stuknięcie rozwija pasek.',w:'Dieta i Trening › na dole'},
   {v:'1.47.0',k:'oko',g:'dieta',t:'Zrób zdjęcie obiadu',o:'Szlif pokazuje, co to może być, a Ty stukasz w dobre. Zdjęcie nie wychodzi z telefonu. Za pierwszym razem pobiera się 40 MB.',w:'Dieta › aparat na dole'},

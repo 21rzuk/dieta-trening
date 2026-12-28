@@ -1,11 +1,11 @@
 /* Arkusz „Dzień z telefonu” (core/slad.js): lista zdarzeń, które telefon zapisał sam, z tym, co z nich wynika. Znany ślad ma od razu treść, nieznany pyta „Co to było?”, a „Zapisz” wpisuje całość naraz.
    sladyInit({zdanie(tekst, posiłek): rzeczy, propozycje(nazwa miejsca, posiłek), trening(k, id planu): {name, ile} albo null, treningi(k): [{n, id} albo {n, min}], jakisTrening(k), zapiszTr(k, id), zapiszCar({name, min}, k, minuta): cofnij, wpisz(rzeczy, k, m): cofnij, zapisz, waga(kg, k): cofnij, bylTrening(k), dzien(k): „Wczoraj”, sheet, close, render, toast}) raz na starcie.
    otworz(tekst): czyta notatkę i otwiera arkusz; gdy nie ma o co pytać, oddaje zdanie, dlaczego. Akcje: sladPr, sladOk, sladZm, sladRazy, sladOdrz, sladNie, sladZap. */
-import {pl,r,shift,today} from '../core/util.js?v=1.50.0';
-import {S,day,tot} from '../core/state.js?v=1.50.0';
-import {naucz,slady,swieze,wie} from '../core/slad.js?v=1.50.0';
-import {reguly} from '../core/reguly.js?v=1.50.0';
-import {names,short} from '../core/foods.js?v=1.50.0';
+import {pl,r,shift,today} from '../core/util.js?v=1.51.0';
+import {S,day,tot} from '../core/state.js?v=1.51.0';
+import {naucz,slady,swieze,wie} from '../core/slad.js?v=1.51.0';
+import {reguly} from '../core/reguly.js?v=1.51.0';
+import {names,short} from '../core/foods.js?v=1.51.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},L=[];const teraz=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 // w kopii wczytanej z pliku może tu być cokolwiek
@@ -49,7 +49,7 @@ function rys(){const e=document.querySelector('#slL');if(!e)return;const dni=[..
 // przycisk pod listą osobno, bo zmienia się też przy pisaniu; „Dalej” najpierw pokazuje, co wyszło z wpisanych słów
 const pisane=()=>L.filter(x=>x.pyta&&(x.txt||'').trim());
 function dol(){const e=document.querySelector('#slZ');if(!e)return;const Z=L.filter(x=>x.on),J=Z.flatMap(ilo),T=Z.filter(x=>x.tr||x.car).length,G=L.some(x=>!x.pyta&&!x.czeka&&x.t!=='regula'),q=L.filter(x=>x.pyta).length,P=pisane().length;
-  e.innerHTML=P?'<button class="btn wide" data-a="sladZap">Dalej</button>':`<button class="btn wide" data-a="sladZap"${Z.length||G?'':' disabled'}>${Z.length?'Zapisz'+(J.length?` · ${r(tot(J).kcal)} kcal`:'')+(T?`${J.length?' i':' ·'} trening`:''):G?'Gotowe':'Nic do zapisania'}</button>${q&&Z.length?`<p class="cap">${pl(q,'pytanie poczeka','pytania poczekają','pytań poczeka')} do następnego razu.</p>`:''}`}
+  e.innerHTML=P?'<button class="btn wide" data-a="sladZap">Dalej</button>':`<button class="btn wide" data-a="sladZap"${Z.length||G?'':' disabled'}>${Z.length?'Zapisz'+(J.length?` · ${r(tot(J).kcal)} kcal`:'')+(T?`${J.length?' i':' ·'} trening`:''):G?'Gotowe':'Nic do zapisania'}</button>${q&&(Z.length||G)?`<p class="cap">${pl(q,'pytanie poczeka','pytania poczekają','pytań poczeka')} do następnego razu.</p>`:''}`}
 const NIEZ='Nie znam tego. Powiedz inaczej',wez=(x,it)=>{x.it=it.map(({id,meal,...i})=>i);x.txt='';x.pyta=x.obok=x.zna=false;x.on=true};
 function odp(x,it){if(!it.length)return U.toast(NIEZ);wez(x,it);rys()}
 export const akcje={

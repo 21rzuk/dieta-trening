@@ -5,13 +5,14 @@ const fs=require('fs'),path=require('path');
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome';
 const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
-const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const DZIS=new Date(2026,10,18,12,0); // środa: w poniedziałek „wczoraj” to weekend i pierwsza propozycja jest inna
+const D=n=>{const d=new Date(DZIS);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let n=0;const it=(meal,name,g,k,p,f,c)=>({id:'t'+(n++),meal,name,g,kcal:k*g/100,p:p*g/100,f:f*g/100,c:c*g/100});
 const A=()=>[it(0,'Płatki owsiane',60,370,13,7,60),it(0,'Skyr naturalny',150,64,12,0,4),it(0,'Orzechy włoskie',30,654,15,65,14),it(0,'Banan',120,89,1.1,0.3,23)];
 const B=()=>[it(0,'Chleb żytni',80,230,6,1.5,46),it(0,'Jajko',112,143,12.5,9.7,0.7),it(0,'Pomidor',100,18,0.9,0.2,3.9)];
 const OB=()=>[it(1,'Ryż biały suchy',70,350,7,0.7,78),it(1,'Pierś z kurczaka surowa',150,110,23,1.5,0),it(1,'Brokuł',200,34,2.8,0.4,7)];
 const day=(k,items)=>({id:k,items});
-const SEED={settings:{},days:{[D(-1)]:day(D(-1),[...A(),...OB()]),[D(-2)]:day(D(-2),B()),[D(-3)]:day(D(-3),B()),[D(-4)]:day(D(-4),A())},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()};
+const SEED={settings:{},days:{[D(-1)]:day(D(-1),[...A(),...OB()]),[D(-2)]:day(D(-2),B()),[D(-3)]:day(D(-3),B()),[D(-4)]:day(D(-4),A())},foods:{},routines:{},workouts:{},favs:{},savedAt:+DZIS};
 const kcal=l=>Math.round(l.reduce((s,x)=>s+x.kcal,0));
 (async()=>{
 const scheme=process.argv[2]||'light';
@@ -20,7 +21,7 @@ const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:
 await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'}));
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(SEED));
 await ctx.addInitScript(()=>localStorage.setItem('fit.zdr','1')); // zastrzeżenie zdrowotne potwierdzone
-const p=await ctx.newPage();const errs=[];
+const p=await ctx.newPage();await p.clock.setFixedTime(DZIS);const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
 await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
 const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});

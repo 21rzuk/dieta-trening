@@ -72,3 +72,13 @@ Stół (`core/stol.js`) to święta i imprezy bez liczenia. W święto (`STALE`,
 Zdjęcie tabeli wartości odżywczych można zrobić z trzech miejsc: „Własny produkt”, zakładka „Etykieta” w „Skanuj” i ekran nieznanego kodu (wtedy produkt zapisuje się z kodem i następny skan go znajduje). Czyta je ten sam czytnik co paragon, ale `kawalki()` oddaje kawałki tekstu z położeniem, a gdy wynik jest niepewny, czyta drugi raz sam wycinek z tabelą. Liczby na 100 g wybiera `core/etykieta.js`. Na ekranie są obok wycinka ze zdjęcia, w kolejności z etykiety; te, których czytnik nie jest pewny, mają znaczek „sprawdź”. Porcja jest z opakowania, a gdy jej tam nie ma, z nazwy (`regula` w `core/miary.js`).
 
 Etykiety z USA („Nutrition Facts”) podają wartości na porcję, więc na razie nie są czytane: lepiej nic niż liczby kilka razy za małe.
+
+## Dzień z telefonu („Ślady”, wersja próbna)
+
+Ustawienia → Dieta → „Dzień z telefonu”. Automatyzacje iPhone'a dopisują do notatki „Ślady” wiersze z datą: płatność zbliżeniowa (sklep i kwota) i otwarcie aplikacji MultiSport. „Wklej notatkę” czyta schowek i otwiera listę zdarzeń, a nic nie zapisuje się bez „Zapisz”. Po pierwszym wklejeniu (`S.settings.slad`) na Diecie jest też przycisk „Telefon”.
+
+- `core/slad.js` czyta notatkę: daty po polsku i angielsku, zmienne w jednym wierszu albo pod sobą. Kwota wstawiona wprost do notatki zostaje w niej plikiem i ginie przy kopiowaniu, więc w notatce „Ślady” sama data z nazwą to płatność bez kwoty: Szlif pyta, ale niczego się z niej nie uczy.
+- Znana kwota w znanym miejscu ma od razu treść, resztę rozstrzyga pytanie „Co to było?”. iPhone zapisuje też odrzucone przyłożenia: ta sama kwota (albo brak kwot) w ciągu 5 minut to jeden zakup, „3 próby kartą, liczę raz”; inna kwota zaraz potem daje przycisk „Karta odrzucona”.
+- MultiSport to zawsze pytanie „Co było na treningu?”, bo aplikację otwiera się też poza siłownią. Jedno na dzień, dopiero godzinę po otwarciu i tylko gdy w tym dniu nie ma żadnego treningu. Pierwszy jest plan z tego dnia tygodnia albo zwykłe cardio (`cHabit`).
+- Ślady starsze niż 14 dni się nie liczą, a obsłużone (`slad.ok`) tyle samo dni się pamięta.
+- `core/reguly.js` podsuwa zwyczaj z warunkiem („W dzień treningu”), zawsze niezaznaczony.

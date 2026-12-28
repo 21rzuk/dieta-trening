@@ -133,3 +133,5 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 `tests/przesun.js` sprawdza przesuwanie produktu na liście dnia (`przes` w `ui/przesun.js`): pierwsze przesunięcie tylko odsłania „Usuń” albo „×2”, drugie w tę samą stronę albo stuknięcie w pole wykonuje, z powrotem zamyka. Do tego Cofnij, kilka sztuk, wpis bez gramów, granica 5000 g, przewijanie w pionie, gramy palcem na tym samym wierszu, mysz i ograniczony ruch.
 
 `tests/progres.js` sprawdza sam silnik progresu na wymyślonych danych, bez przeglądarki: podwójną progresję, odbudowę, powtórkę celu, lżejszy tydzień i powrót po nim, przerwę, podciąganie, rekord liczony od nowa, małe ćwiczenia (ostatni wynik zamiast lżejszego tygodnia, duży skok „ile dasz radę”, „Trzymaj ciężar”), rozgrzewkę oraz 16 tygodni zastoju siły (ciężar nie może zjeżdżać w dół tydzień po tygodniu).
+
+`tests/slad.js` i `tests/reguly.js` sprawdzają czytanie notatki „Ślady” i odkrywanie zwyczajów, a `tests/slady-app.js` (light, dark) cały „Dzień z telefonu” w aplikacji. Sklepy są zmyślone.

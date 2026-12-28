@@ -6,24 +6,26 @@
    Naklejka niesie zwykłe zdanie, więc umie wszystko, co wpis zdaniem. Płatność nie mówi, co ktoś zjadł, ale kto płaci w tym samym miejscu tę samą kwotę, prawie zawsze kupił to samo: kwota jest podpisem zamówienia.
    Reguł nikt nie pisze: powstają z odpowiedzi. R = {klucz miejsca: {k: {kwota: {n, it}}, nie: 1 gdy to nie jedzenie}}. Ślad, którego Szlif nie zna, jest pytaniem, a nie wpisem. */
 import {nz,shift} from './util.js?v=1.51.0';
-// daty z iPhone'a: „14 lis 2026, 20:15”, „14.11.2026, 20:15”, „14 Nov 2026 at 20:15”, „Nov 14, 2026 at 8:15 PM”; _ to odstęp w wierszu, bo iPhone wstawia też twarde spacje
+// daty z iPhone'a: „14 lis 2026, 20:15”, „14.11.2026, 20:15”, „14 Nov 2026 at 20:15”, „Nov 14, 2026 at 8:15 PM”, „14/11/2026, 20:15”; _ to odstęp w wierszu, bo iPhone wstawia też twarde spacje
 const MIES=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paz','lis','gru'],EN=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],_='[^\\S\\n]',
   EN_D=new RegExp(`(?:(\\d{1,2})${_}([a-z]{3,9})|([a-z]{3,9})${_}(\\d{1,2})),?${_}(\\d{4}),?(?:${_}at)?${_}(\\d{1,2}):(\\d{2})(?:${_}?([ap])\\.?m\\.?(?![a-z]))?`,'gi'),
   PL_D=new RegExp(`(\\d{1,2})(?:\\.(\\d{1,2})\\.|${_}([a-ząćęłńóśźż]{3,12})\\.?${_})(\\d{4})(?:${_}?r\\.)?,?(?:${_}o)?${_}(\\d{1,2}[:.]\\d{2})(?!\\d)`,'gi'),
+  KR_D=new RegExp(`\\b(\\d{1,2})/(\\d{1,2})/(\\d{4}|\\d{2}),?${_}(\\d{1,2}):(\\d{2})(?:${_}?([ap])\\.?m\\.?(?![a-z]))?`,'gi'), // z „PM” pierwszy jest miesiąc, bez „PM” dzień, chyba że liczba na to nie pozwala
   dd=n=>String(n).padStart(2,'0'),h24=(g,x)=>x?g%12+(/p/i.test(x)?12:0):g,
   iso=t=>String(t??'').normalize('NFC').replace(/\r\n?/g,'\n')
     .replace(EN_D,(c,d,m,n,e,r,g,mi,x)=>{const k=EN.indexOf((m||n).slice(0,3).toLowerCase())+1;return k?`${r}-${dd(k)}-${dd(d||e)} ${dd(h24(+g,x))}:${mi}`:c})
+    .replace(KR_D,(c,a,b,r,g,mi,x)=>{const m1=x?+a<=12:+b>12,d=m1?b:a,m=m1?a:b;return+m>0&&+m<=12?`${r.length<4?'20'+r:r}-${dd(m)}-${dd(d)} ${dd(h24(+g,x))}:${mi}`:c})
     .replace(PL_D,(c,d,m,n,r,g)=>{const k=m?+m:MIES.indexOf(n.toLowerCase()==='maja'?'maj':nz(n).slice(0,3))+1;return k>0?`${r}-${dd(k)}-${dd(d)} ${g}`:c});
-const DATA='(\\d{4}-\\d\\d-\\d\\d)[ T]+(\\d{1,2})[:.](\\d\\d)(?::\\d\\d)?',DATY=new RegExp(DATA,'g'),
+const DATA='(\\d{4}-\\d\\d-\\d\\d)[ T]+(\\d{1,2})[:.](\\d\\d)(?::\\d\\d(?:[+-]\\d\\d:\\d\\d)?)?',DATY=new RegExp(DATA,'g'),
   EKRAN=new RegExp(DATA+'\\s*ślad\\s+ekran\\s*\\|([^|]*)\\|?','giu'), // tekst zrzutu ma własne daty, więc wychodzi z notatki, zanim się ją podzieli
   SLAD=/^[\s,;|–-]*ślad\s+(płatność|miejsce|naklejka|waga)\s*\|\s*([^|\n]*?)\s*(?:\|\s*([^|\n]*?)\s*)?(?=\n|$)/iu,
   MULTI=/^[\s,;|–-]*(?:(?:ślad\s+)?miejsce[\s|]*)?multi ?sport[^\n\d]*(?=\n|$)/iu,
   LICZBA='(?:\\d{1,3}(?:[.,\\u00a0\\u202f]\\d{3})+|\\d+)(?:[.,]\\d{1,2})?',WALUTA='(?:€|\\$|£|zł|PLN|EUR|USD|GBP|CHF|CZK|Kč|SEK|NOK|DKK|HUF|RON|UAH)',
   kwota=l=>`(?:${WALUTA}\\s?${l}|${l}\\s?${WALUTA})`,PLATNOSC=[LICZBA,LICZBA.replace('.,','., ')].map(l=>new RegExp(`^(.*?)[\\s,;|–-]*(${kwota(l)})$`,'iu')), // „12 204,50 zł”: zwykła spacja dzieli tysiące tylko wtedy, gdy w zapisie nie ma twardej, bo może też stać za numerem sklepu
-  GOLA=/^\d+[.,]\d\d$/,PLIK=/\ufffc|(^|\s)attachment(?:\.txt)?(?=\s|$)/gi;
+  GOLA=/^\d+[.,]\d\d$/,NAGA=/^(.*\p{L}.*?)[\s,;|–-]+(\d+[.,]\d\d)$/u,PLIK=/\ufffc|(^|\s)attachment(?:\.txt)?(?=\s|$)/gi;
 /* co stoi po dacie: [rodzaj, co, reszta] albo null. Kwota wstawiona wprost do notatki zostaje w niej plikiem, a kopiowanie go gubi, więc w notatce „Ślady” (nota) sama nazwa to płatność bez kwoty; gdzie indziej to zwykłe zdanie */
 function czytaj(r,nota){const t=r.slice(0,400);if(MULTI.test(t))return['miejsce','MultiSport','karta'];const s=SLAD.exec(t);if(s)return[s[1],s[2],s[3]||''];
-  const [a='',b='']=t.replace(PLIK,' ').split('\n').map(x=>x.replace(/^[\s,;|–-]+|[\s,;|–-]+$/g,'')).filter(Boolean),m=PLATNOSC[/[\u00a0\u202f]/.test(a)?0:1].exec(a),sama=x=>GOLA.test(x)||(m=>m&&!m[1])(PLATNOSC[1].exec(x));
+  const [a='',b='']=t.replace(PLIK,' ').split('\n').map(x=>x.replace(/^[\s,;|–-]+|[\s,;|–-]+$/g,'')).filter(Boolean),m=PLATNOSC[/[\u00a0\u202f]/.test(a)?0:1].exec(a)||nota&&NAGA.exec(a),sama=x=>GOLA.test(x)||(m=>m&&!m[1])(PLATNOSC[1].exec(x));
   if(m||GOLA.test(a))return['płatność',m?m[1]:'',m?m[2]:a];if(a.length>80||!/\p{L}/u.test(a))return null;return sama(b)?['płatność',a,b]:nota?['płatność',a,'']:null}
 const zapisy=t=>{const D=[...t.matchAll(DATY)],od=D.length?t.slice(0,D[0].index):'',nota=/(^|\n)\s*[śs]lady\s*(\n|$)/i.test(od)||/\ufffc|(^|\s)attachment\.txt(?=\s|$)/i.test(t);
   return D.map((m,i)=>{const po=m.index+m[0].length,r=t.slice(po,D[i+1]?D[i+1].index:t.length);return{m,r,s:czytaj(r,nota)}})};

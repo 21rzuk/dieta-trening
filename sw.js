@@ -19,6 +19,7 @@ const MODS = ['ui/app.js', 'ui/albumy.js', 'ui/trening.js', 'ui/zdanie-trening.j
   'ui/ruch-rekord.js',
   'ui/ruch-pyl.js',
   'ui/ruch-arkusz.js',
+  'ui/ruch-kreska.js',
   'ui/ruch.js'];
 const REST = ['manifest.webmanifest', 'polityka.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm', ...FONTS];

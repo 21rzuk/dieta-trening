@@ -141,3 +141,44 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 3402.8 napisy ekran początkowy 8:37@73,34 | Fitness@62,166 | Watch@154,167 | Contacts@247,166 | Preview@62,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,167 | Host@339,267
 3415.3 WYNIK 7 | potem bez sieci | {"ikona":true,"ver":"9.9.9","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":12580}
 3419.8 WYNIK 7 | duża baza | jest po 1243 ms
+3426.8 RAZEM
+8 | ikona | jest
+8 | otwarcie z ikony | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":false,"ctrl":false,"log":[],"ms":17804}
+1 | otwarcie | {"ikona":true,"ver":"1.52.0","nav":false,"skyr":false,"ctrl":false,"log":[],"ms":90250}
+1 | nowa wersja | NIE: {"ikona":true,"ver":"1.52.0","nav":false,"skyr":false,"ctrl":false,"log":[]}
+1 | potem bez sieci | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":13932}
+1 | posiłek zdaniem | jest po 4 ms
+1 | duża baza | jest po 44 ms
+1 | trening | seria zapisana
+2 | otwarcie, sieć milczy | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18876}
+2 | posiłek zdaniem | jest po 40 ms
+2 | duża baza | jest po 6 ms
+2 | sieć odżyła przy otwartej stronie | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]}
+2 | nowa wersja sama | jest 1.53.0 po 0 s
+2 | zamknięte i otwarte całkiem bez sieci | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18298}
+2 | sieć wróciła, otwarcie | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":14304}
+2 | nowa wersja | jest 1.53.0 po 0 s
+3 | otwarcie, plik urywany | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22852}
+3 | potem bez sieci | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":15104}
+3 | sieć wróciła, otwarcie | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":14707}
+3 | nowa wersja | jest 1.53.0 po 0 s
+4 | otwarcie | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":13184}
+5 | otwarcie | {"strona":"milczy","ms":90528}
+5 | posiłek zdaniem | Error: strona się nie zgłasza
+5 | duża baza | Error: strona się nie zgłasza
+5 | nowa wersja bez sieci | PRZERWANE strona się nie zgłasza
+6 | otwarcie, plik urywany | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":12326}
+6 | bez sieci | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":12214}
+6 | posiłek zdaniem | jest po 4 ms
+6 | duża baza | jest po 8 ms
+6 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":13120}
+6 | 9.9.9 | jest 9.9.9 po 5 s
+6 | ui/app.js pobrany razy | [1,1]
+7 | otwarcie, sieć milczy | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":14780}
+7 | jeszcze raz | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":14436}
+7 | posiłek zdaniem | jest po 5 ms
+7 | duża baza | jest po 7 ms
+7 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":13451}
+7 | 9.9.9 | jest 9.9.9 po 63 s
+7 | potem bez sieci | {"ikona":true,"ver":"9.9.9","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":12580}
+7 | duża baza | jest po 1243 ms

@@ -62,6 +62,9 @@ ok(eq(t, 90, 5, 'lzej'), 'dwa razy bez celu: lżejszy tydzień 90×5 (' + show(t
 const lz = W(0, BENCH, four(90, 5), { tw: 90, tr: 5, why: 'lzej' });
 reset([old, W(-21, BENCH, four(100, 6)), m1, m2, lz]); NOW = +D(7); t = T(BENCH, '5-8');
 ok(eq(t, 102.5, 5, 'powrot'), 'po lżejszym tygodniu powrót do 102,5 kg (' + show(t) + ')');
+// 5b. „Zabrakło sił” przy lżejszym: ten sam lżejszy cel, a nie od razu dawny ciężar
+reset([old, W(-21, BENCH, four(100, 6)), m1, m2, { ...W(0, BENCH, [[90, 5], [90, 5]], { tw: 90, tr: 5, why: 'lzej' }), nie: [{ name: BENCH, sets: [{ w: '90', r: '5' }], zs: 1 }] }]); NOW = +D(7); t = T(BENCH, '5-8');
+ok(eq(t, 90, 5, 'znowu'), 'zabrakło sił na lżejszym: jeszcze raz to samo (' + show(t) + ')');
 // 6. przerwa dłuższa niż 6 tygodni → 90% ostatniego ciężaru
 reset([W(-50, BENCH, four(100, 6))]); t = T(BENCH, '5-8');
 ok(eq(t, 90, 5, 'przerwa'), 'po 7 tygodniach przerwy start od 90% (' + show(t) + ')');

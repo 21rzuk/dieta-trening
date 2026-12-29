@@ -1,0 +1,8 @@
+268.6 serwuję claude/project-thread-4mk3ha 3fa6116
+291.8 # ekran najmniejszy [375,667,2,"OS 18_7"]
+377.0 ŹLE  najmniejszy: lista PRZERWANE nie ma na ekranie: [data-a=add]
+386.5 ŹLE  najmniejszy: klawiatura PRZERWANE nie ma na ekranie: [data-a=add]
+432.6 ŹLE  najmniejszy: zegar PRZERWANE strona milczy: {"js":"return JSON.stringify((await (()=>{const b=[...document.querySelectorAll('.dk .btn')].find(b=>/start/i.test(b.textContent));b.id='st'})(...[]))??null)"}
+482.1 ŹLE  najmniejszy: zegar w tle PRZERWANE nie ma na ekranie: .set.nx [data-a=tick]
+502.4 ŹLE  najmniejszy: krążki PRZERWANE nie ma na ekranie: .fin [data-a=finish]
+504.6 # RAZEM 0 z 5, ŹLE: 5

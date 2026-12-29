@@ -48,6 +48,7 @@ await shot('41a-o-aplikacji');
 await tap('#sheet [data-a=privacy]');await p.waitForSelector('#sheet .doc h1',{timeout:5000});
 const pv=nbs(await p.locator('#sheet .doc').textContent());
 ok((await title())==='polityka prywatności'&&pv.includes('Polityka prywatności aplikacji')&&pv.includes('Open Food Facts')&&pv.includes('Profil do celu')&&pv.includes('Usuń wszystkie dane')&&await p.locator('#sheet .doc script').count()===0,'polityka prywatności w aplikacji (z pliku polityka.html), z profilem do celu i usuwaniem danych');
+ok(!/makro ze zdjęcia|Anthropic|klucz\w* API|promocj/i.test(pv)&&pv.includes('Szlif minutnik')&&pv.includes('Dzień z telefonu'),'polityka: bez funkcji, których już nie ma, z minutnikiem i Dniem z telefonu');
 ok(await p.locator('#sheet .doc table').count()>=2&&await p.locator('#sheet .doc h2').count()>=13,'polityka: tabele i punkty');
 // punkt 3: usługi jako lista (nie szeroka tabela) i nic nie wystaje poza ekran telefonu
 ok(await p.locator('#sheet .doc li',{hasText:'Open Food Facts, stowarzyszenie'}).count()===1&&await p.locator('#sheet .doc li',{hasText:'GitHub Pages'}).count()===1&&!(await p.locator('#sheet .doc').innerText()).includes('jsDelivr'),'polityka: usługi z punktu 3 jako lista, bez jsDelivr');

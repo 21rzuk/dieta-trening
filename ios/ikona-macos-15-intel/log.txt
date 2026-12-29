@@ -12,3 +12,13 @@
 3846.9 WYNIK 11 | telefon 7 | [{"port":"8222","nav":true,"ctrl":true,"ile":122,"ms":18784},{"port":"8222","nav":true,"ctrl":true,"ile":123,"ms":13792}]
 3912.7 WYNIK 11 | telefon 8 | [{"port":"8223","nav":true,"ctrl":true,"ile":106,"ms":21418},{"port":"8223","nav":true,"ctrl":true,"ile":123,"ms":19778}]
 3912.7 WYNIK 11 | otwiera się bez sieci | 8 z 8
+3915.3 RAZEM
+11 | telefon 1 | [{"port":"8216","nav":true,"ctrl":true,"ile":101,"ms":23495},{"port":"8216","nav":true,"ctrl":true,"ile":123,"ms":17392}]
+11 | telefon 2 | [{"port":"8217","nav":true,"ctrl":true,"ile":100,"ms":19844},{"port":"8217","nav":true,"ctrl":true,"ile":123,"ms":19005}]
+11 | telefon 3 | [{"port":"8218","nav":true,"ctrl":true,"ile":107,"ms":18747},{"port":"8218","nav":true,"ctrl":true,"ile":123,"ms":14361}]
+11 | telefon 4 | [{"port":"8219","nav":true,"ctrl":true,"ile":100,"ms":20564},{"port":"8219","nav":true,"ctrl":true,"ile":123,"ms":18913}]
+11 | telefon 5 | [{"port":"8220","nav":true,"ctrl":true,"ile":105,"ms":19604},{"port":"8220","nav":true,"ctrl":true,"ile":123,"ms":12775}]
+11 | telefon 6 | [{"port":"8221","nav":true,"ctrl":true,"ile":119,"ms":20033},{"port":"8221","nav":true,"ctrl":true,"ile":123,"ms":12605}]
+11 | telefon 7 | [{"port":"8222","nav":true,"ctrl":true,"ile":122,"ms":18784},{"port":"8222","nav":true,"ctrl":true,"ile":123,"ms":13792}]
+11 | telefon 8 | [{"port":"8223","nav":true,"ctrl":true,"ile":106,"ms":21418},{"port":"8223","nav":true,"ctrl":true,"ile":123,"ms":19778}]
+11 | otwiera się bez sieci | 8 z 8

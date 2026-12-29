@@ -161,3 +161,14 @@ export function resztki(tekst){const s=String(tekst??'').trim().replace(/[.!]+$/
 /* Jak się nazywa to, co stoi w garnku: „gotuję leczo, kilogram papryki…” → „leczo”. Po tym słowie jutro da się o nim powiedzieć „wczorajsze leczo”. */
 export const nazwaGarnka=t=>{const n=nz(t);GOT.lastIndex=0;const m=GOT.exec(n);GOT.lastIndex=0;const x=/^[ ,]*(?:(?:duz[yae]|wielk[ia]|caly?|gar|garnek|blach[ea]|patelni[ea]) )*((?:[a-z]{3,}(?: |$|(?=[,:.;]))){1,3})/.exec(m?n.slice(m.index+m[0].length):n.split('\n')[0]+' ');
   const w=x?x[1].trim().split(' '):[],k=w.findIndex(y=>/^(na|dla|dwa|dwie|trzy|cztery|piec|szesc|pol|kil|litr|gram|deko|duz|mal|wielk|gar|caly)/.test(y));return(k<0?w:w.slice(0,k)).join(' ')};
+/* Ten sam garnek, te same gramy: rzeczy z dziennika dla resztki(). Danie po nazwie tylko wtedy, gdy garnek tak nazwano; sp: bez zdania w środku. dzien(d): wpisy sprzed d dni */
+export function resztkiZ(s,meal,sp,{dzien,stem,MEALS,zCz,rozZ}){let R=resztki(s);if(!R){const m=!sp&&/^(.+?)(?:,| i| oraz| plus)(?: (?:do tego|potem))? ((?:reszt|wczorajsz|dokładk|połow)\S* .+)$/iu.exec(s),L=m&&resztkiZ(m[2],meal,0,{dzien,stem,MEALS,zCz,rozZ});return L?[...zCz(m[1],meal),...L]:null}
+  const D=d=>dzien(d).filter(i=>i.kcal>=0),w=R.co.map(stem),ma=i=>typeof i.gar==='string'&&w.every(x=>nz(i.gar).split(' ').some(y=>stem(y)===x));let L=D(R.dni),nic=0;const M=m=>MEALS[m]?m:3;if(R.na>=0)meal=M(R.na);if(R.pos>=0)R.pos=M(R.pos);
+  if(R.pos>=0){L=L.filter(i=>i.meal===R.pos);if(!L.length&&!R.dni)L=D(1).filter(i=>i.meal===R.pos)}
+  if(R.gole&&!L.some(i=>i.gar))L=D(1);
+  if(w.length)L=L.filter(ma);else if(R.pos<0||!R.dni&&L.some(i=>i.gar)){const g=L.filter(i=>i.gar).pop();L=g?L.filter(i=>i.gar===g.gar&&i.meal===g.meal):[]}
+  if(!L.length){if(R.gole&&!sp)return[{brak:1,meal,txt:s}];if(w.length||R.pos<0||!R.dni||R.kon)return null;nic=1}
+  if(w.length){const g=L[L.length-1];L=L.filter(i=>i.meal===g.meal)}
+  if(nic&&R.roz)return null;const o=[];for(const i of L){const g=i.g>0?i.g:100,u=q=>(+i[q]||0)*100/g,y=o.find(x=>x.name===i.name&&x.i.g===i.g&&!x.kc);if(y&&R.razy>=1){y.g+=g*R.razy;y.n+=R.razy}else o.push({i,meal,name:i.name,g:g*R.razy,n:R.razy>1?R.razy:1,kc:i.g>0?0:1,kcal:u('kcal'),p:u('p'),f:u('f'),c:u('c'),sure:true})}
+  if(R.roz)return rozZ(o,R.kon,meal,R.dni?'Wczoraj':MEALS[R.pos]||'Dziś');
+  return[...nic?[{brak:1,nic:1,meal,txt:R.dni>1?'Przedwczoraj':'Wczoraj'}]:o,...R.kon?zCz(R.kon,meal):[]]}

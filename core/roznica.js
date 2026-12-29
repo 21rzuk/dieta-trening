@@ -104,3 +104,11 @@ export function jakTamto(t,zje,teraz){const n=nz(t);if(n.length!==t.length)retur
   let doc=P?P[1]:teraz;const zr=m[6]&&POS[m[6][0]],na=/^ +na +(sniadanie|obiad|kolacje)(?=[ ,.])/.exec(on);if(zr&&zr[1]!==doc||na&&POS[na[1][0]][1]!==doc)return t;if(na)og=og.slice(na[0].length);
   const caly=/(^|[^a-z])(caly dzien|wszystko)([^a-z]|$)/.test(m[1])&&!/staremu/.test(m[0])&&!P;
   return(P?'na '+P[0]+' ':'')+(caly?'cały dzień ':'')+(m[3]||m[5]?(caly?'jak ':'to co ')+(m[2]||m[4]?'przedwczoraj':'wczoraj'):'jak zwykle')+', '+og.replace(/^[\s,.;:]+/,'')}
+
+/* Znany posiłek L bez tego, co odpada, i z tym, co dochodzi (ko: koniec zdania po „jak wczoraj”). */
+export function odejmij(L,ko,meal,nikt,{stem,rdz1,zd,jednaR,zCz}){
+  const sl=L.map(x=>{const a=nz(x.name).split(/[^a-z]+/).filter(Boolean),k=a.findIndex((y,i)=>i&&/^(z|ze|na|w|we|po|do|bez)$/.test(y)),g=k<0||/^(piers|filet|udko|udo|kotlet|zupa|sos|pasta|sok|noga|podudzie)$/.test(a[0])?a:a.slice(0,k),r=y=>y.filter(w=>w.length>2).map(stem);return[r(g),r(a)]}),
+    ma=(w,c)=>{if(w.length<3)return[];if(c===2)return L.map((_,i)=>i).filter(i=>nz(L[i].name).split(/[^a-z]+/)[0]===w);const q=stem(w),f=j=>L.map((_,i)=>i).filter(i=>sl[i][j].some(y=>y===q||c&&y.slice(0,4)===q.slice(0,4))),o=f(c?1:0);if(o.length||c)return o;const z=zd(w);return z.length===1&&z[0].name?L.map((_,i)=>i).filter(i=>L[i].name===z[0].name||rdz1(L[i].name)===rdz1(z[0].name)):[]};
+  const R=roznica(ko,ma,jednaR),Z=new Set(R.zdj),zo=L.filter((_,i)=>!Z.has(i)),wiec=R.ile||/\d|(^|[^a-z])(dwa|dwie|trzy|drug|jeszcze|wiecej|dodatkow|podwojn)/.test(nz(R.reszta));
+  if(!zo.length&&!R.obce.length&&!R.reszta)return[{brak:1,nic:1,meal,txt:nikt}];
+  return[...zo,...R.obce.map(t=>({brak:1,nic:3,meal,txt:t})),...R.reszta?zCz(R.reszta,meal).filter(x=>wiec||!zo.some(y=>y.name===x.name)):[]]} // „do ryżu dołożyłem masło”: ryż już jest

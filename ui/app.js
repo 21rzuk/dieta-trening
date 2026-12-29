@@ -44,8 +44,8 @@ import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,start
    Kto sięga po taką nazwę w nowym miejscu, zaczyna od rozum().then(…), aparat(), histor() albo zKes(…). Bez internetu działa tak samo: wszystkie pliki trzyma sw.js. */
 const taSama=m=>{if(m.VER!==VER)throw Error('część z wersji '+m.VER);return m}; // na serwerze może już leżeć nowsza: dwóch wersji nie wolno mieszać, bo każda miałaby własne dane
 const potem=(plik,wez)=>{let p=null;const ja=()=>{if(p)return p;const wolno=setTimeout(()=>toast('Wolna sieć, jeszcze wczytuję'),4000);return p=plik().then(m=>wez(taSama(m))).finally(()=>clearTimeout(wolno)).catch(e=>{p=null;if(up.v)toast('Jest nowa wersja. Odśwież i spróbuj jeszcze raz',upGo,'Odśwież');else toast('Nie wczytała się część Szlifu. Sprawdź internet',()=>ja().then(()=>$('#fl')?flist():toast('Już jest, stuknij jeszcze raz'),()=>{}),'Spróbuj ponownie');throw e})};return ja};
-let DANIE,cechyNazw,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ALE,roznica,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,notkaTlo,slysze,niePokarm,rzadka,rzadkieTlo,zwykle1,planZ,uslysz,czytajBaze,rdzenieTlo,szukaj,TZ;
-let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.56.0'),m=>{({DANIE,cechyNazw,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ALE,roznica,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,notkaTlo,slysze,niePokarm,rzadka,rzadkieTlo,zwykle1,planZ,uslysz,czytajBaze,rdzenieTlo,szukaj,TZ}=m);ROZ=1}); // wpisane i podyktowane zdania; ROZ: już są
+let DANIE,cechyNazw,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,notkaTlo,slysze,niePokarm,rzadka,rzadkieTlo,zwykle1,planZ,uslysz,czytajBaze,rdzenieTlo,szukaj,TZ;
+let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.56.0'),m=>{({DANIE,cechyNazw,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,notkaTlo,slysze,niePokarm,rzadka,rzadkieTlo,zwykle1,planZ,uslysz,czytajBaze,rdzenieTlo,szukaj,TZ}=m);ROZ=1}); // wpisane i podyktowane zdania; ROZ: już są
 let dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO;
 const aparat=potem(()=>import('./aparat.js?v=1.56.0'),m=>{({dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
 let ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj;
@@ -736,12 +736,7 @@ const jednaR=t=>{const z=zdanie(t,KA);return z.length===1&&!z[0].brak&&(z[0].nam
 function rozniSie(s,meal){const n=nz(s),m=n.match(ROZW);if(!m||!ROZN.test(m[3])&&!ALE.test(m[3])||/^\S+ *$/.test(m[3]))return null;
   const L=/wczoraj/.test(n.slice(0,-m[3].length))?wczPoz(shift(cur,m[2]?-2:-1),m[1]?-1:meal):m[1]&&!/staremu/.test(n)?[0,1,2,3].flatMap(x=>zwPoz(x)):zwPoz(meal);if(!L.length)return null;L.forEach(x=>{x.zwA=null});
   return rozZ(L,s.slice(-m[3].length),meal,/wczoraj/.test(n)?'Wczoraj':MEALS[meal])}
-function rozZ(L,ko,meal,nikt){
-  const sl=L.map(x=>{const a=nz(x.name).split(/[^a-z]+/).filter(Boolean),k=a.findIndex((y,i)=>i&&/^(z|ze|na|w|we|po|do|bez)$/.test(y)),g=k<0||/^(piers|filet|udko|udo|kotlet|zupa|sos|pasta|sok|noga|podudzie)$/.test(a[0])?a:a.slice(0,k),r=y=>y.filter(w=>w.length>2).map(stem);return[r(g),r(a)]}),
-    ma=(w,c)=>{if(w.length<3)return[];if(c===2)return L.map((_,i)=>i).filter(i=>nz(L[i].name).split(/[^a-z]+/)[0]===w);const q=stem(w),f=j=>L.map((_,i)=>i).filter(i=>sl[i][j].some(y=>y===q||c&&y.slice(0,4)===q.slice(0,4))),o=f(c?1:0);if(o.length||c)return o;const z=zdanie(w,KA);return z.length===1&&z[0].name?L.map((_,i)=>i).filter(i=>L[i].name===z[0].name||rdz1(L[i].name)===rdz1(z[0].name)):[]};
-  const R=roznica(ko,ma,jednaR),Z=new Set(R.zdj),zo=L.filter((_,i)=>!Z.has(i)),wiec=R.ile||/\d|(^|[^a-z])(dwa|dwie|trzy|drug|jeszcze|wiecej|dodatkow|podwojn)/.test(nz(R.reszta));
-  if(!zo.length&&!R.obce.length&&!R.reszta)return[{brak:1,nic:1,meal,txt:nikt}];
-  return[...zo,...R.obce.map(t=>({brak:1,nic:3,meal,txt:t})),...R.reszta?zCz(R.reszta,meal).filter(x=>wiec||!zo.some(y=>y.name===x.name)):[]]} // „do ryżu dołożyłem masło”: ryż już jest
+const rozZ=(L,ko,meal,nikt)=>odejmij(L,ko,meal,nikt,{stem,rdz1,zd:t=>zdanie(t,KA),jednaR,zCz});
 function wczPoz(d,zM,do_=-1){const o=[];for(const i of day(d).items){if(zM>=0&&i.meal!==zM||!(i.kcal>=0))continue;const ml=do_>=0?do_:i.meal,y=o.find(x=>x.meal===ml&&x.name===i.name&&x.i.g===i.g&&x.i.kcal===i.kcal);if(y){if(!y.kc){y.g+=i.g;y.n++}else o.push({...y});continue}
     const g=i.g>0?i.g:100,u=q=>(+i[q]||0)*100/g;o.push({i,meal:ml,name:i.name,g,n:1,kc:i.g>0?0:1,kcal:u('kcal'),p:u('p'),f:u('f'),c:u('c'),sure:true})}return o}
 function jakWczoraj(t,meal){const s=t.trim().replace(/[.!]+$/,''),rz=rozniSie(s,meal),zk=nz(s).match(ZWK);if(rz)return rz;if(zk){const L=zk[1]?[0,1,2,3].flatMap(m=>zwPoz(m)):zwPoz(meal),b=zk[2]||zk[3];
@@ -751,16 +746,7 @@ function jakWczoraj(t,meal){const s=t.trim().replace(/[.!]+$/,''),rz=rozniSie(s,
   if(!o.length)o.push({brak:1,nic:1,meal,txt:m[2]?'Przedwczoraj':'Wczoraj'});
   return zReszta(s,o,m[3],m[4],meal,m[2]?'Przedwczoraj':'Wczoraj')}
 /* „resztki z obiadu”, „wczorajsze leczo i chleb” (resztki w core/kuchnia.js): ten sam garnek, te same gramy. Danie po nazwie tylko wtedy, gdy garnek tak nazwano; sp: bez zdania w środku */
-function zGarn(s,meal,sp){let R=resztki(s);if(!R){const m=!sp&&/^(.+?)(?:,| i| oraz| plus)(?: (?:do tego|potem))? ((?:reszt|wczorajsz|dokładk|połow)\S* .+)$/iu.exec(s),L=m&&zGarn(m[2],meal);return L?[...zCz(m[1],meal),...L]:null}
-  const D=d=>day(shift(cur,-d)).items.filter(i=>i.kcal>=0),w=R.co.map(stem),ma=i=>typeof i.gar==='string'&&w.every(x=>nz(i.gar).split(' ').some(y=>stem(y)===x));let L=D(R.dni),nic=0;const M=m=>MEALS[m]?m:3;if(R.na>=0)meal=M(R.na);if(R.pos>=0)R.pos=M(R.pos);
-  if(R.pos>=0){L=L.filter(i=>i.meal===R.pos);if(!L.length&&!R.dni)L=D(1).filter(i=>i.meal===R.pos)}
-  if(R.gole&&!L.some(i=>i.gar))L=D(1);
-  if(w.length)L=L.filter(ma);else if(R.pos<0||!R.dni&&L.some(i=>i.gar)){const g=L.filter(i=>i.gar).pop();L=g?L.filter(i=>i.gar===g.gar&&i.meal===g.meal):[]}
-  if(!L.length){if(R.gole&&!sp)return[{brak:1,meal,txt:s}];if(w.length||R.pos<0||!R.dni||R.kon)return null;nic=1}
-  if(w.length){const g=L[L.length-1];L=L.filter(i=>i.meal===g.meal)}
-  if(nic&&R.roz)return null;const o=[];for(const i of L){const g=i.g>0?i.g:100,u=q=>(+i[q]||0)*100/g,y=o.find(x=>x.name===i.name&&x.i.g===i.g&&!x.kc);if(y&&R.razy>=1){y.g+=g*R.razy;y.n+=R.razy}else o.push({i,meal,name:i.name,g:g*R.razy,n:R.razy>1?R.razy:1,kc:i.g>0?0:1,kcal:u('kcal'),p:u('p'),f:u('f'),c:u('c'),sure:true})}
-  if(R.roz)return rozZ(o,R.kon,meal,R.dni?'Wczoraj':MEALS[R.pos]||'Dziś');
-  return[...nic?[{brak:1,nic:1,meal,txt:R.dni>1?'Przedwczoraj':'Wczoraj'}]:o,...R.kon?zCz(R.kon,meal):[]]}
+const zGarn=(s,meal,sp)=>resztkiZ(s,meal,sp,{dzien:d=>day(shift(cur,-d)).items,stem,MEALS,zCz,rozZ});
 /* koniec zdania po „jak wczoraj” i „jak zwykle”: „bez chleba”, „i banan” */
 function zReszta(s,o,bez,kon,meal,nikt='Wczoraj'){let c=kon?s.slice(-kon.length):'',L=o;if(bez){c=c.split(/\s*(?:,|\+|\s(?:i|oraz|ani|plus)\s)\s*/i).filter((x,j)=>{const n=nz(x).replace(/^bez /,''),w=[rdz1(n),...zdanie(n,KA).filter(z=>z.name).map(z=>rdz1(z.name))],zo=L.filter(q=>!q.name||!nz(q.name).split(/[^a-z]+/).some(y=>y.length>2&&w.includes(stem(y)))),ten=zo.length<L.length;L=zo;return j&&!ten&&!/^bez /.test(nz(x))}).join(', ')} // „bez chleba i masła, za to z bananem”: co było wczoraj, wypada, reszta dochodzi
   return[...L,...c?zCz(c,meal):L.length?[]:[{brak:1,nic:1,meal,txt:nikt}]]}

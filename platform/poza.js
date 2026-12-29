@@ -8,11 +8,12 @@ export const wPamieci=async()=>{try{return(await Promise.all(PLIKI.map(p=>caches
 // najkrótszy moduł z instrukcją SIMD: bez niej model nie ruszy, więc nie ma po co pobierać
 const SIMD=new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]);
 const siec=e=>Object.assign(new Error(e),{siec:1});
+const naCzas=p=>{let t;return Promise.race([p,new Promise((_,nie)=>{t=setTimeout(()=>nie(new Error('cisza w sieci')),2e4)})]).finally(()=>clearTimeout(t))}; // 20 s bez jednego bajtu: sieć wisi
 async function pobierz([adres,bajty],postep){ // postęp z odebranych bajtów, bo serwer kompresuje pliki i Content-Length bywa mniejsze
-  let r;try{r=await fetch(adres)}catch(e){throw siec(adres)}
+  let r;try{r=await naCzas(fetch(adres))}catch(e){throw siec(adres)}
   if(!r.ok||!r.body)throw siec(adres+' '+r.status);
   const o=new Uint8Array(bajty),c=r.body.getReader();let i=0;
-  for(;;){let q;try{q=await c.read()}catch(e){throw siec(adres)}
+  for(;;){let q;try{q=await naCzas(c.read())}catch(e){throw siec(adres)}
     if(q.done)break;if(i+q.value.length>bajty)throw siec('rozmiar '+adres);o.set(q.value,i);i+=q.value.length;postep(q.value.length)}
   if(i!==bajty)throw siec('rozmiar '+adres);return o;
 }

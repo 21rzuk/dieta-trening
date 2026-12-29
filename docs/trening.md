@@ -37,7 +37,7 @@ W trakcie treningu:
 
 `core/miesnie.js` (od 1.51.1) ma jedną mapę: ćwiczenie po nazwie → partia główna i pomocnicze, z dziesięciu (klatka, plecy, barki, biceps, triceps, czwórki, dwójki, pośladki, łydki, brzuch). Seria robocza to 1 dla głównej i 0,5 dla pomocniczej. Rozgrzewka się nie liczy: to seria przed najcięższą, lżejsza niż 75% najcięższej (nie dotyczy podciągania i dipów). Cardio i nieznane ćwiczenia są pomijane.
 
-- Na górze „Wszystkie ćwiczenia” w Progresie: serie z ostatnich 7 dni i zwykła liczba, czyli średnia z 4 wcześniejszych tygodni (kreska na pasku). Przy historii krótszej niż dwa pełne wcześniejsze tygodnie zwykłej liczby nie ma. To porównanie z własnym zwyczajem, bez norm.
+- Wiersz „Serie na partię” pod Progresem na Treningu (`partieB` w `ui/partie.js`): serie z ostatnich 7 dni i zwykła liczba, czyli średnia z 4 wcześniejszych tygodni (kreska na pasku). Przy historii krótszej niż dwa pełne wcześniejsze tygodnie zwykłej liczby nie ma. To porównanie z własnym zwyczajem, bez norm.
 - W podsumowaniu treningu najwyżej jedno zdanie: „Plecy: ostatnio 9 dni temu, zwykle co 4.” (`lezy`, progi w `LEZY`). Partia musi mieć co najmniej 5 dni treningowych w 70 dniach, zwykły odstęp to mediana przerw, a obecna przerwa ma być co najmniej 1,75 raza dłuższa, o 3 dni lub więcej i nie dłuższa niż 28 dni. W tym czasie muszą być co najmniej dwa inne dni treningowe, więc po urlopie jest cisza. O tej samej przerwie mówi raz.
 
 Test: `tests/partie.js`.

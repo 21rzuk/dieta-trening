@@ -1,6 +1,7 @@
 // NIE SCALAĆ. Szlif z ikony na symulatorze: brak sieci, aktualizacja urwana i zawieszona, przejście z 1.52.0 na wersję z tej gałęzi.
 const fs=require('fs'),path=require('path'),STARA='claude/wersja-1520',NOWA='claude/nastepna';
-module.exports=async P=>{const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,start,stop,czysta,karty,oddaj}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
+module.exports=async P=>{ // próba 2
+  const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,start,stop,czysta,karty,oddaj}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
   const wynik=[],W=(n,co,d)=>{wynik.push([n,co,d]);log('WYNIK '+n+' | '+co+' | '+(typeof d==='string'?d:JSON.stringify(d)))};
   const stan=()=>strona(8123,()=>{const s=document.querySelector('script[type=module]'),v=document.querySelector('#v');return{ikona:!!navigator.standalone,ver:s?s.getAttribute('src').split('?v=')[1]:'',nav:!!document.querySelector('#nav [aria-current=true]'),skyr:/Skyr naturalny/.test(v?v.innerText:''),ctrl:!!navigator.serviceWorker.controller,log:(window.__log||[]).slice(-3)}});
   const naIkone=async()=>{ // Safari → Udostępnij → Do ekranu początkowego
@@ -31,7 +32,8 @@ module.exports=async P=>{const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,s
   // czeka na zabezpieczenie wątku aplikacji (pamięć „szlif-poprzednia”), najwyżej 20 minut
   for(let i=0;i<40;i++){await serwuj(NOWA);if(/szlif-poprzednia/.test(fs.readFileSync(path.join(P.root(),'sw.js'),'utf8')))break;if(process.env.BEZ_CZEKANIA)break;await sleep(30000)}
   const NV=fs.readFileSync(path.join(P.root(),'ui/app.js'),'utf8').match(/const VER='([\d.]+)'/)[1];log('nowa wersja: '+NV);
-  await serwuj(STARA);await czysta();if(!(await ikona()).length)await naIkone();const jest=await ikona();log('ikona',jest);if(!jest.length)throw new Error('ikona nie powstała');
+  await serwuj(STARA);await czysta();for(let i=0;i<12;i++)try{await pilot('dom');break}catch(e){log('czekam na palec: '+e.message);if(i===11)throw e}
+  if(!(await ikona()).length)await naIkone();const jest=await ikona();log('ikona',jest);if(!jest.length)throw new Error('ikona nie powstała');
   await przyp(1,'przejście z 1.52.0, dobra sieć',async()=>{await telefon(STARA);await serwuj(NOWA);W(1,'otwarcie',await otworz());W(1,'nowa wersja',await aktualna(NV));await sleep(20000);log('pamięć',await pamiec());await stop();W(1,'potem bez sieci',await otworz());await shot('1-bez-sieci');await rzeczy(1);await trening(1)});
   await przyp(2,'przejście z 1.52.0, sieć zawiesza się na jednym pliku',async()=>{await telefon(STARA);await serwuj(NOWA);siec.wisi=/core\/foods\.js/;const s=await otworz(75000);W(2,'otwarcie, sieć milczy',s);await shot('2-wisi');log('pamięć',await pamiec().catch(String));await rzeczy(2);siec.wisi=null;await sleep(15000);W(2,'sieć odżyła przy otwartej stronie',await stan().catch(String));W(2,'nowa wersja sama',await aktualna(NV,60000));await shot('2-odzyla');await stop();W(2,'zamknięte i otwarte całkiem bez sieci',await otworz());await shot('2-bez-sieci');siec.wisi=null;await start();W(2,'sieć wróciła, otwarcie',await otworz());W(2,'nowa wersja',await aktualna(NV,90000))});
   await przyp(3,'przejście z 1.52.0, plik urwany w połowie',async()=>{await telefon(STARA);await serwuj(NOWA);siec.urwij=/core\/foods\.js/;W(3,'otwarcie, plik urywany',await otworz(30000));await shot('3-urwane');await stop();W(3,'potem bez sieci',await otworz());siec.urwij=null;await start();W(3,'sieć wróciła, otwarcie',await otworz());W(3,'nowa wersja',await aktualna(NV,90000))});

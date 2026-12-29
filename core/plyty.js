@@ -1,6 +1,7 @@
 /* PŁYTY: z historii treningów robi dyskografię. Bez DOM i bez losowości; z zewnątrz tylko lista ćwiczeń.
    Tytuł zależy tylko od tego treningu i wcześniejszych, więc nowa płyta nigdy nie zmienia tytułów starych. */
 import { zPamiecia } from './util.js?v=1.53.0';
+import { jp } from './trening.js?v=1.53.0';
 
 import { CW } from './cwiczenia.js?v=1.53.0';
 
@@ -60,10 +61,10 @@ const BAR = /wyciskanie sztangi na|przysiad ze|martwy|wiosłowanie sztangą/;
 
 /** „102,5 × 6”, „+20 × 5”, „8 powt.” */
 export function setTxt(name, w, r) {
-  w = num(w); r = num(r);
-  if (!(w > 0)) return r > 0 ? `${r} powt.` : '';
+  w = num(w); r = num(r); const j = jp(name); // plank: „45 s”, a nie „45 powt.”
+  if (!(w > 0)) return r > 0 ? `${r} ${j}` : '';
   const k = (isBwx(name) ? '+' : '') + kgTxt(w);
-  return r > 0 ? `${k} × ${r}` : `${k} kg`;
+  return r > 0 ? `${k} × ${r}${j === 's' ? ' s' : ''}` : `${k} kg`;
 }
 
 /* ---------- miara: szacowany maks (Epley) ---------- */

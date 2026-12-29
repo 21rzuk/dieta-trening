@@ -167,6 +167,8 @@ Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięc
 
 `tests/klocki.js` sprawdza plan z klocków: liczby palcem, zamianę, kolejność i przenoszenie na inny plan za uchwyt, nowy plan z listy, śledzone ćwiczenia i „Cofnij”. Przewijanie przy krawędzi trzeba jeszcze obejrzeć w symulatorze iPhone'a, bo Chromium nie ma jego przewijania.
 
+`tests/poprawki-listy.js` sprawdza listę ze zdania, na której ktoś coś poprawił: usunięta rzecz, inna ilość, zamiana i liczba osób zostają po zmianie posiłku w tytule, po dojściu dużej bazy i po dopisaniu czegoś do zdania, a nowe zdanie zaczyna od zera.
+
 `tests/plan-zdanie.js` sprawdza „Nowy plan” z tekstu: 29 wymyślonych planów (dyktowane, notatki, tabelki, dni) odczytanych co do serii, każdą nazwę z listy ćwiczeń, śmieci zamiast planu, a na ekranie poprawki, które zostają przy dalszym dyktowaniu, zapis, Cofnij i układanie z listy. `silnik` puszcza samo czytanie tekstu.
 
 `tests/sedzia.js` sprawdza Sędziego: liczenie na wymyślonym szkielecie (ruchy, połówki, zmiana ćwiczenia, cztery klatki na sekundę), a na ekranie z podstawionym aparatem wpisanie serii, poprawki, Cofnij, brak zgody, przerwane pobieranie, za wolny telefon, głos po polsku i angielsku. Na końcu prawdziwy model ogląda `sedzia.webm`, film z postacią 3D (figura z ara3d-data, CC0), i działa po odłączeniu internetu.

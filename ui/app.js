@@ -34,6 +34,7 @@ import {calyDzien,karta,kartaInit,nastepnyPosilek,poprawki,popraw,wpiszProp,zest
 import {akcje as sladA,otworz as sladOtw,sladyInit} from './slady.js?v=1.52.0';
 import {bezSladow,saSlady} from '../core/slad.js?v=1.52.0';
 import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.52.0';
+import {polacz,toKopia} from '../core/kopia.js?v=1.52.0';
 import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.52.0';
 /* Rzadkie części wczytują się po stuknięciu, które ich potrzebuje, a nazwy stąd dostają wartość dopiero wtedy. Dzięki temu przy otwarciu jest o połowę mniej kodu.
    Kto sięga po taką nazwę w nowym miejscu, zaczyna od rozum().then(…), aparat(), histor() albo zKes(…). Bez internetu działa tak samo: wszystkie pliki trzyma sw.js. */
@@ -1668,12 +1669,11 @@ const A={
   },
   imp(){sheet('Wczytaj kopię',`<label class="btn sec2 wide" for="imf" id="imn" style="margin:0;font-size:17px;cursor:pointer">Wybierz plik z kopią</label><input id="imf" type="file" hidden><label for="imt">Albo wklej treść kopii</label><textarea id="imt" style="min-height:120px"></textarea><button class="btn wide" style="margin-top:12px" data-a="impGo">Wczytaj i połącz z obecnymi danymi</button>`)},
   async impGo(){let f=$('#imf').files[0],t='';
-    try{t=f?await f.text():$('#imt').value;const o=JSON.parse(t);if(!o||typeof o!=='object'||!KINDS.some(k=>o[k]&&typeof o[k]==='object'))throw 0;wJezyku(o);let n=0;
-      for(const k of KINDS)for(const id of Object.keys(o[k]||{})){const a=S[k][id],b=o[k][id];if(b&&typeof b==='object'&&(!a||(b.u||0)>=(a.u||0))){S[k][id]=b;n++}}
-      if(o.settings&&(o.settings.u||0)>=(S.settings.u||0))S.settings={...DEF,...o.settings};
-      fixS();persist();close();render();toast('Wczytano '+pl(n,'wpis','wpisy','wpisów'));
+    try{t=f?await f.text():$('#imt').value;const o=JSON.parse(t);if(!toKopia(o))throw 0;
+      const{stan,n}=polacz(S,wJezyku(o)),was=JSON.stringify(S),po=x=>{setS(x);fixS();persist();render()}; // najpierw całość na boku, potem jedna zamiana i jeden zapis: przerwanie w środku nie zostawia połowy
+      po(stan);close();toast('Wczytano '+pl(n,'wpis','wpisy','wpisów'),()=>po(JSON.parse(was)));
     }catch(e){if(/[,;\t]/.test(t.slice(0,300).split('\n')[0])&&!/^\s*[{[]/.test(t)&&await hsPlik(f?await f.arrayBuffer():t))return; // plik z treningami z innej aplikacji
-      toast('To nie wygląda na kopię danych')}
+      toast(/^\s*\{/.test(t)?'Ten plik jest ucięty albo uszkodzony. Twoje wpisy są bez zmian':'To nie wygląda na kopię danych')}
   }
 };
 let rep=null; // przytrzymanie − albo +: krok powtarza się coraz szybciej; klik po przytrzymaniu już nic nie dodaje

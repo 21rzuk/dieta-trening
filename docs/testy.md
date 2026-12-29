@@ -13,6 +13,7 @@ node tests/etykieta.js light
 node tests/powitanie.js light
 node tests/zapis.js
 node tests/zapis-kawalki.js
+node tests/kopia.js
 node tests/rok.js light
 node tests/cele.js
 node tests/progres.js

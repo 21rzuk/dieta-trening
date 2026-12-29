@@ -30,8 +30,9 @@ const otworz=async s=>{const c=await b.newContext({viewport:{width:390,height:84
 dane({},S=>{for(let i=25;i>18;i--)delete S.days[shift(today(),-i)].weight});let{c,p}=await otworz(stan());
 const x=await p.evaluate(()=>{const s=document.querySelector('svg.ch'),X=[...s.querySelectorAll('circle')].map(e=>+e.getAttribute('cx')),q=document.querySelector('.wykW').getBoundingClientRect();return{X,l:s.querySelectorAll('polyline').length,t:[...document.querySelectorAll('.wtr p')].map(e=>e.textContent.replace(/\u00a0/g,' ')),ok:q.right<=innerWidth}});
 const R1=x.X.slice(1).map((v,i)=>v-x.X[i]),mn=Math.min(...R1),mx=Math.max(...R1);ok(x.X.length===38&&x.l===1&&Math.abs(mx/mn-8)<.6,`kropki według dat: tydzień przerwy to ${(mx/mn).toFixed(1)} raza szerszy odstęp`);
-ok(x.t.length===2&&/^−\d(,\d)? kg na tydzień$/.test(x.t[0])&&/^Naprawdę spalasz ok\. \d{4} kcal dziennie$/.test(x.t[1])&&x.ok,'pod wykresem dwie liczby: '+x.t.join(' | '));
+ok(x.t.length===2&&/^−\d(,\d)? kg na tydzień$/.test(x.t[0])&&/^Z wpisów: spalasz ok\. \d{4} kcal dziennie$/.test(x.t[1])&&x.ok,'pod wykresem dwie liczby: '+x.t.join(' | '));
 if(process.env.ZRZUTY)await p.screenshot({path:`${process.env.ZRZUTY}/waga-${arg}.png`});await c.close();
 dane({},S=>{S.settings.kcal=0;let i=0;for(const k of Object.keys(S.days).sort()){S.days[k].weight=[82,82.6,81.6,82.3][i++%4]}});({c,p}=await otworz(stan()));ok(await p.locator('svg.ch').count()===1&&await p.locator('.wtr').count()===0,'stała waga, bez celu: sam wykres, bez liczb i bez komunikatu');await c.close();
+dane({},S=>{for(const k of Object.keys(S.days).sort().slice(0,-1))delete S.days[k].weight});({c,p}=await otworz(stan()));ok(await p.locator('.wykW').count()===0&&/Ostatnia waga\. Wykres po drugim ważeniu\./.test(await p.locator('.wst').textContent()),'jedno ważenie: bez wykresu, ale wiadomo, kiedy będzie');await c.close();
 ok(!errs.length,'bez błędów strony '+errs.join(' | '));await b.close()}
 console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

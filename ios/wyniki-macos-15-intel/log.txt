@@ -33,3 +33,11 @@
 3260.7 WYNIK 2 | zamknięte i otwarte całkiem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":17681}
 3294.4 WYNIK 2 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22306}
 3294.9 WYNIK 2 | nowa wersja | jest 1.53.0 po 0 s
+3299.2 --- 3. przejście z 1.52.0, plik urwany w połowie
+3300.3 serwuję claude/wersja-1520 5408b40
+3344.7 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+3345.9 serwuję claude/nastepna 2e3eafb
+3379.2 WYNIK 3 | otwarcie, plik urywany | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":27195}
+3404.6 WYNIK 3 | potem bez sieci | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":16817}
+3425.8 WYNIK 3 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":16089}
+3425.8 WYNIK 3 | nowa wersja | jest 1.53.0 po 0 s

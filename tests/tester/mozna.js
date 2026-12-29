@@ -113,7 +113,7 @@ function noweNazwy(NS,SL,a,b){const M=new Map();NS.forEach((q,i)=>{const z=a[i]&
   mow(`${vs} → ${vn}: ${powody.length?'':'pliki w porządku, '}zdań ${Q.length}${NS.length?`, słów z nowych nazw ${NS.length}`:''}`);
   // cztery rdzenie: aktualizacja głównie czeka, więc idzie obok zadań; reszta po kolei, bo każda część sama zajmuje cały procesor
   const[akt,zn,zs,dw]=await Promise.all([odcisk(STARA)===odcisk(NOWA)||vs===vn?null:program('proby/stara-nowa.js',[STARA,NOWA]).then(r=>{mow(`aktualizacja z ${vs} i praca bez internetu`);return r}),czesc(NOWA,'zadania w nowej wersji',ZADANIA),czesc(STARA,'zadania w starej wersji',ZADANIA),czesc(NOWA,'podwójne stuknięcia',DWA)]);
-  if(akt&&akt.kod)powod('Aktualizacja albo praca bez internetu nie działa',(akt.t.match(/^ŹLE: (.*)$/m)||[,(akt.za||akt.t||'brak odpowiedzi').trim().split('\n').pop()])[1].split(' | '));
+  if(akt&&akt.kod)powod('Aktualizacja albo praca bez internetu nie działa',(akt.t.match(/^ŹLE: (.*)$/m)||[,(akt.za||akt.t||'brak odpowiedzi').trim().split('\n')[0]])[1].split(' | '));
   if(zn&&zs)zadania(zs.czasy,zn.czasy);const en=await czesc(NOWA,'ekrany nowej wersji',EKRANY),es=await mapaStarej(STARA);if(en&&es)ekrany(es.mapa,en.mapa);
   const[a,b]=await Promise.all([wypowiedzi(STARA,[...Q,...NS],'zdania w starej wersji'),wypowiedzi(NOWA,[...Q,...NS],'zdania w nowej wersji')]);slowa(Q,a,b);noweNazwy(NS,SL,a.W.slice(Q.length),b.W.slice(Q.length));
   const lo=await czesc(NOWA,'klikanie na oślep',LOSOWO);usterki([zn,dw,en,lo].filter(Boolean).flatMap(c=>c.lista),zs?zs.lista:[]);for(const c of[en,es])if(c&&c.urwane.length>c.akcje*.05)niepewne.push(`Ekrany ${c.wersja}: ${c.urwane.length} z ${c.akcje} dróg się nie powtórzyło, np. ${c.urwane[0]}`);

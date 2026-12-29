@@ -3,7 +3,8 @@
 import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.51.1';
 import {S,day,wsorted} from './state.js?v=1.51.1';
 import {sily} from './niezrobione.js?v=1.51.1';
-export const EXLIB=['Wyciskanie sztangi na ławce','Wyciskanie hantli na skosie','Wyciskanie żołnierskie (OHP)','Rozpiętki na maszynie','Pompki na poręczach','Wznosy bokiem','Prostowanie ramion na wyciągu','Wyciskanie francuskie','Martwy ciąg','Podciąganie na drążku','Wiosłowanie sztangą','Wiosłowanie hantlem','Ściąganie drążka wyciągu','Face pull','Uginanie ramion ze sztangą','Uginanie ramion z hantlami','Przysiad ze sztangą','Przysiad bułgarski','Wypychanie na suwnicy','Martwy ciąg rumuński','Hip thrust','Uginanie nóg leżąc','Prostowanie nóg siedząc','Wspięcia na palce','Plank','Allahy','Unoszenie nóg w zwisie','Wyciskanie sztangi na skosie','Wyciskanie hantli siedząc','Wyciskanie Arnolda','Wznosy bokiem na wyciągu','Rozpiętki na bramie','Prostowanie ramion z linkami','Prostowanie ramion nad głową','Podciąganie chwytem neutralnym','Wiosłowanie na wyciągu dolnym','Wiosłowanie T-sztangą','Wiosłowanie na maszynie','Ściąganie drążka wąsko','Narciarz na wyciągu','Odwrotne rozpiętki na wyciągu','Uginanie młotkowe','Uginanie hantli na skosie','Uginanie na modlitewniku','Landmine press'];
+import {CW} from './cwiczenia.js?v=1.51.1';
+export const EXLIB=CW; // jedna lista: core/cwiczenia.js
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
 {name:'Push, pull, nogi, góra',ile:'4 dni',days:[
@@ -57,19 +58,19 @@ export const goalTxt=(n,reps)=>n+' × '+String(reps).replace(/\s*-\s*/,'–');
       od 21 dni w głównych ćwiczeniach ok. 95% ('poprz'), a zaraz po takim treningu dawny ciężar ('zprz'). Lżejszy trening po przerwie nie jest porażką.
       „Trzymaj ciężar” wygrywa: ciężar stoi. Ćwiczenie robione zwykle co 2–3 tygodnie nie ma przerwy.
    Cel zapisuje się w ćwiczeniu treningu (tw, tr, why), więc silnik wie, co było zadane i czy wyszło. */
-export const STEPS=[[/^Wznosy bokiem$/,1],[/Face pull|Prostowanie ramion|Rozpiętki na bramie|Wznosy bokiem na wyciągu|Narciarz|Odwrotne/,1.25]];
+export const STEPS=[[/^Wznosy (bokiem$|bokiem siedząc|przodem)|^Odwrotne rozpiętki z hantlami/,1],[/^(Uginanie|Odwodzenie nogi|Odrzut nogi|Skręty).* na wyciągu|Pallof|Kickback|Face pull|Prostowanie ramion|Rozpiętki na bramie|Wznosy bokiem na wyciągu|Narciarz|Odwrotne/,1.25]];
 export const stepDef=n=>{for(const[re,v]of STEPS)if(re.test(n))return v;return STEP};
 export const stepFor=n=>{const o=((S.settings||{}).stp||{})[nz(n)];return o>0?o:stepDef(n)}; // krok ćwiczenia: nauczony z treningów (core/nauka.js) albo domyślny
-export const MAIN=/ławce|skosie|OHP|Przysiad ze|Martwy|Wiosłowanie sztangą|Podciąganie na drążku|(hantli|sztangi) siedząc/; // ciężkie wielostawowe: odbudowa formy i dłuższa przerwa
+export const MAIN=/^(?!Brzuszki|Rozpiętki|Wiosłowanie hantlami).*(ławce|skosie|OHP|Przysiad ze|Martwy|Wiosłowanie sztangą|Podciąganie na drążku|(hantli|sztangi) siedząc)/; // ciężkie wielostawowe: odbudowa formy i dłuższa przerwa
 export const fl=(x,st)=>Math.max(0,Math.floor(x/st+1e-9)*st),kg=x=>String(Math.round(x*100)/100).replace('.',',');
 // Podciąganie i dipy: w dzienniku ciężar to dociążenie, więc do liczenia siły dodaje się ostatnią zapisaną wagę ciała.
-export const BWX=/Podciąganie|poręczach|Dipy/;
+export const BWX=/Podciąganie(?! austral)|poręczach|Dipy/;
 // Ćwiczenia ze sprzętem: puste kg to brak wpisu, a nie „masa ciała”. Szlif prosi o ciężar przy odhaczaniu serii, a serie zapisane kiedyś
 // bez niego pomija w celach. Wpisane 0 znaczy naprawdę bez ciężaru, np. hip thrust z samą masą ciała.
-export const LOADED=/sztang|hantl|gryf|maszyn|wyciąg|suwnic|link|bram|smith|kettl|landmine|hip thrust|modlitewnik|młotkow|martwy ciąg|wiosłowanie|wyciskanie|rozpiętki|wznosy(?! nóg)|face pull|ściąganie|narciarz|allahy|uginanie|prostowanie (ramion|nóg)|francuskie|arnolda/i;
+export const LOADED=/sztang|hantl|gryf|maszyn|wyciąg|suwnic|link|bram|smith|kettl|landmine|hip thrust|modlitewnik|młotkow|martwy ciąg|wiosłowanie|wyciskanie|rozpiętki|wznosy(?! nóg)|face pull|ściąganie|narciarz|allahy|uginanie|prostowanie (ramion|nóg)|francuskie|arnolda|push press|rack pull|spider|pallof/i;
 // Ćwiczenia, które umie liczyć Sędzia (core/sedzia.js), po nazwie. Skos, modlitewnik, Hack i jednonóż mają inny ruch, więc ich tu nie ma.
 const SEDZ=[['lawka',/^(?!.*(skos|maszyn|francus|głow)).*(wyciskanie (sztangi |hantli )?(na ławce|leżąc|wąsko)|na ławce.*wyciskanie|^ława\b)/i],['przysiad',/^(?!.*(bułgar|hack|wykro|jednonóż|na jednej)).*przysiad/i],['ciag',/^(?!.*(jednonóż|na jednej)).*martwy ciąg/i],
-  ['ohp',/^(?!.*(maszyn|leżąc|francus)).*(żołniersk|OHP|(sztangi|hantli) (siedząc|stojąc)|wyciskanie.*nad głowę|Arnolda)/i],['drazek',/^(?!.*(sztang|hantl)).*podciąganie/i],['bok',/^(?!.*(wyciąg|maszyn)).*wznosy bokiem/i],
+  ['ohp',/^(?!.*(maszyn|leżąc|francus)).*(żołniersk|OHP|(sztangi|hantli) (siedząc|stojąc)|wyciskanie.*nad głowę|Arnolda)/i],['drazek',/^(?!.*(sztang|hantl|austral)).*podciąganie/i],['bok',/^(?!.*(wyciąg|maszyn)).*wznosy bokiem/i],
   ['uginanie',/^(?!.*(nóg|nog|skos|modlitew|maszyn)).*uginanie/i],['pompka',/^(?!.*(poręcz|maszyn|tyłem)).*pompki/i]];
 export const sedzR=n=>(SEDZ.find(x=>x[1].test(n))||[])[0];
 export const noKg=(n,w)=>String(w??'').trim()===''&&LOADED.test(n)&&!BWX.test(n);
@@ -80,7 +81,7 @@ export const holdOn=n=>!!(((S.settings||{}).hold||{})[nz(n)]); // „Trzymaj ci�
 export const bw=()=>{const k=Object.keys(S.days).filter(k=>num(S.days[k].weight)>0).sort().pop();return k?num(S.days[k].weight):0};
 export const ld=n=>BWX.test(n)?(bw()||null):0; // null: ćwiczenie z masą ciała, a wagi ciała jeszcze nie ma
 // Sztanga olimpijska (gryf 20 kg): pod ciężarem roboczym podpowiedź, ile założyć na stronę, a w głównych bojach rozgrzewka.
-export const BAR=/sztang|OHP|martwy ciąg|hip thrust/i,NOBAR=/T-sztang|łaman|\bEZ\b|[Uu]ginanie/; // uginanie: zwykle stałe sztangielki albo łamana
+export const BAR=/sztang|OHP|martwy ciąg|hip thrust/i,NOBAR=/T-sztang|łaman|\bEZ\b|[Uu]ginanie|hantl|maszyn/; // uginanie: zwykle stałe sztangielki albo łamana
 export const PLATES=[25,20,15,10,5,2.5,1.25];
 export const plates=x=>{const o=[];for(const p of PLATES)while(x>=p-1e-9){o.push(p);x-=p}return x>1e-6?'':o.map(kg).join(' + ')}; // krążki na jedną stronę, od największych
 export function warm(n,w,juz){ // tekst pod ćwiczeniem: rozgrzewka (50%, 70%, 85% w dół do 2,5 kg) i ciężar na stronę gryfu z krążkami; '' gdy nie dotyczy; juz: seria robocza już była, więc bez rozgrzewki
@@ -102,15 +103,18 @@ export const restDef=n=>MAIN.test(n)?S.settings.restM||150:S.settings.rest||90; 
 export const restFor=n=>{const x=(S.settings.rx||{})[nz(n)];return x>0?x:restDef(n)}; // przerwa ćwiczenia: nauczona z treningów (albo ustawiona ręką w starszej wersji)
 export const exReps=e=>e.reps||String(e.goal||'').split('×')[1]||''; // zakres powtórzeń ćwiczenia w treningu (starsze treningi mają go tylko w opisie celu)
 // Zamienniki, gdy sprzęt jest zajęty: podobne ćwiczenia na te same mięśnie
-export const ALT=[[/na ławce/,['Wyciskanie hantli na ławce','Wyciskanie sztangi na skosie','Wyciskanie hantli na skosie','Pompki na poręczach','Rozpiętki na maszynie']],
-  [/skosie/,['Wyciskanie hantli na skosie','Wyciskanie sztangi na skosie','Wyciskanie hantli na ławce','Rozpiętki na bramie']],
+export const ALT=[[/^(?!Brzuszki|Wiosłowanie).*na ławce/,['Wyciskanie hantli na ławce','Wyciskanie sztangi na skosie','Wyciskanie hantli na skosie','Pompki na poręczach','Rozpiętki na maszynie']],
+  [/^(?!Uginanie|Rozpiętki).*skosie/,['Wyciskanie hantli na skosie','Wyciskanie sztangi na skosie','Wyciskanie hantli na ławce','Rozpiętki na bramie']],
   [/OHP|hantli siedząc|Arnolda|Landmine/,['Wyciskanie hantli siedząc','Wyciskanie Arnolda','Landmine press','Wyciskanie żołnierskie (OHP)']],
   [/Przysiad|suwnic|Prostowanie nóg/,['Wypychanie na suwnicy','Przysiad bułgarski','Przysiad ze sztangą','Prostowanie nóg siedząc']],
   [/Martwy|Hip thrust|Uginanie nóg/,['Martwy ciąg rumuński','Hip thrust','Uginanie nóg leżąc','Martwy ciąg']],
-  [/Wiosłowanie/,['Wiosłowanie hantlem','Wiosłowanie na wyciągu dolnym','Wiosłowanie na maszynie','Wiosłowanie T-sztangą','Wiosłowanie sztangą']],
+  [/Wiosłowanie(?! do brody)/,['Wiosłowanie hantlem','Wiosłowanie na wyciągu dolnym','Wiosłowanie na maszynie','Wiosłowanie T-sztangą','Wiosłowanie sztangą']],
   [/Podciąganie|Ściąganie/,['Ściąganie drążka wyciągu','Podciąganie chwytem neutralnym','Ściąganie drążka wąsko','Podciąganie na drążku']],
   [/Wznosy|Face pull|Odwrotne/,['Wznosy bokiem','Wznosy bokiem na wyciągu','Face pull','Odwrotne rozpiętki na wyciągu']],
   [/Prostowanie ramion|francuskie|poręczach/,['Prostowanie ramion na wyciągu','Prostowanie ramion z linkami','Prostowanie ramion nad głową','Wyciskanie francuskie','Pompki na poręczach']],
+  [/^Rozpiętki/,['Rozpiętki na maszynie','Rozpiętki na bramie','Rozpiętki z hantlami','Rozpiętki z hantlami na skosie']],
+  [/Wykroki|Zakroki|Wejścia/,['Przysiad bułgarski','Wykroki z hantlami','Zakroki z hantlami','Wejścia na skrzynię z hantlami']],
+  [/Wspięcia/,['Wspięcia na palce','Wspięcia na palce siedząc','Wspięcia na palce na suwnicy']],
   [/Uginanie (ramion|hantli|na mod)|młotkowe/,['Uginanie ramion ze sztangą','Uginanie ramion z hantlami','Uginanie młotkowe','Uginanie na modlitewniku']]];
 export const alts=n=>{const o=new Set;for(const[re,l]of ALT)if(re.test(n))l.forEach(x=>o.add(x));o.delete(n);return[...o].slice(0,8)};
 const SEK=/\d\s*s$/i,naS=n=>/^plank/i.test(n)||Object.values(S.routines).some(p=>(p.ex||[]).some(e=>SEK.test(e.reps)&&same(e.name,n))); // ćwiczenie na czas: plank albo zakres „30-45 s” w planie

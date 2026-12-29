@@ -140,7 +140,8 @@ const GL=/^(wycisk\w*|lawk\w*|lawe|lawa|lawy|bench|ohp|zolniersk\w*|arnold\w*|di
   AKC=/^(wycisk|ohp|zolniersk|dip|pompk|pompek|rozpiet|motyl|wznos|unosz|face|podciag|drazek|sciag|narciarz|wiosl|przysiad|siad|squat|suwnic|bulgar|wykrok|zakrok|martw|deadlift|rdl|hip|ugin|allah|plank|desk|wspiec|szrug|lydk|brzusz|odwodz|przywodz|prostow|francu|lawk|lawa|lawe|bench)/,
   PRZY=/^(na|z|ze|w|do|nad|od|za|dla|pod|glowa|glowe|ramion|nog|noz|hantli|sztangi|drazka|prostych)$/;
 const rdz=w=>w.length>6?w.slice(0,Math.max(5,w.length-3)):w.length>4?w.slice(0,w.length-1):w;
-const SLOW=[...new Set(CW.flatMap(n=>nz(n).split(/[^a-z]+/)).concat('lawka lawke lawce wioslo wiosla przysiady siady bulgary bulgarskie podciagania dipy suwnica suwnice martwego ciagu triceps biceps lydki brzuch pompek uginania prostowania rozpietek allahy planki hantle hantlami sztanga skos skosie barki plecy klatka nogi ramiona rdl rumun arnoldki francuz modlitewnik wspiecia drazek sciagania wykroki goblet'.split(' ')).filter(w=>w.length>4))];
+const CW1=CW.slice(0,99); // dawna lista: luźne dopasowanie najpierw w niej, więc „odwodzenie” dalej znaczy maszynę, a dopiero potem w reszcie
+const SLOW=[...new Set(CW1.flatMap(n=>nz(n).split(/[^a-z]+/)).concat('lawka lawke lawce wioslo wiosla przysiady siady bulgary bulgarskie podciagania dipy suwnica suwnice martwego ciagu triceps biceps lydki brzuch pompek uginania prostowania rozpietek allahy planki hantle hantlami sztanga skos skosie barki plecy klatka nogi ramiona rdl rumun arnoldki francuz modlitewnik wspiecia drazek sciagania wykroki goblet'.split(' '),CW.slice(99).flatMap(n=>nz(n).split(/[^a-z]+/))).filter(w=>w.length>4))];
 const odl=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return m+1;let p=[...Array(b.length+1).keys()],pp=null;for(let i=1;i<=a.length;i++){const q=[i];let mn=i;for(let j=1;j<=b.length;j++){q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1),pp&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]?pp[j-2]+1:99);mn=Math.min(mn,q[j])}if(mn>m)return m+1;pp=p;p=q}return p[b.length]};
 const popraw=w=>{if(w.length<5||SZUM.has(w)||GL.test(w)||SPRZ.test(w))return w;const m=w.length>7?2:1;let n=null,d=m+1;for(const s of SLOW){const x=odl(w,s,m);if(x<d&&s[0]===w[0]){d=x;n=s;if(!x)break}}return n||w}; // literówka w nazwie, nigdy w pierwszej literze
 
@@ -164,7 +165,7 @@ function nazwa(raw,ctx,zajete){
   if(!k||!k.sure||!k.n){for(const[re,pr]of PARTIE)if(sl.length===1&&re.test(sl[0])){const L=P.filter(n=>pr.test(n)),v=L.filter(wol);if(v.length||L.length)return{name:(v[0]||L[0]),sure:L.length===1,alt:L.filter(n=>n!==(v[0]||L[0])).slice(0,3)}}}
   if(k&&k.n){if(k.sure)return{name:k.n,sure:true,alt:[]};const z=wsp(ctx.znane);return z?{name:z,sure:true,alt:[]}:{name:k.n,sure:false,alt:k.alt}}
   const pp=sl.length?pas(P):[];if(pp.length===1&&pp[0].ile===sl.length)return{name:pp[0].n,sure:sl.length>1,alt:[]};
-  const pc=sl.length?pas(CW):[];if(pc.length&&pc[0].ile===sl.length){const L=pc.map(o=>o.n),z=L.find(n=>P.includes(n))||L.find(n=>ctx.znane.includes(n))||L[0];return{name:z,sure:L.length===1||pc.length>1&&pc[0].dl<pc[1].dl&&pc[0].ile===pc[0].dl,alt:L.filter(n=>n!==z).slice(0,3)}}
+  const p1=sl.length?pas(CW1):[],pc=sl.length>1&&!(p1.length&&p1[0].ile===sl.length)?pas(CW):p1;if(pc.length&&pc[0].ile===sl.length){const L=pc.map(o=>o.n),z=L.find(n=>P.includes(n))||L.find(n=>ctx.znane.includes(n))||L[0];return{name:z,sure:L.length===1||pc.length>1&&pc[0].dl<pc[1].dl&&pc[0].ile===pc[0].dl,alt:L.filter(n=>n!==z).slice(0,3)}}
   if(k&&k.alt.length)return{name:k.alt[0],sure:false,alt:k.alt.slice(1)};
   return null}
 

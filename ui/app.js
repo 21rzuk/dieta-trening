@@ -11,6 +11,8 @@ import {pierwszy} from '../core/pierwszy.js?v=1.51.1';
 import {DRUGI,INNY,naDrugi,wJezyku} from '../core/jezyk.js?v=1.51.1';
 import {ileNie,nieOd,odetnij,sily,wznow,zNie} from '../core/niezrobione.js?v=1.51.1';
 import {naReke} from '../core/rece.js?v=1.51.1';
+import {PARTIE,kod as exKod,partie} from '../core/miesnie.js?v=1.51.1';
+import {szukajCw} from '../core/szukaj-cw.js?v=1.51.1';
 import * as PAR from './partie.js?v=1.51.1';
 import * as SS from '../core/superseria.js?v=1.51.1';
 import * as PT from './popraw-trening.js?v=1.51.1';
@@ -529,6 +531,7 @@ const NWG={
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
   uwagi(){A.settings();return'#sheet .uwr'},
   // tylko po polsku (POLSKIE w core/nowosci.js)
+  cwiczenia(){NWG.ruchomy();if(klPl())A.klAdd();return'#sheet #xn'},
   partie(){NWG.trening();A.progAll();return'#sheet .ptg'},
   slady(){SET.slady();return'#sheet [data-a=slady]'},
   dlaczego(){return NWG.trening()},
@@ -1018,7 +1021,7 @@ const klZap=x=>{SS.porzadek(x.ex);if(x.id&&S.routines[x.id])put('routines',x.id)
 const klCofnij=(txt,ids)=>{const st=ids.map(id=>[id,JSON.stringify(S.routines[id])]);return()=>toast(txt,()=>{for(const[id,j]of st){S.routines[id]=JSON.parse(j);put('routines',id)}klI=null;klRys()})}; // wołane przed zmianą, oddaje komunikat z „Cofnij”
 const klNowy=n=>{for(const x of Object.values(S.routines)){const e=x.ex.find(e=>same(e.name,n));if(e)return{name:n,sets:e.sets,reps:e.reps}}return{name:n,sets:3,reps:MAIN.test(n)?'5-8':'8-12'}}; // to samo ćwiczenie w innym planie podpowiada serie i zakres
 const NAZ=['Push','Pull','Nogi','Góra','Dół','Całe ciało'];
-const plNazwa=x=>{const c={g:0,p:0,n:0};for(const e of x.ex){const w=exKod(nz(e.name));if(w.includes('N'))c.n++;else if(w.includes('p'))c.p++;else if(w.includes('g'))c.g++}
+const plNazwa=x=>{const c={g:0,p:0,n:0};for(const e of x.ex){const w=exKod(e.name);if(w.includes('N'))c.n++;else if(w.includes('p'))c.p++;else if(w.includes('g'))c.g++}
   const n=c.n&&(c.g||c.p)?'Całe ciało':c.n?'Nogi':c.g&&c.p?'Góra':c.p?'Pull':c.g?'Push':'Trening',Z=Object.values(S.routines).filter(y=>y.id!==x.id).map(y=>y.name);for(const k of['',' B',' C',' D',' E'])if(!Z.some(y=>same(y,n+k)))return n+k;return n};
 const planSh=id=>{const x=S.routines[id];if(!x)return;sheet('Nazwa i dzień',`<input id="rn" data-id="${esc(id)}" value="${esc(x.name)}" maxlength="60" aria-label="Nazwa planu"><div class="chips">${NAZ.map(n=>`<button data-a="plNaz" data-id="${esc(id)}" data-n="${n}" aria-pressed="${x.name===n}">${n}</button>`).join('')}</div><h3 class="fh" style="margin-top:20px">Dzień tygodnia</h3><div class="chips dni">${[1,2,3,4,5,6,0].map(d=>`<button data-a="plDz" data-id="${esc(id)}" data-n="${d}" aria-pressed="${x.d===d}" aria-label="${WDL[d]}">${WD[d]}</button>`).join('')}<button data-a="plDz" data-id="${esc(id)}" data-n="" aria-pressed="${x.d==null}">Bez dnia</button></div><button class="btn ghost wide" style="margin-top:18px" data-a="podaj">${IC.qr}Podaj plan</button><div class="btns"><button class="btn sec2" data-a="delR" data-id="${esc(id)}">Usuń plan</button><button class="btn" data-a="close">Gotowe</button></div>`)};
 const klOt=t=>{exE=null;exCz='';sheet(t,`<div id="klw"></div>`+exPick('Dodaj','klWpis')+`<div class="btns sbar" id="klg"></div>`);klStan()};
@@ -1194,18 +1197,18 @@ const cBody=()=>{const b=ctype==='Basen',u=b?'m':'km',n=b?'Metry':'Kilometry',l=
 // przerwy w Ustawieniach: te same wartości co przy jednym ćwiczeniu
 /* wybór ćwiczenia (dodaj, zamień): przy zamianie najpierw to, co na tę samą partię było już robione (cel policzy się z historii), potem podobne z biblioteki,
    dalej reszta historii i biblioteki; po literach zawęża, a słowa jak „biceps”, „ława” czy „RDL” też działają. Numer pierwszego pasującego wiersza to partia */
-const EXW=[[/^(?!uginanie|wioslow).*(lawce|lawk|skosie$)/,'lawa klatka','Kg'],[/^(?!odwrotne).*rozpietki|pompki|krzyzow/,'klatka dipy','Kg'],[/zolniersk|hantli siedzac|arnold|landmine/,'barki','Bg'],[/wznosy/,'barki','Bg'],[/face pull|odwrotne/,'tyl barku barki','Bp'],[/prostowanie ramion|francusk|poreczach/,'triceps dipy','Rg'],[/uginanie (ramion|mlot|hantli|na modl)/,'biceps','Rp'],[/wioslow|podciag|sciagan|narciarz/,'plecy grzbiet','Pp'],[/martwy|hip thrust/,'nogi posladki tyl uda rdl mc','N'],[/plank|allahy|unoszenie nog/,'brzuch','Z'],[/przysiad|suwnic|(prostowanie|uginanie) nog/,'nogi uda siady','N'],[/palce/,'nogi lydki','N']];
-const exG=n=>EXW.findIndex(([re])=>re.test(nz(n)));
 let exE=null; // zamieniane ćwiczenie albo null przy dodawaniu
-const exW=k=>EXW.filter(([re])=>re.test(k)),exSl=k=>exW(k).map(x=>x[1]).join(' '),exKod=k=>exW(k).map(x=>x[2]).join(''); // słowa do szukania i kod partii: K klatka, P plecy, N nogi, B barki, R ręce, Z brzuch; g i p to pchanie i ciągnięcie
 const CZ=[['','Wszystkie'],['K','Klatka'],['P','Plecy'],['N','Nogi'],['B','Barki'],['R','Ręce'],['Z','Brzuch']];let exCz=''; // partia wybrana nad listą
-let exDo='';const exList=()=>{const ew=exDo==='ewWpis',w=ew?PT.E:active()||{id:'',ex:(klPl()||{ex:[]}).ex},cz=exCz,q=nz(($('#xn')||{}).value).trim().split(/\s+/).filter(Boolean),m=new Map,put1=(n,t)=>{const k=nz(n);if(!m.has(k))m.set(k,{n,t})};
-  const H=Object.values(S.workouts).filter(x=>x.end&&!x.kind).sort((a,b)=>b.start-a.start).flatMap(x=>x.ex.map(e=>e.name));
-  if(exE&&!q.length&&!cz){const al=alts(exE.name),g=exG(exE.name),pod=n=>al.some(a=>same(a,n));H.filter(n=>pod(n)||g>=0&&exG(n)===g).forEach(n=>put1(n,pod(n)?'podobne':'ta sama partia'));al.forEach(n=>put1(n,'podobne'))}
-  [...H,...EXLIB].forEach(n=>put1(n));
-  const on=new Set(w.ex.map(e=>nz(e.name))),L=[...m.entries()].filter(([k])=>!on.has(k)&&(!cz||exKod(k).includes(cz))&&q.every(z=>(' '+k.replace(/[()]/g,' ')+' '+exSl(k)).includes(' '+z))).map(x=>x[1]).slice(0,q.length?12:cz?30:16);
-  return L.length?`<div class="card">${L.map(({n,t})=>{const l=lastSets(n,w.id),b=l&&l.reduce((a,x)=>num(x.w)>num(a.w)||num(x.w)===num(a.w)&&num(x.r)>num(a.r)?x:a);return`<button class="row" data-a="${ew?'ewWez':exDo==='ssWpis'?'ssWez':active()?'exQuick':'klPick'}" data-n="${esc(n)}"${exE&&active()?` data-e="${w.ex.indexOf(exE)}"`:''}><div>${esc(n)}${t||b?`<small>${[t,b?'ostatnio '+tg(n,num(b.w),esc(b.r)):''].filter(Boolean).join(' · ')}</small>`:''}</div>${IC.go}</button>`}).join('')}</div>`
-    :`<p class="cap" style="padding-left:0">Nie ma go na liście. Wpisz pełną nazwę i stuknij przycisk niżej.</p>`};
+/* Bez tekstu i bez partii: najpierw robione, potem po trzy z każdej partii i „Więcej”. Partia: robione, potem cała biblioteka. Tekst: core/szukaj-cw.js, wybacza literówkę. */
+let exDo='';const exList=()=>{const ew=exDo==='ewWpis',w=ew?PT.E:active()||{id:'',ex:(klPl()||{ex:[]}).ex},cz=exCz,q=(($('#xn')||{}).value||'').trim(),on=new Set(w.ex.map(e=>nz(e.name))),uniq=L=>{const m=new Map;for(const n of L){const k=nz(n);if(!on.has(k)&&!m.has(k))m.set(k,n)}return[...m.values()]};
+  const H=uniq(Object.values(S.workouts).filter(x=>x.end&&!x.kind).sort((a,b)=>b.start-a.start).flatMap(x=>x.ex.map(e=>e.name))),L=uniq([...H,...EXLIB]),B=L.slice(H.length),cg=n=>exKod(n)[0]||'';
+  const row=(n,t)=>{const l=lastSets(n,w.id),b=l&&l.reduce((a,x)=>num(x.w)>num(a.w)||num(x.w)===num(a.w)&&num(x.r)>num(a.r)?x:a);return`<button class="row" data-a="${ew?'ewWez':exDo==='ssWpis'?'ssWez':active()?'exQuick':'klPick'}" data-n="${esc(n)}"${exE&&active()?` data-e="${w.ex.indexOf(exE)}"`:''}><div>${esc(n)}${t||b?`<small>${[t,b?'ostatnio '+tg(n,num(b.w),esc(b.r)):''].filter(Boolean).join(' · ')}</small>`:''}</div>${IC.go}</button>`};
+  const kar=(h,L,w='')=>L.length?`${h?`<h3 class="fh">${h}</h3>`:''}<div class="card">${L.map(x=>row(...[].concat(x))).join('')}${w}</div>`:'';
+  if(q){const O=szukajCw(q,L,H.length).slice(0,12);return O.length?kar('',O):`<p class="cap" style="padding-left:0">Nie ma go na liście. Wpisz pełną nazwę i stuknij przycisk niżej.</p>`}
+  if(cz){const w=n=>exKod(n).includes(cz),P=PARTIE.filter(p=>p[2]===cz),b=B.filter(w);return kar('',H.filter(w))+(P.length<2?kar(H.some(w)?'Inne':'',b):P.map(([k,n])=>kar(n,b.filter(x=>(partie(x)||{}).g===k))).join('')+kar('Inne',b.filter(x=>!P.some(p=>p[0]===(partie(x)||{}).g))))}
+  const al=exE?alts(exE.name):[],g=exE&&(partie(exE.name)||{}).g,pod=n=>al.some(a=>same(a,n)),ta=n=>!!g&&(partie(n)||{}).g===g,Z=exE?uniq([...H.filter(n=>pod(n)||ta(n)),...al,...(al.length?[]:EXLIB.filter(ta).slice(0,8))]).slice(0,12):[],W=new Set(Z);
+  return kar('',Z.map(n=>[n,pod(n)?'podobne':'ta sama partia']))+kar(Z.length?'Robione':'',H.filter(n=>!W.has(n)).slice(0,8))+
+    CZ.slice(1).map(([k,t])=>{const b=B.filter(n=>cg(n)===k&&!W.has(n));return kar(t,b.slice(0,3),b.length>3?`<button class="row addrow" data-a="exCzS" data-k="${k}">Więcej (${b.length-3})</button>`:'')}).join('')};
 const exCzH=()=>`<div class="czs" id="xcz">${CZ.map(([k,t])=>`<button data-a="exCzS" data-k="${k}" aria-pressed="${exCz===k}">${t}</button>`).join('')}</div>`;
 const exCzU=k=>{exCz=k;const s=$('#xcz'),x=s.scrollLeft;s.outerHTML=exCzH();$('#xcz').scrollLeft=k?x:0};
 /* Pole do mówienia rośnie razem z tekstem, a zaczyna od dwóch wierszy, bo przy otwartej klawiaturze lista pod nim ma na iPhonie jakieś 250 px. Nowe Safari robi to samo (field-sizing). */
@@ -1489,7 +1492,7 @@ const A={
   setSel(d){moveS(+d.e,+d.s)},
   exOtw(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;const i=e.sets.findIndex(s=>!s.done);moveS(+d.e,i<0?e.sets.length-1:i)}, // zwinięte ćwiczenie: pierwsza niezrobiona seria, a w skończonym ostatnia, do poprawki
   setAdd(d){const w=active(),e=w.ex[+d.e],l=e.sets[e.sets.length-1];if(e.sets.every(s=>s.done))selS={x:e,s:e.sets.length};e.sets.push({w:l?l.w:'',r:l?l.r:'',done:false});put('workouts',w.id);render();nxShow()},
-  exCzS(d){$('#xn').value='';$('#xb').hidden=true;exCzU(d.k);$('#xl').innerHTML=exList()}, // albo partia, albo szukanie: tekst zawsze szuka w całej liście
+  exCzS(d){$('#xn').value='';$('#xb').hidden=true;exCzU(d.k);$('#xl').innerHTML=exList();if(d.k)$('#sheet').scrollTop=0}, // albo partia, albo szukanie: tekst zawsze szuka w całej liście
   exAdd(){exE=null;exCz='';sheet('Dodaj ćwiczenie',exPick('Dodaj','exSave'))},
   /* Zrobiony trening mówiony po powrocie: duże pole, klawiatura z mikrofonem, a pod polem rośnie lista serii. Jak A.mow na Diecie. d.t: gotowy tekst, na przykład notatka ze skrótu. */
   tzMow(d){TZ.czysc();sheet('Powiedz trening',`<textarea id="tzq" class="mwq" rows="2" autocomplete="off" enterkeyhint="done" aria-label="Co było na treningu" placeholder="${przyk('tzq')}"></textarea>${(+lsGet('fit.mow')||0)<3?'<p class="mwh">Stuknij mikrofon na klawiaturze i mów</p>':''}<div id="tzl"></div>`,'',null,'tr-mow');const q=$('#tzq');if(d&&d.t)tzN=d.ts?d:null;q.value=d&&d.t||tzT;const o=tzRys();tzCisza();if(q.value)rosnie(q);if(tzN&&o&&o.L.length+o.C.length&&[...o.L,...o.C].every(x=>x.ten)){S.settings.kuchT=tzN.ts;put('settings','main')}if(!(d&&d.t))pisz(q)},
@@ -1513,11 +1516,11 @@ const A={
   sedz(d){close();sedzOtw(+d.e)},
   exMenu(d){const w=active(),e=w.ex[+d.e];sheet(e.name,`<div class="btns" style="flex-direction:column"><button class="btn sec2" data-a="exSwap" data-e="${d.e}">Zamień na inne</button><button class="btn sec2" data-a="${e.ss?'ssX':'ssOt'}" data-e="${d.e}">${e.ss?'Rozłącz superserię':'Superseria'}</button><button class="btn sec2" data-a="exHold" data-e="${d.e}">Trzymaj ciężar: ${holdOn(e.name)?'tak':'nie'}</button><button class="btn sec2" data-a="exNote" data-e="${d.e}">${exNote(e.name)?'Zmień notatkę':'Dodaj notatkę'}</button>${S.settings.sedz&&sedzR(e.name)&&e.sets.some(s=>!s.done)?`<button class="btn sec2" data-a="sedz" data-e="${d.e}">Sędzia (próba)</button>`:''}</div>`)},
   /* superseria: d.e to ćwiczenie trwającego treningu, a bez niego rozwinięty klocek planu */
-  ssOt(d){ssE=d.e!=null?+d.e:null;const L=ssL(),i=ssI();if(!L||!L[i])return;const K=n=>exKod(nz(n)),k=K(L[i].name),p=/p/.test(k)?'g':/g/.test(k)?'p':'',w=e=>{const q=K(e.name);return p&&q.includes(p)?/R/.test(k)===/R/.test(q)?0:1:2};
+  ssOt(d){ssE=d.e!=null?+d.e:null;const L=ssL(),i=ssI();if(!L||!L[i])return;const K=n=>exKod(n),k=K(L[i].name),p=/p/.test(k)?'g':/g/.test(k)?'p':'',w=e=>{const q=K(e.name);return p&&q.includes(p)?/R/.test(k)===/R/.test(q)?0:1:2};
     const o=L.map((e,j)=>({e,j})).filter(({e,j})=>j!==i&&!e.ss&&(ssE==null||e.sets.some(s=>!s.done))).sort((a,b)=>w(a.e)-w(b.e)||a.j-b.j);
     sheet('Superseria: '+label(L[i].name),`<p class="cap" style="padding-left:0">Serie na zmianę, przerwa dopiero po obu ćwiczeniach.</p><div class="card">${o.map(({e,j})=>`<button class="row" data-a="ssZ" data-i="${j}"><div>${esc(label(e.name))}</div>${IC.go}</button>`).join('')}<button class="row" data-a="ssInne"><div>Inne z listy</div>${IC.go}</button></div>`)},
   ssZ(d){const L=ssL(),i=ssI(),a=L&&L[i],b=L&&L[+d.i];if(!a||!b)return close();ssZap(()=>SS.polacz(L,i,+d.i,uid()),'Superseria: '+label(a.name)+' i '+label(b.name))},
-  ssInne(){const L=ssL(),e=L&&L[ssI()];if(!e)return close();exE=null;exCz=/R/.test(exKod(nz(e.name)))?'R':'';sheet('Superseria: '+label(e.name),exPick('Dodaj','ssWpis'))},
+  ssInne(){const L=ssL(),e=L&&L[ssI()];if(!e)return close();exE=null;exCz=/R/.test(exKod(e.name))?'R':'';sheet('Superseria: '+label(e.name),exPick('Dodaj','ssWpis'))},
   ssWpis(){const n=$('#xn').value.trim();if(!n)return toast('Podaj nazwę ćwiczenia');A.ssWez({n})},
   ssWez(d){const L=ssL(),i=ssI(),a=L&&L[i],w=ssE!=null&&active();if(!a)return close();let j=L.findIndex(e=>same(e.name,d.n));if(j===i)return toast('To jest to samo ćwiczenie');
     ssZap(()=>{if(j<0){const k=klNowy(d.n),n=w?a.sets.length:+a.sets||3;j=L.push(w?mkEx(d.n,n,k.reps):{...k,sets:n})-1}SS.polacz(L,i,j,uid())},'Superseria: '+label(a.name)+' i '+label(d.n))},

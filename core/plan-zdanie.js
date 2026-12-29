@@ -3,6 +3,7 @@
    Kolejność: czyszczenie i podział na wiersze, liczby i wzory serii, potem jeden przebieg po słowach: nazwa zbiera słowa, a wzór trafia do nazwy
    przed nim („ława 4x6”) albo po nim („cztery serie podciągania”). Czego nie ma w bibliotece, zostaje pod własną nazwą (own), a zgadnięte ma sure:false. */
 import {nz} from './util.js?v=1.51.1';
+import {CW} from './cwiczenia.js?v=1.51.1';
 
 /* ---------- nazwa ćwiczenia ---------- */
 const HAN=/hantl|hantel|hanlt|sztangiel|\bdb\b|dumbbel/,SZT=/sztang(?!iel)|gryf|barbell|laman|\bez\b/,WYC=/wyciag|\blin(k|a|e|y|ie)|\bbram|cable|kabl|sznur/,MAS=/maszyn|machine|atlas|smith|hammer strength/,SKO=/skos|incline|dodatni/;
@@ -10,8 +11,18 @@ const N={lawa:'Wyciskanie sztangi na ławce',lawaH:'Wyciskanie hantli na ławce'
   pod:'Podciąganie na drążku',podN:'Podciąganie chwytem neutralnym',sc:'Ściąganie drążka wyciągu',scW:'Ściąganie drążka wąsko',nar:'Narciarz na wyciągu',wio:'Wiosłowanie sztangą',wioH:'Wiosłowanie hantlem',wioT:'Wiosłowanie T-sztangą',wioW:'Wiosłowanie na wyciągu dolnym',wioM:'Wiosłowanie na maszynie',
   siad:'Przysiad ze sztangą',suw:'Wypychanie na suwnicy',bul:'Przysiad bułgarski',pros:'Prostowanie nóg siedząc',rdl:'Martwy ciąg rumuński',mc:'Martwy ciąg',hip:'Hip thrust',ugi:'Uginanie nóg leżąc',bi:'Uginanie ramion ze sztangą',biH:'Uginanie ramion z hantlami',mlot:'Uginanie młotkowe',biS:'Uginanie hantli na skosie',mod:'Uginanie na modlitewniku',
   tr:'Prostowanie ramion na wyciągu',trL:'Prostowanie ramion z linkami',trG:'Prostowanie ramion nad głową',fr:'Wyciskanie francuskie',all:'Allahy',nogZ:'Unoszenie nóg w zwisie',plank:'Plank',lyd:'Wspięcia na palce'};
-/* [nazwa, pewność, inne możliwości]; null: nie ma jej w bibliotece */
-export function ktore(t){
+/* Rzadsze ćwiczenia i ich skróty: tylko dla słów, których ktore() nie zna z głównej listy, więc dawne zdania trafiają tam, gdzie zawsze. Pierwszy pasujący wiersz wygrywa. */
+const RZAD=[[/(front|przedni\w*).{0,6}(squat|przysiad|siad)|(squat|przysiad|siad)\w* (front|przedni)/,'Przysiad ze sztangą z przodu'],[/goblet/,'Przysiad goblet'],[/\bhac?k\b.{0,3}(przysiad|squat|siad|maszyn)|(przysiad|siad)\w* hac?k|^hac?k$/,'Hack przysiad na maszynie'],[/^(squat|przysiad|siad)\w* (na )?(maszyn\w* )?smi\w*$/,'Przysiad na maszynie Smitha'],
+  [/(martw\w*|deadlift|\bmc\b).{0,8}sumo|sumo.{0,3}deadlift/,'Martwy ciąg sumo'],[/(martw\w*|deadlift).{0,8}(trap|hex)|(trap|hex).?bar/,'Martwy ciąg z trap barem'],[/rack ?pull/,'Rack pull'],[/^(good ?morning|dzien dobry)s?$/,'Dzień dobry ze sztangą'],
+  [/wykrok\w* chodz|walking lunge/,'Wykroki chodzone z hantlami'],[/(zakrok|reverse lunge)\w*( z hantl\w*)?$/,'Zakroki z hantlami'],[/step.?up|wchodzeni\w* na (skrzyn|lawk)|wejsci\w* na lawk/,'Wejścia na skrzynię z hantlami'],
+  [/^(pompk\w*|pompek|push.?up\w*)$/,'Pompki'],[/pompk\w* (tylem|w podporze tylem)/,'Pompki tyłem'],[/austral|invert\w* row|body.?row/,'Podciąganie australijskie'],
+  [/(odwodz\w*|abduc\w*).{0,8}(nog|ud|bioder|maszyn)|^(odwodziciel\w*|abduc\w*)$/,'Odwodzenie nóg na maszynie'],[/(przywodz\w*|adduc\w*).{0,8}(nog|ud|bioder|maszyn)|^(przywodziciel\w*|adduc\w*)$/,'Przywodzenie nóg na maszynie'],[/(kickback|odrzut\w*|wykop\w*) .*(nog|posladk|noz)/,'Odrzut nogi w tył na wyciągu'],[/(glute bridge|^mostek|^mostki)/,'Mostek biodrowy'],[/kettl\w* swing|^swing\w*/,'Kettlebell swing'],
+  [/^brzuszk\w*$|^(zwykl\w* )?(crunch\w*|spiec\w*( brzucha)?)$/,'Brzuszki'],[/(side plank|(plank|desk)\w* (bok|bocz)\w*)/,'Plank bokiem'],[/ab ?wheel|(kolk|kolec)\w* do brzuch|rollout/,'Kółko do brzucha'],[/russian|ruski\w* skret/,'Russian twist'],[/pallof/,'Pallof press'],[/dead ?bug|martw\w* robak/,'Dead bug'],
+  [/push ?pres/,'Push press'],[/pull ?over|przenosz\w* hantl/,'Przenoszenie hantla za głowę'],[/spider/,'Spider curl'],[/bayes/,'Uginanie ramion na wyciągu tyłem'],[/diament\w* pomp/,'Pompki diamentowe'],[/(lawk\w*|law[aey]|wyciskani\w*) wask/,'Wyciskanie sztangi wąsko']];
+const CALE=new Map(CW.map(n=>[slowa(n),n]));function slowa(n){return nz(n).replace(/[^a-z0-9-]+/g,' ').trim()}
+/* {n: nazwa, sure: pewność, alt: inne możliwości}; null: nie ma jej w bibliotece */
+export function ktore(t){const c=CALE.get(slowa(t));if(c)return{n:c,sure:true,alt:[]};const o=glowne(t);if(o)return o;const x=t.split(' ').length<8&&RZAD.find(q=>q[0].test(t));return x?{n:x[1],sure:true,alt:[]}:null}
+function glowne(t){ // dawna lista 45
   const h=re=>re.test(t),y=(k,...alt)=>({n:N[k],sure:!alt.length,alt:alt.map(a=>N[a])});
   if(h(/face|fejs|fej?s ?pul|przyciag.*(twarz|uszu)/))return y('face');
   if(h(/plank|desk[aie]/)&&!h(/bok|bocz|side/))return y('plank');
@@ -71,7 +82,7 @@ export function ktore(t){
 
 /* ---------- słownik do dzielenia mowy bez przecinków ----------
    GLOWA zaczyna ćwiczenie, CZESC to partia (sama jest nagłówkiem, z wzorem ćwiczeniem), SZUM nigdy nie jest nazwą. */
-const GLOWA=/^(wycisk|law[aeyck]|bench|ohp|zolnier|military|arnold|landmin|dip[yóosa]?|dipow|pomp(k|ek)|rozpiet|brama|bram[eiy]|motyl|butterf|pec|fly|wznos|wzni|unosz|unies|face|fejs|facepull|odwrotn|podciag|drazek|sciag|lat$|latpull|narciarz|pullover|przenosz|wiosl|t.?sztang|row$|przysiad|siad|squat|suwnic|wypychan|bulgar|wykrok|zakrok|prostow|wyprost|martw|deadlift|mc$|rdl|hip$|hipth|ugin|ugiec|mlotk|modlitew|pushdown|warkocz|francu|skull|allach?|alach?|plank|desk[aięe]|deske|wspiec|szrug|shrug|goblet|hack?$|hak$|good|burpe|bridge|przywodz|odwodz|brzuszk|spiec|crunch|russian|martwy|cable|leg$|chest$|lateral|curl|triceps|biceps|bic$|tric$|lydk|lydecz|kettl|swing|superman|dead$|scyzor|rower(ek|y)?$|nozyc|pajac|muscle|farmer|spacer$|przyciagan|skos$|skosn|krzyzow|klata$|hantle$|maszyn[ak]|maszynk|kaptur|rwani|zarzut|podrzut|clean|snatch|wchodz|dwoje?[ck]|czwore?[ckz]|atg$|negatyw|good|barecz|klatecz|kopni|kickback|odwod|glute|press$|back$|front$|thrust)/;
+const GLOWA=/^(wycisk|law[aeyck]|bench|ohp|zolnier|military|arnold|landmin|dip[yóosa]?|dipow|pomp(k|ek)|rozpiet|brama|bram[eiy]|motyl|butterf|pec|fly|wznos|wzni|unosz|unies|face|fejs|facepull|odwrotn|podciag|drazek|sciag|lat$|latpull|narciarz|pullover|przenosz|wiosl|t.?sztang|row$|przysiad|siad|squat|suwnic|wypychan|bulgar|wykrok|zakrok|prostow|wyprost|martw|deadlift|mc$|rdl|hip$|hipth|ugin|ugiec|mlotk|modlitew|pushdown|warkocz|francu|skull|allach?|alach?|plank|desk[aięe]|deske|wspiec|szrug|shrug|goblet|hack?$|hak$|good|burpe|bridge|przywodz|odwodz|brzuszk|spiec|crunch|russian|martwy|cable|leg$|chest$|lateral|curl|triceps|biceps|bic$|tric$|lydk|lydecz|kettl|swing|superman|dead$|scyzor|rower(ek|y)?$|nozyc|pajac|muscle|farmer|spacer$|przyciagan|skos$|skosn|krzyzow|klata$|hantle$|maszyn[ak]|maszynk|kaptur|rwani|zarzut|podrzut|clean|snatch|wchodz|dwoje?[ck]|czwore?[ckz]|atg$|negatyw|good|barecz|klatecz|kopni|kickback|odwod|odrzut|rack$|kolko$|kolec|skret|wejsc|pallof|nordic|mostk|mostek|glute|press$|back$|front$|thrust)/;
 const CZESC=/^(klatk[aieę]|klata|klaty|plec[yóo]\w*|plecow|bark\w*|naramienn\w*|bic(eps\w*)?|tric(eps\w*)?|nog[iaę]?|nogami|uda|udo|ud|posladk\w*|posladki|lydk[iaę]|brzuch\w*|core|abs|ramion\w*|ramiona|rece|rak|kaptur\w*|przedramion\w*|dwuglow\w*|czworoglow\w*|tyl|przod|tylny|akton|piersiow[aey]|bok|bokiem|gora|gorne?|dol|dolne?|grzbiet\w*|lapy|lapa)$/;
 const UKLAD=/^(push|pull|legs?|pusz|pul|upper|lower|fbw|full|body|ppl|split|cale|calego|cialo|ciala|arms|chest|shoulders?)$/;
 const DNI=[[/^(poniedzial\w*|pon|pn)$/,1],[/^(wtor\w*|wt)$/,2],[/^(srod[aeyęo]|sroda|sr)$/,3],[/^(czwart(ek|ku|ki)|czw)$/,4],[/^(piat(ek|ku|ki)|pt)$/,5],[/^(sobot\w*|sob|sb)$/,6],[/^(niedziel\w*|niedz|nd|ndz)$/,0]];
@@ -376,7 +387,7 @@ export function planZ(tekst){
   const out=dni.map(d=>({name:d.name,wd:d.wd,ex:d.ex.map((e,i)=>{
     const raw=e.txt.slice(e.w[0].a,e.w.at(-1).b).replace(/\s*[([].*$/,'').replace(/\s+/g,' ').trim(),t=nz(e.w.map(x=>x.t==='z'?x.o:x.o).join(' ')).replace(/ - /g,'-'),dod=e.w.dod||'';
     let k=ktore(t);if(k&&!k.sure&&/^(i )?(na )?skos/.test(t)&&i&&d.ex[i-1].txt===e.txt&&HAN.test(nz(d.ex[i-1].w.map(x=>x.o).join(' '))))k={...k,n:N.skosH,alt:[N.skos]};
-    let z=dod?ktore(t+dod):null;if(z&&z.n&&(!k||!k.sure&&z.sure||z.sure&&/nog|skos|hantl|sztang|wyciag|maszyn|neutral|wask/.test(dod)))k=z;
+    let z=dod?ktore(t+dod):null;if(z&&z.n&&(!k||!k.sure&&z.sure||z.sure&&/nog|skos|hantl|sztang|wyciag|maszyn|neutral|wask|pendlay/.test(dod)))k=z;
     if(e.dal&&e.s===undefined&&d.ex[i+1]){e.s=d.ex[i+1].s;if(e.r===undefined)e.r=d.ex[i+1].r}
     if(e.s===undefined&&e.obw?.s)e.s=e.obw.s;
     if(e.s>12)e.s=undefined;

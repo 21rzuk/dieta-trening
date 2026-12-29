@@ -28,6 +28,7 @@ W trakcie treningu:
 - Ekran nie gaśnie przez cały trening. Puszcza dopiero po kwadransie bez dotyku i bez przerwy (zostawiony telefon). Kto wyłączył to w starszej wersji (`settings.awake` 0), ma dalej wyłączone.
 - Zapomniane Zakończ: każda odhaczona seria ma godzinę (`t`). Trening bez ruchu od 4 godzin zapisuje się sam przy otwarciu aplikacji (zrobione serie, koniec 2 minuty po ostatniej serii; `closeStale`) z „Cofnij”, które zostawia go otwartego (`keep`). Zakończ wciśnięte ponad godzinę po ostatniej serii też liczy czas treningu do niej.
 
+- Lista ćwiczeń (od 1.51.1) to całe `core/cwiczenia.js`, 155 nazw; `EXLIB` to ta sama tablica. Bez wpisanego tekstu stoi najpierw to, co ktoś robił, potem po trzy ćwiczenia z każdej partii i „Więcej” (`exList`). Szukanie (`core/szukaj-cw.js`) zna początki słów, literówki i potoczne nazwy, bo pyta te same funkcje co „Nowy plan” z tekstu (`core/plan-zdanie.js`). Luźne nazwy trafiają najpierw w dawne 99 ćwiczeń, więc nowe pozycje nie zmieniają odczytu starych zdań. Test: `tests/cwiczenia.js`.
 
 ## Partie w tygodniu
 

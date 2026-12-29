@@ -99,3 +99,10 @@ Test Case '-[UITests.Pilot testPilot]' started.
     t =  1616.15s Find the "Szlif" Icon
     t =  1616.56s Find the "Szlif" Icon
     t =  1616.93s Find the "Szlif" Icon
+    t =  3811.19s Pressing Home button
+    t =  3811.68s Pressing Home button
+    t =  3814.67s Pressing Home button
+    t =  3831.79s Pressing Home button
+    t =  3834.34s Pressing Home button
+    t =  3845.66s Pressing Home button
+    t =  3848.14s Pressing Home button

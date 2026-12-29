@@ -1,10 +1,10 @@
 /* Rdzeń: podsumowanie tygodnia od poniedziałku (arkusz „Tydzień”). Same liczby, bez ocen. Bez DOM. */
-import {S,day,tot} from './state.js?v=1.54.0';
-import {dayNo,zwyczaj} from './cele.js?v=1.54.0';
-import {e1,nz,num,shift,today} from './util.js?v=1.54.0';
-import {short} from './foods.js?v=1.54.0';
-import {gladka,wDniu,wazenia} from './trend.js?v=1.54.0';
-import {label} from './plyty.js?v=1.54.0';
+import {S,day,tot} from './state.js?v=1.55.0';
+import {dayNo,zwyczaj} from './cele.js?v=1.55.0';
+import {e1,nz,num,shift,today} from './util.js?v=1.55.0';
+import {short} from './foods.js?v=1.55.0';
+import {gladka,wDniu,wazenia} from './trend.js?v=1.55.0';
+import {label} from './plyty.js?v=1.55.0';
 const kc=k=>tot(day(k).items).kcal;
 /* Pełne dni tygodnia: ten sam próg co w zDni (zwyczaj w core/cele.js), liczony z 14 dni do końca tygodnia (z dłuższego okna ktoś, kto zaczął jeść mniej, miałby same „niepełne” dni). Dziś się nie liczy, dni ze „Stołu” też nie. */
 export function pelne(mon){const wcz=shift(today(),-1),kon=[shift(mon,6),wcz].sort()[0];if(kon<mon)return[];

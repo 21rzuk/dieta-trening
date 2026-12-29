@@ -1,13 +1,13 @@
 /* Arkusz „Dzień z telefonu” (core/slad.js): lista zdarzeń, które telefon zapisał sam, z tym, co z nich wynika. Znany ślad ma od razu treść, nieznany pyta „Co to było?”, a „Zapisz” wpisuje całość naraz.
    sladyInit({zdanie(tekst, posiłek): rzeczy, propozycje(nazwa miejsca, posiłek), trening(k, id planu): {name, ile} albo null, treningi(k): [{n, id} albo {n, min}], jakisTrening(k), zapiszTr(k, id), zapiszCar({name, min}, k, minuta): cofnij, wpisz(rzeczy, k, m): cofnij, zapisz, waga(kg, k): cofnij, bylTrening(k), dzien(k): „Wczoraj”, sheet, close, render, toast}) raz na starcie.
    otworz(tekst): czyta notatkę i otwiera arkusz; gdy nie ma o co pytać, oddaje zdanie, dlaczego. Akcje: sladPr, sladOk, sladZm, sladRazy, sladOdrz, sladNie, sladZap. */
-import {pl,r,shift,today} from '../core/util.js?v=1.54.0';
-import {S,day,tot} from '../core/state.js?v=1.54.0';
-import {naucz,slady,swieze,wie} from '../core/slad.js?v=1.54.0';
-import {reguly} from '../core/reguly.js?v=1.54.0';
-import {names,short} from '../core/foods.js?v=1.54.0';
-export {bezSladow,saSlady} from '../core/slad.js?v=1.54.0';
-export const VER='1.54.0'; // porównuje ją ui/app.js (taSama)
+import {pl,r,shift,today} from '../core/util.js?v=1.55.0';
+import {S,day,tot} from '../core/state.js?v=1.55.0';
+import {naucz,slady,swieze,wie} from '../core/slad.js?v=1.55.0';
+import {reguly} from '../core/reguly.js?v=1.55.0';
+import {names,short} from '../core/foods.js?v=1.55.0';
+export {bezSladow,saSlady} from '../core/slad.js?v=1.55.0';
+export const VER='1.55.0'; // porównuje ją ui/app.js (taSama)
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},L=[];const teraz=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 // w kopii wczytanej z pliku może tu być cokolwiek

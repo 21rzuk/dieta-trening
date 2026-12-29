@@ -27,4 +27,4 @@ await krok('klawiatura',async()=>{const a=await otw();await tap('#q',0,{po:1800,
   await js(()=>document.activeElement.blur());await sleep(1200);const f=await ark();await suw(f.W*.4,f.ny,f.W*.4+4,f.H-50,450);ok(await zamk(),'po schowaniu klawiatury ściągnięcie zamyka',f)});
 }
 };
-await calosc();await G.bledy();log('# RAZEM '+(ile-zle)+' z '+ile+(zle?', ŹLE: '+zle:''))};
+await P.serwuj(GALAZ);await calosc();await G.bledy();log('# wersja',await js(()=>[...document.scripts].map(s=>s.src.split('?')[1]).filter(Boolean)[0]));log('# RAZEM '+(ile-zle)+' z '+ile+(zle?', ŹLE: '+zle:''))};

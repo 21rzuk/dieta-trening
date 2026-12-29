@@ -38,6 +38,8 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.57.0',k:'drugie',g:'dieta',t:'Drugie śniadanie',o:'Powiedz „na drugie śniadanie banan”, a dostanie własne miejsce między śniadaniem a obiadem. Kto go nie je, nie zobaczy żadnej zmiany.',w:'Dieta › mikrofon albo Ustawienia › Dieta'},
+  {v:'1.57.0',k:'jak',g:'trening',t:'Nie wiesz, jak zrobić ćwiczenie?',o:'Trzy zdania: jak się ustawić, jak się ruszać i jaki błąd zdarza się najczęściej.',w:'W treningu › ⋯ przy ćwiczeniu › Jak to zrobić'},
   {v:'1.56.0',k:'zegar',g:'trening',t:'Przerwa na cały ekran',o:'Stuknij czas przerwy, a odliczanie widać z drugiego końca sali. Drugie stuknięcie wraca do treningu.',w:'W treningu › czas przerwy'},
   {v:'1.56.0',k:'sciagnij',g:'dieta',t:'Zamknij listę, ciągnąc ją w dół',o:'Tak samo każde okno, które wjeżdża z dołu. Krzyżyk działa dalej.',w:'Dodaj › góra listy'},
   {v:'1.55.0',k:'przenies',g:'dieta',t:'Zły posiłek albo dzień? Przenieś',o:'Stuknij zapisaną rzecz i wybierz inny posiłek albo „Wczoraj”. „Jutro” robi kopię.',w:'Dieta › zapisana rzecz',b:'Dodaj coś do dnia, a potem to stuknij'},

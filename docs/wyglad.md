@@ -12,4 +12,6 @@ Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji 
 
 `ui/ruch-stos.js`: w podsumowaniu jedna seria to jeden krążek, który spada na stos i daje się rzucać.
 
+`ui/ruch-arkusz.js`: arkusz wjeżdża i daje się ściągnąć palcem w dół. Na iPhonie `preventDefault` musi paść od pierwszego ruchu w dół, inaczej system zabiera gest.
+
 Nowy ruch to osobny plik i osobny commit.

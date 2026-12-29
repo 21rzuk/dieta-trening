@@ -200,10 +200,10 @@ const wagaP=()=>{const w=day(today()).weight;if(!w&&!lastW())return dkBtn('data-
 /* Co można powiedzieć: jeden szary przykład w pustym polu. Po każdym zapisie następny pokazuje coś nowego (cały dzień, garnek dla rodziny, słabsza ostatnia seria, reszta planu), a po trzech zapisach nie ma żadnego.
    „Na przykład” zostaje: w ślepej próbie samo zdanie w cudzysłowie dawało mniej pewności, że nic tu jeszcze nie wpisano. Przykład musi się rozpoznać od razu i bez „sprawdź”, także u kogoś bez historii (tests/przyklady.js). „Reszta jak w planie” tylko wtedy, gdy plan na dziś ma już ciężary. */
 const PRZ={q:[['dwa jajka i kawa z mlekiem','rosół i pierogi ruskie','dwie kanapki z szynką','banan i skyr'],'rano dwa jajka, na obiad pierogi','kilo ziemniaków i schabowy na cztery osoby'],
-  tzq:['ława 5 serii po 8, sto kilo','ława 5 serii po 8, sto kilo, ostatnia na 6','wczoraj przysiad 4 serie po 6, sto kilo']},PRZ_PLAN='ława 5 serii po 8, sto kilo, reszta jak w planie',
+  tzq:['ława 5 serii po 8, sto kilo','ława 5 serii po 8, sto kilo, ostatnia na 6','wczoraj przysiad 4 serie po 6, sto kilo']},PRZ_PLAN=['jak w planie, tylko ława ostatnia na 6','ława 5 serii po 8, sto kilo, reszta jak w planie'],
   przN=id=>+lsGet('fit.prz.'+id)||0,przDalej=id=>lsSet('fit.prz.'+id,String(przN(id)+1)),
-  planOk=()=>{const o=calo(()=>TZ.lista(TZ.nowy(PRZ_PLAN,trSel),PRZ_PLAN),null);return!!o&&o.L.length>1&&o.L.every(x=>x.sure&&!x.brak&&!x.brakR)},
-  przyk=id=>{const n=przN(id),p=PRZ[id][n],t=id==='q'&&!n?p[addMeal]:id==='tzq'&&n===2&&planOk()?PRZ_PLAN:p;return t?`Na przykład: „${t.replace(/ (z|i|na|po|5|4) /g,' $1\u00a0')}”`:' '};
+  planOk=()=>PRZ_PLAN.find(t=>{const o=calo(()=>TZ.lista(TZ.nowy(t,trSel),t),null);return!!o&&o.L.length>1&&o.L.every(x=>x.sure&&!x.brak&&!x.brakR)}),
+  przyk=id=>{const n=przN(id),p=PRZ[id][n],t=id==='q'&&!n?p[addMeal]:id==='tzq'&&n===2&&planOk()||p;return t?`Na przykład: „${t.replace(/ (z|i|na|po|5|4) /g,' $1\u00a0')}”`:' '};
 const mowB=(m,x='')=>`<button class="ib mwb" data-a="mow" data-m="${m}"${x} aria-label="Powiedz, co było">${IC.mik}</button>`,mowP={t:'',at:0,n:0},ileW=()=>Object.values(S.days).reduce((a,d)=>a+(d.items?d.items.length:0),0); // mowP: podyktowane i niedodane czeka 10 minut, gdy arkusz zamknie się przypadkiem albo ktoś cofnie zapis; mówienie stoi pod prawym kciukiem przy każdym posiłku
 const mowT=()=>`<button class="ib mwb" data-a="tzMow" aria-label="Powiedz zrobiony trening">${IC.mik}</button>`; // trening zrobiony bez telefonu, mówiony po powrocie: ui/zdanie-trening.js
 const okoB=m=>`<label class="ib mwb" role="button" for="okf" data-a="okoS" data-m="${m}" aria-label="Zrób zdjęcie jedzenia">${IC.cam}</label>`; // samo pole (#okf) stoi w index.html, poza ekranem: gdyby ekran przerysował się przy otwartym aparacie, zdjęcie by przepadło
@@ -1475,7 +1475,7 @@ const A={
     s.done=!s.done;gone();if(s.done)s.t=po&&odz.t||Date.now();else delete s.t;selS=s.done?nextS(w,+d.e):{x:e,s:+d.s};
     if(s.done&&selS&&selS.x===e&&nil(e.sets[selS.s].r))e.sets[selS.s].r=s.r; // następna seria bez powtórzeń zaczyna od zrobionych przed chwilą
     put('workouts',w.id);
-    if(s.done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}if(!po){const j=SS.para(w.ex,+d.e);restLen=(SS.nastepne(w.ex,+d.e)||{}).bez?0:Math.max(restFor(e.name),j<0?0:restFor(w.ex[j].name))*1000;restEnd=restLen&&Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);if(!restLen)tick()}wake(true);if(pr)toast('Nowy rekord: '+e.name);else if(po)ok()}
+    if(s.done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}if(!po){const j=SS.para(w.ex,+d.e);restLen=!w.ex.some(x=>x.sets.some(s=>!s.done))||(SS.nastepne(w.ex,+d.e)||{}).bez?0:Math.max(restFor(e.name),j<0?0:restFor(w.ex[j].name))*1000;restEnd=restLen&&Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);if(!restLen)tick()}wake(true);if(pr)toast('Nowy rekord: '+e.name);else if(po)ok()}
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();
     const f=!curS(w)&&$('.fin');if(f&&!coarse())f.scrollIntoView({behavior:calm(),block:'center'});else nxShow()},
   tickOk(d){const w=active(),e=w&&w.ex[+d.e],s=e&&e.sets[+d.s];close();if(!s||s.done)return;e.okw=num(s.w);d.all?A.tickAll(d):A.tick(d)},

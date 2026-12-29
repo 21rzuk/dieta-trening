@@ -12,3 +12,10 @@
 1499.0 serwuję main d0c1647
 1527.7 WYNIK 12 | main 1.55.0, strona bez service workera | [{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":16715},{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]}]
 1540.9 WYNIK 12 | następne otwarcie | {"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7581}
+1546.1 --- 13. przejście z 1.52.0 na poprawioną, Safari
+1547.0 serwuję claude/wersja-1520 5408b40
+1570.7 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+1571.7 serwuję main d0c1647
+1647.4 WYNIK 13 | przejście 1, sieć znika po 30 s | {"otwarcie":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7949},"nowa":"jest 1.55.0 po 0 s","bezSieci":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7298},"siecWraca":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":5774},"po15s":{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
+1648.0 serwuję claude/wersja-1520 5408b40
+1736.2 WYNIK 13 | przejście z 1.52.0 na poprawioną, Safari | PRZERWANE strona milczy

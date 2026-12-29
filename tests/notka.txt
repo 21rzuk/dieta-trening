@@ -127,3 +127,39 @@ tosty: szynka, ser => Chleb tostowy 50, Szynka 30, Ser żółty gouda 30
 śniadanie: kanapka: szynka, ser ⏎ kolacja: kanapka: pomidor, ser => śn: Chleb pszenny 35, Szynka 30, Ser żółty gouda 30 | kol: Chleb pszenny 35, Pomidor 150, Ser żółty gouda 30
 # dwie rzeczy z białkiem w nazwie to jedzenie, a nie makro
 owsianka, białko 30 g, białko jaj 100 g => Owsianka na mleku 300, Odżywka białkowa WPC 30, Białko jaja 100
+# mowa o jedzeniu, którego się nie zjadło (29 gru)
+śniadanie: jajecznica, zupa mleczna (nie jadłam), kawa => śn: Jajecznica na maśle 150, Kawa czarna 250
+kanapka (nie zjadłam całej), kawa => Kanapka z kurczakiem 150, Kawa czarna 250
+kotlet wylądował w koszu, zjadłam ziemniaki => Ziemniaki 250
+rzucam cukier. Na śniadanie owsianka => śn: Owsianka na mleku 300
+rzuciłam się na chleb z masłem => Chleb pszenny 35, Masło 10
+nie lubię ryb, więc zjadłam kurczaka => Pierś z kurczaka pieczona 150
+ograniczam chleb ale dziś dwie kromki z szynką => Chleb pszenny 70, Szynka 45
+mam nadzieję, że nie rzucę się na ciastka. Na kolację sałatka grecka => kol: Sałatka grecka 350
+mam ochotę na pizzę, ale zjadłam sałatkę grecką => Sałatka grecka 350
+mam ochotę na pizzę => Pizza margherita 300
+zwykle na śniadanie jem płatki z mlekiem, a dziś jajecznica => Jajecznica na maśle 150
+na śniadanie jak zwykle owsianka, dziś z bananem => śn: Owsianka na mleku 300, Banan 120
+codziennie piję kawę. Dziś dwie => Kawa czarna 500
+na obiad kurczak z ryżem (jutro ryba, w piątek pizza) => ob: Pierś z kurczaka pieczona 150, Ryż biały ugotowany 200
+kiedyś jadłam bułkę z masłem, teraz owsianka => Owsianka na mleku 300
+frytki nie są smażone w głębokim oleju => Frytki 150
+nie każde pomarańcze są słodkie, zjadłam dwie mandarynki => Mandarynka 140
+na jutro ugotowałam bigos, dziś zjadłam zupę pomidorową => Zupa pomidorowa 400
+żadnego chleba, kolacja: sałatka z tuńczykiem => kol: Sałatka z tuńczykiem 150
+# wyliczenie między ukośnikami
+makaron z warzywami /brokuł, cukinia, marchewka/ => Makaron ugotowany 250, Brokuł 200, Cukinia 200, Marchew 80
+kawa, do kawy ciastko => Kawa czarna 250, Ciastka maślane 20
+łosoś z ryżem. Tę rybę bardzo lubię => Łosoś 150, Ryż biały ugotowany 200
+owsianka z owocami. Uwielbiam owoce i masło orzechowe => Owsianka na mleku 300, Owoce mieszane 100, Masło orzechowe 20
+uwielbiam naleśniki, zjadłam cztery => Naleśniki (same) 300
+Na obiad kupiłam kotlety z dorsza ale były niedobre więc wylądowały w koszu i zjadłam tylko ziemniaki z koperkiem => ob: Ziemniaki gotowane z koperkiem 250
+Na obiad zupa pomidorowa. Na kolację zwykle robię kaszę z warzywami. Dziś bulgur i brokuł => ob: Zupa pomidorowa 400 | kol: Bulgur ugotowany 150, Brokuł 200
+# druga runda (29 gru): bez polskich liter, suma kalorii przy posiłku, makro w wierszach
+nie moge jesc orzechow, zjadlam banana => Banan 120
+owsianka, mam nadzieje, ze nie rzuce sie na ciasteczka => Owsianka na mleku 300
+przed dietą, zazwyczaj w biegu chwytałam bułkę z masłem, wędliną lub serem, którą popijałam herbatą. Teraz owsianka => Owsianka na mleku 300
+śniadanie: płatki owsiane, maślanka, 3 migdały ok. 390kcal ⏎ obiad: ryż, sos pomidorowy ok. 300 kcal => śn: Płatki owsiane 60, Maślanka 250, Migdały 4 | ob: Ryż biały ugotowany 200, Sos pomidorowy do makaronu 125
+owsianka ⏎ schabowy ⏎ 85g białka (komplet) ⏎ 324g węglowodanów ⏎ 123g tłuszczu => Owsianka na mleku 300, Kotlet schabowy panierowany 150
+makaron z warzywami na oleju kokosowym/brokuł,cukinia,marchewka/,kolacja banan => Makaron ugotowany 250, Olej kokosowy 14, Brokuł 200, Cukinia 200, Marchew 80 | kol: Banan 120
+jogurt malinowo truskawkowy => Jogurt grecki truskawkowy 0% 150

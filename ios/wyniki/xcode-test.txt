@@ -1,0 +1,3 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Pilot.xcodeproj -scheme Pilot -destination id=755E0D04-8320-451C-ABE7-636B151F1C4D -derivedDataPath /tmp/dd
+

@@ -36,3 +36,4 @@ export function qr(teksty,maks=40){
     return s+Math.max(0,Math.ceil(Math.abs(c*20-n*n*10)/(n*n))-1)*10};
   let naj=0,ile=1/0;for(let m=0;m<8;m++){maska(m);opis(m);const s=kara();if(s<ile){ile=s;naj=m}maska(m)}maska(naj);opis(naj);
   return{n,v,k,d}}
+export const VER='1.53.0'; // porównuje ją ui/app.js (taSama)

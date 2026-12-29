@@ -6,6 +6,8 @@ import {S,day,tot} from '../core/state.js?v=1.53.0';
 import {naucz,slady,swieze,wie} from '../core/slad.js?v=1.53.0';
 import {reguly} from '../core/reguly.js?v=1.53.0';
 import {names,short} from '../core/foods.js?v=1.53.0';
+export {bezSladow,saSlady} from '../core/slad.js?v=1.53.0';
+export const VER='1.53.0'; // porównuje ją ui/app.js (taSama)
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},L=[];const teraz=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 // w kopii wczytanej z pliku może tu być cokolwiek

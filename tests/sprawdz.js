@@ -15,7 +15,8 @@ await tap('#zdl [data-a=zdAlt][data-i="0"]');w=await W();ok(!w[0].s&&!w[0].alt.l
 await pis('banan, cola i warzywa');w=await W();ok(w.length===3&&w.every(x=>!x.s),'mała różnica i samo „warzywa” bez pytania: '+op());
 await pis('sprite i banan');w=await W();ok(w.length===2&&w.every(x=>!x.s),'napój z bazy sklepowej bez pytania: '+op());await tap('#zdl [data-a=zdIn][data-j="0"]');w=await W();ok(w[0].alt.length>0,'stuknięta nazwa dalej pokazuje, czym ją zamienić: '+w[0].alt.join(', '));
 await pis('jajko i ryż 100 g');w=await W();ok(w[1].s==='ważone przed gotowaniem czy po?'&&/ugotowany/.test(w[1].alt.join()),'100 g ryżu: '+op());if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/ryz.png'});
-await pis('chleb i opakowanie fety');w=await W();const f=w.find(x=>/^Feta/.test(x.n));ok(f&&f.s==='sprawdź ilość'&&!f.alt.length,'opakowanie bez znanej wagi: '+op());if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/ilosc.png'});
+await pis('chleb i opakowanie fety');w=await W();const f=w.find(x=>/^Feta/.test(x.n));ok(f&&f.s==='sprawdź ilość'&&(await p.locator('#zdl [data-a=zdIl]').allInnerTexts()).join()==='50 g,80 g,100 g,200 g','opakowanie bez znanej wagi, inne ilości pod palcem: '+op());if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/ilosc.png'});
+await tap('#zdl [data-a=zdIl][data-v="100"]');w=await W();{const x=w.find(x=>/^Feta/.test(x.n));ok(x&&x.g===100&&!x.s&&!x.alt.length&&x.k>200&&x.k<300,'jedno stuknięcie w „100 g” zmienia ilość i zdejmuje napis: '+op())}
 await pis('banan i 500 g odżywki białkowej');w=await W();ok(w[1]&&w[1].s==='sprawdź ilość'&&w[1].k>1500,'jedna rzecz ponad 800 kcal zawsze prosi o sprawdzenie ilości: '+op());
 await pis('pizza 1200 kcal i cola');w=await W();ok(w.length===2&&!w.some(x=>/sprawdź/.test(x.s)),'kalorie podane wprost są pewne: '+op());
 // bez podanej ilości zamiana dostaje własną zwykłą porcję, a nie gramy tego, co stało na liście

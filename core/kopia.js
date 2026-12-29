@@ -22,6 +22,12 @@ function ustaw(a,b,{puste,wsp}){const bw=puste||(b.u||0)>=(a.u||0);if(!bw&&wsp)r
   if(!cel(n)&&cel(s))for(const k of CEL){if(ma(s,k))w[k]=s[k];else delete w[k]}
   if(isO(n.slad)&&isO(s.slad))w.slad={...s.slad,...n.slad,r:{...s.slad.r,...n.slad.r},h:{...s.slad.h,...n.slad.h},ok:[...new Set([s.slad.ok,n.slad.ok].flatMap(L=>Array.isArray(L)?L:[]))]};
   w.u=Math.max(a.u||0,b.u||0);return w}
+/* „Przenieś do” zmienia dzień rzeczy, więc po obu stronach ta sama rzecz może leżeć w innym dniu. Zostaje tam, gdzie zapisano ją później, inaczej liczyłaby się dwa razy.
+   Rzecz, która już po jednej stronie leży w kilku dniach, zostaje w spokoju. */
+const gdzie=D=>{const M=new Map();for(const k of Object.keys(D))for(const i of D[k].items)if(i.id)M.set(i.id,M.has(i.id)&&M.get(i.id)!==k?null:k);return M};
+function razDziennie(a,b,w){const A=gdzie(a),B=gdzie(b);
+  for(const[id,y]of B){const x=A.get(id);if(!x||!y||x===y)continue;
+    const z=(b[y].u||0)>=(a[x].u||0)?x:y,t=z===x?y:x;if(w[t].items.some(i=>i.id===id))w[z]={...w[z],items:w[z].items.filter(i=>i.id!==id)}}}
 /* czy to w ogóle kopia ze Szlifu */
 export const toKopia=o=>isO(o)&&KINDS.some(k=>isO(o[k]));
 /* {stan, n}: nowy stan i liczba wpisów wziętych z kopii. Danego stanu nie rusza, więc błąd w połowie niczego nie psuje, a „Cofnij” ma do czego wrócić. Kopię (o) naprawia w miejscu. */
@@ -33,6 +39,7 @@ export function polacz(S,o){
       if(!a){w[k][id]=x;n++}
       else if(k==='days'){const d=dzien(a,x);if(d!==a){w[k][id]=d;n++}}
       else if((x.u||0)>=(a.u||0)&&!(Array.isArray(a.ex)&&a.ex.length&&!x.ex.length)){w[k][id]=x;n++}}} // trening bez ćwiczeń to uszkodzony wpis
+  razDziennie(S.days,b.days,w.days);
   for(const k of Object.keys(o))if(!KINDS.includes(k)&&!META.includes(k)&&!ma(S,k)&&k!=='__proto__')w[k]=o[k]; // coś z nowszej wersji niż ta: niech przetrwa do aktualizacji
   if(isO(o.settings))w.settings={...DEF,...ustaw(S.settings,b.settings,jak)};
   return{stan:w,n}}

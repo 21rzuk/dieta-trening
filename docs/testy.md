@@ -44,6 +44,7 @@ node tests/cwiczenia.js light
 node tests/ptaszek-tempo.js
 node tests/zajeta-strona.js
 node tests/partie.js light
+node tests/ciecia.js light               # ta sama rzecz nie jest napisana dwa razy
 node tests/klocki.js light
 node tests/kciuk.js light
 node tests/stoper.js light

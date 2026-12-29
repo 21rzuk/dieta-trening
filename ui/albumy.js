@@ -43,7 +43,7 @@ export function shelf(){ // cała historia, miesiąc po miesiącu
 
 /* ---------- okładka z „Graj” i lista serii ---------- */
 export const big=(a,isNew)=>`<div class="lp${isNew?' new':''}">${box(a)}<div class="lpb"><button class="gpl" data-a="grajP" data-id="${esc(a.id)}" aria-label="Graj płytę ${esc(a.title)}">${PLAY}</button><p><b>Płyta ${a.nr}</b>${esc(a.sub)}</p><i><u class="gp"></u></i></div></div>`;
-export const tracks=(a,bez)=>`<div class="card">${a.tracks.map((t,i)=>`<div class="row"><div>${esc(t.name)}${t.rec&&!bez?' <b class="okc">Rekord</b>':''}<small class="ses">${naReke(t.name)?'na rękę ':''}${t.sets.map((s,j)=>`<span data-k="${i}-${j}">${esc(setTxt(t.name,s.w,s.r)).replace(/ /g,'\u00a0')}</span>`).join(' ')}</small></div></div>`).join('')}</div>`;
+export const tracks=(a,bez)=>`<div class="card">${a.tracks.map((t,i)=>`<div class="row"><div>${esc(t.name)}${t.rec&&!bez?' <b class="okc">Rekord</b>':''}<small class="ses">${naReke(t.name)?'na rękę ':''}${t.sets.map((s,j,L)=>{const r=p=>p&&p.w===s.w;let x=setTxt(t.name,s.w,s.r);if(r(L[j-1]))x=x.replace(/^.* × /,'');if(r(L[j+1]))x=x.replace(/ (powt\.|s)$/,'');return(j?r(L[j-1])?', ':' · ':'')+`<span data-k="${i}-${j}">${esc(x).replace(/ /g,'\u00a0')}</span>`}).join('')}</small></div></div>`).join('')}</div>`;
 
 /* ---------- muzyka ---------- */
 let au=null,bit=null,bitT=0,now=null,tok=0,raf=0;const mem=new Map;

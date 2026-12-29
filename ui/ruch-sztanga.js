@@ -1,0 +1,14 @@
+/* ---------- sztanga pod kciukiem ----------
+   Koniec gryfu z bliska: to, co trzeba założyć na jedną stronę. Krążki, które się nie zmieniają, stoją, a nowe wjeżdżają na gryf i dobijają do poprzednich. */
+import {calm,na} from './ruch.js?v=1.51.1';
+const TAL={25:[92,30],20:[92,26],15:[80,24],10:[66,22],5:[50,20],2.5:[40,18],1.25:[32,17]},PL=Object.keys(TAL).map(Number).sort((a,b)=>b-a),pol=x=>String(x).replace('.',',');
+const krazki=w=>{let x=(w-20)/2;const L=[];if(!(x>=0))return null;for(const p of PL)while(x>=p-1e-9&&L.length<14){L.push(p);x-=p}return x>1e-6?null:L}; // null: takiego ciężaru nie da się złożyć
+const opis=w=>{const L=krazki(w);return L?L.length?pol((w-20)/2)+' kg na stronę':'Sam gryf':''};
+const tal=p=>`<i data-p="${p}" style="height:calc(${TAL[p][0]}px*var(--z,1));--b:${TAL[p][1]}px"><u>${pol(p)}</u></i>`;
+export const sztanga=(ei,w)=>{const L=krazki(w)||[];return`<div class="sztg" data-e="${ei}" data-w="${w}" role="img" aria-label="Sztanga: ${opis(w)}${L.length?' ('+L.map(pol).join(' + ')+')':''}"><div class="szk"><s></s><em></em><span>${L.map(tal).join('')}</span></div><p>${opis(w)}</p></div>`};
+export function zaloz(ei,w){const e=document.querySelector(`.sztg[data-e="${ei}"]`);if(!e||+e.dataset.w===w)return;const L=krazki(w);if(!L)return; // w połowie drogi między krążkami zostaje ostatni ciężar, który da się założyć
+  e.dataset.w=w;e.setAttribute('aria-label','Sztanga: '+opis(w)+(L.length?' ('+L.map(pol).join(' + ')+')':''));e.querySelector('p').textContent=opis(w);const S=e.querySelector('span'),M=[...S.children].filter(x=>!x.dataset.off);let k=0;while(k<L.length&&k<M.length&&+M[k].dataset.p===L[k])k++;
+  const cicho=calm();M.slice(k).forEach(x=>{if(cicho)return x.remove();x.dataset.off=1;x.style.left=x.offsetLeft+'px';x.style.top=x.offsetTop+'px';x.classList.add('zj');const a=x.animate([{transform:'none',opacity:1},{transform:'translateX(120px) rotate(9deg)',opacity:0}],{duration:200,easing:'cubic-bezier(.5,0,.9,.6)',fill:'both'});a.onfinish=()=>x.remove();setTimeout(()=>x.remove(),300)});
+  L.slice(k).forEach((p,i)=>{S.insertAdjacentHTML('beforeend',tal(p));if(cicho)return;S.lastElementChild.animate([{transform:'translateX(150px)',opacity:0},{transform:'translateX(0)',opacity:1,offset:.62},{transform:'translateX(5px)',offset:.78},{transform:'none'}],{duration:340,delay:i*55,easing:'cubic-bezier(.3,.1,.4,1)',fill:'backwards'})})}
+na('seria',({ei})=>{ // zapisana seria: sztanga idzie w górę i spada
+  const e=document.querySelector(`.sztg[data-e="${ei}"] .szk`);if(e&&!calm())e.animate([{transform:'none'},{transform:'translateY(-16px) rotate(-1.2deg)',offset:.38,easing:'cubic-bezier(.6,0,1,.7)'},{transform:'translateY(3px)',offset:.68},{transform:'translateY(-3px)',offset:.82},{transform:'none'}],{duration:460,easing:'cubic-bezier(.2,.8,.4,1)'})});

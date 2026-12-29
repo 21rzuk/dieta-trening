@@ -76,12 +76,14 @@ Mówi NIE, gdy:
 - telefony nie dostaną wersji w całości: numer nie jest wyższy, moduł nie stoi w `sw.js`, podmieniony `produkty.txt` albo plik z `vendor/` ma stary numer (`DBV`, `PV`, `OV`), aktualizacja ze starej wersji albo start bez internetu nie działa (`proby/stara-nowa.js`),
 - na main są zmiany, których tu nie ma, więc wgranie by je cofnęło,
 - coś zniknęło bez słowa: rzecz z wpisanego zdania (`zdania.js`, trzy tysiące zdań z `zdania.txt` i list testów w prawdziwej aplikacji; gdy rozumienie zdań się nie zmieniło, co szóste), przycisk albo ekran, produkt z bazy, plik,
+- z tego samego zdania wychodzi inna rzecz i o wiele inne kalorie (o 30% i 60 kcal),
+- nowa nazwa na naszej liście jedzenia zabiera zwykłe słowo: po dodaniu „Ciasta Snickers” samo „snickersa” dawało kawałek ciasta. Sprawdza każde słowo z każdej nowej nazwy, samo i odmienione,
 - przybyło ruchów: codzienne zadanie jest dłuższe albo przycisk stoi o stuknięcie dalej od startu,
 - jest nowy błąd, martwy albo zasłonięty przycisk (ekrany do trzech stuknięć od startu, zadania, uszkodzony zapis, 500 losowych stuknięć).
 
 Każdy powód ma kod. Gdy zmiana jest zamierzona: `--celowo=a1f3,07bc`; wystarczy inny szczegół, a kod też będzie inny i trzeba spojrzeć jeszcze raz. `--galaz` sprawdza gałąź przed oddaniem do scalenia (numer może być jeszcze stary). Ekrany, na których przybyło przycisków albo słów, i zdania, które wychodzą inaczej, ale niczego nie gubią, stoją pod „Do wiadomości”, a całość w pliku podanym na końcu wydruku. Pełny `node tests/tester` zwiedza dalej i jako dwanaście osób.
 
-Same zdania w dwóch wersjach: `node tests/tester/zdania.js /stara /nowa "barszcz z łyżką ziemniaków"`.
+Same zdania w dwóch wersjach: `node tests/tester/zdania.js /stara /nowa "barszcz z łyżką ziemniaków"`. Po dopisaniu jedzenia do `core/`: to samo z `--nowe`, wtedy pokazuje, co wychodzi z każdego słowa nowych nazw.
 
 Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, każda w kilka sekund, na dowolnym folderze z wersją:
 

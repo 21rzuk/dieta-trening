@@ -128,7 +128,7 @@ await tap('#sheet .top [data-a=settings]');await tap('[data-a=settings][data-s=i
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
 // własna liczba: z ekranu celu do Ustawień, potem z powrotem bez celu (puste pola)
 await tap('#sheet [data-a=close]');await p.waitForTimeout(150);
-await tap('.sum .setg');await p.waitForTimeout(150);await tap('#obs');await p.waitForTimeout(150);ok((await title())==='cel kalorii'&&await p.inputValue('#sk')===''&&await p.locator('#obw,[data-a=celN]').count()===0,'„Mam swoją liczbę” prowadzi do jednej dużej liczby');
+await tap('.sum .setg');await p.waitForTimeout(150);await tap('#obs');await p.waitForTimeout(150);ok((await title())==='cel kalorii'&&await p.inputValue('#sk')===''&&await p.locator('#obw,[data-a=celN]').count()===0,'„Wpisz własne kcal” prowadzi do jednej dużej liczby');
 await p.fill('#sk','2200');await p.fill('#sp','150');await tap('[data-a=saveS]');await p.waitForTimeout(200);
 {const sum=nbs(await p.locator('.sum').textContent()),s=await st();ok(sum.includes('2200kcal do celu')&&sum.includes('0 / 150 g')&&await p.locator('.sum .setg').count()===0&&!s.settings.band&&!s.settings.pr,'własny cel 2200 kcal i 150 g białka: w kole 2200 kcal i białko „co najmniej” ('+sum+')');
 ok(s.settings.f===75&&s.settings.c===230,'tłuszcz i węglowodany wyliczone z kalorii i białka: 75 i 230 g ('+s.settings.f+', '+s.settings.c+')')}

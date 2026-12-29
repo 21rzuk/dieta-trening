@@ -14,11 +14,11 @@ Kalorie i makro 122 rzeczy, które ludzie wpisują najczęściej, mają zapisane
 
 Danie z `szukaj` na końcu wiersza jest tylko w szukaniu: wpis zdaniem pozna je dopiero, gdy ktoś je zje. Inaczej „gorąca herbata” stawała się gorącą czekoladą, a „bułeczki z masłem” bułeczkami bao. W kodzie to `szuk: 1` w `BASE`, pomijane w `kandydaci()` (`core/zdanie.js`).
 
-Dania świata (curry, paella, samosa, sushi, koktajle) pochodzą z [USDA FNDDS 2021–2023](https://fdc.nal.usda.gov) (CC0), też tylko w szukaniu. Wybór i polskie nazwy są w `tools/fndds-wybor.txt`, a `tools/fndds.py` buduje z nich `core/swiat.js`:
+Przyprawy, nektary i rzadsze mięsa z USDA SR Legacy są w tym samym pliku (drugi folder w poleceniu). Dania świata (curry, paella, samosa, sushi, koktajle) pochodzą z [USDA FNDDS 2021–2023](https://fdc.nal.usda.gov) (CC0), też tylko w szukaniu. Wybór i polskie nazwy są w `tools/fndds-wybor.txt`, a `tools/fndds.py` buduje z nich `core/swiat.js`:
 
 ```
 curl -sSO https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_csv_2024-10-31.zip && unzip -q FoodData_Central_survey_food_csv_2024-10-31.zip
-python3 tools/fndds.py FoodData_Central_survey_food_csv_2024-10-31 > core/swiat.js
+python3 tools/fndds.py FoodData_Central_survey_food_csv_2024-10-31 FoodData_Central_sr_legacy_food_csv_2018-04 > core/swiat.js
 ```
 
 Przy ok. 4 tys. produktów z obcą nazwą `produkty.txt` ma ósme pole z polskimi słowami do szukania (`tools/off_slowa.py`, słowniczek EN/DE/FR/IT/ES/NL), więc „fasola” znajdzie „Red Kidney Beans”; nazwa na ekranie się nie zmienia. Po scaleniu pliku uruchom `python3 tools/off_slowa.py produkty.txt > nowy.txt`.

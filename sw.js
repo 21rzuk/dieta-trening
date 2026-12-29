@@ -4,7 +4,8 @@
    W pamięci jest zawsze komplet z jednej wersji: strona i moduły, a obok moduły poprzedniej, bo jej strona może być jeszcze otwarta
    i doczytywać rzadkie części po stuknięciu (ui/app.js, „potem”). Pliki starsze od tej wersji nigdy nie idą z sieci: pod starym numerem leży tam już nowy kod.
    Zmień numer w CACHE, gdy chcesz wymusić wyczyszczenie starych plików. */
-const CACHE = 'dieta-trening-v2', W_DRODZE = 'szlif-w-drodze'; // W_DRODZE: moduły nowej wersji, które już doszły, gdy reszta jeszcze nie
+const CACHE = 'dieta-trening-v2', W_DRODZE = 'szlif-w-drodze', POPRZEDNIA = 'szlif-poprzednia';
+// W_DRODZE: moduły nowej wersji, które już doszły, gdy reszta jeszcze nie. POPRZEDNIA: komplet wersji sprzed 1.53.0 odłożony przez index.html na czas przejścia
 const FONTS = ['anton-latin-400', 'anton-latin-ext-400',
   ...[400, 500, 600, 700, 800].flatMap(w => ['barlow-latin-' + w, 'barlow-latin-ext-' + w]),
   ...[600, 700].flatMap(w => ['barlow-condensed-latin-' + w, 'barlow-condensed-latin-ext-' + w])].map(f => 'fonts/' + f + '-normal.woff2');
@@ -54,6 +55,7 @@ async function install() {
    Co nie doszło, dochodzi następnym razem. Dzięki temu po aktualizacji baza jest w telefonie, zanim ktoś straci zasięg. */
 let dobieram = null;
 const dobierz = baza => dobieram ??= (async () => {
+  await caches.delete(POPRZEDNIA); // prosi o to strona najnowszej wersji, więc odłożony komplet nie jest już potrzebny
   const c = await caches.open(CACHE);
   if (baza && new URL(baza).pathname === BAZA + 'produkty.txt' && !await c.match(baza)) await zapiszNowy(baza, await get(baza, {}));
   for (const u of REST) if (!await c.match(u)) try { await c.put(u, await get(u, {})); } catch (e) { if (!e.kod) throw e; } // pliku nie ma na serwerze: następny. Nie ma sieci: koniec, do następnego razu
@@ -68,7 +70,7 @@ self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(install(
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== W_DRODZE && !k.startsWith('szlif-en')).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== W_DRODZE && k !== POPRZEDNIA && !k.startsWith('szlif-en')).map(k => caches.delete(k))))
     // fonty ładowane kiedyś z Google (do 1.12.0) nie są już potrzebne
     .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /fonts\.(googleapis|gstatic)\.com/.test(k.url)).map(k => c.delete(k)))))
     // ceny z gazetek i biblioteka do makra na własnym kluczu (do 1.47.0)

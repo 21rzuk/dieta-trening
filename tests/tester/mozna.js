@@ -39,7 +39,7 @@ async function czesc(folder,nazwa,args){const dir=pamiec(folder,...args),plik=pa
   fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});const r=await program('index.js',['--folder='+folder,...args],{OUT:dir});
   if(!fs.existsSync(plik)){niepewne.push(`${nazwa}: ${r.kod===null?`przerwane po ${LIMIT} s`:(r.za+r.t).trim().split('\n').pop().slice(0,200)}`);return null}
   for(const f of fs.readdirSync(dir))if(f!=='czesc.json')fs.rmSync(path.join(dir,f));mow(nazwa);return json(plik)}
-const EKRANY=['--tylko=ekrany','--osoba=wszystko','--poziom='+POZIOM,'--mala'],ZADANIA=['--tylko=zadania,zapis'],LOSOWO=['--tylko=losowo','--kroki=100'];
+const EKRANY=['--tylko=ekrany','--osoba=wszystko,telefon,multisport','--poziom='+POZIOM,'--mala'],ZADANIA=['--tylko=zadania,zapis','--bez-szukania'],LOSOWO=['--tylko=losowo','--kroki=100'];
 const mapaStarej=folder=>czesc(folder,'ekrany starej wersji',jest(path.join(pamiec(folder,...EKRANY),'czesc.json'))?EKRANY:[...EKRANY,'--lekko']); // pełne zwiedzanie idzie tą samą drogą, więc po wgraniu nic nie trzeba powtarzać
 async function wypowiedzi(folder,Q,nazwa){const plik=pamiec(folder,'zdania'+zdania.czytaj+zdania.odczyt)+'.json',P=jest(plik)?json(plik):{},brak=Q.filter(q=>!P[q]);let bledy=[];
   if(brak.length){const r=await zdania.czytaj(folder,brak,2);brak.forEach((q,i)=>P[q]=r.W[i]);bledy=r.bledy;if(!bledy.length){fs.mkdirSync(WYNIKI,{recursive:true});fs.writeFileSync(plik,JSON.stringify(P))}}mow(nazwa+(brak.length?'':' (z pamięci)'));return{W:Q.map(q=>P[q]),bledy}}
@@ -80,6 +80,8 @@ function ekrany(a,b){const K=najblizej(a),L=najblizej(b),min=(M,n)=>[...M.values
   for(const[n,X]of znikl)powod(`Zniknęło z ekranu: ${skrot(X.map(podpis),4).join(', ')}`,`Nie widać już w ${POZIOM} stuknięciach od startu. Było po ${X[0].n}: ${X[0].d||'od razu'}`,[n,...X.map(x=>x.k)]);
   for(const[n,X]of dalej){const[x,y]=X.sort((p,q)=>(q[1].n-q[0].n)-(p[1].n-p[0].n)||p[0].n-q[0].n)[0];powod(`Dalej niż było: ${podpis(x)}${X.length>1?` i ${ile(new Set(X.map(z=>z[0].k)).size-1||1,'podobny','podobne','podobnych')}`:''}`,[`Widać po ${ile(y.n,'stuknięciu','stuknięciach','stuknięciach')}, było po ${x.n}${y.n?`. Teraz: ${y.d}`:''}`],[n,x.n,y.n])}
   for(const e in a)if(b[e]&&b[e].droga.length>a[e].droga.length)powod(`Dalej do ekranu „${e}”`,`${ile(b[e].droga.length,'stuknięcie','stuknięcia','stuknięć')}, było ${a[e].droga.length}. Teraz: ${b[e].droga.join(' → ')}`,[e,b[e].droga.length,a[e].droga.length]);
+  const nieme=Object.keys(b).filter(e=>a[e]).flatMap(e=>Object.keys(b[e].nic||{}).filter(k=>b[e].nic[k]&&(a[e].nic||{})[k]===0).map(k=>({e,k})));
+  for(const n of new Set(nieme.map(x=>akcja(x.k)))){const X=nieme.filter(x=>akcja(x.k)===n);powod(`Przestało reagować: ${skrot(X.map(x=>podpis({t:b[x.e].gl[x.k][1],...x})),3).join(', ')}`,'W starej wersji to samo stuknięcie zmieniało ekran',[n,...X.map(x=>x.k)])}
   const blizej=[...K.values()].filter(x=>!SAME.has(akcja(x.k))&&L.has(x.k)&&L.get(x.k).n<x.n).map(x=>`${x.t||x.k} ${x.n} → ${L.get(x.k).n}`),geste=Object.keys(a).filter(e=>b[e]).flatMap(e=>[['przyciskow','przycisków'],['slow','słów']].filter(([p])=>b[e][p]-a[e][p]>=(p==='slow'?15:4)&&b[e][p]>a[e][p]*1.2).map(([p,t])=>`${e}: ${t} ${a[e][p]} → ${b[e][p]}`));
   if(nowe.length)uwagi.push('Nowe ekrany: '+nowe.join(', '));if(blizej.length)uwagi.push(`Bliżej niż było: ${skrot(blizej,8).join(', ')}`);if(geste.length)uwagi.push(`Więcej na ekranie: ${skrot(geste,8).join('; ')}`)}
 
@@ -90,7 +92,9 @@ function zadania(a,b){const kr=[];for(const t of b){const s=a.find(x=>x.id===t.i
 const REKA=new Set(['zasloniete','martwe','pod-komunikatem','pod-klawiatura']);
 function usterki(L,stare){const znane=new Set([...json(path.join(__dirname,'ostatni.json')).klucze,...stare.map(z=>z.key)]),M=new Map();for(const z of L)if(!M.has(z.key))M.set(z.key,z);
   const wyj=new Set(L.filter(z=>z.regula==='wyjatek').map(z=>z.el)),nowe=[...M.values()].filter(z=>!znane.has(z.key)&&!/^(bez-internetu|za-duzo-stukniec)$/.test(z.regula)&&(z.regula!=='wolno'||z.ile>2)&&!(z.regula==='martwe'&&wyj.has(z.el))); // te dwie sprawdza już naSucho i zadania; po błędzie w kodzie przycisk jest też martwy, wystarczy błąd
-  for(const z of nowe.filter(z=>z.rodzaj==='blad'||REKA.has(z.regula)))powod(`${z.rodzaj==='blad'?'Błąd':'Palec nie trafia'}: ${z.regula}, ${z.el}`,[[...new Set(z.opis.split('; '))].join('; '),`Ekran: ${z.ekrany.join(', ')}`,...(z.kroki.length?['Droga: '+z.kroki.join(' → ')]:[])],z.key);
+  // jedna złamana zasada psuje zwykle kilka przycisków naraz: jeden powód
+  const zas=nowe.filter(z=>z.regula==='zasada');for(const id of new Set(zas.map(z=>z.el.split(' ')[0]))){const X=zas.filter(z=>z.el.split(' ')[0]===id);powod(`Złamana zasada: ${X[0].opis}`,[`Przycisk: ${skrot(X.map(z=>z.el.slice(id.length+1)),6).join(', ')}. Ekran: ${X[0].ekrany.join(', ')}`,...(X[0].kroki.length?['Droga: '+X[0].kroki.join(' → ')]:[]),`Wpis „${id}” w tests/tester/zasady.js`],X.map(z=>z.key))}
+  for(const z of nowe.filter(z=>z.regula!=='zasada'&&(z.rodzaj==='blad'||REKA.has(z.regula))))powod(`${z.rodzaj==='blad'?'Błąd':'Palec nie trafia'}: ${z.regula}, ${z.el}`,[[...new Set(z.opis.split('; '))].join('; '),`Ekran: ${z.ekrany.join(', ')}`,...(z.kroki.length?['Droga: '+z.kroki.join(' → ')]:[]),...(z.regula==='zadanie-nieudane'?[`Może tylko zmieniła się droga. Tester sam poszuka nowej: node tests/tester --tylko=zadania --zadanie=${z.el}`]:[])],z.key);
   const reszta=nowe.filter(z=>z.rodzaj!=='blad'&&!REKA.has(z.regula));if(reszta.length)uwagi.push(`Nowe niewygody (${reszta.length}): ${skrot(reszta.map(z=>`${z.regula} ${z.el}: ${z.opis.slice(0,90)} (${z.ekrany[0]})`),8).join('; ')}`)}
 
 let LISTA=[];

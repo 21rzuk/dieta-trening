@@ -15,5 +15,6 @@ Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji 
 `ui/ruch-stos.js`: w podsumowaniu jedna seria to jeden krążek, który spada na stos i daje się rzucać.
 `ui/ruch-rekord.js`: nowy rekord układa się z kropek nad pulpitem serii.
 `ui/ruch-pyl.js`: usunięty produkt rozsypuje się w kropki, a „Cofnij” składa go z powrotem.
+`ui/ruch-arkusz.js`: arkusz wjeżdża i daje się ściągnąć palcem w dół. Na iPhonie `preventDefault` musi paść od pierwszego ruchu w dół, inaczej system zabiera gest.
 
 Nowy ruch to osobny plik i osobny commit.

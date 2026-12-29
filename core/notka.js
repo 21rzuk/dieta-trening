@@ -22,6 +22,7 @@ const KTO='(?:mąż|mężowi|małżonek|żona|żonie|narzeczon\\p{L}+|chłopak|d
   // „mąż zupa”, „żona mizeria”: „z”, „mi” i „i” to całe słowa, a nie początki nazw jedzenia; „siostra zamówiła sushi” to dalej moje sushi
   NIE_JE='(?![^,;.\\n]* (?:ze mną|z nami)(?!\\p{L}))(?![^.\\n]*[ ,](?:ja|mnie|mi) (?:drug|reszt|też|pół|poło|tyle|pozosta|to samo|dojad|dokoń|po nim|po niej))(?! *(?!(?:zjad|dojad|wypi)(?:ł|ła|ło|ły|li)(?!\\p{L})|zjedli)(?:(?:mi|mnie|też|z|ze|i|nie|się|był|była|było|ma)(?!\\p{L})|z\\p{L}*(?:ł|ła|ło|li|ły)(?!\\p{L})|(?:zrobi|ugotowa|upiek|usmaży|kupi|przyni|przygotowa|poda|namówi|zjad|dojad|dojeść|odda|zabra|wzi|podziel|mówi|robi|gotuj|dał|przywi)\\p{L}*))';
 const KROKI=[
+  [r('(\\p{L} ?)\\/ ?(\\p{L}[^\\/\\n()]*,[^\\/\\n()]*\\p{L}) ?\\/(?=[\\s,.;]|$)'),'$1 ($2)'], // „warzywa /brokuł, cukinia/”
   [r('([\\p{L})])(\\d{1,2}[:.]\\d{2} *[–-] )','gu'),'$1 $2'],
   // godziny: „15.00 - obiad”, „o 8:30 owsianka”, „godz. 13”
   [r(B+'(?:godz(?:ina|inie|[.])? *|o godz(?:inie|[.])? *|o +)(?:[01]?\\d|2[0-4])(?:[:.][0-5]\\d)?(?![\\d,])(?![.:]\\d)'+GR+'(?= *[–:-]| +\\p{L}|[,;]|$) *[–:-]? *'),(c,a)=>/o +\d+ +(jajk|kcal|gram)/i.test(c)?c:a+'\n'],

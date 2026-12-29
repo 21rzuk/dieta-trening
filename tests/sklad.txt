@@ -419,3 +419,26 @@ puree z masłem|puree ziemniaczane z mlekiem i maslem=100
 sok ze świeżych pomarańczy|sok pomaranczowy=250
 chleb pszenno-razowy z masłem|chleb pszenno-razowy=35;maslo=10
 naleśniki z ciasta orkiszowego z dżemem|nalesniki (same)=150;dzem=20
+# grupa i jej wyliczenie liczą się raz (29 gru)
+200 g warzyw (brokuł i marchewka)|brokul=100;marchew=100
+owoce wybrałam sezonowe: truskawki i czereśnie|truskawki=150;czeresnie=100
+owoce i jabłko|owoce mieszane=100;jablko=180
+sałatka feta, pomidor i chleb|feta=30;pomidor=150;chleb pszenny=35
+sok (jabłko, marchew, burak)|jablko=180;marchew=80;burak=100
+sok z: szpinaku, kiwi, 3 jabłek|sok pomaranczowy=250
+kotlety (pierś z kurczaka, jajko, bułka tarta)|kotlet z piersi kurczaka panierowany=150
+zupa krem (dynia, marchew, imbir)|krem z dyni=350
+kurczak z warzywami (papryka, cukinia) i ryżem|kurczak z warzywami na patelni=300;ryz bialy ugotowany=200
+warzywa na patelnię (brokuł, marchew, fasolka)|warzywa na patelnie (smazone)=250
+sałatka owocowa (jabłko, banan, kiwi)|salatka owocowa=200
+# ta sama rzecz jeszcze raz w następnym zdaniu (29 gru)
+rosół z makaronem. Zjadłam całą miskę tej zupy|rosol z makaronem=400
+zupa pomidorowa. Do zupy makaron|zupa pomidorowa=400;makaron ugotowany=250
+sałatka grecka. Zjadłam całą michę tej sałatki|salatka grecka=350
+kurczak z ziemniakami. Mięso trochę suche|piers z kurczaka pieczona=150;ziemniaki=250
+zupa pomidorowa, potem jeszcze zupa ogórkowa|zupa pomidorowa=400;zupa ogorkowa=350
+zupa pomidorowa. Potem druga zupa|zupa pomidorowa=400;zupa pomidorowa=400
+kawa. Potem kawa z mlekiem|kawa czarna=250;kawa z mlekiem=250
+do kawy ciastko|kawa czarna=250;ciastka maslane=20
+herbata, sernik do herbaty|herbata czarna=250;sernik=120
+kotlet schabowy i ziemniaki. Do kotleta mizeria|kotlet schabowy panierowany=150;ziemniaki=250;mizeria=150

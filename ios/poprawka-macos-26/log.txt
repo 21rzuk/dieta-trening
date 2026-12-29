@@ -1,88 +1,14 @@
-1296.0 serwuję main d0c1647
-1296.0 nowa wersja: 1.55.0
-1296.5 serwuję claude/wersja-1520 5408b40
-1296.5 --- 12. strona wczytana obok service workera
-1297.4 serwuję claude/wersja-1520 5408b40
-1325.5 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":71,"1.54.0":3},"baza":["2026-12-23b"],"skaner":true},"szlif-poprzednia":{"kod":{"1.52.0":80},"baza":[],"skaner":false},"szlif-w-drodze":{"kod":{"1.54.0":66},"baza":[],"skaner":false}}
-1334.8 serwuję 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 2e3eafb
-1439.0 WYNIK 12 | 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 1.53.0, strona bez service workera | [{"ikona":false,"ver":"1.52.0","nav":false,"skyr":false,"ctrl":false,"log":[],"ms":90273},{"ikona":false,"ver":"1.52.0","nav":false,"skyr":false,"ctrl":false,"log":[]}]
-1460.2 WYNIK 12 | następne otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":false,"log":[],"ms":15867}
-1462.0 serwuję claude/wersja-1520 5408b40
-1490.4 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-1499.0 serwuję main d0c1647
-1527.7 WYNIK 12 | main 1.55.0, strona bez service workera | [{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":16715},{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]}]
-1540.9 WYNIK 12 | następne otwarcie | {"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7581}
-1546.1 --- 13. przejście z 1.52.0 na poprawioną, Safari
-1547.0 serwuję claude/wersja-1520 5408b40
-1570.7 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-1571.7 serwuję main d0c1647
-1647.4 WYNIK 13 | przejście 1, sieć znika po 30 s | {"otwarcie":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7949},"nowa":"jest 1.55.0 po 0 s","bezSieci":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7298},"siecWraca":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":5774},"po15s":{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
-1648.0 serwuję claude/wersja-1520 5408b40
-1736.2 WYNIK 13 | przejście z 1.52.0 na poprawioną, Safari | PRZERWANE strona milczy
-1743.3 --- 14. przejście z 1.52.0 na poprawioną, z ikony
-1743.7 serwuję claude/wersja-1520 5408b40
-1754.2 napisy ekran początkowy 10:31@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-1762.9 napisy ekran początkowy 10:31@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-1768.4 napisy ekran początkowy 10:31@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-1769.5 serwuję claude/wersja-1520 5408b40
-1775.6 napisy ekran początkowy 10:31@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-1782.1 napisy ekran początkowy 10:31@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-1807.5 telefon claude/wersja-1520 {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-1808.3 serwuję main d0c1647
-1818.2 napisy ekran początkowy 10:32@74,33 | Maps@107,268 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-1823.5 napisy ekran początkowy 10:32@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-1828.2 napisy ekran początkowy 10:32@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-1876.4 napisy ekran początkowy 10:33@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-1882.2 napisy ekran początkowy 10:33@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-1895.2 napisy ekran początkowy 10:33@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-1901.1 napisy ekran początkowy 10:33@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-1920.1 WYNIK 14 | przejście 1, sieć znika po 30 s | {"otwarcie":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7558},"nowa":"jest 1.55.0 po 0 s","bezSieci":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":6701},"siecWraca":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3978},"po15s":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
-1921.1 serwuję claude/wersja-1520 5408b40
-1929.4 napisy ekran początkowy 10:34@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-1934.9 napisy ekran początkowy 10:34@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-1960.3 telefon claude/wersja-1520 {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-1962.1 serwuję main d0c1647
-1973.6 napisy ekran początkowy 10:35@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-1979.8 napisy ekran początkowy 10:35@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Files@338,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Host@339,267 | Szlif@61,367 | Q Search@200,718
-1996.0 napisy ekran początkowy 10:35@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-2001.3 napisy ekran początkowy 10:35@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Files@338,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Host@339,267 | Szlif@61,367 | Q Search@200,718
-2012.3 napisy ekran początkowy 10:35@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-2017.4 napisy ekran początkowy 10:35@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Files@338,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Host@339,267 | Szlif@61,367 | Q Search@200,718
-2037.7 WYNIK 14 | przejście 2, sieć znika po 0 s | {"otwarcie":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7588},"nowa":"jest 1.55.0 po 0 s","bezSieci":{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":4597},"siecWraca":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":5288},"po15s":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
-2038.8 serwuję claude/wersja-1520 5408b40
-2048.7 napisy ekran początkowy 10:36@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-2055.2 napisy ekran początkowy 10:36@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-2078.6 telefon claude/wersja-1520 {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-2081.3 serwuję main d0c1647
-2094.1 napisy ekran początkowy 10:37@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-2103.2 napisy ekran początkowy 10:37@73,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-2155.9 napisy ekran początkowy 10:38@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-2161.8 napisy ekran początkowy 10:38@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-2189.7 napisy ekran początkowy 10:38@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-2197.6 napisy ekran początkowy 10:38@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-2219.6 WYNIK 14 | przejście 3, sieć znika po 30 s | {"otwarcie":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":12093},"nowa":"jest 1.55.0 po 0 s","bezSieci":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7236},"siecWraca":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":6931},"po15s":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
-2220.7 serwuję claude/wersja-1520 5408b40
-2231.0 napisy ekran początkowy 10:39@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-2236.6 napisy ekran początkowy 10:39@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-2258.0 telefon claude/wersja-1520 {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-2259.3 serwuję main d0c1647
-2271.4 napisy ekran początkowy 10:40@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-2279.1 napisy ekran początkowy 10:40@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-2327.9 napisy ekran początkowy 10:41@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-2333.7 napisy ekran początkowy 10:41@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-2347.0 napisy ekran początkowy 10:41@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-2353.9 napisy ekran początkowy 10:41@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-2373.2 WYNIK 14 | przejście 4, sieć znika po 30 s | {"otwarcie":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":10399},"nowa":"jest 1.55.0 po 0 s","bezSieci":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":5917},"siecWraca":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":4283},"po15s":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
-2373.2 WYNIK 14 | udane przejścia z 1.52.0 na 1.55.0 | 4 z 4
-2376.1 RAZEM
-12 | 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 1.53.0, strona bez service workera | [{"ikona":false,"ver":"1.52.0","nav":false,"skyr":false,"ctrl":false,"log":[],"ms":90273},{"ikona":false,"ver":"1.52.0","nav":false,"skyr":false,"ctrl":false,"log":[]}]
-12 | następne otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":false,"log":[],"ms":15867}
-12 | main 1.55.0, strona bez service workera | [{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":16715},{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]}]
-12 | następne otwarcie | {"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7581}
-13 | przejście 1, sieć znika po 30 s | {"otwarcie":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7949},"nowa":"jest 1.55.0 po 0 s","bezSieci":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7298},"siecWraca":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":5774},"po15s":{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
-13 | przejście z 1.52.0 na poprawioną, Safari | PRZERWANE strona milczy
-14 | przejście 1, sieć znika po 30 s | {"otwarcie":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7558},"nowa":"jest 1.55.0 po 0 s","bezSieci":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":6701},"siecWraca":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3978},"po15s":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
-14 | przejście 2, sieć znika po 0 s | {"otwarcie":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7588},"nowa":"jest 1.55.0 po 0 s","bezSieci":{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":4597},"siecWraca":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":5288},"po15s":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
-14 | przejście 3, sieć znika po 30 s | {"otwarcie":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":12093},"nowa":"jest 1.55.0 po 0 s","bezSieci":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7236},"siecWraca":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":6931},"po15s":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
-14 | przejście 4, sieć znika po 30 s | {"otwarcie":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":10399},"nowa":"jest 1.55.0 po 0 s","bezSieci":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":5917},"siecWraca":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":4283},"po15s":{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
-14 | udane przejścia z 1.52.0 na 1.55.0 | 4 z 4
+2949.1 serwuję main d0c1647
+2949.1 nowa wersja: 1.55.0
+2949.6 serwuję claude/wersja-1520 5408b40
+2949.6 --- 12. strona wczytana obok service workera
+2950.0 serwuję claude/wersja-1520 5408b40
+2983.4 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+2992.3 serwuję 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 2e3eafb
+3094.8 WYNIK 12 | 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 1.53.0, strona bez service workera | [{"ikona":false,"ver":"1.52.0","nav":false,"skyr":false,"ctrl":false,"log":[],"ms":90254},{"ikona":false,"ver":"1.52.0","nav":false,"skyr":false,"ctrl":false,"log":[]}]
+3106.6 WYNIK 12 | następne otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":false,"log":[],"ms":7451}
+3107.7 serwuję claude/wersja-1520 5408b40
+3131.6 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+3140.2 serwuję main d0c1647
+3193.4 WYNIK 12 | main 1.55.0, strona bez service workera | [{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":false,"log":[],"ms":42214},{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}]
+3203.2 WYNIK 12 | następne otwarcie | {"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":4781}

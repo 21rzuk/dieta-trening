@@ -14,6 +14,7 @@ import {naReke} from '../core/rece.js?v=1.52.0';
 import * as SS from '../core/superseria.js?v=1.52.0';
 import * as PT from './popraw-trening.js?v=1.52.0';
 import * as RU from './ruch.js?v=1.52.0';
+import './ruch-rekord.js?v=1.52.0';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.52.0';
 import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from '../core/paragon.js?v=1.52.0';
 import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.52.0';

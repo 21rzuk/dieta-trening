@@ -27,7 +27,6 @@ import {dopisz,naStale,naucz as uczTl} from '../core/tluszcz.js?v=1.53.0';
 import {dodaj as doKawy,naucz as uczKawy,zmien as kawaZm} from '../core/napoje.js?v=1.53.0';
 import {label,prosto,setTxt} from '../core/plyty.js?v=1.53.0';
 import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.53.0';
-import {qr} from '../core/qr.js?v=1.53.0';
 import * as PLY from './albumy.js?v=1.53.0';
 import * as TR from './trening.js?v=1.53.0';
 import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.53.0';
@@ -49,6 +48,7 @@ let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.53.0'),m=>{({DANIE,cech
 let dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO;
 const aparat=potem(()=>import('./aparat.js?v=1.53.0'),m=>{({dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
 let ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj;
+const kodQr=potem(()=>import('../core/qr.js?v=1.53.0'),m=>m.qr); // rysowanie kodu do „Podaj”
 const histor=potem(()=>import('../core/historia.js?v=1.53.0'),m=>{({ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj}=m)});
 let wykW,tydzHtml,dlaczego;const liczby=potem(()=>import('./liczby.js?v=1.53.0'),m=>{({wykW,tydzHtml,dlaczego}=m)}); // wykres wagi, „Tydzień”, siła a jedzenie
 let kes,kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ;
@@ -61,7 +61,7 @@ const IC={cam:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h4L9
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.53.0';
+const VER='1.53.0';if(globalThis.szlif)throw Error('stoi już inna wersja');globalThis.szlif=VER; // index.html
 // zastrzeżenie zdrowotne: jedno zdanie na powitaniu (ZDRK), pełne na stałe w Ustawieniach (ZDR). Bez osobnego okna i „Rozumiem”: żaden przepis go nie wymaga.
 // fit.zdr w localStorage, poza kopią: powitanie już było
 const ZDRK='Szlif to dziennik, nie porada medyczna. Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza.';
@@ -80,7 +80,7 @@ loadLocal(); // stan z localStorage od razu; IndexedDB i plik (aplikacja natywna
 let warned=0;
 function warn(){if(warned++)return;setTimeout(()=>toast('Nie mogę zapisać danych w pamięci urządzenia. Zrób kopię w Ustawieniach.'),0)}
 function softRender(){const a=document.activeElement;if(!$('#shade').classList.contains('on')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}
-let booted=0;const prevV=lsGet('fit.verpl')||lsGet('fit.ver'); // numer wersji z poprzedniego uruchomienia. Angielska kopia stoi na 1.48.0 i pamięta swój w fit.ver: przy wspólnym każda zmiana języka wyglądałaby jak aktualizacja, a kopie „przed aktualizacją” wypychałyby te prawdziwe
+let booted=0;const prevV=lsGet('fit.verpl')||lsGet('fit.ver'); // numer z poprzedniego uruchomienia. Angielska kopia ma swój w fit.ver: przy wspólnym każda zmiana języka wyglądałaby jak aktualizacja i wypychała prawdziwe kopie „przed aktualizacją”
 const storeReady=startStore({warn,adopted:()=>{if(booted)softRender()},prev:prevV===VER?null:prevV||''}); // w aplikacji natywnej plik jest czytany przed pierwszym rysowaniem
 let lastDay=today();
 document.addEventListener('visibilitychange',()=>{
@@ -997,10 +997,10 @@ let podO=null,podL='',podN=0,podBez=new Set;
 const POSB=['śniadanie','obiad','kolację','przekąski'];
 const pszt=t=>sheet('',t,'',undefined,'full pod');
 async function podQr(o){ // kod na ekranie; podN pilnuje, żeby starszy, wolniej policzony kod nie wszedł na nowszy
-  const n=++podN,k=await spakuj(o);if(n!==podN)return;podL=k.link;const c=$('#qrc'),q=qr(k.qr),b=$('#podb');if(!c)return;
-  if(!q){c.hidden=true;return $('#podi').textContent='To za dużo na jeden kod. Wyślij link.'}
+  const n=++podN,[k,qr]=await Promise.all([spakuj(o),kodQr().catch(()=>0)]);if(n!==podN)return;podL=k.link;const c=$('#qrc'),q=qr&&qr(k.qr),b=$('#podb');if(!c)return;if(b)b.disabled=false; // link jest gotowy także wtedy, gdy kod się nie mieści
+  if(!q){c.hidden=true;return $('#podi').textContent=(qr?'To za dużo na jeden kod.':'Kod się nie wczytał.')+' Wyślij link.'}
   const R=Math.min(3,devicePixelRatio||1),m=4,w=c.parentNode.clientWidth,s=Math.max(2,Math.floor(w*R/(q.n+2*m))),z=s*(q.n+2*m);c.hidden=false;c.width=c.height=z;c.style.width=c.style.height=z/R+'px';const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,z,z);x.fillStyle='#000';
-  for(let i=0;i<q.n;i++)for(let j=0;j<q.n;j++)if(q.d[i*q.n+j])x.fillRect((j+m)*s,(i+m)*s,s,s);if(b)b.disabled=false}
+  for(let i=0;i<q.n;i++)for(let j=0;j<q.n;j++)if(q.d[i*q.n+j])x.fillRect((j+m)*s,(i+m)*s,s,s)}
 const podEk=(h,pod,wiersz)=>pszt(`<div class="wel"><h1>${h}</h1><div class="qrb"><canvas id="qrc" role="img" aria-label="Kod do zeskanowania drugim telefonem"></canvas></div>${pod||''}<p class="pdi" id="podi">${wiersz||'Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Bez Szlifu wystarczy zwykły aparat.'}</p><div class="btns"><button class="btn" id="podb" data-a="podLink" disabled>Wyślij link</button></div></div>`);
 const rutyny=()=>{const k=x=>x.d==null?9:(x.d+6)%7;return Object.values(S.routines).filter(x=>x.ex.length).sort((a,b)=>k(a)-k(b)||(a.o||0)-(b.o||0))};
 const podPosl=()=>{const L=MEALS.map((m,i)=>[m,i]).filter(([,i])=>day(cur).items.some(x=>x.meal===i));return L.length?`<p class="fh" style="margin-top:22px">Ktoś je to samo? Pokaż kod</p><div class="chips">${L.map(([m,i])=>`<button data-a="podajJ" data-m="${i}">${m}</button>`).join('')}</div>`:''};
@@ -1479,8 +1479,8 @@ const A={
     if(s.done&&selS&&selS.x===e&&selS.s===+d.s&&selS.v&&selS.v!==wyn(s)&&num(s.r)&&!noKg(e.name,s.w)&&!badNum(s.w,LIM.kg)&&!badNum(s.r,LIM.r)){gone();selS=nextS(w,+d.e);const a=document.activeElement;if(a&&a.blur)a.blur();render();nxShow();return ok()}
     if(!s.done&&noKg(e.name,s.w)&&!prop(e)){askS(d,'w');return toast((coarse()?'Ustaw ciężar palcem w polu kg':'Wpisz ciężar')+(isBar(e.name)?'':' (0, gdy bez ciężaru)'))} // inaczej następny cel wyszedłby „masa ciała”
     if(!s.done&&!num(s.r)){askS(d,'r');return toast(jp(e.name)==='s'?'Ustaw, ile sekund':coarse()?'Ustaw powtórzenia palcem w polu powt.':'Wpisz liczbę powtórzeń')}
-    if(!s.done)prBierz(w,+d.e); // dopiero gdy są powtórzenia: bez nich nic się nie zapisuje, więc ciężar na próbę zostaje propozycją
     if(!s.done&&(badNum(s.w,LIM.kg)||badNum(s.r,LIM.r))){moveS(+d.e,+d.s);setBad(+d.e,+d.s);return}
+    if(!s.done)prBierz(w,+d.e); // dopiero gdy są dobre powtórzenia: bez nich nic się nie zapisuje, więc ciężar na próbę zostaje propozycją
     if(!s.done&&!(num(s.w)<=e.okw)){const mx=oddW(e.name,num(s.w),e.tw);if(mx)return askW(e,d,num(s.w),mx)} // 185 zamiast 85: jedno pytanie na ćwiczenie, przy zwykłym ciężarze żadnego
     const pr=!s.done&&num(s.w)>0&&best(e.name,w.id)>0&&e1(num(s.w),num(s.r))>Math.max(best(e.name,w.id),...e.sets.filter(x=>x.done).map(x=>e1(num(x.w),num(x.r))),0)+.01;
     const po=!s.done&&!!odz&&odz.s===s&&Date.now()-odz.at<(odz.v===wyn(s)?2e4:6e4);if(s.done)odz={s,t:s.t,v:wyn(s),at:Date.now()};
@@ -1545,7 +1545,7 @@ const A={
   exHold(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return close();const k=nz(e.name),m={...(S.settings.hold||{})}; // „Trzymaj ciężar”: kilogramy nie rosną same (settings.hold)
     if(m[k])delete m[k];else m[k]=1;S.settings.hold=m;put('settings','main');
     const msg=retarget(e);put('workouts',w.id);close();render();toast((m[k]?'Trzymasz ciężar: rosną tylko powtórzenia':'Ciężar znowu rośnie sam')+msg)},
-  finish(d,el){const w=active(),full=JSON.parse(JSON.stringify(w)),S0=w.ex.flatMap(e=>e.sets),n=S0.filter(s=>!s.done).length,L=n<S0.length?[]:zPlanu(w);
+  finish(d,el){const w=active();if(w&&gdzieS(w))stoK();const full=JSON.parse(JSON.stringify(w)),S0=w.ex.flatMap(e=>e.sets),n=S0.filter(s=>!s.done).length,L=n<S0.length?[]:zPlanu(w); // stoper w trakcie: „Zakończ” kończy też jego serię, inaczej sekundy by przepadły
     if(el&&n&&n<S0.length&&!(performance.now()-konT<6e3)){konT=performance.now();return toast('Nieodhaczone: '+pl(n,'seria','serie','serii')+'. Przytrzymaj „Zakończ” albo stuknij jeszcze raz')}konT=NaN;
     if(L.length)return sheet('Nic nie odhaczone',`<button class="btn sec2 wide tr-dop" data-a="zPlanuA">${zPl(L.length)}<small>${zPlC(L)}</small></button><button class="btn sec2 wide" style="margin-top:10px" data-a="zNic">Nie zapisuj treningu</button>`);
     A.zapisz(w,full)},
@@ -1738,7 +1738,9 @@ function whClose(o){ // koniec gestu: zapis, rozgrzewka do nowego ciężaru, kla
   clearTimeout(o.ht);clearTimeout(o.tt);wd=null;if(!o.on)return;const a=document.activeElement;
   o.in.classList.remove('dw');o.g.style.cssText='';put('workouts',o.w.id);if(a&&a.matches('.set input'))a.blur();if(o.f==='w')wuSet(o.e,o.ei);if(o.run&&!lsGet('fit.kolo')){lsSet('fit.kolo','1');const h=$('#whh');if(h)h.remove()}}
 function whDrop(){const o=wd;if(!o)return;whClose(o);if(o.dr)o.dr.remove()} // ekran rysuje się od nowa pod palcem albo koniec dotyku nie dotarł
-const whEnd=e=>{const o=wd;if(!o||!whT(o,e))return;const ob=!o.on&&e.type==='touchend'&&o.row.isConnected&&o.ob;
+const whEnd=e=>{const o=wd,t=o&&whT(o,e);if(!t)return;
+  if(!o.on&&e.type==='touchend'&&shut.k!==''&&performance.now()-shut.t<dwaR(o.g)&&Math.hypot(t.clientX-shut.x,t.clientY-shut.y)<20){whClose(o);if(e.cancelable)e.preventDefault();return} // drugie szybkie stuknięcie w „Start” albo „Koniec” stopera: pod palcem stoi już koło serii. k '' to stuknięcie w samo koło, tam drugie ma działać
+  const ob=!o.on&&e.type==='touchend'&&o.row.isConnected&&o.ob;
   if(ob){whOpen(o);o.dr.getBoundingClientRect();o.run=ob;if(!o.none){o.n=ob;whSet(o)}} // okienko obraca się o jeden krok i gaśnie, jak po ruchu palca; kliknięcie idzie dalej do przełącznika, żeby iPhone drgnął
   whClose(o);
   if(o.on){o.pos=o.n;o.dr.classList.add('off');whDraw(o);o.g.style.cssText='';setTimeout(()=>o.dr.remove(),320);if(!o.run&&e.cancelable)e.preventDefault()}

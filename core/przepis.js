@@ -134,10 +134,13 @@ function skladniki(w,o,ciag){let s=w.replace(/^\s*(?:[-–—•*·✔☐▢▪�
     const g=gramy(q,t,cale);if(g<0){ost=null;continue}ost={txt,t,g,q};o.push(ost)}
   return o}
 
+// Liczą się polecenia za pierwszą ilością: „dodaj do śniadania 2 jajka…”, „nie umiem gotować, więc 2 tosty…” to prośba do Szlifu i zwykłe zdanie. „Pięć” i „dziewięć” bez ogonków wyglądają jak „piec” i „dziewać”, a „jutro ugotować zupę” to plan
+const polecen=t=>{const n=nz(t.replace(/(?:dziewi|pi)[ęe]ć/gi,'5')).replace(/[^,.;:\n]*jutro[^,.;\n]*/g,' '),i=n.search(/\d|(?:^|[^a-z])(?:pol|dw[aio]\w*|trzy|cztery|jed[en]\w*|lyz\w*|szklan\w*|garsc)(?![a-z])/);return i<0?0:new Set([...n.slice(i).matchAll(KUCH)].map(m=>m[1])).size};
+
 const JEDNA=/^\W*(?:szklanka|kubek|filizanka|lyzka|lyzeczka|kostka|puszka|sloik|garsc|opakowanie|paczka|torebka|woreczek|tabliczka|peczek|glowka|butelka|karton|zabek|plaster|kromka)(?![a-z])/;
 export function przepis(tekst){const src=ulam(String(tekst??''));if(src.length<60||!/\d|pó[łl]|łyż|szklan/i.test(src))return null;const W=zloz(src.split(/\r?\n/).map(l=>l.trim()).filter(Boolean)),N=nz(src);
   if(/\d{4}-\d{2}-\d{2}[ t]\d/.test(N)||/(?:^|\n)\W*(?:i+ |\d\. |drugie )?(?:sniadanie|obiad|kolacja|lunch|przekask\w*|podwieczorek)\W*(?:\n|:|\d|-)/.test(N)||(N.match(/(?:^|\n)\W*(?:(?:i+|\d|drugie)\W+)?(?:sniadanie|obiad|kolacja|lunch|przekask\w*|podwieczorek|deser)(?![a-z])/g)||[]).length>1||/(?:^|[^a-z])(?:zjadl[ea]?m|zjem|wypil[ea]?m|jadl[ea]?m)(?![a-z])/.test(N))return null; // dziennik dnia i to, co zjedzone, czyta zwykły wpis
-  const jeden=W.length<4,mocny=/skladniki|przygotowani|wykonani|sposob |liczba osob/.test(N),znak=mocny||porcje(N,PEW)>1||new Set([...N.matchAll(KUCH)].map(m=>m[1])).size>1||!jeden&&SODA.test(N),L=[],ileP=t=>porcje(t,mocny?POR:PEW);let na=0,przyg=false;
+  const jeden=W.length<4,mocny=/skladniki|przygotowani|wykonani|sposob |liczba osob/.test(N),znak=mocny||porcje(N,PEW)>1||polecen(src)>1||!jeden&&SODA.test(N),L=[],ileP=t=>porcje(t,mocny?POR:PEW);let na=0,przyg=false;
   // mówione „gotuję pomidorową, dwa litry bulionu…, wyszło sześć porcji” i wszystko bez cyfr czyta garnek (core/kuchnia.js)
   if(jeden&&!/skladniki/.test(N)&&(!/\d/.test(N)||/^\W*(?:(?:dzis|dzisiaj|teraz|wlasnie|na obiad|na kolacje|na sniadanie|ja) )*(?:u?gotuj[ea]|u?gotowal|robi(?:e|my)|zrobil|s?maz[ea]|usmazyl|piek[ea]|upiekl|dusz[ea]|udusil|przygotow|wrzuc|kroj[ea]|lepi|ulepil)/.test(N)))return null;
   if(jeden&&!(src.length>90&&znak))return null;

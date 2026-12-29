@@ -7,6 +7,7 @@ export {mowa,powtorki} from '../core/mowa.js?v=1.52.0';
 export {sklad} from '../core/sklad.js?v=1.52.0';
 export {poprawkaZ} from '../core/poprawka.js?v=1.52.0';
 export {bezNazwy,garnek,potoczne,saNotatki,surowe} from '../core/kuchnia.js?v=1.52.0';
+export {przepis} from '../core/przepis.js?v=1.52.0';
 export {jedna,oczysc,rozdaj,zJaj} from '../core/czesc.js?v=1.52.0';
 export {czastki,naPotem} from '../core/czastka.js?v=1.52.0';
 export {bezGadki,gadka,notka,notkaTlo} from '../core/notka.js?v=1.52.0';

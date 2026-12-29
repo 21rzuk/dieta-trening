@@ -38,7 +38,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
-  {v:'1.56.0',k:'zegar',g:'trening',t:'Przerwa na cały ekran',o:'Stuknij czas przerwy, a odliczanie widać z drugiego końca sali. Drugie stuknięcie wraca do treningu.',w:'W treningu › czas przerwy',b:'Pokaże się w przerwie po serii'},
+  {v:'1.56.0',k:'zegar',g:'trening',t:'Przerwa na cały ekran',o:'Stuknij czas przerwy, a odliczanie widać z drugiego końca sali. Drugie stuknięcie wraca do treningu.',w:'W treningu › czas przerwy'},
   {v:'1.56.0',k:'sciagnij',g:'dieta',t:'Zamknij listę, ciągnąc ją w dół',o:'Tak samo każde okno, które wjeżdża z dołu. Krzyżyk działa dalej.',w:'Dodaj › góra listy'},
   {v:'1.55.0',k:'przenies',g:'dieta',t:'Zły posiłek albo dzień? Przenieś',o:'Stuknij zapisaną rzecz i wybierz inny posiłek albo „Wczoraj”. „Jutro” robi kopię.',w:'Dieta › zapisana rzecz',b:'Dodaj coś do dnia, a potem to stuknij'},
   {v:'1.55.0',k:'wagadn',g:'dieta',t:'Popraw wagę z innego dnia',o:'Wybierz ten dzień pod datą i przesuń liczbę. Zapisze się tam, a nie na dziś.',w:'Dieta › data u góry › dzień › Waga'},

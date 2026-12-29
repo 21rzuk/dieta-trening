@@ -31,7 +31,7 @@ const ALA=/(sałatk\p{L}*) (?:a la|à la|á la|ala) (?!mnie|dom)(?=\p{L}{3})/giu
 /* Słowo z opisu to nie osobna rzecz: „mus malinowo-truskawkowy” nie ma w sobie pomidora malinowego, „jogurt jako sos” sosu czosnkowego, a „pełny żołądek” żołądków drobiowych. */
 const OPISOWE=[[/(^|[^\p{L}])((?!pszenn|wieprz|wołow)\p{L}{3,}(?:ow|n|sk|ck))o ?- ?\p{L}{2,}?(?:ow|n|sk|ck|t)(y|a|e|i|ie|ego|iego|ej|iej|ym|im|ą|ych|ich|ymi|imi)(?!\p{L})/giu,'$1$2$3'],
   // to samo bez kreski, ale tylko smaki: „mleczko kokosowo pistacjowe”
-  [/(^|[^\p{L}])(?:malin|truskaw|kokos|pistacj|wani|czekolad|jagod|wiśni|banan|orzech|karmel|cytryn|pomarańcz|brzoskwini|śmietan|jabłk|mięt|kaw|migdał|miod|żuraw|porzeczk|mang|ananas)\p{L}*o (?=\p{L}{3,}ow(?:y|a|e|ego|ej|ym|ą|ych|ymi)(?!\p{L}))/giu,'$1'],
+  [/(^|[^\p{L}])(?:malin|truskaw|kokos|pistacj|wani|czekolad|jagod|wiśni|banan|orzech|karmel|cytryn|pomarańcz|brzoskwini|śmietan|jabłk|mięt|kaw|migdał|miod|żuraw|porzeczk|mang|ananas)\p{L}*owo (?=(?!schabow)\p{L}{3,}ow(?:y|a|e|ego|ej|ym|ą|ych|ymi)(?!\p{L}))/giu,'$1'],
   // „sok z: szpinaku i kiwi”, „koktajl - banan, mleko”: wyliczenie tego, co jest w środku
   [/(\p{L}{3,} ze?) ?: ?(?=[\p{L}\d])/giu,'$1 '],[/((?:^|[\n,;:.] *)(?:\p{L}+ )?(?:koktajl|szejk|shake|smoothie|sok)) ?[–-] ?(?=\p{L}[^\n;.]*(?:,| i ))/giu,'$1: '],
   [/ jako (?:sos|dressing|polew[aę]|dodatek|deser|przekąsk[aęi]|baz[aę])(?=$|[\s,.;)])/giu,''],[/(pomidor\p{L}*),? (?:typu )?cherry(?!\p{L})/giu,'$1'],[/(^|[\s,])cherry(?=$|[\s,.;)])(?! (?:cok|col|peps|van|bran|cider))/giu,(c,a,i,s)=>/(?:cola|coke|pepsi|pepper|zero|sok|baton|lody)$/i.test(s.slice(0,i))?c:a+'pomidorki koktajlowe'],

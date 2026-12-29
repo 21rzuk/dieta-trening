@@ -15,6 +15,7 @@ const j=o=>JSON.stringify(o);ok(j(M.serie(tr(0,'x',cw(L,4),cw('Coś dziwnego')))
 stan(tr(0,'A',cw(L,4)),tr(-6,'A',cw(L,3)),tr(-7,'A',cw(L,4)),tr(-14,'A',cw(L,4)),tr(-20,'B',cw(D,4)),tr(-34,'A',cw(L,4)));let T=M.tydzien(),x=k=>T.find(q=>q.k===k);
 ok(x('klatka').ile===7&&x('klatka').zw===3&&x('triceps').ile===3.5&&x('plecy').ile===0&&x('plecy').zw===1&&!x('czworki')&&T[0].k==='klatka','7 dni razem z dzisiaj, zwykle to średnia z 4 wcześniejszych tygodni, partii nigdy nierobionych nie ma');
 stan(tr(0,'A',cw(L,4)),tr(-10,'A',cw(L,3)));ok(M.tydzien().every(q=>q.zw===null)&&(stan(),!M.tydzien().length),'za krótko na „zwykle”: sama liczba, bez treningów nic');
+for(const n of[0,-3,-6]){stan(tr(n,'A',cw(L,3)));ok((M.tydzien().find(q=>q.k===M.partie(L).g)||{}).ile===3,'pierwszy trening '+(-n)+' dni temu: serie widać od razu')}
 /* ---------- zdanie ---------- */
 const PULL=n=>tr(n,'Pull',cw(D,4),cw('Wiosłowanie sztangą')),PUSH=n=>tr(n,'Push',cw(L,4),cw('Wznosy bokiem')),baza=[-29,-25,-21,-17,-13,-9].map(PULL).concat([-27,-23,-19,-15,-11,-7,-5].map(PUSH)),z=w=>{const o=M.lezy(w);return o?`${o.n} ${o.ile}/${o.zw}`:''};
 let S=stan(...baza,PUSH(0));ok(z(S.workouts.w0)==='Plecy 9/4','plecy 9 dni temu, zwykle co 4');

@@ -30,6 +30,17 @@ Pod wykresem są najwyżej dwie liczby. Czego nie da się policzyć, tego nie ma
 
 Test: `tests/trend.js`.
 
+## Tydzień
+
+Kafel z liczbami na górze Kalendarza otwiera „Tydzień” (`ui/tydzien.js`, `core/tydzien.js`): tydzień od poniedziałku, strzałki cofają o tydzień, a obok każdej liczby stoi ta sama z poprzedniego. Same liczby, bez ocen i bez rad.
+
+- Kalorie i białko to średnia z pełnych dni, od dwóch takich dni. Pełny dzień wyznacza `zwyczaj` (`core/cele.js`, pola `od` i `do`) z 28 dni do końca tygodnia. Dziś i dni ze „Stołu” się nie liczą.
+- Rekordy: ćwiczenia, w których szacowany maks jest większy niż kiedykolwiek przed tym tygodniem. Serie dopisane z planu i bez ciężaru się nie liczą.
+- Zmiana wagi jest z wygładzonej linii, od ostatniego ważenia poprzedniego tygodnia do ostatniego w tym (co najmniej 3 dni odstępu i 6 ważeń z 42 dni).
+- „Skąd białko” i „Skąd kalorie”: pięć produktów o największym udziale w tych samych pełnych dniach.
+
+Test: `tests/tydzien.js`.
+
 ## Pulpit Diety i limit rzeczy na ekranie
 
 Każdy ekran ma trzy strefy: u góry stan dnia, w środku to, co już wpisane, a na dole, pod kciukiem, czarny pulpit z jedną rzeczą do zrobienia (`dietaP` w `ui/app.js`, w Treningu `ui/trening.js`). Pod nią są zakładki: waga i cztery posiłki. Pulpit sam wybiera pierwszą: najbliższy pusty posiłek, a przed 11 wagę, jeśli ktoś ważył się co najmniej trzy razy w ostatnich siedmiu dniach. Przy posiłku stoją „+” z jego nazwą, aparat i mikrofon, a propozycje dopiero na liście, którą otwiera „+”: główny ekran pokazuje dzień, a wybór jest tam, gdzie się wybiera. Pasek ma w obu zakładkach tę samą wysokość, więc przełączanie Dieta–Trening niczego nie przesuwa. Stuknięcie zakładki tylko przełącza pasek nad zakładkami i nigdy samo nie otwiera listy: pierwsze pokazuje pasek, następne go zwija. Tak samo działają dni w Treningu, tylko że tam „Start” nigdy nie znika: przy zwiniętym pasku żaden dzień nie jest biały, a mały „Start” stoi w rzędzie dni w miejscu „+” i zaczyna trening z plakatu.

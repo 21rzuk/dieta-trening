@@ -11,7 +11,8 @@
    Raz dziennie kopia w Documents/Kopie (widoczna w aplikacji Pliki po włączeniu UIFileSharingEnabled), zostaje 14 ostatnich.
    Do pliku nic nie trafia, zanim nie zostanie przeczytany, żeby starszy stan nie nadpisał nowszego.
    Library trafia do kopii iPhone'a w iCloud; bez kopii byłby katalog 'LIBRARY_NO_CLOUD' (decyzja przed wydaniem). */
-import {S,adopt} from '../core/state.js?v=1.53.0';
+import {S,adopt,setS} from '../core/state.js?v=1.53.0';
+import {polacz} from '../core/kopia.js?v=1.53.0';
 import {today} from '../core/util.js?v=1.53.0';
 import {niezgodne,przygotuj,zapis,zmien} from '../core/zapis.js?v=1.53.0';
 
@@ -82,11 +83,20 @@ export function startStore(h){hooks={...hooks,...h};
     fileReady.then(()=>{if(S.savedAt&&!wiped)fileSave()})} // plik dostaje to, co nowsze w localStorage
   const brakm=!!lsGet('fit.brakm'),zIdb=idbOpen().then(async d=>{idb=d;let js=null,o=null,ten=0;try{js=await idbGet('state');ten=js&&S.savedAt&&kiedy(js)===S.savedAt;o=ten?null:JSON.parse(js||'null')}catch(e){} // ten: IndexedDB ma ten sam zapis, więc nie ma czego czytać ani pisać
     const nw=newer(o),s=nw?js:raw0;raw0=null;
-    if(nw){adopt(o);doLs();hooks.adopted();fileSave()}else if(S.savedAt&&!ten)idbSave(ost=zapis(S));
+    if(nw){adopt(o);doLs();hooks.adopted();fileSave()}
+    else if(brakm&&o&&!wiped&&S.savedAt){setS(polacz(S,o).stan);persist();hooks.adopted()} // dziennik był tylko w IndexedDB, a ktoś zdążył coś wpisać, zanim się wczytała: jedno i drugie zostaje
+    else if(S.savedAt&&!ten)idbSave(ost=zapis(S));
     if(hooks.prev!=null&&s)idbPut('przed',JSON.stringify([{ver:hooks.prev,at:Date.now(),s},...await prevList()].slice(0,3))).catch(()=>{})}).catch(()=>{});
   setTimeout(grzej,900);
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(p=>store.persisted=!!p).catch(()=>{});
   return brakm?Promise.race([zIdb,new Promise(k=>setTimeout(k,8000))]).then(()=>fileReady):fileReady} // brakm: dziennik jest tylko w IndexedDB, więc pierwszy ekran na nią czeka
+
+/* Druga otwarta karta z tym samym dziennikiem (na Androidzie i komputerze ikona i przeglądarka mają wspólną pamięć). Każda trzyma cały stan u siebie, więc bez tego
+   stuknięcie w starszej karcie nadpisałoby to, co wpisała nowsza. Karta bierze nowszy zapis, gdy tylko się pojawi, i jeszcze raz przy powrocie na ekran. */
+function zInnej(){if(wiped||wKol)return;const js=lsGet('fit.v1');if(!js||kiedy(js)<=(S.savedAt||0))return;try{if(adopt(JSON.parse(js))){ost=js;hooks.adopted()}}catch(e){}}
+if(typeof document==='object'&&typeof addEventListener==='function'){
+  addEventListener('storage',e=>{if(e.key!=='fit.v1')return;if(e.newValue)zInnej();else setTimeout(()=>{if(!wiped&&S.savedAt&&!lsGet('fit.v1')&&!lsGet('fit.brakm'))location.reload()},600)}); // w drugiej karcie „Usuń wszystkie dane”
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)zInnej()})}
 
 /* Kopie sprzed aktualizacji: pierwszy start nowej wersji (hooks.prev = numer poprzedniej, '' gdy nieznany) odkłada zapis taki,
    jak go zostawiła poprzednia, w IndexedDB pod kluczem przed: trzy ostatnie [{ver, at, s}]. Przywraca się je w Ustawieniach → Dane. */

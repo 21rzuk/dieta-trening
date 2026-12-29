@@ -16,11 +16,11 @@ export const setS=v=>{S=v}; // nowy stan (np. po „Usuń wszystkie dane”)
 const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),list=x=>Array.isArray(x)?x.filter(isO):[],isD=k=>/^\d{4}-\d\d-\d\d$/.test(k);
 const NAMED=new Set(['foods','routines','workouts','favs']); // bought i par mają inny kształt, core/paragon.js sam pomija niepełne
 const named=l=>{for(const x of l)if(typeof x.name!=='string')x.name=typeof x.name==='number'?String(x.name):'Bez nazwy';return l};
-export function fixS(){
-  for(const k of KINDS){if(!isO(S[k]))S[k]={};for(const id of Object.keys(S[k]))if(!isO(S[k][id])||k==='days'&&!isD(id))delete S[k][id];if(NAMED.has(k))named(Object.values(S[k]))}
-  for(const d of Object.values(S.days))d.items=named(list(d.items));
-  for(const x of[...Object.values(S.routines),...Object.values(S.workouts)])x.ex=named(list(x.ex));
-  for(const[id,w]of Object.entries(S.workouts)){if(w.nie)w.nie=named(list(w.nie));for(const e of[...w.ex,...w.nie||[]])e.sets=list(e.sets);if(!isD(w.date)){if(w.start>0)w.date=dk(new Date(w.start));else delete S.workouts[id]}}}
+export function fixS(s=S){
+  for(const k of KINDS){if(!isO(s[k]))s[k]={};for(const id of Object.keys(s[k]))if(!isO(s[k][id])||k==='days'&&!isD(id))delete s[k][id];if(NAMED.has(k))named(Object.values(s[k]))}
+  for(const d of Object.values(s.days))d.items=named(list(d.items));
+  for(const x of[...Object.values(s.routines),...Object.values(s.workouts)])x.ex=named(list(x.ex));
+  for(const[id,w]of Object.entries(s.workouts)){if(w.nie)w.nie=named(list(w.nie));for(const e of[...w.ex,...w.nie||[]])e.sets=list(e.sets);if(!isD(w.date)){if(w.start>0)w.date=dk(new Date(w.start));else delete s.workouts[id]}}}
 export function adopt(o){if(!o||typeof o!=='object')return false;o=wJezyku(o);S={...S,...o};S.settings={...DEF,...(o.settings||{})};
   delete S.settings.promo; // przełącznik cen z gazetek z wersji do 1.47.0
   fixS();return true}

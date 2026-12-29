@@ -25,3 +25,18 @@
 2426.7 WYNIK 2 | zamknięte i otwarte całkiem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18144}
 2455.8 WYNIK 2 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18761}
 2456.2 WYNIK 2 | nowa wersja | jest 1.53.0 po 0 s
+2459.9 RAZEM
+1 | otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22980}
+1 | nowa wersja | jest 1.53.0 po 0 s
+1 | potem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20877}
+1 | posiłek zdaniem | jest po 4 ms
+1 | duża baza | jest po 28 ms
+1 | trening | seria zapisana
+2 | otwarcie, sieć milczy | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":26040}
+2 | posiłek zdaniem | jest po 5 ms
+2 | duża baza | jest po 11 ms
+2 | sieć odżyła przy otwartej stronie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]}
+2 | nowa wersja sama | jest 1.53.0 po 0 s
+2 | zamknięte i otwarte całkiem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18144}
+2 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18761}
+2 | nowa wersja | jest 1.53.0 po 0 s

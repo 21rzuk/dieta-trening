@@ -1,2 +1,0 @@
-const{webkit}=require('playwright'),path=require('path'),R=path.join(__dirname,'..');(async()=>{const{S,N,strona}=await import(R+'/tests/strony.mjs');const b=await webkit.launch(),p=await b.newPage();
-for(const[id,h]of[...S.map((x,i)=>['s'+i,x[3]]),...N.map((x,i)=>['n'+i,x[1]])]){await p.setContent(strona(h));console.log('TEKST '+JSON.stringify([id,await p.evaluate(()=>{getSelection().selectAllChildren(document.querySelector('#tresc'));return getSelection().toString()})]))}await b.close()})();

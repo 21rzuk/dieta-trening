@@ -995,7 +995,8 @@ function portion(f,edit,n0){
   pv();
 }
 const jutroN=k=>k===today()?'Jutro':shift(k,1)===today()?'Dziś':'Następny dzień';
-const przH=e=>`<div class="prz" style="margin-top:14px"><label>Przenieś do</label><div class="chips">${[0,1,2,3].map(i=>i===e.meal?'':`<button data-a="przen" data-m="${i}">${MEALS[i]}</button>`).join('')}<button data-a="przen" data-m="w">${cur===today()?'Wczoraj':shift(cur,-1)===today()?'Dziś':'Dzień wcześniej'}</button><button data-a="przen" data-m="j">${jutroN(cur)}: kopia</button>${day(cur).items.filter(i=>i.meal===e.meal).length>grpOf(e).length?'<button class="more" data-a="przC" aria-pressed="false">Cały posiłek</button>':''}</div></div>`; // „Jutro” robi kopię, posiłek i „Wczoraj” przenoszą
+const calyN=['Całe śniadanie','Cały obiad','Cała kolacja','Wszystkie przekąski','Całe drugie śniadanie'];
+const przH=e=>`<div class="prz" style="margin-top:14px"><label>Przenieś do</label><div class="chips">${[0,1,2,3].map(i=>i===e.meal?'':`<button data-a="przen" data-m="${i}">${MEALS[i]}</button>`).join('')}<button data-a="przen" data-m="w">${cur===today()?'Wczoraj':shift(cur,-1)===today()?'Dziś':'Dzień wcześniej'}</button><button data-a="przen" data-m="j">${jutroN(cur)}: kopia</button>${day(cur).items.filter(i=>i.meal===e.meal).length>grpOf(e).length?'<button class="more" data-a="przC" aria-pressed="false">'+calyN[e.meal]+'</button>':''}</div></div>`; // „Jutro” robi kopię, posiłek i „Wczoraj” przenoszą
 const scaled=()=>{const g=num($('#g').value),f=pick.f;return{g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}};
 function pv(){if(!$('#pv'))return;const s=scaled(),n=pick.n||1;
   $('#pv').innerHTML=(n>1?`<span class="pn">${n} × ${r(s.g)} g</span>`:'')+mp({p:s.p*n,f:s.f*n,c:s.c*n});$('#pk').textContent=r(s.kcal*n)+' kcal';if(KES)kesG(s.g);
@@ -1393,7 +1394,7 @@ const A={
   przC(d,el){el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'))},
   przen(d){const e=pick.edit,D=day(cur,1),k=cur,g0=$('#g'),g=g0?num(g0.value):0,u=e&&pick.n===1&&e.g>0&&g>0&&g<=LIM.g&&g!==num(gf(e.g))?setG(e,g,2):null, // gramy zmienione przed przeniesieniem idą razem z rzeczą
       cp=$('#sheet [data-a=przC][aria-pressed=true]'),L=cp?D.items.filter(i=>i.meal===e.meal):grpOf(e),co=cp?MEALS[e.meal]:short(e.name),m0=e.meal;close();
-    if(d.m==='j'){const j=shift(k,1),J=day(j,1),N=L.map(i=>({...i,id:uid()}));J.items.push(...N);put('days',j);render();return toast(`${jutroN(k)}: ${co}`,()=>{J.items=J.items.filter(i=>!N.includes(i));put('days',j);if(u)u();render()})}
+    if(d.m==='j'){const j=shift(k,1),J=day(j,1),N=L.map(i=>({...i,id:uid()}));J.items.push(...N);put('days',j);render();return toast(`Skopiowane na ${jutroN(k).toLowerCase()}: ${cp?co.toLowerCase():co}`,()=>{J.items=J.items.filter(i=>!N.includes(i));put('days',j);if(u)u();render()})}
     if(d.m==='w'){const j=shift(k,-1),J=day(j,1),P=D.items.slice();D.items=D.items.filter(i=>!L.includes(i));J.items.push(...L);put('days',k);put('days',j);render();return toast(`${co} → ${dzienN(j)}`,()=>{J.items=J.items.filter(i=>!L.includes(i));D.items=P;put('days',j);put('days',k);if(u)u();render()})}
     for(const i of L)i.meal=+d.m;put('days',k);render();toast(`${co} → ${MEALS[+d.m]}`,()=>{for(const i of L)i.meal=m0;put('days',k);if(u)u();render()})},
   startT(d){tab='trening';A.start(d)},

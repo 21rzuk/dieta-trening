@@ -1,71 +1,101 @@
-Attributes: Application, 0x11a6f4dc0, pid: 41794, label: 'Web'
+Attributes: Application, 0x11b4ebac0, pid: 63545, label: 'Web'
 Element subtree:
- →Application, 0x11a6f4dc0, pid: 41794, label: 'Web'
-    Window (Main), 0x11a6f4f00, {{0.0, 0.0}, {402.0, 874.0}}
-      Other, 0x11a6f5040, {{0.0, 0.0}, {402.0, 874.0}}
-        Other, 0x11a6f5180, {{0.0, 0.0}, {402.0, 874.0}}
-          Other, 0x11a6f52c0, {{0.0, 0.0}, {402.0, 874.0}}
-            Other, 0x11a6f5400, {{0.0, 0.0}, {402.0, 874.0}}
-              Other, 0x11a6f5540, {{0.0, 0.0}, {402.0, 874.0}}
-                Other, 0x11a6f5680, {{0.0, 0.0}, {804.0, 1748.0}}
-                  Other, 0x11a6f57c0, {{0.0, 0.0}, {402.0, 874.0}}
-                    Other, 0x11a6f5900, {{0.0, 0.0}, {402.0, 874.0}}
-                      Other, 0x11a6f5a40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
-                      Popover, 0x11a6f5b80, {{9.0, 498.0}, {384.0, 366.7}}
-                        Image, 0x11a6f5cc0, {{-141.0, 348.0}, {684.0, 666.7}}
-                        Other, 0x11a6f5e00, {{9.0, 498.0}, {384.0, 366.7}}
-                          Other, 0x11a6f5f40, {{9.0, 498.0}, {384.0, 366.7}}
-                            Other, 0x11a6f6080, {{9.0, 498.0}, {384.0, 366.7}}
-                          Other, 0x11a6f61c0, {{9.0, 498.0}, {384.0, 366.7}}
-                            Other, 0x11a6f6300, {{9.0, 498.0}, {384.0, 366.7}}, identifier: 'ActivityListView'
-                              Other, 0x11a6f6440, {{9.0, 498.0}, {384.0, 366.7}}, identifier: 'ShareSheet.RemoteContainerView'
-                                Other, 0x11a6f6580, {{9.0, 498.0}, {384.0, 366.7}}
-                                  Other, 0x11a6f66c0, {{9.0, 498.0}, {384.0, 366.7}}
-                                    Other, 0x11a6f6800, {{9.0, 498.0}, {384.0, 366.7}}
-                                      Other, 0x11a6f6940, {{9.0, 498.0}, {384.0, 366.7}}
-                                        Other, 0x11a6f6a80, {{9.0, 498.0}, {384.0, 366.7}}
-                                          Other, 0x11a6f6bc0, {{9.0, 498.0}, {384.0, 366.7}}
-                                            Other, 0x11a6f6d00, {{9.0, 498.0}, {384.0, 366.7}}
-                                              Other, 0x11a6f6e40, {{9.0, 498.0}, {384.0, 366.7}}
-                                                NavigationBar, 0x11a6f6f80, {{9.0, 498.0}, {384.0, 104.3}}, identifier: 'UIActivityContentView'
-                                                  Image, 0x11a6f70c0, {{33.3, 522.3}, {64.0, 64.0}}
-                                                  Other, 0x11a6f7200, {{112.3, 535.3}, {256.3, 18.0}}, identifier: 'LP.CaptionBar.TopCaption', label: 'szlif-2026-12-29'
-                                                  Other, 0x11a6f7340, {{112.3, 553.3}, {256.3, 20.0}}, identifier: 'LP.CaptionBar.BottomCaption', label: 'JSON · 1.1 MB'
-                                                Other, 0x11a6f7480, {{9.0, 498.0}, {384.0, 366.7}}
-                                                  Other, 0x11a6f75c0, {{9.0, 498.0}, {384.0, 366.7}}
-                                                    Other, 0x11a6f7700, {{9.0, 498.0}, {384.0, 366.7}}, identifier: 'shareSheet.activity.contentView'
-                                                      CollectionView, 0x11a6f7840, {{9.0, 498.0}, {384.0, 366.7}}, identifier: 'activityCollectionView'
-                                                        Other, 0x11a6f7980, {{9.0, 498.0}, {384.0, 366.7}}
-                                                          Other, 0x11a6f7ac0, {{9.0, 498.0}, {384.0, 159.1}}
-                                                        Other, 0x11a6f7c00, {{9.0, 498.0}, {384.0, 366.7}}
-                                                        ScrollView, 0x11a6f7d40, {{27.3, 602.3}, {347.3, 123.0}}
-                                                          Cell, 0x11a6f7e80, {{27.3, 602.3}, {82.0, 122.3}}, identifier: 'shareCell', label: 'More'
-                                                            Other, 0x11a6f3840, {{27.3, 602.3}, {82.0, 122.3}}
-                                                              Other, 0x11a6f3c00, {{27.3, 694.3}, {82.0, 14.3}}
-                                                                StaticText, 0x11a6f26c0, {{27.3, 694.3}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'More'
-                                                                StaticText, 0x11a6f2800, {{27.3, 694.3}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
-                                                                Other, 0x11a6f1e00, {{27.3, 694.3}, {82.0, 14.3}}
-                                                              Image, 0x11a6f17c0, {{34.3, 618.3}, {68.0, 68.0}}, identifier: 'activityImageView', label: 'localhost, Szlif'
-                                                        ScrollView, 0x11a6f0780, {{27.3, 726.3}, {347.3, 138.3}}
-                                                          Cell, 0x11a6f08c0, {{27.3, 726.3}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Save to Files'
-                                                            Other, 0x11a6f1400, {{27.3, 726.3}, {82.0, 138.3}}
-                                                              Other, 0x11a6f2a80, {{27.3, 818.3}, {82.0, 14.3}}
-                                                                StaticText, 0x11a6c3e80, {{27.3, 818.3}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Save to Files'
-                                                                StaticText, 0x11a6ba6c0, {{27.3, 818.3}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
-                                                                Other, 0x11a6ba580, {{27.3, 818.3}, {82.0, 14.3}}
-                                                              Other, 0x11a6bb980, {{33.3, 742.3}, {70.0, 70.0}}
-                                                              Image, 0x11a6ba940, {{46.7, 755.7}, {43.3, 43.3}}, identifier: 'activityImageView'
-                                                        Other, 0x11a6bb700, {{33.3, 725.3}, {335.3, 1.0}}, identifier: 'collectionView.footerView'
-                                                      Other, 0x11a6ba080, {{33.3, 602.3}, {335.3, 1.0}}
-                                                Other, 0x11a6bb0c0, {{9.0, 498.0}, {384.0, 366.7}}
-                                                  Other, 0x11a6ba440, {{9.0, 498.0}, {384.0, 366.7}}
-                  Other, 0x11a6bbe80, {{0.0, 0.0}, {402.0, 874.0}}
-                    Other, 0x11a6baf80, {{0.0, 0.0}, {402.0, 874.0}}
-                      Other, 0x11a6ba800, {{0.0, 0.0}, {402.0, 874.0}}
+ →Application, 0x11b4ebac0, pid: 63545, label: 'Web'
+    Window, 0x11b4eb840, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11b4e9e00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11b4e9f40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11b4ea080, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11b4eaa80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11b4eabc0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11b4ea800, {{0.0, 0.0}, {804.0, 1748.0}}
+                  Other, 0x11b4ea940, {{0.0, 0.0}, {134.0, 291.3}}
+                    Other, 0x11b4ebc00, {{0.0, 0.0}, {134.0, 291.3}}
+                      Other, 0x11b4ebd40, {{0.0, 0.0}, {134.0, 291.3}}
+                        Other, 0x11b4ebe80, {{0.0, 0.0}, {134.0, 291.3}}
+                          Other, 0x11b4eaf80, {{0.0, 0.0}, {134.0, 291.3}}
+                            Other, 0x11b4eb0c0, {{0.0, 0.0}, {134.0, 291.3}}
+                              Other, 0x11b4eb200, {{0.0, 0.0}, {134.0, 291.3}}
+                                Other, 0x11b4eb5c0, {{0.0, 0.0}, {134.0, 291.3}}, identifier: 'BrowserView?IsPageLoaded=true&WebViewProcessID=69584'
+                                  Other, 0x11b4eb700, {{0.0, 0.0}, {134.0, 6.7}}
+                                  Other, 0x11b4ea580, {{0.0, 0.0}, {134.0, 20.7}}
+                                  Other, 0x11b4ea6c0, {{0.0, 0.0}, {134.0, 291.3}}
+                                    Other, 0x11b4ea300, {{0.0, 0.0}, {134.0, 291.3}}
+                                      WebView, 0x11b4ea440, {{0.0, 0.0}, {134.0, 291.3}}
+                                        WebView, 0x11b4ea1c0, {{0.0, 0.0}, {134.0, 291.3}}
+                                          WebView, 0x11b4e9b80, {{0.0, 0.0}, {134.0, 291.3}}
+                                          Other, 0x11b4e9a40, {{123.0, 20.7}, {10.0, 270.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x11b4c5a40, {{132.0, 21.7}, {1.0, 268.7}}
+                                          Other, 0x11b4c6580, {{0.0, 280.3}, {134.0, 10.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x11b4c5900, {{1.0, 289.3}, {132.0, 1.0}}
+                                          Other, 0x11b4c5680, {{123.0, 20.7}, {10.0, 270.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x11b4c6080, {{132.0, 21.7}, {1.0, 268.7}}
+                                          Other, 0x11b4c75c0, {{0.0, 280.3}, {134.0, 10.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x11b4c6d00, {{1.0, 289.3}, {132.0, 1.0}}
+                  Other, 0x11b4c6a80, {{0.0, 0.0}, {0.0, 0.0}}
+    Window (Main), 0x11b4c5e00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11b4c6bc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11b4c5f40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11b4c6300, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11b4c7840, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11b4c7700, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11b4c7980, {{0.0, 0.0}, {804.0, 1748.0}}
+                  Other, 0x11b4c4140, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11b4c4640, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11b4c4500, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x11b4c4780, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11b4c43c0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x11b4c48c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x11b4c61c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x11b4c3c00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'BrowserView?IsPageLoaded=true&WebViewProcessID=63550'
+                                  Other, 0x11b4c2d00, {{0.0, 0.0}, {402.0, 20.0}}
+                                  Other, 0x11b4c3d40, {{0.0, 0.0}, {402.0, 62.0}}
+                                  Other, 0x11b4c2300, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x11b4c12c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      WebView, 0x11b4c1400, {{0.0, 0.0}, {402.0, 874.0}}
+                                        WebView, 0x11b4c1f40, {{0.0, 0.0}, {402.0, 874.0}}
+                                          WebView, 0x11b4c1cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x11b4c1040, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x11b4c3e80, {{0.0, 0.0}, {402.0, 874.0}}
+                                                Other, 0x11b4c2bc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                                  Other, 0x11b4c1540, {{0.0, 0.0}, {402.0, 874.0}}, label: 'Szlif', Focused
+                                                    Other, 0x11b4c21c0, {{0.0, 776.0}, {402.0, 98.0}}, label: 'navigation', Focused
+                                                      Button, 0x11b4c30c0, {{15.0, 776.0}, {186.0, 64.0}}, label: 'DIETA', Focused
+                                                      Button, 0x11b4c3700, {{201.0, 776.0}, {186.0, 64.0}}, label: 'TRENING', Focused
+                                                    Other, 0x11b4c3200, {{0.0, 408.0}, {402.0, 466.0}}, label: 'CEL KALORII, web dialog', Focused
+                                                      Other, 0x11b4c3840, {{16.0, 423.0}, {318.0, 39.0}}, label: 'CEL KALORII', value: 2, Focused
+                                                        StaticText, 0x11b4c2080, {{16.0, 423.0}, {113.0, 39.0}}, label: 'CEL KALORII', value: CEL KALORII, Focused
+                                                      Button, 0x11b4c1680, {{342.0, 421.0}, {44.0, 44.0}}, label: 'Zamknij', Focused
+                                                      Button, 0x11b4c1e00, {{46.0, 498.0}, {45.0, 45.0}}, label: 'Cel: mniej', Focused
+                                                      TextField, 0x11b4c3340, {{98.0, 477.0}, {119.0, 82.0}}, label: 'Cel w kcal dziennie', placeholderValue: '?', value: 2500, Focused
+                                                      StaticText, 0x11b4c2e40, {{222.0, 524.0}, {57.0, 34.0}}, label: 'KCAL DZIENNIE', value: KCAL DZIENNIE, Focused
+                                                      Button, 0x11b4c17c0, {{311.0, 498.0}, {45.0, 45.0}}, label: 'Cel: więcej', Focused
+                                                      Other, 0x11b4df700, {{16.0, 564.0}, {370.0, 34.0}}, Focused
+                                                        StaticText, 0x11b4dc000, {{65.0, 571.0}, {272.0, 16.0}}, label: 'Przesuń liczbę palcem w bok albo stuknij i wpisz.', value: Przesuń liczbę pal..., Focused
+                                                      Other, 0x11b4ddf40, {{16.0, 598.0}, {370.0, 26.0}}, Focused
+                                                        StaticText, 0x11b4ddcc0, {{120.0, 607.0}, {162.0, 16.0}}, label: 'W celu od 2350 do 2650 kcal.', value: W celu od 2350 do ..., Focused
+                                                      Other, 0x11b4de800, {{16.0, 657.0}, {144.0, 16.0}}, label: 'BIAŁKO', Focused
+                                                        StaticText, 0x11b4dc8c0, {{16.0, 657.0}, {41.0, 16.0}}, label: 'BIAŁKO', value: BIAŁKO, Focused
+                                                      Button, 0x11b4dc280, {{168.0, 645.0}, {40.0, 40.0}}, label: 'Białko: mniej', Focused
+                                                      TextField, 0x11b4dc500, {{234.0, 640.0}, {50.0, 45.0}}, label: 'BIAŁKO', placeholderValue: '?', value: 160, Focused
+                                                      StaticText, 0x11b4e3ac0, {{290.0, 658.0}, {8.0, 18.0}}, label: 'G', value: G, Focused
+                                                      Button, 0x11b4e3d40, {{346.0, 645.0}, {40.0, 40.0}}, label: 'Białko: więcej', Focused
+                                                      Other, 0x11b4e21c0, {{0.0, 710.0}, {402.0, 112.0}}, Focused
+                                                        Button, 0x11b4e26c0, {{16.0, 720.0}, {370.0, 48.0}}, label: 'ZAPISZ', Focused
+                                                      Button, 0x11b4e2e40, {{16.0, 772.0}, {181.0, 48.0}}, label: 'POLICZ OD NOWA', Focused
+                                                      Button, 0x11b4e3c00, {{205.0, 772.0}, {181.0, 48.0}}, label: 'BEZ CELU', Focused
+                                          Other, 0x11b4e2d00, {{369.0, 62.0}, {30.0, 812.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x11b4e2080, {{396.0, 65.0}, {3.0, 806.0}}
+                                          Other, 0x11b4e2a80, {{0.0, 841.0}, {402.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x11b4e6080, {{3.0, 868.0}, {396.0, 3.0}}
+                                          Other, 0x11b4e5180, {{369.0, 62.0}, {30.0, 812.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x11b4e43c0, {{396.0, 65.0}, {3.0, 806.0}}
+                                          Other, 0x11b4e5040, {{0.0, 841.0}, {402.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x11b4e5400, {{3.0, 868.0}, {396.0, 3.0}}
+                  Other, 0x11b4e5540, {{0.0, 0.0}, {0.0, 0.0}}
 Path to element:
- →Application, 0x11a6f4dc0, pid: 41794, label: 'Web'
+ →Application, 0x11b4ebac0, pid: 63545, label: 'Web'
 Query chain:
  →Find: Application 'com.apple.webapp'
   Output: {
-    Application, 0x11a6bb5c0, pid: 41794, label: 'Web'
+    Application, 0x11b4e4000, pid: 63545, label: 'Web'
   }

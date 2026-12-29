@@ -87,7 +87,7 @@ const SEED={settings:{kcal:2100},days:{[D(-1)]:{id:D(-1),items:[it(0,'Skyr natur
 await p.evaluate(s=>{localStorage.setItem('fit.v1',s);localStorage.setItem('fit.ai',JSON.stringify({key:'sk-ant-test-atrapa',model:'claude-opus-5-5'}))},JSON.stringify(SEED));
 await p.reload();await p.waitForTimeout(900);
 const idbState=()=>p.evaluate(()=>new Promise(res=>{const q=indexedDB.open('fit',1);q.onsuccess=()=>{const g=q.result.transaction('kv').objectStore('kv').get('state');g.onsuccess=()=>{res(g.result||null);q.result.close()};g.onerror=()=>res('ERR')};q.onerror=()=>res('ERR')}));
-ok(await p.locator('[data-a=editItem]').count()===1&&String(await idbState()).includes('Mój baton'),'przed usunięciem: wpisy w aplikacji i w IndexedDB');
+ok(await p.locator('[data-a=editItem]').count()===1&&JSON.stringify(JSON.parse(await idbState()||'null')).includes('Mój baton'),'przed usunięciem: wpisy w aplikacji i w IndexedDB');
 await tap('[data-a=settings]');await p.waitForTimeout(150);await tap('[data-a=settings][data-s=dane]');await p.waitForTimeout(150);
 await p.locator('#sheet [data-a=wipeAsk]').scrollIntoViewIfNeeded();await tap('#sheet [data-a=wipeAsk]');await p.waitForTimeout(150);
 const wt=nbs(await p.locator('#sheet').textContent());

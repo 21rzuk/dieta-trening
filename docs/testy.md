@@ -12,6 +12,8 @@ node tests/paragon-zdjecie.js
 node tests/etykieta.js light
 node tests/powitanie.js light
 node tests/zapis.js
+node tests/zapis-kawalki.js
+node tests/rok.js light
 node tests/cele.js
 node tests/progres.js
 node tests/sam-trening.js

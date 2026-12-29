@@ -14,3 +14,7 @@
 1128.0 napisy w dół 7:52@74,32 | Apps@200,111 | Suggestions@84,182 | News@101,223 | Reminders@121,275 | C@350,32 | Edit@355,110
 1133.2 napisy w dół 7:52@74,32 | Apps@200,111 | Suggestions@84,182 | News@101,223 | Reminders@121,275 | C@350,32 | Edit@355,110
 1133.2 WYNIK 8 | ikona na ekranie początkowym | PRZERWANE nie ma Add to Home Screen
+1136.6 PRZERWANE Error: bez ikony nie ma czego sprawdzać
+    at module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:49:31)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async /Users/runner/work/dieta-trening/dieta-trening/ios/pilot.js:51:81

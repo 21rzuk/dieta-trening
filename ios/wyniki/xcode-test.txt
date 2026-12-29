@@ -16,3 +16,17 @@ Test Case '-[UITests.Pilot testPilot]' started.
     t =     0.74s     Launch pl.szlif.test.Host
     t =    30.10s         Setting up automation session
     t =    31.46s         Wait for pl.szlif.test.Host to idle
+    t =  2640.60s Type 'ser' into Target Application 'pl.szlif.test.Host'
+    t =  2640.63s     Wait for pl.szlif.test.Host to idle
+    t =  2640.70s     Find the Target Application 'pl.szlif.test.Host'
+    t =  2642.41s     Check for interrupting elements affecting "Host" Application
+    t =  2642.87s     Synthesize event
+    t =  2643.26s     Wait for pl.szlif.test.Host to idle
+    t =  2756.75s Pressing Home button
+    t =  2777.84s Open pl.szlif.test.Host
+    t =  2777.85s     Activate pl.szlif.test.Host
+    t =  2778.17s         Wait for pl.szlif.test.Host to idle
+    t =  2888.91s Pressing Home button
+    t =  2911.81s Open pl.szlif.test.Host
+    t =  2911.81s     Activate pl.szlif.test.Host
+    t =  2912.05s         Wait for pl.szlif.test.Host to idle

@@ -1,20 +1,18 @@
-1364.3 strona ["http://localhost:8123/",true,true,true,true,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"]
-1367.5 dymek []
-1387.2 dodaj [[75,201,577.5],[48,221,577.5]]
-1408.7 ikony [{"typ":44,"id":"Szlif","y":334,"w":68,"h":90.66666666666669,"x":62.33333333333337,"t":"Szlif"},{"typ":44,"id":"Czysty","t":"Czysty","h":90.66666666666669,"w":68,"x":154.66666666666674,"y":334},{"h":90.66666666666669,"x":247.66666666666663,"y":334,"w":68,"t":"Szlif","id":"Szlif","typ":44}]
-1417.5 z ikony [true,"http://localhost:8123/",874]
-1417.6 procesy ["2075 webbookmarksd","2185 SafariBookmarksSyncAgent","5891 SafariWidgetExtension -LaunchArguments eyJ0eXBlIjoxLCJz","6771 webprivacyd","7337 MobileSafari","7402 com.apple.Safari.SafeBrowsing.Service","7415 com.apple.Safari.SearchHelper","7463 com.apple.Safari.History","27506 SafariViewService","63168 com.apple.WebKit.Networking -LaunchArguments eyJlbmhhb","63323 com.apple.WebKit.Networking -LaunchArguments eyJ0eXBlI","63542 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlI","63545 Web","63550 com.apple.WebKit.WebContent -LaunchArguments eyJlbmhhb","63551 com.apple.WebKit.GPU -LaunchArguments eyJlbmhhbmNlZFNl","63554 com.apple.WebKit.WebContent -LaunchArguments eyJlbmhhb","64993 com.apple.WebKit.GPU -LaunchArguments eyJ0eXBlIjo4LCJl","67185 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlI","67378 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlI","69584 com.apple.WebKit.WebContent -LaunchArguments eyJlbmhhb","69663 com.apple.WebKit.WebContent -LaunchArguments eyJlbmhhb"]
-1427.7 w „Szlif”: dni 365 treningów 191 znaków 1085321
-1447.9 Save []
-1454.3 komunikat ["Kopia gotowa. Trzymaj ją w Plikach albo na dysku.Cofnij",true]
-1460.1 „Czysty” przed null
-1469.7 menu []
-1476.1 krok2 PRZERWANY Error: nie ma: com.apple.webapp szlif-.*
-    at Object.tap (/Users/runner/work/dieta-trening/dieta-trening/ios/pomoc.js:6:147)
+2315.0 w „Szlif” [365,191]
+2320.1 z ikony [true,"http://localhost:8124/"]
+2325.3 „Czysty” przed null
+2333.1 menu []
+2335.1 plik na liście []
+2339.4 plik null
+2342.6 komunikat To nie wygląda na kopię danychCofnij
+2342.6 krok2 PRZERWANY TypeError: Cannot convert undefined or null to object
+    at bez (/Users/runner/work/dieta-trening/dieta-trening/ios/krok2.js:3:107)
+    at module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/krok2.js:16:20)
     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/krok2.js:14:3)
-    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:1
-1775.1 # po wpisie, pusty [ms: + jest, - nie ma] {"0":"----","100":"----","250":"-+++","400":"++++","600":"++++","1000":"++++"}
-2071.6 # po wpisie, rok [ms: + jest, - nie ma] {"0":"----","100":"----","250":"----","400":"++++","600":"++++","1000":"++++"}
-2257.9 # wczytywanie, zabite ms po komunikacie [[6000,"Wczytano 810 wpisów COFNIJ","całość",218],[3000,"Wczytano 810 wpisów COFNIJ","całość",218],[1500,"Wczytano 810 wpisów COFNIJ","całość",218],[800,"Wczytano 810 wpisów COFNIJ","całość",218],[400,"Wczytano 810 wpisów COFNIJ","całość",218],[150,"Wczytano 810 wpisów COFNIJ","całość",218],[0,"Wczytano 810 wpisów COFNIJ","sprzed",27]]
-2257.9 błędy strony []
+    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:
+2348.6 krok4 PRZERWANY Error: strona: @
+    at /Users/runner/work/dieta-trening/dieta-trening/ios/pilot.js:21:227
+    at IncomingMessage.<anonymous> (/Users/runner/work/dieta-trening/dieta-trening/ios/pilot.js:13:158)
+    at IncomingMessage.emit (node:events:514:28)
+    at endReadableNT (node:internal/streams/readable:1965:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)

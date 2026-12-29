@@ -1,6 +1,9 @@
-/* PŁYTY: z historii treningów robi dyskografię. Bez DOM, bez zależności, bez losowości.
+/* PŁYTY: z historii treningów robi dyskografię. Bez DOM i bez losowości; z zewnątrz tylko lista ćwiczeń.
    Tytuł zależy tylko od tego treningu i wcześniejszych, więc nowa płyta nigdy nie zmienia tytułów starych. */
-import { zPamiecia } from './util.js?v=1.52.0';
+import { zPamiecia } from './util.js?v=1.53.0';
+import { jp } from './trening.js?v=1.53.0';
+
+import { CW } from './cwiczenia.js?v=1.53.0';
 
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
 const nz = zPamiecia(s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' '), 2000);
@@ -36,7 +39,7 @@ const nameRow = zPamiecia(n => { const x = nz(n); return NAMES.find(([re]) => re
 const FILL = /^(na|z|ze|w|do|i|o|od|przy|the)$/i;
 /** Krótka nazwa wersalikami. Nieznane ćwiczenie: bez nawiasów i przyimków, całe słowa do 16 znaków. */
 export const shortName = name => {
-  const k = nameRow(name); if (k) return k[1];
+  const k = ODMIANA.has(nz(name)) ? null : nameRow(name); if (k) return k[1];
   const ws = String(name || '').replace(/\([^)]*\)/g, ' ').trim().split(/\s+/).filter(x => x && !FILL.test(x));
   if (ws.length > 1 && /^wyciskanie$/i.test(ws[0])) ws.shift();
   let o = '';
@@ -45,7 +48,9 @@ export const shortName = name => {
   return o.toLocaleUpperCase('pl') || 'ĆWICZENIE';
 };
 export const prosto = n => (nameRow(n) || [])[3] || '';
-export const label = n => { const k = nameRow(n); return k ? k[2] : String(n || 'Ćwiczenie').trim() };
+// Odmiana z listy („Przysiad goblet”), którą skrót zlałby ze zwykłym ćwiczeniem („Przysiad”), zostaje pod pełną nazwą
+const OGOLNE = new Set(CW.slice(0, 45).map(n => (nameRow(n) || [])[2])), ODMIANA = new Set(CW.slice(45).filter(n => OGOLNE.has((nameRow(n) || [])[2])).map(nz));
+export const label = n => { const k = ODMIANA.has(nz(n)) ? null : nameRow(n); return k ? k[2] : String(n || 'Ćwiczenie').trim() };
 
 const BWX = /podciąganie|poręczach|dipy/;                       // masa ciała + dociążenie
 const CORE = /unoszenie nóg|kolan do klatki|russian twist|shoulder taps|plank/; // bez ciężaru liczą się powtórzenia
@@ -56,10 +61,10 @@ const BAR = /wyciskanie sztangi na|przysiad ze|martwy|wiosłowanie sztangą/;
 
 /** „102,5 × 6”, „+20 × 5”, „8 powt.” */
 export function setTxt(name, w, r) {
-  w = num(w); r = num(r);
-  if (!(w > 0)) return r > 0 ? `${r} powt.` : '';
+  w = num(w); r = num(r); const j = jp(name); // plank: „45 s”, a nie „45 powt.”
+  if (!(w > 0)) return r > 0 ? `${r} ${j}` : '';
   const k = (isBwx(name) ? '+' : '') + kgTxt(w);
-  return r > 0 ? `${k} × ${r}` : `${k} kg`;
+  return r > 0 ? `${k} × ${r}${j === 's' ? ' s' : ''}` : `${k} kg`;
 }
 
 /* ---------- miara: szacowany maks (Epley) ---------- */

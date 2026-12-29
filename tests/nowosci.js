@@ -51,7 +51,7 @@ q=await otworz(dane({trening:1}),STARA);await q.zak('dieta');
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');await q.tap('#sheet [data-a=nwGo][data-k=liczby]');ok(await q.p.locator('#nwp').isHidden(),'w trakcie treningu pasek nie zajmuje miejsca, bo nad nawigacją jest przerwa');await q.ctx.close();
 
 // kilka nowych: osobno na górze, bez powtórzeń niżej
-const OD=NOWE[5].v,KIL=nowsze(OD);q=await otworz(dane(),{...STARA,'fit.nowe':OD});await nowe(q);await rozwin(q);const wier=await q.p.$$eval('#sheet .row',L=>L.map(e=>e.firstElementChild.firstChild.textContent));
+const OD=NOWE.find(x=>x.v!==NOWE[0].v).v,KIL=nowsze(OD);q=await otworz(dane(),{...STARA,'fit.nowe':OD});await nowe(q);await rozwin(q);const wier=await q.p.$$eval('#sheet .row',L=>L.map(e=>e.firstElementChild.firstChild.textContent));
 ok((await grupy(q))[0]==='Nowe'&&wier.slice(0,KIL.length).join()===KIL.map(x=>x.t).join()&&new Set(wier).size===NOWE.length&&wier.length===NOWE.length,'lista: „Nowe” na górze, reszta niżej według miejsc, nic dwa razy');
 await q.tap('#sheet [data-a=close]');
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');ok((await grupy(q))[0]==='Nowe','do zamknięcia aplikacji „Nowe” zostaje na górze listy');await q.ctx.close();
@@ -63,7 +63,7 @@ await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');ok((awa
  await q.tap('#nwp [data-a=nowe]');const b=await idz('#sheet [data-k=sedzia]',n,s);ok(b&&await sedz(),`„Pokaż” przy próbie włącza ją, a dalej idzie reszta (${b})`);await q.ctx.close()}
 
 // „Pokaż” przy każdej rzeczy, po kolei paskiem
-q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await nowe(q);await rozwin(q);const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={ssmow:'trening',dania:'dieta',zwin:'dieta',rece:'trening',superseria:'trening',dokoncz:'trening',piec:'dieta',pulpit:'dieta',cel:'dieta',karta:'dieta',wlasny:'dieta',menu:'dieta',palec:'dieta',etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',mow:'dieta',zwykle:'dieta',resztki:'dieta',cardio:'trening',trmow:'trening',kuchnia:'dieta',dni:'dieta',lista:'dieta',lodowka:'dieta',stol:'dieta',miejsca:'dieta',zamowienie:'dieta',plan:'trening',plyty:'trening',sila:'trening',liczby:'dieta'};
+q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await nowe(q);await rozwin(q);const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={trend:'dieta',tydzien:'dieta',ssmow:'trening',inaczej:'trening',dania:'dieta',zwin:'dieta',rece:'trening',superseria:'trening',dokoncz:'trening',piec:'dieta',pulpit:'dieta',cel:'dieta',karta:'dieta',wlasny:'dieta',menu:'dieta',palec:'dieta',etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',mow:'dieta',zwykle:'dieta',resztki:'dieta',cardio:'trening',trmow:'trening',kuchnia:'dieta',dni:'dieta',lista:'dieta',lodowka:'dieta',stol:'dieta',miejsca:'dieta',zamowienie:'dieta',plan:'trening',plyty:'trening',sila:'trening',liczby:'dieta',partie:'trening'};
 ok(ile>=13&&NOWE.filter(x=>!K.includes(x.k)).every(x=>/^W treningu/.test(x.w)),`„Pokaż” ma ${ile} rzeczy, a bez niego są tylko te widoczne w trakcie treningu`);
 await tap('#sheet [data-a=nwGo]');
 const krok=async(p,x,i,n,pasek)=>{await p.waitForTimeout(420); // rzecz jest na ekranie, nic jej nie zasłania, a w ramce jest tylko ona

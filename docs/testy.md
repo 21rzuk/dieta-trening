@@ -13,7 +13,9 @@ node tests/etykieta.js light
 node tests/powitanie.js light
 node tests/zapis.js
 node tests/zapis-kawalki.js
+node tests/kopia.js
 node tests/rok.js light
+node tests/start.js light
 node tests/cele.js
 node tests/progres.js
 node tests/sam-trening.js
@@ -37,8 +39,12 @@ node tests/zdrobnienia.js
 node tests/bez-przecinkow.js              # zdania bez przecinków, tak jak je stawia dyktowanie: pary rzeczy, całe posiłki i spisane zdania
 node tests/litery.js                      # zdania wpisywane litera po literze, z historią i bez: rozbiór nie może się wywrócić
 node tests/plan-zdanie.js light
+node tests/cwiczenia.js light
+node tests/partie.js light
 node tests/klocki.js light
 node tests/kciuk.js light
+node tests/stoper.js light
+node tests/dlaczego.js light
 node tests/historia.js light
 node tests/nowosci.js light
 node tests/literowki.js light
@@ -49,7 +55,10 @@ node tests/sedzia.js light
 node tests/klawiatura.js
 node tests/duza-czcionka.js light
 node tests/plyty.js light
+node tests/trend.js light                 # wygładzona waga, tempo i spalanie na losowych seriach; „silnik” bez przeglądarki
+node tests/tydzien.js light
 node tests/aktualizacja.js
+node tests/bez-sieci.js                  # brak sieci, sieć wolna, zawieszona i urwana w połowie pliku, także w trakcie aktualizacji; ok. 3 minuty, własny serwer
 node tools/wersja.js
 node tests/tester/mozna.js                 # przed każdym wgraniem: MOŻNA albo NIE, około 2 minut
 node tests/tester
@@ -125,6 +134,9 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 `tests/klawiatura.js` udaje klawiaturę iPhone'a, która zakrywa dół strony (podmieniony `visualViewport`), i w jedenastu arkuszach z polami, na dużym i małym iPhonie, sprawdza, że pole z kursorem i przycisk zapisu są nad nią, pole szukania nie skacze przy pisaniu, a po schowaniu klawiatury arkusz wraca na miejsce. Sprawdza też, że palec na arkuszu nie przewija strony pod spodem. Prawdziwej klawiatury żaden test nie widzi.
 
 `tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
+Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięciu sekundach, a otwarta stara strona dalej wczytuje własne części.
+
+`tests/start.js` pilnuje szybkiego startu ([start.md](start.md)): najwyżej 800 KB kodu przy otwarciu, rzadkie części dopiero po stuknięciu, pierwsze użycie każdej z nich bez internetu i komunikat, gdy części nie da się wczytać.
 
 `tests/na-pewno.js` sprawdza pytanie „na pewno?” przy ciężarze ponad 1,5 raza (i co najmniej 10 kg) większym niż dotąd i przy wadze ciała innej o ponad 10%, a także to, że zwykły wpis nie dostaje pytania.
 

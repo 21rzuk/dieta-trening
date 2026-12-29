@@ -1,7 +1,12 @@
 /* Rdzeń: liczby, daty i drobne pomocnicze. Bez DOM i bez localStorage, więc działa też w Node (testy) i w każdej powłoce. */
+for(const P of[Array.prototype,String.prototype])P.at||Object.defineProperty(P,'at',{configurable:true,writable:true,value(i){i=Math.trunc(i)||0;return this[i<0?i+this.length:i]}}); // iPhone sprzed iOS 15.4 nie zna .at()
 export const r=x=>Math.round(x||0), r1=x=>Math.round((x||0)*10)/10, d1=x=>String(r1(x)).replace('.',','), num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
+// Tekst z pola, którego nie wolno zapisać jako liczby: minus, litery, dwa przecinki albo więcej niż max. Puste pole jest w porządku.
+export const badNum=(v,max)=>{const s=String(v??'').trim();return s!==''&&!(/^(\d+([.,]\d*)?|[.,]\d+)$/.test(s)&&num(s)<=max)};
 export const pl=(n,a,b,c)=>n+' '+(n===1?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
-export const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l');
+/* Wynik funkcji tekst → coś zostaje w pamięci: te same nazwy i słowa wracają tysiące razy. Długie teksty (notatki, cała lista produktów) liczą się za każdym razem. */
+export const zPamiecia=(f,ile=8000)=>{const M=new Map;return s=>{if(typeof s==='string'&&s.length>160)return f(s);let x=M.get(s);if(x===undefined){x=f(s);if(M.size>=ile)M.clear();M.set(s,x)}return x}};
+export const nzCaly=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l'),nz=zPamiecia(nzCaly);
 export const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 export const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 export const today=()=>dk(new Date()), pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
@@ -11,10 +16,9 @@ export const dlabel=k=>k===today()?'Dziś':k===shift(today(),-1)?'Wczoraj':k===s
 export const dshort=k=>{const d=pd(k);return d.getDate()+' '+MN[d.getMonth()]};
 export const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 export const e1=(w,rp)=>w*(1+rp/30);
-export const same=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
+export const mala=zPamiecia(s=>s.trim().toLowerCase());
+export const same=(a,b)=>a===b||mala(a)===mala(b);
 export const ago=t=>{const d=new Date(t),hm=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');return(dk(d)===today()?'dziś':dshort(dk(d)))+' o '+hm};
 export const monday=()=>shift(today(),-((new Date().getDay()+6)%7));
 export const yr=a=>{const f=a[0],l=a[a.length-1];if(f&&l&&f.k&&l.k&&f.k.slice(0,4)!==l.k.slice(0,4)){f.x+=' '+f.k.slice(0,4);l.x+=' '+l.k.slice(0,4)}return a}; // rok na osi, gdy wykres obejmuje dwa lata
-export const zl=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',')+' zł';
 export const nb=t=>t.replace(/(\d) (?=(kg|g|ml|l|szt)\b)/g,'$1\u00a0'); // liczba nie odrywa się od jednostki
-export const usd=x=>x<.01?'mniej niż 0,01 USD':'ok. '+x.toFixed(2).replace('.',',')+' USD';

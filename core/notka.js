@@ -1,0 +1,126 @@
+/* Notatka z całego dnia, tak jak ludzie ją prowadzą: numery punktów, godziny, „II śn”, kalorie w nagłówku, „mniam”, porcje reszty rodziny. Bez DOM.
+   notka(tekst) porządkuje tekst, zanim zdanie rozpozna produkty. gadka(tekst): same zwykłe słowa, w których nie ma jedzenia, więc nie ma czego szukać w bazie.
+   Zasada: lepiej coś pominąć, niż dopisać kalorie, których nikt nie zjadł. */
+import {nz} from './util.js?v=1.56.0';
+const POS='(?:(?:drugi[ea]|ii|i|pierwsz[ea]|1|2)[.]? +)?(?:śniada|sniada|śniadanko|sniadanko|obiad|obiado|lunch|kolac|przekąs|przekas|podwiecz|deser)',
+  GR='(?! *(?:g|gr|gram\\p{L}*|dag|dkg|deko|kg|ml|l|litr\\p{L}*|szt\\p{L}*|kcal|cal|kalori\\p{L}*|km|min|zł|%|x|razy)(?![\\p{L}]))',
+  B='(^|[\\s,;.(])',r=(s,f='giu')=>new RegExp(s,f);
+const NAG='((?:śniadani[ea]|obiad|obiadokolacj[ae]|lunch|kolacj[ae]|przekąsk[aię]|podwieczorek|deser)[^\\S\\n]*[:–-]?[^\\S\\n]*)',KC='(?:ok(?:oło|[.])? *|~ *|razem *|= *)?\\d{2,4} *k?cal\\p{L}*[.]?';
+const LK='\\d(?:[\\d ]{0,4}\\d)?(?![\\d,])',KCAL=' *(?:k?cal(?!\\p{L})|(?:kilo)?kalori\\p{L}*)',OK='(?:ok(?:oło|[.])? *|~ *|= *)?',
+  SUMA='razem|suma|sumując|podsumowując|łącznie|w sumie|ogółem|ogólnie|cały dzień|bilans|total',LIMIT='limit\\p{L}*|cel|deficyt\\p{L}*|zapotrzebowani[ea]|spal(?:i\\p{L}+|one|ono|onych|ani[ea])(?!\\p{L})|zosta(?:ło|je|ły)',
+  MAK='(?:(?:białk(?!ow)\\p{L}*|tłuszcz\\p{L}*|węgl\\p{L}*|błonnik\\p{L}*|[btw](?= *[:=]))(?: (?!jaj|kurz|serwat|roślin|soj)\\p{L}+)? *[:=–-]? *\\d+(?:[.,]\\d+)?(?: *g(?:ram\\p{L}*)?(?!\\p{L}))?|\\d+(?:[.,]\\d+)? *(?:g(?:ram\\p{L}*)?(?!\\p{L}))? *(?:białk[ao]|tłuszcz[uye]\\p{L}*|węgl\\p{L}*|błonnika)(?!\\p{L}| +(?:jaj|kurz|serwat|roślin|soj)))',
+  WYP='(?: (?:wyszł[ao]|wychodzi|był[ao]|jest|mam|to|mi|się|z|za|na|cały|dzień|dnia|dziś|dzisiaj|dzienn\\p{L}+|kalorii|kalorie|kalorycznie|kcal|zjedzon\\p{L}+|spożyt\\p{L}+|zjadł[ea]m|około|jeszcze|do|tylko|aż)){0,4}',
+  dzien=(s,i,c)=>+(/\d[\d ]*/.exec(c)||[''])[0].replace(/ /g,'')>=1000&&(s.slice(0,i).match(r(POS))||[]).length>1&&!r('(?:^|[^\\p{L}])'+POS+'\\p{L}*[\\s:.–-]*$','iu').test(s.slice(0,i)), // dwa posiłki przed liczbą i co najmniej tysiąc: to cały dzień; „obiad:⏎1200 kcal” to sam obiad
+  wNaglowkach=s=>(s.match(r('(?:^|\\n)[^\\S\\n]*'+NAG+KC+'[^\\S\\n]*\\n(?=\\s*\\p{L})(?!\\s*(?:na |do )?'+POS+')'))||[]).filter(x=>!/deser|przek|lunch/i.test(x)).length>1, // „obiad 700 kcal⏎kawa” to dwie rzeczy; dopiero dwa takie wiersze to nagłówki posiłków
+  ZLOZ=[['jogurt','jogurt|skyr'],['makaron','makaron|spaghetti|penne'],['kasza','kasz'],['ryż','ryż'],['omlet|jajecznica','jaj|biał'],['owsianka','płatk|otręb|owsian'],['kanapki','chle|buł|bagiet|pieczyw|grahamk|kajzer|tost|kromk','2 kromki chleba'],['kanapk','chle|buł|bagiet|pieczyw|grahamk|kajzer|tost|kromk','chleb'],['wrapy','tortill|plac','2 tortille'],['wrap|tortilla','tortill|plac','tortilla'],['(?:ham|cheese)?burger','buł|bun','bułka'],['tost(?!y)','chle|tost|buł','chleb tostowy']],
+  // co się wkłada w pieczywo. „Burger: 1 sztuka”, „kanapka: duża” i „kanapki: trzy z szynką” mówią, ile i jakie, więc danie zostaje daniem
+  WKLAD=r('^(?!(?:\\d+|jed(?:en|na|no)|dw[ai]e?|trzy|cztery|pół) (?:ze?|szt\\p{L}*|mał\\p{L}+|duż\\p{L}+)(?!\\p{L}))(?:[^,]* )?(?!\\p{L}+ow(?:y|a|e|ym|ą)(?!\\p{L}))(?:szynk|ser(?:em|y|a|ki?|ek)?(?!\\p{L})|wędlin|polędwic|kiełbas|salami|bocz[ek]|bekon|kurcza|indyk|wołowin|mięs|kotlet|jaj|tuńczyk|łoso|makrel|ryb|pasztet|past[aąy]|hummus|awokado|twar[oó][gż]|mozzar|fet[aąy]|hallo|tofu|falafel|masł|dżem|mi[oó]d|nutell|sałat|rukol|pomidor|ogór|papryk|cebul|pieczark|warzyw|sos|majonez|ketchup|musztard|rzodkiew|szpinak|kiełk)','iu'),
+  zjadl=(s,i)=>/\p{L}{3}/u.test(s.slice(0,i)); // przed sumą stoi coś do zjedzenia, bo samo „razem 700 kcal” to szybki wpis
+// kto je, gdy nie ja; „mąż zrobił naleśniki” to dalej moje naleśniki
+const KTO='(?:mąż|mężowi|małżonek|żona|żonie|narzeczon\\p{L}+|chłopak|dziewczyna|syn|synek|synowi|córka|córeczka|córce|dziecko|dziecku|dzieci|dzieciaki|dzieciom|teściowa|teściow[iy]|teść|brat|siostra|współlokator\\p{L}*|(?:cała )?rodzin(?:a|ka|ie|ce)|reszta (?:rodziny|domu|towarzystwa)|domownicy|domownikom|goście|gościom|wnuk\\p{L}*|wnuczka)',
+  DLA='dla (?:męża|żony|syna|synka|córki|córeczki|dziecka|dzieci|dzieciaków|brata|siostry|teściów|(?:rodziny|rodzinki|gości|domowników)(?=.*(?:dla mnie|[ ,]ja ))|psa|kota)',
+  // „mąż zupa”, „żona mizeria”: „z”, „mi” i „i” to całe słowa, a nie początki nazw jedzenia; „siostra zamówiła sushi” to dalej moje sushi
+  NIE_JE='(?![^,;.\\n]* (?:ze mną|z nami)(?!\\p{L}))(?![^.\\n]*[ ,](?:ja|mnie|mi) (?:drug|reszt|też|pół|poło|tyle|pozosta|to samo|dojad|dokoń|po nim|po niej))(?! *(?!(?:zjad|dojad|wypi)(?:ł|ła|ło|ły|li)(?!\\p{L})|zjedli)(?:(?:mi|mnie|też|z|ze|i|nie|się|był|była|było|ma)(?!\\p{L})|z\\p{L}*(?:ł|ła|ło|li|ły)(?!\\p{L})|(?:zrobi|ugotowa|upiek|usmaży|kupi|przyni|przygotowa|poda|namówi|zjad|dojad|dojeść|odda|zabra|wzi|podziel|mówi|robi|gotuj|dał|przywi)\\p{L}*))';
+/* „śniadanie: płatki, maślanka, migdały ok. 390 kcal⏎obiad: ryż, sos 300 kcal”: gdy co najmniej dwa wiersze posiłków kończą się kaloriami, a w środku ich nie ma, to suma posiłku, a nie ostatniej rzeczy */
+const WIERSZ_KCAL=r('^([^\\S\\n]*(?:[-•*] *)?(?:na )?'+POS+'\\p{L}*[^\\n]*?[,+][^\\n]*?)[ ,;(–=-]*'+KC+'[ .)]*$','gimu');
+const sumyPosilkow=t=>{const W=t.split('\n').filter(x=>r('\\d *k?cal(?!\\p{L})','iu').test(x)),ok=x=>x.search(WIERSZ_KCAL)===0&&(x.match(r('k?cal(?!\\p{L})'))||[]).length===1;
+  return W.filter(ok).length>1&&W.filter(x=>r('^\\s*(?:[-•*] *)?(?:na )?'+POS,'iu').test(x)).every(x=>ok(x)||r('^[^,+]*$','u').test(x)&&(x.match(r('k?cal(?!\\p{L})'))||[]).length===1)?t.replace(WIERSZ_KCAL,'$1'):t};
+const KROKI=[
+  [/^[^]*$/,c=>sumyPosilkow(c)],
+  [r('(\\p{L} ?)\\/ ?(\\p{L}[^\\/\\n()]*,[^\\/\\n()]*\\p{L}) ?\\/(?=[\\s,.;]|$)'),'$1 ($2)'], // „warzywa /brokuł, cukinia/”
+  [r('([\\p{L})])(\\d{1,2}[:.]\\d{2} *[–-] )','gu'),'$1 $2'],
+  // godziny: „15.00 - obiad”, „o 8:30 owsianka”, „godz. 13”
+  [r(B+'(?:godz(?:ina|inie|[.])? *|o godz(?:inie|[.])? *|o +)(?:[01]?\\d|2[0-4])(?:[:.][0-5]\\d)?(?![\\d,])(?![.:]\\d)'+GR+'(?= *[–:-]| +\\p{L}|[,;]|$) *[–:-]? *'),(c,a)=>/o +\d+ +(jajk|kcal|gram)/i.test(c)?c:a+'\n'],
+  // „około 10 pierogów”, „po 2 kromki” to ilość; godzina dopiero z minutami, z kreską albo przed nazwą posiłku. „Koło 15 kawa” rozpoznaje core/zdanie.js
+  [r(B+'(?:ok[.]?|około|koło|po|przed) +(?:[01]?\\d|2[0-4])(?:[:.][0-5]\\d'+GR+'(?= *[–:-]| +\\p{L}|[,;]|$)|(?= *[–:-] *\\p{L}| +'+POS+')) *[–:-]? *'),'$1\n'],
+  [r(B+'(?:[01]?\\d|2[0-3]):[0-5]\\d(?!\\d)'+GR+'(?: *[–-] *(?:[01]?\\d|2[0-3])[:.][0-5]\\d)? *[–:-]? *'),'$1\n'],
+  [r(B+'(?:[01]?\\d|2[0-3])[.][0-5]\\d(?!\\d)'+GR+'(?: *[–:-] *|(?= +'+POS+'))'),'$1\n'],
+  [r('(^|\\n) *(?:[5-9]|1\\d|2[0-3])[.][0-5]\\d(?!\\d)'+GR+' +(?=\\p{L})'),'$1'],
+  // drugie śniadanie: „2. śniadanie”, „IIśniadanie”, „Śniadanie 2:”, „Drugie:”, a w notatce także samo „II:”
+  [r('(^|[\\s,;.(*-])(?:ii|2) *[.)]? *(?=śniadani)'),(c,a,i,s)=>!/[.)]/.test(c.slice(a.length))||/śniada/i.test(s.slice(0,i))?a+'drugie ':a+'\n'],
+  [r('(śniadani[ea]) *2(?= *[:–-])'),'drugie $1'],[r('(^|\\n) *i *(?=:)'),'$1śniadanie'],[r('(^|\\n) *(?:ii|drugie) *(?=[:–-])'),(c,a,i,s)=>/śniada/i.test(s.slice(0,i))?a+'drugie śniadanie':c],
+  [r('((?:zup|rosó|rosoł|barszcz|żur|krupnik|kapuśniak|pomidorow)\\p{L}*(?: \\p{L}+)?) i drugie(?= *(?:$|[,;.\\n]))'),'$1, drugie danie'], // „zupa i drugie”: jakieś drugie danie, a nie druga zupa
+  [r('(twaro(?:g|gu|żek|żku|żkiem|giem|żkowy)) light(?!\\p{L})'),'$1 chudy'], // w bazie „light” mają jogurty, a twarożek jest chudy
+  [r('odbiad'),'obiad'],[r(B+'(?:napoje|napój|płyny|picie|do picia) *[:–-] *'),'$1'],
+  // numery punktów: „jabłko 3. obiad”, „1) owsianka”
+  [r(B+'[1-9][0-9]?[.)] *(?='+POS+')'),'$1\n'],
+  [r('(^|\\n) *[1-9][0-9]?[.)] +(?=\\p{L})'),'$1'],[r(B+'[1-9] +(?=(?:śniada|obiad|lunch|kolac|przeką|podwiecz|deser)\\p{L}* *[:–-])'),'$1\n'],
+  [r('(\\d *(?:g|gram\\p{L}*) [^,;.()\\n]*)\\( *(?:ok[.]? *)?\\d+ *szt\\p{L}*[.]? *\\)'),'$1'], // „300 g naleśników (4 sztuki) z jabłkiem”
+  [r('(^|\\n) *(?:[•*–—-]|-+>) *(?=[\\p{L}\\d])','gu'),'$1'],
+  // skróty posiłków
+  [r('(^|[\\s,;.(-])(?:ii|2|drugie|2[.]) *(?:śn|sn|śniad|sniad)(?:[.]|(?=[\\s:–-]))'),'$1drugie śniadanie '],
+  [r('(^|\\n) *(?:i |1 |1[.] )?(?:śn|sn|śniad|sniad)(?:[.:–-]+|(?= *[:–-]))'),'$1śniadanie: '],
+  [r('(^|\\n) *(?:ob)(?:[.:]+|(?= *[:–-]))'),'$1obiad: '],[r('(^|\\n) *(?:kol)(?:[.:]+|(?= *[:–-]))'),'$1kolacja: '],[r('(^|\\n) *(?:podw|podwiecz)(?:[.:]+|(?= *[:–-]))'),'$1podwieczorek: '],
+  [r(B+'(?:i|1|1[.]|pierwsze) +(śniadani)'),'$1$2'],
+  [r(B+'(drugie |ii |2 )?(?:śniadank|sniadank)(o|a|u)(?!\\p{L})'),(c,a,d,k)=>a+(d||'')+'śniadani'+({o:'e',a:'a',u:'u'})[k.toLowerCase()]],
+  // kalorie policzone przy nagłówku i na końcu dnia: zostają tylko te przy rzeczach
+  [r(NAG+'\\( *'+KC+'[^)\\n]*\\)[^\\S\\n]*[:–-]?(?=\\s*\\S)'),'$1 '],
+  [r(NAG+KC+'[^\\S\\n]*(?::|[–-] |\\n)(?=\\s*\\p{L})(?!\\s*(?:na |do )?'+POS+')'),(c,a,...x)=>/\n$/.test(c)&&!wNaglowkach(x.at(-1))?c:a.replace(/[ :–-]*$/,'')+': '], // „śniadanie 350 kcal: owsianka”
+  // suma dnia, limit, spalone i makro na końcu to liczby o jedzeniu, a nie jedzenie
+  [r('(^|\\n) *(?:(?:dzień \\d+|dieta|jadłospis)[ ,:(–-]*(?:na )?'+OK+LK+KCAL+'\\)?[ :,.–-]*|(?:dziś|dzisiaj) *[:–-]? *'+OK+LK+KCAL+' *:)(?=\\n*[^\\n]*\\p{L}{3})'),'$1'],
+  [r('(^|[\\n.;,(]) *(?:'+SUMA+')'+WYP+' *[:=–-]? *'+OK+LK+'(?:'+KCAL+'|(?= *(?:$|[\\n.;,)])))(?:[ ,;/]*(?:i |oraz )?'+MAK+')*[.!)]*'),(c,a,i,s)=>zjadl(s,i)&&(/k?cal/i.test(c)||+c.replace(/\D/g,'')>=500)?a.replace('(',''):c],
+  [r('( )(?:'+SUMA+')'+WYP+' *[:=–-]? *'+OK+LK+KCAL+'(?= *(?:[.!)]*$|\\n))'),(c,a,i,s)=>dzien(s,i,c)?a:c], // bez przecinka: „na obiad schabowy razem 1450 kcal”, ale nie „obiad pizza i cola razem 900 kcal”
+  [r('( )(?:(?:na|w|po) (?:rower|spacer|siłown|trening|basen|bieżn|bieg)\\p{L}* )?(?:'+LIMIT.replace('|cel|','|')+')'+WYP+' *[:=–-]? *'+OK+LK+KCAL),(c,a,i,s)=>zjadl(s,i)?a:c],
+  [r('([\\n.;,(]) *'+OK+LK+KCAL+' (?:'+SUMA+')(?!\\p{L})[.!)]*'),(c,a,i,s)=>zjadl(s,i)?a.replace('(',''):c],
+  [r('(^|[\\n.;,(]) *(?:(?:(?:na|w|po) (?:rower|spacer|siłown|trening|basen|bieżn|bieg)\\p{L}*|trening\\p{L}*|rower\\p{L}*|spacer\\p{L}*|mój|dzienn[ay]|dziś|dzisiaj) )*(?:'+LIMIT+')'+WYP+' *[:=–-]? *'+OK+LK+KCAL+'[.!)]*'),(c,a,i,s)=>zjadl(s,i)?a.replace('(',''):c],
+  [r('([\\n.;,(=]) *(?:= *)?'+LK+' */ *'+LK+KCAL+'[.!)]*'),(c,a,i,s)=>zjadl(s,i)?a.replace(/[(=]/,''):c], // „1450/1500 kcal”
+  [r('([\\n.;]|, *(?=wysz|zjedz|dzi[sś])) *(?:(?:zjedzone|zjedzonych|dzisiaj|dziś|wyszło|wychodzi|kalorie|kcal)'+WYP+' *[:=–-]? *)?'+OK+LK+KCAL+'[.!]*(?= *(?:$|\\n))'),(c,a,i,s)=>dzien(s,i,c)?a:c], // „…, na obiad schabowy. 1450 kcal”: cały dzień, a nie schabowy
+  [r('(^|[\\n.;,(]| ) *'+MAK+'(?:(?: *\\([^()\\n]{0,40}\\))?[ ,;/|\\n]*(?:i |oraz )?'+MAK+')+[.)]*'),(c,a,i,s)=>zjadl(s,i)?a.replace('(',''):c], // „B: 80, T: 40, W: 150”, „80 g białka, 40 g tłuszczu”
+  // opis, a nie druga rzecz
+  [r('[,(]? *do (?:wczoraj|niedawna) (?:był\\p{L}*|pił\\p{L}*|jadł\\p{L}*|z|bez)(?!\\p{L})[^,.;)\\n]*\\)?'),''], // „kawa czarna, do wczoraj piłam z mlekiem”
+  [r(',? *(?:tak )?(?:prosto|wprost) z (?:paczki|opakowania|puszki|słoika|pudełka|torebki|lodówki|pieca|piekarnika|patelni)(?!\\p{L})'),''],
+  [r(B+'(?:ciemn)(\\p{L}+) (chleb|pieczyw|buł)'),(c,a,k,ch)=>a+'razow'+({ego:'ego',ym:'ym',ymi:'ymi',ych:'ych',y:'y',e:'e',a:'a',ą:'ą',ej:'ej'}[k.toLowerCase()]||'y')+' '+ch],
+  [r('(sok(?:u|i|iem)?) owocow(?:y|ego|ym)(?!\\p{L})'),'$1'],
+  [r('((?:chleb|kromk|kromecz|grzank|pieczyw)\\p{L}* (?!z )\\p{L}+(?: \\p{L}+)?) z (?:ziarnami|ziarnem|ziarenkami)'),'$1'],[r('(chleb\\p{L}*(?: (?!z )\\p{L}+)?) z płatkami owsianymi'),'$1'],
+  // „kanapka: szynka, ser” to też chleb, a „omlet: szpinak, feta” to też jajka
+  [r('((?:^|[\\n.;,:] *)(?:(?:na |do )?(?:śniadanie|obiad|kolacj[aę]|lunch|przekąsk[aę]|deser|podwieczorek) +)?)(jogurt\\p{L}*|makaron|kasza|ryż|omlet|jajecznica|owsianka|kanapk[ai]|wrapy?|tortilla|(?:ham|cheese)?burger|tosty?)(?: *:|,? *(?:skład|składniki|przepis) *:) *([^\\n.;:]*\\p{L})(?!\\p{L}|[^\\n.;]*:)'),(c,a,d,l)=>{const z=ZLOZ.find(z=>r('^(?:'+z[0]+')').test(d));return/^ze? /.test(l)?a+d+' '+l:!z||r('(?:^|[^\\p{L}])(?:'+z[1]+')').test(l)||z[2]&&!WKLAD.test(l)?c:a+(z[2]||d)+', '+l}],
+  [r('((?:pierog|krokiet|naleśnik|uszk)\\p{L}*(?: \\p{L}+)?) (?:nadziewan|faszerowan)\\p{L}+ '),'$1 z '],[r('((?:pierog|krokiet|naleśnik|uszk|pyz)\\p{L}*(?: \\p{L}+)?) z (?:farszem|nadzieniem) (?:mięsnym|z mięs[ae])(?!\\p{L})'),'$1 z mięsem'],[r('((?:pierog|krokiet|naleśnik|uszk|pyz)\\p{L}*(?: \\p{L}+)?) z (?:farszem|nadzieniem) (?=ze? )'),'$1 '],[r('(pierog\\p{L}*) z (?:(?:białym )?(?:serem|twarogiem) i ziemniakami|ziemniakami i (?:białym )?(?:serem|twarogiem))(?!\\p{L})'),'$1 ruskie'], // „pierogi nadziewane mięsem”, „krokiety z farszem z kapusty”
+  [r('(?:zapiekan|pieczon)(\\p{L}+) w (?:piekarniku|piecu)'),'pieczon$1'],[r(' na wolnym ogniu(?!\\p{L})'),''],[r('[(]? *(?:nigdy )?nie słodzę(?: nigdy)? *[)]?'),' '],
+  [r(',? *(?:i |z |ze |oraz )?przypraw(?:y|a|ą|ami|ę)(?!\\p{L})(?! do)'),''],
+  [r('(?:mał[aą] |duż[aą] )?ki(?:ść|ści|ścią) winogron'),'150 g winogron'],
+  [r('(chrupki\\p{L}*|pieczyw\\p{L}*|chleb\\p{L}*|bułk\\p{L}*|płatk\\p{L}*|musli) (?:z )?\\d zb[oó]ż'),'$1'],
+];
+/* „śniadanie owsianka, na II kanapka”, „…, na drugie jogurt”; przy obiedzie „na drugie schabowy” to drugie danie */
+const NA_II=t=>t.replace(r(B+'na (?:ii|drugie)(?= +(?!śniad|sniad|dani)\\p{L})'),(c,a,i,s)=>{const p=nz(s.slice(0,i));return/sniadan/.test(p)&&!/obiad|na pierwsze|kolacj|zup|rosol/.test(p.slice(p.lastIndexOf('sniadan')))?a+'na drugie śniadanie':c});
+/* „a mąż schabowy z frytkami”, „owsianka dziecko”, „dla syna naleśniki”: wypada kawałek do przecinka albo do następnego posiłku */
+const KON='(?=[,;.\\n]|(?: a| i)? +(?:ja|dla mnie|mnie)(?!\\p{L})| +(?:na|do) (?:śniad|obiad|kolac|przek|podw|deser)| +'+POS+'|$)';
+const CUDZE=[r('(^|[,;.\\n]|(?:^|\\s)(?:a|i|natomiast|dziś|dzis|dzisiaj|śniadanie|obiad|lunch|kolacja|podwieczorek)(?= )) *(?:a |i )?(?:mój |moja |moje |mojemu |mojej )?'+KTO+'(?!\\p{L})'+NIE_JE+'(?: (?:jadł|jadła|jadło|jadły|zjadł|zjadła|dojadł|dojadła|zjadło|zjadły|zjedli|wypił|wypiła|wypili|jedzą|jedli|je|miał|miała|woli|wolał|wolała|dostał|dostała|dostały)(?!\\p{L}))?[ :–-]+(?=\\p{L}|\\d).*?'+KON,'giu'),
+  r('(^|[,;\\n:]) *[^,;\\n:.]+? '+KTO+' *(?=[,;.\\n]|$)','giu'),r('(^|[,;.\\n]|(?:^|\\s)(?:a|i)(?= )) *(?:a |i )?'+DLA+'(?!\\p{L}) .*?'+KON,'giu'),r('(^|[,;\\n:]) *[^,;\\n:.]+? '+DLA+' *(?=[,;.\\n]|$)','giu')];
+// „jajecznica dla mnie, żony i dwójki dzieci” to jeden garnek na cztery osoby (core/kuchnia.js), a nie cudze jedzenie
+const RODZINA=r('dla (?:mnie|siebie)(?:,| i| oraz)? (?:mojej |mojego )?(?:żony|męża|syna|synka|córki|córeczki|dzieci|(?:dwójki|trójki|czwórki) dzieci)(?:,? (?:i |oraz )?(?:żony|męża|syna|synka|córki|córeczki|dzieci|(?:dwójki|trójki|czwórki) dzieci))*(?=[,.;\\s]|$)|dla (?:(?:żony|męża|syna|synka|córki|córeczki),? )+i mnie(?=[,.;\\s]|$)','iu');
+const cudze=t=>{if(/gotuj|ugotowa|garn|porcj|na (?:dwie|trzy|cztery|pięć|\d) osob|wysz[łl]\p{L}* (?:mi |nam |z tego )*(?:\d|\p{L}+(?:e|ć|ście|dzieścia|em|sto|dwa|trzy|cztery)(?!\p{L}))|resztę zjad/iu.test(t)||RODZINA.test(t)||!r(KTO+'|'+DLA,'iu').test(t))return t;
+  let o=t;CUDZE.forEach((w,j)=>{o=o.replace(w,(c,a)=>j===1&&(/(zrobi|ugotowa|upiek|kupi|przyni|zjad|dojad|dokończ|zosta|odda|dał|dost|wzi|podziel|namówi|usmaży|przygotowa)\p{L}* /iu.test(c)||/(^|\s)(z|od|u|po|przez|i) (?:mój |moja |moje )?\p{L}+ *$/iu.test(c))?c:/^(a|i|natomiast|\s+(a|i|natomiast))$/iu.test(a)?', ':a+' ')});
+  return o===t?t:o.replace(r('(\\S) (?:ja|dla mnie) *(?=[,;.\\n]|$)'),'$1').replace(r('(^|[,;.\\n]) *(?:a |i )?ja(?: jadł[ea]m| zjadł[ea]m| miał[ea]m)?[ :–-]+'),'$1 ')};
+/* Mowa o jedzeniu, którego się nie zjadło: „zupa (nie jadłam)”, „kotlet wylądował w koszu”, „nie lubię ryb”, „mam ochotę na pizzę”, „zwykle płatki, a dziś jajecznica”, „kiedyś jadłam białe bułki”.
+   Wypada tylko ten kawałek zdania. Kończy się przed przecinkiem albo następną myślą, a gdy po kilku słowach końca nie widać (dyktowanie bez przecinków), zostaje wszystko. */
+const KONIEC='(?= *(?:[,;.!?\\n)]|$)| (?:więc|dlatego|ale|a|i(?= (?:zjad|wypi|na |dzi[sś]))|bo|tylko|za to|natomiast|dziś|dzisiaj|teraz|śniadani\\p{L}+|obiad\\p{L}*|kolacj\\p{L}+|zjad\\p{L}+|jem|jad\\p{L}+|wypi\\p{L}+|na (?:śniad|drugie|obiad|kolac|lunch|przek|deser|podwiecz)\\p{L}*)(?!\\p{L}))',
+  SLOW=n=>'(?:[^\\S\\n]+(?:\\p{L}|\\d)[^\\s,;.!?()]*){0,'+n+'}?',OD='(^|[,;.!?\\n(:] *|(?:^|[^\\S\\n])(?:i|a|ale|bo|że|więc|dlatego) )',NZJ='nie (?:z?jad(?:ł|am)|rusz|tkn|wypi[lł]|pi[lł][ae]m)\\p{L}*',CZESC=/cał|wszystk|końca|poł|pół|reszt|skór|kości|obier/iu;
+// z wyciętego zdania zostaje nazwa posiłku: „Na kolację zwykle kasza. Dziś bulgur” to dalej kolacja
+const GLOWA=(c,a)=>(c.slice(a.length).match(r('^(?:(?:na|do) )?'+POS+'\\p{L}*','iu'))||[''])[0].replace(/(.)$/,'$1 ');
+// kto pisze bez polskich liter, też mówi „nie moge jesc”: każda litera z ogonkiem łapie i zwykłą
+const bezO=s=>{let w=0;return s.replace(/\\.|[[\]ąćęłńóśźż]/g,c=>{if(c==='['||c===']')w=c==='[';const z='acelnoszz'['ąćęłńóśźż'.indexOf(c)];return z?(w?c+z:'['+c+z+']'):c})};
+const r_=s=>r(bezO(s));
+const NIE_JE_=[
+  [r_('([^,;.\\n():+]*?)( i | oraz )?([^,;.\\n():+]+?) *(?:\\( *(?:tego |jej |go |ich |jednak )*'+NZJ+'([^)]*)\\)|[–-] *(?:tego |jej |go |ich |jednak )*'+NZJ+'(?=[,;.\\n]|$)())'),(c,a,i,x,z)=>CZESC.test(z||'')?c:a],
+  [r_('\\([^()]*(?:jutro|pojutrze|w planach|w planie|planuję|dla porównania)(?!\\p{L})[^()]*\\)'),' '],
+  [r_('(^|[,;.!?\\n:] *)[^,;.!?\\n:]*(?:(?:wylądowa|posz[lł]|trafi|wyrzuci|skończy|wywali)\\p{L}*(?: [^\\s,;.!?]+){0,2} (?:do|w) (?:kosz|śmie(?:ci|tnik)|zlew|toalet|kibl)\\p{L}*|wyrzuci[lł][ae]m)[^,;.!?\\n]*?(?=[,;.!?\\n]|$| (?:i|a|więc|ale) (?:zjad|wypi|jad|jem))'),(c,a)=>CZESC.test(c)?c:a+GLOWA(c,a)],
+  [r_(OD+'(?:rzuc(?:am|ił[ea]m)|odstawi(?:am|ł[ea]m)|unikam|rezygnuję z|zrezygnował[ea]m z|ograniczam|nienawidzę|nie (?:jem|jadam|pijam|piję|lubię|cierpię|znoszę|mogę jeść|tykam|przepadam za))(?!\\p{L})(?! (?:się|na)(?!\\p{L}))'+SLOW(5)+KONIEC),(c,a)=>CZESC.test(c)?c:a],
+  [r_(OD+'(?:mam(?: (?:wielką|straszną|ogromną|dziką|taką))? ochotę na|mam nadzieję,? że nie|marz(?:y mi się|ę o)|(?:zjad|wypi|pożar)ła?bym|kusi(?:ł[aoy]?)? mnie|chodzi(?:ł[aoy]?)? za mną|chcia(?:łam|łem) (?:zjeść|kupić|zrobić|zamówić)|planował[ea]m|żeby nie rzuc(?:ić|ać) się na|nie skusi(?:łam|łem) się na|oparł[ea]m się)(?!\\p{L})'+SLOW(7)+KONIEC),'$1'],
+  [r_('(^|[.!?;\\n] *)(?:[^\\s,.;!?]+ ){0,3}?(?:przeważnie|zazwyczaj|zwykle|normalnie|na co dzień|codziennie|kiedyś|dawniej|przed dietą|do niedawna|zawsze)(?!\\p{L}) [^.!?;\\n]*?(?:[.!?;\\n]+|,) *(?:(?:ale|a|jednak|lecz|dlatego) )*(?=(?:dziś|dzisiaj|teraz|tym razem|obecnie)(?!\\p{L} | (?:też|tak samo|również|to samo|bez zmian|nie inaczej|ze?|bez|(?:jedn\\p{L}+|jeden|dw\\p{L}+|trzy|cztery|pół|mniej|więcej|nie|nic|podwójn\\p{L}+|\\d+)(?= *(?:[,;.!?\\n]|$)))(?!\\p{L})))'),(c,a)=>/(?:^|\s)jak (?:zwykle|zawsze|codziennie|na co dzień)/iu.test(c)?c:a+GLOWA(c,a)],
+  [r_(OD+'(?:kiedyś|dawniej|przed dietą|w przeszłości|do niedawna),? (?:[^\\s,;.!?]+ ){0,3}?(?:jad|jadał|pi|pija|chwyta|sięga|zajada|wcina|podjada)(?:ł[ea]?m?)(?!\\p{L})'+SLOW(8)+KONIEC+'(?:,(?! *(?:a|ale|i) )(?![^,.!?;\\n]*(?:teraz|dziś|dzisiaj|obecnie|śniad|obiad|kolac|lunch|przek|deser|podwiecz|zjad|(?:^|\\s)jem(?!\\p{L})))[^,.!?;\\n]{1,60})*'),'$1'],
+  [r_(OD+'nie (?:każd\\p{L}+|wszystkie) [^,;.!?\\n]*? (?:są|jest|mają|ma|smakuj\\p{L}*)(?!\\p{L})'+SLOW(4)+KONIEC),'$1'],
+  [r_(' nie (?:są|jest|był[aoy]?) (?:\\p{L}+ )?(?:smaż|piecz|goto|panier|polan|słodz|robi|zrobi)\\p{L}*(?: (?:w|na|z) [^\\s,;.!?()]+(?: [^\\s,;.!?()]+(?:ym|im|ej|u|iu|ie))?)?(?= *(?:[,;.!?\\n)]|$)| (?:i|a|ale|tylko|oraz|z|do) )'),''],
+  [r_(OD+'(?:żadn(?:ego|ej|ych)|ani (?:grama|kawałka|kropli|odrobiny|jedne(?:go|j))|zero(?! (?:kal|kcal|col|pep|lak|proc|\\d))) \\p{L}+(?= *(?:[,;.!?\\n)]|$| (?:na|a|ale|i|tylko|śniad\\p{L}*|obiad\\p{L}*|kolac\\p{L}*) ))'),'$1'],
+  [r_(OD+'na (?:jutro|pojutrze) (?:ugotowa|zrobi|przygotowa|upiek|nastawi|zamarynowa)[lł]\\p{L}*'+SLOW(6)+KONIEC),'$1'],
+];
+const niezjedzone=t=>{let o=t;for(const[w,na]of NIE_JE_)o=o.replace(w,na);return o===t||!(r('\\p{L}{3}','iu').test(o.replace(r(POS+'\\p{L}*|zjad\\p{L}*|wypi\\p{L}*|dziś|dzisiaj'),'')))?t:o};
+/* Zwykłe słowa: same z siebie nie nazywają jedzenia. Czasowniki poznaje się po końcówce, reszta stoi na liście (bez ogonków). */
+const SL=new Set(`a aby dodam dodaje dorzuce dorzucam mna oprzec dostal gosc goscie gosci ach aha ajjj akurat albo ale az bardziej bardzo bez biedna bo brzuchu byc byl byla bylo chwila chwilka chwilke chwilko chyba ciekawe cos czasami czasem czasu czesto cud czyli czyms dalej dawno dieta diety dla dlatego dlugo dluzej dobra dobre dobry dobrze domu dopiero dosc duze duzo dzis dzisiaj dzien dnia dwoch ehh ewentualnie fajnie fajne gdy gdyz gdzies generalnie glodna glodny glod grunt grzech haha hehe hihi hmm hyhy i ich ide idzie ile ilosc ilosci inna inne innej inny innych ja jak jakas jakies jakis jako jakos je jeden jedna jednak jedno jedzenie jedzeniu jego jej jem jemy jest jestem jeszcze juz kazdym kiedy kolej koncu konca koniec kocham ksiazka ksiazki kto ktora ktore ktorej ktory ktorym ktos lepiej lubi lubie ma maja mam malo mega mi miala mial miec mniam mniamm mniamu mnie mniej moj moja moje moze mozliwosci mozna musze my myslec na najlepsze najlepszy najwiekszy nadal nam nas nasz nasza nawet nazwa nazywa nic niczego nie niedbale niestety no nowy nudno o oczywiscie ok okej okolo omg on ona oraz osobno pewnie plan plany planach planie planowo plus po pokrojone pomysl pomysle potem powoli powtorka pozniej pozostalosc praca pracy prawda prawdziwa prawie prosta proste prosto prostu przeliczeniu przed przepis przepisu przy przyjaciolka przynajmniej pycha pychota pyszna pyszne pysznie pyszny pysznosci rano raz razie razem reszta robie rozne sam sama samo same sie smacznego smaczne smacznie smakowalo sobie spalila spoko srednio starta stanie super swoj swoja szoku szybciutko szybki szybkie szybko ta tak taka taki takie takze tam te tego tej ten teraz tez to trawienie troche troszke trudno tu tutaj twarda tylko tym u uczelnie uczta usiasc uwielbiam uwielbiamy w wam wedlug weekend wersja wiadomo wieczor wieczorem wiem wiec wlasna wlasne wlasnej wlasny wlasnie wow wreszcie wszystko wydaje xd zajecie zasmakowala zawsze zdjecie zdjeciu ze zeby znalezc znow znowu zreszta zrobie zrobic zycie zalane wymieszane wypelnia posypane posmarowane polane oblana obficie cheat meal ii iii popijam calosc glownymi rodzaje ogrodka czas modyfikacja apetyt kcal cal kalorii trening treningu trenera dojadanie improwizacja slaba pochloniety srodek szok kolacyje bankiet szalenstwo rozpusta wyzwanie nadzieje chlodny deszczowy sloneczny napisze dopisze zobacze zobaczymy zjem zjemy bede bedzie`.split(/\s+/));
+const CZAS=/(łem|łam|łeś|łaś|liśmy|łyśmy|łbym|łabym|uję|ujesz|ujemy|ować|iwać|ywać|ł)$/iu,
+  OPIS=/^(start|pokrojon|krojon|posypan|polan|zalan|oblan|wymieszan|zmiksowan|posmarowan|doprawion|udekorowan|podan|wypelnion|natart|du{2,}z|inn|niedu[zy]|przypraw)[a-z]+$/;
+export const gadka=t=>{const W=String(t??'').normalize('NFC').match(/\p{L}+/gu);return!W||W.every(w=>w.length<2||SL.has(nz(w))||CZAS.test(w)||OPIS.test(nz(w)))};
+const slowo=w=>/\p{L}/u.test(w)&&gadka(w);
+export const bezGadki=t=>{const W=t.split(/\s+/);while(W.length>1&&slowo(W[0]))W.shift();while(W.length>1&&slowo(W[W.length-1]))W.pop();return W.join(' ')};
+export function* notkaTlo(t){for(const[w,na]of KROKI){t.replace(w,na);yield}notka(t)} // po jednym wzorze: przeglądarka szykuje je przy pierwszych użyciach
+export function notka(tekst){let t=String(tekst??'').normalize('NFC');for(const[w,na]of KROKI)t=t.replace(w,na);
+  return cudze(NA_II(niezjedzone(t))).replace(/[^\S\n]{2,}/g,' ').replace(/ *\n\s*/g,'\n').replace(/^[\s,;]+|[\s,;]+$/g,'')}

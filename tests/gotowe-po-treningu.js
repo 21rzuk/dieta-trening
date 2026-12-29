@@ -1,0 +1,11 @@
+// „Gotowe” po treningu widać od razu, bez przewijania, także na najmniejszym iPhonie i przy dużym tekście, i działa, zanim skończą się animacje.
+require('./ruch-pomoc')('gotowe-po-treningu',async({p,ok,w,js,trening,tap,ile})=>{
+  const wid=()=>js(()=>{const e=document.querySelector('#sheet .sbar [data-a=close]');if(!e)return'nie ma';const q=e.getBoundingClientRect(),t=document.elementFromPoint(q.x+q.width/2,q.y+q.height/2);return q.top>=0&&q.bottom<=innerHeight&&q.height>=44&&e.contains(t)?'widać':Math.round(q.top)+'-'+Math.round(q.bottom)+' z '+innerHeight});
+  const koniec=async()=>{if(await ile('[data-a=tickAll]'))await tap('[data-a=tickAll]',2300);await p.locator('.fin [data-a=finish]').first().tap();await p.waitForSelector('#shade.on .sbar')};
+  await trening();await tap('.set.nx [data-a=tick]',2300);await koniec();await p.locator('#sheet .sbar [data-a=close]').tap();await w(500);ok(await ile('#shade.on')===0,'„Gotowe” stuknięte od razu zamyka, nie czeka na animacje');
+  await tap('#nav [data-t=trening]',500);await js(()=>document.querySelector('[data-a=start][data-id]').click());await w(900);await tap('.set.nx [data-a=tick]',2300);await koniec();await w(700);ok(await wid()==='widać','„Gotowe” na ekranie bez przewijania: '+await wid());
+  ok(await js(()=>{const s=document.querySelector('#sheet');return s.scrollTop===0&&s.scrollHeight>s.clientHeight}),'a pod spodem jest jeszcze płyta do przewinięcia');
+  await p.screenshot({path:__dirname+`/zrzuty/gotowe-${await js(()=>innerWidth+'-'+document.documentElement.classList.contains('duzy'))}.png`});await js(()=>{const s=document.querySelector('#sheet');s.scrollTop=9e4});await w(200);
+  ok(await wid()==='widać'&&await js(()=>{const a=document.querySelector('#sheet [data-a=wUndo]').getBoundingClientRect(),b=document.querySelector('#sheet .sbar').getBoundingClientRect();return a.bottom<=b.top+1}),'na dole „Wróć do treningu” stoi nad „Gotowe”, nic się nie zasłania');
+  ok(await js(()=>document.documentElement.scrollWidth<=innerWidth),'nic nie wystaje w bok');await tap('#sheet [data-a=wUndo]',500);ok(await ile('.fin')>0||await ile('.set.nx')>0,'„Wróć do treningu” działa')
+},{ekrany:[[320,568],[320,568,23],[390,844],[390,844,23]]});

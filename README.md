@@ -1,157 +1,107 @@
 # Szlif
 
-Aplikacja do diety i treningu (wcześniej „Dieta i trening”). Adres strony i nazwa repozytorium zostają bez zmian, żeby zainstalowana aplikacja i zapisane dane działały dalej.
+Dieta i trening w jednej prostej aplikacji na telefon. Liczysz kalorie i białko, zapisujesz serie na siłowni, a Szlif podpowiada, ile zrobić następnym razem. Bez konta i bez reklam, działa też bez internetu.
 
-Prosta aplikacja na telefon: licznik kalorii i makro oraz dziennik treningu siłowego. Działa w przeglądarce, instaluje się na ekranie początkowym iPhone'a i po instalacji otwiera się jak zwykła aplikacja, także bez internetu.
+**[Otwórz Szlif](https://21rzuk.github.io/dieta-trening/)** · [English version](https://21rzuk.github.io/dieta-trening/en/)
+
+| Dieta | Trening | Kalendarz |
+| :---: | :---: | :---: |
+| <img src="docs/dieta.png" width="250" alt="Dzień w Diecie: ile kalorii brakuje do celu, białko, lista posiłków, a na dole dwa zestawy na kolację do wpisania jednym stuknięciem"> | <img src="docs/trening.png" width="250" alt="Trening: cel na dziś, serie z kilogramami i powtórzeniami, licznik przerwy"> | <img src="docs/postep.png" width="250" alt="Kalendarz: dni z wpisanym jedzeniem i treningi, pod nim wykres wagi"> |
+
+Dane na zrzutach są zmyślone.
+
+## Co potrafi
+
+**Dieta**
+
+- Ok. 38 tys. produktów z polskich sklepów w telefonie, do tego podstawowe produkty i ok. 150 domowych dań. Szukanie wybacza literówki.
+- Porcję zjada się palcem z rysunku: kawałek pizzy, pół szklanki mleka, trzy jajka. Gramy i kalorie liczą się same.
+- Pusty posiłek podpowiada dwa zestawy z Twoich wpisów, każdy na jedno stuknięcie. Do tego cały posiłek jednym zdaniem, skaner kodów kreskowych i same kalorie z menu („pizza 700 kcal”).
+- Paragon ze zdjęcia: aplikacja czyta go w telefonie, a kupione rzeczy podpowiada przy dodawaniu posiłku.
+- Produktu nie ma w bazie? Wystarczy nazwa, a kalorie i makro podpowiadają się z podobnych produktów, albo zdjęcie tabeli z etykiety.
+- Cel kalorii i białka policzony ze wzoru albo własny. Można też nie liczyć kalorii wcale.
+
+**Trening**
+
+- Gotowe plany albo własny, z celem na każdy trening i rozpiską na 12 tygodni, liczoną z tego, co naprawdę zostało zrobione.
+- Kilogramy i powtórzenia ustawiane palcem, bez klawiatury. Licznik przerwy, rozgrzewka i krążki na gryf.
+- Sędzia (próbna wersja, do włączenia w Ustawieniach › Co nowego): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
+- Basen i cardio, rekordy, a po treningu okładka płyty z Twoich serii.
+
+**Kalendarz** (data na górze Diety)
+
+- Kalendarz regularności i wykres wagi.
 
 ## Instalacja na iPhonie
 
 1. Otwórz https://21rzuk.github.io/dieta-trening/ w Safari.
-2. Dotknij Udostępnij, potem „Do ekranu początkowego".
+2. Dotknij Udostępnij, potem „Do ekranu początkowego”.
 3. Od tej chwili otwieraj aplikację z ikony. Dane z ikony i z Safari są osobne, więc korzystaj tylko z ikony.
 
-## Gdzie są dane
+Nowe wersje pobierają się same. Nie usuwaj ikony bez kopii, bo razem z nią znikają wpisy (Ustawienia, Dane, „Zrób kopię”).
 
-Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Nic nie jest wysyłane na serwer, poza zdjęciem lub opisem posiłku, gdy użyjesz makro ze zdjęcia (wtedy idą do Anthropic, na Twoim kluczu API). Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach, w sekcji Dane, jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
+## Prywatność
 
-„Usuń wszystkie dane" (Ustawienia, sekcja Dane) po potwierdzeniu czyści z urządzenia stan w localStorage i IndexedDB, klucz API, zapamiętane promocje i potwierdzenie zastrzeżenia zdrowotnego (wszystkie klucze `fit.*`). Plików aplikacji i bazy produktów nie rusza, bo to nie są dane użytkownika.
+Wpisy zostają w Twoim telefonie. Nie ma konta ani serwera, który by je zbierał. Aplikacja łączy się z internetem tylko po to, żeby:
 
-W aplikacji na iPhone'a (wersja z Capacitor, w przygotowaniu) dochodzi trzecie miejsce: plik. Zapis robi `platform/store.js` przez wtyczkę Filesystem: najpierw `stan.tmp.json`, potem poprzedni `stan.json` staje się `stan.prev.json`, a nowy plik zajmuje jego miejsce, więc przerwany zapis nie psuje danych. Gdy nowy stan jest ponad dwa razy mniejszy od poprzedniego dużego, stary trafia jeszcze do `stan.duzy.json`. Raz dziennie aplikacja zapisuje kopię `Kopie/dieta-trening-RRRR-MM-DD.json` w Dokumentach (zostaje 14 najnowszych). Przy starcie wygrywa najnowszy poprawny stan z pliku, localStorage i IndexedDB, a pierwszy ekran czeka na plik, więc wyczyszczona przez iOS pamięć przeglądarki nie pokaże pustej aplikacji. Pliki są w folderze Library, który wchodzi do kopii iCloud telefonu; folder bez kopii (`LIBRARY_NO_CLOUD`) to decyzja przed wydaniem. W przeglądarce wszystko działa jak dotąd.
+- pobrać siebie i nowe wersje z GitHub Pages,
+- znaleźć produkt w Open Food Facts, gdy szukasz online albo kodu kreskowego nie ma w telefonie (wysyła wpisaną nazwę albo kod).
 
-Zastrzeżenie zdrowotne (`ZDR` w `ui/app.js`) pokazuje się raz, przy pierwszym uruchomieniu na danym urządzeniu (potwierdzenie w localStorage `fit.zdr`, poza kopią), i stale w Ustawieniach (O aplikacji, Zdrowie). U nowej osoby jest częścią ekranu powitalnego, a u osoby, która ma już wpisy, pokazuje się samo.
+Szlif podaje wartości orientacyjne i nie zastępuje lekarza ani dietetyka.
 
-## Ekran powitalny i cel kalorii
+## Skąd są dane
 
-Nowa osoba (bez wpisów, treningów i planów, bez `fit.zdr`) widzi przy pierwszym uruchomieniu najpierw powitanie na cały ekran (co daje aplikacja i zastrzeżenie zdrowotne, „Zaczynamy” albo „Pomiń”), a potem po jednym pytaniu na ekran, każde do pominięcia: 1) cel (schudnąć, utrzymać wagę, przybrać na masie albo „Nie liczę kalorii”, które prowadzi od razu do planu), 2) płeć do wzoru na kalorie (z opcją „Średnia z obu”), rok urodzenia, wzrost i waga, 3) ruch poza treningiem i liczba treningów w tygodniu, 4) wynik: kalorie dużą liczbą, makro pod spodem i pola do poprawy pod „Zmień liczby”, 5) gotowy plan treningowy albo „Później”. Profil zapisuje się w `S.settings.prof` (`{goal, sex, by, h, act, tr}`, a od 1.18.0 też `k`, `preg`, `at`, `next`; wspólny z działem treningowym), waga w dzisiejszym dniu. „Policz ze wzoru” w Ustawieniach (sekcja Dieta) liczy to samo na jednym arkuszu.
+- Produkty ze sklepów: [Open Food Facts](https://world.openfoodfacts.org), licencja [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Pliki `produkty.txt` i `i18n/products-en.txt` są na tej samej licencji.
+- Podstawowe produkty: [USDA FoodData Central](https://fdc.nal.usda.gov), domena publiczna (CC0).
+- Fonty Anton i Barlow: SIL OFL 1.1. Licencje bibliotek leżą w `vendor/`.
 
-Kto pominie wyliczenie i nie wpisze własnego celu, nie ma celu kalorii (od 1.17.0 `DEF` ma cele 0): w Diecie koło pokazuje zjedzone kcal, obok białko bez liczby docelowej i przycisk „Ustaw cel”, a wykres w Postępie nie ma linii celu. Puste pola celu w Ustawieniach też znaczą „bez celu”. Zapisane wcześniej cele, także dawne domyślne 2500 kcal, zostają.
+---
 
-Podgląd ekranu powitalnego dla osoby z danymi: Ustawienia, O aplikacji, „Ekran powitalny”. Przechodzi te same kroki, ale niczego nie zapisuje (`ob.demo`).
+# Jak to działa w środku
 
-Od 1.18.0 (decyzje działu żywieniowego z 20 grudnia 2026):
+Notatki techniczne do pracy nad aplikacją. Szlif nazywał się wcześniej „Dieta i trening”. Adres strony i nazwa repozytorium zostają bez zmian, żeby zainstalowana aplikacja i zapisane dane działały dalej.
 
-- Dieta pokazuje kalorie jako pasmo, a nie jedną liczbę: cel ± 5%, co najmniej ± 100 kcal (`bandOf`), dół nie niżej niż podłoga redukcji. W kole: ile brakuje do pasma („kcal do celu”), „W celu” albo ile ponad pasmo. Białko przy celu ze wzoru to widełki 1,6 do 2,0 g na kg (`settings.pr`), przy własnym celu „co najmniej”; tłuszcz i węglowodany małym drukiem. Cel ze wzoru zapisuje `settings.band` i `settings.pr`; własny cel z Ustawień je kasuje.
-- Ciąża i karmienie piersią: jedno pytanie w „Policz ze wzoru” (tylko gdy płeć do wzoru to nie „mężczyzna”), `prof.preg` 1 albo 2. Wtedy aplikacja nie proponuje celu kalorii i radzi ustalić go z lekarzem lub położną. W ciąży (1) silnik progresu nie dokłada sam ciężaru (powód `ciaza`), powtórzenia rosną jak zwykle.
-- Własny cel w Ustawieniach: poniżej 800 kcal odmowa, poniżej 1200 zapis z ostrzeżeniem, a przy BMI poniżej 18,5 (pełny profil i waga) nie niżej niż zapotrzebowanie zaokrąglone jak w propozycji. Puste pola dalej znaczą „bez celu”.
-- Przegląd co 4 tygodnie (`review` w `core/cele.js`, przeniesiony 1:1 z narzędzia działu): tylko dla celu ze wzoru, pierwszy po 7 + 28 dniach od zapisania celu (`prof.at`). Okno 28 dni; tydzień z wodą (odchylenie ponad 0,7 kg) to „sprawdzimy za 4 tygodnie”; bez pełnego dziennika (24 z 28 dni z co najmniej 3 wpisami i 60% celu) tylko trend wagi. Z pełnym dziennikiem karta w Postępie proponuje nowy cel (zmiana najwyżej o 200 kcal na raz): „Przyjmij” zapisuje mnożnik `prof.k` i nowy cel, „Poczekaj 4 tygodnie” (albo „OK”) ustawia `prof.next`.
+## Szczegóły według tematu
 
-Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 grudnia 2026): Mifflin-St Jeor (płeć zmienia tylko stałą: +5, −161, średnia −78) razy ruch poza treningiem (1,50 do 1,95) plus 0,02 za każdy trening w tygodniu (najwyżej 6). Redukcja to 0,5% masy na tydzień (0,25% przy BMI poniżej 20 i od 65 lat), masa 0,25%, deficyt najwyżej 25%, nadwyżka 15%, a cel redukcji nigdy poniżej max(BMR, 1200 kcal). Białko 1,6 do 2,0 g na kg masy odniesienia (nie więcej niż przy BMI 25), w polu środek widełek; tłuszcz 30% kalorii, węglowodany reszta. Poniżej 18 lat (rok urodzenia daje wiek z dokładnością do roku, więc liczy się ostrożniej) aplikacja nie proponuje celu, a przy BMI poniżej 18,5 zamienia redukcję na utrzymanie. `tests/cele.js` porównuje wyniki z 16 osobami przykładowymi działu. Przy celu poniżej 1200 kcal aplikacja zapisuje go, ale radzi ustalić dietę z lekarzem albo dietetykiem; poniżej 800 kcal go nie zapisuje.
+Czytaj tylko ten plik, którego dotyczy zmiana.
+
+| Plik | O czym |
+| --- | --- |
+| [docs/dieta.md](docs/dieta.md) | Ekran powitalny i cel kalorii, pulpit Diety i limit rzeczy na ekranie, posiłek jak ostatnio, sztuki, „Zjedz palcem”, paragon, etykieta |
+| [docs/trening.md](docs/trening.md) | Trening, basen i cardio, progres, Sędzia |
+| [docs/baza-produktow.md](docs/baza-produktow.md) | Skąd są produkty i jak odświeżyć bazę |
+| [docs/zapis-danych.md](docs/zapis-danych.md) | Gdzie leżą wpisy, kopie, „Podaj” kodem QR |
+| [docs/start.md](docs/start.md) | Co wczytuje się przy otwarciu i skąd przychodzi nowa wersja |
+| [docs/wyglad.md](docs/wyglad.md) | Krój pisma, kolory, ikona |
+| [docs/testy.md](docs/testy.md) | Jak puszczać testy, tester i co sprawdza każdy z nich |
+| [docs/wersja-angielska.md](docs/wersja-angielska.md) | Zamrożona wersja angielska: co wolno zmieniać i jak ją odmrozić |
 
 ## Co jest w środku
 
 | Plik | Do czego służy |
 | --- | --- |
 | `index.html` | Wygląd (CSS ze zmiennymi kolorów) i szkielet strony, który ładuje `ui/app.js` jako moduł |
-| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts, promocje), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `ai.js` (schemat i polecenie makro ze zdjęcia), `cele.js` (cel kalorii i makro ze wzoru) |
-| `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne) |
-| `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`) |
+| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem), `plan-zdanie.js` (plan treningowy ze zdania albo notatek), `lodowka.js` (posiłek z kupionych rzeczy), `zakupy.js` (lista zakupów), `cwiczenia.js` (stałe numery ćwiczeń), `podaj.js` i `qr.js` (plan albo posiłek w kodzie QR), `stol.js` (święta i imprezy bez liczenia), `dania.js` i `podstawowe.js` (dania domowe i produkty z USDA, składane przez `tools/`), `jezyk.js` (język wersji) |
+| `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne); `paragon-zdjecie.js` i `paragon-watek.js`: czytanie zdjęcia paragonu w telefonie |
+| `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`); `pas.js`: liczba przesuwana palcem w bok (gramy, waga, minuty); `przesun.js`: produkt na liście dnia przesuwany jak mail (w lewo usuń, w prawo podwój) |
+| `core/kesy.js`, `ui/kesy.js`, `ui/kesy-rys.js` | „Zjedz palcem”: który rysunek pasuje do produktu i ile waży jego część (`core/kesy.js`), gest, kęsy, dźwięk i słowa (`ui/kesy.js`), same rysunki (`ui/kesy-rys.js`). Test: `tests/kesy.js` |
+| `core/nowosci.js` | Lista „Co nowego”: co doszło w której wersji i gdzie to jest |
+| `core/typowe.js`, `ui/karta.js` | Propozycje pustego posiłku: które zestawy i w jakiej kolejności, oraz dwie karty i wiersz poprawek |
+| `core/etykieta.js` | Własny produkt ze zdjęcia etykiety: z kawałków tekstu odczytanych przez `platform/paragon-zdjecie.js` wybiera kcal, białko, tłuszcz i węglowodany na 100 g oraz porcję z opakowania. Decyduje najniższa kara: wiersz, kolumna, nagłówek „100 g”, kolejność wierszy i rachunek kalorii z makro. Niepewne liczby są zaznaczone na ekranie. Test: `tests/etykieta.js` |
+| `core/sedzia.js`, `platform/poza.js`, `ui/sedzia.js`, `ui/sedzia-wyglad.js` | Sędzia, próbna wersja: liczenie powtórzeń z punktów ciała (`core/`), model, który te punkty podaje (`platform/`, pliki w `vendor/poza/`), i ekran z aparatem (`ui/`) |
+| `core/plyty.js`, `ui/albumy.js`, `ui/okladki.js`, `ui/tasma.js` | Treningi jako płyty: tytuły i numery z historii (`plyty.js`), kafle w Historii i okładka z „Graj” (`albumy.js`), rysowanie okładek (`okladki.js`, wczytywane przy pierwszej okładce) i utwór cięty z bitu według serii i powtórzeń (`tasma.js` z `bit11.mp3`, dopiero po „Graj”). Test: `tests/plyty.js` |
 | `polityka.html` | Polityka prywatności (szkic z polami do uzupełnienia), pokazywana w Ustawieniach, w sekcji O aplikacji; ten sam adres posłuży dla App Store |
 | `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
 | `manifest.webmanifest`, `icons/` | Nazwa, ikona i tryb pełnoekranowy po instalacji |
-| `vendor/` | Czytnik kodów kreskowych dla iPhone'a i oficjalne SDK Anthropic do makro ze zdjęcia, z tekstami ich licencji |
+| `vendor/` | Czytnik kodów kreskowych dla iPhone'a z tekstami licencji, oraz modele do paragonów (`vendor/paragon/`). Od 1.18.2 czytnik nie ma zapasowej kopii z CDN (jsDelivr): gdy się nie wczyta, skaner prosi o wpisanie cyfr spod kodu |
 | `fonts/` | Fonty Anton, Barlow i Barlow Condensed (woff2, alfabet łaciński z polskimi znakami) z licencją SIL OFL 1.1 |
-| `produkty.txt` | Duża baza produktów: ok. 31 tys. produktów sprzedawanych w Polsce albo z polskim kodem kreskowym, z wartościami na 100 g |
-| `promocje.json` | Wybrane promocje spożywcze z gazetek Lidla i Biedronki, aktualizowane dwa razy w tygodniu |
-| `tools/` | Skrypty, którymi powstaje `produkty.txt` i `vendor/anthropic-sdk.js`, podgląd dopasowań przygotowania (`prep_check.js`) i grup podmiany (`grp_check.js`) oraz zmiana i sprawdzenie wersji modułów (`wersja.js`) |
+| `produkty.txt` | Duża baza produktów: ok. 38 tys. produktów sprzedawanych w Polsce, z polskim kodem kreskowym albo z polską nazwą, z wartościami na 100 g |
+| `en/`, `i18n/` | Wersja angielska: `en/` składa `node tools/en.js`, tłumaczenia i angielska baza produktów są w `i18n/` |
+| `docs/` | Opisy według tematu i zrzuty ekranu do tego README |
+| `tools/` | Skrypty, którymi powstaje `produkty.txt`, podgląd dopasowań przygotowania (`prep_check.js`) i grup podmiany (`grp_check.js`) oraz zmiana i sprawdzenie wersji modułów (`wersja.js`) |
 | `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`), posiłek jak ostatnio i podmiana składnika (`szablony.js`), sztuki tego samego produktu (`sztuki.js`), Ustawienia i zastrzeżenia (`ustawienia.js`), zapis do pliku w aplikacji na iPhone'a (`zapis.js`), ekran powitalny i cel ze wzoru (`powitanie.js`, `cele.js`) oraz silnik progresu (`progres.js`) |
 
-Moduły importują się nawzajem z tym samym `?v=WERSJA` w adresie, więc telefon nigdy nie złoży aplikacji z nowych i starych plików, a `sw.js` trzyma w pamięci tylko bieżącą wersję. Rdzeń nie dotyka strony (bez `document`), dlatego testy silnika i narzędzia w `tools/` ładują go wprost w Node. W `ui/app.js` są widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, makro ze zdjęcia lub opisu (`aiAsk`), baza online, skaner, edytor planu i akcje (`A`).
-
-## Posiłek jak ostatnio
-
-Pusty posiłek pokazuje nad „Dodaj” wiersz „Jak wczoraj” (albo „jak w poniedziałek”, „jak 12 gru”) z ostatnim składem tego posiłku i jego kaloriami. Jedno stuknięcie dodaje wszystkie produkty z tymi samymi gramami, a „Cofnij” w komunikacie zdejmuje je razem. Drugi wiersz pojawia się, gdy w ostatnich 14 dniach inny skład był co najmniej dwa razy (pokazuje najczęstszy). Pusty dzień ma na górze „Cały dzień jak wczoraj” z sumą kalorii. Wiersze liczy `tpls(meal)`: dni przed oglądanym, najnowsze pierwsze, skład porównywany po nazwach bez polskich znaków.
-
-Podmiana składnika: arkusz porcji pozycji z dziennika pokazuje „Zamień na, te same N g”, czyli do sześciu produktów z tej samej grupy (orzechy, owoce, nabiał, pieczywo, kasze, mięso i inne): najpierw to, co zwykle trafia do tego posiłku, potem ulubione i `BASE`. Stuknięcie podmienia nazwę i makro, a gramy i miejsce na liście zostają, „Cofnij” przywraca poprzedni produkt. „Szukaj innego” otwiera wyszukiwarkę, a wybrany tam produkt też zastępuje pozycję z tymi samymi gramami. Grupy są w `GRP` (wzorce na nazwie bez polskich znaków, wygrywa słowo stojące w nazwie najwcześniej), `MIX` łapie gotowe dania, nawet gdy nazwa zaczyna się od mięsa (kurczak z ryżem), a `stt` pilnuje stanu: suchy ryż zamienia się tylko na suche kasze i makaron, ugotowane na ugotowane, wędzone, z puszki i kiszone na takie same, a surowe mięso na surowe albo nieopisane. Po zmianie wzorców `node tools/grp_check.js` wypisuje grupę i stan każdego produktu z `BASE`.
-
-## Sztuki
-
-Ten sam produkt dodany do posiłku kilka razy (te same gramy) stoi w liście jako jeden wiersz: „2 × 350 g”, makro i kalorie razem. Przy 2–4 sztukach pod wierszem widać brzegi kolejnych kart jak w stosie, od 5 sztuk dochodzi znaczek z liczbą (×7). Arkusz porcji ma „Sztuki − +”: przy dodawaniu wpisuje od razu kilka sztuk, przy zmianie dokłada albo zdejmuje sztuki, a gramy (wtedy „Gramy na sztukę”), „Usuń” i „Zamień na” działają na wszystkie sztuki z wiersza. W danych zostają osobne pozycje, więc sumy, kopie, „Jak wczoraj” i eksport działają jak wcześniej; grupowanie robi tylko widok (`grpd`, `rowItem`, `grpOf` po posiłku, nazwie, gramach i kaloriach). „Jak wczoraj” pisze wtedy „3× Jajko”.
-
-## Baza produktów
-
-Bez wpisanej nazwy lista pokazuje ostatnio jedzone rzeczy: najpierw to, co zwykle trafia do wybranego posiłku, z porcją z ostatniego razu. Plus przy pozycji dodaje ją od razu, bez otwierania porcji, a lista zostaje otwarta na kolejne produkty.
-
-Ulubione: gwiazdka w górnym pasku porcji (także przy zmianie porcji z dziennika) dodaje produkt do ulubionych. Ulubione stoją na górze listy w Dodaj, z plusem do szybkiego dodania i porcją z ostatniego razu (albo tą z chwili dodania gwiazdki), a w wyszukiwaniu są pierwsze. Leżą w `S.favs` pod kluczem z nazwy produktu, razem z makro na 100 g, więc działają bez internetu i trafiają do kopii. Odznaczenie zostawia wpis z `off: 1`, żeby wczytanie starszej kopii nie przywróciło gwiazdki.
-
-Przygotowanie: przy produktach, które trzeba upiec, ugotować, usmażyć albo podgrzać, arkusz porcji pokazuje typowy czas i temperaturę (piekarnik, airfryer, patelnia, gotowanie, mikrofala), przy mięsie i rybach także temperaturę w środku, a lista posiłków krótki dopisek z zegarem pod produktem. Wartości są w tabeli `PREP` w `core/foods.js`: wyrażenia regularne na nazwie bez polskich znaków, wygrywa pierwsze trafienie. `NOPREP` wyklucza rzeczy gotowe do jedzenia (wędliny, wędzone i konserwowe ryby, nabiał, przekąski, sosy), a `COOKED` produkty sklepowe z marką w nawiasie, które są już pieczone, gotowane albo grillowane. Open Food Facts nie ma instrukcji z opakowań, więc to wartości typowe i aplikacja tak je podpisuje. „Wpisz z opakowania” zapisuje własny sposób w `settings.prep` pod kluczem z nazwy produktu (`{m, s, d, x}`: sposób, stopnie albo moc, czas, uwagi) i on ma pierwszeństwo. Po zmianie tabeli `node tools/prep_check.js base` pokazuje dopasowania w `BASE`, a `node tools/prep_check.js off wzorzec` w `produkty.txt`.
-
-Szukanie przeszukuje po kolei: własne produkty i ostatnio jedzone rzeczy, wbudowaną listę ok. 220 typowych produktów i dań (`BASE`), a potem plik `produkty.txt`. Wielkość liter i polskie znaki nie mają znaczenia. Kod kreskowy też najpierw szuka w telefonie, więc znane produkty skanują się bez internetu.
-
-`produkty.txt` to wyciąg z [Open Food Facts](https://world.openfoodfacts.org): produkty z krajem sprzedaży Polska oraz produkty z polskim kodem kreskowym (590), których nikt nie oznaczył jako sprzedawane w Polsce, o ile nazwa nie jest w obcym języku (zrzut ma tylko nazwę w głównym języku produktu, a aplikacja online bierze polską). Wszystkie z pełnymi makro, po odsianiu wpisów, w których kalorie nie zgadzają się z białkiem, tłuszczem i węglowodanami. Zawiera informacje z Open Food Facts, udostępnione na licencji [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/); sam plik jest udostępniony na tej samej licencji. Odświeżenie:
-
-```
-curl -sS https://openfoodfacts-ds.s3.eu-west-3.amazonaws.com/en.openfoodfacts.org.products.csv.gz | gunzip | python3 tools/off_filter.py > pl.tsv
-python3 tools/off_clean.py pl.tsv produkty.txt RRRR-MM-DD
-```
-
-Po podmianie pliku trzeba zmienić `DBV` w `core/foods.js`, żeby telefony pobrały nową wersję.
-
-Produkty spoza tej bazy można znaleźć online w Open Food Facts. Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie działa na opublikowanej stronie, ale serwer potrafi odmówić go anonimowym klientom z niektórych sieci i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.
-
-## Makro ze zdjęcia lub opisu
-
-W Dodaj jest „Zdjęcie lub opis”: zdjęcie talerza (zmniejszone w telefonie do 1280 px) i/lub opis idą do Claude, który zwraca składniki z gramami i makro w ustalonym schemacie JSON (`output_config.format`). Przed dodaniem można poprawić gramy albo usunąć pozycję, a pod wynikiem widać koszt zapytania.
-
-- Działa na kluczu API użytkownika z [Claude Console](https://platform.claude.com/keys/api-keys), z doładowanymi kredytami. Klucz i wybrany model leżą tylko w `localStorage` pod `fit.ai`, poza obiektem `S`, więc nie trafiają do kopii.
-- Wywołanie idzie przez oficjalne SDK `@anthropic-ai/sdk` (wersja w `SDKV`), złożone w jeden moduł `vendor/anthropic-sdk.js` przez `tools/build-sdk.sh` i wczytywane dopiero przy pierwszym użyciu. Nowa wersja SDK: `tools/build-sdk.sh 1.x.y`, potem podbij `SDKV`.
-- Przycisk „Zdjęcie lub opis” jest w Dodaj tylko wtedy, gdy w telefonie jest klucz. Klucz wpisuje się w Ustawieniach, w sekcji Dieta, po „Włącz” przy „Makro ze zdjęcia”.
-- Domyślny model to Claude Opus 5.5 z `effort: 'medium'`; w Ustawieniach można wybrać Sonnet 5.5 albo Haiku 5.5 (taniej). Włączony jest serwerowy fallback (`fallbacks: 'default'`, beta `server-side-fallback-2026-07-01`): gdy model odmówi, serwer sam ponawia zapytanie na modelu zapasowym.
-- Błędy (zły klucz, brak środków, limit zapytań, brak sieci) rozpoznawane są po typach błędów SDK i pokazywane po polsku.
-
-## Promocje
-
-`promocje.json` zawiera ręcznie przepisane promocje z gazetek (sklep, cena, daty, warunki typu Lidl Plus albo Moja Biedronka), a przy każdej pozycji fragmenty nazw do dopasowania (`k`, wykluczenia w `x`) i typowe makro na 100 g (`m`), z których liczy się cena 100 g białka. Aplikacja pokazuje na ekranie Dieta promocje na ulubione produkty (na górze, z gwiazdką i dopiskiem „pasuje do ulubionych”) i na rzeczy z Twojego dziennika z ostatnich 30 dni, a gdy takich nie ma, najtańsze źródła białka. Dopasowanie liczy się w telefonie i patrzy na nazwę produktu bez marki w nawiasie (masło Mlekovita nie łapie promocji na mleko). Przeterminowane pozycje znikają same.
-
-Od 1.16.0 promocje są u nowych osób wyłączone (`DEF.promo` 0) i włącza się je w Ustawieniach, w sekcji Dieta. Zapis sprzed 1.16.0 nie ma tego ustawienia, więc `adopt` (i wczytanie kopii) zostawia wtedy promocje włączone, jak były.
-
-## Trening
-
-Gotowe plany siedzą w tablicy `PACKS` w `core/trening.js`: każde ćwiczenie to nazwa, liczba serii i zakres powtórzeń, a trening może mieć stały dzień tygodnia. Pierwszy z nich to 4 dni: push (pon), pull (wt), nogi (pt), góra (sob), bo w czwartki jest basen.
-
-Plan zrobiony w bieżącym tygodniu ma na liście dopisek „zrobiony w tym tyg.”, a plan, którego dzień w tym tygodniu już minął bez żadnego treningu siłowego (i nie zrobiono go w inny dzień), dopisek „do nadrobienia” (`missed`). Plan dodany z gotowych albo nowy z edytora dostaje datę dodania (`c`) i zaległości liczy dopiero od następnego tygodnia, więc świeży plan niczego nie wypomina; plany bez tej daty (sprzed 1.16.0, z kopii) działają jak wcześniej. W wolny dzień (bez planu, bez treningu i poza dniem basenu) Dieta podpowiada najświeższy z nich: „Do nadrobienia: Pull, z wtorku” ze Startem. Po zakończeniu treningu pojawia się podsumowanie: czas, serie, objętość, nowe rekordy, liczba treningów w tym tygodniu i następny trening z planu; „Cofnij zakończenie” wraca do treningu. Przerwa po serii trwa 150 s w ciężkich ćwiczeniach wielostawowych (te same, które łapie `MAIN`) i 90 s w pozostałych; oba czasy zmienia się w Ustawieniach, w sekcji Trening. W czasie przerwy ekran nie gaśnie (Screen Wake Lock, w aplikacji z ekranu początkowego od iOS 18.4), a nad paskiem przerwy widać, ile jej zostało. W Ustawieniach („Ekran w czasie treningu”, `settings.awake`: 1 w przerwie, 2 przez cały trening, 0 jak zwykle) ekran może też nie gasnąć przez cały trening albo gasnąć normalnie. Odliczania na zablokowanym ekranie strona nie pokaże, bo iPhone daje Live Activities tylko aplikacjom natywnym, a powiadomienie o końcu przerwy przy zablokowanym telefonie wymagałoby serwera wysyłającego Web Push. Po końcu przerwy pasek robi się czarny (w ciemnym trybie biały), mignie i przez 3 minuty liczy czas ponad przerwę („+0:45”).
-
-W trakcie treningu:
-
-- Następna seria do zrobienia jest wyróżniona.
-- Zmiana ciężaru albo powtórzeń w serii przechodzi na kolejne niezrobione serie, które miały tę samą wartość, więc zwykle wystarczy poprawić pierwszą.
-- Pod ćwiczeniami ze sztangą olimpijską (gryf 20 kg, `BAR`, bez `NOBAR`) jest ciężar na stronę gryfu, a w głównych bojach od 40 kg także rozgrzewka: gryf × 10, potem 50%, 70% i 85% ciężaru roboczego (zaokrąglone w dół do 2,5 kg) na 5, 3 i 2 powtórzenia (`warm`).
-- Zapisany trening można poprawić z historii („Popraw serie”); 0 powtórzeń usuwa serię, a „Cofnij” przywraca stan sprzed poprawki.
-- Po ostatniej serii ćwiczenia ekran sam przewija następne ćwiczenie na górę, a po ostatniej serii treningu pokazuje kartę „Wszystkie serie zrobione” z przyciskiem Zakończ. Na ekranie 375×667 cały trening Push (17 serii) da się zrobić bez ręcznego przewijania.
-- Ciężar na stronę gryfu ma rozpisane krążki (25, 20, 15, 10, 5, 2,5 i 1,25 kg, od największych; `plates`).
-- W menu ćwiczenia (trzy kropki): „Zamień na inne”, gdy sprzęt jest zajęty (podpowiedzi podobnych ćwiczeń z tablicy `ALT`; zrobione serie zostają przy starym ćwiczeniu, pozostałe przechodzą na nowe z celem z jego historii), oraz notatka do ćwiczenia (`settings.exn`), widoczna przy nim w każdym treningu, np. ustawienie maszyny.
-- Podsumowanie po treningu pokazuje, ile celów na dziś wyszło (i które nie), oraz zmianę objętości względem poprzedniego treningu o tej samej nazwie. W czasie przerwy komunikaty pojawiają się nad paskiem przerwy.
-- Karta Progres zaczyna od ćwiczeń z najbliższego treningu z planu (dziś, jeśli jeszcze niezrobiony).
-- W menu ćwiczenia także „Przerwa po serii” (własna przerwa ćwiczenia, `settings.rx`, w sekundach; „Jak w Ustawieniach” ją kasuje) i „Krok ciężaru” (`settings.stp`, np. 5 kg, gdy wyciąg ma tylko takie płytki): silnik progresu dokłada wtedy ten krok, a cel na dziś przelicza się od razu w niezrobionych seriach, których nikt nie zmieniał ręcznie.
-- Zapomniane Zakończ: każda odhaczona seria ma godzinę (`t`). Trening bez ruchu od 4 godzin zapisuje się sam przy otwarciu aplikacji (zrobione serie, koniec 2 minuty po ostatniej serii; `closeStale`) z „Cofnij”, które zostawia go otwartego (`keep`). Zakończ wciśnięte ponad godzinę po ostatniej serii też liczy czas treningu do niej.
-
-### Basen i cardio
-
-Wiersz „Basen albo cardio” w Planach zapisuje aktywność bez ćwiczeń: rodzaj (basen, bieganie, rower, spacer, inne), minuty, opcjonalnie dystans (przy basenie w metrach) i dzień (dziś albo wczoraj). To wpis w `S.workouts` z `kind: 'cardio'`, `min` i `m` (metry), z pustą listą ćwiczeń, więc nie wpływa na progres ani na licznik treningów z planu. W kalendarzu Regularności ma przerywaną obwódkę, a licznik tygodnia dopisuje np. „i 1 × basen”. Gdy w ostatnich 6 tygodniach cardio wypadało zwykle w ten sam dzień tygodnia (`cHabit`), w ten dzień Dieta przypomina „Dziś basen?” z przyciskiem Zapisz.
-
-### Progres
-
-Cel na każdy trening i rozpiskę na 12 tygodni liczy silnik progresu (`sessions`, `adv`, `nextT`, `plan12`) z historii danego ćwiczenia, więc plan sam się dopasowuje do tego, co naprawdę zostało zrobione:
-
-1. Seria robocza z treningu to najczęstszy ciężar spośród serii od 90% najcięższej w górę, a powtórzenia to najmniejsza liczba przy tym ciężarze. Siłę szacuje wzór Epleya: ciężar × (1 + powtórzenia / 30).
-2. Odbudowa: w głównych ćwiczeniach (`MAIN`), dopóki następny ciężar na dole zakresu nadal dawałby mniej niż 90% rekordu, co tydzień +krok przy tych samych powtórzeniach (+2 kroki, gdy jest poniżej 80%).
-3. Potem podwójna progresja: +1 powtórzenie co tydzień do górnej granicy zakresu, potem +krok i powrót na dół zakresu. Ćwiczenia bez ciężaru (np. unoszenie nóg) zostają na górnej granicy.
-4. Poniżej zakresu najpierw rosną powtórzenia; gdy brakuje 3 lub więcej do dołu zakresu, ciężar przelicza się tak, żeby przy dolnej granicy dawał ten sam szacowany maks.
-5. Cel zadany na trening zapisuje się w ćwiczeniu (`tw`, `tr`, `why`), więc silnik wie, czy wyszedł (porównuje szacowany maks z wykonania i z celu). Cel niezrobiony: następnym razem ten sam, a odbudowa czeka, dopóki w 4 ostatnich treningach był chybiony cel albo lżejszy tydzień. Dwa treningi z rzędu bez celu: lżejszy tydzień (90%), a po nim powrót do ciężaru sprzed niego z powtórzeniami, które wtedy wyszły (gdy to drugi lżejszy tydzień w krótkim czasie, o krok niżej). Sam lżejszy tydzień nigdy nie liczy się jako nieudany cel, więc ciężar nie spada tydzień po tygodniu.
-6. Przerwa dłuższa niż 6 tygodni: start od 90% ostatniego ciężaru na dole zakresu. Treningi przepisane z notatek (`imp: 1`) nie liczą się jako nieudane cele.
-7. „Licz rekord od” w rozpisce głównego ćwiczenia (`settings.rf`): do wyboru dziś albo dzień któregoś treningu z tym ćwiczeniem (`rfOpts`). Rekord liczy się wtedy tylko z treningów od tego dnia, np. od pierwszego treningu po zmianie techniki albo po kontuzji, więc odbudowa prowadzi do formy w nowym stylu, a nie do dawnych ciężarów. „Wróć do dawnego rekordu” to cofa.
-8. Krok to `STEP` (2,5 kg), a dla lżejszych ćwiczeń tabela `STEPS` (1 kg przy wznosach hantlami, 1,25 kg przy wyciągach).
-9. Podciąganie i dipy (`BWX`): w dzienniku ciężar to dociążenie, a do liczenia siły dodaje się ostatnią wagę ciała z Postępu. Bez wagi ciała te ćwiczenia idą samą podwójną progresją.
-10. W ciąży (`prof.preg` = 1) cel nie podnosi ciężaru: zamiast „więcej kilogramów” zostaje zrobiony ciężar, a powtórzenia rosną do górnej granicy zakresu (`why: 'ciaza'`). Rozpiska na 12 tygodni też trzyma ciężar.
-
-Cel na dziś trafia do każdej serii przy starcie treningu z planu, a karta Progres (Trening) i linia przerywana na wykresie Siła (Postęp) pokazują rozpiskę.
-
-Historię z notatek wczytuje się jak kopię (Ustawienia, Dane, Wczytaj kopię): plik JSON z kluczem `workouts`, treningi mają `imp: 1`, więc w historii nie udają czasu trwania.
-
-## Wygląd
-
-Czarno-biały, w stylu plakatu: nagłówki i duże liczby krojem Anton, przyciski i etykiety wersalikami (Barlow Condensed), zwykły tekst krojem Barlow. Fonty są w `fonts/` (z paczek @fontsource 5.3.1, licencja SIL OFL 1.1) i ładują się z aplikacji, więc telefon nie łączy się z Google Fonts, a teksty wyglądają tak samo bez internetu. Każdy krój ma dwa pliki: podstawowy alfabet łaciński i rozszerzony z polskimi znakami (`unicode-range`). Kolory są tylko w zmiennych CSS na początku `index.html` (`--bg`, `--card`, `--ink`, `--mut`, `--line`, `--edge`), osobno dla trybu jasnego i ciemnego. Test sprawdza, że na żadnym ekranie nie ma koloru poza odcieniami szarości.
-
-Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji i potem się nie zmienia. Nowa ikona pojawi się dopiero po ponownym dodaniu aplikacji, a usunięcie ikony usuwa dane, więc najpierw trzeba zrobić kopię (Ustawienia, Dane, Zrób kopię), a po ponownym dodaniu ją wczytać.
+Moduły importują się nawzajem z tym samym `?v=WERSJA` w adresie, więc telefon nigdy nie złoży aplikacji z nowych i starych plików, a `sw.js` trzyma w pamięci tylko bieżącą wersję. Rdzeń nie dotyka strony (bez `document`), dlatego testy silnika i narzędzia w `tools/` ładują go wprost w Node. W `ui/app.js` są widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, baza online, skaner, edytor planu i akcje (`A`).
 
 ## Jak wprowadzać poprawki
 
@@ -159,31 +109,10 @@ Strona publikuje się z gałęzi `gh-pages`, a kod źródłowy żyje na `main`, 
 
 Po każdej zmianie w `core/`, `platform/` albo `ui/` trzeba podbić wersję jednym poleceniem: `node tools/wersja.js 1.16.0`. Zmienia ono `?v=` we wszystkich importach i w `index.html`, `VER` w `ui/app.js` i `V` w `sw.js`. Bez nowej wersji telefon zostałby przy starych plikach z pamięci. Samo `node tools/wersja.js` sprawdza, że wszędzie jest ta sama wersja i że `sw.js` zna każdy moduł. Nowy moduł trzeba też dopisać do listy `MODS` w `sw.js`.
 
-## Test
+Aktualizacja w telefonie (od 1.21.2): przy otwarciu i powrocie z tła, najwyżej co 10 minut, aplikacja pyta serwer o numer wersji (`./?u=…`, prosto do sieci). Gdy jest nowsza, service worker pobiera stronę i wszystkie moduły. Dopiero komplet trafia do pamięci, więc przy słabym zasięgu zostaje poprzednia wersja. Potem strona odświeża się sama, chyba że trwa trening, jest otwarty arkusz albo ktoś już dotknął ekranu: wtedy czeka pasek „Nowa wersja gotowa” z „Odśwież” (w trakcie treningu bez paska). Stan jest w Ustawieniach, w O aplikacji. Pierwszy start nowej wersji odkłada wpisy sprzed aktualizacji w IndexedDB (klucz `przed`, trzy ostatnie); przywraca się je w Ustawieniach, w Dane. W aplikacji natywnej (Capacitor) tego nie ma, bo wersje przychodzą z App Store.
 
-```
-npx http-server -p 8123 -c-1
-node tests/walkthrough.js light
-node tests/szablony.js light
-node tests/ustawienia.js light
-node tests/sztuki.js light
-node tests/powitanie.js light
-node tests/zapis.js
-node tests/cele.js
-node tests/progres.js
-node tools/wersja.js
-```
+### „Co nowego”
 
-Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
+Po aktualizacji, która coś dodaje, u góry każdej zakładki stoi karta „Co nowego” (poza trwającym treningiem). Znika po otwarciu albo schowaniu, a `fit.nowe` pamięta, do której wersji nowości są obejrzane. Cała lista jest w Ustawieniach: co doszło, po co i gdzie to jest, a „Pokaż” otwiera to miejsce i obwodzi je ramką. Pasek nad nawigacją prowadzi do następnej rzeczy.
 
-`tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza posiłek jak ostatnio (wiersze, kalorie, dodanie jednym stuknięciem, Cofnij, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
-
-`tests/ustawienia.js` sprawdza zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez połączeń z Google, polskie znaki), sekcję O aplikacji (polityka prywatności z `polityka.html`, kontakt i wydawca jako pola do uzupełnienia, Zdrowie, Źródła danych i licencje z tekstami licencji), ostrzeżenie przy celu poniżej 1200 kcal i „Usuń wszystkie dane" (localStorage i IndexedDB, dane nie wracają po ponownym otwarciu).
-
-`tests/powitanie.js` sprawdza ekran powitalny (trzy kroki, propozycja 2550 kcal dla mężczyzny 30 lat, 180 cm, 77,1 kg, redukcja, jak u działu żywieniowego, zapis profilu, wagi i planu), pominięcie, osobę poniżej 18 lat, „Policz ze wzoru” w Ustawieniach, nowy plan bez „do nadrobienia” w pierwszym tygodniu i z nim od następnego, promocje wyłączone u nowej osoby i włączone u osoby z zapisem sprzed 1.16.0 oraz „Zdjęcie lub opis” schowane bez klucza.
-
-`tests/sztuki.js` sprawdza wiersz ze sztukami (stos, liczba od 5, sumy), „Sztuki − +” w arkuszu, gramy, zamianę i usuwanie całego wiersza z Cofnij, dodanie kilku sztuk naraz, „3× Jajko” w „Jak wczoraj” oraz górę ekranu z wcięciem iPhone'a (nagłówek pod paskiem stanu).
-
-`tests/zapis.js` sprawdza zapis do pliku na udawanej wtyczce Filesystem, w Node i w przeglądarce: pierwszy zapis, `stan.prev.json`, zabezpieczenie dużego stanu w `stan.duzy.json`, kopie dzienne (zostaje 14), odczyt z pliku po wyczyszczeniu pamięci przeglądarki (pierwszy ekran już z danymi), przerwany zapis, „Usuń wszystkie dane” razem z plikami oraz zwykłą przeglądarkę bez wtyczki.
-
-`tests/progres.js` sprawdza sam silnik progresu na wymyślonych danych, bez przeglądarki: podwójną progresję, odbudowę, powtórkę celu, lżejszy tydzień i powrót po nim, przerwę, podciąganie, rekord liczony od nowa, rozgrzewkę oraz 16 tygodni zastoju siły (ciężar nie może zjeżdżać w dół tydzień po tygodniu).
+Lista to `core/nowosci.js`. W każdej wersji, w której ktoś zobaczy coś nowego, trzeba dopisać tam wiersz z numerem wersji (`tools/wersja.js` przypomina), a w `NWG` w `ui/app.js` funkcję, która otwiera to miejsce i oddaje selektor do obwiedzenia. Rzeczy widoczne tylko w trakcie treningu nie mają „Pokaż”, wystarczy opis miejsca. Nowe wiersze idą do `POLSKIE`, bo angielska wersja nowości nie dostaje. `node tests/nowosci.js` przechodzi przez każde „Pokaż” i sprawdza, czy rzecz naprawdę widać.

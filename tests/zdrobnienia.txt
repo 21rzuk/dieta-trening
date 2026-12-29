@@ -1,0 +1,188 @@
+# Zdrobnienia i słowa potoczne, które ludzie mówią zamiast nazwy z listy: słowo|wzorzec nazwy pierwszego trafienia (bez ogonków).
+# Czyta je tests/zdrobnienia.js: raz jako „banan i …” w zdaniu, raz w zwykłym szukaniu.
+kawka|kaw
+kawusia|kaw
+herbatka|herbat
+piwko|piwo
+piweczko|piwo
+winko|wino
+wódeczka|wodk
+soczek|sok
+mleczko|mleko
+kompocik|kompot
+kakałko|kakao
+chlebek|chleb
+bułeczka|bulk
+kanapeczka|(chleb|kanapk)
+tościk|tost
+jajeczko|jajk
+jajeczniczka|jajeczn
+jajówa|jajeczn
+omlecik|omlet
+serniczek|sernik
+ciasteczko|ciast
+czekoladka|czekolad
+cukiereczek|cukier
+zupka pomidorowa|pomidorow
+rosołek|rosol
+barszczyk|barszcz
+żureczek|zurek
+kotlecik|kotlet
+kotlecik schabowy|schab
+schabik|schab
+schaboszczak|schab
+kurczaczek|kurczak
+rybka|(dorsz|ryb)
+mięsko mielone|mielon
+kiełbaska|kielbas
+paróweczki|parowk
+szyneczka|szynk
+wędlinka|(szynk|wedlin)
+ziemniaczki|ziemniak
+pyry|ziemniak
+fryty|frytk
+ryżyk|ryz
+kaszka manna|kasz.*mann
+kluseczki|klusk
+pierożki|pierog
+naleśniczki|nalesnik
+placuszki|(plac|racuch)
+suróweczka|surowk
+pomidorek|pomidor
+ogóreczek|ogorek
+papryczka|papryk
+cebulka|cebul
+kapustka|kapust
+kalafiorek|kalafior
+jabłuszko|jablk
+bananek|banan
+gruszeczka|grusz
+truskaweczki|truskaw
+malinki|malin
+winogronka|winogr
+pomarańczka|pomaran
+arbuzik|arbuz
+orzeszki|orze
+migdałki|migdal
+masełko|masl
+dżemik|dzem
+miodzik|miod
+jogurcik|jogurt
+kefirek|kefir
+maślaneczka|maslank
+pizzka|pizz
+kebs|kebab
+kebsik|kebab
+burgerek|burger
+chipsiki|chips
+pączuś|pacz
+drożdżóweczka|drozdz
+mizerka|mizeri
+śledzik|sledz
+flaczki|flak
+gołąbeczki|golab
+sosik pomidorowy|sos pom
+sałateczka grecka|greck
+bigosik|bigos
+gulaszyk|gulasz
+makaronik|makaron
+twarożek|twaro
+serek|ser
+oliwka|oliw
+śmietanka|smietan
+kiszony ogór|ogorek kisz
+pomidorówka|pomidorow
+ogórkówka|ogorkow
+grochówka|groch
+jarzynówka|jarzyn
+spagetti|spaghetti
+spageti bolonese|spaghetti
+lazania|lasagn
+kapuczino|cappuccin
+ekspresso|espresso
+awokado|awokado
+avocado|awokado
+bekon|boczek
+grzyby|(grzyb|pieczark)
+smalczyk|smalec
+owsianeczka|owsiank
+płateczki|platki
+parówa|parowk
+łosoś|losos
+tuńczyk|tunczyk
+kapuśniaczek|kapusn
+krupniczek|krupnik
+buraczki|(burac|burak)
+barszczyk czerwony|barszcz
+pieczareczki|pieczark
+cukinka|cukini
+cytrynka|cytryn
+brzoskwinka|brzoskw
+morelka|morel
+śliweczka|sliw
+jagódki|(borow|jagod)
+jeżynki|jezyn
+ananasek|ananas
+daktylki|daktyl
+rodzyneczki|rodzyn
+orzeszki laskowe|orzech.*lask
+kabanosik|kabanos
+karkóweczka|kark
+skrzydełka|skrzyd
+filecik z kurczaka|kurczak
+polędwiczka|poled
+kaczuszka|kacz
+makrelka|makrel
+dorszyk|dorsz
+kuskusik|kuskus
+makaronik z serem|makaron
+naleśniczek z dżemem|nalesnik
+racuszki|racuch
+pierożek|pierog
+knedelki|knedl
+gołąbek|golab
+ketchupik|ketchup
+majonezik|majonez
+musztardka|musztard
+masełko orzechowe|maslo orz
+miodek|miod
+dżemik truskawkowy|dzem
+wafelek|wafel
+pierniczek|pierni(k|czk)
+ciasteczko owsiane|ciast.*ows
+makowczyk|makow
+rogalik|(croiss|rogal)
+gofrek|gofr
+kisielek|kisiel
+herbatka z cytryną|herbat
+kawka z mleczkiem|kawa z mlek
+soczek pomarańczowy|sok pomar
+lemoniadka|lemoniad
+colka|cola
+winko czerwone|wino czerw
+rybka smażona|(dorsz|ryb)
+kotleciki mielone|kotlet mielon
+ziemniaczki pieczone|ziemniak
+chlebuś|chleb
+zupka ogórkowa|ogorkow
+sosik czosnkowy|sos czos
+pomidorki koktajlowe|pomidor
+ogóreczek kiszony|ogorek kisz
+rzodkieweczki|rzodkiew
+fasoleczka szparagowa|fasol
+groszeczek|grosz
+kawusia z mlekiem|kawa z mlek
+bułeczka maślana|bulka masl
+bułeczki z serem|bulk
+kanapeczki z szynką|(chleb|kanapk)
+tościki z serem|tost
+jajeczka na twardo|jajk
+paróweczki z musztardą|parowk
+płatki z mleczkiem|platk
+placuszki z cukinii|plac.*cukin
+placuszki ziemniaczane|placki ziem
+placuszki z jabłkami|racuch
+krówki|krowk
+kremówka|kremowk
+kurki|kurk
+mielonka|mielonk

@@ -1,0 +1,5 @@
+// Ilości „na oko”: „talerz makaronu”, „gryz pizzy”, „pół kurczaka” (tests/na-oko.txt). Bez przeglądarki. Uruchom: node tests/na-oko.js [-v]
+const fs=require('fs'),V=(fs.readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+'?v='+V);globalThis.localStorage={getItem(){return null},setItem(){}};
+(async()=>{const{potoczne}=await I('kuchnia.js'),{zdanie,kandydaci}=await I('zdanie.js'),{BASE,unitsOf}=await I('foods.js'),KA=kandydaci(BASE,unitsOf);let n=0,zle=0;
+for(const l of fs.readFileSync(__dirname+'/na-oko.txt','utf8').split('\n')){if(!l.trim()||l[0]==='#')continue;const[q,a,b]=l.split('|'),L=zdanie(potoczne(q),KA),k=Math.round(L.reduce((s,x)=>s+(x.brak?0:x.kcal*x.g/100),0)),ok=k>=+a&&k<=+b&&!L.some(x=>x.brak);n++;if(!ok)zle++;if(!ok||process.argv[2]==='-v')console.log((ok?'ok   ':'FAIL ')+`${q}: ${k} (${a}–${b}) ${L.map(x=>x.brak?'BRAK '+x.txt:x.name+' '+x.g+' g').join(' + ')}`)}
+console.log(`na oko: ${n-zle} z ${n}`);console.log(zle?zle+' FAILED':'ALL PASSED');process.exit(zle?1:0)})();

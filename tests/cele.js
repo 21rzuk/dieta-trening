@@ -5,7 +5,7 @@ const fails=[];const ok=(c,m)=>{if(!c){fails.push(m);console.log('FAIL '+m)}};
 const V=(require('fs').readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1];
 const C=await import('../core/cele.js?v='+V);
 const P=[
- ["Michał (dane przykładowe: 30 l., 180 cm), redukcja",{ sex: 'M', age: 30, h: 180, w: 77.1, act: 'troche', nTr: 5, goal: 'red', lvl: 3 },{"kcal": 2550, "band": [2400, 2700], "p": [125, 155], "f": 85, "c": 305, "bmr": 1751, "tdeeF": 2977, "goal": "red", "notes": []}],
+ ["Mężczyzna 30 l., 180 cm, 77,1 kg, trochę ruchu, 5 treningów, redukcja",{ sex: 'M', age: 30, h: 180, w: 77.1, act: 'troche', nTr: 5, goal: 'red', lvl: 3 },{"kcal": 2550, "band": [2400, 2700], "p": [125, 155], "f": 85, "c": 305, "bmr": 1751, "tdeeF": 2977, "goal": "red", "notes": []}],
  ["Kobieta 30 l., 165 cm, 65 kg, biuro, 3 treningi, redukcja",{ sex: 'K', age: 30, h: 165, w: 65, act: 'siedze', nTr: 3, goal: 'red', lvl: 1 },{"kcal": 1800, "band": [1700, 1900], "p": [105, 130], "f": 60, "c": 200, "bmr": 1370, "tdeeF": 2138, "goal": "red", "notes": []}],
  ["Mężczyzna 30 l., 180 cm, 80 kg, biuro, 3 treningi, redukcja",{ sex: 'M', age: 30, h: 180, w: 80, act: 'siedze', nTr: 3, goal: 'red', lvl: 1 },{"kcal": 2350, "band": [2250, 2450], "p": [130, 160], "f": 80, "c": 265, "bmr": 1780, "tdeeF": 2777, "goal": "red", "notes": []}],
  ["Kobieta 45 l., 155 cm, 52 kg, biuro, 2 treningi, redukcja",{ sex: 'K', age: 45, h: 155, w: 52, act: 'siedze', nTr: 2, goal: 'red', lvl: 0 },{"kcal": 1400, "band": [1300, 1500], "p": [85, 105], "f": 45, "c": 150, "bmr": 1103, "tdeeF": 1698, "goal": "red", "notes": []}],
@@ -41,10 +41,10 @@ ok(C.dayNo('2026-12-21')-C.dayNo('2026-12-20')===1&&C.dayNo('2027-03-29')-C.dayN
 ok(C.fromProf({...pr,preg:1},77.1,2026).preg===1&&C.plan(C.fromProf({...pr,sex:'K',preg:1},65,2026)).blocked==='ciaza'&&C.plan(C.fromProf({...pr,sex:'K',preg:2},65,2026)).blocked==='ciaza','ciąża i karmienie piersią: bez celu kalorii');
 ok(C.fromProf(pr,77.1,2026).k===1&&C.plan(C.fromProf({...pr,k:0.93},77.1,2026)).kcal<2550,'mnożnik k z przeglądu obniża cel ('+C.plan(C.fromProf({...pr,k:0.93},77.1,2026)).kcal+' kcal)');
 ok(C.TXT.ciaza&&C.TXT.k800&&C.TXT.dolna&&!/[łl]eś\b|[łl]aś\b|\bsam[aio]?\b/.test(C.TXT.ciaza+C.TXT.k800+C.TXT.dolna),'nowe teksty bez form rodzajowych');
-// przegląd co 4 tygodnie na wymyślonych danych: 40 dni, waga co dzień (lub co drugi dzień), dziennik po 3 wpisy
+// przegląd co 4 tygodnie na wymyślonych danych: 40 dni, waga co dzień (lub co drugi dzień)
 {const M=C.fromProf(pr,77.1,2026),pl=C.plan(M),T=C.dayNo('2027-02-10');
  const mk=(o)=>{const out=[];for(let i=39;i>=0;i--){const d=T-i,w=o.w0+o.kgWk/7*(39-i)+(o.jump&&i>=7&&i<=13?1.5:0)+((d%3)-1)*0.15;
-   out.push({d,w:o.every&&i%o.every?null:+w.toFixed(1),kcal:o.kcal==null?null:o.kcal+((d%5)-2)*40,n:o.kcal==null?0:3})}return out};
+   out.push({d,w:o.every&&i%o.every?null:+w.toFixed(1),kcal:o.kcal==null?null:o.kcal+((d%5)-2)*40})}return out};
  const rv=(o,since=T-40)=>C.review({days:mk(o),today:T,since,prof:M,target:2550,plannedRate:pl.rate});
  let v=rv({w0:77.1,kgWk:-0.39,kcal:2550},T-20);ok(v.kind==='zawczesnie','przegląd: za wcześnie po zmianie celu ('+v.kind+')');
  v=rv({w0:77.1,kgWk:-0.39,kcal:2550,every:6});ok(v.kind==='malowazen','przegląd: za mało ważeń ('+v.kind+')');
@@ -53,7 +53,30 @@ ok(C.TXT.ciaza&&C.TXT.k800&&C.TXT.dolna&&!/[łl]eś\b|[łl]aś\b|\bsam[aio]?\b/.
  v=rv({w0:77.1,kgWk:-0.39,kcal:2550});ok(v.kind==='bezzmian','przegląd: waga spada jak w planie, cel bez zmian ('+v.kind+(v.obs?' '+v.obs+' kcal':'')+')');
  v=rv({w0:77.1,kgWk:0,kcal:2550});ok(v.kind==='propozycja'&&v.k<1&&v.to<2550&&v.to>=2550-250&&v.np.kcal===v.to,'przegląd: waga stoi przy 2550 kcal, propozycja niżej ('+v.kind+' '+v.to+' kcal, k '+v.k+')');
  v=rv({w0:77.1,kgWk:-0.9,kcal:2550});ok(v.kind==='propozycja'&&v.k>1&&v.to>2550,'przegląd: waga spada za szybko, propozycja wyżej ('+v.kind+' '+v.to+' kcal)');
- v=rv({w0:77.1,kgWk:0,kcal:1200});ok(v.kind==='info','przegląd: dni poniżej 60% celu to niepełny dziennik, tylko trend ('+v.kind+')');
+ v=rv({w0:77.1,kgWk:0,kcal:1200});ok(v.kind==='info','przegląd: dni poniżej 70% celu to niepełny dziennik, tylko trend ('+v.kind+')');
+ v=rv({w0:77.1,kgWk:-0.39,kcal:1680});ok(v.kind==='info','przegląd: dziennik bez kolacji (66% celu) nie obniża celu, choć waga spada jak w planie ('+v.kind+')');
+ v=rv({w0:77.1,kgWk:0,kcal:1900});ok(v.kind==='propozycja','przegląd: dni z 75% celu się liczą, także z dwóch wpisów ('+v.kind+')');
+ // powód zmiany, gdy samo tempo wagi jej nie tłumaczy (zgłoszenie testera z 23 gru: „spada o 0,4, a plan zakłada 0,4. Proponujemy mniej”)
+ v=rv({w0:77.1,kgWk:-0.39,kcal:2100});let t=C.powod(v,2550);ok(v.kind==='propozycja'&&v.to<2550&&v.sr===2100&&/^ Jesz jednak średnio 2100 kcal, a nie 2550\. Przy 2550 waga (przestałaby spadać|spadałaby wolniej niż w planie), dlatego na razie proponujemy \d+\.$/.test(t),'powód: waga spada jak w planie, bo ktoś je mniej niż cel ('+t+')');
+ v=rv({w0:77.1,kgWk:0,kcal:2550});ok(C.powod(v,2550)==='','powód: waga stoi, tempo tłumaczy zmianę, bez dopisku');
+ v=rv({w0:77.1,kgWk:-0.39,kcal:2550});ok(C.powod(v,2550)==='','powód: tempo i cel się zgadzają, bez dopisku');
+ v=rv({w0:77.1,kgWk:-0.75,kcal:2150});t=C.powod(v,2550);ok(v.kind==='bezzmian'&&t===' Jesz średnio 2150 kcal zamiast 2550, stąd różnica. Cel zostaje bez zmian.','powód: waga spada szybciej, bo ktoś je mniej, więc cel zostaje ('+v.kind+t+')');
+ v=rv({w0:77.1,kgWk:-0.24,kcal:2550});t=C.powod(v,2550);ok(v.kind==='bezzmian'&&t===' To mała różnica, więc cel 2550 kcal zostaje bez zmian.','powód: mała różnica tempa ('+v.kind+t+')');
+ // ślepa próba z 29 gru: cel 2300, choć wzór daje 2550; waga spada jak w planie przy ok. 2200 kcal. Szlif mówił „przy 2300 spadałaby szybciej” i radził 2400, a przy 2300 spadałaby wolniej
+ const rc=(target,o)=>C.review({days:mk(o),today:T,since:T-40,prof:M,target,plannedRate:pl.rate});
+ v=rc(2300,{w0:77.1,kgWk:-0.39,kcal:2200});ok(pl.kcal===2550&&v.kind==='bezzmian'&&C.powod(v,2300)==='','przegląd: cel niższy od wzoru, waga zgodnie z planem, średnia blisko celu: nic nie proponujemy ('+v.kind+(v.to?' '+v.to:'')+')');
+ // propozycja nigdy nie oddala od tego, co wychodzi z wpisów, a zdanie „przy X waga…” zgadza się z tym samym wyliczeniem
+ {const zle=[];for(const target of[1900,2100,2300,2550,2800,3000])for(const kcal of[1800,2000,2200,2400,2600,2800])for(const kgWk of[-0.8,-0.6,-0.39,-0.2,0,0.2]){v=rc(target,{w0:77.1,kgWk,kcal});if(v.kind!=='propozycja')continue;
+   const id=C.kcalFor(v.obs,M.w,pl.rate,pl.bmr).kcal,t=C.powod(v,target),p=(target-v.obs)/1100;if(Math.abs(v.to-id)>Math.abs(target-id)||/szybciej/.test(t)&&p>=v.plannedKgWk||/wolniej|przestałaby/.test(t)&&p<=v.plannedKgWk)zle.push([target,kcal,kgWk,v.to,id,t])}
+  ok(!zle.length,'przegląd: 216 układów celu, jedzenia i tempa, propozycja zawsze bliżej tego, co wychodzi z wpisów, i zdanie zgodne z liczbą'+(zle.length?' ('+zle.length+': '+zle[0]+')':''))}
+ // symulacja z 21 gru: literówka w jedzeniu, cel na dolnej granicy, cel idzie za masą
+ const dd=mk({w0:77.1,kgWk:-0.39,kcal:2550});dd[25].kcal=25000;v=C.review({days:dd,today:T,since:T-40,prof:M,target:2550,plannedRate:pl.rate});
+ ok(v.kind==='bezzmian','przegląd: jeden dzień 25000 kcal to literówka, cel bez zmian ('+v.kind+(v.to?' '+v.to:'')+')');
+ const F=C.fromProf({sex:'K',by:1966,h:150,act:'siedze',tr:0,goal:'red'},48,2026),fp=C.plan(F);v=C.review({days:mk({w0:48,kgWk:0,kcal:1200}),today:T,since:T-40,prof:F,target:fp.kcal,plannedRate:fp.rate});
+ ok(fp.kcal===1200&&v.kind==='bezzmian'&&v.low,'przegląd: cel na dolnej granicy zostaje, bez „1200 zamiast 1200” ('+v.kind+' '+(v.to||'')+')');
+ const G={...M,w:67},gp=C.plan(G),gv=kgWk=>C.review({days:mk({w0:67-kgWk*4,kgWk,kcal:gp.est+kgWk*1100}),today:T,since:T-40,prof:G,target:2550,plannedRate:gp.rate});
+ v=gv(-0.25);ok(gp.kcal<=2450&&v.kind==='propozycja'&&v.to===gp.kcal&&v.k===1&&C.powod(v,2550).startsWith(' Z Twojej dzisiejszej wagi wychodzi '+v.to+' zamiast 2550 kcal'),'przegląd: po spadku masy z 77 do 67 kg cel idzie za masą ('+v.kind+' '+v.from+' → '+v.to+')');
+ v=gv(-0.8);ok(v.kind==='bezzmian','przegląd: waga spada szybciej niż w planie, więc cel nie idzie w dół ('+v.kind+')');
 }
 for(const k of Object.keys(C.NOTE))ok(C.NOTE[k]&&!/[łl]eś\b|[łl]aś\b/.test(C.NOTE[k]),'tekst bez form rodzajowych: '+k);
 console.log(fails.length?'FAILED '+fails.length:'ALL PASSED');process.exit(fails.length?1:0);

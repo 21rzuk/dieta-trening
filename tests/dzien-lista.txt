@@ -1,0 +1,99 @@
+# Cały dzień jednym zdaniem, bez przeglądarki: czy każda rzecz trafia do właściwego posiłku. Czyta to tests/dzien-lista.js.
+# wpis|otwarty posiłek|posiłek:wzorce nazw po przecinku|…   0 śniadanie, 1 obiad, 2 kolacja, 3 przekąski; „0/3” = oba dobre; „?” po wzorcu = może być nieznane; „0:?” = cokolwiek; \n = nowy wiersz
+# pierwsza lista, na niej była poprawiana
+na śniadanie zjadłem trzy jajka i dwie kromki chleba, na obiad był kurczak z ryżem, a na kolację twaróg z rzodkiewką|2|0:jajk,chleb|1:kurczak,ryz|2:twarog,rzodkiewk
+śniadanie owsianka, drugie śniadanie banan, obiad schabowy z ziemniakami i surówką, kolacja kanapki z serem|2|0:owsiank|3:banan|1:schab,ziemniak,surowk|2:(kanapk|chleb psz)
+rano wypiłam tylko kawę, na obiad miałam zupę pomidorową, a wieczorem zjadłam sałatkę grecką|2|0:kaw|1:pomidorow|2:greck
+dzisiaj na śniadanie były dwa tosty z szynką i serem, potem na obiad pierogi ruskie osiem sztuk i na kolację jogurt naturalny|2|0:tost|1:pierogi rusk|2:jogurt
+jajecznica z trzech jajek na śniadanie, na obiad spaghetti bolognese, a na kolację nic nie jadłem|2|0:jajeczn|1:spaghetti
+na obiad zupa ogórkowa i kotlet mielony z ziemniakami, na podwieczorek sernik, na kolację dwie parówki z chlebem|2|1:ogorkow,mielon,ziemniak|3:sernik|2:parowk,chleb
+śniadanie: płatki z mlekiem; drugie śniadanie: jabłko; obiad: gulasz z kaszą; podwieczorek: ciasto; kolacja: sałatka z tuńczykiem|2|0:platki,mleko|3:jablk,ciasto|1:gulasz,kasz|2:tunczyk
+płatki z mlekiem na śniadanie, jabłko na drugie śniadanie, gulasz z kaszą gryczaną na obiad, sałatka z tuńczykiem na kolację|2|0:platki,mleko|3:jablk|1:gulasz,kasz|2:tunczyk
+na lunch sushi 8 sztuk, na kolację pizza|2|1:sushi|2:pizz
+zjadłem na śniadanie dwie bułki z szynką, a na obiad w pracy makaron z kurczakiem i szpinakiem|1|0:bulk,szynk|1:makaron,kurczak,szpinak
+owsianka i kawa rano, sałatka cezar w południe, wieczorem pizza i piwo|2|0:owsiank,kaw|1:cezar|2:pizz,piwo
+obiad rosół i schabowy, kolacja kanapka z pasztetem|2|1:rosol,schab|2:(kanapk|chleb psz)|2:pasztet
+na obiad był schabowy z frytkami, przed obiadem zjadłam banana, a po obiedzie kawałek sernika|3|1:schab,frytk|3:banan,sernik
+śniadanie kawa z mlekiem i croissant, obiad ramen, kolacja winogrona i ser camembert|2|0:kawa,croissant|1:ramen?|2:winogron,camembert
+na kolację kanapki z łososiem, a na obiad wcześniej jadłem risotto|2|2:(kanapk|chleb psz),losos|1:risotto
+2 jajka na miękko i tost na śniadanie. Na obiad pierś z kurczaka 200 g, ryż 100 g i brokuł. Na kolację skyr z borówkami|2|0:jajk,tost|1:kurczak,ryz,brokul|2:skyr,borowk
+dzień zacząłem od jajecznicy, na obiad zjadłem burgera z frytkami, a kolację zrobiłem lekką, sałatka z mozzarellą|2|0:jajeczn|1:burger,frytk|2:salat,mozzarell,lekka?
+na śniadanie nie jadłem nic, dopiero na obiad dwa talerze pomidorowej, na kolację makaron z serem|2|1:pomidorow|2:makaron,ser
+między śniadaniem a obiadem garść orzechów, na obiad leczo|1|3:orzech|1:leczo
+na śniadanie bułka z dżemem i kakao, na obiad naleśniki z serem, do tego kompot, a na kolację to samo co na śniadanie|2|0:bulk,dzem,kaka|1:nalesnik,kompot|2:bulk,dzem,kaka
+obiad 300 g ryżu i 200 g kurczaka, kolacja 250 g twarogu|2|1:ryz,kurczak|2:twarog
+na śniadanie serek wiejski, na drugie śniadanie serek wiejski, na obiad kurczak curry z ryżem i na kolację serek wiejski|2|0:serek wiej|3:serek wiej|1:kurczak|2:serek wiej
+zjadłam dzisiaj owsiankę, potem na obiad dorsza z ziemniakami a wieczorem trzy mandarynki|2|0:owsiank|1:dorsz,ziemniak|2:mandaryn
+śniadanie jak zwykle, obiad lasagne, kolacja sałatka|2|1:lasagn|2:salat
+wczoraj na kolację była pizza|1|2:pizz
+na obiad i na kolację pierogi z mięsem|1|1:pierog|2:pierog
+kolacja: chleb żytni 2 kromki, masło, szynka, pomidor|0|2:chleb zyt,masl,szynk,pomidor
+na deser lody, a na obiad było risotto z grzybami|1|3:lody|1:risotto.*grzyb
+na śniadanie kanapka z jajkiem, w szkole drożdżówka, na obiad ryba z frytkami, na kolację tosty|2|0:(kanapk|chleb psz),jajk?|0/3:drozdz|1:dorsz,frytk|2:tost
+na śniadanie jogurt z granolą i borówkami, na lunch wrap z kurczakiem, na podwieczorek baton proteinowy, na kolację omlet z dwóch jajek|2|0:jogurt,granol|0:borowk|1:wrap|3:baton|2:omlet
+rano bułka z serem, po południu obiad u mamy, rosół i schabowy z kapustą, wieczorem już tylko herbata|2|0:bulk,ser|1:rosol,schab,kapust|2:herbat
+obiad: makaron 120 g, sos boloński 150 g. kolacja: 3 kanapki z szynką|2|1:makaron,sos bol|2:(kanapk|chleb psz),szynk
+na śniadanie 3 naleśniki z nutellą na obiad 2 kotlety mielone z buraczkami na kolację nic|2|0:nalesnik,krem czek|1:mielon,burac
+śniadanie dwa jajka sadzone obiad łosoś z ryżem kolacja sałatka caprese|2|0:jajka sadz|1:losos,ryz|2:salat,caprese?
+kanapka z tuńczykiem na śniadanie a na obiad placki ziemniaczane i na kolację chleb ze smalcem|2|0:(kanapk|chleb psz),tunczyk|1:placki|2:chleb,smalec?
+schabowy na obiad, na kolację sałatka|2|1:schab|2:salat
+na obiad schabowy, sałatka na kolację|2|1:schab|2:salat
+na śniadanie owsianka, kurczak z ryżem na obiad i kanapki na kolację|2|0:owsiank|1:kurczak,ryz|2:(kanapk|chleb psz)
+na obiad żurek i pierogi z mięsem, na kolację kefir|2|1:zurek,pierog|2:kefir
+jadłem śniadanie w hotelu: jajecznica, bekon, dwa croissanty i sok pomarańczowy, na obiad kanapka z indykiem|1|0:jajeczn,bekon?,croissant,sok pom|1:(kanapk|chleb psz),indyk
+w południe sałatka z kurczakiem, wieczorem stek z frytkami i kieliszek wina|2|1:salat|2:stek,wino
+śniadanie to była owsianka z jabłkiem, obiadu nie jadłem, a na kolację zjadłem pół pizzy|2|0:owsiank|2:pizz
+przekąska: garść migdałów, obiad: pad thai|1|3:migdal|1:pad thai
+kolacja wigilijna: barszcz z uszkami, karp smażony, pierogi z kapustą i grzybami|2|2:barszcz,karp,pierog
+śniadanie świąteczne: żurek, biała kiełbasa, jajko, chrzan|0|0:zurek,kielbas,jajk,chrzan
+na wigilię barszcz z uszkami, karp i kompot z suszu|2|2:barszcz,karp,kompot
+obiad w restauracji, pizza margherita i cola|1|1:pizz,cola
+drugie śniadanie banan i jogurt pitny|1|3:banan,jogurt
+makaron z obiadu 200 g|2|2:makaron
+resztki z obiadu, kurczak i ryż|2|2:kurczak,ryz
+kawa po obiedzie i ciastko|3|3:kaw,ciast
+wieczorem dwa jajka i chleb z masłem|2|2:jajk,chleb,masl
+jogurt i banan po treningu|3|3:jogurt,banan
+kanapka na drugie śniadanie|0|3:(kanapk|chleb psz)
+kawa z mlekiem na śniadanie, na obiad nic, wieczorem duża kolacja: stek, ziemniaki i sałatka|2|0:kaw|2:stek,ziemniak,salat
+# druga lista, spisana przed uruchomieniem
+po treningu odżywka, na kolację łosoś z ryżem|2|3:odzyw|2:losos,ryz
+przed treningiem banan, po treningu szejk białkowy, na obiad kurczak z kaszą i warzywami|1|3:banan,(szejk|koktajl|odzyw)|1:kurczak,kasz,warzyw
+śniadanie: owsianka na mleku i kawa. po treningu: skyr i banan. obiad: indyk z ziemniakami. kolacja: twaróg ze szczypiorkiem|2|0:owsiank,kaw|3:skyr,banan|1:indyk,ziemniak|2:twarog,szczypior
+na śniadanie jak wczoraj, na obiad pizza|1|0:?|1:pizz
+śniadanie 400 kcal, obiad schabowy z ziemniakami|1|0:?|1:schab,ziemniak
+dzisiaj miałem na śniadanie kanapki z żółtym serem, trzy sztuki, na obiad byłem u babci i był rosół a potem kotlet z kurczaka z ziemniakami i mizerią, a wieczorem już tylko jabłko|2|0:(kanapk|chleb psz),ser zol|1:rosol,(kotlet|kurczak),ziemniak,mizeri|2:jablk
+w pracy zjadłam sałatkę z kurczakiem, a na kolację zrobiłam sobie jajecznicę z dwóch jajek z pieczywem|2|0/1/2/3:salat|2:jajeczn,(chleb|piecz)
+na sniadanie platki z mlekiem, na obiad schabowy z ziemniakami i kapusta, na kolacje dwie kanapki z szynka|2|0:platki,mleko|1:schab,ziemniak,kapust|2:(kanapk|chleb psz),szynk
+Śniadanie - jajecznica z 3 jajek, bułka\nObiad - makaron z sosem bolońskim\nKolacja - kefir i banan|2|0:jajeczn,bulk|1:makaron,(sos|bolo)|2:kefir,banan
+tosty z dżemem na śniadanie, makaron ze szpinakiem na obiad, a wieczorem po kolacji jeszcze garść chipsów|2|0:tost,dzem|1:makaron,szpinak|2/3:chips
+zjadłem dwa pączki w pracy, na obiad był gulasz z kopytkami, na kolację nie miałem już ochoty|2|0/3/2:pacz|1:gulasz,kopytk
+kawa z mlekiem i ciastko, na lunch poke bowl z łososiem, na kolację zupa krem z dyni z grzankami|2|0/2:kaw|0/2:ciast|1:losos,poke?|2:krem z dyni,grzank
+na śniadanko jogurcik z musli, na obiadek pomidorówka z ryżem, na kolacyjkę tościki z serem|2|0:jogurt,musli|1:pomidorow.*ryz|2:tost
+wczoraj wieczorem pizza, dwa kawałki, i cola|2|2:pizz,cola
+obiad: zupa jarzynowa 400 ml, potem naleśniki z dżemem 3 sztuki, kolacja: nic|2|1:jarzynow,nalesnik
+obiad pierogi z kapustą i grzybami dziesięć sztuk na kolację kanapka z pasztetem i ogórkiem kiszonym|2|1:pierog|2:(kanapk|chleb psz),pasztet,ogorek
+rano dwa jajka na twardo i pomidor, potem w pracy jabłko i garść migdałów, na obiad ryż z kurczakiem i brokułem, wieczorem kisiel|2|0:jajk,pomidor|0/3:jablk,migdal|1:ryz,kurczak,brokul|2:kisiel
+przed snem kazeina, na kolację tuńczyk z kukurydzą|2|3:(kazein|odzyw)|2:tunczyk,kukuryd
+na podwieczorek kawałek szarlotki z lodami, a na obiad wcześniej zupa pomidorowa i kotlet mielony|3|3:szarlotk,lody|1:pomidorow,mielon
+kolacja: sałatka z rukolą i gruszką, kieliszek wina. po kolacji: dwie kostki gorzkiej czekolady|2|2:rukol,wino|2:grusz|3:czekolad
+schabowy z ziemniakami i mizerią na obiad u teściowej, na kolację nic, bo się przejadłem|2|1:schab,ziemniak,mizeri
+owsianka z borówkami na śniadanie, w południe dwie parówki z musztardą, na obiadokolację łosoś z puree|2|0:owsiank,borow|1:parowk,musztard,losos|1:(puree|ziemniak)
+na śniadanie i na kolację po dwie kanapki z serem, na obiad fasolka po bretońsku|2|0:(kanapk|chleb psz),ser|2:(kanapk|chleb psz),ser|1:fasolk
+dziś śniadanie skyr z malinami, drugie śniadanie kanapka z hummusem, obiad curry z ciecierzycą i ryżem, podwieczorek dwa daktyle, kolacja zupa miso|2|0:skyr,malin|3:(kanapk|chleb psz),hummus,daktyl|1:(curry|cieci),ryz|2:miso?
+między obiadem a kolacją zjadłem batona, na obiad leczo z ryżem, na kolację serek wiejski z pomidorem|2|3:baton|1:leczo,ryz|2:serek wiej,pomidor
+na śniadanie koktajl z banana, mleka i odżywki białkowej, na obiad wołowina 150 g, ryż 80 g i sałata, na kolację chudy twaróg 200 g|2|0:banan,mleko,odzyw|1:wolow,ryz,salat|2:twarog
+w nocy zjadłam pół tabliczki czekolady, na śniadanie już tylko czarna kawa|0|3:czekolad|0:kaw
+jogurt grecki na śniadanie, na drugie śniadanie marchewka, a potem na obiad kasza z gulaszem|1|0:jogurt|3:marchew|1:kasz,gulasz
+kurczak z ryżem na obiad i na kolację|1|1:kurczak,ryz|2:kurczak,ryz
+bułka z masłem i szynką rano, kebab po pracy, wieczorem dwa piwa|2|0:bulk,masl,szynk|1:kebab|2:piwo
+dwa jajka, chleb, masło, pomidor na śniadanie, spaghetti na obiad, na kolację resztki z obiadu|2|0:jajk,chleb,masl,pomidor|1:spaghetti
+na obiad w stołówce kotlet z piersi kurczaka, ziemniaki i surówka z marchewki|1|1:kurczak,ziemniak,surowk
+placek po węgiersku na obiad|2|1:(placek|placki)
+a na kolację to co zostało, czyli zupa ogórkowa|2|2:ogorkow
+po śniadaniu kawa, po obiedzie kawa i sernik, a na obiad ryba z ziemniakami|1|3:kaw,kaw,sernik|1:dorsz,ziemniak
+2 śniadanie: jabłko i orzechy, obiad: kasza jaglana z warzywami 350 g|1|3:jablk,orzech|1:kasza jag,warzyw
+kawa z mlekiem o ósmej, na śniadanie nic, na obiad zupa brokułowa i pół bagietki|1|0/1:kaw|1:brokul,bagiet
+sos do obiadu śmietanowy 50 g i makaron|1|1:sos,makaron
+herbata do śniadania, dwie kanapki z dżemem|0|0:herbat,(kanapk|chleb psz),dzem
+kanapki na kolację z pastą jajeczną i szczypiorkiem|2|2:(kanapk|chleb psz),(past|jaj),szczypior

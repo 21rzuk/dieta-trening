@@ -1,0 +1,85 @@
+# drugi dzień (lista w tests/poprawka.js, DZIEN2): zdania testera pisane bez zaglądania w kod i nowe zdania do nich. a..b to zakres gramów
+schabowy był mniejszy tak ze sto gramów|Kotlet schabowy=100
+schabowe były dwa|Kotlet schabowy=300
+mizerii prawie nie ruszyłem|Mizeria=1..75
+owsianki była połowa miski|Owsianka na mleku=150
+owsianka na wodzie nie na mleku|Owsianka na wodzie=*
+jabłka w końcu nie zjadłem|Jabłko=0
+jednak nie jadłem jabłka|Jabłko=0
+jabłka były dwa|Jabłko=360
+bułka to była grahamka|graham=*
+bułki były dwie|Bułka=120
+twarogu zjadłem pół kostki|Twaróg półtłusty=125
+twaróg był chudy|Twaróg chudy=*
+latte było na mleku owsianym|owsian=*
+batona jednak nie było|Baton=0
+orzechów były dwie garście|Orzechy włoskie=60
+spaghetti była wielka micha|Spaghetti bolognese=400..600
+spaghetti zjadłem ze dwie trzecie|Spaghetti bolognese=233
+herbaty były trzy|Herbata=750
+schabowy był bez panierki|schab=*
+ziemniaki były pieczone|Ziemniaki pieczone=*
+usuń herbatę|Herbata=0
+kompotu nie było|Kompot=0
+pomyliłem się zamiast jabłka była gruszka|Gruszka=*
+nie kompot tylko woda|Woda=*
+źle powiedziałem to nie schabowy tylko mielony|mielony=*
+baton miał 250 kcal|baton=kcal250
+ziemniaków było o połowę mniej|Ziemniaki=125
+schabowego zjadłem też na kolację|-
+po obiedzie jeszcze kawałek szarlotki|-
+jabłko i garść orzechów|-
+do kawy było ciastko|-
+na kolację ziemniaki z kefirem|-
+zapomniałem o surówce była jeszcze do schabowego|-
+owsianka miała 400 kalorii|Owsianka na mleku=kcal400
+owsianka miała 400 kcal|Owsianka na mleku=kcal400
+ziemniaków było połowę mniej|Ziemniaki=125
+ziemniaków o połowę mniej|Ziemniaki=125
+schabowy był mniejszy, ze sto gramów|Kotlet schabowy=100
+schabowy miał ze sto gramów|Kotlet schabowy=100
+schabowy był mniejszy, 100 gramów|Kotlet schabowy=100
+mizerii prawie nie zjadłem|Mizeria=1..75
+mizerii tylko spróbowałem|Mizeria=1..75
+owsianki była pół miski|Owsianka na mleku=150
+owsianki było pół miski|Owsianka na mleku=150
+owsianki była połowa|Owsianka na mleku=150
+owsianka była na wodzie|Owsianka na wodzie=*
+owsianka była na wodzie a nie na mleku|Owsianka na wodzie=*
+bułka to grahamka|graham=*
+bułka była grahamka|graham=*
+to nie była kajzerka tylko grahamka|graham=*
+twarogu było pół kostki|Twaróg półtłusty=125
+twarogu zjadłem 50 gramów|Twaróg półtłusty=50
+latte było na owsianym|owsian=*
+latte było na mleku sojowym|soj=*
+spaghetti było więcej, wielka micha|Spaghetti bolognese=400..600
+spaghetti zjadłem dwie trzecie|Spaghetti bolognese=233
+spaghetti zjadłem tylko połowę|Spaghetti bolognese=175
+źle, to nie schabowy, tylko mielony|mielony=*
+to nie schabowy tylko mielony|mielony=*
+ziemniaków zjadłem trzy czwarte|Ziemniaki=188
+kompotu wypiłam tylko połowę|Kompot=125
+schabowego prawie nie tknąłem|Kotlet schabowy=1..75
+ziemniaki były większe, 300 gramów|Ziemniaki=300
+mizeria była mniejsza|Mizeria=80..125
+orzechów zjadłem jedną trzecią|Orzechy=10
+kompotu wypiłem dwa kubki|Kompot=500
+źle powiedziałam, jabłka nie było|Jabłko=0
+latte było na sojowym|soj=*
+owsianka była na mleku migdałowym|migdał=*
+latte na mleku sojowym, nie na krowim|soj=*
+twaróg to był chudy|Twaróg chudy=*
+pomidorów zjadłem dwa|Pomidor=300
+spaghetti była połowa porcji|Spaghetti=175
+herbaty wypiłem ze dwie szklanki|Herbata=500
+owsianki było gdzieś 200 gramów|Owsianka=200
+jabłko tylko ugryzłem|Jabłko=1..75
+zjadłem ziemniaki|-
+wypiłem latte na owsianym|-
+zjadłem pół pomidora i bułkę|-
+schabowy to klasyk|-
+ledwo zjadłem kolację|-
+zjadłem dwie trzecie pizzy|-
+wielka micha sałatki|-
+jabłko zjadłem potem|-

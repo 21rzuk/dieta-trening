@@ -14,6 +14,7 @@ node tests/powitanie.js light
 node tests/zapis.js
 node tests/zapis-kawalki.js
 node tests/kopia.js
+node tests/podsluch.js
 node tests/rok.js light
 node tests/start.js light
 node tests/cele.js

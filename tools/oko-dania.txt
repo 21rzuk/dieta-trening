@@ -1,5 +1,5 @@
 Kotlet schabowy panierowany|breaded pork cutlet with potatoes;breaded fried cutlet;schnitzel
-Kotlet mielony|fried minced meat patties;minced pork cutlet with potatoes
+Kotlet mielony|fried minced meat patties;minced pork cutlet with potatoes;fried minced meat patty with potatoes
 Kotlet de volaille|chicken kiev, breaded chicken roll with butter
 Pierogi ruskie|polish pierogi dumplings with fried onion;boiled dumplings pierogi
 Pierogi leniwe|cottage cheese dumplings with butter
@@ -11,7 +11,7 @@ Zupa pomidorowa|tomato soup
 Barszcz czerwony|clear red beetroot soup
 Barszcz ukraiński|borscht with vegetables and sour cream
 Chłodnik litewski|cold pink beetroot soup with egg
-Zupa ogórkowa|pickled cucumber soup with potatoes
+Zupa ogórkowa|pickled cucumber soup with potatoes;clear soup with potatoes, pickles and meat
 Krupnik|barley soup with vegetables
 Grochówka|pea soup with sausage
 Zupa jarzynowa|vegetable soup
@@ -33,7 +33,7 @@ Pancakes|stack of pancakes with syrup
 Gofr z bitą śmietaną i owocami|waffle with whipped cream and fruit
 Gofry|waffles
 Tost francuski|french toast
-Gulasz wieprzowy|meat goulash stew
+Gulasz wieprzowy|meat goulash stew;goulash with dumplings
 Golonka pieczona|roasted pork knuckle
 Żeberka pieczone w miodzie|pork ribs with glaze
 Karkówka pieczona|grilled pork neck steak
@@ -59,10 +59,10 @@ Fish and chips|fish and chips
 Śledź w oleju z cebulą|herring in oil with onion
 Krewetki|shrimps prawns
 Tatar wołowy|steak tartare with egg yolk
-Kiełbasa śląska|grilled sausage
+Kiełbasa śląska|grilled sausage;bratwurst sausage
 Parówki na gorąco (2 szt.)|boiled frankfurters with mustard
-Kaszanka smażona z cebulą|fried blood sausage with onion
-Leczo|vegetable and pepper stew with sausage
+Kaszanka smażona z cebulą|fried blood sausage with onion;black pudding
+Leczo|vegetable and pepper stew with sausage;chopped bell pepper stew
 Fasolka po bretońsku z kiełbasą|baked beans in tomato sauce
 Papryka faszerowana|stuffed peppers
 Musaka|moussaka
@@ -89,7 +89,7 @@ Bułka kajzerka|bread rolls buns
 Chleb pszenny|sliced bread loaf
 Bajgiel|bagel
 Croissant|croissant
-Drożdżówka|sweet yeast bun pastry
+Drożdżówka|sweet yeast bun pastry;cinnamon roll
 Pizza margherita|pizza with cheese and tomato
 Pizza salami|pepperoni pizza
 Pizza z szynką i pieczarkami|pizza with ham and mushrooms
@@ -137,7 +137,7 @@ Kasza gryczana ugotowana|buckwheat groats
 Kuskus z warzywami|couscous with vegetables
 Sałatka cezar z kurczakiem|caesar salad
 Sałatka grecka|greek salad with feta and olives
-Sałatka jarzynowa|vegetable salad with mayonnaise, olivier salad
+Sałatka jarzynowa|vegetable salad with mayonnaise, olivier salad;olivier salad;diced vegetable salad with mayonnaise and peas
 Sałatka z tuńczykiem i makaronem|tuna salad
 Sałatka z kurczakiem|chicken salad
 Mix sałat|green leaf salad
@@ -158,7 +158,7 @@ Sernik|cheesecake slice
 Szarlotka domowa|apple pie
 Makowiec|poppy seed roll cake
 Piernik (ciasto)|gingerbread cake
-Pierniki|gingerbread cookies
+Pierniki|gingerbread cookies;lebkuchen;glazed gingerbread cookies
 Pączek z nadzieniem|polish paczki doughnut with jam
 Donut z lukrem|ring doughnut with glaze
 Faworki (chrust)|angel wings pastry with powdered sugar

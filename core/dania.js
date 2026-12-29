@@ -32,7 +32,7 @@ Barszcz ukraiński|36|1.4|0.8|6.1|350
 Chłodnik litewski|52|3.4|2.1|5.1|300
 Flaki wołowe (zupa)|49|4.9|2.3|2.1|350
 Zupa ziemniaczana|46|1.2|2.2|5.6|350
-Kotlet mielony|323|16|24.7|8.2|120
+Kotlet mielony|269|17.8|17.8|8.4|120
 Kotlet de volaille|302|20.4|19|12|150
 Kotlet z piersi kurczaka panierowany|242|22.4|11.2|12.1|150
 Schab pieczony ze śliwką|220|25.7|9.2|7.6|150
@@ -49,7 +49,7 @@ Leczo bez kiełbasy|48|1.3|2.5|5.8|300
 Kurczak w sosie śmietanowym|134|15.2|6.6|3.5|250
 Kurczak curry z ryżem|156|8.9|7.2|14.1|350
 Udko pieczone z ziemniakami|223|12.1|14.1|11.7|400
-Kurczak pieczony (cały)|298|24.5|21.6|0|200
+Kurczak pieczony (cały)|245|27|14.5|0|200
 Wątróbka smażona z cebulą|168|14.8|9.1|6.1|200
 Żeberka pieczone w miodzie|389|20.5|30.4|6.9|250
 Golonka pieczona|359|24.6|28.1|0|350
@@ -76,7 +76,7 @@ Ryż z jabłkami (zapiekany)|131|1.6|2.4|26|250
 Placki z cukinii|158|4.4|9.8|14|150
 Racuchy z jabłkami|235|5|9.9|32.4|150
 Placki ziemniaczane ze śmietaną|214|3.8|13|21.4|250
-Naleśniki z dżemem|185|5.2|4.4|30.6|200
+Naleśniki z dżemem|162|5.2|4.5|25.1|200
 Naleśniki (same)|185|7.2|6.3|25|150
 Krokiety z kapustą i grzybami|156|5.2|7.7|16.8|200
 Krokiety z mięsem|252|10.4|15.2|18.1|200
@@ -125,7 +125,7 @@ Makaron z sosem pomidorowym|125|4.9|1.8|22.1|350
 Makaron carbonara|203|11.6|7.9|21|350
 Makaron ze szpinakiem i fetą|149|5.5|6.3|18.1|300
 Makaron z kurczakiem w sosie śmietanowym|149|11.3|4.1|16.4|350
-Lasagne|193|10.9|10|14.2|350
+Lasagne|151|8.1|7.2|13.1|350
 Risotto z kurczakiem|111|7.1|2.9|13.5|350
 Ryż z warzywami i jajkiem (smażony)|144|4.3|5.2|19.8|300
 Kurczak słodko-kwaśny z ryżem|135|7.6|2.6|20|350
@@ -151,7 +151,7 @@ Koktajl bananowy na mleku|70|2.6|1.4|12.5|300
 Koktajl truskawkowy z jogurtem|56|2.7|1.2|8.9|300
 Koktajl białkowy z bananem|81|7.8|1.5|9.8|400
 Herbata z cukrem|13|0|0|3.4|250
-Kawa z mlekiem i cukrem|19|0.7|0.4|2.9|250
+Kawa z mlekiem i cukrem|33|1.7|1|4.4|250
 Kakao na mleku domowe|69|3.8|2.3|10|250
 Kanapka z masłem orzechowym i bananem|235|7.3|8.1|35.3|120
 Grzanki z czosnkiem|379|10|16.7|47.7|50
@@ -176,7 +176,7 @@ Tatar wołowy|136|17|7.1|1.1|120
 Koreczki (ser, szynka, oliwka)|232|18.5|16.6|2|12
 Szaszłyk z karkówki|235|16.4|16.9|3.6|200
 Grzane wino|85|0.2|0|6|200
-Tort śmietankowy|302|5|15|36.3|120
+Tort śmietankowy|287|5|15|32.7|120
 Sos boloński|131|8.6|8.1|5.5|200
 Tost francuski|223|9.2|10.6|22|130
 Pad thai|144|8.1|6.1|14.3|350
@@ -249,7 +249,7 @@ Langosz|301|9.1|15.8|30.6|250
 Sałatka owocowa|63|0.8|0.2|16.4|200
 Club sandwich|221|14|10.8|16|280
 Napoleonka|245|4.1|14.1|25.4|120
-Wuzetka|326|5|18.3|36.3|120
+Wuzetka|318|5|18.3|34.3|120
 Karpatka|252|5.2|16.5|20.9|120
 Beza|393|5.1|0.1|92.9|20
 Pavlova|247|3|12.2|31.7|150
@@ -283,8 +283,8 @@ Gorąca czekolada|155|3.6|8.1|16.8|200|1
 Bitki schabowe w sosie|153|16|7.8|3.9|220|1
 Bitki wołowe w sosie|151|17.2|7|4|220|1
 Schab w sosie|153|15.5|8.4|3.2|220|1
-Tost z awokado|235|6.1|12.5|27.1|130|1
-Tost z awokado i jajkiem|211|8.1|11.9|19.5|190|1
+Tost z awokado|214|4.1|11.2|25|130|1
+Tost z awokado i jajkiem|195|6.7|10.9|18|190|1
 Makaron z tuńczykiem|134|8.3|2.6|19.2|350|1
 Makaron z łososiem|193|8.5|8.8|19.7|350|1
 Makaron z twarogiem|164|8.5|3.4|24.8|300|1
@@ -300,7 +300,7 @@ Zalewajka|70|2.6|3.8|6.3|350|1
 Zupa buraczkowa|38|0.9|1.6|5.4|350|1
 Zupa chrzanowa|66|2.9|4.2|4.2|350|1
 Fale Dunaju|340|4.8|21.6|32.8|120|1
-Pleśniak|408|6.1|16.7|58.8|100|1
+Pleśniak|380|6.1|16.7|52|100|1
 Ciasto 3 bit|289|4|16.8|30.4|120|1
 Metrowiec|347|5.3|21.1|35|100|1
 Rolada z kurczaka z pieczarkami|159|21.2|7.2|2.2|180|1
@@ -319,7 +319,7 @@ Bliny gryczane|234|8.5|8.6|32.1|60|1
 Zupa ogonowa|45|4.6|1.9|2.3|350|1
 Tortilla hiszpańska|163|5.9|9.9|13|200|1
 Enchilada|195|14.9|7.2|16.4|250|1
-Wodzionka|70|1.9|3.2|8.3|350|1
+Wodzionka|62|1.1|2.8|7.5|350|1
 Hugo spritz|79|0.1|0|9.7|200|1
 Kiełbasa z grilla|295|18.3|23.8|1.8|120|1
 Chinkali|197|8.8|7|24.1|80|1
@@ -353,7 +353,7 @@ Zupa nic|103|4.6|4.2|11.7|300|1
 Moczka|203|3.3|7.1|34.4|150|1
 Buchty na parze|245|6.9|5.3|42.2|100|1
 Kołocz śląski z serem|306|11.3|12.4|37.1|120|1
-Miodownik|349|5.1|17.2|43.6|120|1
+Miodownik|340|5.1|17.2|41.4|120|1
 Babeczka waniliowa|366|6.7|15.6|49.7|70|1
 Chlebek bananowy (banana bread)|333|6.1|15.9|43.4|80|1
 Ciastka owsiane|505|9|22.6|65.9|25|1
@@ -364,7 +364,7 @@ Mleko czosnkowe z miodem|72|3.1|3|8.1|250|1
 Herbata z prądem|45|0|0|4.3|250|1
 Napój owsiany z kakao|57|1.4|1.7|9.6|250|1
 Fasolka szparagowa z migdałami|110|3.4|8|8.5|180|1
-Piernik staropolski|368|5.6|9.8|64.2|80|1
+Piernik staropolski|351|5.6|9.8|60.1|80|1
 Mrowisko|394|6.8|18.7|50.8|80|1
 Prażuchy (fusie)|142|3.7|3|25.3|300|1
 Kugel ziemniaczany|132|3.5|4.6|19.7|250|1

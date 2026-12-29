@@ -105,7 +105,6 @@
 2708570|Tamale|
 2706794|Kurczak generała Tso|300
 2710672|Black Russian|
-2710628|Bloody Mary|
 2710637|Manhattan (koktajl)|
 2710650|Wódka z sokiem pomarańczowym|
 2705701|Trifle|

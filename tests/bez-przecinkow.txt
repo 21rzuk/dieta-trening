@@ -119,7 +119,7 @@ owsianka świeże truskawki|Owsianka na mleku 300 + Truskawki 150
 jogurt suszone śliwki|Jogurt naturalny 150 + Śliwki suszone 30
 piwo słone orzeszki|Piwo jasne 500 + Orzeszki ziemne 30
 piwo solone orzeszki|Piwo jasne 500 + Orzeszki ziemne 30
-frytki czosnkowy sos|Frytki pieczone 150 + Sos czosnkowy 20
+frytki czosnkowy sos|Frytki 150 + Sos czosnkowy 20
 nuggetsy słodki sos|Nuggetsy z kurczaka 110 + Sos słodki chili 20
 herbata zielona kruche ciastko|Herbata zielona 259 + Ciastka maślane 20
 kawa kruche ciastko|Kawa czarna 250 + Ciastka maślane 20
@@ -170,7 +170,7 @@ kanapka nutella|Chleb pszenny 35 + Krem czekoladowo-orzechowy 20
 kanapka sałatka|Kanapka z szynką i serem 120 + Sałatka jarzynowa 150
 kanapka sałata|Chleb pszenny 35 + Sałata 50
 kanapka kabanos|Chleb pszenny 35 + Kabanosy 30
-kanapka frytki|Kanapka z szynką i serem 120 + Frytki pieczone 150
+kanapka frytki|Kanapka z szynką i serem 120 + Frytki 150
 kanapka drożdżówka|Kanapka z szynką i serem 120 + Drożdżówka 90
 kanapki kawa|Kanapka z szynką i serem 120 + Kawa czarna 250
 jajecznica kanapka|Jajecznica na maśle 150 + Kanapka z szynką i serem 120
@@ -272,7 +272,7 @@ płatki migdałowe|Migdały 30
 schabowy sos ziemniaki|Kotlet schabowy panierowany 150 + Sos pieczeniowy 80 + Ziemniaki 250
 czosnkowy sos|Sos czosnkowy 20
 mielony sos ziemniaki|Kotlet mielony 120 + Sos pieczeniowy 80 + Ziemniaki 250
-frytki sos|Frytki pieczone 150 + Sos czosnkowy 20
+frytki sos|Frytki 150 + Sos czosnkowy 20
 stek sos|Stek wołowy 200 + Sos czosnkowy 20
 golonka kapusta ziemniaki|Golonka pieczona 350 + Kapusta zasmażana 150 + Ziemniaki 250
 wrap kurczak kapusta sos|Wrap z kurczakiem 200 + Kapusta biała 100 + Sos czosnkowy 20
@@ -294,7 +294,7 @@ kotlet sojowy|Kotlet sojowy suchy 25
 kotlet z kurczaka ryż|Kotlet z piersi kurczaka panierowany 150 + Ryż biały ugotowany 200
 filet z kurczaka ryż|Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200
 filet drobiowy ryż surówka|Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200 + Surówka z kapusty (coleslaw) 150
-stek wołowy frytki|Stek wołowy 200 + Frytki pieczone 150
+stek wołowy frytki|Stek wołowy 200 + Frytki 150
 ciasto drożdżowe kawa|Drożdżówka 90 + Kawa czarna 250
 ciasto marchewkowe herbata|Ciasto marchewkowe 100 + Herbata czarna 250
 ciasto kruche|Ciasto kruche (spód) surowe 100
@@ -317,7 +317,7 @@ dwie parówki hot dog|Parówki 100 + Hot dog 150
 jabłko kompot|Jabłko 180 + Kompot z jabłek 250
 szynka zupa|Szynka 30 + Zupa pomidorowa 400
 kurczak sałatka|Pierś z kurczaka pieczona 150 + Sałatka jarzynowa 150
-frytki kebab|Frytki pieczone 150 + Kebab w tortilli 400
+frytki kebab|Frytki 150 + Kebab w tortilli 400
 kapusta młoda|Młoda kapusta 150
 młoda kapusta|Młoda kapusta 150
 kapusta biała|Kapusta biała 100
@@ -345,7 +345,7 @@ schabowy ziemniaki ziemniaków było 300 g|Kotlet schabowy panierowany 150 + Zie
 pomidorowa schabowy ziemniaki nie pomidorowa tylko ogórkowa|Zupa ogórkowa 350 + Kotlet schabowy panierowany 150 + Ziemniaki 250
 pomidorowa schabowy ziemniaki kompot nie kompot tylko woda|Zupa pomidorowa 400 + Kotlet schabowy panierowany 150 + Ziemniaki 250 + Woda 250
 rosół mielony ziemniaki buraczki nie buraczki tylko mizeria|Rosół z makaronem 400 + Kotlet mielony 120 + Ziemniaki 250 + Mizeria 150
-na obiad schabowy ziemniaki i surówka a nie ziemniaki tylko frytki|Kotlet schabowy panierowany 150 + Frytki pieczone 150 + Surówka z kapusty (coleslaw) 150
+na obiad schabowy ziemniaki i surówka a nie ziemniaki tylko frytki|Kotlet schabowy panierowany 150 + Frytki 150 + Surówka z kapusty (coleslaw) 150
 schabowy kotlet ziemniaki nie ziemniaki tylko kasza|Kotlet schabowy panierowany 150 + Kasza gryczana ugotowana 150
 schabowy ziemniaki nie było ziemniaków tylko kasza|Kotlet schabowy panierowany 150 + Kasza gryczana ugotowana 150
 ruskie sałatka kompot nie sałatka tylko surówka|Pierogi ruskie 300 + Surówka z kapusty (coleslaw) 150 + Kompot z jabłek 250
@@ -362,10 +362,10 @@ zupa chleb zupy było pół talerza|Zupa pomidorowa 175 + Chleb pszenny 35
 pizza z szynką a do tego frytki nie jednak sałatka|Pizza z szynką i pieczarkami 300 + Sałatka jarzynowa 150
 pizza z szynką do tego frytki nie jednak sałatka|Pizza z szynką i pieczarkami 300 + Sałatka jarzynowa 150
 pizza do tego frytki nie jednak ziemniaki|Pizza margherita 300 + Ziemniaki 250
-pizza do tego frytki|Pizza margherita 300 + Frytki pieczone 150
+pizza do tego frytki|Pizza margherita 300 + Frytki 150
 pizza do tego frytki przepraszam ziemniaki|Pizza margherita 300 + Ziemniaki 250
 pizza i do tego frytki nie jednak ziemniaki|Pizza margherita 300 + Ziemniaki 250
-schabowy do tego ziemniaki nie jednak frytki|Kotlet schabowy panierowany 150 + Frytki pieczone 150
+schabowy do tego ziemniaki nie jednak frytki|Kotlet schabowy panierowany 150 + Frytki 150
 schabowy z ziemniakami do tego cola nie jednak woda|Kotlet schabowy panierowany 150 + Ziemniaki 250 + Woda 250
 owsianka do tego banan nie jednak jabłko|Owsianka na mleku 300 + Jabłko 180
 owsianka potem banan nie jednak jabłko|Owsianka na mleku 300 + Jabłko 180
@@ -416,7 +416,7 @@ herbata zielona jabłko nie jednak banan|Herbata zielona 259 + Banan 120
 pierogi ruskie kompot nie jednak woda|Pierogi ruskie 300 + Woda 250
 dwa jajka chleb nie trzy jajka|Chleb pszenny 35 + Jajko 150
 dwa jajka chleb nie jednak trzy jajka|Chleb pszenny 35 + Jajko 150
-schabowy ziemniaki surówka nie jednak frytki|Kotlet schabowy panierowany 150 + Surówka z kapusty (coleslaw) 150 + Frytki pieczone 150
+schabowy ziemniaki surówka nie jednak frytki|Kotlet schabowy panierowany 150 + Surówka z kapusty (coleslaw) 150 + Frytki 150
 schabowy ryż kompot nie jednak ziemniaki|Kotlet schabowy panierowany 150 + Kompot z jabłek 250 + Ziemniaki 250
 schabowy ziemniaki kompot nie jednak dwa kompoty|Kotlet schabowy panierowany 150 + Ziemniaki 250 + Kompot z jabłek 500
 kawa jajecznica bułka nie jednak herbata|Jajecznica na maśle 150 + Bułka kajzerka 60 + Herbata czarna 250
@@ -432,7 +432,7 @@ jajecznica z boczkiem dwie kromki|Jajecznica z boczkiem 150 + Chleb pszenny 70
 szklanka mleka owsianego banan|Napój owsiany 250 + Banan 120
 łyżka masła orzechowego kefir|Masło orzechowe 16 + Kefir 250
 plaster sera żółtego chleb|Ser żółty gouda 20 + Chleb pszenny 35
-kebab rollo frytki|Rollo kebab 300 + Frytki pieczone 150
+kebab rollo frytki|Rollo kebab 300 + Frytki 150
 surówka z marchewki bajgiel ketchup|Surówka z marchewki i jabłka 150 + Bajgiel 85 + Ketchup 20
 bataty makaron z sosem sałatka|Bataty 200 + Makaron z sosem pomidorowym 350 + Sałatka jarzynowa 150
 koktajl kawa|Koktajl bananowy na mleku 300 + Kawa czarna 250

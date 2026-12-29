@@ -33,7 +33,8 @@ Barszcz ukraiński|350|92|Woda 1500; Burak surowy 300; Ziemniaki surowe 250; Kap
 Chłodnik litewski|300|100|Kefir 1000; Burak gotowany 300; Ogórek ze skórką 200; Rzodkiewka 100; Koperek 20; Szczypiorek 20; Jajko na twardo 150
 Flaki wołowe (zupa)|350|90|Bulion wołowy 1200; Flaki wołowe surowe 600; Marchew surowa 150; Seler korzeniowy surowy 80; Majeranek 5; Mąka pszenna 20; Masło 20
 Zupa ziemniaczana|350|92|Woda 1500; Ziemniaki surowe 600; Marchew surowa 100; Cebula surowa 80; Boczek wędzony surowy 80; Śmietana 18% 100; Majeranek 3
-Kotlet mielony|120|85|Mięso mielone wieprzowe surowe 500; Jajko 55; Bułka tarta 60; Cebula surowa 80; Olej rzepakowy 40
+# Mielony: 500 g surowego mięsa po usmażeniu waży ok. 360 g, część tłuszczu zostaje na patelni (dlatego mięso smażone, nie surowe)
+Kotlet mielony|120|95|Mięso mielone wieprzowe smażone 360; Jajko 55; Bułka tarta 60; Woda 60; Cebula surowa 80; Olej rzepakowy 25
 Kotlet de volaille|150|85|Pierś z kurczaka surowa 500; Masło 60; Jajko 55; Bułka tarta 80; Mąka pszenna 30; Olej rzepakowy 60
 Kotlet z piersi kurczaka panierowany|150|85|Pierś z kurczaka surowa 500; Jajko 55; Bułka tarta 70; Mąka pszenna 30; Olej rzepakowy 50
 Schab pieczony ze śliwką|150|75|Schab surowy 1000; Suszone śliwki 100; Olej rzepakowy 20
@@ -50,7 +51,7 @@ Leczo bez kiełbasy|300|85|Papryka czerwona surowa 400; Papryka żółta 200; Cu
 Kurczak w sosie śmietanowym|250|85|Pierś z kurczaka surowa 600; Pieczarki surowe 250; Cebula surowa 100; Śmietana 18% 200; Mąka pszenna 15; Olej rzepakowy 20
 Kurczak curry z ryżem|350|90|Pierś z kurczaka surowa 500; Ryż biały długoziarnisty suchy 250; Woda 500; Mleko kokosowe z puszki 400; Cebula surowa 100; Curry (przyprawa) 10; Olej rzepakowy 20
 Udko pieczone z ziemniakami|400|75|Udko z kurczaka ze skórą surowe 800; Ziemniaki surowe 800; Olej rzepakowy 40; Papryka słodka mielona 5
-Kurczak pieczony (cały)|200|75|Kurczak ze skórą surowy 1500; Olej rzepakowy 20
+Kurczak pieczony (cały)|200|100|Kurczak ze skórą pieczony 1000; Olej rzepakowy 10
 Wątróbka smażona z cebulą|200|80|Wątróbka drobiowa surowa 500; Cebula surowa 200; Mąka pszenna 20; Olej rzepakowy 30
 Żeberka pieczone w miodzie|250|70|Żeberka wieprzowe surowe 1000; Miód 60; Sos sojowy 30; Czosnek 10
 Golonka pieczona|350|70|Szynka wieprzowa surowa (udziec) 1000; Olej rzepakowy 10
@@ -126,7 +127,7 @@ Makaron z sosem pomidorowym|350|100|Makaron ugotowany 250; Sos do spaghetti (mar
 Makaron carbonara|350|100|Makaron ugotowany 280; Boczek wędzony smażony 50; Jajko 50; Parmezan 25
 Makaron ze szpinakiem i fetą|300|100|Makaron ugotowany 250; Szpinak surowy 100; Feta 50; Śmietana 12% 50; Czosnek 5; Oliwa z oliwek 10
 Makaron z kurczakiem w sosie śmietanowym|350|100|Makaron ugotowany 220; Pierś z kurczaka smażona 100; Śmietana 18% 60; Pieczarki smażone 50
-Lasagne|350|90|Makaron suchy 250; Wołowina mielona 20% surowa 500; Sos do spaghetti (marinara) 600; Sos beszamelowy 500; Mozzarella twarda (do pizzy) 200; Parmezan 50
+Lasagne|350|92|Makaron suchy 250; Wołowina mielona 20% surowa 400; Passata pomidorowa 800; Cebula surowa 100; Marchew surowa 80; Oliwa z oliwek 15; Sos beszamelowy 600; Mozzarella twarda (do pizzy) 150; Parmezan 30
 Risotto z kurczakiem|350|90|Ryż do sushi (krótkoziarnisty) suchy 250; Bulion drobiowy (rosół) 900; Pierś z kurczaka surowa 300; Cebula surowa 80; Parmezan 50; Masło 30; Pieczarki surowe 150
 Ryż z warzywami i jajkiem (smażony)|300|95|Ryż biały długoziarnisty ugotowany 500; Jajko 110; Groszek z marchewką mrożony gotowany 200; Sos sojowy 30; Olej rzepakowy 30
 Kurczak słodko-kwaśny z ryżem|350|95|Pierś z kurczaka surowa 400; Ryż biały długoziarnisty ugotowany 600; Papryka czerwona surowa 150; Ananas z puszki (w soku) 150; Sos słodko-kwaśny 200; Mąka ziemniaczana 20; Olej rzepakowy 30
@@ -152,7 +153,7 @@ Koktajl bananowy na mleku|300|100|Mleko 2% 250; Banan 118; Miód 10
 Koktajl truskawkowy z jogurtem|300|100|Jogurt naturalny 200; Truskawki 150; Miód 10
 Koktajl białkowy z bananem|400|100|Mleko 2% 300; Odżywka białkowa (WPC) 30; Banan 118
 Herbata z cukrem|250|100|Herbata czarna 250; Cukier 8
-Kawa z mlekiem i cukrem|250|100|Kawa czarna 200; Mleko 2% 50; Cukier 5
+Kawa z mlekiem i cukrem|250|100|Kawa czarna 125; Mleko 2% 120; Cukier 5
 Kakao na mleku domowe|250|100|Mleko 2% 250; Kakao 8; Cukier 10
 Kanapka z masłem orzechowym i bananem|120|100|Chleb pszenny 60; Masło orzechowe kremowe 20; Banan 60
 Grzanki z czosnkiem|50|90|Bagietka 100; Masło 20; Czosnek 5

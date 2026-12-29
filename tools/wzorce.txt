@@ -1,0 +1,461 @@
+# Wartości do porównania dla rzeczy, które ludzie wpisują najczęściej (100 najczęstszych i popularne dania), stan na 29 grudnia 2026.
+# Sprawdza je tests/wartosci.js: różnica ponad 15% kalorii albo makro musi być poprawiona albo opisana.
+# = nazwa w bazie
+# SR/FN/FO: tabele USDA FoodData Central (SR Legacy 2018, FNDDS 2021-2023, Foundation 2025; domena publiczna CC0), dalej fdc_id
+# PL: mediana z etykiet polskich produktów w produkty.txt (Open Food Facts, ODbL), dalej liczba produktów
+# źródło|kcal|białko|tłuszcz|węglowodany|błonnik na 100 g|opis. W tabelach USDA węglowodany są razem z błonnikiem, na etykietach bez.
+# ! największa dopuszczona różnica kalorii w % do najbliższego źródła|dlaczego się różni
+# Bez USDA i etykiet nie ma tu nic: tabel z książek i z innych aplikacji nie wolno przepisywać.
+= Chleb pszenny
+SR 174924|266|8.8|3.3|49.4|2.7|Bread, white, commercially prepared (includes soft bread crumbs)
+FN 2707598|267|9.4|3.6|49.2|2.3|Bread, white
+SR 172675|272|10.8|2.4|51.9|2.2|Bread, french or vienna (includes sourdough)
+PL 8|257.5|8.7|1.5|49.1||etykiety
+= Jabłko
+SR 171688|52|0.3|0.2|13.8|2.4|Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)
+FN 2709215|61|0.2|0.1|14.8|2.1|Apple, raw
+= Pomidor
+SR 170457|18|0.9|0.2|3.9|1.2|Tomatoes, red, ripe, raw, year round average
+FN 2709719|20|0.8|0.3|4|1.2|Tomatoes, raw
+= Jogurt naturalny
+SR 171284|61|3.5|3.2|4.7|0|Yogurt, plain, whole milk
+FN 2705417|63|5.2|1.6|7|0|Yogurt, NS as to type of milk, plain
+PL 85|65|4.3|3|5.2||etykiety
+= Banan
+SR 173944|89|1.1|0.3|22.8|2.6|Bananas, raw
+FN 2709224|97|0.7|0.3|22.7|1.7|Banana, raw
+= Ser żółty gouda
+SR 171241|356|24.9|27.4|2.2|0|Cheese, gouda
+FN 2705717|356|24.9|27.4|2.2|0|Cheese, Gouda or Edam
+PL 139|344|25|26|0.1||etykiety
+= Pierś z kurczaka pieczona
+SR 171477|165|31|3.6|0|0|Chicken, broilers or fryers, breast, meat only, cooked, roasted
+FN 2705956|161|30.2|3.5|0|0|Chicken breast, baked, broiled, or roasted, skin not eaten, from raw
+= Jajko
+SR 171287|143|12.6|9.5|0.7|0|Egg, whole, raw, fresh
+FN 2707152|143|12.4|10|1|0|Egg, whole, raw
+PL 55|139.1|12.5|9.7|0.6||etykiety
+= Ogórek
+SR 168409|15|0.7|0.1|3.6|0.5|Cucumber, with peel, raw
+FO 2346406|13.9|0.6|0.2|3||Cucumber, with peel, raw
+FN 2709784|16|0.6|0.2|3|0.5|Cucumber, raw
+= Serek wiejski
+SR 172179|98|11.1|4.3|3.4|0|Cheese, cottage, creamed, large or small curd
+FN 2705748|103|11.6|4.2|4.6|0|Cheese, cottage, creamed, large or small curd
+= Szynka
+SR 173863|107|16.9|4|0.7|0|Ham, sliced, pre-packaged, deli meat (96%fat free, water added)
+SR 173864|164|16.6|8.8|3.6|1.3|Ham, sliced, regular (approximately 11% fat)
+FN 2706206|101|16.7|3.7|0.3|0|Ham, prepackaged or deli, luncheon meat
+PL 156|130|19.7|4.9|1||etykiety
+= Kawa czarna
+SR 171890|1|0.1|0|0|0|Beverages, coffee, brewed, prepared with tap water
+FN 2710375|1|0.1|0|0|0|Coffee, brewed
+= Sałata
+SR 169249|15|1.4|0.1|2.9|1.3|Lettuce, green leaf, raw
+FN 2709789|20|0.9|0.1|3.7|1.3|Lettuce, raw
+SR 168429|13|1.4|0.2|2.2|1.1|Lettuce, butterhead (includes boston and bibb types), raw
+= Ziemniaki
+SR 170440|86|1.7|0.1|20|1.8|Potatoes, boiled, cooked without skin, flesh, without salt
+SR 170026|77|2|0.1|17.5|2.1|Potatoes, flesh and skin, raw
+FN 2709388|93|1.9|0.1|21.5|1.5|Potato, boiled, from fresh, peel not eaten, no added fat
+= Płatki owsiane
+SR 173904|379|13.2|6.5|67.7|10.1|Cereals, oats, regular and quick, not fortified, dry
+FN 2708489|379|13.2|6.5|67.7|10.1|Oats, raw
+PL 70|372|13|6.8|60||etykiety
+= Herbata czarna
+SR 173227|1|0|0|0.3|0|Beverages, tea, black, brewed, prepared with tap water
+FN 2710488|1|0|0|0.3|0|Tea, hot, leaf, black
+= Makaron ugotowany
+SR 169737|158|5.8|0.9|30.9|1.8|Pasta, cooked, enriched, without added salt
+FN 2708357|157|5.8|0.9|30.7|1.8|Pasta, cooked
+= Owsianka na mleku
+FN 2708383|116|5.6|3.2|16.2|1.7|Oatmeal, regular or quick, made with milk, no added fat
+FN 2708385|95|3.4|2.7|14.4|1.8|Oatmeal, regular or quick, made with non-dairy milk, no added fat
+= Ryż biały ugotowany
+SR 168878|130|2.7|0.3|28.2|0.4|Rice, white, long-grain, regular, enriched, cooked
+FN 2708408|129|2.7|0.3|28|0.4|Rice, white, cooked, no added fat
+= Mleko 2%
+SR 171267|50|3.3|2|4.8|0|Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D
+FN 2705386|50|3.4|1.9|4.9|0|Milk, reduced fat (2%)
+PL 30|50|3.2|2|4.7||etykiety
+= Papryka czerwona
+SR 170108|26|1|0.3|6|2.1|Peppers, sweet, red, raw
+FN 2709801|31|0.9|0.1|6.7|1.2|Peppers, sweet, red, raw
+= Sok pomarańczowy
+SR 169098|45|0.7|0.2|10.4|0.2|Orange juice, raw (Includes foods for USDA's Food Distribution Program)
+FN 2709186|47|0.8|0.3|10.2|0.3|Orange juice, 100%, NFS
+PL 26|43.1|0.6|0.1|9.6||etykiety
+= Cebula
+SR 170000|40|1.1|0.1|9.3|1.7|Onions, raw
+FN 2709795|38|0.9|0.1|8.5|1.7|Onions, raw
+= Chleb pszenno-razowy
+SR 172688|252|12.4|3.5|42.7|6|Bread, whole-wheat, commercially prepared
+FO 335240|254|12.3|3.5|43.1|6|Bread, whole-wheat, commercially prepared
+FN 2707709|254|12.3|3.5|43.1|6|Bread, whole wheat
+PL 28|227.5|6.4|1.6|43||etykiety
+= Masło
+SR 173410|717|0.8|81.1|0.1|0|Butter, salted
+FN 2710155|743|0.8|82.2|0.1|0|Butter, stick
+PL 55|745|0.7|82|0.7||etykiety
+= Rzodkiewka
+SR 169276|16|0.7|0.1|3.4|1.6|Radishes, raw
+= Herbata zielona
+SR 171917|1|0.2|0|0|0|Beverages, tea, green, brewed, regular
+FN 2710490|1|0.2|0|0|0|Tea, hot, leaf, green
+= Sałatka jarzynowa
+FN 2709532|157|2|9.4|16.2|1.3|Potato salad with egg, made with mayonnaise
+SR 169269|143|2.7|8.2|11.2|1.3|Potato salad, home-prepared
+PL 42|188|2.2|14.5|8.6||etykiety
+= Omlet
+SR 172185|154|10.6|11.7|0.6|0|Egg, whole, cooked, omelet
+FN 2707201|182|11.6|14.6|0.9|0|Egg omelet or scrambled egg, made with butter
+= Dżem
+SR 167706|151|0|0.1|37.6|1.5|Jams, preserves, marmalade, reduced sugar
+SR 169641|278|0.4|0.1|68.9|1.1|Jams and preserves
+PL 137|143|0.5|0.5|34||etykiety
+= Pieczarki
+SR 169251|22|3.1|0.3|3.3|1|Mushrooms, white, raw
+FN 2709793|31|2.9|0.3|4.1|1.7|Mushrooms, raw
+= Pomidorki koktajlowe
+SR 170457|18|0.9|0.2|3.9|1.2|Tomatoes, red, ripe, raw, year round average
+FN 2709719|20|0.8|0.3|4|1.2|Tomatoes, raw
+= Surówka z kapusty (coleslaw)
+SR 170300|153|0.9|9.9|14.9|1.9|Fast foods, coleslaw
+SR 169026|159|0.9|11.8|12.3|1.9|Restaurant, family style, coleslaw
+SR 170340|144|0.9|8.6|15.7|2|KFC, Coleslaw
+PL 15|110|1.3|7|9.5||etykiety
+! 30|przepis z majonezem i śmietaną; gotowe surówki mają więcej cukru i mniej tłuszczu, kalorie się zgadzają
+= Kawa z mlekiem
+FN 2710384|40|1.7|1.1|5.6|0|Coffee, cafe con leche
+FN 2710386|43|2.8|1.6|4.3|0|Coffee, Latte
+! 45|pół kawy, pół mleka 2%; w Żabka Cafe 30,5 kcal na 100 ml, tabela FNDDS opisuje kawę prawie na samym mleku
+= Szpinak
+SR 168462|23|2.9|0.4|3.6|2.2|Spinach, raw
+FN 2709614|27|2.9|0.6|2.4|1.6|Spinach, raw
+= Szczypiorek
+SR 169994|30|3.3|0.7|4.3|2.5|Chives, raw
+FN 2709781|30|3.3|0.7|4.3|2.5|Chives, raw
+= Naleśniki (same)
+FN 2708342|224|8.8|11.3|22|0.6|Crepe, plain
+! 20|przepis bez masła w cieście; amerykański naleśnik ma prawie dwa razy więcej tłuszczu
+= Kanapka z szynką i serem
+FN 2706965|213|14.1|7.5|22.4|1|Ham sandwich on white, with cheese
+FN 2706967|212|14.9|7.6|20.8|2.4|Ham sandwich on wheat, with cheese
+FN 2706969|210|14.6|8.1|19.7|0.9|Ham sandwich or sub, with cheese, restaurant
+PL 3|230|10.4|10.8|25||etykiety
+! 35|z masłem i bez warzyw; sztuka wychodzi podobnie: 341 kcal u nas, 288 kcal w FNDDS (135 g)
+= Zupa pomidorowa
+SR 174546|55|2.4|1.2|9.8|0.5|Soup, tomato, canned, prepared with equal volume low fat (2%) milk
+FN 2709757|19|0.7|0.4|3.6|0.9|Soup, tomato
+FN 2709759|34|0.6|0.3|7.7|0.6|Soup, tomato, canned
+PL 37|44.5|1.4|1.8|6.2||etykiety
+= Masło orzechowe
+FO 324860|597|22.5|51.1|22.3|4.8|Peanut butter, smooth style, with salt
+FN 2707537|598|22.2|51.4|22.3|5|Peanut butter
+PL 16|599.5|26.4|48|13||etykiety
+= Mieszanka warzyw mrożona
+SR 170471|72|3.3|0.5|13.5|4|Vegetables, mixed, frozen, unprepared
+SR 170472|65|2.9|0.1|13.1|4.4|Vegetables, mixed, frozen, cooked, boiled, drained, without salt
+FN 2710013|65|2.9|0.1|13.1|4.4|Classic mixed vegetables, frozen, cooked, no added fat
+PL 142|44.5|1.8|0.5|5.9||etykiety
+= Feta
+SR 173420|265|14.2|21.5|3.9|0|Cheese, feta
+FN 2705714|273|19.7|19.1|5.6|0|Cheese, Feta
+PL 12|276|16.5|23|0.7||etykiety
+= Sos czosnkowy
+FN 2710169|683|1.4|74|2.9|0.3|Garlic sauce
+SR 173592|430|1.3|44.5|5.9|0|Salad dressing, ranch dressing, regular
+PL 23|352|0.9|34|8.8||etykiety
+= Zioła prowansalskie
+SR 171328|265|9|4.3|68.9|42.5|Spices, oregano, dried
+SR 171317|233|23|4.1|47.8|37.7|Spices, basil, dried
+SR 170938|276|9.1|7.4|63.9|37|Spices, thyme, dried
+SR 171333|331|4.9|15.2|64.1|42.6|Spices, rosemary, dried
+= Jajecznica na maśle
+FN 2707201|182|11.6|14.6|0.9|0|Egg omelet or scrambled egg, made with butter
+SR 172187|149|10|11|1.6|0|Egg, whole, cooked, scrambled
+= Chleb żytni
+SR 172684|259|8.5|3.3|48.3|5.8|Bread, rye
+FN 2707755|259|8.5|3.3|48.3|5.8|Bread, rye
+SR 174918|250|8.7|3.1|47.5|6.5|Bread, pumpernickel
+FN 2707760|250|8.7|3.1|47.5|6.5|Bread, pumpernickel
+PL 69|228|5.8|2.8|41.8||etykiety
+= Pomarańcza
+SR 169097|47|0.9|0.1|11.8|2.4|Oranges, raw, all commercial varieties
+FN 2709171|50|0.9|0.1|11.8|2.2|Orange, raw
+= Twaróg chudy
+SR 172181|72|10.3|0.3|6.7|0|Cheese, cottage, nonfat, uncreamed, dry, large or small curd
+PL 49|88|18|0.3|3.5||etykiety
+= Kiwi
+SR 168153|61|1.1|0.5|14.7|3|Kiwifruit, green, raw
+FO 327046|58|1.1|0.4|14|3|Kiwifruit, green, raw
+FN 2709239|64|1.1|0.4|14|3|Kiwi fruit, raw
+= Marchew
+SR 170393|41|0.9|0.2|9.6|2.8|Carrots, raw
+FN 2709660|44|0.9|0.2|9.7|2.9|Carrots, raw
+= Pizza margherita
+SR 170317|268|10.4|12.3|29|2.2|Pizza, cheese topping, regular crust, frozen, cooked
+FN 2708614|266|11.4|9.7|33.3|2.3|Pizza, cheese, from restaurant or fast food, NS as to type of crust
+SR 173292|266|11.4|9.7|33.3|2.3|Fast Food, Pizza Chain, 14" pizza, cheese topping, regular crust
+PL 16|223.4|8.8|6|32.5||etykiety
+= Chleb pełnoziarnisty
+SR 172688|252|12.4|3.5|42.7|6|Bread, whole-wheat, commercially prepared
+FO 335240|254|12.3|3.5|43.1|6|Bread, whole-wheat, commercially prepared
+FN 2707709|254|12.3|3.5|43.1|6|Bread, whole wheat
+SR 168013|265|13.4|4.2|43.3|7.4|Bread, multi-grain (includes whole-grain)
+PL 35|249|7.8|5|40||etykiety
+= Orzechy włoskie
+SR 170187|654|15.2|65.2|13.7|6.7|Nuts, walnuts, english
+FN 2707531|730|14.6|69.7|10.9|5.2|Walnuts, excluding honey roasted
+PL 23|686|16|64|9.4||etykiety
+= Owoce mieszane
+FN 2709287|59|0.6|0.2|13.9|1.5|Fruit salad, fresh or raw, excluding citrus fruits, no dressing
+FN 2709288|56|0.7|0.2|13.5|1.7|Fruit salad, fresh or raw, including citrus fruits, no dressing
+= Szynka drobiowa
+FN 2706208|98|17.4|1.9|2.9|0|Chicken, prepackaged or deli, luncheon meat
+FN 2706217|106|14.8|3.8|2.2|0|Turkey ham, prepackaged or deli, luncheon meat
+SR 168092|134|19.6|5.8|0.9|0|Ham, turkey, sliced, extra lean, prepackaged or deli
+PL 30|107|19|2.2|2.1||etykiety
+= Naleśniki z serem
+FN 2708037|188|4.6|7.1|26.6|1.2|Crepe, fruit filled
+PL 28|168|7.9|3.7|26||etykiety
+= Parówki
+SR 172968|290|10.3|25.8|4.2|0|Frankfurter, meat
+SR 173875|277|9.7|24.2|5|0|Frankfurter, meat and poultry, unheated
+FN 2706197|378|21.1|31.6|0.7|0|Salami, made from any type of meat, reduced sodium
+PL 81|276|14|24|1.5||etykiety
+= Frytki pieczone
+SR 169264|158|2.8|5.5|25.6|2|Potatoes, french fried, all types, salt added in processing, frozen, home-prepared, oven h
+SR 170118|168|2.7|5.2|28.7|2.6|Potatoes, french fried, all types, salt not added in processing, frozen, oven-heated
+FN 2709460|158|2.8|5.5|25.6|2|Potato, french fries, from frozen, baked
+= Kiełbasa śląska
+SR 172954|301|12.1|26.6|2|0|Sausage, Polish, pork and beef, smoked
+FN 2706188|337|12.4|29.7|5|0|Polish sausage
+PL 60|245.5|15|19.5|1.6||etykiety
+= Bułka kajzerka
+SR 175031|293|9.9|4.3|52.7|2.3|Rolls, hard (includes kaiser)
+= Czekolada mleczna
+SR 167587|535|7.7|29.7|59.4|3.4|Candies, milk chocolate
+PL 48|539.5|6.3|32|56||etykiety
+= Czekolada gorzka 70%
+SR 170273|598|7.8|42.6|45.9|10.9|Chocolate, dark, 70-85% cacao solids
+SR 170272|579|6.1|38.3|52.4|8|Chocolate, dark, 60-69% cacao solids
+PL 14|549|9.4|39|32||etykiety
+= Awokado
+SR 171705|160|2|14.7|8.5|6.7|Avocados, raw, all commercial varieties
+FN 2709223|160|2|14.7|8.5|6.7|Avocado, raw
+= Kefir
+SR 170904|43|3.8|1|4.8|0|Kefir, lowfat, plain, LIFEWAY
+FN 2705394|52|3.6|1|7.5|0|Kefir
+PL 53|48|3.4|1.5|4.7||etykiety
+= Buraczki zasmażane
+SR 170479|73|0.8|0.1|18.2|2.5|Beets, harvard, canned, solids and liquids
+SR 170480|65|0.8|0.1|16.3|0.8|Beets, pickled, canned, solids and liquids
+PL 13|84|1.3|2|13||etykiety
+= Twarożek ze szczypiorkiem
+SR 169078|95|10.9|4.2|3|0.1|Cheese, cottage, with vegetables
+FN 2705752|79|9.8|2|5.6|0.7|Cheese, cottage, with vegetables
+PL 11|115|9|7|3.5||etykiety
+= Grejpfrut
+SR 174673|42|0.8|0.1|10.7|1.6|Grapefruit, raw, pink and red, all areas
+FN 2709165|42|0.8|0.1|10.7|1.6|Grapefruit, raw
+SR 173033|32|0.6|0.1|8.1|1.1|Grapefruit, raw, pink and red and white, all areas
+= Pomidory suszone
+SR 169384|213|5.1|14.1|23.3|5.8|Tomatoes, sun-dried, packed in oil, drained
+PL 41|211|3.9|14|9.8||etykiety
+! 15|kalorie i tłuszcz zgodne; węglowodany z tabeli USDA są z błonnikiem i większe niż na polskich etykietach
+= Mango
+SR 169910|60|0.8|0.4|15|1.6|Mangos, raw
+FN 2709242|60|0.8|0.4|15|1.6|Mango, raw
+= Borówki
+SR 171711|57|0.7|0.3|14.5|2.4|Blueberries, raw
+FN 2709275|64|0.7|0.3|14.6|2.4|Blueberries, raw
+FO 2263889|57.4|0.7|0.3|14.6||Blueberries, raw
+FO 2346411|57.4|0.7|0.3|14.6||Blueberries, raw
+= Brokuł
+SR 170379|34|2.8|0.4|6.6|2.6|Broccoli, raw
+FN 2709643|39|2.6|0.3|6.3|2.4|Broccoli, raw
+FO 321900|32|2.6|0.3|6.3|2.4|Broccoli, raw
+FO 747447|31|2.6|0.3|6.3|2.4|Broccoli, raw
+= Miód
+SR 169640|304|0.3|0|82.4|0.2|Honey
+FN 2710281|304|0.3|0|82.4|0.2|Honey
+PL 51|329|0.5|0|80.4||etykiety
+= Kapusta biała
+SR 169975|25|1.3|0.1|5.8|2.5|Cabbage, raw
+FN 2709773|31|1|0.2|6.4|2.5|Cabbage, green, raw
+FO 2346407|27.9|1|0.2|6.4||Cabbage, green, raw
+= Ketchup
+SR 168556|101|1|0.1|27.4|0.3|Catsup
+FN 2709733|109|1.1|0.3|27.1|0.3|Ketchup
+PL 156|102|1.5|0.5|22||etykiety
+= Czosnek
+SR 169230|149|6.4|0.5|33.1|2.1|Garlic, raw
+FN 2709786|143|6.6|0.4|28.2|2.7|Garlic, raw
+FO 1104647|143|6.6|0.4|28.2|2.7|Garlic, raw
+= Sałatka grecka
+FN 2709830|48|2.8|2.3|4.3|1.5|Greek Salad, no dressing
+PL 4|71|2|3.7|4.5||etykiety
+! 105|u nas z oliwą i fetą; tabela FNDDS podaje sałatkę bez sosu, gotowe z oliwą w sklepach mają 116-136 kcal
+= Łosoś
+SR 175167|208|20.4|13.4|0|0|Fish, salmon, Atlantic, farmed, raw
+PL 123|203|20|13|0||etykiety
+= Mięso garmażeryjne
+SR 167902|263|16.9|21.2|0|0|Pork, fresh, ground, raw
+= Musli
+SR 171646|489|13.7|24.3|53.9|8.9|Cereals ready-to-eat, granola, homemade
+PL 156|393|9.9|10|60.5||etykiety
+= Twaróg półtłusty
+FN 2705749|148|11|9.7|4.3|0|Cottage cheese, farmer's
+PL 75|120|17|4|3.7||etykiety
+= Arbuz
+SR 167765|30|0.6|0.1|7.5|0.4|Watermelon, raw
+FN 2709270|30|0.6|0.1|7.5|0.4|Watermelon, raw
+= Lody śmietankowe
+SR 167575|207|3.5|11|23.6|0.7|Ice creams, vanilla
+FN 2705630|207|3.5|11|23.6|0.7|Ice cream, vanilla
+PL 56|230.6|3.3|12|25.9||etykiety
+= Zupa jarzynowa
+FN 2710113|27|0.8|0.5|5.1|1|Soup, vegetable
+FN 2710112|38|1.1|0.4|7.6|1.2|Soup, vegetable, canned, reduced sodium
+FN 2710111|38|1.1|0.4|7.6|1.2|Soup, vegetable, canned
+PL 14|37.5|2.1|0.5|4.7||etykiety
+= Chleb tostowy
+SR 174925|290|9|4|54.5|2.9|Bread, white, commercially prepared, toasted
+SR 174924|266|8.8|3.3|49.4|2.7|Bread, white, commercially prepared (includes soft bread crumbs)
+FN 2707598|267|9.4|3.6|49.2|2.3|Bread, white
+PL 31|259|8.2|3|50||etykiety
+= Kasza gryczana ugotowana
+SR 170686|92|3.4|0.6|19.9|2.7|Buckwheat groats, roasted, cooked
+= Tuńczyk w sosie własnym
+SR 171986|116|25.5|0.8|0|0|Fish, tuna, light, canned in water, without salt, drained solids
+FO 334194|90|19|0.9|0.1||Fish, tuna, light, canned in water, drained solids
+PL 26|99.5|23.5|0.8|0||etykiety
+= Wafle ryżowe
+SR 170250|387|8.2|2.8|81.5|4.2|Snacks, rice cakes, brown rice, plain, unsalted
+PL 36|383|8.1|3.4|78||etykiety
+= Mandarynka
+SR 169105|53|0.8|0.3|13.3|1.8|Tangerines, (mandarin oranges), raw
+FN 2709175|53|0.8|0.3|13.3|1.8|Tangerine, raw
+= Oliwki
+SR 169096|145|1|15.3|3.8|3.3|Olives, pickled, canned or bottled, green
+SR 169094|116|0.8|10.9|6|1.6|Olives, ripe, canned (small-extra large)
+FN 2710089|145|1|15.3|3.8|3.3|Olives, green
+FN 2710090|116|0.8|10.9|6|1.6|Olives, black
+PL 54|145|0.9|15|0||etykiety
+= Brukselka
+SR 170383|43|3.4|0.3|8.9|3.8|Brussels sprouts, raw
+FN 2709772|43|3.4|0.3|8.9|3.8|Brussels sprouts, raw
+FO 2685575|48.8|4|0.6|9.6|4.8|Brussels sprouts, raw
+= Ogórek kiszony
+SR 168558|12|0.5|0.3|2.4|1|Pickles, cucumber, dill or kosher dill
+FO 324653|12|0.5|0.4|2|1|Pickles, cucumber, dill or kosher dill
+SR 169379|11|0.3|0.2|2.3|1.2|Pickles, cucumber, sour
+FN 2710078|14|0.5|0.4|2|1|Pickles, dill
+PL 55|10|0.6|0.1|1.2||etykiety
+= Bazylia świeża
+SR 172232|23|3.1|0.6|2.6|1.6|Basil, fresh
+FN 2709780|23|3.1|0.6|2.6|1.6|Basil, raw
+= Placki ziemniaczane
+FN 2709552|196|4.5|10.8|20.6|2.2|Potato pancake
+SR 170092|268|6.1|14.8|27.8|3.3|Potato pancakes
+PL 8|164|3.6|7.4|21||etykiety
+! 15|zgodne z tabelą; część etykiet to placki mrożone przed smażeniem, usmażone mają 214 kcal
+= Mleko kokosowe
+SR 170173|197|2|21.3|2.8||Nuts, coconut milk, canned (liquid expressed from grated meat and water)
+PL 8|192.5|1.2|18.9|3.4||etykiety
+= Pączek z nadzieniem
+SR 172759|340|5.9|18.7|39|0.9|Doughnuts, yeast-leavened, with jelly filling
+FN 2708074|390|4.9|18.2|52.3|1.9|Doughnut, jelly
+FN 2708075|363|5.2|18.9|42.9|1.7|Doughnut, custard-filled
+= Kotlet mielony
+SR 171638|286|14.4|22.2|8.1|2.3|Meatballs, frozen, Italian style
+FN 2706545|262|20.8|18.8|2.6|0.2|Chicken or turkey cake, patty, or croquette
+FN 2706581|196|17.3|10.5|7.2|0.4|Meat loaf made with beef and pork
+SR 167903|297|25.7|20.8|0|0|Pork, fresh, ground, cooked
+= Makrela pieczona
+SR 175120|262|23.9|17.8|0|0|Fish, mackerel, Atlantic, cooked, dry heat
+FN 2706264|237|24.9|14.3|0|0|Fish, mackerel, baked or broiled
+= Pierś z kurczaka smażona
+SR 171078|187|33.4|4.7|0.5|0|Chicken, broilers or fryers, breast, meat only, cooked, fried
+FN 2705972|176|29.6|5.5|0|0|Chicken breast, sauteed, skin not eaten
+= Ciecierzyca ugotowana
+SR 173757|164|8.9|2.6|27.4|7.6|Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt
+FN 2707416|163|8.8|2.6|27.3|7.6|Chickpeas, from dried, no added fat
+= Baton proteinowy
+FN 2708122|415|25|12.5|50.5|12.5|Nutrition bar (Snickers Marathon Protein Bar)
+FN 2708117|415|28|12|48.7|3.1|Nutrition bar (Balance Original Bar)
+FN 2708120|363|14.2|3.1|69.6|5.7|Nutrition bar (PowerBar)
+PL 30|398.5|26.5|15.3|32.2||etykiety
+= Rosół z makaronem
+FN 2709149|53|3.8|1.4|6.2|0.7|Soup, chicken noodle
+! 20|różnica 8 kcal na 100 g, w rosole amerykańskim jest więcej mięsa
+= Kotlet schabowy panierowany
+FN 2705870|229|25.1|10.6|7.2|0.4|Pork, chop, coated, lean and fat eaten
+FN 2705876|275|24.2|15.8|7.2|0.4|Pork, steak, coated
+= Bigos
+PL 13|84|3.9|5.2|4||etykiety
+! 35|domowy ma więcej mięsa niż ten ze słoika; z przepisu wychodzi 129 kcal, ze słoików 40-151
+= Pierogi ruskie
+SR 169779|195|5.3|6.1|29.6|0.9|Dumpling, potato- or cheese-filled, frozen
+PL 45|178|6.2|3.6|27||etykiety
+= Pierogi z mięsem
+PL 46|224.5|10.1|9.9|24.5||etykiety
+= Spaghetti bolognese
+FN 2708838|125|5.9|2.6|19.1|1.6|Pasta with tomato-based sauce and meat, home recipe
+FN 2708839|139|5.7|4.3|18.7|1.6|Pasta with tomato-based sauce and meat, ready-to-heat
+FN 2708837|178|5.4|9.2|17.7|1.5|Pasta with tomato-based sauce and meat, restaurant
+PL 13|126|6|2.7|15.7||etykiety
+! 15|między domowym (125) a restauracyjnym (178) z FNDDS
+= Żurek z kiełbasą i jajkiem
+PL 15|43|1.2|0.9|7.3||etykiety
+! 80|etykiety to żurek z małym dodatkiem kiełbasy i bez jajka; z przepisu wychodzi 87 kcal
+= Barszcz czerwony
+FN 2710105|20|0.5|0.4|3.9|0.8|Soup, borscht
+= Gulasz wołowy
+SR 173330|99|4.4|5.5|7.8|0.9|Beef stew, canned entree
+FN 2706379|156|21.6|7|1.6|0|Beef with gravy
+PL 4|106.5|12.6|4.5|5.8||etykiety
+= Gołąbki w sosie pomidorowym
+FN 2706620|114|8.3|5.1|8.8|1.3|Stuffed cabbage rolls with beef and rice
+PL 24|77|3.1|3|7.5||etykiety
+! 15|zgodne z tabelą; ze słoika mają mniej mięsa
+= Kebab w tortilli
+FN 2706962|184|11.2|6.8|18.8|1|Gyro sandwich
+PL 6|226.4|8.8|7.7|23||etykiety
+= Sernik
+FN 2707861|399|5.3|26.5|34.8|0.5|Cheesecake, plain
+SR 172711|321|5.5|22.5|25.5|0.4|Cake, cheesecake, commercially prepared
+PL 29|280|5.9|14|25||etykiety
+= Szarlotka
+SR 175012|265|2.4|12.5|37.1||Pie, apple, prepared from recipe
+FN 2707995|296|2.7|15.3|37.5|1.8|Pie, apple
+= Piwo
+SR 168746|43|0.5|0|3.5|0|Alcoholic beverage, beer, regular, all
+= Cola
+SR 174852|42|0|0.2|10.4|0|Beverages, carbonated, cola, regular
+FN 2710541|42|0|0.2|10.4|0|Soft drink, cola
+PL 69|42|0|0|10.5||etykiety
+= Lasagne
+FN 2708750|139|7.5|5|16.2|1.6|Lasagna with meat
+SR 173334|124|6.6|4.4|14.4|1.4|Lasagna with meat & sauce, frozen entree
+PL 24|143|7.2|7.2|12||etykiety
+= Kurczak curry z ryżem
+FN 2706438|116|5|4|15.1|1|Chicken curry with rice
+! 40|u nas z puszką mleka kokosowego, w FNDDS bez niego
+= Kotlet z piersi kurczaka panierowany
+FN 2705973|243|21.5|14.1|6|0.2|Chicken breast, fried, coated, skin / coating eaten, from raw
+FN 2705975|219|24.6|10|6|0.2|Chicken breast, fried, coated, prepared skinless, coating eaten, from raw
+FN 2705978|273|19.3|16.9|10.7|0.3|Chicken breast, fried, coated, skin / coating eaten, from fast food / restaurant
+= Burger wołowy
+FN 2706920|288|17.5|14.4|20.7|0.7|Hamburger, NFS
+FN 2706924|263|13.3|10.2|29.6|1.8|Hamburger (McDonalds)
+FN 2706932|288|17.5|14.4|20.7|0.7|Hamburger, on white bun, 1 medium patty
+= Kurczak pieczony (cały)
+SR 171450|239|27.3|13.6|0|0|Chicken, broilers or fryers, meat and skin, cooked, roasted
+FN 2705933|203|24.7|10.8|0|0|Chicken, NS as to part, baked, broiled, or roasted, skin eaten
+= Frytki
+FN 2709456|225|2.5|14.1|23.2|1.8|Potato, french fries, NFS
+= Dżem morelowy
+SR 167706|151|0|0.1|37.6|1.5|Jams, preserves, marmalade, reduced sugar
+PL 8|144|0.4|0.2|35||etykiety

@@ -1,121 +1,19 @@
-2502.6 serwuję claude/nastepna 2e3eafb
-2502.6 nowa wersja: 1.53.0
-2503.9 serwuję claude/wersja-1520 5408b40
-2503.9 --- 8. ikona na ekranie początkowym
-2505.0 serwuję claude/wersja-1520 5408b40
-2697.3 napisy menu 6:46@73,33 | DZIS@201,85 | 29 GRU H@199,116 | 1904@81,191 | KCAL DO CELU@81,224 | BIALKO@186,185 | Ttuszcz 0:/.70 g: Wegl.61 200:g@257,222 | 18 / 140 g@360,182 | SNIADANIE@62,322 | Skyr naturalny@82,375 | 96 kcal@325,329 | +@375,325 | 96@359,375 | 1111111@287,390 | + KOL@91,615 | Share@197,543 | Add to Bookmarks@247,585 | • Add Bookmark to...@233,627 | WAGA@41,677 | SNIA@103,676 | + New Tab@193,689 | New Private Tab@239,731 | DIET.@103,757 | Bookmarks@185,815 | All Tabs@301,814
-2720.6 napisy udostępnij 6:46@73,33 | DZIS@201,85 | 29 GRU #@199,116 | 1904@81,191 | KCAL DO CELU@81,224 | BIALKO@186,185 | Ttuszcz 0:/.70 g: Wegl.6 / 200:g@257,223 | 18 / 140 g@360,182 | SNIADANIE@62,322 | Skyr naturalny@82,375 | 96 kcal@325,329 | 150,@287,373 | 11111111@286,390 | +@375,325 | 96@359,375 | Szlif@128,511 | localhost@142,531 | Options ›@158,570 | News@69,702 | Reminders@157,701 | More@246,701 | Copy@68,826 | Add to@156,825 | Bookmarks@157,842 | Add to@245,825 | Reading List@245,843 | More@333,825
-2750.6 napisy więcej 6:47@74,34 | Szlif@122,101 | localhost@137,121 | Options >@152,160 | News@63,291 | Reminders@154,291 | More@247,291 | Copy@63,416 | Add to@154,416 | Bookmarks@155,431 | Add to@246,415 | Add@338,416 | Reading List@251,431 | Bookmark to...@335,431 | # Add to Favorites@115,491 | Ed Find on Page@103,541 | Add to Home Screen@149,591 | Markup@97,663 | Print@90,712 | Edit Actions@200,775
-2811.7 napisy dodaj 6:47@74,33 | Add to Home Screen@201,112 | Add@353,112 | Szlifl@108,182 | http://localhost:8123/@170,233 | Open as Web App@87,320 | An icon will be added to your Home Screen so you can@185,359 | quickly access this website.@104,376 | "Szlif"@66,564 | e@102,613 | t@181,611 | У@220,616 | U@259,614 | i@300,610 | a@41,668 | S@82,668 | d@121,666 | f@162,663 | 9@200,670 | h@240,665 | J@278,667 | Z@82,721 | V@199,721 | b@240,719 | n@278,721 | 123@52,774
-2834.9 ikona []
-2834.9 WYNIK 8 | ikona na ekranie początkowym | PRZERWANE ikona nie powstała
-2841.8 --- 1. przejście z 1.52.0, dobra sieć
-2843.0 serwuję claude/wersja-1520 5408b40
-2888.4 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-2890.8 serwuję claude/nastepna 2e3eafb
-2927.3 WYNIK 1 | otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":28088}
-2928.2 WYNIK 1 | nowa wersja | jest 1.53.0 po 1 s
-2948.5 pamięć {"dieta-trening-v2":{"kod":{"1.52.0":39,"1.53.0":134},"baza":["2026-12-29"],"skaner":true}}
-2975.8 WYNIK 1 | potem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20338}
-2987.1 WYNIK 1 | posiłek zdaniem | jest po 7 ms
-2989.3 WYNIK 1 | duża baza | jest po 7 ms
-2994.8 WYNIK 1 | trening | seria zapisana
-3023.3 --- 2. przejście z 1.52.0, sieć zawiesza się na jednym pliku
-3028.4 serwuję claude/wersja-1520 5408b40
-3182.6 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-3184.0 serwuję claude/nastepna 2e3eafb
-3211.5 WYNIK 2 | otwarcie, sieć milczy | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":19388}
-3215.0 pamięć {"dieta-trening-v2":{"kod":{"1.52.0":43,"1.53.0":46},"baza":["2026-12-23b"],"skaner":true},"szlif-poprzednia":{"kod":{"1.52.0":80},"baza":[],"skaner":false},"szlif-w-drodze":{"kod":{"1.53.0":97},"baza":[],"skaner":false}}
-3217.2 WYNIK 2 | posiłek zdaniem | jest po 3 ms
-3219.0 WYNIK 2 | duża baza | jest po 5 ms
-3234.0 WYNIK 2 | sieć odżyła przy otwartej stronie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]}
-3234.0 WYNIK 2 | nowa wersja sama | jest 1.53.0 po 0 s
-3260.7 WYNIK 2 | zamknięte i otwarte całkiem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":17681}
-3294.4 WYNIK 2 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22306}
-3294.9 WYNIK 2 | nowa wersja | jest 1.53.0 po 0 s
-3299.2 --- 3. przejście z 1.52.0, plik urwany w połowie
-3300.3 serwuję claude/wersja-1520 5408b40
-3344.7 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-3345.9 serwuję claude/nastepna 2e3eafb
-3379.2 WYNIK 3 | otwarcie, plik urywany | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":27195}
-3404.6 WYNIK 3 | potem bez sieci | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":16817}
-3425.8 WYNIK 3 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":16089}
-3425.8 WYNIK 3 | nowa wersja | jest 1.53.0 po 0 s
-3510.0 --- 4. przejście z 1.52.0, serwer milczy na wszystko
-3510.7 serwuję claude/wersja-1520 5408b40
-3548.1 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-3578.4 WYNIK 4 | przejście z 1.52.0, serwer milczy na wszystko | PRZERWANE Command failed: git fetch -q --depth 1 origin claude/nastepna
-fatal: unable to access 'https://github.com/21rzuk/dieta-trening/': Could not resolve host: github.com
-
-3672.5 --- 5. nowa wersja bez sieci
-3696.1 serwuję claude/nastepna a11c73f
-3747.2 telefon claude/nastepna {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.54.0":99},"baza":["2026-12-29"],"skaner":true}}
-3751.3 pamięć {"dieta-trening-v2":{"kod":{"1.54.0":99},"baza":["2026-12-29"],"skaner":true}}
-3851.6 WYNIK 5 | otwarcie | {"strona":"milczy","ms":94995}
-3893.9 WYNIK 5 | posiłek zdaniem | Error: strona się nie zgłasza
-3933.9 WYNIK 5 | duża baza | Error: strona się nie zgłasza
-3973.9 WYNIK 5 | nowa wersja bez sieci | PRZERWANE strona się nie zgłasza
-4036.5 --- 6. aktualizacja nowej wersji: urwana, potem brak sieci
-4040.0 serwuję claude/nastepna 6459012
-4080.5 telefon claude/nastepna {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.54.0":99},"baza":["2026-12-29"],"skaner":true}}
-4106.3 WYNIK 6 | otwarcie, plik urywany | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20616}
-4118.4 pamięć {"dieta-trening-v2":{"kod":{"1.54.0":99},"baza":["2026-12-29"],"skaner":true},"szlif-w-drodze":{"kod":{"9.9.9":45},"baza":[],"skaner":false}}
-4146.5 WYNIK 6 | bez sieci | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":23556}
-4152.7 WYNIK 6 | posiłek zdaniem | jest po 5 ms
-4154.8 WYNIK 6 | duża baza | jest po 8 ms
-4188.7 WYNIK 6 | sieć wróciła | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22364}
-4254.9 WYNIK 6 | 9.9.9 | jest 9.9.9 po 66 s
-4254.9 WYNIK 6 | ui/app.js pobrany razy | [1,1]
-4260.6 --- 7. aktualizacja nowej wersji: zawieszona
-4262.1 serwuję claude/nastepna 6459012
-4317.2 telefon claude/nastepna {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.54.0":99},"baza":["2026-12-29"],"skaner":true}}
-4346.2 WYNIK 7 | otwarcie, sieć milczy | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20955}
-4380.9 WYNIK 7 | jeszcze raz | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22391}
-4391.8 WYNIK 7 | posiłek zdaniem | jest po 4 ms
-4393.9 WYNIK 7 | duża baza | jest po 9 ms
-4431.9 WYNIK 7 | sieć wróciła | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":25069}
-4495.0 WYNIK 7 | 9.9.9 | jest 9.9.9 po 63 s
-4518.4 WYNIK 7 | potem bez sieci | {"ikona":false,"ver":"9.9.9","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18017}
-4523.6 WYNIK 7 | duża baza | jest po 5 ms
-4528.0 RAZEM
-8 | ikona na ekranie początkowym | PRZERWANE ikona nie powstała
-1 | otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":28088}
-1 | nowa wersja | jest 1.53.0 po 1 s
-1 | potem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20338}
-1 | posiłek zdaniem | jest po 7 ms
-1 | duża baza | jest po 7 ms
-1 | trening | seria zapisana
-2 | otwarcie, sieć milczy | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":19388}
-2 | posiłek zdaniem | jest po 3 ms
-2 | duża baza | jest po 5 ms
-2 | sieć odżyła przy otwartej stronie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]}
-2 | nowa wersja sama | jest 1.53.0 po 0 s
-2 | zamknięte i otwarte całkiem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":17681}
-2 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22306}
-2 | nowa wersja | jest 1.53.0 po 0 s
-3 | otwarcie, plik urywany | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":27195}
-3 | potem bez sieci | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":16817}
-3 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":16089}
-3 | nowa wersja | jest 1.53.0 po 0 s
-4 | przejście z 1.52.0, serwer milczy na wszystko | PRZERWANE Command failed: git fetch -q --depth 1 origin claude/nastepna
-fatal: unable to access 'https://github.com/21rzuk/dieta-trening/': Could not resolve host: github.com
-
-5 | otwarcie | {"strona":"milczy","ms":94995}
-5 | posiłek zdaniem | Error: strona się nie zgłasza
-5 | duża baza | Error: strona się nie zgłasza
-5 | nowa wersja bez sieci | PRZERWANE strona się nie zgłasza
-6 | otwarcie, plik urywany | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20616}
-6 | bez sieci | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":23556}
-6 | posiłek zdaniem | jest po 5 ms
-6 | duża baza | jest po 8 ms
-6 | sieć wróciła | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22364}
-6 | 9.9.9 | jest 9.9.9 po 66 s
-6 | ui/app.js pobrany razy | [1,1]
-7 | otwarcie, sieć milczy | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20955}
-7 | jeszcze raz | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22391}
-7 | posiłek zdaniem | jest po 4 ms
-7 | duża baza | jest po 9 ms
-7 | sieć wróciła | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":25069}
-7 | 9.9.9 | jest 9.9.9 po 63 s
-7 | potem bez sieci | {"ikona":false,"ver":"9.9.9","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18017}
-7 | duża baza | jest po 5 ms
+4537.3 serwuję main 2e3eafb
+4537.3 nowa wersja: 1.53.0
+4538.7 serwuję claude/wersja-1520 5408b40
+4538.7 --- 9. świeża instalacja i zabicie programu
+4539.9 serwuję main 2e3eafb
+4588.4 telefon main {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true}}
+4619.8 WYNIK 9 | main, od instalacji 3 s, bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":21263}
+4648.5 pamięć {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true}}
+4676.8 WYNIK 9 | main, po drugim otwarciu z siecią (1.53.0), bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20638}
+4678.1 serwuję main 2e3eafb
+4732.5 telefon main {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true}}
+4819.2 WYNIK 9 | main, od instalacji 60 s, bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":21197}
+4858.7 pamięć {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true}}
+4884.2 WYNIK 9 | main, po drugim otwarciu z siecią (1.53.0), bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":17343}
+4885.6 serwuję claude/wersja-1520 5408b40
+4931.7 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+4964.2 WYNIK 9 | claude/wersja-1520, od instalacji 3 s, bez sieci | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":24188}
+5001.1 pamięć {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+5024.2 WYNIK 9 | claude/wersja-1520, po drugim otwarciu z siecią (1.52.0), bez sieci | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18237}

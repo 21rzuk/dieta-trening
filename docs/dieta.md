@@ -30,6 +30,17 @@ Pod wykresem są najwyżej dwie liczby. Czego nie da się policzyć, tego nie ma
 
 Test: `tests/trend.js`.
 
+## Drugie śniadanie
+
+Posiłek numer 4 w `MEALS` (`core/state.js`). Numer stoi we wpisie (`item.meal`), więc nowe posiłki dochodzą tylko na końcu, a kolejność na ekranie daje `kolej(k)`: śniadanie, drugie śniadanie, obiad, kolacja, przekąski.
+
+- `settings.ds` nieustawione: cztery posiłki jak dawniej. Kto powie albo wklei „na drugie śniadanie banan”, dostaje osobny posiłek i `ds: 1`. „Cofnij” cofa jedno i drugie.
+- `ds: 1` (także Ustawienia, Dieta, „Drugie śniadanie”): zakładka „Drugie” na pulpicie, a od 10 do 13 to ono jest najbliższym posiłkiem (`terazPos`).
+- `ds: 0`: wyłączone, „drugie śniadanie” w zdaniu trafia do przekąsek. Dzień, który ma już taki wpis, dalej go pokazuje.
+- Dawne wpisy z przekąsek zostają tam, gdzie były. Angielska wersja (1.48.0) liczy te kalorie, ale nie ma takiego posiłku na liście.
+
+Test: `tests/drugie-sniadanie.js`.
+
 ## Tydzień
 
 Kafel z liczbami na górze Kalendarza otwiera „Tydzień” (`ui/tydzien.js`, `core/tydzien.js`): tydzień od poniedziałku, strzałki cofają o tydzień, a obok każdej liczby stoi ta sama z poprzedniego. Same liczby, bez ocen i bez rad.
@@ -54,6 +65,10 @@ Trening, basen i zaległy plan są tylko w Treningu. Układ sprawdza `tests/pulp
 ## Posiłek jak ostatnio
 
 Pusty dzień ma tuż nad pulpitem „Cały dzień jak wczoraj” z sumą kalorii. Jedno stuknięcie dodaje wszystkie produkty z tymi samymi gramami, a „Cofnij” w komunikacie zdejmuje je razem.
+
+Rzecz do innego posiłku: w tym samym arkuszu „Przenieś do” (`przen` w `ui/app.js`) to dwa ruchy. Stuknięcie w posiłek przenosi, „Jutro” robi kopię, a „Cały posiłek” zaznaczony wcześniej bierze wszystko. Gramy zmienione przed przeniesieniem idą razem z rzeczą, „Cofnij” oddaje jedno i drugie. Test: `tests/przegrane.js`.
+
+Szukanie w bazie online po odmowie serwera (429 albo 5xx) ponawia się samo dwa razy co 2 s, potem na pierwszym miejscu stoi „Skanuj kod”. Rusza nadal tylko po stuknięciu.
 
 Podmiana składnika: arkusz porcji pozycji z dziennika pokazuje „Zamień na, te same N g”, czyli do sześciu produktów z tej samej grupy (orzechy, owoce, nabiał, pieczywo, kasze, mięso i inne): najpierw to, co zwykle trafia do tego posiłku, potem ulubione i `BASE`. Stuknięcie podmienia nazwę i makro, a gramy i miejsce na liście zostają, „Cofnij” przywraca poprzedni produkt. „Szukaj innego” otwiera wyszukiwarkę, a wybrany tam produkt też zastępuje pozycję z tymi samymi gramami. Grupy są w `GRP` (wzorce na nazwie bez polskich znaków, wygrywa słowo stojące w nazwie najwcześniej), `MIX` łapie gotowe dania, nawet gdy nazwa zaczyna się od mięsa (kurczak z ryżem), a `stt` pilnuje stanu: suchy ryż zamienia się tylko na suche kasze i makaron, ugotowane na ugotowane, wędzone, z puszki i kiszone na takie same, a surowe mięso na surowe albo nieopisane. Po zmianie wzorców `node tools/grp_check.js` wypisuje grupę i stan każdego produktu z `BASE`.
 

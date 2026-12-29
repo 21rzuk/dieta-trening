@@ -81,7 +81,7 @@ test(async()=>{const a=await open(),p=a.p,n=async()=>Object.values((await a.S())
   if(!await a.shut())await a.tap('#sheet [data-a=close]');await a.tap('#nav [data-t=dieta]');ok(await p.locator('#nav [data-t=dieta][aria-current=true]').count()===1,'stuknięcie gdzie indziej zaraz po zamknięciu arkusza działa');await a.ctx.close()});
 
 // drugie szybkie stuknięcie w to samo miejsce: nic nie robi, gdy pod palec wjechało co innego, a ten sam przycisk dalej liczy każde
-const pkt=async(p,sel)=>{const l=p.locator(sel).first();await l.scrollIntoViewIfNeeded();const r=await l.boundingBox();return[r.x+r.width/2,r.y+r.height/2]};
+const pkt=async(p,sel)=>{for(let i=0;;i++)try{const l=p.locator(sel).first();await l.scrollIntoViewIfNeeded();const r=await l.boundingBox();return[r.x+r.width/2,r.y+r.height/2]}catch(e){if(i>4)throw e;await p.waitForTimeout(150)}}; // lista rysuje się drugi raz, gdy dojdą słowa do zdań
 const razy2=async(a,sel)=>{const p=a.p,q=await pkt(p,sel);await p.touchscreen.tap(...q); // oddaje to, co po pierwszym stuknięciu jest pod palcem
   const pod=await p.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y).closest('[data-a],pas-n,#toast button');return e?e.dataset.a||e.dataset.k||'cofnij':''},q);await p.touchscreen.tap(...q);await p.waitForTimeout(250);return pod};
 const BASEN=Object.fromEntries([1,2,3,4,5,6].map(t=>{const d=D(-7*t);return['b'+t,{id:'b'+t,u:1,kind:'cardio',name:'Basen',date:dk(d),start:+d,end:+d+27e5,min:45,ex:[]}]})),NA9=JSON.stringify({...SEED,days:{...SEED.days,[dk(NOW)]:{id:dk(NOW),u:1,items:Array.from({length:9},(_,i)=>({id:'n'+i,name:'Produkt '+i,meal:i%3,g:100,kcal:100,p:5,f:5,c:5}))}}});

@@ -38,6 +38,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.55.0',k:'drugie',g:'dieta',t:'Drugie śniadanie',o:'Powiedz „na drugie śniadanie banan”, a dostanie własne miejsce między śniadaniem a obiadem. Kto go nie je, nie zobaczy żadnej zmiany.',w:'Dieta › mikrofon albo Ustawienia › Dieta'},
   {v:'1.54.0',k:'przepis',g:'dieta',t:'Wklej przepis',o:'Skopiuj składniki ze strony albo z wiadomości, a Szlif policzy cały garnek i Twoją porcję.',w:'Dodaj › pole na górze'},
   {v:'1.54.0',k:'tytul',g:'dieta',t:'Zły posiłek? Stuknij jego nazwę',o:'W otwartym oknie „Dodaj” wybierzesz inny, bez cofania się.',w:'Dodaj › nazwa posiłku na górze'},
   {v:'1.53.0',k:'trend',g:'postep',t:'Sprawdź, dokąd idzie waga',o:'Linia pomija dzienne wahania. Po miesiącu pełnych wpisów zwykle widać też, ile spalasz.',w:'Kalendarz › Waga',b:'Pokaże się po drugim ważeniu'},

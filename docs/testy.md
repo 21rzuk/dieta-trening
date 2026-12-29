@@ -41,6 +41,7 @@ node tests/litery.js                      # zdania wpisywane litera po literze, 
 node tests/plan-zdanie.js light
 node tests/cwiczenia.js light
 node tests/partie.js light
+node tests/przegrane.js light
 node tests/klocki.js light
 node tests/kciuk.js light
 node tests/stoper.js light

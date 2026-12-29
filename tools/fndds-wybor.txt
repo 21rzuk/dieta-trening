@@ -93,3 +93,44 @@
 2710646|Old fashioned|
 2708514|Taco|
 2707566|Kanapka z nutellą|
+2707044|Corn dog|
+2707808|Scone|
+2707440|Natto|50
+2707439|Pasta miso|15
+2709564|Maniok gotowany|
+2709559|Plantan smażony|
+2709944|Okra gotowana|
+2706726|Gumbo z ryżem|350
+2706727|Jambalaya|350
+2708570|Tamale|
+2706794|Kurczak generała Tso|300
+2710672|Black Russian|
+2710628|Bloody Mary|
+2710637|Manhattan (koktajl)|
+2710650|Wódka z sokiem pomarańczowym|
+2705701|Trifle|
+2708811|Mac and cheese (makaron z serem)|250
+2707193|Egg foo yung|
+2707811|Chleb kukurydziany (cornbread)|
+2709565|Frytki z manioku|
+# Z tabel USDA SR Legacy (CC0), drugi folder w poleceniu; porcja zawsze wpisana
+170934|Szafran|1
+170936|Cząber suszony|1
+171324|Kozieradka (nasiona)|4
+168573|Trawa cytrynowa|5
+169896|Fruktoza|5
+169739|Mąka jęczmienna|30
+169713|Otręby ryżowe|10
+170289|Otręby kukurydziane|10
+167753|Sok śliwkowy|250
+168185|Nektar brzoskwiniowy|250
+168186|Nektar gruszkowy|250
+171704|Nektar morelowy|250
+168569|Serca palmowe z puszki|50
+172424|Łubin gotowany|100
+174253|Fasola półksiężycowata gotowana|100
+171755|Wołowina pieczona|100
+169903|Bażant|150
+171727|Czarny bez (owoce)|50
+174276|Izolat białka sojowego|30
+172752|Grzanki z przyprawami|20

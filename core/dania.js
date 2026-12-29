@@ -330,4 +330,47 @@ Latte na mleku owsianym|37|0.8|1.2|5.4|300|1
 Ciasto Snickers|388|7.9|22.9|39.2|120|1
 Kotlet z ciecierzycy|206|8|9.1|21.6|90|1
 Ciasto zebra|410|6.8|21.8|48|90|1
-Frittata|154|10.4|11.2|3|200|1`;
+Frittata|154|10.4|11.2|3|200|1
+Pyry z gzikiem|105|6|2.6|14.5|350|1
+Gzik|128|12.7|6.6|4.3|150|1
+Ciapkapusta (kapusta ziemniaczana)|95|2.8|4.4|11.8|250|1
+Prażonki|148|6|7.8|14|350|1
+Pierogi gryczane z twarogiem|165|6.8|3.8|26.2|250|1
+Pierogi z soczewicą|165|6.2|2.6|29.6|250|1
+Kopytka szpinakowe|119|3.6|0.7|25.1|250|1
+Cepeliny (kartacze) z mięsem|128|5.1|4.9|16.2|300|1
+Knysza|195|11|7.8|20.2|400|1
+Ser żółty panierowany|370|19.3|26.4|13|150|1
+Souvlaki|231|26.1|13|0.9|200|1
+Pilaw z mięsem (płow)|123|5.8|4.2|15.1|350|1
+Tadżin z kurczakiem|127|11.5|4.7|9.4|350|1
+Szałot śląski|142|4.4|8.7|11.6|200|1
+Hekele|166|10.2|10.9|5.8|60|1
+Rumpuć|52|2|2.4|5.8|350|1
+Zupa z brukwi|49|2.1|2.1|5.6|350|1
+Chłodnik owocowy|64|2|2.3|9.4|300|1
+Zupa nic|103|4.6|4.2|11.7|300|1
+Moczka|203|3.3|7.1|34.4|150|1
+Buchty na parze|245|6.9|5.3|42.2|100|1
+Kołocz śląski z serem|306|11.3|12.4|37.1|120|1
+Miodownik|349|5.1|17.2|43.6|120|1
+Babeczka waniliowa|366|6.7|15.6|49.7|70|1
+Chlebek bananowy (banana bread)|333|6.1|15.9|43.4|80|1
+Ciastka owsiane|505|9|22.6|65.9|25|1
+Carpaccio z buraka|138|3.6|10.4|9.1|150|1
+Kotlet z tofu|209|12.2|13.3|10.3|90|1
+Dynia w occie|72|0.7|0.1|17.7|60|1
+Mleko czosnkowe z miodem|72|3.1|3|8.1|250|1
+Herbata z prądem|45|0|0|4.3|250|1
+Napój owsiany z kakao|57|1.4|1.7|9.6|250|1
+Fasolka szparagowa z migdałami|110|3.4|8|8.5|180|1
+Piernik staropolski|368|5.6|9.8|64.2|80|1
+Mrowisko|394|6.8|18.7|50.8|80|1
+Prażuchy (fusie)|142|3.7|3|25.3|300|1
+Kugel ziemniaczany|132|3.5|4.6|19.7|250|1
+Szpajza cytrynowa|196|5.7|9.2|22.4|120|1
+Kawior po żydowsku|160|12.6|10.7|2.5|80|1
+Moskole|176|4.4|3.2|32.6|150|1
+Potrawka z kury|106|11.1|4.9|4|300|1
+Kawior z bakłażana|97|1.1|6.7|9.5|100|1
+Crème brûlée|339|4.2|27.4|18.6|120|1`;

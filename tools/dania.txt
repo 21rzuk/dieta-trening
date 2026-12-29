@@ -337,3 +337,46 @@ Ciasto Snickers|120|92|Mąka pszenna 400; Masło 350; Cukier 150; Miód 40; Jajk
 Kotlet z ciecierzycy|90|86|Ciecierzyca z puszki 480; Jajko 55; Bułka tarta 50; Cebula surowa 80; Olej rzepakowy 35|szukaj
 Ciasto zebra|90|88|Mąka pszenna 350; Cukier 250; Jajko 275; Olej rzepakowy 200; Woda 125; Kakao 20|szukaj
 Frittata|200|88|Jajko 330; Papryka czerwona surowa 100; Szpinak surowy 60; Ser żółty gouda 40; Cebula surowa 50; Oliwa z oliwek 15|szukaj
+Pyry z gzikiem|350|97|Ziemniaki gotowane 1000; Twaróg półtłusty 400; Śmietana 18% 120; Cebula surowa 60; Szczypiorek 20|szukaj
+Gzik|150|100|Twaróg półtłusty 400; Śmietana 18% 120; Cebula surowa 60; Szczypiorek 20|szukaj
+Ciapkapusta (kapusta ziemniaczana)|250|92|Ziemniaki surowe 700; Kapusta biała 600; Boczek wędzony surowy 120; Cebula surowa 100; Masło 20|szukaj
+Prażonki|350|85|Ziemniaki surowe 1000; Kiełbasa śląska 300; Boczek wędzony surowy 150; Cebula surowa 200; Marchew surowa 100|szukaj
+Pierogi gryczane z twarogiem|250|108|Mąka pszenna 500; Woda 280; Olej rzepakowy 20; Kasza gryczana ugotowana 350; Twaróg półtłusty 300; Cebula surowa 120; Masło 30|szukaj
+Pierogi z soczewicą|250|108|Mąka pszenna 500; Woda 280; Olej rzepakowy 35; Soczewica ugotowana 550; Cebula surowa 150|szukaj
+Kopytka szpinakowe|250|108|Ziemniaki gotowane 900; Szpinak surowy 200; Mąka pszenna 280; Jajko 55|szukaj
+Cepeliny (kartacze) z mięsem|300|100|Ziemniaki surowe 1300; Ziemniaki gotowane 300; Mąka ziemniaczana 80; Mięso mielone wieprzowe surowe 400; Cebula surowa 100; Boczek wędzony surowy 60|szukaj
+Knysza|400|100|Bułka kajzerka 130; Pierś z kurczaka pieczona 100; Kapusta biała 60; Pomidor 40; Ogórek 30; Cebula smażona 15; Majonez 30|szukaj
+Ser żółty panierowany|150|100|Ser żółty gouda 500; Jajko 110; Bułka tarta 90; Mąka pszenna 40; Olej rzepakowy 60|szukaj
+Souvlaki|200|75|Schab surowy 600; Oliwa z oliwek 30; Sok z cytryny 20; Czosnek 10|szukaj
+Pilaw z mięsem (płow)|350|120|Ryż biały długoziarnisty suchy 400; Woda 500; Łopatka wołowa surowa 500; Marchew surowa 400; Cebula surowa 200; Olej rzepakowy 80|szukaj
+Tadżin z kurczakiem|350|85|Udko z kurczaka bez skóry surowe 700; Cebula surowa 200; Marchew surowa 200; Ciecierzyca z puszki 240; Morele suszone 80; Oliwa z oliwek 30; Woda 200|szukaj
+Szałot śląski|200|100|Ziemniaki gotowane 800; Kiełbasa śląska 150; Jajko na twardo 220; Ogórek kiszony 200; Groszek zielony 100; Cebula surowa 60; Majonez 120|szukaj
+Hekele|60|100|Śledź marynowany 300; Jajko na twardo 220; Cebula surowa 80; Ogórek kiszony 100; Musztarda 15|szukaj
+Rumpuć|350|90|Woda 1300; Kapusta biała 400; Ziemniaki surowe 400; Marchew surowa 150; Fasola biała z puszki 150; Boczek wędzony surowy 150; Cebula surowa 80|szukaj
+Zupa z brukwi|350|90|Woda 1300; Brukiew surowa 600; Ziemniaki surowe 400; Marchew surowa 100; Łopatka wieprzowa surowa 200; Masło 15|szukaj
+Chłodnik owocowy|300|100|Truskawki 500; Kefir 500; Cukier 40; Śmietana 18% 80|szukaj
+Zupa nic|300|95|Mleko 3,2% 1000; Żółtko 70; Białko jaja 110; Cukier 90|szukaj
+Moczka|150|95|Piernik (ciasto) 250; Migdały 60; Rodzynki 100; Morele suszone 80; Śliwki suszone 100; Kompot z suszu 300; Masło 30; Mąka pszenna 20; Woda 300|szukaj
+Buchty na parze|100|108|Mąka pszenna 500; Mleko 3,2% 250; Drożdże świeże 25; Cukier 40; Masło 40; Jajko 55|szukaj
+Kołocz śląski z serem|120|90|Mąka pszenna 700; Mleko 3,2% 200; Masło 250; Cukier 280; Jajko 220; Drożdże świeże 40; Twaróg półtłusty 800|szukaj
+Miodownik|120|92|Mąka pszenna 500; Miód 120; Cukier 150; Masło 330; Jajko 110; Mleko 3,2% 500; Kasza manna sucha 60; Dżem 150|szukaj
+Babeczka waniliowa|70|88|Mąka pszenna 300; Cukier 150; Masło 120; Jajko 110; Mleko 3,2% 180|szukaj
+Chlebek bananowy (banana bread)|80|88|Mąka pszenna 250; Banan 350; Cukier 100; Masło 100; Jajko 110; Orzechy włoskie 60|szukaj
+Ciastka owsiane|25|82|Płatki owsiane 250; Mąka pszenna 100; Masło 130; Cukier 110; Jajko 55; Rodzynki 60|szukaj
+Carpaccio z buraka|150|100|Burak gotowany 120; Ser feta 15; Orzechy włoskie 8; Oliwa z oliwek 7|szukaj
+Kotlet z tofu|90|88|Tofu naturalne 400; Bułka tarta 60; Jajko 55; Cebula surowa 80; Olej rzepakowy 35|szukaj
+Dynia w occie|60|100|Dynia surowa 1000; Cukier 200; Ocet spirytusowy 100; Woda 200|szukaj
+Mleko czosnkowe z miodem|250|100|Mleko 3,2% 240; Miód 10; Czosnek 3|szukaj
+Herbata z prądem|250|100|Herbata czarna 210; Wódka 30; Cukier 10|szukaj
+Napój owsiany z kakao|250|100|Napój owsiany 240; Kakao 5; Cukier 5|szukaj
+Fasolka szparagowa z migdałami|180|92|Fasolka szparagowa 500; Migdały 40; Masło 25|szukaj
+Piernik staropolski|80|88|Mąka pszenna 500; Miód 250; Cukier 120; Masło 125; Jajko 110; Mleko 3,2% 125; Dżem 200|szukaj
+Mrowisko|80|92|Mąka pszenna 300; Jajko 165; Śmietana 18% 60; Olej rzepakowy 120; Miód 200; Mak 20; Rodzynki 60|szukaj
+Prażuchy (fusie)|300|98|Ziemniaki gotowane 1000; Mąka pszenna 180; Boczek wędzony surowy 100; Cebula surowa 80|szukaj
+Kugel ziemniaczany|250|85|Ziemniaki surowe 1000; Jajko 110; Cebula surowa 150; Mąka pszenna 50; Olej rzepakowy 40|szukaj
+Szpajza cytrynowa|120|100|Jajko 220; Cukier 100; Sok z cytryny 60; Śmietanka 30% 100; Galaretka w proszku 20; Woda 60|szukaj
+Kawior po żydowsku|80|95|Wątróbka drobiowa surowa 400; Jajko na twardo 220; Cebula surowa 150; Olej rzepakowy 40|szukaj
+Moskole|150|92|Ziemniaki gotowane 800; Mąka pszenna 250; Jajko 55; Masło 30|szukaj
+Potrawka z kury|300|90|Pierś z kurczaka surowa 500; Marchew surowa 150; Mąka pszenna 30; Masło 30; Śmietana 18% 120; Bulion warzywny 400|szukaj
+Kawior z bakłażana|100|80|Bakłażan gotowany 600; Pomidor 200; Cebula surowa 100; Oliwa z oliwek 50; Czosnek 10|szukaj
+Crème brûlée|120|92|Śmietanka 30% 500; Żółtko 100; Cukier 100|szukaj

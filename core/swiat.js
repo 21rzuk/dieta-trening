@@ -1,4 +1,4 @@
-/* Dania świata z tabel USDA FNDDS 2021-2023 (CC0), polskie nazwy w tools/fndds-wybor.txt. Format jak core/dania.js.
+/* Dania świata i rzadsze produkty z tabel USDA FNDDS 2021-2023 i SR Legacy (CC0), polskie nazwy w tools/fndds-wybor.txt. Format jak core/dania.js.
    Plik generowany: python3 tools/fndds.py. */
 export const SWIAT=`Curry z soczewicy|111|3.7|5.7|12.3|300
 Curry z soczewicy z ryżem|118|3.3|3.5|18.6|400
@@ -93,4 +93,44 @@ Daiquiri|119|0.1|0.1|15.6|225
 White Russian|181|2.1|7.9|11.2|225
 Old fashioned|164|0.2|0|6.1|180
 Taco|246|15.3|13.6|15.6|105
-Kanapka z nutellą|362|8|12.7|53.8|90`;
+Kanapka z nutellą|362|8|12.7|53.8|90
+Corn dog|250|8.6|12|27|88
+Scone|382|6.7|18.4|48.1|70
+Natto|211|19.4|11|12.7|50
+Pasta miso|198|12.8|6|25.4|15
+Maniok gotowany|191|1.4|3|39.6|80
+Plantan smażony|144|1.3|3.2|30.9|85
+Okra gotowana|35|2.1|0.2|8|80
+Gumbo z ryżem|89|8.2|3.4|6.5|350
+Jambalaya|161|13.8|8|8.7|350
+Tamale|174|7.4|9|15.8|140
+Kurczak generała Tso|295|12.9|16.4|24|300
+Black Russian|279|0|0.1|21.2|75
+Bloody Mary|73|0.7|0.2|3.8|225
+Manhattan (koktajl)|222|0|0|1.8|120
+Wódka z sokiem pomarańczowym|92|0.6|0.3|7.7|225
+Trifle|169|3.5|7.2|23.2|73
+Mac and cheese (makaron z serem)|223|8.7|10.5|23.1|250
+Egg foo yung|125|11.7|6.2|5.2|131
+Chleb kukurydziany (cornbread)|287|6.5|9.8|42.9|65
+Frytki z manioku|269|1.2|13.9|34.7|70
+Szafran|310|11.4|5.8|65.4|1
+Cząber suszony|272|6.7|5.9|68.7|1
+Kozieradka (nasiona)|323|23|6.4|58.4|4
+Trawa cytrynowa|99|1.8|0.5|25.3|5
+Fruktoza|368|0|0|100|5
+Mąka jęczmienna|345|10.5|1.6|74.5|30
+Otręby ryżowe|316|13.3|20.9|49.7|10
+Otręby kukurydziane|224|8.4|0.9|85.6|10
+Sok śliwkowy|71|0.6|0|17.4|250
+Nektar brzoskwiniowy|50|0.2|0.5|11.9|250
+Nektar gruszkowy|60|0.1|0|15.8|250
+Nektar morelowy|56|0.2|0.5|13.6|250
+Serca palmowe z puszki|28|2.5|0.6|4.6|50
+Łubin gotowany|119|15.6|2.9|9.9|100
+Fasola półksiężycowata gotowana|115|7.8|0.4|20.9|100
+Wołowina pieczona|160|29.9|4.5|0|100
+Bażant|239|32.4|12.1|0|150
+Czarny bez (owoce)|73|0.7|0.5|18.4|50
+Izolat białka sojowego|335|88.3|3.4|0|30
+Grzanki z przyprawami|465|10.8|18.3|63.5|20`;

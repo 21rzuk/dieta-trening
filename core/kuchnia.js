@@ -143,32 +143,35 @@ export function notatki(tekst,od='',dzis='',pomin=()=>false){
   return O}
 
 /* Dokładka i resztki: „resztki z obiadu”, „wczorajsze leczo”, „połowa wczorajszego obiadu”, „gulasz z wczoraj i kromka chleba”, „dokładka leczo”. Zapisana była już jedna porcja, więc „na cztery osoby” nic tu nie dzieli.
-   → {dni: 0 dziś, 1 wczoraj, 2 przedwczoraj, pos: z którego posiłku (-1: nie powiedziano), co: słowa z nazwy dania, na: posiłek, do którego idzie (-1: otwarty), razy, kon: dalszy ciąg zdania, roz: ten ciąg mówi, co się różni („bez cebuli”)} albo null. Co to było, wie dziennik (zGarn w ui/app.js). */
+   → {dni: 0 dziś, 1 wczoraj, 2 przedwczoraj, pos: z którego posiłku (-1: nie powiedziano), co: słowa z nazwy dania, na: posiłek, do którego idzie (-1: otwarty), razy, kon: dalszy ciąg zdania, roz: ten ciąg mówi, co się różni („bez cebuli”), op: stoi po samym przecinku, więc może mówić, co zostało („resztki z obiadu, kurczak i ryż”)} albo null. Co to było, wie dziennik (zGarn w ui/app.js). */
 const PS='drugi(?:e|ego) sniadani[ea]|sniadani[ea]|obiad(?:u|ek|ku)?|kolacj[aeięi]',NRP=w=>/^drug/.test(w)?4:/^s/.test(w)?0:/^o/.test(w)?1:2,
   RSZ=new RegExp('^(?:(?:z|do|od)?(?:jadl[ae]m|jem|jadam|grzal[ae]m|grzewam)[ ,]+|odgrzan[aey] |(?:byl[aoy]?|mial[ea]m|dzis|dzisiaj|znowu|znow|jeszcze|tylko|potem|a) )*(?:na ('+PS+') )?(?:(?:zjadl[ae]m|byl[aoy]?|dzis|znowu|jeszcze) )*'
     +'(?:(pol|polow[aeky]) |(jedn[aey]|dwie|trzy|\\d) (?=porcj)|(podwojn[aey]) (?:porcj[aei] )?)?(?:(to samo co|tyle samo co|reszt\\w+|dokladk\\w+|porcj\\w+)(?: z[e]?)? )?'
     +'(?:(przed)?wczorajsz[a-z]+(?: ('+PS+')| ((?:[a-z]{3,}(?: (?!i |na |oraz |plus |z |ze |bez |do |ale |tylko |zamiast )|$|(?=[ ,]))){1,3}))|('+PS+') z[e]? (przed)?wczoraj|(?:((?:[a-z]{3,} ){1,3}))?z[e]? (przed)?wczoraj|((?:[a-z]{3,} ){1,3})?(?:z[e]? |(na )|)(?:dzisiejsz[a-z]+ )?('+PS+')|((?:(?!wczoraj)[a-z]{3,} ?){1,3}))'
     +'(?: (?:na|dla) (?:\\d+|[a-z]+) (?:osob[yae]?|porcj[eai]))?(?:(?: *, *| )(?:(?:i|oraz|plus|a do tego|do tego|z) )?(.+))?$');
-const ROZK=/^(bez|tylko|ale|zamiast|oprocz|z tym)(?![a-z])/;
+const ROZK=/^(bez|tylko|ale|zamiast|oprocz|z tym)(?![a-z])/,TOJEST=/^(czyli|to znaczy|tzn|to jest|tj)(?![a-z])/;
 export function resztki(tekst){const s=String(tekst??'').trim().replace(/[.!]+$/,''),n=nz(s).replace(/ę/g,'e');if(n.length!==s.length)return null;if(/^(?:(?:z|do)?jadl[ae]m )?(?:na (?:sniadanie|obiad|kolacje) )?(?:resztk[ia]|reszte)$/.test(n))return{dni:0,pos:-1,co:[],na:-1,razy:1,kon:'',gole:1};
   const m=RSZ.exec(n);if(!m)return null; // gole: samo „resztki”, najbliższy garnek z dziś albo z wczoraj
   const[,na,pol,ile,podw,slowo='',p1,pos1,d1,pos2,p2,d2,p3,d3,coNa,pos4,d5,kon]=m,wcz=/wczoraj/.test(n.slice(0,n.length-(kon||'').length)),dok=/^dokl/.test(slowo),pos=pos1||pos2||pos4;
   if(d5&&!dok||coNa&&!/samo/.test(slowo)||!wcz&&!d5&&!slowo&&!d3)return null; // samo „leczo” albo „na obiad” to zwykły wpis
   if(kon&&pos&&!slowo&&!pol&&!ile&&!ROZK.test(kon)&&/(, *| z )$/.test(n.slice(0,n.length-kon.length)))return null; // „wczorajszy obiad, schabowy”: opis tamtego obiadu
-  if(kon&&!/[ ,](i|oraz|plus|do tego|z) $|, *$/.test(n.slice(0,n.length-kon.length)))if(!ROZK.test(kon))return null;
+  if(kon&&(TOJEST.test(kon)||!/[ ,](i|oraz|plus|do tego|z) $|, *$/.test(n.slice(0,n.length-kon.length))&&!ROZK.test(kon)))return null; // „resztki z wczoraj, czyli gulasz i kasza”: opis
   const co=(d1||d2||d3||d5||'').split(' ').filter(w=>w.length>2&&!/^(jeszcze|tego|tej|sobie)$/.test(w));
-  return{dni:wcz?p1||p2||p3?2:1:0,pos:pos?NRP(pos):-1,co,na:na?NRP(na):-1,razy:pol?.5:podw?2:ile?{jedna:1,dwie:2,trzy:3}[ile]||+ile||1:1,kon:kon?s.slice(-kon.length):'',roz:ROZK.test(kon||'')}}
+  return{dni:wcz?p1||p2||p3?2:1:0,pos:pos?NRP(pos):-1,co,na:na?NRP(na):-1,razy:pol?.5:podw?2:ile?{jedna:1,dwie:2,trzy:3}[ile]||+ile||1:1,kon:kon?s.slice(-kon.length):'',roz:ROZK.test(kon||''),op:!!kon&&!/[ ,](i|oraz|plus|do tego) $/.test(n.slice(0,n.length-kon.length))}}
 /* Jak się nazywa to, co stoi w garnku: „gotuję leczo, kilogram papryki…” → „leczo”. Po tym słowie jutro da się o nim powiedzieć „wczorajsze leczo”. */
 export const nazwaGarnka=t=>{const n=nz(t);GOT.lastIndex=0;const m=GOT.exec(n);GOT.lastIndex=0;const x=/^[ ,]*(?:(?:duz[yae]|wielk[ia]|caly?|gar|garnek|blach[ea]|patelni[ea]) )*((?:[a-z]{3,}(?: |$|(?=[,:.;]))){1,3})/.exec(m?n.slice(m.index+m[0].length):n.split('\n')[0]+' ');
   const w=x?x[1].trim().split(' '):[],k=w.findIndex(y=>/^(na|dla|dwa|dwie|trzy|cztery|piec|szesc|pol|kil|litr|gram|deko|duz|mal|wielk|gar|caly)/.test(y));return(k<0?w:w.slice(0,k)).join(' ')};
-/* Ten sam garnek, te same gramy: rzeczy z dziennika dla resztki(). Danie po nazwie tylko wtedy, gdy garnek tak nazwano; sp: bez zdania w środku. dzien(d): wpisy sprzed d dni */
-export function resztkiZ(s,meal,sp,{dzien,stem,MEALS,zCz,rozZ}){let R=resztki(s);if(!R){const m=!sp&&/^(.+?)(?:,| i| oraz| plus)(?: (?:do tego|potem))? ((?:reszt|wczorajsz|dokładk|połow)\S* .+)$/iu.exec(s),L=m&&resztkiZ(m[2],meal,0,{dzien,stem,MEALS,zCz,rozZ});return L?[...zCz(m[1],meal),...L]:null}
+/* Ten sam garnek, te same gramy: rzeczy z dziennika dla resztki(). Danie po nazwie tylko wtedy, gdy garnek tak nazwano; sp: bez zdania w środku. dzien(d): wpisy sprzed d dni; dalej(t): w dalszym ciągu jest inny posiłek albo dzień („na obiad resztki z wczoraj, na kolację kanapka”), więc zdanie dzieli się najpierw na posiłki */
+export function resztkiZ(s,meal,sp,{dzien,stem,MEALS,zCz,rozZ,dalej}){let R=resztki(s);if(R&&R.kon&&dalej&&dalej(R.kon))return null;if(!R){const m=!sp&&/^(.+?)(?:,| i| oraz| plus)(?: (?:do tego|potem))? ((?:reszt|wczorajsz|dokładk|połow)\S* .+)$/iu.exec(s),L=m&&resztkiZ(m[2],meal,0,{dzien,stem,MEALS,zCz,rozZ,dalej});return L?[...zCz(m[1],meal),...L]:null}
   const D=d=>dzien(d).filter(i=>i.kcal>=0),w=R.co.map(stem),ma=i=>typeof i.gar==='string'&&w.every(x=>nz(i.gar).split(' ').some(y=>stem(y)===x));let L=D(R.dni),nic=0;const M=m=>MEALS[m]?m:3;if(R.na>=0)meal=M(R.na);if(R.pos>=0)R.pos=M(R.pos);
   if(R.pos>=0){L=L.filter(i=>i.meal===R.pos);if(!L.length&&!R.dni)L=D(1).filter(i=>i.meal===R.pos)}
   if(R.gole&&!L.some(i=>i.gar))L=D(1);
   if(w.length)L=L.filter(ma);else if(R.pos<0||!R.dni&&L.some(i=>i.gar)){const g=L.filter(i=>i.gar).pop();L=g?L.filter(i=>i.gar===g.gar&&i.meal===g.meal):[]}
   if(!L.length){if(R.gole&&!sp)return[{brak:1,meal,txt:s}];if(w.length||R.pos<0||!R.dni||R.kon)return null;nic=1}
   if(w.length){const g=L[L.length-1];L=L.filter(i=>i.meal===g.meal)}
-  if(nic&&R.roz)return null;const o=[];for(const i of L){const g=i.g>0?i.g:100,u=q=>(+i[q]||0)*100/g,y=o.find(x=>x.name===i.name&&x.i.g===i.g&&!x.kc);if(y&&R.razy>=1){y.g+=g*R.razy;y.n+=R.razy}else o.push({i,meal,name:i.name,g:g*R.razy,n:R.razy>1?R.razy:1,kc:i.g>0?0:1,kcal:u('kcal'),p:u('p'),f:u('f'),c:u('c'),sure:true})}
+  if(nic&&R.roz)return null;
+  /* „resztki z obiadu, kurczak i ryż”: rzecz, która była na obiad, znaczy opis tego, co zostało, więc liczy się samo to, co powiedziano, a nie obiad drugi raz. Nazwa garnka („resztki z wczoraj, leczo i chleb”) nie dochodzi obok garnka */
+  let K=R.kon&&!R.roz?zCz(R.kon,meal):[];if(R.op&&!R.roz&&!w.length){const p=t=>stem(nz(t).split(/[^a-z]+/)[0]),gar=L.flatMap(i=>typeof i.gar==='string'?nz(i.gar).split(' ').map(stem):[]);if(K.some(x=>x.name&&L.some(i=>p(i.name)===p(x.name))))return null;K=K.filter(x=>!x.name||!gar.includes(p(x.name)))}
+  const o=[];for(const i of L){const g=i.g>0?i.g:100,u=q=>(+i[q]||0)*100/g,y=o.find(x=>x.name===i.name&&x.i.g===i.g&&!x.kc);if(y&&R.razy>=1){y.g+=g*R.razy;y.n+=R.razy}else o.push({i,meal,name:i.name,g:g*R.razy,n:R.razy>1?R.razy:1,kc:i.g>0?0:1,kcal:u('kcal'),p:u('p'),f:u('f'),c:u('c'),sure:true})}
   if(R.roz)return rozZ(o,R.kon,meal,R.dni?'Wczoraj':MEALS[R.pos]||'Dziś');
-  return[...nic?[{brak:1,nic:1,meal,txt:R.dni>1?'Przedwczoraj':'Wczoraj'}]:o,...R.kon?zCz(R.kon,meal):[]]}
+  return[...nic?[{brak:1,nic:1,meal,txt:R.dni>1?'Przedwczoraj':'Wczoraj'}]:o,...K]}

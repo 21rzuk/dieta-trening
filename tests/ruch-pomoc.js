@@ -12,11 +12,12 @@ module.exports=async(nazwa,fn)=>{let zle=0;const b=await chromium.launch(fs.exis
     const x=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,locale:'pl-PL',colorScheme:process.argv[2]||'light',reducedMotion:cicho?'reduce':'no-preference',serviceWorkers:'block'}),bl=[];
     await x.addInitScript(s=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(seed()));
     const p=await x.newPage(),cd=await x.newCDPSession(p);p.on('pageerror',e=>bl.push(e.message));p.setDefaultTimeout(8000);await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(500);
-    const w=ms=>p.waitForTimeout(ms),ev=(t,x,y)=>cd.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
+    const w=ms=>p.waitForTimeout(ms),ev=(t,x,y,kiedy)=>cd.send('Input.dispatchTouchEvent',{type:t,...(kiedy?{timestamp:kiedy}:{}),touchPoints:t==='touchEnd'?[]:[{x,y}]});
     const G={p,ok,w,cicho,ile:s=>p.locator(s).count(),js:(f,a)=>p.evaluate(f,a),rog:s=>p.locator(s).first().boundingBox(),
       poczekaj:(f,a,ms=4000)=>p.waitForFunction(f,a,{timeout:ms}).then(()=>true,()=>false),
       async tap(s,ms=350){await p.locator(s).first().tap();await w(ms)},
-      async ciag(x0,y0,x1,y1,{ms=250,pusc=true}={}){const n=Math.max(2,Math.round(ms/16));await ev('touchStart',x0,y0);for(let i=1;i<=n;i++){await ev('touchMove',x0+(x1-x0)*i/n,y0+(y1-y0)*i/n);await w(12)}if(pusc)await ev('touchEnd')},pusc:()=>ev('touchEnd'),
+      async ciag(x0,y0,x1,y1,{ms=250,pusc=true}={}){const n=Math.max(2,Math.round(ms/16)),t0=Date.now()/1000,T=i=>t0+i*.016;await ev('touchStart',x0,y0,T(0));for(let i=1;i<=n;i++){await ev('touchMove',x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,T(i));await w(12)}if(pusc)await ev('touchEnd',0,0,T(n+1))}, // czasy zdarzeń są stałe, więc obciążony komputer nie zmienia machnięcia w powolny ruch
+      pusc:()=>ev('touchEnd'),
       async trening(){await G.tap('#nav [data-t=trening]',500);await G.tap('[data-a=start][data-id]',900)},
       async waga(v){await p.locator('.set.nx input[data-f=w]').evaluate((i,v)=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))},v);await w(400)},
       dane:()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']))};

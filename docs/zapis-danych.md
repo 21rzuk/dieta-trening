@@ -8,6 +8,18 @@ Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwó
 
 W aplikacji na iPhone'a (wersja z Capacitor, w przygotowaniu) dochodzi trzecie miejsce: plik. Zapis robi `platform/store.js` przez wtyczkę Filesystem: najpierw `stan.tmp.json`, potem poprzedni `stan.json` staje się `stan.prev.json`, a nowy plik zajmuje jego miejsce, więc przerwany zapis nie psuje danych. Gdy nowy stan jest ponad dwa razy mniejszy od poprzedniego dużego, stary trafia jeszcze do `stan.duzy.json`. Raz dziennie aplikacja zapisuje kopię `Kopie/dieta-trening-RRRR-MM-DD.json` w Dokumentach (zostaje 14 najnowszych). Przy starcie wygrywa najnowszy poprawny stan z pliku, localStorage i IndexedDB, a pierwszy ekran czeka na plik, więc wyczyszczona przez iOS pamięć przeglądarki nie pokaże pustej aplikacji. Pliki są w folderze Library, który wchodzi do kopii iCloud telefonu; folder bez kopii (`LIBRARY_NO_CLOUD`) to decyzja przed wydaniem. W przeglądarce wszystko działa jak dotąd.
 
+### Dużo wpisów
+
+Zapis ma trwać tyle samo po roku, co pierwszego dnia (`core/zapis.js`):
+
+- Każdy dzień i każdy zakończony trening ma gotowy tekst, a zapis skleja je z tym, co się zmieniło. Kto zmienia dzień albo trening, woła `put` (ono zapomina stary tekst). Zmiana po cichu zostawiłaby w pamięci telefonu starą wersję, dlatego na komputerze każdy zapis porównuje się z prawdą i test staje na błędzie „zapis bez put”, a w telefonie to samo sprawdzenie idzie przy wyjściu w tło.
+- Jedno stuknięcie to jeden zapis: `persist` czeka do końca bieżącego stuknięcia (mikrozadanie), choćby zmieniło trzy rzeczy. `flushNow` nie czeka.
+- Litery spoza ASCII idą jako `\uXXXX`. Safari liczy wtedy znak za jeden bajt zamiast dwóch. Zmierzone w symulatorze iPhone'a (iOS 26): strona dostaje 5,2 MB, rok wpisów zajmuje 1,1 MB, a po dawnemu zajmował 2,15 MB.
+- Gdy dziennik mimo to się nie mieści, zostaje w IndexedDB, stara kopia znika z localStorage, a klucz `fit.brakm` mówi następnemu startowi, że ma na IndexedDB poczekać. Bez tego stuknięcie tuż po otwarciu nadpisałoby dziennik starą kopią.
+- Spisy do szukania i wzory do zdań powstają w tle po otwarciu listy „Dodaj” (`rozgrzej` w `ui/app.js`), po kilka milisekund i w przerwach w pisaniu.
+
+Pilnuje tego `tests/rok.js`: rok zmyślonych wpisów (`tests/rok-dane.js`) na telefonie spowolnionym 4 razy, otwarcie poniżej sekundy, każdy zapis poniżej 100 ms, najwyżej połowa miejsca.
+
 Zastrzeżenie zdrowotne (`ZDR` w `ui/app.js`) pokazuje się raz, przy pierwszym uruchomieniu na danym urządzeniu (potwierdzenie w localStorage `fit.zdr`, poza kopią), i stale w Ustawieniach (O aplikacji, Zdrowie). U nowej osoby jest częścią ekranu powitalnego, a u osoby, która ma już wpisy, pokazuje się samo.
 
 ## Podaj: plan albo posiłek z telefonu na telefon

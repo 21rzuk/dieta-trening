@@ -48,6 +48,7 @@ await shot('41a-o-aplikacji');
 await tap('#sheet [data-a=privacy]');await p.waitForSelector('#sheet .doc h1',{timeout:5000});
 const pv=nbs(await p.locator('#sheet .doc').textContent());
 ok((await title())==='polityka prywatności'&&pv.includes('Polityka prywatności aplikacji')&&pv.includes('Open Food Facts')&&pv.includes('Profil do celu')&&pv.includes('Usuń wszystkie dane')&&await p.locator('#sheet .doc script').count()===0,'polityka prywatności w aplikacji (z pliku polityka.html), z profilem do celu i usuwaniem danych');
+ok(!/makro ze zdjęcia|Anthropic|klucz\w* API|promocj/i.test(pv)&&pv.includes('Szlif minutnik')&&pv.includes('Dzień z telefonu'),'polityka: bez funkcji, których już nie ma, z minutnikiem i Dniem z telefonu');
 ok(await p.locator('#sheet .doc table').count()>=2&&await p.locator('#sheet .doc h2').count()>=13,'polityka: tabele i punkty');
 // punkt 3: usługi jako lista (nie szeroka tabela) i nic nie wystaje poza ekran telefonu
 ok(await p.locator('#sheet .doc li',{hasText:'Open Food Facts, stowarzyszenie'}).count()===1&&await p.locator('#sheet .doc li',{hasText:'GitHub Pages'}).count()===1&&!(await p.locator('#sheet .doc').innerText()).includes('jsDelivr'),'polityka: usługi z punktu 3 jako lista, bez jsDelivr');
@@ -87,7 +88,7 @@ const SEED={settings:{kcal:2100},days:{[D(-1)]:{id:D(-1),items:[it(0,'Skyr natur
 await p.evaluate(s=>{localStorage.setItem('fit.v1',s);localStorage.setItem('fit.ai',JSON.stringify({key:'sk-ant-test-atrapa',model:'claude-opus-5-5'}))},JSON.stringify(SEED));
 await p.reload();await p.waitForTimeout(900);
 const idbState=()=>p.evaluate(()=>new Promise(res=>{const q=indexedDB.open('fit',1);q.onsuccess=()=>{const g=q.result.transaction('kv').objectStore('kv').get('state');g.onsuccess=()=>{res(g.result||null);q.result.close()};g.onerror=()=>res('ERR')};q.onerror=()=>res('ERR')}));
-ok(await p.locator('[data-a=editItem]').count()===1&&String(await idbState()).includes('Mój baton'),'przed usunięciem: wpisy w aplikacji i w IndexedDB');
+ok(await p.locator('[data-a=editItem]').count()===1&&JSON.stringify(JSON.parse(await idbState()||'null')).includes('Mój baton'),'przed usunięciem: wpisy w aplikacji i w IndexedDB');
 await tap('[data-a=settings]');await p.waitForTimeout(150);await tap('[data-a=settings][data-s=dane]');await p.waitForTimeout(150);
 await p.locator('#sheet [data-a=wipeAsk]').scrollIntoViewIfNeeded();await tap('#sheet [data-a=wipeAsk]');await p.waitForTimeout(150);
 const wt=nbs(await p.locator('#sheet').textContent());

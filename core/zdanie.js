@@ -1065,7 +1065,7 @@ function ilosc(w,T,J){
   // z historią też, gdy tam jest ugotowany ze zwykłą porcją z listy (dg) albo łyżka: nikt go wtedy nie ważył, tylko „kurczak z ryżem” dostał 150 g
   if(c.stan&&!/^(kaczka|ges) /.test(c.n)&&(!znany||gr&&/ ugotowan/.test(c.n)&&(f0.dg===f0.g||(f0.gs||f0.g)<60)||/^(miska|talerz)$/.test(A?.u||'')&&/ such/.test(c.n))&&!w.stan&&!S.some(t=>STANS.test(t.s))){if(gr||!SKROB.test(c.n)||/^(szklanka|woreczek|opak)/.test(A?.u||''))sure=!gr&&/^piers z kurczaka/.test(c.n)&&sure; // „schabowy z ryżem”: na talerzu ryż jest ugotowany i nie ma o co pytać
     const rod=J.rody.get(rodzaj(c.n))||[],su=rod.find(x=>/ (such|surow)/.test(x.n)),got=rod.find(x=>/ (ugotowan|pieczon)/.test(x.n));
-    c=(gr&&(gr<=120||!/ such/.test(su?.n||''))?su:got)||c}
+    c=(gr&&(gr<=120||!/ such/.test(su?.n||''))||A?.u==='woreczek'?su:got)||c} // woreczek waży 100 g przed gotowaniem, a z garnka wychodzi prawie 300 g
   // samo „warzywa” to nie warzywa smażone na patelni, a „mięso mielone” bez słowa jakie to najczęściej wieprzowe
   if(!znany){const m=/^mieso mielone drob/.test(c.n)&&!S.some(t=>/^(drob|indy|kurcz)/.test(t.s))?'mieso mielone wieprzowe':/^warzywa na patelnie/.test(c.n)&&!S.some(t=>/^(patel|smaz)/.test(t.s))?'mieszanka warzyw mrozona':w.nac&&c.n==='losos'?'losos wedzony':'',x=m&&J.naz.get(m);if(x){c=x;if(/^mieso/.test(m))sure=false}}
   else if(gr&&gr<=120&&f0.cnt===1&&/^(ryz|kasza|makaron).* ugotowan/.test(c.n)&&!S.some(t=>STANS.test(t.s)))sure=false; // raz nałożony łyżką to jeszcze nie zwyczaj ważenia po ugotowaniu

@@ -485,6 +485,8 @@ try{const d=document.documentElement,nis=()=>{if(!navigator.standalone)return;co
 <nav id="nav"></nav>
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>
+<script>/* Zaraz po aktualizacji przy słabym zasięgu: strona nowej wersji już przyszła, a jej kod utknął w sieci. Po 5 s otwiera się poprzednia, bo leży w telefonie w komplecie, a nową dociąga w tle. docs/start.md */
+setTimeout(async()=>{try{if(window.szlif)return;const c=await caches.open('dieta-trening-v2'),r=await c.match('./'),h=r?await r.text():'',u=(h.match(/ui\/app\.js\?v=[\d.]+/)||[])[0];if(!u||document.querySelector(`script[src="${u}"]`)||!await c.match(u)||window.szlif)return;window.stop();document.open();document.write(h);document.close()}catch(e){}},5000)</script>
 <script type="module" src="ui/app.js?v=1.53.0"></script>
 <input id="okf" type="file" accept="image/*" capture="environment" hidden>
 </body>

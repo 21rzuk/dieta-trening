@@ -14,3 +14,14 @@ Underlying error (domain=NSPOSIXErrorDomain, code=60):
 	The operation couldn’t be completed. Operation timed out
 	Operation timed out
 
+529.6 --- 13. przejście z 1.52.0 na poprawioną, Safari
+530.7 serwuję claude/wersja-1520 5408b40
+552.7 Error: Command failed: xcrun simctl openurl 84580152-07FE-46A4-9F6A-F9B165C1FE69 http://localhost:8123/
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=60):
+Simulator device failed to open http://localhost:8123/.
+Operation timed out
+Underlying error (domain=NSPOSIXErrorDomain, code=60):
+	The operation couldn’t be completed. Operation timed out
+	Operation timed out
+
+592.7 WYNIK 13 | przejście z 1.52.0 na poprawioną, Safari | PRZERWANE strona się nie zgłasza

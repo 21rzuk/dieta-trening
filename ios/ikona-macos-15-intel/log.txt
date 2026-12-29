@@ -120,3 +120,24 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 2984.9 WYNIK 6 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":13120}
 2989.9 WYNIK 6 | 9.9.9 | jest 9.9.9 po 5 s
 2989.9 WYNIK 6 | ui/app.js pobrany razy | [1,1]
+2992.8 --- 7. aktualizacja nowej wersji: zawieszona
+2993.4 serwuję main 2e3eafb
+3015.8 napisy ekran początkowy 8:31@73,34 | Maps@108,267 | Tue@62,305 | 29@62,329 | Calendar@63,366 | Maps@61,467 | TUESDAY@256,115 | 29@248,139 | No Events Today@287,200 | Calendar@294,267 | Photos@154,367 | Reminders@247,367 | News@340,367 | Health@155,467 | Wallet@248,467 | Settings@340,468 | Q Search@201,718
+3027.0 napisy ekran początkowy 8:31@73,34 | Fitness@62,166 | Watch@154,167 | Contacts@247,166 | Preview@62,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,167 | Host@339,267
+3065.8 telefon main {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true}}
+3103.1 napisy ekran początkowy 8:33@74,34 | Maps@108,267 | Tue@62,305 | 29@62,329 | Calendar@63,366 | Maps@61,467 | TUESDAY@256,115 | 29@248,139 | No Events Today@287,200 | Calendar@294,267 | Photos@154,367 | Reminders@247,367 | News@340,367 | Health@155,467 | Wallet@248,467 | Settings@340,468 | Q Search@201,718
+3116.9 napisy ekran początkowy 8:33@74,34 | Fitness@62,166 | Watch@154,167 | Contacts@247,166 | Preview@62,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,167 | Host@339,267
+3131.7 WYNIK 7 | otwarcie, sieć milczy | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":14780}
+3162.1 napisy ekran początkowy 8:34@73,34 | Maps@108,267 | Tue@62,305 | 29@62,329 | Calendar@63,366 | Maps@61,467 | TUESDAY@256,115 | 29@248,139 | No Events Today@287,200 | Calendar@294,267 | Photos@154,367 | Reminders@247,367 | News@340,367 | Health@155,467 | Wallet@248,467 | Settings@340,468 | Q Search@201,718
+3181.3 napisy ekran początkowy 8:34@73,34 | Fitness@62,166 | Watch@154,167 | Contacts@247,166 | Preview@62,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,167 | Host@339,267
+3195.7 WYNIK 7 | jeszcze raz | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":14436}
+3200.3 WYNIK 7 | posiłek zdaniem | jest po 5 ms
+3202.6 WYNIK 7 | duża baza | jest po 7 ms
+3238.4 napisy ekran początkowy 8:35@74,34 | Maps@108,267 | Tue@62,305 | 29@62,329 | Calendar@63,366 | Maps@61,467 | TUESDAY@256,115 | 29@248,139 | No Events Today@287,200 | Calendar@294,267 | Photos@154,367 | Reminders@247,367 | News@340,367 | Health@155,467 | Wallet@248,467 | Settings@340,468 | Q Search@201,718
+3251.5 napisy ekran początkowy 8:35@74,34 | Fitness@63,166 | Watch@154,167 | Contacts@247,166 | Preview@62,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,167 | Host@339,267
+3264.9 WYNIK 7 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":13451}
+3328.4 WYNIK 7 | 9.9.9 | jest 9.9.9 po 63 s
+3366.8 napisy ekran początkowy 8:37@73,34 | Maps@108,267 | Tue@62,305 | 29@62,329 | Calendar@63,366 | Maps@61,467 | TUESDAY@256,115 | 29@248,139 | No Events Today@287,200 | Calendar@294,267 | Photos@154,367 | Reminders@247,367 | News@340,367 | Health@155,467 | Wallet@248,467 | Settings@340,468 | Q Search@201,718
+3402.8 napisy ekran początkowy 8:37@73,34 | Fitness@62,166 | Watch@154,167 | Contacts@247,166 | Preview@62,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,167 | Host@339,267
+3415.3 WYNIK 7 | potem bez sieci | {"ikona":true,"ver":"9.9.9","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":12580}
+3419.8 WYNIK 7 | duża baza | jest po 1243 ms

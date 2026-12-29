@@ -52,3 +52,8 @@ Test Case '-[UITests.Pilot testPilot]' started.
     t =  2437.29s Pressing Home button
     t =  2496.52s Pressing Home button
     t =  2560.35s Pressing Home button
+    t =  2617.68s Pressing Home button
+    t =  2699.71s Pressing Home button
+    t =  2763.61s Pressing Home button
+    t =  2836.78s Pressing Home button
+    t =  2957.49s Pressing Home button

@@ -4,7 +4,7 @@
 import {num,nz,pd,shift,today} from './util.js?v=1.53.0';
 import {S} from './state.js?v=1.53.0';
 import {ktore} from './nazwa-cw.js?v=1.53.0';
-export const PARTIE=[['klatka','Klatka','K'],['plecy','Plecy','P'],['barki','Barki','B'],['biceps','Biceps','R'],['triceps','Triceps','R'],['czworki','Czwórki','N'],['dwojki','Dwójki','N'],['posladki','Pośladki','N'],['lydki','Łydki','N'],['brzuch','Brzuch','Z']]; // [klucz, nazwa, przycisk nad listą ćwiczeń]
+export const PARTIE=[['klatka','Klatka','K'],['plecy','Plecy','P'],['barki','Barki','B'],['biceps','Biceps','R'],['triceps','Triceps','R'],['czworki','Przód ud','N'],['dwojki','Tył ud','N'],['posladki','Pośladki','N'],['lydki','Łydki','N'],['brzuch','Brzuch','Z']]; // [klucz, nazwa, przycisk nad listą ćwiczeń]
 /* [wzorzec na nazwie bez ogonków, partia główna, pomocnicze]; pierwszy pasujący wiersz wygrywa, więc wyjątki stoją wyżej. '' = wiadomo, co to, ale nie ma takiej partii (przywodziciele). */
 const TAB=[
   [/^(basen|bieg|bieznia|rower|orbitrek|spacer|wioslarz|ergometr|skakank|schody)/,null],

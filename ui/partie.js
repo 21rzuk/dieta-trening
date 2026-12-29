@@ -3,7 +3,7 @@ import {dshort,today} from '../core/util.js?v=1.53.0';
 import {tydzien,lezy} from '../core/miesnie.js?v=1.53.0';
 import {ostatnie} from '../core/ostatnie.js?v=1.53.0';
 import {serTx} from './trening.js?v=1.53.0';
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pol=x=>String(Math.round(x*2)/2).replace('.',',');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pol=x=>String(Math.round(x));
 export function partieH(){ // pełny pasek: ostatnie 7 dni, kreska: zwykle (średnia z 4 wcześniejszych tygodni)
   const L=tydzien().map(x=>({...x,z:x.zw==null?0:Math.round(x.zw)})).filter(x=>x.ile>0||x.z>0);if(!L.length)return'';
   const mx=Math.max(...L.map(x=>Math.max(x.ile,x.z))),pr=x=>(x/mx*100).toFixed(1)+'%';

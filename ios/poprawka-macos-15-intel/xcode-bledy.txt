@@ -1,0 +1,2 @@
+error: unexpected service error: The Xcode build system has crashed. Build again to continue.
+xcodebuild: error: Failed writing xctestrun file: The folder “Pilot_iphonesimulator18.5-x86_64.xctestrun” doesn’t exist..

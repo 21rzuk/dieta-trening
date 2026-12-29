@@ -1,0 +1,18 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project Pilot.xcodeproj -scheme Pilot -destination id=84580152-07FE-46A4-9F6A-F9B165C1FE69 -derivedDataPath /tmp/dd
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+
+error: unexpected service error: The Xcode build system has crashed. Build again to continue.
+2026-12-29 21:52:24.093 xcodebuild[1462:7527] Writing error result bundle to /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/ResultBundle_2026-29-12_21-52-0024.xcresult
+xcodebuild: error: Failed writing xctestrun file: The folder “Pilot_iphonesimulator18.5-x86_64.xctestrun” doesn’t exist..

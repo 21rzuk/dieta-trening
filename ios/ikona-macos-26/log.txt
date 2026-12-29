@@ -60,3 +60,21 @@ Składniki:
 3413.4 napisy ekran początkowy 8:30@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
 3416.3 WYNIK 7 | potem bez sieci | {"ikona":true,"ver":"9.9.9","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2878}
 3418.4 WYNIK 7 | duża baza | jest po 3 ms
+3421.0 RAZEM
+10 | dymek „Paste” | znaleziony
+10 | po stuknięciu | {"jest":true,"fokus":"BODY","pole":[16,126,370,96],"wys":[714,714,0],"wart":"Leczo z kiełbasą\nPorcje: 4\n\nSkładniki:\n400 g kiełbasy śląski","arkusz":"KOLACJA Na ile porcji? 1 2 3 4 5 6 Kiełbasa śląska 100 g 242 Papryka czerwona 135 g 42 Pomidor 125 g 23 Cukinia 73 g 12 Olej rzepakowy 6 g 53 Cebula 24 g 10 DODAJ SWOJĄ PORCJĘ · 381 KCAL "}
+6 | otwarcie, plik urywany | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2934}
+6 | bez sieci | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2774}
+6 | posiłek zdaniem | jest po 1 ms
+6 | duża baza | jest po 4 ms
+6 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2765}
+6 | 9.9.9 | jest 9.9.9 po 2 s
+6 | ui/app.js pobrany razy | [1,1]
+7 | otwarcie, sieć milczy | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3110}
+7 | jeszcze raz | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3037}
+7 | posiłek zdaniem | jest po 1 ms
+7 | duża baza | jest po 9 ms
+7 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2470}
+7 | 9.9.9 | jest 9.9.9 po 2 s
+7 | potem bez sieci | {"ikona":true,"ver":"9.9.9","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2878}
+7 | duża baza | jest po 3 ms

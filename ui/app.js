@@ -11,6 +11,7 @@ import {pierwszy} from '../core/pierwszy.js?v=1.51.1';
 import {DRUGI,INNY,naDrugi,wJezyku} from '../core/jezyk.js?v=1.51.1';
 import {ileNie,nieOd,odetnij,sily,wznow,zNie} from '../core/niezrobione.js?v=1.51.1';
 import {naReke} from '../core/rece.js?v=1.51.1';
+import * as PAR from './partie.js?v=1.51.1';
 import * as SS from '../core/superseria.js?v=1.51.1';
 import * as PT from './popraw-trening.js?v=1.51.1';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.51.1';
@@ -275,7 +276,7 @@ function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętoś
   const ts=w.ex.filter(e=>e.tr!=null&&e.sets.some(s=>!s.p)).map(e=>{const x=work(e);return{e,x,ok:!!x&&(e.why==='poprz'||hitT(x,e,ld(e.name)||0))&&!sily(w,e.name)}}),miss=ts.filter(t=>!t.ok);
   const prev=wsorted().find(x=>x.end&&x.id!==w.id&&!x.imp&&!x.kind&&same(x.name,w.name)&&x.start<w.start),pv=prev&&prev.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0);
   const cmp=pv>0&&vol>0?' Objętość '+(vol>=pv?'+':'−')+Math.abs(r((vol/pv-1)*100))+'% względem poprzedniego treningu '+esc(w.name)+' ('+dshort(prev.date)+').':'';
-  sheet('Trening zapisany',`<div class="card"><div class="stat${bezC?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div><div><b class="num">${r(vol).toLocaleString('pl')}</b><span>kg objętości</span></div></div><p class="cap">W tym tygodniu ${pl(wk,'trening','treningi','treningów')}${plan?' z '+plan+' w planie':''}.${nx?' Następny: '+esc(nx)+'.':''}${cmp}</p></div>`+restaT(w)+naukaT(w)+
+  sheet('Trening zapisany',`<div class="card"><div class="stat${bezC?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div><div><b class="num">${r(vol).toLocaleString('pl')}</b><span>kg objętości</span></div></div><p class="cap">W tym tygodniu ${pl(wk,'trening','treningi','treningów')}${plan?' z '+plan+' w planie':''}.${nx?' Następny: '+esc(nx)+'.':''}${cmp}${PAR.lezyT(w)}</p></div>`+restaT(w)+naukaT(w)+
     (ts.length?`<div class="card" style="margin-top:10px"><div class="row"><div>Cele na dziś<small>${miss.length?'Gdzie nie wyszło, następnym razem ten sam cel.':'Następnym razem idą w górę.'}</small></div><b class="num" style="font-size:28px">${ts.length-miss.length}/${ts.length}</b></div>${miss.map(t=>`<div class="row"><div>${esc(t.e.name)}<small>cel ${tgo(t.e.name,{w:t.e.tw,r:t.e.tr,why:t.e.why})}, ${sily(w,t.e.name)?'zabrakło sił':'zrobione '+(t.x?tg(t.e.name,t.x.w,t.x.r):'nic')}</small></div></div>`).join('')}${(z=>z&&`<p class="cap tr-dl">${esc(z)}</p>`)(miss.length?dlaczego(w):'')}</div>`:'')+
     (prs.length?`<div class="card" style="margin-top:10px">${prs.map(e=>`<div class="row"><div>Nowy rekord<small>${esc(e.name)}</small></div>${e.top?`<b>${esc(setTxt(e.name,e.top.w,e.top.r))}</b>`:''}</div>`).join('')}</div>`:'')+
     (al?`<h3 class="fh" style="margin-top:20px">Płyta z tego treningu</h3>${PLY.big(al,1)}`:'')+
@@ -528,6 +529,7 @@ const NWG={
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
   uwagi(){A.settings();return'#sheet .uwr'},
   // tylko po polsku (POLSKIE w core/nowosci.js)
+  partie(){NWG.trening();A.progAll();return'#sheet .ptg'},
   slady(){SET.slady();return'#sheet [data-a=slady]'},
   dlaczego(){return NWG.trening()},
   stoper(){return NWG.kciuk()},
@@ -1398,7 +1400,7 @@ const A={
     sheet(e.name,`<p class="cap" style="padding-left:0">${esc(e.day)}, ${goalTxt(e.sets,e.lo+'-'+e.hi)}. Ostatnio ${dshort(p.L.date)}: ${tg(e.name,p.L.w,p.L.r)}.${p.rec?' Rekord: szacowany maks '+r(p.rec)+'\u00a0kg'+(p.o?' z masą ciała ('+d1(p.o)+'\u00a0kg)':'')+'.':''}${bwx&&!p.o?' Zapisz wagę ciała w Diecie, a policzę też powrót do dawnej formy z obciążeniem.':''}</p><div class="card">${p.out.map(row).join('')}</div><p class="cap" style="padding-left:0">Cel dotyczy wszystkich serii roboczych. ${rule}</p><details class="chg"><summary>Gdy cel nie wyjdzie</summary><p class="cap" style="padding-left:0">${wiecej}</p></details>${MAIN.test(e.name)?(p.rf?`<p class="cap" style="padding-left:0">Rekord liczy się od ${p.rf===today()?'dziś':dshort(p.rf)+(p.rf.slice(0,4)!==today().slice(0,4)?' '+p.rf.slice(0,4):'')}, bez starszych wyników.</p><button class="btn ghost wide" data-a="recFrom" data-n="${esc(e.name)}" data-on="0">Wróć do dawnego rekordu</button>`:p.rec?`<div class="rfx"><label for="rfd">Licz rekord od</label><select id="rfd">${rfOpts(e.name)}</select></div><button class="btn ghost wide" data-a="recFrom" data-n="${esc(e.name)}" data-on="1">Licz rekord od wybranego dnia</button><p class="cap" style="padding-left:0">Po kontuzji albo zmianie techniki. Starsze wyniki przestają się wtedy liczyć do celów.</p>`:''):''}`)},
   recFrom(d){const k=nz(d.n),rf={...(S.settings.rf||{})},v=($('#rfd')||{}).value||'';if(d.on==='1')rf[k]=/^\d{4}-\d\d-\d\d$/.test(v)&&v<=today()?v:today();else delete rf[k];S.settings.rf=rf;put('settings','main');render();A.prog({n:d.n});
     toast(d.on==='1'?'Rekord liczy się od '+(rf[k]===today()?'dziś':dshort(rf[k])):'Wrócił dawny rekord')},
-  progAll(){sheet('Progres',TR.progresAll())},
+  progAll(){sheet('Progres',PAR.partieH()+TR.progresAll())},
   trSel(d,el){const zw=!!$('.tr .zw');if(el&&dwaZ(d.id))return;
     if(el&&el.hasAttribute('aria-expanded')){trZw=zw?null:d.id;return klRys()} // trening z plakatu stuknięty jeszcze raz zwija pasek ze „Start” i mikrofonem (zostaje mały „Start” w rzędzie dni), następne stuknięcie go rozwija
     trSel=d.id;trZw=zw&&!el?d.id:null;klI=null;const x=($('.plb')||{}).scrollLeft||0;render();zakl(x,el)}, // bez el: plakat przesunięty palcem, zwinięty pasek zostaje zwinięty

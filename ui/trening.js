@@ -84,7 +84,7 @@ export function progres(){const L=lista();if(!L.length)return'';const W=sledz(L)
   return`<div class="sec"><div class="sh"><h2>Progres</h2><span>za 12 tygodni</span></div><div class="card">${W.map(wierszP).join('')}<button class="row addrow" data-a="progAll">${L.length>1?`Wszystkie (${L.length})`:'Wszystkie (1)'}</button></div></div>`}
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>';
 export function progresAll(){const L=lista(),W=sledz(L),on=new Set(W.map(e=>e.name)),k=(t,l)=>l.length?`<h3 class="fh">${t}</h3><div class="card">${l.map(e=>`<div class="pgw"><button class="pgk" data-a="pgSet" data-n="${esc(e.name)}" aria-pressed="${on.has(e.name)}" aria-label="Śledź: ${esc(label(e.name))}"><i>${PIN}</i></button>${wierszP(e)}</div>`).join('')}</div>`:'';
-  return`<p class="cap" style="padding-left:0">Na ekranie Trening najwyżej ${PGN}.</p>`+k('Śledzone',W)+k('Pozostałe',L.filter(e=>!on.has(e.name)))}
+  return k('Śledzone',W)+`<p class="cap" style="padding-left:0">Na ekranie Trening najwyżej ${PGN}.</p>`+k('Pozostałe',L.filter(e=>!on.has(e.name)))}
 
 /* ---------- historia: lista ---------- */
 const MS=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];

@@ -28,6 +28,16 @@ W trakcie treningu:
 - Ekran nie gaśnie przez cały trening. Puszcza dopiero po kwadransie bez dotyku i bez przerwy (zostawiony telefon). Kto wyłączył to w starszej wersji (`settings.awake` 0), ma dalej wyłączone.
 - Zapomniane Zakończ: każda odhaczona seria ma godzinę (`t`). Trening bez ruchu od 4 godzin zapisuje się sam przy otwarciu aplikacji (zrobione serie, koniec 2 minuty po ostatniej serii; `closeStale`) z „Cofnij”, które zostawia go otwartego (`keep`). Zakończ wciśnięte ponad godzinę po ostatniej serii też liczy czas treningu do niej.
 
+
+## Partie w tygodniu
+
+`core/miesnie.js` (od 1.51.1) ma jedną mapę: ćwiczenie po nazwie → partia główna i pomocnicze, z dziesięciu (klatka, plecy, barki, biceps, triceps, czwórki, dwójki, pośladki, łydki, brzuch). Seria robocza to 1 dla głównej i 0,5 dla pomocniczej. Rozgrzewka się nie liczy: to seria przed najcięższą, lżejsza niż 75% najcięższej (nie dotyczy podciągania i dipów). Cardio i nieznane ćwiczenia są pomijane.
+
+- Na górze „Wszystkie ćwiczenia” w Progresie: serie z ostatnich 7 dni i zwykła liczba, czyli średnia z 4 wcześniejszych tygodni (kreska na pasku). Przy historii krótszej niż dwa pełne wcześniejsze tygodnie zwykłej liczby nie ma. To porównanie z własnym zwyczajem, bez norm.
+- W podsumowaniu treningu najwyżej jedno zdanie: „Plecy: ostatnio 9 dni temu, zwykle co 4.” (`lezy`, progi w `LEZY`). Partia musi mieć co najmniej 5 dni treningowych w 70 dniach, zwykły odstęp to mediana przerw, a obecna przerwa ma być co najmniej 1,75 raza dłuższa, o 3 dni lub więcej i nie dłuższa niż 28 dni. W tym czasie muszą być co najmniej dwa inne dni treningowe, więc po urlopie jest cisza. O tej samej przerwie mówi raz.
+
+Test: `tests/partie.js`.
+
 ## Basen i cardio
 
 „Basen albo cardio” pod plakatem Treningu zapisuje aktywność bez ćwiczeń: rodzaj (basen, bieganie, rower, spacer, inne), minuty, opcjonalnie dystans (przy basenie w metrach) i dzień (dziś albo wczoraj). To wpis w `S.workouts` z `kind: 'cardio'`, `min` i `m` (metry), z pustą listą ćwiczeń, więc nie wpływa na progres ani na licznik treningów z planu. W kalendarzu Regularności ma przerywaną obwódkę, a licznik tygodnia dopisuje np. „i 1 × basen”. Gdy w ostatnich 6 tygodniach cardio wypadało zwykle w ten sam dzień tygodnia (`cHabit`), w ten dzień Dieta przypomina „Dziś basen?” z przyciskiem Zapisz.

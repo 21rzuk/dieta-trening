@@ -84,7 +84,6 @@ Ramen z wołowiną|137|6.8|5.2|15.4|500
 Ramen z kurczakiem|126|7|3.9|15.4|500
 Naleśnik (crêpe)|224|8.8|11.3|22|80
 Kanapka z pastą jajeczną|260|10|16.6|17.1|180
-Kanapka z pastą z tuńczyka|218|9.9|11.8|18.3|180
 Martini (koktajl)|201|0.1|0|0.1|120
 Margarita (koktajl)|122|0.1|0.1|16.1|225
 Moscow mule|91|0|0|8.6|225

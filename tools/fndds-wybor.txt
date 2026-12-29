@@ -83,7 +83,6 @@
 2709155|Ramen z kurczakiem|500
 2708341|Naleśnik (crêpe)|
 2707280|Kanapka z pastą jajeczną|
-2707034|Kanapka z pastą z tuńczyka|
 2710639|Martini (koktajl)|
 2710638|Margarita (koktajl)|
 2710645|Moscow mule|

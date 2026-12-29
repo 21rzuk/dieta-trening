@@ -46,6 +46,7 @@ node tests/sedzia.js light
 node tests/klawiatura.js
 node tests/duza-czcionka.js light
 node tests/plyty.js light
+node tests/trend.js light                 # wygładzona waga, tempo i spalanie na losowych seriach; „silnik” bez przeglądarki
 node tests/aktualizacja.js
 node tools/wersja.js
 node tests/tester

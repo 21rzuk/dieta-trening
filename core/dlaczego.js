@@ -20,7 +20,7 @@ export function dobry(w,C=cele(w)){ // najbliższe wcześniejsze 4 tygodnie, w k
 export function blokada(pr,waga,rok){ // jak w core/cele.js: ciąża, poniżej 18 lat, BMI poniżej 18,5 (bez wzrostu: waga, przy której Szlif o niego pyta): ani słowa o jedzeniu i wadze
   pr=pr||{};return!!(pr.preg||pr.by&&rok-pr.by<19||waga>0&&(pr.h>0?waga/(pr.h/100)**2<18.5:waga<(WZOD[pr.sex]||WZOD.K)))}
 function pelne(D){ // pełne dni według zwyczaj() z core/cele.js; dni ze „Stołu” są szacowane, więc odpadają
-  const L=D.map(k=>S.days[k]).filter(d=>d&&!d.stol&&d.items.length).map(d=>tot(d.items)),z=zwyczaj(L.map(x=>x.kcal));return L.filter(x=>x.kcal>=z.od&&x.kcal<=z.dk)}
+  const L=D.map(k=>S.days[k]).filter(d=>d&&!d.stol&&d.items.length).map(d=>tot(d.items)),z=zwyczaj(L.map(x=>x.kcal));return L.filter(x=>x.kcal>=z.od&&x.kcal<=z.do)}
 function tempo(D){ // kg na tydzień z linii przez pomiary i jej błąd; null przy mniej niż 6 pomiarach albo gdy obejmują mniej niż 2 tygodnie
   const P=D.map((k,i)=>[i,num((S.days[k]||{}).weight)]).filter(p=>p[1]>0),n=P.length;if(n<6||P[n-1][0]-P[0][0]<13)return null;
   const mx=sr(P.map(p=>p[0])),my=sr(P.map(p=>p[1])),sx=P.reduce((a,p)=>a+(p[0]-mx)**2,0),b=P.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/sx,e=P.reduce((a,p)=>a+(p[1]-my-b*(p[0]-mx))**2,0)/(n-2);return{t:b*7,se:Math.sqrt(e/sx)*7,w:my}}

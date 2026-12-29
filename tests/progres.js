@@ -229,7 +229,7 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
   reset([W(-7, BENCH, three(80, 8))]); zPlanu(0, BENCH, R); t = cel(7, BENCH, R); ok(eq(t, 82.5, 5, 'ciezar'), 'cel z nowym ciężarem dopisany: dalej ten sam (' + show(t) + ')');
   reset([W(-60, BENCH, three(100, 6))]); zPlanu(0, BENCH, R); t = cel(7, BENCH, R); ok(eq(t, 90, 5, 'przerwa'), 'lżejszy start po przerwie dopisany: nie wraca od razu pełny ciężar (' + show(t) + ')');
   // obecność się liczy: bez udawanej przerwy, a tydzień rozpiski idzie dalej
-  reset([W(-38, BENCH, three(80, 6))]); zPlanu(0, BENCH, R); t = cel(7, BENCH, R); ok(eq(t, 80, 7, 'powt'), 'ostatnie odhaczone 45 dni temu, dopisane 7 dni temu: to nie jest przerwa (' + show(t) + ')');
+  reset([W(-38, BENCH, three(80, 6))]); zPlanu(0, BENCH, R); t = cel(7, BENCH, R); ok(eq(t, 75, 6, 'poprz'), 'ostatnie odhaczone 45 dni temu, dopisany lżejszy trening po przerwie, dopisane 7 dni temu: to nie jest przerwa (' + show(t) + ')');
   reset([W(-7, BENCH, three(80, 6))]); zPlanu(0, BENCH, R); at(1); ok(A.week1(BENCH) === A.shift(A.monday(), 7), 'rozpiska 12 tygodni rusza od następnego tygodnia');
   // „Trzymaj ciężar” włączone później wygrywa z dopisanym większym ciężarem
   reset([W(-7, BENCH, three(80, 8))]); zPlanu(0, BENCH, R); ctx.S.settings.hold = { [A.nz(BENCH)]: 1 }; t = cel(7, BENCH, R); ok(t.w === 80 && t.r === 8, '„Trzymaj ciężar” po dopisaniu: bez większego ciężaru (' + show(t) + ')');
@@ -249,11 +249,41 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
     let d = -20 - L(120); at(d); { const w = W(d, name, three([5, 20, 60, 100][L(4)], g.lo + L(4))); w.ex[0].reps = reps; ctx.S.workouts[w.id] = w; }
     for (let i = L(8); i-- > 0;) { d += 2 + L(L(6) ? 9 : 60); if (d >= 0) break; at(d); const e = A.mkEx(name, 3, reps); const o = L(4) ? 0 : 1 + L(3); e.sets.forEach(x => { x.done = true; x.r = Math.max(1, (+x.r || g.lo) - o + (L(5) ? 0 : 1)); }); const w = W(d, name, []); w.ex = [e]; ctx.S.workouts[w.id] = w; }
     const n = L(20), przed = cel(n, name, reps); if (przed.why === 'nowy') continue; ile++;
-    zPlanu(n, name, reps); const po = cel(n + 1 + L(41), name, reps); if (po.w !== przed.w || po.r !== przed.r) zle++;
+    zPlanu(n, name, reps); const od = 1 + L(41), po = cel(n + od, name, reps); if (po.why === 'poprz' && od >= 21 ? po.w > przed.w : po.w !== przed.w || po.r !== przed.r) zle++; // po kolejnych trzech tygodniach przerwy cel może być lżejszy (zasada 10)
     const S0 = JSON.stringify(ctx.S.workouts); const w = Object.values(ctx.S.workouts).pop(); w.ex[0].sets[0] = { ...w.ex[0].sets[0] }; delete w.ex[0].sets[0].p; const m = 3 + L(30), A1 = cel(n + m, name, reps); w.ex[0].sets.length = 1; const A2 = cel(n + m, name, reps);
     if (A1.w !== A2.w || A1.r !== A2.r || A1.why !== A2.why) inne++; ctx.S.workouts = JSON.parse(S0); }
   ok(!zle && ile > 1000, `losowe historie (${ile}): dopisany trening zostawia ten sam cel (zmian: ${zle})`); ok(!inne, 'losowe historie: dopisana reszta serii nie zmienia celu z odhaczonych (zmian: ' + inne + ')');
 }
+
+// 12c. przerwa 2–6 tygodni (zasada 10)
+{ const R = '5-8', SQ = 'Przysiad ze sztangą', DL = 'Martwy ciąg', three = (w, r) => [[w, r], [w, r], [w, r]];
+  const at = n => { NOW = +D(n); }, cel = (n, name, reps) => { at(n); return A.nextT(name, A.range(reps).lo, A.range(reps).hi); };
+  const X = (n, name, w, r, o) => { const q = W(n, name, three(w, r), o); q.ex[0].reps = R; return q; }, dod = q => { ctx.S.workouts[q.id] = q; };
+  const seria = d => { reset([X(-14, BENCH, 100, 4), X(-7, BENCH, 100, 5), X(0, BENCH, 100, 6)]); return cel(d, BENCH, R); };
+  ok([7, 13].every(d => eq(seria(d), 100, 7, 'powt')) && [14, 20].every(d => eq(seria(d), 100, 6, 'postoj')) && [21, 41].every(d => eq(seria(d), 95, 6, 'poprz')) && eq(seria(43), 90, 5, 'przerwa'), 'przerwa: do 13 dni +1 powtórzenie, 14–20 ten sam cel, 21–41 lżej o 5%, potem 90%');
+  t = seria(28); let p = A.plan12(BENCH, 5, 8); ok(p.out.slice(0, 3).map(o => o.w + '×' + o.r + ' ' + o.why).join() === '95×6 poprz,100×6 zprz,100×7 powt', 'rozpiska po przerwie: 95×6, 100×6, 100×7');
+  dod(X(28, BENCH, 95, 6, { tw: 95, tr: 6, why: 'poprz' })); t = cel(35, BENCH, R); ok(eq(t, 100, 6, 'zprz'), 'lżejszy trening zrobiony: od razu dawny ciężar (' + show(t) + ')');
+  dod(X(35, BENCH, 100, 6, { tw: 100, tr: 6, why: 'zprz' })); t = cel(42, BENCH, R); ok(eq(t, 100, 7, 'powt'), 'i dalej zwykły postęp (' + show(t) + ')');
+  seria(28); dod(X(28, BENCH, 95, 4, { tw: 95, tr: 6, why: 'poprz' })); t = cel(35, BENCH, R); ok(eq(t, 95, 5, 'powt') && !A.sessions(BENCH)[0].miss, 'lżejszy trening nie wyszedł: to nie porażka, dalej od tego, co było (' + show(t) + ')');
+  seria(28); dod(X(28, BENCH, 100, 6, { tw: 95, tr: 6, why: 'poprz' })); t = cel(35, BENCH, R); ok(eq(t, 100, 7, 'powt'), 'kto i tak wziął dawny ciężar, idzie dalej (' + show(t) + ')');
+  seria(28); dod(X(28, BENCH, 95, 6, { tw: 95, tr: 6, why: 'poprz' })); t = cel(56, BENCH, R); ok(eq(t, 95, 6, 'postoj'), 'druga taka przerwa zaraz po pierwszej nie zdejmuje kolejnych kilogramów (' + show(t) + ')');
+  // „Trzymaj ciężar” i ciąża
+  seria(28); ctx.S.settings.hold = { [A.nz(BENCH)]: 1 }; t = cel(28, BENCH, R); ok(eq(t, 100, 6, 'trzymaj'), '„Trzymaj ciężar” wygrywa: po przerwie ten sam ciężar (' + show(t) + ')');
+  seria(28); ctx.S.settings.prof = { preg: 1 }; t = cel(28, BENCH, R); dod(X(28, BENCH, 95, 6, { tw: 95, tr: 6, why: 'poprz' })); const t2 = cel(35, BENCH, R); ok(eq(t, 95, 6, 'poprz') && t2.w === 95, 'w ciąży po przerwie lżej, a potem bez dokładania ciężaru (' + show(t) + ', ' + show(t2) + ')');
+  // rzadkie ćwiczenia: podobne w międzyczasie albo zwykły odstęp 2–3 tygodni
+  seria(0); reset([X(-21, DL, 140, 5), ...[-14, -7].map(n => X(n, SQ, 100, 6))]); t = T(DL, R); ok(t.why === 'powt', 'martwy ciąg co 3 tygodnie, a co tydzień przysiady: to nie przerwa (' + show(t) + ')');
+  reset([X(-21, DL, 140, 5), ...[-14, -7].map(n => X(n, BENCH, 100, 6))]); t = T(DL, R); ok(eq(t, 132.5, 5, 'poprz'), 'sama ława to nie jest podobny trening: martwy ciąg lżej (' + show(t) + ')');
+  reset([X(-63, DL, 140, 4), X(-42, DL, 140, 5), X(-21, DL, 140, 6)]); t = T(DL, R); ok(t.why !== 'poprz' && t.why !== 'postoj', 'zwykle co 3 tygodnie: to nie przerwa (' + show(t) + ')');
+  // drugi trening po powrocie: ćwiczenie, którego jeszcze nie było, też zaczyna lżej, choć podobne już było
+  reset([X(-35, 'Wyciskanie żołnierskie (OHP)', 60, 6), X(-3, BENCH, 80, 6)]); t = T('Wyciskanie żołnierskie (OHP)', R); ok(eq(t, 57.5, 6, 'poprz'), 'drugi trening po powrocie: OHP też lżej, choć ława już była (' + show(t) + ')');
+  // pomocnicze bez zdejmowania, mały ciężar zamiast kilogramów traci powtórzenia
+  reset([W(-28, ROW, three(30, 10))]); t = T(ROW, '8-12'); ok(eq(t, 30, 10, 'postoj'), 'pomocnicze po 4 tygodniach: ten sam cel (' + show(t) + ')');
+  reset([X(-28, BENCH, 20, 8)]); t = T(BENCH, R); ok(eq(t, 20, 6, 'poprz'), 'mały ciężar: ten sam i 2 powtórzenia mniej (' + show(t) + ')');
+  ok(['postoj', 'poprz', 'zprz'].every(k => A.WHY[k] && !/undefined/.test(A.whyT({ why: k }))), 'każdy nowy powód ma tekst');
+  // losowo, bez przerwy dwóch tygodni: nowych powodów nie ma nigdy
+  let z = 3, zle = 0, n = 0; const L = k => (z = (z * 48271) % 2147483647) % k;
+  for (let o = 0; o < 200; o++) { reset([]); const N = [BENCH, SQ, ROW][L(3)]; let d = 0; for (let i = 0; i < 20; i++) { d += 2 + L(12); at(d); const e = A.mkEx(N, 3, R); if (['postoj', 'poprz', 'zprz'].includes(e.why)) zle++; n++; e.sets.forEach(s => { s.done = true; s.w = s.w || '60'; s.r = Math.max(1, (+s.r || 5) - (L(4) ? 0 : 1)); }); const q = W(d, N, []); q.ex = [e]; dod(q); } }
+  ok(!zle, 'odstępy do 13 dni, ' + n + ' celów: żadnego „po przerwie”'); }
 
 // 13. rozgrzewka i ciężar na stronę gryfu
 ok(nb(A.warm(BENCH, 102.5)) === 'Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).', 'ława 102,5 kg: rozgrzewka 50/70/85% i 41,25 kg na stronę z krążkami');

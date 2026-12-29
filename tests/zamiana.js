@@ -19,7 +19,7 @@ ok(!L.includes('Ławka hantlami')&&!L.includes('Rozpiętki na bramie'),'nie ma t
 ok(await p.locator('#sheet .swap [data-a=exSwap]').count()===1&&(await tx('#sheet .swap [data-a=exSwap]'))==='Inne z listy'&&await p.locator('#sheet .btns button').count()===3,'pełna lista dalej jest obok, a pozostałe trzy rzeczy niżej');
 await tap('#sheet .swap [data-a=exSwapSave]');let w=await akt();
 ok(stuk===2&&w.ex[0].name===DI&&w.ex[0].sets.length===3&&+w.ex[0].sets[0].w.replace(',','.')>0,'zamiana to dwa stuknięcia, trzy serie z celem z jego własnej historii: '+w.ex[0].name+' '+w.ex[0].sets.map(s=>s.w+'×'+s.r).join(' '));
-ok(!await p.locator('#shade.on').count()&&(await tx('.set.nx .dkt b'))==='Pompki na poręczach'&&/Zamienione na: Pompki na poręczach/.test(await tx('#toast')),'arkusz się zamyka, a na dole czeka nowe ćwiczenie');
+ok(!await p.locator('#shade.on').count()&&(await tx('.set.nx .dkt b'))==='Pompki na poręczach'&&/Tylko na dziś: Pompki na poręczach/.test(await tx('#toast')),'arkusz się zamyka, na dole czeka nowe ćwiczenie, a komunikat mówi, że plan zostaje: '+await tx('#toast'));
 await p.locator('#toast button').click();await wait();ok((await na()).join()===bylo.join(),'„Cofnij” oddaje poprzednie');
 // w połowie ćwiczenia
 await tap('.set.nx .ok');await tap('.ex.on [data-a=exMenu]');await tap('#sheet .swap [data-a=exSwapSave]');w=await akt();ok(w.ex[0].name===LA&&w.ex[0].sets.length===1&&w.ex[0].sets[0].done&&w.ex[1].name===DI&&w.ex[1].sets.length===2,'zrobiona seria zostaje przy starym, dwie przechodzą na nowe');

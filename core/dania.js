@@ -38,6 +38,8 @@ Kotlet z piersi kurczaka panierowany|242|22.4|11.2|12.1|150
 Schab pieczony ze śliwką|220|25.7|9.2|7.6|150
 Karkówka pieczona|258|21.7|17.9|1.2|150
 Pieczeń wieprzowa|320|21.5|24.8|1.2|150
+Wieprzowina pieczona|282|26.3|18.9|0|150
+Wieprzowina duszona|192|17.1|12.6|1.5|180
 Pieczeń wołowa w sosie|124|14|5.6|3.8|180
 Zrazy wołowe zawijane|149|17|7.5|3.2|200
 Pulpety w sosie pomidorowym|155|8.4|10.2|7.1|250

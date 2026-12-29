@@ -19,6 +19,28 @@ Od 1.18.0 (decyzje działu żywieniowego z 20 grudnia 2026):
 
 Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 grudnia 2026): Mifflin-St Jeor (płeć zmienia tylko stałą: +5, −161, średnia −78) razy ruch poza treningiem (1,50 do 1,95) plus 0,02 za każdy trening w tygodniu (najwyżej 6). Redukcja to 0,5% masy na tydzień (0,25% przy BMI poniżej 20 i od 65 lat), masa 0,25%, deficyt najwyżej 25%, nadwyżka 15%, a cel redukcji nigdy poniżej max(BMR, 1200 kcal). Białko 1,6 do 2,0 g na kg masy odniesienia (nie więcej niż przy BMI 25), w polu środek widełek; tłuszcz 30% kalorii, węglowodany reszta. Poniżej 18 lat (rok urodzenia daje wiek z dokładnością do roku, więc liczy się ostrożniej) aplikacja nie proponuje celu, a przy BMI poniżej 18,5 zamienia redukcję na utrzymanie. `tests/cele.js` porównuje wyniki z 16 osobami przykładowymi działu. Przy celu poniżej 1200 kcal aplikacja zapisuje go, ale radzi ustalić dietę z lekarzem albo dietetykiem; poniżej 800 kcal go nie zapisuje.
 
+## Prawdziwa waga
+
+Arkusz „Waga” (`ui/waga.js`, liczenie w `core/trend.js`) pokazuje 60 ostatnich ważeń z pół roku jako blade kropki, na osi według dat, a na nich grubą linię wygładzonej wagi. Linia w dniu ważenia to prosta przez sąsiednie ważenia: bliższe liczą się mocniej, zasięg to 14 dni w każdą stronę (przy rzadkim ważeniu do 35), a pojedynczy skok ma mniejszą wagę (Huber). Przez dziurę w ważeniach idzie prosta. Koniec linii może się jeszcze trochę zmienić po następnych ważeniach. Przy szumie ±0,8 kg koniec linii myli się o ok. 0,25 kg, a samo ważenie o 0,46.
+
+Pod wykresem są najwyżej dwie liczby. Czego nie da się policzyć, tego nie ma, bez komunikatu:
+
+- Tempo na tydzień z ostatnich 28 dni, a gdy to za mało, z 42: od 8 ważeń rozłożonych na co najmniej 21 dni, ostatnie najwyżej sprzed tygodnia, i dopiero gdy tempo jest ponad 3,5 raza większe od swojego błędu, a błąd nie przekracza 0,12 kg. W symulacji (szum ±0,8 kg) stała waga dostaje fałszywe tempo w ok. 1% serii albo rzadziej, a gdy woda trzyma się po kilka dni, w ok. 3%. Spadek 0,5 kg na tydzień widać po 4 tygodniach codziennego ważenia w 98% serii z błędem 0,08 kg, a przy ważeniu 3 razy w tygodniu po 6 tygodniach w ok. 95%. Spadek 0,25 kg wymaga zwykle 5–6 tygodni codziennego ważenia.
+- „Naprawdę spalasz ok. …” to `obs` z przeglądu celu (`review`) zaokrąglone do 50, z jego progami: cel kalorii, 28 zakończonych dni, w tym 24 pełne, i waga bez skoku wody. Po każdej zmianie celu ze wzoru trzeba znowu 7 + 28 dni. Dni ze „Stołu” nie są pełne. Liczby nie ma w ciąży i przy karmieniu, poniżej 18 lat, przy BMI poniżej 18,5 (bez wzrostu: przy niskiej wadze, `WZOD`) ani poza 1,2–2,5 × BMR, bo taki wynik znaczy, że w dzienniku czegoś brakuje. W symulacji 80% wyników myli się najwyżej o 200 kcal (szum ±0,8 kg) albo 100 (±0,5 kg).
+
+Test: `tests/trend.js`.
+
+## Tydzień
+
+Kafel z liczbami na górze Kalendarza otwiera „Tydzień” (`ui/tydzien.js`, `core/tydzien.js`): tydzień od poniedziałku, strzałki cofają o tydzień, a obok każdej liczby stoi ta sama z poprzedniego. Same liczby, bez ocen i bez rad.
+
+- Kalorie i białko to średnia z pełnych dni, od dwóch takich dni. Pełny dzień wyznacza `zwyczaj` (`core/cele.js`, pola `od` i `do`) z 14 dni do końca tygodnia. Dziś i dni ze „Stołu” się nie liczą. W poniedziałek i wtorek arkusz otwiera się na poprzednim tygodniu, bo nowy jest jeszcze prawie pusty.
+- Rekordy: ćwiczenia, w których szacowany maks jest większy niż kiedykolwiek przed tym tygodniem. Serie dopisane z planu i bez ciężaru się nie liczą.
+- Zmiana wagi jest z wygładzonej linii, od ostatniego ważenia poprzedniego tygodnia do ostatniego w tym (co najmniej 3 dni odstępu i 6 ważeń z 42 dni).
+- „Skąd białko” i „Skąd kalorie”: pięć produktów o największym udziale w tych samych pełnych dniach.
+
+Test: `tests/tydzien.js`.
+
 ## Pulpit Diety i limit rzeczy na ekranie
 
 Każdy ekran ma trzy strefy: u góry stan dnia, w środku to, co już wpisane, a na dole, pod kciukiem, czarny pulpit z jedną rzeczą do zrobienia (`dietaP` w `ui/app.js`, w Treningu `ui/trening.js`). Pod nią są zakładki: waga i cztery posiłki. Pulpit sam wybiera pierwszą: najbliższy pusty posiłek, a przed 11 wagę, jeśli ktoś ważył się co najmniej trzy razy w ostatnich siedmiu dniach. Przy posiłku stoją „+” z jego nazwą, aparat i mikrofon, a propozycje dopiero na liście, którą otwiera „+”: główny ekran pokazuje dzień, a wybór jest tam, gdzie się wybiera. Pasek ma w obu zakładkach tę samą wysokość, więc przełączanie Dieta–Trening niczego nie przesuwa. Stuknięcie zakładki tylko przełącza pasek nad zakładkami i nigdy samo nie otwiera listy: pierwsze pokazuje pasek, następne go zwija. Tak samo działają dni w Treningu, tylko że tam „Start” nigdy nie znika: przy zwiniętym pasku żaden dzień nie jest biały, a mały „Start” stoi w rzędzie dni w miejscu „+” i zaczyna trening z plakatu.

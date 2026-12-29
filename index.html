@@ -5,13 +5,13 @@
 <script>try{if(localStorage.getItem('fit.lang')==='en')location.replace('en/'+location.hash)}catch(e){}</script>
 <script>/* Start aplikacji (docs/start.md). Kod rusza od razu, zanim przeglądarka przeczyta resztę strony, a wykonuje się po niej, jak zwykły <script type="module"> na końcu.
    Wyjątek: pierwsze otwarcie nowej wersji przez sw.js starszy niż 1.53.0. Tamten bierze stronę z sieci, a moduł poprzedniej wersji kasuje, gdy tylko dojdzie jego nowszy odpowiednik, więc zasięg urwany w połowie zostawiał telefon bez żadnego kompletu i Szlif się nie otwierał.
-   Dlatego komplet poprzedniej idzie najpierw na bok, a gdy kod nowej nie dojdzie w 5 s, otwiera się poprzednia. Nową dociąga w tle sw.js. tests/bez-sieci.js */
+   Dlatego komplet poprzedniej idzie najpierw na bok, a gdy kod nowej nie dojdzie w 5 s, otwiera się poprzednia. Nową dociąga w tle sw.js. Gdy strona wczytała się obok sw.js (Safari nie zdążyło go obudzić), poprzedniej nie wolno wstawić: jej moduły poszłyby z sieci, a tam jest już nowy kod. tests/bez-sieci.js */
 {const S='ui/app.js?v=1.55.0',ja=S.split('=')[1];let by='';try{by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver')||''}catch(e){}
 if(!by||by===ja||!window.caches)document.write('<script type="module" src="'+S+'"><\/script>');
 else(async()=>{let h='',v='';try{await Promise.race([new Promise(o=>setTimeout(o,1500)),(async()=>{
     const c=await caches.open('dieta-trening-v2'),r=await c.match('./'),t=r?await r.text():'',w=(t.match(/ui\/app\.js\?v=([\d.]+)/)||[])[1];if(!w||w===ja)return;
     const p=await caches.open('szlif-poprzednia');await Promise.all((await c.keys()).filter(k=>k.url.endsWith('.js?v='+w)).map(async k=>{const m=await c.match(k);if(m)await p.put(k,m)}));h=t;v=w})()])}catch(e){}
-  setTimeout(async()=>{if(!h||window.szlif||!await caches.match('ui/app.js?v='+v)||window.szlif)return;window.szlif=v;if(document.readyState!=='loading')window.stop();document.open();document.write(h);document.close()},5000); // odlicza od razu: strona urwana w połowie nie kończy się wczytywać nigdy, a po stop() w trakcie czytania open() nic nie robi
+  setTimeout(async()=>{if(!h||window.szlif||!navigator.serviceWorker?.controller||!await caches.match('ui/app.js?v='+v)||window.szlif)return;window.szlif=v;if(document.readyState!=='loading')window.stop();document.open();document.write(h);document.close()},5000); // odlicza od razu: strona urwana w połowie nie kończy się wczytywać nigdy, a po stop() w trakcie czytania open() nic nie robi
   if(document.readyState==='loading')await new Promise(o=>document.addEventListener('DOMContentLoaded',o));
   if(window.szlif)return;const s=document.createElement('script');s.type='module';s.src=S;document.body.append(s)})()}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

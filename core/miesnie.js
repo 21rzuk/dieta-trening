@@ -42,7 +42,7 @@ const silowe=do_=>Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date<=do
 /* Ostatnie 7 dni (dziś to siódmy) i zwykła liczba: średnia z 4 wcześniejszych tygodni. Kto trenuje krócej, ma średnią z tylu pełnych tygodni, ile jest od pierwszego treningu,
    ale najmniej z dwóch; inaczej zw to null. [{k, n: nazwa, ile, zw}], tylko partie, które były tu robione. */
 export function tydzien(dz=today()){
-  const W=silowe(dz);if(!W.length)return[];const od=shift(dz,-6),p1=W.reduce((a,w)=>w.date<a?w.date:a,dz),tyg=Math.min(4,Math.floor(Math.round((pd(od)-pd(p1))/864e5)/7)),st=shift(od,-7*tyg),T={},P={};
+  const W=silowe(dz);if(!W.length)return[];const od=shift(dz,-6),p1=W.reduce((a,w)=>w.date<a?w.date:a,dz),tyg=Math.max(0,Math.min(4,Math.floor(Math.round((pd(od)-pd(p1))/864e5)/7))),st=shift(od,-7*tyg),T={},P={};
   for(const w of W)if(w.date>=st){const s=serie(w),c=w.date>=od?T:P;for(const k in s)c[k]=(c[k]||0)+s[k]}
   return PARTIE.map(([k,n])=>({k,n,ile:T[k]||0,zw:tyg>1?(P[k]||0)/tyg:null})).filter(x=>x.ile>0||x.zw>0)}
 

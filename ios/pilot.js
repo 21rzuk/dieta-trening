@@ -15,7 +15,7 @@ for(const port of Object.keys(PORTY))http.createServer((q,r)=>{const u=new URL(q
   fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end()}
     if(f===path.join(ROOT,'index.html'))b=Buffer.from(b.toString().replace('<meta charset="utf-8">',m=>m+SKRYPT).replace('app-title" content="Szlif"','app-title" content="'+PORTY[port]+'"'));
     if(f.endsWith('manifest.webmanifest')){const m=JSON.parse(b);m.name=m.short_name=PORTY[port];b=Buffer.from(JSON.stringify(m))}
-    r.writeHead(200,{'content-type':TYP[f.split('.').pop()]||'application/octet-stream','cache-control':'no-store','content-length':b.length});r.end(b)})}).listen(+port,'127.0.0.1');
+    r.writeHead(200,{'content-type':TYP[f.split('.').pop()]||'application/octet-stream','cache-control':'no-store','content-length':b.length});r.end(b)})}).listen(+port,'::',()=>console.log('serwer '+port));
 // polecenie dla strony z danego portu, zawsze do tej, która zgłosiła się ostatnia
 async function strona(port,fn,...a){const T=Date.now();while(!CZEK[port].length){if(Date.now()-T>40000)throw new Error('strona '+port+' się nie zgłasza');await sleep(5)}
   const o=CZEK[port][CZEK[port].length-1],id=++kid;o.zdejmij();return new Promise((ok,zle)=>{const t=setTimeout(()=>{WYNIKI.delete(id);zle(new Error('strona '+port+' milczy'))},60000);WYNIKI.set(id,x=>{clearTimeout(t);x.e?zle(new Error('strona: '+x.e)):ok(x.v)});

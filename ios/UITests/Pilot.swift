@@ -55,6 +55,16 @@ final class Gniazdo {
   }
 }
 
+func szukaj(_ e: XCUIElementSnapshot, _ re: NSRegularExpression?) -> [[String: Any]] {
+  var l: [[String: Any]] = []
+  let pasuje = [e.label, e.identifier].contains { s in !s.isEmpty && re?.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil }
+  if pasuje, e.frame.width > 0, e.frame.width.isFinite {
+    l.append(["x": Double(e.frame.midX), "y": Double(e.frame.midY), "w": Double(e.frame.width), "h": Double(e.frame.height), "t": e.label, "id": e.identifier, "typ": Int(e.elementType.rawValue)])
+  }
+  for d in e.children { l += szukaj(d, re) }
+  return l
+}
+
 final class Pilot: XCTestCase {
   func testPilot() throws {
     continueAfterFailure = true
@@ -87,14 +97,16 @@ final class Pilot: XCTestCase {
         } else { v = NSNull() }
       case "drzewo":
         v = (c["sys"] as? Bool == true ? XCUIApplication(bundleIdentifier: "com.apple.springboard") : app).debugDescription
-      case "znajdz": // {app: identyfikator, r: wyrażenie, ms: ile czekać}: wszystkie elementy z taką etykietą
+      case "znajdz": // {app, r: wyrażenie, ms: ile czekać}: wszystkie elementy z taką etykietą, z jednego zdjęcia ekranu (szybko i bez błędu przy pustej etykiecie)
         let gdzie = XCUIApplication(bundleIdentifier: c["app"] as? String ?? "com.apple.springboard")
-        let q = gdzie.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@ OR identifier MATCHES %@", c["r"] as? String ?? "", c["r"] as? String ?? ""))
-        _ = q.firstMatch.waitForExistence(timeout: c["ms"] as? Double ?? 3)
-        v = q.allElementsBoundByIndex.prefix(12).map { e -> [String: Any] in
-          let f = e.frame
-          return ["x": Double(f.midX), "y": Double(f.midY), "w": Double(f.width), "h": Double(f.height), "t": e.label, "typ": Int(e.elementType.rawValue), "id": e.identifier]
-        }
+        let re = try? NSRegularExpression(pattern: "^(?:" + (c["r"] as? String ?? "") + ")$", options: [.dotMatchesLineSeparators])
+        let kon = Date(timeIntervalSinceNow: c["ms"] as? Double ?? 3)
+        var l: [[String: Any]] = []
+        repeat {
+          if gdzie.state == .runningForeground || gdzie.state == .runningBackground, let z = try? gdzie.snapshot() { l = szukaj(z, re) }
+          if l.isEmpty { Thread.sleep(forTimeInterval: 0.3) }
+        } while l.isEmpty && Date() < kon
+        v = l
       case "drzewo-app": v = XCUIApplication(bundleIdentifier: c["app"] as? String ?? "").debugDescription
       case "zamknij": XCUIApplication(bundleIdentifier: c["app"] as? String ?? "").terminate()
       case "otworz": XCUIApplication(bundleIdentifier: c["app"] as? String ?? "").activate()

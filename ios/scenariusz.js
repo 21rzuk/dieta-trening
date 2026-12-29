@@ -1,9 +1,15 @@
-// NIE SCALAĆ. Krok 1: ikona na ekranie początkowym przez Safari, rozpoznanie okien systemu.
+// NIE SCALAĆ. Krok 1: ikony „Szlif” i „Czysty” na ekranie początkowym przez Safari.
 module.exports=async P=>{const{pilot,shot,log,sleep,sh,UDID,strona}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
-  sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);await sleep(9000);await shot('safari');await G.drzewo(G.SAF,'safari');
-  try{log('strona',await strona(8123,()=>[location.href,isSecureContext,!!navigator.share,!!(navigator.canShare&&navigator.canShare({files:[new File(['{}'],'a.json',{type:'application/json'})]})),'serviceWorker'in navigator,navigator.userAgent]))}catch(e){log(String(e))}
-  log('procesy',G.procesy());
-  for(const r of['.*(More|Share|Page Menu).*'])log(r,await G.znajdz(G.SAF,r,3));
-  try{const w=await G.znajdz(G.SAF,'Share|ShareButton',2);if(!w.length){await G.tap(G.SAF,'MoreMenuButton|More|.*More.*');await shot('menu');await G.drzewo(G.SAF,'menu')}
-    await G.tap(G.SAF,'Share.*');await sleep(2500);await shot('udostepnij');await G.drzewo(G.SAF,'udostepnij')}catch(e){log(String(e));await shot('blad')}
+  try{log('serwer',sh(`curl -s -o /dev/null -w '%{http_code} %{remote_ip}' http://localhost:8123/`))}catch(e){log('curl '+e)}
+  for(const port of[8123,8124]){try{
+    sh(`xcrun simctl openurl ${UDID} http://localhost:${port}/`);await sleep(7000);
+    log('strona',await strona(port,()=>[location.href,isSecureContext,!!navigator.share,!!(navigator.canShare&&navigator.canShare({files:[new File(['{}'],'a.json',{type:'application/json'})]})),'serviceWorker'in navigator,navigator.userAgent]));await shot('safari-'+port);
+    const x=await G.znajdz(G.SAF,'Close|Dismiss|xmark.*|Zamknij',1);log('dymek',x);if(x.length)await G.xy(x[0].x,x[0].y);
+    await G.tap(G.SAF,'MoreMenuButton');await sleep(1200);await shot('menu');if(port===8123)await G.drzewo(G.SAF,'menu');
+    await G.tap(G.SAF,'Share.*');await sleep(2500);await shot('udostepnij');if(port===8123)await G.drzewo(G.SAF,'udostepnij');
+    if(!(await G.znajdz(G.SAF,'Add to Home Screen',2)).length){const m=await G.znajdz(G.SAF,'View More|More|Edit Actions.*',2);log('więcej',m);if(m.length)await G.xy(m[m.length-1].x,m[m.length-1].y);await sleep(1500);await shot('wiecej');await G.drzewo(G.SAF,'wiecej')}
+    await G.tap(G.SAF,'Add to Home Screen');await sleep(2500);await shot('dodaj');await G.drzewo(G.SAF,'dodaj-'+port);
+    await G.tap(G.SAF,'Add');await sleep(3000);await shot('ikona')}catch(e){log('BŁĄD '+port+' '+e);await shot('blad');await G.drzewo(G.SAF,'blad-'+port)}}
+  log('ikony',await G.znajdz(G.SB,'Szlif|Czysty',3));
+  try{await G.tap(G.SB,'Szlif');await sleep(5000);await shot('z-ikony');log('z ikony',await strona(8123,()=>[navigator.standalone,location.href,innerHeight]));log('procesy',G.procesy().map(x=>x.slice(0,60)))}catch(e){log('ikona: '+e)}
 };

@@ -15,3 +15,4 @@ module.exports=async P=>{const{dotyk,pilot,shot,log,sleep,sh,UDID,strona}=P;dele
 };
 const krok1=module.exports;module.exports=async P=>{const G=require('./pomoc')(P);for(const n of['krok2','krok4'])try{delete require.cache[require.resolve('./'+n)];await require('./'+n)(P,G)}catch(e){P.log(n+' PRZERWANY '+String(e&&e.stack||e).slice(0,400));await P.shot('przerwany');await G.drzewo(G.WEB,'przerwany')}};
 // Tue Dec 29 18:57:53 UTC 2026
+// Tue Dec 29 19:14:57 UTC 2026

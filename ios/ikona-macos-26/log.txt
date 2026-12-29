@@ -43,3 +43,24 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 1872.7 WYNIK 1 | posiłek zdaniem | jest po 2 ms
 1874.4 WYNIK 1 | duża baza | jest po 11 ms
 1877.1 WYNIK 1 | trening | seria zapisana
+1880.7 --- 2. przejście z 1.52.0, sieć zawiesza się na jednym pliku
+1881.2 serwuję claude/wersja-1520 5408b40
+1886.7 napisy ekran początkowy 8:05@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+1891.2 napisy ekran początkowy 8:05@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+1910.5 telefon claude/wersja-1520 {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+1911.5 serwuję main 2e3eafb
+1918.1 napisy ekran początkowy 8:05@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+1922.9 napisy ekran początkowy 8:06@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+1931.0 WYNIK 2 | otwarcie, sieć milczy | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":8156}
+1931.6 pamięć {"dieta-trening-v2":{"kod":{"1.52.0":43,"1.53.0":46},"baza":["2026-12-23b"],"skaner":true},"szlif-poprzednia":{"kod":{"1.52.0":80},"baza":[],"skaner":false},"szlif-w-drodze":{"kod":{"1.53.0":97},"baza":[],"skaner":false}}
+1933.5 WYNIK 2 | posiłek zdaniem | jest po 2 ms
+1935.1 WYNIK 2 | duża baza | jest po 3 ms
+1950.1 WYNIK 2 | sieć odżyła przy otwartej stronie | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]}
+1950.1 WYNIK 2 | nowa wersja sama | jest 1.53.0 po 0 s
+1956.5 napisy ekran początkowy 8:06@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+1961.4 napisy ekran początkowy 8:06@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+1964.6 WYNIK 2 | zamknięte i otwarte całkiem bez sieci | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3189}
+1970.3 napisy ekran początkowy 8:06@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+1974.7 napisy ekran początkowy 8:06@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+1977.9 WYNIK 2 | sieć wróciła, otwarcie | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3176}
+1977.9 WYNIK 2 | nowa wersja | jest 1.53.0 po 0 s

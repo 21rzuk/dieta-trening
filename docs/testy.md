@@ -57,6 +57,7 @@ node tests/plyty.js light
 node tests/trend.js light                 # wygładzona waga, tempo i spalanie na losowych seriach; „silnik” bez przeglądarki
 node tests/tydzien.js light
 node tests/aktualizacja.js
+node tests/bez-sieci.js                  # brak sieci, sieć wolna, zawieszona i urwana w połowie pliku, także w trakcie aktualizacji; ok. 3 minuty, własny serwer
 node tools/wersja.js
 node tests/tester/mozna.js                 # przed każdym wgraniem: MOŻNA albo NIE, około 2 minut
 node tests/tester

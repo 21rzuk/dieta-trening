@@ -102,3 +102,28 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 2146.4 WYNIK 5 | duża baza | jest po 10 ms
 2149.0 WYNIK 5 | skaner, nieznany kod | ["Uruchamiam aparat","NIE ZNAM TEGO KODU Kodu 5901234567899 nie ma w telefonie, a internet nie odpowiada. SPRÓBUJ PONOWNIE WPISZ RĘCZNIE",208]
 2152.0 WYNIK 5 | trening | seria zapisana
+2155.2 --- 6. aktualizacja nowej wersji: urwana, potem brak sieci
+2156.1 serwuję main 2e3eafb
+2161.5 napisy ekran początkowy 8:10@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+2166.4 napisy ekran początkowy 8:10@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+2184.0 telefon main {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true}}
+2189.1 napisy ekran początkowy 8:10@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+2193.4 napisy ekran początkowy 8:10@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+2283.7 WYNIK 6 | otwarcie, plik urywany | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90248}
+2295.8 pamięć {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true},"szlif-w-drodze":{"kod":{"9.9.9":59},"baza":[],"skaner":false}}
+2300.3 napisy ekran początkowy 8:12@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+2304.8 napisy ekran początkowy 8:12@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+2394.9 WYNIK 6 | bez sieci | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90095}
+2394.9 WYNIK 6 | posiłek zdaniem | Error: strona: @
+@
+anonymous@
+@http://localhost:8123/:5:182
+2394.9 WYNIK 6 | duża baza | Error: strona: @
+@
+anonymous@
+@http://localhost:8123/:5:182
+2399.3 napisy ekran początkowy 8:14@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+2403.6 napisy ekran początkowy 8:14@74,33 | Fitness@61,167 | Watch@153,167 | Contacts@246,167 | Preview@62,267 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+2493.6 WYNIK 6 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90010}
+2584.4 WYNIK 6 | 9.9.9 | NIE: {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[]}
+2584.4 WYNIK 6 | ui/app.js pobrany razy | [1,1]

@@ -1,8 +1,8 @@
 // Pilot: Szlif w symulatorze iPhone'a. Serwuje wybraną wersję na 8123, zleca dotyk testowi XCUITest (9100) i skrypty stronie w WKWebView (9101).
 // Uruchamia scenariusz.js, oddaje zrzuty i dziennik na gałąź claude/ios-wyniki, a potem czeka na nowy scenariusz na claude/ios-safari.
-const net=require('net'),http=require('http'),fs=require('fs'),path=require('path'),cp=require('child_process');
+process.on('uncaughtException',e=>console.log('WYJĄTEK '+(e&&e.stack||e)));const net=require('net'),http=require('http'),fs=require('fs'),path=require('path'),cp=require('child_process');
 const UDID=process.env.UDID,OUT=process.env.OUT,TU=__dirname,RO=path.join(__dirname,'..'),T0=Date.now(),MAX=+(process.env.MINUTY||50)*6e4,GAL=process.env.GITHUB_REF_NAME||'claude/ios-safari',REPO='github.com/21rzuk/dieta-trening';
-const sh=(c,o={})=>cp.execSync(c,{encoding:'utf8',stdio:['ignore','pipe','pipe'],maxBuffer:1<<26,...o}).trim(),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sh=(c,o={})=>cp.execSync(c,{encoding:'utf8',stdio:['ignore','pipe','pipe'],maxBuffer:1<<26,timeout:60000,...o}).trim(),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ROOT=TU;const TYP={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',mjs:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',txt:'text/plain; charset=utf-8',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',woff2:'font/woff2',mp3:'audio/mpeg',wasm:'application/wasm',webmanifest:'application/manifest+json'};
 // Dwa porty to dwa telefony: 8123 „Szlif”, 8124 „Czysty” (osobna pamięć, osobna ikona). Do strony dochodzi krótki skrypt, który wykonuje polecenia z pilota.
 const PORTY={8123:'Szlif',8124:'Czysty'},CZEK={8123:[],8124:[]},WYNIKI=new Map;let kid=0;
@@ -40,7 +40,7 @@ if(process.argv[2]==='budowa'){oddaj({ok:0,budowa:1});process.exit(1)}
   while(Date.now()-T0<MAX){const s=sh('git rev-parse HEAD:ios/scenariusz.js',{cwd:RO});
     if(s!==byl){byl=s;if(fs.existsSync(path.join(TU,'koniec')))break;
       for(const f of fs.readdirSync(OUT))if(!/^(\.git|budowa.*|xcode.*)$/.test(f))fs.rmSync(path.join(OUT,f),{recursive:true,force:true});nr=0;dz=[];let ok=1;
-      try{const m=path.join(TU,'scenariusz.js');delete require.cache[m];ROOT=RO;await require(m)({dotyk,pilot,shot,film,log,sleep,sh,OUT,UDID,strona,CZEK,ROOT:RO})}catch(e){ok=0;log('PRZERWANE',String(e&&e.stack||e));try{await shot('przerwane')}catch(_){}}
+      try{const m=path.join(TU,'scenariusz.js');delete require.cache[m];ROOT=RO;await Promise.race([sleep(20*6e4).then(()=>{throw new Error('scenariusz trwa ponad 20 minut')}),require(m)({dotyk,pilot,shot,film,log,sleep,sh,OUT,UDID,palec,strona,CZEK,ROOT:RO})])}catch(e){ok=0;log('PRZERWANE',String(e&&e.stack||e));try{await shot('przerwane')}catch(_){}}
       oddaj({scen:s,ok,sek:Math.round((Date.now()-T0)/1000)})}
     await sleep(4000);
     try{const z=sh(`git ls-remote -q origin refs/heads/${GAL}`,{cwd:RO}).split('\t')[0];if(z&&z!==sh('git rev-parse HEAD',{cwd:RO})){sh(`git fetch -q --depth 1 origin ${GAL} && git reset -q --hard FETCH_HEAD`,{cwd:RO})}}catch(e){console.log('git: '+String(e).slice(0,200))}}

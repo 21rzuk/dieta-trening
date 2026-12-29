@@ -1,6 +1,6 @@
 // NIE SCALAĆ. Krok 1: ikony „Szlif” i „Czysty” na ekranie początkowym przez Safari.
 module.exports=async P=>{const{dotyk,pilot,shot,log,sleep,sh,UDID,strona}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
-  try{log('serwer',sh(`curl -s -o /dev/null -w '%{http_code} %{remote_ip}' http://localhost:8123/`))}catch(e){log('curl '+e)}
+  await P.palec.jest(240000);
   for(const port of[8123,8124]){try{if((await G.znajdz(G.SB,port===8123?'Szlif':'Czysty',2)).length)continue;
     sh(`xcrun simctl openurl ${UDID} http://localhost:${port}/`);await sleep(12000);
     log('strona',await strona(port,()=>[location.href,isSecureContext,!!navigator.share,!!(navigator.canShare&&navigator.canShare({files:[new File(['{}'],'a.json',{type:'application/json'})]})),'serviceWorker'in navigator,navigator.userAgent]));await shot('safari-'+port);

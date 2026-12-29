@@ -13,6 +13,8 @@ const stan=(o={})=>{const W={},DN={},f=o.fakt||{};for(let n=-63;n<=0;n++){if(![0
   St.setS({settings:{prof:o.prof||{sex:'M',by:1990,h:180}},days:DN,routines:{},foods:{},favs:{},workouts:W});return W.t0};
 const zd=o=>nb(D.dlaczego(stan(o)));let z;
 z=zd({});ok(z===''&&D.stoi(stan({})),'siła stoi, a nic innego się nie zmieniło: cisza');
+ok(['kcal','b','kg'].every((k,i)=>!zd({fakt:{[k]:[2100,100,1][i]}}))&&/trening/.test(zd({fakt:{kcal:2100,dni:[-14]}})),'zdania o jedzeniu, białku i wadze są schowane, o treningach zostają');
+for(const k of['kcal','bialko','waga'])D.POKAZ.add(k); // dalej: liczenie, które zostało w kodzie
 z=zd({fakt:{kcal:2100}});ok(z==='Z Diety: od dwóch tygodni jesz ok. 500 kcal dziennie mniej niż w listopadzie, gdy cele wychodziły. Przy chudnięciu tak bywa.','mniej jedzenia: '+z);
 z=zd({fakt:{b:100}});ok(z==='Z Diety: od dwóch tygodni jesz ok. 60 g białka dziennie mniej niż w listopadzie, gdy cele wychodziły.','mniej białka: '+z);
 z=zd({fakt:{kg:1}});ok(/^Od trzech tygodni waga spada ok\. (0,9|1|1,1) kg tygodniowo\. Gdy siła rosła, stała w miejscu\.$/.test(z),'szybszy spadek wagi: '+z);
@@ -31,9 +33,9 @@ ok(D.blokada({sex:'K'},55,2026)&&!D.blokada({sex:'K',h:160},55,2026)&&!D.blokada
 {const N=+process.env.N||60,osoba=require('./dlaczego-osoby')({T,U,St,D,zegar:t=>{NOW=t}}),licz=(co,ile,re)=>{let tr=0,zd=0,os=0;for(let i=1;i<=N;i++){const L=osoba(i,co,ile).wyn,h=L.filter(x=>re.test(x.t));tr+=L.length;zd+=h.length;os+=h.length>0}return{tr,proc:100*zd/tr,os:100*os/N}},f=x=>`${x.proc.toFixed(1)}% z ${x.tr} treningów, ${x.os.toFixed(0)}% osób w 8 tygodni`;
  const a=licz('nic',0,/./),b=licz('jedzenie',600,/jesz|waga/),c=licz('treningi',0,/treningami|trening/);ok(a.proc<1.5&&a.os<20,'siła staje, a nic innego się nie zmienia, zdanie prawie nigdy: '+f(a));ok(b.os>=60,'600 kcal mniej: zdanie o jedzeniu albo wadze: '+f(b));ok(c.os>=50,'połowa treningów: zdanie o treningach: '+f(c))}
 // ekran: zdanie stoi pod „Cele na dziś” w podsumowaniu
-const w=stan({fakt:{kcal:2100}});{const a=JSON.parse(JSON.stringify(w));delete a.end;a.start=+t0-36e5;St.S.workouts.t0=a}const DANE=JSON.stringify({...St.S,savedAt:+t0});globalThis.Date=RD;
+const w=stan({fakt:{dni:[-14]}});{const a=JSON.parse(JSON.stringify(w));delete a.end;a.start=+t0-36e5;St.S.workouts.t0=a}const DANE=JSON.stringify({...St.S,savedAt:+t0});globalThis.Date=RD;
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']}),errs=[],c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:true,colorScheme:process.argv[2]||'light',serviceWorkers:'block'});await c.clock.setFixedTime(t0);
 await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage['fit.v1'])localStorage.setItem('fit.v1',s)},DANE);const p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push(e.message));
 await p.goto(process.env.URL0||'http://localhost:8123/');await p.waitForTimeout(400);await p.locator('#nav [data-t=trening]').tap();await p.waitForTimeout(300);await p.locator('[data-a=finish]').first().tap();await p.waitForTimeout(700);
-const k=await p.locator('#sheet .tr-dl').allTextContents(),kar=await p.locator('#sheet .card',{hasText:/^Cele/}).textContent();ok(k.length===1&&/^Z Diety: od dwóch tygodni jesz ok\. 500\u00a0kcal dziennie mniej/.test(k[0])&&kar.endsWith(k[0]),'podsumowanie: jedno zdanie na końcu karty „Cele”');if(process.env.ZDJ)await p.screenshot({path:process.env.ZDJ+'/dlaczego.png'});
+const k=await p.locator('#sheet .tr-dl').allTextContents(),kar=await p.locator('#sheet .card',{hasText:/^Cele/}).textContent();ok(k.length===1&&/^(Ostatnio między treningami|W ostatnich dwóch tygodniach)/.test(k[0])&&kar.endsWith(k[0]),'podsumowanie: jedno zdanie na końcu karty „Cele”');if(process.env.ZDJ)await p.screenshot({path:process.env.ZDJ+'/dlaczego.png'});
 ok(!errs.length,'bez błędów na stronie '+errs.join(' | '));await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

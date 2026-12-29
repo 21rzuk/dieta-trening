@@ -8,8 +8,8 @@ module.exports=async P=>{const{dotyk,pilot,shot,log,sleep,sh,UDID,strona}=P;dele
     await G.tap(G.SAF,'MoreMenuButton');await sleep(1200);await shot('menu');if(port===8123)await G.drzewo(G.SAF,'menu');
     await G.tap(G.SAF,'Share.*');await sleep(2500);await shot('udostepnij');if(port===8123)await G.drzewo(G.SAF,'udostepnij');
     await sleep(3000);await dotyk([{x:200,y:530,t:0},{x:200,y:150,t:.5}]);await sleep(6000);log('dodaj',(await G.znajdz(G.SAF,'Add to Home Screen',4)).map(e=>[e.typ,e.x,e.y]));
-    await G.tap(G.SAF,'Add to Home Screen');await sleep(2500);await shot('dodaj');await G.drzewo(G.SAF,'dodaj-'+port);
-    await G.tap(G.SAF,'Add');await sleep(3000);await shot('ikona')}catch(e){log('BŁĄD '+port+' '+e);await shot('blad');await G.drzewo(G.SAF,'blad-'+port)}}
+    await G.tap(G.SAF,'Add to Home Screen',{dy:62});await sleep(4500);await shot('dodaj');await G.drzewo(G.SAF,'dodaj-'+port);
+    for(const dy of[0,62]){const l=(await G.znajdz(G.SAF,'Add|Dodaj',4)).filter(e=>e.w>0);log('Add',l.map(e=>[e.t,e.typ,e.x,e.y]));if(!l.length)break;await G.xy(l[0].x,l[0].y+dy);await sleep(3500);await shot('po-add')}await shot('ikona')}catch(e){log('BŁĄD '+port+' '+e);await shot('blad');await G.drzewo(G.SAF,'blad-'+port)}}
   log('ikony',await G.znajdz(G.SB,'Szlif|Czysty',3));
   try{await G.tap(G.SB,'Szlif');await sleep(5000);await shot('z-ikony');log('z ikony',await strona(8123,()=>[navigator.standalone,location.href,innerHeight]));log('procesy',G.procesy().map(x=>x.slice(0,60)))}catch(e){log('ikona: '+e)}
 };

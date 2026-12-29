@@ -9,6 +9,7 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 750 KB ko
 | Rozumienie wpisanych i mówionych zdań, szukanie | `ui/rozumie.js` | „Dodaj”, mikrofon, „Powiedz plan” |
 | Paragon, etykieta, zdjęcie jedzenia | `ui/aparat.js` | „Skanuj”, aparat |
 | Wykres wagi, „Tydzień”, siła a jedzenie | `ui/liczby.js` | arkusz „Waga”, liczby w Kalendarzu, podsumowanie treningu |
+| „Dzień z telefonu” | `ui/slady.js` | „Wklej notatkę” i „Wklej” ze skrótu |
 | Historia z innych aplikacji | `core/historia.js` | wczytanie pliku |
 | Rysowanie kodu QR | `core/qr.js` | „Podaj” |
 | „Zjedz palcem” | `core/kesy.js`, `ui/kesy.js` | porcja produktu z rysunkiem |
@@ -56,7 +57,7 @@ Najgorsza jest ta trzecia: telefon ma kreski, serwer przyjmuje pytanie i nic nie
 Przejście z wersji starszej niż 1.53.0 idzie jeszcze przez jej `sw.js`. Bierze on nową stronę z sieci, a moduł poprzedniej wersji kasuje, gdy tylko dojdzie jego nowszy odpowiednik. Zasięg urwany w połowie zostawiał więc telefon bez żadnego kompletu i Szlif się nie otwierał. Dlatego skrypt na początku `index.html`, ten sam, który wczytuje `ui/app.js`:
 
 1. przy pierwszym otwarciu nowej wersji (inny numer w `fit.verpl`) kopiuje komplet poprzedniej do pamięci `szlif-poprzednia`, zanim ruszy kod nowej,
-2. gdy ten kod nie dojdzie w 5 sekund (`globalThis.szlif` z `ui/app.js`), otwiera poprzednią wersję, a nową dociąga w tle `sw.js`. Liczy od początku strony, nie od jej końca: strona urwana w połowie nie kończy się wczytywać nigdy.
+2. gdy ten kod nie dojdzie w 5 sekund (`globalThis.szlif` z `ui/app.js`), otwiera poprzednią wersję, a nową dociąga w tle `sw.js`. Liczy od początku strony, nie od jej końca: strona urwana w połowie nie kończy się wczytywać nigdy. Robi to tylko strona, którą prowadzi `sw.js`: bez niego moduły poprzedniej poszłyby z sieci, gdzie leży już nowy kod, i Szlif stałby martwy do następnego otwarcia (wyszło na symulatorze iPhone'a, 29 gru 2026).
 
 Odłożony komplet znika, gdy telefon ma już najnowszą (`dobierz`). W każdym następnym otwarciu skrypt niczego nie sprawdza, tylko od razu wpisuje na stronę `<script type="module">`. Stoi na początku, bo wtedy kod zaczyna się wczytywać, zanim przeglądarka przeczyta style.
 

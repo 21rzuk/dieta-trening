@@ -20,7 +20,7 @@ await tap('[data-a=exMenu]');ok((await p.locator('#sheet .btns button').count())
 {const f=p.locator('input[data-f=w]').first();await f.evaluate(i=>{i.value='12';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))});await tap('[data-a=tickAll]')}
 await p.evaluate(()=>scrollTo(0,9999));await tap('[data-a=finish]');let t=await ark(),s=await st();
 ok(/Przerwa taka, jak robisz\s+Face pull 1:30 → 2:(15|30|45)/.test(t)&&s.rx['face pull']>=135,'przerwa: '+(t.match(/Face pull 1:30.*/)||[''])[0]);
-ok(/Skok ciężaru taki, jak robisz\s+Biceps hantlami 2,5 → 2 kg/.test(t)&&Object.values(s.stp).join()==='2','krok: '+(t.match(/Biceps hantlami 2,5.*/)||[''])[0]);
+ok(/Skok ciężaru taki, jak robisz\s+Uginanie ramion z hantlami 2,5 → 2 kg/.test(t)&&Object.values(s.stp).join()==='2','krok: '+(t.match(/Uginanie ramion z hantlami 2,5.*/)||[''])[0]);
 ok(/O \d+% (więcej|mniej) kg niż „Test” /.test(t),'komplet serii: kilogramy obok poprzedniego takiego treningu');
 await p.screenshot({path:__dirname+'/zrzuty/przerwa-krok.png'});
 await tap('[data-a=nauX][data-k=p]');t=await ark();s=await st();ok(!/Przerwa taka/.test(t)&&/Skok ciężaru taki/.test(t)&&!s.rx['face pull']&&Object.values(s.stp).join()==='2','Cofnij przy przerwie zostawia krok');

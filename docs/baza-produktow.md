@@ -10,6 +10,15 @@ Szukanie przeszukuje po kolei: własne produkty i ostatnio jedzone rzeczy, wbudo
 
 Polskie dania domowe (ok. 150: zupy, obiady, pierogi i kluski, sałatki i surówki, śniadania, wypieki, napoje) są liczone z przepisów w `tools/dania.txt` (składniki w gramach z `BASE` i tabel USDA, uzysk po gotowaniu) przez `node tools/dania.js > core/dania.js`; dochodzą do `BASE` przed produktami z USDA.
 
+Danie z `szukaj` na końcu wiersza jest tylko w szukaniu: wpis zdaniem pozna je dopiero, gdy ktoś je zje. Inaczej „gorąca herbata” stawała się gorącą czekoladą, a „bułeczki z masłem” bułeczkami bao. W kodzie to `szuk: 1` w `BASE`, pomijane w `kandydaci()` (`core/zdanie.js`).
+
+Dania świata (curry, paella, samosa, sushi, koktajle) pochodzą z [USDA FNDDS 2021–2023](https://fdc.nal.usda.gov) (CC0), też tylko w szukaniu. Wybór i polskie nazwy są w `tools/fndds-wybor.txt`, a `tools/fndds.py` buduje z nich `core/swiat.js`:
+
+```
+curl -sSO https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_csv_2024-10-31.zip && unzip -q FoodData_Central_survey_food_csv_2024-10-31.zip
+python3 tools/fndds.py FoodData_Central_survey_food_csv_2024-10-31 > core/swiat.js
+```
+
 Przy ok. 4 tys. produktów z obcą nazwą `produkty.txt` ma ósme pole z polskimi słowami do szukania (`tools/off_slowa.py`, słowniczek EN/DE/FR/IT/ES/NL), więc „fasola” znajdzie „Red Kidney Beans”; nazwa na ekranie się nie zmienia. Po scaleniu pliku uruchom `python3 tools/off_slowa.py produkty.txt > nowy.txt`.
 
 Na końcu `python3 tools/off_sito.py nowy.txt --zapisz` usuwa wpisy z niemożliwymi kaloriami (np. „Jabłko” 20 kcal) i poprawia mylące nazwy według ręcznej listy `tools/off_zle.txt`. Bez `--zapisz` skrypt pokazuje podejrzane wpisy, których na tej liście jeszcze nie ma.

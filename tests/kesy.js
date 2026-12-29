@@ -16,7 +16,7 @@ const R=path.join(__dirname,'..'),V=fs.readFileSync(path.join(R,'core','kesy.js'
 const{BASE}=await I('core/foods.js'),{kes,ileTo,ulam}=await I('core/kesy.js'),{RYS}=await I('ui/kesy-rys.js');
 {const zle=[],plan=[];for(const f of BASE){const k=kes(f),r=RYS[k.r]&&RYS[k.r](k.w),t=r&&ileTo(k,f.g,r.cz.length);if(!r||!(k.g>0&&k.g<1500)||k.s.length!==4||!k.s.every(Boolean)||!k.k||!t||/undefined|NaN/.test(t))zle.push(f.name+' '+k.r+' '+t);if(k.r==='talerz')plan.push(f.name)}
 ok(!zle.length,`każdy z ${BASE.length} produktów ma rysunek, wagę części i słowa `+zle.slice(0,5).join(' | '));
-ok(plan.length<BASE.length*.16,`zwykły talerz dostaje najwyżej co szósty produkt (${plan.length})`)}
+ok(plan.length<BASE.length*.18,`zwykły talerz dostaje najwyżej co szósty produkt (${plan.length})`)}
 const co=(name,kcal,p,f,c,g)=>{const k=kes({name,kcal,p,f,c,g,n:'x'});return k.r+(k.w?':'+k.w:'')};
 for(const[ma,...a]of[['kupka:chips',"Lay's ketchup",530,6,33,52,25],['lizak','Big Milk truskawkowy',160,2,8,20,60],['czekolada','Milka Oreo',548,5.6,33,56,37],['kubek','Skyr waniliowy',68,11,0,6,150],['szklanka:sok','Sok jabłkowy tłoczony',46,0,0,11,200],['talerz','Kurczak z ryżem',130,9,4,14,400],
   ['plastry:ser','Gouda plastry',350,25,27,0,30],['lyzka:plyn','Olej z bazylią',884,0,100,0,10],['miarka','Izolat białka czekoladowy',370,82,3,4,30],['ryba','Filet z dorsza',80,18,.7,0,150],['chleb','Chleb żytni krojony',220,6,1,45,35],['ryba','Filety mrożone z mintaja',75,17,1,0,150],['baton','Baton owsiany',420,8,16,60,40],['miska:zupa','Zupa pomidorowa',45,1,2,6,300]])

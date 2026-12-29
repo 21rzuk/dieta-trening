@@ -1,8 +1,8 @@
 {
- "wersja": "1.55.0",
+ "wersja": "1.56.0",
  "liczby": {
   "blad": 0,
-  "niewygoda": 19,
+  "niewygoda": 20,
   "drobiazg": 2
  },
  "czasy": {
@@ -28,6 +28,7 @@
   "dlugie-przewijanie|div.top",
   "komunikat-zaslania|[wipeAsk]",
   "komunikat-zaslania|[zpAlt]",
+  "martwe|[exOtw]",
   "martwe|[pas-n.gr k=st]",
   "martwe|[pas-n.gr k=zk]",
   "martwe|[pas-n.gr k=zkd]",
@@ -145,6 +146,7 @@
    "nwGo k=rece",
    "nwGo k=resztki",
    "nwGo k=ruchomy",
+   "nwGo k=sciagnij",
    "nwGo k=sedzia",
    "nwGo k=sila",
    "nwGo k=slady",
@@ -218,27 +220,6 @@
    "zdIn",
    "zdKc",
    "zdNa"
-  ],
-  "Arkusz: Dodaj do": [
-   "#ec",
-   "#ef",
-   "#eg",
-   "#ek",
-   "#ep",
-   "#etf",
-   "#etn",
-   "close",
-   "etyAdd",
-   "nstep n=-1 t=ec",
-   "nstep n=-1 t=ef",
-   "nstep n=-1 t=eg",
-   "nstep n=-1 t=ek",
-   "nstep n=-1 t=ep",
-   "nstep t=ec",
-   "nstep t=ef",
-   "nstep t=eg",
-   "nstep t=ek",
-   "nstep t=ep"
   ],
   "Arkusz: Dodaj ćwiczenie": [
    "#xn",
@@ -596,6 +577,7 @@
    "#q",
    "close",
    "newFood",
+   "online",
    "parBack2",
    "pick",
    "skan"
@@ -800,6 +782,7 @@
   "Trening (w trakcie)": [
    "#okf",
    "button",
+   "button.zgx",
    "exAdd",
    "exMenu",
    "exOtw",
@@ -817,7 +800,8 @@
    "tab t=dieta",
    "tab t=trening",
    "tick",
-   "tickAll"
+   "tickAll",
+   "zegar"
   ]
  }
 }

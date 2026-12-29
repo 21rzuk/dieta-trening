@@ -12,3 +12,17 @@
 3071.5 serwuję main d0c1647
 3124.9 WYNIK 12 | main 1.55.0, strona bez service workera | [{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":false,"log":[],"ms":37353},{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}]
 3152.4 WYNIK 12 | następne otwarcie | {"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":19964}
+3156.4 --- 13. przejście z 1.52.0 na poprawioną, Safari
+3157.2 serwuję claude/wersja-1520 5408b40
+3209.0 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+3209.9 serwuję main d0c1647
+3418.9 WYNIK 13 | przejście 1, sieć znika po 30 s | {"otwarcie":{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":29993},"nowa":"jest 1.55.0 po 63 s","bezSieci":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":23128},"siecWraca":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":17004},"po15s":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
+3419.9 serwuję claude/wersja-1520 5408b40
+3476.8 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+3477.8 serwuję main d0c1647
+3572.6 WYNIK 13 | przejście 2, sieć znika po 0 s | {"otwarcie":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":24398},"nowa":"jest 1.55.0 po 1 s","bezSieci":{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":17163},"siecWraca":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":13780},"po15s":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
+3573.4 serwuję claude/wersja-1520 5408b40
+3620.7 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+3622.1 serwuję main d0c1647
+3826.7 WYNIK 13 | przejście 3, sieć znika po 30 s | {"otwarcie":{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":27833},"nowa":"jest 1.55.0 po 64 s","bezSieci":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":23348},"siecWraca":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":24474},"po15s":{"ikona":false,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[]}}
+3826.7 WYNIK 13 | udane przejścia z 1.52.0 na 1.55.0 | 3 z 3

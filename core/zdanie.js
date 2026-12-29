@@ -1062,7 +1062,7 @@ const zTab=(L,n)=>{const x=L.find(x=>x[0]===''||x[0].test(n));return x?x[1]:unde
 const CECHA_Z=/^((po|na|roz)?krojon|start|tart|siekan|obran|umyt|swiez|mrozon|surow|dojrzal|soczyst|chrupiac|pyszn|dobr|domow|wlasn|zwykl|mal|duz|spor|bial|czerwon|zielon|zolt|czarn|fioletow|rozow|ciemn|jasn|razow|orkiszow|zytni|pszenn|ziarnist|wiejsk[aeio]*$|pieczon|gotowan|duszon|grillowan|parzon|ciepl|zimn|gorac|letni|babcin|swojsk|ekologiczn|polsk|kruch|mlod|slodk|kwasn)/;
 function ilosc(w,T,J){
   const S=T.slice(w.i,w.o.j).filter(t=>t.t==='w'),A=w.A&&!(w.A.para&&/[iy]$|^jajka/.test(slowa(w.o.c.n)[0]))?w.A:S.find(t=>t.ile)?.ile||null,roz=A?.wlk||S.find(t=>t.wlk)?.wlk,wlk=roz||1,gr=A?A.m?A.n*A.m:!A.u&&A.n>15?A.n:0:0;
-  let c=w.o.c,sure=!w.kot&&!w.o.lit&&!w.obce&&!A?.ap&&!S.some(t=>t.np)&&(w.o.glowa||w.o.dom||w.o.p>.8*w.o.ile);const f0=c.f,znany=f0.rc||f0.fav;
+  let c=w.o.c,sure=!w.kot&&!w.o.lit&&!w.obce&&!A?.ap&&!S.some(t=>t.np)&&(w.o.glowa||w.o.dom||w.o.p>.8*w.o.ile);let pew=0,oko=0;const f0=c.f,znany=f0.rc||f0.fav;
   if(w.sucha&&!w.zPlynem)sure=false;
   // bez historii nie wiadomo, czy ryż jest suchy, czy z garnka: kto podaje gramy, ten ważył, a waży się zwykle przed gotowaniem; bez gramów liczy się to, co na talerzu
   // z historią też, gdy tam jest ugotowany ze zwykłą porcją z listy (dg) albo łyżka: nikt go wtedy nie ważył, tylko „kurczak z ryżem” dostał 150 g
@@ -1070,36 +1070,44 @@ function ilosc(w,T,J){
     const rod=J.rody.get(rodzaj(c.n))||[],su=rod.find(x=>/ (such|surow)/.test(x.n)),got=rod.find(x=>/ (ugotowan|pieczon)/.test(x.n));
     c=(gr&&(/ such/.test(su?.n||'')?gr<=120&&!w.nt:!w.tal||gr>400)||A?.u==='woreczek'&&/ such/.test(su?.n||'')?su:got)||c} // woreczek waży 100 g przed gotowaniem, a z garnka wychodzi prawie 300 g
   // samo „warzywa” to nie warzywa smażone na patelni, a „mięso mielone” bez słowa jakie to najczęściej wieprzowe
-  if(!znany){const m=/^mieso mielone drob/.test(c.n)&&!S.some(t=>/^(drob|indy|kurcz)/.test(t.s))?'mieso mielone wieprzowe':/^warzywa na patelnie/.test(c.n)&&!S.some(t=>/^(patel|smaz)/.test(t.s))?'mieszanka warzyw mrozona':w.nac&&c.n==='losos'?'losos wedzony':'',x=m&&J.naz.get(m);if(x){c=x;if(/^mieso/.test(m))sure=false}}
+  if(!znany){const m=/^mieso mielone drob/.test(c.n)&&!S.some(t=>/^(drob|indy|kurcz)/.test(t.s))?'mieso mielone wieprzowe':/^warzywa na patelnie/.test(c.n)&&!S.some(t=>/^(patel|smaz)/.test(t.s))?'mieszanka warzyw mrozona':w.nac&&c.n==='losos'?'losos wedzony':'',x=m&&J.naz.get(m);if(x){c=x;if(/^mieso/.test(m))sure=false;else pew=1}}
   else if(gr&&gr<=120&&f0.cnt===1&&/^(ryz|kasza|makaron).* ugotowan/.test(c.n)&&!S.some(t=>STANS.test(t.s)))sure=false; // raz nałożony łyżką to jeszcze nie zwyczaj ważenia po ugotowaniu
   // „cola” po jednej coli zero: może chodzić o zwykłą, więc pytamy, aż ta druga stanie się zwyczajem
   const goly=znany&&!(f0.cnt>2)&&J.naz.get(S.map(t=>t.r).join(' ')),dwa=goly&&goly!==c&&Math.abs(goly.f.kcal-c.f.kcal)>Math.max(25,.25*c.f.kcal)?goly:null;if(dwa)sure=false;
   // drugi równie dobry kandydat o wyraźnie innej kaloryczności to zgadywanie
-  if(!znany||w.o.wsz.some(x=>x.c!==w.o.c&&x.c.f.rc&&x.p>w.o.p-.05))if(!w.o.dom&&w.o.reszta>.04&&w.o.wsz.some(x=>x.p>w.o.p-.06&&Math.abs(x.c.f.kcal-c.f.kcal)>Math.max(25,.25*c.f.kcal)))sure=false;
+  if(!pew&&(!znany||w.o.wsz.some(x=>x.c!==w.o.c&&x.c.f.rc&&x.p>w.o.p-.05)))if(!w.o.dom&&w.o.reszta>.04&&w.o.wsz.some(x=>x.p>w.o.p-.06&&Math.abs(x.c.f.kcal-c.f.kcal)>Math.max(25,.25*c.f.kcal)))sure=false;
   if(!gr&&!dwa&&!w.obce&&!w.kot&&!znany&&S.length===1&&(S[0].s==='kurczak'||S[0].s==='surowk'))sure=true; // „kurczak”, „surówka”: na talerzu pieczona pierś i coleslaw, bez pytania
   const f=c.f,n=c.n,wl=l=>f.units?.find(u=>u[0]===l)?.[1],brat=()=>w.o.wsz.filter(x=>!x.c.f.rc&&!x.c.f.fav).sort((x,y)=>y.p-x.p)[0]?.c.f.units?.find(u=>u[0]==='szt.')?.[1],
     // porcja z ostatniego razu to mogły być trzy jajka naraz, więc „dwa jajka” liczymy od wagi sztuki, choćby z produktu z wbudowanej listy
-    szt=()=>{if(f.moje?.['szt.'])return f.moje['szt.'];if(w.kot)return 90;const x=zTab(SZT,n);return x===undefined?wl('szt.')||znany&&brat()||(f.raz>1?f.gs:(A?.n>=5&&f.g>=100&&!/^(kawa|herbat|piwo|cola|jogurt|skyr|mleko|sok|woda)/.test(n)&&(sure=false),f.g)):x||f.g}; // „8 czegoś” bez znanej wagi sztuki: porcja razy osiem, więc lepiej zapytać
+    szt=()=>{if(f.moje?.['szt.'])return f.moje['szt.'];if(w.kot)return 90;const x=zTab(SZT,n);return x===undefined?wl('szt.')||znany&&brat()||(f.raz>1?f.gs:(A?.n>=5&&f.g>=100&&!/^(kawa|herbat|piwo|cola|jogurt|skyr|mleko|sok|woda)/.test(n)&&(oko=1),f.g)):x||f.g}; // „8 czegoś” bez znanej wagi sztuki: porcja razy osiem, więc lepiej zapytać
   // wczorajsze „pół bułki” nie robi z bułki połówki; mniej niż 40 g to łyżeczka albo plasterek, więc zostaje tak, jak ktoś je; bez słów (S) jest chleb dołożony do „kawa i kanapka z serkiem”
   const cala=()=>{const s=szt(),j=A||!S.length?0:jednaSzt(S[0].r,f,f.units);return roz&&f.dg>0?f.dg:j?j:!f.raz&&s>=40&&s<=250&&[.25,1/3,.5,.75].some(u=>Math.abs(f.g-u*s)<=.6)?s:f.g};
-  const porc=znany?cala():zTab(PORC,n)||f.g||100;let g,k=1,jed='';
+  const zw=f=>zTab(PORC,nz(f.name))||f.g||100,porc=znany?cala():zw(f);let g,k=1,jed='';
   // „naleśnik z dżemem”, „parówka”: słowo w liczbie pojedynczej to jedna sztuka
   const jeden=!A&&S.length&&!znany&&!/[iy]$|^(kartofl|grul)e$|^(jajka|skrzydelka|skrzydelek)$/.test(S[0].r)&&/[iy]$|^(jajka|skrzydelka)$/.test(slowa(n)[0])&&stem(S[0].r)===stem(slowa(n)[0])&&zTab(SZT,n)>=15?f.moje?.['szt.']||zTab(SZT,n):0;
-  const kino=!A&&!znany&&/^popcorn/.test(n)&&(roz||T.kino);if(kino){g=wlk<1?60:wlk>1?150:100;sure=false} // „średni popcorn”: kubełek z kina, a nie garść
+  const kino=!A&&!znany&&/^popcorn/.test(n)&&(roz||T.kino);if(kino){g=wlk<1?60:wlk>1?150:100;oko=1} // „średni popcorn”: kubełek z kina, a nie garść
   else if(jeden)g=jeden*wlk;else if(!A)g=w.dok?60:porc*wlk*(porc<100?1:w.zup?1/3:w.nac&&(!znany||/^(losos|piers|filet|schab|indyk|kurczak)/.test(n))?w.nac:1)*(!znany&&w.razy||1);
   else if(gr){g=gr;if(/ such/.test(n)&&g>150)sure=false}
-  else if(A.u==='trochę'){g=porc>15?porc/2:porc;sure=false}
+  else if(A.u==='trochę'){g=porc>15?porc/2:porc;oko=1}
   else if(A.n<1&&!A.u&&(CIASTO.test(n)?szt()<porc:/[^aeiouy]$/.test(S[0]?.r||'')&&szt()<porc*.6))g=A.n*wlk*porc; // „pół frytek”, „połowa ziemniaków”, „pół sernika”: pół porcji, a nie pół jednej sztuki
-  else if(!A.u||A.u==='szt.'){k=A.n;jed='szt.';g=k*wlk*(/^chleb(?! tost)/.test(n)&&k<1?500:szt());if(/^chleb/.test(n)&&!(/^chleb tost/.test(n)&&T[w.o.j]?.t==='p'&&PO_Z.test(T[w.o.j].r)))sure=false}
+  else if(!A.u||A.u==='szt.'){k=A.n;jed='szt.';g=k*wlk*(/^chleb(?! tost)/.test(n)&&k<1?500:szt());if(/^chleb/.test(n)&&!(/^chleb tost/.test(n)&&T[w.o.j]?.t==='p'&&PO_Z.test(T[w.o.j].r)))oko=1}
   else{k=A.n;jed=A.u==='jajko'?'':A.u;const u=wl(A.u)||zTab(WAGA[A.u],n);g=k*wlk*(u||(A.u==='talerz'||znany?f.g:porc));if(A.u==='jajko')k=1;
-    if(/^(opak|kawa|puszka|woreczek|miska|talerz|pudeł|rządek|pasek)/.test(A.u)&&(!u||A.u==='opak.'&&!wl(A.u))&&!f.rc&&!(A.u[0]==='k'?CIASTO.test(n):A.u!=='opak.'&&porc>=200))sure=false} // „kawałek sernika” i „talerz bigosu” to zwykła porcja
-  return{name:f.name,g:g<10?Math.round(g*10)/10:Math.round(g),kcal:f.kcal,p:f.p,f:f.f,c:f.c,n:k,jed,roz,...roz?{wlk}:{},...w.gole?.length?{sure:false,inne:w.gole.slice(0,2).map(f=>({name:f.name,g:Math.round(f.g*k),kcal:f.kcal,p:f.p,f:f.f,c:f.c}))}:{sure:!!sure,inne:sure?[]:inne(w,c,gr,J,dwa)}}}
-/* Co podsunąć pod „sprawdź, czy o to chodzi”: przy podanych gramach to samo po ugotowaniu albo przed nim, potem inne produkty o tych słowach. Bez tych, które mają prawie te same kalorie, bo taka zamiana nic nie zmienia. */
-function inne(w,c,gr,J,dwa){const drugi=/ (such|surow)/.test(c.n)?/ (ugotowan|pieczon)/:/ (such|surow)/,o=[],rozne=x=>x.f!==c.f&&!o.includes(x.f)&&Math.abs(x.f.kcal-c.f.kcal)>.1*c.f.kcal&&(gr||!c.stan||!drugi.test(x.n)); // bez gramów porcja jest z talerza, więc tyle samo suchego ryżu to byłoby trzy razy za dużo
+    if(/^(opak|kawa|puszka|woreczek|miska|talerz|pudeł|rządek|pasek)/.test(A.u)&&(!u||A.u==='opak.'&&!wl(A.u))&&!f.rc&&!(A.u[0]==='k'?CIASTO.test(n):A.u!=='opak.'&&porc>=200))oko=1} // „kawałek sernika” i „talerz bigosu” to zwykła porcja
+  return{name:f.name,g:g<10?Math.round(g*10)/10:Math.round(g),kcal:f.kcal,p:f.p,f:f.f,c:f.c,n:k,jed,roz,...oko?{oko}:{},...roz?{wlk}:{},...w.gole?.length?{sure:false,inne:w.gole.slice(0,2).map(f=>({name:f.name,g:Math.round(f.g*k),kcal:f.kcal,p:f.p,f:f.f,c:f.c}))}:{sure:!!sure&&!oko,inne:sure?[]:inne(w,c,gr,J,dwa,A||w.dok||w.nac?0:f=>zw(f)/porc)}}}
+/* Co podsunąć pod „sprawdź rodzaj” (sk: ile razy większa jest zwykła porcja, gdy nikt nie podał ilości): przy podanych gramach to samo po ugotowaniu albo przed nim, potem inne produkty o tych słowach. Bez tych, które mają prawie te same kalorie, bo taka zamiana nic nie zmienia. */
+function inne(w,c,gr,J,dwa,sk){const drugi=/ (such|surow)/.test(c.n)?/ (ugotowan|pieczon)/:/ (such|surow)/,o=[];let st;const rozne=x=>x.f!==c.f&&!o.includes(x.f)&&Math.abs(x.f.kcal-c.f.kcal)>.1*c.f.kcal&&(gr||!c.stan||!drugi.test(x.n)); // bez gramów porcja jest z talerza, więc tyle samo suchego ryżu to byłoby trzy razy za dużo
   if(dwa)o.push(dwa.f);
-  if(gr&&c.stan){const x=(J.rody.get(rodzaj(c.n))||[]).find(x=>drugi.test(x.n));if(x&&rozne(x))o.push(x.f)}
+  if(gr&&c.stan){const x=(J.rody.get(rodzaj(c.n))||[]).find(x=>drugi.test(x.n));if(x&&rozne(x))o.push(st=x.f)}
   for(const x of[...w.o.wsz].sort((a,b)=>b.p-a.p))if(o.length<2&&x.p>w.o.p-.4&&rozne(x.c))o.push(x.c.f);
-  return o.map(({name,kcal,p,f,c})=>({name,kcal,p,f,c}))}
+  return o.map(o=>({name:o.name,kcal:o.kcal,p:o.p,f:o.f,c:o.c,...o===st?{st:1}:{},...sk?{sk:sk(o)}:{}}))}
+/* Lista ze zdania mówi, co sprawdzić (x.spr), tylko tam, gdzie pomyłka zmieniłaby co najmniej PYT kcal albo jedna rzecz ma ich ponad 800 (cała pizza zwykle tyle ma, więc o nią nie pyta); x.alt: czym zamienić jednym stuknięciem, x.ile: inne ilości, gdy ta jest zgadnięta („opakowanie fety”). Resztę da się zmienić po stuknięciu w nazwę.
+   Próg z 238 dni prawdziwych ludzi: przy 150 kcal napis stoi raz na dwa dni, bez progu był 2,4 raza dziennie. gar: karta garnka, tam gramy dzielą się dopiero potem; x.kc: kalorie podane wprost. */
+const PYT=150;
+export const alty=(L,gar)=>L.forEach(x=>{const k=x.kcal*x.g/100,duzo=k>=800&&!x.kc&&!gar&&!/^(pizza|burger)/i.test(x.name);if(x.brak||x.sure&&!duzo)return;
+  const kr=n=>nz(n.replace(/\s*\([^)]*\)\s*$/,'')),byl=new Set([kr(x.name)]),I=x.inne=(x.inne||[]).filter(a=>!byl.has(kr(a.name))&&byl.add(kr(a.name))).map(a=>({...a,g:gar&&x.il?x.g:a.sk?Math.round(x.g*a.sk):a.g||x.g})),W=I.filter(a=>Math.abs(a.kcal*a.g/100-k)>=PYT);
+  x.spr=k<=50?'':x.sl?k<PYT?'':'sprawdź nazwę':W.length?W.some(a=>a.st)?'ważone przed gotowaniem czy po?':'sprawdź rodzaj':duzo||x.oko&&k>=PYT?'sprawdź ilość':'';
+  x.alt=I[0]&&(W.length||x.sl)?I.slice(0,3):null;x.sure=!x.spr;
+  x.ile=x.spr==='sprawdź ilość'&&x.oko&&!gar?[1/3,1/2,2/3,4/3].map(m=>{const v=x.g*m,s=v<60?5:10;return Math.round(v/s)*s||s}):null});
 
 /* „na śniadanie owsianka, schabowy na obiad, wieczorem jogurt”: cały dzień naraz. Oddaje [{m: posiłek jak w MEALS, txt}] albo null, gdy nikt nie mówi, do czego to było.
    m = -1: słowa sprzed pierwszej nazwy posiłku, czyli ten, do którego ktoś właśnie dodaje. Same pory („rano kawa”) liczą się dopiero obok drugiej pory albo posiłku.

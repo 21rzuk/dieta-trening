@@ -2,7 +2,7 @@
    Model TinyCLIP (Microsoft, MIT) działa przez ten sam onnxruntime-web i ten sam wątek co czytnik paragonów (paragon-watek.js).
    Pliki (27 MB i 15 MB silnika, jeśli nie ma go już z paragonów) pobierają się przy pierwszym zdjęciu, potem działa bez internetu.
    wektor(plik, postep) → 512 liczb dla core/oko.js; opisy() → {W, nazwy}. */
-import {DANIA} from '../core/oko-dania.js?v=1.53.0';
+import {DANIA} from '../core/oko-dania.js?v=1.54.0';
 const PV='m1',OV='o1',DV='d2',V=n=>new URL('../vendor/'+n,import.meta.url).href,url=n=>V('paragon/'+n)+'?v='+PV; // PV takie jak w paragon-zdjecie.js; zmień OV po podmianie oko.onnx (27 MB pobierze się od nowa), DV po zmianie dania.bin
 const PLIKI={ort:url('ort.wasm.min.mjs'),mjs:url('ort-wasm-simd-threaded.mjs'),wasm:[url('ort-wasm-simd-threaded.wasm'),14848852],modele:{oko:[V('oko/oko.onnx')+'?v='+OV,26906112]}};
 const S=224,SR=[.48145466,.4578275,.40821073],OD=[.26862954,.26130258,.27577711];
@@ -16,7 +16,7 @@ export const opisy=()=>op??=fetch(V('oko/dania.bin')+'?v='+DV).then(r=>{if(!r.ok
 export const zwolnij=()=>{clearTimeout(cisza);if(!liczy)zamknij()};
 export function przygotuj(maks=16384){
   clearTimeout(cisza);if(!liczy)cisza=setTimeout(zwolnij,9e4);if(wt)return wt.gotowy;
-  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.53.0',import.meta.url),{type:'module'}),cz:new Map};
+  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.54.0',import.meta.url),{type:'module'}),cz:new Map};
   o.w.onmessage=({data:d})=>{if(d.ile!=null)return slucha&&slucha(d.ile/1048576,d.z/1048576);const c=o.cz.get(d.id);o.cz.delete(d.id);if(c)d.ok?c.tak(d):c.nie(new Error(d.blad))};
   o.w.onerror=e=>{if(wt===o)zamknij(new Error(e.message||'wątek'))};
   o.gotowy=Promise.all([opisy(),pytaj(o,{typ:'start',pliki:PLIKI,maks})]).then(()=>o).catch(e=>{if(wt===o)zamknij(e);throw e});

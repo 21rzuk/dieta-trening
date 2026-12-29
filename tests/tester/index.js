@@ -1,7 +1,7 @@
 // Tester Szlifu: zwiedza wszystkie ekrany, robi codzienne rzeczy z zegarkiem, klika na oślep jako pięć osób i liczy błędy oraz niewygody. Niczego nie trzeba wcześniej uruchamiać.
 //   node tests/tester                     raport w tests/tester/wynik/raport.html, porównany z ostatni.json
 //   node tests/tester --zapisz            zapamiętuje wynik jako punkt odniesienia
-//   node tests/tester --tylko=zadania     część: ekrany, zadania, pola, losowo, zapis (można kilka po przecinku; --dwa to samo co --tylko=ekrany)
+//   node tests/tester --tylko=zadania     część: ekrany, zadania, dwa-razy, pola, losowo, zapis (można kilka po przecinku; --dwa to samo co --tylko=ekrany)
 //   node tests/tester --folder=/inna/wersja   albo --url=http://localhost:8123/   bada inną wersję niż ta obok
 //   --razem=folder1,folder2   składa wyniki części puszczonych osobno (OUT każdej z nich) w jeden raport; z --zapisz także w punkt odniesienia
 //   --po=folder   zwiedzanie następnych osób: tylko to, czego nie sprawdziła część z tego folderu (OUT osoby „wszystko”); z --tylko=pola od razu złe liczby w polach, które ona znalazła
@@ -97,11 +97,11 @@ async function klikaj(o,nr){
   podsumowanie.push({id:o.id,opis:o.opis,ekran:o.ekran.join('×'),kroki:KROKI,ekranow:zbadane.size});await tel.zamknij(p)}
 
 // ---- zadania z zegarkiem: prawdziwy dotyk, klawiatura iPhone'a i każda znana droga ----
-async function przejdz(p,droga,m){m.slad=[];for(const krok of droga){m.slad.push(await p.evaluate(()=>__T.ekran())+': '+krok);const[s0,v]=Array.isArray(krok)?krok:[krok],s=s0.replace(/^\?/,''),wez=()=>p.evaluate(s=>{const e=__T.wez(s);if(!e)return null;const r=e.getBoundingClientRect(),widac=r.top>=0&&r.bottom<=innerHeight;return{...__T.cel(),widac,ma:document.activeElement===e,pole:/INPUT|TEXTAREA/.test(e.tagName)}},s);
+async function przejdz(p,droga,m,dwa){m.slad=[];for(const krok of droga){m.slad.push(await p.evaluate(()=>__T.ekran())+': '+krok);const[s0,v]=Array.isArray(krok)?krok:[krok],s=s0.replace(/^\?/,''),wez=()=>p.evaluate(s=>{const e=__T.wez(s);if(!e)return null;const r=e.getBoundingClientRect(),widac=r.top>=0&&r.bottom<=innerHeight;return{...__T.cel(),widac,ma:document.activeElement===e,pole:/INPUT|TEXTAREA/.test(e.tagName)}},s);
     let c=await wez();const poKomunikacie=async trwa=>{m.czekanie=s;for(let i=0;i<14&&trwa();i++){await tel.krok(p,500);m.czekal=(m.czekal||0)+.5;c=await wez()}}; // czeka tyle, ile naprawdę trwa komunikat, najwyżej 7 s
     if(!c&&s!==s0)continue;if(!c&&(await p.evaluate(()=>__T.toast())).on)await poKomunikacie(()=>!c);if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania==='klawiatura'){await gotowe(p);c=await wez()}if(/^komunikat/.test(c.zaslania))await poKomunikacie(()=>/^komunikat/.test((c||{}).zaslania));if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania)throw new Error(`${s} zasłania ${c.zaslania}`);if(!c.widac)m.przewiniecia++;
     if(typeof v==='number'){await p.evaluate(dx=>__T.ciag('',dx),v*12+Math.sign(v)*7);m.ruchy++;await tel.krok(p,400);continue}
-    if(v===undefined){await tel.dotknij(p,c.x,c.y,640);m.ruchy++;continue}
+    if(v===undefined){if(dwa)await tel.dotknij(p,c.x,c.y,dwa,1);await tel.dotknij(p,c.x,c.y,640);m.ruchy++;continue}
     if(!c.ma){await tel.dotknij(p,c.x,c.y,640);m.ruchy++;if(!await p.evaluate(()=>document.activeElement===__T.ruszona))throw new Error(`${s} nie dostaje kursora`)}
     await p.evaluate(()=>__T.ruszona.select());await p.keyboard.type(v);m.znaki+=v.length;await tel.krok(p,1200)}}
 async function naCzas(E,O){const ktore=arg('zadanie','').split(',').filter(Boolean),kto=new Map(),oGodz=(id,h)=>{const k=id+h;if(!kto.has(k)){const o=O.find(x=>x.id===id);kto.set(k,h?{...o,now:new Date(o.now).setHours(h,0,0,0)}:o)}return kto.get(k)};
@@ -116,6 +116,21 @@ async function naCzas(E,O){const ktore=arg('zadanie','').split(',').filter(Boole
   return r}))}
 const razemZaDuzo=r=>r.razem>r.limit;
 
+// ---- Dwa szybkie stuknięcia w każdy przycisk z codziennych zadań. Palec często stuka drugi raz, gdy ekran już się zmienił, a wtedy trafia w to, co jest pod nim: wiersz niżej, pole, następny arkusz ----
+// Po drugim stuknięciu ma być dokładnie to, co po jednym: ten sam zapis, ten sam ekran i żadnej nowej klawiatury (poza polem szukania w „Dodaj”, bo tam i tak zaraz się pisze). Zwiedzanie ekranów robi to samo, ale na jednym telefonie i o ile starczy czasu, a „Start” psuł pierwszą serię tylko na wąskim
+const ODSTEP=120,SZEROKOSCI=[[320,568],[390,844]],DWA_TO_ZGODA=/finish/; // „Zakończ” przy nieodhaczonych seriach: drugie stuknięcie jest odpowiedzią na pytanie
+const X='#sheet .top [data-a=close]',TR='[data-a=tab][data-t=trening]',ST='[data-a=startT],[data-a=start][data-id]',DZ='[data-a=copyDay],[data-a=prop][data-m="d"]';
+const POZA=[['dieta',...['settings','add','kal','setGoal'].map(a=>[`[data-a=${a}]`,X]),['[data-a=dkSel][data-k=zak]','[data-a=zak]',X],[DZ,'[data-a=editItem]','[data-a=delItem]'],[DZ,'[data-a=editItem]','[data-a=savePortion]']],
+  ['trening',...['trPlus','tzMow','seriePt'].map(a=>[TR,`[data-a=${a}]`,X]),[ST,'[data-a=tick]','[data-a=restSkip]'],[ST,'[data-a=tick]','[data-a=exMenu]',X],[ST,'[data-a=exMenu]','[data-a=exSwapSave]']]].flatMap(([osoba,...L])=>L.map(d=>({id:d.slice(-2).join(' '),nazwa:'Codzienne stuknięcia',osoba,drogi:[d],cel:()=>true,poza:1}))); // krzyżyk arkusza stoi tam, gdzie pod spodem zębatka, a „Pomiń” znika spod palca razem z paskiem
+async function dwaRazy(O){const W=new Map(),osoba=(t,e)=>{const k=t.osoba+t.godz+e;if(!W.has(k)){const o=O.find(x=>x.id===t.osoba);W.set(k,{...o,ekran:e,...(o.iphone?{iphone:Math.round(o.iphone*e[0]/o.ekran[0])}:{}),...(t.godz?{now:new Date(o.now).setHours(t.godz,0,0,0)}:{})})}return W.get(k)};
+  const stan=async p=>({s:bezId(sens(await tel.czytaj(p))),...await p.evaluate(()=>({e:__T.ekran().replace(', otwarta klawiatura',''),k:/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName)&&document.activeElement.id!=='q'}))}),juz=new Set(),L=[...zadania(dzien(NOW),tel.en),...POZA],bylo=new Set();let ile=0;
+  await Promise.all(L.flatMap(t=>SZEROKOSCI.flatMap(e=>t.drogi.map(async droga=>{const o=osoba(t,e),pocz=t.przygotuj||[],od=async()=>{const p=await tel.otworz(o);await przejdz(p,pocz,{});return p},po=[];
+    await rob(async()=>{const p=await od().catch(()=>null);if(!p)return;try{if(!t.poza&&await t.cel(await tel.czytaj(p),p))return;po.push(await stan(p));for(const k of droga){await przejdz(p,[k],{});po.push(await stan(p))}if(await t.cel(await tel.czytaj(p),p))bylo.add(t.id);else po.length=0}catch(x){po.length=0}finally{await tel.zamknij(p)}});
+    if(po.length)await Promise.all(droga.map((k,i)=>{const id=[e,t.osoba,t.godz,pocz.join(),droga.slice(0,i+1).join()].join('|');if(Array.isArray(k)||DWA_TO_ZGODA.test(k)||juz.has(id)||droga.indexOf(k)<i)return;juz.add(id);ile++;
+      return rob(async()=>{const p=await od();await przejdz(p,droga.slice(0,i),{});await przejdz(p,[k],{},ODSTEP);const a=po[i+1],b=await stan(p),bl=p.bledy[0],kl=b.k&&!a.k;
+        if(a.s!==b.s||a.e!==b.e||kl||bl)await zglos(p,o,'dwa-razy',po[i].e,k,`${t.nazwa}, ekran ${e.join('×')}: ${bl||[a.s!==b.s?'w zapisie '+roznica(a.s,b.s):'',a.e!==b.e?`na ekranie ${b.e} zamiast ${a.e}`:'',kl?'otwiera się klawiatura':''].filter(Boolean).join(', ')}`,[...pocz,...droga.slice(0,i)].map(String).concat(k+', dwa razy w ciągu '+ODSTEP+' ms'));await tel.zamknij(p)})}))}))));
+  const brak=L.filter(t=>!bylo.has(t.id)&&t.drogi.some(d=>d.some(k=>!Array.isArray(k)))).map(t=>t.id);console.log(`Podwójne stuknięcia: ${ile}${brak.length?', nie dało się dojść do: '+brak.join(', '):''}`)}
+
 // ---- Uszkodzony zapis nie może zostawić pustego ekranu: człowiek traci wtedy dostęp do wszystkich wpisów ----
 async function uszkodzone(){const D=dzien(NOW),Z=[['urwany plik zapisu','{"days":{"2026-12-20":{"id":'],['dzień bez listy posiłków',{days:{[D(-1)]:{id:D(-1),weight:81}}}],['trening bez listy ćwiczeń',{workouts:{a:{id:'a',date:D(-1),start:NOW-864e5,end:NOW-8e7,name:'Góra'}}}],
     ['plan bez listy ćwiczeń',{routines:{a:{id:'a',name:'Góra',d:1}}}],['posiłek bez nazwy',{days:{[D(-1)]:{id:D(-1),items:[{id:'a',meal:0,g:100,kcal:100}]}}}]];
@@ -124,7 +139,7 @@ async function uszkodzone(){const D=dzien(NOW),Z=[['urwany plik zapisu','{"days"
     if(e.length||!await p.evaluate(()=>__T.jest()))await zglos(p,o,'pusty-ekran','Start: '+nazwa,'uszkodzony zapis','jeden niepełny wpis w kopii i nic się nie pokazuje. Aplikacja sama takich wpisów nie tworzy, ale kopia poprawiona ręcznie albo z innego programu może je mieć',['Otwórz aplikację z zapisem: '+nazwa+' ('+e[0]+')']);await tel.zamknij(p)})))}
 
 // ---- Wynik jednego przebiegu albo kilku scalonych (--razem=folder1,folder2): porównanie z punktem odniesienia, raport i wydruk ----
-const WSZYSTKO=['ekrany','pola','zadania','losowo','zapis'],suma=(L,f)=>L.reduce((a,x)=>a+f(x),0),zbior=(L,f)=>[...new Set(L.flatMap(f))];
+const WSZYSTKO=['ekrany','pola','zadania','dwa-razy','losowo','zapis'],suma=(L,f)=>L.reduce((a,x)=>a+f(x),0),zbior=(L,f)=>[...new Set(L.flatMap(f))];
 function scal(L){if(new Set(L.map(c=>c.wersja)).size>1)throw new Error('To są wyniki różnych wersji: '+L.map(c=>c.wersja).join(', '));const M=new Map(),mapa={},czasy=new Map(L.flatMap(c=>c.czasy).map(c=>[c.id,c]));
   for(const c of L){for(const z of c.lista){const x=M.get(z.key);if(x){x.ile+=z.ile;for(const k of['ekrany','osoby'])x[k]=zbior([x,z],y=>y[k])}else M.set(z.key,z)}for(const[k,e]of Object.entries(c.mapa))mapa[k]=mapa[k]?{...mapa[k],co:zbior([mapa[k],e],x=>x.co)}:e}
   return{...L[0],mapa,lista:[...M.values()],czasy:[...czasy.values()],osoby:L.flatMap(c=>c.osoby),urwane:L.flatMap(c=>c.urwane),...Object.fromEntries(['akcje','losowych','sekundy','otwarc'].map(k=>[k,suma(L,c=>c[k])])),...Object.fromEntries(['czesci','ekrany','istnieje','byly','bezWpisu'].map(k=>[k,zbior(L,c=>c[k])]))}}
@@ -160,7 +175,7 @@ else (async()=>{
   await Promise.all([
     robi('ekrany')||robi('pola')?(async()=>{const T=arg('osoba',robi('ekrany')?'':'wszystko').split(',').filter(Boolean),z=id=>!T.length||T.includes(id);if(z('wszystko')&&(!po||robi('ekrany')))dolacz(await E.zwiedzaj(kto('wszystko'),{juz,glebokosc}));
       await Promise.all(O.filter(o=>o.id!=='wszystko'&&(o.tylko==='ekrany'||T.length||/^(nowa|balagan)$/.test(o.id))&&z(o.id)).map(async o=>dolacz(await E.zwiedzaj(o,{juz:kopia(juz),glebokosc}))));if(robi('pola'))await E.pomylki()})():0,
-    robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('zapis')?uszkodzone():0,
+    robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('dwa-razy')?dwaRazy(O):0,robi('zapis')?uszkodzone():0,
     ...(robi('losowo')?O.filter(o=>!o.tylko).map((o,nr)=>arg('osoba','')&&!arg('osoba','').split(',').includes(o.id)?0:klikaj(o,nr)):[])]); // --osoba zostawia tę samą drogę, tylko bez pozostałych osób
   const kod=mapa.size?tel.kod:'';await tel.stop();
   // przyciski z kodu, których nikt nie zobaczył: tego tester nie sprawdził i trzeba dopisać osobę albo tekst do pola

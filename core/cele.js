@@ -45,8 +45,7 @@ export function plan(p){
   return{goal,rate,bmi:+bmi.toFixed(1),bmr:Math.round(bmr),tdeeF:Math.round(tdeeF),est:Math.round(est),
     kcal,band:[Math.max(K.floor,kcal-half),kcal+half],floor:K.floor,
     p:[r5(pLo),r5(pHi)],pm:r5(pMid),f:r5(fat),fMin:r5(Math.max(0.2*kcal/9,0.5*ref)),c:r5(Math.max(0,carb)),notes}}
-/* Krótki ekran celu (23 gru 2026): cel, płeć, przedział wieku i waga. Przedział zamiast wieku zmienia cel śr. o 28 kcal, wzrost o 65,
-   ale bez wzrostu 29% osób z niedowagą dostałoby odchudzanie, dlatego przy „Schudnąć” i niskiej wadze (WZOD) aplikacja o niego pyta. */
+/* Krótki ekran celu (23 gru 2026): cel, płeć, przedział wieku i waga. Bez wzrostu 29% osób z niedowagą dostałoby odchudzanie, dlatego przy „Schudnąć” i niskiej wadze (WZOD) aplikacja o niego pyta. */
 export const WIEK=[['17','Do 17',16],['18','18–29',24],['30','30–44',37],['45','45–64',54],['65','65+',70]]; // [id, napis, wiek do wzoru]
 export const wiekOf=age=>WIEK.filter(x=>age>=+x[0]).map(x=>x[0]).pop()||'17';
 export const SRWZ={K:165,M:178,X:172},WZOD={K:62,M:75,X:75}; // średni wzrost, gdy nie jest znany; waga, poniżej której o niego pytamy
@@ -89,24 +88,25 @@ export function review({days,today,since,prof,target,plannedRate}){
   const slope=sw/7,pl=plan(prof),full=L.filter(x=>x.kcal!=null&&x.kcal>=0.7*target&&x.kcal<=2.5*target);
   const out={slopeKgWk:+(slope*7).toFixed(2),plannedKgWk:+(prof.w*plannedRate/100).toFixed(2)};
   if(full.length<24)return{kind:'info',...out};
-  const sr=full.reduce((a,x)=>a+x.kcal,0)/full.length,obs=sr-slope*7700,step=Math.max(-200,Math.min(200,(obs-pl.est)/2));
+  const sr=full.reduce((a,x)=>a+x.kcal,0)/full.length,obs=sr-slope*7700;
+  // liczymy od zapotrzebowania, które zakłada obecny cel; od wzoru (2550 przy celu 2300) poprawka szła w złą stronę
+  const baza=pl.est+target-pl.kcal,step=Math.max(-200,Math.min(200,(obs-baza)/2)),ideal=target+obs-baza;
   out.sr=Math.round(sr/10)*10; // ile ktoś je, do zdania z powodem
-  // zmiana celu tylko z powodu masy: nigdy niżej, gdy waga i tak spada szybciej niż w planie, ani wyżej, gdy rośnie szybciej
+  // zmiana tylko z powodu masy: nie niżej, gdy waga i tak spada szybciej niż w planie, nie wyżej, gdy rośnie szybciej, i tylko bliżej tego, co wychodzi z wpisów
   const ahead=pl.kcal<target?out.slopeKgWk<out.plannedKgWk-0.1:out.slopeKgWk>out.plannedKgWk+0.1;
-  if(Math.abs(step)<100)return Math.abs(pl.kcal-target)<100||ahead?{kind:'bezzmian',obs:Math.round(obs),...out}
+  if(Math.abs(step)<100)return Math.abs(pl.kcal-target)<100||ahead||Math.abs(pl.kcal-ideal)>Math.abs(target-ideal)-50?{kind:'bezzmian',obs:Math.round(obs),...out}
     :{kind:'propozycja',obs:Math.round(obs),k:prof.k||1,from:target,to:pl.kcal,np:pl,masa:true,...out};
-  const est=Math.max(1.2*pl.bmr,Math.min(2.5*pl.bmr,pl.est+step)),k=est/pl.tdeeF,np=plan({...prof,k});
-  if(np.kcal===target)return{kind:'bezzmian',low:step<0&&np.notes.includes('podloga'),obs:Math.round(obs),...out}; // bez „1200 zamiast 1200”
+  const est=Math.max(1.2*pl.bmr,Math.min(2.5*pl.bmr,baza+step)),k=est/pl.tdeeF,np=plan({...prof,k});
+  if((np.kcal-target)*step<=0)return{kind:'bezzmian',low:step<0&&np.notes.includes('podloga'),obs:Math.round(obs),...out}; // bez „1200 zamiast 1200” i bez kroku w przeciwną stronę
   return{kind:'propozycja',obs:Math.round(obs),k:+k.toFixed(3),from:target,to:np.kcal,np,...out}}
-/* Dlaczego cel się zmienia albo zostaje, gdy samo tempo wagi tego nie tłumaczy: waga idzie zgodnie z planem, bo ktoś je inaczej, niż mówi cel, a przy samym celu szłaby inaczej.
-   obs to zapotrzebowanie w kcal z dziennika, więc (cel − obs) / 1100 to kg na tydzień przy jedzeniu dokładnie celu. Pusty tekst: tempo tłumaczy wszystko. */
+/* Powód, gdy samo tempo wagi nie tłumaczy zmiany: ktoś je inaczej, niż mówi cel. (cel − obs) / 1100 to kg na tydzień przy jedzeniu dokładnie celu. Pusty tekst: tempo tłumaczy wszystko. */
 export function powod(v,cel){const a=v.slopeKgWk,b=v.plannedKgWk;
   if(v.kind==='bezzmian')return v.low||Math.abs(a-b)<=.1?'':Math.abs(v.sr-cel)>=100&&v.sr>cel===a>b?` Jesz średnio ${v.sr} kcal zamiast ${cel}, stąd różnica. Cel zostaje bez zmian.`:` To mała różnica, więc cel ${cel} kcal zostaje bez zmian.`;
   if(v.masa)return` Z Twojej dzisiejszej wagi wychodzi ${v.to} zamiast ${v.from} kcal, dlatego tyle proponujemy.`;
   const mniej=v.to<v.from;if(mniej?a>b+.1:a<b-.1)return'';const p=(v.from-v.obs)/1100;
   const co=b<0?mniej?p>-.05?'przestałaby spadać':'spadałaby wolniej niż w planie':'spadałaby szybciej niż w planie':b>0?mniej?'rosłaby szybciej niż w planie':p<.05?'przestałaby rosnąć':'rosłaby wolniej niż w planie':mniej?a<.05?'zaczęłaby rosnąć':'rosłaby szybciej':a>-.05?'zaczęłaby spadać':'spadałaby szybciej';
-  // „na razie”: przegląd zmienia cel ostrożnie (połowa różnicy, najwyżej 200 kcal), więc przy nowej liczbie waga zwykle jeszcze trochę odbiega od planu, a resztę robi następny
-  return` Jesz średnio ${v.sr} kcal. Przy ${v.from} waga ${co}, dlatego na razie proponujemy ${v.to}.`}
+  // „na razie”: cel zmienia się o połowę różnicy, najwyżej 200 kcal, a resztę robi następny przegląd
+  return` Jesz jednak średnio ${v.sr} kcal, a nie ${v.from}. Przy ${v.from} waga ${co}, dlatego na razie proponujemy ${v.to}.`}
 // teksty bez form zależnych od płci (dział żywieniowy, synteza 20 gru)
 export const NOTE={
   niedowaga:'Przy BMI poniżej 18,5 proponujemy utrzymanie wagi zamiast redukcji.',

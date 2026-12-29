@@ -4,11 +4,11 @@
    Zakupy z paragonu nie mają ilości, więc świeże mięso, ryba i gotowe danie znikają z propozycji po dwóch wpisach od zakupu. Rzeczy z listy zakupów mają (q)
    i znikają, gdy się skończą, a porcja nie jest większa niż to, co zostało.
    Bez DOM i bez sieci. Test: tests/lodowka.js. */
-import {nz,r,shift,today} from './util.js?v=1.53.0';
-import {S,day,tot} from './state.js?v=1.53.0';
-import {grp,recents,short,stt} from './foods.js?v=1.53.0';
-import {bandOf} from './cele.js?v=1.53.0';
-import {kupione} from './kupione.js?v=1.53.0';
+import {nz,r,shift,today} from './util.js?v=1.54.0';
+import {S,day,naKolacje,tot} from './state.js?v=1.54.0';
+import {grp,recents,short,stt} from './foods.js?v=1.54.0';
+import {bandOf} from './cele.js?v=1.54.0';
+import {kupione} from './kupione.js?v=1.54.0';
 
 /* ---------- co czym jest w posiłku ----------
    rola(nazwa) = [rola, najmniej, zwykle, najwięcej, krok, nazwa sztuki?]. Przy sztukach krok to jedna sztuka.
@@ -78,7 +78,7 @@ export function udzialy(dzis=today()){ // własne udziały z ostatnich 14 dni, o
   const a=[0,0,0,0];let n=0;for(let i=1;i<=14;i++){const it=day(shift(dzis,-i)).items,t=tot(it).kcal;if(!(t>0)||new Set(it.map(x=>x.meal)).size<2)continue;n++;for(const x of it)if(a[x.meal]!=null)a[x.meal]+=x.kcal/t}
   return n<5?UDZIAL:a.map((x,i)=>(x/n+UDZIAL[i])/2)}
 export function poraNa(items,h){ // najbliższy posiłek: pierwszy pusty po ostatnim wpisanym i nie wcześniejszy niż pora dnia; 3 = przekąska
-  const je=m=>items.some(i=>i.meal===m),ost=[2,1,0].find(je),m=Math.max(ost==null?0:ost+1,h<11?0:h<17?1:2);
+  const je=m=>items.some(i=>i.meal===m),ost=[2,1,0].find(je),m=Math.max(ost==null?0:ost+1,h<11?0:naKolacje(h)?2:1);
   return m>2?3:m}
 
 const klucz=n=>nz(n).replace(/\s+/g,' ').trim(),SWIEZE=new Set(['cieple','danie','zupa']);

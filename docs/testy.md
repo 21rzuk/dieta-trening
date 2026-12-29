@@ -14,6 +14,7 @@ node tests/powitanie.js light
 node tests/zapis.js
 node tests/zapis-kawalki.js
 node tests/kopia.js
+node tests/podsluch.js
 node tests/rok.js light
 node tests/start.js light
 node tests/cele.js
@@ -40,8 +41,8 @@ node tests/bez-przecinkow.js              # zdania bez przecinków, tak jak je s
 node tests/litery.js                      # zdania wpisywane litera po literze, z historią i bez: rozbiór nie może się wywrócić
 node tests/plan-zdanie.js light
 node tests/cwiczenia.js light
-node tests/jak-cwiczenie.js
 node tests/ptaszek-tempo.js
+node tests/zajeta-strona.js
 node tests/partie.js light
 node tests/klocki.js light
 node tests/kciuk.js light
@@ -61,6 +62,7 @@ node tests/trend.js light                 # wygładzona waga, tempo i spalanie n
 node tests/tydzien.js light
 node tests/aktualizacja.js
 node tests/bez-sieci.js                  # brak sieci, sieć wolna, zawieszona i urwana w połowie pliku, także w trakcie aktualizacji; ok. 3 minuty, własny serwer
+node tests/komunikaty.js                 # co mówi Szlif, gdy coś się nie uda: zapis, wczytanie kopii, brak sieci; długi komunikat zostaje dłużej. ZDJ=folder: zrzuty
 node tools/wersja.js
 node tests/tester/mozna.js                 # przed każdym wgraniem: MOŻNA albo NIE, około 2 minut
 node tests/tester
@@ -92,6 +94,7 @@ Mówi NIE, gdy:
 - nowa nazwa na naszej liście jedzenia zabiera zwykłe słowo: po dodaniu „Ciasta Snickers” samo „snickersa” dawało kawałek ciasta. Sprawdza każde słowo z każdej nowej nazwy, samo i odmienione,
 - przybyło ruchów: codzienne zadanie jest dłuższe albo przycisk stoi o stuknięcie dalej od startu,
 - przycisk przestał reagować, choć w starej wersji reagował, albo jest złamana zasada z `zasady.js`,
+- drugie szybkie stuknięcie (po 120 ms, w to samo miejsce) coś zmienia. Idzie przez każdy przycisk z codziennych zadań i zamykanie arkuszy, razem około 130 stuknięć, na telefonie wąskim i zwykłym (`--tylko=dwa-razy`). Tak wyszło na jaw, że „Start” zmieniał pierwszą serię z 8 na 7, ale tylko na wąskim,
 - jest nowy błąd, martwy albo zasłonięty przycisk (ekrany do trzech stuknięć od startu, zadania, uszkodzony zapis, 500 losowych stuknięć).
 
 Każdy powód ma kod. Gdy zmiana jest zamierzona: `--celowo=a1f3,07bc`; wystarczy inny szczegół, a kod też będzie inny i trzeba spojrzeć jeszcze raz. `--galaz` sprawdza gałąź przed oddaniem do scalenia (numer może być jeszcze stary). Ekrany, na których przybyło przycisków albo słów, i zdania, które wychodzą inaczej, ale niczego nie gubią, stoją pod „Do wiadomości”, a całość w pliku podanym na końcu wydruku. Pełny `node tests/tester` zwiedza dalej i jako dwanaście osób.

@@ -44,7 +44,7 @@ await tap('[data-a=add][data-m="3"]');await p.fill('#q','skyr');await p.waitForF
 ok(/Open Food Facts/.test(await p.locator('#on').innerText()),'duża baza produktów w telefonie podpowiada produkty ze sklepów');await shot('02-search');await tap('[data-a=online]');await p.waitForSelector('[data-o]');await shot('03-online');
 ok(await p.locator('[data-o]').count()===2,'online: 2 produkty z wartościami, 1 odrzucony');
 await tap('[data-o]');ok((await p.inputValue('#g'))==='150','online: porcja z bazy 150 g');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
-await tap('[data-a=add][data-m="3"]');await p.fill('#q','blokada');await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).replace(/\u00a0/g,' ').includes('ogranicza'),'online: odmowa serwera pokazana wprost');await tap('[data-a=close]');
+await tap('[data-a=add][data-m="3"]');await p.fill('#q','blokada');await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).replace(/\u00a0/g,' ').includes('nie szuka teraz po nazwie'),'online: odmowa serwera pokazana wprost');await tap('[data-a=close]');
 // 3. skaner z kamery
 await tap('[data-a=add][data-m="0"]');await tap('[data-a=skan]');await p.waitForTimeout(250);await shot('04-scan');
 await p.waitForSelector('#g',{timeout:20000});ok((await p.locator('#sheet h2').innerText()).replace(/\u00a0/g,' ').length>2&&!offCalls.some(c=>c.includes('5900512300108')),'skaner: kod z kamery rozpoznany i znaleziony w bazie w telefonie, bez internetu');await shot('05-scanned');
@@ -161,7 +161,7 @@ const nb1=s=>s.replace(/\u00a0/g,' ');
 await tap('[data-t=trening]');await plan('Push');await tap('[data-a=start][data-id]');
 for(let i=0;i<4;i++){await p.locator('input[data-f=w]').fill('100');await p.locator('input[data-f=r]').fill('8');await p.locator('[data-a=tick]').click();await p.waitForTimeout(500);}
 await koniec();await p.waitForTimeout(300);ok((await p.locator('#sheet').innerText()).includes('Nowy rekord'),'podsumowanie: nowy rekord na ławce');
-const sm=(await p.locator('#sheet').textContent()).replace(/\u00a0/g,' ');ok(sm.includes('Cele na dziś')&&sm.includes('1/1')&&sm.includes('względem poprzedniego treningu Push'),'podsumowanie: zrobione cele i objętość względem poprzedniego treningu');await shot('12a-summary-goals');
+const sm=(await p.locator('#sheet').textContent()).replace(/\u00a0/g,' ');ok(/CeleNastępnym razem będą wyższe\.1\/1/.test(sm)&&!/kg niż/.test(sm),'podsumowanie: zrobione cele, a przy brakujących seriach bez porównania kilogramów');await shot('12a-summary-goals');
 await tap('[data-a=wUndo]');ok(await p.locator('[data-a=finish]').count()===1&&nb1(await p.locator('.exz.ok small').innerText())==='100 × 8, 8, 8, 8','podsumowanie: „Wróć do treningu” wraca do treningu');
 await koniec();await p.waitForTimeout(300);await tap('[data-a=close]');await plan('Push');await tap('[data-a=start][data-id]');
 ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5','po komplecie powtórzeń aplikacja proponuje 2,5 kg więcej i dół zakresu');

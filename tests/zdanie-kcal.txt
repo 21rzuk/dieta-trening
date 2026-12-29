@@ -827,3 +827,9 @@ wódka i śledź|180|380
 bochenek chleba|1100|1400
 babka ziemniaczana ze śmietaną|350|620
 jajecznica z kiełbasą|350|650
+woreczek ryżu|300|380
+pół woreczka kaszy gryczanej|150|190
+woreczek ryżu basmati|300|380
+150 g ryżu basmati|170|220
+150 g pęczaku|160|210
+puszka mleka kokosowego|730|850

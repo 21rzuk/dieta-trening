@@ -125,6 +125,7 @@ function skladniki(w,o,ciag){let s=w.replace(/^\s*(?:[-–—•*·✔☐▢▪�
     const g=gramy(q,t,cale);if(g<0){ost=null;continue}ost={txt,t,g,q};o.push(ost)}
   return o}
 
+const JEDNA=/^\W*(?:szklanka|kubek|filizanka|lyzka|lyzeczka|kostka|puszka|sloik|garsc|opakowanie|paczka|torebka|woreczek|tabliczka|peczek|glowka|butelka|karton|zabek|plaster|kromka)(?![a-z])/;
 export function przepis(tekst){const src=ulam(String(tekst??''));if(src.length<60||!/\d|pó[łl]|łyż|szklan/i.test(src))return null;const W=zloz(src.split(/\r?\n/).map(l=>l.trim()).filter(Boolean)),N=nz(src);
   if(/\d{4}-\d{2}-\d{2}[ t]\d/.test(N)||/(?:^|\n)\W*(?:i+ |\d\. |drugie )?(?:sniadanie|obiad|kolacja|lunch|przekask\w*|podwieczorek)\W*(?:\n|:|\d|-)/.test(N)||(N.match(/(?:^|\n)\W*(?:(?:i+|\d|drugie)\W+)?(?:sniadanie|obiad|kolacja|lunch|przekask\w*|podwieczorek|deser)(?![a-z])/g)||[]).length>1||/(?:^|[^a-z])(?:zjadl[ea]?m|zjem|wypil[ea]?m|jadl[ea]?m)(?![a-z])/.test(N))return null; // dziennik dnia i to, co zjedzone, czyta zwykły wpis
   const jeden=W.length<4,znak=/skladniki|przygotowani|wykonani|sposob |porcj[ie]|liczba osob/.test(N),czas=CZAS.test(src),L=[];let na=0,przyg=false;
@@ -132,14 +133,17 @@ export function przepis(tekst){const src=ulam(String(tekst??''));if(src.length<6
   if(jeden&&!/skladniki/.test(N)&&(!/\d/.test(N)||/^\W*(?:(?:dzis|dzisiaj|teraz|wlasnie|na obiad|na kolacje|na sniadanie|ja) )*(?:u?gotuj[ea]|u?gotowal|robi(?:e|my)|zrobil|s?maz[ea]|usmazyl|piek[ea]|upiekl|dusz[ea]|udusil|przygotow|wrzuc|kroj[ea]|lepi|ulepil)/.test(N)))return null;
   if(jeden&&!(src.length>90&&(/skladniki/.test(N)||czas||/wychodzi|starcza/.test(N)||porcje(N))))return null;
   const R=jeden?W.flatMap(l=>l.split(/(?:[.!](?=\s|$))/i)).map(s=>s.trim()).filter(Boolean):W;let zilo=0;
-  for(const w of R){const n=nz(w);if(STOP.test(n.replace(/^\W+/,''))){if(L.length>2)break;continue}
+  // „Kotlety schabowe” i „Główka kapusty faszerowana” to tytuły, nie jeden kotlet i jedna główka. Miara bez liczby zaczyna składnik tylko w liczbie pojedynczej („szklanka mąki”), i gdy zaraz pod nią nie ma porcji, czasu ani „Składników”
+  const sk=jeden?-1:R.findIndex(w=>SKL.test(nz(w))),wst=sk>1&&R.slice(1,sk).filter(w=>w.length<60&&ilosci(nz(w)).length).length<2,podT=w=>{const n=nz(w||'');return!!porcje(n)||META.test(n)||SKL.test(n)};let nr=-1;
+  for(const w of R){nr++;const n=nz(w);if(STOP.test(n.replace(/^\W+/,''))){if(L.length>2)break;continue}
     if(SKL.test(n)){przyg=false;L.on=1;if(!na)na=porcje(n);const i=w.indexOf(':');if(i<0||!ilosci(nz(w.slice(i+1))).length)continue;skladniki(w.slice(i+1),L);continue}
     if(PRZYG.test(n)&&!/: ?(?:ok\S* )?\d+ ?(?:min|h|g)/.test(n)){if(!na)na=/porcj|osob/.test(n)?porcje(n):0;if(!jeden){przyg=true;continue}}
     if(przyg){if(!na)na=/porcj|osob|sztuk/.test(n)?porcje(n):0;continue}
     const q=ilosci(n);let p=0;if(!na){p=porcje(n);const m=/^\W*\d+ (?:\w+ )?(?:sztuk|kotlet|placuszk|nalesnik|kawal|slo|bul|golab|pierog|kromek|burger)/.test(n);if(p&&!(m&&!jeden&&L.length)&&!(/szt/.test(n)&&!/(?:wych|wysz|wyjd|porcj|osob|starcz)/.test(n)&&L.length&&!jeden))na=p}
     if(!jeden&&(/[!?]\W*$/.test(w)||/^\W*ilosc:? \d/.test(n)))continue;
     if(META.test(n)&&!(jeden&&q.length>2))continue;
-    if(!jeden&&w===R[0]&&(p||!/^\W*\d/.test(n)&&!q.some(x=>x.j)))continue; // tytuł
+    if(!jeden&&w===R[0]&&(p||!/^\W*\d/.test(n)&&!q.some(x=>x.j&&!x.bez)&&(!JEDNA.test(n)||podT(R[1]))))continue; // tytuł
+    if(wst&&nr<sk&&!/\d/.test(n))continue; // opis nad „Składnikami”
     if(!q.length&&!L.on&&!L.length)continue;if(!jeden&&CZAS.test(w.replace(/\([^)]*\)/g,''))&&(w.length>70||/[.!]$/.test(w)||!/^\W*(?:\d|ok|pol|pół)/i.test(w)))continue;
     if(!jeden&&w.length>140&&!/,.*,/.test(w))continue;const ile=L.length;
     if(!jeden&&(/^\W*(?:na|dla) /.test(n)||/\d ?cm(?![a-z])/.test(n))&&!q.some(x=>GR[x.j]||ML[x.j]||/[klco]/.test(x.j)))continue;if(p&&!jeden&&/porcj|osob|(?:^|\W)os\W/.test(n)&&!q.some(x=>GR[x.j]||ML[x.j]||/^[klco]$/.test(x.j)))continue;if(p&&!q.filter(x=>x.j).length&&new RegExp(`(?:${CZYJA}|porcj)`).test(n)&&n.length<60)continue;

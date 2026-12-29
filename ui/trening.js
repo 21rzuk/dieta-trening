@@ -1,15 +1,15 @@
 /* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
-import {S,wsorted} from '../core/state.js?v=1.53.0';
-import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.53.0';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.53.0';
-import {label,prosto,setTxt} from '../core/plyty.js?v=1.53.0';
-import {albumOf,count} from './albumy.js?v=1.53.0';
-import {pas} from './pas.js?v=1.53.0';
-import {para} from '../core/superseria.js?v=1.53.0';
-import {ileNie} from '../core/niezrobione.js?v=1.53.0';
-import {klocek} from './klocki.js?v=1.53.0';
+import {S,wsorted} from '../core/state.js?v=1.54.0';
+import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.54.0';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.54.0';
+import {label,prosto,setTxt} from '../core/plyty.js?v=1.54.0';
+import {albumOf,count} from './albumy.js?v=1.54.0';
+import {pas} from './pas.js?v=1.54.0';
+import {para} from '../core/superseria.js?v=1.54.0';
+import {ileNie} from '../core/niezrobione.js?v=1.54.0';
+import {klocek} from './klocki.js?v=1.54.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
@@ -100,7 +100,7 @@ let A1=null;const albumOf1=id=>A1?A1(id):albumOf(id);
 const zPlyt=f=>{count();A1=id=>albumOf(id,1);try{return f()}finally{A1=null}}; // płyty liczą się raz na całą listę
 export function historia(){return zPlyt(()=>{const L=wsorted().filter(w=>w.end);
   return`<div class="sec"><div class="sh"><h2>Historia</h2></div>`+(L.length?`<div class="card">${L.slice(0,5).map(wierszH).join('')}<button class="row addrow" data-a="histAll">Wszystkie (${L.length})</button></div>`
-    :`<div class="card"><div class="empty">Tu pojawią się zakończone treningi: co było robione i ile.</div><button class="row" data-a="hsNew"><div>Mam historię w innej aplikacji<small>Hevy, Strong albo FitNotes</small></div>${GO}</button></div>`)+`</div>`})}
+    :`<div class="card"><div class="empty">Tu będą Twoje treningi.</div><button class="row" data-a="hsNew"><div>Mam historię w innej aplikacji<small>Hevy, Strong albo FitNotes</small></div>${GO}</button></div>`)+`</div>`})}
 const MIES=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
 export function historiaAll(){return zPlyt(()=>{const g={};for(const w of wsorted())if(w.end)(g[w.date.slice(0,7)]??=[]).push(w);
   return Object.entries(g).map(([k,l])=>`<h3 class="fh">${MIES[+k.slice(5)-1]} ${k.slice(0,4)}</h3><div class="card">${l.map(wierszH).join('')}</div>`).join('')})}

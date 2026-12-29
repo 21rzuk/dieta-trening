@@ -97,6 +97,12 @@ Borówki|171711
 Śliwki|169949
 Twaróg chudy|172181
 Ryż basmati suchy|168877
+Ryż basmati ugotowany|168878
+Ryż jaśminowy ugotowany|168878
+Ryż paraboliczny ugotowany|169708
+Kasza bulgur ugotowana|170287
+Kasza jęczmienna pęczak ugotowana|170285
+Kasza kuskus ugotowana|169700
 Kasza bulgur sucha|170688
 Kasza kuskus sucha|169699
 Komosa ryżowa sucha|168874

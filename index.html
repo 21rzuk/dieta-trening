@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <script>try{if(localStorage.getItem('fit.lang')==='en')location.replace('en/'+location.hash)}catch(e){}</script>
+<script>/* Start aplikacji (docs/start.md). Kod rusza od razu, zanim przeglądarka przeczyta resztę strony, a wykonuje się po niej, jak zwykły <script type="module"> na końcu.
+   Wyjątek: pierwsze otwarcie nowej wersji przez sw.js starszy niż 1.53.0. Tamten bierze stronę z sieci, a moduł poprzedniej wersji kasuje, gdy tylko dojdzie jego nowszy odpowiednik, więc zasięg urwany w połowie zostawiał telefon bez żadnego kompletu i Szlif się nie otwierał.
+   Dlatego komplet poprzedniej idzie najpierw na bok, a gdy kod nowej nie dojdzie w 5 s, otwiera się poprzednia. Nową dociąga w tle sw.js. tests/bez-sieci.js */
+{const S='ui/app.js?v=1.54.0',ja=S.split('=')[1];let by='';try{by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver')||''}catch(e){}
+if(!by||by===ja||!window.caches)document.write('<script type="module" src="'+S+'"><\/script>');
+else(async()=>{let h='',v='';try{await Promise.race([new Promise(o=>setTimeout(o,1500)),(async()=>{
+    const c=await caches.open('dieta-trening-v2'),r=await c.match('./'),t=r?await r.text():'',w=(t.match(/ui\/app\.js\?v=([\d.]+)/)||[])[1];if(!w||w===ja)return;
+    const p=await caches.open('szlif-poprzednia');await Promise.all((await c.keys()).filter(k=>k.url.endsWith('.js?v='+w)).map(async k=>{const m=await c.match(k);if(m)await p.put(k,m)}));h=t;v=w})()])}catch(e){}
+  setTimeout(async()=>{if(!h||window.szlif||!await caches.match('ui/app.js?v='+v)||window.szlif)return;window.szlif=v;if(document.readyState!=='loading')window.stop();document.open();document.write(h);document.close()},5000); // odlicza od razu: strona urwana w połowie nie kończy się wczytywać nigdy, a po stop() w trakcie czytania open() nic nie robi
+  if(document.readyState==='loading')await new Promise(o=>document.addEventListener('DOMContentLoaded',o));
+  if(window.szlif)return;const s=document.createElement('script');s.type='module';s.src=S;document.body.append(s)})()}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Szlif</title>
 <meta name="description" content="Prosty dziennik diety i treningu siłowego. Dane zostają w telefonie.">
@@ -144,6 +155,7 @@ nav button[aria-current=true]{color:#fff}nav button[aria-current=true]::after{co
 #sheet{background:var(--bg);width:100%;max-width:560px;max-height:min(92dvh,calc(100dvh - var(--st) - var(--sx) - 6px));overflow-y:auto;border-radius:6px 6px 0 0;border-top:3px solid var(--edge);padding:8px 16px calc(20px + var(--sb));overscroll-behavior:contain}
 #sheet .top{display:flex;align-items:center;gap:8px;position:sticky;top:-8px;background:var(--bg);padding:10px 16px 8px;margin:-8px -16px 4px;z-index:1} /* na całą szerokość, żeby zakryć też cień kart */
 #sheet .top h2{flex:1;font:400 25px/1.15 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#mpo{position:absolute;left:0;top:0;width:calc(100% - 64px);height:100%;min-height:0;margin:0;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}#mpo[hidden]{display:none}#sheet .top:has(#mpo:not([hidden])) h2::after{content:"";display:inline-block;width:.32em;height:.32em;margin:0 0 .2em .45em;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}#sheet .top:has(#mpo:focus-visible) h2{text-decoration:underline}
 /* zapis na wierzchu długiego arkusza (na samym dole wraca na swoje miejsce), a komunikat nad nim; to, co w arkuszu jest pod zapisem, wyjeżdża spod niego po przewinięciu */
 .sbar{position:sticky;bottom:calc(-20px - var(--sb));z-index:1;background:var(--bg);margin:14px -16px calc(-20px - var(--sb));padding:10px 16px calc(20px + var(--sb))}.sbar~*{position:relative;z-index:1}
 #sheet:has(.sbar){scroll-padding-bottom:calc(84px + var(--sb))}
@@ -432,7 +444,7 @@ body:has(.dk) .rest{bottom:calc(64px + var(--dt) + var(--sb))}body:has(.dk):not(
 .set.nx:not(.pis){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px;padding:8px 16px 10px;gap:6px 8px}
 .set.nx:not(.pis)>.dkt{color:#b5b5b5}.set.nx:not(.pis)>.dkt b{display:block;flex:0 1 auto;min-width:0;color:#fff;font:inherit;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .set.nx:not(.pis)>.ok{background:#fff;border-color:#fff}.set.nx:not(.pis)>.ok svg{stroke:#000;width:38px;height:38px}.set.nx.done:not(.pis)>.ok{background:#000}.set.nx.done:not(.pis)>.ok svg{stroke:#fff}.set.nx:not(.done):not(.pis)>input:is([data-f=w][placeholder=kg],[data-f=r]):placeholder-shown~.ok{background:#2a2a2a;border-color:#5a5a5a}.set.nx:not(.done):not(.pis)>input:is([data-f=w][placeholder=kg],[data-f=r]):placeholder-shown~.ok svg{stroke:#8f8f8f}.set.nx:not(.done)>input:is([data-f=w][placeholder=kg],[data-f=r]):placeholder-shown~.dkt .all{opacity:.45} /* bez kilogramów albo powtórzeń nic się nie zapisze, więc ptaszek nie wygląda na gotowy */
-.set.nx:not(.pis)>.ok.tr-go svg{stroke:none;color:#000}.set.nx:not(.done):not(.pis)>input[data-f]:placeholder-shown~.ok.tr-go{background:#fff;border-color:#fff}
+.set.nx:not(.pis)>.ok.tr-go svg{stroke:none;color:#000}.set.nx:not(.done):not(.pis)>input[data-f]:placeholder-shown~.ok.tr-go{background:#fff;border-color:#fff}.set.nx:not(.done):not(.pis)>input[data-f]:placeholder-shown~.ok.tr-go svg{stroke:none}
 .fin{padding:12px 16px 14px}
 body:has(.set.nx) main{padding-bottom:calc(64px + 296px + var(--sb))}body:has(.fin) main{padding-bottom:calc(64px + 208px + var(--sb))} /* miejsce na pasek przerwy i komunikat jest zawsze: gdyby strona skracała się, gdy znikają, „Zakończ” uciekałby spod palca */
 body:has(.set.nx) .rest{bottom:calc(64px + 152px + var(--sb))}body:has(.set.nx.pis) :is(.rest,#nav){visibility:hidden}body:has(.fin) .rest{bottom:calc(64px + 78px + var(--sb))}
@@ -486,13 +498,5 @@ try{const d=document.documentElement,nis=()=>{if(!navigator.standalone)return;co
 <div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>
 <input id="okf" type="file" accept="image/*" capture="environment" hidden>
-<script>/* Start aplikacji. Zwykle od razu, a przy pierwszym otwarciu nowej wersji przez sw.js starszy niż 1.53.0 po odłożeniu na bok kompletu poprzedniej: tamten sw.js bierze stronę z sieci, a moduł poprzedniej wersji
-   kasuje, gdy tylko dojdzie jego nowszy odpowiednik, więc zasięg urwany w połowie zostawiał telefon bez żadnego kompletu i Szlif się nie otwierał. Gdy kod nowej wersji nie dojdzie w 5 s, otwiera się poprzednia, a nową dociąga w tle sw.js.
-   docs/start.md, tests/bez-sieci.js */
-(async()=>{const S='ui/app.js?v=1.53.0',ja=S.split('=')[1],start=()=>{const s=document.createElement('script');s.type='module';s.src=S;document.body.append(s)};let h='',v='';
-  try{const by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver');if(by&&by!==ja&&window.caches)await Promise.race([new Promise(o=>setTimeout(o,1500)),(async()=>{
-    const c=await caches.open('dieta-trening-v2'),r=await c.match('./'),t=r?await r.text():'',w=(t.match(/ui\/app\.js\?v=([\d.]+)/)||[])[1];if(!w||w===ja)return;
-    const p=await caches.open('szlif-poprzednia');await Promise.all((await c.keys()).filter(k=>k.url.endsWith('.js?v='+w)).map(async k=>{const m=await c.match(k);if(m)await p.put(k,m)}));h=t;v=w})()])}catch(e){}
-  start();if(h)setTimeout(async()=>{if(window.szlif||!await caches.match('ui/app.js?v='+v)||window.szlif)return;window.szlif=v;window.stop();document.open();document.write(h);document.close()},5000)})()</script>
 </body>
 </html>

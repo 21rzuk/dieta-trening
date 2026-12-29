@@ -30,14 +30,14 @@ Zupa koperkowa|37|1.2|1.6|4.5|350
 Zupa kalafiorowa|33|1.2|1.5|3.9|350
 Barszcz ukraiński|36|1.4|0.8|6.1|350
 Chłodnik litewski|52|3.4|2.1|5.1|300
-Flaki wołowe (zupa)|49|4.9|2.3|2.1|350
+Flaki wołowe (zupa)|55|5.9|2.5|1.9|350
 Zupa ziemniaczana|46|1.2|2.2|5.6|350
 Kotlet mielony|269|17.8|17.8|8.4|120
 Kotlet de volaille|302|20.4|19|12|150
 Kotlet z piersi kurczaka panierowany|242|22.4|11.2|12.1|150
 Schab pieczony ze śliwką|220|25.7|9.2|7.6|150
 Karkówka pieczona|258|21.7|17.9|1.2|150
-Pieczeń wieprzowa|320|21.5|24.8|1.2|150
+Pieczeń wieprzowa|283|21.4|20.8|1.2|150
 Wieprzowina pieczona|282|26.3|18.9|0|150
 Wieprzowina duszona|192|17.1|12.6|1.5|180
 Pieczeń wołowa w sosie|124|14|5.6|3.8|180
@@ -54,7 +54,7 @@ Udko pieczone z ziemniakami|223|12.1|14.1|11.7|400
 Kurczak pieczony (cały)|245|27|14.5|0|200
 Wątróbka smażona z cebulą|168|14.8|9.1|6.1|200
 Żeberka pieczone w miodzie|389|20.5|30.4|6.9|250
-Golonka pieczona|359|24.6|28.1|0|350
+Golonka pieczona|242|28.1|13.5|0|350
 Kaszanka smażona z cebulą|300|11.3|26.2|4.4|200
 Ryba smażona w panierce|215|18.1|10.6|11|150
 Łosoś pieczony z warzywami|145|10.4|9.5|5|350
@@ -64,11 +64,11 @@ Ryba po grecku z dorsza|107|8.7|4.8|7.6|200
 Pierogi z kapustą i grzybami|148|3.9|3|26.6|300
 Pierogi z serem na słodko|196|10.8|2.5|32.2|250
 Pierogi z jagodami|162|3.7|2.2|32.4|250
-Pierogi leniwe|210|14.7|7.1|21.3|250
+Pierogi leniwe|191|13.4|6.5|19.3|250
 Uszka z grzybami|174|5.1|3|32.9|150
 Kopytka|145|4|0.7|30.7|250
 Kluski śląskie|140|2.7|0.1|32.6|250
-Pyzy z mięsem|127|4.8|3.9|18.5|250
+Pyzy z mięsem|159|6|4.8|23.1|250
 Knedle ze śliwkami|138|3.1|2.2|26.9|250
 Kluski na parze|258|7.7|4.8|45.9|200
 Łazanki z kapustą|113|3.8|4.5|14.4|300
@@ -80,7 +80,7 @@ Racuchy z jabłkami|235|5|9.9|32.4|150
 Placki ziemniaczane ze śmietaną|214|3.8|13|21.4|250
 Naleśniki z dżemem|162|5.2|4.5|25.1|200
 Naleśniki (same)|185|7.2|6.3|25|150
-Krokiety z kapustą i grzybami|156|5.2|7.7|16.8|200
+Krokiety z kapustą i grzybami|187|6.3|9.2|20.2|200
 Krokiety z mięsem|252|10.4|15.2|18.1|200
 Gołąbki z ryżem i mięsem (bez sosu)|131|6.9|7.2|9.7|250
 Fasolka po bretońsku z kiełbasą|149|8|6.2|15.9|400
@@ -112,7 +112,7 @@ Owsianka na wodzie z bananem|76|2.1|1.1|14.8|300
 Owsianka z jabłkiem i cynamonem|101|3.5|2|17.4|300
 Jajecznica z boczkiem|265|14.4|22.4|0.6|150
 Jajecznica ze szczypiorkiem|188|12.6|14.6|1|130
-Jajka sadzone (2 szt.)|228|12.7|19.1|0.7|100
+Jajka sadzone (2 szt.)|197|12.9|15.6|0.7|100
 Omlet z warzywami|105|6.6|7.1|3.8|200
 Szakszuka|88|4.6|5.8|4.4|300
 Parówki na gorąco (2 szt.)|290|10.3|25.8|4.2|100
@@ -122,7 +122,7 @@ Tost z serem|325|13.5|16.6|29.6|100
 Zapiekanka z pieczarkami|212|10.3|9|22.9|250
 Hot dog|253|8.8|12.7|25.3|150
 Pizza z szynką i pieczarkami|235|11|9.4|26.6|300
-Tortilla z kurczakiem i warzywami|130|12.4|2.9|13.6|250
+Tortilla z kurczakiem i warzywami|168|12.6|6.1|15.4|250
 Makaron z sosem pomidorowym|125|4.9|1.8|22.1|350
 Makaron carbonara|203|11.6|7.9|21|350
 Makaron ze szpinakiem i fetą|149|5.5|6.3|18.1|300
@@ -158,7 +158,7 @@ Kakao na mleku domowe|69|3.8|2.3|10|250
 Kanapka z masłem orzechowym i bananem|235|7.3|8.1|35.3|120
 Grzanki z czosnkiem|379|10|16.7|47.7|50
 Frytki z batatów|151|2.4|4.9|24.9|150
-Warzywa na patelnię (smażone)|106|3.3|4.3|13.8|250
+Warzywa na patelnię (smażone)|93|3.1|3.1|13.2|250
 Hummus z warzywami|96|2.8|5.7|8.1|200
 Pieczarki smażone z cebulą|60|3.4|3.6|5.2|150
 Kurczak z warzywami na patelni|117|13.9|3.5|7.1|300
@@ -179,7 +179,7 @@ Koreczki (ser, szynka, oliwka)|232|18.5|16.6|2|12
 Szaszłyk z karkówki|235|16.4|16.9|3.6|200
 Grzane wino|85|0.2|0|6|200
 Tort śmietankowy|287|5|15|32.7|120
-Sos boloński|131|8.6|8.1|5.5|200
+Sos boloński|113|9.3|5.9|5.5|200
 Tost francuski|223|9.2|10.6|22|130
 Pad thai|144|8.1|6.1|14.3|350
 Kotlet sojowy panierowany|237|15.6|12.3|14|150
@@ -209,7 +209,7 @@ Paszteciki z kapustą i grzybami|238|6|10.3|31|100
 Paszteciki z mięsem|331|14.5|16|31.8|100
 Piernik (ciasto)|351|6.1|10.8|58.1|70
 Modra kapusta|96|2.5|5.4|10.8|150
-Pieczeń rzymska|264|16.6|18.7|6.3|150
+Pieczeń rzymska|219|17|13.4|6.5|150
 Tymbaliki drobiowe|78|10.6|2.9|1.9|150
 Sałatka gyros|128|8.5|8.1|5.6|200
 Ajerkoniak|240|3.2|4.7|22.6|50
@@ -340,7 +340,7 @@ Prażonki|148|6|7.8|14|350|1
 Pierogi gryczane z twarogiem|165|6.8|3.8|26.2|250|1
 Pierogi z soczewicą|165|6.2|2.6|29.6|250|1
 Kopytka szpinakowe|119|3.6|0.7|25.1|250|1
-Cepeliny (kartacze) z mięsem|128|5.1|4.9|16.2|300|1
+Cepeliny (kartacze) z mięsem|156|6.2|5.9|19.8|300|1
 Knysza|195|11|7.8|20.2|400|1
 Ser żółty panierowany|370|19.3|26.4|13|150|1
 Souvlaki|231|26.1|13|0.9|200|1
@@ -375,4 +375,81 @@ Kawior po żydowsku|160|12.6|10.7|2.5|80|1
 Moskole|176|4.4|3.2|32.6|150|1
 Potrawka z kury|106|11.1|4.9|4|300|1
 Kawior z bakłażana|97|1.1|6.7|9.5|100|1
-Crème brûlée|339|4.2|27.4|18.6|120|1`;
+Crème brûlée|339|4.2|27.4|18.6|120|1
+Schab po cygańsku|110|11.3|5.3|4.2|250|1
+Schab z pieczarkami (duszony)|133|13.1|7.6|2.9|220|1
+Kotlet z indyka panierowany|256|24|11.6|12.8|150|1
+Kotlet drobiowy mielony|241|17.4|14.5|10.2|100|1
+Kotlet rybny|191|17|8.6|10.6|100|1
+Kotlet z kaszy gryczanej|180|8.4|7.9|19.8|90|1
+Kotlet ziemniaczany|178|3.8|6.2|27.1|100|1
+Kotlet z cukinii|176|7.4|10.3|14|90|1
+Polędwiczki w sosie|129|14|6.8|2.8|220|1
+Łopatka wieprzowa duszona|231|15.3|17.5|2.1|200|1
+Gulasz drobiowy|96|12.5|3|4.3|250|1
+Kurczak w sosie pomidorowym|104|13.9|3.3|4.6|250|1
+Kurczak w sosie własnym|124|14|6.2|2.2|250|1
+Kurczak w sosie pieczarkowym|123|14.5|5.9|3|250|1
+Kurczak ze szpinakiem w śmietanie|133|16.2|6.7|2.1|250|1
+Karkówka w sosie|168|13.6|11.1|2.7|220|1
+Żeberka w sosie|227|12.3|18|3.2|250|1
+Wołowina w sosie|126|16.1|5.1|3.3|220|1
+Indyk w sosie|140|17|6.4|2.9|220|1
+Łosoś w sosie śmietanowym|230|16.5|17|1.9|220|1
+Dorsz w sosie|124|12.9|6.5|2.9|220|1
+Ryba pieczona|129|20.5|4.7|0.2|150|1
+Makaron z mięsem mielonym|175|8.2|7.8|18.1|350|1
+Makaron z brokułami|144|4.5|4.9|21.3|350|1
+Makaron z boczkiem|196|6.6|8.8|22.5|320|1
+Makaron zapiekany z szynką|191|10.4|7.7|19.9|330|1
+Zupa z soczewicy|46|2.4|1.2|7|350|1
+Zupa z ciecierzycy|49|1.9|1.6|6.6|350|1
+Zupa porowa z ziemniakami|45|0.9|1.8|6.8|350|1
+Zupa pieczarkowa domowa|36|1.2|1.8|4.2|350|1
+Krem z pieczarek|43|1.4|2.6|4.1|350|1
+Krem z pomidorów|40|0.8|2.7|3|350|1
+Botwinka (zupa)|32|0.9|1.5|4.1|350|1
+Ziemniaki zapiekane|155|4.5|8.3|15.8|250|1
+Zapiekanka ziemniaczana z mięsem mielonym|181|8.3|10.6|13.2|300|1
+Zapiekanka makaronowa z kurczakiem|174|12.9|6.8|15|300|1
+Placki bananowe|184|6.5|6.9|24.9|120|1
+Placki twarogowe|222|16.4|9.5|17.2|120|1
+Omlet białkowy z białek|79|11.9|3|1.2|150|1
+Owsianka proteinowa domowa|134|12|3.2|13.9|320|1
+Owsianka nocna na jogurcie|122|5.5|3.2|17.2|300|1
+Jaglanka na mleku|100|3.9|2|16.2|300|1
+Pudding chia na mleku|124|5.2|6.1|13.1|200|1
+Jajka w majonezie|231|10.6|20|1.3|150|1
+Sałatka z mozzarellą|114|5.5|9.2|2.8|250|1
+Sałatka z awokado|79|1.2|6.9|4.9|250|1
+Sałatka z krewetkami|84|7.9|4.7|2.7|250|1
+Sałatka z rukolą|150|5|13.5|3.9|200|1
+Sałatka z pomidorów|57|0.9|4.3|4.4|200|1
+Sałatka z ogórka|49|0.7|3.2|5|150|1
+Sałatka z ciecierzycą|94|3.1|4.8|9.4|250|1
+Sałatka z łososiem wędzonym|79|5.1|5.6|2.5|250|1
+Sałatka z pieczonym burakiem|136|4.5|10|8.2|220|1
+Sałatka z selera (z ananasem)|149|1.2|10.9|12.9|150|1
+Surówka z selera|70|1.5|3.2|9.8|150|1
+Surówka z pora|118|1.3|7.9|11.4|150|1
+Surówka z białej kapusty|72|1.1|4.4|8|150|1
+Szpinak ze śmietaną|86|3.3|6.8|4.7|150|1
+Cukinia smażona|52|1.5|3.7|4.1|150|1
+Bakłażan pieczony|54|1.3|2.8|7.4|150|1
+Warzywa pieczone|91|1.6|4.6|11.7|250|1
+Warzywa grillowane|60|1.8|3.8|5.7|200|1
+Warzywa gotowane|32|1.7|0.4|6.7|200|1
+Kapusta duszona z kiełbasą|87|4.4|5.6|5.7|300|1
+Kapusta młoda duszona|65|1.6|3.6|7.6|200|1
+Naleśniki ze szpinakiem|145|7|6.5|15|220|1
+Naleśniki z kurczakiem|164|13.3|6|13.8|250|1
+Ciasto z truskawkami|131|2.1|4.9|20|120|1
+Ciasto z rabarbarem|283|5.2|12.2|38.6|120|1
+Ciasto ze śliwkami|293|5.1|12.3|41|120|1
+Ciasto z budyniem|307|5.1|15.2|37.9|120|1
+Biszkopt z owocami|215|2.6|11.3|26.1|120|1
+Muffinka czekoladowa|385|7.2|18.9|47.7|70|1
+Bułka drożdżowa|319|8|8.7|52.2|80|1
+Rogalik z dżemem|389|5.8|19.3|48.3|50|1
+Żeberka z kapustą|155|8.6|12.2|2.4|300|1
+Kanapka z masłem|348|7|16.5|42.5|45|1`;

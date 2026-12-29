@@ -1,21 +1,22 @@
 // NIE SCALAĆ. Szlif z ikony na symulatorze: brak sieci, aktualizacja urwana i zawieszona, przejście z 1.52.0 na wersję z tej gałęzi.
 const fs=require('fs'),path=require('path'),STARA='claude/wersja-1520',NOWA='claude/nastepna';
-module.exports=async P=>{ // próba 3
+module.exports=async P=>{ // próba 4
   const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,start,stop,czysta,karty,oddaj}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
   const wynik=[],W=(n,co,d)=>{wynik.push([n,co,d]);log('WYNIK '+n+' | '+co+' | '+(typeof d==='string'?d:JSON.stringify(d)))};
   const stan=()=>strona(8123,()=>{const s=document.querySelector('script[type=module]'),v=document.querySelector('#v');return{ikona:!!navigator.standalone,ver:s?s.getAttribute('src').split('?v=')[1]:'',nav:!!document.querySelector('#nav [aria-current=true]'),skyr:/Skyr naturalny/.test(v?v.innerText:''),ctrl:!!navigator.serviceWorker.controller,log:(window.__log||[]).slice(-3)}});
-  const naIkone=async()=>{ // Safari → Udostępnij → Do ekranu początkowego
-    sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);await sleep(12000);await shot('safari');log('safari',await stan().catch(String));
-    for(const[n,r]of[['menu','MoreMenuButton|More|Page Menu'],['udostepnij','Share|ShareButton'],['wiecej','View More|More|Show More'],['ekran','Add to Home Screen'],['dodaj','Add']]){
-      try{let l=await G.znajdz(G.SAF,r,4);if(!l.some(e=>e.w>0)&&(n==='menu'||n==='wiecej')){log('pomijam '+n);continue}
-        if(n==='wiecej'&&(await G.znajdz(G.SAF,'Add to Home Screen',1)).some(e=>e.w>0&&e.y<840))continue;
-        await G.tap(G.SAF,r,{po:2500});await shot(n)}catch(e){log(n+': '+e.message);await shot('blad-'+n);await G.drzewo(G.SAF,n);if(n==='ekran'){await P.dotyk([{x:200,y:760,t:0},{x:200,y:300,t:.4}]);await sleep(1500);await shot('przewiniete');await G.tap(G.SAF,r,{po:2500}).catch(e=>log(String(e)))}}}
-    await sleep(2500);await shot('po-dodaniu')};
+  // drzewo okna „Udostępnij” zawiesza XCUITest, więc napisy czyta Vision ze zrzutu, a palec stuka w punkt
+  const napisy=async n=>{if(!fs.existsSync('/tmp/ocr'))sh(`swiftc -O ${path.join(__dirname,'ocr.swift')} -o /tmp/ocr`);const f='/tmp/ocr.png';sh(`xcrun simctl io ${UDID} screenshot ${f}`);const l=sh('/tmp/ocr '+f).split('\n').map(x=>x.match(/^(-?\d+) (-?\d+) (.*)$/)).filter(Boolean).map(m=>({x:+m[1],y:+m[2],t:m[3]}));log('napisy '+n,l.map(o=>o.t+'@'+o.x+','+o.y).join(' | ').slice(0,900));return l};
+  const naIkone=async()=>{sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);await sleep(15000);
+    await G.tap(G.SAF,'MoreMenuButton|More|Page Menu',{po:3000});let l=await napisy('menu'),e=l.find(o=>/^Share/.test(o.t));if(!e)throw new Error('nie ma Share');await G.xy(e.x,e.y);await sleep(6000);
+    l=await napisy('udostępnij');e=l.filter(o=>/Add to Home/.test(o.t))[0];
+    if(!e){const m=l.filter(o=>/^More$/.test(o.t)).sort((a,b)=>b.y-a.y)[0];await G.xy(m?m.x:333,m?m.y-48:777);await sleep(5000);await shot('wiecej');l=await napisy('więcej');e=l.find(o=>/Add to Home/.test(o.t))}
+    for(let i=0;i<3&&!e;i++){await P.dotyk([{x:200,y:700,t:0},{x:200,y:300,t:.5}]);await sleep(3000);await shot('w-dol');l=await napisy('w dół');e=l.find(o=>/Add to Home/.test(o.t))}
+    if(!e)throw new Error('nie ma Add to Home Screen');await G.xy(e.x,e.y);await sleep(6000);await shot('dodaj');l=await napisy('dodaj');e=l.find(o=>/^Add$/.test(o.t));await G.xy(e?e.x:365,e?e.y:85);await sleep(6000);await shot('po-dodaniu')};
   const ikona=async()=>{await pilot('dom');await sleep(1500);return(await G.znajdz(G.SB,'Szlif',4)).filter(e=>e.w>0)};
   let ZIKONY=false; // najpierw w samym Safari, bez dotyku: zamknięcie i otwarcie adresu
-  const otworz=async(ms=60000)=>{if(!ZIKONY){try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){}await sleep(1500);karty.splice(0).forEach(k=>k.destroy());const T=Date.now();sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);let s=null;
+  const otworz=async(ms=90000)=>{if(!ZIKONY){try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){}await sleep(1500);karty.splice(0).forEach(k=>k.destroy());const T=Date.now();sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);let s=null;
       while(Date.now()-T<ms){s=await Promise.race([stan(),sleep(5000)]).catch(e=>({blad:String(e).slice(0,120)}));if(s&&s.nav&&s.skyr)break;await sleep(400)}return{...(s||{strona:'milczy'}),ms:Date.now()-T}}
-    try{await pilot('zamknij',{app:G.WEB},60000)}catch(e){log('zamknij: '+e.message)}
+    try{sh(`xcrun simctl terminate ${UDID} ${G.WEB}`)}catch(e){log('zamknij: '+e.message)}
     let l=await ikona();if(!l.length)throw new Error('brak ikony');karty.splice(0).forEach(k=>k.destroy());const T=Date.now();await G.xy(l[0].x,l[0].y);let s=null;
     while(Date.now()-T<ms){s=await Promise.race([stan(),sleep(5000)]).catch(e=>({blad:String(e).slice(0,120)}));if(s&&s.nav&&s.skyr)break;await sleep(400)}return{...(s||{strona:'milczy'}),ms:Date.now()-T}};
   const D=new Date,TD=D.getFullYear()+'-'+String(D.getMonth()+1).padStart(2,'0')+'-'+String(D.getDate()).padStart(2,'0');
@@ -36,6 +37,10 @@ module.exports=async P=>{ // próba 3
   for(let i=0;i<40;i++){await serwuj(NOWA);if(/szlif-poprzednia/.test(fs.readFileSync(path.join(P.root(),'sw.js'),'utf8')))break;if(process.env.BEZ_CZEKANIA)break;await sleep(30000)}
   const NV=fs.readFileSync(path.join(P.root(),'ui/app.js'),'utf8').match(/const VER='([\d.]+)'/)[1];log('nowa wersja: '+NV);
   await serwuj(STARA);await czysta();
+  await przyp(8,'ikona na ekranie początkowym',async()=>{await serwuj(STARA);await czysta();
+  for(let i=0;i<12;i++)try{await pilot('dom');break}catch(e){log('czekam na palec: '+e.message);if(i===11)throw e}
+  if(!(await ikona()).length)await naIkone();const jest=await ikona();log('ikona',jest);if(!jest.length)throw new Error('ikona nie powstała');
+  });
   await przyp(1,'przejście z 1.52.0, dobra sieć',async()=>{await telefon(STARA);await serwuj(NOWA);W(1,'otwarcie',await otworz());W(1,'nowa wersja',await aktualna(NV));await sleep(20000);log('pamięć',await pamiec());await stop();W(1,'potem bez sieci',await otworz());await shot('1-bez-sieci');await rzeczy(1);await trening(1)});
   await przyp(2,'przejście z 1.52.0, sieć zawiesza się na jednym pliku',async()=>{await telefon(STARA);await serwuj(NOWA);siec.wisi=/core\/foods\.js/;const s=await otworz(75000);W(2,'otwarcie, sieć milczy',s);await shot('2-wisi');log('pamięć',await pamiec().catch(String));await rzeczy(2);siec.wisi=null;await sleep(15000);W(2,'sieć odżyła przy otwartej stronie',await stan().catch(String));W(2,'nowa wersja sama',await aktualna(NV,60000));await shot('2-odzyla');await stop();W(2,'zamknięte i otwarte całkiem bez sieci',await otworz());await shot('2-bez-sieci');siec.wisi=null;await start();W(2,'sieć wróciła, otwarcie',await otworz());W(2,'nowa wersja',await aktualna(NV,90000))});
   await przyp(3,'przejście z 1.52.0, plik urwany w połowie',async()=>{await telefon(STARA);await serwuj(NOWA);siec.urwij=/core\/foods\.js/;W(3,'otwarcie, plik urywany',await otworz(30000));await shot('3-urwane');await stop();W(3,'potem bez sieci',await otworz());siec.urwij=null;await start();W(3,'sieć wróciła, otwarcie',await otworz());W(3,'nowa wersja',await aktualna(NV,90000))});
@@ -44,8 +49,4 @@ module.exports=async P=>{ // próba 3
     await dodaj();W(5,'skaner, nieznany kod',await strona(8123,async()=>{const $=s=>document.querySelector(s),c=ms=>new Promise(o=>setTimeout(o,ms));$('#sheet [data-a=skan]').click();await c(1200);const a=$('#scst').innerText;const F=window.fetch;window.fetch=(u,o)=>/openfoodfacts/.test(String(u&&u.url||u))?Promise.reject(new TypeError('Load failed')):F(u,o);$('#code').value='5901234567899';$('[data-a=codeGo]').click();const T=Date.now();while(Date.now()-T<15000&&!/internet/.test($('#sheet').innerText))await c(200);return[a,$('#sheet').innerText.replace(/\s+/g,' ').slice(0,160),Date.now()-T]}).catch(String));await zamknij();await trening(5)});
   await przyp(6,'aktualizacja nowej wersji: urwana, potem brak sieci',async()=>{await telefon(NOWA);siec.jako='9.9.9';siec.urwij=/core\/foods\.js/;W(6,'otwarcie, plik urywany',await otworz());await sleep(12000);log('pamięć',await pamiec());await stop();W(6,'bez sieci',await otworz());await rzeczy(6);siec.urwij=null;const n=()=>Object.entries(siec.poszlo).filter(([k])=>/ui\/app\.js\?v=9/.test(k)).map(x=>x[1])[0]||0,b=n();await start();W(6,'sieć wróciła',await otworz());W(6,'9.9.9',await aktualna('9.9.9',90000));W(6,'ui/app.js pobrany razy',[b,n()])});
   await przyp(7,'aktualizacja nowej wersji: zawieszona',async()=>{await telefon(NOWA);siec.jako='9.9.9';siec.wisi=/core\/foods\.js/;W(7,'otwarcie, sieć milczy',await otworz());await sleep(8000);W(7,'jeszcze raz',await otworz());await rzeczy(7);siec.wisi=null;W(7,'sieć wróciła',await otworz());W(7,'9.9.9',await aktualna('9.9.9',90000));await stop();W(7,'potem bez sieci',await otworz());W(7,'duża baza',await szukaj('serek wiejski piątnica','#fl','Piątnica').catch(String))});
-  await przyp(8,'ikona na ekranie początkowym',async()=>{await czysta();ZIKONY=true;
-  for(let i=0;i<12;i++)try{await pilot('dom');break}catch(e){log('czekam na palec: '+e.message);if(i===11)throw e}
-  if(!(await ikona()).length)await naIkone();const jest=await ikona();log('ikona',jest);if(!jest.length)throw new Error('ikona nie powstała');
-  });
   await czysta();log('RAZEM\n'+wynik.map(w=>w.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' | ')).join('\n'))};

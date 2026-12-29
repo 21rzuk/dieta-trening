@@ -12,3 +12,16 @@
 2113.6 WYNIK 1 | posiłek zdaniem | jest po 4 ms
 2115.7 WYNIK 1 | duża baza | jest po 28 ms
 2121.3 WYNIK 1 | trening | seria zapisana
+2155.1 --- 2. przejście z 1.52.0, sieć zawiesza się na jednym pliku
+2160.5 serwuję claude/wersja-1520 5408b40
+2331.8 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+2334.2 serwuję claude/nastepna 2e3eafb
+2371.2 WYNIK 2 | otwarcie, sieć milczy | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":26040}
+2378.6 pamięć {"dieta-trening-v2":{"kod":{"1.52.0":43,"1.53.0":46},"baza":["2026-12-23b"],"skaner":true},"szlif-poprzednia":{"kod":{"1.52.0":80},"baza":[],"skaner":false},"szlif-w-drodze":{"kod":{"1.53.0":97},"baza":[],"skaner":false}}
+2381.2 WYNIK 2 | posiłek zdaniem | jest po 5 ms
+2383.0 WYNIK 2 | duża baza | jest po 11 ms
+2398.0 WYNIK 2 | sieć odżyła przy otwartej stronie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]}
+2398.0 WYNIK 2 | nowa wersja sama | jest 1.53.0 po 0 s
+2426.7 WYNIK 2 | zamknięte i otwarte całkiem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18144}
+2455.8 WYNIK 2 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18761}
+2456.2 WYNIK 2 | nowa wersja | jest 1.53.0 po 0 s

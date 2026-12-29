@@ -282,7 +282,7 @@ function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętoś
     (ts.length?`<div class="card tr-ce" style="margin-top:10px"><div class="row"><div>Cele${miss.length?'':'<small>Następnym razem będą wyższe.</small>'}</div><b class="num" style="font-size:28px">${ts.length-miss.length}/${ts.length}</b></div>${miss.map(t=>`<div class="row"><div>${esc(t.e.name)}<small>cel ${tgo(t.e.name,{w:t.e.tw,r:t.e.tr,why:t.e.why})}, ${sily(w,t.e.name)?'zabrakło sił':'zrobione '+(t.x?tg(t.e.name,t.x.w,t.x.r):'nic')}</small></div></div>`).join('')}</div>`:'')+
     (prs.length?`<div class="card" style="margin-top:10px">${prs.map(e=>`<div class="row"><div>Nowy rekord<small>${esc(e.name)}</small></div>${e.top?`<b>${esc(setTxt(e.name,e.top.w,e.top.r))}</b>`:''}</div>`).join('')}</div>`:'')+
     (al?`<h3 class="fh" style="margin-top:20px">Płyta z tego treningu</h3>${PLY.big(al,1)}`:'')+
-    `<button class="btn wide" style="margin-top:14px" data-a="close">Gotowe</button><button class="btn ghost wide" data-a="wUndo">Wróć do treningu</button>`);
+    `<button class="btn ghost wide" data-a="wUndo">Wróć do treningu</button><div class="sbar"><button class="btn wide" data-a="close">Gotowe</button></div>`);
   if(vol>0){const rk=new Set;for(const e of w.ex){const b=best(e.name,w.id),L=e.sets.filter(s=>!s.p&&num(s.w)>0),m=Math.max(0,...L.map(s=>e1(num(s.w),num(s.r))));if(b>0&&m>b+.01)rk.add(L.find(s=>e1(num(s.w),num(s.r))===m))}
     STO.stos(w.id,w.ex.flatMap(e=>e.sets.map(s=>({w:num(s.w),r:num(s.r),rek:rk.has(s)}))))}
   if(miss.length)liczby().then(()=>{const e=$('#sheet .tr-ce'),z=e&&dlaczego(w);if(z)e.insertAdjacentHTML('beforeend',`<p class="cap tr-dl">${esc(z)}</p>`)},()=>{})}

@@ -1,80 +1,14 @@
-3175.4 serwuję main 2e3eafb
-3175.4 nowa wersja: 1.53.0
-3176.3 serwuję claude/wersja-1520 5408b40
-3181.1 napisy ekran początkowy 8:27@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-3185.5 napisy ekran początkowy 8:27@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-3185.5 ikona z poprzedniej próby: true
-3185.5 --- 10. „Paste” z dymka w polu „Dodaj”
-3186.6 serwuję claude/wersja-1540 7c06882
-3215.2 telefon claude/wersja-1540 {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.54.0":99},"baza":["2026-12-29"],"skaner":true}}
-3216.6 schowek Leczo z kiełbasą
-Porcje: 4
-
-Składniki:
-400 g kiełbasy śląskiej
-600 g papryki cze
-3218.8 napisy Dieta 8:27@74,33 | DZIŚ@200,85 | 29 GRU E@198,116 | 1904@81,191 | KCAL DO CELU@81,224 | BIAŁKO@186,183 | :Tłuszcz 0/:70 g : Węgl 6 / 200 g@255,222 | 18 / 140 g@357,183 | ŚNIADANIE@64,321 | 96 kcal@323,329 | Skyr naturalny@81,376 | 150,@285,372 | +@372,326 | 96@358,374 | + KOLACJA@114,614 | WAGA@41,675 | ŚNIADANIE@120,675 | OBIAD@194,675 | KOLACJA@261,676 | PRZEKĄSKI@343,677 | DIETA@107,759 | TRENING@292,757 | localhost@200,816 | •..@342,816
-3224.4 napisy Dodaj 8:27@74,34 | DZIŚ@200,85 | 29 GRU H@199,114 | KOLACJA v@74,156 | Szukaj albo powiedz cały positek@142,214 | SKANUJ@105,270 | WŁASNY PRODUKT@294,270 | Skyr naturalny@80,329 | 150 g . 96 kcal@68,349 | +@355,336 | localhost@199,456 | The@200,564 | QWERT@107,612 | U@258,611 | I'm@333,564 | O P@357,611 | A S@62,666 | D@119,665 | F@158,665 | X C@140,719 | G H@216,665 | J@277,665 | K@319,665 | L@357,665 | B NM@272,719 | x@372,721 | 123@52,773 | Q@348,772
-3224.4 pole {"jest":true,"fokus":"q","pole":[16,126,370,48],"wys":[714,377,0],"wart":"","arkusz":"KOLACJA SKANUJ WŁASNY PRODUKT Skyr naturalny 150 g · 96 kcal "}
-3229.8 napisy dymek po 900 8:27@74,34 | DZIŚ@200,85 | 29 GRU H@199,114 | KOLACJA v@74,156 | Szukaj albo powiedz cały positek@141,212 | Paste@55,260 | AutoFill@131,260 | WŁASNY PRODUKT@294,270 | Skyr naturalny@80,329 | 150 g . 96 kcal@68,349 | +@355,336 | localhost@199,456 | The@200,564 | QWERT@107,612 | U@258,611 | I'm@333,564 | O P@357,611 | A S@62,666 | D@119,665 | F@158,665 | X C@140,719 | G H@216,665 | J@277,665 | K@319,665 | L@357,665 | B NM@272,719 | x@372,721 | 123@52,773 | Q@348,772
-3234.6 WYNIK 10 | dymek „Paste” | znaleziony
-3236.3 napisy po wklejeniu 8:27@74,34 | DZIŚ@200,85 | 29 GRU #@199,114 | KOLACJA v@73,155 | Leczo z kiełbasą@96,214 | Porcje: 4@67,239 | X@362,154 | Na ile porcji?@60,315 | 2@104,353 | 5@292,354 | Kiełbasa śląska@84,416 | Papryka czerwona@95,468 | Pomidor@61,517 | Cukinia@57,567 | 100 g@248,412 | 135 g@248,463 | 125,@248,514 | 73,@247,565 | Olej rzepakowy@83,619 | Cebula@55,669 | 24,@248,668 | 242 X@334,414 | 42 X@339,464 | 23 X@339,515 | 12 X@341,567 | 53 X@338,617 | 10@326,668 | X@356,669 | DODAJ SWOJĄ PORCJĘ • 381 KCAL@200,729 | localhost@200,816 | ...@342,816
-3236.3 WYNIK 10 | po stuknięciu | {"jest":true,"fokus":"BODY","pole":[16,126,370,96],"wys":[714,714,0],"wart":"Leczo z kiełbasą\nPorcje: 4\n\nSkładniki:\n400 g kiełbasy śląski","arkusz":"KOLACJA Na ile porcji? 1 2 3 4 5 6 Kiełbasa śląska 100 g 242 Papryka czerwona 135 g 42 Pomidor 125 g 23 Cukinia 73 g 12 Olej rzepakowy 6 g 53 Cebula 24 g 10 DODAJ SWOJĄ PORCJĘ · 381 KCAL "}
-3239.8 --- 6. aktualizacja nowej wersji: urwana, potem brak sieci
-3240.9 serwuję main 2e3eafb
-3246.0 napisy ekran początkowy 8:28@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-3250.7 napisy ekran początkowy 8:28@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-3271.1 telefon main {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true}}
-3276.3 napisy ekran początkowy 8:28@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-3280.7 napisy ekran początkowy 8:28@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-3283.6 WYNIK 6 | otwarcie, plik urywany | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2934}
-3295.7 pamięć {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true},"szlif-w-drodze":{"kod":{"9.9.9":61},"baza":[],"skaner":false}}
-3300.3 napisy ekran początkowy 8:29@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-3305.0 napisy ekran początkowy 8:29@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-3307.8 WYNIK 6 | bez sieci | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2774}
-3309.7 WYNIK 6 | posiłek zdaniem | jest po 1 ms
-3311.4 WYNIK 6 | duża baza | jest po 4 ms
-3316.2 napisy ekran początkowy 8:29@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-3320.8 napisy ekran początkowy 8:29@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-3323.6 WYNIK 6 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2765}
-3325.6 WYNIK 6 | 9.9.9 | jest 9.9.9 po 2 s
-3325.6 WYNIK 6 | ui/app.js pobrany razy | [1,1]
-3327.7 --- 7. aktualizacja nowej wersji: zawieszona
-3328.1 serwuję main 2e3eafb
-3332.1 napisy ekran początkowy 8:29@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-3336.4 napisy ekran początkowy 8:29@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-3353.5 telefon main {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true}}
-3358.8 napisy ekran początkowy 8:29@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-3363.5 napisy ekran początkowy 8:30@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-3366.6 WYNIK 7 | otwarcie, sieć milczy | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3110}
-3378.9 napisy ekran początkowy 8:30@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-3383.2 napisy ekran początkowy 8:30@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-3386.2 WYNIK 7 | jeszcze raz | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3037}
-3388.3 WYNIK 7 | posiłek zdaniem | jest po 1 ms
-3390.0 WYNIK 7 | duża baza | jest po 9 ms
-3394.7 napisy ekran początkowy 8:30@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-3399.4 napisy ekran początkowy 8:30@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-3401.8 WYNIK 7 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2470}
-3404.0 WYNIK 7 | 9.9.9 | jest 9.9.9 po 2 s
-3408.5 napisy ekran początkowy 8:30@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-3413.4 napisy ekran początkowy 8:30@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
-3416.3 WYNIK 7 | potem bez sieci | {"ikona":true,"ver":"9.9.9","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2878}
-3418.4 WYNIK 7 | duża baza | jest po 3 ms
-3421.0 RAZEM
-10 | dymek „Paste” | znaleziony
-10 | po stuknięciu | {"jest":true,"fokus":"BODY","pole":[16,126,370,96],"wys":[714,714,0],"wart":"Leczo z kiełbasą\nPorcje: 4\n\nSkładniki:\n400 g kiełbasy śląski","arkusz":"KOLACJA Na ile porcji? 1 2 3 4 5 6 Kiełbasa śląska 100 g 242 Papryka czerwona 135 g 42 Pomidor 125 g 23 Cukinia 73 g 12 Olej rzepakowy 6 g 53 Cebula 24 g 10 DODAJ SWOJĄ PORCJĘ · 381 KCAL "}
-6 | otwarcie, plik urywany | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2934}
-6 | bez sieci | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2774}
-6 | posiłek zdaniem | jest po 1 ms
-6 | duża baza | jest po 4 ms
-6 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2765}
-6 | 9.9.9 | jest 9.9.9 po 2 s
-6 | ui/app.js pobrany razy | [1,1]
-7 | otwarcie, sieć milczy | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3110}
-7 | jeszcze raz | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3037}
-7 | posiłek zdaniem | jest po 1 ms
-7 | duża baza | jest po 9 ms
-7 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2470}
-7 | 9.9.9 | jest 9.9.9 po 2 s
-7 | potem bez sieci | {"ikona":true,"ver":"9.9.9","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2878}
-7 | duża baza | jest po 3 ms
+3427.9 serwuję main 2e3eafb
+3428.0 nowa wersja: 1.53.0
+3428.3 serwuję claude/wersja-1520 5408b40
+3428.3 --- 11. nowy telefon, zabicie programu, brak sieci
+3428.8 serwuję main 2e3eafb
+3450.5 WYNIK 11 | telefon 1 | [{"port":"8770","nav":true,"ctrl":true,"ile":123,"ms":8251},{"port":"8770","nav":true,"ctrl":true,"ile":123,"ms":3939}]
+3470.9 WYNIK 11 | telefon 2 | [{"port":"8771","nav":true,"ctrl":true,"ile":123,"ms":5752},{"port":"8771","nav":true,"ctrl":true,"ile":123,"ms":5782}]
+3501.5 WYNIK 11 | telefon 3 | [{"port":"8772","nav":true,"ctrl":true,"ile":123,"ms":11457},{"port":"8772","nav":true,"ctrl":true,"ile":123,"ms":3348}]
+3522.4 WYNIK 11 | telefon 4 | [{"port":"8773","nav":true,"ctrl":true,"ile":123,"ms":5755},{"port":"8773","nav":true,"ctrl":true,"ile":123,"ms":5755}]
+3632.5 WYNIK 11 | telefon 5 | [{"strona":"milczy","ms":95221},{"port":"8774","nav":true,"ctrl":true,"ile":123,"ms":5817}]
+3737.8 WYNIK 11 | telefon 6 | [{"strona":"milczy","ms":90430},{"port":"8775","nav":true,"ctrl":true,"ile":123,"ms":5811}]
+3845.9 WYNIK 11 | telefon 7 | [{"strona":"milczy","ms":95092},{"port":"8776","nav":true,"ctrl":true,"ile":123,"ms":4047}]
+3866.6 WYNIK 11 | telefon 8 | [{"port":"8777","nav":true,"ctrl":true,"ile":106,"ms":5424},{"port":"8777","nav":true,"ctrl":true,"ile":123,"ms":5762}]
+3866.6 WYNIK 11 | otwiera się bez sieci | 8 z 8

@@ -2,7 +2,7 @@
    zdanie(tekst, kandydaci) dzieli tekst na produkty programowaniem dynamicznym po słowach, bo dyktowanie iOS nie stawia przecinków:
    każdy ciąg słów dostaje najlepszego kandydata i punkty, liczba idzie do produktu przed nią albo po niej, a wygrywa podział z największą sumą.
    Słowo bez kandydata lepiej oddać jako {brak} niż zgadywać; sure:false znaczy „pokaż, ale daj poprawić”. */
-const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l');
+import {nz,zPamiecia} from './util.js?v=1.52.0';
 
 /* ---------- odmiana ----------
    Rdzeń słowa: jedna końcówka mniej i bez ruchomego e (bułek = bułka, ogórek = ogórka). Po obu stronach ten sam, więc nie musi być ładny. */
@@ -12,8 +12,8 @@ const SYN={piw:'piw',kaw:'kaw',zup:'zup',jaj:'jajk',jajeczk:'jajk',marchewk:'mar
   shak:'szejk',oct:'ocet',pudr:'puder',smooth:'koktajl',whey:'odzywk',whe:'odzywk',czips:'chips',keczup:'ketchup',batonik:'baton',pomidorowk:'pomidorow',col:'cola',kol:'cola',peps:'cola',
   schaboszczak:'schabow',jajow:'jajecznic',jajowk:'jajecznic',pyr:'ziemniak',fryt:'frytk',kebs:'kebab',ogorkowk:'ogorkow',jarzynowk:'jarzynow',szczawiowk:'szczawiow',spaget:'spaghett',spagett:'spaghett',lazan:'lasagn',kapuczin:'cappuccin',kapucin:'cappuccin',ekspress:'espress',avocad:'awokad',kakalk:'kaka',smalc:'smalec',paczus:'paczk',parow:'parowk',chlebus:'chleb',kawus:'kaw',cynamonk:'drozdzowk',kurczk:'kurczak',
   zur:'zurk',lod:'lod',zapieks:'zapiekank',koleslaw:'coleslaw',frytas:'frytk',kluch:'klusk',szagowk:'kopytk',kielbach:'kielbas',kielb:'kielbas',ogoras:'ogork',grul:'ziemniak',kurak:'kurczak',cyck:'piers',gzik:'twarozk',cheesburger:'cheeseburger',cieszburger:'cheeseburger',czisburger:'cheeseburger'};
-export const stem=w=>{if(/%$/.test(w))return w;let s=w,m=KON.exec(w);if(m&&w.length-m[0].length>=3)s=w.slice(0,-m[0].length);else if(m&&w.length-1>=3&&/[aeiouy]$/.test(w))s=w.slice(0,-1);
-  if(s.length>=5||s==='udek')s=s.replace(/([^aeiouy])ek$/,'$1k');s=s.replace(/^wafel$/,'wafl').replace(/([^aeiouy])iec$/,'$1c');return SYN[s]||s};
+export const stem=zPamiecia(w=>{if(/%$/.test(w))return w;let s=w,m=KON.exec(w);if(m&&w.length-m[0].length>=3)s=w.slice(0,-m[0].length);else if(m&&w.length-1>=3&&/[aeiouy]$/.test(w))s=w.slice(0,-1);
+  if(s.length>=5||s==='udek')s=s.replace(/([^aeiouy])ek$/,'$1k');s=s.replace(/^wafel$/,'wafl').replace(/([^aeiouy])iec$/,'$1c');return SYN[s]||s},16000);
 /* „kawka”, „kotlecik”, „ziemniaczki”, „soczek”: rdzenie słów, od których mogło powstać zdrobnienie, od najpewniejszego. Pyta o nie tylko ten, kto samego słowa nie znalazł na początku żadnej nazwy,
    więc „serek” i „paluszki” z listy zostają sobą. „Kremówka” i „wiśniówka” to nie „kremowy” i „wiśniowy”, dlatego -ówka się nie liczy; „pork” i „pink” to nie po polsku. */
 const NIEZDR=/^(mis(ecz)?|kol(ecz)?|mac|mas(ecz)?|okrusz|cynamon|czarnusz|kasztan|kokos|bit|lod(ecz)?|kulecz)k$/; // miska to nie miso, a kółka to nie cola
@@ -763,7 +763,7 @@ const TO_SAMO={zup:/^(zup|rosol|barszcz|zurek|krem|miso|chlodnik|kapusniak|groch
 const STAN=/(^| )(such|ugotowan|surow|pieczon)[a-z]*/,rodzaj=n=>n.replace(/\([^)]*\)/g,' ').replace(STAN,'').trim(),STANS=/^(such|gotowan|surow|pieczon|smazon|grillowan)$/;
 /* co znaczy samo słowo: przy tych wzorcach nie szkodzi, że reszta nazwy nie padła */
 const DOM=[['babk',/^babka marm/],['ramen',/^ramen z wiep/],['aglio',/^spaghetti aglio/],['quino',/^komosa ryzowa.*ugot/],['pho',/^pho /],['gyros',/^gyros w picie/],['burrit',/^burrito z kur/],['quesadill',/^quesadilla z kur/],['gyoz',/^gyoza smaz/],['carpacci',/^carpaccio wol/],['bibimbap',/^bibimbap/],['sajgonk',/^sajgonki smaz/],['carbonar',/^makaron carbonara$/],['chrzan',/^chrzan tarty$/],['matcha',/^matcha latte/],['tacos',/^tacos z wol/],['owoc',/^owoce miesz/],['pasztecik',/^paszteciki z kapusta/],['piernik',/^pierniki$/],['ocet',/^ocet spirytusowy$/],['zurawin',/^zurawina suszona$/],['kaczk',/^kaczka ze skora piecz/],['ges',/^ges ze skora piecz/],['latt',/^kawa latte$/],['capres',/^salatka caprese$/],['kurczak',/^(piers|filet|poledwiczki).*kurczak(?!.*(panier|skora))/],['indyk',/^(piers|filet).*indyk/],['ryz',/^ryz bialy (such|ugot)/],['kasz',/^kasza gryczana/],['makaron',/^makaron (such|ugot)/],['orzech',/^orzechy wloskie$/],['platk',/^platki owsiane/],
-  ['tunczyk',/^tunczyk w sosie wl/],['ser',/^ser zolty gouda/],['kaka',/^kakao na mleku/],['jajecznic',/^jajecznica na masle/],['ziemniak',/^ziemniaki$/],['mlek',/^mleko 2%/],['schabow',/^kotlet schabowy pan/],['mielon',/^kotlet mielony/],['cola',/^cola$/],['paluszk',/^paluszki slone/],['czekolad',/^czekolada mleczna/],['kielbas',/^kielbasa slaska/],['sledz',/^sledz w oleju$/],['daktyl',/^daktyle susz/],['frytk',/^frytki pieczone/],['szarlotk',/^szarlotka$/]];
+  ['tunczyk',/^tunczyk w sosie wl/],['ser',/^ser zolty gouda/],['kaka',/^kakao na mleku/],['jajecznic',/^jajecznica na masle/],['ziemniak',/^ziemniaki$/],['mlek',/^mleko 2%/],['schabow',/^kotlet schabowy pan/],['mielon',/^kotlet mielony/],['cola',/^cola$/],['paluszk',/^paluszki slone/],['czekolad',/^czekolada mleczna/],['kielbas',/^kielbasa slaska/],['sledz',/^sledz w oleju$/],['daktyl',/^daktyle susz/],['frytk',/^frytki$/],['szarlotk',/^szarlotka$/]];
 /* słowa, których nie ma w nazwie, a ludzie ich używają */
 const INACZEJ=[[/^surowka z kapusty *$/,['coleslaw'],20,.5],[/^pizza z szynk/,['capriccios','capricios','vesuvi'],1,.05],[/^pizza salami/,['diavol'],1,.05],[/^sos winegret/,['vinaigrett']],[/^borowki$/,['jagod']],[/^boczek$/,['bekon']],[/^pieczarki$/,['grzyb'],20,.3],[/^chleb tostowy/,['tost']],[/^odzywka bialkowa/,['szejk','wpc']],[/^koktajl/,['szejk']],[/^szynka drobiowa/,['wedlin']],[/^dzem/,['konfitur']],[/^ciastka/,['ciasteczk']],[/^ciasteczka/,['ciastk']],[/^kotlet schabowy/,['schab']],[/^kotlet z piersi kurczaka/,['drobiow'],20,.32],[/^krem z dyni/,['dyniow']],[/^krem z /,['zup'],19,.03],[/^kurczak pieczony *$/,['rozn'],20,.16],[/^kasza jaglana na mleku/,['jaglank']],[/^croissant$/,['rogal','rogalik']],[/^krem czekoladowo-orz/,['nutell'],20,1.2],[/^biszkopty z gal/,['delicj']],[/^napoj (owsian|migdal|sojow|ryzow|kokos)/,['mlek']],[/^zrazy/,['rolad']],[/^dorsz$/,['ryb'],20,.3],[/^makowiec$/,['strucl']],[/^nozki wieprzowe got/,['galaret']],[/^kluski z makiem/,['makielk','makowk']],[/^salatka sledziowa/,['szub']],[/^grzane wino/,['grzanc']],[/^prosecco/,['szampan']],[/^cukierki w czekoladzie/,['czekoladk','pralin','pralink']],[/^wodka smakowa/,['nalewk']],[/^mieszanka studencka$/,['bakal']],[/^piernik *$/,['#piernik']],[/^pancakes/,['pancak','pankejk']],[/^kurczak po chinsku/,['chinczyk']],[/^napoleonk/,['kremowk']],[/^placek po wegier/,['cygansk'],1,.16],[/^musaka$/,['moussak']],[/^kawa mrozona latte/,['frapp']],[/^risotto z grzyb/,['pieczark'],1,.1],[/^dal z socz/,['dahl']],[/^sos barbecue/,['bbq'],1,.1],[/^tacos/,['taco']],[/^sledz maryn/,['rolmops']],[/^podudzie z kurczaka ze skora piecz/,['palk']],[/^noga z kurczaka ze skora piecz/,['nozk']]];
 const DANIA=/^(kurczak|indyk|ryz|makaron|kasz|ziemniak)$/; // „Kurczak z ryżem i warzywami” z wczoraj to danie, a nie to, co ktoś dziś nazywa kurczakiem
@@ -771,13 +771,16 @@ const DOMS=new Set(DOM.map(x=>x[0])),zDom=(c,s,k)=>c.dom?.includes(s)?1:DOMS.has
 const slowa=s=>s.replace(/(\d),(\d)/g,'$1.$2').match(/\d+(?:\.\d+)?%|[a-z]+/g)||[];
 /* Lista do rozpoznawania: najpierw to, co ktoś je, potem wbudowana. Ta sama nazwa drugi raz zostawia przy pierwszej swoją porcję (dg): po niej widać, czy porcja z historii jest czyjaś, czy tylko zwykła z listy. */
 // moje: miary poprawione przez człowieka (core/moje-miary.js), wygrywają z tabelami
-export function kandydaci(lista,miary,moje){const m=new Map,o=[];for(const f of lista){const n=nz(f.name),x=m.get(n);if(x)x.dg=f.g;else if(f.g>0){const u=miary(f.name),mo=moje&&moje[n],k={...f,units:mo?[...Object.entries(mo),...(u||[]).filter(x=>!mo[x[0]])]:u,moje:mo};m.set(n,k);o.push(k)}}indeks(o);return o}
+export function kandydaci(lista,miary,moje){const m=new Map,o=[];for(const f of lista){const n=nz(f.name),x=m.get(n);if(x)x.dg=f.g;else if(f.g>0&&!f.szuk){const u=miary(f.name),mo=moje&&moje[n],k={...f,units:mo?[...Object.entries(mo),...(u||[]).filter(x=>!mo[x[0]])]:u,moje:mo};m.set(n,k);o.push(k)}}indeks(o);return o}
 /* czy słowo (bez ogonków) stoi w jakiejś nazwie z listy, także jako zdrobnienie */
 export const znane=(n,K)=>{const J=ix(K);return J.post.has(stem(n))||zdrob(n).some(s=>J.post.has(s))};
+// co wynika z samej nazwy: wzory z INACZEJ i DOM to najdroższa część spisu, a nazwy się powtarzają, więc przy następnym otwarciu listy są gotowe
+const cechy=zPamiecia(gl=>({stan:STAN.test(gl),ina:INACZEJ.filter(x=>x[0].test(gl)),dom:DOM.filter(x=>x[1].test(gl)).map(x=>x[0])}),9000),glNazwy=n=>n.replace(/\([^)]*\)/g,' ');
+export function* cechyNazw(lista){let i=0;for(const f of lista){cechy(glNazwy(nz(f.name)));if(++i%60===0)yield}}
 export function indeks(kandydaci){
   if(kandydaci&&kandydaci.post)return kandydaci;
   const post=new Map,rody=new Map,naz=new Map,glowy=new Set,cale=new Map,bezy=new Map,L=kandydaci.length;
-  kandydaci.forEach((f,i)=>{const n=nz(f.name),gl=n.replace(/\([^)]*\)/g,' '),c={f,n,i,P:0,spoj:/ i /.test(n),kg:0,kol:.05*i/L+(f.rc?-.2:f.fav?-.1:0),dom:null,stan:STAN.test(gl)};
+  kandydaci.forEach((f,i)=>{const n=nz(f.name),gl=glNazwy(n),ce=cechy(gl),c={f,n,i,P:0,spoj:/ i /.test(n),kg:0,kol:.05*i/L+(f.rc?-.2:f.fav?-.1:0),dom:null,stan:ce.stan};
     if(!naz.has(n))naz.set(n,c);const mb=/^(.+) bez ([a-z]+)$/.exec(n);if(mb)bezy.set(mb[1],stem(mb[2]));let k=0,po=0;
     const N=slowa(gl);if(N.length>1&&N.length<9&&N.some(r=>/^(we?|na|u|do|po|przed|przy|ze?|od)$/.test(r)||WYP.test(r)||JADL.test(r))){const w=N.map(r=>r.length<3?r:stem(r)),x=cale.get(w[0]);x?x.push(w):cale.set(w[0],[w])}
     let bez=0;const add=(r,kara,rdzen)=>{const s=stem(r),x={c,k:k++,r,kara,rdzen,bez};c.P+=kara;post.has(s)?post.get(s).push(x):post.set(s,[x])};
@@ -785,8 +788,8 @@ export function indeks(kandydaci){
       const s=stem(r),pierwsze=!k;if(pierwsze){glowy.add(r);c.kg=GLOWA.test(s)?.12:.4}
       add(r,s==='drobiow'?.06:LEKKIE.test(s)||r.length<2?.03:ZMIENIA.test(s)&&!(f.rc&&SMAK.test(s))?.4:pierwsze?c.kg:po?f.rc?.08:.16:.12,!po||LEKKIE.test(s)?1:0);bez=false}
     for(const p of n.match(/\([^)]*\)/g)||[])for(const r of slowa(p))if(!PRZYIM.test(r)&&r.length>2)add(r,.01,0);
-    for(const[re,ss,k=0,kara=c.kg]of INACZEJ)if(re.test(gl))for(const s of ss)(post.get(s)||post.set(s,[]).get(s)).push({c,k,r:s,kara,rdzen:1});
-    for(const[s,re]of DOM)if(re.test(gl))(c.dom||(c.dom=[])).push(s);
+    for(const[,ss,k=0,kara=c.kg]of ce.ina)for(const s of ss)(post.get(s)||post.set(s,[]).get(s)).push({c,k,r:s,kara,rdzen:1});
+    if(ce.dom.length)c.dom=[...ce.dom];
     if(c.stan&&!f.rc){const rod=rodzaj(n);rody.has(rod)?rody.get(rod).push(c):rody.set(rod,[c])}});
   const rzecz=new Set([...glowy].filter(g=>!/^(czekoladowe|grzane|bita|czarne|czerwone|suszon[ae]|weganski|zrazowa|kruche|krwawa|mloda|modra|biala|ptasie|wsciekly)$/.test(g)).map(stem));
   return{post,rody,naz,glowy,rzecz,cale,bezy,voc:[...post.keys()].filter(s=>s.length>=4)}}

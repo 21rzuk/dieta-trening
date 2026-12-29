@@ -52,7 +52,7 @@ szagówki|^kopytka|200|300
 kiełbacha|^kielbasa slaska|80|150
 ogóras|^ogorek|50|200
 grule|^ziemniaki|200|300
-gzik|^twarozek ze szczyp|80|150
+gzik|^gzik|80|160
 kaszka|^kasza manna|50|300
 zupa mleczna|^zupa mleczna|250|400
 chińszczyzna|^kurczak po chinsku|300|500

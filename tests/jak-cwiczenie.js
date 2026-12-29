@@ -8,12 +8,13 @@ ok(!brak.length&&L.length===CW.length,`opis ma ${CW.length-brak.length} z ${CW.l
 const surowe=fs.readFileSync(R+'core/jak-cwiczenie.js','utf8').split('`')[1].trim().split('\n');ok(surowe.length===L.length,`każde ćwiczenie opisane raz (${surowe.length} wierszy)`);
 ok(L.every(([n],i)=>n===CW[i]),'kolejność jak w katalogu');
 po('trzy części: ustawienie, ruch, błąd',x=>x.length!==3||x.some(z=>!z||z!==z.trim()));
-po('zdanie ma najwyżej 100 znaków, całość 230',x=>x.some(z=>z.length>100)||x.join(' ').length>230);
+po('część ma najwyżej 100 znaków (bez „Potem druga strona.”), cały opis z etykietą błędu 230',x=>x.some(z=>z.replace(' Potem druga strona.','').length>100)||x.slice(0,2).join(' ').length+(' Częsty błąd: '+x[2]).length>230);
 po('ustawienie i ruch to pełne zdania',x=>x.slice(0,2).some(z=>!/^[A-ZĄĆĘŁŃÓŚŹŻ].*\.$/.test(z)));
 po('błąd zaczyna się małą literą i nie ma kropki, bo stoi po „Częsty błąd:”',x=>!/^[a-ząćęłńóśźż].*[^.]$/.test(x[2]));
 po('bez form męskich i żeńskich i bez pauz',x=>/\p{L}+(łeś|łaś|łbyś|łabyś)(?!\p{L})|powinien|powinna|gotowy|gotowa|[—;!]/u.test(x.join(' ')));
 po('bez porad zdrowotnych',x=>/kontuzj|uraz|ból|boli|zdrow|lekarz|fizjo|kręgosłup|bezpiecz/i.test(x.join(' ')));
 po('w nawiasach i skrótach nic się nie chowa',x=>/[()]|np\.|itd|itp|tzw/.test(x.join(' ')));
+ok(/ Potem druga strona\.$/.test(jak('Wiosłowanie hantlem')[1])&&!/druga strona/.test(jak('Plank')[1]),'ćwiczenie na jedną stronę mówi, że jest i druga');
 ok(jak(' Plank ')===JAK.get('Plank')&&jak('Moje własne ćwiczenie')===null&&jak('')===null&&jak()===null,'własne ćwiczenie nie dostaje cudzego opisu');
 const stat=fs.readdirSync(R+'ui').filter(f=>/(^|\n)\s*(import|export)[^;(]*from\s*'[^']*jak-cwiczenie\.js/.test(fs.readFileSync(R+'ui/'+f,'utf8')));ok(!stat.includes('app.js'),'plik nie wczytuje się przy otwarciu');
 console.log(fails?`${fails} FAIL`:'0 FAIL');process.exit(fails?1:0)})();

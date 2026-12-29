@@ -257,6 +257,8 @@ rosołek|^rosol|250|500
 filet z indyka|^(filet|piers) z indyka|80|250
 mięso mielone|^mieso mielone|80|250
 chleb razowy|^chleb.*razow|25|90
+chlebek|^chleb psz|25|90
+chlebek bananowy|^chlebek banan|60|120
 bułka grahamka|grahamka|45|110
 masło extra|^maslo extra|5|20
 danonki|danonk|40|120

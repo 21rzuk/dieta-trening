@@ -10,7 +10,7 @@
 export const VER='1.53.0'; // porównuje ją ui/app.js (taSama)
 import {nz,num,pl,r,shift} from './util.js?v=1.53.0';
 import {EXLIB} from './trening.js?v=1.53.0';
-import {ktore} from './plan-zdanie.js?v=1.53.0';
+import {ktore} from './nazwa-cw.js?v=1.53.0';
 import {zAng,zPl} from './cwiczenia-en.js?v=1.53.0';
 
 export class ZlyPlik extends Error{}

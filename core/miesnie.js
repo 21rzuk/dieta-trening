@@ -3,8 +3,7 @@
    (przy podciąganiu i dipach nie, bo tam ciężar to samo dociążenie). Nazwa, której mapa nie zna, po cichu się nie liczy. Celów typu „10–20 serii” tu nie ma i ma nie być. */
 import {num,nz,pd,shift,today} from './util.js?v=1.53.0';
 import {S} from './state.js?v=1.53.0';
-import {ktore} from './plan-zdanie.js?v=1.53.0';
-import {zAng} from './cwiczenia-en.js?v=1.53.0';
+import {ktore} from './nazwa-cw.js?v=1.53.0';
 export const PARTIE=[['klatka','Klatka','K'],['plecy','Plecy','P'],['barki','Barki','B'],['biceps','Biceps','R'],['triceps','Triceps','R'],['czworki','Czwórki','N'],['dwojki','Dwójki','N'],['posladki','Pośladki','N'],['lydki','Łydki','N'],['brzuch','Brzuch','Z']]; // [klucz, nazwa, przycisk nad listą ćwiczeń]
 /* [wzorzec na nazwie bez ogonków, partia główna, pomocnicze]; pierwszy pasujący wiersz wygrywa, więc wyjątki stoją wyżej. '' = wiadomo, co to, ale nie ma takiej partii (przywodziciele). */
 const TAB=[
@@ -19,6 +18,7 @@ const TAB=[
   [/podciag|sciagan|wioslowan|drazek|pull.?up|chin.?up|pulldown|\brow\b/,'plecy','biceps'],
   [/wznosy|unoszenie (ramion|hantli)|rotacj|lateral/,'barki'],
   [/francus|^prostowanie (ramion|ramienia|przedram)|triceps|kickback|skull|odrzut ram/,'triceps'],[/pompki (tylem|diament)|wyciskanie.* wasko/,'triceps','klatka barki'],
+  [/^(front|side) raise|strict press/,'barki'],[/back ?extension/,'plecy','posladki dwojki'],[/knee raise/,'brzuch'],[/press ?down/,'triceps'],[/reverse pec/,'barki','plecy'], // nazwy z Hevy i Strong, których wzorce wyżej nie łapią; całej mapy nazw (cwiczenia-en.js) przy otwarciu nie wczytujemy
   [/^uginanie|modlitewnik|mlotk|spider|biceps|curl/,'biceps'],
   [/zolniersk|\bohp\b|nad glowe|arnold|landmine|javelin|push ?press|karku|na barki|(hantli|sztangi) (siedzac|stojac)|shoulder press/,'barki','triceps'],
   [/rozpietki|motyl|butterfly|krzyzowan|\bfly\b/,'klatka'],[/porecz|\bdip/,'klatka','triceps barki','KR'],[/wyciskanie|pompki|lawk|\blawa|bench|push.?up/,'klatka','triceps barki'],
@@ -26,7 +26,7 @@ const TAB=[
 const szuk=k=>TAB.find(x=>x[0].test(k)),pam=new Map;
 export function partie(nazwa){ // {g: partia główna, p: [pomocnicze], k: przycisk nad listą} albo null
   const k=nz(nazwa).trim();if(pam.has(k))return pam.get(k);
-  let x=szuk(k);if(!x)for(const f of[()=>ktore(k),()=>zAng(nazwa)]){const o=f();if(o&&o.n&&o.sure&&(x=szuk(nz(o.n))))break} // potoczne „siady” i nazwy z Hevy
+  let x=szuk(k);if(!x){const o=ktore(k);if(o&&o.n&&o.sure)x=szuk(nz(o.n))} // potoczne „siady”
   const o=!x||x[1]===null?null:{g:x[1],p:x[2]?x[2].split(' ').filter(Boolean):[],k:x[3]||(PARTIE.find(q=>q[0]===x[1])||[])[2]};if(pam.size>999)pam.clear();pam.set(k,o);return o}
 /* Kod do list i superserii: przyciski nad listą, w których ćwiczenie stoi (pierwsza litera to główny), i g albo p, czyli pchanie i ciągnięcie */
 export const kod=n=>{const m=partie(n);if(!m)return'';const p=m.g==='plecy'||m.g==='biceps'||m.g==='barki'&&m.p.includes('plecy');return m.k+(/[NZ]/.test(m.k)?'':p?'p':'g')};

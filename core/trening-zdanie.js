@@ -1,21 +1,22 @@
 /* Zrobiony trening z jednego zdania, podyktowanego albo wpisanego: „ławka 80 na 8, 8, 7, wiosło 60 trzy po 10, reszta jak w planie”. Lokalnie, bez DOM i bez sieci.
    trZ(tekst, {plan:[{name,w}], znane:[nazwy], sek:nazwa=>czy na czas}) =
-     {ex:[{name,raw,sure,alt,own, sets:[{w,r}] | plan:1 | ost:1 | brak:1, zm:[{i,w,r}]}], reszta, dzien, pom:[słowa pominięte]}.
+     {ex:[{name,raw,sure,alt,own, sets:[{w,r}] | plan:1 | ost:1 | brak:1, zm:[{i,w,r}], rp}], reszta, dzien, pom:[słowa pominięte]}.
    Zasada: niczego nie dopowiadać. Czego zdanie nie mówi, to null, a serii jest tyle, ile z niego wynika. plan: „jak w planie”, ost: „jak ostatnio”, brak: „bez wiosła”,
-   ss: numer superserii, ten sam przy dwóch ćwiczeniach (core/superseria-zdanie.js), zm: poprawka do planu („jak w planie, tylko ostatnia 6”; i=-1 to ostatnia seria). Czego czytnik nie rozumie, trafia do pom i widać to na liście.
+   ss: numer superserii, ten sam przy dwóch ćwiczeniach (core/superseria-zdanie.js), zm: poprawka do planu („jak w planie, tylko ostatnia 6”; i=-1 to ostatnia seria), rp: reszta treningu jest jak w planie (1) albo jak ostatnio (2), więc czego tu brakuje, dokłada core/inaczej.js. Czego czytnik nie rozumie, trafia do pom i widać to na liście.
    Kolejność: słowa i liczby (tokeny), zwroty (jak w planie, ostatnia, nie), nazwy, na końcu liczby każdego ćwiczenia (serie). */
 import {nz} from './util.js?v=1.53.0';
-import {ktore} from './plan-zdanie.js?v=1.53.0';
+import {ktore} from './nazwa-cw.js?v=1.53.0';
 import {CW} from './cwiczenia.js?v=1.53.0';
 import {uslysz} from './uslyszane.js?v=1.53.0';
 import {maSS,pary,razem,znaki} from './superseria-zdanie.js?v=1.53.0';
+import {roznice} from './inaczej.js?v=1.53.0';
 
 /* ---------- liczby słowami ---------- */
 const JED={jeden:1,jedna:1,jedno:1,jedne:1,jednej:1,dwa:2,dwie:2,dwoch:2,trzy:3,trzech:3,cztery:4,czterech:4,piec:5,pieciu:5,szesc:6,szesciu:6,siedem:7,siedmiu:7,osiem:8,osmiu:8,dziewiec:9,dziewieciu:9},
   NAS={dziesiec:10,dziesieciu:10,jedenascie:11,jedenastu:11,dwanascie:12,dwunastu:12,trzynascie:13,trzynastu:13,czternascie:14,czternastu:14,pietnascie:15,pietnastu:15,szesnascie:16,szesnastu:16,siedemnascie:17,siedemnastu:17,osiemnascie:18,osiemnastu:18,dziewietnascie:19,dziewietnastu:19},
   DZI={dwadziescia:20,dwudziestu:20,trzydziesci:30,trzydziestu:30,czterdziesci:40,czterdziestu:40,piecdziesiat:50,piecdziesieciu:50,szescdziesiat:60,szescdziesieciu:60,siedemdziesiat:70,siedemdziesieciu:70,osiemdziesiat:80,osiemdziesieciu:80,dziewiecdziesiat:90,dziewiecdziesieciu:90},
   STO={sto:100,stu:100,dwiescie:200,dwustu:200,trzysta:300};
-const KRO=Object.entries({jedynk:1,dwojk:2,trojk:3,czwork:4,piatk:5,szostk:6,siodemk:7,osemk:8,dziewiatk:9,dziesiatk:10,dwunastk:12,czternastk:14,pietnastk:15,szesnastk:16,osiemnastk:18,dwudziestk:20,trzydziestk:30,czterdziestk:40,piecdziesiatk:50,szescdziesiatk:60,siedemdziesiatk:70,osiemdziesiatk:80,dziewiecdziesiatk:90,setk:100,stowk:100,dych:10}).flatMap(([k,v])=>['a','i','e','o','ach'].map(x=>[k+x,v]).concat([[k+'ami',-v]])),kro=Object.fromEntries(KRO.concat(KRO.filter(([k])=>/[kw]a$/.test(k)&&!/^s(et|tow)/.test(k)).map(([k,v])=>[k.slice(0,-1).replace(/k$/,'ek'),v]),KRO.filter(([k])=>/ka$/.test(k)).map(([k,v])=>[k.replace(/ka$/,'ce'),v]),[['stowce',100],['setce',100],['stowa',100],['stowe',100],['stowy',100],['stowie',100],['stowach',100],['seta',100],['sete',100],['secie',100],['dych',10],['dychy',10],['dyszka',10],['dyszke',10],['dyszki',10]])); // „trzy ósemki”, „pięć ósemek”, „na stówce” to powtórzenia, „ósemkami” to hantle (liczba ujemna)
+const KRO=Object.entries({jedynk:1,dwojk:2,trojk:3,czwork:4,piatk:5,szostk:6,siodemk:7,osemk:8,dziewiatk:9,dziesiatk:10,dwunastk:12,czternastk:14,pietnastk:15,szesnastk:16,osiemnastk:18,dwudziestk:20,trzydziestk:30,czterdziestk:40,piecdziesiatk:50,szescdziesiatk:60,siedemdziesiatk:70,osiemdziesiatk:80,dziewiecdziesiatk:90,setk:100,stowk:100,dych:10}).flatMap(([k,v])=>['a','i','e','o','ach'].map(x=>[k+x,v]).concat([[k+'ami',-v]])),kro=Object.fromEntries(KRO.concat(KRO.filter(([k])=>/[kw]a$/.test(k)&&!/^s(et|tow)/.test(k)).map(([k,v])=>[k.slice(0,-1).replace(/k$/,'ek'),v]),KRO.filter(([k])=>/ka$/.test(k)).map(([k,v])=>[k.replace(/ka$/,'ce'),v]),[['stowce',100],['setce',100],['stowa',100],['stowe',100],['stowy',100],['stowie',100],['stowach',100],['seta',100],['sete',100],['secie',100],['dychu',10],['dych',10],['dychy',10],['dyszka',10],['dyszke',10],['dyszki',10]])); // „trzy ósemki”, „pięć ósemek”, „na stówce” to powtórzenia, „ósemkami” to hantle (liczba ujemna)
 const NR=[/^pierwsz(a|ej|e|y)$/,/^drug(a|iej|ie|i)$/,/^trzeci(a|ej|e)?$/,/^czwart(a|ej|e|y)$/,/^piat(a|ej|e|y)$/,/^szost(a|ej|e|y)$/];
 
 const KG=/^(kg|kilo|kilogram\w*|kilosow|kilosy|kil|kilko)$/,SER=/^(seri\w{0,4}|serje|sety?|setow|sets?|seriach)$/,POW=/^(powt\w*|reps?|repow|razy|ruch(y|ow)|p)$/,SEK=/^(s|sek|sekund\w*)$/,MIN=/^(min|minut\w*)$/,
@@ -81,12 +82,12 @@ export function tokeny(t,cal){ // cal: „85 razy 5” zostaje całe, czyli 85 k
 
 /* ---------- zwroty ---------- */
 const ZWR=[ // [rodzaj, wzór na słowa sklejone spacją]
-  ['plan',/^((dokladnie |tak |wszystko |zrobion\w+ )?jak (bylo |mialo byc |jest |stoi |zapisane |rozpisane |mam )?(w |na )?plan(ie|ie bylo|em|u|owalem|owalam|owane)?|(zgodnie|rowno|tak) z planem|(wedlug|wedle|wg|podlug) planu|planowo|(tak )?jak (mialo|powinno|mialem|mialam) byc|(tak )?jak (mialo byc|trzeba|nalezy|zaplanowal[ae]m|zaplanowane|rozpisane|zapisane|w rozpisce|na rozpisce)|(poszl[aoy] |zrobion\w+ )?(normalnie|bez zmian|planowo|standardowo|standard|po staremu)|(z|po|w) planie|z planu|plan(owo)? zrobion\w+|plan)( (calosc|caly|cala|cale))?( |$)/],
+  ['plan',/^((dokladnie |tak |wszystko |zrobion\w+ )?jak (bylo |mialo byc |jest |stoi |zapisane |rozpisane |mam )?(w |na )?plan(ie|ie bylo|em|u|owalem|owalam|owane)?|(zgodnie|rowno|tak) z planem|(wedlug|wedle|wg|podlug) planu|planowo|(tak )?jak (mialo|powinno|mialem|mialam) byc|(tak )?jak (mialo|powinno)|(tak )?jak (mialo byc|trzeba|nalezy|zaplanowal[ae]m|zaplanowane|rozpisane|zapisane|w rozpisce|na rozpisce)|(poszl[aoy] |zrobion\w+ )?(normalnie|bez zmian|planowo|standardowo|standard|po staremu)|(z|po|w) planie|z planu|plan(owo)? zrobion\w+|plan)( (calosc|caly|cala|cale|w calosci))?( |$)/],
   ['jakost',/^(tak samo |tak )?jak (ostatnio|poprzednio|ostatnim razem|poprzednim razem|tydzien temu|w zeszlym tygodniu|zawsze|zwykle)( |$)/],
-  ['resz',/^((cala |cale )?reszt[aeęy]|pozostal[ae]|inne|cala reszta)( (cwiczenia|cwiczen|treningu|rzeczy|serie))?( |$)/],
+  ['resz',/^(poza tym|oprocz tego|(cala |cale )?reszt[aeęy]|pozostal[ae]|inne|cala reszta)( (cwiczenia|cwiczen|treningu|rzeczy|serie))?( |$)/],
   ['resz',/^(wszystko|caly trening|calosc)( |$)/],
-  ['brak',/^(bez|oprocz|poza|procz)( |$)/],
-  ['brakp',/^((dzis |dzisiaj |juz |tym razem )?(nie (zrobil[ae]m|robil[ae]m|zrobione|robione|bylo|zdazyl[ae]m|dal[ae]m rady|poszl[ao]|wyszl[ao]|weszl[aoy]|poszly|wyszly|siadl[aoy])|odpuscil[ae]m|odpuszczon\w+|odpuszczam|pominal[ae]?m|pominel[ae]m|pominiet\w+|olal[ae]m|wypadl[ao]|skipnal[ae]?m|skipnel[ae]m|skip|darowal[ae]m)( sobie)?( dzis| dzisiaj| tym razem)?)( |$)/],
+  ['brak',/^(bez|oprocz|poza|procz|z wyjatkiem)( |$)/],
+  ['brakp',/^((dzis |dzisiaj |juz |tym razem )?(nie (zrobil[ae]m|robil[ae]m|zrobione|robione|bylo|zdazyl[ae]m|dal[ae]m rady|poszl[ao]|wyszl[ao]|weszl[aoy]|poszly|wyszly|siadl[aoy])|odpuscil[ae]m|odpuszczon\w+|odpuszczam|pominal[ae]?m|pominel[ae]m|pominiet\w+|olal[ae]m|wypadl[ao]|zrezygnowal[ae]m( z)?|skipnal[ae]?m|skipnel[ae]m|skip|darowal[ae]m)( sobie)?( dzis| dzisiaj| tym razem)?)( |$)/],
   ['nie',/^((a )?(nie( nie)?|znaczy|to znaczy|sorry|sorki|sory|wroc|poprawka|przepraszam|pardon|wlasciwie|znaczy sie|pomylka|czekaj|albo nie|jednak)( |$))+/],
   ['roz',/^(na )?rozgrzew\w*( |$)/],
   ['robo',/^(robocz\w*|wlasciw\w*)( |$)/],
@@ -130,7 +131,7 @@ export function zwroty(T){const O=[];
 
 /* ---------- nazwy ---------- */
 const JEDNA=/\s+na\s+(jedną|jedna|każdą|kazda|każda|1)\s+(rękę|reke|ręke|rekę|rączkę)(?![\p{L}])/giu; // „5 kilo na jedną rękę”: to nie jest dodatkowa jedna seria, bo ciężar i tak jest na rękę (core/rece.js)
-const SZUM=new Set(('zrobily zrobili zrobilo no to dopiero podnosze podnioslem podnioslam pobilem pobilam rekord rekordu zyciowy zyciowke zyciowka przerwie krotko szybciutko troche troszke a i oraz ale potem pozniej nastepnie dalej tez takze jeszcze tylko juz bylo byla byly byl bo ze sie w z ze za do od u o mi mam mialem mialam dzis dzisiaj teraz wczoraj przedwczoraj rano wieczorem najpierw koniec koncu konca '+
+const SZUM=new Set(('jedynie skrocilem skrocilam podbilem podbilam zmniejszylem zmniejszylam zwiekszylem zwiekszylam obnizylem obnizylam ucialem ucielam zrobily zrobili zrobilo no to dopiero podnosze podnioslem podnioslam pobilem pobilam rekord rekordu zyciowy zyciowke zyciowka przerwie krotko szybciutko troche troszke a i oraz ale potem pozniej nastepnie dalej tez takze jeszcze tylko juz bylo byla byly byl bo ze sie w z ze za do od u o mi mam mialem mialam dzis dzisiaj teraz wczoraj przedwczoraj rano wieczorem najpierw koniec koncu konca '+
   'zrobilem zrobilam zrobione zrobiona zrobiony robilem robilam robione poszlo poszla poszly weszlo weszla weszly wyszlo wyszla wyszly szlo zszedlem zeszlam zszedl schodze zjechalem zjechalam wszedlem weszlam dolozylem dolozylam dodalem dodalam dorzucilem dorzucilam dalem dalam zrzucilem zrzucilam udalo '+
   'wpadlo wjechalo wjechala wjechal lecialo polecialo polecialy polecialem leciala poleciala pozniej zaczalem zaczelam zaczynam skonczylem skonczylam ledwo lekko ciezko mocno spokojnie luzno fajnie super ok okej dobra dobrze niestety chyba jakies jakis okolo gdzies prawie wszystkie wszystko kazda kazdy kazde kazdej po kolei lacznie razem oraz plus '+
   'trening treningu treningi silownia silowni silowni sesja cwiczenia cwiczenie dzien gora gore dol push pull ciezar ciezarze ciezaru ciezarem obciazenie obciazenia obciazeniem hej czesc wiec tam ten ta te tego tej tak moje moj moja u siebie sobie zakres robocza robocze robocza same sam samo '+
@@ -197,6 +198,8 @@ function serie(T,ctx){ // ctx: {w: ciężar z planu, sek: na czas}
     if(L.length>2&&!ctx.mc&&!ctx.sek&&L[0]<=Math.max(...L.slice(1))+3&&k(j)==='na'&&(n(j+1)||kg(j+1))&&!T.slice(j+2).some(q=>/^(n|kg|cz|x|razy|ser|nie|ost|nr|plus|min|rampa)$/.test(q.k))){for(const r of L)G.push({w:v(j+1),L:[r]});i=T.length}} // „wznosy 15 15 13 14 na 18”: powtórzenia i na końcu ciężar
   while(i<T.length){const t=T[i];
     if(t.k==='rampa'){rampa=t.v;i++;continue}
+    if(ctx.rp&&!G.length&&/^(plus|min|ile)$/.test(t.k)){if(t.k==='plus')ctx.zm.push({dw:t.v});else if(t.k==='ile'){ctx.zm.push({ile:t.v});const j=pomin(/^(po|na)$/.test(k(i+1))?i+2:i+1);if(t.v===1&&n(j)&&v(j)<=30&&!T.slice(j+1).some(q=>/^(n|kg|cz|ser)$/.test(q.k))){ctx.zm.push({i:-1,r:v(j)});i=j}}else for(let q=0;q<Math.min(t.ile,ctx.s||3);q++)ctx.zm.push({i:t.i<0?q-t.ile:t.i+q,...(t.v>=1e3?{x:1}:{dr:-t.v})});i++;continue}
+    if(t.k==='ile'){const L=G.flatMap(g=>g.L.map(r=>({...g,L:[r]})));if(t.v>0&&L.length)for(let q=0;q<t.v;q++)L.push({...L.at(-1)});G.splice(0,G.length,...L);i++;continue}
     if(t.k==='plus'){const g=ost(),b=!nw&&g&&g.w!==undefined?g.w:W??ctx.w;if(b!==undefined){W=b+t.v;nw=1}else ciez(t.v);i++;if(k(i)==='na'&&n(i+1)&&v(i+1)<=30)i++;continue}
     if(t.k==='min'){const S=G.flatMap(g=>g.L.map(r=>({w:g.w,L:[r],wst:g.wst}))),od=t.i<0?S.length-t.ile:t.i;if(S[od]){for(let q=od;q<od+t.ile&&S[q];q++)S[q].L=[t.v>=1e3?0:Math.max(0,(S[q].L[0]||0)-t.v)];G.splice(0,G.length,...S.filter(g=>g.L[0]!==0))}i++;continue}
     if(n(i)&&!G.length&&!s&&!popr&&!ctx.sek&&W===undefined&&!wzor(i)){const C=[v(i)];let j=i;for(;;){let q=j+1;while(T[q]&&(k(q)==='sep'&&T[q].r===','||k(q)==='w'&&/^(i|potem|pozniej)$/.test(T[q].r)))q++;if(!(n(q)||kg(q))||v(q)<=C.at(-1)||wzor(q)&&!(k(q+1)==='po'&&n(q+2)))break;C.push(v(q));j=q;if(kg(q))break}
@@ -226,7 +229,8 @@ function serie(T,ctx){ // ctx: {w: ciężar z planu, sek: na czas}
       if(s&&!g){G.push({w:W,L:kop(s,null),rep:1});s=0}
       const S=G.flatMap((q,a)=>q.L.map((_,b)=>[a,b]));let L;
       if(t.k==='nr')L=ile>1&&!t.i?S.slice(0,ile):S[t.i]?[S[t.i]]:[];else L=ost()&&ost().rep?S.slice(-ile):[];
-      if(!G.length&&t.k==='ost'&&ctx.zm){for(let q=ile;q>0;q--)ctx.zm.push({i:-q,...(w!==undefined?{w}:{}),...(r!==undefined?{r}:{})})}
+      if(!G.length&&t.k==='nr'&&ctx.zm){for(let q=0;q<ile;q++)ctx.zm.push({i:t.i+q,...(w!==undefined?{w}:{}),...(r!==undefined?{r}:{})})}
+      else if(!G.length&&t.k==='ost'&&ctx.zm){for(let q=ile;q>0;q--)ctx.zm.push({i:-q,...(w!==undefined?{w}:{}),...(r!==undefined?{r}:{})})}
       else if(!L.length)for(let q=0;q<ile;q++)G.push({w:w!==undefined?w:W,L:[r??null]});
       else for(const[a,b]of L.reverse()){const q=G[a],nowe=[];if(b)nowe.push({...q,L:q.L.slice(0,b)});nowe.push({w:w!==undefined?w:q.w,L:[r!==undefined?r:q.L[b]],rep:q.rep});if(b<q.L.length-1)nowe.push({...q,L:q.L.slice(b+1)});G.splice(a,1,...nowe)}
       i=j;continue}
@@ -437,29 +441,31 @@ const BEZKG=/pompki(?! na por)|pompek|brzusz|spi[eę]cia brzucha|skr[eę]ty|unos
 const GAD=/^(czekal[ae]m|czekania|kolejk\w*|gosc|gosciu|gapil\w*|ludzi|czuj[ea]|bol[ai]|boli|bolaly|zmecz\w*|padam|padlem|padlam|ciagnal\w*|masakra|dramat|zmeczon\w*|zakwas\w*|kolano|lokiec|kontuzj\w*)$/;
 const GRUPA=/^(nog[iae]?|bic\w*|tric\w*|plec\w*|grzbiet\w*|klat\w*|bark\w*|biceps\w*|triceps\w*|brzuch\w*|ramion\w*|rece|posladk\w*|dup\w*|lap[aey]|gora|gore|dol)$/;
 const CARD=/^(rower\w*|biezni\w*|bieg\w*|orbitrek\w*|eliptyk\w*|wioslarz\w*|ergometr\w*|stepper\w*|steper\w*|schod\w*|spacer\w*|basen\w*|plywan\w*|cardio|kardio|rozciag\w*|mobil\w*|sauna|skakank\w*)/; // minuty bez serii: to nie jest ćwiczenie z powtórzeniami
-const LICZB=/^(n|kg|cz|x|razy|po|na|ser|pow|ost|nr|nie|z|bezw|cisza)$/;
+const LICZB=/^(n|kg|cz|x|razy|po|na|ser|pow|ost|nr|nie|z|bezw|cisza)$/,ROZN=/^(min|ile|plus)$/,ZROB=/^(zrobi(on|l)|robil|weszl|poszl|wyszl|zalicz|siadl|wpadl|odhacz|ogarni|skoncz)/;
 export function trZ(tekst,o={}){
   const ctx={plan:(o.plan||[]).map(p=>typeof p==='string'?{name:p}:p),znane:o.znane||[]},sek=o.sek||(n=>/^plank/i.test(n)),pom=[],zaj=new Set,src=zapis(uslysz(razem(rowno(tekst))).replace(JEDNA,' '),pom);
   const nie=[],{dzien,tekst:czyste}=kiedy(src,o.dow??new Date().getDay());
-  const{T:T0,M:SSM}=znaki(zwroty(tokeny(czyste,o.cal)),w=>GL.test(popraw(w))||GRUPA.test(w)),wsz=wszedzie(T0),T=przestaw(T0,ctx,nie),E=[];let e=null,reszta=0,resz=0,brak=0,roz=0,i=0,pre=[];
+  const cw=w=>GL.test(popraw(w))||GRUPA.test(w),{T:T00,M:SSM}=znaki(zwroty(tokeny(czyste,o.cal)),cw),T0=o.rp?roznice(T00,w=>cw(w)||/^(lawie|lawce|lydce|drazk\w*)$/.test(w)):T00,wsz=wszedzie(T0),T=przestaw(T0,ctx,nie),E=[];let e=null,reszta=0,resz=0,brak=0,roz=0,i=0,pre=[];
   const nowe=(q,L)=>{const z=q.name&&E.find(x=>x.name===q.name&&!x.brak);if(z&&(z.sure||!q.sure)){if(z.T.some(y=>/^(n|kg)$/.test(y.k)))z.T.push({k:'bezw'});return z}
     if(z){const h=z.alt.find(n=>n!==q.name&&!zaj.has(nz(n)));if(!h)return z;z.alt=z.alt.filter(n=>n!==h);z.name=h;zaj.add(nz(h))} // „barki…, wznosy bokiem…”: barki to jednak nie wznosy
     const x={...q,raw:L.map(y=>y.o).join(' '),T:[],a0:L[0].a};if(q.name)zaj.add(nz(q.name));E.push(x);return x};
   // „3x8x80 ławka, 4x10x60 wiosło”: liczby stoją przed nazwami
   const pn=T.findIndex(x=>/^(n|kg)$/.test(x.k)),pw=T.findIndex(x=>x.k==='w'&&!SZUM.has(x.r)),kw=T.filter(x=>!/^(sep|kon)$/.test(x.k)).at(-1),przod=pn>=0&&pn<pw&&kw&&kw.k==='w'&&!SZUM.has(kw.r)&&T.slice(pn,pw).filter(x=>/^(n|kg)$/.test(x.k)).length>1;
   while(i<T.length){const t=T[i];
-    if(t.k==='resz'){let j=i+1;while(T[j]&&(T[j].k==='sep'||T[j].k==='w'&&SZUM.has(T[j].r)))j++;if(T[j]&&T[j].k==='plan'){reszta=1;e=null;i=j+1;resz=1;continue}if(T[j]&&T[j].k==='jakost'){reszta=2;e=null;i=j+1;continue}if(T[j]&&T[j].k==='brakp'){i=j+1;e=null;continue}i++;continue}
+    if(t.k==='resz'){let j=i+1;while(T[j]&&(T[j].k==='sep'||T[j].k==='w'&&SZUM.has(T[j].r)))j++;if(T[j]&&T[j].k==='plan'){reszta=1;e=null;i=j+1;resz=1;continue}if(T[j]&&T[j].k==='jakost'){reszta=2;e=null;i=j+1;continue}if(T[j]&&T[j].k==='brakp'){i=j+1;e=null;continue}
+      if(!E.length&&(T.slice(Math.max(0,i-2),j).some(x=>x.k==='w'&&ZROB.test(x.r)))&&(!T[j]||T[j].k==='brak'||T.slice(i+1,j).some(x=>/^(tylko|ale|zamiast)$/.test(x.r)))){reszta=1;resz=1;i=j;continue} // „wszystko zrobione, tylko ława ostatnia 7”
+      i++;continue}
     if(t.k==='plan'||t.k==='jakost'){const p=t.k==='plan'?'plan':'ost';let q=E.length,b=0;while(q&&!E[q-1].T.some(x=>/^(n|kg|cz)$/.test(x.k))&&!E[q-1].plan&&!E[q-1].ost&&!E[q-1].brak){E[--q][p]=1;b=1}
       if(!b&&!E.length){let j=i+1;while(T[j]&&/^(sep|kon)$/.test(T[j].k)||T[j]&&T[j].k==='w'&&SZUM.has(T[j].r))j++;if(!T[j]||T[j].k!=='w'||1)reszta=reszta||(p==='plan'?1:2)}
       else if(!b&&E.length&&resz===0&&i>0)reszta=reszta||(p==='plan'?1:2);
       i++;continue}
     if(t.k==='roz'){roz=1;i++;continue}if(t.k==='robo'){roz=0;i++;continue}
-    if(t.k==='brak'){brak=1;i++;continue}
+    if(t.k==='brak'){brak=t.zam?3:o.rp&&!/^bez/.test(t.r)?2:1;i++;continue} // 2: „oprócz ławy”, dalej mogą iść jej serie, 3: „zamiast wiosła ściąganie”
     if(t.k==='brakp'){if(e&&!e.T.some(x=>/^(n|kg|cz)$/.test(x.k))){e.brak=1;const g=E.indexOf(e);for(let q=g-1;q>=0&&E[q].grp===e.grp&&e.grp;q--)E[q].brak=1;e=null}else brak=1;i++;continue}
     if(t.k==='w'||t.k==='sep'&&!(e&&T[i+1]&&LICZB.test(T[i+1].k))||t.k==='kon'||t.k==='na'&&T[i+1]&&T[i+1].k==='w'){
       const L=[];let j=i;while(T[j]&&(/^(w|sep|kon)$/.test(T[j].k)||T[j].k==='na'&&T[j+1]&&T[j+1].k==='w'||T[j].k==='z'&&0)&&!(T[j].k==='w'&&/^tylko$/.test(T[j].r)&&T[j+1]&&T[j+1].k!=='w'&&e)){L.push(T[j]);j++}
       if(j===i){e&&e.T.push(t);i++;continue}
-      const C=podziel(L,ctx,zaj,brak);let byl=0;const lb=T[j]&&LICZB.test(T[j].k)&&T[j].k!=='nie'&&T.slice(j,j+3).some(x=>/^(n|kg|cz)$/.test(x.k)),gr=i+1;
+      const C=podziel(L,ctx,zaj,brak);let byl=0;const lb=T[j]&&LICZB.test(T[j].k)&&T[j].k!=='nie'&&T.slice(j,j+3).some(x=>/^(n|kg|cz)$/.test(x.k))||!!o.rp&&!!T[j]&&ROZN.test(T[j].k),gr=i+1;
       // „4 serie wiosła po 10”: liczba serii stoi przed nazwą
       C.forEach((c,ci)=>{const sp=c.filter(x=>!SZUM.has(x.r)&&!PRZY.test(x.r));
         if(e&&sp.length&&sp.every(x=>SPRZ.test(x.r))&&!brak&&!(T[j]&&T[j].k==='brakp')&&(!(lb&&serie(e.T,{}).some(x=>x.w!=null))||sp[0]===L[0]&&/^(hantl|hantelk|kettl|sztang)\w*(ami|em)$/.test(sp[0].r)&&/^(n|kg)$/.test(T[i-1].k))){ // „z 20 kg hantlami 3x8”: to dalej to samo ćwiczenie
@@ -467,7 +473,7 @@ export function trZ(tekst,o={}){
         if(L.some(x=>GAD.test(x.r))&&!c.some(x=>GL.test(x.r))&&!(ci===C.length-1&&lb)){pom.push(src.slice(c[0].a,c.at(-1).b));return} // „już nóg nie czuję”
         const ost=ci===C.length-1,tak=!ci&&e&&e.name&&!brak&&(T[i-1].k==='nie'||T[j]&&T[j].k==='nie')&&sp.length&&T.slice(j,j+4).filter(x=>/^(n|kg)$/.test(x.k)).length===1&&sp.every(x=>e.L.some(y=>y.r.startsWith(rdz(x.r)))), // „triceps 25 3x12, znaczy triceps 27,5”: to samo ćwiczenie, a nie drugie na triceps
           q=tak?{name:e.name,sure:e.sure,alt:e.alt}:nazwa(c,ctx,zaj);if(q&&q.name&&q.sure&&innyRuch(c,q.name))q.sure=false; // „rozpiętki na wyciągu górnym” to nie ściąganie drążka, więc lista pyta
-        if(brak&&ost&&lb&&C.length>1)brak=0; // „bez skosu, boki 10 3x12”: boki mają już swoje liczby
+        if(brak&&ost&&lb&&(C.length>1||brak===2)||brak===3&&ci)brak=0; // „bez skosu, boki 10 3x12”: boki mają już swoje liczby
         if(brak){if(q&&q.name){if(!E.some(x=>x.name===q.name))E.push({...q,raw:c.map(x=>x.o).join(' '),brak:1,T:[]});e=null;byl=1}else pom.push(src.slice(c[0].a,c.at(-1).b));return}
         if(!q&&!(ost&&lb)){pom.push(src.slice(c[0].a,c.at(-1).b));return}
         // liczba serii przed nazwą: zabrać ją poprzedniemu ćwiczeniu, gdy samo ma już komplet
@@ -476,14 +482,17 @@ export function trZ(tekst,o={}){
       if(brak){const dalej=T[j]&&T[j].k==='sep';if(!dalej)brak=0}
       if(!byl&&e&&C.length===0)e.T.push({k:'w',r:(L.find(x=>x.k==='w')||{r:'i'}).r});
       i=j;continue}
-    if(e&&!przod)e.T.push(t);else if(/^(n|kg|cz|ser|po|x|razy|na|pow|sep)$/.test(t.k))pre.push(t);
+    if(e&&!przod)e.T.push(t);else if(/^(n|kg|cz|ser|po|x|razy|na|pow|sep)$/.test(t.k)||o.rp&&/^(ost|nr|min|ile|plus)$/.test(t.k))pre.push(t);
     i++}
-  if(pre.some(x=>/^(n|kg|cz)$/.test(x.k)))pom.push(src.slice(pre[0].a,pre.at(-1).b));
+  if(reszta&&!o.rp)return trZ(tekst,{...o,rp:reszta}); // „jak w planie” dla całego treningu: drugi raz, już z różnicami (core/inaczej.js)
+  if(o.rp){reszta=reszta||o.rp;for(let j=E.length;j--;)if(E[j].brak&&E.some(x=>x!==E[j]&&x.name===E[j].name))E.splice(j,1)} // „oprócz ławy, ława 3x6 85”
+  if(pre.some(x=>/^(n|kg|cz|min|ile|plus)$/.test(x.k)))pom.push(src.slice(pre[0].a,pre.at(-1).b));
   const ex0=E.map(x=>{const{T:q,L,grp,roz:rg,a0,...z}=x,p=ctx.plan.find(y=>y.name===x.name)||{},zm=[];
     if(x.brak)return z;if((x.name?!sek(x.name):CARD.test(nz(x.raw)))&&q.some(y=>y.k==='cz')&&!q.some(y=>/^(n|kg)$/.test(y.k))){const c=q.find(y=>y.k==='cz');pom.push(z.raw+(x.name?'':' '+(c.v%60?c.v+' s':c.v/60+' min')));return{...z,brak:2}} // „czekałam na ławkę 15 minut”
     if(!sek(x.name||x.raw)&&q.some(y=>y.k==='n'))for(let j=q.length;j--;)if(q[j].k==='cz'&&q[j].v>=180)q.splice(j,1); // „100 brzuszków, 7 min”
-    const lz=q.map(y=>({...y})),S=q.some(y=>/^(n|kg|cz)$/.test(y.k))?serie(q,{w:p.w,s:p.s,nie,mc:BEZKG.test(x.name||x.raw||'')?2:MC.test(x.name||x.raw||''),sek:x.name?sek(x.name):q.some(y=>y.k==='cz'),zm:x.plan||x.ost?zm:null}):[];
+    const lz=q.map(y=>({...y})),S=q.some(y=>/^(n|kg|cz)$/.test(y.k)||o.rp&&ROZN.test(y.k))?serie(q,{w:p.w,s:p.s,nie,mc:BEZKG.test(x.name||x.raw||'')?2:MC.test(x.name||x.raw||''),sek:x.name?sek(x.name):q.some(y=>y.k==='cz'),rp:o.rp,zm:x.plan||x.ost||o.rp&&x.name?zm:null}):[];
     if(x.plan||x.ost)return S.length&&!zm.length?{...z,plan:undefined,ost:undefined,sets:S}:{...z,...(zm.length?{zm}:{})};
+    if(o.rp&&x.name){z.rp=o.rp;if(zm.length)z.zm=zm;const N=lz.filter(y=>/^(n|kg)$/.test(y.k));if(lz.some((y,j)=>y.k==='n'&&y.v===1&&lz[j+1]&&/^(ser|x|razy)$/.test(lz[j+1].k)))z.jedna=1;if(N.length===1&&N[0].k==='n'&&!lz.some(y=>/^(po|pow|ser|x|razy)$/.test(y.k)))z.gola=1}
     const lic=q.filter(y=>/^(n|kg)$/.test(y.k));if(wsz&&lic.length<2&&!q.some(y=>y.k==='cz'))return{...z,sets:kop(wsz[0],0).map(()=>({w:lic.length?lic[0].v:null,r:wsz[1]}))};
     if(z.name==='Podciąganie na drążku'&&!/podci/i.test(nz(z.raw))&&S.some(y=>y.w>30)&&!(p.w>30)){const h=/wask/.test(nz(z.raw))?'Ściąganie drążka wąsko':'Ściąganie drążka wyciągu',m=[h,'Ściąganie drążka wyciągu','Ściąganie drążka wąsko','Ściąganie drążka podchwytem'].find(n=>ctx.plan.some(y=>y.name===n))||h;z.alt=[z.name];z.name=m;z.sure=false} // „drążek wąsko 60 kg”: tyle nikt sobie nie dowiesza, to wyciąg
     if(!z.sure&&z.name&&S.length&&S[0].w>0){const wg=n=>(ctx.plan.find(y=>y.name===n)||{}).w,bl=n=>Math.abs(Math.log(S[0].w/wg(n))),K=[z.name,...z.alt].filter(n=>wg(n)>0&&(n===z.name||!E.some(y=>y.name===n))); // ciężar podpowiada, o które ćwiczenie z planu chodzi
@@ -493,7 +502,7 @@ export function trZ(tekst,o={}){
   if(SSM.length)pary(SSM,ex0.map((x,j)=>({x,T:E[j].T,a:E[j].a0??-1})));
   const ex=ex0.filter(x=>x.brak!==2);for(const[a,b]of nie)pom.push(src.slice(a,b));for(let j=pom.length-1;j>=0;j--){pom[j]=pom[j].replace(/¿/g,'').replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu,'');if(!/\p{L}{3}|\d/u.test(pom[j]))pom.splice(j,1)}
   const sa=ex.some(x=>x.sets&&x.sets.length||x.plan||x.ost);
-  return{ex:ex.filter(x=>x.brak||x.plan||x.ost||x.sets.length||!sa||!x.raw.split(' ').every(w=>GRUPA.test(nz(w)))||x===ex.at(-1)&&nz(src).replace(/[^\p{L}\d]+$/u,'').endsWith(nz(x.raw))).filter(x=>x.brak||x.plan||x.ost||x.sets.length||x.name),reszta,dzien,pom}}
+  return{ex:ex.filter(x=>x.brak||x.plan||x.ost||x.sets.length||x.zm||!sa||!x.raw.split(' ').every(w=>GRUPA.test(nz(w)))||x===ex.at(-1)&&nz(src).replace(/[^\p{L}\d]+$/u,'').endsWith(nz(x.raw))).filter(x=>x.brak||x.plan||x.ost||x.sets.length||x.name),reszta,dzien,pom}}
 
 /* Czy jakaś liczba ze zdania nigdzie nie trafiła: ani jako ciężar, ani powtórzenia, ani liczba serii. Wtedy lista prosi o sprawdzenie, zamiast po cichu ją zgubić.
    Przy poprawkach („nie 80, tylko 85”), „co serię po 5” i „dorzuciłem piątkę” liczby gubią się słusznie. */

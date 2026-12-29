@@ -52,6 +52,8 @@ python3 tools/off_clean.py j.tsv j.txt RRRR-MM-DD
 python3 tools/off_merge.py produkty.txt j.txt RRRR-MM-DD > nowy.txt && mv nowy.txt produkty.txt
 ```
 
+Na końcu `produkty.txt` jest 228 pozycji z 29 gru 2026: nowe polskie wpisy i znane marki (Pringles, Milka, Kinder, Magnum, Powerade, High Protein), których nikt nie oznaczył w Open Food Facts jako sprzedawane w Polsce. Pochodzą z oficjalnej kopii zbioru `huggingface.co/datasets/openfoodfacts/product-database` (food.parquet), wybrane ręcznie; źródłem każdej wartości jest strona produktu pod jego kodem kreskowym. Część nazw jest przetłumaczona, wartości są z opakowań z innych krajów Europy.
+
 Na początku `produkty.txt` są produkty z piekarni i sieci z gotowym jedzeniem (np. „Pizza salami (Lubaszka)”), bez kodu kreskowego. Nie pochodzą z Open Food Facts: wartości i wagi są przepisane ze stron tych firm do `tools/miejsca.txt` (z adresem i datą odczytu). Po każdym odświeżeniu pliku, na samym końcu, trzeba je dołożyć: `python3 tools/miejsca.py produkty.txt --zapisz`. Skrypt sprawdza też, czy kalorie zgadzają się z makro.
 
 Po podmianie pliku trzeba zmienić `DBV` w `core/foods.js`, żeby telefony pobrały nową wersję.

@@ -2,7 +2,7 @@
    Zwykłe słowa pasują początkiem do nazwy albo do słów z SLOWA; potoczną nazwę czyta ktore() z „Nowego planu”, literówkę near() z szukania produktów. */
 import {nz} from './util.js?v=1.53.0';
 import {typoAlts,vocab} from './foods.js?v=1.53.0';
-import {ktore} from './plan-zdanie.js?v=1.53.0';
+import {ktore} from './nazwa-cw.js?v=1.53.0';
 import {partie} from './miesnie.js?v=1.53.0';
 const PART={klatka:'klatka klata',plecy:'plecy grzbiet',barki:'barki ramiona',biceps:'biceps rece',triceps:'triceps rece',czworki:'nogi uda czworki przod',dwojki:'nogi uda dwojki tyl',posladki:'nogi posladki tylek',lydki:'nogi lydki',brzuch:'brzuch core abs'};
 const SLOWA=[[/^(?!uginanie|wioslow|brzusz).*(lawce|lawk)/,'lawa lawka'],[/^wyciskanie sztangi na lawce/,'lezac plaska bench'],[/porecz/,'dipy'],[/face pull|odwrotne/,'tyl barku'],[/martwy/,'mc'],[/rumunsk/,'rdl'],[/przysiad/,'siady'],[/szrugs/,'kaptury'],[/zolniersk/,'wojskowe nad glowe'],[/drazku|podciag/,'drazek'],[/wioslow/,'wioslo'],[/przywodz/,'nogi uda przywodziciele'],[/odwodz/,'odwodziciele'],[/suwnic/,'leg press'],[/allahy/,'spiecia wyciag'],[/bram|wyciag/,'linki'],[/smith/,'suwnica smitha']];

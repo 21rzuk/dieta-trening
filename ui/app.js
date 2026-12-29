@@ -496,7 +496,7 @@ const nwR=new Set,nwPr=x=>x.k==='sedzia'&&!S.settings.sedz,nwGr=g=>NOWE.filter(x
 const nwKol=()=>[...(nwS.length<10?nwS:[]),...GRUPY.flatMap(([g])=>{const L=nwGr(g);return L.slice(0,nwIle(g,L))})].filter(x=>NWG[x.k]);
 const nwRow=x=>`<div class="row"><div>${esc(x.t)}<small>${esc(x.o)}</small><small class="gdz">${esc(x.w)}</small></div>${NWG[x.k]?`<button class="btn sec2" data-a="nwGo" data-k="${x.k}">Pokaż</button>`:''}</div>`;
 const nwSek=(t,L,g)=>{const n=g?nwIle(g,L):L.length;return L.length?`<p class="fh">${t}</p><div class="card">${L.slice(0,n).map(nwRow).join('')}${n<L.length?`<button class="row" data-a="nwSt" data-g="${g}"><div>Starsze (${L.length-n})</div></button>`:''}</div>`:''};
-const nwDod=m=>{const h=new Date().getHours();tab='dieta';cur=today();render();A.add({m:m??(h<11?0:h<17?1:2)})},nwSk=k=>{const b=lsGet('fit.skan')||'';nwDod();A.skan({k});lsSet('fit.skan',b)}; // samo oglądanie nie zmienia zapamiętanej zakładki skanowania
+const nwDod=m=>{const n=nastepnyPosilek();tab='dieta';cur=today();render();A.add({m:m??(n<0?3:n)})},nwSk=k=>{const b=lsGet('fit.skan')||'';nwDod();A.skan({k});lsSet('fit.skan',b)}; // samo oglądanie nie zmienia zapamiętanej zakładki skanowania
 const nwDk=s=>{tab='dieta';cur=today();for(let m=0;m<4;m++){dkS='m'+m;render();if($(s))return s}dkS=null;render();return s}; // na pulpicie widać jeden posiłek naraz: wybiera pierwszy, przy którym to jest
 const nwProp=s=>{for(const m of[0,1,2,3]){nwDod(m);if($(s))return s}close();return s}; // propozycje stoją na liście pustego posiłku
 // dokąd prowadzi „Pokaż”: otwiera miejsce i oddaje to, co ma się tam podświetlić

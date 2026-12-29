@@ -21,8 +21,8 @@ let opisane=0;for(const o of L){const f=by.get(o.n);if(!f){FAIL('nie ma w bazie:
   if(process.argv.includes('-v'))console.log((ok?'  ':'! ')+o.n+' '+f.kcal+' kcal: '+w.map(([r,a])=>r.z+' '+r.k+(a.length?' ('+a.join(', ')+')':'')).join('; '));
   if(o.opis){opisane++;if(bl>o.max)FAIL(`${o.n}: ${f.kcal} kcal, różnica ${Math.round(bl)}% większa niż opisana ${o.max}%`)}
   else if(!ok)FAIL(`${o.n}: ${f.kcal}|${f.p}|${f.f}|${f.c} nie zgadza się: `+w.filter(x=>x[1].length).map(([r,a])=>r.z+' '+a.join(', ')).join('; '))}
-// kalorie muszą wynikać z makro (błonnik i alkohol dają różnicę, dlatego 20%)
-for(const o of L){const f=by.get(o.n);if(!f||/^Piwo/.test(o.n))continue;const m=4*f.p+9*f.f+4*f.c;if(Math.abs(m-f.kcal)>Math.max(12,.2*f.kcal))FAIL(`${o.n}: makro daje ${Math.round(m)} kcal, a wpisane jest ${f.kcal}`)}
+// kalorie muszą wynikać z makro (błonnik i alkohol dają różnicę, dlatego 20%; drinki i piwo bez tego sprawdzenia)
+for(const o of L){const f=by.get(o.n);if(!f||/^(Piwo|Mojito|Krwawa Mary|Whisky z|Cuba libre|Gin z|Sangria|Tequila)/.test(o.n))continue;const m=4*f.p+9*f.f+4*f.c;if(Math.abs(m-f.kcal)>Math.max(12,.2*f.kcal))FAIL(`${o.n}: makro daje ${Math.round(m)} kcal, a wpisane jest ${f.kcal}`)}
 // ta sama rzecz z dodatkiem nie może mieć mniej kalorii
 for(const[a,b]of[['Kawa z mlekiem','Kawa z mlekiem i cukrem'],['Frytki pieczone','Frytki'],['Frytki','Frytki smażone']]){const x=by.get(a),y=by.get(b);if(!x||!y||x.kcal>y.kcal)FAIL(`${a} (${x&&x.kcal}) ma więcej kalorii niż ${b} (${y&&y.kcal})`)}
 if(L.length<120)FAIL('w wykazie jest tylko '+L.length+' rzeczy');

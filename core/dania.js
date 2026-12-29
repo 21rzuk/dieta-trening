@@ -400,7 +400,6 @@ Dorsz w sosie|124|12.9|6.5|2.9|220|1
 Ryba pieczona|129|20.5|4.7|0.2|150|1
 Makaron z mięsem mielonym|175|8.2|7.8|18.1|350|1
 Makaron z brokułami|144|4.5|4.9|21.3|350|1
-Makaron z cukinią|141|5.1|4.7|19.9|330|1
 Makaron z boczkiem|196|6.6|8.8|22.5|320|1
 Makaron zapiekany z szynką|191|10.4|7.7|19.9|330|1
 Zupa z soczewicy|46|2.4|1.2|7|350|1
@@ -411,7 +410,6 @@ Krem z pieczarek|43|1.4|2.6|4.1|350|1
 Krem z pomidorów|40|0.8|2.7|3|350|1
 Botwinka (zupa)|32|0.9|1.5|4.1|350|1
 Ziemniaki zapiekane|155|4.5|8.3|15.8|250|1
-Ziemniaki smażone z cebulą|132|1.8|5|20.6|250|1
 Zapiekanka ziemniaczana z mięsem mielonym|181|8.3|10.6|13.2|300|1
 Zapiekanka makaronowa z kurczakiem|174|12.9|6.8|15|300|1
 Placki bananowe|184|6.5|6.9|24.9|120|1
@@ -430,7 +428,7 @@ Sałatka z pomidorów|57|0.9|4.3|4.4|200|1
 Sałatka z ogórka|49|0.7|3.2|5|150|1
 Sałatka z ciecierzycą|94|3.1|4.8|9.4|250|1
 Sałatka z łososiem wędzonym|79|5.1|5.6|2.5|250|1
-Sałatka z burakiem (i fetą)|136|4.5|10|8.2|220|1
+Sałatka z pieczonym burakiem|136|4.5|10|8.2|220|1
 Sałatka z selera (z ananasem)|149|1.2|10.9|12.9|150|1
 Surówka z selera|70|1.5|3.2|9.8|150|1
 Surówka z pora|118|1.3|7.9|11.4|150|1

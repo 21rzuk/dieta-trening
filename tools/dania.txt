@@ -407,7 +407,6 @@ Dorsz w sosie|220|85|Dorsz surowy 500; Śmietana 18% 180; Cebula surowa 80; Kope
 Ryba pieczona|150|82|Dorsz surowy 600; Oliwa z oliwek 20; Sok z cytryny 15|szukaj
 Makaron z mięsem mielonym|350|90|Makaron ugotowany 700; Mięso mielone wieprzowe surowe 400; Przecier pomidorowy 300; Cebula surowa 100; Olej rzepakowy 15|szukaj
 Makaron z brokułami|350|92|Makaron ugotowany 600; Brokuł gotowany 300; Śmietana 18% 150; Czosnek 10; Olej rzepakowy 15|szukaj
-Makaron z cukinią|330|88|Makaron ugotowany 600; Cukinia surowa 400; Cebula surowa 80; Oliwa z oliwek 30; Parmezan 40; Czosnek 10|szukaj
 Makaron z boczkiem|320|92|Makaron ugotowany 600; Boczek wędzony surowy 150; Cebula surowa 100; Śmietana 18% 80|szukaj
 Makaron zapiekany z szynką|330|92|Makaron ugotowany 700; Szynka wieprzowa (wędlina) 150; Ser żółty gouda 150; Śmietana 18% 150; Jajko 55|szukaj
 Zupa z soczewicy|350|92|Bulion warzywny 1300; Soczewica ugotowana 450; Marchew surowa 150; Cebula surowa 100; Przecier pomidorowy 200; Olej rzepakowy 20|szukaj
@@ -418,7 +417,6 @@ Krem z pieczarek|350|92|Bulion warzywny 1000; Pieczarki surowe 500; Ziemniaki su
 Krem z pomidorów|350|92|Bulion warzywny 700; Pomidory z puszki 800; Cebula surowa 80; Śmietanka 30% 80; Oliwa z oliwek 15|szukaj
 Botwinka (zupa)|350|92|Woda 1300; Liście buraka (botwina) 300; Burak surowy 150; Ziemniaki surowe 250; Marchew surowa 80; Śmietana 18% 120; Masło 10|szukaj
 Ziemniaki zapiekane|250|88|Ziemniaki surowe 900; Śmietanka 30% 200; Ser żółty gouda 100; Czosnek 5|szukaj
-Ziemniaki smażone z cebulą|250|88|Ziemniaki gotowane 900; Cebula surowa 100; Olej rzepakowy 45|szukaj
 Zapiekanka ziemniaczana z mięsem mielonym|300|88|Ziemniaki gotowane 800; Mięso mielone wieprzowe surowe 400; Cebula surowa 100; Ser żółty gouda 100; Śmietana 18% 100; Olej rzepakowy 10|szukaj
 Zapiekanka makaronowa z kurczakiem|300|90|Makaron ugotowany 600; Pierś z kurczaka surowa 400; Ser żółty gouda 150; Śmietana 18% 200; Papryka czerwona 100|szukaj
 Placki bananowe|120|88|Banan 240; Jajko 110; Płatki owsiane 60; Olej rzepakowy 10|szukaj
@@ -437,7 +435,7 @@ Sałatka z pomidorów|200|100|Pomidor 400; Cebula surowa 60; Olej rzepakowy 20|s
 Sałatka z ogórka|150|100|Ogórek 400; Cebula surowa 50; Olej rzepakowy 15; Cukier 5; Ocet spirytusowy 10|szukaj
 Sałatka z ciecierzycą|250|100|Ciecierzyca z puszki 200; Pomidor 150; Ogórek 120; Cebula czerwona 40; Oliwa z oliwek 20|szukaj
 Sałatka z łososiem wędzonym|250|100|Łosoś wędzony 80; Sałata 80; Pomidor 100; Ogórek 60; Oliwa z oliwek 15|szukaj
-Sałatka z burakiem (i fetą)|220|100|Burak gotowany 300; Ser feta 80; Rukola 40; Orzechy włoskie 20; Oliwa z oliwek 15|szukaj
+Sałatka z pieczonym burakiem|220|100|Burak gotowany 300; Ser feta 80; Rukola 40; Orzechy włoskie 20; Oliwa z oliwek 15|szukaj
 Sałatka z selera (z ananasem)|150|100|Seler korzeniowy surowy 300; Ananas 150; Majonez 80; Rodzynki 30|szukaj
 Surówka z selera|150|100|Seler korzeniowy surowy 300; Jabłko 150; Jogurt naturalny 80; Majonez 20; Sok z cytryny 10|szukaj
 Surówka z pora|150|100|Por surowy 200; Jabłko 120; Marchew surowa 80; Majonez 50; Jogurt naturalny 50|szukaj

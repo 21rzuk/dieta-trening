@@ -43,6 +43,18 @@ const a=await nowy(S0),plik=await kopia(a.p),K=JSON.parse(fs.readFileSync(plik,'
   x=await co(kop(teraz+9e6,[sn]));ok(x.n==='Obiad z telefonu,Owsianka z kopii','nowsza kopia nie zabiera tego, co jest w telefonie: '+x.n);await wczytaj(x.p,kop(teraz+9e6,[sn]));ok((await stan(x.p)).days[DZIS].items.length===2,'druga taka sama kopia niczego nie podwaja');await x.c.close();
   x=await co(kop(teraz-9e6,[sn,{...ob,g:50}]));ok(x.n==='Obiad z telefonu'&&x.s.days[DZIS].items[0].g===100,'ten sam dzień poprawiony później w telefonie: usunięte śniadanie nie wraca: '+x.n);await x.c.close();
   x=await co(Buffer.from(JSON.stringify({workouts:{t1:{id:'t1',u:9e15,date:'2026-01-02',start:1,end:2,name:'Pusty'}},days:{[DZIS]:{u:9e15,items:'x'}}})));ok(x.s.workouts.t1.ex.length===1&&x.n==='Obiad z telefonu','uszkodzony wpis w kopii nie zastępuje dobrego');await x.c.close()}
+// 3b. „Przenieś do” i waga na dawny dzień, zrobione palcem: kopia sprzed i po, w obie strony
+{const p2=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return iso(d)},WCZ=p2(-1),JUT=p2(1),r=(id,meal,name)=>({id,meal,name,g:100,kcal:100,p:5,f:2,c:10}),st=Date.now()-9e6;
+  const start=X=>({settings:{setup:1,kcal:2000,ds:1,u:st},days:{[DZIS]:{id:DZIS,u:st,items:X},[WCZ]:{id:WCZ,u:st,weight:80.1,items:[r('wcz',1,'Obiad wczoraj')]},[p2(-2)]:{id:p2(-2),u:st,weight:84,items:[]}},savedAt:st}),kto=s=>[WCZ,DZIS,JUT].map(k=>((s.days[k]||{}).items||[]).map(i=>i.name+i.meal).sort().join('+')||'-').join(' | ');
+  const prz=async(p,id,m)=>{await kl(p,`button.qx[data-id=${id}]`);await p.waitForSelector('.prz');await kl(p,`.prz [data-m="${m}"]`);await W(p,400)};
+  for(const[nazwa,X]of[['jedyna rzecz dnia',[r('sk',0,'Skyr')]],['jedna z trzech, obok drugie śniadanie',[r('sk',0,'Skyr'),r('ba',4,'Banan'),r('ow',0,'Owsianka')]]]){
+    const x=await nowy(start(X)),przed=await kopia(x.p);await x.p.reload();await x.p.waitForSelector('#nav button');await W(x.p,300);await prz(x.p,'sk','w');if(X.length>1)await prz(x.p,'ow','j');
+    await kl(x.p,'[data-a=kal]');await W(x.p,300);await x.p.locator('#dzien').evaluate((e,v)=>{e.value=v;for(const t of['input','change'])e.dispatchEvent(new Event(t,{bubbles:true}))},WCZ);await W(x.p,500);await kl(x.p,'.plb [data-k=waga]');await W(x.p,300);await kl(x.p,'.dk [data-a=wagaA]');await x.p.fill('#wt','84,1');await kl(x.p,'[data-a=saveW]');await W(x.p,500);
+    const s=await stan(x.p),ma=kto(s);ok(s.days[WCZ].weight===84.1&&!s.days[DZIS].weight&&/Skyr0/.test(ma.split(' | ')[0])&&!/Skyr/.test(ma.split(' | ')[1]),`${nazwa}: przeniesiona na wczoraj, waga na wczoraj: ${ma}`);
+    await x.p.reload();await x.p.waitForSelector('#nav button');await W(x.p,500);takie(s,await stan(x.p),'  po ponownym otwarciu bez zmian');const po=await kopia(x.p);
+    const y=await nowy();await wczytaj(y.p,po);takie(s,await stan(y.p),'  kopia po przeniesieniu wraca cała na czystym telefonie');await y.c.close();
+    await wczytaj(x.p,przed);let t=await stan(x.p);ok(kto(t)===ma&&t.days[WCZ].weight===84.1,'  kopia sprzed przeniesienia nie podwaja rzeczy: '+kto(t));await x.c.close();
+    const z=await nowy(start(X));await wczytaj(z.p,po);t=await stan(z.p);ok((kto(t).match(/Skyr/g)||[]).length===1&&/Skyr/.test(kto(t).split(' | ')[0])&&t.days[WCZ].weight===84.1,'  kopia po przeniesieniu na telefonie sprzed: rzecz jest raz: '+kto(t));await z.c.close()}}
 // 4. uszkodzony albo ucięty plik
 {const x=await nowy(S0),t=fs.readFileSync(plik),przed=JSON.stringify(bez(await stan(x.p)));let zle=[],slowo='';
   const Z=[0,1,2,100,.1,.25,.5,.75,.99].map(n=>[`ucięty (${n})`,t.subarray(0,n<1&&n?Math.floor(t.length*n):n)]).concat([['bez ostatniego znaku',t.subarray(0,t.length-1)],['śmieci w środku',Buffer.concat([t.subarray(0,5e4),Buffer.from([0,255,34,0]),t.subarray(5e4)])],['dwa razy ten sam',Buffer.concat([t,t])],['null',Buffer.from('null')],['lista',Buffer.from('[1,2]')],['liczba',Buffer.from('7')],['obcy JSON',Buffer.from('{"a":1}')],['złe rodzaje',Buffer.from('{"days":[],"workouts":"x","settings":5}')],['strona',Buffer.from('<!doctype html><p>404, nie ma')],['zdjęcie',fs.readFileSync(path.join(R,'icons/icon-192.png'))]]);
@@ -67,7 +79,7 @@ const a=await nowy(S0),plik=await kopia(a.p),K=JSON.parse(fs.readFileSync(plik,'
 await a.c.close();
 
 // 8. starsze wersje: ich kopia wchodzi do nowej, a aktualizacja w tym samym telefonie niczego nie gubi
-const STARE=[['1.14.0','03ff1ca'],['1.22.3','c64a941'],['1.31.0','6459307'],['1.38.0','fc44f5f'],['1.44.0','aba7a1f'],['1.48.0','67601de'],['1.51.1','1c434a2'],['1.52.0','5408b40'],['1.53.0','2e3eafb1']];
+const STARE=[['1.14.0','03ff1ca'],['1.22.3','c64a941'],['1.31.0','6459307'],['1.38.0','fc44f5f'],['1.44.0','aba7a1f'],['1.48.0','67601de'],['1.51.1','1c434a2'],['1.52.0','5408b40'],['1.53.0','2e3eafb1'],['1.54.0','3a990ece']];
 if(!process.argv.includes('--bez-starych'))for(const[v,h]of STARE){const f=path.join(TMP,v);try{fs.mkdirSync(f);execFileSync('sh',['-c',`git -C "${R}" archive ${h} | tar -x -C "${f}"`],{stdio:['ignore','ignore','pipe']})}catch(e){console.log('pominięte '+v+': nie ma tej wersji w historii');continue}
   if(!fs.existsSync(path.join(f,'index.html'))){console.log('pominięte '+v+': nie ma tej wersji w historii');continue}
   root=f;const D=pelny({dni:200,treningi:80});if(v<'1.48')D.settings.promo=1;const x=await nowy(D);await W(x.p,900);const st=await stan(x.p),pl=await kopia(x.p),k=JSON.parse(fs.readFileSync(pl,'utf8'));await W(x.p,500);const przed=await stan(x.p);

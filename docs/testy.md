@@ -24,6 +24,7 @@ node tests/serie.js light
 node tests/liczby.js
 node tests/na-pewno.js light
 node tests/cale-cwiczenie.js light
+node tests/zrobione.js light
 node tests/z-planu.js light
 node tests/nauka.js
 node tests/przerwa-krok.js light
@@ -44,6 +45,7 @@ node tests/cwiczenia.js light
 node tests/ptaszek-tempo.js
 node tests/zajeta-strona.js
 node tests/partie.js light
+node tests/przegrane.js light
 node tests/klocki.js light
 node tests/kciuk.js light
 node tests/stoper.js light
@@ -145,6 +147,8 @@ Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięc
 
 `tests/na-pewno.js` sprawdza pytanie „na pewno?” przy ciężarze ponad 1,5 raza (i co najmniej 10 kg) większym niż dotąd i przy wadze ciała innej o ponad 10%, a także to, że zwykły wpis nie dostaje pytania.
 
+`tests/zrobione.js` sprawdza, że stuknięcie zrobionego ćwiczenia pokazuje wyniki i niczego nie zmienia, a poprawianie zaczyna dopiero stuknięcie serii.
+
 `tests/cale-cwiczenie.js` sprawdza podwójny ptaszek nad seriami (reszta serii ćwiczenia jednym stuknięciem, Cofnij, brak liczby, pytanie „na pewno?”, rekord) i ekran, który nie gaśnie w trakcie serii: blokada wygaszania trwa przez przerwę i 3 minuty po niej.
 
 `tests/z-planu.js` sprawdza „Dopisz N serii jak w planie” po Zakończ: liczbę serii, Cofnij, trening bez żadnej odhaczonej serii, „z planu” w historii i to, że cel takiego ćwiczenia stoi (sam silnik: `tests/progres.js`, 12f, z dwoma tysiącami losowych historii).
@@ -162,6 +166,8 @@ Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięc
 `tests/historia.js` sprawdza wczytywanie historii z innej aplikacji na wymyślonych plikach w układzie Hevy, Strong i FitNotes: jednostki, rozgrzewki, ten sam plik drugi raz, cofnięcie, zachowanie dawnych wpisów, pięć lat treningów i wersję angielską.
 
 `tests/klocki.js` sprawdza plan z klocków: liczby palcem, zamianę, kolejność i przenoszenie na inny plan za uchwyt, nowy plan z listy, śledzone ćwiczenia i „Cofnij”. Przewijanie przy krawędzi trzeba jeszcze obejrzeć w symulatorze iPhone'a, bo Chromium nie ma jego przewijania.
+
+`tests/poprawki-listy.js` sprawdza listę ze zdania, na której ktoś coś poprawił: usunięta rzecz, inna ilość, zamiana i liczba osób zostają po zmianie posiłku w tytule, po dojściu dużej bazy i po dopisaniu czegoś do zdania, a nowe zdanie zaczyna od zera.
 
 `tests/plan-zdanie.js` sprawdza „Nowy plan” z tekstu: 29 wymyślonych planów (dyktowane, notatki, tabelki, dni) odczytanych co do serii, każdą nazwę z listy ćwiczeń, śmieci zamiast planu, a na ekranie poprawki, które zostają przy dalszym dyktowaniu, zapis, Cofnij i układanie z listy. `silnik` puszcza samo czytanie tekstu.
 

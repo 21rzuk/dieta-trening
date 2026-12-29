@@ -65,6 +65,20 @@ ok(eq(t, 102.5, 5, 'powrot'), 'po lżejszym tygodniu powrót do 102,5 kg (' + sh
 // 5b. „Zabrakło sił” przy lżejszym: ten sam lżejszy cel, a nie od razu dawny ciężar
 reset([old, W(-21, BENCH, four(100, 6)), m1, m2, { ...W(0, BENCH, [[90, 5], [90, 5]], { tw: 90, tr: 5, why: 'lzej' }), nie: [{ name: BENCH, sets: [{ w: '90', r: '5' }], zs: 1 }] }]); NOW = +D(7); t = T(BENCH, '5-8');
 ok(eq(t, 90, 5, 'znowu'), 'zabrakło sił na lżejszym: jeszcze raz to samo (' + show(t) + ')');
+// 5c. lżejszy tydzień zrobiony w mniejszej liczbie powtórzeń: jeszcze raz ten sam lżejszy cel; kto sam wziął mniej kg i zrobił powtórzenia, wraca jak zwykle
+reset([old, W(-21, BENCH, four(100, 6)), m1, m2, W(0, BENCH, four(90, 3), { tw: 90, tr: 5, why: 'lzej' })]); NOW = +D(7); t = T(BENCH, '5-8');
+ok(eq(t, 90, 5, 'znowu'), 'na lżejszym wyszło 90×3 zamiast 90×5: jeszcze raz 90×5, a nie 102,5 (' + show(t) + ')');
+reset([old, W(-21, BENCH, four(100, 6)), m1, m2, W(0, BENCH, four(85, 5), { tw: 90, tr: 5, why: 'lzej' })]); NOW = +D(7); t = T(BENCH, '5-8');
+ok(eq(t, 102.5, 5, 'powrot'), 'na lżejszym z wyboru 85×5: powrót jak zwykle (' + show(t) + ')');
+// a gdy powtórzony lżejszy cel wyszedł: powrót jak po lżejszym tygodniu, o krok niżej, a nie po jednym powtórzeniu od 90 kg, bo tak dawny ciężar wracał dopiero po 10 treningach
+{ const lzZs = { ...W(0, BENCH, [[90, 5], [90, 5]], { tw: 90, tr: 5, why: 'lzej' }), nie: [{ name: BENCH, sets: [{ w: '90', r: '5' }], zs: 1 }] }, lzR = W(0, BENCH, four(90, 3), { tw: 90, tr: 5, why: 'lzej' });
+  for (const [co, l] of [['„Zabrakło sił”', lzZs], ['za mało powtórzeń', lzR]]) {
+    const po = (n, r, ...w) => { reset([old, W(-21, BENCH, four(100, 6)), m1, m2, l, ...w, W(n - 7, BENCH, four(90, r), { tw: 90, tr: 5, why: 'znowu' })]); NOW = +D(n); return T(BENCH, '5-8'); };
+    t = po(14, 5); ok(eq(t, 100, 5, 'powrot'), co + ', powtórzony lżejszy cel wyszedł: powrót (' + show(t) + ')');
+    t = po(14, 3); ok(eq(t, 90, 5, 'znowu'), co + ', powtórzony lżejszy cel nie wyszedł: jeszcze raz to samo (' + show(t) + ')');
+    t = po(21, 5, W(7, BENCH, four(90, 4), { tw: 90, tr: 5, why: 'znowu' })); ok(eq(t, 100, 5, 'powrot'), co + ', wyszedł za trzecim razem: powrót (' + show(t) + ')'); } }
+{ const l1 = W(-28, BENCH, four(90, 5), { tw: 90, tr: 5, why: 'lzej' }); reset([old, W(-35, BENCH, four(100, 6)), l1, m1, m2, W(0, BENCH, four(102.5, 5), { tw: 90, tr: 5, why: 'lzej' })]); NOW = +D(7); t = T(BENCH, '5-8');
+  ok(eq(t, 102.5, 6, 'powt'), 'na lżejszym i tak zrobione 102,5×5: dalej od tego, a nie powrót do 100 (' + show(t) + ')'); }
 // 6. przerwa dłuższa niż 6 tygodni → 90% ostatniego ciężaru
 reset([W(-50, BENCH, four(100, 6))]); t = T(BENCH, '5-8');
 ok(eq(t, 90, 5, 'przerwa'), 'po 7 tygodniach przerwy start od 90% (' + show(t) + ')');
@@ -138,6 +152,8 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
   ok(eq(t, 7.5, 9, 'powt'), 'po 7,5×8 cel 7,5×9 (' + show(t) + ')');
   reset([W(-14, WZ, three(5, 15)), W(-7, WZ, three(7.5, 6), { tw: 7.5, tr: 1, why: 'nowy' })], S25); t = T(WZ, '12-15');
   ok(eq(t, 7.5, 7, 'powt'), 'po 7,5×6: dalej 7,5 kg, 7 powtórzeń, a nie przeliczenie na 5 kg (' + show(t) + ')');
+  { const UG = 'Uginanie ramion z hantlami'; reset([W(-14, UG, three(10, 12)), W(-7, UG, three(12.5, 4), { tw: 12.5, tr: 1, why: 'nowy' })], { settings: { stp: { [A.nz(UG)]: 2.5 } } }); t = T(UG, '8-12');
+  ok(eq(t, 12.5, 5, 'powt'), '10 → 12,5 kg to też duży skok: po 12,5×4 jest 12,5×5, a nie 10×8 (' + show(t) + ')'); }
   reset([W(-14, WZ, three(5, 15)), W(-7, WZ, three(5, 15), { tw: 7.5, tr: 1, why: 'nowy' })], S25); t = T(WZ, '12-15');
   ok(eq(t, 7.5, 1, 'nowy'), 'nowego ciężaru nie było: dalej 7,5 kg „ile dasz radę” (' + show(t) + ')');
   // domyślny krok 1 kg przy 5 kg zostaje zwykłą progresją: 5×15 → 6×12
@@ -273,6 +289,18 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
   // „Trzymaj ciężar” i ciąża
   seria(28); ctx.S.settings.hold = { [A.nz(BENCH)]: 1 }; t = cel(28, BENCH, R); ok(eq(t, 100, 6, 'trzymaj'), '„Trzymaj ciężar” wygrywa: po przerwie ten sam ciężar (' + show(t) + ')');
   seria(28); ctx.S.settings.prof = { preg: 1 }; t = cel(28, BENCH, R); dod(X(28, BENCH, 95, 6, { tw: 95, tr: 6, why: 'poprz' })); const t2 = cel(35, BENCH, R); ok(eq(t, 95, 6, 'poprz') && t2.w === 95, 'w ciąży po przerwie lżej, a potem bez dokładania ciężaru (' + show(t) + ', ' + show(t2) + ')');
+  // przerwa zaraz po lżejszym tygodniu: jeszcze raz lżejszy ciężar, a dawny dopiero po nim
+  const lekki = o => { reset([X(-21, BENCH, 100, 6), X(-14, BENCH, 102.5, 5, { tw: 102.5, tr: 6, why: 'powt' }), X(-7, BENCH, 102.5, 5, { tw: 102.5, tr: 6, why: 'znowu' }), X(0, BENCH, 90, 5, { tw: 90, tr: 5, why: 'lzej' })]); if (o) ctx.S.settings.hold = { [A.nz(BENCH)]: 1 }; };
+  lekki(); ok(eq(cel(7, BENCH, R), 102.5, 5, 'powrot') && [14, 20, 21, 41].every(d => eq(cel(d, BENCH, R), 90, 5, 'poprz')), 'przerwa po lżejszym tygodniu: 90 kg, a nie od razu 102,5');
+  cel(28, BENCH, R); p = A.plan12(BENCH, 5, 8); ok(p.out.slice(0, 2).map(o => o.w + '×' + o.r + ' ' + o.why).join() === '90×5 poprz,102.5×5 zprz', 'rozpiska: najpierw 90, potem 102,5');
+  dod(X(28, BENCH, 90, 5, { tw: 90, tr: 5, why: 'poprz' })); t = cel(35, BENCH, R); ok(eq(t, 102.5, 5, 'zprz'), 'a po zrobionym lżejszym dawny ciężar (' + show(t) + ')');
+  lekki(1); t = cel(28, BENCH, R); ok(eq(t, 90, 5, 'trzymaj'), 'to samo przy „Trzymaj ciężar”: po przerwie bez skoku w górę (' + show(t) + ')');
+  reset([X(-7, BENCH, 80, 5), X(0, BENCH, 80, 3, { tw: 80, tr: 5, why: 'trzymaj' })]); ctx.S.settings.hold = { [A.nz(BENCH)]: 1 }; t = cel(28, BENCH, R); ok(eq(t, 80, 3, 'trzymaj') && eq(cel(7, BENCH, R), 80, 5, 'znowu'), '„Trzymaj ciężar”, cel nie wyszedł i cztery tygodnie przerwy: nie więcej niż ostatnio (' + show(t) + ')');
+  // jeden długi odstęp to jeszcze nie zwyczaj, a serie dopisane z planu to też obecność
+  reset([X(-20, BENCH, 80, 6), X(0, BENCH, 80, 6)]); t = cel(21, BENCH, R); ok(eq(t, 75, 6, 'poprz'), 'dwa treningi co 20 dni i znowu trzy tygodnie: przerwa (' + show(t) + ')');
+  { const o = { tw: 80, tr: 6, why: 'powt' }, pl = n => { const q = X(n, BENCH, 80, 6, o); q.ex[0].sets.forEach(s => s.p = 1); return q; }; reset([X(-42, BENCH, 80, 6, o), pl(-35), pl(-28), X(-21, BENCH, 80, 6, o), pl(-14), pl(-7), X(0, BENCH, 80, 6, o)]); t = cel(21, BENCH, R); ok(eq(t, 75, 6, 'poprz'), 'co tydzień, część treningów dopisana z planu: trzy tygodnie to przerwa (' + show(t) + ')'); }
+  // bardzo długa przerwa po nieudanym treningu: nie więcej powtórzeń niż ostatnio
+  reset([X(-60, BENCH, 80, 6), X(0, BENCH, 70, 5, { tw: 70, tr: 5, why: 'przerwa' }), X(7, BENCH, 70, 4, { tw: 70, tr: 6, why: 'powt' })]); t = cel(67, BENCH, R); ok(eq(t, 70, 4, 'przerwa'), 'ostatnio 70×4, potem 60 dni przerwy: 70×4, a nie 70×5 (' + show(t) + ')');
   // rzadkie ćwiczenia: podobne w międzyczasie albo zwykły odstęp 2–3 tygodni
   seria(0); reset([X(-21, DL, 140, 5), ...[-14, -7].map(n => X(n, SQ, 100, 6))]); t = T(DL, R); ok(t.why === 'powt', 'martwy ciąg co 3 tygodnie, a co tydzień przysiady: to nie przerwa (' + show(t) + ')');
   reset([X(-21, DL, 140, 5), ...[-14, -7].map(n => X(n, BENCH, 100, 6))]); t = T(DL, R); ok(eq(t, 132.5, 5, 'poprz'), 'sama ława to nie jest podobny trening: martwy ciąg lżej (' + show(t) + ')');

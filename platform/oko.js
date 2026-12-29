@@ -3,14 +3,14 @@
    Pliki (27 MB i 15 MB silnika, jeśli nie ma go już z paragonów) pobierają się przy pierwszym zdjęciu, potem działa bez internetu.
    wektor(plik, postep) → 512 liczb dla core/oko.js; opisy() → {W, nazwy}. */
 import {DANIA} from '../core/oko-dania.js?v=1.51.1';
-const PV='m1',OV='o1',V=n=>new URL('../vendor/'+n,import.meta.url).href,url=n=>V('paragon/'+n)+'?v='+PV; // PV takie jak w paragon-zdjecie.js; zmień OV po podmianie plików w vendor/oko
+const PV='m1',OV='o1',DV='d2',V=n=>new URL('../vendor/'+n,import.meta.url).href,url=n=>V('paragon/'+n)+'?v='+PV; // PV takie jak w paragon-zdjecie.js; zmień OV po podmianie oko.onnx (27 MB pobierze się od nowa), DV po zmianie dania.bin
 const PLIKI={ort:url('ort.wasm.min.mjs'),mjs:url('ort-wasm-simd-threaded.mjs'),wasm:[url('ort-wasm-simd-threaded.wasm'),14848852],modele:{oko:[V('oko/oko.onnx')+'?v='+OV,26906112]}};
 const S=224,SR=[.48145466,.4578275,.40821073],OD=[.26862954,.26130258,.27577711];
 export const wPamieci=async()=>{try{return(await Promise.all([PLIKI.wasm[0],PLIKI.modele.oko[0]].map(u=>caches.match(u)))).every(Boolean)}catch(e){return false}};
 let wt=null,nr=0,cisza=0,liczy=0,slucha=null,op=null;
 function zamknij(e){const o=wt;wt=null;if(o){o.w.terminate();for(const c of o.cz.values())c.nie(e||new Error('zamknięty'))}}
 const pytaj=(o,q,dane)=>new Promise((tak,nie)=>{const id=++nr;o.cz.set(id,{tak,nie});o.w.postMessage({...q,id,dane},dane?[dane.buffer]:[])});
-export const opisy=()=>op??=fetch(V('oko/dania.bin')+'?v='+OV).then(r=>{if(!r.ok)throw new Error('dania '+r.status);return r.arrayBuffer()}).then(b=>({W:new Int8Array(b),nazwy:DANIA})).catch(e=>{op=null;throw e});
+export const opisy=()=>op??=fetch(V('oko/dania.bin')+'?v='+DV).then(r=>{if(!r.ok)throw new Error('dania '+r.status);return r.arrayBuffer()}).then(b=>({W:new Int8Array(b),nazwy:DANIA})).catch(e=>{op=null;throw e});
 /* Model trzyma ponad 200 MB pamięci, a iPhone zamyka strony, które biorą jej za dużo. Oddaje ją więc zaraz po odpowiedzi: ponowne wczytanie z telefonu
    trwa ok. pół sekundy i mieści się w czasie celowania. Gdy zdjęcia nie było (aparat zamknięty bez zdjęcia), oddaje po zwolnij() albo sam po półtorej minuty. */
 export const zwolnij=()=>{clearTimeout(cisza);if(!liczy)zamknij()};

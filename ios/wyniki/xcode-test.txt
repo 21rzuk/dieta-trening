@@ -153,3 +153,7 @@ Test Case '-[UITests.Pilot testPilot]' started.
     t =   210.72s Find the Application 'com.apple.springboard'
     t =   211.14s Find the Application 'com.apple.springboard'
     t =   211.55s Find the Application 'com.apple.springboard'
+    t =   254.68s Find the Application 'com.apple.mobilesafari'
+    t =   257.32s Find the Application 'com.apple.mobilesafari'
+    t =   263.63s Find the Application 'com.apple.mobilesafari'
+    t =   267.02s Find the Application 'com.apple.mobilesafari'

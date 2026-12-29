@@ -22,21 +22,30 @@ async function czytaj(folder,Q,ile=2){const tel=await telefon({folder,start:''})
   await Promise.all(P.map(async p=>{while(K.length){const i=K.shift(),w=await p.evaluate(odczyt,Q.slice(i,i+25).map(s=>s.replace(/ *⏎ */g,'\n')));w.forEach((x,j)=>W[i+j]=x);for(const e of new Set(p.bledy.splice(0)))bledy.push(`przy „${Q[i]}” i 24 następnych: ${e}`)}}));
   const wersja=tel.wersja;await tel.stop();return{wersja,W,bledy}}
 
+const prosto=t=>(t.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z]{3,}/g)||[]).map(w=>w.slice(0,5));
 const kcal=w=>w.L.reduce((a,x)=>a+x[3],0),nazwy=w=>w.L.map(x=>x[1].toLowerCase()),bez=(a,b)=>{const B=[...b];return a.filter(x=>{const i=B.indexOf(x);if(i<0)return true;B.splice(i,1);return false})};
 const opisz=w=>w.blad?w.blad:w.szuk?(w.szuk.length?'sama lista szukania: '+w.szuk.join(' ; '):'nic'):w.L.map(x=>`${x[1]} ${x[2]?x[2]+' g ':''}${x[3]} kcal${x[4]?'':' ?'}`).concat(w.nz.map(x=>`nie znam: ${x}`)).join(' + ')+(new Set(w.L.map(x=>x[0])).size>1?` [${[...new Set(w.L.map(x=>x[0]))].join(', ')}]`:'');
+// „Skyr naturalny 150 g · 96 kcal” z listy szukania → [nazwa, gramy, kcal]
+const wynik=t=>{const m=t.match(/^(.*?)(?: ([\d.,]+) (?:g|ml))?(?: · (\d+) kcal)?$/);return[m[1],+(m[2]||'0').replace(',','.'),+(m[3]||0)]},skacze=(x,y)=>Math.abs(y-x)>=Math.max(60,x*.3);
 /* Jedno zdanie, dwa wyniki → rodzaj zmiany albo null:
-   zniknelo: mniej rzeczy niż przedtem (także: rzecz była znana, a teraz jest „nie znam”, albo zamiast posiłku jest zwykłe szukanie), ubylo: te same rzeczy, a kalorii co najmniej o 30% i 60 kcal mniej,
-   inne: inna rzecz, posilek: rzecz trafia do innego posiłku, ilosc: inne gramy albo kalorie, przybylo: więcej rzeczy */
-function porownaj(a,b){if(JSON.stringify(a)===JSON.stringify(b))return null;const A=nazwy(a),B=nazwy(b),ka=kcal(a),kb=kcal(b);
-  if(a.szuk&&b.szuk)return a.szuk[0]===b.szuk[0]?null:{co:b.szuk.length?'inne':'zniknelo',n:[a.szuk[0]]};
+   zniknelo: mniej rzeczy niż przedtem (także: rzecz była znana, a teraz jest „nie znam”, albo zamiast posiłku jest zwykłe szukanie), ubylo: te same rzeczy, a gramów tyle mniej, że kalorii ubyło co najmniej 30% i 60 kcal,
+   skok: inna rzecz i kalorie o 30% i 60 kcal inne, inne: inna rzecz, posilek: rzecz trafia do innego posiłku, ilosc: inne gramy albo kalorie, przybylo: więcej rzeczy */
+function porownaj(a,b,q=''){if(JSON.stringify(a)===JSON.stringify(b))return null;const A=nazwy(a),B=nazwy(b),ka=kcal(a),kb=kcal(b);
+  if(a.szuk&&b.szuk){const[x,y]=[a,b].map(w=>w.szuk[0]?wynik(w.szuk[0]):null);if(!x)return y&&{co:'przybylo',n:[y[0]]};if(!y)return{co:'zniknelo',n:[x[0]]};return a.szuk[0]===b.szuk[0]?null:x[0]===y[0]?{co:'ilosc',n:[x[0]]}:{co:skacze(x[2],y[2])?'skok':'inne',n:[x[0]]}}
+  if(b.szuk&&b.szuk[0]&&q&&prosto(q).every(w=>prosto(b.szuk[0]).includes(w)))return{co:skacze(ka,wynik(b.szuk[0])[2])?'skok':'inne',n:[wynik(b.szuk[0])[0]]}; // „pyry z gzikiem”: w bazie jest teraz gotowe danie o tej nazwie
   const brak=bez(A,B),nowe=bez(B,A);
   if(b.szuk||B.length<A.length||A.length+a.nz.length>B.length+b.nz.length)return{co:'zniknelo',n:brak.length?brak:bez(a.nz,b.nz)};
-  if(kb<ka*.7&&ka-kb>=60)return{co:'ubylo',n:brak};
+  if(!brak.length&&A.length===B.length&&kb<ka*.7&&ka-kb>=60&&a.L.some((x,i)=>b.L[i][2]<x[2]*.8))return{co:'ubylo',n:[]};
   if(B.length>A.length||b.nz.length>a.nz.length)return{co:'przybylo',n:nowe.length?nowe:bez(b.nz,a.nz)};
-  if(brak.length)return{co:'inne',n:brak};
+  if(brak.length)return{co:skacze(ka,kb)?'skok':'inne',n:brak};
   if(a.L.map(x=>x[0]).join()!==b.L.map(x=>x[0]).join())return{co:'posilek',n:[]};
   return a.L.some((x,i)=>!b.L[i]||x[2]!==b.L[i][2]||x[3]!==b.L[i][3])?{co:'ilosc',n:[]}:null}
-const RODZAJE={zniknelo:'Zniknęło bez słowa',ubylo:'Ubyło kalorii',inne:'Teraz to coś innego',posilek:'Trafia do innego posiłku',ilosc:'Inna ilość',przybylo:'Przybyło'};
+const RODZAJE={zniknelo:'Zniknęło bez słowa',ubylo:'Ubyło gramów',skok:'Inna rzecz i o wiele inne kalorie',inne:'Inna rzecz',posilek:'Trafia do innego posiłku',ilosc:'Inna ilość',przybylo:'Przybyło'};
+// Te same różnice w skrócie: co się zmieniło w co i w ilu zdaniach. R: [{q,a,b}]
+function zwiezle(R){const M=new Map(),rz=w=>w.szuk?w.szuk.slice(0,1).map(wynik):w.L.map(x=>x.slice(1,4)),na=x=>x[1]?x[2]/x[1]:0;
+  for(const{q,a,b}of R){const A=rz(a),B=rz(b),te=(x,y)=>x.join()===y.join(),nowe=B.filter(y=>!A.some(x=>te(x,y)));for(const x of A.filter(x=>!B.some(y=>te(x,y)))){const y=nowe.find(y=>y[0]===x[0]),obok=nowe.filter(y=>!A.some(z=>z[0]===y[0]));
+    const inne=y&&Math.abs(na(x)-na(y))>.05,k=y?x[0]+(inne?' kcal':' g'):`${x[0]} → ${obok.length?[...new Set(obok.map(y=>y[0]))].join(' albo '):'nic'}`,o=M.get(k)||{t:!y?k:inne?`${x[0]}: ${Math.round(na(x)*100)} → ${Math.round(na(y)*100)} kcal w 100 g`:`${x[0]}: inne gramy`,Q:[]};o.Q.push(q);M.set(k,o)}}
+  return[...M.values()].sort((x,y)=>y.Q.length-x.Q.length).map(({t,Q})=>`${t} (${Q.length}, np. „${Q.sort((x,y)=>x.length-y.length)[0].slice(0,60)}”)`)}
 const lista=f=>[...new Set(fs.readFileSync(f,'utf8').split('\n').filter(l=>l.trim()&&l[0]!=='#').map(l=>l.trim()))],LISTA=path.join(__dirname,'zdania.txt');
 // Nasza lista i to, co wnoszą listy testów obok (pierwsza kolumna): zdanie, w którym są co najmniej trzy nowe słowa albo pary słów. wszystkie: bez wybierania, dwa razy tyle zdań
 const TESTY=['zdanie-kcal','zdanie-poprawki','sklad','ilosci','sztuki','miasto','na-oko','niedojedzone','bez-przecinkow','zdrobnienia','dzien-lista','notka','kuchnia','kuchnia-2'];
@@ -44,10 +53,10 @@ function wybrane(wszystkie){const moje=lista(LISTA),juz=new Set(moje),z=[...new 
   if(wszystkie)return[...moje,...z];
   const cechy=q=>{const W=(q.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z]+|\d+|⏎|[:=+(]/g)||[]).map(w=>/\d/.test(w)?'#':w.slice(0,6));return new Set([...W,...W.slice(1).map((w,i)=>W[i]+'_'+w)])},znane=new Set(moje.flatMap(q=>[...cechy(q)])),ile=q=>q.split(' ').length;
   return[...moje,...z.sort((a,b)=>ile(a)-ile(b)||(a<b?-1:1)).filter(q=>{const C=[...cechy(q)],nowe=C.filter(c=>!znane.has(c));if(nowe.length<3)return false;C.forEach(c=>znane.add(c));return true})]}
-module.exports={czytaj,porownaj,opisz,lista,wybrane,RODZAJE};
+module.exports={czytaj,odczyt,porownaj,zwiezle,opisz,lista,wybrane,RODZAJE};
 
 if(require.main===module)(async()=>{const A=process.argv.slice(2).filter(a=>!a.startsWith('--')),[stara,nowa,...x]=A,Q=!x.length?wybrane(process.argv.includes('--wszystkie')):x.length===1&&fs.existsSync(x[0])?lista(x[0]):x,ile=+(process.env.N||2);
   if(nowa==='-'){const r=await czytaj(path.resolve(stara),Q,ile);r.W.forEach((w,i)=>console.log(`${Q[i]}\n   ${opisz(w)}`));if(r.bledy.length)console.log('BŁĘDY W KODZIE: '+r.bledy.join('\n'));return}
-  const [a,b]=await Promise.all([czytaj(path.resolve(stara),Q,ile),czytaj(path.resolve(nowa),Q,ile)]),R=Q.map((q,i)=>({q,i,...porownaj(a.W[i],b.W[i])})).filter(r=>r.co);
+  const [a,b]=await Promise.all([czytaj(path.resolve(stara),Q,ile),czytaj(path.resolve(nowa),Q,ile)]),R=Q.map((q,i)=>({q,i,...porownaj(a.W[i],b.W[i],q)})).filter(r=>r.co);
   for(const k in RODZAJE){const L=R.filter(r=>r.co===k);if(!L.length)continue;console.log(`\n${RODZAJE[k]}: ${L.length}`);if(/^(ilosc|przybylo)$/.test(k)&&!process.argv.includes('--wszystko'))continue;for(const r of L)console.log(`  ${r.q}\n     było: ${opisz(a.W[r.i])}\n     jest: ${opisz(b.W[r.i])}`)}
   for(const e of b.bledy)console.log('BŁĄD W KODZIE '+e);console.log(`\n${a.wersja} → ${b.wersja}: zdań ${Q.length}, inaczej ${R.length}`)})().catch(e=>{console.error(e);process.exit(2)});

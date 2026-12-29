@@ -27,7 +27,7 @@ function zSerwera(){if(git('fetch','-q','origin','gh-pages','main')===null)uwagi
 const drzewo=(f,n='')=>!fs.existsSync(path.join(f,n))?[]:fs.statSync(path.join(f,n)).isDirectory()?fs.readdirSync(path.join(f,n)).sort().flatMap(x=>drzewo(f,n?n+'/'+x:x)):[n];
 const KOD=['index.html','sw.js','manifest.webmanifest','produkty.txt','core','ui','platform'],bezNumeru=t=>t.replace(/(\?v=|VER='|const V = ')\d+\.\d+\.\d+/g,'$1');
 const odcisk=(f=>{const M=new Map();return x=>M.get(x)||M.set(x,f(x)).get(x)})(folder=>md5(KOD.flatMap(k=>drzewo(folder,k)).map(n=>n+md5(fs.readFileSync(path.join(folder,n)))).join()));
-const TESTER=md5(fs.readdirSync(__dirname).filter(f=>f.endsWith('.js')&&!/^(mozna|raport)\.js$/.test(f)).sort().map(f=>czytaj(path.join(__dirname,f))).join('\0'));
+const TESTER=md5(fs.readdirSync(__dirname).filter(f=>f.endsWith('.js')&&!/^(mozna|raport|zdania)\.js$/.test(f)).sort().map(f=>czytaj(path.join(__dirname,f))).join('\0'));
 const pamiec=(folder,...co)=>path.join(WYNIKI,md5([odcisk(folder),TESTER,...co].join('|')).slice(0,20)),jest=f=>!ma('od-nowa')&&fs.existsSync(f);
 
 // ---- części testera puszczane osobno ----
@@ -40,21 +40,23 @@ async function czesc(folder,nazwa,args){const dir=pamiec(folder,...args),plik=pa
   for(const f of fs.readdirSync(dir))if(f!=='czesc.json')fs.rmSync(path.join(dir,f));mow(nazwa);return json(plik)}
 const EKRANY=['--tylko=ekrany','--osoba=wszystko','--poziom='+POZIOM,'--mala'],ZADANIA=['--tylko=zadania,zapis'],LOSOWO=['--tylko=losowo','--kroki=100'];
 const mapaStarej=folder=>czesc(folder,'ekrany starej wersji',jest(path.join(pamiec(folder,...EKRANY),'czesc.json'))?EKRANY:[...EKRANY,'--lekko']); // pełne zwiedzanie idzie tą samą drogą, więc po wgraniu nic nie trzeba powtarzać
-async function wypowiedzi(folder,Q,nazwa){const plik=pamiec(folder,'zdania')+'.json',P=jest(plik)?json(plik):{},brak=Q.filter(q=>!P[q]);let bledy=[];
+async function wypowiedzi(folder,Q,nazwa){const plik=pamiec(folder,'zdania'+zdania.czytaj+zdania.odczyt)+'.json',P=jest(plik)?json(plik):{},brak=Q.filter(q=>!P[q]);let bledy=[];
   if(brak.length){const r=await zdania.czytaj(folder,brak,2);brak.forEach((q,i)=>P[q]=r.W[i]);bledy=r.bledy;if(!bledy.length){fs.mkdirSync(WYNIKI,{recursive:true});fs.writeFileSync(plik,JSON.stringify(P))}}mow(nazwa+(brak.length?'':' (z pamięci)'));return{W:Q.map(q=>P[q]),bledy}}
 
 // ---- porównania ----
 const OBOK=/^core\/(nowosci|state|util|cele|historia|reguly|slad|zakupy|lodowka|stol|jezyk|qr|podaj|piec|nauka|pierwszy|niezrobione|rece|plyty|sedzia|superseria|cwiczenia.*|.*trening.*|cardio.*|plan-.*|oko.*|paragon.*|etykieta|czastka)\.js$/; // moduły, od których nie zależy, co wyjdzie ze zdania o jedzeniu
 // Numer, komplet plików, baza produktów, gra i gałąź: sekunda, bez otwierania aplikacji
 const wersja=f=>(czytaj(path.join(f,'ui/app.js')).match(/VER='([^']+)'/)||[])[1]||'?',liczba=v=>v.split('.').reduce((a,x)=>a*1000+ +x,0);
-// pliki, które telefon trzyma pod numerem w adresie: podmieniony plik ze starym numerem nigdy do niego nie dojdzie
-const NUMERY=[['produkty.txt','core/foods.js',/\bDBV='([^']+)'/,'DBV'],['vendor/oko','platform/oko.js',/\bOV='([^']+)'/,'OV'],['vendor/paragon','platform/paragon-zdjecie.js',/\bPV='([^']+)'/,'PV'],['vendor/poza','platform/poza.js',/\bPV='([^']+)'/,'PV']];
+// Pliki, które telefon trzyma pod numerem w adresie („oko/dania.bin?v=d2”): podmieniony plik ze starym numerem nigdy do niego nie dojdzie. Oddaje nazwę stałej z numerem i jej wartość
+function numer(folder,plik){const n=plik.split('/').pop(),K=['core','platform','ui'].flatMap(k=>drzewo(folder,k)).map(m=>[m,czytaj(path.join(folder,m))]);
+  for(const[m,t]of K){const i=t.search(new RegExp(`['/]${n.replace(/\./g,'\\.')}(\\?v=)?'`));if(i<0)continue;const za=t.slice(i).match(/^.[^']+'\)?\+(?:'\?v='\+)?(\w+)/)||t.slice(0,i).endsWith('url(')&&t.match(/\burl=[^;]*'\?v='\+(\w+)/);if(!za)continue;
+    const re=new RegExp(`\\b${za[1]}='([^']+)'`),w=[[m,t],...K].find(x=>re.test(x[1]));if(w)return{m:w[0],stala:za[1],v:w[1].match(re)[1]}}return null}
 async function naSucho(S,N){const vs=wersja(S),vn=wersja(N),rozne=(co,f=x=>x)=>[...new Set([...drzewo(S,co),...drzewo(N,co)])].filter(n=>{const[a,b]=[S,N].map(x=>path.join(x,n)).map(x=>fs.existsSync(x)?fs.readFileSync(x):null);return!a||!b||(a.equals(b)?false:/\.(js|html)$/.test(n)?f(a.toString())!==f(b.toString()):true)});
   const kod=KOD.flatMap(k=>rozne(k,bezNumeru));uwagi.push(kod.length?`Zmienione pliki aplikacji (${kod.length}): ${kod.slice(0,14).join(', ')}${kod.length>14?'…':''}`:'Kod aplikacji jest ten sam co na serwerze.');
   if(!ma('galaz')&&kod.length&&liczba(vn)<=liczba(vs))powod(`Numer wersji ${vn} nie jest wyższy od ${vs} na serwerze`,'Telefony, które już ją mają, nie pobiorą zmian: node tools/wersja.js X.Y.Z');
   try{execFileSync(process.execPath,[path.join(N,'tools/wersja.js')],{encoding:'utf8',stdio:['ignore','pipe','pipe']})}catch(e){powod('tools/wersja.js zgłasza kłopot',String(e.stdout||e.message).trim().split('\n'))}
   const p=pliki(N);if(p.length)powod('Aplikacja bez internetu się nie otworzy',p.map(([f,e])=>`${f}: ${e}`));
-  for(const[co,modul,re,nazwa]of NUMERY){const f=path.join(N,modul);if(!fs.existsSync(f)||!fs.existsSync(path.join(S,modul)))continue;const[a,b]=[S,N].map(x=>(czytaj(path.join(x,modul)).match(re)||[])[1]);if(a===b&&rozne(co).some(n=>!/\.(md|txt)$/.test(n)||n===co))powod(`${co} jest inne, a numer ${nazwa} w ${modul} stary`,`Telefony zostaną przy starym pliku, bo trzymają go pod numerem ${b}`)}
+  for(const f of['produkty.txt','vendor'].flatMap(k=>rozne(k))){const a=numer(S,f),b=numer(N,f);if(a&&b&&fs.existsSync(path.join(N,f))&&a.stala===b.stala&&a.v===b.v)powod(`${f} jest inny, a numer pod nim stary`,`Telefony zostaną przy starym pliku, bo trzymają go pod numerem ${b.v}. Zmień ${b.stala} (${b.m})`)}
   // produkty i podstawowe jedzenie: to, co ktoś wpisuje od miesięcy, nie może zniknąć ani zmienić kalorii po cichu
   const baza=f=>new Map(czytaj(path.join(f,'produkty.txt')).split('\n').filter(l=>l&&l[0]!=='#').map(l=>l.split('|')).map(([k,n,kc])=>[k||n,[n,+kc]])),nasze=async f=>new Map((await import(pathToFileURL(path.join(f,'core/foods.js')).href)).BASE.map(x=>[x.name,[x.name,x.kcal]]));
   for(const[co,a,b]of[['bazy produktów',baza(S),baza(N)],['naszej listy jedzenia',await nasze(S),await nasze(N)]]){const brak=[...a].filter(([k])=>!b.has(k)).map(([,x])=>x[0]),inne=[...a].filter(([k,x])=>b.has(k)&&Math.abs(b.get(k)[1]-x[1])>Math.max(30,x[1]*.3)).map(([k,x])=>`${x[0]} ${x[1]} → ${b.get(k)[1]} kcal`);
@@ -91,14 +93,13 @@ function usterki(L,stare){const znane=new Set([...json(path.join(__dirname,'osta
   const reszta=nowe.filter(z=>z.rodzaj!=='blad'&&!REKA.has(z.regula));if(reszta.length)uwagi.push(`Nowe niewygody (${reszta.length}): ${skrot(reszta.map(z=>`${z.regula} ${z.el}: ${z.opis.slice(0,90)} (${z.ekrany[0]})`),8).join('; ')}`)}
 
 let LISTA=[];
-function slowa(Q,a,b){const R=Q.map((q,i)=>({q,a:a.W[i],b:b.W[i],...zdania.porownaj(a.W[i],b.W[i])})).filter(r=>r.co),wiersze=r=>[`   ${r.q}`,`      było: ${zdania.opisz(r.a)}`,`      jest: ${zdania.opisz(r.b)}`];
-  for(const k in zdania.RODZAJE){const L=R.filter(r=>r.co===k);if(L.length)LISTA.push('',`${zdania.RODZAJE[k]}: ${L.length}`,...L.flatMap(wiersze))}
+function slowa(Q,a,b){const R=Q.map((q,i)=>({q,a:a.W[i],b:b.W[i],...zdania.porownaj(a.W[i],b.W[i],q)})).filter(r=>r.co),wiersze=r=>[`   ${r.q}`,`      było: ${zdania.opisz(r.a)}`,`      jest: ${zdania.opisz(r.b)}`],K=k=>R.filter(r=>r.co===k),krotkie=L=>[...L].sort((x,y)=>x.q.length-y.q.length),skrotem=zdania.zwiezle(R);
+  if(R.length)LISTA.push('','Co się zmieniło w zdaniach, w skrócie:',...skrotem.map(x=>'   '+x));for(const k in zdania.RODZAJE)if(K(k).length)LISTA.push('',`${zdania.RODZAJE[k]}: ${K(k).length}`,...K(k).flatMap(wiersze));
   for(const e of new Set(b.bledy))powod('Błąd w kodzie przy wpisywaniu zdania',e);
-  const Z=R.filter(r=>r.co==='zniknelo'),U=R.filter(r=>r.co==='ubylo'),G=new Map();for(const r of Z)for(const n of r.n.length?new Set(r.n):['?'])G.set(n,[...(G.get(n)||[]),r]);
-  const krotkie=L=>[...L].sort((x,y)=>x.q.length-y.q.length)[0],grupy=[...G].sort((x,y)=>y[1].length-x[1].length||(x[0]<y[0]?-1:1));
-  if(Z.length)powod(`Zniknęło bez słowa w ${ile(Z.length,'zdaniu','zdaniach','zdaniach')} z ${Q.length}`,[...grupy.slice(0,8).flatMap(([n,L])=>[`${n} (${L.length}):`,...wiersze(krotkie(L))]),...(grupy.length>8?[`oraz: ${skrot(grupy.slice(8).map(([n,L])=>`${n} (${L.length})`),40).join(', ')}`]:[])],Z.map(r=>r.q+r.n));
-  if(U.length)powod(`Ubyło kalorii w ${ile(U.length,'zdaniu','zdaniach','zdaniach')} z ${Q.length}`,[...U].sort((x,y)=>x.q.length-y.q.length).slice(0,5).flatMap(wiersze),U.map(r=>r.q));
-  const inne=['inne','posilek','ilosc','przybylo'].map(k=>[k,R.filter(r=>r.co===k).length]).filter(x=>x[1]);uwagi.push(inne.length?`Zdania, które wychodzą inaczej, ale niczego nie gubią: ${inne.map(([k,n])=>`${zdania.RODZAJE[k].toLowerCase()} ${n}`).join(', ')}`:`Zdania: ${Q.length} sprawdzonych, ${R.length?'poza powyższymi ':''}bez różnic`)}
+  const Z=K('zniknelo'),G=new Map();for(const r of Z)for(const n of r.n.length?new Set(r.n):['?'])G.set(n,[...(G.get(n)||[]),r]);const grupy=[...G].sort((x,y)=>y[1].length-x[1].length||(x[0]<y[0]?-1:1));
+  if(Z.length)powod(`Zniknęło bez słowa w ${ile(Z.length,'zdaniu','zdaniach','zdaniach')} z ${Q.length}`,[...grupy.slice(0,8).flatMap(([n,L])=>[`${n} (${L.length}):`,...wiersze(krotkie(L)[0])]),...(grupy.length>8?[`oraz: ${skrot(grupy.slice(8).map(([n,L])=>`${n} (${L.length})`),40).join(', ')}`]:[])],Z.map(r=>r.q+r.n));
+  for(const k of['ubylo','skok'])if(K(k).length)powod(`${zdania.RODZAJE[k]} w ${ile(K(k).length,'zdaniu','zdaniach','zdaniach')} z ${Q.length}`,[...krotkie(K(k)).slice(0,10).flatMap(wiersze),...(K(k).length>10?[`i jeszcze ${K(k).length-10}`]:[])],K(k).map(r=>r.q+r.n));
+  const inne=['inne','posilek','ilosc','przybylo'].filter(k=>K(k).length);uwagi.push(inne.length?`Zdania, które wychodzą inaczej, ale niczego nie gubią: ${inne.map(k=>`${zdania.RODZAJE[k].toLowerCase()} ${K(k).length}`).join(', ')}. Najczęściej: ${skrotem.slice(0,8).join('; ')}`:`Zdania: ${Q.length} sprawdzonych, ${R.length?'poza powyższymi ':''}bez różnic`)}
 
 (async()=>{const STARA=FOLD[1]?path.resolve(FOLD[1]):zSerwera();fs.mkdirSync(WYNIKI,{recursive:true});for(const f of fs.readdirSync(WYNIKI))if(Date.now()-fs.statSync(path.join(WYNIKI,f)).mtimeMs>14*864e5)fs.rmSync(path.join(WYNIKI,f),{recursive:true,force:true});
   const{vs,vn,mowa}=await naSucho(STARA,NOWA),wszystkie=zdania.wybrane(ma('wszystkie')),Q=mowa.length||ma('wszystkie')?wszystkie:wszystkie.filter((q,i)=>i%6===0); // rozumienie zdań bez zmian: wystarczy co szóste, sprawdza samo okno

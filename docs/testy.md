@@ -12,6 +12,8 @@ node tests/paragon-zdjecie.js
 node tests/etykieta.js light
 node tests/powitanie.js light
 node tests/zapis.js
+node tests/zapis-kawalki.js
+node tests/rok.js light
 node tests/cele.js
 node tests/progres.js
 node tests/sam-trening.js
@@ -27,6 +29,7 @@ node tests/liczba-palcem.js light
 node tests/przesun.js light
 node tests/zdanie.js
 node tests/zdanie-kcal.js
+node tests/wartosci.js
 node tests/dzien-zdaniem.js
 node tests/przyklady.js light
 node tests/dzien-lista.js

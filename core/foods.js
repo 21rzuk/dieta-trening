@@ -224,6 +224,7 @@ Chipsy ziemniaczane|536|6.5|34|50|30
 Paluszki słone|380|10|4|74|30
 Groszek ptysiowy|530|15|32|43|10
 Baton czekoladowy|488|8|24|59|50
+Snickers|481|8.6|22.5|60.5|50|1
 Sernik|300|8|17|28|120
 Makowiec|380|7|15|52|80
 Pierniki|400|5|8|72|30

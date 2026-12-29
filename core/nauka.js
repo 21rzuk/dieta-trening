@@ -7,9 +7,9 @@
    b) dwa razy bierzesz więcej, niż wypadało z celu, i trafiasz w rzadszą siatkę (60 zamiast 57,5): ta rzadsza siatka,
    c) trzy razy zostajesz przy ciężarze mimo kompletu powtórzeń, bo następnego nie ma na stosie: następny większy krok.
    Wartości trafiają tam, gdzie zawsze (settings.rx i settings.stp), a settings.nau[ćwiczenie] pamięta, od kiedy liczyć na nowo ({t}) i czego nie ruszać ({x:1}, po Cofnij). */
-import {num,nz,same} from './util.js?v=1.52.0';
-import {S,wsorted} from './state.js?v=1.52.0';
-import {MAIN,exReps,range,restDef,restFor,stepDef,stepFor,work} from './trening.js?v=1.52.0';
+import {num,nz,same} from './util.js?v=1.53.0';
+import {S,wsorted} from './state.js?v=1.53.0';
+import {MAIN,exReps,range,restDef,restFor,stepDef,stepFor,work} from './trening.js?v=1.53.0';
 export const KROKI=[5,2.5,2,1.25,1];
 const ILE=3,med=L=>{const s=[...L].sort((a,b)=>a-b),i=s.length>>1;return s.length%2?s[i]:(s[i-1]+s[i])/2};
 const stan=(n,co)=>((S.settings.nau||{})[nz(n)]||{})[co]||{};
@@ -27,7 +27,7 @@ export function nowyKrok(n){ // krok w kg pasujący do ciężarów, które ktoś
   if(stan(n,'k').x)return 0;const c=stepFor(n),L=ostatnie(n,'k').map(x=>({e:x.e,x:work(x.e)})).filter(o=>o.x&&o.x.w>0),T=L.slice(0,ILE);if(T.length<ILE)return 0;
   const W=T.map(o=>o.x.w);
   if(W.filter(w=>!na(w,c)).length>1){const k=KROKI.find(k=>W.every(w=>na(w,k)));if(k&&k!==c)return k}
-  const wyzej=L.slice(0,12).filter(o=>o.e.tw>0&&o.x.w>o.e.tw+1e-6),g=KROKI.find(k=>k>c&&L.slice(0,12).every(o=>na(o.x.w,k))); // komplet ciężarów na rzadszej siatce
+  const wyzej=L.slice(0,12).filter(o=>o.e.tw>0&&o.e.why!=='poprz'&&o.x.w>o.e.tw+1e-6),g=KROKI.find(k=>k>c&&L.slice(0,12).every(o=>na(o.x.w,k))); // komplet ciężarów na rzadszej siatce
   if(g&&wyzej.filter(o=>!na(o.e.tw,g)).length>1)return g;
   if(T.every(o=>o.e.tw>o.x.w+1e-6&&o.x.w===W[0]&&o.x.r>=range(exReps(o.e)).hi&&range(exReps(o.e)).hi>0))return[...KROKI].reverse().find(k=>k>c&&na(W[0],k))||0;
   return 0}

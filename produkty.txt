@@ -22070,7 +22070,7 @@
 5900512904405|Mleczny napój proteinowy UHT o wysokiej zawartości białka - smak waniliowy (Mlekovita)|57.4|7.5|1|4.5|265
 5901882110465|Suan tang|83|1.6|3.9|10.3|80
 5908310964324|Pasta (Polmak)|360|22|2.3|59
-5903719269643|Gold Whey (Kevin Levrone Signature Series)|383.3|76.7|4.7|14.3
+5903719269643|Gold Whey (Kevin Levrone)|383.3|76.7|4.7|14.3
 5902884493181|Kabanosy drobiowo-wieprzowe z serem (Wędzarnia smaku)|437|26|34|6.7
 5906425146642|Burger Sos (Develey)|285|1.6|25|12
 5900531005459|Serek Wiejski Mango Mięta (Piątnica)|110|8.6|4|10
@@ -38481,3 +38481,231 @@
 2852663001454|Makrela s pepřem (Nautica)|335|20.7|27.7|0
 5941021016074|Gingerbread (Heidi)|526.8|5.9|29|57
 4770265215568|Jogurt naturalny Grecka Amfora (Lato Pelne Slonca)|60|6|2.6|3.8
+4104420231658|Wafle z soczewicy z solą morską (Alnatura)|360|27|1|58
+5900500048593|Sok 100% Jabłko (Hortex)|43|0.1|0|10.6
+5906425120925|Ketchup łagodny (Develey)|93|1.7|0.5|19
+5906496131530|Sok 100% mandarynkowy (Swigo / HPP)|42|0.1|0.2|9.4|250
+4104420177390|Quinoa Mix (Alnatura)|366|15|5|62
+5908230537240|Stąd takie dobre Kabanosy klasyczne (Kaufland)|490|25|41|5.3
+28026099|Czerwony burak sok bezpośrednio tłoczony (Aldi)|37|1|0|8
+5903732000377|Sądecki Serek Ziarnisty (OSM Nowy Sącz)|99|12|5|0.9|150
+5907029009258|Beskidzkie paluszki (Aksam)|410|12|8.6|70|50
+5905784358048|Rodzynki luksusowe Jumbo (Carrefour)|316|4|2|72|25
+5903876114152|Boloński sos (Bona)|68|0.9|0.6|14
+5900335026889|Kawałek z łososia atlantyckiego ze skórą, pieczony (Superfish)|188|20|12|0
+4335619296794|Nektar marchew, jabłko, banan (Solevita)|32|0|0.1|7.8|250
+5908249972179|Bio CORN FLAKES (EkoWital)|372|6.7|2.2|79
+5902884499756|Pierniki W Mlecznej Czekoladzie (Deliss)|367.7|7.7|7.1|71|31
+5901588017846|Czekolada Mleczna z Nadzieniem o Smaku Truskawkowym (E. Wedel)|509.3|5|27.3|57.8|16.1
+2883550001509|Porcja fileta z pstrąga tęczowego łososiowego z pieprzem (Koral)|201|21|13|0
+5904194912369|Kuskus-Hummus Paprykowy (Kaufland)|194|6.1|8.8|21|220
+5904215181323|Polędwica zimnym dymem wędzona (Auchan)|138|26|3.5|0.5|80
+5900969001160|Twaróg półtłusty (SM Siedlce)|123|18|4|3.8|250
+5907465618021|Serek ręcznie wyrobiony (Smerk)|329|25|25|1
+4056489586739|Uszka z kapustą i grzybami (Lidl)|192|5.4|6.1|27.7
+5907569003730|Pszenica na kutię (Radix-Bis)|306|11.1|2.4|70.5
+5904031096597|Uszka z kapustą białą kiszoną, kapustą białą, pieczarkami i maślakiem zwyczajnym (Virtu)|188|5.3|4.1|31
+5900512905600|Skyr SBA mango-matcha (Mlekovita)|79|6.8|1.5|9.6
+5901154040315|Inka Barista Migdałowe|20|0.7|1.4|1
+5900488345127|Naleśniki z nadzieniem serowo-jagodowym (Smak Mak)|171|5.2|3.3|30
+5908215500030|Mąka pszenna tortowa typ 450 (Szadkowska)|343|10|1|73
+5904194012373|Sałatka Bulgur-Hummus (Kaufland)|174|5.1|9.5|15|220
+5907996363094|Mąka pszenna typ 650 (Żabczyńscy)|344|12.7|1.2|69.9
+5905784321493|Biszkopty w czekoladzie (Simple)|384|3.8|6.6|76|150
+5902768996401|Czekolada pitna (M.Pelczar)|563|7|36.2|50.9|50
+30016208|Szynka pieczona (Pikok)|190|24|10|1
+5906874605288|Bezalkoholowe American Pale Ale (Browar Za Miastem)|28|0.5|0.1|6.4|500
+5905784352138|Płatki z pełnego ziarna pszenicy (Carrefour)|360|9.7|2.7|79.7
+5902884499602|Pierniki w czekoladzie z nadzieniem owocowym (Dino)|400|6.1|10.6|66.7|33
+5902180130148|Ryż czarny (Sonko)|361|8.6|3.4|73
+5901218023759|Michałki z Hanki|510|9|28|52
+5900353702772|Michaszki kokos (Mieszko)|517|3.1|26|65|15
+5907604134115|Pieczywo pszenne (Weka)|257|7.6|1.3|53
+5900562731617|Szyneczka z fileta kurczaka (Sokoliki)|98|19|1.5|2
+5900757141511|Napój ze śliwek (Bracia Sadownicy)|31|0|0|7.4|275
+7901144133186|Gnocchi (Gusto hello)|184|5.6|0.9|38|140
+5900344028737|Salatka śledziowa (Lisner)|305.4|3.9|28.6|7.8
+5907431783821|Babka marmurkowa (Piekarnia Rostek)|463|7.2|27|47
+5905784354583|Wstążki makaron jajeczny (Extra)|367|12|2|75
+5900056016930|Pierniki w czekoladzie z nadzieniem o smaku różanym (Kopernik)|377|4.7|8.2|68|145
+5902020355069|Chleb Baltonowski (Piekarnia Karolina)|219|6.2|1.2|44.9
+5901696013525|Barszcz Ukraiński Zupy Świata (Jemy Jemy)|47|1.4|0.7|8.1
+59020578|PRYNCYTORIK Wafel (Dr Gerard)|536|5.6|31|57|28.5
+5905784329154|Masło ekstra (Simpl)|745|0.7|82|1
+5900168531383|Jogurt Truskawka Jabłko (Pilos Pure)|65|2.3|2.1|9.3
+6416453566026|Dumle (Fazer)|478|4.5|19|71
+0642461094190|Super Cola Mix (Swedish Candy)|333.3|3.3|0|76.7|30
+5903260269055|Kiełbasa wiejska pieczona (Kraina Wędlin Select)|184|25.2|9.2|0.4|25
+8052575092906|Nocciolata BIANCA (Rigoni di Asiago)|545|14.5|33|46
+4001163165717|Spód do pizzy (Henglein)|258|6.6|5|44
+5900303002259|Draże kokosowe (Agrohansa)|483|2.3|21|67
+5901948001287|Makowiec (Putka)|330|8.1|11|47
+30016415|Filet z indyka (Piratki)|117|21|3|1.6
+5904215138501|Filet Z Pstrąga (Auchan)|136|21|5.8|0
+5900907005472|Ogórki konserwowe krojone (Bracia Urbanek)|28|0.7|0.5|5.1
+5900775007868|Suszona kantalupa kawalki (Makar bakalie)|348|0|0|87
+5901588400358|Ptasie mleczko waniliowo czekoladowe (E. Wedel)|446.8|3.2|21.3|56.4|9.4
+5904358552981|Chipsy Nori prażone (House of Asia)|585|21|51|1.5
+5904215145820|Naleśniki z serem (Auchan)|183|7.7|2.6|33
+8805957017277|Spicy-chilli udon (All groo)|125|3.7|0.5|25|173
+5903312002319|Maasdam holenderski (Światowid)|348|25|27|0
+5900197034909|Jogurt pitny truskawkowy (Lidl)|74|6.4|1.3|9.2
+5907814660107|Chipsy bananowe (Bio Planet)|500|1.5|32|50
+5905617004609|Chipsy bananowe (Carrefour)|528|1.8|27.5|66.7
+5904716012805|Ser morski (Biedronka)|341.3|26|26|0|20.8
+4335619360631|Mięso mielone jagnięce|245|16.8|19.8|0
+5900303002198|Draże mleczne|461|5.2|16|74
+5907618159005|Kurki mrożone (Złote Runo)|19|3|0.2|1.4
+8721516370099|Popcorn czekoladowy (Tony's Chocolonely)|533|7.4|31|55
+5902893000547|Wysowianka oranżada|15|0|0|3.7
+3046920029759|Czekolada gorzka Extra Fine (Lindt)|592|10|55|14|10
+8000500426494|Nutella roślinna (Ferrero)|534|6.8|31.8|53.4
+5053990155354|Pringles Sour Cream & Onion|525|6|30|56|30|kwaśny śmietana krem cebula
+8000500309469|Kinder Choco Fresh|577|7.3|42.7|40.2|20.5
+4001724039112|Pizza Ristorante Mozzarella (Dr. Oetker)|201.6|10|7.2|22.9|355
+8000500217078|Nutella B-ready (Ferrero)|521|7.2|27|60.7|22
+4008400221021|Kinder Maxi|566|8.7|35|53.5|21
+8076809582643|Pesto z bazylią i cytryną (Barilla)|442|2.9|41|13|47.5
+8076809581868|Pesto z pistacjami (Barilla)|476|2.9|44|13|47.5
+8076809523547|Pesto Rosso (Barilla)|329|3.8|29|12
+4001724038870|Pizza Ristorante Quattro Formaggi (Dr. Oetker)|257|11|13|24|340
+4001724038993|Pizza Ristorante Tonno (Dr. Oetker)|232.4|9.9|10.4|23.4|355|pizza tuńczyk
+4001724039051|Pizza Ristorante Speciale (Dr. Oetker)|241.7|10.4|11.3|23.5|345
+4001724038931|Pizza Ristorante Funghi (Dr. Oetker)|227.1|7.9|11.5|22.2|365
+8000500408162|Mon Chéri (Ferrero)|455|3|20.3|52.8|10.5
+8000500426449|Kinder Cookies|535.3|6.2|29.9|58.7|17|ciastka herbatniki
+5053990106981|Pringles Cheesy Cheese|520|6.4|29|55|30|ser
+8000500467145|Kinder Ice Cream (lody)|197|3.8|12.8|16.5|100|lody śmietana krem
+4017100376108|Kipferl, rogaliki orzechowe (Bahlsen)|542|8.4|31|56|35
+7300400129206|Wasa Delicate Crackers z solą morską|436|9|13|68|30
+8712100849084|Magnum Double Caramel|338|3.2|20|36|88|karmel karmelowy
+4014400929065|Knoppers Nussriegel (baton orzechowy)|531|8.4|31.6|52.2|40
+40144580|Knoppers Nussriegel Dark (baton orzechowy)|538|8.4|33.5|49.4|40
+7300400481830|Wasa bezglutenowe z sezamem i solą morską|405|5.2|10.5|67.9|15.2
+7300400129640|Wasa Roggen Traditionell (żytnie)|336|10|2|60|13
+7300400129169|Wasa owies i sezam|333|13|5|46|10
+4014400901405|Merci mleczne czekoladki (Storck)|579|8.1|37.8|50.1|12.5
+4014400914245|Merci tabliczka mleczna (Storck)|578|7.1|38.2|50.6
+4014400933079|Merci Lovelies Creamy (Storck)|613|6.9|45.5|42.6|12
+8000500384664|Kinder Bueno lody w rożku|353.2|6.6|20.4|35.2|62
+90357350|Powerade Mountain Blast (Coca-Cola)|18|0|0|4.1|250
+5000189363069|After Eight|497|1.8|12.6|73.2|8.7
+8711000468128|Milka Choco Pads|50|1.9|1.9|5.8
+8711327666962|Sweet Mango Memories (Ben & Jerry's)|255|3.6|15|26|100|słodki mango
+8000500461051|Ferrero Rocher lody|257|3.3|18.1|20.3|63.5
+3415587128011|Peanut Butter Crunch (Häagen-Dazs)|328|8.5|22.8|21.3|86|orzeszki ziemne arachidowe masło chrupiący
+3415581153019|Pralines & Cream (Häagen-Dazs)|263|4|14.9|28.1|100|śmietana krem
+5000159516211|Snickers Protein|409|23|17|42|47
+5000159516198|Mars Protein|385|20|11|54|50
+5000159509633|Snickers White lody (Mars)|351|6.2|21|33|44.6
+8000500289877|Kinder Schoko-Bons White|577|10.3|38.3|47.3|5.8
+4000539670602|Lindt zajączek z gorzkiej czekolady (Gold Bunny)|565|7.1|39|43
+8712566328383|Magnum Classic patyczek|309|3.6|19|29|79
+8711327608153|Magnum White Chocolate Strawberry|286|3.9|16|30|100|biały czekolada czekoladowy truskawka truskawkowy
+7622300508661|Philadelphia Milka (serek czekoladowy)|286|6.4|13|35.8|30
+5410158510064|Milka Melo Cakes|425.1|4.5|14|69|16.6
+7622200009084|Milka z ciasteczkami (Schoko & Keks)|562|4.9|35|56|33.3
+7622202257520|Milka Luflée Alpejskie Mleko|542|6.5|32|56|22.5
+7622300291785|Milka truskawkowa|560|4|35|57|20
+8710604791069|Majonez wegański (Hellmann's)|619|0.5|68|3.7|15
+5201080113269|Musztarda ostra (Hellmann's)|106|3.9|4.6|9.5|5
+8711200344130|Ketchup (Hellmann's)|86|1.3|0.5|19|15
+4014400932133|Toffifee kokosowe (Storck)|524|5.4|29.9|58.5|8.3
+8000500423523|Kinder Happy Hippo kakaowy|593|6.7|38.6|53.6|20.7
+4062139025473|Pepsi Zero pomarańczowa|1.5|0|0|0.3|250
+4001686720660|Haribo Color-Rado|358|4.3|2.2|79|25.7
+4001686322536|Haribo żabki (Frösche)|345|5.8|0.5|79
+4001686322901|Haribo Phantasia|342|6.6|0.5|77
+8426617359850|Haribo Miami Fizz|360|0.9|1.2|86
+4014400901818|Nimm2 Lachgummi (żelki)|333|6.5|0.2|75.4|20
+8715700131139|Heinz Beanz, fasola w sosie pomidorowym|81|4.8|0.4|15.5
+8715700115801|Sos czosnkowy (Heinz)|371|1.9|35|11
+5000157140722|Sos algierski (Heinz)|456|1.3|42|18
+8715700417332|Sos trzy pieprze (Heinz)|421|1.9|40|13
+8715700112596|Ketchup Zero (Heinz)|40|1.6|0.1|5.9
+42114338|Müllermilch truskawkowa|64|3.2|1.4|9.5|100|mleko mleczny
+4025500286750|Ayran (Müller)|39|2.1|2.1|2.4|500
+4025500163082|Maślanka Reine Buttermilch (Müller)|38|3.4|0.6|4.2|500
+4025500272999|Mousse High Protein (Müller)|83|10.2|2.7|3.9
+4023600015195|High Protein ryż na mleku (Dr. Oetker)|85|7.5|1.5|10|200
+4023600013511|High Protein kaszka manna (Dr. Oetker)|81|7.5|1.5|9.1|200
+4023600013474|High Protein pudding czekoladowy (Dr. Oetker)|83|10|1.6|6.1
+4014500520575|High Protein pudding (Zott)|83|10.3|1.5|6.2|200|białko proteinowy budyń
+4014500520582|High Protein pudding waniliowy (Zott)|75|10|1.5|5.1|200
+4014500520179|High Protein pudding karmelowy (Zott)|75|10|1.4|5.2|200|białko proteinowy budyń
+5053990127665|Pringles Hot & Spicy|521|6.6|30|54|30
+5053990101535|Pringles Cheese & Onion|523|6.3|30|55|2|ser cebula
+5053990161935|Pringles Barbecue|523|6.3|30|55|6
+5053990107353|Pringles Salt & Vinegar|517.5|6|30|55|40
+5053990121922|Pringles Ketchup|519|6.2|30|54
+8711327663695|Magnum Double Cherry|299|2.8|14|38|71|wiśnia czereśnia
+8000430133172|Mozzarella z mleka bawolego mini (Galbani)|272|13|24|1|30
+8000430172010|Mascarpone (Galbani)|383|4|39|4
+8000430132564|Mozzarella (Galbani)|220|17|18|2|30
+5711953103780|Buko Balance serek (Arla)|190|7.8|16|3.3
+5711953103766|Buko śmietankowy serek (Arla)|252|4.5|25|3
+5711953103797|Buko z ziołami serek (Arla)|201|7.3|17|3.5
+1230000068017|Beyond Burger (Beyond Meat)|196|16|12|5.9|113
+5202390031861|Raclette plastry (Violife)|298|0.1|23|22
+5202390013836|Supreme Creamy serek (Violife)|244|0|24|8.1
+8719200203440|Vioblock, roślinne masło (Violife)|708|0.5|79|0.5
+8719200265097|Rama roślinne masło|530|0.5|59|0.5|10
+8719200038059|Lätta Original|356|0.5|39|1.8
+8719200236639|Lätta Extra Fit|271|0.5|28|4
+5411188300328|Alpro czekoladowe|61|3.1|1.8|7.9
+4104420260139|Alpro owsiane|39|0.6|1.4|6
+5411188122661|Alpro migdałowe bez cukru|13|0.5|1.1|0
+5411188119098|Alpro kokosowy jogurt|54|3.9|2.9|2.3
+5411188128588|Alpro Skyr bez cukru|60|5.8|3.4|0
+5411188130031|Alpro Plant Protein|57|5|2.9|2.5
+5411188137863|Alpro Protein pudding czekoladowy|95|10.2|2.9|6.5|200
+5000112514124|Fanta Exotic|26|0|0|6.3|330
+90486647|Red Bull arktyczna malina (Gletschereis)|45|0|0|11|250
+90446832|Red Bull kaktus|45|0|0|11|250
+90454981|Red Bull Purple Edition|44|0|0|10|250
+7622300479008|Mikado gorzka czekolada|468|6.4|18|66|25
+04237877|After Eight lody|428|2.3|12.5|74.1
+4008400122625|Giotto (Ferrero)|537|10.1|48.5|37|5.5
+4014400932959|Toffifee|541|11.1|27.8|55.6|8.3
+4018077242199|Chipsy z ciecierzycy (Lorenz)|426|13|13|62
+4018077004896|Double Crunch Peanuts (Lorenz)|533|15|36|34
+4017100298905|Hobbits, ciastka owsiane (Bahlsen)|471|8.2|20|62|34
+5410041030006|Tuc Original|482|8.3|19|67|30
+5449000098917|Coca-Cola Vanilla|45|0|0|11.2|100|cola wanilia waniliowy
+8000920401187|Calippo Lemon|85|0.5|0.5|21|100|cytryna cytrynowy lemoniada
+5000159561204|Mars Minis mix|437|4.2|15|71|18
+5411188137917|Alpro brzoskwinia|69|3.6|2.1|8.3
+5010029231526|Weetabix Chocolate|371|9.2|2|75|100|czekolada czekoladowy
+7315120019218|Ciastka owsiane (Ikea)|482|5.2|22|65|8
+7312082205017|Pieczywo chrupkie Leksands (Ikea)|350|8.9|1.6|60
+5941209024389|YoPro napój jogurtowy stracciatella (Danone)|59|8.3|0.5|5.3|300
+5411188115533|Alpro waniliowe|57|3|1.8|6.7
+5000157062673|Zupa krem pomidorowy (Heinz)|51|0.8|2.1|6.8|200
+0667803000707|Musztarda w proszku (Colman's)|560|29|42|12
+5760466776349|Buko Toskana serek (Arla)|179|7.3|14|5.3
+20055325|Mortadela (Italiamo)|303|15|27|0
+20037253|Parmezan tarty (Italiamo)|402|32.4|29.7|0
+20212933|Gelatelli Rocket, lody na patyku (Lidl)|73|0|0|18|60
+20548407|Sorbet mango (Gelatelli, Lidl)|103.3|0.5|0.1|25
+4335619215559|Lody pistacjowe Dubai Style (Gelatelli, Lidl)|191|3.9|5.5|31
+4056489423898|Twaróg chudy Quark (Pilos)|66|12|0.2|4.1|250
+20720261|Baton twarogowy (Pilos)|383.4|13.7|23.8|28.6
+4056489019213|Serek kremowy High Protein (Pilos)|89|10|0.3|11.5
+4056489918202|Tortilla (Tastino)|310|9.9|6.5|52|61.7
+20897291|Chleb amerykański tostowy (Tastino)|296|9.7|8.7|42.6|37.5
+20151690|Bułki do hot dogów (Tastino)|290|8.7|4.7|49.9|62.5
+20686192|Placek włoski (Italiamo)|269|8|3.9|49.7|115
+4056489152903|Kimchi (Vitasia)|53|1.3|0.3|10.5
+4056489961567|Makaron z edamame (Combino)|340|40.2|9.9|11.6
+4056489288596|Łubin w zalewie (Sol&Mar)|125|15.1|5.3|0.2
+4056489706090|Pita grecka (Eridanous)|260|8.6|3.4|47.5|80
+4056489541813|Tahini (Eridanous)|630|25.3|55.4|0.9
+8076800195019|Capellini nr 1 (Barilla)|359|13|2|71|80
+8076809585866|Protein+ Fusilli (Barilla)|354|20|1.7|63
+8076809585880|Protein+ Spaghetti (Barilla)|354|20|1.7|63
+8076809585873|Protein+ Penne (Barilla)|354|20|1.7|63|150
+8076808890015|Tortellini z szynką i serem (Barilla)|405|16|13|56|83
+8076809573252|Baiocchi (Barilla)|509|8|26|59|9.3
+8076809513388|Sos Arrabbiata (Barilla)|60|1.4|3.1|5.5
+8076809584548|Sos Bolognese (Barilla)|86|4.5|4.2|6.5
+8076809584531|Sos Amatriciana (Barilla)|90|3.8|5|6.5|150

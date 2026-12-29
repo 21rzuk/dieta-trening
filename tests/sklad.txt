@@ -326,7 +326,7 @@ surówka z buraków, ogórków i cebuli|burak=100;ogorek=150;cebula=60
 surówka z buraka, cebuli i pora|burak=100;cebula=60;por=100
 surówka z selera, jabłka i rodzynek|seler korzeniowy=100;jablko=364;rodzynki=30
 mięso / ryż / warzywa|mieso garmazeryjne=100;ryz bialy ugotowany=200;mieszanka warzyw mrozona=200
-jabłka / banany / batonik|jablko=364;banan=236;baton proteinowy=60
+jabłka / banany / batonik|jablko=364;banan=236;baton proteinowy=50
 kurczak/ryż/brokuł|piers z kurczaka pieczona=150;ryz bialy ugotowany=200;brokul=200
 kurczak/ryż|piers z kurczaka pieczona=150;ryz bialy ugotowany=200
 kawa / herbata|kawa czarna=250;herbata czarna=250

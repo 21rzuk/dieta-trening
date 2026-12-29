@@ -45,4 +45,6 @@ const jedz=(ile,j,od,d)=>`Z Diety: od dwóch tygodni jesz ok. ${ile}\u00a0${j} d
 export const zdanie=(f,od,d)=>f.k==='kcal'?jedz(zaokr(f.ile,50),'kcal',od,d)+' Przy chudnięciu tak bywa.':f.k==='bialko'?jedz(zaokr(f.ile,5),'g białka',od,d):
   f.k==='waga'?`Od trzech tygodni waga spada ok. ${lp(f.ile)}\u00a0kg tygodniowo. Gdy siła rosła, ${f.bylo>=.15?`spadała ok. ${lp(f.bylo)}\u00a0kg`:f.bylo<=-.15?'rosła':'stała w miejscu'}.`:
   f.k==='treningi'?`W ostatnich dwóch tygodniach ${f.ile?tr(f.ile):'ani jednego treningu'} przed dzisiejszym. Gdy siła rosła, było ok. ${Math.round(f.bylo)}.`:`Ostatnio między treningami minęło ${f.ile}\u00a0dni. Gdy siła rosła, najwyżej ${f.bylo}.`;
-export function dlaczego(w){const C=cele(w);if(!stoi(w,C))return'';const od=dobry(w,C),f=od&&fakty(w,od)[0];return f?zdanie(f,od,w.date):''} // jedno zdanie albo pusty tekst
+/* Zdania o jedzeniu, białku i wadze są schowane: na dwóch próbach (29 gru 2026) 8 z 9 osób (modeli) czytało je jako „jedz więcej”, co na redukcji jest złą podpowiedzią. Liczenie zostaje, włącza je dopisanie 'kcal', 'bialko', 'waga'. */
+export const POKAZ=new Set(['treningi','przerwa']);
+export function dlaczego(w){const C=cele(w);if(!stoi(w,C))return'';const od=dobry(w,C),f=od&&fakty(w,od).find(x=>POKAZ.has(x.k));return f?zdanie(f,od,w.date):''} // jedno zdanie albo pusty tekst

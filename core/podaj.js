@@ -36,7 +36,7 @@ const dz={
   0:a=>{const dni=a.slice(1,15).map(d=>{if(!Array.isArray(d))return;const name=tx(d[0],60),w=li(d[1],0,6),ex=d.slice(2,42).map(e=>{if(!Array.isArray(e))return;const n=tx(zNr(e[0]),80),s=li(e[1],1,30),p=tx(e[2],12);return n&&s&&{name:n,sets:Math.round(s),reps:POWT.test(p)?p:'10'}}).filter(Boolean);
       return name&&ex.length&&{name,...(w===null?{}:{d:Math.round(w)}),ex}}).filter(Boolean);return dni.length&&{t:'plan',dni}},
   1:a=>{const it=a.slice(2,62).map(i=>{if(!Array.isArray(i))return;const name=tx(i[0],90),[g,kcal,p,f,c]=[5000,10000,1000,1000,1000].map((m,k)=>li(i[k+1],0,m));return name&&[g,kcal,p,f,c].every(x=>x!==null)&&{name,g,kcal,p,f,c}}).filter(Boolean);
-    return it.length&&{t:'jedz',m:Math.round(li(a[1],0,3)??0),it}}};
+    return it.length&&{t:'jedz',m:Math.round(li(a[1],0,4)??0),it}}};
 export async function rozbierz(tekst){const m=JEST.exec(String(tekst||''));if(!m)throw new Zly('To nie jest kod ze Szlifu');
   let d=m[2];if(d.length>20000)throw new Zly('Za dużo danych w tym kodzie');if(d[0]!=='1')throw new Zly(/^[2-9A-Z]/i.test(d)?NOWSZA:'Tego kodu nie da się odczytać');
   if(m[1]==='p')try{d=decodeURIComponent(d)}catch(e){}

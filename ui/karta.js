@@ -5,14 +5,14 @@
    propozycje(k, m) to samo jako lista; calyDzien(k): wiersz „Cały dzień jak wczoraj” przy pustym dniu; wpiszProp(d) to akcja data-a="prop";
    poprawki(k, m): wiersz zmian po stuknięciu karty, popraw(d) to akcja data-a="pop"; nastepnyPosilek(k) mówi, który posiłek jest teraz (-1: nic więcej). */
 import {pl,r,shift,today,uid} from '../core/util.js?v=1.53.0';
-import {MEALS,S,day,naKolacje,tot} from '../core/state.js?v=1.53.0';
+import {MEALS,S,day,kolej,terazPos,tot} from '../core/state.js?v=1.53.0';
 import {BASE,foodAlts,jak,names,short} from '../core/foods.js?v=1.53.0';
 import {ileInnych,typowe,zamiast,zmiany} from '../core/typowe.js?v=1.53.0';
 import {kupione} from '../core/kupione.js?v=1.53.0';
 import {lodowka,opis} from '../core/lodowka.js?v=1.53.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},ost={},po=null,lp=[]; // ost: propozycje takie, jak narysowane; po: świeżo wpisana karta {k, m, ids, z: składnik do zamiany, byl: [było, jest] po każdej zamianie; „było” wraca jako podpowiedź tylko przy swoim „jest”}; lp: narysowane poprawki
-const TY=[0,1,2,3],Jak=k=>'J'+jak(k).slice(1);
+const TY=[0,1,2,3,4],Jak=k=>'J'+jak(k).slice(1);
 /* Na karcie ma być widać cały zestaw, więc nazwy są jak w mowie: „Kurczak, ryż, brokuł”. Sposób przygotowania, procenty i gramy widać na liście zaraz po stuknięciu. */
 const CECHA=/^(surow|such|ugotowan|gotowan|pieczon|smażon|duszon|grillowan|wędzon|panierowan|naturaln|śwież|domow|biał|żółt|czarn|pszenn|chud|półtłust|tłust|drobiow|kremow|mrożon|instant)(y|a|e|i)?$|%$/i;
 const DWA=/^(masło|hot|ice|(ptasi|czekoladow|młod|grzan|biał|bit|czarn|czerwon|zielon|żółt|suszon|wegańsk|kruch|dzik|domow|śwież|pieczon|smażon|gotowan|duszon|wędzon|kiszon|marynowan|mrożon|słodk|mał|duż|gorąc|zimn)(y|a|e|i|ie)) /i; // pierwsze słowo samo nic nie mówi
@@ -31,8 +31,8 @@ export function propozycje(k,m){ // [{l, tx, it, kcal}], najwyżej dwie
   return L.slice(0,2)}
 const zwykle=(m,k)=>{const D=Object.keys(S.days).filter(x=>x<k&&S.days[x].items.length&&!S.days[x].stol).sort().slice(-14);return D.length>0&&D.filter(x=>S.days[x].items.some(i=>i.meal===m)).length*2>=D.length}; // co najmniej co drugi dzień
 export function nastepnyPosilek(k=today(),h=new Date().getHours()){ // dziś: pierwszy pusty po ostatnim wpisanym i nie wcześniejszy niż pora dnia; dzień wstecz: pierwszy pusty, który ktoś zwykle je
-  const it=day(k).items,je=m=>it.some(i=>i.meal===m),dz=k===today(),ost=[2,1,0].find(je),od=dz?Math.max(ost==null?0:ost+1,h<11?0:naKolacje(h)?2:1):0;
-  for(let m=od;m<3;m++)if(!je(m)&&(dz||zwykle(m,k)))return m;
+  const it=day(k).items,je=m=>it.some(i=>i.meal===m),dz=k===today();
+  for(const m of dz?terazPos(k,h):kolej(k))if(m!==3&&!je(m)&&(dz||zwykle(m,k)))return m;
   return!je(3)&&zwykle(3,k)?3:-1}
 export function karta(k,m){const L=ost[m]=propozycje(k,m);if(!L.length)return'';
   return`<div class="tpk" role="group" aria-label="Propozycje">${L.map((t,j)=>`<button class="tpc" data-a="prop" data-k="${k}" data-m="${m}" data-j="${j}"${t.lod?' data-z="lod"':''} aria-label="${esc(`${t.l}: ${t.cz}, ${r(t.kcal)} kcal`)}"><b class="tl">${esc(t.l)}</b><span class="tx">${esc(t.tx)}</span><span class="tk"><b>${r(t.kcal)}<small>kcal</small></b><i aria-hidden="true">${U.znak}</i></span></button>`).join('')}</div>`}

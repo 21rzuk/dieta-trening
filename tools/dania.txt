@@ -1,4 +1,4 @@
-# Polskie dania domowe liczone z przepisów (tools/dania.js). Format: nazwa|porcja g|uzysk %|składnik gramy; ...
+# Polskie dania domowe liczone z przepisów (tools/dania.js). Format: nazwa|porcja g|uzysk %|składnik gramy; ...|szukaj (nieobowiązkowe)
 # Składniki to nazwy z BASE (core/foods.js) i core/podstawowe.js. Uzysk: waga gotowego dania jako % sumy surowych składników
 # (zupy ok. 90-95, pieczone mięso ok. 70-75, smażone kotlety ok. 80, kasze i makaron z wodą liczone z wodą).
 Zupa ogórkowa|350|92|Woda 1500; Ziemniaki surowe 400; Ogórek kiszony 300; Marchew surowa 120; Seler korzeniowy surowy 60; Por surowy 50; Śmietana 18% 150; Mąka pszenna 15; Masło 10; Koperek 10
@@ -282,3 +282,58 @@ Tequila sunrise|240|100|Tequila 45; Sok pomarańczowy 170; Syrop owocowy 15; Wod
 Sangria|200|100|Wino czerwone wytrawne 750; Sok pomarańczowy 250; Cukier 60; Pomarańcza 150; Jabłko 100
 Wściekły pies|60|100|Wódka 40; Syrop owocowy 15; Woda 5
 Babka ziemniaczana|250|80|Ziemniaki surowe 1000; Boczek wędzony surowy 150; Cebula surowa 150; Jajko 110; Mąka pszenna 40; Olej rzepakowy 20
+# Dania z „szukaj” na końcu są tylko w szukaniu: wpis zdaniem ich nie bierze, dopóki ktoś ich nie zje (inaczej „gorąca herbata” stawała się gorącą czekoladą).
+Jajecznica z szynką|180|92|Jajko 165; Szynka 40; Masło 10|szukaj
+Jajecznica z kiełbasą|200|90|Jajko 165; Kiełbasa śląska 60; Masło 8|szukaj
+Gorąca czekolada|200|95|Mleko 3,2% 200; Czekolada gorzka 45-59% 40; Cukier 5|szukaj
+Bitki schabowe w sosie|220|75|Schab surowy 600; Cebula surowa 150; Woda 300; Mąka pszenna 25; Olej rzepakowy 30|szukaj
+Bitki wołowe w sosie|220|72|Łopatka wołowa surowa 600; Cebula surowa 150; Woda 300; Mąka pszenna 25; Olej rzepakowy 30|szukaj
+Schab w sosie|220|76|Schab surowy 600; Woda 300; Śmietana 18% 100; Mąka pszenna 20; Olej rzepakowy 20; Cebula surowa 100|szukaj
+Tost z awokado|130|95|Chleb pszenno-razowy 60; Awokado 70; Sok z cytryny 3; Oliwa z oliwek 3|szukaj
+Tost z awokado i jajkiem|190|95|Chleb pszenno-razowy 60; Awokado 70; Jajko 55; Sok z cytryny 3; Oliwa z oliwek 3|szukaj
+Makaron z tuńczykiem|350|95|Makaron ugotowany 250; Tuńczyk w sosie własnym 80; Passata pomidorowa 90; Oliwa z oliwek 8; Cebula surowa 20|szukaj
+Makaron z łososiem|350|92|Makaron ugotowany 230; Łosoś hodowlany surowy 80; Śmietanka 30% 50; Szpinak surowy 30; Masło 5|szukaj
+Makaron z twarogiem|300|100|Makaron ugotowany 210; Twaróg półtłusty 80; Cukier 10; Masło 6|szukaj
+Makaron aglio e olio|300|98|Makaron ugotowany 270; Oliwa z oliwek 22; Czosnek 8; Natka pietruszki 4|szukaj
+Naleśniki z nutellą|180|100|Naleśniki (same) 140; Krem czekoladowo-orzechowy 40|szukaj
+Kotlet jajeczny|80|88|Jajko na twardo 400; Bułka tarta 60; Jajko 55; Szczypiorek 15; Olej rzepakowy 35|szukaj
+Szpinak z czosnkiem|150|70|Szpinak surowy 400; Masło 15; Czosnek 8; Śmietanka 30% 40|szukaj
+Surówka z kapusty pekińskiej|150|100|Kapusta pekińska surowa 400; Marchew surowa 80; Kukurydza z puszki 80; Majonez 40; Jogurt naturalny 60|szukaj
+Kotlet z kalafiora|90|82|Kalafior surowy 700; Jajko 110; Bułka tarta 90; Mąka pszenna 40; Cebula surowa 80; Olej rzepakowy 45|szukaj
+Kurczak w cieście|180|85|Pierś z kurczaka surowa 500; Mąka pszenna 100; Jajko 110; Mleko 2% 80; Olej rzepakowy 50|szukaj
+Chińska wołowina z warzywami|300|82|Łopatka wołowa surowa 500; Papryka czerwona surowa 200; Cebula surowa 120; Marchew surowa 120; Sos sojowy 45; Olej rzepakowy 30; Mąka ziemniaczana 15; Woda 120|szukaj
+Zalewajka|350|92|Woda 1300; Ziemniaki surowe 500; Mąka żytnia jasna 40; Kiełbasa śląska 200; Boczek wędzony surowy 60; Cebula surowa 80; Śmietana 18% 100|szukaj
+Zupa buraczkowa|350|92|Woda 1400; Burak surowy 500; Ziemniaki surowe 300; Marchew surowa 100; Śmietana 18% 150; Masło 10; Mąka pszenna 10|szukaj
+Zupa chrzanowa|350|92|Bulion drobiowy (rosół) 1300; Ziemniaki surowe 250; Chrzan tarty 80; Śmietana 18% 200; Mąka pszenna 20; Kiełbasa biała 150; Jajko na twardo 110|szukaj
+Fale Dunaju|120|88|Mąka pszenna 300; Cukier 280; Masło 450; Jajko 275; Kakao 20; Wiśnie 400; Mleko 3,2% 500; Mąka ziemniaczana 45; Czekolada gorzka 45-59% 100|szukaj
+Pleśniak|100|88|Mąka pszenna 450; Masło 230; Żółtko 80; Białko jaja 140; Cukier 220; Dżem 350; Kakao 15|szukaj
+Ciasto 3 bit|120|98|Herbatniki Maria 350; Kajmak (dulce de leche) 450; Mleko 3,2% 750; Budyń w proszku 80; Cukier 60; Masło 180; Śmietanka 30% 450; Czekolada gorzka 45-59% 40|szukaj
+Metrowiec|100|95|Mąka pszenna 300; Cukier 280; Jajko 275; Olej rzepakowy 120; Kakao 25; Mleko 3,2% 550; Masło 220; Mąka ziemniaczana 40; Czekolada gorzka 45-59% 100|szukaj
+Rolada z kurczaka z pieczarkami|180|76|Pierś z kurczaka surowa 600; Pieczarki surowe 250; Cebula surowa 80; Ser żółty gouda 80; Olej rzepakowy 25|szukaj
+Szynka w cieście francuskim|150|88|Ciasto francuskie 275; Szynka 300; Ser żółty gouda 80; Jajko 25|szukaj
+Bułka z pieczarkami|130|88|Mąka pszenna 500; Mleko 3,2% 250; Drożdże świeże 25; Masło 50; Pieczarki surowe 500; Cebula surowa 150; Olej rzepakowy 20|szukaj
+Jabłka pieczone z miodem|180|82|Jabłko 800; Miód 40; Orzechy włoskie 40; Rodzynki 30; Masło 10|szukaj
+Krewetki w maśle|150|82|Krewetki surowe 300; Masło 35; Czosnek 10; Natka pietruszki 5; Sok z cytryny 10|szukaj
+Nigiri z łososiem|35|100|Ryż biały ugotowany 20; Łosoś hodowlany surowy 14; Cukier 0.6; Ocet ryżowy 0.6|szukaj
+Sushi z łososiem i serkiem|240|100|Ryż biały ugotowany 130; Łosoś hodowlany surowy 50; Serek śmietankowy 35; Ogórek 25; Cukier 3|szukaj
+Pierogi z bobem|250|108|Mąka pszenna 500; Woda 280; Olej rzepakowy 20; Bób gotowany 600; Cebula surowa 150; Masło 40|szukaj
+Placek po zbójnicku|450|85|Placki ziemniaczane 500; Łopatka wołowa surowa 300; Papryka czerwona surowa 100; Cebula surowa 100; Przecier pomidorowy 80; Woda 200; Śmietana 18% 60; Olej rzepakowy 15|szukaj
+Kasza gryczana ze skwarkami|220|97|Kasza gryczana ugotowana 200; Boczek wędzony smażony 20; Cebula surowa 20|szukaj
+Herbata zimowa|300|100|Herbata czarna 260; Miód 15; Pomarańcza 25; Syrop owocowy 10|szukaj
+Proziaki|80|88|Mąka pszenna 500; Kefir 300; Jajko 55; Cukier 10|szukaj
+Bliny gryczane|60|85|Mąka gryczana 150; Mąka pszenna 150; Mleko 3,2% 400; Jajko 110; Drożdże świeże 15; Masło 40|szukaj
+Zupa ogonowa|350|90|Woda 1500; Łopatka wołowa surowa 400; Marchew surowa 150; Seler korzeniowy surowy 80; Cebula surowa 80; Mąka pszenna 25; Masło 25|szukaj
+Tortilla hiszpańska|200|82|Ziemniaki surowe 600; Jajko 330; Cebula surowa 150; Oliwa z oliwek 60|szukaj
+Enchilada|250|92|Tortilla pszenna 240; Pierś z kurczaka pieczona 300; Passata pomidorowa 250; Ser żółty gouda 120; Fasola czerwona z puszki 150; Cebula surowa 80; Olej rzepakowy 15|szukaj
+Wodzionka|350|97|Woda 1000; Chleb pszenno-razowy 200; Czosnek 15; Smalec 30|szukaj
+Hugo spritz|200|100|Prosecco 120; Syrop owocowy 20; Woda gazowana 60|szukaj
+Kiełbasa z grilla|120|82|Kiełbasa śląska 150|szukaj
+Chinkali|80|100|Mąka pszenna 500; Woda 250; Mięso mielone wieprzowe surowe 250; Wołowina mielona 20% 250; Cebula surowa 150; Woda 150|szukaj
+Ratatuj|250|78|Bakłażan surowy 400; Cukinia surowa 400; Papryka czerwona surowa 300; Pomidor 400; Cebula surowa 150; Oliwa z oliwek 45; Czosnek 10|szukaj
+Płatki owsiane z mlekiem|290|95|Płatki owsiane 50; Mleko 2% 250|szukaj
+Płatki kukurydziane z mlekiem|240|100|Płatki kukurydziane 40; Mleko 2% 200|szukaj
+Latte na mleku owsianym|300|100|Kawa czarna 60; Napój owsiany 240|szukaj
+Ciasto Snickers|120|92|Mąka pszenna 400; Masło 350; Cukier 150; Miód 40; Jajko 110; Kajmak (dulce de leche) 400; Orzeszki ziemne prażone 250; Mleko 3,2% 500; Mąka ziemniaczana 45|szukaj
+Kotlet z ciecierzycy|90|86|Ciecierzyca z puszki 480; Jajko 55; Bułka tarta 50; Cebula surowa 80; Olej rzepakowy 35|szukaj
+Ciasto zebra|90|88|Mąka pszenna 350; Cukier 250; Jajko 275; Olej rzepakowy 200; Woda 125; Kakao 20|szukaj
+Frittata|200|88|Jajko 330; Papryka czerwona surowa 100; Szpinak surowy 60; Ser żółty gouda 40; Cebula surowa 50; Oliwa z oliwek 15|szukaj

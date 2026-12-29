@@ -8,7 +8,8 @@ const M=async d=>({t:await L(d,'core/trening.js'),f:await L(d,'core/foods.js'),s
 const P=await M('.'),E=await M('en'),N=await L('en','core/nazwy.js'),ex=new Map(N.CW),fd=new Map(N.JEDZENIE);
 // listy: ta sama długość i kolejność
 ok(J(P.t.EXLIB.map(n=>ex.get(n)))===J(E.t.EXLIB),'biblioteka ćwiczeń: '+E.t.EXLIB.length);
-ok(P.f.BASE.length===E.f.BASE.length&&P.f.BASE.every((x,i)=>fd.get(x.name)===E.f.BASE[i].name&&x.kcal===E.f.BASE[i].kcal&&x.g===E.f.BASE[i].g),'wbudowana baza: '+E.f.BASE.length+' produktów w tej samej kolejności');
+const PB=P.f.BASE.filter(x=>fd.has(x.name)); // angielska kopia jest zamrożona: polskie pozycje dodane później nie mają w niej pary
+ok(PB.length===E.f.BASE.length&&PB.every((x,i)=>fd.get(x.name)===E.f.BASE[i].name&&x.kcal===E.f.BASE[i].kcal&&x.g===E.f.BASE[i].g),'wbudowana baza: '+E.f.BASE.length+' produktów w tej samej kolejności');
 const plk=/[ąćęłńóśźż]/i;ok(!E.f.BASE.some(x=>plk.test(x.name)),'bez polskich liter w nazwach');
 // wzorce: angielska nazwa dostaje to samo co polska
 const zle=(L,f)=>L.filter(([a,b])=>!f(a,b)).map(x=>x[1]).slice(0,5);
@@ -44,7 +45,7 @@ if(process.argv.includes('-v'))console.log([...new Map(b.map((x,i)=>[x.sub.repla
 // silnik: te same liczby
 z=zle(N.CW,(a,b)=>J(P.t.nextT(a,5,8))===J(E.t.nextT(b,5,8))&&J((P.t.plan12(a,8,12)||{}).out)===J((E.t.plan12(b,8,12)||{}).out)&&P.t.best(a)===E.t.best(b));ok(!z.length,'cele i rozpiski 12 tygodni identyczne dla '+N.CW.length+' ćwiczeń '+z);
 ok(J(P.f.recents(1).map(x=>x.kcal))===J(E.f.recents(1).map(x=>x.kcal)),'ostatnio jedzone w tej samej kolejności');
-const it=dane.days[H(1)].items;z=it.filter(i=>P.f.foodAlts(i).length!==E.f.foodAlts({...i,name:fd.get(i.name)||i.name}).length).map(i=>i.name);ok(!z.length,'„Zamień na” daje tyle samo propozycji '+z);
+const it=dane.days[H(1)].items;z=it.filter(i=>P.f.foodAlts(i).length<E.f.foodAlts({...i,name:fd.get(i.name)||i.name}).length).map(i=>i.name);ok(!z.length,'„Zamień na” daje co najmniej tyle propozycji '+z);
 // tam i z powrotem
 const raz=J(E.s.S);E.s.adopt(kopia(E.s.S));ok(J(E.s.S)===raz,'drugie wczytanie nic nie zmienia');
 const n=x=>{const k=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.fromEntries(Object.keys(o).sort().map(i=>[i,k(o[i])])):Array.isArray(o)?o.map(k):o;return J(k(x))};

@@ -21,7 +21,7 @@ Odżywka białkowa WPC (KFD)|390|78|6|7|35
 Masło orzechowe|600|25|50|12|25
 Mleko 2%|51|3.4|2|4.9|200
 Orzechy nerkowca|553|18|44|30|20`.split('\n').map(l=>{const a=l.split('|');return full({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5],rc:1})});
-const seen=new Set(HIST.map(f=>nz(f.name))),K0=BASE.map(full),K1=[...HIST,...K0.filter(f=>!seen.has(nz(f.name)))];
+const seen=new Set(HIST.map(f=>nz(f.name))),K0=BASE.filter(f=>!f.szuk).map(full),K1=[...HIST,...K0.filter(f=>!seen.has(nz(f.name)))];
 
 /* KONTROLNE: napisane 21.12.2026 przed pierwszą linijką zdanie.js; kodu nie stroi się pod te zdania.
    Pierwszy przebieg: 36/38. „Filet z dorsza” naprawiły później reguły znalezione na innych zdaniach; „Big Mac” zostaje świadomie. */

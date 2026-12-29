@@ -4,6 +4,7 @@ import {dshort,num,nz,pd,r,r1,same,shift,today} from './util.js?v=1.51.1';
 import {S} from './state.js?v=1.51.1';
 import {PODST,JEDN} from './podstawowe.js?v=1.51.1';
 import {DANIA} from './dania.js?v=1.51.1';
+import {SWIAT} from './swiat.js?v=1.51.1';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -438,13 +439,14 @@ Ogórek małosolny|12|0.7|0.1|2.2|80
 Młoda kapusta|25|1.3|0.1|5.8|150
 Kotlet sojowy suchy|321|49|1.4|20|25`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
 /* porcje domowe: [[etykieta, gramy], ...], np. [['szt.',118],['łyżka',15],['szklanka',250]]. Szukane po nazwie (nz), więc działają
-   też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE. */
+   też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE, a za nimi dania świata z USDA FNDDS (core/swiat.js). szuk: danie tylko do szukania; wpis zdaniem pozna je dopiero, gdy ktoś je zje. */
 const units=s=>s?s.split(';').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}):[];
 export const UNITS=new Map;
 for(const l of JEDN.split('\n')){const i=l.indexOf('|');UNITS.set(nz(l.slice(0,i)),units(l.slice(i+1)))}
 {const have=new Set(BASE.map(f=>nz(f.name)));
-  for(const l of DANIA.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}
-  for(const l of PODST.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);const u=units(a[6]);if(u.length)UNITS.set(k,u);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}}
+  for(const l of DANIA.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5],...(a[6]?{szuk:1}:{})})}
+  for(const l of PODST.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);const u=units(a[6]);if(u.length)UNITS.set(k,u);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}
+  for(const l of SWIAT.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5],szuk:1})}}
 export const unitsOf=name=>UNITS.get(nz(name))||[];
 /* te same produkty w posiłku: jeden wiersz ze sztukami; 2–4 sztuki jak stos kart, od 5 jeszcze liczba.
    W danych zostają osobne pozycje, więc sumy, kopie i „Jak wczoraj” działają jak dotąd. */

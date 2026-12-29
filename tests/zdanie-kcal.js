@@ -35,7 +35,7 @@ for(const[plik,min,co]of[['ilosci.txt',127,'ilości mówione zwykłym językiem'
     if(bl||uz.size<R0.length)zle.push(`${q} → ${r.map(x=>x.brak?`[? ${x.txt}]`:`${x.name} ${x.g} g`).join(' + ')}`)}
   for(const z of zle)console.log('     '+z);ok(n-zle.length>=min,`${co}: dobre ${n-zle.length} z ${n}`)}
 // Cała nazwa z listy wygrywa z „mową dookoła”, a „bez” w nazwie dotyczy tylko następnego słowa: każda nazwa w zdaniu z bananem
-{const zle=[],nz1=[...new Set(BASE.map(f=>f.name))];for(const n of nz1){const r=zdanie(`${n.toLowerCase()} 150 g, banan`,pusta),x=r.find(x=>!x.brak&&x.name===n);if(!(x&&Math.abs(x.g-150)<1&&r.length===2))zle.push(n)}
+{const zle=[],nz1=[...new Set(BASE.filter(f=>!f.szuk).map(f=>f.name))];for(const n of nz1){const r=zdanie(`${n.toLowerCase()} 150 g, banan`,pusta),x=r.find(x=>!x.brak&&x.name===n);if(!(x&&Math.abs(x.g-150)<1&&r.length===2))zle.push(n)}
   ok(zle.length<=31,`„X 150 g, banan”: ${nz1.length-zle.length} z ${nz1.length} nazw`);
   for(const n of ['Łosoś wędzony na zimno','Sernik na zimno','Frytki z piekarnika','Deser z tapioki','Udko z kurczaka bez skóry pieczone'])ok(!zle.includes(n),`„${n}” zostaje sobą`);
   // „brokułem” kończy się jak czasownik („zepsułem”), a nie może zniknąć po cichu; „makaron z obiadu 200 g” ma 200 g

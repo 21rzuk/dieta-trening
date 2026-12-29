@@ -554,6 +554,7 @@ const NWG={
   inaczej(){return NWG.trmow()},
   dania(x){return NWG.stol(x)},
   zwykle(x){return NWG.zdanie(x)},
+  spr(x){return NWG.zdanie(x)},
   resztki(x){return NWG.zdanie(x)},
   kuchnia(x){return NWG.zdanie(x)},
   zdanie(x){nwDod();const q=$('#q');q.value=x.q;q.dispatchEvent(new Event('input',{bubbles:true}));return'#q'},

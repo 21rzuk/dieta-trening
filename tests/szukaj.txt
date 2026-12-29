@@ -466,17 +466,13 @@ pica z szynką|^pizza|100|500
 lazanja|^lasagne|200|450
 kokakola|^cola|200|500
 czisburger|cheeseburger|80|300
-big mak|^big mac|150|300
 kapucha kiszona|^kapusta kiszona|50|250
-frytki z maka|^frytki.*mcdonald|80|250
 tortila|^tortilla|40|300
 plasterki sera|^ser zolty|15|60
 gołe ziemniaki|^ziemniaki|100|300
 zupkę|^zupa|200|450
 kurczak z piekarnika|kurczak.*pieczon|100|300
-karkówka z grilla|^karkowka grillowana|80|300
 ziemniaki puree|^puree|100|300
-szejk białkowy|^koktajl bialkowy|150|450
 żeberka w sosie|^zeberka w sosie|150|350
 jajka w majonezie|^jajka w majonezie|80|250
 kotlety z cukinii|^kotlet z cukinii|60|150

@@ -1,6 +1,6 @@
 /* PŁYTY: z historii treningów robi dyskografię. Bez DOM, bez zależności, bez losowości.
    Tytuł zależy tylko od tego treningu i wcześniejszych, więc nowa płyta nigdy nie zmienia tytułów starych. */
-import { zPamiecia } from './util.js?v=1.51.1';
+import { zPamiecia } from './util.js?v=1.52.0';
 
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
 const nz = zPamiecia(s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' '), 2000);

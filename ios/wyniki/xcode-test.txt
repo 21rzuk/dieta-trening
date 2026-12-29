@@ -4,62 +4,62 @@ Command line invocation:
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
 { platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
 { platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
-2026-12-29 17:37:21.191655+0000 UITests-Runner[6672:24574] [Default] Running tests...
-2026-12-29 17:37:21.331100+0000 UITests-Runner[6672:25366] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2026-12-29 17:37:21.372333+0000 UITests-Runner[6672:25359] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
-objc[6672]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108dac310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108550398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-29 18:00:41.639692+0000 UITests-Runner[7071:26818] [Default] Running tests...
+objc[7071]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106df0310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106d54398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
     t =      nans Interface orientation changed to Portrait
-Test Suite 'All tests' started at 2026-12-29 17:37:29.895.
-Test Suite 'UITests.xctest' started at 2026-12-29 17:37:29.895.
-Test Suite 'Pilot' started at 2026-12-29 17:37:29.895.
+Test Suite 'All tests' started at 2026-12-29 18:00:55.186.
+Test Suite 'UITests.xctest' started at 2026-12-29 18:00:55.187.
+Test Suite 'Pilot' started at 2026-12-29 18:00:55.188.
 Test Case '-[UITests.Pilot testPilot]' started.
-    t =     0.00s Start Test at 2026-12-29 17:37:29.898
-    t =     1.25s Set Up
-    t =     1.26s Open pl.szlif.test.Host
-    t =     1.26s     Launch pl.szlif.test.Host
-2026-12-29 17:37:33.633 xcodebuild[4806:19071] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
-2026-12-29 17:37:33.648 xcodebuild[4806:19071] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    12.20s         Setting up automation session
-    t =    16.14s         Wait for pl.szlif.test.Host to idle
-    t =    21.72s Requesting snapshot of accessibility hierarchy for app with pid 5488
-    t =    54.39s Requesting snapshot of accessibility hierarchy for app with pid 5488
-    t =    94.98s Waiting 3.0s for Any (First Match) to exist
-    t =    96.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =    96.05s         Checking existence of `Any (First Match)`
-    t =    98.26s             Requesting snapshot of accessibility hierarchy for app with pid 5488
-    t =    98.26s         Capturing element debug description
-    t =    98.27s     Checking existence of `Any (First Match)`
-    t =    98.27s         Requesting snapshot of accessibility hierarchy for app with pid 5488
-    t =    99.28s         Requesting snapshot of accessibility hierarchy for app with pid 5488
-    t =   100.33s         Requesting snapshot of accessibility hierarchy for app with pid 5488
-    t =   101.34s     Checking existence of `Any (First Match)` (retry 1)
-    t =   101.35s         Requesting snapshot of accessibility hierarchy for app with pid 5488
-    t =   102.37s         Requesting snapshot of accessibility hierarchy for app with pid 5488
-    t =   103.42s         Requesting snapshot of accessibility hierarchy for app with pid 5488
-    t =   104.44s     Checking existence of `Any (First Match)` (retry 2)
-    t =   104.44s         Requesting snapshot of accessibility hierarchy for app with pid 5488
-    t =   105.46s         Requesting snapshot of accessibility hierarchy for app with pid 5488
-    t =   106.47s         Requesting snapshot of accessibility hierarchy for app with pid 5488
-/Users/runner/work/dieta-trening/dieta-trening/ios/UITests/Pilot.swift:93: error: -[UITests.Pilot testPilot] : Failed to get matching snapshots: Error getting main window kAXErrorServerNotFound
-    t =   107.36s Tear Down
-Test Case '-[UITests.Pilot testPilot]' failed (107.986 seconds).
-Test Suite 'Pilot' failed at 2026-12-29 17:39:17.887.
-	 Executed 1 test, with 1 failure (0 unexpected) in 107.986 (107.992) seconds
-Test Suite 'UITests.xctest' failed at 2026-12-29 17:39:17.888.
-	 Executed 1 test, with 1 failure (0 unexpected) in 107.986 (107.993) seconds
-Test Suite 'All tests' failed at 2026-12-29 17:39:17.889.
-	 Executed 1 test, with 1 failure (0 unexpected) in 107.986 (107.994) seconds
-2026-12-29 17:40:09.422 xcodebuild[4806:19071] [MT] IDETestOperationsObserverDebug: 223.704 elapsed -- Testing started completed.
-2026-12-29 17:40:09.424 xcodebuild[4806:19071] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-29 17:40:09.424 xcodebuild[4806:19071] [MT] IDETestOperationsObserverDebug: 223.704 sec, +223.704 sec -- end
-
-Test session results, code coverage, and logs:
-	/tmp/dd/Logs/Test/Test-Pilot-2026.12.29_17-36-22-+0000.xcresult
-
-Failing tests:
-	Pilot.testPilot()
-
-** TEST EXECUTE FAILED **
-
-Testing started
-test skończony, kod 65, Tue Dec 29 17:40:16 UTC 2026
+    t =     0.00s Start Test at 2026-12-29 18:00:55.189
+2026-12-29 18:00:59.862 xcodebuild[5616:21550] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 18:00:59.870 xcodebuild[5616:21550] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.09s Set Up
+    t =     1.13s Open pl.szlif.test.Host
+    t =     1.13s     Launch pl.szlif.test.Host
+    t =    12.71s         Setting up automation session
+    t =    14.07s         Wait for pl.szlif.test.Host to idle
+    t =    19.13s Requesting snapshot of accessibility hierarchy for app with pid 5763
+    t =    79.44s Find the Application 'com.apple.mobilesafari'
+    t =    80.25s Find the Application 'com.apple.mobilesafari'
+    t =    83.69s Find the Application 'com.apple.mobilesafari'
+    t =    90.42s Find the Application 'com.apple.mobilesafari'
+    t =   111.86s Find the Application 'com.apple.mobilesafari'
+    t =   121.06s Requesting snapshot of accessibility hierarchy for app with pid 9859
+    t =   122.36s Requesting snapshot of accessibility hierarchy for app with pid 9859
+    t =   122.52s Find the Application 'com.apple.mobilesafari'
+    t =   122.98s Find the Application 'com.apple.mobilesafari'
+    t =   123.41s Find the Application 'com.apple.mobilesafari'
+    t =   123.82s Find the Application 'com.apple.mobilesafari'
+    t =   124.24s Find the Application 'com.apple.mobilesafari'
+    t =   124.69s Find the Application 'com.apple.mobilesafari'
+    t =   125.38s Find the Application 'com.apple.mobilesafari'
+    t =   125.85s Find the Application 'com.apple.mobilesafari'
+    t =   126.26s Find the Application 'com.apple.mobilesafari'
+    t =   126.68s Find the Application 'com.apple.mobilesafari'
+    t =   127.10s Find the Application 'com.apple.mobilesafari'
+    t =   127.53s Find the Application 'com.apple.mobilesafari'
+    t =   127.96s Find the Application 'com.apple.mobilesafari'
+    t =   128.35s Find the Application 'com.apple.mobilesafari'
+    t =   131.09s Requesting snapshot of accessibility hierarchy for app with pid 9859
+    t =   131.91s Requesting snapshot of accessibility hierarchy for app with pid 9859
+    t =   132.11s Find the Application 'com.apple.springboard'
+    t =   133.97s Find the Application 'com.apple.springboard'
+    t =   134.37s Find the Application 'com.apple.springboard'
+    t =   134.75s Find the Application 'com.apple.springboard'
+    t =   135.16s Find the Application 'com.apple.springboard'
+    t =   135.54s Find the Application 'com.apple.springboard'
+    t =   135.93s Find the Application 'com.apple.springboard'
+    t =   136.33s Find the Application 'com.apple.springboard'
+    t =   136.74s Find the Application 'com.apple.springboard'
+    t =   137.13s Find the Application 'com.apple.springboard'
+    t =   137.54s Find the Application 'com.apple.springboard'
+    t =   137.92s Find the Application 'com.apple.springboard'
+    t =   138.33s Find the Application 'com.apple.springboard'
+    t =   138.74s Find the Application 'com.apple.springboard'
+    t =   139.13s Find the Application 'com.apple.springboard'
+    t =   139.51s Find the Application 'com.apple.springboard'
+    t =   139.89s Find the Application 'com.apple.springboard'
+    t =   140.27s Find the Application 'com.apple.springboard'
+    t =   140.65s Find the Application 'com.apple.springboard'
+    t =   141.05s Find the Application 'com.apple.springboard'

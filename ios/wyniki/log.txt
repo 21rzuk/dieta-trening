@@ -1,6 +1,8 @@
-172.4 Error: strona 8123 się nie zgłasza
-172.8 procesy ["1453 webbookmarksd","1561 SafariBookmarksSyncAgent","5488 MobileSafari","5493 webprivacyd","5496 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuV2ViS2l0LldlYkNvbnRlbnQifQ==","5498 com.apple.WebKit.Networking -LaunchArguments eyJ0eXBlIjo4LCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuV2ViS2l0Lk5ldHdvcmtpbmcifQ==","5499 com.apple.WebKit.GPU -LaunchArguments eyJ0eXBlIjo4LCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuV2ViS2l0LkdQVSJ9","5504 com.apple.Safari.SafeBrowsing.Service","5511 com.apple.Safari.History","5512 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuV2ViS2l0LldlYkNvbnRlbnQifQ==","5551 com.apple.Safari.SearchHelper","7548 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5XZWJLaXQuV2ViQ29udGVudCIsImVuaGFuY2VkU2VjdXJpdHkiOmZhbHNlfQ==","7555 com.apple.WebKit.GPU -LaunchArguments eyJ0eXBlIjo4LCJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5XZWJLaXQuR1BVIiwiZW5oYW5jZWRTZWN1cml0eSI6ZmFsc2V9","7559 com.apple.WebKit.Networking -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5XZWJLaXQuTmV0d29ya2luZyIsImVuaGFuY2VkU2VjdXJpdHkiOmZhbHNlLCJ0eXBlIjo4fQ=="]
-233.5 PRZERWANE Error: palec milczy: {"op":"znajdz","app":"com.apple.mobilesafari","r":".*(More|Share|Page Menu).*","ms":3}
-    at Timeout._onTimeout (/Users/runner/work/dieta-trening/dieta-trening/ios/pilot.js:27:135)
-    at listOnTimeout (node:internal/timers:685:17)
-    at process.processTimers (node:internal/timers:618:7)
+1.1 curl Error: Command failed: curl -s -o /dev/null -w '%{http_code} %{remote_ip}' http://localhost:8123/
+59.3 BŁĄD 8123 Error: strona 8123 się nie zgłasza
+218.4 strona ["http://localhost:8124/",true,true,true,true,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"]
+225.3 dymek [{"t":"Zamknij","y":94,"x":364,"id":"","w":44,"h":44,"typ":9}]
+257.5 więcej [{"x":344,"t":"More","h":48,"typ":9,"id":"MoreMenuButton","w":48,"y":816}]
+274.3 BŁĄD 8124 Error: nie ma: com.apple.mobilesafari Add to Home Screen
+280.6 ikony []
+286.9 ikona: Error: nie ma: com.apple.springboard Szlif

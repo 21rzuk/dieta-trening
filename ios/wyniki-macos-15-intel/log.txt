@@ -41,3 +41,17 @@
 3404.6 WYNIK 3 | potem bez sieci | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":16817}
 3425.8 WYNIK 3 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":16089}
 3425.8 WYNIK 3 | nowa wersja | jest 1.53.0 po 0 s
+3510.0 --- 4. przejście z 1.52.0, serwer milczy na wszystko
+3510.7 serwuję claude/wersja-1520 5408b40
+3548.1 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+3578.4 WYNIK 4 | przejście z 1.52.0, serwer milczy na wszystko | PRZERWANE Command failed: git fetch -q --depth 1 origin claude/nastepna
+fatal: unable to access 'https://github.com/21rzuk/dieta-trening/': Could not resolve host: github.com
+
+3672.5 --- 5. nowa wersja bez sieci
+3696.1 serwuję claude/nastepna a11c73f
+3747.2 telefon claude/nastepna {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.54.0":99},"baza":["2026-12-29"],"skaner":true}}
+3751.3 pamięć {"dieta-trening-v2":{"kod":{"1.54.0":99},"baza":["2026-12-29"],"skaner":true}}
+3851.6 WYNIK 5 | otwarcie | {"strona":"milczy","ms":94995}
+3893.9 WYNIK 5 | posiłek zdaniem | Error: strona się nie zgłasza
+3933.9 WYNIK 5 | duża baza | Error: strona się nie zgłasza
+3973.9 WYNIK 5 | nowa wersja bez sieci | PRZERWANE strona się nie zgłasza

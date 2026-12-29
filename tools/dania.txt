@@ -73,7 +73,7 @@ Kluski śląskie|250|100|Ziemniaki gotowane 1000; Mąka ziemniaczana 250
 Pyzy z mięsem|250|80|Ziemniaki surowe 800; Ziemniaki gotowane 400; Mąka ziemniaczana 100; Mięso mielone wieprzowe surowe 300; Cebula surowa 80
 Knedle ze śliwkami|250|100|Ziemniaki gotowane 800; Mąka pszenna 250; Jajko 55; Śliwka 500; Cukier 40; Masło 30; Bułka tarta 30
 Kluski na parze|200|100|Mąka pszenna 500; Mleko 2% 250; Jajko 55; Drożdże 0; Masło 30; Cukier 20
-Łazanki z kapustą|300|90|Makaron suchy 300; Woda 600; Kapusta kiszona 500; Kapusta biała surowa 300; Boczek wędzony surowy 150; Cebula surowa 150; Olej rzepakowy 20
+Łazanki z kapustą|350|90|Makaron suchy 300; Woda 600; Kapusta kiszona 500; Kapusta biała surowa 300; Boczek wędzony surowy 150; Cebula surowa 150; Olej rzepakowy 20
 Makaron z serem i cukrem|300|100|Makaron ugotowany 600; Twaróg półtłusty 250; Cukier 40; Masło 20
 Makaron z truskawkami|300|100|Makaron ugotowany 500; Truskawki 300; Śmietana 18% 150; Cukier 40
 Ryż z jabłkami (zapiekany)|250|95|Ryż biały długoziarnisty ugotowany 600; Jabłko 500; Cukier 50; Masło 30; Cynamon 3
@@ -103,7 +103,7 @@ Pasta z tuńczyka|50|100|Tuńczyk w sosie własnym 200; Serek śmietankowy 100; 
 Pasta z makreli|50|100|Makrela wędzona 200; Twaróg półtłusty 100; Majonez 30; Cebula surowa 30
 Twarożek ze szczypiorkiem|100|100|Twaróg półtłusty 250; Śmietana 18% 60; Rzodkiewka 60; Szczypiorek 15
 Sałatka śledziowa (pod pierzynką)|200|100|Śledź marynowany 300; Ziemniaki gotowane 300; Marchew gotowana 200; Burak gotowany 200; Jajko na twardo 110; Majonez 150
-Sałatka makaronowa z kurczakiem|300|100|Makaron ugotowany 400; Pierś z kurczaka grillowana 250; Kukurydza z puszki 150; Papryka czerwona surowa 150; Majonez 100; Jogurt naturalny 100
+Sałatka makaronowa z kurczakiem|250|100|Makaron ugotowany 400; Pierś z kurczaka grillowana 250; Kukurydza z puszki 150; Papryka czerwona surowa 150; Majonez 100; Jogurt naturalny 100
 Ziemniaki gotowane z koperkiem|250|100|Ziemniaki gotowane 1000; Masło 30; Koperek 10
 Puree ziemniaczane|200|100|Ziemniaki gotowane 1000; Mleko 2% 150; Masło 40
 Ziemniaki opiekane|200|80|Ziemniaki surowe 1000; Olej rzepakowy 40; Papryka słodka mielona 5
@@ -254,7 +254,7 @@ Kwaśnica|350|92|Woda 1500; Kapusta kiszona 500; Żeberka wieprzowe surowe 300; 
 Zupa owocowa|350|95|Woda 1200; Wiśnie 500; Cukier 90; Śmietana 18% 120; Makaron suchy 80; Mąka ziemniaczana 15
 Gazpacho|300|100|Pomidor 700; Ogórek ze skórką 200; Papryka czerwona surowa 150; Cebula surowa 40; Oliwa z oliwek 35; Chleb pszenny 50
 Langosz|250|92|Mąka pszenna 500; Mleko 2% 150; Woda 150; Drożdże świeże 20; Olej rzepakowy 90; Śmietana 18% 250; Ser żółty gouda 200
-Sałatka owocowa|200|100|Jabłko 100; Banan 100; Pomarańcza 100; Kiwi 60; Winogrona 60
+Sałatka owocowa|150|100|Jabłko 100; Banan 100; Pomarańcza 100; Kiwi 60; Winogrona 60
 Club sandwich|280|100|Chleb tostowy 85; Pierś z kurczaka pieczona 70; Boczek wędzony smażony 20; Majonez 20; Pomidor 40; Sałata lodowa 20; Jajko na twardo 25
 Napoleonka|120|100|Ciasto francuskie 35; Mleko 3,2% 60; Cukier 13; Żółtko 7; Mąka ziemniaczana 5; Masło 7
 Wuzetka|120|92|Mąka pszenna 130; Kakao 30; Jajko 220; Cukier 220; Śmietanka 30% 600; Dżem 100; Czekolada gorzka 45-59% 80

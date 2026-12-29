@@ -9,3 +9,14 @@
 2811.7 napisy dodaj 6:47@74,33 | Add to Home Screen@201,112 | Add@353,112 | Szlifl@108,182 | http://localhost:8123/@170,233 | Open as Web App@87,320 | An icon will be added to your Home Screen so you can@185,359 | quickly access this website.@104,376 | "Szlif"@66,564 | e@102,613 | t@181,611 | У@220,616 | U@259,614 | i@300,610 | a@41,668 | S@82,668 | d@121,666 | f@162,663 | 9@200,670 | h@240,665 | J@278,667 | Z@82,721 | V@199,721 | b@240,719 | n@278,721 | 123@52,774
 2834.9 ikona []
 2834.9 WYNIK 8 | ikona na ekranie początkowym | PRZERWANE ikona nie powstała
+2841.8 --- 1. przejście z 1.52.0, dobra sieć
+2843.0 serwuję claude/wersja-1520 5408b40
+2888.4 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+2890.8 serwuję claude/nastepna 2e3eafb
+2927.3 WYNIK 1 | otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":28088}
+2928.2 WYNIK 1 | nowa wersja | jest 1.53.0 po 1 s
+2948.5 pamięć {"dieta-trening-v2":{"kod":{"1.52.0":39,"1.53.0":134},"baza":["2026-12-29"],"skaner":true}}
+2975.8 WYNIK 1 | potem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20338}
+2987.1 WYNIK 1 | posiłek zdaniem | jest po 7 ms
+2989.3 WYNIK 1 | duża baza | jest po 7 ms
+2994.8 WYNIK 1 | trening | seria zapisana

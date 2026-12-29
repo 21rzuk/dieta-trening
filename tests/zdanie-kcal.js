@@ -34,8 +34,8 @@ for(const[plik,min,co]of[['ilosci.txt',127,'ilości mówione zwykłym językiem'
     for(const c of l.slice(k+1).split(';')){const[re,g]=c.split('='),x=R0.find(x=>!uz.has(x)&&new RegExp(re).test(nz(x.name)));if(!x||g&&(x.g>g*1.3||x.g<g/1.3))bl=true;if(x)uz.add(x)}
     if(bl||uz.size<R0.length)zle.push(`${q} → ${r.map(x=>x.brak?`[? ${x.txt}]`:`${x.name} ${x.g} g`).join(' + ')}`)}
   for(const z of zle)console.log('     '+z);ok(n-zle.length>=min,`${co}: dobre ${n-zle.length} z ${n}`)}
-// Cała nazwa z listy wygrywa z „mową dookoła”, a „bez” w nazwie dotyczy tylko następnego słowa: każda nazwa w zdaniu z bananem
-{const zle=[],nz1=[...new Set(BASE.filter(f=>!f.szuk).map(f=>f.name))];for(const n of nz1){const r=zdanie(`${n.toLowerCase()} 150 g, banan`,pusta),x=r.find(x=>!x.brak&&x.name===n);if(!(x&&Math.abs(x.g-150)<1&&r.length===2))zle.push(n)}
+// Cała nazwa z listy wygrywa z „mową dookoła”, a „bez” w nazwie dotyczy tylko następnego słowa: każda nazwa w zdaniu z bananem (ta sama ugotowana rzecz pod drugą nazwą i z tymi samymi liczbami też jest dobra)
+{const zle=[],bl=n=>BASE.filter(f=>f.name===n).map(f=>[f.kcal,f.p,f.f,f.c].join())[0],nz1=[...new Set(BASE.filter(f=>!f.szuk).map(f=>f.name))];for(const n of nz1){const r=zdanie(`${n.toLowerCase()} 150 g, banan`,pusta),x=r.find(x=>!x.brak&&(x.name===n||bl(x.name)===bl(n)&&/ ugotowan/.test(n)&&/ ugotowan/.test(x.name)));if(!(x&&Math.abs(x.g-150)<1&&r.length===2))zle.push(n)}
   ok(zle.length<=31,`„X 150 g, banan”: ${nz1.length-zle.length} z ${nz1.length} nazw`);
   for(const n of ['Łosoś wędzony na zimno','Sernik na zimno','Frytki z piekarnika','Deser z tapioki','Udko z kurczaka bez skóry pieczone'])ok(!zle.includes(n),`„${n}” zostaje sobą`);
   // „brokułem” kończy się jak czasownik („zepsułem”), a nie może zniknąć po cichu; „makaron z obiadu 200 g” ma 200 g

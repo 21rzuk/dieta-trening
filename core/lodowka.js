@@ -8,7 +8,7 @@ import {nz,r,shift,today} from './util.js?v=1.52.0';
 import {S,day,tot} from './state.js?v=1.52.0';
 import {grp,recents,short,stt} from './foods.js?v=1.52.0';
 import {bandOf} from './cele.js?v=1.52.0';
-import {kupione} from './paragon.js?v=1.52.0';
+import {kupione} from './kupione.js?v=1.52.0';
 
 /* ---------- co czym jest w posiłku ----------
    rola(nazwa) = [rola, najmniej, zwykle, najwięcej, krok, nazwa sztuki?]. Przy sztukach krok to jedna sztuka.

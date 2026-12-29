@@ -8,7 +8,7 @@ import {pl,r,shift,today,uid} from '../core/util.js?v=1.52.0';
 import {MEALS,S,day,tot} from '../core/state.js?v=1.52.0';
 import {BASE,foodAlts,jak,names,short} from '../core/foods.js?v=1.52.0';
 import {ileInnych,typowe,zamiast,zmiany} from '../core/typowe.js?v=1.52.0';
-import {kupione} from '../core/paragon.js?v=1.52.0';
+import {kupione} from '../core/kupione.js?v=1.52.0';
 import {lodowka,opis} from '../core/lodowka.js?v=1.52.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},ost={},po=null,lp=[]; // ost: propozycje takie, jak narysowane; po: świeżo wpisana karta {k, m, ids, z: składnik do zamiany}; lp: narysowane poprawki

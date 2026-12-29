@@ -3,7 +3,7 @@
    Własne słowa działu treningu, bez porad zdrowotnych. Jedna część ma w pliku najwyżej 100 znaków, cały opis na ekranie najwyżej 230. Nowe ćwiczenie w core/cwiczenia.js musi mieć tu wiersz.
    To ok. 30 KB, dlatego plik wczytuje się dopiero po stuknięciu w opis, a nie przy otwarciu. */
 const T=`
-Wyciskanie sztangi na ławce|Połóż się, oczy pod sztangą, stopy na podłodze. Złap ją trochę szerzej niż barki i zdejmij.|Zbliż łopatki do siebie, opuść sztangę do dolnej części klatki i wypchnij w górę.|odbijanie sztangi od klatki i odrywanie bioder od ławki
+Wyciskanie sztangi na ławce|Połóż się, oczy pod sztangą, stopy na ziemi. Zbliż łopatki, złap sztangę trochę szerzej niż barki.|Zdejmij sztangę, opuść ją do dolnej części klatki i wypchnij w górę.|odbijanie od klatki i odrywanie bioder od ławki
 Wyciskanie hantli na skosie|Podnieś oparcie o około 30 stopni i oprzyj plecy, hantle trzymaj nad klatką.|Opuść je po bokach górnej części klatki, potem wypchnij nad barki.|za stromy skos, przez który pracują głównie barki
 Wyciskanie żołnierskie (OHP)|Stań prosto, sztanga leży z przodu na barkach, dłonie tuż obok nich.|Napnij brzuch i pośladki, wypchnij sztangę nad głowę, blisko twarzy, i opuść na barki.|mocne wyginanie pleców do tyłu
 Rozpiętki na maszynie|Usiądź tak, by uchwyty były na wysokości klatki, plecy przy oparciu.|Zbliż ręce przed sobą, łokcie lekko ugięte, i wracaj powoli.|barki idą do przodu, a plecy odklejają się od oparcia
@@ -11,17 +11,17 @@ Pompki na poręczach|Oprzyj się na poręczach na prostych rękach, barki trzyma
 Wznosy bokiem|Stań prosto, hantle po bokach, łokcie lekko ugięte.|Unieś ręce na boki do wysokości barków i opuść je powoli.|zarzucanie hantli tułowiem, bo są za ciężkie
 Prostowanie ramion na wyciągu|Stań przodem do wyciągu z drążkiem u góry, złap go od góry, łokcie trzymaj przy bokach.|Wyprostuj ręce w dół i wróć, aż przedramiona będą trochę powyżej poziomu.|łokcie odchodzą od boków i pomaga cały tułów
 Wyciskanie francuskie|Połóż się na ławce, sztangę trzymaj na prostych rękach nad barkami.|Zginaj tylko łokcie, opuść sztangę w stronę czoła i wyprostuj ręce.|łokcie rozjeżdżają się na boki
-Martwy ciąg|Stań przy sztandze na podłodze, stopy do połowy pod nią, ugnij nogi i złap ją obok łydek.|Wyprostuj plecy, napnij brzuch i wstań, odpychając się nogami. Odłóż ją tak samo.|sztanga odsuwa się od nóg, a plecy się zaokrąglają
+Martwy ciąg|Stań przy sztandze, stopy do połowy pod nią, ugnij nogi i złap ją obok łydek.|Wyprostuj plecy, napnij brzuch i wstań, odpychając się nogami. Odłóż tak samo.|sztanga daleko od nóg i zaokrąglone plecy
 Podciąganie na drążku|Zawiśnij na drążku, wnętrze dłoni do przodu, dłonie trochę szerzej niż barki.|Ściągnij łopatki w dół i podciągnij się, aż broda minie drążek.|machanie nogami i opuszczanie się tylko do połowy
 Wiosłowanie sztangą|Pochyl się co najmniej o 45 stopni, plecy proste, nogi lekko ugięte, sztanga wisi na rękach.|Przyciągnij sztangę do pępka, łokcie prowadź do tyłu, i opuść powoli.|prostowanie się przy każdym powtórzeniu
-Wiosłowanie hantlem*|Oprzyj lewą dłoń i lewe kolano na ławce, plecy proste, hantel wisi w prawej ręce.|Przyciągnij hantel do biodra, łokieć blisko ciała, i opuść do prostej ręki.|skręcanie całego tułowia, żeby dźwignąć więcej
+Wiosłowanie hantlem*|Oprzyj lewą dłoń i lewe kolano na ławce, plecy proste, hantel wisi w prawej ręce.|Przyciągnij hantel do biodra, łokieć blisko ciała, i opuść do prostej ręki.|skręcanie tułowia przy podnoszeniu
 Ściąganie drążka wyciągu|Usiądź, uda pod wałkiem, złap drążek trochę szerzej niż barki.|Wypnij klatkę i ściągnij drążek do jej górnej części, potem wróć powoli.|odchylanie się daleko do tyłu i szarpanie
 Face pull|Ustaw linę wyciągu na wysokości twarzy, złap jej końce i cofnij się o krok.|Przyciągnij ją do twarzy, łokcie wysoko, na końcu rozsuń dłonie na boki.|za duży ciężar i ciągnięcie całym ciałem
 Uginanie ramion ze sztangą|Stań prosto, sztanga przy udach, dłonie od dołu na szerokość barków.|Zegnij łokcie i unieś sztangę do klatki, potem opuść do prostych rąk.|bujanie tułowiem i wysuwanie łokci do przodu
 Uginanie ramion z hantlami|Stań prosto, hantle po bokach, łokcie przy ciele.|Zginaj łokcie i obracaj dłonie ku górze, aż hantle będą przy barkach, potem opuść powoli.|bujanie się i opuszczanie rąk tylko do połowy
 Przysiad ze sztangą|Weź sztangę ze stojaka na górę pleców, stopy na szerokość barków, palce lekko na zewnątrz.|Zejdź tak nisko, jak umiesz z prostymi plecami, i wstań, pchając całą stopą.|pięty się odrywają, a kolana schodzą do środka
-Przysiad bułgarski*|Stań tyłem do ławki i oprzyj na niej jedną stopę, drugą wysuń do przodu.|Zegnij przednią nogę, aż tylne kolano będzie tuż nad podłogą, i wypchnij się w górę.|przednia stopa za blisko ławki, przez co odrywa się pięta
-Wypychanie na suwnicy|Usiądź, oprzyj całe plecy i biodra, stopy połóż na platformie na szerokość barków.|Odblokuj platformę, opuść ją, aż kolana zbliżą się do klatki, i wypchnij całą stopą.|biodra odrywają się od siedziska na dole
+Przysiad bułgarski*|Stań tyłem do ławki i oprzyj na niej jedną stopę, drugą wysuń do przodu.|Zegnij przednią nogę, aż tylne kolano będzie tuż nad podłogą, i wypchnij się w górę.|przednia stopa za blisko ławki
+Wypychanie na suwnicy|Usiądź, oprzyj całe plecy i biodra, stopy połóż na platformie na szerokość barków.|Wypchnij platformę i odblokuj ją. Opuść, aż kolana zbliżą się do klatki, i znów wypchnij.|biodra odrywają się od siedziska na dole
 Martwy ciąg rumuński|Stań prosto ze sztangą przy udach, kolana lekko ugięte.|Cofaj biodra, sztangę prowadź wzdłuż nóg, aż poczujesz rozciąganie ud z tyłu, i wyprostuj się.|robienie z tego przysiadu albo zaokrąglanie pleców
 Hip thrust|Usiądź na podłodze, łopatki oprzyj o bok ławki, sztangę połóż na biodrach, stopy płasko.|Unieś biodra, aż tułów i uda będą w jednej linii, ściśnij pośladki i opuść.|wyginanie pleców na górze zamiast pracy pośladków
 Uginanie nóg leżąc|Połóż się na brzuchu, wałek tuż nad piętami, kolana za brzegiem ławki.|Przyciągnij wałek do pośladków i opuść go powoli.|biodra unoszą się z ławki
@@ -30,7 +30,7 @@ Wspięcia na palce|Stań przodem stóp na podwyższeniu, pięty wystają za kraw
 Plank|Oprzyj się na przedramionach i palcach stóp, łokcie pod barkami.|Napnij brzuch i pośladki i trzymaj ciało w prostej linii.|biodra opadają albo idą wysoko w górę
 Allahy|Uklęknij przodem do wyciągu z liną u góry i trzymaj jej końce przy głowie.|Zwijaj tułów w dół, jakby żebra szły do bioder, i wracaj powoli.|ciągnięcie rękami i siadanie na piętach
 Unoszenie nóg w zwisie|Zawiśnij na drążku na prostych rękach, nogi razem.|Unieś proste nogi do wysokości bioder albo wyżej i opuść je powoli.|rozbujanie całego ciała
-Wyciskanie sztangi na skosie|Podnieś oparcie o około 30 stopni, stopy na podłodze. Złap sztangę trochę szerzej niż barki.|Opuść sztangę na górną część klatki i wypchnij ją prosto w górę.|odrywanie bioder od ławki
+Wyciskanie sztangi na skosie|Podnieś oparcie o około 30 stopni i połóż się. Złap sztangę trochę szerzej niż barki.|Zdejmij sztangę, opuść ją na górną część klatki i wypchnij prosto w górę.|odrywanie bioder od ławki
 Wyciskanie hantli siedząc|Usiądź przy prawie pionowym oparciu, hantle trzymaj przy barkach.|Wypchnij je nad głowę i opuść do wysokości uszu.|plecy odklejają się od oparcia i mocno się wyginają
 Wyciskanie Arnolda|Usiądź przy oparciu, hantle przed barkami, dłonie skierowane do twarzy.|Wypychaj w górę i jednocześnie obracaj dłonie do przodu, wróć tą samą drogą.|za duży ciężar i mocne wyginanie pleców
 Wznosy bokiem na wyciągu*|Ustaw uchwyt wyciągu na dole. Stań bokiem i złap go ręką, która jest dalej od maszyny.|Unieś rękę w bok do wysokości barku i opuść ją powoli.|odchylanie tułowia, żeby pomóc ręce
@@ -45,7 +45,7 @@ Wiosłowanie na maszynie|Oprzyj klatkę o podpórkę i złap uchwyty na prostych
 Narciarz na wyciągu|Stań przodem do wyciągu z drążkiem u góry, pochyl się lekko i złap go prostymi rękami.|Ściągnij go łukiem do ud, prawie nie zginając łokci, i wróć na wysokość oczu.|zginanie łokci zamiast ruchu całych rąk
 Odwrotne rozpiętki na wyciągu|Ustaw wyciągi na wysokości głowy i stań między nimi. Lewą ręką złap prawą linkę, a prawą lewą.|Rozsuń ręce na boki na wysokości barków i wróć powoli.|zginanie łokci i odchylanie się do tyłu
 Uginanie młotkowe|Stań prosto, hantle po bokach, dłonie skierowane do siebie.|Zginaj łokcie bez obracania dłoni, aż hantle będą przy barkach, i opuść je powoli.|bujanie się i odrywanie łokci od ciała
-Uginanie hantli na skosie|Podnieś oparcie o 45–60 stopni i oprzyj plecy, ręce wiszą prosto w dół.|Zginaj łokcie, aż hantle będą przy barkach, łokcie zostają w miejscu, i opuść powoli.|wysuwanie łokci do przodu
+Uginanie hantli na skosie|Podnieś oparcie o 45 do 60 stopni i oprzyj plecy, ręce wiszą prosto w dół.|Zginaj łokcie, aż hantle będą przy barkach, łokcie zostają w miejscu, i opuść powoli.|wysuwanie łokci do przodu
 Uginanie na modlitewniku|Oprzyj ręce na pulpicie od łokci po pachy, wnętrze dłoni skieruj do góry.|Unieś ciężar, zginając łokcie, i opuść prawie do prostych rąk.|odrywanie łokci od pulpitu
 Landmine press*|Wstaw koniec sztangi w uchwyt przy podłodze albo w róg sali, drugi koniec trzymaj przy barku.|Wypchnij go w górę i do przodu, aż ręka będzie prosta, i wróć do barku.|skręcanie i odchylanie tułowia
 Wyciskanie hantli na ławce|Połóż się, hantle nad klatką na prostych rękach, stopy na podłodze.|Opuść je po bokach klatki i wypchnij z powrotem nad nią.|łokcie ustawione prosto w bok, na wysokości barków
@@ -56,7 +56,7 @@ Wyciskanie hantli głową w dół|Zaczep nogi o wałki i połóż się głową w
 Wyciskanie sztangi wąsko|Połóż się na plecach, oczy pod sztangą, dłonie na sztandze na szerokość barków.|Opuść sztangę na dolną część klatki, łokcie blisko ciała, i wypchnij ją w górę.|zbyt wąski chwyt, który wygina nadgarstki
 Wyciskanie sztangi siedząc|Usiądź przy pionowym oparciu, sztangę trzymaj z przodu na wysokości barków.|Wypchnij ją nad głowę i opuść do brody.|zsuwanie się na siedzisku i wyginanie pleców
 Wyciskanie nad głowę na maszynie|Ustaw siedzisko tak, by uchwyty były na wysokości barków.|Wypchnij je nad głowę i wróć, aż dłonie będą przy barkach.|plecy odklejają się od oparcia
-Wyciskanie hantli stojąc|Stań prosto, hantle przy barkach, brzuch i pośladki napięte.|Wypchnij je nad głowę i opuść do barków.|odchylanie się do tyłu i pomaganie nogami
+Wyciskanie hantli stojąc|Stań prosto, napnij brzuch i pośladki, hantle trzymaj przy barkach.|Wypchnij je nad głowę i opuść do barków.|odchylanie się do tyłu i pomaganie nogami
 Wznosy bokiem na maszynie|Usiądź tak, by poduszki dotykały rąk z zewnątrz, a zawiasy maszyny były na wysokości barków.|Unieś łokcie na boki do wysokości barków i opuść je powoli.|pchanie dłońmi zamiast łokciami
 Wznosy przodem|Stań prosto, hantle przed udami, łokcie lekko ugięte.|Unieś ręce przed siebie do wysokości barków i opuść je powoli.|odchylanie się do tyłu i zarzucanie ciężaru
 Wiosłowanie do brody|Stań prosto, sztanga przy udach, dłonie na szerokość barków.|Ciągnij ją wzdłuż ciała, aż łokcie będą na wysokości barków, i opuść powoli.|bardzo wąski chwyt i szarpanie sztangi
@@ -65,7 +65,7 @@ Odwrotne rozpiętki z hantlami|Pochyl się prawie do poziomu, plecy proste, hant
 Szrugsy ze sztangą|Stań prosto, sztanga na prostych rękach przed udami.|Unieś barki prosto do uszu, zatrzymaj na chwilę i opuść.|kręcenie barkami i zginanie łokci
 Szrugsy z hantlami|Stań prosto, hantle po bokach na prostych rękach.|Unieś barki jak najwyżej, zatrzymaj na chwilę i opuść do końca.|krótki ruch, bo ciężar jest za duży
 Rozpiętki z hantlami|Połóż się, hantle nad klatką, wnętrza dłoni naprzeciw siebie, łokcie lekko ugięte.|Opuść ręce szeroko na boki do wysokości klatki i wróć tym samym łukiem.|zginanie łokci tak, że robi się z tego wyciskanie
-Rozpiętki z hantlami na skosie|Podnieś oparcie o około 30 stopni, hantle nad klatką, łokcie lekko ugięte.|Opuść ręce szeroko na boki do wysokości klatki i wróć tym samym łukiem.|za ciężkie hantle, przez które łokcie coraz mocniej się zginają
+Rozpiętki z hantlami na skosie|Podnieś oparcie o 30 stopni, połóż się, hantle nad klatką, łokcie lekko ugięte.|Opuść ręce szeroko na boki do wysokości klatki i wróć tym samym łukiem.|za ciężkie hantle, przez które łokcie coraz mocniej się zginają
 Wyciskanie francuskie hantlami|Połóż się, hantle nad barkami na prostych rękach, wnętrza dłoni naprzeciw siebie.|Zginaj łokcie, opuść hantle obok uszu i wyprostuj ręce.|bujanie całymi rękami zamiast samego zginania łokci
 Prostowanie ramion na maszynie|Usiądź, oprzyj łokcie na poduszce, na wysokości zawiasu maszyny, i złap uchwyty.|Wyprostuj ręce do końca i wróć powoli.|odrywanie łokci od poduszki
 Podciąganie podchwytem|Zawiśnij na drążku, wnętrze dłoni w stronę twarzy, dłonie na szerokość barków.|Podciągnij się, aż broda minie drążek, i opuść do prostych rąk.|opuszczanie się tylko do połowy
@@ -76,9 +76,9 @@ Poręcze z pomocą maszyny|Najpierw złap poręcze, potem klęknij na podpórce.
 Martwy ciąg sumo|Sztanga leży na podłodze. Stań przy niej szeroko, palce stóp na zewnątrz.|Ugnij nogi, kolana na boki, plecy proste, złap ją między nogami i wstań. Odłóż ją tak samo.|biodra idą w górę szybciej niż sztanga
 Martwy ciąg rumuński z hantlami|Stań prosto, hantle przed udami, kolana lekko ugięte.|Cofaj biodra, hantle prowadź tuż przy nogach, aż poczujesz rozciąganie ud, i wyprostuj się.|hantle odjeżdżają do przodu, a plecy się zaokrąglają
 Martwy ciąg z trap barem|Stań w środku ramy, ugnij nogi i złap uchwyty po bokach.|Wyprostuj plecy, odepchnij się nogami od podłogi i wstań. Odłóż ramę tak samo.|start z biodrami za wysoko i okrągłe plecy
-Prostowanie grzbietu|Połóż uda na poduszce twarzą do podłogi, biodra wystają za jej brzeg, pięty pod wałkiem.|Opuść tułów z prostymi plecami i wróć, aż ciało będzie w jednej linii.|przeginanie się do tyłu na górze
-Dzień dobry ze sztangą|Weź sztangę ze stojaka na górę pleców, stopy na szerokość bioder, kolana lekko ugięte.|Cofaj biodra i pochylaj się z prostymi plecami, aż poczujesz rozciąganie ud, i wyprostuj się.|zaokrąglanie pleców i za duży ciężar na początek
-Wiosłowanie sztangą (Pendlay)|Sztanga leży na podłodze, tułów prawie poziomo, plecy proste.|Przyciągnij ją mocno do dolnej części klatki i za każdym razem odłóż na podłogę.|podnoszenie tułowia razem ze sztangą
+Prostowanie grzbietu|Ustaw się twarzą do podłogi, uda na poduszce, biodra za jej brzegiem, pięty pod wałkiem.|Opuść tułów z prostymi plecami i wróć, aż ciało będzie w jednej linii.|przeginanie się do tyłu na górze
+Dzień dobry ze sztangą|Weź sztangę ze stojaka na górę pleców, stopy na szerokość bioder, kolana lekko ugięte.|Cofaj biodra i pochylaj się z prostymi plecami, aż poczujesz tył ud, i wyprostuj się.|zaokrąglanie pleców i za duży ciężar
+Wiosłowanie sztangą (Pendlay)|Stań przy sztandze na podłodze, pochyl się prawie do poziomu z prostymi plecami i złap ją.|Przyciągnij ją mocno do dolnej części klatki i za każdym razem odłóż na podłogę.|podnoszenie tułowia razem ze sztangą
 Uginanie ramion na wyciągu|Stań przodem do dolnego wyciągu, złap drążek od dołu, łokcie przy bokach.|Unieś drążek do klatki, zginając łokcie, i opuść do prostych rąk.|odchylanie się do tyłu i wysuwanie łokci
 Uginanie ramion na maszynie|Ustaw siedzisko tak, by ręce leżały na poduszce od łokci po pachy, i złap uchwyty.|Unieś uchwyty, zginając łokcie, i wróć powoli.|unoszenie barków i odrywanie rąk od poduszki
 Uginanie młotkowe na wyciągu|Stań przodem do dolnego wyciągu i złap linę, dłonie skierowane do siebie.|Zginaj łokcie i przyciągnij linę do barków, potem opuść powoli.|wysuwanie łokci do przodu i bujanie tułowiem
@@ -86,7 +86,7 @@ Uginanie na modlitewniku na maszynie|Oprzyj ręce na pulpicie od łokci po pachy
 Uginanie ramienia w podporze*|Usiądź na ławce, łokieć oprzyj o wewnętrzną stronę uda, ręka wisi.|Unieś hantel do barku, zginając łokieć, i opuść powoli.|odrywanie łokcia od uda i bujanie tułowiem
 Uginanie nachwytem|Stań prosto, sztangę złap od góry na szerokość barków.|Zginaj łokcie, unieś sztangę do klatki i opuść powoli.|wyginanie nadgarstków w dół
 Przysiad ze sztangą z przodu|Weź sztangę ze stojaka na przód barków, łokcie wysoko w przód, stopy na szerokość barków.|Zejdź prosto w dół z pionowym tułowiem i wstań, pchając całą stopą.|łokcie opadają, a sztanga zjeżdża do przodu
-Hack przysiad na maszynie|Oprzyj plecy i barki o maszynę, stopy postaw na środku platformy.|Odblokuj maszynę, zejdź nisko, kolana prowadź w stronę palców stóp, i wypchnij się w górę.|pięty odrywają się od platformy
+Hack przysiad na maszynie|Oprzyj plecy i barki o maszynę, stopy postaw na środku platformy.|Wyprostuj nogi, odblokuj maszynę, zejdź nisko, kolana w stronę palców stóp, i wypchnij się w górę.|pięty odrywają się od platformy
 Przysiad goblet|Trzymaj hantel pionowo przy klatce, stopy trochę szerzej niż barki.|Zejdź nisko z prostymi plecami, łokcie między kolanami, i wstań.|pochylanie się i oddalanie hantla od klatki
 Przysiad na maszynie Smitha|Oprzyj sztangę na górze pleców, stopy wysuń trochę przed siebie.|Obróć sztangę, by zeszła z haków, zejdź nisko z prostymi plecami i wypchnij się całą stopą.|stopy za daleko z tyłu, przez co odrywają się pięty
 Wyciskanie na ławce na maszynie Smitha|Ustaw ławkę tak, by sztanga szła na dolną część klatki. Złap ją trochę szerzej niż barki.|Obróć sztangę, by zeszła z haków, opuść ją do klatki i wypchnij w górę.|źle ustawiona ławka i sztanga nad szyją
@@ -102,7 +102,7 @@ Unoszenie kolan w zwisie|Zawiśnij na drążku na prostych rękach, nogi razem.|
 Unoszenie nóg leżąc|Połóż się na plecach, ręce wzdłuż ciała, nogi prawie proste.|Unieś nogi do pionu i opuść je tuż nad podłogę.|odrywanie dolnych pleców od podłogi
 Pompki|Oprzyj się na dłoniach trochę szerzej niż barki, ciało w prostej linii.|Opuść klatkę tuż nad podłogę i wypchnij się w górę.|biodra opadają, a głowa schodzi niżej niż klatka
 Pompki tyłem|Oprzyj dłonie za sobą na brzegu ławki, nogi wysuń do przodu, biodra zsuń tuż przed ławkę.|Zegnij łokcie do tyłu, opuść biodra, aż łokcie będą pod kątem prostym, i wyprostuj ręce.|biodra uciekają daleko od ławki
-Wyciskanie na skosie na maszynie Smitha|Podnieś oparcie o około 30 stopni, ławkę ustaw tak, by sztanga szła na górną część klatki.|Złap ją szerzej niż barki i obróć, by zeszła z haków. Opuść do klatki i wypchnij w górę.|za strome oparcie, wtedy pracują barki
+Wyciskanie na skosie na maszynie Smitha|Podnieś oparcie o około 30 stopni, ustaw ławkę tak, by sztanga szła na górę klatki.|Złap ją szerzej niż barki i obróć, by zeszła z haków. Opuść do klatki i wypchnij.|zbyt strome oparcie, bo wtedy pracują barki
 Rozpiętki na bramie z dołu|Stań między wyciągami ustawionymi nisko, złap uchwyty i zrób krok w przód.|Unieś dłonie łukiem w górę i do środka, na wysokość barków, i wróć powoli.|unoszenie barków i mocne zginanie łokci
 Rozpiętki na bramie z góry|Stań między wyciągami ustawionymi wysoko, złap uchwyty, zrób krok w przód i lekko się pochyl.|Ściągnij dłonie łukiem w dół i do środka, przed biodra, i wróć powoli.|zginanie i prostowanie łokci jak przy wyciskaniu
 Przenoszenie hantla za głowę|Połóż się na ławce, hantel trzymaj oburącz nad klatką, łokcie lekko ugięte.|Opuść go łukiem za głowę, aż poczujesz rozciąganie, i wróć nad klatkę.|zginanie łokci i odrywanie bioder od ławki
@@ -126,7 +126,7 @@ Uginanie ramion ze sztangą łamaną|Stań prosto, sztangę łamaną złap od do
 Uginanie ramion na wyciągu tyłem*|Stań tyłem do dolnego wyciągu, uchwyt w jednej ręce, ręka cofnięta za tułów.|Zegnij łokieć, nie wysuwając go do przodu, i wróć do prostej ręki.|łokieć ucieka do przodu
 Uginanie na modlitewniku hantlem*|Oprzyj rękę na pulpicie od łokcia po pachę, w dłoni trzymaj hantel.|Unieś hantel, zginając łokieć, i opuść prawie do prostej ręki.|pomaganie barkiem i tułowiem
 Spider curl|Połóż się klatką na skośnym oparciu, ręce z ciężarem wiszą prosto w dół.|Zginaj łokcie, aż ciężar będzie przy barkach, łokcie zostają w miejscu, i opuść powoli.|cofanie łokci i bujanie ciężarem
-Prostowanie ramion na wyciągu jednorącz*|Stań przodem do wyciągu z uchwytem u góry, złap go jedną ręką, łokieć przy boku.|Wyprostuj rękę w dół i wróć, aż przedramię będzie trochę powyżej poziomu.|pochylanie się nad uchwytem i pomaganie barkiem
+Prostowanie ramion na wyciągu jednorącz*|Stań przodem do wyciągu z uchwytem u góry, złap go jedną ręką, łokieć przy boku.|Wyprostuj rękę w dół i wróć, aż przedramię będzie trochę powyżej poziomu.|pochylanie się i pomaganie barkiem
 Prostowanie ramion na wyciągu podchwytem|Stań przodem do wyciągu z drążkiem u góry, złap go od dołu, łokcie przy bokach.|Wyprostuj ręce w dół i wróć powoli.|wyginanie nadgarstków
 Prostowanie ramion nad głową z hantlem|Trzymaj hantel oburącz nad głową, łokcie skierowane do przodu.|Opuść go za głowę, zginając łokcie, i wyprostuj ręce.|łokcie rozjeżdżają się na boki
 Prostowanie ramion nad głową na wyciągu|Ustaw linę nisko, stań tyłem do wyciągu, jedna noga z przodu, linę trzymaj za głową.|Wyprostuj ręce nad głowę, potem zegnij łokcie i opuść linę za głowę.|ruszanie całymi rękami zamiast samego zginania łokci
@@ -135,8 +135,8 @@ Kickback z hantlem*|Pochyl się i oprzyj jedną dłoń o ławkę, w drugiej trzy
 Przysiad z hantlami|Stań prosto, hantle po bokach, stopy na szerokość barków.|Zejdź nisko z prostymi plecami i wstań, pchając całą stopą.|pochylanie się do przodu za hantlami
 Przysiad z masą ciała|Stań prosto, stopy na szerokość barków, ręce wyciągnij przed siebie.|Zejdź jak do siadania na niskim krześle i wstań, pchając całą stopą.|pięty się odrywają, a kolana schodzą do środka
 Przysiad sumo z hantlem|Stań szeroko, palce stóp na zewnątrz, hantel trzymaj oburącz między nogami.|Zejdź prosto w dół, kolana prowadź na boki, i wstań.|pochylanie się zamiast zginania nóg
-Wypychanie na suwnicy jednonóż*|Usiądź, oprzyj całe plecy i biodra, jedną stopę połóż na platformie na wprost biodra.|Odblokuj platformę, opuść ją, aż kolano zbliży się do klatki, i wypchnij całą stopą.|kolano ucieka do środka
-Uginanie nóg stojąc*|Stań przodem do maszyny, wałek tuż nad piętą jednej nogi.|Przyciągnij piętę do pośladka i opuść ją powoli.|udo idzie do przodu razem z piętą
+Wypychanie na suwnicy jednonóż*|Usiądź, oprzyj całe plecy i biodra, jedną stopę połóż na platformie na wprost biodra.|Wypchnij platformę i odblokuj ją. Opuść, aż kolano zbliży się do klatki, i wypchnij.|kolano ucieka do środka
+Uginanie nóg stojąc*|Stań przodem do maszyny, wałek tuż nad piętą jednej nogi.|Przyciągnij piętę do pośladka i opuść ją powoli.|udo ucieka do przodu przy zginaniu nogi
 Martwy ciąg na prostych nogach|Stań prosto ze sztangą przy udach, kolana prawie proste.|Pochylaj się z prostymi plecami, sztanga blisko nóg, aż poczujesz tył ud, i wyprostuj się.|sięganie do podłogi z okrągłymi plecami
 Martwy ciąg rumuński jednonóż z hantlem*|Stań na jednej nodze, kolano lekko ugięte, hantel w przeciwnej ręce.|Pochylaj tułów i unoś wolną nogę do tyłu, aż będą prawie poziomo, i wróć do stania.|skręcanie bioder w bok
 Zakroki z hantlami|Stań prosto, hantle po bokach, stopy na szerokość bioder.|Zrób krok w tył, zejdź, aż tylne kolano prawie dotknie podłogi, wróć i zmień nogę.|odpychanie się głównie tylną nogą
@@ -146,14 +146,14 @@ Hip thrust na maszynie|Oprzyj plecy, poduszkę albo pas ułóż na biodrach, sto
 Odwodzenie nogi na wyciągu*|Przypnij opaskę do dolnego wyciągu, załóż na kostkę dalszej nogi i stań bokiem do maszyny.|Odsuń tę nogę w bok i wróć powoli.|przechylanie tułowia na drugą stronę
 Odrzut nogi w tył na wyciągu*|Przypnij opaskę do dolnego wyciągu i załóż na kostkę. Stań przodem i złap się maszyny.|Odsuń nogę do tyłu, ściśnij pośladek i wróć powoli.|wyginanie pleców zamiast ruchu w biodrze
 Odrzut nogi w tył na maszynie*|Stań przodem do maszyny, oprzyj na niej dłonie i tułów, jedną stopę postaw na platformie.|Wypchnij ją do tyłu, aż noga będzie prawie prosta, i wróć powoli.|wyginanie pleców, żeby sięgnąć dalej
-Kettlebell swing|Stań szeroko, pochyl się z prostymi plecami i złap oburącz kulę z uchwytem, czyli kettlebell.|Cofnij biodra, zamachnij się nią między nogami i mocno wyprostuj biodra, aż wzleci do klatki.|podnoszenie kuli rękami zamiast biodrami
+Kettlebell swing|Stań szeroko, pochyl się z prostymi plecami i złap oburącz kulę z uchwytem, czyli kettlebell.|Machnij nią między nogami i mocno wyprostuj biodra, aż wzleci na wysokość klatki.|podnoszenie kuli rękami, a nie biodrami
 Brzuszki|Połóż się na plecach, kolana ugięte, dłonie przy skroniach.|Zwiń tułów, aż łopatki oderwą się od podłogi, i opuść się powoli.|ciągnięcie głowy rękami
 Brzuszki na ławce skośnej|Zaczep nogi o wałki i połóż się na ławce głową w dół.|Zwijaj tułów w górę i opuszczaj się powoli.|zrywy i opadanie na ławkę
 Brzuszki na maszynie|Usiądź, plecy przy oparciu, złap uchwyty przy głowie.|Zwiń tułów w dół, jakby żebra szły do bioder, i wróć powoli.|ciągnięcie rękami zamiast brzuchem
 Russian twist|Usiądź na podłodze, kolana ugięte, tułów lekko odchylony, plecy proste.|Obracaj tułów raz w jedną, raz w drugą stronę, ciężar trzymaj przy klatce.|machanie samymi rękami
 Plank bokiem*|Połóż się na boku i oprzyj na przedramieniu, łokieć pod barkiem.|Unieś biodra i trzymaj ciało w prostej linii.|biodra opadają albo cofają się
 Kółko do brzucha|Uklęknij, kółko postaw pod barkami i napnij brzuch.|Odjedź do przodu tak daleko, jak utrzymasz proste plecy, i wróć.|brzuch opada, a plecy się wyginają
-Pallof press*|Ustaw wyciąg na wysokości klatki, stań bokiem krok od niego, uchwyt trzymaj oburącz przy klatce.|Wyprostuj ręce przed siebie, nie daj się obrócić, i wróć do klatki.|skręcanie tułowia w stronę wyciągu
+Pallof press*|Ustaw wyciąg na wysokości klatki, stań do niego bokiem, uchwyt trzymaj oburącz przy klatce.|Wyprostuj ręce przed siebie, nie daj się obrócić, i wróć do klatki.|skręcanie tułowia w stronę wyciągu
 Unoszenie kolan w podporze|Oprzyj przedramiona na podpórkach, plecy przy oparciu, nogi wiszą.|Unieś kolana do klatki, na końcu oderwij pośladki od oparcia, i opuść nogi powoli.|huśtanie nogami
 Dead bug|Połóż się na plecach, ręce wyprostuj w stronę sufitu, ugięte kolana trzymaj nad biodrami.|Opuść jedną rękę za głowę i przeciwną nogę tuż nad podłogę, potem zmień strony.|odrywanie dolnych pleców od podłogi
 Skręty tułowia na wyciągu*|Ustaw wyciąg na wysokości klatki, stań bokiem, uchwyt trzymaj oburącz na prostych rękach.|Obróć tułów razem z rękami w stronę przeciwną do wyciągu i wróć powoli.|ciągnięcie samymi rękami

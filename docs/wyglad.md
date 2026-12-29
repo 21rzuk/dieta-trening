@@ -10,5 +10,6 @@ Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji 
 
 `ui/ruch-kropki.js`: kropki z czarnego pasa to tablica, a nie wzór w CSS. Na Diecie ich poziom pokazuje, ile dnia jest zjedzone, w przerwie ile jej zostało.
 `ui/ruch-lot.js`: kalorie nowych produktów lecą z wiersza do koła, a koło i białko dochodzą do nowych wartości.
+`ui/ruch-sztanga.js`: sztanga w bieżącym ćwiczeniu zakłada krążki razem z kołem ciężaru, zamiast zdania „Na stronę gryfu”.
 
 Nowy ruch to osobny plik i osobny commit.

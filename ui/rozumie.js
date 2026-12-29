@@ -1,7 +1,7 @@
 /* Rozumienie zdań: wszystko, co czyta słowa wpisane albo podyktowane, o jedzeniu i o treningu. To ponad jedna trzecia kodu, a pierwszy ekran nic z tego nie potrzebuje,
    więc wczytuje się dopiero z listą „Dodaj” albo z mikrofonem (rozum() w ui/app.js). Bez internetu działa tak samo: sw.js trzyma w pamięci wszystkie te pliki. */
 export const VER='1.54.0'; // porównuje ją ui/app.js (taSama)
-export {DANIE,cechyNazw,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,zamiastListy,zdanie,znane} from '../core/zdanie.js?v=1.54.0';
+export {DANIE,cechyNazw,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane} from '../core/zdanie.js?v=1.54.0';
 export {zMenu} from '../core/pizza.js?v=1.54.0';
 export {mowa,powtorki} from '../core/mowa.js?v=1.54.0';
 export {sklad} from '../core/sklad.js?v=1.54.0';

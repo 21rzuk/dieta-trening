@@ -1,6 +1,6 @@
 /* Produkt bierze się tylko z nazwy rzeczy. „Ryż dziki” to nie dzik, „czerwoną herbatkę” to nie porzeczki, a „póki”, „posiłek” i „budynek” to zwykłe słowa: idą do szarej linijki „Nie rozumiem”,
    zamiast dopisywać kalorie, których nikt nie zjadł. node tests/nazwa.js. Bez DOM. */
-import {nz} from './util.js?v=1.51.1';
+import {nz,nzCaly} from './util.js?v=1.51.1';
 import {stem} from './zdanie.js?v=1.51.1';
 import {gadka} from './notka.js?v=1.51.1';
 /* przymiotnik po końcówce, także ten, którego nie zna core/zdanie.js: „polski”, „ulubiony”, „ciemnego” */
@@ -42,6 +42,10 @@ export function niePokarm(tekst,nazwa,zdanie){if(/pącz/i.test(String(tekst).nor
 export const zwykle1=t=>{if(/pącz/i.test(String(t).normalize('NFC')))return false;if(/^\s*(jedn[aąo]|jeden|drug[aąi])\s*$/iu.test(t))return true;const W=slowa(t).map(nz).filter(w=>!MIARA.test(w));return W.length>0&&W.every(w=>Z.test(w)||gadka(w))};
 /* duża baza ma dziesiątki tysięcy nazw, także obcych i z literówkami. Jedno słowo znaczy w niej coś dopiero, gdy zaczyna się od niego kilka nazw albo to marka: „sprite”, „burrito”, „oshee”. */
 const MARKI=/^(szczypior[a-z]*|knopers[a-z]*|was(a|y|e)|winegret[a-z]*|fuet[a-z]*|milk(a|i|e)|kinder[a-z]*|bount[a-z]*|raffaello|toffifee|merci|nutell[a-z]*|pringles[a-z]*|cheetos[a-z]*|dorit[a-z]*|lays[a-z]*|haribo|oreo|lion[a-z]*|kitkat[a-z]*|twix[a-z]*|snickers[a-z]*|mars[a-z]?|princ(essa|esse|essy)|prince polo|pawelk[a-z]*|delicj[a-z]*|ptasie|monte|danio|activi[a-z]*|jogobell[a-z]*|kubus[a-z]*|tymbark[a-z]*|tiger[a-z]*|red bull|philadelphi[a-z]*|almette|piatnic[a-z]*|skyr[a-z]*)$/; // znane z nazwy, choć w bazie bywają raz albo inaczej zapisane
+function* licz(DB){const H=new Map,P=new Map,d=(k,n)=>H.set(k,(H.get(k)||0)+n);let i=0;
+  for(const f of DB.L){const n=f.nb||f.n||nzCaly(f.name),e=n.trimEnd(),p=e.endsWith(')')?e.lastIndexOf('('):-1,b=p>=0&&!e.slice(p+1,-1).includes(')'),g=(b?n.slice(0,p):n).match(/[a-z0-9]+/);if(g)P.set(g[0],(P.get(g[0])||0)+1);if(b)for(const m of e.slice(p+1,-1).match(/[a-z0-9]+/g)||[])d(m,1);if(++i%2000===0)yield}
+  for(const[w,n]of P){d(w,n);d('~'+stem(w),n);if(++i%2000===0)yield}DB.H=H}
+export function* rzadkieTlo(DB){if(DB.H)return;const g=DB.lH=DB.lH||licz(DB);while(!DB.H){if(g.next().done)break;yield}} // w tle, po kawałku
 export function rzadka(slowo,DB){const W=slowa(slowo).map(nz).filter(w=>!MIARA.test(w)&&!gadka(w));if(W.length!==1||/\d/.test(slowo)||MARKI.test(W[0]))return false; // z cyfrą w środku to już nazwa: „3bit”, „7up”
-  if(!DB.H){DB.H=new Map;DB.R=new Map;const d=k=>DB.H.set(k,(DB.H.get(k)||0)+1);for(const f of DB.L){const n=nz(f.name),b=/\(([^()]*)\)\s*$/.exec(n),g=(b?n.slice(0,b.index):n).match(/[a-z0-9]+/);if(g){d(g[0]);d('~'+stem(g[0]))}if(b)for(const m of b[1].match(/[a-z0-9]+/g)||[])d(m)}}
+  if(!DB.H){const g=DB.lH=DB.lH||licz(DB);while(!g.next().done);}
   const w=W[0],s=stem(w);return!((DB.H.get(w)||0)>2||s.length>4&&(DB.H.get('~'+s)||0)>2||s.length>5&&(DB.H.get(s)||0)>2)}

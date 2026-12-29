@@ -62,12 +62,12 @@ let ost='',brudny=0; // ost: tekst ostatniego zapisu; brudny: coś zapisano od o
 const doLs=()=>{store.ls=lsSet('fit.v1',ost=zapis(S));if(store.ls&&lsGet('fit.brakm'))lsDel('fit.brakm');return store.ls};
 function sprawdz(){if(!brudny||wiped)return;brudny=0;const z=niezgodne(S);if(!z.length)return;doLs();if(KOMP)setTimeout(()=>{throw Error('zapis bez put: '+z.join(', '))})}
 function flush(){clearTimeout(saveT);saveT=0;if(KOMP)sprawdz();idbSave(ost);fileSave()}
-export function flushNow(){sprawdz();if(saveT)flush();return chain} // przy wyjściu w tło i zamykaniu strony
-export function persist(){
-  S.savedAt=Date.now();brudny=1;
+let wKol=0; // zapis czeka na koniec bieżącego stuknięcia: jedno stuknięcie to jeden zapis, choćby zmieniło trzy rzeczy. Kolejka mikrozadań rusza, zanim przeglądarka zrobi cokolwiek innego
+function zrob(){if(!wKol)return;wKol=0;
   clearTimeout(saveT);saveT=setTimeout(flush,doLs()?300:0);
-  store.ok=store.ls||!!idb||store.file;if(!store.ok)hooks.warn();
-}
+  store.ok=store.ls||!!idb||store.file;if(!store.ok)hooks.warn()}
+export function flushNow(){zrob();sprawdz();if(saveT)flush();return chain} // przy wyjściu w tło i zamykaniu strony
+export function persist(){S.savedAt=Date.now();brudny=1;if(!wKol){wKol=1;queueMicrotask(zrob)}}
 export const put=(kind,id)=>{if(kind==='settings')S.settings.u=Date.now();else{const x=S[kind][id];x.u=Date.now();x.id=id;zmien(kind,x)}persist()};
 export const del=(kind,id)=>{delete S[kind][id];persist()};
 
@@ -95,7 +95,7 @@ export async function beforeUpdate(){if(!idb)return[];return(await prevList()).m
 
 /* „Usuń wszystkie dane”: localStorage (klucze fit.*), IndexedDB, a w aplikacji natywnej też pliki stanu i kopie dzienne */
 export async function wipeAll(){
-  wiped=1;clearTimeout(saveT);saveT=0;lastLen=0;lastCopy='';
+  wiped=1;wKol=0;clearTimeout(saveT);saveT=0;lastLen=0;lastCopy='';
   try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('fit.'))localStorage.removeItem(k)}}catch(e){}
   try{const d=idb||await idbOpen();await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').clear();t.oncomplete=()=>res();t.onerror=t.onabort=()=>rej(t.error)})}catch(e){}
   if(FS){await chain.catch(()=>{});

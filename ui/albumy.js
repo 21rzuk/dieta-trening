@@ -13,7 +13,9 @@ const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/
 let A={},N=0;
 // Masa do podciągania to pierwsza zapisana waga, a nie ostatnia: dzięki temu tytuły starych płyt nie zmieniają się po każdym ważeniu.
 const firstBw=()=>{const k=Object.keys(S.days).filter(k=>num(S.days[k].weight)>0).sort()[0];return k?num(S.days[k].weight):0};
-export function count(){const l=albums(Object.values(S.workouts).filter(w=>w.end&&!w.kind),{bw:firstBw(),reset:S.settings.rf||{}});A=Object.fromEntries(l.map(a=>[a.id,a]));return N=l.length}
+let podp='';
+export function count(){let p=firstBw()+JSON.stringify(S.settings.rf||{});for(const w of Object.values(S.workouts))if(w.end&&!w.kind)p+=w.id+'.'+(w.u||0)+'.'+w.ex.length+';';if(p===podp)return N;podp=p; // zakończony trening zmienia się tylko przez put, a ono zmienia w.u: bez zmian płyty zostają policzone
+  const l=albums(Object.values(S.workouts).filter(w=>w.end&&!w.kind),{bw:firstBw(),reset:S.settings.rf||{}});A=Object.fromEntries(l.map(a=>[a.id,a]));return N=l.length}
 export const albumOf=(id,bez)=>{if(!bez)count();return A[id]||null};
 
 /* ---------- okładki ---------- */

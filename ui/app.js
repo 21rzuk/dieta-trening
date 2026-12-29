@@ -18,8 +18,8 @@ import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,term
 import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.51.1';
 import {etykieta,gdzie,kadr} from '../core/etykieta.js?v=1.51.1';
 import {GRUPY,NOWE,nowsze} from '../core/nowosci.js?v=1.51.1';
-import {rdzenie,szukaj} from '../core/szukaj.js?v=1.51.1';
-import {DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,zamiastListy,zdanie,znane} from '../core/zdanie.js?v=1.51.1';
+import {czytajBaze,rdzenieTlo,szukaj} from '../core/szukaj.js?v=1.51.1';
+import {DANIE,cechyNazw,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,zamiastListy,zdanie,znane} from '../core/zdanie.js?v=1.51.1';
 import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,nietknieta,odhacz,pozycjeL,sekcja,wszystkieL} from '../core/zakupy.js?v=1.51.1';
 import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,ustaw,zaleglyStol} from '../core/stol.js?v=1.51.1';
 import {zMenu} from '../core/pizza.js?v=1.51.1';
@@ -33,9 +33,9 @@ import {miaraZ,uczMiary} from '../core/moje-miary.js?v=1.51.1';
 import {dopisz,naStale,naucz as uczTl} from '../core/tluszcz.js?v=1.51.1';
 import {czastki,naPotem} from '../core/czastka.js?v=1.51.1';
 import {dodaj as doKawy,naucz as uczKawy,zmien as kawaZm} from '../core/napoje.js?v=1.51.1';
-import {bezGadki,gadka,notka} from '../core/notka.js?v=1.51.1';
+import {bezGadki,gadka,notka,notkaTlo} from '../core/notka.js?v=1.51.1';
 import {slysze} from '../core/slysze.js?v=1.51.1';
-import {niePokarm,rzadka,zwykle1} from '../core/nazwa.js?v=1.51.1';
+import {niePokarm,rzadka,rzadkieTlo,zwykle1} from '../core/nazwa.js?v=1.51.1';
 import {naTekst,wybierz,zTekstu,zapisz} from '../core/oko.js?v=1.51.1';
 import * as OKO from '../platform/oko.js?v=1.51.1';
 import {planZ} from '../core/plan-zdanie.js?v=1.51.1';
@@ -47,6 +47,7 @@ import * as PLY from './albumy.js?v=1.51.1';
 import * as TR from './trening.js?v=1.51.1';
 import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.51.1';
 import {drgIn,pas,pasInit,pasN} from './pas.js?v=1.51.1';
+import {uslysz} from '../core/uslyszane.js?v=1.51.1';
 import * as TZ from './zdanie-trening.js?v=1.51.1';
 import {kes} from '../core/kesy.js?v=1.51.1';
 import {kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ} from './kesy.js?v=1.51.1';
@@ -126,7 +127,8 @@ if(window.visualViewport){const vv=visualViewport,bo=document.body,ram=top!==sel
       for(const n of[k,2*k,-k,-2*k]){const b=P[i+n]&&R(P[i+n]),c=b&&b.top+b.height/2;if(b&&b.height)for(const y of n>0?[b.bottom,c+2]:[b.top,c-2])if(Math.max(y1,y)-Math.min(y0,y)<=d-g){y0=Math.min(y0,y);y1=Math.max(y1,y);break}}
       if(y1>d)s.scrollTop+=Math.max(0,Math.min(y1-d,q.top-g));else if(y0<g)s.scrollTop-=g-y0},
     uklad=(a,kb,kt)=>{const z=kb+' '+kt,od=ost;if(z===byl&&a===od&&bo.classList.contains('kb'))return;byl=z;ost=a;bo.style.setProperty('--kb',kb+'px');bo.style.setProperty('--kt',kt+'px');bo.classList.add('kb');widac(a,od)},
-    kb=()=>{const a=pole(),h=Math.round(ch()-vv.height);bo.classList.toggle('pis',!!a&&(ram||h>60||performance.now()<plan));
+    kb=()=>{const a=pole(),h=a?Math.round(ch()-vv.height):0; // bez pola nie ma czego mierzyć, a pomiar zmusza przeglądarkę do układania strony w środku stuknięcia
+      bo.classList.toggle('pis',!!a&&(ram||h>60||performance.now()<plan));
       if(a&&h>60){plan=0;if(+lsGet(mem(a))!==h)lsSet(mem(a),h);const kt=Math.max(0,Math.round(vv.offsetTop));return uklad(a,Math.max(0,h-kt),kt)}
       if(a&&performance.now()<plan)return; // miejsce już czeka, klawiatura dopiero jedzie
       bo.classList.remove('kb');if(!a&&y0!==null){const y=y0;y0=null;if(Math.abs(scrollY-y)>1)scrollTo(0,y)}}, // strona pod arkuszem wraca tam, gdzie stała
@@ -440,7 +442,7 @@ function piecT(){const e=$('#piec');if(!pc){e.hidden=true;return}
   const d=pc.end-Date.now(),k=d<=0,s=Math.abs(k?Math.floor(d/1000):Math.ceil(d/1000));e.hidden=false;e.classList.toggle('end',k);
   $('#piecl').textContent=pc.co;$('#piect').textContent=(k?'+':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('#piecp').style.width=k?'0%':Math.min(100,d/pc.m/600)+'%';$('#piecm').hidden=k;$('#piecs').textContent=k?'Mam':'Stop';if(k&&d>-18e4)dzwon()}
 /* propozycja w tym samym komunikacie, co „Dodano”: bez nowego ekranu, sama znika */
-function piecP(L,txt){if(pc||cur!==today())return;const x=pieczone(L.map(i=>({name:i.name,kod:DB&&DB.L.some(f=>f.code&&f.name===i.name)||Object.values(S.foods).some(f=>f.code&&f.name===i.name)})),txt);if(!x)return;
+function piecP(L,txt){if(pc||cur!==today())return;const x=pieczone(L.map(i=>({name:i.name,get kod(){return DB&&DB.L.some(f=>f.code&&f.name===i.name)||Object.values(S.foods).some(f=>f.code&&f.name===i.name)}})),txt);if(!x)return;
   const b=document.createElement('button');b.id='toastp';$('#toast').append(b);b.textContent=`Minutnik ${x.m} min`;b.onclick=e=>{if(e.detail&&fresh(b))return;A.piecOn({n:x.name,co:x.co,m:x.m,s:x.s})};b.onpointerdown=()=>tZa(4000);$('#toast').classList.add('pie');tZa(15000)}
 function tick(){
   const a=active(),el=$('#el');if(a&&el){const s=Math.floor((Date.now()-a.start)/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
@@ -556,7 +558,8 @@ function tu(el){const sh=$('#sheet'),w=sh.contains(el),q=el.getBoundingClientRec
 const zkWid=()=>pozycjeL().filter(x=>x.t||x.ok||iloscL(x)>0),zkTrwa=()=>{const g=glowa();if(!g||shift(g.d,nietknieta()?1:Math.max(g.dni,7))<today())return false;const L=zkWid();return L.length>0&&L.some(x=>!x.ok)};
 let zkN=null; // propozycja nowej listy: liczona raz na dzień i po zmianie wpisów
 function zkNowa(){const k=today()+S.savedAt;if(!zkN||zkN.key!==k)zkN={key:k,...lista()};return zkN}
-const zakLink=()=>cur===today()&&(dodatek(nastepnyPosilek(cur))||{}).k!=='zak'&&(zkWid().length||zkNowa().L.length)?'<button class="zkl" data-a="zak">Lista zakupów</button>':''; // na końcu dnia, bo tam jej szukają; gdy stoi na pulpicie albo nie ma z czego jej ułożyć, znika
+let zkJ='';const zkJest=()=>{const k=today()+'|'+Object.keys(S.days).length;if(zkJ!==k&&zkNowa().L.length)zkJ=k;return zkJ===k}; // czy jest z czego ułożyć listę: gdy raz jest, to do końca dnia, więc nie liczy się przy każdym wpisie
+const zakLink=()=>cur===today()&&(dodatek(nastepnyPosilek(cur))||{}).k!=='zak'&&(zkWid().length||zkJest())?'<button class="zkl" data-a="zak">Lista zakupów</button>':''; // na końcu dnia, bo tam jej szukają; gdy stoi na pulpicie albo nie ma z czego jej ułożyć, znika
 function zakCard(){if(cur!==today()||zkTrwa())return false;const g=glowa();if(g&&!nietknieta()&&zkWid().length&&shift(g.d,g.dni-1)>today())return false;
   const L=zkNowa().L.filter(x=>ile(x,7)>0).sort((a,b)=>b.cz-a.cz);return L.length>=4}
 const krotko=n=>short(n).replace(/ (surow[aey]|naturaln[aey]|such[aey]|biał[aey] such[aey])$/,'');
@@ -618,11 +621,17 @@ function wagaCard(){if(cur!==today()||(S.settings.stol||{})['w'+cur])return'';co
 let DB=null,dbP=null;
 function loadDB(){
   if(dbP)return dbP;
-  dbP=fetch('produkty.txt?v='+DBV).then(res=>{if(!res.ok)throw 0;return res.text()}).then(t=>{const L=[],C=new Map;
-    for(const l of t.split('\n')){if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length<6)continue;const o={code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:'')),...(a[8]?{firma:nz(a[1].slice(a[1].lastIndexOf('('))+' '+a[7]),cala:+a[8]}:{}),src:''};L.push(o);if(o.code)C.set(o.code,o)}
-    DB={L,C};if($('#fl')&&$('#q')&&$('#q').value.trim())mowZ?mowTrwa():flist();setTimeout(()=>rdzenie(BASE,L),300)}).catch(()=>{dbP=null});
+  dbP=fetch('produkty.txt?v='+DBV).then(res=>{if(!res.ok)throw 0;return res.text()}).then(t=>new Promise(ok=>wTle(czytajBaze(t),ok))).then(x=>{
+    DB=x;if($('#fl')&&$('#q')&&$('#q').value.trim())mowZ?mowTrwa():flist();rozgrzej()}).catch(()=>{dbP=null});
   return dbP;
 }
+/* Robota po kilka milisekund, w przerwach między klatkami: palec i klawiatura na nią nie czekają. cicho: rusza dopiero w przerwie w pisaniu. */
+let klT=-1e4;addEventListener('input',()=>{klT=performance.now()},true);
+const wTle=(g,ok,cicho)=>{const krok=()=>{const a=performance.now();if(cicho&&a-klT<350)return setTimeout(krok,120);let r;do r=g.next();while(!r.done&&performance.now()-a<7);if(!r.done)setTimeout(krok,0);else if(ok)ok(r.value)};krok()};
+/* Gdy lista „Dodaj” jest już na ekranie, w tle powstają spisy do szukania i do zdań. Kto zacznie pisać od razu, dostaje resztę na miejscu. */
+let grzT=0,grzO=0;const rozgrzej=()=>{clearTimeout(grzT);grzT=setTimeout(()=>wTle(function*(){if(DB){yield*rdzenieTlo(BASE,DB.L);yield*rzadkieTlo(DB)}yield*cechyNazw(BASE);if(!$('#q'))return;KA=KA||kandZ();yield;if(grzO)return;
+  for(const t of['dwa jajka i chleb z masłem','kurczak z ryżem','jogurt i banan']){yield*notkaTlo(t);for(const f of[()=>uslysz(t),()=>TZ.mieszane(t,oJedz),()=>garnek(t),()=>mowa(t),()=>czastki(t),()=>zdanie(t,KA),()=>zdP(t),()=>{const z=zd;try{zdBox(t)}finally{zd=z}}]){if(!KA)return;f();yield}}grzO=1}(),0,1),300)}; // próbne zdania: przeglądarka szykuje wzory przy pierwszych użyciach, a to pół sekundy na wolnym telefonie
+
 
 /* ---------- dodawanie jedzenia ---------- */
 let cand=[],oncand=[],addMeal=0,pick=null,newCode='';let adl=[],KA=null,zd=null,okoW=null; // okoW: cofa naukę ze zdjęcia, gdy ktoś stuknie „Cofnij”; adl: id pozycji dodanych w tym otwarciu arkusza; KA: produkty dla zdania; zd: rozpoznany posiłek
@@ -744,7 +753,7 @@ function zCz(t,meal){const w=jakWczoraj(t,meal);if(w)return w;t=t.replace(/([^\s
 const inneDni=raw=>{const W=!swapItem&&!parItem&&raw.length>5&&dniZ(naPotem(raw));if(!W)return null;const L=W.map(w=>({txt:w.txt,k:w.dz===null?cur:shift(today(),w.dz)}));return L.some(w=>w.k!==cur)?L:null},
   bezPos=k=>(k>today()?[0,1,2]:[2,1]).find(m=>!day(k).items.some(i=>i.meal===m))??3, // „wczoraj zjadłem pizzę”: brakująca kolacja, potem brakujący obiad
   dzienN=k=>dlabel(k)+(k<shift(today(),-1)||k>shift(today(),1)?', '+dshort(k):'');
-const porK=raw=>{raw=notka(raw);if(inneDni(raw))return null;const D=dzienZ(raw);if(!D&&/\d.*\d\s*k?cal/i.test(raw)&&!swapItem&&!parItem){KA=KA||kandZ();if(zCz(raw,addMeal).length>1)return null}return!D||D.length<2&&D[0].m===addMeal&&!/^\d/.test(D[0].txt)?samoK(raw):D.length<2&&D[0].m===addMeal?samoK(D[0].txt):null}; // „na obiad 700 kcal” przy kolacji trafia do obiadu
+const porK=raw=>{if(!/\d/.test(raw))return null;raw=notka(raw);if(inneDni(raw))return null;const D=dzienZ(raw);if(!D&&/\d.*\d\s*k?cal/i.test(raw)&&!swapItem&&!parItem){KA=KA||kandZ();if(zCz(raw,addMeal).length>1)return null}return!D||D.length<2&&D[0].m===addMeal&&!/^\d/.test(D[0].txt)?samoK(raw):D.length<2&&D[0].m===addMeal?samoK(D[0].txt):null}; // „na obiad 700 kcal” przy kolacji trafia do obiadu
 /* Gotowanie („gotuję dwa filety i cztery bułki na cztery osoby”) i notatki ze skrótu „Szlif” (core/kuchnia.js). zd.gar: garnki po numerze x.q, każdy z {na, moje, z}; na: 0 znaczy, że ktoś powiedział „dla rodziny”
    i trzeba raz wskazać, ile to osób (potem pamięta fit.osob). Zanim to wiadomo, „Dodaj” nie ma, bo do dnia trafiłby cały garnek. */
 const alty=zn=>zn.forEach(x=>{if(!x.brak&&!x.szuk&&!x.sl&&x.g>0&&x.kcal*x.g/100<=50)x.sure=true;if(x.brak||x.sure)return; // o 50 kcal nie ma co pytać
@@ -1247,7 +1256,7 @@ const A={
   day(d){dkS=dkS&&null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()}, // dkS&&null: wybór zakładki należał do tamtego dnia, a zwinięty pasek ('') zostaje zwinięty także na następnym
   close(d,el){if(el&&el.closest('.top')){if($('#tzq')){const N=tzN,t=tzT,ts0=S.settings.kuchT;tzT='';tzN=null;TZ.czysc();if(N){S.settings.kuchT=N.ts;put('settings','main');close();return toast('Pominięty trening z notatek',()=>{S.settings.kuchT=ts0||'';put('settings','main');A.tzMow({...N,t})})}}if($('#sheet.mow'))mowP.t=''}close()}, // krzyżyk to świadome „nie”: podyktowane znika, żeby nowe zdanie nie kleiło się do starego; po przypadkowym zamknięciu (tło, przeciągnięcie) czeka
   today(){dkS=null;cur=today();tab='dieta';render()}, // telefon otwiera kalendarz sam, komputer dopiero na prośbę
-  add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];KA=null;if(!d.keep){adl=[];oko=null}loadDB();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj</button><button class="btn sec2" data-a="newFood">Własny produkt</button>${notO()?'<button class="btn sec2" data-a="kuchW">Podyktowane</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
+  add(d){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];KA=null;if(!d.keep){adl=[];oko=null}loadDB();rozgrzej();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj</button><button class="btn sec2" data-a="newFood">Własny produkt</button>${notO()?'<button class="btn sec2" data-a="kuchW">Podyktowane</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`);flist()},
   /* Mówienie: od razu duże pole i klawiatura, a na niej mikrofon iPhone'a. Własnego mikrofonu nie ma, bo rozpoznawanie mowy w aplikacji z ikony na iPhonie zawodzi (WebKit 225298 i 321436), a to z klawiatury działa. */
   okoS(d){okoM=+d.m;OKO.przygotuj().catch(()=>{})}, // model wczytuje się już w czasie celowania
   mow(d){A.add({m:d.m});const q=$('#q'),t=document.createElement('textarea'),n=+lsGet('fit.mow')||0;t.id='q';t.className='mwq';t.rows=2;t.autocomplete='off';t.enterKeyHint='done';t.placeholder=przyk('q');t.setAttribute('aria-label','Powiedz, co było');

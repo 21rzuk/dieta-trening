@@ -92,5 +92,6 @@ const CZAS=/(łem|łam|łeś|łaś|liśmy|łyśmy|łbym|łabym|uję|ujesz|ujemy|
 export const gadka=t=>{const W=String(t??'').normalize('NFC').match(/\p{L}+/gu);return!W||W.every(w=>w.length<2||SL.has(nz(w))||CZAS.test(w)||OPIS.test(nz(w)))};
 const slowo=w=>/\p{L}/u.test(w)&&gadka(w);
 export const bezGadki=t=>{const W=t.split(/\s+/);while(W.length>1&&slowo(W[0]))W.shift();while(W.length>1&&slowo(W[W.length-1]))W.pop();return W.join(' ')};
+export function* notkaTlo(t){for(const[w,na]of KROKI){t.replace(w,na);yield}notka(t)} // po jednym wzorze: przeglądarka szykuje je przy pierwszych użyciach
 export function notka(tekst){let t=String(tekst??'').normalize('NFC');for(const[w,na]of KROKI)t=t.replace(w,na);
   return cudze(NA_II(t)).replace(/[^\S\n]{2,}/g,' ').replace(/ *\n\s*/g,'\n').replace(/^[\s,;]+|[\s,;]+$/g,'')}

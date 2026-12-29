@@ -16,7 +16,8 @@ export const dlabel=k=>k===today()?'Dziś':k===shift(today(),-1)?'Wczoraj':k===s
 export const dshort=k=>{const d=pd(k);return d.getDate()+' '+MN[d.getMonth()]};
 export const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 export const e1=(w,rp)=>w*(1+rp/30);
-export const same=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
+export const mala=zPamiecia(s=>s.trim().toLowerCase());
+export const same=(a,b)=>a===b||mala(a)===mala(b);
 export const ago=t=>{const d=new Date(t),hm=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');return(dk(d)===today()?'dziś':dshort(dk(d)))+' o '+hm};
 export const monday=()=>shift(today(),-((new Date().getDay()+6)%7));
 export const yr=a=>{const f=a[0],l=a[a.length-1];if(f&&l&&f.k&&l.k&&f.k.slice(0,4)!==l.k.slice(0,4)){f.x+=' '+f.k.slice(0,4);l.x+=' '+l.k.slice(0,4)}return a}; // rok na osi, gdy wykres obejmuje dwa lata

@@ -1,6 +1,6 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu). Bez DOM. */
-import {dshort,num,nz,pd,r,r1,same,shift,today} from './util.js?v=1.51.1';
+import {dshort,mala,num,nz,pd,r,r1,same,shift,today,zPamiecia} from './util.js?v=1.51.1';
 import {S} from './state.js?v=1.51.1';
 import {PODST,JEDN} from './podstawowe.js?v=1.51.1';
 import {DANIA} from './dania.js?v=1.51.1';
@@ -472,8 +472,8 @@ export const favId=name=>'f:'+nz(name).replace(/\s+/g,' ').trim();
 export const favOn=()=>Object.values(S.favs).filter(x=>x&&x.name&&!x.off);
 export const isFav=name=>{const x=S.favs[favId(name)];return!!(x&&!x.off)};
 export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęstsze w tym posiłku na górze), porcja z ostatniego razu albo ta zapisana przy gwiazdce
-  const ix=n=>{const i=rc.findIndex(y=>same(y.name,n));return i<0?1e9:i};
-  return favOn().map(x=>{const y=rc.find(y=>same(y.name,x.name));return{...x,src:'ulubione',fav:1,...(y?{g:y.g,rc:1}:{})}}).sort((a,b)=>ix(a.name)-ix(b.name)||a.name.localeCompare(b.name,'pl'))}
+  const M=new Map;rc.forEach((y,i)=>{const k=mala(y.name);if(!M.has(k))M.set(k,i)});const ix=n=>M.get(mala(n))??1e9;
+  return favOn().map(x=>{const y=rc[ix(x.name)];return{...x,src:'ulubione',fav:1,...(y?{g:y.g,rc:1}:{})}}).sort((a,b)=>ix(a.name)-ix(b.name)||a.name.localeCompare(b.name,'pl'))}
 /* ---------- posiłek jak ostatnio i podmiana składnika ----------
    Szablon posiłku: najnowszy wcześniejszy dzień, w którym ten posiłek coś miał, oraz najczęstszy inny skład z 14 dni (min. 2 razy).
    Podmiana: produkty z tej samej grupy (GRP, wzorce na nz(nazwa); wygrywa grupa, której słowo stoi w nazwie najwcześniej,
@@ -513,8 +513,8 @@ export const GRP=[
   ['odzywki',/odzywk|wpc|wpi|kazein|izolat|protein/]];
 export const MIX=/nugget|panier|po grecku|gyros|kanapk(?!ow)|(^| )wrap|hot ?dog|zapiekank|lunchbox|(^| )danie|curry|tikka|korma|teriyaki|slodko-kwasn|pad thai| z (ryzem|makaronem|ziemniak|warzyw|kasza|frytk|puree)| w sosie(?! (wlasn|pomidor))/;
 export const NOGRP=/przypraw|bulion|kostk|(^| )sol( |$)|pieprz|ocet|^(cynamon|kurkum|majeranek|oregano|kmin)|^(imbir|papryka|czosnek|chili).*(mielon|granul)/;
-export const grpAt=n=>{const s=nz(n).replace(/(^|[ (])do \S+/g,' ');if(NOGRP.test(s))return['',1e9];if(MIX.test(s))return['dania',0]; // [grupa, miejsce w nazwie]
-  let g='',bi=1e9;for(const[k,re]of GRP){const m=re.exec(s);if(m&&m.index<bi){bi=m.index;g=k}}return[g==='owoce'&&/suszon/.test(s)?'suszone':g,bi]};
+export const grpAt=zPamiecia(n=>{const s=nz(n).replace(/(^|[ (])do \S+/g,' ');if(NOGRP.test(s))return['',1e9];if(MIX.test(s))return['dania',0]; // [grupa, miejsce w nazwie]
+  let g='',bi=1e9;for(const[k,re]of GRP){const m=re.exec(s);if(m&&m.index<bi){bi=m.index;g=k}}return[g==='owoce'&&/suszon/.test(s)?'suszone':g,bi]});
 export const grp=n=>grpAt(n)[0];
 export const stt=n=>{const s=nz(n);return/such/.test(s)?1:/ugotow|gotowan|pieczon|smazon|grillow|duszon|owsiank|jajeczn|omlet/.test(s)?2:/surow/.test(s)?3
   :/wedzon|w oleju|w sosie (wlasn|pomidor)|z puszki|w puszce|konserw|w zalewie|marynow|kiszon/.test(s)?4:0};

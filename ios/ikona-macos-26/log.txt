@@ -157,3 +157,60 @@ anonymous@
 @
 anonymous@
 @http://localhost:8123/:5:182
+3168.3 RAZEM
+8 | ikona | jest
+8 | otwarcie z ikony | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":false,"ctrl":false,"log":[],"ms":5806}
+1 | otwarcie | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":4803}
+1 | nowa wersja | jest 1.53.0 po 0 s
+1 | potem bez sieci | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3219}
+1 | posiłek zdaniem | jest po 2 ms
+1 | duża baza | jest po 11 ms
+1 | trening | seria zapisana
+2 | otwarcie, sieć milczy | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":8156}
+2 | posiłek zdaniem | jest po 2 ms
+2 | duża baza | jest po 3 ms
+2 | sieć odżyła przy otwartej stronie | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]}
+2 | nowa wersja sama | jest 1.53.0 po 0 s
+2 | zamknięte i otwarte całkiem bez sieci | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3189}
+2 | sieć wróciła, otwarcie | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3176}
+2 | nowa wersja | jest 1.53.0 po 0 s
+3 | otwarcie, plik urywany | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":8297}
+3 | potem bez sieci | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2885}
+3 | sieć wróciła, otwarcie | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":2770}
+3 | nowa wersja | jest 1.53.0 po 0 s
+4 | otwarcie | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":5364}
+5 | otwarcie | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3024}
+5 | posiłek zdaniem | jest po 1 ms
+5 | duża baza | jest po 10 ms
+5 | skaner, nieznany kod | ["Uruchamiam aparat","NIE ZNAM TEGO KODU Kodu 5901234567899 nie ma w telefonie, a internet nie odpowiada. SPRÓBUJ PONOWNIE WPISZ RĘCZNIE",208]
+5 | trening | seria zapisana
+6 | otwarcie, plik urywany | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90248}
+6 | bez sieci | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90095}
+6 | posiłek zdaniem | Error: strona: @
+@
+anonymous@
+@http://localhost:8123/:5:182
+6 | duża baza | Error: strona: @
+@
+anonymous@
+@http://localhost:8123/:5:182
+6 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90010}
+6 | 9.9.9 | NIE: {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[]}
+6 | ui/app.js pobrany razy | [1,1]
+7 | otwarcie, sieć milczy | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90215}
+7 | jeszcze raz | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90053}
+7 | posiłek zdaniem | Error: strona: @
+@
+anonymous@
+@http://localhost:8123/:5:182
+7 | duża baza | Error: strona: @
+@
+anonymous@
+@http://localhost:8123/:5:182
+7 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90257}
+7 | 9.9.9 | NIE: {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[]}
+7 | potem bez sieci | {"ikona":true,"ver":"9.9.9","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90041}
+7 | duża baza | Error: strona: @
+@
+anonymous@
+@http://localhost:8123/:5:182

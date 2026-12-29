@@ -30,3 +30,22 @@ Test Case '-[UITests.Pilot testPilot]' started.
     t =   197.79s Find the "More" Button
     t =   199.14s Find the "More" Button
     t =   199.88s Find the "More" Button
+    t =  1232.65s Pressing Home button
+    t =  1233.38s Pressing Home button
+    t =  1236.12s Pressing Home button
+    t =  1261.77s Waiting 6.0s for Any (First Match) to exist
+    t =  1262.82s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  1262.82s         Checking existence of `Any (First Match)`
+    t =  1263.41s Get all elements bound by index for: Elements matching predicate 'label MATCHES "MoreMenuButton|More|Page Menu" OR identifier MATCHES "MoreMenuButton|More|Page Menu"'
+    t =  1263.70s Find the Any (Element at index 0)
+    t =  1263.86s Find the "More" Button
+    t =  1264.01s Find the "More" Button
+    t =  1264.15s Find the "More" Button
+    t =  1264.29s Find the Any (Element at index 1)
+    t =  1264.47s Find the "PageFormatMenuButton" Button
+    t =  1264.60s Find the "PageFormatMenuButton" Button
+    t =  1264.75s Find the "PageFormatMenuButton" Button
+    t =  1359.32s Pressing Home button
+    t =  1361.85s Pressing Home button
+    t =  1373.20s Pressing Home button
+    t =  1375.68s Pressing Home button

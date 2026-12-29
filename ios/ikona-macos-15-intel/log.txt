@@ -17,3 +17,22 @@
 1269.1 WYNIK 9 | claude/wersja-1520, od instalacji 3 s, bez sieci | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":14310}
 1295.3 pamięć {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
 1314.9 WYNIK 9 | claude/wersja-1520, po drugim otwarciu z siecią (1.52.0), bez sieci | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":15331}
+1319.0 --- 8. ikona na ekranie początkowym
+1319.7 serwuję claude/wersja-1520 5408b40
+1342.3 napisy ekran początkowy 7:17@73,34 | Fitness@63,166 | Watch@154,166 | Contacts@247,166 | Preview@63,267 | Utilities@154,267 | UlTests-Runner@247,267 | Q Search@201,718 | Files@340,167 | Host@340,267
+1363.5 napisy menu 7:17@73,34 | 1904@81,191 | KCAL DO CELU@81,224 | SNIADANIE@62,322 | Skyr naturalny@82,375 | + KOL/@95,615 | WAGA@41,677 | SNIAD@107,676 | DIETA@107,758 | DZIS@201,85 | 29 GRU H@199,116 | BIALKO@186,185 | Ttuszcz 0:/.70 g: Wegl: 6/200 g@254,223 | 18 / 140 g@360,182 | 96 kcal@324,330 | 150,@287,373 | 1111111@287,390 | +@375,325 | 96@359,375 | W@159,586 | Share@206,543 | Add to Bookmarks@252,585 | • Add Bookmark to...@239,628 | + New Tab@199,689 | New Private Tab@244,731 | Bookmarks@190,815 | All Tabs@308,815
+1387.4 napisy udostępnij 7:18@73,34 | DZIS@201,85 | 29 GRU #@199,116 | 1904@81,191 | KCAL DO CELU@81,224 | BIALKO@186,185 | Ttuszcz 0:/.70 g: Wegl: 6/200 g@254,223 | 18 / 140 g@360,182 | SNIADANIE@62,322 | Skyr naturalny@82,375 | 96 kcal@324,330 | 150,@287,373 | 11111111@286,390 | +@375,325 | 96@359,375 | Szlif@128,511 | localhost@142,531 | Options ›@158,570 | News@69,702 | Reminders@157,701 | More@246,701 | Copy@68,826 | Add to@156,825 | Bookmarks@157,842 | Add to@245,825 | Reading List@245,843 | More@333,825
+1407.3 napisy więcej 7:18@72,34 | Szlif@122,101 | localhost@137,121 | Options ›@152,160 | News@63,291 | Reminders@154,291 | More@247,291 | Copy@63,416 | Add to@154,416 | Bookmarks@155,431 | Add to@246,415 | Add@338,416 | Reading List@251,431 | Bookmark to...@335,431 | # Add to Favorites@115,491 | Ed Find on Page@103,541 | Add to Home Screen@149,591 | Markup@97,663 | Print@90,712 | Edit Actions@200,775
+1438.5 napisy dodaj 7:19@74,33 | Add to Home Screen@201,112 | Add@353,112 | Szlifl@108,182 | http://localhost:8123/@170,233 | Open as Web App@87,320 | An icon will be added to your Home Screen so you can@185,359 | quickly access this website.@104,376 | "Szlif"@66,564 | e@102,613 | t@181,611 | У@220,616 | U@259,614 | i@300,610 | a@41,668 | S@82,668 | d@121,666 | f@162,663 | 9@200,670 | h@240,665 | J@278,667 | Z@82,721 | V@199,721 | b@240,719 | n@278,721 | 123@52,774
+1459.6 napisy ekran początkowy 7:19@73,33 | Fitness@63,166 | Watch@154,166 | Contacts@247,166 | Preview@63,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,166 | Host@340,267
+1459.6 ikona [{"x":61,"y":323}]
+1459.6 WYNIK 8 | ikona | jest
+1460.2 zamknij: Command failed: xcrun simctl terminate 84580152-07FE-46A4-9F6A-F9B165C1FE69 com.apple.webapp
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.apple.webapp.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "com.apple.webapp" failed. found nothing to terminate
+	found nothing to terminate
+
+1487.7 WYNIK 8 | otwarcie z ikony | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":19498}

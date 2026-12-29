@@ -94,9 +94,9 @@ export function review({days,today,since,prof,target,plannedRate}){
   // potrafiła iść w złą stronę: przy celu 2300 i wzorze 2550 radziła 2400, choć waga spadała zgodnie z planem przy 2190
   const baza=pl.est+target-pl.kcal,step=Math.max(-200,Math.min(200,(obs-baza)/2)),ideal=target+obs-baza;
   out.sr=Math.round(sr/10)*10; // ile ktoś je, do zdania z powodem
-  // zmiana celu tylko z powodu masy: nigdy niżej, gdy waga i tak spada szybciej niż w planie, ani wyżej, gdy rośnie szybciej, i nigdy dalej od tego, co wychodzi z wpisów
+  // zmiana celu tylko z powodu masy: nigdy niżej, gdy waga i tak spada szybciej niż w planie, ani wyżej, gdy rośnie szybciej, i tylko gdy wyraźnie zbliża do tego, co wychodzi z wpisów
   const ahead=pl.kcal<target?out.slopeKgWk<out.plannedKgWk-0.1:out.slopeKgWk>out.plannedKgWk+0.1;
-  if(Math.abs(step)<100)return Math.abs(pl.kcal-target)<100||ahead||Math.abs(pl.kcal-ideal)>=Math.abs(target-ideal)?{kind:'bezzmian',obs:Math.round(obs),...out}
+  if(Math.abs(step)<100)return Math.abs(pl.kcal-target)<100||ahead||Math.abs(pl.kcal-ideal)>Math.abs(target-ideal)-50?{kind:'bezzmian',obs:Math.round(obs),...out}
     :{kind:'propozycja',obs:Math.round(obs),k:prof.k||1,from:target,to:pl.kcal,np:pl,masa:true,...out};
   const est=Math.max(1.2*pl.bmr,Math.min(2.5*pl.bmr,baza+step)),k=est/pl.tdeeF,np=plan({...prof,k});
   if((np.kcal-target)*step<=0)return{kind:'bezzmian',low:step<0&&np.notes.includes('podloga'),obs:Math.round(obs),...out}; // bez „1200 zamiast 1200” i bez kroku w przeciwną stronę

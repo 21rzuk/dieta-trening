@@ -9,7 +9,8 @@ const P=await M('.'),E=await M('en'),N=await L('en','core/nazwy.js'),ex=new Map(
 // listy: ta sama długość i kolejność
 ok(J(P.t.EXLIB.map(n=>ex.get(n)))===J(E.t.EXLIB),'biblioteka ćwiczeń: '+E.t.EXLIB.length);
 const PB=P.f.BASE.filter(x=>fd.has(x.name)); // angielska kopia jest zamrożona: polskie pozycje dodane później nie mają w niej pary
-ok(PB.length===E.f.BASE.length&&PB.every((x,i)=>fd.get(x.name)===E.f.BASE[i].name&&x.kcal===E.f.BASE[i].kcal&&x.g===E.f.BASE[i].g),'wbudowana baza: '+E.f.BASE.length+' produktów w tej samej kolejności');
+const POPR=new Set('Dżem;Dżem morelowy;Naleśniki z dżemem;Tort śmietankowy;Wuzetka;Frytki pieczone;Makrela pieczona;Lasagne;Kotlet mielony;Chleb pszenno-razowy;Gulasz wołowy;Kurczak pieczony (cały);Pomidory suszone;Kawa z mlekiem i cukrem'.split(';')),EB=new Map(E.f.BASE.map(x=>[x.name,x])); // liczby poprawione po zamrożeniu (tools/wzorce.txt)
+const zb=[...E.f.BASE.filter(x=>!PB.some(y=>fd.get(y.name)===x.name)).map(x=>x.name),...PB.filter(x=>{const e=EB.get(fd.get(x.name));return!e||x.g!==e.g||x.kcal!==e.kcal&&!POPR.has(x.name)}).map(x=>x.name)];ok(PB.length===E.f.BASE.length&&!zb.length,'wbudowana baza: '+E.f.BASE.length+' produktów, te same porcje i kalorie poza '+POPR.size+' poprawionymi '+zb.slice(0,5));
 const plk=/[ąćęłńóśźż]/i;ok(!E.f.BASE.some(x=>plk.test(x.name)),'bez polskich liter w nazwach');
 // wzorce: angielska nazwa dostaje to samo co polska
 const zle=(L,f)=>L.filter(([a,b])=>!f(a,b)).map(x=>x[1]).slice(0,5);

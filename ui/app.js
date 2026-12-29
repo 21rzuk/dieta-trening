@@ -855,7 +855,8 @@ function flist(trwa){ // trwa: ktoś jeszcze mówi
   zdTyt();
   $('#fl').innerHTML=stolSzuk(raw)+(q?'':addedBox()+propL())+(nf?(nk?`<p class="fh">Kupione ostatnio</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Pokaż wszystkie (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Ulubione</p><div class="card">${rows(nk,nf)}</div>`:'')+`${cand.length>nf?`<p class="fh">Ostatnio jedzone</p><div class="card">${rows(nf,cand.length)}</div>`:''}`
     :cand.length?(typo?`<p class="cap fhint">Nic nie pasuje dokładnie. Podobne nazwy:</p>`:'')+`<div class="card">${rows(0,2)}${kcRow(q,w)}${rows(2,cand.length)}</div>`:!q?'':`<div class="card"><div class="empty">${DB?'Nie mam tego w telefonie.'+(swapItem||parItem?'':` Ile to mniej więcej kcal?<div class="chips" style="justify-content:center">${kcCh([300,500,700,900])}</div>`):'<span class="spin"></span> Wczytuję bazę produktów'}</div></div>`);
-  $('#on').innerHTML=(raw.length>1&&!kc?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Dane między innymi z Open Food Facts. Sprawdź z etykietą.</p>`:'');
+  const on=$('#on');if(on.dataset.q===$('#q').value.trim()&&on.firstChild)return;delete on.dataset.q; // wynik z sieci dla tych samych słów zostaje, gdy lista rysuje się jeszcze raz (baza produktów właśnie się wczytała)
+  on.innerHTML=(raw.length>1&&!kc?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Dane między innymi z Open Food Facts. Sprawdź z etykietą.</p>`:'');
 }
 /* ---------- paragon: zdjęcie albo wklejony tekst → sprawdzenie → „Kupione ostatnio” ----------
    par: niedokończone sprawdzanie, zostaje w pamięci po zamknięciu arkusza (nie trafia do zapisu). Wiersze nie zmieniają miejsca po stuknięciu. */
@@ -1375,7 +1376,7 @@ const A={
     toast('Dodano: '+x.name+', '+r(g)+' g',()=>{dd.items=dd.items.filter(i=>i!==it);put('days',k);delete S.foods[id];del('foods',id);render();if($('#fl')){KA=null;flist()}})},
   delFood(d){const f=S.foods[d.id];del('foods',d.id);close();toast('Usunięto produkt: '+f.name,()=>{S.foods[d.id]=f;put('foods',d.id)})},
   async online(){
-    const q=$('#q').value.trim(),box=$('#on');if(q.length<2)return;
+    const q=$('#q').value.trim(),box=$('#on');if(q.length<2)return;box.dataset.q=q;
     box.innerHTML='<div class="empty"><span class="spin"></span> Szukam w bazie online</div>';const wolno=setTimeout(()=>{const e=$('#on .empty');if($('#on')===box&&e&&$('#on .spin'))e.append('. Internet jest słaby, to potrwa')},6000);
     try{
       const u=h=>'https://'+h+'.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&action=process&json=1&page_size=30&sort_by=unique_scans_n&fields='+OFF_FIELDS;

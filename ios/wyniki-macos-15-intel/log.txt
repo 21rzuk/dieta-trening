@@ -66,3 +66,14 @@ fatal: unable to access 'https://github.com/21rzuk/dieta-trening/': Could not re
 4188.7 WYNIK 6 | sieć wróciła | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22364}
 4254.9 WYNIK 6 | 9.9.9 | jest 9.9.9 po 66 s
 4254.9 WYNIK 6 | ui/app.js pobrany razy | [1,1]
+4260.6 --- 7. aktualizacja nowej wersji: zawieszona
+4262.1 serwuję claude/nastepna 6459012
+4317.2 telefon claude/nastepna {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.54.0":99},"baza":["2026-12-29"],"skaner":true}}
+4346.2 WYNIK 7 | otwarcie, sieć milczy | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20955}
+4380.9 WYNIK 7 | jeszcze raz | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22391}
+4391.8 WYNIK 7 | posiłek zdaniem | jest po 4 ms
+4393.9 WYNIK 7 | duża baza | jest po 9 ms
+4431.9 WYNIK 7 | sieć wróciła | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":25069}
+4495.0 WYNIK 7 | 9.9.9 | jest 9.9.9 po 63 s
+4518.4 WYNIK 7 | potem bez sieci | {"ikona":false,"ver":"9.9.9","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18017}
+4523.6 WYNIK 7 | duża baza | jest po 5 ms

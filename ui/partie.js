@@ -1,7 +1,8 @@
 /* Serie na partię w ostatnich 7 dniach (góra arkusza „Progres”) i ostatnie treningi ćwiczenia pod „Ostatnio …”. Tylko rysowanie, liczenie: core/miesnie.js i core/ostatnie.js. */
 import {dshort,today} from '../core/util.js?v=1.54.0';
 import {tydzien,lezy} from '../core/miesnie.js?v=1.54.0';
-import {ostatnie} from '../core/ostatnie.js?v=1.54.0';
+import {ostatnie,dawniej} from '../core/ostatnie.js?v=1.54.0';
+import {BWX,kg,tgs} from '../core/trening.js?v=1.54.0';
 import {serTx} from './trening.js?v=1.54.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pol=x=>String(Math.round(x));
 const wiersze=()=>tydzien().map(x=>({...x,z:x.zw==null?0:Math.round(x.zw)})).filter(x=>x.ile>0||x.z>0);
@@ -18,4 +19,5 @@ const STR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/><
 export function ostatnioH(n,skip,naReke,on){const L=ostatnie(n,skip);if(!L.length)return'';const t='Ostatnio'+(naReke?' na rękę':'');
   if(L.length<2)return`<p>${t}${naReke?':':''} ${esc(serTx(n,L[0].sets))}</p>`;
   return`<button class="ost" data-a="ostat" data-n="${esc(n)}" aria-expanded="${!!on}"><span>${on?t:t+(naReke?': ':' ')+esc(serTx(n,L[0].sets))}</span>${STR}</button>${on?wierszeO(n,L):''}`}
+export const dawniejH=n=>{const x=dawniej(n);if(!x)return'';const R=x.byl.r===x.jest.r&&x.byl.w>0&&x.jest.w>0&&!BWX.test(n),t=s=>R?kg(s.w)+'\u00a0kg':tgs(n,s.w,s.r),a=t(x.byl),b=t(x.jest); /* te same powtórzenia: wystarczą kilogramy */ return`<p class="dwn">${['Miesiąc','Dwa miesiące','Trzy miesiące'][x.mies-1]} temu <b>${esc(a)}</b>, teraz ${a===b?'tyle samo':`<b>${esc(b)}</b>`}</p>`};
 export const ostatnieH=n=>{const L=ostatnie(n);return L.length?wierszeO(n,L):''};

@@ -40,6 +40,8 @@ Kotlet z piersi kurczaka panierowany|150|85|Pierś z kurczaka surowa 500; Jajko 
 Schab pieczony ze śliwką|150|75|Schab surowy 1000; Suszone śliwki 100; Olej rzepakowy 20
 Karkówka pieczona|150|72|Karkówka surowa 1000; Cebula surowa 100; Olej rzepakowy 20
 Pieczeń wieprzowa|150|72|Łopatka wieprzowa surowa 1000; Cebula surowa 100; Olej rzepakowy 20
+Wieprzowina pieczona|150|72|Schab surowy 500; Łopatka wieprzowa surowa 500; Olej rzepakowy 20
+Wieprzowina duszona|180|75|Schab surowy 400; Łopatka wieprzowa surowa 400; Cebula surowa 150; Woda 250; Olej rzepakowy 20
 Pieczeń wołowa w sosie|180|80|Udziec wołowy (pieczeń) surowy 1000; Cebula surowa 200; Marchew surowa 150; Mąka pszenna 30; Olej rzepakowy 30; Woda 400
 Zrazy wołowe zawijane|200|80|Zrazowa górna surowa 800; Boczek wędzony surowy 100; Ogórek kiszony 100; Cebula surowa 150; Musztarda 30; Mąka pszenna 30; Olej rzepakowy 30; Woda 300
 Pulpety w sosie pomidorowym|250|90|Mięso mielone wieprzowe surowe 500; Ryż biały długoziarnisty suchy 50; Jajko 55; Cebula surowa 80; Przecier pomidorowy 300; Woda 300; Śmietana 18% 80; Mąka pszenna 15
@@ -334,7 +336,7 @@ Ratatuj|250|78|Bakłażan surowy 400; Cukinia surowa 400; Papryka czerwona surow
 Płatki owsiane z mlekiem|290|95|Płatki owsiane 50; Mleko 2% 250|szukaj
 Płatki kukurydziane z mlekiem|240|100|Płatki kukurydziane 40; Mleko 2% 200|szukaj
 Latte na mleku owsianym|300|100|Kawa czarna 60; Napój owsiany 240|szukaj
-Ciasto Snickers|120|92|Mąka pszenna 400; Masło 350; Cukier 150; Miód 40; Jajko 110; Kajmak (dulce de leche) 400; Orzeszki ziemne prażone 250; Mleko 3,2% 500; Mąka ziemniaczana 45|szukaj
+Ciasto orzechowe z kajmakiem (snickers)|120|92|Mąka pszenna 400; Masło 350; Cukier 150; Miód 40; Jajko 110; Kajmak (dulce de leche) 400; Orzeszki ziemne prażone 250; Mleko 3,2% 500; Mąka ziemniaczana 45|szukaj
 Kotlet z ciecierzycy|90|86|Ciecierzyca z puszki 480; Jajko 55; Bułka tarta 50; Cebula surowa 80; Olej rzepakowy 35|szukaj
 Ciasto zebra|90|88|Mąka pszenna 350; Cukier 250; Jajko 275; Olej rzepakowy 200; Woda 125; Kakao 20|szukaj
 Frittata|200|88|Jajko 330; Papryka czerwona surowa 100; Szpinak surowy 60; Ser żółty gouda 40; Cebula surowa 50; Oliwa z oliwek 15|szukaj

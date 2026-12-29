@@ -38,6 +38,8 @@ Kotlet z piersi kurczaka panierowany|242|22.4|11.2|12.1|150
 Schab pieczony ze śliwką|220|25.7|9.2|7.6|150
 Karkówka pieczona|258|21.7|17.9|1.2|150
 Pieczeń wieprzowa|320|21.5|24.8|1.2|150
+Wieprzowina pieczona|282|26.3|18.9|0|150
+Wieprzowina duszona|192|17.1|12.6|1.5|180
 Pieczeń wołowa w sosie|124|14|5.6|3.8|180
 Zrazy wołowe zawijane|149|17|7.5|3.2|200
 Pulpety w sosie pomidorowym|155|8.4|10.2|7.1|250
@@ -327,7 +329,7 @@ Ratatuj|59|1.3|3.7|6.5|250|1
 Płatki owsiane z mlekiem|110|5.3|3|14.8|290|1
 Płatki kukurydziane z mlekiem|105|4|1.8|18.1|240|1
 Latte na mleku owsianym|37|0.8|1.2|5.4|300|1
-Ciasto Snickers|388|7.9|22.9|39.2|120|1
+Ciasto orzechowe z kajmakiem (snickers)|388|7.9|22.9|39.2|120|1
 Kotlet z ciecierzycy|206|8|9.1|21.6|90|1
 Ciasto zebra|410|6.8|21.8|48|90|1
 Frittata|154|10.4|11.2|3|200|1

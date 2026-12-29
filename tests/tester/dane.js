@@ -1,15 +1,15 @@
 // Porównywanie i sprawdzanie zapisu aplikacji (fit.v1)
 // do porównań: bez znaczników czasu, pustych dni i wyłączonych ulubionych (nic nie znaczą dla użytkownika), z domyślnymi ustawieniami tam, gdzie zapis ich nie ma
-const sens=s=>{const kopia=JSON.parse(JSON.stringify(s||{})),g=kopia.settings;kopia.settings={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1,promo:g?1:0,...g};
+const sens=s=>{const kopia=JSON.parse(JSON.stringify(s||{})),g=kopia.settings;kopia.settings={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1,...g};delete kopia.settings.promo; // przełącznik gazetek z wersji do 1.47.0: nowsza kasuje go przy pierwszym zapisie, a wcześniejszy zapis jeszcze go ma
   for(const[k,f]of Object.entries(kopia.favs||{}))if(f.off)delete kopia.favs[k];delete kopia.savedAt;delete kopia.nagAt;delete kopia.backupAt;for(const[k,d]of Object.entries(kopia.days||{}))if(!(d.items||[]).length&&d.weight==null)delete kopia.days[k];
   for(const[k,v]of Object.entries(kopia))if(v&&typeof v==='object'&&!Object.keys(v).length)delete kopia[k];
   const pos=v=>Array.isArray(v)?v.map(pos):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).filter(k=>k!=='u').sort().map(k=>[k,pos(v[k])])):v;return JSON.stringify(pos(kopia))};
 // miejsca, w których dwa zapisy się różnią, z wartościami: „workouts.z.ex.0.sets.1.w: "80" → brak”
 const roznica=(a,b)=>{const out=[],J=v=>v===undefined?'brak':JSON.stringify(v).slice(0,40),id=v=>!!v&&typeof v==='object';
   (function por(x,y,sc){if(out.length>2||JSON.stringify(x)===JSON.stringify(y))return;if(!id(x)||!id(y))return out.push(`${sc}: ${J(x)} → ${J(y)}`);for(const k of new Set([...Object.keys(x),...Object.keys(y)]))por(x[k],y[k],sc?sc+'.'+k:k)})(JSON.parse(a),JSON.parse(b),'');return out.join('; ')};
-// zapis bez losowych identyfikatorów i godzin, które nowy wpis dostaje za każdym razem inne (o: kolejność planu; „Z etykiety, 21 gru 18:05”); nowy trening, plan i produkt nazywa się tu #1, #2…, a kolejność rzeczy w posiłku i brak makro nic nie znaczą
-const bezId=s=>{const o=JSON.parse(s),ids=new Set(),J=JSON.stringify,ob=v=>!!v&&typeof v==='object';(function szukaj(v){if(ob(v))for(const[k,x]of Object.entries(v)){if(ob(x)&&x.id===k&&/^[a-z0-9]{10,}$/.test(k))ids.add(k);szukaj(x)}})(o);
-  const f=v=>{if(Array.isArray(v))return v.map(f);if(!ob(v))return ids.has(v)?'#':typeof v==='string'?v.replace(/\b\d\d:\d\d$/,'#'):v;if(Array.isArray(v.items))v.items=v.items.map(i=>({p:0,f:0,c:0,...i})).sort((a,b)=>J(f(a))<J(f(b))?-1:1);const L=Object.entries(v).filter(([k,x])=>!['id','t','start','end','at'].includes(k)&&!(k==='o'&&x>1e11));
+// zapis bez losowych identyfikatorów i godzin, które nowy wpis dostaje za każdym razem inne (o: kolejność planu; „Z etykiety, 21 gru 18:05”); nowy trening, plan i produkt nazywa się tu #1, #2…, superseria „para 1”, a kolejność rzeczy w posiłku i brak makro nic nie znaczą
+const bezId=s=>{const o=JSON.parse(s),ids=new Set(),pary=new Map(),J=JSON.stringify,ob=v=>!!v&&typeof v==='object';(function szukaj(v){if(ob(v))for(const[k,x]of Object.entries(v)){if(ob(x)&&x.id===k&&/^[a-z0-9]{10,}$/.test(k))ids.add(k);if(k==='ss'&&!pary.has(x))pary.set(x,'para '+(pary.size+1));szukaj(x)}})(o);
+  const f=v=>{if(Array.isArray(v))return v.map(f);if(!ob(v))return ids.has(v)?'#':pary.get(v)||(typeof v==='string'?v.replace(/\b\d\d:\d\d$/,'#'):v);if(Array.isArray(v.items))v.items=v.items.map(i=>({p:0,f:0,c:0,...i})).sort((a,b)=>J(f(a))<J(f(b))?-1:1);const L=Object.entries(v).filter(([k,x])=>!['id','t','start','end','at'].includes(k)&&!(k==='o'&&x>1e11));
     return Object.fromEntries([...L.filter(([k])=>!ids.has(k)).map(([k,x])=>[k,f(x)]),...L.filter(([k])=>ids.has(k)).map(([,x])=>f(x)).sort((a,b)=>J(a)<J(b)?-1:1).map((x,i)=>['#'+(i+1),x])])};return J(f(o))};
 
 const NAZWY={g:'gramy',kcal:'kalorie',p:'białko',f:'tłuszcz',c:'węglowodany',rest:'przerwa',restM:'przerwa w dużych ćwiczeniach'};

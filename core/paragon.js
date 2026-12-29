@@ -9,6 +9,8 @@ import {BASE,favOn,grp,recents} from './foods.js?v=1.52.0';
 import {typG} from './miary.js?v=1.52.0';
 import {DANIA} from './dania.js?v=1.52.0';
 import {NAZWY} from './paragon-nazwy.js?v=1.52.0';
+import {kid,kupLista,kupione,termin} from './kupione.js?v=1.52.0';
+export {kid,kupLista,kupione,termin};
 
 /* ---------- linie paragonu ---------- */
 const L='A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż';
@@ -332,17 +334,11 @@ export function sprawdz(tekst,DB,byly=[]){ // [{n, m:[propozycje], c: numer wybr
     else{const s=m[0]?m[0].s:0;out.push({n,m:f,c:s>=MOZE?0:null,sek:s>=PEWNE&&!m[0].spor?'ok':'spr'})}}
   return out}
 
-/* ---------- kupione ostatnio ----------
-   S.bought['k:'+nazwa] = {name, kcal, p, f, c, g, code?, d dzień zakupu, x do kiedy na liście, o kolejność z paragonu, u}. Bez ilości. */
-const TERMIN={pieczywo:4,drob:4,mieso:4,ryby:4,wedliny:10,mleko:10,jogurty:10,twarogi:10,smietana:10,dania:10,jajka:21,sery:21,napoje:21,owoce:7,warzywa:7};
+/* ---------- zatwierdzony paragon → „Kupione ostatnio” (core/kupione.js) ---------- */
 const PORCJA={jogurty:350,twarogi:200,napoje:500,slodycze:75,slone:50,odzywki:100,dania:450};
-const TRWALE=/mrozon|puszk|puszce|konserw|suszon|suche|suchy|sucha/;
-export const termin=n=>TRWALE.test(nz(n))?60:TERMIN[grp(n)]||(grp(n)?60:14); // ile dni rzecz zostaje na liście
 export function porcja(f,linia){ // ostatnio jedzona, potem cała sztuka z paragonu, gdy tyle się zjada na raz, potem zwykła porcja produktu
   const x=recents(0).find(y=>nz(y.name)===nz(f.name));if(x)return r(x.g);
   const g=sztuka(linia);return g&&g<=(PORCJA[grp(f.name)]||50)?g:r(typG(f))}
-export const kid=n=>'k:'+nz(n).replace(/\s+/g,' ').trim();
-export const kupione=(t=today())=>Object.values(S.bought).filter(x=>x&&x.name&&x.x>=t&&!x.off);
 const czyste=(f,g)=>({name:f.name,kcal:r1(f.kcal),p:r1(f.p),f:r1(f.f),c:r1(f.c),g,...(f.code?{code:f.code}:{})});
 export function dodajKupione(L,data){ // zapisuje zatwierdzone linie i poprawki; zwraca liczbę produktów
   const t=today(),d=data&&data<=t&&data>=shift(t,-7)?data:t,u=Date.now(),byly=new Set;
@@ -352,6 +348,3 @@ export function dodajKupione(L,data){ // zapisuje zatwierdzone linie i poprawki;
     S.bought[k]={id:k,...czyste(f,porcja(f,l.n)),d,x:x>j?x:j,o,u}});
   for(const k in S.bought)if(S.bought[k].x<shift(t,-30))delete S.bought[k]; // dawno po terminie
   return byly.size}
-export function kupLista(meal){ // kolejność: co zwykle trafia do posiłku, potem najnowszy zakup, potem kolejność z paragonu
-  const rc=recents(meal),ix=n=>{const i=rc.findIndex(y=>nz(y.name)===nz(n));return i<0?1e9:i};
-  return kupione().map(x=>{const y=rc[ix(x.name)];return{...x,g:y?y.g:x.g,src:'kupione',kup:1,i:ix(x.name)}}).sort((a,b)=>a.i-b.i||(a.d<b.d?1:a.d>b.d?-1:0)||a.o-b.o)}

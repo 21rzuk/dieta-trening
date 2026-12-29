@@ -449,7 +449,7 @@ for(const l of JEDN.split('\n')){const i=l.indexOf('|');UNITS.set(nz(l.slice(0,i
 {const have=new Set(BASE.map(f=>nz(f.name)));
   for(const l of DANIA.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5],...(a[6]?{szuk:1}:{})})}
   for(const l of PODST.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);const u=units(a[6]);if(u.length)UNITS.set(k,u);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}
-  for(const l of SWIAT.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5],szuk:1})}}
+  for(const l of SWIAT.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5],...(k==='wieprzowina slodko-kwasna'?{}:{szuk:1})})}} // zdanie zna „wieprzowinę”, więc musi znać i słodko-kwaśną; inaczej robi z niej pieczoną i sos
 export const unitsOf=name=>UNITS.get(nz(name))||[];
 /* te same produkty w posiłku: jeden wiersz ze sztukami; 2–4 sztuki jak stos kart, od 5 jeszcze liczba.
    W danych zostają osobne pozycje, więc sumy, kopie i „Jak wczoraj” działają jak dotąd. */
@@ -622,7 +622,9 @@ let porcje=null;const calaSzt=name=>{const s=unitsOf(name).find(u=>u[0]==='szt.'
 /* Ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta. Porcja z ostatniego razu, także gdy była w sztukach: trzy jajka, osiem pierogów
    i dwie kromki leżą w dniu jako osobne pozycje, a g to wszystkie razem (gs: jedna, raz: ile), jeśli weszły naraz. Trzy kawy w ciągu dnia to trzy porcje, a nie jedna duża. Pół jabłka zjedzone raz nie robi z jabłka połówki; zjedzone tak drugi raz jest już zwyczajem. */
 const NAPOJ=/^(kawa|herbata|woda|wodka|piwo|wino|cola|sok|napoj|mleko|kefir|maslanka|kakao|koktajl|shake|lemoniada|oranzada|kompot|ice tea|espresso|cydr|yerba)( |$)/,naraz=(a,b)=>!(Math.abs(parseInt(String(a).slice(0,8),36)-parseInt(String(b).slice(0,8),36))>12e4); // id zaczyna się od chwili wpisu (uid)
-export function recents(meal,nie){ // nie(pozycja): czego nie brać pod uwagę
+/* k: dzień, w którym ktoś dopisuje do zaczętego posiłku. Wtedy na górze jest to, co zwykle było razem z tym, a rzeczy już wpisane schodzą niżej. Pomiar na 240 zmyślonych osobach (rynek, posiłki, których
+   nie trafiły karty): następna rzecz jest pierwsza w 32% zamiast 20%, w trójce w 64% zamiast 46%. Gotowy wiersz „reszta tego posiłku” odpadł: w 7 na 10 razy miał w sobie coś, czego ktoś nie zjadł. */
+export function recents(meal,nie,k0){ // nie(pozycja): czego nie brać pod uwagę
   const m=new Map,ks=Object.keys(S.days).sort().reverse().slice(0,45);
   ks.forEach((k,di)=>{const dz=new Map;for(const i of S.days[k].items){if(!(i.g>0)||nie&&nie(i))continue;const n=i.name.toLowerCase(),kl=n+'|'+i.meal,y=dz.get(kl);let x=m.get(n);
     if(y&&Math.abs(y.g-i.g)<.5&&!NAPOJ.test(nz(n))&&naraz(y.id,i.id)){y.n++;y.id=i.id;continue}
@@ -632,7 +634,10 @@ export function recents(meal,nie){ // nie(pozycja): czego nie brać pod uwagę
   for(const x of m.values()){const L=x.cm?x.P.filter(p=>p.tu):x.P,ost=L.filter(p=>p.di===L[0].di).pop(),W=calaSzt(x.name),
       czesc=p=>p.n<2&&W.find(s=>[.25,1/3,.5,.75].some(u=>Math.abs(p.g-u*s)<=.6)),cala=czesc(ost),p=cala&&L.filter(p=>Math.abs(p.g-ost.g)<=.6).length<2?L.find(p=>!czesc(p))||{g:cala,n:1}:ost;
     x.gs=p.g;x.raz=p.n;x.g=p.n>1?r1(p.g*p.n):p.g;delete x.P}
-  return[...m.values()].sort((a,b)=>b.cm-a.cm||b.cnt-a.cnt||a.last-b.last)}
+  const w=new Set(((S.days[k0]||{}).items||[]).filter(i=>i.meal===meal).map(i=>i.name.toLowerCase())),R=new Map;
+  if(w.size)ks.forEach((k,di)=>{if(k===k0)return;const N=new Set(S.days[k].items.filter(i=>i.meal===meal&&i.g>0).map(i=>i.name.toLowerCase())),ile=[...w].filter(n=>N.has(n)).length;for(const n of N)R.set(n,(R.get(n)||0)+Math.exp(-di/30)*(.1+ile-w.has(n)))});
+  const z=x=>R.get(x.name.toLowerCase())||0;
+  return[...m.values()].sort((a,b)=>z(b)-z(a)||b.cm-a.cm||b.cnt-a.cnt||a.last-b.last)}
 
 /* ---------- baza online: Open Food Facts (darmowa, bez klucza) ----------
    Limit serwera: około 10 wyszukiwań na minutę, dlatego szukamy dopiero po kliknięciu.

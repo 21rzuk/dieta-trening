@@ -1831,7 +1831,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]'),k=el?JSON.stringify(el.dataset):'',n=performance.now(),p=dot>0&&dot<=n&&n-dot<5e3?dot:n;dot=0; // e.detail 0 to klawiatura i czytnik ekranu
   if(e.target.id==='okf')return; // to samo stuknięcie, przekazane z aparatu na dole Diety
   if(e.detail){if(zaSzybko(el,n,p)&&k!==shut.k&&Math.hypot(e.clientX-shut.x,e.clientY-shut.y)<20)return e.preventDefault();Object.assign(shut,{t:n,p,x:e.clientX,y:e.clientY,k,tk:el&&el.dataset.a==='tick'})}
-  if(e.target.id==='shade')return close();
+  if(e.target.id==='shade')return odsun();
   if(!el)return;if(rep&&rep.b===el&&rep.n){rep=null;return}rep=null;unbad();if(A[el.dataset.a])A[el.dataset.a](el.dataset,el);
   if(e.detail){shut.t=performance.now();shut.p=p} // t liczone od końca rysowania: na wolnym telefonie drugie stuknięcie czeka w kolejce
 });
@@ -1922,7 +1922,9 @@ const sladStart=()=>sladyInit({sheet,close:()=>close(),render,toast,dzien:dzienN
     return h&&h.ile>1&&h.d===pd(k).getDay()?[...C.sort((a,b)=>(b.n===h.name)-(a.n===h.name)),...R]:[...R,...C]},
   zapiszCar(c,k,m){const id=uid(),st=pd(k).getTime()+m*6e4;S.workouts[id]={id,kind:'cardio',name:c.name,date:k,start:st,end:st+c.min*6e4,min:c.min,ex:[]};put('workouts',id);return()=>del('workouts',id)},
   zapiszTr(k,id){const t=sladTr(k,id);if(!t)return()=>{};const x=TZ.nowyZapis(t.w,t.o);TZ.czysc();put('workouts',x.id);return()=>del('workouts',x.id)}});
-arkInit(()=>{close();shut.t=shut.p=-1e3}); // po ściągnięciu palcem nie ma drugiego stuknięcia, a ten sam przycisk ma od razu otworzyć arkusz jeszcze raz
+// Arkusz zamknięty tłem albo palcem, czyli może przypadkiem: posiłek wpisany w „Dodaj” wraca jednym stuknięciem. Krzyżyk to świadome „nie”, a podyktowane pamięta mowP
+const odsun=()=>{const q=$('#q'),t=q&&$('#zdl')&&!$('#sheet.mow')&&!swapItem&&!parItem&&zd&&zd.length?q.value:'',m=addMeal,k=cur;close();if(t)toast('Posiłek nie jest zapisany',()=>{tab='dieta';cur=k;render();A.add({m});$('#q').value=t;flist()},'Wróć')};
+arkInit(()=>{odsun();shut.t=shut.p=-1e3}); // po ściągnięciu palcem nie ma drugiego stuknięcia, a ten sam przycisk ma od razu otworzyć arkusz jeszcze raz
 kartaInit({render,toast,gone,close,put,pokaz:tpzShow,szukaj:i=>{pick={edit:i};A.swapAny()},znak:IC.ok});
 przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Usuń',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},

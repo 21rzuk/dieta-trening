@@ -2,7 +2,7 @@
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/partie.js [light|dark]   (bez przeglądarki: node tests/partie.js silnik)
 const fs=require('fs');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};const arg=process.argv[2]||'light';
 (async()=>{
-const V='?v='+(fs.readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V),M=await I('miesnie.js'),ST=await I('state.js'),{shift,today}=await I('util.js'),{ostatnie}=await I('ostatnie.js');
+const V='?v='+(fs.readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V),M=await I('miesnie.js'),ST=await I('state.js'),{shift,today}=await I('util.js'),{ostatnie}=await I('ostatnie.js'),{setTxt}=await I('plyty.js');
 const t=today(),C=n=>{const d=new Date();d.setHours(10,0,0,0);d.setDate(d.getDate()+n);return+d},L='Wyciskanie sztangi na ławce',D='Podciąganie na drążku';
 const cw=(name,n=3,w='60',r='8')=>({name,sets:Array.from({length:n},()=>({w,r,done:true}))}),tr=(n,name,...ex)=>({id:'w'+n,name,date:shift(t,n),start:C(n),end:C(n)+36e5,ex}),stan=(...W)=>{ST.setS(ST.blank());W.forEach(w=>ST.S.workouts[w.id]=w);return ST.S};
 /* ---------- mapa ---------- */
@@ -25,6 +25,7 @@ S=stan(...[-40,-36,-32,-28,-24,-20].map(PULL),...[-38,-34,-30,-26,-22].map(PUSH)
 S=stan(PULL(-9),PULL(-13),PUSH(-7),PUSH(-5),PUSH(0));ok(!z(S.workouts.w0),'partia robiona dwa razy to jeszcze nie zwyczaj');
 /* ---------- ostatnie ---------- */
 S=stan(...baza,PUSH(0),{...PUSH(-1),end:null,id:'tr'});const O=ostatnie(L,'w0');ok(O.length===5&&O[0].date===shift(t,-5)&&O[4].date===shift(t,-19)&&O[0].sets.length===4&&!ostatnie('Plank').length,'pięć ostatnich, od najnowszego, bez trwającego');
+ok(setTxt('Plank','',45)==='45 s'&&setTxt('Wyciskanie',60,8)==='60 × 8'&&/^\+?10 × 45 s$/.test(setTxt('Plank',10,45)),'plank ma w historii sekundy, a nie powtórzenia: '+setTxt('Plank',10,45));
 if(arg==='silnik'){console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)}
 /* ---------- ekran ---------- */
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
@@ -32,8 +33,8 @@ S=stan(...baza);S.settings.promo=0;S.settings.ob=1;S.routines={r:{id:'r',name:'P
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']}),errs=[],c=await b.newContext({viewport:{width:375,height:667},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block'});await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage['fit.v1'])localStorage['fit.v1']=s},JSON.stringify(S));
 const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(process.env.URL0||'http://localhost:8123/');await p.waitForSelector('#nav [data-t]');await p.waitForTimeout(300);
 const tap=async l=>{await p.locator(l).first().tap();await p.waitForTimeout(400)},tx=l=>p.locator(l).first().innerText().then(x=>x.replace(/\s+/g,' ')),ile=l=>p.locator(l).count();
-await tap('#nav [data-t=trening]');await tap('[data-a=progAll]');const w=await p.$$eval('.ptg .row',R=>R.map(r=>r.innerText.replace(/\s+/g,' ')));ok(/^Klatka 4 zwykle 8$/.test(w[0])&&w.some(x=>/^Plecy 0 zwykle 12$/.test(x))&&!w.some(x=>/Czwórki|NaN|null/.test(x))&&await p.evaluate(()=>document.querySelector('#sheet').scrollWidth<=document.querySelector('#sheet').clientWidth),'Progres: serie na partię na górze: '+w.join(' | '));
-await tap('#sheet [data-a=prog]');ok(await ile('#sheet .osl li')===5&&/60 × 8, 8, 8, 8/.test(await tx('#sheet .osl li')),'arkusz ćwiczenia: pięć ostatnich treningów');await tap('#sheet .top [data-a=close]');
+await tap('#nav [data-t=trening]');ok(await p.locator('#v [data-a=seriePt]').isVisible(),'Trening: „Serie na partię” ma własny wiersz pod Progresem');await tap('[data-a=seriePt]');const w=await p.$$eval('.ptg .row',R=>R.map(r=>r.innerText.replace(/\s+/g,' ')));ok(/^Klatka 4 zwykle 8$/.test(w[0])&&w.some(x=>/^Plecy 0 zwykle 12$/.test(x))&&!w.some(x=>/Czwórki|NaN|null/.test(x))&&await p.evaluate(()=>document.querySelector('#sheet').scrollWidth<=document.querySelector('#sheet').clientWidth),'arkusz serii na partię: '+w.join(' | '));
+await tap('#sheet .top [data-a=close]');await tap('[data-a=progAll]');ok(!await ile('#sheet .ptg'),'„Wszystkie”: same ćwiczenia');await tap('#sheet [data-a=prog]');ok(await ile('#sheet .osl li')===5&&/60 × 8, 8, 8, 8/.test(await tx('#sheet .osl li')),'arkusz ćwiczenia: pięć ostatnich treningów');await tap('#sheet .top [data-a=close]');
 await tap('.pls [data-a=start]');ok(await p.locator('.ost').getAttribute('aria-expanded')==='false'&&/^Ostatnio 60 × 8, 8, 8, 8$/.test((await tx('.ost')).trim())&&!await ile('.osl'),'trening: „Ostatnio” zwinięte');
 await tap('.ost');ok(await ile('.osl li')===5&&(await tx('.ost')).trim()==='Ostatnio','stuknięcie: pięć treningów, każdy raz');await tap('.ost');ok(!await ile('.osl')&&await ile('.ost')===1,'drugie stuknięcie zwija');
 for(let i=0;i<2;i++)await tap('.set.nx .ok');ok(!await ile('.ost')&&/Ostatnio na rękę: 60 × 8/.test(await tx('.ex.on p')),'jeden wcześniejszy trening: nie ma czego rozwijać');await tap('.set.nx .ok');

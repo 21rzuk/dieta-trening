@@ -37,7 +37,7 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
-  {v:'1.54.0',k:'drugie',g:'dieta',t:'Drugie śniadanie',o:'Powiedz „na drugie śniadanie banan”, a dostanie własne miejsce między śniadaniem a obiadem. Kto go nie je, nie zobaczy żadnej zmiany.',w:'Dieta › mikrofon albo Ustawienia › Dieta'},
+  {v:'1.53.0',k:'drugie',g:'dieta',t:'Drugie śniadanie',o:'Powiedz „na drugie śniadanie banan”, a dostanie własne miejsce między śniadaniem a obiadem. Kto go nie je, nie zobaczy żadnej zmiany.',w:'Dieta › mikrofon albo Ustawienia › Dieta'},
   {v:'1.53.0',k:'trend',g:'postep',t:'Sprawdź, dokąd idzie waga',o:'Linia pomija dzienne wahania. Po miesiącu pełnych wpisów zwykle widać też, ile spalasz.',w:'Kalendarz › Waga',b:'Pokaże się po drugim ważeniu'},
   {v:'1.53.0',k:'tydzien',g:'postep',t:'Porównaj tydzień z poprzednim',o:'Jedzenie, treningi i waga obok siebie. Niżej: skąd masz białko i kalorie.',w:'Kalendarz › liczby na górze'},
   {v:'1.53.0',k:'partie',g:'trening',t:'Sprawdź, którą partię pomijasz',o:'Serie z ostatnich 7 dni, a obok tyle, ile robisz zwykle.',w:'Trening › Progres › Serie na partię',b:'Pokaże się po pierwszym zapisanym treningu'},

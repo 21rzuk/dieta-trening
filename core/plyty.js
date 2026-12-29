@@ -1,9 +1,9 @@
 /* PŁYTY: z historii treningów robi dyskografię. Bez DOM i bez losowości; z zewnątrz tylko lista ćwiczeń.
    Tytuł zależy tylko od tego treningu i wcześniejszych, więc nowa płyta nigdy nie zmienia tytułów starych. */
-import { zPamiecia } from './util.js?v=1.53.0';
-import { jp } from './trening.js?v=1.53.0';
+import { zPamiecia } from './util.js?v=1.54.0';
+import { jp } from './trening.js?v=1.54.0';
 
-import { CW } from './cwiczenia.js?v=1.53.0';
+import { CW } from './cwiczenia.js?v=1.54.0';
 
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
 const nz = zPamiecia(s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' '), 2000);
@@ -12,7 +12,7 @@ const DAY = 864e5, days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) /
 const pl = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
 const serie = n => `${n} ${pl(n, 'seria', 'serie', 'serii')}`;
 const MIESD = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
-const MIESM = ['w styczniu', 'w lutym', 'w marcu', 'w kwietniu', 'w maju', 'w czerwcu', 'w lipcu', 'w sierpniu', 'we wrześniu', 'w październiku', 'w listopadzie', 'w grudniu'];
+export const MIESM = ['w styczniu', 'w lutym', 'w marcu', 'w kwietniu', 'w maju', 'w czerwcu', 'w lipcu', 'w sierpniu', 'we wrześniu', 'w październiku', 'w listopadzie', 'w grudniu'];
 
 /* ---------- nazwy ---------- */
 // [wzorzec, krótka nazwa na zablokowany ekran, nazwa w zdaniu, zwykłymi słowami dla kogoś, kto robi to pierwszy raz]; pierwszy pasujący wygrywa
@@ -30,7 +30,7 @@ const NAMES = [
   [/wiosłowanie t-/, 'WIOSŁO T', 'Wiosłowanie T-sztangą'], [/wiosłowanie.*maszyn/, 'WIOSŁO MASZYNA', 'Wiosłowanie na maszynie'],
   [/ściąganie.*wąsko/, 'ŚCIĄGANIE WĄSKO', 'Ściąganie wąsko'], [/ściąganie/, 'ŚCIĄGANIE', 'Ściąganie drążka'], [/face pull/, 'FACE PULL', 'Face pull'], [/narciarz/, 'NARCIARZ', 'Narciarz na wyciągu'],
   [/uginanie ramion ze sztangą/, 'BICEPS SZTANGA', 'Biceps sztangą'], [/uginanie ramion z hantl/, 'BICEPS HANTLE', 'Biceps hantlami'], [/uginanie hantli na skosie/, 'BICEPS SKOS', 'Biceps na skosie'], [/młotk/, 'MŁOTKI', 'Uginanie młotkowe'], [/modlitew/, 'MODLITEWNIK', 'Uginanie na modlitewniku'],
-  [/bułgar/, 'BUŁGARSKI', 'Przysiad bułgarski'], [/przysiad/, 'PRZYSIAD', 'Przysiad'], [/suwnic/, 'SUWNICA', 'Suwnica'], [/hip thrust/, 'HIP THRUST', 'Hip thrust'],
+  [/bułgar/, 'BUŁGARSKI', 'Przysiad bułgarski'], [/przysiad/, 'PRZYSIAD', 'Przysiad'], [/suwnic/, 'SUWNICA', 'Suwnica'], [/hip thrust/, 'HIP THRUST', 'Hip thrust', 'biodra w górę ze sztangą'],
   [/uginanie nóg/, 'DWÓJKI', 'Uginanie nóg'], [/prostowanie nóg/, 'CZWÓRKI', 'Prostowanie nóg'], [/wspięcia/, 'ŁYDKI', 'Wspięcia na palce'],
   [/plank/, 'PLANK', 'Plank'], [/allah/, 'ALLAHY', 'Allahy', 'brzuch: skłony z liną, klęcząc'], [/unoszenie nóg/, 'NOGI W ZWISIE', 'Unoszenie nóg w zwisie'], [/kolan do klatki/, 'KOLANA', 'Przyciąganie kolan'],
   [/russian twist/, 'TWIST', 'Russian twist'], [/pallof/, 'PALLOF', 'Pallof press'], [/shoulder taps/, 'SHOULDER TAPS', 'Shoulder taps'],
@@ -47,7 +47,38 @@ export const shortName = name => {
   if (o.length > 16) o = o.slice(0, 15) + '.';
   return o.toLocaleUpperCase('pl') || 'ĆWICZENIE';
 };
-export const prosto = n => (nameRow(n) || [])[3] || '';
+// To samo dla ćwiczeń z gotowych planów, których nazwa nic nie mówi nowej osobie. Tylko pełna nazwa z listy: odmiana na innym sprzęcie to inny ruch. Najwyżej 40 znaków
+const OPIS = new Map(`Wyciskanie sztangi na ławce|leżąc, sztanga w górę znad klatki
+Wyciskanie sztangi na skosie|na skośnej ławce, sztanga w górę
+Wyciskanie hantli na skosie|na skośnej ławce, hantle w górę
+Wyciskanie Arnolda|siedząc, hantle w górę z obrotem dłoni
+Wyciskanie francuskie|leżąc, zginasz łokcie, sztanga nad czoło
+Rozpiętki na maszynie|siedząc, uchwyty razem przed klatką
+Rozpiętki na bramie|stojąc, linki z boków przed klatkę
+Wznosy bokiem|hantle w bok, do wysokości barków
+Prostowanie ramion na wyciągu|stojąc przy maszynie, drążek w dół
+Prostowanie ramion z linkami|stojąc przy maszynie, lina w dół
+Face pull|stojąc przy maszynie, lina do twarzy
+Martwy ciąg|sztanga z podłogi, plecy proste
+Martwy ciąg rumuński|sztanga wzdłuż nóg, biodra w tył
+Wiosłowanie sztangą|w pochyleniu, sztanga do brzucha
+Wiosłowanie hantlem|z ręką na ławce, hantel do biodra
+Wiosłowanie na wyciągu dolnym|siedząc przy maszynie, uchwyt do brzucha
+Ściąganie drążka wyciągu|siedząc przy maszynie, drążek do klatki
+Podciąganie chwytem neutralnym|na drążku, dłonie naprzeciw siebie
+Przysiad bułgarski|tylna stopa na ławce, schodzisz w dół
+Wypychanie na suwnicy|siedząc na maszynie, nogami od siebie
+Uginanie nóg leżąc|leżąc na brzuchu, pięty do pośladków
+Prostowanie nóg siedząc|na maszynie, nogi do wyprostu
+Uginanie młotkowe|hantle do barków, kciuki w górze
+Uginanie ramion ze sztangą|stojąc, sztanga w górę, zginasz łokcie
+Uginanie ramion z hantlami|stojąc, hantle w górę, zginasz łokcie
+Przysiad ze sztangą|sztanga na plecach, kucasz i wstajesz
+Podciąganie na drążku|wisisz na drążku, broda nad drążek
+Pompki na poręczach|na poręczach, na rękach w dół i w górę
+Unoszenie nóg w zwisie|wisisz na drążku, nogi w górę
+Wspięcia na palce|stojąc na krawędzi, pięty w górę i w dół`.split('\n').map(x => { const [a, b] = x.split('|'); return [nz(a), b] }));
+export const prosto = n => OPIS.get(nz(n)) || (nameRow(n) || [])[3] || '';
 // Odmiana z listy („Przysiad goblet”), którą skrót zlałby ze zwykłym ćwiczeniem („Przysiad”), zostaje pod pełną nazwą
 const OGOLNE = new Set(CW.slice(0, 45).map(n => (nameRow(n) || [])[2])), ODMIANA = new Set(CW.slice(45).filter(n => OGOLNE.has((nameRow(n) || [])[2])).map(nz));
 export const label = n => { const k = ODMIANA.has(nz(n)) ? null : nameRow(n); return k ? k[2] : String(n || 'Ćwiczenie').trim() };

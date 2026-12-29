@@ -10,7 +10,9 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 750 KB ko
 | Paragon, etykieta, zdjęcie jedzenia | `ui/aparat.js` | „Skanuj”, aparat |
 | Wykres wagi, „Tydzień”, siła a jedzenie | `ui/liczby.js` | arkusz „Waga”, liczby w Kalendarzu, podsumowanie treningu |
 | Historia z innych aplikacji | `core/historia.js` | wczytanie pliku |
+| Rysowanie kodu QR | `core/qr.js` | „Podaj” |
 | „Zjedz palcem” | `core/kesy.js`, `ui/kesy.js` | porcja produktu z rysunkiem |
+| „Co nowego” | `core/nowosci.js` | zaraz po otwarciu, dopóki lista jest nieobejrzana, potem po stuknięciu |
 
 Zasady dla nowego kodu:
 
@@ -50,6 +52,13 @@ Najgorsza jest ta trzecia: telefon ma kreski, serwer przyjmuje pytanie i nic nie
 - Baza produktów, fonty, ikony i czytnik kodów nie wstrzymują instalacji. Dochodzą po kolei w tle (`dobierz`), gdy strona dostanie od serwera odpowiedź, że ma najnowszą wersję.
 - Po zmianie `DBV` działa poprzednia `produkty.txt`, dopóki nowa nie dojdzie w całości. Nowy kod musi więc umieć przeczytać poprzedni plik: pola dopisuje się na końcu linii, a przy innym układzie zmienia się nazwę pliku.
 - `navigator.onLine` mówi tylko, czy jest Wi-Fi. Powód nieudanego zdjęcia bierze się z tego, czy pliki czytnika są w telefonie (`brakP`).
+
+Przejście z wersji starszej niż 1.53.0 idzie jeszcze przez jej `sw.js`. Bierze on nową stronę z sieci, a moduł poprzedniej wersji kasuje, gdy tylko dojdzie jego nowszy odpowiednik. Zasięg urwany w połowie zostawiał więc telefon bez żadnego kompletu i Szlif się nie otwierał. Dlatego skrypt na początku `index.html`, ten sam, który wczytuje `ui/app.js`:
+
+1. przy pierwszym otwarciu nowej wersji (inny numer w `fit.verpl`) kopiuje komplet poprzedniej do pamięci `szlif-poprzednia`, zanim ruszy kod nowej,
+2. gdy ten kod nie dojdzie w 5 sekund (`globalThis.szlif` z `ui/app.js`), otwiera poprzednią wersję, a nową dociąga w tle `sw.js`. Liczy od początku strony, nie od jej końca: strona urwana w połowie nie kończy się wczytywać nigdy.
+
+Odłożony komplet znika, gdy telefon ma już najnowszą (`dobierz`). W każdym następnym otwarciu skrypt niczego nie sprawdza, tylko od razu wpisuje na stronę `<script type="module">`. Stoi na początku, bo wtedy kod zaczyna się wczytywać, zanim przeglądarka przeczyta style.
 
 Czego nie da się obejść: ikona i Safari mają na iPhonie osobną pamięć, więc pierwsze otwarcie z ikony potrzebuje internetu. Pierwsze zdjęcie paragonu, etykiety albo jedzenia też, bo wtedy pobierają się duże pliki czytnika.
 

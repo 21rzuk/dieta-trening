@@ -39,7 +39,7 @@ async function czesc(folder,nazwa,args){const dir=pamiec(folder,...args),plik=pa
   fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});const r=await program('index.js',['--folder='+folder,...args],{OUT:dir});
   if(!fs.existsSync(plik)){niepewne.push(`${nazwa}: ${r.kod===null?`przerwane po ${LIMIT} s`:(r.za+r.t).trim().split('\n').pop().slice(0,200)}`);return null}
   for(const f of fs.readdirSync(dir))if(f!=='czesc.json')fs.rmSync(path.join(dir,f));mow(nazwa);return json(plik)}
-const EKRANY=['--tylko=ekrany','--osoba=wszystko,telefon,multisport','--poziom='+POZIOM,'--mala'],ZADANIA=['--tylko=zadania,zapis','--bez-szukania'],LOSOWO=['--tylko=losowo','--kroki=100'];
+const EKRANY=['--tylko=ekrany','--osoba=wszystko,telefon,multisport','--poziom='+POZIOM,'--mala'],ZADANIA=['--tylko=zadania,zapis','--bez-szukania'],LOSOWO=['--tylko=losowo','--kroki=100'],DWA=['--tylko=dwa-razy','--mala'];
 const mapaStarej=folder=>czesc(folder,'ekrany starej wersji',jest(path.join(pamiec(folder,...EKRANY),'czesc.json'))?EKRANY:[...EKRANY,'--lekko']); // pełne zwiedzanie idzie tą samą drogą, więc po wgraniu nic nie trzeba powtarzać
 async function wypowiedzi(folder,Q,nazwa){const plik=pamiec(folder,'zdania'+zdania.czytaj+zdania.odczyt)+'.json',P=jest(plik)?json(plik):{},brak=Q.filter(q=>!P[q]);let bledy=[];
   if(brak.length){const r=await zdania.czytaj(folder,brak,2);brak.forEach((q,i)=>P[q]=r.W[i]);bledy=r.bledy;if(!bledy.length){fs.mkdirSync(WYNIKI,{recursive:true});fs.writeFileSync(plik,JSON.stringify(P))}}mow(nazwa+(brak.length?'':' (z pamięci)'));return{W:Q.map(q=>P[q]),bledy}}
@@ -112,11 +112,11 @@ function noweNazwy(NS,SL,a,b){const M=new Map();NS.forEach((q,i)=>{const z=a[i]&
   const{vs,vn,mowa}=await naSucho(STARA,NOWA),wszystkie=zdania.wybrane(ma('wszystkie')),Q=mowa.length||ma('wszystkie')?wszystkie:wszystkie.filter((q,i)=>i%6===0),SL=await zdania.noweSlowa(STARA,NOWA),NS=[...SL.Z.keys()].slice(0,1500); // rozumienie zdań bez zmian: wystarczy co szóste, sprawdza samo okno
   mow(`${vs} → ${vn}: ${powody.length?'':'pliki w porządku, '}zdań ${Q.length}${NS.length?`, słów z nowych nazw ${NS.length}`:''}`);
   // cztery rdzenie: aktualizacja głównie czeka, więc idzie obok zadań; reszta po kolei, bo każda część sama zajmuje cały procesor
-  const[akt,zn,zs]=await Promise.all([odcisk(STARA)===odcisk(NOWA)||vs===vn?null:program('proby/stara-nowa.js',[STARA,NOWA]).then(r=>{mow(`aktualizacja z ${vs} i praca bez internetu`);return r}),czesc(NOWA,'zadania w nowej wersji',ZADANIA),czesc(STARA,'zadania w starej wersji',ZADANIA)]);
-  if(akt&&akt.kod)powod('Aktualizacja albo praca bez internetu nie działa',(akt.t.match(/^ŹLE: (.*)$/m)||[,(akt.za||akt.t||'brak odpowiedzi').trim().split('\n').pop()])[1].split(' | '));
+  const[akt,zn,zs,dw]=await Promise.all([odcisk(STARA)===odcisk(NOWA)||vs===vn?null:program('proby/stara-nowa.js',[STARA,NOWA]).then(r=>{mow(`aktualizacja z ${vs} i praca bez internetu`);return r}),czesc(NOWA,'zadania w nowej wersji',ZADANIA),czesc(STARA,'zadania w starej wersji',ZADANIA),czesc(NOWA,'podwójne stuknięcia',DWA)]);
+  if(akt&&akt.kod)powod('Aktualizacja albo praca bez internetu nie działa',(akt.t.match(/^ŹLE: (.*)$/m)||[,(akt.za||akt.t||'brak odpowiedzi').trim().split('\n')[0]])[1].split(' | '));
   if(zn&&zs)zadania(zs.czasy,zn.czasy);const en=await czesc(NOWA,'ekrany nowej wersji',EKRANY),es=await mapaStarej(STARA);if(en&&es)ekrany(es.mapa,en.mapa);
   const[a,b]=await Promise.all([wypowiedzi(STARA,[...Q,...NS],'zdania w starej wersji'),wypowiedzi(NOWA,[...Q,...NS],'zdania w nowej wersji')]);slowa(Q,a,b);noweNazwy(NS,SL,a.W.slice(Q.length),b.W.slice(Q.length));
-  const lo=await czesc(NOWA,'klikanie na oślep',LOSOWO);usterki([zn,en,lo].filter(Boolean).flatMap(c=>c.lista),zs?zs.lista:[]);for(const c of[en,es])if(c&&c.urwane.length>c.akcje*.05)niepewne.push(`Ekrany ${c.wersja}: ${c.urwane.length} z ${c.akcje} dróg się nie powtórzyło, np. ${c.urwane[0]}`);
+  const lo=await czesc(NOWA,'klikanie na oślep',LOSOWO);usterki([zn,dw,en,lo].filter(Boolean).flatMap(c=>c.lista),zs?zs.lista:[]);for(const c of[en,es])if(c&&c.urwane.length>c.akcje*.05)niepewne.push(`Ekrany ${c.wersja}: ${c.urwane.length} z ${c.akcje} dróg się nie powtórzyło, np. ${c.urwane[0]}`);
 
   const zle=powody.filter(p=>!p.ok),W=[];W.push('',`${zle.length?'NIE':niepewne.length?'NIE WIEM':'MOŻNA'} · ${vs} → ${vn} · ${sek()} s${powody.length>zle.length?` · przyjęte jako zamierzone: ${powody.length-zle.length}`:''}`);
   for(const p of zle)W.push('',`[${p.kod}] ${p.tytul}`,...p.opis.map(x=>'   '+x));if(niepewne.length)W.push('','Nie udało się sprawdzić:',...niepewne.map(x=>' - '+x));if(uwagi.length)W.push('','Do wiadomości:',...uwagi.map(x=>' - '+x));

@@ -15,6 +15,7 @@ const j=o=>JSON.stringify(o);ok(j(M.serie(tr(0,'x',cw(L,4),cw('Coś dziwnego')))
 stan(tr(0,'A',cw(L,4)),tr(-6,'A',cw(L,3)),tr(-7,'A',cw(L,4)),tr(-14,'A',cw(L,4)),tr(-20,'B',cw(D,4)),tr(-34,'A',cw(L,4)));let T=M.tydzien(),x=k=>T.find(q=>q.k===k);
 ok(x('klatka').ile===7&&x('klatka').zw===3&&x('triceps').ile===3.5&&x('plecy').ile===0&&x('plecy').zw===1&&!x('czworki')&&T[0].k==='klatka','7 dni razem z dzisiaj, zwykle to średnia z 4 wcześniejszych tygodni, partii nigdy nierobionych nie ma');
 stan(tr(0,'A',cw(L,4)),tr(-10,'A',cw(L,3)));ok(M.tydzien().every(q=>q.zw===null)&&(stan(),!M.tydzien().length),'za krótko na „zwykle”: sama liczba, bez treningów nic');
+for(const n of[0,-3,-6]){stan(tr(n,'A',cw(L,3)));ok((M.tydzien().find(q=>q.k===M.partie(L).g)||{}).ile===3,'pierwszy trening '+(-n)+' dni temu: serie widać od razu')}
 /* ---------- zdanie ---------- */
 const PULL=n=>tr(n,'Pull',cw(D,4),cw('Wiosłowanie sztangą')),PUSH=n=>tr(n,'Push',cw(L,4),cw('Wznosy bokiem')),baza=[-29,-25,-21,-17,-13,-9].map(PULL).concat([-27,-23,-19,-15,-11,-7,-5].map(PUSH)),z=w=>{const o=M.lezy(w);return o?`${o.n} ${o.ile}/${o.zw}`:''};
 let S=stan(...baza,PUSH(0));ok(z(S.workouts.w0)==='Plecy 9/4','plecy 9 dni temu, zwykle co 4');
@@ -37,7 +38,8 @@ await tap('#nav [data-t=trening]');ok(await p.locator('#v [data-a=seriePt]').isV
 await tap('#sheet .top [data-a=close]');await tap('[data-a=progAll]');ok(!await ile('#sheet .ptg'),'„Wszystkie”: same ćwiczenia');await tap('#sheet [data-a=prog]');ok(await ile('#sheet .osl li')===5&&/60 × 8, 8, 8, 8/.test(await tx('#sheet .osl li')),'arkusz ćwiczenia: pięć ostatnich treningów');await tap('#sheet .top [data-a=close]');
 await tap('.pls [data-a=start]');ok(await p.locator('.ost').getAttribute('aria-expanded')==='false'&&/^Ostatnio 60 × 8, 8, 8, 8$/.test((await tx('.ost')).trim())&&!await ile('.osl'),'trening: „Ostatnio” zwinięte');
 const tenSam=await p.$('.ost');await tap('.ost');ok(await ile('.osl li')===5&&(await tx('.ost')).trim()==='Ostatnio','stuknięcie: pięć treningów, każdy raz');ok(await p.locator('.ost').getAttribute('aria-expanded')==='true'&&await tenSam.evaluate(e=>e.isConnected&&!e.matches(':focus-visible')),'to dalej ten sam przycisk, bez ramki');await tap('.ost');ok(!await ile('.osl')&&await ile('.ost')===1,'drugie stuknięcie zwija');
-for(let i=0;i<2;i++)await tap('.set.nx .ok');ok(!await ile('.ost')&&/Ostatnio na rękę: 60 × 8/.test(await tx('.ex.on p')),'jeden wcześniejszy trening: nie ma czego rozwijać');await tap('.set.nx .ok');
+for(let i=0;i<2;i++){await tap('.set.nx .ok');await p.waitForTimeout(250)} // następna seria pod tym samym palcem przyjmuje stuknięcie dopiero po 450 ms
+ok(!await ile('.ost')&&/Ostatnio na rękę: 60 × 8/.test(await tx('.ex.on p')),'jeden wcześniejszy trening: nie ma czego rozwijać');await tap('.set.nx .ok');
 await p.waitForTimeout(400);await tap('[data-a=finish]');if(!await ile('#shade.on'))await tap('[data-a=finish]');await p.waitForTimeout(400);const pod=await tx('#sheet .cap');ok(/Plecy: ostatnio 9 dni temu, zwykle co 4\./.test(pod)&&(pod.match(/ostatnio/g)||[]).length===1,'podsumowanie: jedno zdanie: '+pod);
 if(process.env.ZRZUT)await p.screenshot({path:process.env.ZRZUT});
 ok(!errs.length,'bez błędów strony '+errs.join('; '));await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

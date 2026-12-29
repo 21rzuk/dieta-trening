@@ -79,12 +79,12 @@ export function prosciej(t,rdzen,jedna){
   t=t.replace(/(^|[\s,.])miał[aoy]?\s+być\s+([^,.]+?)[\s,.]+(?:ale |a |jednak )?(?:w końcu |ostatecznie )?(?:(?:skończyło|stanęło) się na|(?:był[aoy]?|wyszł[aoy]|wyszedł|wjechał[aoy]?|wpadł[aoy]?)(?: jednak)?)(?=\s)/iu,'$1');
   const jw=/wczoraj|zwykle|zawsze|staremu|standard/i.test(t);
   // „sałatka i zamiast bułki dwa wafle”: bułki nikt wcześniej nie wymienił, więc jej nie ma i nie ma o czym mówić
-  if(!jw)t=t.replace(/(^|[\s,])zamiast\s+(?:t(?:ego|ej|ych)\s+)?([\p{L}]+)(?:\s+ze?\s+[\p{L}]+)?(?=\s+[\p{L}\d])/giu,(m,a,x,i)=>{const w=rdzen(nz(x));return x.length>3&&jedna(x)&&![...t.slice(0,i).matchAll(/[\p{L}\d]+/gu)].some(y=>rdzen(nz(y[0]))===w)&&!/^\s+[\p{L}]+(?:ego|ej|ych|ich)(?![\p{L}])/u.test(t.slice(i+m.length))?a.trim()?a+' ':a:m});
-  t=t.replace(/(\s)nie\s+(?:zmieścił([ae]m)|dał([ae]m)(?: już)? rady(?: zjeść)?)(?![\p{L}])/giu,(m,a,b,c)=>a+'nie zjadł'+(b||c)).replace(/\s(?:się (?:już )?(?:skończył|zepsuł)[aoiy]?|(?:skończył|zepsuł)[aoiy]? się|(?:sobie )?darował[ae]m(?: sobie)?)(?=$|[,.]|\s(?:a|i|ale|bo|więc)\s)/giu,' oddałem');
+  if(!jw)t=t.replace(/(^|[\s,])zamiast\s+(?!t(?:ego|ej|ych)\s)([\p{L}]+)(?:\s+ze?\s+[\p{L}]+)?(?=\s+[\p{L}\d])/giu,(m,a,x,i)=>{const w=rdzen(nz(x));return x.length>3&&jedna(x)&&![...t.slice(0,i).matchAll(/[\p{L}\d]+/gu)].some(y=>rdzen(nz(y[0]))===w)&&!/^\s+[\p{L}]+(?:ego|ej|ych|ich)(?![\p{L}])/u.test(t.slice(i+m.length))?a.trim()?a+' ':a:m});
+  t=t.replace(/(\s)nie\s+(?:zmieścił([ae]m)|dał([ae]m)(?: już)? rady(?: zjeść)?(?!\s+(?:s|do)kończyć))(?![\p{L}])/giu,(m,a,b,c)=>a+'nie zjadł'+(b||c)).replace(/\s(?:się (?:już )?(?:skończył|zepsuł)[aoiy]?|(?:skończył|zepsuł)[aoiy]? się|(?:sobie )?darował[ae]m(?: sobie)?)(?=$|[,.]|\s(?:a|i|ale|bo|więc)\s)/giu,' oddałem');
   const nz1=m=>!CZES.test(nz(m));
   t=t.replace(new RegExp('([^,.]*?)\\s(?:oddał[ae]m|zostawił[ae]m|odpuścił[ae]m(?: sobie)?)'+KOMU+'(?=$|[,.]|\\s(?:a|i|ale|bo)\\s)','giu'),(m,a)=>{if(!nz1(m)||!/\S/.test(a))return m;if(jw)return a+' nie zjadłem';
     const[p,x]=ostatnia(a,jedna);if(!jedna(x))return m;const w=x.split(/\s+/).map(nz).filter(y=>y.length>2).map(rdzen),bylo=[...(t.slice(0,t.indexOf(m))+' '+p).matchAll(/[\p{L}\d]+/gu)].some(y=>w.includes(rdzen(nz(y[0]))));return bylo?a+' nie zjadłem':p});
-  t=t.replace(new RegExp('(^|[\\s,])(?:oddał[ae]m|odpuścił[ae]m(?: sobie)?)(?=\\s+(?!sobie)([^,.]+))','giu'),(m,a,b)=>nz1(b)?a+'nie zjadłem':m);
+  t=t.replace(new RegExp('(^|[\\s,])(?:oddał[ae]m|odpuścił[ae]m(?: sobie)?)(?=\\s+(?!sobie)([^,.]+))','giu'),(m,a,b)=>nz1(b)&&jedna(b.trim().split(/\s+/)[0])?a+'nie zjadłem':m);
   t=t.replace(/\s(?:w końcu|jednak|ostatecznie|już|wcale)(?: już)?(?=\s+nie\s+(?:zjadł|jadł|wypił|pił|ruszył|tkn))/giu,'').replace(/(\s)nie (?:ruszył|tkn[ęą]ł)([ae]m)(?![\p{L}])/giu,'$1nie zjadł$2');
   if(!jw)t=t.replace(/(^|[,.]\s*|\s(?:a|ale)\s+)([\p{L}]+ ze? [\p{L}]+)(?: (?:dziś|dzisiaj))? nie (?:zjadł|jadł|wypił|pił)[ae]m(?=$|[,.]|\s(?:a|i|ale|bo)\s)/giu,(m,a,x,i)=>i&&jedna(x)&&nz1(x)?'':m); // „…, surówki z marchewki już nie zjadłam”
   return t}

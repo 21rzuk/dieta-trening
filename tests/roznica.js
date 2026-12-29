@@ -28,6 +28,8 @@ const Z=`0|to co wczoraj, tylko zamiast banana jabłko|Owsianka na mleku, Kawa z
 1|miał być kurczak ale wyszła pizza|Pizza margherita
 2|sałatka grecka i zamiast bułki dwa wafle ryżowe|Sałatka grecka, Wafle ryżowe
 1|schabowy z ziemniakami połowę ziemniaków zostawiłem|Kotlet schabowy panierowany, Ziemniaki
+1|zamiast tego banan i orzechy|Banan, Orzechy włoskie
+1|oddałem frytki koledze a zjadłem burgera|Burger domowy
 1|wczoraj zjadłem kurczaka bez ryżu|Pierś z kurczaka pieczona`.split('\n').map(l=>l.split('|'));
 (async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block',locale:'pl-PL'});
 await c.addInitScript(()=>{if(localStorage.getItem('fit.v1'))return;const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};

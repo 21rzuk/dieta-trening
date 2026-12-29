@@ -57,7 +57,7 @@ Pusty dzień ma tuż nad pulpitem „Cały dzień jak wczoraj” z sumą kalorii
 
 ## Poprawianie po fakcie
 
-Rzecz do innego posiłku: w tym samym arkuszu „Przenieś do” (`przen` w `ui/app.js`) to dwa ruchy. Stuknięcie w posiłek przenosi, „Jutro” robi kopię, a „Cały posiłek” zaznaczony wcześniej bierze wszystko. Gramy zmienione przed przeniesieniem idą razem z rzeczą, „Cofnij” oddaje jedno i drugie. Test: `tests/przegrane.js`.
+Rzecz do innego posiłku: w tym samym arkuszu „Przenieś do” (`przen` w `ui/app.js`) to dwa ruchy. Stuknięcie w posiłek przenosi, „Jutro” robi kopię, a „Całe śniadanie” (nazwa posiłku) zaznaczone wcześniej bierze wszystko. Gramy zmienione przed przeniesieniem idą razem z rzeczą, „Cofnij” oddaje jedno i drugie. Test: `tests/przegrane.js`.
 
 Szukanie w bazie online po odmowie serwera (429 albo 5xx) ponawia się samo dwa razy co 2 s, potem na pierwszym miejscu stoi „Skanuj kod”. Rusza nadal tylko po stuknięciu.
 

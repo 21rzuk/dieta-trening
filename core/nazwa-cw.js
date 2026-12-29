@@ -1,6 +1,6 @@
 /* Nazwa ćwiczenia z tego, co ktoś napisał albo powiedział: „siady”, „rdl”, „ława wąsko”. Osobno od „Nowego planu” (plan-zdanie.js), bo potrzebna jest też przy otwarciu. Bez DOM. */
-import {nz} from './util.js?v=1.55.0';
-import {CW} from './cwiczenia.js?v=1.55.0';
+import {nz} from './util.js?v=1.56.0';
+import {CW} from './cwiczenia.js?v=1.56.0';
 /* ---------- nazwa ćwiczenia ---------- */
 export const HAN=/hantl|hantel|hanlt|sztangiel|\bdb\b|dumbbel/,SZT=/sztang(?!iel)|gryf|barbell|laman|\bez\b/,WYC=/wyciag|\blin(k|a|e|y|ie)|\bbram|cable|kabl|sznur/,MAS=/maszyn|machine|atlas|smith|hammer strength/,SKO=/skos|incline|dodatni/;
 export const N={lawa:'Wyciskanie sztangi na ławce',lawaH:'Wyciskanie hantli na ławce',skos:'Wyciskanie sztangi na skosie',skosH:'Wyciskanie hantli na skosie',dipy:'Pompki na poręczach',brama:'Rozpiętki na bramie',motyl:'Rozpiętki na maszynie',ohp:'Wyciskanie żołnierskie (OHP)',ohpH:'Wyciskanie hantli siedząc',arnold:'Wyciskanie Arnolda',land:'Landmine press',wzn:'Wznosy bokiem',wznW:'Wznosy bokiem na wyciągu',face:'Face pull',tyl:'Odwrotne rozpiętki na wyciągu',
@@ -53,6 +53,7 @@ function glowne(t){ // dawna lista 45
   if(h(/rozpiet|\bfly|flies|\bflye|motyl|butter|pec.?(dec|fly)|krzyzow|cross.?over|\bbram/)&&!h(/triceps|bicep/))return h(/motyl|butter|pec/)||MAS.test(t)?y('motyl'):WYC.test(t)||h(/krzyzow|cross/)?y('brama'):HAN.test(t)?null:y('brama','motyl');
   if(h(/warkocz/)||h(/triceps|trice|\btric|prostow\w* (ramion|przedram|rak)/)&&h(/\blin(a|e|y|k)|sznur|rope/))return h(/glow|kark/)?y('trG'):y('trL');
   if(h(/overhead|nad glow|zza glow/)&&h(/tric|extens|prostow/))return y('trG');
+  if(h(/^(hantl|sztang)\w* nad glow/))return HAN.test(t)?y('ohpH'):h(/siedz/)?{n:'Wyciskanie sztangi siedząc',sure:true,alt:[]}:y('ohp'); // „Hantle nad głowę siedząc” stało na liście do 1.54.0
   if(h(/\bohp|ohape|o ha pe|zolnier|military|over ?head|(wycisk|press).{0,24}(nad glow|bark|ramien|stoj|sprzed)|(nad glow).{0,12}wycisk|bark\w* (sztang|hantl|wycisk)|shoulder pres/)){
     if(h(/push ?pres|kettl|landm/)||MAS.test(t))return null;return HAN.test(t)?y('ohpH'):h(/shoulder/)?y('ohpH','ohp'):y('ohp')}
   if(h(/^lin(ki|ka|y|kami)$/))return y('trL','brama');

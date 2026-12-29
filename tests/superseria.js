@@ -16,7 +16,7 @@ const bl=await p.evaluate(async()=>{const m=await import('./core/superseria.js?v
   const s=(...L)=>({ss:'x',sets:L.map(d=>({done:!!d}))}),n=(L,i)=>{const q=m.nastepne(L,i);return q?q.i+(q.bez?'b':'p'):'-'};t(n([s(1,0,0),s(0,0)],0),'1b');t(n([s(1,0,0),s(1,0)],1),'0p');t(n([s(1,1,0),s(1,1)],1),'0p');t(n([s(1,1,1),s(1,1)],0),'-');t(n([s(0,0),s(1,0)],1),'0b');t(n([s(1,1),s(0,0)],0),'1b');t(n([{sets:[{}]},{sets:[{}]}],0),'-');return o.join('; ')});
 ok(!bl,'para trzyma się razem, a serie idą na zmianę '+bl);
 // plan
-await tap('.plr[data-i="1"]');await tap('.klb [data-a=ssOt]');ok(/Triceps/.test(await tx('#sheet [data-a=ssZ]')),'do bicepsa pierwszy na liście jest triceps');await tap('#sheet [data-a=ssZ]');
+await tap('.plr[data-i="1"]');await tap('.klb [data-a=ssOt]');ok(/Prostowanie ramion/.test(await tx('#sheet [data-a=ssZ]')),'do bicepsa pierwszy na liście jest triceps');await tap('#sheet [data-a=ssZ]');
 let e=await plan();ok(e.map(x=>x.name).join()===[LA,BI,TR,WZ].join()&&e[1].ss&&e[1].ss===e[2].ss&&!e[0].ss&&!e[3].ss,'triceps staje zaraz za bicepsem i są parą');ok(await jest('.klk.tr-s1')===1&&await jest('.klk.tr-s2')===1&&/superseria/.test(await tx('.klk.tr-s1 small')),'w planie widać klamrę i napis');
 await p.locator('#toast button').click();await wait();ok((await plan()).map(x=>x.name).join()===PL.map(x=>x[0]).join()&&(await plan()).every(x=>!x.ss),'Cofnij rozłącza i oddaje kolejność');
 await tap('.plr[data-i="1"]');await tap('.klb [data-a=ssOt]');await tap('#sheet [data-a=ssZ]');await tap('.klb [data-a=ssX]');ok((await plan()).every(x=>!x.ss)&&await jest('.klb [data-a=ssOt]')===1,'„Rozłącz superserię” zostawia oba ćwiczenia');
@@ -27,7 +27,7 @@ await p.evaluate(()=>{const s=JSON.parse(localStorage['fit.v1']);const L=s.routi
 // trening
 await tap('.dk [data-a=start]');ok((await akt()).ex.filter(x=>x.ss).length===2,'para z planu przechodzi do treningu');await tap('.set.nx .ok');ok(await teraz()==='Ławka 2 p','zwykłe ćwiczenie jak dotąd: przerwa i następna seria');await tap('.set.nx .ok');
 const o=[await teraz()];for(let i=0;i<5;i++){await tap('.set.nx .ok');o.push(await teraz())}
-ok(o.join(', ')==='Biceps hantlami 1 p, Triceps na wyciągu 1, Biceps hantlami 2 p, Triceps na wyciągu 2, Biceps hantlami 3 p, Wznosy bokiem 1 p','biceps i triceps na zmianę, przerwa dopiero po obu: '+o.join(', '));
+ok(o.join(', ')==='Uginanie ramion z hantlami 1 p, Prostowanie ramion na wyciągu 1, Uginanie ramion z hantlami 2 p, Prostowanie ramion na wyciągu 2, Uginanie ramion z hantlami 3 p, Wznosy bokiem 1 p','biceps i triceps na zmianę, przerwa dopiero po obu: '+o.join(', '));
 // w trakcie treningu, bez planu
 await tap('.ex.on [data-a=exMenu]');ok(await jest('#sheet [data-a=ssOt]')===1,'superseria jest w menu ćwiczenia');await tap('#sheet [data-a=ssOt]');ok(!await jest('#sheet [data-a=ssZ]'),'skończone ćwiczenia i te z pary nie są na liście');await tap('#sheet [data-a=ssInne]');await tap('#xl [data-a=ssWez]:has-text("Face pull")');
 let w=await akt();ok(w.ex.length===5&&w.ex[3].name===WZ&&w.ex[4].name==='Face pull'&&w.ex[3].ss===w.ex[4].ss&&w.ex[4].sets.length===2&&/^Wznosy bokiem/.test(await teraz())&&/Superseria z: Face pull/i.test(await tx('.ex.on')),'inne ćwiczenie z listy dołącza jako para');await p.reload();await wait(400);await p.click('#nav [data-t=trening]');await wait(200);

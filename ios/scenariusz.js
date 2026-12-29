@@ -16,19 +16,19 @@ const krok=async(n,f)=>{try{await f()}catch(e){log('# '+n+' PRZERWANE '+String(e
     s.routines={a:{id:'a',name:'Góra A',o:1,d:dz,c:'2026-11-01',ex:[e(LA,3,'5-8'),{...e(BI,5,'8-12')},{...e(TR,5,'10-12')},e(WZ,3,'12-15')]}};s.workouts={w7:T('w7','Góra A',d7,7,3),w1:T('w1','Góra A',d1,1,1)};localStorage['fit.v1']=JSON.stringify(s)},D(-7),D(-1),[LA,BI,TR,WZ])};
 await krok('przygotowanie',async()=>{await G.laduj();await dane();await P.strona.wyslij({styl:'dark'});await sleep(800);await start();log('# start: '+await tr())});
 
-// każde dotknięcie widziane przez stronę: początek palca, koniec, klik (Z: klik zatrzymany przez aplikację) i ostatnie przewinięcie
-const podsluch=()=>js(()=>{window.__zd=[];const n=()=>Math.round(performance.now()),k=e=>{const t=e.target&&e.target.closest?e.target.closest('[data-a]'):null;return t?t.dataset.a:(e.target&&e.target.className||e.target&&e.target.tagName||'?')};
-    for(const z of['touchstart','touchend','touchcancel'])addEventListener(z,e=>__zd.push([z.slice(5),n(),k(e)]),{capture:true,passive:true});addEventListener('click',e=>{const x=['klik',n(),k(e)];__zd.push(x);setTimeout(()=>{if(e.defaultPrevented)x[0]='klikZ'},0)},true);
-    addEventListener('scroll',()=>{const o=__zd.at(-1);if(o&&o[0]==='scroll')o[1]=n();else __zd.push(['scroll',n(),''])},{capture:true,passive:true})}),
-  zd=()=>js(()=>{const L=__zd;__zd=[];const t0=(L[0]||[0,0])[1];return L.map(x=>x[0]+(x[2]?'('+x[2]+')':'')+' '+(x[1]-t0)).join(', ')||'NIC'});
+// Druga próba: ile trwa obsługa ptaszka (od kliknięcia do końca rysowania), ile z tego zabiera uruchomienie dźwięku i czy dotyk ma prawdziwą godzinę, gdy strona akurat pracuje
+const mierz=()=>js(()=>{window.__m=[];const n=()=>performance.now(),A=window.AudioContext||window.webkitAudioContext;let au=0;
+    if(A&&!A.__m){const W=function(...a){const t=n(),x=new A(...a);au+=n()-t;const r=x.resume.bind(x);x.resume=()=>{const t=n(),p=r();au+=n()-t;return p};return x};W.__m=1;window.AudioContext=W;window.webkitAudioContext=W}
+    let ts=0,tn=0,t0=0;addEventListener('touchstart',e=>{ts=e.timeStamp;tn=n()},{capture:true,passive:true});addEventListener('click',e=>{t0=n();au=0;window.__cs=e.timeStamp},true);
+    addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('[data-a]');__m.push([k?k.dataset.a:'?',Math.round(n()-t0),Math.round(au),Math.round(ts),Math.round(tn),Math.round(t0),Math.round(__cs),e.defaultPrevented?1:0])})});
+const wez=()=>js(()=>{const L=__m;__m=[];return L});
 const zr=()=>js(()=>{dispatchEvent(new Event('pagehide'));return Object.values(JSON.parse(localStorage['fit.v1']).workouts).filter(w=>!w.end).flatMap(w=>w.ex.flatMap(e=>e.sets)).filter(s=>s.done).length});
-let razem=0,zgub=0;const kolej=[600,800,1200,1200,900,700,1500,1100],BIEG=SYM?9:2;
-for(let n=0;n<BIEG;n++)await krok('ptaszki '+(n+1),async()=>{await dane();await start();await tap('.dk [data-a=start]',0,{po:1400,wid:false});await tap('.exz[data-e="1"]',0,{po:900});await tap('.ex.on [data-a=exMenu]',0,{po:900});await tap('#sheet [data-a=ssOt]',0,o);await podsluch();await tap('#sheet [data-a=ssZ]',0,{po:[500,900,1300,2500][n%4],wid:false});
-  let z=await zr();for(let i=0;i<12;i++){const q=await gdzie('.set.nx .ok');if(!q)break;const a=await teraz();await zd();razem++;await G.xy(q.x,q.y,[50,70,120][i%3]);await sleep(kolej[(i+n)%8]);const y=await zr(),e=await zd();if(y!==z+1){zgub++;log(`# ZGUBIONY bieg ${n+1}, ptaszek ${i+1}: było ${z}, jest ${y}; ${a} → ${await teraz()}; punkt ${Math.round(q.x)},${Math.round(q.y)} ${q.nad?'zasłonięty przez '+q.nad:'odsłonięty'}; ${e}; komunikat ${await kom()}`);await shot('zgubiony')}else if(!n&&i<3)log(`# wzór: ${a} → ${await teraz()}; ${e}`);z=y}
-  log(`# bieg ${n+1}: ptaszków dotąd ${razem}, bez skutku ${zgub}`)});
-log(`# RAZEM ptaszków ${razem}, bez skutku ${zgub}`);
-await krok('szybko',async()=>{await dane();await start();await tap('.dk [data-a=start]',0,{po:1400,wid:false});await podsluch();let z=0;for(let i=0;i<6;i++){const q=await gdzie('.set.nx .ok');await G.xy(q.x,q.y,50)}await sleep(1500);log('# sześć szybko, za każdym razem w nowe miejsce: '+await zr()+' || '+await zd())});
-await krok('ostatnia seria',async()=>{const q0=await zr();for(let i=0;i<16&&await js(()=>!!document.querySelector('.set.nx .ok'));i++)await tap('.set.nx .ok',0,{po:1100,wid:false});log('# po ostatniej serii: '+await teraz()+' | przerwa '+await js(()=>+(localStorage['fit.rest']||0)>Date.now()?'IDZIE':'nie idzie'));await shot('ostatnia')});
-await krok('jak w planie, tylko',async()=>{await dane();await start();await tap('.dk [data-a=tzMow]',0,{po:1500,wid:false});if(SYM&&await kl()<100)await tap('#tzq',0,{po:1200,wid:false});await pilot('pisz',{t:'jak w planie, tylko ława ostatnia seria 5'});await sleep(1800);log('# w polu: '+await js(()=>document.querySelector('#tzq').value)+' || '+await js(()=>document.querySelector('#tzl').innerText.replace(/\s+/g,' ')));await shot('plan-klawiatura');
-  await js(()=>document.activeElement.blur());await sleep(1200);await shot('plan-lista');await tap('[data-a=tzNowy]',0,{po:1500,wid:false});log('# zapisane: '+await tr());await shot('plan-zapisane')});
+let razem=0,zgub=0;
+for(let n=0;n<(SYM?16:2);n++)await krok('zimny start '+(n+1),async()=>{await dane();await start();await mierz();await js(()=>document.querySelector('.dk [data-a=start]').click());await sleep(1500);await wez();
+  // dwa ptaszki jeden po drugim, bez czytania strony pomiędzy: miejsce jest to samo
+  const q=await gdzie('.set.nx .ok'),odst=[350,450,600,800][n%4];await G.xy(q.x,q.y,50);await sleep(odst);await G.xy(q.x,q.y,50);await sleep(1300);const y=await zr();razem+=2;zgub+=2-y;
+  log(`# zimny ${n+1}, przerwa ${odst}: zapisane ${y} z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] ${JSON.stringify(await wez())}`)});
+log(`# RAZEM ${razem}, bez skutku ${zgub}`);
+await krok('zajęta strona',async()=>{await dane();await start();await mierz();await js(()=>document.querySelector('.dk [data-a=start]').click());await sleep(1500);await wez();const q=await gdzie('.set.nx .ok');
+  for(const d of[900,1500,900,1500]){await js(d=>{setTimeout(()=>{const t=performance.now();window.__bl=[Math.round(t)];while(performance.now()-t<d);window.__bl.push(Math.round(performance.now()))},250)},d);await sleep(300);await G.xy(q.x,q.y,50);await sleep(d+900);log('# zajęta '+d+' ms: '+JSON.stringify(await js(()=>window.__bl))+' '+JSON.stringify(await wez()))}});
 await G.bledy()};

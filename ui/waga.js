@@ -1,7 +1,7 @@
 /* Wykres w arkuszu „Waga” (core/trend.js): gruba linia to wygładzona waga, blade kropki to ważenia, oś czasu według dat. Pod nim najwyżej dwie liczby. */
-import {d1,dshort,shift,today,yr} from '../core/util.js?v=1.56.0';
-import {dayNo} from '../core/cele.js?v=1.56.0';
-import {gladka,spala,tempo,wazenia} from '../core/trend.js?v=1.56.0';
+import {d1,dshort,shift,today,yr} from '../core/util.js?v=1.57.0';
+import {dayNo} from '../core/cele.js?v=1.57.0';
+import {gladka,spala,tempo,wazenia} from '../core/trend.js?v=1.57.0';
 export function wykW(dni){const P=wazenia('',today()).filter(p=>dni.includes(p.k)); // dni: zakresW() z ui/app.js, ten sam zakres co zmiana na przycisku w Kalendarzu
   if(P.length<2)return'';
   const od=P[0].k,G=gladka(wazenia(shift(od,-35),today())).filter(p=>p.d>=P[0].d),W=Math.min(innerWidth,560)-32,H=170,L=38,R=12,T=12,B=24;

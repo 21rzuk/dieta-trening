@@ -1,0 +1,23 @@
+244.2 serwuję claude/project-thread-ed83gw 78ea98a
+274.1 # start: skończony | Wyciskani 80×8+ 80×8+ 80×8+ ; Uginanie  30×10+ ; Prostowan 25×12+ ; Wznosy bo 8×13+ 8×13+ 8×13+ | nie: brak pola
+320.0 # zimny 1, przerwa 350: zapisane 1 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",477,443,17658,18726,39773,39772,0]]
+337.1 # dźwięk wcześniej 2, przerwa 350: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",41,22,8405,8418,8474,8473,0],["tick",10,2,10971,10985,11093,11093,0]]
+354.2 # zimny 3, przerwa 450: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",43,15,13468,13506,13536,13535,0],["tick",16,3,15073,15104,15185,15183,0]]
+369.6 # dźwięk wcześniej 4, przerwa 450: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",20,4,11793,11803,11867,11866,0],["tick",23,11,12660,12684,12754,12753,0]]
+378.0 # zimny 5, przerwa 600: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",15,1,5501,5508,5577,5577,0],["tick",58,48,6511,6540,6593,6592,0]]
+385.8 # dźwięk wcześniej 6, przerwa 600: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",13,2,5057,5074,5128,5128,0],["tick",13,1,5995,6015,6196,6196,0]]
+394.4 # zimny 7, przerwa 800: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",17,3,5248,5262,5315,5315,0],["tick",15,1,6719,6731,6789,6789,0]]
+408.4 # dźwięk wcześniej 8, przerwa 800: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",20,4,10371,10377,10447,10447,0],["tick",38,28,11505,11516,11590,11589,0]]
+421.1 # zimny 9, przerwa 350: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",18,3,9383,9407,9468,9468,0],["tick",19,4,10528,10546,10610,10610,0]]
+431.2 # dźwięk wcześniej 10, przerwa 350: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",13,1,6400,6421,6457,6456,0],["tick",13,3,7191,7204,7264,7263,0]]
+439.8 # zimny 11, przerwa 450: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",19,2,5842,5858,5912,5912,0],["tick",27,1,6590,6661,6701,6701,0]]
+449.6 # dźwięk wcześniej 12, przerwa 450: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",17,1,7151,7166,7220,7219,0],["tick",39,21,7931,7956,8024,8023,0]]
+461.8 # zimny 13, przerwa 600: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",38,13,7736,7767,7819,7816,0],["tick",20,5,10295,10342,10369,10368,0]]
+477.4 # dźwięk wcześniej 14, przerwa 600: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",44,14,9359,9372,9432,9429,0],["tick",27,5,10699,10719,10805,10803,0]]
+490.5 # zimny 15, przerwa 800: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",31,6,8360,8371,8439,8437,0],["tick",33,2,9620,9659,9694,9694,0]]
+501.9 # dźwięk wcześniej 16, przerwa 800: zapisane 2 z 2; [co, obsługa ms, dźwięk ms, dotyk wg zdarzenia, dotyk wg strony, klik wg strony, klik wg zdarzenia, zatrzymany] [["tick",28,10,8362,8387,8441,8440,0],["tick",14,3,9475,9491,9578,9577,0]]
+501.9 # RAZEM 32, bez skutku 1
+509.9 # zajęta 900 ms: [5578,6478] [["tick",30,7,5661,6479,6483,6483,0]]
+513.0 # zajęta 1500 ms: [8159,9660] [["tick",19,10,8269,9660,9715,9715,0]]
+515.4 # zajęta 900 ms: [11218,12118] [["tick",15,7,11308,12118,12124,12124,0]]
+518.4 # zajęta 1500 ms: [13643,15143] [["tick",28,21,13737,15143,15193,15192,0]]

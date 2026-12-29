@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: ${{ github.ref_name }}
+  group: ${{ github.ref_name }}-ikona
   cancel-in-progress: true
 jobs:
   pilot:
@@ -21,4 +21,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           MINUTY: 80
-          WYN: wyniki-${{ matrix.mac }}
+          WYN: ikona-${{ matrix.mac }}
+          TYLKO_IKONA: 1

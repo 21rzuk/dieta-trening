@@ -1,42 +1,11 @@
-1920.3 serwuję claude/nastepna 2e3eafb
-1920.5 nowa wersja: 1.53.0
-1921.7 serwuję claude/wersja-1520 5408b40
-1921.7 --- 1. przejście z 1.52.0, dobra sieć
-1922.6 serwuję claude/wersja-1520 5408b40
-2014.3 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-2016.9 serwuję claude/nastepna 2e3eafb
-2057.2 WYNIK 1 | otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22980}
-2057.3 WYNIK 1 | nowa wersja | jest 1.53.0 po 0 s
-2077.4 pamięć {"dieta-trening-v2":{"kod":{"1.52.0":39,"1.53.0":137},"baza":["2026-12-29"],"skaner":true}}
-2104.1 WYNIK 1 | potem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20877}
-2113.6 WYNIK 1 | posiłek zdaniem | jest po 4 ms
-2115.7 WYNIK 1 | duża baza | jest po 28 ms
-2121.3 WYNIK 1 | trening | seria zapisana
-2155.1 --- 2. przejście z 1.52.0, sieć zawiesza się na jednym pliku
-2160.5 serwuję claude/wersja-1520 5408b40
-2331.8 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-2334.2 serwuję claude/nastepna 2e3eafb
-2371.2 WYNIK 2 | otwarcie, sieć milczy | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":26040}
-2378.6 pamięć {"dieta-trening-v2":{"kod":{"1.52.0":43,"1.53.0":46},"baza":["2026-12-23b"],"skaner":true},"szlif-poprzednia":{"kod":{"1.52.0":80},"baza":[],"skaner":false},"szlif-w-drodze":{"kod":{"1.53.0":97},"baza":[],"skaner":false}}
-2381.2 WYNIK 2 | posiłek zdaniem | jest po 5 ms
-2383.0 WYNIK 2 | duża baza | jest po 11 ms
-2398.0 WYNIK 2 | sieć odżyła przy otwartej stronie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]}
-2398.0 WYNIK 2 | nowa wersja sama | jest 1.53.0 po 0 s
-2426.7 WYNIK 2 | zamknięte i otwarte całkiem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18144}
-2455.8 WYNIK 2 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18761}
-2456.2 WYNIK 2 | nowa wersja | jest 1.53.0 po 0 s
-2459.9 RAZEM
-1 | otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22980}
-1 | nowa wersja | jest 1.53.0 po 0 s
-1 | potem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20877}
-1 | posiłek zdaniem | jest po 4 ms
-1 | duża baza | jest po 28 ms
-1 | trening | seria zapisana
-2 | otwarcie, sieć milczy | {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":26040}
-2 | posiłek zdaniem | jest po 5 ms
-2 | duża baza | jest po 11 ms
-2 | sieć odżyła przy otwartej stronie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]}
-2 | nowa wersja sama | jest 1.53.0 po 0 s
-2 | zamknięte i otwarte całkiem bez sieci | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18144}
-2 | sieć wróciła, otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18761}
-2 | nowa wersja | jest 1.53.0 po 0 s
+2502.6 serwuję claude/nastepna 2e3eafb
+2502.6 nowa wersja: 1.53.0
+2503.9 serwuję claude/wersja-1520 5408b40
+2503.9 --- 8. ikona na ekranie początkowym
+2505.0 serwuję claude/wersja-1520 5408b40
+2697.3 napisy menu 6:46@73,33 | DZIS@201,85 | 29 GRU H@199,116 | 1904@81,191 | KCAL DO CELU@81,224 | BIALKO@186,185 | Ttuszcz 0:/.70 g: Wegl.61 200:g@257,222 | 18 / 140 g@360,182 | SNIADANIE@62,322 | Skyr naturalny@82,375 | 96 kcal@325,329 | +@375,325 | 96@359,375 | 1111111@287,390 | + KOL@91,615 | Share@197,543 | Add to Bookmarks@247,585 | • Add Bookmark to...@233,627 | WAGA@41,677 | SNIA@103,676 | + New Tab@193,689 | New Private Tab@239,731 | DIET.@103,757 | Bookmarks@185,815 | All Tabs@301,814
+2720.6 napisy udostępnij 6:46@73,33 | DZIS@201,85 | 29 GRU #@199,116 | 1904@81,191 | KCAL DO CELU@81,224 | BIALKO@186,185 | Ttuszcz 0:/.70 g: Wegl.6 / 200:g@257,223 | 18 / 140 g@360,182 | SNIADANIE@62,322 | Skyr naturalny@82,375 | 96 kcal@325,329 | 150,@287,373 | 11111111@286,390 | +@375,325 | 96@359,375 | Szlif@128,511 | localhost@142,531 | Options ›@158,570 | News@69,702 | Reminders@157,701 | More@246,701 | Copy@68,826 | Add to@156,825 | Bookmarks@157,842 | Add to@245,825 | Reading List@245,843 | More@333,825
+2750.6 napisy więcej 6:47@74,34 | Szlif@122,101 | localhost@137,121 | Options >@152,160 | News@63,291 | Reminders@154,291 | More@247,291 | Copy@63,416 | Add to@154,416 | Bookmarks@155,431 | Add to@246,415 | Add@338,416 | Reading List@251,431 | Bookmark to...@335,431 | # Add to Favorites@115,491 | Ed Find on Page@103,541 | Add to Home Screen@149,591 | Markup@97,663 | Print@90,712 | Edit Actions@200,775
+2811.7 napisy dodaj 6:47@74,33 | Add to Home Screen@201,112 | Add@353,112 | Szlifl@108,182 | http://localhost:8123/@170,233 | Open as Web App@87,320 | An icon will be added to your Home Screen so you can@185,359 | quickly access this website.@104,376 | "Szlif"@66,564 | e@102,613 | t@181,611 | У@220,616 | U@259,614 | i@300,610 | a@41,668 | S@82,668 | d@121,666 | f@162,663 | 9@200,670 | h@240,665 | J@278,667 | Z@82,721 | V@199,721 | b@240,719 | n@278,721 | 123@52,774
+2834.9 ikona []
+2834.9 WYNIK 8 | ikona na ekranie początkowym | PRZERWANE ikona nie powstała

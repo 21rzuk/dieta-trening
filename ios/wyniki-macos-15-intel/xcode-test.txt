@@ -68,3 +68,34 @@ Test Case '-[UITests.Pilot testPilot]' started.
     t =   103.90s Collecting debug information to assist test failure triage
     t =   103.91s     Requesting snapshot of accessibility hierarchy for app with pid 1536
     t =   104.95s Get all elements bound by index for: Elements matching predicate 'label MATCHES "Szlif" OR identifier MATCHES "Szlif"'
+    t =  1287.34s Pressing Home button
+    t =  1287.86s Pressing Home button
+    t =  1289.88s Waiting 4.0s for Any (First Match) to exist
+    t =  1290.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  1290.93s         Checking existence of `Any (First Match)`
+    t =  1294.17s         Capturing element debug description
+    t =  1294.17s     Checking existence of `Any (First Match)`
+    t =  1298.16s Collecting debug information to assist test failure triage
+    t =  1298.16s     Requesting snapshot of accessibility hierarchy for app with pid 1536
+    t =  1300.16s Get all elements bound by index for: Elements matching predicate 'label MATCHES "Szlif" OR identifier MATCHES "Szlif"'
+    t =  1321.40s Waiting 6.0s for Any (First Match) to exist
+    t =  1322.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  1322.42s         Checking existence of `Any (First Match)`
+    t =  1322.87s Get all elements bound by index for: Elements matching predicate 'label MATCHES "MoreMenuButton|More|Page Menu" OR identifier MATCHES "MoreMenuButton|More|Page Menu"'
+    t =  1323.34s Find the Any (Element at index 0)
+    t =  1323.52s Find the "More" Button
+    t =  1323.69s Find the "More" Button
+    t =  1323.88s Find the "More" Button
+    t =  1324.05s Find the Any (Element at index 1)
+    t =  1324.23s Find the "PageFormatMenuButton" Button
+    t =  1324.45s Find the "PageFormatMenuButton" Button
+    t =  1324.68s Find the "PageFormatMenuButton" Button
+    t =  1611.34s Pressing Home button
+    t =  1613.38s Waiting 4.0s for Any (First Match) to exist
+    t =  1614.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  1614.43s         Checking existence of `Any (First Match)`
+    t =  1615.31s Get all elements bound by index for: Elements matching predicate 'label MATCHES "Szlif" OR identifier MATCHES "Szlif"'
+    t =  1615.74s Find the Any (Element at index 0)
+    t =  1616.15s Find the "Szlif" Icon
+    t =  1616.56s Find the "Szlif" Icon
+    t =  1616.93s Find the "Szlif" Icon

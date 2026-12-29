@@ -11,9 +11,9 @@ if(!by||by===ja||!window.caches)document.write('<script type="module" src="'+S+'
 else(async()=>{let h='',v='';try{await Promise.race([new Promise(o=>setTimeout(o,1500)),(async()=>{
     const c=await caches.open('dieta-trening-v2'),r=await c.match('./'),t=r?await r.text():'',w=(t.match(/ui\/app\.js\?v=([\d.]+)/)||[])[1];if(!w||w===ja)return;
     const p=await caches.open('szlif-poprzednia');await Promise.all((await c.keys()).filter(k=>k.url.endsWith('.js?v='+w)).map(async k=>{const m=await c.match(k);if(m)await p.put(k,m)}));h=t;v=w})()])}catch(e){}
+  setTimeout(async()=>{if(!h||window.szlif||!await caches.match('ui/app.js?v='+v)||window.szlif)return;window.szlif=v;if(document.readyState!=='loading')window.stop();document.open();document.write(h);document.close()},5000); // odlicza od razu: strona urwana w połowie nie kończy się wczytywać nigdy, a po stop() w trakcie czytania open() nic nie robi
   if(document.readyState==='loading')await new Promise(o=>document.addEventListener('DOMContentLoaded',o));
-  const s=document.createElement('script');s.type='module';s.src=S;document.body.append(s);
-  if(h)setTimeout(async()=>{if(window.szlif||!await caches.match('ui/app.js?v='+v)||window.szlif)return;window.szlif=v;window.stop();document.open();document.write(h);document.close()},5000)})()}</script>
+  if(window.szlif)return;const s=document.createElement('script');s.type='module';s.src=S;document.body.append(s)})()}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Szlif</title>
 <meta name="description" content="Prosty dziennik diety i treningu siłowego. Dane zostają w telefonie.">

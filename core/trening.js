@@ -6,10 +6,11 @@ import {sily} from './niezrobione.js?v=1.54.0';
 import {CW} from './cwiczenia.js?v=1.54.0';
 export const EXLIB=CW; // jedna lista: core/cwiczenia.js
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
+// s: dawna nazwa dnia (do 1.52.0), żeby ten sam plan nie doszedł drugi raz pod nową
 export const PACKS=[
-{name:'Push, pull, nogi, góra',ile:'4 dni',days:[
- {name:'Push',d:1,ex:[['Wyciskanie sztangi na ławce',4,'5-8'],['Wyciskanie żołnierskie (OHP)',3,'5-8'],['Wyciskanie hantli na skosie',3,'8-12'],['Wznosy bokiem',4,'12-15'],['Prostowanie ramion na wyciągu',3,'10-12']]},
- {name:'Pull',d:2,ex:[['Podciąganie na drążku',4,'5-8'],['Wiosłowanie sztangą',4,'6-8'],['Ściąganie drążka wyciągu',3,'8-12'],['Face pull',3,'12-15'],['Uginanie ramion ze sztangą',3,'8-12']]},
+{name:'Klatka, plecy, nogi, góra',ile:'4 dni',days:[
+ {name:'Klatka',s:'Push',d:1,ex:[['Wyciskanie sztangi na ławce',4,'5-8'],['Wyciskanie żołnierskie (OHP)',3,'5-8'],['Wyciskanie hantli na skosie',3,'8-12'],['Wznosy bokiem',4,'12-15'],['Prostowanie ramion na wyciągu',3,'10-12']]},
+ {name:'Plecy',s:'Pull',d:2,ex:[['Podciąganie na drążku',4,'5-8'],['Wiosłowanie sztangą',4,'6-8'],['Ściąganie drążka wyciągu',3,'8-12'],['Face pull',3,'12-15'],['Uginanie ramion ze sztangą',3,'8-12']]},
  {name:'Nogi',d:5,ex:[['Przysiad ze sztangą',4,'5-8'],['Martwy ciąg rumuński',3,'6-10'],['Przysiad bułgarski',3,'8-12'],['Uginanie nóg leżąc',3,'10-12'],['Unoszenie nóg w zwisie',3,'10-15']]},
  {name:'Góra',d:6,ex:[['Wyciskanie sztangi na skosie',4,'6-10'],['Podciąganie chwytem neutralnym',3,'8-12'],['Wyciskanie Arnolda',3,'8-12'],['Wiosłowanie na wyciągu dolnym',3,'8-12'],['Rozpiętki na bramie',3,'12-15'],['Wznosy bokiem',3,'12-15'],['Uginanie młotkowe',3,'10-12'],['Prostowanie ramion z linkami',3,'10-12']]}]},
 {name:'Góra i dół',ile:'4 dni',days:[
@@ -21,10 +22,10 @@ export const PACKS=[
  {name:'Całe ciało A',d:1,ex:[['Przysiad ze sztangą',3,'5-8'],['Wyciskanie sztangi na ławce',3,'6-10'],['Wiosłowanie sztangą',3,'8-10'],['Wyciskanie żołnierskie (OHP)',2,'8-12'],['Uginanie nóg leżąc',2,'10-15'],['Allahy',3,'10-15']]},
  {name:'Całe ciało B',d:3,ex:[['Martwy ciąg',3,'3-5'],['Wyciskanie hantli na skosie',3,'8-12'],['Podciąganie na drążku',3,'6-10'],['Wypychanie na suwnicy',3,'10-12'],['Wznosy bokiem',3,'12-15'],['Uginanie ramion z hantlami',2,'10-15']]},
  {name:'Całe ciało C',d:5,ex:[['Przysiad bułgarski',3,'8-12'],['Pompki na poręczach',3,'6-12'],['Ściąganie drążka wyciągu',3,'10-12'],['Martwy ciąg rumuński',3,'8-10'],['Face pull',3,'12-15'],['Prostowanie ramion na wyciągu',2,'10-15']]}]},
-{name:'Push, pull, legs',ile:'3–6 dni',days:[
- {name:'Push',ex:[['Wyciskanie sztangi na ławce',4,'6-10'],['Wyciskanie hantli na skosie',3,'8-12'],['Wyciskanie żołnierskie (OHP)',3,'8-10'],['Wznosy bokiem',3,'12-15'],['Prostowanie ramion na wyciągu',3,'10-12']]},
- {name:'Pull',ex:[['Podciąganie na drążku',4,'6-10'],['Wiosłowanie sztangą',4,'8-10'],['Ściąganie drążka wyciągu',3,'10-12'],['Face pull',3,'12-15'],['Uginanie ramion ze sztangą',3,'8-12']]},
- {name:'Legs',ex:[['Przysiad ze sztangą',4,'5-8'],['Martwy ciąg rumuński',3,'8-10'],['Wypychanie na suwnicy',3,'10-12'],['Uginanie nóg leżąc',3,'10-12'],['Wspięcia na palce',4,'10-15']]}]}];
+{name:'Klatka, plecy, nogi',ile:'3–6 dni',days:[
+ {name:'Klatka',s:'Push',ex:[['Wyciskanie sztangi na ławce',4,'6-10'],['Wyciskanie hantli na skosie',3,'8-12'],['Wyciskanie żołnierskie (OHP)',3,'8-10'],['Wznosy bokiem',3,'12-15'],['Prostowanie ramion na wyciągu',3,'10-12']]},
+ {name:'Plecy',s:'Pull',ex:[['Podciąganie na drążku',4,'6-10'],['Wiosłowanie sztangą',4,'8-10'],['Ściąganie drążka wyciągu',3,'10-12'],['Face pull',3,'12-15'],['Uginanie ramion ze sztangą',3,'8-12']]},
+ {name:'Nogi',s:'Legs',ex:[['Przysiad ze sztangą',4,'5-8'],['Martwy ciąg rumuński',3,'8-10'],['Wypychanie na suwnicy',3,'10-12'],['Uginanie nóg leżąc',3,'10-12'],['Wspięcia na palce',4,'10-15']]}]}];
 export const PACKO=[2,1,3,0]; // kolejność na ekranie: od najprostszego; pusta zakładka Trening pokazuje trzy pierwsze
 export const packD=(p,od)=>p.days.map(x=>x.d==null||od==null?x.d:(x.d-p.days[0].d+od+7)%7); // dni planu; „od” przesuwa je tak, żeby pierwszy trening wypadł tego dnia, a przerwy między treningami zostały
 export const WD=['Nd','Pon','Wt','Śr','Czw','Pt','Sob'],WDL=['Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'],WDG=['niedzieli','poniedziałku','wtorku','środy','czwartku','piątku','soboty'];
@@ -223,7 +224,7 @@ function zHist0(name,lo,hi,all){ // cel z odhaczonych serii
   const lighter=s=>bigStep(name,s.w,step)?{w:s.w,r:Math.max(1,Math.min(s.r,hi)-2)}:(w=>s.w>0?{w,r:w>0?lo:Math.min(s.r,hi)}:{w:0,r:Math.max(1,Math.min(s.r,hi)-2)})(fl((s.w+o)*.9-o,step)); // 90% obciążenia; gdy nie ma czego zdjąć albo krok to duży skok, ten sam ciężar i 2 powtórzenia mniej
   if(old(L)){const t=lighter(L),B=ss.slice(0,8).find(s=>s.why==='przerwa'); // kolejna przerwa: nie niżej niż ciężar zrobiony po poprzedniej
     return{...(B&&!B.miss&&B.w>t.w&&B.w<=L.w&&(Date.now()-pd(L.date))/864e5<=120?{w:B.w,r:lo}:t),why:'przerwa',...base}}
-  if(L.why==='lzej'){const P=ss.find(s=>s.why!=='lzej')||L,again=ss.slice(1,8).filter(s=>s.why==='lzej').length>0; // po lżejszym tygodniu: powrót do ciężaru sprzed niego
+  if(L.why==='lzej'&&!L.zs){const P=ss.find(s=>s.why!=='lzej')||L,again=ss.slice(1,8).filter(s=>s.why==='lzej').length>0; // po lżejszym tygodniu: powrót do ciężaru sprzed niego; gdy i na lżejszym zabrakło sił, ten sam lżejszy cel jeszcze raz
     return{w:again&&P.w>step&&!bigStep(name,P.w,step)?P.w-step:P.w,r:Math.min(Math.max(P.r,lo-2,1),hi),why:'powrot',...base}}
   if(L.why==='poprz'&&!L.zs&&!hold&&!preg()&&hitT(L,L,o)){const P=ss.find(s=>s.why!=='poprz'&&s.why!=='lzej'); // lżejszy trening po przerwie wyszedł: od razu dawny ciężar
     if(P&&!hitT(L,{tw:P.w,tr:Math.min(P.r,hi)},o))return{w:P.w,r:Math.min(P.r,hi),why:'zprz',...base}}

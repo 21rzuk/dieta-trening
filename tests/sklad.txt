@@ -266,12 +266,12 @@ kurczak z sosem z jogurtu i czosnku|kurczak w sosie smietanowym=250
 kurczak panierowany w płatkach owsianych z ryżem|weganski kurczak panierowany=108;ryz bialy ugotowany=200
 indyk w panierce z sezamu i sałatka|filet z indyka=150;salatka jarzynowa=150
 suszone pomidory w oliwie i ser|pomidory suszone=30;ser zolty gouda=30
-kurczak w mleku kokosowym z ryżem|piers z kurczaka pieczona=150;mleko kokosowe=80;ryz bialy ugotowany=200
+kurczak w mleku kokosowym z ryżem|piers z kurczaka pieczona=150;mleko kokosowe=100;ryz bialy ugotowany=200
 owsianka na mleku kokosowym|owsianka na mleku=300
 curry z ryżem|kurczak curry z ryzem=350
 czerwone curry z krewetkami i ryżem|kurczak curry z ryzem=350
 curry z warzyw i ryż|kurczak curry z ryzem=350
-curry z kurczaka z mlekiem kokosowym i ryżem|kurczak curry z ryzem=350;mleko kokosowe=80
+curry z kurczaka z mlekiem kokosowym i ryżem|kurczak curry z ryzem=350;mleko kokosowe=100
 chleb ze słonecznikiem|chleb pszenny=35
 bułka z makiem i masłem|bulka kajzerka=60;maslo=10
 chleb z pestkami słonecznika i dyni z masłem|chleb wieloziarnisty=40;maslo=10
@@ -326,7 +326,7 @@ surówka z buraków, ogórków i cebuli|burak=100;ogorek=150;cebula=60
 surówka z buraka, cebuli i pora|burak=100;cebula=60;por=100
 surówka z selera, jabłka i rodzynek|seler korzeniowy=100;jablko=364;rodzynki=30
 mięso / ryż / warzywa|mieso garmazeryjne=100;ryz bialy ugotowany=200;mieszanka warzyw mrozona=200
-jabłka / banany / batonik|jablko=364;banan=236;baton proteinowy=60
+jabłka / banany / batonik|jablko=364;banan=236;baton proteinowy=50
 kurczak/ryż/brokuł|piers z kurczaka pieczona=150;ryz bialy ugotowany=200;brokul=200
 kurczak/ryż|piers z kurczaka pieczona=150;ryz bialy ugotowany=200
 kawa / herbata|kawa czarna=250;herbata czarna=250
@@ -373,7 +373,7 @@ papryka faszerowana mięsem mielonym i ryżem|papryka faszerowana=300
 papryka faszerowana i ryż|papryka faszerowana=300;ryz bialy ugotowany=200
 gołąbki z mięsem i ziemniakami|golabki z ryzem i miesem (bez sosu)=250;ziemniaki=250
 kapusta z grochem i grzybami|kapusta z grochem=150
-curry, składniki: kurczak, mleko kokosowe, papryka, ryż|curry (przyprawa)=2;piers z kurczaka pieczona=150;mleko kokosowe=239;papryka czerwona=150;ryz bialy ugotowany=200
+curry, składniki: kurczak, mleko kokosowe, papryka, ryż|curry (przyprawa)=2;piers z kurczaka pieczona=150;mleko kokosowe=100;papryka czerwona=150;ryz bialy ugotowany=200
 omlet, składniki: szpinak, feta|omlet=120;szpinak=100;feta=30
 owsianka robiona z płatków i mleka, banan|owsianka na mleku=300;banan=120
 owsianka, składniki: płatki owsiane, jogurt, maliny|platki owsiane=60;jogurt naturalny=150;maliny=100

@@ -5,7 +5,7 @@
    Wszystko, co przychodzi, jest obce: rozbierz() przepisuje tylko znane pola, przycina teksty i nie puszcza liczb spoza granic. */
 import {CW} from './cwiczenia.js?v=1.54.0';
 const ADR='https://21rzuk.github.io/dieta-trening/',FMT=1,MAX=60000,A41='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$+-./';
-const NOWSZA='Ten kod jest z nowszej wersji. Zaktualizuj Szlif i spróbuj jeszcze raz.';
+const NOWSZA='Ten kod jest z nowszej wersji. Zamknij i otwórz Szlif, potem spróbuj jeszcze raz.';
 export class Zly extends Error{} // message: co pokazać
 /* Znane ćwiczenia idą jako stały numer (core/cwiczenia.js), przez co kod planu jest o ponad połowę mniejszy i łatwiej go zeskanować. */
 const doNr=n=>{const i=CW.indexOf(n);return i<0?n:i},zNr=x=>{if(!Number.isInteger(x))return x;if(x>=CW.length)throw new Zly(NOWSZA);return CW[x]};
@@ -38,9 +38,9 @@ const dz={
   1:a=>{const it=a.slice(2,62).map(i=>{if(!Array.isArray(i))return;const name=tx(i[0],90),[g,kcal,p,f,c]=[5000,10000,1000,1000,1000].map((m,k)=>li(i[k+1],0,m));return name&&[g,kcal,p,f,c].every(x=>x!==null)&&{name,g,kcal,p,f,c}}).filter(Boolean);
     return it.length&&{t:'jedz',m:Math.round(li(a[1],0,4)??0),it}}};
 export async function rozbierz(tekst){const m=JEST.exec(String(tekst||''));if(!m)throw new Zly('To nie jest kod ze Szlifu');
-  let d=m[2];if(d.length>20000)throw new Zly('Za dużo danych w tym kodzie');if(d[0]!=='1')throw new Zly(/^[2-9A-Z]/i.test(d)?NOWSZA:'Tego kodu nie da się odczytać');
+  let d=m[2];if(d.length>20000)throw new Zly('Za dużo danych w tym kodzie');if(d[0]!=='1')throw new Zly(/^[2-9A-Z]/i.test(d)?NOWSZA:'Ten kod jest uszkodzony. Poproś o niego jeszcze raz.');
   if(m[1]==='p')try{d=decodeURIComponent(d)}catch(e){}
   const k=d.lastIndexOf(m[1]==='P'?'Z':'z');if(m[1]==='P'&&!d.endsWith('Z')||m[1]==='p'&&!/z[.,;:!?)\]"'”>*_~]*$/.test(d))throw new Zly('Link jest ucięty. Poproś o niego jeszcze raz.');
   let o;try{const b=(m[1]==='P'?z41:z64)(d.slice(1,k)),c=b.subarray(3),s=suma([b[0],...c]);if(b[0]>1||s[0]!==b[1]||s[1]!==b[2])throw 0;
-    const j=b[0]?await rura(c,new DecompressionStream('deflate-raw'),MAX):c,a=JSON.parse(td.decode(j));o=Array.isArray(a)&&dz[a[0]]&&dz[a[0]](a)}catch(e){if(e instanceof Zly)throw e;throw new Zly(typeof DecompressionStream==='undefined'?'Ten telefon ma za starą przeglądarkę na odbieranie':'Tego kodu nie da się odczytać')}
-  if(!o)throw new Zly('Tego kodu nie da się odczytać');return o}
+    const j=b[0]?await rura(c,new DecompressionStream('deflate-raw'),MAX):c,a=JSON.parse(td.decode(j));o=Array.isArray(a)&&dz[a[0]]&&dz[a[0]](a)}catch(e){if(e instanceof Zly)throw e;throw new Zly(typeof DecompressionStream==='undefined'?'Ten telefon ma za starą przeglądarkę na odbieranie':'Ten kod jest uszkodzony. Poproś o niego jeszcze raz.')}
+  if(!o)throw new Zly('Ten kod jest uszkodzony. Poproś o niego jeszcze raz.');return o}

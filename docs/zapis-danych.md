@@ -32,6 +32,8 @@ Pilnuje tego `tests/rok.js`: rok zmyślonych wpisów (`tests/rok-dane.js`) na te
 
 Zastrzeżenie zdrowotne (`ZDR` w `ui/app.js`) pokazuje się raz, przy pierwszym uruchomieniu na danym urządzeniu (potwierdzenie w localStorage `fit.zdr`, poza kopią), i stale w Ustawieniach (O aplikacji, Zdrowie). U nowej osoby jest częścią ekranu powitalnego, a u osoby, która ma już wpisy, pokazuje się samo.
 
+Próba w symulatorze iPhone'a (29 grudnia 2026, iOS 26.5, Szlif z ikony na ekranie początkowym): kopia z rokiem wpisów przeszła przez „Zapisz w Plikach” i wróciła na czystym Szlifie co do pola. Zabicie wszystkich procesów w trakcie wczytywania zostawia całość albo stan sprzed. Zabicie tuż po wpisie nie rusza dziennika, ale wpis młodszy niż ok. 0,4 s może przepaść (po 250 ms ginął w 5 z 8 prób, po 400 ms w żadnej z 8), najpewniej dlatego, że zapis nie doszedł jeszcze na dysk; zdarza się to tylko przy nagłym końcu (awaria, rozładowany telefon). Zwykłe zamknięcie zaraz po wpisie: wpis został 12 na 12 razy.
+
 ## Podaj: plan albo posiłek z telefonu na telefon
 
 Jedna osoba pokazuje kod QR na ekranie, druga celuje w niego w „+ Dodaj”, „Skanuj”, „Kod” i od razu ma cały plan (bez ciężarów) albo ten sam posiłek, w którym ustawia swoją porcję. Kto nie ma Szlifu, skanuje zwykłym aparatem albo dostaje link. Nie ma konta ani serwera, a kod działa bez internetu.

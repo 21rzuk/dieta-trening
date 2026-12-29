@@ -14,6 +14,7 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 750 KB ko
 | Historia z innych aplikacji | `core/historia.js` | wczytanie pliku |
 | Rysowanie kodu QR | `core/qr.js` | „Podaj” |
 | „Zjedz palcem” | `core/kesy.js`, `ui/kesy.js` | porcja produktu z rysunkiem |
+| „Co nowego” | `core/nowosci.js` | zaraz po otwarciu, dopóki lista jest nieobejrzana, potem po stuknięciu |
 
 Zasady dla nowego kodu:
 

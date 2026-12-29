@@ -2,6 +2,7 @@
    Przy każdej wersji, w której ktoś zobaczy coś nowego, dopisz tu wiersz (same poprawki błędów go nie potrzebują).
    v: wersja, k: klucz (dokąd prowadzi „Pokaż”, mówi NWG w ui/app.js; bez wpisu w NWG nie ma przycisku), g: grupa na liście,
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
+export const VER='1.54.0'; // porównuje ją ui/app.js (taSama)
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
   {v:'1.47.0',k:'rece',g:'trening',t:'Hantle na jedną rękę',o:'Przy rozpiętkach, wznosach bokiem i innych hantlach stoi teraz, że liczba to jeden hantel. Dawne wpisy zostają bez zmian.',w:'Trening › ćwiczenie z hantlami',b:'Pokaże się przy ćwiczeniu z hantlami'},
@@ -37,6 +38,8 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.54.0',k:'przepis',g:'dieta',t:'Wklej przepis',o:'Skopiuj składniki ze strony albo z wiadomości, a Szlif policzy cały garnek i Twoją porcję.',w:'Dodaj › pole na górze'},
+  {v:'1.54.0',k:'tytul',g:'dieta',t:'Zły posiłek? Stuknij jego nazwę',o:'W otwartym oknie „Dodaj” wybierzesz inny, bez cofania się.',w:'Dodaj › nazwa posiłku na górze'},
   {v:'1.53.0',k:'drugie',g:'dieta',t:'Drugie śniadanie',o:'Powiedz „na drugie śniadanie banan”, a dostanie własne miejsce między śniadaniem a obiadem. Kto go nie je, nie zobaczy żadnej zmiany.',w:'Dieta › mikrofon albo Ustawienia › Dieta'},
   {v:'1.53.0',k:'trend',g:'postep',t:'Sprawdź, dokąd idzie waga',o:'Linia pomija dzienne wahania. Po miesiącu pełnych wpisów zwykle widać też, ile spalasz.',w:'Kalendarz › Waga',b:'Pokaże się po drugim ważeniu'},
   {v:'1.53.0',k:'tydzien',g:'postep',t:'Porównaj tydzień z poprzednim',o:'Jedzenie, treningi i waga obok siebie. Niżej: skąd masz białko i kalorie.',w:'Kalendarz › liczby na górze'},

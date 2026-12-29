@@ -56,6 +56,29 @@ Historię z Hevy, Strong i FitNotes wczytuje się plikiem CSV z tamtej aplikacji
 
 Historię z notatek wczytuje się jak kopię (Ustawienia, Dane, Wczytaj kopię): plik JSON z kluczem `workouts`, treningi mają `imp: 1`, więc w historii nie udają czasu trwania.
 
+## Dlaczego siła stoi
+
+Na końcu karty „Cele na dziś” w podsumowaniu treningu staje czasem jedno zdanie, np. „Od dwóch tygodni jesz ok. 400 kcal mniej niż wtedy, gdy cele wychodziły.” (`core/dlaczego.js`, grudzień 2026). To zestawienie, nie diagnoza: zdanie nie mówi o przyczynie i nic nie radzi.
+
+- Kiedy: dziś nie wyszedł cel w głównym ćwiczeniu (`MAIN`), a w ostatnich 3 tygodniach ostatni cel nie wyszedł w co najmniej dwóch głównych ćwiczeniach albo dwa razy z rzędu w jednym. Lżejsze treningi i „ile dasz radę” się nie liczą.
+- Z czym porównuje: z najbliższymi wcześniejszymi 4 tygodniami (najpóźniej do 15 dni temu, najdalej ok. 14 tygodni temu), w których wyszło co najmniej 3 z 4 celów i było ich co najmniej 5. Bez takiego okresu nic nie mówi.
+- Co porównuje: kcal i białko z pełnych dni (ta sama reguła co `zwyczaj` w `core/cele.js`, bez dni ze „Stołu”; co najmniej 8 z 14 i 14 z 28 dni), tempo wagi (3 tygodnie, co najmniej 6 pomiarów), liczbę treningów i najdłuższy odstęp między nimi. Tylko w stronę „mniej jedzenia, szybszy spadek, mniej treningów”.
+- Progi (`PROG`): co najmniej 400 kcal i 15%; 25 g i 20% białka; 0,7 kg na tydzień; o 2 treningi i o 60% mniej; 10 dni i trzy razy dłużej niż zwykle. Jedzenie musi też różnić się o 3,5 błędu standardowego, a waga o 5, bo woda trzyma się kilka dni. Pokazuje się fakt, który najbardziej przekracza swój próg. Progi to wybór Szlifu, dobrany symulacją, a nie wynik badań.
+- Blokady: w ciąży, poniżej 18 lat i przy BMI poniżej 18,5 (bez wzrostu: przy wadze, przy której Szlif o niego pyta) nic o jedzeniu i wadze; zostają treningi.
+
+Symulacja (300 wymyślonych osób na wiersz, 8 tygodni od chwili, gdy siła staje; `tests/dlaczego-osoby.js`, `N=300 node tests/dlaczego.js`):
+
+| Co się zmieniło | Zdanie po ilu treningach | Osób, które je zobaczyły |
+|---|---|---|
+| Nic, siła staje | 0,6% | 10% |
+| Nic, siła dalej rośnie | 0,4% | 6% |
+| 300 kcal mniej | 8,0% | 52% |
+| 400 kcal mniej | 13,1% | 66% |
+| 600 kcal mniej | 21,8% | 76% |
+| Połowa treningów | 14,1% | 66% |
+
+Luźniejsze progi (300 kcal, 0,5 kg, 8 dni) pokazywały zdanie co trzeciej osobie, u której nic się nie zmieniło.
+
 ## Sędzia (próbna wersja)
 
 Stoi w menu ⋯ przy ćwiczeniach, które umie policzyć (`sedzR` w `core/trening.js`): przysiad, martwy ciąg, wyciskanie leżąc i nad głowę, podciąganie, wznosy bokiem, uginanie, pompki. Telefon stoi, aparat patrzy, a pełne powtórzenia liczą się same i wpadają w serię tak, jakby ktoś ją odhaczył (`A.tick`), razem z przerwą. Kod ekranu wczytuje się dopiero po stuknięciu, a pierwszy ekran mówi, że to próba, co dzieje się z obrazem i ile pobierze.

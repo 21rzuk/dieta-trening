@@ -39,6 +39,7 @@ const WSPOLNE=[
 const POLSKIE=[
   {v:'1.51.1',k:'trend',g:'postep',t:'Prawdziwa waga',o:'Gruba linia pokazuje wagę bez skoków wody. Pod nią, gdy są na to dane, tempo i ile naprawdę spalasz.',w:'Kalendarz › Waga',b:'Pokaże się po dwóch ważeniach'},
   {v:'1.51.1',k:'tydzien',g:'postep',t:'Tydzień w liczbach',o:'Średnie kalorie i białko, treningi, rekordy i waga obok poprzedniego tygodnia. Niżej skąd bierze się białko i kalorie.',w:'Kalendarz › liczby na górze'},
+  {v:'1.51.1',k:'dlaczego',g:'trening',t:'Co się zmieniło, gdy siła stoi',o:'Gdy cele przestają wychodzić, po treningu widać jedno porównanie z czasem, gdy wychodziły: jedzenie, waga albo treningi.',w:'Trening › podsumowanie po „Zakończ”',b:'Pokaże się po treningu, gdy będzie co porównać'},
   {v:'1.51.1',k:'stoper',g:'trening',t:'Stoper do planka',o:'W ćwiczeniach na sekundy stuknij „Start” w miejscu ptaszka. Drugie stuknięcie wpisuje, ile naprawdę wyszło.',w:'W treningu › plank albo zwis'},
   {v:'1.51.1',k:'poprzerwie',g:'trening',t:'Po przerwie zaczynasz lżej',o:'Po 3 tygodniach bez ćwiczenia cel jest ok. 5% lżejszy, a na następnym treningu wraca dawny ciężar.',w:'Trening › cele w planie'},
   {v:'1.51.0',k:'slady',g:'dieta',t:'Dzień z telefonu, próba',o:'iPhone zapisuje w notatce, gdzie płacisz i kiedy otwierasz MultiSport. Wieczorem ją wklejasz, a Szlif pyta tylko o to, czego nie zna.',w:'Ustawienia › Dieta › Dzień z telefonu'},

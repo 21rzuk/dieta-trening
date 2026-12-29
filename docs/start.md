@@ -28,6 +28,19 @@ Pilnuje tego `tests/start.js`: najwyżej 800 KB kodu przy otwarciu, żadnej rzad
 
 Zmierzone na telefonie spowolnionym 4 razy, z rokiem wpisów (1.51.1, potem ta wersja): otwarcie 0,95 i 0,63 s, przy serwerze odpowiadającym po 5 sekundach 3,4 i 0,6 s, pierwsze „Dodaj” 0,25 i 0,09 s, mikrofon 0,22 i 0,10 s.
 
+## Pierwsze słowo po stuknięciu w mikrofon
+
+Pierwsze zdanie jest najdroższe: trzeba ułożyć listę rzeczy do rozpoznania i spis 38 tysięcy produktów, a przeglądarka dopiero przy pierwszym użyciu układa wzory słów, osobno dla tekstu z polskimi literami i bez nich. Dawniej działo się to wszystko przy pierwszym podyktowanym słowie i ekran stał. Teraz:
+
+- Gdy arkusz „Dodaj” albo mikrofon jest już na ekranie, `rozgrzej()` w `ui/app.js` robi to w tle, małymi kawałkami, i przepuszcza przez rozpoznawanie dwa próbne zdania (`robota` w `ui/rozumie.js`). Ich wynik nigdzie nie trafia.
+- Kto mówi, zanim robota się skończy, widzi swoje słowa w polu, a lista dochodzi sama (`poczeka`, najwyżej po 4 s). Kto pisze w „Dodaj”, dostaje listę od razu, a reszta liczy się na miejscu.
+- Duża baza wchodzi do użycia razem z gotowym spisem (`baza`). Spis to jeden długi tekst (`nowySpis` w `core/szukaj.js`), więc układa się w kilka milisekund.
+- Nowy rodzaj zdania z dużą liczbą wzorów warto dopisać do `kroki`, inaczej pierwsze takie zdanie znowu zatrzyma ekran.
+
+Pilnują tego `tests/pierwsze-slowo.js` (najdłuższe zatrzymanie, ta sama lista na końcu) i `tests/spis.js` (spis znajduje to samo, co czytanie nazw słowo po słowie).
+
+Zmierzone na telefonie spowolnionym 4 razy, z rokiem wpisów, mówienie słowo po słowie zaczęte 0,3, 1, 2 i 3 s po stuknięciu, najdłuższe zatrzymanie: jedzenie 0,94, 1,30, 0,88 i 0,65 s (1.55.0), teraz 0,08–0,11 s; trening 0,44–0,53 s, teraz 0,06–0,13 s. Gdy telefon jest zajęty czymś jeszcze, pojedyncze słowo potrafi zatrzymać ekran na 0,25 s. Gdy całe zdanie wpadnie naraz w pierwszej pół sekundzie po stuknięciu, lista przychodzi na tak wolnym telefonie do 0,7 s później niż dawniej, ale ekran w tym czasie działa.
+
 ## Skąd przychodzi nowa wersja
 
 Strona i kod idą zawsze z pamięci telefonu, bez pytania serwera. Nowa wersja dochodzi obok:

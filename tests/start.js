@@ -1,5 +1,6 @@
 // Test: szybki start (docs/start.md). Przy otwarciu wczytuje się tylko to, co widać, a rozumienie zdań, paragon, aparat, historia z innych aplikacji i „Zjedz palcem” dopiero po stuknięciu. Także bez internetu.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/start.js [light|dark]. Dane wymyślone.
+process.env.TZ='Europe/Warsaw'; // dane i przeglądarka mają ten sam dzień także po 23:00 UTC
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const fs=require('fs'),path=require('path'),rok=require('./rok-dane'),CHROME=process.env.CHROME||(fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined),URL0=process.env.URL0||'http://localhost:8123/',scheme=process.argv[2]||'light';
 const VER=(fs.readFileSync(path.join(__dirname,'../ui/app.js'),'utf8').match(/const VER='([0-9.]+)'/)||[])[1]; // „Co nowego” obejrzane, inaczej lista (14 KB) dochodzi zaraz po otwarciu

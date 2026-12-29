@@ -17,4 +17,4 @@ po('w nawiasach i skrótach nic się nie chowa',x=>/[()]|np\.|itd|itp|tzw/.test(
 ok(/ Potem druga strona\.$/.test(jak('Wiosłowanie hantlem')[1])&&!/druga strona/.test(jak('Plank')[1]),'ćwiczenie na jedną stronę mówi, że jest i druga');
 ok(jak(' Plank ')===JAK.get('Plank')&&jak('Moje własne ćwiczenie')===null&&jak('')===null&&jak()===null,'własne ćwiczenie nie dostaje cudzego opisu');
 const stat=fs.readdirSync(R+'ui').filter(f=>/(^|\n)\s*(import|export)[^;(]*from\s*'[^']*jak-cwiczenie\.js/.test(fs.readFileSync(R+'ui/'+f,'utf8')));ok(!stat.includes('app.js'),'plik nie wczytuje się przy otwarciu');
-console.log(fails?`${fails} FAIL`:'0 FAIL');process.exit(fails?1:0)})();
+console.log(fails?`${fails} FAILED`:'Wszystko OK');process.exit(fails?1:0)})();

@@ -1,6 +1,6 @@
 // NIE SCALAĆ. Szlif z ikony na symulatorze: brak sieci, aktualizacja urwana i zawieszona, przejście z 1.52.0 na wersję z tej gałęzi.
 const fs=require('fs'),path=require('path'),STARA='claude/wersja-1520',NOWA='main';
-module.exports=async P=>{ // próba 15
+module.exports=async P=>{ // próba 16
   const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,start,stop,czysta,karty,oddaj}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
   const wynik=[],W=(n,co,d)=>{wynik.push([n,co,d]);log('WYNIK '+n+' | '+co+' | '+(typeof d==='string'?d:JSON.stringify(d)))};
   const stan=()=>strona(8123,()=>{const s=document.querySelector('script[type=module]'),v=document.querySelector('#v');return{ikona:!!navigator.standalone,ver:s?s.getAttribute('src').split('?v=')[1]:'',nav:!!document.querySelector('#nav [aria-current=true]'),skyr:/Skyr naturalny/.test(v?v.innerText:''),ctrl:!!navigator.serviceWorker.controller,log:(window.__log||[]).slice(-3)}});
@@ -15,8 +15,8 @@ module.exports=async P=>{ // próba 15
   const ikona=async()=>{ // ikona siada na drugiej stronie ekranu początkowego; strona sprawdzana napisem za każdym razem
     await pilot('dom',{},60000);await sleep(1500);for(let i=0;i<4;i++){const e=(await napisy('ekran początkowy')).find(o=>/^Szlif/.test(o.t));if(e)return[{x:e.x,y:e.y-45}];await P.dotyk([{x:350,y:640,t:0},{x:30,y:640,t:.2}]);await sleep(2500)}return[]};
   const ZATRZYMAJ=!!process.env.TYLKO_IKONA;let ZIKONY=false; // najpierw w samym Safari, bez dotyku: zamknięcie i otwarcie adresu
-  const otworz=async(ms=90000,pusty=0)=>{if(!ZIKONY){try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){}await sleep(1500);karty.splice(0).forEach(k=>k.destroy());const T=Date.now();for(let i=0;i<3;i++)try{sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);break}catch(e){log('openurl: jeszcze raz');await sleep(5000)}let s=null;
-      while(Date.now()-T<ms){s=await Promise.race([stan(),sleep(5000)]).catch(e=>({blad:String(e).slice(0,120)}));if(s&&s.nav&&s.skyr)break;await sleep(400)}return{...(s||{strona:'milczy'}),ms:Date.now()-T}}
+  const otworz=async(ms=90000,pusty=0)=>{if(!ZIKONY){for(const ap of [G.WEB,'com.apple.mobilesafari'])try{sh(`xcrun simctl terminate ${UDID} ${ap}`)}catch(e){}await sleep(1500);karty.splice(0).forEach(k=>k.destroy());const T=Date.now();for(let i=0;i<3;i++)try{sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);break}catch(e){log('openurl: jeszcze raz');await sleep(5000)}let s=null;
+      while(Date.now()-T<ms){s=await Promise.race([stan(),sleep(5000)]).catch(e=>({blad:String(e).slice(0,120)}));if(s&&s.nav&&s.skyr&&!s.ikona)break;await sleep(400)}return{...(s||{strona:'milczy'}),ms:Date.now()-T}}
     try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){} // karta w Safari też słucha poleceń, więc musi zniknąć
     try{sh(`xcrun simctl terminate ${UDID} ${G.WEB}`)}catch(e){log('zamknij: '+e.message)}
     let l=await ikona();if(!l.length)throw new Error('brak ikony');karty.splice(0).forEach(k=>k.destroy());const T=Date.now();await G.xy(l[0].x,l[0].y);let s=null;

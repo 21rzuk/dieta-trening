@@ -1,0 +1,32 @@
+name: Wklejanie przepisu w symulatorze iPhone'a
+# Tylko na czas próby, nie do scalania (razem z folderem ios/).
+on:
+  push:
+    branches: ['claude/project-thread-v02k03']
+    paths: ['ios/start.txt']
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 1}
+      - run: npm i --no-save --prefix ios playwright && npx --prefix ios playwright install --with-deps webkit >/dev/null 2>&1; node ios/webkit.cjs
+  pilot:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 1}
+      - run: ./ios/bieg.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MINUTY: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: wyniki, path: /tmp/wyniki}

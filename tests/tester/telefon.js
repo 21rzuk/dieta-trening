@@ -48,7 +48,7 @@ module.exports=async function telefon({url,folder,start='',tekst=0,mala=0}){ // 
   // czeka, aż aplikacja stanie na ekranie, a sieć ucichnie
   T.jest=async p=>{await T.wciecia(p);for(let n=0,i=0;i<1500;i++){if(!p.wToku.size&&await p.evaluate(()=>!!window.__T&&__T.jest()).catch(()=>false)){if(++n>1)break}else n=0;await spij(5)}await T.krok(p,60)};
   T.otworz=async o=>{const L=wolne.get(o)||[];let p=L.pop();if(p){await p.evaluate(()=>sessionStorage.clear()); // następne wczytanie zaczyna od czystej pamięci (skrypt wyżej). Zamykana aplikacja dopisuje jeszcze swój stan, dlatego czyści dopiero nowa strona
-      const v=p.viewportSize();if(v.width!==o.ekran[0]||v.height!==o.ekran[1])await p.setViewportSize({width:o.ekran[0],height:o.ekran[1]})}else p=await nowy(o);
+      const v=p.viewportSize();if(v.width!==o.ekran[0]||v.height!==o.ekran[1])await p.setViewportSize({width:o.ekran[0],height:o.ekran[1]});if((o.sciezka||'').includes('#'))await p.goto('about:blank')}else p=await nowy(o); // ten sam adres z # przeglądarka uznaje za przewinięcie strony i nie otwiera aplikacji od nowa
     T.otwarc++;p.wToku.clear();p.plikow=0;p.bledy.length=0;await p.goto(URL0+(o.sciezka||''));await T.jest(p);return p};
   T.zamknij=async p=>{if(p.isClosed())return;wolne.has(p.o)?wolne.get(p.o).push(p):wolne.set(p.o,[p])};
   T.odNowa=async p=>{await p.reload();await T.jest(p)}; // zamknięcie aplikacji i ponowne otwarcie, z tą samą pamięcią

@@ -300,7 +300,7 @@ Jabłko obrane|48|0.3|0.1|12.8|161|szt.:161;mała szt.:132;duża szt.:216;szklan
 Jagnięcina mielona grillowana|283|24.8|19.6|0|150|
 Jagnięcina mielona surowa|282|16.6|23.4|0|150|
 Jagody goji suszone|349|14.3|0.4|77.1|30|łyżka:5.6
-Jajecznica|149|10|11|1.6|61|szt.:61;łyżka:14
+Jajecznica|149|10|11|1.6|120|łyżka:14;szklanka:220
 Jajko kacze|185|12.8|13.8|1.4|70|szt.:70
 Jajko na twardo|155|12.6|10.6|1.1|50|szt.:50;łyżka:8.5
 Jajko przepiórcze|158|13.1|11.1|0.4|9|szt.:9
@@ -589,9 +589,9 @@ Mintaj (czarniak) surowy|92|19.4|1|0|150|
 Miso|198|12.8|6|25.4|15|łyżka:17;szklanka:291
 Mleko 1%|42|3.4|1|5|258|szklanka:258
 Mleko czekoladowe|83|3.2|3.4|10.3|264|szklanka:264
-Mleko kokosowe|197|2|21.3|2.8|239|łyżka:15;szklanka:239
-Mleko kokosowe świeże|230|2.3|23.8|5.5|254|łyżka:15;szklanka:254
-Mleko kokosowe z puszki|197|2|21.3|2.8|239|łyżka:15;szklanka:239
+Mleko kokosowe|197|2|21.3|2.8|100|łyżka:15;szklanka:239
+Mleko kokosowe świeże|230|2.3|23.8|5.5|100|łyżka:15;szklanka:254
+Mleko kokosowe z puszki|197|2|21.3|2.8|100|łyżka:15;szklanka:239
 Mleko kozie|69|3.6|4.1|4.5|258|szklanka:258
 Mleko odtłuszczone 0,5%|35|3.4|0.2|4.9|259|szklanka:259
 Mleko w proszku odtłuszczone|362|36.2|0.8|52|25|szklanka:127
@@ -658,7 +658,7 @@ Olej słonecznikowy|884|0|100|0|14|łyżka:14;łyżeczka:4.5;szklanka:230
 Olej z awokado|884|0|100|0|14|łyżka:14;łyżeczka:4.5;szklanka:230
 Oliwki czarne|116|0.8|10.9|6|30|szt.:3.2;duża szt.:4.4;łyżka:8.4
 Oliwki zielone|145|1|15.3|3.8|30|szt.:2.7
-Omlet|154|10.6|11.7|0.6|61|szt.:61;łyżka:15
+Omlet|154|10.6|11.7|0.6|120|szt.:120;łyżka:15
 Oranżada pomarańczowa|48|0|0|12.3|262|szklanka:262
 Oranżada winogronowa|43|0|0|11.2|262|szklanka:262
 Oregano|265|9|4.3|68.9|1|łyżeczka:1

@@ -398,3 +398,9 @@ Okoń pieczony|150|
 Okoń słodkowodny pieczony|150|
 Tilapia pieczona|150|
 Ryż na mleku (deser)|250|
+# 29 grudnia 2026: porcja liczyła się z jednego jajka, a mleko kokosowe z całej szklanki (471 kcal); teraz dwa jajka i ćwierć puszki 400 ml
+Omlet|120|szt.:120;łyżka:15
+Jajecznica|120|łyżka:14;szklanka:220
+Mleko kokosowe|100|łyżka:15;szklanka:239
+Mleko kokosowe z puszki|100|łyżka:15;szklanka:239
+Mleko kokosowe świeże|100|łyżka:15;szklanka:254

@@ -109,7 +109,7 @@ Orzechy nerkowca|553|18|44|30|30
 Orzeszki ziemne|567|26|49|16|30
 Nasiona chia|486|17|31|42|15
 Odżywka białkowa WPC|390|78|6|7|30
-Baton proteinowy|370|33|12|30|60
+Baton proteinowy|370|33|12|30|50
 Czekolada gorzka 70%|580|8|42|35|20
 Czekolada mleczna|535|7|30|59|20
 Miód|320|0.3|0|80|15

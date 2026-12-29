@@ -25,5 +25,9 @@ let opisane=0;for(const o of L){const f=by.get(o.n);if(!f){FAIL('nie ma w bazie:
 for(const o of L){const f=by.get(o.n);if(!f||/^(Piwo|Mojito|Krwawa Mary|Whisky z|Cuba libre|Gin z|Sangria|Tequila)/.test(o.n))continue;const m=4*f.p+9*f.f+4*f.c;if(Math.abs(m-f.kcal)>Math.max(12,.2*f.kcal))FAIL(`${o.n}: makro daje ${Math.round(m)} kcal, a wpisane jest ${f.kcal}`)}
 // ta sama rzecz z dodatkiem nie może mieć mniej kalorii
 for(const[a,b]of[['Kawa z mlekiem','Kawa z mlekiem i cukrem'],['Frytki pieczone','Frytki'],['Frytki','Frytki smażone']]){const x=by.get(a),y=by.get(b);if(!x||!y||x.kcal>y.kcal)FAIL(`${a} (${x&&x.kcal}) ma więcej kalorii niż ${b} (${y&&y.kcal})`)}
+// zwykła porcja: poniżej 25% od porcji z etykiet albo tabel, inaczej z powodem (tools/porcje-wzorce.txt)
+let np=0;for(const l of fs.readFileSync(R+'/tools/porcje-wzorce.txt','utf8').split('\n')){if(!l||l[0]==='#')continue;np++;const[n,g,,d]=l.split('|'),f=by.get(n);if(!f){FAIL('porcje, nie ma w bazie: '+n);continue}
+  if(+g&&!d&&Math.abs(f.g/g-1)>=.25)FAIL(`${n}: porcja ${f.g} g, a zwykle ${g} g`);if(+g&&d&&Math.abs(f.g/g-1)<.17)FAIL(`${n}: porcja ${f.g} g zgadza się z ${g} g, powód niepotrzebny`)}
+if(np<120)FAIL('w wykazie porcji jest tylko '+np+' rzeczy');
 if(L.length<120)FAIL('w wykazie jest tylko '+L.length+' rzeczy');
 console.log(zle?`${zle} FAILED z ${L.length}`:`ALL PASSED ${L.length} rzeczy, w tym ${opisane} z opisaną różnicą`);process.exit(zle?1:0)})();

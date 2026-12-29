@@ -224,8 +224,8 @@ nasza zupa pomidorowa i chleb|^zupa pomidorowa 360 440; ^chleb pszenny 32 39
 nasz bigos i chleb|^bigos 360 440; ^chleb pszenny 32 39
 oba jabłka i banan|^jablko 328 400; ^banan 108 132
 obie kanapki z serem i herbata|^chleb pszenny 63 77; ^ser zolty 41 50; ^herbata czarna 225 275
-dwa te batony i kawa|^baton proteinowy 108 132; ^kawa czarna 225 275
-któryś batonik i kawa|^baton proteinowy 54 66; ^kawa czarna 225 275
+dwa te batony i kawa|^baton proteinowy 90 110; ^kawa czarna 225 275
+któryś batonik i kawa|^baton proteinowy 45 55; ^kawa czarna 225 275
 druga kawa i banan|^kawa czarna 225 275; ^banan 108 132
 trzecia kawa dzisiaj|^kawa czarna 225 275
 pierwsza kawa i drożdżówka|^kawa czarna 225 275; ^drozdzowka 81 99
@@ -290,7 +290,7 @@ pół jabłka i kawa|^jablko 82 100; ^kawa czarna 225 275
 nic oprócz jabłka|^jablko 162 198
 wafle ryżowe z dżemem|^wafle ryzowe 16 20; ^dzem 18 22
 wafle ryżowe i kawa|^wafle ryzowe 16 20; ^kawa czarna 225 275
-batony proteinowe i kawa|^baton proteinowy 108 132; ^kawa czarna 225 275
+batony proteinowe i kawa|^baton proteinowy 90 110; ^kawa czarna 225 275
 wafelki i kawa|^wafelek w 63 77; ^kawa czarna 225 275
 pączki i kawa|^paczek z 126 154; ^kawa czarna 225 275
 paczki chipsów i cola|^chipsy ziemniaczane 126 154; ^cola 297 363
@@ -528,7 +528,7 @@ jogurt x2 i banan|^jogurt naturalny 270 330; ^banan 108 132
 bułka z szynką razy dwa|^bulka kajzerka 108 132; ^szynka 54 66
 kawa × 2|^kawa czarna 450 550
 kawa *2|^kawa czarna 450 550
-baton (2x)|^baton proteinowy 108 132
+baton (2x)|^baton proteinowy 90 110
 kawa (2)|^kawa czarna 450 550
 jajka (3)|^jajko 135 165
 skyr 2x|^skyr naturalny 270 330

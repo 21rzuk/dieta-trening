@@ -1,6 +1,6 @@
 // NIE SCALAĆ. Szlif z ikony na symulatorze: brak sieci, aktualizacja urwana i zawieszona, przejście z 1.52.0 na wersję z tej gałęzi.
 const fs=require('fs'),path=require('path'),STARA='claude/wersja-1520',NOWA='main';
-module.exports=async P=>{ // próba 11
+module.exports=async P=>{ // próba 12
   const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,start,stop,czysta,karty,oddaj}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
   const wynik=[],W=(n,co,d)=>{wynik.push([n,co,d]);log('WYNIK '+n+' | '+co+' | '+(typeof d==='string'?d:JSON.stringify(d)))};
   const stan=()=>strona(8123,()=>{const s=document.querySelector('script[type=module]'),v=document.querySelector('#v');return{ikona:!!navigator.standalone,ver:s?s.getAttribute('src').split('?v=')[1]:'',nav:!!document.querySelector('#nav [aria-current=true]'),skyr:/Skyr naturalny/.test(v?v.innerText:''),ctrl:!!navigator.serviceWorker.controller,log:(window.__log||[]).slice(-3)}});
@@ -47,6 +47,12 @@ module.exports=async P=>{ // próba 11
   if(!(await ikona()).length)await naIkone();const jest=await ikona();log('ikona',jest);if(!jest.length)throw new Error('ikona nie powstała');ZIKONY=true;W(8,'ikona','jest');W(8,'otwarcie z ikony',await otworz(60000,1));await shot('8-z-ikony');
   });
   if(FIL.includes('10')){await pilot('dom');ZIKONY=(await ikona()).length>0;log('ikona z poprzedniej próby: '+ZIKONY)}
+  // naprawdę nowy telefon za każdym razem: osobny adres (port), bez wyrejestrowywania service workera
+  await przyp(11,'nowy telefon, zabicie programu, brak sieci',async()=>{const net=require('net');await serwuj(process.env.WERSJA||'main');await czysta();let dobrze=0;const N=8,B=8200+Math.floor(Math.random()*600);
+    for(let k=0;k<N;k++){const port=B+k,so=new Set,f=net.createServer(a=>{const b=net.connect(8123,'127.0.0.1');for(const x of[a,b]){so.add(x);x.on('error',()=>{});x.on('close',()=>{a.destroy();b.destroy()})}a.pipe(b);b.pipe(a)});await new Promise(o=>f.listen(port,o));
+      const otw=async(ms,ile)=>{try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){}await sleep(1500);karty.splice(0).forEach(c=>c.destroy());sh(`xcrun simctl openurl ${UDID} http://localhost:${port}/`);const T=Date.now();let s=null;while(Date.now()-T<ms){s=await Promise.race([strona(8123,async()=>({port:location.port,nav:!!document.querySelector('#nav [aria-current=true]'),ctrl:!!navigator.serviceWorker.controller,ile:(await caches.has('dieta-trening-v2'))?(await(await caches.open('dieta-trening-v2')).keys()).length:0})),sleep(5000)]).catch(()=>null);if(s&&s.port===String(port)&&s.nav&&s.ctrl&&s.ile>=ile)break;await sleep(700)}return{...(s||{strona:'milczy'}),ms:Date.now()-T}};
+      const a=await otw(90000,98);await sleep(3000);so.forEach(x=>x.destroy());await new Promise(o=>f.close(o));const b=await otw(60000,0);const ok=b.port===String(port)&&b.nav;dobrze+=ok?1:0;W(11,'telefon '+(k+1),[a,b]);if(!ok)await shot('11-'+(k+1))}
+    W(11,'otwiera się bez sieci',dobrze+' z '+N)});
   // prośba HR: przepis wklejony palcem, z dymka iOS, w pole „Dodaj” (1.54.0)
   await przyp(10,'„Paste” z dymka w polu „Dodaj”',async()=>{const byl=ZIKONY;ZIKONY=false;try{await telefon('claude/wersja-1540');
     const PRZ='Leczo z kiełbasą\nPorcje: 4\n\nSkładniki:\n400 g kiełbasy śląskiej\n600 g papryki czerwonej\n500 g pomidorów\n300 g cukinii\n2 łyżki oleju rzepakowego\n1 cebula\n\nPrzygotowanie:\n1. Pokrój warzywa.\n2. Duś 30 minut.\n';fs.writeFileSync('/tmp/przepis.txt',PRZ);sh(`LANG=en_US.UTF-8 xcrun simctl pbcopy ${UDID} < /tmp/przepis.txt`);log('schowek',sh(`LANG=en_US.UTF-8 xcrun simctl pbpaste ${UDID}`).slice(0,80));
@@ -55,7 +61,7 @@ module.exports=async P=>{ // próba 11
     log('pole',await pole());const p=l.find(o=>/Szukaj/i.test(o.t))||{x:150,y:200};let ok=0;
     for(const ms of[900,1300,80]){await G.xy(p.x+20,p.y,ms);await sleep(1800);await shot('10-dymek-'+ms);const d=(await napisy('dymek po '+ms)).find(o=>/^Paste|Paste$/.test(o.t));if(d){await G.xy(d.x,d.y);await sleep(4000);ok=1;break}}
     await shot('10-po');W(10,'dymek „Paste”',ok?'znaleziony':'NIE MA');await napisy('po wklejeniu');W(10,'po stuknięciu',await pole())}finally{ZIKONY=byl}});
-  if(ZATRZYMAJ&&!ZIKONY&&!FIL.includes('10'))throw new Error('bez ikony nie ma czego sprawdzać');
+  if(ZATRZYMAJ&&!ZIKONY&&!FIL.includes('10')&&!FIL.includes('11'))throw new Error('bez ikony nie ma czego sprawdzać');
   await przyp(1,'przejście z 1.52.0, dobra sieć',async()=>{await telefon(STARA);await serwuj(NOWA);W(1,'otwarcie',await otworz());W(1,'nowa wersja',await aktualna(NV));await sleep(20000);log('pamięć',await pamiec());await stop();W(1,'potem bez sieci',await otworz());await shot('1-bez-sieci');await rzeczy(1);await trening(1)});
   await przyp(2,'przejście z 1.52.0, sieć zawiesza się na jednym pliku',async()=>{await telefon(STARA);await serwuj(NOWA);siec.wisi=/core\/foods\.js/;const s=await otworz(75000);W(2,'otwarcie, sieć milczy',s);await shot('2-wisi');log('pamięć',await pamiec().catch(String));await rzeczy(2);siec.wisi=null;await sleep(15000);W(2,'sieć odżyła przy otwartej stronie',await stan().catch(String));W(2,'nowa wersja sama',await aktualna(NV,60000));await shot('2-odzyla');await stop();W(2,'zamknięte i otwarte całkiem bez sieci',await otworz());await shot('2-bez-sieci');siec.wisi=null;await start();W(2,'sieć wróciła, otwarcie',await otworz());W(2,'nowa wersja',await aktualna(NV,90000))});
   await przyp(3,'przejście z 1.52.0, plik urwany w połowie',async()=>{await telefon(STARA);await serwuj(NOWA);siec.urwij=/core\/foods\.js/;W(3,'otwarcie, plik urywany',await otworz(30000));await shot('3-urwane');await stop();W(3,'potem bez sieci',await otworz());siec.urwij=null;await start();W(3,'sieć wróciła, otwarcie',await otworz());W(3,'nowa wersja',await aktualna(NV,90000))});

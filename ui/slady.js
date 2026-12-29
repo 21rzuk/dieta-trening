@@ -45,7 +45,7 @@ function wiersz(x,j){const ptak=`<button class="slp" data-a="sladOk" data-j="${j
   if(x.obok)return`<button class="slw ob" data-a="sladZm" data-j="${j}"><div><small>${zrodlo(x)}</small><span>${x.odrz?'Karta odrzucona':x.rodz==='sklep'?'Zakupy':'Nie jedzenie'}, nie liczę</span></div></button>`;
   return`<div class="slw"><div class="sld"><button data-a="sladZm" data-j="${j}"><small>${zrodlo(x)}${x.zna?' · jak ostatnio':x.juz?' · już jest w dzienniku':''}</small><b>${esc(co(x.it))}${x.razy>1?' ×'+x.razy:''}</b></button>${proby(x,j)}</div><span class="slk">${r(tot(ilo(x)).kcal)} kcal</span>${ptak}</div>`}
 function rys(){const e=document.querySelector('#slL');if(!e)return;const dni=[...new Set(L.map(x=>x.k))];
-  e.innerHTML=dni.map(k=>(dni.length>1||k!==today()?`<p class="fh">${U.dzien(k)}</p>`:'')+`<div class="card">${L.map((x,j)=>x.k===k?wiersz(x,j):'').join('')}</div>`).join('')+'<div id="slZ"></div>';dol()}
+  e.innerHTML=dni.map(k=>(dni.length>1||k!==today()?`<p class="fh">${U.dzien(k)}</p>`:'')+`<div class="card">${L.map((x,j)=>x.k===k?wiersz(x,j):'').join('')}</div>`).join('')+'<div id="slZ" class="sbar"></div>';dol()}
 // przycisk pod listą osobno, bo zmienia się też przy pisaniu; „Dalej” najpierw pokazuje, co wyszło z wpisanych słów
 const pisane=()=>L.filter(x=>x.pyta&&(x.txt||'').trim());
 function dol(){const e=document.querySelector('#slZ');if(!e)return;const Z=L.filter(x=>x.on),J=Z.flatMap(ilo),T=Z.filter(x=>x.tr||x.car).length,G=L.some(x=>!x.pyta&&!x.czeka&&x.t!=='regula'),q=L.filter(x=>x.pyta).length,P=pisane().length;

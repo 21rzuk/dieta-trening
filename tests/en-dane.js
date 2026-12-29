@@ -7,14 +7,17 @@ let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++},J
 const M=async d=>({t:await L(d,'core/trening.js'),f:await L(d,'core/foods.js'),s:await L(d,'core/state.js'),u:await L(d,'core/util.js'),c:await L(d,'core/cele.js'),j:await L(d,'core/jezyk.js'),a:await L(d,'core/plyty.js'),k:await L(d,'core/paragon.js')});
 const P=await M('.'),E=await M('en'),N=await L('en','core/nazwy.js'),ex=new Map(N.CW),fd=new Map(N.JEDZENIE);
 // listy: ta sama długość i kolejność
-ok(J(P.t.EXLIB.map(n=>ex.get(n)))===J(E.t.EXLIB),'biblioteka ćwiczeń: '+E.t.EXLIB.length);
+// en/ jest zamrożone na 1.48.0. Od 1.53.0 polska lista ma 155 ćwiczeń, więc zgadzać się musi początek (te numery siedzą w kodach „Podaj”), osiem ćwiczeń ma po polsku inny krok, dwa inną przerwę albo krążki (rozpiętki to nie ciężkie wyciskanie, hantle nie mają gryfu), a zamienników nie porównujemy, bo polskie biorą też nowe ćwiczenia
+const KROK53=['Front raise','Dumbbell rear delt fly','Barbell shrug','Incline dumbbell fly','Cable curl','Cable hammer curl','Hip abduction machine','Hip adduction machine'];
+ok(J(P.t.EXLIB.slice(0,E.t.EXLIB.length).map(n=>ex.get(n)))===J(E.t.EXLIB),'początek biblioteki ćwiczeń: '+E.t.EXLIB.length);
 const PB=P.f.BASE.filter(x=>fd.has(x.name)); // angielska kopia jest zamrożona: polskie pozycje dodane później nie mają w niej pary
 const POPR=new Set('Dżem;Dżem morelowy;Naleśniki z dżemem;Tort śmietankowy;Wuzetka;Frytki pieczone;Makrela pieczona;Lasagne;Kotlet mielony;Chleb pszenno-razowy;Gulasz wołowy;Kurczak pieczony (cały);Pomidory suszone;Kawa z mlekiem i cukrem'.split(';')),EB=new Map(E.f.BASE.map(x=>[x.name,x])); // liczby poprawione po zamrożeniu (tools/wzorce.txt)
 const zb=[...E.f.BASE.filter(x=>!PB.some(y=>fd.get(y.name)===x.name)).map(x=>x.name),...PB.filter(x=>{const e=EB.get(fd.get(x.name));return!e||x.g!==e.g||x.kcal!==e.kcal&&!POPR.has(x.name)}).map(x=>x.name)];ok(PB.length===E.f.BASE.length&&!zb.length,'wbudowana baza: '+E.f.BASE.length+' produktów, te same porcje i kalorie poza '+POPR.size+' poprawionymi '+zb.slice(0,5));
 const plk=/[ąćęłńóśźż]/i;ok(!E.f.BASE.some(x=>plk.test(x.name)),'bez polskich liter w nazwach');
 // wzorce: angielska nazwa dostaje to samo co polska
 const zle=(L,f)=>L.filter(([a,b])=>!f(a,b)).map(x=>x[1]).slice(0,5);
-let z=zle(N.CW,(a,b)=>['MAIN','BWX','LOADED','BAR','NOBAR'].every(k=>P.t[k].test(a)===E.t[k].test(b))&&P.t.stepDef(a)===E.t.stepDef(b)&&J(P.t.alts(a).map(n=>ex.get(n)))===J(E.t.alts(b)));ok(!z.length,'ćwiczenia: przerwa, krok, krążki i zamienniki jak po polsku '+z);
+const gryf=(X,n)=>X.t.BAR.test(n)&&!X.t.NOBAR.test(n),INNE53=['Incline dumbbell fly','Dumbbell Romanian deadlift'];
+let z=zle(N.CW,(a,b)=>(['MAIN','BWX','LOADED'].every(k=>P.t[k].test(a)===E.t[k].test(b))&&gryf(P,a)===gryf(E,b)||INNE53.includes(b))&&(KROK53.includes(b)||P.t.stepDef(a)===E.t.stepDef(b)));ok(!z.length,'ćwiczenia: przerwa, krok i krążki jak po polsku '+z);
 z=zle(N.JEDZENIE,(a,b)=>P.f.grp(a)===E.f.grp(b)&&P.f.stt(a)===E.f.stt(b)&&!!P.f.prepFor(a)===!!E.f.prepFor(b)&&(P.f.prepFor(a)||{ls:[]}).ls.length===(E.f.prepFor(b)||{ls:[]}).ls.length&&P.f.unitsOf(a).length===E.f.unitsOf(b).length);ok(!z.length,'produkty: grupa, stan, przygotowanie i porcje domowe jak po polsku '+z);
 // przygotowanie i zamienniki dla nazw spoza listy
 for(const[n,g,pr]of[['Chicken Breast Fillets (Tesco)','drob',1],['Whole Milk (Walmart)','mleko',0],['Greek Yogurt (Fage)','jogurty',0],['Basmati Rice (Tilda)','kasze',1],['Pepperoni Pizza (DiGiorno)','dania',1],['Salmon Fillets (Aldi)','ryby',1],['Smoked Salmon (Lidl)','ryby',0],['Peanut Butter Crunchy (Skippy)','pasty',0],['Mleko 2% (Łaciate)','mleko',0]])ok(E.f.grp(n)===g&&!!E.f.prepFor(n)===!!pr,'z bazy sklepowej: '+n+' → '+E.f.grp(n)+(E.f.prepFor(n)?', '+E.f.prepLine(E.f.prepFor(n).ls[0]):''));
@@ -44,7 +47,7 @@ z=b.filter(x=>plk.test(x.title+x.sub+x.tracks.map(t=>t.short))||/undefined|null|
 z=N.CW.filter(([,e])=>plk.test(E.a.shortName(e))||E.a.shortName(e).length>16);ok(!z.length,'krótkie nazwy na okładki mieszczą się '+z);
 if(process.argv.includes('-v'))console.log([...new Map(b.map((x,i)=>[x.sub.replace(/[\d.,]+/g,'#'),a[i].title+' | '+x.title+' | '+x.sub])).values()].slice(0,170).join('\n'),'\n',N.CW.map(x=>x[1]+' → '+E.a.shortName(x[1])).join('; '))}
 // silnik: te same liczby
-z=zle(N.CW,(a,b)=>J(P.t.nextT(a,5,8))===J(E.t.nextT(b,5,8))&&J((P.t.plan12(a,8,12)||{}).out)===J((E.t.plan12(b,8,12)||{}).out)&&P.t.best(a)===E.t.best(b));ok(!z.length,'cele i rozpiski 12 tygodni identyczne dla '+N.CW.length+' ćwiczeń '+z);
+z=zle(N.CW,(a,b)=>KROK53.includes(b)||J(P.t.nextT(a,5,8))===J(E.t.nextT(b,5,8))&&J((P.t.plan12(a,8,12)||{}).out)===J((E.t.plan12(b,8,12)||{}).out)&&P.t.best(a)===E.t.best(b));ok(!z.length,'cele i rozpiski 12 tygodni identyczne poza ośmioma z innym krokiem '+z);
 ok(J(P.f.recents(1).map(x=>x.kcal))===J(E.f.recents(1).map(x=>x.kcal)),'ostatnio jedzone w tej samej kolejności');
 const it=dane.days[H(1)].items;z=it.filter(i=>P.f.foodAlts(i).length<E.f.foodAlts({...i,name:fd.get(i.name)||i.name}).length).map(i=>i.name);ok(!z.length,'„Zamień na” daje co najmniej tyle propozycji '+z);
 // tam i z powrotem

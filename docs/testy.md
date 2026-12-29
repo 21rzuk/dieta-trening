@@ -38,8 +38,12 @@ node tests/zdrobnienia.js
 node tests/bez-przecinkow.js              # zdania bez przecinków, tak jak je stawia dyktowanie: pary rzeczy, całe posiłki i spisane zdania
 node tests/litery.js                      # zdania wpisywane litera po literze, z historią i bez: rozbiór nie może się wywrócić
 node tests/plan-zdanie.js light
+node tests/cwiczenia.js light
+node tests/partie.js light
 node tests/klocki.js light
 node tests/kciuk.js light
+node tests/stoper.js light
+node tests/dlaczego.js light
 node tests/historia.js light
 node tests/nowosci.js light
 node tests/literowki.js light
@@ -50,6 +54,8 @@ node tests/sedzia.js light
 node tests/klawiatura.js
 node tests/duza-czcionka.js light
 node tests/plyty.js light
+node tests/trend.js light                 # wygładzona waga, tempo i spalanie na losowych seriach; „silnik” bez przeglądarki
+node tests/tydzien.js light
 node tests/aktualizacja.js
 node tools/wersja.js
 node tests/tester/mozna.js                 # przed każdym wgraniem: MOŻNA albo NIE, około 2 minut

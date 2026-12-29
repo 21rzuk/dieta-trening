@@ -192,7 +192,8 @@ let dkS=null,dkI=0; // dkS: wybrana zakładka pulpitu (null: wybiera aplikacja, 
 let zaC=-1e3,zaK='';const dwaZ=k=>{const n=performance.now(),z=n-zaC<400&&zaK===k;if(!z){zaC=n;zaK=k}return z}; // szybkie podwójne stuknięcie zakładki (tu i w Treningu) to jedno stuknięcie, inaczej pasek zwinąłby się i od razu rozwinął
 const DKP=['Śniadanie','Obiad','Kolacja','Przekąska','Drugie śniadanie'],ileM=m=>day(cur).items.filter(i=>i.meal===m).length;
 const wagi=()=>Object.keys(S.days).filter(k=>S.days[k].weight).sort(),nieWazy=()=>!wagi().length&&Object.keys(S.days).filter(k=>S.days[k].items.length).length>6,wazyS=()=>{const t=today();return wagi().filter(k=>k<t&&k>=shift(t,-7)).length>=3}; // waży się regularnie: rano waga jest pierwsza. nieWazy: tydzień wpisów i ani jednej wagi, więc nie zaczepiamy (wagę zapisze w Kalendarzu)
-const wagaP=()=>{const w=day(today()).weight;if(!w&&!lastW())return dkBtn('data-a="wagaA"','+ Waga');return`<div class="pls row qa it">${wagi().length>1?`<button class="inne" data-a="wagaA">${IC.chart}Wykres</button>`:''}${pas('wt',d1(w||lastW()),'kg')}${w?'':`<button class="btn" data-a="wSame">Zapisz ${d1(lastW())}\u00a0kg</button>`}</div>`}; // wykres po lewej, żeby palec na liczbie nie dojeżdżał do brzegu ekranu
+const wDz=()=>cur<today()?cur:today(),wRef=()=>{const k=Object.keys(S.days).filter(k=>k<=wDz()&&S.days[k].weight).sort().pop();return k?S.days[k].weight:lastW()}; // waga zapisuje się na dzień, który widać, a na przyszłym na dziś; wRef: ostatnia do tego dnia
+const wagaP=()=>{const w=day(wDz()).weight;if(!w&&!lastW())return dkBtn('data-a="wagaA"','+ Waga');return`<div class="pls row qa it">${wagi().length>1?`<button class="inne" data-a="wagaA">${IC.chart}Wykres</button>`:''}${pas('wt',d1(w||wRef()),'kg')}${w?'':`<button class="btn" data-a="wSame">Zapisz ${d1(wRef())}\u00a0kg</button>`}</div>`}; // wykres po lewej, żeby palec na liczbie nie dojeżdżał do brzegu ekranu
 /* Co można powiedzieć: jeden szary przykład w pustym polu. Po każdym zapisie następny pokazuje coś nowego (cały dzień, garnek dla rodziny, słabsza ostatnia seria, reszta planu), a po trzech zapisach nie ma żadnego.
    „Na przykład” zostaje: w ślepej próbie samo zdanie w cudzysłowie dawało mniej pewności, że nic tu jeszcze nie wpisano. Przykład musi się rozpoznać od razu i bez „sprawdź”, także u kogoś bez historii (tests/przyklady.js). „Reszta jak w planie” tylko wtedy, gdy plan na dziś ma już ciężary. */
 const PRZ={q:[['dwa jajka i kawa z mlekiem','rosół i pierogi ruskie','dwie kanapki z szynką','banan i skyr','kanapka z serem i jabłko'],'rano dwa jajka, na obiad pierogi','kilo ziemniaków i schabowy na cztery osoby'],
@@ -217,12 +218,12 @@ function dodatek(np){const gotowe=np<0; // pierwsza z tych rzeczy, które dziś 
   if(gotowe&&revNow())return{k:'cel',n:'Cel',c:()=>dkBtn('data-a="kal"','Zobacz przegląd celu')};
   if(trwa)return lista();
   return(gotowe||new Date().getHours()>=14||dkS==='zak')&&zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"','Ułóż listę zakupów')}:null}
-function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(np),W=dz&&!nieWazy(),h=new Date().getHours();
+function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(np),W=cur<=today()&&!nieWazy(),h=new Date().getHours();
   const Q=[...(D?[D]:[]),...(W?[{k:'waga',n:'Waga',i:wagi().length>1&&'Waga: wykres i zapis',c:wagaP}]:[]),...kolej(cur).map(m=>({k:'m'+m,n:m===4?'Drugie':MEALS[m],l:MEALS[m],c:()=>posilekP(m)})),...(dz&&S.settings.slad?[{k:'tel',n:'Telefon',c:()=>dkBtn('data-a="slady"','Wklej notatkę')}]:[])];
   if(/^m/.test(dkS||'')&&ileM(+dkS[1])>dkI)dkS=null;
-  const p=D&&(D.k==='stol'||np<0)?D.k:W&&h<11&&!day(cur).weight&&wazyS()&&lsGet('fit.wagZ')!==today()?'waga':'m'+(np<0?3:np),x=dkS===''?null:Q.find(q=>q.k===dkS)||Q.find(q=>q.k===p); // kto zwinął dziś wagę, tego rano już nie zaczepia
+  const p=D&&(D.k==='stol'||np<0)?D.k:W&&dz&&h<11&&!day(cur).weight&&wazyS()&&lsGet('fit.wagZ')!==today()?'waga':'m'+(np<0?3:np),x=dkS===''?null:Q.find(q=>q.k===dkS)||Q.find(q=>q.k===p); // kto zwinął dziś wagę, tego rano już nie zaczepia
   return`<div class="dk${x?'':' zw'}">${x?x.c():''}<div class="plb" role="group" aria-label="Co zapisać">${Q.map(q=>`<button data-a="dkSel" data-k="${q.k}" aria-pressed="${q===x}" aria-label="${q.i||esc(q.l||q.n)}">${q.i?IC.chart:''}${esc(q.n)}</button>`).join('')}</div></div>`}
-function saveWt(v){if(dkS==='waga')dkS=null;const k=today(),d=day(k,1),o=d.weight;d.weight=v;put('days',k);render();toast('Waga na dziś: '+d1(v)+' kg',()=>{if(o)d.weight=o;else delete d.weight;put('days',k);render()})}
+function saveWt(v){if(dkS==='waga')dkS=null;const k=wDz(),d=day(k,1),o=d.weight;d.weight=v;put('days',k);render();toast((k===today()?'Waga na dziś: ':'Waga, '+dzienN(k).toLowerCase()+': ')+d1(v)+' kg',()=>{if(o)d.weight=o;else delete d.weight;put('days',k);render()})}
 let cmin=0;const cPrev=n=>(cardios().filter(w=>w.name===n).sort((a,b)=>b.start-a.start)[0]||{min:45}).min;
 const grpOf=i=>{const k=gkey(i),l=day(cur).items.filter(x=>gkey(x)===k);return l.includes(i)?l:[i]};
 function rowItem(g){const i=g[0],n=g.length,t=tot(g);
@@ -937,7 +938,7 @@ function portion(f,edit,n0){
   pv();
 }
 const jutroN=k=>k===today()?'Jutro':shift(k,1)===today()?'Dziś':'Następny dzień';
-const przH=e=>`<div class="swap prz" style="margin-top:14px"><label>Przenieś do</label><div class="chips">${kolej(cur).map(i=>i===e.meal?'':`<button data-a="przen" data-m="${i}">${MEALS[i]}</button>`).join('')}<button data-a="przen" data-m="j">${jutroN(cur)}</button>${day(cur).items.filter(i=>i.meal===e.meal).length>grpOf(e).length?'<button class="more" data-a="przC" aria-pressed="false">Cały posiłek</button>':''}</div></div>`; // „Jutro” robi kopię, posiłek przenosi
+const przH=e=>`<div class="swap prz" style="margin-top:14px"><label>Przenieś do</label><div class="chips">${kolej(cur).map(i=>i===e.meal?'':`<button data-a="przen" data-m="${i}">${MEALS[i]}</button>`).join('')}<button data-a="przen" data-m="w">${cur===today()?'Wczoraj':shift(cur,-1)===today()?'Dziś':'Dzień wcześniej'}</button><button data-a="przen" data-m="j">${jutroN(cur)}: kopia</button>${day(cur).items.filter(i=>i.meal===e.meal).length>grpOf(e).length?'<button class="more" data-a="przC" aria-pressed="false">Cały posiłek</button>':''}</div></div>`; // „Jutro” robi kopię, posiłek i „Wczoraj” przenoszą
 const scaled=()=>{const g=num($('#g').value),f=pick.f;return{g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}};
 function pv(){if(!$('#pv'))return;const s=scaled(),n=pick.n||1;
   $('#pv').innerHTML=(n>1?`<span class="pn">${n} × ${r(s.g)} g</span>`:'')+mp({p:s.p*n,f:s.f*n,c:s.c*n});$('#pk').textContent=r(s.kcal*n)+' kcal';if(KES)kesG(s.g);
@@ -1173,7 +1174,7 @@ const OBG=[['red','Schudnąć'],['utrz','Utrzymać'],['masa','Przybrać']];
 const SEXL=[['K','Kobieta'],['M','Mężczyzna'],['X','Średnia z obu']];
 const lastW=()=>{const k=Object.keys(S.days).filter(k=>S.days[k].weight).sort().pop();return k?S.days[k].weight:0};
 // waga ciała inna o ponad 10% od ostatniej z wcześniejszego dnia: ta ostatnia waga, a gdy nie ma o co pytać, 0
-const oddBw=v=>{const k=Object.keys(S.days).filter(k=>k<today()&&S.days[k].weight>0).sort().pop(),l=k?S.days[k].weight:0;return v>0&&l&&Math.abs(v-l)>l*.1?l:0};
+const oddBw=v=>{const k=Object.keys(S.days).filter(k=>k<wDz()&&S.days[k].weight>0).sort().pop(),l=k?S.days[k].weight:0;return v>0&&l&&Math.abs(v-l)>l*.1?l:0};
 const askBw=(v,l)=>sheet('Na pewno '+d1(v)+'\u00a0kg?',`<p class="cap" style="padding-left:0">Ostatnio waga wynosiła ${d1(l)}\u00a0kg.</p><div class="btns"><button class="btn sec2" data-a="wagaA" data-v="${v}">Popraw</button><button class="btn" data-a="saveW" data-ok="${v}">Tak, zapisz</button></div>`);
 const askW=(e,d,v,mx)=>sheet('Na pewno '+kg(v)+'\u00a0kg?',`<p class="cap" style="padding-left:0">${esc(e.name)}: dotąd najwięcej było ${BWX.test(e.name)?'+':''}${kg(mx)}\u00a0kg.</p><div class="btns"><button class="btn sec2" data-a="tickNo" data-e="${d.e}" data-s="${d.s}">Popraw</button><button class="btn" data-a="tickOk" data-e="${d.e}" data-s="${d.s}"${d.all?' data-all="1"':''}>Tak, zapisz</button></div>`);
 let ob=null; // klucze bez polskich słów, bo tools/en.js je przetłumaczy; arkusz celu: {goal, sex, age, by, w, h, act, tr, k, preg, z, own}; z: zwyczaj z własnych wpisów, own: liczba kcal wpisana ręcznie
@@ -1198,7 +1199,7 @@ const NB={kk:{st:50,min:10,max:5000,snap:1},obh:{st:1,min:100,max:250},obw:{st:.
 const nbSt=(c,v)=>typeof c.st==='function'?c.st(v):c.st;
 const DEFW={K:65,M:80,X:72},MAC0={sk:2000,sp:100};
 const nbFmt=(id,v)=>id==='g'||id==='eg'?gf(v):NB[id].dec?d1(v):String(r(v));
-const nbStart=id=>id==='wt'?lastW()||75:id==='obh'?SRWZ[ob&&ob.sex||'X']:id==='obw'?lastW()||DEFW[ob&&ob.sex||'X']:id==='g'?pick.f.g||100:id==='pod'?100:id==='cmin'?45:id==='cdist'?cLast()||(ctype==='Basen'?1000:5):MAC0[id]||0; // start, gdy pole jest puste
+const nbStart=id=>id==='wt'?wRef()||75:id==='obh'?SRWZ[ob&&ob.sex||'X']:id==='obw'?lastW()||DEFW[ob&&ob.sex||'X']:id==='g'?pick.f.g||100:id==='pod'?100:id==='cmin'?45:id==='cdist'?cLast()||(ctype==='Basen'?1000:5):MAC0[id]||0; // start, gdy pole jest puste
 const nbx=(id,v,lab,unit,w,ph)=>`<div class="nb"><button class="ib" data-a="nstep" data-t="${id}" data-n="-1" data-rep="1" aria-label="${lab}: mniej">${IC.mi}</button><span class="nbv" style="--w:${w}ch"><input id="${id}" inputmode="${NB[id].dec?'decimal':'numeric'}" autocomplete="off" value="${esc(v)}"${ph?` placeholder="${ph}"`:''}${id==='wt'?' aria-label="Waga dziś w kg"':id==='sk'?' aria-label="Cel w kcal dziennie"':id==='pod'?' aria-label="Moja porcja w procentach"':''}><i>${unit}</i>${pasN('nb',`data-t="${id}" data-l="${lab}" data-u="${unit}"`)}</span><button class="ib" data-a="nstep" data-t="${id}" data-n="1" data-rep="1" aria-label="${lab}: więcej">${IC.plus}</button></div>`;
 // pod liczbą w „Cel kalorii”: przedział, który widać na Diecie, i ostrzeżenie przy bardzo niskim celu
 function celMT(){const t=$('#zpt');if(!t)return;const g=S.settings,k=r(num($('#sk').value)),ten=k===g.kcal,na=ten&&celStan().band,[a,b]=na||ten&&g.band||bandOf(k),pr=g.pr&&r(num($('#sp').value))===g.p?g.pr:0;
@@ -1241,7 +1242,8 @@ let ssE=null;const ssL=()=>((ssE!=null?active():klPl())||{}).ex,ssI=()=>ssE??klI
 const ssZap=(f,t)=>{if(ssE!=null){const w=active(),b=JSON.stringify(w.ex),x=w.ex[ssE],i=x.sets.findIndex(s=>!s.done);f();selS=i<0?null:{x,s:i};put('workouts',w.id);close();render();nxShow();return toast(t,()=>{const x=active();if(!x||x.id!==w.id)return;x.ex=JSON.parse(b);selS=null;put('workouts',x.id);render()})}
   const x=klPl(),e=x.ex[klI],c=klCofnij(t,[x.id]);f();klI=x.ex.indexOf(e);close();klZap(x);c()};
 const ewZm=i=>{const s=PT.wpisz(i.dataset.ew,i.value.trim().replace(',','.')),r=i.closest('.set');if(s&&r){r.classList.toggle('done',!!s.done);r.querySelector('.ok').setAttribute('aria-pressed',!!s.done)}}; // liczby w „Popraw serie”
-const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Waga dziś','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Dzisiejsza jest już zapisana.':lw?'Ostatnia waga':''}${wagi().length<2?`${tw?' ':lw?'. ':''}Wykres po drugim ważeniu.`:''}</p><button class="btn wide" data-a="saveW">Zapisz wagę</button></div>`;
+const wNaz=()=>wDz()===today()?'Waga dziś':'Waga, '+dzienN(wDz()).toLowerCase();
+const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'',wNaz(),'kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?wDz()===today()?'Dzisiejsza jest już zapisana.':'Już zapisana.':lw?'Ostatnia waga':''}${wagi().length<2?`${tw?' ':lw?'. ':''}Wykres po drugim ważeniu.`:''}</p><button class="btn wide" data-a="saveW">Zapisz wagę</button></div>`;
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
 const A={
   skan(d){const k=d&&d.k||(parItem||swapItem?'kod':lsGet('fit.skan')||'kod');if(k==='kod')return A.scan();
@@ -1335,6 +1337,7 @@ const A={
   przen(d){const e=pick.edit,D=day(cur,1),k=cur,g0=$('#g'),g=g0?num(g0.value):0,u=e&&pick.n===1&&e.g>0&&g>0&&g<=LIM.g&&g!==num(gf(e.g))?setG(e,g,2):null, // gramy zmienione przed przeniesieniem idą razem z rzeczą
       cp=$('#sheet [data-a=przC][aria-pressed=true]'),L=cp?D.items.filter(i=>i.meal===e.meal):grpOf(e),co=cp?MEALS[e.meal]:short(e.name),m0=e.meal;close();
     if(d.m==='j'){const j=shift(k,1),J=day(j,1),N=L.map(i=>({...i,id:uid()}));J.items.push(...N);put('days',j);render();return toast(`${jutroN(k)}: ${co}`,()=>{J.items=J.items.filter(i=>!N.includes(i));put('days',j);if(u)u();render()})}
+    if(d.m==='w'){const j=shift(k,-1),J=day(j,1),P=D.items.slice();D.items=D.items.filter(i=>!L.includes(i));J.items.push(...L);put('days',k);put('days',j);render();return toast(`${co} → ${dzienN(j)}`,()=>{J.items=J.items.filter(i=>!L.includes(i));D.items=P;put('days',j);put('days',k);if(u)u();render()})}
     for(const i of L)i.meal=+d.m;put('days',k);render();toast(`${co} → ${MEALS[+d.m]}`,()=>{for(const i of L)i.meal=m0;put('days',k);if(u)u();render()})},
   startT(d){tab='trening';A.start(d)},
   kuchOn(){if(S.settings.kuch===undefined){S.settings.kuch='';put('settings','main');toast('Przycisk jest w „Dodaj”')}close();render()},
@@ -1516,7 +1519,7 @@ const A={
     const pb=best(e.name,w.id),t=L.reduce((a,s)=>v(s)>v(a)?s:a),pr=num(t.w)>0&&pb>0&&v(t)>Math.max(pb,...e.sets.filter(s=>s.done).map(v),0)+.01;
     const p0=[restEnd,restLen];L.slice(0,-1).forEach(s=>{s.done=true;s.t=Date.now()});A.tick(at(L[L.length-1]));
     toast((pr?'Nowy rekord! ':'')+e.name+': '+pl(L.length,'seria zapisana','serie zapisane','serii zapisanych'),()=>{L.forEach((s,i)=>{s.done=false;delete s.t;if(pw)s.w=pw[i]});[restEnd,restLen]=p0;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);selS=null;put('workouts',w.id);render()})},
-  wSame(){const k=Object.keys(S.days).filter(k=>S.days[k].weight).sort().pop();if(k)saveWt(S.days[k].weight)},
+  wSame(){const w=wRef();if(w)saveWt(w)},
   cQuick(d){const min=cmin||cPrev(d.n),id=uid();cmin=0;S.workouts[id]={id,kind:'cardio',name:d.n,date:today(),start:Date.now()-min*6e4,end:Date.now(),min,ex:[]};put('workouts',id);render();gone();toast('Zapisano: '+d.n+', '+min+' min',()=>{del('workouts',id);render()})},
   setSel(d){moveS(+d.e,+d.s)},
   exOtw(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;const i=e.sets.findIndex(s=>!s.done);moveS(+d.e,i<0?e.sets.length-1:i)}, // zwinięte ćwiczenie: pierwsza niezrobiona seria, a w skończonym ostatnia, do poprawki
@@ -1616,7 +1619,7 @@ const A={
   piecI(){const on=lsGet('fit.piecI');sheet('Minutnik iPhone’a',`<p class="cap" style="padding:0 0 8px">Szlif w tle nie może zadzwonić. Minutnik iPhone’a może, także przy zablokowanym ekranie. Szlif włączy go przez skrót, który składasz raz:</p><ol class="kst"><li>W aplikacji Skróty stuknij + i nazwij skrót „Szlif minutnik”.</li><li>Wyszukaj „minutnik” (po angielsku „Start Timer”) i dodaj czynność Zegara, która go włącza.</li><li>W miejscu liczby minut wybierz dane wejściowe skrótu (po angielsku „Shortcut Input”).</li></ol><a class="btn sec2 wide" href="${skrM(1)}">Wypróbuj na 1 minutę</a><button class="btn wide" style="margin-top:10px" data-a="piecIz" data-v="${on?'':1}">${on?'Wróć do minutnika w Szlifie':'Działa, używaj go'}</button>`)},
   piecIz(d){lsSet('fit.piecI',d.v);close();if(d.v&&pc){const m=Math.max(1,Math.round((pc.end-Date.now())/6e4));A.piecS();location.href=skrM(m)}else toast(d.v?'Od teraz włącza się minutnik iPhone’a':'Od teraz odlicza Szlif')},
   // postęp i ustawienia
-  wagaA(e){const w=day(today()).weight;sheet('Waga',(wagi().length>1?`<div class="card wykW" style="margin-bottom:14px;min-height:170px"></div>`:'')+wBox(w,lastW()));if(e&&e.v)$('#wt').value=d1(+e.v);if(wagi().length>1)liczby().then(()=>{const b=$('#sheet .wykW');if(b)b.innerHTML=wykW(zakresW())},()=>{})},
+  wagaA(e){const w=day(wDz()).weight;sheet('Waga',(wagi().length>1?`<div class="card wykW" style="margin-bottom:14px;min-height:170px"></div>`:'')+wBox(w,wRef()));if(e&&e.v)$('#wt').value=d1(+e.v);if(wagi().length>1)liczby().then(()=>{const b=$('#sheet .wykW');if(b)b.innerHTML=wykW(zakresW())},()=>{})},
   saveW(d){const v=d&&d.ok?+d.ok:num($('#wt').value);if(v<20||v>400)return toast('Podaj wagę w kilogramach');const lw=oddBw(v);if(lw&&!(d&&d.ok))return askBw(v,lw);close();saveWt(v)},
   uwZap(){const v=$('#uwadr').value.trim().split(/[?#]/)[0];if(v&&!uwOk(v))return toast('Wklej cały adres, od https://claude.ai/');lsSet('fit.uwagi',v);toast(v?'Adres zapisany':'Adres usunięty');A.settings()},
   nowe(d){for(const x of nowsze(nwOd))if(nwMa(x)&&!nwS.includes(x))nwS.push(x);nwOk();render();
@@ -1800,7 +1803,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){const mow=e.target.rows;if(mow)e.preventDefault();e.target.blur();if(!zd&&!mow)A.online()}else if(e.target.id==='code')A.codeGo();else if(e.target.id==='zkq')A.zkDop();else if(e.target.id==='tzq'||e.target.dataset.tz){e.preventDefault();e.target.blur()}else if(e.target.id==='kin')A.kcDod({},e.target)}); // cały posiłek jest już rozpoznany: „Szukaj” na klawiaturze tylko ją chowa
 document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.f)t.dataset.was=t.value; // liczba sprzed pisania
   if(t.matches&&t.matches('input[inputmode=numeric],input[inputmode=decimal]')){t.select();setTimeout(()=>{if(document.activeElement===t)try{t.select()}catch(_){}},0)}}); // stuknięcie w liczbę zaznacza ją: nowa wartość zastępuje starą bez kasowania
-const inSh=el=>!!el.closest('#sheet'),wDif=v=>{const x=r1(v-r1(lastW()));return x?(x>0?'+':'−')+d1(Math.abs(x))+' kg':'bez zmian'};
+const inSh=el=>!!el.closest('#sheet'),wDif=v=>{const x=r1(v-r1(wRef()));return x?(x>0?'+':'−')+d1(Math.abs(x))+' kg':'bez zmian'};
 const zkX=el=>S.lista[el.dataset.id];
 pasInit({
   g:{u:'g',min:1,max:2000,st:gsl,val:el=>(itm(el.dataset.id)||{}).g,name:el=>short(itm(el.dataset.id).name),side:(el,v)=>{const i=itm(el.dataset.id);return r((i.kcal||0)*v/i.g)+' kcal'},live(el,v){const i=itm(el.dataset.id),b=el.parentNode.querySelector('.kc');if(b&&i)b.textContent=r((i.kcal||0)*v/i.g);if(i)flPod(el,v,(i.kcal||0)*v/i.g)},
@@ -1809,7 +1812,7 @@ pasInit({
   zd:{u:'g',min:1,max:2000,st:gsl,sam:el=>{const x=zd[+el.dataset.j];return x&&x.il},val:el=>zd[+el.dataset.j].g,name:el=>short(zd[+el.dataset.j].name),side:(el,v)=>r(zd[+el.dataset.j].kcal*v/100)+' kcal',live(el,v){el.parentNode.querySelector('.kc').textContent=r(zd[+el.dataset.j].kcal*v/100)},save(el,v){const x=zd[+el.dataset.j];if(x.g0)x.g0*=v/x.g;Object.assign(x,{gp:x.gp||x.g,g:v,ch:1});zdRys()}},
   kk:{u:'kcal',min:10,max:5000,st:()=>50,val:el=>r((itm(el.dataset.id)||{}).kcal),name:el=>short(itm(el.dataset.id).name),side:()=>'',save(el,v){const i=itm(el.dataset.id),u=setK(i,v),s=inSh(el);toast(short(i.name)+': '+r(v)+' kcal',()=>{u();if(s&&el.isConnected)el.querySelector('b').textContent=r(i.kcal)})},
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id});const g=$('#kk');if(g)pisz(g,1);gone(x,y)}},
-  wt:{u:'kg',min:20,max:400,st:()=>.1,val:()=>lastW(),name:()=>'Waga dziś',side:(el,v)=>wDif(v),live(el,v){const b=el.parentNode.querySelector('[data-a=wSame]');el.querySelector('b').textContent=d1(v);if(b)b.innerHTML=v===lastW()?`Zapisz ${d1(v)}\u00a0kg`:`${d1(v)}\u00a0kg<small>Puść i zapisz</small>`},save(el,v){saveWt(v)},tap(el,x,y){if(fresh(el))return;A.wagaA();const w=$('#wt');if(w)w.focus();gone(x,y)}},
+  wt:{u:'kg',min:20,max:400,st:()=>.1,val:()=>wRef(),name:wNaz,side:(el,v)=>wDif(v),live(el,v){const b=el.parentNode.querySelector('[data-a=wSame]');el.querySelector('b').textContent=d1(v);if(b)b.innerHTML=v===wRef()?`Zapisz ${d1(v)}\u00a0kg`:`${d1(v)}\u00a0kg<small>Puść i zapisz</small>`},save(el,v){saveWt(v)},tap(el,x,y){if(fresh(el))return;A.wagaA();const w=$('#wt');if(w)w.focus();gone(x,y)}},
   nb:{of(el){const id=el.dataset.t,c=NB[id],i=$('#'+id),was=i.value,b=num(was)>0?num(was):nbStart(id); // duża liczba z − i +
     return{u:el.dataset.u,min:c.min,max:c.max,st:v=>nbSt(c,v),val:()=>b,name:()=>el.dataset.l,side:(_,v)=>id==='g'?r(pick.f.kcal*v/100*(pick.n||1))+' kcal':id==='eg'?r(num($('#ek').value)*v/100)+' kcal':id==='wt'&&lastW()?wDif(v):id==='pod'?r(tot(podO.it).kcal*v/100)+' kcal':'',live(_,v){i.value=v===b&&was?was:nbFmt(id,v);nbSync(i)},save(){pasZn()},tap(_,x,y){if(!fresh(el)){pasZn();pisz(i,1);gone(x,y)}}}}},
   ew:{of(el){const f=el.dataset.f,w=f.endsWith('w'),i=$(`input[data-ew="${f}"]`),was=i.value,b=num(was);

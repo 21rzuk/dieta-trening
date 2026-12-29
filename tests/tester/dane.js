@@ -1,6 +1,6 @@
 // Porównywanie i sprawdzanie zapisu aplikacji (fit.v1)
 // do porównań: bez znaczników czasu, pustych dni i wyłączonych ulubionych (nic nie znaczą dla użytkownika), z domyślnymi ustawieniami tam, gdzie zapis ich nie ma
-const sens=s=>{const kopia=JSON.parse(JSON.stringify(s||{})),g=kopia.settings;kopia.settings={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1,promo:g?1:0,...g};
+const sens=s=>{const kopia=JSON.parse(JSON.stringify(s||{})),g=kopia.settings;kopia.settings={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1,...g};delete kopia.settings.promo; // przełącznik gazetek z wersji do 1.47.0: nowsza kasuje go przy pierwszym zapisie, a wcześniejszy zapis jeszcze go ma
   for(const[k,f]of Object.entries(kopia.favs||{}))if(f.off)delete kopia.favs[k];delete kopia.savedAt;delete kopia.nagAt;delete kopia.backupAt;for(const[k,d]of Object.entries(kopia.days||{}))if(!(d.items||[]).length&&d.weight==null)delete kopia.days[k];
   for(const[k,v]of Object.entries(kopia))if(v&&typeof v==='object'&&!Object.keys(v).length)delete kopia[k];
   const pos=v=>Array.isArray(v)?v.map(pos):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).filter(k=>k!=='u').sort().map(k=>[k,pos(v[k])])):v;return JSON.stringify(pos(kopia))};

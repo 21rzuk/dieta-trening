@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Dźwig nad miastem</title>
-<meta name="claude:search" content="Gra na telefon po polsku: stukasz, żeby stawiać kolejne piętra budynku dźwigiem, a między piętrami odpowiadasz na krótkie pytania z finansowania nieruchomości. Skończone budynki tworzą własne miasto. Rysunkowe niebo, dźwig i wieżowce. Układanie wieży, stacker, quiz, idle game.">
+<meta name="claude:search" content="Gra na telefon po polsku: ponad siedemset krótkich pytań z finansowania nieruchomości i dwanaście minigier z poziomami. Od Twoich odpowiedzi rosną budynki i całe miasto. Wybierasz działkę i kredyt, a gotowe budynki sprzedajesz albo wynajmujesz. Quiz, ABCD, prawda czy fałsz, tycoon.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dźwig"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,7 +21,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #hud b{display:block;font-size:19px;font-weight:700;line-height:1.2}#hud span{font-size:15px;font-weight:500}
 #hud div:last-child{text-align:right;flex:none}
 .dark #hud{color:var(--ink)}
-#hint{position:absolute;left:20px;right:20px;top:66%;text-align:center;font-weight:700;font-size:21px;color:#fff;pointer-events:none;text-shadow:0 1px 8px #0b2f25aa}
 #pan{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:26px 26px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateY(105%);transition:transform .22s cubic-bezier(.2,.8,.3,1);max-height:78%;overflow:auto}
 #pan.on{transform:none}
 #in{max-width:560px;margin:auto}
@@ -35,18 +34,48 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ok{background:#127a55!important;color:#fff!important}.no{background:#f6dcd7!important;color:var(--bad)!important}.off{opacity:.45}
 .why{min-height:3.9em;margin:4px 0 12px}.why b{display:block}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.two button{min-height:112px;font-size:20px;text-align:center}
+.pf{margin-bottom:12px}.pf button{min-height:84px}
 .item{height:118px;display:grid;place-items:center;text-align:center;font-size:27px;line-height:1.15;font-weight:800;border-radius:20px;background:var(--green);color:#fff;padding:12px 16px;margin-bottom:12px}
 .item.g{background:#127a55}.item.b{background:var(--bad)}
 .sm{font-size:15px;margin:12px 0 0;text-align:center;color:#40594f}
 ul{list-style:none;padding:0;margin:0 0 16px}li{padding:7px 0;border-top:1px solid #dbe5df;display:flex;justify-content:space-between;gap:14px;font-size:16px}li b{text-align:right}
+.o small{display:block;font-weight:500;font-size:15px;line-height:1.35;margin-top:3px}
+.o button:disabled{opacity:.5}li.t{padding:7px 0;border-radius:0;font-weight:700;border-top:2px solid var(--ink)}
 .bar{height:8px;border-radius:9px;background:#dbe5df;margin:0 0 16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+#mg{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--mc,#0f4a3a);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(env(safe-area-inset-bottom,0px) + 14px)}
+#mg header{display:flex;align-items:center;gap:10px;flex:none}
+#mg header button{width:auto;min-height:44px;padding:0 14px;background:#ffffff26;color:#fff;font-size:16px;border-radius:12px}
+#mg header b{flex:1;font-size:21px;font-weight:800;line-height:1.1}#mg header span{font-size:16px;font-weight:600;flex:none}
+#mg .inf{flex:none;margin:12px 0 10px;font-size:16px;font-weight:500;min-height:4.2em;line-height:1.35}#mg .inf b{display:block;margin-top:2px;font-weight:800;color:#ffe08a}
+.ko{width:100%;max-width:440px}.ko h2,.kol h2{color:#fff;text-align:center}
+#bd{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+#ft{flex:none;display:flex;gap:10px;margin-top:12px}#ft button{background:#ffffff26;color:#fff;min-height:52px}#ft button.on{background:#fff;color:var(--ink)}
+#mn{flex:1;min-height:0;overflow-y:auto;margin:14px -16px 0;padding:0 16px 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start;-webkit-overflow-scrolling:touch}
+#mn button{min-height:146px;padding:12px 14px;text-align:left;color:#fff;display:flex;flex-direction:column;border-radius:20px;font-size:18px;line-height:1.15;touch-action:pan-y}
+#mn svg{width:52px;height:52px;margin-bottom:auto}#mn small{font-weight:500;font-size:14px;margin-top:3px;opacity:.95}
+.gr{display:grid;gap:var(--g,6px)}.gr button,.t{min-height:0;padding:0;border-radius:10px;width:auto;text-align:center}
+.wys{animation:wys .3s}@keyframes wys{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.res{position:absolute;inset:auto 0 0;background:#fff;color:var(--ink);border-radius:24px;padding:22px 20px;text-align:center;animation:up .25s;box-shadow:0 0 0 100vmax #0b2f2588}@keyframes up{from{transform:translateY(40px);opacity:0}}
+.res svg{width:54px;height:54px;margin:0 3px}.res p{margin:8px 0 16px}.res h1{margin-top:6px;font-size:31px}
+.tb{display:flex;flex-wrap:wrap;gap:18px 12px;justify-content:center;max-width:360px}
+.tb button{width:52px;height:164px;padding:5px;border-radius:8px 8px 24px 24px;background:#ffffff24;border:2px solid #ffffff88;display:flex;flex-direction:column-reverse;overflow:hidden;transition:transform .13s}
+.tb button.s{transform:translateY(-14px);border-color:#fff}.tb button.d{border-color:var(--gold)}.tb i{height:25%;width:100%;flex:none}.tb i:first-child{border-radius:0 0 17px 17px}
+.sg{position:relative}.sg button{position:absolute;min-height:0;padding:0;border-radius:9px;transition:top .2s,left .2s,opacity .15s,transform .15s;box-shadow:inset 0 -5px #00000026}
+.pp{background:#ffffff14}.pp svg{width:100%;height:100%;display:block;transition:transform .14s}.pp path{stroke:#ffffff70;stroke-width:14;fill:none;stroke-linecap:round}.pp .h{fill:#ffffff70}.pp.on path{stroke:var(--gold)}.pp.on .h{fill:var(--gold)}
+.k{background:#00000038;color:var(--ink);font-size:15px;line-height:1.15;padding:4px!important;overflow-wrap:anywhere;hyphens:auto}.k.j{background:#ffffff59}.k:not(.o):not(.z){color:#ffffffb0;font-size:22px}.k.o{background:#fff}.k.z{background:var(--gold)}
+.kar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:440px}.kar button{min-height:210px;background:#fff;padding:16px 12px;text-align:center;font-size:17px}.kar b{display:block;font-size:27px;font-weight:800;margin:14px 0 0}.kar em{font-style:normal;display:block;min-height:1.4em;margin-top:4px}
+.kol{width:100%;max-width:440px}.kol button{margin-bottom:9px;min-height:54px;background:#ffffff24;color:#fff}.kol button.z{background:#fff;color:var(--ink)}
+.sum{font-size:50px;font-weight:800;line-height:1;text-align:center;margin-bottom:6px}.kc{width:100%;max-width:400px}.kc .gr button{min-height:76px;background:#ffffff24;color:#fff;font-size:26px}.kc .gr small{display:block;font-size:14px;font-weight:500}.kc .gr button.z{background:var(--gold);color:var(--ink)}
+.qz{width:100%;max-width:520px;align-self:flex-start;max-height:100%;overflow:auto;background:#fff;color:var(--ink);border-radius:22px;padding:18px 16px}.qz button{min-height:52px;margin-bottom:8px;padding:9px 16px}.qz .why{min-height:0}
+@media(max-height:680px){.tb button{height:128px;width:46px}.kar button{min-height:160px}#mn button{min-height:128px}.kol button{min-height:47px;margin-bottom:7px}.kc .gr button{min-height:62px}}
+@media(prefers-reduced-motion:reduce){#mg *{transition:none!important;animation:none!important}}
+
 [hidden]{display:none!important}
 @media(max-height:620px){h1{font-size:29px}h2{font-size:20px;margin-bottom:12px}.why{min-height:0}button{min-height:52px}.two button{min-height:76px}.item{height:84px;font-size:23px}#pan{padding-top:16px;max-height:88%}}
 @media(prefers-reduced-motion:reduce){#pan{transition:none}}
 </style></head><body>
 <div id="app"><canvas id="c"></canvas>
 <div id="hud"><div><b id="h1"></b><span id="h2"></span></div><div><b id="h3"></b><span id="h4"></span></div></div>
-<div id="hint" hidden>Stuknij, żeby postawić piętro</div>
 <div id="pan"><div id="in"></div></div></div>
 <script>
 {
@@ -333,7 +362,458 @@ const QS=[["Kto w projekcie wykłada pieniądze jako pierwszy?", "Sponsor, czyli
  ["Kapitał właściciela w projekcie to po angielsku...", "equity", "debt", "Debt to dług."],
  ["Zyski rozdzielane po kolei, stopniami, to...", "waterfall", "bridge", "Woda spływa piętro niżej, gdy wyższe jest pełne."],
  ["Zakaz dawania majątku w zastaw innym to...", "negative pledge", "due diligence", "Pierwszy bank chce zostać jedynym zabezpieczonym."],
- ["Pierwszeństwo dla banku przed pożyczką wspólnika to...", "podporządkowanie", "konsorcjum", "Po angielsku subordination."]];
+ ["Pierwszeństwo dla banku przed pożyczką wspólnika to...", "podporządkowanie", "konsorcjum", "Po angielsku subordination."],
+ ["Trzymasz budynek zamiast sprzedać. Zarabiasz na...", "czynszu i wzroście wartości", "samej prowizji", "Za to kapitał zostaje zamrożony w murach."],
+ ["Sprzedajesz budynek za 50 mln, dług to 30 mln. Przed podatkiem zostaje...", "20 mln", "50 mln", "Najpierw spłacasz bank, dopiero potem liczysz swoje."],
+ ["Refinansujesz gotowy budynek na wyższą kwotę. Nadwyżka to...", "gotówka, ale i większy dług", "zysk bez kosztu", "Pieniądze są, tylko oddasz je w ratach."],
+ ["Stopy rosną, czynsz stoi. DSCR...", "spada", "rośnie", "Rata zjada większą część tego samego dochodu."],
+ ["Budynek ma DSCR 1,10 przy kowenancie 1,20. Nadwyżka zwykle...", "zostaje na zablokowanym koncie", "idzie na dywidendę", "To cash trap, chyba że umowa mówi inaczej."],
+ ["Najemca odszedł. Oprócz czynszu tracisz też...", "wartość budynku", "pozwolenie na użytkowanie", "Wartość liczy się z dochodu."],
+ ["NOI wzrósł o 1 mln, yield 8%. Wartość rośnie o około...", "12,5 mln", "1 mln", "1 podzielone przez 8% daje 12,5."],
+ ["Dwa budynki, ten sam NOI. Droższy jest ten z...", "niższym yieldem", "wyższym yieldem", "Kupujący godzi się na niższy procent za większy spokój."],
+ ["Pięć budynków w jednym mieście to...", "ryzyko koncentracji", "pełna dywersyfikacja", "Jeden kłopot lokalny uderza we wszystkie naraz."],
+ ["Kredyt ma 55% LTV, wartość spada o 10%. LTV to około...", "61%", "45%", "55 podzielone przez 90."],
+ ["Kiedy sprzedaż budynku ma najwięcej sensu?", "Gdy pieniądze gdzie indziej zarobią więcej", "Gdy ma okrągłe urodziny", "Porównuj zwrot z kapitału, który uwolnisz."],
+ ["Asset manager zajmuje się głównie...", "wartością i strategią budynku", "koszeniem trawników", "Od codziennej obsługi jest property manager."],
+ ["LTC 75% zamiast 60%. Twój wkład...", "jest mniejszy", "jest większy", "Za to rosną odsetki i ryzyko."],
+ ["Projekt zarabia 20% na koszcie, dług kosztuje 7%. Więcej długu...", "podnosi zwrot z wkładu", "obniża zwrot z wkładu", "Działa tylko, dopóki zysk nie spadnie poniżej kosztu długu."],
+ ["Fundusz daje Ci cały wkład. Oddajesz mu...", "część zysku", "tylko odsetki od WIBOR", "Mniej ryzykujesz, więc mniej zarabiasz."],
+ ["Masz 10 mln. Jeden projekt za cały wkład czy dwa po połowie z partnerem?", "Dwa zmniejszają ryzyko", "Jeden zawsze bezpieczniejszy", "Jedna wpadka nie zabiera wtedy wszystkiego."],
+ ["Bank z marżą 3,5 i LTC 75% kontra 2,4 i LTC 60%. Drugi wygrywa, gdy...", "masz dość gotówki", "gotówki brakuje", "Tańszy dług, ale trzeba dołożyć więcej swojego."],
+ ["Zysk 6 mln z wkładu 20 mln to zwrot...", "30%", "6%", "6 podzielone przez 20."],
+ ["Zysk 6 mln z wkładu 10 mln to zwrot...", "60%", "16%", "Ta sama kwota, połowa wkładu, dwa razy wyższy zwrot."],
+ ["Odsetki narastają w budowie, bo...", "kredyt wypłaca się stopniowo", "bank co miesiąc podnosi marżę", "Od coraz większej kwoty płacisz coraz więcej."],
+ ["Budowa potrwa pół roku dłużej. Kredyt 40 mln, stopa 8%. To dodatkowe...", "1,6 mln odsetek", "3,2 mln odsetek", "40 razy 8% razy pół roku."],
+ ["Waiver czy wyższa marża? Porównujesz...", "opłatę z odsetkami do końca", "podpisy na aneksie", "0,5 p.p. od 20 mln przez dwa lata to 200 tys. zł."],
+ ["Equity cure kosztuje gotówkę, ale...", "dług maleje", "marża znika", "Dlatego bywa lepsza niż opłata, która przepada."],
+ ["Kiedy opłaca się nadpłacić kredyt?", "Gdy lokata daje mniej niż kredyt kosztuje", "Zawsze", "Sprawdź też opłatę za wcześniejszą spłatę i swoją płynność."],
+ ["Limit 30 mln, wykorzystasz 12. Taniej poprosić o...", "niższy limit", "wyższą marżę", "Prowizje liczą się od limitu, więc płacisz za powietrze."],
+ ["Styczeń: wpływ 2, wydatek 5. Luty: wpływ 6, wydatek 1. Najniższe saldo to...", "minus 3", "plus 2", "Razem wychodzi plus 2, ale styczeń trzeba czymś sfinansować."],
+ ["Faktura 60 dni zamiast 30 pomaga temu, kto...", "płaci", "czeka na pieniądze", "Dłuższy termin to darmowy kredyt od dostawcy."],
+ ["Zaliczka 10% dla wykonawcy przesuwa szczyt wydatków...", "na wcześniej", "na później", "Wkład własny kończy się wtedy szybciej."],
+ ["Kaucja 5% z każdej faktury dla Twojego cash flow to...", "ulga na czas budowy", "koszt, który przepada", "Oddasz ją po rękojmi, więc trzymaj ją w modelu."],
+ ["Klienci płacą 20% na start i 80% na końcu. Kredyt będzie...", "większy", "mniejszy", "Budowę między ratami musi finansować bank."],
+ ["Klienci płacą co etap. Kredyt będzie...", "mniejszy", "większy", "Ich wpłaty z rachunku otwartego finansują budowę."],
+ ["Kolumna „skumulowane” w modelu pokazuje...", "sumę od początku projektu", "średnią miesięczną", "Z niej odczytasz szczyt zapotrzebowania na gotówkę."],
+ ["Model bez opóźnień to...", "scenariusz życzeniowy", "scenariusz bazowy", "Bazowy zawiera zwykłe potknięcia."],
+ ["Najgroźniejsza dla IRR jest zwykle zmiana...", "ceny sprzedaży", "kosztu drukarki w biurze", "Cena działa na cały przychód, a zysk to jego mały kawałek."],
+ ["Zysk 8 mln, a na koncie 0. Pieniądze siedzą pewnie w...", "niesprzedanych lokalach", "kowenancie", "Zysk na papierze staje się gotówką dopiero przy zapłacie."],
+ ["Płacisz podatek od zysku, zanim wpłynie cała gotówka. To...", "ryzyko płynności", "błąd banku", "Dlatego podatki mają w modelu osobny wiersz i datę."],
+ ["Umowa mówi „w rozsądnym terminie”. Lepiej wpisać...", "konkretną liczbę dni", "„niezwłocznie”", "Liczby nie da się różnie rozumieć."],
+ ["Bank może zmienić marżę „według uznania”. Prosisz o...", "zamknięty katalog powodów", "niższą prowizję na start", "Bez listy powodów marża jest niewiadomą."],
+ ["Definicja „kosztów projektu” jest ważna, bo od niej zależy...", "LTC i wypłata", "kolor raportu", "Co nie jest kosztem w umowie, tego bank nie sfinansuje."],
+ ["Definicja NOI w umowie pomija pustostany. To jest dobre dla...", "kredytobiorcy", "banku", "Wyższe NOI w definicji to łatwiejszy test."],
+ ["Umowa pozwala wypłacać dywidendę „po teście”. Sprawdzasz...", "jaki test i kiedy", "numer konta", "Data testu decyduje, kiedy zobaczysz pieniądze."],
+ ["Drobne naruszenie nie powinno otwierać default, więc negocjujesz...", "próg istotności", "więcej stron", "Na przykład kwotę, od której sprawa się liczy."],
+ ["Lista CP ma 60 pozycji. Najpierw robisz...", "tabelę: kto, co, na kiedy", "rezerwację stolika", "Połowa zależy od innych, więc ktoś musi ich pilnować."],
+ ["„In form and substance satisfactory to the Bank” oznacza, że...", "bank ocenia dokument po swojemu", "dokument musi być ładny", "Poproś o uzgodniony wzór z góry."],
+ ["Wniosek o wypłatę składa się zwykle...", "kilka dni przed", "tego samego dnia", "Termin z umowy wpisz do harmonogramu płatności."],
+ ["Minimalna kwota wypłaty 2 mln przy fakturach po 300 tys. to...", "kłopot z płynnością", "wygoda dla budowy", "Czekasz, aż uzbiera się na wypłatę."],
+ ["Bank ma prawo do nowej wyceny co rok. Pytasz...", "kto za nią płaci", "kto ją czyta", "Zwykle Ty, więc ogranicz liczbę wycen na Twój koszt."],
+ ["Umowa ma załącznik z wzorem raportu. Warto go...", "przeczytać przed podpisem", "zostawić na później", "Będziesz go wypełniać przez kilka lat."],
+ ["Pari passu znaczy, że dwa długi stoją...", "na równi", "jeden za drugim", "Dzielą pieniądze proporcjonalnie."],
+ ["Klauzula „most favoured lender” daje bankowi...", "warunki nie gorsze niż innym", "pierwsze miejsce w kolejce", "Lepszy kowenant dla jednego dostają też pozostali."],
+ ["Bank chce sprzedać Twój kredyt innemu. Umowa może wymagać...", "Twojej zgody", "zgody najemców", "Warto wykluczyć konkurencję i fundusze od złych długów."],
+ ["Tax gross-up znaczy, że podatek u źródła...", "dopłaca kredytobiorca", "dopłaca bank", "Bank ma dostać pełną kwotę odsetek."],
+ ["Business day w umowie z dwoma krajami to dzień...", "roboczy w obu", "roboczy w jednym", "Święto w jednym mieście potrafi przesunąć przelew."],
+ ["Clean-down raz w roku wymaga...", "spłaty limitu na kilka dni", "sprzątania budowy", "Bank sprawdza, czy żyjesz bez kredytu obrotowego."],
+ ["Accordion w kredycie to możliwość...", "powiększenia kwoty", "zmniejszenia marży", "Zwykle bank może, ale nie musi się zgodzić."],
+ ["Waiver przestał działać, bo...", "nie spełniłeś jego warunków", "bank zmienił logo", "Zgoda często jest warunkowa i na czas."],
+ ["1% z 80 mln to...", "800 tys.", "8 mln", "Przesuń przecinek o dwa miejsca."],
+ ["0,25% z 40 mln to...", "100 tys.", "1 mln", "1% to 400 tys., a ćwiartka z tego 100 tys."],
+ ["Marża 2,5 p.p. od 20 mln przez rok to...", "500 tys.", "50 tys.", "20 mln razy 0,025."],
+ ["Pół punktu procentowego od 60 mln rocznie to...", "300 tys.", "30 tys.", "60 mln razy 0,005."],
+ ["Yield 8% to cena równa ilu rocznym NOI?", "12,5", "8", "1 podzielone przez 0,08."],
+ ["Yield 5% to cena równa ilu rocznym NOI?", "20", "5", "1 podzielone przez 0,05."],
+ ["Cena to 16 rocznych NOI. Yield wynosi...", "6,25%", "16%", "1 podzielone przez 16."],
+ ["Koszt 7 tys. za m², cena 9 tys. za m². Zysk z metra to...", "2 tys.", "16 tys.", "Pamiętaj, że grunt też ma być w koszcie."],
+ ["Spadek o 20%, potem wzrost o 20%. Jesteś...", "poniżej startu", "na starcie", "100, potem 80, potem 96."],
+ ["Żeby odrobić spadek o 20%, trzeba wzrostu o...", "25%", "20%", "Z 80 na 100 to 25%."],
+ ["Żeby odrobić spadek o 50%, trzeba wzrostu o...", "100%", "50%", "Trzeba podwoić to, co zostało."],
+ ["Kurs euro z 4,20 na 4,41. Dług w złotych rośnie o...", "5%", "21%", "0,21 podzielone przez 4,20."],
+ ["Kredyt 10 mln euro, kurs rośnie o 20 groszy. Dług rośnie o...", "2 mln zł", "200 tys. zł", "10 mln razy 0,20."],
+ ["Rata 300 tys. kwartalnie. DSRA na sześć miesięcy to...", "600 tys.", "300 tys.", "Sześć miesięcy to dwa kwartały."],
+ ["Sprzedaż 4 mieszkania na miesiąc, zostało 60. Potrzeba...", "15 miesięcy", "24 miesięcy", "60 podzielone przez 4."],
+ ["Budowa 24 miesiące za 48 mln. Średnio miesięcznie...", "2 mln", "4 mln", "W środku budowy będzie jednak dużo więcej."],
+ ["Przedsprzedaż 30% ze 120 lokali to...", "36 umów", "30 umów", "120 razy 0,3."],
+ ["Release price 350 tys., dług 7 mln. Ile lokali go spłaci?", "20", "35", "7 mln podzielone przez 350 tys."],
+ ["Release price 400 tys., cena lokalu 500 tys. Do projektu wraca...", "100 tys.", "400 tys.", "Reszta idzie do banku."],
+ ["Park 8 tys. m² kosztował 10 mln euro. Za metr to...", "1250 euro", "800 euro", "10 mln podzielone przez 8000."],
+ ["Promote 20% od nadwyżki 5 mln to...", "1 mln", "4 mln", "Reszta idzie do wspólników według udziałów."],
+ ["Udział w JV 30%, zysk 10 mln, bez promote. Dostajesz...", "3 mln", "7 mln", "Prosty podział według udziałów."],
+ ["Dług 30 mln przy EBITDA 6 mln. Dług do EBITDA to...", "5x", "0,2x", "30 podzielone przez 6."],
+ ["Koszty 50 mln, wzrost o 6%, rezerwa 2 mln. Brakuje...", "1 mln", "3 mln", "Wzrost to 3 mln, rezerwa pokrywa 2."],
+ ["NOI 6 mln, odsetki 3 mln, kapitał 1 mln. DSCR to...", "1,50", "2,00", "6 podzielone przez 3 plus 1."],
+ ["NOI 6 mln, odsetki 3 mln, kapitał 1 mln. ICR to...", "2,00", "1,50", "ICR nie patrzy na spłatę kapitału."],
+ ["Najemca płaci czynsz w euro, zarabia w złotych. Kurs rośnie. Ryzyko...", "jest u najemcy, a potem u Ciebie", "znika, bo umowa jest w euro", "Gdy sklep nie udźwignie czynszu, poprosi o obniżkę."],
+ ["Krótki najem w dobrym punkcie może być zaletą, bo...", "szybko podniesiesz czynsz", "bank wyżej go wyceni", "Bank jednak ceni go niżej."],
+ ["Weksel od najemcy kontra gwarancja bankowa. Pewniejsza jest...", "gwarancja", "weksel", "Weksel jest tyle wart, co firma, która go podpisała."],
+ ["Umowa na czas oznaczony jest dla banku...", "lepsza od bezterminowej", "gorsza od bezterminowej", "Trudniej ją wypowiedzieć przed końcem."],
+ ["Data pewna na umowie najmu pomaga, gdy...", "budynek zmienia właściciela", "najemca zmienia logo", "Razem z wydaniem lokalu chroni najem po sprzedaży."],
+ ["Najemca remontuje na swój koszt. Często dostaje w zamian...", "miesiące bez czynszu", "udziały w spółce", "W modelu widać to jako niższy czynsz efektywny."],
+ ["Aneks obniżający czynsz przy kredycie zwykle wymaga...", "zgody banku", "zgody sąsiada", "Niższy czynsz psuje wskaźniki."],
+ ["Najemca zalega dwa miesiące. Najpierw...", "dzwonisz i sprawdzasz kaucję", "zmieniasz zamki w lokalu", "Rozmowa i zabezpieczenie, potem prawnik."],
+ ["WAULB liczy średni czas do...", "pierwszego możliwego wyjścia", "końca umów", "B jak break, czyli opcja wcześniejszego wyjścia."],
+ ["Współczynnik powierzchni wspólnych 6% podnosi...", "metry, za które płaci najemca", "metry, które wolno zabudować", "Najemca płaci też za część holu i korytarzy."],
+ ["Podnajem dużej części biura przez najemcę mówi, że...", "ma za dużo miejsca", "szybko rośnie", "Przy końcu umowy pewnie weźmie mniej."],
+ ["Sklep spożywczy w parku handlowym jest cenny, bo...", "przyciąga ludzi co tydzień", "płaci najwięcej za metr", "Kotwica płaci mniej, ale daje ruch innym."],
+ ["Klauzula zakazu konkurencji w parku chroni...", "najemcę przed podobnym sklepem", "bank przed drugim bankiem", "Przed nową umową sprawdź, komu ją dałeś."],
+ ["Najemca chce wyłączności na branżę w całym parku. Dajesz...", "wąską i na czas umowy", "szeroką bez terminu", "Zbyt szeroka zablokuje kolejne umowy."],
+ ["Turnover rent certificate to dokument o...", "obrotach najemcy", "obrotach banku", "Na nim liczysz dopłatę do czynszu."],
+ ["Umowa przedwstępna z warunkiem pozwolenia chroni...", "kupującego grunt", "sprzedającego grunt", "Bez pozwolenia kupujący nie musi kupować."],
+ ["Opcja na grunt to...", "prawo, ale nie obowiązek kupna", "obowiązek kupna w danym dniu", "Płacisz niewiele za czas do namysłu."],
+ ["Działka bez dostępu do drogi publicznej...", "może nie dostać pozwolenia", "jest cichsza i cenniejsza", "Potrzebna jest droga albo służebność."],
+ ["Użytkowanie wieczyste to prawo do gruntu...", "publicznego, na wiele lat", "prywatnego, na zawsze", "Sprawdź opłaty roczne i cel użytkowania."],
+ ["Badania geotechniczne robi się...", "przed ustaleniem ceny budowy", "dopiero po odbiorze budynku", "Słaby grunt oznacza droższe fundamenty."],
+ ["Zanieczyszczony grunt kosztuje podwójnie, bo...", "sprzątasz i czekasz", "rośnie stawka VAT", "Koszt i opóźnienie idą razem."],
+ ["Decyzja środowiskowa przychodzi zwykle...", "przed pozwoleniem na budowę", "po oddaniu budynku", "To osobny etap, który trzeba wpisać w harmonogram."],
+ ["Kupujesz grunt w ratach, zależnie od pozwoleń. To pomaga...", "IRR", "sąsiadowi", "Mniej pieniędzy zamrożonych na początku."],
+ ["Ten sam grunt, większa liczba dozwolonych metrów. Wartość gruntu...", "rośnie", "spada", "Koszt ziemi rozkłada się na więcej metrów."],
+ ["Właściciel gruntu wchodzi do JV z działką zamiast pieniędzy. To...", "wkład rzeczowy", "kredyt kupiecki", "Kluczowe jest, na ile strony wycenią grunt."],
+ ["Warunki przyłączenia prądu dostaniesz za dwa lata. To...", "może ustawić cały harmonogram", "drobiazg na koniec budowy", "Bez prądu nie ma odbioru, a magazyny potrzebują go dużo."],
+ ["Miejsca parkingowe z planu miejscowego ograniczają...", "liczbę mieszkań", "wysokość marży", "Brak miejsca na auta to mniej lokali."],
+ ["Bankier (RM) w banku to osoba, która...", "prowadzi relację i sprzedaje kredyt", "zatwierdza kredyt sama", "Jest po Twojej stronie bardziej niż dział ryzyka."],
+ ["Dział ryzyka zadaje trudne pytania, bo...", "odpowiada za straty", "nie lubi klientów", "Dobra odpowiedź trafia do wniosku na komitet."],
+ ["Bank ma limit na jedną branżę. Skutek dla Ciebie...", "może odmówić dobremu projektowi", "musi dać niższą marżę", "Dlatego pytasz o apetyt, zanim wyślesz dokumenty."],
+ ["Rating wewnętrzny projektu wpływa na...", "marżę", "stawkę VAT", "Gorsza ocena oznacza droższy kapitał banku."],
+ ["Bank musi trzymać własny kapitał pod kredyt. Ryzykowny kredyt...", "zjada go więcej", "zjada go mniej", "Dlatego budowa kosztuje więcej niż gotowy budynek."],
+ ["Pytasz bankiera o limit na ten rok, bo pod koniec roku może...", "się wyczerpać", "zniknąć podatek", "Dobry projekt poczeka wtedy do stycznia."],
+ ["Bank dzieli duży kredyt z innymi, żeby...", "zmniejszyć swoje ryzyko", "zwiększyć prowizję klienta", "Jedna wpadka mniej wtedy boli."],
+ ["Underwriting całej kwoty znaczy, że bank...", "bierze ją na siebie, a potem dzieli", "daje tylko część i szuka reszty", "Masz pewność pieniędzy, a bank ryzyko podziału."],
+ ["Best efforts przy konsorcjum znaczy, że bank...", "postara się, ale nie gwarantuje", "gwarantuje całą kwotę", "Różnica między starać się a zapewnić."],
+ ["Lista obserwacyjna (watchlist) to kredyty...", "pod szczególnym nadzorem", "dla najlepszych klientów", "Więcej pytań, częstsze raporty."],
+ ["Forbearance to...", "ulga dla klienta w kłopotach", "nagroda dla dobrego klienta", "Bank musi ją oznaczyć w swoich księgach."],
+ ["Bank i fundusz dłużny. Szybszy bywa...", "fundusz", "bank", "Za szybkość płaci się wyższą stopą."],
+ ["Fundusz dłużny w porównaniu z bankiem zwykle daje...", "więcej i drożej", "mniej i taniej", "Wchodzi tam, gdzie bank kończy."],
+ ["Bank mówi, że „nie robi gruntów”. To znaczy, że...", "chce projektu z pozwoleniem", "nie finansuje Polski", "Grunt nie zarabia i trudno go szybko sprzedać."],
+ ["KYC to sprawdzanie...", "kim jest klient i skąd ma pieniądze", "ile wart jest budynek i grunt", "Przygotuj strukturę właścicieli przed pytaniem."],
+ ["Beneficjent rzeczywisty to...", "człowiek na końcu łańcucha spółek", "spółka, która podpisuje umowę", "Bank musi znać osobę, nie tylko spółkę."],
+ ["Dwa kowenanty pękły w jednym kwartale. Rozmawiasz o...", "jednym planie na oba", "każdym osobno za miesiąc", "Bank chce zobaczyć całość naraz."],
+ ["Generalny wykonawca prosi o płatność przed terminem. To...", "możliwy sygnał kłopotów", "znak dobrej współpracy", "Sprawdź, czy płaci swoim podwykonawcom."],
+ ["Podwykonawca nie dostał pieniędzy od wykonawcy. Może sięgnąć...", "do inwestora", "do najemcy", "Dlatego żąda się oświadczeń o zapłacie."],
+ ["Wspólnik nie daje swojej części dopłaty. Umowa JV powinna mieć...", "rozwodnienie albo karę", "życzenia świąteczne", "Bez tego cały ciężar spada na Ciebie."],
+ ["Wspólnicy nie zgadzają się od miesięcy. Pomaga klauzula...", "deadlock", "step-up", "Na przykład jeden podaje cenę, a drugi wybiera, czy kupuje."],
+ ["Drag along pozwala większemu wspólnikowi...", "pociągnąć mniejszego do sprzedaży", "kupić udziały bez zapłaty", "Kupujący dostaje całość, nie kawałek."],
+ ["Tag along pozwala mniejszemu wspólnikowi...", "sprzedać na tych samych warunkach", "zablokować każdą decyzję", "Nie zostaje sam z nieznajomym."],
+ ["Fałszywy raport do banku to...", "dużo gorsze niż złamany wskaźnik", "mniejszy problem niż wskaźnik", "Wskaźnik da się naprawić, zaufania prawie nie."],
+ ["Budynek stoi pusty po remoncie. Co robisz z kredytem?", "prosisz o odroczenie rat na czas najmu", "czekasz na pismo z wezwaniem", "Rozmowa przed zaległością daje więcej opcji."],
+ ["Bank sprzedał Twój kredyt funduszowi od trudnych długów. Fundusz chce...", "szybko odzyskać pieniądze", "budować długą relację", "Czasem przyjmie spłatę ze zniżką."],
+ ["DPO to spłata długu...", "ze zniżką od wierzyciela", "z premią dla wierzyciela", "Discounted pay-off. Zdarza się przy trudnych kredytach."],
+ ["Harmonogram się sypie. Pierwsza data do sprawdzenia to...", "koniec okresu dostępności", "urodziny bankiera", "Potem maturity i terminy w umowach z klientami."],
+ ["Kary od wykonawcy za opóźnienie mają zwykle...", "górny limit", "brak limitu", "Sprawdź, czy pokryją Twoje odsetki."],
+ ["Cena sprzedaży spadła poniżej progu z umowy kredytu. Potrzebujesz...", "zgody banku na niższą cenę", "nowego dewelopera", "Bank pilnuje cen minimalnych, bo z nich spłacasz dług."]];
+const AB=[["Co bank sprawdza jako pierwsze w LTC?", "Kredyt do kosztu", "Kredyt do czynszu", "Zysk do kosztu", "Wkład do zysku", "LTC to loan to cost."],
+ ["Który wskaźnik pomija raty kapitału?", "ICR", "DSCR", "LTV", "LTC", "ICR porównuje dochód tylko z odsetkami."],
+ ["Który dług jest spłacany pierwszy?", "Senioralny", "Mezzanine", "Pożyczka wspólnika", "Obligacje spółki matki", "Senior stoi na początku kolejki."],
+ ["NOI 6 mln, yield 8%. Ile wart jest budynek?", "75 mln", "48 mln", "60 mln", "96 mln", "6 podzielone przez 8% daje 75."],
+ ["Kredyt 45 mln, wartość 75 mln. LTV?", "60%", "45%", "40%", "75%", "45 podzielone przez 75."],
+ ["Czynsz netto 5 mln, rata z odsetkami 4 mln. DSCR?", "1,25", "0,80", "1,00", "1,50", "5 podzielone przez 4."],
+ ["Budżet 80 mln, LTC 65%. Ile wkładu?", "28 mln", "52 mln", "15 mln", "35 mln", "Sponsor daje 35% z 80 mln."],
+ ["Limit 40 mln, wypłacone 25. Od ilu płacisz commitment fee?", "Od 15 mln", "Od 25 mln", "Od 40 mln", "Od 65 mln", "Prowizja dotyczy tego, co jeszcze czeka w banku."],
+ ["Co to jest CP?", "Warunek przed wypłatą", "Kara za opóźnienie", "Plan sprzedaży", "Rodzaj hipoteki", "Conditions precedent."],
+ ["Co trafia do CS?", "Prawomocny wpis hipoteki", "Wniesienie wkładu", "Podpisanie umowy z wykonawcą", "Polisa budowy", "Sąd działa wolno, więc wpis dosyła się po wypłacie."],
+ ["Gdzie wpisuje się hipotekę?", "Dział IV księgi", "Dział I", "Dział II", "Dział III", "Dział II to właściciel, III to prawa i roszczenia."],
+ ["Co oznacza cash sweep?", "Nadwyżka spłaca dług", "Bank sprząta budynek", "Zysk idzie do wspólników", "Podatek płacony z góry", "Dług maleje szybciej niż w harmonogramie."],
+ ["Co naprawia złamany kowenant?", "Equity cure", "Fit-out", "Rent roll", "Pre-let", "Wspólnik dopłaca, a wskaźnik wraca do normy."],
+ ["Kto podpisuje raport o postępie prac dla banku?", "Monitor", "Architekt", "Agencja najmu", "Notariusz", "Bez jego raportu bank nie wypłaca transzy."],
+ ["Co chroni przed wzrostem stopy, a pozwala korzystać ze spadku?", "CAP", "IRS", "EURIBOR", "Marża", "Za CAP płacisz premię z góry."],
+ ["Jaka stopa dotyczy kredytu w euro?", "EURIBOR", "WIBOR", "POLSTR", "Stopa redyskontowa NBP", "POLSTR i WIBOR dotyczą złotego."],
+ ["Z czego spłaca się kredyt VAT?", "Ze zwrotu podatku", "Z czynszów", "Z kaucji", "Z polisy", "Dlatego bank bierze cesję zwrotu."],
+ ["Co z tego jest kosztem miękkim?", "Nadzór inwestorski", "Zbrojenie", "Winda", "Elewacja", "Miękkie to usługi, twarde to mury."],
+ ["Kto odprowadza składkę na DFG?", "Deweloper", "Klient", "Bank", "Gmina", "Liczy się ją od wpłat klientów."],
+ ["Kiedy deweloper dostaje pieniądze z zamkniętego rachunku?", "Po przeniesieniu własności", "Po każdym etapie", "Po wpłacie klienta", "Po wbiciu łopaty", "Otwarty rachunek wypłaca etapami."],
+ ["Co to jest rent roll?", "Lista najemców i umów", "Harmonogram budowy", "Rolka z czynszami do kasy", "Umowa ramowa", "Bank czyta go od największego najemcy."],
+ ["Co podnosi wartość budynku przy tym samym NOI?", "Niższy yield", "Wyższy yield", "Wyższa marża", "Dłuższy kredyt", "Wartość to NOI przez yield."],
+ ["Która umowa najmu jest dla banku najlepsza?", "10 lat bez breaka", "10 lat z breakiem po 2", "3 lata", "Na czas nieokreślony", "Break liczy się jak możliwy koniec umowy."],
+ ["Co robi agent zabezpieczeń?", "Trzyma zabezpieczenia za banki", "Pilnuje budowy w nocy", "Szuka najemców", "Wycenia grunt", "Przydaje się w konsorcjum."],
+ ["Forward purchase: kiedy kupujący płaci większość?", "Po ukończeniu", "Przed startem", "Co miesiąc", "Nigdy", "Przy forward funding płaci w trakcie."],
+ ["Kto zbudował The Bridge w Warszawie?", "Ghelamco", "Skanska", "Panattoni", "LCP", "Potem kupił go Eastnine."],
+ ["Która firma kojarzy się z magazynami?", "Panattoni", "NEPI Rockcastle", "Globalworth", "Saller", "Zbudowała ok. 42% powierzchni magazynowej w Polsce."],
+ ["Czyje są parki M Park?", "LCP", "BIG", "EPP", "CPI", "LCP Poland należy do grupy M Core."],
+ ["Kto ma w Polsce Bonarkę i Magnolię?", "NEPI Rockcastle", "Prologis", "Eastnine", "Trigea", "To największe galerie w ich portfelu."],
+ ["Co dziś znaczy nazwa Santander Bank Polska?", "To obecny Erste Bank Polska", "To obecny Pekao", "To obecny mBank", "Bank zniknął z rynku", "W starszych umowach dalej jest dawna nazwa."],
+ ["Co mówi krzywa S?", "Koszty rosną wolno, szybko, wolno", "Ceny spadają zimą", "Czynsz idzie co rok w dół", "Stopa jest zmienna", "Największe faktury przychodzą w środku budowy."],
+ ["Wkład 10 mln, zysk 4 mln. Mnożnik?", "1,4x", "0,4x", "2,5x", "4,0x", "14 wraca, 10 było włożone."],
+ ["Co się dzieje z IRR, gdy sprzedaż się opóźnia?", "Spada", "Rośnie", "Stoi", "Równa się marży", "Te same pieniądze później są mniej warte."],
+ ["Co to jest balon?", "Duża spłata na końcu", "Reklama na budowie", "Nagły wzrost ceny", "Rata co miesiąc", "Zwykle spłaca się go refinansowaniem."],
+ ["Czego sponsor powinien najbardziej unikać?", "Poręczenia bez limitu", "Zastawu na SPV", "Cesji polisy", "Raportów kwartalnych", "Limit i data wygaśnięcia to minimum."],
+ ["Co robisz, gdy widzisz, że kowenant pęknie?", "Dzwonię do banku z planem", "Czekam na test", "Zmieniam bank", "Kasuję model", "Waiver łatwiej dostać przed naruszeniem."],
+ ["Ile to 25 punktów bazowych?", "0,25 p.p.", "2,5 p.p.", "25%", "0,025 p.p.", "100 punktów to 1 p.p."],
+ ["Kredyt 30 mln, marża w dół o 0,2 p.p. Ile oszczędzasz rocznie?", "60 tys. zł", "6 tys. zł", "600 tys. zł", "20 tys. zł", "30 mln razy 0,2%."],
+ ["Co jest w tabeli sources and uses?", "Źródła i wydatki projektu", "Lista najemców", "Ryzyka i szanse", "Podpisy banków", "Obie strony muszą dać tę samą sumę."],
+ ["Co jest wspólne dla PIK i kapitalizacji odsetek?", "Dług rośnie zamiast rat", "Dług znika", "Bank płaci Tobie", "Odsetki są zerowe", "Gotówka zostaje dziś, rachunek przychodzi później."],
+ ["Co znaczy negative pledge?", "Nie zastawiaj majątku innym", "Nie buduj w zimie", "Nie zmieniaj banku", "Nie sprzedawaj poniżej ceny", "Bank pilnuje swojego pierwszeństwa."],
+ ["Co daje art. 777 k.p.c.?", "Egzekucję bez procesu", "Zwolnienie z VAT", "Prawo pierwokupu", "Obniżkę marży", "Dłużnik z góry poddaje się egzekucji u notariusza."],
+ ["Najemca ma wakacje czynszowe. W cash flow widzisz...", "zera przez kilka miesięcy", "podwójny czynsz", "zwrot kaucji", "niższy kredyt", "Wpływy zaczynają się dopiero po nich."],
+ ["Czego dotyczy WAULT?", "Czasu do końca umów najmu", "Wysokości budynku", "Czasu budowy", "Terminu spłaty", "Im dłuższy, tym spokojniej śpi bank."],
+ ["Co zwykle robi bank przy DSCR poniżej progu blokady?", "Zatrzymuje dywidendy", "Zabiera budynek", "Obniża czynsz", "Zmienia najemcę", "Dopiero niższy próg oznacza naruszenie."],
+ ["Co wchodzi w skład NOI?", "Czynsz minus koszty budynku", "Czynsz minus odsetki", "Czynsz plus kredyt", "Cena minus dług", "Odsetki są niżej w rachunku."],
+ ["Kto podpisuje umowę międzywierzycielską?", "Bank i fundusz mezzanine", "Najemca i wykonawca", "Notariusz i sąd", "Klient i deweloper", "Ustala, kto pierwszy i kto czeka."],
+ ["Wartość spada o 20%, LTV było 60%. Jest teraz...", "75%", "80%", "72%", "48%", "60 podzielone przez 80."],
+ ["Którego z tych kosztów nie widać w marży?", "Prowizji przygotowawczej", "Kosztu ryzyka banku", "Zysku banku na odsetkach", "Kosztu kapitału banku", "Dlatego porównuje się cały koszt, nie samą marżę."],
+ ["Która inwestycja jest najbardziej ryzykowna dla banku?", "Grunt bez pozwolenia", "Wynajęty magazyn", "Park z marketem na 10 lat", "Biuro w pełni wynajęte", "Nie ma przychodu ani pewności, co powstanie."],
+ ["Co to jest pre-let?", "Najem podpisany przed końcem budowy", "Zaliczka dla banku", "Wstępna wycena", "Projekt architekta", "Czasem bez niego kredyt nie rusza."],
+ ["Czym różni się asset deal od share deal?", "Kupujesz budynek, a nie spółkę", "Kupujesz tylko grunt", "Płacisz w euro", "Nie ma notariusza", "W share deal razem ze spółką przychodzi jej historia."],
+ ["Kiedy rośnie ryzyko refinansowania?", "Gdy najem kończy się przed kredytem", "Gdy najemca przedłuża", "Gdy dług maleje", "Gdy DSCR rośnie", "Nowy bank nie chce pustego budynku."],
+ ["Który koszt płacisz raz?", "Prowizja przygotowawcza", "Marża", "Odsetki", "Commitment fee", "Pozostałe naliczają się w czasie."],
+ ["Co pokazuje debt yield?", "NOI do kwoty kredytu", "Odsetki do NOI", "Kredyt do wartości", "Zysk do wkładu", "Nie zależy ani od stopy, ani od wyceny."],
+ ["Na czym zarabia deweloper mieszkaniowy?", "Na sprzedaży lokali", "Na czynszach", "Na odsetkach", "Na opłacie agenta", "Czynsze to model PRS i komercji."],
+ ["Kto w kolejce waterfall jest ostatni?", "Wspólnik", "Bank", "Urząd skarbowy", "Zarządca", "Za bycie ostatnim należy mu się największy zwrot."],
+ ["Co zrobisz z zapasem 0,02 na kowenancie?", "Negocjuję niższy próg", "Cieszę się", "Podnoszę dywidendę", "Biorę drugi kredyt", "Taki zapas zjada jeden pustostan."],
+ ["Jaki dokument zaczyna rozmowę o warunkach kredytu?", "Term sheet", "Akt notarialny", "Rent roll", "Protokół odbioru", "Umowa kredytu tylko go rozwija."],
+ ["Co jest naturalnym zabezpieczeniem kursu?", "Czynsz i dług w tej samej walucie", "Kredyt w trzech walutach", "Szybka spłata", "Wyższa marża", "Kurs rusza wtedy obie strony tak samo."],
+ ["Kto pierwszy traci pieniądze, gdy projekt się nie uda?", "Kapitał własny", "Kredyt senioralny", "Mezzanine", "Bank z hipoteką", "Kapitał jest poduszką dla wszystkich nad nim."],
+ ["Ile wart jest budynek z NOI 9 mln przy yieldzie 6%?", "150 mln", "54 mln", "96 mln", "180 mln", "9 podzielone przez 6%."],
+ ["NOI 4 mln, wartość 50 mln. Yield?", "8%", "12,5%", "4%", "20%", "4 podzielone przez 50."],
+ ["Kredyt 36 mln, budżet 60 mln. LTC?", "60%", "36%", "40%", "64%", "36 podzielone przez 60."],
+ ["Kredyt 27 mln, NOI 2,7 mln. Debt yield?", "10%", "27%", "1%", "2,7%", "NOI podzielone przez kredyt."],
+ ["Odsetki 2 mln, NOI 5 mln. ICR?", "2,5", "0,4", "3,0", "10", "5 podzielone przez 2."],
+ ["DSCR 1,30, rata z odsetkami 10 mln. Ile wynosi NOI?", "13 mln", "7,7 mln", "11,3 mln", "30 mln", "10 razy 1,30."],
+ ["Wartość 80 mln, maksymalne LTV 60%. Najwyższy kredyt?", "48 mln", "32 mln", "60 mln", "133 mln", "60% z 80 mln."],
+ ["O ile może spaść wartość, zanim LTV 60% dojdzie do 75%?", "O 20%", "O 15%", "O 25%", "O 40%", "60 podzielone przez 0,8 daje 75."],
+ ["Kredyt 20 mln, odsetki 7%. Rocznie to...", "1,4 mln", "140 tys.", "2,7 mln", "7 mln", "20 razy 0,07."],
+ ["Wkład 8 mln, wraca 14 mln. Zysk na wkładzie?", "75%", "57%", "175%", "6%", "6 zysku podzielone przez 8 wkładu."],
+ ["Dwa projekty mają zysk 5 mln. Lepszy IRR ma ten, który...", "trwa krócej", "ma więcej pięter", "ma większy budżet", "ma droższy kredyt", "IRR nagradza szybki zwrot pieniędzy."],
+ ["Marża dewelopera 18% przy przychodzie 100 mln. Zysk to...", "18 mln", "15,3 mln", "82 mln", "21,9 mln", "Marżę liczy się od przychodu."],
+ ["Koszt 80 mln, przychód 100 mln. Narzut na koszt?", "25%", "20%", "80%", "125%", "20 podzielone przez 80."],
+ ["Koszt 80 mln, przychód 100 mln. Marża od przychodu?", "20%", "25%", "80%", "10%", "20 podzielone przez 100. Ta sama kwota, inny mianownik."],
+ ["Co obniża realny czynsz, choć stawka w umowie stoi?", "Zachęty dla najemcy", "Coroczna indeksacja", "Kaucja od najemcy", "Dłuższa umowa najmu", "Dlatego pyta się o czynsz efektywny."],
+ ["Co zwykle jest w mianowniku LTGDV?", "Wartość po zakończeniu", "Koszt zakupu gruntu", "Zysk po podatku", "Roczny czynsz netto", "GDV to suma cen gotowego projektu."],
+ ["Który wskaźnik najlepiej pokaże, czy czynsze udźwigną ratę?", "DSCR", "LTC", "GDV", "PUM", "Porównuje dochód z obsługą długu."],
+ ["Który wskaźnik nie zmieni się po nowej wycenie?", "LTC", "LTV", "Yield z wyceny", "LTGDV", "LTC patrzy na koszt, a nie na wartość."],
+ ["Co podnosi DSCR bez zmiany czynszu?", "Dłuższa spłata kapitału", "Wyższa marża banku", "Krótsza spłata kapitału", "Nowy pustostan", "Mniejsze raty dziś, za to większy balon później."],
+ ["Co się stanie z ratą, gdy kapitał spłacasz 25 lat zamiast 15?", "Spadnie", "Wzrośnie", "Nie zmieni się", "Zniknie", "Łącznie odsetek zapłacisz jednak więcej."],
+ ["Co to jest punkt procentowy?", "Różnica między procentami", "Setna część zysku", "Rodzaj prowizji", "Jeden procent z kwoty", "Z 5% do 6% to 1 p.p., ale wzrost o 20%."],
+ ["Co bank rozumie przez stress test?", "Wynik przy gorszych założeniach", "Kontrolę BHP na budowie", "Rozmowę z zarządem spółki", "Badanie nośności gruntu", "Zwykle wyższa stopa, niższe czynsze, dłuższa budowa."],
+ ["Kto zwykle proponuje pierwszą wersję term sheetu?", "Bank", "Notariusz", "Monitor", "Wykonawca", "Ty możesz podesłać oczekiwane warunki wcześniej."],
+ ["Co najtrudniej zmienić po decyzji komitetu?", "Kwotę i zabezpieczenia", "Datę spotkania", "Adres e-mail", "Kolejność załączników", "Zmiana głównych warunków oznacza powrót na komitet."],
+ ["Co oznacza „subject to credit approval”?", "Bank może jeszcze odmówić", "Kredyt jest już pewny", "Umowa została podpisana", "Marża spadnie o połowę", "Oferta zależy od zgody komitetu."],
+ ["Co to jest exclusivity w term sheecie?", "Nie rozmawiasz z innymi bankami", "Bank finansuje tylko Ciebie", "Zniżka dla stałych klientów", "Zakaz sprzedaży lokali", "Daj ją krótko i dopiero przy dobrych warunkach."],
+ ["Co to jest drawdown?", "Wypłata z kredytu", "Spadek ceny gruntu", "Obniżka marży", "Rozbiórka", "Każde ciągnienie ma swoje warunki."],
+ ["Co to jest maturity date?", "Dzień ostatecznej spłaty", "Dzień odbioru budynku", "Pierwszy dzień najmu", "Dzień podpisania umowy", "Do tego dnia trzeba mieć pieniądze albo nowy kredyt."],
+ ["Co to jest margin step-up?", "Marża rośnie po czasie albo zdarzeniu", "Zysk dewelopera rośnie z ceną", "Czynsz rośnie o inflację", "Bank dopłaca za szybką budowę", "Zachęca do szybszej spłaty."],
+ ["Co to jest margin ratchet?", "Marża zależna od wskaźnika", "Marża stała do końca", "Prowizja płatna z góry", "Kara za spóźniony raport", "Na przykład niższa marża przy niskim LTV."],
+ ["Co to jest hedging ratio 75%?", "Tyle długu ma zabezpieczoną stopę", "Tyle lokali już sprzedano", "Tyle wynosi LTV po budowie", "Tyle kosztuje swap rocznie", "Reszta długu nadal ma zmienną stopę."],
+ ["Który termin negocjujesz, gdy boisz się opóźnienia budowy?", "Okres dostępności", "Okres rękojmi", "Okres najmu", "Okres karencji czynszu", "Po nim nie wypłacisz reszty kredytu."],
+ ["Co robi klauzula „material adverse change”?", "Daje bankowi wyjście przy dużym pogorszeniu", "Obniża marżę po trudnym roku", "Zamraża czynsze najemców na rok", "Zwalnia sponsora z gwarancji", "Warto zawęzić ją do konkretnych zdarzeń."],
+ ["Co lepiej ograniczyć w kosztach transakcji?", "Honorarium prawników banku", "Liczbę spotkań z doradcą", "Długość raportu z wyceny", "Liczbę kopii umowy", "Bez limitu płacisz każdą godzinę cudzego prawnika."],
+ ["Bank pyta o „track record”. Chodzi o...", "ukończone projekty", "playlistę na budowę", "historię konta", "rejestr zastawów", "Lista: co, gdzie, kiedy, jaki budżet i wynik."],
+ ["Co to jest „information undertaking”?", "Obowiązek raportowania", "Tajemnica bankowa", "Reklama projektu", "Zakup danych", "Spóźniony raport też może być naruszeniem."],
+ ["Czego dotyczy klauzula „permitted disposals”?", "Co wolno sprzedać bez zgody", "Kogo wolno zwolnić", "Jakie śmieci wywieźć", "Kiedy zamknąć budowę", "W mieszkaniówce to sprzedaż lokali klientom."],
+ ["Kiedy bank zwykle zwalnia gwarancję sponsora?", "Po ukończeniu budowy", "Po podpisaniu umowy", "Po pierwszej wypłacie", "Nigdy", "Wpisz do umowy konkretną datę lub zdarzenie."],
+ ["Co to jest intercompany loan?", "Pożyczka w grupie", "Kredyt między bankami", "Leasing dźwigu", "Dotacja", "Bank każe ją podporządkować."],
+ ["Które zabezpieczenie działa na całą spółkę celową?", "Zastaw na udziałach", "Cesja jednej umowy najmu", "Polisa OC", "Kaucja", "Kto przejmuje udziały, ten przejmuje projekt."],
+ ["Co musi mieć hipoteka, żeby powstać?", "Wpis w księdze wieczystej", "Podpis głównego najemcy", "Zgoda rady gminy", "Raport monitora banku", "Sama umowa nie wystarczy."],
+ ["Który dział księgi pokaże służebność drogi?", "III", "I", "II", "IV", "Trzeci: prawa, roszczenia i ograniczenia."],
+ ["Co to jest hipoteka łączna?", "Jedna na kilku nieruchomościach", "Dwie na jednej", "Wspólna dla małżeństwa", "Bez kwoty", "Bank może sięgnąć do każdej z nich."],
+ ["Bank ma drugie miejsce w hipotece. Przy sprzedaży dostaje...", "to, co zostanie po pierwszym", "połowę całej ceny", "swoją część przed pierwszym", "zawsze pełną kwotę", "Kolejność wpisów decyduje."],
+ ["Co chroni inwestora, gdy wykonawca nie usuwa wad?", "Kaucja gwarancyjna", "Commitment fee", "Rent roll", "Wycena", "Za zatrzymane pieniądze naprawi wady ktoś inny."],
+ ["Kto płaci z gwarancji należytego wykonania?", "Bank lub ubezpieczyciel wykonawcy", "Najemca z największą umową", "Bank, który finansuje inwestora", "Gmina z budżetu", "Inwestor składa żądanie zapłaty."],
+ ["Co znaczy gwarancja „na pierwsze żądanie”?", "Płatna bez sporu o zasadność", "Płatna dopiero po wyroku", "Płatna w stałych ratach", "Płatna tylko za zgodą wykonawcy", "Dlatego jest dużo warta."],
+ ["Co bank robi z polisą na budynek?", "Bierze z niej cesję", "Płaci za nią składkę", "Sprzedaje ją najemcy", "Dolicza ją do marży", "Odszkodowanie idzie wtedy przez bank."],
+ ["Czego zwykle nie obejmie zwykła polisa majątkowa?", "Utraty czynszu bez dodatku", "Szkód po pożarze", "Zalania z instalacji", "Zniszczeń po huraganie", "Bank chce osobnego zapisu o utracie zysku."],
+ ["Co to jest comfort letter?", "List wsparcia, zwykle bez twardej gwarancji", "Poręczenie całego długu bez limitu", "Wpis do działu IV księgi", "Akt notarialny z egzekucją", "Bank ceni go mniej niż gwarancję."],
+ ["Czym poręczenie z limitem różni się od pełnego?", "Znasz najgorszy przypadek", "Nie różni się niczym", "Trwa zawsze dłużej", "Dotyczy tylko podatku VAT", "Limit kwoty i data końca to podstawa."],
+ ["Co to jest konto escrow?", "Rachunek z warunkami wypłaty", "Prywatne konto prezesa", "Lokata na jedną noc", "Debet w koncie firmowym", "Pieniądze czekają na spełnienie warunków."],
+ ["Kto pilnuje wypłat z mieszkaniowego rachunku powierniczego?", "Bank prowadzący", "Kierownik budowy", "Klient", "Architekt", "Sprawdza zakończenie etapu, zanim zwolni pieniądze."],
+ ["Co daje deweloperowi forward funding?", "Mniej własnego finansowania", "Więcej własnego długu", "Brak umowy z inwestorem", "Wyższy próg przedsprzedaży", "Inwestor płaci w trakcie budowy."],
+ ["Kiedy deweloper może przenieść własność mieszkania?", "Gdy lokal można wyodrębnić i użytkować", "Gdy tylko skończy się wykop", "Po wpłacie pierwszej raty", "W dniu startu reklamy", "Potrzebne są pozwolenie na użytkowanie i samodzielność lokalu."],
+ ["Co jest zaletą przedsprzedaży dla banku?", "Dowód popytu i ceny", "Ładniejsza elewacja", "Niższy podatek", "Krótsza umowa", "Sprzedane lokale spłacą kredyt."],
+ ["Jaka przedsprzedaż jest najsłabsza w oczach banku?", "Rezerwacje bez wpłat", "Umowy z wpłatami", "Umowy notarialne", "Akty własności", "Rezerwację łatwo odwołać."],
+ ["Klient odstępuje od umowy. Co sprawdzasz w modelu?", "Zwrot wpłat i nowy termin sprzedaży", "Kurs euro z dnia umowy", "Marżę banku po budowie", "Koszt gruntu za metr", "Wpływ znika, a czasem pieniądze trzeba oddać."],
+ ["Kto zyskuje na wyższej cenie, gdy bank ma stałą kwotę zwolnienia lokalu?", "Deweloper", "Bank kredytujący", "Kupujący mieszkanie", "Gmina", "Nadwyżka ponad kwotę dla banku zostaje w projekcie."],
+ ["Co najczęściej psuje harmonogram przed budową?", "Decyzje i odwołania", "Wybór koloru elewacji", "Przygotowanie wizualizacji", "Druk folderów", "Dlatego bank pyta o prawomocność."],
+ ["Czym są warunki zabudowy?", "Decyzją, co wolno zbudować bez planu", "Zgodą banku na start budowy", "Umową z generalnym wykonawcą", "Raportem o stanie gruntu", "Stosuje się je tam, gdzie nie ma planu miejscowego."],
+ ["Co sprawdzasz na działce, zanim zapłacisz?", "Księgę, plan, dojazd, media", "Tylko cenę za metr", "Tylko widok i sąsiedztwo", "Tylko nazwisko właściciela", "Każdy z tych punktów potrafi zatrzymać projekt."],
+ ["Co to jest chłonność działki?", "Ile metrów da się zbudować", "Ile wody wsiąka w grunt", "Ile aut wjedzie dziennie", "Ile kosztuje metr ziemi", "Od niej zależy, ile wart jest grunt."],
+ ["Jak liczysz, ile zapłacić za grunt metodą pozostałościową?", "Wartość minus koszty i zysk", "Cena sąsiada razy dwa", "Koszt budowy razy 10%", "Wkład plus kredyt", "To, co zostaje, jest maksymalną ceną gruntu."],
+ ["Cena za metr rośnie o 5%, koszty stoją. Wartość gruntu w metodzie pozostałościowej...", "rośnie dużo mocniej niż 5%", "rośnie dokładnie o 5%", "spada o około 5%", "zostaje bez zmian", "Cała nadwyżka wpada w resztę, czyli w grunt."],
+ ["Co to jest hard cost?", "Koszt robót i materiałów", "Honoraria prawników", "Prowizja i marża banku", "Koszt reklamy i sprzedaży", "Twarde koszty widać na placu."],
+ ["Co kryje się w pozycji „contingency”?", "Rezerwa na niespodzianki", "Premia dla zarządu", "Zapas stali na placu", "Podatek od gruntu", "Bank pyta, kto nią zarządza."],
+ ["Zużyłeś całą rezerwę w połowie budowy. Bank zapyta o...", "dopłatę sponsora", "nową elewację", "obniżkę marży", "zmianę nazwy", "Reszta budowy nie ma już zapasu."],
+ ["Co jest najlepszym dowodem postępu budowy?", "Raport monitora ze zdjęciami", "Post w internecie", "Zapewnienie kierownika", "Faktura za kawę", "Bank polega na niezależnym doradcy."],
+ ["Wykonawca chce waloryzacji. Najbezpieczniej ustalić...", "wskaźnik, próg i limit", "same ceny z dnia faktury", "brak limitu dopłaty", "zapłatę całości z góry", "Trzy liczby zamykają temat na całą budowę."],
+ ["Kto powinien nieść ryzyko pogody?", "Zwykle wykonawca, w ramach harmonogramu", "Bank, w ramach marży", "Najemca, w ramach czynszu", "Klient, w ramach zaliczki", "Umowa mówi, jakie zjawiska przesuwają termin."],
+ ["Co robi zmiana projektu w trakcie ryczałtu?", "Otwiera rozmowę o dopłacie", "Nic nie kosztuje inwestora", "Obniża kwotę kredytu", "Skraca budowę o miesiąc", "Ryczałt obejmuje tylko uzgodniony zakres."],
+ ["Najemca kotwica odchodzi z parku. Co jeszcze może się stać?", "Inni proszą o obniżki", "Yield parku spada", "LTV samo maleje", "Bank obniża marżę", "Mniej klientów to słabsza pozycja właściciela."],
+ ["Co to jest footfall?", "Liczba odwiedzających", "Powierzchnia schodów", "Upadek ceny", "Rata", "Handel żyje z ruchu ludzi."],
+ ["Co to jest OCR w handlu?", "Koszt najmu do obrotu najemcy", "Program do skanowania umów", "Rodzaj kredytu obrotowego", "Opłata za wspólną reklamę", "Zbyt wysoki oznacza, że najemca nie udźwignie czynszu."],
+ ["Czynsz od obrotu rośnie, gdy...", "najemca więcej sprzedaje", "rosną stopy", "bank podnosi marżę", "spada PUM", "Właściciel dzieli z najemcą sukces."],
+ ["Która umowa daje najbardziej przewidywalny czynsz?", "Czynsz stały z indeksacją", "Czynsz tylko od obrotu", "Umowa z miesięcznym wypowiedzeniem", "Najem na sezon", "Bank najchętniej liczy to, co stałe."],
+ ["Gdzie najłatwiej wymienić najemcę?", "W standardowym module magazynu", "W hali szytej na miarę", "W kinie", "W laboratorium", "Im bardziej specjalny budynek, tym węższy rynek."],
+ ["Co zwiększa ryzyko magazynu build-to-suit?", "Koniec umowy jedynego najemcy", "Dobra droga pod bramą", "Długa umowa najmu", "Niski koszt ogrzewania", "Budynek pasuje do jednego klienta."],
+ ["Dlaczego biuro w centrum ma niższy yield niż na obrzeżach?", "Mniejsze ryzyko pustostanu", "Niższy czynsz za metr", "Wyższy podatek od gruntu", "Krótsze umowy najmu", "Inwestor płaci za pewność."],
+ ["Ile parków handlowych LCP działało w Polsce w grudniu 2026?", "84", "18", "36", "355", "Sieć M Park, według spółki."],
+ ["Kto ma w Polsce portfel parków z marketami Auchan?", "Shopper Park Plus", "Panattoni", "Globalworth", "Eastnine", "To giełdowa spółka z Węgier."],
+ ["Jaką marżę miał kredyt Aareal dla Shopper Park Plus?", "1,95 p.p.", "0,50 p.p.", "3,50 p.p.", "5,00 p.p.", "Ponad EURIBOR 3M, według prezentacji spółki z 2026 r."],
+ ["Ile długu w koszcie zakupu miał Shopper Park Plus?", "55%", "25%", "75%", "90%", "Tak podała spółka w prezentacji z 2026 r."],
+ ["Ile parków powyżej 5 tys. m² naliczył Avison Young w 2026?", "355", "84", "710", "1200", "Colliers liczy też małe parki, więc podaje więcej."],
+ ["Jaki był pustostan w parkach handlowych w 2025 r.?", "Około 2%", "Około 10%", "Około 15%", "Około 25%", "1,9% według Cushman & Wakefield."],
+ ["Kto kupił The Bridge?", "Eastnine", "EPP", "LCP", "Prologis", "Szwedzka spółka giełdowa, w 2026 r."],
+ ["Kto dał kredyt na The Bridge?", "Erste", "mBank", "Helaba", "Aareal", "180 mln euro na pięć lat."],
+ ["Ile banków było w kredycie na Varso Place w 2025 r.?", "Siedem", "Dwa", "Trzy", "Piętnaście", "Razem 510 mln euro."],
+ ["Które dwie firmy są powiązane akcjami?", "CPI i Globalworth", "LCP i Saller", "EPP i Panattoni", "BIG i Eastnine", "CPI razem z Aroundtown ma większość Globalworth."],
+ ["Kto przejmuje SEGRO?", "Prologis", "Panattoni", "Globalworth", "NEPI", "Zamknięcie planowano na pierwszą połowę 2027 r."],
+ ["Czyj jest EPP?", "Redefine Properties z Johannesburga", "Czeskiego funduszu Reico", "Holenderskiego banku ING", "Grupy CPI z Luksemburga", "EPP zarządza w Polsce 27 centrami."],
+ ["Skąd jest fundusz Trigea?", "Z Czech", "Z Polski", "Z Węgier", "Z Izraela", "Czeskie fundusze mocno kupowały w 2026 r."],
+ ["Skąd jest firma Saller?", "Z Niemiec", "Z Izraela", "Z Wielkiej Brytanii", "Z USA", "Buduje i trzyma parki handlowe."],
+ ["Skąd jest BIG?", "Z Izraela", "Z Niemiec", "Z Czech", "Ze Szwecji", "Kupuje i buduje parki handlowe."],
+ ["Do kogo najpierw dzwonisz z pytaniem o akceptowanego rzeczoznawcę?", "Do banku", "Do gminy", "Do najemcy", "Do notariusza", "Operat od innego może trzeba będzie powtórzyć."],
+ ["Co najczęściej robi agencja nieruchomości przy sprzedaży biurowca?", "Szuka kupców i prowadzi proces", "Buduje go i oddaje do użytku", "Udziela kredytu kupującemu", "Wpisuje hipotekę do księgi", "Na przykład CBRE, JLL czy Colliers."],
+ ["Co to jest teaser?", "Krótki opis oferty bez nazwy", "Końcowa umowa sprzedaży", "Rodzaj kredytu na zakup", "Wycena rzeczoznawcy", "Pełne dane dostajesz po podpisaniu NDA."],
+ ["Co to jest NDA?", "Umowa o poufności", "Nakaz dopłaty", "Wskaźnik długu", "Raport roczny", "Zwykle otwiera dostęp do dokumentów."],
+ ["Co to jest data room?", "Zbiór dokumentów do badania", "Serwerownia w biurowcu", "Sala spotkań z bankiem", "Rejestr sądowy spółek", "Porządek w nim skraca due diligence."],
+ ["Czego kupujący szuka w umowach najmu?", "Wyjść, zachęt i dat końca", "Błędów w pisowni nazw", "Koloru logo najemców", "Numerów do recepcji", "One decydują o realnym dochodzie."],
+ ["Cena spółki w share deal to zwykle...", "wartość budynku minus dług", "wartość budynku plus dług", "sam dług", "cena gruntu", "Potem koryguje się ją o gotówkę i zobowiązania."],
+ ["Co to jest W&I insurance?", "Polisa na oświadczenia sprzedającego", "Ubezpieczenie okien i instalacji", "Polisa na czas budowy", "Kredyt zabezpieczony polisą", "Pokrywa szkody z nieprawdziwych zapewnień."],
+ ["Co to jest SPA przy zakupie spółki?", "Umowa sprzedaży udziałów", "Plan spłaty kredytu", "Umowa zarządzania budynkiem", "Zastaw na rachunku", "Share purchase agreement."],
+ ["Co to jest long stop date?", "Ostatni dzień na zamknięcie transakcji", "Dzień zakończenia budowy", "Data ostatniej raty kredytu", "Dzień odbioru lokalu", "Po nim strony mogą się wycofać."],
+ ["Co opisuje „locked box”?", "Cenę ustaloną na dzień z przeszłości", "Skrytkę na dokumenty w banku", "Rachunek zablokowany przez sąd", "Zamknięty plac budowy", "Nie ma potem przeliczania ceny."],
+ ["Kto jest najbardziej zainteresowany NOI za 12 miesięcy?", "Kupujący i bank", "Geodeta i architekt", "Notariusz i sąd", "Projektant wnętrz", "Na nim liczą cenę i kredyt."],
+ ["Co lepiej pokazać na wykresie bankowi?", "Saldo kredytu w czasie", "Logo i historię spółki", "Zdjęcie działki z drona", "Listę planów na przyszłość", "Widać szczyt i moment spłaty."],
+ ["Rynek zwalnia. Która liczba w modelu mieszkaniówki pęka pierwsza?", "Tempo sprzedaży", "Cena stali", "Stawka VAT", "Liczba pięter", "Potem przesuwają się wpływy i spłata."],
+ ["Dlaczego koszty w modelu dzieli się na miesiące?", "Żeby zobaczyć, kiedy brakuje gotówki", "Bo wymaga tego ustawa o VAT", "Żeby model był dłuższy", "Żeby zysk wyszedł wyższy", "Suma roczna potrafi ukryć dziurę w marcu."],
+ ["Co znaczy, że model jest „spięty”?", "Bilansują się źródła i wydatki", "Jest zabezpieczony hasłem", "Mieści się na jednym arkuszu", "Został wydrukowany i podpisany", "Każda złotówka kosztu ma źródło."],
+ ["Która formuła jest niebezpieczna w Excelu kredytowym?", "Liczba wpisana na sztywno w środku", "Suma całej kolumny", "Odwołanie do arkusza z założeniami", "Przesunięcie daty o miesiąc", "Ktoś zmieni założenie i wynik się nie ruszy."],
+ ["Skąd się biorą odwołania cykliczne w modelu budowy?", "Odsetki zwiększają kredyt, a kredyt odsetki", "Model liczy w dwóch walutach naraz", "VAT wraca po kilku miesiącach", "Budowa trwa dłużej niż rok", "Rozwiązuje się to iteracją albo rezerwą na odsetki."],
+ ["Co daje opóźnienie płatności faktur o 30 dni?", "Ulgę dla gotówki", "Wyższy zysk projektu", "Niższą cenę budowy", "Mniejszy podatek VAT", "Koszt jest ten sam, tylko później."],
+ ["Wydatek 10 mln teraz czy za rok. Przy stopie 8% późniejszy jest wart dziś...", "około 9,3 mln", "10,8 mln", "10 mln", "około 8 mln", "10 podzielone przez 1,08."],
+ ["Ile w przybliżeniu trwa podwojenie kapitału przy 8% rocznie?", "9 lat", "4 lata", "12,5 roku", "20 lat", "Reguła 72: 72 podzielone przez 8."],
+ ["Ile w przybliżeniu trwa podwojenie przy 12% rocznie?", "6 lat", "3 lata", "9 lat", "12 lat", "72 podzielone przez 12."],
+ ["Mnożnik 2,0x w 5 lat to IRR około...", "15%", "20%", "40%", "10%", "1,15 do piątej potęgi daje około 2."],
+ ["Mnożnik 1,5x w rok to IRR...", "50%", "15%", "150%", "5%", "Przy jednym roku to po prostu zysk do wkładu."],
+ ["Kredyt 50 mln, spłacasz 2% kapitału rocznie. Po 5 latach zostaje około...", "45 mln", "40 mln", "49 mln", "25 mln", "Pięć razy 1 mln."],
+ ["Balon 45 mln, wartość 75 mln. LTV przy refinansowaniu?", "60%", "45%", "167%", "75%", "45 podzielone przez 75."],
+ ["Nowy bank daje 50% z 80 mln, a balon to 45 mln. Brakuje...", "5 mln", "0", "35 mln", "10 mln", "40 z nowego kredytu, 5 z własnej kieszeni."],
+ ["CAP na 4%, stopa rynkowa 5,5%. Od czego płacisz stopę bazową?", "Od 4%", "Od 5,5%", "Od 1,5%", "Od 9,5%", "Różnicę wypłaca wystawca CAP."],
+ ["CAP na 4%, stopa rynkowa 3%. Płacisz...", "3%", "4%", "7%", "1%", "Poniżej sufitu korzystasz ze spadku."],
+ ["IRS na 4%, stopa rynkowa 3%. Efektywnie płacisz...", "4%", "3%", "7%", "1%", "Swap zamroził stopę także wtedy, gdy rynek spadł."],
+ ["Czynsz 15 euro, opłata 4 euro za m². 100 m² płaci miesięcznie...", "1900 euro", "1500 euro", "400 euro", "19 000 euro", "19 razy 100."],
+ ["1000 m² po 14 euro miesięcznie. Rocznie to...", "168 tys. euro", "14 tys. euro", "140 tys. euro", "1,68 mln euro", "1000 razy 14 razy 12."],
+ ["Czynsz 100 tys. miesięcznie, trzy miesiące wakacji w roku. Wpływy roczne?", "900 tys.", "1,2 mln", "300 tys.", "1 mln", "Płaci dziewięć miesięcy."],
+ ["Pustostan 10%, pełny czynsz 5 mln. Dostajesz...", "4,5 mln", "5 mln", "0,5 mln", "5,5 mln", "Koszty pustych metrów i tak zostają po Twojej stronie."],
+ ["Indeksacja 3% od czynszu 2 mln daje...", "60 tys. więcej", "6 tys. więcej", "600 tys. więcej", "3 mln", "2 mln razy 0,03."],
+ ["Przekroczenie kosztów 3 mln, rezerwa 2 mln. Kto daje resztę?", "Sponsor 1 mln", "Bank 3 mln", "Najemca", "Klient 1 mln", "Najpierw rezerwa, potem sponsor."],
+ ["Dostępne środki 18 mln, do końca budowy 20 mln. Top-up to...", "2 mln", "38 mln", "18 mln", "20 mln", "Bez dopłaty bank wstrzyma wypłatę."],
+ ["Kredyt spadł z 60 na 54 mln, wartość 90 mln. LTV spadło z 67% na...", "60%", "54%", "63%", "50%", "54 podzielone przez 90."],
+ ["Ile trzeba spłacić, by zejść z LTV 70% do 60% przy wartości 100 mln?", "10 mln", "7 mln", "60 mln", "16 mln", "Z 70 na 60 mln."],
+ ["Kowenant DSCR 1,20, rata 5 mln. Minimalne NOI?", "6 mln", "4,2 mln", "5 mln", "12 mln", "5 razy 1,20."],
+ ["NOI 7 mln, kowenant DSCR 1,40. Największa rata?", "5 mln", "9,8 mln", "7 mln", "4 mln", "7 podzielone przez 1,40."],
+ ["Prowizja 1% od 60 mln i marża 2% rocznie od 60 mln przez 3 lata. Razem?", "4,2 mln", "1,8 mln", "3,6 mln", "0,6 mln", "0,6 plus trzy razy 1,2."],
+ ["Który koszt boli najbardziej przy krótkim kredycie?", "Prowizja z góry", "Marża", "Opłata roczna agenta", "Odsetki bazowe", "Rozkłada się na mało miesięcy."],
+ ["Co lepiej negocjować przy długim kredycie w pełni wypłaconym?", "Marżę", "Commitment fee", "Opłatę za spotkanie", "Okres dostępności", "Marża działa co roku od całej kwoty."],
+ ["Co przemawia za kredytem w złotych na mieszkania?", "Klienci płacą w złotych", "EURIBOR jest w euro", "Moda", "Brak hipoteki", "Waluta długu idzie za walutą przychodu."],
+ ["Na co patrzy bank, gdy sponsor ma pięć budów naraz?", "Czy starczy mu gotówki na wszystkie", "Czy budowy stoją w jednym mieście", "Czy każda ma inną nazwę", "Czy wszystkie mają tyle pięter", "Problem jednej budowy może zjeść dopłatę dla drugiej."],
+ ["Jaki sygnał o sponsorze najbardziej martwi bank?", "Spóźnione raporty", "Przeprowadzka biura", "Nowa strona w sieci", "Większy zespół", "Kłopoty z danymi często zapowiadają kłopoty z pieniędzmi."],
+ ["Najlepsza reakcja na „nie” od banku?", "Zapytać, co musiałoby się zmienić", "Obrazić się", "Wysłać to samo jeszcze raz", "Milczeć", "Odpowiedź to gotowa lista poprawek."],
+ ["Bank milczy od dwóch tygodni. Co piszesz?", "Pytanie o konkretną datę i brak", "Skargę do centrali banku", "Nic, czekasz dalej", "Nowy wniosek od początku", "Konkretne pytanie łatwo przekazać dalej w banku."],
+ ["Co najlepiej wysłać po spotkaniu z bankiem?", "Krótkie ustalenia i terminy", "Kwiaty", "Cały model bez opisu", "Nic", "Kto spisuje ustalenia, ten nadaje kierunek."],
+ ["Jak odpowiadasz na „to za drogi grunt”?", "Porównaniem trzech transakcji", "„Taki był i koniec”", "Obniżką czynszu najemcom", "Szybką zmianą tematu", "Dane z rynku przenoszą rozmowę na fakty."],
+ ["Dwa banki dają podobną cenę. Co może przesądzić?", "Szybkość i elastyczność przy problemach", "Liczba stron umowy kredytu", "Odległość oddziału od budowy", "Wysokość siedziby banku", "W kłopotach bank poznaje się po reakcji."],
+ ["Którą liczbę musisz znać na pamięć?", "Kwotę kredytu, LTC i wkład", "Numer KRS banku", "Liczbę okien i drzwi", "Kod pocztowy działki", "To trzy pierwsze pytania na każdym spotkaniu."],
+ ["Co mówi „jesteśmy na 95% dogadani”?", "Zostały najtrudniejsze punkty", "Pieniądze są na koncie", "Nic nie trzeba robić", "Marża spadnie", "Zapisz, co dokładnie zostało."],
+ ["Dlaczego warto pokazać bankowi scenariusz zły?", "Pokazuje, że masz plan", "Obniża wycenę", "Bank tego nie czyta", "Zwalnia z kowenantów", "Bank i tak go policzy, lepiej ze swoim planem."],
+ ["Kto w banku pisze analizę Twojego projektu?", "Analityk kredytowy", "Doradca w okienku", "Prawnik kredytobiorcy", "Notariusz", "Pytaj, jakich danych mu brakuje."],
+ ["Kto pilnuje kredytu po wypłacie?", "Zespół monitoringu portfela", "Nikt, dopóki płacisz", "Architekt projektu", "Dział reklamy banku", "Do niego trafiają Twoje raporty."],
+ ["Co to jest restrukturyzacja kredytu?", "Zmiana warunków, żeby dało się spłacić", "Przebudowa budynku na biura", "Zmiana nazwy kredytobiorcy", "Kupno nowej polisy na budynek", "Na przykład dłuższy termin i mniejsze raty."],
+ ["Co to jest NPL?", "Kredyt, który nie jest obsługiwany", "Kredyt na nowy plan lokalny", "Najem bez okresu próbnego", "Kredyt bez żadnej prowizji", "Non-performing loan."],
+ ["Kiedy dług „wisi” na spółce matce, a nie na projekcie?", "Przy obligacjach korporacyjnych", "Przy hipotece na działce", "Przy kredycie VAT", "Przy kaucji od najemcy", "Projekt spłaca go pośrednio, zyskami."],
+ ["Kto kupuje obligacje dewelopera?", "Inwestorzy, w tym drobni", "Wyłącznie banki państwowe", "Wyłącznie gminy", "Wyłącznie najemcy", "Część z nich jest notowana na Catalyst."],
+ ["Co sprawdzasz przy obligacjach przed wykupem?", "Skąd firma weźmie gotówkę", "Kolor certyfikatu", "Liczbę mieszkań w ofercie", "Imię prezesa", "Wykup dużej serii bywa trudnym momentem."],
+ ["Obligacje handlowane są za 75% wartości. Rynek mówi...", "że boi się o spłatę", "że są świetne", "że odsetki są zerowe", "nic", "Zniżka to cena ryzyka."],
+ ["Co daje bankowi cesja umowy z wykonawcą?", "Prawa inwestora wobec wykonawcy", "Zysk wykonawcy z budowy", "Pracowników wykonawcy", "Zniżkę na materiały", "Przydaje się, gdy inwestor znika w połowie."],
+ ["Jaki błąd najłatwiej kończy się złamanym kowenantem?", "Zbyt optymistyczny plan najmu", "Za duża rezerwa w budżecie", "Za długi okres kredytu", "Za niska kwota kredytu", "Kowenant ustawia się pod plan, więc plan ma być realny."],
+ ["Co odróżnia inwestora core od opportunistic?", "Core chce spokoju i niższego zwrotu", "Core sam buduje od zera", "Core nigdy nie bierze kredytu", "Core kupuje tylko puste grunty", "Opportunistic szuka ryzyka i wyższej stopy."],
+ ["Co to jest value-add?", "Kupno, poprawa i podniesienie dochodu", "Doliczenie podatku VAT do ceny", "Dobudowanie jednego piętra", "Premia banku za szybką spłatę", "Zarabia się na naprawie budynku."],
+ ["Która zmiana to typowe value-add?", "Remont i wynajem pustych metrów", "Sprzedaż w dniu zakupu", "Zmiana banku", "Podwyżka pensji", "Wyższe NOI podnosi wartość."],
+ ["Co zwykle znaczy „off-market”?", "Oferta poza publiczną sprzedażą", "Budynek daleko od miasta", "Budynek bez hipoteki", "Sprzedaż za pół ceny", "Trafia do wybranych kupców."],
+ ["Czego dotyczy ESG w kredycie?", "Energii, ludzi i ładu w firmie", "Euro, stali i gruntu", "Etapów sprzedaży lokali", "Emisji nowych akcji", "Coraz częściej wpływa na marżę."],
+ ["Dlaczego bank pyta o świadectwo energetyczne?", "Słaby budynek trudniej wynająć i sprzedać", "Bank płaci część rachunków", "Bez niego nie ma hipoteki", "Od niego zależy stawka VAT", "Ryzyko przestarzałego budynku to ryzyko wartości."],
+ ["Które ryzyko zostaje nawet przy pełnym najmie?", "Refinansowania", "Pustostanu dziś", "Budowy", "Pozwolenia", "Na końcu kredytu ktoś musi dać nowe pieniądze."],
+ ["Co jest najtańszym źródłem w stosie kapitałowym?", "Kredyt senioralny", "Mezzanine", "Preferred equity", "Zwykły kapitał", "Najmniejsze ryzyko, więc najniższa cena."],
+ ["Co jest najdroższym źródłem w stosie kapitałowym?", "Zwykły kapitał", "Kredyt senioralny", "Kredyt VAT", "Mezzanine", "Nie ma raty, ale oczekuje największego zwrotu."]];
+const PF=[["Bank wypłaca kredyt przed wniesieniem wkładu własnego.", "N", "Zwykle odwrotnie: najpierw wkład, potem kredyt."],
+ ["LTC i LTV to to samo.", "N", "LTC patrzy na koszt, LTV na wartość."],
+ ["Wyższy yield oznacza niższą cenę przy tym samym NOI.", "T", "Wartość to NOI podzielone przez yield."],
+ ["Hipoteka powstaje z chwilą podpisania umowy kredytu.", "N", "Potrzebny jest wpis do księgi wieczystej."],
+ ["Mezzanine jest droższe od kredytu senioralnego.", "T", "Stoi dalej w kolejce, więc ryzykuje więcej."],
+ ["DSCR 1,00 daje bankowi wygodny zapas.", "N", "Cały dochód idzie na ratę. Zapasu nie ma."],
+ ["Commitment fee płaci się od niewypłaconej części.", "T", "Za pieniądze, które bank trzyma w gotowości."],
+ ["Term sheet zwykle wiąże bank do wypłaty.", "N", "Najczęściej nie wiąże przed zgodą komitetu."],
+ ["Ryczałt chroni przed kosztem zmian w projekcie.", "N", "Obejmuje tylko uzgodniony zakres."],
+ ["Rezerwa w budżecie to zysk wykonawcy.", "N", "Jest na nieprzewidziane koszty."],
+ ["Wpłaty klientów na mieszkania chroni rachunek powierniczy.", "T", "Wymaga go ustawa deweloperska."],
+ ["Składkę na DFG płaci kupujący mieszkanie.", "N", "Płaci ją deweloper."],
+ ["CAP pozwala korzystać ze spadku stóp.", "T", "Ogranicza tylko wzrost."],
+ ["IRS pozwala korzystać ze spadku stóp.", "N", "Zamraża stopę w obie strony."],
+ ["POLSTR ma zastąpić WIBOR w nowych umowach.", "T", "Od 2027 roku nowe umowy mają używać POLSTR."],
+ ["Pożyczka wspólnika zawsze liczy się bankowi jak wkład.", "N", "Zwykle dopiero, gdy jest podporządkowana."],
+ ["Cash trap zatrzymuje pieniądze w projekcie.", "T", "Wypłaty do wspólników są wstrzymane."],
+ ["Equity cure to kara dla banku.", "N", "To dopłata wspólnika, która naprawia wskaźnik."],
+ ["Waiver najlepiej mieć na piśmie.", "T", "Ustna zgoda nie ochroni przy sporze."],
+ ["Dział II księgi pokazuje hipoteki.", "N", "Hipoteki są w dziale IV, w II jest właściciel."],
+ ["Przy forward funding inwestor płaci w trakcie budowy.", "T", "Przy forward purchase płaci za gotowy obiekt."],
+ ["Projekt z zyskiem nie może mieć kłopotów z gotówką.", "N", "Może, jeśli wpływy przychodzą za późno."],
+ ["Opóźnienie sprzedaży obniża IRR.", "T", "Te same pieniądze wracają później."],
+ ["Mnożnik kapitału uwzględnia czas.", "N", "Czas widać w IRR."],
+ ["Break option skraca pewny okres najmu.", "T", "Bank liczy do daty możliwego wyjścia."],
+ ["Pusty lokal nic nie kosztuje właściciela.", "N", "Płaci on koszty tych metrów."],
+ ["Panattoni to przede wszystkim deweloper magazynów.", "T", "Zbudowało ok. 42% powierzchni magazynowej w Polsce."],
+ ["M Park to marka firmy BIG.", "N", "Należy do LCP Poland z grupy M Core."],
+ ["Santander Bank Polska to dziś Erste Bank Polska.", "T", "Zmieniła się nazwa i właściciel."],
+ ["Globalworth i CPI są powiązane akcjami.", "T", "CPI razem z Aroundtown ma większość Globalworth."],
+ ["Kredyt w euro na mieszkania sprzedawane w złotych nie ma ryzyka kursu.", "N", "Przychód jest w innej walucie niż dług."],
+ ["Bank często chce umowy bez prawa cesji.", "N", "Chce móc przejąć wierzytelności, więc cesja ma być dozwolona."],
+ ["Bank może przejąć projekt przez zastaw na udziałach.", "T", "Kto ma udziały, ten ma spółkę."],
+ ["Art. 777 pozwala pominąć proces sądowy o zapłatę.", "T", "Dłużnik poddaje się egzekucji w akcie notarialnym."],
+ ["Safe harbour dotyczy pożyczek od każdego banku.", "N", "Dotyczy podmiotów powiązanych."],
+ ["W safe harbour można pobrać prowizję od pożyczki.", "N", "Poza odsetkami nie może być innych opłat."],
+ ["Odsetki od długu mogą być kosztem podatkowym.", "T", "Z limitem, na przykład z art. 15c CIT."],
+ ["Dywidenda jest kosztem podatkowym spółki.", "N", "Wypłaca się ją z zysku po opodatkowaniu."],
+ ["Monitor bankowy pracuje dla dewelopera.", "N", "Doradza bankowi, choć płaci zwykle kredytobiorca."],
+ ["Balon trzeba zaplanować dużo przed końcem kredytu.", "T", "Refinansowanie zajmuje miesiące."],
+ ["Niższe LTV to dla banku większe ryzyko.", "N", "Niższe LTV oznacza większy bufor."],
+ ["Im więcej najemców, tym mniejsze ryzyko koncentracji.", "T", "Odejście jednego boli mniej."],
+ ["Yield prime dotyczy najsłabszych budynków.", "N", "Najlepszych."],
+ ["WAULT rośnie, gdy najemca przedłuża umowę.", "T", "Wydłuża się średni czas do końca najmu."],
+ ["Kaucja gwarancyjna to zaliczka dla wykonawcy.", "N", "To zatrzymana część jego faktur."],
+ ["Kredyt VAT spłaca się ze zwrotu podatku.", "T", "Bank bierze zwykle cesję tego zwrotu."],
+ ["Przy ujemnym teście cost to complete bank normalnie wypłaca dalej.", "N", "Najpierw sponsor musi dopłacić."],
+ ["Cross-default łączy kłopoty różnych umów.", "T", "Dlatego negocjuje się progi i zakres spółek."],
+ ["Bank zawsze wybiera najtańszego wykonawcę.", "N", "Woli takiego, który dowiezie budowę."],
+ ["Rent roll to lista rat kredytu.", "N", "To lista najemców i ich umów."],
+ ["Czynsz brutto to to samo co NOI.", "N", "NOI jest po kosztach budynku."],
+ ["Odsetki wchodzą do NOI.", "N", "NOI liczy się przed finansowaniem."],
+ ["Marża 25 punktów bazowych to 0,25 p.p.", "T", "100 punktów bazowych to 1 p.p."],
+ ["Wzrost stopy z 4% do 5% to wzrost o 25%.", "T", "A w punktach procentowych o 1."],
+ ["LTV rośnie, gdy wartość spada.", "T", "Dług ten sam, mianownik mniejszy."],
+ ["Konsorcjum to jeden bank i kilku wykonawców.", "N", "To kilka banków w jednym kredycie."],
+ ["Agent kredytu zbiera zgody banków.", "T", "Kredytobiorca rozmawia z jednym podmiotem."],
+ ["Prowizja przygotowawcza zależy od wykorzystania kredytu.", "N", "Liczy się od całej przyznanej kwoty."],
+ ["Niewykorzystany kredyt po okresie dostępności przepada.", "T", "Dlatego warto mieć zapas czasu."],
+ ["Bank uznaje rezerwacje tak samo jak umowy deweloperskie.", "N", "Rezerwację łatwo odwołać."],
+ ["Prawomocne pozwolenie zmniejsza ryzyko projektu.", "T", "Trudniej je podważyć."],
+ ["Wzmianka w księdze wieczystej jest bez znaczenia.", "N", "Oznacza, że czeka wniosek, który zmieni wpisy."],
+ ["Przy share deal kupujesz też historię spółki.", "T", "Razem z długami i sporami."],
+ ["Asset deal to kupno udziałów.", "N", "To kupno samej nieruchomości."],
+ ["Dłuższa amortyzacja obniża dzisiejszą ratę.", "T", "Kosztem większego długu na końcu."],
+ ["PIK to odsetki płacone co miesiąc gotówką.", "N", "Dopisują się do długu i płacisz je na końcu."],
+ ["Kapitał własny kosztuje najmniej, bo nie ma rat.", "N", "Ryzykuje najwięcej i oczekuje najwyższego zwrotu."],
+ ["Zabezpieczenie 75% kredytu zostawia 25% na zmiennej stopie.", "T", "Ta część nadal zależy od rynku."],
+ ["Sprzedaż i najem zwrotny pozwala firmie zostać w budynku.", "T", "Sprzedaje mury i staje się najemcą."],
+ ["Budowa spekulacyjna ma podpisanych najemców.", "N", "Startuje bez nich."],
+ ["W metodzie pozostałościowej grunt jest wart to, co zostaje.", "T", "Wartość projektu minus koszty i zysk."],
+ ["Spadek cen mieszkań o 10% obniża zysk dewelopera o 10%.", "N", "O wiele więcej, bo koszty zostają te same."],
+ ["Test do przodu opiera się na prognozie.", "T", "Test wsteczny bierze dane z przeszłości."],
+ ["Naruszenie kowenantu zawsze kończy się licytacją.", "N", "Zwykle zaczyna się od rozmowy i waivera."],
+ ["Dobry term sheet określa też okresy naprawcze.", "T", "Dają czas na usunięcie błędu."],
+ ["Limit w poręczeniu nic nie zmienia.", "N", "Określa najgorszy przypadek dla sponsora."],
+ ["Parki handlowe dominowały w nowych otwarciach handlu w I połowie 2026.", "T", "92% nowej powierzchni według Avison Young."],
+ ["W Polsce w 2026 r. czeski kapitał prawie nie kupował.", "N", "Czesi kupowali więcej niż Polacy."],
+ ["Większość ryzyka kursu znika, gdy czynsz i dług są w euro.", "T", "Obie strony ruszają się razem."],
+ ["Opłata eksploatacyjna to zysk właściciela.", "N", "Ma pokrywać koszty utrzymania budynku."],
+ ["Najemca z gwarancją bankową jest dla banku mniej ryzykowny.", "T", "Gwarancja pokrywa kilka miesięcy przerwy."],
+ ["Ostatni w waterfallu jest bank.", "N", "Ostatni jest wspólnik."]];
 const TS=[["Przed wypłatą czy po niej?", "Przed (CP)", "Po (CS)", ["Wniesiony wkład własny", "Pozwolenie na budowę", "Polisa budowy z cesją", "Umowa z wykonawcą", "Opłacony wniosek o hipotekę", "Raport otwarcia monitora"],
  ["Prawomocny wpis hipoteki", "Odpis księgi bez starej hipoteki", "Kwartalne raporty dla banku", "Wykreślenie starego zastawu"]],
  ["Dług czy kapitał?", "Dług", "Kapitał", ["Kredyt budowlany", "Obligacje", "Mezzanine", "Kredyt VAT", "Kredyt inwestycyjny"],
@@ -366,6 +846,51 @@ const TS=[["Przed wypłatą czy po niej?", "Przed (CP)", "Po (CS)", ["Wniesiony 
  ["Koszty na pewno nie wzrosną", "Jakoś się sprzeda", "Wkład będzie z wpłat klientów", "Inne banki nie pytały", "Model mam w głowie"]],
  ["Kto dostaje pieniądze wcześniej?", "Wcześniej", "Na końcu", ["Podatki", "Koszty budynku", "Odsetki banku", "Rata kapitału", "Rezerwa DSRA"],
  ["Dywidenda", "Pożyczka wspólnika", "Premia za zysk", "Zwrot kapitału sponsora"]]];
+const EV=[["Stal podrożała w tydzień o 12%.", "Kup teraz cały zapas", "c1.5", "Zapłaciłeś trochę więcej, ale cena już Cię nie obchodzi.", "Czekaj na spadek", "?50c4", "Rynek zdecydował za Ciebie."],
+ ["Wykonawca prosi o zaliczkę, bo ma problem z płynnością.", "Daj, ale za gwarancję bankową", "c0.5", "Zaliczka zabezpieczona. Tak robią ostrożni.", "Daj na słowo", "?35c5", "Bez gwarancji ryzyko było całe Twoje."],
+ ["Duży najemca chce wejść, ale żąda pół roku bez czynszu.", "Zgoda w zamian za 10 lat umowy", "v3", "Długa umowa podnosi wartość bardziej niż pół roku czynszu.", "Odmów", "v-1", "Lokal poszedł później i do kilku mniejszych firm."],
+ ["Monitor banku znalazł opóźnienie dwóch tygodni.", "Pokaż plan nadrobienia", "c0.5", "Bank przyjął plan. Dodatkowa brygada kosztowała grosze.", "Przemilcz", "?60t1", "Bank i tak czyta raporty monitora."],
+ ["Sąsiad zaskarżył pozwolenie.", "Ugoda i nowe ogrodzenie", "c1", "Tanio kupiony spokój.", "Idź do sądu", "?50t2", "Sąd nie zna słowa „harmonogram”."],
+ ["W wykopie są stare mury.", "Wezwij archeologa od razu", "t1", "Pół roku odsetek, ale legalnie.", "Kop dalej", "?60c6", "O takich rzeczach ktoś zawsze się dowiaduje."],
+ ["Architekt proponuje ładniejszy hol.", "Bierz", "c1.5v3", "Kupujący płacą też za pierwsze wrażenie.", "Zostaw tani", "v0", "Hol jest. I tyle można o nim powiedzieć."],
+ ["Sprzedaż idzie świetnie. Podnieść ceny?", "Tak, o 4%", "?70v4", "Popyt sprawdza się podwyżką.", "Nie ruszaj", "v1", "Sprzedało się szybko i spokojnie."],
+ ["Sprzedaż zwolniła.", "Drobne zachęty zamiast obniżki", "c1", "Cennik został nietknięty, a to na nim bank liczy wartość.", "Obniż ceny o 5%", "v-4", "Szybciej, ale każdy metr jest wart mniej."],
+ ["Bank pyta, czy zabezpieczysz stopę.", "Kup CAP", "c0.7", "Masz sufit. Śpisz spokojnie.", "Zaryzykuj", "?35c3", "Stopa zmienna bywa zmienna."],
+ ["Dźwigowy zachorował.", "Wynajmij drugiego", "c0.7", "Dźwig nie stał ani dnia.", "Ucz się sam", "w-10", "Naukę widać w metrach."],
+ ["Gmina chce, żebyś dołożył się do ronda.", "Dołóż się", "c1v2", "Dojazd podniósł wartość obiektu.", "Odmów", "?40t1", "Bez ronda odbiór się przeciągnął."],
+ ["Podwykonawca oferuje tańsze okna.", "Sprawdź próbkę i certyfikat", "c-1", "Były dobre. Oszczędziłeś.", "Bierz w ciemno", "?50v-3", "Okna to rzecz, którą widać i czuć zimą."],
+ ["Inwestor chce kupić budynek przed końcem budowy.", "Sprzedaj z góry za pewną cenę", "v1", "Forward purchase: mniej zysku, za to mniej niepewności.", "Czekaj na lepszą", "?50v-3", "Czekanie to też zakład."],
+ ["Możesz zdobyć zielony certyfikat.", "Zdobądź", "c1v3", "Najemcy i banki patrzą na to coraz częściej.", "Odpuść", "v0", "Bez certyfikatu też się sprzeda."],
+ ["Zalało piwnicę po burzy.", "Zgłoś z polisy CAR", "c0.3", "Zapłaciłeś tylko udział własny.", "Napraw po cichu", "c2", "Polisa leżała w szufladzie."],
+ ["Konkurencja otwiera podobny budynek obok.", "Skończ szybciej", "c1.5", "Byłeś pierwszy na rynku.", "Nie przejmuj się", "?50v-4", "Klienci porównują ceny dwóch sąsiadów."],
+ ["Bank chce dodatkowego raportu co miesiąc.", "Daj w zamian za niższą marżę", "c-0.5", "Ustępstwo za ustępstwo.", "Zgódź się bez niczego", "v0", "Raport jest, korzyści nie ma."],
+ ["Fachowcy proszą o premię za tempo.", "Premia po odbiorze etapu", "c0.5t-1", "Zapłaciłeś za wynik i oszczędziłeś odsetki.", "Premia z góry", "c1", "Pieniądze poszły, tempo zostało."],
+ ["Projektant znalazł miejsce na dodatkowe metry.", "Zmień pozwolenie", "?70v5", "Więcej metrów do sprzedania, jeśli urząd się zgodzi.", "Zostaw projekt", "v0", "Bez ryzyka i bez premii."],
+ ["Zwrot VAT się spóźnia.", "Użyj kredytu VAT", "c0.4", "Budowa płaci faktury na czas.", "Poproś wykonawcę o cierpliwość", "?50c2", "Cierpliwość wykonawcy kosztuje."],
+ ["Ktoś kradnie kable z budowy.", "Ochrona i kamery", "c0.6", "Kable zostały na miejscu.", "Kłódka wystarczy", "?55c2", "Kłódkę też ukradli."],
+ ["Beton z jednej dostawy ma słabe wyniki.", "Kuj i lej od nowa", "c1.5", "Drogo, ale nikt już o to nie zapyta.", "Poproś o drugie badanie", "?50t1", "Drugie badanie zajęło swoje."],
+ ["Znajomy poleca najemcę bez historii.", "Weź kaucję i gwarancję", "v1", "Nowa firma, ale czynsz zabezpieczony.", "Podpisz od ręki", "?50v-3", "Pustostan po trzech miesiącach obniża wycenę."]];
+const RZ=[["Dlaczego mielibyśmy finansować właśnie to?", "Budżet, wkład i pozwolenie są domknięte.", "Bo to przepiękne miejsce.", "Bank kupuje domknięty projekt, nie widok z okna."],
+ ["Skąd ma Pan wkład własny?", "Z gotówki, oto wyciąg i umowa pożyczki.", "Coś się zorganizuje przed wypłatą.", "Źródło wkładu bank sprawdza przed wszystkim innym."],
+ ["Nasza marża jest ostateczna.", "A prowizja i commitment fee?", "To trudno, podpisuję.", "Koszt kredytu ma kilka składników. Marża to tylko jeden."],
+ ["Prosimy o poręczenie za cały kredyt.", "Proponuję gwarancję przekroczenia kosztów.", "Dobrze, poręczę wszystko.", "Bierzesz ryzyko, na które masz wpływ, a nie całe."],
+ ["Co, jeśli koszty wzrosną o 10%?", "5% bierze rezerwa, resztę sponsor.", "Nie wzrosną, znam rynek.", "Bank chce usłyszeć, kto zapłaci, i w jakiej kolejności."],
+ ["Kowenant DSCR ustawmy na 1,40.", "Model daje 1,45, proszę o 1,20.", "Może być, damy radę.", "Mały zapas oznacza naruszenie przy pierwszym pustym lokalu."],
+ ["Potrzebujemy 40% przedsprzedaży.", "Przy 25% kredyt rusza, gdy kończy się wkład.", "Zgoda, sprzedamy.", "Próg ma pasować do cash flow, inaczej płacisz sam o wiele dłużej."],
+ ["Ma Pan ofertę z innego banku?", "Tak, z wyższym LTC. Wolę Państwa warunki spłaty.", "Nie, liczę tylko na Państwa.", "Konkurencja i konkretny powód razem działają najlepiej."],
+ ["Jak spłaci Pan kredyt?", "Ze sprzedaży, a awaryjnie z refinansowania.", "Zobaczymy, jak pójdzie.", "Bank zawsze pyta o wyjście i o plan B."],
+ ["Komitet jest za dwa tygodnie.", "Czego Panu brakuje, żeby go przejść?", "Świetnie, czekam na telefon.", "Opiekun broni Cię przed komitetem. Daj mu amunicję."],
+ ["Term sheet ważny jest pięć dni.", "Podpiszę, jeśli dopiszemy okres naprawczy.", "Podpisuję bez czytania.", "Najłatwiej coś dopisać, gdy obie strony chcą podpisu."],
+ ["Wycena wyszła niżej, niż Pan zakładał.", "Pokażę trzy transakcje, których operat nie ujął.", "Wycena jest głupia.", "Z operatem dyskutuje się danymi porównawczymi."],
+ ["Chcemy cash sweep 100%.", "Może 50%, dopóki DSCR trzyma 1,30?", "Skoro trzeba, to trzeba.", "Sweep da się powiązać ze wskaźnikiem."],
+ ["Główny najemca ma umowę na trzy lata.", "Mam jego list o przedłużeniu do siedmiu.", "Na pewno zostanie.", "List intencyjny to dowód, choć słabszy niż aneks."],
+ ["Proszę opisać ryzyka projektu.", "Trzy główne i co z nimi robimy.", "Nie widzę żadnych.", "Kto nie widzi ryzyk, ten ich nie pilnuje."],
+ ["Kto prowadzi budowę?", "Wykonawca z czterema takimi obiektami.", "Najtańsza firma z przetargu.", "Referencje wykonawcy obniżają ryzyko w oczach banku."],
+ ["Możemy dać kredyt w euro, jest tańszy.", "Mam przychody w złotych, zostanę przy złotym.", "Biorę, tańszy to tańszy.", "Niższa stopa nie wynagradza ryzyka kursu."],
+ ["Pierwsza wypłata po prawomocnym wpisie hipoteki.", "Proszę o wypłatę po złożeniu wniosku.", "Poczekamy na sąd.", "Sąd może działać miesiącami. Prawomocny wpis przenieś do CS."],
+ ["Okres dostępności kończy się z budową.", "Proszę o trzy miesiące zapasu.", "Zdążymy co do dnia.", "Niewypłacony kredyt po terminie przepada."],
+ ["Cross-default obejmie całą grupę.", "Tylko tę spółkę i od progu 2 mln zł.", "Niech będzie cała grupa.", "Drobny spór w innej spółce nie powinien zatrzymać budowy."],
+ ["Ile kosztuje Pana miesiąc opóźnienia?", "Odsetki i nadzór, razem mam to w modelu.", "Nie liczyłem.", "Kto zna cenę opóźnienia, ten pilnuje terminu."]];
 const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nf=(v,d=1)=>v.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:Math.abs(v)>=10000});
@@ -375,9 +900,17 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY='dzwig-v1';
 let S={money:0,city:[],n:0,q:{},t:0,since:0,cur:null,right:0,all:0,belt:0};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.city))S=Object.assign(S,o)}catch(e){}
+/* wersja 2: gotówka, stopa, rok, sprzęt; dawny zysk zostaje jako gotówka na start */
+if(S.k===undefined){S.k=Math.max(5,S.money);S.top=S.money;S.rate=4;S.y=2027;S.up={};S.ev=[];S.nego=S.shop=-1;S.old=S.city.length;S.news=[]}
+if(S.cur&&!S.cur.typ){const c=S.cur;Object.assign(c,{typ:'dom',name:'Kamienica Lipowa',B:12,L:7.2,E:4.8,m:2.5,fee:1,c:0,v:0,t:0});S.k-=4.8}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const id=s=>{let x=5381;for(const c of s)x=(x*33+c.charCodeAt(0))>>>0;return x.toString(36)};
-const Q=QS.map(a=>({id:id(a[0]),q:a[0],a:a[1],b:a[2],w:a[3]})),QI=Object.fromEntries(Q.map(q=>[q.id,q]));
+/* t: 0 dwie odpowiedzi, 1 ABCD, 2 prawda czy fałsz */
+const Q=[...QS.map(a=>({id:id(a[0]),t:0,q:a[0],a:a[1],l:[a[1],a[2]],w:a[3]})),...AB.map(a=>({id:id(a[0]),t:1,q:a[0],a:a[1],l:a.slice(1,5),w:a[5]})),...PF.map(a=>({id:id(a[0]),t:2,q:a[0],a:a[1]==='T'?'Prawda':'Fałsz',l:['Prawda','Fałsz'],w:a[2]}))];
+const mix=a=>a.map(x=>[R(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+/* wersja 4: bez układania; ABCD pamiętane dotąd po numerze przechodzą do wspólnej pamięci pytań */
+if(S.ab){for(const i of S.ab)if(AB[i]){const k=id(AB[i][0]);S.q[k]=S.q[k]||[1,S.t+40+i]}delete S.ab}
+if(!S.v4){S.v4=1;if(S.cur)S.cur.miss=0}
 
 /* ---- pytania liczbowe, bez końca nowe ---- */
 const rnd=(a,b,s=1)=>a+s*Math.floor(R()*((b-a)/s+1));
@@ -397,26 +930,49 @@ const NUM=[
 ()=>{const b=rnd(20,60,10),r=5,o=pick([3,8]);return[`Budowa ${b} mln, rezerwa ${r}%. Koszty wzrosły o ${o}%. Rezerwa...`,o<r?'wystarczy':'nie wystarczy',o<r?'nie wystarczy':'wystarczy',`Rezerwa to ${nf(b*r/100)} mln, a wzrost ${nf(b*o/100)} mln.`]},
 ()=>{const m=rnd(80,200,20),p=pick([15,20,25,30]);return[`${m} mieszkań, próg przedsprzedaży ${p}%. Ile umów trzeba?`,m*p/100+'',m*p/100*2+'',`${p}% z ${m} to ${m*p/100}.`]},
 ()=>{const w=pick([4.5,4,5]),m=pick([2,2.5,3]);return[`Stopa bazowa ${nf(w)}%, marża ${nf(m)} p.p. Oprocentowanie to...`,nf(w+m)+'%',nf(w*(1+m/100),2)+'%',`Marżę w punktach procentowych po prostu dodajesz.`]},
-()=>{const y=pick([6,7]),v=70;return[`Yield rośnie z ${y}% do ${y+1}%, NOI bez zmian. Wartość spada o około...`,nf((1-y/(y+1))*100,0)+'%','1%',`${y} podzielone przez ${y+1}. Mały ruch stopy, duży ruch ceny.`]}
+()=>{const y=pick([6,7]),v=70;return[`Yield rośnie z ${y}% do ${y+1}%, NOI bez zmian. Wartość spada o około...`,nf((1-y/(y+1))*100,0)+'%','1%',`${y} podzielone przez ${y+1}. Mały ruch stopy, duży ruch ceny.`]},
+()=>{const d=rnd(3,12),k=pick([1.1,1.2,1.25,1.3]);return[`Rata ${d} mln, kowenant DSCR ${nf(k,2)}. Najniższe dozwolone NOI?`,nf(d*k,2)+' mln',[nf(d/k,2)+' mln',nf(d+k,2)+' mln',nf(d*(k+.2),2)+' mln'],`${d} razy ${nf(k,2)}.`]},
+()=>{const v=rnd(50,150,10),a=pick([65,70,75]),b=60;return[`Wartość ${v} mln, LTV ${a}%. Ile spłacić, żeby zejść do ${b}%?`,nf(v*(a-b)/100)+' mln',[nf(v*a/100)+' mln',nf(v*(a-b)/50)+' mln',nf(v*(a-b)/200)+' mln'],`${a-b}% z ${v} mln.`]},
+()=>{const m=rnd(2,9)*100,c=rnd(11,20);return[`Lokal ${m} m², czynsz ${c} euro za m² miesięcznie. Rocznie to...`,nf(m*c*12/1000)+' tys. euro',[nf(m*c/1000)+' tys. euro',nf(m*c*10/1000)+' tys. euro',nf(m*c*24/1000)+' tys. euro'],`${m} razy ${c} razy 12.`]},
+()=>{const c=rnd(300,600,50),r=c-pick([50,100,150]),n=rnd(10,30,5);return[`Cena lokalu ${c} tys., bank zwalnia go za ${r} tys. Ile zostaje z ${n} sprzedaży?`,nf(n*(c-r)/1000,2)+' mln',[nf(n*r/1000,2)+' mln',nf(n*c/1000,2)+' mln',nf(n*(c-r)/2000,2)+' mln'],`${n} razy ${c-r} tys.`]},
+()=>{const n=rnd(15,40,5),d=rnd(2,6);return[`Do końca budowy trzeba ${n} mln, dostępne jest ${n-d} mln. Top-up wynosi...`,d+' mln',[(n-d)+' mln',(2*n-d)+' mln',d*2+' mln'],`${n} minus ${n-d}. Do dopłaty bank wstrzymuje wypłaty.`]},
+()=>{const a=rnd(1,3),b=rnd(5,9);return[`Dwóch najemców płaci tyle samo. Jeden ma ${a} ${pl(a,'rok','lata','lat')} do końca, drugi ${b} lat. WAULT w latach?`,nf((a+b)/2),[nf(a+b),nf(b),nf((a+b)/2+1.5)],'Przy równym czynszu to zwykła średnia.']},
+()=>{const m=rnd(3,9),c=rnd(7,12);return[`Cały koszt ${m*c} mln, do sprzedania ${m} tys. m². Cena progowa za metr?`,c+' tys. zł',[c+3+' tys. zł',c-2+' tys. zł',nf(c*1.5)+' tys. zł'],`${m*c} mln podzielone przez ${m} tys. m². Poniżej jest strata.`]},
+()=>{const k=rnd(20,80,10),y=pick([8,9,11,12]);return[`Kredyt ${k} mln, NOI ${nf(k*y/100)} mln. Debt yield?`,y+'%',[y+4+'%',y-3+'%',y*2+'%'],`${nf(k*y/100)} podzielone przez ${k}.`]},
+()=>{const v=rnd(60,140,10),l=pick([50,55,60]),g=pick([3,5,8]),b=v*l/100+g;return[`Nowy bank daje ${l}% z ${v} mln, stary dług to ${nf(b)} mln. Brakuje...`,g+' mln',[g*2+' mln',nf(b)+' mln','nic, starczy'],`Nowy kredyt to ${nf(v*l/100)} mln.`]},
+()=>{const k=rnd(20,90,10),d=pick([.5,1,1.5]);return[`Kredyt ${k} mln, stopa rośnie o ${nf(d)} p.p. Rocznie płacisz więcej o...`,nf(k*d/100,2)+' mln',[nf(k*d/10,2)+' mln',nf(k*d/1000,2)+' mln',nf(k*d/50,2)+' mln'],`${k} mln razy ${nf(d)}%.`]},
+()=>{const p=pick([15,20,25,30]),n=rnd(4,12,2);return[`Promote ${p}% od nadwyżki ${n} mln. Deweloper dostaje dodatkowo...`,nf(n*p/100,2)+' mln',[nf(n*(100-p)/100,2)+' mln',nf(n*p/1000,2)+' mln',nf(n*p/50,2)+' mln'],`${n} razy ${p}%.`]},
+()=>{const w=rnd(4,12,2),m=pick([1.5,1.8,2,2.5]);return[`Wkład ${w} mln, do wspólników wróciło ${nf(w*m)} mln. Mnożnik?`,nf(m,2)+'x',[nf(m-1,2)+'x',nf(m+1,2)+'x',nf(m*2,2)+'x'],`${nf(w*m)} podzielone przez ${w}.`]},
+()=>{const a=rnd(2,5),b=a+rnd(2,4),c=rnd(1,3);return[`Miesiąc 1: wpływ ${a}, wydatek ${b}. Miesiąc 2: wpływ ${c}, wydatek ${c+1}. Ile gotówki trzeba na start?`,b-a+1+' mln',[b-a+' mln',b+c+1+' mln',b-a+3+' mln'],`Brakuje ${b-a}, a potem jeszcze 1.`]},
+()=>{const n=rnd(3,9),y=pick([5,6,8]);return[`NOI ${n} mln, cena ${nf(n/y*100,0)} mln. Yield to około...`,y+'%',[y+3+'%',y-2+'%',y*2+'%'],`${n} podzielone przez ${nf(n/y*100,0)}.`]},
+()=>{const p=rnd(60,160,20),z=pick([15,20,25]);return[`Przychód ${p} mln, koszt ${nf(p*(100-z)/100)} mln. Marża od przychodu?`,z+'%',[nf(z/(100-z)*100,0)+'%',100-z+'%',z+7+'%'],`Zysk ${nf(p*z/100)} mln podzielony przez ${p} mln.`]},
+()=>{const b=rnd(4,8),k=rnd(10,40,10),m=pick([12,18,24]);return[`Budowa kosztuje dodatkowe ${k} tys. zł odsetek dziennie. Opóźnienie ${b} tygodni to...`,nf(b*7*k/1000,2)+' mln',[nf(b*5*k/1000/2,2)+' mln',nf(b*k/1000,2)+' mln',nf(b*30*k/1000,2)+' mln'],`${b*7} dni razy ${k} tys. zł.`]}
 ];
-/* Pomyłka wraca po ok. 10 pytaniach, potem później; trafione dopiero, gdy skończą się nowe. */
+/* Pomyłka wraca po ok. 10 pytaniach, potem później; trafione dopiero, gdy skończą się nowe. Rodzaje mieszają się według tego, ile czego zostało. */
+const form=q=>({id:q.id,t:q.t,q:q.q,a:q.a,w:q.w,o:q.t===2?q.l:mix(q.l)}),oldest=l=>l.slice().sort((a,b)=>S.q[a.id][1]-S.q[b.id][1])[R()*Math.min(6,l.length)|0];
+const fresh=t=>Q.filter(q=>q.t===t&&!S.q[q.id]),known=()=>Q.filter(q=>S.q[q.id]&&S.q[q.id][0]>0).length;
+function num(){for(;;){const n=pick(NUM)(),l=[...new Set([n[1],...[].concat(n[2])])];if(l.length===1+[].concat(n[2]).length){const z=x=>x.replace(/,0+(?!\d)/g,'');return{t:l.length>2?1:0,q:z(n[0]),a:z(n[1]),w:z(n[3]),o:mix(l.map(z))}}}}
 function nextQ(){
-  S.t++;
-  if(S.t%4===0){const n=pick(NUM)();return{q:n[0],a:n[1],b:n[2],w:n[3]}}
-  const due=Q.filter(q=>S.q[q.id]&&S.q[q.id][1]<=S.t).sort((a,b)=>S.q[a.id][1]-S.q[b.id][1])[0];if(due)return due;
-  const nw=Q.filter(q=>!S.q[q.id]);
-  if(nw.length){ // dwa tematy naraz: idzie po kolei, ale trochę miesza
-    return nw[Math.min(nw.length-1,R()*8|0)]}
-  return Q.slice().sort((a,b)=>S.q[a.id][1]-S.q[b.id][1])[R()*6|0]}
+  S.t++;if(S.t%7===0)return num();
+  const due=Q.filter(q=>S.q[q.id]&&S.q[q.id][1]<=S.t).sort((a,b)=>S.q[a.id][1]-S.q[b.id][1])[0];if(due)return form(due);
+  const n=[0,1,2].map(fresh),all=n[0].length+n[1].length+n[2].length;if(!all)return form(oldest(Q));
+  let k=R()*all,t=0;while((k-=n[t].length)>=0&&t<2)t++;
+  return form(n[t][Math.min(n[t].length-1,R()*[8,30,30][t]|0)])}
 function mark(q,ok){S.all++;if(ok)S.right++;if(!q.id)return;const o=S.q[q.id]||[0,0];
   o[0]=ok?o[0]+1:0;o[1]=S.t+(ok?(S.q[q.id]&&o[0]<2?40:260*o[0]):10);S.q[q.id]=o}
 
 /* ---- budowy ---- */
-const NAMES=['Kamienica Lipowa','Bloki przy Młynie','Osiedle Sady','Biura Podgórze','Rezydencja Wiślana','Magazyn Wschód','Hotel Dworcowy','Lofty Tkalnia','Apartamenty Port','Wieża Zachodnia','Dom na Skarpie','Osiedle Jarzębina','Centrum Garbary','Akademik Północ','Biurowiec Kwarc','Mieszkania Folwark','Hotel Morski','Osiedle Cegielnia','Plac Targowy','Wieża Bursztyn','Kwartał Browar','Apartamenty Klif','Biura Tramwajowa','Osiedle Wrzosy','Dom Handlowy Rynek','Najem Kolejowa','Rezydencja Park','Biurowiec Miedź','Osiedle Nadbrzeże','Wieża Centralna'];
-const RANK=[[0,'Stażysta'],[15,'Analityk'],[50,'Specjalista ds. finansowania'],[120,'Kierownik projektu'],[250,'Dyrektor finansowy'],[450,'Partner'],[750,'Prezes'],[1200,'Potentat'],[2000,'Legenda rynku']];
-const rank=()=>RANK.filter(r=>S.money>=r[0]).pop()[1];
-const nm=n=>NAMES[n%NAMES.length]+(n>=NAMES.length?' '+['II','III','IV','V','VI','VII','VIII','IX','X'][Math.min(8,(n/NAMES.length|0)-1)]:'');
-const tall=n=>n%10===9,size=n=>tall(n)?36:Math.min(24,12+4*(n/2|0));
+const TYP={
+dom:{n:'Mieszkania',z:'Zawsze na sprzedaż. Zysk od razu.',mul:1.30,st:[0,1,5,3],nm:['Osiedle Sady','Kamienica Lipowa','Bloki przy Młynie','Rezydencja Wiślana','Lofty Tkalnia','Apartamenty Port','Dom na Skarpie','Osiedle Jarzębina','Mieszkania Folwark','Osiedle Cegielnia','Kwartał Browar','Apartamenty Klif','Osiedle Wrzosy','Rezydencja Park','Osiedle Nadbrzeże']},
+biuro:{n:'Biurowiec',z:'Możesz sprzedać albo wynajmować.',mul:1.34,y:7.5,st:[2,4,7],nm:['Biura Podgórze','Biurowiec Kwarc','Biura Tramwajowa','Biurowiec Miedź','Centrum Garbary','Biura Kolejowa','Biurowiec Grafit','Biura Aleja']},
+park:{n:'Park handlowy',z:'Dobry czynsz, jeśli zatrzymasz.',mul:1.28,y:7.6,row:1,st:[0,1,3,5,7],nm:['Park Rondo','Park Obwodnica','Park Zielona','Park Targowa','Park Młyńska','Park Wylotowa','Park Dębowa','Park Stacja']},
+mag:{n:'Magazyn',z:'Spokojny czynsz, jeśli zatrzymasz.',mul:1.25,y:6.8,row:1,st:[4,2,6],nm:['Hala Wschód','Hala Węzeł','Magazyn Bocznica','Hala Północ','Magazyn Terminal','Hala Autostrada','Magazyn Przystań']},
+wieza:{n:'Wieżowiec',z:'36 pięter, więcej pytań, największa stawka.',mul:1.38,y:6.2,st:[2,4,7,3],nm:['Wieża Zachodnia','Wieża Bursztyn','Wieża Centralna','Wieża Północ','Wieża Zegarowa']}};
+const RANK=[[0,'Stażysta'],[15,'Analityk'],[50,'Specjalista ds. finansowania'],[120,'Kierownik projektu'],[250,'Dyrektor finansowy'],[450,'Partner'],[750,'Prezes'],[1200,'Potentat'],[2000,'Legenda rynku'],[3500,'Król panoramy'],[6000,'Budowniczy kraju'],[10000,'Pomnik na rynku'],[25000,'Cesarz dźwigów'],[60000,'Człowiek, który był miastem']];
+const own=()=>S.city.filter(b=>b.own),net=()=>S.k+(S.cur?S.cur.E:0)+own().reduce((a,b)=>a+b.own.V-b.own.D,0);
+const top=()=>S.top=Math.max(S.top,net()),rank=()=>RANK.filter(r=>top()>=r[0]).pop()[1];
+const r1=v=>Math.round(v*10)/10,ml=v=>nf(Math.abs(v)<.05?0:v)+' mln',row=c=>!!TYP[c.typ||'dom'].row,step=c=>Math.ceil(c.N/(c.typ==='wieza'?12:8)),left=c=>Math.ceil((c.N-c.f.length)/step(c)),up=k=>S.up[k]||0;
+const tall=n=>n%10===9,size=(n,t)=>t==='wieza'?36:t==='park'?8+Math.min(4,n/8|0):t==='mag'?8:Math.min(t==='biuro'?24:20,12+4*(n/3|0));
 /* style: ściana, cień, okno, okno zapalone, gzyms, wzór */
 const ST=[['#c4583f','#9c412d','#40302f','#ffd884','#f1e2cf',0],['#f4efe4','#d3cbb9','#3f6472','#ffe09a','#c08a3e',1],['#2f8f86','#21706b','#b9ebe2','#fff0b8','#d8f3ee',2],['#e7b04a','#c28d30','#5d4522','#fff1c4','#fff6df',0],['#2c4a63','#1f364a','#7fb1cc','#ffdc85','#d9e6ee',3],['#d98a6c','#b56c51','#5a3430','#ffe3a0','#fbe9dc',1],['#7a9b6d','#5e7d53','#2f4430','#ffe59c','#e9f1df',2],['#8f3d4f','#6e2c3c','#3b1c26','#ffd27a','#eccfb8',3]];
 const SKY=[ // góra, dół, słońce, dalekie, bliższe, chmury, jasny ekran?
@@ -424,7 +980,8 @@ const SKY=[ // góra, dół, słońce, dalekie, bliższe, chmury, jasny ekran?
 
 const cv=$('c'),g=cv.getContext('2d');let W=0,H=0,D=1,FH=34;
 function resize(){D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;FH=cl(H*.045,26,40);U=Math.min(W*.62,330)/100;kick()}
-let U=2,mode='city',fly=null,bits=[],shake=0,cam=0,camT=0,cx=0,scroll=0,vs=0,combo=0,flash=0,tm=0,last=0,raf=0,stars=null,pop='',popT=0,dropIn=0;
+const W0=c=>row(c)?46:100;
+let U=2,mode='city',cam=0,cx=0,vis=0,scroll=0,vs=0,flash=0,tm=0,last=0,raf=0,dropIn=0;
 const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
 const rr=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
 const seed=n=>{let x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
@@ -443,83 +1000,58 @@ function floor(x,y,w,h,st,k,sc=1){ // środek x, górna krawędź y
   for(let i=0;i<n;i++){const X=l+o+i*gap+(gap-ww)/2,lit=seed(k*31+i*7+st)>.55;rr(X,y+h*.24,ww,wh,lit?s[3]:s[2]);
     if(p===1&&sc>.5&&i%2===0){rr(X-3,y+h*.62,ww+6,h*.2,s[4])}if(p===0&&sc>.5)rr(X,y+h*.24+wh/2,ww,1.5,s[1])}
   rr(l-2*sc,y,w+4*sc,Math.max(1.5,3.5*sc),s[4])}
+const SG=['#e9b63f','#d1495b','#2f8f86','#e2743f','#3f6fb0','#7a9b6d'];
+function unit(x,y,w,h,typ,st,k,sc=1){const s=ST[st],l=x-w/2;rr(l,y,w,h,s[0]);rr(l+w*.86,y,w*.14,h,s[1]);
+  if(typ==='park'){rr(l,y,w,h*.3,SG[k%6]);const n=Math.max(1,Math.round(w/(22*sc)));for(let i=0;i<n;i++)rr(l+w*.09+i*w*.8/n,y+h*.09,w*.55/n,h*.12,'#ffffffcc');rr(l+w*.08,y+h*.44,w*.72,h*.56,'#b9ebe2');rr(l+w*.4,y+h*.44,w*.05,h*.56,s[4]);rr(l-2*sc,y-3*sc,w+4*sc,4*sc,s[4])}
+  else{for(let i=1;i<7;i++)rr(l+i*w*.86/7,y+h*.1,Math.max(1,1.5*sc),h*.45,s[1]);for(let i=0;i<2;i++){rr(l+w*(.1+i*.4),y+h*.58,w*.27,h*.42,seed(k*5+i)>.5?s[3]:s[4]);rr(l+w*(.1+i*.4),y+h*.76,w*.27,Math.max(1,1.5*sc),s[1])}rr(l-1*sc,y-2*sc,w+2*sc,4*sc,s[4])}}
 function roof(x,y,w,st,sc=1){const s=ST[st];if(st%4===0){g.fillStyle=s[1];g.beginPath();g.moveTo(x-w/2-4*sc,y);g.lineTo(x,y-26*sc);g.lineTo(x+w/2+4*sc,y);g.fill()}
   else if(st%4===1){rr(x-w*.3,y-9*sc,w*.6,9*sc,s[1]);rr(x-w*.12,y-19*sc,w*.24,10*sc,s[0])}
   else if(st%4===2){rr(x-w*.38,y-7*sc,w*.76,7*sc,s[1]);g.fillStyle='#5d9b57';for(let i=0;i<4;i++){g.beginPath();g.arc(x-w*.27+i*w*.18,y-10*sc,8*sc,0,7);g.fill()}}
   else{rr(x-w*.2,y-11*sc,w*.4,11*sc,s[1]);rr(x-1.5*sc,y-42*sc,3*sc,32*sc,s[4]);g.fillStyle='#e9b63f';g.beginPath();g.arc(x,y-43*sc,3.4*sc,0,7);g.fill()}}
 function ground(y){rr(0,y,W,H*2,'#0f4a3a');rr(0,y,W,5,'#e9b63f');rr(0,y+5,W,9,'#0b382c');for(let i=0;i<W/60+1;i++)rr(i*60+12,y+34,30,4,'#2b6a57')}
 
-/* ---- budowanie ---- */
-const C=()=>S.cur,topw=()=>C().f.length?C().f[C().f.length-1][1]:C().w,topx=()=>C().f.length?C().f[C().f.length-1][0]:0;
-let ph=0;
-const amp=()=>Math.max(20,(W/2)/U-topw()*.42);
-const speed=()=>{const c=C();let v=1.55+Math.min(.65,S.n*.018)+(c.f.length%7)*.05;if(topw()<38)v*=.8;if(c.slow>0)v*=.72;return v};
-const swing=()=>Math.sin(ph)*amp();
-const towerY=()=>H*.84;
-function tap(){
-  if(mode!=='build'||fly||$('pan').classList.contains('on'))return;$('hint').hidden=true;
-  fly={x:swing(),v:0,y:0,w:topw()};kick()}
-function land(){
-  const c=C(),px=topx(),pw=topw(),first=!c.f.length,d=fly.x-px,st=c.st;
-  const w=fly.w,y=scrY(c.f.length);
-  let nx=fly.x,nw=w;
-  if(first){nx=cl(fly.x,-30,30)}
-  else if(w-Math.abs(d)<Math.min(9,w*.4)){ // pudło: nic nie tracisz poza chwilą
-    bits.push({x:fly.x,y,w,h:FH,vx:Math.sign(d)*1.4,vy:1,r:0,vr:Math.sign(d)*.03,st});say('Pudło, jeszcze raz');combo=0;c.miss=(c.miss||0)+1;fly=null;save();return}
-  else if(Math.abs(d)<=3.2){nx=px;combo++;nw=Math.min(100,w+(combo>=3?4:1.5));say(combo>=3?'Idealnie ×'+combo:'Idealnie');flash=1;c.perf=(c.perf||0)+1}
-  else{combo=0;nw=w-Math.abs(d);nx=px+d/2;const cw=Math.abs(d);bits.push({x:d>0?px+w/2+cw/2:px-w/2-cw/2,y,w:cw,h:FH,vx:Math.sign(d)*1.1,vy:0,r:0,vr:Math.sign(d)*.05,st});}
-  c.f.push([Math.round(nx*10)/10,Math.round(nw*10)/10]);if(c.slow>0)c.slow--;fly=null;shake=calm?0:3;c.p+=nw/100*.42*(1+S.n*.02);
-  ph=Math.PI*(R()<.5?.5:1.5);hud();save();
-  if(c.f.length>=c.N){setTimeout(done,650);mode='wait'}
-  else if(c.f.length%4===0){mode='wait';setTimeout(ask,420)}}
-const say=t=>{pop=t;popT=1};
-const scrY=i=>towerY()-(i+1)*FH+cam;
-
+/* ---- budynek rośnie od odpowiedzi: dobra daje pełne piętra, zła węższe ---- */
+const C=()=>S.cur,topw=()=>C().f.length?C().f[C().f.length-1][1]:W0(C()),topx=()=>C().f.length?C().f[C().f.length-1][0]:0,uh=()=>row(C())?FH*2.3:FH;
+const towerY=()=>H*.84,scrY=i=>towerY()-(i+1)*(row(C())?FH*2.3:FH)+cam;
+function grow(ok){const c=C(),n=Math.min(step(c),c.N-c.f.length),soft=1-.2*up('lina');
+  if(row(c)){const w=ok?46:46-14*soft;for(let i=0;i<n;i++){const f=c.f[c.f.length-1],e=f?f[0]+f[1]/2:-23;c.f.push([r1(e+w/2),r1(w)])}}
+  else{const p=topw(),w=ok?Math.min(100,p+10):Math.max(44,p-16*soft),d=ok?0:(p-w)/2*(R()<.5?1:-1),x=ok?topx()*.4:topx()+d;for(let i=0;i<n;i++)c.f.push([r1(cl(x,-22,22)),r1(w)])}
+  flash=1;kick()}
 function draw(){
   g.setTransform(D,0,0,D,0,0);
-  if(mode==='city'||mode==='belt'){drawCity();return}
-  const c=C();sky(c.sky,cam);g.save();if(shake>0)g.translate(0,shake);
-  const ox=W/2-cx*U,gy=towerY()+cam;if(gy<H+20)ground(gy);
-  const from=Math.max(0,Math.floor((cam-(H-towerY()))/FH)-1);
-  for(let i=from;i<c.f.length;i++){const f=c.f[i];floor(ox+f[0]*U,scrY(i),f[1]*U,FH+.6,c.st,i+S.n*17)}
-  if(!c.f.length)rr(ox-c.w*U/2,gy-4,c.w*U,5,'#fff');
-  if(mode==='roof'||c.f.length>=c.N)roof(ox+topx()*U,scrY(c.f.length-1),topw()*U,c.st);
-  if(flash>0&&c.f.length){g.globalAlpha=flash*.75;rr(ox+(topx()-topw()/2)*U-5,scrY(c.f.length-1)-3,topw()*U+10,FH+6,'#ffe9a8');g.globalAlpha=1}
-  for(const b of bits){g.save();g.translate(ox+b.x*U,b.y+b.h/2);g.rotate(b.r);floor(0,-b.h/2,b.w*U,b.h,b.st,3);g.restore()}
-  // dźwig
-  if(c.f.length<c.N&&!$('pan').classList.contains('on')){
-    const jy=Math.max(H*.2,scrY(c.f.length)-H*.3),lx=ox+(fly?fly.x:swing())*U,by=scrY(c.f.length)-FH*1.5+(fly?fly.y:0),lite=SKY[c.sky][6]?'#0f4a3a':'#ffe3a0';
-    g.strokeStyle=lite;g.lineWidth=3;g.beginPath();g.moveTo(-5,jy);g.lineTo(W+5,jy);g.moveTo(-5,jy-15);g.lineTo(W+5,jy-15);g.stroke();
-    g.lineWidth=1.6;g.beginPath();for(let x=-15;x<W+15;x+=30){g.moveTo(x,jy);g.lineTo(x+15,jy-15);g.lineTo(x+30,jy)}g.stroke();
-    const tx=fly?ox+swing()*U:lx;rr(tx-13,jy-3,26,9,'#e9b63f');
-    if(!fly){g.lineWidth=2;g.beginPath();g.moveTo(tx,jy+6);g.lineTo(tx,by-14);g.lineTo(lx-topw()*U*.36,by);g.moveTo(tx,by-14);g.lineTo(lx+topw()*U*.36,by);g.stroke()}
-    floor(lx,by,topw()*U,FH,c.st,c.f.length+S.n*17)}
-  if(popT>0){g.globalAlpha=Math.min(1,popT*2);g.font='800 27px Archivo,system-ui';g.textAlign='center';g.lineWidth=5;g.strokeStyle='#0b2f25';g.lineJoin='round';const py=scrY(c.f.length-1)+FH*3-(1-popT)*20;g.strokeText(pop,W/2,py);g.fillStyle='#ffe08a';g.fillText(pop,W/2,py);g.globalAlpha=1}
-  g.restore()}
+  if(mode!=='build'){drawCity();return}
+  const c=C();sky(c.sky,cam);
+  const ox=W/2-cx*U,gy=towerY()+cam;if(gy<H+20)ground(gy);const rw=row(c),h1=uh(),n=Math.min(c.f.length,Math.ceil(vis)),part=1-(n-Math.min(vis,n));
+  const from=rw?0:Math.max(0,Math.floor((cam-(H-towerY()))/FH)-1);
+  for(let i=from;i<n;i++){const f=c.f[i],y=scrY(rw?0:i)-(i===n-1&&part<1?(1-part)*FH*1.6:0);
+    if(rw)unit(ox+f[0]*U,y,f[1]*U,h1,c.typ,c.st,i);else floor(ox+f[0]*U,y,f[1]*U,h1+.6,c.st,i+S.n*17)}
+  if(!c.f.length)rr(ox-W0(c)/2*U,gy-4,W0(c)*U,5,'#fff');
+  if(!rw&&n>=c.N&&part>=1)roof(ox+topx()*U,scrY(c.f.length-1),topw()*U,c.st);
+  if(flash>0&&n){const f=c.f[n-1];g.globalAlpha=flash*.6;rr(ox+(f[0]-f[1]/2)*U-5,scrY(rw?0:n-1)-3,f[1]*U+10,h1+6,'#ffe9a8');g.globalAlpha=1}}
 
 /* ---- miasto: Twoje budynki, przesuwane palcem ---- */
-const SC=.36,cityW=b=>Math.max(...b.f.map(f=>Math.abs(f[0])+f[1]/2))*2*2.1*SC+12;
+const SC=.36,CX=.756,ext=b=>{const a=Math.min(...b.f.map(f=>f[0]-f[1]/2)),z=Math.max(...b.f.map(f=>f[0]+f[1]/2));return[(a+z)/2,(z-a)]},cityW=b=>ext(b)[1]*CX*(b.typ&&row(b)?.62:1)+14;
 let pos=[],total=0;
-function layout(){pos=[];let x=24;for(const b of S.city){const w=cityW(b);pos.push([x+w/2,w]);x+=w}total=x+70;}
+function layout(){pos=[];let x=24;for(const b of S.city){const w=cityW(b);pos.push([x+w/2,w,ext(b)[0]]);x+=w}total=x+70;}
 const maxS=()=>Math.max(0,total-W);
+function flag(x,y){rr(x-1,y-26,2,26,'#fff');g.fillStyle='#e9b63f';g.beginPath();g.moveTo(x+1,y-26);g.lineTo(x+16,y-20);g.lineTo(x+1,y-14);g.fill()}
 function drawCity(){const i=S.n%5;sky(i,0);const ph=$('pan').classList.contains('on')?$('pan').offsetHeight:0,gy=H-ph-26;
   const left=total<W?(W-total)/2+20:-scroll;
   ground(gy);if(!S.city.length){ // pusta działka z dźwigiem
     const X=W/2,h=Math.min(gy*.5,300),col=SKY[i][6]?'#0f4a3a':'#ffe3a0';g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(X-50,gy);g.lineTo(X-50,gy-h);g.moveTo(X-34,gy);g.lineTo(X-34,gy-h);g.moveTo(X-110,gy-h);g.lineTo(X+140,gy-h);g.moveTo(X-42,gy-h-34);g.lineTo(X+140,gy-h);g.moveTo(X-42,gy-h-34);g.lineTo(X-110,gy-h);g.moveTo(X-42,gy-h-34);g.lineTo(X-42,gy-h);g.stroke();g.lineWidth=2;g.beginPath();for(let y=0;y<h-10;y+=22){g.moveTo(X-50,gy-y);g.lineTo(X-34,gy-y-22)}const s=Math.sin(tm*.9)*14;g.moveTo(X+90,gy-h);g.lineTo(X+90+s,gy-h*.55);g.stroke();floor(X+90+s,gy-h*.55,92,30,0,2);floor(X+60,gy-30,110,30,0,1);floor(X+60,gy-60,110,30,0,5);rr(X-112,gy-h,26,18,col);return}
   S.city.forEach((b,k)=>{const x=left+pos[k][0];if(x<-140||x>W+140)return;const h=11,off=k===S.city.length-1?dropIn*-H*.0:0;
-    const grow=k===S.city.length-1?1-dropIn:1,n=Math.ceil(b.f.length*grow);
-    for(let j=0;j<n;j++){const f=b.f[j];floor(x+f[0]*2.1*SC,gy-(j+1)*h+off,f[1]*2.1*SC,h+.4,b.st,j+k*17,SC)}
-    if(n===b.f.length){const f=b.f[n-1];roof(x+f[0]*2.1*SC,gy-n*h,f[1]*2.1*SC,b.st,SC)}
+    const grow=k===S.city.length-1?1-dropIn:1,n=Math.ceil(b.f.length*grow),mid=pos[k][2];
+    if(b.typ&&row(b)){for(let j=0;j<n;j++){const f=b.f[j];unit(x+(f[0]-mid)*CX*.62,gy-24,f[1]*CX*.62,24,b.typ,b.st,j,.45)}if(b.own&&n===b.f.length)flag(x,gy-26)}
+    else{for(let j=0;j<n;j++){const f=b.f[j];floor(x+(f[0]-mid)*CX,gy-(j+1)*h+off,f[1]*CX,h+.4,b.st,j+k*17,SC)}
+    if(n===b.f.length){const f=b.f[n-1];roof(x+(f[0]-mid)*CX,gy-n*h,f[1]*CX,b.st,SC);if(b.own)flag(x+(f[0]-mid)*CX+f[1]*CX*.3,gy-n*h)}}
     if(k%2){g.fillStyle='#2f7d5b';g.beginPath();g.arc(x+pos[k][1]/2,gy-9,8,0,7);g.fill();rr(x+pos[k][1]/2-1,gy-5,2,6,'#0b382c')}})}
 
 function loop(t){raf=0;const dt=Math.min(.05,(t-last)/1000);last=t;tm+=dt;let live=false;const k=dt*60;
-  if(mode==='build'||mode==='wait'){const c=C(),n=c.f.length,sheet=$('pan').classList.contains('on');
-    camT=Math.max(0,n*FH-(towerY()-H*(sheet?.34:.66)));cam+=(camT-cam)*Math.min(1,dt*7);cx+=(topx()-cx)*Math.min(1,dt*5);
-    if(!sheet&&n<c.N){if(!fly)ph+=dt*speed();live=true}
-    if(fly){fly.v+=dt*3400;fly.y+=fly.v*dt;if(fly.y>=FH*.5){fly.y=FH*.5;land()}live=true}
-    if(Math.abs(camT-cam)>.5)live=true}
-  if(bits.length){for(const b of bits){b.vy+=.55*k;b.y+=b.vy*k;b.x+=b.vx*k;b.r+=b.vr*k}bits=bits.filter(b=>b.y<H+80);live=true}
-  if(flash>0){flash-=dt*3;live=true}if(popT>0){popT-=dt*1.25;live=true}if(shake>0){shake-=dt*22;live=true}else shake=0;
+  if(mode==='build'&&C()){const c=C(),n=c.f.length,rw=row(c),on=$('pan').classList.contains('on'),hs=on?$('pan').offsetHeight:0,free_=H-hs;
+    if(vis<n){vis=calm?n:Math.min(n,vis+dt*9);live=true}
+    const goal=rw?H-hs-34-towerY():Math.max(H-hs-34-towerY(),vis*FH-(towerY()-Math.max(free_*.42,104))),gx=n?(rw?c.f[Math.max(0,Math.ceil(vis)-1)]?.[0]||0:topx()):0;
+    cam+=(goal-cam)*Math.min(1,dt*7);cx+=(gx-cx)*Math.min(1,dt*5);if(Math.abs(goal-cam)>.5||Math.abs(gx-cx)>.3)live=true}
+  if(flash>0){flash-=dt*2;live=true}
   if(mode==='city'){if(dropIn>0){dropIn=Math.max(0,dropIn-dt*.9);live=true}if(!drag&&Math.abs(vs)>.2){scroll=cl(scroll+vs*k,0,maxS());vs*=Math.pow(.94,k);live=true}if(!S.city.length&&!calm)live=true}
   draw();if(live&&!document.hidden)kick()}
 
@@ -527,49 +1059,345 @@ function loop(t){raf=0;const dt=Math.min(.05,(t-last)/1000);last=t;tm+=dt;let li
 const sheet=(h,cls)=>{$('in').innerHTML=h;$('pan').scrollTop=0;$('pan').classList.add('on');kick()},hide=()=>{$('pan').classList.remove('on');kick()};
 let guard=0;const lock=(ms=320)=>guard=performance.now()+ms,free=()=>performance.now()>guard;
 const btn=(i,f)=>{$(i).onclick=()=>{if(free())f()}};
-function hud(){const c=C(),b=mode==='build'||mode==='wait';$('app').classList.toggle('dark',!!SKY[b?c.sky:S.n%5][6]);
-  if(b){$('h1').textContent=nm(S.n);$('h2').textContent=tall(S.n)?'Wieżowiec':'';$('h3').textContent=Math.min(c.f.length,c.N)+' z '+c.N;$('h4').textContent=pl(c.N,'piętro','pięter','pięter')}
-  else{$('h1').textContent=rank();$('h2').textContent=S.city.length?S.city.length+' '+pl(S.city.length,'budynek','budynki','budynków'):'';$('h3').textContent=S.money?nf(S.money)+' mln zł':'';$('h4').textContent=S.money?'zysku':''}}
+function hud(){const c=C(),b=mode==='build'&&c;$('app').classList.toggle('dark',!!SKY[b?c.sky:S.n%5][6]);
+  if(b){$('h1').textContent=c.name;$('h2').textContent=c.cov&&!c.broke?'Kowenant: pomyłki '+Math.max(0,(c.miss||0)-up('hak'))+' z 2':c.goal!==undefined?GOAL[c.goal][0]:TYP[c.typ].n;const l=left(c);$('h3').textContent=l||'';$('h4').textContent=l?pl(l,'pytanie','pytania','pytań')+' do końca':'gotowe'}
+  else{$('h1').textContent=rank();const o=own().length;$('h2').textContent=S.city.length?S.city.length+' '+pl(S.city.length,'budynek','budynki','budynków')+(o?', '+o+' na wynajem':''):'';$('h3').textContent=S.n?ml(S.k):'';$('h4').textContent=S.n?'gotówki':''}}
 let offline=false;
-function city(res){mode='city';layout();scroll=maxS();vs=0;hud();lock(res?600:200);
-  const belt=S.n>0&&S.n%3===0&&S.belt!==S.n,prev=RANK.filter(r=>S.money>=r[0]).pop(),nx=RANK[RANK.indexOf(prev)+1];
-  const st=`<p class="sm" id="off">${offText()}</p>`;
-  if(res)sheet(`<h1>${esc(res.name)} stoi</h1><p>Zysk ${nf(res.p)} mln zł. ${res.up?`Awans: <b>${esc(rank())}</b>.`:nx?`Do awansu brakuje ${nf(Math.max(.1,nx[0]-S.money))} mln.`:'Wyżej już się nie da.'}</p><button class="go" id="go">${belt?'Sortuj papiery z biurka':'Następna budowa: '+esc(nm(S.n))}</button>${st}`);
-  else if(!S.city.length)sheet(`<h1>Dźwig nad miastem</h1><p>Stukasz, piętra lądują jedno na drugim. Co cztery piętra dzwoni bank z łatwym pytaniem. Nie da się przegrać.</p><button class="go" id="go">${C()?'Buduj dalej':'Zacznij budowę'}</button>${st}`);
-  else sheet(`<h1>Twoje miasto</h1><p>${nx?`Do awansu brakuje ${nf(Math.max(.1,nx[0]-S.money))} mln.`:'Jesteś legendą rynku.'} Miasto przesuwasz palcem.</p><button class="go" id="go">${belt?'Sortuj papiery z biurka':(C()?'Dokończ: ':'Następna budowa: ')+esc(nm(S.n))}</button>${st}`);
-  if(res&&!calm){dropIn=1}
-  btn('go',belt?tasma:build)}
+/* ---- co dalej: jeden przycisk, gra sama wybiera następny krok ---- */
+function next(){
+  if(C())return['Dokończ: '+C().name,build];
+  if(S.n===0)return['Pierwsze pytanie',build];
+  if(S.n%3===0&&S.belt!==S.n)return['Sortuj papiery z biurka',tasma];
+  if(S.n%4===2&&S.shop!==S.n&&S.k>=price()*1.5&&UP.some(u=>up(u[0])<3))return['Odbierz telefon od dostawcy',shop];
+  return['Wybierz działkę',deals]}
+function city(){mode='city';layout();scroll=maxS();vs=0;S.top=Math.max(S.top,net());hud();lock(300);
+  const prev=RANK.filter(r=>S.top>=r[0]).pop(),nx=RANK[RANK.indexOf(prev)+1],go=next(),st=`<p class="sm" id="off">${offText()}</p>`,nw=S.news||[];
+  if(!S.n)sheet(`<h1>Dźwig nad miastem</h1><p>Bank pyta, Ty odpowiadasz, a budynek rośnie sam. Nie da się przegrać.</p><button class="go" id="go">${esc(go[0])}</button>${st}`);
+  else sheet(`<h1>${nw.length?'Rok '+S.y:'Twoje miasto'}</h1>${nw.length?`<ul>${nw.map(n=>`<li><span>${esc(n[0])}</span><b>${esc(n[1])}</b></li>`).join('')}</ul>`:''}<p>Majątek ${ml(net())} zł. ${nx?`Awans na „${esc(nx[1])}” przy ${nx[0]} mln.`:'Wyżej już się nie da.'} Opanowane pytania: ${known()} z ${Q.length}.${own().length?' Stuknij budynek z flagą, żeby zobaczyć jego liczby.':''}</p><button class="go" id="go">${esc(go[0])}</button>${st}`);
+  $('go').insertAdjacentHTML('afterend','<button id="gm" style="margin-top:10px">Minigry</button>');btn('gm',menu);btn('go',go[1])}
 const offText=()=>offline?'Zapisana w telefonie. Działa bez internetu.':'';
-function build(){if(!C())S.cur={f:[],w:100,N:size(S.n),st:S.n%8,sky:S.n%5,p:0,slow:0};save();
-  mode='build';combo=0;fly=null;bits=[];cam=Math.max(0,C().f.length*FH-(towerY()-H*.66));cx=topx();hide();hud();lock();if(!S.city.length&&C().f.length<2)$('hint').hidden=false;
-  const c=C();if(c.f.length>=c.N)done();else if(c.f.length&&c.f.length%4===0&&c.asked!==c.f.length)ask()}
-function ask(){mode='wait';const c=C(),q=c.q&&c.q.q?c.q:(c.q=nextQ()),fl=R()<.5,o=fl?[q.b,q.a]:[q.a,q.b];save();lock(380);
-  sheet(`<h2>${esc(q.q)}</h2><div class="o"><button id="o0">${esc(o[0])}</button><button id="o1">${esc(o[1])}</button></div>`);
-  const ans=i=>{const ok=(i===1)===fl,b=[$('o0'),$('o1')];b.forEach((e,k)=>{e.onclick=null;e.className=(k===1)===fl?'ok':k===i?'no':'off'});
-    mark(q,ok);if(ok){const f=c.f[c.f.length-1];f[1]=Math.min(100,Math.round((f[1]+16)*10)/10);c.slow=3;c.ok=(c.ok||0)+1;c.p+=.35}
-    c.asked=c.f.length;c.q=null;save();lock(420);
-    const d=document.createElement('div');d.innerHTML=`<div class="why"><b>${ok?'Dobrze. Bank dorzuca metrów.':'Nie tym razem. Wróci za kilka pytań.'}</b>${esc(q.w)}</div><button class="go" id="nx">Buduj dalej</button>`;$('in').append(d);
-    btn('nx',()=>{hide();mode='build';lock(250);kick()});kick()};
-  btn('o0',()=>ans(0));btn('o1',()=>ans(1))}
-function done(){const c=C();if(!c)return;const b4=rank(),p=Math.max(.5,c.p+(c.perf||0)*.06),name=nm(S.n);S.money=Math.round((S.money+p)*10)/10;S.city.push({f:c.f,st:c.st});S.cur=null;S.n++;save();city({name,p,up:rank()!==b4})}
+/* ---- działka i kredyt ---- */
+const GOAL=[['Cel: 4 dobre z rzędu',c=>(c.best||0)>=4],['Cel: najwyżej jedna pomyłka',c=>(c.miss||0)<2],['Cel: wszystkie odpowiedzi dobre',c=>c.asks&&c.ok===c.asks]];
+function start(t,B,o){const T=TYP[t],E=o?r1(B-o.L):0;S.k=r1(S.k-(o&&o.jv?0:E));
+  S.cur={typ:t,name:T.nm[(S.n*7+B|0)%T.nm.length],f:[],N:size(S.n,t),st:pick(T.st),sky:S.n%5,B,L:o.L,E:o.jv?0:E,m:o.m,fee:o.fee,jv:!!o.jv,cov:!!o.cov,c:0,v:0,t:0,goal:S.n%3,ok:0,asks:0};S.deal=null;S.news=[];save()}
+function deals(){mode='city';lock();
+  if(!S.deal){const cap=Math.min(500,60+S.n*6),k=S.k,ty=['dom','biuro','park','mag'].sort(()=>R()-.5),b=[cl(k*1.3,8,cap),cl(k*2.3,14,cap)].map(Math.round);
+    if(b[1]-b[0]<4){b[0]=Math.max(8,Math.round(b[1]*.6))}
+    S.deal=[[ty[0],b[0]],[tall(S.n)?'wieza':ty[1],b[1]]];save()}
+  sheet(`<h2>Którą działkę bierzesz?</h2><div class="o">${S.deal.map((d,i)=>{const T=TYP[d[0]];return`<button id="d${i}">${T.n}, budżet ${d[1]} mln<small>${esc(T.z)} </small></button>`}).join('')}</div><p class="sm">Masz ${ml(S.k)} zł gotówki. Resztę da bank.</p>`);
+  S.deal.forEach((d,i)=>btn('d'+i,()=>loans(d)))}
+function loans(d){const B=d[1],dor=.15*up('dor'),o=[{n:'Spokojny bank',l:60,m:2.4-dor,fee:1},{n:'Odważny bank',l:75,m:3.5-dor,fee:1.5,cov:1},{n:'Fundusz daje cały wkład',l:60,m:2.6-dor,fee:1,jv:1}];lock();
+  o.forEach(x=>x.L=r1(B*x.l/100));
+  sheet(`<h2>Skąd ${B} mln zł?</h2><div class="o">${o.map((x,i)=>{const E=r1(B-x.L),no=!x.jv&&E>S.k;return`<button id="l${i}" ${no?'disabled':''}>${x.n}: ${x.jv?'Ty dajesz 0':'Ty dajesz '+ml(E)}<small>LTC ${x.l}%, stopa ${nf(S.rate)} + ${nf(x.m,2)} p.p., prowizja ${nf(x.fee)}%. ${no?'Masz za mało gotówki.':x.jv?'Fundusz bierze połowę zysku, a budynek idzie na sprzedaż.':x.cov?'Kowenant: najwyżej 2 pomyłki.':'Bez kowenantu.'}</small></button>`}).join('')}</div>`);
+  o.forEach((x,i)=>{if(!$('l'+i).disabled)btn('l'+i,()=>{start(d[0],B,x);S.n%3===1?nego(0,0):build()})})}
+/* ---- rozmowa z bankiem: trzy wymiany, dobra odpowiedź zbija marżę ---- */
+function nego(i,good,l){if(!l){l=RZ.map((_,k)=>k).sort(()=>R()-.5);const u=l.filter(k=>!(S.rz||[]).includes(k));l=(u.length>=3?u:l).slice(0,3);if(u.length<3)S.rz=[];S.rz=[...(S.rz||[]),...l];save()}
+  const z=RZ[l[i]],fl=R()<.5,o=fl?[z[2],z[1]]:[z[1],z[2]],c=C();lock(380);mode='city';
+  sheet(`<div class="bar"><i style="width:${i/3*100}%"></i></div><p>Bank mówi:</p><h2>„${esc(z[0])}”</h2><div class="o"><button id="o0">${esc(o[0])}</button><button id="o1">${esc(o[1])}</button></div>`);
+  const a=k=>{const ok=(k===1)===fl;paint(k,fl);if(ok){good++;c.m=Math.round((c.m-.15)*100)/100;save()}
+    after(ok?'Marża w dół o 0,15 p.p.':'Marża zostaje.',z[3],i<2?'Dalej':'Marża '+nf(c.m,2)+' p.p. Zaczynaj budowę',()=>i<2?nego(i+1,good,l):build())};
+  btn('o0',()=>a(0));btn('o1',()=>a(1))}
+const paint=(i,fl)=>[$('o0'),$('o1')].forEach((e,k)=>{e.onclick=null;e.className=(k===1)===fl?'ok':k===i?'no':'off'});
+const after=(h,t,b,f)=>{lock(420);const d=document.createElement('div');d.innerHTML=`<div class="why"><b>${esc(h)}</b>${esc(t)}</div><button class="go" id="nx">${esc(b)}</button>`;$('in').append(d);btn('nx',f);$('nx').scrollIntoView({block:'nearest'});kick()};
+/* ---- jedna budowa: pytanie, piętra, w połowie telefon z budowy ---- */
+function build(){if(!C()){start('dom',8,{L:4.8,m:2.4,fee:1});C().name='Kamienica Lipowa';C().st=0;delete C().goal;save()}
+  const c=C();if(mode!=='build'){mode='build';vis=c.f.length;cam=0;cx=topx();flash=0}hud();
+  if(c.f.length>=c.N)done();else if(c.cov&&!c.broke&&(c.miss||0)-up('hak')>2)breach();
+  else if(S.n>0&&!c.evd&&c.f.length*2>=c.N)event();else ask()}
+/* ---- zdarzenie: skutki c koszt %, v wartość %, t pół roku odsetek, w metry; ?50 to szansa ---- */
+function eff(e){const c=C(),m=/^\?(\d+)(.*)/.exec(e),hit=!m||R()*100<+m[1],out=[];if(m)e=m[2];
+  if(hit)for(const[,k,v]of e.matchAll(/([cvtw])(-?[\d.]+)/g)){let x=+v;if(!x)continue;if(k==='c'){if(x>0)x*=1-.2*up('kosz');c.c+=x;out.push((x>0?'Koszt +':'Koszt −')+ml(Math.abs(x)*c.B/100))}
+    if(k==='v'){c.v+=x;out.push('Wartość '+(x>0?'+':'−')+nf(Math.abs(x),0)+'%')}if(k==='t'){c.t+=x;out.push(x>0?'Opóźnienie: '+nf(x*6,0)+' mies.':'6 mies. szybciej')}
+    if(k==='w'){const f=c.f[c.f.length-1];f[1]=Math.max(row(c)?24:30,f[1]+x*(row(c)?.5:1));out.push('Mniej metrów')}}
+  return[out.join('. ')||(m?'Udało się, bez skutków':'Bez zmian w liczbach'),m&&!hit]}
+function event(){const c=C();let p=EV.map((_,k)=>k).filter(k=>!S.ev.includes(k));if(!p.length){S.ev=[];p=EV.map((_,k)=>k)}if(c.evi===undefined){c.evi=pick(p);S.ev.push(c.evi);save()}
+  const z=EV[c.evi],fl=R()<.5,A=[[z[1],z[2],z[3]],[z[4],z[5],z[6]]];if(fl)A.reverse();lock(380);
+  const rk=e=>{const m=/^\?(\d+)/.exec(e);return m?`<small>${/v[1-9]/.test(e)?'Szansa':'Ryzyko'} ${m[1]}%</small>`:''};
+  sheet(`<p>Telefon z budowy:</p><h2>${esc(z[0])}</h2><div class="o">${A.map((a,i)=>`<button id="o${i}">${esc(a[0])}${rk(a[1])}</button>`).join('')}</div>`);
+  const a=i=>{const[e]=eff(A[i][1]);[$('o0'),$('o1')].forEach((b,k)=>{b.onclick=null;if(k!==i)b.className='off'});c.evd=1;save();after(e,A[i][2],'Dalej',build)};
+  btn('o0',()=>a(0));btn('o1',()=>a(1))}
+function breach(){const c=C(),w=r1(Math.max(.1,c.L*.006)),q=r1(Math.max(.2,c.L*.1)),can=S.k>=q;lock(500);
+  sheet(`<p>Za dużo pomyłek.</p><h2>Kowenant złamany. Co proponujesz bankowi?</h2><div class="o"><button id="o0">Waiver za ${ml(w)}<small>Opłata przepada, reszta bez zmian.</small></button><button id="o1">Marża wyższa o 1 p.p.<small>Do końca budowy to około ${ml(c.L*.01)}.</small></button><button id="o2" ${can?'':'disabled'}>Equity cure: wpłacasz ${ml(q)}<small>${can?'Pieniądze zmniejszają dług i wrócą po sprzedaży.':'Masz za mało gotówki.'}</small></button></div>`);
+  const f=k=>{c.broke=1;if(k===0)c.c+=w/c.B*100;if(k===1)c.m+=1;if(k===2){S.k=r1(S.k-q);c.L=r1(c.L-q);c.E=r1(c.E+q)}save();build()};
+  btn('o0',()=>f(0));btn('o1',()=>f(1));if(can)btn('o2',()=>f(2))}
+function ask(){const c=C(),q=c.q&&c.q.q?c.q:(c.q=nextQ()),o=q.o||(q.o=mix([q.a,q.b])),four=o.length>2,B=()=>o.map((_,i)=>$('o'+i));
+  if(four&&up('oko')&&q.x===undefined)q.x=R()*3<up('oko')?pick(o.map((_,i)=>i).filter(i=>o[i]!==q.a)):-1;save();lock(260);
+  sheet(`${q.t===2?'<p>Prawda czy fałsz?</p>':''}<h2>${esc(q.q)}</h2><div class="${q.t===2?'two pf':'o'}">${o.map((x,i)=>`<button id="o${i}"${i===q.x?' disabled':''}>${four?'ABCD'[i]+'. ':''}${esc(x)}</button>`).join('')}</div>`);
+  const ans=i=>{const ok=o[i]===q.a;B().forEach((e,k)=>{e.onclick=null;e.className=o[k]===q.a?'ok':k===i?'no':'off'});
+    mark(q,ok);if(ok){c.ok=(c.ok||0)+1;c.run=(c.run||0)+1;c.best=Math.max(c.best||0,c.run)}else{c.miss=(c.miss||0)+1;c.run=0}c.asks=(c.asks||0)+1;
+    grow(ok);c.q=null;save();hud();after(ok?(c.run>2?`Dobrze, ${c.run} z rzędu.`:'Dobrze.'):q.id?'Nie tym razem. Wróci za kilka pytań.':'Nie tym razem.',q.w,left(c)?'Dalej':'Zobacz budynek',build)};
+  o.forEach((_,i)=>{if(i!==q.x)btn('o'+i,()=>ans(i))})}
+/* ---- rozliczenie ---- */
+function sum(){const c=C(),T=TYP[c.typ],a=c.f.reduce((x,f)=>x+f[1],0)/c.f.length/(row(c)?46:100),hit=c.goal!==undefined&&GOAL[c.goal][1](c);
+  const V=c.B*T.mul*(.72+.38*a)*(1+c.v/100),cost=c.B*c.c/100,int=c.L*(S.rate+c.m)/100*Math.max(.5,1+c.t*.5)+c.L*c.fee/100,bon=hit?c.B*.03:0;
+  return{V,cost,int,bon,p:V-c.B-cost-int+bon}}
+function done(){const c=C();if(!c)return;const s=sum(),T=TYP[c.typ],x=s.cost+s.int-s.bon,D=s.V*.55,free=D-c.L-x,keep=T.y&&!c.jv,ok=keep&&S.k+free>=0,my=c.jv?Math.max(0,s.p/2):s.p;lock(700);
+  const li=(a,b,k)=>`<li${k?' class="t"':''}><span>${a}</span><b>${b}</b></li>`;
+  sheet(`<h1>${esc(c.name)} stoi</h1><ul>${li('Wartość',ml(s.V))}${li('Budżet','−'+ml(c.B))}${Math.abs(s.cost)>.04?li('Zdarzenia na budowie',(s.cost>0?'−':'+')+ml(Math.abs(s.cost))):''}${li('Odsetki i prowizja','−'+ml(s.int))}${s.bon?li('Premia za cel','+'+ml(s.bon)):''}${li('Zysk',ml(s.p),1)}</ul>
+  ${keep?`<div class="o"><button id="g0">Sprzedaj<small>Do kieszeni ${ml(c.E+s.p)}: Twój wkład i zysk.</small></button><button id="g1" ${ok?'':'disabled'}>Zostaw i wynajmuj<small>${ok?`Nowy kredyt ${ml(D)} (LTV 55%) spłaca stary. ${free>=0?'Zostaje Ci '+ml(free):'Dopłacasz '+ml(-free)}. Czynsz netto ${ml(s.V*T.y/100)} rocznie.`:'Masz za mało gotówki, żeby spłacić stary kredyt.'}</small></button></div>`:`<p>${c.jv?`Fundusz bierze połowę zysku. Dla Ciebie ${ml(my)}.`:s.p>=0?`Do kieszeni ${ml(c.E+s.p)}: Twój wkład i zysk.`:`Wraca ${ml(Math.max(0,c.E+s.p))}. Strata zjadła część wkładu.`}</p><button class="go" id="g0">Rozlicz i zamknij rok</button>`}`);
+  const fin=own=>{const b={f:c.f,st:c.st,typ:c.typ,n:c.name};if(own){S.k=r1(S.k+free);b.own={V:s.V,D,y:T.y,b:s.V*T.y/100,noi:s.V*T.y/100}}else S.k=r1(S.k+(c.jv?my:Math.max(0,c.E+s.p)));
+    S.money=r1(S.money+Math.max(0,my));S.city.push(b);S.cur=null;S.n++;year();save();if(!calm)dropIn=1;city()};
+  btn('g0',()=>fin(0));if(ok)btn('g1',()=>fin(1))}
+/* ---- rok w portfelu: czynsz minus rata, przy niskim DSCR nadwyżka idzie na dług ---- */
+const serv=o=>o.D*(S.rate+1.9+2)/100,dscr=o=>o.D>.05?o.noi/serv(o):99;
+function year(){S.y++;const L=S.news=[],b4=rank(),d=pick([-.5,-.25,-.25,0,.25,.25,.5]),old=S.rate;S.rate=cl(Math.round((S.rate+d)*100)/100,2,7);
+  if(S.rate!==old)L.push([S.rate>old?'Stopy w górę':'Stopy w dół',nf(S.rate,2)+'%']);
+  const O=own();for(const b of O){const o=b.own;o.noi+=(o.b*(1+.04*up('zarz'))-o.noi)*.4}
+  if(O.length&&R()<.45){const b=pick(O),bad=R()<.5-.1*up('zarz');b.own.noi*=bad?.7:1.06;if(!bad)b.own.b*=1.02;L.push([b.n+(bad?': odszedł najemca':': wyższy czynsz'),(bad?'−30':'+6')+'%'])}
+  let cash=0,trap=0;for(const b of O){const o=b.own;const s=serv(o),q=dscr(o),cf=o.noi-s;o.D=Math.max(0,o.D*.98);if(cf>0&&q<1.2){o.D=Math.max(0,o.D-cf);trap++}else cash+=cf;o.V=o.noi/o.y*100}
+  if(O.length){S.k=r1(S.k+cash);L.push(['Czynsze po ratach',(cash>=0?'+':'−')+ml(Math.abs(cash))]);if(trap)L.push(['DSCR poniżej 1,20: nadwyżka poszła na dług',trap+' '+pl(trap,'budynek','budynki','budynków')])}
+  while(S.k<0&&own().length){const b=own().sort((a,b)=>dscr(a.own)-dscr(b.own))[0];S.k=r1(S.k+Math.max(0,b.own.V-b.own.D));delete b.own;L.push(['Zabrakło gotówki, sprzedane',b.n])}
+  S.k=Math.max(S.k,own().length?0:3);if(rank()!==b4)L.push(['Awans',rank()])}
+function tapCity(x){const left=total<W?(W-total)/2+20:-scroll,k=pos.findIndex(p=>Math.abs(left+p[0]-x)<p[1]/2),b=S.city[k];if(!b||!b.own||!free()||$('it')||$('d0')||$('l0')||$('o0'))return;const o=b.own,q=dscr(o),li=(a,c)=>`<li><span>${a}</span><b>${c}</b></li>`;lock();
+  sheet(`<h1>${esc(b.n)}</h1><ul>${li('Czynsz netto (NOI)',ml(o.noi)+' rocznie')}${li('Rata z odsetkami',ml(serv(o)))}${li('DSCR',q>9?'bez długu':nf(q,2)+(q<1.2?', poniżej 1,20':''))}${li('Wartość',ml(o.V))}${li('Dług, LTV',ml(o.D)+', '+nf(o.D/o.V*100,0)+'%')}</ul><div class="o"><button class="go" id="z0">Zostaw</button><button id="z1">Sprzedaj<small>Po spłacie długu dostajesz ${ml(Math.max(0,o.V-o.D))}.</small></button></div>`);
+  btn('z0',city);btn('z1',()=>{S.k=r1(S.k+Math.max(0,o.V-o.D));delete b.own;S.news=[];save();city()})}
+/* ---- sprzęt i ludzie ---- */
+const UP=[['lina','Dobry geodeta','Pomyłka zabiera o 20% mniej metrów.'],['oko','Asystent w banku','Czasem skreśla jedną złą odpowiedź w ABCD.'],['kosz','Kosztorysant','Zdarzenia kosztują o 20% mniej.'],['dor','Doradca kredytowy','Marża niższa o 0,15 p.p.'],['zarz','Zarządca najmu','Czynsze wyższe o 4%, mniej pustostanów.'],['hak','Cierpliwy bankier','Jedna pomyłka nie liczy się do kowenantu.']];
+const price=()=>r1(Math.max(1,Math.min(30,net()*.06)));
+function shop(){mode='city';lock();if(!S.offer||S.offer[2]!==S.n){const u=UP.filter(x=>up(x[0])<3).sort(()=>R()-.5);S.offer=[u[0][0],(u[1]||u[0])[0],S.n];save()}
+  const a=[...new Set(S.offer.slice(0,2))].map(k=>UP.find(u=>u[0]===k)),p=price(),end=()=>{S.shop=S.n;save();city()};
+  sheet(`<h2>Co bierzesz na stałe za ${ml(p)} zł?</h2><div class="o">${a.map((u,i)=>`<button id="u${i}">${u[1]}${up(u[0])?', poziom '+(up(u[0])+1):''}<small>${u[2]}</small></button>`).join('')}<button id="u9">Nic, trzymam gotówkę</button></div>`);
+  a.forEach((u,i)=>btn('u'+i,()=>{S.up[u[0]]=up(u[0])+1;S.k=r1(S.k-p);S.news=[];end()}));btn('u9',end)}
 /* ---- sortowanie: dwa stosy, dziesięć papierów ---- */
 function tasma(){mode='belt';const T=TS[((S.n/3|0)-1)%TS.length],it=[...T[3].map(x=>[x,0]),...T[4].map(x=>[x,1])].map(x=>[R(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,10);let i=0,good=0;const bad=[];hud();lock(400);
   const show=()=>{sheet(`<div class="bar"><i style="width:${i/it.length*100}%"></i></div><h2>${esc(T[0])}</h2><div class="item" id="it">${esc(it[i][0])}</div><div class="two"><button id="o0">${esc(T[1])}</button><button id="o1">${esc(T[2])}</button></div>`);
     const a=k=>{const ok=it[i][1]===k;if(ok)good++;else bad.push(it[i]);$('it').classList.add(ok?'g':'b');if(!ok)$('it').textContent='Nie: '+T[1+it[i][1]].toLowerCase().replace(/^(wibor|polstr)$/,m=>m.toUpperCase());$('o0').onclick=$('o1').onclick=null;setTimeout(()=>{if(++i<it.length){lock(120);show()}else end()},ok?300:1100)};
     btn('o0',()=>a(0));btn('o1',()=>a(1))};
-  const end=()=>{const p=good*.2;S.money=Math.round((S.money+p)*10)/10;S.belt=S.n;save();hud();lock(400);
-    sheet(`<h1>${good} z ${it.length}</h1>${bad.length?`<p>Te poszły na zły stos:</p><ul>${bad.map(b=>`<li><span>${esc(b[0])}</span><b>${esc(T[1+b[1]])}</b></li>`).join('')}</ul>`:'<p>Czyste biurko. Ani jednej pomyłki.</p>'}<button class="go" id="go">Następna budowa: ${esc(nm(S.n))}</button>`);btn('go',build)};
+  const end=()=>{const p=r1(good*Math.max(.05,Math.min(1,net()*.002)));S.k=r1(S.k+p);S.belt=S.n;S.news=[];save();hud();lock(400);
+    sheet(`<h1>${good} z ${it.length}</h1>${bad.length?`<p>Te poszły na zły stos:</p><ul>${bad.map(b=>`<li><span>${esc(b[0])}</span><b>${esc(T[1+b[1]])}</b></li>`).join('')}</ul>`:'<p>Czyste biurko. Ani jednej pomyłki.</p>'}<p>Premia ${nf(p)} mln zł.</p><button class="go" id="go">Do miasta</button>`);btn('go',city)};
   show()}
+
+/* ---- MINIGRY: każda dostaje poziom l (od 1) i rysuje się w #bd; win(gwiazdki) albo lose(tekst) ---- */
+const PA=[["LTV", "kredyt do wartości"],
+ ["LTC", "kredyt do kosztu"],
+ ["DSCR", "dochód do raty"],
+ ["ICR", "dochód do odsetek"],
+ ["NOI", "czynsz minus koszty"],
+ ["GDV", "wartość na koniec"],
+ ["PUM", "metry mieszkań"],
+ ["GLA", "metry na wynajem"],
+ ["SPV", "spółka na jeden projekt"],
+ ["CP", "przed wypłatą"],
+ ["CS", "po wypłacie"],
+ ["DSRA", "rezerwa na ratę"],
+ ["CAP", "sufit stopy"],
+ ["IRS", "stała za zmienną"],
+ ["waiver", "zgoda na naruszenie"],
+ ["equity", "kapitał właściciela"],
+ ["mezzanine", "między bankiem a equity"],
+ ["ryczałt", "stała cena budowy"],
+ ["balon", "duża rata na końcu"],
+ ["cash trap", "blokada wypłat"],
+ ["cash sweep", "nadwyżka na dług"],
+ ["step-in", "bank wchodzi w umowę"],
+ ["rent roll", "lista najemców"],
+ ["pre-let", "najem przed budową"],
+ ["fit-out", "wykończenie lokalu"],
+ ["break", "wcześniejsze wyjście"],
+ ["yield", "dochód do ceny"],
+ ["WAULT", "średni czas najmu"],
+ ["DFG", "ochrona nabywców"],
+ ["monitor", "kontrola budowy"],
+ ["sponsor", "właściciel projektu"],
+ ["hipoteka", "dział IV księgi"],
+ ["cesja", "przelew wierzytelności"],
+ ["prolongata", "nowy termin spłaty"],
+ ["haircut", "ostrożna obniżka"],
+ ["bullet", "spłata na raz"],
+ ["debt yield", "dochód do długu"],
+ ["IRR", "zysk z uwzględnieniem czasu"],
+ ["top-up", "dopłata sponsora"],
+ ["CAR", "polisa na budowę"],
+ ["capex", "wydatki na budynek"],
+ ["KYC", "sprawdzanie klienta"],
+ ["NDA", "umowa o poufności"],
+ ["SPA", "umowa kupna udziałów"],
+ ["JV", "wspólny projekt dwóch firm"],
+ ["promote", "premia za dobry wynik"],
+ ["drag along", "pociągnięcie do sprzedaży"],
+ ["pari passu", "na równi"],
+ ["default", "naruszenie umowy"],
+ ["drawdown", "wypłata z kredytu"],
+ ["maturity", "dzień spłaty"],
+ ["hedging", "zabezpieczenie stopy"],
+ ["teaser", "oferta bez nazwy"],
+ ["data room", "dokumenty do badania"],
+ ["off-market", "sprzedaż bez ogłoszeń"],
+ ["exit", "jak wychodzisz z projektu"]],KO=[["Droga do kredytu", "Rozmowa z bankiem", "Term sheet", "Due diligence", "Komitet kredytowy", "Umowa kredytu", "Pierwsza wypłata"],
+ ["Kto dostaje pieniądze z budynku", "Koszty budynku", "Odsetki", "Rata kapitału", "Rezerwa DSRA", "Pożyczka wspólnika", "Dywidenda"],
+ ["Od najbezpieczniejszego długu", "Kredyt senioralny", "Mezzanine", "Preferred equity", "Zwykły kapitał"],
+ ["Życie projektu", "Zakup gruntu", "Pozwolenie na budowę", "Budowa", "Pozwolenie na użytkowanie", "Przeniesienie własności"],
+ ["Budynek od dołu", "Wykop", "Fundamenty", "Parter", "Ostatnie piętro", "Dach", "Wykończenie"],
+ ["Kowenant pęka", "Prognoza pokazuje problem", "Telefon do banku", "Plan naprawy", "Waiver", "Wskaźnik wraca do normy"],
+ ["Wypłata transzy", "Wykonawca kończy etap", "Faktura", "Raport monitora", "Wniosek o wypłatę", "Przelew z banku"],
+ ["Pieniądze na budowę", "Wkład własny", "Kredyt", "Spłata ze sprzedaży", "Zysk sponsora"],
+ ["Od wartości do gotówki", "Czynsz brutto", "NOI", "Po odsetkach", "Po racie kapitału"],
+ ["Refinansowanie", "Saldo ze starego banku", "Promesa zwolnienia", "Wypłata z nowego banku", "Spłata starego kredytu", "Wykreślenie starej hipoteki"],
+ ["Najem lokalu", "List intencyjny", "Umowa najmu", "Wydanie lokalu", "Fit-out", "Otwarcie", "Pełny czynsz"],
+ ["Działy księgi wieczystej", "Opis nieruchomości", "Właściciel", "Prawa i roszczenia", "Hipoteki"],
+ ["Od najniższego ryzyka dla banku", "Wynajęty magazyn", "Biuro z krótkimi umowami", "Budowa z przedsprzedażą", "Goły grunt"],
+ ["Klient kupuje mieszkanie", "Umowa rezerwacyjna", "Umowa deweloperska", "Wpłaty na rachunek", "Odbiór lokalu", "Akt własności"],
+ ["Sprzedaż biurowca", "Teaser", "Oferty kupujących", "Wyłączność", "Badanie budynku", "Umowa sprzedaży"],
+ ["Dwie wyceny później", "Najemca odchodzi", "NOI spada", "Wartość spada", "LTV rośnie", "Bank dzwoni"],
+ ["Zakup gruntu", "Pierwsze oględziny", "Umowa przedwstępna", "Badanie działki", "Umowa przyrzeczona", "Wpis właściciela do księgi"],
+ ["Od projektu do budowy", "Koncepcja", "Decyzja środowiskowa", "Pozwolenie na budowę", "Wybór wykonawcy", "Wbicie łopaty"],
+ ["Kto traci najpierw", "Zwykły kapitał", "Preferred equity", "Mezzanine", "Kredyt senioralny"],
+ ["Od taniego do drogiego pieniądza", "Kredyt senioralny", "Kredyt junior", "Mezzanine", "Zwykły kapitał"],
+ ["Koniec budowy", "Ostatnie roboty", "Zgłoszenie do urzędu", "Pozwolenie na użytkowanie", "Wydanie lokali", "Koniec rękojmi"],
+ ["Rozmowa o niższą marżę", "Pytanie, skąd ta marża", "Oferta innego banku", "Propozycja wymiany", "Zapis w term sheecie"],
+ ["Rosną stopy", "Wyższa stopa bazowa", "Wyższe odsetki", "Niższy DSCR", "Złamany kowenant", "Rozmowa z bankiem"]];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},rg=n=>Array.from({length:n},(_,i)=>i);
+let rid=0,G0=null;const later=(ms,f)=>{const k=rid;setTimeout(()=>{if(k===rid)f()},ms)};
+/* zasada na górze, stan gry osobno pod nią */
+const inf=(t,st='')=>$('inf').innerHTML=`${esc(t)}${st?`<b>${esc(st)}</b>`:''}`,box=()=>[$('bd').clientWidth,$('bd').clientHeight];
+const foot=a=>{$('ft').innerHTML=a.map((x,i)=>`<button id="f${i}">${esc(x[0])}</button>`).join('');a.forEach((x,i)=>$('f'+i).onclick=x[1])};
+const tapB=f=>$('bd').onclick=e=>{const b=e.target.closest('[data-i]');if(b)f(+b.dataset.i,b)};
+const wys=e=>{if(e){e.classList.remove('wys');void e.offsetWidth;e.classList.add('wys')}};
+const cell=(c,r,max=74,gap=6)=>{const[w,h]=box();return Math.floor(Math.min(max,(Math.min(w,560)-gap*(c-1))/c,(h-gap*(r-1))/r))};
+const grid=(c,r,s,h,cls='',gap=6)=>$('bd').innerHTML=`<div class="gr ${cls}" style="--g:${gap}px;grid-template-columns:repeat(${c},${s}px);grid-auto-rows:${s}px">${h}</div>`;
+const HUE=['#e9b63f','#d1495b','#2fa58f','#4a7fd0','#f4efe4','#8a5bb0','#e2743f','#8ccf5a','#6b4a35'];
+const DIR=[[0,-1],[1,0],[0,1],[-1,0]];
+
+/* 1. Kaskada: przelewanie, sprawdzane automatem, że da się ułożyć */
+const kEnd=t=>t.every(x=>!x.length||x.length===4&&x.every(c=>c===x[0]));
+const kMove=(t,a,b)=>{const A=t[a],B=t[b];if(a===b||!A.length||B.length===4)return 0;const c=A[A.length-1];if(B.length&&B[B.length-1]!==c)return 0;let n=0;while(A.length&&A[A.length-1]===c&&B.length<4){B.push(A.pop());n++}return n};
+function kSolve(t0){const seen=new Set();let n=0;const go=t=>{if(kEnd(t))return true;if(++n>6000)return false;const key=t.map(x=>x.join('')).sort().join('|');if(seen.has(key))return false;seen.add(key);
+  for(let a=0;a<t.length;a++){const A=t[a];if(!A.length||A.length===4&&A.every(c=>c===A[0]))continue;const one=A.every(c=>c===A[0]);let emp=false;for(let b=0;b<t.length;b++){if(!t[b].length){if(emp||one)continue;emp=true}const u=t.map(x=>x.slice());if(kMove(u,a,b)&&go(u))return true}}return false};return go(t0)}
+function kaskada(l){const k=Math.min(3+Math.floor(l/2),9);let t;do{const a=sh(rg(k*4).map(i=>i%k));t=rg(k).map(i=>a.slice(i*4,i*4+4)).concat([[],[]])}while(kEnd(t)||!kSolve(t));
+  const t0=t.map(x=>x.slice());let sel=-1,his=[],bad=0;const say=x=>inf('Przelewaj, aż w każdej probówce zostanie jeden kolor. Kolor wchodzi na taki sam albo do pustej.',x);say('Stuknij probówkę, z której przelewasz');
+  const stuck=()=>!t.some((A,a)=>A.length&&!(A.every(c=>c===A[0])&&A.length===4)&&t.some((B,b)=>a!==b&&(B.length?B.length<4&&B[B.length-1]===A[A.length-1]:!A.every(c=>c===A[0]))));
+  const dr=()=>{$('bd').innerHTML=`<div class="tb">${t.map((x,i)=>`<button data-i="${i}" aria-label="Konto ${i+1}" class="${i===sel?'s':''} ${x.length===4&&x.every(c=>c===x[0])?'d':''}">${x.map(c=>`<i style="background:${HUE[c]}"></i>`).join('')}</button>`).join('')}</div>`};
+  tapB(i=>{if(sel<0){if(t[i].length)sel=i}else{const b=t.map(x=>x.slice());if(kMove(t,sel,i)){his.push(b);sel=-1}else sel=sel===i?-1:t[i].length?i:-1}dr();say(sel>=0?'Teraz tę, do której przelewasz':stuck()&&!kEnd(t)?'Nie ma już ruchu. Cofnij albo zacznij od nowa':`Gotowe kolory: ${t.filter(x=>x.length===4&&x.every(c=>c===x[0])).length} z ${k}`);if(kEnd(t))later(350,()=>win(bad?bad<3?2:1:3))});
+  foot([['Cofnij',()=>{if(his.length){t=his.pop();sel=-1;bad+=.34;dr();say('Cofnięte')}}],['Od nowa',()=>{t=t0.map(x=>x.slice());his=[];sel=-1;bad++;dr();say('Stuknij probówkę, z której przelewasz')}]]);dr()}
+
+/* 2. Wyburzanie: grupy tego samego koloru */
+const wG=(g,c,r,i)=>{const col=g[i],o=[i],s=new Set(o);for(const p of o)for(const[dx,dy]of DIR){const x=p%c+dx,y=(p/c|0)+dy,q=y*c+x;if(x>=0&&x<c&&y>=0&&y<r&&!s.has(q)&&g[q]&&col&&g[q].c===col.c){s.add(q);o.push(q)}}return o};
+const wDrop=(g,c,r)=>{const cs=[];for(let x=0;x<c;x++){const a=[];for(let y=r-1;y>=0;y--)if(g[y*c+x])a.push(g[y*c+x]);if(a.length)cs.push(a)}g.fill(null);cs.forEach((a,x)=>a.forEach((v,k)=>g[(r-1-k)*c+x]=v))};
+const wAny=(g,c,r)=>g.findIndex((v,i)=>v&&wG(g,c,r,i).length>1);
+function wyburz(l){const c=Math.min(6+Math.floor(l/4),9),r=Math.min(7+Math.floor(l/3),11),k=l<5?3:l<14?4:5,g=rg(c*r).map(i=>({c:R()*k|0,i})),pr=[];
+  for(let z=0;z<24;z++){const h=g.slice();let n=c*r;for(;;){const m=[],s=new Set();h.forEach((v,i)=>{if(v&&!s.has(i)){const q=wG(h,c,r,i);q.forEach(p=>s.add(p));if(q.length>1)m.push(q)}});if(!m.length)break;const q=pick(m);q.forEach(p=>h[p]=null);n-=q.length;wDrop(h,c,r)}pr.push(n)}
+  pr.sort((a,b)=>a-b);const best=pr[0],T=Math.max(best+2,pr[9])+Math.max(0,4-l)*2,s=cell(c,r,60,4);let left=c*r;const say=()=>inf('Stuknij grupę w jednym kolorze, a zniknie. Pojedynczego bloku nie ruszysz.',`Zostało ${left}, ma zostać najwyżej ${T}`);say();
+  $('bd').innerHTML=`<div class="sg" style="width:${c*(s+4)-4}px;height:${r*(s+4)-4}px">${g.map((v,i)=>`<button data-i="${v.i}" aria-label="Kolor ${v.c+1}" style="width:${s}px;height:${s}px;background:${HUE[v.c]}"></button>`).join('')}</div>`;
+  const E={};$('bd').querySelectorAll('button').forEach(b=>E[b.dataset.i]=b);const pl0=()=>g.forEach((v,i)=>{if(v){E[v.i].style.left=i%c*(s+4)+'px';E[v.i].style.top=(i/c|0)*(s+4)+'px'}});pl0();
+  tapB((id,b)=>{const i=g.findIndex(v=>v&&v.i===id);if(i<0)return;const q=wG(g,c,r,i);if(q.length<2)return wys(b);q.forEach(p=>{const e=E[g[p].i];e.style.opacity=0;e.style.transform='scale(.4)';e.style.pointerEvents='none';g[p]=null});left-=q.length;wDrop(g,c,r);pl0();say();
+    if(wAny(g,c,r)<0)later(500,()=>left<=T?win(left<=Math.max(0,best-2)?3:left<=best?2:1):lose(`Zostało ${left}, a miało najwyżej ${T}. Zacznij od małych grup, duże zostaw na koniec.`))});foot([['Od nowa',()=>play(G0)]])}
+
+/* 3. Przyłącza: obracanie rur */
+const rot=m=>(m<<1&15)|m>>3;
+function rury(l){const c=Math.min(4+Math.floor(l/4),7),r=Math.min(4+Math.floor((l+1)/3),9),n=c*r,m=Array(n).fill(0),src=(r>>1)*c+(c>>1),st=[src],in_=new Set(st);
+  while(st.length){const k=R()<.7?st.length-1:R()*st.length|0,p=st[k],o=[];DIR.forEach(([dx,dy],d)=>{const x=p%c+dx,y=(p/c|0)+dy,q=y*c+x;if(x>=0&&x<c&&y>=0&&y<r&&!in_.has(q))o.push([q,d])});if(!o.length){st.splice(k,1);continue}const[q,d]=pick(o);m[p]|=1<<d;m[q]|=1<<(d+2)%4;in_.add(q);st.push(q)}
+  const cur=m.map(v=>{for(let k=R()*4|0;k--;)v=rot(v);return v}),T=cur.map(()=>0);let min=0;cur.forEach((v,i)=>{while(v!==m[i]){v=rot(v);min++}});if(!min){cur[src]=rot(cur[src]);min=3}
+  let taps=0;const s=cell(c,r,78,3),pth=v=>DIR.map(([x,y],d)=>v>>d&1?`M50 50L${50+x*50} ${50+y*50}`:'').join('');
+  grid(c,r,s,cur.map((v,i)=>`<button class="pp" data-i="${i}" aria-label="Rura"><svg viewBox="0 0 100 100"><path d="${pth(v)}"/>${i===src?'<rect class="h" x="24" y="24" width="52" height="52" rx="8" style="fill:#fff"/>':[1,2,4,8].includes(v)?'<circle class="h" cx="50" cy="50" r="22"/>':''}</svg></button>`).join(''),'',3);
+  const B=[...$('bd').querySelectorAll('button')],lit=()=>{const o=[src],q=new Set(o);for(const p of o)DIR.forEach(([dx,dy],d)=>{const x=p%c+dx,y=(p/c|0)+dy,z=y*c+x;if(cur[p]>>d&1&&x>=0&&x<c&&y>=0&&y<r&&cur[z]>>(d+2)%4&1&&!q.has(z)){q.add(z);o.push(z)}});B.forEach((b,i)=>b.classList.toggle('on',q.has(i)));return q.size};
+  const say=k=>inf('Stuknij kabel, żeby go obrócić. Prąd z białego kwadratu ma dojść do każdego pola.',`Podłączone ${k} z ${n}`);say(lit());let end=0;
+  tapB((i,b)=>{if(end)return;cur[i]=rot(cur[i]);T[i]++;taps++;b.firstChild.style.transform=`rotate(${T[i]*90}deg)`;const k=lit();say(k);if(k===n){end=1;later(500,()=>win(taps<=min*1.35+2?3:taps<=min*2+4?2:1))}});foot([])}
+
+/* 4. Pary: skrót i znaczenie */
+function pary(l){const k=Math.min(4+Math.floor((l-1)/2),9),p=sh(PA).slice(0,k),a=sh(p.flatMap((x,i)=>[[x[0],i],[x[1],i]])),c=3,r=Math.ceil(a.length/c),[w,h]=box(),cw=Math.floor(Math.min(150,(w-16)/3)),ch=Math.floor(Math.min(110,(h-8*(r-1))/r));let op=[],ok=0,bad=0,seen=new Set();
+  const RU='Odkryj jasną kartę z pojęciem i ciemną z jego znaczeniem. Zapamiętuj, co gdzie leży.';inf(RU,`Pary: 0 z ${k}`);$('bd').innerHTML=`<div class="gr" style="--g:8px;grid-template-columns:repeat(3,${cw}px);grid-auto-rows:${ch}px">${a.map((x,i)=>`<button class="k${x[0]===p[x[1]][0]?' j':''}" lang="pl" data-i="${i}">?</button>`).join('')}</div>`;
+  const B=[...$('bd').querySelectorAll('button')],hid=()=>{op.forEach(i=>{B[i].textContent='?';B[i].classList.remove('o')});op=[]};
+  tapB(i=>{if(B[i].classList.contains('z')||op.includes(i))return;if(op.length===2)hid();op.push(i);B[i].textContent=a[i][0];B[i].classList.add('o');
+    if(op.length===2){const[x,y]=op;if(a[x][1]===a[y][1]){B[x].classList.add('z');B[y].classList.add('z');op=[];ok++;inf(`Para! ${p[a[x][1]][0]} to ${p[a[x][1]][1]}.`,`Pary: ${ok} z ${k}`);if(ok===k)later(700,()=>win(bad<=k*.5?3:bad<=k*1.2?2:1))}else{if(seen.has(x)||seen.has(y))bad++;later(1300,()=>{if(op[0]===x&&op[1]===y)hid()})}seen.add(x);seen.add(y)}});foot([])}
+
+/* 5. Nocna zmiana: gaszenie okien */
+function noc(l){const n=l<4?3:l<12?4:l<24?5:6,k=Math.min(2+Math.floor(l*.6),n*n>>1),g=Array(n*n).fill(0),fl=i=>{const x=i%n,y=i/n|0;[[0,0],...DIR].forEach(([a,b])=>{const u=x+a,v=y+b;if(u>=0&&u<n&&v>=0&&v<n)g[v*n+u]^=1})};
+  let sol;do{g.fill(0);sol=new Set(sh(rg(n*n)).slice(0,k));[...sol].slice(0,k).forEach(fl)}while(!g.some(v=>v));const g0=g.slice(),sol0=[...sol];let taps=0,re=0;const xo=i=>sol.has(i)?sol.delete(i):sol.add(i);const s=cell(n,n,92,10);grid(n,n,s,g.map((v,i)=>`<button data-i="${i}" aria-label="Okno"></button>`).join(''),'',10);const B=[...$('bd').querySelectorAll('button')];
+  const dr=()=>{B.forEach((b,i)=>b.style.background=g[i]?'#ffd884':'#ffffff1f');inf('Zgaś wszystkie światła. Stuknięcie przełącza okno i te tuż obok: nad, pod, z lewej i z prawej.',`Świeci się ${g.filter(v=>v).length}, ruchy: ${taps}`)};dr();
+  tapB(i=>{if(!g.some(v=>v))return;B[i].style.outline='';fl(i);xo(i);taps++;dr();if(!g.some(v=>v))later(400,()=>win(!re&&taps<=k*2?3:re<4&&taps<=k*4?2:1))});
+  foot([['Podpowiedź',()=>{const i=[...sol][0];if(i===undefined)return;re++;const b=B[i];B.forEach(e=>e.style.outline='');b.style.outline='4px solid #fff'}],['Od nowa',()=>{g0.forEach((v,i)=>g[i]=v);sol=new Set(sol0);taps=0;re++;dr()}]])}
+
+/* 6. Plac budowy: ciężarówki wyjeżdżają, gdy mają wolną drogę */
+function plac(l){const n=Math.min(5+Math.floor(l/3),9),occ=Array(n*n).fill(-1),v=[],inn=(x,y)=>x>=0&&x<n&&y>=0&&y<n;
+  const path=(x,y,d,f)=>{const[a,b]=DIR[d];x+=a;y+=b;while(inn(x,y)){if(f(y*n+x))return false;x+=a;y+=b}return true};
+  for(let t=0;t<n*n*14;t++){const L=R()<.35?1:R()<.7?2:3,d=R()*4|0,x=R()*n|0,y=R()*n|0,c=[];for(let k=0;k<L;k++){const a=x-DIR[d][0]*k,b=y-DIR[d][1]*k;if(!inn(a,b)||occ[b*n+a]>=0)break;c.push(b*n+a)}if(c.length<L||!path(x,y,d,p=>occ[p]>=0||c.includes(p)))continue;c.forEach(p=>occ[p]=v.length);v.push({x,y,d,L,c})}
+  const G=4,s=cell(n,n,72,G),u=s+G;let hp=3,left=v.length;const say=()=>inf('Stuknij ciężarówkę, która ma wolną drogę aż do krawędzi. Jedzie tam, gdzie strzałka.',`Zostało ${left}, stłuczki ${3-hp} z 3`);say();
+  $('bd').innerHTML=`<div class="sg" style="width:${n*u-G}px;height:${n*u-G}px;background:#00000022;border-radius:14px">${v.map((c,i)=>{const x=Math.min(c.x,c.x-DIR[c.d][0]*(c.L-1)),y=Math.min(c.y,c.y-DIR[c.d][1]*(c.L-1)),hz=c.d%2;return`<button data-i="${i}" aria-label="Ciężarówka" style="left:${x*u}px;top:${y*u}px;width:${hz?c.L*u-G:s}px;height:${hz?s:c.L*u-G}px;background:${HUE[[0,2,3,4,6][i%5]]};transition:transform .45s cubic-bezier(.5,0,1,.6),opacity .45s;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="${s*.62}" height="${s*.62}" style="transform:rotate(${c.d*90}deg)"><path d="M12 3l8 9h-5v9H9v-9H4z" fill="#0b2f25"/></svg></button>`}).join('')}</div>`;
+  tapB((i,b)=>{const c=v[i];if(!c||c.go||hp<1)return;if(path(c.x,c.y,c.d,p=>occ[p]>=0&&occ[p]!==i)){c.go=1;c.c.forEach(p=>occ[p]=-1);b.style.transform=`translate(${DIR[c.d][0]*n*u}px,${DIR[c.d][1]*n*u}px)`;b.style.opacity=0;b.style.pointerEvents='none';left--;say();if(!left)later(500,()=>win(hp))}
+    else{let X=c.x+DIR[c.d][0],Y=c.y+DIR[c.d][1];while(inn(X,Y)&&(occ[Y*n+X]<0||occ[Y*n+X]===i)){X+=DIR[c.d][0];Y+=DIR[c.d][1]}wys($('bd').querySelector(`[data-i="${occ[Y*n+X]}"]`));hp--;b.animate&&!calm&&b.animate([{transform:'none'},{transform:`translate(${DIR[c.d][0]*7}px,${DIR[c.d][1]*7}px)`},{transform:'none'}],160);say();if(!hp)later(400,()=>lose('Trzecia stłuczka. Zacznij od tych przy krawędzi.'))}});foot([])}
+
+/* 7. Grunt: saper */
+function grunt(l){const c=Math.min(6+Math.floor(l/5),8),r=Math.min(7+Math.floor(l/4),11),n=c*r,M=Math.round(n*Math.min(.11+l*.004,.19));let mine=null,fl=new Set(),op=new Set(),mode_=0,hp=2;const nb=i=>{const o=[];for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const x=i%c+a,y=(i/c|0)+b;if((a||b)&&x>=0&&x<c&&y>=0&&y<r)o.push(y*c+x)}return o};
+  const s=cell(c,r,60,3);grid(c,r,s,rg(n).map(i=>`<button data-i="${i}" aria-label="Pole" style="font-size:${s*.5}px;border-radius:7px"></button>`).join(''),'',3);const B=[...$('bd').querySelectorAll('button')],NC=['','#1c5fa8','#127a55','#b3372a','#5b3a94','#8a4b12','#0b2f25','#0b2f25','#0b2f25'];
+  const say=()=>inf(op.size?'Liczba mówi, ile niewypałów leży wokół tego pola. Odkop całą resztę, a niewypały omiń.':'Pod ziemią leżą niewypały. Stuknij gdziekolwiek, pierwsze pole jest bezpieczne.',`Niewypały ${M}, flagi ${fl.size}, ${hp>1?'pomyłki 0 z 2':'pomyłki 1 z 2'}`);
+  const dr=()=>{B.forEach((b,i)=>{const o=op.has(i),k=o&&!mine.has(i)?nb(i).filter(x=>mine.has(x)).length:0;b.style.background=o?(mine.has(i)?'#b3372a':'#f4e6cf'):'#ffffff38';b.style.color=NC[k];b.innerHTML=fl.has(i)?'<svg viewBox="0 0 24 24" width="62%" height="62%" style="margin:auto;display:block"><path d="M7 3v18" stroke="#fff" stroke-width="2.5"/><path d="M8 3l11 5-11 5z" fill="#e9b63f"/></svg>':o&&mine.has(i)?'<svg viewBox="0 0 24 24" width="70%" height="70%" style="margin:auto;display:block" fill="#fff"><circle cx="11" cy="14" r="7"/><path d="M15 8l3-4 3 1" stroke="#fff" stroke-width="2.4" fill="none"/></svg>':k||''});say()};
+  const dig=i=>{const o=[i];for(const p of o){if(op.has(p)||fl.has(p))continue;op.add(p);if(!nb(p).some(x=>mine.has(x)))o.push(...nb(p).filter(x=>!op.has(x)))}};
+  tapB(i=>{if(hp<1)return;if(!mine){const no=new Set([i,...nb(i)]);mine=new Set(sh(rg(n).filter(x=>!no.has(x))).slice(0,M));mode_=0;mb()}
+    if(op.has(i)){const a=nb(i);if(!mine.has(i)&&a.filter(x=>fl.has(x)||op.has(x)&&mine.has(x)).length===a.filter(x=>mine.has(x)).length)a.filter(x=>!fl.has(x)&&!op.has(x)).forEach(hit)}
+    else if(mode_){fl.has(i)?fl.delete(i):fl.add(i)}else if(!fl.has(i))hit(i);dr();
+    if(hp<1)later(700,()=>lose('Drugi niewypał. Gdy liczba zgadza się z liczbą zakrytych pól obok, wszystkie te pola są groźne.'));else if(rg(n).every(x=>op.has(x)||mine.has(x)))later(400,()=>win(hp>1?3:2))});
+  const hit=i=>{if(mine.has(i)){if(!op.has(i)){op.add(i);hp--}}else dig(i)},mb=()=>{foot([['Kop',()=>{mode_=0;mb()}],['Stawiaj flagi',()=>{mode_=1;mb()}]]);$('f'+mode_).classList.add('on')};mb();const ini=mine;mine=mine||new Set();dr();mine=ini;}
+
+/* 8. Szybka wycena: co jest lepsze */
+function wycena(l){const z=1+Math.max(.06,.55-l*.03),N=8;let i=0,good=0;
+  const RU=['Wartość to NOI podzielone przez yield. Niższy yield, wyższa cena.','Zapas to czynsz podzielony przez ratę, czyli DSCR.','LTV to kredyt podzielony przez wartość.','Kredyt 20 mln zł. Marżę płacisz co roku, prowizję raz.'];
+  const mk=()=>{const t=R()*Math.min(4,1+l/2)|0,q=z*(1+R()*.12);
+    if(t===0){const y1=pick([5,5.5,6,6.5,7,8]),y2=pick([5,6,7,7.5,8,9]),v=rnd(30,120,5),a=[r1(v*y1/100),y1],b=[r1(v*q*y2/100),y2],V=x=>x[0]/x[1]*100;return['Który budynek jest wart więcej?',a,b,x=>`<b>${nf(x[0])} mln</b>NOI rocznie<b>${nf(x[1])}%</b>yield`,V,x=>'Wart '+nf(V(x),0)+' mln',1,0]}
+    if(t===1){const d1=rnd(2,9),d2=rnd(2,9),d=1.05+R()*.4,a=[r1(d1*d),d1],b=[r1(d2*d*q),d2],V=x=>x[0]/x[1];return['Który budynek ma większy zapas na ratę?',a,b,x=>`<b>${nf(x[0])} mln</b>czynsz netto<b>${x[1]} mln</b>rata z odsetkami`,V,x=>'DSCR '+nf(V(x),2),1,1]}
+    if(t===2){const v1=rnd(40,150,10),v2=rnd(40,150,10),L=.42+R()*.1,a=[r1(v1*L),v1],b=[r1(v2*L*q),v2],V=x=>x[0]/x[1];return['Który kredyt ma niższe LTV?',a,b,x=>`<b>${nf(x[0])} mln</b>kredyt<b>${x[1]} mln</b>wartość`,V,x=>'LTV '+nf(V(x)*100,0)+'%',-1,2]}
+    const k=20,m=pick([2.2,2.4,2.6,2.8]),f=pick([.5,1,1.5]),c=(m*2+f)*q,f2=pick([.5,1,1.5,2]),a=[m,f],b=[Math.round((c-f2)/2*10)/10,f2],V=x=>x[0]*2+x[1];return['Który kredyt jest tańszy przez 2 lata?',a,b,x=>`<b>${nf(x[0])} p.p.</b>marża<b>${nf(x[1])}%</b>prowizja`,V,x=>'Razem '+nf(V(x)*k/100,2)+' mln',-1,3]};
+  const go=()=>{let q;do q=mk();while(Math.abs(q[4](q[1])/q[4](q[2])-1)<.035||String(q[5](q[1]))===String(q[5](q[2])));const o=R()<.5?[q[1],q[2]]:[q[2],q[1]],w=(q[4](o[0])>q[4](o[1]))===(q[6]>0)?0:1;inf(RU[q[7]],`Karta ${i+1} z ${N}, dobre: ${good}. Trzeba 5`);
+    $('bd').innerHTML=`<div class="ko"><h2>${q[0]}</h2><div class="kar">${o.map((x,k)=>`<button data-i="${k}">${q[3](x)}<em></em></button>`).join('')}</div></div>`;let done_=0;foot([]);
+    tapB((k,b)=>{if(done_)return;done_=1;const ok=k===w;if(ok)good++;const B=$('bd').querySelectorAll('button');B[w].classList.add('ok');if(!ok)b.classList.add('no');B.forEach((e,j)=>e.querySelector('em').textContent=q[5](o[j]));const nx=()=>++i<N?go():good>=5?win(good===N?3:good===N-1?2:1):lose(`${good} z ${N}. Trzeba przynajmniej 5.`);foot([['Dalej',nx]]);if(ok)later(1700,nx)})};go()}
+
+/* 9. Domknij budżet: suma co do miliona */
+function budzet(l){const N=3;let i=0,hints=0;const LB=['Kredyt','Wkład','Obligacje','Mezzanine','Wpłaty','Aport','Pożyczka','Dotacja','Fundusz'];
+  const go=()=>{const n=Math.min(6+Math.floor(l/3)+i,12),k=Math.min(2+Math.floor((l+i+1)/3),5),mx=Math.min(12+l*3,45),a=[];while(a.length<n)a.push(rnd(2,mx));const key=sh(rg(n)).slice(0,k),T=key.reduce((s,x)=>s+a[x],0),on=new Set();let end=0;
+    $('bd').innerHTML=`<div class="kc"><div class="sum" id="su"></div><div class="gr" style="--g:9px;grid-template-columns:repeat(3,minmax(0,1fr))">${a.map((v,j)=>`<button data-i="${j}">${v}<small>${LB[j%9]}</small></button>`).join('')}</div></div>`;const B=[...$('bd').querySelectorAll('button')];
+    const dr=()=>{const s=[...on].reduce((x,j)=>x+a[j],0);$('su').textContent=s+' z '+T;inf(s>T?`Za dużo o ${s-T} mln. Stuknij zaznaczoną kwotę, żeby ją odjąć.`:`Stukaj kwoty, aż ich suma wyniesie dokładnie ${T} mln.`,`Budżet ${i+1} z ${N}`);B.forEach((b,j)=>b.classList.toggle('z',on.has(j)));if(s===T&&!end){end=1;inf('Źródła równe wydatkom.');later(700,()=>++i<N?go():win(Math.max(1,3-hints)))}};
+    tapB(j=>{if(end)return;on.has(j)?on.delete(j):on.add(j);dr()});foot([['Podpowiedź',()=>{if(end)return;const bad=[...on].find(j=>!key.includes(j)),miss=key.find(j=>!on.has(j));if(bad!==undefined)on.delete(bad);else if(miss!==undefined)on.add(miss);hints++;dr()}]]);dr()};go()}
+
+/* 10. Komitet: ABCD */
+function abQ(){const n=fresh(1),q=n.length?pick(n):oldest(Q.filter(q=>q.t===1)),z=form(q);if(!S.q[q.id])S.q[q.id]=[0,S.t+10];z.k=z.o.indexOf(z.a);return z}
+function komitet(l){const N=8,need=Math.min(4+Math.floor(l/3),7);let i=0,good=0,h=1,sw=1;
+  const go=()=>{const q=abQ();save();let done_=0;inf(`Komitet da kredyt za ${need} dobrych odpowiedzi z ${N}.`,`Pytanie ${i+1} z ${N}, dobre: ${good}`);$('bd').innerHTML=`<div class="qz"><h2>${esc(q.q)}</h2>${q.o.map((x,k)=>`<button data-i="${k}">${'ABCD'[k]}. ${esc(x)}</button>`).join('')}<div id="wy"></div></div>`;const B=[...$('bd').querySelectorAll('button')];
+    const ft=()=>foot([...(h?[['50 na 50',()=>{h=0;sh([0,1,2,3].filter(k=>k!==q.k)).slice(0,2).forEach(k=>{B[k].disabled=true;B[k].style.opacity=.25});ft()}]]:[]),...(sw?[['Inne pytanie',()=>{sw=0;go()}]]:[])]);ft();
+    tapB((k,b)=>{if(done_||b.disabled)return;done_=1;const ok=k===q.k;if(ok)good++;mark(q,ok);save();B[q.k].classList.add('ok');if(!ok)b.classList.add('no');$('wy').innerHTML=`<div class="why">${esc(q.w)}</div>`;$('wy').scrollIntoView({block:'nearest'});foot([['Dalej',()=>++i<N?go():good>=need?win(good===N?3:good===N-1?2:1):lose(`${good} z ${N}. Komitet chciał ${need}.`)]])})};go()}
+
+/* 11. Neon: powtórz kolejność */
+function neon(l){const n=l<6?2:3,L=Math.min(3+Math.floor((l+1)/2),12);let hp=3,rd=0,seq=[],at=0,play_=1;const s=cell(n,n,n===2?150:108,12);grid(n,n,s,rg(n*n).map(i=>`<button data-i="${i}" aria-label="Neon ${i+1}" style="background:${HUE[i]};opacity:.42;border-radius:20px;transition:opacity .12s,transform .12s"></button>`).join(''),'',12);const B=[...$('bd').querySelectorAll('button')],lit=(i,t=300)=>{B[i].style.opacity=1;B[i].style.transform='scale(1.06)';later(t,()=>{B[i].style.opacity=.42;B[i].style.transform='none'})};
+  const show=()=>{play_=1;at=0;inf('Patrz, w jakiej kolejności zapalają się światła. Potem stuknij je tak samo.',`Patrz. Runda ${rd+1} z 3`);const g=Math.max(330,560-l*12),d0=rd||hp<3?700:l<3?1900:900;seq.forEach((x,k)=>later(d0+k*g,()=>lit(x,g*.62)));later(d0+seq.length*g,()=>{play_=0;inf('Stukaj światła w tej samej kolejności.',`Teraz Ty. Runda ${rd+1} z 3, pomyłki ${3-hp} z 3`)})};
+  const next_=()=>{const k=Math.max(2,L-2+rd);while(seq.length<k)seq.push(R()*n*n|0);show()};
+  tapB(i=>{if(play_)return;lit(i,170);if(i===seq[at]){if(++at===seq.length){play_=1;if(++rd<3)later(500,next_);else later(500,()=>win(hp))}}else{wys(B[i]);play_=1;if(!--hp)later(500,()=>lose('Trzy pomyłki. Spróbuj nucić kolejność.'));else{inf('Nie to światło. Zaraz pokażę kolejność jeszcze raz.');later(900,show)}}});foot([]);next_()}
+
+/* 12. Po kolei */
+function kolej(l){const N=2;let i=0,bad=0;const u=KO.map((_,k)=>k).filter(k=>!(S.ko||[]).includes(k)),p=sh(u.length>=N?u:rg(KO.length)).slice(0,N);S.ko=[...(u.length>=N?S.ko||[]:[]),...p];save();
+  const go=()=>{const z=KO[p[i]],t=z.slice(1),a=sh(rg(t.length));let at=0;const say=()=>inf('Stukaj w kolejności, od pierwszego do ostatniego.',`Lista ${i+1} z ${N}, teraz numer ${Math.min(at+1,t.length)}`);say();$('bd').innerHTML=`<div class="kol"><h2>${esc(z[0])}</h2>${a.map(k=>`<button data-i="${k}">${esc(t[k])}</button>`).join('')}</div>`;
+    tapB((k,b)=>{if(b.classList.contains('z'))return;if(k===at){b.classList.add('z');b.textContent=(at+1)+'. '+t[k];at++;say();if(at===t.length)later(900,()=>++i<N?go():win(bad<1?3:bad<4?2:1))}else{bad++;wys(b)}});foot([])};go()}
+
+const ic=s=>`<svg viewBox="0 0 60 60" aria-hidden="true">${s}</svg>`;
+/* opis w menu i warunek na trzy gwiazdki */
+const OP={kask:['Przelewaj kolory','cofaj jak najmniej'],plac:['Wypuść ciężarówki','bez żadnej stłuczki'],wyb:['Zbijaj grupy kolorów','zostaw mniej bloków, niż trzeba'],rury:['Podłącz prąd','obracaj bez zbędnych stuknięć'],kom:['Pytania ABCD','odpowiedz na wszystko dobrze'],grunt:['Omijaj niewypały','nie traf na żaden'],noc:['Zgaś światła','bez podpowiedzi i w niewielu ruchach'],bud:['Traf w sumę','bez podpowiedzi'],wyc:['Wybierz lepszą kartę','wszystkie karty dobrze'],pary:['Połącz pojęcia','zapamiętaj karty i rzadko się myl'],neon:['Zapamiętaj kolejność','bez pomyłki'],kol:['Ułóż od początku','bez pomyłki']};
+const MG=[
+['kask','Kaskada','#27506a',kaskada,'<path d="M8 8v32a9 9 0 0018 0V8M34 8v32a9 9 0 0018 0V8" fill="#ffffff30" stroke="#fff" stroke-width="3"/><path d="M10 30h14v10a7 7 0 01-14 0z" fill="#e9b63f"/><path d="M36 20h14v11H36z" fill="#d1495b"/><path d="M36 31h14v9a7 7 0 01-14 0z" fill="#2fa58f"/>'],
+['plac','Plac budowy','#b0492f',plac,'<rect x="6" y="8" width="30" height="13" rx="4" fill="#e9b63f"/><rect x="41" y="8" width="13" height="30" rx="4" fill="#f4efe4"/><rect x="6" y="27" width="13" height="26" rx="4" fill="#2fa58f"/><rect x="25" y="42" width="29" height="12" rx="4" fill="#4a7fd0"/>'],
+['wyb','Wyburzanie','#5b3a63',wyburz,'<rect x="7" y="7" width="21" height="21" rx="5" fill="#e9b63f"/><rect x="32" y="7" width="21" height="21" rx="5" fill="#d1495b"/><rect x="7" y="32" width="21" height="21" rx="5" fill="#d1495b"/><rect x="32" y="32" width="21" height="21" rx="5" fill="#d1495b"/>'],
+['rury','Przyłącza','#1f6b63',rury,'<path d="M6 16h22v28h26" fill="none" stroke="#e9b63f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="44" r="8" fill="#fff"/>'],
+['kom','Komitet ABCD','#0f4a3a',komitet,'<rect x="6" y="8" width="48" height="10" rx="5" fill="#ffffff55"/><rect x="6" y="22" width="48" height="10" rx="5" fill="#e9b63f"/><rect x="6" y="36" width="48" height="10" rx="5" fill="#ffffff55"/><rect x="6" y="50" width="30" height="6" rx="3" fill="#ffffff55"/>'],
+['grunt','Grunt','#7a5a34',grunt,'<rect x="6" y="6" width="48" height="48" rx="6" fill="#f4e6cf"/><path d="M6 30h48M30 6v48" stroke="#7a5a34" stroke-width="3"/><path d="M14 11v15M15 11l10 5-10 5" stroke="#b3372a" stroke-width="3" fill="#b3372a"/><path d="M42 36v12M38 40l4-4" stroke="#1c5fa8" stroke-width="4" fill="none"/>'],
+['noc','Nocna zmiana','#1b2f52',noc,'<rect x="12" y="4" width="36" height="52" rx="4" fill="#0d1a33"/><rect x="18" y="11" width="9" height="10" fill="#ffd884"/><rect x="33" y="11" width="9" height="10" fill="#ffffff2a"/><rect x="18" y="26" width="9" height="10" fill="#ffffff2a"/><rect x="33" y="26" width="9" height="10" fill="#ffd884"/><rect x="18" y="41" width="9" height="10" fill="#ffd884"/><rect x="33" y="41" width="9" height="10" fill="#ffffff2a"/>'],
+['bud','Domknij budżet','#a8472f',budzet,'<rect x="6" y="6" width="48" height="16" rx="5" fill="#fff"/><rect x="6" y="28" width="22" height="26" rx="5" fill="#e9b63f"/><rect x="32" y="28" width="22" height="26" rx="5" fill="#ffffff55"/>'],
+['wyc','Szybka wycena','#2c6e8f',wycena,'<path d="M30 8v42M14 16h32M20 52h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M6 34l8-18 8 18a8 8 0 01-16 0z" fill="#e9b63f"/><path d="M38 34l8-18 8 18a8 8 0 01-16 0z" fill="#d1495b"/>'],
+['pary','Pary','#8f3d4f',pary,'<rect x="8" y="10" width="26" height="36" rx="5" fill="#ffffff66" transform="rotate(-9 21 28)"/><rect x="25" y="13" width="27" height="38" rx="5" fill="#e9b63f" transform="rotate(8 38 32)"/>'],
+['neon','Neony','#40346b',neon,'<circle cx="18" cy="18" r="12" fill="#e9b63f"/><circle cx="43" cy="18" r="12" fill="#d1495b55"/><circle cx="18" cy="43" r="12" fill="#2fa58f55"/><circle cx="43" cy="43" r="12" fill="#4a7fd0"/>'],
+['kol','Po kolei','#3c6b45',kolej,'<rect x="6" y="40" width="14" height="14" rx="3" fill="#fff"/><rect x="23" y="25" width="14" height="29" rx="3" fill="#ffffff99"/><rect x="40" y="8" width="14" height="46" rx="3" fill="#e9b63f"/>']];
+const lev=k=>(S.mg&&S.mg[k])||[1,0],star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.6 7.1L12 17.6l-6.4 3.7 1.6-7.1L1.8 9.4 9 8.6z" fill="${on?'#e9b63f':'#dbe5df'}"/></svg>`;
+function menu(){rid++;G0=null;mode='mini';hide();cancelAnimationFrame(raf);raf=0;let e=$('mg');if(!e){e=document.createElement('div');e.id='mg';$('app').append(e)}e.style.setProperty('--mc','#0b2f25');const all=MG.reduce((a,g)=>a+lev(g[0])[1],0);
+  e.innerHTML=`<header><button id="mx">Miasto</button><b>Minigry</b><span>${all} ${pl(all,'gwiazdka','gwiazdki','gwiazdek')}</span></header><div id="mn">${MG.map((g,i)=>`<button id="m${i}" style="background:${g[2]}">${ic(g[4])}${g[1]}<small>${OP[g[0]][0]}</small><small>Poziom ${lev(g[0])[0]}</small></button>`).join('')}</div>`;
+  $('mx').onclick=()=>{rid++;$('mg').remove();city()};MG.forEach((g,i)=>$('m'+i).onclick=()=>play(g))}
+function play(g){rid++;G0=g;const l=lev(g[0])[0],e=$('mg');e.style.setProperty('--mc',g[2]);e.innerHTML=`<header><button id="mx">Wróć</button><b>${g[1]}</b><span>Poziom ${l}</span></header><div class="inf" id="inf"></div><div id="bd"></div><div id="ft"></div>`;$('mx').onclick=menu;$('ft').style.minHeight='52px';g[3](l)}
+function res(h){$('bd').onclick=null;$('ft').innerHTML='';const d=document.createElement('div');d.className='res';d.innerHTML=h;$('bd').append(d);later(350,()=>$('rg').onclick=()=>play(G0))}
+function win(s){s=cl(Math.round(s),1,3);const k=G0[0],[l,n]=lev(k),p=r1(cl(net()*.0025*s,.1*s,5*s));S.mg=S.mg||{};S.mg[k]=[l+1,n+s];S.k=r1(S.k+p);save();res(`${[1,2,3].map(i=>star(i<=s)).join('')}<h1>Poziom ${l} zrobiony</h1><p>${nf(p)} mln zł trafia do Twojego miasta.${s<3?` Na trzy gwiazdki: ${OP[k][1]}.`:''}</p><button class="go" id="rg">Poziom ${l+1}</button>`)}
+function lose(t){res(`<h1>Jeszcze raz?</h1><p>${esc(t)}</p><button class="go" id="rg">Zagraj ponownie</button>`)}
 
 /* ---- palec ---- */
 let drag=null;
-cv.addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='build'){if(free())tap()}else if(mode==='city'){drag={x:e.clientX,t:e.timeStamp};vs=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}}});
-cv.addEventListener('pointermove',e=>{if(!drag)return;const d=drag.x-e.clientX;drag.x=e.clientX;vs=d;scroll=cl(scroll+d,0,maxS());kick()});
-for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{drag=null;kick()});
-addEventListener('keydown',e=>{if(e.code==='Space'&&mode==='build'&&!e.repeat){e.preventDefault();tap()}});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='city'){drag={x:e.clientX,m:0};vs=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const d=drag.x-e.clientX;drag.x=e.clientX;drag.m+=Math.abs(d);vs=d;scroll=cl(scroll+d,0,maxS());kick()});
+cv.addEventListener('pointerup',e=>{const d=drag;drag=null;kick();if(d&&d.m<8&&mode==='city')tapCity(e.clientX)});cv.addEventListener('pointercancel',()=>{drag=null;kick()});
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('dblclick',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
-const ro=new ResizeObserver(resize);ro.observe(cv);resize();city();
+const ro=new ResizeObserver(resize);ro.observe(cv);resize();save();city();/*TEST*/
 if(document.fonts)document.fonts.ready.then(kick);
 /* ---- offline: strona leży w pamięci telefonu ---- */
 if('serviceWorker'in navigator&&/^(https:|http:)$/.test(location.protocol)&&window===window.top)

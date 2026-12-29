@@ -25,5 +25,5 @@ if (stare.length) { console.log('Wyrażenia, których nie wczyta iPhone sprzed i
 if (!v) { console.log(found.size === 1 ? 'Wszędzie wersja ' + [...found][0] + ', sw.js zna wszystkie moduły' : 'Różne wersje: ' + [...found].join(', ')); process.exit(found.size === 1 ? 0 : 1); }
 // „Co nowego” pokazuje się tylko przy wersjach, które mają wiersz na liście
 if (v && !fs.readFileSync(path.join(root, 'core/nowosci.js'), 'utf8').includes(`{v:'${v}'`)) console.log(`core/nowosci.js nie ma wiersza dla ${v}: dopisz, jeśli ktoś zobaczy w tej wersji coś nowego`);
-// angielska wersja (en/) powstaje z tych samych plików, więc po zmianie numeru składa się od nowa
-if (v && fs.existsSync(path.join(root, 'i18n/en.json'))) require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'en.js')], { stdio: 'inherit' });
+// Angielska wersja (en/) jest zamrożona na 1.48.0 i nie składa się już przy zmianie numeru. Ma własne kopie modułów, ale wspólny zapis fit.v1:
+// kto zmienia kształt danych, sprawdza, czy en/ dalej go czyta (tests/en-dane.js, tests/en-ekrany.js). Odmrożenie: node tools/en.js i brakujące teksty w i18n/en.json.

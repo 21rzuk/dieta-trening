@@ -23,22 +23,7 @@ await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),route=>{
   if(u.pathname.includes('5900512300108'))return json({status:1,product:P('5900512300108','Mleko łaciate 2%','Mlekpol',50,3.2,2,4.7,250)});
   return route.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'});
 });
-const aiReqs=[];let aiMode='ok';
-const AIOUT={items:[{name:'Jajko sadzone',grams:100,kcal:196,protein:13.6,fat:15,carbs:0.8},{name:'Chleb żytni',grams:70,kcal:170,protein:5.5,fat:1.2,carbs:33}],note:'Najmniej pewny jest tłuszcz do smażenia.'};
-await ctx.route(u=>u.hostname==='api.anthropic.com',route=>{const q=route.request(),cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'POST, OPTIONS'};
-  if(q.method()==='OPTIONS')return route.fulfill({status:204,headers:cors});
-  aiReqs.push({url:q.url(),h:q.headers(),body:q.postDataJSON()});
-  if(aiMode==='401')return route.fulfill({status:401,contentType:'application/json',headers:cors,body:JSON.stringify({type:'error',error:{type:'authentication_error',message:'invalid x-api-key'}})});
-  return route.fulfill({status:200,contentType:'application/json',headers:cors,body:JSON.stringify({id:'msg_test',type:'message',role:'assistant',model:'claude-opus-5-5',content:[{type:'text',text:JSON.stringify(AIOUT)}],stop_reason:'end_turn',stop_sequence:null,usage:{input_tokens:1800,output_tokens:900}})});
-});
 const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const PROMO={updated:D(0),sources:[{store:'Lidl',url:'https://www.lidl.pl/'}],items:[
-  {s:'Biedronka',n:'Jaja M, 30 szt.',cat:'nabiał',pr:14.99,u:'opak.',g:1500,off:20,from:D(-1),to:D(2),m:[143,12.5,9.7,0.7],k:['jaj']},
-  {s:'Lidl',n:'Filet z piersi kurczaka',cat:'mięso',pr:12.99,u:'kg',g:1000,off:47,from:D(0),to:D(3),cond:'z Lidl Plus',m:[110,23,1.5,0],k:['piers z kurcz','filet z kurcz']},
-  {s:'Lidl',n:'Banany',cat:'owoce',pr:2.99,u:'kg',g:1000,off:57,from:D(1),to:D(1),m:[89,1.1,0.3,23],k:['banan']},
-  {s:'Lidl',n:'Mleko UHT 3,2% 1 l',cat:'nabiał',pr:1.99,u:'szt.',g:1000,off:40,from:D(-1),to:D(2),m:[61,3.2,3.2,4.7],k:['mleko','mleka']},
-  {s:'Lidl',n:'Stara promocja',cat:'owoce',pr:1,u:'kg',from:D(-5),to:D(-1),k:['jablk']}]};
-await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(PROMO)}));
 await ctx.route(u=>/jsdelivr/.test(u.hostname),r=>{console.log('CDN requested (unexpected)');r.abort()});
 // Screen Wake Lock podstawiony, żeby sprawdzić, kiedy aplikacja trzyma ekran włączony
 await ctx.addInitScript(()=>{window.__wl=[];Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:async t=>{__wl.push('req:'+t);const o={released:false,async release(){o.released=true;__wl.push('rel')},addEventListener(){}};return o}}})});
@@ -92,22 +77,16 @@ ok(offCalls.length===n0&&(await pc.locator('#sheet h2').textContent()).replace(/
 await bc.close();
 await p.waitForTimeout(2800);await shot('07-diet');
 let d=await items();const today=Object.keys(d)[0];ok(d[today].items.length===3,'3 pozycje w dzienniku: '+d[today].items.map(i=>i.name).join(', '));
-const promo=async()=>{await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('#sheet [data-a=promos]')}; // promocje: z Ustawień albo spod listy zakupów
-await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=promoOn]');await p.waitForTimeout(300);
-await promo();ok(await p.locator('#sheet .card .row').count()===1,'promocje: zakładka Dla Ciebie (jajka; masło marki Mlekovita nie łapie promocji na mleko)');
-await tap('[data-a=promos][data-f=bialko]');ok((await p.locator('#sheet .card .row').first().innerText()).replace(/\u00a0/g,' ').includes('kurczaka'),'promocje: najtańsze białko na górze');await shot('07b-promos');
-await tap('[data-a=promos][data-f=all]');ok(await p.locator('#sheet .card .row').count()===4,'promocje: przeterminowane ukryte, przyszłe widoczne');await tap('[data-a=close]');
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','piers kurcz');{const w=(await p.locator('#fl .row small').first().innerText()).replace(/\u00a0/g,' '),g=(await p.locator('#fl .qadd').first().getAttribute('aria-label')).match(/[\d,]+ g/)[0];ok(w.startsWith(g+' · ')&&/^[\d,]+ g · \d+ kcal$/.test(w)&&await p.locator('#fl .row').first().locator('small').count()===1,'wiersz szukania mówi tylko to, co doda plus: '+w)}
 await p.fill('#q','zolty');ok((await p.locator('#fl .row').first().innerText()).replace(/\u00a0/g,' ').includes('żółty'),'szukanie bez polskich znaków');
-await p.fill('#q','skyr mlekovita');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});ok(!(await p.locator('#fl').innerText()).includes('Promocja'),'promocja na mleko nie przykleja się do marki Mlekovita');
-await p.fill('#q','mleko');ok(!(await p.locator('#fl').innerText()).includes('Promocja'),'przy szukaniu bez cen z gazetek, są w Zakupach');await tap('[data-a=close]');
+await p.fill('#q','skyr mlekovita');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});await tap('[data-a=close]');
 // 4b. ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, z porcją z ostatniego razu; dodanie jednym dotknięciem
 await tap('[data-a=add][data-m="3"]');const r0=(await p.locator('#fl .row').first().innerText()).replace(/\u00a0/g,' ');
 ok(r0.includes('Skyr')&&r0.replace(/\u00a0/g,' ').includes('150 g · '),'ostatnio jedzone: w Przekąskach najpierw skyr, z porcją 150 g');
 await tap('#fl [data-a=quick]');await p.waitForTimeout(200);d=await items();
 ok(d[today].items.length===4&&await p.locator('#sheet').isVisible()&&await p.locator('#fl .row.qa pas-n').count()===1,'szybkie dodanie: pozycja w dzienniku, lista zostaje otwarta, w miejscu „+” gramy do przesuwania');await shot('07c-quick');
 await p.locator('#toast button').click();await p.waitForTimeout(150);d=await items();ok(d[today].items.length===3&&await p.locator('#fl pas-n').count()===0,'szybkie dodanie: Cofnij usuwa pozycję');await tap('[data-a=close]');
-// 4c. ulubione: gwiazdka w arkuszu porcji, lista Ulubione na górze, szybkie dodanie, promocje na ulubione
+// 4c. ulubione: gwiazdka w arkuszu porcji, lista Ulubione na górze, szybkie dodanie
 await tap('[data-a=add][data-m="0"]');await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
 
 await p.fill('#q','skyr');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
@@ -121,12 +100,9 @@ ok(dq.length===d0+1&&lq.name===favName&&lq.meal===1&&lq.g>0,'ulubiony produkt do
 await p.locator('#toast button').click();await p.waitForTimeout(150);ok((await items())[today].items.length===d0,'Cofnij usuwa szybko dodany ulubiony');
 await p.fill('#q','sky');ok((await p.locator('#fl .row').first().textContent()).includes(favName)&&await p.locator('#fl .row').first().locator('.st').count()===1,'w wyszukiwaniu ulubione są pierwsze');
 await p.fill('#q','banan');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');await tap('#sheet [data-a=fav]');await tap('[data-a=close]');
-await promo();await tap('#sheet [data-a=promos][data-f=dla]');
-ok(await p.locator('#sheet .card .row').count()===2&&(await p.locator('#sheet .card .row').first().textContent()).includes('Banany')&&(await p.locator('#sheet .card .row').first().textContent()).includes('pasuje do ulubionych')&&await p.locator('#sheet .card .row').first().locator('.st').count()===1,'promocja na ulubiony produkt na górze Dla Ciebie, z gwiazdką');await shot('07f-promo-fav');await tap('[data-a=close]');
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','banan');await p.locator('#fl .row').first().locator('[data-a=pick]').click();await p.waitForSelector('#g');
 ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='true','ulubiony produkt ma zaznaczoną gwiazdkę');await tap('#sheet [data-a=fav]');
 ok(await p.getAttribute('#sheet [data-a=fav]','aria-pressed')==='false'&&!/ulubion/.test(await p.locator('#toast span').textContent()),'druga gwiazdka usuwa z ulubionych, bez komunikatu na gramach');await tap('[data-a=close]');
-await promo();await tap('#sheet [data-a=promos][data-f=dla]');ok(await p.locator('#sheet .card .row').count()===1,'po usunięciu z ulubionych promocja znika z Dla Ciebie');await tap('[data-a=close]');
 // 4d. przygotowanie: typowy czas i temperatura przy produkcie i w liście posiłków; własny sposób z opakowania ma pierwszeństwo
 const nbs=x=>String(x).replace(/\u00a0/g,' '),CH='Pierś z kurczaka surowa',chRow=()=>p.locator('[data-a=editItem]',{hasText:CH});
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','pierś z kurczaka surowa');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
@@ -146,7 +122,7 @@ ok(await p.locator('#sheet .prep').count()===0,'produkt bez gotowania (banan): a
 await tap('[data-t=trening]');await shot('08-pusto');await tap('.tr-gp');await tap('[data-a=trPlus]');await tap('[data-a=presets]');await shot('08a-packs');await tap('#sheet [data-a=addPack][data-i="0"]');
 ok(/^push$/i.test(await p.locator('.plk h2').textContent()),'po dodaniu planu na plakacie stoi jego pierwszy trening');
 await p.evaluate(()=>{const s=JSON.parse(localStorage['fit.v1']);for(const k in s.routines)if(/^Całe ciało/.test(s.routines[k].name))delete s.routines[k];localStorage['fit.v1']=JSON.stringify(s)});await p.reload();await p.waitForTimeout(500);await tap('[data-t=trening]');
-const plan=n=>p.locator('.plb button',{hasText:n}).click();ok(await p.locator('.plb [data-a=trSel]:not([data-id=cardio])').count()===4&&await p.locator('.dk [data-a=start]').count()===1,'gotowy plan dodaje 4 treningi, a na plakacie jest jeden');await shot('08b-plans');await plan('Push');ok(/push/i.test(await p.locator('.plk h2').textContent()),'stuknięcie planu w pasku pokazuje go na plakacie');await tap('[data-a=start][data-id]');
+const plan=async n=>{const x=p.locator('.plb button',{hasText:n});if(await x.getAttribute('aria-pressed')!=='true')await x.click()};ok(await p.locator('.plb [data-a=trSel]:not([data-id=cardio])').count()===4&&await p.locator('.dk [data-a=start]').count()===1,'gotowy plan dodaje 4 treningi, a na plakacie jest jeden');await shot('08b-plans');await plan('Push');ok(/push/i.test(await p.locator('.plk h2').textContent()),'stuknięcie planu w pasku pokazuje go na plakacie');await tap('[data-a=start][data-id]');
 ok(await p.locator('.ex').count()===1&&(await p.locator('.sk [data-p=r]').allTextContents()).join()==='5,5,5,5'&&await p.locator('.exz').count()>=3,'otwarte jest tylko pierwsze ćwiczenie: cztery serie po 5 z planu, reszta to po jednym wierszu');
 await p.locator('[data-a=tick]').click();ok(await p.locator('.sk.ok').count()===0&&(await p.locator('#toast').textContent()).includes('Ustaw ciężar'),'ława bez kilogramów: prośba o ciężar zamiast serii „masa ciała”');
 await p.locator('input[data-f=w]').fill('80');await p.locator('[data-a=tick]').click();
@@ -299,29 +275,10 @@ ok(st&&st.end===t5+12e4&&st.ex[0].sets.length===2&&(await p.locator('#toast').te
 await tap('#toast button');await p.waitForTimeout(200);ok(await p.locator('[data-a=finish]').count()===1&&await p.locator('.sk.ok').count()===2,'Cofnij przywraca otwarty trening');
 await p.reload();await p.waitForTimeout(600);ok(await p.locator('[data-a=finish]').count()===1,'po Cofnij trening zostaje otwarty także po ponownym otwarciu aplikacji');
 await koniec();await p.waitForTimeout(300);ok((await p.locator('#sheet .stat b').first().textContent())==='62'&&!('keep' in await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).workouts.st1)),'Zakończ długo po ostatniej serii: czas treningu liczony do niej (62 min)');await tap('[data-a=close]');
-// 12. makro ze zdjęcia lub opisu (Claude podstawiony)
-await tap('[data-t=dieta]');await tap('[data-a=add][data-m="2"]');
-ok(await p.locator('#sheet [data-a=ai]').count()===0,'AI bez klucza: w Dodaj nie ma „Zdjęcie lub opis”');await tap('#sheet [data-a=close]');
-await tap('[data-a=settings]');await tap('[data-a=settings][data-s=info]');await tap('[data-a=settings][data-s=zaaw]');await tap('[data-a=aiOn]');
-const KEY='sk-ant-test-'+'0'.repeat(24);await p.fill('#aik',KEY);await tap('[data-a=aiSave]');
-ok(!(await p.evaluate(k=>(localStorage.getItem('fit.v1')||'').includes(k),KEY))&&(await p.evaluate(()=>JSON.parse(localStorage.getItem('fit.ai')).model))==='claude-opus-5-5','klucz API tylko w fit.ai, nie w danych ani kopii; domyślnie Opus 5.5');
-await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.fill('#ait','2 jajka sadzone i kromka chleba');await tap('[data-a=aiGo]');
-await p.waitForSelector('#aitot',{timeout:20000});const rq=aiReqs[aiReqs.length-1];
-ok(rq&&/\/v1\/messages/.test(rq.url)&&rq.h['authorization']==='Bearer '+KEY&&(rq.h['anthropic-beta']||'').includes('server-side-fallback-2026-07-01')&&rq.h['anthropic-dangerous-direct-browser-access']==='true','AI: zapytanie przez SDK z kluczem i fallbackiem');
-ok(rq&&rq.body.model==='claude-opus-5-5'&&rq.body.fallbacks==='default'&&rq.body.output_config.format.type==='json_schema'&&rq.body.output_config.effort==='medium'&&rq.body.messages[0].content[0].text.includes('jajka')&&!('thinking' in rq.body),'AI: model, wynik w schemacie JSON, effort medium, opis w treści');
-ok(await p.locator('#sheet [data-ai]').count()===2&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('366 kcal')&&(await p.locator('#sheet').innerText()).replace(/\u00a0/g,' ').includes('ok. 0,03 USD'),'AI: wynik z dwiema pozycjami, sumą i kosztem');
-await p.locator('#sheet [data-ai="1"]').fill('140');ok((await p.locator('#air1').innerText()).replace(/\u00a0/g,' ').startsWith('340 kcal')&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('536 kcal'),'AI: zmiana gramów przelicza pozycję i sumę');await shot('19-ai-result');
-{const q=await p.locator('#sheet [data-k=ai][data-i="1"]').boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2,bok=async n=>{const d=n*12+Math.sign(n)*5;await p.mouse.move(x,y);await p.mouse.down();for(let j=1;j<=8;j++)await p.mouse.move(x+d*j/8,y);await p.mouse.up();await p.waitForTimeout(80);return[await p.locator('#sheet [data-ai="1"]').inputValue(),(await p.locator('#air1').innerText()).replace(/\u00a0/g,' ')]};
-const a=await bok(2),b=await bok(-2);ok(a[0]==='160'&&a[1].startsWith('389 kcal')&&b[0]==='140'&&b[1].startsWith('340 kcal'),'AI: gramy palcem w bok przeliczają pozycję: '+[a,b].join(' | '))}
-await tap('#sheet [data-a=aiDrop][data-i="0"]');ok(await p.locator('#sheet [data-ai]').count()===1&&(await p.locator('#aitot').innerText()).replace(/\u00a0/g,' ').includes('340 kcal'),'AI: usunięcie pozycji');
-await tap('[data-a=aiAdd]');ok(await p.locator('[data-a=editItem]',{hasText:'Chleb żytni'}).count()===1&&(await p.locator('.row.it',{hasText:'Chleb żytni'}).locator('pas-n').innerText()).replace(/\s+/g,' ').includes('140 g'),'AI: pozycja trafia do Kolacji z poprawionymi gramami');
-const big=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=3000;c.height=2000;const x=c.getContext('2d');x.fillStyle='#e8d5b0';x.fillRect(0,0,3000,2000);x.fillStyle='#c0392b';x.beginPath();x.arc(1500,1000,700,0,7);x.fill();return c.toDataURL('image/jpeg',.8).split(',')[1]});
-await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.setInputFiles('#aif',{name:'talerz.jpg',mimeType:'image/jpeg',buffer:Buffer.from(big,'base64')});await p.waitForTimeout(300);
-ok(await p.locator('#aip').isVisible(),'AI: podgląd wybranego zdjęcia');await shot('18-ai-sheet');await tap('[data-a=aiGo]');await p.waitForSelector('#aitot',{timeout:20000});
-const im=aiReqs[aiReqs.length-1].body.messages[0].content[0],dim=im.type==='image'?await p.evaluate(async d=>{const i=new Image();i.src='data:image/jpeg;base64,'+d;await i.decode();return[i.naturalWidth,i.naturalHeight]},im.source.data):[0,0];
-ok(im.type==='image'&&im.source.media_type==='image/jpeg'&&dim[0]===1280&&dim[1]===853,'AI: zdjęcie zmniejszone do 1280 px i wysłane jako JPEG ('+dim.join('×')+')');await tap('[data-a=close]');
-aiMode='401';await tap('[data-a=add][data-m="2"]');await tap('[data-a=ai]');await p.fill('#ait','banan');await tap('[data-a=aiGo]');
-await p.waitForFunction(()=>/Klucz API nie działa/.test((document.querySelector('#aist')||{}).textContent||''),null,{timeout:20000}).then(()=>ok(true,'AI: zły klucz daje jasny komunikat'),()=>ok(false,'AI: zły klucz daje jasny komunikat'));await tap('[data-a=close]');aiMode='ok';for(let i=errs.length-1;i>=0;i--)if(/status of 401/.test(errs[i]))errs.splice(i,1); // 401 był celowy
+// 12. klucz API z wersji do 1.47.0 znika przy starcie, a w Dodaj nie ma po nim śladu
+await p.evaluate(()=>localStorage.setItem('fit.ai','{"key":"sk-ant-atrapa"}'));await p.reload();await p.waitForTimeout(600);
+ok(await p.evaluate(()=>localStorage.getItem('fit.ai'))===null,'stary klucz API usunięty z telefonu przy starcie');
+await tap('[data-t=dieta]');await tap('[data-a=add][data-m="2"]');ok(!/klucz|Zdjęcie lub opis/i.test(await p.locator('#sheet').innerText()),'w Dodaj nie ma makro na kluczu');await tap('#sheet [data-a=close]');
 const nonGray=[]; // wygląd 1.6.0: czerń, biel i szarości, bez żadnego koloru
 for(const t of ['trening','dieta','postep']){await tap(t==='postep'?'[data-a=kal]':`[data-t=${t}]`);await p.waitForTimeout(200);
   nonGray.push(...await p.evaluate(()=>{const out=[],rx=/rgba?\(([^)]+)\)/g;

@@ -1,15 +1,15 @@
 /* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
-import {S,wsorted} from '../core/state.js?v=1.47.0';
-import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.47.0';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.47.0';
-import {label,prosto,setTxt} from '../core/plyty.js?v=1.47.0';
-import {albumOf,count} from './albumy.js?v=1.47.0';
-import {pas} from './pas.js?v=1.47.0';
-import {para} from '../core/superseria.js?v=1.47.0';
-import {ileNie} from '../core/niezrobione.js?v=1.47.0';
-import {klocek} from './klocki.js?v=1.47.0';
+import {S,wsorted} from '../core/state.js?v=1.51.1';
+import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.51.1';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.51.1';
+import {label,prosto,setTxt} from '../core/plyty.js?v=1.51.1';
+import {albumOf,count} from './albumy.js?v=1.51.1';
+import {pas} from './pas.js?v=1.51.1';
+import {para} from '../core/superseria.js?v=1.51.1';
+import {ileNie} from '../core/niezrobione.js?v=1.51.1';
+import {klocek} from './klocki.js?v=1.51.1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
@@ -53,18 +53,18 @@ function plakatC(now){ // basen albo inne cardio: minuty i zapis są na pulpicie
 /* gotowe plany: ile dni, nazwa i które to dni; jedno stuknięcie dodaje plan i stawia na plakacie jego pierwszy trening. Bez planów (od = dzisiejszy dzień tygodnia) plan zaczyna się dziś */
 export const gotowe=(ile,od)=>PACKO.slice(0,ile).map((i,n)=>{const p=PACKS[i],D=packD(p,od);return`<button class="tr-gp" data-a="addPack" data-i="${i}"><i>${p.ile}</i><span><b>${esc(p.name)}</b><small>${n?'':'najprostszy · '}${D[0]==null?'po kolei, bez stałych dni':D.map(d=>d===od?'dziś':WD[d].toLowerCase()).join(', ')}</small></span></button>`}).join('');
 /* pulpit: wszystko, czego się używa, stoi na dole w zasięgu kciuka (Start albo minuty i zapis, pod nim dni). Trzyma się nad nawigacją, dopóki widać plakat (position:sticky), a przy Progresie i Historii odjeżdża razem z nim. */
-const pulpit=(x,sel,min,dni,mow)=>`<div class="dk">`+(x?`<div class="pls"><button class="btn" data-a="start" data-id="${esc(x.id)}"${x.ex.length?'':' disabled'}>Start</button>${mow}</div>`:sel==='cardio'?(n=>`<div class="pls row qa it">${pas('min',min(n),'min')}<button class="btn" data-a="cQuick" data-n="${esc(n)}">Zapisz</button></div>`)(cardioN()):`<div class="pls"><button class="btn b2" data-a="zpNew">Mam swój plan</button><button class="btn b2" data-a="start">Bez planu</button>${mow}</div>`)+dni+`</div>`;
-export function gora(sel,min,gear,on,cicho,mow='',zap){ // czarny pas: tytuł, plakat wybranego treningu i pulpit z paskiem planów
+const pulpit=(x,sel,min,dni,mow,zw)=>`<div class="dk${zw?' zw':''}">`+(zw?'':x?`<div class="pls"><button class="btn" data-a="start" data-id="${esc(x.id)}"${x.ex.length?'':' disabled'}>Start</button>${mow}</div>`:sel==='cardio'?(n=>`<div class="pls row qa it">${pas('min',min(n),'min')}<button class="btn" data-a="cQuick" data-n="${esc(n)}">Zapisz</button></div>`)(cardioN()):`<div class="pls"><button class="btn b2" data-a="zpNew">Mam swój plan</button><button class="btn b2" data-a="start">Bez planu</button>${mow}</div>`)+dni+`</div>`;
+export function gora(sel,min,gear,on,cicho,mow='',zap,zw){ // czarny pas: tytuł, plakat wybranego treningu i pulpit z paskiem planów; zw: plan, którego pasek jest zwinięty
   const rs=plany(),now=new Date().getDay(),ms=new Set(missed().map(x=>x.id)),ch=cHabit(),cd=cardios(),ct=cd.some(w=>w.date===today());
-  const sam=sel==='cardio'?!cd.length:!rs.some(x=>x.id===sel);if(sam)sel=domyslny(rs);
-  const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id}" class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${esc(n)}${done?'<span class="vh">, zrobiony w tym tygodniu</span>':miss?'<span class="vh">, do nadrobienia</span>':''}</button>`;
+  const sam=sel==='cardio'?!cd.length:!rs.some(x=>x.id===sel);if(sam)sel=domyslny(rs);const zwi=!!sel&&zw===sel; // zwinięty: żaden dzień nie jest już biały (aria-expanded mówi, który stoi na plakacie), a „Start” zostaje jako mały przycisk na końcu rzędu dni
+  const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id&&!zwi}"${sel===id?` aria-expanded="${!zwi}"`:''} class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${esc(n)}${done?'<span class="vh">, zrobiony w tym tygodniu</span>':miss?'<span class="vh">, do nadrobienia</span>':''}</button>`;
   const T=rs.map(x=>({w:wkP(x),h:tab(x.id,x.d===now?'Dziś':x.d!=null?WD[x.d]:'Plan',x.name,doneWk(x.name),ms.has(x.id))}));
   if(cd.length)T.push( /* basen ma jedno miejsce: przed pierwszym wpisem odnośnik niżej, potem zakładkę */{w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d===now?'Dziś':WD[ch.d]:'Cardio',ch?ch.name:'Basen',ch?doneC():ct,false)});
   const x=rs.find(x=>x.id===sel);
   return`<div class="band tr"><div class="bar"><h1 style="text-align:left;padding-left:4px">Trening</h1>${gear}</div>`+
     (x?plakat(x,now,on,cicho,dzis(x,zap,sam)):sel==='cardio'?plakatC(now):`<div class="plk">${(z=>z?zrob(z):'')(dzis(null,zap))}<h2 class="dl">Wybierz plan</h2><p class="plo">Szlif policzy ciężary na każdy następny raz.</p></div><div class="tr-gps">${gotowe(3,now)}</div>`)+
     `<div class="plf">${x||sel==='cardio'?'<button class="plw" data-a="start">Bez planu</button>':''}${cd.length?'':'<button class="plw" data-a="cardio">Basen albo cardio</button>'}</div>`+
-    pulpit(x,sel,min,T.length?`<div class="plb">${T.sort((a,b)=>a.w-b.w).map(t=>t.h).join('')}<button data-a="trPlus" class="pl1" aria-label="Dodaj plan">${PLUS}</button></div>`:'',mow)+`</div>`}
+    pulpit(x,sel,min,T.length?`<div class="dnr"><div class="plb">${T.sort((a,b)=>a.w-b.w).map(t=>t.h).join('')}</div>${zwi&&x&&x.ex.length?`<button data-a="start" data-id="${esc(x.id)}" class="pl1 pst">Start</button>`:`<button data-a="trPlus" class="pl1" aria-label="Dodaj plan">${PLUS}</button>`}</div>`:'',mow,!!T.length&&zwi)+`</div>`}
 const doneC=()=>cardios().some(w=>w.date>=monday());
 
 /* ---------- progres: najpierw główne boje ---------- */
@@ -107,7 +107,7 @@ export function historiaAll(){return zPlyt(()=>{const g={};for(const w of wsorte
 /* ---------- plakat przesuwany w bok: następny albo poprzedni dzień, bez sięgania do paska ---------- */
 export function bokInit(wybierz){let g=null;
   const dni=()=>[...document.querySelectorAll('.plb [data-a=trSel]')],cicho=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  addEventListener('touchstart',e=>{const p=e.target.closest&&e.target.closest('.plk');g=null;if(!p||e.touches.length>1||e.target.closest('.klu,.klp,pas-n'))return;const t=e.touches[0],D=dni(),i=D.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(t.clientX<24||i<0)return;g={p,x:t.clientX,y:t.clientY,i,D,os:0,dx:0}},{passive:true});
+  addEventListener('touchstart',e=>{const p=e.target.closest&&e.target.closest('.plk');g=null;if(!p||e.touches.length>1||e.target.closest('.klu,.klp,pas-n'))return;const t=e.touches[0],D=dni(),i=D.findIndex(b=>b.hasAttribute('aria-expanded'));if(t.clientX<24||i<0)return;g={p,x:t.clientX,y:t.clientY,i,D,os:0,dx:0}},{passive:true});
   addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;if(!g.os){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)<1.3*Math.abs(dy)){g=null;return}g.os=1}
     g.dx=dx;g.n=g.i+(dx<0?1:-1);g.p.style.transform=`translateX(${g.D[g.n]?dx:dx/5}px)`;g.D.forEach((b,k)=>b.classList.toggle('nad',k===g.n&&Math.abs(dx)>=64))},{passive:true});
   const koniec=ok=>{const o=g;g=null;if(!o||!o.os)return;o.D.forEach(b=>b.classList.remove('nad'));const b=o.D[o.n],s=Math.sign(o.dx);

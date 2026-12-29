@@ -1,5 +1,5 @@
 // Test: ekran powitalny bez pytań (dwa przyciski), krótki ekran celu (cel, płeć, przedział wieku, waga; wzrost tylko przy niskiej wadze), osoba poniżej 18 lat,
-// własna liczba kalorii, dwie liczby w Ustawieniach, nowy plan bez „do nadrobienia” w pierwszym tygodniu, promocje domyślnie wyłączone, makro ze zdjęcia schowane bez klucza,
+// własna liczba kalorii, dwie liczby w Ustawieniach, nowy plan bez „do nadrobienia” w pierwszym tygodniu,
 // podgląd ekranu powitalnego z O aplikacji bez zapisu, pasmo kalorii i widełki białka, ciąża i karmienie, granice własnego celu, przegląd celu co 4 tygodnie.
 // Dane są wymyślone. 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/powitanie.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
@@ -16,7 +16,6 @@ const mk=async(time)=>{const ctx=await b.newContext({viewport:{width:390,height:
   if(time)await ctx.clock.setFixedTime(time);
   await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'}));
   const T=time||new Date(),D=n=>{const d=new Date(T);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-  await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({updated:D(0),sources:[],items:[{s:'Lidl',n:'Filet z piersi kurczaka',cat:'mięso',pr:12.99,u:'kg',g:1000,off:47,from:D(0),to:D(3),m:[110,23,1.5,0],k:['piers z kurcz']}]})}));
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
   return{ctx,p}};
 const helpers=p=>({tap:require('./stuk')(p),title:async()=>nbs(await p.locator('#sheet .top h2').first().textContent()).toLowerCase(),
@@ -103,7 +102,7 @@ await tap('[data-a=calcSave]');await p.waitForTimeout(200);
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('#sheet .top [data-a=settings]');await p.waitForTimeout(100);ok((await title())==='ustawienia','strzałka Wróć prowadzi do menu Ustawień');
 await ctx.close()}
 
-// 2. bez celu kalorii (tylko zjedzone), „Zacznij trening”, promocje wyłączone, „Zdjęcie lub opis” schowane do czasu wpisania klucza
+// 2. bez celu kalorii (tylko zjedzone), „Zacznij trening”
 {const{ctx,p}=await mk();const{tap,title,open,sheet,st,shot}=helpers(p);
 await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
 await tap('[data-a=obGo][data-t=trening]');await p.waitForTimeout(250);
@@ -113,7 +112,7 @@ await shot('62-trening-pusty');await tap('#nav [data-t=dieta]');await p.waitForT
 await shot('63-bez-celu');
 await tap('[data-a=kal]');await p.waitForTimeout(200);ok(!/kalori/i.test(nbs(await p.locator('#sheet').textContent())),'Kalendarz bez celu: nic o kaloriach');await p.locator('#sheet .top [data-a=close]').click();await p.waitForTimeout(150);
 await tap('[data-a=tab][data-t=dieta]');await p.waitForTimeout(150);
-await p.waitForTimeout(400);ok(await p.locator('.sec h2',{hasText:'Promocje'}).count()===0,'nowa osoba: bez karty promocji w Diecie');
+await p.waitForTimeout(400);
 await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);
 ok(await p.locator('#sheet [data-a=ai]').count()===0&&await p.locator('#sheet [data-a=skan]').count()===1,'Dodaj: tylko „Skanuj kod lub paragon”, bez „Zdjęcie lub opis”');
 await shot('64-dodaj-bez-ai');await tap('#sheet [data-a=close]');
@@ -122,17 +121,11 @@ const m=await sheet();ok(['Dieta','Dane','O aplikacji'].every(x=>m.includes(x))&
 ok(m.includes('Bez celu kalorii'),'menu Ustawień: Dieta bez celu kalorii');
 await shot('65-ustawienia');
 await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
-ok(await p.locator('#sheet #aik,#sheet [data-a=aiOn]').count()===0&&await p.locator('#sheet [data-a=promoOn]').count()===1,'Dieta: promocje do włączenia, bez klucza API');
+ok(!/promocj|gazet|klucz/i.test(await sheet()),'Dieta: sam cel, bez cen z gazetek i klucza API');
 ok(await p.locator('#sheet #sk').count()===0&&/Cel kalorii\s*Bez celu/.test(await sheet()),'Dieta: bez celu jeden wiersz „Bez celu”, bez pustych pól');
 await shot('66-ustawienia-dieta');
-await tap('#sheet .top [data-a=settings]');await tap('[data-a=settings][data-s=info]');ok(!/klucz|uwagi/i.test(await sheet()),'O aplikacji: bez klucza i strony na uwagi, jest „Dla zaawansowanych”');await tap('[data-a=settings][data-s=zaaw]');await p.waitForTimeout(150);await shot('66-zaawansowane');
-await tap('[data-a=aiOn]');await p.waitForTimeout(150);ok(await p.locator('#sheet #aik').count()===1,'„Makro ze zdjęcia” pokazuje pole klucza API');await tap('#sheet .top [data-a=settings]');ok(await p.locator('#sheet [data-a=aiOn]').count()===1,'strzałka wraca o jeden arkusz');await tap('[data-a=aiOn]');
-await p.fill('#aik','sk-ant-test-'+'0'.repeat(24));await tap('[data-a=aiSave]');await p.waitForTimeout(150);
-await tap('[data-a=add][data-m="0"]');await p.waitForTimeout(150);ok(await p.locator('#sheet [data-a=ai]').count()===1,'z kluczem „Zdjęcie lub opis” wraca do Dodaj');await tap('#sheet [data-a=close]');
-await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=promoOn]');await p.waitForTimeout(300);
-ok((await st()).settings.promo===1&&await p.locator('.sec h2',{hasText:'Promocje'}).count()===0,'włączone w Ustawieniach promocje nie zajmują miejsca na Diecie');
-await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('#sheet [data-a=promoOff]');await p.waitForTimeout(200);
-ok((await st()).settings.promo===0&&(await title())==='dieta','„Ukryj” wyłącza promocje i zostawia sekcję Dieta otwartą');
+await tap('#sheet .top [data-a=settings]');await tap('[data-a=settings][data-s=info]');ok(!/klucz|uwagi/i.test(await sheet()),'O aplikacji: bez klucza i strony na uwagi, jest „Dla zaawansowanych”');await tap('[data-a=settings][data-s=uwagi]');await p.waitForTimeout(150);ok(await p.locator('#uwadr').count()===1,'„Dla zaawansowanych” otwiera stronę na uwagi');await tap('#sheet .top [data-a=settings]');ok((await title())==='o aplikacji','strzałka wraca do O aplikacji');await tap('#sheet [data-a=close]');
+await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
 // własna liczba: z ekranu celu do Ustawień, potem z powrotem bez celu (puste pola)
 await tap('#sheet [data-a=close]');await p.waitForTimeout(150);
 await tap('.sum .setg');await p.waitForTimeout(150);await tap('#obs');await p.waitForTimeout(150);ok((await title())==='cel kalorii'&&await p.inputValue('#sk')===''&&await p.locator('#obw,[data-a=celN]').count()===0,'„Mam swoją liczbę” prowadzi do jednej dużej liczby');
@@ -147,7 +140,6 @@ ok((await st()).settings.kcal===1000&&(await tos(p)).includes('Cel: 1000 kcal. P
 await tap('.sum .ring');await tap('[data-a=celN]');await p.waitForTimeout(200);
 {const s=await st();ok(nbs(await p.locator('.sum').textContent()).includes('kcal zjedzone')&&s.settings.kcal===0&&s.settings.p===0&&s.settings.f===0&&s.settings.c===0,'„Bez celu”: znowu same zjedzone kalorie')}
 await tap('#toast button');await p.waitForTimeout(150);ok((await st()).settings.kcal===1000,'„Cofnij” przywraca cel');
-await p.evaluate(()=>localStorage.removeItem('fit.ai'));
 await ctx.close()}
 
 // 2b. cel z makro wpisanym ręcznie w starszej wersji: zapis bez zmian go nie rusza, zmiana kalorii liczy resztę od nowa
@@ -196,14 +188,14 @@ await tap(wyb(p,'goal','red'));await tap(wyb(p,'sex','K'));await tap(wyb(p,'age'
 await tap('[data-a=calcSave]');await p.waitForTimeout(250);po+=await tos(p)+nbs(await p.locator('.sum').textContent());
 ok(!(await open())&&k>1200&&/Goal/i.test(po)&&po.includes('kcal to goal')&&!/[ąćęłńóśźż]|\bcel\b/i.test(po.replace('Wersja polska','')),'po angielsku: cel policzony ('+k+' kcal) i zapisany, żadnego polskiego słowa '+(po.match(/.{0,30}[ąćęłńóśźż].{0,30}/i)||''));await ctx.close()}
 
-// 5. osoba z danymi sprzed 1.16.0: bez ekranu powitalnego i bez okna z zastrzeżeniem; promocje zostają włączone
+// 5. osoba z danymi sprzed 1.16.0: bez ekranu powitalnego i bez okna z zastrzeżeniem, a zapamiętane ceny z gazetek i klucz API znikają
 {const{ctx,p}=await mk();const{title,open,st}=helpers(p);
 const D0=new Date(),k=D0.getFullYear()+'-'+String(D0.getMonth()+1).padStart(2,'0')+'-'+String(D0.getDate()).padStart(2,'0');
-await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify({settings:{kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1},days:{[k]:{id:k,items:[{id:'a',meal:0,name:'Skyr naturalny',g:150,kcal:96,p:18,f:0,c:6}]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}));
+await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1')){localStorage.setItem('fit.v1',s);localStorage.setItem('fit.promo','{"items":[]}');localStorage.setItem('fit.ai','{"key":"sk-ant-atrapa"}')}},JSON.stringify({settings:{kcal:2500,p:160,f:80,c:280,rest:90,restM:150,awake:1,promo:1},days:{[k]:{id:k,items:[{id:'a',meal:0,name:'Skyr naturalny',g:150,kcal:96,p:18,f:0,c:6}]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}));
 await p.goto('http://localhost:8123/');await p.waitForTimeout(800);
 ok(!(await open()),'dane sprzed 1.16.0: żadnego okna na starcie, zastrzeżenie jest w Ustawieniach');
 {const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('2404kcal do celu')&&sum.includes('18 / 160 g'),'osoba z zapisanym celem 2500 kcal (sprzed 1.17.0) go zachowuje ('+sum+')')}
-ok(await p.evaluate(()=>import('./core/state.js?v='+document.querySelector('script[type=module]').src.split('?v=')[1]).then(m=>m.S.settings.promo))===1,'stary zapis bez ustawienia promocji: promocje dalej włączone');
+{const x=await p.evaluate(()=>import('./core/state.js?v='+document.querySelector('script[type=module]').src.split('?v=')[1]).then(m=>['promo' in m.S.settings,localStorage.getItem('fit.promo'),localStorage.getItem('fit.ai')]));ok(!x[0]&&x[1]===null&&x[2]===null,'stary zapis: bez przełącznika promocji, cen z gazetek i klucza API ('+x+')')}
 await ctx.close()}
 
 // 6. podgląd ekranu powitalnego z Ustawień (O aplikacji) u osoby z danymi diety i treningu: trzy kroki, nic się nie zapisuje

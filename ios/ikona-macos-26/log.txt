@@ -127,3 +127,33 @@ anonymous@
 2493.6 WYNIK 6 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90010}
 2584.4 WYNIK 6 | 9.9.9 | NIE: {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[]}
 2584.4 WYNIK 6 | ui/app.js pobrany razy | [1,1]
+2590.5 --- 7. aktualizacja nowej wersji: zawieszona
+2591.9 serwuję main 2e3eafb
+2609.2 napisy ekran początkowy 8:17@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+2641.0 napisy ekran początkowy 8:17@74,33 | Fitness@61,167 | Watch@153,167 | Contacts@246,167 | Preview@62,267 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+2665.0 telefon main {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true}}
+2672.4 napisy ekran początkowy 8:18@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+2677.2 napisy ekran początkowy 8:18@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+2767.4 WYNIK 7 | otwarcie, sieć milczy | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90215}
+2780.7 napisy ekran początkowy 8:20@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+2785.3 napisy ekran początkowy 8:20@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Files@338,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Host@339,267 | Szlif@61,367 | Q Search@200,718
+2875.4 WYNIK 7 | jeszcze raz | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90053}
+2875.4 WYNIK 7 | posiłek zdaniem | Error: strona: @
+@
+anonymous@
+@http://localhost:8123/:5:182
+2875.4 WYNIK 7 | duża baza | Error: strona: @
+@
+anonymous@
+@http://localhost:8123/:5:182
+2880.5 napisy ekran początkowy 8:22@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+2885.4 napisy ekran początkowy 8:22@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+2975.7 WYNIK 7 | sieć wróciła | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90257}
+3066.1 WYNIK 7 | 9.9.9 | NIE: {"ikona":true,"ver":"1.53.0","nav":true,"skyr":false,"ctrl":true,"log":[]}
+3071.0 napisy ekran początkowy 8:25@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+3075.3 napisy ekran początkowy 8:25@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+3165.3 WYNIK 7 | potem bez sieci | {"ikona":true,"ver":"9.9.9","nav":true,"skyr":false,"ctrl":true,"log":[],"ms":90041}
+3165.4 WYNIK 7 | duża baza | Error: strona: @
+@
+anonymous@
+@http://localhost:8123/:5:182

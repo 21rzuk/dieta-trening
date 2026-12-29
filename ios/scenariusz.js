@@ -1,6 +1,6 @@
 // NIE SCALAĆ. Szlif z ikony na symulatorze: brak sieci, aktualizacja urwana i zawieszona, przejście z 1.52.0 na wersję z tej gałęzi.
 const fs=require('fs'),path=require('path'),STARA='claude/wersja-1520',NOWA='main';
-module.exports=async P=>{ // próba 6
+module.exports=async P=>{ // próba 7
   const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,start,stop,czysta,karty,oddaj}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
   const wynik=[],W=(n,co,d)=>{wynik.push([n,co,d]);log('WYNIK '+n+' | '+co+' | '+(typeof d==='string'?d:JSON.stringify(d)))};
   const stan=()=>strona(8123,()=>{const s=document.querySelector('script[type=module]'),v=document.querySelector('#v');return{ikona:!!navigator.standalone,ver:s?s.getAttribute('src').split('?v=')[1]:'',nav:!!document.querySelector('#nav [aria-current=true]'),skyr:/Skyr naturalny/.test(v?v.innerText:''),ctrl:!!navigator.serviceWorker.controller,log:(window.__log||[]).slice(-3)}});
@@ -16,16 +16,17 @@ module.exports=async P=>{ // próba 6
     await pilot('dom',{},60000);await sleep(2000);await pilot('dom',{},60000);await sleep(2000);await P.dotyk([{x:340,y:640,t:0},{x:40,y:640,t:.25}]);await sleep(2500);
     if(!gdzie){const e=(await napisy('ekran początkowy')).find(o=>/^Szlif/.test(o.t));if(e)gdzie={x:e.x,y:e.y-45}}return gdzie?[gdzie]:[]};
   const ZATRZYMAJ=!!process.env.TYLKO_IKONA;let ZIKONY=false; // najpierw w samym Safari, bez dotyku: zamknięcie i otwarcie adresu
-  const otworz=async(ms=90000)=>{if(!ZIKONY){try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){}await sleep(1500);karty.splice(0).forEach(k=>k.destroy());const T=Date.now();sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);let s=null;
+  const otworz=async(ms=90000,pusty=0)=>{if(!ZIKONY){try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){}await sleep(1500);karty.splice(0).forEach(k=>k.destroy());const T=Date.now();sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);let s=null;
       while(Date.now()-T<ms){s=await Promise.race([stan(),sleep(5000)]).catch(e=>({blad:String(e).slice(0,120)}));if(s&&s.nav&&s.skyr)break;await sleep(400)}return{...(s||{strona:'milczy'}),ms:Date.now()-T}}
+    try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){} // karta w Safari też słucha poleceń, więc musi zniknąć
     try{sh(`xcrun simctl terminate ${UDID} ${G.WEB}`)}catch(e){log('zamknij: '+e.message)}
     let l=await ikona();if(!l.length)throw new Error('brak ikony');karty.splice(0).forEach(k=>k.destroy());const T=Date.now();await G.xy(l[0].x,l[0].y);let s=null;
-    while(Date.now()-T<ms){s=await Promise.race([stan(),sleep(5000)]).catch(e=>({blad:String(e).slice(0,120)}));if(s&&s.nav&&s.skyr)break;await sleep(400)}return{...(s||{strona:'milczy'}),ms:Date.now()-T}};
+    while(Date.now()-T<ms){s=await Promise.race([stan(),sleep(5000)]).catch(e=>({blad:String(e).slice(0,120)}));if(s&&s.nav&&s.ikona&&(s.skyr||pusty))break;await sleep(400)}return{...(s||{strona:'milczy'}),ms:Date.now()-T}};
   const D=new Date,TD=D.getFullYear()+'-'+String(D.getMonth()+1).padStart(2,'0')+'-'+String(D.getDate()).padStart(2,'0');
   const DANE=JSON.stringify({settings:{kcal:2000,p:140,f:70,c:200},days:{[TD]:{id:TD,items:[{id:'i1',meal:0,name:'Skyr naturalny',g:150,kcal:96,p:18,f:0,c:6}],weight:80.4}},foods:{},favs:{},routines:{r1:{id:'r1',name:'Góra',d:D.getDay(),o:0,ex:[{name:'Wiosłowanie sztangą',sets:2,reps:'6-8'}]}},workouts:{w0:{id:'w0',date:'2026-12-14',start:Date.parse('2026-12-14T17:00:00'),end:Date.parse('2026-12-14T18:00:00'),name:'Góra',ex:[{name:'Wiosłowanie sztangą',sets:[{w:'60',r:'8',done:true}]}]}},savedAt:Date.now()});
   const pamiec=()=>strona(8123,async()=>{const o={};for(const n of await caches.keys()){const k=(await(await caches.open(n)).keys()).map(r=>r.url);o[n]={kod:k.filter(u=>/\/(ui|core|platform)\//.test(u)).reduce((m,u)=>{const v=u.split('v=')[1];m[v]=(m[v]||0)+1;return m},{}),baza:k.filter(u=>/produkty/.test(u)).map(u=>u.split('v=')[1]),skaner:k.some(u=>/zxing/.test(u))}}return o});
   // czysty telefon z daną wersją, w komplecie w pamięci, z pobraną bazą
-  const telefon=async ref=>{await czysta();await serwuj(ref);await otworz(12000).catch(e=>log(String(e)));
+  const telefon=async ref=>{await czysta();await serwuj(ref);await otworz(ZIKONY?60000:12000,1).catch(e=>log(String(e)));
     await strona(8123,async s=>{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k);await new Promise(ok=>{const q=indexedDB.deleteDatabase('fit');q.onsuccess=q.onerror=q.onblocked=ok});localStorage.clear();localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999');localStorage.setItem('fit.v1',s);setTimeout(()=>location.reload(),100);return 1},DANE);
     await sleep(6000);for(let i=0;i<30;i++){const s=await stan().catch(()=>0);if(s&&s.ctrl&&s.nav)break;await sleep(1000)}await dodaj();await sleep(5000);await zamknij();await sleep(1500);const s=await stan();log('telefon '+ref,s,await pamiec());return s};
   const dodaj=()=>strona(8123,async()=>{const $=s=>document.querySelector(s);if(!$('.pls [data-a=add]'))$('.plb [data-k=m1]').click();await new Promise(o=>setTimeout(o,300));$('.pls [data-a=add]').click();await new Promise(o=>setTimeout(o,800));return!!$('#q')}),zamknij=()=>strona(8123,async()=>{const e=document.querySelector('#sheet [data-a=close]');if(e)e.click();await new Promise(o=>setTimeout(o,500));return 1});
@@ -44,7 +45,7 @@ module.exports=async P=>{ // próba 6
   await przyp(9,'świeża instalacja i zabicie programu',async()=>{await swiezo(9,'main',3000);await swiezo(9,'main',60000);await swiezo(9,STARA,3000)});
   await przyp(8,'ikona na ekranie początkowym',async()=>{await serwuj(STARA);await czysta();
   for(let i=0;i<12;i++)try{await pilot('dom');break}catch(e){log('czekam na palec: '+e.message);if(i===11)throw e}
-  if(!(await ikona()).length)await naIkone();const jest=await ikona();log('ikona',jest);if(!jest.length)throw new Error('ikona nie powstała');ZIKONY=true;W(8,'ikona','jest');W(8,'otwarcie z ikony',await otworz(60000));await shot('8-z-ikony');
+  if(!(await ikona()).length)await naIkone();const jest=await ikona();log('ikona',jest);if(!jest.length)throw new Error('ikona nie powstała');ZIKONY=true;W(8,'ikona','jest');W(8,'otwarcie z ikony',await otworz(60000,1));await shot('8-z-ikony');
   });
   if(ZATRZYMAJ&&!ZIKONY)throw new Error('bez ikony nie ma czego sprawdzać');
   await przyp(1,'przejście z 1.52.0, dobra sieć',async()=>{await telefon(STARA);await serwuj(NOWA);W(1,'otwarcie',await otworz());W(1,'nowa wersja',await aktualna(NV));await sleep(20000);log('pamięć',await pamiec());await stop();W(1,'potem bez sieci',await otworz());await shot('1-bez-sieci');await rzeczy(1);await trening(1)});

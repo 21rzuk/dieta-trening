@@ -127,3 +127,23 @@ tosty: szynka, ser => Chleb tostowy 50, Szynka 30, Ser żółty gouda 30
 śniadanie: kanapka: szynka, ser ⏎ kolacja: kanapka: pomidor, ser => śn: Chleb pszenny 35, Szynka 30, Ser żółty gouda 30 | kol: Chleb pszenny 35, Pomidor 150, Ser żółty gouda 30
 # dwie rzeczy z białkiem w nazwie to jedzenie, a nie makro
 owsianka, białko 30 g, białko jaj 100 g => Owsianka na mleku 300, Odżywka białkowa WPC 30, Białko jaja 100
+# mowa o jedzeniu, którego się nie zjadło (29 gru)
+śniadanie: jajecznica, zupa mleczna (nie jadłam), kawa => śn: Jajecznica na maśle 150, Kawa czarna 250
+kanapka (nie zjadłam całej), kawa => Kanapka z kurczakiem 150, Kawa czarna 250
+kotlet wylądował w koszu, zjadłam ziemniaki => Ziemniaki 250
+rzucam cukier. Na śniadanie owsianka => śn: Owsianka na mleku 300
+rzuciłam się na chleb z masłem => Chleb pszenny 35, Masło 10
+nie lubię ryb, więc zjadłam kurczaka => Pierś z kurczaka pieczona 150
+ograniczam chleb ale dziś dwie kromki z szynką => Chleb pszenny 70, Szynka 45
+mam nadzieję, że nie rzucę się na ciastka. Na kolację sałatka grecka => kol: Sałatka grecka 350
+mam ochotę na pizzę, ale zjadłam sałatkę grecką => Sałatka grecka 350
+mam ochotę na pizzę => Pizza margherita 300
+zwykle na śniadanie jem płatki z mlekiem, a dziś jajecznica => Jajecznica na maśle 150
+na śniadanie jak zwykle owsianka, dziś z bananem => śn: Owsianka na mleku 300, Banan 120
+codziennie piję kawę. Dziś dwie => Kawa czarna 500
+na obiad kurczak z ryżem (jutro ryba, w piątek pizza) => ob: Pierś z kurczaka pieczona 150, Ryż biały ugotowany 200
+kiedyś jadłam bułkę z masłem, teraz owsianka => Owsianka na mleku 300
+frytki nie są smażone w głębokim oleju => Frytki 150
+nie każde pomarańcze są słodkie, zjadłam dwie mandarynki => Mandarynka 140
+na jutro ugotowałam bigos, dziś zjadłam zupę pomidorową => Zupa pomidorowa 400
+żadnego chleba, kolacja: sałatka z tuńczykiem => kol: Sałatka z tuńczykiem 150

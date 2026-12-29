@@ -11,7 +11,7 @@ const tap=async s=>{await p.locator(s).first().tap();await p.clock.runFor(700)},
 if(await p.locator('#nav [data-t=dieta]').count())await tap('#nav [data-t=dieta]');
 ok(!await p.locator('.plb [data-k=tel]').count(),'bez włączenia nie ma zakładki na Diecie');
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await tap('[data-a=settings][data-s=slady]');await shot('ustawienia');
-await schowek('dwa jajka');await tap('#sheet [data-a=slady]');ok(!await p.locator('#slL').count()&&!(await st()).settings.slad&&/skopiuj całą notatkę/.test(await kom()),'zwykły tekst niczego nie otwiera i niczego nie włącza');
+await schowek('dwa jajka');await tap('#sheet [data-a=slady]');await p.waitForFunction(()=>/skopiuj/.test(document.querySelector('#toast').textContent),null,{timeout:5000}).catch(()=>{});ok(!await p.locator('#slL').count()&&!(await st()).settings.slad&&/skopiuj całą notatkę/.test(await kom()),'zwykły tekst niczego nie otwiera i niczego nie włącza');
 const N='Ślady\n14 Nov 2026 at 10:05 Kiosk Port 3\n\ufffc\n14 Nov 2026 at 10:05 Wyspa Prasa - Port\n\ufffc\n14 Nov 2026 at 10:07 Minutka 120\n\ufffc\n16 Nov 2026 at 12:40 Bar Północ 4,20\u00a0€\n16 Nov 2026 at 17:02 MultiSport\n16 Nov 2026 at 17:03 MultiSport\n';
 await schowek(N);await tap('#sheet [data-a=slady]');await p.waitForSelector('#slL');await p.clock.runFor(700);let t=await lista();await shot('pytania');
 ok((t.match(/Co to było/g)||[]).length===2&&(t.match(/Co było na treningu/g)||[]).length===1&&/3 próby kartą, liczę raz/.test(t)&&/4,20\u00a0€/.test(t),'trzy przyłożenia bez kwot to jedno pytanie, MultiSport też jedno');

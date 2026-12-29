@@ -1,5 +1,5 @@
 // Kilka scenariuszy po kolei na wersji z GAL. Wynik każdego zaczyna się od „#”.
-const GAL='claude/zryw',LISTA=[['ekrany-1520','claude/nastepna'],['rok-1520','claude/nastepna']]; // [nazwa, gałąź], gdy inna niż GAL
+const GAL='claude/zryw',LISTA=[['nowe-1540','']]; // [nazwa, gałąź], gdy inna niż GAL
 module.exports=async P=>{Object.assign(process.env,{KROKI:'150',RUNDY:'1',TRYBY:'ciemny',TYLKO:'dzien,dodaj-dalej,nowa-dodaj,nowa-klawiatura,powiedz-inaczej,zdanie,skanuj-paragon,porcja,trening,tydzien,tydzien-dol,waga-arkusz,serie-partie,progres-cwiczenie,w-treningu-ostatnio,w-treningu-plank,w-treningu-stoper,cwiczenie-z-listy,co-nowego'});
 for(const x of LISTA){const[n,g=GAL]=[].concat(x),Q={...P,serwuj:()=>P.serwuj(g)};const m=require.resolve('./stare/'+n);delete require.cache[m];delete require.cache[require.resolve('./stare/pomoc')];delete require.cache[require.resolve('./pomoc')];P.log('# '+n);
   try{await require(m)(Q)}catch(e){P.log(n+' PRZERWANY '+String(e&&e.message||e).slice(0,300));try{await P.shot('przerwany-'+n)}catch(_){}}}

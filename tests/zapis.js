@@ -31,7 +31,7 @@ const P1=await imp('platform/store.js');P1.loadLocal();await P1.startStore({});
 ok(!lib('stan.json'),'pusty start: pliku jeszcze nie ma');
 
 // 1. pierwszy wpis: localStorage od razu, plik po chwili, kopia dzienna
-St.S.days[day]={id:day,items:[item('a','Banan')]};P1.persist();
+St.S.days[day]={id:day,items:[item('a','Banan')]};P1.persist();await null; // zapis idzie na końcu stuknięcia, zanim przeglądarka zrobi cokolwiek innego
 ok((LS.get('fit.v1')||'').includes('Banan')&&!lib('stan.json'),'localStorage od razu, plik dopiero po odczekaniu');
 await P1.flushNow();
 ok((lib('stan.json')||'').includes('Banan')&&!lib('stan.tmp.json'),'stan.json po zapisie, bez stan.tmp.json');

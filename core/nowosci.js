@@ -37,6 +37,9 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.52.0',k:'zamiana',g:'trening',t:'Zajęty sprzęt?',o:'Stuknij ⋯ przy ćwiczeniu i od razu wybierz zamiennik.',w:'W treningu › ⋯ przy ćwiczeniu'},
+  {v:'1.52.0',k:'ssmow',g:'trening',t:'Superseria na głos',o:'„Biceps z tricepsem w superserii 3x12” zapisuje oba ćwiczenia jako parę.',w:'Trening › mikrofon na dole'},
+  {v:'1.52.0',k:'dania',g:'dieta',t:'Więcej dań, lepsze kalorie',o:'Doszło 230 pozycji, na przykład bitki i paella. Dżem, frytki, lasagne i inne częste rzeczy mają poprawione kalorie. Dawne wpisy zostają bez zmian.',w:'Dodaj › Szukaj',q:'bitki'},
   {v:'1.51.0',k:'slady',g:'dieta',t:'Dzień z telefonu, próba',o:'iPhone zapisuje w notatce, gdzie płacisz i kiedy otwierasz MultiSport. Wieczorem ją wklejasz, a Szlif pyta tylko o to, czego nie zna.',w:'Ustawienia › Dieta › Dzień z telefonu'},
   {v:'1.50.0',k:'karta',g:'dieta',t:'Propozycje posiłku są na liście',o:'Stuknij „+ Obiad”: na górze czekają dwa zestawy z Twoich wpisów. Jedno stuknięcie wpisuje całość, a zaraz potem możesz coś w nim zamienić albo zdjąć.',w:'Dodaj › na górze listy',b:'Pojawią się przy pustym posiłku, gdy będzie z czego podpowiadać'},
   {v:'1.49.0',k:'zwin',g:'dieta',t:'Paski na dole się zwijają',o:'Stuknij wybrany przycisk jeszcze raz: „Obiad”, „Waga” albo swój trening. Zostaną same przyciski i więcej miejsca na listę. Następne stuknięcie rozwija pasek.',w:'Dieta i Trening › na dole'},

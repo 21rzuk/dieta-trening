@@ -3,7 +3,6 @@
    PODST: nazwa|kcal|B|T|W na 100 g|typowa porcja g|porcje domowe (etykieta:gramy;...). Szklanka = 250 ml.
    JEDN: porcje domowe dla produktów z wbudowanej listy BASE (core/foods.js). */
 export const PODST=`Agrest|44|0.9|0.6|10.2|100|szklanka:158
-Eggnog (napój jajeczny)|88|4.5|4.2|8.1|268|szklanka:268
 Amarantus suchy|371|13.6|7|65.2|60|szklanka:204
 Amarantus ugotowany|102|3.8|1.6|18.7|150|szklanka:260
 Ananas z puszki (w soku)|60|0.5|0.1|15.6|26|szt.:26;szklanka:191
@@ -113,7 +112,6 @@ Chipsy z pity|457|11.8|15.2|68.3|30|
 Chipsy ziemniaczane solone|532|6.4|34|53.8|30|
 Chleb brązowy z puszki|195|5.2|1.5|43.3|45|kromka:45
 Chleb cynamonowy|253|7|5.3|44.4|28|kromka:28
-Chleb pszenno-razowy|274|10.7|4.5|47.5|35|kromka:35
 Chleb pszenny jasny|238|10.7|2.1|43.9|35|kromka:35
 Chleb razowy pełnoziarnisty|252|12.4|3.5|42.7|40|kromka:40
 Chleb wieloziarnisty|265|13.4|4.2|43.3|40|kromka:40
@@ -190,7 +188,6 @@ Dynia makaronowa surowa|31|0.6|0.6|6.9|100|szklanka:107
 Dynia piżmowa pieczona|40|0.9|0.1|10.5|100|szklanka:217
 Dynia piżmowa surowa|45|1|0.1|11.7|100|szklanka:148
 Dynia surowa|26|1|0.1|6.5|100|szklanka:123
-Dżem morelowy|242|0.7|0.2|64.4|20|łyżka:20
 Dżem niskosłodzony|151|0|0.1|37.6|17|łyżka:17
 Dżem słodzony sokiem|212|0|0|52.9|19|łyżka:19
 Dziczyzna mielona surowa|157|21.8|7.1|0|150|
@@ -199,6 +196,7 @@ Dzik surowy|122|21.5|3.3|0|150|
 Edam|357|25|28.6|1.4|30|
 Edamame (soja zielona) surowa|147|12.9|6.8|11.1|30|szklanka:270
 Edamame gotowane|141|12.3|6.4|11.1|30|szklanka:190
+Eggnog (napój jajeczny)|88|4.5|4.2|8.1|268|szklanka:268
 Ekstrakt waniliowy|288|0.1|0.1|12.7|4.2|łyżka:13;łyżeczka:4.2;szklanka:220
 Endywia|17|1.2|0.2|3.4|50|szklanka:53
 Espresso|9|0.1|0.2|1.7|30|
@@ -532,7 +530,7 @@ Makaron świeży|288|11.3|2.3|54.7|120|
 Makaron świeży ugotowany|131|5.2|1.1|24.9|150|
 Makaron szpinakowy suchy|372|13.3|1.6|74.8|60|
 Makrela atlantycka pieczona|262|23.9|17.8|0|88|filet:88
-Makrela pieczona|201|25.7|10.1|0|176|filet:176
+Makrela pieczona|262|23.9|17.8|0|176|filet:176
 Makrela solona|305|18.5|25.1|0|80|szt.:80;szklanka:144
 Makrela surowa|205|18.6|13.9|0|112|filet:112
 Makrela z puszki|156|23.2|6.3|0|150|szklanka:201
@@ -591,6 +589,7 @@ Mintaj (czarniak) surowy|92|19.4|1|0|150|
 Miso|198|12.8|6|25.4|15|łyżka:17;szklanka:291
 Mleko 1%|42|3.4|1|5|258|szklanka:258
 Mleko czekoladowe|83|3.2|3.4|10.3|264|szklanka:264
+Mleko kokosowe|197|2|21.3|2.8|239|łyżka:15;szklanka:239
 Mleko kokosowe świeże|230|2.3|23.8|5.5|254|łyżka:15;szklanka:254
 Mleko kokosowe z puszki|197|2|21.3|2.8|239|łyżka:15;szklanka:239
 Mleko kozie|69|3.6|4.1|4.5|258|szklanka:258
@@ -793,7 +792,8 @@ Pomidor zielony|23|1.2|0.2|5.1|123|szt.:123;mała szt.:91;duża szt.:182;plaster
 Pomidor żółty|15|1|0.3|3|212|szt.:212;szklanka:147
 Pomidory duszone domowe|79|2|2.7|13.1|100|szklanka:107
 Pomidory krojone z puszki|32|1.6|0.3|7.3|100|szklanka:256
-Pomidory suszone|258|14.1|3|55.8|30|szt.:2;szklanka:57
+Pomidory suszone|213|5.1|14.1|23.3|30|szt.:3;szklanka:116
+Pomidory suszone bez oleju|258|14.1|3|55.8|30|szt.:2;szklanka:57
 Pomidory suszone w oleju|213|5.1|14.1|23.3|30|szt.:3;szklanka:116
 Pomidory z puszki duszone|26|0.9|0.2|6.2|100|szklanka:269
 Popcorn bez tłuszczu|387|12.9|4.5|77.8|30|szklanka:8.5
@@ -1190,6 +1190,7 @@ Ziemniaki|szt.:213;mała szt.:170;duża szt.:369;szklanka:158
 Płatki owsiane|szklanka:86
 Musli|szklanka:129
 Chleb pszenny|kromka:35
+Chleb pszenno-razowy|kromka:35
 Chleb żytni|kromka:40
 Chleb pełnoziarnisty|kromka:40
 Bułka kajzerka|szt.:57
@@ -1232,6 +1233,7 @@ Migdały|szklanka:151
 Orzeszki ziemne|szklanka:154
 Miód|łyżka:21;szklanka:358
 Dżem|łyżka:20
+Dżem morelowy|łyżka:20
 Cukier|łyżeczka:4.2;szklanka:211
 Ketchup|łyżka:17;szklanka:254
 Majonez|łyżka:14;szklanka:232

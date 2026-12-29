@@ -107,6 +107,9 @@ Papryczka chili czerwona|15|-
 Papryczka chili zielona|15|-
 Pomidory suszone|30|
 Pomidory suszone w oleju|30|
+Pomidory suszone bez oleju|30|
+Eggnog (napój jajeczny)|268|
+Makrela pieczona|176|filet:176
 Grzyby shiitake suszone|10|
 Nori (wodorosty)|3|
 Wakame (wodorosty)|10|

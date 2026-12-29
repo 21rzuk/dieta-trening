@@ -1,15 +1,15 @@
 /* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
-import {S,wsorted} from '../core/state.js?v=1.51.1';
-import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.51.1';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.51.1';
-import {label,prosto,setTxt} from '../core/plyty.js?v=1.51.1';
-import {albumOf,count} from './albumy.js?v=1.51.1';
-import {pas} from './pas.js?v=1.51.1';
-import {para} from '../core/superseria.js?v=1.51.1';
-import {ileNie} from '../core/niezrobione.js?v=1.51.1';
-import {klocek} from './klocki.js?v=1.51.1';
+import {S,wsorted} from '../core/state.js?v=1.52.0';
+import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.52.0';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.52.0';
+import {label,prosto,setTxt} from '../core/plyty.js?v=1.52.0';
+import {albumOf,count} from './albumy.js?v=1.52.0';
+import {pas} from './pas.js?v=1.52.0';
+import {para} from '../core/superseria.js?v=1.52.0';
+import {ileNie} from '../core/niezrobione.js?v=1.52.0';
+import {klocek} from './klocki.js?v=1.52.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
@@ -37,8 +37,9 @@ const roz=(n,t)=>{const L=t.L;if(!L)return'Twój ciężar na start';if(t.jak)ret
 const ser=n=>pl(n,'seria','serie','serii'),cw=n=>pl(n,'ćwiczenie','ćwiczenia','ćwiczeń');
 const tasma=(x,now)=>{const zr=doneWk(x.name);return x.d===now&&!zr?'Dziś':zr?'Zrobiony w tym tygodniu':missed().some(m=>m.id===x.id)?'Do nadrobienia z '+WDG[x.d]:x.d!=null?((x.d-now+7)%7===1?'Jutro':WDL[x.d]):'Następny w kolejce'};
 export const gryf=n=>BAR.test(n)&&!NOBAR.test(n),naGryf=e=>e.t&&e.t.w>=20&&BAR.test(e.name)&&!NOBAR.test(e.name);
+const swiezy=()=>!wsorted().some(w=>w.end&&!w.kind); // przed pierwszym treningiem wszystko jest pierwszy raz, więc pod ćwiczeniami nie ma o czym pisać
 export const wiersz=(e,t)=>{const s=ser(+e.sets||1); // opis klocka: nazwa, serie ze zmianą i cel na dziś
-  return t?{nazwa:label(e.name),pod:[s,t.why==='nowy'?'nowy ciężar, ile dasz radę':roz(e.name,t)].filter(Boolean).join(' · '),cel:tgso(e.name,t)}:{nazwa:label(e.name),pod:esc(prosto(e.name))||'pierwszy raz',cel:esc(goalTxt(e.sets,e.reps)),brak:1}};
+  return t?{nazwa:label(e.name),pod:[s,t.why==='nowy'?'nowy ciężar, ile dasz radę':roz(e.name,t)].filter(Boolean).join(' · '),cel:tgso(e.name,t)}:{nazwa:label(e.name),pod:esc(prosto(e.name))||(swiezy()?'':'pierwszy raz'),cel:esc(goalTxt(e.sets,e.reps)),brak:1}};
 export const szb=e=>`${sztanga(e.t.w)}<p>${esc(label(e.name))}: ${e.t.w>20?'na stronę <b>'+nb(kg((e.t.w-20)/2)+' kg')+'</b>':'sam gryf'}</p>`;
 function plakat(x,now,on,cicho,zr){ // on: rozwinięty klocek (jego ciężar stoi na sztandze), cicho: bez wjazdu krążków przy samych zmianach
   const E=x.ex.map(e=>({...e,t:cel(e)})),b=on!=null&&E[on]&&naGryf(E[on])?E[on]:E.find(naGryf),maja=new Set(x.ex.map(e=>nz(e.name)));

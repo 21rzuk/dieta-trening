@@ -32,6 +32,7 @@ q=await open([],[]);ok(await q.p.locator('.dk [data-a=zpNew]').count()===1&&awai
 q=await open([],[]);await q.p.locator('.tr-gps [data-a=addPack]').first().click();ok(/^Plan dodany: 3 treningi/.test(await q.tx('#toast')),'gotowy plan: „Plan dodany”, a nie „Dodano: 3 treningi”');
 ok(await q.p.locator('.plf [data-a=cardio]').count()===1&&await q.p.locator('.plb [data-id=cardio]').count()===0,'przed pierwszym basenem: sam odnośnik, bez zakładki');
 ok(/sztanga nad głowę/.test(await q.tx('.plr:has-text("OHP") small'))&&/brzuch: skłony/.test(await q.tx('.plr:has-text("Allahy") small')),'kto robi to pierwszy raz, widzi, co to za ćwiczenie');
+ok(!/pierwszy raz/.test(await q.p.locator('.pll').first().textContent())&&await q.tx('.plr:has-text("Przysiad") small')==='','przed pierwszym treningiem nie pisze „pierwszy raz” pod każdym ćwiczeniem');
 await q.p.click('.dk [data-a=start]');ok(await q.p.locator('#toast.on').count()===0,'po „Start” komunikat z poprzedniego ekranu znika');
 const pt=()=>q.p.evaluate(()=>getComputedStyle(document.querySelector('.set.nx .ok')).backgroundColor),p0=await pt();{const x=await q.p.locator('.set.nx .wh[data-w=w]').boundingBox();await q.p.touchscreen.tap(x.x+x.width/2,x.y+x.height-14);await q.p.waitForTimeout(600)}
 ok(p0==='rgb(42, 42, 42)'&&await pt()==='rgb(255, 255, 255)','ptaszek przygaszony bez kilogramów, biały od razu po ich ustawieniu');await q.end();

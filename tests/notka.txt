@@ -118,7 +118,7 @@ owsianka: płatki owsiane, mleko, banan => Płatki owsiane 60, Mleko 2% 250, Ban
 kanapka z szynką, rosół, bilans 1700 kcal, 95 g białka => Chleb pszenny 35, Szynka 30, Rosół z makaronem 400
 # po dwukropku ilość albo rodzaj, a nie składniki: danie zostaje daniem
 burger: 1 sztuka => Burger domowy 300
-burger: mały, frytki => Burger domowy 300, Frytki pieczone 105
+burger: mały, frytki => Burger domowy 300, Frytki 105
 wrap: z KFC, cola => Wrap z kurczakiem 200, Cola 330
 kanapki: trzy z szynką => Chleb pszenny 105, Szynka 30
 kanapki: szynka, ser => Chleb pszenny 70, Szynka 30, Ser żółty gouda 30

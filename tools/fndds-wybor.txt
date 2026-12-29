@@ -1,0 +1,135 @@
+# Dania świata z USDA FNDDS 2021-2023 (CC0): fdc_id|polska nazwa|porcja g (puste: porcja z tabeli USDA; wpisana: zwykły talerz). Buduje tools/fndds.py.
+2707431|Curry z soczewicy|300
+2707432|Curry z soczewicy z ryżem|400
+2708534|Burrito|
+2708555|Burrito bowl|450
+2708576|Nachos z dodatkami|
+2708603|Fajita|
+2708587|Chimichanga|
+2708044|Baklawa|
+2708070|Churros|
+2707704|Panettone|
+2710175|Sos pesto|
+2710169|Sos czosnkowy z oleju|
+2710049|Baba ganoush|
+2705791|Fondue serowe|100
+2710171|Sos holenderski|
+2705809|Sos alfredo|100
+2708724|Bułeczka bao|
+2708962|Sushi z węgorzem|
+2708965|Sushi z tuńczykiem|
+2708963|Sushi z łososiem|
+2708700|Sajgonka bez mięsa|
+2708705|Wontony smażone|
+2708798|Lo mein|300
+2708808|Pad thai z mięsem|350
+2708806|Pad thai z kurczakiem|350
+2708807|Pad thai z krewetkami|350
+2710055|Krążki cebulowe|
+2710065|Tempura warzywna|
+2710053|Pieczarki smażone w panierce|
+2706388|Curry z wołowiną|300
+2706389|Curry z wołowiną i ryżem|400
+2706594|Zapiekanka pasterska (shepherd's pie)|300
+2706501|Wołowina Wellington|
+2706371|Wołowina po burgundzku|
+2706384|Klopsiki szwedzkie w sosie|
+2706621|Dolmades z mięsem|
+2709064|Dolmades z ryżem|
+2706437|Curry z kurczakiem|300
+2706445|Kurczak po kijowsku|
+2706441|Cordon bleu z kurczaka|
+2706442|Kurczak parmigiana|
+2706723|Paella|350
+2706711|Paella z owocami morza|350
+2708950|Bibimbap|450
+2706490|Biryani z mięsem|350
+2706538|Biryani z kurczakiem|350
+2708985|Biryani z warzywami|350
+2708957|Tteokbokki|250
+2706463|Ceviche|
+2706460|Curry z rybą|300
+2706549|Crab cake (krabowy)|
+2706387|Stek teriyaki|
+2706443|Kurczak w sosie pomarańczowym|
+2706435|Kurczak słodko-kwaśny (smażony)|
+2706401|Wieprzowina słodko-kwaśna|
+2706738|Wołowina z brokułami|300
+2706462|Krewetki teriyaki|
+2708730|Samosa|
+2708729|Spanakopita|
+2708709|Empanada|
+2709131|Tabbouleh|
+2708732|Quiche ze szpinakiem|
+2708731|Quiche z mięsem|
+2709632|Saag z ciecierzycą|300
+2709631|Palak paneer|300
+2710067|Curry warzywne|300
+2710068|Curry warzywne z ryżem|400
+2707652|Bruschetta|
+2707483|Kanapka z falafelem|
+2707481|Burger wegetariański w bułce|
+2706952|Kanapka Reuben|
+2706973|Kanapka kubańska|
+2708750|Lasagne z mięsem|300
+2708758|Lasagne bez mięsa|300
+2708790|Tortellini z mięsem (bez sosu)|
+2708763|Ravioli z mięsem (bez sosu)|
+2708795|Cannelloni ze szpinakiem i serem|
+2708855|Makaron w sosie śmietanowym|300
+2708873|Makaron z owocami morza w sosie śmietanowym|350
+2709160|Zupa wonton|350
+2709154|Ramen z wołowiną|500
+2709155|Ramen z kurczakiem|500
+2708341|Naleśnik (crêpe)|
+2707280|Kanapka z pastą jajeczną|
+2707034|Kanapka z pastą z tuńczyka|
+2710639|Martini (koktajl)|
+2710638|Margarita (koktajl)|
+2710645|Moscow mule|
+2710654|Whiskey sour|
+2710630|Daiquiri|
+2710673|White Russian|
+2710646|Old fashioned|
+2708514|Taco|
+2707566|Kanapka z nutellą|
+2707044|Corn dog|
+2707808|Scone|
+2707440|Natto|50
+2707439|Pasta miso|15
+2709564|Maniok gotowany|
+2709559|Plantan smażony|
+2709944|Okra gotowana|
+2706726|Gumbo z ryżem|350
+2706727|Jambalaya|350
+2708570|Tamale|
+2706794|Kurczak generała Tso|300
+2710672|Black Russian|
+2710637|Manhattan (koktajl)|
+2710650|Wódka z sokiem pomarańczowym|
+2705701|Trifle|
+2708811|Mac and cheese (makaron z serem)|250
+2707193|Egg foo yung|
+2707811|Chleb kukurydziany (cornbread)|
+2709565|Frytki z manioku|
+# Z tabel USDA SR Legacy (CC0), drugi folder w poleceniu; porcja zawsze wpisana
+170934|Szafran|1
+170936|Cząber suszony|1
+171324|Kozieradka (nasiona)|4
+168573|Trawa cytrynowa|5
+169896|Fruktoza|5
+169739|Mąka jęczmienna|30
+169713|Otręby ryżowe|10
+170289|Otręby kukurydziane|10
+167753|Sok śliwkowy|250
+168185|Nektar brzoskwiniowy|250
+168186|Nektar gruszkowy|250
+171704|Nektar morelowy|250
+168569|Serca palmowe z puszki|50
+172424|Łubin gotowany|100
+174253|Fasola półksiężycowata gotowana|100
+171755|Wołowina pieczona|100
+169903|Bażant|150
+171727|Czarny bez (owoce)|50
+174276|Izolat białka sojowego|30
+172752|Grzanki z przyprawami|20

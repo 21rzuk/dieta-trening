@@ -1,0 +1,31 @@
+// Garnek i to, co z niego zostaje: resztki, dokładka, „wczorajsze leczo”, przeniesienie i „tylko zamiast…”. Porcja ma być ta sama, a nic nie może się liczyć dwa razy ani zniknąć. Zdania i dane zmyślone.
+// Najpierw serwer na 8123 (python3 -m http.server 8123 w katalogu aplikacji), potem: node tests/domowe-dni.js
+const{chromium}=require('playwright');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
+const URL0=process.env.URL0||'http://localhost:8123/',LECZO='Papryka czerwona 250, Kiełbasa śląska 125, Cebula 83, Olej rzepakowy 7',P1='Papryka czerwona 125, Kiełbasa śląska 63, Cebula 42, Olej rzepakowy 4';
+(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block',locale:'pl-PL'});
+await c.addInitScript(()=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.pas','9');if(!localStorage['fit.v1'])localStorage['fit.v1']=JSON.stringify({settings:{setup:1,kcal:2500,p:150},days:{},savedAt:1})});
+const p=await c.newPage();let zle=0;p.on('pageerror',e=>{zle++;console.log('     '+e.message)});p.setDefaultTimeout(8000);await p.clock.install({time:new Date(2026,11,7,13)});
+const r=async ms=>{await p.clock.runFor(ms);await p.waitForTimeout(40)},dzien=async(n,g=13)=>{await p.clock.setSystemTime(new Date(2026,11,6+n,g));await p.goto(URL0);await p.waitForSelector('#nav [aria-current]');await r(1500)},
+  zamk=async()=>{for(let i=0;i<3&&await p.locator('#shade.on').count();i++){await p.locator('#sheet .top [data-a=close]').first().click();await r(500)}},
+  mow=async(m,t)=>{await zamk();await p.evaluate(m=>{if(!document.querySelector(`[data-a=add][data-m="${m}"]`))document.querySelector(`.dk [data-k=m${m}]`).click()},m);await r(500);await p.evaluate(m=>document.querySelector(`[data-a=add][data-m="${m}"]`).click(),m);await r(600);await p.fill('#q',t);await r(1400);
+    return p.evaluate(()=>[...document.querySelectorAll('#zdl .row')].map(r=>{const e=r.querySelector('.kc,.g,[data-a=zdG],button b')||r,t=r.innerText.replace(/\s+/g,' ');const n=t.match(/^(.*?)(?: (?:sprawdź|ważone|bez obierek|\d+ ×).*?)? ([\d,]+) g \d+$/);return n?n[1].replace(/ (sprawdź|ważone).*$/,'')+' '+Math.round(+n[2].replace(',','.')):t}).join(', '))},
+  sto=async(m,t,ma,co)=>{const j=await mow(m,t);ok(j===ma,`„${t}” → ${j}${j===ma?co?' ('+co+')':'':'   (miało być: '+ma+')'}`)},
+  dodaj=async()=>{await p.locator('[data-a=zdAdd]').click();await r(1200)},
+  w=async(n,m)=>p.evaluate(([k,m])=>((JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items).filter(i=>i.meal===m).map(i=>i.name+' '+Math.round(i.g)).join(', '),['2026-12-'+String(6+n).padStart(2,'0'),m]),
+  przen=async(m,nm,do_,caly)=>{await zamk();await p.evaluate(m=>{const z=document.querySelector(`.dk [data-k=m${m}][aria-pressed=false]`);if(z)z.click()},m);await r(500);await p.locator('.it, .row',{hasText:nm}).locator('button').first().click();await r(600);if(caly){await p.locator('.prz [data-a=przC]').click();await r(200)}await p.locator(`.prz [data-m="${do_}"]`).click();await r(800)};
+await dzien(1);await mow(1,'gotuję leczo, kilogram papryki, pół kilo kiełbasy, trzy cebule, dwie łyżki oleju na cztery osoby');await dodaj();ok(await w(1,1)===LECZO,'garnek na cztery osoby: jedna porcja w obiedzie');
+await dzien(1,19);for(const t of['resztki z obiadu','to samo co na obiad','reszta leczo z obiadu','dokładka leczo','resztki'])await sto(2,t,LECZO);
+await dzien(2);for(const t of['resztki z wczoraj','wczorajsze leczo','leczo z wczoraj','odgrzałem wczorajsze leczo','wczorajszy obiad','wczorajszy obiad na cztery osoby'])await sto(1,t,LECZO);
+await sto(1,'połowa wczorajszego obiadu',P1);await sto(1,'wczorajszy obiad i kromka chleba',LECZO+', Chleb pszenny 35');await sto(1,'dwa jajka i resztki z wczoraj','Jajko 100, '+LECZO);
+await sto(1,'wczorajsze leczo zamiast kiełbasy kurczak','Papryka czerwona 250, Cebula 83, Olej rzepakowy 7, Pierś z kurczaka pieczona 150');await sto(2,'wczorajszy obiad bez kiełbasy','Papryka czerwona 250, Cebula 83, Olej rzepakowy 7');
+await sto(1,'wczorajszy obiad i pół kilo ziemniaków na dwie osoby',LECZO+', Ziemniaki 200','dzielą się tylko ziemniaki');
+await sto(1,'na śniadanie dwa jajka, na obiad resztki z wczoraj, na kolację dwie kromki chleba','Jajko 100, '+LECZO+', Chleb pszenny 70');
+await sto(1,'wczorajsza pizza','Pizza margherita 300','nie było takiego garnka, więc zwykła pizza');await sto(1,'wczorajszy obiad, schabowy z ziemniakami','Kotlet schabowy panierowany 150, Ziemniaki 250','opis tamtego obiadu, a nie resztki');
+await sto(1,'dwie porcje wczorajszego obiadu','Papryka czerwona 500, Kiełbasa śląska 250, Cebula 166, Olej rzepakowy 14');
+await mow(1,'wczorajszy obiad');await dodaj();ok(await w(2,1)===LECZO&&await w(1,1)===LECZO,'resztki zapisane na dziś, a wczoraj bez zmian');
+await przen(1,'Papryka',2,1);ok(await w(2,2)===LECZO&&!await w(2,1),'cały posiłek przeniesiony do kolacji: obiad pusty, nic nie jest dwa razy');
+await dzien(3);await sto(1,'wczorajsza kolacja',LECZO);await sto(1,'wczorajsze leczo',LECZO,'trzeci dzień tego samego garnka');await sto(1,'kolacja z wczoraj, tylko zamiast cebuli marchewka','Papryka czerwona 250, Kiełbasa śląska 125, Olej rzepakowy 7, Marchew 80');await dodaj();ok(!!await w(3,1)&&!await w(3,2)&&await w(2,2)===LECZO,'trafia do otwartego obiadu, a wczorajsza kolacja zostaje, jaka była');
+await przen(1,'Marchew','j',1);ok(await w(4,1)===await w(3,1),'„Jutro” robi kopię całego obiadu');
+await dzien(5);await sto(1,'wczoraj na kolację gotowałem kilogram piersi z kurczaka i pół kilo ryżu na pięć osób, a dziś na obiad zjadłem resztę','Pierś z kurczaka surowa 200, Ryż biały suchy 100, Pierś z kurczaka surowa 200, Ryż biały suchy 100');await dodaj();ok(await w(4,2)==='Pierś z kurczaka surowa 200, Ryż biały suchy 100'&&await w(5,1)===await w(4,2),'jedna porcja wczoraj, druga dziś');
+await sto(1,'na obiad gotuję kilo makaronu i pół kilo mięsa mielonego na cztery osoby, na kolację resztki z obiadu','Makaron suchy 250, Mięso mielone wieprzowe 125, Makaron suchy 250, Mięso mielone wieprzowe 125');
+ok(!zle,'bez błędów na stronie');await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})()

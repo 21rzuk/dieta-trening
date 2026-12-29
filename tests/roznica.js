@@ -2,7 +2,7 @@
 // Najpierw serwer na 8123 (python3 -m http.server 8123 w katalogu aplikacji), potem: node tests/roznica.js
 const{chromium}=require('playwright');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 const URL0=process.env.URL0||'http://localhost:8123/';
-// posiłek (0 śniadanie, 1 obiad, 2 kolacja) | zdanie | co ma być na liście, po kolei („~” na początku: rzecz, której w tamtym posiłku nie było)
+// posiłek (0 śniadanie, 1 obiad, 2 kolacja) | zdanie | co ma być na liście, po kolei („~” na początku: rzecz, której w tamtym posiłku nie było; „=”: cała nazwa, a nie jej początek)
 const Z=`0|to co wczoraj, tylko zamiast banana jabłko|Owsianka na mleku, Kawa z mlekiem, Jabłko
 0|to co wczoraj tylko zamiast banana jabłko a zamiast kawy herbata|Owsianka na mleku, Jabłko, Herbata czarna
 0|jak zwykle ale jabłko zamiast banana|Owsianka na mleku, Kawa z mlekiem, Jabłko
@@ -39,7 +39,12 @@ const Z=`0|to co wczoraj, tylko zamiast banana jabłko|Owsianka na mleku, Kawa z
 1|jak wczoraj bez surówki i gotowanych ziemniaków|Pierś z kurczaka pieczona, Ryż biały ugotowany, ~gotowanych ziemniaków
 1|jak wczoraj bez surówki i colę|Pierś z kurczaka pieczona, Ryż biały ugotowany, Cola
 1|jak wczoraj bez ryżu, ziemniaki i cola|Pierś z kurczaka pieczona, Surówka z marchewki, Ziemniaki, Cola
-2|jak wczoraj bez szynki i parówka|Chleb żytni, Ser żółty, Pomidor, Parówk`.split('\n').map(l=>l.split('|'));
+2|jak wczoraj bez szynki i parówka|Chleb żytni, Ser żółty, Pomidor, Parówk
+1|schabowy z ziemniakami i surówką, surówkę i ziemniaki zostawiłem|=Kotlet schabowy panierowany
+1|kurczak curry z ryżem, ryżu nie ruszyłem|=Kurczak curry
+1|rosół z makaronem, makaron zostawiłem|=Rosół
+1|kurczak, ryż i brokuły, brokuły odpuściłem|=Pierś z kurczaka pieczona, =Ryż biały ugotowany
+1|burger, frytki i cola, frytki oddałem synowi|=Burger domowy, =Cola`.split('\n').map(l=>l.split('|'));
 (async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block',locale:'pl-PL'});
 await c.addInitScript(()=>{if(localStorage.getItem('fit.v1'))return;const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
   const P=[[0,'Owsianka na mleku',300,110],[0,'Banan',120,89],[0,'Kawa z mlekiem',250,20],[1,'Pierś z kurczaka pieczona',150,165],[1,'Ryż biały ugotowany',200,130],[1,'Surówka z marchewki',120,60],[2,'Chleb żytni',80,250],[2,'Szynka',40,110],[2,'Ser żółty',40,350],[2,'Pomidor',120,18]],days={};let u=0;
@@ -49,5 +54,5 @@ const p=await c.newPage();let zle=0;p.on('pageerror',e=>{zle++;console.log('    
 for(const[m,t,ma]of Z){await p.reload();const D=p.locator(`[data-a=dkSel][data-k=m${m}]`);await D.tap();if(!await p.locator('.dk [data-a=add]').isVisible({timeout:400}).catch(()=>false)){await p.waitForTimeout(300);if(!await p.locator('.dk [data-a=add]').count())await D.tap()}
   await p.locator('.dk [data-a=add]').tap();await p.waitForTimeout(350);await p.fill('#q',t);await p.waitForTimeout(1200);
   const L=await p.evaluate(()=>[...document.querySelectorAll('#zdl .row')].map(r=>{const n=r.querySelector('.nm,.n,b,strong')||r;return r.innerText.split('\n')[0].trim()}));
-  const chce=ma.split(', ');ok(L.length===chce.length&&chce.every((x,i)=>x[0]==='~'?L[i].includes(x.slice(1)):L[i].startsWith(x)),`„${t}” → ${L.join(', ')}${L.length===chce.length?'':'   (miało być: '+ma+')'}`)}
+  const chce=ma.split(', ');ok(L.length===chce.length&&chce.every((x,i)=>x[0]==='~'?L[i].includes(x.slice(1)):x[0]==='='?L[i]===x.slice(1):L[i].startsWith(x)),`„${t}” → ${L.join(', ')}${L.length===chce.length?'':'   (miało być: '+ma+')'}`)}
 ok(!zle,'bez błędów na stronie');await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})()

@@ -1,0 +1,22 @@
+name: Kopia w symulatorze iPhone'a
+# Sprawdza dotyk, klawiaturę i wygląd w prawdziwym silniku iOS. Bez podpisu i bez konta Apple. Wyniki wracają na tę samą gałąź, do ios/wyniki. Cały ten plik i folder ios/ są tylko na czas próby, nie do scalania.
+on:
+  push:
+    branches: ['claude/project-thread-iribsl']
+    paths: ['ios/start.txt']
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: macos-26
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 1}
+      - run: ./ios/bieg.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MINUTY: 80

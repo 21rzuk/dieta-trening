@@ -44,7 +44,7 @@ await tap('[data-a=add][data-m="3"]');await p.fill('#q','skyr');await p.waitForF
 ok(/Open Food Facts/.test(await p.locator('#on').innerText()),'duża baza produktów w telefonie podpowiada produkty ze sklepów');await shot('02-search');await tap('[data-a=online]');await p.waitForSelector('[data-o]');await shot('03-online');
 ok(await p.locator('[data-o]').count()===2,'online: 2 produkty z wartościami, 1 odrzucony');
 await tap('[data-o]');ok((await p.inputValue('#g'))==='150','online: porcja z bazy 150 g');await tap('[data-a=savePortion]');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=close]');if(b)b.click()});
-await tap('[data-a=add][data-m="3"]');await p.fill('#q','blokada');await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).replace(/\u00a0/g,' ').includes('ogranicza'),'online: odmowa serwera pokazana wprost');await tap('[data-a=close]');
+await tap('[data-a=add][data-m="3"]');await p.fill('#q','blokada');await tap('[data-a=online]');await p.waitForSelector('#on [data-a=online]');ok((await p.locator('#on .empty').innerText()).replace(/\u00a0/g,' ').includes('nie szuka teraz po nazwie'),'online: odmowa serwera pokazana wprost');await tap('[data-a=close]');
 // 3. skaner z kamery
 await tap('[data-a=add][data-m="0"]');await tap('[data-a=skan]');await p.waitForTimeout(250);await shot('04-scan');
 await p.waitForSelector('#g',{timeout:20000});ok((await p.locator('#sheet h2').innerText()).replace(/\u00a0/g,' ').length>2&&!offCalls.some(c=>c.includes('5900512300108')),'skaner: kod z kamery rozpoznany i znaleziony w bazie w telefonie, bez internetu');await shot('05-scanned');

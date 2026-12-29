@@ -27,27 +27,28 @@ import {dopisz,naStale,naucz as uczTl} from '../core/tluszcz.js?v=1.53.0';
 import {dodaj as doKawy,naucz as uczKawy,zmien as kawaZm} from '../core/napoje.js?v=1.53.0';
 import {label,prosto,setTxt} from '../core/plyty.js?v=1.53.0';
 import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.53.0';
-import {qr} from '../core/qr.js?v=1.53.0';
 import * as PLY from './albumy.js?v=1.53.0';
 import * as TR from './trening.js?v=1.53.0';
 import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.53.0';
-import {drgIn,pas,pasInit,pasN} from './pas.js?v=1.53.0';
+import {drgIn,pas,pasInit,pasN,swoja} from './pas.js?v=1.53.0';
 import {srednio,zwykle} from '../core/typowe.js?v=1.53.0';
 import {calyDzien,karta,kartaInit,nastepnyPosilek,poprawki,popraw,wpiszProp,zestaw} from './karta.js?v=1.53.0';
 import {akcje as sladA,otworz as sladOtw,sladyInit} from './slady.js?v=1.53.0';
 import {bezSladow,saSlady} from '../core/slad.js?v=1.53.0';
 import {gdzieS,koniec as stoK,pasek as stoP,reczne,rusz as stoR,startB,stoperInit,zgas as stoX} from './stoper.js?v=1.53.0';
 import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.53.0';
+import {polacz,toKopia} from '../core/kopia.js?v=1.53.0';
 import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.53.0';
 /* Rzadkie części wczytują się po stuknięciu, które ich potrzebuje, a nazwy stąd dostają wartość dopiero wtedy. Dzięki temu przy otwarciu jest o połowę mniej kodu.
    Kto sięga po taką nazwę w nowym miejscu, zaczyna od rozum().then(…), aparat(), histor() albo zKes(…). Bez internetu działa tak samo: wszystkie pliki trzyma sw.js. */
 const taSama=m=>{if(m.VER!==VER)throw Error('część z wersji '+m.VER);return m}; // na serwerze może już leżeć nowsza: dwóch wersji nie wolno mieszać, bo każda miałaby własne dane
-const potem=(plik,wez)=>{let p=null;return()=>p||(p=plik().then(m=>wez(taSama(m))).catch(e=>{p=null;if(up.v)toast('Jest nowa wersja Szlifu',upGo,'Odśwież');else toast('Nie udało się tego wczytać. Sprawdź internet i spróbuj jeszcze raz');throw e}))};
+const potem=(plik,wez)=>{let p=null;return()=>{if(p)return p;const wolno=setTimeout(()=>toast('Wolna sieć, jeszcze wczytuję'),4000);return p=plik().then(m=>wez(taSama(m))).finally(()=>clearTimeout(wolno)).catch(e=>{p=null;if(up.v)toast('Jest nowa wersja Szlifu',upGo,'Odśwież');else toast('Nie udało się tego wczytać. Sprawdź internet i spróbuj jeszcze raz');throw e})}};
 let DANIE,cechyNazw,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,potoczne,saNotatki,surowe,jedna,oczysc,rozdaj,zJaj,czastki,naPotem,bezGadki,gadka,notka,notkaTlo,slysze,niePokarm,rzadka,rzadkieTlo,zwykle1,planZ,uslysz,czytajBaze,rdzenieTlo,szukaj,TZ;
 let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.53.0'),m=>{({DANIE,cechyNazw,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,potoczne,saNotatki,surowe,jedna,oczysc,rozdaj,zJaj,czastki,naPotem,bezGadki,gadka,notka,notkaTlo,slysze,niePokarm,rzadka,rzadkieTlo,zwykle1,planZ,uslysz,czytajBaze,rdzenieTlo,szukaj,TZ}=m);ROZ=1}); // wpisane i podyktowane zdania; ROZ: już są
 let dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO;
 const aparat=potem(()=>import('./aparat.js?v=1.53.0'),m=>{({dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
 let ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj;
+const kodQr=potem(()=>import('../core/qr.js?v=1.53.0'),m=>m.qr); // rysowanie kodu do „Podaj”
 const histor=potem(()=>import('../core/historia.js?v=1.53.0'),m=>{({ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj}=m)});
 let wykW,tydzHtml,dlaczego;const liczby=potem(()=>import('./liczby.js?v=1.53.0'),m=>{({wykW,tydzHtml,dlaczego}=m)}); // wykres wagi, „Tydzień”, siła a jedzenie
 let kes,kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ;
@@ -60,7 +61,7 @@ const IC={cam:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h4L9
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.53.0';
+const VER='1.53.0';if(globalThis.szlif)throw Error('stoi już inna wersja');globalThis.szlif=VER; // index.html
 // zastrzeżenie zdrowotne: jedno zdanie na powitaniu (ZDRK), pełne na stałe w Ustawieniach (ZDR). Bez osobnego okna i „Rozumiem”: żaden przepis go nie wymaga.
 // fit.zdr w localStorage, poza kopią: powitanie już było
 const ZDRK='Szlif to dziennik, nie porada medyczna. Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza.';
@@ -79,7 +80,7 @@ loadLocal(); // stan z localStorage od razu; IndexedDB i plik (aplikacja natywna
 let warned=0;
 function warn(){if(warned++)return;setTimeout(()=>toast('Nie mogę zapisać danych w pamięci urządzenia. Zrób kopię w Ustawieniach.'),0)}
 function softRender(){const a=document.activeElement;if(!$('#shade').classList.contains('on')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}
-let booted=0;const prevV=lsGet('fit.verpl')||lsGet('fit.ver'); // numer wersji z poprzedniego uruchomienia. Angielska kopia stoi na 1.48.0 i pamięta swój w fit.ver: przy wspólnym każda zmiana języka wyglądałaby jak aktualizacja, a kopie „przed aktualizacją” wypychałyby te prawdziwe
+let booted=0;const prevV=lsGet('fit.verpl')||lsGet('fit.ver'); // numer z poprzedniego uruchomienia. Angielska kopia ma swój w fit.ver: przy wspólnym każda zmiana języka wyglądałaby jak aktualizacja i wypychała prawdziwe kopie „przed aktualizacją”
 const storeReady=startStore({warn,adopted:()=>{if(booted)softRender()},prev:prevV===VER?null:prevV||''}); // w aplikacji natywnej plik jest czytany przed pierwszym rysowaniem
 let lastDay=today();
 document.addEventListener('visibilitychange',()=>{
@@ -463,10 +464,12 @@ async function upGet(v){ // true, gdy cała nowa wersja jest w pamięci (albo ni
   const g='serviceWorker' in navigator&&await navigator.serviceWorker.getRegistration();if(!g||!g.active)return true;g.update().catch(()=>{});
   for(let i=0;i<40;i++){const p=await caches.match('./'),c=p?pageV(await p.text()):'';if(c&&!vNew(v,c))return true;await new Promise(o=>setTimeout(o,500))}
   return false}
+const naCzas=ms=>{const c=new AbortController;setTimeout(()=>c.abort(),ms);return c.signal}; // sieć, która przyjęła pytanie i milczy, też się kończy
+const dobierz=()=>{const s=navigator.serviceWorker&&navigator.serviceWorker.controller;if(s)s.postMessage({typ:'dobierz',baza:new URL('produkty.txt?v='+DBV,location.href).href})}; // sieć jest: sw.js dociąga w tle, czego jeszcze nie ma
 async function upCheck(force){
   if(NATIVE||up.busy||(!force&&Date.now()-up.at<6e5))return;up.busy=1;up.err=0;upDraw();
-  try{const res=await fetch('./?u='+Date.now(),{cache:'no-store'}),v=res.ok?pageV(await res.text()):'';if(!v)throw new Error('brak numeru');up.at=Date.now();
-    if(!vNew(v,VER))up.v=up.dl='';
+  try{const res=await fetch('./?u='+Date.now(),{cache:'no-store',signal:naCzas(12e3)}),v=res.ok?pageV(await res.text()):'';if(!v)throw new Error('brak numeru');up.at=Date.now();
+    if(!vNew(v,VER)){up.v=up.dl='';dobierz()}
     else{up.dl=v;upDraw();if(await upGet(v)){up.v=v;up.dl=''}else up.at=0}
   }catch(e){up.err=1}
   up.busy=0;upDraw();upAuto()}
@@ -478,7 +481,7 @@ const verCard=()=>`<b>Wersja ${VER}</b>`+(NATIVE?'':`<p class="cap" style="paddi
 function upStart(){if(NATIVE)return;const t=lsGet('fit.upd');if(t){lsSet('fit.upd','');if(vNew(t,VER))up.no=t}
   ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{up.touch=1},{capture:true,passive:true}));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)return;up.touch=0;if(up.v)upAuto();else upCheck()});
-  if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(up.dl&&!up.busy)upCheck(true)});
+  if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(up.dl&&!up.busy)upCheck(true);else if(up.at)dobierz()});
   setTimeout(upCheck,1500);setInterval(()=>{if(!document.hidden)upCheck()},18e5)}
 
 /* ---------- co nowego ----------
@@ -527,9 +530,7 @@ const NWG={
   uwagi(){A.settings();return'#sheet .uwr'},
   // tylko po polsku (POLSKIE w core/nowosci.js)
   partie(){NWG.trening();return'#v [data-a=seriePt]'},
-  ostatnio(){NWG.trening();A.progAll();const e=$('#sheet [data-a=prog]');if(e)A.prog({...e.dataset});return'#sheet .osl'},
   slady(){SET.slady();return'#sheet [data-a=slady]'},
-  stoper(){return NWG.kciuk()},
   zwin(){return NWG.pulpit()+' [aria-pressed=true]'},
   paragon(){nwSk('paragon');return'#sheet label.btn'},
   mow(){return nwDk('#v [data-a=mow]')},
@@ -668,6 +669,7 @@ const rowFood=(f,i,o)=>{const g=swapItem&&swapItem.g||f.g||100, // wiersz mówi 
   b=`<div>${f.fav?IC.st:''}${esc(f.name)}${f.kup&&f.szuk?' <i class="kup">Kupione</i>':''}<small>${f.kc?r(f.kcal)+' kcal · makro orientacyjne':parItem?r(f.kcal)+' kcal na 100 g':`${gf(g)}\u00a0g · ${r(f.kcal*g/100)} kcal`}</small></div>`;
   return!o&&!swapItem&&!parItem?`<div class="row qa"><button class="qx" data-a="pick" data-i="${i}">${b}</button><button class="ib qadd" data-a="quick" data-i="${i}" aria-label="Dodaj od razu ${f.kc?r(f.kcal)+' kcal':gf(g)+' g'}">${IC.plus}</button>${szukam()?'':drgIn()}</div>`
     :`<button class="row" data-a="pick" data-i="${i}"${o?' data-o="1"':''}>${b}</button>`};
+const brakP=async o=>{try{return!await(o?o.wPamieci():wPamieci())}catch(e){return true}}; // zdjęcie się nie udało, bo pliki czytnika nie doszły
 const pobranie=()=>aparat().then(()=>wPamieci()).then(j=>{const m=$('#prm');if(m&&!j)m.textContent=` Przy pierwszym zdjęciu pobierze się do ${MB} MB, potem działa bez internetu.`}); // tylko póki plików czytnika nie ma w telefonie
 const skanTab=k=>`<div class="chips skt">${[['kod','Kod'],['paragon','Paragon'],['etykieta','Etykieta']].map(([a,t])=>`<button data-a="skan" data-k="${a}" aria-pressed="${a===k}">${t}</button>`).join('')}</div>`;
 const onlyKod=()=>{const b=$('#sheet [data-a=skan]');if(b)b.textContent='Skanuj kod'}; // szukanie jednego produktu: bez paragonu
@@ -829,7 +831,7 @@ async function okoFoto(file){
   q.insertAdjacentHTML('beforebegin','<div class="pfo okz" id="okz"></div><p class="cap" id="oks" role="status" style="padding-left:0"></p>');flist();
   const st=$('#oks'),fo=$('#okz'),im=new Image,u=URL.createObjectURL(file),say=h=>{if(st.isConnected)st.innerHTML=h?'<span class="spin"></span> '+h:''};im.alt='Twoje zdjęcie';im.onerror=()=>{fo.hidden=true};im.onload=()=>URL.revokeObjectURL(u);im.src=u;fo.append(im);say('Patrzę');
   let v=null;try{v=await OKO.wektor(file,nowy?(a,z)=>say(a==null?'Patrzę':`Pobieram rozpoznawanie: ${r(a)} z ${r(z)} MB, tylko za pierwszym razem`):a=>{})}catch(e){}
-  if(oko!==my)return;if(!v){oko=null;st.textContent=navigator.onLine===false?'Do pierwszego zdjęcia potrzebny jest internet. Wpisz albo powiedz, co to.':'Nie udało się obejrzeć zdjęcia. Wpisz albo powiedz, co to.';return flist()}
+  if(oko!==my)return;if(!v){oko=null;st.textContent=await brakP(OKO)?'Do pierwszego zdjęcia potrzebny jest internet. Wpisz albo powiedz, co to.':'Nie udało się obejrzeć zdjęcia. Wpisz albo powiedz, co to.';return flist()}
   const {W,nazwy}=await OKO.opisy(),jest=new Set;for(let i=0;i<60;i++)for(const x of day(shift(today(),-i)).items)jest.add(nz(x.name));
   const w=wybierz(v,W,nazwy,{jadl:n=>jest.has(nz(n)),znane:zTekstu(lsGet('fit.oko'))});if(oko!==my)return;
   my.v=v;my.L=w.nic?[]:w.L;st.textContent=w.nic==='paragon'?'To wygląda na paragon. Wczytasz go w Dodaj › Skanuj.':w.nic==='etykieta'?'To wygląda na etykietę. Wczytasz ją w Dodaj › Skanuj.':w.nic?'Nie widzę tu jedzenia. Wpisz albo powiedz, co to.':'';flist();if(!w.nic)drg()}
@@ -872,7 +874,7 @@ async function parPhoto(file){ // zdjęcie → tekst w telefonie; fit.ocr zostaj
   const fo=$('#prf2'),im=new Image(),u=URL.createObjectURL(file),bar=k=>fo.style.setProperty('--cz',k);im.alt='';im.onerror=()=>{fo.hidden=true};im.src=u;fo.replaceChildren(im,document.createElement('i'));bar(0);fo.hidden=false;
   let t='',err=0;try{await aparat();t=await czytajZdjecie(file,q=>{if(q.cz!=null)bar(q.cz);say(q.mb!=null?`Pobieram czytnik: ${r(q.mb)} z ${r(q.z)} MB, tylko za pierwszym razem`:`Czytam zdjęcie: ${r(q.cz*100)}%`)},undefined,zrzut)}catch(e){err=1}
   URL.revokeObjectURL(u);lsSet('fit.ocr','');if(!st.isConnected)return;if(t&&await parRead(t))return;
-  fo.hidden=true;if(lab)lab.hidden=false;$('#prw').hidden=false;st.textContent=err?(navigator.onLine===false?'Czytnik nie jest jeszcze pobrany, a nie ma internetu. Spróbuj później albo wklej tekst.':'Nie udało się odczytać zdjęcia. Spróbuj jeszcze raz albo wklej tekst z paragonu.'):'Nie widzę produktów na tym zdjęciu. Zrób je z bliska, w dobrym świetle, tak żeby paragon wypełniał kadr.'}
+  fo.hidden=true;if(lab)lab.hidden=false;$('#prw').hidden=false;st.textContent=err?(await brakP()?'Czytnik nie jest jeszcze pobrany, a nie ma internetu. Spróbuj później albo wklej tekst.':'Nie udało się odczytać zdjęcia. Spróbuj jeszcze raz albo wklej tekst z paragonu.'):'Nie widzę produktów na tym zdjęciu. Zrób je z bliska, w dobrym świetle, tak żeby paragon wypełniał kadr.'}
 const wpadaj=(box,co)=>{box.querySelectorAll(co).forEach((x,i)=>{if(i<14){x.style.setProperty('--i',i);x.classList.add('wp')}})}; // wiersze wpadają po kolei, tylko raz po wejściu
 const parDraw=i=>{const el=$('#pr'+i);if(el)el.outerHTML=parRow(par.L[i],i);parBtn()};
 function parPick(f){const i=parItem.i;parItem=null;if(!par||!par.L[i])return close();const l=par.L[i],k=l.m.findIndex(x=>nz(x.name)===nz(f.name));
@@ -895,7 +897,7 @@ async function etyFoto(file){ // fit.ocr jak przy paragonie: zostaje, gdy aplika
   let l=null,o=null;try{await aparat();l=await kawalki(file,q=>{if(q.cz!=null)fo.style.setProperty('--cz',q.cz);say(q.mb!=null?`Pobieram czytnik: ${r(q.mb)} z ${r(q.z)} MB, tylko za pierwszym razem`:`Czytam etykietę: ${r(q.cz*100)}%`)},undefined,kadr,gdzie);o=etykieta(l)}catch(e){}
   URL.revokeObjectURL(u);lsSet('fit.ocr','');if(!st.isConnected)return;
   if(o){ety={o,im:l.widok,nm};etyShow();drg();return}
-  fo.hidden=true;newName=nm||newName;st.textContent=l?'Nie widzę tabeli wartości odżywczych na tym zdjęciu. '+etyRada:navigator.onLine===false?'Czytnik nie jest jeszcze pobrany, a nie ma internetu. Spróbuj później albo wpisz liczby.':'Nie udało się odczytać zdjęcia. Spróbuj jeszcze raz albo wpisz liczby.';
+  fo.hidden=true;newName=nm||newName;st.textContent=l?'Nie widzę tabeli wartości odżywczych na tym zdjęciu. '+etyRada:await brakP()?'Czytnik nie jest jeszcze pobrany, a nie ma internetu. Spróbuj później albo wpisz liczby.':'Nie udało się odczytać zdjęcia. Spróbuj jeszcze raz albo wpisz liczby.';
   $('#etb').innerHTML=etyIn('Zrób zdjęcie jeszcze raz')+etyGal()+'<button class="btn sec2 wide" data-a="newFood" data-k="1">Wpisz ręcznie</button>'}
 const etyNazwa=()=>{const n='Z etykiety, '+dshort(today())+' '+hm(Date.now());let i=1;while(Object.values(S.foods).some(f=>f.name===n+(i>1?` (${i})`:'')))i++;return n+(i>1?` (${i})`:'')}; // dwa zdjęcia w tej samej minucie to dwa produkty
 const etyPor=n=>ety.o.porcje[0]||(n?regula(n,ety.o.kcal).g:100); // na opakowaniu nie ma porcji: zwykła z nazwy, jak przy produkcie wpisanym ręcznie
@@ -940,7 +942,7 @@ function pv(){if(!$('#pv'))return;const s=scaled(),n=pick.n||1;
   document.querySelectorAll('[data-a=pmul]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(porG(+b.dataset.x)-s.g)<.05)));
   document.querySelectorAll('[data-a=nset]').forEach(b=>b.disabled=n===(b.dataset.n<0?1:50))} // przy jednej sztuce minus nic by nie zrobił, więc jest wygaszony
 function addItems(list){okoUcz(list[0].name);const d=day(cur,1);for(const x of list)d.items.push({id:uid(),meal:addMeal,name:x.name,g:x.g,kcal:x.kcal,p:x.p,f:x.f,c:x.c});put('days',cur)}
-async function getJSON(url,soft){const c=new AbortController,t=setTimeout(()=>c.abort(),20000);try{const res=await fetch(url,{signal:c.signal});if(soft&&res.status===404)return null;if(!res.ok){const e=new Error('http');e.status=res.status;throw e}return await res.json()}finally{clearTimeout(t)}}
+async function getJSON(url,soft,ms=20000){const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const res=await fetch(url,{signal:c.signal});if(soft&&res.status===404)return null;if(!res.ok){const e=new Error('http');e.status=res.status;throw e}return await res.json()}finally{clearTimeout(t)}}
 
 /* ---------- skaner kodów kreskowych ----------
    Używa wbudowanego BarcodeDetector, a gdy go nie ma (iPhone), czytnika z folderu vendor. */
@@ -975,18 +977,19 @@ async function startScan(pod){ // pod: skaner z „Podaj”, bez kodów kreskowy
     const c=$('.cam');if(c)c.hidden=true;stopScan();
   }
 }
+function kodBezSieci(code){newCode=code;newName='';sheet('Nie znam tego kodu',`<p id="scst">Kodu ${esc(code)} nie ma w telefonie, a internet nie odpowiada.</p><div class="btns" style="margin-top:14px"><button class="btn" data-a="kodZn" data-c="${esc(code)}">Spróbuj ponownie</button><button class="btn sec2" data-a="newFood" data-k="1">Wpisz ręcznie</button></div>`)}
 async function lookup(code){
   stopScan();const st=$('#scst'),c=$('.cam'),inp=$('#code');if(c)c.hidden=true;if(inp)inp.value=code;
   if(st)st.innerHTML='<span class="spin"></span> Szukam produktu '+esc(code);
   try{
     const own=Object.values(S.foods).find(f=>f.code===code);let nm='',f=own?{...own,src:'moje',own:1}:null;
-    if(!f){await loadDB();const d=DB&&DB.C.get(code);if(d)f={...d,g:typG(d)}}
-    if(!f){const j=await getJSON('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields='+OFF_FIELDS,true);f=j&&j.product?offFood({...j.product,code}):null;if(f)f.g=typG(f);else if(j&&j.product)nm=String(j.product.product_name_pl||j.product.product_name||'').trim().slice(0,90)}
+    if(!f){await Promise.race([loadDB(),new Promise(ok=>setTimeout(ok,8000))]);const d=DB&&DB.C.get(code);if(d)f={...d,g:typG(d)}}
+    if(!f){const j=await getJSON('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields='+OFF_FIELDS,true,10000);f=j&&j.product?offFood({...j.product,code}):null;if(f)f.g=typG(f);else if(j&&j.product)nm=String(j.product.product_name_pl||j.product.product_name||'').trim().slice(0,90)}
     if(f&&!KES)await kesy();
     if(!$('#scst'))return;
     if(f)return portion(f);
     newCode=code;newName=nm;sheet('Nie znam tego kodu',`<p>${nm?`„${esc(nm)}” jest w bazie, ale bez wartości odżywczych.`:`Kodu ${esc(code)} nie ma w bazie.`} Zrób zdjęcie tabeli z etykiety, a przy następnym skanie produkt znajdzie się sam.</p><div style="margin-top:14px">${etyIn('Zrób zdjęcie etykiety')}${etyGal()}</div><div class="btns"><button class="btn sec2" data-a="scan">Skanuj ponownie</button><button class="btn sec2" data-a="newFood" data-k="1">Wpisz ręcznie</button></div>`);
-  }catch(e){if($('#scst'))$('#scst').textContent='Baza online nie odpowiada. Sprawdź internet i kliknij Szukaj.'}
+  }catch(e){if($('#scst'))kodBezSieci(code)}
 }
 
 /* ---------- Podaj: z telefonu na telefon ----------
@@ -996,10 +999,10 @@ let podO=null,podL='',podN=0,podBez=new Set;
 const POSB=['śniadanie','obiad','kolację','przekąski'];
 const pszt=t=>sheet('',t,'',undefined,'full pod');
 async function podQr(o){ // kod na ekranie; podN pilnuje, żeby starszy, wolniej policzony kod nie wszedł na nowszy
-  const n=++podN,k=await spakuj(o);if(n!==podN)return;podL=k.link;const c=$('#qrc'),q=qr(k.qr),b=$('#podb');if(!c)return;
-  if(!q){c.hidden=true;return $('#podi').textContent='To za dużo na jeden kod. Wyślij link.'}
+  const n=++podN,[k,qr]=await Promise.all([spakuj(o),kodQr().catch(()=>0)]);if(n!==podN)return;podL=k.link;const c=$('#qrc'),q=qr&&qr(k.qr),b=$('#podb');if(!c)return;if(b)b.disabled=false; // link jest gotowy także wtedy, gdy kod się nie mieści
+  if(!q){c.hidden=true;return $('#podi').textContent=(qr?'To za dużo na jeden kod.':'Kod się nie wczytał.')+' Wyślij link.'}
   const R=Math.min(3,devicePixelRatio||1),m=4,w=c.parentNode.clientWidth,s=Math.max(2,Math.floor(w*R/(q.n+2*m))),z=s*(q.n+2*m);c.hidden=false;c.width=c.height=z;c.style.width=c.style.height=z/R+'px';const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,z,z);x.fillStyle='#000';
-  for(let i=0;i<q.n;i++)for(let j=0;j<q.n;j++)if(q.d[i*q.n+j])x.fillRect((j+m)*s,(i+m)*s,s,s);if(b)b.disabled=false}
+  for(let i=0;i<q.n;i++)for(let j=0;j<q.n;j++)if(q.d[i*q.n+j])x.fillRect((j+m)*s,(i+m)*s,s,s)}
 const podEk=(h,pod,wiersz)=>pszt(`<div class="wel"><h1>${h}</h1><div class="qrb"><canvas id="qrc" role="img" aria-label="Kod do zeskanowania drugim telefonem"></canvas></div>${pod||''}<p class="pdi" id="podi">${wiersz||'Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Bez Szlifu wystarczy zwykły aparat.'}</p><div class="btns"><button class="btn" id="podb" data-a="podLink" disabled>Wyślij link</button></div></div>`);
 const rutyny=()=>{const k=x=>x.d==null?9:(x.d+6)%7;return Object.values(S.routines).filter(x=>x.ex.length).sort((a,b)=>k(a)-k(b)||(a.o||0)-(b.o||0))};
 const podPosl=()=>{const L=MEALS.map((m,i)=>[m,i]).filter(([,i])=>day(cur).items.some(x=>x.meal===i));return L.length?`<p class="fh" style="margin-top:22px">Ktoś je to samo? Pokaż kod</p><div class="chips">${L.map(([m,i])=>`<button data-a="podajJ" data-m="${i}">${m}</button>`).join('')}</div>`:''};
@@ -1217,7 +1220,7 @@ let exDo='';const exList=()=>{const ew=exDo==='ewWpis',w=ew?PT.E:active()||{id:'
   const H=uniq(exH()),L=uniq([...H,...EXLIB]),B=L.slice(H.length),cg=n=>exKod(n)[0]||'';
   const row=(n,t)=>{const l=lastSets(n,w.id),b=l&&l.reduce((a,x)=>num(x.w)>num(a.w)||num(x.w)===num(a.w)&&num(x.r)>num(a.r)?x:a);return`<button class="row" data-a="${ew?'ewWez':exDo==='ssWpis'?'ssWez':active()?'exQuick':'klPick'}" data-n="${esc(n)}"${exE&&active()?` data-e="${w.ex.indexOf(exE)}"`:''}><div>${esc(n)}${t||b?`<small>${[t,b?'ostatnio '+tg(n,num(b.w),esc(b.r)):''].filter(Boolean).join(' · ')}</small>`:''}</div>${IC.go}</button>`};
   const kar=(h,L,w='')=>L.length?`${h?`<h3 class="fh">${h}</h3>`:''}<div class="card">${L.map(x=>row(...[].concat(x))).join('')}${w}</div>`:'';
-  if(q){const O=szukajCw(q,L,H.length).slice(0,12);return O.length?kar('',O):`<p class="cap" style="padding-left:0">Nie ma go na liście. Wpisz pełną nazwę i stuknij przycisk niżej.</p>`}
+  if(q){const O=szukajCw(q,L,H.length).slice(0,12);return O.length?kar('',O):`<p class="cap" style="padding-left:0">Nie ma na liście. Dodaj pod własną nazwą.</p>`}
   if(cz){const w=n=>exKod(n).includes(cz),P=PARTIE.filter(p=>p[2]===cz),b=B.filter(w);return kar('',H.filter(w))+(P.length<2?kar(H.some(w)?'Inne':'',b):P.map(([k,n])=>kar(n,b.filter(x=>(partie(x)||{}).g===k))).join('')+kar('Inne',b.filter(x=>!P.some(p=>p[0]===(partie(x)||{}).g))))}
   const al=exE?alts(exE.name):[],g=exE&&(partie(exE.name)||{}).g,pod=n=>al.some(a=>same(a,n)),ta=n=>!!g&&(partie(n)||{}).g===g,Z=exE?uniq([...H.filter(n=>pod(n)||ta(n)),...al,...(al.length?[]:EXLIB.filter(ta).slice(0,8))]).slice(0,12):[],W=new Set(Z);
   return kar('',Z.map(n=>[n,pod(n)?'podobne':'ta sama partia']))+kar(Z.length?'Robione':'',H.filter(n=>!W.has(n)).slice(0,8))+
@@ -1235,7 +1238,7 @@ let ssE=null;const ssL=()=>((ssE!=null?active():klPl())||{}).ex,ssI=()=>ssE??klI
 const ssZap=(f,t)=>{if(ssE!=null){const w=active(),b=JSON.stringify(w.ex),x=w.ex[ssE],i=x.sets.findIndex(s=>!s.done);f();selS=i<0?null:{x,s:i};put('workouts',w.id);close();render();nxShow();return toast(t,()=>{const x=active();if(!x||x.id!==w.id)return;x.ex=JSON.parse(b);selS=null;put('workouts',x.id);render()})}
   const x=klPl(),e=x.ex[klI],c=klCofnij(t,[x.id]);f();klI=x.ex.indexOf(e);close();klZap(x);c()};
 const ewZm=i=>{const s=PT.wpisz(i.dataset.ew,i.value.trim().replace(',','.')),r=i.closest('.set');if(s&&r){r.classList.toggle('done',!!s.done);r.querySelector('.ok').setAttribute('aria-pressed',!!s.done)}}; // liczby w „Popraw serie”
-const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Waga dziś','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Dzisiejsza jest już zapisana.':lw?'Ostatnia waga':''}</p><button class="btn wide" data-a="saveW">Zapisz wagę</button></div>`;
+const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Waga dziś','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Dzisiejsza jest już zapisana.':lw?'Ostatnia waga':''}${wagi().length<2?`${tw?' ':lw?'. ':''}Wykres po drugim ważeniu.`:''}</p><button class="btn wide" data-a="saveW">Zapisz wagę</button></div>`;
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
 const A={
   skan(d){const k=d&&d.k||(parItem||swapItem?'kod':lsGet('fit.skan')||'kod');if(k==='kod')return A.scan();
@@ -1296,7 +1299,7 @@ const A={
   popZap(){if(!popW)return;if(popW.tak){popW=null;return close()}const{ids,na,stara}=popW,d=day(cur,1),byly=d.items,i=byly.findIndex(x=>ids.includes(x.id));popW=null;if(i<0)return flist(); // „Cofnij” oddaje starą listę
     const L=byly.filter(x=>!ids.includes(x.id)),{mj,g,name}=byly[i],um=na&&na.name===name&&ids.length===1&&na.g?uczM([[name,mj,g,na.g]]):()=>{};if(na)L.splice(byly.slice(0,i).filter(x=>!ids.includes(x.id)).length,0,{id:uid(),...na,...mj&&na.name===name&&ids.length===1?{mj}:{}});d.items=L;put('days',d.id);close();render();
     toast((na?'Poprawiono: ':'Usunięto: ')+short(na?na.name:stara.name),()=>{day(cur,1).items=byly;put('days',cur);um();render()})},
-  zdAdd(){const pot=zdPot;if(mowZ){if(bezU(mowJ())!==mowL)return flist();clearTimeout(mowZ);mowZ=0}if($('#sheet.mow')){lsSet('fit.mow',String((+lsGet('fit.mow')||0)+1));przDalej('q')}const L=zd.filter(x=>!x.brak),za=L.find(x=>!(x.g>0&&x.g<=LIM.g));if(za)return toast(`Popraw liczbę: ${short(za.name)} od 0 do ${LIM.g}\u00a0g`);const o=[],dni=new Set,um=uczM(L.filter(x=>x.gp&&!x.dop).map(x=>[x.name,miaraZ(x),x.gp,x.g])),ut=uczT(L.filter(x=>x.gp&&x.dop&&!x.dop.co).map(x=>[x.dop,x.g]),L,zd.raw||''),un=uczN(L,zd.raw||'');for(const x of L){const k=x.k||cur,dd=day(k,1),n=x.n>1&&x.n%1===0&&!x.ch?x.n:1,g=x.g/n,mj=miaraZ(x);for(let j=0;j<n;j++){const i={id:uid(),meal:x.meal??addMeal,name:x.name,...x.kc?{}:{g},...x.gr||x.cz<1?{gar:1}:{},...mj?{mj:[mj[0],mj[1]/n]}:{},kcal:x.kcal*g/100,p:x.p*g/100,f:x.f*g/100,c:x.c*g/100};o.push(i);dd.items.push(i)}dni.add(k)}
+  zdAdd(){const pot=zdPot;if(mowZ){if(bezU(mowJ())!==mowL)return flist();clearTimeout(mowZ);mowZ=0}if($('#sheet.mow')){lsSet('fit.mow',String((+lsGet('fit.mow')||0)+1));przDalej('q')}const L=zd.filter(x=>!x.brak),za=L.find(x=>!(x.g>0&&x.g<=LIM.g));if(za)return toast(`Popraw liczbę: ${short(za.name)} od 0 do ${LIM.g}\u00a0g`);const o=[],dni=new Set,um=uczM(L.filter(x=>x.gp&&!x.dop).map(x=>[x.name,miaraZ(x),x.gp,x.g])),ut=uczT(L.filter(x=>x.gp&&x.dop&&!x.dop.co).map(x=>[x.dop,x.g]),L,zd.raw||''),un=uczN(L,zd.raw||'');for(const x of L){const k=x.k||cur,dd=day(k,1),n=x.n>1&&x.n%1===0&&!x.ch?x.n:1,g=x.g/n,mj=miaraZ(x);for(let j=0;j<n;j++){const i={id:uid(),meal:x.meal??addMeal,name:x.name,...x.kc?{}:{g},...x.gr||x.cz<1?{gar:1}:{},...mj?{mj:[mj[0],mj[1]/n]}:{},kcal:x.kcal*g/100,p:x.p*g/100,f:x.f*g/100,c:x.c*g/100};if(x.il)swoja('g|'+i.id);o.push(i);dd.items.push(i)}dni.add(k)}
     for(const k of dni)put('days',k);const[k1]=dni,raw=zd.raw||'',ts0=S.settings.kuch,ts=zd.ts,not=zd.not;if(ts){S.settings.kuch=ts;put('settings','main')}zd=null;close();render();if(not)dalejN(not);else if(pot)A.tzMow({t:pot});toast((dni.size<2&&k1!==cur?dzienN(k1)[0].toUpperCase()+dzienN(k1).slice(1)+': dodano ':'Dodano: ')+pl(L.length,'produkt','produkty','produktów'),()=>{for(const k of dni){const dd=day(k,1);dd.items=dd.items.filter(i=>!o.includes(i));put('days',k)}um();ut();un();if(ts){S.settings.kuch=ts0||'';put('settings','main')}render()});if(!ts&&k1===today())piecP(o,raw)},
   async slady(){let t='';try{t=await navigator.clipboard.readText()}catch(e){return toast('Telefon nie dał wkleić')}if(!saSlady(t))return toast('Najpierw skopiuj całą notatkę „Ślady”');await Promise.all([loadDB(),rozum()]);KA=null;if(!S.settings.slad){S.settings.slad={r:{},ok:[]};put('settings','main');render()}const w=sladOtw(t);if(w!==true)toast(w)},
   ...sladA,
@@ -1372,7 +1375,7 @@ const A={
   delFood(d){const f=S.foods[d.id];del('foods',d.id);close();toast('Usunięto produkt: '+f.name,()=>{S.foods[d.id]=f;put('foods',d.id)})},
   async online(){
     const q=$('#q').value.trim(),box=$('#on');if(q.length<2)return;
-    box.innerHTML='<div class="empty"><span class="spin"></span> Szukam w bazie online</div>';
+    box.innerHTML='<div class="empty"><span class="spin"></span> Szukam w bazie online</div>';const wolno=setTimeout(()=>{const e=$('#on .empty');if($('#on')===box&&e&&$('#on .spin'))e.append('. Internet jest słaby, to potrwa')},6000);
     try{
       const u=h=>'https://'+h+'.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&action=process&json=1&page_size=30&sort_by=unique_scans_n&fields='+OFF_FIELDS;
       let j=await getJSON(u('pl'));if(!j||!(j.products||[]).length)j=await getJSON(u('world'));
@@ -1380,9 +1383,10 @@ const A={
       oncand=((j&&j.products)||[]).map(offFood).filter(Boolean).slice(0,30).map(f=>({...f,g:typG(f)}));
       box.innerHTML=oncand.length?`<div class="card">${oncand.map((f,i)=>rowFood(f,i,1)).join('')}</div><p class="cap" style="padding-left:0">Dane z otwartej bazy Open Food Facts. Porównaj wartości z etykietą.</p>`:`<div class="empty">Baza online nie zna tego produktu. Dodaj go jako własny produkt.</div>`;
     }catch(e){ // serwer Open Food Facts potrafi odmówić anonimowego szukania po nazwie (kod 503); szukanie po kodzie kreskowym działa niezależnie
-      if($('#on')===box)box.innerHTML=`<div class="empty">${e&&e.status?'Baza online ogranicza teraz szukanie po nazwie. Zeskanuj kod kreskowy produktu albo dodaj go jako własny.':'Baza online nie odpowiada. Sprawdź internet.'}</div><button class="btn sec2 wide" data-a="online">Spróbuj ponownie</button>`}
+      if($('#on')===box)box.innerHTML=`<div class="empty">${e&&e.status?'Baza online ogranicza teraz szukanie po nazwie. Zeskanuj kod kreskowy produktu albo dodaj go jako własny.':'Baza online nie odpowiada. Sprawdź internet.'}</div><button class="btn sec2 wide" data-a="online">Spróbuj ponownie</button>`}finally{clearTimeout(wolno)}
   },
   scan(){newCode='';if(!parItem&&!swapItem)lsSet('fit.skan','kod');sheet('Skanuj',`${parItem||swapItem?'':skanTab('kod')}<div class="cam"><video id="cam" playsinline autoplay muted></video><i></i></div><p class="cap" id="scst" style="padding-left:0">Uruchamiam aparat</p><label for="code">Albo wpisz cyfry spod kodu</label><div style="display:flex;gap:8px"><input id="code" inputmode="numeric" autocomplete="off" placeholder="np. 5900512300108"><button class="btn" data-a="codeGo">Szukaj</button></div>${parItem||swapItem?'':podPosl()}`);startScan()},
+  kodZn(d){lookup(d.c)},
   codeGo(){if(jestPodaj($('#code').value))return odbiorT($('#code').value);const c=$('#code').value.replace(/\D/g,'');if(c.length<8||c.length>14)return toast('Kod ma od 8 do 14 cyfr');lookup(c)},
   podaj(){const L=rutyny();if(!L.length)return A.podSkan();podBez=new Set([...podBez].filter(id=>L.length>1&&L.some(x=>x.id===id)));if(podBez.size===L.length)podBez.clear();
     podEk('Podaj plan',L.length>1?`<div class="chips pdc">${L.map(x=>`<button data-a="podDz" data-id="${esc(x.id)}" aria-pressed="${!podBez.has(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:`<p class="pdi">${esc(L[0].name)}</p>`);podQr({t:'plan',dni:podDni()})},
@@ -1418,7 +1422,7 @@ const A={
     toast(d.on==='1'?'Rekord liczy się od '+(rf[k]===today()?'dziś':dshort(rf[k])):'Wrócił dawny rekord')},
   progAll(){sheet('Progres',TR.progresAll())},
   seriePt(){sheet('Serie na partię',PAR.partieH())},
-  ostat(d,el){osX=osX===d.n?null:d.n;const w=active(),b=el||$('.ost');if(!w||!b)return;const n=document.createElement('div');n.innerHTML=PAR.ostatnioH(d.n,w.id,naReke(d.n),osX===d.n);if(b.nextElementSibling&&b.nextElementSibling.matches('.osl'))b.nextElementSibling.remove();b.replaceWith(...n.childNodes);const x=$('.ost');if(x)x.focus({preventScroll:true})},
+  ostat(d,el){osX=osX===d.n?null:d.n;const w=active(),b=el||$('.ost');if(!w||!b)return;const n=document.createElement('div');n.innerHTML=PAR.ostatnioH(d.n,w.id,naReke(d.n),osX===d.n);const[x,l]=n.children;if(b.nextElementSibling&&b.nextElementSibling.matches('.osl'))b.nextElementSibling.remove();b.setAttribute('aria-expanded',x.getAttribute('aria-expanded'));b.firstElementChild.innerHTML=x.firstElementChild.innerHTML;if(l)b.after(l)}, // przycisk zostaje ten sam: podmieniony tracił fokus, a po jego oddaniu dostawał ramkę
   trSel(d,el){const zw=!!$('.tr .zw');if(el&&dwaZ(d.id))return;
     if(el&&el.hasAttribute('aria-expanded')){trZw=zw?null:d.id;return klRys()} // trening z plakatu stuknięty jeszcze raz zwija pasek ze „Start” i mikrofonem (zostaje mały „Start” w rzędzie dni), następne stuknięcie go rozwija
     trSel=d.id;trZw=zw&&!el?d.id:null;klI=null;const x=($('.plb')||{}).scrollLeft||0;render();zakl(x,el)}, // bez el: plakat przesunięty palcem, zwinięty pasek zostaje zwinięty
@@ -1685,12 +1689,11 @@ const A={
   },
   imp(){sheet('Wczytaj kopię',`<label class="btn sec2 wide" for="imf" id="imn" style="margin:0;font-size:17px;cursor:pointer">Wybierz plik z kopią</label><input id="imf" type="file" hidden><label for="imt">Albo wklej treść kopii</label><textarea id="imt" style="min-height:120px"></textarea><button class="btn wide" style="margin-top:12px" data-a="impGo">Wczytaj i połącz z obecnymi danymi</button>`)},
   async impGo(){let f=$('#imf').files[0],t='';
-    try{t=f?await f.text():$('#imt').value;const o=JSON.parse(t);if(!o||typeof o!=='object'||!KINDS.some(k=>o[k]&&typeof o[k]==='object'))throw 0;wJezyku(o);let n=0;
-      for(const k of KINDS)for(const id of Object.keys(o[k]||{})){const a=S[k][id],b=o[k][id];if(b&&typeof b==='object'&&(!a||(b.u||0)>=(a.u||0))){S[k][id]=b;n++}}
-      if(o.settings&&(o.settings.u||0)>=(S.settings.u||0))S.settings={...DEF,...o.settings};
-      fixS();persist();close();render();toast('Wczytano '+pl(n,'wpis','wpisy','wpisów'));
+    try{t=f?await f.text():$('#imt').value;const o=JSON.parse(t);if(!toKopia(o))throw 0;
+      const{stan,n}=polacz(S,wJezyku(o)),was=JSON.stringify(S),po=x=>{setS(x);fixS();persist();render()}; // najpierw całość na boku, potem jedna zamiana i jeden zapis: przerwanie w środku nie zostawia połowy
+      po(stan);close();toast('Wczytano '+pl(n,'wpis','wpisy','wpisów'),()=>po(JSON.parse(was)));
     }catch(e){if(/[,;\t]/.test(t.slice(0,300).split('\n')[0])&&!/^\s*[{[]/.test(t)&&await hsPlik(f?await f.arrayBuffer():t))return; // plik z treningami z innej aplikacji
-      toast('To nie wygląda na kopię danych')}
+      toast(/^\s*\{/.test(t)?'Ten plik jest ucięty albo uszkodzony. Twoje wpisy są bez zmian':'To nie wygląda na kopię danych')}
   }
 };
 let rep=null; // przytrzymanie − albo +: krok powtarza się coraz szybciej; klik po przytrzymaniu już nic nie dodaje
@@ -1791,7 +1794,7 @@ pasInit({
   g:{u:'g',min:1,max:2000,st:gsl,val:el=>(itm(el.dataset.id)||{}).g,name:el=>short(itm(el.dataset.id).name),side:(el,v)=>{const i=itm(el.dataset.id);return r((i.kcal||0)*v/i.g)+' kcal'},live(el,v){const i=itm(el.dataset.id),b=el.parentNode.querySelector('.kc');if(b&&i)b.textContent=r((i.kcal||0)*v/i.g);if(i)flPod(el,v,(i.kcal||0)*v/i.g)},
     save(el,v){pasZn();const i=itm(el.dataset.id),um=uczM([[i.name,i.mj,i.g,v]]),u=setG(i,v),s=inSh(el);toast(short(i.name)+': '+gf(v)+' g',()=>{u();um();if(s&&el.isConnected){el.querySelector('b').textContent=gf(i.g);const b=el.parentNode.querySelector('.kc');if(b)b.textContent=r(i.kcal);flPod(el,i.g,i.kcal)}})},
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id,juz:1});const g=$('#g');if(g)pisz(g,1);gone(x,y)}}, // od razu klawiatura; ten dotyk nie przechodzi przez click, stąd gone
-  zd:{u:'g',min:1,max:2000,st:gsl,val:el=>zd[+el.dataset.j].g,name:el=>short(zd[+el.dataset.j].name),side:(el,v)=>r(zd[+el.dataset.j].kcal*v/100)+' kcal',live(el,v){el.parentNode.querySelector('.kc').textContent=r(zd[+el.dataset.j].kcal*v/100)},save(el,v){const x=zd[+el.dataset.j];if(x.g0)x.g0*=v/x.g;Object.assign(x,{gp:x.gp||x.g,g:v,ch:1});zdRys()}},
+  zd:{u:'g',min:1,max:2000,st:gsl,sam:el=>{const x=zd[+el.dataset.j];return x&&x.il},val:el=>zd[+el.dataset.j].g,name:el=>short(zd[+el.dataset.j].name),side:(el,v)=>r(zd[+el.dataset.j].kcal*v/100)+' kcal',live(el,v){el.parentNode.querySelector('.kc').textContent=r(zd[+el.dataset.j].kcal*v/100)},save(el,v){const x=zd[+el.dataset.j];if(x.g0)x.g0*=v/x.g;Object.assign(x,{gp:x.gp||x.g,g:v,ch:1});zdRys()}},
   kk:{u:'kcal',min:10,max:5000,st:()=>50,val:el=>r((itm(el.dataset.id)||{}).kcal),name:el=>short(itm(el.dataset.id).name),side:()=>'',save(el,v){const i=itm(el.dataset.id),u=setK(i,v),s=inSh(el);toast(short(i.name)+': '+r(v)+' kcal',()=>{u();if(s&&el.isConnected)el.querySelector('b').textContent=r(i.kcal)})},
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id});const g=$('#kk');if(g)pisz(g,1);gone(x,y)}},
   wt:{u:'kg',min:20,max:400,st:()=>.1,val:()=>lastW(),name:()=>'Waga dziś',side:(el,v)=>wDif(v),live(el,v){const b=el.parentNode.querySelector('[data-a=wSame]');el.querySelector('b').textContent=d1(v);if(b)b.innerHTML=v===lastW()?`Zapisz ${d1(v)}\u00a0kg`:`${d1(v)}\u00a0kg<small>Puść i zapisz</small>`},save(el,v){saveWt(v)},tap(el,x,y){if(fresh(el))return;A.wagaA();const w=$('#wt');if(w)w.focus();gone(x,y)}},

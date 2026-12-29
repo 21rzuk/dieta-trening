@@ -8,6 +8,7 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 750 KB ko
 | --- | --- | --- |
 | Rozumienie wpisanych i mówionych zdań, szukanie | `ui/rozumie.js` | „Dodaj”, mikrofon, „Powiedz plan” |
 | Paragon, etykieta, zdjęcie jedzenia | `ui/aparat.js` | „Skanuj”, aparat |
+| Wykres wagi, „Tydzień”, siła a jedzenie | `ui/liczby.js` | arkusz „Waga”, liczby w Kalendarzu, podsumowanie treningu |
 | Historia z innych aplikacji | `core/historia.js` | wczytanie pliku |
 | „Zjedz palcem” | `core/kesy.js`, `ui/kesy.js` | porcja produktu z rysunkiem |
 

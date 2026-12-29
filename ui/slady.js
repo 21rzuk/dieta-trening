@@ -1,11 +1,11 @@
 /* Arkusz „Dzień z telefonu” (core/slad.js): lista zdarzeń, które telefon zapisał sam, z tym, co z nich wynika. Znany ślad ma od razu treść, nieznany pyta „Co to było?”, a „Zapisz” wpisuje całość naraz.
    sladyInit({zdanie(tekst, posiłek): rzeczy, propozycje(nazwa miejsca, posiłek), trening(k, id planu): {name, ile} albo null, treningi(k): [{n, id} albo {n, min}], jakisTrening(k), zapiszTr(k, id), zapiszCar({name, min}, k, minuta): cofnij, wpisz(rzeczy, k, m): cofnij, zapisz, waga(kg, k): cofnij, bylTrening(k), dzien(k): „Wczoraj”, sheet, close, render, toast}) raz na starcie.
    otworz(tekst): czyta notatkę i otwiera arkusz; gdy nie ma o co pytać, oddaje zdanie, dlaczego. Akcje: sladPr, sladOk, sladZm, sladRazy, sladOdrz, sladNie, sladZap. */
-import {pl,r,shift,today} from '../core/util.js?v=1.52.0';
-import {S,day,tot} from '../core/state.js?v=1.52.0';
-import {naucz,slady,swieze,wie} from '../core/slad.js?v=1.52.0';
-import {reguly} from '../core/reguly.js?v=1.52.0';
-import {names,short} from '../core/foods.js?v=1.52.0';
+import {pl,r,shift,today} from '../core/util.js?v=1.53.0';
+import {S,day,tot} from '../core/state.js?v=1.53.0';
+import {naucz,slady,swieze,wie} from '../core/slad.js?v=1.53.0';
+import {reguly} from '../core/reguly.js?v=1.53.0';
+import {names,short} from '../core/foods.js?v=1.53.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},L=[];const teraz=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 // w kopii wczytanej z pliku może tu być cokolwiek
@@ -45,7 +45,7 @@ function wiersz(x,j){const ptak=`<button class="slp" data-a="sladOk" data-j="${j
   if(x.obok)return`<button class="slw ob" data-a="sladZm" data-j="${j}"><div><small>${zrodlo(x)}</small><span>${x.odrz?'Karta odrzucona':x.rodz==='sklep'?'Zakupy':'Nie jedzenie'}, nie liczę</span></div></button>`;
   return`<div class="slw"><div class="sld"><button data-a="sladZm" data-j="${j}"><small>${zrodlo(x)}${x.zna?' · jak ostatnio':x.juz?' · już jest w dzienniku':''}</small><b>${esc(co(x.it))}${x.razy>1?' ×'+x.razy:''}</b></button>${proby(x,j)}</div><span class="slk">${r(tot(ilo(x)).kcal)} kcal</span>${ptak}</div>`}
 function rys(){const e=document.querySelector('#slL');if(!e)return;const dni=[...new Set(L.map(x=>x.k))];
-  e.innerHTML=dni.map(k=>(dni.length>1||k!==today()?`<p class="fh">${U.dzien(k)}</p>`:'')+`<div class="card">${L.map((x,j)=>x.k===k?wiersz(x,j):'').join('')}</div>`).join('')+'<div id="slZ"></div>';dol()}
+  e.innerHTML=dni.map(k=>(dni.length>1||k!==today()?`<p class="fh">${U.dzien(k)}</p>`:'')+`<div class="card">${L.map((x,j)=>x.k===k?wiersz(x,j):'').join('')}</div>`).join('')+'<div id="slZ" class="sbar"></div>';dol()}
 // przycisk pod listą osobno, bo zmienia się też przy pisaniu; „Dalej” najpierw pokazuje, co wyszło z wpisanych słów
 const pisane=()=>L.filter(x=>x.pyta&&(x.txt||'').trim());
 function dol(){const e=document.querySelector('#slZ');if(!e)return;const Z=L.filter(x=>x.on),J=Z.flatMap(ilo),T=Z.filter(x=>x.tr||x.car).length,G=L.some(x=>!x.pyta&&!x.czeka&&x.t!=='regula'),q=L.filter(x=>x.pyta).length,P=pisane().length;

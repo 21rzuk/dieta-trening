@@ -1,5 +1,6 @@
 /* Katalog ćwiczeń: miejsce na liście to stały numer ćwiczenia w całym Szlifie. Numery są w kodach „Podaj” u ludzi, więc wolno tylko dopisywać na końcu:
-   nic nie przestawiać, nie usuwać i nie zamieniać na inne ćwiczenie. Bez DOM. Test: tests/podaj.js. */
+   nic nie przestawiać, nie usuwać i nie zamieniać na inne ćwiczenie. To zarazem lista do wyboru (EXLIB w core/trening.js): pierwsze 45 to dawna lista w starej kolejności.
+   Nowa nazwa musi też mieć partię (core/miesnie.js) i przelicznik pierwszego ciężaru (core/pierwszy.js), a wpisana w całości zostać sobą (core/plan-zdanie.js). Bez DOM. Test: tests/podaj.js. */
 export const CW=[ // po pięć w wierszu: pierwszy wiersz to numery 0–4
   'Wyciskanie sztangi na ławce','Wyciskanie hantli na skosie','Wyciskanie żołnierskie (OHP)','Rozpiętki na maszynie','Pompki na poręczach',
   'Wznosy bokiem','Prostowanie ramion na wyciągu','Wyciskanie francuskie','Martwy ciąg','Podciąganie na drążku',
@@ -21,4 +22,16 @@ export const CW=[ // po pięć w wierszu: pierwszy wiersz to numery 0–4
   'Przysiad na maszynie Smitha','Wyciskanie na ławce na maszynie Smitha','Wykroki z hantlami','Wykroki ze sztangą','Uginanie nóg siedząc',
   'Wspięcia na palce siedząc','Wspięcia na palce na suwnicy','Mostek biodrowy','Odwodzenie nóg na maszynie','Przywodzenie nóg na maszynie',
   'Unoszenie kolan w zwisie','Unoszenie nóg leżąc','Pompki','Pompki tyłem',
+  'Wyciskanie na skosie na maszynie Smitha','Rozpiętki na bramie z dołu','Rozpiętki na bramie z góry','Przenoszenie hantla za głowę','Pompki diamentowe',
+  'Push press','Wyciskanie nad głowę na maszynie Smitha','Wznosy bokiem siedząc','Wznosy przodem na wyciągu','Wznosy przodem z talerzem',
+  'Szrugsy na maszynie','Podciąganie szerokim chwytem','Podciąganie australijskie','Ściąganie drążka szeroko','Ściąganie drążka jednorącz',
+  'Wiosłowanie na wyciągu jednorącz','Wiosłowanie hantlami w opadzie','Wiosłowanie hantlami na ławce skośnej','Wiosłowanie sztangą podchwytem','Rack pull',
+  'Uginanie ramion ze sztangą łamaną','Uginanie ramion na wyciągu tyłem','Uginanie na modlitewniku hantlem','Spider curl','Prostowanie ramion na wyciągu jednorącz',
+  'Prostowanie ramion na wyciągu podchwytem','Prostowanie ramion nad głową z hantlem','Prostowanie ramion nad głową na wyciągu','Wyciskanie francuskie siedząc','Kickback z hantlem',
+  'Przysiad z hantlami','Przysiad z masą ciała','Przysiad sumo z hantlem','Wypychanie na suwnicy jednonóż','Uginanie nóg stojąc',
+  'Martwy ciąg na prostych nogach','Martwy ciąg rumuński jednonóż z hantlem','Zakroki z hantlami','Wykroki chodzone z hantlami','Wejścia na skrzynię z hantlami',
+  'Hip thrust na maszynie','Odwodzenie nogi na wyciągu','Odrzut nogi w tył na wyciągu','Odrzut nogi w tył na maszynie','Kettlebell swing',
+  'Brzuszki','Brzuszki na ławce skośnej','Brzuszki na maszynie','Russian twist','Plank bokiem',
+  'Kółko do brzucha','Pallof press','Unoszenie kolan w podporze','Dead bug','Skręty tułowia na wyciągu',
+  'Przyciąganie kolan do klatki',
 ];

@@ -55,9 +55,9 @@ export const fromProf=(pr,w,year)=>({sex:pr.sex,age:year-pr.by,ageMin:year-pr.by
 // cel ze wzoru bez własnych wpisów myli się śr. o 277 kcal, więc na początek stoi z pasmem dwa razy szerszym: ± 10%, co najmniej ± 200
 export const bandPocz=(kcal,floor=0)=>{const h=Math.max(200,r50(0.1*kcal));return[Math.max(floor,kcal-h),kcal+h]};
 /* Zwyczaj z dziennika: kcal z 10 zakończonych dni. Pełny dzień ma co najmniej 1000 kcal i 70% średniej z trzech najlepszych własnych dni
-   (dzień ponad 2,5 × mediana to literówka). Liczy się od 7 pełnych dni; przy brakujących posiłkach średnia robi się za niska i celu nie podajemy. */
+   (dzień ponad 2,5 × mediana to literówka). Liczy się od 7 pełnych dni; przy brakujących posiłkach średnia robi się za niska i celu nie podajemy. od, do: granice pełnego dnia. */
 export function zwyczaj(dni){const L=dni.filter(x=>x>0),m=L.length?med(L):0,O=L.filter(x=>x<=2.5*m).sort((a,b)=>b-a),n=Math.min(3,O.length),top=n?O.slice(0,n).reduce((a,x)=>a+x,0)/n:0,
-  P=O.filter(x=>x>=Math.max(1000,0.7*top));return{ile:P.length,sr:P.length?Math.round(P.reduce((a,x)=>a+x,0)/P.length):0,dosc:P.length>=7}}
+  P=O.filter(x=>x>=Math.max(1000,0.7*top));return{ile:P.length,sr:P.length?Math.round(P.reduce((a,x)=>a+x,0)/P.length):0,dosc:P.length>=7,od:Math.max(1000,0.7*top),do:2.5*m}}
 /* Zapotrzebowanie z własnego tygodnia: 85% zwyczaj, 15% wzór, najwyżej o ćwierć od wzoru. null, gdy wpisów jest za mało (także gdy średnia
    to mniej niż 0,75 wzoru). widac: cel, który w tym tygodniu stał na ekranie. Człowiek ciągnie wtedy do celu, więc średnia mówi coś tylko
    w stronę przeciwną: przy „przybrać” wolno obniżyć, a przy „schudnąć” nic (inaczej kto trzyma się celu, dostawałby coraz niższy). */

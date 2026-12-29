@@ -452,3 +452,12 @@ sok kubuś|^kubus|100|350
 woda muszynianka|^muszynianka|200|600
 jogurt activia|activia|100|200
 chipsy lays|^lays|20|60
+americano|^kawa czarna|200|350
+kawa flat white|^flat white|150|250
+kawa cappuccino|^cappuccino|150|250
+cappucino|^cappuccino|150|250
+podwójne espresso|^espresso|25|80
+cortado|^kawa z mlekiem|100|300
+kawa z pianką|^kawa z mlekiem|150|350
+drip|^kawa czarna|200|350
+makaron: z serem|^makaron z serem|150|400

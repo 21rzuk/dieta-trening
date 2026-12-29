@@ -3,3 +3,10 @@ node_modules/
 .DS_Store
 tests/tester/wynik/
 tests/_tmp_*
+www/
+*.log
+*.patch
+*.zip
+*.tgz
+.env
+.env.*

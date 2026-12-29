@@ -1,0 +1,137 @@
+# Testy
+
+```
+npx http-server -p 8123 -c-1
+node tests/walkthrough.js light
+node tests/szablony.js light
+node tests/ustawienia.js light
+node tests/uwagi.js light
+node tests/sztuki.js light
+node tests/paragon.js light
+node tests/paragon-zdjecie.js
+node tests/etykieta.js light
+node tests/powitanie.js light
+node tests/zapis.js
+node tests/cele.js
+node tests/progres.js
+node tests/sam-trening.js
+node tests/serie.js light
+node tests/liczby.js
+node tests/na-pewno.js light
+node tests/cale-cwiczenie.js light
+node tests/z-planu.js light
+node tests/nauka.js
+node tests/przerwa-krok.js light
+node tests/palcem.js light
+node tests/liczba-palcem.js light
+node tests/przesun.js light
+node tests/zdanie.js
+node tests/zdanie-kcal.js
+node tests/dzien-zdaniem.js
+node tests/przyklady.js light
+node tests/dzien-lista.js
+node tests/zdrobnienia.js
+node tests/bez-przecinkow.js              # zdania bez przecinków, tak jak je stawia dyktowanie: pary rzeczy, całe posiłki i spisane zdania
+node tests/litery.js                      # zdania wpisywane litera po literze, z historią i bez: rozbiór nie może się wywrócić
+node tests/plan-zdanie.js light
+node tests/klocki.js light
+node tests/kciuk.js light
+node tests/historia.js light
+node tests/nowosci.js light
+node tests/literowki.js light
+node tests/porcje.js light
+node tests/podaj.js light
+node tests/kesy.js light
+node tests/sedzia.js light
+node tests/klawiatura.js
+node tests/duza-czcionka.js light
+node tests/plyty.js light
+node tests/aktualizacja.js
+node tools/wersja.js
+node tests/tester
+```
+
+Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
+
+`tests/tester/` szuka błędów i niewygód (ok. 6 minut, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Sam stawia serwer, więc niczego nie trzeba wcześniej uruchamiać, a `--folder=/inna/wersja` bada inną wersję niż ta obok, `--start=en/` angielską. Czas aplikacji stoi, dopóki tester go nie przesunie (`zegar.js`), więc ten sam przebieg daje ten sam wynik. Za każdym razem sprawdza też, czy każdy moduł stoi na liście w `sw.js` (`pliki.js`): moduł spoza listy to pusty ekran bez internetu. Części można puszczać osobno (`--tylko=zadania`, kilka po przecinku):
+
+- `ekrany`: tester sam znajduje ekrany, stuka każdy przycisk i sprawdza, czy reaguje, czy nic go nie zasłania, czy „Cofnij” cofa wszystko i czy szybkie drugie stuknięcie nie włącza czegoś obok (`ekrany.js`). Niewygody mierzy na najmniejszym iPhonie: pola dotyku, kontrast, ucięty tekst (`strona.js`). Nie zna układu, więc przebudowa ekranów go nie psuje; dla nowego pola z tekstem warto dopisać przykład w `wpisy.js`. Telefon ma wcięcia prawdziwego iPhone'a (pasek stanu u góry, kreska na dole), więc widać też to, co chowa się pod pulpitem na nieprzewiniętej stronie. Miejsca widoczne tylko przy pewnych danych (przegląd celu, link od znajomego) otwierają osoby z `osoby.js`; przyciski, do których nikt nie doszedł, są wypisane na końcu. Kilka osób osobno: `--tylko=ekrany --osoba=nauka,zakupy`. `--czas=140` kończy zwiedzanie po tylu sekundach i wypisuje, na ile dróg zabrakło czasu.
+- `zadania`: 17 codziennych rzeczy liczonych w stuknięciach (`zadania.js`). Każda ma cel sprawdzany w zapisie i listę znanych dróg, liczy się najkrótsza. Gdy po przebudowie żadna nie działa, tester sam szuka nowej i wypisuje ją gotową do wklejenia. Jedno zadanie ze śladem i zrzutem: `--tylko=zadania --zadanie=waga`.
+- `pola`: minus, przecinki i za dużo zer w każdym polu na liczbę.
+- `losowo`: pięć wymyślonych osób (`osoby.js`) klika i wpisuje byle co; cztery mają udawanego iPhone'a (`iphone.js`): klawiaturę zakrywającą dół ekranu i przełącznik drgania na przyciskach. `--ziarno=2` prowadzi inną drogą, `--kroki=1000` dłuższą, `--dzien=2026-12-24` w inny dzień, a `--tekst=23` z „Większym tekstem” z Ustawień iPhone'a (17 to zwykły).
+- `zapis`: uszkodzony zapis nie może zostawić pustego ekranu.
+
+Wynik to liczba błędów, niewygód i drobiazgów, lista ekranów i przycisków, które zniknęły albo doszły, oraz `tests/tester/wynik/raport.html` ze zrzutami. Wszystko jest porównane z `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia. Części puszczone osobno (`OUT=a node tests/tester --tylko=zadania,zapis,losowo`, `OUT=b … --tylko=ekrany,pola`) składa w jeden raport `node tests/tester --razem=a,b`, też z `--zapisz`. Osobę dołożoną później (`--osoba=nauka`) `--po=b` prowadzi tylko tam, gdzie nie był jeszcze nikt z części `b`: kilkanaście sekund zamiast trzech minut. Klawiatury, aparatu i drgań prawdziwego iPhone'a tester nie widzi.
+
+Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, każda w kilka sekund, na dowolnym folderze z wersją:
+
+- `stara-nowa.js /stara /nowa`: w telefonie jest prawdziwa stara wersja, na serwerze pojawia się nowa, a potem znika internet. Wpisy zostają, zakładki i szukanie działają (z `en/` po angielsku).
+- `terminy.mjs /wersja`: 30 tysięcy dni na sześciu planach, z opuszczonymi i odrobionymi treningami. Obiecane „jutro, …” ma się zgadzać z tym, co jest nazajutrz.
+- `kolejka.js /wersja`: czy do listy zakupów da się dojść w każdy dzień tygodnia i o każdej porze. Na dole Diety stoi jedna rzecz naraz, więc jedna może na cały dzień zasłonić drugą (tak było w 1.40.0 przed 14:00).
+- `zdania.mjs /stara /nowa`: po każdej zmianie w `core/zdanie.js`. Każda nazwa z podstawowej bazy ma się dać wpisać tak samo jak przedtem, sama i obok innych, a z tysiąca zdań z list wypisuje te, które wychodzą inaczej.
+- `przecinki.mjs /stara /nowa`: też po każdej zmianie w `core/zdanie.js`. iPhone przy dyktowaniu po polsku nie stawia przecinków, więc prawie 29 tysięcy zdań idzie z przecinkami i bez, a wypisane są te, które bez przecinków wychodziły tak samo, a już nie wychodzą (na 1.44.1 przed poprawką „szklanka mleka owsianego banan” dawała dwa mleka).
+- `przeglad-celu.mjs /wersja`: wszystkie zdania, jakie przegląd celu mówi czterem tysiącom wymyślonych osób, do przeczytania jednym ciągiem.
+
+`tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza propozycje na górze listy „Dodaj” (karty, kalorie, wpis jednym stuknięciem, „Zamień:”, „Cofnij”, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
+
+`tests/literowki.js` sprawdza szukanie z jedną pomyłką w słowie („kurcak”, „serek wejski”): podobne nazwy pokazują się tylko wtedy, gdy zwykłe szukanie nic nie znajdzie, a jego wyniki i kolejność zostają bez zmian.
+
+`tests/porcje.js` sprawdza podstawowe produkty z USDA (liczba, kształt, brak duplikatów, szukanie bez polskich znaków) i zwykłe porcje (sztuka, łyżeczka, ręczna zmiana gramów, edycja zapisanej pozycji, miary przy kilku takich samych sztukach).
+
+`tests/podaj.js` ustawia obok siebie dwa telefony: aparat drugiego widzi przekrzywiony i drżący zrzut ekranu pierwszego, a kod czyta prawdziwy czytnik. Do tego 4000 zepsutych kodów, obcy tekst, link u kogoś bez Szlifu, Safari i ikona na iPhonie oraz przejście między polską a angielską wersją.
+
+`tests/kesy.js` sprawdza „Zjedz palcem”: rysunek i wagę części dla kilkudziesięciu produktów, a potem prawdziwe zdarzenia dotyku: stuknięcia, pociągnięcia, oddawanie, dokładkę, pole z liczbą, zapis i poprawianie wpisu, przypadkowy dotyk zaraz po otwarciu arkusza, strzałki na klawiaturze oraz napisy na trzech szerokościach ekranu.
+
+`tests/ustawienia.js` sprawdza zastrzeżenie zdrowotne przy pierwszym uruchomieniu, fonty z aplikacji (bez połączeń z Google, polskie znaki), sekcję O aplikacji (polityka prywatności z `polityka.html`, kontakt i wydawca jako pola do uzupełnienia, Zdrowie, Źródła danych i licencje z tekstami licencji), ostrzeżenie przy celu poniżej 1200 kcal i „Usuń wszystkie dane" (localStorage i IndexedDB, dane nie wracają po ponownym otwarciu).
+
+`tests/powitanie.js` sprawdza ekran powitalny (trzy kroki, propozycja 2550 kcal dla mężczyzny 30 lat, 180 cm, 77,1 kg, redukcja, jak u działu żywieniowego, zapis profilu, wagi i planu), pominięcie, osobę poniżej 18 lat, „Policz ze wzoru” w Ustawieniach, nowy plan bez „do nadrobienia” w pierwszym tygodniu i z nim od następnego.
+
+`tests/paragon.js` sprawdza czytanie tekstu z paragonu (zmyślone zakupy; także nazwy i ceny osobno), ekran sprawdzenia, ręczny wybór, „Kupione ostatnio”, „+”, Cofnij, pamięć poprawek i znikanie po terminie.
+
+`tests/sztuki.js` sprawdza wiersz ze sztukami (stos, liczba od 5, sumy), „Sztuki − +” w arkuszu, gramy, zamianę i usuwanie całego wiersza z Cofnij, dodanie kilku sztuk naraz, „3× Jajko” w „Jak wczoraj” oraz górę ekranu z wcięciem iPhone'a (nagłówek pod paskiem stanu).
+
+`tests/zapis.js` sprawdza zapis do pliku na udawanej wtyczce Filesystem, w Node i w przeglądarce: pierwszy zapis, `stan.prev.json`, zabezpieczenie dużego stanu w `stan.duzy.json`, kopie dzienne (zostaje 14), odczyt z pliku po wyczyszczeniu pamięci przeglądarki (pierwszy ekran już z danymi), przerwany zapis, „Usuń wszystkie dane” razem z plikami oraz zwykłą przeglądarkę bez wtyczki.
+
+`tests/sam-trening.js` sprawdza osobę, która tylko trenuje (bez celu kalorii i jedzenia w ostatnich 4 tygodniach): aplikacja otwiera się na Treningu, przypomnienie o kopii jest w Treningu, Kalendarz liczy tygodnie z treningiem i nie pokazuje kalorii. Przy wpisanym jedzeniu albo celu nic się nie zmienia.
+
+`tests/serie.js` ustawia kilogramy i powtórzenia w serii palcem (dotyk przez CDP, więc działa `touch-action`): kroki w górę i w dół, okienko i wiersz stojące w miejscu, gdy palec przejeżdża przez cały ekran, ten sam wynik przy szybkim i wolnym ruchu, przytrzymanie, stuknięcie z klawiaturą, ekran narysowany od nowa pod palcem, przejście na następną serię, poprawka zrobionej serii, masa ciała, brak historii, zwykła klawiatura na komputerze i suwaki przy liczeniu celu.
+
+`tests/liczby.js` sprawdza, że minus, litery, dwa przecinki i za dużo zer nie wchodzą do zapisu w planie, własnym produkcie, porcji, posiłku ze zdania, serii, „Popraw serie”, celach, przerwie i cardio (komunikat z nazwą pola, przerywana obwódka, poprawna liczba dalej przechodzi). Do tego nowy plan z listy nie gubi ćwiczeń, liczby klocka na skrajach zostają możliwe, uszkodzony zapis albo kopia nie zatrzymuje aplikacji (`fixS` w `core/state.js`), „Zapisz” jest widoczne bez przewijania na małym iPhonie (klasa `sbar`), a drugie szybkie stuknięcie w to samo miejsce nic nie robi, gdy pod palec wjechał już inny przycisk (`shut`, `gone` i `fresh` w `ui/app.js`; ten sam przycisk, na przykład plus przy sztukach, liczy każde stuknięcie). Akcja, która usuwa wiersz z listy ponumerowanej w `data-*` albo coś włącza i wyłącza (ptaszek serii, gwiazdka), powinna wołać `gone()`. Testy, które klikają różne przyciski szybciej niż człowiek, biorą `tap` z `tests/stuk.js`.
+
+`tests/klawiatura.js` udaje klawiaturę iPhone'a, która zakrywa dół strony (podmieniony `visualViewport`), i w jedenastu arkuszach z polami, na dużym i małym iPhonie, sprawdza, że pole z kursorem i przycisk zapisu są nad nią, pole szukania nie skacze przy pisaniu, a po schowaniu klawiatury arkusz wraca na miejsce. Sprawdza też, że palec na arkuszu nie przewija strony pod spodem. Prawdziwej klawiatury żaden test nie widzi.
+
+`tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
+
+`tests/na-pewno.js` sprawdza pytanie „na pewno?” przy ciężarze ponad 1,5 raza (i co najmniej 10 kg) większym niż dotąd i przy wadze ciała innej o ponad 10%, a także to, że zwykły wpis nie dostaje pytania.
+
+`tests/cale-cwiczenie.js` sprawdza podwójny ptaszek nad seriami (reszta serii ćwiczenia jednym stuknięciem, Cofnij, brak liczby, pytanie „na pewno?”, rekord) i ekran, który nie gaśnie w trakcie serii: blokada wygaszania trwa przez przerwę i 3 minuty po niej.
+
+`tests/z-planu.js` sprawdza „Dopisz N serii jak w planie” po Zakończ: liczbę serii, Cofnij, trening bez żadnej odhaczonej serii, „z planu” w historii i to, że cel takiego ćwiczenia stoi (sam silnik: `tests/progres.js`, 12f, z dwoma tysiącami losowych historii).
+
+`tests/nauka.js` (bez przeglądarki) sprawdza uczenie się przerwy i kroku ciężaru, także na 800 losowych osobach, a `tests/przerwa-krok.js` to samo na ekranie: zmiana w podsumowaniu, Cofnij i nowy licznik na następnym treningu.
+
+`tests/palcem.js` sprawdza liczby przesuwane palcem w bok (gramy na liście dnia, waga i minuty basenu na Diecie, Cofnij, przewijanie w pionie bez zmiany liczby), cały posiłek jednym zdaniem i „+” przy każdym wyniku szukania. `tests/zdanie.js` sprawdza bez przeglądarki samo rozpoznawanie zdań (95 zdań) i to, że nazwa jednego produktu wpisana w szukanie nie jest brana za posiłek. `tests/zdanie-kcal.js` pilnuje kalorii: ponad dwieście zwykłych wpisów (część odłożona przed poprawką, część po wcześniejszym posiłku w historii, część z sieci) ma granice „od–do” w `tests/zdanie-kcal.txt`, a test liczy, ile wychodzi po jednym stuknięciu dobrze i ile myli się po cichu, bez „sprawdź, czy o to chodzi”. Nowy wpis, który wyszedł źle, dopisuje się tam razem z granicami, a sieci (`firma` w `produkty.txt`) dochodzą w `nazwySieci`.
+
+`tests/liczba-palcem.js` sprawdza to samo na dużych liczbach z − i + (porcja, waga, cele, minuty i dystans cardio) i w „Popraw serie”: na zwykłym polu leży przezroczysty chwyt (`pasN` w `ui/pas.js`), palec w bok zmienia liczbę, stuknięcie otwiera klawiaturę, przerwany gest oddaje poprzednią wartość. Do tego przerwy i przygotowanie z przycisków oraz listę ćwiczeń w „Dodaj” i „Zamień”. Cała droga dwa razy, drugi raz z udawanym przełącznikiem iPhone'a.
+
+`tests/duza-czcionka.js` podstawia rozmiar czcionki systemowej i sprawdza, że „Większy tekst” z Ustawień iPhone'a powiększa teksty Szlifu (do 135%, `tekst` w `ui/app.js`), a na najmniejszym iPhonie nic się nie ucina i nie nachodzi na siebie. Samego odczytu czcionki systemowej nie widzi żaden test, tylko prawdziwy iPhone.
+
+`tests/lodowka.js` sprawdza „Z lodówki”: porę posiłku, różne propozycje, świeże mięso po dwóch wpisach, dzień bez celu, ciążę, 400 losowych dni (nic ponad pasmo, zwykłe porcje) oraz wpis jednym stuknięciem i Cofnij na ekranie. `node tests/lodowka.js silnik` puszcza samą część bez przeglądarki.
+
+`tests/historia.js` sprawdza wczytywanie historii z innej aplikacji na wymyślonych plikach w układzie Hevy, Strong i FitNotes: jednostki, rozgrzewki, ten sam plik drugi raz, cofnięcie, zachowanie dawnych wpisów, pięć lat treningów i wersję angielską.
+
+`tests/klocki.js` sprawdza plan z klocków: liczby palcem, zamianę, kolejność i przenoszenie na inny plan za uchwyt, nowy plan z listy, śledzone ćwiczenia i „Cofnij”. Przewijanie przy krawędzi trzeba jeszcze obejrzeć w symulatorze iPhone'a, bo Chromium nie ma jego przewijania.
+
+`tests/plan-zdanie.js` sprawdza „Nowy plan” z tekstu: 29 wymyślonych planów (dyktowane, notatki, tabelki, dni) odczytanych co do serii, każdą nazwę z listy ćwiczeń, śmieci zamiast planu, a na ekranie poprawki, które zostają przy dalszym dyktowaniu, zapis, Cofnij i układanie z listy. `silnik` puszcza samo czytanie tekstu.
+
+`tests/sedzia.js` sprawdza Sędziego: liczenie na wymyślonym szkielecie (ruchy, połówki, zmiana ćwiczenia, cztery klatki na sekundę), a na ekranie z podstawionym aparatem wpisanie serii, poprawki, Cofnij, brak zgody, przerwane pobieranie, za wolny telefon, głos po polsku i angielsku. Na końcu prawdziwy model ogląda `sedzia.webm`, film z postacią 3D (figura z ara3d-data, CC0), i działa po odłączeniu internetu.
+
+`tests/stol.js` sprawdza stół: kalendarz świąt (także ruchomych), porcje, dokładki, alkohol i surowe mięso w ciąży i poniżej 18 lat, kiedy Szlif pyta o wczoraj, skok wagi w pierogach, a na ekranie całą drogę od Wigilii do 27 grudnia. Też ma `silnik`.
+
+`tests/zakupy.js` sprawdza listę zakupów: ilości, zamianę ugotowanego na surowe, odhaczanie i oddawanie wcześniejszego zakupu, propozycje, 300 losowych dzienników oraz listę na ekranie. Też ma `silnik`.
+
+`tests/przesun.js` sprawdza przesuwanie produktu na liście dnia (`przes` w `ui/przesun.js`): pierwsze przesunięcie tylko odsłania „Usuń” albo „×2”, drugie w tę samą stronę albo stuknięcie w pole wykonuje, z powrotem zamyka. Do tego Cofnij, kilka sztuk, wpis bez gramów, granica 5000 g, przewijanie w pionie, gramy palcem na tym samym wierszu, mysz i ograniczony ruch.
+
+`tests/progres.js` sprawdza sam silnik progresu na wymyślonych danych, bez przeglądarki: podwójną progresję, odbudowę, powtórkę celu, lżejszy tydzień i powrót po nim, przerwę, podciąganie, rekord liczony od nowa, małe ćwiczenia (ostatni wynik zamiast lżejszego tygodnia, duży skok „ile dasz radę”, „Trzymaj ciężar”), rozgrzewkę oraz 16 tygodni zastoju siły (ciężar nie może zjeżdżać w dół tydzień po tygodniu).
+
+`tests/slad.js` i `tests/reguly.js` sprawdzają czytanie notatki „Ślady” i odkrywanie zwyczajów, a `tests/slady-app.js` (light, dark) cały „Dzień z telefonu” w aplikacji. Sklepy są zmyślone.

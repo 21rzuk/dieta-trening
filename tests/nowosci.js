@@ -17,7 +17,7 @@ const dane=(o={})=>{ST.setS(ST.blank());const s=ST.S;Object.assign(s.settings,{k
   if(!o.pusto){for(let i=1;i<=28;i++){const d=shift(t,-i);s.days[d]={id:d,items:DZ[i%2].map(x=>({...x})),...(i%3?{}:{weight:75})}}s.days[t]={id:t,items:[je(0,'Banan',120)]};
     ['Pierś z kurczaka surowa','Ryż biały suchy','Brokuł'].forEach((n,i)=>s.bought['k:'+nz(n)]={...B.get(n),d:shift(t,-1),x:shift(t,9),o:i});
     for(let i=6;i>0;i--){const d=new Date();d.setHours(10,0,0,0);d.setDate(d.getDate()-i*3);s.workouts['w'+i]={id:'w'+i,name:'Góra',date:shift(t,-i*3),start:+d,end:+d+36e5,ex:[{name:'Wyciskanie sztangi na ławce',sets:[1,2,3].map(()=>({w:'60',r:'5',done:true}))}]}}}
-  if(!o.pusto)s.routines.g={id:'g',name:'Góra',u:1,ex:[{name:'Wyciskanie sztangi na ławce',sets:3,reps:'5-8'}]};
+  if(!o.pusto)s.routines.g={id:'g',name:'Góra',u:1,ex:[{name:'Wyciskanie sztangi na ławce',sets:3,reps:'5-8'},{name:'Wznosy bokiem',sets:3,reps:'12-15'}]};
   if(o.trening)s.workouts.a={id:'a',name:'Góra',date:t,start:Date.now()-6e5,ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'60',r:'5',done:true},{w:'60',r:'5'}]}]};
   s.savedAt=Date.now();return JSON.stringify(s)};
 /* ---------- ekran ---------- */
@@ -42,7 +42,7 @@ await q.tap('#sheet .top [data-a=settings]');ok(await q.n('#sheet .row[data-a=no
 await q.ctx.close();
 
 // przycisk w komunikacie prowadzi prosto do listy; same poprawki błędów (nic nowego do pokazania) mówią tylko, która to wersja
-q=await otworz(dane(),{...STARA,'fit.nowe':NOWE.find(x=>x.v!==VER).v});await q.p.waitForTimeout(500);await q.tap('#toast button');ok(/^co nowego$/i.test(await q.tx('#sheet h2'))&&(await q.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent)))[0]==='Nowe'&&await q.n('.ib.kro')===0&&await q.p.locator('#toast').isHidden(),'„Co nowego” w komunikacie otwiera listę z „Nowe” na górze');await q.ctx.close();
+q=await otworz(dane(),{...STARA,'fit.nowe':[...new Set(NOWE.map(x=>x.v))].sort((a,b)=>nr(b)-nr(a))[1]});await q.p.waitForTimeout(500);await q.tap('#toast button');ok(/^co nowego$/i.test(await q.tx('#sheet h2'))&&(await q.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent)))[0]==='Nowe'&&await q.n('.ib.kro')===0&&await q.p.locator('#toast').isHidden(),'„Co nowego” w komunikacie otwiera listę z „Nowe” na górze');await q.ctx.close();
 q=await otworz(dane(),{'fit.ver':'1.24.0','fit.nowe':VER});ok(/Wpisy są na miejscu/.test(await q.tx('#toast'))&&await q.p.locator('#toast button').isHidden()&&await q.n('.ib.kro')===0,'wersja bez nowości: sam komunikat, bez kropki');await q.ctx.close();
 // nowa osoba: dla niej nowe jest wszystko, więc bez kropki
 q=await otworz('',{});ok(await q.ls('fit.nowe')===VER&&await q.n('.ib.kro')===0,'pierwsze uruchomienie: nic nie jest „nowe”');await q.ctx.close();
@@ -56,8 +56,14 @@ ok((await grupy(q))[0]==='Nowe'&&wier.slice(0,KIL.length).join()===KIL.map(x=>x.
 await q.tap('#sheet [data-a=close]');
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');ok((await grupy(q))[0]==='Nowe','do zamknięcia aplikacji „Nowe” zostaje na górze listy');await q.ctx.close();
 
+// zwinięta lista: „Dalej” idzie po kolei, niczego nie pomija i nie włącza próby (Sędzia); włącza ją dopiero jej własne „Pokaż”, a „Dalej” idzie wtedy po tej samej liście, choć próba przestawia się w grupie
+{const q=await otworz(dane(),STARA),sedz=()=>q.p.evaluate(()=>!!JSON.parse(localStorage.getItem('fit.v1')).settings.sedz),zam=()=>q.p.evaluate(()=>{if(document.querySelector('#shade').classList.contains('on'))document.querySelector('#sheet [data-a=close]').click()}),
+ idz=async(sel,n,od=0)=>{const W=[];await q.tap(sel);for(let i=od;i<n;i++){W.push(await q.p.$eval('#nwt',e=>e.textContent));await zam();await q.p.waitForTimeout(400);if(i<n-1&&await q.p.locator('#nwp').isVisible())await q.tap('#nwp [data-a=nwGo]')}return W.every((w,i)=>w===`Co nowego: ${od+i+1}\u00a0z\u00a0${n}`)&&W[W.length-1]};
+ await nowe(q);const K=await q.p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),n=K.length,s=K.indexOf('sedzia'),a=await idz('#sheet [data-a=nwGo]',n-1);ok(n>5&&s>0&&a&&!await sedz(),`zwinięta lista: ${n-1} rzeczy po kolei, a próba sama się nie włącza (${a})`);
+ await q.tap('#nwp [data-a=nowe]');const b=await idz('#sheet [data-k=sedzia]',n,s);ok(b&&await sedz(),`„Pokaż” przy próbie włącza ją, a dalej idzie reszta (${b})`);await q.ctx.close()}
+
 // „Pokaż” przy każdej rzeczy, po kolei paskiem
-q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await nowe(q);await rozwin(q);const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={pulpit:'dieta',cel:'dieta',karta:'dieta',wlasny:'dieta',menu:'dieta',palec:'dieta',etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',mow:'dieta',zwykle:'dieta',resztki:'dieta',cardio:'trening',trmow:'trening',kuchnia:'dieta',dni:'dieta',lista:'dieta',lodowka:'dieta',stol:'dieta',miejsca:'dieta',zamowienie:'dieta',plan:'trening',plyty:'trening',sila:'trening',liczby:'dieta'};
+q=await otworz(dane(),{...STARA,'fit.skan':'kod'});const {p,tap}=q;await nowe(q);await rozwin(q);const ile=await q.n('#sheet [data-a=nwGo]'),K=await p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),GDZIE={zwin:'dieta',rece:'trening',superseria:'trening',dokoncz:'trening',piec:'dieta',pulpit:'dieta',cel:'dieta',karta:'dieta',wlasny:'dieta',menu:'dieta',palec:'dieta',etykieta:'dieta',porcje:'dieta',mail:'dieta',paragon:'dieta',zdanie:'dieta',mow:'dieta',zwykle:'dieta',resztki:'dieta',cardio:'trening',trmow:'trening',kuchnia:'dieta',dni:'dieta',lista:'dieta',lodowka:'dieta',stol:'dieta',miejsca:'dieta',zamowienie:'dieta',plan:'trening',plyty:'trening',sila:'trening',liczby:'dieta'};
 ok(ile>=13&&NOWE.filter(x=>!K.includes(x.k)).every(x=>/^W treningu/.test(x.w)),`„Pokaż” ma ${ile} rzeczy, a bez niego są tylko te widoczne w trakcie treningu`);
 await tap('#sheet [data-a=nwGo]');
 const krok=async(p,x,i,n,pasek)=>{await p.waitForTimeout(420); // rzecz jest na ekranie, nic jej nie zasłania, a w ramce jest tylko ona
@@ -66,8 +72,9 @@ const krok=async(p,x,i,n,pasek)=>{await p.waitForTimeout(420); // rzecz jest na 
   if(x.k==='mail'){const bok=async()=>{await p.waitForSelector('prz-n.ot',{timeout:3000});const c=await p.evaluate(()=>[...document.querySelectorAll('prz-n.ot>.pzp')].filter(e=>getComputedStyle(e).visibility==='visible').map(e=>e.className).join());await p.waitForSelector('prz-n.ot',{state:'detached',timeout:3000});return c},a=await bok(),b=await bok();ok(a==='pzp l'&&b==='pzp r','   wiersz sam odsłania najpierw jedno, potem drugie pole i wraca')}
   if(process.env.ZRZUTY)await p.waitForTimeout(400),await p.screenshot({path:`${process.env.ZRZUTY}/${arg}-${pasek?'pl':'en'}-${String(i+1).padStart(2,'0')}-${x.k}.png`});
   return r};
-for(let i=0;i<ile;i++){const r=await krok(p,NOWE.find(x=>x.k===K[i]),i,ile,`Co nowego: ${i+1}\u00a0z\u00a0${ile}`);
-  if(r.ar)await tap('#sheet [data-a=close]');if(i<ile-1)await tap('#nwp [data-a=nwGo]')}
+const KD=K.filter(k=>k!=='sedzia'),ileD=KD.length; // próba ma własne „Pokaż”
+for(let i=0;i<ileD;i++){const r=await krok(p,NOWE.find(x=>x.k===KD[i]),i,ileD,`Co nowego: ${i+1}\u00a0z\u00a0${ileD}`);
+  if(r.ar)await tap('#sheet [data-a=close]');if(i<ileD-1)await tap('#nwp [data-a=nwGo]')}
 ok(/^koniec$/i.test(await q.tx('#nwp [data-a=nwGo]')),'ostatnia rzecz: zamiast „Dalej” jest „Koniec”');
 await tap('#nwp [data-a=nowe]');ok(await q.n('#sheet [data-a=nwGo]')===ile,'„Lista” na pasku wraca do listy, rozwiniętej tak samo');await tap('#sheet [data-a=close]');
 const nad=await p.evaluate(()=>{const a=document.querySelector('#nwp').getBoundingClientRect(),n=(document.querySelector('#v .dk')||document.querySelector('nav')).getBoundingClientRect();scrollTo(0,1e6);const L=[...document.querySelectorAll('#v .sec')].pop().getBoundingClientRect();return[Math.round(a.bottom-n.top),L.bottom<=a.top+1]});ok(Math.abs(nad[0])<4&&nad[1],'pasek stoi nad nawigacją i nie zasłania dołu strony ('+nad+')'); // w ciemnym nawigacja ma jeszcze linię u góry
@@ -85,6 +92,10 @@ const w1=await wys();await nowe(q);await rozwin(q);const w2=await wys();await q.
 // po angielsku: bez rzeczy, które znają tylko polskie nazwy, a reszta prowadzi do celu tak samo
 q=await otworz(dane(),STARA,{},'en/');await nowe(q);await rozwin(q);const EN=await q.p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>({k:e.dataset.k,t:e.parentNode.firstElementChild.firstChild.textContent})));
 ok(EN.length>=8&&!EN.some(x=>['paragon','zdanie','lista','lodowka','plan','stol','miejsca'].includes(x.k))&&!/[ąćęłńóśźż]/i.test(await q.tx('#sheet')),`en: ${EN.length} rzeczy z „Show”, bez polskich`);
-await q.tap('#sheet [data-a=nwGo]');for(let i=0;i<EN.length;i++){const r=await krok(q.p,EN[i],i,EN.length);if(r.ar)await q.tap('#sheet [data-a=close]');if(i<EN.length-1)await q.tap('#nwp [data-a=nwGo]')}await q.ctx.close();
+const ED=EN.filter(x=>x.k!=='sedzia');await q.tap('#sheet [data-a=nwGo]');for(let i=0;i<ED.length;i++){const r=await krok(q.p,ED[i],i,ED.length);if(r.ar)await q.tap('#sheet [data-a=close]');if(i<ED.length-1)await q.tap('#nwp [data-a=nwGo]')}await q.ctx.close();
+// angielska kopia stoi na swoim numerze, więc zmiana języka to nie aktualizacja: bez komunikatu i bez nowej kopii „przed aktualizacją”, a takich kopii są tylko trzy
+{const VE=(fs.readFileSync(__dirname+'/../en/ui/app-en.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],q=await otworz(dane(),{'fit.ver':VE,'fit.nowe':VER}),kop=()=>q.p.evaluate(v=>import(new URL('platform/store.js?v='+v,location.origin+'/')).then(m=>m.beforeUpdate()).then(L=>L.map(x=>x.ver).join()),VER);
+ const jezyk=async en=>{await q.tap('.ib[data-a=settings]');await q.tap('#sheet [data-a=settings][data-s=info]');await q.tap('#sheet [data-a=lang]');await q.p.waitForURL(u=>/\/en\/$/.test(u.pathname)===en);await q.p.waitForSelector('nav [data-t]');await q.p.waitForTimeout(500);return await q.p.locator('#toast.on').count()?q.tx('#toast'):''};
+ const t0=await q.tx('#toast'),k0=await kop(),e=await jezyk(true),p=await jezyk(false),k1=await kop();ok(t0.includes('Masz teraz Szlif '+VER)&&k0===VE&&!e&&!p&&k1===VE,`po aktualizacji z ${VE} jedna kopia, a po angielsku i z powrotem ani komunikatu, ani nowej kopii: ${[k0,e,p,k1].join(' | ')}`);await q.ctx.close()}
 ok(!errs.length,'bez błędów na stronie'+(errs.length?': '+errs.join(' | '):''));
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

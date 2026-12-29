@@ -3,8 +3,8 @@
    Guseppe 13–16 min w 220° i Ristorante 11–13 w 220° (oetker.pl), Feliciana 13–16 w 200° (sezamo.ro), Don Peppe 12–16 w 200° (rohlik.cz),
    Bistro Baguette 13–15 w 220° (rohlik.cz), paluszki Frosta 13 w 220° (frosta.pl), frytki Aviko 20–25 w 220° (frisco.pl), nuggetsy 15–17 w 200° (iceland.co.uk).
    Inne pizze: 12 min w 220°, jak w PREP (core/foods.js). Własny czas po poprawce palcem: settings.piec[nz(nazwa)] w minutach. */
-import {S} from './state.js?v=1.45.0';
-import {nz} from './util.js?v=1.45.0';
+import {S} from './state.js?v=1.48.0';
+import {nz} from './util.js?v=1.48.0';
 const MRO=/mrozon|z zamrazarki|frozen/,
   NIE=/chips|chrup|wafl|flips|sos |sauce|stangen|przypraw|ciasto|spod |maka |ser do|krem|flavou?r|o smaku|smak |ziemniaczan.*pizz|corn|wypieki|makaron|bulk|rogal|pasta|placek|zapiekanka (ziemniacz|makaron)|slone|paluszki krab/,
   FIRMY=[[/gui?seppe|giuseppe/,13,220],[/ristorante/,11,220],[/feliciana/,13,200],[/don peppe/,12,200]];

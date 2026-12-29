@@ -18,6 +18,4 @@ export const same=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
 export const ago=t=>{const d=new Date(t),hm=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');return(dk(d)===today()?'dziś':dshort(dk(d)))+' o '+hm};
 export const monday=()=>shift(today(),-((new Date().getDay()+6)%7));
 export const yr=a=>{const f=a[0],l=a[a.length-1];if(f&&l&&f.k&&l.k&&f.k.slice(0,4)!==l.k.slice(0,4)){f.x+=' '+f.k.slice(0,4);l.x+=' '+l.k.slice(0,4)}return a}; // rok na osi, gdy wykres obejmuje dwa lata
-export const zl=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',')+' zł';
 export const nb=t=>t.replace(/(\d) (?=(kg|g|ml|l|szt)\b)/g,'$1\u00a0'); // liczba nie odrywa się od jednostki
-export const usd=x=>x<.01?'mniej niż 0,01 USD':'ok. '+x.toFixed(2).replace('.',',')+' USD';

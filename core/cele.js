@@ -6,7 +6,6 @@
    (co najmniej 0,5 g na kg), węglowodany reszta. Płeć zmienia tylko stałą we wzorze. Bez DOM. */
 export const SEXC={K:-161,M:5,X:-78}; // X: średnia z obu wzorów, dla osób, które nie chcą podawać płci
 export const ACT={siedze:1.50,troche:1.60,nogi:1.75,fizycznie:1.95}; // ruch poza treningiem
-export const GOALS={red:'Redukcja',utrz:'Utrzymanie',masa:'Masa'};
 const TRB=0.02,TRMAX=0.12; // dodatek za trening w tygodniu, najwyżej 6 treningów
 const r50=x=>Math.round(x/50)*50,r5=x=>Math.round(x/5)*5;
 export const bmrOf=p=>10*p.w+6.25*p.h-5*p.age+SEXC[p.sex];

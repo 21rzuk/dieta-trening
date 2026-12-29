@@ -109,15 +109,10 @@ await p.evaluate(async()=>{localStorage.removeItem('fit.v1');const d=await new P
 await p.reload();await p.waitForTimeout(800);
 ok(await p.locator('[data-a=editItem]',{hasText:'Banan'}).count()===1,'aplikacja: po wyczyszczeniu localStorage i IndexedDB wpis wraca z pliku od pierwszego ekranu');
 ok((await p.evaluate(()=>localStorage.getItem('fit.v1')||'')).includes('Banan'),'aplikacja: stan z pliku wraca też do localStorage');
-// aplikacja natywna nie ma makro ze zdjęcia (polityka prywatności, punkt 4), nawet gdyby w fit.ai był klucz (atrapa, tylko localhost)
-await p.evaluate(()=>localStorage.setItem('fit.ai',JSON.stringify({key:'sk-ant-atrapa-tylko-test'})));
 await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').click();await p.waitForTimeout(200);
-ok(await p.locator('#sheet [data-a=skan]').count()===1&&await p.locator('#sheet [data-a=ai]').count()===0,'aplikacja: w Dodaj jest skaner, bez „Zdjęcie lub opis”');
+ok(await p.locator('#sheet [data-a=skan]').count()===1,'aplikacja: w Dodaj jest skaner');
 await p.locator('#sheet [data-a=close]').click();await p.waitForTimeout(150);
 await p.locator('[data-a=settings]').first().click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=dieta]').click();await p.waitForTimeout(150);
-{const t=await p.locator('#sheet').textContent();ok(t.includes('Promocje z gazetek')&&!t.includes('Makro ze zdjęcia')&&await p.locator('#aik,[data-a=aiOn]').count()===0,'aplikacja: w Ustawieniach (Dieta) bez makro ze zdjęcia')}
-await p.locator('#sheet .top [data-a=settings]').click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=info]').click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=zaaw]').click();await p.waitForTimeout(150);
-ok(await p.locator('#sheet [data-s=uwagi]').count()===1&&await p.locator('[data-a=aiOn]').count()===0,'aplikacja: „Dla zaawansowanych” też bez makro ze zdjęcia');await p.locator('#sheet .top [data-a=settings]').click();await p.waitForTimeout(150);
 await p.locator('#sheet .top [data-a=settings]').click();await p.waitForTimeout(150);await p.locator('[data-a=settings][data-s=dane]').click();await p.waitForTimeout(150);
 await p.locator('[data-a=wipeAsk]').click();await p.waitForTimeout(150);
 {const t=await p.locator('#sheet').textContent();ok(t.includes('kopie dzienne z folderu Kopie')&&!t.includes('klucz API'),'aplikacja: „Usuń wszystkie dane” mówi o kopiach dziennych')}

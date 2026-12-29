@@ -3,13 +3,14 @@
    Zasady: zapisuje się tylko seria z kompletem liczb. Czego zdanie nie mówi, zostaje puste; plan podpowiada brakujący ciężar, ale wstawia go dopiero stuknięcie.
    „Jak w planie” bierze cele z planu, „jak ostatnio” serie z ostatniego razu. Czego czytnik nie zrozumiał, stoi pod listą. Zmiany z listy (fix) trzymają się słów ze zdania,
    więc zostają, gdy tekst rośnie dalej przy dyktowaniu. */
-import {S} from '../core/state.js?v=1.45.0';
-import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.45.0';
-import {BWX,best,cardios,cdist,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.45.0';
-import {czyTrening as czySerie,inne,jestTr,oCzym,trZ as trS,watpie} from '../core/trening-zdanie.js?v=1.45.0';
-import {poprawT,poprawka} from '../core/poprawka-trening.js?v=1.45.0';
-import {cardioZ} from '../core/cardio-zdanie.js?v=1.45.0';
-import {notatki} from '../core/kuchnia.js?v=1.45.0';
+import {naReke} from '../core/rece.js?v=1.51.1';
+import {S} from '../core/state.js?v=1.51.1';
+import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.51.1';
+import {BWX,best,cardios,cdist,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.51.1';
+import {czyTrening as czySerie,inne,jestTr,oCzym,trZ as trS,watpie} from '../core/trening-zdanie.js?v=1.51.1';
+import {poprawT,poprawka} from '../core/poprawka-trening.js?v=1.51.1';
+import {cardioZ} from '../core/cardio-zdanie.js?v=1.51.1';
+import {notatki} from '../core/kuchnia.js?v=1.51.1';
 // basen i bieganie wychodzą ze zdania pierwsze, serie czyta się z tego, co zostało; „kebab po basenie” nie ma minut ani kilometrów, więc to nie trening
 const trZ=(t,o)=>trS(cardioZ(t).tekst,o),czyCardio=t=>cardioZ(t).L.some(c=>c.min||c.m);
 export const czyTrening=t=>czyCardio(t)||czySerie(t);
@@ -144,7 +145,7 @@ const zapis=(n,L)=>{const g=[];for(const s of L){const w=s.w>0?(BWX.test(n)?'+':
 const pole=(x,f,p,l)=>`<input class="tzv" data-tz="${f}" data-k="${esc(x.k)}" inputmode="${f==='kg'?'decimal':'numeric'}" placeholder="${p}" aria-label="${l}: ${esc(x.name)}" autocomplete="off" enterkeyhint="done" value="${x.f[f]?kg(x.f[f]):''}">`; // czego zdanie nie powiedziało, dopisuje się od razu tutaj
 function wiersz(x){
   const zle=x.sets.filter(s=>!komplet(x.name,s)).length,bk=x.sets.some(s=>s.w==null&&noKg(x.name,'')),br=x.sets.some(s=>!(s.r>0)),b=(o,t)=>`<button data-a="tzP" data-k="${esc(x.k)}" ${o}>${esc(t)}</button>`;
-  const op=[x.pop&&(fix[x.k]&&fix[x.k].byl?'bez poprawki':!x.pop.bylo?'dopisane':'poprawione, było '+(x.pop.byla?x.pop.byla:zapis(x.name,x.pop.bylo))),!x.sets.length?x.z==='plan'?'nie ma tego w planie na dziś':'nie wiem, jakie serie':x.z==='plan'?'jak w planie':x.z==='ost'?'jak ostatnio':'',!x.sure&&`„${x.raw}”, sprawdź, czy o to chodzi`,x.own&&'nie ma na liście, wejdzie pod tą nazwą',x.ten?'już zapisane':x.juz&&`masz już ${ser(x.juz)}, te dojdą`,x.duzo&&`aż ${x.duzo}, sprawdź`,x.dw?'sprawdź ciężar i serie':x.jed&&'jedna seria?',x.h&&!x.mx&&`ostatnio ${zapis(x.name,x.h)}, sprawdź`,x.mx&&`dotąd najwięcej ${kg(x.mx)} kg, sprawdź ciężar`,zle&&x.sets.length&&`${zle===x.sets.length?'':ser(zle)+' '}bez ${bk&&br?'ciężaru i powtórzeń':bk?'ciężaru':'powtórzeń'}, dopisz, żeby się ${zle===x.sets.length||zle===1?'zapisało':'zapisały'}`].filter(Boolean);
+  const op=[naReke(x.name)&&x.sets.some(s=>s.w>0)&&'na rękę',x.pop&&(fix[x.k]&&fix[x.k].byl?'bez poprawki':!x.pop.bylo?'dopisane':'poprawione, było '+(x.pop.byla?x.pop.byla:zapis(x.name,x.pop.bylo))),!x.sets.length?x.z==='plan'?'nie ma tego w planie na dziś':'nie wiem, jakie serie':x.z==='plan'?'jak w planie':x.z==='ost'?'jak ostatnio':'',!x.sure&&`„${x.raw}”, sprawdź, czy o to chodzi`,x.own&&'nie ma na liście, wejdzie pod tą nazwą',x.ten?'już zapisane':x.juz&&`masz już ${ser(x.juz)}, te dojdą`,x.duzo&&`aż ${x.duzo}, sprawdź`,x.dw?'sprawdź ciężar i serie':x.jed&&'jedna seria?',x.h&&!x.mx&&`ostatnio ${zapis(x.name,x.h)}, sprawdź`,x.mx&&`dotąd najwięcej ${kg(x.mx)} kg, sprawdź ciężar`,zle&&x.sets.length&&`${zle===x.sets.length?'':ser(zle)+' '}bez ${bk&&br?'ciężaru i powtórzeń':bk?'ciężaru':'powtórzeń'}, dopisz, żeby się ${zle===x.sets.length||zle===1?'zapisało':'zapisały'}`].filter(Boolean);
   const ch=(x.pop&&x.pop.bylo?b(`data-b="${fix[x.k]&&fix[x.k].byl?'':1}"`,fix[x.k]&&fix[x.k].byl?'Popraw':'Zostaw, jak było'):'')+x.odc.map(q=>b(`data-o="${esc(q.o)}"`,q.n?ser(q.n):'Raczej '+zapis(x.name,q.s))).join('')+(x.sure?'':b(`data-n="${esc(x.name)}"`,'Tak')+x.alt.map(a=>b(`data-n="${esc(a)}"`,a)).join(''))+(x.brak?pole(x,'kg','Ile kg?','Ciężar'):'')+(x.brakR?pole(x,'r','Ile powt.?','Powtórzenia'):'')+(x.waga?b(`data-w="${x.waga}"`,`Ciężar z planu: ${kg(x.waga)} kg`):'');
   return`<div class="zpx tr-zd${x.z||x.ten?' pl':''}"><div class="row"><div>${esc(x.name)}${x.sets.length?`<b>${esc(zapis(x.name,x.sets))}</b>`:''}${op.length?`<small>${esc(duza(op.join(' · ')))}</small>`:''}</div></div>${ch?`<div class="chips zda">${ch}</div>`:''}</div>`}
 const wierszC=c=>{const op=c.ten?'już zapisane':c.min?'':'nie wiem, ile minut';

@@ -5,54 +5,59 @@ const fs=require('fs'),path=require('path');
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome';
 const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
-const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const DZIS=new Date(2026,10,18,12,0); // środa: w poniedziałek „wczoraj” to weekend i pierwsza propozycja jest inna
+const D=n=>{const d=new Date(DZIS);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let n=0;const it=(meal,name,g,k,p,f,c)=>({id:'t'+(n++),meal,name,g,kcal:k*g/100,p:p*g/100,f:f*g/100,c:c*g/100});
 const A=()=>[it(0,'Płatki owsiane',60,370,13,7,60),it(0,'Skyr naturalny',150,64,12,0,4),it(0,'Orzechy włoskie',30,654,15,65,14),it(0,'Banan',120,89,1.1,0.3,23)];
 const B=()=>[it(0,'Chleb żytni',80,230,6,1.5,46),it(0,'Jajko',112,143,12.5,9.7,0.7),it(0,'Pomidor',100,18,0.9,0.2,3.9)];
 const OB=()=>[it(1,'Ryż biały suchy',70,350,7,0.7,78),it(1,'Pierś z kurczaka surowa',150,110,23,1.5,0),it(1,'Brokuł',200,34,2.8,0.4,7)];
 const day=(k,items)=>({id:k,items});
-const SEED={settings:{},days:{[D(-1)]:day(D(-1),[...A(),...OB()]),[D(-2)]:day(D(-2),B()),[D(-3)]:day(D(-3),B()),[D(-4)]:day(D(-4),A())},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()};
+const SEED={settings:{},days:{[D(-1)]:day(D(-1),[...A(),...OB()]),[D(-2)]:day(D(-2),B()),[D(-3)]:day(D(-3),B()),[D(-4)]:day(D(-4),A())},foods:{},routines:{},workouts:{},favs:{},savedAt:+DZIS};
 const kcal=l=>Math.round(l.reduce((s,x)=>s+x.kcal,0));
 (async()=>{
 const scheme=process.argv[2]||'light';
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']});
 const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme,hasTouch:true});
 await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'}));
-await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({updated:D(0),sources:[],items:[]})}));
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(SEED));
 await ctx.addInitScript(()=>localStorage.setItem('fit.zdr','1')); // zastrzeżenie zdrowotne potwierdzone
-const p=await ctx.newPage();const errs=[];
+const p=await ctx.newPage();await p.clock.setFixedTime(DZIS);const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
 await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
 const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
 const tap=require('./stuk')(p);
 const today=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D(0));
 const txt=async s=>(await p.locator(s).first().innerText()).replace(/\u00a0/g,' ');
-const wyb=async i=>{await require('./stuk').posilek(p,i);await p.waitForTimeout(150)},prop=p.locator('.dk [data-a=prop]');
+const zamk=async()=>{if(await p.locator('#shade.on').count()){await p.locator('#sheet .top [data-a=close]').click();await p.waitForTimeout(350)}},wyb=async i=>{await zamk();await require('./stuk').propozycje(p,i);await p.waitForTimeout(150)},prop=p.locator('#sheet [data-a=prop]');
 
-// 1. pusty dzień: cały dzień jak wczoraj na górze, w posiłkach wiersze z ostatnim składem
+// 1. pusty dzień: cały dzień jak wczoraj na głównym ekranie, propozycje posiłku na górze jego listy
 const all=[...A(),...OB()],t0=prop,cd=p.locator('.tpd'),czysc=x=>x.replace(/\u00a0/g,' ');
-await wyb(0);ok(await t0.count()===2&&await p.locator('.dk .tpk').count()===1,'śniadanie: dwie propozycje');
+await require('./stuk').posilek(p,0);ok(await p.locator('#v [data-a=prop]:not([data-m=d])').count()===0&&await p.locator('.dk .pls>*').count()===3,'na głównym ekranie nie ma propozycji: „+ Śniadanie”, aparat i mikrofon');
+await wyb(0);ok(await t0.count()===2&&await p.locator('#fl>.tpk').count()===1,'śniadanie: dwie propozycje');
 ok(czysc(await t0.nth(0).innerText()).includes('Płatki, skyr, orzechy, banan')&&/Płatki owsiane · Skyr naturalny · Orzechy włoskie · Banan/.test(await t0.nth(0).getAttribute('aria-label'))&&(await t0.nth(0).locator('.tl').innerText()).toLowerCase()==='jak wczoraj','pierwsza: „Jak wczoraj” z listą produktów');
 ok((await t0.nth(0).locator('.tk b').evaluate(e=>e.firstChild.textContent))===String(kcal(A())),'śniadanie: kalorie propozycji');
 ok((await t0.nth(1).locator('.tl').innerText()).toLowerCase()==='jak przedwczoraj'&&(await t0.nth(1).innerText()).includes('Chleb, jajko, pomidor'),'druga: „Jak przedwczoraj”');
-ok(await cd.count()===1&&czysc(await cd.textContent())===`Cały dzień jak wczoraj · ${kcal(all)} kcal`,'pod nimi jeden wiersz „Cały dzień jak wczoraj” z kaloriami całego dnia');
+ok(await cd.count()===1&&czysc(await cd.textContent())===`Cały dzień jak wczoraj · ${kcal(all)} kcal`,'na głównym ekranie jeden wiersz „Cały dzień jak wczoraj” z kaloriami całego dnia');
 ok(await t0.evaluateAll(l=>l.every(e=>getComputedStyle(e).borderTopStyle==='dashed'&&!e.closest('.card'))),'propozycje są obwiedzione przerywaną linią i stoją poza kartą z wpisami');
-const q0=await t0.nth(0).boundingBox(),q1=await t0.nth(1).boundingBox();ok(q0.y===q1.y&&Math.abs(q0.width-q1.width)<1&&q0.x>=16&&q1.x+q1.width<=300&&q1.x>q0.x+q0.width,'obie widać naraz, obok siebie, równej szerokości');
+const q0=await t0.nth(0).boundingBox(),q1=await t0.nth(1).boundingBox();ok(q0.y===q1.y&&Math.abs(q0.width-q1.width)<1&&q0.x>=16&&q1.x+q1.width<=374&&q1.x>q0.x+q0.width,'obie widać naraz, obok siebie, równej szerokości');
+const gora=await p.locator('#sheet .btns').boundingBox(),lista=await p.locator('#fl>.card').first().boundingBox();ok(q0.y>=gora.y+gora.height&&q0.y+q0.height<=lista.y&&q0.y+q0.height<844*.6,'stoją na górze listy, pod „Skanuj” i nad produktami, i widać je bez przewijania');
+await p.fill('#q','jaj');await p.waitForTimeout(150);const przyS=await prop.count();await p.fill('#q','');await p.waitForTimeout(150);ok(!przyS&&await prop.count()===2,'przy szukaniu znikają, po skasowaniu wracają');
 const ilP=[];for(const i of[1,2,3,0]){await wyb(i);ilP.push(await prop.count())}ok(ilP.join()==='1,0,0,2','obiad ma jedną propozycję, kolacja i przekąski żadnej');
-await shot('30-tpl');
+await shot('30-tpl');await zamk();
 await p.evaluate(()=>document.querySelector('#toast').classList.add('on'));await p.locator('#toast span').tap();await p.waitForTimeout(350);ok(await p.locator('#toast').isHidden()&&!(await today()).length,'stuknięcie w komunikat, który leży na tym wierszu, tylko go chowa');
 await cd.tap();await p.waitForTimeout(150);ok((await today()).length===7&&await p.locator('.tpz').count()===0,'Cały dzień jak wczoraj: 7 pozycji, bez poprawek');
-await p.locator('#toast button').click();await p.waitForTimeout(400);ok((await today()).length===0&&await cd.count()===1,'Cofnij: dzień znowu pusty');await wyb(0);
+await p.locator('#toast button').click();await p.waitForTimeout(400);ok((await today()).length===0&&await cd.count()===1,'Cofnij: dzień znowu pusty');await p.waitForTimeout(350);await wyb(0);
 
 // 2. jedno dotknięcie: śniadanie jak wczoraj
 await t0.nth(0).click();await p.waitForTimeout(150);let t=await today();
 ok(t.length===4&&t.every(i=>i.meal===0)&&t.map(i=>i.name).join(',')==='Płatki owsiane,Skyr naturalny,Orzechy włoskie,Banan','jednym dotknięciem całe śniadanie (4 produkty, te same gramy)');
+ok(await p.locator('#shade.on').count()===0&&await p.locator('.tpz').count()===1,'lista się zamyka, a pod śniadaniem stoi wiersz „Zamień:”');
 ok((await txt('#toast span'))==='Śniadanie jak wczoraj: 4 produkty','komunikat: Śniadanie jak wczoraj: 4 produkty');
-ok(await p.locator('.dk [data-k=m0][aria-pressed=true]').count()===0&&await cd.count()===0,'po dodaniu propozycje śniadania i cały dzień znikają');
+ok(await p.locator('.dk [data-k=m0][aria-pressed=true]').count()===0&&await cd.count()===0,'po dodaniu pasek przechodzi do następnego posiłku, a „Cały dzień” znika');
 await shot('31-tpl-added');
-await p.locator('#toast button').click();await p.waitForTimeout(150);await wyb(0);ok((await today()).length===0&&await t0.count()===2&&await p.locator('.tpz').count()===0,'Cofnij usuwa całe śniadanie, propozycje wracają');
+await p.locator('#toast button').click();await p.waitForTimeout(400);ok((await today()).length===0&&await p.locator('.tpz').count()===0,'Cofnij usuwa całe śniadanie');await wyb(0);ok(await t0.count()===2,'a na liście propozycje wracają');
 await t0.nth(0).click();await p.waitForTimeout(400);
+await p.locator('.sec [data-a=add][data-m="0"]').click();await p.waitForTimeout(150);ok(await prop.count()===0,'przy posiłku z wpisami lista jest bez propozycji');await zamk();
 
 // 3. podmiana składnika: te same gramy, inna grupa produktów nie wchodzi
 await p.locator('[data-a=editItem]',{hasText:'Orzechy włoskie'}).click();await p.waitForSelector('#sheet .swap');

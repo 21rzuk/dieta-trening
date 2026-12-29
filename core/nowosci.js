@@ -4,12 +4,15 @@
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
+  {v:'1.47.0',k:'rece',g:'trening',t:'Hantle na jedną rękę',o:'Przy rozpiętkach, wznosach bokiem i innych hantlach stoi teraz, że liczba to jeden hantel. Dawne wpisy zostają bez zmian.',w:'Trening › ćwiczenie z hantlami',b:'Pokaże się przy ćwiczeniu z hantlami'},
+  {v:'1.47.0',k:'superseria',g:'trening',t:'Superseria do wyboru',o:'Dwa ćwiczenia na zmianę, na przykład biceps i triceps, a przerwa dopiero po obu.',w:'Trening › ćwiczenie w planie, a w trakcie: ⋯ przy ćwiczeniu',b:'Pokaże się przy ćwiczeniu w planie'},
+  {v:'1.46.0',k:'dokoncz',g:'trening',t:'Zapisany trening da się dokończyć',o:'Brakujące serie czekają w „Popraw serie”, wystarczy ptaszek. Dopiszesz tam też serię, ćwiczenie albo „Zabrakło sił”.',w:'Trening › zapisany trening › Popraw serie',b:'Pokaże się po pierwszym zapisanym treningu'},
+  {v:'1.46.0',k:'piec',g:'dieta',t:'Minutnik do mrożonej pizzy',o:'Dodaj mrożoną pizzę, frytki albo paluszki, a obok „Cofnij” stanie „Minutnik”. Dzwoni, gdy Szlif zostaje na ekranie.',w:'Dodaj › Szukaj',q:'mrożona pizza'},
   {v:'1.41.0',k:'menu',g:'dieta',t:'Same kalorie z menu',o:'Przy pizzy, burgerze i kebabie wybierasz jedną z trzech liczb albo wpisujesz swoją. Gramów nie trzeba.',w:'Dodaj › Szukaj',q:'pizza'},
   {v:'1.41.0',k:'cel',g:'dieta',t:'Cel kalorii pod kołem',o:'Stuknij koło na górze Diety i przesuń liczbę palcem.',w:'Dieta › koło'},
   {v:'1.41.0',k:'sasiad',g:'trening',t:'Liczba obok jednym stuknięciem',o:'Na kole stuknij sąsiednią liczbę, a od razu ją weźmiesz.',w:'W treningu › na dole'},
   {v:'1.40.0',k:'pulpit',g:'dieta',t:'Na dole Diety czeka jedna rzecz',o:'Najbliższy posiłek albo waga. Kalendarz i wykres wagi są pod datą u góry.',w:'Dieta › na dole'},
   {v:'1.40.0',k:'proba',g:'trening',t:'Ciężar na próbę',o:'Nowe ćwiczenie dostaje propozycję z podobnych, które już robisz. Zapisze się dopiero, gdy ją odhaczysz.',w:'W treningu › nowe ćwiczenie'},
-  {v:'1.39.0',k:'karta',g:'dieta',t:'Posiłek jednym stuknięciem',o:'Pusty posiłek podpowiada dwa zestawy z Twoich wpisów. Zaraz po wpisaniu możesz w nim jednym stuknięciem coś zamienić albo zdjąć.',w:'Dieta › na dole',b:'Pojawi się przy pustym posiłku, gdy będzie z czego podpowiadać'},
   {v:'1.39.0',k:'zwiniety',g:'trening',t:'Trening bez odklikiwania',o:'Otwarte jest tylko ćwiczenie, które robisz. Nieodhaczone serie dopiszesz na końcu jednym stuknięciem.',w:'W treningu › Zakończ'},
   {v:'1.39.0',k:'wlasny',g:'dieta',t:'Własny produkt z samej nazwy',o:'Kalorie i makro podpowiadają się z podobnych produktów. Porcję wybierasz jednym stuknięciem: ½, 1, 1½ albo 2.',w:'Dodaj › Własny produkt'},
   {v:'1.39.0',k:'nauka',g:'trening',t:'Przerwa i krok ciężaru same',o:'Szlif bierze je z Twoich treningów, więc z Ustawień zniknęła sekcja Trening. Zmienisz je przy ćwiczeniu.',w:'W treningu › ⋯ przy ćwiczeniu'},
@@ -34,7 +37,10 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
-  {v:'1.45.0',k:'oko',g:'dieta',t:'Zrób zdjęcie obiadu',o:'Szlif pokazuje, co to może być, a Ty stukasz w dobre. Zdjęcie zostaje w telefonie, a Twoje dania poznaje coraz lepiej.',w:'Dieta › aparat na dole'},
+  {v:'1.51.0',k:'slady',g:'dieta',t:'Dzień z telefonu, próba',o:'iPhone zapisuje w notatce, gdzie płacisz i kiedy otwierasz MultiSport. Wieczorem ją wklejasz, a Szlif pyta tylko o to, czego nie zna.',w:'Ustawienia › Dieta › Dzień z telefonu'},
+  {v:'1.50.0',k:'karta',g:'dieta',t:'Propozycje posiłku są na liście',o:'Stuknij „+ Obiad”: na górze czekają dwa zestawy z Twoich wpisów. Jedno stuknięcie wpisuje całość, a zaraz potem możesz coś w nim zamienić albo zdjąć.',w:'Dodaj › na górze listy',b:'Pojawią się przy pustym posiłku, gdy będzie z czego podpowiadać'},
+  {v:'1.49.0',k:'zwin',g:'dieta',t:'Paski na dole się zwijają',o:'Stuknij wybrany przycisk jeszcze raz: „Obiad”, „Waga” albo swój trening. Zostaną same przyciski i więcej miejsca na listę. Następne stuknięcie rozwija pasek.',w:'Dieta i Trening › na dole'},
+  {v:'1.47.0',k:'oko',g:'dieta',t:'Zrób zdjęcie obiadu',o:'Szlif pokazuje, co to może być, a Ty stukasz w dobre. Zdjęcie nie wychodzi z telefonu. Za pierwszym razem pobiera się 40 MB.',w:'Dieta › aparat na dole'},
   {v:'1.45.0',k:'zwykle',g:'dieta',t:'„Śniadanie jak zwykle”',o:'Wpisuje to, co jesz najczęściej. Drugi częsty zestaw podmienisz jednym stuknięciem.',w:'Dieta › mikrofon',q:'śniadanie jak zwykle'},
   {v:'1.45.0',k:'resztki',g:'dieta',t:'Coś zostało na talerzu',o:'„Stek z frytkami, frytki zostały” albo „pizza, dwa kawałki zostały”: liczy się tylko to, co zjedzone.',w:'Dieta › mikrofon',q:'stek z frytkami, frytki zostały'},
   {v:'1.45.0',k:'cardio',g:'trening',t:'Basen i bieganie też na głos',o:'„Ława 3 serie po 10, 60 kilo, potem 20 minut basenu”. Jedzenie z tego samego zdania trafia na Dietę.',w:'Trening › mikrofon na dole'},
@@ -48,7 +54,7 @@ const POLSKIE=[
   {v:'1.32.0',k:'stol',g:'dieta',t:'Święta i imprezy bez liczenia',o:'W Wigilię odłóż telefon. Dzień później odhaczysz cały stół.',w:'Dieta › dzień po święcie, a wesele i grill: Dodaj › Szukaj',q:'wesele'},
   {v:'1.25.7',k:'plan',g:'trening',t:'Nowy plan z jednego zdania',o:'Napisz „push: ława 4x6, OHP 3x8” albo wklej plan z notatek.',w:'Trening › Nowy plan'},
   {v:'1.25.6',k:'lista',g:'dieta',t:'Lista zakupów na tydzień',o:'Z tego, co zwykle jesz. Odhaczone w sklepie jest od razu w „Kupione ostatnio”.',w:'Dieta › na samym dole',b:'Pojawi się na dole Diety, gdy będzie z czego ją ułożyć'},
-  {v:'1.25.3',k:'lodowka',g:'dieta',t:'Posiłek „Z lodówki”',o:'Składa się sam z kupionych rzeczy. Jedno stuknięcie i jest w dzienniku.',w:'Dieta › najbliższy posiłek',b:'Pojawi się przy posiłku, gdy w „Kupione ostatnio” będzie z czego go złożyć'},
+  {v:'1.25.3',k:'lodowka',g:'dieta',t:'Posiłek „Z lodówki”',o:'Składa się sam z kupionych rzeczy. Jedno stuknięcie i jest w dzienniku.',w:'Dodaj › na górze listy, przy najbliższym posiłku',b:'Pojawi się przy posiłku, gdy w „Kupione ostatnio” będzie z czego go złożyć'},
   {v:'1.23.1',k:'paragon',g:'dieta',t:'Zakupy z paragonu',o:'Zdjęcie paragonu, a kupione rzeczy są pod ręką przy dodawaniu posiłku.',w:'Dodaj › Skanuj › Paragon'},
 ];
 /* koniec polskich */

@@ -1,10 +1,10 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
-   Open Food Facts (przeliczenie produktu) i dopasowanie promocji. Bez DOM. */
-import {dshort,num,nz,pd,r,r1,same,shift,today} from './util.js?v=1.45.0';
-import {plFood} from './jezyk.js?v=1.45.0';
-import {S} from './state.js?v=1.45.0';
-import {PODST,JEDN} from './podstawowe.js?v=1.45.0';
-import {DANIA} from './dania.js?v=1.45.0';
+   Open Food Facts (przeliczenie produktu). Bez DOM. */
+import {dshort,num,nz,pd,r,r1,same,shift,today} from './util.js?v=1.48.0';
+import {plFood} from './jezyk.js?v=1.48.0';
+import {S} from './state.js?v=1.48.0';
+import {PODST,JEDN} from './podstawowe.js?v=1.48.0';
+import {DANIA} from './dania.js?v=1.48.0';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Chicken breast, uncooked|110|23|1.5|0|150
 Chicken breast, baked|165|31|3.6|0|150
@@ -453,20 +453,9 @@ export const gkey=i=>i.meal+'|'+nz(i.name)+'|'+r(i.g)+'|'+r(i.kcal);
 export const grpd=it=>{const m=new Map;for(const i of it){const k=gkey(i);m.has(k)?m.get(k).push(i):m.set(k,[i])}return[...m.values()]};
 export const names=it=>{const m=new Map;for(const x of it){const s=short(x.name);m.set(s,(m.get(s)||0)+1)}return[...m].map(([s,n])=>(n>1?n+'× ':'')+s).join(' · ')};
 /* Jedzenie z piekarni i sieci (tools/miejsca.txt) ma na końcu nazwy firmę w nawiasie. Nie kupuje się go w markecie,
-   więc nie łączy się z gazetkami (bagietka z szynką to nie szynka w promocji), z listą zakupów ani z paragonem. */
+   więc nie łączy się z listą zakupów ani z paragonem. */
 export const SIECI=['Lubaszka',"McDonald's",'KFC','Stop Cafe Orlen','Green Caffè Nero','Piekarnia Putka','Gorąco Polecam','Caffe MOYA','MAX Premium Burgers','Berlin Döner Kebap','Biedronka wypieki','Good Lood','Thai Wok','Cukiernia Sowa','Taco Bell','Żabka Cafe'];
 export const zSieci=name=>SIECI.some(s=>String(name).endsWith('('+s+')'));
-/* Promocja na owoc nie dotyczy smaku: „banan” pasuje do banana i owsianki z bananem, ale nie do skyru bananowego, soku ani kisielu.
-   Dlatego słowo zaczyna się od klucza i ma po nim najwyżej dwie litery (edam to nie edamame). Mięso i ryby zostają szeroko (schabowy, z łososiem). */
-const MIES=/kurcz|indy|schab|szynk|karkow|losos|poledwic|sopock|wieprz|wolow|piers|filet|kielbas|ziemniacz/,PK=new Map,
-  OWOC=/^(banan|jabl|mandaryn|pomaran|winogron|borowk|jagod|truskaw|malin|wisn|gruszk|sliwk|cytryn|brzoskw|ananas|mango|kiwi|arbuz|nektaryn)/,
-  SMAK=/\b(skyr|jogurt|sere?k|kefir|maslank|napoj|nektar\b|sok|wod[ay] |herbat|kisiel|budyn|galaretk|deser|mus\b|lody|sorbet|dzem|konfitur|marmolad|powidl|baton|cukierk|zelk|czekolad|chips|guma|odzywk|izolat|bialko|shake)/;
-const pkey=(k,n)=>{if(MIES.test(k))return n.includes(k);let q=PK.get(k);if(!q)PK.set(k,q=new RegExp('(^|[^a-z0-9])'+k+'[a-z]{0,2}(?![a-z])'));return q.test(n)&&!(OWOC.test(k)&&SMAK.test(n))};
-export const pmatch=(x,name)=>{if(zSieci(name))return false;const n=nz(name).replace(/\([^)]*\)/g,' ');return(x.k||[]).some(k=>pkey(k,n))&&!(x.x||[]).some(k=>n.includes(k))};
-export const ppro=x=>x.m&&x.g&&x.m[1]>=8?x.pr*1e4/(x.g*x.m[1]):0; // zł za 100 g białka
-export const mineP=L=>L.filter(x=>x.fav||x.hits).sort((a,b)=>b.fav-a.fav||b.hits-a.hits); // Dla Ciebie: najpierw ulubione, potem to, co jesz najczęściej
-export const when=x=>{const t=today();return x.from>t?(x.from===x.to?'only '+dshort(x.from):'from '+dshort(x.from)+' to '+dshort(x.to)):(x.to===t?'today only':'to '+dshort(x.to))};
-export const offTxt=x=>typeof x.off==='number'?'−'+x.off+'%':x.off?String(x.off):'';
 
 /* ---------- duża baza produktów ----------
    produkty.txt to wyciąg z Open Food Facts (licencja ODbL): produkty sprzedawane w Polsce i z polskim kodem kreskowym (590), z pełnymi wartościami.
@@ -491,7 +480,7 @@ export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęsts
    tylko z takim samym, surowy z nieopisanym. */
 export const GRP=[
   ['pasty',/maslo orzech|krem.*orzech|pasta orzech|nutell/],
-  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
+  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|^krem ze? |rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
   ['napoje',/^(sok|woda|wino|kawa|piwo)( |$)|(^|[^a-z])cola([^a-z]|$)|^napoj(?! (owsian|sojow|migdal|ryzow|kokos))|lemoniad|^herbat(?!ni)|energetyk|izoton|wodka/],
   ['orzechy',/orzech|orzeszk|migdal|nerkow|pistacj|makadami|pekan/],
   ['pestki',/pestk|slonecznik|siemie|(^| )chia|sezam|nasiona/],
@@ -551,7 +540,7 @@ export const COOKED=/pieczon|gotowan|z grilla|grillowan|sous vide|suszon|w plast
 export const PO='Center at least 74°C, no pink.',MI='Center at least 71°C.',WP='Center at least 63°C, rest for 3 min.',RY='Center 63°C, the flesh flakes easily.',MZ='Straight from the freezer.';
 export const PREP=[
   [/^zupka|zupa.*(instant|blyskawiczn|chinsk|w kubku)|nudle|noodle|ramen|(zupa|makaron|danie).*instant|instant.*(zupa|nudel|nudle|noodle)/,['Pour boiling water over||3–5 min covered']],
-  [/^(zupa|krem z (pomidor|dyni|brokul|marchew|pieczar|ziemniak|warzyw|cukini|kalafior|soczew|grosz|papryk|burak|seler|por)|barszcz|zurek|rosol|pomidorowa|ogorkowa|grochowka|kapusniak|flaki)/,['Pot|medium heat|5–8 min, stirring','Microwave|800 W|3–4 min, stir halfway through']],
+  [/^(zupa|krem ze? (pomidor|dyni|brokul|marchew|pieczar|ziemniak|warzyw|bialych warzyw|cukini|kalafior|soczew|grosz|zielonego grosz|papryk|burak|seler|por|szpinak|szparag|kukuryd|batat)|barszcz|zurek|rosol|pomidorowa|ogorkowa|grochowka|kapusniak|flaki)/,['Pot|medium heat|5–8 min, stirring','Microwave|800 W|3–4 min, stir halfway through']],
   [/^(bigos|golabk|gulasz|klopsik|pulpet|fasolka po bretonsku|leczo)/,['Pot|low heat|8–10 min, stirring','Microwave|800 W|3–5 min, stir halfway through']],
   [/lasagn/,['Oven|180°C|35–45 min from frozen, 25–30 min from the fridge','Microwave|800 W|5–7 min, pierce the film']],
   [/^(danie|dania)|(gotowe|mrozone) danie|danie gotowe/,['Microwave|800 W|4–6 min, pierce the film, stir halfway through','Oven|180°C|25–35 min'],'It should be hot in the center.'],

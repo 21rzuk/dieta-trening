@@ -1,0 +1,29 @@
+// Pięć cięć: ta sama rzecz nie jest napisana dwa razy (po treningu, ćwiczenie z Progresu, trening w toku, „Tydzień”, dawny trening). Dane wymyślone.
+// 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/ciecia.js [light|dark]
+const fs=require('fs');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};const arg=process.argv[2]||'light';
+let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const NOW=new Date(2026,11,29,18,0),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),dz=(n,h=17)=>{const d=new Date(NOW);d.setHours(h,0,0,0);d.setDate(d.getDate()+n);return d};
+const L='Wyciskanie sztangi na ławce',PO='Podciąganie na drążku',H='Wyciskanie hantli na skosie',WS='Wiosłowanie sztangą',PR='Przysiad ze sztangą',UG='Uginanie ramion ze sztangą',PL='Plank';
+const cw=(name,...s)=>({name,sets:s.map(([w,r])=>({w:String(w),r:String(r),done:true}))}),tr=(n,ex,o={})=>({id:'w'+n,name:'Klatka',date:iso(dz(n)),start:+dz(n),end:+dz(n,18),ex,...o});
+const stan=(W,trwa,o={})=>({settings:{kcal:0,promo:0,ob:1,...o},days:{},foods:{},routines:{r:{id:'r',name:'Klatka',ex:[{name:L,sets:3,reps:'6-10'},{name:H,sets:2,reps:'8-12'}]}},workouts:Object.fromEntries([...W,...(trwa?[{id:'t',name:'Klatka',date:iso(NOW),start:+dz(0),ex:trwa}]:[])].map(w=>[w.id,w])),savedAt:1});
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']}),errs=[];
+const na=async(S,f)=>{const c=await b.newContext({viewport:{width:320,height:700},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block',timezoneId:'Europe/Warsaw'}),p=await c.newPage();p.setDefaultTimeout(4000);p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:NOW});
+  await p.addInitScript(s=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999');localStorage.setItem('fit.kolo','1');if(!localStorage['fit.v1'])localStorage['fit.v1']=s},JSON.stringify(S));await p.goto(process.env.URL0||'http://localhost:8123/');await p.waitForSelector('#nav [aria-current=true]');await p.clock.runFor(900);
+  const tap=async l=>{await p.locator(l).first().tap();await p.clock.runFor(900)},tx=l=>p.locator(l).allInnerTexts().then(L=>L.map(t=>t.replace(/\s+/g,' ').trim()));await tap('#nav [data-t=trening]');await f(p,tap,tx);
+  ok(await p.evaluate(()=>{const s=document.querySelector('#shade.on #sheet')||document.documentElement;return s.scrollWidth<=s.clientWidth}),'mieści się na 320 px');await c.close()};
+const W=[-21,-14,-7].map((n,i)=>tr(n,[cw(L,[60+i*2.5,8],[60+i*2.5,8],[60+i*2.5,7]),cw(H,[20,10],[20,10],[22.5,8]),cw(PO,['',8],['',8],['',7]),cw(PL,['',45],['',40])]));
+/* po treningu */
+await na(stan(W,[cw(L,[70,8]),cw(H,[25,10])]),async(p,tap,tx)=>{await tap('[data-a=finish]');const t=(await tx('#sheet')).join(),n=(t.match(/now[ye] rekord/gi)||[]).length;ok(n===1&&/Nowe rekordy Wyciskanie sztangi na ławce 70 × 8 Wyciskanie hantli na skosie 25 × 10/i.test(t),'dwa rekordy: napis raz, pod nim ćwiczenia: '+n)});
+await na(stan(W,[cw(L,[70,8]),cw(H,[20,8])]),async(p,tap,tx)=>{await tap('[data-a=finish]');const t=(await tx('#sheet')).join();ok(/Nowy rekord Wyciskanie sztangi na ławce 70 × 8/.test(t)&&!/Nowe rekordy/i.test(t),'jeden rekord: wiersz jak dotąd, bez nagłówka')});
+/* ćwiczenie z Progresu */
+await na(stan(W),async(p,tap,tx)=>{await tap('#v .pg');const R=await tx('#sheet .card .row > div'),t=(await tx('#sheet')).join();ok(R.length>1&&R.every(x=>/^od \d+ [a-zź]{3}/.test(x))&&!/Tydzień \d/.test(t)&&/Cele na 12 tygodni/i.test(t),`każdy tydzień ma jedną nazwę: ${R.slice(0,2).join(' | ')}, razem ${R.length}`);
+  ok(/Gdy coś boli/.test(t)&&!/Cel dotyczy|Gdy cel nie wyjdzie/.test(t),'zdanie o bólu na wierzchu, zasada zwinięta');await tap('#sheet details.chg summary');const z=(await tx('#sheet details.chg')).join();ok(/Cel dotyczy wszystkich serii.*po 10 powtórzeniach.*Gdy cel nie wyjdzie/.test(z),'„Skąd te cele” otwiera całą zasadę')});
+/* trening w toku */
+for(const[n,W0,ma]of[['po dwóch treningach',W.slice(1),1],['po trzech',W,0],['po trzech wczytanych z innej aplikacji',W.map(w=>({...w,imp:'Hevy'})),1]])await na(stan(W0,[{name:L,reps:'6-10',sets:[{w:'65',r:'8',done:true,t:+NOW-6e4},{w:'65',r:'8'}]}]),async(p,tap,tx)=>{ok(/Pomyłka\?/.test((await tx('#v')).join())===!!ma,`„Pomyłka? Stuknij zapisaną serię.” ${n}: ${ma?'jest':'już nie ma'}`)});
+/* „Tydzień” */
+const tyg=(...N)=>[tr(-9,N.map(n=>cw(n,[50,8]))),tr(-7,N.map(n=>cw(n,[55,8])))].map((w,i)=>({...w,date:iso(dz(i?-5:-12)),start:+dz(i?-5:-12),end:+dz(i?-5:-12,18)}));
+await na(stan(tyg(L,H,WS,PR,UG)),async(p,tap,tx)=>{await tap('#nav [data-t=dieta]');await tap('[data-a=kal]');await tap('#sheet button.stat');await p.waitForSelector('.tyn');const r=(await tx('.tyd .row')).find(x=>/^Rekordy/.test(x))||'';ok(/^Rekordy [^,]+, [^,]+, .+ i 2 inne 5\b/.test(r),'pięć rekordów: trzy nazwy i ile jeszcze: '+r)});
+await na(stan(tyg(L,H,WS,PR)),async(p,tap,tx)=>{await tap('#nav [data-t=dieta]');await tap('[data-a=kal]');await tap('#sheet button.stat');await p.waitForSelector('.tyn');const r=(await tx('.tyd .row')).find(x=>/^Rekordy/.test(x))||'';ok(r.split(',').length===4&&!/ inn/.test(r),'cztery rekordy: wszystkie nazwy: '+r)});
+/* dawny trening */
+await na(stan(W),async(p,tap,tx)=>{await tap('.sec [data-a=showW]');const s=await tx('#sheet .ses');ok(s.join('|')==='65 × 8, 8, 7|na rękę 20 × 10, 10 · 22,5 × 8|8, 8, 7 powt.|45, 40 s','serie jak w reszcie aplikacji: '+s.join(' | '));ok(await p.locator('#sheet .ses span[data-k]').count()===11,'każda seria dalej osobno, więc podświetla się przy graniu płyty')});
+ok(!errs.length,'bez błędów strony '+errs.join(' | '));await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

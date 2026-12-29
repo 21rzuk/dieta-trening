@@ -859,7 +859,7 @@ function okreslenia(T,J){
   return T}
 
 export function zdanie(tekst,kandydaci){
-  tekst=dopow(String(tekst??'').replace(/,(?=\s*(?:z?wa[żz]on[a-ząęy]*|waga) (?:przed|po|na) )/gi,' '),kandydaci); // „pierś 100 g, ważona przed smażeniem”: opis, a nie następna rzecz; długość tekstu zostaje
+  tekst=dopow(String(tekst??'').replace(/,\s*(?:z?wa[żz]on[a-ząęy]*|waga)(?= (?:przed|po|na) )/gi,m=>' '.repeat(m.length)),kandydaci); // „pierś 100 g, ważona przed smażeniem”: opis, a nie następna rzecz; długość tekstu zostaje
   const J=ix(kandydaci),T=okreslenia(kawalki(tekst,J),J),memo=new Map,od=[];
   T.kino=/(^|[^a-z])kin(o|ie|a)([^a-z]|$)/.test(nz(tekst));
   for(const t of T)if(t.nar===.7&&!J.glowy.has(t.r))t.nar=0; // „z szynka” to mianownik bez ogonka, „z kurczaka” na pewno dopełniacz

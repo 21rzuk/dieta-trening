@@ -2,11 +2,12 @@
    ROZN: czy w zdaniu jest taka różnica. roznica(tekst, ma, jedna) → {zdj: numery rzeczy, które odpadają, obce: słowa o rzeczach, których w tamtym posiłku nie było, reszta: tekst z tym, co dochodzi, ile: 1, gdy ta sama rzecz może dojść drugi raz}.
    ma(słowo) → numery rzeczy z tamtego posiłku, które się tak nazywają (ma(słowo, 1): także tych, które mają je w środku, jak mleko w kawie); jedna(tekst) → czy to nazwa jednego jedzenia.
    „Kawa bez mleka” i „jogurt bez cukru” to opis: „bez” zdejmuje tylko wtedy, gdy nie stoi za nową rzeczą. */
-import {nz} from './util.js?v=1.55.0';
+import {nz} from './util.js?v=1.56.0';
 const NB='(?:by[lł][aoy]?|z?jad[lł][ae]m|mia[lł][ae]m|bra[lł][ae]m|wzi[aeąę][lł][ae]m|(?:wy)?pi[lł][ae]m|da[lł][ae]m|doda[lł][ae]m|robi[lł][ae]m|zrobi[lł][ae]m|chcia[lł][ae]m|ruszy[lł][ae]m|tkn[aąeę][lł][ae]m|zmiesci[lł][ae]m|dawa[lł][ae]m|dawaj|dodawaj|licz|wpisuj|ma|mam)';
 const ZAM=/^(za|pod|wy)mieni(l[ae]m|on[aey]|ony)$|^(za|pod|wy)mieni(am|lismy|lysmy)$/,ODP=/^(pomin(al|el)[ea]m|pominelismy|odpusci(l[ae]m|lismy)|odpadl[aoy]?|wypadl[aoy]?|zabraklo|brak|brakowalo|skonczyl[aoy]?|odjal[ea]m|odejmij|odlicz|usun|wyrzuc|wywal|skresl|wykresl|zastapil[aoiy]?|zastapil[ae]m)$/,
   ODJ=/^(bez|oprocz|poza|procz|minus|wyjatkiem|ani)$/,NIEB=new RegExp('^'+NB+'$'),LACZ=/^(i|oraz|ani|a|plus)$/,PUSTE=/^(tylko|ale|jedynie|tyle|ze|z|tym|ta|roznica|sie|moze|razem|wyjatkiem|a|no|to|za|dzis|dzisiaj|tam|jednak|akurat|juz|wcale|w|ogole|sobie|mi|dla|odmiany|tego|tej|tych|ten|te|tamtego|by[l]?[aoy]?|byl[aoy]?|i|oraz|plus|jeszcze|do)$/,
   BYLO=new RegExp('^(?:'+NB+'|poszl[aoy]|poszedl|wjechal[aoy]?|wlecial[aoy]?|wpadl[aoy]?|dorzucil[ae]m|zjedzon[aey]|jest|sa|daj|dodaj|wpisz)$');
+const DOP=/([auyi]|ow|ek)$/; // końcówka dopełniacza: „coli”, „masła”, „frytek”, „ziemniaków”
 export const ROZN=/(^|[^a-z])(zamiast|bez|oprocz|poza|procz|minus|brak|zabraklo|(za|pod|wy)mieni(l[ae]m|on[aey]|ony|am|lismy|lysmy)|pomin(al|el)[ea]m|odpusci(l[ae]m|lismy)|odpadl[aoy]?|wypadl[aoy]?|skonczyl[aoy]?|zastapil[a-z]*|(od|wy)rzuc|wywal|usun|odejmij|(wy)?skresl|z wyjatkiem|pol|polow[aeky]|nie)([^a-z]|$)/;
 export const ALE=/^[\s,.]*(tylko|ale|jedynie|tyle ze|z tym,? ze|z ta roznica|no tylko)[\s,]/; // „jak wczoraj, ale szynka mi się zepsuła”: po takim słowie zawsze mowa o różnicy
 export function roznica(tekst,ma,jedna){
@@ -14,15 +15,19 @@ export function roznica(tekst,ma,jedna){
   const w=i=>T[i]?T[i].w:'',zdj=new Set,obce=[],koniec=i=>!T[i]||w(i)==='|',on=i=>T[i]&&!T[i].out;
   const slowoOp=i=>w(i)==='zamiast'||ODJ.test(w(i))||ODP.test(w(i))||ZAM.test(w(i))||w(i)==='nie';
   // nazwa zdejmowanej rzeczy zaczynająca się w i: [koniec, numery]; dopóki następne słowo pasuje do tej samej rzeczy albo jest jej przymiotnikiem
-  const odI=i=>{if(koniec(i)||slowoOp(i))return null;let H=ma(w(i)),e=i+1;if(!H.length&&/^(cal|swiez|bial|zolt|czarn|zielon|duz|mal|jedn|swoj|moj)/.test(w(i))&&!koniec(i+1)&&(H=ma(w(i+1))).length)e=i+2;
+  const odI=i=>{if(koniec(i)||slowoOp(i))return null;let H=ma(w(i)),e=i+1;const prz=/(ego|ej|ych|ich)$/.test(w(i))&&!koniec(i+1)&&!slowoOp(i+1)&&!LACZ.test(w(i+1))&&jedna(T[i].x+' '+T[i+1].x); // „zielonej sałaty”, „gotowanych ziemniaków”: jedna rzecz, a decyduje rzeczownik
+    if(prz){H=ma(w(i+1));e++}else if(!H.length&&/^(cal|swiez|bial|zolt|czarn|zielon|duz|mal|jedn|swoj|moj)/.test(w(i))&&!koniec(i+1)&&(H=ma(w(i+1))).length)e=i+2;
     if(H.length){while(!koniec(e)&&!slowoOp(e)){const H2=ma(w(e)).filter(h=>H.includes(h));if(H2.length&&!LACZ.test(w(e))){H=H2;e++}else if(/^(z|ze|na)$/.test(w(e))&&ma(w(e+1)).some(h=>H.includes(h))){H=ma(w(e+1)).filter(h=>H.includes(h));e+=2}else break}return[e,H]}
-    e=i+1;while(!koniec(e)&&/(ego|ej|ych|ich)$/.test(w(e)))e++;return[e,[]]};
+    e=i+(prz?2:1);while(!koniec(e)&&/(ego|ej|ych|ich)$/.test(w(e)))e++;return[e,[]]};
   // ta sama nazwa, ale kończąca się tuż przed i
   const doI=i=>{let k=i-1;while(k>=0&&/^(to|sie|sobie|mi|dzis|dzisiaj|juz|akurat|jednak|tez)$/.test(w(k)))k--;if(k<0||w(k)==='|')return null;let b=k,H=ma(w(k));for(let q=k-1;q>=0&&q>k-4&&w(q)!=='|'&&!LACZ.test(w(q))&&!slowoOp(q);q--){const H2=ma(w(q)).filter(h=>!H.length||H.includes(h));if(H2.length){H=H2;b=q}else if(!/^(z|ze|na)$/.test(w(q)))break}
     if(!H.length){for(let n=3;n>1;n--){const q=k-n+1;if(q>=0&&!T.slice(q,k+1).some(t=>t.w==='|'||LACZ.test(t.w)||PUSTE.test(t.w))&&jedna(T.slice(q,k+1).map(t=>t.x).join(' '))){b=q;break}}}return[b,H,k+1]};
   const out=(a,b)=>{for(let q=a;q<b;q++)if(T[q])T[q].out=1},zdejmij=(a,b,H)=>{if(H.length)zdj.add(H.find(h=>!zdj.has(h))??H[0]);else{const t=T.slice(a,b).filter(y=>!PUSTE.test(y.w)).map(y=>y.x).join(' ');if(t)obce.push(t)}out(a,b)};
   // „szynki i sera”, „szynki, sera ani pomidora”: następne rzeczy odpadają, gdy też są w tamtym posiłku
-  const dalej=(e,ani)=>{for(;;){let q=e;while(w(q)==='|'||LACZ.test(w(q))||w(q)==='bez'&&q>e)q++;const n=odI(q);if(!n||w(q-1)==='|'&&ma(w(q),2).length||q===e&&!n[1].length||!n[1].length&&!(ani&&/^ani$/.test(w(q-1))))return e;if(w(n[0])==='bez'||ZAM.test(w(n[0])))return e;zdejmij(q,n[0],n[1]);out(e,q);e=n[0]}};
+  // „bez surówki i coli”, gdy coli wczoraj nie było: „coli” i „zielonej sałaty” to dopełniacz, więc też ich nie ma, a nie dochodzą; nazwa jak na liście („i cola”, „i ziemniaki”) oraz „i colę” dochodzi. cz: po „odpuściłem szynkę i masło” nie ma też masła
+  const tezBez=(i,e,cz)=>{const t=w(i),N=!PUSTE.test(t)&&jedna(T.slice(i,e).map(y=>y.x).join(' '));if(!N)return false;if(cz&&/^(i|oraz)$/.test(w(i-1))&&!BYLO.test(w(e))||e>i+1&&/(ego|ej|ych|ich)$/.test(t))return true;
+    return DOP.test(t)&&!nz(N).split(/ (?:z|ze|na|w|we) /)[0].split(/[^a-z]+/).some(y=>y===t||y+'y'===t||y+'i'===t||/[iy]$/.test(y)&&y.slice(0,-1)+'a'===t)};
+  const dalej=(e,ani,cz)=>{for(;;){let q=e;while(w(q)==='|'||LACZ.test(w(q))||w(q)==='bez'&&q>e)q++;const n=odI(q);if(!n||w(q-1)==='|'&&ma(w(q),2).length||q===e&&!n[1].length||!n[1].length&&!(ani&&/^ani$/.test(w(q-1)))&&!tezBez(q,n[0],cz))return e;if(w(n[0])==='bez'||ZAM.test(w(n[0])))return e;zdejmij(q,n[0],n[1]);out(e,q);e=n[0]}};
   const nowaPrzed=i=>{let k=i-1;while(k>=0&&w(k)!=='|'&&T[k].out)k--;return k>=0&&w(k)!=='|'&&!PUSTE.test(w(k))&&!T[k].out?k:-1};
   for(let i=1;i<T.length;i++)if(w(i)==='bo')for(let q=i;!koniec(q)&&!LACZ.test(w(q));q++)T[q].out=1; // „bo się skończyły”
   for(let i=0;i<T.length;i++){const s=w(i);if(T[i].out||s==='|')continue;
@@ -36,9 +41,9 @@ export function roznica(tekst,ma,jedna){
         if(B.length){out(p0,q);if(n[1].length){zdejmij(q,n[0],n[1]);dalej(n[0])}else out(q,n[0]);continue} // „chleb bez szynki”: chleb zostaje; „kawa bez cukru”: ta sama kawa
         }
       out(s==='wyjatkiem'?i-1:i,q);zdejmij(q,n[0],n[1]);dalej(n[0],1);continue}
-    if(ODP.test(s)){let q=i+1;while(/^(sobie|mi|dzis|dzisiaj|tylko)$/.test(w(q)))q++;const n=odI(q);if(n&&(n[1].length||s==='brak'||s==='zabraklo')){out(i,q);zdejmij(q,n[0],n[1]);dalej(n[0])}else{const a=doI(i);if(a){zdejmij(a[0],a[2],a[1]);out(a[2],i+1)}}continue}
+    if(ODP.test(s)){let q=i+1;while(/^(sobie|mi|dzis|dzisiaj|tylko)$/.test(w(q)))q++;const n=odI(q);if(n&&(n[1].length||s==='brak'||s==='zabraklo')){out(i,q);zdejmij(q,n[0],n[1]);dalej(n[0],0,!/^(brak|zabrak|zast)/.test(s))}else{const a=doI(i);if(a){zdejmij(a[0],a[2],a[1]);out(a[2],i+1)}}continue}
     if(s==='nie'){let q=i+1;while(/^(juz|dzis|dzisiaj|tam|mi)$/.test(w(q)))q++;
-      if(NIEB.test(w(q))||w(q)==='wzialem'||w(q)==='wzielam'){let e=q+1;while(/^(tego|tej|tych|dzis|dzisiaj|juz|mi)$/.test(w(e)))e++;if(/^(cal|wszystk)/.test(w(e)))continue;const n=odI(e),a=doI(i);if(a&&a[1].length&&!(n&&n[1].length)||a&&!n&&!T[a[0]].out){out(a[2],e);zdejmij(a[0],a[2],a[1]);let k=a[0];while(k>1&&/^(i|ani|\|)$/.test(w(k-1))&&(()=>{const y=doI(k-1);return y&&y[1].length&&!T[y[0]].out})()){const y=doI(k-1);zdejmij(y[0],k,y[1]);k=y[0]}}else if(n){out(i,e);zdejmij(e,n[0],n[1]);dalej(n[0],1)}}
+      if(NIEB.test(w(q))||w(q)==='wzialem'||w(q)==='wzielam'){let e=q+1;while(/^(tego|tej|tych|dzis|dzisiaj|juz|mi)$/.test(w(e)))e++;if(/^(cal|wszystk)/.test(w(e)))continue;const n=odI(e),a=doI(i);if(a&&a[1].length&&!(n&&n[1].length)||a&&!n&&!T[a[0]].out){out(a[2],e);zdejmij(a[0],a[2],a[1]);let k=a[0];while(k>1&&/^(i|ani|\|)$/.test(w(k-1))&&(()=>{const y=doI(k-1);return y&&y[1].length&&!T[y[0]].out})()){const y=doI(k-1);zdejmij(y[0],k,y[1]);k=y[0]}}else if(n){out(i,e);zdejmij(e,n[0],n[1]);dalej(n[0],1,!DOP.test(w(n[0]-1)))}}
       else{const n=odI(q);if(n&&n[1].length){zdejmij(q,n[0],n[1]);out(i,q);if(/^(tylko|a|ale|lecz)$/.test(w(n[0])))out(n[0],n[0]+1)}}}} // „nie ryż, tylko kasza”
   // z reszty odpadają słowa, które tylko łączą
   const R=[];let z=[],ile=0;const zam=()=>{const dod=/(^| )(i|oraz|plus|jeszcze|do tego|dodatkow\w+|tez)( |$)/.test(z.map(t=>t.w).join(' '));
@@ -83,9 +88,10 @@ export function prosciej(t,rdzen,jedna){
   t=t.replace(/(\s)nie\s+(?:zmieścił([ae]m)|dał([ae]m)(?: już)? rady(?: zjeść)?(?!\s+(?:s|do)kończyć))(?![\p{L}])/giu,(m,a,b,c)=>a+'nie zjadł'+(b||c)).replace(/\s(?:się (?:już )?(?:skończył|zepsuł)[aoiy]?|(?:skończył|zepsuł)[aoiy]? się|(?:sobie )?darował[ae]m(?: sobie)?)(?=$|[,.]|\s(?:a|i|ale|bo|więc)\s)/giu,' oddałem');
   const nz1=m=>!CZES.test(nz(m));
   t=t.replace(new RegExp('([^,.]*?)\\s(?:oddał[ae]m|zostawił[ae]m|odpuścił[ae]m(?: sobie)?)'+KOMU+'(?=$|[,.]|\\s(?:a|i|ale|bo)\\s)','giu'),(m,a)=>{if(!nz1(m)||!/\S/.test(a))return m;if(jw)return a+' nie zjadłem';
-    const[p,x]=ostatnia(a,jedna);if(!jedna(x))return m;const w=x.split(/\s+/).map(nz).filter(y=>y.length>2).map(rdzen),bylo=[...(t.slice(0,t.indexOf(m))+' '+p).matchAll(/[\p{L}\d]+/gu)].some(y=>w.includes(rdzen(nz(y[0]))));return bylo?a+' nie zjadłem':p});
+    const[p,x]=ostatnia(a,jedna);if(!jedna(x))return m;const w=x.split(/\s+/).map(nz).filter(y=>y.length>2).map(rdzen),bylo=[...(t.slice(0,t.indexOf(m))+' '+p).matchAll(/[\p{L}\d]+/gu)].some(y=>w.includes(rdzen(nz(y[0]))));return bylo?a+' zostawiłem':p}); // o rzeczy, która już padła, wie core/czastka.js („surówkę i ziemniaki zostawiłem”)
   t=t.replace(new RegExp('(^|[\\s,])(?:oddał[ae]m|odpuścił[ae]m(?: sobie)?)(?=\\s+(?!sobie)([^,.]+))','giu'),(m,a,b)=>nz1(b)&&jedna(b.trim().split(/\s+/)[0])?a+'nie zjadłem':m);
-  t=t.replace(/\s(?:w końcu|jednak|ostatecznie|już|wcale)(?: już)?(?=\s+nie\s+(?:zjadł|jadł|wypił|pił|ruszył|tkn))/giu,'').replace(/(\s)nie (?:ruszył|tkn[ęą]ł)([ae]m)(?![\p{L}])/giu,'$1nie zjadł$2');
+  t=t.replace(/\s(?:w końcu|jednak|ostatecznie|już|wcale)(?: już)?(?=\s+nie\s+(?:zjadł|jadł|wypił|pił|ruszył|tkn))/giu,'');
+  if(jw)t=t.replace(/(\s)nie (?:ruszył|tkn[ęą]ł)([ae]m)(?![\p{L}])/giu,'$1nie zjadł$2'); // w zwykłym posiłku „ryżu nie ruszyłem” to zero, a „nie zjadłem” trzy czwarte porcji (core/czastka.js)
   if(!jw)t=t.replace(/(^|[,.]\s*|\s(?:a|ale)\s+)([\p{L}]+ ze? [\p{L}]+)(?: (?:dziś|dzisiaj))? nie (?:zjadł|jadł|wypił|pił)[ae]m(?=$|[,.]|\s(?:a|i|ale|bo)\s)/giu,(m,a,x,i)=>i&&jedna(x)&&nz1(x)?'':m); // „…, surówki z marchewki już nie zjadłam”
   return t}
 

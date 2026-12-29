@@ -71,7 +71,7 @@ Kluski śląskie|140|2.7|0.1|32.6|250
 Pyzy z mięsem|159|6|4.8|23.1|250
 Knedle ze śliwkami|138|3.1|2.2|26.9|250
 Kluski na parze|258|7.7|4.8|45.9|200
-Łazanki z kapustą|113|3.8|4.5|14.4|300
+Łazanki z kapustą|113|3.8|4.5|14.4|350
 Makaron z serem i cukrem|168|8.6|3.6|25.2|300
 Makaron z truskawkami|129|3.4|3.3|22.1|300
 Ryż z jabłkami (zapiekany)|131|1.6|2.4|26|250
@@ -101,7 +101,7 @@ Pasta z tuńczyka|176|17.1|11|2.5|50
 Pasta z makreli|263|16.3|20.8|2|50
 Twarożek ze szczypiorkiem|117|12.3|5.8|3.7|100
 Sałatka śledziowa (pod pierzynką)|190|5.4|14.2|10.3|200
-Sałatka makaronowa z kurczakiem|162|9.4|7.9|13.8|300
+Sałatka makaronowa z kurczakiem|162|9.4|7.9|13.8|250
 Ziemniaki gotowane z koperkiem|104|1.7|2.5|19.3|250
 Puree ziemniaczane|103|1.9|3.1|17.4|200
 Ziemniaki opiekane|136|2.5|5|21.3|200
@@ -248,7 +248,7 @@ Kwaśnica|48|2.4|2.9|3.1|350
 Zupa owocowa|61|1|1.3|11.7|350
 Gazpacho|55|1.2|3.2|6.2|300
 Langosz|301|9.1|15.8|30.6|250
-Sałatka owocowa|63|0.8|0.2|16.4|200
+Sałatka owocowa|63|0.8|0.2|16.4|150
 Club sandwich|221|14|10.8|16|280
 Napoleonka|245|4.1|14.1|25.4|120
 Wuzetka|318|5|18.3|34.3|120

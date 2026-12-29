@@ -1,9 +1,9 @@
 /* PŁYTY: z historii treningów robi dyskografię. Bez DOM i bez losowości; z zewnątrz tylko lista ćwiczeń.
    Tytuł zależy tylko od tego treningu i wcześniejszych, więc nowa płyta nigdy nie zmienia tytułów starych. */
-import { zPamiecia } from './util.js?v=1.55.0';
-import { jp } from './trening.js?v=1.55.0';
+import { zPamiecia } from './util.js?v=1.56.0';
+import { jp } from './trening.js?v=1.56.0';
 
-import { CW } from './cwiczenia.js?v=1.55.0';
+import { CW } from './cwiczenia.js?v=1.56.0';
 
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
 const nz = zPamiecia(s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' '), 2000);
@@ -81,7 +81,10 @@ Wspięcia na palce|stojąc na krawędzi, pięty w górę i w dół`.split('\n').
 export const prosto = n => OPIS.get(nz(n)) || (nameRow(n) || [])[3] || '';
 // Odmiana z listy („Przysiad goblet”), którą skrót zlałby ze zwykłym ćwiczeniem („Przysiad”), zostaje pod pełną nazwą
 const OGOLNE = new Set(CW.slice(0, 45).map(n => (nameRow(n) || [])[2])), ODMIANA = new Set(CW.slice(45).filter(n => OGOLNE.has((nameRow(n) || [])[2])).map(nz));
-export const label = n => { const k = ODMIANA.has(nz(n)) ? null : nameRow(n); return k ? k[2] : String(n || 'Ćwiczenie').trim() };
+/** Nazwa ćwiczenia na liście. Skrót tylko ze słów, które są w pełnej nazwie („Ławka” z „Wyciskanie sztangi na ławce”). Inne słowa („Biceps hantlami” przy „Uginanie ramion z hantlami”)
+    wyglądały na jednym ekranie jak dwa ćwiczenia, bo otwarte ćwiczenie stoi tam pod pełną nazwą. */
+const rdz = s => s.toLowerCase().replace(/ą/g, 'a').replace(/ę/g, 'e').split(/[^a-ząćęłńóśźż0-9°-]+/).filter(x => x.length > 2).map(x => x.slice(0, 3));
+export const label = zPamiecia(n => { const k = ODMIANA.has(nz(n)) ? null : nameRow(n), p = String(n || 'Ćwiczenie').trim(), w = k && rdz(p); return k && rdz(k[2]).every(x => w.includes(x)) ? k[2] : p }, 2000);
 
 const BWX = /podciąganie|poręczach|dipy/;                       // masa ciała + dociążenie
 const CORE = /unoszenie nóg|kolan do klatki|russian twist|shoulder taps|plank/; // bez ciężaru liczą się powtórzenia

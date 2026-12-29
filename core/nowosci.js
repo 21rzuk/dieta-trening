@@ -2,7 +2,7 @@
    Przy każdej wersji, w której ktoś zobaczy coś nowego, dopisz tu wiersz (same poprawki błędów go nie potrzebują).
    v: wersja, k: klucz (dokąd prowadzi „Pokaż”, mówi NWG w ui/app.js; bez wpisu w NWG nie ma przycisku), g: grupa na liście,
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
-export const VER='1.55.0'; // porównuje ją ui/app.js (taSama)
+export const VER='1.56.0'; // porównuje ją ui/app.js (taSama)
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
   {v:'1.47.0',k:'rece',g:'trening',t:'Hantle na jedną rękę',o:'Przy rozpiętkach, wznosach bokiem i innych hantlach stoi teraz, że liczba to jeden hantel. Dawne wpisy zostają bez zmian.',w:'Trening › ćwiczenie z hantlami',b:'Pokaże się przy ćwiczeniu z hantlami'},
@@ -38,6 +38,8 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.56.0',k:'zegar',g:'trening',t:'Przerwa na cały ekran',o:'Stuknij czas przerwy, a odliczanie widać z drugiego końca sali. Drugie stuknięcie wraca do treningu.',w:'W treningu › czas przerwy'},
+  {v:'1.56.0',k:'sciagnij',g:'dieta',t:'Zamknij listę, ciągnąc ją w dół',o:'Tak samo każde okno, które wjeżdża z dołu. Krzyżyk działa dalej.',w:'Dodaj › góra listy'},
   {v:'1.55.0',k:'przenies',g:'dieta',t:'Zły posiłek albo dzień? Przenieś',o:'Stuknij zapisaną rzecz i wybierz inny posiłek albo „Wczoraj”. „Jutro” robi kopię.',w:'Dieta › zapisana rzecz',b:'Dodaj coś do dnia, a potem to stuknij'},
   {v:'1.55.0',k:'wagadn',g:'dieta',t:'Popraw wagę z innego dnia',o:'Wybierz ten dzień pod datą i przesuń liczbę. Zapisze się tam, a nie na dziś.',w:'Dieta › data u góry › dzień › Waga'},
   {v:'1.55.0',k:'spr',g:'dieta',t:'Mniej „sprawdź” na liście ze zdania',o:'Szlif pyta tylko tam, gdzie pomyłka zmieni dużo kalorii, i mówi, co sprawdzić. Stuknij liczbę gramów, żeby wpisać swoją.',w:'Dodaj › cały posiłek jednym zdaniem',q:'ryba, ziemniaki i surówka'},

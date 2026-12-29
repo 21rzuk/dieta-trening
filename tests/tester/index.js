@@ -101,7 +101,7 @@ async function przejdz(p,droga,m,dwa){m.slad=[];for(const krok of droga){m.slad.
     let c=await wez();const poKomunikacie=async trwa=>{m.czekanie=s;for(let i=0;i<14&&trwa();i++){await tel.krok(p,500);m.czekal=(m.czekal||0)+.5;c=await wez()}}; // czeka tyle, ile naprawdę trwa komunikat, najwyżej 7 s
     if(!c&&s!==s0)continue;if(!c&&(await p.evaluate(()=>__T.toast())).on)await poKomunikacie(()=>!c);if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania==='klawiatura'){await gotowe(p);c=await wez()}if(/^komunikat/.test(c.zaslania))await poKomunikacie(()=>/^komunikat/.test((c||{}).zaslania));if(!c)throw new Error(`nie ma ${s}`);if(c.zaslania)throw new Error(`${s} zasłania ${c.zaslania}`);if(!c.widac)m.przewiniecia++;
     if(typeof v==='number'){await p.evaluate(dx=>__T.ciag('',dx),v*12+Math.sign(v)*7);m.ruchy++;await tel.krok(p,400);continue}
-    if(v===undefined){if(dwa)await tel.dotknij(p,c.x,c.y,dwa);await tel.dotknij(p,c.x,c.y,640);m.ruchy++;continue}
+    if(v===undefined){if(dwa)await tel.dotknij(p,c.x,c.y,dwa,1);await tel.dotknij(p,c.x,c.y,640);m.ruchy++;continue}
     if(!c.ma){await tel.dotknij(p,c.x,c.y,640);m.ruchy++;if(!await p.evaluate(()=>document.activeElement===__T.ruszona))throw new Error(`${s} nie dostaje kursora`)}
     await p.evaluate(()=>__T.ruszona.select());await p.keyboard.type(v);m.znaki+=v.length;await tel.krok(p,1200)}}
 async function naCzas(E,O){const ktore=arg('zadanie','').split(',').filter(Boolean),kto=new Map(),oGodz=(id,h)=>{const k=id+h;if(!kto.has(k)){const o=O.find(x=>x.id===id);kto.set(k,h?{...o,now:new Date(o.now).setHours(h,0,0,0)}:o)}return kto.get(k)};

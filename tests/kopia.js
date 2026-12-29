@@ -67,7 +67,7 @@ const a=await nowy(S0),plik=await kopia(a.p),K=JSON.parse(fs.readFileSync(plik,'
 await a.c.close();
 
 // 8. starsze wersje: ich kopia wchodzi do nowej, a aktualizacja w tym samym telefonie niczego nie gubi
-const STARE=[['1.14.0','03ff1ca'],['1.22.3','c64a941'],['1.31.0','6459307'],['1.38.0','fc44f5f'],['1.44.0','aba7a1f'],['1.48.0','67601de'],['1.51.1','1c434a2'],['1.52.0','5408b40']];
+const STARE=[['1.14.0','03ff1ca'],['1.22.3','c64a941'],['1.31.0','6459307'],['1.38.0','fc44f5f'],['1.44.0','aba7a1f'],['1.48.0','67601de'],['1.51.1','1c434a2'],['1.52.0','5408b40'],['1.53.0','2e3eafb1']];
 if(!process.argv.includes('--bez-starych'))for(const[v,h]of STARE){const f=path.join(TMP,v);try{fs.mkdirSync(f);execFileSync('sh',['-c',`git -C "${R}" archive ${h} | tar -x -C "${f}"`],{stdio:['ignore','ignore','pipe']})}catch(e){console.log('pominięte '+v+': nie ma tej wersji w historii');continue}
   if(!fs.existsSync(path.join(f,'index.html'))){console.log('pominięte '+v+': nie ma tej wersji w historii');continue}
   root=f;const D=pelny({dni:200,treningi:80});if(v<'1.48')D.settings.promo=1;const x=await nowy(D);await W(x.p,900);const st=await stan(x.p),pl=await kopia(x.p),k=JSON.parse(fs.readFileSync(pl,'utf8'));await W(x.p,500);const przed=await stan(x.p);

@@ -54,7 +54,8 @@ module.exports=async function telefon({url,folder,start='',tekst=0,mala=0}){ // 
   T.odNowa=async p=>{await p.reload();await T.jest(p)}; // zamknięcie aplikacji i ponowne otwarcie, z tą samą pamięcią
   T.wroc=async p=>{await p.goto(URL0);await T.jest(p)};
   // czas aplikacji idzie o ms do przodu; to, co naprawdę trwa (plik z internetu, czytanie zdjęcia), dostaje tyle czasu, ile potrzebuje
-  T.krok=async(p,ms=640)=>{const od=Date.now();for(let i=0;i<1200;i++){const kreci=await p.evaluate(async ms=>{await __Z.idz(ms);return __T.kreci()},ms);if(!kreci&&!p.wToku.size)return;if(!kreci&&Date.now()-od>1e4){console.log(`${p.o.id}: bez odpowiedzi od 10 s, idę dalej: ${[...p.wToku].map(r=>r.url()).join(', ').slice(0,300)}`);p.wToku.clear();return}ms=20;await spij(kreci?50:5)}};
+  // coś się wczytywało: ekran stoi potem jeszcze 0,4 s. Bez tego palec trafiał w arkusz 20 ms po otwarciu, a aplikacja takiego stuknięcia celowo nie bierze (człowiek nie mógł jeszcze zobaczyć przycisku)
+  T.krok=async(p,ms=640)=>{const od=Date.now();for(let i=0;i<1200;i++){const kreci=await p.evaluate(async ms=>{await __Z.idz(ms);return __T.kreci()},ms);if(!kreci&&!p.wToku.size){if(!i||ms===400)return;ms=400;continue}if(!kreci&&Date.now()-od>1e4){console.log(`${p.o.id}: bez odpowiedzi od 10 s, idę dalej: ${[...p.wToku].map(r=>r.url()).join(', ').slice(0,300)}`);p.wToku.clear();return}ms=20;await spij(kreci?50:5)}};
   T.czytaj=async p=>JSON.parse(await p.evaluate(()=>{dispatchEvent(new Event('pagehide'));return localStorage['fit.v1']||'{}'})); // pagehide każe aplikacji od razu dopisać to, co czeka na zapis (suwaki), jak przy schowaniu jej do tła
   // prawdziwy dotyk w punkcie
   // rowno: czas idzie dokładnie o ms, także gdy coś się jeszcze wczytuje. Bez tego drugie szybkie stuknięcie wypadało po 400 ms zamiast po 120, a tak wolne ma już prawo wybrać coś nowego

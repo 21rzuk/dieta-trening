@@ -1,7 +1,7 @@
 /* PŁYTY: z historii treningów robi dyskografię. Bez DOM i bez losowości; z zewnątrz tylko lista ćwiczeń.
    Tytuł zależy tylko od tego treningu i wcześniejszych, więc nowa płyta nigdy nie zmienia tytułów starych. */
 
-import { CW } from './cwiczenia.js?v=1.51.1';
+import { CW } from './cwiczenia.js?v=1.52.0';
 
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
 const nz = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');

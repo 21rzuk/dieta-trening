@@ -8,7 +8,7 @@
    pasN to ten sam chwyt, tylko przezroczysty: leży na zwykłym polu z liczbą (duża liczba z − i +, serie w „Popraw serie”).
    hs-n (drgIn) to samo drgnięcie przy zwykłym przycisku: niewidoczny przełącznik leży na nim, a stuknięcie przechodzi na przycisk tuż przed hs-n.
    Safari po ruchu palca i tak wysyła z przełącznika kliknięcie, dlatego koniec dotyku po ruchu jest odwoływany: lista się przewija, nic się nie naciska. */
-import {lsGet,lsSet} from '../platform/store.js?v=1.52.0';
+import {lsGet,lsSet} from '../platform/store.js?v=1.53.0';
 const PX=12,SW='switch'in HTMLInputElement.prototype,fm=x=>String(Math.round(x*100)/100).replace('.',',');
 let K={},o=null,rz=0; // rz: numer rozpędu, każdy nowy dotyk go zatrzymuje
 const swi=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'';
@@ -17,11 +17,12 @@ export const pas=(k,v,u,at='')=>`<pas-n class="gr" data-k="${k}" ${at}>${swi()}<
 export const pasN=(k,at='')=>`<pas-n class="nbp" data-k="${k}" ${at} aria-hidden="true">${swi()}<b></b></pas-n>`;
 export const drgIn=()=>SW?`<hs-n class="hs">${swi()}</hs-n>`:'';
 /* Podpowiedź bez napisu: liczba z linijką sama kołysze się w bok i pokazuje po drodze krok więcej i krok mniej. Rusza tylko tam, gdzie ktoś właśnie patrzy: przy liczbie, która pojawiła się po jego stuknięciu
-   (porcja w miejscu „+”, dodany posiłek). Liczby, którą ktoś sam wpisał albo ustawił w arkuszu, nie rusza, bo wygląda to na błąd. Raz na otwarcie aplikacji, najwyżej trzy razy w ogóle, a po pierwszym przesunięciu nigdy więcej. Pokazane liczby to napis z CSS (data-w): wartość w polu i we wpisie stoi.
+   (porcja w miejscu „+”, dodany posiłek). Liczby, którą ktoś sam wpisał, powiedział albo ustawił w arkuszu, nie rusza, bo wygląda to na zmianę wpisu. Raz na otwarcie aplikacji, najwyżej trzy razy w ogóle, a po pierwszym przesunięciu nigdy więcej. Pokazane liczby to napis z CSS (data-w): wartość w polu i we wpisie stoi.
    fit.pas: ile razy była pokazana, 9 = ktoś już przesunął. Przy „ogranicz ruch” nie ma jej wcale. */
 let podp=0,pt=0,dot=0,recz=0;const wid=new Set(),sw=new Set(),swoje=new Set(),klucz=el=>el.dataset.k+'|'+(el.dataset.id||el.dataset.j||''); // wid: liczby już widziane, sw: nowe od ostatniego sprawdzenia, swoje: ustawione przez człowieka; recz: ostatni dotyk padł przy otwartym polu z liczbą
 const umie=()=>{podp=1;if(lsGet('fit.pas')!=='9')lsSet('fit.pas','9')},kcal=el=>el.parentNode&&el.parentNode.querySelector('.kc'),stoj=el=>{if(!el.classList.contains('kol'))return;el.classList.remove('kol');for(const b of[el.querySelector('b'),kcal(el)])if(b)delete b.dataset.w};
-function zaraz(el){const k=klucz(el);if(podp||!el.classList.contains('gr')||el.dataset.k==='kl')return;if(recz&&!wid.has(k))swoje.add(k);if(dot&&!swoje.has(k)&&(!wid.has(k)||el.closest('#sheet')))sw.add(k);wid.add(k);if(sw.size){clearTimeout(pt);pt=setTimeout(pokaz,600)}} // klocki mają swoje − i +
+export const swoja=k=>{swoje.add(k)}; // liczba, którą ktoś powiedział albo wpisał w zdaniu
+function zaraz(el){const k=klucz(el),c=K[el.dataset.k];if(podp||!el.classList.contains('gr')||el.dataset.k==='kl')return;if(recz&&!wid.has(k)||c&&c.sam&&c.sam(el))swoje.add(k);if(dot&&!swoje.has(k)&&(!wid.has(k)||el.closest('#sheet')))sw.add(k);wid.add(k);if(sw.size){clearTimeout(pt);pt=setTimeout(pokaz,600)}} // klocki mają swoje − i +
 function pokaz(){const n=+lsGet('fit.pas')||0,S=new Set(sw);sw.clear();if(podp||o||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(n>2){podp=1;return}
   for(const el of document.querySelectorAll('pas-n.gr')){if(!S.has(klucz(el)))continue;const q=el.getBoundingClientRect(),e=q.width&&q.top>=0&&q.bottom<=innerHeight&&document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);if(!e||!el.contains(e))continue; // zasłonięta arkuszem albo komunikatem się nie liczy
     let c=K[el.dataset.k];if(c&&c.of)c=c.of(el);const v=c&&c.val(el);if(!(v>0))continue;const b=el.querySelector('b'),st=c.st(v,el),W=[Math.floor(v/st+1e-9)*st+st,Math.ceil(v/st-1e-9)*st-st],kc=c.side&&kcal(el); // kalorie obok idą razem z liczbą, inaczej wygląda to na błąd

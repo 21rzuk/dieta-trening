@@ -9,23 +9,26 @@
 export const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),TAU=Math.PI*2;
 export class Pole{ // siatka kropek: każda ma promień r, prędkość v i cel t; sprężyna prowadzi r do t
   constructor(o){this.c=document.createElement('canvas');this.c.className=o.klasa;this.c.setAttribute('aria-hidden','true');Object.assign(this,{k:9,tl:.72,fale:[],W:0,H:0,n:0,raf:0,sy:0},o);this.x=this.c.getContext('2d')}
-  rozmiar(){const W=this.c.clientWidth,H=this.c.clientHeight,d=Math.min(3,devicePixelRatio||1);if(!W||!H)return false;if(W===this.W&&H===this.H)return true;
+  rozmiar(){const W=this.c.clientWidth,H=this.c.clientHeight,d=Math.min(this.pel?2:3,devicePixelRatio||1);if(!W||!H)return false;if(W===this.W&&H===this.H)return true;
     const K=Math.ceil(W/this.s),R=Math.ceil(H/this.s),n=K*R,r=new Float32Array(n),v=new Float32Array(n);
     for(let y=0;y<R;y++)for(let x=0;x<K;x++)r[y*K+x]=x<this.K&&y<this.R?this.r[y*this.K+x]:this.n?this.min:0; // zmiana rozmiaru zostawia kropki, które już były
-    Object.assign(this,{W,H,K,R,n,r,v,t:new Float32Array(n).fill(this.min),od:null});this.c.width=W*d;this.c.height=H*d;this.x.setTransform(d,0,0,d,0,0);return true}
+    Object.assign(this,{W,H,K,R,n,r,v,t:new Float32Array(n).fill(this.min),od:null});this.d=d;this.wsz=1;this.c.width=W*d;this.c.height=H*d;this.x.setTransform(d,0,0,d,0,0);return true}
   cel(f){if(!this.rozmiar())return;for(let y=0,i=0;y<this.R;y++)for(let x=0;x<this.K;x++,i++)this.t[i]=f(x,y,i);calm()?this.stan():this.ruszaj()}
   fala(x,y,m=1){if(calm()||!this.W)return;this.fale.push({x,y,m,t:performance.now()});if(this.fale.length>5)this.fale.shift();this.ruszaj()}
-  stan(){this.r.set(this.t);this.v.fill(0);this.rys(0)}
+  stan(){this.r.set(this.t);this.v.fill(0);this.wsz=1;this.rys(0)}
   ruszaj(){if(!this.raf){this.p=performance.now();this.raf=requestAnimationFrame(t=>this.klatka(t))}}
-  klatka(T){this.raf=0;if(!this.c.isConnected)return;const dt=Math.min(.034,Math.max(.004,(T-this.p)/1000));this.p=T;let zyje=0;const{r,v,t,n,od}=this,A=this.k*this.k*4,B=this.k*4*this.tl;
-    for(let i=0;i<n;i++){if(od&&T<od[i]){zyje=1;continue}const d=t[i]-r[i];if(d<.01&&d>-.01&&v[i]<.05&&v[i]>-.05){r[i]=t[i];v[i]=0;continue}v[i]+=(d*A-v[i]*B)*dt;r[i]+=v[i]*dt;zyje=1}
-    this.fale=this.fale.filter(f=>T-f.t<1100);this.rys(T);if(zyje||this.fale.length)this.raf=requestAnimationFrame(t=>this.klatka(t))}
-  rys(T){const{x:c,s,K,R,r,max,fale}=this,h=s/2;c.clearRect(0,0,this.W,this.H);c.fillStyle=this.kol;c.beginPath();
+  klatka(T){this.raf=0;if(!this.c.isConnected)return;const dt=Math.min(.034,Math.max(.004,(T-this.p)/1000));this.p=T;let zyje=0,x0=1e4,x1=-1,y0=1e4,y1=-1;const K=this.K;const{r,v,t,n,od}=this,A=this.k*this.k*4,B=this.k*4*this.tl;
+    for(let i=0;i<n;i++){if(od&&T<od[i]){zyje=1;continue}const d=t[i]-r[i];if(d<.01&&d>-.01&&v[i]<.05&&v[i]>-.05){if(r[i]===t[i]&&!v[i])continue;r[i]=t[i];v[i]=0}else{v[i]+=(d*A-v[i]*B)*dt;r[i]+=v[i]*dt;zyje=1}const x=i%K,y=(i-x)/K;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    this.fale=this.fale.filter(f=>T-f.t<1100);if(this.fale.length||this.falo)this.wsz=1;this.falo=this.fale.length;if(this.wsz||x1>=0)this.rys(T,x0,x1,y0,y1);if(zyje||this.fale.length)this.raf=requestAnimationFrame(t=>this.klatka(t))}
+  znaczki(){const M=this.max*1.5,b=Math.ceil(M*this.d)*2+2,n=Math.ceil(M*8)+1,a=document.createElement('canvas');a.width=b*n;a.height=b;const c=a.getContext('2d');c.fillStyle=this.kol;for(let i=0;i<n;i++){c.beginPath();c.arc(b*i+b/2,b/2,i/8*this.d,0,TAU);c.fill()}this.zn={a,b,d:this.d};return this.zn} // gotowe kropki co 1/8 px: na całym ekranie wklejanie jest dużo tańsze niż rysowanie tysięcy kół
+  rys(T,x0,x1,y0,y1){const{x:c,s,K,R,r,max,fale}=this,h=s/2,M=max*1.5,z=Math.ceil((M-h)/s);if(this.wsz){this.wsz=0;x0=y0=0;x1=K-1;y1=R-1} // rysuje się tylko prostokąt, w którym coś się rusza
+    const ax=Math.floor(x0*s+h-M-1),ay=Math.floor(y0*s+h-M-1),aw=Math.ceil((x1-x0)*s+2*M+3),ah=Math.ceil((y1-y0)*s+2*M+3);c.save();c.beginPath();c.rect(ax,ay,aw,ah);c.clip();c.clearRect(ax,ay,aw,ah);x0=Math.max(0,x0-2*z);y0=Math.max(0,y0-2*z);x1=Math.min(K-1,x1+2*z);y1=Math.min(R-1,y1+2*z);
+    const N=this.pel&&(this.zn&&this.zn.d===this.d?this.zn:this.znaczki()),nb=N&&N.b/N.d;c.fillStyle=this.kol;c.beginPath();
     const F=fale.map(f=>{const a=(T-f.t)/1000;return{x:f.x,y:f.y,R:a*520,m:f.m*Math.max(0,1-a/1.1)*max*.75}}).filter(f=>f.R>=0);
-    for(let y=0,i=0;y<R;y++)for(let x=0;x<K;x++,i++){let q=r[i];const X=x*s+h,Y=y*s+h;let dx=0,dy=0;
+    for(let y=y0;y<=y1;y++)for(let x=x0,i=y*K+x0;x<=x1;x++,i++){let q=r[i];const X=x*s+h,Y=y*s+h;let dx=0,dy=0;
       for(const f of F){const a=X-f.x,b=Y-f.y,d=Math.sqrt(a*a+b*b)||1,u=(d-f.R)/34;if(u>-2.4&&u<2.4){const g=Math.exp(-u*u)*f.m;q+=g;dx+=a/d*g*1.6;dy+=b/d*g*1.6}} // fala powiększa kropki i rozpycha je na boki
-      if(q<.15)continue;if(q>max*1.5)q=max*1.5;c.moveTo(X+dx+q,Y+dy);c.arc(X+dx,Y+dy,q,0,TAU)}
-    c.fill()}}
+      if(q<.15)continue;if(q>M)q=M;if(N){c.drawImage(N.a,Math.round(q*8)*N.b,0,N.b,N.b,X+dx-nb/2,Y+dy-nb/2,nb,nb);continue}c.moveTo(X+dx+q,Y+dy);c.arc(X+dx,Y+dy,q,0,TAU)}
+    if(!N)c.fill();c.restore()}}
 
 /* ---------- raster w czarnym pasie ---------- */
 const ras=new Pole({klasa:'ras',s:7,min:1,max:3.1,kol:'rgba(255,255,255,.2)'});let poz=0;
@@ -85,7 +88,7 @@ export const napis=(P,L,sr)=>{ // jak bardzo litery zakrywają każdą kropkę (
   const d=x.getImageData(0,0,c.width,c.height).data,m=new Float32Array(P.n);for(let y=0;y<P.R;y++)for(let X=0;X<P.K;X++){let s=0;for(let a=0;a<o;a++)for(let b=0;b<o;b++)s+=d[((y*o+a)*c.width+X*o+b)*4+3];m[y*P.K+X]=s/(255*o*o)}plansza={k,m};return m};
 export const zegarOn=()=>!!zeg;
 export function zegar(z,ox,oy){ // z(): {ms: ile zostało, len: cała przerwa, nast: następna seria}; ox, oy: skąd kropki wychodzą
-  if(zeg)return;const d=document.createElement('div'),P=new Pole({klasa:'zgp',s:innerWidth<340?7:8,min:.6,max:5.3,kol:'#fff',k:12,tl:.62});d.id='zeg';d.setAttribute('role','dialog');d.setAttribute('aria-label','Przerwa');
+  if(zeg)return;const d=document.createElement('div'),P=new Pole({klasa:'zgp',pel:1,s:innerWidth<340?7:8,min:.6,max:5.3,kol:'#fff',k:12,tl:.62});d.id='zeg';d.setAttribute('role','dialog');d.setAttribute('aria-label','Przerwa');
   d.innerHTML='<button class="zgx" aria-label="Zamknij zegar"></button><div class="zgn"><span></span><b></b></div><div class="zgd"><button data-a="restAdd">+30 s</button><button data-a="restSkip">Pomiń</button></div>';d.prepend(P.c);document.body.append(d);document.body.classList.add('zgo');
   zeg={d,P,z,s:null,fin:0};P.rozmiar();if(!calm()){const T=performance.now();P.od=new Float32Array(P.n);for(let y=0,i=0;y<P.R;y++)for(let x=0;x<P.K;x++,i++)P.od[i]=T+Math.hypot(x*P.s-ox,y*P.s-oy)*.55;P.r.fill(0);
     d.animate([{clipPath:`circle(0 at ${ox}px ${oy}px)`},{clipPath:`circle(130vmax at ${ox}px ${oy}px)`}],{duration:420,easing:'cubic-bezier(.4,0,.5,1)'})}

@@ -35,7 +35,7 @@ export function stos(id,serie){ // serie: [{w, r, rek}] w kolejności treningu
   c.onpointermove=e=>{if(!g.chw)return;const q=gdzie(e);g.chw.x=Math.max(0,Math.min(W,q.x));g.chw.y=Math.max(-30,Math.min(H,q.y));start()};c.onpointerup=c.onpointercancel=()=>{g.chw=null;start()}}
 
 /* ---------- nowy rekord ---------- */
-export function rekord(w,r,el){if(calm()||$('#rek'))return;const q=el&&el.getBoundingClientRect(),ox=q?q.left+q.width/2:innerWidth/2,oy=q?q.top+q.height/2:innerHeight,d=document.createElement('div'),P=new Pole({klasa:'zgp',s:8,min:0,max:5.3,kol:'#fff',k:12,tl:.62});d.id='rek';d.setAttribute('aria-hidden','true');d.append(P.c);
+export function rekord(w,r,el){if(calm()||$('#rek'))return;const q=el&&el.getBoundingClientRect(),ox=q?q.left+q.width/2:innerWidth/2,oy=q?q.top+q.height/2:innerHeight,d=document.createElement('div'),P=new Pole({klasa:'zgp',pel:1,s:8,min:0,max:5.3,kol:'#fff',k:12,tl:.62});d.id='rek';d.setAttribute('aria-hidden','true');d.append(P.c);
   const dol=Math.min(innerHeight,...[$('.set.nx'),$('#rest')].filter(e=>e&&!e.hidden).map(e=>e.getBoundingClientRect().top).filter(y=>y>innerHeight*.4));d.style.bottom=innerHeight-dol+'px'; // przyciski serii i przerwy zostają na wierzchu i działają cały czas
   document.body.append(d);P.rozmiar();
   const fala=()=>{const T=performance.now();P.od=new Float32Array(P.n);for(let y=0,i=0;y<P.R;y++)for(let x=0;x<P.K;x++,i++)P.od[i]=T+Math.hypot(x*P.s-ox,y*P.s-oy)*.42};

@@ -25,6 +25,11 @@ export function adopt(o){if(!o||typeof o!=='object')return false;o=wJezyku(o);S=
   delete S.settings.promo; // przełącznik cen z gazetek z wersji do 1.47.0
   fixS();return true}
 export const day=(k,make)=>S.days[k]||(make?(S.days[k]={id:k,items:[]}):{items:[]});
+/* Czy o tej godzinie pora na kolację. O 17 zwykle jeszcze obiad, chyba że ktoś o 17 wpisuje już raczej kolację albo obiadu nie jada (28 dni; godzinę wpisu mówi początek id z uid). */
+export const naKolacje=h=>{if(h!==17)return h>17;let o=0,k=0,n=0,b=0;const t=dk(new Date()),od=dk(new Date(Date.now()-28*864e5));
+  for(const[d,{items:L}]of Object.entries(S.days)){if(d>=t||d<od||!L.length)continue;n++;if(!L.some(i=>i.meal===1))b++;
+    const o17=m=>L.some(i=>{const x=new Date(parseInt(String(i.id).slice(0,8),36));return i.meal===m&&x>0&&x.getHours()===17&&dk(x)===d});if(o17(1))o++;if(o17(2))k++}
+  return k>o||n>2&&b*2>n};
 export const tot=items=>items.reduce((a,i)=>(a.kcal+=i.kcal||0,a.p+=i.p||0,a.f+=i.f||0,a.c+=i.c||0,a),{kcal:0,p:0,f:0,c:0});
 export const wsorted=()=>Object.values(S.workouts).sort((a,b)=>b.start-a.start);
 export const active=()=>Object.values(S.workouts).find(w=>!w.end);

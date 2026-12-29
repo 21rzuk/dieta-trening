@@ -1,8 +1,17 @@
-268.6 serwuję claude/project-thread-4mk3ha 3fa6116
-291.8 # ekran najmniejszy [375,667,2,"OS 18_7"]
-377.0 ŹLE  najmniejszy: lista PRZERWANE nie ma na ekranie: [data-a=add]
-386.5 ŹLE  najmniejszy: klawiatura PRZERWANE nie ma na ekranie: [data-a=add]
-432.6 ŹLE  najmniejszy: zegar PRZERWANE strona milczy: {"js":"return JSON.stringify((await (()=>{const b=[...document.querySelectorAll('.dk .btn')].find(b=>/start/i.test(b.textContent));b.id='st'})(...[]))??null)"}
-482.1 ŹLE  najmniejszy: zegar w tle PRZERWANE nie ma na ekranie: .set.nx [data-a=tick]
-502.4 ŹLE  najmniejszy: krążki PRZERWANE nie ma na ekranie: .fin [data-a=finish]
-504.6 # RAZEM 0 z 5, ŹLE: 5
+1642.9 serwuję claude/project-thread-4mk3ha c08b689
+1647.1 # rozgrzewka 0 [[30,120]] 1064 ms
+1649.2 # dotyk działa
+1655.7 # ekran najmniejszy [375,667,2,"OS 18_7"]
+1665.0 OK   najmniejszy: lista „Dodaj” otwarta {"on":true,"gora":53,"dol":667,"tx":"","sc":0,"max":527,"str":0,"W":375,"H":667,"ny":87}
+1666.3 OK   najmniejszy: krótkie pociągnięcie wraca na miejsce {"on":true,"gora":53,"dol":667,"tx":"","sc":0,"max":527,"str":0,"W":375,"H":667,"ny":87}
+1670.9 OK   najmniejszy: ruch w górę przewija listę {"on":true,"gora":53,"dol":667,"tx":"","sc":295,"max":527,"str":0,"W":375,"H":667,"ny":87}
+1672.3 ŹLE  najmniejszy: ruch w dół w środku listy przewija, a nie zamyka {"on":true,"gora":53,"dol":667,"tx":"","sc":295,"max":527,"str":0,"W":375,"H":667,"ny":87}
+1673.5 OK   najmniejszy: ściągnięcie w dół zamyka
+1673.9 OK   najmniejszy: strona pod spodem stoi [0,0]
+1674.6 OK   najmniejszy: otwarta drugi raz stoi tam, gdzie za pierwszym {"on":true,"gora":53,"dol":667,"tx":"","sc":0,"max":527,"str":0,"W":375,"H":667,"ny":87}
+1675.3 OK   najmniejszy: szybkie machnięcie zamyka
+1679.2 ŹLE  najmniejszy: klawiatura otwarta 0
+1681.2 ŹLE  najmniejszy: zegar PRZERWANE strona: Error Domain=WKErrorDomain Code=4 "A JavaScript exception occurred" UserInfo={WKJavaScriptExceptionLineNumber=0, WKJavaScriptExceptionMessage=TypeError: undefined is not an object (evaluating 'b.id='st''), WKJavaScriptExceptionColumnNumber=0, NSLocalizedDescription=A JavaScript exception occ
+1684.0 ŹLE  najmniejszy: zegar w tle PRZERWANE nie ma na ekranie: .set.nx [data-a=tick]
+1685.2 ŹLE  najmniejszy: krążki PRZERWANE nie ma na ekranie: .fin [data-a=finish]
+1686.5 # RAZEM 7 z 12, ŹLE: 5

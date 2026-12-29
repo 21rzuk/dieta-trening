@@ -1,0 +1,20 @@
+10.4 serwuję claude/wersja-1560 84e66a2
+29.2 WYNIK ikona | całość | PRZERWANE Command failed: xcrun simctl openurl 84580152-07FE-46A4-9F6A-F9B165C1FE69 http://localhost:8123/
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=60):
+Simulator device failed to open http://localhost:8123/.
+Operation timed out
+Underlying error (domain=NSPOSIXErrorDomain, code=60):
+	The operation couldn’t be completed. Operation timed out
+	Operation timed out
+
+212.0 WYNIK Safari | całość | PRZERWANE nie ma połączenia: palec
+215.5 RAZEM
+ikona | całość | PRZERWANE Command failed: xcrun simctl openurl 84580152-07FE-46A4-9F6A-F9B165C1FE69 http://localhost:8123/
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=60):
+Simulator device failed to open http://localhost:8123/.
+Operation timed out
+Underlying error (domain=NSPOSIXErrorDomain, code=60):
+	The operation couldn’t be completed. Operation timed out
+	Operation timed out
+
+Safari | całość | PRZERWANE nie ma połączenia: palec

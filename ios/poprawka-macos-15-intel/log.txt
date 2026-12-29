@@ -1,63 +1,11 @@
-5.6 serwuję main 3a990ec
-5.6 nowa wersja: 1.54.0
-21.0 serwuję claude/wersja-1520 5408b40
-21.0 --- 12. strona wczytana obok service workera
-22.2 serwuję claude/wersja-1520 5408b40
-173.5 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
-188.5 serwuję 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 2e3eafb
-435.6 WYNIK 12 | 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 1.53.0, strona bez service workera | [{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":61008},{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]}]
-519.7 WYNIK 12 | strona wczytana obok service workera | PRZERWANE Command failed: xcrun simctl openurl 84580152-07FE-46A4-9F6A-F9B165C1FE69 http://localhost:8123/
-An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=60):
-Simulator device failed to open http://localhost:8123/.
-Operation timed out
-Underlying error (domain=NSPOSIXErrorDomain, code=60):
-	The operation couldn’t be completed. Operation timed out
-	Operation timed out
-
-529.6 --- 13. przejście z 1.52.0 na poprawioną, Safari
-530.7 serwuję claude/wersja-1520 5408b40
-552.7 Error: Command failed: xcrun simctl openurl 84580152-07FE-46A4-9F6A-F9B165C1FE69 http://localhost:8123/
-An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=60):
-Simulator device failed to open http://localhost:8123/.
-Operation timed out
-Underlying error (domain=NSPOSIXErrorDomain, code=60):
-	The operation couldn’t be completed. Operation timed out
-	Operation timed out
-
-592.7 WYNIK 13 | przejście z 1.52.0 na poprawioną, Safari | PRZERWANE strona się nie zgłasza
-611.2 --- 14. przejście z 1.52.0 na poprawioną, z ikony
-612.4 serwuję claude/wersja-1520 5408b40
-750.7 napisy ekran początkowy 10:16@73,34 | Fitness@62,166 | Watch@154,167 | Contacts@247,166 | Preview@62,267 | Utilities@154,267 | UlTests-Runner@247,267 | Q Search@201,718 | Files@340,166 | Host@339,267
-805.6 napisy ekran początkowy 10:17@73,33 | Fitness@62,166 | Watch@154,167 | Contacts@247,166 | Preview@62,267 | Utilities@154,267 | UlTests-Runner@247,267 | Q Search@201,718 | Files@340,166 | Host@339,267
-825.5 napisy ekran początkowy Files@57,167 | er@5,267 | 10:18@72,34 | Q App Library@320,115 | Host@58,267 | Other@230,347
-844.7 napisy ekran początkowy 10:18@73,34 | Q App Library@199,116 | Other@108,348 |  System@293,347
-928.7 napisy menu 10:19@73,32 | DZIS@201,85 | 29 GRU H@199,116 | 1904@81,191 | KCAL DO CELU@81,224 | BIALKO@186,185 | Ttuszcz 0:/.70 g: Wegl.61 200:g@257,222 | 18 / 140 g@360,182 | SNIADANIE@62,322 | Skyr naturalny@82,375 | 96 kcal@325,329 | +@375,325 | 96@359,375 | 1111111@287,390 | + KOL@91,615 | Share@197,543 | Add to Bookmarks@247,585 | • Add Bookmark to...@233,627 | WAGA@41,677 | SNIA@103,676 | + New Tab@193,689 | New Private Tab@239,731 | DIET.@103,757 | Bookmarks@185,815 | All Tabs@301,814
-977.1 napisy udostępnij 10:20@72,34 | DZIS@201,85 | 29 GRU #@199,116 | 1904@81,191 | KCAL DO CELU@81,224 | BIALKO@186,185 | Ttuszcz 0:/.70 g: Wegl.6 / 200:g@257,223 | 18 / 140 g@360,182 | SNIADANIE@62,322 | Skyr naturalny@82,375 | 96 kcal@325,329 | 150,@287,373 | MIMIIH@286,390 | +@375,325 | 96@359,375 | Szlif@128,511 | localhost@142,531 | Options ›@158,570 | News@69,702 | Reminders@157,701 | More@246,701 | Copy@68,826 | Add to@156,825 | Bookmarks@157,842 | Add to@245,825 | Reading List@245,843 | More@333,825
-1005.3 napisy więcej 10:21@73,33 | Szlif@122,101 | localhost@137,121 | Options >@152,160 | News@63,291 | Reminders@154,291 | More@247,291 | Copy@63,416 | Add to@154,416 | Bookmarks@155,431 | Add to@246,415 | Add@338,416 | Reading List@251,431 | Bookmark to...@335,431 | # Add to Favorites@115,491 | Ed Find on Page@103,541 | Add to Home Screen@149,591 | Markup@97,663 | Print@90,712 | Edit Actions@200,775
-1107.7 napisy dodaj 10:22@74,33 | Add to Home Screen@201,112 | Add@353,112 | Szlifl@108,182 | http://localhost:8123/@170,233 | Open as Web App@87,320 | An icon will be added to your Home Screen so you can@185,359 | quickly access this website.@104,376 | "Szlif"@66,564 | e@102,613 | t@181,611 | У@220,616 | U@259,614 | i@300,610 | a@41,668 | S@82,668 | d@121,666 | f@162,663 | 9@200,670 | h@240,665 | J@278,667 | Z@82,721 | V@199,721 | b@240,719 | n@278,721 | 123@52,774
-1144.0 napisy ekran początkowy 10:23@73,34 | Maps@108,267 | Calendar@63,366 | Maps@61,467 | TUESDAY@256,115 | 29@248,139 | No Events Today@287,200 | Calendar@294,267 | Photos@154,367 | Reminders@247,367 | News@340,367 | Health@155,467 | Wallet@248,467 | Settings@340,468 | Q Search@201,718
-1158.8 napisy ekran początkowy 10:23@73,34 | Fitness@63,166 | Watch@154,167 | Contacts@247,166 | Preview@62,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,167 | Host@339,267
-1160.2 serwuję claude/wersja-1520 5408b40
-1164.2 zamknij: Command failed: xcrun simctl terminate 84580152-07FE-46A4-9F6A-F9B165C1FE69 com.apple.webapp
-An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
-Simulator device failed to terminate com.apple.webapp.
-found nothing to terminate
-Underlying error (domain=NSPOSIXErrorDomain, code=3):
-	The request to terminate "com.apple.webapp" failed. found nothing to terminate
-	found nothing to terminate
-
-1174.1 napisy ekran początkowy 10:24@73,34 | Maps@108,267 | Calendar@63,366 | Maps@61,467 | TUESDAY@256,115 | 29@248,139 | No Events Today@287,200 | Calendar@294,267 | Photos@154,367 | Reminders@247,367 | News@340,367 | Health@155,467 | Wallet@248,467 | Settings@340,468 | Q Search@201,718
-1187.3 napisy ekran początkowy 10:24@73,34 | Fitness@62,166 | Watch@154,167 | Contacts@247,166 | Preview@62,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,166 | Host@339,267
-1293.2 WYNIK 14 | przejście z 1.52.0 na poprawioną, z ikony | PRZERWANE strona się nie zgłasza
-1342.5 RAZEM
-12 | 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 1.53.0, strona bez service workera | [{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":61008},{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]}]
-12 | strona wczytana obok service workera | PRZERWANE Command failed: xcrun simctl openurl 84580152-07FE-46A4-9F6A-F9B165C1FE69 http://localhost:8123/
-An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=60):
-Simulator device failed to open http://localhost:8123/.
-Operation timed out
-Underlying error (domain=NSPOSIXErrorDomain, code=60):
-	The operation couldn’t be completed. Operation timed out
-	Operation timed out
-
-13 | przejście z 1.52.0 na poprawioną, Safari | PRZERWANE strona się nie zgłasza
-14 | przejście z 1.52.0 na poprawioną, z ikony | PRZERWANE strona się nie zgłasza
+1363.8 serwuję main d0c1647
+1363.8 nowa wersja: 1.55.0
+1365.2 serwuję claude/wersja-1520 5408b40
+1365.2 --- 12. strona wczytana obok service workera
+1365.9 serwuję claude/wersja-1520 5408b40
+1420.9 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+1430.8 serwuję 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 2e3eafb
+1492.9 WYNIK 12 | 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 1.53.0, strona bez service workera | [{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":false,"log":[],"ms":43614},{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":false,"log":[]}]
+1504.0 WYNIK 12 | następne otwarcie | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":false,"log":[],"ms":5199}
+1505.9 serwuję claude/wersja-1520 5408b40
+1628.0 WYNIK 12 | strona wczytana obok service workera | PRZERWANE strona milczy

@@ -12,14 +12,14 @@ module.exports=()=>{
   const txt=el=>(el.getAttribute('aria-label')||el.innerText||el.value||el.placeholder||'').replace(/\s+/g,' ').trim();
   const vis=el=>{if(el.checkVisibility&&!el.checkVisibility())return false; // zwinięte „details” ma wymiary, choć go nie widać
     const r=el.getBoundingClientRect(),c=getComputedStyle(el);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>.05};
-  const root=()=>$('#sdz')||(sheetOn()?$('#sheet'):document.body); // #sdz: ekran Sędziego przykrywa wszystko
+  const root=()=>$('#sdz')||$('#zeg')||(sheetOn()?$('#sheet'):document.body); // #sdz: ekran Sędziego, #zeg: zegar przerwy, przykrywają wszystko
   const ACT='button,[data-a],a[href],select,input,textarea,summary,.rg,pas-n:not(.nbp)';
   const list=()=>[...root().querySelectorAll(ACT)].filter(el=>!el.disabled&&vis(el)&&!(el.type==='range')&&!(el.closest('#toast')&&!$('#toast').classList.contains('on')));
   const sig=el=>el.dataset.a?`[${el.dataset.a}]`:el.id?'#'+el.id:el.dataset.f?`[seria ${el.dataset.f}]`:el.tagName.toLowerCase()+(typeof el.className==='string'&&el.className?'.'+el.className.trim().split(/\s+/)[0]:'');
   // Tytuł arkusza, który jest w kodzie („Ustawienia”, „Zamień: …”), to nazwa ekranu. Tytuł z nazwy produktu, posiłku albo ćwiczenia nie: „Jajko” i „Pizza” to ten sam arkusz porcji i sprawdza się go raz.
   const tytul=t=>{const K=window.__TYT||{cale:[],poczatki:[]},a=t.split(':')[0].trim(),b=a.replace(/ \d.*$/,'');if(/ \d+ z \d+$/.test(a))return'jedno po drugim';for(const x of[a,b])if(K.cale.includes(x))return x;const c=K.poczatki.filter(x=>t.startsWith(x)).sort((x,y)=>y.length-x.length)[0];if(c)return c.replace(/:? ?$/,'');
     const G=[['#q','Dodaj'],['[data-a=savePortion]','Porcja'],['[data-a=stTal]','Stół'],['[data-a=exSwap]','Ćwiczenie']].find(([s])=>$('#sheet').querySelector(s));if(G)return G[1];const e=$('#sheet').querySelector('.btn[data-a]:not([data-a=close]),[data-a]:not([data-a=close])');return e?sig(e):'inny'};
-  T.ekran=()=>{const h=$('#sheet .top h2');if($('#sdz'))return'Sędzia';if(sheetOn())return'Arkusz: '+(h&&h.textContent.trim()?tytul(h.textContent.trim()):$('#sheet .wel')?'Powitanie':'bez tytułu');
+  T.ekran=()=>{const h=$('#sheet .top h2');if($('#sdz'))return'Sędzia';if($('#zeg'))return'Zegar przerwy';if(sheetOn())return'Arkusz: '+(h&&h.textContent.trim()?tytul(h.textContent.trim()):$('#sheet .wel')?'Powitanie':'bez tytułu');
     const h1=$('#v h1');if(h1&&!h1.children.length)return h1.textContent.trim()+(document.querySelector('.set')?' (w trakcie)':''); // „Kalendarz” stoi pod zakładką „Dieta”, a sama Dieta i trening mają w tytule dzień albo zegar
     const t=$('#nav [aria-current=true]')||h1;return(t?t.textContent.trim():'?')+(document.querySelector('.set')?' (w trakcie)':'')};
   T.lista=()=>list().map((el,i)=>({i,a:el.dataset.a||'',s:el.dataset.s||'',tag:el.tagName,type:el.type||'',id:el.id||'',f:el.dataset.f||'',mode:el.inputMode||'',ro:!!el.readOnly,sig:sig(el),txt:txt(el).slice(0,60),

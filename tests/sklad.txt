@@ -406,3 +406,16 @@ zupa krem ze świeżych pomidorów i soczewicy z ryżem|zupa pomidorowa=400;ryz 
 roladki z kurczaka ze szpinakiem|piers z kurczaka pieczona=150;szpinak=100
 dwie roladki z indyka i ryż|filet z indyka=200;ryz bialy ugotowany=200
 rolada śląska z kluskami|zrazy wolowe zawijane=200;kluski slaskie=250
+# słowo z opisu to nie osobna rzecz (29 gru)
+mus malinowo-truskawkowy|mus jablkowy slodzony=100
+jogurt malinowo-truskawkowy i banan|jogurt naturalny=150;banan=120
+sok marchewkowo-jabłkowy|sok pomaranczowy=250
+sałatka i jogurt jako sos 100 g|salatka jarzynowa=150;jogurt naturalny=100
+pomidorki cherry, sałata i ogórek|pomidorki koktajlowe=100;salata=50;ogorek=150
+karczek z grilla z ziemniakami|karkowka pieczona=150;ziemniaki=250
+kaczka pieczona|kaczka ze skora pieczona=150
+puree z groszku|groszek zielony=200
+puree z masłem|puree ziemniaczane z mlekiem i maslem=100
+sok ze świeżych pomarańczy|sok pomaranczowy=250
+chleb pszenno-razowy z masłem|chleb pszenno-razowy=35;maslo=10
+naleśniki z ciasta orkiszowego z dżemem|nalesniki (same)=150;dzem=20

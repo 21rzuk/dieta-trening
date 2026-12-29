@@ -88,13 +88,13 @@ Kanapka z pastą z tuńczyka|218|9.9|11.8|18.3|180
 Martini (koktajl)|201|0.1|0|0.1|120
 Margarita (koktajl)|122|0.1|0.1|16.1|225
 Moscow mule|91|0|0|8.6|225
-Whiskey sour|123|0.1|0.1|16.1|225
+Whisky sour|123|0.1|0.1|16.1|225
 Daiquiri|119|0.1|0.1|15.6|225
 White Russian|181|2.1|7.9|11.2|225
 Old fashioned|164|0.2|0|6.1|180
 Taco|246|15.3|13.6|15.6|105
 Kanapka z nutellą|362|8|12.7|53.8|90
-Corn dog|250|8.6|12|27|88
+Corndog (parówka w cieście kukurydzianym)|250|8.6|12|27|88
 Scone|382|6.7|18.4|48.1|70
 Natto|211|19.4|11|12.7|50
 Pasta miso|198|12.8|6|25.4|15

@@ -87,13 +87,13 @@
 2710639|Martini (koktajl)|
 2710638|Margarita (koktajl)|
 2710645|Moscow mule|
-2710654|Whiskey sour|
+2710654|Whisky sour|
 2710630|Daiquiri|
 2710673|White Russian|
 2710646|Old fashioned|
 2708514|Taco|
 2707566|Kanapka z nutellą|
-2707044|Corn dog|
+2707044|Corndog (parówka w cieście kukurydzianym)|
 2707808|Scone|
 2707440|Natto|50
 2707439|Pasta miso|15

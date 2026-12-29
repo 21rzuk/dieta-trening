@@ -2,7 +2,7 @@
 // Liczy się, kiedy palec dotknął, a nie kiedy strona zdążyła to obsłużyć. Czas jest prawdziwy. node tests/zajeta-strona.js, serwer na 8123; URL0= inny adres.
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/';let fails=0;const ok=(c,t)=>{console.log((c?'ok   ':'FAIL ')+t);if(!c)fails++},wait=n=>new Promise(r=>setTimeout(r,n));
-const dz=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv',{timeZone:'Europe/Warsaw'})},days={},nie={};for(let n=-9;n<0;n++){nie[dz(n)]=1;days[dz(n)]={id:dz(n),weight:80,items:[['Owsianka na mleku',300,300],['Banan',120,107],['Skyr naturalny',150,96]].map(([name,g,kcal],i)=>({id:'i'+n+i,meal:0,name,g,kcal,p:5,f:3,c:20}))}}
+const dz=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv',{timeZone:'Europe/Warsaw'})},days={},nie={};for(let n=-9;n<0;n++){nie[dz(n)]=1;days[dz(n)]={id:dz(n),weight:80,items:[['Owsianka na mleku',300,300],['Banan',120,107],['Skyr naturalny',150,96]].map(([name,g,kcal],i)=>({id:'i'+n+i,meal:0,name,g,kcal,p:5,f:3,c:20}))}}days[dz(0)]={id:dz(0),weight:80,items:[]}; // zważone dziś, bo rano pasek zaczyna się od wagi
 const SEED=JSON.stringify({settings:{setup:1,kcal:2500,p:150,f:80,c:280,stol:nie},days,foods:{},routines:{},workouts:{},savedAt:1});
 (async()=>{const b=await chromium.launch({executablePath:CHROME}),errs=[];
  for(const[w,h]of[[320,568],[390,844]])for(const[zajeta,odstep,ma]of[[0,150,'dodaj'],[450,150,'dodaj'],[700,250,'dodaj'],[0,450,'porcja']]){

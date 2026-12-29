@@ -34,6 +34,8 @@ const Z=`0|to co wczoraj, tylko zamiast banana jabłko|Owsianka na mleku, Kawa z
 0|kawa bez mleka i cukru|Kawa czarna
 0|jak wczoraj ale kawa czarna|Owsianka na mleku, Banan, Kawa czarna
 0|jak wczoraj, ale kawa była zimna|Owsianka na mleku, Banan, Kawa z mlekiem
+0|owsianka na wodzie zamiast na mleku|=Owsianka na wodzie
+2|skończył się chleb, zjadłem jajecznicę|Jajecznica
 1|jak wczoraj, ale kurczak smażony|Ryż biały ugotowany, Surówka z marchewki, Pierś z kurczaka smażona=150
 1|jak wczoraj, ale kurczak był suchy|Pierś z kurczaka pieczona=150, Ryż biały ugotowany, Surówka z marchewki
 1|jak wczoraj ale więcej ryżu, 300 g|Pierś z kurczaka pieczona, Surówka z marchewki, Ryż biały ugotowany=300

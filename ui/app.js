@@ -1431,8 +1431,8 @@ const A={
   trPlus(){sheet('Nowy plan',`<div class="card"><button class="row" data-a="zpNew"><div>Powiedz albo wklej swój plan<small>jedno zdanie albo całe notatki</small></div>${IC.go}</button><button class="row" data-a="presets"><div>Gotowe plany<small>3 albo 4 dni w tygodniu, push, pull, legs</small></div>${IC.go}</button><button class="row" data-a="podSkan"><div>Plan z drugiego telefonu<small>zeskanuj kod, który ktoś Ci pokazuje</small></div>${IC.go}</button></div>`)},
   presets(){sheet('Gotowe plany',TR.gotowe(4))},
   addPack(d){const p=PACKS[+d.i],nowe=[],D=packD(p,Object.keys(S.routines).length?null:new Date().getDay()); // pierwszy plan zaczyna się dziś, następny trzyma swoje dni
-    p.days.forEach((x,i)=>{if(Object.values(S.routines).some(q=>same(q.name,x.name)))return;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,c:today(),name:x.name,...(x.d!=null?{d:D[i]}:{}),ex:x.ex.map(e=>({name:e[0],sets:e[1],reps:e[2]}))};put('routines',id);nowe.push(id)});
-    trSel=nowe[0]||(Object.values(S.routines).find(q=>same(q.name,p.days[0].name))||{}).id;klI=null;close();render();
+    const ma=x=>Object.values(S.routines).find(q=>same(q.name,x.name)||x.s&&same(q.name,x.s));p.days.forEach((x,i)=>{if(ma(x))return;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,c:today(),name:x.name,...(x.d!=null?{d:D[i]}:{}),ex:x.ex.map(e=>({name:e[0],sets:e[1],reps:e[2]}))};put('routines',id);nowe.push(id)});
+    trSel=nowe[0]||(ma(p.days[0])||{}).id;klI=null;close();render();
     toast(nowe.length?'Plan dodany: '+pl(nowe.length,'trening','treningi','treningów'):'Ten plan masz już na liście',nowe.length?()=>{for(const id of nowe)delete S.routines[id];persist();trSel=null;render()}:undefined)},
   zpNew(){zp={txt:'',dni:[],pom:[],fix:{},naz:{},wd:{},open:null};
     sheet('Nowy plan',`<label for="zpt">Powiedz, wpisz albo wklej plan</label><textarea id="zpt" rows="3" autocomplete="off" placeholder="np. poniedziałek: ława 4x6, przysiad 3x8"></textarea><div id="zpl"></div>`);zpDraw();

@@ -89,3 +89,17 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 1275.9 napisy ekran początkowy 10:23@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
 1284.1 WYNIK 14 | przejście 4 | [{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":12063},"jest 1.55.0 po 0 s",{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":8174}]
 1284.1 WYNIK 14 | udane przejścia z 1.52.0 na 1.55.0 | 3 z 4
+1288.1 RAZEM
+12 | 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 1.53.0, strona bez service workera | [{"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":71172},{"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]}]
+12 | następne otwarcie | {"ikona":false,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22118}
+12 | main 1.54.0, strona bez service workera | [{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":12909},{"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[]}]
+12 | następne otwarcie | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7091}
+13 | przejście 1 | [{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18856},"jest 1.54.0 po 69 s",{"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":11157}]
+13 | przejście 2 | [{"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":14234},"jest 1.54.0 po 0 s",{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":5634}]
+13 | przejście 3 | [{"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7133},"jest 1.54.0 po 0 s",{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":10927}]
+13 | udane przejścia z 1.52.0 na 1.54.0 | 3 z 3
+14 | przejście 1 | [{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":false,"log":[],"ms":11004},"jest 1.55.0 po 0 s",{"strona":"milczy","ms":94387}]
+14 | przejście 2 | [{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":13303},"jest 1.55.0 po 0 s",{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":7155}]
+14 | przejście 3 | [{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":18057},"jest 1.55.0 po 0 s",{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":5173}]
+14 | przejście 4 | [{"ikona":true,"ver":"1.55.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":12063},"jest 1.55.0 po 0 s",{"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":8174}]
+14 | udane przejścia z 1.52.0 na 1.55.0 | 3 z 4

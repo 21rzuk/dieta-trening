@@ -272,7 +272,8 @@ function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętoś
   const al=PLY.albumOf(w.id),prs=al?al.tracks.filter(t=>t.rec):w.ex.filter(e=>{const b=best(e.name,w.id),m=Math.max(0,...e.sets.filter(s=>!s.p&&num(s.w)>0).map(s=>e1(num(s.w),num(s.r))));return b>0&&m>b+.01});
   const wk=Object.values(S.workouts).filter(x=>x.end&&x.date>=monday()&&!x.kind).length,plan=Object.values(S.routines).filter(x=>x.d!=null).length,nx=nextPlan();wUndoFn=undo;
   const ts=w.ex.filter(e=>e.tr!=null&&e.sets.some(s=>!s.p)).map(e=>{const x=work(e);return{e,x,ok:!!x&&(e.why==='poprz'||hitT(x,e,ld(e.name)||0))&&!sily(w,e.name)}}),miss=ts.filter(t=>!t.ok);
-  const prev=wsorted().find(x=>x.end&&x.id!==w.id&&!x.imp&&!x.kind&&same(x.name,w.name)&&x.start<w.start),pv=prev&&prev.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0);
+  const zest=x=>[...new Set(x.ex.filter(e=>e.sets.length).map(e=>nz(e.name)))].sort().join('|'); // kg porównuje się tylko z treningiem z tych samych ćwiczeń
+  const prev=wsorted().find(x=>x.end&&x.id!==w.id&&!x.imp&&!x.kind&&same(x.name,w.name)&&x.start<w.start),pv=prev&&zest(prev)===zest(w)&&prev.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0);
   const pr=pv>0&&vol>0&&!ileNie(w)?r((vol/pv-1)*100):0,cmp=Math.abs(pr)>4?` O ${Math.abs(pr)}% ${pr>0?'więcej':'mniej'} kg niż „${esc(w.name)}” ${dshort(prev.date)}.`:'';
   sheet('Trening zapisany',`<div class="card"><div class="stat${bezC?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div><div><b class="num">${r(vol).toLocaleString('pl')}</b><span>kg razem</span></div></div><p class="cap">${wk?`Trening ${wk}${plan>=wk?' z '+plan:''} w tym tygodniu.`:''}${nx?' Następny: '+esc(nx)+'.':''}${cmp}${PAR.lezyT(w)}</p></div>`+restaT(w)+naukaT(w)+
     (ts.length?`<div class="card tr-ce" style="margin-top:10px"><div class="row"><div>Cele${miss.length?'':'<small>Następnym razem będą wyższe.</small>'}</div><b class="num" style="font-size:28px">${ts.length-miss.length}/${ts.length}</b></div>${miss.map(t=>`<div class="row"><div>${esc(t.e.name)}<small>cel ${tgo(t.e.name,{w:t.e.tw,r:t.e.tr,why:t.e.why})}, ${sily(w,t.e.name)?'zabrakło sił':'zrobione '+(t.x?tg(t.e.name,t.x.w,t.x.r):'nic')}</small></div></div>`).join('')}</div>`:'')+
@@ -1447,8 +1448,8 @@ const A={
   trPlus(){sheet('Nowy plan',`<div class="card"><button class="row" data-a="zpNew"><div>Powiedz albo wklej swój plan<small>jedno zdanie albo całe notatki</small></div>${IC.go}</button><button class="row" data-a="presets"><div>Gotowe plany<small>3 albo 4 dni w tygodniu, push, pull, legs</small></div>${IC.go}</button><button class="row" data-a="podSkan"><div>Plan z drugiego telefonu<small>zeskanuj kod, który ktoś Ci pokazuje</small></div>${IC.go}</button></div>`)},
   presets(){sheet('Gotowe plany',TR.gotowe(4))},
   addPack(d){const p=PACKS[+d.i],nowe=[],D=packD(p,Object.keys(S.routines).length?null:new Date().getDay()); // pierwszy plan zaczyna się dziś, następny trzyma swoje dni
-    p.days.forEach((x,i)=>{if(Object.values(S.routines).some(q=>same(q.name,x.name)))return;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,c:today(),name:x.name,...(x.d!=null?{d:D[i]}:{}),ex:x.ex.map(e=>({name:e[0],sets:e[1],reps:e[2]}))};put('routines',id);nowe.push(id)});
-    trSel=nowe[0]||(Object.values(S.routines).find(q=>same(q.name,p.days[0].name))||{}).id;klI=null;close();render();
+    const ma=x=>Object.values(S.routines).find(q=>same(q.name,x.name)||x.s&&same(q.name,x.s));p.days.forEach((x,i)=>{if(ma(x))return;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,c:today(),name:x.name,...(x.d!=null?{d:D[i]}:{}),ex:x.ex.map(e=>({name:e[0],sets:e[1],reps:e[2]}))};put('routines',id);nowe.push(id)});
+    trSel=nowe[0]||(ma(p.days[0])||{}).id;klI=null;close();render();
     toast(nowe.length?'Plan dodany: '+pl(nowe.length,'trening','treningi','treningów'):'Ten plan masz już na liście',nowe.length?()=>{for(const id of nowe)delete S.routines[id];persist();trSel=null;render()}:undefined)},
   zpNew(){zp={txt:'',dni:[],pom:[],fix:{},naz:{},wd:{},open:null};
     sheet('Nowy plan',`<label for="zpt">Powiedz, wpisz albo wklej plan</label><textarea id="zpt" rows="3" autocomplete="off" placeholder="np. poniedziałek: ława 4x6, przysiad 3x8"></textarea><div id="zpl"></div>`);zpDraw();
@@ -1864,7 +1865,7 @@ sladyInit({sheet,close:()=>close(),render,toast,dzien:dzienN,znak:IC.ok,zapisz:(
     return h&&h.ile>1&&h.d===pd(k).getDay()?[...C.sort((a,b)=>(b.n===h.name)-(a.n===h.name)),...R]:[...R,...C]},
   zapiszCar(c,k,m){const id=uid(),st=pd(k).getTime()+m*6e4;S.workouts[id]={id,kind:'cardio',name:c.name,date:k,start:st,end:st+c.min*6e4,min:c.min,ex:[]};put('workouts',id);return()=>del('workouts',id)},
   zapiszTr(k,id){const t=sladTr(k,id);if(!t)return()=>{};const x=TZ.nowyZapis(t.w,t.o);TZ.czysc();put('workouts',x.id);return()=>del('workouts',x.id)}});
-kartaInit({render,toast,gone,close,put,pokaz:tpzShow,znak:IC.ok});
+kartaInit({render,toast,gone,close,put,pokaz:tpzShow,szukaj:i=>{pick={edit:i};A.swapAny()},znak:IC.ok});
 przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Usuń',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Podwój',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}

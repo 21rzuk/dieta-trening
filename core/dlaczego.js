@@ -5,6 +5,7 @@ import {num,pd,shift} from './util.js?v=1.54.0';
 import {S,tot} from './state.js?v=1.54.0';
 import {MAIN,hitT,ld,work} from './trening.js?v=1.54.0';
 import {sily} from './niezrobione.js?v=1.54.0';
+import {MIESM} from './plyty.js?v=1.54.0';
 import {WZOD,zwyczaj} from './cele.js?v=1.54.0';
 const LZEJ=new Set(['lzej','poprz','przerwa','nowy']); // lżejszy trening i „ile dasz radę” nic nie mówią o tym, czy siła stoi
 const dni=(a,b)=>Math.round((pd(b)-pd(a))/864e5),sr=L=>L.reduce((a,x)=>a+x,0)/L.length,war=L=>{const m=sr(L);return L.reduce((a,x)=>a+(x-m)**2,0)/Math.max(1,L.length-1)};
@@ -39,7 +40,11 @@ export function fakty(w,od,P=PROG){ // wszystkie wyraźne różnice: [{k, ile, b
   if(Y>0)dod('przerwa',X,Y,Math.min(X/P.przerwa,X/(P.przerwaR*Y)));
   return o.sort((a,b)=>b.m-a.m)}
 const zaokr=(x,k)=>Math.round(x/k)*k,lp=x=>String(Math.round(x*10)/10).replace('.',','),tr=n=>n===1?'1 trening':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?n+' treningi':n+' treningów';
-export const zdanie=f=>f.k==='kcal'?`Od dwóch tygodni jesz ok. ${zaokr(f.ile,50)}\u00a0kcal mniej niż wtedy, gdy cele wychodziły.`:f.k==='bialko'?`Od dwóch tygodni jesz ok. ${zaokr(f.ile,5)}\u00a0g białka mniej niż wtedy, gdy cele wychodziły.`:
-  f.k==='waga'?`Od trzech tygodni waga spada ok. ${lp(f.ile)}\u00a0kg tygodniowo. Gdy cele wychodziły, ${f.bylo>=.15?`spadała ok. ${lp(f.bylo)}\u00a0kg`:f.bylo<=-.15?'rosła':'stała w miejscu'}.`:
-  f.k==='treningi'?`W ostatnich dwóch tygodniach ${f.ile?tr(f.ile):'ani jednego treningu'} przed dzisiejszym. Gdy cele wychodziły, było ok. ${Math.round(f.bylo)}.`:`Ostatnio między treningami minęło ${f.ile}\u00a0dni. Gdy cele wychodziły, najwyżej ${f.bylo}.`;
-export function dlaczego(w){const C=cele(w);if(!stoi(w,C))return'';const od=dobry(w,C),f=od&&fakty(w,od)[0];return f?zdanie(f):''} // jedno zdanie albo pusty tekst
+const mies=(od,d)=>{const m=x=>pd(x).getMonth(),s=m(shift(od,14));return MIESM[s===m(d)?m(od):s]}; // dobry okres nazywa miesiąc, w którym wypada jego środek, a gdy to bieżący miesiąc, ten, w którym się zaczął
+const jedz=(ile,j,od,d)=>`Z Diety: od dwóch tygodni jesz ok. ${ile}\u00a0${j} dziennie mniej niż ${mies(od,d)}, gdy cele wychodziły.`;
+export const zdanie=(f,od,d)=>f.k==='kcal'?jedz(zaokr(f.ile,50),'kcal',od,d)+' Przy chudnięciu tak bywa.':f.k==='bialko'?jedz(zaokr(f.ile,5),'g białka',od,d):
+  f.k==='waga'?`Od trzech tygodni waga spada ok. ${lp(f.ile)}\u00a0kg tygodniowo. Gdy siła rosła, ${f.bylo>=.15?`spadała ok. ${lp(f.bylo)}\u00a0kg`:f.bylo<=-.15?'rosła':'stała w miejscu'}.`:
+  f.k==='treningi'?`W ostatnich dwóch tygodniach ${f.ile?tr(f.ile):'ani jednego treningu'} przed dzisiejszym. Gdy siła rosła, było ok. ${Math.round(f.bylo)}.`:`Ostatnio między treningami minęło ${f.ile}\u00a0dni. Gdy siła rosła, najwyżej ${f.bylo}.`;
+/* Zdania o jedzeniu, białku i wadze są schowane: na dwóch próbach (29 gru 2026) 8 z 9 osób (modeli) czytało je jako „jedz więcej”, co na redukcji jest złą podpowiedzią. Liczenie zostaje, włącza je dopisanie 'kcal', 'bialko', 'waga'. */
+export const POKAZ=new Set(['treningi','przerwa']);
+export function dlaczego(w){const C=cele(w);if(!stoi(w,C))return'';const od=dobry(w,C),f=od&&fakty(w,od).find(x=>POKAZ.has(x.k));return f?zdanie(f,od,w.date):''} // jedno zdanie albo pusty tekst

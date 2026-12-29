@@ -159,6 +159,6 @@ Dead bug|Połóż się na plecach, ręce wyprostuj w stronę sufitu, ugięte kol
 Skręty tułowia na wyciągu*|Ustaw wyciąg na wysokości klatki, stań bokiem, uchwyt trzymaj oburącz na prostych rękach.|Obróć tułów razem z rękami w stronę przeciwną do wyciągu i wróć powoli.|ciągnięcie samymi rękami
 Przyciąganie kolan do klatki|Usiądź na brzegu ławki, dłonie oprzyj za sobą, nogi wyciągnij nad podłogą.|Przyciągnij kolana do klatki, a potem wyprostuj nogi bez stawiania ich.|kładzenie się do tyłu i machanie nogami
 `;
-export const VER='1.55.0'; // porównuje ją ui/app.js (taSama)
+export const VER='1.56.0'; // porównuje ją ui/app.js (taSama)
 export const JAK=new Map(T.trim().split('\n').map(w=>{let[n,u,r,b]=w.split('|');if(n.endsWith('*')){n=n.slice(0,-1);r+=' Potem druga strona.'}return[n,[u,r,b]]}));
 export const jak=nazwa=>JAK.get(String(nazwa||'').trim())||null; // [ustawienie, ruch, błąd] albo null, gdy ćwiczenie jest własne

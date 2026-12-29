@@ -57,11 +57,18 @@ ok(C.TXT.ciaza&&C.TXT.k800&&C.TXT.dolna&&!/[łl]eś\b|[łl]aś\b|\bsam[aio]?\b/.
  v=rv({w0:77.1,kgWk:-0.39,kcal:1680});ok(v.kind==='info','przegląd: dziennik bez kolacji (66% celu) nie obniża celu, choć waga spada jak w planie ('+v.kind+')');
  v=rv({w0:77.1,kgWk:0,kcal:1900});ok(v.kind==='propozycja','przegląd: dni z 75% celu się liczą, także z dwóch wpisów ('+v.kind+')');
  // powód zmiany, gdy samo tempo wagi jej nie tłumaczy (zgłoszenie testera z 23 gru: „spada o 0,4, a plan zakłada 0,4. Proponujemy mniej”)
- v=rv({w0:77.1,kgWk:-0.39,kcal:2100});let t=C.powod(v,2550);ok(v.kind==='propozycja'&&v.to<2550&&v.sr===2100&&/^ Jesz średnio 2100 kcal\. Przy 2550 waga (przestałaby spadać|spadałaby wolniej niż w planie), dlatego na razie proponujemy \d+\.$/.test(t),'powód: waga spada jak w planie, bo ktoś je mniej niż cel ('+t+')');
+ v=rv({w0:77.1,kgWk:-0.39,kcal:2100});let t=C.powod(v,2550);ok(v.kind==='propozycja'&&v.to<2550&&v.sr===2100&&/^ Jesz jednak średnio 2100 kcal, a nie 2550\. Przy 2550 waga (przestałaby spadać|spadałaby wolniej niż w planie), dlatego na razie proponujemy \d+\.$/.test(t),'powód: waga spada jak w planie, bo ktoś je mniej niż cel ('+t+')');
  v=rv({w0:77.1,kgWk:0,kcal:2550});ok(C.powod(v,2550)==='','powód: waga stoi, tempo tłumaczy zmianę, bez dopisku');
  v=rv({w0:77.1,kgWk:-0.39,kcal:2550});ok(C.powod(v,2550)==='','powód: tempo i cel się zgadzają, bez dopisku');
  v=rv({w0:77.1,kgWk:-0.75,kcal:2150});t=C.powod(v,2550);ok(v.kind==='bezzmian'&&t===' Jesz średnio 2150 kcal zamiast 2550, stąd różnica. Cel zostaje bez zmian.','powód: waga spada szybciej, bo ktoś je mniej, więc cel zostaje ('+v.kind+t+')');
  v=rv({w0:77.1,kgWk:-0.24,kcal:2550});t=C.powod(v,2550);ok(v.kind==='bezzmian'&&t===' To mała różnica, więc cel 2550 kcal zostaje bez zmian.','powód: mała różnica tempa ('+v.kind+t+')');
+ // ślepa próba z 29 gru: cel 2300, choć wzór daje 2550; waga spada jak w planie przy ok. 2200 kcal. Szlif mówił „przy 2300 spadałaby szybciej” i radził 2400, a przy 2300 spadałaby wolniej
+ const rc=(target,o)=>C.review({days:mk(o),today:T,since:T-40,prof:M,target,plannedRate:pl.rate});
+ v=rc(2300,{w0:77.1,kgWk:-0.39,kcal:2200});ok(pl.kcal===2550&&v.kind==='bezzmian'&&C.powod(v,2300)==='','przegląd: cel niższy od wzoru, waga zgodnie z planem, średnia blisko celu: nic nie proponujemy ('+v.kind+(v.to?' '+v.to:'')+')');
+ // propozycja nigdy nie oddala od tego, co wychodzi z wpisów, a zdanie „przy X waga…” zgadza się z tym samym wyliczeniem
+ {const zle=[];for(const target of[1900,2100,2300,2550,2800,3000])for(const kcal of[1800,2000,2200,2400,2600,2800])for(const kgWk of[-0.8,-0.6,-0.39,-0.2,0,0.2]){v=rc(target,{w0:77.1,kgWk,kcal});if(v.kind!=='propozycja')continue;
+   const id=C.kcalFor(v.obs,M.w,pl.rate,pl.bmr).kcal,t=C.powod(v,target),p=(target-v.obs)/1100;if(Math.abs(v.to-id)>Math.abs(target-id)||/szybciej/.test(t)&&p>=v.plannedKgWk||/wolniej|przestałaby/.test(t)&&p<=v.plannedKgWk)zle.push([target,kcal,kgWk,v.to,id,t])}
+  ok(!zle.length,'przegląd: 216 układów celu, jedzenia i tempa, propozycja zawsze bliżej tego, co wychodzi z wpisów, i zdanie zgodne z liczbą'+(zle.length?' ('+zle.length+': '+zle[0]+')':''))}
  // symulacja z 21 gru: literówka w jedzeniu, cel na dolnej granicy, cel idzie za masą
  const dd=mk({w0:77.1,kgWk:-0.39,kcal:2550});dd[25].kcal=25000;v=C.review({days:dd,today:T,since:T-40,prof:M,target:2550,plannedRate:pl.rate});
  ok(v.kind==='bezzmian','przegląd: jeden dzień 25000 kcal to literówka, cel bez zmian ('+v.kind+(v.to?' '+v.to:'')+')');

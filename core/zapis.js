@@ -2,7 +2,7 @@
    Dzień i trening zamieniają się w tekst raz i czekają gotowe, a zapis tylko składa je z tym, co się zmieniło. Dzięki temu po roku wpisów stuknięcie zapisuje się tak samo szybko jak pierwszego dnia.
    Litery spoza ASCII idą jako \uXXXX. Safari i Chrome trzymają taki tekst po jednym bajcie na znak zamiast po dwóch, więc w limicie strony (5 MB na iPhonie) mieści się dwa razy więcej. Czyta to zwykłe JSON.parse, także starsze wersje.
    Kto zmienia dzień albo trening, woła put (platform/store.js), a ono zmien(). Tekst rzeczy zmienionej po cichu zostałby stary, dlatego niezgodne() porównuje gotowe teksty z prawdą: na komputerze po każdym zapisie, w telefonie przy wyjściu w tło.
-   Bez DOM, bez localStorage. node tests/zapis.js */
+   Bez DOM, bez localStorage. node tests/zapis-kawalki.js */
 const DUZE=['days','workouts'];
 const gotowe=new Map(DUZE.map(k=>[k,new WeakMap])); // wpis -> jego tekst
 const KO=typeof TextEncoder==='function'?new TextEncoder:null,DE=typeof TextDecoder==='function'?new TextDecoder('latin1'):null;

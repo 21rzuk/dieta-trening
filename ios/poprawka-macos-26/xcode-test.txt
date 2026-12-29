@@ -21,3 +21,17 @@ Test Case '-[UITests.Pilot testPilot]' started.
     t =     1.20s     Launch pl.szlif.test.Host
     t =    10.70s         Setting up automation session
     t =    12.66s         Wait for pl.szlif.test.Host to idle
+    t =   506.79s Pressing Home button
+    t =   665.71s Pressing Home button
+    t =   687.72s Pressing Home button
+    t =   732.67s Pressing Home button
+    t =   759.96s Pressing Home button
+    t =   871.82s Pressing Home button
+    t =   919.06s Pressing Home button
+    t =   960.09s Pressing Home button
+    t =   983.71s Pressing Home button
+    t =  1030.31s Pressing Home button
+    t =  1070.62s Pressing Home button
+    t =  1097.60s Pressing Home button
+    t =  1135.56s Pressing Home button
+    t =  1168.62s Pressing Home button

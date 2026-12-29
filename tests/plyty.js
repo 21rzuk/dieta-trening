@@ -24,7 +24,7 @@ ok(/Płyta 12/.test(await p.locator('#sheet .lpb').textContent()),'po treningu o
 ok((await p.locator('#sheet').textContent()).replace(/\u00a0/g,' ').includes('90 × 5'),'nowy rekord z wynikiem');
 ok(!urls.some(u=>/tasma\.js|bit11/.test(u)),'muzyka nie pobiera się bez „Graj”');
 // cofnięcie i ponowne zakończenie: ten sam numer
-await p.click('[data-a=wUndo]');await p.locator('[data-a=finish]').first().click();await p.waitForSelector('#sheet .lp canvas');
+await p.click('[data-a=wUndo]');await p.waitForTimeout(600);await p.locator('[data-a=finish]').first().click();await p.waitForSelector('#sheet .lp canvas'); // „Zakończ” stoi tam, gdzie przed chwilą „Wróć do treningu”: blokada drugiego stuknięcia puszcza po pół sekundy
 ok(/Płyta 12/.test(await p.locator('#sheet .lpb').textContent()),'po „Cofnij zakończenie” numer się nie zmienia');
 // brak sieci: zrozumiały komunikat, potem da się spróbować jeszcze raz
 net=false;await tap('.gpl');await p.waitForFunction(()=>/internetu/.test(document.querySelector('#toast').textContent),null,{timeout:15000});ok(true,'bez sieci przy pierwszym „Graj”: komunikat');

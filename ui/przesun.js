@@ -6,6 +6,7 @@
    Bez drgnięcia na iPhonie: przełącznik, który drga, zabiera przewijanie i stuknięcia (patrz ui/pas.js), a wiersz zajmuje cały ekran.
    Pola powstają dopiero przy ruchu palca. przesInit({l:{html,go(id,x,y),out}, r:{...}}): out = wiersz wyjeżdża za ekran i zwija się przed go; bez out go działa od razu,
    a wiersz narysowany od nowa wraca z miejsca, w którym był stary. */
+import {pyl} from './ruch2.js?v=1.51.1';
 const SZ=92,DRUGI=44,W0=.024; // szerokość odsłoniętego pola, droga drugiego przesunięcia, sztywność sprężyny (1/ms)
 let K={},g=null,ot=null; // g: trwający gest, ot: odsłonięty wiersz {el,s}, s = -1 w lewo, 1 w prawo
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,tx=x=>`translateX(${x}px)`;
@@ -28,6 +29,7 @@ function wykonaj(el,s,x,y,v=0){const k=K[s<0?'l':'r'],id=el.dataset.id;if(el.cla
   if(!k.out){const od=gdzie(el);znak(el);k.go(id,x,y);const n=el.isConnected?el:[...document.querySelectorAll('prz-n')].find(e=>e.dataset.id===id);if(!n)return;
     if(n!==el){pola(n);ustaw(n,od)}jedz(n,0,Math.min(0,v*s)*s);return}
   el.classList.add('kon');znak(el,1);if(calm())return k.go(id,x,y);
+  if(s<0&&pyl(el,()=>k.go(id,x,y)))return;
   const T=jedz(el,s*el.offsetWidth,s*Math.max(1.4,v*s)),h=el.offsetHeight,zw=T*.45;el.animate([{height:h+'px'},{height:'0px'}],{duration:210,delay:zw,easing:'cubic-bezier(.3,0,.15,1)',fill:'both'});setTimeout(()=>k.go(id,x,y),zw+210)}
 /* pokaz z „Co nowego”: wiersz sam odsłania najpierw jedno, potem drugie pole. Dotyk w dowolnym miejscu go kończy, a niczego nie usuwa ani nie podwaja. */
 let nrP=0;

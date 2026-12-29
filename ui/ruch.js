@@ -6,8 +6,8 @@
    Do tego kalorie lecą z wiersza do koła (kcal) i sztanga, na którą wskakują krążki (sztanga).
    Kropki liczą się tylko wtedy, gdy coś się rusza: w spoczynku nie ma ani jednej klatki. Przy „ogranicz ruch” wszystko stoi od razu w stanie końcowym.
    Moduł nie zna stanu aplikacji: poziomy i napisy dostaje od ui/app.js. */
-const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),TAU=Math.PI*2;
-class Pole{ // siatka kropek: każda ma promień r, prędkość v i cel t; sprężyna prowadzi r do t
+export const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),TAU=Math.PI*2;
+export class Pole{ // siatka kropek: każda ma promień r, prędkość v i cel t; sprężyna prowadzi r do t
   constructor(o){this.c=document.createElement('canvas');this.c.className=o.klasa;this.c.setAttribute('aria-hidden','true');Object.assign(this,{k:9,tl:.72,fale:[],W:0,H:0,n:0,raf:0,sy:0},o);this.x=this.c.getContext('2d')}
   rozmiar(){const W=this.c.clientWidth,H=this.c.clientHeight,d=Math.min(3,devicePixelRatio||1);if(!W||!H)return false;if(W===this.W&&H===this.H)return true;
     const K=Math.ceil(W/this.s),R=Math.ceil(H/this.s),n=K*R,r=new Float32Array(n),v=new Float32Array(n);
@@ -42,6 +42,7 @@ addEventListener('resize',()=>{if(ras.c.isConnected)poziom(poz)});
    przed() zapamiętuje dzień sprzed rysowania, po() porównuje. Zmienia się tylko obraz: w kodzie strony od razu stoi prawdziwa liczba, a gdy leci arkusz „Dodaj”, wszystko czeka, aż go nie ma. */
 let palec=null,lot=0;addEventListener('pointerup',e=>{palec={x:e.clientX,y:e.clientY,t:performance.now()}},true);
 export const czeka=()=>{const k=start&&$('#v .ring');return k&&k.getBoundingClientRect().bottom>40?1250:0}; // ile poczekać z przewijaniem, żeby było widać lot
+let pomin=()=>false;export const pominInit=f=>{pomin=f}; // produkt złożony z kropek nie leci drugi raz
 let start=null; // stan sprzed pierwszej niepokazanej zmiany
 const zbierz=()=>{const k=$('#v .ring');if(!k)return null;const c=k.querySelectorAll('circle')[1],b=k.querySelector('b.num'),u=$('#v .mac u');return{l:b?+b.textContent:null,d:c?parseFloat(c.getAttribute('stroke-dasharray')):0,u:u?parseFloat(u.style.width):0,ids:new Set([...document.querySelectorAll('#v prz-n')].map(e=>e.dataset.id))}};
 export function przed(klucz){if(calm()){start=null;return}if(start&&start.klucz===klucz)return;const z=zbierz();start=z&&{...z,klucz}}
@@ -49,7 +50,7 @@ export function po(klucz){if(!start)return;if(start.klucz!==klucz||!$('#v .ring'
 new MutationObserver(()=>{if(start&&!$('#shade').classList.contains('on'))setTimeout(graj,60)}).observe($('#shade'),{attributes:true,attributeFilter:['class']});
 function graj(){const s=start;start=null;if(!s)return;const z=zbierz(),k=$('#v .ring');if(!z||!k||z.d===s.d&&z.l===s.l&&z.u===s.u)return;
   const c=k.querySelectorAll('circle')[1],b=k.querySelector('b.num'),u=$('#v .mac u'),nr=++lot,C=c&&c.getAttribute('stroke-dasharray').split(' ')[1],R=k.getBoundingClientRect();
-  const nowe=[...document.querySelectorAll('#v prz-n')].filter(e=>!s.ids.has(e.dataset.id)).slice(0,5),L=R.bottom>40?nowe:[];
+  const nowe=[...document.querySelectorAll('#v prz-n')].filter(e=>!s.ids.has(e.dataset.id)&&!pomin(e.dataset.id)).slice(0,5),L=R.bottom>40?nowe:[];
   const rys=p=>{if(c)c.setAttribute('stroke-dasharray',(s.d+(z.d-s.d)*p)+' '+C);if(u)u.style.width=s.u+(z.u-s.u)*p+'%';if(b&&s.l!=null)p<1?b.dataset.w=Math.round(s.l+(z.l-s.l)*p):delete b.dataset.w};
   const licz=()=>{if(nr!==lot||!k.isConnected)return;const t0=performance.now(),T=620;const f=t=>{if(nr!==lot||!k.isConnected)return;const x=Math.min(1,Math.max(0,(t-t0)/T));rys(1-Math.pow(1-x,4));if(x<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
   rys(0);if(!L.length){licz();if(z.d<s.d)falaZ(k,.5);return}
@@ -78,9 +79,9 @@ export function podnies(ei){ // zapisana seria: sztanga idzie w górę i spada, 
 /* ---------- przerwa na cały ekran ----------
    Telefon leży na ławce, a czas widać z drugiego końca sali. Minuty nad sekundami, a poniżej minuty same sekundy. Koniec przerwy: kropki rosną, aż ekran jest biały, i stoi na nim następna seria. */
 let zeg=null,plansza=null;
-const napis=(P,L)=>{ // jak bardzo litery zakrywają każdą kropkę (0–1); L: wiersze tekstu
-  const k=L.join('|')+P.W+'x'+P.H;if(plansza&&plansza.k===k)return plansza.m;const o=3,c=document.createElement('canvas');c.width=P.K*o;c.height=P.R*o;const x=c.getContext('2d',{willReadFrequently:true}),W=c.width,H=c.height*.7,y0=c.height*.05,wys=H/L.length;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='alphabetic';
-  L.forEach((t,i)=>{x.font='400 100px Anton,Impact,sans-serif';const m=x.measureText(t.replace(/\d/g,'0')),q=x.measureText('0'),h=q.actualBoundingBoxAscent,z=Math.min(W*.9/m.width,wys*.9/h);x.font=`400 ${100*z}px Anton,Impact,sans-serif`;x.fillText(t,W/2,y0+wys*i+(wys+h*z)/2)});
+export const napis=(P,L,sr)=>{ // jak bardzo litery zakrywają każdą kropkę (0–1); L: wiersze tekstu
+  const k=L.join('|')+P.W+'x'+P.H;if(plansza&&plansza.k===k)return plansza.m;const o=3,c=document.createElement('canvas');c.width=P.K*o;c.height=P.R*o;const x=c.getContext('2d',{willReadFrequently:true}),W=c.width,H=c.height*(sr?.6:.7),y0=c.height*(sr?.2:.05),wys=H/L.length;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='alphabetic';
+  L.forEach((t,i)=>{x.font='400 100px Anton,Impact,sans-serif';const m=x.measureText(sr?t:t.replace(/\d/g,'0')),q=x.measureText('0'),h=q.actualBoundingBoxAscent,z=Math.min(W*.9/m.width,wys*.9/h);x.font=`400 ${100*z}px Anton,Impact,sans-serif`;x.fillText(t,W/2,y0+wys*i+(wys+h*z)/2)});
   const d=x.getImageData(0,0,c.width,c.height).data,m=new Float32Array(P.n);for(let y=0;y<P.R;y++)for(let X=0;X<P.K;X++){let s=0;for(let a=0;a<o;a++)for(let b=0;b<o;b++)s+=d[((y*o+a)*c.width+X*o+b)*4+3];m[y*P.K+X]=s/(255*o*o)}plansza={k,m};return m};
 export const zegarOn=()=>!!zeg;
 export function zegar(z,ox,oy){ // z(): {ms: ile zostało, len: cała przerwa, nast: następna seria}; ox, oy: skąd kropki wychodzą

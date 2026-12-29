@@ -7,3 +7,5 @@ Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji 
 ## Ruch
 
 `ui/ruch.js`: kropki z czarnego pasa to tablica na `<canvas>`, a nie wzór w CSS. Na Diecie ich poziom pokazuje, ile dnia jest zjedzone, w przerwie ile jej zostało, a po stuknięciu w czas układają się w cyfry na cały ekran (`RU.zegar`). Kalorie nowych produktów lecą do koła (`RU.przed` i `RU.po` w `render`), a sztanga w bieżącym ćwiczeniu zakłada krążki razem z kołem ciężaru (`RU.zaloz`). W spoczynku nic się nie liczy, a przy „Ogranicz ruch” wszystko stoi od razu w stanie końcowym.
+
+`ui/ruch2.js`: krążki z całego treningu spadające na stos w podsumowaniu (jedna seria to jeden krążek), rekord ułożony z kropek nad pulpitem serii, usunięty produkt rozsypany w kropki i złożony z powrotem po „Cofnij”, arkusz ściągany palcem w dół oraz kreska pod zakładką. Rekord nie może zasłaniać przycisków serii: kto odhacza szybko, trafiałby w niego zamiast w ptaszek.

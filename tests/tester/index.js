@@ -145,8 +145,9 @@ function koniec(c){fs.mkdirSync(OUT,{recursive:true});if(!RAZEM)fs.writeFileSync
   if(c.bezWpisu.length&&E.length)console.log(`Pola bez własnego tekstu w wpisy.js (dostały 100 albo „test”): ${c.bezWpisu.join(', ')}`);
   if(nieznane.length)console.log(`Przyciski, do których tester nie dotarł (${nieznane.length} z ${c.istnieje.length}): ${nieznane.join(', ')}`);
   if(c.urwane.length)console.log(`Niesprawdzone drogi (${c.urwane.length}): ${c.urwane.slice(0,8).join(' | ')}`);
+  const zerwane=c.urwane.filter(u=>!u.includes('zabrakło czasu')).length,niepelny=E.length&&zerwane>Math.max(10,(c.akcje-c.losowych)/20);if(niepelny)console.log(`UWAGA: ${zerwane} dróg się nie powtórzyło, wynik jest niepełny. Najczęściej to usterka testera, a nie aplikacji.`);
   console.log(`\nSzlif ${c.wersja}: błędy ${w.liczby.blad}, niewygody ${w.liczby.niewygoda}, drobiazgi ${w.liczby.drobiazg}. ${E.length?`${E.length} ekranów i ${c.akcje-c.losowych} stuknięć ekran po ekranie, `:''}${c.losowych?c.losowych+' losowych, ':''}${c.sekundy} s.`+(baza?` Nowe od ${baza.wersja}: ${lista.filter(z=>z.nowe).length}${calosc?', zniknęło: '+zniklo.length:''}.`:''));
-  process.exit(lista.some(z=>z.rodzaj==='blad'&&(z.nowe||!baza))?1:0)}
+  process.exit(niepelny||lista.some(z=>z.rodzaj==='blad'&&(z.nowe||!baza))?1:0)}
 
 if(RAZEM)koniec(scal(RAZEM.split(',').map(f=>JSON.parse(fs.readFileSync(path.join(f,'czesc.json'),'utf8')))));
 else (async()=>{

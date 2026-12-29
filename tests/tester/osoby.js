@@ -25,7 +25,7 @@ module.exports=function osoby(now){
     {id:'dieta',opis:'Tylko liczy kalorie, 30 dni wpisów, pisze na klawiaturze iPhone’a',ekran:[402,874],iphone:336,tryb:'light',stan:{settings:{...cel},days:jedzenie(30),favs:{}}},
     {id:'wszystko',opis:'Dieta i trening od pół roku, duży iPhone, cel ze wzoru, tryb ciemny',ekran:[430,932],iphone:346,tryb:'dark',
       stan:{settings:{...cel,promo:1,band:[2350,2650],pr:[140,180],prof:{goal:'red',sex:'M',by:1995,h:180,act:'troche',tr:4,at:D(-40)}},days:jedzenie(60,['dlugi','twarog']),routines:plany(),workouts:{...treningi(24),...basen(6)}}},
-    {id:'balagan',opis:'Bałagan w danych: stary zapis, puste pola, trening niezakończony wczoraj, mały ekran, klawiatura iPhone’a i brak zgody na aparat',ekran:[375,667],iphone:304,tryb:'light',aparat:false,
+    {id:'balagan',opis:'Bałagan w danych: stary zapis, puste pola, trening niezakończony wczoraj, mały ekran, klawiatura iPhone’a i brak zgody na aparat i schowek',ekran:[375,667],iphone:304,tryb:'light',aparat:false,schowek:false,
       stan:{settings:{kcal:2000},days:{[D(-1)]:{id:D(-1),items:[{id:'b1',meal:0,name:'Zupa',g:0,kcal:300},{id:'b2',meal:1,name:'Kotlet <b>mamy</b> & "reszta"',g:200,kcal:500,p:30,f:20,c:20}]},[D(-3)]:{id:D(-3),items:[],weight:81}},
         routines:{x:{id:'x',name:'Bardzo długa nazwa planu treningowego na poniedziałek i czwartek',ex:[{name:'Moje własne ćwiczenie na maszynie w rogu siłowni',sets:'3',reps:'10'},{name:'Plank',sets:3,reps:''}]}},
         workouts:{z:{id:'z',date:D(-1),start:T(-1,17),name:'Góra A',ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'80',r:'8',done:true,t:T(-1,17)},{w:'',r:'',done:false}]}]},

@@ -1418,7 +1418,7 @@ const A={
     toast(d.on==='1'?'Rekord liczy się od '+(rf[k]===today()?'dziś':dshort(rf[k])):'Wrócił dawny rekord')},
   progAll(){sheet('Progres',TR.progresAll())},
   seriePt(){sheet('Serie na partię',PAR.partieH())},
-  ostat(d,el){osX=osX===d.n?null:d.n;const w=active(),b=el||$('.ost');if(!w||!b)return;const n=document.createElement('div');n.innerHTML=PAR.ostatnioH(d.n,w.id,naReke(d.n),osX===d.n);if(b.nextElementSibling&&b.nextElementSibling.matches('.osl'))b.nextElementSibling.remove();b.replaceWith(...n.childNodes);const x=$('.ost');if(x)x.focus({preventScroll:true})},
+  ostat(d,el){osX=osX===d.n?null:d.n;const w=active(),b=el||$('.ost');if(!w||!b)return;const n=document.createElement('div');n.innerHTML=PAR.ostatnioH(d.n,w.id,naReke(d.n),osX===d.n);const[x,l]=n.children;if(b.nextElementSibling&&b.nextElementSibling.matches('.osl'))b.nextElementSibling.remove();b.setAttribute('aria-expanded',x.getAttribute('aria-expanded'));b.firstElementChild.innerHTML=x.firstElementChild.innerHTML;if(l)b.after(l)}, // przycisk zostaje ten sam: podmieniony tracił fokus, a po jego oddaniu dostawał ramkę
   trSel(d,el){const zw=!!$('.tr .zw');if(el&&dwaZ(d.id))return;
     if(el&&el.hasAttribute('aria-expanded')){trZw=zw?null:d.id;return klRys()} // trening z plakatu stuknięty jeszcze raz zwija pasek ze „Start” i mikrofonem (zostaje mały „Start” w rzędzie dni), następne stuknięcie go rozwija
     trSel=d.id;trZw=zw&&!el?d.id:null;klI=null;const x=($('.plb')||{}).scrollLeft||0;render();zakl(x,el)}, // bez el: plakat przesunięty palcem, zwinięty pasek zostaje zwinięty

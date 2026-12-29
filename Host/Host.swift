@@ -9,7 +9,7 @@ import Network
 
 struct Web: UIViewRepresentable {
   func makeCoordinator() -> Most { Most() }
-  func makeUIView(context: Context) -> WKWebView {
+  func makeUIView(context: Context) -> Pudlo {
     let c = WKWebViewConfiguration()
     c.allowsInlineMediaPlayback = true
     let u = """
@@ -18,12 +18,57 @@ struct Web: UIViewRepresentable {
     for(const k of ['error','warn']){const o=console[k];console[k]=(...a)=>{__log.push(k+' '+a.map(String).join(' '));o.apply(console,a)}}
     """
     c.userContentController.addUserScript(WKUserScript(source: u, injectionTime: .atDocumentStart, forMainFrameOnly: false))
-    let w = WKWebView(frame: .zero, configuration: c)
+    // pilot.ikona: strona myśli, że jest otwarta z ikony
+    c.userContentController.addUserScript(WKUserScript(source: "try{if(localStorage.getItem('pilot.ikona'))Object.defineProperty(Navigator.prototype,'standalone',{get:()=>true,configurable:true})}catch(e){}", injectionTime: .atDocumentStart, forMainFrameOnly: false))
+    let w = Okno(frame: .zero, configuration: c)
     w.scrollView.contentInsetAdjustmentBehavior = .never
     context.coordinator.start(w)
-    return w
+    return Pudlo(w)
   }
-  func updateUIView(_ w: WKWebView, context: Context) {}
+  func updateUIView(_ v: Pudlo, context: Context) {}
+}
+
+// iPhone daje czasem aplikacji z ikony okno niższe o pasek z godziną, a wcięcia podaje jak dla pełnego (bugs.webkit.org 313800). Polecenie {pas: 62} robi to samo:
+// pod oknem zostaje pas w kolorze, który WebKit podaje jako tło pod stroną.
+final class Okno: WKWebView {
+  var wciecia: UIEdgeInsets?
+  override var safeAreaInsets: UIEdgeInsets { return wciecia ?? super.safeAreaInsets }
+}
+
+final class Pudlo: UIView {
+  let okno: Okno
+  var pas: CGFloat = 0
+
+  init(_ w: Okno) {
+    okno = w
+    super.init(frame: .zero)
+    addSubview(w)
+    maluj()
+  }
+  required init?(coder: NSCoder) { fatalError("bez storyboardu") }
+
+  func ustaw(_ p: CGFloat) {
+    pas = p
+    okno.wciecia = p > 0 ? window?.safeAreaInsets : nil
+    setNeedsLayout()
+    layoutIfNeeded()
+    okno.safeAreaInsetsDidChange()
+  }
+  override func layoutSubviews() {
+    super.layoutSubviews()
+    okno.frame = CGRect(x: 0, y: 0, width: bounds.width, height: bounds.height - pas)
+  }
+  func maluj() {
+    backgroundColor = okno.underPageBackgroundColor
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.maluj() }
+  }
+}
+
+func opis(_ k: UIColor?) -> String {
+  guard let k = k else { return "brak" }
+  var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+  k.getRed(&r, green: &g, blue: &b, alpha: &a)
+  return "\(Int(r * 255 + 0.5)),\(Int(g * 255 + 0.5)),\(Int(b * 255 + 0.5)),\(Int(a * 100 + 0.5))%"
 }
 
 final class Most: NSObject {
@@ -71,6 +116,20 @@ final class Most: NSObject {
       if let u = o["load"] as? String, let url = URL(string: u) {
         w.load(URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData))
         odpowiedz(c, ["id": id, "v": "\"ok\""])
+        continue
+      }
+      if let p = o["pas"] as? Double {
+        (w.superview as? Pudlo)?.ustaw(CGFloat(p))
+        odpowiedz(c, ["id": id, "v": "\"ok\""])
+        continue
+      }
+      if let s = o["styl"] as? String { // {styl: "dark"}: ciemny wygląd telefonu
+        (w.window ?? w).overrideUserInterfaceStyle = s == "dark" ? .dark : .light
+        odpowiedz(c, ["id": id, "v": "\"ok\""])
+        continue
+      }
+      if o["tlo"] != nil {
+        odpowiedz(c, ["id": id, "v": "\"pod stroną \(opis(w.underPageBackgroundColor)), przewijak \(opis(w.scrollView.backgroundColor))\""])
         continue
       }
       w.callAsyncJavaScript(o["js"] as? String ?? "", arguments: [:], in: nil, in: .page) { [weak self] r in

@@ -63,10 +63,10 @@ module.exports=async P=>{ // próba 13
     await shot('10-po');W(10,'dymek „Paste”',ok?'znaleziony':'NIE MA');await napisy('po wklejeniu');W(10,'po stuknięciu',await pole())}finally{ZIKONY=byl}});
   if(ZATRZYMAJ&&!ZIKONY&&!FIL.includes('10')&&!FIL.includes('11')&&!FIL.includes('12'))throw new Error('bez ikony nie ma czego sprawdzać');
   // poprawka 936f60f: strona nowej wersji bez service workera, a jej kod dochodzi po 12 s. Najpierw wgrana wersja (ma stanąć), potem poprawiona.
-  const PO=+process.env.PO||45000,POPR=process.env.GITHUB_REF_NAME||'claude/project-thread-030q4p',wer=()=>fs.readFileSync(path.join(P.root(),'ui/app.js'),'utf8').match(/const VER='([\d.]+)'/)[1];
+  const PO=+process.env.PO||45000,POPR='main',wer=()=>fs.readFileSync(path.join(P.root(),'ui/app.js'),'utf8').match(/const VER='([\d.]+)'/)[1];
   // service worker wyrejestrowany, komplet 1.52.0 zostaje w pamięci: strona nowej wersji idzie z sieci, tak jak wtedy na wolnym Macu
   const obok=async(n,ref,ms)=>{await telefon(STARA);await strona(8123,async()=>{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();return 1});await serwuj(ref);siec.wisi=/core\/foods\.js/;const z=setTimeout(()=>{siec.wisi=null;P.pusc()},ms);const s=await otworz(ms+45000);clearTimeout(z);siec.wisi=null;P.pusc();await sleep(8000);W(n,ref+' '+wer()+', strona bez service workera',[s,await stan().catch(String)]);await shot(n+'-'+wer());W(n,'następne otwarcie',await otworz())};
-  await przyp(12,'strona wczytana obok service workera',async()=>{await obok(12,'main',PO);await obok(12,POPR,PO)});
+  await przyp(12,'strona wczytana obok service workera',async()=>{await obok(12,'2e3eafb126c3eaa1fc01204870cc2472eeb211ff',PO);await obok(12,POPR,PO)});
   const przejscia=async(n,ile)=>{let ok=0;for(let k=0;k<ile;k++){await telefon(STARA);await serwuj(POPR);const s=await otworz(75000),v=wer();const a=await aktualna(v,90000);await stop();const b=await otworz();await start();if(/^jest/.test(a)&&b.nav&&b.skyr)ok++;W(n,'przejście '+(k+1),[s,a,b])}W(n,'udane przejścia z 1.52.0 na '+wer(),ok+' z '+ile)};
   await przyp(13,'przejście z 1.52.0 na poprawioną, Safari',()=>przejscia(13,3));
   await przyp(14,'przejście z 1.52.0 na poprawioną, z ikony',async()=>{await serwuj(STARA);await czysta();if(!(await ikona()).length)await naIkone();if(!(await ikona()).length)throw new Error('ikona nie powstała');ZIKONY=true;await przejscia(14,4)});

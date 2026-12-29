@@ -1,7 +1,7 @@
 /* Notatka z całego dnia, tak jak ludzie ją prowadzą: numery punktów, godziny, „II śn”, kalorie w nagłówku, „mniam”, porcje reszty rodziny. Bez DOM.
    notka(tekst) porządkuje tekst, zanim zdanie rozpozna produkty. gadka(tekst): same zwykłe słowa, w których nie ma jedzenia, więc nie ma czego szukać w bazie.
    Zasada: lepiej coś pominąć, niż dopisać kalorie, których nikt nie zjadł. */
-import {nz} from './util.js?v=1.52.0';
+import {nz} from './util.js?v=1.53.0';
 const POS='(?:(?:drugi[ea]|ii|i|pierwsz[ea]|1|2)[.]? +)?(?:śniada|sniada|śniadanko|sniadanko|obiad|obiado|lunch|kolac|przekąs|przekas|podwiecz|deser)',
   GR='(?! *(?:g|gr|gram\\p{L}*|dag|dkg|deko|kg|ml|l|litr\\p{L}*|szt\\p{L}*|kcal|cal|kalori\\p{L}*|km|min|zł|%|x|razy)(?![\\p{L}]))',
   B='(^|[\\s,;.(])',r=(s,f='giu')=>new RegExp(s,f);
@@ -92,5 +92,6 @@ const CZAS=/(łem|łam|łeś|łaś|liśmy|łyśmy|łbym|łabym|uję|ujesz|ujemy|
 export const gadka=t=>{const W=String(t??'').normalize('NFC').match(/\p{L}+/gu);return!W||W.every(w=>w.length<2||SL.has(nz(w))||CZAS.test(w)||OPIS.test(nz(w)))};
 const slowo=w=>/\p{L}/u.test(w)&&gadka(w);
 export const bezGadki=t=>{const W=t.split(/\s+/);while(W.length>1&&slowo(W[0]))W.shift();while(W.length>1&&slowo(W[W.length-1]))W.pop();return W.join(' ')};
+export function* notkaTlo(t){for(const[w,na]of KROKI){t.replace(w,na);yield}notka(t)} // po jednym wzorze: przeglądarka szykuje je przy pierwszych użyciach
 export function notka(tekst){let t=String(tekst??'').normalize('NFC');for(const[w,na]of KROKI)t=t.replace(w,na);
   return cudze(NA_II(t)).replace(/[^\S\n]{2,}/g,' ').replace(/ *\n\s*/g,'\n').replace(/^[\s,;]+|[\s,;]+$/g,'')}

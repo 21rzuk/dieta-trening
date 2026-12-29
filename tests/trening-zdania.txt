@@ -1,5 +1,5 @@
 # Zrobiony trening powiedziany jednym zdaniem: zdanie | plan (A, B albo nic, układ w tests/trening-zdaniem.js) | dzień (środa; puste: dziś) | co ma powstać
-# Zdania są wymyślone. „80x8*3” to trzy serie po 8 na 80 kg, „-” to brak liczby, „?” przed nazwą: aplikacja prosi, żeby sprawdzić, „bez”: ćwiczenie pominięte.
+# Zdania są wymyślone. „80x8*3” to trzy serie po 8 na 80 kg, „-” to brak liczby, „?” przed nazwą: aplikacja prosi, żeby sprawdzić, „bez”: ćwiczenie pominięte, „[s1]”: dwa ćwiczenia z tym samym znakiem to superseria.
 przysiad 120x5x3, suwnica 200x10x3, prostowanie nog 60x12x3, lydki 80x15x4 |  |  | Przysiad ze sztangą: 120x5*3; Wypychanie na suwnicy: 200x10*3; Prostowanie nóg siedząc: 60x12*3; Wspięcia na palce: 80x15*4
 ławka 80 na 8 i 8 potem zszedłem na 75 i jeszcze dwa razy 8 wiosło 60 3 po 10 | A |  | Wyciskanie sztangi na ławce: 80x8*2 75x8*2; Wiosłowanie sztangą: 60x10*3
 przysiad 4x6x95, rumun 3x8x70, plank 60s 60s 45s | B |  | Przysiad ze sztangą: 95x6*4; Martwy ciąg rumuński: 70x8*3; Plank: -x60*2 -x45
@@ -558,3 +558,29 @@ Szluksy handlami 36, 3 x 15 |  |  | Szrugsy z hantlami: 36x15*3
 ława 80 8,8,3x10 |  |  | Wyciskanie sztangi na ławce: 80x8*2 80x10*3
 suwnica 4x10 po 122,5 kg |  |  | Wypychanie na suwnicy: 122.5x10*4
 wznosy bokiem 3x12 po 7,5 kg na jedną rękę |  |  | Wznosy bokiem: 7.5x12*3
+biceps z tricepsem w superserii 3x12 |  |  | [s1] ?Uginanie ramion ze sztangą: -x12*3; [s1] ?Prostowanie ramion na wyciągu: -x12*3
+superseria biceps i triceps 3x12 |  |  | [s1] ?Uginanie ramion ze sztangą: -x12*3; [s1] ?Prostowanie ramion na wyciągu: -x12*3
+biceps z tricepsem w super serii trzy po dwanaście 25 i 30 kilo |  |  | [s1] ?Uginanie ramion ze sztangą: 25x12*3; [s1] ?Prostowanie ramion na wyciągu: 30x12*3
+biceps 25 kg i triceps 30 kg w superserii 3x12 |  |  | [s1] ?Uginanie ramion ze sztangą: 25x12*3; [s1] ?Prostowanie ramion na wyciągu: 30x12*3
+biceps 3x12 25 kilo w superserii z tricepsem 3x12 30 kilo |  |  | [s1] ?Uginanie ramion ze sztangą: 25x12*3; [s1] ?Prostowanie ramion na wyciągu: 30x12*3
+superseria 3x12 biceps 25 triceps 30 |  |  | [s1] ?Uginanie ramion ze sztangą: 25x12*3; [s1] ?Prostowanie ramion na wyciągu: 30x12*3
+superseria trzy rundy biceps 25 na 12 triceps 30 na 12 |  |  | [s1] ?Uginanie ramion ze sztangą: 25x12*3; [s1] ?Prostowanie ramion na wyciągu: 30x12*3
+ławka 80 5x5 biceps z tricepsem w superserii 3x12 wznosy bokiem 3x15 8 kilo |  |  | Wyciskanie sztangi na ławce: 80x5*5; [s1] ?Uginanie ramion ze sztangą: -x12*3; [s1] ?Prostowanie ramion na wyciągu: -x12*3; Wznosy bokiem: 8x15*3
+ławka 80 5x5 superseria biceps triceps 3x12 plank 3x60 s |  |  | Wyciskanie sztangi na ławce: 80x5*5; [s1] ?Uginanie ramion ze sztangą: -x12*3; [s1] ?Prostowanie ramion na wyciągu: -x12*3; Plank: -x60*3
+biceps, triceps, superseria 3x12, plank 3x60 s, łydki 3x15 40 |  |  | [s1] ?Uginanie ramion ze sztangą: -x12*3; [s1] ?Prostowanie ramion na wyciągu: -x12*3; Plank: -x60*3; Wspięcia na palce: 40x15*3
+wczoraj ławka 80 5x5, potem superseria wiosło 60 z podciąganiem 3x8 |  | -1 | Wyciskanie sztangi na ławce: 80x5*5; [s1] ?Wiosłowanie sztangą: 60x8*3; [s1] Podciąganie na drążku: -x8*3
+wznosy bokiem 8 kilo w superserii z face pullem 25 kilo 4 po 15 |  |  | [s1] Wznosy bokiem: 8x15*4; [s1] Face pull: 25x15*4
+rozpiętki z pompkami w superserii 3 po 15 |  |  | [s1] ?Rozpiętki na bramie: -x15*3; [s1] Pompki: -x15*3
+podciąganie z dipami w superserii 4x8 |  |  | [s1] Podciąganie na drążku: -x8*4; [s1] Pompki na poręczach: -x8*4
+dwójki z czwórkami w superserii 3x15 |  |  | [s1] Uginanie nóg leżąc: -x15*3; [s1] Prostowanie nóg siedząc: -x15*3
+uginanie z hantlami w superserii z wyciskaniem francuskim 3x10 |  |  | [s1] Uginanie ramion z hantlami: -x10*3; [s1] Wyciskanie francuskie: -x10*3
+biceps z tricepsem w superserii 3 serie po 12, 10, 8 |  |  | [s1] ?Uginanie ramion ze sztangą: -x12 -x10 -x8; [s1] ?Prostowanie ramion na wyciągu: -x12 -x10 -x8
+superseria biceps z tricepsem 3x12, potem superseria wznosy bokiem z face pullem 3x15 |  |  | [s1] ?Uginanie ramion ze sztangą: -x12*3; [s1] ?Prostowanie ramion na wyciągu: -x12*3; [s2] Wznosy bokiem: -x15*3; [s2] Face pull: -x15*3
+biceps, triceps i barki w superserii 3x12 |  |  | ?Uginanie ramion ze sztangą: -x12*3; ?Prostowanie ramion na wyciągu: -x12*3; ?Wyciskanie żołnierskie (OHP): -x12*3
+ława 80 3x8 superseria |  |  | Wyciskanie sztangi na ławce: 80x8*3
+super serie dzisiaj, ława 3x8 80 |  |  | Wyciskanie sztangi na ławce: 80x8*3
+biceps 3x12 25 i triceps 3x12 30 w superserii, reszta jak w planie | A |  | [s1] Uginanie ramion z hantlami: 25x12*3; [s1] ?Prostowanie ramion na wyciągu: 30x12*3; reszta plan
+uginanie hantlami 12 kilo z prostowaniem na wyciągu 25 w superserii 3x12 | A |  | [s1] Uginanie ramion z hantlami: 12x12*3; [s1] Prostowanie ramion na wyciągu: 25x12*3
+ława 80 3x8, biceps 30 z tricepsem 25 w superserii 3x12, znaczy triceps 27,5 |  |  | Wyciskanie sztangi na ławce: 80x8*3; [s1] ?Uginanie ramion ze sztangą: 30x12*3; [s1] ?Prostowanie ramion na wyciągu: 27.5x12*3
+3x12 face pull 25, 3x15 wznosy bokiem 8 |  |  | Face pull: 25x12*3; Wznosy bokiem: 8x15*3
+przysiad 100 5x5 superseria 3x12 biceps 25 triceps 30 |  |  | Przysiad ze sztangą: 100x5*5; [s1] ?Uginanie ramion ze sztangą: 25x12*3; [s1] ?Prostowanie ramion na wyciągu: 30x12*3

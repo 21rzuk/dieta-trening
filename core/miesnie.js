@@ -1,10 +1,10 @@
 /* Partie: jedna wspólna mapa ćwiczenie -> partia główna i pomocnicze, serie na partię w ostatnich 7 dniach i jedno zdanie, gdy coś leży. Bez DOM. Test: tests/partie.js.
    Seria robocza to 1 dla partii głównej i 0,5 dla pomocniczej, bez rozgrzewki i cardio. Rozgrzewka: seria przed najcięższą, z ciężarem poniżej ROZ tego najcięższego
    (przy podciąganiu i dipach nie, bo tam ciężar to samo dociążenie). Nazwa, której mapa nie zna, po cichu się nie liczy. Celów typu „10–20 serii” tu nie ma i ma nie być. */
-import {num,nz,pd,shift,today} from './util.js?v=1.52.0';
-import {S} from './state.js?v=1.52.0';
-import {ktore} from './plan-zdanie.js?v=1.52.0';
-import {zAng} from './cwiczenia-en.js?v=1.52.0';
+import {num,nz,pd,shift,today} from './util.js?v=1.53.0';
+import {S} from './state.js?v=1.53.0';
+import {ktore} from './plan-zdanie.js?v=1.53.0';
+import {zAng} from './cwiczenia-en.js?v=1.53.0';
 export const PARTIE=[['klatka','Klatka','K'],['plecy','Plecy','P'],['barki','Barki','B'],['biceps','Biceps','R'],['triceps','Triceps','R'],['czworki','Czwórki','N'],['dwojki','Dwójki','N'],['posladki','Pośladki','N'],['lydki','Łydki','N'],['brzuch','Brzuch','Z']]; // [klucz, nazwa, przycisk nad listą ćwiczeń]
 /* [wzorzec na nazwie bez ogonków, partia główna, pomocnicze]; pierwszy pasujący wiersz wygrywa, więc wyjątki stoją wyżej. '' = wiadomo, co to, ale nie ma takiej partii (przywodziciele). */
 const TAB=[

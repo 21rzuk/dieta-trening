@@ -3,14 +3,15 @@
    Zasady: zapisuje się tylko seria z kompletem liczb. Czego zdanie nie mówi, zostaje puste; plan podpowiada brakujący ciężar, ale wstawia go dopiero stuknięcie.
    „Jak w planie” bierze cele z planu, „jak ostatnio” serie z ostatniego razu. Czego czytnik nie zrozumiał, stoi pod listą. Zmiany z listy (fix) trzymają się słów ze zdania,
    więc zostają, gdy tekst rośnie dalej przy dyktowaniu. */
-import {naReke} from '../core/rece.js?v=1.52.0';
-import {S} from '../core/state.js?v=1.52.0';
-import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.52.0';
-import {BWX,best,cardios,cdist,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.52.0';
-import {czyTrening as czySerie,inne,jestTr,oCzym,trZ as trS,watpie} from '../core/trening-zdanie.js?v=1.52.0';
-import {poprawT,poprawka} from '../core/poprawka-trening.js?v=1.52.0';
-import {cardioZ} from '../core/cardio-zdanie.js?v=1.52.0';
-import {notatki} from '../core/kuchnia.js?v=1.52.0';
+import {naReke} from '../core/rece.js?v=1.53.0';
+import {porzadek} from '../core/superseria.js?v=1.53.0';
+import {S} from '../core/state.js?v=1.53.0';
+import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.53.0';
+import {BWX,best,cardios,cdist,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.53.0';
+import {czyTrening as czySerie,inne,jestTr,oCzym,trZ as trS,watpie} from '../core/trening-zdanie.js?v=1.53.0';
+import {poprawT,poprawka} from '../core/poprawka-trening.js?v=1.53.0';
+import {cardioZ} from '../core/cardio-zdanie.js?v=1.53.0';
+import {notatki} from '../core/kuchnia.js?v=1.53.0';
 // basen i bieganie wychodzą ze zdania pierwsze, serie czyta się z tego, co zostało; „kebab po basenie” nie ma minut ani kilometrów, więc to nie trening
 const trZ=(t,o)=>trS(cardioZ(t).tekst,o),czyCardio=t=>cardioZ(t).L.some(c=>c.min||c.m);
 export const czyTrening=t=>czyCardio(t)||czySerie(t);
@@ -30,12 +31,12 @@ const sPod=L=>L.map(s=>(s.w??'')+'x'+(s.r??'')).join(),zPod=t=>t.split(',').map(
 /* Czyta tekst z poprawkami. serieZ(x): serie, które ten wiersz ma naprawdę („jak w planie” to liczby z planu). Zwraca odczyt jak trZ, ale z naniesionymi poprawkami (x.pop: {bylo, byla, dop}), us: nazwy usuniętych, norm: tekst bez poprawek */
 function zPoprawkami(tekst,op,serieZ=x=>x.sets||[],plan=[]){const P=poCiszy(tekst);let norm=P[0]||tekst,o=trZ(norm,op);if(!P.length)return{...o,us:[],norm};
   let us=[],pom=[],E=o.ex.map((x,_i)=>({...x,_i})),wcz=null,ost=''; // wcz: stan sprzed poprzedniego kawałka {E, norm, o, us, pom, ost, k: ten kawałek, nic: nie dołożył żadnej serii}
-  const ten=(a,b)=>a&&b&&a.raw===b.raw&&a.name===b.name&&JSON.stringify([a.sets,a.plan,a.ost])===JSON.stringify([b.sets,b.plan,b.ost]),pelnych=o=>o.ex.reduce((n,x)=>n+(x.plan||x.ost?1:(x.sets||[]).filter(s=>s.r>0&&(s.w!=null||noKg(x.name||x.raw,''))).length),0);
+  const ten=(a,b)=>a&&b&&a.raw===b.raw&&a.name===b.name&&JSON.stringify([a.sets,a.plan,a.ost,a.ss])===JSON.stringify([b.sets,b.plan,b.ost,b.ss]),pelnych=o=>o.ex.reduce((n,x)=>n+(x.plan||x.ost?1:(x.sets||[]).filter(s=>s.r>0&&(s.w!=null||noKg(x.name||x.raw,''))).length),0);
   // naniesione na stan T poprawki z kawałka k albo null, gdy to dalszy ciąg
   const nanies=(T,k)=>{if(czyCardio(k))return null;const R=T.o.reszta?plan.filter(q=>!T.E.some(x=>nz(x.name||'')===nz(q))&&!T.us.includes(q)).map(name=>({name,sure:true,...(T.o.reszta===2?{ost:1}:{plan:1}),zResz:1})):[], // „reszta jak w planie” to też wiersze, które można poprawić
       B=[...T.E,...R].map((x,j)=>({...x,...(f=>f.name?{name:f.name,sure:true,own:0}:{})(fix[klucz(x)]||{}),sets:serieZ(x,T.norm),_j:j})),p=poprawka(B.filter(x=>!x.brak),(c=>c===T.norm?c:c.replace(/(?:[\s,]|(?:potem|później|i|a|oraz|jeszcze|na\s+koniec)(?=[\s,]*$))+$/iu,''))(cardioZ(T.norm).tekst),k,{...op,ost:T.ost});if(!p)return null;
     return{norm:T.norm,o:T.o,ost:(p.zm.filter(z=>!z.us).at(-1)||{}).name,pom:[...T.pom,...p.pom],us:[...T.us,...p.zm.filter(z=>z.us).map(z=>z.name||'')],E:p.ex.map(x=>{const b=B[x._j],st=b&&(b._j<T.E.length?T.E[b._j]:R[b._j-T.E.length]);if(b&&b.name===x.name&&b.raw===x.raw&&sPod(b.sets)===sPod(x.sets))return st.zResz?null:st;
-      const z=p.zm.find(z=>z.name===(x.name||x.raw))||{};return{name:x.name,raw:x.raw||x.name,sure:x.sure,own:x.own,alt:x.alt,sets:x.sets,_i:st&&st._i,pop:{bylo:st&&st.pop?st.pop.bylo:b?b.sets:null,byla:b&&b.name!==x.name?b.name||b.raw:st&&st.pop?st.pop.byla:'',dop:z.dop,k:(st&&st.pop?st.pop.k:0)+1}}}).filter(Boolean)}};
+      const z=p.zm.find(z=>z.name===(x.name||x.raw))||{};return{name:x.name,raw:x.raw||x.name,sure:x.sure,own:x.own,alt:x.alt,sets:x.sets,...(st&&st.ss?{ss:st.ss}:{}),_i:st&&st._i,pop:{bylo:st&&st.pop?st.pop.bylo:b?b.sets:null,byla:b&&b.name!==x.name?b.name||b.raw:st&&st.pop?st.pop.byla:'',dop:z.dop,k:(st&&st.pop?st.pop.k:0)+1}}}).filter(Boolean)}};
   [...P.slice(1),tekst].forEach((t,i)=>{let k=t.slice(P[i].length);if(!/[\p{L}\d]/u.test(k)){if(wcz)wcz.k+=k;norm+=k;return}
     const T={E,norm,o,us,pom,ost},o1=trZ(norm+k,op),nic=pelnych(o1)<=pelnych(o),razem=wcz&&wcz.nic&&nic?nanies(wcz,wcz.k+k):null; // „ława”, oddech, „było 80”: poprawka też bywa powiedziana na dwa razy
     const N=razem||nanies(T,k);if(N){wcz=null;({E,norm,o,us,pom,ost}=N);return}
@@ -95,9 +96,9 @@ export function nowy(tekst,id){const R=plany();if(!R.some(x=>x.id===id))id=domys
 export function nowyZapis(w,o){if(o.pz)return popZapis(o);const C=o.C.filter(c=>!c.ten&&c.min>0),cid=C.map((c,i)=>{const id=uid(),end=o.dzien?+pd(shift(today(),o.dzien))+19*36e5+i:Date.now()+i;S.workouts[id]={id,kind:'cardio',name:c.name,date:shift(today(),o.dzien),start:end-c.min*6e4,end,min:c.min,...(c.m?{m:c.m}:{}),ex:[]};return id}),co=C.map(c=>c.name+', '+c.min+' min').join(', ');if(!o.ile)return{id:'',przed:null,name:co,pr:'',cid,co};
   const D=shift(today(),o.dzien),b=o.byl,przed=b&&JSON.parse(JSON.stringify(b)),t=o.dzien?+pd(D)+19*36e5:Date.now(),L=o.L.filter(x=>!x.ten).map(x=>({...x,sets:x.sets.filter(s=>komplet(x.name,s))})).filter(x=>x.sets.length); // trening z innego dnia: umownie 19:00, jak przy cardio
   const pr=L.find(x=>best(x.name)>0&&Math.max(...x.sets.map(s=>s.w>0?e1(s.w,s.r):0))>best(x.name)+.01);let id=b&&b.id;
-  const E=[];L.forEach((x,i)=>{const sets=x.sets.map(q=>({w:q.w==null?'':kg(q.w),r:q.r,done:true,t:t+i})),e=E.find(e=>nz(e.name)===nz(x.name)); // t rośnie co ćwiczenie, więc w historii zostaje kolejność ze zdania
-    if(e)e.sets.push(...sets);else{const{sets:_,...e}=x.e||{name:x.name};E.push({...e,sets})}});
-  if(b){for(const e of E){const q=b.ex.find(q=>nz(q.name)===nz(e.name));if(q)q.sets.push(...e.sets);else b.ex.push(e)}if(b.name==='Trening')b.name=w.name}
+  const E=[],SSI={};L.forEach((x,i)=>{const sets=x.sets.map(q=>({w:q.w==null?'':kg(q.w),r:q.r,done:true,t:t+i})),e=E.find(e=>nz(e.name)===nz(x.name)); // t rośnie co ćwiczenie, więc w historii zostaje kolejność ze zdania
+    if(e)e.sets.push(...sets);else{const{sets:_,...e}=x.e||{name:x.name};if(x.ss)e.ss=SSI[x.ss]??=uid();E.push({...e,sets})}});porzadek(E);
+  if(b){for(const e of E){const q=b.ex.find(q=>nz(q.name)===nz(e.name));if(q)q.sets.push(...e.sets);else b.ex.push(e)}porzadek(b.ex);if(b.name==='Trening')b.name=w.name}
   else{id=uid();S.workouts[id]={id,date:D,start:t,end:t,name:w.name,ex:E}}
   return{id,przed,name:S.workouts[id].name,pr:pr?pr.name:'',cid,co}}
 
@@ -134,9 +135,10 @@ export function lista(w,tekst){
         sets=V[n].map(s=>({...s}));wat=j>=0?'':wat&&(wl(sets)||'s');odc=V.filter((_,i)=>i!==n).slice(0,jed?3:2).map(s=>({s,o:pod(s),n:jed&&s.every(q=>q.w===a0.w&&q.r===a0.r)?s.length:0}));if(j>=0){x={...x,dw:0};pyt=false}}
       const cel=e?num((e.sets.find(s=>!s.done)||{}).w)||num(e.tw):0,brak=!noKg(name,'')?0:sets.filter(s=>s.w==null).length,brakR=sets.filter(s=>!(s.r>0)).length;if(f.kg)sets.forEach(s=>s.w??=f.kg);if(f.r)sets.forEach(s=>{if(!(s.r>0))s.r=f.r});
       const mx=Math.max(0,...sets.map(s=>s.w||0));
-      const W={k,raw:x.raw||x.name,name,e,sets,z,_j:x._j,pop:x.pop,dw:x.dw||x.zg||wat==='s',jed:pyt,h:wat==='h'?h:null,odc,sure:!!f.name||x.sure||!!x.own,own:x.own&&!f.name,alt:x.alt||[],brak,brakR,f,waga:brak&&!f.kg&&cel?cel:0,mx:mx?oddW(name,mx,e?e.tw:0):0,duzo:!z&&sets.length>10?ser(sets.length):!z&&jp(name)!=='s'&&sets.some(s=>s.r>50)?Math.max(...sets.map(s=>s.r||0))+' powtórzeń':'',...juzSa(byl&&byl.ex.find(q=>nz(q.name)===nz(name)),sets)};return W}
+      const W={k,raw:x.raw||x.name,name,e,sets,z,ss:x.ss||'',_j:x._j,pop:x.pop,dw:x.dw||x.zg||wat==='s',jed:pyt,h:wat==='h'?h:null,odc,sure:!!f.name||x.sure||!!x.own,own:x.own&&!f.name,alt:x.alt||[],brak,brakR,f,waga:brak&&!f.kg&&cel?cel:0,mx:mx?oddW(name,mx,e?e.tw:0):0,duzo:!z&&sets.length>10?ser(sets.length):!z&&jp(name)!=='s'&&sets.some(s=>s.r>50)?Math.max(...sets.map(s=>s.r||0))+' powtórzeń':'',...juzSa(byl&&byl.ex.find(q=>nz(q.name)===nz(name)),sets)};return W}
   const dodaj=x=>L.push(wiersz0(x,o.norm));
   for(const x of o.ex){if(x.brak){bez.push(x.name);continue}dodaj(x)}
+  for(const x of L)if(x.ss&&!L.some(y=>y!==x&&y.ss===x.ss))x.ss=''; // drugie z pary wypadło, więc to już nie superseria
   if(o.reszta){const byl=new Set([...L.map(x=>nz(x.name)),...bez.map(nz)]);for(const e of w.ex)if(!byl.has(nz(e.name))&&e.sets.some(s=>!s.done))dodaj({name:e.name,sure:true,...(o.reszta===2?{ost:1}:{plan:1})})}
   return{L,C,bez,pom:o.pom,dzien:o.dzien,byl,cile:C.filter(c=>!c.ten&&c.min>0).length,ile:L.reduce((n,x)=>n+(x.ten?0:x.sets.filter(s=>komplet(x.name,s)).length),0)}}
 
@@ -145,7 +147,7 @@ const zapis=(n,L)=>{const g=[];for(const s of L){const w=s.w>0?(BWX.test(n)?'+':
 const pole=(x,f,p,l)=>`<input class="tzv" data-tz="${f}" data-k="${esc(x.k)}" inputmode="${f==='kg'?'decimal':'numeric'}" placeholder="${p}" aria-label="${l}: ${esc(x.name)}" autocomplete="off" enterkeyhint="done" value="${x.f[f]?kg(x.f[f]):''}">`; // czego zdanie nie powiedziało, dopisuje się od razu tutaj
 function wiersz(x){
   const zle=x.sets.filter(s=>!komplet(x.name,s)).length,bk=x.sets.some(s=>s.w==null&&noKg(x.name,'')),br=x.sets.some(s=>!(s.r>0)),b=(o,t)=>`<button data-a="tzP" data-k="${esc(x.k)}" ${o}>${esc(t)}</button>`;
-  const op=[naReke(x.name)&&x.sets.some(s=>s.w>0)&&'na rękę',x.pop&&(fix[x.k]&&fix[x.k].byl?'bez poprawki':!x.pop.bylo?'dopisane':'poprawione, było '+(x.pop.byla?x.pop.byla:zapis(x.name,x.pop.bylo))),!x.sets.length?x.z==='plan'?'nie ma tego w planie na dziś':'nie wiem, jakie serie':x.z==='plan'?'jak w planie':x.z==='ost'?'jak ostatnio':'',!x.sure&&`„${x.raw}”, sprawdź, czy o to chodzi`,x.own&&'nie ma na liście, wejdzie pod tą nazwą',x.ten?'już zapisane':x.juz&&`masz już ${ser(x.juz)}, te dojdą`,x.duzo&&`aż ${x.duzo}, sprawdź`,x.dw?'sprawdź ciężar i serie':x.jed&&'jedna seria?',x.h&&!x.mx&&`ostatnio ${zapis(x.name,x.h)}, sprawdź`,x.mx&&`dotąd najwięcej ${kg(x.mx)} kg, sprawdź ciężar`,zle&&x.sets.length&&`${zle===x.sets.length?'':ser(zle)+' '}bez ${bk&&br?'ciężaru i powtórzeń':bk?'ciężaru':'powtórzeń'}, dopisz, żeby się ${zle===x.sets.length||zle===1?'zapisało':'zapisały'}`].filter(Boolean);
+  const op=[x.ss&&'superseria',naReke(x.name)&&x.sets.some(s=>s.w>0)&&'na rękę',x.pop&&(fix[x.k]&&fix[x.k].byl?'bez poprawki':!x.pop.bylo?'dopisane':'poprawione, było '+(x.pop.byla?x.pop.byla:zapis(x.name,x.pop.bylo))),!x.sets.length?x.z==='plan'?'nie ma tego w planie na dziś':'nie wiem, jakie serie':x.z==='plan'?'jak w planie':x.z==='ost'?'jak ostatnio':'',!x.sure&&`„${x.raw}”, sprawdź, czy o to chodzi`,x.own&&'nie ma na liście, wejdzie pod tą nazwą',x.ten?'już zapisane':x.juz&&`masz już ${ser(x.juz)}, te dojdą`,x.duzo&&`aż ${x.duzo}, sprawdź`,x.dw?'sprawdź ciężar i serie':x.jed&&'jedna seria?',x.h&&!x.mx&&`ostatnio ${zapis(x.name,x.h)}, sprawdź`,x.mx&&`dotąd najwięcej ${kg(x.mx)} kg, sprawdź ciężar`,zle&&x.sets.length&&`${zle===x.sets.length?'':ser(zle)+' '}bez ${bk&&br?'ciężaru i powtórzeń':bk?'ciężaru':'powtórzeń'}, dopisz, żeby się ${zle===x.sets.length||zle===1?'zapisało':'zapisały'}`].filter(Boolean);
   const ch=(x.pop&&x.pop.bylo?b(`data-b="${fix[x.k]&&fix[x.k].byl?'':1}"`,fix[x.k]&&fix[x.k].byl?'Popraw':'Zostaw, jak było'):'')+x.odc.map(q=>b(`data-o="${esc(q.o)}"`,q.n?ser(q.n):'Raczej '+zapis(x.name,q.s))).join('')+(x.sure?'':b(`data-n="${esc(x.name)}"`,'Tak')+x.alt.map(a=>b(`data-n="${esc(a)}"`,a)).join(''))+(x.brak?pole(x,'kg','Ile kg?','Ciężar'):'')+(x.brakR?pole(x,'r','Ile powt.?','Powtórzenia'):'')+(x.waga?b(`data-w="${x.waga}"`,`Ciężar z planu: ${kg(x.waga)} kg`):'');
   return`<div class="zpx tr-zd${x.z||x.ten?' pl':''}"><div class="row"><div>${esc(x.name)}${x.sets.length?`<b>${esc(zapis(x.name,x.sets))}</b>`:''}${op.length?`<small>${esc(duza(op.join(' · ')))}</small>`:''}</div></div>${ch?`<div class="chips zda">${ch}</div>`:''}</div>`}
 const wierszC=c=>{const op=c.ten?'już zapisane':c.min?'':'nie wiem, ile minut';

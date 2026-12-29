@@ -1,10 +1,11 @@
 /* PŁYTY: z historii treningów robi dyskografię. Bez DOM i bez losowości; z zewnątrz tylko lista ćwiczeń.
    Tytuł zależy tylko od tego treningu i wcześniejszych, więc nowa płyta nigdy nie zmienia tytułów starych. */
+import { zPamiecia } from './util.js?v=1.53.0';
 
-import { CW } from './cwiczenia.js?v=1.52.0';
+import { CW } from './cwiczenia.js?v=1.53.0';
 
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
-const nz = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const nz = zPamiecia(s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' '), 2000);
 export const kgTxt = x => String(Math.round(x * 100) / 100).replace('.', ',');
 const DAY = 864e5, days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
 const pl = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
@@ -33,7 +34,7 @@ const NAMES = [
   [/plank/, 'PLANK', 'Plank'], [/allah/, 'ALLAHY', 'Allahy', 'brzuch: skłony z liną, klęcząc'], [/unoszenie nóg/, 'NOGI W ZWISIE', 'Unoszenie nóg w zwisie'], [/kolan do klatki/, 'KOLANA', 'Przyciąganie kolan'],
   [/russian twist/, 'TWIST', 'Russian twist'], [/pallof/, 'PALLOF', 'Pallof press'], [/shoulder taps/, 'SHOULDER TAPS', 'Shoulder taps'],
 ];
-const nameRow = n => NAMES.find(([re]) => re.test(nz(n)));
+const nameRow = zPamiecia(n => { const x = nz(n); return NAMES.find(([re]) => re.test(x)) }, 2000);
 const FILL = /^(na|z|ze|w|do|i|o|od|przy|the)$/i;
 /** Krótka nazwa wersalikami. Nieznane ćwiczenie: bez nawiasów i przyimków, całe słowa do 16 znaków. */
 export const shortName = name => {

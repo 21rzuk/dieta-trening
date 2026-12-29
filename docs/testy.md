@@ -27,6 +27,7 @@ node tests/liczba-palcem.js light
 node tests/przesun.js light
 node tests/zdanie.js
 node tests/zdanie-kcal.js
+node tests/wartosci.js
 node tests/dzien-zdaniem.js
 node tests/przyklady.js light
 node tests/dzien-lista.js

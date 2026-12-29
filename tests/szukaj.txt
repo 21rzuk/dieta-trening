@@ -257,6 +257,8 @@ rosołek|^rosol|250|500
 filet z indyka|^(filet|piers) z indyka|80|250
 mięso mielone|^mieso mielone|80|250
 chleb razowy|^chleb.*razow|25|90
+chlebek|^chleb psz|25|90
+chlebek bananowy|^chlebek banan|60|120
 bułka grahamka|grahamka|45|110
 masło extra|^maslo extra|5|20
 danonki|danonk|40|120
@@ -461,3 +463,25 @@ cortado|^kawa z mlekiem|100|300
 kawa z pianką|^kawa z mlekiem|150|350
 drip|^kawa czarna|200|350
 makaron: z serem|^makaron z serem|150|400
+# 29 gru 2026: hasła wymyślone (nie od ludzi), z pomiaru „znajdź to, co już jest w bazie”: ze słuchu, potocznie, sposób przyrządzenia, dania domowe z przepisów
+pica z szynką|^pizza|100|500
+lazanja|^lasagne|200|450
+kokakola|^cola|200|500
+czisburger|cheeseburger|80|300
+kapucha kiszona|^kapusta kiszona|50|250
+tortila|^tortilla|40|300
+plasterki sera|^ser zolty|15|60
+gołe ziemniaki|^ziemniaki|100|300
+zupkę|^zupa|200|450
+kurczak z piekarnika|kurczak.*pieczon|100|300
+ziemniaki puree|^puree|100|300
+żeberka w sosie|^zeberka w sosie|150|350
+jajka w majonezie|^jajka w majonezie|80|250
+kotlety z cukinii|^kotlet z cukinii|60|150
+gulasz drobiowy|^gulasz drobiowy|200|400
+makaron z mięsem mielonym|^makaron z miesem mielonym|250|450
+zupa z soczewicy|^zupa z soczewicy|250|450
+warzywa pieczone|^warzywa pieczone|150|350
+kanapka z masłem|^kanapka z maslem$|30|80
+placki bananowe|^placki bananowe|80|200
+nocna owsianka|^owsianka nocna|200|400

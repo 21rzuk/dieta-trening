@@ -2,6 +2,7 @@
    Przy każdej wersji, w której ktoś zobaczy coś nowego, dopisz tu wiersz (same poprawki błędów go nie potrzebują).
    v: wersja, k: klucz (dokąd prowadzi „Pokaż”, mówi NWG w ui/app.js; bez wpisu w NWG nie ma przycisku), g: grupa na liście,
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
+export const VER='1.54.0'; // porównuje ją ui/app.js (taSama)
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
   {v:'1.47.0',k:'rece',g:'trening',t:'Hantle na jedną rękę',o:'Przy rozpiętkach, wznosach bokiem i innych hantlach stoi teraz, że liczba to jeden hantel. Dawne wpisy zostają bez zmian.',w:'Trening › ćwiczenie z hantlami',b:'Pokaże się przy ćwiczeniu z hantlami'},
@@ -37,12 +38,12 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
-  {v:'1.53.0',k:'trend',g:'postep',t:'Prawdziwa waga',o:'Gruba linia pokazuje wagę bez skoków wody. Pod nią, gdy są na to dane, tempo i ile naprawdę spalasz.',w:'Kalendarz › Waga',b:'Pokaże się po dwóch ważeniach'},
-  {v:'1.53.0',k:'tydzien',g:'postep',t:'Tydzień w liczbach',o:'Średnie kalorie i białko, treningi, rekordy i waga obok poprzedniego tygodnia. Niżej skąd bierze się białko i kalorie.',w:'Kalendarz › liczby na górze'},
-  {v:'1.53.0',k:'stoper',g:'trening',t:'Stoper do planka',o:'W ćwiczeniach na sekundy stuknij „Start” w miejscu ptaszka. Drugie stuknięcie wpisuje, ile naprawdę wyszło.',w:'W treningu › plank albo zwis'},
-  {v:'1.53.0',k:'partie',g:'trening',t:'Ile serii na partię',o:'Ostatnie 7 dni obok tego, ile robisz zwykle. Gdy jakaś partia leży wyraźnie dłużej niż u Ciebie zwykle, powie o tym podsumowanie treningu.',w:'Trening › Progres › Serie na partię',b:'Pokaże się po pierwszym zapisanym treningu'},
-  {v:'1.53.0',k:'inaczej',g:'trening',t:'Mów tylko to, co było inaczej',o:'„Jak w planie, tylko ława ostatnia seria 7” zapisuje cały trening. Ciężary i serie, o których nie mówisz, idą z planu.',w:'Trening › mikrofon na dole'},
-  {v:'1.53.0',k:'ostatnio',g:'trening',t:'Pięć ostatnich treningów ćwiczenia',o:'Stuknij w treningu „Ostatnio 80 × 8, 8, 7”, a zobaczysz daty i serie z pięciu ostatnich razy.',w:'W treningu › „Ostatnio” przy ćwiczeniu, a poza nim: Progres › ćwiczenie',b:'Pokaże się po pierwszym zapisanym treningu'},
+  {v:'1.54.0',k:'przepis',g:'dieta',t:'Wklej przepis',o:'Skopiuj składniki ze strony albo z wiadomości, a Szlif policzy cały garnek i Twoją porcję.',w:'Dodaj › pole na górze'},
+  {v:'1.54.0',k:'tytul',g:'dieta',t:'Zły posiłek? Stuknij jego nazwę',o:'W otwartym oknie „Dodaj” wybierzesz inny, bez cofania się.',w:'Dodaj › nazwa posiłku na górze'},
+  {v:'1.53.0',k:'trend',g:'postep',t:'Sprawdź, dokąd idzie waga',o:'Linia pomija dzienne wahania. Po miesiącu pełnych wpisów zwykle widać też, ile spalasz.',w:'Kalendarz › Waga',b:'Pokaże się po drugim ważeniu'},
+  {v:'1.53.0',k:'tydzien',g:'postep',t:'Porównaj tydzień z poprzednim',o:'Jedzenie, treningi i waga obok siebie. Niżej: skąd masz białko i kalorie.',w:'Kalendarz › liczby na górze'},
+  {v:'1.53.0',k:'partie',g:'trening',t:'Sprawdź, którą partię pomijasz',o:'Serie z ostatnich 7 dni, a obok tyle, ile robisz zwykle.',w:'Trening › Progres › Serie na partię',b:'Pokaże się po pierwszym zapisanym treningu'},
+  {v:'1.53.0',k:'inaczej',g:'trening',t:'Mów tylko to, co było inaczej',o:'„Jak w planie, tylko ława ostatnia seria 7” zapisuje cały trening. Reszta idzie z planu.',w:'Trening › mikrofon na dole'},
   {v:'1.52.0',k:'zamiana',g:'trening',t:'Zajęty sprzęt?',o:'Stuknij ⋯ przy ćwiczeniu i od razu wybierz zamiennik.',w:'W treningu › ⋯ przy ćwiczeniu'},
   {v:'1.52.0',k:'ssmow',g:'trening',t:'Superseria na głos',o:'„Biceps z tricepsem w superserii 3x12” zapisuje oba ćwiczenia jako parę.',w:'Trening › mikrofon na dole'},
   {v:'1.52.0',k:'dania',g:'dieta',t:'Więcej dań, lepsze kalorie',o:'Doszło 230 pozycji, na przykład bitki i paella. Dżem, frytki, lasagne i inne częste rzeczy mają poprawione kalorie. Dawne wpisy zostają bez zmian.',w:'Dodaj › Szukaj',q:'bitki'},

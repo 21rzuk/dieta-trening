@@ -91,6 +91,55 @@ całość jak w planie, ława ósemka, ósemka, piątka => L 80x8 80x8 80x5
 jak w planie, na ławie zamiast 80 było 85 => L 85x8 85x8 85x8
 wszystko prócz wznosów jak w planie => Z -
 ława nie weszła ostatnia seria, reszta jak w planie => L 80x8 80x8
+dobra jak w planie tylko na ławie w ostatniej serii siedem nie czekaj sześć => L 80x8 80x8 80x6
+trening według planu ale ława nie poszła w trzeciej serii zrobiłem tylko pięć => L 80x8 80x8 80x5
+jak w planie, triceps, kurde, jedną serię mniej, bo mnie łokieć bolał => T 25x12 25x12
+wszystko zrobione jak w planie, a nie, wznosów jednak nie zrobiłem => Z -
+jak w planie ale bicepsa zrobiłam cztery serie, nie trzy => B 30x12 30x12 30x12 30x12
+jak w planie, a na ławie na koniec jeszcze jedna seria dziewięćdziesiąt na trzy => L 80x8 80x8 80x8 90x3
+jak w planie no tylko że ostatnia seria tricepsa to było dziesięć a ostatnia bicepsa jedenaście => B 30x12 30x12 30x11; T 25x12 25x12 25x10
+jak w planie z wyjątkiem pierwszej serii na ławie gdzie zrobiłem dziesięć => L 80x10 80x8 80x8
+jak w planie, tylko że nie osiemdziesiąt a siedemdziesiąt siedem i pół na ławie => L 77.5x8 77.5x8 77.5x8
+jak w planie, ławę skończyłem po dwóch seriach, wiosło całe, biceps też, tricepsa już nie ruszałem => L 80x8 80x8; W plan; B plan; T -
+jak w planie yyy ława ostatnia seria yyy siedem chyba => L 80x8 80x8 80x7
+jak w planie no i wiosło no wiosło to trzecia seria osiem => W 60x10 60x10 60x8
+jak w planie, bez trzeciej serii ławy => L 80x8 80x8
+jak w planie, wiosło odpuściłem po drugiej serii => W 60x10 60x10
+jak w planie, wiosło przerwałem po dwóch seriach => W 60x10 60x10
+jak w planie minus ostatnia seria tricepsa => T 25x12 25x12
+reszta jak w planie, ale na ławie spadłem na 75 w ostatniej serii => L 80x8 80x8 75x8
+jak w planie, ława pod koniec 6 powtórzeń => L 80x8 80x8 80x6
+jak w planie, zamiast trzech serii tricepsa cztery => T 25x12 25x12 25x12 25x12
+jak w planie, jedynie na tricepsie odjąłem 5 kilo => T 20x12 20x12 20x12
+według planu poszło, nie zdążyłem tylko zrobić trzeciej serii bicepsa => B 30x12 30x12
+na bicepsie zabrakło mi czasu na ostatnią serię a tak to jak w planie => B 30x12 30x12
+po pierwszej serii bicepsa dałem sobie spokój bo łokieć bolał, pozostałe ćwiczenia według planu => B 30x12
+ze wznosami bokiem stanęło na trzeciej serii, dalej już nie robiłam, reszta jak w planie => Z 8x15 8x15 8x15
+wszystko według planu, w dwóch ostatnich seriach bicepsa zszedłem na 27,5 kilo => B 30x12 27.5x12 27.5x12
+trening jak w planie tylko na ostatnią serię bicepsa zdjąłem pięć kilo => B 30x12 30x12 25x12
+ostatnia seria na ławie i na wiośle po siedem powtórzeń, reszta jak w planie => L 80x8 80x8 80x7; W 60x10 60x10 60x7
+zrobiłem trening według planu, jedynie w ostatniej serii wznosów dobiłem do dwudziestu powtórzeń => Z 8x15 8x15 8x15 8x20
+trening poszedł według planu, z tym że wznosy zrobiłem w sześciu seriach => Z 8x15 8x15 8x15 8x15 8x15 8x15
+według planu, tylko do wszystkich serii wznosów wziąłem hantle o kilogram cięższe => Z 9x15 9x15 9x15 9x15
+z ławy zszedłem o 7,5 kilo w każdej serii, reszta jak w planie => L 72.5x8 72.5x8 72.5x8
+triceps wyleciał bo wyciąg był zajęty, a pozostałe ćwiczenia według planu => T -
+ani jednej serii tricepsa nie zrobiłem, reszta jak w planie => T -
+bicepsa dzisiaj zero, na ławie powtórzenia 8 7 6, reszta jak w planie => L 80x8 80x7 80x6; B -
+biceps trzydzieści, trzydzieści dwa i pół, trzydzieści pięć kilo, po dwanaście powtórzeń, reszta jak w planie => B 30x12 32.5x12 35x12
+Dzień dobry, wszystko zrobiłem jak w planie, jedynie w wyciskaniu na ławce zmniejszyłem ciężar o dziesięć kilogramów we wszystkich seriach. => L 70x8 70x8 70x8
+zabrakło mi czasu, więc z wiosła zrobiłem tylko jedną serię, a wznosy robiłem po dwanaście powtórzeń, poza tym jak w planie => W 60x10; Z 8x12 8x12 8x12 8x12
+jak w planie, tylko ostatniego seta na wiośle odpuściłem, bo chwyt mi puszczał => W 60x10 60x10
+wznosy po dwadzieścia powtórzeń, reszta jak w planie, i jeszcze ława cała była cięższa o dwa i pół kilo => L 82.5x8 82.5x8 82.5x8; Z 8x20 8x20 8x20 8x20
+siema, trening jak w planie, tylko na ławie dorzuciłem piątkę i wszystkie serie poszły na 85 kilo => L 85x8 85x8 85x8
+Prostowanie ramion na wyciągu zakończyłem po pierwszej serii, pozostałe ćwiczenia wykonałem zgodnie z planem. => T 25x12
+przerwałam wiosło po pierwszej serii, bo złapał mnie skurcz, a cała reszta według planu => W 60x10
+zrobiłem o jedną serię wznosów mniej, poza tym wszystko zgodnie z planem => Z 8x15 8x15 8x15
+dołożyłam sobie na wiośle dwa i pół kilo, reszta jak w planie => W 62.5x10 62.5x10 62.5x10
+w trzeciej serii wiosła wyciągnąłem tylko osiem powtórzeń, a tak to wszystko jak w planie => W 60x10 60x10 60x8
+wznosy zrobiłem z dziesięcioma kilogramami zamiast ośmiu, reszta jak w planie => Z 10x15 10x15 10x15 10x15
+jak w planie, ława o pięć kilo więcej i o dwa powtórzenia mniej => L 85x6 85x6 85x6
+zrobiłem wszystko według planu, tylko w drugiej i trzeciej serii wiosła było po osiem powtórzeń => W 60x10 60x8 60x8
+na wznosach machnąłem tylko jedną serię, reszta jak w planie => Z 8x15
 `.trim().split('\n').map(l=>l.split(/ => ?/));
 (async()=>{
 const imp=f=>import(pathToFileURL(path.join(__dirname,'../'+f)).href),{trZ}=await imp('core/trening-zdanie.js'),{zPlanu}=await imp('core/inaczej.js');
@@ -98,6 +147,15 @@ const imp=f=>import(pathToFileURL(path.join(__dirname,'../'+f)).href),{trZ}=awai
     if(s(J)!==s(ma.split('; '))||o.reszta!==1||o.pom.length)zle.push(`${t}: ${s(J)} ${o.pom.join()}`)}
   ok(!zle.length&&ZD.length>80,`${ZD.length-zle.length} z ${ZD.length} zdań ułożonych do testu ${zle.slice(0,5).join(' | ')}`);
   let n=0,e0='';for(const[t]of ZD)for(let i=1;i<t.length;i+=3){n++;try{const o=trZ(t.slice(0,i),{plan:PL});for(const x of o.ex)zPlanu(x,[{w:80,r:8}])}catch(e){e0=e0||t.slice(0,i)+': '+e.message}}ok(!e0,`litera po literze bez wywrotki: ${n} ${e0}`);
+  { // drugi plan: „martwy ciąg” to rumuński, bo innego w planie nie ma, a „o jedną więcej” to seria
+    const PB=[['Przysiad ze sztangą',4,100,5],['Martwy ciąg rumuński',3,90,8],['Uginanie nóg leżąc',3,35,12],['Plank',3,null,45]].map(([name,s,w,r])=>({name,s,w,r})),zl=[];
+    for(const[t,ma]of[['jak w planie, tylko odpuściłam martwy ciąg bo plecy','Martwy ciąg rumuński -'],['jak w planie, martwy poszedł lżej, osiemdziesiąt','Martwy ciąg rumuński 80x8 80x8 80x8'],
+      ['jak w planie, przysiad o jedną serię mniej a martwy o jedną więcej','Przysiad ze sztangą 100x5 100x5 100x5; Martwy ciąg rumuński 90x8 90x8 90x8 90x8'],['zrobiłam wszystko jak w planie tylko w przysiadach doszła piąta seria','Przysiad ze sztangą 100x5 100x5 100x5 100x5 100x5'],
+      ['jak w planie, przysiad zrobiony, martwy zrobiony, uginanie nóg tylko raz','Przysiad ze sztangą plan; Martwy ciąg rumuński plan; Uginanie nóg leżąc 35x12'],['jak w planie, ale plank tylko dwa razy','Plank x45 x45'],['jak w planie, a martwy ciąg sumo 3x5 100','Martwy ciąg sumo 100x5 100x5 100x5']]){
+      const o=trZ(t,{plan:PB}),j=o.ex.map(x=>{const p=PB.find(q=>q.name===x.name),B=p?Array.from({length:p.s},()=>({w:p.w,r:p.r})):[];return x.name+' '+(x.brak?'-':x.plan?'plan':zPlanu(x,B).sets.map(s=>(s.w??'')+'x'+s.r).join(' '))}).join('; ');if(j!==ma)zl.push(t+': '+j)}
+    ok(!zl.length,'drugi plan: nogi, martwy ciąg rumuński, plank '+zl.join(' | '))}
+  {const zl=[];for(const t of['jak w kilo 5 mniej, reszta jak w planie','Biceps pięć kilo mniej. zgodnie bez ostatniej serii. Reszta Triceps planem., reszta jak w planie'])try{trZ(t,{plan:PL})}catch(e){zl.push(t+': '+e.message)}ok(!zl.length,'różnica przy nazwie, której nie ma: bez wywrotki '+zl.join())}
+  ok(!trZ('dzień dobry, wszystko jak w planie',{plan:PL}).ex.length&&trZ('dzień dobry 3x10 60',{plan:PL}).ex.length===1,'„dzień dobry” na początku to powitanie, a z liczbami ćwiczenie');
   const bez=['ława 8 8 7','ława ostatnia seria 7','ława 85','ława 5x5 100, wiosło 4x8 80, wszystko weszło','ława jak w planie, wiosło 65'].filter(t=>trZ(t,{plan:PL}).reszta||trZ(t,{plan:PL}).ex.some(x=>x.rp));ok(!bez.length,'bez „jak w planie” dla całego treningu nic się nie dopowiada '+bez.join(' | '))}
 
 const NOW=new Date('2026-12-16T18:00:00+01:00').getTime(),T=d=>new Date(NOW+d*864e5).toLocaleDateString('sv',{timeZone:'Europe/Warsaw'}),L=[[LA,3,'5-8',80,6],[WI,3,'8-10',60,9],[BI,3,'8-12',30,10],[TR,3,'10-12',25,11],[WZ,4,'12-15',8,13]]; // cele na dziś: 7, 10, 11, 12, 14

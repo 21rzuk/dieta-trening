@@ -19,6 +19,7 @@ const powody=[],uwagi=[],niepewne=[];
 const powod=(tytul,opis=[],klucz=opis)=>{const kod=md5(tytul+'\n'+[].concat(klucz).join('\n')).slice(0,4);powody.push({kod,tytul,opis:[].concat(opis),ok:celowo.has(kod)});if(!celowo.has(kod))mow(`NIE: ${tytul}`)};
 
 // ---- skąd jest stara wersja i czy to, co zapamiętane, dotyczy tych samych plików ----
+// refs/remotes/… wprost: klon, który pobiera tylko jedną gałąź, sam z siebie nie przesuwa origin/gh-pages i porównanie szłoby ze starą wersją
 function zSerwera(){if(git('fetch','-q','origin','+gh-pages:refs/remotes/origin/gh-pages','+main:refs/remotes/origin/main')===null)uwagi.push('Nie udało się zapytać GitHuba, porównuję z tym, co ten komputer pobrał ostatnio.');
   const c=git('rev-parse','origin/gh-pages');if(!c)throw new Error('Nie widzę origin/gh-pages. Podaj folder starej wersji: node tests/tester/mozna.js /nowa /stara');
   const f=path.join(TMP,'serwer-'+c.slice(0,12));if(fs.existsSync(f))return f;
@@ -38,7 +39,7 @@ async function czesc(folder,nazwa,args){const dir=pamiec(folder,...args),plik=pa
   fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});const r=await program('index.js',['--folder='+folder,...args],{OUT:dir});
   if(!fs.existsSync(plik)){niepewne.push(`${nazwa}: ${r.kod===null?`przerwane po ${LIMIT} s`:(r.za+r.t).trim().split('\n').pop().slice(0,200)}`);return null}
   for(const f of fs.readdirSync(dir))if(f!=='czesc.json')fs.rmSync(path.join(dir,f));mow(nazwa);return json(plik)}
-const EKRANY=['--tylko=ekrany','--osoba=wszystko','--poziom='+POZIOM,'--mala'],ZADANIA=['--tylko=zadania,zapis'],LOSOWO=['--tylko=losowo','--kroki=100'];
+const EKRANY=['--tylko=ekrany','--osoba=wszystko,telefon,multisport','--poziom='+POZIOM,'--mala'],ZADANIA=['--tylko=zadania,zapis','--bez-szukania'],LOSOWO=['--tylko=losowo','--kroki=100'],DWA=['--tylko=dwa-razy','--mala'];
 const mapaStarej=folder=>czesc(folder,'ekrany starej wersji',jest(path.join(pamiec(folder,...EKRANY),'czesc.json'))?EKRANY:[...EKRANY,'--lekko']); // pełne zwiedzanie idzie tą samą drogą, więc po wgraniu nic nie trzeba powtarzać
 async function wypowiedzi(folder,Q,nazwa){const plik=pamiec(folder,'zdania'+zdania.czytaj+zdania.odczyt)+'.json',P=jest(plik)?json(plik):{},brak=Q.filter(q=>!P[q]);let bledy=[];
   if(brak.length){const r=await zdania.czytaj(folder,brak,2);brak.forEach((q,i)=>P[q]=r.W[i]);bledy=r.bledy;if(!bledy.length){fs.mkdirSync(WYNIKI,{recursive:true});fs.writeFileSync(plik,JSON.stringify(P))}}mow(nazwa+(brak.length?'':' (z pamięci)'));return{W:Q.map(q=>P[q]),bledy}}
@@ -79,6 +80,8 @@ function ekrany(a,b){const K=najblizej(a),L=najblizej(b),min=(M,n)=>[...M.values
   for(const[n,X]of znikl)powod(`Zniknęło z ekranu: ${skrot(X.map(podpis),4).join(', ')}`,`Nie widać już w ${POZIOM} stuknięciach od startu. Było po ${X[0].n}: ${X[0].d||'od razu'}`,[n,...X.map(x=>x.k)]);
   for(const[n,X]of dalej){const[x,y]=X.sort((p,q)=>(q[1].n-q[0].n)-(p[1].n-p[0].n)||p[0].n-q[0].n)[0];powod(`Dalej niż było: ${podpis(x)}${X.length>1?` i ${ile(new Set(X.map(z=>z[0].k)).size-1||1,'podobny','podobne','podobnych')}`:''}`,[`Widać po ${ile(y.n,'stuknięciu','stuknięciach','stuknięciach')}, było po ${x.n}${y.n?`. Teraz: ${y.d}`:''}`],[n,x.n,y.n])}
   for(const e in a)if(b[e]&&b[e].droga.length>a[e].droga.length)powod(`Dalej do ekranu „${e}”`,`${ile(b[e].droga.length,'stuknięcie','stuknięcia','stuknięć')}, było ${a[e].droga.length}. Teraz: ${b[e].droga.join(' → ')}`,[e,b[e].droga.length,a[e].droga.length]);
+  const nieme=Object.keys(b).filter(e=>a[e]).flatMap(e=>Object.keys(b[e].nic||{}).filter(k=>b[e].nic[k]&&(a[e].nic||{})[k]===0).map(k=>({e,k})));
+  for(const n of new Set(nieme.map(x=>akcja(x.k)))){const X=nieme.filter(x=>akcja(x.k)===n);powod(`Przestało reagować: ${skrot(X.map(x=>podpis({t:b[x.e].gl[x.k][1],...x})),3).join(', ')}`,'W starej wersji to samo stuknięcie zmieniało ekran',[n,...X.map(x=>x.k)])}
   const blizej=[...K.values()].filter(x=>!SAME.has(akcja(x.k))&&L.has(x.k)&&L.get(x.k).n<x.n).map(x=>`${x.t||x.k} ${x.n} → ${L.get(x.k).n}`),geste=Object.keys(a).filter(e=>b[e]).flatMap(e=>[['przyciskow','przycisków'],['slow','słów']].filter(([p])=>b[e][p]-a[e][p]>=(p==='slow'?15:4)&&b[e][p]>a[e][p]*1.2).map(([p,t])=>`${e}: ${t} ${a[e][p]} → ${b[e][p]}`));
   if(nowe.length)uwagi.push('Nowe ekrany: '+nowe.join(', '));if(blizej.length)uwagi.push(`Bliżej niż było: ${skrot(blizej,8).join(', ')}`);if(geste.length)uwagi.push(`Więcej na ekranie: ${skrot(geste,8).join('; ')}`)}
 
@@ -89,7 +92,9 @@ function zadania(a,b){const kr=[];for(const t of b){const s=a.find(x=>x.id===t.i
 const REKA=new Set(['zasloniete','martwe','pod-komunikatem','pod-klawiatura']);
 function usterki(L,stare){const znane=new Set([...json(path.join(__dirname,'ostatni.json')).klucze,...stare.map(z=>z.key)]),M=new Map();for(const z of L)if(!M.has(z.key))M.set(z.key,z);
   const wyj=new Set(L.filter(z=>z.regula==='wyjatek').map(z=>z.el)),nowe=[...M.values()].filter(z=>!znane.has(z.key)&&!/^(bez-internetu|za-duzo-stukniec)$/.test(z.regula)&&(z.regula!=='wolno'||z.ile>2)&&!(z.regula==='martwe'&&wyj.has(z.el))); // te dwie sprawdza już naSucho i zadania; po błędzie w kodzie przycisk jest też martwy, wystarczy błąd
-  for(const z of nowe.filter(z=>z.rodzaj==='blad'||REKA.has(z.regula)))powod(`${z.rodzaj==='blad'?'Błąd':'Palec nie trafia'}: ${z.regula}, ${z.el}`,[[...new Set(z.opis.split('; '))].join('; '),`Ekran: ${z.ekrany.join(', ')}`,...(z.kroki.length?['Droga: '+z.kroki.join(' → ')]:[])],z.key);
+  // jedna złamana zasada psuje zwykle kilka przycisków naraz: jeden powód
+  const zas=nowe.filter(z=>z.regula==='zasada');for(const id of new Set(zas.map(z=>z.el.split(' ')[0]))){const X=zas.filter(z=>z.el.split(' ')[0]===id);powod(`Złamana zasada: ${X[0].opis}`,[`Przycisk: ${skrot(X.map(z=>z.el.slice(id.length+1)),6).join(', ')}. Ekran: ${X[0].ekrany.join(', ')}`,...(X[0].kroki.length?['Droga: '+X[0].kroki.join(' → ')]:[]),`Wpis „${id}” w tests/tester/zasady.js`],X.map(z=>z.key))}
+  for(const z of nowe.filter(z=>z.regula!=='zasada'&&(z.rodzaj==='blad'||REKA.has(z.regula))))powod(`${z.rodzaj==='blad'?'Błąd':'Palec nie trafia'}: ${z.regula}, ${z.el}`,[[...new Set(z.opis.split('; '))].join('; '),`Ekran: ${z.ekrany.join(', ')}`,...(z.kroki.length?['Droga: '+z.kroki.join(' → ')]:[]),...(z.regula==='zadanie-nieudane'?[`Może tylko zmieniła się droga. Tester sam poszuka nowej: node tests/tester --tylko=zadania --zadanie=${z.el}`]:[])],z.key);
   const reszta=nowe.filter(z=>z.rodzaj!=='blad'&&!REKA.has(z.regula));if(reszta.length)uwagi.push(`Nowe niewygody (${reszta.length}): ${skrot(reszta.map(z=>`${z.regula} ${z.el}: ${z.opis.slice(0,90)} (${z.ekrany[0]})`),8).join('; ')}`)}
 
 let LISTA=[];
@@ -100,16 +105,18 @@ function slowa(Q,a,b){const R=Q.map((q,i)=>({q,a:a.W[i],b:b.W[i],...zdania.porow
   if(Z.length)powod(`Zniknęło bez słowa w ${ile(Z.length,'zdaniu','zdaniach','zdaniach')} z ${Q.length}`,[...grupy.slice(0,8).flatMap(([n,L])=>[`${n} (${L.length}):`,...wiersze(krotkie(L)[0])]),...(grupy.length>8?[`oraz: ${skrot(grupy.slice(8).map(([n,L])=>`${n} (${L.length})`),40).join(', ')}`]:[])],Z.map(r=>r.q+r.n));
   for(const k of['ubylo','skok'])if(K(k).length)powod(`${zdania.RODZAJE[k]} w ${ile(K(k).length,'zdaniu','zdaniach','zdaniach')} z ${Q.length}`,[...krotkie(K(k)).slice(0,10).flatMap(wiersze),...(K(k).length>10?[`i jeszcze ${K(k).length-10}`]:[])],K(k).map(r=>r.q+r.n));
   const inne=['inne','posilek','ilosc','przybylo'].filter(k=>K(k).length);uwagi.push(inne.length?`Zdania, które wychodzą inaczej, ale niczego nie gubią: ${inne.map(k=>`${zdania.RODZAJE[k].toLowerCase()} ${K(k).length}`).join(', ')}. Najczęściej: ${skrotem.slice(0,8).join('; ')}`:`Zdania: ${Q.length} sprawdzonych, ${R.length?'poza powyższymi ':''}bez różnic`)}
+function noweNazwy(NS,SL,a,b){const M=new Map();NS.forEach((q,i)=>{const z=a[i]&&b[i]&&zdania.zabrane(SL.Z.get(q),a[i],b[i],SL.nasze);if(z)M.set(z[1],[...(M.get(z[1])||[]),{q,z}])});if(!M.size)return;
+  powod(`Nowa nazwa zabiera zwykłe słowo (${M.size})`,[...M].map(([n,L])=>`${skrot(L.map(x=>`„${x.q}”`),4).join(', ')}: ${n} ${L[0].z[3]} kcal, a było ${L[0].z[0]} ${L[0].z[2]} kcal`),[...M].map(([n,L])=>n+L.map(x=>x.q)))}
 
 (async()=>{const STARA=FOLD[1]?path.resolve(FOLD[1]):zSerwera();fs.mkdirSync(WYNIKI,{recursive:true});for(const f of fs.readdirSync(WYNIKI))if(Date.now()-fs.statSync(path.join(WYNIKI,f)).mtimeMs>14*864e5)fs.rmSync(path.join(WYNIKI,f),{recursive:true,force:true});
-  const{vs,vn,mowa}=await naSucho(STARA,NOWA),wszystkie=zdania.wybrane(ma('wszystkie')),Q=mowa.length||ma('wszystkie')?wszystkie:wszystkie.filter((q,i)=>i%6===0); // rozumienie zdań bez zmian: wystarczy co szóste, sprawdza samo okno
-  mow(`${vs} → ${vn}: ${powody.length?'':'pliki w porządku, '}zdań ${Q.length}`);
+  const{vs,vn,mowa}=await naSucho(STARA,NOWA),wszystkie=zdania.wybrane(ma('wszystkie')),Q=mowa.length||ma('wszystkie')?wszystkie:wszystkie.filter((q,i)=>i%6===0),SL=await zdania.noweSlowa(STARA,NOWA),NS=[...SL.Z.keys()].slice(0,1500); // rozumienie zdań bez zmian: wystarczy co szóste, sprawdza samo okno
+  mow(`${vs} → ${vn}: ${powody.length?'':'pliki w porządku, '}zdań ${Q.length}${NS.length?`, słów z nowych nazw ${NS.length}`:''}`);
   // cztery rdzenie: aktualizacja głównie czeka, więc idzie obok zadań; reszta po kolei, bo każda część sama zajmuje cały procesor
-  const[akt,zn,zs]=await Promise.all([odcisk(STARA)===odcisk(NOWA)||vs===vn?null:program('proby/stara-nowa.js',[STARA,NOWA]).then(r=>{mow(`aktualizacja z ${vs} i praca bez internetu`);return r}),czesc(NOWA,'zadania w nowej wersji',ZADANIA),czesc(STARA,'zadania w starej wersji',ZADANIA)]);
+  const[akt,zn,zs,dw]=await Promise.all([odcisk(STARA)===odcisk(NOWA)||vs===vn?null:program('proby/stara-nowa.js',[STARA,NOWA]).then(r=>{mow(`aktualizacja z ${vs} i praca bez internetu`);return r}),czesc(NOWA,'zadania w nowej wersji',ZADANIA),czesc(STARA,'zadania w starej wersji',ZADANIA),czesc(NOWA,'podwójne stuknięcia',DWA)]);
   if(akt&&akt.kod)powod('Aktualizacja albo praca bez internetu nie działa',(akt.t.match(/^ŹLE: (.*)$/m)||[,(akt.za||akt.t||'brak odpowiedzi').trim().split('\n').pop()])[1].split(' | '));
   if(zn&&zs)zadania(zs.czasy,zn.czasy);const en=await czesc(NOWA,'ekrany nowej wersji',EKRANY),es=await mapaStarej(STARA);if(en&&es)ekrany(es.mapa,en.mapa);
-  const[a,b]=await Promise.all([wypowiedzi(STARA,Q,'zdania w starej wersji'),wypowiedzi(NOWA,Q,'zdania w nowej wersji')]);slowa(Q,a,b);
-  const lo=await czesc(NOWA,'klikanie na oślep',LOSOWO);usterki([zn,en,lo].filter(Boolean).flatMap(c=>c.lista),zs?zs.lista:[]);for(const c of[en,es])if(c&&c.urwane.length>c.akcje*.05)niepewne.push(`Ekrany ${c.wersja}: ${c.urwane.length} z ${c.akcje} dróg się nie powtórzyło, np. ${c.urwane[0]}`);
+  const[a,b]=await Promise.all([wypowiedzi(STARA,[...Q,...NS],'zdania w starej wersji'),wypowiedzi(NOWA,[...Q,...NS],'zdania w nowej wersji')]);slowa(Q,a,b);noweNazwy(NS,SL,a.W.slice(Q.length),b.W.slice(Q.length));
+  const lo=await czesc(NOWA,'klikanie na oślep',LOSOWO);usterki([zn,dw,en,lo].filter(Boolean).flatMap(c=>c.lista),zs?zs.lista:[]);for(const c of[en,es])if(c&&c.urwane.length>c.akcje*.05)niepewne.push(`Ekrany ${c.wersja}: ${c.urwane.length} z ${c.akcje} dróg się nie powtórzyło, np. ${c.urwane[0]}`);
 
   const zle=powody.filter(p=>!p.ok),W=[];W.push('',`${zle.length?'NIE':niepewne.length?'NIE WIEM':'MOŻNA'} · ${vs} → ${vn} · ${sek()} s${powody.length>zle.length?` · przyjęte jako zamierzone: ${powody.length-zle.length}`:''}`);
   for(const p of zle)W.push('',`[${p.kod}] ${p.tytul}`,...p.opis.map(x=>'   '+x));if(niepewne.length)W.push('','Nie udało się sprawdzić:',...niepewne.map(x=>' - '+x));if(uwagi.length)W.push('','Do wiadomości:',...uwagi.map(x=>' - '+x));

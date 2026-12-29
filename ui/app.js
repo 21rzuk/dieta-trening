@@ -153,7 +153,11 @@ const setBad=(ei,si)=>wrong(['w','r'].map(f=>[document.querySelector(`input[data
 // Drugie szybkie stuknięcie w to samo miejsce nic nie robi, jeśli pod palcem jest już co innego: arkusz się zamknął, karta zniknęła, lista narysowała się od nowa.
 // Ten sam przycisk (plus i minus, „+ seria”, strzałki dni) działa za każdym razem, choć po narysowaniu od nowa jest innym elementem, dlatego porównuje się data-*.
 // gone: drugie stuknięcie ma nie działać, nawet gdy data-* są takie same: wiersze listy mają numery, a ptaszek serii i gwiazdka by się odznaczyły. fresh: liczba do przesuwania (pas-n) albo „Cofnij”, które właśnie wjechały pod palec. performance.now, bo zegar telefonu może się przestawić.
-const shut={t:-1e3,x:0,y:0,k:''},gone=(x=shut.x,y=shut.y)=>Object.assign(shut,{t:performance.now(),x,y,k:null});
+const shut={t:-1e3,p:-1e3,x:0,y:0,k:''},gone=(x=shut.x,y=shut.y)=>Object.assign(shut,{t:performance.now(),p:performance.now(),x,y,k:null});
+let dot=0;document.addEventListener('touchstart',e=>{dot=e.timeStamp},{capture:true,passive:true}); // kiedy palec naprawdę dotknął: klik na zajętej stronie przychodzi później, a dotyk ma swoją godzinę (symulator iPhone'a, 29 gru)
+/* Ptaszek zaraz po ptaszku: odstęp liczony między dotknięciami palca, nie od końca rysowania. Pierwszy ptaszek po włączeniu telefonu uruchamia dźwięk i trwa nawet pół sekundy, a wtedy następna seria, odhaczona po 0,8 s, ginęła.
+   Dotknięcie, zanim ekran się zmienił albo do 0,2 s potem, to dalej drugie stuknięcie w to samo: palec nie mógł jeszcze zobaczyć następnej serii. */
+const zaSzybko=(el,n,p)=>shut.tk&&el&&el.closest('.set.nx')?p-shut.p<450||p-shut.t<200:n-shut.t<dwaR(el);
 const dwaR=el=>!el?300:el.closest('.dz .pls,.dk [data-a=start]')?600:el.closest('.set.nx')?450:300; // na pulpicie Diety i na pulpicie treningu w miejsce zapisanej rzeczy wjeżdża następna, z takim samym ptaszkiem pod palcem: drugie stuknięcie czeka dłużej. „Start” stoi pod wierszami arkuszy, więc wolniejsze drugie stuknięcie zaczynało trening. Serie odhaczane jedna po drugiej co pół sekundy mają wejść wszystkie
 const fresh=(el,m=20)=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<dwaR(el)&&shut.x>q.left-m&&shut.x<q.right+m&&shut.y>q.top-m&&shut.y<q.bottom+m}; // m: tyle px obok też się liczy, bo palec nie trafia dwa razy w ten sam punkt
 const close=()=>{if($('#shade').classList.contains('on'))gone();stopScan();PLY.stop();swapItem=null;parItem=null;ety=null;oko=null;$('#shade').classList.remove('on');$('#v').inert=false;$('#sheet').innerHTML='';$('#sheet').className='';kbSpr()}; // inert: strzałka nad klawiaturą nie wejdzie w pole serii schowane pod arkuszem
@@ -817,11 +821,11 @@ function zdBox(raw,nic){ // nic: wyniki zwykłego szukania, gdy jest puste albo 
 const gd=x=>(x.k||cur)+'|'+(x.meal??addMeal);
 /* Tytuł „Dodaj” to wybór posiłku: niewidoczny <select> na nagłówku, więc wpisany tekst zostaje. Nie ma go przy zamianie i paragonie, ani gdy posiłek nazwało samo zdanie. */
 const mpo=()=>`<select id="mpo" aria-label="Posiłek">${MEALS.map((n,m)=>`<option value="${m}"${m===addMeal?' selected':''}>${n}</option>`).join('')}</select>`;
-function mpZm(m){const h=$('#sheet h2'),t=MEALS[m];addMeal=m;KA=null;h.dataset.t=h.textContent=/^Dziś, /.test(h.dataset.t||h.textContent)?'Dziś, '+t.toLowerCase():t;flist()}
+function mpZm(m){const h=$('#sheet h2'),t=MEALS[m];if($('#zdl'))for(const x of zd)if(x.meal===addMeal)x.meal=m;addMeal=m;KA=null;h.dataset.t=h.textContent=/^Dziś, /.test(h.dataset.t||h.textContent)?'Dziś, '+t.toLowerCase():t;flist()}
 function zdTyt(jest){ // tytuł okna mówi, dokąd to trafi: „na kolację dwa jajka” w oknie „Obiad” to „Kolacja”, a kilka posiłków naraz to dzień
   const h=$('#sheet h2'),mp=$('#mpo');if(!h||parItem||swapItem)return;h.dataset.t??=h.textContent;const M=jest?[...new Set(zd.map(gd))]:[],D=[...new Set(M.map(m=>m.split('|')[0]))],[k,m]=(M[0]||'').split('|');
   const zw=!M.length||M.length===1&&M[0]===cur+'|'+addMeal;if(mp)mp.hidden=!zw;h.textContent=zw?h.dataset.t:M.length===1?(k!==cur?dzienN(k)+' · ':'')+MEALS[m]:D.length>2?'Kilka dni':D.map(dzienN).join(' i ')}
-const zdRys=()=>{$('#zdl').innerHTML=zdHtml();zdTyt(1)};
+const zdRys=()=>{zd.popr=1;$('#zdl').innerHTML=zdHtml();zdTyt(1)}; // tylko po stuknięciu na liście, więc od tej chwili są w niej czyjeś poprawki
 const zwHtml=m=>{const j=zd.findIndex(x=>x.zwA&&gd(x)===m),b=j<0?null:zd[j].zwA;return b?`<div class="chips zda"><button data-a="zdZw" data-j="${j}">Albo: ${esc(zestaw(b))} · ${r(b.reduce((a,x)=>a+x.kcal*x.g/100,0))} kcal</button></div>`:''}; // drugi zwykły zestaw
 // czego Szlif nie zna: jedna linijka na dole, a kalorie dopiero po stuknięciu w słowo
 const nieRoz=m=>{const L=zd.map((x,j)=>x.brak&&!x.nic&&!x.otw&&gd(x)===m?`<button data-a="zdBr" data-j="${j}">${esc(x.txt)}</button>`:'').join('');return L&&`<div class="chips zda nrz"><span>${zd.prz?'Niepoliczone:':'Nie rozumiem:'}</span>${L}</div>`};
@@ -853,7 +857,8 @@ function flist(trwa){ // trwa: ktoś jeszcze mówi
   clearTimeout(mowZ);mowZ=0;const mow=$('#sheet.mow'),zd0=zd,cand0=cand,txt=mow&&ROZ?mowCo(trwa):($('#q')?.value||'').trim();
   if(!mow)zdPot='';const prz=przZ(txt);if(mow&&txt&&!prz&&!zdPot&&!saNotatki($('#q').value)&&TZ.czyTrening($('#q').value)){zd=null;cand=[];$('#on').innerHTML='';$('#fl').innerHTML=obcy('To brzmi jak trening.','mowTr','Zapisz w treningu');return zdTyt()} // mikrofon wygląda na obu zakładkach tak samo, więc łatwo powiedzieć nie temu
   if(mow&&!txt){zd=null;cand=[];$('#fl').innerHTML=$('#on').innerHTML='';return zdTyt()}
-  if(prz){const h=przBox(prz,txt);if(h){cand=[];mowL=txt;$('#q').style.maxHeight='96px';$('#fl').innerHTML=`<div id="zdl">${h}</div>`;$('#on').innerHTML='';return zdTyt(1)}}
+  if(zd?.popr&&zd.txt===txt&&$('#zdl'))return zdRys(); // ten sam tekst: poprawiona lista zostaje, gdy dojdzie duża baza albo zmieni się posiłek
+  if(prz){const h=przBox(prz,txt);if(h){cand=[];mowL=zd.txt=txt;$('#q').style.maxHeight='96px';$('#fl').innerHTML=`<div id="zdl">${h}</div>`;$('#on').innerHTML='';return zdTyt(1)}}
   const raw=kalorie(txt),pop=zdPot||!raw?'':calo(()=>popZ(raw),'');if(pop){zd=null;cand=[];mowL=txt;$('#fl').innerHTML=pop;$('#on').innerHTML='';return zdTyt()}
   const kc=zdPot||!raw||saNotatki(raw)?null:calo(()=>porK(raw),null),q=nz(raw),rc=recents(addMeal,null,q||parItem||swapItem?'':cur).map(naRaz),own=Object.values(S.foods).map(f=>({...f,src:'moje',own:1}));
   const fv=favList(rc),kup=parItem?[]:kupLista(addMeal).map(f=>({...f,fav:isFav(f.name)?1:0,szuk:q?1:0})),nk=q?0:kup.length>10&&!kupAll?8:kup.length; // kupione z paragonu: pierwsza grupa, przy szukaniu na początku
@@ -864,7 +869,7 @@ function flist(trwa){ // trwa: ktoś jeszcze mówi
   if(oko&&!q&&!parItem&&!swapItem){cand=okoL();$('#on').innerHTML='';$('#fl').innerHTML=addedBox()+(cand.length?`<div class="card">${cand.map((f,i)=>rowFood(f,i)).join('')}</div>`:'');return}
   const fromDB=q&&cand.some(f=>f.n),nf=q?0:nk+cand.slice(nk).filter(f=>f.fav).length,rows=(a,b)=>cand.slice(a,b).map((f,j)=>rowFood(f,a+j)).join('');
   if(trwa&&(!z||zd.length&&(zd.at(-1).brak||!zd.at(-1).sure))){zd=zd0;cand=cand0;return} // zostaje to, co już widać
-  if(z){mowL=txt;$('#fl').innerHTML=`<div id="zdl">${z}</div>`+(cand.length&&!zd.sam&&!$('#sheet.mow')&&!(zd.length>1&&zd.every(x=>x.sure))?`<p class="fh">Albo jeden produkt</p><div class="card">${rows(0,cand.length)}</div>`:'');$('#on').innerHTML='';return zdTyt(1)} // posiłek na górze, zwykłe wyniki dalej pod nim
+  if(z){mowL=zd.txt=txt;$('#fl').innerHTML=`<div id="zdl">${z}</div>`+(cand.length&&!zd.sam&&!$('#sheet.mow')&&!(zd.length>1&&zd.every(x=>x.sure))?`<p class="fh">Albo jeden produkt</p><div class="card">${rows(0,cand.length)}</div>`:'');$('#on').innerHTML='';return zdTyt(1)} // posiłek na górze, zwykłe wyniki dalej pod nim
   zdTyt();
   $('#fl').innerHTML=stolSzuk(raw)+(q?'':addedBox()+propL())+(nf?(nk?`<p class="fh">Kupione ostatnio</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Pokaż wszystkie (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Ulubione</p><div class="card">${rows(nk,nf)}</div>`:'')+`${cand.length>nf?`<p class="fh">Ostatnio jedzone</p><div class="card">${rows(nf,cand.length)}</div>`:''}`
     :cand.length?(typo?`<p class="cap fhint">Nic nie pasuje dokładnie. Podobne nazwy:</p>`:'')+`<div class="card">${rows(0,2)}${kcRow(q,w)}${rows(2,cand.length)}</div>`:!q?'':`<div class="card"><div class="empty">${DB?'Nie mam tego w telefonie.'+(swapItem||parItem?'':` Ile to mniej więcej kcal?<div class="chips" style="justify-content:center">${kcCh([300,500,700,900])}</div>`):'<span class="spin"></span> Wczytuję bazę produktów'}</div></div>`);
@@ -1783,12 +1788,12 @@ function whTick(o){ // jedno drgnięcie
   const s=o.g.querySelector('input'),left=o.t0+230-performance.now();if(!s)return;if(left>0){o.tt=o.tt||setTimeout(()=>{o.tt=0;if(wd===o)whTick(o)},left);return}
   o.sd=!o.sd;s.style.left=o.sd?'-300%':'300%';s.getBoundingClientRect()}
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-a]'),k=el?JSON.stringify(el.dataset):'',n=performance.now(); // e.detail 0 to klawiatura i czytnik ekranu
+  const el=e.target.closest('[data-a]'),k=el?JSON.stringify(el.dataset):'',n=performance.now(),p=dot>0&&dot<=n&&n-dot<5e3?dot:n;dot=0; // e.detail 0 to klawiatura i czytnik ekranu
   if(e.target.id==='okf')return; // to samo stuknięcie, przekazane z aparatu na dole Diety
-  if(e.detail){if(n-shut.t<dwaR(el)&&k!==shut.k&&Math.hypot(e.clientX-shut.x,e.clientY-shut.y)<20)return e.preventDefault();Object.assign(shut,{t:n,x:e.clientX,y:e.clientY,k})}
+  if(e.detail){if(zaSzybko(el,n,p)&&k!==shut.k&&Math.hypot(e.clientX-shut.x,e.clientY-shut.y)<20)return e.preventDefault();Object.assign(shut,{t:n,p,x:e.clientX,y:e.clientY,k,tk:el&&el.dataset.a==='tick'})}
   if(e.target.id==='shade')return close();
   if(!el)return;if(rep&&rep.b===el&&rep.n){rep=null;return}rep=null;unbad();if(A[el.dataset.a])A[el.dataset.a](el.dataset,el);
-  if(e.detail)shut.t=performance.now(); // liczone od końca rysowania: na wolnym telefonie drugie stuknięcie czeka w kolejce
+  if(e.detail){shut.t=performance.now();shut.p=p} // t liczone od końca rysowania: na wolnym telefonie drugie stuknięcie czeka w kolejce
 });
 document.addEventListener('input',e=>{
   const t=e.target;t.removeAttribute('aria-invalid');if(t.className==='mwq')rosnie(t);

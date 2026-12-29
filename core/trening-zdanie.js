@@ -4,12 +4,12 @@
    Zasada: niczego nie dopowiadać. Czego zdanie nie mówi, to null, a serii jest tyle, ile z niego wynika. plan: „jak w planie”, ost: „jak ostatnio”, brak: „bez wiosła”,
    ss: numer superserii, ten sam przy dwóch ćwiczeniach (core/superseria-zdanie.js), zm: poprawka do planu („jak w planie, tylko ostatnia 6”; i=-1 to ostatnia seria), rp: reszta treningu jest jak w planie (1) albo jak ostatnio (2), więc czego tu brakuje, dokłada core/inaczej.js. Czego czytnik nie rozumie, trafia do pom i widać to na liście.
    Kolejność: słowa i liczby (tokeny), zwroty (jak w planie, ostatnia, nie), nazwy, na końcu liczby każdego ćwiczenia (serie). */
-import {nz} from './util.js?v=1.53.0';
-import {ktore} from './nazwa-cw.js?v=1.53.0';
-import {CW} from './cwiczenia.js?v=1.53.0';
-import {uslysz} from './uslyszane.js?v=1.53.0';
-import {maSS,pary,razem,znaki} from './superseria-zdanie.js?v=1.53.0';
-import {roznice} from './inaczej.js?v=1.53.0';
+import {nz} from './util.js?v=1.54.0';
+import {ktore} from './nazwa-cw.js?v=1.54.0';
+import {CW} from './cwiczenia.js?v=1.54.0';
+import {uslysz} from './uslyszane.js?v=1.54.0';
+import {maSS,pary,razem,znaki} from './superseria-zdanie.js?v=1.54.0';
+import {roznice} from './inaczej.js?v=1.54.0';
 
 /* ---------- liczby słowami ---------- */
 const JED={dwoma:2,trzema:3,czterema:4,piecioma:5,szescioma:6,siedmioma:7,osmioma:8,dziewiecioma:9,jeden:1,jedna:1,jedno:1,jedne:1,jednej:1,dwa:2,dwie:2,dwoch:2,trzy:3,trzech:3,cztery:4,czterech:4,piec:5,pieciu:5,szesc:6,szesciu:6,siedem:7,siedmiu:7,osiem:8,osmiu:8,dziewiec:9,dziewieciu:9},
@@ -445,6 +445,8 @@ const GAD=/^(czekal[ae]m|czekania|kolejk\w*|gosc|gosciu|gapil\w*|ludzi|czuj[ea]|
 const GRUPA=/^(nog[iae]?|bic\w*|tric\w*|plec\w*|grzbiet\w*|klat\w*|bark\w*|biceps\w*|triceps\w*|brzuch\w*|ramion\w*|rece|posladk\w*|dup\w*|lap[aey]|gora|gore|dol)$/;
 const CARD=/^(rower\w*|biezni\w*|bieg\w*|orbitrek\w*|eliptyk\w*|wioslarz\w*|ergometr\w*|stepper\w*|steper\w*|schod\w*|spacer\w*|basen\w*|plywan\w*|cardio|kardio|rozciag\w*|mobil\w*|sauna|skakank\w*)/; // minuty bez serii: to nie jest ćwiczenie z powtórzeniami
 const LICZB=/^(n|kg|cz|x|razy|po|na|ser|pow|ost|nr|nie|z|bezw|cisza)$/,ROZN=/^(min|ile|plus)$/,ZROB=/^(zrobi(on|l)|robil|weszl|poszl|wyszl|zalicz|siadl|wpadl|odhacz|ogarni|skoncz)/;
+/* „Jak w planie, bez martwego ciągu”, a w planie jest rumuński: gdy powiedziane słowa pasują do dokładnie jednego ćwiczenia z planu, chodzi o nie. */
+const zTego=(q,c,plan)=>{if(!q||!q.name||plan.some(p=>p.name===q.name))return q;const W=nz(q.name).split(/[^a-z]+/).filter(v=>v.length>3&&c.some(x=>rdz(x.r).length>2&&v.startsWith(rdz(x.r).slice(0,5)))),K=W.length?plan.filter(p=>W.every(v=>nz(p.name).includes(v.slice(0,5)))):[];return K.length===1?{...q,name:K[0].name,sure:true,alt:[q.name]}:q};
 export function trZ(tekst,o={}){
   const ctx={plan:(o.plan||[]).map(p=>typeof p==='string'?{name:p}:p),znane:o.znane||[]},sek=o.sek||(n=>/^plank/i.test(n)),pom=[],zaj=new Set,src=zapis(uslysz(razem(rowno(tekst))).replace(JEDNA,' '),pom);
   const nie=[],{dzien,tekst:czyste}=kiedy(src,o.dow??new Date().getDay());
@@ -459,7 +461,7 @@ export function trZ(tekst,o={}){
     if(t.k==='resz'){let j=i+1;while(T[j]&&(T[j].k==='sep'||T[j].k==='w'&&SZUM.has(T[j].r)))j++;if(T[j]&&T[j].k==='plan'){reszta=1;e=null;i=j+1;resz=1;continue}if(T[j]&&T[j].k==='jakost'){reszta=2;e=null;i=j+1;continue}if(T[j]&&T[j].k==='brakp'){i=j+1;e=null;continue}
       if(!E.length&&(T.slice(Math.max(0,i-2),j).some(x=>x.k==='w'&&ZROB.test(x.r)))&&(!T[j]||T[j].k==='brak'||T.slice(i+1,j).some(x=>/^(tylko|ale|zamiast)$/.test(x.r)))){reszta=1;resz=1;i=j;continue} // „wszystko zrobione, tylko ława ostatnia 7”
       i++;continue}
-    if(t.k==='plan'||t.k==='jakost'){const p=t.k==='plan'?'plan':'ost';let q=E.length,b=0;while(q&&!E[q-1].T.some(x=>/^(n|kg|cz)$/.test(x.k))&&!E[q-1].plan&&!E[q-1].ost&&!E[q-1].brak){E[--q][p]=1;b=1}
+    if(t.k==='plan'||t.k==='jakost'){const p=t.k==='plan'?'plan':'ost';let q=E.length,b=0;while(q&&!E[q-1].T.some(x=>/^(n|kg|cz)$/.test(x.k)||o.rp&&ROZN.test(x.k))&&!E[q-1].plan&&!E[q-1].ost&&!E[q-1].brak){E[--q][p]=1;b=1}
       if(!b&&!E.length){let j=i+1;while(T[j]&&/^(sep|kon)$/.test(T[j].k)||T[j]&&T[j].k==='w'&&SZUM.has(T[j].r))j++;if(!T[j]||T[j].k!=='w'||1)reszta=reszta||(p==='plan'?1:2)}
       else if(!b&&E.length&&resz===0&&i>0)reszta=reszta||(p==='plan'?1:2);
       i++;continue}
@@ -476,7 +478,7 @@ export function trZ(tekst,o={}){
           const q=nazwa([...e.L,...c],ctx,new Set([...zaj].filter(x=>x!==nz(e.name||''))));if(q&&q.name&&(!e.name||q.name!==e.name)&&(!e.sure||e.L.length<3)){zaj.delete(nz(e.name||''));Object.assign(e,q);zaj.add(nz(q.name))}if(e.T.length)e.T.push({k:'w',r:'sprzet'});byl=1;return}
         if(L.some(x=>GAD.test(x.r))&&!c.some(x=>GL.test(x.r))&&!(ci===C.length-1&&lb)){pom.push(src.slice(c[0].a,c.at(-1).b));return} // „już nóg nie czuję”
         const ost=ci===C.length-1,tak=!ci&&e&&e.name&&!brak&&(T[i-1].k==='nie'||T[j]&&T[j].k==='nie')&&sp.length&&T.slice(j,j+4).filter(x=>/^(n|kg)$/.test(x.k)).length===1&&sp.every(x=>e.L.some(y=>y.r.startsWith(rdz(x.r)))), // „triceps 25 3x12, znaczy triceps 27,5”: to samo ćwiczenie, a nie drugie na triceps
-          q=tak?{name:e.name,sure:e.sure,alt:e.alt}:nazwa(c,ctx,zaj);if(q&&q.name&&q.sure&&innyRuch(c,q.name))q.sure=false; // „rozpiętki na wyciągu górnym” to nie ściąganie drążka, więc lista pyta
+          q=tak?{name:e.name,sure:e.sure,alt:e.alt}:o.rp?zTego(nazwa(c,ctx,zaj),c,ctx.plan):nazwa(c,ctx,zaj);if(q&&q.name&&q.sure&&innyRuch(c,q.name))q.sure=false; // „rozpiętki na wyciągu górnym” to nie ściąganie drążka, więc lista pyta
         if(brak&&ost&&lb&&(C.length>1||brak===2)||brak===3&&ci)brak=0; // „bez skosu, boki 10 3x12”: boki mają już swoje liczby
         if(brak){if(q&&q.name){if(!E.some(x=>x.name===q.name))E.push({...q,raw:c.map(x=>x.o).join(' '),brak:1,T:[]});e=null;byl=1}else pom.push(src.slice(c[0].a,c.at(-1).b));return}
         if(!q&&!(ost&&lb)){pom.push(src.slice(c[0].a,c.at(-1).b));return}

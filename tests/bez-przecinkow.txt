@@ -159,7 +159,7 @@ kanapka ser|Chleb pszenny 35 + Ser żółty gouda 30
 kanapka szynka|Chleb pszenny 35 + Szynka 30
 kanapka szynka ser|Chleb pszenny 35 + Szynka 30 + Ser żółty gouda 30
 kanapka pomidor|Chleb pszenny 35 + Pomidor 150
-kanapka baton|Kanapka z szynką i serem 120 + Baton proteinowy 60
+kanapka baton|Kanapka z szynką i serem 120 + Baton proteinowy 50
 kanapka sok|Kanapka z szynką i serem 120 + Sok pomarańczowy 250
 kanapka ciasto|Kanapka z szynką i serem 120 + Ciasto z owocami 100
 kanapka twarożek|Kanapka z twarożkiem 120

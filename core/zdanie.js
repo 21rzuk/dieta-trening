@@ -2,7 +2,7 @@
    zdanie(tekst, kandydaci) dzieli tekst na produkty programowaniem dynamicznym po słowach, bo dyktowanie iOS nie stawia przecinków:
    każdy ciąg słów dostaje najlepszego kandydata i punkty, liczba idzie do produktu przed nią albo po niej, a wygrywa podział z największą sumą.
    Słowo bez kandydata lepiej oddać jako {brak} niż zgadywać; sure:false znaczy „pokaż, ale daj poprawić”. */
-import {nz,zPamiecia} from './util.js?v=1.53.0';
+import {nz,zPamiecia} from './util.js?v=1.54.0';
 
 /* ---------- odmiana ----------
    Rdzeń słowa: jedna końcówka mniej i bez ruchomego e (bułek = bułka, ogórek = ogórka). Po obu stronach ten sam, więc nie musi być ładny. */
@@ -45,7 +45,7 @@ const WAGA={'łyżeczka':[[/oliw|olej/,4.5],['',5]],'łyżka':[[/platki|otreb|na
   'szklanka':[[/platki|musli|granol/,90],[/borow|malin|truskaw|winogr|jagod/,150],['',250]],'kubek':[[/skyr|jogurt|serek|smietan/,0],['',250]],'garść':[[/borow|malin|truskaw|winogr|jagod|czeresn|wisni/,60],[/szpinak|salat|rukol|roszpon/,25],['',30]],
   'kromka':[[/tost/,25],[/chrupk/,10],['',35]],'plaster':[[/^ser|gouda|edam|cheddar|mozzar/,20],[/^(arbuz|melon)/,250],[/^ogorek/,6],[/szynk|poledw|wedlin|kielb|salam/,15],[/boczek/,15],[/chleb/,35],[/karkow/,100],[/schab|piecz/,60],['',20]],
   'miska':[[/^kutia/,150],[/platki|musli|granol/,60],[/popcorn|chips|paluszk|krakers|chrupk|precelk/,40],[/salat[ay]|rukol/,80],['',300]],'talerz':[[/zupa|rosol|barszcz|zurek|krem|flaki/,350],['',0]],'porcja':[['',0]],'opak.':[[/feta|camemb|brie|plesn/,150],[/mozzar/,125],[/^twarog/,250],[/^serek wiej/,200],[/^(skyr|jogurt)/,150],[/^kabanos/,120],[/^parowk/,250],[/^tofu/,180],[/hummus/,200],[/^chips/,140],[/^paluszki sl/,200],[/^(orzech|migdal|pestk|rodzyn)/,150],[/^(szynka|ser zol)/,150],[/^zelk/,100],[/^orzesz|^pistac/,140],[/^(ciastk|herbatn|markiz|biszkopt)/,150],[/^(krakers|chrupk|precel|popcorn|wafle ryz|nachos)/,100],['',0]],'woreczek':[[/^(ryz|kasza)/,100],['',0]],
-  'puszka':[[/cola|napoj/,330],[/piwo/,500],[/fasol|cieciez|ciecierz|kukur|grosz/,240],[/pomidor/,400],['',0]],'kostka':[[/czekol/,6],[/^(ser )?feta/,200],[/^twarog/,250],[/^tofu/,180],[/maslo|margar/,200],[/cukier/,4],['',0]],'kolba':[['',90]],'słoik':[[/^(dzem|powid|konfit)/,280],[/^(maslo orz|krem|pesto|hummus)/,300],[/ogork|papryk|oliwk/,350],['',500]],'ząbek':[['',4]],'główka':[[/brokul/,300],[/kapust/,1000],[/czosn/,40],['',400]],
+  'puszka':[[/cola|napoj/,330],[/piwo/,500],[/fasol|cieciez|ciecierz|kukur|grosz/,240],[/pomidor|mleko kokos/,400],['',0]],'kostka':[[/czekol/,6],[/^(ser )?feta/,200],[/^twarog/,250],[/^tofu/,180],[/maslo|margar/,200],[/cukier/,4],['',0]],'kolba':[['',90]],'słoik':[[/^(dzem|powid|konfit)/,280],[/^(maslo orz|krem|pesto|hummus)/,300],[/ogork|papryk|oliwk/,350],['',500]],'ząbek':[['',4]],'główka':[[/brokul/,300],[/kapust/,1000],[/czosn/,40],['',400]],
   'butelka':[[/wino|prosec/,750],['',500]],'kieliszek':[[/wodk|whisk|rum|gin/,50],['',150]],'filiżanka':[[/espresso/,40],['',150]],'kufel':[['',500]],'gałka':[[/odzywk/,30],[/mozzar/,125],['',50]],'miarka':[['',30]],
   'kawałek':[[/pizz/,100],[/sushi/,25],['',0]],'rządek':[[/czekol/,20],['',0]],'pasek':[[/czekol/,20],[/bocz|bekon/,10],[/kurcz|piers|indyk/,35],['',0]],'kęs':[['',20]],'chochla':[[/^sos/,60],['',150]],'pudełko':[[/^lody/,300],[/^(truskaw|malin|borow|jagod)/,250],['',0]],'kapka':[['',5]],'tabliczka':[['',100]],'szczypta':[['',.5]],'liść':[['',8]],jajko:[['',55]]};
 /* sztuka tam, gdzie domowa porcja z tabel USDA myli (pomidor 17 g to koktajlowy) albo jej brakuje */
@@ -859,7 +859,7 @@ function okreslenia(T,J){
   return T}
 
 export function zdanie(tekst,kandydaci){
-  tekst=dopow(tekst,kandydaci);
+  tekst=dopow(String(tekst??'').replace(/,\s*(?:z?wa[żz]on[a-ząęy]*|waga)(?= (?:przed|po|na) )/gi,m=>' '.repeat(m.length)),kandydaci); // „pierś 100 g, ważona przed smażeniem”: opis, a nie następna rzecz; długość tekstu zostaje
   const J=ix(kandydaci),T=okreslenia(kawalki(tekst,J),J),memo=new Map,od=[];
   T.kino=/(^|[^a-z])kin(o|ie|a)([^a-z]|$)/.test(nz(tekst));
   for(const t of T)if(t.nar===.7&&!J.glowy.has(t.r))t.nar=0; // „z szynka” to mianownik bez ogonka, „z kurczaka” na pewno dopełniacz
@@ -998,8 +998,10 @@ export function zdanie(tekst,kandydaci){
   const plyn=W.some(w=>!w.brak&&/^(mleko|woda|napoj|jogurt|kefir|maslanka|skyr)/.test(w.o.c.n));
   // „zestaw burger i cola”: w zestawie są frytki; z której sieci, sprawdza nazwySieci
   if(T.zest&&!W.some(w=>!w.brak&&/^frytki/.test(w.o.c.n))){const k=W.findIndex(w=>!w.brak&&/^(burger|nugget|kurczak w panier)/.test(w.o.c.n)),f=k>=0&&jedno('frytki');if(f)W.splice(k+1,0,{...W[k],o:{...f,j:W[k].o.j},A:null,nie:1,tx:'frytki',ob:0})}
+  // jeden posiłek, jedna waga: gdy ryż w gramach jest ugotowany, mięso obok też było ważone na talerzu, a nie na surowo. Powyżej 400 g to raczej garnek niż talerz
+  const nt=/(^|[^a-z])na talerzu(?![a-z])/.test(nz(String(tekst))),tal=nt||W.some(w=>{const A=!w.brak&&w.A,g=A?A.m?A.n*A.m:A.u?0:A.n:0;return g>15&&g<=400&&/^(ryz|makaron|kasz|kuskus|bulgur|komos)/.test(w.o.c.n)&&/ ugotowan/.test(nz(ilosc(w,T,J).name))});
   for(const w of W){const txt=w.tx||String(tekst).slice(w.a,w.b).trim(),gole=!w.brak&&w.o.ile<2&&!w.o.dom&&GOLE.test(T[w.i].s),A=w.brak?T.find(t=>t.t==='A'&&t.a>=w.a&&t.b<=w.b):w.A,ile={od:A?Math.min(A.a,w.a):w.a,ob:w.ob||0,il:!!w.A&&!w.A.para,pl:w.pl||0,szt:A&&!A.m&&(!A.u||A.u==='szt.')&&!A.para&&!(!A.u&&A.n>15)?A.n:0,nac:w.top||0,kan:w.tx||T.filter(t=>t.t==='w'&&t.a>=w.a&&t.b<=w.b).map(t=>t.mc?t.o:t.r).join(' ')};for(const t of T)if((t.odw||t.za)&&t.a>=w.a&&t.b<=w.b){if(t.odw)ile.odw=t.odw;if(t.za)ile.za=t.za} // kan: te same słowa bez ilości i miejsca, z „mak royal” jako „mcroyal”; nac: na ilu bułkach albo kromkach to leży
-    if(w.brak||gole&&w.obce){const q=T[w.i].rz;out.push({brak:true,txt,...ile,rz:q?String(tekst).slice(q[0],q[1]):'',gr:A?.m?Math.round(A.n*A.m):A&&!A.u&&A.n>15?A.n:0,ilt:A?String(tekst).slice(A.a,A.b):''})}else{w.zPlynem=plyn;w.kot=T[w.i-1]?.t==='p'&&T[w.i-2]?.s==='kotlet'&&w.o.ile<2;const x=ilosc(w.cal?{...w,A:null}:w,T,J);if(w.cal){x.g=Math.max(1,Math.round(x.g*w.cal.k));x.n=1;x.jed='';x.sure=x.sure&&w.cal.sure}if(w.pl){x.g=Math.max(1,Math.round(x.g*w.pl));x.n=1;x.jed=''}if(gole&&!w.o.c.f.rc||w.nie)x.sure=false;out.push({...x,txt,...ile,okr:w.okr||0})}}
+    if(w.brak||gole&&w.obce){const q=T[w.i].rz;out.push({brak:true,txt,...ile,rz:q?String(tekst).slice(q[0],q[1]):'',gr:A?.m?Math.round(A.n*A.m):A&&!A.u&&A.n>15?A.n:0,ilt:A?String(tekst).slice(A.a,A.b):''})}else{w.tal=tal;w.nt=nt;w.zPlynem=plyn;w.kot=T[w.i-1]?.t==='p'&&T[w.i-2]?.s==='kotlet'&&w.o.ile<2;const x=ilosc(w.cal?{...w,A:null}:w,T,J);if(w.cal){x.g=Math.max(1,Math.round(x.g*w.cal.k));x.n=1;x.jed='';x.sure=x.sure&&w.cal.sure}if(w.pl){x.g=Math.max(1,Math.round(x.g*w.pl));x.n=1;x.jed=''}if(gole&&!w.o.c.f.rc||w.nie)x.sure=false;out.push({...x,txt,...ile,okr:w.okr||0})}}
   out.siec=T.siec;out.zest=T.zest;return out}
 
 /* „mcchicken i małe frytki”: nazwy z sieci (F) są poza listą do rozpoznawania, więc kawałek, którego zdanie nie zna, porównuje się jeszcze z ich początkami. Nazwa niepełna („zinger”) prosi o sprawdzenie.
@@ -1066,7 +1068,7 @@ function ilosc(w,T,J){
   // z historią też, gdy tam jest ugotowany ze zwykłą porcją z listy (dg) albo łyżka: nikt go wtedy nie ważył, tylko „kurczak z ryżem” dostał 150 g
   if(c.stan&&!/^(kaczka|ges) /.test(c.n)&&(!znany||gr&&/ ugotowan/.test(c.n)&&(f0.dg===f0.g||(f0.gs||f0.g)<60)||/^(miska|talerz)$/.test(A?.u||'')&&/ such/.test(c.n))&&!w.stan&&!S.some(t=>STANS.test(t.s))){if(gr||!SKROB.test(c.n)||/^(szklanka|woreczek|opak)/.test(A?.u||''))sure=!gr&&/^piers z kurczaka/.test(c.n)&&sure; // „schabowy z ryżem”: na talerzu ryż jest ugotowany i nie ma o co pytać
     const rod=J.rody.get(rodzaj(c.n))||[],su=rod.find(x=>/ (such|surow)/.test(x.n)),got=rod.find(x=>/ (ugotowan|pieczon)/.test(x.n));
-    c=(gr&&(gr<=120||!/ such/.test(su?.n||''))||A?.u==='woreczek'?su:got)||c} // woreczek waży 100 g przed gotowaniem, a z garnka wychodzi prawie 300 g
+    c=(gr&&(/ such/.test(su?.n||'')?gr<=120&&!w.nt:!w.tal||gr>400)||A?.u==='woreczek'&&/ such/.test(su?.n||'')?su:got)||c} // woreczek waży 100 g przed gotowaniem, a z garnka wychodzi prawie 300 g
   // samo „warzywa” to nie warzywa smażone na patelni, a „mięso mielone” bez słowa jakie to najczęściej wieprzowe
   if(!znany){const m=/^mieso mielone drob/.test(c.n)&&!S.some(t=>/^(drob|indy|kurcz)/.test(t.s))?'mieso mielone wieprzowe':/^warzywa na patelnie/.test(c.n)&&!S.some(t=>/^(patel|smaz)/.test(t.s))?'mieszanka warzyw mrozona':w.nac&&c.n==='losos'?'losos wedzony':'',x=m&&J.naz.get(m);if(x){c=x;if(/^mieso/.test(m))sure=false;else pew=1}}
   else if(gr&&gr<=120&&f0.cnt===1&&/^(ryz|kasza|makaron).* ugotowan/.test(c.n)&&!S.some(t=>STANS.test(t.s)))sure=false; // raz nałożony łyżką to jeszcze nie zwyczaj ważenia po ugotowaniu

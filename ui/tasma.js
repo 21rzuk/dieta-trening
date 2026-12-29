@@ -303,7 +303,7 @@ function euclid(k, n) { const o = []; for (let i = 0; i < k; i++) o.push(Math.ro
 
 export async function flip(bit, album) {
   const sr = bit.sr, P = plan(album), seedS = [album.date, album.id, ...P.tr.map(t => t.sets.map(s => s.w + 'x' + s.r).join())].join('|'), r = rng(hash(seedS)), type = String(album.type || album.name || '');
-  const legs = /nog/i.test(type), pull = /pull/i.test(type), push = /push/i.test(type), mix = legs + pull + push > 1;
+  const legs = /nog/i.test(type), pull = /pull|plec/i.test(type), push = /push|klatk/i.test(type), mix = legs + pull + push > 1;
   const tune = mix ? pick(r, [0, -2, -3, -5, 2]) : legs ? pick(r, [-5, -7, -3]) : pull ? pick(r, [-3, -2]) : pick(r, [0, 2]);
   const groove = mix ? pick(r, ['his', 'bap', 'push', 'drag']) : legs ? 'half' : pull ? pick(r, ['drag', 'bap']) : pick(r, ['push', 'his']);
   const swing = { his: 0, bap: 0.2, push: 0.1, drag: 0.24, half: 0.16 }[groove], hats = pick(r, [2, 2, 4, 1]);

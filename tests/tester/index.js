@@ -7,6 +7,7 @@
 //   --po=folder   zwiedzanie następnych osób: tylko to, czego nie sprawdziła część z tego folderu (OUT osoby „wszystko”); z --tylko=pola od razu złe liczby w polach, które ona znalazła
 //   --start=en/  wersja angielska;  --osoba=nauka,zakupy  tylko te osoby w zwiedzaniu ekranów i w losowym klikaniu
 //   --poziom=3  zwiedza tylko to, do czego dochodzi się w tylu stuknięciach;  --lekko  sama mapa ekranów i przycisków, bez sprawdzania (do porównania dwóch wersji: mozna.js);  --mala  z dwudziestą częścią dużej bazy produktów, dwa razy szybciej
+//   --bez-szukania  gdy znane drogi do zadania nie działają, od razu mówi, że się nie udało, zamiast przez trzy minuty szukać nowej
 //   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --tekst=23  „Większy tekst” z iPhone'a (17 to zwykły);  --ekran=320x568  wszyscy na takim telefonie (tyle ma iPhone SE z powiększonym ekranem);  --rowno=3  mniej naraz na słabszym komputerze;  --czas=150  po tylu sekundach zwiedzanie kończy się raportem z tego, co zdążyło;  OUT=folder  gdzie raport
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. Czas aplikacji stoi (zegar.js), więc to samo ziarno daje tę samą drogę klikania.
 const fs=require('fs'),path=require('path'),osoby=require('./osoby'),telefon=require('./telefon'),ekrany=require('./ekrany'),zadania=require('./zadania'),pliki=require('./pliki'),raport=require('./raport'),{sens,roznica,bezId,zleDane}=require('./dane');
@@ -21,7 +22,7 @@ const REGULY={
   'pusty-ekran':['blad','Aplikacja nie startuje, pusty ekran'],'bez-internetu':['blad','Bez internetu aplikacja się nie otworzy'],
   'wyjscie':['blad','Aplikacja znika z ekranu'],
   'przewija-sie-w-bok':['blad','Strona ucieka w bok'],
-  'dwa-razy':['blad','Szybkie podwójne stuknięcie włącza coś, czego nikt nie wybrał'],'martwe':['niewygoda','Stuknięcie nic nie robi'],'zasloniete':['niewygoda','Przycisk zasłonięty przez coś innego'],'absurd':['niewygoda','Aplikacja przyjmuje absurdalną liczbę bez pytania'],'wolno':['niewygoda','Reakcja wolniejsza niż 0,4 s'],
+  'zasada':['blad','Złamana zasada, ustalona przy wcześniejszym zgłoszeniu'],'dwa-razy':['blad','Szybkie podwójne stuknięcie włącza coś, czego nikt nie wybrał'],'martwe':['niewygoda','Stuknięcie nic nie robi'],'zasloniete':['niewygoda','Przycisk zasłonięty przez coś innego'],'absurd':['niewygoda','Aplikacja przyjmuje absurdalną liczbę bez pytania'],'wolno':['niewygoda','Reakcja wolniejsza niż 0,4 s'],
   'pod-komunikatem':['niewygoda','Stuknięcie w komunikat wpisuje to, co jest pod nim'],
   'komunikat-zaslania':['niewygoda','Komunikat leży na przycisku, którego nie da się spod niego wysunąć'],
   'komunikat-przeszkadza':['niewygoda','Następny krok zasłania komunikat i trzeba czekać, aż zniknie'],
@@ -107,7 +108,7 @@ async function naCzas(E,O){const ktore=arg('zadanie','').split(',').filter(Boole
   return Promise.all(zadania(dzien(NOW),tel.en).filter(t=>!ktore.length||ktore.includes(t.id)).map(async t=>{const o=oGodz(t.osoba,t.godz),proby=[];
   const D=t.drogi.map(droga=>rob(async()=>{const p=await tel.otworz(o),m={ruchy:0,znaki:0,przewiniecia:0};let ok=false,e='';try{await przejdz(p,t.przygotuj||[],{});const gotowe=async()=>t.cel(await tel.czytaj(p),p);ok=await gotowe();if(!ok){await przejdz(p,droga,m);ok=await gotowe();if(!ok)e='droga działa, ale w zapisie nie ma tego, co trzeba'}}catch(x){e=x.message.split('\n')[0]}if(!ok&&ktore.length){fs.writeFileSync(path.join(OUT,t.id+'.jpg'),await p.screenshot({type:'jpeg',quality:70}));console.log(`${t.id}: ${e}. Ślad: ${(m.slad||[]).join(' → ')}. Zrzut: ${path.join(OUT,t.id+'.jpg')}`)}await tel.zamknij(p);return{ok,e,...m,razem:m.ruchy+m.znaki}}));
   proby.push(...await Promise.all(D));let naj=proby.filter(x=>x.ok).sort((a,b)=>a.razem-b.razem||!!a.czekanie-!!b.czekanie)[0],nowa='';
-  if(!naj){const w=await E.zwiedzaj(o,{start:(t.przygotuj||[]).map(k=>({typ:'stuk',k:'css:'+k.replace(/^\?/,''),txt:k,moze:k[0]==='?'})),cel:t.cel,glebokosc:4,wpisz:x=>x.liczba?t.liczba:t.tekst});if(w){const k=w.kroki.slice((t.przygotuj||[]).length);nowa=JSON.stringify(k.map(E.selektor));naj={ok:true,ruchy:k.length+k.filter(x=>x.typ==='pole').length,znaki:k.reduce((a,x)=>a+(x.typ==='pole'?x.v.length:0),0),przewiniecia:0};naj.razem=naj.ruchy+naj.znaki}}
+  if(!naj&&!process.argv.includes('--bez-szukania')){const w=await E.zwiedzaj(o,{start:(t.przygotuj||[]).map(k=>({typ:'stuk',k:'css:'+k.replace(/^\?/,''),txt:k,moze:k[0]==='?'})),cel:t.cel,glebokosc:4,wpisz:x=>x.liczba?t.liczba:t.tekst});if(w){const k=w.kroki.slice((t.przygotuj||[]).length);nowa=JSON.stringify(k.map(E.selektor));naj={ok:true,ruchy:k.length+k.filter(x=>x.typ==='pole').length,znaki:k.reduce((a,x)=>a+(x.typ==='pole'?x.v.length:0),0),przewiniecia:0};naj.razem=naj.ruchy+naj.znaki}}
   const r={id:t.id,nazwa:t.nazwa,limit:t.limit,ok:!!naj,...(naj||{ruchy:0,znaki:0,przewiniecia:0,razem:0}),nowa,e:proby.map(x=>x.e).filter(Boolean)};
   if(nowa)console.log(`zadanie „${t.id}”: znane drogi nie działają (${r.e.join('; ')}). Znalazłem nową, do wklejenia w zadania.js: ${nowa}`);
   if(naj&&naj.czekanie)await rob(async()=>{const p=await tel.otworz(o);await zglos(p,o,'komunikat-przeszkadza','Zadanie',t.id,`${t.nazwa}: krok „${naj.czekanie}” czeka ${String(naj.czekal).replace('.',',')} s`,[]);await tel.zamknij(p)});
@@ -144,14 +145,15 @@ function koniec(c){fs.mkdirSync(OUT,{recursive:true});if(!RAZEM)fs.writeFileSync
   if(c.bezWpisu.length&&E.length)console.log(`Pola bez własnego tekstu w wpisy.js (dostały 100 albo „test”): ${c.bezWpisu.join(', ')}`);
   if(nieznane.length)console.log(`Przyciski, do których tester nie dotarł (${nieznane.length} z ${c.istnieje.length}): ${nieznane.join(', ')}`);
   if(c.urwane.length)console.log(`Niesprawdzone drogi (${c.urwane.length}): ${c.urwane.slice(0,8).join(' | ')}`);
+  const zerwane=c.urwane.filter(u=>!u.includes('zabrakło czasu')).length,niepelny=E.length&&zerwane>Math.max(10,(c.akcje-c.losowych)/20);if(niepelny)console.log(`UWAGA: ${zerwane} dróg się nie powtórzyło, wynik jest niepełny. Najczęściej to usterka testera, a nie aplikacji.`);
   console.log(`\nSzlif ${c.wersja}: błędy ${w.liczby.blad}, niewygody ${w.liczby.niewygoda}, drobiazgi ${w.liczby.drobiazg}. ${E.length?`${E.length} ekranów i ${c.akcje-c.losowych} stuknięć ekran po ekranie, `:''}${c.losowych?c.losowych+' losowych, ':''}${c.sekundy} s.`+(baza?` Nowe od ${baza.wersja}: ${lista.filter(z=>z.nowe).length}${calosc?', zniknęło: '+zniklo.length:''}.`:''));
-  process.exit(lista.some(z=>z.rodzaj==='blad'&&(z.nowe||!baza))?1:0)}
+  process.exit(niepelny||lista.some(z=>z.rodzaj==='blad'&&(z.nowe||!baza))?1:0)}
 
 if(RAZEM)koniec(scal(RAZEM.split(',').map(f=>JSON.parse(fs.readFileSync(path.join(f,'czesc.json'),'utf8')))));
 else (async()=>{
   const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,start:arg('start',''),tekst:+arg('tekst',0),mala:process.argv.includes('--mala')});fs.mkdirSync(OUT,{recursive:true});
   const EK=arg('ekran','').split('x').map(Number),O=osoby(NOW).map(o=>EK[1]?{...o,ekran:EK,...(o.iphone?{iphone:Math.round(o.iphone*EK[0]/o.ekran[0])}:{})}:o),t0=Date.now(),E=ekrany({tel,rob,zglos,czas:+arg('czas',0),lekko:process.argv.includes('--lekko')}),glebokosc=+arg('poziom',14),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
-  const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else {const M=mapa.get(k);for(const x of e.co)M.co.add(x);for(const x in e.gl)if(!M.gl[x]||e.gl[x][0]<M.gl[x][0])M.gl[x]=e.gl[x]}};
+  const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else {const M=mapa.get(k);for(const x of e.co)M.co.add(x);for(const x in e.nic)M.nic[x]=Math.min(M.nic[x]??1,e.nic[x]);for(const x in e.gl)if(!M.gl[x]||e.gl[x][0]<M.gl[x][0])M.gl[x]=e.gl[x]}};
   const kopia=L=>new Map([...L].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}])),po=arg('po','')&&JSON.parse(fs.readFileSync(path.join(arg('po',''),'czesc.json'),'utf8')),juz=po?kopia(po.juz):new Map(); // co już sprawdzone
   if(po)for(const[k,x]of po.pola)E.pola.set(k,{...x,o:kto(x.o)});
   if(!arg('url',''))for(const[f,e]of pliki(folder,arg('start','')))await zglos(null,{id:'pliki'},'bez-internetu','Pliki',f,`${f}: ${e}`,[]);

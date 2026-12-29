@@ -1,9 +1,0 @@
-2373.3 w „Szlif” [365,191]
-2378.2 z ikony [true,"http://localhost:8124/"]
-2383.3 „Czysty” przed null
-2398.8 plik na liście []
-2404.5 plik ["szlif-2026-12-29.json",1089561,"application/json"]
-2407.9 komunikat Wczytano 810 wpisów
-COFNIJ
-2408.0 # WRÓCIŁO WSZYSTKO true [] 
-2638.0 # zwykłe zamknięcie {"terminate":"++++++","dom+kill":"++++++"}

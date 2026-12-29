@@ -18,8 +18,6 @@ import * as SS from '../core/superseria.js?v=1.56.0';
 import * as PT from './popraw-trening.js?v=1.56.0';
 import * as RU from './ruch.js?v=1.56.0';
 import {arkInit} from './ruch-arkusz.js?v=1.56.0';
-import * as STO from './ruch-stos.js?v=1.56.0';
-import {zegar} from './ruch-zegar.js?v=1.56.0';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.56.0';
 import {kid,kupLista,kupione,termin} from '../core/kupione.js?v=1.56.0';
 import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,nietknieta,odhacz,pozycjeL,sekcja,wszystkieL} from '../core/zakupy.js?v=1.56.0';
@@ -53,6 +51,9 @@ const kodQr=potem(()=>import('../core/qr.js?v=1.56.0'),m=>m.qr); // rysowanie ko
 const histor=potem(()=>import('../core/historia.js?v=1.56.0'),m=>{({ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj}=m)});
 let wykW,tydzHtml,dlaczego;const liczby=potem(()=>import('./liczby.js?v=1.56.0'),m=>{({wykW,tydzHtml,dlaczego}=m)}); // wykres wagi, „Tydzień”, siła a jedzenie
 let GRUPY,NOWE,nowsze;const nowosci=potem(()=>import('../core/nowosci.js?v=1.56.0'),m=>{({GRUPY,NOWE,nowsze}=m)}); // „Co nowego”: po aktualizacji i na życzenie
+let zegar,stos;const zegM=potem(()=>import('./ruch-zegar.js?v=1.56.0'),m=>{({zegar}=m)}),stosM=potem(()=>import('./ruch-stos.js?v=1.56.0'),m=>{({stos}=m)}); // przerwa na cały ekran i krążki po treningu
+const ruchP=()=>setTimeout(()=>{for(const f of['zegar','stos'])import(`./ruch-${f}.js?v=1.56.0`).catch(()=>{})},900); // w tle po odhaczonej serii, żeby zegar i krążki ruszyły od razu
+const stosH=(id,vol)=>`<div class="stos" data-id="${id}"><canvas aria-hidden="true"></canvas><p><b>${r(vol).toLocaleString('pl')}</b><span>kg razem</span></p></div>`;
 let sladOtw,sladyInit,bezSladow,saSlady;const sladow=potem(()=>import('./slady.js?v=1.56.0'),m=>{({otworz:sladOtw,sladyInit,bezSladow,saSlady}=m);Object.assign(A,m.akcje);sladStart()}); // „Dzień z telefonu”
 let jak3;const opisy=potem(()=>import('../core/jak-cwiczenie.js?v=1.56.0'),m=>{jak3=m.jak});
 let kes,kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ;
@@ -280,13 +281,13 @@ function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętoś
   const zest=x=>[...new Set(x.ex.filter(e=>e.sets.length).map(e=>nz(e.name)))].sort().join('|'); // kg porównuje się tylko z treningiem z tych samych ćwiczeń
   const prev=wsorted().find(x=>x.end&&x.id!==w.id&&!x.imp&&!x.kind&&same(x.name,w.name)&&x.start<w.start),pv=prev&&zest(prev)===zest(w)&&prev.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0);
   const pr=pv>0&&vol>0&&!ileNie(w)?r((vol/pv-1)*100):0,cmp=Math.abs(pr)>4?` O ${Math.abs(pr)}% ${pr>0?'więcej':'mniej'} kg niż „${esc(w.name)}” ${dshort(prev.date)}.`:'';
-  sheet('Trening zapisany',(vol>0?STO.stosHtml(esc(w.id),vol):'')+`<div class="card"><div class="stat${bezC||vol>0?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div>${vol>0?'':'<div><b class="num">0</b><span>kg razem</span></div>'}</div><p class="cap">${wk?`Trening ${wk}${plan>=wk?' z '+plan:''} w tym tygodniu.`:''}${nx?' Następny: '+esc(nx)+'.':''}${cmp}${PAR.lezyT(w)}</p></div>`+restaT(w)+naukaT(w)+
+  sheet('Trening zapisany',(vol>0?stosH(esc(w.id),vol):'')+`<div class="card"><div class="stat${bezC||vol>0?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div>${vol>0?'':'<div><b class="num">0</b><span>kg razem</span></div>'}</div><p class="cap">${wk?`Trening ${wk}${plan>=wk?' z '+plan:''} w tym tygodniu.`:''}${nx?' Następny: '+esc(nx)+'.':''}${cmp}${PAR.lezyT(w)}</p></div>`+restaT(w)+naukaT(w)+
     (ts.length?`<div class="card tr-ce" style="margin-top:10px"><div class="row"><div>Cele${miss.length?'':'<small>Następnym razem będą wyższe.</small>'}</div><b class="num" style="font-size:28px">${ts.length-miss.length}/${ts.length}</b></div>${miss.map(t=>`<div class="row"><div>${esc(t.e.name)}<small>cel ${tgo(t.e.name,{w:t.e.tw,r:t.e.tr,why:t.e.why})}, ${sily(w,t.e.name)?'zabrakło sił':'zrobione '+(t.x?tg(t.e.name,t.x.w,t.x.r):'nic')}</small></div></div>`).join('')}</div>`:'')+
     (prs.length?`${prs[1]?'<h3 class="fh" style="margin-top:20px">Nowe rekordy</h3><div class="card">':'<div class="card" style="margin-top:10px">'}${prs.map(e=>`<div class="row"><div>${prs[1]?esc(e.name):`Nowy rekord<small>${esc(e.name)}</small>`}</div>${e.top?`<b>${esc(setTxt(e.name,e.top.w,e.top.r))}</b>`:''}</div>`).join('')}</div>`:'')+
     (al?`<h3 class="fh" style="margin-top:20px">Płyta z tego treningu</h3>${PLY.big(al,1)}`:'')+
     `<button class="btn ghost wide" data-a="wUndo">Wróć do treningu</button><div class="sbar"><button class="btn wide" data-a="close">Gotowe</button></div>`);
   if(vol>0){const rk=new Set;for(const e of w.ex){const b=best(e.name,w.id),L=e.sets.filter(s=>!s.p&&num(s.w)>0),m=Math.max(0,...L.map(s=>e1(num(s.w),num(s.r))));if(b>0&&m>b+.01)rk.add(L.find(s=>e1(num(s.w),num(s.r))===m))}
-    STO.stos(w.id,w.ex.flatMap(e=>e.sets.map(s=>({w:num(s.w),r:num(s.r),rek:rk.has(s)}))))}
+    const L=w.ex.flatMap(e=>e.sets.map(s=>({w:num(s.w),r:num(s.r),rek:rk.has(s)})));stosM().then(()=>stos(w.id,L),()=>{})}
   if(miss.length)liczby().then(()=>{const e=$('#sheet .tr-ce'),z=e&&dlaczego(w);if(z)e.insertAdjacentHTML('beforeend',`<p class="cap tr-dl">${esc(z)}</p>`)},()=>{})}
 /* „Reszta jak w planie”: po Zakończ serie nieodhaczone, ale z kompletem liczb, wchodzą jednym stuknięciem. Dostają s.p, więc są w historii i kalendarzu,
    a celu nie podnoszą i rekordu nie robią (core/trening.js, zasada 9). wCaly: trening sprzed zakończenia, z którego się je bierze. */
@@ -465,7 +466,7 @@ function tick(){
   piecT();const left=Math.ceil((restEnd-Date.now())/1000),rb=$('#rest');
   const over=Date.now()-restEnd,end=!(left>0)&&!!a&&restEnd>0&&over<18e4; // po przerwie przez 3 minuty licznik czasu ponad przerwę
   if(left>0&&a){rb.hidden=false;rb.classList.remove('end');$('#restl').textContent='Przerwa';$('#restt').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#restp').style.width=(restLen>0?Math.max(0,Math.min(100,(restEnd-Date.now())/restLen*100)):0)+'%'}
-  else if(end){rb.hidden=false;rb.classList.add('end');$('#restl').textContent='Koniec przerwy';$('#restt').textContent='+'+Math.floor(over/6e4)+':'+String(Math.floor(over/1e3)%60).padStart(2,'0');$('#restp').style.width='0%';if(resting)beep()}
+  else if(end){rb.hidden=false;rb.classList.add('end');$('#restl').textContent='Koniec';$('#restt').textContent='+'+Math.floor(over/6e4)+':'+String(Math.floor(over/1e3)%60).padStart(2,'0');$('#restp').style.width='0%';if(resting)beep()}
   else{rb.hidden=true;rb.classList.remove('end');if(resting&&a&&restEnd)beep()}
   resting=left>0&&!!a;if(pc&&!rb.hidden){if(pcD())rb.hidden=true;else $('#piec').hidden=true}document.body.classList.toggle('resting',resting||end||!!pc);
   if(a&&(resting||Date.now()-Math.max(ruch,restEnd)<9e5)||pc&&Date.now()-pc.end<18e4){if(!wl||wl.released)wake(true)}else if(wl)wake(false); // kwadrans bez dotyku to zostawiony telefon; awake 0 (wyłączone w starszej wersji) dalej znaczy nie
@@ -1566,7 +1567,7 @@ const A={
     if(s.done&&selS&&selS.x===e&&nil(e.sets[selS.s].r))e.sets[selS.s].r=s.r; // następna seria bez powtórzeń zaczyna od zrobionych przed chwilą
     put('workouts',w.id);
     if(s.done){dzwP();if(!po){const j=SS.para(w.ex,+d.e);restLen=!w.ex.some(x=>x.sets.some(s=>!s.done))||(SS.nastepne(w.ex,+d.e)||{}).bez?0:Math.max(restFor(e.name),j<0?0:restFor(w.ex[j].name))*1000;restEnd=restLen&&Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);if(!restLen)tick()}wake(true);if(pr)toast('Nowy rekord: '+e.name);else if(po)ok()}
-    document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();if(s.done)RU.daj('seria',{ei:+d.e,w:num(s.w),r:num(s.r),rek:pr});
+    document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();if(s.done){RU.daj('seria',{ei:+d.e,w:num(s.w),r:num(s.r),rek:pr});ruchP()}
     const f=!curS(w)&&$('.fin');if(f&&!coarse())f.scrollIntoView({behavior:calm(),block:'center'});else nxShow()},
   // stoper w ćwiczeniach na sekundy (ui/stoper.js): Start w miejscu ptaszka, a drugie stuknięcie wpisuje prawdziwy czas
   stoS(d){const w=active(),e=w.ex[+d.e],s=e.sets[+d.s];if(noKg(e.name,s.w)&&!prop(e))return A.tick(d);
@@ -1674,7 +1675,7 @@ const A={
   jeszcze(d){const w=S.workouts[d.id];if(!w||active())return;const L=robione(w),id=uid();S.workouts[id]={id,date:today(),start:Date.now(),name:w.name,ex:L.map(e=>{const z=e.sets.filter(s=>s.done),q=exReps(e);return range(q).hi>0?mkEx(e.name,z.length,q):{name:e.name,sets:z.map(s=>({w:s.w,r:s.r,done:false}))}})};put('workouts',id);close();tab='trening';$('#toast').classList.remove('on');render();scrollTo(0,0)}, // te same ćwiczenia i liczba serii, ciężary liczy ten sam cel co w planie, a bez zakresu powtórzeń zostają tamte
   delW(d){const w=S.workouts[d.id];del('workouts',w.id);close();render();toast('Usunięto trening',()=>{S.workouts[w.id]=w;put('workouts',w.id);render()})},
   restAdd(){if(restEnd<Date.now()){restEnd=Date.now();restLen=0}restEnd+=30000;restLen+=30000;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);tick()},
-  zegar(d,el){const q=el.getBoundingClientRect();zegar(()=>{const w=active(),c=w&&curS(w);if(!w||!restEnd)return{ms:null};if(!c)return{ms:restEnd-Date.now(),len:restLen,nast:null};const e=w.ex[c[0]],s=e.sets[c[1]];
+  async zegar(d,el){const q=el.getBoundingClientRect();try{await zegM()}catch(e){return}zegar(()=>{const w=active(),c=w&&curS(w);if(!w||!restEnd)return{ms:null};if(!c)return{ms:restEnd-Date.now(),len:restLen,nast:null};const e=w.ex[c[0]],s=e.sets[c[1]];
     return{ms:restEnd-Date.now(),len:restLen,nast:zegN(short(e.name),(num(s.w)?kg(num(s.w))+' × ':'')+(s.r||'?'))}},q.left+q.width/2,q.top+q.height/2)},
   restSkip(){restEnd=0;lsSet('fit.rest',0);tick()},
   piecOn(d){const m=+d.m;if(lsGet('fit.piecI')){$('#toast').classList.remove('on');location.href=skrM(m);return}

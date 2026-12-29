@@ -32,7 +32,7 @@ export class Pole{ // siatka kropek: każda ma promień r, prędkość v i cel t
 
 /* ---------- litery z kropek ---------- */
 let plansza=null;
-export const napis=(P,L,sr)=>{ // jak bardzo litery zakrywają każdą kropkę (0–1); L: wiersze tekstu
-  const k=L.join('|')+P.W+'x'+P.H;if(plansza&&plansza.k===k)return plansza.m;const o=3,c=document.createElement('canvas');c.width=P.K*o;c.height=P.R*o;const x=c.getContext('2d',{willReadFrequently:true}),W=c.width,H=c.height*(sr?.6:.7),y0=c.height*(sr?.2:.05),wys=H/L.length;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='alphabetic';
+export const napis=(P,L,sr,dol)=>{ // jak bardzo litery zakrywają każdą kropkę (0–1); L: wiersze tekstu, dol: niżej niż tyle px litery nie schodzą, bo stoi tam co innego
+  const k=L.join('|')+P.W+'x'+P.H+'d'+dol;if(plansza&&plansza.k===k)return plansza.m;const o=3,c=document.createElement('canvas');c.width=P.K*o;c.height=P.R*o;const x=c.getContext('2d',{willReadFrequently:true}),W=c.width,H=c.height*(sr?.6:dol?Math.min(.7,dol/P.H-.05):.7),y0=c.height*(sr?.2:.05),wys=H/L.length;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='alphabetic';
   L.forEach((t,i)=>{x.font='400 100px Anton,Impact,sans-serif';const m=x.measureText(sr?t:t.replace(/\d/g,'0')),q=x.measureText('0'),h=q.actualBoundingBoxAscent,z=Math.min(W*.9/m.width,wys*.9/h);x.font=`400 ${100*z}px Anton,Impact,sans-serif`;x.fillText(t,W/2,y0+wys*i+(wys+h*z)/2)});
   const d=x.getImageData(0,0,c.width,c.height).data,m=new Float32Array(P.n);for(let y=0;y<P.R;y++)for(let X=0;X<P.K;X++){let s=0;for(let a=0;a<o;a++)for(let b=0;b<o;b++)s+=d[((y*o+a)*c.width+X*o+b)*4+3];m[y*P.K+X]=s/(255*o*o)}plansza={k,m};return m};

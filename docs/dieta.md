@@ -55,6 +55,12 @@ Trening, basen i zaległy plan są tylko w Treningu. Układ sprawdza `tests/pulp
 
 Pusty dzień ma tuż nad pulpitem „Cały dzień jak wczoraj” z sumą kalorii. Jedno stuknięcie dodaje wszystkie produkty z tymi samymi gramami, a „Cofnij” w komunikacie zdejmuje je razem.
 
+## Poprawianie po fakcie
+
+Rzecz do innego posiłku: w tym samym arkuszu „Przenieś do” (`przen` w `ui/app.js`) to dwa ruchy. Stuknięcie w posiłek przenosi, „Jutro” robi kopię, a „Cały posiłek” zaznaczony wcześniej bierze wszystko. Gramy zmienione przed przeniesieniem idą razem z rzeczą, „Cofnij” oddaje jedno i drugie. Test: `tests/przegrane.js`.
+
+Szukanie w bazie online po odmowie serwera (429 albo 5xx) ponawia się samo dwa razy co 2 s, potem na pierwszym miejscu stoi „Skanuj kod”. Rusza nadal tylko po stuknięciu.
+
 Podmiana składnika: arkusz porcji pozycji z dziennika pokazuje „Zamień na, te same N g”, czyli do sześciu produktów z tej samej grupy (orzechy, owoce, nabiał, pieczywo, kasze, mięso i inne): najpierw to, co zwykle trafia do tego posiłku, potem ulubione i `BASE`. Stuknięcie podmienia nazwę i makro, a gramy i miejsce na liście zostają, „Cofnij” przywraca poprzedni produkt. „Szukaj innego” otwiera wyszukiwarkę, a wybrany tam produkt też zastępuje pozycję z tymi samymi gramami. Grupy są w `GRP` (wzorce na nazwie bez polskich znaków, wygrywa słowo stojące w nazwie najwcześniej), `MIX` łapie gotowe dania, nawet gdy nazwa zaczyna się od mięsa (kurczak z ryżem), a `stt` pilnuje stanu: suchy ryż zamienia się tylko na suche kasze i makaron, ugotowane na ugotowane, wędzone, z puszki i kiszone na takie same, a surowe mięso na surowe albo nieopisane. Po zmianie wzorców `node tools/grp_check.js` wypisuje grupę i stan każdego produktu z `BASE`.
 
 ## Sztuki

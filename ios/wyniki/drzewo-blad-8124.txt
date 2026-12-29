@@ -1,0 +1,175 @@
+Attributes: Application, 0x118f6fe80, pid: 7337, label: 'Safari'
+Element subtree:
+ →Application, 0x118f6fe80, pid: 7337, label: 'Safari'
+    Window (Main), 0x118f6f480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x118f6e800, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x118f6fd40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x118f6ea80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x118f6fac0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x118f6fc00, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x118f6f840, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x118f6f980, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x118f6cf00, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x118f6df40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=2C96CB50-9B2D-447C-BEE6-1F80B6F2B8C4&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                        Other, 0x118f6d400, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x118f6d900, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x118f6d540, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x118f70000, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x118f70140, {{0.0, 0.0}, {402.0, 49.0}}
+                            Other, 0x118f70280, {{0.0, 0.0}, {402.0, 62.0}}
+                            ScrollView, 0x118f703c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x118f70500, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=89CCDF94-DCFF-4963-AD3F-ED38667032D5&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=7601'
+                                WebView, 0x118f70f00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                                  WebView, 0x118f71040, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x118f72580, {{0.0, 0.0}, {402.0, 62.0}}
+                                    Other, 0x118f71900, {{0.0, 0.0}, {402.0, 62.0}}
+                                    WebView, 0x118f73d40, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x118f71cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x118f73480, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x118f735c0, {{0.0, 62.0}, {402.0, 874.0}}
+                                            Other, 0x118f72bc0, {{0.0, 62.0}, {402.0, 714.0}}, label: 'Szlif', Focused
+                                              Other, 0x118f72800, {{0.0, 712.0}, {402.0, 64.0}}, label: 'navigation', Focused
+                                                Button, 0x118f72f80, {{15.0, 712.0}, {186.0, 64.0}}, label: 'DIETA', Focused
+                                                Button, 0x118f730c0, {{201.0, 712.0}, {186.0, 64.0}}, label: 'TRENING', Focused
+                                              Other, 0x118f721c0, {{0.0, 62.0}, {402.0, 714.0}}, label: 'TRENING I MAKRO. WYSTARCZY., web dialog', Focused
+                                                Other, 0x118f71540, {{0.0, 62.0}, {402.0, 10.0}}, value: 2, Focused
+                                                Button, 0x118f712c0, {{342.0, 72.0}, {44.0, 44.0}}, label: 'Zamknij', Focused
+                                                Other, 0x118f71b80, {{20.0, 242.0}, {362.0, 118.0}}, label: 'TRENING I MAKRO. WYSTARCZY.', value: 1, Focused
+                                                  StaticText, 0x118f72440, {{20.0, 242.0}, {311.0, 118.0}}, label: 'TRENING I MAKRO. WYSTARCZY.', value: TRENING I MAKRO. W..., Focused
+                                                Other, 0x118f73840, {{20.0, 373.0}, {362.0, 24.0}}, Focused
+                                                  StaticText, 0x118f72940, {{20.0, 374.0}, {269.0, 22.0}}, label: 'Bez konta. Wpisy zostają w telefonie.', value: Bez konta. Wpisy z..., Focused
+                                                Button, 0x118f717c0, {{20.0, 534.0}, {362.0, 48.0}}, label: 'ZAPISZ POSIŁEK', Focused
+                                                Button, 0x118f73ac0, {{20.0, 592.0}, {362.0, 48.0}}, label: 'ZACZNIJ TRENING', Focused
+                                                Button, 0x118f71680, {{20.0, 642.0}, {362.0, 48.0}}, label: 'ENGLISH VERSION', Focused
+                                                Other, 0x118f71f40, {{20.0, 710.0}, {362.0, 34.0}}, Focused
+                                                  StaticText, 0x118f72a80, {{20.0, 711.0}, {329.0, 32.0}}, label: 'Szlif to dziennik, nie porada medyczna. Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza.', value: Szlif to dziennik,..., Focused
+                                    Other, 0x118f71400, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x118f726c0, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x118f72e40, {{369.0, 62.0}, {30.0, 440.3}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x118f73340, {{396.0, 65.0}, {3.0, 304.7}}
+                                    Other, 0x118f73c00, {{62.0, 469.3}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x118f73200, {{65.0, 496.3}, {272.0, 3.0}}
+                                    Other, 0x118f73e80, {{369.0, 62.0}, {30.0, 440.3}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x118f73700, {{396.0, 65.0}, {3.0, 304.7}}
+                                    Other, 0x118f73980, {{62.0, 469.3}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x118f71180, {{65.0, 496.3}, {272.0, 3.0}}
+                              Other, 0x118f72080, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x118f71e00, {{65.0, 868.0}, {272.0, 3.0}}
+                              Other, 0x118f71a40, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x118f72d00, {{65.0, 868.0}, {272.0, 3.0}}
+                        Other, 0x118f72300, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x118f74000, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x118f74140, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x118f74280, {{0.0, 776.0}, {402.0, 98.0}}
+                                Other, 0x118f743c0, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x118f74500, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x118f74640, {{0.0, 776.0}, {402.0, 98.0}}
+                                      Other, 0x118f74780, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x118f748c0, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x118f74a00, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x118f74b40, {{34.0, 890.0}, {48.0, 48.0}}
+                              Other, 0x118f74c80, {{34.0, 890.0}, {48.0, 48.0}}
+                                Button, 0x118f74dc0, {{34.0, 890.0}, {48.0, 48.0}}, identifier: 'BackButton', label: 'Back', Disabled
+                            Other, 0x118f74f00, {{90.0, 890.0}, {222.0, 48.0}}
+                              Other, 0x118f75040, {{90.0, 890.0}, {222.0, 48.0}}
+                                Other, 0x118f75180, {{90.0, 890.0}, {222.0, 48.0}}
+                            Other, 0x118f752c0, {{320.0, 890.0}, {48.0, 48.0}}
+                              Other, 0x118f75400, {{320.0, 890.0}, {48.0, 48.0}}
+                                Button, 0x118f75540, {{320.0, 890.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'More'
+                  Other, 0x118f75680, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x118f757c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x118f75900, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x118f75a40, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x118f75b80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x118f75cc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x118f75e00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x118f75f40, {{0.0, 502.3}, {402.0, 371.7}}
+          Other, 0x118f76080, {{0.0, 502.3}, {402.0, 63.7}}
+            Other, 0x118f761c0, {{4.0, 506.3}, {394.0, 55.7}}
+              Other, 0x118f76300, {{4.0, 506.3}, {394.0, 55.7}}
+                Other, 0x118f76440, {{4.0, 506.3}, {394.0, 55.7}}
+                  Other, 0x118f76580, {{4.0, 506.3}, {394.0, 55.7}}
+                    Other, 0x118f766c0, {{4.0, 506.3}, {394.0, 55.7}}
+                      Other, 0x118f76800, {{4.0, 506.3}, {394.0, 55.7}}
+                        Other, 0x118f76940, {{4.0, 506.3}, {394.0, 89.7}}
+                    Other, 0x118f76a80, {{4.0, 506.3}, {394.0, 55.7}}
+                      Other, 0x118f76bc0, {{4.0, 506.3}, {394.0, 55.7}}
+                        Other, 0x118f76d00, {{4.0, 506.3}, {394.0, 89.7}}
+                      Other, 0x118f76e40, {{4.0, 506.3}, {394.0, 55.7}}
+                        Other, 0x118f76f80, {{4.0, 506.3}, {394.0, 89.7}}
+                    Other, 0x118f770c0, {{4.0, 506.3}, {394.0, 55.7}}
+                      Other, 0x118f77200, {{4.0, 506.3}, {394.0, 89.7}}
+              Other, 0x118f77340, {{13.0, 506.3}, {376.0, 46.7}}
+                Button, 0x118f77480, {{13.0, 506.3}, {46.7, 46.7}}, identifier: 'find.doneButton', label: 'Done'
+                Other, 0x118f775c0, {{68.7, 506.3}, {320.3, 46.7}}
+                  Other, 0x118f77700, {{59.7, 497.3}, {329.3, 55.7}}
+                  Other, 0x118f77840, {{68.7, 506.3}, {320.3, 46.7}}
+                    SearchField, 0x118f77980, {{68.7, 506.3}, {231.3, 46.7}}, identifier: 'find.searchField', placeholderValue: 'Find', Keyboard Focused
+                      Button, 0x118f77ac0, {{72.7, 512.0}, {34.3, 34.3}}, identifier: 'find.settingsButton', label: 'Search options'
+                      StaticText, 0x118f77c00, {{284.0, 529.7}, {0.0, 0.0}}, identifier: 'find.resultLabel'
+                    Other, 0x118f77d40, {{309.0, 506.3}, {80.0, 46.7}}
+                      Button, 0x118f77e80, {{309.0, 506.3}, {40.0, 46.7}}, identifier: 'find.previousButton', label: 'Previous Result'
+                      Button, 0x118f78000, {{349.0, 506.3}, {40.0, 46.7}}, identifier: 'find.nextButton', label: 'Next Result'
+          Other, 0x118f78140, {{0.0, 566.0}, {402.0, 308.0}}, identifier: 'inputView'
+    Window, 0x118f78280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x118f783c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x118f78500, {{0.0, 468.3}, {402.0, 405.7}}
+          Other, 0x118f78640, {{0.0, 468.3}, {402.0, 97.7}}
+          Other, 0x118f78780, {{0.0, 566.0}, {402.0, 308.0}}
+            Other, 0x118f788c0, {{0.0, 566.0}, {402.0, 308.0}}
+              Other, 0x118f78a00, {{0.0, 566.0}, {402.0, 308.0}}
+          Other, 0x118f78b40, {{0.0, 583.0}, {402.0, 233.0}}
+            Keyboard, 0x118f78c80, {{0.0, 583.0}, {402.0, 233.0}}
+              Other, 0x118f78dc0, {{0.0, 583.0}, {402.0, 233.0}}
+                Other, 0x118f78f00, {{0.0, 583.0}, {402.0, 233.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x118f79040, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x118f79180, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x118f792c0, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x118f79400, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x118f79540, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x118f79680, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x118f797c0, {{4.7, 590.0}, {39.3, 54.0}}, label: 'q'
+                  Key, 0x118f79900, {{44.0, 590.0}, {39.7, 54.0}}, label: 'w'
+                  Key, 0x118f79a40, {{83.7, 590.0}, {39.3, 54.0}}, label: 'e'
+                  Key, 0x118f79b80, {{123.0, 590.0}, {39.7, 54.0}}, label: 'r'
+                  Key, 0x118f79cc0, {{162.7, 590.0}, {39.3, 54.0}}, label: 't'
+                  Key, 0x118f79e00, {{202.0, 590.0}, {39.7, 54.0}}, label: 'y'
+                  Key, 0x118f79f40, {{241.7, 590.0}, {39.3, 54.0}}, label: 'u'
+                  Key, 0x118f7a080, {{281.0, 590.0}, {39.7, 54.0}}, label: 'i'
+                  Key, 0x118f7a1c0, {{320.7, 590.0}, {39.3, 54.0}}, label: 'o'
+                  Key, 0x118f7a300, {{360.0, 590.0}, {39.7, 54.0}}, label: 'p'
+                  Key, 0x118f7a440, {{24.3, 644.0}, {39.3, 54.0}}, label: 'a'
+                  Key, 0x118f7a580, {{63.7, 644.0}, {39.7, 54.0}}, label: 's'
+                  Key, 0x118f7a6c0, {{103.3, 644.0}, {39.3, 54.0}}, label: 'd'
+                  Key, 0x118f7a800, {{142.7, 644.0}, {39.7, 54.0}}, label: 'f'
+                  Key, 0x118f7a940, {{182.3, 644.0}, {39.3, 54.0}}, label: 'g'
+                  Key, 0x118f7aa80, {{221.7, 644.0}, {39.7, 54.0}}, label: 'h'
+                  Key, 0x118f7abc0, {{261.3, 644.0}, {39.3, 54.0}}, label: 'j'
+                  Key, 0x118f7ad00, {{300.7, 644.0}, {39.7, 54.0}}, label: 'k'
+                  Key, 0x118f7ae40, {{340.3, 644.0}, {39.3, 54.0}}, label: 'l'
+                  Button, 0x118f7af80, {{4.7, 698.0}, {51.3, 54.0}}, identifier: 'shift', label: 'shift'
+                  Key, 0x118f7b0c0, {{63.7, 698.0}, {39.7, 54.0}}, label: 'z'
+                  Key, 0x118f7b200, {{103.3, 698.0}, {39.3, 54.0}}, label: 'x'
+                  Key, 0x118f7b340, {{142.7, 698.0}, {39.7, 54.0}}, label: 'c'
+                  Key, 0x118f7b480, {{182.3, 698.0}, {39.3, 54.0}}, label: 'v'
+                  Key, 0x118f7b5c0, {{221.7, 698.0}, {39.7, 54.0}}, label: 'b'
+                  Key, 0x118f7b700, {{261.3, 698.0}, {39.3, 54.0}}, label: 'n'
+                  Key, 0x118f7b840, {{300.7, 698.0}, {39.7, 54.0}}, label: 'm'
+                  Key, 0x118f7b980, {{348.0, 698.0}, {51.7, 54.0}}, identifier: 'delete', label: 'delete'
+                  Key, 0x118f7bac0, {{4.7, 752.0}, {98.7, 54.0}}, identifier: 'more', label: 'numbers'
+                  Key, 0x118f7bc00, {{103.3, 752.0}, {197.3, 54.0}}, identifier: 'space', label: ' '
+                  Button, 0x118f7bd40, {{300.7, 752.0}, {99.0, 54.0}}, identifier: 'Search', label: 'search'
+          Other, 0x118f7be80, {{0.0, 583.0}, {402.0, 291.0}}
+            Button, 0x118f7c000, {{8.5, 805.7}, {68.1, 68.7}}, label: 'Emoji'
+              StaticText, 0x118f7c140, {{8.5, 805.7}, {0.0, 0.0}}
+            Button, 0x118f7c280, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x118f7c3c0, {{325.4, 805.4}, {0.0, 0.0}}
+            Button, 0x118f7c500, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x118f7c640, {{325.4, 805.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x118f6fe80, pid: 7337, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x118f7c780, pid: 7337, label: 'Safari'
+  }

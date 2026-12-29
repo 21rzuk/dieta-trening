@@ -1,2 +1,23 @@
-359.8 suw przed [["View More",75,324.3333333333333,318.50000000000006],["View More",48,324.3333333333333,348.5]]
-363.3 suw po [["Find on Page",75,201,527.1666666666667],["Find on Page",48,221,527.1666666666667],["Add to Home Screen",75,201,577.5],["Add to Home Screen",48,221,577.5]]
+395.7 strona ["http://localhost:8123/",true,true,true,true,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"]
+398.0 dymek []
+419.0 dodaj [[75,201,577.5],[48,221,577.5]]
+432.3 BŁĄD 8123 Error: nie ma: com.apple.mobilesafari Add
+448.7 strona ["http://localhost:8124/",true,true,true,true,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"]
+450.9 dymek []
+468.6 dodaj [[75,201,577.5],[48,221,577.5]]
+480.4 BŁĄD 8124 Error: nie ma: com.apple.mobilesafari Add
+484.4 ikony []
+490.8 ikona: Error: nie ma: com.apple.springboard Szlif
+499.5 krok2 PRZERWANY Error: nie ma ikony Szlif
+    at Object.ikona (/Users/runner/work/dieta-trening/dieta-trening/ios/pomoc.js:14:273)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/krok2.js:6:3)
+    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:16:180)
+    at
+500.4 procesy przed ["2075 webbookmarksd","2185 SafariBookmarksSyncAgent","5891 SafariWidgetExtension -LaunchArguments eyJ0eXBlIjoxLCJzZXJ2aWNlTm","6771 webprivacyd","6772 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","6774 com.apple.WebKit.GPU -LaunchArguments eyJ0eXBlIjo4LCJlbmhhbmNlZFN","6776 com.apple.WebKit.Networking -LaunchArguments eyJlbmhhbmNlZFNlY3Vy","7337 MobileSafari","7389 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","7391 com.apple.WebKit.Networking -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","7396 com.apple.WebKit.GPU -LaunchArguments eyJ0eXBlIjo4LCJlbmhhbmNlZFN","7402 com.apple.Safari.SafeBrowsing.Service","7415 com.apple.Safari.SearchHelper","7463 com.apple.Safari.History","7601 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","10137 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmh"]
+509.2 krok3 PRZERWANY Error: nie ma ikony Czysty
+    at Object.ikona (/Users/runner/work/dieta-trening/dieta-trening/ios/pomoc.js:14:273)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/krok3.js:9:129)
+    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:16:180)
+   

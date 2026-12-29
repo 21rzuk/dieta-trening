@@ -11,4 +11,5 @@ Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji 
 Nowy ruch to osobny plik i osobny commit.
 `ui/ruch-zegar.js`: stuknięty czas przerwy układa się z kropek w cyfry na cały ekran.
 `ui/ruch-stos.js`: w podsumowaniu jedna seria to jeden krążek, który spada na stos i daje się rzucać.
+`ui/ruch-arkusz.js`: arkusz wjeżdża i daje się ściągnąć palcem w dół. Na iPhonie `preventDefault` musi paść od pierwszego ruchu w dół, inaczej system zabiera gest.
 

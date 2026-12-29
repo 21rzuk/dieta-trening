@@ -1,0 +1,36 @@
+292.0 serwuję a11c73f680c24b68fd8bc97d9ea2b76092c22d72 a11c73f
+352.4 # start: skończony | Wyciskani 80×8+ 80×8+ 80×8+ ; Uginanie  30×10+ ; Prostowan 25×12+ ; Wznosy bo 8×13+ 8×13+ 8×13+ | nie: brak pola
+365.5 # 1.54.0 | drugi po ok. 0,8 s: odstęp 933 ms, zapisane 1, miało być 2: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] [["tick",1121,1083,7639,7956,8802,8801,0],["tick",1,0,8572,9925,9941,9941,1]]
+412.5 # 1.54.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+421.2 # 1.54.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 493 ms, zapisane 1, miało być 1 albo 2: pośredni odstęp; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] [["tick",478,464,5627,5639,5695,5695,0],["tick",0,0,6120,6174,6275,6275,1]]
+461.4 # 1.54.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 66 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+470.4 # 1.54.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 659 ms, zapisane 1, miało być 1 albo 2: pośredni odstęp; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] [["tick",476,462,5895,5911,5968,5967,0],["tick",0,0,6554,6568,6619,6619,1]]
+512.2 # 1.54.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+520.9 # 1.54.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 697 ms, zapisane 1, miało być 1 albo 2: pośredni odstęp; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] [["tick",467,452,5650,5658,5718,5718,0],["tick",0,0,6347,6387,6431,6431,1]]
+529.4 # 1.54.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 357 ms, zapisane 1, miało być 1 albo 2: pośredni odstęp; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] [["tick",474,463,5892,5918,5953,5952,0],["tick",0,0,6249,6428,6444,6444,1]]
+569.4 # 1.54.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 66 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+646.3 # 1.54.0 | dwa szybkie: odstęp 67 ms, zapisane 1, miało być 1: DOBRZE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] [["tick",74,20,27886,27914,27989,27987,0]]
+687.9 # 1.54.0 | dwa szybkie, wolny dźwięk: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+726.2 # 1.54.0 | dwa szybkie: odstęp 66 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+765.0 # 1.54.0 | dwa szybkie, wolny dźwięk: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+805.4 # 1.54.0 | dwa szybkie: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+844.2 # 1.54.0 | dwa szybkie, wolny dźwięk: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+884.6 # 1.54.0 | dwa szybkie: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+925.2 # 1.54.0 | dwa szybkie, wolny dźwięk: odstęp 66 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+985.8 # 1.54.0 | po zamknięciu aplikacji, drugi po ok. 0,8 s: odstęp 66 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+1044.9 # 1.54.0 | po zamknięciu aplikacji, drugi po ok. 0,8 s: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+1050.2 serwuję 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 2e3eafb
+1063.4 # 1.53.0 | drugi po ok. 0,8 s: odstęp 497 ms, zapisane 1, miało być 1 albo 2: pośredni odstęp; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] [["tick",480,463,5744,5757,5822,5821,0],["tick",1,0,6241,6304,6341,6341,1]]
+1105.3 # 1.53.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+1115.3 # 1.53.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 864 ms, zapisane 1, miało być 2: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] [["tick",475,459,5869,5883,5934,5934,0],["tick",0,0,6733,6741,6842,6842,1]]
+1155.9 # 1.53.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+1167.4 # 1.53.0 | drugi po ok. 0,8 s, wolny dźwięk: odstęp 764 ms, zapisane 1, miało być 2: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] [["tick",464,452,7150,7171,7209,7208,0],["tick",0,0,7914,7954,8001,8001,1]]
+1212.2 # 1.53.0 | dwa szybkie: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+1258.0 # 1.53.0 | dwa szybkie, wolny dźwięk: odstęp 67 ms, zapisane 1, miało być 1: DOBRZE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] [["tick",561,539,7060,7076,7148,7147,0]]
+1297.0 # 1.53.0 | dwa szybkie: odstęp 67 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+1335.5 # 1.53.0 | dwa szybkie, wolny dźwięk: odstęp 66 ms, zapisane 0, miało być 1: ŹLE; [co, obsługa, dźwięk, dotyk, dotyk wg strony, klik wg strony, klik, zatrzymany] []
+1335.5 # RAZEM 1.54.0 | drugi po ok. 0,8 s: ŹLE 5, pośredni odstęp 4
+1335.5 # RAZEM 1.54.0 | dwa szybkie: DOBRZE 1, ŹLE 7
+1335.5 # RAZEM 1.54.0 | po zamknięciu aplikacji, drugi po ok. 0,8 s: ŹLE 2
+1335.5 # RAZEM 1.53.0 | drugi po ok. 0,8 s: pośredni odstęp 1, ŹLE 4
+1335.5 # RAZEM 1.53.0 | dwa szybkie: ŹLE 3, DOBRZE 1

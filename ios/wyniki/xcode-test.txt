@@ -1,0 +1,80 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Pilot.xcodeproj -scheme Pilot -destination id=84580152-07FE-46A4-9F6A-F9B165C1FE69 -derivedDataPath /tmp/dd
+
+2026-12-29 19:24:12.194800+0000 UITests-Runner[11889:39452] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-29 19:24:12.205741+0000 UITests-Runner[11889:39452] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-29 19:25:16.337.
+Test Suite 'UITests.xctest' started at 2026-12-29 19:25:16.345.
+Test Suite 'Pilot' started at 2026-12-29 19:25:16.346.
+Test Case '-[UITests.Pilot testPilot]' started.
+    t =     0.00s Start Test at 2026-12-29 19:25:16.349
+    t =     4.10s Set Up
+    t =     4.13s Open pl.szlif.test.Host
+    t =     4.13s     Launch pl.szlif.test.Host
+    t =    27.69s         Setting up automation session
+    t =    33.80s         Wait for pl.szlif.test.Host to idle
+    t =   335.72s Double tap Target Application 'pl.szlif.test.Host'[0.00, 0.00] -> (340.0, 720.0)
+    t =   335.72s     Wait for pl.szlif.test.Host to idle
+    t =   335.74s     Find the Target Application 'pl.szlif.test.Host'
+    t =   353.53s     Check for interrupting elements affecting "Host" Application
+    t =   356.84s     Synthesize event
+    t =   356.86s         Find the Target Application 'pl.szlif.test.Host'
+    t =   356.95s         Find the Target Application 'pl.szlif.test.Host'
+    t =   357.22s         Find the Target Application 'pl.szlif.test.Host'
+    t =   357.74s     Wait for pl.szlif.test.Host to idle
+    t =   414.49s Double tap Target Application 'pl.szlif.test.Host'[0.00, 0.00] -> (340.0, 720.0)
+    t =   414.49s     Wait for pl.szlif.test.Host to idle
+    t =   414.54s     Find the Target Application 'pl.szlif.test.Host'
+    t =   414.82s     Check for interrupting elements affecting "Host" Application
+    t =   414.96s     Synthesize event
+    t =   414.98s         Find the Target Application 'pl.szlif.test.Host'
+    t =   415.07s         Find the Target Application 'pl.szlif.test.Host'
+    t =   415.19s         Find the Target Application 'pl.szlif.test.Host'
+    t =   415.69s     Wait for pl.szlif.test.Host to idle
+    t =   530.75s Double tap Target Application 'pl.szlif.test.Host'[0.00, 0.00] -> (340.0, 720.0)
+    t =   530.76s     Wait for pl.szlif.test.Host to idle
+    t =   530.77s     Find the Target Application 'pl.szlif.test.Host'
+    t =   530.88s     Check for interrupting elements affecting "Host" Application
+    t =   530.99s     Synthesize event
+    t =   531.01s         Find the Target Application 'pl.szlif.test.Host'
+    t =   531.10s         Find the Target Application 'pl.szlif.test.Host'
+    t =   531.20s         Find the Target Application 'pl.szlif.test.Host'
+    t =   531.70s     Wait for pl.szlif.test.Host to idle
+    t =   571.19s Double tap Target Application 'pl.szlif.test.Host'[0.00, 0.00] -> (340.0, 720.0)
+    t =   571.19s     Wait for pl.szlif.test.Host to idle
+    t =   571.21s     Find the Target Application 'pl.szlif.test.Host'
+    t =   571.30s     Check for interrupting elements affecting "Host" Application
+    t =   571.38s     Synthesize event
+    t =   571.39s         Find the Target Application 'pl.szlif.test.Host'
+    t =   571.50s         Find the Target Application 'pl.szlif.test.Host'
+    t =   571.58s         Find the Target Application 'pl.szlif.test.Host'
+    t =   572.02s     Wait for pl.szlif.test.Host to idle
+    t =   685.30s Terminate pl.szlif.test.Host:14297
+    t =   686.35s Open pl.szlif.test.Host
+    t =   686.35s     Launch pl.szlif.test.Host
+    t =   690.85s         Setting up automation session
+    t =   696.95s         Wait for pl.szlif.test.Host to idle
+    t =   745.88s Terminate pl.szlif.test.Host:35196
+    t =   746.94s Open pl.szlif.test.Host
+    t =   746.94s     Launch pl.szlif.test.Host
+    t =   749.03s         Setting up automation session
+    t =   755.15s         Wait for pl.szlif.test.Host to idle
+    t =   937.59s Double tap Target Application 'pl.szlif.test.Host'[0.00, 0.00] -> (340.0, 720.0)
+    t =   937.61s     Wait for pl.szlif.test.Host to idle
+    t =   937.63s     Find the Target Application 'pl.szlif.test.Host'
+    t =   938.29s     Check for interrupting elements affecting "Host" Application
+    t =   938.53s     Synthesize event
+    t =   938.54s         Find the Target Application 'pl.szlif.test.Host'
+    t =   938.60s         Find the Target Application 'pl.szlif.test.Host'
+    t =   938.70s         Find the Target Application 'pl.szlif.test.Host'
+    t =   939.26s     Wait for pl.szlif.test.Host to idle
+    t =   978.42s Double tap Target Application 'pl.szlif.test.Host'[0.00, 0.00] -> (340.0, 720.0)
+    t =   978.42s     Wait for pl.szlif.test.Host to idle
+    t =   978.44s     Find the Target Application 'pl.szlif.test.Host'
+    t =   978.55s     Check for interrupting elements affecting "Host" Application
+    t =   978.67s     Synthesize event
+    t =   978.69s         Find the Target Application 'pl.szlif.test.Host'
+    t =   978.77s         Find the Target Application 'pl.szlif.test.Host'
+    t =   979.21s         Find the Target Application 'pl.szlif.test.Host'
+    t =   979.81s     Wait for pl.szlif.test.Host to idle

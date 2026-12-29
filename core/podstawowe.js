@@ -1180,9 +1180,11 @@ Olej rzepakowy|łyżka:14;łyżeczka:4.5;szklanka:230
 Ryż biały suchy|szklanka:195
 Ryż biały ugotowany|szklanka:167
 Ryż basmati suchy|szklanka:195
+Ryż basmati ugotowany|szklanka:167
 Kasza gryczana sucha|szklanka:173
 Kasza jaglana sucha|szklanka:211
 Kasza bulgur sucha|szklanka:148
+Kasza bulgur ugotowana|łyżka:8.4;szklanka:192
 Makaron suchy|szklanka:96
 Makaron ugotowany|szklanka:131
 Makaron pełnoziarnisty suchy|szklanka:96
@@ -1260,7 +1262,9 @@ Mleko 0,5%|szklanka:259
 Śmietana 12%|łyżka:15;szklanka:256
 Ser camembert|cząstka:38;szklanka:260
 Kasza jęczmienna pęczak sucha|szklanka:211
+Kasza jęczmienna pęczak ugotowana|szklanka:166
 Kasza kuskus sucha|szklanka:183
+Kasza kuskus ugotowana|szklanka:166
 Kasza gryczana ugotowana|szklanka:178
 Kasza jaglana ugotowana|szklanka:184
 Komosa ryżowa sucha|szklanka:180
@@ -1307,4 +1311,6 @@ Napój energetyczny|szklanka:254
 Cola zero|szklanka:250
 Sok jabłkowy|szklanka:262
 Wódka|kieliszek 50 ml:47
-Kawa czarna|szklanka:262`;
+Kawa czarna|szklanka:262
+Ryż jaśminowy ugotowany|szklanka:167
+Ryż paraboliczny ugotowany|szklanka:167`;

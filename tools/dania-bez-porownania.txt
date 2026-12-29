@@ -1,0 +1,288 @@
+# Dania z tools/dania.txt, do których nie ma porównania w tabelach USDA ani co najmniej trzech polskich etykiet (stan 29 grudnia 2026).
+# Kalorie są policzone z przepisu, ale niczym niepotwierdzone. Po znalezieniu źródła dopisać je do tools/wzorce.txt i usunąć stąd.
+Kapuśniak
+Zupa szczawiowa
+Krem z cukinii
+Krem z pora
+Krem z marchewki
+Krem z buraków
+Krem z białych warzyw
+Krem z zielonego groszku
+Krem z batatów
+Krem z selera
+Krem ze szpinaku
+Krem ze szparagów
+Krem z papryki
+Krem z kukurydzy
+Zupa koperkowa
+Zupa kalafiorowa
+Wieprzowina pieczona
+Wieprzowina duszona
+Leczo bez kiełbasy
+Udko pieczone z ziemniakami
+Kaszanka smażona z cebulą
+Łosoś pieczony z warzywami
+Makaron z serem i cukrem
+Makaron z truskawkami
+Ryż z jabłkami (zapiekany)
+Placki z cukinii
+Placki ziemniaczane ze śmietaną
+Krokiety z mięsem
+Bigos z kiełbasą i mięsem
+Kapusta zasmażana
+Fasolka szparagowa z bułką tartą
+Surówka z marchewki i jabłka
+Surówka z kiszonej kapusty
+Sałatka cezar z kurczakiem
+Pasta z makreli
+Sałatka makaronowa z kurczakiem
+Ziemniaki gotowane z koperkiem
+Kasza gryczana z masłem
+Kasza jaglana na mleku
+Owsianka na wodzie z bananem
+Owsianka z jabłkiem i cynamonem
+Jajecznica z boczkiem
+Jajecznica ze szczypiorkiem
+Omlet z warzywami
+Parówki na gorąco (2 szt.)
+Kanapka z twarożkiem
+Makaron ze szpinakiem i fetą
+Risotto z kurczakiem
+Kurczak słodko-kwaśny z ryżem
+Kebab z frytkami (talerz)
+Burger domowy
+Zapiekanka ziemniaczana z kiełbasą
+Zapiekanka makaronowa z brokułem
+Gofr z bitą śmietaną i owocami
+Placek drożdżowy ze śliwkami
+Kisiel owocowy
+Kompot z jabłek
+Kompot z suszu
+Koktajl bananowy na mleku
+Koktajl białkowy z bananem
+Herbata z cukrem
+Kawa z mlekiem i cukrem
+Kanapka z masłem orzechowym i bananem
+Hummus z warzywami
+Kurczak z warzywami na patelni
+Indyk duszony z warzywami
+Barszcz z uszkami
+Kapusta z grochem
+Kapusta z grzybami
+Kutia
+Kluski z makiem
+Opłatek wigilijny
+Karp w galarecie
+Gołąbki z kaszą i grzybami
+Faworki (chrust)
+Mazurek kajmakowy
+Jajko faszerowane
+Koreczki (ser, szynka, oliwka)
+Szaszłyk z karkówki
+Grzane wino
+Tort śmietankowy
+Kotlet sojowy panierowany
+Kawa latte
+Cappuccino
+Fish and chips
+Sałatka caprese
+Placek po węgiersku
+Tom yum z krewetkami
+Gyros w picie
+Gyoza smażone
+Poke bowl z łososiem
+Carpaccio wołowe
+Kurczak teriyaki z ryżem
+Kurczak tikka masala z ryżem
+Stek z frytkami
+Bibimbap z wołowiną
+Sajgonki smażone
+Panna cotta
+Paszteciki z kapustą i grzybami
+Paszteciki z mięsem
+Modra kapusta
+Tymbaliki drobiowe
+Ajerkoniak
+Sos pieczarkowy
+Sos grzybowy
+Sos koperkowy
+Zupa mleczna z makaronem
+Spaghetti aglio e olio
+Makaron z pesto
+Risotto z grzybami
+Matcha latte
+Tarta ze szpinakiem
+Kurczak po chińsku z ryżem
+Kurczak gong bao z ryżem
+Jajka po benedyktyńsku
+Nachosy z serem
+Syrniki
+Cukinia faszerowana
+Camembert panierowany
+Kalafior z bułką tartą
+Kuskus z warzywami
+Curry z ciecierzycy
+Kwaśnica
+Langosz
+Sałatka owocowa
+Club sandwich
+Napoleonka
+Wuzetka
+Karpatka
+Pavlova
+Jagodzianka
+Obwarzanek
+Oponki serowe
+Tarta z owocami
+Aperol spritz
+Ciasto z owocami
+Bakłażan faszerowany
+Pieczarki faszerowane
+Drink z wódką i colą
+Sex on the beach
+Kamikaze
+Long Island
+Wściekły pies
+Babka ziemniaczana
+Jajecznica z szynką
+Jajecznica z kiełbasą
+Gorąca czekolada
+Tost z awokado
+Tost z awokado i jajkiem
+Makaron z tuńczykiem
+Makaron z łososiem
+Makaron z twarogiem
+Makaron aglio e olio
+Naleśniki z nutellą
+Kotlet jajeczny
+Surówka z kapusty pekińskiej
+Kotlet z kalafiora
+Kurczak w cieście
+Chińska wołowina z warzywami
+Zalewajka
+Zupa buraczkowa
+Zupa chrzanowa
+Fale Dunaju
+Pleśniak
+Ciasto 3 bit
+Metrowiec
+Rolada z kurczaka z pieczarkami
+Szynka w cieście francuskim
+Bułka z pieczarkami
+Pierogi z bobem
+Placek po zbójnicku
+Kasza gryczana ze skwarkami
+Herbata zimowa
+Proziaki
+Bliny gryczane
+Zupa ogonowa
+Tortilla hiszpańska
+Wodzionka
+Hugo spritz
+Kiełbasa z grilla
+Chinkali
+Ratatuj
+Płatki owsiane z mlekiem
+Płatki kukurydziane z mlekiem
+Latte na mleku owsianym
+Ciasto orzechowe z kajmakiem (snickers)
+Kotlet z ciecierzycy
+Ciasto zebra
+Frittata
+Pyry z gzikiem
+Gzik
+Ciapkapusta (kapusta ziemniaczana)
+Prażonki
+Pierogi gryczane z twarogiem
+Pierogi z soczewicą
+Kopytka szpinakowe
+Cepeliny (kartacze) z mięsem
+Knysza
+Ser żółty panierowany
+Souvlaki
+Pilaw z mięsem (płow)
+Tadżin z kurczakiem
+Szałot śląski
+Hekele
+Rumpuć
+Zupa z brukwi
+Chłodnik owocowy
+Zupa nic
+Moczka
+Buchty na parze
+Kołocz śląski z serem
+Miodownik
+Babeczka waniliowa
+Carpaccio z buraka
+Kotlet z tofu
+Dynia w occie
+Mleko czosnkowe z miodem
+Herbata z prądem
+Napój owsiany z kakao
+Fasolka szparagowa z migdałami
+Piernik staropolski
+Mrowisko
+Prażuchy (fusie)
+Kugel ziemniaczany
+Szpajza cytrynowa
+Kawior po żydowsku
+Moskole
+Potrawka z kury
+Kawior z bakłażana
+Crème brûlée
+Schab po cygańsku
+Schab z pieczarkami (duszony)
+Kotlet drobiowy mielony
+Kotlet rybny
+Kotlet z kaszy gryczanej
+Kotlet ziemniaczany
+Kotlet z cukinii
+Polędwiczki w sosie
+Łopatka wieprzowa duszona
+Gulasz drobiowy
+Kurczak w sosie pomidorowym
+Kurczak ze szpinakiem w śmietanie
+Żeberka w sosie
+Łosoś w sosie śmietanowym
+Dorsz w sosie
+Makaron z boczkiem
+Makaron zapiekany z szynką
+Zupa z ciecierzycy
+Zupa porowa z ziemniakami
+Zupa pieczarkowa domowa
+Krem z pieczarek
+Botwinka (zupa)
+Ziemniaki zapiekane
+Zapiekanka ziemniaczana z mięsem mielonym
+Zapiekanka makaronowa z kurczakiem
+Placki twarogowe
+Owsianka proteinowa domowa
+Owsianka nocna na jogurcie
+Jaglanka na mleku
+Pudding chia na mleku
+Jajka w majonezie
+Sałatka z mozzarellą
+Sałatka z awokado
+Sałatka z krewetkami
+Sałatka z rukolą
+Sałatka z pomidorów
+Sałatka z ciecierzycą
+Sałatka z łososiem wędzonym
+Sałatka z pieczonym burakiem
+Sałatka z selera (z ananasem)
+Surówka z selera
+Surówka z pora
+Warzywa grillowane
+Kapusta duszona z kiełbasą
+Kapusta młoda duszona
+Naleśniki ze szpinakiem
+Naleśniki z kurczakiem
+Ciasto z truskawkami
+Ciasto z rabarbarem
+Ciasto ze śliwkami
+Ciasto z budyniem
+Biszkopt z owocami
+Bułka drożdżowa
+Rogalik z dżemem
+Żeberka z kapustą
+Kanapka z masłem

@@ -11,9 +11,9 @@ if(!by||by===ja||!window.caches)document.write('<script type="module" src="'+S+'
 else(async()=>{let h='',v='';try{await Promise.race([new Promise(o=>setTimeout(o,1500)),(async()=>{
     const c=await caches.open('dieta-trening-v2'),r=await c.match('./'),t=r?await r.text():'',w=(t.match(/ui\/app\.js\?v=([\d.]+)/)||[])[1];if(!w||w===ja)return;
     const p=await caches.open('szlif-poprzednia');await Promise.all((await c.keys()).filter(k=>k.url.endsWith('.js?v='+w)).map(async k=>{const m=await c.match(k);if(m)await p.put(k,m)}));h=t;v=w})()])}catch(e){}
+  setTimeout(async()=>{if(!h||window.szlif||!await caches.match('ui/app.js?v='+v)||window.szlif)return;window.szlif=v;if(document.readyState!=='loading')window.stop();document.open();document.write(h);document.close()},5000); // odlicza od razu: strona urwana w połowie nie kończy się wczytywać nigdy, a po stop() w trakcie czytania open() nic nie robi
   if(document.readyState==='loading')await new Promise(o=>document.addEventListener('DOMContentLoaded',o));
-  const s=document.createElement('script');s.type='module';s.src=S;document.body.append(s);
-  if(h)setTimeout(async()=>{if(window.szlif||!await caches.match('ui/app.js?v='+v)||window.szlif)return;window.szlif=v;window.stop();document.open();document.write(h);document.close()},5000)})()}</script>
+  if(window.szlif)return;const s=document.createElement('script');s.type='module';s.src=S;document.body.append(s)})()}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Szlif</title>
 <meta name="description" content="Prosty dziennik diety i treningu siłowego. Dane zostają w telefonie.">
@@ -443,7 +443,7 @@ body:has(.dk) .rest{bottom:calc(64px + var(--dt) + var(--sb))}body:has(.dk):not(
 .set.nx:not(.pis){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px;padding:8px 16px 10px;gap:6px 8px}
 .set.nx:not(.pis)>.dkt{color:#b5b5b5}.set.nx:not(.pis)>.dkt b{display:block;flex:0 1 auto;min-width:0;color:#fff;font:inherit;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .set.nx:not(.pis)>.ok{background:#fff;border-color:#fff}.set.nx:not(.pis)>.ok svg{stroke:#000;width:38px;height:38px}.set.nx.done:not(.pis)>.ok{background:#000}.set.nx.done:not(.pis)>.ok svg{stroke:#fff}.set.nx:not(.done):not(.pis)>input:is([data-f=w][placeholder=kg],[data-f=r]):placeholder-shown~.ok{background:#2a2a2a;border-color:#5a5a5a}.set.nx:not(.done):not(.pis)>input:is([data-f=w][placeholder=kg],[data-f=r]):placeholder-shown~.ok svg{stroke:#8f8f8f}.set.nx:not(.done)>input:is([data-f=w][placeholder=kg],[data-f=r]):placeholder-shown~.dkt .all{opacity:.45} /* bez kilogramów albo powtórzeń nic się nie zapisze, więc ptaszek nie wygląda na gotowy */
-.set.nx:not(.pis)>.ok.tr-go svg{stroke:none;color:#000}.set.nx:not(.done):not(.pis)>input[data-f]:placeholder-shown~.ok.tr-go{background:#fff;border-color:#fff}
+.set.nx:not(.pis)>.ok.tr-go svg{stroke:none;color:#000}.set.nx:not(.done):not(.pis)>input[data-f]:placeholder-shown~.ok.tr-go{background:#fff;border-color:#fff}.set.nx:not(.done):not(.pis)>input[data-f]:placeholder-shown~.ok.tr-go svg{stroke:none}
 .fin{padding:12px 16px 14px}
 body:has(.set.nx) main{padding-bottom:calc(64px + 296px + var(--sb))}body:has(.fin) main{padding-bottom:calc(64px + 208px + var(--sb))} /* miejsce na pasek przerwy i komunikat jest zawsze: gdyby strona skracała się, gdy znikają, „Zakończ” uciekałby spod palca */
 body:has(.set.nx) .rest{bottom:calc(64px + 152px + var(--sb))}body:has(.set.nx.pis) :is(.rest,#nav){visibility:hidden}body:has(.fin) .rest{bottom:calc(64px + 78px + var(--sb))}

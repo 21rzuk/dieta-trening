@@ -35,7 +35,7 @@ await pull(chip('Pierś'),K(2),0,'3-gramy');let x=await it('Pierś');ok(x.g===20
 await undo();x=await it('Pierś');ok(x.g===150&&Math.abs(x.kcal-165)<.1,'Cofnij: 150 g');await pull(chip('Migdały'),K(-1));ok((await it('Migdały')).g===25,'migdały 30 → 25 g: mniejszy krok przy małych porcjach');
 const sy=await p.evaluate(()=>scrollY);await pull(chip('Brokuł'),2,-120);ok((await it('Brokuł')).g===150&&await p.evaluate(()=>scrollY)>sy,'palec w górę na liczbie przewija ekran, gramy bez zmian');
 await chip('Twaróg').tap();await wait();ok(await p.evaluate(()=>document.activeElement.id==='g'&&document.activeElement.selectionEnd===3),'stuknięcie w gramy: od razu klawiatura');await p.locator('#sheet .top [data-a=close]').tap();
-await p.locator('#v [data-a=editItem]',{hasText:'Banan'}).tap();await wait();ok(await p.locator('#sheet .swap').count()===1,'stuknięcie w nazwę: arkusz porcji jak dotąd');await p.locator('#sheet .top [data-a=close]').tap();await wait();
+await p.locator('#v [data-a=editItem]',{hasText:'Banan'}).tap();await wait();ok(await p.locator('#sheet [data-a=swapAny]').count()===1,'stuknięcie w nazwę: arkusz porcji jak dotąd');await p.locator('#sheet .top [data-a=close]').tap();await wait();
 // cały posiłek zdaniem
 const q=p.locator('#q'),pisz=async t=>{await q.fill(t);await wait(200)},meal=async m=>(await dzis()).items.filter(i=>i.meal===m).map(i=>i.name+' '+Math.round(i.g)),fl=()=>p.locator('#fl').innerText();
 await posilek(p,2);await p.locator('[data-a=add][data-m="2"]').tap();await wait();await q.tap();await p.waitForFunction(()=>/Wczytuję/.test(document.querySelector('#fl').textContent)===false);await wait(600);

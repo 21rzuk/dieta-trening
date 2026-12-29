@@ -1,9 +1,9 @@
 /* PŁYTY: z historii treningów robi dyskografię. Bez DOM i bez losowości; z zewnątrz tylko lista ćwiczeń.
    Tytuł zależy tylko od tego treningu i wcześniejszych, więc nowa płyta nigdy nie zmienia tytułów starych. */
-import { zPamiecia } from './util.js?v=1.54.0';
-import { jp } from './trening.js?v=1.54.0';
+import { zPamiecia } from './util.js?v=1.55.0';
+import { jp } from './trening.js?v=1.55.0';
 
-import { CW } from './cwiczenia.js?v=1.54.0';
+import { CW } from './cwiczenia.js?v=1.55.0';
 
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
 const nz = zPamiecia(s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' '), 2000);
@@ -74,6 +74,9 @@ Uginanie młotkowe|hantle do barków, kciuki w górze
 Uginanie ramion ze sztangą|stojąc, sztanga w górę, zginasz łokcie
 Uginanie ramion z hantlami|stojąc, hantle w górę, zginasz łokcie
 Przysiad ze sztangą|sztanga na plecach, kucasz i wstajesz
+Podciąganie na drążku|wisisz na drążku, broda nad drążek
+Pompki na poręczach|na poręczach, na rękach w dół i w górę
+Unoszenie nóg w zwisie|wisisz na drążku, nogi w górę
 Wspięcia na palce|stojąc na krawędzi, pięty w górę i w dół`.split('\n').map(x => { const [a, b] = x.split('|'); return [nz(a), b] }));
 export const prosto = n => OPIS.get(nz(n)) || (nameRow(n) || [])[3] || '';
 // Odmiana z listy („Przysiad goblet”), którą skrót zlałby ze zwykłym ćwiczeniem („Przysiad”), zostaje pod pełną nazwą

@@ -464,6 +464,8 @@ body:has(.tpd){--nad:70px}body:has(.pusty>.zkl):has(.tpd){--nad:90px} /* na pust
 /* „Większy tekst” z Ustawień iPhone'a (ui/app.js, tekst): --tx do 135% i klasa duzy. Rosną zwykłe teksty; nagłówki i liczby w stałych polach są duże i tak, więc zostają */
 h1,h2,svg,.ring,.wh,.set>input,.nbv,.pas,.kes,.dz .pls{-webkit-text-size-adjust:100%}.bar h1 small,.nbv i{-webkit-text-size-adjust:var(--tx,100%)}
 /* ruch (ui/ruch-*.js): każdy ma swoje wiersze */
+.ring b[data-w]{font-size:0!important}.ring b[data-w]::before{content:attr(data-w);font-size:44px}.pusty .ring b[data-w]::before{font-size:min(20vw,84px)}
+.lec{position:fixed;left:0;top:0;z-index:18;font:400 30px/1 Anton,"Barlow Condensed",sans-serif;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;pointer-events:none}
 /* ruch: koniec */
 .duzy .mac>div>div,.duzy .mac>div:last-child{flex-wrap:wrap;gap:0 8px}.duzy .nbv i{font-size:13px}
 </style>

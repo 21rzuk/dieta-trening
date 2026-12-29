@@ -270,7 +270,7 @@ function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętoś
   const sets=w.ex.reduce((n,e)=>n+e.sets.length,0),vol=w.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0),min=Math.max(1,r((w.end-w.start)/60000)),bezC=w.end-w.start<6e4*3&&!lastSet(w); // wpisany po fakcie: czasu nie znamy
   const al=PLY.albumOf(w.id),prs=al?al.tracks.filter(t=>t.rec):w.ex.filter(e=>{const b=best(e.name,w.id),m=Math.max(0,...e.sets.filter(s=>!s.p&&num(s.w)>0).map(s=>e1(num(s.w),num(s.r))));return b>0&&m>b+.01});
   const wk=Object.values(S.workouts).filter(x=>x.end&&x.date>=monday()&&!x.kind).length,plan=Object.values(S.routines).filter(x=>x.d!=null).length,nx=nextPlan();wUndoFn=undo;
-  const ts=w.ex.filter(e=>e.tr!=null&&e.sets.some(s=>!s.p)).map(e=>{const x=work(e);return{e,x,ok:!!x&&hitT(x,e,ld(e.name)||0)&&!sily(w,e.name)}}),miss=ts.filter(t=>!t.ok);
+  const ts=w.ex.filter(e=>e.tr!=null&&e.sets.some(s=>!s.p)).map(e=>{const x=work(e);return{e,x,ok:!!x&&(e.why==='poprz'||hitT(x,e,ld(e.name)||0))&&!sily(w,e.name)}}),miss=ts.filter(t=>!t.ok);
   const prev=wsorted().find(x=>x.end&&x.id!==w.id&&!x.imp&&!x.kind&&same(x.name,w.name)&&x.start<w.start),pv=prev&&prev.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0);
   const cmp=pv>0&&vol>0?' Objętość '+(vol>=pv?'+':'−')+Math.abs(r((vol/pv-1)*100))+'% względem poprzedniego treningu '+esc(w.name)+' ('+dshort(prev.date)+').':'';
   sheet('Trening zapisany',`<div class="card"><div class="stat${bezC?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div><div><b class="num">${r(vol).toLocaleString('pl')}</b><span>kg objętości</span></div></div><p class="cap">W tym tygodniu ${pl(wk,'trening','treningi','treningów')}${plan?' z '+plan+' w planie':''}.${nx?' Następny: '+esc(nx)+'.':''}${cmp}</p></div>`+restaT(w)+naukaT(w)+
@@ -302,7 +302,7 @@ let prK='',prM={};const prop=e=>{const w=active();if(!w||e.tw!=null||!noKg(e.nam
 const prBierz=(w,ei)=>{const e=w.ex[ei],q=prop(e);if(q)e.sets.forEach((s,j)=>{if(!s.done)setVal(w,ei,j,'w',kg(q))})};
 const skP=(e,s)=>noKg(e.name,s.w)?prop(e)?kg(prop(e))+'\u00a0kg':'– kg':String(s.w??'').trim()===''?jp(e.name):(BWX.test(e.name)&&num(s.w)>0?'+':'')+cm(s.w)+'\u00a0kg',skA=(e,s,i)=>`Seria ${i+1}: ${num(s.w)>0?cm(s.w)+' kg × ':''}${s.r===''?'–':s.r}${s.done?', zrobiona':''}`;
 const sk=(e,ei,si,on)=>{const s=e.sets[si];return`<button class="sk${s.done?' ok':''}${on?' on':''}${prop(e)?' pr':''}" data-a="setSel" data-e="${ei}" data-s="${si}"${on?' aria-current="true"':''} aria-label="${esc(skA(e,s,si))}"><small data-p="w">${esc(skP(e,s))}</small><b data-p="r">${esc(s.r)||'–'}</b>${s.done?IC.ok:''}</button>`};
-const WHYX=new Set(['reczny','ciaza','trzymaj','nowy','lzej','jakost','powrot','znowu','zakres','przerwa','trudniej']); // powód celu tylko wtedy, gdy to nie jest zwykły krok w górę
+const WHYX=new Set(['reczny','ciaza','trzymaj','nowy','lzej','jakost','powrot','znowu','zakres','przerwa','postoj','poprz','zprz','trudniej']); // powód celu tylko wtedy, gdy to nie jest zwykły krok w górę
 const wuT=e=>warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w)||prop(e),e.sets.some(s=>s.done));
 const ssKl=(ex,i)=>{const j=SS.para(ex,i);return j<0?'':j>i?' tr-s1':' tr-s2'}; // klamra przy parze
 function exRow(e,ei,L){const d=e.sets.filter(s=>s.done),k=d.length>0&&d.length===e.sets.length,s=e.sets.find(s=>!s.done)||e.sets[0]||{w:'',r:''};
@@ -525,6 +525,7 @@ const NWG={
   uwagi(){A.settings();return'#sheet .uwr'},
   // tylko po polsku (POLSKIE w core/nowosci.js)
   slady(){SET.slady();return'#sheet [data-a=slady]'},
+  poprzerwie(){return NWG.trening()},
   zwin(){return NWG.pulpit()+' [aria-pressed=true]'},
   paragon(){nwSk('paragon');return'#sheet label.btn'},
   mow(){return nwDk('#v [data-a=mow]')},
@@ -1075,9 +1076,9 @@ function hsCele(){ // najbliższy trening z planu, w którym jest coś z histori
   const t=new Date().getDay(),wk=x=>x.d==null?8:(x.d-t+7)%7,ma=e=>{const g=range(e.reps);return g.hi>0?nextT(e.name,g.lo,g.hi):null};
   for(const x of Object.values(S.routines).sort((a,b)=>wk(a)-wk(b)||(a.o||0)-(b.o||0))){const L=x.ex.map(e=>({n:e.name,t:ma(e)})).filter(e=>e.t);if(L.length)return{name:x.name+(x.d!=null?', '+WDL[x.d].toLowerCase():''),L}}
   const w=wsorted().find(w=>w.end&&!w.kind);if(!w)return null;return{name:w.name,L:w.ex.map(e=>{const x=work(e);return x&&{n:e.name,t:ma({name:e.name,reps:zakres(x.r)})}}).filter(e=>e&&e.t)}}
-function hsPo(b){const c=hsCele(),n=b.w.length,pr=c&&c.L.some(e=>e.t.why==='przerwa');hsUn=b;
+function hsPo(b){const c=hsCele(),n=b.w.length,pr=c&&c.L.some(e=>e.t.why==='przerwa'||e.t.why==='poprz');hsUn=b;
   sheet('Historia jest w Szlifie',`<div class="card"><div class="row"><div>Doszło ${pl(n,'trening','treningi','treningów')}${b.r.length?` i ${pl(b.r.length,'plan','plany','planów')}`:''}<small>Twoje wcześniejsze wpisy są bez zmian.</small></div></div></div>`+
-    (c&&c.L.length?`<h3 class="fh">Cele: ${esc(c.name)}</h3><div class="card">${c.L.map(e=>`<div class="row"><div>${esc(e.n)}<small>ostatnio ${dshort(e.t.L.date)}: ${tg(e.n,e.t.L.w,e.t.L.r)}</small></div><b class="zpn">${tgo(e.n,e.t)}</b></div>`).join('')}</div><p class="cap" style="padding-left:0">${pr?'Po przerwie dłuższej niż 6 tygodni cele zaczynają się lżej. ':''}Policzone z Twojej historii.</p>`:'')+
+    (c&&c.L.length?`<h3 class="fh">Cele: ${esc(c.name)}</h3><div class="card">${c.L.map(e=>`<div class="row"><div>${esc(e.n)}<small>ostatnio ${dshort(e.t.L.date)}: ${tg(e.n,e.t.L.w,e.t.L.r)}</small></div><b class="zpn">${tgo(e.n,e.t)}</b></div>`).join('')}</div><p class="cap" style="padding-left:0">${pr?'Po dłuższej przerwie cele zaczynają się lżej. ':''}Policzone z Twojej historii.</p>`:'')+
     `<button class="btn wide" style="margin-top:14px" data-a="close">Gotowe</button><button class="btn ghost wide" data-a="hsUndo">Cofnij wczytanie</button>`)}
 let hsUn=null;const zA=x=>(x==='Strong'?'ze ':'z ')+x; // „z Hevy”, ale „ze Strong”
 

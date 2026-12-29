@@ -31,7 +31,7 @@ export const serTx=(n,L)=>{const g=[];for(const s of L){const w=num(s.w)>0?(BWX.
 const dzis=(x,zap,sam)=>{const L=wsorted().filter(w=>w.end&&!w.kind&&!w.imp),d=w=>w.date===today()||w.id===zap;return x&&L.find(w=>same(w.name,x.name)&&(d(w)||x.d!=null&&w.date>=monday()))||(sam||!x)&&L.find(w=>d(w)&&(!x||!plany().some(q=>same(q.name,w.name))))||null};
 const zrob=w=>{const n=w.ex.length-3;return`<button class="tr-zr" data-a="showW" data-id="${esc(w.id)}"><span><small>${w.date===today()?'Zapisane dziś':'Zapisane: '+esc(dlabel(w.date))+', '+dshort(w.date)}</small>${w.ex.slice(0,n>1?3:4).map(e=>`<span>${esc(label(e.name))} <b>${esc(serTx(e.name,e.sets))}</b></span>`).join('')}${n>1?`<small>+ ${cw(n)}</small>`:''}${(w.nie||[]).some(e=>!e.zs)?`<small>Nieodhaczone: ${ser(ileNie(w))}</small>`:''}</span>${GO}</button>`};
 const roz=(n,t)=>{const L=t.L;if(!L)return'Twój ciężar na start';if(t.jak)return'';const d=t.w-L.w; // zmiana względem ostatniego razu, krótko
-  if(t.why==='przerwa')return'lżej po przerwie';if(t.why==='lzej')return'lżejszy tydzień';
+  if(t.why==='przerwa'||t.why==='poprz')return'lżej po przerwie';if(t.why==='lzej')return'lżejszy tydzień';
   if(d>1e-6)return'+'+nb(kg(d)+' kg');if(d<-1e-6)return'−'+nb(kg(-d)+' kg');
   return t.r>L.r?'+'+nb((t.r-L.r)+' powt.'):t.r<L.r?'−'+nb((L.r-t.r)+' powt.'):''}; // ten sam cel co ostatnio nie potrzebuje opisu
 const ser=n=>pl(n,'seria','serie','serii'),cw=n=>pl(n,'ćwiczenie','ćwiczenia','ćwiczeń');

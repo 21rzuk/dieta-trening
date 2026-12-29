@@ -1,51 +1,31 @@
 Command line invocation:
     /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Pilot.xcodeproj -scheme Pilot -destination id=84580152-07FE-46A4-9F6A-F9B165C1FE69 -derivedDataPath /tmp/dd
 
-2026-12-29 18:56:31.614471+0000 UITests-Runner[5889:25354] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
-2026-12-29 18:56:31.627219+0000 UITests-Runner[5889:25354] [Default] Running tests...
+2026-12-29 19:47:43.396690+0000 UITests-Runner[18422:58362] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-29 19:47:43.408801+0000 UITests-Runner[18422:58362] [Default] Running tests...
     t =      nans Interface orientation changed to Portrait
-Test Suite 'All tests' started at 2026-12-29 18:56:43.776.
-Test Suite 'UITests.xctest' started at 2026-12-29 18:56:43.800.
-Test Suite 'Pilot' started at 2026-12-29 18:56:43.803.
+Test Suite 'All tests' started at 2026-12-29 19:47:54.213.
+Test Suite 'UITests.xctest' started at 2026-12-29 19:47:54.221.
+Test Suite 'Pilot' started at 2026-12-29 19:47:54.221.
 Test Case '-[UITests.Pilot testPilot]' started.
-    t =     0.00s Start Test at 2026-12-29 18:56:43.808
-    t =     0.76s Set Up
-    t =     0.77s Open pl.szlif.test.Host
-    t =     0.78s     Launch pl.szlif.test.Host
-    t =    10.92s         Setting up automation session
-    t =    16.91s         Wait for pl.szlif.test.Host to idle
-    t =    21.04s Pressing Home button
-    t =    22.81s Pressing Home button
-    t =    30.27s Pressing Home button
-    t =   175.91s Waiting 6.0s for Any (First Match) to exist
-    t =   176.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   176.96s         Checking existence of `Any (First Match)`
-    t =   179.82s         Capturing element debug description
-    t =   179.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   179.91s         Checking existence of `Any (First Match)`
-    t =   182.18s         Capturing element debug description
-    t =   182.18s     Checking existence of `Any (First Match)`
-    t =   189.03s Get all elements bound by index for: Elements matching predicate 'label MATCHES "MoreMenuButton|More|Page Menu" OR identifier MATCHES "MoreMenuButton|More|Page Menu"'
-    t =   190.66s Find the Any (Element at index 0)
-    t =   197.79s Find the "More" Button
-    t =   199.14s Find the "More" Button
-    t =   199.88s Find the "More" Button
-    t =  1232.65s Pressing Home button
-    t =  1233.38s Pressing Home button
-    t =  1236.12s Pressing Home button
-    t =  1261.77s Waiting 6.0s for Any (First Match) to exist
-    t =  1262.82s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =  1262.82s         Checking existence of `Any (First Match)`
-    t =  1263.41s Get all elements bound by index for: Elements matching predicate 'label MATCHES "MoreMenuButton|More|Page Menu" OR identifier MATCHES "MoreMenuButton|More|Page Menu"'
-    t =  1263.70s Find the Any (Element at index 0)
-    t =  1263.86s Find the "More" Button
-    t =  1264.01s Find the "More" Button
-    t =  1264.15s Find the "More" Button
-    t =  1264.29s Find the Any (Element at index 1)
-    t =  1264.47s Find the "PageFormatMenuButton" Button
-    t =  1264.60s Find the "PageFormatMenuButton" Button
-    t =  1264.75s Find the "PageFormatMenuButton" Button
-    t =  1359.32s Pressing Home button
-    t =  1361.85s Pressing Home button
-    t =  1373.20s Pressing Home button
-    t =  1375.68s Pressing Home button
+    t =     0.01s Start Test at 2026-12-29 19:47:54.228
+    t =     0.75s Set Up
+    t =     0.76s Open pl.szlif.test.Host
+    t =     0.76s     Launch pl.szlif.test.Host
+    t =    14.09s         Setting up automation session
+    t =    21.91s         Wait for pl.szlif.test.Host to idle
+    t =    28.24s Pressing Home button
+    t =    31.43s Pressing Home button
+    t =    36.15s Pressing Home button
+    t =   226.76s Waiting 6.0s for Any (First Match) to exist
+    t =   228.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   228.82s         Checking existence of `Any (First Match)`
+    t =   230.78s Get all elements bound by index for: Elements matching predicate 'label MATCHES "MoreMenuButton|More|Page Menu" OR identifier MATCHES "MoreMenuButton|More|Page Menu"'
+    t =   231.15s Find the Any (Element at index 0)
+    t =   231.33s Find the "More" Button
+    t =   231.51s Find the "More" Button
+    t =   231.68s Find the "More" Button
+    t =   231.87s Find the Any (Element at index 1)
+    t =   232.39s Find the "PageFormatMenuButton" Button
+    t =   232.61s Find the "PageFormatMenuButton" Button
+    t =   232.76s Find the "PageFormatMenuButton" Button

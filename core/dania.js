@@ -1,5 +1,5 @@
 /* Polskie dania domowe policzone z przepisów (tools/dania.txt, tools/dania.js) ze składników z wbudowanej bazy.
-   Format jak BASE: nazwa|kcal|B|T|W na 100 g|typowa porcja g. Plik generowany; poprawiaj przepisy w tools/dania.txt. */
+   Format jak BASE: nazwa|kcal|B|T|W na 100 g|typowa porcja g|1 = tylko w szukaniu. Plik generowany; poprawiaj przepisy w tools/dania.txt. */
 export const DANIA=`Zupa ogórkowa|35|0.8|1.5|4.9|350
 Zupa pomidorowa z ryżem|39|1.2|1.3|5.8|350
 Krupnik|48|3.1|0.9|7|350
@@ -276,4 +276,58 @@ Long Island|91|0|0|5.7|250
 Tequila sunrise|97|0.5|0.1|12.4|240
 Sangria|85|0.3|0.1|10.4|200
 Wściekły pies|239|0|0|21.3|60
-Babka ziemniaczana|161|5.1|7.5|18.6|250`;
+Babka ziemniaczana|161|5.1|7.5|18.6|250
+Jajecznica z szynką|180|14.3|13|0.8|180|1
+Jajecznica z kiełbasą|210|14.2|16.3|1|200|1
+Gorąca czekolada|155|3.6|8.1|16.8|200|1
+Bitki schabowe w sosie|153|16|7.8|3.9|220|1
+Bitki wołowe w sosie|151|17.2|7|4|220|1
+Schab w sosie|153|15.5|8.4|3.2|220|1
+Tost z awokado|235|6.1|12.5|27.1|130|1
+Tost z awokado i jajkiem|211|8.1|11.9|19.5|190|1
+Makaron z tuńczykiem|134|8.3|2.6|19.2|350|1
+Makaron z łososiem|193|8.5|8.8|19.7|350|1
+Makaron z twarogiem|164|8.5|3.4|24.8|300|1
+Makaron aglio e olio|206|5.2|8.2|28.2|300|1
+Naleśniki z nutellą|264|6.8|11.5|33.3|180|1
+Kotlet jajeczny|251|13.2|17.3|9.8|80|1
+Szpinak z czosnkiem|102|4|8|5.7|150|1
+Surówka z kapusty pekińskiej|70|1.6|5|5.5|150|1
+Kotlet z kalafiora|144|5|7.2|15.7|90|1
+Kurczak w cieście|214|19.8|9.9|10.7|180|1
+Chińska wołowina z warzywami|122|12.7|5.5|5.3|300|1
+Zalewajka|70|2.6|3.8|6.3|350|1
+Zupa buraczkowa|38|0.9|1.6|5.4|350|1
+Zupa chrzanowa|66|2.9|4.2|4.2|350|1
+Fale Dunaju|340|4.8|21.6|32.8|120|1
+Pleśniak|408|6.1|16.7|58.8|100|1
+Ciasto 3 bit|289|4|16.8|30.4|120|1
+Metrowiec|347|5.3|21.1|35|100|1
+Rolada z kurczaka z pieczarkami|159|21.2|7.2|2.2|180|1
+Szynka w cieście francuskim|284|15.8|17|16.4|150|1
+Bułka z pieczarkami|197|5.9|5.9|30.8|130|1
+Jabłka pieczone z miodem|128|1.3|4.8|23|180|1
+Krewetki w maśle|180|20.8|10.3|1.5|150|1
+Nigiri z łososiem|164|9.7|5.5|17.7|35|1
+Sushi z łososiem i serkiem|169|6.6|7.9|17.4|240|1
+Pierogi z bobem|152|4.7|3.6|25.3|250|1
+Placek po zbójnicku|159|7.9|8.6|13|450|1
+Kasza gryczana ze skwarkami|123|5.9|3.5|18.1|220|1
+Herbata zimowa|31|0.1|0|7.8|300|1
+Proziaki|259|8.8|2.3|50.5|80|1
+Bliny gryczane|234|8.5|8.6|32.1|60|1
+Zupa ogonowa|45|4.6|1.9|2.3|350|1
+Tortilla hiszpańska|163|5.9|9.9|13|200|1
+Enchilada|195|14.9|7.2|16.4|250|1
+Wodzionka|70|1.9|3.2|8.3|350|1
+Hugo spritz|79|0.1|0|9.7|200|1
+Kiełbasa z grilla|295|18.3|23.8|1.8|120|1
+Chinkali|197|8.8|7|24.1|80|1
+Ratatuj|59|1.3|3.7|6.5|250|1
+Płatki owsiane z mlekiem|110|5.3|3|14.8|290|1
+Płatki kukurydziane z mlekiem|105|4|1.8|18.1|240|1
+Latte na mleku owsianym|37|0.8|1.2|5.4|300|1
+Ciasto Snickers|388|7.9|22.9|39.2|120|1
+Kotlet z ciecierzycy|206|8|9.1|21.6|90|1
+Ciasto zebra|410|6.8|21.8|48|90|1
+Frittata|154|10.4|11.2|3|200|1`;

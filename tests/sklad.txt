@@ -397,7 +397,7 @@ ciasteczka owsiane z orzechami i kawa|ciasteczka owsiane=25;kawa czarna=250
 ciasteczka ze słonecznika|ciastka maslane=20
 drożdżówka i orzechy|drozdzowka=90;orzechy wloskie=30
 sos czosnkowy na bazie jogurtu|sos czosnkowy=20
-naleśniki z serem i rodzynkami|nalesniki z serem=200
+naleśniki z serem i rodzynkami|nalesniki z serem=200;rodzynki=30
 placki z cukinii i marchewki|placki z cukinii=150
 zapiekanka z kurczakiem i ryżem|zapiekanka=200
 kanapka z kiełkami rzodkiewki|chleb pszenny=35;kielki lucerny=30
@@ -442,3 +442,9 @@ kawa. Potem kawa z mlekiem|kawa czarna=250;kawa z mlekiem=250
 do kawy ciastko|kawa czarna=250;ciastka maslane=20
 herbata, sernik do herbaty|herbata czarna=250;sernik=120
 kotlet schabowy i ziemniaki. Do kotleta mizeria|kotlet schabowy panierowany=150;ziemniaki=250;mizeria=150
+# druga runda (29 gru)
+200 gr warzyw (kukurydza, marchewka, ogórek, sałata)|kukurydza swieza gotowana=50;marchew=50;ogorek=50;salata=50
+papryka faszerowana mięsem i kuskusem|papryka faszerowana=300
+zupa moja ukochana kwaśnica|kwasnica=350
+do tego zupa, pyszny żurek|zurek z kielbasa i jajkiem=400
+zupa i żurek|zupa pomidorowa=400;zurek z kielbasa i jajkiem=400

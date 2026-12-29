@@ -21,7 +21,12 @@ const KTO='(?:mąż|mężowi|małżonek|żona|żonie|narzeczon\\p{L}+|chłopak|d
   DLA='dla (?:męża|żony|syna|synka|córki|córeczki|dziecka|dzieci|dzieciaków|brata|siostry|teściów|(?:rodziny|rodzinki|gości|domowników)(?=.*(?:dla mnie|[ ,]ja ))|psa|kota)',
   // „mąż zupa”, „żona mizeria”: „z”, „mi” i „i” to całe słowa, a nie początki nazw jedzenia; „siostra zamówiła sushi” to dalej moje sushi
   NIE_JE='(?![^,;.\\n]* (?:ze mną|z nami)(?!\\p{L}))(?![^.\\n]*[ ,](?:ja|mnie|mi) (?:drug|reszt|też|pół|poło|tyle|pozosta|to samo|dojad|dokoń|po nim|po niej))(?! *(?!(?:zjad|dojad|wypi)(?:ł|ła|ło|ły|li)(?!\\p{L})|zjedli)(?:(?:mi|mnie|też|z|ze|i|nie|się|był|była|było|ma)(?!\\p{L})|z\\p{L}*(?:ł|ła|ło|li|ły)(?!\\p{L})|(?:zrobi|ugotowa|upiek|usmaży|kupi|przyni|przygotowa|poda|namówi|zjad|dojad|dojeść|odda|zabra|wzi|podziel|mówi|robi|gotuj|dał|przywi)\\p{L}*))';
+/* „śniadanie: płatki, maślanka, migdały ok. 390 kcal⏎obiad: ryż, sos 300 kcal”: gdy co najmniej dwa wiersze posiłków kończą się kaloriami, a w środku ich nie ma, to suma posiłku, a nie ostatniej rzeczy */
+const WIERSZ_KCAL=r('^([^\\S\\n]*(?:[-•*] *)?(?:na )?'+POS+'\\p{L}*[^\\n]*?[,+][^\\n]*?)[ ,;(–=-]*'+KC+'[ .)]*$','gimu');
+const sumyPosilkow=t=>{const W=t.split('\n').filter(x=>r('\\d *k?cal(?!\\p{L})','iu').test(x)),ok=x=>x.search(WIERSZ_KCAL)===0&&(x.match(r('k?cal(?!\\p{L})'))||[]).length===1;
+  return W.filter(ok).length>1&&W.filter(x=>r('^\\s*(?:[-•*] *)?(?:na )?'+POS,'iu').test(x)).every(x=>ok(x)||r('^[^,+]*$','u').test(x)&&(x.match(r('k?cal(?!\\p{L})'))||[]).length===1)?t.replace(WIERSZ_KCAL,'$1'):t};
 const KROKI=[
+  [/^[^]*$/,c=>sumyPosilkow(c)],
   [r('(\\p{L} ?)\\/ ?(\\p{L}[^\\/\\n()]*,[^\\/\\n()]*\\p{L}) ?\\/(?=[\\s,.;]|$)'),'$1 ($2)'], // „warzywa /brokuł, cukinia/”
   [r('([\\p{L})])(\\d{1,2}[:.]\\d{2} *[–-] )','gu'),'$1 $2'],
   // godziny: „15.00 - obiad”, „o 8:30 owsianka”, „godz. 13”
@@ -60,7 +65,7 @@ const KROKI=[
   [r('(^|[\\n.;,(]) *(?:(?:(?:na|w|po) (?:rower|spacer|siłown|trening|basen|bieżn|bieg)\\p{L}*|trening\\p{L}*|rower\\p{L}*|spacer\\p{L}*|mój|dzienn[ay]|dziś|dzisiaj) )*(?:'+LIMIT+')'+WYP+' *[:=–-]? *'+OK+LK+KCAL+'[.!)]*'),(c,a,i,s)=>zjadl(s,i)?a.replace('(',''):c],
   [r('([\\n.;,(=]) *(?:= *)?'+LK+' */ *'+LK+KCAL+'[.!)]*'),(c,a,i,s)=>zjadl(s,i)?a.replace(/[(=]/,''):c], // „1450/1500 kcal”
   [r('([\\n.;]|, *(?=wysz|zjedz|dzi[sś])) *(?:(?:zjedzone|zjedzonych|dzisiaj|dziś|wyszło|wychodzi|kalorie|kcal)'+WYP+' *[:=–-]? *)?'+OK+LK+KCAL+'[.!]*(?= *(?:$|\\n))'),(c,a,i,s)=>dzien(s,i,c)?a:c], // „…, na obiad schabowy. 1450 kcal”: cały dzień, a nie schabowy
-  [r('(^|[\\n.;,(]| ) *'+MAK+'(?:[ ,;/|]*(?:i |oraz )?'+MAK+')+[.)]*'),(c,a,i,s)=>zjadl(s,i)?a.replace('(',''):c], // „B: 80, T: 40, W: 150”, „80 g białka, 40 g tłuszczu”
+  [r('(^|[\\n.;,(]| ) *'+MAK+'(?:(?: *\\([^()\\n]{0,40}\\))?[ ,;/|\\n]*(?:i |oraz )?'+MAK+')+[.)]*'),(c,a,i,s)=>zjadl(s,i)?a.replace('(',''):c], // „B: 80, T: 40, W: 150”, „80 g białka, 40 g tłuszczu”
   // opis, a nie druga rzecz
   [r('[,(]? *do (?:wczoraj|niedawna) (?:był\\p{L}*|pił\\p{L}*|jadł\\p{L}*|z|bez)(?!\\p{L})[^,.;)\\n]*\\)?'),''], // „kawa czarna, do wczoraj piłam z mlekiem”
   [r(',? *(?:tak )?(?:prosto|wprost) z (?:paczki|opakowania|puszki|słoika|pudełka|torebki|lodówki|pieca|piekarnika|patelni)(?!\\p{L})'),''],
@@ -90,18 +95,23 @@ const cudze=t=>{if(/gotuj|ugotowa|garn|porcj|na (?:dwie|trzy|cztery|pięć|\d) o
    Wypada tylko ten kawałek zdania. Kończy się przed przecinkiem albo następną myślą, a gdy po kilku słowach końca nie widać (dyktowanie bez przecinków), zostaje wszystko. */
 const KONIEC='(?= *(?:[,;.!?\\n)]|$)| (?:więc|dlatego|ale|a|i(?= (?:zjad|wypi|na |dzi[sś]))|bo|tylko|za to|natomiast|dziś|dzisiaj|teraz|śniadani\\p{L}+|obiad\\p{L}*|kolacj\\p{L}+|zjad\\p{L}+|jem|jad\\p{L}+|wypi\\p{L}+|na (?:śniad|drugie|obiad|kolac|lunch|przek|deser|podwiecz)\\p{L}*)(?!\\p{L}))',
   SLOW=n=>'(?:[^\\S\\n]+(?:\\p{L}|\\d)[^\\s,;.!?()]*){0,'+n+'}?',OD='(^|[,;.!?\\n(:] *|(?:^|[^\\S\\n])(?:i|a|ale|bo|że|więc|dlatego) )',NZJ='nie (?:z?jad(?:ł|am)|rusz|tkn|wypi[lł]|pi[lł][ae]m)\\p{L}*',CZESC=/cał|wszystk|końca|poł|pół|reszt|skór|kości|obier/iu;
+// z wyciętego zdania zostaje nazwa posiłku: „Na kolację zwykle kasza. Dziś bulgur” to dalej kolacja
+const GLOWA=(c,a)=>(c.slice(a.length).match(r('^(?:(?:na|do) )?'+POS+'\\p{L}*','iu'))||[''])[0].replace(/(.)$/,'$1 ');
+// kto pisze bez polskich liter, też mówi „nie moge jesc”: każda litera z ogonkiem łapie i zwykłą
+const bezO=s=>{let w=0;return s.replace(/\\.|[[\]ąćęłńóśźż]/g,c=>{if(c==='['||c===']')w=c==='[';const z='acelnoszz'['ąćęłńóśźż'.indexOf(c)];return z?(w?c+z:'['+c+z+']'):c})};
+const r_=s=>r(bezO(s));
 const NIE_JE_=[
-  [r('([^,;.\\n():+]*?)( i | oraz )?([^,;.\\n():+]+?) *(?:\\( *(?:tego |jej |go |ich |jednak )*'+NZJ+'([^)]*)\\)|[–-] *(?:tego |jej |go |ich |jednak )*'+NZJ+'(?=[,;.\\n]|$)())'),(c,a,i,x,z)=>CZESC.test(z||'')?c:a],
-  [r('\\([^()]*(?:jutro|pojutrze|w planach|w planie|planuję|dla porównania)(?!\\p{L})[^()]*\\)'),' '],
-  [r('(^|[,;.!?\\n:] *)[^,;.!?\\n:]*(?:(?:wylądowa|posz[lł]|trafi|wyrzuci|skończy|wywali)\\p{L}*(?: [^\\s,;.!?]+){0,2} (?:do|w) (?:kosz|śmie(?:ci|tnik)|zlew|toalet|kibl)\\p{L}*|wyrzuci[lł][ae]m)[^,;.!?\\n]*'),(c,a)=>CZESC.test(c)?c:a],
-  [r(OD+'(?:rzuc(?:am|ił[ea]m)|odstawi(?:am|ł[ea]m)|unikam|rezygnuję z|zrezygnował[ea]m z|ograniczam|nienawidzę|nie (?:jem|jadam|pijam|piję|lubię|cierpię|znoszę|mogę jeść|tykam|przepadam za))(?!\\p{L})(?! (?:się|na)(?!\\p{L}))'+SLOW(5)+KONIEC),(c,a)=>CZESC.test(c)?c:a],
-  [r(OD+'(?:mam(?: (?:wielką|straszną|ogromną|dziką|taką))? ochotę na|mam nadzieję,? że nie|marz(?:y mi się|ę o)|(?:zjad|wypi|pożar)ła?bym|kusi(?:ł[aoy]?)? mnie|chodzi(?:ł[aoy]?)? za mną|chcia(?:łam|łem) (?:zjeść|kupić|zrobić|zamówić)|planował[ea]m|żeby nie rzuc(?:ić|ać) się na|nie skusi(?:łam|łem) się na|oparł[ea]m się)(?!\\p{L})'+SLOW(7)+KONIEC),'$1'],
-  [r('(^|[.!?;\\n] *)(?:[^\\s,.;!?]+ ){0,3}?(?:przeważnie|zazwyczaj|zwykle|normalnie|na co dzień|codziennie|kiedyś|dawniej|przed dietą|do niedawna|zawsze)(?!\\p{L}) [^.!?;\\n]*?(?:[.!?;\\n]+|,) *(?:(?:ale|a|jednak|lecz|dlatego) )*(?=(?:dziś|dzisiaj|teraz|tym razem|obecnie)(?!\\p{L} | (?:też|tak samo|również|to samo|bez zmian|nie inaczej|ze?|bez|(?:jedn\\p{L}+|jeden|dw\\p{L}+|trzy|cztery|pół|mniej|więcej|nie|nic|podwójn\\p{L}+|\\d+)(?= *(?:[,;.!?\\n]|$)))(?!\\p{L})))'),(c,a)=>/(?:^|\s)jak (?:zwykle|zawsze|codziennie|na co dzień)/iu.test(c)?c:a],
-  [r(OD+'(?:kiedyś|dawniej|przed dietą|w przeszłości) (?:[^\\s,;.!?]+ ){0,3}?(?:jad|jadał|pi|pija|chwyta|sięga|zajada|wcina|podjada)(?:ł[ea]?m?)(?!\\p{L})'+SLOW(8)+KONIEC),'$1'],
-  [r(OD+'nie (?:każd\\p{L}+|wszystkie) [^,;.!?\\n]*? (?:są|jest|mają|ma|smakuj\\p{L}*)(?!\\p{L})'+SLOW(4)+KONIEC),'$1'],
-  [r(' nie (?:są|jest|był[aoy]?) (?:\\p{L}+ )?(?:smaż|piecz|goto|panier|polan|słodz|robi|zrobi)\\p{L}*(?: (?:w|na|z) [^\\s,;.!?()]+(?: [^\\s,;.!?()]+(?:ym|im|ej|u|iu|ie))?)?(?= *(?:[,;.!?\\n)]|$)| (?:i|a|ale|tylko|oraz|z|do) )'),''],
-  [r(OD+'(?:żadn(?:ego|ej|ych)|ani (?:grama|kawałka|kropli|odrobiny|jedne(?:go|j))|zero(?! (?:kal|kcal|col|pep|lak|proc|\\d))) \\p{L}+(?= *(?:[,;.!?\\n)]|$| (?:na|a|ale|i|tylko|śniad\\p{L}*|obiad\\p{L}*|kolac\\p{L}*) ))'),'$1'],
-  [r(OD+'na (?:jutro|pojutrze) (?:ugotowa|zrobi|przygotowa|upiek|nastawi|zamarynowa)[lł]\\p{L}*'+SLOW(6)+KONIEC),'$1'],
+  [r_('([^,;.\\n():+]*?)( i | oraz )?([^,;.\\n():+]+?) *(?:\\( *(?:tego |jej |go |ich |jednak )*'+NZJ+'([^)]*)\\)|[–-] *(?:tego |jej |go |ich |jednak )*'+NZJ+'(?=[,;.\\n]|$)())'),(c,a,i,x,z)=>CZESC.test(z||'')?c:a],
+  [r_('\\([^()]*(?:jutro|pojutrze|w planach|w planie|planuję|dla porównania)(?!\\p{L})[^()]*\\)'),' '],
+  [r_('(^|[,;.!?\\n:] *)[^,;.!?\\n:]*(?:(?:wylądowa|posz[lł]|trafi|wyrzuci|skończy|wywali)\\p{L}*(?: [^\\s,;.!?]+){0,2} (?:do|w) (?:kosz|śmie(?:ci|tnik)|zlew|toalet|kibl)\\p{L}*|wyrzuci[lł][ae]m)[^,;.!?\\n]*?(?=[,;.!?\\n]|$| (?:i|a|więc|ale) (?:zjad|wypi|jad|jem))'),(c,a)=>CZESC.test(c)?c:a+GLOWA(c,a)],
+  [r_(OD+'(?:rzuc(?:am|ił[ea]m)|odstawi(?:am|ł[ea]m)|unikam|rezygnuję z|zrezygnował[ea]m z|ograniczam|nienawidzę|nie (?:jem|jadam|pijam|piję|lubię|cierpię|znoszę|mogę jeść|tykam|przepadam za))(?!\\p{L})(?! (?:się|na)(?!\\p{L}))'+SLOW(5)+KONIEC),(c,a)=>CZESC.test(c)?c:a],
+  [r_(OD+'(?:mam(?: (?:wielką|straszną|ogromną|dziką|taką))? ochotę na|mam nadzieję,? że nie|marz(?:y mi się|ę o)|(?:zjad|wypi|pożar)ła?bym|kusi(?:ł[aoy]?)? mnie|chodzi(?:ł[aoy]?)? za mną|chcia(?:łam|łem) (?:zjeść|kupić|zrobić|zamówić)|planował[ea]m|żeby nie rzuc(?:ić|ać) się na|nie skusi(?:łam|łem) się na|oparł[ea]m się)(?!\\p{L})'+SLOW(7)+KONIEC),'$1'],
+  [r_('(^|[.!?;\\n] *)(?:[^\\s,.;!?]+ ){0,3}?(?:przeważnie|zazwyczaj|zwykle|normalnie|na co dzień|codziennie|kiedyś|dawniej|przed dietą|do niedawna|zawsze)(?!\\p{L}) [^.!?;\\n]*?(?:[.!?;\\n]+|,) *(?:(?:ale|a|jednak|lecz|dlatego) )*(?=(?:dziś|dzisiaj|teraz|tym razem|obecnie)(?!\\p{L} | (?:też|tak samo|również|to samo|bez zmian|nie inaczej|ze?|bez|(?:jedn\\p{L}+|jeden|dw\\p{L}+|trzy|cztery|pół|mniej|więcej|nie|nic|podwójn\\p{L}+|\\d+)(?= *(?:[,;.!?\\n]|$)))(?!\\p{L})))'),(c,a)=>/(?:^|\s)jak (?:zwykle|zawsze|codziennie|na co dzień)/iu.test(c)?c:a+GLOWA(c,a)],
+  [r_(OD+'(?:kiedyś|dawniej|przed dietą|w przeszłości|do niedawna),? (?:[^\\s,;.!?]+ ){0,3}?(?:jad|jadał|pi|pija|chwyta|sięga|zajada|wcina|podjada)(?:ł[ea]?m?)(?!\\p{L})'+SLOW(8)+KONIEC+'(?:,(?! *(?:a|ale|i) )(?![^,.!?;\\n]*(?:teraz|dziś|dzisiaj|obecnie|śniad|obiad|kolac|lunch|przek|deser|podwiecz|zjad|(?:^|\\s)jem(?!\\p{L})))[^,.!?;\\n]{1,60})*'),'$1'],
+  [r_(OD+'nie (?:każd\\p{L}+|wszystkie) [^,;.!?\\n]*? (?:są|jest|mają|ma|smakuj\\p{L}*)(?!\\p{L})'+SLOW(4)+KONIEC),'$1'],
+  [r_(' nie (?:są|jest|był[aoy]?) (?:\\p{L}+ )?(?:smaż|piecz|goto|panier|polan|słodz|robi|zrobi)\\p{L}*(?: (?:w|na|z) [^\\s,;.!?()]+(?: [^\\s,;.!?()]+(?:ym|im|ej|u|iu|ie))?)?(?= *(?:[,;.!?\\n)]|$)| (?:i|a|ale|tylko|oraz|z|do) )'),''],
+  [r_(OD+'(?:żadn(?:ego|ej|ych)|ani (?:grama|kawałka|kropli|odrobiny|jedne(?:go|j))|zero(?! (?:kal|kcal|col|pep|lak|proc|\\d))) \\p{L}+(?= *(?:[,;.!?\\n)]|$| (?:na|a|ale|i|tylko|śniad\\p{L}*|obiad\\p{L}*|kolac\\p{L}*) ))'),'$1'],
+  [r_(OD+'na (?:jutro|pojutrze) (?:ugotowa|zrobi|przygotowa|upiek|nastawi|zamarynowa)[lł]\\p{L}*'+SLOW(6)+KONIEC),'$1'],
 ];
 const niezjedzone=t=>{let o=t;for(const[w,na]of NIE_JE_)o=o.replace(w,na);return o===t||!(r('\\p{L}{3}','iu').test(o.replace(r(POS+'\\p{L}*|zjad\\p{L}*|wypi\\p{L}*|dziś|dzisiaj'),'')))?t:o};
 /* Zwykłe słowa: same z siebie nie nazywają jedzenia. Czasowniki poznaje się po końcówce, reszta stoi na liście (bez ogonków). */

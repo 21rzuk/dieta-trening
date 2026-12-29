@@ -13,5 +13,6 @@ Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji 
 `ui/ruch-sztanga.js`: sztanga w bieżącym ćwiczeniu zakłada krążki razem z kołem ciężaru, zamiast zdania „Na stronę gryfu”.
 `ui/ruch-zegar.js`: stuknięty czas przerwy układa się z kropek w cyfry na cały ekran.
 `ui/ruch-stos.js`: w podsumowaniu jedna seria to jeden krążek, który spada na stos i daje się rzucać.
+`ui/ruch-rekord.js`: nowy rekord układa się z kropek nad pulpitem serii.
 
 Nowy ruch to osobny plik i osobny commit.

@@ -19,6 +19,7 @@ import * as LOT from './ruch-lot.js?v=1.51.1';
 import * as SZ from './ruch-sztanga.js?v=1.51.1';
 import {zegar} from './ruch-zegar.js?v=1.51.1';
 import * as STO from './ruch-stos.js?v=1.51.1';
+import './ruch-rekord.js?v=1.51.1';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.51.1';
 import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from '../core/paragon.js?v=1.51.1';
 import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.51.1';

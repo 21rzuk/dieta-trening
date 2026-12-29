@@ -383,3 +383,82 @@ Moskole|150|92|Ziemniaki gotowane 800; Mąka pszenna 250; Jajko 55; Masło 30|sz
 Potrawka z kury|300|90|Pierś z kurczaka surowa 500; Marchew surowa 150; Mąka pszenna 30; Masło 30; Śmietana 18% 120; Bulion warzywny 400|szukaj
 Kawior z bakłażana|100|80|Bakłażan gotowany 600; Pomidor 200; Cebula surowa 100; Oliwa z oliwek 50; Czosnek 10|szukaj
 Crème brûlée|120|92|Śmietanka 30% 500; Żółtko 100; Cukier 100|szukaj
+Schab po cygańsku|250|85|Schab surowy 600; Papryka czerwona 200; Cebula surowa 120; Pieczarki surowe 150; Przecier pomidorowy 150; Olej rzepakowy 30; Mąka pszenna 15; Woda 200|szukaj
+Schab z pieczarkami (duszony)|220|82|Schab surowy 600; Pieczarki surowe 350; Cebula surowa 100; Śmietana 18% 100; Olej rzepakowy 30; Mąka pszenna 10; Woda 150|szukaj
+Kotlet z indyka panierowany|150|82|Pierś z indyka surowa 600; Jajko 55; Bułka tarta 90; Mąka pszenna 30; Olej rzepakowy 60|szukaj
+Kotlet drobiowy mielony|100|82|Mięso mielone z kurczaka surowe 600; Jajko 55; Bułka tarta 90; Cebula surowa 80; Olej rzepakowy 45|szukaj
+Kotlet rybny|100|85|Dorsz surowy 600; Bułka tarta 100; Jajko 55; Cebula surowa 80; Olej rzepakowy 50|szukaj
+Kotlet z kaszy gryczanej|90|88|Kasza gryczana ugotowana 500; Twaróg półtłusty 200; Jajko 55; Bułka tarta 70; Cebula surowa 80; Olej rzepakowy 45|szukaj
+Kotlet ziemniaczany|100|88|Ziemniaki gotowane 800; Mąka pszenna 60; Jajko 55; Bułka tarta 80; Cebula surowa 80; Olej rzepakowy 50|szukaj
+Kotlet z cukinii|90|75|Cukinia surowa 700; Jajko 110; Bułka tarta 120; Ser żółty gouda 80; Olej rzepakowy 40|szukaj
+Polędwiczki w sosie|220|82|Polędwiczka wieprzowa surowa 600; Śmietana 18% 150; Cebula surowa 100; Pieczarki surowe 150; Olej rzepakowy 25; Mąka pszenna 10; Woda 150|szukaj
+Łopatka wieprzowa duszona|200|75|Łopatka wieprzowa surowa 800; Cebula surowa 120; Marchew surowa 80; Olej rzepakowy 15; Woda 200|szukaj
+Gulasz drobiowy|250|85|Pierś z kurczaka surowa 600; Papryka czerwona 150; Cebula surowa 120; Przecier pomidorowy 100; Marchew surowa 100; Olej rzepakowy 25; Mąka pszenna 15; Woda 250|szukaj
+Kurczak w sosie pomidorowym|250|85|Pierś z kurczaka surowa 600; Przecier pomidorowy 400; Cebula surowa 100; Czosnek 10; Olej rzepakowy 25; Woda 100|szukaj
+Kurczak w sosie własnym|250|80|Udko z kurczaka ze skórą surowe 900; Cebula surowa 100; Marchew surowa 80; Olej rzepakowy 15; Woda 200|szukaj
+Kurczak w sosie pieczarkowym|250|82|Pierś z kurczaka surowa 600; Pieczarki surowe 300; Cebula surowa 100; Śmietana 18% 150; Olej rzepakowy 25; Mąka pszenna 10; Woda 100|szukaj
+Kurczak ze szpinakiem w śmietanie|250|82|Pierś z kurczaka surowa 600; Szpinak surowy 300; Śmietana 18% 150; Czosnek 10; Olej rzepakowy 25; Woda 50|szukaj
+Karkówka w sosie|220|78|Karkówka surowa 700; Cebula surowa 150; Olej rzepakowy 15; Mąka pszenna 15; Woda 300|szukaj
+Żeberka w sosie|250|78|Żeberka wieprzowe surowe 900; Cebula surowa 150; Marchew surowa 80; Przecier pomidorowy 60; Mąka pszenna 15; Woda 300|szukaj
+Wołowina w sosie|220|78|Łopatka wołowa surowa 700; Cebula surowa 150; Marchew surowa 80; Olej rzepakowy 20; Mąka pszenna 15; Woda 300|szukaj
+Indyk w sosie|220|82|Pierś z indyka surowa 600; Cebula surowa 100; Śmietana 18% 120; Olej rzepakowy 25; Mąka pszenna 15; Woda 200|szukaj
+Łosoś w sosie śmietanowym|220|85|Łosoś hodowlany surowy 500; Śmietana 18% 200; Cebula surowa 50; Koperek 10; Masło 10|szukaj
+Dorsz w sosie|220|85|Dorsz surowy 500; Śmietana 18% 180; Cebula surowa 80; Koperek 10; Masło 15; Mąka pszenna 10; Woda 80|szukaj
+Ryba pieczona|150|82|Dorsz surowy 600; Oliwa z oliwek 20; Sok z cytryny 15|szukaj
+Makaron z mięsem mielonym|350|90|Makaron ugotowany 700; Mięso mielone wieprzowe surowe 400; Przecier pomidorowy 300; Cebula surowa 100; Olej rzepakowy 15|szukaj
+Makaron z brokułami|350|92|Makaron ugotowany 600; Brokuł gotowany 300; Śmietana 18% 150; Czosnek 10; Olej rzepakowy 15|szukaj
+Makaron z cukinią|330|88|Makaron ugotowany 600; Cukinia surowa 400; Cebula surowa 80; Oliwa z oliwek 30; Parmezan 40; Czosnek 10|szukaj
+Makaron z boczkiem|320|92|Makaron ugotowany 600; Boczek wędzony surowy 150; Cebula surowa 100; Śmietana 18% 80|szukaj
+Makaron zapiekany z szynką|330|92|Makaron ugotowany 700; Szynka wieprzowa (wędlina) 150; Ser żółty gouda 150; Śmietana 18% 150; Jajko 55|szukaj
+Zupa z soczewicy|350|92|Bulion warzywny 1300; Soczewica ugotowana 450; Marchew surowa 150; Cebula surowa 100; Przecier pomidorowy 200; Olej rzepakowy 20|szukaj
+Zupa z ciecierzycy|350|92|Bulion warzywny 1300; Ciecierzyca z puszki 450; Marchew surowa 150; Cebula surowa 100; Przecier pomidorowy 200; Oliwa z oliwek 20|szukaj
+Zupa porowa z ziemniakami|350|92|Bulion warzywny 1200; Por surowy 350; Ziemniaki surowe 350; Śmietana 18% 100; Masło 15|szukaj
+Zupa pieczarkowa domowa|350|92|Bulion warzywny 1300; Pieczarki surowe 400; Ziemniaki surowe 250; Marchew surowa 80; Śmietana 18% 120; Cebula surowa 60; Masło 15|szukaj
+Krem z pieczarek|350|92|Bulion warzywny 1000; Pieczarki surowe 500; Ziemniaki surowe 200; Śmietanka 30% 100; Cebula surowa 80; Masło 15|szukaj
+Krem z pomidorów|350|92|Bulion warzywny 700; Pomidory z puszki 800; Cebula surowa 80; Śmietanka 30% 80; Oliwa z oliwek 15|szukaj
+Botwinka (zupa)|350|92|Woda 1300; Liście buraka (botwina) 300; Burak surowy 150; Ziemniaki surowe 250; Marchew surowa 80; Śmietana 18% 120; Masło 10|szukaj
+Ziemniaki zapiekane|250|88|Ziemniaki surowe 900; Śmietanka 30% 200; Ser żółty gouda 100; Czosnek 5|szukaj
+Ziemniaki smażone z cebulą|250|88|Ziemniaki gotowane 900; Cebula surowa 100; Olej rzepakowy 45|szukaj
+Zapiekanka ziemniaczana z mięsem mielonym|300|88|Ziemniaki gotowane 800; Mięso mielone wieprzowe surowe 400; Cebula surowa 100; Ser żółty gouda 100; Śmietana 18% 100; Olej rzepakowy 10|szukaj
+Zapiekanka makaronowa z kurczakiem|300|90|Makaron ugotowany 600; Pierś z kurczaka surowa 400; Ser żółty gouda 150; Śmietana 18% 200; Papryka czerwona 100|szukaj
+Placki bananowe|120|88|Banan 240; Jajko 110; Płatki owsiane 60; Olej rzepakowy 10|szukaj
+Placki twarogowe|120|88|Twaróg półtłusty 250; Jajko 110; Mąka pszenna 60; Cukier 15; Olej rzepakowy 15|szukaj
+Omlet białkowy z białek|150|85|Białko jaja 200; Mleko 2% 20; Olej rzepakowy 5|szukaj
+Owsianka proteinowa domowa|320|97|Płatki owsiane 50; Mleko 2% 250; Odżywka białkowa WPC 30|szukaj
+Owsianka nocna na jogurcie|300|100|Płatki owsiane 50; Jogurt naturalny 150; Mleko 2% 100; Nasiona chia 5; Miód 10|szukaj
+Jaglanka na mleku|300|100|Kasza jaglana sucha 50; Mleko 2% 250; Jabłko 60; Miód 5|szukaj
+Pudding chia na mleku|200|100|Nasiona chia 30; Mleko 2% 170; Miód 8|szukaj
+Jajka w majonezie|150|100|Jajko na twardo 330; Majonez 60; Szczypiorek 10|szukaj
+Sałatka z mozzarellą|250|100|Sałata 60; Pomidor 200; Mozzarella 100; Oliwa z oliwek 15|szukaj
+Sałatka z awokado|250|100|Awokado 100; Pomidor 120; Sałata 60; Ogórek 80; Oliwa z oliwek 10|szukaj
+Sałatka z krewetkami|250|100|Krewetki gotowane 120; Sałata 80; Pomidor 100; Ogórek 60; Oliwa z oliwek 15|szukaj
+Sałatka z rukolą|200|100|Rukola 60; Pomidor 120; Parmezan 20; Oliwa z oliwek 15; Orzechy włoskie 15|szukaj
+Sałatka z pomidorów|200|100|Pomidor 400; Cebula surowa 60; Olej rzepakowy 20|szukaj
+Sałatka z ogórka|150|100|Ogórek 400; Cebula surowa 50; Olej rzepakowy 15; Cukier 5; Ocet spirytusowy 10|szukaj
+Sałatka z ciecierzycą|250|100|Ciecierzyca z puszki 200; Pomidor 150; Ogórek 120; Cebula czerwona 40; Oliwa z oliwek 20|szukaj
+Sałatka z łososiem wędzonym|250|100|Łosoś wędzony 80; Sałata 80; Pomidor 100; Ogórek 60; Oliwa z oliwek 15|szukaj
+Sałatka z burakiem (i fetą)|220|100|Burak gotowany 300; Ser feta 80; Rukola 40; Orzechy włoskie 20; Oliwa z oliwek 15|szukaj
+Sałatka z selera (z ananasem)|150|100|Seler korzeniowy surowy 300; Ananas 150; Majonez 80; Rodzynki 30|szukaj
+Surówka z selera|150|100|Seler korzeniowy surowy 300; Jabłko 150; Jogurt naturalny 80; Majonez 20; Sok z cytryny 10|szukaj
+Surówka z pora|150|100|Por surowy 200; Jabłko 120; Marchew surowa 80; Majonez 50; Jogurt naturalny 50|szukaj
+Surówka z białej kapusty|150|100|Kapusta biała 400; Marchew surowa 100; Cebula surowa 40; Olej rzepakowy 25; Cukier 10; Ocet spirytusowy 10|szukaj
+Szpinak ze śmietaną|150|85|Szpinak surowy 500; Śmietana 18% 100; Masło 20; Czosnek 10|szukaj
+Cukinia smażona|150|80|Cukinia surowa 500; Olej rzepakowy 25; Czosnek 5|szukaj
+Bakłażan pieczony|150|78|Bakłażan surowy 500; Oliwa z oliwek 20|szukaj
+Warzywa pieczone|250|75|Marchew surowa 200; Papryka czerwona 200; Cukinia surowa 200; Cebula surowa 100; Ziemniaki surowe 200; Oliwa z oliwek 30|szukaj
+Warzywa grillowane|200|78|Cukinia surowa 300; Papryka czerwona 250; Bakłażan surowy 200; Pieczarki surowe 150; Oliwa z oliwek 25|szukaj
+Warzywa gotowane|200|97|Marchew gotowana 200; Brokuł gotowany 200; Kalafior gotowany 200|szukaj
+Kapusta duszona z kiełbasą|300|82|Kapusta biała 900; Kiełbasa śląska 300; Cebula surowa 120; Przecier pomidorowy 100; Olej rzepakowy 15; Woda 200|szukaj
+Kapusta młoda duszona|200|82|Młoda kapusta 900; Masło 40; Mąka pszenna 15; Koperek 15; Cebula surowa 80; Woda 100|szukaj
+Naleśniki ze szpinakiem|220|95|Naleśniki (same) 400; Szpinak gotowany 300; Ser feta 120; Czosnek 5|szukaj
+Naleśniki z kurczakiem|250|95|Naleśniki (same) 400; Pierś z kurczaka pieczona 200; Papryka czerwona 100; Pieczarki gotowane 100; Ser żółty gouda 60|szukaj
+Ciasto z truskawkami|120|97|Biszkopt 250; Truskawki 500; Galaretka w proszku 75; Woda 400; Śmietanka 30% 200; Cukier 20|szukaj
+Ciasto z rabarbarem|120|88|Mąka pszenna 350; Cukier 180; Masło 150; Jajko 165; Rabarbar 500|szukaj
+Ciasto ze śliwkami|120|88|Mąka pszenna 350; Cukier 170; Masło 150; Jajko 165; Śliwki 500|szukaj
+Ciasto z budyniem|120|92|Mąka pszenna 400; Masło 250; Cukier 200; Jajko 110; Budyń na mleku 800|szukaj
+Biszkopt z owocami|120|97|Biszkopt 250; Śmietanka 30% 300; Truskawki 300; Cukier 40|szukaj
+Muffinka czekoladowa|70|88|Mąka pszenna 250; Cukier 150; Masło 120; Jajko 110; Mleko 2% 180; Kakao 30; Czekolada gorzka 70% 80|szukaj
+Bułka drożdżowa|80|88|Mąka pszenna 500; Mleko 2% 250; Cukier 70; Masło 70; Jajko 55; Drożdże świeże 25|szukaj
+Rogalik z dżemem|50|88|Mąka pszenna 500; Masło 200; Śmietana 18% 150; Cukier 40; Dżem 250; Drożdże świeże 25|szukaj
+Żeberka z kapustą|300|80|Żeberka wieprzowe surowe 700; Kapusta kiszona 700; Cebula surowa 100; Woda 200|szukaj
+Kanapka z masłem|45|100|Chleb pszenny 35; Masło 8|szukaj

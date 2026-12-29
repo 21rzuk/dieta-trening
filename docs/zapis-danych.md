@@ -11,12 +11,13 @@ W aplikacji na iPhone'a (wersja z Capacitor, w przygotowaniu) dochodzi trzecie m
 ### Żeby nikt nie stracił wpisów
 
 - „Wczytaj kopię” dokłada, a nie podmienia (`polacz` w `core/kopia.js`). Ten sam wpis w dwóch wersjach: wygrywa nowszy. Dzień to lista, więc śniadanie z kopii i obiad z telefonu zostają oba. Wyjątek: gdy dzień w telefonie jest nowszy i ma choć jedną rzecz wspólną z kopią, to ten sam dzień po poprawkach i usunięte rzeczy nie wracają.
+- Rzecz, która w kopii leży w innym dniu niż w telefonie („Przenieś do”), zostaje w tym dniu, który zapisano później (`razDziennie`). Inaczej liczyłaby się dwa razy.
 - Na telefonie bez wpisów ustawienia bierze się z kopii, choćby ktoś ustawił cel, zanim ją wczytał. Gdzie indziej wygrywają nowsze, a z drugich dochodzi to, czego nie było.
 - Nowy stan powstaje na boku i zapisuje się raz, więc przerwanie nie zostawia połowy, a „Cofnij” oddaje stan sprzed.
 - Dwie karty z tym samym dziennikiem (Android, komputer) biorą od siebie nowszy zapis (`zInnej` w `platform/store.js`). Wcześniej stuknięcie w starszej kasowało to, co wpisała nowsza.
 - Gdy dziennik jest tylko w IndexedDB, a ona otwiera się wolniej niż 8 sekund, wpis zrobiony w tym czasie dochodzi do dziennika, a nie zastępuje go.
 
-Pilnuje tego `tests/kopia.js`: rok danych, uszkodzone i ucięte pliki, przerwanie, dwie karty i osiem starszych wersji wyjętych z historii gita.
+Pilnuje tego `tests/kopia.js`: rok danych, uszkodzone i ucięte pliki, przerwanie, dwie karty, rzeczy przeniesione na inny dzień i dziesięć starszych wersji wyjętych z historii gita.
 
 ### Dużo wpisów
 

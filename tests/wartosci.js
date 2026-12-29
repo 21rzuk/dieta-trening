@@ -28,6 +28,6 @@ for(const[a,b]of[['Kawa z mlekiem','Kawa z mlekiem i cukrem'],['Frytki pieczone'
 // zwykła porcja: poniżej 25% od porcji z etykiet albo tabel, inaczej z powodem (tools/porcje-wzorce.txt)
 let np=0;for(const l of fs.readFileSync(R+'/tools/porcje-wzorce.txt','utf8').split('\n')){if(!l||l[0]==='#')continue;np++;const[n,g,,d]=l.split('|'),f=by.get(n);if(!f){FAIL('porcje, nie ma w bazie: '+n);continue}
   if(+g&&!d&&Math.abs(f.g/g-1)>=.25)FAIL(`${n}: porcja ${f.g} g, a zwykle ${g} g`);if(+g&&d&&Math.abs(f.g/g-1)<.17)FAIL(`${n}: porcja ${f.g} g zgadza się z ${g} g, powód niepotrzebny`)}
-if(np<120)FAIL('w wykazie porcji jest tylko '+np+' rzeczy');
+if(np<180)FAIL('w wykazie porcji jest tylko '+np+' rzeczy');
 if(L.length<120)FAIL('w wykazie jest tylko '+L.length+' rzeczy');
 console.log(zle?`${zle} FAILED z ${L.length}`:`ALL PASSED ${L.length} rzeczy, w tym ${opisane} z opisaną różnicą`);process.exit(zle?1:0)})();

@@ -24,7 +24,7 @@ await p.locator('#toast button').click();await wait();ok((await na()).join()===b
 // w połowie ćwiczenia
 await tap('.set.nx .ok');await tap('.ex.on [data-a=exMenu]');await tap('#sheet .swap [data-a=exSwapSave]');w=await akt();ok(w.ex[0].name===LA&&w.ex[0].sets.length===1&&w.ex[0].sets[0].done&&w.ex[1].name===DI&&w.ex[1].sets.length===2,'zrobiona seria zostaje przy starym, dwie przechodzą na nowe');
 // para i drugie, szybkie stuknięcie
-await tap('.exz[data-e="3"]');await tap('.ex.on [data-a=exMenu]');await tap('#sheet [data-a=ssOt]');await tap('#sheet [data-a=ssZ]:has-text("Triceps na wyciągu")');w=await akt();const nr=w.ex.findIndex(e=>e.name===BI),ss=w.ex[nr].ss;ok(ss&&w.ex[nr+1].name===TR,'biceps z tricepsem w parze');
+await tap('.exz[data-e="3"]');await tap('.ex.on [data-a=exMenu]');await tap('#sheet [data-a=ssOt]');await tap('#sheet [data-a=ssZ]:has-text("Prostowanie ramion na wyciągu")');w=await akt();const nr=w.ex.findIndex(e=>e.name===BI),ss=w.ex[nr].ss;ok(ss&&w.ex[nr+1].name===TR,'biceps z tricepsem w parze');
 await p.locator('.ex.on [data-a=exMenu]').scrollIntoViewIfNeeded();{const q=await p.locator('.ex.on [data-a=exMenu]').boundingBox(),x=q.x+q.width-20,y=q.y+q.height/2,przed=(await na()).join();await p.touchscreen.tap(x,y);await p.waitForTimeout(90);await p.touchscreen.tap(x,y);await wait();ok((await na()).join()===przed&&await p.locator('#shade.on .swap').count()===1,'podwójne stuknięcie w ⋯ tylko otwiera menu')}
 await tap('#sheet .swap [data-a=exSwapSave]');w=await akt();ok(w.ex[nr].name!==BI&&w.ex[nr].ss===ss&&w.ex[nr+1].ss===ss,'zamiennik zajmuje miejsce w parze: '+w.ex[nr].name);
 // bez podobnych i pełna lista

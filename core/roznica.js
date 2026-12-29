@@ -3,7 +3,7 @@
    inne: rzeczy, które zastępują tamte: „kurczak smażony”, „jedna kromka chleba”, razy: [[numer, ile razy tyle]] po „ryżu nie dojadłem” i „mniej ryżu”}. inny(numer, tekst) → nowa rzecz albo null, gdy tekst nie mówi nic nowego („kurczak był suchy”).
    ma(słowo) → numery rzeczy z tamtego posiłku, które się tak nazywają (ma(słowo, 1): także tych, które mają je w środku, jak mleko w kawie); jedna(tekst) → czy to nazwa jednego jedzenia.
    „Kawa bez mleka” i „jogurt bez cukru” to opis: „bez” zdejmuje tylko wtedy, gdy nie stoi za nową rzeczą. */
-import {nz} from './util.js?v=1.55.0';
+import {nz} from './util.js?v=1.56.0';
 const NB='(?:by[lł][aoy]?|z?jad[lł][ae]m|mia[lł][ae]m|bra[lł][ae]m|wzi[aeąę][lł][ae]m|(?:wy)?pi[lł][ae]m|da[lł][ae]m|doda[lł][ae]m|robi[lł][ae]m|zrobi[lł][ae]m|chcia[lł][ae]m|ruszy[lł][ae]m|tkn[aąeę][lł][ae]m|zmiesci[lł][ae]m|dawa[lł][ae]m|dawaj|dodawaj|licz|wpisuj|ma|mam)';
 const ZAM=/^(za|pod|wy)mieni(l[ae]m|on[aey]|ony)$|^(za|pod|wy)mieni(am|lismy|lysmy)$/,ODP=/^(pomin(al|el)[ea]m|pominelismy|odpusci(l[ae]m|lismy)|odpadl[aoy]?|wypadl[aoy]?|zabraklo|brak|brakowalo|skonczyl[aoy]?|odjal[ea]m|odejmij|odlicz|usun|wyrzuc|wywal|skresl|wykresl|zastapil[aoiy]?|zastapil[ae]m)$/,
   ODJ=/^(bez|oprocz|poza|procz|minus|wyjatkiem|ani)$/,NIEB=new RegExp('^'+NB+'$'),LACZ=/^(i|oraz|ani|a|plus)$/,PUSTE=/^(tylko|ale|jedynie|tyle|ze|z|tym|ta|roznica|sie|moze|razem|wyjatkiem|a|no|to|za|dzis|dzisiaj|tam|jednak|akurat|juz|wcale|w|ogole|sobie|mi|dla|odmiany|tego|tej|tych|ten|te|tamtego|by[l]?[aoy]?|byl[aoy]?|i|oraz|plus|jeszcze|do)$/,
@@ -101,11 +101,10 @@ export function prosciej(t,rdzen,jedna){
   t=t.replace(/(\s)nie\s+(?:zmieścił([ae]m)|dał([ae]m)(?: już)? rady(?: zjeść)?(?!\s+(?:s|do)kończyć))(?![\p{L}])/giu,(m,a,b,c)=>a+'nie zjadł'+(b||c)).replace(/\s(?:się (?:już )?(?:skończył|zepsuł)[aoiy]?|(?:skończył|zepsuł)[aoiy]? się|(?:sobie )?darował[ae]m(?: sobie)?)(?=$|[,.]|\s(?:a|i|ale|bo|więc)\s)/giu,' oddałem');
   const nz1=m=>!CZES.test(nz(m));
   t=t.replace(new RegExp('([^,.]*?)\\s(?:oddał[ae]m|zostawił[ae]m|odpuścił[ae]m(?: sobie)?)'+KOMU+'(?=$|[,.]|\\s(?:a|i|ale|bo)\\s)','giu'),(m,a)=>{if(!nz1(m)||!/\S/.test(a))return m;if(jw)return a+' nie zjadłem';
-    const[p,x]=ostatnia(a,jedna);if(!jedna(x))return m;const w=x.split(/\s+/).map(nz).filter(y=>y.length>2).map(rdzen),t0=t.slice(0,t.indexOf(m))+p,zup=/(^|[\s,])((?:zup|roso|rosó|pomidorow|barszcz|krupnik)[\p{L}]*(?: [\p{L}]+(?:a|ej))?) ze? ([\p{L}]+)/iu.exec(t0);
-    if(zup&&w.includes(rdzen(nz(zup[3]))))return m; // „rosół z makaronem, makaron zostawiłem”: odejmuje core/czastka.js
-    const bylo=[...(t.slice(0,t.indexOf(m))+' '+p).matchAll(/[\p{L}\d]+/gu)].some(y=>w.includes(rdzen(nz(y[0]))));return bylo?a+' nie zjadłem':p});
+    const[p,x]=ostatnia(a,jedna);if(!jedna(x))return m;const w=x.split(/\s+/).map(nz).filter(y=>y.length>2).map(rdzen),bylo=[...(t.slice(0,t.indexOf(m))+' '+p).matchAll(/[\p{L}\d]+/gu)].some(y=>w.includes(rdzen(nz(y[0]))));return bylo?a+' zostawiłem':p}); // o rzeczy, która już padła, wie core/czastka.js („surówkę i ziemniaki zostawiłem”)
   t=t.replace(new RegExp('(^|[\\s,])(?:oddał[ae]m|odpuścił[ae]m(?: sobie)?)(?=\\s+(?!sobie)([^,.]+))','giu'),(m,a,b)=>nz1(b)&&jedna(b.trim().split(/\s+/)[0])?a+'nie zjadłem':m);
-  t=t.replace(/\s(?:w końcu|jednak|ostatecznie|już|wcale)(?: już)?(?=\s+nie\s+(?:zjadł|jadł|wypił|pił|ruszył|tkn))/giu,'').replace(/(\s)nie (?:ruszył|tkn[ęą]ł)([ae]m)(?![\p{L}])/giu,'$1nie zjadł$2');
+  t=t.replace(/\s(?:w końcu|jednak|ostatecznie|już|wcale)(?: już)?(?=\s+nie\s+(?:zjadł|jadł|wypił|pił|ruszył|tkn))/giu,'');
+  if(jw)t=t.replace(/(\s)nie (?:ruszył|tkn[ęą]ł)([ae]m)(?![\p{L}])/giu,'$1nie zjadł$2'); // w zwykłym posiłku „ryżu nie ruszyłem” to zero, a „nie zjadłem” trzy czwarte porcji (core/czastka.js)
   if(!jw)t=t.replace(/(^|[,.]\s*|\s(?:a|ale)\s+)([\p{L}]+ ze? [\p{L}]+)(?: (?:dziś|dzisiaj))? nie (?:zjadł|jadł|wypił|pił)[ae]m(?=$|[,.]|\s(?:a|i|ale|bo)\s)/giu,(m,a,x,i)=>i&&jedna(x)&&nz1(x)?'':m); // „…, surówki z marchewki już nie zjadłam”
   return t}
 

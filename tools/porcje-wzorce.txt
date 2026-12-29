@@ -125,3 +125,66 @@ Burger wołowy|200|PL 9
 Kurczak pieczony (cały)|300|FN pół kurczaka|nasza to ćwiartka z kością odjętą i kawałkiem piersi
 Frytki|150|PL 24
 Dżem morelowy|15|PL 26|jak zwykły dżem
+# 60 dań z przepisów, najczęstszych w 292 dniach opisanych przez testowe osoby (dania spoza listy wyżej, 29 grudnia 2026). Od „Zupa pomidorowa z ryżem” w dół każde padło tylko raz,
+# więc o kolejności decyduje tam kolejność w tools/dania.txt. „karty n” = środkowa waga z n polskich kart dań, zebrana 23 grudnia (A–O); karta to porcja z lokalu, a nie z domu.
+# „podobne:” = nie ma źródła dla samego dania, porównane z najbliższym. „brak źródła” = nic niezależnego nie znalezione.
+Kakao na mleku domowe|248|FN
+Koktajl bananowy na mleku|324|FN koktajl owocowy
+Pasta jajeczna|80|PL 5 (kubeczek)|kubeczek smaruje kilka kromek; nasza 50 g jest na dwie kromki, to ocena
+Krem z dyni|350|karty 3
+Surówka z kiszonej kapusty|150|podobne: FN coleslaw, pojemniczek; pół kubka 300 g jak na większości etykiet surówek
+Jajka sadzone (2 szt.)|110|FN dwie sztuki po 55 g
+Makaron z sosem pomidorowym|400|podobne: PL 7, makaron z sosem bolońskim
+Mizeria|90|karty 2|zostawione 23 grudnia przez dział żywienia: różnica to ok. 30 kcal
+Warzywa na patelnię (smażone)|225|pół opakowania 450 g, najczęstszego na etykietach (PL 17)
+Zupa ogórkowa|450|PL 9
+Łazanki z kapustą|400|PL 3 (225, 400, 400)
+Kasza jaglana na mleku|275|podobne: PL 4, gotowe owsianki 250–300 g
+Tost z serem|116|FN
+Sos pieczeniowy|75|PL 4
+Sos śmietanowy|60|FN|podobne sosy na etykietach mają 75 g
+Zupa kalafiorowa|450|podobne: PL 92, gotowe zupy; FN 245
+Barszcz ukraiński|300|karty 6, barszcz czerwony
+Pulpety w sosie pomidorowym|250|pół opakowania 500 g, PL 7
+Puree ziemniaczane|200|karty 2
+Owsianka z jabłkiem i cynamonem|275|PL 2 (250 i 300)
+Burger domowy|295|PL 10, burgery z jednej sieci stacji
+Koktajl truskawkowy z jogurtem|324|FN koktajl owocowy
+Sos pieczarkowy|75|PL 1
+Sos grzybowy|75|PL 2
+Ciasto z owocami|115|FN keks z owocami
+Krupnik|450|PL 5
+Zupa brokułowa (krem)|350|podobne: karty 3, krem z dyni; FN 255
+Krem z pora|350|podobne: karty 3, krem z dyni
+Kotlet de volaille|150|karty 5
+Zrazy wołowe zawijane|220|dwie sztuki po 110 g z tests/sztuki.txt; FN jedna sztuka 134 g
+Leczo|250|PL 3 (słoik 500 g na pół)
+Surówka z marchewki i jabłka|150|pół kubka 300 g z etykiety surówki z marchewki (PL 1); FN 86–171
+Pasta z tuńczyka|82|PL 6 (kubeczek)|jak pasta jajeczna: kubeczek smaruje kilka kromek, to ocena
+Pasta z makreli|80|podobne: PL 9, pasty rybne|jak pasta jajeczna: kubeczek smaruje kilka kromek, to ocena
+Sałatka makaronowa z kurczakiem|250|PL 1 (inne makaronowe 200, FN 204)
+Ziemniaki gotowane z koperkiem|200|karty 10|zostawione 23 grudnia, jak zwykłe ziemniaki 250 g; w domu dodatek bywa większy niż w lokalu, to ocena
+Owsianka na wodzie z bananem|275|podobne: PL 4, gotowe owsianki 250–300 g
+Jajecznica z boczkiem|110|FN dwa jajka bez boczku|z boczkiem przybywa ok. 40 g
+Zapiekanka makaronowa z brokułem|280|podobne: PL 2 (264 i 296)
+Placek drożdżowy ze śliwkami|75|FN|amerykański kawałek jest bez warstwy śliwek; polskiego źródła nie ma, więc nasze 100 g to ocena
+Murzynek|65|FN ciasto czekoladowe
+Budyń na mleku|218|PL 6, budynie z kubka dla jednej osoby; etykiety budyniu z torebki liczą ćwierć torebki, ok. 142 g
+Koktajl białkowy z bananem|324|FN koktajl z dodatkiem białka
+Frytki z batatów|150|podobne: frytki, PL 24
+Szaszłyk z karkówki|226|karty 1 i FN
+Paszteciki z kapustą i grzybami|105|FN pieróg pieczony bez mięsa
+Papryka faszerowana|298|FN cała sztuka (dwie połówki po 149 g)
+Zupa owocowa|245|FN|talerz zupy: w polskich kartach 350–400 g, dla owocowej źródła nie ma
+Sałatka owocowa|150|FN filiżanka
+Zupa pomidorowa z ryżem|400|karty 11, zupa pomidorowa
+Kapuśniak|425|karty 2
+Grochówka|437|PL 4 (400–450)
+Zupa grzybowa|350|karty 3
+Krem z marchewki|350|podobne: karty 3, krem z dyni
+Krem z białych warzyw|430|podobne: PL 1, krem ze szparagów
+Krem z zielonego groszku|350|podobne: karty 3, krem z dyni
+Zupa gulaszowa|450|PL 3
+Zupa koperkowa|450|PL 1
+Chłodnik litewski|335|PL 2 (300 i 370)
+Pieczeń wieprzowa|175|podobne: karty 4, karkówka pieczona

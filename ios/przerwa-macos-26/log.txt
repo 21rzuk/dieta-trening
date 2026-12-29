@@ -19,3 +19,17 @@
 823.1 zdarzenia Safari, powrót po końcu, pasek [{"t":-47.65,"co":"nie widać"},{"t":21.64,"co":"dźwięk","st":"running","koniec":22.04,"stk":"running"},{"t":21.98,"co":"widać"}]
 823.1 WYNIK Safari | powrót po końcu, pasek | {"sygnaly":[[21.64,"running",22.04]],"wyjscie":[-47.65],"powrot":[21.98],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[22.04,"+0:22"],[23.5,"+0:23"],[24.53,"+0:24"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 830.0 WYNIK potem | Safari, powrót po końcu, pasek: dźwięki po następnym ptaszku | []
+834.7 RAZEM
+ikona | całość | PRZERWANE nie ma połączenia: palec
+Safari | na ekranie, zegar | {"sygnaly":[[0.53,"running","nie zagrał"]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":2,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.53,"0:59"],[-57.54,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | Safari, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []
+Safari | powrót przed końcem, zegar | {"sygnaly":[[0.12,"running",0.47]],"wyjscie":[-12.48],"powrot":[-6.91],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-6.76,"0:07"],[-5.88,"0:06"],[-4.88,"0:05"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | Safari, powrót przed końcem, zegar na cały ekran: dźwięki po następnym ptaszku | []
+Safari | powrót po końcu, zegar | {"sygnaly":[[40.46,"running","nie zagrał"]],"wyjscie":[-34.49],"powrot":[40.9],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[40.93,"+0:40"],[41.81,"+0:41"],[42.81,"+0:42"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | Safari, powrót po końcu, zegar na cały ekran: dźwięki po następnym ptaszku | [{"zlecony":40.46,"zagral":"1.5 s po stuknięciu"}]
+Safari | na ekranie, pasek | {"sygnaly":[[0.55,"running",0.9]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.66,"0:59"],[-57.66,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | Safari, na ekranie, pasek: dźwięki po następnym ptaszku | []
+Safari | powrót przed końcem, pasek | {"sygnaly":[[0.23,"running",0.58]],"wyjscie":[-39.98],"powrot":[-35.75],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-34.92,"0:35"],[-33.87,"0:34"],[-32.87,"0:33"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | Safari, powrót przed końcem, pasek: dźwięki po następnym ptaszku | []
+Safari | powrót po końcu, pasek | {"sygnaly":[[21.64,"running",22.04]],"wyjscie":[-47.65],"powrot":[21.98],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[22.04,"+0:22"],[23.5,"+0:23"],[24.53,"+0:24"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | Safari, powrót po końcu, pasek: dźwięki po następnym ptaszku | []

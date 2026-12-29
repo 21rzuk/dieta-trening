@@ -17,6 +17,7 @@ import * as PAR from './partie.js?v=1.53.0';
 import * as SS from '../core/superseria.js?v=1.53.0';
 import * as PT from './popraw-trening.js?v=1.53.0';
 import * as RU from './ruch.js?v=1.53.0';
+import {zegar} from './ruch-zegar.js?v=1.53.0';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.53.0';
 import {kid,kupLista,kupione,termin} from '../core/kupione.js?v=1.53.0';
 import {GRUPY,NOWE,nowsze} from '../core/nowosci.js?v=1.53.0';
@@ -359,6 +360,7 @@ addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.pis')
 addEventListener('focusin',e=>{const r=e.target.tagName==='INPUT'&&e.target.closest('.set.nx');if(r&&coarse())r.classList.add('pis');
   if(r&&e.target.dataset.f==='r'){const w=active(),x=w&&w.ex[+r.dataset.e];if(x)reczne(x.sets[+r.dataset.s])}}); // przy ćwiczeniu na czas klawiatura w sekundach oddaje ptaszek zamiast „Start”
 addEventListener('focusout',()=>{if(!pisD)setTimeout(pisO)});
+let zegO=null;const zegN=(a,b)=>zegO&&zegO[0]===a&&zegO[1]===b?zegO:zegO=[a,b]; // ta sama para, dopóki nic się nie zmieni
 const allT=(e,ei,si)=>{const n=e.sets.filter(s=>!s.done).length;return e.sets[si].done||n<2?'':`<button class="all" data-a="tickAll" data-e="${ei}" aria-label="${esc(short(e.name))}: ${pl(n,'seria zrobiona','serie zrobione','serii zrobionych')}">${IC.ok2}Zapisz ${n}</button>`}; // tyle serii zapisze jedno stuknięcie
 const dkT=(e,ei,si,bez)=>`<div class="dkt"><b>${esc(label(e.name))}</b><span>${e.sets[si].done?'Poprawiasz serię '+(si+1):`Seria ${si+1} z ${e.sets.length}`}</span>${bez?'':allT(e,ei,si)}</div>`; // bez: w trakcie stopera jest tylko jeden przycisk
 function moveS(ei,si){ // inna seria staje się bieżąca
@@ -1596,6 +1598,8 @@ const A={
     toast('Zapisano: '+ctype+', '+min+' min',()=>{del('workouts',id);render()})},
   delW(d){const w=S.workouts[d.id];del('workouts',w.id);close();render();toast('Usunięto trening',()=>{S.workouts[w.id]=w;put('workouts',w.id);render()})},
   restAdd(){if(restEnd<Date.now()){restEnd=Date.now();restLen=0}restEnd+=30000;restLen+=30000;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);tick()},
+  zegar(d,el){const q=el.getBoundingClientRect();zegar(()=>{const w=active(),c=w&&curS(w);if(!w||!restEnd)return{ms:null};if(!c)return{ms:restEnd-Date.now(),len:restLen,nast:null};const e=w.ex[c[0]],s=e.sets[c[1]];
+    return{ms:restEnd-Date.now(),len:restLen,nast:zegN(short(e.name),(num(s.w)?kg(num(s.w))+' × ':'')+(s.r||'?'))}},q.left+q.width/2,q.top+q.height/2)},
   restSkip(){restEnd=0;lsSet('fit.rest',0);tick()},
   piecOn(d){const m=+d.m;if(lsGet('fit.piecI')){$('#toast').classList.remove('on');location.href=skrM(m);return}
     try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}

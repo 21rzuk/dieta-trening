@@ -1,7 +1,10 @@
 // Trzy ruchy (arkusz ściągany palcem, zegar przerwy, krążki) i „Gotowe” po treningu, prawdziwym palcem. Dane zmyślone.
 // Działa na każdym stanowisku z pomoc.js. Gdy stanowisko umie zmienić telefon (P.telefon), idzie dwa razy: zwykły i najmniejszy iPhone.
 const GALAZ=process.env.GALAZ_APKI||'claude/project-thread-4mk3ha';
-module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P),{js,shot,log,sleep}=P,{tap,gdzie,suw}=G;let tel='najmniejszy',zle=0,ile=0;
+module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];// dotyk, który nie doszedł do strony, zgubił symulator, a nie aplikacja: liczymy touchstart i powtarzamy
+const dot0=P.dotyk,licz=()=>P.js(()=>{if(!window.__lt){window.__lt=1;window.__nt=0;addEventListener('touchstart',()=>window.__nt++,{capture:true,passive:true})}return window.__nt});
+P={...P,dotyk:async(...p)=>{for(let i=0;i<4;i++){const a=await licz(),w=await dot0(...p);let b=a;for(let k=0;k<8&&b===a;k++){b=await licz();if(b===a)await P.sleep(200)}if(b!==a)return w;P.log('# symulator zgubił dotyk, próba '+(i+1),p[0][0])}}};
+const G=require('./pomoc')(P),{js,shot,log,sleep}=P,{tap,gdzie,suw}=G;let tel='najmniejszy',zle=0,ile=0;
 const ok=(c,m,...r)=>{ile++;if(!c)zle++;log((c?'OK   ':'ŹLE  ')+tel+': '+m,...r);return c},
  krok=async(n,f)=>{try{await f()}catch(e){ok(false,n+' PRZERWANE '+String(e&&e.message||e).slice(0,300));try{await shot(tel+'-blad-'+n.replace(/ /g,'-'))}catch(_){}}},
  // Intel bywa powolny: czekamy na stan, a nie na czas

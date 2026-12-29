@@ -1,12 +1,16 @@
-7.9 serwuję main 2e3eafb
-7.9 nowa wersja: 1.53.0
-28.3 serwuję claude/wersja-1520 5408b40
-28.4 --- 8. ikona na ekranie początkowym
-29.5 serwuję claude/wersja-1520 5408b40
-115.3 napisy ekran początkowy 7:35@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-187.5 napisy menu 7:37@74,33 | X@362,94 | TRENING I MAKRO.@175,282 | WYSTARCZY.@122,324 | Bez konta. Wpisy zostają w telefonie.@154,387 | ZAPISZ POSIŁEK@200,557 | ZACZNIJ TRENING@200,615 | ENGLISH VERSION@200,667 | Szlif to dziennik, nie porada medyczna. Przy chorobie, ciąży albo@183,720 | urazie najpierw zapytaj lekarza.@100,737 | localhost@200,816 | •.@346,815
-187.5 WYNIK 8 | ikona na ekranie początkowym | PRZERWANE nie ma Share
-198.0 PRZERWANE Error: bez ikony nie ma czego sprawdzać
-    at module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:50:31)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async /Users/runner/work/dieta-trening/dieta-trening/ios/pilot.js:51:81
+1065.4 serwuję main 2e3eafb
+1065.4 nowa wersja: 1.53.0
+1066.3 serwuję claude/wersja-1520 5408b40
+1066.3 --- 8. ikona na ekranie początkowym
+1067.0 serwuję claude/wersja-1520 5408b40
+1074.3 napisy ekran początkowy 7:51@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+1079.3 napisy ekran początkowy 7:52@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Q Search@200,718 | Files@338,167 | Host@339,267
+1083.8 napisy ekran początkowy 7:52@74,33 | Q App Library@199,114 | Other@107,347 |  System@291,346
+1088.2 napisy ekran początkowy 7:52@74,33 | Q App Library@199,114 | Other@107,347 |  System@291,346
+1103.1 napisy menu 7:52@74,33 | X@362,94 | TRENING I MAKRO.@175,282 | WYSTARCZY@121,324 | Bez konta. Wpisy zostają w telefonie.@154,387 | ch@164,541 | Share@209,542 | Add to Bookmarks@254,583 | Add Bookmark to...@258,627 | Szlif to dziennik, nie@71,719 | úrazie najpierw zapy@72,736 | + New Tab@202,689 | New Private Tab@249,730 | Bookmarks@190,814 | r@301,790 | All Tabs@306,814
+1110.8 napisy udostępnij 7:52@74,33 | X@362,94 | TRENING I MAKRO.@175,281 | WYSTARCZY.@122,324 | Bez konta. Wpisy zostają w telefonie.@154,387 | H@64,534 | Szlif@128,510 | localhost@142,531 | Options >@157,570 | News@67,701 | Reminders@155,701 | More@244,701 | Copy@67,826 | Add to@155,826 | Bookmarks@155,841 | Add to@243,825 | Reading List@244,842 | View More@332,826
+1117.6 napisy więcej 7:52@74,32 | Apps@200,111 | Suggestions@84,182 | News@101,223 | Reminders@121,275 | C@350,32 | Edit@355,110
+1122.9 napisy w dół 7:52@74,32 | Apps@200,111 | Suggestions@84,182 | News@101,223 | Reminders@121,275 | C@350,32 | Edit@355,110
+1128.0 napisy w dół 7:52@74,32 | Apps@200,111 | Suggestions@84,182 | News@101,223 | Reminders@121,275 | C@350,32 | Edit@355,110
+1133.2 napisy w dół 7:52@74,32 | Apps@200,111 | Suggestions@84,182 | News@101,223 | Reminders@121,275 | C@350,32 | Edit@355,110
+1133.2 WYNIK 8 | ikona na ekranie początkowym | PRZERWANE nie ma Add to Home Screen

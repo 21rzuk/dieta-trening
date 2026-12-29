@@ -34,3 +34,5 @@ Test Case '-[UITests.Pilot testPilot]' started.
     t =   107.79s Find the "PageFormatMenuButton" Button
     t =   107.84s Find the "PageFormatMenuButton" Button
     t =   107.89s Find the "PageFormatMenuButton" Button
+    t =  1005.72s Pressing Home button
+    t =  1006.67s Pressing Home button

@@ -1,9 +1,9 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.47.0';
-import {wz} from './jezyk.js?v=1.47.0';
-import {S,day,wsorted} from './state.js?v=1.47.0';
-import {sily} from './niezrobione.js?v=1.47.0';
+import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.48.0';
+import {wz} from './jezyk.js?v=1.48.0';
+import {S,day,wsorted} from './state.js?v=1.48.0';
+import {sily} from './niezrobione.js?v=1.48.0';
 export const EXLIB=['Barbell bench press','Incline dumbbell press','Overhead press (OHP)','Machine chest fly','Dips','Lateral raise','Triceps pushdown','Skull crusher','Deadlift','Pull-up','Barbell row','Dumbbell row','Lat pulldown','Face pull','Barbell curl','Dumbbell curl','Barbell squat','Bulgarian split squat','Leg press','Romanian deadlift','Hip thrust','Lying leg curl','Leg extension','Calf raise','Plank','Cable crunch','Hanging leg raise','Incline barbell press','Seated dumbbell press','Arnold press','Cable lateral raise','Cable chest fly','Rope triceps pushdown','Overhead triceps extension','Neutral-grip pull-up','Seated cable row','T-bar row','Machine row','Close-grip lat pulldown','Straight-arm pulldown','Cable rear delt fly','Hammer curl','Incline dumbbell curl','Preacher curl','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
@@ -93,7 +93,7 @@ export function cel(e){const{lo,hi}=range(e.reps),t=hi>0?nextT(e.name,lo,hi):nul
   return e.kg==null||(e.kd||'')!==kdOf(e.name)||t&&Math.abs(t.w-e.kg)<1e-6?t:{...(t||{L:null}),w:e.kg,r:t&&t.why!=='nowy'&&e.kg<t.w?t.r:lo||1,why:'reczny',jak:0}}
 export function mkEx(name,n,reps,e){ // ćwiczenie do treningu: cel na dziś liczy silnik progresu (nextT); bez historii dół zakresu i pusty ciężar
   const{lo,hi}=range(reps),t=e?cel(e):hi>0?nextT(name,lo,hi):null;
-  return{name,goal:goalTxt(n,reps),reps:String(reps),...(t?{note:'Goal today: '+tgo(name,t)+', '+whyT(t),tw:t.w,tr:t.r,why:t.why,...(t.jak?{jak:1}:{})}:{}),
+  return{name,goal:goalTxt(n,reps),reps:String(reps),...(e&&e.ss?{ss:e.ss}:{}),...(t?{note:'Goal today: '+tgo(name,t)+', '+whyT(t),tw:t.w,tr:t.r,why:t.why,...(t.jak?{jak:1}:{})}:{}),
     sets:[...Array(n)].map(()=>({w:t&&t.w>0?kg(t.w):'',r:t?(t.why==='nowy'?'':t.r):(lo||''),done:false}))}} // nowy ciężar: powtórzenia wpisuje się po serii
 export const exNote=n=>((S.settings.exn||{})[nz(n)]||''); // stała notatka do ćwiczenia, np. ustawienie maszyny albo chwyt
 export const restDef=n=>MAIN.test(n)?S.settings.restM||150:S.settings.rest||90; // przerwa na start, w sekundach (kto ustawił inną w starszej wersji, ma swoją); potem uczy się sama, core/nauka.js

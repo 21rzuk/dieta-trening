@@ -4,10 +4,10 @@
    Zasada: niczego nie dopowiadać. Czego zdanie nie mówi, to null, a serii jest tyle, ile z niego wynika. plan: „jak w planie”, ost: „jak ostatnio”, brak: „bez wiosła”,
    zm: poprawka do planu („jak w planie, tylko ostatnia 6”; i=-1 to ostatnia seria). Czego czytnik nie rozumie, trafia do pom i widać to na liście.
    Kolejność: słowa i liczby (tokeny), zwroty (jak w planie, ostatnia, nie), nazwy, na końcu liczby każdego ćwiczenia (serie). */
-import {nz} from './util.js?v=1.47.0';
-import {ktore} from './plan-zdanie.js?v=1.47.0';
-import {CW} from './cwiczenia.js?v=1.47.0';
-import {uslysz} from './uslyszane.js?v=1.47.0';
+import {nz} from './util.js?v=1.51.1';
+import {ktore} from './plan-zdanie.js?v=1.51.1';
+import {CW} from './cwiczenia.js?v=1.51.1';
+import {uslysz} from './uslyszane.js?v=1.51.1';
 
 /* ---------- liczby słowami ---------- */
 const JED={jeden:1,jedna:1,jedno:1,jedne:1,jednej:1,dwa:2,dwie:2,dwoch:2,trzy:3,trzech:3,cztery:4,czterech:4,piec:5,pieciu:5,szesc:6,szesciu:6,siedem:7,siedmiu:7,osiem:8,osmiu:8,dziewiec:9,dziewieciu:9},
@@ -128,6 +128,7 @@ export function zwroty(T){const O=[];
   return O}
 
 /* ---------- nazwy ---------- */
+const JEDNA=/\s+na\s+(jedną|jedna|każdą|kazda|każda|1)\s+(rękę|reke|ręke|rekę|rączkę)(?![\p{L}])/giu; // „5 kilo na jedną rękę”: to nie jest dodatkowa jedna seria, bo ciężar i tak jest na rękę (core/rece.js)
 const SZUM=new Set(('zrobily zrobili zrobilo no to dopiero podnosze podnioslem podnioslam pobilem pobilam rekord rekordu zyciowy zyciowke zyciowka przerwie krotko szybciutko troche troszke a i oraz ale potem pozniej nastepnie dalej tez takze jeszcze tylko juz bylo byla byly byl bo ze sie w z ze za do od u o mi mam mialem mialam dzis dzisiaj teraz wczoraj przedwczoraj rano wieczorem najpierw koniec koncu konca '+
   'zrobilem zrobilam zrobione zrobiona zrobiony robilem robilam robione poszlo poszla poszly weszlo weszla weszly wyszlo wyszla wyszly szlo zszedlem zeszlam zszedl schodze zjechalem zjechalam wszedlem weszlam dolozylem dolozylam dodalem dodalam dorzucilem dorzucilam dalem dalam zrzucilem zrzucilam udalo '+
   'wpadlo wjechalo wjechala wjechal lecialo polecialo polecialy polecialem leciala poleciala pozniej zaczalem zaczelam zaczynam skonczylem skonczylam ledwo lekko ciezko mocno spokojnie luzno fajnie super ok okej dobra dobrze niestety chyba jakies jakis okolo gdzies prawie wszystkie wszystko kazda kazdy kazde kazdej po kolei lacznie razem oraz plus '+
@@ -435,7 +436,7 @@ const GRUPA=/^(nog[iae]?|bic\w*|tric\w*|plec\w*|grzbiet\w*|klat\w*|bark\w*|bicep
 const CARD=/^(rower\w*|biezni\w*|bieg\w*|orbitrek\w*|eliptyk\w*|wioslarz\w*|ergometr\w*|stepper\w*|steper\w*|schod\w*|spacer\w*|basen\w*|plywan\w*|cardio|kardio|rozciag\w*|mobil\w*|sauna|skakank\w*)/; // minuty bez serii: to nie jest ćwiczenie z powtórzeniami
 const LICZB=/^(n|kg|cz|x|razy|po|na|ser|pow|ost|nr|nie|z|bezw|cisza)$/;
 export function trZ(tekst,o={}){
-  const ctx={plan:(o.plan||[]).map(p=>typeof p==='string'?{name:p}:p),znane:o.znane||[]},sek=o.sek||(n=>/^plank/i.test(n)),pom=[],zaj=new Set,src=zapis(uslysz(rowno(tekst)),pom);
+  const ctx={plan:(o.plan||[]).map(p=>typeof p==='string'?{name:p}:p),znane:o.znane||[]},sek=o.sek||(n=>/^plank/i.test(n)),pom=[],zaj=new Set,src=zapis(uslysz(rowno(tekst)).replace(JEDNA,' '),pom);
   const nie=[],{dzien,tekst:czyste}=kiedy(src,o.dow??new Date().getDay());
   const T0=zwroty(tokeny(czyste,o.cal)),wsz=wszedzie(T0),T=przestaw(T0,ctx,nie),E=[];let e=null,reszta=0,resz=0,brak=0,roz=0,i=0,pre=[];
   const nowe=(q,L)=>{const z=q.name&&E.find(x=>x.name===q.name&&!x.brak);if(z&&(z.sure||!q.sure)){if(z.T.some(y=>/^(n|kg)$/.test(y.k)))z.T.push({k:'bezw'});return z}

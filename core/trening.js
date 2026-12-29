@@ -1,8 +1,8 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.47.0';
-import {S,day,wsorted} from './state.js?v=1.47.0';
-import {sily} from './niezrobione.js?v=1.47.0';
+import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.51.1';
+import {S,day,wsorted} from './state.js?v=1.51.1';
+import {sily} from './niezrobione.js?v=1.51.1';
 export const EXLIB=['Wyciskanie sztangi na ławce','Wyciskanie hantli na skosie','Wyciskanie żołnierskie (OHP)','Rozpiętki na maszynie','Pompki na poręczach','Wznosy bokiem','Prostowanie ramion na wyciągu','Wyciskanie francuskie','Martwy ciąg','Podciąganie na drążku','Wiosłowanie sztangą','Wiosłowanie hantlem','Ściąganie drążka wyciągu','Face pull','Uginanie ramion ze sztangą','Uginanie ramion z hantlami','Przysiad ze sztangą','Przysiad bułgarski','Wypychanie na suwnicy','Martwy ciąg rumuński','Hip thrust','Uginanie nóg leżąc','Prostowanie nóg siedząc','Wspięcia na palce','Plank','Allahy','Unoszenie nóg w zwisie','Wyciskanie sztangi na skosie','Wyciskanie hantli siedząc','Wyciskanie Arnolda','Wznosy bokiem na wyciągu','Rozpiętki na bramie','Prostowanie ramion z linkami','Prostowanie ramion nad głową','Podciąganie chwytem neutralnym','Wiosłowanie na wyciągu dolnym','Wiosłowanie T-sztangą','Wiosłowanie na maszynie','Ściąganie drążka wąsko','Narciarz na wyciągu','Odwrotne rozpiętki na wyciągu','Uginanie młotkowe','Uginanie hantli na skosie','Uginanie na modlitewniku','Landmine press'];
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 export const PACKS=[
@@ -92,7 +92,7 @@ export function cel(e){const{lo,hi}=range(e.reps),t=hi>0?nextT(e.name,lo,hi):nul
   return e.kg==null||(e.kd||'')!==kdOf(e.name)||t&&Math.abs(t.w-e.kg)<1e-6?t:{...(t||{L:null}),w:e.kg,r:t&&t.why!=='nowy'&&e.kg<t.w?t.r:lo||1,why:'reczny',jak:0}}
 export function mkEx(name,n,reps,e){ // ćwiczenie do treningu: cel na dziś liczy silnik progresu (nextT); bez historii dół zakresu i pusty ciężar
   const{lo,hi}=range(reps),t=e?cel(e):hi>0?nextT(name,lo,hi):null;
-  return{name,goal:goalTxt(n,reps),reps:String(reps),...(t?{note:'Cel na dziś: '+tgo(name,t)+', '+whyT(t),tw:t.w,tr:t.r,why:t.why,...(t.jak?{jak:1}:{})}:{}),
+  return{name,goal:goalTxt(n,reps),reps:String(reps),...(e&&e.ss?{ss:e.ss}:{}),...(t?{note:'Cel na dziś: '+tgo(name,t)+', '+whyT(t),tw:t.w,tr:t.r,why:t.why,...(t.jak?{jak:1}:{})}:{}),
     sets:[...Array(n)].map(()=>({w:t&&t.w>0?kg(t.w):'',r:t?(t.why==='nowy'?'':t.r):(lo||''),done:false}))}} // nowy ciężar: powtórzenia wpisuje się po serii
 export const exNote=n=>((S.settings.exn||{})[nz(n)]||''); // stała notatka do ćwiczenia, np. ustawienie maszyny albo chwyt
 export const restDef=n=>MAIN.test(n)?S.settings.restM||150:S.settings.rest||90; // przerwa na start, w sekundach (kto ustawił inną w starszej wersji, ma swoją); potem uczy się sama, core/nauka.js

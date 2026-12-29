@@ -3,11 +3,11 @@
    więc paragon nie jest potrzebny, a „Z lodówki” wie, ile jeszcze zostało. Nic nie wychodzi z telefonu.
    S.lista: '_' = {id, d dzień zrobienia, dni, sw 1: ułożona przez aplikację i nikt jej jeszcze nie ruszył}, 'k:'+nazwa = {id, name, kcal, p, f, c, g zwykła porcja, gd gramów dziennie, dom gramów w domu, j {g, u, st, m},
    sek, o, n ilość ustawiona palcem, ok odhaczone, b co było w S.bought przed odhaczeniem, t rzecz dopisana ręcznie bez wartości}. Bez DOM. Test: tests/zakupy.js. */
-import {nz,r,shift,today} from './util.js?v=1.47.0';
-import {S,day,tot} from './state.js?v=1.47.0';
-import {BASE,grp,offTxt,pmatch,ppro,short,stt,sttOk,unitsOf,zSieci} from './foods.js?v=1.47.0';
-import {bandOf} from './cele.js?v=1.47.0';
-import {kid,termin} from './paragon.js?v=1.47.0';
+import {nz,r,shift,today} from './util.js?v=1.51.1';
+import {S,day,tot} from './state.js?v=1.51.1';
+import {BASE,grp,short,stt,unitsOf,zSieci} from './foods.js?v=1.51.1';
+import {bandOf} from './cele.js?v=1.51.1';
+import {kid,termin} from './paragon.js?v=1.51.1';
 
 export const SEK=['Warzywa i owoce','Pieczywo','Mięso i ryby','Nabiał i jajka','Suche i puszki','Inne']; // kolejność jak w sklepie
 const SEKG={warzywa:0,owoce:0,pieczywo:1,drob:2,mieso:2,ryby:2,wedliny:2,mleko:3,jogurty:3,twarogi:3,sery:3,smietana:3,jajka:3,tluszcze:3};
@@ -79,34 +79,20 @@ export function lista(dzis=today()){const dni=7;
   return{L:L.sort(kol),moze:moze.sort((a,b)=>(a.kap||0)-(b.kap||0)||b.cz-a.cz),dni:z.dni}}
 
 /* ---------- białko do celu ----------
-   Z pełnych dni (co najmniej 70% celu, jak w przeglądzie celu) widać, ile białka brakuje średnio do dołu widełek. Jedna rzecz, którą ktoś zna albo która jest w promocji,
+   Z pełnych dni (co najmniej 70% celu, jak w przeglądzie celu) widać, ile białka brakuje średnio do dołu widełek. Jedna rzecz, którą ktoś zna,
    gotowa do zjedzenia, w ilości na całą listę. Bez celu, bez zapasu kalorii albo z małym brakiem: null. */
 const BIALKO=['Twaróg półtłusty','Skyr naturalny','Serek wiejski','Tofu naturalne'];
-export function bialko(dni=7,PR=[],dzis=today(),maja=new Set()){
+export function bialko(dni=7,dzis=today(),maja=new Set()){
   const s=S.settings;if(!(s.kcal>0))return null;const lo=s.pr&&s.pr.length===2?s.pr[0]:s.p,hi=(s.band||bandOf(s.kcal))[1];if(!(lo>0))return null;
   const D=[];for(let i=1;i<=28;i++){const t=tot(day(shift(dzis,-i)).items);if(t.kcal>=.7*s.kcal&&t.kcal<=2.5*s.kcal)D.push(t)}if(D.length<5)return null;
   const sr=k=>D.reduce((a,x)=>a+x[k],0)/D.length,br=lo-sr('p'),kc=sr('kcal');if(br<8)return null;const g=Math.min(br,25),Z=zwykle(dzis).L,nabial=Z.some(x=>/^(jogurty|twarogi|sery|mleko)$/.test(grp(x.f.name))),tofu=Z.some(x=>/tofu/.test(nz(x.f.name)));
   // kto w ogóle nie je nabiału, nie dostaje nabiału
   const K=[...Z.map(x=>({f:x.f,zna:x.dni})),...BIALKO.map(n=>({f:wBazie(n),zna:0}))].filter(x=>x.f&&(nabial&&/^(jogurty|twarogi)$/.test(grp(x.f.name))||tofu&&/tofu/.test(nz(x.f.name)))&&x.f.p>=8&&x.f.p/x.f.kcal>=.09);
   let best=null;for(const{f,zna}of K){const kr=g/f.p*100;if(kr>300||kc+g/f.p*f.kcal>hi+50)continue; // ponad 300 g dziennie albo ponad pasmo: nie
-    const pr=promo(f.name,PR,dzis),c=(zna?0:1)+(pr?0:.6)+f.kcal/f.p*.05+(maja.has(kid(f.name))?.3:0);if(!best||c<best.c)best={c,f,gd:kr,pr}}
+    const c=(zna?0:1)+f.kcal/f.p*.05+(maja.has(kid(f.name))?.3:0);if(!best||c<best.c)best={c,f,gd:kr}}
   // najwyżej jeden kubek (albo 200 g) dziennie więcej: lepiej część tego, co brakuje, niż lodówka pełna skyru
   if(!best)return null;const f=best.f,j=jedn(f),x={id:kid(f.name),name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c,g:r(f.g),gd:Math.min(best.gd,j.g>=100&&j.g<=250?j.g:200),dom:0,j,sek:sekcja(f.name),cz:0};
-  return{x,br:r(br),pr:best.pr}}
-
-/* ---------- promocje ---------- */
-const aktualna=(x,dzis)=>x.to>=dzis&&x.from<=shift(dzis,2);
-export function promo(name,PR,dzis=today()){ // najtańsza z trwających (albo zaczynających się w dwa dni) na ten produkt
-  return PR.filter(x=>aktualna(x,dzis)&&pmatch(x,name)).sort((a,b)=>(a.pr/(a.g||1e3))-(b.pr/(b.g||1e3)))[0]||null}
-export function sklepy(L,PR,dzis=today()){ // [[sklep, ile rzeczy z listy ma tam promocję]], najwięcej na początku
-  const m=new Map;for(const x of L)for(const s of new Set(PR.filter(p=>aktualna(p,dzis)&&pmatch(p,x.name)).map(p=>p.s)))m.set(s,(m.get(s)||0)+1);return[...m].sort((a,b)=>b[1]-a[1])}
-const mlt=n=>/mielon/.test(nz(n)); // promocja na filet to nie promocja na mielone
-export function zamiana(L,PR,dzis=today()){ // mięso albo ryba bez promocji → podobna w promocji co najmniej o 25%: {z: pozycja, x: nowa pozycja, pr}
-  for(const z of L.filter(x=>x.sek===2&&!x.ok&&x.n==null&&/^(drob|mieso|ryby)$/.test(grp(x.name))&&!promo(x.name,PR,dzis)))for(const p of PR.filter(p=>aktualna(p,dzis)&&p.m&&typeof p.off==='number'&&p.off>=25).sort((a,b)=>ppro(a)-ppro(b))){
-    const f=BASE.find(b=>pmatch(p,b.name)&&grp(b.name)===grp(z.name)&&mlt(b.name)===mlt(z.name)&&mlt(p.n)===mlt(z.name)&&sttOk(b.name,z.name)&&stt(b.name)!==2&&Math.abs(b.p-z.p)<=4&&b.kcal<=z.kcal*1.35+10);
-    if(f&&!L.some(x=>x.id===kid(f.name)))return{z,pr:p,x:{...z,id:kid(f.name),name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c,j:jedn({...f,g:z.g}),dom:0}}}
-  return null}
-export const promoTxt=p=>[p.s+' '+p.pr.toFixed(2).replace('.',',')+' zł za '+p.u,offTxt(p),/kart|aplikac|kupon/.test(p.cond||'')?'z kartą':''].filter(Boolean).join(' · ');
+  return{x,br:r(br)}}
 
 /* ---------- lista w użyciu ----------
    Niepełna pozycja albo nagłówek (kopia poprawiana ręcznie) są pomijane, żeby nie zatrzymały rysowania Diety. */

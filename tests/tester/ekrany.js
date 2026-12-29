@@ -18,7 +18,8 @@ module.exports=({tel,rob,zglos,czas=0})=>{const WPISY={...wpisy,...(tel.en?wpisy
     else w=await p.evaluate(k=>k.typ==='pole'?__T.wpisz(k.k,k.v):k.typ==='ciag'?__T.ciag(k.k,k.dx):k.typ==='wybor'?__T.wybierz(k.k,k.v):__T.stuk(k.k,k.razy||1),k);
     await tel.krok(p);return w}
   const stan=p=>p.evaluate(()=>{dispatchEvent(new Event('pagehide'));return{zapis:(localStorage['fit.v1']||'{}').replace(/"savedAt":\d+/,'"savedAt":0'),odcisk:__T.odcisk(),toast:__T.toast()}});
-  const dojdz=async(p,kroki)=>{for(const k of kroki){const w=await zrob(p,k);if(!w&&k.moze)continue;if(!w||w.zaslania)throw new Error(`droga się nie powtórzyła przy ${nazwa(k)}`)}p.bledy.length=0};
+  const juzStoi=(p,k)=>p.evaluate(k=>{const e=__T.znajdz(k);return!!e&&e.getAttribute('aria-pressed')==='true'},k.k); // wybrana zakładka na dole, stuknięta jeszcze raz, zwija swój pasek
+  const dojdz=async(p,kroki)=>{for(const k of kroki){if(k.moze&&/^(dkSel|trSel) /.test(k.k)&&await juzStoi(p,k))continue;const w=await zrob(p,k);if(!w&&k.moze)continue;if(!w||w.zaslania)throw new Error(`droga się nie powtórzyła przy ${nazwa(k)}`)}p.bledy.length=0};
 
   // jedna droga: dojdź, zrób ostatni krok, sprawdź go i opisz, co jest na ekranie
   const wejdz=(o,w,cel)=>rob(async()=>{if(!cel&&czas&&Date.now()-t0>czas*1e3){bezCzasu.set(o.id,(bezCzasu.get(o.id)||0)+1);return null}let p=await tel.otworz(o);const ost=w.kroki[w.kroki.length-1],opisy=w.kroki.map(nazwa);

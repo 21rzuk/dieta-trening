@@ -22,7 +22,7 @@ module.exports=function osoby(now){
   return[
     {id:'nowa',opis:'Nowa osoba, pierwszy raz w aplikacji',ekran:[390,844],tryb:'light',nowa:1,stan:null},
     {id:'trening',opis:'Tylko trenuje, mały iPhone SE, tryb ciemny',ekran:[375,667],iphone:304,tryb:'dark',stan:{settings:{promo:0},routines:plany(),workouts:treningi(8)}},
-    {id:'dieta',opis:'Tylko liczy kalorie, 30 dni wpisów, promocje włączone, pisze na klawiaturze iPhone’a',ekran:[402,874],iphone:336,tryb:'light',stan:{settings:{...cel,promo:1},days:jedzenie(30),favs:{}}},
+    {id:'dieta',opis:'Tylko liczy kalorie, 30 dni wpisów, pisze na klawiaturze iPhone’a',ekran:[402,874],iphone:336,tryb:'light',stan:{settings:{...cel},days:jedzenie(30),favs:{}}},
     {id:'wszystko',opis:'Dieta i trening od pół roku, duży iPhone, cel ze wzoru, tryb ciemny',ekran:[430,932],iphone:346,tryb:'dark',
       stan:{settings:{...cel,promo:1,band:[2350,2650],pr:[140,180],prof:{goal:'red',sex:'M',by:1995,h:180,act:'troche',tr:4,at:D(-40)}},days:jedzenie(60,['dlugi','twarog']),routines:plany(),workouts:{...treningi(24),...basen(6)}}},
     {id:'balagan',opis:'Bałagan w danych: stary zapis, puste pola, trening niezakończony wczoraj, mały ekran, klawiatura iPhone’a i brak zgody na aparat',ekran:[375,667],iphone:304,tryb:'light',aparat:false,
@@ -47,7 +47,6 @@ module.exports=function osoby(now){
       stan:{settings:{...cel,promo:0},days:jedzenie(10),bought:Object.fromEntries([...Object.keys(P),'dlugi'].concat(['Serek wiejski','Bułka grahamka','Pomidor','Makaron pełnoziarnisty']).slice(0,13).map((k,o)=>{const[name,g,kcal,p,f,c]=P[k]||[k,100,120,6,3,16],n='k:'+name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');return[n,{id:n,name,g,kcal,p,f,c,d:D(-1),x:D(6),o,u:1}]}))}},
     {id:'wlasny-produkt',tylko:'ekrany',opis:'Ma tylko jeden własny produkt i własny sposób przygotowania',ekran:[375,667],iphone:304,tryb:'light',start:[['add','pick']],
       stan:{settings:{promo:0,prep:{'leczo babci':{m:'Garnek',s:'mały ogień',d:'40 min'}}},foods:{f1:{id:'f1',u:1,name:'Leczo babci',kcal:85,p:3.5,f:5,c:6.5,g:350}}}},
-    {id:'klucz-ai',tylko:'ekrany',opis:'Liczy makro ze zdjęcia na własnym kluczu',ekran:[390,844],iphone:336,tryb:'dark',ls:{'fit.ai':'{"key":"sk-ant-zmyslony","model":"claude-opus-5-5"}'},start:[['add','ai'],['settings','settings s=dieta']],stan:{settings:{...cel,promo:0},days:jedzenie(3)}},
     {id:'link-z-posilkiem',tylko:'ekrany',opis:'Pierwszy raz w aplikacji, w Safari, z linku od znajomego',ekran:[390,844],iphone:336,tryb:'light',nowa:1,safari:1,stan:null,sciezka:'#p=1AGuIWzEsMSxbIkRvbW93ZSBsZWN6byIsMzUwLDMxMCwxNCwxOCwyMl0sWyJSecW8IGJpYcWCeSBzdWNoeSIsODAsMjg4LDUuNiwwLjUsNjMuMl1dz'},
     {id:'link-z-planem',tylko:'ekrany',opis:'Ma swoje plany i dostaje link z planem kolegi',ekran:[375,667],iphone:304,tryb:'dark',stan:{settings:{promo:0},routines:plany(),workouts:treningi(2)},sciezka:'#p=1AShvizbQiVZyP7y5KFEhP0UhOz8nNT1TScdIJ9pAx1hHyUzX0EApVidayTexuKoyL1GhXKEoP71UoTgxJ1MJpAAkHRsLAAz'},
   ].map(o=>({...o,now:+now}));

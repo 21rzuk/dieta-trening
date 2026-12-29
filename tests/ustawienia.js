@@ -14,7 +14,6 @@ const scheme=process.argv[2]||'light';
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']});
 const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:scheme,hasTouch:true});
 await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'}));
-await ctx.route(u=>u.pathname.endsWith('/promocje.json'),r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({updated:D(0),sources:[],items:[]})}));
 const p=await ctx.newPage();const errs=[],google=[],fontReq=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
 p.on('request',q=>{const u=q.url();if(/fonts\.(googleapis|gstatic)\.com/.test(u))google.push(u);if(/\/fonts\/.*\.woff2$/.test(u))fontReq.push(u)});
@@ -60,8 +59,8 @@ ok(st.includes('Źródła danych i licencje')&&st.includes('Open Food Facts')&&s
 ok(await p.locator('#sheet a[href="https://world.openfoodfacts.org"]').count()===1&&await p.locator('#sheet a[href*="odbl"]').count()===1,'linki do Open Food Facts i tekstu ODbL');
 await p.locator('#sheet [data-a=lic]').scrollIntoViewIfNeeded();await shot('41-ustawienia-zrodla');
 await tap('#sheet [data-a=lic]');await p.waitForTimeout(150);
-ok((await title())==='teksty licencji'&&await p.locator('#sheet [data-a=licShow]').count()===11,'„Teksty licencji”: 11 pozycji');
-const LF=['vendor/LICENSE-barcode-detector.txt','vendor/LICENSE-zxing-wasm.txt','vendor/LICENSE-zxing-cpp.txt','vendor/LICENSE-anthropic-sdk.txt','fonts/OFL-Anton.txt','fonts/OFL-Barlow.txt','fonts/OFL-Barlow-Condensed.txt'];
+ok((await title())==='teksty licencji'&&await p.locator('#sheet [data-a=licShow]').count()===10,'„Teksty licencji”: 10 pozycji');
+const LF=['vendor/LICENSE-barcode-detector.txt','vendor/LICENSE-zxing-wasm.txt','vendor/LICENSE-zxing-cpp.txt','fonts/OFL-Anton.txt','fonts/OFL-Barlow.txt','fonts/OFL-Barlow-Condensed.txt'];
 const lics=await p.evaluate(async L=>{const r=[];for(const f of L){const q=await fetch(f);r.push(q.status+' '+f)}return r},LF);
 const bad=lics.filter(x=>!x.startsWith('200 '));ok(!bad.length,'wszystkie pliki licencji są na serwerze'+(bad.length?' (brak: '+bad.join(', ')+')':''));
 await p.locator('#sheet [data-a=licShow]',{hasText:'Anton'}).click();await p.waitForTimeout(300);

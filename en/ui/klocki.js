@@ -3,9 +3,10 @@
    stuknięcie rozwija go w miejscu, liczby zmienia palec w bok (ui/pas.js) albo stuknięcie w − i + na ich końcach, uchwyt przesuwa klocek w planie
    albo przenosi go na inny plan w pasku na górze. Tu jest rysowanie i przeciąganie, zapis jest w ui/app.js (akcje kl…).
    Format planów jest ten sam co wcześniej: reps to dalej tekst („5-8”, „max”, „45 s”), więc stare plany działają bez przepisywania. */
-import {BWX,LOADED,alts,cel,kg,range} from '../core/trening.js?v=1.47.0';
-import {nz} from '../core/util.js?v=1.47.0';
-import {pas} from './pas.js?v=1.47.0';
+import {BWX,LOADED,alts,cel,kg,range} from '../core/trening.js?v=1.48.0';
+import {naReke} from '../core/rece.js?v=1.48.0';
+import {nz} from '../core/util.js?v=1.48.0';
+import {pas} from './pas.js?v=1.48.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const UCH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h.01M16 6h.01M8 12h.01M16 12h.01M8 18h.01M16 18h.01"/></svg>';
 const kon=t=>(String(t).match(/^\s*\d+(?:\s*[-–]\s*\d+)?\s*([a-z].*)$/i)||[])[1]||''; // „45-60 s”: jednostka zostaje przy zmianie liczb
@@ -15,10 +16,12 @@ export const zCiezarem=n=>LOADED.test(n)||BWX.test(n);
 export const zmien=(e,f,v)=>{const x={...e},z=zakres(e); // nowa wersja klocka po zmianie jednej liczby
   if(f==='s')x.sets=v;else if(f==='lo')x.reps=repsZ(e,v,Math.max(v,z.hi));else if(f==='hi')x.reps=repsZ(e,Math.min(v,z.lo),v);else x.kg=v;return x};
 const pole=(f,lab,v,u,cl='')=>`<label class="klf ${cl}"><span>${lab}</span>${pas('kl',v,u,`data-f="${f}"`)}</label>`;
-export function klocek(e,i,{nazwa,pod,cel:c,brak},on,maja){ // maja: nazwy, które już są w planie, więc nie ma ich w zamiennikach
+export function klocek(e,i,{nazwa,pod,cel:c,brak},on,maja,pr){ // maja: nazwy, które już są w planie, więc nie ma ich w zamiennikach; pr: 1 albo 2, gdy to pierwsze albo drugie z superserii
   const z=zakres(e),t=on?cel(e):null,A=on?alts(e.name).filter(n=>!maja.has(nz(n))).slice(0,3):[];
-  return`<div class="klk${on?' on':''}" data-i="${i}"><div class="klr"><button class="klu" data-i="${i}" aria-label="Move: ${esc(nazwa)}. Up and down arrows change the order">${UCH}</button><button class="plr" data-a="klOpen" data-i="${i}" aria-expanded="${!!on}"><span>${esc(nazwa)}<small>${pod}</small></span><b${brak?' class="n"':''}>${c}</b></button></div>`+
-    (on?`<div class="klp"><div class="klg">${pole('s','Sets',+e.sets||1,'')}${zCiezarem(e.name)?pole('w','Weight',t?kg(t.w):'–','kg'):''}${pole('lo','Reps from',z.lo,'')}${pole('hi','Reps to',z.hi,'')}</div><p class="klt">Swap for</p><div class="klz">${A.map(n=>`<button data-a="klZam" data-n="${esc(n)}">${esc(n)}</button>`).join('')}<button data-a="klInne">More exercises</button></div><div class="klb"><button class="plw" data-a="klDel">Remove from plan</button><button class="plw" data-a="klOpen" data-i="${i}">Done</button></div></div>`:'')+`</div>`}
+  return`<div class="klk${on?' on':''}${pr?' tr-s'+pr:''}" data-i="${i}"><div class="klr"><button class="klu" data-i="${i}" aria-label="Move: ${esc(nazwa)}. Up and down arrows change the order">${UCH}</button><button class="plr" data-a="klOpen" data-i="${i}" aria-expanded="${!!on}"><span>${esc(nazwa)}<small>${pr===1?'superset · ':''}${pod}</small></span><b${brak?' class="n"':''}>${c}</b></button></div>`+
+    (on?`<div class="klp"><div class="klg">${pole('s','Sets',+e.sets||1,'')}${zCiezarem(e.name)?pole('w',naReke(e.name)?'Weight per hand':'Weight',t?kg(t.w):'–','kg'):''}${pole('lo','Reps from',z.lo,'')}${pole('hi','Reps to',z.hi,'')}</div><p class="klt">Swap for</p><div class="klz">${A.map(n=>`<button data-a="klZam" data-n="${esc(n)}">${esc(n)}</button>`).join('')}<button data-a="klInne">More exercises</button></div><div class="klb"><button class="plw" data-a="klDel">Remove from plan</button>`+
+      `<button class="plw" data-a="${e.ss?'ssX':'ssOt'}">${e.ss?'Split superset':'Superset'}</button>`+
+      `<button class="plw" data-a="klOpen" data-i="${i}">Done</button></div></div>`:'')+`</div>`}
 
 /* ---------- przeciąganie za uchwyt ---------- */
 let g=null,cb=null;

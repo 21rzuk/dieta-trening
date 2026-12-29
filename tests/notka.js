@@ -3,6 +3,8 @@ globalThis.localStorage={getItem(){return null},setItem(){}};const fs=require('f
 const czytaj=t=>{const c=C.czastki(M.mowa(t));return c.zmien(M.powtorki(Pi.zMenu(c.txt,x=>Z.zdanie(x,K),F.BASE),c.txt)).filter(x=>!x.brak||!N.gadka(x.txt)).map(x=>x.brak?'?'+N.bezGadki(x.txt):x.name+' '+Math.round(x.g))};
 let zle=0,n=0,wolno=0;for(const l of fs.readFileSync(__dirname+'/notka.txt','utf8').split('\n')){if(!l||l[0]==='#')continue;n++;const[q,ma]=l.split(' => '),t0=performance.now(),t=C.naPotem(N.notka(q.replace(/ ?⏎ ?/g,'\n')));wolno=Math.max(wolno,performance.now()-t0);const D=Z.dzienZ(t)||[{m:-1,txt:t}],P={};for(const d of D){const w=czytaj(d.txt);if(w.length)(P[d.m]??=[]).push(...w)}
 const jest=[-1,0,3,1,2].filter(m=>P[m]).map(m=>(m<0?'':['śn','ob','kol','prz'][m]+': ')+P[m].join(', ')).join(' | ');if(process.env.PISZ)console.log(q+' => '+jest);else if(jest!==ma){zle++;console.log(`FAIL ${q}\n     ma być: ${ma}\n     jest:   ${jest}`)}}
+// „obiad:” i pod spodem same kalorie to obiad, a nie suma dnia
+for(const t of['śniadanie: owsianka\nobiad:\n1200 kcal','śniadanie:\n400 kcal\nobiad:\n1100 kcal'])if(!/1[12]00/.test(N.notka(t))){zle++;console.log('FAIL znikł obiad z samych kalorii: '+JSON.stringify(N.notka(t)))}
 // długa notatka nie może zatrzymać telefonu
 {const d='śniadanie: tosty z serem i pomidorem, kawa, mąż parówki; 12.30 - 2. śniadanie - jabłko '.repeat(40),t0=performance.now();N.notka(d);const t=performance.now()-t0;if(t>150){zle++;console.log(`FAIL długa notatka: ${Math.round(t)} ms`)}else if(process.env.PISZ)console.error('długa',Math.round(t),'ms, najwolniejsza',Math.round(wolno))}
 if(!process.env.PISZ)console.log(zle?`${zle} FAILED z ${n}`:`ALL PASSED ${n}`);process.exit(zle?1:0)})();

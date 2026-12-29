@@ -1,14 +1,15 @@
 /* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
-import {S,wsorted} from '../core/state.js?v=1.47.0';
-import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.47.0';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.47.0';
-import {label,prosto,setTxt} from '../core/plyty.js?v=1.47.0';
-import {albumOf,count} from './albumy.js?v=1.47.0';
-import {pas} from './pas.js?v=1.47.0';
-import {ileNie} from '../core/niezrobione.js?v=1.47.0';
-import {klocek} from './klocki.js?v=1.47.0';
+import {S,wsorted} from '../core/state.js?v=1.48.0';
+import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.48.0';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.48.0';
+import {label,prosto,setTxt} from '../core/plyty.js?v=1.48.0';
+import {albumOf,count} from './albumy.js?v=1.48.0';
+import {pas} from './pas.js?v=1.48.0';
+import {para} from '../core/superseria.js?v=1.48.0';
+import {ileNie} from '../core/niezrobione.js?v=1.48.0';
+import {klocek} from './klocki.js?v=1.48.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
@@ -43,7 +44,7 @@ function plakat(x,now,on,cicho,zr){ // on: rozwinięty klocek (jego ciężar sto
   const E=x.ex.map(e=>({...e,t:cel(e)})),b=on!=null&&E[on]&&naGryf(E[on])?E[on]:E.find(naGryf),maja=new Set(x.ex.map(e=>nz(e.name)));
   return`<div class="plk${cicho?' cicho':''}"><p class="plt"><i>${zr&&same(zr.name,x.name)&&zr.date===today()?'Done today':tasma(x,now)}</i><span>${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12||slowo(x.name)>10?'dl':''}">${lam(x.name)}</h2>`+
     (zr?zrob(zr):b?`<div class="szb">${szb(b)}</div>`:'')+
-    (zr?'<p class="tr-nast">Next time</p>':'')+`<div class="pll" data-id="${esc(x.id)}">${E.map((e,i)=>klocek(e,i,wiersz(e,e.t),on===i,maja)).join('')}</div><div class="klx"><button class="kla" data-a="klAdd">${PLUS}Add exercise</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Name and day: ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div></div>`}
+    (zr?'<p class="tr-nast">Next time</p>':'')+`<div class="pll" data-id="${esc(x.id)}">${E.map((e,i)=>{const j=para(E,i);return klocek(e,i,wiersz(e,e.t),on===i,maja,j<0?0:j>i?1:2)}).join('')}</div><div class="klx"><button class="kla" data-a="klAdd">${PLUS}Add exercise</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Name and day: ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div></div>`}
 const cardioN=()=>{const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0];return ch?ch.name:l?l.name:'Swimming'};
 function plakatC(now){ // basen albo inne cardio: minuty i zapis są na pulpicie
   const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0],n=cardioN(),tu=cardios().some(w=>w.date===today());
@@ -68,7 +69,7 @@ const doneC=()=>cardios().some(w=>w.date>=monday());
 
 /* ---------- progres: najpierw główne boje ---------- */
 const BOJE=[/sztangi na ławce/i,/Przysiad ze/i,/^Martwy ciąg$/i,/OHP|żołniersk/i,/Podciąganie na drążku/i,/Wiosłowanie sztangą/i,/rumuński/i,/skosie/i];
-import {plEx} from '../core/jezyk.js?v=1.47.0';
+import {plEx} from '../core/jezyk.js?v=1.48.0';
 const boj=n=>{const i=BOJE.findIndex(re=>re.test(plEx(n)));return i<0?MAIN.test(n)?BOJE.length:99:i};
 const lista=()=>routineEx().map((e,i)=>({...e,i,b:boj(e.name),p:e.hi>0?plan12(e.name,e.lo,e.hi):null})).filter(e=>e.p).sort((a,b)=>a.b-b.b||a.i-b.i);
 function pasek(e){ // wypełnione: ostatni wynik, kreskowane: 12 tygodni, kreska: rekord (wszystko jako szacowany maks)

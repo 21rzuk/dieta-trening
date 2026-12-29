@@ -460,3 +460,4 @@ podwójne espresso|^espresso|25|80
 cortado|^kawa z mlekiem|100|300
 kawa z pianką|^kawa z mlekiem|150|350
 drip|^kawa czarna|200|350
+makaron: z serem|^makaron z serem|150|400

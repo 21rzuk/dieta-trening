@@ -1,12 +1,12 @@
 // NIE SCALAĆ. Szlif z ikony na symulatorze: brak sieci, aktualizacja urwana i zawieszona, przejście z 1.52.0 na wersję z tej gałęzi.
-const fs=require('fs'),path=require('path'),STARA='claude/wersja-1520',NOWA='claude/nastepna';
-module.exports=async P=>{ // próba 5
+const fs=require('fs'),path=require('path'),STARA='claude/wersja-1520',NOWA='main';
+module.exports=async P=>{ // próba 6
   const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,start,stop,czysta,karty,oddaj}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
   const wynik=[],W=(n,co,d)=>{wynik.push([n,co,d]);log('WYNIK '+n+' | '+co+' | '+(typeof d==='string'?d:JSON.stringify(d)))};
   const stan=()=>strona(8123,()=>{const s=document.querySelector('script[type=module]'),v=document.querySelector('#v');return{ikona:!!navigator.standalone,ver:s?s.getAttribute('src').split('?v=')[1]:'',nav:!!document.querySelector('#nav [aria-current=true]'),skyr:/Skyr naturalny/.test(v?v.innerText:''),ctrl:!!navigator.serviceWorker.controller,log:(window.__log||[]).slice(-3)}});
   // drzewo okna „Udostępnij” zawiesza XCUITest, więc napisy czyta Vision ze zrzutu, a palec stuka w punkt
   const napisy=async n=>{if(!fs.existsSync('/tmp/ocr'))sh(`swiftc -O ${path.join(__dirname,'ocr.swift')} -o /tmp/ocr`);const f='/tmp/ocr.png';sh(`xcrun simctl io ${UDID} screenshot ${f}`);const l=sh('/tmp/ocr '+f).split('\n').map(x=>x.match(/^(-?\d+) (-?\d+) (.*)$/)).filter(Boolean).map(m=>({x:+m[1],y:+m[2],t:m[3]}));log('napisy '+n,l.map(o=>o.t+'@'+o.x+','+o.y).join(' | ').slice(0,900));return l};
-  const naIkone=async()=>{sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);await sleep(15000);
+  const naIkone=async()=>{sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);for(let i=0;i<40;i++){const s=await Promise.race([stan().catch(()=>0),sleep(5000)]);if(s&&s.nav)break;if(i===8)sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);await sleep(2000)}await sleep(5000);
     await G.tap(G.SAF,'MoreMenuButton|More|Page Menu',{po:3000});let l=await napisy('menu'),e=l.find(o=>/^Share/.test(o.t));if(!e)throw new Error('nie ma Share');await G.xy(e.x,e.y);await sleep(6000);
     l=await napisy('udostępnij');e=l.filter(o=>/Add to Home/.test(o.t))[0];
     if(!e){const m=l.filter(o=>/^More$/.test(o.t)).sort((a,b)=>b.y-a.y)[0];await G.xy(m?m.x:333,m?m.y-48:777);await sleep(5000);await shot('wiecej');l=await napisy('więcej');e=l.find(o=>/Add to Home/.test(o.t))}
@@ -39,6 +39,9 @@ module.exports=async P=>{ // próba 5
   for(let i=0;i<40;i++){await serwuj(NOWA);if(/szlif-poprzednia/.test(fs.readFileSync(path.join(P.root(),'sw.js'),'utf8')))break;if(process.env.BEZ_CZEKANIA)break;await sleep(30000)}
   const NV=fs.readFileSync(path.join(P.root(),'ui/app.js'),'utf8').match(/const VER='([\d.]+)'/)[1];log('nowa wersja: '+NV);
   await serwuj(STARA);await czysta();
+  // po świeżej instalacji: ile czasu i ile otwarć trzeba, żeby Safari pamiętało service worker po zabiciu programu
+  const swiezo=async(n,ref,ms)=>{await telefon(ref);await sleep(ms);await stop();W(n,ref+', od instalacji '+ms/1000+' s, bez sieci',await otworz(45000));await start();const s=await otworz();await sleep(5000);log('pamięć',await pamiec().catch(String));await stop();W(n,ref+', po drugim otwarciu z siecią ('+s.ver+'), bez sieci',await otworz(45000));await start()};
+  await przyp(9,'świeża instalacja i zabicie programu',async()=>{await swiezo(9,'main',3000);await swiezo(9,'main',60000);await swiezo(9,STARA,3000)});
   await przyp(8,'ikona na ekranie początkowym',async()=>{await serwuj(STARA);await czysta();
   for(let i=0;i<12;i++)try{await pilot('dom');break}catch(e){log('czekam na palec: '+e.message);if(i===11)throw e}
   if(!(await ikona()).length)await naIkone();const jest=await ikona();log('ikona',jest);if(!jest.length)throw new Error('ikona nie powstała');ZIKONY=true;W(8,'ikona','jest');W(8,'otwarcie z ikony',await otworz(60000));await shot('8-z-ikony');

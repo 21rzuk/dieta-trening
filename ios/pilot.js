@@ -1,7 +1,7 @@
 // Pilot: Szlif w symulatorze iPhone'a. Serwuje wybraną wersję na 8123, zleca dotyk testowi XCUITest (9100) i skrypty stronie w WKWebView (9101).
 // Uruchamia scenariusz.js, oddaje zrzuty i dziennik na gałąź claude/ios-wyniki, a potem czeka na nowy scenariusz na claude/ios-safari.
 const net=require('net'),http=require('http'),fs=require('fs'),path=require('path'),cp=require('child_process');
-const UDID=process.env.UDID,OUT=process.env.OUT,TU=__dirname,RO=path.join(__dirname,'..'),T0=Date.now(),MAX=+(process.env.MINUTY||50)*6e4,GAL=process.env.GITHUB_REF_NAME||'claude/ios-safari',REPO='github.com/21rzuk/dieta-trening';
+const WYN=process.env.WYN||"wyniki",UDID=process.env.UDID,OUT=process.env.OUT,TU=__dirname,RO=path.join(__dirname,'..'),T0=Date.now(),MAX=+(process.env.MINUTY||50)*6e4,GAL=process.env.GITHUB_REF_NAME||'claude/ios-safari',REPO='github.com/21rzuk/dieta-trening';
 const sh=(c,o={})=>cp.execSync(c,{encoding:'utf8',stdio:['ignore','pipe','pipe'],maxBuffer:1<<26,...o}).trim(),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ROOT=TU;const zlib=require('zlib'),TYP={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',mjs:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',txt:'text/plain; charset=utf-8',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',woff2:'font/woff2',mp3:'audio/mpeg',wasm:'application/wasm',webmanifest:'application/manifest+json'};
 // 8123: serwer Szlifu, który umie zniknąć (stop), milczeć (wisi), urwać plik w połowie (urwij) i zwolnić (kbs).
@@ -42,7 +42,7 @@ async function film(n,fn){const f=path.join(OUT,String(++nr).padStart(2,'0')+'-'
 async function serwuj(ref){sh(`git fetch -q --depth 1 origin ${ref}`,{cwd:RO});const s=sh('git rev-parse FETCH_HEAD',{cwd:RO}),d='/tmp/app-'+s;if(!fs.existsSync(d)){fs.mkdirSync(d);sh(`git archive ${s} | tar -x -C ${d}`,{cwd:RO})}ROOT=d;log('serwuję '+ref+' '+s.slice(0,7));return s}
 function oddaj(stan){fs.writeFileSync(path.join(OUT,'log.txt'),dz.join('\n')+'\n');fs.writeFileSync(path.join(OUT,'stan.json'),JSON.stringify(stan));
   const u=`"https://x-access-token:${process.env.GITHUB_TOKEN}@${REPO}"`; // zwykły commit na wierzchu tej samej gałęzi, nigdy z -f
-  for(let raz=0;raz<3;raz++)try{sh(`git fetch -q --depth 5 origin ${GAL} && git reset -q --hard FETCH_HEAD && rm -rf ios/wyniki && mkdir ios/wyniki && cp -R ${OUT}/. ios/wyniki/ && git add ios/wyniki && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Wyniki z symulatora iPhone'a" && git push -q ${u} HEAD:refs/heads/${GAL}`,{cwd:RO});return}catch(e){console.log('nie oddane: '+String(e.stderr||e).replace(process.env.GITHUB_TOKEN||'-','***').slice(0,400))}}
+  for(let raz=0;raz<3;raz++)try{sh(`git fetch -q --depth 5 origin ${GAL} && git reset -q --hard FETCH_HEAD && rm -rf ios/${WYN} && mkdir ios/${WYN} && cp -R ${OUT}/. ios/${WYN}/ && git add ios/${WYN} && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Wyniki z symulatora iPhone'a" && git push -q ${u} HEAD:refs/heads/${GAL}`,{cwd:RO});return}catch(e){console.log('nie oddane: '+String(e.stderr||e).replace(process.env.GITHUB_TOKEN||'-','***').slice(0,400))}}
 if(process.argv[2]==='budowa'){oddaj({ok:0,budowa:1});process.exit(1)}
 (async()=>{let byl='';
   while(Date.now()-T0<MAX){const s=sh('git rev-parse HEAD:ios/scenariusz.js',{cwd:RO});

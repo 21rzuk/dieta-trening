@@ -11,7 +11,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   pilot:
-    runs-on: macos-26
+    strategy: {fail-fast: false, matrix: {mac: [macos-26, macos-15-intel]}}
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@v5
@@ -20,3 +21,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           MINUTY: 80
+          WYN: wyniki-${{ matrix.mac }}

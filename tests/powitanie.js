@@ -108,7 +108,7 @@ await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
 await tap('[data-a=obGo][data-t=trening]');await p.waitForTimeout(250);
 ok(!(await open())&&await p.locator('#v [data-a=zpNew]').count()>0&&await p.locator('#v .tr-gp').count()===3&&!!(await p.evaluate(()=>localStorage.getItem('fit.zdr'))),'„Zacznij trening”: zakładka Trening z „Mam swój plan” i trzema gotowymi planami');
 await shot('62-trening-pusty');await tap('#nav [data-t=dieta]');await p.waitForTimeout(150);
-{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('Białko')&&!sum.includes('Tłuszcz')&&await p.locator('.sum .setg').count()===1,'bez celu: białko bez liczby docelowej i przycisk „Policz cel kalorii”')}
+{const sum=nbs(await p.locator('.sum').textContent());ok(sum.includes('Białko')&&!sum.includes('Tłuszcz')&&await p.locator('.sum .setg').textContent()==='Ustaw cel kalorii','bez celu: białko bez liczby docelowej i przycisk „Ustaw cel kalorii”')}
 await shot('63-bez-celu');
 await tap('[data-a=kal]');await p.waitForTimeout(200);ok(!/kalori/i.test(nbs(await p.locator('#sheet').textContent())),'Kalendarz bez celu: nic o kaloriach');await p.locator('#sheet .top [data-a=close]').click();await p.waitForTimeout(150);
 await tap('[data-a=tab][data-t=dieta]');await p.waitForTimeout(150);
@@ -128,7 +128,7 @@ await tap('#sheet .top [data-a=settings]');await tap('[data-a=settings][data-s=i
 await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);
 // własna liczba: z ekranu celu do Ustawień, potem z powrotem bez celu (puste pola)
 await tap('#sheet [data-a=close]');await p.waitForTimeout(150);
-await tap('.sum .setg');await p.waitForTimeout(150);await tap('#obs');await p.waitForTimeout(150);ok((await title())==='cel kalorii'&&await p.inputValue('#sk')===''&&await p.locator('#obw,[data-a=celN]').count()===0,'„Wpisz własne kcal” prowadzi do jednej dużej liczby');
+await tap('.sum .setg');await p.waitForTimeout(150);await tap('#obs');await p.waitForTimeout(150);ok((await title())==='cel kalorii'&&await p.inputValue('#sk')===''&&await p.locator('#obw,[data-a=celN]').count()===0,'„Wpisz własne kcal” prowadzi do jednej dużej liczby');ok(await p.locator('#obk .nbv i').evaluate(e=>getComputedStyle(e).visibility==='visible'&&e.textContent==='kcal dziennie'),'przy pustym polu od razu stoi „kcal dziennie”');
 await p.fill('#sk','2200');await p.fill('#sp','150');await tap('[data-a=saveS]');await p.waitForTimeout(200);
 {const sum=nbs(await p.locator('.sum').textContent()),s=await st();ok(sum.includes('2200kcal do celu')&&sum.includes('0 / 150 g')&&await p.locator('.sum .setg').count()===0&&!s.settings.band&&!s.settings.pr,'własny cel 2200 kcal i 150 g białka: w kole 2200 kcal i białko „co najmniej” ('+sum+')');
 ok(s.settings.f===75&&s.settings.c===230,'tłuszcz i węglowodany wyliczone z kalorii i białka: 75 i 230 g ('+s.settings.f+', '+s.settings.c+')')}

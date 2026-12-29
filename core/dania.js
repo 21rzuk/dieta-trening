@@ -327,7 +327,7 @@ Ratatuj|59|1.3|3.7|6.5|250|1
 Płatki owsiane z mlekiem|110|5.3|3|14.8|290|1
 Płatki kukurydziane z mlekiem|105|4|1.8|18.1|240|1
 Latte na mleku owsianym|37|0.8|1.2|5.4|300|1
-Ciasto Snickers|388|7.9|22.9|39.2|120|1
+Ciasto orzechowe z kajmakiem (snickers)|388|7.9|22.9|39.2|120|1
 Kotlet z ciecierzycy|206|8|9.1|21.6|90|1
 Ciasto zebra|410|6.8|21.8|48|90|1
 Frittata|154|10.4|11.2|3|200|1

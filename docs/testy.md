@@ -57,12 +57,13 @@ node tests/trend.js light                 # wygładzona waga, tempo i spalanie n
 node tests/tydzien.js light
 node tests/aktualizacja.js
 node tools/wersja.js
+node tests/tester/mozna.js                 # przed każdym wgraniem: MOŻNA albo NIE, około 2 minut
 node tests/tester
 ```
 
 Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
 
-`tests/tester/` szuka błędów i niewygód (ok. 6 minut, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Sam stawia serwer, więc niczego nie trzeba wcześniej uruchamiać, a `--folder=/inna/wersja` bada inną wersję niż ta obok, `--start=en/` angielską. Czas aplikacji stoi, dopóki tester go nie przesunie (`zegar.js`), więc ten sam przebieg daje ten sam wynik. Za każdym razem sprawdza też, czy każdy moduł stoi na liście w `sw.js` (`pliki.js`): moduł spoza listy to pusty ekran bez internetu. Części można puszczać osobno (`--tylko=zadania`, kilka po przecinku):
+`tests/tester/` szuka błędów i niewygód (ok. 6 minut, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Sam stawia serwer, więc niczego nie trzeba wcześniej uruchamiać, a `--folder=/inna/wersja` bada inną wersję niż ta obok, `--start=en/` angielską. `--poziom=3` zwiedza tylko to, do czego dochodzi się w tylu stuknięciach, `--lekko` robi samą mapę ekranów i przycisków, a `--mala` daje dwudziestą część dużej bazy produktów. Czas aplikacji stoi, dopóki tester go nie przesunie (`zegar.js`), więc ten sam przebieg daje ten sam wynik. Za każdym razem sprawdza też, czy każdy moduł stoi na liście w `sw.js` (`pliki.js`): moduł spoza listy to pusty ekran bez internetu. Części można puszczać osobno (`--tylko=zadania`, kilka po przecinku):
 
 - `ekrany`: tester sam znajduje ekrany, stuka każdy przycisk i sprawdza, czy reaguje, czy nic go nie zasłania, czy „Cofnij” cofa wszystko i czy szybkie drugie stuknięcie nie włącza czegoś obok (`ekrany.js`). Niewygody mierzy na najmniejszym iPhonie: pola dotyku, kontrast, ucięty tekst (`strona.js`). Nie zna układu, więc przebudowa ekranów go nie psuje; dla nowego pola z tekstem warto dopisać przykład w `wpisy.js`. Telefon ma wcięcia prawdziwego iPhone'a (pasek stanu u góry, kreska na dole), więc widać też to, co chowa się pod pulpitem na nieprzewiniętej stronie. Miejsca widoczne tylko przy pewnych danych (przegląd celu, link od znajomego) otwierają osoby z `osoby.js`; przyciski, do których nikt nie doszedł, są wypisane na końcu. Kilka osób osobno: `--tylko=ekrany --osoba=nauka,zakupy`. `--czas=140` kończy zwiedzanie po tylu sekundach i wypisuje, na ile dróg zabrakło czasu.
 - `zadania`: 17 codziennych rzeczy liczonych w stuknięciach (`zadania.js`). Każda ma cel sprawdzany w zapisie i listę znanych dróg, liczy się najkrótsza. Gdy po przebudowie żadna nie działa, tester sam szuka nowej i wypisuje ją gotową do wklejenia. Jedno zadanie ze śladem i zrzutem: `--tylko=zadania --zadanie=waga`.
@@ -71,6 +72,22 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 - `zapis`: uszkodzony zapis nie może zostawić pustego ekranu.
 
 Wynik to liczba błędów, niewygód i drobiazgów, lista ekranów i przycisków, które zniknęły albo doszły, oraz `tests/tester/wynik/raport.html` ze zrzutami. Wszystko jest porównane z `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia. Części puszczone osobno (`OUT=a node tests/tester --tylko=zadania,zapis,losowo`, `OUT=b … --tylko=ekrany,pola`) składa w jeden raport `node tests/tester --razem=a,b`, też z `--zapisz`. Osobę dołożoną później (`--osoba=nauka`) `--po=b` prowadzi tylko tam, gdzie nie był jeszcze nikt z części `b`: kilkanaście sekund zamiast trzech minut. Klawiatury, aparatu i drgań prawdziwego iPhone'a tester nie widzi.
+
+### Przed wgraniem: `node tests/tester/mozna.js`
+
+Jedno polecenie porównuje folder, w którym leży, z tym, co jest na serwerze (`origin/gh-pages`), i kończy się słowem MOŻNA (kod wyjścia 0), NIE z powodami (1) albo NIE WIEM, gdy czegoś nie dało się sprawdzić (2). Trwa około dwóch minut, a za pierwszym razem na danym komputerze trzy i pół, bo bada też starą wersję; wyniki trzyma w folderze tymczasowym, więc ten sam kod drugi raz odpowiada od razu.
+
+Mówi NIE, gdy:
+
+- telefony nie dostaną wersji w całości: numer nie jest wyższy, moduł nie stoi w `sw.js`, podmieniony `produkty.txt` albo plik z `vendor/` ma stary numer (`DBV`, `PV`, `OV`), aktualizacja ze starej wersji albo start bez internetu nie działa (`proby/stara-nowa.js`),
+- na main są zmiany, których tu nie ma, więc wgranie by je cofnęło,
+- coś zniknęło bez słowa: rzecz z wpisanego zdania (`zdania.js`, trzy tysiące zdań z `zdania.txt` i list testów w prawdziwej aplikacji; gdy rozumienie zdań się nie zmieniło, co szóste), przycisk albo ekran, produkt z bazy, plik,
+- przybyło ruchów: codzienne zadanie jest dłuższe albo przycisk stoi o stuknięcie dalej od startu,
+- jest nowy błąd, martwy albo zasłonięty przycisk (ekrany do trzech stuknięć od startu, zadania, uszkodzony zapis, 500 losowych stuknięć).
+
+Każdy powód ma kod. Gdy zmiana jest zamierzona: `--celowo=a1f3,07bc`; wystarczy inny szczegół, a kod też będzie inny i trzeba spojrzeć jeszcze raz. `--galaz` sprawdza gałąź przed oddaniem do scalenia (numer może być jeszcze stary). Ekrany, na których przybyło przycisków albo słów, i zdania, które wychodzą inaczej, ale niczego nie gubią, stoją pod „Do wiadomości”, a całość w pliku podanym na końcu wydruku. Pełny `node tests/tester` zwiedza dalej i jako dwanaście osób.
+
+Same zdania w dwóch wersjach: `node tests/tester/zdania.js /stara /nowa "barszcz z łyżką ziemniaków"`.
 
 Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, każda w kilka sekund, na dowolnym folderze z wersją:
 

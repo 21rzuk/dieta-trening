@@ -334,7 +334,7 @@ Ratatuj|250|78|Bakłażan surowy 400; Cukinia surowa 400; Papryka czerwona surow
 Płatki owsiane z mlekiem|290|95|Płatki owsiane 50; Mleko 2% 250|szukaj
 Płatki kukurydziane z mlekiem|240|100|Płatki kukurydziane 40; Mleko 2% 200|szukaj
 Latte na mleku owsianym|300|100|Kawa czarna 60; Napój owsiany 240|szukaj
-Ciasto Snickers|120|92|Mąka pszenna 400; Masło 350; Cukier 150; Miód 40; Jajko 110; Kajmak (dulce de leche) 400; Orzeszki ziemne prażone 250; Mleko 3,2% 500; Mąka ziemniaczana 45|szukaj
+Ciasto orzechowe z kajmakiem (snickers)|120|92|Mąka pszenna 400; Masło 350; Cukier 150; Miód 40; Jajko 110; Kajmak (dulce de leche) 400; Orzeszki ziemne prażone 250; Mleko 3,2% 500; Mąka ziemniaczana 45|szukaj
 Kotlet z ciecierzycy|90|86|Ciecierzyca z puszki 480; Jajko 55; Bułka tarta 50; Cebula surowa 80; Olej rzepakowy 35|szukaj
 Ciasto zebra|90|88|Mąka pszenna 350; Cukier 250; Jajko 275; Olej rzepakowy 200; Woda 125; Kakao 20|szukaj
 Frittata|200|88|Jajko 330; Papryka czerwona surowa 100; Szpinak surowy 60; Ser żółty gouda 40; Cebula surowa 50; Oliwa z oliwek 15|szukaj

@@ -4,7 +4,9 @@ export const r=x=>Math.round(x||0), r1=x=>Math.round((x||0)*10)/10, d1=x=>String
 // Tekst z pola, którego nie wolno zapisać jako liczby: minus, litery, dwa przecinki albo więcej niż max. Puste pole jest w porządku.
 export const badNum=(v,max)=>{const s=String(v??'').trim();return s!==''&&!(/^(\d+([.,]\d*)?|[.,]\d+)$/.test(s)&&num(s)<=max)};
 export const pl=(n,a,b,c)=>n+' '+(n===1?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
-export const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l');
+/* Wynik funkcji tekst → coś zostaje w pamięci: te same nazwy i słowa wracają tysiące razy. Długie teksty (notatki, cała lista produktów) liczą się za każdym razem. */
+export const zPamiecia=(f,ile=8000)=>{const M=new Map;return s=>{if(typeof s==='string'&&s.length>160)return f(s);let x=M.get(s);if(x===undefined){x=f(s);if(M.size>=ile)M.clear();M.set(s,x)}return x}};
+export const nzCaly=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l'),nz=zPamiecia(nzCaly);
 export const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 export const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 export const today=()=>dk(new Date()), pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};

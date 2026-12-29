@@ -2,7 +2,7 @@
    zdanie(tekst, kandydaci) dzieli tekst na produkty programowaniem dynamicznym po słowach, bo dyktowanie iOS nie stawia przecinków:
    każdy ciąg słów dostaje najlepszego kandydata i punkty, liczba idzie do produktu przed nią albo po niej, a wygrywa podział z największą sumą.
    Słowo bez kandydata lepiej oddać jako {brak} niż zgadywać; sure:false znaczy „pokaż, ale daj poprawić”. */
-const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l');
+import {nz,zPamiecia} from './util.js?v=1.51.1';
 
 /* ---------- odmiana ----------
    Rdzeń słowa: jedna końcówka mniej i bez ruchomego e (bułek = bułka, ogórek = ogórka). Po obu stronach ten sam, więc nie musi być ładny. */
@@ -12,8 +12,8 @@ const SYN={piw:'piw',kaw:'kaw',zup:'zup',jaj:'jajk',jajeczk:'jajk',marchewk:'mar
   shak:'szejk',oct:'ocet',pudr:'puder',smooth:'koktajl',whey:'odzywk',whe:'odzywk',czips:'chips',keczup:'ketchup',batonik:'baton',pomidorowk:'pomidorow',col:'cola',kol:'cola',peps:'cola',
   schaboszczak:'schabow',jajow:'jajecznic',jajowk:'jajecznic',pyr:'ziemniak',fryt:'frytk',kebs:'kebab',ogorkowk:'ogorkow',jarzynowk:'jarzynow',szczawiowk:'szczawiow',spaget:'spaghett',spagett:'spaghett',lazan:'lasagn',kapuczin:'cappuccin',kapucin:'cappuccin',ekspress:'espress',avocad:'awokad',kakalk:'kaka',smalc:'smalec',paczus:'paczk',parow:'parowk',chlebus:'chleb',kawus:'kaw',cynamonk:'drozdzowk',kurczk:'kurczak',
   zur:'zurk',lod:'lod',zapieks:'zapiekank',koleslaw:'coleslaw',frytas:'frytk',kluch:'klusk',szagowk:'kopytk',kielbach:'kielbas',kielb:'kielbas',ogoras:'ogork',grul:'ziemniak',kurak:'kurczak',cyck:'piers',gzik:'twarozk',cheesburger:'cheeseburger',cieszburger:'cheeseburger',czisburger:'cheeseburger'};
-export const stem=w=>{if(/%$/.test(w))return w;let s=w,m=KON.exec(w);if(m&&w.length-m[0].length>=3)s=w.slice(0,-m[0].length);else if(m&&w.length-1>=3&&/[aeiouy]$/.test(w))s=w.slice(0,-1);
-  if(s.length>=5||s==='udek')s=s.replace(/([^aeiouy])ek$/,'$1k');s=s.replace(/^wafel$/,'wafl').replace(/([^aeiouy])iec$/,'$1c');return SYN[s]||s};
+export const stem=zPamiecia(w=>{if(/%$/.test(w))return w;let s=w,m=KON.exec(w);if(m&&w.length-m[0].length>=3)s=w.slice(0,-m[0].length);else if(m&&w.length-1>=3&&/[aeiouy]$/.test(w))s=w.slice(0,-1);
+  if(s.length>=5||s==='udek')s=s.replace(/([^aeiouy])ek$/,'$1k');s=s.replace(/^wafel$/,'wafl').replace(/([^aeiouy])iec$/,'$1c');return SYN[s]||s},16000);
 /* „kawka”, „kotlecik”, „ziemniaczki”, „soczek”: rdzenie słów, od których mogło powstać zdrobnienie, od najpewniejszego. Pyta o nie tylko ten, kto samego słowa nie znalazł na początku żadnej nazwy,
    więc „serek” i „paluszki” z listy zostają sobą. „Kremówka” i „wiśniówka” to nie „kremowy” i „wiśniowy”, dlatego -ówka się nie liczy; „pork” i „pink” to nie po polsku. */
 const NIEZDR=/^(mis(ecz)?|kol(ecz)?|mac|mas(ecz)?|okrusz|cynamon|czarnusz|kasztan|kokos|bit|lod(ecz)?|kulecz)k$/; // miska to nie miso, a kółka to nie cola
@@ -774,10 +774,13 @@ const slowa=s=>s.replace(/(\d),(\d)/g,'$1.$2').match(/\d+(?:\.\d+)?%|[a-z]+/g)||
 export function kandydaci(lista,miary,moje){const m=new Map,o=[];for(const f of lista){const n=nz(f.name),x=m.get(n);if(x)x.dg=f.g;else if(f.g>0&&!f.szuk){const u=miary(f.name),mo=moje&&moje[n],k={...f,units:mo?[...Object.entries(mo),...(u||[]).filter(x=>!mo[x[0]])]:u,moje:mo};m.set(n,k);o.push(k)}}indeks(o);return o}
 /* czy słowo (bez ogonków) stoi w jakiejś nazwie z listy, także jako zdrobnienie */
 export const znane=(n,K)=>{const J=ix(K);return J.post.has(stem(n))||zdrob(n).some(s=>J.post.has(s))};
+// co wynika z samej nazwy: wzory z INACZEJ i DOM to najdroższa część spisu, a nazwy się powtarzają, więc przy następnym otwarciu listy są gotowe
+const cechy=zPamiecia(gl=>({stan:STAN.test(gl),ina:INACZEJ.filter(x=>x[0].test(gl)),dom:DOM.filter(x=>x[1].test(gl)).map(x=>x[0])}),9000),glNazwy=n=>n.replace(/\([^)]*\)/g,' ');
+export function* cechyNazw(lista){let i=0;for(const f of lista){cechy(glNazwy(nz(f.name)));if(++i%60===0)yield}}
 export function indeks(kandydaci){
   if(kandydaci&&kandydaci.post)return kandydaci;
   const post=new Map,rody=new Map,naz=new Map,glowy=new Set,cale=new Map,bezy=new Map,L=kandydaci.length;
-  kandydaci.forEach((f,i)=>{const n=nz(f.name),gl=n.replace(/\([^)]*\)/g,' '),c={f,n,i,P:0,spoj:/ i /.test(n),kg:0,kol:.05*i/L+(f.rc?-.2:f.fav?-.1:0),dom:null,stan:STAN.test(gl)};
+  kandydaci.forEach((f,i)=>{const n=nz(f.name),gl=glNazwy(n),ce=cechy(gl),c={f,n,i,P:0,spoj:/ i /.test(n),kg:0,kol:.05*i/L+(f.rc?-.2:f.fav?-.1:0),dom:null,stan:ce.stan};
     if(!naz.has(n))naz.set(n,c);const mb=/^(.+) bez ([a-z]+)$/.exec(n);if(mb)bezy.set(mb[1],stem(mb[2]));let k=0,po=0;
     const N=slowa(gl);if(N.length>1&&N.length<9&&N.some(r=>/^(we?|na|u|do|po|przed|przy|ze?|od)$/.test(r)||WYP.test(r)||JADL.test(r))){const w=N.map(r=>r.length<3?r:stem(r)),x=cale.get(w[0]);x?x.push(w):cale.set(w[0],[w])}
     let bez=0;const add=(r,kara,rdzen)=>{const s=stem(r),x={c,k:k++,r,kara,rdzen,bez};c.P+=kara;post.has(s)?post.get(s).push(x):post.set(s,[x])};
@@ -785,8 +788,8 @@ export function indeks(kandydaci){
       const s=stem(r),pierwsze=!k;if(pierwsze){glowy.add(r);c.kg=GLOWA.test(s)?.12:.4}
       add(r,s==='drobiow'?.06:LEKKIE.test(s)||r.length<2?.03:ZMIENIA.test(s)&&!(f.rc&&SMAK.test(s))?.4:pierwsze?c.kg:po?f.rc?.08:.16:.12,!po||LEKKIE.test(s)?1:0);bez=false}
     for(const p of n.match(/\([^)]*\)/g)||[])for(const r of slowa(p))if(!PRZYIM.test(r)&&r.length>2)add(r,.01,0);
-    for(const[re,ss,k=0,kara=c.kg]of INACZEJ)if(re.test(gl))for(const s of ss)(post.get(s)||post.set(s,[]).get(s)).push({c,k,r:s,kara,rdzen:1});
-    for(const[s,re]of DOM)if(re.test(gl))(c.dom||(c.dom=[])).push(s);
+    for(const[,ss,k=0,kara=c.kg]of ce.ina)for(const s of ss)(post.get(s)||post.set(s,[]).get(s)).push({c,k,r:s,kara,rdzen:1});
+    if(ce.dom.length)c.dom=[...ce.dom];
     if(c.stan&&!f.rc){const rod=rodzaj(n);rody.has(rod)?rody.get(rod).push(c):rody.set(rod,[c])}});
   const rzecz=new Set([...glowy].filter(g=>!/^(czekoladowe|grzane|bita|czarne|czerwone|suszon[ae]|weganski|zrazowa|kruche|krwawa|mloda|modra|biala|ptasie|wsciekly)$/.test(g)).map(stem));
   return{post,rody,naz,glowy,rzecz,cale,bezy,voc:[...post.keys()].filter(s=>s.length>=4)}}

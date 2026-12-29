@@ -20,6 +20,7 @@ import * as SZ from './ruch-sztanga.js?v=1.52.0';
 import {zegar} from './ruch-zegar.js?v=1.52.0';
 import * as STO from './ruch-stos.js?v=1.52.0';
 import './ruch-rekord.js?v=1.52.0';
+import './ruch-pyl.js?v=1.52.0';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.52.0';
 import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from '../core/paragon.js?v=1.52.0';
 import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.52.0';

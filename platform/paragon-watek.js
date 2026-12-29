@@ -10,10 +10,11 @@ function limit(maks){
     throw e||new RangeError('pamięć')};
   WebAssembly.Memory.prototype=M.prototype;
 }
+const naCzas=p=>{let t;return Promise.race([p,new Promise((_,nie)=>{t=setTimeout(()=>nie(new Error('cisza w sieci')),2e4)})]).finally(()=>clearTimeout(t))}; // 20 s bez jednego bajtu: sieć wisi
 async function pobierz(adres,bajty,postep){ // serwer kompresuje pliki, więc postęp z odebranych bajtów, nie z Content-Length
-  const r=await fetch(adres);if(!r.ok)throw new Error(adres+' '+r.status);
+  const r=await naCzas(fetch(adres));if(!r.ok)throw new Error(adres+' '+r.status);
   const o=new Uint8Array(bajty),c=r.body.getReader();let i=0;
-  for(;;){const{done,value}=await c.read();if(done)break;if(i+value.length>bajty)throw new Error('rozmiar '+adres);o.set(value,i);i+=value.length;postep(value.length)}
+  for(;;){const{done,value}=await naCzas(c.read());if(done)break;if(i+value.length>bajty)throw new Error('rozmiar '+adres);o.set(value,i);i+=value.length;postep(value.length)}
   if(i!==bajty)throw new Error('rozmiar '+adres);return o;
 }
 async function start({pliki,maks}){

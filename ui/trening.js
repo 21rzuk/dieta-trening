@@ -3,7 +3,7 @@
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
 import {S,wsorted} from '../core/state.js?v=1.54.0';
 import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.54.0';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.54.0';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,jp,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.54.0';
 import {label,prosto,setTxt} from '../core/plyty.js?v=1.54.0';
 import {albumOf,count} from './albumy.js?v=1.54.0';
 import {pas} from './pas.js?v=1.54.0';
@@ -38,8 +38,9 @@ const ser=n=>pl(n,'seria','serie','serii'),cw=n=>pl(n,'ćwiczenie','ćwiczenia',
 const tasma=(x,now)=>{const zr=doneWk(x.name);return x.d===now&&!zr?'Dziś':zr?'Zrobiony w tym tygodniu':missed().some(m=>m.id===x.id)?'Do nadrobienia z '+WDG[x.d]:x.d!=null?((x.d-now+7)%7===1?'Jutro':WDL[x.d]):'Następny w kolejce'};
 export const gryf=n=>BAR.test(n)&&!NOBAR.test(n),naGryf=e=>e.t&&e.t.w>=20&&BAR.test(e.name)&&!NOBAR.test(e.name);
 const swiezy=()=>!wsorted().some(w=>w.end&&!w.kind); // przed pierwszym treningiem wszystko jest pierwszy raz, więc pod ćwiczeniami nie ma o czym pisać
+const slowem=e=>{const m=/^\s*(\d+)\s*(?:[-–]\s*(\d+))?\s*$/.exec(e.reps),n=+e.sets||1;return m?`<i>${ser(n)} po</i>${m[1]}${m[2]?'–'+m[2]:''} <i>${jp(e.name)==='s'?'s':m[2]||m[1]!=='1'?'razy':'raz'}</i>`:esc(goalTxt(e.sets,e.reps))}; // „4 × 6–10” nic nie mówi komuś, kto idzie pierwszy raz
 export const wiersz=(e,t)=>{const s=ser(+e.sets||1); // opis klocka: nazwa, serie ze zmianą i cel na dziś
-  return t?{nazwa:label(e.name),pod:[s,t.why==='nowy'?'nowy ciężar, ile dasz radę':roz(e.name,t)].filter(Boolean).join(' · '),cel:tgso(e.name,t)}:{nazwa:label(e.name),pod:esc(prosto(e.name))||(swiezy()?'':'pierwszy raz'),cel:esc(goalTxt(e.sets,e.reps)),brak:1}};
+  return t?{nazwa:label(e.name),pod:[s,t.why==='nowy'?'nowy ciężar, ile dasz radę':roz(e.name,t)].filter(Boolean).join(' · '),cel:tgso(e.name,t)}:{nazwa:label(e.name),pod:esc(prosto(e.name))||(swiezy()?'':'pierwszy raz'),cel:swiezy()?slowem(e):esc(goalTxt(e.sets,e.reps)),brak:1}};
 export const szb=e=>`${sztanga(e.t.w)}<p>${esc(label(e.name))}: ${e.t.w>20?'na stronę <b>'+nb(kg((e.t.w-20)/2)+' kg')+'</b>':'sam gryf'}</p>`;
 function plakat(x,now,on,cicho,zr){ // on: rozwinięty klocek (jego ciężar stoi na sztandze), cicho: bez wjazdu krążków przy samych zmianach
   const E=x.ex.map(e=>({...e,t:cel(e)})),b=on!=null&&E[on]&&naGryf(E[on])?E[on]:E.find(naGryf),maja=new Set(x.ex.map(e=>nz(e.name)));

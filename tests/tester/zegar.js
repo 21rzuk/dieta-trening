@@ -13,9 +13,10 @@ module.exports=t0=>{
   window.Date=class Date extends D{constructor(...a){if(a.length)super(...a);else super(t0+teraz)}static now(){return t0+Math.floor(teraz)}};
   Object.defineProperty(Event.prototype,'timeStamp',{configurable:true,get(){let t=kiedy.get(this);if(t==null)kiedy.set(this,t=teraz);return t}});
   const konce=()=>{for(const a of document.getAnimations())try{a.finish()}catch(e){}}; // ruch na ekranie kończy się od razu; ten bez końca zostaje
+  let jedzie=0;
   // płynne przewijanie szłoby prawdziwym czasem: tu ekran stoi jeszcze 100 ms, a potem jest od razu na miejscu, więc szybkie drugie stuknięcie trafia w stary widok, jak w telefonie
-  for(const[o,k]of[[Element.prototype,'scrollIntoView'],[Element.prototype,'scrollTo'],[Element.prototype,'scrollBy'],[window,'scrollTo'],[window,'scrollBy']]){const f=o[k];o[k]=function(a,...r){if(!a||a.behavior!=='smooth')return f.call(this,a,...r);dodaj(()=>f.call(this,{...a,behavior:'instant'}),100,[])}}
-  window.__Z={czekaj:ms=>new Promise(r=>st(r,ms)),async idz(ms){const cel=teraz+ms;
+  for(const[o,k]of[[Element.prototype,'scrollIntoView'],[Element.prototype,'scrollTo'],[Element.prototype,'scrollBy'],[window,'scrollTo'],[window,'scrollBy']]){const f=o[k];o[k]=function(a,...r){if(!a||a.behavior!=='smooth')return f.call(this,a,...r);jedzie++;dodaj(()=>{jedzie--;f.call(this,{...a,behavior:'instant'})},100,[])}}
+  window.__Z={jedzie:()=>jedzie>0,czekaj:ms=>new Promise(r=>st(r,ms)),async idz(ms){const cel=teraz+ms;
     for(;;){let n=0,x;for(const[k,y]of L)if(y.t<=cel&&(!x||y.t<x.t)){n=k;x=y}if(!x)break;teraz=Math.max(teraz,x.t);if(x.co)x.t+=x.co;else L.delete(n);try{x.f(...x.a)}catch(e){reportError(e)}await oddech()}
     teraz=cel;await oddech();konce();await oddech()}};
 };

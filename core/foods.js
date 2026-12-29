@@ -1,9 +1,10 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu). Bez DOM. */
-import {dshort,num,nz,pd,r,r1,same,shift,today} from './util.js?v=1.51.1';
-import {S} from './state.js?v=1.51.1';
-import {PODST,JEDN} from './podstawowe.js?v=1.51.1';
-import {DANIA} from './dania.js?v=1.51.1';
+import {dshort,mala,num,nz,pd,r,r1,same,shift,today,zPamiecia} from './util.js?v=1.52.0';
+import {S} from './state.js?v=1.52.0';
+import {PODST,JEDN} from './podstawowe.js?v=1.52.0';
+import {DANIA} from './dania.js?v=1.52.0';
+import {SWIAT} from './swiat.js?v=1.52.0';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -53,11 +54,13 @@ Makaron ugotowany|150|5.5|0.9|30|250
 Makaron pełnoziarnisty suchy|345|14|2.5|62|100
 Ziemniaki|77|2|0.1|17|250
 Bataty|86|1.6|0.1|20|200
-Frytki pieczone|250|3.5|11|33|150
+Frytki|225|2.5|14.1|23.2|150
+Frytki pieczone|168|2.7|5.2|28.7|150
 Płatki owsiane|370|13|7|60|60
 Musli|380|10|8|64|50
 Płatki kukurydziane|375|7|1|84|40
 Chleb pszenny|260|8.5|1.5|52|35
+Chleb pszenno-razowy|228|6.4|1.6|43|35
 Chleb żytni|230|6|1.5|46|40
 Chleb pełnoziarnisty|245|9|3|42|40
 Bułka kajzerka|290|9|3|57|60
@@ -108,7 +111,8 @@ Baton proteinowy|370|33|12|30|60
 Czekolada gorzka 70%|580|8|42|35|20
 Czekolada mleczna|535|7|30|59|20
 Miód|320|0.3|0|80|15
-Dżem|250|0.4|0.1|60|20
+Dżem|143|0.5|0.3|34.5|20
+Dżem morelowy|143|0.5|0.3|34.5|20
 Cukier|400|0|0|100|5
 Ketchup|100|1.2|0.2|23|20
 Majonez|680|1|75|2|15
@@ -204,7 +208,7 @@ Naleśniki z serem|190|8|6|26|200
 Pierogi z mięsem|210|10|7|27|300
 Barszcz czerwony|20|0.5|0.2|4|250
 Żurek z kiełbasą i jajkiem|75|3.5|4.5|5|400
-Gulasz wołowy|140|14|7|5|300
+Gulasz wołowy|115|12|5.2|5|300
 Spaghetti bolognese|150|7|5|19|350
 Kurczak z ryżem i warzywami|130|10|3|16|400
 Sałatka jarzynowa|160|2.5|12|10|150
@@ -438,13 +442,14 @@ Ogórek małosolny|12|0.7|0.1|2.2|80
 Młoda kapusta|25|1.3|0.1|5.8|150
 Kotlet sojowy suchy|321|49|1.4|20|25`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
 /* porcje domowe: [[etykieta, gramy], ...], np. [['szt.',118],['łyżka',15],['szklanka',250]]. Szukane po nazwie (nz), więc działają
-   też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE. */
+   też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE, a za nimi dania świata z USDA FNDDS (core/swiat.js). szuk: danie tylko do szukania; wpis zdaniem pozna je dopiero, gdy ktoś je zje. */
 const units=s=>s?s.split(';').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}):[];
 export const UNITS=new Map;
 for(const l of JEDN.split('\n')){const i=l.indexOf('|');UNITS.set(nz(l.slice(0,i)),units(l.slice(i+1)))}
 {const have=new Set(BASE.map(f=>nz(f.name)));
-  for(const l of DANIA.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}
-  for(const l of PODST.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);const u=units(a[6]);if(u.length)UNITS.set(k,u);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}}
+  for(const l of DANIA.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5],...(a[6]?{szuk:1}:{})})}
+  for(const l of PODST.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);const u=units(a[6]);if(u.length)UNITS.set(k,u);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}
+  for(const l of SWIAT.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5],szuk:1})}}
 export const unitsOf=name=>UNITS.get(nz(name))||[];
 /* te same produkty w posiłku: jeden wiersz ze sztukami; 2–4 sztuki jak stos kart, od 5 jeszcze liczba.
    W danych zostają osobne pozycje, więc sumy, kopie i „Jak wczoraj” działają jak dotąd. */
@@ -467,8 +472,8 @@ export const favId=name=>'f:'+nz(name).replace(/\s+/g,' ').trim();
 export const favOn=()=>Object.values(S.favs).filter(x=>x&&x.name&&!x.off);
 export const isFav=name=>{const x=S.favs[favId(name)];return!!(x&&!x.off)};
 export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęstsze w tym posiłku na górze), porcja z ostatniego razu albo ta zapisana przy gwiazdce
-  const ix=n=>{const i=rc.findIndex(y=>same(y.name,n));return i<0?1e9:i};
-  return favOn().map(x=>{const y=rc.find(y=>same(y.name,x.name));return{...x,src:'ulubione',fav:1,...(y?{g:y.g,rc:1}:{})}}).sort((a,b)=>ix(a.name)-ix(b.name)||a.name.localeCompare(b.name,'pl'))}
+  const M=new Map;rc.forEach((y,i)=>{const k=mala(y.name);if(!M.has(k))M.set(k,i)});const ix=n=>M.get(mala(n))??1e9;
+  return favOn().map(x=>{const y=rc[ix(x.name)];return{...x,src:'ulubione',fav:1,...(y?{g:y.g,rc:1}:{})}}).sort((a,b)=>ix(a.name)-ix(b.name)||a.name.localeCompare(b.name,'pl'))}
 /* ---------- posiłek jak ostatnio i podmiana składnika ----------
    Szablon posiłku: najnowszy wcześniejszy dzień, w którym ten posiłek coś miał, oraz najczęstszy inny skład z 14 dni (min. 2 razy).
    Podmiana: produkty z tej samej grupy (GRP, wzorce na nz(nazwa); wygrywa grupa, której słowo stoi w nazwie najwcześniej,
@@ -508,8 +513,8 @@ export const GRP=[
   ['odzywki',/odzywk|wpc|wpi|kazein|izolat|protein/]];
 export const MIX=/nugget|panier|po grecku|gyros|kanapk(?!ow)|(^| )wrap|hot ?dog|zapiekank|lunchbox|(^| )danie|curry|tikka|korma|teriyaki|slodko-kwasn|pad thai| z (ryzem|makaronem|ziemniak|warzyw|kasza|frytk|puree)| w sosie(?! (wlasn|pomidor))/;
 export const NOGRP=/przypraw|bulion|kostk|(^| )sol( |$)|pieprz|ocet|^(cynamon|kurkum|majeranek|oregano|kmin)|^(imbir|papryka|czosnek|chili).*(mielon|granul)/;
-export const grpAt=n=>{const s=nz(n).replace(/(^|[ (])do \S+/g,' ');if(NOGRP.test(s))return['',1e9];if(MIX.test(s))return['dania',0]; // [grupa, miejsce w nazwie]
-  let g='',bi=1e9;for(const[k,re]of GRP){const m=re.exec(s);if(m&&m.index<bi){bi=m.index;g=k}}return[g==='owoce'&&/suszon/.test(s)?'suszone':g,bi]};
+export const grpAt=zPamiecia(n=>{const s=nz(n).replace(/(^|[ (])do \S+/g,' ');if(NOGRP.test(s))return['',1e9];if(MIX.test(s))return['dania',0]; // [grupa, miejsce w nazwie]
+  let g='',bi=1e9;for(const[k,re]of GRP){const m=re.exec(s);if(m&&m.index<bi){bi=m.index;g=k}}return[g==='owoce'&&/suszon/.test(s)?'suszone':g,bi]});
 export const grp=n=>grpAt(n)[0];
 export const stt=n=>{const s=nz(n);return/such/.test(s)?1:/ugotow|gotowan|pieczon|smazon|grillow|duszon|owsiank|jajeczn|omlet/.test(s)?2:/surow/.test(s)?3
   :/wedzon|w oleju|w sosie (wlasn|pomidor)|z puszki|w puszce|konserw|w zalewie|marynow|kiszon/.test(s)?4:0};

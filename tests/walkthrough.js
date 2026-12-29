@@ -175,10 +175,10 @@ ok((await p.locator('input[data-f=w]').first().inputValue())==='100'&&(await p.l
 await p.locator('[data-a=exMenu][data-e="0"]').click();ok(nb0(await p.locator('#sheet [data-a=exHold]').textContent())==='Trzymaj ciężar: tak','menu pokazuje włączone trzymanie ciężaru');await tap('#sheet [data-a=exHold]');await p.waitForTimeout(150);
 ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5'&&await p.evaluate(()=>Object.keys(JSON.parse(localStorage['fit.v1']).settings.hold||{}).length)===0,'Trzymaj ciężar wyłączone: cel znowu 102,5 kg × 5');
 const nb=s=>s.replace(/\u00a0/g,' '),wu=async()=>nb(await p.locator('#wu0').textContent()),setRow=i=>p.locator('.sk').nth(i);
-ok(await p.locator('#wu0').isVisible()&&await wu()==='Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2.'&&/41,25 kg na stronę \(25 \+ 15 \+ 1,25\)/.test(await p.locator('.sztg').getAttribute('aria-label')),'pod ławką rozgrzewka i ciężar na stronę gryfu (102,5 kg)');
+ok(await p.locator('#wu0').isVisible()&&await wu()==='Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).','pod ławką rozgrzewka i ciężar na stronę gryfu (102,5 kg)');
 ok(await p.locator('.set.nx').count()===1&&await setRow(0).evaluate(e=>e.classList.contains('on')),'następna seria do zrobienia jest wyróżniona');
 await p.locator('input[data-f=w]').fill('105');
-ok(nb((await p.locator('.sk [data-p=w]').allTextContents()).join())==='105 kg,105 kg,105 kg,105 kg'&&/42,5 kg na stronę \(25 \+ 15 \+ 2,5\)/.test(await p.locator('.sztg').getAttribute('aria-label')),'zmiana ciężaru w pierwszej serii przechodzi na kolejne i przelicza rozgrzewkę');
+ok(nb((await p.locator('.sk [data-p=w]').allTextContents()).join())==='105 kg,105 kg,105 kg,105 kg'&&(await wu()).endsWith('Na stronę gryfu: 42,5 kg (25 + 15 + 2,5).'),'zmiana ciężaru w pierwszej serii przechodzi na kolejne i przelicza rozgrzewkę');
 await p.locator('[data-a=tick]').click();ok(await setRow(1).evaluate(e=>e.classList.contains('on'))&&!(await setRow(0).evaluate(e=>e.classList.contains('on'))),'po odhaczeniu wyróżniona jest kolejna seria');
 await p.evaluate(()=>localStorage.setItem('fit.rest',String(Date.now()-7000)));await p.reload();await p.waitForTimeout(1300);
 ok(await p.locator('#rest.end').isVisible()&&(await p.locator('#restl').textContent())==='Koniec przerwy'&&/^\+0:(0[7-9]|1\d)$/.test(await p.locator('#restt').textContent()),'po przerwie pasek mówi, że to koniec, i liczy czas ponad przerwę');await shot('12b-rest-end');

@@ -1,14 +1,14 @@
 {
- "wersja": "1.41.0",
+ "wersja": "1.51.1",
  "liczby": {
   "blad": 0,
-  "niewygoda": 15,
-  "drobiazg": 2
+  "niewygoda": 17,
+  "drobiazg": 3
  },
  "czasy": {
   "start-skrot": 1,
   "produkt": 7,
-  "jak-wczoraj": 1,
+  "jak-wczoraj": 2,
   "caly-dzien": 1,
   "rano": 2,
   "ostatnio": 2,
@@ -18,29 +18,32 @@
   "waga": 1,
   "seria": 2,
   "caly-trening": 6,
-  "koniec": 1,
+  "koniec": 2,
   "plan": 7,
   "basen": 2,
-  "zakupy": 2,
+  "zakupy": 3,
   "kopia": 3
  },
  "klucze": [
   "dlugie-przewijanie|div.top",
-  "dluzej-niz-bylo|basen",
-  "komunikat-przeszkadza|rano",
-  "komunikat-zaslania|[swapTo]",
-  "komunikat-zaslania|[zpAlt]",
-  "martwe|[pas-n.gr k=st]",
+  "drobny-tekst|i.kup",
+  "komunikat-zaslania|[wipeAsk]",
   "martwe|[pas-n.gr k=zd]",
   "martwe|[pas-n.gr k=zk]",
   "martwe|[pas-n.gr k=zkd]",
-  "pod-klawiatura|[aiSave]",
-  "pod-klawiatura|[calcSave]",
-  "przycisk-pod-krawedzia|[zdAdd]",
+  "schowane-pod-pulpitem|[add]",
+  "schowane-pod-pulpitem|[editItem]",
+  "schowane-pod-pulpitem|[exAdd]",
+  "schowane-pod-pulpitem|[exOtw]",
+  "schowane-pod-pulpitem|[pop]",
+  "schowane-pod-pulpitem|[stWaga]",
+  "schowane-pod-pulpitem|[zak]",
   "sciana-tekstu|p.cap",
+  "slaby-kontrast|[tickAll]",
   "slaby-kontrast|i",
   "uciety-tekst|b",
   "wychodzi-poza-ekran|[trSel]",
+  "wychodzi-poza-ekran|small",
   "za-duzo-stukniec|basen"
  ],
  "ekrany": {
@@ -93,39 +96,57 @@
    "saveS"
   ],
   "Arkusz: Cel z Twoich wpisów": [
+   "cel g=masa",
+   "cel g=red",
+   "cel g=utrz",
    "close",
    "poczOk v=0",
-   "poczOk v=1"
+   "poczOk v=1",
+   "propNie"
   ],
   "Arkusz: Co nowego": [
    "close",
+   "nwGo k=cardio",
    "nwGo k=cel",
+   "nwGo k=dni",
+   "nwGo k=dokoncz",
    "nwGo k=etykieta",
    "nwGo k=historia",
    "nwGo k=jezyk",
    "nwGo k=karta",
    "nwGo k=kciuk",
+   "nwGo k=kuchnia",
    "nwGo k=liczby",
    "nwGo k=lista",
    "nwGo k=lodowka",
    "nwGo k=mail",
    "nwGo k=menu",
    "nwGo k=miejsca",
+   "nwGo k=mow",
+   "nwGo k=oko",
    "nwGo k=palec",
    "nwGo k=paragon",
+   "nwGo k=piec",
    "nwGo k=plan",
    "nwGo k=plyty",
    "nwGo k=podaj",
    "nwGo k=porcje",
    "nwGo k=pulpit",
+   "nwGo k=rece",
+   "nwGo k=resztki",
    "nwGo k=ruchomy",
    "nwGo k=sedzia",
    "nwGo k=sila",
+   "nwGo k=slady",
    "nwGo k=stol",
+   "nwGo k=superseria",
    "nwGo k=trening",
+   "nwGo k=trmow",
    "nwGo k=wlasny",
    "nwGo k=zamowienie",
    "nwGo k=zdanie",
+   "nwGo k=zwin",
+   "nwGo k=zwykle",
    "nwSt g=dieta",
    "nwSt g=trening",
    "settings"
@@ -133,28 +154,24 @@
   "Arkusz: Dane": [
    "backup",
    "close",
+   "hsDel",
    "hsNew",
    "imp",
+   "prvAsk",
    "settings",
    "wipeAsk"
   ],
   "Arkusz: Dieta": [
    "close",
-   "promoOff",
-   "promoOn",
-   "promos",
    "setGoal",
-   "settings"
-  ],
-  "Arkusz: Dla zaawansowanych": [
-   "aiOn",
-   "close",
-   "settings s=info",
-   "settings s=uwagi"
+   "settings",
+   "settings s=slady"
   ],
   "Arkusz: Dodaj": [
    "#kin",
    "#q",
+   "#q b=pizza",
+   "#q b=ser",
    "close",
    "kcDod",
    "kcInna",
@@ -165,13 +182,19 @@
    "pas-n.gr k=kk",
    "pas-n.gr k=zd",
    "pick",
+   "prop j=0 m=0",
+   "prop j=0 m=1",
+   "prop j=0 m=2",
+   "prop j=1 m=2 z=lod",
    "quick",
    "skan",
    "stol t=wesele",
    "stol t=wigilia",
    "zdAdd",
    "zdAlt",
-   "zdDel"
+   "zdDel",
+   "zdIn",
+   "zdNa"
   ],
   "Arkusz: Dodaj do": [
    "#ec",
@@ -197,12 +220,29 @@
   "Arkusz: Dodaj ćwiczenie": [
    "#xn",
    "close",
+   "ewWez",
    "exCzS",
    "exQuick",
    "exSave",
    "klKon",
    "klPick",
    "klWpis"
+  ],
+  "Arkusz: Dzień z telefonu": [
+   "close",
+   "settings",
+   "slady"
+  ],
+  "Arkusz: Dziś": [
+   "#q",
+   "close",
+   "newFood",
+   "pas-n.gr k=zd",
+   "skan",
+   "zdAdd",
+   "zdAlt",
+   "zdDel",
+   "zdIn"
   ],
   "Arkusz: Gotowe plany": [
    "addPack",
@@ -217,10 +257,6 @@
    "hsPl",
    "hsSave",
    "summary"
-  ],
-  "Arkusz: Historia jest w Szlifie": [
-   "close",
-   "hsUndo"
   ],
   "Arkusz: Historia treningów": [
    "close",
@@ -238,19 +274,13 @@
    "idz",
    "revOk",
    "revWait",
-   "wagaA",
-   "zak"
-  ],
-  "Arkusz: Makro ze zdjęcia": [
-   "#aik",
-   "#aim",
-   "aiSave",
-   "close",
-   "settings s=zaaw"
+   "wagaA"
   ],
   "Arkusz: Na pewno": [
    "close",
    "saveW",
+   "tickNo",
+   "tickOk",
    "wagaA v=120"
   ],
   "Arkusz: Nazwa i dzień": [
@@ -299,7 +329,6 @@
    "zpRep",
    "zpRep n=5-8",
    "zpRep n=6",
-   "zpRep n=8",
    "zpRep n=max",
    "zpSave",
    "zpSer",
@@ -312,7 +341,7 @@
    "ob",
    "privacy",
    "settings",
-   "settings s=zaaw",
+   "settings s=uwagi",
    "upCheckNow"
   ],
   "Arkusz: Polityka prywatności": [
@@ -321,6 +350,10 @@
   ],
   "Arkusz: Popraw": [
    "close",
+   "ewCw",
+   "ewOk",
+   "ewSer",
+   "ewSil",
    "input",
    "saveEW"
   ],
@@ -362,6 +395,10 @@
    "swapTo",
    "wlEdit"
   ],
+  "Arkusz: Powiedz trening": [
+   "#tzq",
+   "close"
+  ],
   "Arkusz: Powitanie": [
    "#pod",
    "close",
@@ -383,13 +420,11 @@
    "pgSet",
    "prog"
   ],
-  "Arkusz: Promocje": [
+  "Arkusz: Przywrócić wpisy?": [
+   "backup",
    "close",
-   "promoOff",
-   "promos",
-   "promos f=all",
-   "promos f=bialko",
-   "promos f=dla"
+   "prvGo",
+   "settings s=dane"
   ],
   "Arkusz: Skanuj": [
    "#code",
@@ -400,7 +435,6 @@
    "close",
    "codeGo",
    "newFood",
-   "parBack",
    "parGo",
    "parPaste",
    "podajJ",
@@ -409,30 +443,27 @@
    "skan k=paragon",
    "summary"
   ],
-  "Arkusz: Sprawdź zakupy": [
-   "close",
-   "parAdd",
-   "parFind",
-   "parOpen",
-   "parPom",
-   "parSet",
-   "parSet j=-1",
-   "skan k=paragon"
-  ],
   "Arkusz: Strona na uwagi": [
    "#uwadr",
    "close",
-   "settings s=zaaw",
+   "settings s=info",
    "uwZap"
   ],
   "Arkusz: Stół": [
    "close",
-   "stGot",
    "stInne",
    "stPlus",
    "stSzuk",
    "stTal",
    "stTroche"
+  ],
+  "Arkusz: Superseria": [
+   "#xn",
+   "close",
+   "exCzS",
+   "ssInne",
+   "ssWez",
+   "ssZ"
   ],
   "Arkusz: Teksty licencji": [
    "close",
@@ -440,9 +471,11 @@
   ],
   "Arkusz: Trening zapisany": [
    "close",
+   "editW",
    "grajP",
    "nauX k=k",
    "nauX k=p",
+   "nieSil",
    "wUndo",
    "zPlanu",
    "zPlanuX"
@@ -472,13 +505,6 @@
    "close",
    "impGo"
   ],
-  "Arkusz: Wynik": [
-   "ai",
-   "aiAdd",
-   "aiDrop",
-   "close",
-   "input.gin"
-  ],
   "Arkusz: Własny produkt": [
    "#ec",
    "#ef",
@@ -501,21 +527,11 @@
    "nstep t=ep",
    "wlMak"
   ],
-  "Arkusz: Z paragonu": [
-   "#q",
-   "close",
-   "newFood",
-   "online",
-   "parBack2",
-   "pick",
-   "skan"
-  ],
   "Arkusz: Zakupy": [
    "#zkq",
    "close",
    "pas-n.gr k=zk",
    "pas-n.gr k=zkd",
-   "promos",
    "zkDop",
    "zkOd",
    "zkOk",
@@ -533,13 +549,8 @@
    "newFood",
    "online",
    "pick",
+   "quick",
    "skan"
-  ],
-  "Arkusz: Zdjęcie lub opis": [
-   "#aif",
-   "#ait",
-   "aiGo",
-   "close"
   ],
   "Arkusz: [editW]": [
    "close",
@@ -571,11 +582,8 @@
    "pas-n.gr k=st",
    "pas-n.gr k=zk",
    "pas-n.gr k=zkd",
-   "promos",
    "stGot",
    "stInne",
-   "stPlus",
-   "stSzuk",
    "stTal",
    "stZdej",
    "zkDop",
@@ -587,9 +595,12 @@
    "close",
    "exHold",
    "exNote",
-   "exSwap"
+   "exSwap",
+   "sedz",
+   "ssOt"
   ],
   "Dieta": [
+   "#okf",
    "add",
    "backup",
    "basX",
@@ -597,6 +608,7 @@
    "button.pzp",
    "button.pzp s=-1",
    "cQuick",
+   "celP",
    "dkSel k=basen",
    "dkSel k=cel",
    "dkSel k=kopia",
@@ -608,6 +620,7 @@
    "dkSel k=zak",
    "editItem",
    "kal",
+   "mow",
    "nagLater",
    "nowe",
    "nwEnd",
@@ -622,21 +635,20 @@
    "pop j=4",
    "pop j=5",
    "pop j=6",
-   "prop",
    "prop m=d",
-   "prop z=lod",
    "prz-n",
    "prz-n.ot",
-   "prz-n.tu",
+   "restAdd",
+   "restSkip",
    "setGoal",
    "settings",
    "stWaga",
-   "stol",
    "tab t=dieta",
    "tab t=trening",
    "today",
    "wSame",
-   "wagaA"
+   "wagaA",
+   "zak"
   ],
   "Sędzia": [
    "button s=gl",
@@ -646,17 +658,25 @@
    "input"
   ],
   "Trening": [
+   "#okf",
+   "addPack",
+   "backup",
    "button",
    "button.klu",
    "cQuick",
    "cardio",
    "editR",
+   "exAdd",
+   "exOtw",
+   "finish",
    "histAll",
+   "hsNew",
    "klAdd",
    "klDel",
    "klInne",
    "klOpen",
    "klZam",
+   "nagLater",
    "nowe",
    "nwEnd",
    "nwGo",
@@ -667,16 +687,23 @@
    "pas-n.gr k=min",
    "prog",
    "progAll",
+   "restAdd",
+   "restSkip",
    "settings",
    "showW",
+   "ssOt",
+   "ssX",
    "start",
    "start id",
    "tab t=dieta",
    "tab t=trening",
    "trPlus",
-   "trSel"
+   "trSel",
+   "tzMow",
+   "zpNew"
   ],
   "Trening (w trakcie)": [
+   "#okf",
    "button",
    "exAdd",
    "exMenu",

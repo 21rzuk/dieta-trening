@@ -47,5 +47,8 @@ await krok('krążki',async()=>{if(await gdzie('[data-a=tickAll]'))await tap('[d
   await suw(q.x+q.w*.5,q.y+q.h*.7,q.x+q.w*.5,q.y+q.h*.7+160,250);await sleep(900);ok((await ark()).on,'pociągnięcie krążka w dół nie zamyka podsumowania');
   await tap('#sheet .sbar [data-a=close]',0,{po:200,wid:false});ok(await zamk(),'„Gotowe” zamyka')});
 await G.bledy()};
-await P.palec.jest(600000);await P.strona.jest(240000);await P.serwuj(GALAZ);await calosc();
+await P.palec.jest(600000);await P.strona.jest(240000);await P.serwuj(GALAZ);
+// nowo utworzony telefon długo nie oddaje dotyku stronie: stukamy w puste miejsce, aż dojdzie trzy razy z rzędu
+await G.laduj();await js(()=>{window.__d=[];addEventListener('touchstart',e=>__d.push([Math.round(e.touches[0].clientX),Math.round(e.touches[0].clientY)]),true)});let pod=0;for(let i=0;i<60&&pod<3;i++){const t=Date.now();let d=[];try{await js(()=>{__d.length=0});await G.xy(30,120);await sleep(700);d=await js(()=>__d)}catch(e){d=[String(e).slice(0,120)]}pod=d.length===1&&Array.isArray(d[0])?pod+1:0;if(i%5===0||pod===1)log('# rozgrzewka',i,d,Date.now()-t+' ms');if(!pod)await sleep(4000)}log('# dotyk '+(pod>=3?'działa':'NIE DOCHODZI'));if(pod<3){log((await P.pilot('drzewo',{},60000)||'').slice(0,1500));await shot('bez-dotyku');return}
+await calosc();
 log('# RAZEM '+(ile-zle)+' z '+ile+(zle?', ŹLE: '+zle:''))};

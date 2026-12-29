@@ -18,6 +18,7 @@ import * as KR from './ruch-kropki.js?v=1.51.1';
 import * as LOT from './ruch-lot.js?v=1.51.1';
 import * as SZ from './ruch-sztanga.js?v=1.51.1';
 import {zegar} from './ruch-zegar.js?v=1.51.1';
+import * as STO from './ruch-stos.js?v=1.51.1';
 import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.51.1';
 import {dataZakupow,dodajKupione,kid,kupLista,kupione,pozycje,sprawdz,zrzut,termin} from '../core/paragon.js?v=1.51.1';
 import {MB,czytajZdjecie,kawalki,przygotuj,wPamieci} from '../platform/paragon-zdjecie.js?v=1.51.1';
@@ -276,11 +277,13 @@ function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętoś
   const ts=w.ex.filter(e=>e.tr!=null&&e.sets.some(s=>!s.p)).map(e=>{const x=work(e);return{e,x,ok:!!x&&hitT(x,e,ld(e.name)||0)&&!sily(w,e.name)}}),miss=ts.filter(t=>!t.ok);
   const prev=wsorted().find(x=>x.end&&x.id!==w.id&&!x.imp&&!x.kind&&same(x.name,w.name)&&x.start<w.start),pv=prev&&prev.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0);
   const cmp=pv>0&&vol>0?' Objętość '+(vol>=pv?'+':'−')+Math.abs(r((vol/pv-1)*100))+'% względem poprzedniego treningu '+esc(w.name)+' ('+dshort(prev.date)+').':'';
-  sheet('Trening zapisany',`<div class="card"><div class="stat${bezC?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div><div><b class="num">${r(vol).toLocaleString('pl')}</b><span>kg objętości</span></div></div><p class="cap">W tym tygodniu ${pl(wk,'trening','treningi','treningów')}${plan?' z '+plan+' w planie':''}.${nx?' Następny: '+esc(nx)+'.':''}${cmp}</p></div>`+restaT(w)+naukaT(w)+
+  sheet('Trening zapisany',(vol>0?STO.stosHtml(esc(w.id),vol):'')+`<div class="card"><div class="stat${bezC||vol>0?'':' s3'}">${bezC?'':`<div><b class="num">${min}</b><span>min</span></div>`}<div><b class="num">${sets}</b><span>${pl(sets,'seria','serie','serii').replace(/^\d+ /,'')}</span></div>${vol>0?'':'<div><b class="num">0</b><span>kg objętości</span></div>'}</div><p class="cap">W tym tygodniu ${pl(wk,'trening','treningi','treningów')}${plan?' z '+plan+' w planie':''}.${nx?' Następny: '+esc(nx)+'.':''}${cmp}</p></div>`+restaT(w)+naukaT(w)+
     (ts.length?`<div class="card" style="margin-top:10px"><div class="row"><div>Cele na dziś<small>${miss.length?'Gdzie nie wyszło, następnym razem ten sam cel.':'Następnym razem idą w górę.'}</small></div><b class="num" style="font-size:28px">${ts.length-miss.length}/${ts.length}</b></div>${miss.map(t=>`<div class="row"><div>${esc(t.e.name)}<small>cel ${tgo(t.e.name,{w:t.e.tw,r:t.e.tr,why:t.e.why})}, ${sily(w,t.e.name)?'zabrakło sił':'zrobione '+(t.x?tg(t.e.name,t.x.w,t.x.r):'nic')}</small></div></div>`).join('')}</div>`:'')+
     (prs.length?`<div class="card" style="margin-top:10px">${prs.map(e=>`<div class="row"><div>Nowy rekord<small>${esc(e.name)}</small></div>${e.top?`<b>${esc(setTxt(e.name,e.top.w,e.top.r))}</b>`:''}</div>`).join('')}</div>`:'')+
     (al?`<h3 class="fh" style="margin-top:20px">Płyta z tego treningu</h3>${PLY.big(al,1)}`:'')+
-    `<button class="btn wide" style="margin-top:14px" data-a="close">Gotowe</button><button class="btn ghost wide" data-a="wUndo">Wróć do treningu</button>`)}
+    `<button class="btn wide" style="margin-top:14px" data-a="close">Gotowe</button><button class="btn ghost wide" data-a="wUndo">Wróć do treningu</button>`);
+  const rk=new Set;for(const e of w.ex){const b=best(e.name,w.id),m=Math.max(0,...e.sets.map(s=>e1(num(s.w),num(s.r))));if(b>0&&m>b+.01)rk.add(e.sets.find(s=>e1(num(s.w),num(s.r))===m))}
+  if(vol>0)STO.stos(w.id,w.ex.flatMap(e=>e.sets.map(s=>({w:num(s.w),r:num(s.r),rek:rk.has(s)}))))}
 /* „Reszta jak w planie”: po Zakończ serie nieodhaczone, ale z kompletem liczb, wchodzą jednym stuknięciem. Dostają s.p, więc są w historii i kalendarzu,
    a celu nie podnoszą i rekordu nie robią (core/trening.js, zasada 9). wCaly: trening sprzed zakończenia, z którego się je bierze. */
 let wCaly=null;

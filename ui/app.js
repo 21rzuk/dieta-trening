@@ -536,6 +536,7 @@ const NWG={
   trmow(){NWG.kciuk();return'#v [data-a=tzMow]'},
   cardio(){return NWG.trmow()},
   ssmow(){return NWG.trmow()},
+  inaczej(){return NWG.trmow()},
   dania(x){return NWG.stol(x)},
   zwykle(x){return NWG.zdanie(x)},
   resztki(x){return NWG.zdanie(x)},

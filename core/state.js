@@ -2,7 +2,7 @@
    inne moduły dostają S jako żywe powiązanie, więc zawsze widzą aktualny stan. Bez DOM. */
 import {wJezyku} from './jezyk.js?v=1.53.0';
 import {dk} from './util.js?v=1.53.0';
-export const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski','Drugie śniadanie']; // numer stoi we wpisie (item.meal), więc nowe tylko na końcu; kolejność na ekranie daje kolej()
+export const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski'];
 export const DEF={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1};
 // Cele 0 = bez celu (od 1.17.0): nowa osoba bez profilu i bez własnego celu widzi tylko zjedzone kcal i białko.
 // Zapisane wcześniej cele (także dawne domyślne 2500/160/80/280) zostają, bo adopt bierze settings z zapisu.
@@ -25,10 +25,6 @@ export function adopt(o){if(!o||typeof o!=='object')return false;o=wJezyku(o);S=
   delete S.settings.promo; // przełącznik cen z gazetek z wersji do 1.47.0
   fixS();return true}
 export const day=(k,make)=>S.days[k]||(make?(S.days[k]={id:k,items:[]}):{items:[]});
-/* Drugie śniadanie (4) jest osobnym posiłkiem tylko u tego, kto je tak nazwał: w Ustawieniach (settings.ds 1) albo mówiąc „na drugie śniadanie banan”. Dzień, który ma już taki wpis, pokazuje go zawsze.
-   ds 0: ktoś je wyłączył, więc „drugie śniadanie” w zdaniu znów trafia do przekąsek. Bez ds nic się nie zmienia, dopóki ktoś go nie powie. */
-export const kolej=k=>[0,4,1,2,3].filter(m=>m<4||S.settings.ds||day(k).items.some(i=>i.meal===4));
-export const terazPos=(k,h)=>{const P=kolej(k).filter(m=>m!==3),je=m=>day(k).items.some(i=>i.meal===m),od=Math.max(1+P.map(je).lastIndexOf(true),P.indexOf(P.includes(4)?h<10?0:h<13?4:h<17?1:2:h<11?0:h<17?1:2));return P.slice(od)}; // posiłki, które jeszcze dziś przed kimś: po ostatnim wpisanym i nie wcześniejsze niż pora dnia
 export const tot=items=>items.reduce((a,i)=>(a.kcal+=i.kcal||0,a.p+=i.p||0,a.f+=i.f||0,a.c+=i.c||0,a),{kcal:0,p:0,f:0,c:0});
 export const wsorted=()=>Object.values(S.workouts).sort((a,b)=>b.start-a.start);
 export const active=()=>Object.values(S.workouts).find(w=>!w.end);

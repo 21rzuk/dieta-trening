@@ -832,3 +832,4 @@ pół woreczka kaszy gryczanej|150|190
 woreczek ryżu basmati|300|380
 150 g ryżu basmati|170|220
 150 g pęczaku|160|210
+puszka mleka kokosowego|730|850

@@ -200,7 +200,7 @@ if(await p.locator('.exz[data-e="1"]').count())await tap('.exz[data-e="1"]');awa
 // gdy wszystko zrobione: karta z Zakończ trening, a po ostatniej serii ekran sam do niej przewija
 await p.evaluate(()=>{const s=JSON.parse(localStorage['fit.v1']),a=Object.values(s.workouts).find(w=>!w.end);a.ex=a.ex.slice(0,1);localStorage['fit.v1']=JSON.stringify({...s,savedAt:Date.now()+1e9})});await p.reload();await p.waitForTimeout(600);
 ok(await p.locator('.fin').count()===1&&await p.locator('.set.nx').count()===0&&await p.locator('[data-a=finish]').count()===1,'wszystko zrobione: zamiast serii stoi jeden duży przycisk „Zakończ trening”');
-await tap('.exz[data-e="0"]');await tap('[data-a=tick][data-e="0"][data-s="3"]');ok(await p.locator('.fin').count()===0,'odznaczona seria chowa kartę końca');
+await tap('.exz[data-e="0"]');await tap('.sk[data-e="0"][data-s="3"]');await tap('[data-a=tick][data-e="0"][data-s="3"]');ok(await p.locator('.fin').count()===0,'odznaczona seria chowa kartę końca');
 await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(500);await tap('[data-a=tick][data-e="0"][data-s="3"]');await p.waitForTimeout(900);
 const fr=await p.locator('.fin').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight});ok(fr,'po ostatniej serii ekran przewija do Zakończ trening');await shot('12d-finish-card');
 await koniec();await tap('#sheet [data-a=close]');await p.waitForTimeout(400);await p.locator('[data-a=showW]').first().click();await tap('[data-a=delW]');await p.waitForTimeout(400);

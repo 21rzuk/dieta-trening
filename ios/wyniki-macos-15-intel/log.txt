@@ -1,7 +1,15 @@
-8.0 serwuję claude/nastepna c248f18
-8.0 nowa wersja: 1.53.0
-13.4 serwuję claude/wersja-1520 5408b40
-73.4 PRZERWANE Error: nie ma połączenia: palec
-    at Timeout._onTimeout (/Users/runner/work/dieta-trening/dieta-trening/ios/pilot.js:34:94)
-    at listOnTimeout (node:internal/timers:585:17)
-    at process.processTimers (node:internal/timers:521:7)
+744.4 serwuję claude/nastepna b3b012f
+744.6 nowa wersja: 1.53.0
+745.9 serwuję claude/wersja-1520 5408b40
+848.0 safari {"ikona":false,"ver":"1.52.0","nav":true,"skyr":false,"ctrl":true,"log":[]}
+978.5 wiecej: palec milczy: {"op":"znajdz","app":"com.apple.mobilesafari","r":"View More|More|Show More","ms":4}
+1043.1 drzewo wiecej: nie ma połączenia: palec
+1103.1 ekran: nie ma połączenia: palec
+1179.3 drzewo ekran: nie ma połączenia: palec
+1269.1 Error: nie ma: com.apple.mobilesafari Add to Home Screen
+1297.2 dodaj: nie ma: com.apple.mobilesafari Add
+1322.8 ikona []
+1322.9 PRZERWANE Error: ikona nie powstała
+    at module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:36:111)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /Users/runner/work/dieta-trening/dieta-trening/ios/pilot.js:51:81

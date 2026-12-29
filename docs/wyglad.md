@@ -8,4 +8,6 @@ Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji 
 
 `ui/ruch.js` to wspólny materiał: siatka kropek na `<canvas>`, litery z kropek i zdarzenia. Każdy ruch stoi w osobnym pliku `ui/ruch-*.js` i nie zna pozostałych, więc można go wyjąć: plik, import w `ui/app.js`, wiersz w `sw.js`, style w `index.html`, test `tests/ruch-*.js`. W spoczynku nic się nie liczy, a przy „Ogranicz ruch” wszystko stoi od razu w stanie końcowym.
 
+`ui/ruch-arkusz.js`: arkusz wjeżdża i daje się ściągnąć palcem w dół. Na iPhonie `preventDefault` musi paść od pierwszego ruchu w dół, inaczej system zabiera gest.
+
 Nowy ruch to osobny plik i osobny commit.

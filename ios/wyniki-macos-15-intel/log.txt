@@ -55,3 +55,14 @@ fatal: unable to access 'https://github.com/21rzuk/dieta-trening/': Could not re
 3893.9 WYNIK 5 | posiłek zdaniem | Error: strona się nie zgłasza
 3933.9 WYNIK 5 | duża baza | Error: strona się nie zgłasza
 3973.9 WYNIK 5 | nowa wersja bez sieci | PRZERWANE strona się nie zgłasza
+4036.5 --- 6. aktualizacja nowej wersji: urwana, potem brak sieci
+4040.0 serwuję claude/nastepna 6459012
+4080.5 telefon claude/nastepna {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.54.0":99},"baza":["2026-12-29"],"skaner":true}}
+4106.3 WYNIK 6 | otwarcie, plik urywany | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":20616}
+4118.4 pamięć {"dieta-trening-v2":{"kod":{"1.54.0":99},"baza":["2026-12-29"],"skaner":true},"szlif-w-drodze":{"kod":{"9.9.9":45},"baza":[],"skaner":false}}
+4146.5 WYNIK 6 | bez sieci | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":23556}
+4152.7 WYNIK 6 | posiłek zdaniem | jest po 5 ms
+4154.8 WYNIK 6 | duża baza | jest po 8 ms
+4188.7 WYNIK 6 | sieć wróciła | {"ikona":false,"ver":"1.54.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":22364}
+4254.9 WYNIK 6 | 9.9.9 | jest 9.9.9 po 66 s
+4254.9 WYNIK 6 | ui/app.js pobrany razy | [1,1]

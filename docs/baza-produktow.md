@@ -10,6 +10,8 @@ Szukanie przeszukuje po kolei: własne produkty i ostatnio jedzone rzeczy, wbudo
 
 Polskie dania domowe (ok. 150: zupy, obiady, pierogi i kluski, sałatki i surówki, śniadania, wypieki, napoje) są liczone z przepisów w `tools/dania.txt` (składniki w gramach z `BASE` i tabel USDA, uzysk po gotowaniu) przez `node tools/dania.js > core/dania.js`; dochodzą do `BASE` przed produktami z USDA.
 
+Kalorie i makro 122 rzeczy, które ludzie wpisują najczęściej, mają zapisane wartości do porównania w `tools/wzorce.txt`: tabele USDA (SR Legacy, FNDDS, Foundation) i mediana z etykiet polskich produktów w `produkty.txt`. `node tests/wartosci.js` pilnuje, żeby różnica była mniejsza niż 15% albo opisana w wierszu z `!` (`-v` wypisuje wszystkie porównania). Po zmianie liczby w `BASE`, przepisu w `tools/dania.txt` albo wyboru w `tools/usda-wybor.txt` trzeba wygenerować oba pliki od nowa, bo dania liczą się ze składników. Z książkowych tabel składu i z innych aplikacji nie wolno przepisywać. Samo „frytki” to osobna pozycja (225 kcal, wartość FNDDS dla frytek bez podanego sposobu), bo pieczone mają 168 kcal, a z baru 312.
+
 Danie z `szukaj` na końcu wiersza jest tylko w szukaniu: wpis zdaniem pozna je dopiero, gdy ktoś je zje. Inaczej „gorąca herbata” stawała się gorącą czekoladą, a „bułeczki z masłem” bułeczkami bao. W kodzie to `szuk: 1` w `BASE`, pomijane w `kandydaci()` (`core/zdanie.js`).
 
 Dania świata (curry, paella, samosa, sushi, koktajle) pochodzą z [USDA FNDDS 2021–2023](https://fdc.nal.usda.gov) (CC0), też tylko w szukaniu. Wybór i polskie nazwy są w `tools/fndds-wybor.txt`, a `tools/fndds.py` buduje z nich `core/swiat.js`:

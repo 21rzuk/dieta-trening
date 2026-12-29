@@ -150,7 +150,8 @@
 168555|Puree ziemniaczane z mlekiem i masłem
 168558|Ogórek konserwowy (koperkowy)
 169379|Ogórek kiszony
-168567|Pomidory suszone
+169384|Pomidory suszone
+168567|Pomidory suszone bez oleju
 169384|Pomidory suszone w oleju
 169094|Oliwki czarne
 169096|Oliwki zielone
@@ -484,6 +485,7 @@
 170170|Wiórki kokosowe
 168586|Wiórki kokosowe słodzone
 170173|Mleko kokosowe z puszki
+170173|Mleko kokosowe
 170172|Mleko kokosowe świeże
 170580|Śmietanka kokosowa
 170174|Woda kokosowa
@@ -952,7 +954,7 @@
 174184|Okoń słodkowodny surowy
 173678|Okoń surowy
 173679|Okoń pieczony
-171994|Makrela pieczona
+175120|Makrela pieczona
 175119|Makrela surowa
 175120|Makrela atlantycka pieczona
 175121|Makrela z puszki

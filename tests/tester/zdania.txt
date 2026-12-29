@@ -1,0 +1,2194 @@
+# Zdania do porównywania dwóch wersji (zdania.js, mozna.js): jak ludzie wpisują i mówią, co zjedli, także z literówkami, urwane i całe dni naraz. „⏎” to nowy wiersz.
+# Nie ma tu wyników: liczy się tylko to, czy nowa wersja czegoś nie gubi. Zdania z list testów (tests/*.txt) dobiera do tego samo narzędzie.
+bułka
+kajzerka
+masło
+ser żółty
+szynka
+kurczak
+pierś z kurczaka
+filet z kurczaka
+makaron
+ziemniaki
+kasza gryczana
+pomidor
+ogórek
+sałata
+marchewka
+cebula
+twaróg
+jogurt
+serek wiejski
+kawa z mlekiem
+biała kawa
+białą kawę
+mała czarna
+duża czarna
+słodka herbata
+herbata słodzona
+słodka bułka
+zapieksa
+frytasy
+cycki z kurczaka
+kurczak z rożna
+pałka z kurczaka
+kluchy
+pampuchy
+szagówki
+kiełbacha
+ogóras
+kaszka
+chińszczyzna
+kaszanka z grilla
+herbata
+owsianka
+płatki owsiane
+jajecznica
+parówki
+kiełbasa
+kabanos
+schabowy
+mielony
+pierogi
+rosół
+pomidorowa
+żurek
+burger
+frytki
+czekolada
+orzechy
+cukier
+ketchup
+majonez
+nutella
+masło orzechowe
+białko
+pierś z indyka
+mozzarella
+tortilla
+sernik
+chipsy
+hummus
+papryka
+truskawki
+sok pomarańczowy
+wafle ryżowe
+bagietka
+drożdżówka
+croissant
+śmietana
+boczek
+salami
+wołowina
+śledź
+makrela
+krewetki
+fasola
+ciecierzyca
+soczewica
+brokuł
+kalafior
+szpinak
+cukinia
+pieczarki
+kapusta
+buraki
+gruszka
+pomarańcza
+mandarynka
+winogrona
+borówki
+maliny
+ananas
+migdały
+granola
+naleśniki
+gołąbki
+kopytka
+spaghetti
+lasagne
+kotlet
+gulasz
+ogórkowa
+barszcz
+hot dog
+szarlotka
+ciastka
+wódka
+monster
+mandarynki
+kanapka
+bataty
+rukola
+parmezan
+mlekiem
+kurczaka
+serka wiejskiego
+twarogu
+jogurtu
+masła
+chleba
+bułkę
+szynki
+kanapkę z szynką
+jabłka
+pomidory
+ogórka
+parówka
+kurczak pierś
+pierś kurczaka
+chudy twaróg
+żółty ser
+biały ser
+gotowany ryż
+kluski
+kotlet z kurczaka
+pomidorowa z makaronem
+makaron z kurczakiem
+ryż z kurczakiem
+jajko sadzone
+jajko na twardo
+jajka sadzone
+jajko gotowane
+actimel
+piątnica skyr
+prince polo
+kinder bueno
+red bull
+ptasie mleczko
+grześki
+ziemniaków
+makaronu
+śmietany
+herbatę
+owsiankę
+kiełbasę
+łososia
+tuńczyka
+pizzę
+zupę pomidorową
+naleśnika
+frytek
+czekolady
+truskawek
+orzechów
+sałatkę grecką
+wiejski serek
+grecki jogurt
+czerwona papryka
+czerwone wino
+gorzka czekolada
+smażony kurczak
+pieczony łosoś
+żółtko
+jajko na miękko
+ruskie
+filet z indyka
+mięso mielone
+chleb razowy
+bułka grahamka
+masło extra
+danonki
+bounty
+sprite
+tymbark
+knoppers
+delicje
+prosciutto
+serek almette
+kurcz piers
+pier kur
+jog nat
+ser zol
+serek w
+twar chud
+mas orz
+kasz gry
+plat ow
+kurczk
+jajeczica
+jogut naturalny
+twarug
+mleoko
+bulka z serem
+schabwy
+ziemiaki
+nalesniki z dzemem
+platki sniadaniowe
+hotdog
+kurcz filet
+piers indyk
+jog grec
+sal greck
+sok pom
+kasz jag
+ser fet
+zup pom
+chl zyt
+bul kaj
+marchw
+brokul
+awokdao
+mozarella
+kechup
+majonz
+hamburger
+czipsy
+pierogi miesem
+cheesburger
+coca cola zero
+frytki mcdonald
+platki kukurydziane
+buleczka
+mandarynek
+gruszkę
+kapusty
+cukinię
+kaszy jaglanej
+kaszę mannę
+sera żółtego
+sera feta
+kefiru
+maślanki
+hummusu
+awokada
+pierogów ruskich
+gołąbka
+kotlety mielone
+schabowego
+piersi z kurczaka
+udko kurczaka
+rosołu
+barszczu
+zupka chińska
+rybę z frytkami
+dorsza
+płatków owsianych
+owsianka z bananem
+jajecznicę z boczkiem
+jajecznica z dwóch jajek
+jajko smażone
+omlety
+kanapki z serem
+bułeczki
+pączka
+drożdżówki
+czekoladki
+batonika
+lodów
+żelków
+chipsów
+krakersy
+paluszki
+soku pomarańczowego
+kawa latte
+energetyk
+izotonik
+proteiny
+odżywka
+kebaba
+hamburgera
+oliwek
+pomidorki
+rzodkiewki
+jogurtu greckiego
+serek homo
+wędlina
+truskawkę
+sos czosnkowy
+pierogi u babci
+obiad u mamy schabowy
+kawa w pracy
+pizza na mieście
+kebab na mieście
+rosół u babci
+kotlet domowy
+pierogi domowe
+domowy burger
+kanapka do pracy
+owsianka na śniadanie
+kurczak z wczoraj
+talerz zupy pomidorowej
+miska płatków
+duża kawa
+świeży ogórek
+sernik u cioci
+bigos od mamy
+herbata w pracy
+sushi na mieście
+żurek u teściowej
+zupa pomidorowa domowa
+domowe naleśniki
+sałatka na kolację
+jajecznica na śniadanie
+makaron na obiad
+gołąbki z wczoraj
+kubek herbaty
+małe piwo
+ciepłe mleko
+pyszny kebab
+pizza na wynos
+pizza z kolegami
+lody na spacerze
+pączek w biurze
+ciasto od sąsiadki
+baton mars
+baton snickers
+baton twix
+wafelek prince polo
+energetyk monster
+sok kubuś
+woda muszynianka
+jogurt activia
+chipsy lays
+jeszcze jabłko
+potem banan
+tylko kawa
+do tego jabłko
+normalna porcja spaghetti
+taki mały jogurt
+rano owsianka
+na kolację serek wiejski
+jogurt do picia
+czekolada deserowa
+szynka śniadaniowa
+płatki śniadaniowe
+coca cola
+deser czekoladowy
+kasza po góralsku
+po treningu banan
+w pracy owsianka
+na mieście kebab
+obiad u mamy
+zupa mamy
+pomidorowa z makaronem i kotlet schabowy
+rosół z makaronem i kurczakiem
+twarożek domowy
+moje ciasto
+zwykła bułka
+mam ochotę na pizzę
+Rano tylko kawa z mlekiem owsianym
+Zamówiłem pad thaia z kurczakiem i cola 0,33
+kanapka z almette
+bułka z almette
+bułka z almette 20 g
+dwie kanapki z almette
+kanapka z almette i kawa
+kanapka z almette i szynką
+kanapka z almette na pół i kawa
+pizza margherita, nie, pepperoni
+piwo, przepraszam, ciemne
+kawa z mlekiem 2%, nie, 3,2%
+zupa z makaronem, nie, pomidorowa
+piwo ciemne
+ciasto francuskie 100 g
+zupa domowa i chleb
+zupa domowa pomidorowa
+domowa zupa ogórkowa
+kotlet domowy mielony
+cały kotlet schabowy
+kotlet cały schabowy i ziemniaki
+sos domowy pomidorowy, makaron
+filet świeży z dorsza
+filet z dorsza świeży
+stek cały z frytkami
+krem domowy z dyni
+obiad jak zwykle, czyli kurczak z ryżem
+śniadanie jak zawsze czyli jajka i chleb
+zestaw z maka, czyli big mac i frytki
+surówka, czyli marchewka z jabłkiem
+sałatka, czyli sałata, pomidor i feta
+makaron z sosem, czyli bolognese
+obiad u mamy, czyli rosół i schabowy
+to co wczoraj czyli owsianka
+drugie danie, czyli kotlet i ziemniaki
+trzy pierogi, czyli prawie nic
+pół litra, czyli 500 ml soku
+kawa, czyli nic
+nic, czyli kawa
+kurczak, znaczy pierś z kurczaka 200 g
+sok, znaczy woda z sokiem
+woda, przepraszam, cola zero
+dwa jajka sadzone, przepraszam, jajecznica z dwóch jajek
+✗ dopisz wczoraj jabłko
+✗ dopisz do wczoraj jabłko i banana
+✗ zapomniałem wczoraj wpisać jogurtu
+✗ wczoraj w pracy kanapka z serem
+✗ na śniadanie wczoraj miałem jajecznicę, a dzisiaj owsiankę
+✗ dziś na obiad pizza z wczoraj
+✗ wczoraj ugotowany bigos i chleb
+✗ chleb pieczony wczoraj i masło
+✗ wczorajsza kolacja: pizza i cola
+✗ wczorajszy obiad to był schabowy z ziemniakami
+✗ kolacja z wczoraj: pizza i cola
+✗ w piątek na obiad ryba z frytkami
+✗ dwa dni temu na kolację pizza
+✗ trzy dni temu kebab
+✗ wczoraj na noc twaróg
+✗ w niedzielę na śniadanie jajecznica, na obiad rosół z makaronem i mielony z ziemniakami, a wieczorem kanapki z szynką
+✗ wczoraj burger, dziś rano kawa i rogalik
+✗ dziś rano kawa, wczoraj wieczorem wino
+✗ rano owsianka, wczoraj na kolację pizza
+wczoraj na kolację pizza
+wczoraj wieczorem pizza i piwo
+wczoraj rano jajecznica z trzech jajek
+wczoraj zjadłem jeszcze batona
+dopisz wczoraj jabłko
+dopisz do wczoraj jabłko i banana
+zapomniałem wczoraj wpisać jogurtu
+wczoraj w pracy kanapka z serem
+wczoraj u babci rosół i schabowy
+wczoraj po treningu odżywka białkowa
+wczoraj przed snem kefir
+wczoraj na śniadanie owsianka, na obiad schabowy z ziemniakami, na kolację dwie kanapki z szynką
+na śniadanie wczoraj miałem jajecznicę, a dzisiaj owsiankę
+dziś owsianka, wczoraj pizza
+wczoraj pizza a dzisiaj sałatka grecka
+pizza wczoraj na kolację
+w niedzielę u teściowej rosół, schabowy i sernik
+w sobotę wieczorem dwa piwa i chipsy
+w poniedziałek na obiad pierogi, we wtorek spaghetti
+przedwczoraj na kolację sushi
+wczoraj na obiad 700 kcal, na kolację 500
+wczoraj 2000 kcal
+wczoraj około 1800 kalorii
+dziś na obiad pizza z wczoraj
+zupa pomidorowa z niedzieli i chleb
+wczorajszy rosół i chleb
+wczorajsza pizza i cola
+wczoraj ugotowany bigos i chleb
+chleb pieczony wczoraj i masło
+wczorajsza kolacja: pizza i cola
+wczorajszy obiad to był schabowy z ziemniakami
+kolacja z wczoraj: pizza i cola
+w piątek na obiad ryba z frytkami
+dwa dni temu na kolację pizza
+trzy dni temu kebab
+wczoraj pół pizzy
+wczoraj 3 piwa
+wczoraj piwo 0,5 i orzeszki
+wczoraj 200 g kurczaka i ryż
+wczoraj o 20 pizza
+wczoraj o 19:30 kebab
+wczoraj koło 22 lody
+wczoraj na noc twaróg
+w niedzielę na śniadanie jajecznica, na obiad rosół z makaronem i mielony z ziemniakami, a wieczorem kanapki z szynką
+wczoraj wieczorem na mieście burger i frytki
+wczoraj burger, dziś rano kawa i rogalik
+dziś rano kawa, wczoraj wieczorem wino
+rano owsianka, wczoraj na kolację pizza
+kawa z mlekiem, a wczoraj zapomniałem o batonie
+wczoraj było ciasto u Kasi i kawa
+zjadłem wczoraj dwa jajka i chleb
+wczoraj, we wtorek, na obiad kebab
+wczoraj wypiłem dwie kawy i zjadłem drożdżówkę
+w zeszły piątek na kolację pizza
+wczoraj na obiad był kurczak z ryżem i brokułem, potem jabłko, a na kolację twaróg
+jajecznica, wczoraj kebab
+kebab był wczoraj, dziś owsianka
+wczoraj na podwieczorek ciasto
+wczoraj obiad u mamy: rosół, kotlet i kompot
+wczoraj lunch w pracy, ramen
+wczoraj śniadanie jak zwykle
+wczoraj to samo co dziś
+wczoraj na kolację to samo co na obiad
+jutro na śniadanie owsianka
+na jutro owsianka i banan
+✗ na noc twaróg
+✗ twaróg na noc
+✗ dopisz jabłko i banana
+✗ dodaj do śniadania banana
+✗ dopisz do obiadu kompot i sernik
+✗ dopisz do wczorajszego obiadu kompot
+✗ zapomniałem wpisać kawy i ciastka
+✗ zapomniałem dodać jabłka i banana
+✗ jutro na obiad kurczak z ryżem
+✗ pojutrze pizza
+✗ tydzień temu na obiad pizza
+✗ 2 dni temu pizza
+✗ w nocy lody
+✗ wczoraj pizza, piwo i lody, dzisiaj na razie tylko kawa
+✗ wtorek: na obiad ryż z kurczakiem
+✗ poniedziałek obiad pierogi
+✗ wczoraj wieczorem trzy kromki chleba z masłem i serem oraz herbata z cukrem
+na noc twaróg
+kazeina na noc
+twaróg na noc
+wieczorem twaróg na noc
+dodaj jabłko i banana
+dodaj dwa jajka i chleb
+wpisz banana i skyr
+dopisz jabłko i banana
+zapisz kawę z mlekiem i drożdżówkę
+dodaj do śniadania banana
+dopisz do obiadu kompot i sernik
+dopisz do wczorajszego obiadu kompot
+dodaj wczoraj do kolacji piwo
+zapomniałem wpisać kawy i ciastka
+zapomniałem dodać jabłka i banana
+nie wpisałem wczoraj kolacji: pizza i cola
+wczorajszy obiad
+zjadłem wczorajszy obiad
+wczorajsza kolacja
+na obiad wczorajsza kolacja
+resztki z wczoraj
+na śniadanie resztki pizzy z wczoraj i kawa
+jutro na obiad kurczak z ryżem
+pojutrze pizza
+tydzień temu na obiad pizza
+w nocy lody
+wczoraj w nocy kebab
+w weekend dwa piwa i pizza
+w święta karp i pierogi
+w wigilię barszcz i karp
+wieczorem wczoraj piwo i chipsy
+wczoraj: owsianka, schabowy, kanapki
+wczoraj śniadanie owsianka, obiad schabowy, kolacja kanapki z serem
+wczoraj pizza, piwo i lody, dzisiaj na razie tylko kawa
+w środę rosół
+środa: owsianka, schabowy, kanapki
+wtorek: na obiad ryż z kurczakiem
+poniedziałek obiad pierogi
+wczoraj na obiad pizza hawajska a dzisiaj na obiad pizza margherita
+wczoraj wieczorem trzy kromki chleba z masłem i serem oraz herbata z cukrem
+w sobotę i w niedzielę po dwa piwa
+wczoraj i dziś po bananie
+✗ na jutro kurczak z ryżem na obiad
+✗ jutro na śniadanie skyr i banan, na obiad makaron z pesto
+✗ kanapki na jutro do pracy
+✗ zrobiłem gulasz na jutro, a dziś jem kanapkę
+✗ jutro 2000 kcal
+wczorajszy obiad 700 kcal
+kolacja z niedzieli: rosół i chleb
+obiad z przedwczoraj, schabowy i ziemniaki
+środa obiad pierogi, wtorek kolacja kebab
+poniedziałek: owsianka i banan
+wtorek: śniadanie owsianka, obiad schabowy, kolacja twaróg
+trzy dni temu na śniadanie jajecznica, a przedwczoraj na obiad pizza
+na jutro kurczak z ryżem na obiad
+jutro na śniadanie skyr i banan, na obiad makaron z pesto
+kanapki na jutro do pracy
+zjadłem pół pizzy, reszta na jutro
+zrobiłem gulasz na jutro, a dziś jem kanapkę
+wczoraj zrobiona sałatka jarzynowa i chleb
+sałatka jarzynowa zrobiona wczoraj, chleb
+kupiony wczoraj sernik i kawa
+wczoraj kupiłem sernik i zjadłem dwa kawałki
+wczorajsze pierogi 200 g i kefir
+wczorajszy kurczak z ryżem
+pół wczorajszej pizzy i cola
+na śniadanie wczorajsza owsianka
+resztka wczorajszego gulaszu z kaszą
+dopisz do wczorajszej kolacji lampkę wina
+dodaj do wczoraj piwo i orzeszki
+zapomniałam o wczorajszym obiedzie: ryż z kurczakiem
+wczorajszy podwieczorek to było ciasto i kawa
+w tym tygodniu w poniedziałek pizza
+w ostatni piątek sushi i piwo
+tydzień temu w sobotę pizza
+jajecznica z wczoraj? nie, dzisiaj jajecznica
+dziś jak wczoraj
+dzisiaj to samo co wczoraj
+dziś obiad jak wczoraj, a na kolację twaróg
+wczoraj po południu lody, wieczorem piwo
+wczoraj wieczorem piwo, dziś na śniadanie jajecznica
+kawa, wczoraj wieczorem piwo
+piątek
+sobota i niedziela
+w sobotę
+niedziela, rosół
+rosół z niedzieli i schabowy
+kotlet z niedzieli z ziemniakami
+wczoraj obiad 800, kolacja 600
+jutro 2000 kcal
+baton 7 days i kawa
+dwa dni temu 3 piwa i pizza
+na kolację wczorajszy obiad
+na kolację obiad z wczoraj
+obiad z wczoraj
+resztki wczorajszego obiadu
+kolacja z przedwczoraj
+dodaj banana do śniadania
+dopisz mi do kolacji jogurt
+kupiłem ciasto i zjadłem 3 kawałki
+zrobiłem zupę pomidorową i zjadłem dwa talerze
+była pizza i zjadłem trzy kawałki
+kawa i dwa ciastka
+kawa i wypiłem dwie szklanki wody
+chleb i zjadłem 2 plasterki sera
+herbata do śniadania i chleb
+kawa po obiedzie i lody
+na śniadanie zjadłem trzy jajka i dwie kromki chleba z masłem
+dzisiaj na obiad był kotlet schabowy z ziemniakami i mizerią
+zjadłam owsiankę na mleku z bananem i łyżką masła orzechowego
+wypiłem kawę z mlekiem i zjadłem drożdżówkę z serem
+dwa tosty z serem i szynką i do tego ketchup
+miska płatków z mlekiem i jakaś garść borówek
+no to tak pierś z kurczaka około 200 gramów do tego ryż 100 gramów i brokuły
+talerz zupy pomidorowej z makaronem i kromka chleba
+zjadłem cały kubek skyru i jabłko
+na kolację sałatka z tuńczykiem jajkiem i kukurydzą
+pół pizzy pepperoni i szklanka coli
+duży kebab w cienkim cieście z sosem czosnkowym
+trzy naleśniki z dżemem i szklanka mleka
+batonik proteinowy i woda
+dwie parówki bułka i musztarda
+kanapka z łososiem wędzonym i twarożkiem
+na drugie śniadanie jogurt naturalny z garścią orzechów
+zjadłem 10 pierogów z mięsem trochę cebulki
+burger z frytkami i cola zero
+miska rosołu z makaronem potem udko z kurczaka z ziemniakami
+łyżka oliwy sałata pomidor i ser feta taka sałatka grecka
+dwie łyżki masła orzechowego prosto ze słoika
+szejk białkowy jedna miarka na mleku
+dwa piwa i paczka chipsów
+kawałek szarlotki i herbata bez cukru
+cztery kromki chleba z pasztetem i ogórkiem kiszonym
+jajecznica z trzech jajek na maśle z kiełbasą
+zjadłem wczorajsze spaghetti taką normalną porcję
+makaron z kurczakiem i szpinakiem w sosie śmietanowym
+ziemniaki karkówka z grilla i surówka z kapusty
+dwa plastry sera trzy plastry szynki i pomidor
+kasza gryczana 100 g gulasz wołowy 200 g i buraczki
+bułka kajzerka z masłem szynką i żółtym serem
+garść migdałów i banan
+omlet z dwóch jajek z pieczarkami
+tortilla z kurczakiem i warzywami do tego sos
+dwie gałki lodów waniliowych
+kefir szklanka i dwa wafle ryżowe
+serek wiejski z rzodkiewką i szczypiorkiem do tego grahamka
+obiad w pracy zupa ogórkowa i pierogi ruskie tak z osiem sztuk
+wypiłem duże latte i zjadłem croissanta
+filet z dorsza pieczony ryż i surówka z marchewki
+tatar wołowy i dwie kromki chleba razowego
+na deser trzy kostki czekolady
+sałatka jarzynowa jakieś 200 gramów
+jedna pomarańcza dwa kiwi i garść winogron
+dwie kiełbaski z grilla z chlebem i musztardą
+miseczka ryżu z warzywami i tofu
+rano tylko kawa z mlekiem owsianym
+ćwiartka kurczaka z rożna i frytki
+szejk z banana mleka i odżywki białkowej
+trzy łyżki granoli z jogurtem greckim
+pół awokado jajko sadzone i tost
+fasolka szparagowa z bułką tartą i dwa jajka sadzone
+dwie szklanki soku pomarańczowego
+kanapki z serem dwie sztuki i pomidor
+gołąbki dwie sztuki z sosem pomidorowym
+grochówka z kiełbasą i dwie kromki chleba
+koło 15 kawa
+koło 15 kawa i banan
+kawa i banan koło 15
+około 15 orzechów i kawa
+orzechy około 20 i kawa
+koło 10 pierogów
+koło 8 jajek
+po 21 lody i jabłko
+lody po 21, jabłko
+przed 20 jogurt i banan
+o 8 rano kawa, o 13 obiad ryż z kurczakiem, koło 16 jabłko, po 20 kanapka z serem
+koło 15 malin i jogurt
+koło 12 truskawek i skyr
+około 7 owsianka, koło 10 banan i orzechy, 13 zupa pomidorowa
+między 12 a 13 zupa pomidorowa i chleb
+dwie godziny później kawa i ciastko
+godzinę po treningu odżywka i banan
+pół godziny przed treningiem banan i kawa
+kawa około 200 ml i ok. 15 migdałów
+kurczak pewnie ze 200 g i ryż powiedzmy 100 g
+ciut masła i chleb
+w sumie dwa jajka i chleb
+w sumie 3 kromki chleba z masłem
+sam ryż 200 g i kurczak
+jogurt z dodatkiem miodu
+kawa z odrobiną mleka
+proszę dodać dwa banany i jogurt
+poproszę kawę z mlekiem i szarlotkę
+koło 7 owsianka
+około 13 obiad, schabowy z ziemniakami
+gdzieś koło 18 kanapka
+tak koło 20 lody
+przed 10 kawa
+po 22 chipsy
+koło ósmej kawa
+około szesnastej jogurt
+po dwudziestej piwo
+przed dwudziestą jabłko
+o wpół do ósmej kawa i rogalik
+kwadrans po ósmej kawa
+za pięć ósma kawa
+kawa o 7, banan o 10, obiad o 14 to pierogi
+7:00 kawa, 10:30 banan
+godzina 15 kawa
+o godzinie 15 kawa i ciastko
+od 12 do 13 obiad schabowy
+wypiłem około 6 kaw
+około 10 frytek i cola
+po 2 kromki chleba rano i wieczorem
+po 5 orzechów
+koło 5 pierogów i barszcz
+około 6 sztuk sushi
+około 12 sushi
+około 20 dag sera
+ok 20 g masła i chleb
+koło 3 kanapki
+kawa po 15
+zjadłem około 8 pierogi
+około 10 łyżek płatków i mleko
+około 5 plasterków szynki i chleb
+przed 6 plasterki szynki i chleb
+w 15 minut zjadłem pizzę
+po 30 minutach biegania banan
+herbata z dwiema łyżeczkami cukru koło 9
+zjadłem 15 minut temu banana i jogurt
+trzy razy dziennie kawa
+co 3 godziny jabłko
+przez 2 godziny piłem kawę
+pół dnia bez jedzenia, potem pizza
+w środku nocy lody
+kawa 7, banan 10
+piwo i kaw
+zupa cała
+kawa, zupa cała i banan
+zupa domowa
+kawa, zupa domowa i banan
+zupa świeża
+kawa, zupa świeża i banan
+zupa pyszna
+kawa, zupa pyszna i banan
+zupa dobra
+kawa, zupa dobra i banan
+kotlet cały
+kawa, kotlet cały i banan
+kawa, kotlet domowy i banan
+kotlet świeży
+kawa, kotlet świeży i banan
+kotlet pyszny
+kawa, kotlet pyszny i banan
+kotlet dobry
+kawa, kotlet dobry i banan
+ser cały
+kawa, ser cały i banan
+ser domowy
+kawa, ser domowy i banan
+ser świeży
+kawa, ser świeży i banan
+ser pyszny
+kawa, ser pyszny i banan
+ser dobry
+kawa, ser dobry i banan
+sos cały
+kawa, sos cały i banan
+sos domowy
+kawa, sos domowy i banan
+sos świeży
+kawa, sos świeży i banan
+sos pyszny
+kawa, sos pyszny i banan
+sos dobry
+kawa, sos dobry i banan
+sałatka cała
+kawa, sałatka cała i banan
+sałatka domowa
+kawa, sałatka domowa i banan
+sałatka świeża
+kawa, sałatka świeża i banan
+sałatka pyszna
+kawa, sałatka pyszna i banan
+sałatka dobra
+kawa, sałatka dobra i banan
+surówka cała
+kawa, surówka cała i banan
+surówka domowa
+kawa, surówka domowa i banan
+surówka świeża
+kawa, surówka świeża i banan
+surówka pyszna
+kawa, surówka pyszna i banan
+surówka dobra
+kawa, surówka dobra i banan
+ciasto cały
+kawa, ciasto cały i banan
+ciasto domowy
+kawa, ciasto domowy i banan
+ciasto świeży
+kawa, ciasto świeży i banan
+ciasto pyszny
+kawa, ciasto pyszny i banan
+ciasto dobry
+kawa, ciasto dobry i banan
+filet cały
+kawa, filet cały i banan
+filet domowy
+kawa, filet domowy i banan
+filet świeży
+kawa, filet świeży i banan
+filet pyszny
+kawa, filet pyszny i banan
+filet dobry
+kawa, filet dobry i banan
+mięso cały
+kawa, mięso cały i banan
+mięso domowy
+kawa, mięso domowy i banan
+mięso świeży
+kawa, mięso świeży i banan
+mięso pyszny
+kawa, mięso pyszny i banan
+mięso dobry
+kawa, mięso dobry i banan
+ryba cała
+kawa, ryba cała i banan
+ryba domowa
+kawa, ryba domowa i banan
+ryba świeża
+kawa, ryba świeża i banan
+ryba pyszna
+kawa, ryba pyszna i banan
+ryba dobra
+kawa, ryba dobra i banan
+pieczywo cały
+kawa, pieczywo cały i banan
+pieczywo domowy
+kawa, pieczywo domowy i banan
+pieczywo świeży
+kawa, pieczywo świeży i banan
+pieczywo pyszny
+kawa, pieczywo pyszny i banan
+pieczywo dobry
+kawa, pieczywo dobry i banan
+placek cały
+kawa, placek cały i banan
+placek domowy
+kawa, placek domowy i banan
+placek świeży
+kawa, placek świeży i banan
+placek pyszny
+kawa, placek pyszny i banan
+placek dobry
+kawa, placek dobry i banan
+makaron cały
+kawa, makaron cały i banan
+makaron domowy
+kawa, makaron domowy i banan
+makaron świeży
+kawa, makaron świeży i banan
+makaron pyszny
+kawa, makaron pyszny i banan
+makaron dobry
+kawa, makaron dobry i banan
+kasza cała
+kawa, kasza cała i banan
+kasza domowa
+kawa, kasza domowa i banan
+kasza świeża
+kawa, kasza świeża i banan
+kasza pyszna
+kawa, kasza pyszna i banan
+kasza dobra
+kawa, kasza dobra i banan
+baton cały
+kawa, baton cały i banan
+baton domowy
+kawa, baton domowy i banan
+baton świeży
+kawa, baton świeży i banan
+baton pyszny
+kawa, baton pyszny i banan
+baton dobry
+kawa, baton dobry i banan
+jogurt cały
+kawa, jogurt cały i banan
+jogurt domowy
+kawa, jogurt domowy i banan
+jogurt świeży
+kawa, jogurt świeży i banan
+jogurt pyszny
+kawa, jogurt pyszny i banan
+jogurt dobry
+kawa, jogurt dobry i banan
+owoce cały
+kawa, owoce cały i banan
+owoce domowy
+kawa, owoce domowy i banan
+owoce świeży
+kawa, owoce świeży i banan
+owoce pyszny
+kawa, owoce pyszny i banan
+owoce dobry
+kawa, owoce dobry i banan
+warzywa cała
+kawa, warzywa cała i banan
+warzywa domowa
+kawa, warzywa domowa i banan
+warzywa świeża
+kawa, warzywa świeża i banan
+warzywa pyszna
+kawa, warzywa pyszna i banan
+warzywa dobra
+kawa, warzywa dobra i banan
+lody cały
+kawa, lody cały i banan
+lody domowy
+kawa, lody domowy i banan
+lody świeży
+kawa, lody świeży i banan
+lody pyszny
+kawa, lody pyszny i banan
+lody dobry
+kawa, lody dobry i banan
+kanapka cała
+kawa, kanapka cała i banan
+kanapka domowa
+kawa, kanapka domowa i banan
+kanapka świeża
+kawa, kanapka świeża i banan
+kanapka pyszna
+kawa, kanapka pyszna i banan
+kanapka dobra
+kawa, kanapka dobra i banan
+z Anią
+od Ani
+z Adamem
+z Agatą
+pizza 700 kalorii
+kolacja 500 kalorii
+na obiad 700 kalorii, na kolację 500 kalorii
+kebab 800 kalorii i cola
+baton 210 kalorii
+obiad u mamy 900 kalorii
+kebab osiemset kalorii
+kebab 800 kilokalorii
+sushi 550 kalorii i herbata zielona
+ketchup mniej kalorii
+śniadanie 400 kalorii, obiad 700 kalorii
+baton, 210 kalorii
+kanapka i kawa
+kanapka, kawa
+dwie kanapki i herbata
+trzy kanapki i kawa
+kanapki i herbata
+kanapka z serem i kawa
+dwie kanapki z szynką i herbata
+kanapka i jabłko
+pół kanapki i kawa
+bułka i kawa
+tost i kawa
+dwie kanapki z serem, pomidorem i herbata
+dwie kanapki
+kebab 800 kcal, cola i lody
+cola, kebab 800 kcal i lody
+pizza 700 kcal i cola
+burger 650 kcal, frytki 400 kcal, cola zero
+obiad u babci jakieś 900 kcal i kawałek sernika
+na śniadanie owsianka 350 kcal, na obiad kebab 800 kcal, na kolację jogurt
+śniadanie 400, obiad 700, kolacja 500
+śniadanie 400 kcal, obiad 700 kcal, kolacja 500 kcal
+baton 210 kcal i banan
+dwa piwa i zapiekanka 600 kcal
+kanapka z żabki 450 kcal, kawa z mlekiem
+ramen 650 kcal
+sałatka z biedronki 320 kcal, bułka i jabłko
+zestaw z mcdonalda 1100 kcal
+lunch w pracy 750 kcal, do tego kawa
+pączek 350 kcal, kawa czarna, drugi pączek 350 kcal
+zupa pomidorowa i drugie danie 600 kcal
+tosty z serem 380 kcal na śniadanie, na obiad schabowy z ziemniakami
+szejk 300 kcal po treningu
+po treningu szejk 300 kcal, na obiad ryż 100 g i kurczak 200 g
+kolacja 500 kcal i piwo
+kebab 800 kcal cola 0,5 l
+makaron z pesto 620 kcal, woda
+orzechy 200 kcal, suszone śliwki 100 kcal i jogurt naturalny
+lody 250 kcal i gofr z bitą śmietaną 400 kcal
+wczoraj wieczorem pizza 900 kcal
+burrito 700 kcal, nachosy
+owsianka z bananem 420 kcal
+smoothie z mango
+koktajl z malinami, dwie kanapki
+mam ochotę na koktajl i jajko
+kanapka bez masła i jajka
+mama zrobiła
+kolega przyniósł
+Ania zrobiła
+na urodzinach Ani
+urodziny Kuby
+poszliśmy z Anią na
+burrito 200 g i cola
+sprite 500 ml i pizza
+kawa i skyr piątnica 200 g
+twaróg president 100 gram i chleb
+chleb z serem hochland dwa plasterki
+chleb i szynka krakus 50 g
+chleb z masłem lurpak
+mleko łaciate 200 ml i płatki
+jogurt zott 150 g i banan
+serek almette 30 g i bułka
+ryż kupiec 100 g i kurczak
+parówki berlinki dwie i musztarda
+parówki sokołów 3 sztuki
+kiełbasa krakus 100 g i chleb
+dwa piwa żywiec i chipsy
+piwo tyskie pół litra
+baton snickers i kawa
+pół tabliczki czekolady milka
+czekolada wedel 30 g
+pięć kostek milki
+dwa kinder bueno i kawa
+prince polo i kawa
+sok hortex szklanka i kanapka
+energetyk tiger i drożdżówka
+schabowy z zestawem surówek
+kluski z makiem
+wrap i kawa
+dwa wrapy i cola
+kawa i ramen
+pho i cola
+kurczak w cieście i ryż
+dwie muffinki czekoladowe
+sznycel z ziemniakami i surówką
+ziemniaki i jajko sadzone
+bułka z serkiem philadelphia i ogórkiem
+tost z serkiem almette, szynką i pomidorem
+bajgiel z łososiem i serkiem philadelphia
+puszka 7 up i pizza
+lays 140 i cola
+chleb wasa z almette
+bułka z masłem lurpak i szynką
+dwie bułki z serkiem almette i pomidorem
+kanapka z serkiem philadelphia i ogórkiem
+kanapka z szynką krakus i serem hochland
+sprite 500 ml
+skyr 200 g piątnica
+skyr piątnica 200 g
+dwa skyry piątnica
+cztery ferrero rocher i kawa
+trzy ferrero rocher i kawa
+dziesięć pierożków gyoza i cola
+pół snickersa i kawa
+bułka i activia
+pasztet podlaski 50 g i chleb
+dżem łowicz łyżka i naleśnik
+tuńczyk rio mare puszka i ryż
+twarożek almette i chleb
+piwo lech puszka i chipsy
+masło orzechowe felix 20 g i banan
+parówki berlinki i musztarda
+baton snickers 50 g i kawa
+lody grycan 100 g
+lody grycan dwie gałki i kawa
+kefir robico 400 ml i bułka
+wieśmac
+mc royal
+mcwrap
+cheeseburger z maka
+czisburger i frytki
+dziewięć nuggetsów
+burger drwala
+mcflurry
+ciastko jabłkowe z maka
+kawa z maka
+kawa i mcmuffin z jajkiem
+zestaw z maka
+zestaw z kfc
+longer i frytki
+longer z kfc
+zinger i cola
+twister z kfc
+twister i frytki
+kubełek z kfc
+kubełek
+hot wingsy z kfc
+stripsy z frytkami
+grander i frytki
+hot dog z orlenu
+dwa hot dogi ze stacji i kawa
+hotdog i kawa
+duży hot dog z kabanosem
+zapiekanka z orlenu
+kanapka z żabki
+kanapka z orlenu
+sałatka z żabki
+wrap z żabki
+kebab z budy
+duży kebab w tortilli z frytkami
+kebab w picie
+pół pizzy pepperoni
+dwa kawałki pizzy i cola
+cztery kawałki hawajskiej
+whopper i frytki
+burger z frytkami i piwo
+kawa ze starbucksa i sernik
+frappuccino
+chińczyk
+kurczak słodko kwaśny z ryżem
+wietnamczyk
+sajgonki z ryżem
+sushi osiem kawałków
+ramen z kurczakiem
+nachosy z sosem serowym
+pizzerka i sok
+pizzerinka
+pasztecik z barszczem
+hot dog z piekarni
+obiad w pracy schabowy z frytkami
+lunch w restauracji makaron z krewetkami
+na mieście burger i frytki
+na stacji hot dog i kawa
+jajka gotowane
+bułki z masłem
+kajzerki
+grahamki
+kromki chleba
+kanapki z szynką
+tosty z serem
+naleśniki z dżemem
+kabanosy
+kiełbaski
+kotlety
+kotlety schabowe
+pulpety
+krokiety
+placki ziemniaczane
+racuchy
+pączki
+wafelki
+batony
+batoniki proteinowe
+herbatniki
+pomarańcze
+gruszki
+śliwki
+brzoskwinie
+ogórki
+marchewki
+papryki
+udka z kurczaka
+nuggetsy
+burgery
+hot dogi
+zapiekanki
+kebaby
+herbaty
+jogurty
+serki wiejskie
+rogaliki
+croissanty
+tortille
+kostki czekolady
+daktyle
+suszone śliwki
+oliwki
+sucharki
+cukierki
+filety z kurczaka
+nie wiem ile, chyba 200 g makaronu
+nie pamiętam dokładnie, kawa i dwie kanapki z serem
+nie za dużo, pół talerza zupy pomidorowej
+zjadłem nie cały talerz makaronu
+kawa, nie za mocna, z mlekiem
+jajecznica, ale nie z trzech jajek
+nic specjalnego, kanapka z szynką i herbata
+nic wielkiego, tylko banan
+nie najadłem się, więc jeszcze jogurt
+nie byłem głodny, tylko jabłko i kawa
+nie miałem czasu, więc kebab i cola
+nie gotowałem, zamówiłem pizzę
+nie chciało mi się gotować, parówki i bułka
+w pracy nie było czasu, kanapka i kawa
+już nie głodny, ale zjadłem batona
+nie wytrzymałem i zjadłem czekoladę
+nie tylko pizza, ale i piwo
+kotlet, tylko nie pamiętam jaki, i ziemniaki
+trochę ryżu, nie więcej niż 100 g
+ryż, nie więcej jak 100 g i kurczak
+kurczak, ale bez skóry
+kurczak bez panierki i frytki
+sałatka bez dodatków, sama sałata i pomidor
+pizza bez dodatków
+piwo bezalkoholowe i orzeszki
+kawa bez kofeiny i ciastko
+cola bez cukru i pizza
+chleb bez masła, z serem i ogórkiem
+bułka bez niczego
+kawa bez niczego i banan
+kawa bez cukru i banan
+kawa bez cukru i kanapka z serem
+kawa bez cukru i dwa jajka
+kawa bez mleka i jajka
+herbata bez cukru i jogurt
+owsianka bez cukru i owoce
+ryż i kurczak, a nawet trochę sosu
+kawa a potem ciastko
+zupa, a na drugie kotlet
+zupa a do tego chleb
+tylko kawa i nic więcej
+tylko dwa jajka, ale za to z majonezem
+sałatka, ale z kurczakiem
+makaron, ale mało, z 80 g
+frytki, ale tylko garść
+chyba pizza, a może dwa kawałki
+kawa albo dwie
+dwie kawy, a nie jedna
+trzy piwa, a nawet cztery
+śniadanie, czyli owsianka z bananem
+dwa dania, czyli zupa pomidorowa i schabowy z ziemniakami
+obiad dwudaniowy, to znaczy rosół i kotlet mielony
+kolacja, znaczy dwie kanapki z szynką
+jeden kotlet, właściwie półtora
+kawa i właściwie nic
+w domu nie było nic, więc jajka
+nie mam wagi, na oko 150 g kurczaka
+nie ważyłem, ryż i łosoś
+nie liczę, bo to tylko ogórek
+nie dojadłem ziemniaków, kotlet cały
+nie dojadłam pizzy
+nie wypiłem całej coli
+nie zjadłem wszystkich pierogów, sześć
+nie zjadłem deseru, tylko zupa i kotlet
+zupy zjadłem mało, ale ziemniaków dużo
+nic nie zjadłem na śniadanie, kawa
+nie jadłem od rana, burger i frytki
+nie piłem nic oprócz wody
+nie był dobry ten kurczak, ale zjadłem, z ryżem
+niestety nie kawa, tylko herbata
+pierwszy raz zamiast kawy wypiłem matchę
+zamiast obiadu kebab
+zamiast kolacji sam jogurt naturalny
+zamiast tego banan i orzechy
+jogurt zamiast śmietany, mizeria
+mięso mielone z indyka zamiast wołowego, 150 g
+kurczak z ryżem zamiast makaronu i brokuł
+kanapka z szynką, garść czegoś słodkiego
+na śniadanie jajecznica z cebulą, potem spacer
+kawa z Anią i sernik
+obiad u teściowej: rosół i schabowy
+zupa z wczoraj i dwie kromki
+śniadanie w hotelu: jajecznica, bekon, tost
+big mac, frytki i cola zero w kinie
+na obiad kurczak z piekarnika, na kolację nic
+bułka z pasztetem na szybko i herbata
+płatki na mleku z samego rana
+makaron z sosem od mamy i kompot
+zjadłem pizzę na pół z kolegą i piwo
+wypiłem dwa piwa na imprezie i zjadłem chipsy
+na śniadanie owsianka, obiad w pracy schabowy z ziemniakami, kolacja sałatka grecka
+kebab z Zahira i ayran
+trzy kawałki pizzy na urodzinach u Kuby
+garść orzechów w samochodzie i jabłko
+jogurt i baton po siłowni
+kanapki do szkoły, dwie z serem
+kawa na mieście i croissant
+dwa pączki bo tłusty czwartek
+resztki z wczoraj, czyli gulasz i kasza
+zupa jarzynowa i kompot w stołówce
+wrap z biedronki i sok
+sushi 12 kawałków i zielona herbata
+lody w Grycanie, dwie gałki
+chyba ze 3 pierogi i trochę barszczu
+ryż z kurczakiem curry, nie dojadłem
+sałatka z tuńczykiem, bez dressingu, i woda
+obiad: leczo, do tego pół bagietki
+zapiekanka z budki i cola
+dwie kromki z hummusem, papryka, kiełki
+kluski śląskie z sosem i modra kapusta
+poke bowl i lemoniada
+pad thai i piwo
+pho i sajgonki
+butter chicken z naanem
+falafel w picie i sok
+gofr z bitą śmietaną i truskawkami nad morzem
+lód i kawa
+loda i kawa
+jogurt z banany
+kawałek jabłka i kawa
+lodówka i kawa
+chleb z jajkami
+paczki i kawa
+ciasto na kruchym spodzie z malinami
+makaron w grubym sosie
+dwa razy
+tysiąc razy lepsza pizza
+chudy twaróg i miód
+wędzona makrela i chleb
+pieczony łosoś z ryżem
+grillowana cukinia i kurczak
+gotowane brokuły z serem
+smażone pieczarki i jajka
+domowa lemoniada i ciastko
+zielony ogórek i chleb
+czerwona papryka i hummus
+słone orzeszki i piwo
+gorzka czekolada i kawa
+ciemny chleb z masłem
+białe wino i ser
+greckie oliwki i feta
+tłuste mleko i płatki
+małe frytki i duża cola
+kremowa zupa i grzanki
+ostra zupa i ryż
+kwaśne ogórki i kotlet
+krótkie espresso i rogalik
+smażony kurczak i frytki
+pieczona dynia i ryż
+turecki kebab i ayran
+chińska zupa i sajgonki
+wczorajszy bigos i chleb
+mocna herbata i drożdżówka
+rozpuszczona czekolada i truskawki
+suche bułki i dżem
+surowa marchewka i orzechy
+delikatny serek i pomidor
+owsianka z jabłkiem i cynamonem 60 g
+owsianka na wodzie 80 g
+budyń w proszku 40 g i mleko 500 ml
+kasza manna na mleku 50 g
+pół pizzy cztery sery
+pizza 4 sery
+ryba po grecku i pierogi z kapustą
+kanapka z jajkiem
+banan i kiszony ogór
+zimny browar i orzeszki
+kiszony ogór i chleb
+smażona ryba i kiszona kapucha
+świeży szczypior i jajko
+wędzony pstrążek i chleb
+kanapka z almette na pół
+bułka z almette 8
+bułka z almette 20 na pół
+kurczak z ryżem na pół
+bułka z masłem na pół z żoną
+kubełek kfc na pół
+big mac i frytki na pół
+jogurt activia na pół
+ziemniaki na dwie osoby
+pizza na pół z żoną
+pół kanapki z szynką i pomidorem
+grześki na pół
+nuggetsy i frytki na pół z synem
+łosoś z ziemniakami na pół
+jedna drożdżówka na pół z córką
+tortilla z kurczakiem na pół
+burger z serem i piwem
+burger z serem i piwo
+burger i sałatka
+kebab z frytkami i colą
+kebab z sosem i sałatką
+pizza z oliwą i winem
+pizza z sałatką grecką
+sushi z herbatą
+sushi z winem
+zupa z kanapką
+zupa z jajkiem i chlebem
+zupa z drugim daniem schabowym
+zapiekanka z colą
+zapiekanka z jabłkiem
+wrap z kurczakiem i sokiem
+wrap z jajkiem i kawą
+ramen z jajkiem i piwem
+tarta z kawą
+bajgiel z łososiem i kawą
+burger z batatami i lemoniadą
+pizza z piwem
+kebab z ryżem
+kebab z piwem
+curry z kurczakiem i ryżem
+curry z krewetkami
+risotto z kurczakiem i winem
+burger z jabłkiem
+zupa z bananem na deser
+pizza i jogurt z owocami
+bowl z łososiem, awokado i kawa
+sajgonki z sosem i zupa
+burger z kurczakiem i sokiem pomarańczowym
+zupa pomidorowa z makaronem i kompotem
+zupa z kotletem i ziemniakami
+dwa razy kawa, nie, raz
+owsianka, ale nie na mleku tylko na wodzie
+czarna
+kawa po turecku
+kawa rozpuszczalna
+kawa parzona
+kawa z ekspresu
+kawa ze śmietanką
+kawa z cukrem
+herbata z cytryną
+herbata z miodem
+zielona herbata
+herbatka owocowa
+bułka z budyniem
+kebabik
+kebab rollo
+frytki z maka
+cycek z kurczaka
+podudzie
+jaja sadzone
+jajka na boczku
+jajówka
+twarożek ze szczypiorkiem
+pyry z gzikiem
+kartofle
+kluski na parze
+modra kapusta
+czerwona kapusta
+barszcz z uszkami
+kwaśnica
+fasolówka
+chińska zupka
+zupka z torebki
+gorący kubek
+klopsy
+klopsiki
+kiełba
+kiełbasa z ogniska
+karkówka z grilla
+pasztetowa
+mortadela
+salceson
+serdelki
+kiszony
+ogórek małosolny
+surówa
+colesław
+sałata ze śmietaną
+śledź w oleju
+śledź w śmietanie
+paprykarz
+szprotki
+tuńczyk z puszki
+keczup
+homogenizowany
+serek topiony
+zsiadłe mleko
+kinderek
+knopers
+krówka
+żelki haribo
+mleczna kanapka
+solone orzeszki
+orzeszki solone
+nachosy
+popkorn
+gałka lodów
+lody na patyku
+sprajt
+mrożona herbata
+ice tea
+piwo bezalko
+setka wódki
+kieliszek wódki
+łycha
+wódka z colą
+szejk białkowy
+baton białkowy
+płatki z mlekiem
+kulki czekoladowe z mlekiem
+grzanka
+tost z serem
+stripsy
+cieszburger
+sałata lodowa
+kukurydza z puszki
+ciacho
+chrupkie pieczywo
+ryż na mleku
+makaron z serem
+makaron z truskawkami
+tuńczyk z ryżem
+kasza z sosem
+placki
+gofry z bitą śmietaną
+chałka
+bajgiel
+trzy, banany
+banan, jeden, dwa jajka
+ryż, sto gram
+ryż, 100
+kurczak, 150, ryż, 100
+jajko od kurczaka
+filet od kurczaka
+zupa od babci albo rosół
+udko od kurczaka i ryż
+talerz gorącego rosołu
+kubek ciepłej herbaty
+kubek gorącej herbaty z cytryną
+kawałek ulubionego ciasta
+talerz gęstej zupy pomidorowej
+szklanka zimnego mleka
+szklanka ciepłego mleka z miodem
+dwie chrupiące bułki z masłem
+dwie ciepłe bułki z masłem
+kromka ciemnego chleba z masłem
+kromka jasnego chleba
+dwa zielone jabłka
+dwa czerwone jabłka
+garść suszonych śliwek
+trzy suszone morele
+kawałek ciepłego chleba
+miska gorącej zupy ogórkowej
+słodkie mandarynki, trzy
+trzy słodkie mandarynki
+łyżka prawdziwego miodu
+dwa jajka od babci
+dwa wiejskie jajka
+dwa jajka z wolnego wybiegu
+dwa ekologiczne jajka
+dwie pieczone parówki
+szklanka świeżo wyciskanego soku z pomarańczy
+kawałek zimnej pizzy
+dwa kawałki zimnej pizzy
+dwa wczorajsze kotlety
+resztka wczorajszej zupy
+talerz wczorajszej pomidorowej
+filiżanka mocnej kawy
+dwie mocne kawy
+kieliszek czerwonego wina
+kieliszek białego wina
+dwa kieliszki wytrawnego wina
+kufel zimnego piwa
+gałka lodów waniliowych
+dwie gałki lodów
+dwie kostki gorzkiej czekolady
+pół tabliczki mlecznej czekolady
+garść solonych orzeszków
+paczka solonych paluszków
+mała porcja domowych frytek
+talerz makaronu z domowym sosem
+dwa placki ziemniaczane ze świeżą śmietaną
+kanapka ze świeżym ogórkiem
+sałatka ze świeżych warzyw
+pyszna zupa pomidorowa i chleb
+świeży chleb z masłem i herbata
+zimne piwo i chipsy
+ostre skrzydełka i frytki
+młode ziemniaki z koperkiem i kefir
+wiejska kiełbasa i chleb
+świąteczny barszcz i pierogi
+chrupiące bułki z serem i kawa
+azjatycka sałatka i ryż
+wegański burger i frytki
+ciepłe mleko i miód
+ulubione płatki z mlekiem i banan
+amerykańskie naleśniki i kawa
+włoska pizza i wino
+prawdziwa carbonara i woda
+sycąca owsianka i kawa
+szybka kanapka z szynką i sok
+niedzielny rosół i schabowy
+słynny sernik i kawa
+lekka sałatka z kurczakiem i woda
+tajska zupa i ryż
+meksykańska zupa i nachosy
+góralski żurek i chleb
+pieczone bataty i kurczak
+duszona wołowina i kasza
+faszerowana papryka i ryż
+panierowany kalafior i ziemniaki
+marynowane pieczarki i chleb
+kiszona kapusta i kiełbasa
+zasmażane buraczki i kotlet
+gotowana kukurydza i masło
+prażony słonecznik i jabłko
+mrożone truskawki i jogurt
+suszona żurawina i orzechy
+kandyzowany imbir i herbata
+biszkoptowe ciasto i kawa
+francuskie ciasto ze szpinakiem i woda
+hiszpański omlet i sałata
+japoński ramen i cola
+domowe pierogi i kompot
+tost z serem, bułka i coś dziwnego
+na macu big mac i frytki
+byłem na macu, dwa cheeseburgery
+byłem na maku big mac i cola
+po drodze mcdonald big mac
+mcdonalds big mac i małe frytki
+kfc: longer, frytki, pepsi
+mac: dwa cheeseburgery
+mac donald big mac
+mc donald's dwa cheeseburgery
+lidl: bułka z szynką, jogurt
+orlen hot dog i kawa
+makaron z makiem
+bułka i mak
+mcdonald
+big mac z mcdonald's
+frytki kfc i big mac
+kebab, mac i cheese
+mac and cheese
+mac n cheese
+sernik z cukierni sowa
+z żabki kanapka i energetyk
+dwa ząbki czosnku i makaron
+czosnek dwa ząbki, masło
+kurczak z czosnkiem ząbek
+w żabce kawa i hot dog
+kawa z żabki i pączek
+kawa i ciasto drożdżowe
+grześki i sok jabłkowy
+tarta ze szpinakiem kawałek i kieliszek wina czerwonego
+tarta i kawa
+zupa pho i sajgonki
+ryba z sosem tysiąca wysp
+zjadłem
+bułka z almette 8 i jajko
+chleb z almette 10, kawa z mlekiem i banan
+na śniadanie bułka z almette 10 i herbata, na obiad schabowy z ziemniakami
+mak royal
+zestaw 9 nuggetsów
+wieśmak
+big mak
+moja owsianka i kawa
+mój shake białkowy i banan
+moje naleśniki z serem i kawa
+swój chleb z masłem i herbata
+własny chleb z serem i kawa
+jeden taki batonik i kawa
+taka kanapka z szynką i kawa
+takie małe pierogi i kawa
+ze dwa jajka i chleb
+z pięć pierogów i kompot
+z trzy kawałki pizzy
+ze trzy kromki chleba z masłem
+parę frytek i burger
+kilka frytek i burger
+parę pierogów
+kilkanaście pierogów
+jakąś zupę i chleb
+jakieś ciastko i kawa
+inny jogurt i banan
+kolejna kawa i ciastko
+następna kawa
+drugie śniadanie banan i jogurt
+jeszcze jedna kawa i ciastko
+jeszcze jedno piwo
+jeszcze dwa piwa
+jeszcze trochę ryżu i kurczak
+zupa na pierwsze i kotlet na drugie
+danie główne: schabowy z ziemniakami, deser: lody
+o drugiej banan i kawa
+o trzeciej kawa
+koło piątej jabłko
+kawa i druga kawa
+piwo i jeszcze jedno piwo
+tym razem kawa bez mleka
+drugi dzień świąt bigos i sernik
+w pierwszy dzień świąt karp i barszcz
+drugie śniadanie
+drugie śniadanie: jogurt
+to samo piwo
+gulasz z indyka
+gulasz z wieprzowiny
+burger z kurczaka
+burger z indyka i frytki
+kebab z kurczaka
+parówki z kurczaka
+trzy parówki z indyka
+klopsiki z indyka
+klopsiki z kurczaka w sosie pomidorowym
+kotlet mielony z indyka
+kotlety mielone z kurczaka z ziemniakami
+kiełbasa z indyka
+szynka z indyka
+pasztet z kurczaka
+rosół z kury
+galareta z kurczaka
+leczo z indyka
+curry z kurczaka z ryżem
+zapiekanka z makaronu
+placki z jabłek
+sałatka z kurczaka
+wrap z indyka
+pierogi z mięsa
+makaron z sosem z pomidorów
+kotlet z kurczaka i ziemniaki
+stek z karkówki
+stek z łososia
+filet z dorsza z ryżem
+zupa z soczewicy
+dżem z truskawek
+sok z jabłek
+mus z jabłek
+ciasto z jabłek
+chleb z ziarnami
+pasta z tuńczyka
+pasta z jajek
+pasta z awokado
+frytki z batatów
+chipsy z jabłek
+makaron z cukinii
+naleśniki z mąki gryczanej
+omlet z trzech jajek
+kasza z sosem z grzybów
+zestaw mcroyal
+zestaw surówek
+zestaw obiadowy
+zestaw śniadaniowy
+zestaw kebab
+zestaw nuggetsów
+zestaw kanapek
+big mac zestaw
+zestaw cheeseburger z maka
+duży zestaw longer
+zestaw nuggetsów z maka i cola
+stripsy z kfc
+sześć nuggetsów
+mc wrap
+podwójny mcroyal
+burger z maka
+kotlet i drugi, ziemniaki
+jedno i drugie
+drugie
+kawa i jedna
+jedna i druga kawa
+dwa razy kawa i jeszcze raz
+na śniadanie owsianka na mleku z jabłkiem na obiad kotlet mielony z ziemniakami i buraczkami na kolację trzy kanapki z żółtym serem
+rano jajecznica z trzech jaj i bułka w pracy jogurt pitny a wieczorem makaron z pesto
+dzisiaj zjadłem na śniadanie dwie parówki z kajzerką i ketchupem na obiad zupę ogórkową i naleśniki z serem a na kolację nic
+śniadanie skyr 150 gram borówki garść i granola 40 gram obiad kurczak 180 gram ryż 80 gram i fasolka szparagowa kolacja sałatka grecka
+na śniadanie to co zwykle czyli płatki kukurydziane z mlekiem na obiad pierogi ruskie dziesięć sztuk na kolację twarożek ze szczypiorkiem i dwie kromki chleba
+rano dwie kawy z mlekiem i drożdżówka na obiad schabowy z kapustą zasmażaną wieczorem piwo i orzeszki
+śniadania nie jadłam na obiad miałam sushi osiem kawałków a na kolację tost z awokado i jajkiem
+na śniadanie trzy kromki chleba z pasztetem na drugie śniadanie banan na obiad gulasz wieprzowy z kaszą gryczaną i ogórek kiszony na kolację sałatka z tuńczykiem
+zjadłem rano dwa jajka sadzone z boczkiem w południe kebab w bułce a wieczorem jabłko i kefir
+na obiad łosoś pieczony 150 gram z ziemniakami 200 gram i surówką z marchewki na kolację serek wiejski i pomidor
+śniadanie tosty francuskie dwa obiad rosół z makaronem i udko z kurczaka kolacja kisiel
+rano shake z odżywki białkowej i mleka na obiad burrito a na kolację dwa jajka na twardo i pomidory koktajlowe
+na śniadanie bułka z szynką i serem do tego herbata na obiad lazania na podwieczorek kawałek szarlotki na kolację zupa krem z dyni
+obiad 200 gram indyka 100 gram kaszy bulgur i sałata kolacja omlet z dwóch jajek z papryką
+na śniadanie jogurt naturalny z miodem i orzechami włoskimi na obiad spaghetti carbonara na kolację to samo co na obiad
+w pracy zjadłem kanapkę z kurczakiem i colę zero a w domu placki ziemniaczane ze śmietaną i szklankę kompotu
+śniadanie serek homogenizowany waniliowy obiad filet z dorsza z frytkami i kapustą kiszoną kolacja kanapka z łososiem wędzonym
+na śniadanie nic na obiad big mac duże frytki i sprite na kolację kolejny big mac
+rano musli z mlekiem jakieś 60 gram musli i szklanka mleka w porze obiadu żurek z jajkiem i białą kiełbasą na wieczór pół pizzy margherita
+śniadanie dwa wafle ryżowe z masłem orzechowym obiad curry z ciecierzycy z ryżem kolacja hummus i marchewka
+na śniadanie chleb z masłem i dżemem na obiad kopytka z sosem pieczarkowym na kolację kiełbasa z grilla i dwie kromki chleba z musztardą
+rano kawa czarna i dwa ciastka owsiane na obiad stek 250 gram pieczone bataty 200 gram na kolację mozzarella z pomidorem i oliwą łyżka
+na śniadanie parfait nie no jogurt z owocami na obiad zupa pomidorowa z ryżem na kolację dwa gołąbki
+śniadanie czterysta kalorii na obiad pizza capricciosa cała a na kolację jogurt skyr pitny
+).resolve(process.argv[3])):D0;module.exports=D0;if(require.main===module)(async()
+;if(!localStorage[
+).tap();await p.waitForTimeout(350);if(!await p.locator(
+).count())await p.locator(
+).fill(q);await p.waitForTimeout(600);const spr=await p.evaluate(()
+)].map(r
+]),d=Object.values(s.days).at(-1);return d&&d.items?d.items.length:0});await p.locator(
+:M[m]} ${re.source}: BRAK`);continue}uz.add(j);it[j].spr?ozn++:ciche++;zle.push(`${m===null?
+:M[m]} ${re.source} ${a}–${bb}: jest ${op(it[j])}${it[j].spr?
+} „${q.slice(0,90)}…” ${Math.round(su)} kcal`);zle.forEach(x
+na śniadanie pączek i cappuccino na obiad ramen z wieprzowiną na kolację bruschetta
+rano croissant z czekoladą na obiad mcchicken średnie frytki i cola zero na kolację jogurt activia
+na obiad pad thai z kurczakiem na kolację trzy kawałki pizzy hawajskiej i piwo lech
+śniadanie płatki nestle fitness z mlekiem obiad poke bowl z łososiem kolacja chipsy lays paczka
+w południe zupa pho a wieczorem sajgonki cztery sztuki i sos słodko kwaśny
+na śniadanie monte i banan na obiad zapiekanka z pieczarkami na kolację kabanosy tarczyński
+rano red bull i prince polo na obiad kebab na talerzu a wieczorem sałatka cezar z kurczakiem
+na śniadanie jajecznica z dwóch jajek z cebulą na obiad fish and chips na deser lody dwie gałki
+obiad tortilla z kurczakiem z kfc i małe frytki kolacja zupka chińska
+na śniadanie bajgiel z serkiem philadelphia i łososiem na obiad krem z pomidorów na kolację caprese
+zjadłam dziś na śniadanie actimel i kanapkę z almette na obiad risotto z grzybami na kolację nic
+rano kawa latte z mlekiem owsianym i muffinka na obiad tikka masala z ryżem na kolację dwa sucharki
+na obiad zestaw nuggetsów dziewięć sztuk z ketchupem na podwieczorek snickers na kolację serek danio
+śniadanie dwie kromki chleba z nutellą obiad schab w sosie własnym z kluskami śląskimi kolacja parówki berlinki dwie
+na śniadanie naleśnik z dżemem na obiad pierogi z mięsem osiem sztuk na kolację tatar wołowy
+po południu grześki i sok tymbark a na kolację zapiekanka makaronowa z serem
+na śniadanie owsianka z whey 30 gram na obiad pierś z indyka 180 gram z kuskusem 70 gram na kolację tofu wędzone 100 gram
+rano hot dog z orlenu na obiad zupa cebulowa z grzankami wieczorem wrap z falafelem
+na obiad sznycel z puree ziemniaczanym i mizeria na kolację dwa plastry szynki i ogórek
+śniadanie skyr pitny piątnica obiad bowl z kurczakiem i awokado kolacja popcorn
+na śniadanie kinder bueno i kawa na obiad gyros z pitą i tzatziki na kolację zielone jabłko
+obiad to był stek z frytkami i sosem pieprzowym a kolacja to bułka z tuńczykiem
+na śniadanie tosty z serem dwa i sok pomarańczowy szklanka na obiad pierożki gyoza sześć sztuk na kolację edamame
+rano serek wiejski z rzodkiewką na obiad whopper i cola pół litra na kolację kiwi dwa
+na obiad leczo z kiełbasą na kolację tarta ze szpinakiem kawałek i kieliszek wina czerwonego
+śniadanie jogurt fruvita i orzechy nerkowca garść obiad burger wegetariański z frytkami z batatów kolacja barszcz czerwony
+na drugie śniadanie baton proteinowy olimp na obiad kaczka z jabłkami i kluski na parze na kolację dwie mandarynki
+rano zjadłem mc muffina z jajkiem i kawę flat white na obiad tom yum na kolację placek po węgiersku
+na śniadanie sałatka owocowa na obiad lunch z pracy jakieś 650 kalorii na kolację wrap z indykiem
+śniadanie dwa jajka na miękko z majonezem obiad ryba po grecku z chlebem kolacja sernik nowojorski i herbata z miodem
+na śniadanie bułka z masłem i pomidorem na obiad zupa fasolowa z chlebem na kolację budyń czekoladowy
+rano dwa jajka i tost z dżemem na obiad kurczak z frytkami i surówką na kolację kefir
+śniadanie owsianka obiad burger z frytkami i cola kolacja sałatka z fetą
+na obiad schabowy z ziemniakami i mizerią na podwieczorek ciasto drożdżowe na kolację kanapka z twarogiem
+zjadłem rano parówki z musztardą i bułkę w południe pomidorową z makaronem a wieczorem trzy plastry sera i winogrona
+na śniadanie jogurt jogobella na obiad pizza z szynką i pieczarkami na kolację zupa
+rano kawa z mlekiem i ciastko delicje na obiad ryba z ryżem i warzywami na kolację twaróg president 100 gram
+śniadanie jajecznica z trzech jajek z chlebem obiad rosół kolacja pierogi z jagodami pięć sztuk
+na obiad kotlet z piersi kurczaka panierowany z ziemniakami i kapustą na kolację chleb z pasztetem i ogórkiem
+śniadanie płatki cheerios z mlekiem obiad makaron z tuńczykiem kolacja serek almette i dwie kromki chleba
+rano mleko łaciate szklanka i drożdżówka z serem na obiad gołąbki dwa z ziemniakami na kolację sałatka jarzynowa z chlebem
+na śniadanie naleśniki z serem dwa na obiad kebab z frytkami na kolację jabłko i garść migdałów
+na obiad spaghetti bolognese z parmezanem na kolację sushi zestaw a do picia sok jabłkowy szklanka
+śniadanie shake białkowy i banan obiad kurczak 200 gram ryż basmati 100 gram i brokuły 150 gram kolacja omlet z trzech jajek z serem
+rano chałka z miodem na obiad golonka z kapustą i chlebem wieczorem piwo żywiec i paluszki
+na śniadanie skyr z malinami i granolą na obiad curry z kurczakiem i ryżem na kolację zupa miso
+na drugie śniadanie kanapka z jajkiem na obiad placki z cukinii ze śmietaną na kolację kasza manna
+śniadanie dwie bułki z szynką i pomidorem obiad flaki z bułką kolacja nic
+na śniadanie musli z jogurtem naturalnym na obiad łosoś z ziemniakami i szparagami na deser gorzka czekolada cztery kostki
+rano bułka grahamka z serkiem topionym na obiad zupa ogórkowa i racuchy z jabłkami na kolację mandarynki trzy
+na obiad pulpety w sosie koperkowym z kaszą jęczmienną na kolację tosty z dżemem dwa i herbata
+śniadanie kanapka z awokado i łososiem obiad tortellini ze szpinakiem kolacja jogurt danone z bananem
+na śniadanie dwa croissanty i sok multiwitamina na obiad ziemniaki z kefirem i jajkiem sadzonym na kolację orzeszki solone
+w pracy sałatka z kurczakiem i napój oshee a w domu na kolację domowa pizza z salami
+na śniadanie pumpernikiel z hummusem na obiad krupnik z chlebem na kolację sernik
+rano jogurt pitny danone i rogal maślany na obiad kaszanka z ziemniakami i kiszoną kapustą na kolację gruszka
+obiad lasagne ze szpinakiem i lampka wina białego kolacja camembert i oliwki
+śniadanie serek homogenizowany danio waniliowy i kajzerka obiad barszcz ukraiński z chlebem kolacja paprykarz z bułką
+na obiad wołowina z ryżem i brokułami po treningu batonik na kolację jajka w majonezie
+rano herbata z cukrem i dwa pierniki na obiad zupa krem z brokułów z grzankami na kolację chleb z żółtym serem trzy kromki
+- owsianka ⏎ - schabowy, ziemniaki ⏎ - kanapka: ser ⏎ = 1400 kcal
+1. śniadanie: owsianka 350 ⏎ 2. obiad: burger: 1 sztuka ⏎ 3. kolacja: kanapka: szynka, ser
+2 kawy po 60 kcal
+Poniedziałek: ⏎ śniadanie: owsianka 350 kcal ⏎ obiad: schabowy 700 kcal ⏎ kolacja: kanapki 300 kcal ⏎ razem 1350 kcal
+banan ok 100 kcal
+barszcz z uszkami, pierogi z kapustą i grzybami
+baton 20 g białka, 5 g tłuszczu, kawa
+baton białkowy 60 g i tłuszcz roślinny 10 g
+baton proteinowy 200 kcal, 20 g białka
+bieganie 5 km 350 kcal, banan
+bilans dnia 1900
+burger bułka, wołowina, ser
+burger z kurczakiem
+burger z serem i boczkiem
+burger, bułka, kotlet, sałata, pomidor, frytki
+burger, ser, boczek
+burger, szynka, ser
+burger: 300 g
+burger: big mac
+burger: domowy z wołowiną
+burger: drwal
+burger: kotlet, ser, sałata
+burger: kurczak
+burger: kurczak, ser
+burger: mały
+burger: szynka, ser
+burger: wołowy
+burger: z KFC
+burger: z kurczakiem
+burger: z serem i boczkiem
+cel 2000 kcal, zjedzone 1500 kcal
+celuję w 2000 kcal, zjadłem owsiankę
+cheeseburger: 2 sztuki
+ciasto, robiłam z mężem, kawa
+danie dnia 800 kcal
+dieta 1800 kcal: owsianka, kurczak z ryżem, twaróg
+do limitu zostało mi 500 kcal, zjem jogurt
+drożdżówka z serem i jabłkiem
+dzisiaj 1200 kcal
+dzisiaj zjadłem tylko 900 kcal
+dziś 450 kcal
+frytki zrobione z batatów
+gofry, jajko, mleko, masło
+gołąbki z mięsem i ryżem
+gołąbki z mięsem i ryżem, sos pomidorowy
+gulasz, robiłam z indyka, do tego kasza
+hamburger: 1 szt
+hamburger: wołowina, ser, pomidor
+jadłospis 1500 kcal ⏎ owsianka ⏎ zupa pomidorowa
+jajecznica dwa jajka i chleb
+jajecznica trzy jajka, bułka, masło, kawa
+jajecznica z dwóch jaj, masło, chleb, szynka
+jajecznica z trzech jaj, trzy jajka na twardo
+jajecznica, jajko na miękko
+jajecznica, suma: 300 kcal
+jajecznica: 1 porcja
+jajecznica: 3 jajka, masło
+jajecznica: na boczku
+jajecznica: z trzech jaj
+jajecznica: ze szczypiorkiem
+jajko, suma 700
+jogurt wysokobiałkowy 20 g białka
+jogurt: 150 g
+jogurt: grecki 200 g
+jogurt: jeden
+jogurt: mały kubek
+jogurt: naturalny
+jogurt: pitny
+jogurt: skyr
+jogurt: truskawkowy
+kanapka chleb, szynka, ser, pomidor
+kanapka z serem 300 kcal, białko 15 g, tłuszcz 10 g, węglowodany 30 g
+kanapka z tuńczykiem
+kanapka, szynka, ser
+kanapka: 1 sztuka
+kanapka: 200 g
+kanapka: ciemny chleb, szynka
+kanapka: duża
+kanapka: tuńczyk
+kanapka: z Subwaya
+kanapka: z tuńczykiem
+kanapka: ⏎ szynka ⏎ ser
+kanapki z szynką i serem
+kanapki zrobiłem z chleba, szynki i sera
+kanapki, szynka, ser
+kanapki, zrobiłem z szynki i sera
+kanapki: 2 szt
+kanapki: 3 małe
+kanapki: 4 sztuki z serem
+kanapki: dwie z szynką, jedna z serem
+kanapki: jedna z dżemem, druga z serem
+kanapki: z szynką i serem
+kapusta z grochem i kiełbasą
+kapusta z grzybami i ziemniaki
+kasza: 1 porcja
+kasza: 1 torebka
+kasza: bulgur 100 g
+kasza: gryczana
+kasza: jaglana 80 g
+kasza: kuskus
+kawa 50 kcal, ciastko 200 kcal, w sumie 250 kcal
+kawa z mlekiem, razem z żoną zjedliśmy pizzę
+kebab 700 kcal razem z frytkami
+kebab, razem 850
+kiełbasa trochę spalona 400 kcal
+kiełbaski spalone 400 kcal
+koktajl zrobiony z banana i mleka
+kolacja ⏎ kanapka: ⏎ chleb ⏎ szynka ⏎ ser
+kolacja: kanapki, herbata
+kotlet spalony 400 kcal
+kotlety zrobione z indyka
+krokiet z mięsem i barszcz
+krokiety z mięsem i barszczem
+krokiety z mięsem i kapustą kiszoną
+kurczak 200 g, 60 g białka
+kurczak curry, składniki: kurczak, ryż, mleko kokosowe
+kurczak, zrobiłem z niego curry
+leczo, zrobiłam z cukinii, papryki i kiełbasy, a do tego chleb
+lody zrobione z bananów
+lunch dnia 750 kcal
+makaron z pesto 550 kcal i sok 100 kcal
+makaron, zrobiłam z pesto i kurczakiem
+makaron: 1 talerz
+makaron: 200 g, sos pomidorowy
+makaron: 80 g
+makaron: carbonara
+makaron: pełnoziarnisty 100 g
+makaron: spaghetti
+makaron: z serem
+makaron: z sosem pomidorowym
+masło 10 g, białko 30 g, węgle 40 g
+na kolację tosty: szynka, ser
+na obiad 2 kotlety mielone, ziemniaki i mizeria, 750 kcal
+na obiad kotlet, ziemniaki. 750 kcal
+na rower wziąłem banana, spaliłem 500 kcal
+na śniadanie owsianka, na obiad 1200 kcal
+na śniadanie owsianka, na obiad kebab 1200 kcal
+na śniadanie owsianka, na obiad schabowy razem 1450 kcal
+na śniadanie owsianka, na obiad. 1200 kcal
+na śniadanie owsianka. Na obiad kebab. 1200 kcal
+naleśniki mąka mleko jajko, dżem i kawa
+naleśniki z serem i owocami
+naleśniki z twarogiem i truskawkami
+naleśniki: ⏎ mąka 200 g ⏎ jajka 2 ⏎ mleko 300 ml
+napój białkowy 330 g i białko 30 g
+obiad 700 kcal ⏎ kawa
+obiad pizza i cola razem 900 kcal
+obiad ⏎ ryż: 100 g ⏎ kurczak: 150 g ⏎ warzywa: 200 g ⏎ oliwa: 10 g
+obiad: burger: 1 sztuka
+obiad: zupa 200 kcal, drugie danie 600 kcal, razem 800
+odżywka białkowa 30 g i węglowodany 50 g
+odżywka białkowa 30 g, białko jaj 100 g
+omlet dwa jajka mleko
+omlet z trzech jajek, szynka, ser, masło
+omlet, białko jaj 120 g, odżywka białkowa 30 g
+omlet, dwa jajka, szklanka mleka
+omlet, jajko sadzone
+omlet: 1 porcja
+omlet: 2 jajka
+omlet: 200 g
+omlet: mały
+omlet: z dżemem
+orzechy 30 g = 180 kcal
+orzechy, w sumie 500
+owsianka 300 kcal, banan 100 kcal, kawa 5 kcal
+owsianka 300 kcal, banan 100 kcal, razem 400 kcal
+owsianka = 300 kcal
+owsianka i banan, spalone 300 kcal
+owsianka płatki, mleko
+owsianka ⏎ schabowy ⏎ B: 80 ⏎ T: 40 ⏎ W: 150
+owsianka ⏎ schabowy ⏎ białko 80 g ⏎ tłuszcz 40 g ⏎ węglowodany 150 g ⏎ 1500 kcal
+owsianka, białko 30 g
+owsianka, białko 30 g, masło orzechowe 20 g
+owsianka, cel 2000 kcal
+owsianka, limit 2000
+owsianka, w niej banan i masło orzechowe
+owsianka, w niej banan, a do tego kawa
+owsianka, zrobiłem z wody i płatków
+owsianka: 1 porcja
+owsianka: 300 g
+owsianka: mała miska
+owsianka: na wodzie
+owsianka: z bananem
+owsianka: ⏎ płatki 50 g ⏎ mleko 200 ml ⏎ banan
+papryka faszerowana mięsem i sos pomidorowy
+pierogi ruskie z cebulą i boczkiem
+pierogi z kapustą i kiełbasą
+pierogi z mięsem i cebulą
+pierogi z mięsem i kapustą, barszcz
+pierogi z mięsem i sałatką
+pierogi z mięsem i skwarkami
+pierogi z mięsem, kapusta
+pierogi z serem i owocami
+pierogi z truskawkami i śmietaną
+pizza 900 kcal B40 T30 W100
+pizza i cola razem 900 kcal
+pizza robiona w domu, kawa
+pizza robiona z mąki, drożdży, sera i szynki
+pizza zrobiona z gotowego ciasta, kawa
+placki robiłam z synem, jabłko, banan
+przepis: ⏎ mąka 200 g ⏎ jajka 2 ⏎ mleko 300 ml
+pyzy z mięsem i boczkiem
+razem 700 kcal
+razem z kolegą dwa piwa
+rosół, w nim makaron i marchewka
+ryż robiony z mlekiem
+ryż: 100 g
+ryż: 100 g ⏎ kurczak: 150 g ⏎ brokuły: 200 g
+ryż: basmati
+ryż: biały
+ryż: jaśminowy 80 g
+ryż: pół torebki
+ryż: z warzywami
+sałatka cezar ~450 kcal
+sałatka grecka, pomidor, ogórek, feta, chleb
+sałatka grecka, pomidor, ser, chleb
+sałatka z kurczakiem, pomidor, ogórek, ser
+sałatka zrobiona z pomidorów i mozzarelli
+sałatka, składniki: sałata, kurczak, pomidor
+sałatka, zrobiłam z pomidora, ogórka i fety, i jeszcze bułka
+schabowy z ziemniakami w sumie 850
+schabowy, ziemniaki, razem 900 kcal
+serek wiejski 200 g (22 g białka, 10 g tłuszczu)
+shake 30 g białka 5 g tłuszczu
+shake białkowy 300 g i węglowodany 50 g
+shake zrobiłem z odżywki, mleka i banana
+shake: 30 g białka, 200 ml mleka, banan
+skyr 150 kcal b: 18 t: 0 w: 8
+skyr, 20 g białka i 5 g węglowodanów
+sos zrobiony z jogurtu i czosnku
+sos, składniki: jogurt, czosnek
+spacer 200 kcal, jabłko
+spaghetti, makaron, mięso, sos pomidorowy
+spalony kotlet 400 kcal
+tortilla z kurczakiem
+tortilla, kurczak, sałata
+tortilla: 1 szt
+tortilla: z kurczakiem
+tost, ser
+tost, szynka, ser
+tost: 1 sztuka
+tost: szynka, ser
+tosty przypalone 300 kcal
+tosty robione z chleba razowego i sera
+tosty z szynką i serem
+tosty, szynka, ser
+tosty: 2 szt
+tosty: 3
+tosty: 3 sztuki
+tosty: z serem
+total 1800 kcal
+trening: 400 kcal spalone, potem kurczak z ryżem
+trzy białka, tłuszcz 10 g
+twaróg, białko 30 g i kreatyna 5 g
+uszka z grzybami i barszcz
+wczoraj 1800 kcal, dzisiaj owsianka
+wrap tortilla kurczak sałata sos, cola
+wrap z kurczakiem i warzywami
+wrap, kurczak, sałata
+wrap, tortilla, kurczak, warzywa
+wrap: 1 sztuka
+wrap: 250 g
+wrap: kurczak
+wrap: kurczak, sałata, sos
+wrap: z KFC
+wrapy z kurczakiem i sałatą
+wrapy: 2 sztuki
+wrapy: kurczak, sałata
+zjadłem 1500 kcal
+zostało 300 kcal, zjadłem batona
+zupa dnia 350 kcal
+zupa zrobiona z dyni
+zupa, w niej kurczak i marchewka, chleb
+Ś: owsianka ⏎ O: schabowy ⏎ K: kanapki
+Śniadanie - kanapka: szynka, ser ⏎ Obiad - burger: 1 sztuka ⏎ Kolacja - jogurt: 200 g
+Śniadanie: owsianka ⏎ Obiad: ⏎ 1200 kcal
+Śniadanie: ⏎ 400 kcal ⏎ Obiad: ⏎ 1100 kcal
+śn: jajecznica ⏎ ob: rosół ⏎ kol: twaróg
+śn: jajecznica ⏎ ob: rosół ⏎ kol: twaróg ⏎ razem: 1100 kcal
+śn: jajecznica, ob: rosół, kol: twaróg. Suma 1100 kcal, B 90 T 40 W 80
+śniadanie 350 kcal ⏎ obiad 700 kcal
+śniadanie 400 kcal, obiad 800 kcal, kolacja 500 kcal
+śniadanie jogurt, na mieście kebab, dzień zamknięty na 1700 kcal
+śniadanie owsianka, obiad pierogi, kolacja sałatka, spaliłam na rowerze 400 kcal
+śniadanie owsianka, obiad pizza 1100 kcal
+śniadanie owsianka, obiad schabowy. 1450 kcal
+śniadanie ⏎ 400 kcal ⏎ obiad ⏎ 1100 kcal ⏎ kolacja ⏎ 600 kcal
+śniadanie ⏎ owsianka ⏎ obiad ⏎ schabowy ⏎ kolacja ⏎ kanapka: szynka, ser ⏎ suma ⏎ 1500 kcal
+śniadanie: 2 jajka, chleb (350 kcal) ⏎ obiad: ryż, kurczak (600 kcal)
+śniadanie: jogurt: 200 g
+śniadanie: owsianka ⏎ kolacja: ⏎ razem 1200 kcal
+śniadanie: owsianka ⏎ obiad - 1200 kcal
+śniadanie: owsianka ⏎ obiad: 1200 kcal
+śniadanie: owsianka ⏎ obiad: schabowy ⏎ 1450 kcal
+śniadanie: owsianka ⏎ obiad: ⏎ schabowy ⏎ 1450 kcal
+śniadanie: owsianka, kawa
+no dobra na śniadanie zjadłem eee dwa dwa jajka i kromkę chleba z masłem na obiad był schabowy z ziemniakami a na kolację nic
+Rano Jogurt Skyr i Banan. Na obiad kurczak z ryżem, 200 g ryżu. Na kolację 2 kanapki z szynką
+dzisiaj to tak rano owsianka z bananem potem w pracy pączek jeden no i na obiad spagetti bolognese a wieczorem już tylko jabłko
+na śniadanie skir naturalny z borówkami na obiad łosoś z ziemniakami i brokułem na kolację sałatka grecka
+śniadanie trzy jajka znaczy nie dwa jajka i bułka kajzerka obiad zupa pomidorowa i naleśniki z serem kolacja kefir
+kurde co ja dzisiaj jadłem rano nic na obiad w biurze pierogi ruskie 10 sztuk i kompot a na kolację pizza pół pizzy z salami
+Na śniadanie płatki z mlekiem, na obiad gulasz z kaszą, na podwieczorek kawałek sernika, na kolację tosty z serem dwa
+no to tak na śniadanie była była jajecznica z trzech jajek na maśle i dwie kromki chleba razowego potem kawa z mlekiem
+Na obiad 150 g kurczaka, 100 g ryżu i sałata. Na kolację twaróg 200 g i 2 kromki chleba żytniego
+rano wypiłem tylko kawę czarną bez cukru w południe kebab w bułce a wieczorem żeby nie było tylko serek wiejski i pomidor
+zjadłem na śniadanie bułkę z serem żółtym i i pomidorem na drugie śniadanie jogurt owocowy na obiad rosół z makaronem i udko z kurczaka
+w sumie dzisiaj mało na śniadanie banan na obiad żurek z jajkiem i kiełbasą na kolację 2 parówki z keczupem i chlebem
+Dobra zapisz mi śniadanie to był omlet z dwóch jajek z szynką, obiad makaron z kurczakiem i szpinakiem, kolacja hummus z marchewką
+na śniadanie owsianka taka z 50 g płatków i mlekiem na obiad kotlet mielony z buraczkami i ziemniakami a później jeszcze lody dwie gałki
+śniadanie bajgiel z łososiem i serkiem philadelphia obiad poke z tuńczykiem kolacja zupa krem z dyni
+no więc rano dwie kromki z dżemem w południe zapiekanka taka duża z budki wieczorem piwo i chipsy cała paczka
+Na śniadanie kanapka z pastą jajeczną. Na obiad dorsz 200 g z ryżem i surówką z marchewki. Na kolację ser mozarella z pomidorem
+rano wziąłem odżywkę białkową jedną miarkę na wodzie i banana na obiad była tortilla z kurczakiem na kolację leczo z kiełbasą
+na śniadanie jajka na miękko dwa i pieczywo wasa trzy kromki na obiad risotto z grzybami na kolację nie jadłem
+zjadłem dzisiaj po kolei jogurt grecki z miodem i orzechami potem barszcz czerwony z uszkami a na koniec dnia śledź w oleju z chlebem
+Śniadanie to samo co zawsze czyli 2 jajka i 2 kromki chleba, obiad filet z indyka 180 g i kasza gryczana 80 g, kolacja budyń
+rano croissant z czekoladą i cappuccino na obiad kurczak curry z ryżem na kolację chleb chleb z twarogiem i rzodkiewką
+na obiad byliśmy w macu zjadłem big maca małe frytki i cola zero na kolację owoce to znaczy mandarynki trzy
+na śniadanie parówki sokoliki dwie na obiad schab pieczony z sosem i kluskami śląskimi na kolację galaretka
+Rano 3 naleśniki z nutellą, na obiad nic bo nie było czasu, na kolację 300 g piersi z kurczaka i warzywa na patelnię
+tak jakby śniadanie to były placki z jabłkami potem obiad ryba smażona z frytkami i tą no surówką z kapusty kolacja szklanka mleka i trzy pierniki
+na śniadanie chałka z masłem i kakao na obiad fasolka po bretońsku na przekąskę batonik snickers na kolację sushi 8 kawałków
+zjadłem rano musli z jogurtem naturalnym po południu wołowinę 200 gram z ziemniakami pieczonymi i ogórkiem kiszonym a wieczorem winko lampka
+Śniadanie tost francuski, znaczy 2 tosty, obiad bigos i 1 kromka chleba, podwieczorek kisiel, kolacja sałatka jarzynowa
+na śniadanie awokado z jajkiem na toście no i sok pomarańczowy szklanka na obiad pad thai na kolację dwa jabłka albo nie jedno jabłko
+dobra to rano yyy kasza manna z sokiem malinowym na obiad kotlety sojowe dwa z ziemniakami a na kolację bułka z pasztetem
+Śniadanie 2 tosty z awokado i kawa Inka. Obiad zupa ogórkowa, potem kopytka z masłem. Kolacja 1 kefir
+no więc dzisiaj na śniadanie serek homogenizowany waniliowy i i banan w pracy zjadłem sałatkę z kurczakiem a na kolację pół bagietki z serem camembert
+rano cztery kromki chleba z szynką i z ogórkiem na obiad klopsiki w sosie pomidorowym z makaronem na kolację jajko na twardo jedno
+na śniadanie granola z mlekiem na obiad pstrąg pieczony i kasza pęczak na podwieczorek garść migdałów na kolację zupa z soczewicy
+ja wiem że dużo ale na śniadanie racuchy pięć sztuk na obiad golonka z kapustą na kolację kiełbasa z grilla i musztarda
+Na śniadanie Owsianka z malinami. Na obiad Indyk w sosie kurkowym z ryżem 70 g. Na kolację Serek Bieluch i 3 wafle ryżowe
+śniadanie dwie bułki z masłem orzechowym obiad kurczak z warzywami z woka kolacja ser biały ze szczypiorkiem
+rano jajko sadzone dwa sztuki na bekonie w południe pomidorowa z ryżem i drugie to znaczy filet z kurczaka z mizerią wieczorem herbata i dwa herbatniki
+zjadłem na śniadanie jogurt activia truskawkowy na obiad łazanki na przekąskę mandarynki cztery na kolację kanapka z łososiem wędzonym
+śniadanie to były naleśniki nie wróć to były placki owsiane z bananem obiad krupnik kolacja sałatka z tuńczykiem
+Rano kanapka z żółtym serem, 2 plasterki sera. Na obiad 2 kawałki lasagne. Wieczorem popcorn i cola zero
+na śniadanie omlet na słodko z dżemem na obiad pieczony udziec z kurczaka z batatami na kolację koktajl z kefiru i truskawek
+nic specjalnego śniadanie chleb z masłem i miodem obiad u mamy rolada śląska z kluskami i modrą kapustą kolacja nie pamiętam chyba jabłko
+Śniadanie: płatki owsiane 60 g, mleko 200 ml, rodzynki. Obiad: stek 250 g i sałata. Kolacja: 2 kromki chleba z hummusem
+w sumie to dzisiaj głównie słodkie rano drożdżówka z makiem w południe kawałek szarlotki z lodami a wieczorem na szczęście zupa jarzynowa
+na śniadanie dwa jajka w koszulce i awokado pół na obiad burrito z wołowiną na kolację trzy śledziki i kromka razowca
+rano nic tylko kawa z mlekiem owsianym na obiad pierogi z mięsem osiem sztuk ze śmietaną na kolację jogurt pitny
+Na śniadanie bułka grahamka z twarożkiem. Na obiad makaron carbonara. Na podwieczorek kiwi 2 sztuki. Na kolację wrap z falafelem
+śniadanie musli z musli z mlekiem obiad karkówka z grilla z sałatką z pomidorów kolacja dwa piwa bezalkoholowe i orzeszki
+na śniadanie jaglanka z jabłkiem i cynamonem na obiad ryż z jabłkami znaczy z ryżem i cynamonem a na kolację frankfurterki dwie
+zjadłem dziś w południe zestaw z żabki hot doga z kabanosem wieczorem pół litra maślanki i dwie kromki chleba ze smalcem
+Rano smoothie z mango i szpinakiem, obiad gołąbki 2 sztuki w sosie pomidorowym, kolacja 100 g sera feta i oliwki
+no i na śniadanie no kakao i rogal na obiad ziemniaki z jajkiem sadzonym i kefirem na kolację resztki z obiadu to znaczy ziemniaki
+śniadanie biała kiełbasa i chrzan i chleb obiad czernina kolacja sernik mały kawałek
+na śniadanie 5 naleśników z serem na obiad 1 talerz bigosu na kolację 1 mała kiść winogron
+rano skyr pitny i batonik proteinowy po treningu szejk białkowy na mleku na obiad łosoś 150 gramów z kuskusem na kolację twarożek z dżemem
+na śniadanie kanapki trzy z jajkiem i majonezem na obiad nuggetsy dziewięć sztuk i frytki na kolację arbuz duży kawał
+Śniadanie jogurt naturalny z siemieniem lnianym, obiad kaczka z jabłkami i kluski, kolacja 2 plastry szynki i pomidorki koktajlowe
+to tak na śniadanie nie jadłem na obiad zjadłem ramen a potem jeszcze eee dwa pierożki gyoza i na kolację tylko woda

@@ -5,8 +5,10 @@ const fs=require('fs'),path=require('path'),http=require('http'),{pathToFileURL}
 const WCIECIA=(w,h)=>h>=850?[59,34]:h>=844?[47,34]:h>=800?[50,34]:[20,0];
 const spij=ms=>new Promise(r=>setTimeout(r,ms)),TYP={html:'text/html',js:'text/javascript',mjs:'text/javascript',json:'application/json',css:'text/css',txt:'text/plain',svg:'image/svg+xml',woff2:'font/woff2',wasm:'application/wasm',png:'image/png',jpg:'image/jpeg',webmanifest:'application/manifest+json'};
 // własny serwer z plikami trzymanymi w pamięci: nie trzeba nic uruchamiać, a wersję wybiera się folderem
-const serwer=folder=>new Promise(ok=>{const pam=new Map(),s=http.createServer((q,o)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(folder,path.normalize(u));let b=pam.get(f);
-  if(!b)try{if(!f.startsWith(folder))throw 0;pam.set(f,b=fs.readFileSync(f))}catch(e){o.writeHead(404,{'content-type':'text/html'});return o.end('<!DOCTYPE html>nie ma takiego pliku')}o.writeHead(200,{'content-type':(TYP[f.split('.').pop()]||'application/octet-stream')+';charset=utf-8','content-length':b.length,'cache-control':'max-age=3600'});o.end(b)});s.listen(0,'127.0.0.1',()=>ok({url:`http://localhost:${s.address().port}/`,stop:()=>s.close()}))});
+// mala: z dużej bazy produktów zostaje co dwudziesty wiersz. Wczytanie całej trwa trzy razy dłużej niż otwarcie aplikacji, a przy zwiedzaniu ekranów jest obojętne, ile rzeczy jest na liście
+const obetnij=b=>Buffer.from(b.toString('utf8').split('\n').filter((l,i)=>i<200||i%20===0||l.startsWith('5900951311505')).join('\n'));
+const serwer=(folder,mala)=>new Promise(ok=>{const pam=new Map(),s=http.createServer((q,o)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(folder,path.normalize(u));let b=pam.get(f);
+  if(!b)try{if(!f.startsWith(folder))throw 0;b=fs.readFileSync(f);pam.set(f,b=mala&&f.endsWith('/produkty.txt')?obetnij(b):b)}catch(e){o.writeHead(404,{'content-type':'text/html'});return o.end('<!DOCTYPE html>nie ma takiego pliku')}o.writeHead(200,{'content-type':(TYP[f.split('.').pop()]||'application/octet-stream')+';charset=utf-8','content-length':b.length,'cache-control':'max-age=3600'});o.end(b)});s.listen(0,'127.0.0.1',()=>ok({url:`http://localhost:${s.address().port}/`,stop:()=>s.close()}))});
 
 // Sieć widziana przez aplikację: baza online oddaje zawsze to samo, reszta świata nie odpowiada
 const siec=()=>{const f=window.fetch.bind(window),J=o=>new Response(JSON.stringify(o),{status:200,headers:{'content-type':'application/json'}});
@@ -17,8 +19,8 @@ const siec=()=>{const f=window.fetch.bind(window),J=o=>new Response(JSON.stringi
 const aparat=jest=>{if(!navigator.mediaDevices)return;navigator.mediaDevices.getUserMedia=async()=>{if(!jest)throw new DOMException('brak zgody','NotAllowedError');const c=document.createElement('canvas');c.width=1280;c.height=720;c.getContext('2d').fillRect(0,0,1280,720);return c.captureStream(0)};
   HTMLVideoElement.prototype.play=async()=>{};window.BarcodeDetector=class{static async getSupportedFormats(){return['ean_13','qr_code']}async detect(){return[]}}};
 
-module.exports=async function telefon({url,folder,start='',tekst=0}){ // start: podkatalog z inną wersją językową („en/”); tekst: rozmiar z Ustawień iPhone'a › Większy tekst w px (17 to zwykły)
-  const srv=url?{url,stop(){}}:await serwer(folder),URL0=srv.url+start,exe=[process.env.CHROME,'/usr/bin/google-chrome'].find(x=>x&&fs.existsSync(x)),wolne=new Map();
+module.exports=async function telefon({url,folder,start='',tekst=0,mala=0}){ // start: podkatalog z inną wersją językową („en/”); tekst: rozmiar z Ustawień iPhone'a › Większy tekst w px (17 to zwykły)
+  const srv=url?{url,stop(){}}:await serwer(folder,mala),URL0=srv.url+start,exe=[process.env.CHROME,'/usr/bin/google-chrome'].find(x=>x&&fs.existsSync(x)),wolne=new Map();
   const b=await chromium.launch({...(exe?{executablePath:exe}:{}),args:['--no-sandbox','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE '+new URL(URL0).hostname]}); // żadne zapytanie nie wychodzi poza ten komputer
   const APP=((await(await fetch(URL0)).text()).match(/src="(ui\/app[^"?]*\.js)/)||[])[1]||'ui/app.js',T={URL0,wersja:((await(await fetch(URL0+APP)).text()).match(/VER='([^']+)'/)||[])[1],otwarc:0,spij,en:start==='en/'}; // wersja angielska ma ui/app-en.js
   // angielska przy wczytaniu tłumaczy nazwy z naszych list, więc osoba dostaje dane przepisane tą samą funkcją: bez tego każde „Cofnij” wyglądałoby na zmianę nazw
@@ -31,7 +33,7 @@ module.exports=async function telefon({url,folder,start='',tekst=0}){ // start: 
     await ctx.addInitScript(zegar,o.now);await ctx.addInitScript(siec);await ctx.addInitScript(aparat,o.aparat!==false);await ctx.addInitScript(t=>{window.__TYT=t},tytuly);await ctx.addInitScript(strona);if(o.safari)await ctx.addInitScript(()=>Object.defineProperty(Navigator.prototype,'standalone',{value:false,configurable:true}));if(o.iphone)await ctx.addInitScript(iphone,o.iphone);
     if(tekst)await ctx.addInitScript(px=>{const m=CSS.supports.bind(CSS),g=getComputedStyle.bind(window);CSS.supports=(...a)=>a[1]==='-apple-system-body'||m(...a);window.getComputedStyle=(e,p)=>e.id==='sysf'?{fontSize:px+'px'}:g(e,p)},tekst); // Chrome nie zna czcionki systemowej iPhone'a, a aplikacja właśnie ją mierzy
     const stan=typeof o.stan==='string'?o.stan:o.stan&&JSON.stringify({savedAt:o.now-6e4,...jezyk.wJezyku(structuredClone(o.stan))}); // tekst: zapis dokładnie taki, jaki jest (uszkodzony)
-    await ctx.addInitScript(({stan,ls})=>{if(sessionStorage.__juz||location.pathname.endsWith('/pusta-strona'))return;sessionStorage.__juz=1;for(const k in ls)localStorage[k]=ls[k];if(stan)localStorage['fit.v1']=stan},{stan,ls:{...(o.nowa?{}:{'fit.zdr':'1','fit.ver':T.wersja,'fit.nowe':T.wersja}),...o.ls}});
+    await ctx.addInitScript(({stan,ls})=>{if(sessionStorage.__juz)return;localStorage.clear();indexedDB.deleteDatabase('fit');sessionStorage.__juz=1;for(const k in ls)localStorage[k]=ls[k];if(stan)localStorage['fit.v1']=stan},{stan,ls:{...(o.nowa?{}:{'fit.zdr':'1','fit.ver':T.wersja,'fit.nowe':T.wersja}),...o.ls}});
     const p=await ctx.newPage();p.o=o;p.bledy=[];p.wToku=new Set();p.on('request',r=>{if(r.isNavigationRequest()&&r.frame()===p.mainFrame())p.wToku.clear();p.wToku.add(r)});for(const z of['requestfinished','requestfailed'])p.on(z,r=>p.wToku.delete(r)); // przerwane przeładowaniem nie zawsze dostają swój koniec
     p.on('pageerror',e=>p.bledy.push(e.message.split('\n')[0]));p.on('console',m=>{if(m.type()==='error'&&!/ERR_|favicon|Failed to load resource|^INFO:/.test(m.text()))p.bledy.push(m.text().split('\n')[0])});
     p.on('dialog',d=>d.dismiss());p.on('filechooser',()=>p.plikow++);ctx.on('page',x=>{if(x!==p)x.close().catch(()=>{})});return p}
@@ -40,7 +42,7 @@ module.exports=async function telefon({url,folder,start='',tekst=0}){ // start: 
   T.rozmiar=async(p,width,height)=>{await p.setViewportSize({width,height});await T.wciecia(p)};
   // czeka, aż aplikacja stanie na ekranie, a sieć ucichnie
   T.jest=async p=>{await T.wciecia(p);for(let n=0,i=0;i<1500;i++){if(!p.wToku.size&&await p.evaluate(()=>!!window.__T&&__T.jest()).catch(()=>false)){if(++n>1)break}else n=0;await spij(5)}await T.krok(p,60)};
-  T.otworz=async o=>{const L=wolne.get(o)||[];let p=L.pop();if(p){await p.goto(URL0+'pusta-strona');await p.evaluate(()=>new Promise((ok,zle)=>{localStorage.clear();sessionStorage.clear();const q=indexedDB.deleteDatabase('fit');q.onsuccess=ok;q.onerror=zle})); // najpierw wychodzimy z aplikacji: zamykana dopisuje jeszcze swój stan
+  T.otworz=async o=>{const L=wolne.get(o)||[];let p=L.pop();if(p){await p.evaluate(()=>sessionStorage.clear()); // następne wczytanie zaczyna od czystej pamięci (skrypt wyżej). Zamykana aplikacja dopisuje jeszcze swój stan, dlatego czyści dopiero nowa strona
       const v=p.viewportSize();if(v.width!==o.ekran[0]||v.height!==o.ekran[1])await p.setViewportSize({width:o.ekran[0],height:o.ekran[1]})}else p=await nowy(o);
     T.otwarc++;p.wToku.clear();p.plikow=0;p.bledy.length=0;await p.goto(URL0+(o.sciezka||''));await T.jest(p);return p};
   T.zamknij=async p=>{if(p.isClosed())return;wolne.has(p.o)?wolne.get(p.o).push(p):wolne.set(p.o,[p])};

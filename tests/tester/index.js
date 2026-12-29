@@ -6,6 +6,7 @@
 //   --razem=folder1,folder2   składa wyniki części puszczonych osobno (OUT każdej z nich) w jeden raport; z --zapisz także w punkt odniesienia
 //   --po=folder   zwiedzanie następnych osób: tylko to, czego nie sprawdziła część z tego folderu (OUT osoby „wszystko”); z --tylko=pola od razu złe liczby w polach, które ona znalazła
 //   --start=en/  wersja angielska;  --osoba=nauka,zakupy  tylko te osoby w zwiedzaniu ekranów i w losowym klikaniu
+//   --poziom=3  zwiedza tylko to, do czego dochodzi się w tylu stuknięciach;  --lekko  sama mapa ekranów i przycisków, bez sprawdzania (do porównania dwóch wersji: mozna.js);  --mala  z dwudziestą częścią dużej bazy produktów, dwa razy szybciej
 //   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --tekst=23  „Większy tekst” z iPhone'a (17 to zwykły);  --ekran=320x568  wszyscy na takim telefonie (tyle ma iPhone SE z powiększonym ekranem);  --rowno=3  mniej naraz na słabszym komputerze;  --czas=150  po tylu sekundach zwiedzanie kończy się raportem z tego, co zdążyło;  OUT=folder  gdzie raport
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. Czas aplikacji stoi (zegar.js), więc to samo ziarno daje tę samą drogę klikania.
 const fs=require('fs'),path=require('path'),osoby=require('./osoby'),telefon=require('./telefon'),ekrany=require('./ekrany'),zadania=require('./zadania'),pliki=require('./pliki'),raport=require('./raport'),{sens,roznica,bezId,zleDane}=require('./dane');
@@ -148,15 +149,15 @@ function koniec(c){fs.mkdirSync(OUT,{recursive:true});if(!RAZEM)fs.writeFileSync
 
 if(RAZEM)koniec(scal(RAZEM.split(',').map(f=>JSON.parse(fs.readFileSync(path.join(f,'czesc.json'),'utf8')))));
 else (async()=>{
-  const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,start:arg('start',''),tekst:+arg('tekst',0)});fs.mkdirSync(OUT,{recursive:true});
-  const EK=arg('ekran','').split('x').map(Number),O=osoby(NOW).map(o=>EK[1]?{...o,ekran:EK,...(o.iphone?{iphone:Math.round(o.iphone*EK[0]/o.ekran[0])}:{})}:o),t0=Date.now(),E=ekrany({tel,rob,zglos,czas:+arg('czas',0)}),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
-  const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else for(const x of e.co)mapa.get(k).co.add(x)};
+  const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,start:arg('start',''),tekst:+arg('tekst',0),mala:process.argv.includes('--mala')});fs.mkdirSync(OUT,{recursive:true});
+  const EK=arg('ekran','').split('x').map(Number),O=osoby(NOW).map(o=>EK[1]?{...o,ekran:EK,...(o.iphone?{iphone:Math.round(o.iphone*EK[0]/o.ekran[0])}:{})}:o),t0=Date.now(),E=ekrany({tel,rob,zglos,czas:+arg('czas',0),lekko:process.argv.includes('--lekko')}),glebokosc=+arg('poziom',14),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
+  const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else {const M=mapa.get(k);for(const x of e.co)M.co.add(x);for(const x in e.gl)if(!M.gl[x]||e.gl[x][0]<M.gl[x][0])M.gl[x]=e.gl[x]}};
   const kopia=L=>new Map([...L].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}])),po=arg('po','')&&JSON.parse(fs.readFileSync(path.join(arg('po',''),'czesc.json'),'utf8')),juz=po?kopia(po.juz):new Map(); // co już sprawdzone
   if(po)for(const[k,x]of po.pola)E.pola.set(k,{...x,o:kto(x.o)});
   if(!arg('url',''))for(const[f,e]of pliki(folder,arg('start','')))await zglos(null,{id:'pliki'},'bez-internetu','Pliki',f,`${f}: ${e}`,[]);
   await Promise.all([
-    robi('ekrany')||robi('pola')?(async()=>{const T=arg('osoba',robi('ekrany')?'':'wszystko').split(',').filter(Boolean),z=id=>!T.length||T.includes(id);if(z('wszystko')&&(!po||robi('ekrany')))dolacz(await E.zwiedzaj(kto('wszystko'),{juz}));
-      await Promise.all(O.filter(o=>o.id!=='wszystko'&&(o.tylko==='ekrany'||T.length||/^(nowa|balagan)$/.test(o.id))&&z(o.id)).map(async o=>dolacz(await E.zwiedzaj(o,{juz:kopia(juz)}))));if(robi('pola'))await E.pomylki()})():0,
+    robi('ekrany')||robi('pola')?(async()=>{const T=arg('osoba',robi('ekrany')?'':'wszystko').split(',').filter(Boolean),z=id=>!T.length||T.includes(id);if(z('wszystko')&&(!po||robi('ekrany')))dolacz(await E.zwiedzaj(kto('wszystko'),{juz,glebokosc}));
+      await Promise.all(O.filter(o=>o.id!=='wszystko'&&(o.tylko==='ekrany'||T.length||/^(nowa|balagan)$/.test(o.id))&&z(o.id)).map(async o=>dolacz(await E.zwiedzaj(o,{juz:kopia(juz),glebokosc}))));if(robi('pola'))await E.pomylki()})():0,
     robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('zapis')?uszkodzone():0,
     ...(robi('losowo')?O.filter(o=>!o.tylko).map((o,nr)=>arg('osoba','')&&!arg('osoba','').split(',').includes(o.id)?0:klikaj(o,nr)):[])]); // --osoba zostawia tę samą drogę, tylko bez pozostałych osób
   const kod=mapa.size?tel.kod:'';await tel.stop();

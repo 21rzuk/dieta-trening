@@ -1,6 +1,6 @@
 // NIE SCALAĆ. Szlif z ikony na symulatorze: brak sieci, aktualizacja urwana i zawieszona, przejście z 1.52.0 na wersję z tej gałęzi.
 const fs=require('fs'),path=require('path'),STARA='claude/wersja-1520',NOWA='main';
-module.exports=async P=>{ // próba 12
+module.exports=async P=>{ // próba 13
   const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,start,stop,czysta,karty,oddaj}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
   const wynik=[],W=(n,co,d)=>{wynik.push([n,co,d]);log('WYNIK '+n+' | '+co+' | '+(typeof d==='string'?d:JSON.stringify(d)))};
   const stan=()=>strona(8123,()=>{const s=document.querySelector('script[type=module]'),v=document.querySelector('#v');return{ikona:!!navigator.standalone,ver:s?s.getAttribute('src').split('?v=')[1]:'',nav:!!document.querySelector('#nav [aria-current=true]'),skyr:/Skyr naturalny/.test(v?v.innerText:''),ctrl:!!navigator.serviceWorker.controller,log:(window.__log||[]).slice(-3)}});
@@ -61,7 +61,15 @@ module.exports=async P=>{ // próba 12
     log('pole',await pole());const p=l.find(o=>/Szukaj/i.test(o.t))||{x:150,y:200};let ok=0;
     for(const ms of[900,1300,80]){await G.xy(p.x+20,p.y,ms);await sleep(1800);await shot('10-dymek-'+ms);const d=(await napisy('dymek po '+ms)).find(o=>/^Paste|Paste$/.test(o.t));if(d){await G.xy(d.x,d.y);await sleep(4000);ok=1;break}}
     await shot('10-po');W(10,'dymek „Paste”',ok?'znaleziony':'NIE MA');await napisy('po wklejeniu');W(10,'po stuknięciu',await pole())}finally{ZIKONY=byl}});
-  if(ZATRZYMAJ&&!ZIKONY&&!FIL.includes('10')&&!FIL.includes('11'))throw new Error('bez ikony nie ma czego sprawdzać');
+  if(ZATRZYMAJ&&!ZIKONY&&!FIL.includes('10')&&!FIL.includes('11')&&!FIL.includes('12'))throw new Error('bez ikony nie ma czego sprawdzać');
+  // poprawka 936f60f: strona nowej wersji bez service workera, a jej kod dochodzi po 12 s. Najpierw wgrana wersja (ma stanąć), potem poprawiona.
+  const PO=+process.env.PO||45000,POPR=process.env.GITHUB_REF_NAME||'claude/project-thread-030q4p',wer=()=>fs.readFileSync(path.join(P.root(),'ui/app.js'),'utf8').match(/const VER='([\d.]+)'/)[1];
+  // service worker wyrejestrowany, komplet 1.52.0 zostaje w pamięci: strona nowej wersji idzie z sieci, tak jak wtedy na wolnym Macu
+  const obok=async(n,ref,ms)=>{await telefon(STARA);await strona(8123,async()=>{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();return 1});await serwuj(ref);siec.wisi=/core\/foods\.js/;const z=setTimeout(()=>{siec.wisi=null;P.pusc()},ms);const s=await otworz(ms+45000);clearTimeout(z);siec.wisi=null;P.pusc();await sleep(8000);W(n,ref+' '+wer()+', strona bez service workera',[s,await stan().catch(String)]);await shot(n+'-'+wer());W(n,'następne otwarcie',await otworz())};
+  await przyp(12,'strona wczytana obok service workera',async()=>{await obok(12,'main',PO);await obok(12,POPR,PO)});
+  const przejscia=async(n,ile)=>{let ok=0;for(let k=0;k<ile;k++){await telefon(STARA);await serwuj(POPR);const s=await otworz(75000),v=wer();const a=await aktualna(v,90000);await stop();const b=await otworz();await start();if(/^jest/.test(a)&&b.nav&&b.skyr)ok++;W(n,'przejście '+(k+1),[s,a,b])}W(n,'udane przejścia z 1.52.0 na '+wer(),ok+' z '+ile)};
+  await przyp(13,'przejście z 1.52.0 na poprawioną, Safari',()=>przejscia(13,3));
+  await przyp(14,'przejście z 1.52.0 na poprawioną, z ikony',async()=>{await serwuj(STARA);await czysta();if(!(await ikona()).length)await naIkone();if(!(await ikona()).length)throw new Error('ikona nie powstała');ZIKONY=true;await przejscia(14,4)});
   await przyp(1,'przejście z 1.52.0, dobra sieć',async()=>{await telefon(STARA);await serwuj(NOWA);W(1,'otwarcie',await otworz());W(1,'nowa wersja',await aktualna(NV));await sleep(20000);log('pamięć',await pamiec());await stop();W(1,'potem bez sieci',await otworz());await shot('1-bez-sieci');await rzeczy(1);await trening(1)});
   await przyp(2,'przejście z 1.52.0, sieć zawiesza się na jednym pliku',async()=>{await telefon(STARA);await serwuj(NOWA);siec.wisi=/core\/foods\.js/;const s=await otworz(75000);W(2,'otwarcie, sieć milczy',s);await shot('2-wisi');log('pamięć',await pamiec().catch(String));await rzeczy(2);siec.wisi=null;await sleep(15000);W(2,'sieć odżyła przy otwartej stronie',await stan().catch(String));W(2,'nowa wersja sama',await aktualna(NV,60000));await shot('2-odzyla');await stop();W(2,'zamknięte i otwarte całkiem bez sieci',await otworz());await shot('2-bez-sieci');siec.wisi=null;await start();W(2,'sieć wróciła, otwarcie',await otworz());W(2,'nowa wersja',await aktualna(NV,90000))});
   await przyp(3,'przejście z 1.52.0, plik urwany w połowie',async()=>{await telefon(STARA);await serwuj(NOWA);siec.urwij=/core\/foods\.js/;W(3,'otwarcie, plik urywany',await otworz(30000));await shot('3-urwane');await stop();W(3,'potem bez sieci',await otworz());siec.urwij=null;await start();W(3,'sieć wróciła, otwarcie',await otworz());W(3,'nowa wersja',await aktualna(NV,90000))});

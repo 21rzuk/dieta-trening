@@ -23,6 +23,7 @@ node tests/serie.js light
 node tests/liczby.js
 node tests/na-pewno.js light
 node tests/cale-cwiczenie.js light
+node tests/zrobione.js light
 node tests/z-planu.js light
 node tests/nauka.js
 node tests/przerwa-krok.js light
@@ -42,6 +43,7 @@ node tests/plan-zdanie.js light
 node tests/cwiczenia.js light
 node tests/ptaszek-tempo.js
 node tests/partie.js light
+node tests/przegrane.js light
 node tests/klocki.js light
 node tests/kciuk.js light
 node tests/stoper.js light
@@ -142,6 +144,8 @@ Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięc
 `tests/start.js` pilnuje szybkiego startu ([start.md](start.md)): najwyżej 800 KB kodu przy otwarciu, rzadkie części dopiero po stuknięciu, pierwsze użycie każdej z nich bez internetu i komunikat, gdy części nie da się wczytać.
 
 `tests/na-pewno.js` sprawdza pytanie „na pewno?” przy ciężarze ponad 1,5 raza (i co najmniej 10 kg) większym niż dotąd i przy wadze ciała innej o ponad 10%, a także to, że zwykły wpis nie dostaje pytania.
+
+`tests/zrobione.js` sprawdza, że stuknięcie zrobionego ćwiczenia pokazuje wyniki i niczego nie zmienia, a poprawianie zaczyna dopiero stuknięcie serii.
 
 `tests/cale-cwiczenie.js` sprawdza podwójny ptaszek nad seriami (reszta serii ćwiczenia jednym stuknięciem, Cofnij, brak liczby, pytanie „na pewno?”, rekord) i ekran, który nie gaśnie w trakcie serii: blokada wygaszania trwa przez przerwę i 3 minuty po niej.
 

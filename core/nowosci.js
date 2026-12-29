@@ -38,6 +38,8 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.55.0',k:'przenies',g:'dieta',t:'Zły posiłek albo dzień? Przenieś',o:'Stuknij zapisaną rzecz i wybierz inny posiłek albo „Wczoraj”. „Jutro” robi kopię.',w:'Dieta › zapisana rzecz',b:'Dodaj coś do dnia, a potem to stuknij'},
+  {v:'1.55.0',k:'wagadn',g:'dieta',t:'Popraw wagę z innego dnia',o:'Wybierz ten dzień pod datą i przesuń liczbę. Zapisze się tam, a nie na dziś.',w:'Dieta › data u góry › dzień › Waga'},
   {v:'1.54.0',k:'przepis',g:'dieta',t:'Wklej przepis',o:'Skopiuj składniki ze strony albo z wiadomości, a Szlif policzy cały garnek i Twoją porcję.',w:'Dodaj › pole na górze'},
   {v:'1.54.0',k:'tytul',g:'dieta',t:'Zły posiłek? Stuknij jego nazwę',o:'W otwartym oknie „Dodaj” wybierzesz inny, bez cofania się.',w:'Dodaj › nazwa posiłku na górze'},
   {v:'1.53.0',k:'trend',g:'postep',t:'Sprawdź, dokąd idzie waga',o:'Linia pomija dzienne wahania. Po miesiącu pełnych wpisów zwykle widać też, ile spalasz.',w:'Kalendarz › Waga',b:'Pokaże się po drugim ważeniu'},

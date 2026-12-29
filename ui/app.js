@@ -552,6 +552,8 @@ const NWG={
   przenies(){tab='dieta';cur=today();render();const i=day(cur).items[0];if(i)A.editItem({id:i.id,juz:1});return'#sheet .prz'},
   wagadn(){tab='dieta';cur=shift(today(),-1);dkS='waga';render();return'#v .dk'},
   partie(){NWG.trening();return'#v [data-a=seriePt]'},
+  zegar(){NWG.kciuk();return'#rest:not([hidden]) [data-a=zegar]'},
+  sciagnij(){nwDod();return'#sheet .top'},
   przepis(){nwDod();return'#q'},
   tytul(){nwDod();return'#sheet h2'},
   slady(){SET.slady();return'#sheet [data-a=slady]'},

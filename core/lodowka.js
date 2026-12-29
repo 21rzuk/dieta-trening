@@ -5,7 +5,7 @@
    i znikają, gdy się skończą, a porcja nie jest większa niż to, co zostało.
    Bez DOM i bez sieci. Test: tests/lodowka.js. */
 import {nz,r,shift,today} from './util.js?v=1.55.0';
-import {S,day,naKolacje,tot} from './state.js?v=1.55.0';
+import {S,day,kolej,terazPos,tot} from './state.js?v=1.55.0';
 import {grp,recents,short,stt} from './foods.js?v=1.55.0';
 import {bandOf} from './cele.js?v=1.55.0';
 import {kupione} from './kupione.js?v=1.55.0';
@@ -73,13 +73,11 @@ const WZORY=[ // [pory: 0 śniadanie, 1 obiad, 2 kolacja, 3 przekąski, premia, 
   ['3',.05,['odzywka','mleko,owoc?']],
   ['3',.05,['picie','owoc?']],
   ['3',.1,['orzechy','owoc?']]];
-const UDZIAL=[.25,.35,.3,.1]; // ile kalorii dnia przypada zwykle na posiłek, dopóki nie ma własnych wpisów
+const UDZIAL=[.25,.35,.3,.1,0],UDZIAL2=[.2,.32,.28,.08,.12]; // ile kalorii dnia przypada zwykle na posiłek, dopóki nie ma własnych wpisów
 export function udzialy(dzis=today()){ // własne udziały z ostatnich 14 dni, od 5 dni z co najmniej dwoma posiłkami
-  const a=[0,0,0,0];let n=0;for(let i=1;i<=14;i++){const it=day(shift(dzis,-i)).items,t=tot(it).kcal;if(!(t>0)||new Set(it.map(x=>x.meal)).size<2)continue;n++;for(const x of it)if(a[x.meal]!=null)a[x.meal]+=x.kcal/t}
-  return n<5?UDZIAL:a.map((x,i)=>(x/n+UDZIAL[i])/2)}
-export function poraNa(items,h){ // najbliższy posiłek: pierwszy pusty po ostatnim wpisanym i nie wcześniejszy niż pora dnia; 3 = przekąska
-  const je=m=>items.some(i=>i.meal===m),ost=[2,1,0].find(je),m=Math.max(ost==null?0:ost+1,h<11?0:naKolacje(h)?2:1);
-  return m>2?3:m}
+  const a=[0,0,0,0,0],U=kolej(dzis).includes(4)?UDZIAL2:UDZIAL;let n=0;for(let i=1;i<=14;i++){const it=day(shift(dzis,-i)).items,t=tot(it).kcal;if(!(t>0)||new Set(it.map(x=>x.meal)).size<2)continue;n++;for(const x of it)if(a[x.meal]!=null)a[x.meal]+=x.kcal/t}
+  return n<5?U:a.map((x,i)=>(x/n+U[i])/2)}
+export const poraNa=(k,h)=>terazPos(k,h)[0]??3; // najbliższy posiłek; 3 = przekąska
 
 const klucz=n=>nz(n).replace(/\s+/g,' ').trim(),SWIEZE=new Set(['cieple','danie','zupa']);
 const SKALA=new Set(['dodatek','platki','pieczywo','tortilla']); // kto potrzebuje więcej kalorii, je większe dodatki, nie większe mięso
@@ -97,7 +95,7 @@ function polka(dzis,preg,kcal){ // kupione rzeczy z rolą i porcją
 const porcje=(x,cel)=>{if(!cel)return[x.typ];const a=new Set([x.typ]);for(let g=x.min;g<=x.max+.01;g+=x.st)a.add(g);return[...a].sort((p,q)=>p-q)};
 function* skladniki(m,L){ // wszystkie sensowne zestawy z jednego wzoru: na każde miejsce najwyżej trzy najlepsze rzeczy
   const lepsze=(a,b)=>b.moje-a.moje||a.dzis-b.dzis||a.dni-b.dni||a.f.o-b.f.o;
-  for(const[pory,kara,sl]of WZORY){if(!pory.includes(m))continue;
+  for(const[pory,kara,sl]of WZORY){if(!pory.includes(m===4?0:m))continue; // drugie śniadanie składa się z tego, co pierwsze
     const M=sl.map((s,i)=>{const moze=s.endsWith('?'),k=new Set(s.replace('?','').split(',')),a=L.filter(x=>k.has(x.k)).sort(lepsze).slice(0,i?2:4);return a.length?a:moze?[null]:[]});
     if(M.some(a=>!a.length))continue;
     const idz=function*(i,z){if(i===M.length){yield{z:z.filter(Boolean),kara,puste:z.filter(x=>!x).length};return}for(const x of M[i])if(!x||!z.includes(x))yield*idz(i+1,[...z,x])};yield*idz(0,[])}}
@@ -113,10 +111,10 @@ function dobierz(z,cel){ // najlepsze gramy dla zestawu; cel: {kcal, p, max} alb
 /* lodowka({h: godzina, nie: [zestawy nazw, których nie powtarzać], ile}) = {m: posiłek, L: [{it: [{name,g,kcal,p,f,c}], kcal, p, wcel}]}
    wcel: po tym posiłku dzień jest w paśmie kalorii i w widełkach białka. */
 export function lodowka({h=new Date().getHours(),nie=[],ile=2,dzis=today()}={}){
-  const it=day(dzis).items,m=poraNa(it,h),s=S.settings,t=tot(it),ma=s.kcal>0,pusty={m,L:[]},preg=s.prof&&s.prof.preg;
+  const it=day(dzis).items,m=poraNa(dzis,h),s=S.settings,t=tot(it),ma=s.kcal>0,pusty={m,L:[]},preg=s.prof&&s.prof.preg;
   let cel=null,lo=0,hi=0;const pLo=s.pr&&s.pr.length===2?s.pr[0]:s.p||0,pMid=s.pr&&s.pr.length===2?(s.pr[0]+s.pr[1])/2:s.p||0;
   if(ma){[lo,hi]=s.band||bandOf(s.kcal);if(hi-t.kcal<80||t.kcal>=lo&&t.p>=pLo)return pusty; // dzień jest już w celu albo ponad nim
-    const u=udzialy(dzis),reszta=[0,1,2,3].filter(x=>x>=m&&(x===m||!it.some(i=>i.meal===x))&&!(m===2&&x===3)),czesc=u[m]/reszta.reduce((a,x)=>a+u[x],0)||1, // kolacja zamyka dzień
+    const u=udzialy(dzis),K=kolej(dzis),reszta=K.filter(x=>K.indexOf(x)>=K.indexOf(m)&&(x===m||!it.some(i=>i.meal===x))&&!(m===2&&x===3)),czesc=u[m]/reszta.reduce((a,x)=>a+u[x],0)||1, // kolacja zamyka dzień
       naRaz=Math.max(.4,u[m]*1.3); // nadrabianie całego dnia jednym posiłkiem to nie jest zwykła porcja
     cel={kcal:Math.min(Math.max(0,s.kcal-t.kcal)*czesc,s.kcal*naRaz),p:Math.min(Math.max(0,pMid-t.p)*czesc,pMid*naRaz),max:hi-t.kcal}}
   else if(m===3)return pusty; // bez celu nie ma powodu namawiać na przekąskę
@@ -128,7 +126,7 @@ export function lodowka({h=new Date().getHours(),nie=[],ile=2,dzis=today()}={}){
     const termin=Math.min(...z.filter(x=>x.k!=='dodatek').map(x=>x.dni),30);
     W.push({z,b,c:b.c+kara+puste*.06-z.reduce((a,x)=>a+x.moje,0)/z.length*.05+z.filter((x,i)=>i&&x.dzis&&x.k!=='maslo'&&x.k!=='olej').length*.1+(z[0].dzis?.6:0)-(termin<=2?.08:termin<=5?.04:0)})}
   W.sort((a,b)=>a.c-b.c);const out=[];
-  for(const w of W){if(out.length>=ile)break;if(cel&&m<3&&w.b.kcal<Math.min(cel.kcal*.4,250))continue; // dwa ogórki to nie obiad
+  for(const w of W){if(out.length>=ile)break;if(cel&&m!==3&&w.b.kcal<Math.min(cel.kcal*.4,250))continue; // dwa ogórki to nie obiad
     if(out.some(o=>o.z[0]===w.z[0]||o.z.filter(x=>w.z.includes(x)).length>Math.min(o.z.length,w.z.length)/2+.5))continue;out.push(w)}
   return{m,L:out.map(({z,b})=>({z,b,kcal:b.kcal,p:b.p,wcel:!!cel&&t.kcal+b.kcal>=lo&&t.kcal+b.kcal<=hi&&t.p+b.p>=pLo,
     it:z.map((x,i)=>{const g=b.g[i],f=x.f;return{name:f.name,g,kcal:f.kcal*g/100,p:f.p*g/100,f:f.f*g/100,c:f.c*g/100}})}))}}

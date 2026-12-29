@@ -10,6 +10,7 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 750 KB ko
 | Paragon, etykieta, zdjęcie jedzenia | `ui/aparat.js` | „Skanuj”, aparat |
 | Wykres wagi, „Tydzień”, siła a jedzenie | `ui/liczby.js` | arkusz „Waga”, liczby w Kalendarzu, podsumowanie treningu |
 | „Dzień z telefonu” | `ui/slady.js` | „Wklej notatkę” i „Wklej” ze skrótu |
+| Opis „Jak to zrobić” | `core/jak-cwiczenie.js` | ⋯ przy ćwiczeniu w treningu |
 | Historia z innych aplikacji | `core/historia.js` | wczytanie pliku |
 | Rysowanie kodu QR | `core/qr.js` | „Podaj” |
 | „Zjedz palcem” | `core/kesy.js`, `ui/kesy.js` | porcja produktu z rysunkiem |

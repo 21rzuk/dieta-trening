@@ -527,9 +527,7 @@ const NWG={
   uwagi(){A.settings();return'#sheet .uwr'},
   // tylko po polsku (POLSKIE w core/nowosci.js)
   partie(){NWG.trening();return'#v [data-a=seriePt]'},
-  ostatnio(){NWG.trening();A.progAll();const e=$('#sheet [data-a=prog]');if(e)A.prog({...e.dataset});return'#sheet .osl'},
   slady(){SET.slady();return'#sheet [data-a=slady]'},
-  stoper(){return NWG.kciuk()},
   zwin(){return NWG.pulpit()+' [aria-pressed=true]'},
   paragon(){nwSk('paragon');return'#sheet label.btn'},
   mow(){return nwDk('#v [data-a=mow]')},
@@ -1217,7 +1215,7 @@ let exDo='';const exList=()=>{const ew=exDo==='ewWpis',w=ew?PT.E:active()||{id:'
   const H=uniq(exH()),L=uniq([...H,...EXLIB]),B=L.slice(H.length),cg=n=>exKod(n)[0]||'';
   const row=(n,t)=>{const l=lastSets(n,w.id),b=l&&l.reduce((a,x)=>num(x.w)>num(a.w)||num(x.w)===num(a.w)&&num(x.r)>num(a.r)?x:a);return`<button class="row" data-a="${ew?'ewWez':exDo==='ssWpis'?'ssWez':active()?'exQuick':'klPick'}" data-n="${esc(n)}"${exE&&active()?` data-e="${w.ex.indexOf(exE)}"`:''}><div>${esc(n)}${t||b?`<small>${[t,b?'ostatnio '+tg(n,num(b.w),esc(b.r)):''].filter(Boolean).join(' · ')}</small>`:''}</div>${IC.go}</button>`};
   const kar=(h,L,w='')=>L.length?`${h?`<h3 class="fh">${h}</h3>`:''}<div class="card">${L.map(x=>row(...[].concat(x))).join('')}${w}</div>`:'';
-  if(q){const O=szukajCw(q,L,H.length).slice(0,12);return O.length?kar('',O):`<p class="cap" style="padding-left:0">Nie ma go na liście. Wpisz pełną nazwę i stuknij przycisk niżej.</p>`}
+  if(q){const O=szukajCw(q,L,H.length).slice(0,12);return O.length?kar('',O):`<p class="cap" style="padding-left:0">Nie ma na liście. Dodaj pod własną nazwą.</p>`}
   if(cz){const w=n=>exKod(n).includes(cz),P=PARTIE.filter(p=>p[2]===cz),b=B.filter(w);return kar('',H.filter(w))+(P.length<2?kar(H.some(w)?'Inne':'',b):P.map(([k,n])=>kar(n,b.filter(x=>(partie(x)||{}).g===k))).join('')+kar('Inne',b.filter(x=>!P.some(p=>p[0]===(partie(x)||{}).g))))}
   const al=exE?alts(exE.name):[],g=exE&&(partie(exE.name)||{}).g,pod=n=>al.some(a=>same(a,n)),ta=n=>!!g&&(partie(n)||{}).g===g,Z=exE?uniq([...H.filter(n=>pod(n)||ta(n)),...al,...(al.length?[]:EXLIB.filter(ta).slice(0,8))]).slice(0,12):[],W=new Set(Z);
   return kar('',Z.map(n=>[n,pod(n)?'podobne':'ta sama partia']))+kar(Z.length?'Robione':'',H.filter(n=>!W.has(n)).slice(0,8))+
@@ -1235,7 +1233,7 @@ let ssE=null;const ssL=()=>((ssE!=null?active():klPl())||{}).ex,ssI=()=>ssE??klI
 const ssZap=(f,t)=>{if(ssE!=null){const w=active(),b=JSON.stringify(w.ex),x=w.ex[ssE],i=x.sets.findIndex(s=>!s.done);f();selS=i<0?null:{x,s:i};put('workouts',w.id);close();render();nxShow();return toast(t,()=>{const x=active();if(!x||x.id!==w.id)return;x.ex=JSON.parse(b);selS=null;put('workouts',x.id);render()})}
   const x=klPl(),e=x.ex[klI],c=klCofnij(t,[x.id]);f();klI=x.ex.indexOf(e);close();klZap(x);c()};
 const ewZm=i=>{const s=PT.wpisz(i.dataset.ew,i.value.trim().replace(',','.')),r=i.closest('.set');if(s&&r){r.classList.toggle('done',!!s.done);r.querySelector('.ok').setAttribute('aria-pressed',!!s.done)}}; // liczby w „Popraw serie”
-const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Waga dziś','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Dzisiejsza jest już zapisana.':lw?'Ostatnia waga':''}</p><button class="btn wide" data-a="saveW">Zapisz wagę</button></div>`;
+const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'','Waga dziś','kg',4.4,'kg')}<p class="cap" style="text-align:center;padding:4px 0 10px">${tw?'Dzisiejsza jest już zapisana.':lw?'Ostatnia waga':''}${wagi().length<2?`${tw?' ':lw?'. ':''}Wykres po drugim ważeniu.`:''}</p><button class="btn wide" data-a="saveW">Zapisz wagę</button></div>`;
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}">${t}</button>`;
 const A={
   skan(d){const k=d&&d.k||(parItem||swapItem?'kod':lsGet('fit.skan')||'kod');if(k==='kod')return A.scan();

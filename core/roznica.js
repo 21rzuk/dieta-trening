@@ -2,7 +2,7 @@
    ROZN: czy w zdaniu jest taka różnica. roznica(tekst, ma, jedna) → {zdj: numery rzeczy, które odpadają, obce: słowa o rzeczach, których w tamtym posiłku nie było, reszta: tekst z tym, co dochodzi, ile: 1, gdy ta sama rzecz może dojść drugi raz}.
    ma(słowo) → numery rzeczy z tamtego posiłku, które się tak nazywają (ma(słowo, 1): także tych, które mają je w środku, jak mleko w kawie); jedna(tekst) → czy to nazwa jednego jedzenia.
    „Kawa bez mleka” i „jogurt bez cukru” to opis: „bez” zdejmuje tylko wtedy, gdy nie stoi za nową rzeczą. */
-import {nz} from './util.js?v=1.55.0';
+import {nz} from './util.js?v=1.56.0';
 const NB='(?:by[lł][aoy]?|z?jad[lł][ae]m|mia[lł][ae]m|bra[lł][ae]m|wzi[aeąę][lł][ae]m|(?:wy)?pi[lł][ae]m|da[lł][ae]m|doda[lł][ae]m|robi[lł][ae]m|zrobi[lł][ae]m|chcia[lł][ae]m|ruszy[lł][ae]m|tkn[aąeę][lł][ae]m|zmiesci[lł][ae]m|dawa[lł][ae]m|dawaj|dodawaj|licz|wpisuj|ma|mam)';
 const ZAM=/^(za|pod|wy)mieni(l[ae]m|on[aey]|ony)$|^(za|pod|wy)mieni(am|lismy|lysmy)$/,ODP=/^(pomin(al|el)[ea]m|pominelismy|odpusci(l[ae]m|lismy)|odpadl[aoy]?|wypadl[aoy]?|zabraklo|brak|brakowalo|skonczyl[aoy]?|odjal[ea]m|odejmij|odlicz|usun|wyrzuc|wywal|skresl|wykresl|zastapil[aoiy]?|zastapil[ae]m)$/,
   ODJ=/^(bez|oprocz|poza|procz|minus|wyjatkiem|ani)$/,NIEB=new RegExp('^'+NB+'$'),LACZ=/^(i|oraz|ani|a|plus)$/,PUSTE=/^(tylko|ale|jedynie|tyle|ze|z|tym|ta|roznica|sie|moze|razem|wyjatkiem|a|no|to|za|dzis|dzisiaj|tam|jednak|akurat|juz|wcale|w|ogole|sobie|mi|dla|odmiany|tego|tej|tych|ten|te|tamtego|by[l]?[aoy]?|byl[aoy]?|i|oraz|plus|jeszcze|do)$/,

@@ -19,7 +19,7 @@ const powody=[],uwagi=[],niepewne=[];
 const powod=(tytul,opis=[],klucz=opis)=>{const kod=md5(tytul+'\n'+[].concat(klucz).join('\n')).slice(0,4);powody.push({kod,tytul,opis:[].concat(opis),ok:celowo.has(kod)});if(!celowo.has(kod))mow(`NIE: ${tytul}`)};
 
 // ---- skąd jest stara wersja i czy to, co zapamiętane, dotyczy tych samych plików ----
-function zSerwera(){if(git('fetch','-q','origin','gh-pages','main')===null)uwagi.push('Nie udało się zapytać GitHuba, porównuję z tym, co ten komputer pobrał ostatnio.');
+function zSerwera(){if(git('fetch','-q','origin','+gh-pages:refs/remotes/origin/gh-pages','+main:refs/remotes/origin/main')===null)uwagi.push('Nie udało się zapytać GitHuba, porównuję z tym, co ten komputer pobrał ostatnio.');
   const c=git('rev-parse','origin/gh-pages');if(!c)throw new Error('Nie widzę origin/gh-pages. Podaj folder starej wersji: node tests/tester/mozna.js /nowa /stara');
   const f=path.join(TMP,'serwer-'+c.slice(0,12));if(fs.existsSync(f))return f;
   for(const x of fs.existsSync(TMP)?fs.readdirSync(TMP):[])if(x.startsWith('serwer-'))fs.rmSync(path.join(TMP,x),{recursive:true,force:true}); // 85 MB na wersję

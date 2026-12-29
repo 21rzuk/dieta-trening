@@ -6,9 +6,9 @@ import {short} from './foods.js?v=1.53.0';
 import {gladka,wDniu,wazenia} from './trend.js?v=1.53.0';
 import {label} from './plyty.js?v=1.53.0';
 const kc=k=>tot(day(k).items).kcal;
-/* Pełne dni tygodnia: ten sam próg co w zDni (zwyczaj w core/cele.js), liczony z 28 dni do końca tygodnia. Dziś się nie liczy, dni ze „Stołu” też nie. */
+/* Pełne dni tygodnia: ten sam próg co w zDni (zwyczaj w core/cele.js), liczony z 14 dni do końca tygodnia (z dłuższego okna ktoś, kto zaczął jeść mniej, miałby same „niepełne” dni). Dziś się nie liczy, dni ze „Stołu” też nie. */
 export function pelne(mon){const wcz=shift(today(),-1),kon=[shift(mon,6),wcz].sort()[0];if(kon<mon)return[];
-  const D=[...Array(28)].map((_,i)=>shift(kon,-i)).filter(k=>!day(k).stol),z=zwyczaj(D.map(kc));return D.filter(k=>k>=mon&&kc(k)>=z.od&&kc(k)<=z.do).sort()}
+  const D=[...Array(14)].map((_,i)=>shift(kon,-i)).filter(k=>!day(k).stol),z=zwyczaj(D.map(kc));return D.filter(k=>k>=mon&&kc(k)>=z.od&&kc(k)<=z.do).sort()}
 // ćwiczenia, w których w tym tygodniu padł szacowany maks większy niż kiedykolwiek wcześniej (serie dopisane z planu i bez ciężaru się nie liczą, jak w podsumowaniu treningu)
 export function rekordy(mon){const nd=shift(mon,6),M=new Map;for(const w of Object.values(S.workouts)){if(!w.end||w.kind||w.date>nd)continue;for(const e of w.ex)for(const s of e.sets)if(s.done&&!s.p&&num(s.w)>0&&num(s.r)>0){
     const k=nz(e.name).trim(),x=M.get(k)||{n:e.name,t:0,b:0},f=w.date>=mon?'t':'b';x[f]=Math.max(x[f],e1(num(s.w),num(s.r)));M.set(k,x)}}

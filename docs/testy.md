@@ -90,6 +90,7 @@ Mówi NIE, gdy:
 - nowa nazwa na naszej liście jedzenia zabiera zwykłe słowo: po dodaniu „Ciasta Snickers” samo „snickersa” dawało kawałek ciasta. Sprawdza każde słowo z każdej nowej nazwy, samo i odmienione,
 - przybyło ruchów: codzienne zadanie jest dłuższe albo przycisk stoi o stuknięcie dalej od startu,
 - przycisk przestał reagować, choć w starej wersji reagował, albo jest złamana zasada z `zasady.js`,
+- drugie szybkie stuknięcie (po 120 ms, w to samo miejsce) coś zmienia. Idzie przez każdy przycisk z codziennych zadań i zamykanie arkuszy, razem około 130 stuknięć, na telefonie wąskim i zwykłym (`--tylko=dwa-razy`). Tak wyszło na jaw, że „Start” zmieniał pierwszą serię z 8 na 7, ale tylko na wąskim,
 - jest nowy błąd, martwy albo zasłonięty przycisk (ekrany do trzech stuknięć od startu, zadania, uszkodzony zapis, 500 losowych stuknięć).
 
 Każdy powód ma kod. Gdy zmiana jest zamierzona: `--celowo=a1f3,07bc`; wystarczy inny szczegół, a kod też będzie inny i trzeba spojrzeć jeszcze raz. `--galaz` sprawdza gałąź przed oddaniem do scalenia (numer może być jeszcze stary). Ekrany, na których przybyło przycisków albo słów, i zdania, które wychodzą inaczej, ale niczego nie gubią, stoją pod „Do wiadomości”, a całość w pliku podanym na końcu wydruku. Pełny `node tests/tester` zwiedza dalej i jako dwanaście osób.

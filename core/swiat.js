@@ -106,7 +106,6 @@ Jambalaya|161|13.8|8|8.7|350
 Tamale|174|7.4|9|15.8|140
 Kurczak generała Tso|295|12.9|16.4|24|300
 Black Russian|279|0|0.1|21.2|75
-Bloody Mary|73|0.7|0.2|3.8|225
 Manhattan (koktajl)|222|0|0|1.8|120
 Wódka z sokiem pomarańczowym|92|0.6|0.3|7.7|225
 Trifle|169|3.5|7.2|23.2|73

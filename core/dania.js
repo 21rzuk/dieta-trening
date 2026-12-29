@@ -353,7 +353,7 @@ Zupa nic|103|4.6|4.2|11.7|300|1
 Moczka|203|3.3|7.1|34.4|150|1
 Buchty na parze|245|6.9|5.3|42.2|100|1
 Kołocz śląski z serem|306|11.3|12.4|37.1|120|1
-Miodownik|349|5.1|17.2|43.6|120|1
+Miodownik|340|5.1|17.2|41.4|120|1
 Babeczka waniliowa|366|6.7|15.6|49.7|70|1
 Chlebek bananowy (banana bread)|333|6.1|15.9|43.4|80|1
 Ciastka owsiane|505|9|22.6|65.9|25|1
@@ -364,7 +364,7 @@ Mleko czosnkowe z miodem|72|3.1|3|8.1|250|1
 Herbata z prądem|45|0|0|4.3|250|1
 Napój owsiany z kakao|57|1.4|1.7|9.6|250|1
 Fasolka szparagowa z migdałami|110|3.4|8|8.5|180|1
-Piernik staropolski|368|5.6|9.8|64.2|80|1
+Piernik staropolski|351|5.6|9.8|60.1|80|1
 Mrowisko|394|6.8|18.7|50.8|80|1
 Prażuchy (fusie)|142|3.7|3|25.3|300|1
 Kugel ziemniaczany|132|3.5|4.6|19.7|250|1

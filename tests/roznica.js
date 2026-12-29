@@ -43,7 +43,16 @@ const Z=`0|to co wczoraj, tylko zamiast banana jabłko|Owsianka na mleku, Kawa z
 2|jak wczoraj, tylko jedna kromka chleba|Szynka, Ser żółty, Pomidor, Chleb żytni=40
 2|jak wczoraj, i jeszcze chleb pszenny|Chleb żytni=80, Szynka, Ser żółty, Pomidor, Chleb pszenny
 2|jak wczoraj, tylko sok pomidorowy|Chleb żytni, Szynka, Ser żółty, Pomidor, Sok pomidorowy
-1|rosół z makaronem, makaron zostawiłem|Rosół`.split('\n').map(l=>l.split('|'));
+1|rosół z makaronem, makaron zostawiłem|Rosół
+1|jak wczoraj bez surówki i coli|Pierś z kurczaka pieczona, Ryż biały ugotowany, ~coli
+2|jak wczoraj, bez szynki, masła i pomidora|Chleb żytni, Ser żółty, ~masła
+0|jak wczoraj bez szynki i sera|Owsianka na mleku, Banan, Kawa z mlekiem, ~szynki, ~sera
+2|jak wczoraj, odpuściłem szynkę i masło|Chleb żytni, Ser żółty, Pomidor, ~masło
+2|jak wczoraj bez pomidora i zielonej sałaty|Chleb żytni, Szynka, Ser żółty, ~zielonej sałaty
+1|jak wczoraj bez surówki i gotowanych ziemniaków|Pierś z kurczaka pieczona, Ryż biały ugotowany, ~gotowanych ziemniaków
+1|jak wczoraj bez surówki i colę|Pierś z kurczaka pieczona, Ryż biały ugotowany, Cola
+1|jak wczoraj bez ryżu, ziemniaki i cola|Pierś z kurczaka pieczona, Surówka z marchewki, Ziemniaki, Cola
+2|jak wczoraj bez szynki i parówka|Chleb żytni, Ser żółty, Pomidor, Parówk`.split('\n').map(l=>l.split('|'));
 (async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block',locale:'pl-PL'});
 await c.addInitScript(()=>{if(localStorage.getItem('fit.v1'))return;const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
   const P=[[0,'Owsianka na mleku',300,110],[0,'Banan',120,89],[0,'Kawa z mlekiem',250,20],[1,'Pierś z kurczaka pieczona',150,165],[1,'Ryż biały ugotowany',200,130],[1,'Surówka z marchewki',120,60],[2,'Chleb żytni',80,250],[2,'Szynka',40,110],[2,'Ser żółty',40,350],[2,'Pomidor',120,18]],days={};let u=0;

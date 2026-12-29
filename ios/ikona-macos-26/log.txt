@@ -1,20 +1,28 @@
-1065.4 serwuję main 2e3eafb
-1065.4 nowa wersja: 1.53.0
-1066.3 serwuję claude/wersja-1520 5408b40
-1066.3 --- 8. ikona na ekranie początkowym
-1067.0 serwuję claude/wersja-1520 5408b40
-1074.3 napisy ekran początkowy 7:51@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
-1079.3 napisy ekran początkowy 7:52@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Q Search@200,718 | Files@338,167 | Host@339,267
-1083.8 napisy ekran początkowy 7:52@74,33 | Q App Library@199,114 | Other@107,347 |  System@291,346
-1088.2 napisy ekran początkowy 7:52@74,33 | Q App Library@199,114 | Other@107,347 |  System@291,346
-1103.1 napisy menu 7:52@74,33 | X@362,94 | TRENING I MAKRO.@175,282 | WYSTARCZY@121,324 | Bez konta. Wpisy zostają w telefonie.@154,387 | ch@164,541 | Share@209,542 | Add to Bookmarks@254,583 | Add Bookmark to...@258,627 | Szlif to dziennik, nie@71,719 | úrazie najpierw zapy@72,736 | + New Tab@202,689 | New Private Tab@249,730 | Bookmarks@190,814 | r@301,790 | All Tabs@306,814
-1110.8 napisy udostępnij 7:52@74,33 | X@362,94 | TRENING I MAKRO.@175,281 | WYSTARCZY.@122,324 | Bez konta. Wpisy zostają w telefonie.@154,387 | H@64,534 | Szlif@128,510 | localhost@142,531 | Options >@157,570 | News@67,701 | Reminders@155,701 | More@244,701 | Copy@67,826 | Add to@155,826 | Bookmarks@155,841 | Add to@243,825 | Reading List@244,842 | View More@332,826
-1117.6 napisy więcej 7:52@74,32 | Apps@200,111 | Suggestions@84,182 | News@101,223 | Reminders@121,275 | C@350,32 | Edit@355,110
-1122.9 napisy w dół 7:52@74,32 | Apps@200,111 | Suggestions@84,182 | News@101,223 | Reminders@121,275 | C@350,32 | Edit@355,110
-1128.0 napisy w dół 7:52@74,32 | Apps@200,111 | Suggestions@84,182 | News@101,223 | Reminders@121,275 | C@350,32 | Edit@355,110
-1133.2 napisy w dół 7:52@74,32 | Apps@200,111 | Suggestions@84,182 | News@101,223 | Reminders@121,275 | C@350,32 | Edit@355,110
-1133.2 WYNIK 8 | ikona na ekranie początkowym | PRZERWANE nie ma Add to Home Screen
-1136.6 PRZERWANE Error: bez ikony nie ma czego sprawdzać
-    at module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:49:31)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async /Users/runner/work/dieta-trening/dieta-trening/ios/pilot.js:51:81
+1683.5 serwuję main 2e3eafb
+1683.5 nowa wersja: 1.53.0
+1684.2 serwuję claude/wersja-1520 5408b40
+1684.2 --- 8. ikona na ekranie początkowym
+1684.9 serwuję claude/wersja-1520 5408b40
+1692.9 napisy ekran początkowy 8:02@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Q Search@200,718 | Files@338,167 | Host@339,267
+1697.6 napisy ekran początkowy 8:02@74,33 | Q App Library@199,114 | Other@107,347 |  System@291,346
+1702.2 napisy ekran początkowy 8:02@74,33 | Q App Library@199,114 | Other@107,347 |  System@291,346
+1706.5 napisy ekran początkowy 8:02@74,33 | Q App Library@199,114 | Other@107,347 |  System@291,346
+1732.5 napisy menu 8:02@74,33 | X@362,94 | TRENING I MAKRO.@175,282 | WYSTARCZY@121,324 | Bez konta. Wpisy zostają w telefonie.@154,387 | Share@206,542 | Add to Bookmarks@249,583 | M Add Bookmark to...@241,626 | Szlif to dziennik, nie@71,719 | urazie najpierw zapy@71,736 | + New Tab@201,689 | New Private Tab@248,731 | Bookmarks@188,814 | All Tabs@304,814
+1741.0 napisy udostępnij 8:03@74,33 | X@362,94 | TRENING I MAKRO.@175,281 | WYSTARCZY.@122,324 | Bez konta. Wpisy zostają w telefonie.@154,387 | H@64,534 | Szlif@128,510 | localhost@142,531 | Options ›@157,570 | News@67,701 | Reminders@155,701 | More@244,701 | Copy@67,826 | Add to@155,826 | Bookmarks@155,841 | Add to@243,825 | Reading List@244,842 | View More@332,826
+1748.1 napisy więcej 8:03@74,33 | H@59,124 | Szlif@123,99 | localhost@137,121 | Options >@152,160 | News@62,291 | Reminders@154,291 | More@246,291 | Copy@62,416 | Add to@154,414 | Bookmarks@154,431 | Add to@246,414 | Reading List@246,432 | M Add Bookmark to...@126,489 | Add to Favorites@133,539 | Find on Page@120,590 | +)@48,640 | Add to Home Screen@147,641 | Markup@101,711 | Print@90,760 | Edit Actions@201,823 | X@362,95 | ^@336,368 | View Less@337,416
+1757.0 napisy dodaj 8:03@74,32 | ....@298,37 | Add to Home Screen@201,111 | Add@353,110 | H@44,208 | Szliff@106,182 | http://localhost:8123/@171,232 | Open as Web App@88,319 | An icon will be added to your Home Screen so you can@184,359 | quickly access this website.@103,376 | "Szlif"@66,563 | a we@62,614 | r@141,612 | t@181,611 | i@296,610 | S@79,667 | d@119,664 | f@161,665 | g@201,668 | h@240,663 | Z@82,720 | × C@139,720 | V@201,720 | b@241,718 | n@278,720 | m@318,720 | x@372,722 | 123@53,773
+1768.6 napisy ekran początkowy 8:03@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+1774.4 napisy ekran początkowy 8:03@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+1774.4 ikona [{"x":61,"y":322}]
+1774.4 WYNIK 8 | ikona | jest
+1775.1 zamknij: Command failed: xcrun simctl terminate 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F com.apple.webapp
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.apple.webapp.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "com.apple.webapp" failed. found nothing to terminate
+	found nothing to terminate
+
+1779.0 napisy ekran początkowy 8:03@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+1783.6 napisy ekran początkowy 8:03@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+1789.5 WYNIK 8 | otwarcie z ikony | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":false,"ctrl":false,"log":[],"ms":5806}

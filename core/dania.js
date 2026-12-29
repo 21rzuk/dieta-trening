@@ -375,4 +375,83 @@ Kawior po żydowsku|160|12.6|10.7|2.5|80|1
 Moskole|176|4.4|3.2|32.6|150|1
 Potrawka z kury|106|11.1|4.9|4|300|1
 Kawior z bakłażana|97|1.1|6.7|9.5|100|1
-Crème brûlée|339|4.2|27.4|18.6|120|1`;
+Crème brûlée|339|4.2|27.4|18.6|120|1
+Schab po cygańsku|110|11.3|5.3|4.2|250|1
+Schab z pieczarkami (duszony)|133|13.1|7.6|2.9|220|1
+Kotlet z indyka panierowany|256|24|11.6|12.8|150|1
+Kotlet drobiowy mielony|241|17.4|14.5|10.2|100|1
+Kotlet rybny|191|17|8.6|10.6|100|1
+Kotlet z kaszy gryczanej|180|8.4|7.9|19.8|90|1
+Kotlet ziemniaczany|178|3.8|6.2|27.1|100|1
+Kotlet z cukinii|176|7.4|10.3|14|90|1
+Polędwiczki w sosie|129|14|6.8|2.8|220|1
+Łopatka wieprzowa duszona|231|15.3|17.5|2.1|200|1
+Gulasz drobiowy|96|12.5|3|4.3|250|1
+Kurczak w sosie pomidorowym|104|13.9|3.3|4.6|250|1
+Kurczak w sosie własnym|212|14.5|15.9|1.8|250|1
+Kurczak w sosie pieczarkowym|123|14.5|5.9|3|250|1
+Kurczak ze szpinakiem w śmietanie|133|16.2|6.7|2.1|250|1
+Karkówka w sosie|168|13.6|11.1|2.7|220|1
+Żeberka w sosie|227|12.3|18|3.2|250|1
+Wołowina w sosie|126|16.1|5.1|3.3|220|1
+Indyk w sosie|140|17|6.4|2.9|220|1
+Łosoś w sosie śmietanowym|230|16.5|17|1.9|220|1
+Dorsz w sosie|124|12.9|6.5|2.9|220|1
+Ryba pieczona|129|20.5|4.7|0.2|150|1
+Makaron z mięsem mielonym|175|8.2|7.8|18.1|350|1
+Makaron z brokułami|144|4.5|4.9|21.3|350|1
+Makaron z cukinią|141|5.1|4.7|19.9|330|1
+Makaron z boczkiem|196|6.6|8.8|22.5|320|1
+Makaron zapiekany z szynką|191|10.4|7.7|19.9|330|1
+Zupa z soczewicy|46|2.4|1.2|7|350|1
+Zupa z ciecierzycy|49|1.9|1.6|6.6|350|1
+Zupa porowa z ziemniakami|45|0.9|1.8|6.8|350|1
+Zupa pieczarkowa domowa|36|1.2|1.8|4.2|350|1
+Krem z pieczarek|43|1.4|2.6|4.1|350|1
+Krem z pomidorów|40|0.8|2.7|3|350|1
+Botwinka (zupa)|32|0.9|1.5|4.1|350|1
+Ziemniaki zapiekane|155|4.5|8.3|15.8|250|1
+Ziemniaki smażone z cebulą|132|1.8|5|20.6|250|1
+Zapiekanka ziemniaczana z mięsem mielonym|181|8.3|10.6|13.2|300|1
+Zapiekanka makaronowa z kurczakiem|174|12.9|6.8|15|300|1
+Placki bananowe|184|6.5|6.9|24.9|120|1
+Placki twarogowe|222|16.4|9.5|17.2|120|1
+Omlet białkowy z białek|79|11.9|3|1.2|150|1
+Owsianka proteinowa domowa|134|12|3.2|13.9|320|1
+Owsianka nocna na jogurcie|122|5.5|3.2|17.2|300|1
+Jaglanka na mleku|100|3.9|2|16.2|300|1
+Pudding chia na mleku|124|5.2|6.1|13.1|200|1
+Jajka w majonezie|231|10.6|20|1.3|150|1
+Sałatka z mozzarellą|114|5.5|9.2|2.8|250|1
+Sałatka z awokado|79|1.2|6.9|4.9|250|1
+Sałatka z krewetkami|84|7.9|4.7|2.7|250|1
+Sałatka z rukolą|150|5|13.5|3.9|200|1
+Sałatka z pomidorów|57|0.9|4.3|4.4|200|1
+Sałatka z ogórka|49|0.7|3.2|5|150|1
+Sałatka z ciecierzycą|94|3.1|4.8|9.4|250|1
+Sałatka z łososiem wędzonym|79|5.1|5.6|2.5|250|1
+Sałatka z burakiem (i fetą)|136|4.5|10|8.2|220|1
+Sałatka z selera (z ananasem)|149|1.2|10.9|12.9|150|1
+Surówka z selera|70|1.5|3.2|9.8|150|1
+Surówka z pora|118|1.3|7.9|11.4|150|1
+Surówka z białej kapusty|72|1.1|4.4|8|150|1
+Szpinak ze śmietaną|86|3.3|6.8|4.7|150|1
+Cukinia smażona|74|1.5|6.3|4|150|1
+Bakłażan pieczony|74|1.2|5.2|7.3|150|1
+Warzywa pieczone|91|1.6|4.6|11.7|250|1
+Warzywa grillowane|60|1.8|3.8|5.7|200|1
+Warzywa gotowane|32|1.7|0.4|6.7|200|1
+Kapusta duszona z kiełbasą|87|4.4|5.6|5.7|300|1
+Kapusta młoda duszona|65|1.6|3.6|7.6|200|1
+Naleśniki ze szpinakiem|145|7|6.5|15|220|1
+Naleśniki z kurczakiem|164|13.3|6|13.8|250|1
+Ciasto z truskawkami|131|2.1|4.9|20|120|1
+Ciasto z rabarbarem|283|5.2|12.2|38.6|120|1
+Ciasto ze śliwkami|293|5.1|12.3|41|120|1
+Ciasto z budyniem|307|5.1|15.2|37.9|120|1
+Biszkopt z owocami|215|2.6|11.3|26.1|120|1
+Muffinka czekoladowa|385|7.2|18.9|47.7|70|1
+Bułka drożdżowa|319|8|8.7|52.2|80|1
+Rogalik z dżemem|389|5.8|19.3|48.3|50|1
+Żeberka z kapustą|155|8.6|12.2|2.4|300|1
+Kanapka z masłem|348|7|16.5|42.5|45|1`;

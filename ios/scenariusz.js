@@ -1,6 +1,6 @@
 // NIE SCALAĆ. Szlif z ikony na symulatorze: brak sieci, aktualizacja urwana i zawieszona, przejście z 1.52.0 na wersję z tej gałęzi.
 const fs=require('fs'),path=require('path'),STARA='claude/wersja-1520',NOWA='main';
-module.exports=async P=>{ // próba 13
+module.exports=async P=>{ // próba 14
   const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,start,stop,czysta,karty,oddaj}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
   const wynik=[],W=(n,co,d)=>{wynik.push([n,co,d]);log('WYNIK '+n+' | '+co+' | '+(typeof d==='string'?d:JSON.stringify(d)))};
   const stan=()=>strona(8123,()=>{const s=document.querySelector('script[type=module]'),v=document.querySelector('#v');return{ikona:!!navigator.standalone,ver:s?s.getAttribute('src').split('?v=')[1]:'',nav:!!document.querySelector('#nav [aria-current=true]'),skyr:/Skyr naturalny/.test(v?v.innerText:''),ctrl:!!navigator.serviceWorker.controller,log:(window.__log||[]).slice(-3)}});
@@ -15,7 +15,7 @@ module.exports=async P=>{ // próba 13
   const ikona=async()=>{ // ikona siada na drugiej stronie ekranu początkowego; strona sprawdzana napisem za każdym razem
     await pilot('dom',{},60000);await sleep(1500);for(let i=0;i<4;i++){const e=(await napisy('ekran początkowy')).find(o=>/^Szlif/.test(o.t));if(e)return[{x:e.x,y:e.y-45}];await P.dotyk([{x:350,y:640,t:0},{x:30,y:640,t:.2}]);await sleep(2500)}return[]};
   const ZATRZYMAJ=!!process.env.TYLKO_IKONA;let ZIKONY=false; // najpierw w samym Safari, bez dotyku: zamknięcie i otwarcie adresu
-  const otworz=async(ms=90000,pusty=0)=>{if(!ZIKONY){try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){}await sleep(1500);karty.splice(0).forEach(k=>k.destroy());const T=Date.now();sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);let s=null;
+  const otworz=async(ms=90000,pusty=0)=>{if(!ZIKONY){try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){}await sleep(1500);karty.splice(0).forEach(k=>k.destroy());const T=Date.now();for(let i=0;i<3;i++)try{sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);break}catch(e){log('openurl: jeszcze raz');await sleep(5000)}let s=null;
       while(Date.now()-T<ms){s=await Promise.race([stan(),sleep(5000)]).catch(e=>({blad:String(e).slice(0,120)}));if(s&&s.nav&&s.skyr)break;await sleep(400)}return{...(s||{strona:'milczy'}),ms:Date.now()-T}}
     try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){} // karta w Safari też słucha poleceń, więc musi zniknąć
     try{sh(`xcrun simctl terminate ${UDID} ${G.WEB}`)}catch(e){log('zamknij: '+e.message)}
@@ -65,7 +65,7 @@ module.exports=async P=>{ // próba 13
   // poprawka 936f60f: strona nowej wersji bez service workera, a jej kod dochodzi po 12 s. Najpierw wgrana wersja (ma stanąć), potem poprawiona.
   const PO=+process.env.PO||45000,POPR='main',wer=()=>fs.readFileSync(path.join(P.root(),'ui/app.js'),'utf8').match(/const VER='([\d.]+)'/)[1];
   // service worker wyrejestrowany, komplet 1.52.0 zostaje w pamięci: strona nowej wersji idzie z sieci, tak jak wtedy na wolnym Macu
-  const obok=async(n,ref,ms)=>{await telefon(STARA);await strona(8123,async()=>{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();return 1});await serwuj(ref);siec.wisi=/core\/foods\.js/;const z=setTimeout(()=>{siec.wisi=null;P.pusc()},ms);const s=await otworz(ms+45000);clearTimeout(z);siec.wisi=null;P.pusc();await sleep(8000);W(n,ref+' '+wer()+', strona bez service workera',[s,await stan().catch(String)]);await shot(n+'-'+wer());W(n,'następne otwarcie',await otworz())};
+  const obok=async(n,ref,ms)=>{await telefon(STARA);await strona(8123,async()=>{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();setTimeout(()=>{location.href='http://localhost:8125/'},300);return 1});await sleep(8000);await serwuj(ref);siec.wisi=/core\/foods\.js/;const z=setTimeout(()=>{siec.wisi=null;P.pusc()},ms);const s=await otworz(ms+45000);clearTimeout(z);siec.wisi=null;P.pusc();await sleep(8000);W(n,ref+' '+wer()+', strona bez service workera',[s,await stan().catch(String)]);await shot(n+'-'+wer());W(n,'następne otwarcie',await otworz())};
   await przyp(12,'strona wczytana obok service workera',async()=>{await obok(12,'2e3eafb126c3eaa1fc01204870cc2472eeb211ff',PO);await obok(12,POPR,PO)});
   const przejscia=async(n,ile)=>{let ok=0;for(let k=0;k<ile;k++){await telefon(STARA);await serwuj(POPR);const s=await otworz(75000),v=wer();const a=await aktualna(v,90000);await stop();const b=await otworz();await start();if(/^jest/.test(a)&&b.nav&&b.skyr)ok++;W(n,'przejście '+(k+1),[s,a,b])}W(n,'udane przejścia z 1.52.0 na '+wer(),ok+' z '+ile)};
   await przyp(13,'przejście z 1.52.0 na poprawioną, Safari',()=>przejscia(13,3));

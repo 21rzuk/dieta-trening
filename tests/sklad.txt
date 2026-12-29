@@ -381,3 +381,28 @@ makaron, składniki: ser, szpinak, kurczak|makaron ugotowany=250;ser zolty gouda
 kurczak, składniki: papryka, cebula|piers z kurczaka pieczona=150;papryka czerwona=150;cebula=60
 pierogi z kurczakiem i szpinakiem|pierogi ruskie=300
 pierogi z mięsem i kurczak|pierogi z miesem=300;piers z kurczaka pieczona=150
+# składnik obok dania, w którym siedzi (pomiar na 56 osobach, 29 gru)
+papryka nadziewana mięsem mielonym i komosą ryżową|papryka faszerowana=300
+bakłażan nadziewany soczewicą i fetą|baklazan faszerowany=300
+papryka faszerowana kuskusem i warzywami|papryka faszerowana=300
+papryka faszerowana mięsem i ziemniaki|papryka faszerowana=300;ziemniaki=250
+łazanki z grzybami|lazanki z kapusta=300
+łazanki z kiełbasą i kapustą|lazanki z kapusta=300;kielbasa slaska=120
+mięsko z piersi kurczaka z ziemniakami|piers z kurczaka pieczona=150;ziemniaki=250
+mięso z sosem i ziemniaki|mieso garmazeryjne=100;sos pieczeniowy=80;ziemniaki=250
+surówka z pora i jabłka w śmietanie|por=100;jablko=180;smietana 18%=30
+lody z banana i truskawek|banan=120;truskawki=150
+lody z truskawkami|lody smietankowe=100;truskawki=150
+ciasteczka owsiane z orzechami i kawa|ciasteczka owsiane=25;kawa czarna=250
+ciasteczka ze słonecznika|ciastka maslane=20
+drożdżówka i orzechy|drozdzowka=90;orzechy wloskie=30
+sos czosnkowy na bazie jogurtu|sos czosnkowy=20
+naleśniki z serem i rodzynkami|nalesniki z serem=200
+placki z cukinii i marchewki|placki z cukinii=150
+zapiekanka z kurczakiem i ryżem|zapiekanka=200
+kanapka z kiełkami rzodkiewki|chleb pszenny=35;kielki lucerny=30
+zupa krem z pora, ziemniaka i selera|krem z pora=350
+zupa krem ze świeżych pomidorów i soczewicy z ryżem|zupa pomidorowa=400;ryz bialy ugotowany=200
+roladki z kurczaka ze szpinakiem|piers z kurczaka pieczona=150;szpinak=100
+dwie roladki z indyka i ryż|filet z indyka=200;ryz bialy ugotowany=200
+rolada śląska z kluskami|zrazy wolowe zawijane=200;kluski slaskie=250

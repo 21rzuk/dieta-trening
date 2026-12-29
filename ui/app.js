@@ -535,13 +535,10 @@ const NWG={
   jezyk(){SET.info();return'#sheet [data-a=lang]'},
   uwagi(){A.settings();return'#sheet .uwr'},
   // tylko po polsku (POLSKIE w core/nowosci.js)
-  cwiczenia(){NWG.ruchomy();if(klPl())A.klAdd();return'#sheet #xn'},
   partie(){NWG.trening();A.progAll();return'#sheet .ptg'},
   ostatnio(){NWG.trening();A.progAll();const e=$('#sheet [data-a=prog]');if(e)A.prog({...e.dataset});return'#sheet .osl'},
   slady(){SET.slady();return'#sheet [data-a=slady]'},
-  dlaczego(){return NWG.trening()},
   stoper(){return NWG.kciuk()},
-  poprzerwie(){return NWG.trening()},
   zwin(){return NWG.pulpit()+' [aria-pressed=true]'},
   paragon(){nwSk('paragon');return'#sheet label.btn'},
   mow(){return nwDk('#v [data-a=mow]')},
@@ -1216,7 +1213,7 @@ const CZ=[['','Wszystkie'],['K','Klatka'],['P','Plecy'],['N','Nogi'],['B','Barki
 /* Bez tekstu i bez partii: najpierw robione, potem po trzy z każdej partii i „Więcej”. Partia: robione, potem cała biblioteka. Tekst: core/szukaj-cw.js, wybacza literówkę. */
 const exH=()=>Object.values(S.workouts).filter(x=>x.end&&!x.kind).sort((a,b)=>b.start-a.start).flatMap(x=>x.ex.map(e=>e.name)); // zrobione ćwiczenia od ostatniego
 // Trzy zamienniki od razu w menu ćwiczenia: podobne, które już ktoś robił, potem reszta podobnych, a na końcu inne zrobione na tę samą partię. Pełna lista jest pod „Inne z listy”
-const zamN=(n,ex)=>{const H=exH(),al=alts(n),g=exG(n),jest=new Set(ex.map(e=>nz(e.name))),m=new Map;for(const x of[...H.filter(x=>al.some(a=>same(a,x))),...al,...H.filter(x=>g>=0&&exG(x)===g)]){const k=nz(x);if(!jest.has(k)&&!m.has(k))m.set(k,x)}return[...m.values()].slice(0,3)};
+const zamN=(n,ex)=>{const H=exH(),al=alts(n),g=(partie(n)||{}).g,jest=new Set(ex.map(e=>nz(e.name))),m=new Map;for(const x of[...H.filter(x=>al.some(a=>same(a,x))),...al,...H.filter(x=>g&&(partie(x)||{}).g===g)]){const k=nz(x);if(!jest.has(k)&&!m.has(k))m.set(k,x)}return[...m.values()].slice(0,3)};
 let exDo='';const exList=()=>{const ew=exDo==='ewWpis',w=ew?PT.E:active()||{id:'',ex:(klPl()||{ex:[]}).ex},cz=exCz,q=(($('#xn')||{}).value||'').trim(),on=new Set(w.ex.map(e=>nz(e.name))),uniq=L=>{const m=new Map;for(const n of L){const k=nz(n);if(!on.has(k)&&!m.has(k))m.set(k,n)}return[...m.values()]};
   const H=uniq(exH()),L=uniq([...H,...EXLIB]),B=L.slice(H.length),cg=n=>exKod(n)[0]||'';
   const row=(n,t)=>{const l=lastSets(n,w.id),b=l&&l.reduce((a,x)=>num(x.w)>num(a.w)||num(x.w)===num(a.w)&&num(x.r)>num(a.r)?x:a);return`<button class="row" data-a="${ew?'ewWez':exDo==='ssWpis'?'ssWez':active()?'exQuick':'klPick'}" data-n="${esc(n)}"${exE&&active()?` data-e="${w.ex.indexOf(exE)}"`:''}><div>${esc(n)}${t||b?`<small>${[t,b?'ostatnio '+tg(n,num(b.w),esc(b.r)):''].filter(Boolean).join(' · ')}</small>`:''}</div>${IC.go}</button>`};

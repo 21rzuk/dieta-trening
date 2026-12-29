@@ -1100,10 +1100,10 @@ function inne(w,c,gr,J,dwa,sk){const drugi=/ (such|surow)/.test(c.n)?/ (ugotowan
   if(gr&&c.stan){const x=(J.rody.get(rodzaj(c.n))||[]).find(x=>drugi.test(x.n));if(x&&rozne(x))o.push(st=x.f)}
   for(const x of[...w.o.wsz].sort((a,b)=>b.p-a.p))if(o.length<2&&x.p>w.o.p-.4&&rozne(x.c))o.push(x.c.f);
   return o.map(o=>({name:o.name,kcal:o.kcal,p:o.p,f:o.f,c:o.c,...o===st?{st:1}:{},...sk?{sk:sk(o)}:{}}))}
-/* Lista ze zdania mówi, co sprawdzić (x.spr), tylko tam, gdzie pomyłka zmieniłaby co najmniej PYT kcal albo jedna rzecz ma ich ponad 800 (cała pizza zwykle tyle ma, więc o nią nie pyta); x.alt: czym zamienić jednym stuknięciem, x.ile: inne ilości, gdy ta jest zgadnięta („opakowanie fety”). Resztę da się zmienić po stuknięciu w nazwę.
+/* Lista ze zdania mówi, co sprawdzić (x.spr), tylko tam, gdzie pomyłka zmieniłaby co najmniej PYT kcal albo jedna rzecz ma ich ponad 800 (cała pizza zwykle tyle ma, więc o nią nie pyta, a powiedziana dokładka się nie liczy: pod nazwą stoi „z dokładką”); x.alt: czym zamienić jednym stuknięciem, x.ile: inne ilości, gdy ta jest zgadnięta („opakowanie fety”). Resztę da się zmienić po stuknięciu w nazwę.
    Próg z 238 dni prawdziwych ludzi: przy 150 kcal napis stoi raz na dwa dni, bez progu był 2,4 raza dziennie. gar: karta garnka, tam gramy dzielą się dopiero potem; x.kc: kalorie podane wprost. */
 const PYT=150;
-export const alty=(L,gar)=>L.forEach(x=>{const k=x.kcal*x.g/100,duzo=k>=800&&!x.kc&&!gar&&!/^(pizza|burger)/i.test(x.name);if(x.brak||x.sure&&!duzo)return;
+export const alty=(L,gar)=>L.forEach(x=>{const k=x.kcal*x.g/100,duzo=k/(x.cs>1?x.cs:1)>=800&&!x.kc&&!gar&&!/^(pizza|burger)/i.test(x.name);if(x.brak||x.sure&&!duzo)return;
   const kr=n=>nz(n.replace(/\s*\([^)]*\)\s*$/,'')),byl=new Set([kr(x.name)]),I=x.inne=(x.inne||[]).filter(a=>!byl.has(kr(a.name))&&byl.add(kr(a.name))).map(a=>({...a,g:gar&&x.il?x.g:a.sk?Math.round(x.g*a.sk):a.g||x.g})),W=I.filter(a=>Math.abs(a.kcal*a.g/100-k)>=PYT);
   x.spr=k<=50?'':x.sl?k<PYT?'':'sprawdź nazwę':W.length?W.some(a=>a.st)?'ważone przed gotowaniem czy po?':'sprawdź rodzaj':duzo||x.oko&&k>=PYT?'sprawdź ilość':'';
   x.alt=I[0]&&(W.length||x.sl)?I.slice(0,3):null;x.sure=!x.spr;

@@ -1,6 +1,9 @@
 /* ---------- zapis danych ----------
    Przeglądarka (PWA): localStorage od razu przy każdej zmianie, IndexedDB jako zapas 300 ms później (jak do 1.14.0).
    Przy starcie wygrywa nowszy zapis (savedAt), więc utrata jednej kopii nie kasuje danych.
+   Tekst do zapisu składa core/zapis.js: po roku wpisów zmienia się w nim tylko to, co ruszone.
+   Gdy dziennik nie mieści się już w localStorage (5 MB na iPhonie), zostaje w IndexedDB, stara kopia znika, a klucz fit.brakm mówi następnemu startowi, że ma poczekać na IndexedDB.
+   Inaczej stuknięcie tuż po otwarciu nadpisałoby dziennik starą kopią.
    Aplikacja natywna (Capacitor z wtyczką Filesystem): dochodzi plik stan.json w katalogu Library.
    Zapis idzie do stan.tmp.json, poprzedni stan.json zostaje jako stan.prev.json, potem tmp zostaje stan.json,
    więc przerwany zapis nie psuje danych (przy starcie wygrywa najnowszy poprawny z trzech plików).
@@ -10,6 +13,7 @@
    Library trafia do kopii iPhone'a w iCloud; bez kopii byłby katalog 'LIBRARY_NO_CLOUD' (decyzja przed wydaniem). */
 import {S,adopt} from '../core/state.js?v=1.51.1';
 import {today} from '../core/util.js?v=1.51.1';
+import {niezgodne,przygotuj,zapis,zmien} from '../core/zapis.js?v=1.51.1';
 
 export const store={ok:true,persisted:false,ls:true,file:false};
 export const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
@@ -18,7 +22,8 @@ let idb=null,saveT=0,wiped=0,hooks={warn(){},adopted(){}};
 const idbOpen=()=>new Promise((res,rej)=>{try{const q=indexedDB.open('fit',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}});
 const idbGet=k=>new Promise((res,rej)=>{const q=idb.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
 const idbPut=(k,v)=>new Promise((res,rej)=>{const t=idb.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=t.onabort=()=>rej(t.error)});
-function idbSave(json){if(idb)idbPut('state',json).catch(()=>{if(!store.ls&&!store.file){store.ok=false;hooks.warn()}})}
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+function idbSave(json){if(idb)idbPut('state',json).then(()=>{if(!store.ls&&!wiped){lsDel('fit.v1');lsSet('fit.brakm','1')}}).catch(()=>{if(!store.ls&&!store.file){store.ok=false;hooks.warn()}})} // stara kopia znika dopiero, gdy nowa jest w IndexedDB
 
 /* plik w aplikacji natywnej */
 const FS=(()=>{try{const C=globalThis.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Filesystem||null}catch(e){return null}})();
@@ -52,29 +57,36 @@ function fileSave(){if(!FS)return chain;
   return chain}
 
 /* zapis po każdej zmianie */
-function flush(){clearTimeout(saveT);saveT=0;idbSave(JSON.stringify(S));fileSave()}
-export function flushNow(){if(saveT)flush();return chain} // przy wyjściu w tło i zamykaniu strony
+const KOMP=typeof location==='object'&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!globalThis.POMIAR; // testy na komputerze sprawdzają każdy zapis; POMIAR: test szybkości, bez tego dodatku
+let ost='',brudny=0; // ost: tekst ostatniego zapisu; brudny: coś zapisano od ostatniego porównania z prawdą
+const doLs=()=>{store.ls=lsSet('fit.v1',ost=zapis(S));if(store.ls&&lsGet('fit.brakm'))lsDel('fit.brakm');return store.ls};
+function sprawdz(){if(!brudny||wiped)return;brudny=0;const z=niezgodne(S);if(!z.length)return;doLs();if(KOMP)setTimeout(()=>{throw Error('zapis bez put: '+z.join(', '))})}
+function flush(){clearTimeout(saveT);saveT=0;if(KOMP)sprawdz();idbSave(ost);fileSave()}
+export function flushNow(){sprawdz();if(saveT)flush();return chain} // przy wyjściu w tło i zamykaniu strony
 export function persist(){
-  S.savedAt=Date.now();store.ls=lsSet('fit.v1',JSON.stringify(S));
-  clearTimeout(saveT);saveT=setTimeout(flush,300);
+  S.savedAt=Date.now();brudny=1;
+  clearTimeout(saveT);saveT=setTimeout(flush,doLs()?300:0);
   store.ok=store.ls||!!idb||store.file;if(!store.ok)hooks.warn();
 }
-export const put=(kind,id)=>{if(kind==='settings')S.settings.u=Date.now();else{S[kind][id].u=Date.now();S[kind][id].id=id}persist()};
+export const put=(kind,id)=>{if(kind==='settings')S.settings.u=Date.now();else{const x=S[kind][id];x.u=Date.now();x.id=id;zmien(kind,x)}persist()};
 export const del=(kind,id)=>{delete S[kind][id];persist()};
 
 /* start: najpierw localStorage (od razu, bez czekania), potem IndexedDB i plik; nowszy zapis wygrywa */
 let raw0=null; // zapis taki, jak go zostawiła poprzednia wersja
 export function loadLocal(){raw0=lsGet('fit.v1');try{adopt(JSON.parse(raw0||'null'))}catch(e){}}
+const kiedy=js=>+((/^"savedAt":(\d+)/.exec(js.slice(Math.max(0,js.lastIndexOf('"savedAt":'))))||[])[1]||0); // godzina zapisu bez czytania całości
+const grzej=()=>{if(!wiped&&przygotuj(S))setTimeout(grzej,40)};
 const newer=o=>o&&!wiped&&(o.savedAt||0)>(S.savedAt||0);
 export function startStore(h){hooks={...hooks,...h};
-  if(FS){fileReady=fileLoad().then(o=>{if(newer(o)){adopt(o);store.ls=lsSet('fit.v1',JSON.stringify(S));hooks.adopted()}store.file=true}).catch(()=>{});
+  if(FS){fileReady=fileLoad().then(o=>{if(newer(o)){adopt(o);doLs();hooks.adopted()}store.file=true}).catch(()=>{});
     fileReady.then(()=>{if(S.savedAt&&!wiped)fileSave()})} // plik dostaje to, co nowsze w localStorage
-  idbOpen().then(async d=>{idb=d;let js=null,o=null;try{js=await idbGet('state');o=JSON.parse(js||'null')}catch(e){}
+  const brakm=!!lsGet('fit.brakm'),zIdb=idbOpen().then(async d=>{idb=d;let js=null,o=null,ten=0;try{js=await idbGet('state');ten=js&&S.savedAt&&kiedy(js)===S.savedAt;o=ten?null:JSON.parse(js||'null')}catch(e){} // ten: IndexedDB ma ten sam zapis, więc nie ma czego czytać ani pisać
     const nw=newer(o),s=nw?js:raw0;raw0=null;
-    if(nw){adopt(o);store.ls=lsSet('fit.v1',JSON.stringify(S));hooks.adopted();fileSave()}else if(S.savedAt)idbSave(JSON.stringify(S));
-    if(hooks.prev!=null&&s)await idbPut('przed',JSON.stringify([{ver:hooks.prev,at:Date.now(),s},...await prevList()].slice(0,3)))}).catch(()=>{});
+    if(nw){adopt(o);doLs();hooks.adopted();fileSave()}else if(S.savedAt&&!ten)idbSave(ost=zapis(S));
+    if(hooks.prev!=null&&s)idbPut('przed',JSON.stringify([{ver:hooks.prev,at:Date.now(),s},...await prevList()].slice(0,3))).catch(()=>{})}).catch(()=>{});
+  setTimeout(grzej,900);
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(p=>store.persisted=!!p).catch(()=>{});
-  return fileReady}
+  return brakm?Promise.race([zIdb,new Promise(k=>setTimeout(k,8000))]).then(()=>fileReady):fileReady} // brakm: dziennik jest tylko w IndexedDB, więc pierwszy ekran na nią czeka
 
 /* Kopie sprzed aktualizacji: pierwszy start nowej wersji (hooks.prev = numer poprzedniej, '' gdy nieznany) odkłada zapis taki,
    jak go zostawiła poprzednia, w IndexedDB pod kluczem przed: trzy ostatnie [{ver, at, s}]. Przywraca się je w Ustawieniach → Dane. */

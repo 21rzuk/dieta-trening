@@ -1,0 +1,7 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Pilot.xcodeproj -scheme Pilot -destination id=84580152-07FE-46A4-9F6A-F9B165C1FE69 -derivedDataPath /tmp/dd
+
+2026-12-29 18:03:16.618705+0000 UITests-Runner[9727:35213] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-29 18:03:16.630937+0000 UITests-Runner[9727:35213] [Default] Running tests...
+2026-12-29 18:03:16.737997+0000 UITests-Runner[9727:35907] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-29 18:03:16.832031+0000 UITests-Runner[9727:35907] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics

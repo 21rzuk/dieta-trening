@@ -1563,7 +1563,7 @@ const A={
     const f=!curS(w)&&$('.fin');if(f&&!coarse())f.scrollIntoView({behavior:calm(),block:'center'});else nxShow()},
   // stoper w ćwiczeniach na sekundy (ui/stoper.js): Start w miejscu ptaszka, a drugie stuknięcie wpisuje prawdziwy czas
   stoS(d){const w=active(),e=w.ex[+d.e],s=e.sets[+d.s];if(noKg(e.name,s.w)&&!prop(e))return A.tick(d);
-    try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}stoR({id:w.id,n:e.name,e:+d.e,s:+d.s,cel:num(s.r)});restEnd=0;lsSet('fit.rest',0);wake(true);render();nxShow()},
+    dzwP();stoR({id:w.id,n:e.name,e:+d.e,s:+d.s,cel:num(s.r)});restEnd=0;lsSet('fit.rest',0);wake(true);render();nxShow()},
   stoK(){stoK()},
   tickOk(d){const w=active(),e=w&&w.ex[+d.e],s=e&&e.sets[+d.s];close();if(!s||s.done)return;e.okw=num(s.w);d.all?A.tickAll(d):A.tick(d)},
   tickNo(d){close();askS(d,'w')},

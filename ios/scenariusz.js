@@ -1,20 +1,19 @@
 // NIE SCALAĆ. Szlif z ikony na symulatorze: brak sieci, aktualizacja urwana i zawieszona, przejście z 1.52.0 na wersję z tej gałęzi.
 const fs=require('fs'),path=require('path'),STARA='claude/wersja-1520',NOWA='main';
-module.exports=async P=>{ // próba 7
+module.exports=async P=>{ // próba 8
   const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,start,stop,czysta,karty,oddaj}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
   const wynik=[],W=(n,co,d)=>{wynik.push([n,co,d]);log('WYNIK '+n+' | '+co+' | '+(typeof d==='string'?d:JSON.stringify(d)))};
   const stan=()=>strona(8123,()=>{const s=document.querySelector('script[type=module]'),v=document.querySelector('#v');return{ikona:!!navigator.standalone,ver:s?s.getAttribute('src').split('?v=')[1]:'',nav:!!document.querySelector('#nav [aria-current=true]'),skyr:/Skyr naturalny/.test(v?v.innerText:''),ctrl:!!navigator.serviceWorker.controller,log:(window.__log||[]).slice(-3)}});
   // drzewo okna „Udostępnij” zawiesza XCUITest, więc napisy czyta Vision ze zrzutu, a palec stuka w punkt
   const napisy=async n=>{if(!fs.existsSync('/tmp/ocr'))sh(`swiftc -O ${path.join(__dirname,'ocr.swift')} -o /tmp/ocr`);const f='/tmp/ocr.png';sh(`xcrun simctl io ${UDID} screenshot ${f}`);const l=sh('/tmp/ocr '+f).split('\n').map(x=>x.match(/^(-?\d+) (-?\d+) (.*)$/)).filter(Boolean).map(m=>({x:+m[1],y:+m[2],t:m[3]}));log('napisy '+n,l.map(o=>o.t+'@'+o.x+','+o.y).join(' | ').slice(0,900));return l};
   const naIkone=async()=>{sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);for(let i=0;i<40;i++){const s=await Promise.race([stan().catch(()=>0),sleep(5000)]);if(s&&s.nav)break;if(i===8)sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);await sleep(2000)}await sleep(5000);
-    await G.tap(G.SAF,'MoreMenuButton|More|Page Menu',{po:3000});let l=await napisy('menu'),e=l.find(o=>/^Share/.test(o.t));if(!e)throw new Error('nie ma Share');await G.xy(e.x,e.y);await sleep(6000);
+    let l,e;for(let i=0;i<4&&!e;i++){await G.xy(343,816);await sleep(3500);l=await napisy('menu');e=l.find(o=>/^Share/.test(o.t))}if(!e)throw new Error('nie ma Share');await G.xy(e.x,e.y);await sleep(6000);
     l=await napisy('udostępnij');e=l.filter(o=>/Add to Home/.test(o.t))[0];
     if(!e){const m=l.filter(o=>/^More$/.test(o.t)).sort((a,b)=>b.y-a.y)[0];await G.xy(m?m.x:333,m?m.y-48:777);await sleep(5000);await shot('wiecej');l=await napisy('więcej');e=l.find(o=>/Add to Home/.test(o.t))}
     for(let i=0;i<3&&!e;i++){await P.dotyk([{x:200,y:700,t:0},{x:200,y:300,t:.5}]);await sleep(3000);await shot('w-dol');l=await napisy('w dół');e=l.find(o=>/Add to Home/.test(o.t))}
     if(!e)throw new Error('nie ma Add to Home Screen');await G.xy(e.x,e.y);await sleep(6000);await shot('dodaj');l=await napisy('dodaj');e=l.find(o=>/^Add$/.test(o.t));await G.xy(e?e.x:365,e?e.y:85);await sleep(6000);await shot('po-dodaniu')};
-  let gdzie=null;const ikona=async()=>{ // ikona siada na drugiej stronie ekranu początkowego
-    await pilot('dom',{},60000);await sleep(2000);await pilot('dom',{},60000);await sleep(2000);await P.dotyk([{x:340,y:640,t:0},{x:40,y:640,t:.25}]);await sleep(2500);
-    if(!gdzie){const e=(await napisy('ekran początkowy')).find(o=>/^Szlif/.test(o.t));if(e)gdzie={x:e.x,y:e.y-45}}return gdzie?[gdzie]:[]};
+  const ikona=async()=>{ // ikona siada na drugiej stronie ekranu początkowego; strona sprawdzana napisem za każdym razem
+    await pilot('dom',{},60000);await sleep(1500);for(let i=0;i<4;i++){const e=(await napisy('ekran początkowy')).find(o=>/^Szlif/.test(o.t));if(e)return[{x:e.x,y:e.y-45}];await P.dotyk([{x:350,y:640,t:0},{x:30,y:640,t:.2}]);await sleep(2500)}return[]};
   const ZATRZYMAJ=!!process.env.TYLKO_IKONA;let ZIKONY=false; // najpierw w samym Safari, bez dotyku: zamknięcie i otwarcie adresu
   const otworz=async(ms=90000,pusty=0)=>{if(!ZIKONY){try{sh(`xcrun simctl terminate ${UDID} com.apple.mobilesafari`)}catch(e){}await sleep(1500);karty.splice(0).forEach(k=>k.destroy());const T=Date.now();sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`);let s=null;
       while(Date.now()-T<ms){s=await Promise.race([stan(),sleep(5000)]).catch(e=>({blad:String(e).slice(0,120)}));if(s&&s.nav&&s.skyr)break;await sleep(400)}return{...(s||{strona:'milczy'}),ms:Date.now()-T}}

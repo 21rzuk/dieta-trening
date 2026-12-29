@@ -724,7 +724,7 @@ const zwPoz=meal=>{const Z=zwykle(meal,cur);if(!Z.length)return[];const[a,b]=Z.m
 // To samo z różnicą: „to co wczoraj tylko zamiast banana jabłko”, „jak zwykle, ale surówki nie było” (core/roznica.js)
 const ROZW=/^(?:(?:bylo|byl[ay]?|zjadl[ae]m|jadl[ae]m|mial[ea]m|znowu|znow|dzis|dzisiaj|dokladnie|standardowo) +)*(?:((?:caly dzien|wszystko) +)?(?:(?:(?:to|tak|te|ta) ?(?:sam[oaey])?(?: +(?:sniadanie|obiad|kolacj[ae]))?,? +)?(?:co|jak)|to +z|powtork[ae] +z|po) +(?:(przed)?wczoraj|zwykle|zawsze|codziennie|co ?dzien|staremu)|standardow[oe])[ ,.]+(.+)$/;
 const prosc=t=>{if(!/wczoraj|zwykle|zawsze|codzien|staremu|co wiecz|co ran|co dnia|oddał|zostawił|odpuści|skończył|zepsuł|darował|znowu|znów|nie |zamiast |miejsce |miał|identyczn/i.test(t))return t;KA=KA||kandZ();return jakTamto(prosciej(t,w=>stem(w),jednaR),x=>zdanie(x,KA).some(z=>!z.brak),addMeal)};
-const jednaR=t=>{const z=zdanie(t,KA);return z.length===1&&!z[0].brak};
+const jednaR=t=>{const z=zdanie(t,KA);return z.length===1&&!z[0].brak&&(z[0].name||true)}; // nazwa z listy, gdy to jedno jedzenie
 function rozniSie(s,meal){const n=nz(s),m=n.match(ROZW);if(!m||!ROZN.test(m[3])&&!ALE.test(m[3])||/^\S+ *$/.test(m[3]))return null;
   const L=/wczoraj/.test(n.slice(0,-m[3].length))?wczPoz(shift(cur,m[2]?-2:-1),m[1]?-1:meal):m[1]&&!/staremu/.test(n)?[0,1,2,3].flatMap(x=>zwPoz(x)):zwPoz(meal);if(!L.length)return null;L.forEach(x=>{x.zwA=null});
   const sl=L.map(x=>{const a=nz(x.name).split(/[^a-z]+/).filter(Boolean),k=a.findIndex((y,i)=>i&&/^(z|ze|na|w|we|po|do|bez)$/.test(y)),g=k<0||/^(piers|filet|udko|udo|kotlet|zupa|sos|pasta|sok|noga|podudzie)$/.test(a[0])?a:a.slice(0,k),r=y=>y.filter(w=>w.length>2).map(stem);return[r(g),r(a)]}),

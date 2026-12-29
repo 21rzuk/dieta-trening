@@ -2,7 +2,7 @@
 // Najpierw serwer na 8123 (python3 -m http.server 8123 w katalogu aplikacji), potem: node tests/roznica.js
 const{chromium}=require('playwright');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 const URL0=process.env.URL0||'http://localhost:8123/';
-// posiłek (0 śniadanie, 1 obiad, 2 kolacja) | zdanie | co ma być na liście, po kolei („~” na początku: rzecz, której w tamtym posiłku nie było; „=”: cała nazwa, a nie jej początek)
+// posiłek (0 śniadanie, 1 obiad, 2 kolacja) | zdanie | co ma być na liście, po kolei („~” na początku: rzecz, której w tamtym posiłku nie było; „=150”: tyle gramów, „=” na początku: cała nazwa, a nie jej początek)
 const Z=`0|to co wczoraj, tylko zamiast banana jabłko|Owsianka na mleku, Kawa z mlekiem, Jabłko
 0|to co wczoraj tylko zamiast banana jabłko a zamiast kawy herbata|Owsianka na mleku, Jabłko, Herbata czarna
 0|jak zwykle ale jabłko zamiast banana|Owsianka na mleku, Kawa z mlekiem, Jabłko
@@ -31,6 +31,20 @@ const Z=`0|to co wczoraj, tylko zamiast banana jabłko|Owsianka na mleku, Kawa z
 1|zamiast tego banan i orzechy|Banan, Orzechy włoskie
 1|oddałem frytki koledze a zjadłem burgera|Burger domowy
 1|wczoraj zjadłem kurczaka bez ryżu|Pierś z kurczaka pieczona
+0|kawa bez mleka i cukru|Kawa czarna
+0|jak wczoraj ale kawa czarna|Owsianka na mleku, Banan, Kawa czarna
+0|jak wczoraj, ale kawa była zimna|Owsianka na mleku, Banan, Kawa z mlekiem
+0|owsianka na wodzie zamiast na mleku|=Owsianka na wodzie
+2|skończył się chleb, zjadłem jajecznicę|Jajecznica
+1|jak wczoraj, ale kurczak smażony|Ryż biały ugotowany, Surówka z marchewki, Pierś z kurczaka smażona=150
+1|jak wczoraj, ale kurczak był suchy|Pierś z kurczaka pieczona=150, Ryż biały ugotowany, Surówka z marchewki
+1|jak wczoraj ale więcej ryżu, 300 g|Pierś z kurczaka pieczona, Surówka z marchewki, Ryż biały ugotowany=300
+1|jak wczoraj, ryżu nie dojadłem|Pierś z kurczaka pieczona, Ryż biały ugotowany=150, Surówka z marchewki
+1|jak wczoraj, tylko brązowy ryż i herbata|Pierś z kurczaka pieczona, Surówka z marchewki, Ryż brązowy ugotowany=200, Herbata czarna
+2|jak wczoraj, tylko chleb pszenny|Szynka, Ser żółty, Pomidor, Chleb pszenny=80
+2|jak wczoraj, tylko jedna kromka chleba|Szynka, Ser żółty, Pomidor, Chleb żytni=40
+2|jak wczoraj, i jeszcze chleb pszenny|Chleb żytni=80, Szynka, Ser żółty, Pomidor, Chleb pszenny
+2|jak wczoraj, tylko sok pomidorowy|Chleb żytni, Szynka, Ser żółty, Pomidor, Sok pomidorowy
 1|jak wczoraj bez surówki i coli|Pierś z kurczaka pieczona, Ryż biały ugotowany, ~coli
 2|jak wczoraj, bez szynki, masła i pomidora|Chleb żytni, Ser żółty, ~masła
 0|jak wczoraj bez szynki i sera|Owsianka na mleku, Banan, Kawa z mlekiem, ~szynki, ~sera
@@ -53,6 +67,6 @@ await c.addInitScript(()=>{if(localStorage.getItem('fit.v1'))return;const D=n=>{
 const p=await c.newPage();let zle=0;p.on('pageerror',e=>{zle++;console.log('     '+e.message)});await p.goto(URL0);await p.waitForTimeout(1200);
 for(const[m,t,ma]of Z){await p.reload();const D=p.locator(`[data-a=dkSel][data-k=m${m}]`);await D.tap();if(!await p.locator('.dk [data-a=add]').isVisible({timeout:400}).catch(()=>false)){await p.waitForTimeout(300);if(!await p.locator('.dk [data-a=add]').count())await D.tap()}
   await p.locator('.dk [data-a=add]').tap();await p.waitForTimeout(350);await p.fill('#q',t);await p.waitForTimeout(1200);
-  const L=await p.evaluate(()=>[...document.querySelectorAll('#zdl .row')].map(r=>{const n=r.querySelector('.nm,.n,b,strong')||r;return r.innerText.split('\n')[0].trim()}));
-  const chce=ma.split(', ');ok(L.length===chce.length&&chce.every((x,i)=>x[0]==='~'?L[i].includes(x.slice(1)):x[0]==='='?L[i]===x.slice(1):L[i].startsWith(x)),`„${t}” → ${L.join(', ')}${L.length===chce.length?'':'   (miało być: '+ma+')'}`)}
+  const L=await p.evaluate(()=>[...document.querySelectorAll('#zdl .row')].map(r=>{const n=r.querySelector('.nm,.n,b,strong')||r;const g=r.querySelector('pas-n b');return r.innerText.split('\n')[0].trim()+(g?'='+g.innerText.replace(/\D+/g,''):'')}));
+  const chce=ma.split(', ');ok(L.length===chce.length&&chce.every((x,i)=>x[0]==='~'?L[i].includes(x.slice(1)):x[0]==='='?L[i].split('=')[0]===x.slice(1):L[i].startsWith(x.split('=')[0])&&(!x.includes('=')||L[i].endsWith('='+x.split('=')[1]))),`„${t}” → ${L.join(', ')}${L.length===chce.length?'':'   (miało być: '+ma+')'}`)}
 ok(!zle,'bez błędów na stronie');await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})()

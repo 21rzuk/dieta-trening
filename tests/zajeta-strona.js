@@ -1,0 +1,14 @@
+// Dwa szybkie stuknięcia w „+ posiłek”, gdy strona zaraz po pierwszym jest zajęta (na wolnym telefonie wczytuje się wtedy reszta kodu): drugie nie może otworzyć „Porcji” z wiersza, który wjechał pod palec.
+// Liczy się, kiedy palec dotknął, a nie kiedy strona zdążyła to obsłużyć. Czas jest prawdziwy. node tests/zajeta-strona.js, serwer na 8123; URL0= inny adres.
+let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/';let fails=0;const ok=(c,t)=>{console.log((c?'ok   ':'FAIL ')+t);if(!c)fails++},wait=n=>new Promise(r=>setTimeout(r,n));
+const dz=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv',{timeZone:'Europe/Warsaw'})},days={},nie={};for(let n=-9;n<0;n++){nie[dz(n)]=1;days[dz(n)]={id:dz(n),weight:80,items:[['Owsianka na mleku',300,300],['Banan',120,107],['Skyr naturalny',150,96]].map(([name,g,kcal],i)=>({id:'i'+n+i,meal:0,name,g,kcal,p:5,f:3,c:20}))}}
+const SEED=JSON.stringify({settings:{setup:1,kcal:2500,p:150,f:80,c:280,stol:nie},days,foods:{},routines:{},workouts:{},savedAt:1});
+(async()=>{const b=await chromium.launch({executablePath:CHROME}),errs=[];
+ for(const[w,h]of[[320,568],[390,844]])for(const[zajeta,odstep,ma]of[[0,150,'dodaj'],[450,150,'dodaj'],[700,250,'dodaj'],[0,450,'porcja']]){
+  const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true,locale:'pl-PL',timezoneId:'Europe/Warsaw',serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
+  await p.addInitScript(([s,z])=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999');if(!localStorage['fit.v1'])localStorage.setItem('fit.v1',s);let raz=0;document.addEventListener('click',()=>{if(!raz++&&z)setTimeout(()=>{const t=performance.now();while(performance.now()-t<z);},0)})},[SEED,zajeta]);
+  await p.goto(URL0);await p.waitForSelector('.dk [data-a=add]:visible');await wait(900);const cd=await c.newCDPSession(p),q=await p.locator('.dk [data-a=add]:visible').first().boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2,send=(type,touchPoints)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints}).catch(()=>{}),tap=()=>{send('touchStart',[{x,y}]);return wait(25).then(()=>{send('touchEnd',[])})};
+  const t=Date.now();await tap();await wait(Math.max(0,odstep-(Date.now()-t)));await tap();await wait(zajeta+800);
+  const jest=await p.evaluate(()=>document.querySelector('#sheet #q')?'dodaj':document.querySelector('#sheet [data-a=savePortion]')?'porcja':'nic');ok(jest===ma,`${w} px, strona zajęta ${zajeta} ms, drugie stuknięcie po ${odstep} ms: ${jest}`);await c.close()}
+ ok(!errs.length,'bez błędów strony '+errs.join());console.log(fails?fails+' FAIL':'ALL PASSED');await b.close();process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e.message);process.exit(2)});

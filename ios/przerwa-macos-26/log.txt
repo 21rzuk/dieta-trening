@@ -1,0 +1,6 @@
+4.3 serwuję claude/wersja-1560 84e66a2
+195.8 WYNIK ikona | całość | PRZERWANE nie ma połączenia: palec
+258.9 przesunięcie strony [0,62]
+354.2 zdarzenia Safari, na ekranie, zegar na cały ekran [{"t":0.53,"co":"dźwięk","st":"running"}]
+354.4 WYNIK Safari | na ekranie, zegar | {"sygnaly":[[0.53,"running","nie zagrał"]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":2,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.53,"0:59"],[-57.54,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+362.4 WYNIK potem | Safari, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []

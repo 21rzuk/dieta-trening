@@ -1,0 +1,5 @@
+0.2 serwuję main 2e3eafb
+0.2 nowa wersja: 1.53.0
+0.5 serwuję claude/wersja-1520 5408b40
+0.5 RAZEM
+

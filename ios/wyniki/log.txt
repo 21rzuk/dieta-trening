@@ -1,0 +1,31 @@
+106.7 serwuję claude/project-thread-4mk3ha de3f3f4
+188.6 # start {"on":false,"gora":0,"styl":"","sc":0,"str":0,"wpisy":4}
+211.5 # otwarty {"on":true,"gora":126,"styl":"","sc":0,"str":0,"wpisy":4}
+214.5 # od nagłówka daleko w dół: ruchów 23, oddanych systemowi 0, anulowany 0, najdłuższa przerwa 35 ms, arkusz pod palcem 168>0 256>87 356>187 449>281
+214.5 # po {"on":false,"gora":0,"styl":"","sc":0,"str":0,"wpisy":4}
+223.3 # krótko: ruchów 0, oddanych systemowi 0, anulowany 0, najdłuższa przerwa 0 ms, arkusz pod palcem 
+223.3 # ma zostać {"on":true,"gora":124,"styl":"","sc":0,"str":0,"wpisy":4}
+224.6 # machnięcie: ruchów 5, oddanych systemowi 0, anulowany 0, najdłuższa przerwa 33 ms, arkusz pod palcem 183>0
+224.6 # po {"on":false,"gora":0,"styl":"","sc":0,"str":0,"wpisy":4}
+226.4 # wiersz {"x":201,"y":404,"w":366,"h":62,"gora":373,"dol":435,"nad":"","txt":"Skyr naturalny150 g · 96 kcal"}
+228.4 # od wiersza listy: ruchów 20, oddanych systemowi 0, anulowany 0, najdłuższa przerwa 47 ms, arkusz pod palcem 421>0 497>76 594>173 703>282
+228.4 # po, wpisów ma nie przybyć {"on":false,"gora":0,"styl":"","sc":0,"str":0,"wpisy":4}
+231.9 # w górę: ruchów 24, oddanych systemowi 0, anulowany 0, najdłuższa przerwa 35 ms, arkusz pod palcem 743>0 659>0 562>0 470>0
+231.9 # przewinięty {"on":true,"gora":124,"styl":"","sc":0,"str":0,"wpisy":4}
+233.7 # w dół w środku: ruchów 15, oddanych systemowi 0, anulowany 0, najdłuższa przerwa 45 ms, arkusz pod palcem 477>0 501>17 532>47
+233.7 # ma zostać otwarty {"on":true,"gora":124,"styl":"","sc":0,"str":0,"wpisy":4}
+235.0 # zamknięty krzyżykiem {"on":false,"gora":0,"styl":"","sc":0,"str":0,"wpisy":4}
+236.5 # propozycja {"x":356,"y":341.5,"w":44,"h":44,"gora":320,"dol":364,"nad":"hs-n.hs","txt":""}
+243.9 # po dodaniu {"on":true,"gora":124,"styl":"","sc":0,"str":0,"wpisy":5}
+252.7 # po zamknięciu {"on":false,"gora":0,"styl":"","sc":0,"str":0,"wpisy":5}
+262.2 # dzień Wczoraj28 gru
+264.2 # z powrotem Dziś29 gru
+273.4 # po usunięciu {"on":false,"gora":0,"styl":"","sc":0,"str":0,"wpisy":4}
+276.8 # usuwanie PRZERWANE nie ma Cofnij
+295.6 # sztanga 60 | Sztanga: 20 kg na stronę (20) | krążków 1
+303.2 # po kręceniu 70 | Sztanga: 25 kg na stronę (25) | krążków 1 70
+319.8 # po rekordzie, płachta ma zniknąć [false,1]
+395.8 # zegar true klatek/s i najdłuższa klatka ms [32,103]
+437.1 # po Pomiń [false,true]
+446.2 # zamknięty stuknięciem true
+485.3 # stos PRZERWANE nie ma stosu: 

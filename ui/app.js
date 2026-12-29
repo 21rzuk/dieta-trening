@@ -56,6 +56,7 @@ import {akcje as sladA,otworz as sladOtw,sladyInit} from './slady.js?v=1.51.1';
 import {wykW,zakresW} from './waga.js?v=1.51.1';
 import {tydzHtml} from './tydzien.js?v=1.51.1';
 import {bezSladow,saSlady} from '../core/slad.js?v=1.51.1';
+import {gdzieS,koniec as stoK,pasek as stoP,reczne,rusz as stoR,startB,stoperInit,zgas as stoX} from './stoper.js?v=1.51.1';
 import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.51.1';
 import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.51.1';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -307,12 +308,12 @@ const wuT=e=>warm(e.name,num((e.sets.find(s=>!s.done)||e.sets[0]||{}).w)||prop(e
 const ssKl=(ex,i)=>{const j=SS.para(ex,i);return j<0?'':j>i?' tr-s1':' tr-s2'}; // klamra przy parze
 function exRow(e,ei,L){const d=e.sets.filter(s=>s.done),k=d.length>0&&d.length===e.sets.length,s=e.sets.find(s=>!s.done)||e.sets[0]||{w:'',r:''};
   return`<button class="exz${k?' ok':''}${ssKl(L,ei)}" data-a="exOtw" data-e="${ei}"><span><b>${esc(label(e.name))}</b><small>${e.ss&&SS.para(L,ei)>=0?'superseria · ':''}${k?serTx(e.name,d):d.length?`${d.length} z ${e.sets.length}`:pl(e.sets.length,'seria','serie','serii')}</small></span>${k?IC.ok:`<i>${noKg(e.name,s.w)||!num(s.r)?'':tgs(e.name,num(s.w),s.r)}</i>${IC.go}`}</button>`}
-function exOn(w,e,ei,si,soft){const l=lastSets(e.name,w.id),wu=wuT(e),s=e.sets[si],bwx=BWX.test(e.name),at=`data-e="${ei}" data-s="${si}"`,kon=e.sets.every(s=>s.done),zero=soft&&!noKg(e.name,''),q=prop(e),nr=naReke(e.name); // zero: puste kg znaczy tu „bez dociążenia”, więc widać 0, a nie prośbę o liczbę
+function exOn(w,e,ei,si,soft){const l=lastSets(e.name,w.id),wu=wuT(e),s=e.sets[si],bwx=BWX.test(e.name),at=`data-e="${ei}" data-s="${si}"`,kon=e.sets.every(s=>s.done),zero=soft&&!noKg(e.name,''),q=prop(e),nr=naReke(e.name),stoI=!!gdzieS(w); // zero: puste kg znaczy tu „bez dociążenia”, więc widać 0, a nie prośbę o liczbę
   return`<div class="ex on"><button class="exn" data-a="exMenu" data-e="${ei}" aria-label="${esc(e.name)}, opcje"><span>${esc(e.name)}</span>${IC.dots}</button><p>${l?(nr?'Ostatnio na rękę: ':'Ostatnio ')+serTx(e.name,l):jp(e.name)==='s'?'Pierwszy raz':q?(nr?'Ciężar na próbę, na jedną rękę: zostaw zapas 1–2 powtórzeń':'Ciężar na próbę: zostaw zapas 1–2 powtórzeń'):(nr?'Pierwszy raz: wpisz ciężar na jedną rękę i zostaw zapas 1–2 powtórzeń':'Pierwszy raz: skończ serię z zapasem 1–2 powtórzeń')}</p>${!l&&!exNote(e.name)&&prosto(e.name)?`<p class="nt tr-pr">${esc(prosto(e.name))}</p>`:''}`+
     (e.ss&&SS.para(w.ex,ei)>=0?`<p class="up">Superseria z: ${esc(label(w.ex[SS.para(w.ex,ei)].name))}</p>`:'')+
     `${e.jak||WHYX.has(e.why)?`<p class="up">${esc(whyT(e))}</p>`:''}${exNote(e.name)?`<p class="nt">${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p>`+
     `<div class="ser">${e.sets.map((_,i)=>sk(e,ei,i,i===si)).join('')}${kon?`<button class="sk pl" data-a="setAdd" data-e="${ei}" aria-label="Jeszcze jedna seria">${IC.plus}</button>`:''}</div>`+
-    `<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Dociążenie w kg':nr?'Ciężar na jedną rękę w kg':'Ciężar w kg'}" placeholder="${q?kg(q):zero?'0':bwx?'+kg':'kg'}"${q?' class="z0 pr"':zero?' class="z0"':''} value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="${jp(e.name)==='s'?'Sekundy':'Powtórzenia'}" placeholder="${jp(e.name)}" value="${esc(s.r)}" data-f="r" ${at}><button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>${soft&&!lsGet('fit.kolo')?`<p class="whh" id="whh">Inna liczba? Stuknij sąsiednią albo przesuń palcem.</p>`:''}${!lsGet('fit.popr')&&!s.done&&e.sets.some(s=>s.done)?'<p class="whh">Pomyłka? Stuknij zapisaną serię.</p>':''}</div>`}
+    `${stoI?`<div class="set nx" ${at}>${stoP()}${dkT(e,ei,si,1)}</div>`:`<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Dociążenie w kg':nr?'Ciężar na jedną rękę w kg':'Ciężar w kg'}" placeholder="${q?kg(q):zero?'0':bwx?'+kg':'kg'}"${q?' class="z0 pr"':zero?' class="z0"':''} value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="${jp(e.name)==='s'?'Sekundy':'Powtórzenia'}" placeholder="${jp(e.name)}" value="${esc(s.r)}" data-f="r" ${at}>${jp(e.name)==='s'&&!s.done&&startB(s,at)||`<button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>`}${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>`}${soft&&!stoI&&!lsGet('fit.kolo')?`<p class="whh" id="whh">Inna liczba? Stuknij sąsiednią albo przesuń palcem.</p>`:''}${!lsGet('fit.popr')&&!s.done&&e.sets.some(s=>s.done)?'<p class="whh">Pomyłka? Stuknij zapisaną serię.</p>':''}</div>`}
 function vWorkout(w){
   const cur=curS(w),soft=coarse(),n=w.ex.reduce((n,e)=>n+e.sets.length,0),z=w.ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0); // bieżąca seria: jej liczby są kołami (na ekranie dotykowym)
   return`<div class="band"><div class="bar wbr"><h1 class="wn${TR.slowo(w.name)>11?' dl':''}">${TR.lam(w.name)}<small><span id="el"></span>${n?` · ${z} z ${pl(n,'serii','serii','serii')}`:''}</small></h1></div></div>`+
@@ -329,7 +330,7 @@ let selS=null; // wybrana seria: {x: ćwiczenie (obiekt z treningu), s: numer, v
 let odz=null; // seria odznaczona przed chwilą: {s, t: kiedy była zrobiona, v: jej wynik, at: kiedy odznaczona}
 const wyn=s=>num(s.w)+'×'+num(s.r);
 const coarse=()=>matchMedia('(pointer: coarse)').matches,cm=v=>String(v??'').replace('.',','),nil=v=>String(v??'').trim()==='';
-const curS=w=>{const i=selS?w.ex.indexOf(selS.x):-1;if(i>=0&&w.ex[i].sets[selS.s])return[i,selS.s];
+const curS=w=>{const b=gdzieS(w);if(b)return b;const i=selS?w.ex.indexOf(selS.x):-1;if(i>=0&&w.ex[i].sets[selS.s])return[i,selS.s];
   for(let e=0;e<w.ex.length;e++)if(w.ex[e].sets.some(s=>!s.done)){const k=(SS.nastepne(w.ex,e)||{i:e}).i;return[k,w.ex[k].sets.findIndex(s=>!s.done)]}return null};
 const nextS=(w,ei)=>{const n=SS.nastepne(w.ex,ei),x=n?w.ex[n.i]:[w.ex[ei],...w.ex.slice(ei+1)].find(e=>e&&e.sets.some(s=>!s.done));return x?{x,s:x.sets.findIndex(s=>!s.done)}:null}; // po odhaczeniu: dalej to samo ćwiczenie, potem następne
 function whR(e,f,v){ // koło: krok, wartość, od której rusza, i czy pole jest jeszcze puste (wtedy start: 40 kg sztangą, 10 kg hantlami, dół zakresu powtórzeń)
@@ -345,7 +346,7 @@ function setVal(w,ei,si,f,v,src){ // nowa wartość w serii; za kilogramami idą
   const e=w.ex[ei],show=j=>{const s=e.sets[j],k=document.querySelector(`.sk[data-e="${ei}"][data-s="${j}"]`),el=document.querySelector(`input[data-f="${f}"][data-e="${ei}"][data-s="${j}"]`);
     if(k){k.querySelector('[data-p=w]').textContent=skP(e,s);k.querySelector('[data-p=r]').textContent=s.r||'–';k.setAttribute('aria-label',skA(e,s,j))}if(el&&el!==src)el.value=cm(v)};
   let old=e.sets[si][f];if(f==='r'&&src){if(!num(v)&&num(old))src.dataset.ost=old;else if(!num(old))old=src.dataset.ost} // skasowana i wpisana od nowa liczba dalej wie, co było przed skasowaniem
-  e.sets[si][f]=v;show(si);
+  e.sets[si][f]=v;show(si);if(f==='r')reczne(e.sets[si]);
   if(f==='w'||num(v)&&num(old)&&e.tw==null&&!lastSets(e.name,w.id))for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x[f])!==String(old))break;x[f]=v;show(j)}
   if(f==='w')document.querySelectorAll('.ex.on .pr').forEach(x=>x.classList.remove('pr')); // to już nie propozycja
   if(f==='w'&&!wd)wuSet(e,ei); // przy kręceniu kołem dopiero po oderwaniu palca
@@ -356,10 +357,11 @@ const qVal=(e,f,x)=>f==='r'?String(r(x)):x>0||LOADED.test(e.name)&&!BWX.test(e.n
    stuknięciu, żeby ptaszek nie uciekł spod palca między dotknięciem a kliknięciem. */
 let pisD=0;const pisO=()=>document.querySelectorAll('.pis').forEach(e=>{if(!e.contains(document.activeElement)||document.activeElement.tagName!=='INPUT')e.classList.remove('pis')});
 addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.pis'))pisD=1},true);for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(pisD)setTimeout(()=>{pisD=0;pisO()},80)},true);
-addEventListener('focusin',e=>{const r=e.target.tagName==='INPUT'&&e.target.closest('.set.nx');if(r&&coarse())r.classList.add('pis')});
+addEventListener('focusin',e=>{const r=e.target.tagName==='INPUT'&&e.target.closest('.set.nx');if(r&&coarse())r.classList.add('pis');
+  if(r&&e.target.dataset.f==='r'){const w=active(),x=w&&w.ex[+r.dataset.e];if(x)reczne(x.sets[+r.dataset.s])}}); // przy ćwiczeniu na czas klawiatura w sekundach oddaje ptaszek zamiast „Start”
 addEventListener('focusout',()=>{if(!pisD)setTimeout(pisO)});
 const allT=(e,ei,si)=>{const n=e.sets.filter(s=>!s.done).length;return e.sets[si].done||n<2?'':`<button class="all" data-a="tickAll" data-e="${ei}" aria-label="${esc(short(e.name))}: ${pl(n,'seria zrobiona','serie zrobione','serii zrobionych')}">${IC.ok2}Zapisz ${n}</button>`}; // tyle serii zapisze jedno stuknięcie
-const dkT=(e,ei,si)=>`<div class="dkt"><b>${esc(label(e.name))}</b><span>${e.sets[si].done?'Poprawiasz serię '+(si+1):`Seria ${si+1} z ${e.sets.length}`}</span>${allT(e,ei,si)}</div>`;
+const dkT=(e,ei,si,bez)=>`<div class="dkt"><b>${esc(label(e.name))}</b><span>${e.sets[si].done?'Poprawiasz serię '+(si+1):`Seria ${si+1} z ${e.sets.length}`}</span>${bez?'':allT(e,ei,si)}</div>`; // bez: w trakcie stopera jest tylko jeden przycisk
 function moveS(ei,si){ // inna seria staje się bieżąca
   const w=active(),e=w&&w.ex[ei],c=w&&curS(w);if(!e||!e.sets[si]||c&&c[0]===ei&&c[1]===si)return false;
   const a=document.activeElement;if(a&&a.matches('.set input'))a.blur();if(e.sets[si].done)lsSet('fit.popr','1');selS={x:e,s:si,v:e.sets[si].done?wyn(e.sets[si]):''};render();nxShow();return true}
@@ -449,6 +451,7 @@ function tick(){
 }
 setInterval(tick,1000);
 
+stoperInit({IC,beep(){beep()},ekran(){render()},stop(x,sek){const w=active(),s=w&&w.ex[x.e].sets[x.s];if(!s||!sek){render();return nxShow()}s.r=String(sek);reczne(s);render();A.tick({e:String(x.e),s:String(x.s)})}}); // sekundy z zegara, a dalej jak ptaszek: przerwa i następna seria
 /* ---------- aktualizacja ----------
    Przy otwarciu i powrocie do aplikacji (najwyżej co 10 minut) pytam serwer o numer wersji. Gdy jest nowsza, service worker pobiera
    komplet plików, a potem strona odświeża się sama, o ile niczego nie przerwie: bez trwającego treningu, otwartego arkusza i dotknięcia
@@ -525,6 +528,7 @@ const NWG={
   uwagi(){A.settings();return'#sheet .uwr'},
   // tylko po polsku (POLSKIE w core/nowosci.js)
   slady(){SET.slady();return'#sheet [data-a=slady]'},
+  stoper(){return NWG.kciuk()},
   poprzerwie(){return NWG.trening()},
   zwin(){return NWG.pulpit()+' [aria-pressed=true]'},
   paragon(){nwSk('paragon');return'#sheet label.btn'},
@@ -1462,6 +1466,10 @@ const A={
     if(s.done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}if(!po){const j=SS.para(w.ex,+d.e);restLen=(SS.nastepne(w.ex,+d.e)||{}).bez?0:Math.max(restFor(e.name),j<0?0:restFor(w.ex[j].name))*1000;restEnd=restLen&&Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);if(!restLen)tick()}wake(true);if(pr)toast('Nowy rekord: '+e.name);else if(po)ok()}
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();
     const f=!curS(w)&&$('.fin');if(f&&!coarse())f.scrollIntoView({behavior:calm(),block:'center'});else nxShow()},
+  // stoper w ćwiczeniach na sekundy (ui/stoper.js): Start w miejscu ptaszka, a drugie stuknięcie wpisuje prawdziwy czas
+  stoS(d){const w=active(),e=w.ex[+d.e],s=e.sets[+d.s];if(noKg(e.name,s.w)&&!prop(e))return A.tick(d);
+    try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}stoR({id:w.id,n:e.name,e:+d.e,s:+d.s,cel:num(s.r)});restEnd=0;lsSet('fit.rest',0);wake(true);render();nxShow()},
+  stoK(){stoK()},
   tickOk(d){const w=active(),e=w&&w.ex[+d.e],s=e&&e.sets[+d.s];close();if(!s||s.done)return;e.okw=num(s.w);d.all?A.tickAll(d):A.tick(d)},
   tickNo(d){close();askS(d,'w')},
   tickAll(d){const w=active(),e=w&&w.ex[+d.e];if(!e)return;whDrop(); // reszta serii naraz, gdy ktoś wpisuje dopiero po ćwiczeniu; poprawki zostają pod palcem jak zawsze
@@ -1525,7 +1533,7 @@ const A={
   nieSil(d){const w=S.workouts[d.id];if(!w||!w.nie)return;const zs=!w.nie.every(e=>e.zs);w.nie=w.nie.map(({zs:_,...e})=>zs?{...e,zs:1}:e);put('workouts',w.id);render();const sh=$('#sheet'),y=sh.scrollTop;wsum(w,wUndoFn);sh.scrollTop=y;gone()}, // cel tych ćwiczeń nie wyszedł, więc następnym razem zostaje
   nauX(d){if(!wNau)return;const L=wNau.L.filter(x=>x.co===d.k),w=S.workouts[wNau.id];cofnijNauke(L);wNau.L=wNau.L.filter(x=>x.co!==d.k);put('settings','main');render();if(w){const sh=$('#sheet'),y=sh.scrollTop;wsum(w,wUndoFn);sh.scrollTop=y}toast('Zostaje jak było')},
   zPlanuX(){A.zPlanu(0,true)},
-  zapisz(w,full,p){wCaly=full;odetnij(w);w.ex=wKol(w.ex);restEnd=0;
+  zapisz(w,full,p){stoX();wCaly=full;odetnij(w);w.ex=wKol(w.ex);restEnd=0;
     if(!w.ex.length&&!p){del('workouts',w.id);render();return toast('Trening bez serii nie został zapisany',()=>{S.workouts[full.id]=full;put('workouts',full.id);render()})}
     const la=lastSet(w);delete w.keep;w.end=la&&Date.now()-la>36e5?la+12e4:Date.now(); // Zakończ długo po ostatniej serii: czas treningu do niej
     put('workouts',w.id);const{rx,stp,nau}=S.settings;wNau={id:w.id,L:ucz(w)};const L=wNau.L.length;if(L)put('settings','main');

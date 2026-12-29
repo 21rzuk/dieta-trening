@@ -39,6 +39,7 @@ const WSPOLNE=[
 const POLSKIE=[
   {v:'1.51.1',k:'trend',g:'postep',t:'Prawdziwa waga',o:'Gruba linia pokazuje wagę bez skoków wody. Pod nią, gdy są na to dane, tempo i ile naprawdę spalasz.',w:'Kalendarz › Waga',b:'Pokaże się po dwóch ważeniach'},
   {v:'1.51.1',k:'tydzien',g:'postep',t:'Tydzień w liczbach',o:'Średnie kalorie i białko, treningi, rekordy i waga obok poprzedniego tygodnia. Niżej skąd bierze się białko i kalorie.',w:'Kalendarz › liczby na górze'},
+  {v:'1.51.1',k:'stoper',g:'trening',t:'Stoper do planka',o:'W ćwiczeniach na sekundy stuknij „Start” w miejscu ptaszka. Drugie stuknięcie wpisuje, ile naprawdę wyszło.',w:'W treningu › plank albo zwis'},
   {v:'1.51.1',k:'poprzerwie',g:'trening',t:'Po przerwie zaczynasz lżej',o:'Po 3 tygodniach bez ćwiczenia cel jest ok. 5% lżejszy, a na następnym treningu wraca dawny ciężar.',w:'Trening › cele w planie'},
   {v:'1.51.0',k:'slady',g:'dieta',t:'Dzień z telefonu, próba',o:'iPhone zapisuje w notatce, gdzie płacisz i kiedy otwierasz MultiSport. Wieczorem ją wklejasz, a Szlif pyta tylko o to, czego nie zna.',w:'Ustawienia › Dieta › Dzień z telefonu'},
   {v:'1.50.0',k:'karta',g:'dieta',t:'Propozycje posiłku są na liście',o:'Stuknij „+ Obiad”: na górze czekają dwa zestawy z Twoich wpisów. Jedno stuknięcie wpisuje całość, a zaraz potem możesz coś w nim zamienić albo zdjąć.',w:'Dodaj › na górze listy',b:'Pojawią się przy pustym posiłku, gdy będzie z czego podpowiadać'},

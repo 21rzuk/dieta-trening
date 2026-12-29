@@ -89,3 +89,16 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 2083.4 napisy ekran początkowy 8:08@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
 2088.1 napisy ekran początkowy 8:08@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Files@338,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Host@339,267 | Szlif@61,367 | Q Search@200,718
 2093.5 WYNIK 4 | otwarcie | {"ikona":true,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":5364}
+2096.9 --- 5. nowa wersja bez sieci
+2097.4 serwuję main 2e3eafb
+2101.9 napisy ekran początkowy 8:09@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+2106.3 napisy ekran początkowy 8:09@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+2125.8 telefon main {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true}}
+2129.9 pamięć {"dieta-trening-v2":{"kod":{"1.53.0":98},"baza":["2026-12-29"],"skaner":true}}
+2134.6 napisy ekran początkowy 8:09@74,33 | Maps@107,268 | Tue@61,306 | 29@62,330 | Calendar@62,367 | Maps@60,468 | TUESDAY@254,114 | 29@249,139 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+2139.1 napisy ekran początkowy 8:09@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+2142.1 WYNIK 5 | otwarcie | {"ikona":true,"ver":"1.53.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":3024}
+2144.8 WYNIK 5 | posiłek zdaniem | jest po 1 ms
+2146.4 WYNIK 5 | duża baza | jest po 10 ms
+2149.0 WYNIK 5 | skaner, nieznany kod | ["Uruchamiam aparat","NIE ZNAM TEGO KODU Kodu 5901234567899 nie ma w telefonie, a internet nie odpowiada. SPRÓBUJ PONOWNIE WPISZ RĘCZNIE",208]
+2152.0 WYNIK 5 | trening | seria zapisana

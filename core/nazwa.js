@@ -1,8 +1,8 @@
 /* Produkt bierze się tylko z nazwy rzeczy. „Ryż dziki” to nie dzik, „czerwoną herbatkę” to nie porzeczki, a „póki”, „posiłek” i „budynek” to zwykłe słowa: idą do szarej linijki „Nie rozumiem”,
    zamiast dopisywać kalorie, których nikt nie zjadł. node tests/nazwa.js. Bez DOM. */
-import {nz,nzCaly} from './util.js?v=1.55.0';
-import {stem} from './zdanie.js?v=1.55.0';
-import {gadka} from './notka.js?v=1.55.0';
+import {nz,nzCaly} from './util.js?v=1.56.0';
+import {stem} from './zdanie.js?v=1.56.0';
+import {gadka} from './notka.js?v=1.56.0';
 /* przymiotnik po końcówce, także ten, którego nie zna core/zdanie.js: „polski”, „ulubiony”, „ciemnego” */
 const PRZ=/^(\w{2,}(sk|ck|dzk)(i|a|ie|iego|iej|ich|im|imi)|\w{2,}(ow|on|an|en|in|yn|n|liw|raw|ysz|psz|sz|rd|st|t|r|ch|d|l|k|c|z)(y|e|ego|ej|ych|ym|ymi))$/,
   OPIS=/^(bial|czarn|czerwon|zielon|zolt|zlot|brazow|rozow|niebiesk|szar|fioletow|pomaranczow|ciemn|jasn|mlod|star|now|drobn|gotow|dzik|miekk|twardy?|kruch|suszon|mieszan|podwojn|rozn|slodk|gorzk|slon|kwasn|tlust|chud|lekk|mocn|slab|gest|zimn|ciepl|gorac|letni|zdrow|natural|ekologiczn|gryczan|orkiszow|zytni|pszenn|razow|wloski|greck|turecki|tureck|francusk|angielsk|amerykansk|wegiersk|ukrainsk|rzymsk|hiszpansk|japonsk|chinsk|polsk|krolewsk|mazursk|poznansk|wielkopolsk|domow|wlasn|swiez|surow|pieczon|gotowan|smazon|mleczn|owocow|orzechow|czekoladow|smakow|wodn|pitn|ziemn|orygin|ulubion|zwykl|kolorow|puszyst|pyszn|smaczn|dobr|wyjatkow|delikatn|lagodn|ostr|szybk|dlug|krotk|wysok|nisk|pelnoziarnist|wieloziarnist|bezpieczn|energetyczn|sypk|krojon|wedzon|marynowan|kiszon|kwaszon|duszon|grillowan|parzon|warzywn|wegansk|wegetariansk)(y|a|e|i|ie|o|ego|iego|ej|iej|ych|ich|ym|im|ymi|imi)$|^(light|zero|mini|maxi|bio|eko|fit|vege|wege|premium|extra|ekstra|classic|original|green|black|white|gold|golden|sweet|soft|slim|double|long|brown)$/;

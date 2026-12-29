@@ -1,10 +1,10 @@
 /* „Popraw serie” w zapisanym treningu: serie zrobione i te, których nie odhaczono przed „Zakończ”, na jednej liście. Ptaszek znaczy to samo co w trakcie treningu,
    więc brakującą serię wystarczy odhaczyć albo wpisać jej liczby. Tu są rysowanie i kopia robocza (E), a zapis i arkusz w ui/app.js (akcje ew… i saveEW). */
-import {num,same} from '../core/util.js?v=1.55.0';
-import {BWX,jp,lastSets,noKg,stepFor} from '../core/trening.js?v=1.55.0';
-import {naReke} from '../core/rece.js?v=1.55.0';
-import {zDomyslem,zNie} from '../core/niezrobione.js?v=1.55.0';
-import {pasN} from './pas.js?v=1.55.0';
+import {num,same} from '../core/util.js?v=1.56.0';
+import {BWX,jp,lastSets,noKg,stepFor} from '../core/trening.js?v=1.56.0';
+import {naReke} from '../core/rece.js?v=1.56.0';
+import {zDomyslem,zNie} from '../core/niezrobione.js?v=1.56.0';
+import {pasN} from './pas.js?v=1.56.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>';
 export let E=null;
 export function otworz(w,plan){ // plan: ćwiczenia planu o tej samej nazwie, tylko dla treningu bez pola nie

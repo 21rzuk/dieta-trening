@@ -181,7 +181,7 @@ await p.locator('input[data-f=w]').fill('105');
 ok(nb((await p.locator('.sk [data-p=w]').allTextContents()).join())==='105 kg,105 kg,105 kg,105 kg'&&(await wu()).endsWith('Na stronę gryfu: 42,5 kg (25 + 15 + 2,5).'),'zmiana ciężaru w pierwszej serii przechodzi na kolejne i przelicza rozgrzewkę');
 await p.locator('[data-a=tick]').click();ok(await setRow(1).evaluate(e=>e.classList.contains('on'))&&!(await setRow(0).evaluate(e=>e.classList.contains('on'))),'po odhaczeniu wyróżniona jest kolejna seria');
 await p.evaluate(()=>localStorage.setItem('fit.rest',String(Date.now()-7000)));await p.reload();await p.waitForTimeout(1300);
-ok(await p.locator('#rest.end').isVisible()&&(await p.locator('#restl').textContent())==='Koniec przerwy'&&/^\+0:(0[7-9]|1\d)$/.test(await p.locator('#restt').textContent()),'po przerwie pasek mówi, że to koniec, i liczy czas ponad przerwę');await shot('12b-rest-end');
+ok(await p.locator('#rest.end').isVisible()&&(await p.locator('#restl').textContent())==='Koniec'&&/^\+0:(0[7-9]|1\d)$/.test(await p.locator('#restt').textContent()),'po przerwie pasek mówi, że to koniec, i liczy czas ponad przerwę');await shot('12b-rest-end');
 // zamiana ćwiczenia w trakcie: zrobiona seria zostaje, reszta idzie na nowe ćwiczenie; Cofnij
 const exN=await p.locator('.ex,.exz').count(),alt=p.locator('#sheet [data-a=exQuick]',{hasText:'Wyciskanie hantli na ławce'});
 await p.locator('[data-a=exMenu][data-e="0"]').click();await tap('[data-a=exSwap]');ok(await alt.count()===1,'zamiana ćwiczenia: podpowiedzi podobnych ćwiczeń');await shot('12c-swap');

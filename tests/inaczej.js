@@ -91,6 +91,18 @@ całość jak w planie, ława ósemka, ósemka, piątka => L 80x8 80x8 80x5
 jak w planie, na ławie zamiast 80 było 85 => L 85x8 85x8 85x8
 wszystko prócz wznosów jak w planie => Z -
 ława nie weszła ostatnia seria, reszta jak w planie => L 80x8 80x8
+dobra jak w planie tylko na ławie w ostatniej serii siedem nie czekaj sześć => L 80x8 80x8 80x6
+trening według planu ale ława nie poszła w trzeciej serii zrobiłem tylko pięć => L 80x8 80x8 80x5
+jak w planie, triceps, kurde, jedną serię mniej, bo mnie łokieć bolał => T 25x12 25x12
+wszystko zrobione jak w planie, a nie, wznosów jednak nie zrobiłem => Z -
+jak w planie ale bicepsa zrobiłam cztery serie, nie trzy => B 30x12 30x12 30x12 30x12
+jak w planie, a na ławie na koniec jeszcze jedna seria dziewięćdziesiąt na trzy => L 80x8 80x8 80x8 90x3
+jak w planie no tylko że ostatnia seria tricepsa to było dziesięć a ostatnia bicepsa jedenaście => B 30x12 30x12 30x11; T 25x12 25x12 25x10
+jak w planie z wyjątkiem pierwszej serii na ławie gdzie zrobiłem dziesięć => L 80x10 80x8 80x8
+jak w planie, tylko że nie osiemdziesiąt a siedemdziesiąt siedem i pół na ławie => L 77.5x8 77.5x8 77.5x8
+jak w planie, ławę skończyłem po dwóch seriach, wiosło całe, biceps też, tricepsa już nie ruszałem => L 80x8 80x8; W plan; B plan; T -
+jak w planie yyy ława ostatnia seria yyy siedem chyba => L 80x8 80x8 80x7
+jak w planie no i wiosło no wiosło to trzecia seria osiem => W 60x10 60x10 60x8
 jak w planie, bez trzeciej serii ławy => L 80x8 80x8
 jak w planie, wiosło odpuściłem po drugiej serii => W 60x10 60x10
 jak w planie, wiosło przerwałem po dwóch seriach => W 60x10 60x10
@@ -135,6 +147,13 @@ const imp=f=>import(pathToFileURL(path.join(__dirname,'../'+f)).href),{trZ}=awai
     if(s(J)!==s(ma.split('; '))||o.reszta!==1||o.pom.length)zle.push(`${t}: ${s(J)} ${o.pom.join()}`)}
   ok(!zle.length&&ZD.length>80,`${ZD.length-zle.length} z ${ZD.length} zdań ułożonych do testu ${zle.slice(0,5).join(' | ')}`);
   let n=0,e0='';for(const[t]of ZD)for(let i=1;i<t.length;i+=3){n++;try{const o=trZ(t.slice(0,i),{plan:PL});for(const x of o.ex)zPlanu(x,[{w:80,r:8}])}catch(e){e0=e0||t.slice(0,i)+': '+e.message}}ok(!e0,`litera po literze bez wywrotki: ${n} ${e0}`);
+  { // drugi plan: „martwy ciąg” to rumuński, bo innego w planie nie ma, a „o jedną więcej” to seria
+    const PB=[['Przysiad ze sztangą',4,100,5],['Martwy ciąg rumuński',3,90,8],['Uginanie nóg leżąc',3,35,12],['Plank',3,null,45]].map(([name,s,w,r])=>({name,s,w,r})),zl=[];
+    for(const[t,ma]of[['jak w planie, tylko odpuściłam martwy ciąg bo plecy','Martwy ciąg rumuński -'],['jak w planie, martwy poszedł lżej, osiemdziesiąt','Martwy ciąg rumuński 80x8 80x8 80x8'],
+      ['jak w planie, przysiad o jedną serię mniej a martwy o jedną więcej','Przysiad ze sztangą 100x5 100x5 100x5; Martwy ciąg rumuński 90x8 90x8 90x8 90x8'],['zrobiłam wszystko jak w planie tylko w przysiadach doszła piąta seria','Przysiad ze sztangą 100x5 100x5 100x5 100x5 100x5'],
+      ['jak w planie, przysiad zrobiony, martwy zrobiony, uginanie nóg tylko raz','Przysiad ze sztangą plan; Martwy ciąg rumuński plan; Uginanie nóg leżąc 35x12'],['jak w planie, ale plank tylko dwa razy','Plank x45 x45'],['jak w planie, a martwy ciąg sumo 3x5 100','Martwy ciąg sumo 100x5 100x5 100x5']]){
+      const o=trZ(t,{plan:PB}),j=o.ex.map(x=>{const p=PB.find(q=>q.name===x.name),B=p?Array.from({length:p.s},()=>({w:p.w,r:p.r})):[];return x.name+' '+(x.brak?'-':x.plan?'plan':zPlanu(x,B).sets.map(s=>(s.w??'')+'x'+s.r).join(' '))}).join('; ');if(j!==ma)zl.push(t+': '+j)}
+    ok(!zl.length,'drugi plan: nogi, martwy ciąg rumuński, plank '+zl.join(' | '))}
   {const zl=[];for(const t of['jak w kilo 5 mniej, reszta jak w planie','Biceps pięć kilo mniej. zgodnie bez ostatniej serii. Reszta Triceps planem., reszta jak w planie'])try{trZ(t,{plan:PL})}catch(e){zl.push(t+': '+e.message)}ok(!zl.length,'różnica przy nazwie, której nie ma: bez wywrotki '+zl.join())}
   ok(!trZ('dzień dobry, wszystko jak w planie',{plan:PL}).ex.length&&trZ('dzień dobry 3x10 60',{plan:PL}).ex.length===1,'„dzień dobry” na początku to powitanie, a z liczbami ćwiczenie');
   const bez=['ława 8 8 7','ława ostatnia seria 7','ława 85','ława 5x5 100, wiosło 4x8 80, wszystko weszło','ława jak w planie, wiosło 65'].filter(t=>trZ(t,{plan:PL}).reszta||trZ(t,{plan:PL}).ex.some(x=>x.rp));ok(!bez.length,'bez „jak w planie” dla całego treningu nic się nie dopowiada '+bez.join(' | '))}

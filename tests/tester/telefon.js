@@ -57,5 +57,6 @@ module.exports=async function telefon({url,folder,start='',tekst=0,mala=0}){ // 
   T.krok=async(p,ms=640)=>{const od=Date.now();for(let i=0;i<1200;i++){const kreci=await p.evaluate(async ms=>{await __Z.idz(ms);return __T.kreci()},ms);if(!kreci&&!p.wToku.size)return;if(!kreci&&Date.now()-od>1e4){console.log(`${p.o.id}: bez odpowiedzi od 10 s, idę dalej: ${[...p.wToku].map(r=>r.url()).join(', ').slice(0,300)}`);p.wToku.clear();return}ms=20;await spij(kreci?50:5)}};
   T.czytaj=async p=>JSON.parse(await p.evaluate(()=>{dispatchEvent(new Event('pagehide'));return localStorage['fit.v1']||'{}'})); // pagehide każe aplikacji od razu dopisać to, co czeka na zapis (suwaki), jak przy schowaniu jej do tła
   // prawdziwy dotyk w punkcie
-  T.dotknij=async(p,x,y,ms=90)=>{const n=await p.evaluate(()=>[__T.klik,__T.dotyk]);await p.touchscreen.tap(x,y);await p.evaluate(n=>__T.poDotyku(n),n).catch(()=>{});await T.krok(p,ms)};
+  // rowno: czas idzie dokładnie o ms, także gdy coś się jeszcze wczytuje. Bez tego drugie szybkie stuknięcie wypadało po 400 ms zamiast po 120, a tak wolne ma już prawo wybrać coś nowego
+  T.dotknij=async(p,x,y,ms=90,rowno)=>{const n=await p.evaluate(()=>[__T.klik,__T.dotyk]);await p.touchscreen.tap(x,y);await p.evaluate(n=>__T.poDotyku(n),n).catch(()=>{});if(rowno)await p.evaluate(ms=>__Z.idz(ms),ms);else await T.krok(p,ms)};
   let koniec=false;T.stop=async()=>{koniec=true;await b.close();srv.stop()};b.on('disconnected',()=>{if(koniec)return;console.log('Przeglądarka zamknęła się w trakcie, wynik jest niepełny.');process.exit(1)});return T};

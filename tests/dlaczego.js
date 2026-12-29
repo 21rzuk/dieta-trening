@@ -15,7 +15,7 @@ const zd=o=>nb(D.dlaczego(stan(o)));let z;
 z=zd({});ok(z===''&&D.stoi(stan({})),'siła stoi, a nic innego się nie zmieniło: cisza');
 z=zd({fakt:{kcal:2100}});ok(z==='Od dwóch tygodni jesz ok. 500 kcal mniej niż wtedy, gdy cele wychodziły.','mniej jedzenia: '+z);
 z=zd({fakt:{b:100}});ok(z==='Od dwóch tygodni jesz ok. 60 g białka mniej niż wtedy, gdy cele wychodziły.','mniej białka: '+z);
-z=zd({fakt:{kg:1}});ok(/^Od trzech tygodni waga spada ok\. (0,9|1|1,1) kg tygodniowo\. Gdy cele wychodziły, stała\.$/.test(z),'szybszy spadek wagi: '+z);
+z=zd({fakt:{kg:1}});ok(/^Od trzech tygodni waga spada ok\. (0,9|1|1,1) kg tygodniowo\. Gdy cele wychodziły, stała w miejscu\.$/.test(z),'szybszy spadek wagi: '+z);
 z=zd({fakt:{dni:[-14]}});ok(/^Ostatnio między treningami minęło 14 dni\. Gdy cele wychodziły, najwyżej 3\.$/.test(z)||/^W ostatnich dwóch tygodniach 1 trening przed/.test(z),'przerwa albo mniej treningów: '+z);
 ok(nb(D.zdanie({k:'treningi',ile:2,bylo:6}))==='W ostatnich dwóch tygodniach 2 treningi przed dzisiejszym. Gdy cele wychodziły, było ok. 6.'&&/ani jednego/.test(D.zdanie({k:'treningi',ile:0,bylo:6}))&&/5 treningów/.test(D.zdanie({k:'treningi',ile:5,bylo:12})),'odmiana przy treningach');
 ok(D.fakty(stan({fakt:{kcal:2100,b:100,kg:1}}),dz(-42)).length===3&&zd({fakt:{kcal:2100,b:100,kg:1}}).split('. ').length<3,'trzy różnice naraz: dalej jedno zdanie, o najmocniejszej');

@@ -40,6 +40,7 @@ node tests/bez-przecinkow.js              # zdania bez przecinków, tak jak je s
 node tests/litery.js                      # zdania wpisywane litera po literze, z historią i bez: rozbiór nie może się wywrócić
 node tests/plan-zdanie.js light
 node tests/cwiczenia.js light
+node tests/ptaszek-tempo.js
 node tests/partie.js light
 node tests/klocki.js light
 node tests/kciuk.js light
@@ -59,6 +60,7 @@ node tests/trend.js light                 # wygładzona waga, tempo i spalanie n
 node tests/tydzien.js light
 node tests/aktualizacja.js
 node tests/bez-sieci.js                  # brak sieci, sieć wolna, zawieszona i urwana w połowie pliku, także w trakcie aktualizacji; ok. 3 minuty, własny serwer
+node tests/komunikaty.js                 # co mówi Szlif, gdy coś się nie uda: zapis, wczytanie kopii, brak sieci; długi komunikat zostaje dłużej. ZDJ=folder: zrzuty
 node tools/wersja.js
 node tests/tester/mozna.js                 # przed każdym wgraniem: MOŻNA albo NIE, około 2 minut
 node tests/tester

@@ -6,7 +6,7 @@
 <script>/* Start aplikacji (docs/start.md). Kod rusza od razu, zanim przeglądarka przeczyta resztę strony, a wykonuje się po niej, jak zwykły <script type="module"> na końcu.
    Wyjątek: pierwsze otwarcie nowej wersji przez sw.js starszy niż 1.53.0. Tamten bierze stronę z sieci, a moduł poprzedniej wersji kasuje, gdy tylko dojdzie jego nowszy odpowiednik, więc zasięg urwany w połowie zostawiał telefon bez żadnego kompletu i Szlif się nie otwierał.
    Dlatego komplet poprzedniej idzie najpierw na bok, a gdy kod nowej nie dojdzie w 5 s, otwiera się poprzednia. Nową dociąga w tle sw.js. tests/bez-sieci.js */
-{const S='ui/app.js?v=1.53.0',ja=S.split('=')[1];let by='';try{by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver')||''}catch(e){}
+{const S='ui/app.js?v=1.54.0',ja=S.split('=')[1];let by='';try{by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver')||''}catch(e){}
 if(!by||by===ja||!window.caches)document.write('<script type="module" src="'+S+'"><\/script>');
 else(async()=>{let h='',v='';try{await Promise.race([new Promise(o=>setTimeout(o,1500)),(async()=>{
     const c=await caches.open('dieta-trening-v2'),r=await c.match('./'),t=r?await r.text():'',w=(t.match(/ui\/app\.js\?v=([\d.]+)/)||[])[1];if(!w||w===ja)return;
@@ -155,6 +155,7 @@ nav button[aria-current=true]{color:#fff}nav button[aria-current=true]::after{co
 #sheet{background:var(--bg);width:100%;max-width:560px;max-height:min(92dvh,calc(100dvh - var(--st) - var(--sx) - 6px));overflow-y:auto;border-radius:6px 6px 0 0;border-top:3px solid var(--edge);padding:8px 16px calc(20px + var(--sb));overscroll-behavior:contain}
 #sheet .top{display:flex;align-items:center;gap:8px;position:sticky;top:-8px;background:var(--bg);padding:10px 16px 8px;margin:-8px -16px 4px;z-index:1} /* na całą szerokość, żeby zakryć też cień kart */
 #sheet .top h2{flex:1;font:400 25px/1.15 Anton,"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#mpo{position:absolute;left:0;top:0;width:calc(100% - 64px);height:100%;min-height:0;margin:0;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}#mpo[hidden]{display:none}#sheet .top:has(#mpo:not([hidden])) h2::after{content:"";display:inline-block;width:.32em;height:.32em;margin:0 0 .2em .45em;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}#sheet .top:has(#mpo:focus-visible) h2{text-decoration:underline}
 /* zapis na wierzchu długiego arkusza (na samym dole wraca na swoje miejsce), a komunikat nad nim; to, co w arkuszu jest pod zapisem, wyjeżdża spod niego po przewinięciu */
 .sbar{position:sticky;bottom:calc(-20px - var(--sb));z-index:1;background:var(--bg);margin:14px -16px calc(-20px - var(--sb));padding:10px 16px calc(20px + var(--sb))}.sbar~*{position:relative;z-index:1}
 #sheet:has(.sbar){scroll-padding-bottom:calc(84px + var(--sb))}

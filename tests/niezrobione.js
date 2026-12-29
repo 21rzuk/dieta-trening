@@ -22,7 +22,7 @@ await c.clock.runFor(7000);await trzymaj(650);ok(!!(await trening()).end&&await 
 await tap('[data-a=wUndo]');await c.clock.runFor(7000);await tap('.wkb [data-a=finish]');await tap('.wkb [data-a=finish]');let w=await trening(),t=await tx('#sheet');
 ok(w.ex.map(e=>e.sets.length).join()==='3,1'&&w.nie.map(e=>e.name+e.sets.length).join()===[WZ+2,BI+3,TR+3].join()&&w.ex.every(e=>e.sets.every(s=>s.done)),'zrobione serie jak dotąd, niezrobione osobno');
 ok(/Nieodhaczone: 8 serii/.test(t)&&await jest('[data-a=zPlanu]')===1&&await jest('[data-a=nieSil]')===1&&await jest('#sheet [data-a=editW]')===1&&/2\/2/.test(t),'po treningu: dopisz jak w planie, zabrakło sił albo uzupełnij');
-await tap('[data-a=nieSil]');t=await tx('#sheet');ok((await trening()).nie.every(e=>e.zs)&&/1\/2/.test(t)&&/zabrakło sił/.test(t)&&!await jest('[data-a=zPlanu]'),'„Zabrakło sił”: cel wznosów liczy się jako niezrobiony');
+await tap('[data-a=nieSil]');t=await tx('#sheet');ok((await trening()).nie.every(e=>e.zs)&&/1\/2/.test(t)&&/zabrakło sił/.test(t)&&/Następnym razem ten sam cel/.test(t)&&!/Pominięte/.test(t)&&!await jest('[data-a=zPlanu]'),'„Zabrakło sił”: cel wznosów liczy się jako niezrobiony');
 await tap('#sheet [data-a=close]');ok(/9 × 14/.test(await tx('.plr[data-i="1"]')),'następnym razem ten sam cel, a nie wyższy');
 // ponowne otwarcie aplikacji: niczego nie trzeba pamiętać
 await otw();await tap('.tr-zr');ok(/Zabrakło sił: 8 serii/.test(await tx('#sheet'))&&/na rękę 9 × 14/.test(await tx('#sheet')),'po ponownym otwarciu aplikacji niezrobione serie dalej są w treningu');

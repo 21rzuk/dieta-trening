@@ -1,10 +1,10 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu). Bez DOM. */
-import {dshort,mala,num,nz,pd,r,r1,same,shift,today,zPamiecia} from './util.js?v=1.53.0';
-import {S} from './state.js?v=1.53.0';
-import {PODST,JEDN} from './podstawowe.js?v=1.53.0';
-import {DANIA} from './dania.js?v=1.53.0';
-import {SWIAT} from './swiat.js?v=1.53.0';
+import {dshort,mala,num,nz,pd,r,r1,same,shift,today,zPamiecia} from './util.js?v=1.54.0';
+import {S} from './state.js?v=1.54.0';
+import {PODST,JEDN} from './podstawowe.js?v=1.54.0';
+import {DANIA} from './dania.js?v=1.54.0';
+import {SWIAT} from './swiat.js?v=1.54.0';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -46,9 +46,11 @@ Olej rzepakowy|884|0|100|0|10
 Ryż biały suchy|350|7|0.7|78|80
 Ryż biały ugotowany|130|2.7|0.3|28|200
 Ryż basmati suchy|350|8.5|0.8|77|80
+Ryż basmati ugotowany|130|2.7|0.3|28.2|150
 Kasza gryczana sucha|343|13|3.4|62|80
 Kasza jaglana sucha|378|11|4.2|69|80
 Kasza bulgur sucha|342|12|1.3|63|80
+Kasza bulgur ugotowana|83|3.1|0.2|18.6|150
 Makaron suchy|355|12.5|1.5|71|100
 Makaron ugotowany|150|5.5|0.9|30|250
 Makaron pełnoziarnisty suchy|345|14|2.5|62|100
@@ -107,7 +109,7 @@ Orzechy nerkowca|553|18|44|30|30
 Orzeszki ziemne|567|26|49|16|30
 Nasiona chia|486|17|31|42|15
 Odżywka białkowa WPC|390|78|6|7|30
-Baton proteinowy|370|33|12|30|60
+Baton proteinowy|370|33|12|30|50
 Czekolada gorzka 70%|580|8|42|35|20
 Czekolada mleczna|535|7|30|59|20
 Miód|320|0.3|0|80|15
@@ -159,7 +161,9 @@ Serek wiejski lekki|72|11|2.5|2|200
 Odżywka białkowa WPI|370|88|1|2|30
 Kazeina|360|80|1.5|5|30
 Kasza jęczmienna pęczak sucha|330|9|1.6|68|60
+Kasza jęczmienna pęczak ugotowana|123|2.3|0.4|28.2|150
 Kasza kuskus sucha|376|12.8|0.6|77|60
+Kasza kuskus ugotowana|112|3.8|0.2|23.2|150
 Kasza gryczana ugotowana|92|3.4|0.6|20|150
 Kasza jaglana ugotowana|119|3.5|1|23.7|150
 Komosa ryżowa sucha|368|14|6|64|60
@@ -260,7 +264,9 @@ Drożdże świeże|100|11|1.5|10|10
 Drożdże suszone|325|40|7|24|7
 Zioła prowansalskie|270|9|6|45|2
 Ryż jaśminowy suchy|349|7|0.7|78|50
+Ryż jaśminowy ugotowany|130|2.7|0.3|28.2|150
 Ryż paraboliczny suchy|349|7.5|0.8|77|50
+Ryż paraboliczny ugotowany|123|2.9|0.4|26.1|150
 Makaron świderki suchy|354|12|1.5|72|100
 Gnocchi|157|4.2|0.5|34|250
 Racuchy|230|5.6|7.2|36|150

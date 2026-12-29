@@ -1,0 +1,127 @@
+# Zwykłe porcje najczęściej jedzonych rzeczy obok porcji z etykiet i z USDA FNDDS (29 grudnia 2026). Sprawdza tests/wartosci.js.
+# nazwa|porcja do porównania w g|skąd|powód, gdy nasza różni się o 25% albo więcej
+# PL n = środkowa porcja z n polskich etykiet w produkty.txt, FN = porcja z amerykańskiej tabeli FNDDS. Bez liczby = nie ma z czym porównać.
+# Powody bez źródła (wielkość polskich warzyw i owoców, garść, łyżka z górką) to ocena, nie pomiar.
+# Liczy się to, co człowiek zjada: przy rzeczach jedzonych w całości opakowanie albo sztuka, przy reszcie to, co jest na talerzu.
+Chleb pszenny|33|PL 112
+Jabłko|200|FN średnie
+Pomidor|125|FN cały
+Jogurt naturalny|170|FN kubek
+Banan|126|FN sztuka
+Ser żółty gouda|21|FN plaster|na kanapkę idą dwa cienkie plastry z etykiety po 15 g
+Pierś z kurczaka pieczona|135|FN duża pierś
+Jajko|58|PL 9
+Ogórek|200|FN cały|polski gruntowy jest mniejszy od amerykańskiego, etykiety: 80 g
+Serek wiejski|200|PL 41
+Szynka|30|PL 47
+Kawa czarna|240|FN filiżanka 8 uncji
+Sałata|70|FN na sałatkę|nasza 50 g, pół główki masłowej; na kanapce wystarczy 8–18 g
+Ziemniaki|220|PL 5
+Płatki owsiane|50|PL 27
+Herbata czarna|360|FN mała|u nas kubek 250 ml, amerykańska mała ma 360
+Makaron ugotowany|210|80 g suchego razy 2,6, przelicznik szacunkowy
+Owsianka na mleku|240|FN miseczka|nasza to miska z 60 g płatków, jedyna etykieta 260 g
+Ryż biały ugotowany|158|FN filiżanka|talerz obiadowy to ok. 70 g suchego
+Mleko 2%|250|PL 90
+Papryka czerwona|120|FN sztuka|polska papryka jest większa od amerykańskiej, etykieta 140 g
+Sok pomarańczowy|248|FN szklanka
+Cebula|148|FN cała|zjada się pół małej, a nie całą
+Chleb pszenno-razowy|36|FN kromka
+Masło|10|PL 31
+Rzodkiewka|15|PL 3|na etykiecie jedna, a zjada się kilka
+Herbata zielona|360|FN mała|u nas kubek 250 ml
+Sałatka jarzynowa|138|FN
+Omlet|110|FN
+Dżem|15|PL 26|łyżka z górką na kromce, etykiety do 25 g
+Pieczarki|165|PL 9
+Pomidorki koktajlowe|90|FN
+Surówka z kapusty (coleslaw)|150|pół kubka 300 g z etykiet (5)
+Kawa z mlekiem|248|FN filiżanka 8 uncji
+Szpinak|150|PL 8|etykiety liczą mrożony do obiadu, świeżego je się garść lub dwie
+Szczypiorek|3|FN łyżka|nasza to półtorej łyżki, różnica 1 kcal
+Naleśniki (same)|65|FN sztuka|nasza to dwie sztuki po 75 g
+Kanapka z szynką i serem|135|FN zwykła
+Zupa pomidorowa|450|PL 13
+Masło orzechowe|25|PL 7
+Mieszanka warzyw mrożona|200|PL 5
+Feta|38|FN klin
+Sos czosnkowy|28|FN pojemniczek|nasza to łyżka z małą górką
+Zioła prowansalskie||szczypta, nie ma z czym porównać
+Jajecznica na maśle|110|FN dwa jajka|nasza to trzy małe albo dwa duże jajka z masłem
+Chleb żytni|40|PL 38
+Pomarańcza|154|FN sztuka|etykiety 150–250 g, polska sieciowa sztuka bez skórki ma ok. 200 g
+Twaróg chudy|250|PL 19|na etykiecie cała kostka, zjada się pół
+Kiwi|75|FN sztuka
+Marchew|60|FN sztuka|nasza to większa polska marchew
+Pizza margherita|250|PL 13
+Chleb pełnoziarnisty|36|FN kromka
+Orzechy włoskie|30|PL 9
+Owoce mieszane|75|FN|garść to 75 g, miseczka 150 g, nasza jest pośrodku
+Szynka drobiowa|28|FN plaster
+Naleśniki z serem|200|PL 8, dwie sztuki
+Parówki|100|dwie po 50 g z etykiet (47)
+Frytki pieczone|125|PL 24
+Kiełbasa śląska|92|PL 19|polska kiełbaska na talerzu ma 110–130 g, porcje sprawdzone 26 grudnia (tests/sztuki.txt)
+Bułka kajzerka|60|PL 1
+Czekolada mleczna|20|PL 42
+Czekolada gorzka 70%|20|PL 22
+Awokado|150|FN całe|zjada się pół (75 g) albo całe (150 g), nasza jest pośrodku
+Kefir|250|PL 64, dolna ćwiartka
+Buraczki zasmażane|150|jak inne surówki do obiadu, etykiety podają cały słoik
+Twarożek ze szczypiorkiem|113|FN
+Grejpfrut|308|FN cały
+Pomidory suszone|30|PL 12, dolna ćwiartka
+Mango|210|FN całe|etykiety od 150 g, polskie sieciowe sztuki są różne, zostaje dolna wartość
+Borówki|75|FN|opakowanie w sklepie ma 125 g albo więcej
+Brokuł|150|PL 2|zjada się pół główki
+Miód|20|PL 18|nasza to płaska łyżka albo dwie łyżeczki
+Kapusta biała|90|FN filiżanka
+Ketchup|15|PL 36|łyżka z górką
+Czosnek|5|FN
+Sałatka grecka|350|porcja restauracyjna sprawdzona 26 grudnia; gotowe pudełko z etykiety ma 200 g
+Łosoś|125|PL 42
+Mięso garmażeryjne||nie ma z czym porównać
+Musli|50|PL 41
+Twaróg półtłusty|250|PL 36|na etykiecie cała kostka, zjada się pół
+Arbuz|218|FN mały kawałek|zwykły kawałek jest większy od małego
+Lody śmietankowe|120|FN mała porcja
+Zupa jarzynowa|250|PL 8|pojedynczy kubek z etykiety, talerz zupy u nas ma 350–400 g
+Chleb tostowy|23|PL 42
+Kasza gryczana ugotowana|125|pół woreczka po ugotowaniu, PL 5
+Tuńczyk w sosie własnym|120|PL 13
+Wafle ryżowe|10|PL 48
+Mandarynka|109|FN sztuka|polska sieciowa mandarynka bez skórki ma 60–80 g
+Oliwki|30|osiem sztuk po 4 g (FN)
+Brukselka|90|FN filiżanka
+Ogórek kiszony|80|FN cały|etykiety od 45 g, polski kiszony jest mniejszy
+Bazylia świeża|3|FN|nasza to garść listków, różnica 1 kcal
+Placki ziemniaczane|250|porcja 4–5 sztuk po 55 g sprawdzona 26 grudnia
+Mleko kokosowe|100|PL 22
+Pączek z nadzieniem|80|FN
+Kotlet mielony|110|sztuka z tests/sztuki.txt
+Makrela pieczona|140|FN|cały filet ma 176 g
+Pierś z kurczaka smażona|135|FN duża pierś
+Ciecierzyca ugotowana|180|FN filiżanka
+Baton proteinowy|45|PL 95
+Rosół z makaronem|400|jak inne zupy, PL 13
+Kotlet schabowy panierowany|150|sztuka z tests/sztuki.txt
+Bigos|350|PL 5
+Pierogi ruskie|250|PL 23
+Pierogi z mięsem|250|PL 21
+Spaghetti bolognese|400|PL 5
+Żurek z kiełbasą i jajkiem|400|PL 1
+Barszcz czerwony|250|PL 6
+Gulasz wołowy|425|PL 1|etykieta to cała puszka bez dodatków, u nas porcja obok ziemniaków
+Gołąbki w sosie pomidorowym|320|dwa po 160 g z tests/sztuki.txt
+Kebab w tortilli|200|FN|amerykański jest o połowę mniejszy od polskiego kebabu
+Sernik|160|PL 8|domowy kawałek 120 g, etykiety zaczynają się od 109 g
+Szarlotka|150|PL 2
+Piwo|500|PL 12
+Cola|330|puszka
+Lasagne|400|PL 23
+Kurczak curry z ryżem|420|PL 2
+Kotlet z piersi kurczaka panierowany|120|PL 1|domowy kotlet z całej piersi jest większy od gotowego
+Burger wołowy|200|PL 9
+Kurczak pieczony (cały)|300|FN pół kurczaka|nasza to ćwiartka z kością odjętą i kawałkiem piersi
+Frytki|150|PL 24
+Dżem morelowy|15|PL 26|jak zwykły dżem

@@ -1,23 +1,23 @@
-551.4 strona ["http://localhost:8123/",true,true,true,true,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"]
-553.4 dymek []
-574.0 dodaj [[75,201,577.5],[48,221,577.5]]
-590.0 Add []
-605.1 strona ["http://localhost:8124/",true,true,true,true,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"]
-606.8 dymek []
-624.1 dodaj [[75,201,577.5],[48,221,577.5]]
-639.6 Add []
-646.5 ikony []
-652.5 ikona: Error: nie ma: com.apple.springboard Szlif
-662.5 krok2 PRZERWANY Error: nie ma ikony Szlif
-    at Object.ikona (/Users/runner/work/dieta-trening/dieta-trening/ios/pomoc.js:14:273)
+705.2 strona ["http://localhost:8123/",true,true,true,true,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"]
+707.2 dymek []
+726.7 dodaj [[75,201,577.5],[48,221,577.5]]
+773.7 strona ["http://localhost:8124/",true,true,true,true,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"]
+776.4 dymek []
+794.3 dodaj [[75,201,577.5],[48,221,577.5]]
+812.8 ikony [{"typ":44,"id":"Szlif","y":334,"w":68,"h":90.66666666666669,"x":62.33333333333337,"t":"Szlif"},{"typ":44,"id":"Czysty","t":"Czysty","h":90.66666666666669,"w":68,"x":154.66666666666674,"y":334}]
+830.4 z ikony [true,"http://localhost:8123/",812]
+830.5 procesy ["2075 webbookmarksd","2185 SafariBookmarksSyncAgent","5891 SafariWidgetExtension -LaunchArguments eyJ0eXBlIjoxLCJz","6771 webprivacyd","6772 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIj","6774 com.apple.WebKit.GPU -LaunchArguments eyJ0eXBlIjo4LCJlb","6776 com.apple.WebKit.Networking -LaunchArguments eyJlbmhhbm","7337 MobileSafari","7389 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIj","7391 com.apple.WebKit.Networking -LaunchArguments eyJ0eXBlIj","7396 com.apple.WebKit.GPU -LaunchArguments eyJ0eXBlIjo4LCJlb","7402 com.apple.Safari.SafeBrowsing.Service","7415 com.apple.Safari.SearchHelper","7463 com.apple.Safari.History","7601 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIj","10137 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlI","27506 SafariViewService","27716 com.apple.WebKit.Networking -LaunchArguments eyJlbmhhb","41794 Web","41906 com.apple.WebKit.WebContent -LaunchArguments eyJlbmhhb","41907 com.apple.WebKit.GPU -LaunchArguments eyJlbmhhbmNlZFNl"]
+842.2 w „Szlif”: dni 365 treningów 191 znaków 1085321
+863.7 okno należy do com.apple.webapp
+869.9 krok2 PRZERWANY Error: nie ma: com.apple.webapp Save to Files
+    at Object.tap (/Users/runner/work/dieta-trening/dieta-trening/ios/pomoc.js:6:147)
     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/krok2.js:6:3)
-    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:16:180)
-    at
-663.4 procesy przed ["2075 webbookmarksd","2185 SafariBookmarksSyncAgent","5891 SafariWidgetExtension -LaunchArguments eyJ0eXBlIjoxLCJzZXJ2aWNlTm","6771 webprivacyd","6772 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","6774 com.apple.WebKit.GPU -LaunchArguments eyJ0eXBlIjo4LCJlbmhhbmNlZFN","6776 com.apple.WebKit.Networking -LaunchArguments eyJlbmhhbmNlZFNlY3Vy","7337 MobileSafari","7389 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","7391 com.apple.WebKit.Networking -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","7396 com.apple.WebKit.GPU -LaunchArguments eyJ0eXBlIjo4LCJlbmhhbmNlZFN","7402 com.apple.Safari.SafeBrowsing.Service","7415 com.apple.Safari.SearchHelper","7463 com.apple.Safari.History","7601 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","10137 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmh","27506 SafariViewService","27716 com.apple.WebKit.Networking -LaunchArguments eyJlbmhhbmNlZFNlY3V"]
-672.3 krok3 PRZERWANY Error: nie ma ikony Czysty
-    at Object.ikona (/Users/runner/work/dieta-trening/dieta-trening/ios/pomoc.js:14:273)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/krok3.js:9:129)
-    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:16:180)
-   
+    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/krok2.js:10:3)
+    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz
+871.5 procesy przed ["2075 webbookmarksd","2185 SafariBookmarksSyncAgent","5891 SafariWidgetExtension -LaunchArguments eyJ0eXBlIjoxLCJzZXJ2aWNlTm","6771 webprivacyd","6772 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","6774 com.apple.WebKit.GPU -LaunchArguments eyJ0eXBlIjo4LCJlbmhhbmNlZFN","6776 com.apple.WebKit.Networking -LaunchArguments eyJlbmhhbmNlZFNlY3Vy","7337 MobileSafari","7389 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","7391 com.apple.WebKit.Networking -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","7396 com.apple.WebKit.GPU -LaunchArguments eyJ0eXBlIjo4LCJlbmhhbmNlZFN","7402 com.apple.Safari.SafeBrowsing.Service","7415 com.apple.Safari.SearchHelper","7463 com.apple.Safari.History","7601 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmhh","10137 com.apple.WebKit.WebContent -LaunchArguments eyJ0eXBlIjo4LCJlbmh","27506 SafariViewService","27716 com.apple.WebKit.Networking -LaunchArguments eyJlbmhhbmNlZFNlY3V","41794 Web","41906 com.apple.WebKit.WebContent -LaunchArguments eyJlbmhhbmNlZFNlY3V","41907 com.apple.WebKit.GPU -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5Ij","42628 com.apple.WebKit.WebContent -LaunchArguments eyJlbmhhbmNlZFNlY3V"]
+973.5 # po wpisie, pusty dziennik [czekanie ms, zabijanie ms, wynik, dni] [[0,1142,"NIE MA",0],[0,1171,"jest",1],[0,697,"NIE MA",1],[50,1749,"jest",1],[200,1155,"jest",1],[500,1033,"jest",1],[1500,424,"jest",1]]
+1074.0 # po wpisie, rok wpisów [czekanie ms, zabijanie ms, wynik, dni] [[0,706,"jest",365],[0,1282,"jest",365],[0,1397,"jest",365],[50,1136,"jest",365],[200,284,"jest",365],[500,362,"jest",365],[1500,837,"jest",365]]
+1257.8 # w trakcie wczytywania [[0,"sprzed",27],[20,"sprzed",27],[60,"sprzed",27],[120,"sprzed",27],[250,"sprzed",27],[500,"sprzed",27],[1000,"sprzed",27]]
+1272.2 # terminate true
+1286.8 # dom+kill true
+1287.4 błędy strony []

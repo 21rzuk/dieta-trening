@@ -1,1 +1,16 @@
+5.6 serwuję main 3a990ec
+5.6 nowa wersja: 1.54.0
+21.0 serwuję claude/wersja-1520 5408b40
+21.0 --- 12. strona wczytana obok service workera
+22.2 serwuję claude/wersja-1520 5408b40
+173.5 telefon claude/wersja-1520 {"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.52.0":80},"baza":["2026-12-23b"],"skaner":true}}
+188.5 serwuję 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 2e3eafb
+435.6 WYNIK 12 | 2e3eafb126c3eaa1fc01204870cc2472eeb211ff 1.53.0, strona bez service workera | [{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[],"ms":61008},{"ikona":false,"ver":"1.52.0","nav":true,"skyr":true,"ctrl":true,"log":[]}]
+519.7 WYNIK 12 | strona wczytana obok service workera | PRZERWANE Command failed: xcrun simctl openurl 84580152-07FE-46A4-9F6A-F9B165C1FE69 http://localhost:8123/
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=60):
+Simulator device failed to open http://localhost:8123/.
+Operation timed out
+Underlying error (domain=NSPOSIXErrorDomain, code=60):
+	The operation couldn’t be completed. Operation timed out
+	Operation timed out
 

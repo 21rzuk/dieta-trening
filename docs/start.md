@@ -8,6 +8,7 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 750 KB ko
 | --- | --- | --- |
 | Rozumienie wpisanych i mówionych zdań, szukanie | `ui/rozumie.js` | „Dodaj”, mikrofon, „Powiedz plan” |
 | Paragon, etykieta, zdjęcie jedzenia | `ui/aparat.js` | „Skanuj”, aparat |
+| Wykres wagi, „Tydzień”, siła a jedzenie | `ui/liczby.js` | arkusz „Waga”, liczby w Kalendarzu, podsumowanie treningu |
 | Historia z innych aplikacji | `core/historia.js` | wczytanie pliku |
 | „Zjedz palcem” | `core/kesy.js`, `ui/kesy.js` | porcja produktu z rysunkiem |
 
@@ -39,3 +40,17 @@ Otwarta strona poprzedniej wersji może jeszcze potrzebować swojej rzadkiej cz�
 - `potem` porównuje `VER` części z wersją strony (`taSama`). Dwóch wersji naraz nie wolno mieszać, bo każda miałaby własną kopię danych.
 
 Pilnuje tego `tests/aktualizacja.js`.
+
+## Brak sieci, słaba sieć i sieć, która milczy
+
+Najgorsza jest ta trzecia: telefon ma kreski, serwer przyjmuje pytanie i nic nie odsyła (piwnica, winda, hotelowe Wi-Fi). Zwykłe `fetch` czeka wtedy bez końca, dlatego:
+
+- Każde pobieranie ma koniec: 20 sekund bez ani jednego bajtu (`get` w `sw.js`, `naCzas` w `platform/`), 12 sekund na numer wersji, 10 na kod kreskowy. Nowe `fetch` też musi go mieć.
+- `sw.js` pobiera nową wersję po osiem plików, a gotowe odkłada do `szlif-w-drodze`. Urwana aktualizacja nie zaczyna od zera, bierze tylko brakujące pliki. Do głównej pamięci trafia dopiero komplet.
+- Baza produktów, fonty, ikony i czytnik kodów nie wstrzymują instalacji. Dochodzą po kolei w tle (`dobierz`), gdy strona dostanie od serwera odpowiedź, że ma najnowszą wersję.
+- Po zmianie `DBV` działa poprzednia `produkty.txt`, dopóki nowa nie dojdzie w całości. Nowy kod musi więc umieć przeczytać poprzedni plik: pola dopisuje się na końcu linii, a przy innym układzie zmienia się nazwę pliku.
+- `navigator.onLine` mówi tylko, czy jest Wi-Fi. Powód nieudanego zdjęcia bierze się z tego, czy pliki czytnika są w telefonie (`brakP`).
+
+Czego nie da się obejść: ikona i Safari mają na iPhonie osobną pamięć, więc pierwsze otwarcie z ikony potrzebuje internetu. Pierwsze zdjęcie paragonu, etykiety albo jedzenia też, bo wtedy pobierają się duże pliki czytnika.
+
+Pilnuje tego `tests/bez-sieci.js`.

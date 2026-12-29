@@ -28,10 +28,10 @@ ok(/nowszej wersji/.test(await zle(await b64([0,['A',-1,[9999,3,'10']]]))),'niez
 const g=await rozbierz(await b64([1,77,['A'.repeat(500),120,420,15,2,84],['B',-5,1,1,1,1],['C',1,1e9,1,1,1],['D',1,'1',1,1,1],[],null,7,['\u202Eabc\n\u0000d',1,1,1,1,1]]));
 ok(g.m===0&&g.it.length===2&&g.it[0].name.length===90&&g.it[1].name==='abc d','za długie teksty są przycięte, liczby spoza granic i ukryte znaki odpadają');
 const pl=await rozbierz(await b64([0,['A',9,['X',99,'10'],['Y',3,'<img src=x>'],['Z',3,'8-12']]]));ok(J(pl.dni)===J([{name:'A',ex:[{name:'Y',sets:3,reps:'10'},{name:'Z',sets:3,reps:'8-12'}]}]),'dzień, serie i powtórzenia spoza granic nie wchodzą');
-for(const a of[null,5,{},[],[0],[1],[9],[0,[]],[1,1]])if(!/nie da się/.test(await zle(await b64(a)))){ok(0,'puste albo dziwne dane: '+J(a));break}
+for(const a of[null,5,{},[],[0],[1],[9],[0,[]],[1,1]])if(!/uszkodzony/.test(await zle(await b64(a)))){ok(0,'puste albo dziwne dane: '+J(a));break}
 let inne=0,cic=0;for(let i=0;i<4000;i++){const l=[lj.link,lj.qr.join('')][i%2],a=[...l],od=l.indexOf('=')+2;for(let k=0;k<1+i%4;k++)a[od+Math.floor(Math.random()*(a.length-od-1))]='ABCDEFGHIJ0123456789-abc'[Math.floor(Math.random()*24)];const r=await zle(a.join(''));if(r.startsWith('INNY'))inne++;if(r==='przeszło'&&J(await rozbierz(a.join('')))!==J(await rozbierz(l)))cic++}
 ok(!inne&&cic<4,`4000 zepsutych kodów: żaden nie wywraca aplikacji, z inną treścią przeszło ${cic}`);
-{const {deflateRawSync}=require('zlib'),b=deflateRawSync(Buffer.alloc(3e7,32)).subarray(0,12000);let x=1,y=0;for(const c of[1,...b]){x=(x+c)%251;y=(y+x)%251}const t=Date.now(),m=await zle('https://a/#p=1'+Buffer.from([1,x,y,...b]).toString('base64url')+'z');ok(/Za dużo|nie da się/.test(m)&&Date.now()-t<1500,'rozdęty kod zatrzymuje się na 60 KB: '+m)}
+{const {deflateRawSync}=require('zlib'),b=deflateRawSync(Buffer.alloc(3e7,32)).subarray(0,12000);let x=1,y=0;for(const c of[1,...b]){x=(x+c)%251;y=(y+x)%251}const t=Date.now(),m=await zle('https://a/#p=1'+Buffer.from([1,x,y,...b]).toString('base64url')+'z');ok(/Za dużo|uszkodzony/.test(m)&&Date.now()-t<1500,'rozdęty kod zatrzymuje się na 60 KB: '+m)}
 
 /* ---------- przeglądarka ---------- */
 const br=await chromium.launch(),bledy=[];

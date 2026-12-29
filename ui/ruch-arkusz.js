@@ -1,5 +1,5 @@
 /* ---------- arkusz: wjeżdża i daje się ściągnąć w dół ---------- */
-import {calm,$} from './ruch.js?v=1.52.0';
+import {calm,$} from './ruch.js?v=1.53.0';
 export let arkInit;
 {const shade=$('#shade'),sh=$('#sheet');let byl=false,g=null,zam=()=>{};
 new MutationObserver(()=>{const on=shade.classList.contains('on');if(on&&!byl&&!calm()&&!document.body.classList.contains('kb')){sh.animate([{transform:'translateY(48%)'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.16,1,.3,1)'});shade.animate([{backgroundColor:'#0000'},{}],{duration:200})}if(!on)czysc();byl=on}).observe(shade,{attributes:true,attributeFilter:['class']});

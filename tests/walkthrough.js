@@ -161,11 +161,11 @@ const nb1=s=>s.replace(/\u00a0/g,' ');
 await tap('[data-t=trening]');await plan('Push');await tap('[data-a=start][data-id]');
 for(let i=0;i<4;i++){await p.locator('input[data-f=w]').fill('100');await p.locator('input[data-f=r]').fill('8');await p.locator('[data-a=tick]').click();await p.waitForTimeout(500);}
 await koniec();await p.waitForTimeout(300);ok((await p.locator('#sheet').innerText()).includes('Nowy rekord'),'podsumowanie: nowy rekord na ławce');
-const sm=(await p.locator('#sheet').textContent()).replace(/\u00a0/g,' ');ok(sm.includes('Cele na dziś')&&sm.includes('1/1')&&sm.includes('względem poprzedniego treningu Push'),'podsumowanie: zrobione cele i objętość względem poprzedniego treningu');await shot('12a-summary-goals');
+const sm=(await p.locator('#sheet').textContent()).replace(/\u00a0/g,' ');ok(/CeleNastępnym razem będą wyższe\.1\/1/.test(sm)&&!/kg niż/.test(sm),'podsumowanie: zrobione cele, a przy brakujących seriach bez porównania kilogramów');await shot('12a-summary-goals');
 await tap('[data-a=wUndo]');ok(await p.locator('[data-a=finish]').count()===1&&nb1(await p.locator('.exz.ok small').innerText())==='100 × 8, 8, 8, 8','podsumowanie: „Wróć do treningu” wraca do treningu');
 await koniec();await p.waitForTimeout(300);await tap('[data-a=close]');await plan('Push');await tap('[data-a=start][data-id]');
 ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5','po komplecie powtórzeń aplikacja proponuje 2,5 kg więcej i dół zakresu');
-ok(await p.locator('.ex p.up').count()===0&&nb1(await p.locator('.ex p').first().innerText())==='Ostatnio 100 × 8, 8, 8, 8','zwykły krok w górę nie potrzebuje objaśnienia: widać ostatni wynik i nowe serie');await shot('12-progression');
+ok(await p.locator('.ex p.up').count()===0&&nb1(await p.locator('.ex .ost,.ex p').first().innerText())==='Ostatnio 100 × 8, 8, 8, 8','zwykły krok w górę nie potrzebuje objaśnienia: widać ostatni wynik i nowe serie');await shot('12-progression');
 const nb0=s=>s.replace(/\u00a0/g,' ');
 await p.locator('[data-a=exMenu][data-e="0"]').click();ok((await p.locator('#sheet .btns button').allTextContents()).length<=4&&!/Przerwa|Krok/.test(await p.locator('#sheet').innerText()),'menu ćwiczenia: najwyżej cztery rzeczy, bez przerwy i kroku (uczą się same: tests/nauka.js)');await tap('#sheet [data-a=close]');await p.waitForTimeout(300);
 // „Trzymaj ciężar” w menu ćwiczenia (dział treningowy, 21 gru): cel na dziś bez dokładania kilogramów, drugie stuknięcie wraca do zwykłego celu
@@ -175,10 +175,10 @@ ok((await p.locator('input[data-f=w]').first().inputValue())==='100'&&(await p.l
 await p.locator('[data-a=exMenu][data-e="0"]').click();ok(nb0(await p.locator('#sheet [data-a=exHold]').textContent())==='Trzymaj ciężar: tak','menu pokazuje włączone trzymanie ciężaru');await tap('#sheet [data-a=exHold]');await p.waitForTimeout(150);
 ok((await p.locator('input[data-f=w]').first().inputValue())==='102,5'&&(await p.locator('input[data-f=r]').first().inputValue())==='5'&&await p.evaluate(()=>Object.keys(JSON.parse(localStorage['fit.v1']).settings.hold||{}).length)===0,'Trzymaj ciężar wyłączone: cel znowu 102,5 kg × 5');
 const nb=s=>s.replace(/\u00a0/g,' '),wu=async()=>nb(await p.locator('#wu0').textContent()),setRow=i=>p.locator('.sk').nth(i);
-ok(await p.locator('#wu0').isVisible()&&await wu()==='Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2.'&&/41,25 kg na stronę \(25 \+ 15 \+ 1,25\)/.test(await p.locator('.sztg').getAttribute('aria-label')),'pod ławką rozgrzewka i ciężar na stronę gryfu (102,5 kg)');
+ok(await p.locator('#wu0').isVisible()&&await wu()==='Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).','pod ławką rozgrzewka i ciężar na stronę gryfu (102,5 kg)');
 ok(await p.locator('.set.nx').count()===1&&await setRow(0).evaluate(e=>e.classList.contains('on')),'następna seria do zrobienia jest wyróżniona');
 await p.locator('input[data-f=w]').fill('105');
-ok(nb((await p.locator('.sk [data-p=w]').allTextContents()).join())==='105 kg,105 kg,105 kg,105 kg'&&/42,5 kg na stronę \(25 \+ 15 \+ 2,5\)/.test(await p.locator('.sztg').getAttribute('aria-label')),'zmiana ciężaru w pierwszej serii przechodzi na kolejne i przelicza rozgrzewkę');
+ok(nb((await p.locator('.sk [data-p=w]').allTextContents()).join())==='105 kg,105 kg,105 kg,105 kg'&&(await wu()).endsWith('Na stronę gryfu: 42,5 kg (25 + 15 + 2,5).'),'zmiana ciężaru w pierwszej serii przechodzi na kolejne i przelicza rozgrzewkę');
 await p.locator('[data-a=tick]').click();ok(await setRow(1).evaluate(e=>e.classList.contains('on'))&&!(await setRow(0).evaluate(e=>e.classList.contains('on'))),'po odhaczeniu wyróżniona jest kolejna seria');
 await p.evaluate(()=>localStorage.setItem('fit.rest',String(Date.now()-7000)));await p.reload();await p.waitForTimeout(1300);
 ok(await p.locator('#rest.end').isVisible()&&(await p.locator('#restl').textContent())==='Koniec przerwy'&&/^\+0:(0[7-9]|1\d)$/.test(await p.locator('#restt').textContent()),'po przerwie pasek mówi, że to koniec, i liczy czas ponad przerwę');await shot('12b-rest-end');

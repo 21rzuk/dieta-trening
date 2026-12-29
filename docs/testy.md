@@ -13,7 +13,9 @@ node tests/etykieta.js light
 node tests/powitanie.js light
 node tests/zapis.js
 node tests/zapis-kawalki.js
+node tests/kopia.js
 node tests/rok.js light
+node tests/start.js light
 node tests/cele.js
 node tests/progres.js
 node tests/sam-trening.js
@@ -37,8 +39,12 @@ node tests/zdrobnienia.js
 node tests/bez-przecinkow.js              # zdania bez przecinków, tak jak je stawia dyktowanie: pary rzeczy, całe posiłki i spisane zdania
 node tests/litery.js                      # zdania wpisywane litera po literze, z historią i bez: rozbiór nie może się wywrócić
 node tests/plan-zdanie.js light
+node tests/cwiczenia.js light
+node tests/partie.js light
 node tests/klocki.js light
 node tests/kciuk.js light
+node tests/stoper.js light
+node tests/dlaczego.js light
 node tests/historia.js light
 node tests/nowosci.js light
 node tests/literowki.js light
@@ -49,7 +55,10 @@ node tests/sedzia.js light
 node tests/klawiatura.js
 node tests/duza-czcionka.js light
 node tests/plyty.js light
+node tests/trend.js light                 # wygładzona waga, tempo i spalanie na losowych seriach; „silnik” bez przeglądarki
+node tests/tydzien.js light
 node tests/aktualizacja.js
+node tests/bez-sieci.js                  # brak sieci, sieć wolna, zawieszona i urwana w połowie pliku, także w trakcie aktualizacji; ok. 3 minuty, własny serwer
 node tools/wersja.js
 node tests/tester/mozna.js                 # przed każdym wgraniem: MOŻNA albo NIE, około 2 minut
 node tests/tester
@@ -59,7 +68,8 @@ Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, 
 
 `tests/tester/` szuka błędów i niewygód (ok. 6 minut, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Sam stawia serwer, więc niczego nie trzeba wcześniej uruchamiać, a `--folder=/inna/wersja` bada inną wersję niż ta obok, `--start=en/` angielską. `--poziom=3` zwiedza tylko to, do czego dochodzi się w tylu stuknięciach, `--lekko` robi samą mapę ekranów i przycisków, a `--mala` daje dwudziestą część dużej bazy produktów. Czas aplikacji stoi, dopóki tester go nie przesunie (`zegar.js`), więc ten sam przebieg daje ten sam wynik. Za każdym razem sprawdza też, czy każdy moduł stoi na liście w `sw.js` (`pliki.js`): moduł spoza listy to pusty ekran bez internetu. Części można puszczać osobno (`--tylko=zadania`, kilka po przecinku):
 
-- `ekrany`: tester sam znajduje ekrany, stuka każdy przycisk i sprawdza, czy reaguje, czy nic go nie zasłania, czy „Cofnij” cofa wszystko i czy szybkie drugie stuknięcie nie włącza czegoś obok (`ekrany.js`). Niewygody mierzy na najmniejszym iPhonie: pola dotyku, kontrast, ucięty tekst (`strona.js`). Nie zna układu, więc przebudowa ekranów go nie psuje; dla nowego pola z tekstem warto dopisać przykład w `wpisy.js`. Telefon ma wcięcia prawdziwego iPhone'a (pasek stanu u góry, kreska na dole), więc widać też to, co chowa się pod pulpitem na nieprzewiniętej stronie. Miejsca widoczne tylko przy pewnych danych (przegląd celu, link od znajomego) otwierają osoby z `osoby.js`; przyciski, do których nikt nie doszedł, są wypisane na końcu. Kilka osób osobno: `--tylko=ekrany --osoba=nauka,zakupy`. `--czas=140` kończy zwiedzanie po tylu sekundach i wypisuje, na ile dróg zabrakło czasu.
+- `ekrany`: tester sam znajduje ekrany, stuka każdy przycisk i sprawdza, czy reaguje, czy nic go nie zasłania, czy „Cofnij” cofa wszystko i czy szybkie drugie stuknięcie nie włącza czegoś obok (`ekrany.js`). Niewygody mierzy na najmniejszym iPhonie: pola dotyku, kontrast, ucięty tekst (`strona.js`). Nie zna układu, więc przebudowa ekranów go nie psuje; dla nowego pola z tekstem warto dopisać przykład w `wpisy.js`. Tam też leży schowek: to, co ktoś by skopiował dla każdego przycisku „Wklej…” (paragon, notatka „Ślady”, link). Bez tego tester zatrzymuje się na „Telefon nie dał wkleić” i całego ekranu za tym przyciskiem nie widzi. Telefon ma wcięcia prawdziwego iPhone'a (pasek stanu u góry, kreska na dole), więc widać też to, co chowa się pod pulpitem na nieprzewiniętej stronie. Miejsca widoczne tylko przy pewnych danych (przegląd celu, link od znajomego) otwierają osoby z `osoby.js`; przyciski, do których nikt nie doszedł, są wypisane na końcu. Kilka osób osobno: `--tylko=ekrany --osoba=nauka,zakupy`. `--czas=140` kończy zwiedzanie po tylu sekundach i wypisuje, na ile dróg zabrakło czasu.
+- `ekrany` pilnują też zasad ustalonych przy wcześniejszych zgłoszeniach (`zasady.js`): zakładka na dole tylko przełącza pasek, stuknięta drugi raz go zwija, „Start” nie znika z Treningu, karta z propozycją wpisuje całość i daje „Cofnij”, „Dzień z telefonu” niczego nie wpisuje przed „Zapisz”. Nowa zasada to jeden wpis: których stuknięć dotyczy i co ma być prawdą. Warto ją dopisać razem z poprawką, bo złamana jest błędem i zatrzymuje wgranie.
 - `zadania`: 17 codziennych rzeczy liczonych w stuknięciach (`zadania.js`). Każda ma cel sprawdzany w zapisie i listę znanych dróg, liczy się najkrótsza. Gdy po przebudowie żadna nie działa, tester sam szuka nowej i wypisuje ją gotową do wklejenia. Jedno zadanie ze śladem i zrzutem: `--tylko=zadania --zadanie=waga`.
 - `pola`: minus, przecinki i za dużo zer w każdym polu na liczbę.
 - `losowo`: pięć wymyślonych osób (`osoby.js`) klika i wpisuje byle co; cztery mają udawanego iPhone'a (`iphone.js`): klawiaturę zakrywającą dół ekranu i przełącznik drgania na przyciskach. `--ziarno=2` prowadzi inną drogą, `--kroki=1000` dłuższą, `--dzien=2026-12-24` w inny dzień, a `--tekst=23` z „Większym tekstem” z Ustawień iPhone'a (17 to zwykły).
@@ -76,12 +86,15 @@ Mówi NIE, gdy:
 - telefony nie dostaną wersji w całości: numer nie jest wyższy, moduł nie stoi w `sw.js`, podmieniony `produkty.txt` albo plik z `vendor/` ma stary numer (`DBV`, `PV`, `OV`), aktualizacja ze starej wersji albo start bez internetu nie działa (`proby/stara-nowa.js`),
 - na main są zmiany, których tu nie ma, więc wgranie by je cofnęło,
 - coś zniknęło bez słowa: rzecz z wpisanego zdania (`zdania.js`, trzy tysiące zdań z `zdania.txt` i list testów w prawdziwej aplikacji; gdy rozumienie zdań się nie zmieniło, co szóste), przycisk albo ekran, produkt z bazy, plik,
+- z tego samego zdania wychodzi inna rzecz i o wiele inne kalorie (o 30% i 60 kcal),
+- nowa nazwa na naszej liście jedzenia zabiera zwykłe słowo: po dodaniu „Ciasta Snickers” samo „snickersa” dawało kawałek ciasta. Sprawdza każde słowo z każdej nowej nazwy, samo i odmienione,
 - przybyło ruchów: codzienne zadanie jest dłuższe albo przycisk stoi o stuknięcie dalej od startu,
+- przycisk przestał reagować, choć w starej wersji reagował, albo jest złamana zasada z `zasady.js`,
 - jest nowy błąd, martwy albo zasłonięty przycisk (ekrany do trzech stuknięć od startu, zadania, uszkodzony zapis, 500 losowych stuknięć).
 
 Każdy powód ma kod. Gdy zmiana jest zamierzona: `--celowo=a1f3,07bc`; wystarczy inny szczegół, a kod też będzie inny i trzeba spojrzeć jeszcze raz. `--galaz` sprawdza gałąź przed oddaniem do scalenia (numer może być jeszcze stary). Ekrany, na których przybyło przycisków albo słów, i zdania, które wychodzą inaczej, ale niczego nie gubią, stoją pod „Do wiadomości”, a całość w pliku podanym na końcu wydruku. Pełny `node tests/tester` zwiedza dalej i jako dwanaście osób.
 
-Same zdania w dwóch wersjach: `node tests/tester/zdania.js /stara /nowa "barszcz z łyżką ziemniaków"`.
+Same zdania w dwóch wersjach: `node tests/tester/zdania.js /stara /nowa "barszcz z łyżką ziemniaków"`. Po dopisaniu jedzenia do `core/`: to samo z `--nowe`, wtedy pokazuje, co wychodzi z każdego słowa nowych nazw.
 
 Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, każda w kilka sekund, na dowolnym folderze z wersją:
 
@@ -121,6 +134,9 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 `tests/klawiatura.js` udaje klawiaturę iPhone'a, która zakrywa dół strony (podmieniony `visualViewport`), i w jedenastu arkuszach z polami, na dużym i małym iPhonie, sprawdza, że pole z kursorem i przycisk zapisu są nad nią, pole szukania nie skacze przy pisaniu, a po schowaniu klawiatury arkusz wraca na miejsce. Sprawdza też, że palec na arkuszu nie przewija strony pod spodem. Prawdziwej klawiatury żaden test nie widzi.
 
 `tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
+Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięciu sekundach, a otwarta stara strona dalej wczytuje własne części.
+
+`tests/start.js` pilnuje szybkiego startu ([start.md](start.md)): najwyżej 800 KB kodu przy otwarciu, rzadkie części dopiero po stuknięciu, pierwsze użycie każdej z nich bez internetu i komunikat, gdy części nie da się wczytać.
 
 `tests/na-pewno.js` sprawdza pytanie „na pewno?” przy ciężarze ponad 1,5 raza (i co najmniej 10 kg) większym niż dotąd i przy wadze ciała innej o ponad 10%, a także to, że zwykły wpis nie dostaje pytania.
 

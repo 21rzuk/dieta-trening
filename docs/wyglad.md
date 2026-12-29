@@ -8,14 +8,10 @@ Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji 
 
 `ui/ruch.js` to wspólny materiał: siatka kropek na `<canvas>`, litery z kropek i zdarzenia. Każdy ruch stoi w osobnym pliku `ui/ruch-*.js` i nie zna pozostałych, więc można go wyjąć: plik, import w `ui/app.js`, wiersz w `sw.js`, style w `index.html`, test `tests/ruch-*.js`. W spoczynku nic się nie liczy, a przy „Ogranicz ruch” wszystko stoi od razu w stanie końcowym.
 
-`ui/ruch-kropki.js`: kropki z czarnego pasa to tablica, a nie wzór w CSS. Na Diecie ich poziom pokazuje, ile dnia jest zjedzone, w przerwie ile jej zostało.
-`ui/ruch-lot.js`: kalorie nowych produktów lecą z wiersza do koła, a koło i białko dochodzą do nowych wartości.
-`ui/ruch-sztanga.js`: sztanga w bieżącym ćwiczeniu zakłada krążki razem z kołem ciężaru, zamiast zdania „Na stronę gryfu”.
 `ui/ruch-zegar.js`: stuknięty czas przerwy układa się z kropek w cyfry na cały ekran.
+
 `ui/ruch-stos.js`: w podsumowaniu jedna seria to jeden krążek, który spada na stos i daje się rzucać.
-`ui/ruch-rekord.js`: nowy rekord układa się z kropek nad pulpitem serii.
-`ui/ruch-pyl.js`: usunięty produkt rozsypuje się w kropki, a „Cofnij” składa go z powrotem.
+
 `ui/ruch-arkusz.js`: arkusz wjeżdża i daje się ściągnąć palcem w dół. Na iPhonie `preventDefault` musi paść od pierwszego ruchu w dół, inaczej system zabiera gest.
-`ui/ruch-kreska.js`: kreska pod zakładką przeciąga się na drugą stronę.
 
 Nowy ruch to osobny plik i osobny commit.

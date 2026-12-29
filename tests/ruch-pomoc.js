@@ -7,10 +7,12 @@ const LAW='Wyciskanie sztangi na ławce',F=(id,meal,name,g,k)=>({id,meal,name,g,
 const T=n=>{const t=Date.now()-n*864e5;return{id:'h'+n,name:'Góra',date:dk(n),start:t,end:t+36e5,ex:[{name:LAW,sets:[1,2,3].map(()=>({w:'60',r:'8',done:true}))}]}};
 const seed=()=>({settings:{kcal:2000,p:150,f:70,c:250,rest:90,restM:90,stol:{}},days:{[dk(0)]:{id:dk(0),items:[F('a',0,'Skyr naturalny',150,64),F('b',0,'Banan',120,89),F('c',1,'Ryż biały',80,360)]},[dk(1)]:{id:dk(1),items:[F('d',0,'Skyr naturalny',150,64),F('e',1,'Ryż biały',400,360)]}},foods:{},favs:{},savedAt:1,
   routines:{r:{id:'r',name:'Góra',d:new Date().getDay(),o:0,c:'2026-01-01',ex:[{name:LAW,sets:3,reps:'6-10'}]}},workouts:{h7:T(7),h3:T(3)}});
-module.exports=async(nazwa,fn)=>{let zle=0;const b=await chromium.launch(fs.existsSync(CH)?{executablePath:CH,args:['--no-sandbox']}:{});
-  await Promise.all([false,true].map(async cicho=>{const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+(cicho?'[ogranicz ruch] ':'')+m);if(!c)zle++};
-    const x=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,locale:'pl-PL',colorScheme:process.argv[2]||'light',reducedMotion:cicho?'reduce':'no-preference',serviceWorkers:'block'}),bl=[];
+module.exports=async(nazwa,fn,{ekrany=[[390,844]]}={})=>{let zle=0; // ekrany: [szerokość, wysokość, wielkość tekstu z Ustawień iPhone'a, 17 to zwykła]
+  const b=await chromium.launch(fs.existsSync(CH)?{executablePath:CH,args:['--no-sandbox']}:{});
+  for(const[sz,wy,tx]of ekrany)await Promise.all([false,true].map(async cicho=>{const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+(ekrany.length>1?`${sz}×${wy}${tx?', duży tekst':''}: `:'')+(cicho?'[ogranicz ruch] ':'')+m);if(!c)zle++};
+    const x=await b.newContext({viewport:{width:sz,height:wy},hasTouch:true,isMobile:true,locale:'pl-PL',colorScheme:process.argv[2]||'light',reducedMotion:cicho?'reduce':'no-preference',serviceWorkers:'block'}),bl=[];
     await x.addInitScript(s=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(seed()));
+    if(tx)await x.addInitScript(tx=>{const o=CSS.supports.bind(CSS),g=getComputedStyle.bind(window);CSS.supports=(...a)=>a[1]==='-apple-system-body'||o(...a);window.getComputedStyle=(e,p)=>e.id==='sysf'?{fontSize:tx+'px'}:g(e,p)},tx); // Chrome nie zna -apple-system-body
     const p=await x.newPage(),cd=await x.newCDPSession(p);p.on('pageerror',e=>bl.push(e.message));p.setDefaultTimeout(8000);await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(500);
     const w=ms=>p.waitForTimeout(ms),ev=(t,x,y,kiedy)=>cd.send('Input.dispatchTouchEvent',{type:t,...(kiedy?{timestamp:kiedy}:{}),touchPoints:t==='touchEnd'?[]:[{x,y}]});
     const G={p,ok,w,cicho,ile:s=>p.locator(s).count(),js:(f,a)=>p.evaluate(f,a),rog:s=>p.locator(s).first().boundingBox(),

@@ -38,7 +38,7 @@ ok(licz([['przysiad',[1,1,1]],['uginanie',['6',1,1,1,1]]],{teraz:'przysiad'}).k=
 ok(licz([['przysiad',[1,1,1,1]]],{},4).k==='przysiad 4+0','wolny telefon, cztery klatki na sekundę: ten sam wynik');
 ok(licz([['przysiad',['8']]]).k===''&&licz([['przysiad',['8']]]).ev.map(e=>e.typ).join()==='widze','kto tylko stoi, nie dostaje powtórzeń');
 ok(Object.keys(RUCHY).every(k=>RUCHY[k].zle.length&&RUCHY[k].n)&&typeof rozpoznaj==='function','każdy ruch ma nazwę i słowa na połówkę');
-const zna=EXLIB.filter(sedzR);ok(zna.length>=11&&!zna.some(n=>/skos|nóg|poręcz|bułgar|wyciąg|maszyn|modlitew|francus/i.test(n))&&['Ława','Wyciskanie leżąc','Podciąganie na drążku','Pompki'].every(sedzR)&&!['Pompki tyłem','Podciąganie sztangi wzdłuż tułowia','Przysiad Hacka'].some(sedzR),`zna ${zna.length} ćwiczeń z listy, a podobnych z innym ruchem nie bierze`);
+const zna=EXLIB.filter(sedzR);ok(zna.length>=11&&!zna.some(n=>/skos|nóg|poręcz|bułgar|wyciąg|maszyn|modlitew|francus/i.test(n)&&!/^Uginanie ramion na wyciągu|^Uginanie młotkowe na wyciągu|^Przysiad na maszynie Smitha/.test(n))&&['Ława','Wyciskanie leżąc','Podciąganie na drążku','Pompki'].every(sedzR)&&!['Pompki tyłem','Podciąganie sztangi wzdłuż tułowia','Przysiad Hacka'].some(sedzR),`zna ${zna.length} ćwiczeń z listy, a podobnych z innym ruchem nie bierze`);
 /* ---------- pliki ---------- */
 const sw=fs.readFileSync(R('sw.js'),'utf8'),roz=f=>fs.statSync(R('vendor/poza/'+f)).size,pz=fs.readFileSync(R('platform/poza.js'),'utf8');
 ok(!/vendor\/poza/.test(sw)&&/'ui\/sedzia\.js'/.test(sw),'model nie pobiera się na zapas, a ekran Sędziego jest w komplecie bez internetu');

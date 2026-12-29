@@ -7,12 +7,18 @@
    3. Najpierw ćwiczenia tego samego ruchu (pcham, ciągnę, kolano, biodro), zapas 10%. Dopiero gdy ich nie ma, reszta tej połowy, zapas 20%.
    4. Liczone na środek zakresu powtórzeń, w dół do kroku ćwiczenia, sztangą nie mniej niż gryf.
    5. Liczą się ostatnie 120 dni i trwający trening. Bez podobnych ćwiczeń nie ma propozycji. */
-import {S,active} from './state.js?v=1.52.0';
-import {e1,nz,num,pd,today} from './util.js?v=1.52.0';
-import {BAR,NOBAR,fl,ld,noKg,range,sessions,stepFor,work} from './trening.js?v=1.52.0';
+import {S,active} from './state.js?v=1.53.0';
+import {e1,nz,num,pd,today} from './util.js?v=1.53.0';
+import {BAR,NOBAR,fl,ld,noKg,range,sessions,stepFor,work} from './trening.js?v=1.53.0';
 // [nazwa, ruch, przelicznik, wielkość]; pierwszy pasujący wiersz wygrywa. Ruch: 1 pcham, 2 ciągnę, 3 kolano, 4 biodro (cyfry, bo litery z tego pliku tłumaczy tools/en.js)
 // Wielkość: 3 duże z wolnym ciężarem, 2 duże na maszynie albo wyciągu, 1 jeden staw i nogi z hantlami, 0 najmniejsze (wznosy, face pull, łydki)
 const TAB=[
+  [/bułgarsk.*smith|suwnicy jednonóż/i,3,.5,1],[/przysiad sumo z hantlem/i,3,.35,1],[/przysiad z hantlami|chodzone|zakrok|wejścia na/i,3,.2,1],
+  [/rack pull/i,4,1.2,3],[/hip thrust na maszynie/i,4,.8,2],[/jednonóż z hantlem/i,4,.25,1],[/kettlebell swing/i,4,.2,1],[/uginanie nóg stojąc/i,4,.18,1],[/(odwodzenie|odrzut) nogi.*wyciąg/i,4,.08,0],[/odrzut nogi/i,4,.25,0],
+  [/prostych nogach/i,4,.7,3],[/skosie.*smith/i,1,.7,2],[/nad głowę.*smith/i,1,.5,2],[/push press/i,1,.65,3],[/przenoszenie hantla/i,1,.25,1],[/wznosy bokiem siedząc/i,1,.09,0],[/wznosy przodem (na|z talerzem)/i,1,.13,0],
+  [/jednorącz na wyciągu|ramion na wyciągu jednorącz/i,1,.13,0],[/kickback/i,1,.07,0],[/wyciągu podchwytem/i,1,.3,1],[/francuskie siedząc/i,1,.28,1],
+  [/ściąganie drążka jednorącz|na wyciągu jednorącz/i,2,.3,1],[/wiosłowanie hantlami w opadzie/i,2,.3,3],[/wiosłowanie hantlami/i,2,.26,2],[/szrugsy na maszynie/i,2,.8,2],
+  [/modlitewniku hantlem|na wyciągu tyłem/i,2,.13,1],[/łamaną/i,2,.34,1],[/spider/i,2,.24,1],
   [/palce siedząc/i,3,.35,0],[/palce/i,3,.55,0],[/wykrok.*hantl|bułgarsk/i,3,.2,1],[/wykrok/i,3,.5,2],[/goblet/i,3,.3,1],[/przysiad.*przodu/i,3,.78,3],[/hack/i,3,.8,2],[/przysiad.*smith/i,3,.9,2],[/przysiad ze sztangą|^przysiad$/i,3,1,3],
   [/suwnic/i,3,1.5,2],[/prostowanie nóg/i,3,.55,1],
   [/rumuńsk.*hantl/i,4,.3,1],[/rumuńsk/i,4,.85,3],[/dzień dobry/i,4,.4,2],[/martwy ciąg/i,4,1.1,3],[/hip thrust/i,4,.9,2],[/uginanie nóg/i,4,.36,1],

@@ -37,6 +37,10 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
+  {v:'1.53.0',k:'trend',g:'postep',t:'Sprawdź, dokąd idzie waga',o:'Linia pomija dzienne wahania. Po miesiącu pełnych wpisów zwykle widać też, ile spalasz.',w:'Kalendarz › Waga',b:'Pokaże się po drugim ważeniu'},
+  {v:'1.53.0',k:'tydzien',g:'postep',t:'Porównaj tydzień z poprzednim',o:'Jedzenie, treningi i waga obok siebie. Niżej: skąd masz białko i kalorie.',w:'Kalendarz › liczby na górze'},
+  {v:'1.53.0',k:'partie',g:'trening',t:'Sprawdź, którą partię pomijasz',o:'Serie z ostatnich 7 dni, a obok tyle, ile robisz zwykle.',w:'Trening › Progres › Serie na partię',b:'Pokaże się po pierwszym zapisanym treningu'},
+  {v:'1.53.0',k:'inaczej',g:'trening',t:'Mów tylko to, co było inaczej',o:'„Jak w planie, tylko ława ostatnia seria 7” zapisuje cały trening. Reszta idzie z planu.',w:'Trening › mikrofon na dole'},
   {v:'1.52.0',k:'zamiana',g:'trening',t:'Zajęty sprzęt?',o:'Stuknij ⋯ przy ćwiczeniu i od razu wybierz zamiennik.',w:'W treningu › ⋯ przy ćwiczeniu'},
   {v:'1.52.0',k:'ssmow',g:'trening',t:'Superseria na głos',o:'„Biceps z tricepsem w superserii 3x12” zapisuje oba ćwiczenia jako parę.',w:'Trening › mikrofon na dole'},
   {v:'1.52.0',k:'dania',g:'dieta',t:'Więcej dań, lepsze kalorie',o:'Doszło 230 pozycji, na przykład bitki i paella. Dżem, frytki, lasagne i inne częste rzeczy mają poprawione kalorie. Dawne wpisy zostają bez zmian.',w:'Dodaj › Szukaj',q:'bitki'},

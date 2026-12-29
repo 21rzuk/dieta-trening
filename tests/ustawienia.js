@@ -40,10 +40,10 @@ ok(fam.includes('Anton')&&fam.includes('Barlow')&&fam.includes('Barlow Condensed
 ok(google.length===0&&fontReq.length>0,'żadnego połączenia z Google Fonts ('+fontReq.length+' plików z fonts/)');
 const plFont=await p.evaluate(async()=>(await document.fonts.load('16px "Barlow"','ąćęłńóśźż')).some(f=>f.status==='loaded'&&/U\+0?100/i.test(f.unicodeRange)));ok(plFont,'polskie znaki z pliku latin-ext (ą, ę, ł…)');
 
-// 3. Ustawienia, O aplikacji: polityka prywatności, kontakt (pola do uzupełnienia), Zdrowie, źródła i licencje, wersja
+// 3. Ustawienia, O aplikacji: polityka prywatności, Zdrowie, źródła i licencje, wersja
 await tap('[data-a=settings]');await p.waitForTimeout(200);await tap('[data-a=settings][data-s=info]');await p.waitForTimeout(150);
 const st=nbs(await p.locator('#sheet').textContent());
-ok((await title())==='o aplikacji'&&st.includes('Polityka prywatności')&&st.includes('Kontakt')&&st.includes('[E-MAIL]')&&st.includes('[WYDAWCA]')&&/Wersja \d+\.\d+\.\d+/.test(st),'O aplikacji: polityka, kontakt i wydawca jako pola do uzupełnienia, wersja');
+ok((await title())==='o aplikacji'&&st.includes('Polityka prywatności')&&!st.includes('Kontakt')&&!/\[[A-Z-]+\]/.test(st)&&/Wersja \d+\.\d+\.\d+/.test(st),'O aplikacji: polityka i wersja, a „Kontakt” dopiero, gdy jest adres (żadnych pustych pól w nawiasach)');
 await shot('41a-o-aplikacji');
 await tap('#sheet [data-a=privacy]');await p.waitForSelector('#sheet .doc h1',{timeout:5000});
 const pv=nbs(await p.locator('#sheet .doc').textContent());

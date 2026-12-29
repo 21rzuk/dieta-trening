@@ -2,76 +2,11 @@
    planZ(tekst) = {dni:[{name,wd,ex:[{name,raw,own,sure,alt,s,r,czas}]}],pom:[pominięte wiersze]}.
    Kolejność: czyszczenie i podział na wiersze, liczby i wzory serii, potem jeden przebieg po słowach: nazwa zbiera słowa, a wzór trafia do nazwy
    przed nim („ława 4x6”) albo po nim („cztery serie podciągania”). Czego nie ma w bibliotece, zostaje pod własną nazwą (own), a zgadnięte ma sure:false. */
-import {nz} from './util.js?v=1.52.0';
+import {nz} from './util.js?v=1.53.0';
+import {HAN,N,ktore} from './nazwa-cw.js?v=1.53.0';
+export {ktore};
 
-/* ---------- nazwa ćwiczenia ---------- */
-const HAN=/hantl|hantel|hanlt|sztangiel|\bdb\b|dumbbel/,SZT=/sztang(?!iel)|gryf|barbell|laman|\bez\b/,WYC=/wyciag|\blin(k|a|e|y|ie)|\bbram|cable|kabl|sznur/,MAS=/maszyn|machine|atlas|smith|hammer strength/,SKO=/skos|incline|dodatni/;
-const N={lawa:'Wyciskanie sztangi na ławce',lawaH:'Wyciskanie hantli na ławce',skos:'Wyciskanie sztangi na skosie',skosH:'Wyciskanie hantli na skosie',dipy:'Pompki na poręczach',brama:'Rozpiętki na bramie',motyl:'Rozpiętki na maszynie',ohp:'Wyciskanie żołnierskie (OHP)',ohpH:'Wyciskanie hantli siedząc',arnold:'Wyciskanie Arnolda',land:'Landmine press',wzn:'Wznosy bokiem',wznW:'Wznosy bokiem na wyciągu',face:'Face pull',tyl:'Odwrotne rozpiętki na wyciągu',
-  pod:'Podciąganie na drążku',podN:'Podciąganie chwytem neutralnym',sc:'Ściąganie drążka wyciągu',scW:'Ściąganie drążka wąsko',nar:'Narciarz na wyciągu',wio:'Wiosłowanie sztangą',wioH:'Wiosłowanie hantlem',wioT:'Wiosłowanie T-sztangą',wioW:'Wiosłowanie na wyciągu dolnym',wioM:'Wiosłowanie na maszynie',
-  siad:'Przysiad ze sztangą',suw:'Wypychanie na suwnicy',bul:'Przysiad bułgarski',pros:'Prostowanie nóg siedząc',rdl:'Martwy ciąg rumuński',mc:'Martwy ciąg',hip:'Hip thrust',ugi:'Uginanie nóg leżąc',bi:'Uginanie ramion ze sztangą',biH:'Uginanie ramion z hantlami',mlot:'Uginanie młotkowe',biS:'Uginanie hantli na skosie',mod:'Uginanie na modlitewniku',
-  tr:'Prostowanie ramion na wyciągu',trL:'Prostowanie ramion z linkami',trG:'Prostowanie ramion nad głową',fr:'Wyciskanie francuskie',all:'Allahy',nogZ:'Unoszenie nóg w zwisie',plank:'Plank',lyd:'Wspięcia na palce'};
-/* [nazwa, pewność, inne możliwości]; null: nie ma jej w bibliotece */
-export function ktore(t){
-  const h=re=>re.test(t),y=(k,...alt)=>({n:N[k],sure:!alt.length,alt:alt.map(a=>N[a])});
-  if(h(/face|fejs|fej?s ?pul|przyciag.*(twarz|uszu)/))return y('face');
-  if(h(/plank|desk[aie]/)&&!h(/bok|bocz|side/))return y('plank');
-  if(h(/all?a(h|ch)|cable crunch|(brzuch|spiec|sklon).*(wyciag|lin[ka])/))return y('all');
-  if(h(/lydk|lydecz|wspiec|calf/)&&!h(/oslo/))return y('lyd');
-  if(h(/(unosz|unies|wznos|podnosz|przyciag|podciag).{0,14}(nog|kolan)|toes.to.bar|leg raise|nog\w* w zwis/))return h(/lez|mat[aiy]|podlod|lezen/)?null:y('nogZ');
-  if(h(/hip.?(th?r|frost|trast)|wypychan\w* bioder/))return y('hip');
-  if(h(/\brdl|rumun|romanian|stiff|prost\w* nog|er de el/)&&!h(/prostow|wyprost/))return y('rdl');
-  if(h(/martw|deadlift|\bmc\b|\bdl\b/))return h(/sumo|trap|hex|jednonoz/)?null:y('mc');
-  if(h(/bulgar/))return y('bul');
-  if(h(/wykrok|zakrok|lunge|step.?up|burpe|pistol|wyskok|good ?morn|dzien dobry/))return null;
-  if(h(/suwnic|leg ?pres|(wycisk|wypych).{0,8} platform|wypychan\w* nog|wyciskan\w* nog/)&&!h(/hak|hack|ugin/))return y('suw');
-  if(h(/przysiad|\bsiad|squat|\batg\b/))return h(/front|przedn|goblet|hac?k|bez (ciez|obc)|sumo|smith|overhead|zercher|hantl|kett?l|kulk|box|skrzyn|glebok|masa ciala|gum/)?null:y('siad');
-  if(h(/(prostow|wyprost|extens).{0,16}(nog|kolan|ud)|leg ext|czworo?gl|czworec|czworki|^wyprosty$|wyprosty? siedz/)&&!h(/ramion|lokc/))return y('pros');
-  if(h(/(ugin|zgin|ugiec|curl).{0,14}(nog|kolan)|leg curl|dwugl\w* (ud|nog)|dwojecz|dwojki|(ugin|zgin)\w* (lez|siedz)\w*$|zginacz/))return y('ugi');
-  if(h(/dwuglow/))return h(/ramien|ramion/)?y('bi','biH'):y('ugi','bi');
-  if(h(/odwodz\w* (ramion|ramien|rak|rek)/)&&WYC.test(t))return y('wznW','tyl');if(h(/przyciag\w* lin/))return y('wioW','sc');if(h(/bayes/))return null;
-  if(h(/przywodz|odwodz|abduc|adduc|szrug|shrug|kaptur|muscle.?up|musl|podciagan\w* (sztang|hantl)|do brody|wzdluz|austral|kickback/))return null;
-  if(h(/podciag|pull.?up|chin.?up|^drazek|pullap|negatyw|(nach|podch)wyt\w* (na|przy) drazk/))return h(/neutral|mlotkow/)?y('podN'):y('pod');
-  if(h(/narciarz|straight.arm|sciag.{0,20}prost\w* (rek|rec|ram)/)||h(/pull.?over|przenosz/)&&!HAN.test(t)&&WYC.test(t))return y('nar');
-  if(h(/pull.?over|przenosz/))return null;
-  if(h(/arnold/))return y('arnold');if(h(/landmin|polsztang/))return y('land');
-  if(h(/(odwr[oa]\w*|reverse).{0,14}(rozpiet|motyl|butterf|fly|pec)|rozpiet.{0,16}(tyl|opad)|tyl\w*.{0,8}(bark|nar|akton)|rear delt|(wznos|unosz).{0,24}(opad|tyl|pochyl)/))return HAN.test(t)||MAS.test(t)||h(/motyl|butterf|pec|opad|pochyl/)?null:WYC.test(t)?y('tyl'):y('tyl','face');
-  if(h(/francu|francus|skull|czolow|french/))return y('fr');
-  if(h(/dip[yosa]?\b|dipow|dipach|porecz|szwedzk/))return y('dipy');
-  if(h(/pompk|pompek|push.?up/))return null;
-  if(h(/wiosl|\brow(ing|y)?\b|pendlay|przyciag.{0,24}(brzuch|dol)|wyciag\w* doln|doln\w* wyciag|\b(t|te).?sztang|\bt.?bar|teownik/)){
-    if(h(/odwrot|invert|na podlodze|renegat|gum|kolk[ai]|trx|body.?row/))return null;
-    return h(/\b(t|te).?sztang|\bt.?bar|polsztang|teownik/)?y('wioT'):HAN.test(t)||h(/jednorac|jedna rek/)?y('wioH'):MAS.test(t)?y('wioM'):WYC.test(t)||h(/doln|cable/)?y('wioW'):SZT.test(t)||h(/pendlay|opad/)?y('wio'):h(/siedz/)?y('wioW','wioM'):y('wio','wioH','wioW')}
-  if(h(/sciag|lat.?pul|pull.?down|puldown|gorn\w* wyciag|wyciag\w* gorn|przyciag.{0,20}(gorn|drazk)/)&&!h(/triceps|lopat/))return h(/wask|trojkat|neutral|v.?bar|close/)?y('scW'):y('sc');
-  if(h(/rozpiet/)&&h(/law|skos|plask|lez/)&&!WYC.test(t)&&!MAS.test(t))return null;
-  if(h(/rozpiet|\bfly|flies|\bflye|motyl|butter|pec.?(dec|fly)|krzyzow|cross.?over|\bbram/)&&!h(/triceps|bicep/))return h(/motyl|butter|pec/)||MAS.test(t)?y('motyl'):WYC.test(t)||h(/krzyzow|cross/)?y('brama'):HAN.test(t)?null:y('brama','motyl');
-  if(h(/warkocz/)||h(/triceps|trice|\btric|prostow\w* (ramion|przedram|rak)/)&&h(/\blin(a|e|y|k)|sznur|rope/))return h(/glow|kark/)?y('trG'):y('trL');
-  if(h(/overhead|nad glow|zza glow/)&&h(/tric|extens|prostow/))return y('trG');
-  if(h(/\bohp|ohape|o ha pe|zolnier|military|over ?head|(wycisk|press).{0,24}(nad glow|bark|ramien|stoj|sprzed)|(nad glow).{0,12}wycisk|bark\w* (sztang|hantl|wycisk)|shoulder pres/)){
-    if(h(/push ?pres|kettl|landm/)||MAS.test(t))return null;return HAN.test(t)?y('ohpH'):h(/shoulder/)?y('ohpH','ohp'):y('ohp')}
-  if(h(/^lin(ki|ka|y|kami)$/))return y('trL','brama');
-  if(h(/^prostow\w* na wyciag/))return y('tr');
-  if(h(/triceps|trice|\btric\b|tricow|prostow\w* (ramion|przedram|lokc|rak)|pushdown|push.?down/)){
-    if(h(/nad glow|zza glow|zza kark|overhead/))return y('trG');if(h(/wycisk|wask|pomp/)||MAS.test(t))return null;
-    return WYC.test(t)||h(/push.?down|prostow/)&&!HAN.test(t)?y('tr'):HAN.test(t)?y('trG','fr'):y('tr','trL','fr')}
-  if(h(/modlitew|preacher|scott/))return y('mod');
-  if(h(/mlot(ek|k)|hammer/)&&!h(/strength|wycisk|press/))return y('mlot');
-  if(h(/\bbic|bajceps|\bugin|ugiec|\bcurl/)){
-    if(h(/nadgarst|przedramion nach/))return null;if(SKO.test(t))return y('biS');if(h(/sznur|neutraln|\blin/)&&WYC.test(t))return y('mlot');if(WYC.test(t)||MAS.test(t))return null;
-    return HAN.test(t)||h(/supin|supli|siedz|naprzem/)?y('biH'):SZT.test(t)?y('bi'):y('bi','biH')}
-  if(h(/wznos|wzni|unosz|unies|lateral|bokiem|boczn\w* bark|na boki/)){
-    if(h(/przod|przed|front|tulow|bioder|tors/))return null;if(h(/bok|boczn|lateral|bark|hantl|ramion|^wzn\w+$/)||WYC.test(t))return MAS.test(t)?null:WYC.test(t)?y('wznW'):y('wzn');return null}
-  if(h(/wycisk|(db|incline|dumbbell).*press|press.*(db|incline)|\blaw[aeyc]|\blawk|\blawec|bench|\bklat|\bskos|\bplask|\bskosn/)){
-    if(h(/wask|podlo[dg]|floor|ujemn|decline|close|chest pres|hammer|kettl|brzusz|spiec/)||MAS.test(t)||WYC.test(t))return null;
-    if(SKO.test(t))return HAN.test(t)?y('skosH'):SZT.test(t)?y('skos'):y('skos','skosH');
-    if(HAN.test(t))return h(/siedz/)?y('ohpH'):h(/lawk|lawec|law[aey]|plask|lez|klat|bench/)?y('lawaH'):y('lawaH','skosH','ohpH');
-    return h(/law|plask|bench|lez|klat.*(sztang|wycisk)|wycisk.*(klat|sztang)/)?y('lawa'):y('lawa','lawaH','skos')}
-  // sama partia („nogi 4x12”): nazwa zostaje, obok propozycje
-  const p=t.match(/^(nog|ud|plec|grzbiet|bark|ramion|brzuch|core|abs|posladk)\w*$/);if(p){const L={nog:['siad','suw','pros'],ud:['siad','suw','pros'],plec:['sc','wio','pod'],grzbiet:['sc','wio','pod'],bark:['ohp','wzn','face'],ramion:['bi','tr'],posladk:['hip','rdl','bul']}[p[1]]||['nogZ','all','plank'];return{n:null,sure:false,alt:L.map(a=>N[a])}}
-  return null}
-
-/* ---------- słownik do dzielenia mowy bez przecinków ----------
-   GLOWA zaczyna ćwiczenie, CZESC to partia (sama jest nagłówkiem, z wzorem ćwiczeniem), SZUM nigdy nie jest nazwą. */
-const GLOWA=/^(wycisk|law[aeyck]|bench|ohp|zolnier|military|arnold|landmin|dip[yóosa]?|dipow|pomp(k|ek)|rozpiet|brama|bram[eiy]|motyl|butterf|pec|fly|wznos|wzni|unosz|unies|face|fejs|facepull|odwrotn|podciag|drazek|sciag|lat$|latpull|narciarz|pullover|przenosz|wiosl|t.?sztang|row$|przysiad|siad|squat|suwnic|wypychan|bulgar|wykrok|zakrok|prostow|wyprost|martw|deadlift|mc$|rdl|hip$|hipth|ugin|ugiec|mlotk|modlitew|pushdown|warkocz|francu|skull|allach?|alach?|plank|desk[aięe]|deske|wspiec|szrug|shrug|goblet|hack?$|hak$|good|burpe|bridge|przywodz|odwodz|brzuszk|spiec|crunch|russian|martwy|cable|leg$|chest$|lateral|curl|triceps|biceps|bic$|tric$|lydk|lydecz|kettl|swing|superman|dead$|scyzor|rower(ek|y)?$|nozyc|pajac|muscle|farmer|spacer$|przyciagan|skos$|skosn|krzyzow|klata$|hantle$|maszyn[ak]|maszynk|kaptur|rwani|zarzut|podrzut|clean|snatch|wchodz|dwoje?[ck]|czwore?[ckz]|atg$|negatyw|good|barecz|klatecz|kopni|kickback|odwod|glute|press$|back$|front$|thrust)/;
+const GLOWA=/^(wycisk|law[aeyck]|bench|ohp|zolnier|military|arnold|landmin|dip[yóosa]?|dipow|pomp(k|ek)|rozpiet|brama|bram[eiy]|motyl|butterf|pec|fly|wznos|wzni|unosz|unies|face|fejs|facepull|odwrotn|podciag|drazek|sciag|lat$|latpull|narciarz|pullover|przenosz|wiosl|t.?sztang|row$|przysiad|siad|squat|suwnic|wypychan|bulgar|wykrok|zakrok|prostow|wyprost|martw|deadlift|mc$|rdl|hip$|hipth|ugin|ugiec|mlotk|modlitew|pushdown|warkocz|francu|skull|allach?|alach?|plank|desk[aięe]|deske|wspiec|szrug|shrug|goblet|hack?$|hak$|good|burpe|bridge|przywodz|odwodz|brzuszk|spiec|crunch|russian|martwy|cable|leg$|chest$|lateral|curl|triceps|biceps|bic$|tric$|lydk|lydecz|kettl|swing|superman|dead$|scyzor|rower(ek|y)?$|nozyc|pajac|muscle|farmer|spacer$|przyciagan|skos$|skosn|krzyzow|klata$|hantle$|maszyn[ak]|maszynk|kaptur|rwani|zarzut|podrzut|clean|snatch|wchodz|dwoje?[ck]|czwore?[ckz]|atg$|negatyw|good|barecz|klatecz|kopni|kickback|odwod|odrzut|rack$|kolko$|kolec|skret|wejsc|pallof|nordic|mostk|mostek|glute|press$|back$|front$|thrust)/;
 const CZESC=/^(klatk[aieę]|klata|klaty|plec[yóo]\w*|plecow|bark\w*|naramienn\w*|bic(eps\w*)?|tric(eps\w*)?|nog[iaę]?|nogami|uda|udo|ud|posladk\w*|posladki|lydk[iaę]|brzuch\w*|core|abs|ramion\w*|ramiona|rece|rak|kaptur\w*|przedramion\w*|dwuglow\w*|czworoglow\w*|tyl|przod|tylny|akton|piersiow[aey]|bok|bokiem|gora|gorne?|dol|dolne?|grzbiet\w*|lapy|lapa)$/;
 const UKLAD=/^(push|pull|legs?|pusz|pul|upper|lower|fbw|full|body|ppl|split|cale|calego|cialo|ciala|arms|chest|shoulders?)$/;
 const DNI=[[/^(poniedzial\w*|pon|pn)$/,1],[/^(wtor\w*|wt)$/,2],[/^(srod[aeyęo]|sroda|sr)$/,3],[/^(czwart(ek|ku|ki)|czw)$/,4],[/^(piat(ek|ku|ki)|pt)$/,5],[/^(sobot\w*|sob|sb)$/,6],[/^(niedziel\w*|niedz|nd|ndz)$/,0]];
@@ -376,7 +311,7 @@ export function planZ(tekst){
   const out=dni.map(d=>({name:d.name,wd:d.wd,ex:d.ex.map((e,i)=>{
     const raw=e.txt.slice(e.w[0].a,e.w.at(-1).b).replace(/\s*[([].*$/,'').replace(/\s+/g,' ').trim(),t=nz(e.w.map(x=>x.t==='z'?x.o:x.o).join(' ')).replace(/ - /g,'-'),dod=e.w.dod||'';
     let k=ktore(t);if(k&&!k.sure&&/^(i )?(na )?skos/.test(t)&&i&&d.ex[i-1].txt===e.txt&&HAN.test(nz(d.ex[i-1].w.map(x=>x.o).join(' '))))k={...k,n:N.skosH,alt:[N.skos]};
-    let z=dod?ktore(t+dod):null;if(z&&z.n&&(!k||!k.sure&&z.sure||z.sure&&/nog|skos|hantl|sztang|wyciag|maszyn|neutral|wask/.test(dod)))k=z;
+    let z=dod?ktore(t+dod):null;if(z&&z.n&&(!k||!k.sure&&z.sure||z.sure&&/nog|skos|hantl|sztang|wyciag|maszyn|neutral|wask|pendlay/.test(dod)))k=z;
     if(e.dal&&e.s===undefined&&d.ex[i+1]){e.s=d.ex[i+1].s;if(e.r===undefined)e.r=d.ex[i+1].r}
     if(e.s===undefined&&e.obw?.s)e.s=e.obw.s;
     if(e.s>12)e.s=undefined;

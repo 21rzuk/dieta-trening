@@ -72,7 +72,7 @@ Historię z notatek wczytuje się jak kopię (Ustawienia, Dane, Wczytaj kopię):
 
 ## Dlaczego siła stoi
 
-Na końcu karty „Cele na dziś” w podsumowaniu treningu staje czasem jedno zdanie, np. „Od dwóch tygodni jesz ok. 400 kcal mniej niż wtedy, gdy cele wychodziły.” (`core/dlaczego.js`, grudzień 2026). To zestawienie, nie diagnoza: zdanie nie mówi o przyczynie i nic nie radzi.
+Na końcu karty „Cele” w podsumowaniu treningu staje czasem jedno zdanie, np. „Z wpisów: od dwóch tygodni jesz ok. 400 kcal dziennie mniej niż wtedy, gdy siła rosła.” (`core/dlaczego.js`, grudzień 2026). To zestawienie, nie diagnoza: zdanie nie mówi o przyczynie i nic nie radzi.
 
 - Kiedy: dziś nie wyszedł cel w głównym ćwiczeniu (`MAIN`), a w ostatnich 3 tygodniach ostatni cel nie wyszedł w co najmniej dwóch głównych ćwiczeniach albo dwa razy z rzędu w jednym. Lżejsze treningi i „ile dasz radę” się nie liczą.
 - Z czym porównuje: z najbliższymi wcześniejszymi 4 tygodniami (najpóźniej do 15 dni temu, najdalej ok. 14 tygodni temu), w których wyszło co najmniej 3 z 4 celów i było ich co najmniej 5. Bez takiego okresu nic nie mówi.

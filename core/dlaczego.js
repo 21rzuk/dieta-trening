@@ -39,7 +39,7 @@ export function fakty(w,od,P=PROG){ // wszystkie wyraźne różnice: [{k, ile, b
   if(Y>0)dod('przerwa',X,Y,Math.min(X/P.przerwa,X/(P.przerwaR*Y)));
   return o.sort((a,b)=>b.m-a.m)}
 const zaokr=(x,k)=>Math.round(x/k)*k,lp=x=>String(Math.round(x*10)/10).replace('.',','),tr=n=>n===1?'1 trening':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?n+' treningi':n+' treningów';
-export const zdanie=f=>f.k==='kcal'?`Od dwóch tygodni jesz ok. ${zaokr(f.ile,50)}\u00a0kcal mniej niż wtedy, gdy cele wychodziły.`:f.k==='bialko'?`Od dwóch tygodni jesz ok. ${zaokr(f.ile,5)}\u00a0g białka mniej niż wtedy, gdy cele wychodziły.`:
-  f.k==='waga'?`Od trzech tygodni waga spada ok. ${lp(f.ile)}\u00a0kg tygodniowo. Gdy cele wychodziły, ${f.bylo>=.15?`spadała ok. ${lp(f.bylo)}\u00a0kg`:f.bylo<=-.15?'rosła':'stała w miejscu'}.`:
-  f.k==='treningi'?`W ostatnich dwóch tygodniach ${f.ile?tr(f.ile):'ani jednego treningu'} przed dzisiejszym. Gdy cele wychodziły, było ok. ${Math.round(f.bylo)}.`:`Ostatnio między treningami minęło ${f.ile}\u00a0dni. Gdy cele wychodziły, najwyżej ${f.bylo}.`;
+export const zdanie=f=>f.k==='kcal'?`Z wpisów: od dwóch tygodni jesz ok. ${zaokr(f.ile,50)}\u00a0kcal dziennie mniej niż wtedy, gdy siła rosła.`:f.k==='bialko'?`Z wpisów: od dwóch tygodni jesz ok. ${zaokr(f.ile,5)}\u00a0g białka dziennie mniej niż wtedy, gdy siła rosła.`:
+  f.k==='waga'?`Od trzech tygodni waga spada ok. ${lp(f.ile)}\u00a0kg tygodniowo. Gdy siła rosła, ${f.bylo>=.15?`spadała ok. ${lp(f.bylo)}\u00a0kg`:f.bylo<=-.15?'rosła':'stała w miejscu'}.`:
+  f.k==='treningi'?`W ostatnich dwóch tygodniach ${f.ile?tr(f.ile):'ani jednego treningu'} przed dzisiejszym. Gdy siła rosła, było ok. ${Math.round(f.bylo)}.`:`Ostatnio między treningami minęło ${f.ile}\u00a0dni. Gdy siła rosła, najwyżej ${f.bylo}.`;
 export function dlaczego(w){const C=cele(w);if(!stoi(w,C))return'';const od=dobry(w,C),f=od&&fakty(w,od)[0];return f?zdanie(f):''} // jedno zdanie albo pusty tekst

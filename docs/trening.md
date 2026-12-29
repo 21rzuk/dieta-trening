@@ -107,5 +107,5 @@ Stoi w menu ⋯ przy ćwiczeniach, które umie policzyć (`sedzR` w `core/trenin
 ## Siła dawniej i dawny trening jeszcze raz
 
 - Arkusz ćwiczenia zaczyna się od „Trzy miesiące temu 72,5 kg, teraz 80 kg” (przy różnych powtórzeniach „70 × 8, teraz 80 × 6”) (`dawniej` w `core/ostatnie.js`): seria robocza z treningu najbliższego 90 dniom temu, w granicach 28–105 dni. „Licz rekord od” odcina starsze, a po czterech tygodniach bez ćwiczenia zdania nie ma.
-- „Zrób jeszcze raz” w arkuszu dawnego treningu (`jeszcze` w `ui/app.js`) jest tylko przy treningu, który nie ma swojego planu. Bierze ćwiczenia i liczbę zrobionych serii, a ciężary liczy ten sam cel co w planie.
+- „Zrób jeszcze raz” w arkuszu dawnego treningu (`jeszcze` w `ui/app.js`) jest tylko przy treningu, który nie ma swojego planu. Bierze ćwiczenia i liczbę zrobionych serii, a ciężary liczy ten sam cel co w planie. Ćwiczenie bez zakresu powtórzeń (dodane z listy) dostaje serie z ostatniego razu (`lastSets`), a nie z tamtego dnia.
 - Test: `tests/przegrane.js`.

@@ -1,0 +1,23 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Pilot.xcodeproj -scheme Pilot -destination id=8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F -derivedDataPath /tmp/dd
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+2026-12-29 22:03:39.210503+0000 UITests-Runner[4999:21599] [Default] Running tests...
+2026-12-29 22:03:39.696134+0000 UITests-Runner[4999:22316] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-29 22:03:39.738635+0000 UITests-Runner[4999:22311] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[4999]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1073cc310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a298398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-29 22:03:53.296.
+Test Suite 'UITests.xctest' started at 2026-12-29 22:03:53.298.
+Test Suite 'Pilot' started at 2026-12-29 22:03:53.298.
+Test Case '-[UITests.Pilot testPilot]' started.
+    t =     0.00s Start Test at 2026-12-29 22:03:53.300
+2026-12-29 22:03:57.689 xcodebuild[3919:17871] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 22:03:57.691 xcodebuild[3919:17871] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.18s Set Up
+    t =     1.20s Open pl.szlif.test.Host
+    t =     1.20s     Launch pl.szlif.test.Host
+    t =    10.70s         Setting up automation session
+    t =    12.66s         Wait for pl.szlif.test.Host to idle

@@ -10,3 +10,6 @@
 563.4 zdarzenia Safari, powrót po końcu, zegar na cały ekran [{"t":-34.49,"co":"nie widać"},{"t":40.46,"co":"dźwięk","st":"running"},{"t":40.9,"co":"widać"},{"t":40.93,"co":"stan dźwięku","st":"suspended"}]
 563.4 WYNIK Safari | powrót po końcu, zegar | {"sygnaly":[[40.46,"running","nie zagrał"]],"wyjscie":[-34.49],"powrot":[40.9],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[40.93,"+0:40"],[41.81,"+0:41"],[42.81,"+0:42"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 570.7 WYNIK potem | Safari, powrót po końcu, zegar na cały ekran: dźwięki po następnym ptaszku | [{"zlecony":40.46,"zagral":"1.5 s po stuknięciu"}]
+644.3 zdarzenia Safari, na ekranie, pasek [{"t":0.55,"co":"dźwięk","st":"running","koniec":0.9,"stk":"running"}]
+644.3 WYNIK Safari | na ekranie, pasek | {"sygnaly":[[0.55,"running",0.9]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.66,"0:59"],[-57.66,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+651.1 WYNIK potem | Safari, na ekranie, pasek: dźwięki po następnym ptaszku | []

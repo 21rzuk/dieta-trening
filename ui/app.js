@@ -1752,6 +1752,7 @@ document.addEventListener('input',e=>{
   else if(t.dataset.ew)ewZm(t);
   else if(t.dataset.f){const w=active(),f=t.dataset.f,v=t.value.replace(',','.'),s=w&&((w.ex[+t.dataset.e]||{}).sets||[])[+t.dataset.s];if(s&&!(s.done&&badNum(v,f==='w'?LIM.kg:LIM.r))){setVal(w,+t.dataset.e,+t.dataset.s,f,v,t);persist()}} // zrobiona seria jest już zapisem: zła liczba nie wchodzi do niego nawet na czas pisania
 });
+$('#okf').addEventListener('cancel',()=>OKO.zwolnij()); // aparat zamknięty bez zdjęcia: model oddaje pamięć od razu
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.f){const w=active(),e=+t.dataset.e,s=+t.dataset.s,f=t.dataset.f;

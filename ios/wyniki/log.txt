@@ -1,18 +1,9 @@
-2315.0 w „Szlif” [365,191]
-2320.1 z ikony [true,"http://localhost:8124/"]
-2325.3 „Czysty” przed null
-2333.1 menu []
-2335.1 plik na liście []
-2339.4 plik null
-2342.6 komunikat To nie wygląda na kopię danychCofnij
-2342.6 krok2 PRZERWANY TypeError: Cannot convert undefined or null to object
-    at bez (/Users/runner/work/dieta-trening/dieta-trening/ios/krok2.js:3:107)
-    at module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/krok2.js:16:20)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:
-2348.6 krok4 PRZERWANY Error: strona: @
-    at /Users/runner/work/dieta-trening/dieta-trening/ios/pilot.js:21:227
-    at IncomingMessage.<anonymous> (/Users/runner/work/dieta-trening/dieta-trening/ios/pilot.js:13:158)
-    at IncomingMessage.emit (node:events:514:28)
-    at endReadableNT (node:internal/streams/readable:1965:12)
-    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+2373.3 w „Szlif” [365,191]
+2378.2 z ikony [true,"http://localhost:8124/"]
+2383.3 „Czysty” przed null
+2398.8 plik na liście []
+2404.5 plik ["szlif-2026-12-29.json",1089561,"application/json"]
+2407.9 komunikat Wczytano 810 wpisów
+COFNIJ
+2408.0 # WRÓCIŁO WSZYSTKO true [] 
+2638.0 # zwykłe zamknięcie {"terminate":"++++++","dom+kill":"++++++"}

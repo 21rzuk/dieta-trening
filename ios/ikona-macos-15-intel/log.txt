@@ -12,3 +12,6 @@
 549.6 napisy ekran początkowy 7:50@73,34 | Fitness@63,166 | Watch@154,166 | Contacts@247,166 | Preview@63,267 | Utilities@154,267 | UlTests-Runner@247,267 | Q Search@201,718 | Files@340,166 | Host@340,267
 650.9 napisy menu 7:52@75,32 | TRENING I MAKRO.@176,282 | WYSTARCZY.@128,327 | Bez konta: Wpisy zostaja w telefonie.@154,388 | ZAPISZ POSIKEK@201,558 | ZACZNIJ TRENING@201,616 | ENGLISH VERSION@201,668 | Szlif to dziennik, nie porada medyczna.:Przy chorobie, ciazy. albo@184,720 | •urazie najpierw zapytaj lekarza.@99,738 | localhost@200,817 | ..•@344,817
 650.9 WYNIK 8 | ikona na ekranie początkowym | PRZERWANE nie ma Share
+664.8 PRZERWANE Error: bez ikony nie ma czego sprawdzać
+    at module.exports (/Users/runner/work/dieta-trening/dieta-trening/ios/scenariusz.js:50:31)
+    at async /Users/runner/work/dieta-trening/dieta-trening/ios/pilot.js:51:81

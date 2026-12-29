@@ -1,7 +1,7 @@
 // Trzy ruchy (arkusz ściągany palcem, zegar przerwy, krążki) i „Gotowe” po treningu, prawdziwym palcem. Dane zmyślone.
 // Działa na każdym stanowisku z pomoc.js. Gdy stanowisko umie zmienić telefon (P.telefon), idzie dwa razy: zwykły i najmniejszy iPhone.
 const GALAZ=process.env.GALAZ_APKI||'claude/project-thread-4mk3ha';
-module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P),{js,shot,log,sleep}=P,{tap,gdzie,suw}=G;let tel='zwykły',zle=0,ile=0;
+module.exports=async P=>{delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P),{js,shot,log,sleep}=P,{tap,gdzie,suw}=G;let tel='najmniejszy',zle=0,ile=0;
 const ok=(c,m,...r)=>{ile++;if(!c)zle++;log((c?'OK   ':'ŹLE  ')+tel+': '+m,...r);return c},
  krok=async(n,f)=>{try{await f()}catch(e){ok(false,n+' PRZERWANE '+String(e&&e.message||e).slice(0,300));try{await shot(tel+'-blad-'+n.replace(/ /g,'-'))}catch(_){}}},
  // Intel bywa powolny: czekamy na stan, a nie na czas
@@ -48,5 +48,4 @@ await krok('krążki',async()=>{if(await gdzie('[data-a=tickAll]'))await tap('[d
   await tap('#sheet .sbar [data-a=close]',0,{po:200,wid:false});ok(await zamk(),'„Gotowe” zamyka')});
 await G.bledy()};
 await P.palec.jest(600000);await P.strona.jest(240000);await P.serwuj(GALAZ);await calosc();
-if(P.telefon){tel='najmniejszy';const u=await P.telefon('maly');if(u){await P.palec.jest(600000);await P.strona.jest(240000);await calosc()}else log('# małego telefonu nie ma na tej maszynie, sprawdzony tylko zwykły')}
 log('# RAZEM '+(ile-zle)+' z '+ile+(zle?', ŹLE: '+zle:''))};

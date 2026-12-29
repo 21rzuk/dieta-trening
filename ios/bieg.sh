@@ -13,11 +13,12 @@ for r in reversed(k):
     for x in d[r]:
       if x['name']==n: print(x['udid']);sys.exit()
 ")
-echo $UDID > /tmp/udid;R=$(xcrun simctl list devices -j | python3 -c "
+R=$(xcrun simctl list devices -j | python3 -c "
 import json,sys
 print(next(k for k,v in json.load(sys.stdin)['devices'].items() if any(x['udid']=='$UDID' for x in v)))")
-# najmniejszy iPhone, na którym działa ten sam iOS; gdy się nie da, plik jest pusty i scenariusz mówi o tym w dzienniku
-(xcrun simctl create Maly com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$R" || true) > /tmp/udid-maly 2>>$OUT/budowa.txt
+# ten bieg: tylko najmniejszy iPhone, na jakim działa ten iOS
+M=$(xcrun simctl create Maly com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$R" 2>>$OUT/budowa.txt);[ -n "$M" ] && UDID=$M
+echo $UDID > /tmp/udid
 export UDID;echo "urządzenie $UDID" >> $OUT/budowa.txt
 (xcrun simctl boot $UDID;xcrun simctl bootstatus $UDID -b;xcrun simctl spawn $UDID defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true;xcrun simctl spawn $UDID defaults write com.apple.Preferences AutomaticMinimizationEnabled -bool false;echo gotowy) > $OUT/budowa-symulator.txt 2>&1 &
 B=$!

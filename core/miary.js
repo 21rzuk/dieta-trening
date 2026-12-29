@@ -179,6 +179,9 @@ export const typG=f=>{if(f.cala||!(f.n||f.src==='online'))return f.g||100; // ca
   const{g,s,t}=regula(f.name,f.kcal);
   // cała paczka na raz to nie porcja: od 600 g zawsze, a niżej, gdy ma dwa razy tyle, co zwykła porcja, i ponad 700 kcal (400, gdy nazwa zaczyna się od tego, co to jest); pizzę i gotowe danie je się w całości
   return!f.g||r(f.g)===100||f.g>=600||f.g>=2*g&&f.g*f.kcal>(t&&s<2?4e4:7e4)&&!/pizz|calzone|\bbowl\b| z (makaron|ryz)/.test(nzp(f.name))||g<=60&&f.g>3*g&&f.g>g+20&&(s<2||f.kcal>=300&&f.g*f.kcal>4e4)?g:f.g};
+/* Kostka masła albo pół kilo cukru zapisane raz do ciasta to nie porcja na kanapkę ani do kawy: następne zdanie dostaje zwykłą, a nie tę z ostatniego razu.
+   Tylko dla tego, czego zwykle jest najwyżej 15 g, i dopiero od czterech takich porcji, bo trochę więcej niż zwykle to już czyjś zwyczaj. */
+export const naRaz=f=>{const{g,t}=regula(f.name,f.kcal);return t&&g<=15&&f.g>50&&f.g>4*g?{...f,g}:f};
 export function miary(f){ // miara zapisana przy tym produkcie (UNITS) ma pierwszeństwo, ale szklanka oliwy albo miodu nikomu się nie przyda
   const w=regula(f.name,f.kcal),dom=unitsOf(f.name),D=Object.fromEntries(dom),malo=w.t&&w.g<=40,lz=M.lc,ly=M.l;
   const o=w.u.map(([l,g])=>[l,D[l]||(l===lz&&D[ly]?D[ly]/3:l===ly&&D[lz]?D[lz]*3:g)]); // łyżka to trzy łyżeczki, więc jedna znana wystarcza na obie

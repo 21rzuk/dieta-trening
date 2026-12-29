@@ -74,7 +74,7 @@ body.resting main,body.upd main{padding-bottom:calc(156px + var(--sb))} /* pasek
 .mac i u{display:block;height:100%;background:#fff}
 .mac.nog{align-content:center;gap:14px}
 .ring b.ok{font:400 30px/1.15 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.01em}
-.mac p.m2{margin:-3px 0 0;font-size:13px;opacity:.85;text-wrap:balance}
+.mac p.m2{display:flex;flex-wrap:wrap;gap:0 12px;overflow:hidden;margin:-3px 0 0;font-size:13px;opacity:.85}.m2 em{position:relative;font-style:normal;white-space:nowrap}.m2 em+em::before{content:"·";position:absolute;left:-8px}/* gdy drugi wiersz się zawinie, kropka zostaje za brzegiem */
 .mac p.m2 b{font:400 14px Anton,sans-serif;letter-spacing:.02em}
 .setg{justify-self:start;min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font:700 15px var(--cond);text-transform:uppercase;letter-spacing:.08em}
 /* sekcje: nagłówek jak naklejona taśma */
@@ -164,7 +164,7 @@ body.kb #sheet:has(#code)::after{content:'';display:block;height:76px} /* „Zam
 /* zapis zawsze nad klawiaturą, nawet gdy lista albo formularz są dłuższe; „Dodaj 5 produktów” na dole arkusza także bez klawiatury, bo cały dzień jednym zdaniem jest dłuższy niż ekran */
 .zds{position:sticky;bottom:-84px;z-index:1;margin:0 -16px;padding:8px 16px 10px;background:var(--bg)}body.kb .zds{bottom:-20px}.ptm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zds .ptm{font-size:14px;line-height:1.3;margin:0 0 8px}.zds:after{content:'';position:absolute;inset:100% 0 auto;height:var(--sb);background:var(--bg)}#zdl~*{position:relative;z-index:1}
 body.kb :is(#sheet,#prbox)>.btn.wide:not(.sec2,.ghost){position:sticky;bottom:-8px;z-index:1;box-shadow:0 0 0 12px var(--bg)}
-body.kb #sheet{scroll-padding-bottom:84px}#prt{min-height:140px}body.kb #prt{min-height:88px}
+body.kb #sheet{scroll-padding-bottom:84px}#prt{display:block;min-height:140px;margin-bottom:10px}body.kb #prt{min-height:88px}
 body.kb #shade~#toast.on{bottom:calc(var(--kb) + 10px)}#shade.on:has(#sheet.tr-mow)~#toast.on{bottom:auto;top:calc(var(--st) + var(--sx) + 10px)} /* nad listą serii do sprawdzenia, nie na niej */
 #toast.on{display:flex}#toast.pie{flex-wrap:wrap;justify-content:flex-end;padding-top:10px}#toast.pie span{flex:1 0 100%}#toast.pie #toastp{order:3;background:var(--bg);color:var(--ink);text-decoration:none;margin-left:auto}#piec.end{z-index:21}#shade.on~#piec:not(.end){visibility:hidden}#toast.ga{opacity:0;transition:opacity .2s}#toast span{flex:1;font-size:15px;font-weight:600}
 #toast button{min-height:44px;padding:0 12px;font:700 16px var(--cond);color:inherit;text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.06em}
@@ -192,7 +192,7 @@ body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+
 .row small.prt{color:var(--ink);font-size:12px}
 /* propozycje pustego posiłku na górze listy „Dodaj” (ui/karta.js): dwie karty obok siebie, przerywana linia, bo jeszcze ich nie wpisano; naCz: na czarnym pasie w obu motywach */
 .tpk{display:flex;gap:8px;margin:0 0 10px}.tpc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;min-height:96px;padding:9px 10px 7px 12px;border:2px dashed var(--mut);border-radius:4px;background:none;color:var(--ink);text-align:left;font-size:15px;line-height:1.25}.tpc:active{background:var(--line)}.tpc .tl{font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tpc .tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.tpc .tk{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.tpc .tk b{font:400 19px Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}.tpc .tk small{margin-left:3px;font:700 12px var(--cond);letter-spacing:.04em}.tpc .tk i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid currentColor}.tpc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3.4}
-.zkl{display:block;min-height:44px;margin:0 auto;padding:0 16px;border:0;background:none;color:var(--mut);font:600 14px var(--cond);text-decoration:underline;text-underline-offset:4px}.pusty>.zkl{width:100%;background:#000;color:#b5b5b5}.pusty:has(>.zkl)>.di,body:is(.upd,.resting) .dz.pusty:has(>.zkl)>.di{border-bottom:0;padding-bottom:0}.pusty:has(>.zkl) .sum{gap:16px}.pusty:has(>.zkl) .ring{width:min(62vw,max(27vh,170px),264px)}body:is(.upd,.resting) .pusty>.zkl{min-height:102px;padding-bottom:58px}
+.zkl{display:block;min-height:44px;margin:0 auto;padding:0 16px;border:0;background:none;color:var(--mut);font:600 14px var(--cond);text-decoration:underline;text-underline-offset:4px}.pusty>.zkl{width:100%;background:#000;color:#b5b5b5}.pusty:has(>.zkl)>.di,body:is(.upd,.resting) .dz.pusty:has(>.zkl)>.di{border-bottom:0;padding-bottom:0}.pusty:has(>.zkl) .sum{gap:16px}.pusty:has(>.zkl) .ring{width:min(62vw,max(27vh,170px),264px)}body:is(.upd,.resting) .pusty>.zkl{min-height:102px;padding-bottom:58px}body:is(.upd,.resting) .pusty:has(>.zkl) .ring{width:min(62vw,max(23vh,140px),232px)}
 @media(max-height:830px){.pusty .ring{width:min(62vw,27vh)}.pusty:has(>.zkl) .ring{width:min(62vw,25.5vh)}.pusty .ring b{font-size:min(18vw,70px)}} /* iPhone mini i Plus */
 @media(max-height:700px){.pusty .ring,.pusty:has(>.zkl) .ring{width:min(140px,29vh)}.pusty .ring b{font-size:min(52px,11vh)}.pusty .ring b.ok{font-size:34px}.pusty .ring span{font-size:12px}.pusty .sum,.pusty:has(>.zkl) .sum{gap:10px}} /* iPhone SE: „Cały dzień jak wczoraj” i „Lista zakupów” mieszczą się bez przewijania */
 .tpd{display:block;width:100%;min-height:44px;margin:0 0 6px;padding:0;border:0;background:none;color:var(--ink);font:700 14px var(--cond);letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px}.tpz{align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -16px 10px;padding:0 16px}.tpz::-webkit-scrollbar{display:none}.tpz>*{flex:none}.tpz>span,.nrz>span{font:700 13px var(--cond);color:var(--mut)}.nrz{align-items:center;padding-top:10px}.tpz .skl{border-style:dashed}
@@ -207,7 +207,7 @@ body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+
 .swap{margin:0 0 4px}.swap .chips{margin-top:0}.swap .more{border-style:dashed;background:none}.prt svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2.4}
 .prep{margin-top:14px;padding:12px 14px 4px}.prep b{display:block;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}.prep p{font-size:15px;margin:4px 0}.prep p.px{font-size:13px;color:var(--mut)}.prep .btn{padding-left:0;min-height:44px}
 .okc{background:var(--ink);color:var(--bg);font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;padding:1px 5px}
-.kup{font:700 11px/1 var(--cond);font-style:normal;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:var(--card);padding:3px 5px 2px;border-radius:2px;vertical-align:2px}
+.kup{font:700 12px/1 var(--cond);font-style:normal;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:var(--card);padding:3px 5px 2px;border-radius:2px;vertical-align:2px}
 .skt{margin:0 0 12px}.skt button{flex:1}
 .prw{border-bottom:1px solid var(--line)}.prw:last-child{border-bottom:0}.prw .row{border-bottom:0}.prw.off .row>div{color:var(--mut)}.prc{margin:0;padding:2px 14px 12px}.prc button{text-align:left;min-height:44px}.prc button small{color:inherit;opacity:.7}.prc .more{border-style:dashed;background:none}.prc .more[aria-pressed=true]{background:var(--ink)}
 /* stała wysokość: rozwinięcie propozycji nie przesuwa wierszy */
@@ -241,7 +241,7 @@ body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+
 @media(prefers-reduced-motion:reduce){.tal button,.stk2 b{animation:none!important}}
 .pfo{position:relative;height:min(46dvh,380px);overflow:hidden;border:2px solid var(--edge);border-radius:4px;background:#000;margin:0 0 6px}.pfo img{display:block;width:100%;height:100%;object-fit:contain}
 .etw{margin:0 0 2px;border:2px solid var(--edge);border-radius:4px;overflow:hidden;background:#fff}.etw canvas{display:block;width:100%;max-height:30dvh;object-fit:contain}
-.etg{border-top:2px solid var(--edge)}.wlm{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:16px}.wlm[hidden]{display:none}.wlm u{font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.06em;text-underline-offset:3px}@media(max-width:350px){.ety .mrr .nbv{width:104px}.ety .mrr label{letter-spacing:.03em}}
+.etg{border-top:2px solid var(--edge)}.wlm{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:16px}.wlm[hidden]{display:none}.wlm u{flex:none;font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.06em;text-underline-offset:3px}@media(max-width:350px){.ety .mrr .nbv{width:104px}.ety .mrr label{letter-spacing:.03em}}
 .spr label b{display:block;width:max-content;margin:2px 0 -4px;padding:2px 7px 1px;border-radius:3px;background:var(--ink);color:var(--bg);font:700 13px/1.3 var(--cond);letter-spacing:.04em;text-transform:uppercase}.spr .nbv input{text-decoration:underline dashed 2px;text-underline-offset:5px}
 .pfo.okz{height:min(30dvh,240px)}.pfo.okz img{object-fit:cover}.dk .pls label.mwb{margin:0;cursor:pointer}
 .pfo i{position:absolute;inset:0;background:linear-gradient(#fff,#fff) 0 100%/100% 3px no-repeat,#0009;transform:translateY(calc(-100% + var(--cz)*100%));transition:transform .35s ease-out}
@@ -295,7 +295,7 @@ body:not(.kb) #sheet:has(>#fl){padding-bottom:calc(84px + var(--sb))} /* ostatni
 details.chg{margin-top:10px}
 details.chg summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:44px;font:700 15px var(--cond);text-transform:uppercase;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
 details.chg summary::-webkit-details-marker{display:none}
-details.cap summary{padding:12px 0;margin:-12px 0}
+details.cap summary{padding:13px 0;margin:-13px 0}
 .doc{font-size:15px;line-height:1.5}
 .doc h1{font:400 22px/1.2 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:2px 0 10px}
 .doc h2{font:700 17px/1.25 var(--cond);text-transform:uppercase;letter-spacing:.04em;margin:20px 0 6px}
@@ -322,10 +322,10 @@ details.cap summary{padding:12px 0;margin:-12px 0}
 /* bieżąca seria: dwie liczby jak koła (od 1.22.4): mniejsza wartość nad, większa pod, przyciemnione brzegi, po bokach podziałka, która jedzie z palcem; na nich przezroczysty chwyt, a okienko z liczbami stoi obok */
 .set.nx{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 72px;margin:10px 0 6px}.set.nx>input{font-size:27px;height:56px}
 .set.nx>*{grid-row:2}.set.nx>:is([data-f=w],[data-w=w]){grid-column:1}.set.nx>:is([data-f=r],[data-w=r]){grid-column:2}.set.nx>.ok{grid-column:3}
-@media(pointer:coarse){.set.nx{margin:10px 0 12px}.set.nx>input{height:92px;font-size:31px;border:2px solid var(--ink);background:linear-gradient(var(--line),var(--card) 34%,var(--card) 66%,var(--line))}.set.nx>.ok{height:92px}.set.nx>input::placeholder{font:inherit;opacity:.5}.set.nx>input.z0::placeholder{color:inherit;opacity:1}}
+@media(pointer:coarse){.set.nx{margin:10px 0 12px}.set.nx>input{height:92px;font-size:31px;border:2px solid var(--ink);background:linear-gradient(var(--line),var(--card) 34%,var(--card) 66%,var(--line))}.set.nx>.ok{height:92px}.set.nx>input::placeholder{font:inherit;opacity:.55}.set.nx>input.z0::placeholder{color:inherit;opacity:1}}
 .wh{position:relative;z-index:1;align-self:stretch;overflow:hidden;touch-action:none;cursor:ns-resize;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .wh input{all:revert;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;touch-action:none}
-.wh i{position:absolute;left:0;right:0;top:7px;text-align:center;font:400 17px/20px Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em;opacity:.45;pointer-events:none}.wh i+i{top:auto;bottom:7px}.wh em{position:absolute;right:14px;bottom:9px;font:700 12px/1 var(--cond);letter-spacing:.02em;opacity:.75;pointer-events:none}@media(max-width:359px){.wh em{display:none}}
+.wh i{position:absolute;left:0;right:0;top:7px;text-align:center;font:400 17px/20px Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em;opacity:.55;pointer-events:none}.wh i+i{top:auto;bottom:7px}.wh em{position:absolute;right:14px;bottom:9px;font:700 12px/1 var(--cond);letter-spacing:.02em;opacity:.75;pointer-events:none}@media(max-width:359px){.wh em{display:none}}
 .wh::before,.wh::after{content:"";position:absolute;inset:2px auto 2px 2px;width:9px;opacity:.5;background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 9px) 0 calc(-1px - var(--wy,0px));-webkit-mask:linear-gradient(transparent,#000 40%,#000 60%,transparent);mask:linear-gradient(transparent,#000 40%,#000 60%,transparent);pointer-events:none}.wh::after{inset:2px 2px 2px auto}
 .wh.ask{animation:ask .45s 2}@keyframes ask{50%{box-shadow:inset 0 0 0 5px var(--ink)}}
 .ex p.whh{margin:-4px 0 12px;color:var(--ink);text-align:center}
@@ -354,7 +354,7 @@ pas-n.gr{flex:none;position:relative;overflow:hidden;display:flex;align-items:ba
 .nbp b{display:none}.nbp.on{background-color:#8883}.nbv:has(.nbp){padding-bottom:5px}
 @media(pointer:coarse){.pis .nbp{pointer-events:none;background-image:none}.pis>.wh{pointer-events:none}.set.nx.pis>input{touch-action:none}.pis>.wh>i,.pis>.wh::before,.pis>.wh::after{visibility:hidden}}
 .ewx .set>*{grid-row:1;grid-column:1}.ewx .set>:nth-child(3n+2){grid-column:2}.ewx .set>:nth-child(3n+3){grid-column:3}.ewx .set{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 48px}.ewx .set>:nth-child(4){grid-column:4}.ewx .set:not(.done):not(.sethead)>input{color:var(--mut);border-style:dashed}.ewx .set>.nbp{position:relative;inset:auto;align-self:stretch;background-position-y:calc(100% - 4px)}
-.mrr .nbp{top:-2px;bottom:-2px;background-position:23px calc(100% - 2px)}.nbv input:placeholder-shown~i{visibility:hidden}
+.mrr .nbp{top:-2px;bottom:-2px;background-position:23px calc(100% - 2px)}.nbv input:not(#sk):placeholder-shown~i{visibility:hidden}
 .row.it{padding-right:14px;gap:6px}.row.it .kc{min-width:38px;text-align:right}.row.it>.btn{min-height:44px;padding:0 12px;margin:6px 0}.row.it>.ib{margin-right:-12px}.row.qa pas-n.gr{margin:3px 0}.row.qa:has(pas-n) .og{display:none}.zda{margin:-2px 14px 10px!important}
 /* plan z tekstu: gotowe dni pod polem */
 .zpd{margin-top:16px}.zph{display:flex;gap:8px;margin-bottom:8px}.zph input{flex:1;min-width:0;font:700 19px/1.2 var(--cond);text-transform:uppercase;letter-spacing:.03em}.zph select{flex:none;width:136px;padding-inline:8px}
@@ -464,6 +464,9 @@ body:has(.tpd){--nad:70px}body:has(.pusty>.zkl):has(.tpd){--nad:90px} /* na pust
 /* „Większy tekst” z Ustawień iPhone'a (ui/app.js, tekst): --tx do 135% i klasa duzy. Rosną zwykłe teksty; nagłówki i liczby w stałych polach są duże i tak, więc zostają */
 h1,h2,svg,.ring,.wh,.set>input,.nbv,.pas,.kes,.dz .pls{-webkit-text-size-adjust:100%}.bar h1 small,.nbv i{-webkit-text-size-adjust:var(--tx,100%)}
 .duzy .mac>div>div,.duzy .mac>div:last-child{flex-wrap:wrap;gap:0 8px}.duzy .nbv i{font-size:13px}
+.duzy .card pas-n.gr{height:50px;padding-top:4px}.duzy .klf pas-n.gr{height:56px;padding-top:4px} /* podziałka pod liczbą, a nie na niej */
+.duzy .dz .plb,.duzy .dnr:has(>.plb>:nth-child(5)) .plb{-webkit-text-size-adjust:100%} /* zakładki i pięć dni: wszystkie w jednym rzędzie */
+.duzy .tpz{margin-bottom:26px}.duzy .btns>.btn.ghost{padding-inline:2px}.duzy .zph select{width:168px}.duzy body.kb #sheet.tr-mow .mwq{max-height:88px}.duzy body.kb #sheet.tr-mow .tr-uw span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <script>/* iPhone daje czasem aplikacji z ikony okno niższe o pasek z godziną (bugs.webkit.org 313800). Pod nawigacją zostaje wtedy pas, na którym strona nic nie narysuje: bierze kolor jej tła, zapamiętany przy starcie. Dlatego telefon, na którym to się raz zdarzyło, ma odtąd tło w kolorze nawigacji od początku (klasa nis) */
 try{const d=document.documentElement,nis=()=>{if(!navigator.standalone)return;const H=(innerWidth>innerHeight?Math.min:Math.max)(screen.width,screen.height);if(H-d.clientHeight>10)localStorage.setItem('fit.nis','1');d.classList.toggle('nis',!!localStorage.getItem('fit.nis'))};nis();for(const n of['resize','pageshow'])addEventListener(n,nis);document.addEventListener('visibilitychange',nis)}catch(e){}</script>

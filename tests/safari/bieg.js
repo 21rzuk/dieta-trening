@@ -9,7 +9,7 @@ const BEZSW=new Set(['walkthrough','etykieta','podsluch']); // podstawiają odpo
 const TRWALE=new Set(['bez-sieci','aktualizacja']); // aktualizacja przerwana i dokończona: pamięć na dysku, jak w telefonie
 const sek=t=>/^(tester|zdania)/.test(t)?250:S[t]||15;
 const wszystkie=()=>fs.readdirSync(path.join(R,'tests')).filter(f=>/\.js$/.test(f)&&!/^en-/.test(f)&&f!=='ruch-pomoc.js'&&/chromium|ruch-pomoc/.test(fs.readFileSync(path.join(R,'tests',f),'utf8'))).map(f=>f.slice(0,-3));
-const lista=(CO[0]==='wszystkie'?wszystkie().filter(t=>!CO.includes('-'+t)):CO),czesci=Array.from({length:ile},()=>({s:0,t:[]}));
+const lista=[...new Set(CO.flatMap(t=>t==='wszystkie'?wszystkie():t))].filter(t=>t[0]!=='-'&&!CO.includes('-'+t)),czesci=Array.from({length:ile},()=>({s:0,t:[]}));
 for(const t of [...lista].sort((a,b)=>sek(b)-sek(a)||a.localeCompare(b))){const c=czesci.reduce((a,b)=>b.s<a.s?b:a);c.t.push(t);c.s+=sek(t)}
 const TYP={html:'text/html; charset=utf-8',js:'text/javascript',mjs:'text/javascript',json:'application/json',css:'text/css',txt:'text/plain; charset=utf-8',svg:'image/svg+xml',woff2:'font/woff2',wasm:'application/wasm',png:'image/png',jpg:'image/jpeg',webmanifest:'application/manifest+json'};
 const serwer=http.createServer((q,o)=>{let f=path.join(R,path.normalize(decodeURIComponent(q.url.split('?')[0])));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,b)=>{if(e||!f.startsWith(R)){o.writeHead(404);return o.end()}o.writeHead(200,{'content-type':TYP[f.split('.').pop()]||'application/octet-stream','content-length':b.length,'cache-control':'no-cache, no-store, must-revalidate'});o.end(q.method==='HEAD'?undefined:b)})});

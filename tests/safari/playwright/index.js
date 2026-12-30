@@ -44,6 +44,9 @@ const CISZEJ=/^(Response served by service worker is an error|Returned response 
 const brakuje=()=>{window.__pocz=performance.timeOrigin;try{new Touch({identifier:1,target:document.documentElement})}catch(e){window.Touch=function(o){Object.assign(this,o)};window.TouchEvent=function(n,o={}){const{touches=[],targetTouches=[],changedTouches=[],...r}=o,e=new UIEvent(n,r),p=v=>({value:v});return Object.defineProperties(e,{touches:p(touches),targetTouches:p(targetTouches),changedTouches:p(changedTouches)})}}
   if(!window.speechSynthesis)window.SpeechSynthesisUtterance=function(t){this.text=t};const mow=window.speechSynthesis||Object.assign(new EventTarget,{getVoices:()=>[],speak(){},cancel(){},pause(){},resume(){}});Object.defineProperty(window,'speechSynthesis',{configurable:true,get:()=>mow});
   if(!navigator.maxTouchPoints)Object.defineProperty(Navigator.prototype,'maxTouchPoints',{configurable:true,get:()=>5});
+  // Strona zatrzymała touchend (preventDefault), więc iPhone nie wysyła już myszy ani kliknięcia. Stuknięcie z Playwrighta wysyła je i tak, w tej samej chwili, a mousedown samo wchodzi w pole
+  {let k=null;const ch=new MessageChannel;ch.port1.onmessage=()=>{k=null};addEventListener('touchend',e=>{if(e.isTrusted){k=e;ch.port2.postMessage(0)}},{capture:true,passive:true});
+    for(const n of['mousemove','mousedown','mouseup','click'])addEventListener(n,e=>{if(k&&k.defaultPrevented&&e.isTrusted){e.preventDefault();e.stopImmediatePropagation();(window.__zdjete=window.__zdjete||[]).push(n)}},{capture:true,passive:false})}
   // Stuknięcie w tło arkusza: iPhone wysyła kliknięcie (sprawdzone w symulatorze), WebKit na Linuksie dopiero wtedy, gdy ten element sam go słucha
   document.addEventListener('DOMContentLoaded',()=>{for(const e of document.querySelectorAll('#shade,#shade>i'))e.addEventListener('click',()=>{})})};
 

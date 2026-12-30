@@ -78,7 +78,7 @@ kopytka z ziemniaków z masłem|kopytka=250;maslo=10
 owsianka na mleku z płatków owsianych z borówkami|owsianka na mleku=300;borowki=100
 kasza jaglana z jabłkiem i cynamonem|kasza jaglana ugotowana=150;jablko=180;cynamon=3
 ryba dorsz z ziemniakami|dorsz=150;ziemniaki=250
-wędlina szynka z indyka na dwóch kromkach|szynka z indyka chuda=30;chleb pszenny=70
+wędlina szynka z indyka na dwóch kromkach|szynka z indyka=30;chleb pszenny=70
 makaron spaghetti z sosem bolońskim|spaghetti bolognese=350
 pasta jajeczna z jajek i majonezu na chlebie|pasta jajeczna=50;chleb pszenny=35
 # trzeci zestaw
@@ -205,7 +205,7 @@ owoce, jogurt i miód|owoce mieszane=100;jogurt naturalny=150;miod=15
 warzywa na patelnię z kurczakiem i ryżem|warzywa na patelnie=250;piers z kurczaka pieczona=150;ryz bialy ugotowany=200
 frittata z trzech jajek z ziemniakami i cebulą|jajko=150;ziemniaki=250;cebula=50
 burger z wołowiny z frytkami|burger=300;frytki=150
-polędwica z indyka i chleb|poledwica z indyka=30;chleb pszenny=35
+polędwica z indyka i chleb|poledwica drobiowa=20;chleb pszenny=35
 placuszki z płatków owsianych i jajka|platki owsiane=60;jajko=56
 kanapka z grahamki z szynką drobiową|bulka grahamka=60;szynka=30
 muffinki z bananów płatków owsianych i jajek|platki owsiane=60;jajko=56
@@ -272,7 +272,7 @@ curry z ryżem|kurczak curry z ryzem=350
 czerwone curry z krewetkami i ryżem|kurczak curry z ryzem=350
 curry z warzyw i ryż|kurczak curry z ryzem=350
 curry z kurczaka z mlekiem kokosowym i ryżem|kurczak curry z ryzem=350;mleko kokosowe=100
-chleb ze słonecznikiem|chleb pszenny=35
+chleb ze słonecznikiem|chleb ze slonecznikiem=40
 bułka z makiem i masłem|bulka kajzerka=60;maslo=10
 chleb z pestkami słonecznika i dyni z masłem|chleb wieloziarnisty=40;maslo=10
 chleb z oliwą|chleb pszenny=35;oliwa z oliwek=10
@@ -408,8 +408,8 @@ dwie roladki z indyka i ryż|filet z indyka=200;ryz bialy ugotowany=200
 rolada śląska z kluskami|zrazy wolowe zawijane=200;kluski slaskie=250
 # słowo z opisu to nie osobna rzecz (29 gru)
 mus malinowo-truskawkowy|mus jablkowy slodzony=100
-jogurt malinowo-truskawkowy i banan|jogurt naturalny=150;banan=120
-sok marchewkowo-jabłkowy|sok pomaranczowy=250
+jogurt malinowo-truskawkowy i banan|jogurt owocowy=150;banan=120
+sok marchewkowo-jabłkowy|sok marchwiowy=250
 sałatka i jogurt jako sos 100 g|salatka jarzynowa=150;jogurt naturalny=100
 pomidorki cherry, sałata i ogórek|pomidorki koktajlowe=100;salata=50;ogorek=150
 karczek z grilla z ziemniakami|karkowka pieczona=150;ziemniaki=250
@@ -425,6 +425,7 @@ owoce wybrałam sezonowe: truskawki i czereśnie|truskawki=150;czeresnie=100
 owoce i jabłko|owoce mieszane=100;jablko=180
 sałatka feta, pomidor i chleb|feta=30;pomidor=150;chleb pszenny=35
 sok (jabłko, marchew, burak)|jablko=180;marchew=80;burak=100
+sok (jabłko marchew burak)|sok marchwiowy=250
 sok z: szpinaku, kiwi, 3 jabłek|sok pomaranczowy=250
 kotlety (pierś z kurczaka, jajko, bułka tarta)|kotlet z piersi kurczaka panierowany=150
 zupa krem (dynia, marchew, imbir)|krem z dyni=350

@@ -98,3 +98,7 @@ Majonez light|15|^majonez (lekki|light)
 Chrzan tarty|10|^chrzan( tarty| delikatesowy| klasyczny| wiejski)*$
 # --- napoje
 Woda smakowa|500|^woda .*(smak|cytryn|trusk|malin|nut)|^zywiec zdroj.*(smak|nut)
+Sok marchwiowy|250|^sok (100% )?(z )?march|^march\w* sok|^sok marchwio
+Sok wieloowocowy|250|^(sok|nektar|napoj).*(multi|wieloowoc)|^multiwit
+Sok wielowarzywny|250|^sok.*wielowarz|^sok.*warzyw
+Napój owocowy|330|^napoj (o smaku|jabl|trusk|malin|wisni|porzecz|cytryn|pomar|brzosk|multi|owoc)|^tymbark

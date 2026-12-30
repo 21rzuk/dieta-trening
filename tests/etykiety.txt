@@ -266,3 +266,51 @@ szynka kurczak ryż | Szynka 30 + Pierś z kurczaka pieczona 150 + Ryż biały u
 zielona herbata kapusta zasmażana jajka na miękko | Herbata zielona + Kapusta zasmażana + Jajko 100
 jogurt malinowo-truskawkowy i banan | Jogurt truskawkowy 150 + Banan 120
 chrupkie pieczywo trzy kromki | Pieczywo chrupkie 30
+# smak po napoju i jogurcie: pojedyncza „truskawka” to smak, bo je się truskawki
+sok jabłko 250 ml | Sok jabłkowy 250
+sok jabłko mięta 250 ml | Sok wieloowocowy 250
+sok marchew banan jabłko 300 ml | Sok marchwiowy 300
+sok marchewkowy 300 ml | Sok marchwiowy 300
+sok z marchwi i jabłek 250 ml | Sok marchwiowy 250
+sok multiwitamina 200 ml | Sok wieloowocowy 200
+sok 100% jabłko mięta 200 ml | Sok wieloowocowy 200
+sok jabłko, banan | Sok pomarańczowy + Jabłko + Banan
+sok pomarańczowy jabłko banan | Sok pomarańczowy + Jabłko + Banan
+napój jabłko mięta 500 ml | Napój owocowy 500
+lemoniada truskawka 300 ml | Lemoniada 300
+skyr malina 150 g | Skyr owocowy 150
+skyr wanilia 150 g | Skyr waniliowy 150
+skyr mango marakuja 150 g | Skyr owocowy 150
+skyr z malinami | Skyr naturalny + Maliny
+skyr mango | Skyr naturalny + Mango
+jogurt truskawka | Jogurt truskawkowy
+jogurt banan | Jogurt naturalny + Banan
+jogurt naturalny truskawka | Jogurt naturalny + Truskawki
+kefir truskawka 300 ml | Kefir owocowy 300
+serek homogenizowany wanilia | Serek homogenizowany waniliowy
+# opis, który nie jest drugą rzeczą
+kiełki brokułu 100 g | Kiełki lucerny 100
+tuńczyk jednolity w sosie własnym 100 g | Tuńczyk w sosie własnym 100
+tuńczyk w kawałkach w oleju 100 g | Tuńczyk w oleju 100
+skrzydełka bbq 300 g | Skrzydełka z kurczaka 300
+burger bbq | Burger domowy
+nuggetsy z sosem bbq | Nuggetsy z kurczaka + Sos barbecue
+chipsy bbq 50 g | Chipsy ziemniaczane 50
+krewetki białe gotowane 100 g | Krewetki gotowane 100
+ser topiony cheddar | Ser topiony
+ser topiony i cheddar | Ser topiony + Cheddar w plastrach
+sos 1000 wysp 20 g | Sos tysiąca wysp 20
+warzywa na patelnię z ziemniakami 300 g | Warzywa na patelnię (smażone) 300
+surówka z buraczków 100 g | Buraczki tarte 100
+pasta miso 20 g | Miso 20
+# ilość z końca waży całe danie, a nie sam dodatek po „i”
+naleśniki z serem i rodzynkami 200 g | Naleśniki z serem 174 + Rodzynki 26
+naleśniki z serem i rodzynkami 20 g | Naleśniki z serem + Rodzynki 20
+pierogi z mięsem i cebulką 300 g | Pierogi z mięsem 257 + Cebula smażona 43
+fasolka po bretońsku z kiełbasą i boczkiem 400 g | Fasolka po bretońsku z kiełbasą 372 + Boczek 28
+pizza z szynką i serem 300 g | Pizza z szynką i pieczarkami 300
+tortilla z kurczakiem i serem 300 g | Wrap z kurczakiem 300
+owsianka z bananem i masłem orzechowym 30 g | Owsianka na wodzie z bananem + Masło orzechowe 30
+bułka z szynką i masłem 10 g | Bułka kajzerka + Szynka + Masło 10
+barszcz z uszkami i chlebem 50 g | Barszcz z uszkami + Chleb pszenny 50
+sałatka z kurczakiem i ryż 100 g | Sałatka z kurczakiem + Ryż biały suchy 100

@@ -90,4 +90,8 @@ Sos tatarski|527|1|55.9|6.7|15
 Majonez lekki|338|1.1|33.2|8.4|15
 Majonez light|338|1.1|33.2|8.4|15
 Chrzan tarty|124|2.2|5.3|13|10
-Woda smakowa|19|0|0|4.4|500`;
+Woda smakowa|19|0|0|4.4|500
+Sok marchwiowy|38|0.5|0|8|250
+Sok wieloowocowy|46|0.2|0|11|250
+Sok wielowarzywny|20|0.8|0.5|3.3|250
+Napój owocowy|20|0|0|4.8|330`;

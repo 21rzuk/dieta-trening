@@ -26,7 +26,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: webkit-1.63.0
       - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm i --no-audit --no-fund playwright@1.63.0 && for i in 1 2 3; do timeout -k 5 150 npx playwright install --with-deps webkit > /tmp/pw/inst.txt 2>&1 && break; sudo pkill -9 apt-get; sudo dpkg --configure -a; sleep 3; done; tail -3 /tmp/pw/inst.txt
-      - run: echo '127.0.0.1 world.openfoodfacts.org search.openfoodfacts.org images.openfoodfacts.org' | sudo tee -a /etc/hosts > /dev/null # testy nie wychodzą na zewnątrz: baza online od razu odmawia
+      - run: echo '127.0.0.1 pl.openfoodfacts.org world.openfoodfacts.org search.openfoodfacts.org images.openfoodfacts.org' | sudo tee -a /etc/hosts > /dev/null # testy nie wychodzą na zewnątrz: baza online od razu odmawia
       - run: node tests/safari/bieg.js --czesc=${{ matrix.czesc }}/8 --naraz=3 || true
         env:
           TZ: Europe/Warsaw

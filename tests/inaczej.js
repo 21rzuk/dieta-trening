@@ -154,6 +154,40 @@ const imp=f=>import(pathToFileURL(path.join(__dirname,'../'+f)).href),{trZ}=awai
       ['jak w planie, przysiad zrobiony, martwy zrobiony, uginanie nóg tylko raz','Przysiad ze sztangą plan; Martwy ciąg rumuński plan; Uginanie nóg leżąc 35x12'],['jak w planie, ale plank tylko dwa razy','Plank x45 x45'],['jak w planie, a martwy ciąg sumo 3x5 100','Martwy ciąg sumo 100x5 100x5 100x5']]){
       const o=trZ(t,{plan:PB}),j=o.ex.map(x=>{const p=PB.find(q=>q.name===x.name),B=p?Array.from({length:p.s},()=>({w:p.w,r:p.r})):[];return x.name+' '+(x.brak?'-':x.plan?'plan':zPlanu(x,B).sets.map(s=>(s.w??'')+'x'+s.r).join(' '))}).join('; ');if(j!==ma)zl.push(t+': '+j)}
     ok(!zl.length,'drugi plan: nogi, martwy ciąg rumuński, plank '+zl.join(' | '))}
+  { // trzeci plan, hantle: goła liczba bliska ciężarowi i daleka od powtórzeń to ciężar, a gdy pasuje jedno i drugie, lista pyta („?” i drugie odczytanie)
+    const PC=[['Wyciskanie hantli na skosie',4,26,10],['Uginanie ramion z hantlami',3,14,10],['Prostowanie ramion na wyciągu',3,25,12],['Wznosy bokiem',4,8,15],['Podciąganie na drążku',3,null,8]].map(([name,s,w,r])=>({name,s,w,r})),zl=[],D=`
+hantle na skosie ostatnia 28 => 26x10 26x10 26x10 28x10
+hantle na skosie ostatnia seria 24 => 26x10 26x10 26x10 24x10
+hantle na skosie ostatnia dwadzieścia osiem => 26x10 26x10 26x10 28x10
+hantle na skosie ostatnia seria cięższa, 28 => 26x10 26x10 26x10 28x10
+hantle na skosie w ostatniej wziąłem 28 => 26x10 26x10 26x10 28x10
+hantle na skosie druga 28, trzecia 30, czwarta 24 => 26x10 28x10 30x10 24x10
+hantle na skosie dwie ostatnie 28 => 26x10 26x10 28x10 28x10
+hantle na skosie dwie ostatnie 28 i 30 => 26x10 26x10 28x10 30x10
+hantle na skosie jeszcze jedna seria 28 => 26x10 26x10 26x10 26x10 28x10
+hantle na skosie 26 26 28 28 => 26x10 26x10 28x10 28x10
+hantle na skosie ostatnia 28 8 => 26x10 26x10 26x10 28x8
+hantle na skosie ostatnia 28, 8 powtórzeń => 26x10 26x10 26x10 28x8
+hantle na skosie ostatnia 28 po 8 => 26x10 26x10 26x10 28x8
+hantle na skosie ostatnia 28 razy 6 => 26x10 26x10 26x10 28x6
+hantle na skosie ostatnia 8 => 26x10 26x10 26x10 26x8
+hantle na skosie ostatnia 15 => 26x10 26x10 26x10 26x15
+hantle na skosie ostatnia 28 powtórzeń => 26x10 26x10 26x10 26x28
+hantle na skosie dwie ostatnie 9 i 8 => 26x10 26x10 26x9 26x8
+triceps na wyciągu pierwsze dwie 12, 11 => 25x12 25x11 25x12
+triceps na wyciągu ostatnia 20 => 25x12 25x12 20x12 ? 25x12 25x12 25x20
+biceps hantlami ostatnia 12 => 14x10 14x10 14x12 ? 14x10 14x10 12x10
+biceps hantlami ostatnia 16 => 14x10 14x10 16x10 ? 14x10 14x10 14x16
+biceps hantlami ostatnia 8 => 14x10 14x10 14x8
+biceps hantlami ostatnia 12 powtórzeń => 14x10 14x10 14x12
+biceps hantlami 10 9 8 => 14x10 14x9 14x8
+biceps hantlami 14 12 10 => 14x14 14x12 14x10 ? 14x12 14x10
+wznosy ostatnia 10 => 8x15 8x15 8x15 8x10
+wznosy 8 15,15,12 => 8x15 8x15 8x12
+podciąganie ostatnia 10 => x8 x8 x10`.trim().split('\n').map(l=>l.split(' => ')),op=S=>S.map(s=>(s.w??'')+'x'+s.r).join(' ');
+    for(const[t,ma]of D){const o=trZ('cały plan, tylko '+t,{plan:PC}),x=o.ex[0],p=x&&PC.find(q=>q.name===x.name),z=p&&zPlanu(x,Array.from({length:p.s},()=>({w:p.w,r:p.r}))),j=z?op(z.sets)+(z.alt?' ? '+op(z.alt):''):'nic';if(o.ex.length!==1||o.pom.length||j!==ma)zl.push(t+': '+j)}
+    ok(!zl.length,`hantle: kilogramy czy powtórzenia, ${D.length-zl.length} z ${D.length} `+zl.join(' | '));
+    const zw=[['hantle na skosie 4x10 26, ostatnia 28','26x10 26x10 26x10 28x10'],['hantle na skosie 26 na 10, ostatnia 28','26x10 28x10'],['hantle na skosie 4x10 26, ostatnia 8','26x10 26x10 26x10 26x8'],['ława 3x8 80, dwie ostatnie 7 i 6','80x8 80x7 80x6']].map(([t,ma])=>[t,ma,op(trZ(t,{plan:PC}).ex[0].sets)]).filter(([,ma,j])=>j!==ma);ok(!zw.length,'to samo w zwykłym zdaniu, bez planu '+zw.join(' | '))}
   {const zl=[];for(const t of['jak w kilo 5 mniej, reszta jak w planie','Biceps pięć kilo mniej. zgodnie bez ostatniej serii. Reszta Triceps planem., reszta jak w planie'])try{trZ(t,{plan:PL})}catch(e){zl.push(t+': '+e.message)}ok(!zl.length,'różnica przy nazwie, której nie ma: bez wywrotki '+zl.join())}
   ok(!trZ('dzień dobry, wszystko jak w planie',{plan:PL}).ex.length&&trZ('dzień dobry 3x10 60',{plan:PL}).ex.length===1,'„dzień dobry” na początku to powitanie, a z liczbami ćwiczenie');
   const bez=['ława 8 8 7','ława ostatnia seria 7','ława 85','ława 5x5 100, wiosło 4x8 80, wszystko weszło','ława jak w planie, wiosło 65'].filter(t=>trZ(t,{plan:PL}).reszta||trZ(t,{plan:PL}).ex.some(x=>x.rp));ok(!bez.length,'bez „jak w planie” dla całego treningu nic się nie dopowiada '+bez.join(' | '))}
@@ -174,6 +208,8 @@ const otworz=async(w=390,h=844)=>{const c=await b.newContext({viewport:{width:w,
   await mow('cały plan zrobiony|, tylko ława ostatnia 7|, bez wznosów');ok(/80 × 7, 7, 7 Reszta jak w planie/.test(await op(LA))&&await op(WZ)===''&&/Bez: Wznosy/.test(await txt('.tr-bez')),'różnice po kolei, z oddechem między nimi: '+await op(LA));
   await mow('jak w planie|, tylko ława 85|, ława było 82,5');ok(/82,5 × 7, 7, 7 Poprawione, było 85/.test(await op(LA)),'poprawka głosem działa dalej: '+await op(LA));
   await mow('jak w planie, tylko wznosy 10');ok(/8 × 10, 10, 10, 10/.test(await op(WZ))&&/Raczej 10 × 14, 14, 14, 14/.test(await op(WZ))&&/Sprawdź: Wznosy/.test(await txt('.tr-uw')),'jedna liczba, która może być ciężarem: pyta: '+await op(WZ));await tap('#tzl [data-o]');ok(/^Wznosy bokiem 10 × 14, 14, 14, 14/.test(await op(WZ)),'jedno stuknięcie zmienia ją na ciężar: '+await op(WZ));
+  await mow('jak w planie, tylko biceps ostatnia 25');ok(/30 × 11, 11 · 25 × 11/.test(await op(BI))&&!/Raczej/.test(await op(BI))&&!/Sprawdź/.test(await txt('.tr-uw')),'liczba bliska ciężarowi to kilogramy, bez pytania: '+await op(BI));
+  await mow('jak w planie, tylko triceps ostatnia 20');ok(/20 × 12/.test(await op(TR))&&/Raczej 25 × 12, 12, 20/.test(await op(TR))&&/Sprawdź: Prostowanie/.test(await txt('.tr-uw')),'może być jedno i drugie: pyta: '+await op(TR));await tap('#tzl [data-o]');ok(/25 × 12, 12, 20/.test(await op(TR)),'jedno stuknięcie zmienia na powtórzenia: '+await op(TR));
   await mow('jak w planie, tylko ława słabo');ok(/80 × 7, 7, 7/.test(await op(LA))&&/nie wiem, co było inaczej/.test(await op(LA))&&/Sprawdź: Wyciskanie/.test(await txt('.tr-uw')),'różnica bez liczby: prosi o sprawdzenie: '+await op(LA));await zdj('z-planu-sprawdz');
   await mow('jak ostatnio, tylko ława 82,5');ok(/82,5 × 6, 6, 6 Serie i powtórzenia z ostatniego razu/.test(await op(LA))&&/60 × 9, 9, 9 Jak ostatnio/.test(await op(WI)),'„jak ostatnio”: '+await op(LA));
   await mow('ława 8 8 6');ok(/dopisz, żeby się zapisało/.test(await op(LA)),'bez „jak w planie” ciężaru nikt nie zgaduje: '+await op(LA));await c.close()}

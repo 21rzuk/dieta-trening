@@ -1201,6 +1201,7 @@ function ilosc(w,T,J){
 function inne(w,c,gr,J,dwa,sk){const drugi=/ (such|surow)/.test(c.n)?/ (ugotowan|pieczon)/:/ (such|surow)/,o=[];let st;const rozne=x=>x.f!==c.f&&!o.includes(x.f)&&Math.abs(x.f.kcal-c.f.kcal)>.1*c.f.kcal&&(gr||!c.stan||!drugi.test(x.n)); // bez gramów porcja jest z talerza, więc tyle samo suchego ryżu to byłoby trzy razy za dużo
   if(dwa)o.push(dwa.f);
   if(gr&&c.stan){const x=(J.rody.get(rodzaj(c.n))||[]).find(x=>drugi.test(x.n));if(x&&rozne(x))o.push(st=x.f)}
+  if(c.n==='mieso garmazeryjne'&&w.o.ile<2)for(const n of['piers z kurczaka pieczona','kotlet schabowy panierowany'])if(J.naz.get(n))o.push(J.naz.get(n).f); // samo „mięso” to raczej coś z tego niż inne mielone
   for(const x of[...w.o.wsz].sort((a,b)=>b.p-a.p))if(o.length<2&&x.p>w.o.p-.4&&rozne(x.c))o.push(x.c.f);
   return o.map(o=>({name:o.name,kcal:o.kcal,p:o.p,f:o.f,c:o.c,...o===st?{st:1}:{},...sk?{sk:sk(o)}:{}}))}
 /* Lista ze zdania mówi, co sprawdzić (x.spr), tylko tam, gdzie pomyłka zmieniłaby co najmniej PYT kcal albo jedna rzecz ma ich ponad 800 (cała pizza zwykle tyle ma, więc o nią nie pyta, a powiedziana dokładka się nie liczy: pod nazwą stoi „z dokładką”); x.alt: czym zamienić jednym stuknięciem, x.ile: inne ilości, gdy ta jest zgadnięta („opakowanie fety”). Resztę da się zmienić po stuknięciu w nazwę.

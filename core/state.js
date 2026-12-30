@@ -28,7 +28,7 @@ export const day=(k,make)=>S.days[k]||(make?(S.days[k]={id:k,items:[]}):{items:[
 /* Dzień, który teraz trwa. Do 4 rano to jeszcze miniony: kto przed snem wpisuje, co było do jedzenia, albo je po północy, mówi o dniu, który się kończy, a nie o tym, który dopiero się zaczął.
    Od razu nowy, gdy po północy ktoś już coś w nim wpisał (kopia na jutro zrobiona wieczorem go nie zaczyna) albo gdy nie ma żadnych dawniejszych wpisów.
    Od trzeciej także wtedy, gdy w minionym stoi już kolacja, a po północy nic do niego nie doszło: tak wpisuje śniadanie ktoś, kto właśnie wstał do pracy. */
-export const trwaD=()=>{const t=today(),w=shift(t,-1),h=new Date().getHours(),L=day(w).items,noc=L=>L.some(i=>!(parseInt(String(i.id).slice(0,8),36)<+pd(t)));
+export const trwaD=()=>{const t=today(),w=shift(t,-1),h=new Date().getHours(),L=day(w).items,noc=L=>L.some(i=>{const u=parseInt(String(i.id).slice(0,8),36);return!(u>1e12&&u<+pd(t))}); // noc: wpis po północy, bo id zaczyna się od chwili wpisu (uid)
   return h>3||noc(day(t).items)||h===3&&!noc(L)&&L.some(i=>i.meal===2)||!Object.keys(S.days).some(k=>k<t&&S.days[k].items.length)&&!Object.values(S.workouts).some(x=>x.date<t)?t:w};
 /* Czy o tej godzinie pora na kolację. O 17 zwykle jeszcze obiad, chyba że ktoś o 17 wpisuje już raczej kolację albo obiadu nie jada (28 dni; godzinę wpisu mówi początek id z uid). */
 export const naKolacje=h=>{if(h!==17)return h>17;let o=0,k=0,n=0,b=0;const t=dk(new Date()),od=dk(new Date(Date.now()-28*864e5));

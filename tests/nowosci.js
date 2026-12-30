@@ -44,6 +44,8 @@ await q.ctx.close();
 // przycisk w komunikacie prowadzi prosto do listy; same poprawki błędów (nic nowego do pokazania) mówią tylko, która to wersja
 q=await otworz(dane(),{...STARA,'fit.nowe':[...new Set(NOWE.map(x=>x.v))].sort((a,b)=>nr(b)-nr(a))[1]});await q.p.waitForTimeout(500);await q.tap('#toast button');ok(/^co nowego$/i.test(await q.tx('#sheet h2'))&&(await q.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent)))[0]==='Nowe'&&await q.n('.ib.kro')===0&&await q.p.locator('#toast').isHidden(),'„Co nowego” w komunikacie otwiera listę z „Nowe” na górze');await q.ctx.close();
 q=await otworz(dane(),{'fit.ver':'1.24.0','fit.nowe':VER});ok(/Wpisy są na miejscu/.test(await q.tx('#toast'))&&await q.p.locator('#toast button').isHidden()&&await q.n('.ib.kro')===0,'wersja bez nowości: sam komunikat, bez kropki');await q.ctx.close();
+// kilka wersji z nowościami jednego dnia: przycisk „Co nowego” raz, potem sam numer; kropka przy każdej
+q=await otworz(dane(),STARA);{const t1=await q.n('#toast.on');await q.p.evaluate(()=>localStorage.setItem('fit.verpl','1.24.0'));await q.p.reload();await q.p.waitForSelector('nav [data-t]');await q.p.waitForTimeout(500);ok(t1===1&&/Wpisy są na miejscu/.test(await q.tx('#toast'))&&await q.p.locator('#toast button').isHidden()&&await q.n('.ib.kro')===1,'druga aktualizacja tego samego dnia: sam numer i kropka')}await q.ctx.close();
 // nowa osoba: dla niej nowe jest wszystko, więc bez kropki
 q=await otworz('',{});ok(await q.ls('fit.nowe')===VER&&await q.n('.ib.kro')===0,'pierwsze uruchomienie: nic nie jest „nowe”');await q.ctx.close();
 // w trakcie treningu

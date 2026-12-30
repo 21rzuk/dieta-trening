@@ -1,2 +1,2 @@
 # Co puścić na silniku Safari: „wszystkie” albo nazwy testów, „wszystkie -nazwa” pomija test, „tester:ekrany:nowa” puszcza testera (docs/testy.md). Zmiana tego pliku na gałęzi testera uruchamia bieg.
-proba-dwa
+bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11 tester:dwa-razy ptaszek-tempo ptaszek-tempo ptaszek-tempo

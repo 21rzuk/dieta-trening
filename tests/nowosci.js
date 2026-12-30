@@ -43,7 +43,9 @@ await q.ctx.close();
 
 // przycisk w komunikacie prowadzi prosto do listy; same poprawki błędów (nic nowego do pokazania) mówią tylko, która to wersja
 q=await otworz(dane(),{...STARA,'fit.nowe':[...new Set(NOWE.map(x=>x.v))].sort((a,b)=>nr(b)-nr(a))[1]});await q.p.waitForTimeout(500);await q.tap('#toast button');ok(/^co nowego$/i.test(await q.tx('#sheet h2'))&&(await q.p.$$eval('#sheet .fh',L=>L.map(e=>e.textContent)))[0]==='Nowe'&&await q.n('.ib.kro')===0&&await q.p.locator('#toast').isHidden(),'„Co nowego” w komunikacie otwiera listę z „Nowe” na górze');await q.ctx.close();
-q=await otworz(dane(),{'fit.ver':'1.24.0','fit.nowe':VER});ok(/Wpisy są na miejscu/.test(await q.tx('#toast'))&&await q.p.locator('#toast button').isHidden()&&await q.n('.ib.kro')===0,'wersja bez nowości: sam komunikat, bez kropki');await q.ctx.close();
+q=await otworz(dane(),{'fit.ver':'1.24.0','fit.nowe':VER});ok(!await q.n('#toast.on')&&await q.n('.ib.kro')===0,'wersja bez nowości: ani komunikatu, ani kropki');await q.ctx.close();
+// kilka wersji z nowościami jednego dnia: komunikat raz, kropka przy każdej
+q=await otworz(dane(),STARA);{const t1=await q.n('#toast.on');await q.p.evaluate(()=>localStorage.setItem('fit.verpl','1.24.0'));await q.p.reload();await q.p.waitForSelector('nav [data-t]');await q.p.waitForTimeout(500);ok(t1===1&&!await q.n('#toast.on')&&await q.n('.ib.kro')===1,'druga aktualizacja tego samego dnia: tylko kropka')}await q.ctx.close();
 // nowa osoba: dla niej nowe jest wszystko, więc bez kropki
 q=await otworz('',{});ok(await q.ls('fit.nowe')===VER&&await q.n('.ib.kro')===0,'pierwsze uruchomienie: nic nie jest „nowe”');await q.ctx.close();
 // w trakcie treningu
@@ -96,6 +98,6 @@ const ED=EN.filter(x=>x.k!=='sedzia');await q.tap('#sheet [data-a=nwGo]');for(le
 // angielska kopia stoi na swoim numerze, więc zmiana języka to nie aktualizacja: bez komunikatu i bez nowej kopii „przed aktualizacją”, a takich kopii są tylko trzy
 {const VE=(fs.readFileSync(__dirname+'/../en/ui/app-en.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],q=await otworz(dane(),{'fit.ver':VE,'fit.nowe':VER}),kop=()=>q.p.evaluate(v=>import(new URL('platform/store.js?v='+v,location.origin+'/')).then(m=>m.beforeUpdate()).then(L=>L.map(x=>x.ver).join()),VER);
  const jezyk=async en=>{await q.tap('.ib[data-a=settings]');await q.tap('#sheet [data-a=settings][data-s=info]');await q.tap('#sheet [data-a=lang]');await q.p.waitForURL(u=>/\/en\/$/.test(u.pathname)===en);await q.p.waitForSelector('nav [data-t]');await q.p.waitForTimeout(500);return await q.p.locator('#toast.on').count()?q.tx('#toast'):''};
- const t0=await q.tx('#toast'),k0=await kop(),e=await jezyk(true),p=await jezyk(false),k1=await kop();ok(t0.includes('Masz teraz Szlif '+VER)&&k0===VE&&!e&&!p&&k1===VE,`po aktualizacji z ${VE} jedna kopia, a po angielsku i z powrotem ani komunikatu, ani nowej kopii: ${[k0,e,p,k1].join(' | ')}`);await q.ctx.close()}
+ const k0=await kop(),e=await jezyk(true),p=await jezyk(false),k1=await kop();ok(!await q.n('#toast.on')&&k0===VE&&!e&&!p&&k1===VE,`po aktualizacji z ${VE} jedna kopia, a po angielsku i z powrotem ani komunikatu, ani nowej kopii: ${[k0,e,p,k1].join(' | ')}`);await q.ctx.close()}
 ok(!errs.length,'bez błędów na stronie'+(errs.length?': '+errs.join(' | '):''));
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

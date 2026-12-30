@@ -65,7 +65,7 @@ Strona i kod idą zawsze z pamięci telefonu, bez pytania serwera. Nowa wersja d
 
 1. Przeglądarka pobiera nowy `sw.js`, a on komplet plików. Gdy czegoś brakuje, zostaje poprzednia wersja i następna próba.
 2. Aplikacja sprawdza numer po otwarciu i po powrocie na ekran (`upCheck` w `ui/app.js`).
-3. Gdy nikt jeszcze niczego nie dotknął, strona odświeża się sama. W trakcie treningu, pisania albo z otwartym arkuszem czeka, a na dole jest „Odśwież”.
+3. Gdy nikt jeszcze niczego nie dotknął, strona odświeża się sama. W trakcie treningu, pisania, z otwartym arkuszem i po dotknięciu ekranu czeka po cichu i wchodzi przy następnym powrocie do Szlifu. Pasek „Nowa wersja gotowa” z „Odśwież” pokazuje się tylko wtedy, gdy samo odświeżenie raz nic nie dało.
 
 Po wydaniu wersji pierwsze otwarcie pokazuje więc przez chwilę poprzednią.
 

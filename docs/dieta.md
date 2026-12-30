@@ -58,6 +58,8 @@ Każdy ekran ma trzy strefy: u góry stan dnia, w środku to, co już wpisane, a
 
 Wszystko inne (pytanie o święta, zaczęte zakupy, kopia, przegląd celu, nowa lista zakupów) czeka w jednej kolejce `dodatek`. Na pulpicie jest z niej najwyżej jedna zakładka, reszta pojawia się, gdy ta zniknie.
 
+Z przodu, bez prośby, staje z tej kolejki najwyżej jedna rzecz dziennie: basen, kopia, cel albo nowa lista zakupów. Kto ją pominie, zobaczy ją z przodu znowu po trzech dniach, a do tego czasu czeka cicho jako zakładka i nie zasłania następnych (`wolnoZ`, `fit.zacz`). Poza limitem stoją pytanie o wczorajszy stół, zaczęta lista zakupów i waga u kogoś, kto waży się co rano. Komunikat „Co nowego” pokazuje się najwyżej raz dziennie i tylko wtedy, gdy jest co pokazać. Każda nowa podpowiedź, karta albo pytanie, o które nikt nie prosił, ma przejść przez ten limit. Pilnuje tego `tests/zaczepki.js`.
+
 Ekran zagracał się dlatego, że każda nowa funkcja dostawała na nim stałe miejsce. Dlatego nowa rzecz na dziś staje w kolejce, a nie jako kolejna karta, a `tests/budzet.js` ma dla każdego ekranu limit przycisków i słów. Gdy test nie przechodzi, najpierw coś z tego ekranu zdjąć; limit podnosić tylko z powodem wpisanym obok.
 
 Trening, basen i zaległy plan są tylko w Treningu. Układ sprawdza `tests/pulpit.js`.

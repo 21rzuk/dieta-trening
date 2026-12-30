@@ -1,2 +1,2 @@
 # Co puścić na silniku Safari: „wszystkie” albo nazwy testów. „wszystkie -nazwa” pomija test. Zmiana tego pliku na gałęzi testera uruchamia bieg.
-proba menu trening-zdaniem klawiatura pulpit serie etykieta piec plyty podaj powitanie walkthrough zaczepki zajeta-strona ptaszek-tempo duza-czcionka aktualizacja
+proba menu trening-zdaniem pulpit serie etykieta plyty walkthrough zaczepki duza-czcionka klawiatura podaj

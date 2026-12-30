@@ -4,7 +4,7 @@ let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 const p2=n=>String(n).padStart(2,'0'),D=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`};
 const L='Wyciskanie sztangi na ławce',W={},tr=(n,w,r,name='Push',ex=[])=>{W['w'+n]={id:'w'+n,date:D(-n),start:Date.now()-n*864e5-36e5,end:Date.now()-n*864e5,name,ex:[{name:L,sets:[1,2,3].map(()=>({w:String(w),r:String(r),done:true}))},...ex]}};
-tr(92,72.5,7);tr(60,75,7);tr(30,77.5,7);tr(3,80,7);tr(5,70,6,'Hotel',[{name:'Plank',reps:'30-45',sets:[{w:'',r:'40',done:true},{w:'',r:'35',done:true},{w:'',r:'30'}]}]);
+tr(92,72.5,7);tr(60,75,7);tr(30,77.5,7);for(const n of[14,12,10])tr(n,80,6);tr(3,80,7); /* pięć ostatnich leży na liście, więc „30 dni temu” ma własne zdanie */ tr(5,70,6,'Hotel',[{name:'Plank',reps:'30-45',sets:[{w:'',r:'40',done:true},{w:'',r:'35',done:true},{w:'',r:'30'}]}]);
 const it=(id,meal,name,g,kcal)=>({id,meal,name,g,kcal,p:5,f:5,c:5});
 const S={settings:{kcal:2300,promo:0,ob:1},days:{[D(0)]:{id:D(0),items:[it('a',0,'Skyr',150,96),it('b',0,'Banan',120,107),it('c',0,'Owsianka',60,220)]}},foods:{},favs:{},workouts:W,routines:{r:{id:'r',name:'Push',ex:[{name:L,sets:3,reps:'6-8'}]}},savedAt:Date.now()};
 (async()=>{
@@ -30,7 +30,7 @@ await p.evaluate(async()=>{const V=document.querySelector('script[src*="app.js"]
  const w=await wg();ok(w[D(-1)]===84.1&&!w[D(0)],'waga z wczoraj poprawiona na wczoraj, dziś bez zmian: '+JSON.stringify(w)+' '+await tx('#toast'));await zdj('waga2');await tap('#toast button');ok((await wg())[D(-1)]===80.1,'„Cofnij” oddaje starą');}
 /* siła */
 await tap('#nav [data-t=trening]');await tap('#v [data-a=prog]');await p.waitForSelector('.dwn');ok(/^Trzy miesiące temu 72,5 kg, teraz 80 kg$/.test(await tx('.dwn')),'siła: '+await tx('.dwn'));await zdj('sila');
-await p.locator('#rfd').selectOption(D(-30));await tap('[data-a=recFrom]');ok(/^Miesiąc temu 77,5/.test(await tx('.dwn')),'„Licz rekord od” odcina starsze: '+await tx('.dwn'));await tap('#sheet .top [data-a=close]');
+await tap('#sheet details.chg:last-of-type summary');await p.locator('#rfd').selectOption(D(-30));await tap('[data-a=recFrom]');ok(/^Miesiąc temu 77,5/.test(await tx('.dwn')),'„Licz rekord od” odcina starsze: '+await tx('.dwn'));await tap('#sheet .top [data-a=close]');
 /* jeszcze raz */
 await tap('[data-a=showW][data-id=w3]');ok(!await ile('[data-a=jeszcze]'),'trening z planu: bez „Zrób jeszcze raz”, ma swój „Start”');await tap('#sheet .top [data-a=close]');
 await tap('[data-a=showW][data-id=w5]');await zdj('raz');await tap('[data-a=jeszcze]');const w=await p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']||'{}').workouts||{}).find(w=>!w.end)).catch(()=>null)||await p.evaluate(async()=>{const V=document.querySelector('script[src*="app.js"]').src.split('?')[1],{S}=await import('/core/state.js?'+V);return Object.values(S.workouts).find(w=>!w.end)});

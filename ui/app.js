@@ -1,7 +1,7 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
 import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid} from '../core/util.js?v=1.58.0';
-import {MEALS,S,active,adopt,blank,day,fixS,kolej,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.58.0';
+import {MEALS,S,active,blank,day,fixS,kolej,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.58.0';
 import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,names,offFood,prepFor,prepLine,recents,short,unitsOf} from '../core/foods.js?v=1.58.0';
 import {naRaz,regula,typG} from '../core/miary.js?v=1.58.0';
 import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.58.0';
@@ -36,18 +36,20 @@ import {calyDzien,karta,kartaInit,nastepnyPosilek,poprawki,popraw,wpiszProp,zest
 import {gdzieS,koniec as stoK,pasek as stoP,reczne,rusz as stoR,startB,stoperInit,trzyma as stoT,zgas as stoX} from './stoper.js?v=1.58.0';
 import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.58.0';
 import {polacz,toKopia} from '../core/kopia.js?v=1.58.0';
-import {NATIVE,beforeUpdate,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.58.0';
+import {NATIVE,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.58.0';
 /* Rzadkie części wczytują się po stuknięciu, które ich potrzebuje, a nazwy stąd dostają wartość dopiero wtedy. Dzięki temu przy otwarciu jest o połowę mniej kodu.
-   Kto sięga po taką nazwę w nowym miejscu, zaczyna od rozum().then(…), aparat(), histor() albo zKes(…). Bez internetu działa tak samo: wszystkie pliki trzyma sw.js. */
+   Kto sięga po taką nazwę w nowym miejscu, zaczyna od rozum().then(…), aparat(), ustU() albo zKes(…). Bez internetu działa tak samo: wszystkie pliki trzyma sw.js. */
 const taSama=m=>{if(m.VER!==VER)throw Error('część z wersji '+m.VER);return m}; // na serwerze może już leżeć nowsza: dwóch wersji nie wolno mieszać, bo każda miałaby własne dane
-const potem=(plik,wez)=>{let p=null;const ja=()=>{if(p)return p;const wolno=setTimeout(()=>toast('Wolna sieć, jeszcze wczytuję'),4000);return p=plik().then(m=>wez(taSama(m))).finally(()=>clearTimeout(wolno)).catch(e=>{p=null;if(up.v)toast('Jest nowa wersja. Odśwież i spróbuj jeszcze raz',upGo,'Odśwież');else toast('Nie wczytała się część Szlifu. Sprawdź internet',()=>ja().then(()=>$('#fl')?flist():toast('Już jest, stuknij jeszcze raz'),()=>{}),'Spróbuj ponownie');throw e})};return ja};
-let DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,slysze,niePokarm,rzadka,zwykle1,planZ,baza,robota,gotowe,wTle,slowoZ,szukaj,TZ;
-let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.58.0'),m=>{({DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,slysze,niePokarm,rzadka,zwykle1,planZ,baza,robota,gotowe,wTle,slowoZ,szukaj,TZ}=m);const D0=dzienZ;dzienZ=(t,p)=>{const D=D0(t,p);return D&&S.settings.ds===0?D.map(d=>d.m===4?{...d,m:3}:d):D};ROZ=1}); // wpisane i podyktowane zdania; ROZ: już są. Kto wyłączył drugie śniadanie, ma je w przekąskach
+const potem=(plik,wez)=>{let p=null;const ja=()=>{if(p)return p;const wolno=setTimeout(()=>toast('Wolna sieć, jeszcze wczytuję'),4000);return p=plik().then(m=>wez(taSama(m))).finally(()=>clearTimeout(wolno)).catch(e=>{p=null;if(up.v)toast('Jest nowa wersja. Odśwież i spróbuj jeszcze raz',upGo,'Odśwież');else toast('Nie wczytała się część Szlifu. Sprawdź internet',()=>ja().then(()=>$('#fl')?flist():zpRusz&&$('#zpt')?zpRusz():toast('Już jest, stuknij jeszcze raz'),()=>{}),'Spróbuj ponownie');throw e})};return ja};
+let DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,slysze,niePokarm,rzadka,zwykle1,baza,robota,gotowe,wTle,slowoZ,szukaj,TZ;
+let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.58.0'),m=>{({DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,slysze,niePokarm,rzadka,zwykle1,baza,robota,gotowe,wTle,slowoZ,szukaj,TZ}=m);const D0=dzienZ;dzienZ=(t,p)=>{const D=D0(t,p);return D&&S.settings.ds===0?D.map(d=>d.m===4?{...d,m:3}:d):D};ROZ=1}); // wpisane i podyktowane zdania; ROZ: już są. Kto wyłączył drugie śniadanie, ma je w przekąskach
 let dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO;
 const aparat=potem(()=>import('./aparat.js?v=1.58.0'),m=>{({dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
-let ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj;
 const kodQr=potem(()=>import('../core/qr.js?v=1.58.0'),m=>m.qr); // rysowanie kodu do „Podaj”
-const histor=potem(()=>import('../core/historia.js?v=1.58.0'),m=>{({ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj}=m)});
+const dajU=m=>{m.init({IC,INFO,LIM,ZDR,close,esc,gone,hm,naDzis:()=>{cur=today()},naTrening:()=>{tab='trening'},render,sheet,toast,up,upCheck,uwAdr,verCard,zA});Object.assign(A,m.akcje)}; // część z własnymi akcjami dostaje to, czego używa z tego pliku
+let zpRusz,zpWpis;const planT=potem(()=>import('./plan-tekst.js?v=1.58.0'),m=>{({zpRusz,zpWpis}=m);dajU(m)}); // „Nowy plan” z jednego zdania albo notatek
+let hsPlik,hsWpis;const histU=potem(()=>import('./historia.js?v=1.58.0'),m=>{({hsPlik,hsWpis}=m);dajU(m)}); // historia z Hevy, Strong i FitNotes
+let SET;const ustU=potem(()=>import('./ustawienia.js?v=1.58.0'),m=>{SET=m.SET;dajU(m)}); // sekcje Ustawień
 let wykW,tydzHtml,dlaczego;const liczby=potem(()=>import('./liczby.js?v=1.58.0'),m=>{({wykW,tydzHtml,dlaczego}=m)}); // wykres wagi, „Tydzień”, siła a jedzenie
 let GRUPY,NOWE,nowsze;const nowosci=potem(()=>import('../core/nowosci.js?v=1.58.0'),m=>{({GRUPY,NOWE,nowsze}=m)}); // „Co nowego”: po aktualizacji i na życzenie
 let zegar,stos;const zegM=potem(()=>import('./ruch-zegar.js?v=1.58.0'),m=>{({zegar}=m)}),stosM=potem(()=>import('./ruch-stos.js?v=1.58.0'),m=>{({stos}=m)}); // przerwa na cały ekran i krążki po treningu
@@ -544,18 +546,18 @@ const NWG={
   piec(x){return NWG.menu(x)},
   rece(){const r=rutyny().find(r=>r.ex.some(e=>naReke(e.name)));klI=null;trSel=r?r.id:null;tab='trening';render();scrollTo(0,0);if(r&&$('.klk')){klI=klPl().ex.findIndex(e=>naReke(e.name));klRys()}return'#v .klk.on'},
   superseria(){NWG.ruchomy();return $('#v .klk.on [data-a=ssX]')?'#v .klk.on [data-a=ssX]':'#v .klk.on [data-a=ssOt]'},
-  historia(){SET.dane();return'#sheet [data-a=hsNew]'},
-  jezyk(){SET.info();return'#sheet [data-a=lang]'},
+  async historia(){await ustU();SET.dane();return'#sheet [data-a=hsNew]'},
+  async jezyk(){await ustU();SET.info();return'#sheet [data-a=lang]'},
   uwagi(){A.settings();return'#sheet .uwr'},
   // tylko po polsku (POLSKIE w core/nowosci.js)
   przenies(){tab='dieta';cur=today();render();const i=day(cur).items[0];if(i)A.editItem({id:i.id,juz:1});return'#sheet .prz'},
   wagadn(){tab='dieta';cur=shift(today(),-1);dkS='waga';render();return'#v .dk'},
   partie(){NWG.trening();return'#v [data-a=seriePt]'},
   sciagnij(){nwDod();return'#sheet .top'},
-  drugie(){SET.dieta();return'#sheet [data-a=dsT]'},
+  async drugie(){await ustU();SET.dieta();return'#sheet [data-a=dsT]'},
   przepis(){nwDod();return'#q'},
   tytul(){nwDod();return'#sheet h2'},
-  slady(){SET.slady();return'#sheet [data-a=slady]'},
+  async slady(){await ustU();SET.slady();return'#sheet [data-a=slady]'},
   zwin(){return NWG.pulpit()+' [aria-pressed=true]'},
   paragon(){nwSk('paragon');return'#sheet label.btn'},
   mow(){return nwDk('#v [data-a=mow]')},
@@ -1105,70 +1107,7 @@ const klOt=t=>{exE=null;exCz='';sheet(t,`<div id="klw"></div>`+exPick('Dodaj','k
 const klStan=()=>{const x=klPl(),g=$('#klg');if(!g||!x)return;g.innerHTML=klZa!=null?'':`<button class="btn" data-a="klKon"${x.ex.length?'':' disabled'}>${npl?'Dalej':'Gotowe'}${x.ex.length?' · '+pl(x.ex.length,'ćwiczenie','ćwiczenia','ćwiczeń'):''}</button>`;$('#klw').innerHTML=npl&&x.ex.length?`<p class="klw">${x.ex.map(e=>esc(label(e.name))).join(' · ')}</p>`:''};
 let klZa=null; // numer zamienianego klocka albo null, gdy lista dokłada
 
-/* ---------- plan z tekstu ----------
-   „Nowy plan”: jedno pole na zdanie z mikrofonu albo wklejone notatki, także kilka dni naraz. Czyta je core/plan-zdanie.js w telefonie, bez sieci,
-   a pod polem od razu stoją gotowe dni. Poprawki (zp.fix) trzymają się ćwiczenia, więc zostają, gdy tekst rośnie dalej (dyktowanie). */
-let zp=null;
-const ZPR=['5-8','8-12','12-15','max'];
-const zpF=k=>zp.fix[k]||(zp.fix[k]={}),zpE=k=>zp.dni.flatMap(d=>d.ex).find(e=>e.k===k),zpKeep=()=>{const y=$('#sheet').scrollTop;zpDraw();$('#sheet').scrollTop=y};
-const zpSek=t=>t.replace(/^(\d+)(?:-(\d+))? min$/,(m,a,b)=>(b||a)>10?m:a*60+(b?'-'+b*60:'')+' s'); // „plank 3x1 min” to 60 s
-function zpRead(){const o=planZ(zp.txt),ile={};zp.pom=o.pom;
-  zp.dni=o.dni.map((d,i)=>({k:i,name:zp.naz[i]??(d.name||(d.wd!=null?WDL[d.wd]:o.dni.length>1?'Trening '+String.fromCharCode(65+i%26):'Trening')),wd:i in zp.wd?zp.wd[i]:d.wd,
-    ex:d.ex.map(e=>{const b=i+'|'+nz(e.raw),k=b+'|'+(ile[b]=(ile[b]||0)+1),f=zp.fix[k]||{};
-      return{k,raw:e.raw,name:f.name??e.name,sure:f.name!=null||e.sure,alt:e.alt,s:f.s??e.s??3,r:f.r??(e.czas?zpSek(e.czas):e.r??'8-12'),bez:f.s==null&&f.r==null&&e.s==null&&e.r==null&&!e.czas,del:f.del}}).filter(e=>!e.del)})).filter(d=>d.ex.length)}
-function zpDraw(){const box=$('#zpl');if(!box)return;if(!ROZ)return void rozum().then(zpDraw,()=>{});zpRead();const D=zp.dni,L=D.flatMap(d=>d.ex),n=L.length,bez=L.filter(e=>e.bez).length;
-  if(!n){box.innerHTML=`<p class="cap" style="padding-left:0">${zp.txt.trim().length>3?'Nie widzę tu jeszcze ćwiczeń. Napisz nazwę i liczby, np. „ława 4x6”.':'Mikrofon jest na klawiaturze. Może być kilka dni naraz.'}</p><button class="btn sec2 wide" style="margin-top:6px" data-a="editR">Ułóż ręcznie</button>`;return}
-  box.innerHTML=(bez?`<p class="cap" style="padding:10px 0 0">${bez===n?'W tekście nie ma serii ani powtórzeń, wstawione jest':'Gdzie nie było liczb, wstawione jest'} 3 × 8–12.</p>`:'')+
-    D.map(d=>`<div class="zpd"><div class="zph"><input data-zn="${d.k}" value="${esc(d.name)}" maxlength="60" aria-label="Nazwa planu"><select data-zw="${d.k}" aria-label="Dzień tygodnia"><option value="">Bez dnia</option>${[1,2,3,4,5,6,0].map(w=>`<option value="${w}"${d.wd===w?' selected':''}>${WDL[w]}</option>`).join('')}</select></div><div class="card">${d.ex.map(zpRow).join('')}</div></div>`).join('')+
-    (zp.pom.length?`<p class="cap" style="padding-left:0">Pominięte: ${esc(zp.pom.map(x=>x.length>60?x.slice(0,60)+'…':x).join('; '))}</p>`:'')+
-    `<div class="btns sbar"><button class="btn" data-a="zpSave">Zapisz ${D.length>1?pl(D.length,'dzień','dni','dni')+' · ':''}${pl(n,'ćwiczenie','ćwiczenia','ćwiczeń')}</button></div>`}
-function zpRow(e){const on=zp.open===e.k,k=esc(e.k),R=ZPR.includes(e.r)?ZPR:[e.r,...ZPR];
-  return`<div class="zpx${on?' on':''}"><button class="row" data-a="zpOpen" data-k="${k}" aria-expanded="${on}"><div>${esc(e.name)}${e.sure?'':`<small>„${esc(e.raw)}”, sprawdź, czy o to chodzi</small>`}</div><b class="zpn">${esc(goalTxt(e.s,e.r))}</b></button>`+
-    (!e.sure&&e.alt.length&&!on?`<div class="chips zda"><button data-a="zpAlt" data-k="${k}" data-n="${esc(e.name)}">Tak</button>${e.alt.map(a=>`<button data-a="zpAlt" data-k="${k}" data-n="${esc(a)}">${esc(a)}</button>`).join('')}</div>`:'')+
-    (on?`<div class="zpe"><div class="szt"><label>Serie</label><button class="ib" data-a="zpSer" data-k="${k}" data-n="-1" aria-label="Mniej serii">−</button><b>${e.s}</b><button class="ib" data-a="zpSer" data-k="${k}" data-n="1" aria-label="Więcej serii">+</button></div><div class="chips" role="group" aria-label="Powtórzenia">${R.map(x=>`<button data-a="zpRep" data-k="${k}" data-n="${esc(x)}" aria-pressed="${x===e.r}">${esc(x.replace('-','–'))}</button>`).join('')}</div><label for="zpi">Ćwiczenie</label><input id="zpi" data-zx="${k}" list="exl" value="${esc(e.name)}" maxlength="80" autocomplete="off"><datalist id="exl">${EXLIB.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div class="btns" style="margin-top:10px"><button class="btn sec2" data-a="zpDel" data-k="${k}">Usuń</button><button class="btn" data-a="zpOpen" data-k="${k}">Gotowe</button></div></div>`:'')+`</div>`}
-function zpPole(t){const d=t.dataset; // pisanie w polach tego arkusza; true: pole było stąd
-  if(t.id==='zpt'){zp.txt=t.value;zpDraw()}
-  else if(d.zn!=null){zp.naz[d.zn]=t.value;zp.dni.find(x=>x.k===+d.zn).name=t.value}
-  else if(d.zw!=null){const w=t.value===''?null:+t.value;zp.wd[d.zw]=w;zp.dni.find(x=>x.k===+d.zw).wd=w}
-  else if(d.zx!=null){const n=t.value.trim();if(n){zpF(d.zx).name=n;zpE(d.zx).name=n;t.closest('.zpx').querySelector('.row>div').textContent=n}}
-  else return false;
-  return true}
-
-/* ---------- historia z innej aplikacji ----------
-   Plik CSV z Hevy, Strong albo FitNotes (core/historia.js): najpierw podsumowanie, jednostka, niepewne nazwy i plany do wzięcia, dopiero „Dodaj” coś zapisuje.
-   Tego, co już jest w dzienniku, ten kod nie zmienia: dochodzą tylko nowe treningi (id od „h”) i nowe plany, a „Cofnij wczytanie” usuwa dokładnie je. */
-let hs=null; // {P: wiersze, N: nazwy, lb: true, false albo null (nie wiadomo), open: rozwinięta nazwa, pl: {nazwa planu: czy brać}, all: czy lista rozwinięta}
-const hsZ=()=>{const na=Object.fromEntries(hs.N.map(e=>[e.raw,e.n]));hs.W=zbuduj(hs.P,{lb:!!hs.lb,na},S.workouts);const jest=new Set(Object.values(S.routines).map(x=>nz(x.name).trim()));hs.R=plany(hs.W.nowe).filter(x=>!jest.has(nz(x.name).trim()));hs.R.forEach(x=>{hs.pl[x.name]??=!jest.size})};
-const hsKeep=()=>{const y=$('#sheet').scrollTop;hsDraw();$('#sheet').scrollTop=y},hsE=k=>hs.N[+k];
-async function hsPlik(we){try{await histor();const P=czytaj(we),zn=new Set([...Object.values(S.workouts).flatMap(w=>w.ex.map(e=>e.name)),...Object.values(S.routines).flatMap(x=>x.ex.map(e=>e.name))]);
-    hs={P,N:nazwy(P,S.settings.imN||{},[...zn]),lb:P.jed?false:null,open:null,pl:{},all:false};hs.N.forEach(e=>{e.pyt=!e.sure});hsZ();hsShow();return true}
-  catch(e){const t=ZlyPlik&&e instanceof ZlyPlik?e.message:'Nie udało się odczytać tego pliku. Pobierz go jeszcze raz z tamtej aplikacji.',m=$('#hsm');if(m){m.textContent=t;m.classList.add('bad')}else toast(t);return false}}
-function hsShow(){sheet('Historia '+zA(hs.P.src),'<div id="hsb"></div>');hsDraw()}
-function hsRow(e,i){const on=hs.open===i,q=e.pyt&&!e.sure&&!on,b=(n,t)=>`<button data-a="hsAlt" data-i="${i}" data-n="${esc(n)}">${esc(t)}</button>`;
-  return`<div class="zpx${on?' on':''}"><button class="row" data-a="hsOpen" data-i="${i}" aria-expanded="${on}"><div>${esc(e.n)}<small>${e.n===e.raw?q?'w pliku osobno, podobne do: '+esc(e.alt[0]):'nazwa z pliku':`„${esc(e.raw)}”${q?', sprawdź, czy o to chodzi':''}`}</small></div><b class="zpn">${e.ile}×</b></button>`+
-    (q?`<div class="chips zda">${e.kol?b(e.raw,'Zostaw osobno')+b(e.alt[0],'Połącz'):b(e.n,'Tak')+e.alt.map(a=>b(a,a)).join('')+b(e.raw,'Zostaw nazwę z pliku')}</div>`:'')+
-    (on?`<div class="zpe"><label for="hsi">Ćwiczenie w Szlifie</label><input id="hsi" data-hn="${i}" list="exl" value="${esc(e.n)}" maxlength="80" autocomplete="off"><datalist id="exl">${EXLIB.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div class="btns" style="margin-top:10px"><button class="btn sec2" data-a="hsAlt" data-i="${i}" data-n="${esc(e.raw)}">Nazwa z pliku</button><button class="btn" data-a="hsOpen" data-i="${i}">Gotowe</button></div></div>`:'')+`</div>`}
-function hsDraw(){const box=$('#hsb');if(!box)return;const{P,N,W,R}=hs,n=W.nowe.length,rok=k=>dshort(k)+' '+k.slice(0,4);
-  if(!n){box.innerHTML=`<div class="card"><div class="empty">Wszystkie treningi z tego pliku (${W.jest}) masz już w dzienniku.</div></div><button class="btn wide" style="margin-top:14px" data-a="close">Gotowe</button>`;return}
-  const pyt=N.map((e,i)=>[e,i]).filter(([e])=>e.pyt),resz=N.map((e,i)=>[e,i]).filter(([e])=>!e.pyt),wl=resz.filter(([e])=>e.n===e.raw&&!EXLIB.includes(e.n)).length;
-  const uw=[P.rozg?`Rozgrzewki (${pl(P.rozg,'seria','serie','serii')}) zostają w pliku, żeby nie psuły celów.`:'',W.jest?`Już w dzienniku: ${pl(W.jest,'trening','treningi','treningów')}, bez dublowania.`:'',P.pom?`Pominięte wiersze, których nie da się odczytać: ${P.pom}.`:''].filter(Boolean);
-  let q='';if(!P.jed){const m=P.W.reduce((a,x)=>x.w>a.w?x:a,P.W[0]),nm=(N.find(e=>e.raw===m.raw)||{n:m.raw}).n,ch=(v,t,x)=>`<button class="row" data-a="hsLb" data-v="${v}" aria-pressed="${hs.lb===!!v}"><div>${t}<small>${esc(nm)}: ${x}</small></div>${hs.lb===!!v?IC.ok:''}</button>`;
-    q=`<h3 class="fh">W czym są ciężary?</h3><p class="cap" style="padding:0 0 8px">Ten plik nie mówi, czy to kilogramy, czy funty. Które brzmi znajomo?</p><div class="card hsq">${ch(0,'Kilogramy',kg(m.w)+'\u00a0kg')}${ch(1,'Funty',kg(m.w)+'\u00a0lb, czyli '+kg(Math.round(m.w*.90718474)/2)+'\u00a0kg')}</div>`}
-  box.innerHTML=`<div class="card"><div class="stat s3"><div><b class="num">${n}</b><span>${pl(n,'trening','treningi','treningów').replace(/^\d+ /,'')}</span></div><div><b class="num">${W.serie}</b><span>${pl(W.serie,'seria','serie','serii').replace(/^\d+ /,'')}</span></div><div><b class="num">${N.length}</b><span>${pl(N.length,'ćwiczenie','ćwiczenia','ćwiczeń').replace(/^\d+ /,'')}</span></div></div><p class="cap">${rok(W.od)===rok(W.do)?rok(W.od):`Od ${rok(W.od)} do ${rok(W.do)}, ${okres(W.od,W.do)}`}.${uw.length?' '+uw.join(' '):''}</p></div>${q}`+
-    (pyt.length?`<h3 class="fh">Sprawdź ${pl(pyt.length,'nazwę','nazwy','nazw')}</h3><div class="card">${pyt.map(([e,i])=>hsRow(e,i)).join('')}</div>`:'')+
-    (resz.length?`<details class="chg" id="hsd"${hs.all?' open':''}><summary>${pyt.length?'Pozostałe ćwiczenia':'Ćwiczenia z pliku'} (${resz.length})</summary><p class="cap" style="padding:0 0 8px">Z polskimi nazwami z listy Szlifu.${wl?` Pod nazwą z pliku: ${wl}.`:''} Stuknij, żeby zmienić.</p><div class="card">${resz.map(([e,i])=>hsRow(e,i)).join('')}</div></details>`:'')+
-    (R.length?`<h3 class="fh">Zrobić z tego plany?</h3><p class="cap" style="padding:0 0 8px">Treningi powtarzane w ostatnich 8 tygodniach pliku.</p><div class="card">${R.map((x,i)=>`<button class="row hsp" data-a="hsPl" data-i="${i}" aria-pressed="${!!hs.pl[x.name]}"><div>${esc(x.name)}<small>${x.d!=null?WD[x.d]+' · ':''}${esc(x.ex.map(e=>e.name).join(', '))}</small></div><i>${hs.pl[x.name]?IC.ok:''}</i></button>`).join('')}</div>`:'')+
-    `<div class="btns sbar"><button class="btn" data-a="hsSave">Dodaj ${pl(n,'trening','treningi','treningów')}</button></div>`;
-  const d=$('#hsd');if(d)d.addEventListener('toggle',()=>{if(hs)hs.all=d.open})}
-function hsCele(){ // najbliższy trening z planu, w którym jest coś z historii, a bez planów ostatni trening z pliku: od razu z policzonymi celami
-  const t=new Date().getDay(),wk=x=>x.d==null?8:(x.d-t+7)%7,ma=e=>{const g=range(e.reps);return g.hi>0?nextT(e.name,g.lo,g.hi):null};
-  for(const x of Object.values(S.routines).sort((a,b)=>wk(a)-wk(b)||(a.o||0)-(b.o||0))){const L=x.ex.map(e=>({n:e.name,t:ma(e)})).filter(e=>e.t);if(L.length)return{name:x.name+(x.d!=null?', '+WDL[x.d].toLowerCase():''),L}}
-  const w=wsorted().find(w=>w.end&&!w.kind);if(!w)return null;return{name:w.name,L:w.ex.map(e=>{const x=work(e);return x&&{n:e.name,t:ma({name:e.name,reps:zakres(x.r)})}}).filter(e=>e&&e.t)}}
-function hsPo(b){const c=hsCele(),n=b.w.length,pr=c&&c.L.some(e=>e.t.why==='przerwa'||e.t.why==='poprz');hsUn=b;
-  sheet('Historia jest w Szlifie',`<div class="card"><div class="row"><div>Doszło ${pl(n,'trening','treningi','treningów')}${b.r.length?` i ${pl(b.r.length,'plan','plany','planów')}`:''}<small>Twoje wcześniejsze wpisy są bez zmian.</small></div></div></div>`+
-    (c&&c.L.length?`<h3 class="fh">Cele: ${esc(c.name)}</h3><div class="card">${c.L.map(e=>`<div class="row"><div>${esc(e.n)}<small>ostatnio ${dshort(e.t.L.date)}: ${tg(e.n,e.t.L.w,e.t.L.r)}</small></div><b class="zpn">${tgo(e.n,e.t)}</b></div>`).join('')}</div><p class="cap" style="padding-left:0">${pr?'Po dłuższej przerwie cele zaczynają się lżej. ':''}Policzone z Twojej historii.</p>`:'')+
-    `<button class="btn wide" style="margin-top:14px" data-a="close">Gotowe</button><button class="btn ghost wide" data-a="hsUndo">Cofnij wczytanie</button>`)}
-let hsUn=null;const zA=x=>(x==='Strong'?'ze ':'z ')+x; // „z Hevy”, ale „ze Strong”
+const zA=x=>(x==='Strong'?'ze ':'z ')+x; // „z Hevy”, ale „ze Strong”
 
 /* ---------- Sędzia, próbna wersja ----------
    Telefon stoi, aparat patrzy, core/sedzia.js liczy pełne powtórzenia, a wynik wpada w serię tak, jakby ktoś ją odhaczył (A.tick), razem z przerwą.
@@ -1194,37 +1133,12 @@ function sedzOtw(ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz')||!w
     .catch(()=>{sedzCz=0;toast('Sędzia się nie wczytał. Sprawdź internet i spróbuj jeszcze raz')})}
 
 /* ---------- akcje ---------- */
-/* ---------- Ustawienia w trzech sekcjach ----------
-   Dieta (cele, cel ze wzoru), Dane (zapis, kopia, usuwanie),
-   O aplikacji (polityka prywatności, kontakt, zdrowie, źródła i licencje, wersja). Każda sekcja ma Wróć do menu. */
+/* ---------- Ustawienia: menu; sekcje są w ui/ustawienia.js ---------- */
 const dietTxt=g=>g.kcal>0?`${g.kcal} kcal · B ${g.p} · T ${g.f} · W ${g.c}`:'Bez celu kalorii'+(g.p>0?` · białko ${g.p} g`:''); // podpis Diety w menu Ustawień
-const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')},ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let prvL=[];const prvAt=x=>dshort(ymd(x.at))+', '+hm(x.at),prvTxt=x=>(x.ver?'wersja '+x.ver+' · ':'')+pl(Object.values(x.o.days||{}).filter(d=>d&&(d.items&&d.items.length||d.weight)).length,'dzień','dni','dni')+' z wpisami, '+pl(Object.values(x.o.workouts||{}).filter(w=>w&&w.end).length,'trening','treningi','treningów');
+const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
 // Prywatna strona na uwagi: adres leży tylko w tym telefonie (fit.uwagi), poza kopią danych. Dopisek po # mówi stronie, z jakiej wersji i zakładki jest uwaga.
 const uwOk=v=>/^https:\/\/claude\.ai\/[\w/-]+$/.test(v),uwAdr=()=>{const v=lsGet('fit.uwagi')||'';return uwOk(v)?v:''};
 const uwRow=()=>uwAdr()?`<a class="row uwr" style="color:inherit;text-decoration:none" href="${esc(uwAdr()+'#szlif-'+VER.replace(/\./g,'-')+'-'+tab)}" target="_blank" rel="noopener"><div>Zgłoś uwagę<small>Co się zepsuło albo wkurza</small></div>${IC.go}</a>`:'';
-const SKROT=''; // adres podpisanego skrótu „Szlif” (źródło: kuchnia/skrot/buduj.py w plikach projektu); dopóki pusty, ekranu „Mów bez otwierania” nie ma w Ustawieniach
-const SET={
-  uwagi(){sheet('Strona na uwagi',`<label for="uwadr">Adres strony</label><input id="uwadr" type="url" inputmode="url" autocomplete="off" placeholder="https://claude.ai/…" value="${esc(uwAdr())}"><p class="cap" style="padding:6px 0 0">Dla osób, które mają własną stronę na uwagi w Claude. Adres zostaje w tym telefonie, a w Ustawieniach pojawi się „Zgłoś uwagę”.</p><button class="btn wide" style="margin-top:12px" data-a="uwZap">Zapisz</button>`,'','info')},
-  slady(){sheet('Dzień z telefonu',`<div class="card nag"><p style="margin:0">iPhone sam zapisuje w notatce „Ślady”, gdzie płacisz i kiedy otwierasz MultiSport. Szlif układa z tego dzień, a Ty go zatwierdzasz.</p></div>
-<ol class="kst"><li>W aplikacji Shortcuts, w Automation, ustaw Wallet. Dodaj akcję Text: Current Date, Merchant, Amount. Pod nią Append to Note z tym tekstem.</li><li>Tak samo ustaw App: MultiSport, Is Opened. W Text wstaw Current Date i słowo MultiSport.</li><li>Wieczorem otwórz notatkę „Ślady”, zaznacz wszystko i skopiuj.</li></ol><button class="btn wide" data-a="slady">Wklej notatkę</button>${S.settings.slad?'<button class="btn ghost wide" data-a="sladOff">Wyłącz i zapomnij zakupy</button>':''}<p class="cap" style="padding-left:0">Nazwy są z iPhone’a po angielsku. Notatka zostaje u Ciebie, Szlif nigdzie jej nie wysyła.</p>`,'','')},
-  kuchnia(){const on=S.settings.kuch!==undefined;sheet('Mów bez otwierania',`<div class="card nag"><p style="margin:0">Mówisz do telefonu, a Szlif zostaje zamknięty. Wieczorem wklejasz cały dzień naraz.</p></div>
-<ol class="kst"><li>Dodaj skrót „Szlif”.<a class="btn sec2 wide" href="${SKROT}">Pobierz skrót</a></li><li>Ustaw go pod przyciskiem czynności, pod stuknięciem w tył telefonu albo na ekranie blokady.</li><li>Uruchom go i powiedz: „dwa filety i cztery bułki na cztery osoby” albo „ława 5x8 100 kilo”.</li><li>Wieczorem w Szlifie: Dodaj › Podyktowane.</li></ol><button class="btn wide" data-a="kuchOn">${on?'Gotowe':'Pokaż przycisk „Podyktowane”'}</button>${on?'<button class="btn ghost wide" data-a="kuchOff">Schowaj przycisk</button>':''}<p class="cap" style="padding-left:0">Mowę na tekst zamienia Apple. Notatki leżą w pliku kuchnia.txt, zwykle w Twoim iCloud, i tam je usuwasz.</p>`,'','dieta')},
-  dieta(){const g=S.settings,pr=g.prof;
-    sheet('Dieta',`<div class="card"><button class="row" data-a="setGoal" data-s="1"><div>Cel kalorii<small>${g.kcal>0?`${g.kcal} kcal dziennie${g.p>0?` · białko ${g.p} g`:''}`:'Bez celu'}</small></div>${IC.go}</button>${SKROT?`<button class="row" data-a="settings" data-s="kuchnia"><div>Mów bez otwierania<small>Skrót na iPhone’a</small></div>${IC.go}</button>`:''}<button class="row" data-a="settings" data-s="slady"><div>Dzień z telefonu<small>Płatności i MultiSport, wersja próbna</small></div>${IC.go}</button></div><div class="card" style="margin-top:12px"><button class="row" data-a="dsT" aria-pressed="${!!g.ds}"><div>Drugie śniadanie<small>Osobny posiłek przed obiadem</small></div><b>${g.ds?'Tak':'Nie'}</b></button></div>${pr&&pr.preg?`<p class="cap" style="padding:8px 0 0">${TXT.ciaza}</p>`:''}
-`,'','')},
-  dane(){const nd=Object.values(S.days).filter(d=>d.items.length||d.weight).length,nw=Object.values(S.workouts).filter(w=>w.end).length;
-    sheet('Dane',`<div class="card nag"><b>Kopia zapasowa</b><p class="cap" style="padding:4px 0 0">${store.ok?'':'Telefon nie zapisuje teraz wpisów. Zrób ich kopię, zanim zamkniesz Szlif. '}${S.backupAt?'Ostatnia: '+ago(S.backupAt):'Jeszcze nie zrobiona'}. W telefonie ${pl(nd,'dzień','dni','dni')} z wpisami i ${pl(nw,'trening','treningi','treningów')}. Usunięcie ikony kasuje wpisy.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn sec2" data-a="imp">Wczytaj kopię</button></div></div><div class="card" style="margin-top:12px"><button class="row" data-a="hsNew"><div>Historia z innej aplikacji<small>Treningi z Hevy, Strong albo FitNotes</small></div>${IC.go}</button>${[...new Set(Object.values(S.workouts).map(w=>w.imp).filter(x=>typeof x==='string'))].map(x=>`<div class="row"><div>Wczytane ${esc(zA(x))}<small>${pl(Object.values(S.workouts).filter(w=>w.imp===x).length,'trening','treningi','treningów')}</small></div><button class="btn sec2" data-a="hsDel" data-n="${esc(x)}">Usuń</button></div>`).join('')}</div><div id="prv"></div><button class="btn ghost wide" style="margin-top:12px" data-a="wipeAsk">Usuń wszystkie dane</button>`,'','');
-    beforeUpdate().then(L=>{const el=$('#prv');prvL=L;if(!el||!L.length)return; // kopie, które aplikacja odkłada sama przed aktualizacją
-      el.innerHTML=`<div class="card nag" style="margin-top:12px"><b>Sprzed aktualizacji</b><p class="cap" style="padding:4px 0 0">Trzy ostatnie kopie, które Szlif zrobił sam.</p>${L.map((x,i)=>`<div class="row"><div>${esc(prvAt(x))}<small>${esc(prvTxt(x))}</small></div><button class="btn sec2" data-a="prvAsk" data-i="${i}">Przywróć</button></div>`).join('')}</div>`})},
-  info(){const em=INFO.email,mail=/^[^\s@\[]+@[^\s@]+$/.test(em);
-    sheet('O aplikacji',`<div class="card nag" id="verc" style="margin-bottom:12px">${verCard()}</div><div class="card"><button class="row" data-a="privacy"><div>Polityka prywatności</div>${IC.go}</button><button class="row" data-a="ob" data-demo="1"><div>Ekran powitalny</div>${IC.go}</button><button class="row" data-a="settings" data-s="uwagi"><div>Dla zaawansowanych</div>${IC.go}</button><button class="row" data-a="lang"><div>English version</div>${IC.go}</button>${mail?`<div class="row"><div>Kontakt<small><a href="mailto:${esc(em)}">${esc(em)}</a> · aplikację udostępnia ${esc(INFO.wydawca)}</small></div></div>`:''}</div>
-<div class="card nag" style="margin-top:12px"><b>Zdrowie</b><p class="cap" style="padding:4px 0 0">${ZDR.join(' ')}</p></div><div class="card nag" style="margin-top:12px"><b>Źródła danych i licencje</b><p class="cap" style="padding:4px 0 0">Baza produktów: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, licencja <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Dane wpisują użytkownicy, więc mogą mieć błędy: porównuj je z etykietą.</p><p class="cap" style="padding:6px 0 0">Piekarnie i sieci z gotowym jedzeniem (nazwa firmy w nawiasie): wartości ze stron tych firm. Szlif nie jest z nimi powiązany.</p><p class="cap" style="padding:6px 0 0">Podstawowe produkty i porcje domowe (sztuka, łyżka, szklanka): tabele <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener">USDA FoodData Central</a>, domena publiczna (CC0), nazwy po polsku przygotowane do tej aplikacji. To średnie wartości, konkretny produkt może się różnić.</p><button class="btn ghost wide" data-a="lic">Teksty licencji</button></div>`,'','');if(Date.now()-up.at>6e4)upCheck(true)}};
-// polityka prywatności z pliku polityka.html (ta sama strona służy jako adres dla App Store)
-async function privacyHtml(){const res=await fetch('polityka.html',{cache:'no-cache'}).catch(()=>caches.match('polityka.html'));if(!res||!res.ok)throw new Error('brak');
-  const m=new DOMParser().parseFromString(await res.text(),'text/html').querySelector('main');if(!m)throw new Error('brak');
-  m.querySelectorAll('script,style,iframe,object,embed').forEach(e=>e.remove());m.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});return m.innerHTML}
-
 /* ---------- ekran powitalny i cel kalorii ----------
    Nowa osoba (bez wpisów, treningów i planów) przy pierwszym uruchomieniu wybiera tylko, od czego zacząć (A.ob). Cel jest osobno, pod „Ustaw cel kalorii” (A.cel):
    trzy stuknięcia i waga palcem, a gdy są już własne wpisy, liczy się głównie z nich (zwyczaj i zTygodnia w core/cele.js).
@@ -1509,32 +1423,8 @@ const A={
     const ma=x=>Object.values(S.routines).find(q=>same(q.name,x.name)||x.s&&same(q.name,x.s));p.days.forEach((x,i)=>{if(ma(x))return;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,c:today(),name:x.name,...(x.d!=null?{d:D[i]}:{}),ex:x.ex.map(e=>({name:e[0],sets:e[1],reps:e[2]}))};put('routines',id);nowe.push(id)});
     trSel=nowe[0]||(ma(p.days[0])||{}).id;klI=null;close();render();
     toast(nowe.length?'Plan dodany: '+pl(nowe.length,'trening','treningi','treningów'):'Ten plan masz już na liście',nowe.length?()=>{for(const id of nowe)delete S.routines[id];persist();trSel=null;render()}:undefined)},
-  zpNew(){zp={txt:'',dni:[],pom:[],fix:{},naz:{},wd:{},open:null};
-    sheet('Nowy plan',`<label for="zpt">Powiedz, wpisz albo wklej plan</label><textarea id="zpt" rows="3" autocomplete="off" placeholder="np. poniedziałek: ława 4x6, przysiad 3x8"></textarea><div id="zpl"></div>`);zpDraw();
-    const t=$('#zpt');t.addEventListener('paste',()=>setTimeout(()=>{if(zp&&zp.dni.length)t.blur()},60));pisz(t)}, // po wklejeniu klawiatura się chowa, żeby było widać gotowe dni
-  zpOpen(d){const t=$('#zpt');if(t===document.activeElement)t.blur();zp.open=zp.open===d.k?null:d.k;zpKeep();gone()},
-  zpAlt(d){zpF(d.k).name=d.n;zpKeep();gone()},
-  zpSer(d){const e=zpE(d.k);zpF(d.k).s=Math.min(LIM.sets,Math.max(1,e.s+ +d.n));zpKeep()},
-  zpRep(d){zpF(d.k).r=d.n;zpKeep()},
-  zpDel(d){zpF(d.k).del=1;zp.open=null;zpKeep();gone();toast('Usunięto ćwiczenie',()=>{if(!zp)return;delete zpF(d.k).del;zpKeep()})},
-  zpSave(){const ids=[],jest=n=>Object.values(S.routines).some(q=>same(q.name,n));
-    zp.dni.forEach((x,i)=>{const b=x.name.trim()||'Trening';let n=b,j=2;while(jest(n))n=b+' '+j++;const id=uid()+i; // plan o tej nazwie już jest: „Push 2”
-      S.routines[id]={id,o:Date.now()+i,c:today(),name:n,...(x.wd!=null?{d:x.wd}:{}),ex:x.ex.map(e=>({name:e.name,sets:e.s,reps:e.r}))};put('routines',id);ids.push(id)});
-    zp=null;close();render();toast('Plan dodany: '+pl(ids.length,'trening','treningi','treningów'),()=>{ids.forEach(id=>del('routines',id));render()})},
-  hsNew(){tab='trening';render();
-    sheet('Historia z innej aplikacji',`<p class="cap" style="padding-left:0">Hevy, Strong albo FitNotes. Cele policzą się z niej od razu.</p><label class="btn wide" for="hsf" style="margin:12px 0 0;font-size:17px;cursor:pointer">Wybierz plik CSV</label><input id="hsf" type="file" hidden><p class="cap" id="hsm" role="status" style="padding-left:0"></p><h3 class="fh">Skąd wziąć plik</h3><div class="card">${[['Hevy','Profile → Settings → Export & Import Data → Export Workouts'],['Strong','Settings → Export Strong Data (Android: Export Data)'],['FitNotes','Settings → Spreadsheet Export → Workout Export (Android)']].map(([a,b])=>`<div class="row"><div>${a}<small>${b}</small></div></div>`).join('')}</div><p class="cap" style="padding-left:0">Zapisz plik w Plikach, wróć tutaj i go wybierz.</p>`)},
-  hsOpen(d){const i=+d.i;hs.open=hs.open===i?null:i;hsZ();hsKeep();gone()},
-  hsAlt(d){const e=hsE(d.i);e.n=d.n;e.sure=true;hs.open=null;hsZ();hsKeep();gone()},
-  hsLb(d){hs.lb=d.v==='1';hsZ();hsKeep()},
-  hsPl(d){const x=hs.R[+d.i];hs.pl[x.name]=!hs.pl[x.name];hsKeep()},
-  hsSave(){if(hs.lb===null){$('.hsq').scrollIntoView({block:'center'});return toast('Wybierz, czy ciężary są w kilogramach, czy w funtach')}
-    const t=Date.now(),b={w:[],r:[],n:S.settings.imN},d={workouts:{},routines:{}};hsZ();
-    for(const w of hs.W.nowe){d.workouts[w.id]={...w,u:t};b.w.push(w.id)}
-    hs.R.filter(x=>hs.pl[x.name]).forEach((x,i)=>{const id=uid()+i;d.routines[id]={id,o:t+i,c:today(),u:t,name:x.name,...(x.d!=null?{d:x.d}:{}),ex:x.ex};b.r.push(id)});
-    wJezyku(d);Object.assign(S.workouts,d.workouts);Object.assign(S.routines,d.routines);
-    S.settings.imN={...b.n,...Object.fromEntries(hs.N.map(e=>[nz(e.raw),e.n]))};S.settings.u=t; // przy następnym pliku te same nazwy, także poprawione ręcznie
-    persist();hs=null;tab='trening';render();hsPo(b)},
-  hsUndo(){const b=hsUn;if(!b)return;hsUn=null;b.w.forEach(id=>delete S.workouts[id]);b.r.forEach(id=>delete S.routines[id]);if(b.n)S.settings.imN=b.n;else delete S.settings.imN;persist();close();render();toast('Cofnięte. Dziennik jest taki jak przed wczytaniem.')},
+  zpNew(){sheet('Nowy plan',`<label for="zpt">Powiedz, wpisz albo wklej plan</label><textarea id="zpt" rows="3" autocomplete="off" placeholder="np. poniedziałek: ława 4x6, przysiad 3x8"></textarea><div id="zpl"></div>`);pisz($('#zpt'));planT().then(()=>zpRusz(),()=>{})}, // klawiatura wychodzi od razu, a rozumienie planu dochodzi (ui/plan-tekst.js)
+  hsNew(){histU().then(()=>A.hsNew(),()=>{})}, // ui/historia.js
   dsT(){S.settings.ds=S.settings.ds?0:1;put('settings','main');render();SET.dieta();gone()}, // wpisy z drugiego śniadania zostają w swoich dniach także po wyłączeniu
   hsDel(d){const L=Object.values(S.workouts).filter(w=>w.imp===d.n);L.forEach(w=>delete S.workouts[w.id]);persist();render();SET.dane();toast('Usunięto '+pl(L.length,'trening','treningi','treningów')+' '+zA(d.n),()=>{L.forEach(w=>{S.workouts[w.id]=w});persist();render();if($('#sheet [data-a=imp]'))SET.dane()})},
   editR(d){if(d.id)return planSh(d.id);npl={name:'',ex:[]};klZa=null;klOt('Nowy plan')}, // bez id: nowy plan z listy ćwiczeń
@@ -1695,7 +1585,7 @@ const A={
   nwSt(d,el){const L=nwGr(d.g);nwR.add(d.g);el.outerHTML=L.slice(3).map(nwRow).join('');gone()},
   async nwGo(d){if(d.k)nwL=nwKol().filter(x=>x.k===d.k||!nwPr(x));nwI=d.k?nwL.findIndex(x=>x.k===d.k):nwI+1;const x=nwL[nwI];close();$('#toast').classList.remove('on');if(!x)return A.nwEnd();const s=await NWG[x.k](x),el=$(s);upBar();if(!el)return toast(x.b||x.w);tu(el);if(x.k==='mail')pokazPrzes(el)},
   nwEnd(){nwI=-1;upBar()},
-  settings(d){const sec=d&&d.s;if(sec&&SET[sec])return SET[sec]();const g=S.settings;
+  settings(d){const sec=d&&d.s,u=ustU();if(sec)return void u.then(()=>SET[sec](),()=>{});u.catch(()=>{});const g=S.settings;
     sheet('Ustawienia',`<div class="card">${[['dieta','Dieta',dietTxt(g)],
       ['dane','Dane',(store.ok?'':'Zapis nie działa · ')+'Kopia '+(S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona')],
       ['info','O aplikacji',`Wersja ${VER}${up.v?', gotowa nowsza':up.at&&!up.dl?', najnowsza':''} · prywatność`]].map(([k,t,x])=>`<button class="row" data-a="settings" data-s="${k}"><div>${t}<small>${esc(x)}</small></div>${IC.go}</button>`).join('')}<button class="row" data-a="nowe" data-u="1"><div>Co nowego<i class="krw"${nwIl()?'':' hidden'}></i>${nwIl()?`<small>${pl(nwIl(),'nowa rzecz','nowe rzeczy','nowych rzeczy')}</small>`:''}</div>${IC.go}</button>${uwRow()}</div>`)},
@@ -1725,12 +1615,7 @@ const A={
   async lang(){ // druga wersja językowa (en/): ten sam zapis danych, inny komplet plików; najpierw sprawdzam, czy da się ją otworzyć
     try{const res=await fetch(DRUGI+'?u='+Date.now(),{cache:'no-store'});if(!res.ok||!(await res.text()).includes('<html lang="'+INNY+'"'))throw 0}catch(e){return toast('Nie mogę teraz zmienić języka. Sprawdź internet.')}
     naDrugi(S);persist();flushNow();location.href=DRUGI},
-  privacy(){sheet('Polityka prywatności','<p class="cap" id="pvl" style="padding-left:0"><span class="spin"></span> Wczytuję</p>','','info');
-    privacyHtml().then(h=>{if($('#pvl'))sheet('Polityka prywatności',`<div class="doc">${h}</div>`,'','info')}).catch(()=>{if($('#pvl')){SET.info();toast('Nie mogę otworzyć polityki bez internetu')}})},
-  prvAsk(d){const x=prvL[+d.i];if(!x)return;
-    sheet('Przywrócić wpisy?',`<p class="cap" style="padding-left:0">Wróci stan z ${esc(prvAt(x))}: ${esc(prvTxt(x))}. Wpisy zrobione później znikną, więc jeśli są ważne, najpierw zrób kopię.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn" data-a="prvGo" data-i="${d.i}">Przywróć</button></div>`,'','dane')},
-  prvGo(d){const x=prvL[+d.i];if(!x)return;const put1=o=>{setS(blank());adopt(o);persist();cur=today();close();render()},was=JSON.parse(JSON.stringify(S));
-    put1(JSON.parse(JSON.stringify(x.o)));toast('Przywrócone wpisy z '+prvAt(x),()=>put1(was))},
+  privacy(){ustU().then(()=>A.privacy(),()=>{})}, // ui/ustawienia.js
   upNow(){upGo()},
   upCheckNow(){upCheck(true)},
   wipeAsk(){sheet('Usunąć wszystkie dane?',`<p class="cap" style="padding-left:0">Z tego urządzenia zniknie cały dziennik, treningi, plany i ustawienia${NATIVE?', także kopie dzienne z folderu Kopie':''}. Tego nie da się cofnąć.</p><p class="cap" style="padding-left:0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn" data-a="wipe">Usuń wszystko</button></div>`)},
@@ -1775,7 +1660,7 @@ const A={
     try{t=f?await f.text():$('#imt').value;if(!t.trim())return toast(f?'Ten plik jest pusty. Wybierz inną kopię':'Najpierw wybierz plik albo wklej kopię');const o=JSON.parse(t);if(!toKopia(o))throw 0;
       const{stan,n}=polacz(S,wJezyku(o)),was=JSON.stringify(S),po=x=>{setS(x);fixS();persist();render()}; // najpierw całość na boku, potem jedna zamiana i jeden zapis: przerwanie w środku nie zostawia połowy
       po(stan);close();toast('Wczytano '+pl(n,'wpis','wpisy','wpisów'),()=>po(JSON.parse(was)));
-    }catch(e){if(/[,;\t]/.test(t.slice(0,300).split('\n')[0])&&!/^\s*[{[]/.test(t)&&await hsPlik(f?await f.arrayBuffer():t))return; // plik z treningami z innej aplikacji
+    }catch(e){if(/[,;\t]/.test(t.slice(0,300).split('\n')[0])&&!/^\s*[{[]/.test(t)&&await histU().then(async()=>hsPlik(f?await f.arrayBuffer():t),()=>true))return; // plik z treningami z innej aplikacji
       toast(/^\s*\{/.test(t)?'Ta kopia jest uszkodzona, nic się nie zmieniło. Wybierz inną':'To nie jest kopia ze Szlifu. Wybierz plik „szlif” z datą')}
   }
 };
@@ -1839,9 +1724,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   const t=e.target;t.removeAttribute('aria-invalid');if(t.className==='mwq')rosnie(t);
-  if(zp&&zpPole(t))return;
+  if(zpWpis&&zpWpis(t))return;
+  if(t.id==='zpt')return void planT().then(()=>zpRusz(),()=>{}); // część od planu jeszcze nie doszła: następne słowo próbuje znowu
   if(t.id==='rn'){const x=S.routines[t.dataset.id],n=t.value.trim();if(x&&n){x.name=n;put('routines',x.id);klRys();document.querySelectorAll('[data-a=plNaz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n))}return}
-  if(t.dataset.hn!=null){const n=t.value.trim(),e=hs&&hsE(t.dataset.hn);if(n&&e){e.n=n;e.sure=true;t.closest('.zpx').querySelector('.row>div').firstChild.textContent=n}return}
+  if(t.dataset.hn!=null)return hsWpis(t);
   if(t.id==='q'){if(t.rows)Object.assign(mowP,{t:t.value,at:Date.now(),n:ileW()});if(t.value)$('#toast').classList.remove('on');t.rows?mowTrwa():flist()}else if(t.id==='g')pv(); // komunikat o poprzednim produkcie nie zasłania nowych wyników
   else if(t.closest('.zdg'))zdWpis(t);
   else if(t.id==='etn'&&ety&&ety.wl)wlLicz('etn');

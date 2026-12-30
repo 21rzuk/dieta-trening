@@ -14,7 +14,6 @@ export {bezGadki,gadka,notka} from '../core/notka.js?v=1.58.0';
 export {slysze} from '../core/slysze.js?v=1.58.0';
 export {ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto} from '../core/roznica.js?v=1.58.0';
 export {niePokarm,rzadka,zwykle1} from '../core/nazwa.js?v=1.58.0';
-export {planZ} from '../core/plan-zdanie.js?v=1.58.0';
 export {slowoZ,szukaj} from '../core/szukaj.js?v=1.58.0';
 export * as TZ from './zdanie-trening.js?v=1.58.0';
 import {BASE} from '../core/foods.js?v=1.58.0';

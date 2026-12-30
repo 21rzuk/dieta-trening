@@ -28,7 +28,14 @@ const sesja=p=>({async send(m,a={}){const t=(a.touchPoints||[])[0]||{};
   if(m==='Input.dispatchTouchEvent')await p.evaluate(palec,[a.type,t.x,t.y,t.id]);else if(m==='Emulation.setSafeAreaInsetsOverride')await p.evaluate(wciecia,a.insets);else if(m==='Input.synthesizeScrollGesture')await p.evaluate(przewin,a);return{}},on(){},off(){},once(){},async detach(){}});
 
 const opcje=o=>{const x={...o};if(x.permissions&&silnik.name()!=='chromium')x.permissions=x.permissions.filter(p=>WOLNO.has(p));return x};
-const ubierz=c=>{c.newCDPSession=async p=>sesja(p);const g=c.grantPermissions.bind(c);c.grantPermissions=(l,o)=>g(l.filter(p=>WOLNO.has(p)),o);return c};
+// Podstawiona odpowiedź z innego adresu: Chrome'owi Playwright sam dopisuje zgodę (CORS), WebKitowi nie
+const zgoda=h=>typeof h!=='function'?h:h.__saf=h.__saf||((r,q)=>{const f=r.fulfill.bind(r);r.fulfill=(o={})=>f({...o,headers:{...(o.response&&!o.headers?o.response.headers():{}),'access-control-allow-origin':'*',...o.headers}});return h(r,q)});
+const drogi=x=>{const r=x.route.bind(x),u=x.unroute.bind(x);x.route=(a,h,o)=>r(a,zgoda(h),o);x.unroute=(a,h)=>u(a,h&&(h.__saf||h));return x};
+// Zegar ustawiany w chwili, gdy nowa karta jeszcze się otwiera
+const zegar=c=>{const i=c.clock.install.bind(c.clock);c.clock.install=async o=>{for(let n=0;;n++)try{return await i(o)}catch(e){if(n>8||!/__pwClock/.test(e.message))throw e;await new Promise(r=>setTimeout(r,150))}}};
+const ubierz=c=>{c.newCDPSession=async p=>sesja(p);drogi(c);zegar(c);const np=c.newPage.bind(c);c.newPage=async()=>drogi(await np());
+  // Bez internetu: WebKit z Playwrighta nie wczyta wtedy strony nawet z pamięci service workera, więc zamiast tego milknie serwer (tests/safari/bieg.js)
+  if(process.env.SAF_SIEC)c.setOffline=async b=>{await fetch(process.env.SAF_SIEC+(b?'nie':'jest'))};const g=c.grantPermissions.bind(c);c.grantPermissions=(l,o)=>g(l.filter(p=>WOLNO.has(p)),o);return c};
 const przegladarka=b=>{const nc=b.newContext.bind(b);b.newContext=async o=>ubierz(await nc(opcje(o)));b.newPage=async o=>{const c=await b.newContext(o),p=await c.newPage(),z=p.close.bind(p);p.close=async()=>{await z();await c.close()};return p};return b};
 const start=o=>({headless:!(o&&o.headless===false),...(process.env.CHROME_SAFARI?{executablePath:process.env.CHROME_SAFARI}:{})});
 module.exports={...prawdziwy,chromium:{...silnik,name:()=>silnik.name(),launch:async o=>przegladarka(await silnik.launch(start(o))),launchPersistentContext:async(d,o={})=>{const{args,executablePath,channel,headless,...r}=o;return ubierz(await silnik.launchPersistentContext(d,{...opcje(r),...start(o)}))}}};

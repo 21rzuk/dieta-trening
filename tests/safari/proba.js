@@ -1,0 +1,12 @@
+// Miejsce na krótką próbę w Safari: co wypisze, stoi w logu biegu jako ##P. „proba” w start.txt.
+process.env.TZ='Europe/Warsaw';
+const{chromium}=require('playwright'),U=process.env.URL0||'http://localhost:8123/';
+(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block',timezoneId:'Europe/Warsaw',locale:'pl-PL'});console.log('silnik',chromium.name(),b.version());
+await c.addInitScript(()=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999')});
+for(const zegar of[0,1]){const p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>console.log('błąd strony',e.message));if(zegar)await p.clock.install({time:new Date('2026-11-18T12:00:00')});const czas=ms=>zegar?p.clock.runFor(ms):p.waitForTimeout(ms);
+  await p.goto(U);await p.waitForSelector('#nav [aria-current=true]');await czas(700);await p.locator('[data-a=mow]').first().tap();await czas(800);await p.fill('#q','dwa jajka i cola');await czas(400);
+  await p.evaluate(()=>{window.__l=[];for(const n of['touchstart','touchend','pointerdown','pointerup','pointercancel','mousedown','mouseup','click','focusout','focusin'])addEventListener(n,e=>__l.push([n,e.target&&(e.target.id||e.target.className||e.target.nodeName),e.detail,Math.round(e.clientX||0),Math.round(e.clientY||0),Math.round(e.timeStamp),Math.round(performance.now()),e.isTrusted?1:0].join(' ')),true)});
+  await p.touchscreen.tap(195,20);await czas(900);const w=await p.evaluate(()=>({l:__l,on:document.querySelector('#shade').className,kb:document.body.className,co:(document.elementFromPoint(195,20)||{}).id}));console.log(zegar?'zegar stoi':'zegar idzie',JSON.stringify(w));
+  if(w.on){await p.touchscreen.tap(195,30);await czas(900);console.log('po drugim stuknięciu',JSON.stringify(await p.evaluate(()=>({l:__l.slice(-9),on:document.querySelector('#shade').className}))))}await p.close()}
+console.log('to umie',JSON.stringify(await(async()=>{const p=await c.newPage();await p.goto(U);return p.evaluate(()=>({media:!!navigator.mediaDevices,strumien:!!HTMLCanvasElement.prototype.captureStream,dzwiek:typeof AudioContext,touch:'ontouchstart'in window,appleBody:CSS.supports('font','-apple-system-body'),filtr:'filter'in document.createElement('canvas').getContext('2d'),has:CSS.supports('selector(:has(a))'),schowek:!!navigator.clipboard}))})()));
+await b.close()})().catch(e=>{console.log('PRZERWANA',e.message);process.exit(1)});

@@ -1,0 +1,97 @@
+# Nazwy tak, jak stoją na opakowaniach, z których tools/polka.py robi core/z-polki.js.
+# nazwa|zwykła porcja g|wzorzec na nazwę z produkty.txt (małe litery, bez ogonków, bez marki w nawiasie)~~czego w nazwie nie ma być
+# Wartości to mediana etykiet. Nazwa, która jest już w core/podstawowe.js (USDA), dostaje przez to wartości z polskich etykiet zamiast amerykańskich.
+# --- wędliny i mięso
+Filet wędzony z kurczaka|30|^filet.*wedz.*kurcz|^wedzon\w* filet.*kurcz|^filet.*kurcz.*wedz
+Filet wędzony z indyka|30|^filet.*wedz.*indyk|^filet.*indyk.*wedz
+Polędwica łososiowa|20|^poledwic\w* lososiow
+Polędwica drobiowa|20|^poledwic[aey] (drobiow|z kurcz|z piersi kurcz|z indyk|z piersi indyk)
+Krakowska sucha|20|krakowsk\w* such|such\w* krakowsk
+Kiełbasa szynkowa|30|^kielbasa szynkowa
+Kiełbasa myśliwska|40|^kielbas\w* (mysliw|jalowc)
+Kiełbasa jałowcowa|40|^kielbas\w* (mysliw|jalowc)
+Kiełbasa drobiowa|100|^kielbas\w* (drobiow|z kurczak|z indyk)
+Szynka gotowana|30|^szynk\w* gotowan~~drob|indy|kurcz
+Szynka pieczona|30|^szynk\w*( wieprzow\w*)? pieczon
+Szynka dojrzewająca|20|^szynk\w*( wieprzow\w*)? (dojrz|szwarcw|serrano)
+Szynka szwarcwaldzka|20|^szynk\w* szwarcw
+Szynka serrano|20|^szynk\w* serrano|^jamon serrano
+Kindziuk|15|^kindziuk
+Chorizo|20|^chorizo~~ser|pizza|salat|vega|past
+Boczek wędzony surowy|30|^boczek.*surow.*wedz|^boczek.*wedz.*surow
+Boczek wędzony pieczony|30|^boczek.*piecz~~chips|rolad
+Mięso mielone wołowe|150|^mies\w* mielone (wolow|z wolow)|^wolowin\w* mielon~~wieprz
+Mięso mielone wieprzowo-wołowe|150|^mies\w* mielone.*wieprz.*wol|^mies\w* mielone.*wol.*wieprz
+Mięso mielone z łopatki|150|^mies\w* mielone z lopatk~~wolow|indyk|kurcz
+Mięso mielone z szynki|150|^(chude )?mies\w* mielone z szynk~~wolow
+Mięso mielone z indyka surowe|150|^mies\w* mielone.*indyk
+Mięso mielone z kurczaka surowe|150|^mies\w* mielone.*kurcz
+Pasztet drobiowy|40|^paszte\w* (drobiow|z kurcz|z indyk)|^paszte\w*.*drobiow
+Pasztet z pieczarkami|40|^pasztet z (pieczark|grzyb|borowik)
+Gulasz angielski|40|^gulasz angielsk
+Konserwa turystyczna|40|turystyczn
+Paprykarz szczeciński|40|^paprykarz
+# --- ryby
+Łosoś wędzony|50|^(plastry )?losos\w*( atlantycki\w*| norweski\w*| scottish| filet| plastry)*( wedzon\w*)( na zimno)?( w plastrach| plastry| krojony| filet)*$
+Łosoś wędzony na zimno|50|^(plastry )?losos\w*( atlantycki\w*| norweski\w*| scottish| filet| plastry)*( wedzon\w*)( na zimno)?( w plastrach| plastry| krojony| filet)*$
+Łosoś wędzony na gorąco|100|^losos.*wedzon\w* na goraco~~past|salat
+Szprot w sosie pomidorowym|100|^szprot.*pomidor
+Śledź w sosie pomidorowym|100|^(filety )?sledz\w*( filet\w*)? w (sosie )?pomidor|^filety sledziow\w* w (sosie )?pomidor
+Śledź marynowany|80|^(filety )?sledz\w* (w occie|maryn)|^filety sledziow\w* (w occie|maryn)|^rolmops
+Rolmopsy|100|^rolmops
+Pasta z łososia|40|^past\w* (z )?losos~~jaj|tunczyk|bezryb
+Sardynki w sosie pomidorowym|90|^sardynk.*pomidor
+Makrela w sosie pomidorowym|100|^(filety z )?makrel\w*.*pomidor
+Makrela w oleju|100|^(filety z )?makrel\w*.*olej
+# --- nabiał
+Serek śmietankowy|25|^serek smietankow\w*( naturalny| klasyczny)?$
+Burrata|125|^burrat
+Serek proteinowy|150|^serek.*(protein|wysokobialk)~~wiejsk|topion
+Ser salami|25|^ser\w* salami
+Ser topiony|25|^ser\w* topion\w*( kremowy| kostka| klasyczny)?$
+Ser topiony w plastrach|20|^ser\w* topion\w*.*plast|^plastry.*topion
+Ser wysokobiałkowy|30|^ser (zolty )?.*(wysokobialk|protein)~~topion
+Twaróg śmietankowy|100|^twarog smietankow
+Twaróg wędzony|50|^twarog wedzon
+Jogurt owocowy|150|^jogurt (owocow|truskawk|wisni|brzoskw|malin|jagod|lesn|morel|ananas)\w*$|^jogurt (z|o smaku) \w+$~~orzech|musli|czekol|kaw|protein|wanil
+Jogurt proteinowy|200|^jogurt.*(protein|wysokobialk)~~napoj|pitn
+Mleko wysokobiałkowe|250|^mleko.*(protein|wysokobialk)
+Maślanka owocowa|250|^maslank\w* .*(trusk|malin|jagod|brzosk|wisn|owoc|lesn)
+Kefir owocowy|250|^kefir .*(trusk|malin|jagod|brzosk|wisn|owoc|lesn)
+Mleko skondensowane niesłodzone|15|^mleko (zageszcz|skondens|gostyn)\w*.*nieslodz
+Mleko skondensowane słodzone|20|^mleko (zageszcz|skondens)\w*.* slodz
+Masa krówkowa (kajmak)|20|^masa (krowk|kajmak)|^kajmak
+Śmietanka 18%|20|^smietank\w*.*18
+# --- pieczywo, mąki, makarony
+Chleb proteinowy|40|^chleb.*(protein|wysokobialk|bialkow)
+Chleb ze słonecznikiem|40|^chleb.*slonecznik
+Mąka migdałowa|30|^maka migdal
+Mąka kokosowa|30|^maka kokos
+Makaron z soczewicy suchy|80|^makaron.*soczewic
+Makaron z ciecierzycy suchy|80|^(makaron|penne|fusilli|swiderki|spaghetti).*(ciecierzyc|cieciork)
+Makaron z zielonego groszku suchy|80|^makaron.*groszk
+Uszka z mięsem|150|^uszka z mies
+Uszka z kapustą i grzybami|150|^uszka z kapust
+Krokiety z pieczarkami i serem|200|^krokiet\w*.*pieczark.*ser
+# --- przekąski
+Chrupki kukurydziane|30|^chrupki kukurydziane( naturalne| bio| bezglutenowe)*$
+Baton zbożowy|35|^bato\w* .*(zboz|musli)
+Rurka z kremem|30|^rurk\w* .*(krem|smietan)
+Chipsy z soczewicy|30|^chips\w* z (\w+ )?soczewic
+Chipsy z ciecierzycy|30|^chips\w* z ciecierzyc
+Chipsy jabłkowe|20|^chips\w* jabl|^chips\w* z jabl
+Czekolada mleczna z orzechami|20|^czekolada mleczna z (calymi )?orzech
+Płatki migdałowe|10|^platki migdal|^migdal\w* (w )?platk
+# --- warzywa i sosy
+Mieszanka chińska|200|^mieszanka chinsk|^mieszanka warzyw\w* (chinsk|po chinsk)
+Mieszanka meksykańska|200|^mieszanka (warzywna )?meksykansk
+Zupa pieczarkowa|350|^zupa pieczarkowa( z makaronem)?$|^zupa krem (z pieczar|pieczark)
+Pasta warzywna|40|^pasta warzywn
+Pasta z fasoli|40|^past\w* .*fasol
+Buraczki tarte|100|^buraczki (tarte|wiorki)$
+Sos tatarski|15|^sos tatarsk
+Majonez lekki|15|^majonez (lekki|light)
+Majonez light|15|^majonez (lekki|light)
+Chrzan tarty|10|^chrzan( tarty| delikatesowy| klasyczny| wiejski)*$
+# --- napoje
+Woda smakowa|500|^woda .*(smak|cytryn|trusk|malin|nut)|^zywiec zdroj.*(smak|nut)

@@ -3,6 +3,7 @@
    każdy ciąg słów dostaje najlepszego kandydata i punkty, liczba idzie do produktu przed nią albo po niej, a wygrywa podział z największą sumą.
    Słowo bez kandydata lepiej oddać jako {brak} niż zgadywać; sure:false znaczy „pokaż, ale daj poprawić”. */
 import {nz,zPamiecia} from './util.js?v=1.61.3';
+import {ZNAK,dniOd} from './data.js?v=1.61.3';
 
 /* ---------- odmiana ----------
    Rdzeń słowa: jedna końcówka mniej i bez ruchomego e (bułek = bułka, ogórek = ogórka). Po obu stronach ten sam, więc nie musi być ładny. */
@@ -1204,6 +1205,7 @@ export function dniZ(tekst,dzis=new Date){ // dzis: data albo sam dzień tygodni
   let src=tamten(String(tekst??'').normalize('NFC'));const N=nz(src),OS=oslona(N);if(N.length!==src.length)src=N;
   const L=[];for(const m of N.matchAll(KIEDY)){const a=m.index+m[1].length;if(NIE_DZIEN.test(N.slice(0,a))||wOslonie(OS,a))continue;
     L.push({a,b:m.index+m[0].length,dz:m[4]?-((dzis-TYG.indexOf(m[4])+7)%7||7):m[5]?-(ILE_DNI[m[5]]||+m[5]):m[6]?-7:/jutr(o|ze)$/.test(m[0])?m[7]?2:1:m[3]?0:m[2]?-2:-1})}
+  for(const m of N.matchAll(ZNAK))L.push({a:m.index,b:m.index+1,dz:dniOd(m[0]),nag:1}); // „28.12: owsianka”
   for(const m of N.matchAll(NAGL))L.push({a:m.index+m[1].length+(m[2]||'').length,b:m.index+m[0].length,dz:m[4]||m[5]?-((dzis-KTORY_DZ(m[4]||m[5])+7)%7||(m[4]?7:0)):m[3]?-2:-1,nag:1});
   if(data)for(const m of N.matchAll(SWIETO)){const a=m.index+m[1].length,b=m.index+m[0].length,dz=swieto(m,data);
     if(dz===undefined||NIE_DZIEN.test(N.slice(0,a))||L.some(l=>!N.slice(l.b,a).trim()&&l.b<=a||!N.slice(b,l.a).trim()&&b<=l.a))continue;L.push({a,b,dz,zost:m[2]})} // „wczoraj na wigilii”: wystarczy samo „wczoraj”

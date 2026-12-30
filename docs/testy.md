@@ -37,7 +37,7 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 
 | Zmiana | Testy |
 | --- | --- |
-| Cokolwiek na ekranie | `walkthrough`, `budzet` (limit przycisków i słów), `pulpit`, `zaczepki` (co Szlif wysuwa sam, najwyżej jedna rzecz dziennie), `ciecia`, `duza-czcionka`, `komunikaty`, `podpowiedz`, `uwagi` |
+| Cokolwiek na ekranie | `walkthrough`, `budzet` (limit przycisków i słów, krótkie napisy na przyciskach w jednym wierszu, krój), `pulpit`, `zaczepki` (co Szlif wysuwa sam, najwyżej jedna rzecz dziennie), `ciecia`, `duza-czcionka`, `komunikaty`, `podpowiedz`, `uwagi` |
 | Posiłek ze zdania | `zdanie`, `zdanie-kcal`, `wartosci`, `bez-przecinkow`, `litery`, `nazwa`, `zdrobnienia`, `slysze`, `na-oko`, `sklad`, `niedojedzone`, `notka`, `notatki`, `roznica`, `poprawka`, `poprawki-listy`, `sprawdz`, `menu`, `napoje`, `tluszcz`, `moje-miary`, `dania-z`, `dzien-zdaniem`, `dzien-lista`, `przyklady`, `samo-kcal`, `jak-zwykle`; do tego dwie próby `zdania.mjs` i `przecinki.mjs` niżej |
 | Garnek, przepis, resztki | `kuchnia`, `kuchnia-app`, `czesc`, `domowe-dni`, `przepis` |
 | Baza produktów, szukanie, porcje | `szukaj`, `spis`, `literowki`, `porcje`, `miejsca`, `zgadnij`, `wartosci`, `kesy` |

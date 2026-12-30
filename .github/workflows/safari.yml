@@ -1,0 +1,28 @@
+name: Testy na silniku Safari
+# Te same testy, które chodzą w Chrome, na WebKicie (tests/safari). Rusza po zmianie tests/safari/start.txt na gałęzi testera.
+# Zawsze kończy się na zielono, żeby GitHub nie słał maili: wyniki są w logu (##W, ##F, ##E).
+on:
+  push:
+    branches: ['claude/project-thread-t721y2']
+    paths: ['tests/safari/start.txt']
+permissions:
+  contents: read
+concurrency:
+  group: safari
+  cancel-in-progress: true
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        czesc: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v5
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm i --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps webkit > /tmp/pw/inst.txt 2>&1; tail -3 /tmp/pw/inst.txt
+      - run: node tests/safari/bieg.js --czesc=${{ matrix.czesc }}/8 --naraz=3 || true
+        env:
+          TZ: Europe/Warsaw
+          PW_PRAWDZIWY: /tmp/pw/node_modules/playwright

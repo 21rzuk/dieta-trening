@@ -1,0 +1,5 @@
+65.3 palec: nie ma połączenia: palec
+128.9 palec: nie ma połączenia: palec
+175.6 serwuję claude/wersja-1580 0926ee9
+282.2 WYNIK HTTP/2, reset pliku | MARTWE | {"blad":"Error: strona milczy"}
+282.2 WYNIK HTTP/2, reset pliku | serwer | ["strona 35.4 h2.0","cele urwany 40.7","strona 45.4 h2.0","strona 57.7 h2.0","strona 63.5 h2.0","strona 65.2 h2.0","strona 67.2 h2.0","strona 69.2 h2.0"]

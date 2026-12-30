@@ -23,12 +23,14 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 775 KB ko
 Zasady dla nowego kodu:
 
 - Rzecz używana rzadko nie trafia do importów na górze `ui/app.js`. Dostaje swój plik i `potem(plik, wez)`: pierwsze wywołanie wczytuje, następne oddają to samo. Gdy się nie uda, aplikacja mówi o tym i próbuje przy następnym stuknięciu.
+- Dopóki `sw.js` nie ma wszystkich plików (pierwsze otwarcie), `potem` najpierw pobiera część razem z plikami, których ona potrzebuje (`calosc`), a dopiero potem ją wczytuje. Gdy import urwie się na takim pliku, Safari pamięta porażkę do zamknięcia Szlifu i więcej o niego nie pyta: „Dodaj” nie działało wtedy wcale, a „Spróbuj ponownie” nic nie dawało (Chrome pyta jeszcze raz). Pierwsze „Dodaj” trwa tyle samo co z samym importem, 2,6 s przy 200 KB/s i 150 ms opóźnienia. Część, bez której aplikacja się obejdzie (rysunek w „Zjedz palcem”), tego nie potrzebuje.
+- Duża baza produktów dochodzi w dowolnej chwili i przerysowuje listę w „Dodaj”. Nie może przy tym zniknąć pole, w którym ktoś właśnie pisze, dlatego `loadDB` omija listę z otwartym polem na kalorie z menu (`#kin`).
 - Każda taka część eksportuje `VER` (zmienia go `tools/wersja.js`), a jej plik stoi w `MODS` w `sw.js`.
 - Pole do pisania musi dostać `focus()` w tym samym stuknięciu, bo inaczej iPhone nie wysunie klawiatury. Dlatego arkusz otwiera się od razu, a na rozumienie czeka dopiero wynik.
 - Część z własnymi arkuszami i przyciskami eksportuje `init` i `akcje`: `dajU` w `ui/app.js` daje jej to, czego używa (`sheet`, `toast`, `render`…), i dopisuje akcje do `A`. Nie importuje `ui/app.js`, bo gdyby na serwerze leżała już nowsza wersja, uruchomiłaby drugą aplikację w tej samej stronie.
 - `ROZ` mówi, czy rozumienie zdań już jest. Kto woła je poza arkuszem „Dodaj”, sprawdza `ROZ` albo czeka na `rozum()`.
 
-Pilnuje tego `tests/start.js`: najwyżej 800 KB kodu przy otwarciu, żadnej rzadkiej części bez stuknięcia, pierwsze użycie każdej części bez internetu i komunikat, gdy części nie da się wczytać.
+Pilnuje tego `tests/start.js`: najwyżej 800 KB kodu przy otwarciu, żadnej rzadkiej części bez stuknięcia, pierwsze użycie każdej części bez internetu, komunikat, gdy części nie da się wczytać, „Spróbuj ponownie” po urwanym pliku i baza, która dochodzi w trakcie pisania.
 
 Zmierzone na telefonie spowolnionym 4 razy, z rokiem wpisów (1.51.1, potem ta wersja): otwarcie 0,95 i 0,63 s, przy serwerze odpowiadającym po 5 sekundach 3,4 i 0,6 s, pierwsze „Dodaj” 0,25 i 0,09 s, mikrofon 0,22 i 0,10 s.
 

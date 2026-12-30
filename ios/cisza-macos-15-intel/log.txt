@@ -71,3 +71,26 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 2230.0 zdarzenia Safari, powrót przed końcem, pasek [{"t":-28.15,"co":"nie widać"},{"t":-19.53,"co":"widać"},{"t":0.49,"co":"dźwięk","st":"running","koniec":0.85,"stk":"running"}]
 2230.0 WYNIK Safari | powrót przed końcem, pasek | {"sygnaly":[[0.49,"running",0.85]],"wyjscie":[-28.15],"powrot":[-19.53],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-19.53,"0:20"],[-18.5,"0:19"],[-17.53,"0:18"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 2236.9 WYNIK potem | Safari, powrót przed końcem, pasek: dźwięki po następnym ptaszku | []
+2243.4 RAZEM
+ikona | na ekranie, zegar | {"sygnaly":[[1.08,"running","nie zagrał"]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":1,"pierwszeCzasyPoPowrocie":[[-59.95,"1:00"],[-57.79,"0:58"],[-56.82,"0:57"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | ikona, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []
+ikona | powrót przed końcem, zegar | {"sygnaly":[[0.83,"running",94.49]],"wyjscie":[28.95],"powrot":[92.09],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[92.14,"+1:32"],[93.73,"+1:33"],[94.7,"+1:34"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | ikona, powrót przed końcem, zegar na cały ekran: dźwięki po następnym ptaszku | []
+ikona | powrót po końcu, zegar | {"sygnaly":[[0.82,"running",1.17]],"wyjscie":[19.75],"powrot":[57.19],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[57.2,"+0:57"],[58.16,"+0:58"],[59.18,"+0:59"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | ikona, powrót po końcu, zegar na cały ekran: dźwięki po następnym ptaszku | []
+ikona | na ekranie, pasek | {"sygnaly":[[0.56,"running",0.92]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.45,"0:59"],[-57.48,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | ikona, na ekranie, pasek: dźwięki po następnym ptaszku | []
+ikona | powrót przed końcem, pasek | {"sygnaly":[],"wyjscie":[-28.3],"powrot":[22.94],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[23.43,"+0:23"],[24.45,"+0:24"],[25.45,"+0:25"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | ikona, powrót przed końcem, pasek: dźwięki po następnym ptaszku | []
+ikona | powrót po końcu, pasek | {"sygnaly":[[0.07,"running",0.43]],"wyjscie":[3.97],"powrot":[41.11],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[42.15,"+0:42"],[43.14,"+0:43"],[44.16,"+0:44"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | ikona, powrót po końcu, pasek: dźwięki po następnym ptaszku | []
+Safari | na ekranie, zegar | {"sygnaly":[[0.36,"running",0.71]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.72,"0:59"],[-57.7,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | Safari, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []
+Safari | powrót przed końcem, zegar | {"sygnaly":[],"wyjscie":[-6.82],"powrot":[3.43],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[4.41,"+0:04"],[5.44,"+0:05"],[6.41,"+0:06"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | Safari, powrót przed końcem, zegar na cały ekran: dźwięki po następnym ptaszku | []
+Safari | powrót po końcu, zegar | {"sygnaly":[],"wyjscie":[-28.09],"powrot":[15.22],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[15.25,"+0:15"],[16.22,"+0:16"],[17.24,"+0:17"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | Safari, powrót po końcu, zegar na cały ekran: dźwięki po następnym ptaszku | []
+Safari | powrót po końcu, pasek | {"sygnaly":[],"wyjscie":[-27.1],"powrot":[15.27],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[15.3,"+0:15"],[16.27,"+0:16"],[17.29,"+0:17"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | Safari, powrót po końcu, pasek: dźwięki po następnym ptaszku | []
+Safari | powrót przed końcem, pasek | {"sygnaly":[[0.49,"running",0.85]],"wyjscie":[-28.15],"powrot":[-19.53],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-19.53,"0:20"],[-18.5,"0:19"],[-17.53,"0:18"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+potem | Safari, powrót przed końcem, pasek: dźwięki po następnym ptaszku | []

@@ -447,13 +447,16 @@ async function wake(on){ // w czasie treningu ekran nie gaśnie, więc odliczani
 // Pierwsze uruchomienie dźwięku zatrzymuje stronę na iPhonie na 0,4–1,1 s: najpierw rysuje się odhaczona seria, dopiero potem dźwięk, bo inaczej ginie następny ptaszek.
 // Zwłoka ma być krótka: Safari uznaje stuknięcie za zgodę na dźwięk tylko przez sekundę.
 const dzwP=()=>setTimeout(()=>{try{actx=actx||new(window.AudioContext||window.webkitAudioContext);actx.resume()}catch(e){}},60);
-function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.35)}catch(e){}}
+// iPhone wstrzymuje dźwięk, gdy Szlif jest w tle: ton zlecony wtedy zagrałby dopiero po powrocie, nawet półtorej minuty po czasie. Spóźniony sygnał lepiej pominąć, bo pasek i tak mówi „Koniec +0:24”.
+const cicho=()=>document.hidden&&(IOS||navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent)); // iPad przedstawia się jako Mac
+function ton(){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.35)}
+function beep(){try{if(!actx||cicho())return;if(actx.state==='running')return ton();const t=Date.now();Promise.resolve(actx.resume()).then(()=>{if(actx.state==='running'&&Date.now()-t<1e3&&!cicho())ton()}).catch(()=>{})}catch(e){}}
 /* Minutnik do piekarnika (core/piec.js). Strona na iPhonie nie działa w tle, więc dzwoni tylko wtedy, gdy Szlif jest na ekranie: dlatego ekran nie gaśnie.
    Kto chce odkładać telefon, składa raz skrót „Szlif minutnik” i od tej pory włącza się minutnik iPhone'a (fit.piecI). pc: {co, name, end, m} albo null. */
 let pc=null;try{pc=JSON.parse(lsGet('fit.piec')||'null');if(!pc||!(Date.now()-pc.end<72e5))pc=null}catch(e){}
 const pcD=()=>pc&&Date.now()>=pc.end,pcS=()=>lsSet('fit.piec',JSON.stringify(pc)),IOS=/iP(hone|ad|od)/.test(navigator.userAgent),aSes=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
 const skrM=m=>'shortcuts://run-shortcut?name='+encodeURIComponent('Szlif minutnik')+'&input=text&text='+m;
-function dzwon(){try{if(!actx)return;aSes('playback');if(actx.state!=='running'){actx.resume().catch(()=>{});return} // po powrocie z innej aplikacji dźwięk bywa wstrzymany: dzwonki odłożone na później zagrałyby wszystkie naraz
+function dzwon(){try{if(!actx||cicho())return;aSes('playback');if(actx.state!=='running'){actx.resume().catch(()=>{});return} // po powrocie z innej aplikacji dźwięk bywa wstrzymany: dzwonki odłożone na później zagrałyby wszystkie naraz
   [0,.22,.44].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+d;o.type='triangle';o.frequency.value=1175;g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.21)});if(navigator.vibrate)navigator.vibrate(300)}catch(e){}}
 function piecT(){const e=$('#piec');if(!pc){e.hidden=true;return}
   const d=pc.end-Date.now(),k=d<=0,s=Math.abs(k?Math.floor(d/1000):Math.ceil(d/1000));e.hidden=false;e.classList.toggle('end',k);
@@ -466,8 +469,8 @@ function tick(){
   piecT();const left=Math.ceil((restEnd-Date.now())/1000),rb=$('#rest');
   const over=Date.now()-restEnd,end=!(left>0)&&!!a&&restEnd>0&&over<18e4; // po przerwie przez 3 minuty licznik czasu ponad przerwę
   if(left>0&&a){rb.hidden=false;rb.classList.remove('end');$('#restl').textContent='Przerwa';$('#restt').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#restp').style.width=(restLen>0?Math.max(0,Math.min(100,(restEnd-Date.now())/restLen*100)):0)+'%'}
-  else if(end){rb.hidden=false;rb.classList.add('end');$('#restl').textContent='Koniec';$('#restt').textContent='+'+Math.floor(over/6e4)+':'+String(Math.floor(over/1e3)%60).padStart(2,'0');$('#restp').style.width='0%';if(resting)beep()}
-  else{rb.hidden=true;rb.classList.remove('end');if(resting&&a&&restEnd)beep()}
+  else if(end){rb.hidden=false;rb.classList.add('end');$('#restl').textContent='Koniec';$('#restt').textContent='+'+Math.floor(over/6e4)+':'+String(Math.floor(over/1e3)%60).padStart(2,'0');$('#restp').style.width='0%';if(resting&&over<3e3)beep()} // po powrocie z innej aplikacji pierwszy taki obrót przychodzi długo po końcu
+  else{rb.hidden=true;rb.classList.remove('end')}
   resting=left>0&&!!a;if(pc&&!rb.hidden){if(pcD())rb.hidden=true;else $('#piec').hidden=true}document.body.classList.toggle('resting',resting||end||!!pc);
   if(a&&(resting||Date.now()-Math.max(ruch,restEnd)<9e5)||pc&&Date.now()-pc.end<18e4){if(!wl||wl.released)wake(true)}else if(wl)wake(false); // kwadrans bez dotyku to zostawiony telefon; awake 0 (wyłączone w starszej wersji) dalej znaczy nie
 }

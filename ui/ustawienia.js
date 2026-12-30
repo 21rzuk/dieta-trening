@@ -1,12 +1,12 @@
 /* ---------- Ustawienia w trzech sekcjach ----------
    Dieta (cele, cel ze wzoru), Dane (zapis, kopia, usuwanie),
    O aplikacji (polityka prywatności, kontakt, zdrowie, źródła i licencje, wersja). Każda sekcja ma Wróć do menu. */
-import {ago,dshort,pl} from '../core/util.js?v=1.59.0';
-import {S,adopt,blank,setS} from '../core/state.js?v=1.59.0';
-import {TXT} from '../core/cele.js?v=1.59.0';
-import {beforeUpdate,persist,store} from '../platform/store.js?v=1.59.0';
-import {$} from './ruch.js?v=1.59.0';
-export const VER='1.59.0'; // porównuje ją ui/app.js (taSama)
+import {ago,dshort,pl} from '../core/util.js?v=1.59.1';
+import {S,adopt,blank,setS} from '../core/state.js?v=1.59.1';
+import {TXT} from '../core/cele.js?v=1.59.1';
+import {beforeUpdate,persist,store} from '../platform/store.js?v=1.59.1';
+import {$} from './ruch.js?v=1.59.1';
+export const VER='1.59.1'; // porównuje ją ui/app.js (taSama)
 let IC,INFO,ZDR,close,esc,hm,naDzis,render,sheet,toast,up,upCheck,uwAdr,verCard,zA;export const init=u=>{({IC,INFO,ZDR,close,esc,hm,naDzis,render,sheet,toast,up,upCheck,uwAdr,verCard,zA}=u)}; // z ui/app.js
 const ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let prvL=[];const prvAt=x=>dshort(ymd(x.at))+', '+hm(x.at),prvTxt=x=>(x.ver?'wersja '+x.ver+' · ':'')+pl(Object.values(x.o.days||{}).filter(d=>d&&(d.items&&d.items.length||d.weight)).length,'dzień','dni','dni')+' z wpisami, '+pl(Object.values(x.o.workouts||{}).filter(w=>w&&w.end).length,'trening','treningi','treningów');

@@ -9,7 +9,7 @@ import {ktore} from './nazwa-cw.js?v=1.58.0';
 import {CW} from './cwiczenia.js?v=1.58.0';
 import {uslysz} from './uslyszane.js?v=1.58.0';
 import {maSS,pary,razem,znaki} from './superseria-zdanie.js?v=1.58.0';
-import {roznice} from './inaczej.js?v=1.58.0';
+import {kgCzyR,roznice} from './inaczej.js?v=1.58.0';
 
 /* ---------- liczby słowami ---------- */
 const JED={dwoma:2,trzema:3,czterema:4,piecioma:5,szescioma:6,siedmioma:7,osmioma:8,dziewiecioma:9,jeden:1,jedna:1,jedno:1,jedne:1,jednej:1,dwa:2,dwie:2,dwoch:2,trzy:3,trzech:3,cztery:4,czterech:4,piec:5,pieciu:5,szesc:6,szesciu:6,siedem:7,siedmiu:7,osiem:8,osmiu:8,dziewiec:9,dziewieciu:9},
@@ -32,8 +32,9 @@ const udo=(T,i)=>{const p=T[i-1],o=T[i-2];return p.v>6||o&&(/^(x|razy|po)$/.test
 /* Dyktowanie nie robi pauz: „osiemdziesiąt cztery razy osiem” to 80 kg i 4 razy 8, „sto osiemdziesiąt jeden raz” to 180 na raz, „85 serii po 5” to 80 i 5 serii, a „stówa czterdzieści” to 140.
    dw: da się czytać na dwa sposoby („85 razy 5”), więc lista prosi o sprawdzenie. Przy własnej masie ciała („pompki 25 razy 4”) liczba zostaje cała. */
 const BEZC=/^(pompk\w*|pompek|brzusz\w*|plank\w*|desk\w*|unosz\w*|podciag\w*|dip\w*|allah\w*)$/;
+const KTORAS=/(^| )(ostatni|drug|trzeci|czwart|piat|szost)(a|ia|ej|iej)( seri[ai])?$/; // „ostatnia 28 razy 6”: jedna seria to nie „20, osiem razy 6”
 function sklejone(T){
-  for(let i=0;i<T.length;i++){const x=T[i],y=T[i+1],z=T[i+2],p=T[i-1];if(x.k!=='n'||!(x.v>20)||x.v%1||!(x.v%10)||!y||y.k!=='w'||p&&(p.r==='x'||/^(razy|po|serii|serie)$/.test(p.r)||p.r==='na'&&x.v<50))continue;
+  for(let i=0;i<T.length;i++){const x=T[i],y=T[i+1],z=T[i+2],p=T[i-1];if(x.k!=='n'||!(x.v>20)||x.v%1||!(x.v%10)||!y||y.k!=='w'||y.r==='razy'&&z&&z.k==='n'&&KTORAS.test((T[i-2]?T[i-2].r:'')+' '+(p?p.r:''))||p&&(p.r==='x'||/^(razy|po|serii|serie)$/.test(p.r)||p.r==='na'&&x.v<50))continue;
     const u=x.v%10,ser=SER.test(y.r),raz=y.r==='raz'&&u===1,ile=y.r==='razy'&&z&&(z.k==='n'||z.r==='po'),po=y.r==='po'&&z&&z.k==='n'&&z.v<=30&&u>2&&u<7&&!(T[i+3]&&/^(x|razy)$/.test(T[i+3].r));if(!(ser||raz||ile||po))continue;
     if(!ser&&!raz){let j=i-1;while(j>=0&&!GL.test(T[j].r))j--;if(j>=0&&BEZC.test(T[j].r))continue}
     const dw=!ser&&!raz&&z.r!=='po'&&(u===5||x.v<50&&!(u%2));T.splice(i,1,{...x,o:String(x.v-u),v:x.v-u,...(dw?{dw:1}:{})},{...x,o:String(u),r:String(u),v:u});i++}
@@ -189,7 +190,8 @@ function podziel(L,ctx,zaj,bez){ // bez: „bez skosu boki 10 3x12”, więc opu
 const kop=(n,x)=>Array(Math.max(1,Math.min(20,Math.floor(n)||1))).fill(x); // „7,5 serie” z pomyłki dyktowania nie może wywrócić listy
 function serie(T,ctx){ // ctx: {w: ciężar z planu, sek: na czas}
   const G=[];let W,s=0,popr=0,wst=0,nw=0,rampa=0; // G: grupy {w,L:[powt.],rep}, s: „3 serie” czekające na powtórzenia, wst: ciężar podany po seriach
-  const n=i=>T[i]&&T[i].k==='n',kg=i=>T[i]&&T[i].k==='kg',cz=i=>T[i]&&T[i].k==='cz',k=i=>T[i]?T[i].k:'',v=i=>T[i].v,ost=()=>G[G.length-1],wz=x=>ctx.w>0&&Math.abs(x-ctx.w)<=Math.max(2.5,ctx.w*.3),cal=x=>Number.isInteger(x);
+  const n=i=>T[i]&&T[i].k==='n',kg=i=>T[i]&&T[i].k==='kg',cz=i=>T[i]&&T[i].k==='cz',k=i=>T[i]?T[i].k:'',v=i=>T[i].v,ost=()=>G[G.length-1],wz=x=>ctx.w>0&&Math.abs(x-ctx.w)<=Math.max(2.5,ctx.w*.3),para=(a,b)=>(ost()&&ost().w!==undefined?Math.abs(a-ost().w)<=ost().w*.3:wz(a))&&b<=a*.6, // „28 8” przy 26 kg: ciężar i powtórzenia
+   cal=x=>Number.isInteger(x);
   const daj=(L,rep,w)=>{if(popr&&G.length){const g=G.pop();if(w===undefined&&W===undefined)W=g.w;if(!rep&&!s&&L.length===1&&g.L.length>1&&w===undefined){G.push(g);if(g.rep)g.L=g.L.map(()=>L[0]);else g.L[g.L.length-1]=L[0];popr=0;return}}popr=0;if(s&&L.length===1){L=kop(s,L[0]);rep=1}s=0;nw=0;G.push({w:w!==undefined?w:W,L,rep,wst});return G};
   const ciez=x=>{nw=1;if(popr&&G.length&&G.at(-1).w!==undefined){const nast=T.slice(i).find(q=>/^(n|cz|x|ser)$/.test(q.k));if(!nast)G.at(-1).w=x}else{let q=G.length;while(q&&G[q-1].w===undefined&&!G[q-1].bw)q--;if(q<G.length&&!s){for(;q<G.length;q++)G[q].w=x;wst=1}else if(wst&&G.length&&G.at(-1).wst&&!s){G.at(-1).w=x}}W=x;if(!G.length)popr=0};
   const pozno=(x,j)=>{const g=ost(),q=pomin(j);if(g&&!s&&g.w!==undefined&&!/^(n|cz|x|ost|nr)$/.test(k(q))){g.w=x;W=x;return 1}return 0}; // „… 3 serie po 8 na 80”: ciężar po seriach dotyczy ostatniej grupy
@@ -201,7 +203,7 @@ function serie(T,ctx){ // ctx: {w: ciężar z planu, sek: na czas}
     if(L.length>2&&!ctx.mc&&!ctx.sek&&L[0]<=Math.max(...L.slice(1))+3&&k(j)==='na'&&(n(j+1)||kg(j+1))&&!T.slice(j+2).some(q=>/^(n|kg|cz|x|razy|ser|nie|ost|nr|plus|min|rampa)$/.test(q.k))){for(const r of L)G.push({w:v(j+1),L:[r]});i=T.length}} // „wznosy 15 15 13 14 na 18”: powtórzenia i na końcu ciężar
   while(i<T.length){const t=T[i];
     if(t.k==='rampa'){rampa=t.v;i++;continue}
-    if(ctx.rp&&!G.length&&/^(plus|min|ile)$/.test(t.k)){if(!ctx.zm){i++;continue}if(t.k==='plus')ctx.zm.push({dw:t.v,...(t.i!=null?{i:t.i}:{})});else if(t.k==='ile'){ctx.zm.push({ile:t.v});const j=pomin(/^(po|na)$/.test(k(i+1))?i+2:i+1);if(t.v===1&&n(j)&&v(j)<=30&&!T.slice(j+1).some(q=>/^(n|kg|cz|ser)$/.test(q.k))){ctx.zm.push({i:-1,r:v(j)});i=j}}else for(let q=0;q<Math.min(t.ile,ctx.s||3);q++)ctx.zm.push({i:t.i<0?q-t.ile:t.i+q,...(t.v>=1e3?{x:1}:{dr:-t.v})});i++;continue}
+    if(ctx.rp&&!G.length&&/^(plus|min|ile)$/.test(t.k)){if(!ctx.zm){i++;continue}if(t.k==='plus')ctx.zm.push({dw:t.v,...(t.i!=null?{i:t.i}:{})});else if(t.k==='ile'){ctx.zm.push({ile:t.v});const j=pomin(/^(po|na)$/.test(k(i+1))?i+2:i+1);if(t.v===1&&n(j)&&v(j)<=30&&!T.slice(j+1).some(q=>/^(n|kg|cz|ser)$/.test(q.k))){ctx.zm.push({i:-1,r:v(j),...(/^(pow|razy)$/.test(k(j+1))||ctx.sek?{}:{g:k(j-1)==='po'?2:1})});i=j}}else for(let q=0;q<Math.min(t.ile,ctx.s||3);q++)ctx.zm.push({i:t.i<0?q-t.ile:t.i+q,...(t.v>=1e3?{x:1}:{dr:-t.v})});i++;continue}
     if(t.k==='ile'){const L=G.flatMap(g=>g.L.map(r=>({...g,L:[r]})));if(t.v>0&&L.length)for(let q=0;q<t.v;q++)L.push({...L.at(-1)});G.splice(0,G.length,...L);i++;continue}
     if(t.k==='plus'){const g=ost(),b=!nw&&g&&g.w!==undefined?g.w:W??ctx.w;if(b!==undefined){W=b+t.v;nw=1}else ciez(t.v);i++;if(k(i)==='na'&&n(i+1)&&v(i+1)<=30)i++;continue}
     if(t.k==='min'){const S=G.flatMap(g=>g.L.map(r=>({w:g.w,L:[r],wst:g.wst}))),od=t.i<0?S.length-t.ile:t.i;if(S[od]){for(let q=od;q<od+t.ile&&S[q];q++)S[q].L=[t.v>=1e3?0:Math.max(0,(S[q].L[0]||0)-t.v)];G.splice(0,G.length,...S.filter(g=>g.L[0]!==0))}i++;continue}
@@ -223,19 +225,24 @@ function serie(T,ctx){ // ctx: {w: ciężar z planu, sek: na czas}
       if(n(i+1)||kg(i+1)){let j=i+2;if(k(j)==='sep')j++;if(T[j]&&T[j].k==='w'&&T[j].r==='tylko'){i=j+1;popr=G.length?1:0;continue}}popr=1;i++;continue}
     if(t.k==='bezw'){W=undefined;if(t.o)for(const g of G)if(g.w===undefined)g.bw=1;i++;continue} // „1x10 bez ciężaru, 2x10 5 kg”: pierwsza zostaje bez ciężaru
     if(t.k==='ost'||t.k==='nr'){let j=i+1,ile=1;if(n(j)&&v(j)<=(t.r==='pierwsze'?5:3)&&(t.k==='ost'||t.r==='pierwsze')&&(k(j+1)==='ser'||/^(po|na|sep|n|kg|z)$/.test(k(j+1)))){ile=v(j);j++}else if(t.k==='ost'&&n(i-1)&&0)ile=v(i-1);
-      while(T[j]&&/^(ser|sep|po|na|w|z)$/.test(T[j].k))j++;const dal1=()=>{let q=j;while(T[q]&&(k(q)==='w'&&/^(tez|tylko|juz|i|ale|znowu|a)$/.test(T[q].r)||k(q)==='na'))q++;if(q>j&&n(q)&&v(q)<=30&&!wzor(q))j=q};
-      let w,r;if(kg(j)){w=v(j);j++;while(/^(na|po|x|sep)$/.test(k(j))&&n(j+1))j++;if(n(j)&&!wzor(j)){r=v(j);j++}}
+      while(T[j]&&/^(ser|sep|po|na|w|z)$/.test(T[j].k))j++;
+      if(ile>1&&n(j)){const C=[];let q=j;while(n(q)&&cal(v(q))&&v(q)<=30&&!wzor(q)){C.push(T[q++]);if(k(q)==='pow')q++;let p=q;while(k(p)==='sep'||k(p)==='w'&&/^(i|a|oraz|potem|pozniej)$/.test(T[p].r))p++;if(!n(p))break;q=p}
+        if(C.length===ile&&!/^(na|kg|x|razy|po)$/.test(k(q))&&!para(C[0].v,C[1].v)){const cale=!G.length&&ctx.zm||ost()&&ost().rep||s;T.splice(i,q-i,...C.flatMap((c,a)=>[{...t,...(cale?{k:'nr',i:t.k==='ost'?a-ile:a,r:'seria'}:{r:'ostatnia'})},c]));continue}} // „dwie ostatnie 7 i 6”: każda seria ma swoją liczbę
+      const dal1=()=>{let q=j;while(T[q]&&(k(q)==='w'&&/^(tez|tylko|juz|i|ale|znowu|a)$/.test(T[q].r)||k(q)==='na'))q++;if(q>j&&n(q)&&v(q)<=30&&!wzor(q))j=q};
+      let w,r,go=0;if(kg(j)){w=v(j);j++;while(/^(na|po|x|sep)$/.test(k(j))&&n(j+1))j++;if(n(j)&&!wzor(j)){r=v(j);j++}}
       else if(cz(j)){r=v(j);j++}
-      else if(n(j)){if(/^(na|x|razy)$/.test(k(j+1))&&(n(j+2)||kg(j+2))){[w,r]=kg(j+2)||v(j+2)>30&&v(j)<=30||k(j+1)==='razy'&&v(j+2)>v(j)?[v(j+2),v(j)]:[v(j),v(j+2)];j+=3}else if(v(j)>30&&!ctx.sek||!cal(v(j))){w=v(j);j++;dal1();if(n(j)&&v(j)<=30&&!wzor(j)){r=v(j);j++}}else{r=v(j);j++}if(k(j)==='na'&&(kg(j+1)||n(j+1)&&v(j+1)>30)){w=v(j+1);j+=2}}
+      else if(n(j)){if(/^(na|x|razy)$/.test(k(j+1))&&(n(j+2)||kg(j+2))){[w,r]=kg(j+2)||v(j+2)>30&&v(j)<=30||k(j+1)==='razy'&&v(j+2)>v(j)?[v(j+2),v(j)]:[v(j),v(j+2)];j+=3}else if(v(j)>30&&!ctx.sek||!cal(v(j))){w=v(j);j++;dal1();if(n(j)&&v(j)<=30&&!wzor(j)){r=v(j);j++}}else if(!ctx.sek&&(q=>n(q)&&cal(v(q))&&!wzor(q)&&!n(q+1)&&para(v(j),v(q)))(k(j+1)==='sep'||k(j+1)==='po'?j+2:j+1)){w=v(j);j+=k(j+1)==='n'?1:2;r=v(j);j++}
+        else{r=v(j);go=ctx.sek||/^(pow|razy)$/.test(k(j+1))?0:k(j-1)==='po'?2:1;j++}if(k(j)==='na'&&(kg(j+1)||n(j+1)&&v(j+1)>30)){w=v(j+1);j+=2;go=0}}
       else{i++;continue}
+      const gm=go?{g:go}:{},jakKg=(w0,r0)=>go&&kgCzyR(r,w0,r0)===2; // „4x10 26, ostatnia 28”: to 28 kilo
       if(k(j)==='pow')j++;const g=ost();popr=0;
       if(s&&!g){G.push({w:W,L:kop(s,null),rep:1});s=0}
       const S=G.flatMap((q,a)=>q.L.map((_,b)=>[a,b]));let L;
-      if(t.k==='nr')L=ile>1&&!t.i?S.slice(0,ile):S[t.i]?[S[t.i]]:[];else L=ost()&&ost().rep?S.slice(-ile):[];
-      if(!G.length&&t.k==='nr'&&ctx.zm){for(let q=0;q<ile;q++)ctx.zm.push({i:t.i+q,...(w!==undefined?{w}:{}),...(r!==undefined?{r}:{})})}
-      else if(!G.length&&t.k==='ost'&&ctx.zm){for(let q=ile;q>0;q--)ctx.zm.push({i:-q,...(w!==undefined?{w}:{}),...(r!==undefined?{r}:{})})}
-      else if(!L.length)for(let q=0;q<ile;q++)G.push({w:w!==undefined?w:W,L:[r??null]});
-      else for(const[a,b]of L.reverse()){const q=G[a],nowe=[];if(b)nowe.push({...q,L:q.L.slice(0,b)});nowe.push({w:w!==undefined?w:q.w,L:[r!==undefined?r:q.L[b]],rep:q.rep});if(b<q.L.length-1)nowe.push({...q,L:q.L.slice(b+1)});G.splice(a,1,...nowe)}
+      if(t.k==='nr')L=ile>1&&!t.i?S.slice(0,ile):S.at(t.i)?[S.at(t.i)]:[];else L=ost()&&ost().rep?S.slice(-ile):[];
+      if(!G.length&&t.k==='nr'&&ctx.zm){for(let q=0;q<ile;q++)ctx.zm.push({i:t.i+q,...(w!==undefined?{w}:{}),...(r!==undefined?{r,...gm}:{})})}
+      else if(!G.length&&t.k==='ost'&&ctx.zm){for(let q=ile;q>0;q--)ctx.zm.push({i:-q,...(w!==undefined?{w}:{}),...(r!==undefined?{r,...gm}:{})})}
+      else if(!L.length)for(let q=0;q<ile;q++)G.push(g&&jakKg(g.w,g.L.at(-1))?{w:r,L:[g.L.at(-1)]}:{w:w!==undefined?w:W,L:[r??null]});
+      else for(const[a,b]of L.reverse()){const q=G[a],nowe=[];if(b)nowe.push({...q,L:q.L.slice(0,b)});nowe.push(jakKg(q.w,q.L[b])?{w:r,L:[q.L[b]],rep:q.rep}:{w:w!==undefined?w:q.w,L:[r!==undefined?r:q.L[b]],rep:q.rep});if(b<q.L.length-1)nowe.push({...q,L:q.L.slice(b+1)});G.splice(a,1,...nowe)}
       i=j;continue}
     if(t.k==='kg'){const x=t.v;i++;
       if(k(i)==='x'||k(i)==='na'||k(i)==='razy'){ // 80 kg x 8 (x 3), 80 kg na 8; „podciąganie 8, 8, z 10 kg na 5”: pierwsze serie zostają bez ciężaru
@@ -499,7 +506,7 @@ export function trZ(tekst,o={}){
     const lz=q.map(y=>({...y})),S=q.some(y=>/^(n|kg|cz)$/.test(y.k)||o.rp&&ROZN.test(y.k))?serie(q,{w:p.w,s:p.s,nie,mc:BEZKG.test(x.name||x.raw||'')?2:MC.test(x.name||x.raw||''),sek:x.name?sek(x.name):q.some(y=>y.k==='cz'),rp:o.rp,zm:x.plan||x.ost||o.rp&&x.name?zm:null}):[];
     if(x.plan||x.ost)return S.length&&!zm.length?{...z,plan:undefined,ost:undefined,sets:S}:{...z,...(zm.length?{zm}:{})};
     if(o.rp&&!x.name&&!S.length)pom.push(z.raw); // różnica przy nazwie, której nie znam: niech będzie widać
-    if(o.rp&&x.name){z.rp=o.rp;if(zm.length)z.zm=zm;const N=lz.filter(y=>/^(n|kg)$/.test(y.k));if(lz.some((y,j)=>y.k==='n'&&y.v===1&&lz[j+1]&&/^(ser|x|razy)$/.test(lz[j+1].k)))z.jedna=1;if(N.length===1&&N[0].k==='n'&&!lz.some(y=>/^(po|pow|ser|x|razy)$/.test(y.k)))z.gola=1}
+    if(o.rp&&x.name){z.rp=o.rp;if(zm.length)z.zm=zm;const N=lz.filter(y=>/^(n|kg)$/.test(y.k));if(lz.some((y,j)=>y.k==='n'&&y.v===1&&lz[j+1]&&/^(ser|x|razy)$/.test(lz[j+1].k)))z.jedna=1;if(N.length===1&&N[0].k==='n'&&!lz.some(y=>/^(po|pow|ser|x|razy)$/.test(y.k)))z.gola=1;if(N.length>1&&N.every(y=>y.k==='n')&&lz.every(y=>/^(n|sep|w)$/.test(y.k))&&new Set(N.slice(1).map(y=>lz[lz.indexOf(y)-1].k)).size===1)z.gole=N.map(y=>y.v)} // goły, równy szereg; „8 15,15,12” to 8 kg i trzy serie
     const lic=q.filter(y=>/^(n|kg)$/.test(y.k));if(wsz&&lic.length<2&&!q.some(y=>y.k==='cz'))return{...z,sets:kop(wsz[0],0).map(()=>({w:lic.length?lic[0].v:null,r:wsz[1]}))};
     if(z.name==='Podciąganie na drążku'&&!/podci/i.test(nz(z.raw))&&S.some(y=>y.w>30)&&!(p.w>30)){const h=/wask/.test(nz(z.raw))?'Ściąganie drążka wąsko':'Ściąganie drążka wyciągu',m=[h,'Ściąganie drążka wyciągu','Ściąganie drążka wąsko','Ściąganie drążka podchwytem'].find(n=>ctx.plan.some(y=>y.name===n))||h;z.alt=[z.name];z.name=m;z.sure=false} // „drążek wąsko 60 kg”: tyle nikt sobie nie dowiesza, to wyciąg
     if(!z.sure&&z.name&&S.length&&S[0].w>0){const wg=n=>(ctx.plan.find(y=>y.name===n)||{}).w,bl=n=>Math.abs(Math.log(S[0].w/wg(n))),K=[z.name,...z.alt].filter(n=>wg(n)>0&&(n===z.name||!E.some(y=>y.name===n))); // ciężar podpowiada, o które ćwiczenie z planu chodzi

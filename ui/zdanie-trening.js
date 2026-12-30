@@ -128,7 +128,7 @@ export function lista(w,tekst){
   const L=[],bez=[...o.us];function jest(n){return w.ex.find(e=>nz(e.name)===nz(n))}
   function wiersz0(x,t){const z=x.plan?'plan':x.ost?'ost':'',zm=x.zm,k=klucz(x),f=fix[k]||{},name=f.name||f.byl&&x.pop&&x.pop.byla||x.name||duza(x.raw),e=jest(name);
       const baza=n=>n===1?(e?zEx(e):[]):(lastSets(name,w.id)||[]).map(s=>({w:String(s.w??'').trim()===''?null:num(s.w),r:num(s.r)||null})),B=z?baza(z==='plan'?1:2):x.rp?baza(x.rp):[],zp=x.rp||zm?zPlanu(z?{zm}:x,B):null; // „reszta jak w planie”: czego nikt nie powiedział, jest z planu
-      let sets=zp?zp.sets:z?B:x.sets.map(s=>({...s}));if(zp&&zp.alt)x={...x,dw:1};
+      let sets=zp?zp.sets:z?B:x.sets.map(s=>({...s}));if(zp&&(zp.alt||zp.kg))x={...x,dw:zp.alt?1:0,...(zp.kg?{zg:0}:{})};
       // liczby dziwne albo inne niż poprzednim razem: lista pyta i daje inne odczytanie do stuknięcia. Gdy zdanie znaczy jedno albo drugie („3x 10/8”), pierwsze stoi to, które pasuje do poprzedniego razu
       const h=z?null:(lastSets(name,w.id)||[]).map(s=>({w:String(s.w??'').trim()===''?null:num(s.w),r:num(s.r)||0})),wl=s=>watpie(name,s,h,RegExp('(^|\\D)'+s.length+'\\s*(x|\\*|seri)','i').test(tekst)),pod=s=>s.map(q=>(q.w??'')+'x'+(q.r??'')).join();let wat=z||x.pop?'':wl(sets),odc=[];if(x.dw===2&&h&&h.some(s=>s.w===sets[0].w))x={...x,dw:0}; // na tej maszynie naprawdę było 103 kg
       // jedna seria to najczęściej zgubiona liczba serii („85 razy 5” zamiast „85, trzy razy 5”), więc 3 i 4 stoją od razu do stuknięcia

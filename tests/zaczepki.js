@@ -40,6 +40,24 @@ const KOL=['basen','kopia','cel','zak'];
 {const zm=s=>{s.days={};s.workouts={};for(let i=1;i<9;i++){const d=shift(Z,-2*i);s.workouts['w'+i]={id:'w'+i,u:1,name:'Góra',date:d,start:ms(d),end:ms(d)+36e5,ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'60',r:'8',done:true,t:ms(d)+6e4}]}]}}},{c,otworz}=await telefon(dane({zm})),L=[];
  for(let i=0;i<4;i++){const p=await otworz(shift(Z,i));L.push(await p.locator('#v .card.nag').count());await p.close()}ok(L.join()==='1,0,0,1','karta o kopii na Treningu: pierwszy i czwarty dzień, nie codziennie ('+L.join()+')');await c.close()}
 
+// kto nigdy nie domyka dnia (śniadanie i obiad, bez kolacji), też dostaje przypomnienie o kopii: w pierwszym dniu trzeciego tygodnia, zaraz po wpisaniu posiłku, a potem raz na tydzień
+const bezKol=(od,b)=>s=>{s.workouts={};for(const k of Object.keys(s.days))if(k<shift(Z,od)||k>=Z)delete s.days[k];else s.days[k].items=s.days[k].items.filter(i=>i.meal<2);if(b)s.backupAt=ms(shift(Z,b))};
+const zliczane=L=>L.map((k,i)=>k==='kopia'?i+1:0).filter(Boolean).join();
+await Promise.all([
+(async()=>{const{c,otworz}=await telefon(dane({zm:bezKol(-7)})),L=[],R=[],W=[];
+ for(let i=0;i<15;i++){const p=await otworz(shift(Z,i),13);R.push(await p.przod());await p.tapp('[data-a=prop][data-m=d]');L.push(await p.przod());await p.close();const q=await otworz(shift(Z,i),19);W.push(await q.przod());await q.close()}
+ ok(zliczane(L)==='8,15'&&L.every(k=>k==='kopia'||k==='m2'),'bez kolacji: kopia staje po wpisaniu posiłku w 15. dniu wpisów i znowu po tygodniu ('+L.join(' ')+')');
+ ok(![...R,...W].includes('kopia'),'komuś, kto dopiero przyszedł coś wpisać, nie zasłania posiłku ('+[...new Set([...R,...W])].join(' ')+')');await c.close()})(),
+// kto domyka dni, ma je dalej tylko wieczorem, także zaraz po aktualizacji, gdy nie ma jeszcze żadnego śladu
+(async()=>{const{c,otworz}=await telefon(dane({zm:s=>{for(const k of Object.keys(s.days))if(k>=Z)delete s.days[k]}})),p=await otworz(Z,8);await p.tapp('.dk [data-a=add]');await p.tapp('#sheet [data-a=prop]');const a=await p.przod();ok(a==='m1','kto domyka dni, po śniadaniu widzi obiad, a nie kopię: '+a);await c.close()})(),
+// „Później” oddaje miejsce kolacji, a zaczęta lista zakupów nie chowa kopii
+(async()=>{const{c,otworz}=await telefon(dane({zm:bezKol(-20)}),{'fit.zacz':JSON.stringify({kopia:shift(Z,-8)})}),q=await otworz(Z,14);await q.tapp('.dk [data-k=zak]');if(!await q.locator('#shade.on').count())await q.tapp('.dk [data-a=zak]');await q.tapp('#sheet [data-a=close]');await q.close();const p=await otworz(Z,15);await p.tapp('[data-a=prop][data-m=d]');const a=await p.przod();await p.tapp('[data-a=nagLater]');const z=(await p.zakl()).split(',')[0],b=await p.przod();ok(a==='kopia'&&b==='m2'&&z==='zak','przed zaczętą listą zakupów, a „Później” od razu oddaje miejsce: '+[a,z,b].join(', '));await c.close()})(),
+// kopia zrobiona: następne przypomnienie po posiłku dopiero, gdy ma dwa tygodnie
+(async()=>{const w=[];for(const b of[-10,-15]){const{c,otworz}=await telefon(dane({zm:bezKol(-20,b)}),{'fit.zacz':JSON.stringify({kopia:shift(Z,-16)})}),p=await otworz(Z,13);await p.tapp('[data-a=prop][data-m=d]');w.push(await p.przod());await c.close()}ok(w.join()==='m2,kopia','kopia sprzed 10 dni: nic, sprzed 15 dni: przypomnienie ('+w.join(', ')+')')})(),
+// ma cel kalorii, ale wpisuje same treningi: karta na Treningu, też raz na tydzień
+(async()=>{const zm=s=>{s.days={};s.workouts={};for(const i of[2,5,9,12,15,18]){const d=shift(Z,-i);s.workouts['w'+i]={id:'w'+i,u:1,name:'Góra',date:d,start:ms(d),end:ms(d)+36e5,ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'60',r:'8',done:true,t:ms(d)+6e4}]}]}}},{c,otworz}=await telefon(dane({ust:{kcal:2300,p:150,f:70,c:260},zm})),L=[];
+ for(let i=0;i<12;i++){const p=await otworz(shift(Z,i),17);await p.tapp('#nav [data-t=trening]');L.push(await p.locator('#v .card.nag').count());await p.close()}ok(L.join('')==='000010000001','kto ma cel i same treningi, widzi kartę o kopii raz na tydzień ('+L.join('')+')');await c.close()})()]);
+
 // aktualizacja bez nowości: numer i „Wpisy są na miejscu”, niczego nie chce
 {const{c,otworz}=await telefon(dane(),{'fit.verpl':'1.50.0','fit.nowe':VER}),p=await otworz(Z,9);await p.clock.runFor(1500);ok(/Wpisy są na miejscu/.test(await p.locator('#toast').textContent())&&await p.locator('#toast button').isHidden()&&await p.locator('#upd').isHidden(),'nowa wersja bez nowości: sam numer, bez przycisku i bez paska');await c.close()}
 

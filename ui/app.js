@@ -227,17 +227,19 @@ const zaczD=()=>{try{return JSON.parse(lsGet('fit.zacz'))||{}}catch(e){return{}}
 function dodatek(np){const gotowe=np<0;let cz=null;const raz=d=>gotowe&&!wolnoZ(d.k)?(cz=cz||{...d,cz:1},0):{...d,r:1}; // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia dopiero, gdy posiłki są wpisane, a nowa lista zakupów od 14 albo po posiłkach
   const zs=!(swieto(cur)&&day(cur).stol)&&zaleglyStol(cur);
   if(zs)return{k:'stol',n:'Stół',c:()=>dkBtn(`data-a="stol" data-k="${zs.k}"`,`<span>Co było na talerzu?<small>${esc(zs.n)}</small></span>`,dkX(`data-a="stPom" data-k="${zs.k}"`,'Pomiń')+okoB(gotowe?3:np)+mowB(gotowe?3:np,' data-dz="1"'))}; // pytanie o wczorajszy stół stoi przed posiłkami, więc aparat i mikrofon na dzisiejsze jedzenie zostają obok
+  const kop=()=>({k:'kopia',n:'Kopia',c:()=>dkBtn('data-a="backup"','Zapisz kopię wpisów',dkX('data-a="nagLater"','Później'))});
+  if(!gotowe&&kopiaZ()&&swiezo()&&wolnoZ('kopia'))return{...kop(),r:1,pr:1}; // kto nie domyka dnia, nie doczeka się jej wieczorem: raz na tydzień staje z przodu zaraz po wpisaniu posiłku, przed zaczętą listą zakupów
   const trwa=zkTrwa(),lista=()=>{const L=zkWid(),n=L.filter(x=>x.ok).length;return{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"',`Lista zakupów${n?` · ${n} z ${L.length}`:''}`)}};
   if(trwa&&!gotowe)return lista(); // zaczęta stoi pierwsza do wieczora; jeden nieodhaczony wiersz chowałby inaczej kopię, basen i przegląd celu przez cały tydzień
   const ch=cHabit();if((gotowe||new Date().getHours()>=14)&&ch&&ch.ile>1&&ch.d===new Date().getDay()&&lsGet('fit.bas')!==today()&&!cardios().some(w=>w.date===today())){const d=raz({k:'basen',n:ch.name,c:()=>dkBtn(`data-a="cQuick" data-n="${esc(ch.name)}"`,`Zapisz: ${esc(ch.name)}, ${cmin||cPrev(ch.name)} min`,dkX('data-a="basX"','Pomiń'))});if(d)return d} // w dniu, w którym się go zwykle robi (od dwóch razy); rano nie zajmuje miejsca, a pominięty oddaje kolejkę zakupom
-  if(gotowe&&kopiaT()){const d=raz({k:'kopia',n:'Kopia',c:()=>dkBtn('data-a="backup"','Zapisz kopię wpisów',dkX('data-a="nagLater"','Później'))});if(d)return d}
+  if(gotowe&&kopiaT()){const d=raz(kop());if(d)return d}
   const c=(gotowe||new Date().getHours()>=14)&&celStan(),q=c&&c.z?raz({k:'cel',n:'Cel',c:()=>dkBtn('data-a="celP"',celPyt(c))}):gotowe&&revNow()&&raz({k:'cel',n:'Cel',c:()=>dkBtn('data-a="kal"','Zobacz przegląd celu')});if(q)return q;
   if(trwa)return lista();
   return(gotowe||new Date().getHours()>=14||dkS==='zak')&&zakCard()&&raz({k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"','Ułóż listę zakupów')})||cz}
 function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(np),W=cur<=today()&&!nieWazy(),h=new Date().getHours();
   const Q=[...(D?[D]:[]),...(W?[{k:'waga',n:'Waga',i:wagi().length>1&&'Waga: wykres i zapis',c:wagaP}]:[]),...kolej(cur).map(m=>({k:'m'+m,n:m===4?'Drugie':MEALS[m],l:MEALS[m],c:()=>posilekP(m)})),...(dz&&S.settings.slad?[{k:'tel',n:'Telefon',c:()=>dkBtn('data-a="slady"','Wklej notatkę')}]:[])];
   if(/^m/.test(dkS||'')&&ileM(+dkS[1])>dkI)dkS=null;
-  const p=D&&(D.k==='stol'||np<0&&!D.cz)?D.k:W&&dz&&h<11&&!day(cur).weight&&wazyS()&&lsGet('fit.wagZ')!==today()?'waga':'m'+(np<0?3:np),x=dkS===''?null:Q.find(q=>q.k===dkS)||Q.find(q=>q.k===p); // kto zwinął dziś wagę, tego rano już nie zaczepia
+  const p=D&&(D.k==='stol'||D.pr||np<0&&!D.cz)?D.k:W&&dz&&h<11&&!day(cur).weight&&wazyS()&&lsGet('fit.wagZ')!==today()?'waga':'m'+(np<0?3:np),x=dkS===''?null:Q.find(q=>q.k===dkS)||Q.find(q=>q.k===p); // kto zwinął dziś wagę, tego rano już nie zaczepia
   if(D&&D.r&&p===D.k&&x&&x.k===p)zaczZ(p);
   return`<div class="dk${x?'':' zw'}">${x?x.c():''}<div class="plb" role="group" aria-label="Co zapisać">${Q.map(q=>`<button data-a="dkSel" data-k="${q.k}" aria-pressed="${q===x}" aria-label="${q.i||esc(q.l||q.n)}">${q.i?IC.chart:''}${esc(q.n)}</button>`).join('')}</div></div>`}
 function saveWt(v){if(dkS==='waga')dkS=null;const k=wDz(),d=day(k,1),o=d.weight;d.weight=v;put('days',k);render();toast((k===today()?'Waga na dziś: ':'Waga, '+dzienN(k).toLowerCase()+': ')+d1(v)+' kg',()=>{if(o)d.weight=o;else delete d.weight;put('days',k);render()})}
@@ -265,13 +267,20 @@ function vDieta(){
   return`<div class="dz${d.items.length||pod?'':' pusty'}">${h}${zakLink()}${dietaP()}</div>`; // pusty: koło na cały ekran. Gdy coś pod nim stoi, góra jest mała jak przy wpisach, bo na iPhonie wiersz „Wigilia” chował się pod pulpitem
 }
 const kopiaT=()=>{const n=Object.values(S.days).filter(d=>d.items.length).length+Object.values(S.workouts).length;return!(n<5||Date.now()-(S.backupAt||0)<7*864e5||Date.now()<(S.nagAt||0))};
+/* Kto nie domyka dnia (nie wpisuje kolacji) albo ma cel, a od tygodnia wpisuje same treningi, nie widział przypomnienia o kopii nigdy. kopiaZ: wpisy sprzed co najmniej dwóch tygodni nie mają kopii, a przypomnienie od tygodnia nie stało z przodu.
+   Kto nie ma jeszcze żadnego śladu, dostaje datę sprzed trzech dni: wieczorem może je zobaczyć od razu, a po posiłku dopiero, gdy przez cztery dni żadnego nie domknie.
+   swiezo: posiłek na dziś albo na wczoraj wpisany w ostatnich 10 minutach (godzinę mówi początek id), więc przypomnienie nie zasłania „+” komuś, kto dopiero przyszedł coś wpisać. */
+const kopiaZ=()=>{if(!kopiaT())return false;const t=today(),z=zaczD(),o=z.kopia,od=shift(t,-14);if(!o)lsSet('fit.zacz',JSON.stringify({...z,kopia:shift(t,-3)}));if(!o||o<t&&o>shift(t,-7))return false;
+    return S.backupAt?S.backupAt<Date.now()-14*864e5:Object.keys(S.days).some(k=>k<=od&&S.days[k].items.length)||Object.values(S.workouts).some(w=>!w.imp&&w.date<=od)},
+  swiezo=()=>[0,-1].some(n=>day(shift(today(),n)).items.some(i=>Math.abs(Date.now()-parseInt(String(i.id).slice(0,8),36))<6e5)),
+  bezJedz=()=>![0,1,2,3,4,5,6].some(i=>day(shift(today(),-i)).items.length);
 function nag(){
   if(!kopiaT()||!wolnoZ('kopia'))return'';zaczZ('kopia');
   return`<div class="sec"><div class="card nag">${S.backupAt?'Ostatnia kopia zapasowa ma ponad tydzień.':'Nie masz jeszcze kopii zapasowej.'}<div class="btns"><button class="btn sec2" data-a="nagLater">Później</button><button class="btn" data-a="backup">Zrób kopię</button></div></div></div>`;
 }
 function vTrening(){
   const a=active();if(a)return vWorkout(a);
-  const nag1=trainOnly()?nag():''; // kto nie otwiera Diety, przypomnienie o kopii widzi tutaj
+  const nag1=trainOnly()||bezJedz()&&kopiaZ()?nag():''; // kto nie otwiera Diety, przypomnienie o kopii widzi tutaj
   return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC,mowT(),trZap,trZw)+nag1+TR.progres(PAR.partieB())+TR.historia();
 }
 let klI=null,klC=false; // rozwinięty klocek na plakacie; klC: rysowanie po zmianie klocka, krążki nie wjeżdżają od nowa

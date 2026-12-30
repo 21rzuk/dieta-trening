@@ -412,7 +412,7 @@ zupa z kluseczkami|^rosol z 360 440
 zupa jarzynowa z makaronem|^zupa jarzynowa 315 385; ^makaron ugotowany 75 91
 chleb z serem i jajka|^chleb pszenny 32 39; ^ser zolty 27 33; ^jajko 90 110
 sałatka z pora i jajka|^por 90 110; ^jajko 50 62
-sok z marchewki i jabłka|!
+sok z marchewki i jabłka|^sok marchwiowy 225 275
 mus z gruszki i jabłka|!
 chleb, masło i jajka|^chleb pszenny 32 39; ^maslo 9 11; ^jajko 90 110
 pasta z tuńczyka i jajka|^pasta z 45 55; ^jajko 50 62
@@ -843,7 +843,7 @@ był duży kebab i mała cola|^kebab w tortilli 520 520; ^cola 231 231
 była pizza, ale zimna|^pizza margherita 300 300
 ciasto było z jabłkami|^szarlotka 125 125
 lody były czekoladowe|^lody czekoladowe 100 100
-piwo było bezalkoholowe|^piwo bezalkoholowe 501 501
+piwo było bezalkoholowe|^piwo bezalkoholowe 500 500
 mleko było 2% i płatki|^mleko 2. 250 250; ^platki owsiane 60 60
 jajka były na miękko|^jajko 100 100
 kurczak był z piekarnika|^piers z kurczaka piecz 150 150

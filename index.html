@@ -6,7 +6,7 @@
 <script>/* Start aplikacji (docs/start.md). Kod rusza od razu, zanim przeglądarka przeczyta resztę strony, a wykonuje się po niej, jak zwykły <script type="module"> na końcu.
    Wyjątek: pierwsze otwarcie nowej wersji przez sw.js starszy niż 1.53.0. Tamten bierze stronę z sieci, a moduł poprzedniej wersji kasuje, gdy tylko dojdzie jego nowszy odpowiednik, więc zasięg urwany w połowie zostawiał telefon bez żadnego kompletu i Szlif się nie otwierał.
    Dlatego komplet poprzedniej idzie najpierw na bok, a gdy kod nowej nie dojdzie w 5 s, otwiera się poprzednia. Nową dociąga w tle sw.js. Gdy strona wczytała się obok sw.js (Safari nie zdążyło go obudzić), poprzedniej nie wolno wstawić: jej moduły poszłyby z sieci, a tam jest już nowy kod. tests/bez-sieci.js */
-{const S='ui/app.js?v=1.57.0',ja=S.split('=')[1];let by='';try{by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver')||''}catch(e){}
+{const S='ui/app.js?v=1.58.0',ja=S.split('=')[1];let by='';try{by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver')||''}catch(e){}
 if(!by||by===ja||!window.caches)document.write('<script type="module" src="'+S+'"><\/script>');
 else(async()=>{let h='',v='';try{await Promise.race([new Promise(o=>setTimeout(o,1500)),(async()=>{
     const c=await caches.open('dieta-trening-v2'),r=await c.match('./'),t=r?await r.text():'',w=(t.match(/ui\/app\.js\?v=([\d.]+)/)||[])[1];if(!w||w===ja)return;

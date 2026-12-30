@@ -35,6 +35,7 @@ Nowa osoba nie ma w telefonie nic, więc wszystko idzie z sieci. Dawniej ekran b
 - `index.html` sam rysuje napis powitania (klasa `wst` na `#sheet`). Przyciski zajmują swoje miejsce, ale widać je dopiero, gdy `A.ob` w `ui/app.js` narysuje ten sam ekran naprawdę, więc nie da się stuknąć w coś, co jeszcze nie działa. Kto zmienia powitanie w `A.ob`, zmienia je też tutaj.
 - Gdy telefon nie zna jeszcze żadnej wersji (`by` puste), `index.html` prosi od razu o wszystkie części startu (`modulepreload`). Nowy import przy starcie trzeba dopisać do tej listy, test powie, którego brakuje. Kto już ma Szlif, tej listy nie używa.
 - Po 6 s bez kodu pod napisem pojawia się „Internet jest słaby, jeszcze chwila”.
+- Jeden urwany plik, na przykład gdy telefon przechodzi z Wi-Fi na LTE, kładzie cały start, a przeglądarka sama go nie ponawia. Do 1.57.0 zostawał wtedy pusty ekran, aż ktoś odświeżył stronę. Teraz `index.html` czeka, aż serwer odpowie, i wczytuje stronę jeszcze raz, najwyżej 6 razy (`sessionStorage.szPon`). Dotyczy to też telefonu, który ma już tę samą wersję, a stracił jej kopię w pamięci. Przy aktualizacji dalej otwiera się poprzednia wersja.
 - Kto ma tu wpisy albo przyszedł z linkiem „Podaj”, powitania nie widzi. Gdy pamięć strony zniknęła, a wpisy wróciły z bazy telefonu, powitanie samo schodzi.
 
 Pilnuje tego `tests/pierwszy-raz.js`.

@@ -401,7 +401,7 @@ addEventListener('focusin',e=>{const r=e.target.tagName==='INPUT'&&e.target.clos
 addEventListener('focusout',e=>{if(!pisD)setTimeout(pisO);const t=e.target;if(t.closest('.zdg'))setTimeout(()=>{if(t.isConnected&&zd&&!$('.zdg input:focus'))zdRys()},350)}); // 350 ms: stuknięcie w „Dodaj”, które wyszło z pola, musi zastać ten sam przycisk
 let zegO=null;const zegN=(a,b)=>zegO&&zegO[0]===a&&zegO[1]===b?zegO:zegO=[a,b]; // ta sama para, dopóki nic się nie zmieni
 const allT=(e,ei,si)=>{const n=e.sets.filter(s=>!s.done).length;return e.sets[si].done||n<2?'':`<button class="all" data-a="tickAll" data-e="${ei}" aria-label="${esc(short(e.name))}: ${pl(n,'seria zrobiona','serie zrobione','serii zrobionych')}">${IC.ok2}Zapisz ${n}</button>`}; // tyle serii zapisze jedno stuknięcie
-const dkT=(e,ei,si,bez)=>`<div class="dkt"><b>${esc(label(e.name))}</b><span>${e.sets[si].done?'Poprawiasz serię '+(si+1):`Seria ${si+1} z ${e.sets.length}`}</span>${bez?'':allT(e,ei,si)}</div>`; // bez: w trakcie stopera jest tylko jeden przycisk
+const dkT=(e,ei,si,bez)=>`<div class="dkt"><b${label(e.name).length>17?' class="dl"':''}>${esc(label(e.name))}</b><span>${e.sets[si].done?'Poprawiasz serię '+(si+1):`Seria ${si+1} z ${e.sets.length}`}</span>${bez?'':allT(e,ei,si)}</div>`; // bez: w trakcie stopera jest tylko jeden przycisk
 function moveS(ei,si){ // inna seria staje się bieżąca
   const w=active(),e=w&&w.ex[ei],c=w&&curS(w);if(!e||!e.sets[si]||c&&c[0]===ei&&c[1]===si||gdzieS(w)&&stoT())return false;
   const a=document.activeElement;if(a&&a.matches('.set input'))a.blur();if(e.sets[si].done)lsSet('fit.popr','1');selS={x:e,s:si,v:e.sets[si].done?wyn(e.sets[si]):''};pod=null;render();nxShow();return true}

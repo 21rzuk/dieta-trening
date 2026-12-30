@@ -418,7 +418,7 @@ function retarget(e){ // cel na dziś od nowa (po zmianie kroku ciężaru albo �
   return ne.tw!=null?', cel na dziś: '+tgo(e.name,{w:ne.tw,r:ne.tr,why:ne.why}):''}
 const rfOpts=n=>{const y=today().slice(0,4),seen=new Set([today()]);return`<option value="${today()}">dziś (tylko nowe treningi)</option>`+sessions(n).filter(s=>!seen.has(s.date)&&seen.add(s.date)).slice(0,40).map(s=>`<option value="${s.date}">${dshort(s.date)}${s.date.slice(0,4)!==y?' '+s.date.slice(0,4):''}: ${tgs(n,s.w,s.r)}</option>`).join('')}; // do "Licz rekord od": dziś albo dzień któregoś treningu
 /* Przegląd celu co 4 tygodnie (core/cele.js review): tylko dla celu ze wzoru (S.settings.band i prof.at), raz na 4 tygodnie.
-   Okno 28 dni, pierwszy przegląd 7 + 28 dni po zmianie celu; „Poczekaj 4 tygodnie” i „OK” ustawiają prof.next. */
+   Okno 28 dni, pierwszy przegląd 7 + 28 dni po zmianie celu; „Za 4 tygodnie” i „OK” ustawiają prof.next. */
 function revNow(){const g=S.settings,pr=g.prof||{};
   if(!(g.kcal>0)||!g.band||!pr.at||pr.preg||(pr.next&&today()<pr.next))return null;
   const due=[shift(pr.at,35),pr.next||''].sort().pop(),n0=dayNo(today())-dayNo(due);if(n0<0)return null;
@@ -448,7 +448,7 @@ function revCard(v){if(!v)return'';
     :v.kind==='info'?trendTxt(v)+' Wpisuj posiłki przez 4 tygodnie, a aplikacja dopasuje cel do Twoich liczb.'
     :v.kind==='bezzmian'?trendTxt(v)+(v.low?` Cel ${S.settings.kcal} kcal zostaje. ${TXT.dolna}`:powod(v,S.settings.kcal)||` Cel ${S.settings.kcal} kcal pasuje, zostaje bez zmian.`)
     :trendTxt(v)+(powod(v)||` Proponujemy ${v.to} zamiast ${v.from} kcal.`)+((v.np.notes||[]).includes('podloga')?' '+TXT.dolna:'');
-  return`<div class="sec"><div class="sh"><h2>Przegląd celu</h2></div><div class="card nag"><p class="cap" style="padding:0">${t}</p><div class="btns">${v.kind==='wzrost'?'<button class="btn sec2" data-a="cel">Podaj wzrost</button>':v.kind==='propozycja'?'<button class="btn sec2" data-a="revOk">Przyjmij</button><button class="btn sec2" data-a="revWait">Poczekaj 4 tygodnie</button>':'<button class="btn sec2" data-a="revWait">OK</button>'}</div></div></div>`}
+  return`<div class="sec"><div class="sh"><h2>Przegląd celu</h2></div><div class="card nag"><p class="cap" style="padding:0">${t}</p><div class="btns">${v.kind==='wzrost'?'<button class="btn sec2" data-a="cel">Podaj wzrost</button>':v.kind==='propozycja'?'<button class="btn sec2" data-a="revOk">Przyjmij</button><button class="btn sec2" data-a="revWait">Za 4 tygodnie</button>':'<button class="btn sec2" data-a="revWait">OK</button>'}</div></div></div>`}
 const zakresW=()=>{const P=wagi().filter(k=>k<=today()).slice(-60),od=shift(today(),-182),N=P.filter(k=>k>=od);return N.length>1?N:P}; // 60 ostatnich ważeń z pół roku; kto waży się rzadziej, widzi wszystkie
 const wagaZm=()=>{const L=zakresW(),w=lastW(),o=L.length>1?r1(w)-r1(S.days[L[0]].weight):0;return w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''};
 const kalS=()=>sheet('Kalendarz',revCard(revNow())+regular(IC.go)+ // pod datą na górze Diety; dni otwierają się stuknięciem

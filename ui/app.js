@@ -506,7 +506,8 @@ const vNew=(a,b)=>{const x=a.split('.'),y=b.split('.');for(let i=0;i<3;i++)if(+(
 const pageV=t=>(String(t).match(/ui\/app\.js\?v=(\d+\.\d+\.\d+)/)||[])[1]||'';
 async function upGet(v){ // true, gdy cała nowa wersja jest w pamięci (albo nie ma service workera i strona i tak idzie z sieci)
   const g='serviceWorker' in navigator&&await navigator.serviceWorker.getRegistration();if(!g||!g.active)return true;g.update().catch(()=>{});
-  for(let i=0;i<40;i++){const p=await caches.match('./'),c=p?pageV(await p.text()):'';if(c&&!vNew(v,c))return true;await new Promise(o=>setTimeout(o,500))}
+  const chwila=ms=>new Promise(o=>setTimeout(o,ms));
+  for(let i=0;i<40;i++){const p=await caches.match('./'),c=p?pageV(await p.text()):'';if(c&&!vNew(v,c)){for(let j=0;j<50&&(g.installing||g.waiting||g.active.state!=='activated');j++)await chwila(100);return true}await chwila(500)} // strona wczytana w chwili, gdy nowy sw.js zastępuje poprzedni, potrafi utknąć na zawsze: docs/start.md
   return false}
 const naCzas=ms=>{const c=new AbortController;setTimeout(()=>c.abort(),ms);return c.signal}; // sieć, która przyjęła pytanie i milczy, też się kończy
 const dobierz=()=>{const s=navigator.serviceWorker&&navigator.serviceWorker.controller;if(s)s.postMessage({typ:'dobierz',baza:new URL('produkty.txt?v='+DBV,location.href).href})}; // sieć jest: sw.js dociąga w tle, czego jeszcze nie ma

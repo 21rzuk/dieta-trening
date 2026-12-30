@@ -15,6 +15,7 @@ function wav(){const sr=22050,n=sr*50,b=Buffer.alloc(44+n*2),bt=60/92;b.write('R
 (async()=>{const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[],urls=[];
 const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block'});
 await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(seed()));
+await c.addInitScript(()=>{window.czemu=[];for(const[o,n]of[[window.HTMLMediaElement,'play'],[window.BaseAudioContext||window.AudioContext,'decodeAudioData'],[window.OfflineAudioContext,'startRendering']]){const g=o?.prototype[n];if(g)o.prototype[n]=function(...a){const r=g.apply(this,a);r?.catch?.(e=>czemu.push(n+' '+e.name+' '+e.message));return r}}}); // Szlif mówi tylko „Dźwięk nie ruszył”, a test ma podać, co odmówiło
 let net=true;await c.route(u=>u.pathname.endsWith('/bit11.mp3'),r=>net?r.fulfill({status:200,contentType:'audio/wav',body:wav()}):r.abort());
 const p=await c.newPage(),tap=require('./stuk')(p);p.on('pageerror',e=>errs.push(e.message));p.on('request',r=>urls.push(r.url()));
 await p.goto('http://localhost:8123/');await p.click('[data-t=trening]');
@@ -28,7 +29,7 @@ await p.click('[data-a=wUndo]');await p.waitForTimeout(600);await p.locator('[da
 ok(/Płyta 12/.test(await p.locator('#sheet .lpb').textContent()),'po „Cofnij zakończenie” numer się nie zmienia');
 // brak sieci: zrozumiały komunikat, potem da się spróbować jeszcze raz
 net=false;await tap('.gpl');await p.waitForFunction(()=>/internetu/.test(document.querySelector('#toast').textContent),null,{timeout:15000});ok(true,'bez sieci przy pierwszym „Graj”: komunikat');
-const gra=(s,timeout)=>p.waitForSelector(s,{timeout}).catch(async()=>{throw Error('nie gra: '+await p.evaluate(()=>document.querySelector('.gpl').getAttribute('aria-label')+', komunikat „'+document.querySelector('#toast').textContent+'”')+' '+errs.join(' | '))}); // co Szlif powiedział, gdy nie zagrał
+const gra=(s,timeout)=>p.waitForSelector(s,{timeout}).catch(async()=>{throw Error('nie gra: '+await p.evaluate(()=>document.querySelector('.gpl').getAttribute('aria-label')+', komunikat „'+document.querySelector('#toast').textContent+'”, '+czemu.join(' | '))+' '+errs.join(' | '))}); // co Szlif powiedział, gdy nie zagrał
 net=true;await tap('.gpl');await gra('.gpl[aria-label=Zatrzymaj]',30000);ok(true,'„Graj” gra');
 await p.waitForFunction(()=>parseFloat(document.querySelector('.gp').style.width)>1);ok(true,'pasek utworu idzie');
 await p.click('#sheet [data-a=close]');ok(await p.evaluate(()=>navigator.mediaSession.metadata===null),'zamknięcie arkusza zatrzymuje muzykę');

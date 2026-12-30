@@ -1,6 +1,6 @@
 // Budżet ekranów: ile rzeczy da się dotknąć i ile słów widać. Czerwony test znaczy: zanim coś dołożysz, coś zdejmij albo ustaw w kolejce pulpitu (dodatek w ui/app.js). Limit podnosi się tylko świadomie, w osobnym commicie.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/budzet.js [light|dark]
-let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+process.env.TZ='Europe/Warsaw';let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const osoby=require('./tester/osoby'),U=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 // [rzeczy do dotknięcia bez wierszy z danymi, słowa interfejsu widoczne bez przewijania]; dla porównania Dieta 1.36.0: 23 rzeczy i 52 słowa w pusty dzień, Trening w toku 33 i 48.
 // Limit słów to stan po skróceniu tekstów w grudniu 2026 i kilka słów zapasu. Zanim dopiszesz zdanie: czy nie powtarza tego, co widać obok, i czy nie wystarczy lepsza nazwa przycisku?

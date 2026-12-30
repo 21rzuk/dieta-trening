@@ -5,3 +5,4 @@ następna wersja 18:48 lokalnie, po zabezpieczeniu przejścia
 2026-12-30 04:37 stuknięcie obok arkusza, 1.60.1
 2026-12-30 04:58 stuknięcie obok przy klawiaturze i „Wróć”, 1.61.0
 2026-12-30 06:51 claude/wersja-1612 safari-upd.js
+2026-12-30 09:56 claude/wersja-1620 dym.js

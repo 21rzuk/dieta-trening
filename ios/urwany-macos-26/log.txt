@@ -3,3 +3,8 @@
 175.6 serwuję claude/wersja-1580 0926ee9
 282.2 WYNIK HTTP/2, reset pliku | MARTWE | {"blad":"Error: strona milczy"}
 282.2 WYNIK HTTP/2, reset pliku | serwer | ["strona 35.4 h2.0","cele urwany 40.7","strona 45.4 h2.0","strona 57.7 h2.0","strona 63.5 h2.0","strona 65.2 h2.0","strona 67.2 h2.0","strona 69.2 h2.0"]
+328.8 openurl: jeszcze raz
+434.7 WYNIK HTTP/2, pada połączenie | MARTWE | {"wczytan":7,"szPon":"6","ver":"1.58.0","bledy":[]}
+434.7 WYNIK HTTP/2, pada połączenie | serwer | ["strona 58.8 h2.0","cele urwany 60.1","strona 60.7 h2.0","strona 62.4 h2.0","strona 63.2 h2.0","strona 63.6 h2.0","strona 64.0 h2.0","strona 64.3 h2.0"]
+437.3 WYNIK HTTP/2, pada połączenie | co Safari ma w pamięci | {"pamiec":"TypeError: only-if-cached cache option requires fetch mode to be same-origin.","zwykle":"TypeError: Load failed","naNowo":"TypeError: Load failed","potemZwykle":[200,11936]}
+440.5 WYNIK HTTP/2, pada połączenie | po pobraniu na nowo i wczytaniu strony | {"przyciski":3,"serwer":["strona 134.3 h2.0","cele cały 134.5","strona 135.5 h2.0","strona 136.4 h2.0"]}

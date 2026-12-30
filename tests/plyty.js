@@ -16,7 +16,9 @@ function wav(){const sr=22050,n=sr*50,b=Buffer.alloc(44+n*2),bt=60/92;b.write('R
 const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block'});
 await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(seed()));
 await c.addInitScript(()=>{window.czemu=[];for(const[o,n]of[[window.HTMLMediaElement,'play'],[window.BaseAudioContext||window.AudioContext,'decodeAudioData'],[window.OfflineAudioContext,'startRendering']]){const g=o?.prototype[n];if(g)o.prototype[n]=function(...a){const r=g.apply(this,a);r?.catch?.(e=>czemu.push(n+' '+e.name+(this.error?' ('+this.error.code+' '+this.error.message+')':'')));return r}}}); // Szlif mówi tylko „Dźwięk nie ruszył”, a test ma podać, co odmówiło
-let net=true;await c.route(u=>u.pathname.endsWith('/bit11.mp3'),r=>net?r.fulfill({status:200,contentType:'audio/wav',body:wav()}):r.abort());
+// bit podstawia sama strona, a nie Playwright: przechwytywanie sieci (route) psuło silnikowi Safari granie z pamięci i „Graj” co trzeci raz odmawiało
+const bitS=require('http').createServer((q,r)=>{r.writeHead(200,{'content-type':'audio/wav','access-control-allow-origin':'*'});r.end(wav())}).listen(0),siec=jest=>p.evaluate(x=>{window.bezSieci=!x},jest);
+await c.addInitScript(port=>{const f=window.fetch;window.fetch=(u,o)=>!/bit11\.mp3/.test(u)?f(u,o):window.bezSieci?Promise.reject(new TypeError('Load failed')):f('http://localhost:'+port+'/bit11.mp3')},bitS.address().port);
 const p=await c.newPage(),tap=require('./stuk')(p);p.on('pageerror',e=>errs.push(e.message));p.on('request',r=>urls.push(r.url()));
 await p.goto('http://localhost:8123/');await p.click('[data-t=trening]');
 // podsumowanie po treningu
@@ -28,9 +30,9 @@ ok(!urls.some(u=>/tasma\.js|bit11/.test(u)),'muzyka nie pobiera się bez „Graj
 await p.click('[data-a=wUndo]');await p.waitForTimeout(600);await p.locator('[data-a=finish]').first().click();await p.waitForSelector('#sheet .lp canvas'); // „Zakończ” stoi tam, gdzie przed chwilą „Wróć do treningu”: blokada drugiego stuknięcia puszcza po pół sekundy
 ok(/Płyta 12/.test(await p.locator('#sheet .lpb').textContent()),'po „Cofnij zakończenie” numer się nie zmienia');
 // brak sieci: zrozumiały komunikat, potem da się spróbować jeszcze raz
-net=false;await tap('.gpl');await p.waitForFunction(()=>/internetu/.test(document.querySelector('#toast').textContent),null,{timeout:15000});ok(true,'bez sieci przy pierwszym „Graj”: komunikat');
+await siec(false);await tap('.gpl');await p.waitForFunction(()=>/internetu/.test(document.querySelector('#toast').textContent),null,{timeout:15000});ok(true,'bez sieci przy pierwszym „Graj”: komunikat');
 const gra=(s,timeout)=>p.waitForSelector(s,{timeout}).catch(async()=>{throw Error('nie gra: '+await p.evaluate(()=>document.querySelector('.gpl').getAttribute('aria-label')+', komunikat „'+document.querySelector('#toast').textContent+'”, '+czemu.join(' | '))+' '+errs.join(' | '))}); // co Szlif powiedział, gdy nie zagrał
-net=true;await tap('.gpl');await gra('.gpl[aria-label=Zatrzymaj]',30000);ok(true,'„Graj” gra');
+await siec(true);await tap('.gpl');await gra('.gpl[aria-label=Zatrzymaj]',30000);ok(true,'„Graj” gra');
 await p.waitForFunction(()=>parseFloat(document.querySelector('.gp').style.width)>1);ok(true,'pasek utworu idzie');
 await p.click('#sheet [data-a=close]');ok(await p.evaluate(()=>navigator.mediaSession.metadata===null),'zamknięcie arkusza zatrzymuje muzykę');
 // Historia

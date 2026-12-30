@@ -45,7 +45,8 @@ async function install() {
     for (let u; (u = kolej.shift());) if (!await d.match(u)) await d.put(u, await get(u));
   }));
   const c = await caches.open(CACHE);
-  await Promise.all(MODS.map(async f => c.put(f + '?v=' + V, await d.match(f + '?v=' + V))));
+  // Czego pamięć nie oddała, choć już doszło, idzie jeszcze raz z sieci. Inaczej instalacja stawałaby tu za każdym razem: WebKit potrafi po nieudanej próbie zgubić prawie wszystkie pliki z W_DRODZE
+  await Promise.all(MODS.map(async f => { const u = f + '?v=' + V; await c.put(u, await d.match(u) || await get(u)); }));
   const teraz = await c.match('./'), byla = teraz ? numer(await teraz.text()) : '';
   if (byla && byla !== V) await c.put('./poprzednia', new Response(byla)); // jej moduły zostają do następnej wersji (activate)
   await c.put('./', page);

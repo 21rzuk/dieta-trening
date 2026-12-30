@@ -7,19 +7,20 @@ const arg=(n,d)=>{const a=process.argv.find(x=>x.startsWith('--'+n+'='));return 
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;return c};
 const ROOT=path.resolve(arg('folder',path.join(__dirname,'..'))),VER=fs.readFileSync(path.join(ROOT,'ui','app.js'),'utf8').match(/const VER='([\d.]+)'/)[1],DBV=fs.readFileSync(path.join(ROOT,'core','foods.js'),'utf8').match(/DBV='([^']+)'/)[1],NEXT='9.9.9',PORT=8137,URL0=`http://localhost:${PORT}/`;
 const T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8','.png':'image/png','.woff2':'font/woff2','.wasm':'application/wasm'};
-const siec={next:0,wisi:null,urwij:null,kbs:0,skad:'',poszlo:{}},czeka=[],gz=new Map,socks=new Set;let srv; // wisi, urwij: wzór adresu; kbs: KB na sekundę na wszystkie połączenia razem; poszlo: ile razy cały plik doszedł
+const siec={next:0,wisi:null,urwij:null,kbs:0,skad:'',gubi:'',poszlo:{}},czeka=[],gz=new Map,socks=new Set;let srv; // wisi, urwij: wzór adresu; kbs: KB na sekundę na wszystkie połączenia razem; poszlo: ile razy cały plik doszedł; gubi: plik, którego pamięć telefonu nie odda
 let wolne=0;const srvStart=()=>new Promise(res=>{srv=http.createServer((q,s)=>{const u=new URL(q.url,URL0);if(siec.wisi&&siec.wisi.test(q.url))return czeka.push([q,s]);
   let f=path.join(siec.skad||ROOT,decodeURIComponent(u.pathname));if(f.endsWith(path.sep))f+='index.html';
   let b;try{b=fs.readFileSync(f)}catch(e){s.writeHead(404);return s.end()}
   if(siec.next&&/(index\.html|sw\.js|[\\/](ui|core|platform)[\\/][\w-]+\.js)$/.test(f))b=Buffer.from(b.toString('utf8').split(VER).join(NEXT).split(DBV).join('9999-01-01'));
-  const k=f+siec.next;if(!gz.has(k))gz.set(k,zlib.gzipSync(b));b=gz.get(k);
+  if(siec.gubi&&f.endsWith('sw.js'))b=Buffer.from(`const M0=Cache.prototype.match;Cache.prototype.match=function(u,...a){return String(u.url||u).includes('${siec.gubi}?v=${NEXT}')?Promise.resolve():M0.call(this,u,...a)};\n`+b);
+  const k=f+siec.next+siec.gubi;if(!gz.has(k))gz.set(k,zlib.gzipSync(b));b=gz.get(k);
   s.writeHead(200,{'Content-Type':T[path.extname(f)]||'application/octet-stream','Content-Encoding':'gzip','Content-Length':b.length,'Cache-Control':'max-age=600'});
   if(siec.urwij&&siec.urwij.test(q.url)){s.write(b.subarray(0,b.length>>1));return setTimeout(()=>s.destroy(),50)}
   const koniec=()=>{s.end();siec.poszlo[u.pathname]=(siec.poszlo[u.pathname]||0)+1};
   if(!siec.kbs){s.write(b);return koniec()}
   let i=0;const krok=()=>{if(s.destroyed)return;if(!siec.kbs){s.write(b.subarray(i));return koniec()}if(i>=b.length)return koniec();const c=b.subarray(i,i+=4096),t=Date.now();wolne=Math.max(wolne,t)+c.length/siec.kbs*1000/1024;setTimeout(()=>{s.write(c);krok()},wolne-t)};krok()
 }).listen(PORT,res);srv.on('connection',c=>{socks.add(c);c.on('close',()=>socks.delete(c))})});
-const srvStop=()=>new Promise(res=>{socks.forEach(c=>c.destroy());srv.close(res)}),czysto=()=>{Object.assign(siec,{next:0,wisi:null,urwij:null,kbs:0,skad:'',poszlo:{}});wolne=0};
+const srvStop=()=>new Promise(res=>{socks.forEach(c=>c.destroy());srv.close(res)}),czysto=()=>{Object.assign(siec,{next:0,wisi:null,urwij:null,kbs:0,skad:'',gubi:'',poszlo:{}});wolne=0};
 const D=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),TD=D(new Date());
 const STAN={settings:{kcal:2000,p:140,f:70,c:200},days:{[TD]:{id:TD,items:[{id:'i1',meal:0,name:'Skyr naturalny',g:150,kcal:96,p:18,f:0,c:6}],weight:80.4}},foods:{},favs:{},routines:{r1:{id:'r1',name:'Góra',d:new Date().getDay(),o:0,ex:[{name:'Wiosłowanie sztangą',sets:2,reps:'6-8'}]}},workouts:{w0:{id:'w0',date:'2026-12-14',start:Date.parse('2026-12-14T17:00:00'),end:Date.parse('2026-12-14T18:00:00'),name:'Góra',ex:[{name:'Wiosłowanie sztangą',sets:[{w:'60',r:'8',done:true}]}]}},savedAt:Date.now()};
 (async()=>{await srvStart();const b=await chromium.launch({...(CHROME?{executablePath:CHROME}:{}),args:['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),bl=[];
@@ -80,4 +81,5 @@ await zeStarej(14,`przejście z ${STARA[0]} przy dobrej sieci`,async(c,p)=>{awai
 await zeStarej(15,`przejście z ${STARA[0]}: strona nowej wersji urwana w połowie`,async(c,p)=>{siec.urwij=/^\/(\?.*)?$/;await p.reload({waitUntil:'commit'});const t=Date.now();ok(await stoi(p,9000)&&await ver(p)===STARA[0],`otwiera się poprzednia wersja (po ${((Date.now()-t)/1000).toFixed(1)} s)`);siec.urwij=null;await dalej(p)});
 await zeStarej(16,`przejście z ${STARA[0]}: strona wczytana obok service workera, a kod nowej wersji dochodzi po 8 s`,async(c,p)=>{const s=await c.newCDPSession(p);await s.send('Network.enable');await s.send('Network.setBypassServiceWorker',{bypass:true});siec.wisi=/core\/foods\.js/;await p.reload({waitUntil:'commit'});await p.waitForTimeout(8000);
   siec.wisi=null;czeka.splice(0).forEach(x=>srv.emit('request',...x));ok(await stoi(p,9000)&&await ver(p)===VER,'otwiera się '+VER+' z wpisami, a nie martwa '+STARA[0]);await p.waitForTimeout(3000);ok(await ver(p)===VER&&await stoi(p),'i tak zostaje')});
+await przyp(17,'pamięć telefonu gubi plik nowej wersji, który już doszedł',async()=>{const{c,p}=await telefon();siec.next=1;siec.gubi='core/plyty.js';await wroc(p);await naj(p);ok(await ver(p)===NEXT&&await stoi(p),'aktualizacja i tak dochodzi do końca');await srvStop();await p.reload({waitUntil:'commit'});ok(await ver(p)===NEXT&&await stoi(p),'i działa bez sieci');await c.close()});
 console.log('');ok(!bl.length,'bez błędów JS '+[...new Set(bl)].slice(0,3).join(' | '));await b.close();if(srv.listening)await srvStop();console.log(fails?`\n${fails} FAIL`:'\nALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

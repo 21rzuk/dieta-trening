@@ -59,7 +59,7 @@ const pulpit=(x,sel,min,dni,mow,zw)=>`<div class="dk${zw?' zw':''}">`+(zw?'':x?`
 export function gora(sel,min,gear,on,cicho,mow='',zap,zw){ // czarny pas: tytuł, plakat wybranego treningu i pulpit z paskiem planów; zw: plan, którego pasek jest zwinięty
   const rs=plany(),now=new Date().getDay(),ms=new Set(missed().map(x=>x.id)),ch=cHabit(),cd=cardios(),ct=cd.some(w=>w.date===today());
   const sam=sel==='cardio'?!cd.length:!rs.some(x=>x.id===sel);if(sam)sel=domyslny(rs);const zwi=!!sel&&zw===sel; // zwinięty: żaden dzień nie jest już biały (aria-expanded mówi, który stoi na plakacie), a „Start” zostaje jako mały przycisk na końcu rzędu dni
-  const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id&&!zwi}"${sel===id?` aria-expanded="${!zwi}"`:''} class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${esc(n)}${done?'<span class="vh">, zrobiony w tym tygodniu</span>':miss?'<span class="vh">, do nadrobienia</span>':''}</button>`;
+  const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id&&!zwi}"${sel===id?` aria-expanded="${!zwi}"`:''} class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${(n+'').length>16?`<span class="dl">${esc(n)}</span>`:esc(n)}${done?'<span class="vh">, zrobiony w tym tygodniu</span>':miss?'<span class="vh">, do nadrobienia</span>':''}</button>`;
   const T=rs.map(x=>({w:wkP(x),h:tab(x.id,x.d===now?'Dziś':x.d!=null?WD[x.d]:'Plan',x.name,doneWk(x.name),ms.has(x.id))}));
   if(cd.length)T.push( /* basen ma jedno miejsce: przed pierwszym wpisem odnośnik niżej, potem zakładkę */{w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d===now?'Dziś':WD[ch.d]:'Cardio',ch?ch.name:'Basen',ch?doneC():ct,false)});
   const x=rs.find(x=>x.id===sel);

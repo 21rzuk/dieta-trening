@@ -27,6 +27,8 @@ Pisanie w polu arkusza, plus i minus oraz liczba przesunięta palcem liczą się
 
 Pod arkuszem leży osobna warstwa z `cursor:pointer`. iOS 26 wysyła kliknięcie w każde miejsce strony, ale starsze tylko w przycisk albo w coś z tym kursorem. Kursor na całym `#shade` też by wystarczył, tylko że starszy iPhone szukałby wtedy inaczej przycisku dla palca, który trafił tuż obok.
 
+Komunikat z „Cofnij” nie może leżeć na przycisku arkusza, który cały mieści się na ekranie: spod niego nie da się go wysunąć. Dlatego w „Nowym planie”, w „Danych” i przy sprawdzaniu treningu ze zdania staje na górze ekranu, nad arkuszem (`#shade.on:has(…)~#toast.on` w `index.html`). Test: `tests/komunikaty.js`.
+
 ## Koło: palec w górę i w dół po liczbie (`.wh`)
 
 W bieżącej serii na kilogramach i powtórzeniach leży przezroczysty chwyt (.wh) z sąsiednimi wartościami. Palec w górę dokłada, w dół odejmuje po kroku ćwiczenia. Okienko z kręcącymi się liczbami stoi przez cały gest w jednym miejscu: nad wierszem, po stronie drugiej liczby, więc palec go nie zasłania (w 1.22.3 jechało za palcem i przeskakiwało, gdy brakowało miejsca). W trakcie gestu nic na stronie się nie przesuwa: rozgrzewka zmienia tekst i trening się zapisuje dopiero po oderwaniu palca, a otwarta klawiatura chowa się na końcu. Stuknięcie w dużą liczbę otwiera klawiaturę, w sąsiednią nad nią albo pod nią (górne i dolne 28 px) wybiera ją od razu, a przytrzymanie pokazuje okienko.

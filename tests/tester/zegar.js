@@ -16,7 +16,7 @@ module.exports=t0=>{
   let jedzie=0;
   // płynne przewijanie szłoby prawdziwym czasem: tu ekran stoi jeszcze 100 ms, a potem jest od razu na miejscu, więc szybkie drugie stuknięcie trafia w stary widok, jak w telefonie
   for(const[o,k]of[[Element.prototype,'scrollIntoView'],[Element.prototype,'scrollTo'],[Element.prototype,'scrollBy'],[window,'scrollTo'],[window,'scrollBy']]){const f=o[k];o[k]=function(a,...r){if(!a||a.behavior!=='smooth')return f.call(this,a,...r);jedzie++;dodaj(()=>{jedzie--;f.call(this,{...a,behavior:'instant'})},100,[])}}
-  window.__Z={jedzie:()=>jedzie>0,czekaj:ms=>new Promise(r=>st(r,ms)),
+  window.__Z={konce,jedzie:()=>jedzie>0,czekaj:ms=>new Promise(r=>st(r,ms)),
     // telefon w kieszeni: aplikacja w tle stoi, a po powrocie zaległe zegary odzywają się raz, a nie za każdą przespaną sekundę
     async skok(ms){let ukryta=true;Object.defineProperty(document,'hidden',{configurable:true,get:()=>ukryta});Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>ukryta?'hidden':'visible'});
       document.dispatchEvent(new Event('visibilitychange',{bubbles:true}));dispatchEvent(new Event('pagehide'));await oddech();teraz+=ms;for(const x of L.values())if(x.t<teraz)x.t=teraz;ukryta=false;

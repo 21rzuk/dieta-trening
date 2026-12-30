@@ -31,7 +31,7 @@ module.exports=()=>{
   T.nadKlawiatura=()=>{const k=$('#klaw'),a=document.activeElement,out=[];if(!k||!sheetOn()||!a||!a.closest('#sheet'))return out;const dol=k.getBoundingClientRect().top,q=a.getBoundingClientRect(),h=pod(q.left+Math.min(20,q.width/2),q.top+Math.min(24,q.height/2)),b=glowny();
     if(h!==a)out.push({el:sig(a),opis:`„${txt(a).slice(0,30)}”: przy pisaniu pola nie widać, na wierzchu ${h?sig(h.closest('[data-a]')||h):'nic'}`});if(b){const r=b.getBoundingClientRect();if(r.top+r.height*.7>dol)out.push({el:sig(b),opis:`„${txt(b).slice(0,30)}”: przy pisaniu trzeba schować klawiaturę albo przewinąć ${Math.round(r.bottom-dol)} px`})}return out};
   // przewija do elementu i oddaje punkt, w który trafi palec; zaslania: co leży na wierzchu
-  T.cel=i=>{const el=i==null?T.ruszona:list()[i];if(!el||!el.isConnected)return null;T.ruszona=el;let zaslania='';
+  T.cel=i=>{const el=i==null?T.ruszona:list()[i];if(!el||!el.isConnected)return null;T.ruszona=el;let zaslania='';if(window.__Z)__Z.konce(); // arkusz, którego część doszła dopiero przed chwilą, jeszcze wjeżdża
     const sc=sheetOn()?$('#sheet'):document.scrollingElement;
     for(const block of['center','start','end',-90,-180,90,180]){if(typeof block==='string')el.scrollIntoView({block,behavior:'instant'});else{el.scrollIntoView({block:'center',behavior:'instant'});sc.scrollTop+=block}const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=pod(x,y);
       if(h&&(el.contains(h)||h.closest('.wh')&&el.dataset.f===h.closest('.wh').dataset.w&&el.closest('.set')===h.closest('.set')||h.contains(el)&&h.closest(ACT)===el.closest(ACT)||(h.closest('label')&&h.closest('label').contains(el))))return{x,y,zaslania:''};zaslania=!h?'krawędź ekranu':h.id==='klaw'?'klawiatura':h.closest('#toast')?KOMUNIKAT:h.closest('#rest')?'pasek przerwy':h.closest('#nav')?'dolny pasek':sig(h)}
@@ -96,9 +96,10 @@ module.exports=()=>{
   const przepusc=(kom,v)=>[kom,...kom.querySelectorAll('button')].forEach(e=>{e.style.pointerEvents=v});
   T.niewygody=()=>{const kom=$('#toast');if(!kom)return mierz();przepusc(kom,'none');try{return mierz()}finally{przepusc(kom,'')}};
   // zanim ktokolwiek przewinie: przycisk pod zegarem i wyspą, albo ekran, który wygląda na cały, a coś stoi jeszcze pod pulpitem (dłuższa strona, wiersz ucięty w połowie albo strona już przewinięta same pokazują, że jest dalej)
-  T.naPierwszyRzut=()=>{const out=[],H=innerHeight,on=sheetOn(),sc=on?$('#sheet'):document.scrollingElement,top0=sc.scrollTop,add=(regula,el,opis)=>{T.zaznacz.push(el);out.push({regula,el:sig(el),txt:txt(el).slice(0,50),opis,n:T.zaznacz.length-1})};T.zaznacz=[];sc.scrollTop=0;
+  T.naPierwszyRzut=()=>{const kom=$('#toast');if(!kom)return rzut();przepusc(kom,'none');try{return rzut()}finally{przepusc(kom,'')}}; // to, co leży pod komunikatem, za 6 s widać samo
+  const rzut=()=>{const out=[],H=innerHeight,on=sheetOn(),sc=on?$('#sheet'):document.scrollingElement,top0=sc.scrollTop,add=(regula,el,opis)=>{T.zaznacz.push(el);out.push({regula,el:sig(el),txt:txt(el).slice(0,50),opis,n:T.zaznacz.length-1})};T.zaznacz=[];sc.scrollTop=0;
     const klei=h=>{for(let e=h;e&&e!==document.body;e=e.parentElement)if(/fixed|sticky/.test(getComputedStyle(e).position))return e;return null},dalej=sc.scrollHeight-sc.clientHeight,
-      przeciete=k=>{const g=k===true?H:k.getBoundingClientRect().top;return[...$('#v').querySelectorAll('button,p,b,span,[data-a]')].some(e=>{if(!vis(e)||klei(e))return false;const r=e.getBoundingClientRect();return r.bottom>g+6&&g-r.top>r.height*.4})}; // wiersz ucięty w połowie pokazuje, że lista idzie dalej
+      przeciete=k=>{const g=k===true?H:k.getBoundingClientRect().top;return[...$('#v').querySelectorAll('button,p,b,span,[data-a]')].some(e=>{if(!vis(e)||klei(e))return false;const r=e.getBoundingClientRect();return r.bottom>g+6&&g-r.top>r.height*.4})||[...$('#v').querySelectorAll('.card,button')].some(e=>{if(!vis(e)||klei(e)||parseFloat(getComputedStyle(e).borderTopWidth)<1.5)return false;const r=e.getBoundingClientRect();return r.bottom>g+6&&g-r.top>12})}; // wiersz ucięty w połowie albo ramka bez dolnej krawędzi pokazuje, że lista idzie dalej
     for(const el of list()){if(el.closest('#toast'))continue;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
       if(y>0&&y<(T.zegar||0))add('pod-zegarem',el,`środek ${Math.round(y)} px od góry, a zegar i wyspa mają ${T.zegar} px`);
       else if(!on&&top0<3&&dalej>2&&dalej<=160&&y>H/2&&!klei(el)){const k=y<H?klei(pod(x,y)):true;if(k&&(k===true||!k.contains(el))){if(!przeciete(k))add('schowane-pod-pulpitem',el,`ekran wygląda na cały, a przewija się o ${Math.round(dalej)} px`);break}}}
@@ -123,7 +124,7 @@ module.exports=()=>{
       const c=getComputedStyle(el),r=el.getBoundingClientRect(),fs=parseFloat(c.fontSize);
       if(fs<11.5)add('drobny-tekst',el,`${c.fontSize}`);
       if(r.right>W+1&&!el.closest('.tw,pre,.chips'))add('wychodzi-poza-ekran',el,`${Math.round(r.right-W)} px za prawą krawędzią`);
-      if(el.scrollWidth>el.clientWidth+2&&/hidden|clip/.test(c.overflowX)&&c.display!=='inline')add('uciety-tekst',el,`„${el.textContent.trim().slice(0,40)}” nie mieści się`);
+      if(el.scrollWidth>el.clientWidth+2&&/hidden|clip/.test(c.overflowX)&&c.display!=='inline'&&!(+c.webkitLineClamp>1&&[...root().querySelectorAll('h1,h2,h3')].some(h=>h.textContent.trim()===el.textContent.trim()&&h.scrollWidth<=h.clientWidth+2)))add('uciety-tekst',el,`„${el.textContent.trim().slice(0,40)}” nie mieści się`);
       const b=tlo(el),o=przezr(el);if(b&&!el.closest(':disabled,.cal .x')){const a=rgb(c.color),k=(a.length>3?a[3]:1)*o,m=a.slice(0,3).map((v,i)=>v*k+b[i]*(1-k)),l1=lum(m),l2=lum(b),x=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05),duzy=fs>=24||fs>=18.66&&+c.fontWeight>=700;
         if(x<(duzy?3:4.5))add('slaby-kontrast',el,`kontrast ${x.toFixed(1)}:1`)}
       if(el.matches('p')&&!el.closest('.doc')&&el.textContent.length>350)add('sciana-tekstu',el,`${el.textContent.length} znaków w jednym akapicie`)}

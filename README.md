@@ -88,7 +88,7 @@ Do czego służy moduł i który test go pilnuje, mówi komentarz na jego począ
 | `index.html` | Wygląd (CSS ze zmiennymi kolorów) i szkielet strony, który ładuje `ui/app.js` jako moduł |
 | `core/` | Rdzeń bez ekranu, działa też w Node |
 | – dane | `state.js` (stan `S`, `DEF`, dni, sumy), `zapis.js`, `kopia.js`, `util.js` (liczby, daty, teksty), `nowosci.js` („Co nowego”) |
-| – baza jedzenia | `foods.js` (`BASE`, przygotowanie, zamienniki, Open Food Facts), `podstawowe.js`, `dania.js`, `swiat.js` (te trzy składają skrypty z `tools/`), `miary.js` (porcje), `szukaj.js`, `zgadnij.js` |
+| – baza jedzenia | `foods.js` (`BASE`, przygotowanie, zamienniki, Open Food Facts), `podstawowe.js`, `dania.js`, `swiat.js`, `z-polki.js` (te cztery składają skrypty z `tools/`), `miary.js` (porcje), `szukaj.js`, `zgadnij.js` |
 | – posiłek ze zdania | `zdanie.js`, a obok niego rzadsze przypadki: `mowa.js`, `slysze.js`, `notka.js`, `sklad.js`, `czastka.js`, `roznica.js`, `poprawka.js`, `kuchnia.js` i `czesc.js` (garnek), `przepis.js`, `pizza.js`, `napoje.js`, `tluszcz.js`, `moje-miary.js` |
 | – propozycje i zakupy | `typowe.js`, `lodowka.js`, `zakupy.js`, `kupione.js`, `stol.js` (święta), `piec.js` (minutnik), `slad.js` i `reguly.js` („Dzień z telefonu”) |
 | – zdjęcia i kody | `paragon.js`, `etykieta.js`, `oko.js` (danie ze zdjęcia), `kesy.js` („Zjedz palcem”), `podaj.js` i `qr.js` |

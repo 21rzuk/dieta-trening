@@ -18,7 +18,7 @@ Najpierw przeczytaj z `docs/` tylko plik, którego dotyczy zmiana; spis jest w [
 - Radzić usunięcia ikony z telefonu bez kopii: kasuje wszystkie wpisy.
 - Poprawiać czegokolwiek w `en/`: wersja angielska jest zamrożona na 1.48.0 ([docs/wersja-angielska.md](docs/wersja-angielska.md)). Folder `lot/` to osobna gra, nie ruszaj.
 - Dodawać danych prawdziwych osób. Repo jest publiczne: w testach, zrzutach i opisach tylko zmyślone wpisy, sklepy i liczby.
-- Ręcznie edytować plików generowanych: `core/dania.js`, `core/swiat.js`, `core/podstawowe.js`, `core/oko-dania.js` i `produkty.txt` powstają skryptami z `tools/`.
+- Ręcznie edytować plików generowanych: `core/dania.js`, `core/swiat.js`, `core/podstawowe.js`, `core/z-polki.js`, `core/oko-dania.js` i `produkty.txt` powstają skryptami z `tools/`.
 - Wgrywać (push na `main` albo `gh-pages`), gdy nikt o to nie prosił. Bez `push -f`.
 
 ## Kod

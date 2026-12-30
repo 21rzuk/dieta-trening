@@ -89,10 +89,14 @@ function warn(){if(warned++)return;setTimeout(()=>toast('Telefon nie zapisuje wp
 function softRender(){const a=document.activeElement;if(!$('#shade').classList.contains('on')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}
 let booted=0;const prevV=lsGet('fit.verpl')||lsGet('fit.ver'); // numer z poprzedniego uruchomienia. Angielska kopia ma swój w fit.ver: przy wspólnym każda zmiana języka wyglądałaby jak aktualizacja i wypychała prawdziwe kopie „przed aktualizacją”
 const storeReady=startStore({warn,adopted:()=>{if(booted){if($('#sheet .zpw')&&!isNew())close();softRender()}},prev:prevV===VER?null:prevV||''}); // w aplikacji natywnej plik jest czytany przed pierwszym rysowaniem
-let lastDay=today();
+/* Następnego dnia albo po godzinie Szlif wraca na dziś, choćby na ekranie został inny dzień albo wybrany posiłek: inaczej poranne „+ Śniadanie” trafia do starego dnia.
+   Otwarty arkusz zostaje przy swoim dniu, bo „Usuń” i „Zapisz” szukają rzeczy na jego liście; na dziś wraca się po jego zamknięciu (zNocy). Puste „Dodaj” i waga po nocy się zamykają. */
+let lastDay=today(),tloOd=0,zNocy=0;
+const naDzis=()=>{dkS=dkS&&null;cur=today();softRender()},arkOn=()=>$('#shade').classList.contains('on'),pustyArk=()=>$('#wt')||$('#q')&&!$('#q').value.trim()&&!swapItem&&!parItem&&!oko;
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){whDrop();flushNow();stopScan();return}
-  if(lastDay!==today()){if(cur===lastDay)cur=today();lastDay=today();softRender()}
+  if(document.hidden){tloOd=Date.now();whDrop();flushNow();stopScan();return}
+  const noc=lastDay!==today(),dlugo=Date.now()-tloOd>36e5;lastDay=today();if(noc&&dlugo&&arkOn()&&pustyArk())close();
+  if(!arkOn()){if(noc||dlugo)naDzis()}else if(noc){zNocy=1;render()}
   if(active()){closeStale();if(!active())softRender()}
   if(restEnd>Date.now()&&active())wake(true); // iOS zwalnia blokadę ekranu, gdy aplikacja schodzi w tło
   tick(); // licznik przerwy od razu aktualny po powrocie do aplikacji
@@ -161,7 +165,7 @@ let dot=0;document.addEventListener('touchstart',e=>{dot=e.timeStamp},{capture:t
 const zaSzybko=(el,n,p)=>shut.tk&&el&&el.closest('.set.nx')?p-shut.p<450||p-shut.t<200:n-shut.t<dwaR(el)||p-shut.p<300;
 const dwaR=el=>!el?300:el.closest('.dz .pls,.dk [data-a=start]')?600:el.closest('.set.nx')?450:300; // na pulpicie Diety i na pulpicie treningu w miejsce zapisanej rzeczy wjeżdża następna, z takim samym ptaszkiem pod palcem: drugie stuknięcie czeka dłużej. „Start” stoi pod wierszami arkuszy, więc wolniejsze drugie stuknięcie zaczynało trening. Serie odhaczane jedna po drugiej co pół sekundy mają wejść wszystkie
 const fresh=(el,m=20)=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<dwaR(el)&&shut.x>q.left-m&&shut.x<q.right+m&&shut.y>q.top-m&&shut.y<q.bottom+m}; // m: tyle px obok też się liczy, bo palec nie trafia dwa razy w ten sam punkt
-const close=()=>{if($('#shade').classList.contains('on'))gone();stopScan();PLY.stop();swapItem=null;parItem=null;ety=null;oko=null;$('#shade').classList.remove('on');$('#v').inert=false;$('#sheet').innerHTML='';$('#sheet').className='';kbSpr()}; // inert: strzałka nad klawiaturą nie wejdzie w pole serii schowane pod arkuszem
+const close=()=>{if($('#shade').classList.contains('on'))gone();zNocy=0;stopScan();PLY.stop();swapItem=null;parItem=null;ety=null;oko=null;$('#shade').classList.remove('on');$('#v').inert=false;$('#sheet').innerHTML='';$('#sheet').className='';kbSpr()},zamkn=()=>{const z=zNocy;close();if(z)naDzis()}; // inert: strzałka nad klawiaturą nie wejdzie w pole serii schowane pod arkuszem
 
 /* ---------- widoki ---------- */
 // Stuknięcie daty otwiera Kalendarz; w innym dniu obok stoi „Dziś”.
@@ -1254,7 +1258,7 @@ const A={
   idz(d){close();cur=d.k;$('#toast').classList.remove('on');dkS=dkS&&null;tab='dieta';render();scrollTo(0,0)},
   tab(d){if(tab!==d.t){trSel=trZw=dkS=null;$('#toast').classList.remove('on')}else if(d.t==='dieta'&&cur!==today())cur=today();tab=d.t;render();scrollTo(0,0)},
   day(d){dkS=dkS&&null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()}, // dkS&&null: wybór zakładki należał do tamtego dnia, a zwinięty pasek ('') zostaje zwinięty także na następnym
-  close(d,el){if(el&&el.closest('.top')){if($('#tzq')){const N=tzN,t=tzT,ts0=S.settings.kuchT;tzT='';tzN=null;TZ&&TZ.czysc();if(N){S.settings.kuchT=N.ts;put('settings','main');close();return toast('Pominięty trening z notatek',()=>{S.settings.kuchT=ts0||'';put('settings','main');A.tzMow({...N,t})})}}if($('#sheet.mow'))mowP.t=''}close()}, // krzyżyk to świadome „nie”: podyktowane znika, żeby nowe zdanie nie kleiło się do starego; po przypadkowym zamknięciu (tło, przeciągnięcie) czeka
+  close(d,el){if(el&&el.closest('.top')){if($('#tzq')){const N=tzN,t=tzT,ts0=S.settings.kuchT;tzT='';tzN=null;TZ&&TZ.czysc();if(N){S.settings.kuchT=N.ts;put('settings','main');close();return toast('Pominięty trening z notatek',()=>{S.settings.kuchT=ts0||'';put('settings','main');A.tzMow({...N,t})})}}if($('#sheet.mow'))mowP.t=''}zamkn()}, // krzyżyk to świadome „nie”: podyktowane znika, żeby nowe zdanie nie kleiło się do starego; po przypadkowym zamknięciu (tło, przeciągnięcie) czeka
   today(){dkS=null;cur=today();tab='dieta';render()}, // telefon otwiera kalendarz sam, komputer dopiero na prośbę
   add(d,el){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];if(kaKl!==kaK())KA=null;if(!d.keep){adl=[];oko=null}loadDB();rozgrzej();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj</button><button class="btn sec2" data-a="newFood">Własny produkt</button>${notO()?'<button class="btn sec2" data-a="kuchW">Podyktowane</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`,mpo());$('#q').addEventListener('paste',e=>{const t=e.clipboardData?.getData('text/plain')||'',q=e.target;if((t.match(/\n\s*\S/g)||[]).length<3||q.value.trim())return; // pole jednowierszowe skleiłoby wiersze przepisu
       e.preventDefault();rozum().then(()=>{if($('#q')!==q)return;if(przZ(t.trim()))return A.mow({m:addMeal,t:t.trim()});q.value=t.replace(/\s*\n\s*/g,' ').trim();flist()},()=>{})});flist();if(el&&!$('#fl .tpk')&&!cand.some(f=>f.cm||f.fav||f.src==='kupione'))pisz($('#q'))}, // nic, co pasuje do tego posiłku: od razu klawiatura
@@ -1283,7 +1287,8 @@ const A={
   popNowe(){popNie=kalorie($('#q').value.trim());flist()},
   popZap(){if(!popW)return;if(popW.tak){popW=null;return close()}const{ids,na,stara}=popW,d=day(cur,1),byly=d.items,i=byly.findIndex(x=>ids.includes(x.id));popW=null;if(i<0)return flist(); // „Cofnij” oddaje starą listę
     const L=byly.filter(x=>!ids.includes(x.id)),{mj,g,name}=byly[i],um=na&&na.name===name&&ids.length===1&&na.g?uczM([[name,mj,g,na.g]]):()=>{};if(na)L.splice(byly.slice(0,i).filter(x=>!ids.includes(x.id)).length,0,{id:uid(),...na,...mj&&na.name===name&&ids.length===1?{mj}:{}});d.items=L;put('days',d.id);close();render();
-    toast((na?'Poprawiono: ':'Usunięto: ')+short(na?na.name:stara.name),()=>{day(cur,1).items=byly;put('days',cur);um();render()})},
+    toast((na?'Poprawiono: ':'Usunięto: ')+short(na?na.name:stara.name),()=>{day(d.id,1).items=byly;put('days',d.id);um();render()})}, // d.id, nie cur: „Cofnij” po przejściu na inny dzień wpisywało mu tamtą listę
+
   zdAdd(){const pot=zdPot;if(mowZ){if(!zd.prz&&bezU(mowJ())!==mowL)return flist();clearTimeout(mowZ);mowZ=0}if($('#sheet.mow')){lsSet('fit.mow',String((+lsGet('fit.mow')||0)+1));przDalej('q')}const L=zd.filter(x=>!x.brak),za=L.find(x=>!(x.g>0&&x.g<=LIM.g));if(za)return toast(`Popraw liczbę: ${short(za.name)} od 0 do ${LIM.g}\u00a0g`);const o=[],dni=new Set,um=uczM(L.filter(x=>x.gp&&!x.dop).map(x=>[x.name,miaraZ(x),x.gp,x.g])),ut=uczT(L.filter(x=>x.gp&&x.dop&&!x.dop.co).map(x=>[x.dop,x.g]),L,zd.raw||''),un=uczN(L,zd.raw||'');for(const x of L){const k=x.k||cur,dd=day(k,1),n=x.n>1&&x.n%1===0&&!x.ch?x.n:1,g=x.g/n,mj=miaraZ(x);for(let j=0;j<n;j++){const i={id:uid(),meal:x.meal??addMeal,name:x.name,...x.kc?{}:{g},...x.gr||x.cz<1?{gar:nazwaGarnka((zd.gar&&zd.gar[x.q]||{}).t||'')||1}:x.i&&x.i.gar?{gar:x.i.gar}:{},...mj?{mj:[mj[0],mj[1]/n]}:{},kcal:x.kcal*g/100,p:x.p*g/100,f:x.f*g/100,c:x.c*g/100};if(x.il)swoja('g|'+i.id);o.push(i);dd.items.push(i)}dni.add(k)}
     const ds1=S.settings.ds===undefined&&o.some(i=>i.meal===4);if(ds1){S.settings.ds=1;put('settings','main')} // powiedziane raz dostaje własne miejsce
     for(const k of dni)put('days',k);const[k1]=dni,raw=zd.raw||'',ts0=S.settings.kuch,ts=zd.ts,not=zd.not;if(ts){S.settings.kuch=ts;put('settings','main')}zd=null;close();render();if(not)dalejN(not);else if(pot)A.tzMow({t:pot});toast((dni.size<2&&k1!==cur?dzienN(k1)[0].toUpperCase()+dzienN(k1).slice(1)+': dodano ':'Dodano: ')+pl(L.length,'produkt','produkty','produktów'),()=>{for(const k of dni){const dd=day(k,1);dd.items=dd.items.filter(i=>!o.includes(i));put('days',k)}um();ut();un();if(ds1){delete S.settings.ds;put('settings','main')}if(ts){S.settings.kuch=ts0||'';put('settings','main')}render()});if(!ts&&k1===today())piecP(o,raw)},
@@ -1814,7 +1819,7 @@ const sladStart=()=>sladyInit({sheet,close:()=>close(),render,toast,dzien:dzienN
   zapiszCar(c,k,m){const id=uid(),st=pd(k).getTime()+m*6e4;S.workouts[id]={id,kind:'cardio',name:c.name,date:k,start:st,end:st+c.min*6e4,min:c.min,ex:[]};put('workouts',id);return()=>del('workouts',id)},
   zapiszTr(k,id){const t=sladTr(k,id);if(!t)return()=>{};const x=TZ.nowyZapis(t.w,t.o);TZ.czysc();put('workouts',x.id);return()=>del('workouts',x.id)}});
 // Arkusz zamknięty tłem albo palcem, czyli może przypadkiem: posiłek wpisany w „Dodaj” wraca jednym stuknięciem. Krzyżyk to świadome „nie”, a podyktowane pamięta mowP
-const odsun=()=>{const q=$('#q'),t=q&&$('#zdl')&&!$('#sheet.mow')&&!swapItem&&!parItem&&zd&&zd.length?q.value:'',m=addMeal,k=cur;close();if(t)toast('Posiłek nie jest zapisany',()=>{tab='dieta';cur=k;render();A.add({m});$('#q').value=t;flist()},'Wróć')};
+const odsun=()=>{const q=$('#q'),t=q&&$('#zdl')&&!$('#sheet.mow')&&!swapItem&&!parItem&&zd&&zd.length?q.value:'',m=addMeal,k=cur;zamkn();if(t)toast('Posiłek nie jest zapisany',()=>{tab='dieta';cur=k;render();A.add({m});$('#q').value=t;flist()},'Wróć')};
 arkInit(()=>{odsun();shut.t=shut.p=-1e3}); // po ściągnięciu palcem nie ma drugiego stuknięcia, a ten sam przycisk ma od razu otworzyć arkusz jeszcze raz
 kartaInit({render,toast,gone,close,put,pokaz:tpzShow,szukaj:i=>{pick={edit:i};A.swapAny()},znak:IC.ok});
 przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój

@@ -69,3 +69,7 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 3278.3 zdarzenia Safari, powrót po końcu, zegar na cały ekran [{"t":0.77,"co":"dźwięk","st":"running","koniec":1.13,"stk":"running"},{"t":10.62,"co":"nie widać"},{"t":15.61,"co":"widać"}]
 3278.3 WYNIK Safari | powrót po końcu, zegar | {"sygnaly":[[0.77,"running",1.13]],"wyjscie":[10.62],"powrot":[15.61],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[16.62,"+0:16"],[17.64,"+0:17"],[18.61,"+0:18"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 3285.0 WYNIK potem | Safari, powrót po końcu, zegar na cały ekran: dźwięki po następnym ptaszku | []
+3373.8 zegar dźwięku przez 1 s null
+3373.8 zdarzenia Safari, powrót po końcu, pasek [{"t":-12.32,"co":"nie widać"},{"t":1.82,"co":"dźwięk","st":"running","koniec":15.48,"stk":"running"},{"t":1.84,"co":"stan dźwięku","st":"interrupted"},{"t":15.07,"co":"widać"},{"t":15.09,"co":"stan dźwięku","st":"running"}]
+3373.8 WYNIK Safari | powrót po końcu, pasek | {"sygnaly":[[1.82,"running",15.48]],"wyjscie":[-12.32],"powrot":[15.07],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[15.12,"+0:15"],[16.1,"+0:16"],[17.12,"+0:17"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+3380.5 WYNIK potem | Safari, powrót po końcu, pasek: dźwięki po następnym ptaszku | []

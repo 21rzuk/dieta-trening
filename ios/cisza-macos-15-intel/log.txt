@@ -55,3 +55,7 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 1869.2 zdarzenia Safari, na ekranie, zegar na cały ekran [{"t":0.36,"co":"dźwięk","st":"running","koniec":0.71,"stk":"running"}]
 1869.2 WYNIK Safari | na ekranie, zegar | {"sygnaly":[[0.36,"running",0.71]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.72,"0:59"],[-57.7,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 1876.0 WYNIK potem | Safari, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []
+1956.5 zegar dźwięku przez 1 s ["running",1]
+1956.5 zdarzenia Safari, powrót przed końcem, zegar na cały ekran [{"t":-6.82,"co":"nie widać"},{"t":3.43,"co":"widać"}]
+1956.5 WYNIK Safari | powrót przed końcem, zegar | {"sygnaly":[],"wyjscie":[-6.82],"powrot":[3.43],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[4.41,"+0:04"],[5.44,"+0:05"],[6.41,"+0:06"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+1964.1 WYNIK potem | Safari, powrót przed końcem, zegar na cały ekran: dźwięki po następnym ptaszku | []

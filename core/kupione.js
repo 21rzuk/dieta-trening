@@ -1,8 +1,8 @@
 /* Kupione ostatnio: co jest w domu z paragonu albo z listy zakupów. Osobno od core/paragon.js, bo lista jest potrzebna na pierwszym ekranie, a czytanie paragonu nie.
    S.bought['k:'+nazwa] = {name, kcal, p, f, c, g, code?, d dzień zakupu, x do kiedy na liście, o kolejność z paragonu, u}. Bez ilości. Test: tests/paragon.js. */
-import {nz,today} from './util.js?v=1.63.0';
-import {S} from './state.js?v=1.63.0';
-import {grp,recents} from './foods.js?v=1.63.0';
+import {nz,today} from './util.js?v=1.64.0';
+import {S} from './state.js?v=1.64.0';
+import {grp,recents} from './foods.js?v=1.64.0';
 const TERMIN={pieczywo:4,drob:4,mieso:4,ryby:4,wedliny:10,mleko:10,jogurty:10,twarogi:10,smietana:10,dania:10,jajka:21,sery:21,napoje:21,owoce:7,warzywa:7};
 const TRWALE=/mrozon|puszk|puszce|konserw|suszon|suche|suchy|sucha/;
 export const termin=n=>TRWALE.test(nz(n))?60:TERMIN[grp(n)]||(grp(n)?60:14); // ile dni rzecz zostaje na liście

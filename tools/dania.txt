@@ -393,7 +393,7 @@ Kotlet ziemniaczany|100|88|Ziemniaki gotowane 800; Mąka pszenna 60; Jajko 55; B
 Kotlet z cukinii|90|75|Cukinia surowa 700; Jajko 110; Bułka tarta 120; Ser żółty gouda 80; Olej rzepakowy 40|szukaj
 Polędwiczki w sosie|220|82|Polędwiczka wieprzowa surowa 600; Śmietana 18% 150; Cebula surowa 100; Pieczarki surowe 150; Olej rzepakowy 25; Mąka pszenna 10; Woda 150|szukaj
 Łopatka wieprzowa duszona|200|75|Łopatka wieprzowa surowa 800; Cebula surowa 120; Marchew surowa 80; Olej rzepakowy 15; Woda 200|szukaj
-Gulasz drobiowy|250|85|Pierś z kurczaka surowa 600; Papryka czerwona 150; Cebula surowa 120; Przecier pomidorowy 100; Marchew surowa 100; Olej rzepakowy 25; Mąka pszenna 15; Woda 250|szukaj
+Gulasz drobiowy|250|85|Pierś z kurczaka surowa 600; Papryka czerwona 150; Cebula surowa 120; Przecier pomidorowy 100; Marchew surowa 100; Olej rzepakowy 25; Mąka pszenna 15; Woda 250
 Kurczak w sosie pomidorowym|250|85|Pierś z kurczaka surowa 600; Przecier pomidorowy 400; Cebula surowa 100; Czosnek 10; Olej rzepakowy 25; Woda 100|szukaj
 Kurczak w sosie własnym|250|88|Udko z kurczaka bez skóry surowe 600; Udko z kurczaka ze skórą surowe 200; Cebula surowa 100; Marchew surowa 80; Olej rzepakowy 10; Mąka pszenna 10; Woda 250|szukaj
 Kurczak w sosie pieczarkowym|250|82|Pierś z kurczaka surowa 600; Pieczarki surowe 300; Cebula surowa 100; Śmietana 18% 150; Olej rzepakowy 25; Mąka pszenna 10; Woda 100|szukaj

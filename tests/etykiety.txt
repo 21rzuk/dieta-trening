@@ -1,0 +1,347 @@
+# Zdania z nazwami tak, jak stoją na opakowaniach, i jak je się mówi. Zdanie | co ma wyjść: „Nazwa gramy” po plusach.
+# Bez gramów: każda porcja jest dobra. [nazwa] to kawałek, którego czytnik ma nie znać. Porcje są zmyślone; marki tylko tam, gdzie tak się mówi na rzecz („pepsi max”).
+
+# --- raz, a nie dwa razy
+białko wpc 30 g | Odżywka białkowa WPC 30
+30 g białka wpc | Odżywka białkowa WPC 30
+odżywka białkowa wpc 30 g | Odżywka białkowa WPC 30
+odżywka wpc i banan | Odżywka białkowa WPC + Banan
+szejk wpc | Odżywka białkowa WPC
+miarka białka wpc | Odżywka białkowa WPC 30
+kromka zwykłego chleba z masłem | Chleb pszenny 35 + Masło
+dwie kromki zwykłego chleba | Chleb pszenny 70
+dwie kromki tego chleba i jajko | Chleb pszenny 70 + Jajko
+trzy kromki takiego zwykłego chleba | Chleb pszenny 105
+ser edam 30 g | Ser edamski 30
+
+# --- „mielony” mówi, w jakiej postaci jest poprzednie albo następne słowo, a sam jest kotletem
+kawa mielona i ciastko | Kawa czarna + Ciastka maślane
+łyżeczka mielonego kminku i ryż | Kminek + Ryż biały ugotowany
+łyżka mielonego siemienia lnianego i jogurt | Siemię lniane + Jogurt naturalny
+siemię lniane mielone 10 g | Siemię lniane 10
+orzechy mielone 20 g | Orzechy włoskie 20
+migdały mielone 20 g | Migdały 20
+szczypta pieprzu mielonego i jajko | Pieprz + Jajko
+kurkuma mielona 2 g | Kurkuma 2
+papryka słodka mielona 3 g | Papryka słodka mielona 3
+mielony i ziemniaki | Kotlet mielony + Ziemniaki
+ziemniaki mielony surówka | Ziemniaki + Kotlet mielony + Surówka z kapusty (coleslaw)
+dwa mielone i kapusta | Kotlet mielony 240 + Kapusta zasmażana
+ryż mielony i ogórek | Ryż biały ugotowany + Kotlet mielony + Ogórek
+mielone wołowe 200 g | Mięso mielone wołowe 200
+200 g wołowego mielonego | Mięso mielone wołowe 200
+200 g mielonego indyka | Mięso mielone z indyka surowe 200
+mielone z indyka 200 g i makaron | Mięso mielone z indyka surowe 200 + Makaron ugotowany
+
+# --- z czego coś jest, choć ilość stoi na końcu
+kebab z kurczaka 400 g | Kebab w tortilli 400
+kebab z kurczakiem 400 g | Kebab w tortilli 400
+szynka z kurczaka 50 g | Szynka z kurczaka 50
+kabanosy z indyka 40 g | Kabanosy drobiowe 40
+parówki z kurczaka 100 g | Parówki z kurczaka 100
+pasztet z królika 40 g | Pasztet 40
+gulasz z indyka 300 g i kasza | Gulasz drobiowy 300 + Kasza gryczana ugotowana
+burger z indyka 200 g | Burger domowy 200
+pad thai z kurczakiem 350 g | Pad thai 350
+rosół z kury 400 ml | Rosół z makaronem 400
+frankfurterki z szynki 100 g | Frankfurterki 100
+kiełbasa z szynki 100 g | Kiełbasa śląska 100
+nuggetsy z piersi kurczaka 120 g | Nuggetsy z kurczaka 120
+mięso mielone z łopatki wieprzowej 200 g | Mięso mielone z łopatki 200
+mięso mielone z szynki 150 g | Mięso mielone z szynki 150
+kanapka z szynką z kurczaka | Chleb pszenny + Szynka z kurczaka
+ryż z kurczakiem 300 g | Ryż biały ugotowany + Pierś z kurczaka pieczona
+ziemniaki z masłem 300 g | Ziemniaki + Masło
+jogurt z orzechami 30 g | Jogurt naturalny + Orzechy włoskie 30
+makaron z kurczakiem i szpinakiem 400 g | Makaron ugotowany + Pierś z kurczaka pieczona + Szpinak
+
+# --- ryby
+łosoś filet 150 g | Łosoś 150
+dorsz filet 200 g | Dorsz 200
+filet z dorsza 200 g | Dorsz 200
+mintaj filet bez skóry 180 g | Mintaj 180
+świeży łosoś filet ze skórą 160 g | Łosoś 160
+łosoś i filet z kurczaka | Łosoś + Pierś z kurczaka pieczona
+łosoś wędzony na gorąco 100 g | Łosoś wędzony na gorąco 100
+łosoś wędzony 50 g | Łosoś wędzony 50
+tuńczyk kawałki w oleju 80 g | Tuńczyk w oleju 80
+puszka tuńczyka w oleju roślinnym | Tuńczyk w oleju
+szprot podwędzany w oleju 60 g | Szprot wędzony w oleju 60
+szprotki w sosie pomidorowym | Szprot w sosie pomidorowym
+śledź w sosie pomidorowym 100 g | Śledź w sosie pomidorowym 100
+filety śledziowe w sosie pomidorowym 100 g | Śledź w sosie pomidorowym 100
+makrela w pomidorach 100 g | Makrela w sosie pomidorowym 100
+makrela w oleju 80 g i bułka | Makrela w oleju 80 + Bułka kajzerka
+frytki smażone w oleju | Frytki smażone
+
+# --- nabiał
+mleko świeże 2% 250 ml | Mleko 2% 250
+szklanka świeżego mleka 3,2% | Mleko 3,2%
+mleko świeże i płatki owsiane | Mleko 2% + Płatki owsiane
+mleko uht 2% i kakao | Mleko 2% + Kakao na mleku domowe
+mleko kokosowe świeże 100 g | Mleko kokosowe świeże 100
+ser twarogowy półtłusty 125 g | Twaróg półtłusty 125
+ser twarogowy chudy 100 g | Twaróg chudy 100
+twaróg klinek chudy 100 g | Twaróg chudy 100
+twaróg śmietankowy 100 g | Twaróg śmietankowy 100
+jogurt naturalny typu greckiego 200 g | Jogurt grecki 200
+jogurt typ grecki 150 g | Jogurt grecki 150
+jogurt wiśniowy 150 g | Jogurt owocowy 150
+jogurt brzoskwiniowy i banan | Jogurt owocowy + Banan
+jogurt proteinowy 200 g | Jogurt proteinowy 200
+napój proteinowy 330 ml | Napój białkowy 330
+maślanka truskawkowa 300 ml | Maślanka owocowa 300
+kefir malinowy 250 ml | Kefir owocowy 250
+śmietanka 18% 20 g | Śmietanka 18% 20
+mleko skondensowane 20 g i kawa | Mleko skondensowane niesłodzone 20 + Kawa czarna
+mleko zagęszczone słodzone 20 g | Mleko skondensowane słodzone 20
+ser salami 30 g | Ser salami 30
+ser topiony 25 g | Ser topiony 25
+serek śmietankowy 25 g i bułka | Serek śmietankowy 25 + Bułka kajzerka
+
+# --- wędliny
+krakowska sucha 30 g i bułka | Krakowska sucha 30 + Bułka kajzerka
+bułka z krakowską | Bułka kajzerka + Kiełbasa krakowska
+filet wędzony z kurczaka 50 g | Filet wędzony z kurczaka 50
+filet z kurczaka wędzony 50 g | Filet wędzony z kurczaka 50
+filet wędzony z piersi kurczaka 40 g i chleb | Filet wędzony z kurczaka 40 + Chleb pszenny
+polędwica łososiowa 30 g | Polędwica łososiowa 30
+polędwica z kurczaka 30 g | Polędwica drobiowa 30
+polędwica z łososia 150 g | Łosoś 150
+kiełbasa szynkowa 30 g | Kiełbasa szynkowa 30
+kiełbasa drobiowa 100 g | Kiełbasa drobiowa 100
+boczek surowy wędzony 30 g | Boczek wędzony surowy 30
+boczek wędzony 30 g | Boczek wędzony surowy 30
+szynka gotowana 40 g | Szynka gotowana 40
+gulasz angielski 50 g i chleb | Gulasz angielski 50 + Chleb pszenny
+paprykarz szczeciński 40 g | Paprykarz szczeciński 40
+polędwiczki z kurczaka 150 g | Pierś z kurczaka surowa 150
+skrzydła z kurczaka 200 g | Skrzydełka z kurczaka 200
+
+# --- do czego, w jakim rozmiarze i o jakim smaku: to opis, a nie osobna rzecz
+ryż do sushi 100 g | Ryż biały suchy 100
+mąka do pizzy 100 g | Mąka pszenna 100
+przyprawa do kurczaka 2 g | Przyprawa do tacos 2
+sos do pizzy 50 g | Sos do pizzy 50
+dwa jajka L | Jajko
+3 jajka rozmiar M i chleb | Jajko + Chleb pszenny
+jajka M 2 sztuki i masło | Jajko + Masło
+napój gazowany o smaku cola 330 ml | Napój gazowany 330
+sok 100% pomarańcza 250 ml | Sok pomarańczowy 250
+sok 100% jabłko 200 ml | Sok jabłkowy 200
+sok jabłkowy i jabłko | Sok jabłkowy + Jabłko
+sok i jabłko | Sok pomarańczowy + Jabłko
+wafle ryżowe z solą morską 20 g | Wafle ryżowe 20
+
+# --- warzywa i zboża
+fasola biała konserwowa 120 g | Fasola biała z puszki 120
+fasola czerwona konserwowa 120 g | Fasola czerwona z puszki 120
+mieszanka chińska 200 g | Mieszanka chińska 200
+mieszanka meksykańska 150 g i ryż | Mieszanka meksykańska 150 + Ryż biały ugotowany
+mieszanka warzywna 200 g | Mieszanka warzyw mrożona 200
+mieszanka studencka 30 g | Mieszanka studencka 30
+buraczki tarte 100 g | Buraczki tarte 100
+zupa pieczarkowa 350 ml | Zupa pieczarkowa 350
+pieczarkowa i chleb | Zupa pieczarkowa + Chleb pszenny
+sos pieczarkowy 80 g | Sos pieczarkowy 80
+kluski na parze drożdżowe 200 g | Kluski na parze 200
+uszka z mięsem 150 g | Uszka z mięsem 150
+uszka z kapustą i grzybami 150 g | Uszka z kapustą i grzybami 150
+makaron z soczewicy 80 g | Makaron z soczewicy suchy 80
+makaron z ciecierzycy 80 g | Makaron z ciecierzycy suchy 80
+makaron z ciecierzycą | Makaron ugotowany + Ciecierzyca ugotowana
+mąka migdałowa 30 g | Mąka migdałowa 30
+mąka pszenna typ 450 100 g | Mąka pszenna 100
+chleb proteinowy 60 g | Chleb proteinowy 60
+chleb ze słonecznikiem 60 g | Chleb ze słonecznikiem 60
+tortilla chips 40 g | Nachosy (chipsy kukurydziane) 40
+chipsy z soczewicy 40 g | Chipsy z soczewicy 40
+chrupki kukurydziane 30 g | Chrupki kukurydziane 30
+czekolada mleczna z orzechami 20 g | Czekolada mleczna z orzechami 20
+migdały w płatkach 10 g | Płatki migdałowe 10
+płatki migdałowe 10 g | Płatki migdałowe 10
+galaretka 150 g | Galaretka owocowa z owocami 150
+galaretka i kawa | Galaretka owocowa z owocami + Kawa czarna
+galaretka w proszku 20 g | Galaretka w proszku 20
+# --- bez cukru, smaki, nazwy z nazwą innej rzeczy w środku
+pepsi max | Cola zero 330
+kebab i pepsi max | Kebab w tortilli 400 + Cola zero 330
+pepsi max 0,5 l | Cola zero 500
+puszka pepsi max | Cola zero 330
+dwie pepsi max | Cola zero 660
+pepsi zero | Cola zero 330
+pepsi zero 330 ml | Cola zero 330
+frytki i pepsi zero | Frytki 150 + Cola zero 330
+pepsi light | Cola zero 330
+cola light 0,5 l | Cola zero 500
+coca cola light | Cola zero 330
+coca-cola zero cukru 330 ml | Cola zero 330
+cola zero cukru | Cola zero 330
+cola bez cukru | Cola zero 330
+pepsi bez cukru 500 ml | Cola zero 500
+hamburger, frytki i pepsi bez cukru | Burger domowy 300 + Frytki 150 + Cola zero 330
+pizza i cola zero | Pizza margherita 300 + Cola zero 330
+kebab, pepsi | Kebab w tortilli 400 + Cola 330
+pasta z łososia 40 g | Pasta z łososia 40
+kanapka z pastą z łososia | Chleb pszenny 35 + Pasta z łososia 40
+pasta z tuńczyka 40 g | Pasta z tuńczyka 40
+chleb z pastą z makreli | Chleb pszenny 35 + Pasta z makreli 50
+skyr pitny mango 330 ml | Skyr pitny 330
+jogurt pitny truskawka 400 ml | Jogurt pitny owocowy 400
+woda smakowa cytryna 500 ml | Woda smakowa 500
+baton 20 g białka | Baton proteinowy 50
+pudding czekoladowy 20 g białka | Pudding proteinowy 200
+owsianka z 30 g białka | Owsianka na mleku 300 + Odżywka białkowa WPC 30
+owsianka 30 g białka | Owsianka na mleku 300 + Odżywka białkowa WPC 30
+skyr i 30 g białka | Skyr naturalny 150 + Odżywka białkowa WPC 30
+chleb z kiełbasą jałowcową | Chleb pszenny 35 + Kiełbasa jałowcowa 40
+kiełbasa myśliwska 50 g | Kiełbasa myśliwska 50
+chleb z szynką szwarcwaldzką | Chleb pszenny 35 + Szynka szwarcwaldzka 20
+szynka serrano 40 g | Szynka serrano 40
+kawa i kinder czekolada | Kawa czarna 250 + Czekolada mleczna 30
+kebab i mirinda | Kebab w tortilli 400 + Napój gazowany 330
+kebab i powerade | Kebab w tortilli 400 + Napój izotoniczny 500
+bułka z pastą warzywną | Bułka kajzerka 60 + Pasta warzywna 40
+kanapka z pastą z fasoli | Chleb pszenny 35 + Pasta z fasoli 40
+kanapka z pastą z suszonych pomidorów | Chleb pszenny 35 + Pasta warzywna 40
+pasta z cukinii 50 g | Pasta warzywna 50
+chleb chrupki z serem | Pieczywo chrupkie 10 + Ser żółty gouda 30
+trzy kromki chleba chrupkiego | Pieczywo chrupkie 30
+karczek z grilla i ziemniaki | Karkówka 150 + Ziemniaki 250
+karczek i ziemniaki | Karkówka 150 + Ziemniaki 250
+parówki cielęce i bułka | Parówki 100 + Bułka kajzerka 60
+dwie parówki cielęce | Parówki 100
+kawa i rurka z kremem | Kawa czarna 250 + Rurka z kremem 30
+chleb z polędwicą miodową | Chleb pszenny 35 + Polędwica sopocka 30
+polędwica miodowa 40 g | Polędwica sopocka 40
+sałatka z burratą i pomidorami | Burrata 125 + Pomidor 150
+chleb z baleronem | Chleb pszenny 35 + Baleron 30
+pierś z indyka wędzona i chleb | Filet wędzony z indyka 30 + Chleb pszenny 35
+wędzona pierś z kurczaka 60 g | Filet wędzony z kurczaka 60
+śledź w occie i chleb | Śledź marynowany 80 + Chleb pszenny 35
+dwa rolmopsy | Rolmopsy 200
+pasta carbonara | Makaron carbonara 350
+pasta bolognese | Spaghetti bolognese 350
+serek proteinowy i banan | Serek proteinowy 150 + Banan 120
+woda smakowa i kanapka z szynką | Woda smakowa 500 + Chleb pszenny 35 + Szynka 30
+chleb ze smalcem ze skwarkami | Chleb pszenny 35 + Smalec 13
+chleb ze smalcem i ogórkiem | Chleb pszenny 35 + Smalec 13 + Ogórek 50
+baton zbożowy i kawa | Baton zbożowy 35 + Kawa czarna 250
+maślanka pitna truskawka 400 g | Maślanka owocowa 400
+pudding proteinowy czekoladowy 200 g | Pudding proteinowy 200
+woda smakowa truskawka i jabłko | Woda smakowa 500 + Jabłko 180
+skyr pitny i mango | Skyr pitny 330 + Mango 150
+jogurt pitny z truskawkami | Jogurt pitny owocowy 250 + Truskawki 150
+cola max | Cola zero 330
+czekolada kinder | Czekolada mleczna 30
+baton proteinowy czekoladowy | Baton proteinowy 50
+jogurt proteinowy czekoladowy | Jogurt proteinowy 200
+wpc czekoladowe 30 g | Odżywka białkowa WPC 30
+budyń proteinowy czekoladowy | Pudding proteinowy 200
+budyń czekoladowy | Budyń czekoladowy gotowy 150
+kawa i baton proteinowy orzechowy | Kawa czarna 250 + Baton proteinowy 50
+wędzony filet z kurczaka 60 g | Filet wędzony z kurczaka 60
+skyr pitny banan | Skyr pitny 330 + Banan 120
+skyr pitny banan truskawka 330 ml | Skyr pitny 330
+# na Sylwestra, bez przecinka
+szampan bezalkoholowy jajko | Szampan bezalkoholowy 150 + Jajko 56
+sałatka jarzynowa szampan bezalkoholowy koreczki | Sałatka jarzynowa 150 + Szampan bezalkoholowy 150 + Koreczki (ser, szynka, oliwka)
+dwa kieliszki prosecco 0% sałatka jarzynowa | Szampan bezalkoholowy 300 + Sałatka jarzynowa 150
+piccolo i chipsy | Szampan bezalkoholowy 150 + Chipsy ziemniaczane 30
+# złapane przez starsze testy i przez listy zdań (30 gru)
+whey 30 g i mleko 300 ml | Odżywka białkowa WPC 30 + Mleko 2% 300
+białko whey 30 g | Odżywka białkowa WPC 30
+whey protein 30 g | Odżywka białkowa WPC 30
+wpc izolat 30 g | Odżywka białkowa izolat (WPI) 30
+mleko z kakao | Kakao na mleku 264
+uszka z barszczem | Barszcz z uszkami 330
+herbata słodzona i kanapka z serem | Herbata z cukrem 250 + Chleb pszenny 35 + Ser żółty gouda 30
+szynka z piersi indyka 50 g | Szynka z indyka 50
+płatki z jogurtem truskawkowym | Płatki owsiane 60 + Jogurt truskawkowy 150
+dwa plastry filetu z kurczaka i bułka | Filet wędzony z kurczaka 30 + Bułka kajzerka 60
+zupa warzywna i dwie kromki chleba | Zupa jarzynowa 350 + Chleb pszenny 70
+rosół z kurczaka z makaronem | Rosół z makaronem 400
+kurczak z szynką | Pierś z kurczaka pieczona 150 + Szynka 30
+szynka kurczak ryż | Szynka 30 + Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200
+zielona herbata kapusta zasmażana jajka na miękko | Herbata zielona + Kapusta zasmażana + Jajko 100
+jogurt malinowo-truskawkowy i banan | Jogurt truskawkowy 150 + Banan 120
+chrupkie pieczywo trzy kromki | Pieczywo chrupkie 30
+# smak po napoju i jogurcie: pojedyncza „truskawka” to smak, bo je się truskawki
+sok jabłko 250 ml | Sok jabłkowy 250
+sok jabłko mięta 250 ml | Sok wieloowocowy 250
+sok marchew banan jabłko 300 ml | Sok marchwiowy 300
+sok marchewkowy 300 ml | Sok marchwiowy 300
+sok z marchwi i jabłek 250 ml | Sok marchwiowy 250
+sok multiwitamina 200 ml | Sok wieloowocowy 200
+sok 100% jabłko mięta 200 ml | Sok wieloowocowy 200
+sok jabłko, banan | Sok pomarańczowy + Jabłko + Banan
+sok pomarańczowy jabłko banan | Sok pomarańczowy + Jabłko + Banan
+napój jabłko mięta 500 ml | Napój owocowy 500
+lemoniada truskawka 300 ml | Lemoniada 300
+skyr malina 150 g | Skyr owocowy 150
+skyr wanilia 150 g | Skyr waniliowy 150
+skyr mango marakuja 150 g | Skyr owocowy 150
+skyr z malinami | Skyr naturalny + Maliny
+skyr mango | Skyr naturalny + Mango
+jogurt truskawka | Jogurt truskawkowy
+jogurt banan | Jogurt naturalny + Banan
+jogurt naturalny truskawka | Jogurt naturalny + Truskawki
+kefir truskawka 300 ml | Kefir owocowy 300
+serek homogenizowany wanilia | Serek homogenizowany waniliowy
+# opis, który nie jest drugą rzeczą
+kiełki brokułu 100 g | Kiełki lucerny 100
+tuńczyk jednolity w sosie własnym 100 g | Tuńczyk w sosie własnym 100
+tuńczyk w kawałkach w oleju 100 g | Tuńczyk w oleju 100
+skrzydełka bbq 300 g | Skrzydełka z kurczaka 300
+burger bbq | Burger domowy
+nuggetsy z sosem bbq | Nuggetsy z kurczaka + Sos barbecue
+chipsy bbq 50 g | Chipsy ziemniaczane 50
+krewetki białe gotowane 100 g | Krewetki gotowane 100
+ser topiony cheddar | Ser topiony
+ser topiony i cheddar | Ser topiony + Cheddar w plastrach
+sos 1000 wysp 20 g | Sos tysiąca wysp 20
+warzywa na patelnię z ziemniakami 300 g | Warzywa na patelnię (smażone) 300
+surówka z buraczków 100 g | Buraczki tarte 100
+pasta miso 20 g | Miso 20
+# ilość z końca waży całe danie, a nie sam dodatek po „i”
+naleśniki z serem i rodzynkami 200 g | Naleśniki z serem 174 + Rodzynki 26
+naleśniki z serem i rodzynkami 20 g | Naleśniki z serem + Rodzynki 20
+pierogi z mięsem i cebulką 300 g | Pierogi z mięsem 257 + Cebula smażona 43
+fasolka po bretońsku z kiełbasą i boczkiem 400 g | Fasolka po bretońsku z kiełbasą 372 + Boczek 28
+pizza z szynką i serem 300 g | Pizza z szynką i pieczarkami 300
+tortilla z kurczakiem i serem 300 g | Wrap z kurczakiem 300
+owsianka z bananem i masłem orzechowym 30 g | Owsianka na wodzie z bananem + Masło orzechowe 30
+bułka z szynką i masłem 10 g | Bułka kajzerka + Szynka + Masło 10
+barszcz z uszkami i chlebem 50 g | Barszcz z uszkami + Chleb pszenny 50
+sałatka z kurczakiem i ryż 100 g | Sałatka z kurczakiem + Ryż biały suchy 100
+# „bez cukru” i „zero” przy napoju to jeden napój bez cukru, a nie zwykły i do tego cola zero
+tonik zero 250 ml | Napój gazowany bez cukru 250
+oranżada bez cukru 330 ml | Napój gazowany bez cukru 330
+lemoniada bez cukru 300 ml | Napój gazowany bez cukru 300
+kebab i tonik zero 330 ml | Kebab w tortilli + Napój gazowany bez cukru 330
+ice tea bez cukru 500 ml | Ice tea zero 500
+herbata mrożona bez cukru 500 ml | Ice tea zero 500
+mrożona herbata zero | Ice tea zero
+burger, energetyk zero, frytki | Burger domowy + Napój energetyczny bez cukru + Frytki
+izotonik zero 500 ml | Napój izotoniczny bez cukru 500
+gin z tonikiem zero | Gin z tonikiem
+burger i red bull bez cukru | Burger domowy + [red bull bez cukru]
+herbata bez cukru i kanapka | Herbata czarna + Kanapka z szynką i serem
+kawa bez cukru i pączek | Kawa czarna + Pączek z nadzieniem
+tonik 200 ml i gin 50 ml | Tonik 200 + Gin 50
+# jeszcze kilka smaków i nazw
+woda o smaku truskawki 500 ml | Woda smakowa 500
+ice tea brzoskwinia 500 ml | Ice tea 500
+herbata mrożona brzoskwinia 500 ml | Herbata mrożona (ice tea) 500
+piwo bezalkoholowe 0,5 l | Piwo bezalkoholowe 500
+mix orzechów 30 g | Mieszanka orzechów 30
+chipsy lay's zielona cebulka 140 g | Chipsy ziemniaczane + [lay's zielona cebulka]
+piwo tyskie i chipsy lays solone | Piwo jasne + Chipsy ziemniaczane + [lays solone]
+# części dania ważą razem tyle, ile padło
+sałatka z fetą i oliwkami 250 g | Sałatka grecka 230 + Oliwki 20
+tortilla z łososiem i awokado 220 g | Tortilla pszenna 65 + Łosoś wędzony 51 + Awokado 104
+owsianka z bananem i orzechami 300 g | Owsianka na wodzie z bananem 273 + Orzechy włoskie 27
+sałatka z kurczakiem i awokado 300 g | Sałatka z kurczakiem 225 + Awokado 75
+naleśniki z twarogiem i sosem truskawkowym 300 g | Naleśniki z serem 273 + [sosem truskawkowym]
+jajecznica z boczkiem i cebulą 250 g | Jajecznica z boczkiem 179 + Cebula 71
+chleb z masłem i szynką 20 g | Chleb pszenny + Masło + Szynka 20

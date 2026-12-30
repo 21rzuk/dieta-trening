@@ -1,10 +1,11 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu). Bez DOM. */
-import {dshort,mala,num,nz,pd,r,r1,same,shift,today,zPamiecia} from './util.js?v=1.61.3';
-import {S} from './state.js?v=1.61.3';
-import {PODST,JEDN} from './podstawowe.js?v=1.61.3';
-import {DANIA} from './dania.js?v=1.61.3';
-import {SWIAT} from './swiat.js?v=1.61.3';
+import {dshort,mala,num,nz,pd,r,r1,same,shift,today,zPamiecia} from './util.js?v=1.62.0';
+import {S} from './state.js?v=1.62.0';
+import {PODST,JEDN} from './podstawowe.js?v=1.62.0';
+import {POLKA} from './z-polki.js?v=1.62.0';
+import {DANIA} from './dania.js?v=1.62.0';
+import {SWIAT} from './swiat.js?v=1.62.0';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -15,7 +16,8 @@ Wołowina mielona 20%|254|17|20|0|150
 Stek wołowy|200|26|10|0|200
 Schab wieprzowy|150|22|7|0|150
 Karkówka|270|16|23|0|150
-Boczek|420|13|40|0.5|30
+Boczek|301|15|27|0.6|30
+Baleron|171|13|13|1|30
 Szynka drobiowa|100|19|2|1.5|30
 Kabanosy|520|26|45|1|40
 Parówki z szynki|260|13|22|2|50
@@ -296,8 +298,6 @@ Mielonka|200|12|16|2.5|40
 Szynka|115|19|4|1|30
 Szynka konserwowa|99|18.5|2|1.5|30
 Szynka parmeńska|230|27.5|13|0.5|20
-Filet z kurczaka wędlina|110|21.5|2|1.5|30
-Filet z indyka wędlina|105|20.5|2|1.5|30
 Mięso mielone drobiowe|130|19.5|5.7|0.3|100
 Pstrąg wędzony|190|20.5|12|0|75
 Szprot wędzony w oleju|325|16.5|29|0|60
@@ -449,13 +449,14 @@ Ogórek małosolny|12|0.7|0.1|2.2|80
 Młoda kapusta|25|1.3|0.1|5.8|150
 Kotlet sojowy suchy|321|49|1.4|20|25`.split('\n').map(l=>{const a=l.split('|');return{name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]}});
 /* porcje domowe: [[etykieta, gramy], ...], np. [['szt.',118],['łyżka',15],['szklanka',250]]. Szukane po nazwie (nz), więc działają
-   też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE, a za nimi dania świata z USDA FNDDS (core/swiat.js). szuk: danie tylko do szukania; wpis zdaniem pozna je dopiero, gdy ktoś je zje. */
+   też przy ostatnio jedzonych i ulubionych. Polskie dania domowe z przepisów (core/dania.js), nazwy z opakowań (core/z-polki.js; ich wartości mają pierwszeństwo przed USDA) i podstawowe produkty z tabel USDA (core/podstawowe.js) dochodzą na koniec listy BASE, a za nimi dania świata z USDA FNDDS (core/swiat.js). szuk: danie tylko do szukania; wpis zdaniem pozna je dopiero, gdy ktoś je zje. */
 const units=s=>s?s.split(';').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}):[];
 export const UNITS=new Map;
 for(const l of JEDN.split('\n')){const i=l.indexOf('|');UNITS.set(nz(l.slice(0,i)),units(l.slice(i+1)))}
-{const have=new Set(BASE.map(f=>nz(f.name)));
+{const have=new Set(BASE.map(f=>nz(f.name))),polka=new Set;
   for(const l of DANIA.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5],...(a[6]?{szuk:1}:{})})}
-  for(const l of PODST.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);const u=units(a[6]);if(u.length)UNITS.set(k,u);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}
+  for(const l of POLKA.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);polka.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}
+  for(const l of PODST.split('\n')){const a=l.split('|'),k=nz(a[0]),u=units(a[6]);if(u.length&&(polka.has(k)||!have.has(k)))UNITS.set(k,u);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5]})}
   for(const l of SWIAT.split('\n')){const a=l.split('|'),k=nz(a[0]);if(have.has(k))continue;have.add(k);BASE.push({name:a[0],kcal:+a[1],p:+a[2],f:+a[3],c:+a[4],g:+a[5],...(k==='wieprzowina slodko-kwasna'?{}:{szuk:1})})}} // zdanie zna „wieprzowinę”, więc musi znać i słodko-kwaśną; inaczej robi z niej pieczoną i sos
 export const unitsOf=name=>UNITS.get(nz(name))||[];
 /* te same produkty w posiłku: jeden wiersz ze sztukami; 2–4 sztuki jak stos kart, od 5 jeszcze liczba.
@@ -491,7 +492,7 @@ export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęsts
    tylko z takim samym, surowy z nieopisanym. */
 export const GRP=[
   ['pasty',/maslo orzech|krem.*orzech|pasta orzech|nutell/],
-  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|^krem ze? |rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
+  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|^krem ze? |rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch|^uszka/],
   ['napoje',/^(sok|woda|wino|kawa|piwo)( |$)|(^|[^a-z])cola([^a-z]|$)|^napoj(?! (owsian|sojow|migdal|ryzow|kokos))|lemoniad|^herbat(?!ni)|energetyk|izoton|wodka/],
   ['orzechy',/orzech|orzeszk|migdal|nerkow|pistacj|makadami|pekan/],
   ['pestki',/pestk|slonecznik|siemie|(^| )chia|sezam|nasiona/],
@@ -501,9 +502,9 @@ export const GRP=[
   ['jogurty',/jogurt|skyr|kefir|maslank/],
   ['smietana',/^smietan|creme fraiche/],
   ['twarogi',/twarog|serek|cottage|ricotta|mascarpone/],
-  ['sery',/(^| )ser( |$)|mozzarel|feta|parmezan|gouda|camembert|edam|cheddar|brie|halloumi|gorgonzol/],
-  ['wedliny',/szynk|poledwica (sopock|drobiow|z )|kabanos|kielbas|parowk|salam|pasztet|wedlin|mortadel|frankfurter|salceson|(^| )metka( |$)|kaszank|baleron/],
-  ['ryby',/losos|dorsz|mintaj|tunczyk|makrel|pstrag|(^| )karp( |$)|tilapi|sledz|krewetk|morszczuk|sandacz|halibut|panga|sardyn|szprot|(^| )ryba|krabow|paluszki ryb/],
+  ['sery',/(^| )ser( |$)|mozzarel|feta|parmezan|gouda|camembert|edam|cheddar|brie|halloumi|gorgonzol|burrat/],
+  ['wedliny',/szynk|poledwica (sopock|drobiow|lososiow|z )|filet wedz|^krakowsk|kindziuk|chorizo|konserwa|kabanos|kielbas|parowk|salam|pasztet|wedlin|mortadel|frankfurter|salceson|(^| )metka( |$)|kaszank|baleron/],
+  ['ryby',/losos|dorsz|mintaj|tunczyk|makrel|pstrag|(^| )karp( |$)|tilapi|sledz|krewetk|morszczuk|sandacz|halibut|panga|sardyn|szprot|(^| )ryba|krabow|paluszki ryb|rolmops/],
   ['drob',/kurczak|indyk|drobiow|piers z|udk|udz|skrzydel/],
   ['mieso',/wolow|wieprz|schab|karkowk|(^| )stek|antrykot|rostbef|mielon|ciele|jagniec|boczek|watrob/],
   ['jajka',/(^| )jaj(k|a|o)|bialko jaj|jajeczn|omlet/],
@@ -512,11 +513,11 @@ export const GRP=[
   ['slone',/chips|paluszki(?! (krab|ryb))|krakers|precel|popcorn|nachos|prazynk|chrupk/],
   ['kasze',/kasz|(^| )ryz|makaron|kuskus|bulgur|komosa|quinoa|gnocchi|ziemniak|batat|frytk|kopytk|pyzy|kluski/],
   ['straczkowe',/ciecierzyc|fasola|soczewic|tofu|hummus|edamame/],
-  ['warzywa',/pomidor|ogor|papryk|brokul|kalafior|marchew|szpinak|salat|cebul|cukini|pieczark|fasolk|rukol|kapust|burak|rzodkiew|seler|(^| )por( |$)|brukselk|szparag|groszek|kukurydz|warzyw|dyni|baklazan|jarmuz/],
+  ['warzywa',/pomidor|ogor|papryk|brokul|kalafior|marchew|szpinak|salat|cebul|cukini|pieczark|fasolk|rukol|kapust|bura[ck]|^mieszanka (chin|meksyk)|rzodkiew|seler|(^| )por( |$)|brukselk|szparag|groszek|kukurydz|warzyw|dyni|baklazan|jarmuz/],
   ['tluszcze',/oliwa|olej|(^| )maslo|ghee|smalec|margaryn/],
-  ['slodycze',/czekolad|baton|ciast|wafel|wafle|zelk|(^| )lody|sernik|makowiec|piernik|cukierk|draze|pralin|mleczko|krowk|chalw|biszkopt|paczek|drozdzowk|deser|budyn/],
+  ['slodycze',/czekolad|baton|ciast|wafel|wafle|zelk|(^| )lody|sernik|makowiec|piernik|cukierk|draze|pralin|mleczko|krowk|chalw|biszkopt|paczek|drozdzowk|deser|budyn|^rurk/],
   ['dodatki',/dzem|miod|konfitur|syrop|powidl/],
-  ['sosy',/ketchup|majonez|musztard|(^| )sos( |$)/],
+  ['sosy',/ketchup|majonez|musztard|chrzan|(^| )sos( |$)/],
   ['odzywki',/odzywk|wpc|wpi|kazein|izolat|protein/]];
 export const MIX=/nugget|panier|po grecku|gyros|kanapk(?!ow)|(^| )wrap|hot ?dog|zapiekank|lunchbox|(^| )danie|curry|tikka|korma|teriyaki|slodko-kwasn|pad thai| z (ryzem|makaronem|ziemniak|warzyw|kasza|frytk|puree)| w sosie(?! (wlasn|pomidor))/;
 export const NOGRP=/przypraw|bulion|kostk|(^| )sol( |$)|pieprz|ocet|^(cynamon|kurkum|majeranek|oregano|kmin)|^(imbir|papryka|czosnek|chili).*(mielon|granul)/;

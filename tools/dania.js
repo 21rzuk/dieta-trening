@@ -7,6 +7,10 @@ const fs = require('fs'), path = require('path'), root = path.join(__dirname, '.
   const { BASE } = await import(pathToFileURL(path.join(root, 'core', 'foods.js')).href);
   const nz = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
   const by = new Map(BASE.map(f => [nz(f.name), f]));
+  // nazwy z opakowań (core/z-polki.js) mają w BASE polskie wartości; przepisy były porównywane z tabelami na składnikach z USDA i tak zostaje
+  const { PODST } = await import(pathToFileURL(path.join(root, 'core', 'podstawowe.js')).href), { POLKA } = await import(pathToFileURL(path.join(root, 'core', 'z-polki.js')).href);
+  const polka = new Set(POLKA.split('\n').map(l => nz(l.split('|')[0])));
+  for (const l of PODST.split('\n')) { const a = l.split('|'), k = nz(a[0]); if (polka.has(k)) by.set(k, { kcal: +a[1], p: +a[2], f: +a[3], c: +a[4] }); }
   const out = [], miss = new Set();
   for (const l of fs.readFileSync(path.join(__dirname, 'dania.txt'), 'utf8').split('\n')) {
     if (!l.trim() || l[0] === '#') continue;

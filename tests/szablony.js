@@ -94,7 +94,7 @@ const mc=await p.locator('#sheet .swap .chips button').allInnerTexts();
 ok(mc.includes('Filet z indyka')&&!mc.some(c=>/pieczon|z ryżem|Nuggets/.test(c)),'surowa pierś: zamienniki surowe mięso drobiowe, bez pieczonej i gotowych dań ('+mc.join(', ')+')');
 await tap('[data-a=close]');
 // 6. pozycja spoza grup: tylko „Szukaj innego”
-await p.evaluate(k=>{const S=JSON.parse(localStorage['fit.v1']);S.days[k].items.push({id:'zz',meal:3,name:'Cukier',g:5,kcal:20,p:0,f:0,c:5});S.savedAt=Date.now()+1;localStorage['fit.v1']=JSON.stringify(S)},D(0));
+await p.evaluate(k=>{const S=JSON.parse(localStorage['fit.v1']);S.days[k].items.push({id:'zz',meal:3,name:'Cukier',g:5,kcal:20,p:0,f:0,c:5});S.savedAt+=9;localStorage['fit.v1']=JSON.stringify(S)},D(0)); // zegar tu stoi, a godzina zapisu zawsze rośnie
 await p.reload();await p.waitForTimeout(600);
 await p.locator('[data-a=editItem]',{hasText:'Cukier'}).click();await p.waitForSelector('#sheet .swap');
 ok((await p.locator('#sheet .swap .chips button').allInnerTexts()).join(',')==='Szukaj innego','produkt bez grupy (cukier): tylko „Szukaj innego”');

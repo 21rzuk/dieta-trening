@@ -128,9 +128,9 @@ kotlety rybne|Ryba smażona w panierce 150
 dwa kotlety rybne ziemniaki|Ryba smażona w panierce 300 + Ziemniaki 250
 filet rybny|Dorsz 150
 paluszki rybne|Paluszki rybne 100
-piwo bezalkoholowe wafle ryżowe i lody|Piwo bezalkoholowe 501 + Wafle ryżowe 18 + Lody śmietankowe 100
-piwo bezalkoholowe|Piwo bezalkoholowe 501
-dwa piwa bezalkoholowe|Piwo bezalkoholowe 1002
+piwo bezalkoholowe wafle ryżowe i lody|Piwo bezalkoholowe 500 + Wafle ryżowe 18 + Lody śmietankowe 100
+piwo bezalkoholowe|Piwo bezalkoholowe 500
+dwa piwa bezalkoholowe|Piwo bezalkoholowe 1000
 szarlotka majonez jajka na miękko i ser|Szarlotka 125 + Majonez 15 + Jajko 100 + Ser żółty gouda 30
 jajka na miękko tost|Jajko 100 + Chleb tostowy 25
 jajka na miękko|Jajko 100
@@ -268,7 +268,7 @@ kurczak ryż sos|Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200 + So
 zupa z makaronem|Rosół z makaronem 400
 zupa makaron|Zupa pomidorowa 400 + Makaron ugotowany 250
 płatki migdały jogurt|Płatki owsiane 60 + Migdały 30 + Jogurt naturalny 150
-płatki migdałowe|Migdały 30
+płatki migdałowe|Płatki migdałowe 10
 schabowy sos ziemniaki|Kotlet schabowy panierowany 150 + Sos pieczeniowy 80 + Ziemniaki 250
 czosnkowy sos|Sos czosnkowy 20
 mielony sos ziemniaki|Kotlet mielony 120 + Sos pieczeniowy 80 + Ziemniaki 250

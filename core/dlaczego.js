@@ -1,12 +1,12 @@
 /* Rdzeń: „dlaczego siła stoi”. Gdy cele w głównych ćwiczeniach przestają wychodzić, zestawia ostatnie dwa tygodnie z okresem, w którym wychodziły, i oddaje najwyżej jeden fakt:
    ten, w którym różnica najbardziej przekracza swój próg. To zestawienie, a nie diagnoza: tekst nie mówi o przyczynie i nic nie radzi. Bez wyraźnej różnicy albo danych: null.
    Progi i symulacja: docs/trening.md i tests/dlaczego.js. Bez DOM. */
-import {num,pd,shift} from './util.js?v=1.61.3';
-import {S,tot} from './state.js?v=1.61.3';
-import {MAIN,hitT,ld,work} from './trening.js?v=1.61.3';
-import {sily} from './niezrobione.js?v=1.61.3';
-import {MIESM} from './plyty.js?v=1.61.3';
-import {WZOD,zwyczaj} from './cele.js?v=1.61.3';
+import {num,pd,shift} from './util.js?v=1.62.0';
+import {S,tot} from './state.js?v=1.62.0';
+import {MAIN,hitT,ld,work} from './trening.js?v=1.62.0';
+import {sily} from './niezrobione.js?v=1.62.0';
+import {MIESM} from './plyty.js?v=1.62.0';
+import {WZOD,zwyczaj} from './cele.js?v=1.62.0';
 const LZEJ=new Set(['lzej','poprz','przerwa','nowy']); // lżejszy trening i „ile dasz radę” nic nie mówią o tym, czy siła stoi
 const dni=(a,b)=>Math.round((pd(b)-pd(a))/864e5),sr=L=>L.reduce((a,x)=>a+x,0)/L.length,war=L=>{const m=sr(L);return L.reduce((a,x)=>a+(x-m)**2,0)/Math.max(1,L.length-1)};
 const okres=(od,ile)=>[...Array(ile)].map((_,i)=>shift(od,i));

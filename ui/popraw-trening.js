@@ -1,11 +1,11 @@
 /* „Popraw serie” w zapisanym treningu: serie zrobione i te, których nie odhaczono przed „Zakończ”, na jednej liście. Ptaszek znaczy to samo co w trakcie treningu,
    więc brakującą serię wystarczy odhaczyć albo wpisać jej liczby. Tu są rysowanie i kopia robocza (E), a zapis i arkusz w ui/app.js (akcje ew… i saveEW). */
-import {num,same} from '../core/util.js?v=1.61.2';
-import {BWX,jp,lastSets,noKg,stepFor} from '../core/trening.js?v=1.61.2';
-import {naReke} from '../core/rece.js?v=1.61.2';
-import {zDomyslem,zNie} from '../core/niezrobione.js?v=1.61.2';
-import {pasN} from './pas.js?v=1.61.2';
-export const VER='1.61.2';
+import {num,same} from '../core/util.js?v=1.61.3';
+import {BWX,jp,lastSets,noKg,stepFor} from '../core/trening.js?v=1.61.3';
+import {naReke} from '../core/rece.js?v=1.61.3';
+import {zDomyslem,zNie} from '../core/niezrobione.js?v=1.61.3';
+import {pasN} from './pas.js?v=1.61.3';
+export const VER='1.61.3';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>';
 export let E=null;let E0='';export const zmiana=()=>!!E&&JSON.stringify(E.ex)!==E0; // coś poprawione, a jeszcze nie zapisane
 export function otworz(w,plan){ // plan: ćwiczenia planu o tej samej nazwie, tylko dla treningu bez pola nie

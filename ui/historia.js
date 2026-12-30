@@ -1,14 +1,14 @@
 /* ---------- historia z innej aplikacji ----------
    Plik CSV z Hevy, Strong albo FitNotes (core/historia.js): najpierw podsumowanie, jednostka, niepewne nazwy i plany do wzięcia, dopiero „Dodaj” coś zapisuje.
    Tego, co już jest w dzienniku, ten kod nie zmienia: dochodzą tylko nowe treningi (id od „h”) i nowe plany, a „Cofnij wczytanie” usuwa dokładnie je. */
-import {EXLIB,WD,WDL,kg,nextT,range,tg,tgo,work} from '../core/trening.js?v=1.61.2';
-import {dshort,nz,pl,today,uid} from '../core/util.js?v=1.61.2';
-import {S,wsorted} from '../core/state.js?v=1.61.2';
-import {wJezyku} from '../core/jezyk.js?v=1.61.2';
-import {persist} from '../platform/store.js?v=1.61.2';
-import {ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj} from '../core/historia.js?v=1.61.2';
-import {$} from './ruch.js?v=1.61.2';
-export const VER='1.61.2'; // porównuje ją ui/app.js (taSama)
+import {EXLIB,WD,WDL,kg,nextT,range,tg,tgo,work} from '../core/trening.js?v=1.61.3';
+import {dshort,nz,pl,today,uid} from '../core/util.js?v=1.61.3';
+import {S,wsorted} from '../core/state.js?v=1.61.3';
+import {wJezyku} from '../core/jezyk.js?v=1.61.3';
+import {persist} from '../platform/store.js?v=1.61.3';
+import {ZlyPlik,czytaj,nazwy,okres,plany,zakres,zbuduj} from '../core/historia.js?v=1.61.3';
+import {$} from './ruch.js?v=1.61.3';
+export const VER='1.61.3'; // porównuje ją ui/app.js (taSama)
 let IC,close,esc,gone,naTrening,render,sheet,toast,zA;export const init=u=>{({IC,close,esc,gone,naTrening,render,sheet,toast,zA}=u)}; // z ui/app.js
 let hsUn=null;
 let hs=null; // {P: wiersze, N: nazwy, lb: true, false albo null (nie wiadomo), open: rozwinięta nazwa, pl: {nazwa planu: czy brać}, all: czy lista rozwinięta}

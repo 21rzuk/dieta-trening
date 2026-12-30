@@ -52,3 +52,8 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 2785.9 WYNIK potem | ikona, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []
 2791.3 WYNIK ikona | powrót przed końcem 1 | PRZERWANE nie ma .set.nx [data-a=tick]
 2797.4 WYNIK ikona | powrót po końcu 1 | PRZERWANE nie ma .set.nx [data-a=tick]
+2836.1 przesunięcie strony [0,62]
+2930.8 zegar dźwięku przez 1 s null
+2930.8 zdarzenia Safari, na ekranie, zegar na cały ekran [{"t":0.05,"co":"dźwięk","st":"running","koniec":0.4,"stk":"running"}]
+2930.8 WYNIK Safari | na ekranie, zegar | {"sygnaly":[[0.05,"running",0.4]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":1,"pierwszeCzasyPoPowrocie":[[-59.96,"1:00"],[-58.15,"0:59"],[-57.15,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+2937.8 WYNIK potem | Safari, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []

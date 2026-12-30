@@ -116,7 +116,7 @@ function closeStale(){ // trening bez ruchu od 4 godzin (zapomniane Zakończ): z
 /* Komunikat zasłania to, co pod nim, więc łapie dotyk na całej szerokości: stuknięcie w napis albo ruch palcem tylko go chowa. Gaśnie ćwierć sekundy (klasa ga)
    i tyle jeszcze trzyma dotyk, więc spóźnione albo podwójne stuknięcie nie trafia w rzecz, która była pod spodem. Palec na przycisku zatrzymuje znikanie. */
 let tT;const tZa=ms=>{clearTimeout(tT);$('#toast').classList.remove('ga');tT=setTimeout(tKon,ms)},tKon=()=>{clearTimeout(tT);$('#toast').classList.add('ga');tT=setTimeout(()=>$('#toast').classList.remove('on','ga'),250)};
-function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.classList.remove('pie');if($('#toastp'))$('#toastp').remove();t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Cofnij';b.onclick=e=>{if(e.detail&&fresh(b))return;undo();t.classList.remove('on')};b.onpointerdown=()=>tZa(2000);t.classList.add('on');tZa(co?9000:undo?6000:Math.max(2600,msg.length*65))}
+function toast(msg,undo,co){const t=$('#toast'),b=t.querySelector('button');t.classList.remove('pie');t.style.bottom='';if($('#toastp'))$('#toastp').remove();t.querySelector('span').textContent=msg;b.hidden=!undo;b.textContent=co||'Cofnij';b.onclick=e=>{if(e.detail&&fresh(b))return;undo();t.classList.remove('on')};b.onpointerdown=()=>tZa(2000);t.classList.add('on');tZa(co?9000:undo?6000:Math.max(2600,msg.length*65))}
 for(const n of['click','touchmove'])$('#toast').addEventListener(n,e=>{if(!e.target.closest('button')&&!(n==='click'&&fresh($('#toast'))))tKon()},{passive:true}); // fresh: drugie szybkie stuknięcie w przycisk, po którym komunikat wyjechał, jeszcze go nie chowa
 /* Klawiatura telefonu zakrywa dół strony zamiast ją zmniejszyć: --kb i --kt to miejsce, którego ubywa, a kursor w polu stawia pisz(). Dlaczego tak: docs/dotyk.md */
 const POLE='textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=date])';
@@ -1532,7 +1532,8 @@ const A={
     if(m[k])delete m[k];else m[k]=1;S.settings.hold=m;put('settings','main');
     const msg=retarget(e);put('workouts',w.id);close();render();toast((m[k]?'Trzymasz ciężar: '+(jp(e.name)==='s'?'rośnie tylko czas':'rosną tylko powtórzenia'):'Ciężar znowu rośnie sam')+msg)},
   finish(d,el){const w=active();if(w&&gdzieS(w))stoK();const full=JSON.parse(JSON.stringify(w)),S0=w.ex.flatMap(e=>e.sets),n=S0.filter(s=>!s.done).length,L=n<S0.length?[]:zPlanu(w); // stoper w trakcie: „Zakończ” kończy też jego serię, inaczej sekundy by przepadły
-    if(el&&n&&n<S0.length&&!(performance.now()-konT<6e3)){konT=performance.now();return toast('Nieodhaczone: '+pl(n,'seria','serie','serii')+'. Przytrzymaj „Zakończ” albo stuknij jeszcze raz')}konT=NaN;
+    if(el&&n&&n<S0.length&&!(performance.now()-konT<6e3)){konT=performance.now();toast('Nieodhaczone: '+pl(n,'seria','serie','serii')+'. Przytrzymaj „Zakończ” albo stuknij jeszcze raz');
+      const t=$('#toast'),a=t.getBoundingClientRect(),b=el.getBoundingClientRect();if(a.top<b.bottom&&a.bottom>b.top)t.style.bottom=innerHeight-b.top+8+'px';return}konT=NaN; // komunikat staje nad „Zakończ”, a nie na nim, bo wtedy drugie stuknięcie trafiało w komunikat
     if(L.length)return sheet('Nic nie odhaczone',`<button class="btn sec2 wide tr-dop" data-a="zPlanuA">${zPl(L.length)}<small>${zPlC(L)}</small></button><button class="btn sec2 wide" style="margin-top:10px" data-a="zNic">Nie zapisuj treningu</button>`);
     A.zapisz(w,full)},
   zPlanuA(){close();const w=active();if(w)A.zapisz(w,JSON.parse(JSON.stringify(w)),1)},

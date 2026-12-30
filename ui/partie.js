@@ -1,9 +1,9 @@
 /* Serie na partię w ostatnich 7 dniach (góra arkusza „Progres”) i ostatnie treningi ćwiczenia pod „Ostatnio …”. Tylko rysowanie, liczenie: core/miesnie.js i core/ostatnie.js. */
-import {dshort,today} from '../core/util.js?v=1.59.1';
-import {tydzien,lezy} from '../core/miesnie.js?v=1.59.1';
-import {ostatnie,dawniej} from '../core/ostatnie.js?v=1.59.1';
-import {BWX,kg,tgs} from '../core/trening.js?v=1.59.1';
-import {serTx} from './trening.js?v=1.59.1';
+import {dshort,today} from '../core/util.js?v=1.60.0';
+import {tydzien,lezy} from '../core/miesnie.js?v=1.60.0';
+import {ostatnie,dawniej} from '../core/ostatnie.js?v=1.60.0';
+import {BWX,kg,tgs} from '../core/trening.js?v=1.60.0';
+import {serTx} from './trening.js?v=1.60.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pol=x=>String(Math.round(x));
 const wiersze=()=>tydzien().map(x=>({...x,z:x.zw==null?0:Math.round(x.zw)})).filter(x=>x.ile>0||x.z>0);
 export const partieB=()=>wiersze().length?'<button class="row addrow" data-a="seriePt">Serie na partię</button>':''; // wiersz w sekcji Progres na Treningu

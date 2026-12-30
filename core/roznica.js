@@ -3,7 +3,7 @@
    inne: rzeczy, które zastępują tamte: „kurczak smażony”, „jedna kromka chleba”, razy: [[numer, ile razy tyle]] po „ryżu nie dojadłem” i „mniej ryżu”}. inny(numer, tekst) → nowa rzecz albo null, gdy tekst nie mówi nic nowego („kurczak był suchy”).
    ma(słowo) → numery rzeczy z tamtego posiłku, które się tak nazywają (ma(słowo, 1): także tych, które mają je w środku, jak mleko w kawie); jedna(tekst) → czy to nazwa jednego jedzenia.
    „Kawa bez mleka” i „jogurt bez cukru” to opis: „bez” zdejmuje tylko wtedy, gdy nie stoi za nową rzeczą. */
-import {nz} from './util.js?v=1.59.1';
+import {nz} from './util.js?v=1.60.0';
 const NB='(?:by[lł][aoy]?|z?jad[lł][ae]m|mia[lł][ae]m|bra[lł][ae]m|wzi[aeąę][lł][ae]m|(?:wy)?pi[lł][ae]m|da[lł][ae]m|doda[lł][ae]m|robi[lł][ae]m|zrobi[lł][ae]m|chcia[lł][ae]m|ruszy[lł][ae]m|tkn[aąeę][lł][ae]m|zmiesci[lł][ae]m|dawa[lł][ae]m|dawaj|dodawaj|licz|wpisuj|ma|mam)';
 const ZAM=/^(za|pod|wy)mieni(l[ae]m|on[aey]|ony)$|^(za|pod|wy)mieni(am|lismy|lysmy)$/,ODP=/^(pomin(al|el)[ea]m|pominelismy|odpusci(l[ae]m|lismy)|odpadl[aoy]?|wypadl[aoy]?|zabraklo|brak|brakowalo|skonczyl[aoy]?|odjal[ea]m|odejmij|odlicz|usun|wyrzuc|wywal|skresl|wykresl|zastapil[aoiy]?|zastapil[ae]m)$/,
   ODJ=/^(bez|oprocz|poza|procz|minus|wyjatkiem|ani)$/,NIEB=new RegExp('^'+NB+'$'),LACZ=/^(i|oraz|ani|a|plus)$/,PUSTE=/^(tylko|ale|jedynie|tyle|ze|z|tym|ta|roznica|sie|moze|razem|wyjatkiem|a|no|to|za|dzis|dzisiaj|tam|jednak|akurat|juz|wcale|w|ogole|sobie|mi|dla|odmiany|tego|tej|tych|ten|te|tamtego|by[l]?[aoy]?|byl[aoy]?|i|oraz|plus|jeszcze|do)$/,

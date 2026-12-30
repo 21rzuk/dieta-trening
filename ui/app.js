@@ -1,65 +1,65 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid} from '../core/util.js?v=1.59.1';
-import {MEALS,S,active,blank,day,fixS,kolej,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.59.1';
-import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,names,offFood,prepFor,prepLine,recents,short,unitsOf} from '../core/foods.js?v=1.59.1';
-import {naRaz,regula,typG} from '../core/miary.js?v=1.59.1';
-import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.59.1';
-import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,WD,WDL,WHY,sekT,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,exNote,exReps,goalTxt,hitT,holdOn,jp,kg,lastSets,ld,mkEx,nextPlan,nextT,noKg,oddW,packD,plan12,range,regular,restFor,sedzR,routineEx,sessions,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.59.1';
-import {cofnijNauke,ucz} from '../core/nauka.js?v=1.59.1';
-import {pierwszy} from '../core/pierwszy.js?v=1.59.1';
-import {DRUGI,INNY,naDrugi,wJezyku} from '../core/jezyk.js?v=1.59.1';
-import {ileNie,nieOd,odetnij,sily,wznow,zNie} from '../core/niezrobione.js?v=1.59.1';
-import {naReke} from '../core/rece.js?v=1.59.1';
-import {PARTIE,kod as exKod,partie} from '../core/miesnie.js?v=1.59.1';
-import {szukajCw} from '../core/szukaj-cw.js?v=1.59.1';
-import * as PAR from './partie.js?v=1.59.1';
-import * as SS from '../core/superseria.js?v=1.59.1';
-import * as RU from './ruch.js?v=1.59.1';
-import {arkInit} from './ruch-arkusz.js?v=1.59.1';
-import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.59.1';
-import {kid,kupLista,kupione,termin} from '../core/kupione.js?v=1.59.1';
-import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,nietknieta,odhacz,pozycjeL,sekcja,wszystkieL} from '../core/zakupy.js?v=1.59.1';
-import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,ustaw,zaleglyStol} from '../core/stol.js?v=1.59.1';
-import {piec,piecUcz,pieczone} from '../core/piec.js?v=1.59.1';
-import {miaraZ,uczMiary} from '../core/moje-miary.js?v=1.59.1';
-import {dopisz,naStale,naucz as uczTl} from '../core/tluszcz.js?v=1.59.1';
-import {dodaj as doKawy,naucz as uczKawy,zmien as kawaZm} from '../core/napoje.js?v=1.59.1';
-import {label,prosto,setTxt} from '../core/plyty.js?v=1.59.1';
-import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.59.1';
-import * as PLY from './albumy.js?v=1.59.1';
-import * as TR from './trening.js?v=1.59.1';
-import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.59.1';
-import {drgIn,pas,pasInit,pasN,swoja} from './pas.js?v=1.59.1';
-import {srednio,zwykle} from '../core/typowe.js?v=1.59.1';
-import {calyDzien,karta,kartaInit,nastepnyPosilek,poprawki,popraw,wpiszProp,zestaw} from './karta.js?v=1.59.1';
-import {gdzieS,koniec as stoK,pasek as stoP,reczne,rusz as stoR,startB,stoperInit,trzyma as stoT,zgas as stoX} from './stoper.js?v=1.59.1';
-import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.59.1';
-import {polacz,toKopia} from '../core/kopia.js?v=1.59.1';
-import {NATIVE,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.59.1';
+import {ago,badNum,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid} from '../core/util.js?v=1.60.0';
+import {MEALS,S,active,blank,day,fixS,kolej,lastSet,setS,tot,wsorted} from '../core/state.js?v=1.60.0';
+import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,names,offFood,prepFor,prepLine,recents,short,unitsOf} from '../core/foods.js?v=1.60.0';
+import {naRaz,regula,typG} from '../core/miary.js?v=1.60.0';
+import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.60.0';
+import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,WD,WDL,WHY,sekT,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,exNote,exReps,goalTxt,hitT,holdOn,jp,kg,lastSets,ld,mkEx,nextPlan,nextT,noKg,oddW,packD,plan12,range,regular,restFor,sedzR,routineEx,sessions,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.60.0';
+import {cofnijNauke,ucz} from '../core/nauka.js?v=1.60.0';
+import {pierwszy} from '../core/pierwszy.js?v=1.60.0';
+import {DRUGI,INNY,naDrugi,wJezyku} from '../core/jezyk.js?v=1.60.0';
+import {ileNie,nieOd,odetnij,sily,wznow,zNie} from '../core/niezrobione.js?v=1.60.0';
+import {naReke} from '../core/rece.js?v=1.60.0';
+import {PARTIE,kod as exKod,partie} from '../core/miesnie.js?v=1.60.0';
+import {szukajCw} from '../core/szukaj-cw.js?v=1.60.0';
+import * as PAR from './partie.js?v=1.60.0';
+import * as SS from '../core/superseria.js?v=1.60.0';
+import * as RU from './ruch.js?v=1.60.0';
+import {arkInit} from './ruch-arkusz.js?v=1.60.0';
+import {NOTE,SRWZ,TXT,WIEK,WZOD,bandOf,bandPocz,dayNo,fromProf,plan,powod,review,wiekOf,zTygodnia,zwyczaj} from '../core/cele.js?v=1.60.0';
+import {kid,kupLista,kupione,termin} from '../core/kupione.js?v=1.60.0';
+import {SEK,bialko,glowa,ilTxt,ile,iloscL,jedn,jm,lista,listaTxt,nietknieta,odhacz,pozycjeL,sekcja,wszystkieL} from '../core/zakupy.js?v=1.60.0';
+import {STOLY,dokladka,ileNa,jedS,poTrochu,potrawy,prawda,slowoStol,stan,swieto,ustaw,zaleglyStol} from '../core/stol.js?v=1.60.0';
+import {piec,piecUcz,pieczone} from '../core/piec.js?v=1.60.0';
+import {miaraZ,uczMiary} from '../core/moje-miary.js?v=1.60.0';
+import {dopisz,naStale,naucz as uczTl} from '../core/tluszcz.js?v=1.60.0';
+import {dodaj as doKawy,naucz as uczKawy,zmien as kawaZm} from '../core/napoje.js?v=1.60.0';
+import {label,prosto,setTxt} from '../core/plyty.js?v=1.60.0';
+import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.60.0';
+import * as PLY from './albumy.js?v=1.60.0';
+import * as TR from './trening.js?v=1.60.0';
+import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.60.0';
+import {drgIn,pas,pasInit,pasN,swoja} from './pas.js?v=1.60.0';
+import {srednio,zwykle} from '../core/typowe.js?v=1.60.0';
+import {calyDzien,karta,kartaInit,nastepnyPosilek,poprawki,popraw,wpiszProp,zestaw} from './karta.js?v=1.60.0';
+import {gdzieS,koniec as stoK,pasek as stoP,reczne,rusz as stoR,startB,stoperInit,trzyma as stoT,zgas as stoX} from './stoper.js?v=1.60.0';
+import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.60.0';
+import {polacz,toKopia} from '../core/kopia.js?v=1.60.0';
+import {NATIVE,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.60.0';
 /* Rzadkie części wczytują się po stuknięciu, które ich potrzebuje, a nazwy stąd dostają wartość dopiero wtedy. Dzięki temu przy otwarciu jest o połowę mniej kodu.
    Kto sięga po taką nazwę w nowym miejscu, zaczyna od rozum().then(…), aparat(), ustU() albo zKes(…). Bez internetu działa tak samo: wszystkie pliki trzyma sw.js. */
 const taSama=m=>{if(m.VER!==VER)throw Error('część z wersji '+m.VER);return m}; // na serwerze może już leżeć nowsza: dwóch wersji nie wolno mieszać, bo każda miałaby własne dane
 const potem=(plik,wez)=>{let p=null;const ja=()=>{if(p)return p;const wolno=setTimeout(()=>toast('Wolna sieć, jeszcze wczytuję'),4000);return p=plik().then(m=>wez(taSama(m))).finally(()=>clearTimeout(wolno)).catch(e=>{p=null;if(up.v)toast('Jest nowa wersja. Odśwież i spróbuj jeszcze raz',upGo,'Odśwież');else toast('Nie wczytała się część Szlifu. Sprawdź internet',()=>ja().then(()=>$('#fl')?flist():zpRusz&&$('#zpt')?zpRusz():toast('Już jest, stuknij jeszcze raz'),()=>{}),'Spróbuj ponownie');throw e})};return ja};
 let DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,slysze,niePokarm,rzadka,zwykle1,baza,robota,gotowe,wTle,slowoZ,szukaj,TZ;
-let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.59.1'),m=>{({DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,slysze,niePokarm,rzadka,zwykle1,baza,robota,gotowe,wTle,slowoZ,szukaj,TZ}=m);const D0=dzienZ;dzienZ=(t,p)=>{const D=D0(t,p);return D&&S.settings.ds===0?D.map(d=>d.m===4?{...d,m:3}:d):D};ROZ=1}); // wpisane i podyktowane zdania; ROZ: już są. Kto wyłączył drugie śniadanie, ma je w przekąskach
+let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.60.0'),m=>{({DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,slysze,niePokarm,rzadka,zwykle1,baza,robota,gotowe,wTle,slowoZ,szukaj,TZ}=m);const D0=dzienZ;dzienZ=(t,p)=>{const D=D0(t,p);return D&&S.settings.ds===0?D.map(d=>d.m===4?{...d,m:3}:d):D};ROZ=1}); // wpisane i podyktowane zdania; ROZ: już są. Kto wyłączył drugie śniadanie, ma je w przekąskach
 let dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO;
-const aparat=potem(()=>import('./aparat.js?v=1.59.1'),m=>{({dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
-const kodQr=potem(()=>import('../core/qr.js?v=1.59.1'),m=>m.qr); // rysowanie kodu do „Podaj”
+const aparat=potem(()=>import('./aparat.js?v=1.60.0'),m=>{({dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
+const kodQr=potem(()=>import('../core/qr.js?v=1.60.0'),m=>m.qr); // rysowanie kodu do „Podaj”
 const dajU=m=>{m.init({IC,INFO,LIM,ZDR,close,esc,gone,hm,naDzis:()=>{cur=today()},naTrening:()=>{tab='trening'},render,sheet,toast,up,upCheck,uwAdr,verCard,zA});Object.assign(A,m.akcje)}; // część z własnymi akcjami dostaje to, czego używa z tego pliku
-let zpRusz,zpWpis;const planT=potem(()=>import('./plan-tekst.js?v=1.59.1'),m=>{({zpRusz,zpWpis}=m);dajU(m)}); // „Nowy plan” z jednego zdania albo notatek
-let hsPlik,hsWpis;const histU=potem(()=>import('./historia.js?v=1.59.1'),m=>{({hsPlik,hsWpis}=m);dajU(m)}); // historia z Hevy, Strong i FitNotes
-let SET;const ustU=potem(()=>import('./ustawienia.js?v=1.59.1'),m=>{SET=m.SET;dajU(m)}); // sekcje Ustawień
-let wykW,tydzHtml,dlaczego;const liczby=potem(()=>import('./liczby.js?v=1.59.1'),m=>{({wykW,tydzHtml,dlaczego}=m)}); // wykres wagi, „Tydzień”, siła a jedzenie
-let GRUPY,NOWE,nowsze;const nowosci=potem(()=>import('../core/nowosci.js?v=1.59.1'),m=>{({GRUPY,NOWE,nowsze}=m)}); // „Co nowego”: po aktualizacji i na życzenie
-let zegar,stos;const zegM=potem(()=>import('./ruch-zegar.js?v=1.59.1'),m=>{({zegar}=m)}),stosM=potem(()=>import('./ruch-stos.js?v=1.59.1'),m=>{({stos}=m)}); // przerwa na cały ekran i krążki po treningu
-const ruchP=()=>setTimeout(()=>{for(const f of['zegar','stos'])import(`./ruch-${f}.js?v=1.59.1`).catch(()=>{})},900); // w tle po odhaczonej serii, żeby zegar i krążki ruszyły od razu
+let zpRusz,zpWpis;const planT=potem(()=>import('./plan-tekst.js?v=1.60.0'),m=>{({zpRusz,zpWpis}=m);dajU(m)}); // „Nowy plan” z jednego zdania albo notatek
+let hsPlik,hsWpis;const histU=potem(()=>import('./historia.js?v=1.60.0'),m=>{({hsPlik,hsWpis}=m);dajU(m)}); // historia z Hevy, Strong i FitNotes
+let SET;const ustU=potem(()=>import('./ustawienia.js?v=1.60.0'),m=>{SET=m.SET;dajU(m)}); // sekcje Ustawień
+let wykW,tydzHtml,dlaczego;const liczby=potem(()=>import('./liczby.js?v=1.60.0'),m=>{({wykW,tydzHtml,dlaczego}=m)}); // wykres wagi, „Tydzień”, siła a jedzenie
+let GRUPY,NOWE,nowsze;const nowosci=potem(()=>import('../core/nowosci.js?v=1.60.0'),m=>{({GRUPY,NOWE,nowsze}=m)}); // „Co nowego”: po aktualizacji i na życzenie
+let zegar,stos;const zegM=potem(()=>import('./ruch-zegar.js?v=1.60.0'),m=>{({zegar}=m)}),stosM=potem(()=>import('./ruch-stos.js?v=1.60.0'),m=>{({stos}=m)}); // przerwa na cały ekran i krążki po treningu
+const ruchP=()=>setTimeout(()=>{for(const f of['zegar','stos'])import(`./ruch-${f}.js?v=1.60.0`).catch(()=>{})},900); // w tle po odhaczonej serii, żeby zegar i krążki ruszyły od razu
 const stosH=(id,vol)=>`<div class="stos" data-id="${id}"><canvas aria-hidden="true"></canvas><p><b>${r(vol).toLocaleString('pl')}</b><span>kg razem</span></p></div>`;
-let sladOtw,sladyInit,bezSladow,saSlady;const sladow=potem(()=>import('./slady.js?v=1.59.1'),m=>{({otworz:sladOtw,sladyInit,bezSladow,saSlady}=m);Object.assign(A,m.akcje);sladStart()}); // „Dzień z telefonu”
-let PT=null;const popr=potem(()=>import('./popraw-trening.js?v=1.59.1'),m=>{PT=m}),zPT=f=>PT?f():void popr().then(f,()=>{}); // „Popraw serie” i „Wróć do treningu”
-let jak3;const opisy=potem(()=>import('../core/jak-cwiczenie.js?v=1.59.1'),m=>{jak3=m.jak});
+let sladOtw,sladyInit,bezSladow,saSlady;const sladow=potem(()=>import('./slady.js?v=1.60.0'),m=>{({otworz:sladOtw,sladyInit,bezSladow,saSlady}=m);Object.assign(A,m.akcje);sladStart()}); // „Dzień z telefonu”
+let PT=null;const popr=potem(()=>import('./popraw-trening.js?v=1.60.0'),m=>{PT=m}),zPT=f=>PT?f():void popr().then(f,()=>{}); // „Popraw serie” i „Wróć do treningu”
+let jak3;const opisy=potem(()=>import('../core/jak-cwiczenie.js?v=1.60.0'),m=>{jak3=m.jak});
 let kes,kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ;
-let KES=0,kesP=null;const kesy=()=>kesP||(kesP=Promise.all([import('../core/kesy.js?v=1.59.1'),import('./kesy.js?v=1.59.1')]).then(([a,m])=>{taSama(a);taSama(m);kes=a.kes;({kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ}=m);kesInit();KES=1}).catch(()=>{kesP=null})),zKes=f=>KES?f():void kesy().then(f); // „Zjedz palcem”: gdy się nie wczyta, porcja działa bez rysunku
+let KES=0,kesP=null;const kesy=()=>kesP||(kesP=Promise.all([import('../core/kesy.js?v=1.60.0'),import('./kesy.js?v=1.60.0')]).then(([a,m])=>{taSama(a);taSama(m);kes=a.kes;({kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ}=m);kesInit();KES=1}).catch(()=>{kesP=null})),zKes=f=>KES?f():void kesy().then(f); // „Zjedz palcem”: gdy się nie wczyta, porcja działa bez rysunku
 addEventListener('pointerdown',e=>{if(!KES&&e.target.closest&&e.target.closest('pas-n[data-k=g],[data-a=editItem],[data-a=pick]'))kesy()},{passive:true,capture:true}); // rysunek rusza już przy dotknięciu produktu, więc na ogół jest, zanim palec się podniesie
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IC={cam:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h4L9 5h6l1.5 2.5h4v11.5h-17z"/><circle cx="12" cy="13" r="3.6"/></svg>',mik:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>',qr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 14v2M14 20h2M19 19h1v1"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor"/></svg>',cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>',clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M10.0 5.3L10.2 2.6L13.8 2.6L14.0 5.3L15.3 5.8L17.4 4.1L19.9 6.6L18.2 8.7L18.7 10.0L21.4 10.2L21.4 13.8L18.7 14.0L18.2 15.3L19.9 17.4L17.4 19.9L15.3 18.2L14.0 18.7L13.8 21.4L10.2 21.4L10.0 18.7L8.7 18.2L6.6 19.9L4.1 17.4L5.8 15.3L5.3 14.0L2.6 13.8L2.6 10.2L5.3 10.0L5.8 8.7L4.1 6.6L6.6 4.1L8.7 5.8z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',ok2:'<svg viewBox="0 0 24 24"><path d="M2 13l4 4 8.5-9M11 16l1.2 1L22 7.5"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',sh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
@@ -68,7 +68,7 @@ const IC={cam:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h4L9
    Cały stan to jeden obiekt S. Po każdej zmianie zapisuje się od razu w dwóch miejscach
    pamięci urządzenia: localStorage (klucz fit.v1) i IndexedDB (baza fit). Przy starcie
    wygrywa nowsza kopia. Kształt danych: days[data]={items:[],weight}, foods, routines, workouts. */
-const VER='1.59.1';if(globalThis.szlif)throw Error('stoi już inna wersja');globalThis.szlif=VER; // index.html
+const VER='1.60.0';if(globalThis.szlif)throw Error('stoi już inna wersja');globalThis.szlif=VER; // index.html
 // zastrzeżenie zdrowotne: jedno zdanie na powitaniu (ZDRK), pełne na stałe w Ustawieniach (ZDR). Bez osobnego okna i „Rozumiem”: żaden przepis go nie wymaga.
 // fit.zdr w localStorage, poza kopią: powitanie już było
 const ZDRK='Szlif to dziennik, nie porada medyczna. Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza.';
@@ -220,21 +220,25 @@ const okoB=m=>`<label class="ib mwb" role="button" for="okf" data-a="okoS" data-
 const posilekP=m=>`<div class="pls"><button class="btn${m===4?' dl':''}" data-a="add" data-m="${m}">+ ${DKP[m]}</button>${okoB(m)}${mowB(m)}</div>`; // propozycje posiłku stoją na górze listy, którą otwiera „+”
 const propL=()=>oko||swapItem||parItem||$('#sheet.mow')||ileM(addMeal)?'':karta(cur,addMeal);
 const dkBtn=(a,t,x='')=>`<div class="pls"><button class="btn${t.length>24&&t[0]!=='<'?' dl':''}" ${a}>${t}</button>${x}</div>`,dkX=(a,l)=>`<button class="ib" ${a} aria-label="${l}">${IC.x}</button>`;
-function dodatek(np){const gotowe=np<0; // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia dopiero, gdy posiłki są wpisane, a nowa lista zakupów od 14 albo po posiłkach
+/* Z przodu, bez prośby, staje najwyżej jedna rzecz dziennie (basen, kopia, cel, nowa lista zakupów), a pominięta wraca na przód po trzech dniach; do tego czasu czeka cicho jako zakładka i nie zasłania następnych.
+   Poza limitem: pytanie o wczorajszy stół, zaczęta lista zakupów, waga u kogoś, kto waży się co rano, i „Co nowego” raz dziennie. fit.zacz: {rzecz: ostatni dzień, w którym stała z przodu}. Pilnuje tests/zaczepki.js */
+const zaczD=()=>{try{return JSON.parse(lsGet('fit.zacz'))||{}}catch(e){return{}}},zaczZ=k=>{const z=zaczD(),t=today();if(z[k]!==t)lsSet('fit.zacz',JSON.stringify({...z,[k]:t}))},
+  wolnoZ=k=>{const z=zaczD(),t=today(),d=z[k];return d===t||!(d<t&&d>shift(t,-3))&&!Object.keys(z).some(q=>q!==k&&q!=='nowe'&&z[q]===t)};
+function dodatek(np){const gotowe=np<0;let cz=null;const raz=d=>gotowe&&!wolnoZ(d.k)?(cz=cz||{...d,cz:1},0):{...d,r:1}; // pierwsza z tych rzeczy, które dziś mają sens; reszta czeka, aż ta zniknie. Kopia dopiero, gdy posiłki są wpisane, a nowa lista zakupów od 14 albo po posiłkach
   const zs=!(swieto(cur)&&day(cur).stol)&&zaleglyStol(cur);
   if(zs)return{k:'stol',n:'Stół',c:()=>dkBtn(`data-a="stol" data-k="${zs.k}"`,`<span>Co było na talerzu?<small>${esc(zs.n)}</small></span>`,dkX(`data-a="stPom" data-k="${zs.k}"`,'Pomiń')+okoB(gotowe?3:np)+mowB(gotowe?3:np,' data-dz="1"'))}; // pytanie o wczorajszy stół stoi przed posiłkami, więc aparat i mikrofon na dzisiejsze jedzenie zostają obok
   const trwa=zkTrwa(),lista=()=>{const L=zkWid(),n=L.filter(x=>x.ok).length;return{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"',`Lista zakupów${n?` · ${n} z ${L.length}`:''}`)}};
   if(trwa&&!gotowe)return lista(); // zaczęta stoi pierwsza do wieczora; jeden nieodhaczony wiersz chowałby inaczej kopię, basen i przegląd celu przez cały tydzień
-  const ch=cHabit();if((gotowe||new Date().getHours()>=14)&&ch&&ch.ile>1&&ch.d===new Date().getDay()&&lsGet('fit.bas')!==today()&&!cardios().some(w=>w.date===today()))return{k:'basen',n:ch.name,c:()=>dkBtn(`data-a="cQuick" data-n="${esc(ch.name)}"`,`Zapisz: ${esc(ch.name)}, ${cmin||cPrev(ch.name)} min`,dkX('data-a="basX"','Pomiń'))}; // w dniu, w którym się go zwykle robi (od dwóch razy); rano nie zajmuje miejsca, a pominięty oddaje kolejkę zakupom
-  if(gotowe&&kopiaT())return{k:'kopia',n:'Kopia',c:()=>dkBtn('data-a="backup"','Zapisz kopię wpisów',dkX('data-a="nagLater"','Później'))};
-  if((gotowe||new Date().getHours()>=14)&&celStan().z)return{k:'cel',n:'Cel',c:()=>dkBtn('data-a="celP"',celPyt(celStan()))};
-  if(gotowe&&revNow())return{k:'cel',n:'Cel',c:()=>dkBtn('data-a="kal"','Zobacz przegląd celu')};
+  const ch=cHabit();if((gotowe||new Date().getHours()>=14)&&ch&&ch.ile>1&&ch.d===new Date().getDay()&&lsGet('fit.bas')!==today()&&!cardios().some(w=>w.date===today())){const d=raz({k:'basen',n:ch.name,c:()=>dkBtn(`data-a="cQuick" data-n="${esc(ch.name)}"`,`Zapisz: ${esc(ch.name)}, ${cmin||cPrev(ch.name)} min`,dkX('data-a="basX"','Pomiń'))});if(d)return d} // w dniu, w którym się go zwykle robi (od dwóch razy); rano nie zajmuje miejsca, a pominięty oddaje kolejkę zakupom
+  if(gotowe&&kopiaT()){const d=raz({k:'kopia',n:'Kopia',c:()=>dkBtn('data-a="backup"','Zapisz kopię wpisów',dkX('data-a="nagLater"','Później'))});if(d)return d}
+  const c=(gotowe||new Date().getHours()>=14)&&celStan(),q=c&&c.z?raz({k:'cel',n:'Cel',c:()=>dkBtn('data-a="celP"',celPyt(c))}):gotowe&&revNow()&&raz({k:'cel',n:'Cel',c:()=>dkBtn('data-a="kal"','Zobacz przegląd celu')});if(q)return q;
   if(trwa)return lista();
-  return(gotowe||new Date().getHours()>=14||dkS==='zak')&&zakCard()?{k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"','Ułóż listę zakupów')}:null}
+  return(gotowe||new Date().getHours()>=14||dkS==='zak')&&zakCard()&&raz({k:'zak',n:'Zakupy',c:()=>dkBtn('data-a="zak"','Ułóż listę zakupów')})||cz}
 function dietaP(){const dz=cur===today(),np=nastepnyPosilek(cur),D=dz&&dodatek(np),W=cur<=today()&&!nieWazy(),h=new Date().getHours();
   const Q=[...(D?[D]:[]),...(W?[{k:'waga',n:'Waga',i:wagi().length>1&&'Waga: wykres i zapis',c:wagaP}]:[]),...kolej(cur).map(m=>({k:'m'+m,n:m===4?'Drugie':MEALS[m],l:MEALS[m],c:()=>posilekP(m)})),...(dz&&S.settings.slad?[{k:'tel',n:'Telefon',c:()=>dkBtn('data-a="slady"','Wklej notatkę')}]:[])];
   if(/^m/.test(dkS||'')&&ileM(+dkS[1])>dkI)dkS=null;
-  const p=D&&(D.k==='stol'||np<0)?D.k:W&&dz&&h<11&&!day(cur).weight&&wazyS()&&lsGet('fit.wagZ')!==today()?'waga':'m'+(np<0?3:np),x=dkS===''?null:Q.find(q=>q.k===dkS)||Q.find(q=>q.k===p); // kto zwinął dziś wagę, tego rano już nie zaczepia
+  const p=D&&(D.k==='stol'||np<0&&!D.cz)?D.k:W&&dz&&h<11&&!day(cur).weight&&wazyS()&&lsGet('fit.wagZ')!==today()?'waga':'m'+(np<0?3:np),x=dkS===''?null:Q.find(q=>q.k===dkS)||Q.find(q=>q.k===p); // kto zwinął dziś wagę, tego rano już nie zaczepia
+  if(D&&D.r&&p===D.k&&x&&x.k===p)zaczZ(p);
   return`<div class="dk${x?'':' zw'}">${x?x.c():''}<div class="plb" role="group" aria-label="Co zapisać">${Q.map(q=>`<button data-a="dkSel" data-k="${q.k}" aria-pressed="${q===x}" aria-label="${q.i||esc(q.l||q.n)}">${q.i?IC.chart:''}${esc(q.n)}</button>`).join('')}</div></div>`}
 function saveWt(v){if(dkS==='waga')dkS=null;const k=wDz(),d=day(k,1),o=d.weight;d.weight=v;put('days',k);render();toast((k===today()?'Waga na dziś: ':'Waga, '+dzienN(k).toLowerCase()+': ')+d1(v)+' kg',()=>{if(o)d.weight=o;else delete d.weight;put('days',k);render()})}
 let cmin=0;const cPrev=n=>(cardios().filter(w=>w.name===n).sort((a,b)=>b.start-a.start)[0]||{min:45}).min;
@@ -262,7 +266,7 @@ function vDieta(){
 }
 const kopiaT=()=>{const n=Object.values(S.days).filter(d=>d.items.length).length+Object.values(S.workouts).length;return!(n<5||Date.now()-(S.backupAt||0)<7*864e5||Date.now()<(S.nagAt||0))};
 function nag(){
-  if(!kopiaT())return'';
+  if(!kopiaT()||!wolnoZ('kopia'))return'';zaczZ('kopia');
   return`<div class="sec"><div class="card nag">${S.backupAt?'Ostatnia kopia zapasowa ma ponad tydzień.':'Nie masz jeszcze kopii zapasowej.'}<div class="btns"><button class="btn sec2" data-a="nagLater">Później</button><button class="btn" data-a="backup">Zrób kopię</button></div></div></div>`;
 }
 function vTrening(){
@@ -332,7 +336,10 @@ function exOn(w,e,ei,si,soft){const l=lastSets(e.name,w.id),wu=wuT(e),s=e.sets[s
     (e.ss&&SS.para(w.ex,ei)>=0?`<p class="up">Superseria z: ${esc(label(w.ex[SS.para(w.ex,ei)].name))}</p>`:'')+
     `${e.jak||WHYX.has(e.why)?`<p class="up">${esc(whyT(e,e.name))}</p>`:''}${exNote(e.name)?`<p class="nt">${esc(exNote(e.name))}</p>`:''}<p class="wu" id="wu${ei}"${wu?'':' hidden'}>${wu}</p>`+
     `<div class="ser">${e.sets.map((_,i)=>sk(e,ei,i,i===si)).join('')}${kon?`<button class="sk pl" data-a="setAdd" data-e="${ei}" aria-label="Jeszcze jedna seria">${IC.plus}</button>`:''}</div>`+
-    `${stoI?`<div class="set nx" ${at}>${stoP()}${dkT(e,ei,si,1)}</div>`:`<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Dociążenie w kg':nr?'Ciężar na jedną rękę w kg':'Ciężar w kg'}" placeholder="${q?kg(q):zero?'0':bwx?'+kg':'kg'}"${q?' class="z0 pr"':zero?' class="z0"':''} value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="${jp(e.name)==='s'?'Sekundy':'Powtórzenia'}" placeholder="${jp(e.name)}" value="${esc(s.r)}" data-f="r" ${at}>${jp(e.name)==='s'&&!s.done&&startB(s,at)||`<button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>`}${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>`}${soft&&!stoI&&!lsGet('fit.kolo')?`<p class="whh" id="whh">${!zero&&!q&&noKg(e.name,s.w)?'Ustaw kg: stuknij liczbę albo przesuń palcem.':'Inna liczba? Stuknij sąsiednią albo przesuń palcem.'}</p>`:''}${!s.done&&e.sets.some(s=>s.done)&&!lsGet('fit.popr')&&Object.values(S.workouts).filter(w=>w.end&&!w.kind&&!w.imp).length<3?'<p class="whh">Pomyłka? Stuknij zapisaną serię.</p>':''}</div>`}
+    `${stoI?`<div class="set nx" ${at}>${stoP()}${dkT(e,ei,si,1)}</div>`:`<div class="set nx${s.done?' done':''}" ${at}><input inputmode="decimal" aria-label="${bwx?'Dociążenie w kg':nr?'Ciężar na jedną rękę w kg':'Ciężar w kg'}" placeholder="${q?kg(q):zero?'0':bwx?'+kg':'kg'}"${q?' class="z0 pr"':zero?' class="z0"':''} value="${esc(cm(s.w))}" data-f="w" ${at}><input inputmode="numeric" aria-label="${jp(e.name)==='s'?'Sekundy':'Powtórzenia'}" placeholder="${jp(e.name)}" value="${esc(s.r)}" data-f="r" ${at}>${jp(e.name)==='s'&&!s.done&&startB(s,at)||`<button class="ok" data-a="tick" ${at} aria-label="Seria zrobiona" aria-pressed="${!!s.done}">${IC.ok}</button>`}${soft?whIn(e,s):''}${dkT(e,ei,si)}</div>`}${uczS(e,s,soft&&!stoI,!zero&&!q&&noKg(e.name,s.w))}</div>`}
+/* Jak się obsługuje serię: jedno zdanie naraz, dopóki ktoś tego nie zrobi, i tylko w trzech pierwszych treningach (kto wpisuje liczby z klawiatury, widziałby je zawsze) */
+const uczS=(e,s,kolo,bezKg)=>{if(Object.values(S.workouts).filter(w=>w.end&&!w.kind&&!w.imp).length>2)return'';if(!s.done&&!bezKg&&e.sets.some(s=>s.done)&&!lsGet('fit.popr'))return'<p class="whh">Pomyłka? Stuknij zapisaną serię.</p>';
+  return kolo&&!lsGet('fit.kolo')?`<p class="whh" id="whh">${bezKg?'Ustaw kg: stuknij liczbę albo przesuń palcem.':'Inna liczba? Stuknij sąsiednią albo przesuń palcem.'}</p>`:''};
 function vWorkout(w){
   const cur=curS(w),soft=coarse(),n=w.ex.reduce((n,e)=>n+e.sets.length,0),z=zrS(w); if(z!==podK)pod=null; // bieżąca seria: jej liczby są kołami (na ekranie dotykowym)
   return`<div class="band"><div class="bar wbr"><h1 class="wn${TR.slowo(w.name)>11?' dl':''}">${TR.lam(w.name)}<small><span id="el"></span>${n?` · ${z} z ${pl(n,'serii','serii','serii')}`:''}</small></h1></div></div>`+
@@ -1128,7 +1135,7 @@ function sedzOtw(ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz')||!w
   const gdzie=r=>{const w=active(),c=w&&curS(w),i=w?[w.ex.indexOf(e0),c?c[0]:-1,...w.ex.keys()].find(i=>i>=0&&sedzR(w.ex[i].name)===r&&w.ex[i].sets.some(s=>!s.done&&!byl.has(s))):undefined;return i===undefined?null:{i,e:w.ex[i],n:w.ex[i].sets.findIndex(s=>!s.done&&!byl.has(s))}};
   const kgs=s=>num(s.w)>0?kg(num(s.w))+'\u00a0kg':'',opis=g=>{if(!g)return'';const s=g.e.sets[g.n];return[g.e.name,`seria ${g.n+1} z ${g.e.sets.length}`,kgs(s),num(s.r)?`cel ${s.r}`:''].filter(Boolean).join(' · ')};
   const tekst=()=>{const{g,s,bez,n}=ost,co=`${g.e.name}: ${kgs(s)?kgs(s)+'\u00a0×\u00a0':''}${n}`;return!n?'Nic nie wpisane.':bez?`${co}. Brakuje ciężaru: wpisz go potem i odhacz serię.`:`${co}. Wpisane, seria ${g.n+1} z ${g.e.sets.length}.`};
-  import('./sedzia.js?v=1.59.1').then(m=>{sedzCz=0;m.sedzia({ac:actx,znam:lsGet('fit.sedz')==='1',naStart(){lsSet('fit.sedz','1')},
+  import('./sedzia.js?v=1.60.0').then(m=>{sedzCz=0;m.sedzia({ac:actx,znam:lsGet('fit.sedz')==='1',naStart(){lsSet('fit.sedz','1')},
     ruchy:[...new Set(w0.ex.map(e=>sedzR(e.name)).filter(Boolean))],celDla:r=>opis(gdzie(r)),teraz(){const w=active(),c=w&&curS(w),e=w&&w.ex.includes(e0)&&e0.sets.some(s=>!s.done)?e0:c&&w.ex[c[0]];return e?sedzR(e.name):null},
     naSerie(n,k){ost=null;const g=gdzie(k.ruch);if(!g)return{tekst:'Wszystkie serie tego ćwiczenia są już zrobione, więc nic nie wpisuję.'};
       const s=g.e.sets[g.n],r0=s.r,bez=noKg(g.e.name,s.w);s.r=String(n);
@@ -1829,7 +1836,7 @@ przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
 tekst();await storeReady;booted=1;if($('#sheet.wst')){$('#sheet').className='';$('#sheet').innerHTML='';$('#shade').classList.remove('on')}closeStale();tab=active()||trainOnly()?'trening':'dieta';render();if(!podStart()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
 if(prevV!==VER)lsSet('fit.verpl',VER);
 (nwOd===VER?Promise.resolve():nowosci()).then(()=>{const z=$('#v [data-a=settings]');if(nwIl()&&z)z.outerHTML=zeb();
-  if(prevV!==VER&&S.savedAt&&!$('#toast').classList.contains('on'))nwIl()?toast('Masz teraz Szlif '+VER,()=>A.nowe({}),'Co nowego'):toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')},()=>{});
+  if(prevV!==VER&&S.savedAt&&!$('#toast').classList.contains('on')){if(nwIl()&&zaczD().nowe!==today()){zaczZ('nowe');toast('Masz teraz Szlif '+VER,()=>A.nowe({}),'Co nowego')}else toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')}},()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tekst()});
 upStart();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});

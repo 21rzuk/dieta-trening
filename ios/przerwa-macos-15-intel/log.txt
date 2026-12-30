@@ -50,3 +50,4 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 2835.1 zdarzenia ikona, na ekranie, zegar na cały ekran [{"t":0.2,"co":"dźwięk","st":"running","koniec":0.55,"stk":"running"}]
 2835.1 WYNIK ikona | na ekranie, zegar | {"sygnaly":[[0.2,"running",0.55]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.98,"1:00"],[-58.87,"0:59"],[-57.85,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 2841.8 WYNIK potem | ikona, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []
+2846.0 WYNIK ikona | powrót przed końcem 1 | PRZERWANE nie ma .set.nx [data-a=tick]

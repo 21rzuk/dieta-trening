@@ -24,7 +24,7 @@ const REGULY={
   'wyjscie':['blad','Aplikacja znika z ekranu'],
   'przewija-sie-w-bok':['blad','Strona ucieka w bok'],
   'inny-dzien':['blad','Wpis trafia do innego dnia'],'stary-dzien':['blad','Na ekranie stoi nie ten dzień'],'zly-posilek':['blad','Wpis trafia do innego posiłku'],'nie-zapisane':['blad','Stuknięte, a w zapisie tego nie ma'],'sama-zmiana':['blad','Wpisy zmieniają się, gdy nikt nic nie robi'],
-  'inna-liczba':['blad','Zapisało się co innego, niż stało na przycisku'],'inne-kalorie':['blad','Na przycisku inne kalorie niż w zapisie'],'kolko':['blad','Kółko na Diecie nie zgadza się z listą'],'dawny-trening':['blad','Zmienia się dawny trening'],'dwa-treningi':['blad','Trwają dwa treningi naraz'],
+  'inna-liczba':['blad','Zapisało się co innego, niż stało na przycisku'],'inne-kalorie':['blad','Na przycisku inne kalorie niż w zapisie'],'kolko':['blad','Kółko na Diecie nie zgadza się z listą'],'dawny-trening':['blad','Zmienia się dawny trening'],'dwa-treningi':['blad','Trwają dwa treningi naraz'],'zly-plan':['blad','Plan zmienił się sam'],
   'zasada':['blad','Złamana zasada, ustalona przy wcześniejszym zgłoszeniu'],'dwa-razy':['blad','Szybkie podwójne stuknięcie włącza coś, czego nikt nie wybrał'],'martwe':['niewygoda','Stuknięcie nic nie robi'],'zasloniete':['niewygoda','Przycisk zasłonięty przez coś innego'],'absurd':['niewygoda','Aplikacja przyjmuje absurdalną liczbę bez pytania'],'wolno':['niewygoda','Reakcja wolniejsza niż 0,4 s'],
   'pod-komunikatem':['niewygoda','Stuknięcie w komunikat wpisuje to, co jest pod nim'],
   'komunikat-zaslania':['niewygoda','Komunikat leży na przycisku, którego nie da się spod niego wysunąć'],

@@ -62,6 +62,17 @@ Ekran zagracał się dlatego, że każda nowa funkcja dostawała na nim stałe m
 
 Trening, basen i zaległy plan są tylko w Treningu. Układ sprawdza `tests/pulpit.js`.
 
+## Powrót do Szlifu
+
+iPhone trzyma Szlif w pamięci godzinami, więc po odblokowaniu telefonu wraca ten sam ekran, co wieczorem.
+
+- Następnego dnia albo po godzinie ekran wraca na dziś, choćby został otwarty inny dzień, a posiłek na pulpicie wybiera znowu Szlif (`naDzis` w `ui/app.js`). Wcześniej poranne „+ Śniadanie” wpisywało się do dnia zostawionego wieczorem. Krótsza przerwa niczego nie zmienia, a zwinięty pasek zostaje zwinięty.
+- Otwarty arkusz zostaje przy dniu, w którym go otwarto: „Usuń”, „Zapisz” i „Przenieś do” szukają rzeczy na liście tego dnia, a niezapisane zdanie trafia do kolacji, przy której powstało. Nagłówek pod spodem mówi już „Wczoraj”, a po zamknięciu arkusza ekran jest na dziś. Kto dopisuje arkusz działający na rzeczach z listy, nie zmienia `cur`, gdy ten arkusz jest otwarty.
+- „Dodaj” bez wpisanego tekstu i waga po nocy się zamykają: rano ktoś chce wpisać śniadanie i dzisiejszą wagę.
+- „Cofnij” w komunikacie pamięta swój dzień (`d.id`), a nie ten, który akurat widać.
+
+Test: `tests/na-dzis.js`.
+
 ## Posiłek jak ostatnio
 
 Pusty dzień ma tuż nad pulpitem „Cały dzień jak wczoraj” z sumą kalorii. Jedno stuknięcie dodaje wszystkie produkty z tymi samymi gramami, a „Cofnij” w komunikacie zdejmuje je razem.

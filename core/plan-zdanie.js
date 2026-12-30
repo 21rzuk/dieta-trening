@@ -2,7 +2,7 @@
    planZ(tekst) = {dni:[{name,wd,ex:[{name,raw,own,sure,alt,s,r,czas}]}],pom:[pominięte wiersze]}.
    Kolejność: czyszczenie i podział na wiersze, liczby i wzory serii, potem jeden przebieg po słowach: nazwa zbiera słowa, a wzór trafia do nazwy
    przed nim („ława 4x6”) albo po nim („cztery serie podciągania”). Czego nie ma w bibliotece, zostaje pod własną nazwą (own), a zgadnięte ma sure:false. */
-import {nz} from './util.js?v=1.61.3';
+import {bezSmieci,nz} from './util.js?v=1.61.3';
 import {HAN,N,ktore} from './nazwa-cw.js?v=1.61.3';
 export {ktore};
 
@@ -141,7 +141,7 @@ function wiersze(tekst){
   return komorki(t.split('\n'))}
 
 const ladna=s=>{const x=s.replace(/^[\s\-•·+:,;./)\]]+|[\s\-•·+:,;/([]+$/g,'').replace(/\s+/g,' ').trim();return x?x[0].toUpperCase()+x.slice(1):''};
-export function planZ(tekst){
+export function planZ(tekst){tekst=bezSmieci(tekst).replace(/[.;,]+[ \t]*(?=\r?\n|$)/g,''); // kropka na końcu wiersza to nie część nazwy
   const W=wiersze(tekst).map(o=>{const raw=o,h=/^\s*#+\s/.test(o),num=/^\s*(?:[-•·*>]\s*)?(?:\d{1,2}[.)](?!\d)|[A-Da-d]\d[.):]?\s)/.test(o);
     const txt=(h||DNI.some(d=>d[0].test(nz(o.trim().split(/[\s,:.(]/)[0])))&&!/\d\s*x\s*\d/.test(o)?o.replace(/\([^)]*\)/g,' '):o).replace(/^\s*#+\s*/,'').replace(/^\s*(?:[-•·*>▪◦]\s*)+(?:\[[ xX]?\]\s*)?/,'').replace(/^\s*(?:\d{1,2}[.)](?!\d)|[A-Da-d]\d(?:[.):]|\s))\s*/,'').trim();
     const T=tok(txt);let ws=false;for(let i=0;i<T.length;i++){const w=wzor(T,i);if(w&&!w.gola){ws=true;break}}

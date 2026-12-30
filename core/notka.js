@@ -26,6 +26,18 @@ const KTO='(?:mąż|mężowi|małżonek|żona|żonie|narzeczon\\p{L}+|chłopak|d
 const WIERSZ_KCAL=r('^([^\\S\\n]*(?:[-•*] *)?(?:na )?'+POS+'\\p{L}*[^\\n]*?[,+][^\\n]*?)[ ,;(–=-]*'+KC+'[ .)]*$','gimu');
 const sumyPosilkow=t=>{const W=t.split('\n').filter(x=>r('\\d *k?cal(?!\\p{L})','iu').test(x)),ok=x=>x.search(WIERSZ_KCAL)===0&&(x.match(r('k?cal(?!\\p{L})'))||[]).length===1;
   return W.filter(ok).length>1&&W.filter(x=>r('^\\s*(?:[-•*] *)?(?:na )?'+POS,'iu').test(x)).every(x=>ok(x)||r('^[^,+]*$','u').test(x)&&(x.match(r('k?cal(?!\\p{L})'))||[]).length===1)?t.replace(WIERSZ_KCAL,'$1'):t};
+/* Skróty z jadłospisu: „2 łyż. oliwy”, „1 szkl. mleka”, „3 szt. jajek”, „chleb raz. 2 kr.”. Kropka po skrócie kończyła rzecz, więc „2 łyż. oliwy” było jedną porcją oliwy, a „1 por. zupy” dokładało pora.
+   [skrót, jedna, dwie, pięć, czy bez kropki też]. Kropka zostaje tylko tam, gdzie kończy rzecz: „ryż 100 g. Kurczak 150 g”. */
+const SKR=[['łyżecz|łyżeczk|łż','łyżeczka','łyżeczki','łyżeczek',1],['łyż|łyżk','łyżka','łyżki','łyżek',1],['ł','łyżka','łyżki','łyżek'],['szkl|szklan','szklanka','szklanki','szklanek',1],['plast|plastr','plaster','plastry','plastrów',1],['pl','plaster','plastry','plastrów'],['krom|kromk|kr','kromka','kromki','kromek',1],['opak','opakowanie','opakowania','opakowań',1],['op','opakowanie','opakowania','opakowań'],
+  ['por|porc','porcja','porcje','porcji'],['gar|garś','garść','garście','garści'],['ząb|ząbk','ząbek','ząbki','ząbków'],['kub|kubecz','kubek','kubki','kubków'],['but','butelka','butelki','butelek'],['pusz','puszka','puszki','puszek'],['szczyp|szcz','szczypta','szczypty','szczypt'],['kost','kostka','kostki','kostek'],['list','listek','listki','listków'],['szt','sztuka','sztuki','sztuk'],['gr?|dag|dkg|deko|kg|ml|l']],
+  PRZYM={got:'gotowane',ugot:'ugotowane',nat:'naturalny',miel:'mielone',raz:'razowy',żyt:'żytni',pszen:'pszenny',psz:'pszenny',pełnoz:'pełnoziarnisty',piecz:'pieczony',smaż:'smażony',wędz:'wędzony',kisz:'kiszony',kons:'konserwowy',konserw:'konserwowy',chud:'chudy',półtł:'półtłusty',owoc:'owocowy',św:'świeży'},
+  LICZ='(\\d+(?:[.,]\\d+)?(?: ?[–-] ?\\d+(?:[.,]\\d+)?)?(?: ?[½¼¾]|/\\d+)?|[½¼¾]|pół|półtor[aej]|jed(?:en|ną|na|no)|dwa|dwie|trzy|cztery|pięć|sześć)',
+  forma=([,a,b,c],n)=>/^(1|jed.*)$/i.test(n)?a:/^(\d*[2-4]|dwa|dwie|trzy|cztery)$/i.test(n)&&!/^1\d$/.test(n)||/\D/.test(n)&&!/^(pięć|sześć)$/i.test(n)?b:c,
+  SKN=r('(^|[^\\p{L}\\d])'+LICZ+' ?('+SKR.map(x=>x[0]).join('|')+')([.]?)(?=[ ,;)\\n]|$)'),SKO=r('(\\p{L}{2,} )(szt|'+SKR.slice(0,9).map(x=>x[0]).join('|')+')[.] ?'+LICZ+'(?= *(?:[,;\\n]|$))'),SKP=r('(\\p{L}{3,} )('+Object.keys(PRZYM).join('|')+')[.](?=[ ,;)\\n]|$)');
+const NIEC=r('(?:'+POS+'|zjad|jad[łl]|wypi|dziś|dzisiaj|wczoraj|rano|wieczor|potem|jeszcze|też|był|mia[łl]|około|jak[iąa])\\p{L}*');
+export const skroty=t=>{if(!/\d|[½¼¾]|[.]/.test(t))return t;const ktory=s=>SKR.find(x=>r('^(?:'+x[0]+')$','iu').test(s));
+  return t.replace(SKO,(c,a,s,n)=>a+n+' '+(ktory(s)||SKR[0])[1]).replace(SKN,(c,z,n,s,k,i,w)=>{const x=ktory(s),za=w.slice(i+c.length),ma=/\p{L}{3}/u.test(w.slice(0,i+z.length).split(/[,;\n:(+]|[.] | (?:i|oraz|plus|z|ze) /).pop().replace(NIEC,' '));if(!x||!k&&!x[4])return c;if(/^por/i.test(s)&&!/^ \p{L}/u.test(za)&&!ma)return c; // „marchewka, 1 por.”: por
+    return z+n+' '+(x[1]?forma(x,n):s)+(k&&ma&&/^ +\p{L}/u.test(za)?'.':'')}).replace(SKP,(c,a,s)=>a+PRZYM[s.toLowerCase()]).replace(/(\d ?%) ?(?:tł|tłuszczu)[.]?(?=[ ,;)\n]|$)/gi,'$1')};
 /* „8:00 owsianka⏎13:00 schabowy⏎19:00 kanapka”: co najmniej dwie godziny mówią, który to posiłek, dawniej wszystko szło do jednego. Śniadanie to ta najbliżej 8:30, obiad 14:00, kolacja 19:30,
    reszta to przekąski, a rzeczy w odstępie do 45 minut to jeden posiłek. Gdzie przy godzinie stoi już nazwa („13:00 obiad”), zostaje ona. */
 const GDZ=r('(^|[\\n,;\ue600-\uefff]|\\s)( *(?:[-•*] *)?)(?:(?:o|godz(?:ina|inie|[.])?) +(\\d\\d?)(?![\\d.,:])(?= +\\p{L})|(?:o +|godz(?:ina|inie|[.])? *)?(\\d\\d?)([:.])([0-5]\\d)(?!\\d))'+GR+'(?: *[–-] *\\d\\d?[:.][0-5]\\d)? *(?:[–:-] *)?(?=\\p{L}|\\d+ \\p{L}|\\n)'),
@@ -34,9 +46,14 @@ const poGodzinach=t=>t.split(/(?=[\ue600-\uefff])/).map(t=>{const L=[...t.matchA
   if(L.length<2||L.some((x,i)=>i&&x.h<L[i-1].h)||L.every(x=>x.n)||r('(^|[^\\p{L}])'+POS,'iu').test(t.slice(0,L[0].a)))return t;
   const ma=t.toLowerCase();for(const[n,c,od,ok]of DNIA){if(ma.includes(n.slice(0,5)))continue;const K=L.filter(x=>!x.n&&!x.p&&x.h>=od&&x.h<ok).sort((x,y)=>Math.abs(x.h-c)-Math.abs(y.h-c));if(K[0])for(const x of L)if(!x.n&&!x.p&&Math.abs(x.h-K[0].h)<=45)x.p=n}
   let o='',q=0;for(const x of L){o+=t.slice(q,x.a)+'\n'+(x.n?'':(x.p||'przekąska')+': ');q=x.b}return o+t.slice(q)}).join('');
+// „Ś: jajecznica⏎O: rosół⏎K: kanapki” i „Posiłek 1: …⏎Posiłek 2: …⏎Posiłek 3: …”: nagłówki, których ktoś nie wypisał słowem
+const LIT={ś:'śniadanie',s:'śniadanie',o:'obiad',k:'kolacja',p:'przekąska'},PNR=r('(^|[\\n,;.]) *(?:posiłek *(?:nr *)?([1-6])|([1-6])[.)]? *posiłek)(?!\\d) *[:.)–-]?'),PNA={3:[0,2,3],4:[0,1,2,3],5:[0,1,2,1,3],6:[0,1,2,1,3,1]},PN=['śniadanie','przekąska','obiad','kolacja'];
+const poLiterach=t=>{const L=[...t.matchAll(/(?:^|\n) *(?:[-•*] *)?(ś|s|o|k|p)(?= *[:–-])/giu)].map(m=>m[1].toLowerCase());if(L.length>1&&L.length===new Set(L).size&&L.includes('o')&&/[śsk]/.test(L.join('')))t=t.replace(/(^|\n) *(?:[-•*] *)?(ś|s|o|k|p) *[:–-]/giu,(c,a,l)=>a+LIT[l.toLowerCase()]+':');
+  const n=[...t.matchAll(PNR)].map(m=>+(m[2]||m[3]));if(n.length<2||n.some((x,i)=>x!==i+1)||r('(^|[^\\p{L}])'+POS,'iu').test(t))return t;return t.replace(PNR,(c,a,x,y)=>(a&&a!=='\n'?a:'')+'\n'+(PNA[n.length]?PN[PNA[n.length][(x||y)-1]]+': ':''))};
 const KROKI=[
   [/^[^]*$/,c=>bezNumerow(c,/\d/)], // numer przed słowem zdejmują dalsze kroki, bo „2. śniadanie” to drugie śniadanie
-  [/^[^]*$/,c=>poGodzinach(sumyPosilkow(c))],
+  [/^[^]*$/,c=>poGodzinach(sumyPosilkow(poLiterach(c)))],
+  [r('(\\p{L}) ?(?:[.]{2,}|…+|_{2,}|(?:[.] ){2,}) ?(?=\\d)'),'$1 '], // „owsianka......60 g”
   [r('(\\p{L} ?)\\/ ?(\\p{L}[^\\/\\n()]*,[^\\/\\n()]*\\p{L}) ?\\/(?=[\\s,.;]|$)'),'$1 ($2)'], // „warzywa /brokuł, cukinia/”
   [r('([\\p{L})])(\\d{1,2}[:.]\\d{2} *[–-] )','gu'),'$1 $2'],
   // godziny: „15.00 - obiad”, „o 8:30 owsianka”, „godz. 13”
@@ -91,6 +108,7 @@ const KROKI=[
   [r(',? *(?:i |z |ze |oraz )?przypraw(?:y|a|ą|ami|ę)(?!\\p{L})(?! do)'),''],
   [r('(?:mał[aą] |duż[aą] )?ki(?:ść|ści|ścią) winogron'),'150 g winogron'],
   [r('(chrupki\\p{L}*|pieczyw\\p{L}*|chleb\\p{L}*|bułk\\p{L}*|płatk\\p{L}*|musli) (?:z )?\\d zb[oó]ż'),'$1'],
+  [r('\\( *('+KC+') *\\)'),'$1'] // „schabowy (700 kcal)”
 ];
 /* „śniadanie owsianka, na II kanapka”, „…, na drugie jogurt”; przy obiedzie „na drugie schabowy” to drugie danie */
 const NA_II=t=>t.replace(r(B+'na (?:ii|drugie)(?= +(?!śniad|sniad|dani)\\p{L})'),(c,a,i,s)=>{const p=nz(s.slice(0,i));return/sniadan/.test(p)&&!/obiad|na pierwsze|kolacj|zup|rosol/.test(p.slice(p.lastIndexOf('sniadan')))?a+'na drugie śniadanie':c});
@@ -134,5 +152,5 @@ export const gadka=t=>{const W=String(t??'').normalize('NFC').match(/\p{L}+/gu);
 const slowo=w=>/\p{L}/u.test(w)&&gadka(w);
 export const bezGadki=t=>{const W=t.split(/\s+/);while(W.length>1&&slowo(W[0]))W.shift();while(W.length>1&&slowo(W[W.length-1]))W.pop();return W.join(' ')};
 export function* notkaTlo(t){for(const[w,na]of KROKI){t.replace(w,na);yield}notka(t)} // po jednym wzorze: przeglądarka szykuje je przy pierwszych użyciach
-export function notka(tekst){let t=zDatami(String(tekst??'').normalize('NFC'));for(const[w,na]of KROKI)t=t.replace(w,na);
+export function notka(tekst){let t=zDatami(skroty(String(tekst??'').normalize('NFC')));for(const[w,na]of KROKI)t=t.replace(w,na);
   return cudze(NA_II(niezjedzone(t))).replace(/[^\S\n]{2,}/g,' ').replace(/ *\n\s*/g,'\n').replace(/^[\s,;]+|[\s,;]+$/g,'')}

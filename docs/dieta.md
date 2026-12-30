@@ -107,6 +107,17 @@ Szukanie w bazie online po odmowie serwera (429 albo 5xx) ponawia się samo dwa 
 
 Podmiana składnika: arkusz porcji pozycji z dziennika pokazuje „Zamień na, te same N g”, czyli do sześciu produktów z tej samej grupy (orzechy, owoce, nabiał, pieczywo, kasze, mięso i inne): najpierw to, co zwykle trafia do tego posiłku, potem ulubione i `BASE`. Stuknięcie podmienia nazwę i makro, a gramy i miejsce na liście zostają, „Cofnij” przywraca poprzedni produkt. „Szukaj innego” otwiera wyszukiwarkę, a wybrany tam produkt też zastępuje pozycję z tymi samymi gramami. Grupy są w `GRP` (wzorce na nazwie bez polskich znaków, wygrywa słowo stojące w nazwie najwcześniej), `MIX` łapie gotowe dania, nawet gdy nazwa zaczyna się od mięsa (kurczak z ryżem), a `stt` pilnuje stanu: suchy ryż zamienia się tylko na suche kasze i makaron, ugotowane na ugotowane, wędzone, z puszki i kiszone na takie same, a surowe mięso na surowe albo nieopisane. Po zmianie wzorców `node tools/grp_check.js` wypisuje grupę i stan każdego produktu z `BASE`.
 
+## Notatka wklejona w pole
+
+Ten sam posiłek ma dać ten sam wynik bez względu na to, jak ktoś go zapisał. Pilnuje tego `tests/pisownia.js`.
+
+- `bezSmieci` i `czyste` w `core/util.js`: twarda spacja ze strony, znak bez szerokości, „ą” złożone z dwóch znaków (tak kopiuje Mac), obrazek przy słowach i same wielkie litery. Kropkę na końcu zdejmuje `rawQ` w `ui/app.js`, inaczej „serdelki.” nic nie znajdowały.
+- `bezNumerow`: „1. ”, „2. ”, „3) ” po kolei to numery wierszy, a nie ilości („1) 2 jajka” dawało półtora jajka).
+- Tekst z końcem wiersza wklejony w jednowierszowe „Dodaj” otwiera duże pole „Powiedz, co było”. Samo pole sklejało wiersze i „jajka 3⏎chleb 2 kromki” dawało dwa jajka i trzy kromki. W „Zamień” i przy paragonie wklejanie zostaje zwykłe.
+- Data (`core/data.js`): „28.12”, „28.12.2026”, „2026-12-28”, „28 grudnia”, także z dniem tygodnia obok, mówi, do którego dnia idzie posiłek. „12.10 obiad” to godzina, „1/12 pizzy” to ułamek, „1.05 l” to miara. Data bez roku to najbliższy taki dzień, najwyżej dwa tygodnie naprzód.
+- Godzina: gdy w notatce są co najmniej dwie i nie ma nazw posiłków, śniadanie to rzecz najbliżej 8:30, obiad 14:00, kolacja 19:30, a reszta to przekąski (`poGodzinach` w `core/notka.js`). Jedna godzina niczego nie zmienia.
+- „Spaliłam na rowerze 400 kcal” i „rower 400 kcal” obok jedzenia to kalorie, których się nie zjadło.
+
 ## Sztuki
 
 Ten sam produkt dodany do posiłku kilka razy (te same gramy) stoi w liście jako jeden wiersz: „2 × 350 g”, makro i kalorie razem. Przy 2–4 sztukach pod wierszem widać brzegi kolejnych kart jak w stosie, od 5 sztuk dochodzi znaczek z liczbą (×7). Arkusz porcji takiego wiersza ma „Sztuki − +”: dokłada albo zdejmuje sztuki, a gramy (wtedy „Gramy na sztukę”), „Usuń” i „Zamień na” działają na wszystkie sztuki z wiersza. W danych zostają osobne pozycje, więc sumy, kopie, „Jak wczoraj” i eksport działają jak wcześniej; grupowanie robi tylko widok (`grpd`, `rowItem`, `grpOf` po posiłku, nazwie, gramach i kaloriach). „Jak wczoraj” pisze wtedy „3× Jajko”.

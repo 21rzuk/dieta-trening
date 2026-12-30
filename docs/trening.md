@@ -45,6 +45,14 @@ W trakcie treningu:
 
 Test: `tests/partie.js`.
 
+## Trening z Notatek
+
+„Powiedz trening” czyta też to, co ktoś zapisał wierszami w Notatkach (`rowno` w `core/trening-zdanie.js`, test `tests/pisownia.js`):
+
+- numery ćwiczeń i serii („1. ”, „S1”, „seria 2:”, „#3”, „II”) idą po kolei od jednego, więc nie są seriami. Dawniej „1. przysiad 4x6 95⏎2. wiosło 3x8 70” miało przy każdym ćwiczeniu jedną serię więcej;
+- liczby w nagłówku („Push 28.12”, „Trening nr 12”, „Tydzień 3 dzień 1”, „Push 17:30”) też nie są seriami, a data mówi, którego dnia był trening (`core/data.js`). „Poniedziałek” w osobnym wierszu to ostatni poniedziałek;
+- treningi z różnych dni w jednym tekście („w poniedziałek ławka…, we wtorek wiosło…”) zapisują się po kolei: pierwszy, a po „Zapisz” w polu czeka drugi (`dniTr`). Gdy któryś kawałek nie ma ćwiczenia z seriami, to dalej jeden trening.
+
 ## Basen i cardio
 
 „Basen albo cardio” pod plakatem Treningu zapisuje aktywność bez ćwiczeń: rodzaj (basen, bieganie, rower, spacer, inne), minuty, opcjonalnie dystans (przy basenie w metrach) i dzień (dziś albo wczoraj; do 4 rano zaznaczone jest „Wczoraj”). To wpis w `S.workouts` z `kind: 'cardio'`, `min` i `m` (metry), z pustą listą ćwiczeń, więc nie wpływa na progres ani na licznik treningów z planu. W kalendarzu Regularności ma przerywaną obwódkę, a licznik tygodnia dopisuje np. „i 1 × basen”. Gdy w ostatnich 6 tygodniach cardio wypadało zwykle w ten sam dzień tygodnia (`cHabit`), w ten dzień Dieta przypomina „Dziś basen?” z przyciskiem Zapisz.

@@ -72,6 +72,7 @@ Czytaj tylko ten plik, którego dotyczy zmiana.
 | [docs/baza-produktow.md](docs/baza-produktow.md) | Skąd są produkty i jak odświeżyć bazę |
 | [docs/zapis-danych.md](docs/zapis-danych.md) | Gdzie leżą wpisy, kopie, „Podaj” kodem QR |
 | [docs/start.md](docs/start.md) | Co wczytuje się przy otwarciu i skąd przychodzi nowa wersja |
+| [docs/dotyk.md](docs/dotyk.md) | Klawiatura iPhone'a i liczby przesuwane palcem: dlaczego tak, a nie prościej |
 | [docs/wyglad.md](docs/wyglad.md) | Krój pisma, kolory, ikona |
 | [docs/testy.md](docs/testy.md) | Jak puszczać testy, tester i co sprawdza każdy z nich |
 | [docs/wersja-angielska.md](docs/wersja-angielska.md) | Zamrożona wersja angielska: co wolno zmieniać i jak ją odmrozić |

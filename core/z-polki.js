@@ -94,4 +94,9 @@ Woda smakowa|19|0|0|4.4|500
 Sok marchwiowy|38|0.5|0|8|250
 Sok wieloowocowy|46|0.2|0|11|250
 Sok wielowarzywny|20|0.8|0.5|3.3|250
-Napój owocowy|20|0|0|4.8|330`;
+Napój owocowy|20|0|0|4.8|330
+Piwo bezalkoholowe|22|0|0|5.5|500
+Herbata mrożona (ice tea)|19|0.3|0.3|4.5|330
+Ice tea cytrynowa|19|0.3|0.3|4.5|330
+Mieszanka orzechów|619|19|53|12.5|30
+Ice tea zero|1|0|0|0|330`;

@@ -102,3 +102,8 @@ Sok marchwiowy|250|^sok (100% )?(z )?march|^march\w* sok|^sok marchwio
 Sok wieloowocowy|250|^(sok|nektar|napoj).*(multi|wieloowoc)|^multiwit
 Sok wielowarzywny|250|^sok.*wielowarz|^sok.*warzyw
 Napój owocowy|330|^napoj (o smaku|jabl|trusk|malin|wisni|porzecz|cytryn|pomar|brzosk|multi|owoc)|^tymbark
+Piwo bezalkoholowe|500|^piwo.*(bezalk|0[.,]0|free)|bezalkoholow\w* piw|^(lech|zywiec|okocim|warka|tyskie|heineken|zubr|karmi|lomza).*(free|0[.,]0|bezalk)
+Herbata mrożona (ice tea)|330|^ice tea|^lipton ice|^nestea|^herbata mrozona|mrozona herbata~~zero|bez cukr|light
+Ice tea cytrynowa|330|^ice tea|^lipton ice|^nestea|^herbata mrozona|mrozona herbata~~zero|bez cukr|light
+Mieszanka orzechów|30|^(mieszanka|mix) orzech|^orzechy mieszan
+Ice tea zero|330|ice tea.*(zero|bez cukr|sugar ?free)|zero.*ice tea

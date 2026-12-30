@@ -85,7 +85,13 @@ const PISZE=Object.fromEntries('raffaello:rafaello lycha:whisky mielny:mielony s
 const pisze=raw=>{const n=nz(raw).trim(),x=n.replace(/ (z|ze) (piekarnika|pieca)$/,' pieczony').replace(/ (z|ze) (patelni|patelnia)$/,' smazony').split(/\s+/).map(w=>Object.hasOwn(PISZE,w)?PISZE[w]:w).join(' ');return x===n?'':x};
 /* „tortila”, „bananay”: słowa nie ma na liście podstawowej, w dużej bazie trafia w kilka przypadkowych nazw, a o jedną literę obok jest zwykłe słowo. Wtedy przodem zwykłe. */
 const obok=(raw,B)=>{zwykle(raw,B);const W=nz(raw).trim().split(/\s+/);let zm=0;const x=W.map(w=>{if(w.length<5||!/^[a-z]+$/.test(w))return w;const s=stem(w);if(podst.has(s)||zdrob(w).some(z=>podst.has(z)))return w;let n=0,t='';for(const[k,[v]]of podst)if(k.length>3&&Math.abs(k.length-s.length)<2&&k[0]===s[0]&&near(s,k)===2){n++;t=v}if(n!==1)return w;zm=1;return t});return zm?x.join(' '):''};
-export function szukaj(raw,o){const p=pisze(raw),a=szukajZ(raw,o);
+/* „fanta bez cukru”, „red bull bez cukru”: w bazie to „zero”, „sugarfree” albo „light”, a bez tego przodem stał napój z cukrem. */
+const BEZC=/\b(bez cukr(u|ow)|bezcukrow\w*|sugar ?free|zero cukru|zero sugar)\b/,ZEROW=/\b(zero|light|diet|max|ultra)\b|bez cukr|sugar ?free|no sugar/;
+export function szukaj(raw,o){const n=nz(raw).trim(),x=BEZC.exec(n);if(!x||!x.index)return szukajP(raw,o);
+  const a=szukajP(raw,o),W=n.replace(BEZC,' ').split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^\d/.test(w)),ok=f=>{const m=' '+nz(f.name).replace(/[^a-z0-9]+/g,' ');return ZEROW.test(m)&&W.every(w=>m.includes(' '+w.slice(0,6)))},A=a.L.filter(ok),Z=[];let s=a.s;
+  for(const w of['zero','sugarfree','sugar free','light']){const b=szukajP(n.replace(BEZC,w),{...o,dosl:1}),y=b.L.filter(ok);if(y.length)s=Math.min(s,b.s);Z.push(...y)}
+  const R=a.s<33?[...A,...Z]:[...Z,...A];return R.length?{L:[...new Set([...R,...a.typo?[]:a.L])].slice(0,o.ile||60),typo:false,s}:a}
+function szukajP(raw,o){const p=pisze(raw),a=szukajZ(raw,o);
   if(p){const b=szukajZ(p,o);if(b.L.length&&(a.typo||!a.L.length||b.s<a.s))return{L:[...new Set([...b.L.slice(0,8),...(a.typo?[]:a.L),...b.L])].slice(0,o.ile||60),typo:false,s:b.s};return a}
   if(a.L.length&&a.L[0].n&&(a.typo||a.L.length<13)&&a.L.every(f=>f.n)&&!a.L.slice(0,3).some(f=>nz(raw).trim().split(/\s+/).every(w=>slowa(f).includes(w)))){const x=obok(raw,o.BASE),b=x&&szukajZ(x,o);if(b&&b.L.length&&b.s<23)return{L:[...new Set([...b.L.slice(0,8),...(a.typo?[]:a.L),...b.L])].slice(0,o.ile||60),typo:a.typo,s:b.s}}
   return a}

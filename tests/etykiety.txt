@@ -314,3 +314,34 @@ owsianka z bananem i masłem orzechowym 30 g | Owsianka na wodzie z bananem + Ma
 bułka z szynką i masłem 10 g | Bułka kajzerka + Szynka + Masło 10
 barszcz z uszkami i chlebem 50 g | Barszcz z uszkami + Chleb pszenny 50
 sałatka z kurczakiem i ryż 100 g | Sałatka z kurczakiem + Ryż biały suchy 100
+# „bez cukru” i „zero” przy napoju to jeden napój bez cukru, a nie zwykły i do tego cola zero
+tonik zero 250 ml | Napój gazowany bez cukru 250
+oranżada bez cukru 330 ml | Napój gazowany bez cukru 330
+lemoniada bez cukru 300 ml | Napój gazowany bez cukru 300
+kebab i tonik zero 330 ml | Kebab w tortilli + Napój gazowany bez cukru 330
+ice tea bez cukru 500 ml | Ice tea zero 500
+herbata mrożona bez cukru 500 ml | Ice tea zero 500
+mrożona herbata zero | Ice tea zero
+burger, energetyk zero, frytki | Burger domowy + Napój energetyczny bez cukru + Frytki
+izotonik zero 500 ml | Napój izotoniczny bez cukru 500
+gin z tonikiem zero | Gin z tonikiem
+burger i red bull bez cukru | Burger domowy + [red bull bez cukru]
+herbata bez cukru i kanapka | Herbata czarna + Kanapka z szynką i serem
+kawa bez cukru i pączek | Kawa czarna + Pączek z nadzieniem
+tonik 200 ml i gin 50 ml | Tonik 200 + Gin 50
+# jeszcze kilka smaków i nazw
+woda o smaku truskawki 500 ml | Woda smakowa 500
+ice tea brzoskwinia 500 ml | Ice tea 500
+herbata mrożona brzoskwinia 500 ml | Herbata mrożona (ice tea) 500
+piwo bezalkoholowe 0,5 l | Piwo bezalkoholowe 500
+mix orzechów 30 g | Mieszanka orzechów 30
+chipsy lay's zielona cebulka 140 g | Chipsy ziemniaczane + [lay's zielona cebulka]
+piwo tyskie i chipsy lays solone | Piwo jasne + Chipsy ziemniaczane + [lays solone]
+# części dania ważą razem tyle, ile padło
+sałatka z fetą i oliwkami 250 g | Sałatka grecka 230 + Oliwki 20
+tortilla z łososiem i awokado 220 g | Tortilla pszenna 65 + Łosoś wędzony 51 + Awokado 104
+owsianka z bananem i orzechami 300 g | Owsianka na wodzie z bananem 273 + Orzechy włoskie 27
+sałatka z kurczakiem i awokado 300 g | Sałatka z kurczakiem 225 + Awokado 75
+naleśniki z twarogiem i sosem truskawkowym 300 g | Naleśniki z serem 273 + [sosem truskawkowym]
+jajecznica z boczkiem i cebulą 250 g | Jajecznica z boczkiem 179 + Cebula 71
+chleb z masłem i szynką 20 g | Chleb pszenny + Masło + Szynka 20

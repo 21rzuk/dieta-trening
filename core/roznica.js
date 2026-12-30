@@ -1,16 +1,20 @@
 /* Co się różni od znanego posiłku: „tylko zamiast banana jabłko”, „bez szynki i sera”, „ryż zamieniłem na kaszę”, „surówki nie było”, „oprócz ryżu”. Bez DOM. node tests/roznica.js.
-   ROZN: czy w zdaniu jest taka różnica. roznica(tekst, ma, jedna) → {zdj: numery rzeczy, które odpadają, obce: słowa o rzeczach, których w tamtym posiłku nie było, reszta: tekst z tym, co dochodzi, ile: 1, gdy ta sama rzecz może dojść drugi raz}.
+   ROZN: czy w zdaniu jest taka różnica. roznica(tekst, ma, jedna, inny) → {zdj: numery rzeczy, które odpadają, obce: słowa o rzeczach, których w tamtym posiłku nie było, reszta: tekst z tym, co dochodzi, ile: 1, gdy ta sama rzecz może dojść drugi raz,
+   inne: rzeczy, które zastępują tamte: „kurczak smażony”, „jedna kromka chleba”, razy: [[numer, ile razy tyle]] po „ryżu nie dojadłem” i „mniej ryżu”}. inny(numer, tekst) → nowa rzecz albo null, gdy tekst nie mówi nic nowego („kurczak był suchy”).
    ma(słowo) → numery rzeczy z tamtego posiłku, które się tak nazywają (ma(słowo, 1): także tych, które mają je w środku, jak mleko w kawie); jedna(tekst) → czy to nazwa jednego jedzenia.
    „Kawa bez mleka” i „jogurt bez cukru” to opis: „bez” zdejmuje tylko wtedy, gdy nie stoi za nową rzeczą. */
-import {nz} from './util.js?v=1.56.0';
+import {nz} from './util.js?v=1.57.0';
 const NB='(?:by[lł][aoy]?|z?jad[lł][ae]m|mia[lł][ae]m|bra[lł][ae]m|wzi[aeąę][lł][ae]m|(?:wy)?pi[lł][ae]m|da[lł][ae]m|doda[lł][ae]m|robi[lł][ae]m|zrobi[lł][ae]m|chcia[lł][ae]m|ruszy[lł][ae]m|tkn[aąeę][lł][ae]m|zmiesci[lł][ae]m|dawa[lł][ae]m|dawaj|dodawaj|licz|wpisuj|ma|mam)';
 const ZAM=/^(za|pod|wy)mieni(l[ae]m|on[aey]|ony)$|^(za|pod|wy)mieni(am|lismy|lysmy)$/,ODP=/^(pomin(al|el)[ea]m|pominelismy|odpusci(l[ae]m|lismy)|odpadl[aoy]?|wypadl[aoy]?|zabraklo|brak|brakowalo|skonczyl[aoy]?|odjal[ea]m|odejmij|odlicz|usun|wyrzuc|wywal|skresl|wykresl|zastapil[aoiy]?|zastapil[ae]m)$/,
   ODJ=/^(bez|oprocz|poza|procz|minus|wyjatkiem|ani)$/,NIEB=new RegExp('^'+NB+'$'),LACZ=/^(i|oraz|ani|a|plus)$/,PUSTE=/^(tylko|ale|jedynie|tyle|ze|z|tym|ta|roznica|sie|moze|razem|wyjatkiem|a|no|to|za|dzis|dzisiaj|tam|jednak|akurat|juz|wcale|w|ogole|sobie|mi|dla|odmiany|tego|tej|tych|ten|te|tamtego|by[l]?[aoy]?|byl[aoy]?|i|oraz|plus|jeszcze|do)$/,
   BYLO=new RegExp('^(?:'+NB+'|poszl[aoy]|poszedl|wjechal[aoy]?|wlecial[aoy]?|wpadl[aoy]?|dorzucil[ae]m|zjedzon[aey]|jest|sa|daj|dodaj|wpisz)$');
+const DODAJE=/^(i|oraz|plus|jeszcze|do|tez|dodatkow[a-z]+|drug(i|a|ie)|kolejn[a-z]+)$/, // „więcej”, „kromka”, „300” nie są nazwą
+  MIARA=/^(\d.*|jed(en|na|no|nym)|dw(a|ie|oma|iema)|trz(y|ema)|cztery|pol|polow[aeky]|wiecej|mniej|g|gram.*|ml|dag|deko|plast.*|krom.*|kawal.*|lyz.*|szklan.*|kub.*|misk.*|garsc.*|porcj.*|sztuk.*|troche|duz[aeyo]|mal[aeyo])$/;
 const DOP=/([auyi]|ow|ek)$/; // końcówka dopełniacza: „coli”, „masła”, „frytek”, „ziemniaków”
 export const ROZN=/(^|[^a-z])(zamiast|bez|oprocz|poza|procz|minus|brak|zabraklo|(za|pod|wy)mieni(l[ae]m|on[aey]|ony|am|lismy|lysmy)|pomin(al|el)[ea]m|odpusci(l[ae]m|lismy)|odpadl[aoy]?|wypadl[aoy]?|skonczyl[aoy]?|zastapil[a-z]*|(od|wy)rzuc|wywal|usun|odejmij|(wy)?skresl|z wyjatkiem|pol|polow[aeky]|nie)([^a-z]|$)/;
+export const ROZW=/^(?:(?:bylo|byl[ay]?|zjadl[ae]m|jadl[ae]m|mial[ea]m|znowu|znow|dzis|dzisiaj|dokladnie|standardowo) +)*(?:((?:caly dzien|wszystko) +)?(?:(?:(?:to|tak|te|ta) ?(?:sam[oaey])?(?: +(?:sniadanie|obiad|kolacj[ae]))?,? +)?(?:co|jak)|to +z|powtork[ae] +z|po) +(?:(przed)?wczoraj|zwykle|zawsze|codziennie|co ?dzien|staremu)|standardow[oe])[ ,.]+(.+)$/;
 export const ALE=/^[\s,.]*(tylko|ale|jedynie|tyle ze|z tym,? ze|z ta roznica|no tylko)[\s,]/; // „jak wczoraj, ale szynka mi się zepsuła”: po takim słowie zawsze mowa o różnicy
-export function roznica(tekst,ma,jedna){
+export function roznica(tekst,ma,jedna,inny=()=>null){
   const T=[];for(const m of tekst.matchAll(/[\p{L}\d][\p{L}\d.,%-]*[\p{L}\d%]|[\p{L}\d]|[,;+]/gu))T.push({x:m[0],w:/[,;+]/.test(m[0][0])&&m[0].length===1?'|':nz(m[0]).replace(/[^a-z0-9%]/g,'')});
   const w=i=>T[i]?T[i].w:'',zdj=new Set,obce=[],koniec=i=>!T[i]||w(i)==='|',on=i=>T[i]&&!T[i].out;
   const slowoOp=i=>w(i)==='zamiast'||ODJ.test(w(i))||ODP.test(w(i))||ZAM.test(w(i))||w(i)==='nie';
@@ -45,8 +49,18 @@ export function roznica(tekst,ma,jedna){
     if(s==='nie'){let q=i+1;while(/^(juz|dzis|dzisiaj|tam|mi)$/.test(w(q)))q++;
       if(NIEB.test(w(q))||w(q)==='wzialem'||w(q)==='wzielam'){let e=q+1;while(/^(tego|tej|tych|dzis|dzisiaj|juz|mi)$/.test(w(e)))e++;if(/^(cal|wszystk)/.test(w(e)))continue;const n=odI(e),a=doI(i);if(a&&a[1].length&&!(n&&n[1].length)||a&&!n&&!T[a[0]].out){out(a[2],e);zdejmij(a[0],a[2],a[1]);let k=a[0];while(k>1&&/^(i|ani|\|)$/.test(w(k-1))&&(()=>{const y=doI(k-1);return y&&y[1].length&&!T[y[0]].out})()){const y=doI(k-1);zdejmij(y[0],k,y[1]);k=y[0]}}else if(n){out(i,e);zdejmij(e,n[0],n[1]);dalej(n[0],1,!DOP.test(w(n[0]-1)))}}
       else{const n=odI(q);if(n&&n[1].length){zdejmij(q,n[0],n[1]);out(i,q);if(/^(tylko|a|ale|lecz)$/.test(w(n[0])))out(n[0],n[0]+1)}}}} // „nie ryż, tylko kasza”
+  for(let i=1;i<T.length;i++)if(w(i)==='|'&&/^\d+(g|ml|dag|kg)?$/.test(w(i+1))&&(koniec(i+2)||/^(g|gram.*|ml|dag|deko|kg)$/.test(w(i+2))&&koniec(i+3)))T.splice(i,1); // „więcej ryżu, 300 g”
+  /* Ta sama rzecz, tylko inna albo w innej ilości: „chleb pszenny i jajko” zastępuje chleb, a jajko dochodzi. „I jeszcze chleb”, „do chleba masło” niczego nie zastępują. Oddaje słowa, które zostają do zwykłego czytania. */
+  const inne=[],razy=[],zmiana=z=>{let a=0;while(z[a]&&(BYLO.test(z[a].w)||PUSTE.test(z[a].w)&&!DODAJE.test(z[a].w)))a++;
+    const k=z.findIndex((t,q)=>q>a&&/^(i|oraz|plus|a)$/.test(t.w)),Y=z.slice(a,k<0?z.length:k),n=Y.map(t=>t.w).join(' '),g=Y.findIndex(t=>ma(t.w).length);
+    if(g<0||Y.length<2||Y.some(t=>DODAJE.test(t.w)))return z;const H=ma(Y[g].w).filter(h=>!zdj.has(h)),przed=Y.slice(0,g).filter(t=>!MIARA.test(t.w));if(H.length!==1)return z;
+    const m=/^(wiecej|mniej|wieksz[a-z]+|mniejsz[a-z]+) [a-z]+$|^[a-z]+ (wiecej|mniej)$|^(?:[a-z]+ )?nie (?:dojadl|dopil|skonczyl|dokonczyl)[ae]m(?: [a-z]+)?$/.exec(n);
+    if(m){const c=m[1]||m[2];razy.push([H[0],c?/^wi/.test(c)?1.5:2/3:.75])}
+    else{if(przed.length>1||przed.length&&!(/(y|i|ego|ej|ych)$/.test(przed[0].w)||/[ae]$/.test(przed[0].w)&&!jedna(przed[0].x))||/(^| )(nie|cal[a-z]+)( |$)/.test(n))return z; // „sok pomidorowy” to nie pomidor
+      const x=inny(H[0],Y.filter(t=>!/^(dzis|dzisiaj|akurat|jednak)$/.test(t.w)).map(t=>t.x).join(' '));if(!x)return z;zdj.add(H[0]);inne.push(x)}
+    if(k<0)return[];ile=1;return z.slice(k+1)};
   // z reszty odpadają słowa, które tylko łączą
-  const R=[];let z=[],ile=0;const zam=()=>{const dod=/(^| )(i|oraz|plus|jeszcze|do tego|dodatkow\w+|tez)( |$)/.test(z.map(t=>t.w).join(' '));
+  const R=[];let z=[],ile=0;const zam=()=>{z=zmiana(z);if(!z.length)return;const dod=/(^| )(i|oraz|plus|jeszcze|do tego|dodatkow\w+|tez)( |$)/.test(z.map(t=>t.w).join(' '));
     { // „szynka mi się zepsuła i wziąłem jajko”: jajko to osobna rzecz
       const k=z.findIndex((t,q)=>q&&/^(i|a|oraz|wiec|ale|za)$/.test(t.w)&&z.slice(0,q).some(y=>ma(y.w).length)&&z.slice(q+1).some(y=>y.w.length>2&&!PUSTE.test(y.w)&&!BYLO.test(y.w)&&!ma(y.w).length));if(k>0&&z.slice(0,k).some(t=>/..l([aeioy]|[ae]m)?$/.test(t.w)||t.w==='nie')){const y=z.slice(k);z=z.slice(0,k);zam();z=y;return zam()}}
     while(z.length&&(PUSTE.test(z[0].w)||BYLO.test(z[0].w)))z.shift();while(z.length&&(PUSTE.test(z[z.length-1].w)||BYLO.test(z[z.length-1].w)))z.pop();if(!z.length)return;
@@ -59,7 +73,15 @@ export function roznica(tekst,ma,jedna){
       else if(!/\d|(^| )(dwa|dwie|trzy|wiecej|drug|podwojn)/.test(n)&&Z.every(t=>PUSTE.test(t.w)||BYLO.test(t.w)||ma(t.w).length))return}
     R.push(txt)};
   for(const t of T)if(t.w==='|'||t.out)zam();else z.push(t);zam();
-  return{zdj:[...zdj],obce,reszta:R.join(', '),ile}}
+  return{zdj:[...zdj],obce,reszta:R.join(', '),ile,inne,razy}}
+
+/* inny(numer, tekst) dla roznica(): L to rzeczy z tamtego posiłku, czytaj(tekst) → rzeczy z listy, rdz(nazwa) → jej główne słowo.
+   Inny kurczak waży tyle co wczoraj, a „jedna kromka” to wczorajszy chleb. */
+const innaRzecz=(L,ma,czytaj,rdz)=>(h,t)=>{const y=L[h],n=nz(t),X=czytaj(t).filter(x=>!x.brak),x=X[0];if(X.length!==1||y.kc)return null;
+  const S=n.split(/[^a-z]+/).filter(Boolean),W=nz(x.name).split(/[^a-z]+/).filter(v=>v.length>3),il=/\d|(^|[^a-z])(jed(en|na|no|nym)|dw(a|ie|oma|iema)|trz(y|ema)|cztery|pol|polow[aeky]|kromk|plast|lyz|kawal)/.test(n);
+  const zmienia=w=>w.length>3&&!ma(w,1).includes(h)&&(W.some(v=>v.slice(0,4)===w.slice(0,4))||(czytaj(S.filter(v=>v!==w).join(' '))[0]||x).name!==x.name); // „smażony” zmienia rzecz, „suchy” nie
+  if(x.name!==y.name&&S.some(zmienia)||/(^| )czarn/.test(n)&&/^kawa.*mle/.test(nz(y.name)))return il?x:{...x,g:y.g,n:1,jed:'',zg:0};
+  return il&&rdz(x.name)===rdz(y.name)?{...x,name:y.name,kcal:y.kcal,p:y.p,f:y.f,c:y.c}:null};
 
 /* Zwykły posiłek: „schabowy, ziemniaki i mizeria, ziemniaki zamieniłem na frytki” → „schabowy, frytki i mizeria”. rdzen(słowo) z core/zdanie.js. */
 export function zamienNa(tekst,rdzen,jedna){
@@ -82,7 +104,10 @@ export function prosciej(t,rdzen,jedna){
   t=t.replace(/(^|\s)(znowu|znów) to samo(?=[\s,]+(?:ale|tylko|z tym|bez|oprócz))/iu,'$1to samo co wczoraj').replace(/(^|[\s,])w miejsce(?=\s)/giu,'$1zamiast');
   t=t.replace(new RegExp('((?:^|[\\s,])zamiast\\s+(?:t(?:ego|ej|ych)\\s+)?\\S+(?:\\s+\\S+(?:ego|ej|ych|ich))?)\\s+(?:to\\s+)?(?:(?:tym razem|dziś|dzisiaj)\\s+)?(?:wzi[ąę]ł[ae]m|(?:z)?jadł[ae]m|(?:wy)?pił[ae]m|dał[ae]m|wpad(?:ł[aoy]?|ły)|wjechał[aoy]?|wleciał[aoy]?|był[aoy]?|zrobił[ae]m|dorzucił[ae]m)(?:\\s+sobie)?(?=\\s)','giu'),'$1');
   t=t.replace(/(^|[\s,.])miał[aoy]?\s+być\s+([^,.]+?)[\s,.]+(?:ale |a |jednak )?(?:w końcu |ostatecznie )?(?:(?:skończyło|stanęło) się na|(?:był[aoy]?|wyszł[aoy]|wyszedł|wjechał[aoy]?|wpadł[aoy]?)(?: jednak)?)(?=\s)/iu,'$1');
+  t=t.replace(/(^|[^\p{L}])kaw[aęy] bez (?:cukru (?:i|ani|oraz) (?:bez )?)?mleka(?: (?:i|ani|oraz) (?:bez )?cukru)?(?![\p{L}])/giu,'$1kawa czarna'); // kto zwykle pije z mlekiem, dostawał z mlekiem
   const jw=/wczoraj|zwykle|zawsze|staremu|standard/i.test(t);
+  if(!jw)t=t.replace(/^\s*(?:(?:skończył[aoiy]?|zepsuł[aoiy]?) (?:mi )?się|(?:skończył[aoiy]?|zepsuł[aoiy]?) mi się|zabrakło(?: mi)?) ([\p{L}]+)\s*,\s*(?=[\p{L}\d])/iu,(m,x)=>jedna(x)?'':m) // „skończył się chleb, zjadłem jajecznicę”
+    .replace(/(\sna\s+[\p{L}]+)\s+zamiast\s+na\s+[\p{L}]+(?=$|[\s,.])/iu,'$1'); // „owsianka na wodzie zamiast na mleku”
   // „sałatka i zamiast bułki dwa wafle”: bułki nikt wcześniej nie wymienił, więc jej nie ma i nie ma o czym mówić
   if(!jw)t=t.replace(/(^|[\s,])zamiast\s+(?!t(?:ego|ej|ych)\s)([\p{L}]+)(?:\s+ze?\s+[\p{L}]+)?(?=\s+[\p{L}\d])/giu,(m,a,x,i)=>{const w=rdzen(nz(x));return x.length>3&&jedna(x)&&![...t.slice(0,i).matchAll(/[\p{L}\d]+/gu)].some(y=>rdzen(nz(y[0]))===w)&&!/^\s+[\p{L}]+(?:ego|ej|ych|ich)(?![\p{L}])/u.test(t.slice(i+m.length))?a.trim()?a+' ':a:m});
   t=t.replace(/(\s)nie\s+(?:zmieścił([ae]m)|dał([ae]m)(?: już)? rady(?: zjeść)?(?!\s+(?:s|do)kończyć))(?![\p{L}])/giu,(m,a,b,c)=>a+'nie zjadł'+(b||c)).replace(/\s(?:się (?:już )?(?:skończył|zepsuł)[aoiy]?|(?:skończył|zepsuł)[aoiy]? się|(?:sobie )?darował[ae]m(?: sobie)?)(?=$|[,.]|\s(?:a|i|ale|bo|więc)\s)/giu,' oddałem');
@@ -104,3 +129,11 @@ export function jakTamto(t,zje,teraz){const n=nz(t);if(n.length!==t.length)retur
   let doc=P?P[1]:teraz;const zr=m[6]&&POS[m[6][0]],na=/^ +na +(sniadanie|obiad|kolacje)(?=[ ,.])/.exec(on);if(zr&&zr[1]!==doc||na&&POS[na[1][0]][1]!==doc)return t;if(na)og=og.slice(na[0].length);
   const caly=/(^|[^a-z])(caly dzien|wszystko)([^a-z]|$)/.test(m[1])&&!/staremu/.test(m[0])&&!P;
   return(P?'na '+P[0]+' ':'')+(caly?'cały dzień ':'')+(m[3]||m[5]?(caly?'jak ':'to co ')+(m[2]||m[4]?'przedwczoraj':'wczoraj'):'jak zwykle')+', '+og.replace(/^[\s,.;:]+/,'')}
+
+/* Znany posiłek L bez tego, co odpada, i z tym, co dochodzi (ko: koniec zdania po „jak wczoraj”). */
+export function odejmij(L,ko,meal,nikt,{stem,rdz1,zd,jednaR,zCz}){
+  const sl=L.map(x=>{const a=nz(x.name).split(/[^a-z]+/).filter(Boolean),k=a.findIndex((y,i)=>i&&/^(z|ze|na|w|we|po|do|bez)$/.test(y)),g=k<0||/^(piers|filet|udko|udo|kotlet|zupa|sos|pasta|sok|noga|podudzie)$/.test(a[0])?a:a.slice(0,k),r=y=>y.filter(w=>w.length>2).map(stem);return[r(g),r(a)]}),
+    ma=(w,c)=>{if(w.length<3)return[];if(c===2)return L.map((_,i)=>i).filter(i=>nz(L[i].name).split(/[^a-z]+/)[0]===w);const q=stem(w),f=j=>L.map((_,i)=>i).filter(i=>sl[i][j].some(y=>y===q||c&&y.slice(0,4)===q.slice(0,4))),o=f(c?1:0);if(o.length||c)return o;const z=zd(w);return z.length===1&&z[0].name?L.map((_,i)=>i).filter(i=>L[i].name===z[0].name||rdz1(L[i].name)===rdz1(z[0].name)):[]};
+  const R=roznica(ko,ma,jednaR,innaRzecz(L,ma,t=>zCz(t,meal),rdz1)),Z=new Set(R.zdj),zo=L.filter((_,i)=>!Z.has(i)).map(x=>{const q=R.razy.find(y=>L[y[0]]===x);return q&&!x.kc?{...x,g:Math.round(x.g*q[1]/5)*5}:x}),wiec=R.ile||/\d|(^|[^a-z])(dwa|dwie|trzy|drug|jeszcze|wiecej|dodatkow|podwojn)/.test(nz(R.reszta));
+  if(!zo.length&&!R.obce.length&&!R.inne.length&&!R.reszta)return[{brak:1,nic:1,meal,txt:nikt}];
+  return[...zo,...R.inne,...R.obce.map(t=>({brak:1,nic:3,meal,txt:t})),...R.reszta?zCz(R.reszta,meal).filter(x=>wiec||![...zo,...R.inne].some(y=>y.name===x.name)):[]]} // „do ryżu dołożyłem masło”: ryż już jest

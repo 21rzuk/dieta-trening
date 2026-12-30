@@ -110,6 +110,8 @@ Mówi NIE, gdy:
 
 Każdy powód ma kod. Gdy zmiana jest zamierzona: `--celowo=a1f3,07bc`; wystarczy inny szczegół, a kod też będzie inny i trzeba spojrzeć jeszcze raz. `--galaz` sprawdza gałąź przed oddaniem do scalenia (numer może być jeszcze stary). Ekrany, na których przybyło przycisków albo słów, i zdania, które wychodzą inaczej, ale niczego nie gubią, stoją pod „Do wiadomości”, a całość w pliku podanym na końcu wydruku. Pełny `node tests/tester` zwiedza dalej i jako dwanaście osób.
 
+Czy zapis zmienia posiłek: `node tests/tester/pisownia.js [folder] [ile zdań] [ziarno]` bierze zdania z `zdania.txt` i czyta każde w dwudziestu odmianach (kropka na końcu, twarde spacje, obrazek, wielkie litery, wiersze z numerami). Puść po zmianie w `core/notka.js`, `core/util.js` albo w polu „Dodaj”, z innym ziarnem niż ostatnio.
+
 Same zdania w dwóch wersjach: `node tests/tester/zdania.js /stara /nowa "barszcz z łyżką ziemniaków"`. Po dopisaniu jedzenia do `core/`: to samo z `--nowe`, wtedy pokazuje, co wychodzi z każdego słowa nowych nazw.
 
 Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, każda w kilka sekund, na dowolnym folderze z wersją:
@@ -191,7 +193,7 @@ Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięc
 
 `tests/stol.js` sprawdza stół: kalendarz świąt (także ruchomych), porcje, dokładki, alkohol i surowe mięso w ciąży i poniżej 18 lat, kiedy Szlif pyta o wczoraj, skok wagi w pierogach, a na ekranie całą drogę od Wigilii do 27 grudnia. Też ma `silnik`.
 
-`tests/zakupy.js` sprawdza listę zakupów: ilości, zamianę ugotowanego na surowe, odhaczanie i oddawanie wcześniejszego zakupu, propozycje, 300 losowych dzienników oraz listę na ekranie. Też ma `silnik`.
+`tests/zakupy.js` sprawdza listę zakupów: wklejanie z Notatek, ilości, zamianę ugotowanego na surowe, odhaczanie i oddawanie wcześniejszego zakupu, propozycje, 300 losowych dzienników oraz listę na ekranie. Też ma `silnik`.
 
 `tests/przesun.js` sprawdza przesuwanie produktu na liście dnia (`przes` w `ui/przesun.js`): pierwsze przesunięcie tylko odsłania „Usuń” albo „×2”, drugie w tę samą stronę albo stuknięcie w pole wykonuje, z powrotem zamyka. Do tego Cofnij, kilka sztuk, wpis bez gramów, granica 5000 g, przewijanie w pionie, gramy palcem na tym samym wierszu, mysz i ograniczony ruch.
 

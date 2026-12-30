@@ -60,7 +60,7 @@ const Z=`0|to co wczoraj, tylko zamiast banana jabłko|Owsianka na mleku, Kawa z
 1|kurczak, ryż i brokuły, brokuły odpuściłem|=Pierś z kurczaka pieczona, =Ryż biały ugotowany
 1|burger, frytki i cola, frytki oddałem synowi|=Burger domowy, =Cola`.split('\n').map(l=>l.split('|'));
 (async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block',locale:'pl-PL'});
-await c.addInitScript(()=>{if(localStorage.getItem('fit.v1'))return;const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+await c.addInitScript(()=>{localStorage.removeItem('fit.szkic');if(localStorage.getItem('fit.v1'))return;const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
   const P=[[0,'Owsianka na mleku',300,110],[0,'Banan',120,89],[0,'Kawa z mlekiem',250,20],[1,'Pierś z kurczaka pieczona',150,165],[1,'Ryż biały ugotowany',200,130],[1,'Surówka z marchewki',120,60],[2,'Chleb żytni',80,250],[2,'Szynka',40,110],[2,'Ser żółty',40,350],[2,'Pomidor',120,18]],days={};let u=0;
   for(let i=1;i<=14;i++)days[D(-i)]={id:D(-i),items:P.map(([meal,name,g,k])=>({id:'d'+ ++u,meal,name,g,kcal:k*g/100,p:1,f:1,c:1}))};
   localStorage.setItem('fit.v1',JSON.stringify({settings:{kcal:2300,p:140,f:75,c:260},days,foods:{},routines:{},workouts:{},savedAt:1}));localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.pas','9')});

@@ -1844,9 +1844,9 @@ const odsun=()=>{if(doEW())return;
   if(t)toast('Posiłek nie jest zapisany',()=>{tab='dieta';cur=k;render();A.add({m});$('#q').value=t;flist()},'Wróć');
   else if(n)toast('Zamknięte bez zapisu',()=>{if(cur!==k){cur=k;render()}[ety,swapItem,parItem]=st;sh.className=kl;sh.replaceChildren(...n);$('#shade').classList.add('on');$('#v').inert=true;sh.scrollTop=y;brud=1;shut.t=performance.now()},'Wróć')};
 /* Szkic: iPhone zamyka Szlif w tle, gdy brakuje mu pamięci, i ginie strona razem z tym, co ktoś właśnie pisał. fit.szkic idzie za tym, co stoi w arkuszu: w trakcie pisania, przy wyjściu w tło i po zamknięciu arkusza (wtedy jest pusty),
-   a otwarty od nowa Szlif pokazuje ten sam arkusz z tym samym tekstem, jakby nic go nie zamknęło. Przed odtworzeniem szkic znika i wraca dopiero po następnej literze albo wyjściu w tło (szO), żeby tekst, który zawiesiłby stronę, nie wracał w kółko. docs/dieta.md „Powrót do Szlifu” */
+   a otwarty od nowa Szlif pokazuje ten sam arkusz z tym samym tekstem, jakby nic go nie zamknęło. Przed odtworzeniem szkic znika i wraca dopiero po następnej literze albo wyjściu w tło (szO), żeby tekst, który zawiesiłby stronę, nie wracał w kółko. textarea, bo #zpt jest też w „Cel kalorii”. docs/dieta.md „Powrót do Szlifu” */
 let szT=0,szO=0;const szkicT=()=>{if(!szT&&!szO)szT=setTimeout(()=>{szT=0;szkicZ()},500)};
-function szkicZ(){if(!booted)return;const e=$('#sheet :is(#q,#tzq,#zpt,#exn)'),t=e?e.value:'',n=$('#etn'),z=$('#sheet [data-a=exNoteSave]'),ew=$('#sheet [data-a=saveEW]')||$('#xn')&&exDo==='ewWpis',
+function szkicZ(){if(!booted)return;const e=$('#sheet :is(#q,textarea:is(#tzq,#zpt,#exn))'),t=e?e.value:'',n=$('#etn'),z=$('#sheet [data-a=exNoteSave]'),ew=$('#sheet [data-a=saveEW]')||$('#xn')&&exDo==='ewWpis',
   x=ew?PT.zmiana()&&{r:'ew',w:PT.E}:parItem||$('#sheet.par')?{r:'par'}:swapItem?0:n&&ety&&ety.wl&&(brud||!ety.id&&n.value.trim())?{r:'wl',w:{wl:1,id:ety.id,nm:n.value,rec:ety.rec},k:newCode}
     :t.trim()&&(e.id!=='exn'||t!==e.defaultValue)&&{r:e.id,t,mow:$('#sheet').className==='mow',n:e.id==='tzq'?tzN:null,s:trSel,e:z&&z.dataset.e};
   if(x||par)lsSet('fit.szkic',JSON.stringify({...x,p:par,m:addMeal,d:cur,j:today(),at:Date.now()}));else if(lsGet('fit.szkic'))lsSet('fit.szkic','')}

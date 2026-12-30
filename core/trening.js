@@ -1,9 +1,9 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.59.1';
-import {S,day,wsorted} from './state.js?v=1.59.1';
-import {sily} from './niezrobione.js?v=1.59.1';
-import {CW} from './cwiczenia.js?v=1.59.1';
+import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.60.0';
+import {S,day,wsorted} from './state.js?v=1.60.0';
+import {sily} from './niezrobione.js?v=1.60.0';
+import {CW} from './cwiczenia.js?v=1.60.0';
 export const EXLIB=CW; // jedna lista: core/cwiczenia.js
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 // s: dawna nazwa dnia (do 1.52.0), żeby ten sam plan nie doszedł drugi raz pod nową

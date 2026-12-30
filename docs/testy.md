@@ -17,6 +17,7 @@ node tests/kopia.js
 node tests/podsluch.js
 node tests/rok.js light
 node tests/start.js light
+node tests/pierwszy-raz.js light          # nowa osoba: powitanie, zanim dojdzie kod
 node tests/pierwsze-slowo.js light         # mikrofon: ekran nie staje przy pierwszym słowie
 node tests/spis.js                        # spis nazw w szukaniu, bez przeglądarki
 node tests/cele.js
@@ -147,6 +148,8 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięciu sekundach, a otwarta stara strona dalej wczytuje własne części.
 
 `tests/start.js` pilnuje szybkiego startu ([start.md](start.md)): najwyżej 800 KB kodu przy otwarciu, rzadkie części dopiero po stuknięciu, pierwsze użycie każdej z nich bez internetu i komunikat, gdy części nie da się wczytać.
+
+`tests/pierwszy-raz.js` otwiera Szlif na pustym telefonie, na którym kod się spóźnia ([start.md](start.md)): powitanie widać od razu, przyciski dochodzą bez przeskoku, a lista części w `index.html` zgadza się z importami `ui/app.js`.
 
 `tests/pierwsze-slowo.js` mówi słowo po słowie zaraz po stuknięciu w mikrofon, przy procesorze spowolnionym 4 razy, i mierzy najdłuższe zatrzymanie ekranu ([start.md](start.md)). Na bardzo zajętym komputerze granicę podnosi `LIMIT=500`.
 

@@ -7,3 +7,6 @@
 509.7 WYNIK HTTP/2, zerwane połączenie przy core/cele.js, 3 razy | MARTWE | {"blad":"Error: strona milczy"}
 509.7 WYNIK HTTP/2, zerwane połączenie przy core/cele.js, 3 razy | serwer | ["strona 165.4 h2.0","cele urwany 178.2","cele urwany 198.8","cele urwany 204.7","cele cały 207.4","strona 207.7 h2.0","cele cały 219.8","strona 228.8 h2.0","strona 230.8 h2.0","cele cały 235.0"]
 509.7 WYNIK HTTP/2, zerwane połączenie przy core/cele.js, 3 razy | urwanych pobrań | 6
+636.5 WYNIK HTTP/2, pliki core i ui od a do m urwane raz | OTWARTE po 59 s | {"wczytan":2,"szPon":"1","ver":"1.60.0","bledy":[]}
+636.5 WYNIK HTTP/2, pliki core i ui od a do m urwane raz | serwer | ["strona 46.3 h2.0","strona 55.7 h2.0"]
+636.5 WYNIK HTTP/2, pliki core i ui od a do m urwane raz | urwanych pobrań | 15

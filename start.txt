@@ -3,3 +3,4 @@ następna wersja 15:29
 następna wersja 18:48 lokalnie, po zabezpieczeniu przejścia
 2026-12-29 22:36 1.56.0: ściąganie za nazwę posiłku i stuknięcia z poślizgiem
 2026-12-30 04:37 stuknięcie obok arkusza, 1.60.1
+2026-12-30 04:58 stuknięcie obok przy klawiaturze i „Wróć”, 1.61.0

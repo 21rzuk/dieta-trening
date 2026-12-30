@@ -47,7 +47,7 @@ Test: `tests/partie.js`.
 
 ## Basen i cardio
 
-„Basen albo cardio” pod plakatem Treningu zapisuje aktywność bez ćwiczeń: rodzaj (basen, bieganie, rower, spacer, inne), minuty, opcjonalnie dystans (przy basenie w metrach) i dzień (dziś albo wczoraj). To wpis w `S.workouts` z `kind: 'cardio'`, `min` i `m` (metry), z pustą listą ćwiczeń, więc nie wpływa na progres ani na licznik treningów z planu. W kalendarzu Regularności ma przerywaną obwódkę, a licznik tygodnia dopisuje np. „i 1 × basen”. Gdy w ostatnich 6 tygodniach cardio wypadało zwykle w ten sam dzień tygodnia (`cHabit`), w ten dzień Dieta przypomina „Dziś basen?” z przyciskiem Zapisz.
+„Basen albo cardio” pod plakatem Treningu zapisuje aktywność bez ćwiczeń: rodzaj (basen, bieganie, rower, spacer, inne), minuty, opcjonalnie dystans (przy basenie w metrach) i dzień (dziś albo wczoraj; do 4 rano zaznaczone jest „Wczoraj”). To wpis w `S.workouts` z `kind: 'cardio'`, `min` i `m` (metry), z pustą listą ćwiczeń, więc nie wpływa na progres ani na licznik treningów z planu. W kalendarzu Regularności ma przerywaną obwódkę, a licznik tygodnia dopisuje np. „i 1 × basen”. Gdy w ostatnich 6 tygodniach cardio wypadało zwykle w ten sam dzień tygodnia (`cHabit`), w ten dzień Dieta przypomina „Dziś basen?” z przyciskiem Zapisz.
 
 ## Progres
 

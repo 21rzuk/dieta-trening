@@ -1,5 +1,6 @@
 // „To co wczoraj, tylko zamiast banana jabłko”: czy zdjęta rzecz znika z listy (core/roznica.js i prawdziwe okno „Dodaj”). Zdania i dane zmyślone.
 // Najpierw serwer na 8123 (python3 -m http.server 8123 w katalogu aplikacji), potem: node tests/roznica.js
+require('./dzien'); // „dziś” także wtedy, gdy test idzie nocą
 const{chromium}=require('playwright');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 const URL0=process.env.URL0||'http://localhost:8123/';
 // posiłek (0 śniadanie, 1 obiad, 2 kolacja) | zdanie | co ma być na liście, po kolei („~” na początku: rzecz, której w tamtym posiłku nie było; „=150”: tyle gramów, „=” na początku: cała nazwa, a nie jej początek)

@@ -1,5 +1,6 @@
 // Test: pytanie „na pewno?” przy podejrzanym ciężarze i wadze ciała, i brak pytań przy zwykłych wpisach. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/na-pewno.js [light|dark]
+require('./dzien'); // „dziś” także wtedy, gdy test idzie nocą
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/';
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};

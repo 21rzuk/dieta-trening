@@ -1,6 +1,7 @@
 // Czy ktoś może stracić swoje wpisy: kopia zapasowa, uszkodzony plik, przerwanie, aktualizacja ze starszej wersji, dwie karty naraz.
 // Rok zmyślonych danych (tests/rok-dane.js). node tests/kopia.js (własny serwer, port 8134)
 //   --bez-starych   bez części, która wyjmuje starsze wersje z historii gita (bez historii pomija się sama)
+require('./dzien');
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const http=require('http'),fs=require('fs'),os=require('os'),path=require('path'),{execFileSync}=require('child_process'),{pathToFileURL}=require('url'),{isDeepStrictEqual:rowne}=require('util'),rok=require('./rok-dane');
 const R=path.join(__dirname,'..'),PORT=8134,URL0=`http://localhost:${PORT}/`,CHROME=process.env.CHROME;let fails=0,root=R;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;return c};

@@ -1,5 +1,6 @@
 // Test skrótów wpisu jedzenia i wagi: liczby przesuwane palcem w bok (gramy, waga, minuty basenu; ui/pas.js), cały posiłek jednym zdaniem i „+” przy każdym wyniku szukania.
 // Dotyk idzie przez CDP, więc działa touch-action jak na telefonie. Dane wymyślone. 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/palcem.js [light|dark]
+require('./dzien'); // „dziś” także wtedy, gdy test idzie nocą
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/',scheme=process.argv[2]||'light';

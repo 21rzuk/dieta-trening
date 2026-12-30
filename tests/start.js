@@ -1,6 +1,6 @@
 // Test: szybki start (docs/start.md). Przy otwarciu wczytuje się tylko to, co widać, a rozumienie zdań, paragon, aparat, historia z innych aplikacji i „Zjedz palcem” dopiero po stuknięciu. Także bez internetu.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/start.js [light|dark]. Dane wymyślone.
-process.env.TZ='Europe/Warsaw'; // dane i przeglądarka mają ten sam dzień także po 23:00 UTC
+process.env.TZ='Europe/Warsaw';require('./dzien'); // dane i przeglądarka mają ten sam dzień także po 23:00 UTC, a nocą „dziś” to dalej dziś
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const fs=require('fs'),path=require('path'),rok=require('./rok-dane'),CHROME=process.env.CHROME||(fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined),URL0=process.env.URL0||'http://localhost:8123/',scheme=process.argv[2]||'light';
 const VER=(fs.readFileSync(path.join(__dirname,'../ui/app.js'),'utf8').match(/const VER='([0-9.]+)'/)||[])[1]; // „Co nowego” obejrzane, inaczej lista (14 KB) dochodzi zaraz po otwarciu
@@ -9,7 +9,7 @@ const POTEM=['core/nowosci.js','ui/popraw-trening.js','ui/plan-tekst.js','core/p
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 const PARAGON='MLEKO 2% 1L 1 x3,49 3,49A\nPIERS Z KURCZAKA 0,612 x21,99 13,46A\nBANANY LUZ 1,020 x5,99 6,11A',CSV='title,start_time,end_time,exercise_title,set_index,set_type,weight_kg,reps\n'+[0,1,2].map(i=>`Push,"2 Nov 2026, 18:0${i}","2 Nov 2026, 19:00",Bench Press (Barbell),${i},normal,80,8`).join('\n');
 (async()=>{const b=await chromium.launch({...(CHROME?{executablePath:CHROME}:{}),args:['--no-sandbox']}),stan=JSON.stringify(rok(Date.now(),{dni:60,treningi:20}));
-async function telefon(sw){const c=await b.newContext({viewport:{width:402,height:812},hasTouch:true,isMobile:true,colorScheme:scheme,serviceWorkers:sw?'allow':'block',timezoneId:'Europe/Warsaw',locale:'pl-PL'}),p=await c.newPage(),kod=new Map,bl=[];p.setDefaultTimeout(9000);
+async function telefon(sw){const c=await b.newContext({viewport:{width:402,height:812},hasTouch:true,isMobile:true,colorScheme:scheme,serviceWorkers:sw?'allow':'block',timezoneId:process.env.TZ,locale:'pl-PL'}),p=await c.newPage(),kod=new Map,bl=[];p.setDefaultTimeout(9000);
   p.on('pageerror',e=>bl.push(e.message));p.on('response',r=>{const u=new URL(r.url());if(u.pathname.endsWith('.js')&&!u.pathname.endsWith('sw.js'))kod.set(u.pathname.replace(/^\/(?=(ui|core|platform|vendor)\/)/,''),r.body().then(x=>x.length,()=>0))});
   await c.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.abort());await p.goto(URL0+'manifest.webmanifest');await p.evaluate(([s,v])=>{localStorage.setItem('fit.v1',s);localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe',v)},[stan,VER]);
   await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(1500);return{c,p,kod,bl}}

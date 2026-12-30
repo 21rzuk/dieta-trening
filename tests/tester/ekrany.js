@@ -2,7 +2,7 @@
 // Nie zna układu ani nazw, więc przebudowa ekranów go nie psuje; dopisuje się najwyżej teksty do nowych pól (wpisy.js).
 // Przy każdej rzeczy sprawdza: czy reaguje, czy nic jej nie zasłania, czy nie ma błędów w kodzie, na ekranie i w zapisie, czy „Cofnij” cofa wszystko, a na każdym nowym ekranie niewygody na najmniejszym iPhonie.
 // Dwa szybkie stuknięcia mają dać to samo co jedno, chyba że pod palcem dalej jest ten sam przycisk (plus, strzałka dnia). Znalezione 22 grudnia 2026 w 1.24.0: podwójne „Bez zmian” przy wadze zaczynało trening.
-const wpisy=require('./wpisy'),ZASADY=require('./zasady'),{sens,roznica,bezId,zleDane}=require('./dane');
+const wpisy=require('./wpisy'),ZASADY=require('./zasady'),{sens,roznica,bezId,zleDane,bezProduktow}=require('./dane');
 const POMIN=new Set(['wipe','upNow','upCheckNow','backup','lang','grajP']); // usuwanie wszystkiego, aktualizację, kopię i płyty (kilkanaście sekund liczenia dźwięku) sprawdzają osobne testy, a język przeładowuje stronę na wersję angielską
 const PRZELACZNIK=new Set(['tick','fav']),BEZ_ZMIAN=new Set(['today','setSel','gset','pmul']),TYLKO_OBRAZ=new Set(['button s=ob']),NA=3; // NA: na ilu różnych ekranach stuka ten sam przycisk
 const slowa=t=>t.replace(/[\d:.,]+/g,'');
@@ -36,7 +36,7 @@ module.exports=({tel,rob,zglos,czas=0,lekko=0})=>{const WPISY={...wpisy,...(tel.
       if(inny){const stare=new Set(zleDane(s0).map(String));for(const x of zleDane(s1))if(!stare.has(String(x)))await zglos(p,o,x[0],ekran,sig,x[1],opisy)}
       if(!cel&&po.toast.on&&po.toast.n>przed.toast.n){const z=await p.evaluate(()=>__T.zakrywa());if(z)await zglos(p,o,'komunikat-zaslania',tu.ekran,`[${z.k}]`,`„${po.toast.txt.slice(0,40)}” leży na „${z.txt}”`,opisy)}
       const pod=!cel&&po.toast.on&&po.toast.n>przed.toast.n&&await p.evaluate(()=>__T.podKomunikatem()),trafiony=cel&&await cel(s1||JSON.parse(po.zapis),p),para=ost.typ==='stuk'&&(r.inne||PRZELACZNIK.has(ost.a)),v=para&&await wyglad(p);await niewygody(p,o,tu,opisy);
-      if(zmiana&&po.toast.cofnij&&po.toast.on&&po.toast.n>przed.toast.n&&await p.evaluate(()=>__T.cofnij())){await tel.krok(p);const bez=x=>/^(save(Food|Portion)|etyAdd)$/.test(ost.a||'')?x.replace(/"foods":\{.*?\},"routines"/,'"routines"'):x,z2=sens(await tel.czytaj(p)); // własny produkt zostaje na liście, cofa się tylko wpis
+      if(zmiana&&po.toast.cofnij&&po.toast.on&&po.toast.n>przed.toast.n&&await p.evaluate(()=>__T.cofnij())){await tel.krok(p);const bez=x=>/^(save(Food|Portion)|etyAdd)$/.test(ost.a||'')?bezProduktow(x):x,z2=sens(await tel.czytaj(p)); // własny produkt zostaje na liście, cofa się tylko wpis
         if(bez(bezId(z2))!==bez(bezId(z0)))await zglos(p,o,'cofnij',ekran,sig,`po „${po.toast.txt.slice(0,50)}” różni się: ${roznica(z0,z2)}`,[...opisy,'„Cofnij”'])}
       if(para){licz.pary++;await tel.zamknij(p);p=await tel.otworz(o);await dojdz(p,w.kroki.slice(0,-1));const r2=await zrob(p,{...ost,razy:2}),v2=await wyglad(p),a=bezId(z1||sens(JSON.parse(po.zapis))),b=bezId(sens(await tel.czytaj(p)));
         if(!r2||r2.zaslania)urwane.push(`${o.id}: dwa szybkie stuknięcia w ${nazwa(ost)}: ${r2?'na wierzchu jest '+r2.zaslania:'zniknęło'}`);else if(a!==b||v!==v2||p.bledy.length)await zglos(p,o,'dwa-razy',ekran,sig,`${nazwa(ost)}: ${r.inne?`po pierwszym stuknięciu pod palcem jest ${r.nazwa}, a drugie go włącza`:'drugie stuknięcie cofa pierwsze'}. ${p.bledy[0]||(a!==b?roznica(a,b):v+' → '+v2)}`,[...opisy.slice(0,-1),`dwa szybkie stuknięcia w ${nazwa(ost)}`])}

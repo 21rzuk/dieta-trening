@@ -50,3 +50,8 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 1684.9 zdarzenia ikona, powrót po końcu, pasek [{"t":0.07,"co":"dźwięk","st":"running","koniec":0.43,"stk":"running"},{"t":3.97,"co":"nie widać"},{"t":41.11,"co":"widać"}]
 1684.9 WYNIK ikona | powrót po końcu, pasek | {"sygnaly":[[0.07,"running",0.43]],"wyjscie":[3.97],"powrot":[41.11],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[42.15,"+0:42"],[43.14,"+0:43"],[44.16,"+0:44"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 1692.1 WYNIK potem | ikona, powrót po końcu, pasek: dźwięki po następnym ptaszku | []
+1771.0 przesunięcie strony [0,62]
+1869.2 zegar dźwięku przez 1 s ["running",1]
+1869.2 zdarzenia Safari, na ekranie, zegar na cały ekran [{"t":0.36,"co":"dźwięk","st":"running","koniec":0.71,"stk":"running"}]
+1869.2 WYNIK Safari | na ekranie, zegar | {"sygnaly":[[0.36,"running",0.71]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.72,"0:59"],[-57.7,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+1876.0 WYNIK potem | Safari, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []

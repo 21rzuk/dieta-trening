@@ -231,17 +231,17 @@ function zHist0(name,lo,hi,all){ // cel z odhaczonych serii
   if(old(L)){const t=lighter(L),B=ss.slice(0,8).find(s=>s.why==='przerwa'); // kolejna przerwa: nie niżej niż ciężar zrobiony po poprzedniej
     return{...(B&&!B.miss&&B.w>t.w&&B.w<=L.w&&(Date.now()-pd(L.date))/864e5<=120?{w:B.w,r:B.w<L.w?lo:Math.min(lo,L.r)}:t),why:'przerwa',...base}}
   const lz=i=>{while(ss[i]&&ss[i].why==='znowu')i++;return!!ss[i]&&ss[i].why==='lzej'}; // trening należy do lżejszego tygodnia: on sam albo jego powtórka
-  const wroc=(P,again)=>({w:again&&P.w>step&&!bigStep(name,P.w,step)?P.w-step:P.w,r:Math.min(Math.max(P.r,lo-2,1),hi),why:'powrot'});
-  if(lz(0)&&!L.zs&&!(L.miss&&L.r<L.tr)){const P=ss.find((s,i)=>!lz(i))||L,again=ss.slice(1,8).some(s=>s.why==='lzej'); // po lżejszym tygodniu: powrót do ciężaru sprzed niego; gdy i lżejszy nie wyszedł, ten sam lżejszy cel jeszcze raz, a po nim powrót o krok niżej
-    const t=wroc(P,again);if(L.w<=t.w)return{...t,...base}} // kto na lżejszym wziął więcej niż ten powrót, idzie dalej od tego, co zrobił
+  const wroc=(again,P=ss.find((s,i)=>!lz(i))||L)=>({w:again&&P.w>step&&!bigStep(name,P.w,step)?P.w-step:P.w,r:Math.min(Math.max(P.r,lo-2,1),hi),why:'powrot'});
+  if(lz(0)&&!L.zs&&!(L.miss&&L.r<L.tr)){const t=wroc(ss.slice(1,8).some(s=>s.why==='lzej')); // po lżejszym tygodniu: powrót do ciężaru sprzed niego; gdy i lżejszy nie wyszedł, ten sam lżejszy cel jeszcze raz, a po nim powrót o krok niżej
+    if(L.w<=t.w)return{...t,...base}} // kto na lżejszym wziął więcej niż ten powrót, idzie dalej od tego, co zrobił
   if(L.why==='poprz'&&!L.zs&&!hold&&!preg()&&hitT(L,L,o)){const P=ss.find((s,i)=>s.why!=='poprz'&&!lz(i)); // lżejszy trening po przerwie wyszedł: od razu dawny ciężar
     if(P&&!hitT(L,{tw:P.w,tr:Math.min(P.r,hi)},o))return{w:P.w,r:Math.min(P.r,hi),why:'zprz',...base}}
   const miss=(a,b)=>!a||a.why==='lzej'||a.why==='poprz'?false:a.zs?true:a.tr!=null?a.miss:!a.imp&&!!b&&!b.imp&&b.tr==null&&dziura(name,b.date,a.date)<14&&(t=>a.w<t.w||(a.w===t.w&&a.r<Math.min(t.r,b.r+1)))(adv({w:b.w,r:Math.min(b.r,hi)},lo,hi,step,rec,false,o,nw,name)); // bez zadanego celu porażką jest dopiero zastój; mniej kilogramów, niż chciała odbudowa, to nie porażka, bo nikt o nie nie prosił
-  if(miss(ss[0],ss[1])&&miss(ss[1],ss[2]))return main?{...lighter(L),why:'lzej',po:wroc(L,ss.slice(0,7).some(s=>s.why==='lzej')),...base}:{w:L.w,r:Math.min(L.r,hi),why:'jakost',...base}; // pomocnicze (małe mięśnie): bez lżejszego tygodnia, cel to ostatni wynik
+  if(miss(ss[0],ss[1])&&miss(ss[1],ss[2]))return main?{...lighter(L),why:'lzej',po:wroc(ss.slice(0,7).some(s=>s.why==='lzej')),...base}:{w:L.w,r:Math.min(L.r,hi),why:'jakost',...base}; // pomocnicze (małe mięśnie): bez lżejszego tygodnia, cel to ostatni wynik
   // w ciąży i przy „Trzymaj ciężar” bez automatycznego dokładania ciężaru (dział treningowy i żywieniowy, 20 i 21 gru)
   const keep=t=>stoi&&t.w>L.w?{w:L.w,r:Math.min(Math.max(L.r,lo),hi),why:hold?'trzymaj':'ciaza'}:t;
-  if(L.miss)return{...keep(L.why==='nowy'?{w:L.tw,r:1,why:'nowy'}:{w:L.tw,r:L.tr,why:'znowu'}),...(lz(0)&&{po:wroc(ss.find((s,i)=>!lz(i))||L,true)}),...base}; // cel nie wyszedł: ten sam cel jeszcze raz
-  if(L.zs)return{...keep({w:L.w,r:Math.min(L.r,hi)}),why:'znowu',...(lz(0)&&{po:wroc(ss.find((s,i)=>!lz(i))||L,true)}),...base}; // zabrakło sił, a celu jeszcze nie było
+  if(L.miss)return{...keep(L.why==='nowy'?{w:L.tw,r:1,why:'nowy'}:{w:L.tw,r:L.tr,why:'znowu'}),...(lz(0)&&{po:wroc(true)}),...base}; // cel nie wyszedł: ten sam cel jeszcze raz
+  if(L.zs)return{...keep({w:L.w,r:Math.min(L.r,hi)}),why:'znowu',...(lz(0)&&{po:wroc(true)}),...base}; // zabrakło sił, a celu jeszcze nie było
   return{...keep(adv({w:L.w,r:Math.min(L.r,hi)},lo,hi,step,rec,reb&&!hold,o,nw,name)),...base}; // „Trzymaj ciężar”: zamiast odbudowy kilogramami rosną powtórzenia; w ciąży cel poniżej dawnej formy po prostu stoi
 }
 export function plan12(name,lo,hi){ // rozpiska na 12 tygodni; po nowym ciężarze „ile dasz radę” wynik jest nieznany, więc dalej tylko ten ciężar ('dalej', r 0)

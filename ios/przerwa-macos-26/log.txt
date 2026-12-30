@@ -61,3 +61,7 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 3012.1 zdarzenia Safari, na ekranie, zegar na cały ekran [{"t":0.04,"co":"dźwięk","st":"running","koniec":0.39,"stk":"running"}]
 3012.1 WYNIK Safari | na ekranie, zegar | {"sygnaly":[[0.04,"running",0.39]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":1,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.18,"0:59"],[-57.18,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 3018.8 WYNIK potem | Safari, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []
+3093.1 zegar dźwięku przez 1 s null
+3093.2 zdarzenia Safari, na ekranie, pasek [{"t":0.3,"co":"dźwięk","st":"running","koniec":0.65,"stk":"running"}]
+3093.2 WYNIK Safari | na ekranie, pasek | {"sygnaly":[[0.3,"running",0.65]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.92,"0:59"],[-57.92,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+3100.0 WYNIK potem | Safari, na ekranie, pasek: dźwięki po następnym ptaszku | []

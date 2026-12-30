@@ -1,16 +1,17 @@
 // Tester Szlifu: zwiedza wszystkie ekrany, robi codzienne rzeczy z zegarkiem, klika na oślep jako pięć osób i liczy błędy oraz niewygody. Niczego nie trzeba wcześniej uruchamiać.
 //   node tests/tester                     raport w tests/tester/wynik/raport.html, porównany z ostatni.json
 //   node tests/tester --zapisz            zapamiętuje wynik jako punkt odniesienia
-//   node tests/tester --tylko=zadania     część: ekrany, zadania, dwa-razy, pola, losowo, zapis (można kilka po przecinku; --dwa to samo co --tylko=ekrany)
+//   node tests/tester --tylko=zadania     część: ekrany, zadania, dwa-razy, pola, losowo, zapis, miesiac (można kilka po przecinku; --dwa to samo co --tylko=ekrany)
 //   node tests/tester --folder=/inna/wersja   albo --url=http://localhost:8123/   bada inną wersję niż ta obok
 //   --razem=folder1,folder2   składa wyniki części puszczonych osobno (OUT każdej z nich) w jeden raport; z --zapisz także w punkt odniesienia
 //   --po=folder   zwiedzanie następnych osób: tylko to, czego nie sprawdziła część z tego folderu (OUT osoby „wszystko”); z --tylko=pola od razu złe liczby w polach, które ona znalazła
+//   --tylko=miesiac --dni=28 --osoba=dieta   cztery tygodnie życia dzień po dniu (miesiac.js), z --ziarno=2 inne
 //   --start=en/  wersja angielska;  --osoba=nauka,zakupy  tylko te osoby w zwiedzaniu ekranów i w losowym klikaniu
 //   --poziom=3  zwiedza tylko to, do czego dochodzi się w tylu stuknięciach;  --lekko  sama mapa ekranów i przycisków, bez sprawdzania (do porównania dwóch wersji: mozna.js);  --mala  z dwudziestą częścią dużej bazy produktów, dwa razy szybciej
 //   --bez-szukania  gdy znane drogi do zadania nie działają, od razu mówi, że się nie udało, zamiast przez trzy minuty szukać nowej
 //   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --tekst=23  „Większy tekst” z iPhone'a (17 to zwykły);  --ekran=320x568  wszyscy na takim telefonie (tyle ma iPhone SE z powiększonym ekranem);  --rowno=3  mniej naraz na słabszym komputerze;  --czas=150  po tylu sekundach zwiedzanie kończy się raportem z tego, co zdążyło;  OUT=folder  gdzie raport
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. Czas aplikacji stoi (zegar.js), więc to samo ziarno daje tę samą drogę klikania.
-const fs=require('fs'),path=require('path'),osoby=require('./osoby'),telefon=require('./telefon'),ekrany=require('./ekrany'),zadania=require('./zadania'),pliki=require('./pliki'),raport=require('./raport'),{sens,roznica,bezId,zleDane,bezProduktow}=require('./dane');
+const fs=require('fs'),path=require('path'),osoby=require('./osoby'),telefon=require('./telefon'),ekrany=require('./ekrany'),zadania=require('./zadania'),pliki=require('./pliki'),raport=require('./raport'),miesiac=require('./miesiac'),{sens,roznica,bezId,zleDane,bezProduktow}=require('./dane');
 const arg=(n,d)=>{const a=process.argv.find(x=>x.startsWith('--'+n+'='));return a?a.slice(n.length+3):d};
 const KROKI=+arg('kroki',450),ROWNO=+arg('rowno',6),ZIARNO=+arg('ziarno',1),CZESCI=arg('tylko',process.argv.includes('--dwa')?'ekrany':'').split(',').filter(Boolean),robi=x=>!CZESCI.length||CZESCI.includes(x);
 const OUT=process.env.OUT||path.join(__dirname,'wynik'),BAZA=path.join(__dirname,'ostatni.json'),NOW=+new Date(arg('dzien','2026-12-21')+'T18:00:00'),RAZEM=arg('razem',''),dzien=now=>n=>{const d=new Date(now);d.setDate(d.getDate()+n);return osoby.iso(d)};
@@ -22,6 +23,8 @@ const REGULY={
   'pusty-ekran':['blad','Aplikacja nie startuje, pusty ekran'],'bez-internetu':['blad','Bez internetu aplikacja się nie otworzy'],
   'wyjscie':['blad','Aplikacja znika z ekranu'],
   'przewija-sie-w-bok':['blad','Strona ucieka w bok'],
+  'inny-dzien':['blad','Wpis trafia do innego dnia'],'stary-dzien':['blad','Na ekranie stoi nie ten dzień'],'zly-posilek':['blad','Wpis trafia do innego posiłku'],'nie-zapisane':['blad','Stuknięte, a w zapisie tego nie ma'],'sama-zmiana':['blad','Wpisy zmieniają się, gdy nikt nic nie robi'],
+  'inna-liczba':['blad','Zapisało się co innego, niż stało na przycisku'],'inne-kalorie':['blad','Na przycisku inne kalorie niż w zapisie'],'kolko':['blad','Kółko na Diecie nie zgadza się z listą'],'dawny-trening':['blad','Zmienia się dawny trening'],'dwa-treningi':['blad','Trwają dwa treningi naraz'],
   'zasada':['blad','Złamana zasada, ustalona przy wcześniejszym zgłoszeniu'],'dwa-razy':['blad','Szybkie podwójne stuknięcie włącza coś, czego nikt nie wybrał'],'martwe':['niewygoda','Stuknięcie nic nie robi'],'zasloniete':['niewygoda','Przycisk zasłonięty przez coś innego'],'absurd':['niewygoda','Aplikacja przyjmuje absurdalną liczbę bez pytania'],'wolno':['niewygoda','Reakcja wolniejsza niż 0,4 s'],
   'pod-komunikatem':['niewygoda','Stuknięcie w komunikat wpisuje to, co jest pod nim'],
   'komunikat-zaslania':['niewygoda','Komunikat leży na przycisku, którego nie da się spod niego wysunąć'],
@@ -141,11 +144,16 @@ async function uszkodzone(){const D=dzien(NOW),Z=[['urwany plik zapisu','{"days"
     for(const t of await p.evaluate(()=>[...document.querySelectorAll('#nav [data-t]')].map(x=>x.dataset.t))){await p.evaluate(t=>{const b=document.querySelector(`#nav [data-t="${t}"]`);if(b)b.click()},t);await tel.krok(p,100)}e.push(...p.bledy);
     if(e.length||!await p.evaluate(()=>__T.jest()))await zglos(p,o,'pusty-ekran','Start: '+nazwa,'uszkodzony zapis','jeden niepełny wpis w kopii i nic się nie pokazuje. Aplikacja sama takich wpisów nie tworzy, ale kopia poprawiona ręcznie albo z innego programu może je mieć',['Otwórz aplikację z zapisem: '+nazwa+' ('+e[0]+')']);await tel.zamknij(p)})))}
 
+// ---- Cztery tygodnie życia dzień po dniu: telefon wraca z kieszeni zamiast otwierać się od nowa, wieczorem zostaje byle jaki ekran, a po każdej rzeczy zgadza się zapis (miesiac.js). Zaczyna tydzień przed --dzien, więc zwykle są w nich święta ----
+const ZYJE=['wszystko','dieta','nowa'],MIES=[];
+async function zycie(){const T0=new Date(NOW);T0.setDate(T0.getDate()-7);T0.setHours(7,0,0,0);const kto=arg('osoba','')&&CZESCI.includes('miesiac')?arg('osoba','').split(','):ZYJE;
+  await Promise.all(osoby(+T0).filter(o=>kto.includes(o.id)).map(o=>rob(async()=>{const w=await miesiac({tel,osoba:o,dni:+arg('dni',28),ziarno:ZIARNO,zglos});MIES.push({...w,bledy:w.bledy.length});console.log(`Dzień po dniu, ${w.osoba}: dni ${w.dni}, wpisane rzeczy ${w.rzeczy}, treningi ${w.treningi}, stuknięcia ${w.stukniec}`+(process.argv.includes('-v')?'. '+Object.entries(w.licz).map(([k,v])=>k+' '+v).join(', '):''))})))}
+
 // ---- Wynik jednego przebiegu albo kilku scalonych (--razem=folder1,folder2): porównanie z punktem odniesienia, raport i wydruk ----
-const WSZYSTKO=['ekrany','pola','zadania','dwa-razy','losowo','zapis'],suma=(L,f)=>L.reduce((a,x)=>a+f(x),0),zbior=(L,f)=>[...new Set(L.flatMap(f))];
+const WSZYSTKO=['ekrany','pola','zadania','dwa-razy','losowo','zapis','miesiac'],suma=(L,f)=>L.reduce((a,x)=>a+f(x),0),zbior=(L,f)=>[...new Set(L.flatMap(f))];
 function scal(L){if(new Set(L.map(c=>c.wersja)).size>1)throw new Error('To są wyniki różnych wersji: '+L.map(c=>c.wersja).join(', '));const M=new Map(),mapa={},czasy=new Map(L.flatMap(c=>c.czasy).map(c=>[c.id,c]));
   for(const c of L){for(const z of c.lista){const x=M.get(z.key);if(x){x.ile+=z.ile;for(const k of['ekrany','osoby'])x[k]=zbior([x,z],y=>y[k])}else M.set(z.key,z)}for(const[k,e]of Object.entries(c.mapa))mapa[k]=mapa[k]?{...mapa[k],co:zbior([mapa[k],e],x=>x.co)}:e}
-  return{...L[0],mapa,lista:[...M.values()],czasy:[...czasy.values()],osoby:L.flatMap(c=>c.osoby),urwane:L.flatMap(c=>c.urwane),...Object.fromEntries(['akcje','losowych','sekundy','otwarc'].map(k=>[k,suma(L,c=>c[k])])),...Object.fromEntries(['czesci','ekrany','istnieje','byly','bezWpisu'].map(k=>[k,zbior(L,c=>c[k])]))}}
+  return{...L[0],mapa,lista:[...M.values()],czasy:[...czasy.values()],osoby:L.flatMap(c=>c.osoby),miesiac:L.flatMap(c=>c.miesiac||[]),urwane:L.flatMap(c=>c.urwane),...Object.fromEntries(['akcje','losowych','sekundy','otwarc'].map(k=>[k,suma(L,c=>c[k])])),...Object.fromEntries(['czesci','ekrany','istnieje','byly','bezWpisu'].map(k=>[k,zbior(L,c=>c[k])]))}}
 function koniec(c){fs.mkdirSync(OUT,{recursive:true});if(!RAZEM)fs.writeFileSync(path.join(OUT,'czesc.json'),JSON.stringify(c)); // z tego składa się wynik kilku części
   const baza=fs.existsSync(BAZA)?JSON.parse(fs.readFileSync(BAZA,'utf8')):null,R=['blad','niewygoda','drobiazg'],lista=c.lista.filter(z=>z.regula!=='wolno'||z.ile>2); // jedno zacięcie to zwykle komputer testowy, nie aplikacja
   for(const x of c.czasy){x.bylo=baza&&baza.czasy[x.id];if(x.ok&&x.bylo!=null&&x.razem>x.bylo)lista.push({key:'dluzej-niz-bylo|'+x.id,regula:'dluzej-niz-bylo',rodzaj:'niewygoda',el:x.id,opis:`${x.nazwa}: ${x.razem}, było ${x.bylo}`,ekrany:['Zadanie'],osoby:[],ile:1,kroki:[],zrzut:''})}
@@ -153,7 +161,7 @@ function koniec(c){fs.mkdirSync(OUT,{recursive:true});if(!RAZEM)fs.writeFileSync
   const calosc=WSZYSTKO.every(x=>c.czesci.includes(x)||c.czesci.some(y=>y.startsWith(x+':')&&y.includes('wszystko'))),jest=new Set(lista.map(z=>z.key)),zniklo=baza&&calosc?baza.klucze.filter(k=>!jest.has(k)):[],ile=r=>lista.filter(z=>z.rodzaj===r).length;
   // co zniknęło i co doszło od punktu odniesienia: ekrany i przyciski, niezależnie od tego, gdzie teraz stoją
   const E=Object.entries(c.mapa),teraz=zbior(E,([,e])=>e.co).sort(),bE=baza&&baza.ekrany||{},bA=zbior(Object.values(bE),x=>x),roz=(a,b)=>a.filter(x=>!b.includes(x)),ekr=E.map(([k])=>k),zmiany=E.length&&bA.length?{ekranyZniknely:roz(Object.keys(bE),ekr),ekranyDoszly:roz(ekr,Object.keys(bE)),przyciskiZniknely:roz(bA,teraz),przyciskiDoszly:roz(teraz,bA)}:null;
-  const nieznane=roz(c.istnieje,c.byly).sort(),w={wersja:c.wersja,ziarno:c.ziarno,czesci:c.czesci,akcje:c.akcje,ekranow:c.ekrany.length,sekundy:c.sekundy,otwarc:c.otwarc,liczby:{blad:ile('blad'),niewygoda:ile('niewygoda'),drobiazg:ile('drobiazg')},baza:baza&&{wersja:baza.wersja,liczby:baza.liczby},zniklo,zmiany,istnieje:c.istnieje.length,nieznane,osoby:c.osoby,czasy:c.czasy,ekrany:[...c.ekrany].sort(),mapa:c.mapa,lista};
+  const nieznane=roz(c.istnieje,c.byly).sort(),w={wersja:c.wersja,ziarno:c.ziarno,czesci:c.czesci,akcje:c.akcje,ekranow:c.ekrany.length,sekundy:c.sekundy,otwarc:c.otwarc,liczby:{blad:ile('blad'),niewygoda:ile('niewygoda'),drobiazg:ile('drobiazg')},baza:baza&&{wersja:baza.wersja,liczby:baza.liczby},zniklo,zmiany,istnieje:c.istnieje.length,nieznane,osoby:c.osoby,miesiac:c.miesiac||[],czasy:c.czasy,ekrany:[...c.ekrany].sort(),mapa:c.mapa,lista};
   fs.writeFileSync(path.join(OUT,'wynik.json'),JSON.stringify({...w,lista:lista.map(({zrzut,...z})=>z)},null,1));fs.writeFileSync(path.join(OUT,'raport.html'),raport(w,REGULY));
   if(process.argv.includes('--zapisz')){if(!calosc)console.log('Punkt odniesienia bez zmian: do --zapisz potrzebny jest cały przebieg albo wszystkie części naraz w --razem.');
     else fs.writeFileSync(BAZA,JSON.stringify({wersja:c.wersja,liczby:w.liczby,czasy:Object.fromEntries(c.czasy.map(x=>[x.id,x.razem])),klucze:lista.filter(z=>z.regula!=='dluzej-niz-bylo').map(z=>z.key).sort(),ekrany:Object.fromEntries(E.sort(([a],[b])=>a<b?-1:1).map(([k,e])=>[k,[...e.co].sort()]))},null,1)+'\n')}
@@ -178,11 +186,11 @@ else (async()=>{
   await Promise.all([
     robi('ekrany')||robi('pola')?(async()=>{const T=arg('osoba',robi('ekrany')?'':'wszystko').split(',').filter(Boolean),z=id=>!T.length||T.includes(id);if(z('wszystko')&&(!po||robi('ekrany')))dolacz(await E.zwiedzaj(kto('wszystko'),{juz,glebokosc}));
       await Promise.all(O.filter(o=>o.id!=='wszystko'&&(o.tylko==='ekrany'||T.length||/^(nowa|balagan)$/.test(o.id))&&z(o.id)).map(async o=>dolacz(await E.zwiedzaj(o,{juz:kopia(juz),glebokosc}))));if(robi('pola'))await E.pomylki()})():0,
-    robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('dwa-razy')?dwaRazy(O):0,robi('zapis')?uszkodzone():0,
+    robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('dwa-razy')?dwaRazy(O):0,robi('zapis')?uszkodzone():0,robi('miesiac')&&!tel.en?zycie():0,
     ...(robi('losowo')?O.filter(o=>!o.tylko).map((o,nr)=>arg('osoba','')&&!arg('osoba','').split(',').includes(o.id)?0:klikaj(o,nr)):[])]); // --osoba zostawia tę samą drogę, tylko bez pozostałych osób
   const kod=mapa.size?tel.kod:'';await tel.stop();
   // przyciski z kodu, których nikt nie zobaczył: tego tester nie sprawdził i trzeba dopisać osobę albo tekst do pola
   const istnieje=[...new Set([...kod.replace(/<label[^>]*>/g,'').matchAll(/data-a=\\?"([A-Za-z]\w*)\\?"/g)].map(m=>m[1]))];
-  koniec({wersja:tel.wersja,ziarno:ZIARNO,czesci:CZESCI.length?arg('osoba','')?CZESCI.map(x=>x==='ekrany'?x+':'+arg('osoba',''):x):CZESCI:WSZYSTKO,akcje:akcje+E.licz.przyciski,losowych:akcje,sekundy:s(),otwarc:tel.otwarc,osoby:podsumowanie,czasy,ekrany:[...new Set([...widziane.keys(),...mapa.keys()])],
+  koniec({wersja:tel.wersja,ziarno:ZIARNO,czesci:CZESCI.length?arg('osoba','')?CZESCI.map(x=>/^(ekrany|miesiac)$/.test(x)?x+':'+arg('osoba',''):x):CZESCI:WSZYSTKO,akcje:akcje+E.licz.przyciski,losowych:akcje,sekundy:s(),otwarc:tel.otwarc,osoby:podsumowanie,miesiac:MIES,czasy,ekrany:[...new Set([...widziane.keys(),...mapa.keys()])],
     mapa:Object.fromEntries([...mapa].map(([k,e])=>[k,{...e,co:[...e.co]}])),istnieje,byly:[...new Set([...[...mapa.values()].flatMap(e=>[...e.co]).map(k=>k.split(' ')[0]),...losowe,...E.POMIN])],bezWpisu:[...E.bezWpisu],urwane:E.urwane,lista:[...znalezione.values()],juz:[...juz].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:[...v.t]}]),pola:[...E.pola].map(([k,x])=>[k,{...x,o:x.o.id}])});
 })().catch(e=>{console.error(e);process.exit(2)});

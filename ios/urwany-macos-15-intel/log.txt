@@ -20,3 +20,5 @@
 905.9 WYNIK HTTP/1.1, max-age, ucięty, z pobraniem na nowo | serwer | ["strona 23.0","cele urwany 25.2","cele urwany 30.3","strona 31.1","cele urwany 32.9","cele cały 36.0","strona 36.8","cele cały 38.8","strona 40.1","strona 41.2","cele cały 43.0"]
 1061.0 WYNIK HTTP/2, reset pliku, drugi raz | MARTWE | {"blad":"Error: strona milczy"}
 1061.0 WYNIK HTTP/2, reset pliku, drugi raz | serwer | ["strona 25.6 h2.0","cele urwany 27.6","strona 30.7 h2.0","strona 33.1 h2.0","strona 34.5 h2.0","strona 35.7 h2.0","strona 37.5 h2.0","strona 39.8 h2.0"]
+1154.6 WYNIK HTTP/2, pada połączenie, drugi raz | MARTWE | {"blad":"Error: strona milczy"}
+1154.6 WYNIK HTTP/2, pada połączenie, drugi raz | serwer | ["strona 20.4 h2.0","cele urwany 21.9","strona 23.8 h2.0","strona 26.7 h2.0","strona 28.7 h2.0","strona 30.6 h2.0","strona 32.2 h2.0","strona 34.5 h2.0"]

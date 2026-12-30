@@ -15,3 +15,6 @@
 758.5 WYNIK HTTP/2, reset core/cele.js, 3 razy | OTWARTE po 107 s | {"wczytan":2,"szPon":"1","ver":"1.60.0","bledy":[]}
 758.5 WYNIK HTTP/2, reset core/cele.js, 3 razy | serwer | ["strona 64.0 h2.0","cele urwany 72.7","cele urwany 81.3","cele urwany 83.8","cele cały 86.4","strona 86.5 h2.0","cele cały 91.3"]
 758.5 WYNIK HTTP/2, reset core/cele.js, 3 razy | urwanych pobrań | 5
+846.9 WYNIK HTTP/2, zerwane połączenie, drugi raz | OTWARTE po 55 s | {"wczytan":2,"szPon":"1","ver":"1.60.0","bledy":[]}
+846.9 WYNIK HTTP/2, zerwane połączenie, drugi raz | serwer | ["strona 36.7 h2.0","cele urwany 41.2","cele urwany 46.8","cele urwany 49.4","cele cały 52.1","strona 52.3 h2.0","cele cały 53.6"]
+846.9 WYNIK HTTP/2, zerwane połączenie, drugi raz | urwanych pobrań | 5

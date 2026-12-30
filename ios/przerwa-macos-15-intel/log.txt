@@ -40,3 +40,9 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 2627.3 zdarzenia ikona, powrót przed końcem, pasek [{"t":-3.07,"co":"nie widać"},{"t":1.39,"co":"dźwięk","st":"running","koniec":26.23,"stk":"running"},{"t":1.76,"co":"stan dźwięku","st":"interrupted"},{"t":25.75,"co":"widać"},{"t":25.86,"co":"stan dźwięku","st":"running"}]
 2627.3 WYNIK ikona | powrót przed końcem, pasek | {"sygnaly":[[1.39,"running",26.23]],"wyjscie":[-3.07],"powrot":[25.75],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[26.28,"+0:26"],[27.24,"+0:27"],[28.26,"+0:28"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 2634.0 WYNIK potem | ikona, powrót przed końcem, pasek: dźwięki po następnym ptaszku | []
+2733.9 napisy ekran początkowy 12:20@73,34 | Maps@108,267 | Wed@61,306 | 30@62,329 | Calendar@63,366 | Maps@61,467 | WEDNESDAY@265,115 | 30@249,139 | No Events Today@287,200 | Calendar@294,267 | Photos@154,367 | Reminders@247,367 | News@340,367 | Health@155,467 | Wallet@248,467 | Settings@340,468 | Q Search@201,718
+2745.1 napisy ekran początkowy 12:20@73,34 | Fitness@63,166 | Watch@154,167 | Contacts@247,166 | Preview@63,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,167 | Host@339,267
+2753.2 zegar dźwięku przez 1 s null
+2753.2 zdarzenia ikona, powrót po końcu, pasek [{"t":0.09,"co":"dźwięk","st":"running","koniec":0.46,"stk":"running"},{"t":2.36,"co":"nie widać"},{"t":46.63,"co":"widać"}]
+2753.2 WYNIK ikona | powrót po końcu, pasek | {"sygnaly":[[0.09,"running",0.46]],"wyjscie":[2.36],"powrot":[46.63],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[46.74,"+0:46"],[47.37,"+0:47"],[48.4,"+0:48"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+2760.0 WYNIK potem | ikona, powrót po końcu, pasek: dźwięki po następnym ptaszku | []

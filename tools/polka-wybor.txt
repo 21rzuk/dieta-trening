@@ -96,6 +96,8 @@ Sos tatarski|15|^sos tatarsk
 Majonez lekki|15|^majonez (lekki|light)
 Majonez light|15|^majonez (lekki|light)
 Chrzan tarty|10|^chrzan( tarty| delikatesowy| klasyczny| wiejski)*$
+Sałatka szwedzka|100|^salatka szwedz
+Sałatka obiadowa|100|^salatka obiadow
 # --- napoje
 Woda smakowa|500|^woda .*(smak|cytryn|trusk|malin|nut)|^zywiec zdroj.*(smak|nut)
 Sok marchwiowy|250|^sok (100% )?(z )?march|^march\w* sok|^sok marchwio

@@ -22,3 +22,19 @@
 1061.0 WYNIK HTTP/2, reset pliku, drugi raz | serwer | ["strona 25.6 h2.0","cele urwany 27.6","strona 30.7 h2.0","strona 33.1 h2.0","strona 34.5 h2.0","strona 35.7 h2.0","strona 37.5 h2.0","strona 39.8 h2.0"]
 1154.6 WYNIK HTTP/2, pada połączenie, drugi raz | MARTWE | {"blad":"Error: strona milczy"}
 1154.6 WYNIK HTTP/2, pada połączenie, drugi raz | serwer | ["strona 20.4 h2.0","cele urwany 21.9","strona 23.8 h2.0","strona 26.7 h2.0","strona 28.7 h2.0","strona 30.6 h2.0","strona 32.2 h2.0","strona 34.5 h2.0"]
+1159.7 RAZEM
+HTTP/2, reset pliku | całość | PRZERWANE openurl nie działa
+HTTP/2, pada połączenie | MARTWE | {"blad":"Error: strona milczy"}
+HTTP/2, pada połączenie | serwer | ["strona 107.2 h2.0","cele urwany 118.6","strona 123.9 h2.0","strona 135.3 h2.0","strona 143.1 h2.0","strona 149.5 h2.0","strona 154.9 h2.0","strona 161.3 h2.0"]
+HTTP/1.1, max-age, ucięty | MARTWE | {"blad":"Error: strona milczy"}
+HTTP/1.1, max-age, ucięty | serwer | ["strona 35.5","cele urwany 43.4","strona 46.7","strona 49.9","strona 54.8","strona 56.4","strona 59.1","strona 60.6"]
+HTTP/1.1, no-store, ucięty | MARTWE | {"blad":"Error: strona milczy"}
+HTTP/1.1, no-store, ucięty | serwer | ["strona 22.5","cele urwany 24.6","strona 26.6","strona 28.4","strona 31.0","strona 32.1","strona 33.5","strona 35.2"]
+HTTP/2, reset pliku, z pobraniem na nowo | OTWARTE po 47 s | {"wczytan":3,"szPon":"2","ver":"1.58.0","bledy":[]}
+HTTP/2, reset pliku, z pobraniem na nowo | serwer | ["strona 28.3 h2.0","cele urwany 30.2","cele urwany 37.5","strona 38.2 h2.0","cele urwany 39.3","cele cały 42.4","strona 43.7 h2.0","cele cały 44.8"]
+HTTP/1.1, max-age, ucięty, z pobraniem na nowo | MARTWE | {"blad":"Error: strona milczy"}
+HTTP/1.1, max-age, ucięty, z pobraniem na nowo | serwer | ["strona 23.0","cele urwany 25.2","cele urwany 30.3","strona 31.1","cele urwany 32.9","cele cały 36.0","strona 36.8","cele cały 38.8","strona 40.1","strona 41.2","cele cały 43.0"]
+HTTP/2, reset pliku, drugi raz | MARTWE | {"blad":"Error: strona milczy"}
+HTTP/2, reset pliku, drugi raz | serwer | ["strona 25.6 h2.0","cele urwany 27.6","strona 30.7 h2.0","strona 33.1 h2.0","strona 34.5 h2.0","strona 35.7 h2.0","strona 37.5 h2.0","strona 39.8 h2.0"]
+HTTP/2, pada połączenie, drugi raz | MARTWE | {"blad":"Error: strona milczy"}
+HTTP/2, pada połączenie, drugi raz | serwer | ["strona 20.4 h2.0","cele urwany 21.9","strona 23.8 h2.0","strona 26.7 h2.0","strona 28.7 h2.0","strona 30.6 h2.0","strona 32.2 h2.0","strona 34.5 h2.0"]

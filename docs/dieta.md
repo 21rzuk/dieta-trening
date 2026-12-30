@@ -115,8 +115,15 @@ Ten sam posiłek ma dać ten sam wynik bez względu na to, jak ktoś go zapisał
 - `bezNumerow`: „1. ”, „2. ”, „3) ” po kolei to numery wierszy, a nie ilości („1) 2 jajka” dawało półtora jajka).
 - Tekst z końcem wiersza wklejony w jednowierszowe „Dodaj” otwiera duże pole „Powiedz, co było”. Samo pole sklejało wiersze i „jajka 3⏎chleb 2 kromki” dawało dwa jajka i trzy kromki. W „Zamień” i przy paragonie wklejanie zostaje zwykłe.
 - Data (`core/data.js`): „28.12”, „28.12.2026”, „2026-12-28”, „28 grudnia”, także z dniem tygodnia obok, mówi, do którego dnia idzie posiłek. „12.10 obiad” to godzina, „1/12 pizzy” to ułamek, „1.05 l” to miara. Data bez roku to najbliższy taki dzień, najwyżej dwa tygodnie naprzód.
-- Godzina: gdy w notatce są co najmniej dwie i nie ma nazw posiłków, śniadanie to rzecz najbliżej 8:30, obiad 14:00, kolacja 19:30, a reszta to przekąski (`poGodzinach` w `core/notka.js`). Jedna godzina niczego nie zmienia.
-- „Spaliłam na rowerze 400 kcal” i „rower 400 kcal” obok jedzenia to kalorie, których się nie zjadło.
+- Godzina: gdy w notatce są co najmniej dwie i nie ma nazw posiłków, śniadanie to pierwsza rzecz od 5:30, która nie jest samą kawą, obiad i kolacja to rzeczy najbliżej zwykłej pory (13:00–16:30 i 19:00–20:00), ale nie samo jabłko, gdy jest coś więcej, a reszta to przekąski (`poGodzinach` w `core/notka.js`). Jedna godzina niczego nie zmienia.
+- „Spaliłam na rowerze 400 kcal” i „rower 400 kcal” obok jedzenia to kalorie, których się nie zjadło. „Po treningu 500 kcal” i „na siłowni 250 kcal baton” to jedzenie.
+- Skróty z jadłospisów (`skroty` w `core/notka.js`): „2 łyż. oliwy”, „3 szt. jajek”, „1 por. zupy”, „0,5 szkl. ryżu”, „chleb żyt.”. Wcześniej kropka urywała miarę: dwie łyżki oliwy miały 88 kcal zamiast 248, a „por.” dodawał pora. Rozwija je też szukanie jednej rzeczy (`rawQ`), a kropka, która kończy zdanie, dalej je kończy („ryż 100 g. Kurczak 150 g”).
+- „Ś:”, „O:”, „K:” i „Posiłek 1”, „Posiłek 2”, „Posiłek 3” to nazwy posiłków (`poLiterach`), „Rano”, „Południe” i „Wieczór” też. Dwa ponumerowane posiłki tracą tylko numer, bo nie wiadomo, które to z trzech.
+- Kropki prowadzące („owsianka......60 g”), nawias z kaloriami („schabowy (700 kcal)”) i kreska przed nimi („zupa krem - 300 kcal”) czytają się jak zwykły zapis. Kreska nie zostaje w nazwie.
+- „1 1/2 szklanki”, „1½ szklanki” i „2 i 1/2 kromki” to jedna liczba (`polt`). „Jajka 2 i 1/2 bułki” to dalej dwie rzeczy.
+- Słowa bez ogonków zakończone jak czasownik („zjadlem”) mijają się w ciszy tylko wtedy, gdy to znany czasownik: „karmelem” i „kisielem” to jedzenie i nie mogą zniknąć.
+
+Każda nowa reguła w tym miejscu potrafi zgubić zdanie, które stoi tuż obok („po treningu 500 kcal”). Zanim wejdzie, puść `node tests/tester/zdania.js /stara /nowa lista.txt --wszystko` na setce zdań napisanych obok reguły, a nie tylko na zdaniach, które ma poprawić.
 
 ## Sztuki
 

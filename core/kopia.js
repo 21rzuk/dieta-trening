@@ -3,7 +3,7 @@
    Dzień nie jest jednym wpisem, tylko listą, więc dwa telefony mogą mieć w nim różne rzeczy: śniadanie na starym, obiad na nowym. Zostaje jedno i drugie.
    Wyjątek: gdy nowszy jest dzień w telefonie i ma choć jedną rzecz wspólną z kopią, to ten sam dzień po poprawkach. Czego w nim nie ma, to ktoś usunął, więc nie wraca.
    Ustawienia: na telefonie bez wpisów decyduje kopia, choćby ktoś zdążył ustawić cel na powitanie. Gdzie indziej decydują nowsze, a z drugich dochodzi to, czego w nich nie ma. */
-import {DEF,KINDS,blank,fixS} from './state.js?v=1.58.0';
+import {DEF,KINDS,blank,fixS} from './state.js?v=1.59.0';
 const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),ma=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const META=['savedAt','backupAt','nagAt','settings'],CEL=['kcal','p','f','c','prof','band','pr','propNie'],CALE=['prof','tl','np']; // CALE: jedna decyzja, a nie spis
 const cel=s=>s.kcal>0||isO(s.prof)||!!s.propNie;

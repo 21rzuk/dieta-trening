@@ -117,7 +117,7 @@ ohp 45x8 45x7 45x6 |  |  | Wyciskanie żołnierskie (OHP): 45x8 45x7 45x6
 ławka 3 serie 80 na 8 |  |  | Wyciskanie sztangi na ławce: 80x8*3
 rozpiętki na bramie 15 kg na stronę 3 po 15, triceps z linkami 20 kg 4 po 12 |  |  | Rozpiętki na bramie: 15x15*3; Prostowanie ramion z linkami: 20x12*4
 podciaganie 10 8 8 wioslowanie hantlem 28kg 3x10 sciaganie waskie 50 12 12 10 |  |  | Podciąganie na drążku: -x10 -x8*2; Wiosłowanie hantlem: 28x10*3; Ściąganie drążka wąsko: 50x12*2 50x10
-ławka jak w planie tylko ostatnia 6 | A |  | Wyciskanie sztangi na ławce: plan i:-1,r:6
+ławka jak w planie tylko ostatnia 6 | A |  | Wyciskanie sztangi na ławce: plan i:-1,r:6,g:1
 przysiad 3 na 10 60 kilo wykroki 2 na 12 |  |  | Przysiad ze sztangą: 60x10*3; ?Wykroki z hantlami: -x12*2
 wiosło hantlem 30 kg 4 serie ściąganie 60 kg 3 serie |  |  | Wiosłowanie hantlem: 30x-*4; Ściąganie drążka wyciągu: 60x-*3
 triceps na wyciągu 3 po 15 na 20, wznosy 4 po 12 na 8 |  |  | Prostowanie ramion na wyciągu: 20x15*3; Wznosy bokiem: 8x12*4

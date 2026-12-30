@@ -117,7 +117,7 @@ await tap('[data-a=add][data-m="1"]');await tap('[data-a=newFood]');await p.fill
 
 // O aplikacji: podpis USDA
 const about=await p.evaluate(()=>import(document.querySelector('script[type=module]').src).then(()=>1));
-const ui=fs.readFileSync(path.join(__dirname,'..','ui','app.js'),'utf8');ok(/USDA FoodData Central/.test(ui)&&/CC0/.test(ui),'karta Źródła danych podpisuje USDA (CC0)');
+const ui=fs.readFileSync(path.join(__dirname,'..','ui','ustawienia.js'),'utf8');ok(/USDA FoodData Central/.test(ui)&&/CC0/.test(ui),'karta Źródła danych podpisuje USDA (CC0)');
 ok(!errs.length,'brak błędów w konsoli '+errs.join(' | '));
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0);
 })();

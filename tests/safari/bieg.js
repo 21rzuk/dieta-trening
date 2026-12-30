@@ -5,7 +5,7 @@ const fs=require('fs'),path=require('path'),http=require('http'),{spawn}=require
 const WIERSZE=fs.readFileSync(path.join(__dirname,'start.txt'),'utf8').split('\n').map(w=>w.replace(/#.*/,'').trim()).filter(Boolean),CO=WIERSZE.join(' ').split(/\s+/).filter(Boolean),[ja,ile]=arg('czesc','1/1').split('/').map(Number),NARAZ=+arg('naraz',3);
 // sekundy z Chrome'a, reszta to ok. 15: żeby części kończyły się razem
 const S={'proba-siec':200,'proba-siec:5':200,'proba-siec:5trwale':200,'bez-sieci':264,'pierwsze-slowo':134,niezrobione:95,walkthrough:90,kciuk:90,serie:75,powitanie:70,podpowiedz:63,aktualizacja:61,klocki:55,przesun:40,start:36,zakupy:32,stoper:30,stol:30,'ruch-arkusz':28},SAM=new Set(['proba-siec','proba-siec:5','proba-siec:5trwale','walkthrough','kciuk','aktualizacja','bez-sieci','zajeta-strona','pierwsze-slowo','start','paragon-zdjecie']); // SAM: same na maszynie, bo mierzą czas albo wyłączają internet
-const BEZSW=new Set(['walkthrough','etykieta']); // podstawiają odpowiedź bazy online, a w WebKicie Playwright nie widzi zapytań strony, którą obsługuje service worker
+const BEZSW=new Set(['walkthrough','etykieta','podsluch']); // podstawiają odpowiedź bazy online, a w WebKicie Playwright nie widzi zapytań strony, którą obsługuje service worker
 const TRWALE=new Set(['bez-sieci','aktualizacja']); // aktualizacja przerwana i dokończona: pamięć na dysku, jak w telefonie
 const wszystkie=()=>fs.readdirSync(path.join(R,'tests')).filter(f=>/\.js$/.test(f)&&!/^en-/.test(f)&&/chromium/.test(fs.readFileSync(path.join(R,'tests',f),'utf8'))).map(f=>f.slice(0,-3));
 const lista=(CO[0]==='wszystkie'?wszystkie().filter(t=>!CO.includes('-'+t)):CO),czesci=Array.from({length:ile},()=>({s:0,t:[]}));

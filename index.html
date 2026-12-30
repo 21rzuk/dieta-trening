@@ -157,7 +157,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;st
 nav button[aria-current=true]{color:#fff}nav button[aria-current=true]::after{content:"";position:absolute;left:50%;bottom:5px;width:22px;height:3px;margin-left:-11px;background:#fff}
 /* arkusz */
 #shade{position:fixed;inset:0;z-index:10;background:#000b;display:none;align-items:flex-end;justify-content:center}
-#shade.on{display:flex}
+#shade.on{display:flex}#shade>i{position:absolute;inset:0;z-index:-1;cursor:pointer} /* osobna warstwa pod arkuszem: starsze iPhone'y wysyłają kliknięcie tylko w coś z tym kursorem, a na całym #shade zmieniłby on też stuknięcia obok przycisków arkusza */
 @media(pointer:coarse){html:has(#shade.on){overflow:hidden}} /* arkusz, który mieści się cały na ekranie, oddaje na iPhonie palec stronie pod spodem, więc strona na ten czas stoi */
 #sheet{background:var(--bg);width:100%;max-width:560px;max-height:min(92dvh,calc(100dvh - var(--st) - var(--sx) - 6px));overflow-y:auto;border-radius:6px 6px 0 0;border-top:3px solid var(--edge);padding:8px 16px calc(20px + var(--sb));overscroll-behavior:contain}
 #sheet .top{display:flex;align-items:center;gap:8px;position:sticky;top:-8px;background:var(--bg);padding:10px 16px 8px;margin:-8px -16px 4px;z-index:1} /* na całą szerokość, żeby zakryć też cień kart */
@@ -512,7 +512,7 @@ try{const d=document.documentElement,nis=()=>{if(!navigator.standalone)return;co
 <div class="rest" id="upd" role="status" hidden><span>Nowa wersja gotowa</span><button data-a="upNow">Odśwież</button></div>
 <div class="rest" id="nwp" hidden><span id="nwt"></span><button data-a="nowe">Lista</button><button data-a="nwGo">Dalej</button><button data-a="nwEnd" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <nav id="nav"></nav>
-<div id="shade"><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="shade"><i></i><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <script>/* Pierwszy raz w życiu: powitanie widać od razu, a przyciski dochodzą z kodem (A.ob w ui/app.js rysuje to samo w tym samym miejscu). Kto przyszedł z linkiem albo ma tu już wpisy, go nie widzi. tests/pierwszy-raz.js */
 try{if(!location.hash&&!['fit.ver','fit.verpl','fit.v1','fit.zdr'].some(k=>localStorage.getItem(k))){const s=document.getElementById('sheet');s.className='full wst';s.innerHTML='<div class="top"><h2></h2><button class="ib"></button></div><div class="wel zpw"><div><h1>Trening i makro. Wystarczy.</h1><p>Bez konta. Wpisy zostają w telefonie.</p></div><button class="btn wide">Zapisz posiłek</button><button class="btn wide">Zacznij trening</button><button class="btn ghost wide">English version</button><p class="wz">Szlif to dziennik, nie porada medyczna. Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza.</p></div>';s.parentNode.classList.add('on')}}catch(e){}</script>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>

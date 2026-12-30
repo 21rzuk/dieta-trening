@@ -65,6 +65,7 @@ async function klikaj(o,nr){
     if(/^(INPUT|TEXTAREA)$/.test(c.tag)&&await p.evaluate(()=>__Z.jedzie()))await tel.krok(p,120); // do pola nikt nie sięga w jednej dziesiątej sekundy po „Zapisz”, gdy ekran sam jedzie do złej liczby
     let cel=await p.evaluate(i=>__T.cel(i),c.i);if(!cel)return;if(cel.zaslania==='klawiatura'){await gotowe(p);cel=await p.evaluate(()=>__T.cel());if(!cel)return;kroki.push('schowaj klawiaturę')}if(/^komunikat/.test(cel.zaslania)){await tel.krok(p,6500);cel=await p.evaluate(()=>__T.cel());if(!cel)return}
     const przed=await p.evaluate(()=>[__T.odcisk(),__T.toast()]),stan0=sens(await tel.czytaj(p)),opis=`${ekran}: ${c.sig}${c.txt?' „'+c.txt.slice(0,30)+'”':''}`;
+    if(cel.zaslania){await tel.krok(p,350);cel=await p.evaluate(()=>__T.cel());if(!cel)return} // zegar przerwy gaśnie po zamknięciu 0,2 s i już wtedy przepuszcza palec
     if(cel.zaslania){kroki.push(opis);return zglos(p,o,'zasloniete',ekran,c.sig,`„${c.txt}”: na wierzchu jest ${cel.zaslania}`,kroki)}
     if(c.tag==='SELECT'){const n=await p.evaluate(()=>__T.ruszona.options.length);await p.evaluate(j=>{const e=__T.ruszona;e.selectedIndex=j;e.dispatchEvent(new Event('change',{bubbles:true}))},Math.floor(los()*n));kroki.push(opis+' → inna opcja');await tel.krok(p,90)}
     else if(c.tag==='PAS-N'&&los()<.7){const n=wyb([-9,-3,-1,1,2,6,14]);await p.evaluate(dx=>__T.ciag('',dx),n*12+Math.sign(n)*7);kroki.push(opis+` → przesuń o ${n}`);await tel.krok(p,300)}

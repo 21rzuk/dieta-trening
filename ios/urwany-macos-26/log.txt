@@ -24,3 +24,7 @@
 868.2 WYNIK HTTP/2, reset pliku, drugi raz | serwer | ["strona 9.8 h2.0","cele urwany 10.6","strona 11.1 h2.0","strona 11.5 h2.0","strona 12.3 h2.0","strona 12.6 h2.0","strona 13.0 h2.0","strona 13.2 h2.0"]
 870.4 WYNIK HTTP/2, reset pliku, drugi raz | co Safari ma w pamięci | {"pamiec":"TypeError: only-if-cached cache option requires fetch mode to be same-origin.","zwykle":"TypeError: Load failed","naNowo":"TypeError: Load failed","potemZwykle":[200,11936]}
 873.5 WYNIK HTTP/2, reset pliku, drugi raz | po pobraniu na nowo i wczytaniu strony | {"przyciski":3,"serwer":["strona 82.7 h2.0","cele cały 83.4","strona 84.0 h2.0"]}
+955.3 WYNIK HTTP/2, pada połączenie, drugi raz | MARTWE | {"wczytan":7,"szPon":"6","ver":"1.58.0","bledy":[]}
+955.3 WYNIK HTTP/2, pada połączenie, drugi raz | serwer | ["strona 8.2 h2.0","cele urwany 9.8","strona 10.3 h2.0","strona 12.8 h2.0","strona 14.0 h2.0","strona 14.4 h2.0","strona 14.8 h2.0","strona 15.0 h2.0"]
+957.8 WYNIK HTTP/2, pada połączenie, drugi raz | co Safari ma w pamięci | {"pamiec":"TypeError: only-if-cached cache option requires fetch mode to be same-origin.","zwykle":"TypeError: Load failed","naNowo":"TypeError: Load failed","potemZwykle":[200,11936]}
+960.9 WYNIK HTTP/2, pada połączenie, drugi raz | po pobraniu na nowo i wczytaniu strony | {"przyciski":3,"serwer":["strona 82.0 h2.0","cele cały 82.2","strona 82.8 h2.0","cele cały 83.9","strona 84.0 h2.0"]}

@@ -1,15 +1,15 @@
 /* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
-import {S,wsorted} from '../core/state.js?v=1.57.0';
-import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.57.0';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,jp,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.57.0';
-import {label,prosto,setTxt} from '../core/plyty.js?v=1.57.0';
-import {albumOf,count} from './albumy.js?v=1.57.0';
-import {pas} from './pas.js?v=1.57.0';
-import {para} from '../core/superseria.js?v=1.57.0';
-import {ileNie} from '../core/niezrobione.js?v=1.57.0';
-import {klocek} from './klocki.js?v=1.57.0';
+import {S,wsorted} from '../core/state.js?v=1.58.0';
+import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.58.0';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,jp,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.58.0';
+import {label,prosto,setTxt} from '../core/plyty.js?v=1.58.0';
+import {albumOf,count} from './albumy.js?v=1.58.0';
+import {pas} from './pas.js?v=1.58.0';
+import {para} from '../core/superseria.js?v=1.58.0';
+import {ileNie} from '../core/niezrobione.js?v=1.58.0';
+import {klocek} from './klocki.js?v=1.58.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
@@ -33,7 +33,7 @@ const zrob=w=>{const n=w.ex.length-3;return`<button class="tr-zr" data-a="showW"
 const roz=(n,t)=>{const L=t.L;if(!L)return'Twój ciężar na start';if(t.jak)return'';const d=t.w-L.w; // zmiana względem ostatniego razu, krótko
   if(t.why==='przerwa'||t.why==='poprz')return'lżej po przerwie';if(t.why==='lzej')return'lżejszy tydzień';
   if(d>1e-6)return'+'+nb(kg(d)+' kg');if(d<-1e-6)return'−'+nb(kg(-d)+' kg');
-  return t.r>L.r?'+'+nb((t.r-L.r)+' powt.'):t.r<L.r?'−'+nb((L.r-t.r)+' powt.'):''}; // ten sam cel co ostatnio nie potrzebuje opisu
+  return t.r>L.r?'+'+nb((t.r-L.r)+' '+jp(n)):t.r<L.r?'−'+nb((L.r-t.r)+' '+jp(n)):''}; // ten sam cel co ostatnio nie potrzebuje opisu
 const ser=n=>pl(n,'seria','serie','serii'),cw=n=>pl(n,'ćwiczenie','ćwiczenia','ćwiczeń');
 const tasma=(x,now)=>{const zr=doneWk(x.name);return x.d===now&&!zr?'Dziś':zr?'Zrobiony w tym tygodniu':missed().some(m=>m.id===x.id)?'Do nadrobienia z '+WDG[x.d]:x.d!=null?((x.d-now+7)%7===1?'Jutro':WDL[x.d]):'Następny w kolejce'};
 export const gryf=n=>BAR.test(n)&&!NOBAR.test(n),naGryf=e=>e.t&&e.t.w>=20&&BAR.test(e.name)&&!NOBAR.test(e.name);

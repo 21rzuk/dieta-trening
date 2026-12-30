@@ -6,6 +6,8 @@ const arg=process.argv[2]||'light',WD=['nd','pn','wt','śr','cz','pt','sb'];
 const opis=o=>o.dni.map(d=>[d.wd!=null?WD[d.wd]:'',d.name||''].filter(Boolean).join(' ')+': '+d.ex.map(e=>`${e.name}${e.sure?'':'?'} ${e.s??'-'}x${e.r??e.czas??'-'}`).join(', ')).join(' / ')+(o.pom.length?' // '+o.pom.join('; '):'');
 const L='Wyciskanie sztangi na ławce',O='Wyciskanie żołnierskie (OHP)',S='Przysiad ze sztangą',D='Podciąganie na drążku',M='Martwy ciąg',R=M+' rumuński',H='Wyciskanie hantli na skosie',P='Pompki na poręczach',T='Prostowanie ramion na wyciągu',W='Wspięcia na palce',push=`Push: ${L} 4x6, ${O} 3x8, Rozpiętki na bramie? 3x12`;
 const Z=[
+ // od fizjoterapeuty: podobne słowo to jeszcze nie to samo ćwiczenie
+ ['martwy robak 3x10, deska bokiem 3x30 s, unoszenie nogi bokiem 3x12, przysiad przy ścianie 3x30 s, rozciąganie łydki 2x30 s',': Dead bug 3x10, Plank bokiem 3x30 s, Unoszenie nogi bokiem 3x12, Przysiad przy ścianie 3x30 s // Rozciąganie łydki 2 x 30'],['martwy ciąg 5x5, plank 3x45 s, wznosy bokiem 3x12, unoszenie nóg w zwisie 3x12, przysiad 4x6',`: ${M} 5x5, Plank 3x45 s, Wznosy bokiem 3x12, Unoszenie nóg w zwisie 3x12, ${S} 4x6`],
  // dyktowane: bez przecinków, liczby słowami
  ['push: ława 4x6, OHP 3x8, rozpiętki 3x12',push],['push ława 4x6 OHP 3x8 rozpiętki 3x12',push],['Push ława cztery razy sześć OHP trzy razy osiem rozpiętki trzy razy dwanaście',push],
  ['Poniedziałek klata i triceps ława cztery serie po sześć skos hantlami trzy po dziesięć triceps na wyciągu trzy po dwanaście środa plecy i biceps podciąganie cztery po osiem wiosłowanie sztangą trzy po dziesięć biceps hantlami trzy po dwanaście piątek nogi przysiad cztery po sześć rdl trzy po osiem łydki cztery po piętnaście',

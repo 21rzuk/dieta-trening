@@ -17,6 +17,7 @@ Dane na zrzutach są zmyślone.
 - Ok. 38 tys. produktów z polskich sklepów w telefonie, do tego podstawowe produkty i ok. 150 domowych dań. Szukanie wybacza literówki.
 - Porcję zjada się palcem z rysunku: kawałek pizzy, pół szklanki mleka, trzy jajka. Gramy i kalorie liczą się same.
 - Pusty posiłek podpowiada dwa zestawy z Twoich wpisów, każdy na jedno stuknięcie. Do tego cały posiłek jednym zdaniem, skaner kodów kreskowych i same kalorie z menu („pizza 700 kcal”).
+- Posiłek można też powiedzieć: mikrofon na Diecie, a Szlif rozpisuje go na produkty i porcje. Rozumie też garnek dla kilku osób, resztki i wklejony przepis.
 - Paragon ze zdjęcia: aplikacja czyta go w telefonie, a kupione rzeczy podpowiada przy dodawaniu posiłku.
 - Produktu nie ma w bazie? Wystarczy nazwa, a kalorie i makro podpowiadają się z podobnych produktów, albo zdjęcie tabeli z etykiety.
 - Cel kalorii i białka policzony ze wzoru albo własny. Można też nie liczyć kalorii wcale.
@@ -25,6 +26,7 @@ Dane na zrzutach są zmyślone.
 
 - Gotowe plany albo własny, z celem na każdy trening i rozpiską na 12 tygodni, liczoną z tego, co naprawdę zostało zrobione.
 - Kilogramy i powtórzenia ustawiane palcem, bez klawiatury. Licznik przerwy, rozgrzewka i krążki na gryf.
+- Trening można powiedzieć już po powrocie („ława 80 na 8, 8, 7, reszta jak w planie”). Ćwiczenia mają opisy, a historię da się wczytać z Hevy, Strong i FitNotes.
 - Sędzia (próbna wersja, do włączenia w Ustawieniach › Co nowego): telefon stoi, a aparat sam liczy pełne powtórzenia i wpisuje serię.
 - Basen i cardio, rekordy, a po treningu okładka płyty z Twoich serii.
 
@@ -72,42 +74,50 @@ Czytaj tylko ten plik, którego dotyczy zmiana.
 | [docs/baza-produktow.md](docs/baza-produktow.md) | Skąd są produkty i jak odświeżyć bazę |
 | [docs/zapis-danych.md](docs/zapis-danych.md) | Gdzie leżą wpisy, kopie, „Podaj” kodem QR |
 | [docs/start.md](docs/start.md) | Co wczytuje się przy otwarciu i skąd przychodzi nowa wersja |
+| [docs/dotyk.md](docs/dotyk.md) | Klawiatura iPhone'a i liczby przesuwane palcem: dlaczego tak, a nie prościej |
 | [docs/wyglad.md](docs/wyglad.md) | Krój pisma, kolory, ikona |
 | [docs/testy.md](docs/testy.md) | Jak puszczać testy, tester i co sprawdza każdy z nich |
 | [docs/wersja-angielska.md](docs/wersja-angielska.md) | Zamrożona wersja angielska: co wolno zmieniać i jak ją odmrozić |
 
 ## Co jest w środku
 
-| Plik | Do czego służy |
+Do czego służy moduł i który test go pilnuje, mówi komentarz na jego początku. Tu jest tylko mapa: `head -n 3 core/*.js ui/*.js platform/*.js` pokazuje resztę.
+
+| Gdzie | Do czego służy |
 | --- | --- |
 | `index.html` | Wygląd (CSS ze zmiennymi kolorów) i szkielet strony, który ładuje `ui/app.js` jako moduł |
-| `core/` | Rdzeń bez ekranu, do użycia też w testach Node: `util.js` (liczby, daty, teksty), `state.js` (stan `S`, `DEF`, dni, sumy), `foods.js` (baza `BASE`, grupy podmiany, przygotowanie `PREP`, ulubione, `DBV`, Open Food Facts), `trening.js` (`EXLIB`, `PACKS`, silnik progresu, rozgrzewka, krążki, cardio), `cele.js` (cel kalorii i makro ze wzoru), `paragon.js` (paragon, „Kupione ostatnio”), `zdanie.js` (cały posiłek jednym zdaniem), `plan-zdanie.js` (plan treningowy ze zdania albo notatek), `lodowka.js` (posiłek z kupionych rzeczy), `zakupy.js` (lista zakupów), `cwiczenia.js` (stałe numery ćwiczeń), `podaj.js` i `qr.js` (plan albo posiłek w kodzie QR), `stol.js` (święta i imprezy bez liczenia), `dania.js` i `podstawowe.js` (dania domowe i produkty z USDA, składane przez `tools/`), `jezyk.js` (język wersji) |
-| `platform/` | `store.js`: zapis w telefonie (localStorage, IndexedDB, a w aplikacji Capacitor także plik `stan.json` i kopie dzienne); `paragon-zdjecie.js` i `paragon-watek.js`: czytanie zdjęcia paragonu w telefonie |
-| `ui/` | `app.js`: widoki, arkusze, akcje (`A`), Ustawienia w sekcjach (`SET`), ekran powitalny, ikony, zastrzeżenie, dane wydawcy (`INFO`), start aplikacji (`VER`); `pas.js`: liczba przesuwana palcem w bok (gramy, waga, minuty); `przesun.js`: produkt na liście dnia przesuwany jak mail (w lewo usuń, w prawo podwój) |
-| `core/kesy.js`, `ui/kesy.js`, `ui/kesy-rys.js` | „Zjedz palcem”: który rysunek pasuje do produktu i ile waży jego część (`core/kesy.js`), gest, kęsy, dźwięk i słowa (`ui/kesy.js`), same rysunki (`ui/kesy-rys.js`). Test: `tests/kesy.js` |
-| `core/nowosci.js` | Lista „Co nowego”: co doszło w której wersji i gdzie to jest |
-| `core/typowe.js`, `ui/karta.js` | Propozycje pustego posiłku: które zestawy i w jakiej kolejności, oraz dwie karty i wiersz poprawek |
-| `core/etykieta.js` | Własny produkt ze zdjęcia etykiety: z kawałków tekstu odczytanych przez `platform/paragon-zdjecie.js` wybiera kcal, białko, tłuszcz i węglowodany na 100 g oraz porcję z opakowania. Decyduje najniższa kara: wiersz, kolumna, nagłówek „100 g”, kolejność wierszy i rachunek kalorii z makro. Niepewne liczby są zaznaczone na ekranie. Test: `tests/etykieta.js` |
-| `core/sedzia.js`, `platform/poza.js`, `ui/sedzia.js`, `ui/sedzia-wyglad.js` | Sędzia, próbna wersja: liczenie powtórzeń z punktów ciała (`core/`), model, który te punkty podaje (`platform/`, pliki w `vendor/poza/`), i ekran z aparatem (`ui/`) |
-| `core/plyty.js`, `ui/albumy.js`, `ui/okladki.js`, `ui/tasma.js` | Treningi jako płyty: tytuły i numery z historii (`plyty.js`), kafle w Historii i okładka z „Graj” (`albumy.js`), rysowanie okładek (`okladki.js`, wczytywane przy pierwszej okładce) i utwór cięty z bitu według serii i powtórzeń (`tasma.js` z `bit11.mp3`, dopiero po „Graj”). Test: `tests/plyty.js` |
-| `polityka.html` | Polityka prywatności (szkic z polami do uzupełnienia), pokazywana w Ustawieniach, w sekcji O aplikacji; ten sam adres posłuży dla App Store |
-| `sw.js` | Działanie bez internetu i automatyczne aktualizacje |
+| `core/` | Rdzeń bez ekranu, działa też w Node |
+| – dane | `state.js` (stan `S`, `DEF`, dni, sumy), `zapis.js`, `kopia.js`, `util.js` (liczby, daty, teksty), `nowosci.js` („Co nowego”) |
+| – baza jedzenia | `foods.js` (`BASE`, przygotowanie, zamienniki, Open Food Facts), `podstawowe.js`, `dania.js`, `swiat.js` (te trzy składają skrypty z `tools/`), `miary.js` (porcje), `szukaj.js`, `zgadnij.js` |
+| – posiłek ze zdania | `zdanie.js`, a obok niego rzadsze przypadki: `mowa.js`, `slysze.js`, `notka.js`, `sklad.js`, `czastka.js`, `roznica.js`, `poprawka.js`, `kuchnia.js` i `czesc.js` (garnek), `przepis.js`, `pizza.js`, `napoje.js`, `tluszcz.js`, `moje-miary.js` |
+| – propozycje i zakupy | `typowe.js`, `lodowka.js`, `zakupy.js`, `kupione.js`, `stol.js` (święta), `piec.js` (minutnik), `slad.js` i `reguly.js` („Dzień z telefonu”) |
+| – zdjęcia i kody | `paragon.js`, `etykieta.js`, `oko.js` (danie ze zdjęcia), `kesy.js` („Zjedz palcem”), `podaj.js` i `qr.js` |
+| – cele i liczby | `cele.js`, `trend.js` (waga), `tydzien.js`, `dlaczego.js` |
+| – trening | `trening.js` (ćwiczenia, plany, silnik progresu), `cwiczenia.js` (stałe numery), `jak-cwiczenie.js` (opisy), `pierwszy.js`, `nauka.js`, `miesnie.js`, `superseria.js`, `stoper.js`, `historia.js` (Hevy, Strong, FitNotes), `sedzia.js`, `plyty.js` |
+| – trening ze zdania | `trening-zdanie.js`, `inaczej.js`, `poprawka-trening.js`, `cardio-zdanie.js`, `superseria-zdanie.js`, `plan-zdanie.js` |
+| `platform/` | Telefon: `store.js` (zapis w localStorage i IndexedDB, a w aplikacji Capacitor także w pliku), modele czytające zdjęcia (`paragon-zdjecie.js`, `paragon-watek.js`, `oko.js`, `poza.js`) |
+| `ui/` | Ekrany: `app.js` (widoki, arkusze, akcje `A`, Ustawienia `SET`, `VER`), `trening.js`, `karta.js` (propozycje posiłku), `klocki.js` (plan), `pas.js` i `przesun.js` (liczby i wiersze pod palcem), `ruch*.js` (animacje), `okladki.js` i `tasma.js` (płyty) |
+| – wczytywane po stuknięciu | `ui/rozumie.js` (zdania), `ui/aparat.js` (zdjęcia), `ui/liczby.js` (wykresy) i inne z [docs/start.md](docs/start.md) |
+| `polityka.html` | Polityka prywatności (szkic z polami do uzupełnienia), pokazywana w Ustawieniach, w sekcji O aplikacji |
+| `sw.js` | Działanie bez internetu i automatyczne aktualizacje; lista modułów to `MODS` |
 | `manifest.webmanifest`, `icons/` | Nazwa, ikona i tryb pełnoekranowy po instalacji |
-| `vendor/` | Czytnik kodów kreskowych dla iPhone'a z tekstami licencji, oraz modele do paragonów (`vendor/paragon/`). Od 1.18.2 czytnik nie ma zapasowej kopii z CDN (jsDelivr): gdy się nie wczyta, skaner prosi o wpisanie cyfr spod kodu |
-| `fonts/` | Fonty Anton, Barlow i Barlow Condensed (woff2, alfabet łaciński z polskimi znakami) z licencją SIL OFL 1.1 |
-| `produkty.txt` | Duża baza produktów: ok. 38 tys. produktów sprzedawanych w Polsce, z polskim kodem kreskowym albo z polską nazwą, z wartościami na 100 g |
-| `en/`, `i18n/` | Wersja angielska: `en/` składa `node tools/en.js`, tłumaczenia i angielska baza produktów są w `i18n/` |
+| `vendor/` | Czytnik kodów kreskowych i modele do zdjęć, z tekstami licencji. Nic nie idzie z CDN |
+| `fonts/` | Anton, Barlow i Barlow Condensed (woff2) z licencją SIL OFL 1.1 |
+| `produkty.txt` | Duża baza: ok. 38 tys. produktów sprzedawanych w Polsce, wartości na 100 g |
+| `en/`, `i18n/` | Wersja angielska, zamrożona na 1.48.0 ([docs/wersja-angielska.md](docs/wersja-angielska.md)) |
+| `lot/` | Osobna gra, nie jest częścią Szlifu |
 | `docs/` | Opisy według tematu i zrzuty ekranu do tego README |
-| `tools/` | Skrypty, którymi powstaje `produkty.txt`, podgląd dopasowań przygotowania (`prep_check.js`) i grup podmiany (`grp_check.js`) oraz zmiana i sprawdzenie wersji modułów (`wersja.js`) |
-| `tests/` | Automatyczne testy: cała aplikacja w przeglądarce (`walkthrough.js`), posiłek jak ostatnio i podmiana składnika (`szablony.js`), sztuki tego samego produktu (`sztuki.js`), Ustawienia i zastrzeżenia (`ustawienia.js`), zapis do pliku w aplikacji na iPhone'a (`zapis.js`), ekran powitalny i cel ze wzoru (`powitanie.js`, `cele.js`) oraz silnik progresu (`progres.js`) |
+| `tools/` | Skrypty, którymi powstają bazy produktów i dań, oraz numer wersji (`wersja.js`) |
+| `tests/` | Testy, spis w [docs/testy.md](docs/testy.md); `tests/tester/` sam szuka błędów i mówi, czy wolno wgrać wersję |
+| `CLAUDE.md`, `.claude/skills/` | Zasady i dwie instrukcje dla Claude: jak sprawdzić zmianę i jak wgrać wersję |
 
 Moduły importują się nawzajem z tym samym `?v=WERSJA` w adresie, więc telefon nigdy nie złoży aplikacji z nowych i starych plików, a `sw.js` trzyma w pamięci tylko bieżącą wersję. Rdzeń nie dotyka strony (bez `document`), dlatego testy silnika i narzędzia w `tools/` ładują go wprost w Node. W `ui/app.js` są widoki (`vDieta`, `vTrening`, `vWorkout`, `vPostep`), dodawanie jedzenia, baza online, skaner, edytor planu i akcje (`A`).
 
 ## Jak wprowadzać poprawki
 
-Strona publikuje się z gałęzi `gh-pages`, a kod źródłowy żyje na `main`, więc każdą zmianę wypycha się na obie naraz: `git push origin main main:gh-pages`. Po minucie lub dwóch zmiana pojawia się w telefonie przy następnym otwarciu aplikacji z internetem. Przy zmianie danych trzeba zachować klucze `fit.v1` i kształt obiektu `S`, żeby stare wpisy dalej się wczytywały.
+Strona publikuje się z gałęzi `gh-pages`, a kod źródłowy żyje na `main`, więc nową wersję wypycha się na obie naraz: `git push origin main main:gh-pages`. Tuż przed tym, zawsze: `node tests/tester/mozna.js`, które porównuje wersję z tą na serwerze i mówi MOŻNA albo NIE ([docs/testy.md](docs/testy.md)). Wszystkie kroki po kolei są w [.claude/skills/szlif-wgraj/SKILL.md](.claude/skills/szlif-wgraj/SKILL.md). Po minucie lub dwóch zmiana pojawia się w telefonie przy następnym otwarciu aplikacji z internetem. Przy zmianie danych trzeba zachować klucze `fit.v1` i kształt obiektu `S`, żeby stare wpisy dalej się wczytywały.
 
-Po każdej zmianie w `core/`, `platform/` albo `ui/` trzeba podbić wersję jednym poleceniem: `node tools/wersja.js 1.16.0`. Zmienia ono `?v=` we wszystkich importach i w `index.html`, `VER` w `ui/app.js` i `V` w `sw.js`. Bez nowej wersji telefon zostałby przy starych plikach z pamięci. Samo `node tools/wersja.js` sprawdza, że wszędzie jest ta sama wersja i że `sw.js` zna każdy moduł. Nowy moduł trzeba też dopisać do listy `MODS` w `sw.js`.
+Przy każdym wydaniu zmienia się numer wersji, jednym poleceniem: `node tools/wersja.js X.Y.Z`. Zmienia ono `?v=` we wszystkich importach i w `index.html`, `VER` w `ui/app.js` i `V` w `sw.js`. Bez nowej wersji telefon zostałby przy starych plikach z pamięci. Samo `node tools/wersja.js` sprawdza, że wszędzie jest ta sama wersja i że `sw.js` zna każdy moduł. Nowy moduł trzeba też dopisać do listy `MODS` w `sw.js`.
 
 Aktualizacja w telefonie (od 1.21.2): przy otwarciu i powrocie z tła, najwyżej co 10 minut, aplikacja pyta serwer o numer wersji (`./?u=…`, prosto do sieci). Gdy jest nowsza, service worker pobiera stronę i wszystkie moduły. Dopiero komplet trafia do pamięci, więc przy słabym zasięgu zostaje poprzednia wersja. Potem strona odświeża się sama, chyba że trwa trening, jest otwarty arkusz albo ktoś już dotknął ekranu: wtedy czeka pasek „Nowa wersja gotowa” z „Odśwież” (w trakcie treningu bez paska). Stan jest w Ustawieniach, w O aplikacji. Pierwszy start nowej wersji odkłada wpisy sprzed aktualizacji w IndexedDB (klucz `przed`, trzy ostatnie); przywraca się je w Ustawieniach, w Dane. W aplikacji natywnej (Capacitor) tego nie ma, bo wersje przychodzą z App Store.
 

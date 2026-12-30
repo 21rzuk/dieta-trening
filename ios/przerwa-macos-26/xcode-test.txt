@@ -19,3 +19,5 @@ Test Case '-[UITests.Pilot testPilot]' started.
 2026-12-29 23:35:14.387 xcodebuild[5326:20744] [MT] IDELaunchParametersSnapshot: no debugger version
     t =    10.27s         Setting up automation session
     t =    48.86s         Wait for pl.szlif.test.Host to idle
+    t =  1734.87s Pressing Home button
+    t =  1878.40s Pressing Home button

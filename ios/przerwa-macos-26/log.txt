@@ -1,35 +1,20 @@
-4.3 serwuję claude/wersja-1560 84e66a2
-195.8 WYNIK ikona | całość | PRZERWANE nie ma połączenia: palec
-258.9 przesunięcie strony [0,62]
-354.2 zdarzenia Safari, na ekranie, zegar na cały ekran [{"t":0.53,"co":"dźwięk","st":"running"}]
-354.4 WYNIK Safari | na ekranie, zegar | {"sygnaly":[[0.53,"running","nie zagrał"]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":2,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.53,"0:59"],[-57.54,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-362.4 WYNIK potem | Safari, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []
-437.6 zdarzenia Safari, powrót przed końcem, zegar na cały ekran [{"t":-17.14,"co":"stan dźwięku","st":"interrupted"},{"t":-12.48,"co":"nie widać"},{"t":-6.91,"co":"widać"},{"t":-6.25,"co":"stan dźwięku","st":"running"},{"t":0.12,"co":"dźwięk","st":"running","koniec":0.47,"stk":"running"}]
-437.6 WYNIK Safari | powrót przed końcem, zegar | {"sygnaly":[[0.12,"running",0.47]],"wyjscie":[-12.48],"powrot":[-6.91],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-6.76,"0:07"],[-5.88,"0:06"],[-4.88,"0:05"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-447.0 WYNIK potem | Safari, powrót przed końcem, zegar na cały ekran: dźwięki po następnym ptaszku | []
-563.4 zdarzenia Safari, powrót po końcu, zegar na cały ekran [{"t":-34.49,"co":"nie widać"},{"t":40.46,"co":"dźwięk","st":"running"},{"t":40.9,"co":"widać"},{"t":40.93,"co":"stan dźwięku","st":"suspended"}]
-563.4 WYNIK Safari | powrót po końcu, zegar | {"sygnaly":[[40.46,"running","nie zagrał"]],"wyjscie":[-34.49],"powrot":[40.9],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[40.93,"+0:40"],[41.81,"+0:41"],[42.81,"+0:42"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-570.7 WYNIK potem | Safari, powrót po końcu, zegar na cały ekran: dźwięki po następnym ptaszku | [{"zlecony":40.46,"zagral":"1.5 s po stuknięciu"}]
-644.3 zdarzenia Safari, na ekranie, pasek [{"t":0.55,"co":"dźwięk","st":"running","koniec":0.9,"stk":"running"}]
-644.3 WYNIK Safari | na ekranie, pasek | {"sygnaly":[[0.55,"running",0.9]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.66,"0:59"],[-57.66,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-651.1 WYNIK potem | Safari, na ekranie, pasek: dźwięki po następnym ptaszku | []
-725.3 zdarzenia Safari, powrót przed końcem, pasek [{"t":-39.98,"co":"nie widać"},{"t":-35.75,"co":"widać"},{"t":0.23,"co":"dźwięk","st":"running","koniec":0.58,"stk":"running"}]
-725.3 WYNIK Safari | powrót przed końcem, pasek | {"sygnaly":[[0.23,"running",0.58]],"wyjscie":[-39.98],"powrot":[-35.75],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-34.92,"0:35"],[-33.87,"0:34"],[-32.87,"0:33"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-732.8 WYNIK potem | Safari, powrót przed końcem, pasek: dźwięki po następnym ptaszku | []
-823.1 zdarzenia Safari, powrót po końcu, pasek [{"t":-47.65,"co":"nie widać"},{"t":21.64,"co":"dźwięk","st":"running","koniec":22.04,"stk":"running"},{"t":21.98,"co":"widać"}]
-823.1 WYNIK Safari | powrót po końcu, pasek | {"sygnaly":[[21.64,"running",22.04]],"wyjscie":[-47.65],"powrot":[21.98],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[22.04,"+0:22"],[23.5,"+0:23"],[24.53,"+0:24"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-830.0 WYNIK potem | Safari, powrót po końcu, pasek: dźwięki po następnym ptaszku | []
-834.7 RAZEM
-ikona | całość | PRZERWANE nie ma połączenia: palec
-Safari | na ekranie, zegar | {"sygnaly":[[0.53,"running","nie zagrał"]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":2,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.53,"0:59"],[-57.54,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-potem | Safari, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []
-Safari | powrót przed końcem, zegar | {"sygnaly":[[0.12,"running",0.47]],"wyjscie":[-12.48],"powrot":[-6.91],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-6.76,"0:07"],[-5.88,"0:06"],[-4.88,"0:05"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-potem | Safari, powrót przed końcem, zegar na cały ekran: dźwięki po następnym ptaszku | []
-Safari | powrót po końcu, zegar | {"sygnaly":[[40.46,"running","nie zagrał"]],"wyjscie":[-34.49],"powrot":[40.9],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[40.93,"+0:40"],[41.81,"+0:41"],[42.81,"+0:42"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-potem | Safari, powrót po końcu, zegar na cały ekran: dźwięki po następnym ptaszku | [{"zlecony":40.46,"zagral":"1.5 s po stuknięciu"}]
-Safari | na ekranie, pasek | {"sygnaly":[[0.55,"running",0.9]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.66,"0:59"],[-57.66,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-potem | Safari, na ekranie, pasek: dźwięki po następnym ptaszku | []
-Safari | powrót przed końcem, pasek | {"sygnaly":[[0.23,"running",0.58]],"wyjscie":[-39.98],"powrot":[-35.75],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-34.92,"0:35"],[-33.87,"0:34"],[-32.87,"0:33"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-potem | Safari, powrót przed końcem, pasek: dźwięki po następnym ptaszku | []
-Safari | powrót po końcu, pasek | {"sygnaly":[[21.64,"running",22.04]],"wyjscie":[-47.65],"powrot":[21.98],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[22.04,"+0:22"],[23.5,"+0:23"],[24.53,"+0:24"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
-potem | Safari, powrót po końcu, pasek: dźwięki po następnym ptaszku | []
+1922.3 serwuję claude/wersja-1560 84e66a2
+2015.6 napisy menu 12:05@72,33 | PRÓBA@55,83 | 30:22 12 Z 14 SERII@86,113 | UGINANIE RAMION Z HANTLAMI@167,187 | Pierwszy raz: ciężar na jedną rękę, zostaw siły na 1-2@175,220 | powtórzenia@63,237 | Stojąc, hantle w górę, zginasz łokcie@130,264 | 20 K 20 k0.0 K0.0 k0 k 20 K 20 Ke.0 K00 K00 k 20 k020 k( 20 k$20 kg@202,295 | допо подопо поподо подоподо ло 10@199,323 | Inna liczba? Stuknij sąsiednią albo przesuń palcem.@199,357 | Pomyłka? Stuknij zapisaną serię.@200,384 | + ĆWICZENIE@105,449 | ZAKOŃCZ@294,449 | UGINANIE RAM@66,587 | 17,5@80,629 | 20@80,656 | 22,5@81,687 | Share@202,542 | Add to Bookmarks@246,583 | M Add Bookmark to...@237,626 | 2 :@377,582 | + New Tab@196,689 | New Private Tab@244,731 | 44@107,735 | DIET.@103,757 | Bookmarks@183,814 | Г@300,791 | All Tabs@299,814
+2029.9 napisy udostępnij 12:05@72,33 | PRÓBA@55,83 | 30:38• 12 Z 14 SERII@86,113 | UGINANIE RAMION Z HANTLAMI@167,187 | Pierwszy raz: ciężar na jedną rękę, zostaw siły na 1-2@175,220 | powtórzenia@63,237 | Stojąc, hantle w górę, zginasz łokcie@130,264 | 1010@176,321 | 102091010@258,324 | Inna liczba? Stuknij sąsiednią albo przesuń palcem.@199,357 | Pomyłka? Stuknij zapisaną serię.@200,384 | 10@359,319 | + ĆWICZENIE@105,449 | ZAKOŃCZ@293,449 | H@65,534 | Szlif@128,510 | localhost@142,531 | Options >@157,570 | News@67,701 | Reminders@155,701 | More@244,701 | Copy@67,826 | Add to@155,826 | Bookmarks@155,841 | Add to@243,826 | Reading List@244,842 | View More@332,826
+2038.8 napisy więcej 12:06@74,33 | H@59,123 | Szlif@123,99 | localhost@137,121 | Options >@152,160 | News@62,291 | Reminders@154,291 | More@246,291 | Copy@62,416 | Add to@154,414 | Bookmarks@154,431 | Add to@246,414 | Reading List@246,432 | M Add Bookmark to...@126,489 | Add to Favorites@133,539 | Find on Page@120,590 | +)@48,640 | Add to Home Screen@147,641 | Markup@101,711 | Print@90,760 | Edit Actions@201,823 | ^@336,368 | View Less@337,416
+2048.6 napisy dodaj 12:06@73,33 | Add to Home Screen@201,111 | Add@353,110 | H@45,209 | Szlif@106,182 | http://localhost:8123/@171,232 | Open as Web App@88,319 | An icon will be added to your Home Screen so you can@184,359 | quickly access this website.@103,376 | "Szlif"@66,563 | a we@62,614 | r@141,612 | t@181,611 | i@296,610 | S@79,667 | d@119,664 | f@161,665 | g@201,668 | h@240,663 | Z@82,720 | × C@139,720 | V@201,720 | b@241,718 | n@278,720 | m@318,720 | x@372,722 | 123@53,773
+2058.0 zamknij: Command failed: xcrun simctl terminate 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F com.apple.webapp
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.apple.webapp.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "com.apple.webapp" failed. found nothing to terminate
+	found nothing to terminate
+
+2062.8 napisy ekran początkowy 12:06@74,33 | Maps@107,268 | Wed@60,305 | 30@61,330 | Calendar@62,367 | Maps@60,468 | WEDNESDAY@263,115 | 30@249,138 | No Events Today@285,199 | Calendar@292,267 | Photos@154,367 | Reminders@246,367 | News@337,367 | Health@154,468 | Wallet@246,468 | Settings@337,468 | Q Search@200,718
+2068.9 napisy ekran początkowy 12:06@74,33 | Fitness@62,167 | Watch@153,167 | Contacts@246,167 | Preview@62,266 | Utilities@153,266 | UlTests-Runner@246,267 | Szlif@61,367 | Q Search@200,718 | Files@338,167 | Host@339,267
+2085.1 przesunięcie strony [0,0]
+2179.8 zegar dźwięku przez 1 s null
+2179.8 zdarzenia ikona, na ekranie, zegar na cały ekran [{"t":0.09,"co":"dźwięk","st":"running","koniec":0.44,"stk":"running"}]
+2179.8 WYNIK ikona | na ekranie, zegar | {"sygnaly":[[0.09,"running",0.44]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":1,"pierwszeCzasyPoPowrocie":[[-59.95,"1:00"],[-58.12,"0:59"],[-57.07,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+2186.6 WYNIK potem | ikona, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []

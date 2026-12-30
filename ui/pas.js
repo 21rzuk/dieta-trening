@@ -1,6 +1,6 @@
 /* ---------- pas: palec w bok po liczbie ----------
    Liczby na liście, którą się przewija (gramy, waga, minuty). W pionie palec dalej przewija ekran, w bok zmienia liczbę: w prawo więcej, w lewo mniej,
-   krok co PX. Nad wierszem stoi nieruchoma linijka z dużą liczbą, a wskaźnik idzie dokładnie nad palcem. Przy krawędzi ekranu liczba idzie dalej sama.
+   krok co PX. Nad wierszem stoi linijka z dużą liczbą, a wskaźnik idzie nad palcem. Przy krawędzi ekranu liczba idzie dalej sama.
    Stuknięcie bez ruchu to K.tap (zwykle klawiatura) albo kolysz(). Drgnięcie jak w kole treningu: Android vibrate, iPhone systemowy przełącznik pod palcem.
    Dotyk, który zaczyna się na przełączniku, WebKit w całości oddaje przełącznikowi i strona się wtedy nie przewija, więc na iPhonie ruch w pionie
    przewijamy sami, z rozpędem (pion). Gdzie przewija system, zdarzenia nie są już cancelable i ten kod milczy.

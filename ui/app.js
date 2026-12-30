@@ -90,18 +90,19 @@ function softRender(){const a=document.activeElement;if(!$('#shade').classList.c
 let booted=0;const prevV=lsGet('fit.verpl')||lsGet('fit.ver'); // numer z poprzedniego uruchomienia. Angielska kopia ma swój w fit.ver: przy wspólnym każda zmiana języka wyglądałaby jak aktualizacja i wypychała prawdziwe kopie „przed aktualizacją”
 const storeReady=startStore({warn,adopted:()=>{if(booted){if($('#sheet .zpw')&&!isNew())close();softRender()}},prev:prevV===VER?null:prevV||''}); // w aplikacji natywnej plik jest czytany przed pierwszym rysowaniem
 /* Następnego dnia albo po godzinie Szlif wraca na dziś, choćby na ekranie został inny dzień albo wybrany posiłek: inaczej poranne „+ Śniadanie” trafia do starego dnia.
-   Otwarty arkusz zostaje przy swoim dniu, bo „Usuń” i „Zapisz” szukają rzeczy na jego liście; na dziś wraca się po jego zamknięciu (zNocy). Puste „Dodaj” i waga po nocy się zamykają. */
+   Otwarty arkusz zostaje przy swoim dniu, bo „Usuń” i „Zapisz” szukają rzeczy na jego liście; na dziś wraca się po jego zamknięciu (zNocy). Puste „Dodaj”, samo szukanie i waga po nocy się zamykają. */
 let lastDay=today(),tloOd=0,zNocy=0;
-const naDzis=()=>{dkS=dkS&&null;cur=today();softRender()},arkOn=()=>$('#shade').classList.contains('on'),pustyArk=()=>$('#wt')||$('#q')&&!$('#q').value.trim()&&!swapItem&&!parItem&&!oko;
+const naDzis=()=>{dkS=dkS&&null;cur=today();softRender()},arkOn=()=>$('#shade').classList.contains('on'),haslo=(t,mow)=>!t.trim()||!mow&&t.trim().split(/\s+/).length<3,pustyArk=()=>$('#wt')||$('#q')&&haslo($('#q').value,$('#q').rows)&&!swapItem&&!parItem&&!oko; // haslo: jedno albo dwa słowa w „Szukaj” to wczorajsze szukanie, a nie zdanie
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){tloOd=Date.now();whDrop();flushNow();stopScan();return}
+  if(document.hidden){tloOd=Date.now();whDrop();flushNow();szkicZ();stopScan();return}
+  if(booted&&lsGet('fit.szkic'))lsSet('fit.szkic','');
   const noc=lastDay!==today(),dlugo=Date.now()-tloOd>36e5;lastDay=today();if(noc&&dlugo&&arkOn()&&pustyArk())close();
   if(!arkOn()){if(noc||dlugo)naDzis()}else if(noc){zNocy=1;render()}
   if(active()){closeStale();if(!active())softRender()}
   if(restEnd>Date.now()&&active())wake(true); // iOS zwalnia blokadę ekranu, gdy aplikacja schodzi w tło
   tick(); // licznik przerwy od razu aktualny po powrocie do aplikacji
 });
-addEventListener('pagehide',()=>{whDrop();flushNow()});
+addEventListener('pagehide',()=>{whDrop();flushNow();szkicZ()});
 
 /* ---------- pomocnicze ---------- */
 let tab='dieta',cur=today();
@@ -517,7 +518,7 @@ async function upCheck(force){
     else{up.dl=v;upDraw();if(await upGet(v)){up.v=v;up.dl=''}else up.at=0}
   }catch(e){up.err=1}
   up.busy=0;upDraw();upAuto()}
-function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&&!par&&!$('#sdz')&&!$('#shade').classList.contains('on'))upGo()} // par: niedokończone sprawdzanie paragonu jest tylko w pamięci strony
+function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&&!par&&!$('#sdz')&&!$('#shade').classList.contains('on'))upGo()} // par: niedokończone sprawdzanie paragonu
 function upGo(){lsSet('fit.upd',up.v);flushNow();location.reload()}
 function upBar(){const on=!!up.v&&!active(),nw=nwI>=0&&!on&&!active();$('#upd').hidden=!on;$('#nwp').hidden=!nw;if(nw){const n=nwL.length;$('#nwt').textContent=`Co nowego: ${nwI+1}\u00a0z\u00a0${n}`;$('#nwp [data-a=nwGo]').textContent=nwI+1<n?'Dalej':'Koniec'}document.body.classList.toggle('upd',on||nw)}
 function upDraw(){upBar();const c=$('#verc');if(c)c.innerHTML=verCard()}
@@ -942,7 +943,7 @@ function flist(trwa){ // trwa: ktoś jeszcze mówi
   if(onQ!==txt||!$('#on .empty,#on .card'))$('#on').innerHTML=(raw.length>1&&!kc?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Dane między innymi z Open Food Facts. Sprawdź z etykietą.</p>`:'');
 }
 /* ---------- paragon: zdjęcie albo wklejony tekst → sprawdzenie → „Kupione ostatnio” ----------
-   par: niedokończone sprawdzanie, zostaje w pamięci po zamknięciu arkusza (nie trafia do zapisu). Wiersze nie zmieniają miejsca po stuknięciu. */
+   par: niedokończone sprawdzanie, zostaje w pamięci po zamknięciu arkusza (nie trafia do zapisu, tylko do szkicu na wypadek zamknięcia strony). Wiersze nie zmieniają miejsca po stuknięciu. */
 let par=null; // {L: linie ze sprawdz(), d: data zakupów, open: rozwinięta linia, pom: rozwinięte pominięte}
 const parIle=()=>new Set(par.L.filter(l=>l.c>=0&&l.c!==null).map(l=>nz(l.m[l.c].name))).size;
 const parDo=l=>l.sek==='spr'&&!l.ruszone,parZost=()=>par.L.filter(parDo).length,parNag=n=>n?'Do sprawdzenia: '+n:'Sprawdzone'; // parDo: linia czeka na spojrzenie
@@ -1002,6 +1003,7 @@ function wlLicz(src){const w=ety,n=$('#etn')&&$('#etn').value.trim();if(n==null)
   for(const[id,k]of Object.entries(RECK)){const el=$('#'+id);if(el&&id!==src&&w.rec[k]==null)el.value=id==='eg'||wie?nbFmt(id,o[k]):''}
   const T=['p','f','c'].map(k=>d1(num($('#e'+k).value)));$('#wlp').hidden=!n;$('#wlb').hidden=!wie||!$('#wlr').hidden;$('#wlb').innerHTML=`<span>Białko <b>${T[0]}</b> · tłuszcz <b>${T[1]}</b> · węgl. <b>${T[2]}</b> g</span><u>Popraw</u>`; // bez nazwy widać samo pole na nazwę, a makro dopiero na prośbę
   $('#ett').textContent=w.id?'Zmiana dotyczy następnych wpisów. Dni już zapisane zostają bez zmian.':!n?'':!z.ile?'Nie znam nic podobnego. Podaj kalorie, resztę dopasuję.':Object.keys(w.rec).some(k=>k!=='g')?'':z.pewne?'Zgadnięte z podobnych produktów.':'Zgadnięte, ale podobne rzeczy bardzo się różnią. Sprawdź kalorie.';etyUpd()}
+const wlPola=()=>{for(const[id,k]of Object.entries(RECK))if($('#'+id)&&ety.rec[k]!=null)$('#'+id).value=nbFmt(id,ety.rec[k]);wlLicz()};
 function etyUpd(id){if(!$('#eta'))return;if(id&&ety.wl){const el=$('#'+id);ety.rec[RECK[id]]=el.value.trim()?num(el.value):null;return wlLicz(id)}
   const m=id&&$('#'+id).closest('.spr');if(m){m.classList.remove('spr');m.querySelector('label b').remove()} // poprawiona liczba nie jest już „do sprawdzenia”
   if(m&&!$('#sheet .spr'))$('#ett').textContent=`Na 100 ${ety.o.ml?'ml':'g'}. Porównaj ze zdjęciem.`;
@@ -1371,7 +1373,7 @@ const A={
   swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Zamień: '+short(i.name);onlyKod()},
   newFood(d){const q=$('#q');if(!(d&&d.k))newName=q&&!zd?q.value.trim().slice(0,90):''; // k: ze zdjęcia albo z kodu, nazwa już jest; inaczej to, co wpisane w „Szukaj”
     if(newName)newName=newName[0].toUpperCase()+newName.slice(1);ety={wl:1,nm:newName,rec:{}};wlShow()},
-  wlEdit(d){const f=S.foods[d.id];if(!f)return;ety={wl:1,id:f.id,nm:f.name,rec:{kcal:r(f.kcal),p:f.p,f:f.f,c:f.c}};wlShow();for(const[id,k]of Object.entries(RECK))if($('#'+id))$('#'+id).value=nbFmt(id,ety.rec[k]);wlLicz()},
+  wlEdit(d){const f=S.foods[d.id];if(!f)return;ety={wl:1,id:f.id,nm:f.name,rec:{kcal:r(f.kcal),p:f.p,f:f.f,c:f.c}};wlShow();wlPola()},
   wlMak(){$('#wlr').hidden=false;wlLicz()},
   etySet(d){$('#eg').value=nbFmt('eg',+d.g);etyUpd('eg')},
   etyAdd(){if(ety.wl)for(const i of['#etn','#ek'])if(!$(i).value.trim()){if(document.activeElement===$(i))toast($('#eta').textContent);return pisz($(i))}
@@ -1644,7 +1646,7 @@ const A={
   upCheckNow(){upCheck(true)},
   wipeAsk(){sheet('Usunąć wszystkie dane?',`<p class="cap" style="padding-left:0">Z tego urządzenia zniknie cały dziennik, treningi, plany i ustawienia${NATIVE?', także kopie dzienne z folderu Kopie':''}. Tego nie da się cofnąć.</p><p class="cap" style="padding-left:0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn" data-a="wipe">Usuń wszystko</button></div>`)},
   async wipe(){ // wszystko z tego urządzenia: stan (localStorage fit.v1 i IndexedDB), przerwa, potwierdzenie zastrzeżenia
-    restEnd=0;restLen=0;try{wake(false)}catch(e){}
+    restEnd=0;restLen=0;par=null;try{wake(false)}catch(e){}
     await wipeAll(); // localStorage fit.*, IndexedDB, a w aplikacji natywnej pliki stanu i kopie dzienne
     setS(blank());cur=today();tab='dieta';close();render();tick();toast('Wszystkie dane usunięte z tego urządzenia')},
   lic(){sheet('Teksty licencji',`<div class="card">${LICS.map(([t],i)=>`<button class="row" data-a="licShow" data-i="${i}"><div>${esc(t)}</div></button>`).join('')}</div>`)},
@@ -1842,16 +1844,30 @@ const odsun=()=>{if(doEW())return;
   const sh=$('#sheet'),n=wpisane()&&[...sh.childNodes],kl=sh.className,y=sh.scrollTop,st=[ety,swapItem,parItem],q=$('#q'),t=q&&$('#zdl')&&!$('#sheet.mow')&&!swapItem&&!parItem&&zd&&zd.length?q.value:'',m=addMeal,k=cur;zamkn();
   if(t)toast('Posiłek nie jest zapisany',()=>{tab='dieta';cur=k;render();A.add({m});$('#q').value=t;flist()},'Wróć');
   else if(n)toast('Zamknięte bez zapisu',()=>{if(cur!==k){cur=k;render()}[ety,swapItem,parItem]=st;sh.className=kl;sh.replaceChildren(...n);$('#shade').classList.add('on');$('#v').inert=true;sh.scrollTop=y;brud=1;shut.t=performance.now()},'Wróć')};
+/* Szkic: iPhone zamyka Szlif w tle, gdy brakuje mu pamięci, i ginie strona razem z tym, co ktoś właśnie pisał. Przy wyjściu w tło niezapisane słowa idą do fit.szkic, a otwarty od nowa Szlif pokazuje ten sam arkusz z tym samym tekstem, jakby nic go nie zamknęło.
+   Kto wraca do tej samej strony, ma wszystko na miejscu, więc szkic znika. Znika też tuż przed odtworzeniem: tekst, który zawiesiłby stronę, nie wraca w kółko. docs/dieta.md „Powrót do Szlifu” */
+const szkicZ=()=>{if(!booted)return;const e=$('#sheet :is(#q,#tzq,#zpt,#exn)'),t=e?e.value:'',n=$('#etn'),z=$('#sheet [data-a=exNoteSave]'),ew=$('#sheet [data-a=saveEW]')||$('#xn')&&exDo==='ewWpis',
+  x=ew?PT.zmiana()&&{r:'ew',w:PT.E}:parItem||$('#sheet.par')?{r:'par'}:swapItem?0:n&&ety&&ety.wl&&(brud||!ety.id&&n.value.trim())?{r:'wl',w:{wl:1,id:ety.id,nm:n.value,rec:ety.rec},k:newCode}
+    :t.trim()&&(e.id!=='exn'||t!==e.defaultValue)&&{r:e.id,t,mow:$('#sheet').className==='mow',n:e.id==='tzq'?tzN:null,s:trSel,e:z&&z.dataset.e};
+  if(x||par)lsSet('fit.szkic',JSON.stringify({...x,p:par,m:addMeal,d:cur,j:today(),at:Date.now()}));else if(lsGet('fit.szkic'))lsSet('fit.szkic','')};
+document.addEventListener('click',e=>{if(e.target.type==='file')szkicZ()},true); // aparat otwiera się nad Szlifem, a to wtedy najczęściej brakuje pamięci
+const szkicW=()=>{const s=lsGet('fit.szkic');if(!s)return 0;lsSet('fit.szkic','');try{return szkicP(JSON.parse(s),s)}catch(e){console.error(e);close();return 0}},szkicP=(x,s)=>{if(!(Date.now()-x.at<864e5))return 0;
+  par=x.p||null;const k=x.r,w=active();if(!k||k==='exn'&&!(w&&w.ex[x.e])||k==='ew'&&!S.workouts[x.w.id]||k==='q'&&x.j!==today()&&haslo(x.t,x.mow))return 0;
+  addMeal=x.m;if(/^(q|wl|par)$/.test(k)){tab='dieta';cur=x.d;zNocy=+(cur!==today())}else{tab='trening';trSel=x.s}render(); // dzień szkicu: zdanie sprzed północy należy do tamtej kolacji
+  if(k==='par')parShow(0);else if(k==='wl'){newCode=x.k;ety=x.w;wlShow();wlPola();if(['p','f','c'].some(f=>ety.rec[f]!=null))$('#wlr').hidden=false;brud=1}
+  else if(k==='ew')zPT(()=>{const w=S.workouts[x.w.id];PT.otworz(w,plW(w));PT.E.ex=x.w.ex;A.ewRys()});else if(k==='tzq')A.tzMow({...x.n,t:x.t});else if(k==='q'&&x.mow){Object.assign(mowP,{t:x.t,at:Date.now(),n:ileW()});A.mow({m:x.m,t:x.t})}
+  else{k==='q'?A.add({m:x.m}):k==='zpt'?A.zpNew():A.exNote({e:x.e});const e=$('#'+k);e.value=x.t;if(k==='q')flist();else brud=1}
+  if(document.activeElement)document.activeElement.blur();if(document.hidden)lsSet('fit.szkic',s);return 1};
 arkInit(()=>{odsun();shut.t=shut.p=-1e3}); // po ściągnięciu palcem nie ma drugiego stuknięcia, a ten sam przycisk ma od razu otworzyć arkusz jeszcze raz
 kartaInit({render,toast,gone,close,put,pokaz:tpzShow,szukaj:i=>{pick={edit:i};A.swapAny()},znak:IC.ok});
 przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Usuń',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Podwój',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}
 });
-tekst();await storeReady;booted=1;if($('#sheet.wst')){$('#sheet').className='';$('#sheet').innerHTML='';$('#shade').classList.remove('on')}closeStale();tab=active()||trainOnly()?'trening':'dieta';render();if(!podStart()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
+tekst();await storeReady;booted=1;if($('#sheet.wst')){$('#sheet').className='';$('#sheet').innerHTML='';$('#shade').classList.remove('on')}closeStale();tab=active()||trainOnly()?'trening':'dieta';render();if(!podStart()&&!szkicW()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
 if(prevV!==VER)lsSet('fit.verpl',VER);
 (nwOd===VER?Promise.resolve():nowosci()).then(()=>{const z=$('#v [data-a=settings]');if(nwIl()&&z)z.outerHTML=zeb();
-  if(prevV!==VER&&S.savedAt&&!$('#toast').classList.contains('on')){if(nwIl()&&zaczD().nowe!==today()){zaczZ('nowe');toast('Masz teraz Szlif '+VER,()=>A.nowe({}),'Co nowego')}else toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')}},()=>{});
+  if(prevV!==VER&&S.savedAt&&!arkOn()&&!$('#toast').classList.contains('on')){if(nwIl()&&zaczD().nowe!==today()){zaczZ('nowe');toast('Masz teraz Szlif '+VER,()=>A.nowe({}),'Co nowego')}else toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')}},()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tekst()});
 upStart();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});

@@ -70,10 +70,22 @@ iPhone trzyma Szlif w pamięci godzinami, więc po odblokowaniu telefonu wraca t
 
 - Następnego dnia albo po godzinie ekran wraca na dziś, choćby został otwarty inny dzień, a posiłek na pulpicie wybiera znowu Szlif (`naDzis` w `ui/app.js`). Wcześniej poranne „+ Śniadanie” wpisywało się do dnia zostawionego wieczorem. Krótsza przerwa niczego nie zmienia, a zwinięty pasek zostaje zwinięty.
 - Otwarty arkusz zostaje przy dniu, w którym go otwarto: „Usuń”, „Zapisz” i „Przenieś do” szukają rzeczy na liście tego dnia, a niezapisane zdanie trafia do kolacji, przy której powstało. Nagłówek pod spodem mówi już „Wczoraj”, a po zamknięciu arkusza ekran jest na dziś. Kto dopisuje arkusz działający na rzeczach z listy, nie zmienia `cur`, gdy ten arkusz jest otwarty.
-- „Dodaj” bez wpisanego tekstu i waga po nocy się zamykają: rano ktoś chce wpisać śniadanie i dzisiejszą wagę.
+- „Dodaj” bez wpisanego tekstu albo z jednym czy dwoma słowami do szukania i waga po nocy się zamykają: rano ktoś chce wpisać śniadanie i dzisiejszą wagę. Zdanie i to, co powiedziano do mikrofonu, zostaje (`haslo` w `ui/app.js`).
 - „Cofnij” w komunikacie pamięta swój dzień (`d.id`), a nie ten, który akurat widać.
 
 Test: `tests/na-dzis.js`.
+
+### Gdy iPhone zamknie Szlif w tle
+
+Gdy brakuje pamięci (często wystarczy zrobić zdjęcie aparatem), iPhone zamyka stronę i nikogo nie uprzedza. Wpisy są zapisane od razu, ale do 1.61.0 ginęło to, co ktoś właśnie pisał. Teraz przy każdym wyjściu w tło i przy otwarciu aparatu niezapisane rzeczy idą do `fit.szkic` w pamięci telefonu (`szkicZ` w `ui/app.js`), a otwarty od nowa Szlif pokazuje ten sam arkusz z tym samym tekstem (`szkicW`), bez pytania i bez komunikatu.
+
+- Wraca: zdanie w „Dodaj” i z mikrofonu, trening zdaniem (z notatek także następne w kolejce), plan z tekstu, własny produkt razem z kodem kreskowym, notatka przy ćwiczeniu, „Popraw serie” i sprawdzany paragon. Zamknięty paragon czeka jak dotąd pod „Wróć do sprawdzania”.
+- Nie wraca: co zapisane albo zamknięte krzyżykiem, szkic starszy niż doba, wczorajsze szukanie i pojedyncze liczby (gramy, waga).
+- Zdanie należy do posiłku i dnia, przy którym powstało, tak samo jak w arkuszu, którego telefon nie zamknął.
+- Kto wraca do tej samej strony, ma wszystko na miejscu, więc szkic znika. Znika też tuż przed odtworzeniem, żeby tekst, który zawiesiłby stronę, nie wracał w kółko.
+- Szkicu nie ma w kopii, a „Usuń wszystkie dane” go kasuje.
+
+Test: `tests/szkic.js`.
 
 ## Posiłek jak ostatnio
 

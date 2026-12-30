@@ -7,3 +7,4 @@ następna wersja 18:48 lokalnie, po zabezpieczeniu przejścia
 2026-12-30 06:51 claude/wersja-1612 safari-upd.js
 2026-12-30 09:56 claude/wersja-1620 dym.js
 2026-12-30 10:46 claude/wersja-1630 dym.js
+2026-12-30 11:04 claude/wersja-1630 dym.js

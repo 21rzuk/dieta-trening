@@ -52,6 +52,14 @@ const slowa=f=>{let x=glowy.get(f);if(!x){const n=(f.n||nz(f.name)).replace(/\([
 const ROZM=/\([^)]*\)?|(^| )\d+([.,]\d+)? ?(x|szt|er|st|g|gr|kg|ml|cl|l)?(?![a-z0-9%.,])|\b(puszka|butelka|classic|klasyczn[a-z]*|original|oryginaln[a-z]*)\b/g,sama=n=>{const x=nz(n).replace(ROZM,' ');return/(?![a-z])\p{L}|%/u.test(x)?'':x.replace(/[^a-z0-9]+/g,' ').trim()},mediana=l=>l.sort((a,b)=>a-b)[l.length>>1];
 const listy=new WeakMap; // lista -> słowo z literówką -> o które mogło chodzić; sl: własne produkty, z którymi to policzono
 
+/* „filet wędzony z kurczaka 50 g”, „sprite 0,5 l”, „serek 200”: jedna ilość przy nazwie. {t: nazwa bez ilości, g: gramy}; wiersze listy mówią wtedy i dodają tyle, ile padło.
+   null, gdy ilości nie ma, są dwie albo to nie ilość jedzenia: „baton 20 g białka”, „mąka typ 500”, „na 100 g”. */
+const ILE_W=/(?:(\d{1,2}) ?[x*×] ?)?(\d+(?:[.,]\d+)?) ?(kg|kilo|dag|dkg|deko|gram[a-z]*|gr|g|ml|litr[a-z]*|l)(?![a-z0-9%])/g,RAZY=u=>/^k/.test(u)||/^l/.test(u)?1000:/^d/.test(u)?10:1;
+export function ileG(raw){const q=nz(raw).replace(/\s+/g,' ').trim(),M=[...q.matchAll(ILE_W)];if(M.length>1)return null;let m=M[0],g=m&&(+m[1]||1)*m[2].replace(',','.')*RAZY(m[3]);
+  if(m){if(/^ ?(bial|protein|wegl|tluszcz|cukr|blonnik|soli)/.test(q.slice(m.index+m[0].length))||/\bna $/.test(q.slice(0,m.index)))return null}
+  else{m=q.match(/ (\d{2,4})$/);if(!m||/^mak|\b(typ|nr|rok)$/.test(q.slice(0,m.index))||m[1]<20)return null;g=+m[1]}
+  const t=(q.slice(0,m.index)+' '+q.slice(m.index+m[0].length)).replace(/\s+/g,' ').trim();return g>=1&&g<=3000&&/[a-z]{2}/.test(t)?{t,g:Math.round(g)}:null}
+
 /* Gdy całe zdanie nic nie znajduje, odpadają słowa, które nie mówią, co to za jedzenie: gdzie, z kim, kiedy i ile („pierogi u babci”). Póki coś pasuje
    do wszystkich słów, zostają: „kotlet domowy” albo „kanapka z kurczakiem” nie tracą sensu. Na końcu wystarczy samo jedzenie z początku. */
 const DOPISEK=/^(u|od|po|przy|dla|babc|mam|ciot|cioc|tesc|dziad|tat|zon|maz|kolez|koleg|sasiad|prac|biur|biurz|szkol|dom|domow|miasto|miesci|miast|restauracj|knajp|bar|wynos|spacer|wycieczk|imprez|obiad|sniadan|kolacj|lunch|deser|przekask|wczoraj|wczorajsz|dzis|dzisiaj|jutro|rano|wieczor|resztk|kawal|kawalek|kawalk|porcj|talerz|misk|miseczk|kubek|kubk|szklan|szklank|kromk|garsc|lyzk|lyzeczk|plaster|plastr|sztuk|puszk|butelk|duz|mal|sredn|spor|ciepl|zimn|goracy|gorac|swiez|pyszn|dobr|zwykl|swiateczn|wigilijn|noworoczn|jeden|dwa|dwie|dwoch|trzy|trzech|troche|troch|gol|plasterek|plasterk|kromeczk|kawaleczek|kawaleczk|kawal|szkl|szklaneczk|opakowani|cieplo|robot|roboty|wlasn|mlod|lekk)$/;

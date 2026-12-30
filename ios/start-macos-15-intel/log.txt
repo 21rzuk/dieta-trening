@@ -60,3 +60,7 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 2266.6 zdarzenia ikona, powrót po końcu, zegar na cały ekran [{"t":0.31,"co":"dźwięk","st":"running","koniec":0.67,"stk":"running"},{"t":9.91,"co":"nie widać"},{"t":66.38,"co":"widać"}]
 2266.6 WYNIK ikona | powrót po końcu, zegar | {"sygnaly":[[0.31,"running",0.67]],"wyjscie":[9.91],"powrot":[66.38],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[66.43,"+1:06"],[67.22,"+1:07"],[68.25,"+1:08"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 2273.6 WYNIK potem | ikona, powrót po końcu, zegar na cały ekran: dźwięki po następnym ptaszku | []
+2350.3 zegar dźwięku przez 1 s ["running",1]
+2350.3 zdarzenia ikona, na ekranie, pasek [{"t":0.79,"co":"dźwięk","st":"running","koniec":1.14,"stk":"running"}]
+2350.3 WYNIK ikona | na ekranie, pasek | {"sygnaly":[[0.79,"running",1.14]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.24,"0:59"],[-57.23,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+2357.1 WYNIK potem | ikona, na ekranie, pasek: dźwięki po następnym ptaszku | []

@@ -6,7 +6,7 @@ const url=process.env.URL0||'http://localhost:8123/',DZIS=new Date().toLocaleDat
 const DANE={settings:{setup:1,kcal:2200,p:140,f:70,c:250,u:1},days:{[DZIS]:{id:DZIS,items:[{id:'i1',meal:0,name:'Płatki owsiane',g:60,kcal:220,p:8,f:4,c:36}],u:1}},workouts:{},routines:{},foods:{},favs:{},savedAt:1};
 (async()=>{const b=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{}),args:['--no-sandbox']}),errs=[];
 const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:process.argv[2]||'light',serviceWorkers:'block',timezoneId:'Europe/Warsaw',locale:'pl-PL'});
-await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999');if(!localStorage['fit.v1'])localStorage.setItem('fit.v1',s)},JSON.stringify(DANE));
+await c.addInitScript(s=>{localStorage.removeItem('fit.szkic');localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999');if(!localStorage['fit.v1'])localStorage.setItem('fit.v1',s)},JSON.stringify(DANE));
 await c.route(/openfoodfacts\.org/,r=>r.abort());
 const nowa=async(przed)=>{const p=await c.newPage();p.setDefaultTimeout(9000);p.on('pageerror',e=>errs.push(e.message));if(przed)await p.addInitScript(przed);await p.goto(url);await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(900);return p};
 const tap=async(p,s,ms=600)=>{await p.locator(s).first().click();await p.waitForTimeout(ms)},tx=async(p,s)=>(await p.locator(s).first().innerText()).replace(/\s+/g,' ').trim(),widac=p=>p.evaluate(()=>document.querySelector('#toast').classList.contains('on')),zdj=async(p,n)=>{if(process.env.ZDJ)await p.screenshot({path:process.env.ZDJ+'/'+n+'.png'})};

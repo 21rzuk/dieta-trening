@@ -1,0 +1,30 @@
+61.1 palec: nie ma połączenia: palec
+131.2 palec: nie ma połączenia: palec
+169.0 serwuję claude/wersja-1580 0926ee9
+239.3 openurl: jeszcze raz
+302.1 WYNIK 1. zwykła sieć | po kodzie | {"adres":"localhost:8131","wst":683,"guz":19434,"xy0":"20,194,362","xy1":"20,194,362","przeskok":0,"klasa":"full","naglowek":"Trening i makro. Wystarczy.","przyciski":["Zapisz posiłek","Zacznij trening","English version"],"wczytan":1,"szPon":null,"nav":true,"ver":"1.58.0","bledy":[]}
+377.8 WYNIK 1. zwykła sieć | całość | PRZERWANE stuknięcie nie doszło
+463.2 WYNIK 1. ui/app.js czeka 9 s | przed kodem | {"adres":"localhost:8132","wst":192,"guz":null,"xy0":"20,194,362","xy1":"","przeskok":0,"klasa":"full wst","naglowek":"Trening i makro. Wystarczy.","przyciski":[],"wczytan":1,"szPon":null,"nav":false,"ver":"1.58.0","bledy":[]}
+542.7 WYNIK 1. ui/app.js czeka 9 s | po 8 s | {"adres":"localhost:8132","wst":192,"guz":null,"xy0":"20,194,362","xy1":"","przeskok":0,"klasa":"full wst","naglowek":"Trening i makro. Wystarczy.","przyciski":[],"wczytan":1,"szPon":null,"nav":false,"ver":"1.58.0","bledy":[]}
+557.2 WYNIK 1. ui/app.js czeka 9 s | po kodzie | {"adres":"localhost:8132","wst":192,"guz":87842,"xy0":"20,194,362","xy1":"20,194,362","przeskok":0,"klasa":"full","naglowek":"Trening i makro. Wystarczy.","przyciski":["Zapisz posiłek","Zacznij trening","English version"],"wczytan":1,"szPon":null,"nav":true,"ver":"1.58.0","bledy":[]}
+576.3 przesunięcie strony [0,62]
+605.1 WYNIK 1. ui/app.js czeka 9 s | stuknięte „Zacznij trening” | {"arkusz":false,"zakladka":"trening"}
+660.0 WYNIK 1. wolna sieć 150 KB/s | po kodzie | {"adres":"localhost:8133","wst":1157,"guz":5749,"xy0":"20,225,362","xy1":"20,225,362","przeskok":0,"klasa":"full","naglowek":"Trening i makro. Wystarczy.","przyciski":["Zapisz posiłek","Zacznij trening","English version"],"wczytan":1,"szPon":null,"nav":true,"ver":"1.58.0","bledy":[]}
+672.4 WYNIK 1. wolna sieć 150 KB/s | stuknięte „Zacznij trening” | {"arkusz":false,"zakladka":"trening"}
+801.5 WYNIK 2. core/cele.js urwany 3 razy | koniec po 129 s | {"adres":"localhost:8134","wst":40,"guz":null,"xy0":"20,194,362","xy1":"","przeskok":0,"klasa":"full wst","naglowek":"Trening i makro. Wystarczy.","przyciski":[],"wczytan":7,"szPon":"6","nav":false,"ver":"1.58.0","bledy":[]}
+801.5 WYNIK 2. core/cele.js urwany 3 razy | pytania o urywane pliki | [["/core/cele.js",1]]
+815.4 WYNIK 2. core/cele.js urwany 3 razy | całość | PRZERWANE nie ma #sheet [data-a=obGo][data-t=trening]
+953.4 WYNIK 2. core/cele.js urwany 3 razy, powtórka | koniec po 133 s | {"adres":"localhost:8135","wst":40,"guz":null,"xy0":"20,194,362","xy1":"","przeskok":0,"klasa":"full wst","naglowek":"Trening i makro. Wystarczy.","przyciski":[],"wczytan":7,"szPon":"6","nav":false,"ver":"1.58.0","bledy":[]}
+953.4 WYNIK 2. core/cele.js urwany 3 razy, powtórka | pytania o urywane pliki | [["/core/cele.js",1]]
+1034.7 WYNIK 2. core/cele.js urwany 3 razy, powtórka | całość | PRZERWANE nie ma #sheet [data-a=obGo][data-t=trening]
+1179.8 WYNIK 2. pliki core i ui od a do m urwane raz | koniec po 136 s | {"adres":"localhost:8136","wst":102,"guz":null,"xy0":"20,194,362","xy1":"","przeskok":0,"klasa":"full wst","naglowek":"Trening i makro. Wystarczy.","przyciski":[],"wczytan":7,"szPon":"6","nav":false,"ver":"1.58.0","bledy":[]}
+1179.8 WYNIK 2. pliki core i ui od a do m urwane raz | pytania o urywane pliki | [["/core/jezyk.js",1],["/core/foods.js",1],["/core/dania.js",3],["/core/miary.js",1]]
+1181.9 WYNIK 2. pliki core i ui od a do m urwane raz | całość | PRZERWANE nie ma #sheet [data-a=obGo][data-t=trening]
+1187.6 serwuję claude/wersja-1570 64432da
+1228.3 telefon claude/wersja-1570 {"ikona":false,"ver":"1.57.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.57.0":105},"baza":["2026-12-29"],"skaner":true}}
+1229.5 serwuję claude/wersja-1580 0926ee9
+1367.0 WYNIK 3. z 1.57.0 na 1.58.0, 1 | cztery otwarcia: [na początku, po 12 s, wpis, powitanie] | [["1.57.0","1.58.0",true,{"powitanie":null,"arkusz":"","bledy":[]}],["1.58.0","1.58.0",true,{"powitanie":null,"arkusz":"","bledy":[]}],["1.58.0","1.58.0",true,{"powitanie":null,"arkusz":"","bledy":[]}],["1.58.0","1.58.0",true,{"powitanie":null,"arkusz":"","bledy":[]}]]
+1370.6 serwuję claude/wersja-1570 64432da
+1418.5 telefon claude/wersja-1570 {"ikona":false,"ver":"1.57.0","nav":true,"skyr":true,"ctrl":true,"log":[]} {"dieta-trening-v2":{"kod":{"1.57.0":105},"baza":["2026-12-29"],"skaner":true}}
+1420.4 serwuję claude/wersja-1580 0926ee9
+1558.4 WYNIK 3. z 1.57.0 na 1.58.0, 2 | cztery otwarcia: [na początku, po 12 s, wpis, powitanie] | [["1.57.0","1.58.0",true,{"powitanie":null,"arkusz":"","bledy":[]}],["1.58.0","1.58.0",true,{"powitanie":null,"arkusz":"","bledy":[]}],["1.58.0","1.58.0",true,{"powitanie":null,"arkusz":"","bledy":[]}],["1.58.0","1.58.0",true,{"powitanie":null,"arkusz":"","bledy":[]}]]

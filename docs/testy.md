@@ -63,7 +63,7 @@ Wynik to liczba błędów, niewygód i drobiazgów, lista ekranów i przycisków
 
 Te same testy, bez zmian w ich kodzie, na WebKicie z Playwrighta, bo ludzie mają iPhone'y, a reszta tego pliku chodzi w Chrome. Robi to maszyna GitHuba (w kontenerze jest tylko Chrome): w `tests/safari/start.txt` wpisz nazwy testów albo „wszystkie” i wgraj tę zmianę na gałąź, która stoi w `branches` w `.github/workflows/safari.yml`. Rusza tylko po zmianie `start.txt`, nigdy na `main`, idzie na ośmiu maszynach i trwa 3–5 minut. Zawsze kończy się na zielono, a wynik czyta `node tests/safari/wyniki.js` (ostatni bieg na tej gałęzi; z nazwą testu wszystkie jego błędy, z `--zdjecia=FOLDER` ekrany z chwili błędu). W logu są wiersze: `##W` test i liczba sprawdzeń, `##F` wiersz z błędem, `##E` koniec wypisu testu, który stanął, `##S` ostatnie stuknięcia, `##I` zdjęcie ekranu z chwili błędu (base64).
 
-W `start.txt` mogą też stać: `-nazwa` (pomiń ten test), `tester:ekrany:nowa` i `tester:zadania,zapis,losowo` (tester z `--tylko` i `--osoba`; `##T` to jego wynik) oraz `zdania` (wszystkie zdania o jedzeniu w jednej wersji, do porównania z tym samym poleceniem w Chrome: `node tests/tester/zdania.js FOLDER - --wszystkie`). Na 1.61.1 oba silniki przeczytały wszystkie 5891 zdań tak samo.
+W `start.txt` mogą też stać: `-nazwa` (pomiń ten test), `tester:ekrany:nowa` i `tester:zadania,zapis,losowo` (tester z `--tylko` i `--osoba`; `##T` to jego wynik) oraz `zdania` (wszystkie zdania o jedzeniu w jednej wersji, do porównania z tym, co to samo polecenie wypisze w Chrome: `node tests/tester/zdania.js FOLDER - --wszystkie > PLIK`, potem `wyniki.js zdania --zdania=PLIK`). Na 1.61.1 oba silniki przeczytały wszystkie 5891 zdań tak samo.
 
 Testy proszą Playwrighta o Chrome'a, a `NODE_PATH` podstawia im `tests/safari/playwright/index.js`. On oddaje WebKit i dokłada to, czego WebKitowi na Linuksie brakuje: palec prowadzony krok po kroku, aparat z jednym nieruchomym obrazem, głos, brak internetu (milknie serwer), a testom aktualizacji pamięć na dysku, jak w telefonie. Nowy test nie musi nic o tym wiedzieć.
 
@@ -73,6 +73,8 @@ Czego ten bieg nie powie: jak działa prawdziwy dotyk, klawiatura, drgania i apa
 - `serie`: trzy w części „komputer z klawiaturą”, bo Safari z myszą nie zostawia liczby zaznaczonej po kliknięciu.
 
 `walkthrough`, `etykieta` i `podsluch` idą bez service workera (z nim WebKit nie pokazuje Playwrightowi zapytań strony), więc ich sprawdzenia bez internetu nic tam nie mówią. Pilnuje ich `bez-sieci`.
+
+Test, który pada raz na jakiś czas, wpisz kilka razy w tym samym wierszu, także z opcją: `bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11`. Testy nie mogą wychodzić do prawdziwej bazy online: jej adresy maszyna kieruje do siebie (`/etc/hosts` w `safari.yml`), nowy adres w aplikacji trzeba tam dopisać.
 
 Tak wyszły dwie rzeczy, których Chrome nie pokazuje: część aplikacji urwana przy pierwszym otwarciu nie dawała się już wczytać ([start.md](start.md)), a aktualizacja stawała, gdy pamięć zgubiła plik, który już doszedł (`install` w `sw.js`, przypadek 17 w `bez-sieci`).
 

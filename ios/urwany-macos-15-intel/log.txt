@@ -1,0 +1,8 @@
+61.3 palec: nie ma połączenia: palec
+121.9 palec: nie ma połączenia: palec
+182.9 serwuję claude/wersja-1580 0926ee9
+228.8 openurl: jeszcze raz
+253.0 openurl: jeszcze raz
+275.9 openurl: jeszcze raz
+298.3 openurl: jeszcze raz
+306.3 WYNIK HTTP/2, reset pliku | całość | PRZERWANE openurl nie działa

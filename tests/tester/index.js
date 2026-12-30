@@ -11,11 +11,7 @@
 //   --bez-szukania  gdy znane drogi do zadania nie działają, od razu mówi, że się nie udało, zamiast przez trzy minuty szukać nowej
 //   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --tekst=23  „Większy tekst” z iPhone'a (17 to zwykły);  --ekran=320x568  wszyscy na takim telefonie (tyle ma iPhone SE z powiększonym ekranem);  --rowno=3  mniej naraz na słabszym komputerze;  --czas=150  po tylu sekundach zwiedzanie kończy się raportem z tego, co zdążyło;  OUT=folder  gdzie raport
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. Czas aplikacji stoi (zegar.js), więc to samo ziarno daje tę samą drogę klikania.
-<<<<<<< HEAD
 const fs=require('fs'),path=require('path'),osoby=require('./osoby'),telefon=require('./telefon'),ekrany=require('./ekrany'),zadania=require('./zadania'),pliki=require('./pliki'),raport=require('./raport'),miesiac=require('./miesiac'),{sens,roznica,bezId,zleDane,bezProduktow}=require('./dane');
-=======
-const fs=require('fs'),path=require('path'),osoby=require('./osoby'),telefon=require('./telefon'),ekrany=require('./ekrany'),zadania=require('./zadania'),pliki=require('./pliki'),raport=require('./raport'),{sens,roznica,bezId,zleDane,bezProduktow}=require('./dane');
->>>>>>> origin/claude/nastepna
 const arg=(n,d)=>{const a=process.argv.find(x=>x.startsWith('--'+n+'='));return a?a.slice(n.length+3):d};
 const KROKI=+arg('kroki',450),ROWNO=+arg('rowno',6),ZIARNO=+arg('ziarno',1),CZESCI=arg('tylko',process.argv.includes('--dwa')?'ekrany':'').split(',').filter(Boolean),robi=x=>!CZESCI.length||CZESCI.includes(x);
 const OUT=process.env.OUT||path.join(__dirname,'wynik'),BAZA=path.join(__dirname,'ostatni.json'),NOW=+new Date(arg('dzien','2026-12-21')+'T18:00:00'),RAZEM=arg('razem',''),dzien=now=>n=>{const d=new Date(now);d.setDate(d.getDate()+n);return osoby.iso(d)};
@@ -28,7 +24,7 @@ const REGULY={
   'wyjscie':['blad','Aplikacja znika z ekranu'],
   'przewija-sie-w-bok':['blad','Strona ucieka w bok'],
   'inny-dzien':['blad','Wpis trafia do innego dnia'],'stary-dzien':['blad','Na ekranie stoi nie ten dzień'],'zly-posilek':['blad','Wpis trafia do innego posiłku'],'nie-zapisane':['blad','Stuknięte, a w zapisie tego nie ma'],'sama-zmiana':['blad','Wpisy zmieniają się, gdy nikt nic nie robi'],
-  'inna-liczba':['blad','Zapisało się co innego, niż stało na przycisku'],'inne-kalorie':['blad','Na przycisku inne kalorie niż w zapisie'],'kolko':['blad','Kółko na Diecie nie zgadza się z listą'],'dawny-trening':['blad','Zmienia się dawny trening'],'dwa-treningi':['blad','Trwają dwa treningi naraz'],
+  'inna-liczba':['blad','Zapisało się co innego, niż stało na przycisku'],'inne-kalorie':['blad','Na przycisku inne kalorie niż w zapisie'],'kolko':['blad','Kółko na Diecie nie zgadza się z listą'],'dawny-trening':['blad','Zmienia się dawny trening'],'dwa-treningi':['blad','Trwają dwa treningi naraz'],'zly-plan':['blad','Plan zmienił się sam'],
   'zasada':['blad','Złamana zasada, ustalona przy wcześniejszym zgłoszeniu'],'dwa-razy':['blad','Szybkie podwójne stuknięcie włącza coś, czego nikt nie wybrał'],'martwe':['niewygoda','Stuknięcie nic nie robi'],'zasloniete':['niewygoda','Przycisk zasłonięty przez coś innego'],'absurd':['niewygoda','Aplikacja przyjmuje absurdalną liczbę bez pytania'],'wolno':['niewygoda','Reakcja wolniejsza niż 0,4 s'],
   'pod-komunikatem':['niewygoda','Stuknięcie w komunikat wpisuje to, co jest pod nim'],
   'komunikat-zaslania':['niewygoda','Komunikat leży na przycisku, którego nie da się spod niego wysunąć'],

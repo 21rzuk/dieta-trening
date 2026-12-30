@@ -1,80 +1,51 @@
 # Testy
 
+Serwer stoi w tle przez cały czas i podaje badany folder. Strefa jest potrzebna, bo między północą w Polsce a północą UTC testy liczyłyby inny dzień niż aplikacja.
+
 ```
-npx http-server -p 8123 -c-1
-node tests/walkthrough.js light
-node tests/szablony.js light
-node tests/ustawienia.js light
-node tests/uwagi.js light
-node tests/sztuki.js light
-node tests/paragon.js light
-node tests/paragon-zdjecie.js
-node tests/etykieta.js light
-node tests/powitanie.js light
-node tests/zapis.js
-node tests/zapis-kawalki.js
-node tests/kopia.js
-node tests/podsluch.js
-node tests/rok.js light
-node tests/start.js light
-node tests/pierwsze-slowo.js light         # mikrofon: ekran nie staje przy pierwszym słowie
-node tests/spis.js                        # spis nazw w szukaniu, bez przeglądarki
-node tests/cele.js
-node tests/progres.js
-node tests/sam-trening.js
-node tests/serie.js light
-node tests/liczby.js
-node tests/na-pewno.js light
-node tests/cale-cwiczenie.js light
-node tests/zrobione.js light
-node tests/z-planu.js light
-node tests/nauka.js
-node tests/przerwa-krok.js light
-node tests/palcem.js light
-node tests/liczba-palcem.js light
-node tests/przesun.js light
-node tests/zdanie.js
-node tests/zdanie-kcal.js
-node tests/wartosci.js
-node tests/dzien-zdaniem.js
-node tests/przyklady.js light
-node tests/dzien-lista.js
-node tests/zdrobnienia.js
-node tests/bez-przecinkow.js              # zdania bez przecinków, tak jak je stawia dyktowanie: pary rzeczy, całe posiłki i spisane zdania
-node tests/litery.js                      # zdania wpisywane litera po literze, z historią i bez: rozbiór nie może się wywrócić
-node tests/plan-zdanie.js light
-node tests/cwiczenia.js light
-node tests/ptaszek-tempo.js
-node tests/koniec-przerwy.js
-node tests/zajeta-strona.js
-node tests/partie.js light
-node tests/ciecia.js light               # ta sama rzecz nie jest napisana dwa razy
-node tests/przegrane.js light
-node tests/klocki.js light
-node tests/kciuk.js light
-node tests/stoper.js light
-node tests/dlaczego.js light
-node tests/historia.js light
-node tests/nowosci.js light
-node tests/literowki.js light
-node tests/porcje.js light
-node tests/podaj.js light
-node tests/kesy.js light
-node tests/sedzia.js light
-node tests/klawiatura.js
-node tests/duza-czcionka.js light
-node tests/plyty.js light
-node tests/trend.js light                 # wygładzona waga, tempo i spalanie na losowych seriach; „silnik” bez przeglądarki
-node tests/tydzien.js light
-node tests/aktualizacja.js
-node tests/bez-sieci.js                  # brak sieci, sieć wolna, zawieszona i urwana w połowie pliku, także w trakcie aktualizacji; ok. 3 minuty, własny serwer
-node tests/komunikaty.js                 # co mówi Szlif, gdy coś się nie uda: zapis, wczytanie kopii, brak sieci; długi komunikat zostaje dłużej. ZDJ=folder: zrzuty
-node tools/wersja.js
+export TZ=Europe/Warsaw
+npx http-server -p 8123 -c-1 -s            # w osobnym oknie albo w tle
+node tests/walkthrough.js light            # jeden test; drugi raz z dark
+node tools/wersja.js                       # numer wszędzie ten sam, sw.js zna każdy moduł
 node tests/tester/mozna.js                 # przed każdym wgraniem: MOŻNA albo NIE, około 2 minut
-node tests/tester
+node tests/tester                          # pełny tester
 ```
 
-Test przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
+Kod wyjścia 0 znaczy, że przeszło. Testy bez przeglądarki pomijają `light` i `dark`. Wszystkie naraz, po cztery (kilkanaście minut na czterech rdzeniach):
+
+```
+mkdir -p /tmp/szlif && ls tests/*.js | xargs -n1 basename -s .js \
+ | grep -vxE 'rok-dane|dlaczego-osoby|zwykly-dzien|ruch-pomoc|stuk|sedzia|rok|bez-sieci|aktualizacja|en-ekrany|paragon-zdjecie|liczby|palcem|plan-zdanie|klawiatura' \
+ | xargs -P4 -I{} sh -c 'timeout 200 node tests/{}.js light > /tmp/szlif/{}.txt 2>&1 || echo "PADŁ {}"'
+```
+
+Pięć pierwszych nazw to pliki pomocnicze, nie testy. Reszta idzie potem po jednym, bo przy zajętym komputerze pada bez powodu: `for t in sedzia rok bez-sieci aktualizacja en-ekrany paragon-zdjecie liczby palcem plan-zdanie klawiatura; do node tests/$t.js light || echo "PADŁ $t"; done`.
+
+## Co puścić po jakiej zmianie
+
+Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz do tej tabeli.
+
+| Zmiana | Testy |
+| --- | --- |
+| Cokolwiek na ekranie | `walkthrough`, `budzet` (limit przycisków i słów), `pulpit`, `ciecia`, `duza-czcionka`, `komunikaty`, `podpowiedz`, `uwagi` |
+| Posiłek ze zdania | `zdanie`, `zdanie-kcal`, `wartosci`, `bez-przecinkow`, `litery`, `nazwa`, `zdrobnienia`, `slysze`, `na-oko`, `sklad`, `niedojedzone`, `notka`, `notatki`, `roznica`, `poprawka`, `poprawki-listy`, `sprawdz`, `menu`, `napoje`, `tluszcz`, `moje-miary`, `dania-z`, `dzien-zdaniem`, `dzien-lista`, `przyklady`, `samo-kcal`, `jak-zwykle`; do tego dwie próby `zdania.mjs` i `przecinki.mjs` niżej |
+| Garnek, przepis, resztki | `kuchnia`, `kuchnia-app`, `czesc`, `domowe-dni`, `przepis` |
+| Baza produktów, szukanie, porcje | `szukaj`, `spis`, `literowki`, `porcje`, `miejsca`, `zgadnij`, `wartosci`, `kesy` |
+| Lista dnia, „Dodaj”, propozycje posiłku | `szablony`, `sztuki`, `poprawki`, `dopisz`, `posilek-tytul`, `pora-obiadu`, `drugie-sniadanie`, `lodowka`, `zakupy`, `stol`, `piec`, `przesun` |
+| Zdjęcia, paragon, kody | `paragon`, `paragon-zdjecie`, `zamowienie`, `etykieta`, `oko`, `podaj` |
+| „Dzień z telefonu” | `slad`, `reguly`, `slady-app` |
+| Cel kalorii, waga, tydzień | `cele`, `cel-wpisy`, `powitanie`, `trend`, `waga-palcem`, `tydzien`, `dlaczego`, `na-pewno` |
+| Silnik progresu i plan | `progres`, `nauka`, `pierwszy`, `nastepny`, `przegrane`, `z-planu`, `klocki`, `plan-zdanie`, `partie` |
+| Trening na ekranie | `ekran-trening`, `serie`, `cale-cwiczenie`, `zrobione`, `niezrobione`, `zamiana`, `superseria`, `stoper`, `przerwa-krok`, `koniec-przerwy`, `ptaszek-tempo`, `kciuk`, `gotowe-po-treningu`, `sam-trening`, `cwiczenia`, `jak-cwiczenie`, `plyty`, `sedzia` |
+| Trening ze zdania | `trening-zdaniem`, `trening-bez-przecinkow`, `trening-poprawka`, `inaczej`, `superseria-zdanie`, `cwiczenia` |
+| Gest, liczba pod palcem, klawiatura, animacja | `palcem`, `liczba-palcem`, `liczby`, `przesun`, `klawiatura`, `ruch-arkusz`, `ruch-stos`, `ruch-zegar` |
+| Zapis, kopia, kształt danych | `zapis`, `zapis-kawalki`, `kopia`, `rok`, `historia`, `en-dane`, `en-ekrany` |
+| Start, nowa wersja, brak sieci | `start`, `pierwszy-raz` (nowa osoba, kod się spóźnia albo urywa), `pierwsze-slowo`, `zajeta-strona`, `aktualizacja`, `bez-sieci` (ok. 3 minuty) |
+| Ustawienia, „Co nowego”, prywatność | `ustawienia`, `nowosci`, `podsluch` (co wychodzi z telefonu) |
+
+## Co sprawdzają
+
+`tests/walkthrough.js` przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
 
 `tests/tester/` szuka błędów i niewygód (ok. 6 minut, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Sam stawia serwer, więc niczego nie trzeba wcześniej uruchamiać, a `--folder=/inna/wersja` bada inną wersję niż ta obok, `--start=en/` angielską. `--poziom=3` zwiedza tylko to, do czego dochodzi się w tylu stuknięciach, `--lekko` robi samą mapę ekranów i przycisków, a `--mala` daje dwudziestą część dużej bazy produktów. Czas aplikacji stoi, dopóki tester go nie przesunie (`zegar.js`), więc ten sam przebieg daje ten sam wynik. Za każdym razem sprawdza też, czy każdy moduł stoi na liście w `sw.js` (`pliki.js`): moduł spoza listy to pusty ekran bez internetu. Części można puszczać osobno (`--tylko=zadania`, kilka po przecinku):
 
@@ -148,6 +119,8 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięciu sekundach, a otwarta stara strona dalej wczytuje własne części.
 
 `tests/start.js` pilnuje szybkiego startu ([start.md](start.md)): najwyżej 800 KB kodu przy otwarciu, rzadkie części dopiero po stuknięciu, pierwsze użycie każdej z nich bez internetu i komunikat, gdy części nie da się wczytać.
+
+`tests/pierwszy-raz.js` otwiera Szlif na pustym telefonie, na którym kod się spóźnia ([start.md](start.md)): powitanie widać od razu, przyciski dochodzą bez przeskoku, a lista części w `index.html` zgadza się z importami `ui/app.js`.
 
 `tests/pierwsze-slowo.js` mówi słowo po słowie zaraz po stuknięciu w mikrofon, przy procesorze spowolnionym 4 razy, i mierzy najdłuższe zatrzymanie ekranu ([start.md](start.md)). Na bardzo zajętym komputerze granicę podnosi `LIMIT=500`.
 

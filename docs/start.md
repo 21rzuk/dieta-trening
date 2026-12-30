@@ -11,6 +11,7 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 750 KB ko
 | Wykres wagi, „Tydzień”, siła a jedzenie | `ui/liczby.js` | arkusz „Waga”, liczby w Kalendarzu, podsumowanie treningu |
 | Zegar przerwy na cały ekran, krążki po treningu | `ui/ruch-zegar.js`, `ui/ruch-stos.js` | w tle po pierwszej odhaczonej serii, najpóźniej po stuknięciu |
 | „Dzień z telefonu” | `ui/slady.js` | „Wklej notatkę” i „Wklej” ze skrótu |
+| „Popraw serie”, „Wróć do treningu” | `ui/popraw-trening.js` | te przyciski w dawnym treningu |
 | Opis „Jak to zrobić” | `core/jak-cwiczenie.js` | ⋯ przy ćwiczeniu w treningu |
 | Historia z innych aplikacji | `core/historia.js` | wczytanie pliku |
 | Rysowanie kodu QR | `core/qr.js` | „Podaj” |
@@ -27,6 +28,20 @@ Zasady dla nowego kodu:
 Pilnuje tego `tests/start.js`: najwyżej 800 KB kodu przy otwarciu, żadnej rzadkiej części bez stuknięcia, pierwsze użycie każdej części bez internetu i komunikat, gdy części nie da się wczytać.
 
 Zmierzone na telefonie spowolnionym 4 razy, z rokiem wpisów (1.51.1, potem ta wersja): otwarcie 0,95 i 0,63 s, przy serwerze odpowiadającym po 5 sekundach 3,4 i 0,6 s, pierwsze „Dodaj” 0,25 i 0,09 s, mikrofon 0,22 i 0,10 s.
+
+## Pierwsze otwarcie w życiu
+
+Nowa osoba nie ma w telefonie nic, więc wszystko idzie z sieci. Dawniej ekran był pusty i szary, dopóki nie doszedł cały kod startu, a części szły w trzech kolejkach, bo przeglądarka dowiadywała się o następnych dopiero z poprzednich. Teraz:
+
+- `index.html` sam rysuje napis powitania (klasa `wst` na `#sheet`). Przyciski zajmują swoje miejsce, ale widać je dopiero, gdy `A.ob` w `ui/app.js` narysuje ten sam ekran naprawdę, więc nie da się stuknąć w coś, co jeszcze nie działa. Kto zmienia powitanie w `A.ob`, zmienia je też tutaj.
+- Gdy telefon nie zna jeszcze żadnej wersji (`by` puste), `index.html` prosi od razu o wszystkie części startu (`modulepreload`). Nowy import przy starcie trzeba dopisać do tej listy, test powie, którego brakuje. Kto już ma Szlif, tej listy nie używa.
+- Po 6 s bez kodu pod napisem pojawia się „Internet jest słaby, jeszcze chwila”.
+- Jeden urwany plik, na przykład gdy telefon przechodzi z Wi-Fi na LTE, kładzie cały start, a przeglądarka sama go nie ponawia. Do 1.57.0 zostawał wtedy pusty ekran, aż ktoś odświeżył stronę. Teraz `index.html` czeka, aż serwer odpowie, i wczytuje stronę jeszcze raz, najwyżej 6 razy (`sessionStorage.szPon`). Dotyczy to też telefonu, który ma już tę samą wersję, a stracił jej kopię w pamięci. Przy aktualizacji dalej otwiera się poprzednia wersja.
+- Kto ma tu wpisy albo przyszedł z linkiem „Podaj”, powitania nie widzi. Gdy pamięć strony zniknęła, a wpisy wróciły z bazy telefonu, powitanie samo schodzi.
+
+Pilnuje tego `tests/pierwszy-raz.js`.
+
+Zmierzone na pustym telefonie spowolnionym 4 razy (1.57.0, potem ta wersja), łącze wspólne dla wszystkich plików: 8 Mb/s i 150 ms opóźnienia: przyciski po 1,05 i 0,83 s, 8 Mb/s i 400 ms: 2,05 i 1,35 s, 1,6 Mb/s i 150 ms: 2,7 i 2,6 s. Napis powitania zamiast pustego ekranu: po 0,3–0,6 s.
 
 ## Pierwsze słowo po stuknięciu w mikrofon
 

@@ -64,7 +64,7 @@ test(async()=>{const a=await open(),p=a.p,W='input[data-f=w][data-e="0"][data-s=
   await p.fill(R,'abc');s=await s0();ok(String(s.r)==='8'&&s.done,'zrobiona seria: litery nie wchodzą do zapisu nawet w trakcie pisania');
   await a.set(R,'abc');s=await s0();ok(String(s.r)==='8'&&s.done,'zrobiona seria: litery w powtórzeniach też nie zostają');await a.ctx.close()});
 
-test(async()=>{const a=await open(),p=a.p;await a.go('trening');await a.tap('[data-a=showW]');await a.tap('[data-a=editW]'); // popraw serie
+test(async()=>{const a=await open(),p=a.p;await a.go('trening');await a.tap('[data-a=showW]');await a.tap('[data-a=editW]');await p.waitForSelector('[data-a=saveEW]'); // popraw serie, część wczytywana po stuknięciu
   const x=[...await refuses(a,'[data-ew="4:2:w"]',['abc','-5','99999'],'[data-a=saveEW]','Przysiad ze sztangą, seria 3: ciężar'),...(await a.set('[data-ew="4:2:w"]','100'),await refuses(a,'[data-ew="0:1:r"]',['1,2,3','99999'],'[data-a=saveEW]','seria 2: powtórzenia'))];ok(!x.length,'„Popraw serie”: złe liczby nie przechodzą '+x);
   await p.waitForTimeout(600);ok(await p.evaluate(()=>{const r=document.querySelector('[aria-invalid]').getBoundingClientRect(),b=document.querySelector('.sbar').getBoundingClientRect();return r.top>0&&r.bottom<b.top}),'złe pole wjeżdża na ekran nad przycisk zapisu');
   await a.set('[data-ew="0:1:r"]','0');await a.set('[data-ew="0:0:w"]','82,5');await a.tap('[data-a=saveEW]');const e=(await a.S()).workouts.w7.ex[0];ok(e.sets.length===2&&e.sets[0].w==='82.5'&&await a.shut(),'dobre poprawki się zapisują, a 0 powtórzeń dalej usuwa serię');await a.ctx.close()});
@@ -116,7 +116,7 @@ test(async()=>{const k=dk(NOW),a=await open(JSON.stringify({...SEED,days:{[k]:{i
 test(async()=>{for(const view of[[375,667],[390,844]]){const a=await open(undefined,view),p=a.p; // przycisk zapisu i komunikat
   const vis=async s=>p.evaluate(s=>{const b=document.querySelector(s),r=b.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return document.querySelector('#sheet').scrollTop===0&&r.bottom<=innerHeight&&b.contains(h)},s);
   const end=()=>p.evaluate(()=>{const s=document.querySelector('#sheet'),b=s.querySelector('.sbar');s.scrollTop=1e6;const l=b.previousElementSibling.getBoundingClientRect(),r=b.getBoundingClientRect();return l.bottom<=r.top+1&&s.scrollWidth<=s.clientWidth}); // na samym dole pasek niczego nie zasłania
-  const o=[];await a.go('trening');await a.tap('[data-a=showW]');await a.tap('[data-a=editW]');o.push(await vis('[data-a=saveEW]'),await end());await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
+  const o=[];await a.go('trening');await a.tap('[data-a=showW]');await a.tap('[data-a=editW]');await p.waitForSelector('[data-a=saveEW]');o.push(await vis('[data-a=saveEW]'),await end());await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
   await a.tap('[data-a=klAdd]');await p.waitForTimeout(350);o.push(await vis('[data-a=klKon]'),await end());await p.evaluate(()=>document.querySelector('#sheet').scrollTop=0);await a.tap('#xl [data-a=klPick]');await p.waitForTimeout(60);
   o.push(await p.evaluate(()=>document.querySelector('#toast').getBoundingClientRect().bottom<=document.querySelector('[data-a=klKon]').getBoundingClientRect().top));await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);
   await a.tap('#nav [data-t=dieta]');await a.tap('.sum .ring');await a.tap('#sheet [data-a=cel]');o.push(await vis('[data-a=calcSave]'),await end());await a.tap('#sheet [data-a=close]');await p.waitForTimeout(400);

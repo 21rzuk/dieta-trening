@@ -3,9 +3,9 @@
    Dlatego drgnięcie do 2 px zostaje zwykłym dotykiem, a stuknięcie, przy którym palec zsunął się dalej, arkusz kończy sam (stuk).
    #mpo to niewidoczny wybór posiłku na całej nazwie w „Dodaj”: stuknięcie go otwiera, a pociągnięcie w dół ściąga arkusz jak wszędzie. Strona nie umie otworzyć go sama, więc tam zwykłym dotykiem jest nawet 5 px.
    Drugi palec w trakcie ściągania odstawia arkusz na miejsce. */
-import {calm,$} from './ruch.js?v=1.57.0';
+import {calm,$} from './ruch.js?v=1.58.0';
 export let arkInit;
-{const shade=$('#shade'),sh=$('#sheet');let byl=false,g=null,zam=()=>{};
+{const shade=$('#shade'),sh=$('#sheet');let byl=shade.classList.contains('on'),g=null,zam=()=>{};
 new MutationObserver(()=>{const on=shade.classList.contains('on');if(on&&!byl&&!calm()&&!document.body.classList.contains('kb')){sh.animate([{transform:'translateY(48%)'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.16,1,.3,1)'});shade.animate([{backgroundColor:'#0000'},{}],{duration:200})}if(!on)czysc();byl=on}).observe(shade,{attributes:true,attributeFilter:['class']});
 const czysc=()=>{g=null;sh.style.transform='';sh.style.transition='';shade.style.background=''};
 sh.addEventListener('touchstart',e=>{if(g&&g.on)return pusc({type:'touchcancel',timeStamp:e.timeStamp});const t=e.touches[0];g=e.touches.length===1&&!document.body.classList.contains('kb')&&sh.scrollTop<=0&&!e.target.closest('input,textarea,select:not(#mpo),pas-n,prz-n,hs-n,.kes,.stos canvas,.mwb')?{x:t.clientX,y:t.clientY,on:0,h:[],od:e.target.id==='mpo'?5:2}:null;if(g&&sh.style.transition){sh.style.transition=''}},{passive:true});

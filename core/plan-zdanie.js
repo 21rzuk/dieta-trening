@@ -2,8 +2,8 @@
    planZ(tekst) = {dni:[{name,wd,ex:[{name,raw,own,sure,alt,s,r,czas}]}],pom:[pominięte wiersze]}.
    Kolejność: czyszczenie i podział na wiersze, liczby i wzory serii, potem jeden przebieg po słowach: nazwa zbiera słowa, a wzór trafia do nazwy
    przed nim („ława 4x6”) albo po nim („cztery serie podciągania”). Czego nie ma w bibliotece, zostaje pod własną nazwą (own), a zgadnięte ma sure:false. */
-import {nz} from './util.js?v=1.57.0';
-import {HAN,N,ktore} from './nazwa-cw.js?v=1.57.0';
+import {nz} from './util.js?v=1.58.0';
+import {HAN,N,ktore} from './nazwa-cw.js?v=1.58.0';
 export {ktore};
 
 const GLOWA=/^(wycisk|law[aeyck]|bench|ohp|zolnier|military|arnold|landmin|dip[yóosa]?|dipow|pomp(k|ek)|rozpiet|brama|bram[eiy]|motyl|butterf|pec|fly|wznos|wzni|unosz|unies|face|fejs|facepull|odwrotn|podciag|drazek|sciag|lat$|latpull|narciarz|pullover|przenosz|wiosl|t.?sztang|row$|przysiad|siad|squat|suwnic|wypychan|bulgar|wykrok|zakrok|prostow|wyprost|martw|deadlift|mc$|rdl|hip$|hipth|ugin|ugiec|mlotk|modlitew|pushdown|warkocz|francu|skull|allach?|alach?|plank|desk[aięe]|deske|wspiec|szrug|shrug|goblet|hack?$|hak$|good|burpe|bridge|przywodz|odwodz|brzuszk|spiec|crunch|russian|martwy|cable|leg$|chest$|lateral|curl|triceps|biceps|bic$|tric$|lydk|lydecz|kettl|swing|superman|dead$|scyzor|rower(ek|y)?$|nozyc|pajac|muscle|farmer|spacer$|przyciagan|skos$|skosn|krzyzow|klata$|hantle$|maszyn[ak]|maszynk|kaptur|rwani|zarzut|podrzut|clean|snatch|wchodz|dwoje?[ck]|czwore?[ckz]|atg$|negatyw|good|barecz|klatecz|kopni|kickback|odwod|odrzut|rack$|kolko$|kolec|skret|wejsc|pallof|nordic|mostk|mostek|glute|press$|back$|front$|thrust)/;
@@ -265,7 +265,7 @@ export function planZ(tekst){
             else if(D&&!D.ex.length&&(D.mocny||n.mocny)&&!(D.name&&n.name)){if(n.name)D.name=ladna(n.name);if(n.wd!==undefined)D.wd=n.wd;D.mocny=1}
             else nowy(n.name&&ladna(n.name),n.wd,n.mocny);
             i=n.j-1;while(/^[:.,\-]$/.test(T[i+1]?.r))i++;poWzorze=false;granica=true;przed=null;continue}}
-        if(POMIN.test(x.r)&&!(x.r==='spacer'&&/^(farm|z$)/.test(T[i+1]?.r))&&!slowa.length&&(granica||poWzorze||E||T[i-1]?.t==='cz')&&!(wzor(T,i+1)?.s&&wzor(T,i+1).r)){const a=T[i-1]?.t==='cz'?T[i-1].a:x.a;let k=i+1;while(k<T.length&&(wiele||!/^[.;]$/.test(T[k].r))&&!(T[k].t==='w'&&GLOWA.test(T[k].r)&&!POMIN.test(T[k].r)&&(!wiele||wzorPo(T,k)))&&!MARK.test(T[k].r)&&dzien(T[k].r)===undefined&&!(T[k].t==='n'&&wzor(T,k)?.s&&nazwaPo(T,wzor(T,k).j)))k++;pom.push(ladna(w.txt.slice(a,T[k-1].b)));i=k-1;zamknij();granica=true;continue}
+        if(POMIN.test(x.r)&&!(x.r==='spacer'&&/^(farm|z$)/.test(T[i+1]?.r))&&!slowa.length&&(granica||poWzorze||E||T[i-1]?.t==='cz')&&!(wzor(T,i+1)?.s&&wzor(T,i+1).r)){const a=T[i-1]?.t==='cz'?T[i-1].a:x.a;let k=i+1;if(/^(rozciag|stretch)/.test(x.r)&&T[k]?.t==='w'&&/^(lydk|lydecz|kaptur|tric|bic|klat)/.test(T[k].r))k++;while(k<T.length&&(wiele||!/^[.;]$/.test(T[k].r))&&!(T[k].t==='w'&&GLOWA.test(T[k].r)&&!POMIN.test(T[k].r)&&(!wiele||wzorPo(T,k)))&&!MARK.test(T[k].r)&&dzien(T[k].r)===undefined&&!(T[k].t==='n'&&wzor(T,k)?.s&&nazwaPo(T,wzor(T,k).j)))k++;pom.push(ladna(w.txt.slice(a,T[k-1].b)));i=k-1;zamknij();granica=true;continue}
         if(!slowa.length&&E&&(x.r==='nie'&&/^(czekaj|jednak|sorry)$/.test(T[i+1]?.r)||/^(znaczy|poprawka|jednak)$/.test(x.r))){const k=x.r==='nie'?i+2:i+1,q=wzor(T,k);if(q&&!q.gola){if(q.s!==undefined)E.s=q.s;if(q.r!==undefined)E.r=q.r;i=q.j-1;continue}}
         if(/^przerw/.test(x.r)&&!slowa.length&&!T.slice(i).some((z,k)=>{const q=wzor(T,i+k);return q&&q.s&&q.r}))break;
         if(/^superseri/.test(x.r)||/^laczon/.test(x.r)){if(slowa.length){const e=zrob();if(e&&/^super/.test(x.r)&&!/^(tez|takze)$/.test(T[i-1]?.r))e.dal=1;zamknij()}granica=true;continue}

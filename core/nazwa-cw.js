@@ -12,8 +12,8 @@ const RZAD=[[/(front|przedni\w*).{0,6}(squat|przysiad|siad)|(squat|przysiad|siad
   [/(martw\w*|deadlift|\bmc\b).{0,8}sumo|sumo.{0,3}deadlift/,'Martwy ciąg sumo'],[/(martw\w*|deadlift).{0,8}(trap|hex)|(trap|hex).?bar/,'Martwy ciąg z trap barem'],[/rack ?pull/,'Rack pull'],[/^(good ?morning|dzien dobry)s?$/,'Dzień dobry ze sztangą'],
   [/wykrok\w* chodz|walking lunge/,'Wykroki chodzone z hantlami'],[/(zakrok|reverse lunge)\w*( z hantl\w*)?$/,'Zakroki z hantlami'],[/step.?up|wchodzeni\w* na (skrzyn|lawk)|wejsci\w* na lawk/,'Wejścia na skrzynię z hantlami'],
   [/^(pompk\w*|pompek|push.?up\w*)$/,'Pompki'],[/pompk\w* (tylem|w podporze tylem)/,'Pompki tyłem'],[/austral|invert\w* row|body.?row/,'Podciąganie australijskie'],
-  [/(odwodz\w*|abduc\w*).{0,8}(nog|ud|bioder|maszyn)|^(odwodziciel\w*|abduc\w*)$/,'Odwodzenie nóg na maszynie'],[/(przywodz\w*|adduc\w*).{0,8}(nog|ud|bioder|maszyn)|^(przywodziciel\w*|adduc\w*)$/,'Przywodzenie nóg na maszynie'],[/(kickback|odrzut\w*|wykop\w*) .*(nog|posladk|noz)/,'Odrzut nogi w tył na wyciągu'],[/(glute bridge|^mostek|^mostki)/,'Mostek biodrowy'],[/kettl\w* swing|^swing\w*/,'Kettlebell swing'],
-  [/^brzuszk\w*$|^(zwykl\w* )?(crunch\w*|spiec\w*( brzucha)?)$/,'Brzuszki'],[/(side plank|(plank|desk)\w* (bok|bocz)\w*)/,'Plank bokiem'],[/ab ?wheel|(kolk|kolec)\w* do brzuch|rollout/,'Kółko do brzucha'],[/russian|ruski\w* skret/,'Russian twist'],[/pallof/,'Pallof press'],[/dead ?bug|martw\w* robak/,'Dead bug'],
+  [/^(?!.*\bgum).*(odwodz\w*|abduc\w*).{0,8}(nog|ud|bioder|maszyn)|^(odwodziciel\w*|abduc\w*)$/,'Odwodzenie nóg na maszynie'],[/^(?!.*\bgum).*(przywodz\w*|adduc\w*).{0,8}(nog|ud|bioder|maszyn)|^(przywodziciel\w*|adduc\w*)$/,'Przywodzenie nóg na maszynie'],[/(kickback|odrzut\w*|wykop\w*) .*(nog|posladk|noz)/,'Odrzut nogi w tył na wyciągu'],[/(glute bridge|^mostek|^mostki)/,'Mostek biodrowy'],[/kettl\w* swing|^swing\w*/,'Kettlebell swing'],
+  [/^brzuszk\w*$|^(zwykl\w* )?(crunch\w*|spiec\w*( brzucha)?)$/,'Brzuszki'],[/side plank|(plank|desk)\w* (bok|bocz)\w*|(bocz\w*|bokiem) (plank|desk)/,'Plank bokiem'],[/ab ?wheel|(kolk|kolec)\w* do brzuch|rollout/,'Kółko do brzucha'],[/russian|ruski\w* skret/,'Russian twist'],[/pallof/,'Pallof press'],[/dead ?bug|martw\w* robak/,'Dead bug'],
   [/push ?pres/,'Push press'],[/pull ?over|przenosz\w* hantl/,'Przenoszenie hantla za głowę'],[/spider/,'Spider curl'],[/bayes/,'Uginanie ramion na wyciągu tyłem'],[/diament\w* pomp/,'Pompki diamentowe'],[/(lawk\w*|law[aey]|wyciskani\w*) wask/,'Wyciskanie sztangi wąsko']];
 const CALE=new Map(CW.map(n=>[slowa(n),n]));function slowa(n){return nz(n).replace(/[^a-z0-9-]+/g,' ').trim()}
 /* {n: nazwa, sure: pewność, alt: inne możliwości}; null: nie ma jej w bibliotece */
@@ -21,17 +21,18 @@ export function ktore(t){const c=CALE.get(slowa(t));if(c)return{n:c,sure:true,al
 function glowne(t){ // dawna lista 45
   const h=re=>re.test(t),y=(k,...alt)=>({n:N[k],sure:!alt.length,alt:alt.map(a=>N[a])});
   if(h(/face|fejs|fej?s ?pul|przyciag.*(twarz|uszu)/))return y('face');
-  if(h(/plank|desk[aie]/)&&!h(/bok|bocz|side/))return y('plank');
+  if(h(/rolowani|roller|rozciagani|stretching|masaz/))return null; // „rolowanie łydki” to nie wspięcia na palce
+  if(h(/plank|desk[aie]/)){if(!h(/bok|bocz|side/))return y('plank');if(!h(/wznos|unos|unies/))return null} // „deska bokiem” jest niżej, w RZAD
   if(h(/all?a(h|ch)|cable crunch|(brzuch|spiec|sklon).*(wyciag|lin[ka])/))return y('all');
   if(h(/lydk|lydecz|wspiec|calf/)&&!h(/oslo/))return y('lyd');
-  if(h(/(unosz|unies|wznos|podnosz|przyciag|podciag).{0,14}(nog|kolan)|toes.to.bar|leg raise|nog\w* w zwis/))return h(/lez|mat[aiy]|podlod|lezen/)?null:y('nogZ');
+  if(h(/(unosz|unies|wznos|podnosz|przyciag|podciag).{0,14}(nog|kolan)|toes.to.bar|leg raise|nog\w* w zwis/))return h(/lez|mat[aiy]|podlod|lezen|\bbok|w tyl|do tylu/)?null:y('nogZ');
   if(h(/hip.?(th?r|frost|trast)|wypychan\w* bioder/))return y('hip');
   if(h(/\brdl|rumun|romanian|stiff|prost\w* nog|er de el/)&&!h(/prostow|wyprost/))return y('rdl');
-  if(h(/martw|deadlift|\bmc\b|\bdl\b/))return h(/sumo|trap|hex|jednonoz/)?null:y('mc');
+  if(h(/martw|deadlift|\bmc\b|\bdl\b/))return h(/sumo|trap|hex|jednonoz|robak/)?null:y('mc');
   if(h(/bulgar/))return y('bul');
   if(h(/wykrok|zakrok|lunge|step.?up|burpe|pistol|wyskok|good ?morn|dzien dobry/))return null;
   if(h(/suwnic|leg ?pres|(wycisk|wypych).{0,8} platform|wypychan\w* nog|wyciskan\w* nog/)&&!h(/hak|hack|ugin/))return y('suw');
-  if(h(/przysiad|\bsiad|squat|\batg\b/))return h(/front|przedn|goblet|hac?k|bez (ciez|obc)|sumo|smith|overhead|zercher|hantl|kett?l|kulk|box|skrzyn|glebok|masa ciala|gum/)?null:y('siad');
+  if(h(/przysiad|\bsiad|squat|\batg\b/))return h(/front|przedn|goblet|hac?k|bez (ciez|obc)|sumo|smith|overhead|zercher|hantl|kett?l|kulk|box|skrzyn|glebok|masa ciala|gum|scian/)?null:y('siad');
   if(h(/(prostow|wyprost|extens).{0,16}(nog|kolan|ud)|leg ext|czworo?gl|czworec|czworki|^wyprosty$|wyprosty? siedz/)&&!h(/ramion|lokc/))return y('pros');
   if(h(/(ugin|zgin|ugiec|curl).{0,14}(nog|kolan)|leg curl|dwugl\w* (ud|nog)|dwojecz|dwojki|(ugin|zgin)\w* (lez|siedz)\w*$|zginacz/))return y('ugi');
   if(h(/dwuglow/))return h(/ramien|ramion/)?y('bi','biH'):y('ugi','bi');
@@ -64,7 +65,7 @@ function glowne(t){ // dawna lista 45
   if(h(/modlitew|preacher|scott/))return y('mod');
   if(h(/mlot(ek|k)|hammer/)&&!h(/strength|wycisk|press/))return y('mlot');
   if(h(/\bbic|bajceps|\bugin|ugiec|\bcurl/)){
-    if(h(/nadgarst|przedramion nach/))return null;if(SKO.test(t))return y('biS');if(h(/sznur|neutraln|\blin/)&&WYC.test(t))return y('mlot');if(WYC.test(t)||MAS.test(t))return null;
+    if(h(/nadgarst|przedramion nach|nordic/))return null;if(SKO.test(t))return y('biS');if(h(/sznur|neutraln|\blin/)&&WYC.test(t))return y('mlot');if(WYC.test(t)||MAS.test(t))return null;
     return HAN.test(t)||h(/supin|supli|siedz|naprzem/)?y('biH'):SZT.test(t)?y('bi'):y('bi','biH')}
   if(h(/wznos|wzni|unosz|unies|lateral|bokiem|boczn\w* bark|na boki/)){
     if(h(/przod|przed|front|tulow|bioder|tors/))return null;if(h(/bok|boczn|lateral|bark|hantl|ramion|^wzn\w+$/)||WYC.test(t))return MAS.test(t)?null:WYC.test(t)?y('wznW'):y('wzn');return null}

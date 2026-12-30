@@ -14,7 +14,7 @@ const ok=(c,m,r)=>{ile++;if(!c)zle++;log((c?'OK   ':'ŹLE  ')+m+(r===undefined||
 const start=async()=>{await G.laduj();await G.bezAparatu();await az(()=>document.querySelector('.dk'));await js(()=>{window.__log=[];addEventListener('error',e=>window.__log.push(String(e.message)));addEventListener('unhandledrejection',e=>window.__log.push(String(e.reason&&e.reason.message||e.reason)))});await sleep(700)};
 for(let i=0;i<30;i++){try{await P.strona.jest(20000);await P.palec.jest(20000);break}catch(e){log('czekam na telefon',i)}}
 if(SYM){await P.pilot('wroc',{}).catch(()=>{});await sleep(1500)} // po próbie w prawdziwym Safari na wierzchu zostaje Safari i zabiera stuknięcia
-await P.serwuj(GALAZ);await G.laduj();await G.dane();
+await P.serwuj(GALAZ);await G.czysto();await G.laduj();await G.dane();
 await js((LA,WI)=>{localStorage['fit.nowe']='999';localStorage['fit.verpl']='9.9.9';localStorage['fit.pas']='9';localStorage['fit.kolo']='1';localStorage['fit.zacz']='{}';const s=JSON.parse(localStorage['fit.v1']);s.settings.stol={};s.settings.setup=1;s.routines={a:{id:'a',name:'Góra A',o:0,d:new Date().getDay(),ex:[{name:LA,sets:3,reps:'5-8'},{name:WI,sets:2,reps:'8-12'}]}};for(const w of Object.values(s.workouts))for(const e of w.ex)e.name=/Wycisk/.test(e.name)?LA:WI;localStorage['fit.v1']=JSON.stringify(s)},LA,WI);await start();
 for(let i=0,t=9e9;i<60&&t>300;i++){const a=Date.now();await js(()=>1);t=Date.now()-a;if(t>300){log('maszyna jeszcze wolna',t);await sleep(2000)}}
 log('# ekran',await js(()=>[innerWidth,innerHeight,document.querySelector('script[src*="v="]')?.src.split('v=')[1]]));await G.xy(200,250);await sleep(2500);

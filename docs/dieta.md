@@ -77,12 +77,14 @@ Test: `tests/na-dzis.js`.
 
 ### Gdy iPhone zamknie Szlif w tle
 
-Gdy brakuje pamięci (często wystarczy zrobić zdjęcie aparatem), iPhone zamyka stronę i nikogo nie uprzedza. Wpisy są zapisane od razu, ale do 1.61.0 ginęło to, co ktoś właśnie pisał. Teraz przy każdym wyjściu w tło i przy otwarciu aparatu niezapisane rzeczy idą do `fit.szkic` w pamięci telefonu (`szkicZ` w `ui/app.js`), a otwarty od nowa Szlif pokazuje ten sam arkusz z tym samym tekstem (`szkicW`), bez pytania i bez komunikatu.
+Gdy brakuje pamięci (często wystarczy zrobić zdjęcie aparatem), iPhone zamyka stronę i nikogo nie uprzedza. Wpisy są zapisane od razu, ale do 1.61.0 ginęło to, co ktoś właśnie pisał. Teraz `fit.szkic` w pamięci telefonu idzie za tym, co stoi w arkuszu: najwyżej pół sekundy po literze, przy wyjściu w tło i przy otwarciu aparatu (`szkicZ` w `ui/app.js`). Otwarty od nowa Szlif pokazuje ten sam arkusz z tym samym tekstem (`szkicW`), bez pytania i bez komunikatu.
 
 - Wraca: zdanie w „Dodaj” i z mikrofonu, trening zdaniem (z notatek także następne w kolejce), plan z tekstu, własny produkt razem z kodem kreskowym, notatka przy ćwiczeniu, „Popraw serie” i sprawdzany paragon. Zamknięty paragon czeka jak dotąd pod „Wróć do sprawdzania”.
 - Nie wraca: co zapisane albo zamknięte krzyżykiem, szkic starszy niż doba, wczorajsze szukanie i pojedyncze liczby (gramy, waga).
 - Zdanie należy do posiłku i dnia, przy którym powstało, tak samo jak w arkuszu, którego telefon nie zamknął.
-- Kto wraca do tej samej strony, ma wszystko na miejscu, więc szkic znika. Znika też tuż przed odtworzeniem, żeby tekst, który zawiesiłby stronę, nie wracał w kółko.
+- Samo wyjście w tło nie wystarcza: iPhone mówi o nim stronie dopiero po około dwóch sekundach (zmierzone w symulatorze), a Szlif wyrzucony z listy aplikacji nie dowiaduje się wcale.
+- Zapisanie i zamknięcie arkusza kasuje szkic od razu, żeby posiłek nie wrócił do dodania drugi raz.
+- Przed odtworzeniem szkic znika i wraca dopiero po następnej literze albo wyjściu w tło (`szO`), żeby tekst, który zawiesiłby stronę, nie wracał w kółko.
 - Szkicu nie ma w kopii, a „Usuń wszystkie dane” go kasuje.
 
 Test: `tests/szkic.js`.

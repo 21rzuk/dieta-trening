@@ -1,6 +1,7 @@
 // Test: paragon → „Kupione ostatnio”. Najpierw rdzeń w Node (linie, skróty, terminy), potem przejście w przeglądarce: wklejony tekst,
 // sprawdzenie, poprawka, dodanie, „+”, Cofnij, pamięć poprawek, kopia i wygasanie. Paragony i zakupy są zmyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/paragon.js [light|dark]
+require('./dzien'); // „dziś” także wtedy, gdy test idzie nocą
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url');

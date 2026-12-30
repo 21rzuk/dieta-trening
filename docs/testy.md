@@ -15,11 +15,13 @@ Kod wyjścia 0 znaczy, że przeszło. Testy bez przeglądarki pomijają `light` 
 
 ```
 mkdir -p /tmp/szlif && ls tests/*.js | xargs -n1 basename -s .js \
- | grep -vxE 'rok-dane|dlaczego-osoby|zwykly-dzien|ruch-pomoc|stuk|sedzia|rok|bez-sieci|aktualizacja|en-ekrany|paragon-zdjecie|liczby|palcem|plan-zdanie|klawiatura' \
+ | grep -vxE 'rok-dane|dlaczego-osoby|zwykly-dzien|ruch-pomoc|stuk|dzien|sedzia|rok|bez-sieci|aktualizacja|en-ekrany|paragon-zdjecie|liczby|palcem|plan-zdanie|klawiatura' \
  | xargs -P4 -I{} sh -c 'timeout 200 node tests/{}.js light > /tmp/szlif/{}.txt 2>&1 || echo "PADŁ {}"'
 ```
 
-Pięć pierwszych nazw to pliki pomocnicze, nie testy. Reszta idzie potem po jednym, bo przy zajętym komputerze pada bez powodu: `for t in sedzia rok bez-sieci aktualizacja en-ekrany paragon-zdjecie liczby palcem plan-zdanie klawiatura; do node tests/$t.js light || echo "PADŁ $t"; done`.
+Sześć pierwszych nazw to pliki pomocnicze, nie testy. Reszta idzie potem po jednym, bo przy zajętym komputerze pada bez powodu: `for t in sedzia rok bez-sieci aktualizacja en-ekrany paragon-zdjecie liczby palcem plan-zdanie klawiatura; do node tests/$t.js light || echo "PADŁ $t"; done`.
+
+Do 4 rano Szlif pokazuje jeszcze miniony dzień ([dieta.md](dieta.md#powrót-do-szlifu)). Test, który sprawdza „dziś” na zwykłym zegarze, zaczyna się od `require('./dzien')`: puszczony nocą dostaje strefę, w której jest rano. Czy nowy test tego potrzebuje, pokaże `TZ=` ze strefą, w której właśnie jest noc.
 
 ## Próba w symulatorze iPhone'a
 
@@ -41,7 +43,7 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 | Posiłek ze zdania | `zdanie`, `zdanie-kcal`, `wartosci`, `bez-przecinkow`, `litery`, `nazwa`, `zdrobnienia`, `slysze`, `na-oko`, `sklad`, `niedojedzone`, `notka`, `notatki`, `roznica`, `poprawka`, `poprawki-listy`, `sprawdz`, `menu`, `napoje`, `tluszcz`, `moje-miary`, `dania-z`, `dzien-zdaniem`, `dzien-lista`, `przyklady`, `samo-kcal`, `jak-zwykle`; do tego dwie próby `zdania.mjs` i `przecinki.mjs` niżej |
 | Garnek, przepis, resztki | `kuchnia`, `kuchnia-app`, `czesc`, `domowe-dni`, `przepis` |
 | Baza produktów, szukanie, porcje | `szukaj`, `spis`, `literowki`, `porcje`, `miejsca`, `zgadnij`, `wartosci`, `kesy` |
-| Lista dnia, „Dodaj”, propozycje posiłku | `szablony`, `sztuki`, `poprawki`, `dopisz`, `posilek-tytul`, `pora-obiadu`, `drugie-sniadanie`, `lodowka`, `zakupy`, `stol`, `piec`, `przesun`, `na-dzis` (powrót rano i po godzinie, arkusz otwarty na noc), `niezapisane` (arkusz zamknięty przypadkiem), `szkic` (iPhone zamknął Szlif w tle w połowie pisania) |
+| Lista dnia, „Dodaj”, propozycje posiłku | `szablony`, `sztuki`, `poprawki`, `dopisz`, `posilek-tytul`, `pora-obiadu`, `drugie-sniadanie`, `lodowka`, `zakupy`, `stol`, `piec`, `przesun`, `na-dzis` (powrót rano i po godzinie, arkusz otwarty na noc, wpisy między północą a 4 rano), `niezapisane` (arkusz zamknięty przypadkiem), `szkic` (iPhone zamknął Szlif w tle w połowie pisania) |
 | Zdjęcia, paragon, kody | `paragon`, `paragon-zdjecie`, `zamowienie`, `etykieta`, `oko`, `podaj` |
 | „Dzień z telefonu” | `slad`, `reguly`, `slady-app` |
 | Cel kalorii, waga, tydzień | `cele`, `cel-wpisy`, `powitanie`, `trend`, `waga-palcem`, `tydzien`, `dlaczego`, `na-pewno` |

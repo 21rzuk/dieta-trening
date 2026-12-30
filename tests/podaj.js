@@ -1,6 +1,7 @@
 // „Podaj” (core/podaj.js, core/qr.js): plan i posiłek z telefonu na telefon. Dwie przeglądarki: aparat drugiej widzi zrzut ekranu pierwszej,
 // trochę przekrzywiony, rozmyty i drżący, a kod czyta prawdziwy czytnik aplikacji. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/podaj.js [light|dark]
+require('./dzien'); // „dziś” także wtedy, gdy test idzie nocą
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const fs=require('fs'),stuk=require('./stuk'),U=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};

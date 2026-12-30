@@ -1,7 +1,7 @@
 /* Basen i cardio powiedziane jednym zdaniem: „ława 5x5 100, potem basen 40 minut”, „przebiegłem 5 km w 28 minut”, „pół godziny na rowerze”.
    Wyjmuje cardio ze zdania i oddaje resztę, więc czytnik ćwiczeń (trening-zdanie.js) dostaje same serie. Bez dostępu do DOM.
    cardioZ(tekst) -> {L: [{name, min, m, raw}], tekst}; min albo m równe 0: nie padło. Rozgrzewka na bieżni i „basen odpuściłem” to nie wpis. */
-import {rowno,tokeny,zwroty} from './trening-zdanie.js?v=1.62.0';
+import {rowno,tokeny,zwroty} from './trening-zdanie.js?v=1.63.0';
 const NAZ=[[/^(basen\w*|plywan\w*|plywal\w*|przeplyn\w*)$/,'Basen'],[/^(bieg|biegi|biegu|biegiem|biegow|biegan\w*|biegal\w*|biezni\w*|pobieg\w*|przebieg\w*|bieglem|bieglam|marszobieg\w*|jogging\w*|trucht\w*)$/,'Bieganie'],[/^(rower\w*|spinning\w*)$/,'Rower'],[/^(spacer\w*|marsz(u|e|em)?|chodzeni[ea]|chodzilem|chodzilam|nordic)$/,'Spacer'],
   [/^(orbitrek\w*|eliptyk\w*|wioslarz\w*|ergometr\w*|steper\w*|stepper\w*|skakank\w*|cardio|kardio|aeroby|aerobow|aerobik\w*|pilk(a|e|i)|futbol\w*|tenis\w*|siatkowk\w*|koszykowk\w*|squash\w*|padel\w*|badminton\w*|rolk(i|ach)|lyzw(y|ach)|nart(y|ach)|wspinacz\w*|jog(a|i|e)|boks\w*|tan(iec|ca|ce))$/,'Inne cardio']];
 const kat=t=>t&&t.k==='w'?(NAZ.find(([re])=>re.test(t.r))||[])[1]||'':'';

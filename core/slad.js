@@ -5,7 +5,7 @@
      ślad naklejka | miarka odżywki i 300 ml mleka     ślad miejsce | siłownia | wejście     ślad waga | 80,4     ślad ekran | (tekst zrzutu, może mieć wiele wierszy) |
    Naklejka niesie zwykłe zdanie, więc umie wszystko, co wpis zdaniem. Płatność nie mówi, co ktoś zjadł, ale kto płaci w tym samym miejscu tę samą kwotę, prawie zawsze kupił to samo: kwota jest podpisem zamówienia.
    Reguł nikt nie pisze: powstają z odpowiedzi. R = {klucz miejsca: {k: {kwota: {n, it}}, nie: 1 gdy to nie jedzenie}}. Ślad, którego Szlif nie zna, jest pytaniem, a nie wpisem. */
-import {nz,shift} from './util.js?v=1.60.0';
+import {nz,shift} from './util.js?v=1.60.1';
 // daty z iPhone'a: „14 lis 2026, 20:15”, „14.11.2026, 20:15”, „14 Nov 2026 at 20:15”, „Nov 14, 2026 at 8:15 PM”, „14/11/2026, 20:15”; _ to odstęp w wierszu, bo iPhone wstawia też twarde spacje
 const MIES=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paz','lis','gru'],EN=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],_='[^\\S\\n]',
   EN_D=new RegExp(`(?:(\\d{1,2})${_}([a-z]{3,9})|([a-z]{3,9})${_}(\\d{1,2})),?${_}(\\d{4}),?(?:${_}at)?${_}(\\d{1,2}):(\\d{2})(?:${_}?([ap])\\.?m\\.?(?![a-z]))?`,'gi'),

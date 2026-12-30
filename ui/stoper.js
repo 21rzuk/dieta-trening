@@ -1,9 +1,9 @@
 /* Stoper w ćwiczeniach na sekundy: na pulpicie treningu w miejscu dużego ptaszka stoi „Start”, a w czasie serii cały pasek to jeden przycisk z licznikiem.
    Stuknięcie w trakcie 3 sekund na ułożenie się odwołuje, a potem kończy serię i wpisuje tyle sekund, ile naprawdę minęło. Kto ruszy sekundy palcem albo z klawiatury,
    dostaje z powrotem ptaszek (reczne). Liczenie: core/stoper.js. Podpięcie: stoperInit w ui/app.js. */
-import {PRZYG,faza,sygnal,wazny} from '../core/stoper.js?v=1.60.0';
-import {active} from '../core/state.js?v=1.60.0';
-import {lsGet,lsSet} from '../platform/store.js?v=1.60.0';
+import {PRZYG,faza,sygnal,wazny} from '../core/stoper.js?v=1.60.1';
+import {active} from '../core/state.js?v=1.60.1';
+import {lsGet,lsSet} from '../platform/store.js?v=1.60.1';
 let st=null,reka=null,o={},iv=0;try{st=JSON.parse(lsGet('fit.stoper')||'null')}catch(e){} // st zostaje po odświeżeniu strony w połowie serii
 const zap=()=>lsSet('fit.stoper',st?JSON.stringify(st):''),bieg=()=>{if(!iv)iv=setInterval(rys,200)};
 export const stoperInit=x=>{o=x;if(st)bieg()}; // {IC, beep, ekran(): rysuje od nowa, stop(st, sek): koniec serii}

@@ -38,10 +38,10 @@ const WSPOLNE=[
 ];
 /* tylko po polsku: te rzeczy znają tylko polskie nazwy, więc angielska wersja ich nie ma (tools/en.js, LATKI) */
 const POLSKIE=[
-  {v:'1.57.0',k:'drugie',g:'dieta',t:'Drugie śniadanie',o:'Powiedz „na drugie śniadanie banan”, a dostanie własne miejsce między śniadaniem a obiadem. Kto go nie je, nie zobaczy żadnej zmiany.',w:'Dieta › mikrofon albo Ustawienia › Dieta'},
+  {v:'1.57.0',k:'drugie',g:'dieta',t:'Drugie śniadanie',o:'Powiedz „na drugie śniadanie banan”, a dostanie własne miejsce między śniadaniem a obiadem.',w:'Dieta › mikrofon albo Ustawienia › Dieta'},
   {v:'1.57.0',k:'jak',g:'trening',t:'Nie wiesz, jak zrobić ćwiczenie?',o:'Trzy zdania: jak się ustawić, jak się ruszać i jaki błąd zdarza się najczęściej.',w:'W treningu › ⋯ przy ćwiczeniu › Jak to zrobić'},
   {v:'1.56.0',k:'zegar',g:'trening',t:'Przerwa na cały ekran',o:'Stuknij czas przerwy, a odliczanie widać z drugiego końca sali. Drugie stuknięcie wraca do treningu.',w:'W treningu › czas przerwy'},
-  {v:'1.56.0',k:'sciagnij',g:'dieta',t:'Zamknij listę, ciągnąc ją w dół',o:'Tak samo każde okno, które wjeżdża z dołu. Krzyżyk działa dalej.',w:'Dodaj › góra listy'},
+  {v:'1.56.0',k:'sciagnij',g:'dieta',t:'Zamknij listę, ciągnąc ją w dół',o:'Tak samo każde okno, które wjeżdża z dołu.',w:'Dodaj › góra listy'},
   {v:'1.55.0',k:'przenies',g:'dieta',t:'Zły posiłek albo dzień? Przenieś',o:'Stuknij zapisaną rzecz i wybierz inny posiłek albo „Wczoraj”. „Jutro” robi kopię.',w:'Dieta › zapisana rzecz',b:'Dodaj coś do dnia, a potem to stuknij'},
   {v:'1.55.0',k:'wagadn',g:'dieta',t:'Popraw wagę z innego dnia',o:'Wybierz ten dzień pod datą i przesuń liczbę. Zapisze się tam, a nie na dziś.',w:'Dieta › data u góry › dzień › Waga'},
   {v:'1.55.0',k:'spr',g:'dieta',t:'Mniej „sprawdź” na liście ze zdania',o:'Szlif pyta tylko tam, gdzie pomyłka zmieni dużo kalorii, i mówi, co sprawdzić. Stuknij liczbę gramów, żeby wpisać swoją.',w:'Dodaj › cały posiłek jednym zdaniem',q:'ryba, ziemniaki i surówka'},

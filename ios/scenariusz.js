@@ -1,6 +1,6 @@
 // NIE SCALAĆ. Sygnał końca przerwy na symulatorze: z ikony i w Safari.
 const fs=require('fs'),path=require('path');
-module.exports=async P=>{ // przerwa 1
+module.exports=async P=>{ // przerwa 2
   const{pilot,shot,log,sleep,sh,UDID,strona,serwuj,siec,start,stop,czysta,karty,oddaj}=P;delete require.cache[require.resolve('./pomoc')];const G=require('./pomoc')(P);
   const wynik=[],W=(n,co,d)=>{wynik.push([n,co,d]);log('WYNIK '+n+' | '+co+' | '+(typeof d==='string'?d:JSON.stringify(d)))};
   const stan=()=>strona(8123,()=>{const s=document.querySelector('script[type=module]'),v=document.querySelector('#v');return{ikona:!!navigator.standalone,ver:s?s.getAttribute('src').split('?v=')[1]:'',nav:!!document.querySelector('#nav [aria-current=true]'),skyr:/Skyr naturalny/.test(v?v.innerText:''),ctrl:!!navigator.serviceWorker.controller,log:(window.__log||[]).slice(-3)}});
@@ -48,14 +48,16 @@ module.exports=async P=>{ // przerwa 1
   const runda=async(gdzie,jak,klok)=>{const nz=gdzie+', '+jak+(klok?', zegar na cały ekran':', pasek'),przed=await LOGI();await stuk('.set.nx [data-a=tick]');let l;for(let i=0;i<40;i++){l=await LOGI();if(l.rest!==przed.rest&&l.rest>Date.now())break;await sleep(300)}if(l.rest===przed.rest)throw new Error('ptaszek nie wszedł: '+nz);const K=l.rest,P0=K-60000;
     if(klok){await sleep(1200);await stuk('#restt');await sleep(1500)}
     if(jak!=='na ekranie'){await doCzasu(P0+6000);await wyjdz();if(jak==='powrót przed końcem')await sleep(9000);else await doCzasu(K+12000);await wroc();await sleep(1500);await shot(nz.replace(/[, ]+/g,'-')).catch(()=>{})}
-    await doCzasu(K+9000);const m=await LOGI(),e=m.z.filter(x=>x.t>=P0-1500),s=x=>x==null?null:+((x-K)/1000).toFixed(2);
+    if(jak==='na ekranie'){await doCzasu(K+4000);await shot(nz.replace(/[, ]+/g,'-')).catch(()=>{})}await doCzasu(K+9000);const zg=await strona(8123,async()=>{const c=window.__sl.ctx;if(!c)return null;const a=c.currentTime;await new Promise(o=>setTimeout(o,1000));return[c.state,+(c.currentTime-a).toFixed(2)]});log('zegar dźwięku przez 1 s',zg);const m=await LOGI(),e=m.z.filter(x=>x.t>=P0-1500),s=x=>x==null?null:+((x-K)/1000).toFixed(2);
     log('zdarzenia '+nz,e.filter(x=>x.co!=='czas').map(x=>({...x,t:s(x.t),koniec:x.koniec?s(x.koniec):undefined})));
     const wid=e.filter(x=>x.co==='widać').map(x=>x.t),cz=e.filter(x=>x.co==='czas').map(x=>{const w=x.txt.match(/^(\+?)(\d+):(\d+)$/),o=x.kl?-Math.floor((x.t-K)/1000):Math.ceil((K-x.t)/1000);return{po:s(x.t),txt:x.txt,mam:w?(w[1]?-1:1)*(+w[2]*60+ +w[3]):null,ma:o}}),od=wid.length?cz.filter(c=>c.po>=s(wid[wid.length-1])):cz;
     W(gdzie,jak+(klok?', zegar':', pasek'),{sygnaly:e.filter(x=>x.co==='dźwięk').map(x=>[s(x.t),x.st,x.koniec?s(x.koniec):'nie zagrał']),wyjscie:e.filter(x=>x.co==='nie widać').map(x=>s(x.t)),powrot:wid.map(s),najwiekszaRoznicaZegara:Math.max(0,...od.map(c=>c.mam==null?0:Math.abs(c.mam-c.ma))),pierwszeCzasyPoPowrocie:od.slice(0,3).map(c=>[c.po,c.txt]),zegarNadalOtwarty:m.zeg,ponownieWczytana:m.id!==przed.id});return{nz,K}};
   // to, co odłożone, wychodzi dopiero przy następnym ptaszku
   const spoznione=async r=>{const a=await LOGI(),T=Date.now();await stuk('.set.nx [data-a=tick]');await sleep(6000);const b=await LOGI();W('potem',r.nz+': dźwięki po następnym ptaszku',b.z.filter(x=>x.co==='dźwięk'&&(x.koniec>T||x.t>T)).map(x=>({zlecony:+((x.t-r.K)/1000).toFixed(2),zagral:x.koniec?+((x.koniec-T)/1000).toFixed(2)+' s po stuknięciu':'nie'})));await strona(8123,()=>{const p=document.querySelector('#restp');const b=document.querySelector('[data-a=restSkip]');b&&b.click()});await sleep(1500)};
-  const zestaw=async gdzie=>{await kal();for(const klok of [1,0])for(const jak of ['na ekranie','powrót przed końcem','powrót po końcu']){try{const r=await runda(gdzie,jak,klok);await spoznione(r)}catch(e){W(gdzie,jak+' '+klok,'PRZERWANE '+e.message);await shot('blad').catch(()=>{});if(/milczy|zgłasza/.test(e.message)){await otworz(60000,1).catch(()=>{});await zasiej().catch(()=>{})}}if(!process.env.BEZ_CZEKANIA)oddaj({ok:1,w:gdzie})}};
-  await serwuj('claude/wersja-1560');await czysta();
+  const zestaw=async gdzie=>{await kal();for(const [klok,jak] of gdzie==='ikona'?[1,0,1].flatMap(k=>['na ekranie','powrót przed końcem','powrót po końcu'].map(j=>[k,j])):[1,1,0].map(k=>[k,'na ekranie']).concat([[1,'powrót po końcu'],[0,'powrót po końcu']])){try{const r=await runda(gdzie,jak,klok);await spoznione(r)}catch(e){W(gdzie,jak+' '+klok,'PRZERWANE '+e.message);await shot('blad').catch(()=>{});if(/milczy|zgłasza/.test(e.message)){await otworz(60000,1).catch(()=>{});await zasiej().catch(()=>{})}}if(!process.env.BEZ_CZEKANIA)oddaj({ok:1,w:gdzie})}};
+  for(let i=0;i<8;i++){try{await pilot('dom',{},60000);break}catch(e){log('palec: '+e.message)}}
+  const otwUrl=async()=>{for(let i=0;i<4;i++)try{return sh(`xcrun simctl openurl ${UDID} http://localhost:8123/`)}catch(e){log('openurl: jeszcze raz');await sleep(8000)}throw new Error('openurl nie działa')};
+  await serwuj('claude/wersja-1560');await czysta();await otwUrl();await sleep(5000);
   try{await naIkone();ZIKONY=true;await otworz(60000,1);await zasiej();await zestaw('ikona')}catch(e){W('ikona','całość','PRZERWANE '+e.message);await shot('blad-ikona').catch(()=>{})}
   try{sh(`xcrun simctl terminate ${UDID} ${G.WEB}`)}catch(e){}ZIKONY=false;
   try{await otworz(60000,1);await zasiej();await zestaw('Safari')}catch(e){W('Safari','całość','PRZERWANE '+e.message);await shot('blad-safari').catch(()=>{})}

@@ -2,7 +2,7 @@
    Przy każdej wersji, w której ktoś zobaczy coś nowego, dopisz tu wiersz (same poprawki błędów go nie potrzebują).
    v: wersja, k: klucz (dokąd prowadzi „Pokaż”, mówi NWG w ui/app.js; bez wpisu w NWG nie ma przycisku), g: grupa na liście,
    t: nazwa, o: co to daje, w: gdzie to jest, b: komunikat, gdy na ekranie nie ma jeszcze czego pokazać. */
-export const VER='1.60.1'; // porównuje ją ui/app.js (taSama)
+export const VER='1.61.0'; // porównuje ją ui/app.js (taSama)
 export const GRUPY=[['dieta','Dieta'],['trening','Trening'],['postep','Kalendarz'],['ustaw','Ustawienia']];
 const WSPOLNE=[
   {v:'1.47.0',k:'rece',g:'trening',t:'Hantle na jedną rękę',o:'Przy rozpiętkach, wznosach bokiem i innych hantlach stoi teraz, że liczba to jeden hantel. Dawne wpisy zostają bez zmian.',w:'Trening › ćwiczenie z hantlami',b:'Pokaże się przy ćwiczeniu z hantlami'},

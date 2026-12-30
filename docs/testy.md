@@ -31,7 +31,7 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 | Posiłek ze zdania | `zdanie`, `zdanie-kcal`, `wartosci`, `bez-przecinkow`, `litery`, `nazwa`, `zdrobnienia`, `slysze`, `na-oko`, `sklad`, `niedojedzone`, `notka`, `notatki`, `roznica`, `poprawka`, `poprawki-listy`, `sprawdz`, `menu`, `napoje`, `tluszcz`, `moje-miary`, `dania-z`, `dzien-zdaniem`, `dzien-lista`, `przyklady`, `samo-kcal`, `jak-zwykle`; do tego dwie próby `zdania.mjs` i `przecinki.mjs` niżej |
 | Garnek, przepis, resztki | `kuchnia`, `kuchnia-app`, `czesc`, `domowe-dni`, `przepis` |
 | Baza produktów, szukanie, porcje | `szukaj`, `spis`, `literowki`, `porcje`, `miejsca`, `zgadnij`, `wartosci`, `kesy` |
-| Lista dnia, „Dodaj”, propozycje posiłku | `szablony`, `sztuki`, `poprawki`, `dopisz`, `posilek-tytul`, `pora-obiadu`, `drugie-sniadanie`, `lodowka`, `zakupy`, `stol`, `piec`, `przesun`, `na-dzis` (powrót rano i po godzinie, arkusz otwarty na noc) |
+| Lista dnia, „Dodaj”, propozycje posiłku | `szablony`, `sztuki`, `poprawki`, `dopisz`, `posilek-tytul`, `pora-obiadu`, `drugie-sniadanie`, `lodowka`, `zakupy`, `stol`, `piec`, `przesun`, `na-dzis` (powrót rano i po godzinie, arkusz otwarty na noc), `niezapisane` (arkusz zamknięty przypadkiem) |
 | Zdjęcia, paragon, kody | `paragon`, `paragon-zdjecie`, `zamowienie`, `etykieta`, `oko`, `podaj` |
 | „Dzień z telefonu” | `slad`, `reguly`, `slady-app` |
 | Cel kalorii, waga, tydzień | `cele`, `cel-wpisy`, `powitanie`, `trend`, `waga-palcem`, `tydzien`, `dlaczego`, `na-pewno` |

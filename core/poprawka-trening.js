@@ -1,9 +1,9 @@
 /* Poprawka treningu samym tym, co się nie zgadza: „ława było 80”, „trzy serie, nie cztery”, „to nie wiosło, tylko ściąganie”, „usuń łydki”, „skos od nowa 32,5 na 6, 35 na 6”. Bez DOM.
    poprawT(E, tekst, {plan, znane, sek, juz, ost: ćwiczenie poprawione przed chwilą}) → {ex: nowa lista, zm: [{name, bylo: serie sprzed poprawki albo null, us: 1 gdy znika, dop: drugie możliwe odczytanie, na przykład dopisanie zamiast zmiany}], pom} albo null, gdy to nie poprawka: wtedy zdanie czyta się zwyczajnie.
    E: [{name, raw, sure, own, sets:[{w,r}]}], to, co stoi na liście. juz: lista jest już zapisana, więc samo „ława 5x5 80” znaczy dopisanie, a poprawkę trzeba powiedzieć („było”, „nie”, same kilogramy). */
-import {nz} from './util.js?v=1.60.0';
-import {tokeny,trZ} from './trening-zdanie.js?v=1.60.0';
-import {maSS} from './superseria-zdanie.js?v=1.60.0';
+import {nz} from './util.js?v=1.61.0';
+import {tokeny,trZ} from './trening-zdanie.js?v=1.61.0';
+import {maSS} from './superseria-zdanie.js?v=1.61.0';
 
 const NIE='(?:oj |ej |a |no |o |ojej |sorry |sorki |czekaj |wroc |dobra )*(?:nie nie |nie |zle |blad |pomylka |popraw\\w* |zmien |przepraszam |jednak |znaczy |to znaczy |co to jest |stop )',POCZ=new RegExp('^'+NIE+'+'),
   BYLO=/(^| )(bylo|byla|byl|byly|mial[aoy]?|mialo byc|mial byc|mialy byc|powinn[aoy]|powinien|powinno|same|sam|tylko|zawsze|wszedzie|wszystko|od nowa|jeszcze raz|odwrotnie|na odwrot|zamiast|robilem|robilam|zrobilem|zrobilam|lecialem|lecialam)( |$)/,

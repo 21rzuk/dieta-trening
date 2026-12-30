@@ -14,6 +14,19 @@ Klasa pis: ktoś pisze. Strzałki ∧∨ nad klawiaturą iPhone wylicza w chwili
 
 Pilnuje tego `tests/klawiatura.js`.
 
+## Arkusz zamknięty przypadkiem (`odsun`, `wpisane`)
+
+Stuknięcie obok arkusza i ściągnięcie go w dół zamykają każdy arkusz. W symulatorze (iOS 26, 30 gru 2026) wyszło, że stuknięcie nad „Własnym produktem”, żeby schować klawiaturę, kasowało wszystko, co było wpisane. Dlatego:
+
+- przy otwartej klawiaturze stuknięcie obok tylko ją chowa, jeśli w arkuszu jest coś wpisanego (`dotK` zapamiętuje klawiaturę z chwili dotknięcia, bo do kliknięcia iPhone zdąży ją zabrać),
+- arkusz z czymś, co czekało na „Zapisz”, zostawia komunikat „Zamknięte bez zapisu” z „Wróć”. Wracają te same elementy strony, więc nic nie trzeba odtwarzać. Posiłek ze zdania ma swój: „Posiłek nie jest zapisany”,
+- lista ćwiczeń otwarta z „Popraw serie” wraca do poprawek, także po krzyżyku,
+- krzyżyk to świadome „nie” i zamyka bez pytania.
+
+Pisanie w polu arkusza, plus i minus oraz liczba przesunięta palcem liczą się same (`brud`). Pole, które zapisuje się od razu albo tylko szuka, trzeba dopisać do wyjątków w nasłuchu `input`. „Popraw serie” porównuje serie z tymi sprzed otwarcia (`zmiana` w `ui/popraw-trening.js`). Test: `tests/niezapisane.js`.
+
+Pod arkuszem leży osobna warstwa z `cursor:pointer`. iOS 26 wysyła kliknięcie w każde miejsce strony, ale starsze tylko w przycisk albo w coś z tym kursorem. Kursor na całym `#shade` też by wystarczył, tylko że starszy iPhone szukałby wtedy inaczej przycisku dla palca, który trafił tuż obok.
+
 ## Koło: palec w górę i w dół po liczbie (`.wh`)
 
 W bieżącej serii na kilogramach i powtórzeniach leży przezroczysty chwyt (.wh) z sąsiednimi wartościami. Palec w górę dokłada, w dół odejmuje po kroku ćwiczenia. Okienko z kręcącymi się liczbami stoi przez cały gest w jednym miejscu: nad wierszem, po stronie drugiej liczby, więc palec go nie zasłania (w 1.22.3 jechało za palcem i przeskakiwało, gdy brakowało miejsca). W trakcie gestu nic na stronie się nie przesuwa: rozgrzewka zmienia tekst i trening się zapisuje dopiero po oderwaniu palca, a otwarta klawiatura chowa się na końcu. Stuknięcie w dużą liczbę otwiera klawiaturę, w sąsiednią nad nią albo pod nią (górne i dolne 28 px) wybiera ją od razu, a przytrzymanie pokazuje okienko.

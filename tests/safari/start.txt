@@ -1,2 +1,2 @@
 # Co puścić na silniku Safari: „wszystkie” albo nazwy testów, „wszystkie -nazwa” pomija test, „tester:ekrany:nowa” puszcza testera (docs/testy.md). Zmiana tego pliku na gałęzi testera uruchamia bieg.
-zdania tester:zadania,zapis tester:losowo tester:dwa-razy tester:ekrany:zakupy tester:ekrany:tylko-trening tester:miesiac:mrozonka,po-swietach,dyktuje szkic niezapisane start aktualizacja bez-sieci menu klawiatura przesun palcem
+przesun tester:losowo tester:dwa-razy tester:ekrany:zakupy tester:ekrany:tylko-trening tester:ekrany:mrozonka szkic niezapisane start komunikaty

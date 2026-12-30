@@ -1,4 +1,4 @@
-// Pięć cięć: ta sama rzecz nie jest napisana dwa razy (po treningu, ćwiczenie z Progresu, trening w toku, „Tydzień”, dawny trening). Dane wymyślone.
+// Cięcia: ta sama rzecz nie jest napisana dwa razy (po treningu, ćwiczenie z Progresu, trening w toku i menu ⋯, „Tydzień”, dawny trening, „Co nowego”). Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/ciecia.js [light|dark]
 const fs=require('fs');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};const arg=process.argv[2]||'light';
 process.env.TZ='Europe/Warsaw';let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
@@ -18,6 +18,17 @@ await na(stan(W,[cw(L,[70,8]),cw(H,[20,8])]),async(p,tap,tx)=>{await tap('[data-
 /* ćwiczenie z Progresu */
 await na(stan(W),async(p,tap,tx)=>{await tap('#v .pg');const R=await tx('#sheet .card .row > div'),t=(await tx('#sheet')).join();ok(R.length>1&&R.every(x=>/^od \d+ [a-zź]{3}/.test(x))&&!/Tydzień \d/.test(t)&&/Cele na 12 tygodni/i.test(t),`każdy tydzień ma jedną nazwę: ${R.slice(0,2).join(' | ')}, razem ${R.length}`);
   ok(/Gdy coś boli/.test(t)&&!/Cel dotyczy|Gdy cel nie wyjdzie/.test(t),'zdanie o bólu na wierzchu, zasada zwinięta');await tap('#sheet details.chg summary');const z=(await tx('#sheet details.chg')).join();ok(/Cel dotyczy wszystkich serii.*po 10 powtórzeniach.*Gdy cel nie wyjdzie/.test(z),'„Skąd te cele” otwiera całą zasadę')});
+/* „Miesiąc temu…” tylko, gdy tamtego treningu nie ma na liście tuż pod spodem; „Licz rekord od nowa” zwinięte */
+const rosnie=[-35,-28,-21,-14,-7].map((n,i)=>tr(n,[cw(L,[60+i*2.5,8])]));
+await na(stan(rosnie),async(p,tap,tx)=>{await tap('#v .pg');ok(await p.locator('#sheet .osl li').count()===5&&!await p.locator('#sheet .dwn').count(),'pięć treningów w pięć tygodni: lista mówi wszystko, bez „Miesiąc temu…”');
+  const t=(await tx('#sheet')).join();ok(/Licz rekord od nowa/i.test(t)&&!/Po kontuzji/.test(t)&&!await p.locator('#rfd').isVisible(),'liczenie rekordu od nowa czeka zwinięte');
+  await tap('#sheet details.chg:last-of-type summary');const z=(await tx('#sheet details.chg')).pop();ok(/^Licz rekord od nowa Po kontuzji.*Od dnia.*Licz od tego dnia$/i.test(z),'po stuknięciu powód, dzień i przycisk: '+z.slice(0,60));
+  await p.locator('#rfd').selectOption(iso(dz(-14)));await tap('[data-a=recFrom]');const u=(await tx('#sheet')).join();ok(/Rekord liczy się od 15 gru/.test(u)&&await p.locator('[data-a=recFrom][data-on="0"]').isVisible(),'włączone: dzień i „Wróć do dawnego rekordu” na wierzchu')});
+await na(stan([tr(-42,[cw(L,[57.5,8])]),...rosnie,tr(-3,[cw(L,[72.5,8])])]),async(p,tap,tx)=>{await tap('#v .pg');ok(/^Miesiąc temu 57,5 kg, teraz 72,5 kg$/.test((await tx('#sheet .dwn'))[0]||''),'starszy trening spoza listy dalej ma swoje zdanie: '+(await tx('#sheet .dwn')))});
+/* menu ⋯: „Trzymaj ciężar” dopiero, gdy jest co trzymać */
+for(const[n,W0,o,ma]of[['pierwszy raz w życiu',[],{},0],['drugi raz',W.slice(2),{},1],['pierwszy raz, ale włączone wcześniej',[],{hold:{'wyciskanie sztangi na lawce':1}},1]])await na(stan(W0,[{name:L,reps:'6-10',sets:[{w:'65',r:'8'}]}],o),async(p,tap,tx)=>{await tap('#v [data-a=exMenu]');const t=(await tx('#sheet')).join();ok(/Superseria/i.test(t)&&/Trzymaj ciężar/i.test(t)===!!ma,`„Trzymaj ciężar” w menu, ${n}: ${ma?'jest':'nie ma'}`)});
+/* „Co nowego”: bez zdań o tym, że nic się nie zmienia */
+{const s=fs.readFileSync(__dirname+'/../core/nowosci.js','utf8'),z=(s.match(/nie zobaczy żadnej|działa dalej/gi)||[]);ok(!z.length,'„Co nowego”: bez zdań o tym, że nic się nie zmienia '+z.join(', '))}
 /* trening w toku */
 for(const[n,W0,ma]of[['po dwóch treningach',W.slice(1),1],['po trzech',W,0],['po trzech wczytanych z innej aplikacji',W.map(w=>({...w,imp:'Hevy'})),1]])await na(stan(W0,[{name:L,reps:'6-10',sets:[{w:'65',r:'8',done:true,t:+NOW-6e4},{w:'65',r:'8'}]}]),async(p,tap,tx)=>{ok(/Pomyłka\?/.test((await tx('#v')).join())===!!ma,`„Pomyłka? Stuknij zapisaną serię.” ${n}: ${ma?'jest':'już nie ma'}`)});
 /* „Tydzień” */

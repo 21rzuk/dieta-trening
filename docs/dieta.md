@@ -73,7 +73,8 @@ iPhone trzyma Szlif w pamięci godzinami, więc po odblokowaniu telefonu wraca t
 - „Dodaj” bez wpisanego tekstu albo z jednym czy dwoma słowami do szukania i waga po nocy się zamykają: rano ktoś chce wpisać śniadanie i dzisiejszą wagę. Zdanie i to, co powiedziano do mikrofonu, zostaje (`haslo` w `ui/app.js`).
 - „Cofnij” w komunikacie pamięta swój dzień (`d.id`), a nie ten, który akurat widać.
 - Do 4 rano trwa jeszcze miniony dzień (`trwaD` w `core/state.js`): Szlif otwiera się na nim, z nagłówkiem „Wczoraj” i datą, a nowy jest pod „Dziś”. Kto przed snem wpisuje cały dzień albo je po północy, ma na myśli dzień, który się kończy. Wcześniej o 0:30 zdanie „na śniadanie owsianka, na obiad schabowy, na kolację pizza” trafiało w całości do dnia, który dopiero się zaczął, a po nocnej kolacji duży przycisk do wieczora mówił „+ Przekąska”.
-  - Gdy w nowym dniu coś już stoi albo nie ma żadnych dawniejszych wpisów, Szlif od razu otwiera się na nowym.
+  - Od razu na nowym otwiera się wtedy, gdy ktoś po północy już coś w nim wpisał albo nie ma żadnych dawniejszych wpisów. Kopia na jutro zrobiona wieczorem nowego dnia nie zaczyna.
+  - O trzeciej także wtedy, gdy w minionym dniu stoi kolacja, a po północy nic do niego nie doszło. Tak wpisuje śniadanie ktoś, kto wstał o 3:30 do pracy, i ma codziennie trafiać w swój nowy dzień.
   - W zdaniu „dziś” znaczy po północy ten sam miniony dzień, chyba że obok pada „wczoraj” („wczoraj pizza, a dziś owsianka”). „Wczoraj” i dni tygodnia liczą się z kalendarza.
   - Trening powiedziany po powrocie i basen też idą do minionego dnia. Trening prowadzony w Szlifie zostaje przy dacie, z którą się zaczął, a powiedziana potem poprawka trafia do niego.
   - Waga zapisuje się w nocy na nowy dzień, żeby nie zamienić tej z minionego ranka (`wDz`).

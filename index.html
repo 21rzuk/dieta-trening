@@ -156,7 +156,7 @@ nav button{position:relative;flex:1;max-width:186px;height:64px;display:grid;pla
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:miter}
 nav button[aria-current=true]{color:#fff}nav button[aria-current=true]::after{content:"";position:absolute;left:50%;bottom:5px;width:22px;height:3px;margin-left:-11px;background:#fff}
 /* arkusz */
-#shade{position:fixed;inset:0;z-index:10;background:#000b;display:none;align-items:flex-end;justify-content:center}
+#shade{position:fixed;inset:0;z-index:10;background:#000b;display:none;align-items:flex-end;justify-content:center;cursor:pointer}#sheet{cursor:auto} /* pointer: bez tego Safari nie wysyła kliknięcia w puste miejsce i stuknięcie obok nie zamyka arkusza */
 #shade.on{display:flex}
 @media(pointer:coarse){html:has(#shade.on){overflow:hidden}} /* arkusz, który mieści się cały na ekranie, oddaje na iPhonie palec stronie pod spodem, więc strona na ten czas stoi */
 #sheet{background:var(--bg);width:100%;max-width:560px;max-height:min(92dvh,calc(100dvh - var(--st) - var(--sx) - 6px));overflow-y:auto;border-radius:6px 6px 0 0;border-top:3px solid var(--edge);padding:8px 16px calc(20px + var(--sb));overscroll-behavior:contain}

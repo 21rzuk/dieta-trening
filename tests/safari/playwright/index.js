@@ -27,15 +27,25 @@ const przewin=o=>{let e=document.elementFromPoint(o.x,o.y);while(e&&!(e.scrollHe
 const sesja=p=>({async send(m,a={}){const t=(a.touchPoints||[])[0]||{};
   if(m==='Input.dispatchTouchEvent')await p.evaluate(palec,[a.type,t.x,t.y,t.id]);else if(m==='Emulation.setSafeAreaInsetsOverride')await p.evaluate(wciecia,a.insets);else if(m==='Input.synthesizeScrollGesture')await p.evaluate(przewin,a);return{}},on(){},off(){},once(){},async detach(){}});
 
-const opcje=o=>{const x={...o};if(x.permissions&&silnik.name()!=='chromium')x.permissions=x.permissions.filter(p=>WOLNO.has(p));return x};
+// Zdjęcie ekranu przy każdym błędzie: wiersz „FAIL” albo „CRASH” testu od razu prosi o zdjęcie ostatniej otwartej strony, zanim test zrobi następny krok. W logu to wiersze ##I
+const strony=[],wToku=[],pisz=console.log;let zdjec=0;
+const zdjecie=()=>{const p=strony.filter(p=>!p.isClosed()).at(-1),n=++zdjec;if(p&&n<6)wToku.push(p.screenshot({type:'jpeg',quality:40,scale:'css',timeout:5000}).then(b=>pisz('##I '+n+' '+b.toString('base64')),()=>{}))};
+if(process.env.SAF_ZDJ){console.log=(...a)=>{pisz(...a);if(/^\s*(FAIL|CRASH|BŁĄD)/.test(String(a[0])))zdjecie()};
+  const wyjdz=process.exit.bind(process);process.exit=k=>{Promise.race([Promise.allSettled(wToku),new Promise(r=>setTimeout(r,6000))]).then(()=>wyjdz(k))};
+  process.on('uncaughtException',e=>{pisz(e&&e.stack||e);zdjecie();process.exit(1)});process.on('unhandledRejection',e=>{pisz(e&&e.stack||e);zdjecie();process.exit(1)})}
+// Czego brakuje w WebKicie na Linuksie, a jest na iPhonie: konstruktory Touch i TouchEvent (używają ich testy) i liczba palców, po której aplikacja poznaje telefon
+const brakuje=()=>{try{new Touch({identifier:1,target:document.documentElement})}catch(e){window.Touch=function(o){Object.assign(this,o)};window.TouchEvent=function(n,o={}){const{touches=[],targetTouches=[],changedTouches=[],...r}=o,e=new UIEvent(n,r),p=v=>({value:v});return Object.defineProperties(e,{touches:p(touches),targetTouches:p(targetTouches),changedTouches:p(changedTouches)})}}
+  if(!navigator.maxTouchPoints)Object.defineProperty(Navigator.prototype,'maxTouchPoints',{configurable:true,get:()=>5})};
+
+const opcje=o=>{const x={...o};if(process.env.SAF_BEZSW)x.serviceWorkers='block';if(x.permissions&&silnik.name()!=='chromium')x.permissions=x.permissions.filter(p=>WOLNO.has(p));return x};
 // Podstawiona odpowiedź z innego adresu: Chrome'owi Playwright sam dopisuje zgodę (CORS), WebKitowi nie
 const zgoda=h=>typeof h!=='function'?h:h.__saf=h.__saf||((r,q)=>{const f=r.fulfill.bind(r);r.fulfill=(o={})=>f({...o,headers:{...(o.response&&!o.headers?o.response.headers():{}),'access-control-allow-origin':'*',...o.headers}});return h(r,q)});
 const drogi=x=>{const r=x.route.bind(x),u=x.unroute.bind(x);x.route=(a,h,o)=>r(a,zgoda(h),o);x.unroute=(a,h)=>u(a,h&&(h.__saf||h));return x};
 // Zegar ustawiany w chwili, gdy nowa karta jeszcze się otwiera
-const zegar=c=>{const i=c.clock.install.bind(c.clock);c.clock.install=async o=>{for(let n=0;;n++)try{return await i(o)}catch(e){if(n>8||!/__pwClock/.test(e.message))throw e;await new Promise(r=>setTimeout(r,150))}}};
-const ubierz=c=>{c.newCDPSession=async p=>sesja(p);drogi(c);zegar(c);const np=c.newPage.bind(c);c.newPage=async()=>drogi(await np());
+const zegar=c=>{const i=c.clock.install.bind(c.clock);c.clock.install=async o=>{for(let n=0;;n++)try{return await i(o)}catch(e){if(n>8||!/__pwClock/.test(e.message))throw e;for(const p of c.pages())await p.goto('about:blank').catch(()=>{})}}};
+const ubierz=async(c,dotyk)=>{if(dotyk)await c.addInitScript(brakuje);c.on('page',p=>strony.push(p));c.newCDPSession=async p=>sesja(p);drogi(c);zegar(c);const np=c.newPage.bind(c);c.newPage=async()=>drogi(await np());
   // Bez internetu: WebKit z Playwrighta nie wczyta wtedy strony nawet z pamięci service workera, więc zamiast tego milknie serwer (tests/safari/bieg.js)
   if(process.env.SAF_SIEC)c.setOffline=async b=>{await fetch(process.env.SAF_SIEC+(b?'nie':'jest'))};const g=c.grantPermissions.bind(c);c.grantPermissions=(l,o)=>g(l.filter(p=>WOLNO.has(p)),o);return c};
-const przegladarka=b=>{const nc=b.newContext.bind(b);b.newContext=async o=>ubierz(await nc(opcje(o)));b.newPage=async o=>{const c=await b.newContext(o),p=await c.newPage(),z=p.close.bind(p);p.close=async()=>{await z();await c.close()};return p};return b};
+const przegladarka=b=>{const nc=b.newContext.bind(b);b.newContext=async o=>ubierz(await nc(opcje(o)),o&&o.hasTouch);b.newPage=async o=>{const c=await b.newContext(o),p=await c.newPage(),z=p.close.bind(p);p.close=async()=>{await z();await c.close()};return p};return b};
 const start=o=>({headless:!(o&&o.headless===false),...(process.env.CHROME_SAFARI?{executablePath:process.env.CHROME_SAFARI}:{})});
-module.exports={...prawdziwy,chromium:{...silnik,name:()=>silnik.name(),launch:async o=>przegladarka(await silnik.launch(start(o))),launchPersistentContext:async(d,o={})=>{const{args,executablePath,channel,headless,...r}=o;return ubierz(await silnik.launchPersistentContext(d,{...opcje(r),...start(o)}))}}};
+module.exports={...prawdziwy,chromium:{...silnik,name:()=>silnik.name(),launch:async o=>przegladarka(await silnik.launch(start(o))),launchPersistentContext:async(d,o={})=>{const{args,executablePath,channel,headless,...r}=o;return ubierz(await silnik.launchPersistentContext(d,{...opcje(r),...start(o)}),o.hasTouch)}}};

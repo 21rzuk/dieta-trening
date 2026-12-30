@@ -5,6 +5,7 @@ import {BWX,jp,lastSets,noKg,stepFor} from '../core/trening.js?v=1.57.0';
 import {naReke} from '../core/rece.js?v=1.57.0';
 import {zDomyslem,zNie} from '../core/niezrobione.js?v=1.57.0';
 import {pasN} from './pas.js?v=1.57.0';
+export const VER='1.57.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>';
 export let E=null;
 export function otworz(w,plan){ // plan: ćwiczenia planu o tej samej nazwie, tylko dla treningu bez pola nie

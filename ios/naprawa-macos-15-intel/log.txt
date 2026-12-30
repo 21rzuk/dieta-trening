@@ -22,3 +22,19 @@
 973.7 WYNIK HTTP/2, pliki od a do m, drugi raz | OTWARTE po 110 s | {"wczytan":2,"szPon":"1","ver":"1.60.0","bledy":[]}
 973.7 WYNIK HTTP/2, pliki od a do m, drugi raz | serwer | ["strona 37.1 h2.0","strona 49.2 h2.0","strona 62.2 h2.0","strona 62.6 h2.0"]
 973.8 WYNIK HTTP/2, pliki od a do m, drugi raz | urwanych pobrań | 19
+983.4 RAZEM
+HTTP/2, zerwane połączenie przy core/cele.js, 3 razy | MARTWE | {"blad":"Error: strona milczy"}
+HTTP/2, zerwane połączenie przy core/cele.js, 3 razy | serwer | ["strona 165.4 h2.0","cele urwany 178.2","cele urwany 198.8","cele urwany 204.7","cele cały 207.4","strona 207.7 h2.0","cele cały 219.8","strona 228.8 h2.0","strona 230.8 h2.0","cele cały 235.0"]
+HTTP/2, zerwane połączenie przy core/cele.js, 3 razy | urwanych pobrań | 6
+HTTP/2, pliki core i ui od a do m urwane raz | OTWARTE po 59 s | {"wczytan":2,"szPon":"1","ver":"1.60.0","bledy":[]}
+HTTP/2, pliki core i ui od a do m urwane raz | serwer | ["strona 46.3 h2.0","strona 55.7 h2.0"]
+HTTP/2, pliki core i ui od a do m urwane raz | urwanych pobrań | 15
+HTTP/2, reset core/cele.js, 3 razy | OTWARTE po 107 s | {"wczytan":2,"szPon":"1","ver":"1.60.0","bledy":[]}
+HTTP/2, reset core/cele.js, 3 razy | serwer | ["strona 64.0 h2.0","cele urwany 72.7","cele urwany 81.3","cele urwany 83.8","cele cały 86.4","strona 86.5 h2.0","cele cały 91.3"]
+HTTP/2, reset core/cele.js, 3 razy | urwanych pobrań | 5
+HTTP/2, zerwane połączenie, drugi raz | OTWARTE po 55 s | {"wczytan":2,"szPon":"1","ver":"1.60.0","bledy":[]}
+HTTP/2, zerwane połączenie, drugi raz | serwer | ["strona 36.7 h2.0","cele urwany 41.2","cele urwany 46.8","cele urwany 49.4","cele cały 52.1","strona 52.3 h2.0","cele cały 53.6"]
+HTTP/2, zerwane połączenie, drugi raz | urwanych pobrań | 5
+HTTP/2, pliki od a do m, drugi raz | OTWARTE po 110 s | {"wczytan":2,"szPon":"1","ver":"1.60.0","bledy":[]}
+HTTP/2, pliki od a do m, drugi raz | serwer | ["strona 37.1 h2.0","strona 49.2 h2.0","strona 62.2 h2.0","strona 62.6 h2.0"]
+HTTP/2, pliki od a do m, drugi raz | urwanych pobrań | 19

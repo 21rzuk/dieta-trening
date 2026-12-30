@@ -298,8 +298,6 @@ Mielonka|200|12|16|2.5|40
 Szynka|115|19|4|1|30
 Szynka konserwowa|99|18.5|2|1.5|30
 Szynka parmeńska|230|27.5|13|0.5|20
-Filet z kurczaka wędlina|110|21.5|2|1.5|30
-Filet z indyka wędlina|105|20.5|2|1.5|30
 Mięso mielone drobiowe|130|19.5|5.7|0.3|100
 Pstrąg wędzony|190|20.5|12|0|75
 Szprot wędzony w oleju|325|16.5|29|0|60
@@ -494,7 +492,7 @@ export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęsts
    tylko z takim samym, surowy z nieopisanym. */
 export const GRP=[
   ['pasty',/maslo orzech|krem.*orzech|pasta orzech|nutell/],
-  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|^krem ze? |rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch/],
+  ['dania',/pizza|pinsa|kebab|pierog|kotlet|klops|pulpet|bigos|(^| )zupa|^krem ze? |rosol|barszcz|zurek|sushi|burger|golabk|placki|nalesnik|gulasz|spaghetti|lazani|zapiekank|risotto|curry|salatka|krokiet|racuch|^uszka/],
   ['napoje',/^(sok|woda|wino|kawa|piwo)( |$)|(^|[^a-z])cola([^a-z]|$)|^napoj(?! (owsian|sojow|migdal|ryzow|kokos))|lemoniad|^herbat(?!ni)|energetyk|izoton|wodka/],
   ['orzechy',/orzech|orzeszk|migdal|nerkow|pistacj|makadami|pekan/],
   ['pestki',/pestk|slonecznik|siemie|(^| )chia|sezam|nasiona/],
@@ -504,9 +502,9 @@ export const GRP=[
   ['jogurty',/jogurt|skyr|kefir|maslank/],
   ['smietana',/^smietan|creme fraiche/],
   ['twarogi',/twarog|serek|cottage|ricotta|mascarpone/],
-  ['sery',/(^| )ser( |$)|mozzarel|feta|parmezan|gouda|camembert|edam|cheddar|brie|halloumi|gorgonzol/],
-  ['wedliny',/szynk|poledwica (sopock|drobiow|z )|kabanos|kielbas|parowk|salam|pasztet|wedlin|mortadel|frankfurter|salceson|(^| )metka( |$)|kaszank|baleron/],
-  ['ryby',/losos|dorsz|mintaj|tunczyk|makrel|pstrag|(^| )karp( |$)|tilapi|sledz|krewetk|morszczuk|sandacz|halibut|panga|sardyn|szprot|(^| )ryba|krabow|paluszki ryb/],
+  ['sery',/(^| )ser( |$)|mozzarel|feta|parmezan|gouda|camembert|edam|cheddar|brie|halloumi|gorgonzol|burrat/],
+  ['wedliny',/szynk|poledwica (sopock|drobiow|lososiow|z )|filet wedz|^krakowsk|kindziuk|chorizo|konserwa|kabanos|kielbas|parowk|salam|pasztet|wedlin|mortadel|frankfurter|salceson|(^| )metka( |$)|kaszank|baleron/],
+  ['ryby',/losos|dorsz|mintaj|tunczyk|makrel|pstrag|(^| )karp( |$)|tilapi|sledz|krewetk|morszczuk|sandacz|halibut|panga|sardyn|szprot|(^| )ryba|krabow|paluszki ryb|rolmops/],
   ['drob',/kurczak|indyk|drobiow|piers z|udk|udz|skrzydel/],
   ['mieso',/wolow|wieprz|schab|karkowk|(^| )stek|antrykot|rostbef|mielon|ciele|jagniec|boczek|watrob/],
   ['jajka',/(^| )jaj(k|a|o)|bialko jaj|jajeczn|omlet/],
@@ -515,11 +513,11 @@ export const GRP=[
   ['slone',/chips|paluszki(?! (krab|ryb))|krakers|precel|popcorn|nachos|prazynk|chrupk/],
   ['kasze',/kasz|(^| )ryz|makaron|kuskus|bulgur|komosa|quinoa|gnocchi|ziemniak|batat|frytk|kopytk|pyzy|kluski/],
   ['straczkowe',/ciecierzyc|fasola|soczewic|tofu|hummus|edamame/],
-  ['warzywa',/pomidor|ogor|papryk|brokul|kalafior|marchew|szpinak|salat|cebul|cukini|pieczark|fasolk|rukol|kapust|burak|rzodkiew|seler|(^| )por( |$)|brukselk|szparag|groszek|kukurydz|warzyw|dyni|baklazan|jarmuz/],
+  ['warzywa',/pomidor|ogor|papryk|brokul|kalafior|marchew|szpinak|salat|cebul|cukini|pieczark|fasolk|rukol|kapust|bura[ck]|^mieszanka (chin|meksyk)|rzodkiew|seler|(^| )por( |$)|brukselk|szparag|groszek|kukurydz|warzyw|dyni|baklazan|jarmuz/],
   ['tluszcze',/oliwa|olej|(^| )maslo|ghee|smalec|margaryn/],
-  ['slodycze',/czekolad|baton|ciast|wafel|wafle|zelk|(^| )lody|sernik|makowiec|piernik|cukierk|draze|pralin|mleczko|krowk|chalw|biszkopt|paczek|drozdzowk|deser|budyn/],
+  ['slodycze',/czekolad|baton|ciast|wafel|wafle|zelk|(^| )lody|sernik|makowiec|piernik|cukierk|draze|pralin|mleczko|krowk|chalw|biszkopt|paczek|drozdzowk|deser|budyn|^rurk/],
   ['dodatki',/dzem|miod|konfitur|syrop|powidl/],
-  ['sosy',/ketchup|majonez|musztard|(^| )sos( |$)/],
+  ['sosy',/ketchup|majonez|musztard|chrzan|(^| )sos( |$)/],
   ['odzywki',/odzywk|wpc|wpi|kazein|izolat|protein/]];
 export const MIX=/nugget|panier|po grecku|gyros|kanapk(?!ow)|(^| )wrap|hot ?dog|zapiekank|lunchbox|(^| )danie|curry|tikka|korma|teriyaki|slodko-kwasn|pad thai| z (ryzem|makaronem|ziemniak|warzyw|kasza|frytk|puree)| w sosie(?! (wlasn|pomidor))/;
 export const NOGRP=/przypraw|bulion|kostk|(^| )sol( |$)|pieprz|ocet|^(cynamon|kurkum|majeranek|oregano|kmin)|^(imbir|papryka|czosnek|chili).*(mielon|granul)/;

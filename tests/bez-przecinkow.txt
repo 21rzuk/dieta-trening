@@ -268,7 +268,7 @@ kurczak ryż sos|Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200 + So
 zupa z makaronem|Rosół z makaronem 400
 zupa makaron|Zupa pomidorowa 400 + Makaron ugotowany 250
 płatki migdały jogurt|Płatki owsiane 60 + Migdały 30 + Jogurt naturalny 150
-płatki migdałowe|Migdały 30
+płatki migdałowe|Płatki migdałowe 10
 schabowy sos ziemniaki|Kotlet schabowy panierowany 150 + Sos pieczeniowy 80 + Ziemniaki 250
 czosnkowy sos|Sos czosnkowy 20
 mielony sos ziemniaki|Kotlet mielony 120 + Sos pieczeniowy 80 + Ziemniaki 250

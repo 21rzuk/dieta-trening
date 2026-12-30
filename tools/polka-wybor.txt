@@ -14,6 +14,8 @@ Kiełbasa drobiowa|100|^kielbas\w* (drobiow|z kurczak|z indyk)
 Szynka gotowana|30|^szynk\w* gotowan~~drob|indy|kurcz
 Szynka pieczona|30|^szynk\w*( wieprzow\w*)? pieczon
 Szynka dojrzewająca|20|^szynk\w*( wieprzow\w*)? (dojrz|szwarcw|serrano)
+Szynka z indyka|30|^szynk\w* z (fileta |piersi )?(z )?indyk|^szynk\w* indycz|^szynk\w* indyk
+Szynka z kurczaka|30|^szynk\w* z (fileta |piersi )?(z )?kurcz|^szynk\w* kurcz
 Szynka szwarcwaldzka|20|^szynk\w* szwarcw
 Szynka serrano|20|^szynk\w* serrano|^jamon serrano
 Kindziuk|15|^kindziuk
@@ -53,6 +55,7 @@ Ser topiony w plastrach|20|^ser\w* topion\w*.*plast|^plastry.*topion
 Ser wysokobiałkowy|30|^ser (zolty )?.*(wysokobialk|protein)~~topion
 Twaróg śmietankowy|100|^twarog smietankow
 Twaróg wędzony|50|^twarog wedzon
+Jogurt truskawkowy|150|^jogurt (truskawk\w*|z truskawk\w*|o smaku truskawk\w*)$
 Jogurt owocowy|150|^jogurt (owocow|truskawk|wisni|brzoskw|malin|jagod|lesn|morel|ananas)\w*$|^jogurt (z|o smaku) \w+$~~orzech|musli|czekol|kaw|protein|wanil
 Jogurt proteinowy|200|^jogurt.*(protein|wysokobialk)~~napoj|pitn
 Mleko wysokobiałkowe|250|^mleko.*(protein|wysokobialk)

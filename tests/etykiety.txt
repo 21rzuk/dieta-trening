@@ -36,7 +36,7 @@ mielone z indyka 200 g i makaron | Mięso mielone z indyka surowe 200 + Makaron 
 # --- z czego coś jest, choć ilość stoi na końcu
 kebab z kurczaka 400 g | Kebab w tortilli 400
 kebab z kurczakiem 400 g | Kebab w tortilli 400
-szynka z kurczaka 50 g | Szynka drobiowa 50
+szynka z kurczaka 50 g | Szynka z kurczaka 50
 kabanosy z indyka 40 g | Kabanosy drobiowe 40
 parówki z kurczaka 100 g | Parówki z kurczaka 100
 pasztet z królika 40 g | Pasztet 40
@@ -49,7 +49,7 @@ kiełbasa z szynki 100 g | Kiełbasa śląska 100
 nuggetsy z piersi kurczaka 120 g | Nuggetsy z kurczaka 120
 mięso mielone z łopatki wieprzowej 200 g | Mięso mielone z łopatki 200
 mięso mielone z szynki 150 g | Mięso mielone z szynki 150
-kanapka z szynką z kurczaka | Chleb pszenny + Szynka drobiowa
+kanapka z szynką z kurczaka | Chleb pszenny + Szynka z kurczaka
 ryż z kurczakiem 300 g | Ryż biały ugotowany + Pierś z kurczaka pieczona
 ziemniaki z masłem 300 g | Ziemniaki + Masło
 jogurt z orzechami 30 g | Jogurt naturalny + Orzechy włoskie 30
@@ -243,3 +243,26 @@ kawa i baton proteinowy orzechowy | Kawa czarna 250 + Baton proteinowy 50
 wędzony filet z kurczaka 60 g | Filet wędzony z kurczaka 60
 skyr pitny banan | Skyr pitny 330 + Banan 120
 skyr pitny banan truskawka 330 ml | Skyr pitny 330
+# na Sylwestra, bez przecinka
+szampan bezalkoholowy jajko | Szampan bezalkoholowy 150 + Jajko 56
+sałatka jarzynowa szampan bezalkoholowy koreczki | Sałatka jarzynowa 150 + Szampan bezalkoholowy 150 + Koreczki (ser, szynka, oliwka)
+dwa kieliszki prosecco 0% sałatka jarzynowa | Szampan bezalkoholowy 300 + Sałatka jarzynowa 150
+piccolo i chipsy | Szampan bezalkoholowy 150 + Chipsy ziemniaczane 30
+# złapane przez starsze testy i przez listy zdań (30 gru)
+whey 30 g i mleko 300 ml | Odżywka białkowa WPC 30 + Mleko 2% 300
+białko whey 30 g | Odżywka białkowa WPC 30
+whey protein 30 g | Odżywka białkowa WPC 30
+wpc izolat 30 g | Odżywka białkowa izolat (WPI) 30
+mleko z kakao | Kakao na mleku 264
+uszka z barszczem | Barszcz z uszkami 330
+herbata słodzona i kanapka z serem | Herbata z cukrem 250 + Chleb pszenny 35 + Ser żółty gouda 30
+szynka z piersi indyka 50 g | Szynka z indyka 50
+płatki z jogurtem truskawkowym | Płatki owsiane 60 + Jogurt truskawkowy 150
+dwa plastry filetu z kurczaka i bułka | Filet wędzony z kurczaka 30 + Bułka kajzerka 60
+zupa warzywna i dwie kromki chleba | Zupa jarzynowa 350 + Chleb pszenny 70
+rosół z kurczaka z makaronem | Rosół z makaronem 400
+kurczak z szynką | Pierś z kurczaka pieczona 150 + Szynka 30
+szynka kurczak ryż | Szynka 30 + Pierś z kurczaka pieczona 150 + Ryż biały ugotowany 200
+zielona herbata kapusta zasmażana jajka na miękko | Herbata zielona + Kapusta zasmażana + Jajko 100
+jogurt malinowo-truskawkowy i banan | Jogurt truskawkowy 150 + Banan 120
+chrupkie pieczywo trzy kromki | Pieczywo chrupkie 30

@@ -13,6 +13,8 @@ Kiełbasa drobiowa|212|16.5|15|2|100
 Szynka gotowana|102|17|3|2.3|30
 Szynka pieczona|170|23|8.5|1|30
 Szynka dojrzewająca|222|25.5|12|1|20
+Szynka z indyka|93|16|2|1.6|30
+Szynka z kurczaka|113|19|2|2.1|30
 Szynka szwarcwaldzka|219|24.5|13|1|20
 Szynka serrano|232|30|12|1|20
 Kindziuk|253|29.6|14|1.7|15
@@ -50,6 +52,7 @@ Ser topiony w plastrach|277|17|21|5.1|20
 Ser wysokobiałkowy|212|31|8.7|1.6|30
 Twaróg śmietankowy|217|13|16|3|100
 Twaróg wędzony|217|13|17|3|50
+Jogurt truskawkowy|82|3.3|2.2|12|150
 Jogurt owocowy|86|3.1|2.5|12.1|150
 Jogurt proteinowy|74|7.4|0.3|11|200
 Mleko wysokobiałkowe|54|8|0.5|4.7|250

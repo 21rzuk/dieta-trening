@@ -69,3 +69,7 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 3183.2 zdarzenia Safari, powrót po końcu, zegar na cały ekran [{"t":-49.72,"co":"nie widać"},{"t":1.14,"co":"dźwięk","st":"running","koniec":13.63,"stk":"running"},{"t":1.19,"co":"stan dźwięku","st":"interrupted"},{"t":13.15,"co":"widać"},{"t":13.29,"co":"stan dźwięku","st":"running"}]
 3183.2 WYNIK Safari | powrót po końcu, zegar | {"sygnaly":[[1.14,"running",13.63]],"wyjscie":[-49.72],"powrot":[13.15],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[14.17,"+0:14"],[15.14,"+0:15"],[16.17,"+0:16"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 3189.9 WYNIK potem | Safari, powrót po końcu, zegar na cały ekran: dźwięki po następnym ptaszku | []
+3274.6 zegar dźwięku przez 1 s null
+3274.6 zdarzenia Safari, powrót po końcu, pasek [{"t":-50.95,"co":"nie widać"},{"t":1.9,"co":"dźwięk","st":"running","koniec":15.84,"stk":"running"},{"t":1.92,"co":"stan dźwięku","st":"interrupted"},{"t":15.44,"co":"widać"},{"t":15.5,"co":"stan dźwięku","st":"running"}]
+3274.6 WYNIK Safari | powrót po końcu, pasek | {"sygnaly":[[1.9,"running",15.84]],"wyjscie":[-50.95],"powrot":[15.44],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[15.49,"+0:15"],[16.94,"+0:16"],[17.94,"+0:17"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+3281.4 WYNIK potem | Safari, powrót po końcu, pasek: dźwięki po następnym ptaszku | []

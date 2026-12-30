@@ -1,7 +1,7 @@
 /* „Jak w planie, tylko ława ostatnia seria 7”, „ława 8 8 7, reszta jak w planie”: ćwiczenie nazwane w takim zdaniu bierze z planu wszystko, czego nikt nie powiedział. Bez DOM.
    core/trening-zdanie.js najpierw czyta zdanie zwyczajnie, a gdy znajdzie w nim „jak w planie” dla całego treningu, czyta je drugi raz przez roznice(). Bez tych słów nic się tu nie dzieje.
    roznice(T, cw): słowa o różnicy („jedna seria mniej”, „o 5 kilo więcej”, „bez ostatniej serii ławy”) jako znaki za nazwą ćwiczenia. cw(słowo): czy tak zaczyna się nazwa.
-   zPlanu(x, B): serie ćwiczenia x na wierzchu serii z planu B. x.zm to zmiany: {i, w, r} seria o numerze i (-1 to ostatnia), {i, dr} tyle powtórzeń więcej, {i, x:1} nie weszła, {dw} tyle kilo więcej, {ile} tyle serii więcej. */
+   zPlanu(x, B): serie ćwiczenia x na wierzchu serii z planu B. x.zm to zmiany: {i, w, r} seria o numerze i (-1 to ostatnia; g: r to goła liczba, więc może być ciężarem, 2 to „po 28”), {i, dr} tyle powtórzeń więcej, {i, x:1} nie weszła, {dw} tyle kilo więcej, {ile} tyle serii więcej. */
 const LIC=/^(n|kg)$/,LAC=/^(i|oraz|a|ale|potem|pozniej|nastepnie|plus|tylko|jeszcze|dalej)$/,DOP=/^(lawy|lawki|\w+(nia|cia)|wiosla|przysiad(u|ow)|siad(u|ow)|biceps[au]|triceps[au]|martwego|bokow|barkow|wznosow|dipow|pompek|brzucha|brzuszkow|lydek|plecow|nog|wykrokow|bulgarow|suwnicy|drazka|planka|allahow|rozpietek|szrugsow)$/;
 const MN=/^(mniej|krocej|lzej|nizej)$/,WI=/^(wiecej|ciezej|wyzej)$/,NRY=[/^pierwsz/,/^drug/,/^trzeci/,/^czwart/,/^piat[aeyi]/],DOL=/^(doloz|dorzuc|dodal|dodan|dodatkow|jeszcze|ekstra|doszl[ay])/;
 /* Zwroty, które mówią o jednej serii albo o liczbie serii inaczej niż wprost. Zamienia je na te, które czyta reszta: ostatnia, bez ostatniej serii, o 5 kilo mniej. */
@@ -70,6 +70,7 @@ function porz(T,cw){const O=[],k=i=>T[i]?T[i].k:'',r=i=>T[i]?T[i].r:'',wsr=()=>{
     if(r(i)==='ani'&&k(i+1)==='n'&&k(i+2)==='ser'){let e=i+3;while(k(e)==='na'||k(e)==='w')e++;O.push({...t,k:'brak',r:'bez',b:T[i+2].b},...T.slice(i+3,e).filter(y=>!/^(na|w|we|z)$/.test(y.r)));i=k(e)==='brakp'?e:e-1;continue} // „ani jednej serii tricepsa nie zrobiłem”
     if(r(i)==='o'&&/^kilo(gram)?$/.test(r(i+1))&&/^(ciez|wiec|wyz|mniej|lzej|niz)/.test(r(i+2))){O.push({...t,k:'plus',v:/^(ciez|wiec|wyz)/.test(r(i+2))?1:-1,b:T[i+2].b});i+=2;continue}
     if(t.k==='w'&&/^(slabsz|gorsz|krotsz|lepsz|mocniejsz)/.test(t.r)&&O.length>1&&O.at(-1).k==='ser')continue; // „ostatnie serie słabsze, ława 6…”
+    if(t.k==='w'&&/^(ciezsz|lzejsz)/.test(t.r)&&O.length>1&&/^(ser|ost)$/.test(O.at(-1).k)&&LIC.test(k(k(i+1)==='sep'?i+2:i+1)))continue; // „ostatnia seria cięższa, 28”
     if(t.k==='w'&&/^(hantl|hantel)/.test(t.r)&&/^(wzial[ae]m|wziel[ae]m|bral[ae]m)$/.test(r(i-1))&&wsr())continue;
     if(t.k==='w'&&t.r==='gdzie'){O.push({...t,r:'tam'});continue}
     if(t.r==='brak'&&wsr()&&(!T[i+1]||/^(sep|kon)$/.test(k(i+1)))){O.push({...t,k:'brakp',r:'odpuscilem'});continue} // „wznosów brak”
@@ -166,16 +167,24 @@ function wspolne(T,cw){const k=i=>T[i]?T[i].k:'',r=i=>T[i]?T[i].r:'';
   return T}
 
 const kop=(n,f)=>Array.from({length:n},(_,i)=>f(i));
-/* Zwraca {sets, dop: co wzięło się z planu (podzbiór „ciężar”, „serie”, „powtórzenia”), alt: drugie odczytanie jednej liczby, która mogła być ciężarem albo powtórzeniami, nic: nie wiadomo, co było inaczej} */
+/* „ostatnia 28”, gdy miało być 26 kg na 10: liczba bez „kilo” i bez „powtórzeń”. w, r: ciężar i powtórzenia tej serii bez zmiany. Zwraca 2, gdy to na pewno ciężar, 1, gdy raczej ciężar, -1, gdy raczej powtórzenia, ale ciężar też pasuje, i 0, gdy powtórzenia.
+   Mniej powtórzeń w ostatniej serii („ostatnia 10” zamiast 12) to najczęstsza różnica, więc przy mniejszej liczbie nikt nie pyta. */
+export function kgCzyR(n,w,r){const d=Math.abs(n-w),bl=x=>d<=Math.max(2.5,w*x);if(!(w>0&&r>0)||n<r||!bl(.3))return 0;return d&&n>=2*r&&bl(.2)?2:n>1.5*r||n===r&&d?1:n>r&&d&&bl(.15)?-1:0}
+/* Zwraca {sets, dop: co wzięło się z planu (podzbiór „ciężar”, „serie”, „powtórzenia”), alt: drugie odczytanie jednej liczby, która mogła być ciężarem albo powtórzeniami, nic: nie wiadomo, co było inaczej, kg: goły szereg liczb („26 26 28 28”) to ciężary} */
 export function zPlanu(x,B){const S=(x.sets||[]).map(s=>({...s})),zm=x.zm||[];if(!B||!B.length)return{sets:S,dop:[],alt:null,nic:false};
   const b=i=>B[i]||B.at(-1),D=new Set;let O=S;
   if(!S.length){O=B.map(()=>({w:null,r:null}));if(zm.length)['ciężar','serie','powtórzenia'].forEach(d=>D.add(d))}else if(S.length===1&&B.length>1&&!x.jedna){O=B.map(()=>({...S[0]}));D.add('serie')}
   const bylaW=S.some(s=>s.w!=null),bylyR=S.some(s=>s.r!=null);
   O=O.map((s,i)=>({...s,w:s.w??b(i).w,r:s.r??b(i).r}));if(S.length){if(S.some(s=>s.w==null)&&B.some(s=>s.w!=null))D.add('ciężar');if(S.some(s=>s.r==null)&&B.some(s=>s.r))D.add('powtórzenia')}
-  const daj=i=>i<0?O.length+i:i;let us=new Set;
+  const daj=i=>i<0?O.length+i:i;let us=new Set,dwa=null;const inaczej=new Map;
+  // „hantle na skosie 26 26 28 28” przy 26 kg na 10
+  const gl=!zm.length&&x.gole&&(x.gole.length>2||x.gole.length===B.length)?x.gole.map((n,i)=>kgCzyR(n,b(i).w,b(i).r)):[],kg=gl.length>0&&gl.every(q=>q>0);
+  if(kg){O=x.gole.map((n,i)=>({w:n,r:b(i).r}));gl.forEach((q,i)=>{if(q<2&&x.gole[i]!==b(i).w)inaczej.set(O[i],1)});if(inaczej.size)O.forEach((s,i)=>inaczej.set(s,{w:b(i).w,r:x.gole[i]}));D.clear();D.add('powtórzenia')}
+  // „12 11 10” przy trzech seriach po 12 na 12 kg: to trzy serie, a nie 12 kg i dwie
+  else if(!zm.length&&x.gole&&x.gole.length===B.length&&S.length===B.length-1&&S.every(q=>q.w===x.gole[0])&&x.gole[0]>=x.gole[1]&&x.gole[0]<=1.5*b(0).r){const A=O;O=x.gole.map((n,i)=>({w:b(i).w,r:n}));D.clear();D.add('ciężar');if(x.gole[0]>b(0).r)dwa=A}
   for(const z of zm){if(z.dw&&z.i==null&&S.length&&S.every(s=>s.w!=null&&s.w===(b(0).w||0)+z.dw))continue;if(z.dw){(z.i==null?O:[O[daj(z.i)]].filter(Boolean)).forEach(s=>{s.w=s.w==null&&z.dw<0?null:Math.max(0,(s.w||0)+z.dw)});continue}if(z.ile>0){O.push(...kop(Math.min(z.ile,9),()=>({...O.at(-1)})));continue}if(z.ile<0){for(let q=1;q<=-z.ile;q++)us.add(O.length-q);continue}
-    const s=O[daj(z.i)];if(!s)continue;if(z.x)us.add(daj(z.i));if(z.dr)s.r=Math.max(1,(s.r||0)+z.dr);if(z.w!==undefined)s.w=z.w;if(z.r!==undefined)s.r=z.r}
+    const s=O[daj(z.i)];if(!s)continue;if(z.x)us.add(daj(z.i));if(z.dr)s.r=Math.max(1,(s.r||0)+z.dr);if(z.w!==undefined)s.w=z.w;if(z.r!==undefined){const q=z.g?kgCzyR(z.r,s.w,s.r):0,A={w:s.w,r:z.r},K={w:z.r,r:s.r};Object.assign(s,q>0?K:A);if(q===1||q===-1&&z.g<2)inaczej.set(s,q>0?A:K)}}
   O=O.filter((_,i)=>!us.has(i));
   // „wznosy 10” przy 8 kg na 15: dziesięć kilo czy dziesięć powtórzeń
-  const jed=S.length===1&&!x.jedna&&!zm.length&&!bylaW&&bylyR&&x.gola,n=jed?S[0].r:0,w0=b(0).w,alt=jed&&w0>0&&n!==w0&&Math.abs(n-w0)<=Math.max(2.5,w0*.3)?B.map(s=>({w:n,r:s.r})):null;
-  return{sets:O,dop:[...D],alt,nic:!S.length&&!zm.length}}
+  const jed=S.length===1&&!x.jedna&&!zm.length&&!bylaW&&bylyR&&x.gola,n=jed?S[0].r:0,w0=b(0).w,alt=jed&&w0>0&&n!==w0&&Math.abs(n-w0)<=Math.max(2.5,w0*.3)?B.map(s=>({w:n,r:s.r})):inaczej.size?O.map(s=>({...s,...inaczej.get(s)})):dwa;
+  return{sets:O,dop:[...D],alt,kg,nic:!S.length&&!zm.length}}

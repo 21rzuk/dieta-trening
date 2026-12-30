@@ -47,7 +47,9 @@ z=b.filter(x=>plk.test(x.title+x.sub+x.tracks.map(t=>t.short))||/undefined|null|
 z=N.CW.filter(([,e])=>plk.test(E.a.shortName(e))||E.a.shortName(e).length>16);ok(!z.length,'krótkie nazwy na okładki mieszczą się '+z);
 if(process.argv.includes('-v'))console.log([...new Map(b.map((x,i)=>[x.sub.replace(/[\d.,]+/g,'#'),a[i].title+' | '+x.title+' | '+x.sub])).values()].slice(0,170).join('\n'),'\n',N.CW.map(x=>x[1]+' → '+E.a.shortName(x[1])).join('; '))}
 // silnik: te same liczby
-z=zle(N.CW,(a,b)=>KROK53.includes(b)||J(P.t.nextT(a,5,8))===J(E.t.nextT(b,5,8))&&J((P.t.plan12(a,8,12)||{}).out)===J((E.t.plan12(b,8,12)||{}).out)&&P.t.best(a)===E.t.best(b));ok(!z.length,'cele i rozpiski 12 tygodni identyczne poza ośmioma z innym krokiem '+z);
+// Od 1.58.0 polski cel ma dwa pola więcej (od, stoi), a plank rośnie o 2 albo 5 sekund zamiast o jedną
+const wsp=(x,y)=>x&&y?Object.fromEntries(Object.keys(y).map(k=>[k,x[k]])):x;
+z=zle(N.CW,(a,b)=>KROK53.includes(b)||b==='Plank'||J(wsp(P.t.nextT(a,5,8),E.t.nextT(b,5,8)))===J(E.t.nextT(b,5,8))&&J((P.t.plan12(a,8,12)||{}).out)===J((E.t.plan12(b,8,12)||{}).out)&&P.t.best(a)===E.t.best(b));ok(!z.length,'cele i rozpiski 12 tygodni identyczne poza ośmioma z innym krokiem i plankiem '+z);
 ok(J(P.f.recents(1).map(x=>x.kcal))===J(E.f.recents(1).map(x=>x.kcal)),'ostatnio jedzone w tej samej kolejności');
 const it=dane.days[H(1)].items;z=it.filter(i=>P.f.foodAlts(i).length<E.f.foodAlts({...i,name:fd.get(i.name)||i.name}).length).map(i=>i.name);ok(!z.length,'„Zamień na” daje co najmniej tyle propozycji '+z);
 // tam i z powrotem

@@ -207,7 +207,7 @@ await koniec();await tap('#sheet [data-a=close]');await p.waitForTimeout(400);aw
 await plan('Klatka');await tap('.klx [data-a=editR]');ok(await p.inputValue('#rn')==='Klatka'&&await p.locator('[data-a=plDz][data-n="1"]').getAttribute('aria-pressed')==='true','nazwa i dzień planu');await shot('13-editor');await tap('#sheet .btns [data-a=close]');await p.waitForTimeout(350);
 const kn=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).routines).find(r=>r.name==='Klatka').ex.map(e=>e.name)),k0=await kn();await p.locator('.klk[data-i="0"] .klu').focus();await p.keyboard.press('ArrowDown');await p.waitForTimeout(100);const k1=await kn();
 ok(k1[0]===k0[1]&&k1[1]===k0[0]&&k1.length===k0.length,'plan: zmiana kolejności ćwiczeń strzałką na uchwycie');await p.keyboard.press('ArrowUp');await p.waitForTimeout(100);ok((await kn()).join()===k0.join(),'i z powrotem');
-await p.locator('[data-a=showW]').first().click();const wid=await p.locator('.btns [data-a=editW]').getAttribute('data-id');await tap('.btns [data-a=editW]');
+await p.locator('[data-a=showW]').first().click();const wid=await p.locator('.btns [data-a=editW]').getAttribute('data-id');await tap('.btns [data-a=editW]');await p.waitForSelector('.ewx'); // ta część wczytuje się po stuknięciu
 ok(await p.locator('.set.done [data-ew]').count()===8,'poprawianie zapisanego treningu: ciężar i powtórzenia każdej serii');
 await p.fill('[data-ew="0:3:r"]','7');await p.fill('[data-ew="0:2:r"]','0');await shot('13b-edit');await tap('[data-a=saveEW]');await p.waitForTimeout(300);
 const wsets=()=>p.evaluate(id=>JSON.parse(localStorage['fit.v1']).workouts[id].ex[0].sets.map(s=>s.w+'x'+s.r).join(','),wid);

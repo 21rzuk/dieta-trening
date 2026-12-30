@@ -316,6 +316,34 @@ ok(p12 && p12.out.length === 12 && p12.out[0].w === 30 && p12.out[0].r === 11 &&
   for (let o = 0; o < 200; o++) { reset([]); const N = [BENCH, SQ, ROW][L(3)]; let d = 0; for (let i = 0; i < 20; i++) { d += 2 + L(12); at(d); const e = A.mkEx(N, 3, R); if (['postoj', 'poprz', 'zprz'].includes(e.why)) zle++; n++; e.sets.forEach(s => { s.done = true; s.w = s.w || '60'; s.r = Math.max(1, (+s.r || 5) - (L(4) ? 0 : 1)); }); const q = W(d, N, []); q.ex = [e]; dod(q); } }
   ok(!zle, 'odstępy do 13 dni, ' + n + ' celów: żadnego „po przerwie”'); }
 
+// 12e. „Trzymaj ciężar” poniżej dawnej formy, sekundy i rozpiska zgodna z kolejnymi celami (uwagi testera, 30 gru)
+{ const H = { settings: { hold: { [A.nz(BENCH)]: 1 } } }, tr = r => [[72.5, r], [72.5, r], [72.5, r]];
+  reset([W(-140, BENCH, four(92.5, 7)), W(-7, BENCH, tr(7), { tw: 72.5, tr: 7, why: 'trzymaj' })], H); t = T(BENCH, '6-10'); let p = A.plan12(BENCH, 6, 10);
+  ok(eq(t, 72.5, 8, 'powt') && p.out.map(o => o.r).join() === '8,9,10,10,10,10,10,10,10,10,10,10' && p.out.every(o => o.w === 72.5), 'Trzymaj ciężar daleko od rekordu: powtórzenia rosną do 10, ciężar stoi (' + show(t) + ')');
+  reset([W(-140, BENCH, four(92.5, 7)), W(-7, BENCH, tr(7), { tw: 72.5, tr: 7, why: 'odbudowa' })]); t = T(BENCH, '6-10');
+  ok(t.w > 72.5 && t.why === 'odbudowa', 'bez trzymania dalej wracają kilogramy (' + show(t) + ')');
+  reset([W(-21, BENCH, tr(7)), W(-14, BENCH, tr(7)), W(-7, BENCH, tr(7)), W(-140, BENCH, four(92.5, 7))]); t = T(BENCH, '6-10');
+  ok(t.why === 'lzej', 'trzy razy ten sam wynik bez zadanego celu to zastój, więc lżejszy tydzień (' + show(t) + ')');
+  reset([W(-140, BENCH, four(92.5, 7)), W(-21, BENCH, four(70, 7)), W(-14, BENCH, four(72.5, 7)), W(-7, BENCH, four(75, 7))]); t = T(BENCH, '6-10');
+  ok(t.why !== 'lzej', 'bez zadanego celu +2,5 kg to postęp, choć odbudowa chciałaby 5 kg (' + show(t) + ')');
+  // sekundy
+  const PL = 'Plank', S3 = r => [['', r], ['', r], ['', r]], sek = (r, reps, tgt) => { reset([W(-7, PL, S3(r), tgt)]); return T(PL, reps); };
+  ok(sek(41, '30-60 s').r === 46 && sek(57, '30-60 s').r === 60 && sek(60, '30-60 s').why === 'trudniej' && sek(20, '20-40 s').r === 22 && sek(29, '30-60 s').r === 31, 'plank: o 5 sekund dłużej, poniżej 30 o 2, najwyżej do górnej granicy');
+  reset([W(-7, PL, S3(41))]); p = A.plan12(PL, 30, 60);
+  ok(p.out.slice(0, 5).map(o => o.r).join() === '46,51,56,60,60' && A.whyT(A.nextT(PL, 30, 60), PL) === 'o 5 sekund dłużej' && nb(A.tgo(PL, p.out[0])) === 'masa ciała × 46 s', 'z 41 do 60 s w cztery tygodnie, napis o sekundach');
+  reset([W(-14, PL, S3(40)), W(-7, PL, S3(41), { tw: 0, tr: 41, why: 'powt' })]); ok(T(PL, '30-60 s').r === 46, 'cel sprzed zmiany (41 s) zrobiony, więc następny to 46 s');
+  reset([W(-21, PL, S3(40)), W(-14, PL, S3(41)), W(-7, PL, S3(42))]); ok(T(PL, '30-60 s').why === 'powt', 'bez zadanego celu sekunda więcej to też postęp');
+  reset([W(-60, PL, S3(60))]); ok(eq(T(PL, '30-60 s'), 0, 54, 'przerwa'), 'plank po długiej przerwie: 90% czasu');
+  reset([W(-7, 'Deska', S3(41))]); ok(A.jp('Deska') === 's' && A.jp('Deska bokiem') === 's' && A.jp('Wyciskanie z deski') === 'powt.' && T('Deska', '30-60').r === 46, 'deska to też ćwiczenie na sekundy');
+  ok(A.whyT({ why: 'powt', r: 9, L: { r: 8 } }, ROW) === 'o jedno powtórzenie więcej' && A.whyT({ why: 'lzej' }, PL) === A.WHY.lzej, 'zwykłe ćwiczenia mają napis o powtórzeniach');
+  // rozpiska = kolejne cele, gdy każdy jest zrobiony: po lżejszym tygodniu, po jego powtórce i gdy odbudowa czeka
+  const zgodna = (n, lo, hi) => { const p = A.plan12(n, lo, hi).out.map(o => A.kg(o.w) + '×' + o.r), q = []; for (let i = 0; i < 12; i++) { const c = A.nextT(n, lo, hi); q.push(A.kg(c.w) + '×' + c.r); const w = W(i * 7, n, four(c.w, c.r), { tw: c.w, tr: c.r, why: c.why }); ctx.S.workouts[w.id] = w; NOW = +D(i * 7 + 7); } return p.join(' ') === q.join(' ') ? '' : p.join(' ') + ' | ' + q.join(' '); };
+  const zle = []; for (const x of [undefined, H, { settings: { prof: { preg: 1 } } }]) for (const h of [
+    [W(-14, BENCH, four(100, 5), { tw: 100, tr: 7, why: 'powt' }), W(-7, BENCH, four(100, 6), { tw: 100, tr: 7, why: 'znowu' })],
+    [W(-21, BENCH, four(100, 6), { tw: 100, tr: 8, why: 'powt' }), W(-14, BENCH, four(100, 6), { tw: 100, tr: 8, why: 'znowu' }), W(-7, BENCH, four(90, 5), { tw: 90, tr: 6, why: 'lzej' })],
+    [W(-140, BENCH, four(120, 6)), W(-21, BENCH, four(80, 7), { tw: 80, tr: 8, why: 'powt' }), W(-14, BENCH, four(80, 8), { tw: 80, tr: 8, why: 'znowu' }), W(-7, BENCH, four(80, 9), { tw: 80, tr: 9, why: 'powt' })]]) { reset(h, x && JSON.parse(JSON.stringify(x))); const r = zgodna(BENCH, 6, 10); if (r) zle.push(r); }
+  ok(!zle.length, 'rozpiska na 12 tygodni to te same cele, które wychodzą na kolejnych treningach ' + zle.join(' || ')); }
+
 // 13. rozgrzewka i ciężar na stronę gryfu
 ok(nb(A.warm(BENCH, 102.5)) === 'Rozgrzewka: gryf × 10, 50 × 5, 70 × 3, 85 × 2. Na stronę gryfu: 41,25 kg (25 + 15 + 1,25).', 'ława 102,5 kg: rozgrzewka 50/70/85% i 41,25 kg na stronę z krążkami');
 ok(nb(A.warm('Przysiad ze sztangą', 45)) === 'Rozgrzewka: gryf × 10, 22,5 × 5, 30 × 3, 37,5 × 2. Na stronę gryfu: 12,5 kg (10 + 2,5).', 'przysiad 45 kg: rozgrzewka zaokrąglona w dół do 2,5 kg');

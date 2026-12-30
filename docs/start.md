@@ -2,7 +2,7 @@
 
 ## Co wczytuje się przy otwarciu
 
-Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 775 KB kodu zamiast 1,6 MB. Reszta dochodzi po pierwszym stuknięciu, także bez internetu, bo `sw.js` trzyma w pamięci telefonu komplet plików:
+Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 750 KB kodu zamiast 1,6 MB. Reszta dochodzi po pierwszym stuknięciu, także bez internetu, bo `sw.js` trzyma w pamięci telefonu komplet plików:
 
 | Część | Plik | Kiedy |
 | --- | --- | --- |
@@ -10,11 +10,10 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 775 KB ko
 | Paragon, etykieta, zdjęcie jedzenia | `ui/aparat.js` | „Skanuj”, aparat |
 | Wykres wagi, „Tydzień”, siła a jedzenie | `ui/liczby.js` | arkusz „Waga”, liczby w Kalendarzu, podsumowanie treningu |
 | Zegar przerwy na cały ekran, krążki po treningu | `ui/ruch-zegar.js`, `ui/ruch-stos.js` | w tle po pierwszej odhaczonej serii, najpóźniej po stuknięciu |
-| „Nowy plan” z jednego zdania albo notatek | `ui/plan-tekst.js` | „Powiedz albo wklej swój plan” |
-| Sekcje Ustawień (Dieta, Dane, O aplikacji) | `ui/ustawienia.js` | w tle po otwarciu Ustawień |
 | „Dzień z telefonu” | `ui/slady.js` | „Wklej notatkę” i „Wklej” ze skrótu |
+| „Popraw serie”, „Wróć do treningu” | `ui/popraw-trening.js` | te przyciski w dawnym treningu |
 | Opis „Jak to zrobić” | `core/jak-cwiczenie.js` | ⋯ przy ćwiczeniu w treningu |
-| Historia z innych aplikacji | `ui/historia.js`, `core/historia.js` | „Historia z innej aplikacji”, wczytanie pliku |
+| Historia z innych aplikacji | `core/historia.js` | wczytanie pliku |
 | Rysowanie kodu QR | `core/qr.js` | „Podaj” |
 | „Zjedz palcem” | `core/kesy.js`, `ui/kesy.js` | porcja produktu z rysunkiem |
 | „Co nowego” | `core/nowosci.js` | zaraz po otwarciu, dopóki lista jest nieobejrzana, potem po stuknięciu |
@@ -24,7 +23,6 @@ Zasady dla nowego kodu:
 - Rzecz używana rzadko nie trafia do importów na górze `ui/app.js`. Dostaje swój plik i `potem(plik, wez)`: pierwsze wywołanie wczytuje, następne oddają to samo. Gdy się nie uda, aplikacja mówi o tym i próbuje przy następnym stuknięciu.
 - Każda taka część eksportuje `VER` (zmienia go `tools/wersja.js`), a jej plik stoi w `MODS` w `sw.js`.
 - Pole do pisania musi dostać `focus()` w tym samym stuknięciu, bo inaczej iPhone nie wysunie klawiatury. Dlatego arkusz otwiera się od razu, a na rozumienie czeka dopiero wynik.
-- Część z własnymi arkuszami i przyciskami eksportuje `init` i `akcje`: `dajU` w `ui/app.js` daje jej to, czego używa (`sheet`, `toast`, `render`…), i dopisuje akcje do `A`. Nie importuje `ui/app.js`, bo gdyby na serwerze leżała już nowsza wersja, uruchomiłaby drugą aplikację w tej samej stronie.
 - `ROZ` mówi, czy rozumienie zdań już jest. Kto woła je poza arkuszem „Dodaj”, sprawdza `ROZ` albo czeka na `rozum()`.
 
 Pilnuje tego `tests/start.js`: najwyżej 800 KB kodu przy otwarciu, żadnej rzadkiej części bez stuknięcia, pierwsze użycie każdej części bez internetu i komunikat, gdy części nie da się wczytać.

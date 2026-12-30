@@ -20,15 +20,18 @@ async function telefon(o={}){const c=await b.newContext({viewport:o.vp||{width:3
 const ekran=p=>p.evaluate(()=>{const w=e=>e&&e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,h=document.querySelector('#sheet h1'),q=h&&h.getBoundingClientRect(),z=h&&h.nextElementSibling.getBoundingClientRect();
   return{on:document.querySelector('#shade').classList.contains('on'),h:w(h)?h.textContent:'',xy:q&&[q.x,q.y,q.width,q.height,z.y].map(x=>Math.round(x*2)/2).join(),guz:[...document.querySelectorAll('#sheet button')].filter(w).map(e=>e.textContent),wst:document.querySelector('#sheet').className}});
 
+// zdanie o słabym internecie: [od razu, po 7 s] (animacje przesunięte, bez czekania)
+const slaby=(p,co)=>p.evaluate(co=>{const s=()=>{const e=document.querySelector(co),x=e&&getComputedStyle(e,'::after');return x&&/Internet jest słaby/.test(x.content)?+x.opacity:-1},a=s();document.getAnimations().forEach(x=>{try{x.currentTime=7000}catch(e){}});return[a,s()].join()},co);
 // 2. nowa osoba: napis przed kodem, potem przyciski w tym samym układzie
 for(const vp of[{width:390,height:844},{width:320,height:568}]){const n=vp.width+' px: ',{c,p,bl,naraz,pusc}=await telefon({vp}),przed=await ekran(p);ok(/Trening i makro/.test(przed.h)&&!przed.guz.length,n+'powitanie widać, zanim dojdzie kod, a przycisków jeszcze nie ma');
+const sl=await slaby(p,'.wst .wel>div');ok(sl==='0,0.7',n+'po 6 s pod napisem jest zdanie o słabym internecie ('+sl+')');
 ok(naraz.length>20,`${n}${naraz.length} części pobiera się, zanim doszedł ui/app.js`);
 pusc();await p.waitForSelector('#sheet [data-a=obGo]');const po=await ekran(p);ok(po.guz.length>=3&&po.wst==='full','przyciski doszły: '+po.guz.filter(Boolean).join(', '));ok(po.h===przed.h&&po.xy===przed.xy,`napis stoi w tym samym miejscu (${przed.xy} i ${po.xy})`);
 await p.waitForTimeout(400);await p.locator('#sheet [data-a=obGo][data-t=trening]').tap();await p.waitForTimeout(500);ok(!(await ekran(p)).on&&await p.locator('#nav [data-t=trening][aria-current=true]').count()===1,'„Zacznij trening” zamyka powitanie i otwiera Trening');
 ok(!bl.length,n+'bez błędów '+bl.slice(0,2).join(' | '));await c.close()}
 
 // 3. kto ma tu już wpisy albo przyszedł z linkiem, nie widzi powitania ani przez chwilę
-for(const[n,o]of[['wpisy w telefonie',{ls:{'fit.v1':stan,'fit.zdr':'1'}}],['powitanie już było',{ls:{'fit.zdr':'1'}}],['link „Podaj”',{hash:'#p=abc'}]]){const{c,p,bl,naraz,pusc}=await telefon(o),przed=await ekran(p);ok(!przed.on&&!przed.h,n+': powitania nie ma');pusc();await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(400);
+for(const[n,o]of[['wpisy w telefonie',{ls:{'fit.v1':stan,'fit.zdr':'1'}}],['powitanie już było',{ls:{'fit.zdr':'1'}}],['link „Podaj”',{hash:'#p=abc'}]]){const{c,p,bl,naraz,pusc}=await telefon(o),przed=await ekran(p);ok(!przed.on&&!przed.h,n+': powitania nie ma');const sl=await slaby(p,'#v');ok(sl==='0,0.7',n+': po 6 s bez kodu zdanie o słabym internecie zamiast pustego ekranu ('+sl+')');pusc();await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(400);ok(await slaby(p,'#v')==='-1,-1',n+': po wczytaniu zdania nie ma');
 if(o.ls)ok(!(await ekran(p)).on,n+': po wczytaniu też nie');await c.close()}
 
 // 4. pamięć strony wyczyszczona, a wpisy zostały w bazie telefonu: powitanie znika samo i nie zasłania dziennika

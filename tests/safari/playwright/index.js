@@ -43,7 +43,7 @@ const brakuje=()=>{try{new Touch({identifier:1,target:document.documentElement})
   if(!navigator.maxTouchPoints)Object.defineProperty(Navigator.prototype,'maxTouchPoints',{configurable:true,get:()=>5})};
 
 // Testy z podstawioną bazą online chodzą bez service workera, a to on trzyma pliki czytnika zdjęć: strona ma wiedzieć, że już je ma
-const czytnik=()=>{try{const m=caches.match.bind(caches);caches.match=(u,o)=>/vendor\/paragon/.test(String(u&&u.url||u))?Promise.resolve(new Response('')):m(u,o)}catch(e){}};
+const czytnik=()=>{if(!window.CacheStorage)return;const P=CacheStorage.prototype,m=P.match;P.match=function(u,o){return/vendor\/paragon/.test(String(u&&u.url||u))?Promise.resolve(new Response('')):m.call(this,u,o)}};
 const opcje=o=>{const x={...o};if(process.env.SAF_BEZSW)x.serviceWorkers='block';if(x.permissions&&silnik.name()!=='chromium')x.permissions=x.permissions.filter(p=>WOLNO.has(p));return x};
 // Podstawiona odpowiedź z innego adresu: Chrome'owi Playwright sam dopisuje zgodę (CORS), WebKitowi nie
 const zgoda=h=>typeof h!=='function'?h:h.__saf=h.__saf||((r,q)=>{const f=r.fulfill.bind(r);r.fulfill=(o={})=>f({...o,headers:{...(o.response&&!o.headers?o.response.headers():{}),'access-control-allow-origin':'*',...o.headers}});return h(r,q)});

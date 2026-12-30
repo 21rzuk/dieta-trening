@@ -1,2 +1,2 @@
 # Co puścić na silniku Safari: „wszystkie” albo nazwy testów. „wszystkie -nazwa” pomija test. Zmiana tego pliku na gałęzi testera uruchamia bieg.
-proba-siec proba-siec:5 bez-sieci walkthrough podaj podsluch sedzia pierwszy-raz
+proba-siec:5 proba-siec:5trwale bez-sieci

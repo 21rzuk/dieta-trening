@@ -22,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm i --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps webkit > /tmp/pw/inst.txt 2>&1; tail -3 /tmp/pw/inst.txt
+      - run: echo '127.0.0.1 world.openfoodfacts.org search.openfoodfacts.org images.openfoodfacts.org' | sudo tee -a /etc/hosts > /dev/null # testy nie wychodzą na zewnątrz: baza online od razu odmawia
       - run: node tests/safari/bieg.js --czesc=${{ matrix.czesc }}/8 --naraz=3 || true
         env:
           TZ: Europe/Warsaw

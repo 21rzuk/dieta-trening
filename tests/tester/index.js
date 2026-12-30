@@ -11,7 +11,11 @@
 //   --bez-szukania  gdy znane drogi do zadania nie działają, od razu mówi, że się nie udało, zamiast przez trzy minuty szukać nowej
 //   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --tekst=23  „Większy tekst” z iPhone'a (17 to zwykły);  --ekran=320x568  wszyscy na takim telefonie (tyle ma iPhone SE z powiększonym ekranem);  --rowno=3  mniej naraz na słabszym komputerze;  --czas=150  po tylu sekundach zwiedzanie kończy się raportem z tego, co zdążyło;  OUT=folder  gdzie raport
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. Czas aplikacji stoi (zegar.js), więc to samo ziarno daje tę samą drogę klikania.
+<<<<<<< HEAD
 const fs=require('fs'),path=require('path'),osoby=require('./osoby'),telefon=require('./telefon'),ekrany=require('./ekrany'),zadania=require('./zadania'),pliki=require('./pliki'),raport=require('./raport'),miesiac=require('./miesiac'),{sens,roznica,bezId,zleDane,bezProduktow}=require('./dane');
+=======
+const fs=require('fs'),path=require('path'),osoby=require('./osoby'),telefon=require('./telefon'),ekrany=require('./ekrany'),zadania=require('./zadania'),pliki=require('./pliki'),raport=require('./raport'),{sens,roznica,bezId,zleDane,bezProduktow}=require('./dane');
+>>>>>>> origin/claude/nastepna
 const arg=(n,d)=>{const a=process.argv.find(x=>x.startsWith('--'+n+'='));return a?a.slice(n.length+3):d};
 const KROKI=+arg('kroki',450),ROWNO=+arg('rowno',6),ZIARNO=+arg('ziarno',1),CZESCI=arg('tylko',process.argv.includes('--dwa')?'ekrany':'').split(',').filter(Boolean),robi=x=>!CZESCI.length||CZESCI.includes(x);
 const OUT=process.env.OUT||path.join(__dirname,'wynik'),BAZA=path.join(__dirname,'ostatni.json'),NOW=+new Date(arg('dzien','2026-12-21')+'T18:00:00'),RAZEM=arg('razem',''),dzien=now=>n=>{const d=new Date(now);d.setDate(d.getDate()+n);return osoby.iso(d)};

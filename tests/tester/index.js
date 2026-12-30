@@ -5,7 +5,7 @@
 //   node tests/tester --folder=/inna/wersja   albo --url=http://localhost:8123/   bada inną wersję niż ta obok
 //   --razem=folder1,folder2   składa wyniki części puszczonych osobno (OUT każdej z nich) w jeden raport; z --zapisz także w punkt odniesienia
 //   --po=folder   zwiedzanie następnych osób: tylko to, czego nie sprawdziła część z tego folderu (OUT osoby „wszystko”); z --tylko=pola od razu złe liczby w polach, które ona znalazła
-//   --tylko=miesiac --dni=28 --osoba=dieta   cztery tygodnie życia dzień po dniu (miesiac.js), z --ziarno=2 inne
+//   --tylko=miesiac --dni=28 --osoba=dieta   cztery tygodnie życia dzień po dniu (miesiac.js), z --ziarno=2 inne; ze --stara=/starsza/wersja w połowie przychodzi aktualizacja
 //   --start=en/  wersja angielska;  --osoba=nauka,zakupy  tylko te osoby w zwiedzaniu ekranów i w losowym klikaniu
 //   --poziom=3  zwiedza tylko to, do czego dochodzi się w tylu stuknięciach;  --lekko  sama mapa ekranów i przycisków, bez sprawdzania (do porównania dwóch wersji: mozna.js);  --mala  z dwudziestą częścią dużej bazy produktów, dwa razy szybciej
 //   --bez-szukania  gdy znane drogi do zadania nie działają, od razu mówi, że się nie udało, zamiast przez trzy minuty szukać nowej
@@ -147,7 +147,7 @@ async function uszkodzone(){const D=dzien(NOW),Z=[['urwany plik zapisu','{"days"
 // ---- Cztery tygodnie życia dzień po dniu: telefon wraca z kieszeni zamiast otwierać się od nowa, wieczorem zostaje byle jaki ekran, a po każdej rzeczy zgadza się zapis (miesiac.js). Zaczyna tydzień przed --dzien, więc zwykle są w nich święta ----
 const ZYJE=['wszystko','dieta','nowa'],MIES=[];
 async function zycie(){const T0=new Date(NOW);T0.setDate(T0.getDate()-7);T0.setHours(7,0,0,0);const kto=arg('osoba','')&&CZESCI.includes('miesiac')?arg('osoba','').split(','):ZYJE;
-  await Promise.all(osoby(+T0).filter(o=>kto.includes(o.id)).map(o=>rob(async()=>{const w=await miesiac({tel,osoba:o,dni:+arg('dni',28),ziarno:ZIARNO,zglos});MIES.push({...w,bledy:w.bledy.length});console.log(`Dzień po dniu, ${w.osoba}: dni ${w.dni}, wpisane rzeczy ${w.rzeczy}, treningi ${w.treningi}, stuknięcia ${w.stukniec}`+(process.argv.includes('-v')?'. '+Object.entries(w.licz).map(([k,v])=>k+' '+v).join(', '):''))})))}
+  await Promise.all(osoby(+T0).filter(o=>kto.includes(o.id)).map(o=>rob(async()=>{const w=await miesiac({tel,osoba:o,dni:+arg('dni',28),ziarno:ZIARNO,zglos});MIES.push({...w,bledy:w.bledy.length});console.log(`Dzień po dniu, ${w.osoba}: dni ${w.dni}${tel.stara?`, połowa na ${tel.stara}`:''}, wpisane rzeczy ${w.rzeczy}, treningi ${w.treningi}, stuknięcia ${w.stukniec}`+(process.argv.includes('-v')?'. '+Object.entries(w.licz).map(([k,v])=>k+' '+v).join(', '):''))})))}
 
 // ---- Wynik jednego przebiegu albo kilku scalonych (--razem=folder1,folder2): porównanie z punktem odniesienia, raport i wydruk ----
 const WSZYSTKO=['ekrany','pola','zadania','dwa-razy','losowo','zapis','miesiac'],suma=(L,f)=>L.reduce((a,x)=>a+f(x),0),zbior=(L,f)=>[...new Set(L.flatMap(f))];
@@ -177,7 +177,7 @@ function koniec(c){fs.mkdirSync(OUT,{recursive:true});if(!RAZEM)fs.writeFileSync
 
 if(RAZEM)koniec(scal(RAZEM.split(',').map(f=>JSON.parse(fs.readFileSync(path.join(f,'czesc.json'),'utf8')))));
 else (async()=>{
-  const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,start:arg('start',''),tekst:+arg('tekst',0),mala:process.argv.includes('--mala')});fs.mkdirSync(OUT,{recursive:true});
+  const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,stara:arg('stara','')&&path.resolve(arg('stara','')),start:arg('start',''),tekst:+arg('tekst',0),mala:process.argv.includes('--mala')});fs.mkdirSync(OUT,{recursive:true});
   const EK=arg('ekran','').split('x').map(Number),O=osoby(NOW).map(o=>EK[1]?{...o,ekran:EK,...(o.iphone?{iphone:Math.round(o.iphone*EK[0]/o.ekran[0])}:{})}:o),t0=Date.now(),E=ekrany({tel,rob,zglos,czas:+arg('czas',0),lekko:process.argv.includes('--lekko')}),glebokosc=+arg('poziom',14),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
   const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else {const M=mapa.get(k);for(const x of e.co)M.co.add(x);for(const x in e.nic)M.nic[x]=Math.min(M.nic[x]??1,e.nic[x]);for(const x in e.gl)if(!M.gl[x]||e.gl[x][0]<M.gl[x][0])M.gl[x]=e.gl[x]}};
   const kopia=L=>new Map([...L].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}])),po=arg('po','')&&JSON.parse(fs.readFileSync(path.join(arg('po',''),'czesc.json'),'utf8')),juz=po?kopia(po.juz):new Map(); // co już sprawdzone
@@ -190,7 +190,8 @@ else (async()=>{
     ...(robi('losowo')?O.filter(o=>!o.tylko).map((o,nr)=>arg('osoba','')&&!arg('osoba','').split(',').includes(o.id)?0:klikaj(o,nr)):[])]); // --osoba zostawia tę samą drogę, tylko bez pozostałych osób
   const kod=mapa.size?tel.kod:'';await tel.stop();
   // przyciski z kodu, których nikt nie zobaczył: tego tester nie sprawdził i trzeba dopisać osobę albo tekst do pola
-  const istnieje=[...new Set([...kod.replace(/<label[^>]*>/g,'').matchAll(/data-a=\\?"([A-Za-z]\w*)\\?"/g)].map(m=>m[1]))];
+  // kuchOn i kuchOff są na ekranie „Mów bez otwierania”, którego nie ma, dopóki SKROT w ui/ustawienia.js jest pusty
+  const istnieje=[...new Set([...kod.replace(/<label[^>]*>/g,'').matchAll(/data-a=\\?"([A-Za-z]\w*)\\?"/g)].map(m=>m[1]).filter(k=>!/^kuchO(n|ff)$/.test(k)||!/SKROT=''/.test(kod)))];
   koniec({wersja:tel.wersja,ziarno:ZIARNO,czesci:CZESCI.length?arg('osoba','')?CZESCI.map(x=>/^(ekrany|miesiac)$/.test(x)?x+':'+arg('osoba',''):x):CZESCI:WSZYSTKO,akcje:akcje+E.licz.przyciski,losowych:akcje,sekundy:s(),otwarc:tel.otwarc,osoby:podsumowanie,miesiac:MIES,czasy,ekrany:[...new Set([...widziane.keys(),...mapa.keys()])],
-    mapa:Object.fromEntries([...mapa].map(([k,e])=>[k,{...e,co:[...e.co]}])),istnieje,byly:[...new Set([...[...mapa.values()].flatMap(e=>[...e.co]).map(k=>k.split(' ')[0]),...losowe,...E.POMIN])],bezWpisu:[...E.bezWpisu],urwane:E.urwane,lista:[...znalezione.values()],juz:[...juz].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:[...v.t]}]),pola:[...E.pola].map(([k,x])=>[k,{...x,o:x.o.id}])});
+    mapa:Object.fromEntries([...mapa].map(([k,e])=>[k,{...e,co:[...e.co]}])),istnieje,byly:[...new Set([...[...mapa.values()].flatMap(e=>[...e.co]).map(k=>k.split(' ')[0]),...losowe,...E.tkniete,...E.POMIN])],bezWpisu:[...E.bezWpisu],urwane:E.urwane,lista:[...znalezione.values()],juz:[...juz].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:[...v.t]}]),pola:[...E.pola].map(([k,x])=>[k,{...x,o:x.o.id}])});
 })().catch(e=>{console.error(e);process.exit(2)});

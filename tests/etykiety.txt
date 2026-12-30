@@ -345,3 +345,231 @@ sałatka z kurczakiem i awokado 300 g | Sałatka z kurczakiem 225 + Awokado 75
 naleśniki z twarogiem i sosem truskawkowym 300 g | Naleśniki z serem 273 + [sosem truskawkowym]
 jajecznica z boczkiem i cebulą 250 g | Jajecznica z boczkiem 179 + Cebula 71
 chleb z masłem i szynką 20 g | Chleb pszenny + Masło + Szynka 20
+
+# --- rodzaj i nazwa to jedna rzecz
+makaron penne 100 g | Makaron suchy 100
+makaron penne z pesto | Makaron z pesto
+makaron fusilli 80 g | Makaron suchy 80
+makaron pasta 100 g | Makaron suchy 100
+makaron gnocchi 200 g | Gnocchi 200
+ryba łosoś 100 g | Łosoś 100
+ryba dorsz z ziemniakami | Dorsz + Ziemniaki
+mięso kurczak 100 g | Pierś z kurczaka surowa 100
+mięso wołowina 100 g | Wołowina mielona 10% 100
+warzywa brokuły 200 g | Brokuł 200
+warzywa brokuły marchew i ryż | Brokuł + Marchew + Ryż biały ugotowany
+wędlina szynka 30 g | Szynka 30
+owoce banan | Banan
+owoce banan jabłko | Banan + Jabłko
+orzechy pistacje 30 g | Pistacje 30
+orzechy migdały 30 g | Migdały 30
+sałata rukola 50 g | Rukola 50
+ser brie 30 g | Brie 30
+ser parmezan 10 g | Parmezan 10
+ser ricotta 50 g | Ricotta 50
+ser pecorino 20 g | Pecorino romano 20
+ser pecorino tarty 20 g | Pecorino romano 20
+ser mozzarella mini 100 g | Mozzarella 100
+serek ricotta 50 g | Ricotta 50
+serek mascarpone 30 g | Mascarpone 30
+chleb ser brie | Chleb pszenny + Brie
+wino prosecco 150 ml | Prosecco 150
+kawa cappuccino | Cappuccino
+kiełbasa salami 30 g | Salami twarde 30
+kiełbasa chorizo 30 g | Chorizo 30
+cebula szalotka 50 g | Szalotka 50
+napój gazowany cola zero 330 ml | Cola zero 330
+tuńczyk sos własny 80 g | Tuńczyk w sosie własnym 80
+# --- smak bez „o smaku” to jedna rzecz
+pudding proteinowy czekolada 100 g | Pudding proteinowy 100
+pudding proteinowy wanilia | Pudding proteinowy
+pudding proteinowy orzech czekolada 200 g | Pudding proteinowy 200
+pudding proteinowy słony karmel | Pudding proteinowy
+banan i pudding proteinowy czekolada | Banan + Pudding proteinowy
+baton proteinowy czekolada 60 g | Baton proteinowy 60
+baton proteinowy słony karmel i kawa | Baton proteinowy + Kawa czarna
+baton proteinowy kokos | Baton proteinowy
+baton proteinowy masło orzechowe 50 g | Baton proteinowy 50
+odżywka białkowa czekolada 30 g | Odżywka białkowa WPC 30
+białko czekolada 30 g | Odżywka białkowa WPC 30
+wpc wanilia 30 g | Odżywka białkowa WPC 30
+shake białkowy truskawka | Odżywka białkowa WPC
+jogurt pitny skyr malina 300 g | Skyr pitny 300
+skyr bez laktozy truskawka 150 g | Skyr owocowy 150
+skyr kokos 150 g | Skyr owocowy 150
+skyr pistacja 150 g | Skyr owocowy 150
+jogurt kokos 150 g | Jogurt owocowy 150
+jogurt stracciatella 150 g | Jogurt owocowy 150
+jogurt owoce leśne 150 g | Jogurt owocowy 150
+serek czekolada 140 g | Serek homogenizowany waniliowy 140
+mus jabłko mango 100 g | Mus owocowy 100
+mus truskawka banan jabłko 100 g | Mus owocowy 100
+mus jabłko 100 g | Mus jabłkowy słodzony 100
+mus czekolada 100 g | Mus czekoladowy 100
+lody pistacja 100 g | Lody śmietankowe 100
+lody malina | Lody śmietankowe
+lody słony karmel 100 g | Lody śmietankowe 100
+lody owoce leśne 100 g | Lody śmietankowe 100
+donut czekolada | Donut w polewie czekoladowej
+muffin czekolada | Muffinka z borówkami
+ciastka owsiane sezam 50 g | Ciasteczka owsiane 50
+ciastko kokos | Ciastka maślane
+ciastka karmel 50 g | Ciastka maślane 50
+kulki daktylowe kokos 30 g | Kulki daktylowe 30
+kulki daktylowe pomarańcza 30 g | Kulki daktylowe 30
+kisiel malina | Kisiel owocowy
+galaretka wiśnia | Galaretka owocowa z owocami
+budyń czekolada | Budyń czekoladowy gotowy
+budyń wanilia | Budyń waniliowy gotowy
+piwo malina 500 ml | Piwo jasne 500
+piwo czarna porzeczka 500 ml | Piwo jasne 500
+radler cytryna 500 ml | Piwo smakowe 500
+energetyk mango 500 ml | Napój energetyczny 500
+izotonik cytryna 500 ml | Napój izotoniczny 500
+herbata malina | Herbata czarna
+herbata owoce leśne | Herbata czarna
+herbata zielona mango 250 ml | Herbata zielona 250
+herbata zielona pigwa i kanapka | Herbata zielona + Kanapka z szynką i serem
+woda malina 500 ml | Woda smakowa 500
+kompot truskawka | Kompot z jabłek
+granola czekolada 50 g | Granola 50
+granola orzech 50 g | Granola 50
+musli czekolada 50 g | Musli 50
+chrupki ser 50 g | Chrupki serowe 50
+chrupki papryka 50 g | Chrupki kukurydziane 50
+chipsy papryka | Chipsy paprykowe
+chipsy ser cebula 50 g | Chipsy serowe ziemniaczane 50
+wafelek orzech | Wafelek w czekoladzie
+żelki malina 50 g | Żelki 50
+baton musli żurawina 30 g | Baton musli twardy 30
+baton zbożowy żurawina 30 g | Baton zbożowy 30
+baton owoce leśne 40 g | Baton proteinowy 40
+czekolada malina 30 g | Czekolada mleczna 30
+czekolada gorzka malina 30 g | Czekolada gorzka 70% 30
+czekolada mleczna orzech laskowy 30 g | Czekolada mleczna z orzechami 30
+drożdżówka ser | Drożdżówka z serem
+drożdżówka jagoda | Drożdżówka
+serek wiejski szczypiorek 200 g | Serek wiejski 200
+serek śmietankowy szczypiorek 30 g | Serek śmietankowy 30
+# --- dopiski z opakowania
+papryka mix 100 g | Papryka czerwona 100
+winogrona mix 200 g | Winogrona 200
+filet z kurczaka mega paka 200 g | Pierś z kurczaka surowa 200
+polędwica sopocka xxl 50 g | Polędwica sopocka 50
+tuńczyk 3-pak w sosie własnym 80 g | Tuńczyk w sosie własnym 80
+jogurt naturalny 4-pak 150 g | Jogurt naturalny 150
+chleb całe ziarna 60 g | Chleb wieloziarnisty 60
+chleb wiele ziaren 60 g | Chleb wieloziarnisty 60
+parówki kraina wędlin 100 g | Parówki 100
+kraina wędlin szynka 50 g | Szynka 50
+mleczna dolina śmietana 12% 30 g | Śmietana 12% 30
+śmietana mleczna dolina 18% 30 g | Śmietana 18% 30
+żywiec zdrój woda niegazowana 500 ml | Woda niegazowana 500
+woda żywiec zdrój 500 ml | Woda 500
+żywiec zdrój 500 ml | Woda 500
+jajka moja kurka | Jajko
+ziarna słonecznika 20 g | Słonecznik łuskany 20
+słonecznik ziarna 20 g | Słonecznik łuskany 20
+chleb żytni z ziarnami słonecznika | Chleb żytni + Słonecznik łuskany
+# --- to dalej osobne rzeczy
+owsianka banan orzechy | Owsianka na mleku + Banan + Orzechy włoskie
+kanapka szynka ser | Chleb pszenny + Szynka + Ser żółty gouda
+jogurt granola banan | Jogurt naturalny + Granola + Banan
+skyr borówki miód | Skyr naturalny + Borówki + Miód
+kawa ciastko | Kawa czarna + Ciastka maślane
+kawa czekolada | Kawa czarna + Czekolada mleczna
+pudding proteinowy i czekolada 20 g | Pudding proteinowy + Czekolada mleczna 20
+pudding proteinowy, czekolada 20 g | Pudding proteinowy + Czekolada mleczna 20
+pudding proteinowy czekolada 20 g | Pudding proteinowy + Czekolada mleczna 20
+pudding proteinowy 200 g czekolada 20 g | Pudding proteinowy 200 + Czekolada mleczna 20
+baton proteinowy banan | Baton proteinowy + Banan
+baton proteinowy jabłko | Baton proteinowy + Jabłko
+piwo chipsy | Piwo jasne + Chipsy ziemniaczane
+piwo orzeszki | Piwo jasne + Orzeszki ziemne
+herbata cytryna miód | Herbata czarna + Cytryna + Miód
+woda cytryna | Woda + Cytryna
+ser pomidor | Ser żółty gouda + Pomidor
+serek pomidor | Serek wiejski + Pomidor
+chleb ser szynka | Chleb pszenny + Ser żółty gouda + Szynka
+ciastka kakao | Ciastka maślane + Kakao na mleku domowe
+ciastka czekolada | Ciastka maślane + Czekolada mleczna
+czekolada orzechy | Czekolada mleczna + Orzechy włoskie
+wafle ryżowe dżem | Wafle ryżowe + Dżem
+wafle ryżowe masło orzechowe | Wafle ryżowe + Masło orzechowe
+wafle ryżowe ser | Wafle ryżowe + Ser żółty gouda
+krakersy ser | Krakersy (typu Ritz) + Ser żółty gouda
+granola mleko | Granola + Mleko 2%
+naleśniki czekolada | Naleśniki (same) + Czekolada mleczna
+croissant kawa | Croissant + Kawa czarna
+baton kawa | Baton proteinowy + Kawa czarna
+chrupki banan | Chrupki kukurydziane + Banan
+serek banan | Serek wiejski + Banan
+jogurt czekolada | Jogurt naturalny + Czekolada mleczna
+pudding maliny 50 g | Pudding proteinowy + Maliny 50
+mix sałat 100 g | Mix sałat 100
+kanapka i mix sałat | Kanapka z szynką i serem + Mix sałat
+sałatka kurczak awokado | Sałatka z kurczakiem + Awokado
+ryba frytki surówka | Dorsz + Frytki + Surówka z kapusty (coleslaw)
+mięso ziemniaki | Mięso garmażeryjne + Ziemniaki
+makaron kurczak | Makaron ugotowany + Pierś z kurczaka pieczona
+makaron ser | Makaron ugotowany + Ser żółty gouda
+sałata pomidor | Sałata + Pomidor
+orzechy i migdały | Orzechy włoskie + Migdały
+warzywa i brokuły | Mieszanka warzyw mrożona + Brokuł
+pak choi 100 g | Pak choi gotowana 100
+
+# --- kawałek mięsa, plastry, bułka, papryka (30 gru, 1.64.0)
+ser w plastrach gouda 50 g | Gouda 50
+ser żółty w plastrach gouda 40 g | Gouda 40
+wędlina w plastrach szynka 40 g | Szynka 40
+wędlina polędwica 30 g | Polędwica sopocka 30
+mięso z rosołu 100 g | Kurczak (mięso bez skóry) gotowany 100
+mięso z uda kurczaka 100 g | Udko z kurczaka bez skóry 100
+mięso z piersi kurczaka 100 g | Pierś z kurczaka surowa 100
+udko kurczak 150 g | Udko z kurczaka bez skóry 150
+filet kurczak 150 g | Pierś z kurczaka surowa 150
+filet pieczony kurczak 100 g | Pierś z kurczaka pieczona 100
+udziec z indyka 150 g | Podudzie z indyka surowe 150
+kiełbasa z wołowiną 100 g | Kiełbasa śląska 100
+papryka słodka 100 g | Papryka czerwona 100
+100 g papryki słodkiej | Papryka czerwona 100
+papryka słodka 2 g | Papryka słodka mielona 2
+papryka słodka mielona 50 g | Papryka słodka mielona 50
+mleko spożywcze 2% 250 ml | Mleko 2% 250
+bułki hot dog 100 g | Bułki do hot dogów 100
+placki tortilla 60 g | Tortilla pszenna 60
+tortilla placki ziemniaczane | Tortilla pszenna + Placki ziemniaczane
+tuńczyk 3-pak sos własny 80 g | Tuńczyk w sosie własnym 80
+pestki słonecznika i dyni 30 g | Słonecznik łuskany + Pestki dyni 30
+sałatka szwedzka 100 g | Sałatka szwedzka 100
+schabowy ziemniaki sałatka obiadowa | Kotlet schabowy panierowany + Ziemniaki + Sałatka obiadowa 100
+
+# --- nadzienie i dodatki do pizzy bez „z”
+pierogi ser 200 g | Pierogi z serem na słodko 200
+naleśniki ser 200 g | Naleśniki z serem 200
+krokiety pieczarki ser 100 g | Krokiety z pieczarkami i serem 100
+pizza kurczak pieczarki 100 g | Pizza margherita 100
+pizza szynka ananas | Pizza hawajska
+pizza szynka 100 g | Pizza z szynką i pieczarkami 100
+pizza salami pieczarki | Pizza salami
+pizza pepperoni | Pizza salami
+pizza kebab i cola | Pizza margherita + Cola
+pizza kurczak cola | Pizza margherita + Cola
+pizza margherita kebab | Pizza margherita + Kebab w tortilli
+
+# --- lista bez przecinków: tu nic nie może zniknąć
+kisiel gotowy banan | Kisiel gotowy + Banan
+mus jabłkowy bez cukru banan | Mus jabłkowy bez cukru + Banan
+żelki kwaśne banan | Żelki kwaśne + Banan
+lody waniliowe arbuz | Lody waniliowe + Arbuz
+nektarynka banan | Nektarynka + Banan
+makowiec popcorn ser żółty | Makowiec + Popcorn solony + Ser żółty gouda
+chipsy masło | Chipsy ziemniaczane + Masło
+chleb ser twaróg | Chleb pszenny + Ser żółty gouda + Twaróg chudy
+pierogi ruskie ser żółty | Pierogi ruskie + Ser żółty gouda
+
+# --- odmiana jabłka i słowa z półki
+jabłko gala 150 g i jogurt naturalny | Jabłko 150 + Jogurt naturalny
+dwa jabłka ligol | Jabłko
+pomidory kiść luz 100 g | Pomidor 100
+jajka bio i chleb | Jajko + Chleb pszenny

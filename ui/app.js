@@ -874,7 +874,7 @@ function zdZost(){const ile=zdKl();if(!zdZm||zd.prz)return 0;let b=0;for(const q
   for(let i=zd.length;i--;){const x=zd[i],e=W(x);if(!e)continue;if(e.x){if((e.x.g0==null)!==(x.g0==null)||e.x.cz!==x.cz)continue;zd[i]={...e.x,k:x.k,meal:x.meal,q:x.q,kl:x.kl};b=1}else if(zost){zd.splice(i,1);b=1}}
   return b}
 const zdRys=()=>{zd.popr=1;zdPam();$('#zdl').innerHTML=zdHtml();zdTyt(1)}; // tylko po stuknięciu na liście, więc od tej chwili są w niej czyjeś poprawki
-const zwHtml=m=>{const j=zd.findIndex(x=>x.zwA&&gd(x)===m),b=j<0?null:zd[j].zwA;return b?`<div class="chips zda"><button data-a="zdZw" data-j="${j}">Albo: ${esc(zestaw(b))} · ${r(b.reduce((a,x)=>a+x.kcal*x.g/100,0))} kcal</button></div>`:''}; // drugi zwykły zestaw
+const zwHtml=m=>{const j=zd.findIndex(x=>x.zwA&&gd(x)===m),b=j<0?null:zd[j].zwA,t=b&&esc(zestaw(b));return b?`<div class="chips zda"><button data-a="zdZw" data-j="${j}" data-n="${t}">Albo: ${t} · ${r(b.reduce((a,x)=>a+x.kcal*x.g/100,0))} kcal</button></div>`:''}; // drugi zwykły zestaw
 // czego Szlif nie zna: jedna linijka na dole, a kalorie dopiero po stuknięciu w słowo
 const nieRoz=m=>{const L=zd.map((x,j)=>x.brak&&!x.nic&&!x.otw&&gd(x)===m?`<button data-a="zdBr" data-j="${j}">${esc(x.txt)}</button>`:'').join('');return L&&`<div class="chips zda nrz"><span>${zd.prz?'Niepoliczone:':'Nie rozumiem:'}</span>${L}</div>`};
 const zdDod=()=>{const L=zd.filter(x=>!x.brak);return`Dodaj ${garMoje()?'swoją porcję':pl(L.length,'produkt','produkty','produktów')} · ${r(L.reduce((a,x)=>a+x.kcal*x.g/100,0))} kcal`};
@@ -1049,8 +1049,8 @@ async function startScan(pod){ // pod: skaner z „Podaj”, bez kodów kreskowy
     const c=$('.cam');if(c)c.hidden=true;stopScan();
   }
 }
-function kodBezSieci(code){newCode=code;newName='';sheet('Nie znam tego kodu',`<p id="scst">Kodu ${esc(code)} nie ma w telefonie, a internet nie odpowiada.</p><div class="btns" style="margin-top:14px"><button class="btn" data-a="kodZn" data-c="${esc(code)}">Spróbuj ponownie</button><button class="btn sec2" data-a="newFood" data-k="1">Wpisz ręcznie</button></div>`)}
-async function lookup(code){
+function kodBezSieci(code,znow){newCode=code;newName='';sheet('Nie znam tego kodu',`<p id="scst">Kodu ${esc(code)} nie ma w telefonie, a internet ${znow?'dalej ':''}nie odpowiada.</p><div class="btns" style="margin-top:14px"><button class="btn" data-a="kodZn" data-c="${esc(code)}">Spróbuj ponownie</button><button class="btn sec2" data-a="newFood" data-k="1">Wpisz ręcznie</button></div>`)}
+async function lookup(code,znow){
   stopScan();const st=$('#scst'),c=$('.cam'),inp=$('#code');if(c)c.hidden=true;if(inp)inp.value=code;
   if(st)st.innerHTML='<span class="spin"></span> Szukam produktu '+esc(code);
   try{
@@ -1061,7 +1061,7 @@ async function lookup(code){
     if(!$('#scst'))return;
     if(f)return portion(f);
     newCode=code;newName=nm;sheet('Nie znam tego kodu',`<p>${nm?`„${esc(nm)}” jest w bazie, ale bez wartości odżywczych.`:`Kodu ${esc(code)} nie ma w bazie.`} Zrób zdjęcie tabeli z etykiety, a przy następnym skanie produkt znajdzie się sam.</p><div style="margin-top:14px">${etyIn('Zrób zdjęcie etykiety')}${etyGal()}</div><div class="btns"><button class="btn sec2" data-a="scan">Skanuj ponownie</button><button class="btn sec2" data-a="newFood" data-k="1">Wpisz ręcznie</button></div>`);
-  }catch(e){if($('#scst'))kodBezSieci(code)}
+  }catch(e){if($('#scst'))kodBezSieci(code,znow)}
 }
 
 /* ---------- Podaj: z telefonu na telefon ----------
@@ -1338,13 +1338,13 @@ const A={
   stPlus(d){const x=stX(d.n);if(!x)return;sT.wz.add(x.k);stUst(x,x.t);sT.o=x.k;sT.inne=0;stolShow();gone();drg();render();stSzcz()},
   stSzuk(){const{k,t}=sT;cur=k;close();render();A.add({m:STOLY[t].m});const q=$('#q');if(q)pisz(q)},
   stGot(){close();render()},
-  stPom(d){const z=S.settings.stol={...S.settings.stol};z[d.k]=1;persist();render();gone();toast('Pominięte. Dzień zostaje, jaki jest.',()=>{delete z[d.k];persist();render()})},
+  stPom(d){S.settings.stol={...S.settings.stol,[d.k]:1};persist();render();gone();toast('Pominięte. Dzień zostaje, jaki jest.',()=>{const z={...S.settings.stol};delete z[d.k];if(Object.keys(z).length)S.settings.stol=z;else delete S.settings.stol;persist();render()})},
   stWaga(){S.settings.stol={...S.settings.stol,['w'+today()]:1};persist();render();gone()},
   zkOk(d,el){const x=S.lista[d.id];if(!x)return;odhacz(x,!x.ok);persist();drg();gone();const w=el.closest('.zk');w.outerHTML=zkRow(x,x.ok);$('#sheet .top h2').textContent=zkTyt();const L=zkWid();
     $('#zkc').textContent=L.every(x=>x.ok)?'Wszystko w koszyku. Posiłki z tych rzeczy czekają już na Diecie.':'Odhaczone jest od razu w „Kupione ostatnio”. Paragon niepotrzebny.';render()},
   zkPlus(d){const x=S.lista[d.id];if(!x)return;zkRusz();delete x.m;if(!(iloscL(x)>0))x.n=x.j.m>1&&x.j.g>1?6:Math.max(x.j.st,x.j.g===1?200:0);persist();zakShow();gone();toast('Na liście: '+krotko(x.name)+' '+ilTxt(iloscL(x),x.j))},
-  zkBialko(){if(!zkB)return;zkRusz();const x=zkB.x,o=S.lista[x.id],z=o?{...o}:null;zkNie=1;S.lista[x.id]=o?{...o,m:0,n:iloscL(o)+ile(x,glowa().dni)}:{...x,o:Object.keys(S.lista).length};persist();zakShow();gone();
-    toast('Na liście: '+krotko(x.name)+' '+ilTxt(iloscL(S.lista[x.id]),x.j),()=>{if(z)S.lista[x.id]=z;else delete S.lista[x.id];zkNie=0;persist();zakShow()})},
+  zkBialko(){if(!zkB)return;const g=glowa(),sw=g.sw;zkRusz();const x=zkB.x,o=S.lista[x.id],z=o?{...o}:null;zkNie=1;S.lista[x.id]=o?{...o,m:0,n:iloscL(o)+ile(x,glowa().dni)}:{...x,o:Object.keys(S.lista).length};persist();zakShow();gone();
+    toast('Na liście: '+krotko(x.name)+' '+ilTxt(iloscL(S.lista[x.id]),x.j),()=>{if(z)S.lista[x.id]=z;else delete S.lista[x.id];if(sw)g.sw=sw;zkNie=0;persist();zakShow()})}, // po „Cofnij” lista jest znowu nietknięta
   zkDop(){const q=$('#zkq'),v=q.value.trim().replace(/\s+/g,' ');if(!v)return pisz(q);const n=nz(v),f=[...recents(0),...favOn(),...BASE].find(f=>nz(f.name)===n||nz(krotko(f.name))===n),o=Object.keys(S.lista).length;
     if(f){const id=kid(f.name),x=S.lista[id];if(x){delete x.m;if(!(iloscL(x)>0))x.n=x.j.st}else{const j=jedn(f);S.lista[id]={id,name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c,g:f.g,gd:0,dom:0,j,n:j.m>1&&j.g>1?j.m:j.g===1?Math.max(j.st,200):j.st,sek:sekcja(f.name),o}}}
     else S.lista['t:'+n]={id:'t:'+n,name:v[0].toUpperCase()+v.slice(1),t:1,sek:5,o};
@@ -1382,7 +1382,7 @@ const A={
       if($('#on')===box)box.innerHTML=`<div class="empty">${e&&e.status?'Baza online nie szuka teraz po nazwie. Zeskanuj kod albo dodaj własny produkt.':'Baza online nie odpowiada. Sprawdź internet.'}</div>${e&&e.status?'<button class="btn wide" data-a="scan">Skanuj kod</button>':''}<button class="btn sec2 wide" data-a="online">Spróbuj ponownie</button>`}finally{clearTimeout(wolno)}
   },
   scan(){newCode='';if(!parItem&&!swapItem)lsSet('fit.skan','kod');sheet('Skanuj',`${parItem||swapItem?'':skanTab('kod')}<div class="cam"><video id="cam" playsinline autoplay muted></video><i></i></div><p class="cap" id="scst" style="padding-left:0">Uruchamiam aparat</p><label for="code">Albo wpisz cyfry spod kodu</label><div style="display:flex;gap:8px"><input id="code" inputmode="numeric" autocomplete="off" placeholder="np. 5900512300108"><button class="btn" data-a="codeGo">Szukaj</button></div>${parItem||swapItem?'':podPosl()}`);startScan()},
-  kodZn(d){lookup(d.c)},
+  kodZn(d){lookup(d.c,1)},
   codeGo(){if(jestPodaj($('#code').value))return odbiorT($('#code').value);const c=$('#code').value.replace(/\D/g,'');if(c.length<8||c.length>14)return toast('Kod ma od 8 do 14 cyfr');lookup(c)},
   podaj(){const L=rutyny();if(!L.length)return A.podSkan();podBez=new Set([...podBez].filter(id=>L.length>1&&L.some(x=>x.id===id)));if(podBez.size===L.length)podBez.clear();
     podEk('Podaj plan',L.length>1?`<div class="chips pdc">${L.map(x=>`<button data-a="podDz" data-id="${esc(x.id)}" aria-pressed="${!podBez.has(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:`<p class="pdi">${esc(L[0].name)}</p>`);podQr({t:'plan',dni:podDni()})},

@@ -8,3 +8,7 @@
 434.7 WYNIK HTTP/2, pada połączenie | serwer | ["strona 58.8 h2.0","cele urwany 60.1","strona 60.7 h2.0","strona 62.4 h2.0","strona 63.2 h2.0","strona 63.6 h2.0","strona 64.0 h2.0","strona 64.3 h2.0"]
 437.3 WYNIK HTTP/2, pada połączenie | co Safari ma w pamięci | {"pamiec":"TypeError: only-if-cached cache option requires fetch mode to be same-origin.","zwykle":"TypeError: Load failed","naNowo":"TypeError: Load failed","potemZwykle":[200,11936]}
 440.5 WYNIK HTTP/2, pada połączenie | po pobraniu na nowo i wczytaniu strony | {"przyciski":3,"serwer":["strona 134.3 h2.0","cele cały 134.5","strona 135.5 h2.0","strona 136.4 h2.0"]}
+523.7 WYNIK HTTP/1.1, max-age, ucięty | MARTWE | {"wczytan":7,"szPon":"6","ver":"1.58.0","bledy":[]}
+523.7 WYNIK HTTP/1.1, max-age, ucięty | serwer | ["cele urwany 1.4","strona 10.2","cele urwany 11.6","strona 11.8","strona 12.2","strona 13.4","strona 13.6","strona 13.9","strona 14.1"]
+526.0 WYNIK HTTP/1.1, max-age, ucięty | co Safari ma w pamięci | {"pamiec":"TypeError: only-if-cached cache option requires fetch mode to be same-origin.","zwykle":"TypeError: Load failed","naNowo":[200,11936],"potemZwykle":[200,11936]}
+529.0 WYNIK HTTP/1.1, max-age, ucięty | po pobraniu na nowo i wczytaniu strony | {"przyciski":3,"serwer":["strona 82.8","cele cały 83.0","strona 84.1","cele cały 85.2","strona 85.2"]}

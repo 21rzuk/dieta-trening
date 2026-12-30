@@ -16,3 +16,4 @@ Test Case '-[UITests.Pilot testPilot]' started.
     t =    49.33s         Wait for pl.szlif.test.Host to idle
     t =    55.10s Pressing Home button
     t =   656.37s Pressing Home button
+    t =  1018.44s Pressing Home button

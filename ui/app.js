@@ -453,7 +453,7 @@ function render(){
 function zakl(x,st){const b=$('.plb'),c=b&&b.querySelector('[aria-expanded],[aria-pressed=true]');if(b&&x!=null)b.scrollLeft=x;if(!c)return;const r=b.getBoundingClientRect(),q=c.getBoundingClientRect(),l=q.left-r.left,p=q.right-r.right,[m,k,g]=st?[0,2,0]:[40,60,20],v=l<m?l-k:p>-m?Math.min(p+k,l-g):0;if(v)b.scrollLeft+=v}
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
 let wlp=false;
-let ruch=0;addEventListener('pointerdown',()=>{ruch=Date.now();if(pc)try{actx=actx||new(window.AudioContext||window.webkitAudioContext);if(actx.state!=='running')actx.resume()}catch(e){}},true); // ostatni dotyk ekranu
+let ruch=0;addEventListener('pointerdown',()=>{ruch=Date.now();if(pc)try{actx=actx||new(window.AudioContext||window.webkitAudioContext);if(actx.state!=='running')actx.resume().catch(()=>{})}catch(e){}},true); // ostatni dotyk ekranu
 async function wake(on){ // w czasie treningu ekran nie gaśnie, więc odliczanie zostaje na wierzchu (iOS 18.4+ także w aplikacji z ekranu początkowego)
   if(wlp)return;wlp=true;
   try{if(on&&S.settings.awake!==0&&'wakeLock' in navigator&&!document.hidden){if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}
@@ -672,7 +672,7 @@ let DB=null,dbP=null;
 function loadDB(){
   if(dbP)return dbP;
   dbP=Promise.all([fetch('produkty.txt?v='+DBV).then(res=>{if(!res.ok)throw 0;return res.text()}),rozum()]).then(([t])=>new Promise(ok=>wTle(baza(t),ok,()=>grzN&&$('#sheet.mow,#tzq')&&!gotowe(KA)))).then(x=>{
-    DB=x;if($('#fl')&&$('#q')&&$('#q').value.trim())mowZ?mowTrwa():$('#sheet.mow')?kiedy():flist();rozgrzej()}).catch(()=>{dbP=null});
+    DB=x;if($('#fl')&&$('#q')&&$('#q').value.trim()&&!$('#kin'))mowZ?mowTrwa():$('#sheet.mow')?kiedy():flist();rozgrzej()}).catch(()=>{dbP=null});
   return dbP;
 }
 /* Rozumienie zdań szykuje się w tle: docs/start.md */
@@ -1831,7 +1831,6 @@ const sladStart=()=>sladyInit({sheet,close:()=>close(),render,toast,dzien:dzienN
   zapiszTr(k,id){const t=sladTr(k,id);if(!t)return()=>{};const x=TZ.nowyZapis(t.w,t.o);TZ.czysc();put('workouts',x.id);return()=>del('workouts',x.id)}});
 // Arkusz zamknięty tłem albo palcem, czyli może przypadkiem: posiłek wpisany w „Dodaj” wraca jednym stuknięciem. Krzyżyk to świadome „nie”, a podyktowane pamięta mowP
 const odsun=()=>{const q=$('#q'),t=q&&$('#zdl')&&!$('#sheet.mow')&&!swapItem&&!parItem&&zd&&zd.length?q.value:'',m=addMeal,k=cur;zamkn();if(t)toast('Posiłek nie jest zapisany',()=>{tab='dieta';cur=k;render();A.add({m});$('#q').value=t;flist()},'Wróć')};
-$('#shade').onclick=()=>{}; // zamyka go wspólny nasłuch kliknięć, ale silnik Safari potrafi nie wysłać kliknięcia w miejsce, które samo na nie nie czeka
 arkInit(()=>{odsun();shut.t=shut.p=-1e3}); // po ściągnięciu palcem nie ma drugiego stuknięcia, a ten sam przycisk ma od razu otworzyć arkusz jeszcze raz
 kartaInit({render,toast,gone,close,put,pokaz:tpzShow,szukaj:i=>{pick={edit:i};A.swapAny()},znak:IC.ok});
 przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój

@@ -38,3 +38,9 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 1448.3 zdarzenia ikona, na ekranie, pasek [{"t":0.56,"co":"dźwięk","st":"running","koniec":0.92,"stk":"running"}]
 1448.3 WYNIK ikona | na ekranie, pasek | {"sygnaly":[[0.56,"running",0.92]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.97,"1:00"],[-58.45,"0:59"],[-57.48,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 1455.1 WYNIK potem | ikona, na ekranie, pasek: dźwięki po następnym ptaszku | []
+1545.5 napisy ekran początkowy 1:30@73,34 | Maps@108,267 | Wed@61,306 | 30@62,329 | Calendar@63,366 | Maps@61,467 | WEDNESDAY@265,115 | 30@249,139 | No Events Today@287,200 | Calendar@294,267 | Photos@154,367 | Reminders@247,367 | News@340,367 | Health@155,467 | Wallet@248,467 | Settings@340,468 | Q Search@201,718
+1555.0 napisy ekran początkowy 1:31@73,34 | Fitness@63,166 | Watch@154,167 | Contacts@247,166 | Preview@63,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,167 | Host@339,267
+1564.5 zegar dźwięku przez 1 s ["running",1]
+1564.5 zdarzenia ikona, powrót przed końcem, pasek [{"t":-28.3,"co":"nie widać"},{"t":22.94,"co":"widać"}]
+1564.5 WYNIK ikona | powrót przed końcem, pasek | {"sygnaly":[],"wyjscie":[-28.3],"powrot":[22.94],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[23.43,"+0:23"],[24.45,"+0:24"],[25.45,"+0:25"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+1573.0 WYNIK potem | ikona, powrót przed końcem, pasek: dźwięki po następnym ptaszku | []

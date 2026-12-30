@@ -1,0 +1,25 @@
+name: Sygnał końca przerwy w symulatorze iPhone'a
+# NIE SCALAĆ. Przerwa 60 s z ikony i w Safari: sygnał i zegar po wyjściu z aplikacji. Bez podpisu i bez konta Apple.
+on:
+  push:
+    branches: ['claude/project-thread-030q4p']
+    paths: ['ios/start26.txt']
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.ref_name }}-przerwa26
+  cancel-in-progress: true
+jobs:
+  pilot:
+    strategy: {fail-fast: false, matrix: {mac: [macos-26]}}
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 1}
+      - run: ./ios/bieg.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MINUTY: 50
+          WYN: naprawa-${{ matrix.mac }}
+          TYLKO_IKONA: 1

@@ -20,6 +20,6 @@ jobs:
       - run: ./ios/bieg.sh
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          MINUTY: 45
-          WYN: cisza-${{ matrix.mac }}
+          MINUTY: 70
+          WYN: start-${{ matrix.mac }}
           TYLKO_IKONA: 1

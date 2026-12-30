@@ -47,7 +47,7 @@ const PEWNY=/^(malina|truskawka|jagoda|wisnia|borowka|poziomka|porzeczka|jezyna|
   EGZO=/^(mango|ananas|arbuz|melon|grejpfrut|sliwka|brzoskwinia|granat)$/,CALY=/^(banan|jablko|gruszka|pomarancza|kiwi|mandarynka|nektarynka)$/,CZEK=/^(czekolada|kakao)$/,
   OWOC=/^(malina|truskawka|jagoda|wisnia|borowka|poziomka|porzeczka|jezyna|morela|marakuja|aronia|zurawina|cytryna|limonka|pigwa|rabarbar|owoce)$/,
   DWA=/^(slony karmel|(czarna|czerwona) porzeczka|(biala|gorzka|mleczna|ciemna|podwojna|deserowa) czekolada|(lesne|tropikalne|egzotyczne|czerwone) owoce|lesna jagoda|zielone jablko)$/, // smak z dwóch słów
-  SLONE=/^(ser|papryka|cebula|cebulka|sol|pizza|bekon|ketchup|kebab|smietana|czosnek|chili|maslo|ziola|koperek)$/,ZIELE=/^(szczypiorek|koperek|czosnek|chrzan|ziola|bazylia)$/,
+  SLONE=/^(sweet|ser|papryka|cebula|cebulka|sol|pizza|bekon|ketchup|kebab|smietana|czosnek|chili|maslo|ziola|koperek)$/,ZIELE=/^(szczypiorek|koperek|czosnek|chrzan|ziola|bazylia)$/,
   NADZIENIE={ser:'serem',mak:'makiem',jablko:'jablkiem',jagoda:'jagodami',budyn:'budyniem',sliwka:'sliwkami',wisnia:'wisniami',rabarbar:'rabarbarem',truskawka:'truskawkami',malina:'malinami',kruszonka:'kruszonka',marmolada:'marmolada'};
 /* głowa, która ma smaki: [wzór, czy smakiem może być czekolada, od ilu gramów (mniej to raczej sama czekolada), czy smakiem może być cały owoc, gdy stoi przy nim ilość albo drugi smak] */
 const SMAKOWE=[[/^(mus$|musu$|sorbet|kisiel|galaretk|zelk|lizak)/,1,60,1],[/^(pudding|budyn|lod(y|ow)$|shake|szejk)/,1,60,0],[/^(baton|donut|muffin|babeczk|odzywk|bialko$|izolat|wpc$|wpi$|whey$|wafel(ek|ka|ki)$|granol|musli$)/,1,15,0],[/^(kulk[ai]$|daktylowe$|gum[aey]$|syrop(u|em)?$|nektar(u|em)?$)/,1,15,1],
@@ -116,10 +116,11 @@ export function zPaczki(T,{slowo,trafia,razem}){
       if(n==='maslo'&&/^orzechow/.test(w(k+1)))return/^(baton|pudding|shake|szejk|odzyw|bialk|wpc|wpi|whey|lod)/.test(g)?2:0;
       if(/^(herbat|wod)/.test(g)&&/^(cytryna|limonka|mieta|imbir)$/.test(x))return 0; // cytryna do herbaty i do wody to cytryna
       if(CZEK.test(x))return M[1]&&(x!=='kakao'||!mlecz&&(T[k+1]?.t==='A'||/^(wafel|baton)/.test(g)))?1+jaki:0;
-      if(mlecz&&!srodek&&(OWOC.test(x)||EGZO.test(x)||CALY.test(x)||x==='wanilia'))return 0; // owoce tuż po „jogurt” i „skyr” czyta opakowanie()
+      if(mlecz&&!srodek&&(OWOC.test(x)||EGZO.test(x)||CALY.test(x)||x==='wanilia')&&T[k-1]?.r!=='smaku')return 0; // owoce tuż po „jogurt” i „skyr” czyta opakowanie()
       if(PEWNY.test(x)){const lask=/^orzech$/.test(x)&&/^(laskow|wlosk|ziemn|nerkow)/.test(w(k+1+jaki))?1:0;return 1+jaki+lask}
       return EGZO.test(x)||CALY.test(x)?1:0};
     let k=i+1,srodek=0,marki=0;for(;;){const n=w(k);if(mlecz&&/^naturaln/.test(n))return; // „jogurt naturalny truskawka” to jogurt i truskawka
+      if(n==='smak'&&w(k+1)){wTyl(k);continue}if(T[k]&&/^[pf]$/.test(T[k].t)&&T[k].r==='o'&&w(k+1)==='smaku'&&ma(k+2)){wTyl(k,2);continue} // „chipsy smak papryka”, „jogurt o smaku truskawka”
       if(n&&!ma(k)&&(PRZYM.test(n)&&(T[k].nar!==1||/a$/.test(n))||OPIS.test(n))){k++;srodek++;continue}
       if(n&&!ma(k)&&!trafia(T[k])&&marki<2){k++;marki++;srodek++;continue}
       if(T[k]?.t==='p'&&T[k].r==='bez'&&w(k+1)&&/^(laktoz|cukr|gluten)/.test(w(k+1))){k+=2;srodek++;continue}

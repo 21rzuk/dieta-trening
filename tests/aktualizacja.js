@@ -61,8 +61,9 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
     await c.close()}
 
   // 2. powrót do aplikacji z tła: odświeża się sama, dane zostają, bez sieci otwiera się nowa wersja
-  {const{c,p}=await open(seed());const s0=await state(p);await p.evaluate(()=>caches.open('dieta-trening-v2').then(c=>c.put('core/dawny.js?v=1.0.0',new Response(''))));next=1;const n0=nav;await resume(p);await p.waitForFunction(v=>{const s=document.querySelector('script[type=module]');return s&&s.getAttribute('src').endsWith(v)&&document.querySelector('#nav button')},NEXT,{timeout:20000}).catch(()=>{});await p.waitForTimeout(2500);
-    ok(await ver(p)===NEXT&&nav===n0+1,'powrót z tła: aplikacja sama się odświeżyła ('+(nav-n0)+' raz)');ok(await state(p)===s0,'wpisy bajt w bajt te same');
+  {const{c,p}=await open(seed());const s0=await state(p);await p.evaluate(()=>caches.open('dieta-trening-v2').then(c=>c.put('core/dawny.js?v=1.0.0',new Response(''))));next=1;const n0=nav;await p.evaluate(()=>navigator.serviceWorker.getRegistration().then(r=>{addEventListener('pagehide',()=>localStorage.setItem('__sw',['installing','waiting','active'].map(k=>r[k]?k+' '+r[k].state:'').join('').trim()))}));await resume(p);await p.waitForFunction(v=>{const s=document.querySelector('script[type=module]');return s&&s.getAttribute('src').endsWith(v)&&document.querySelector('#nav button')},NEXT,{timeout:20000}).catch(()=>{});await p.waitForTimeout(2500);
+    ok(await ver(p)===NEXT&&nav===n0+1,'powrót z tła: aplikacja sama się odświeżyła ('+(nav-n0)+' raz)');
+    const sw=await p.evaluate(()=>localStorage.getItem('__sw'));ok(sw==='active activated','odświeża się dopiero, gdy nowy service worker stoi już na miejscu poprzedniego ('+sw+')');ok(await state(p)===s0,'wpisy bajt w bajt te same');
     const q=await cached(p,NEXT),st=await cached(p,VER),w=await cached(p);ok(q.n===NMOD&&st.n===NMOD&&w.n===2*NMOD,'w pamięci komplet '+NEXT+', obok komplet poprzedniej wersji dla stron jeszcze otwartych, a starszych modułów nie ma ('+w.v+')');
     ok(await p.locator('#upd').isHidden(),'po odświeżeniu bez paska');
     await stop();await p.reload().catch(()=>{});await p.waitForSelector('text=Skyr naturalny',{timeout:15000}).catch(()=>{});

@@ -69,6 +69,8 @@ Strona i kod idą zawsze z pamięci telefonu, bez pytania serwera. Nowa wersja d
 2. Aplikacja sprawdza numer po otwarciu i po powrocie na ekran (`upCheck` w `ui/app.js`).
 3. Gdy nikt jeszcze niczego nie dotknął, strona odświeża się sama. W trakcie treningu, pisania albo z otwartym arkuszem czeka, a na dole jest „Odśwież”.
 
+Odświeża się dopiero, gdy nowy `sw.js` zajął miejsce poprzedniego (`upGet`, czeka na to najwyżej 5 sekund). Strona wczytana dokładnie w chwili tej zamiany potrafi w Chrome czekać na odpowiedź bez końca, bo pytanie trafia do service workera, który właśnie znika. Zmierzone na dwudziestu aktualizacjach naraz: do 1.61.1 utknęły 3 z 80, od 1.61.2 żadna z 240, a odświeżenie przychodzi 0,3 s później. Pilnuje tego `tests/aktualizacja.js`.
+
 Po wydaniu wersji pierwsze otwarcie pokazuje więc przez chwilę poprzednią.
 
 Otwarta strona poprzedniej wersji może jeszcze potrzebować swojej rzadkiej części, dlatego:

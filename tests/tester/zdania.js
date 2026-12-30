@@ -18,7 +18,9 @@ const odczyt=Q=>{if(!window.__s){window.__s=window.setTimeout;window.setTimeout=
 
 async function czytaj(folder,Q,ile=2){const tel=await telefon({folder,start:''}),W=Array(Q.length),bledy=[],o=osoby(NOW).find(x=>x.id==='nowa');
   const P=await Promise.all(Array.from({length:Math.min(ile,Math.ceil(Q.length/25))},async()=>{const p=await tel.otworz({...o}),stuk=async(s,ms)=>{await p.evaluate(s=>{const b=document.querySelector(s);b&&b.click()},s);await tel.krok(p,ms)};
-    await tel.krok(p,1500);await stuk('#sheet [data-a=obGo]',900);await stuk('#sheet [data-a=close]',600);await stuk('[data-a=mow]',1800);return p})),K=[];
+    await tel.krok(p,1500);await stuk('#sheet [data-a=obGo]',900);await stuk('#sheet [data-a=close]',600);await stuk('[data-a=mow]',1800);
+    // od 1.57.0 lista słów układa się po trochu już po otwarciu okna, a do tego czasu czytnik milczy: na zajętym komputerze pierwsze zdania trafiały w próżnię i wyglądały na zgubione
+    for(let i=0;i<40&&!((await p.evaluate(odczyt,['dwa jajka i chleb']))[0].L||[]).length;i++)await tel.krok(p,250);return p})),K=[];
   for(let i=0;i<Q.length;i+=25)K.push(i);
   await Promise.all(P.map(async p=>{while(K.length){const i=K.shift(),w=await p.evaluate(odczyt,Q.slice(i,i+25).map(s=>s.replace(/ *⏎ */g,'\n')));w.forEach((x,j)=>W[i+j]=x);for(const e of new Set(p.bledy.splice(0)))bledy.push(`przy „${Q[i]}” i 24 następnych: ${e}`)}}));
   const wersja=tel.wersja;await tel.stop();return{wersja,W,bledy}}

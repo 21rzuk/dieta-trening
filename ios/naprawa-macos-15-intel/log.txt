@@ -18,3 +18,7 @@
 846.9 WYNIK HTTP/2, zerwane połączenie, drugi raz | OTWARTE po 55 s | {"wczytan":2,"szPon":"1","ver":"1.60.0","bledy":[]}
 846.9 WYNIK HTTP/2, zerwane połączenie, drugi raz | serwer | ["strona 36.7 h2.0","cele urwany 41.2","cele urwany 46.8","cele urwany 49.4","cele cały 52.1","strona 52.3 h2.0","cele cały 53.6"]
 846.9 WYNIK HTTP/2, zerwane połączenie, drugi raz | urwanych pobrań | 5
+883.6 openurl: jeszcze raz
+973.7 WYNIK HTTP/2, pliki od a do m, drugi raz | OTWARTE po 110 s | {"wczytan":2,"szPon":"1","ver":"1.60.0","bledy":[]}
+973.7 WYNIK HTTP/2, pliki od a do m, drugi raz | serwer | ["strona 37.1 h2.0","strona 49.2 h2.0","strona 62.2 h2.0","strona 62.6 h2.0"]
+973.8 WYNIK HTTP/2, pliki od a do m, drugi raz | urwanych pobrań | 19

@@ -1,16 +1,17 @@
 // Miejsce na krótką próbę w Safari: co wypisze, stoi w logu biegu jako ##P. „proba” w start.txt.
 process.env.TZ='Europe/Warsaw';
-const{chromium}=require('playwright'),U=process.env.URL0||'http://localhost:8123/',http=require('http');
+const{chromium}=require('playwright'),http=require('http'),fs=require('fs'),os=require('os'),path=require('path');
 (async()=>{const b=await chromium.launch();console.log('silnik',chromium.name(),b.version());
-// 1. urwał się plik, którego potrzebuje część od zdań: Szlif bez poprawki (import od razu) i z poprawką
-for(const popr of[0,1]){const c=await b.newContext({viewport:{width:402,height:874},hasTouch:true,isMobile:true,serviceWorkers:'block',timezoneId:'Europe/Warsaw',locale:'pl-PL'}),p=await c.newPage();p.setDefaultTimeout(8000);
- await c.addInitScript(()=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999')});let pytan=0;p.on('request',r=>{if(/core\/zdanie\.js/.test(r.url()))pytan++});
- if(!popr)await c.route(/ui\/app\.js/,async r=>{const q=await r.fetch(),t=(await q.text()).replace(/const calosc=f=>[^\n]*/,'const calosc=f=>f();');await r.fulfill({response:q,body:t})});
- await p.goto(U);await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(700);await c.route(/core\/zdanie\.js/,r=>r.abort());await p.locator('[data-a=mow]').first().tap();await p.waitForTimeout(900);await p.fill('#q','dwa jajka i chleb');await p.waitForTimeout(1200);
- const w=['pytań o plik '+pytan,'komunikat: '+await p.evaluate(()=>(document.querySelector('#toast.on')||{}).innerText||'brak')];await c.unroute(/core\/zdanie\.js/);
- for(let i=0;i<3;i++){const k=p.locator('#toast.on button');if(await k.count()){await k.tap();await p.waitForTimeout(1500)}w.push((i+1)+'. próba po powrocie internetu: rzeczy na liście '+await p.locator('#zdl .row').count()+', pytań '+pytan);if(await p.locator('#zdl .row').count())break}
- console.log(popr?'z poprawką:':'bez poprawki:',w.join(' · ').replace(/\n/g,' '));await c.close()}
-// 2. czy import bierze plik z pamięci przeglądarki, gdy przed chwilą przyszedł zwykłym pobraniem (serwer jak GitHub Pages: max-age=600)
-{let n=0;const s=http.createServer((q,o)=>{n++;const t='export const x=7;/*'+'a'.repeat(3e5)+'*/';o.writeHead(200,{'content-type':'text/javascript','access-control-allow-origin':'*','cache-control':'max-age=600','content-length':t.length});o.end(t)});await new Promise(r=>s.listen(8125,r));const p=await b.newPage();await p.goto(U+'manifest.webmanifest').catch(()=>{});await p.goto(U);
- console.log('pobranie, a potem import:',await p.evaluate(async()=>{const r=await fetch('http://localhost:8125/a.js');await r.text();return(await import('http://localhost:8125/a.js')).x}),'· pytań do serwera',n);s.close()}
-await b.close();process.exit(0)})().catch(e=>{console.log('PRZERWANA',e.message);process.exit(1)});
+// Czy import bierze plik z pamięci przeglądarki, gdy przed chwilą przyszedł zwykłym pobraniem? Serwer jak GitHub Pages: max-age=600, ta sama domena
+let n={};const s=http.createServer((q,o)=>{const u=q.url.split('?')[0];n[u]=(n[u]||0)+1;if(u==='/'){o.writeHead(200,{'content-type':'text/html'});return o.end('<!doctype html><title>x</title>')}
+ const t=u==='/r.js'?"import{x}from'./n.js?v=1';export{x};":'export const x=7;/*'+'a'.repeat(3e5)+'*/';o.writeHead(200,{'content-type':'text/javascript','access-control-allow-origin':'*','cache-control':'max-age=600','etag':'"a"','last-modified':'Tue, 29 Dec 2026 10:00:00 GMT','content-length':t.length});o.end(t)});await new Promise(r=>s.listen(8125,r));
+const proby={
+ 'fetch, potem import':async()=>{for(const u of['/r.js?v=1','/n.js?v=1'])await(await fetch(u)).text();return(await import('/r.js?v=1')).x},
+ 'fetch force-cache, potem import':async()=>{for(const u of['/r.js?v=1','/n.js?v=1'])await(await fetch(u,{cache:'force-cache'})).text();return(await import('/r.js?v=1')).x},
+ 'fetch, sekunda, potem import':async()=>{for(const u of['/r.js?v=1','/n.js?v=1'])await(await fetch(u)).text();await new Promise(r=>setTimeout(r,1000));return(await import('/r.js?v=1')).x},
+ 'modulepreload, potem import':async()=>{for(const u of['/r.js?v=1','/n.js?v=1'])await new Promise((ok,nie)=>{const l=document.createElement('link');l.rel='modulepreload';l.href=u;l.onload=ok;l.onerror=nie;document.head.append(l);setTimeout(()=>nie(Error('modulepreload milczy')),4000)});return(await import('/r.js?v=1')).x},
+ 'preload as=script, potem import':async()=>{for(const u of['/r.js?v=1','/n.js?v=1'])await new Promise((ok,nie)=>{const l=document.createElement('link');l.rel='preload';l.as='script';l.crossOrigin='';l.href=u;l.onload=ok;l.onerror=nie;document.head.append(l);setTimeout(()=>nie(Error('preload milczy')),4000)});return(await import('/r.js?v=1')).x},
+ 'sam import':async()=>(await import('/r.js?v=1')).x};
+for(const trwala of[0,1])for(const k in proby){const kat=fs.mkdtempSync(path.join(os.tmpdir(),'saf-')),c=trwala?await chromium.launchPersistentContext(kat,{}):await b.newContext(),p=await c.newPage();await p.goto('http://localhost:8125/');n={};
+ const w=await p.evaluate(proby[k]).catch(e=>'BŁĄD '+e.message.split('\n')[0]);console.log(trwala?'zwykła pamięć (jak na telefonie):':'pamięć tylko na czas próby:',k,'→',w,'· pytań do serwera: część '+(n['/r.js']||0)+', jej plik '+(n['/n.js']||0));await c.close()}
+s.close();await b.close();process.exit(0)})().catch(e=>{console.log('PRZERWANA',e.message);process.exit(1)});

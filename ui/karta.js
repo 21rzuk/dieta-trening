@@ -4,12 +4,12 @@
    kartaInit({render, toast, gone, close, put, pokaz, szukaj, znak}) raz na starcie (szukaj(i): lista „Dodaj”, która zamienia wpis i; znak: ptaszek, który zapisuje; close: zamyka listę; pokaz: przewija do wiersza „Zamień:”); karta(k, m) oddaje HTML propozycji na dzień k i posiłek m albo '';
    propozycje(k, m) to samo jako lista; calyDzien(k): wiersz „Cały dzień jak wczoraj” przy pustym dniu; wpiszProp(d) to akcja data-a="prop";
    poprawki(k, m): wiersz zmian po stuknięciu karty, popraw(d) to akcja data-a="pop"; nastepnyPosilek(k) mówi, który posiłek jest teraz (-1: nic więcej). */
-import {pl,r,shift,today,uid} from '../core/util.js?v=1.61.0';
-import {MEALS,S,day,kolej,terazPos,tot} from '../core/state.js?v=1.61.0';
-import {BASE,foodAlts,jak,names,short} from '../core/foods.js?v=1.61.0';
-import {ileInnych,typowe,zamiast,zmiany} from '../core/typowe.js?v=1.61.0';
-import {kupione} from '../core/kupione.js?v=1.61.0';
-import {lodowka,opis} from '../core/lodowka.js?v=1.61.0';
+import {pl,r,shift,today,uid} from '../core/util.js?v=1.61.1';
+import {MEALS,S,day,kolej,terazPos,tot} from '../core/state.js?v=1.61.1';
+import {BASE,foodAlts,jak,names,short} from '../core/foods.js?v=1.61.1';
+import {ileInnych,typowe,zamiast,zmiany} from '../core/typowe.js?v=1.61.1';
+import {kupione} from '../core/kupione.js?v=1.61.1';
+import {lodowka,opis} from '../core/lodowka.js?v=1.61.1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},ost={},po=null,lp=[]; // ost: propozycje takie, jak narysowane; po: świeżo wpisana karta {k, m, ids, z: składnik do zamiany, byl: [było, jest] po każdej zamianie; „było” wraca jako podpowiedź tylko przy swoim „jest”}; lp: narysowane poprawki
 const TY=[0,1,2,3,4],Jak=k=>'J'+jak(k).slice(1);

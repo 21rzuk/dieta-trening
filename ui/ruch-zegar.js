@@ -1,7 +1,7 @@
 /* ---------- przerwa na cały ekran ----------
    Telefon leży na ławce, a czas widać z drugiego końca sali. Minuty nad sekundami (gdy telefon stoi bokiem, obok siebie), a poniżej minuty same sekundy. Koniec przerwy: kropki rosną, aż ekran jest biały, i stoi na nim następna seria. */
-import {Pole,calm,napis,$} from './ruch.js?v=1.61.0';
-export const VER='1.61.0'; // porównuje ją ui/app.js (taSama)
+import {Pole,calm,napis,$} from './ruch.js?v=1.61.1';
+export const VER='1.61.1'; // porównuje ją ui/app.js (taSama)
 let zeg=null;
 export function zegar(z,ox,oy){ // z(): {ms: ile zostało, len: cała przerwa, nast: następna seria}; ox, oy: skąd kropki wychodzą
   if(zeg)return;const d=document.createElement('div'),P=new Pole({klasa:'zgp',pel:1,s:innerWidth<340?7:8,min:.6,max:5.3,kol:'#fff',k:12,tl:.62});d.id='zeg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Przerwa');

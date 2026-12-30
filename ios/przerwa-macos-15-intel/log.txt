@@ -24,3 +24,9 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 2325.2 zdarzenia ikona, powrót przed końcem, zegar na cały ekran [{"t":0.83,"co":"dźwięk","st":"running","koniec":1.19,"stk":"running"},{"t":15.86,"co":"nie widać"},{"t":49.77,"co":"widać"}]
 2325.2 WYNIK ikona | powrót przed końcem, zegar | {"sygnaly":[[0.83,"running",1.19]],"wyjscie":[15.86],"powrot":[49.77],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[50.77,"+0:50"],[51.79,"+0:51"],[52.76,"+0:52"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 2332.0 WYNIK potem | ikona, powrót przed końcem, zegar na cały ekran: dźwięki po następnym ptaszku | []
+2426.2 napisy ekran początkowy 12:15@73,34 | Maps@108,267 | Wed@61,306 | 30@62,329 | Calendar@63,366 | Maps@61,467 | WEDNESDAY@265,115 | 30@249,139 | No Events Today@287,200 | Calendar@294,267 | Photos@154,367 | Reminders@247,367 | News@340,367 | Health@155,467 | Wallet@248,467 | Settings@340,468 | Q Search@201,718
+2435.8 napisy ekran początkowy 12:15@73,34 | Fitness@63,166 | Watch@154,167 | Contacts@247,166 | Preview@62,267 | Utilities@154,267 | UlTests-Runner@247,267 | Szlif@61,368 | Q Search@201,718 | Files@340,167 | Host@339,267
+2441.5 zegar dźwięku przez 1 s null
+2441.5 zdarzenia ikona, powrót po końcu, zegar na cały ekran [{"t":0.44,"co":"nie widać"},{"t":0.74,"co":"dźwięk","st":"running","koniec":39.06,"stk":"running"},{"t":0.74,"co":"stan dźwięku","st":"interrupted"},{"t":38.77,"co":"stan dźwięku","st":"running"},{"t":38.81,"co":"widać"}]
+2441.5 WYNIK ikona | powrót po końcu, zegar | {"sygnaly":[[0.74,"running",39.06]],"wyjscie":[0.44],"powrot":[38.81],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[39.79,"+0:39"],[40.81,"+0:40"],[41.83,"+0:41"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+2448.4 WYNIK potem | ikona, powrót po końcu, zegar na cały ekran: dźwięki po następnym ptaszku | []

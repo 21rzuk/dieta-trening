@@ -21,6 +21,16 @@ mkdir -p /tmp/szlif && ls tests/*.js | xargs -n1 basename -s .js \
 
 Pięć pierwszych nazw to pliki pomocnicze, nie testy. Reszta idzie potem po jednym, bo przy zajętym komputerze pada bez powodu: `for t in sedzia rok bez-sieci aktualizacja en-ekrany paragon-zdjecie liczby palcem plan-zdanie klawiatura; do node tests/$t.js light || echo "PADŁ $t"; done`.
 
+## Próba w symulatorze iPhone'a
+
+Chrome nie pokaże błędów klawiatury, dotyku ani tego, jak iOS zamyka stronę. Na gałęzi `claude/ios-safari` leży mała aplikacja z WKWebView i testem XCUITest. GitHub Actions uruchamia ją na macOS w symulatorze (bez konta Apple), a ona naprawdę stuka, pisze na klawiaturze iOS, wychodzi na ekran początkowy i zamyka Szlif.
+
+1. Wypchnij wersję na `claude/wersja-NNNN` i wpisz tę nazwę do `galaz.txt` na `claude/ios-safari`.
+2. Do `scenariusz.js` skopiuj `dym.js` (stała próba przed każdym wgraniem: zdanie, gramy palcem, usuń i cofnij, porcja, waga, cały trening, ponowne otwarcie) albo własny scenariusz, zmień `start.txt` i wypchnij. Budowa trwa 6–15 minut, próba minutę, a potem maszyna do 50 minut czeka na następny `scenariusz.js`.
+3. Wynik jest na gałęzi `claude/ios-wyniki`: `log.txt` i zrzuty. Ostatni wiersz mówi „KONIEC … źle 0”.
+
+Drgań, aparatu i ikony na ekranie początkowym tak się nie sprawdzi.
+
 ## Co puścić po jakiej zmianie
 
 Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz do tej tabeli.

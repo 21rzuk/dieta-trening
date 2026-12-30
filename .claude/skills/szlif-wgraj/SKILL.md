@@ -13,7 +13,7 @@ Push trafia do telefonów prawdziwych ludzi. Wersję wydaje jedna osoba albo jed
 
 3. **„Co nowego”**, gdy ktoś zobaczy coś nowego: wiersz w `core/nowosci.js` i w `POLSKIE`, cel w `NWG` w `ui/app.js`, miejsce w `GDZIE` w `tests/nowosci.js`. Najwyżej cztery wiersze na wersję, tytuł zaczyna się od tego, co można zrobić.
 
-4. **Testy.** Wszystkie z `docs/testy.md`, w `light` i `dark` (skill `szlif-sprawdz` mówi, jak). Po zmianie kształtu danych także `tests/en-dane.js` i `tests/en-ekrany.js`. Nowy gest albo pole do pisania sprawdź w symulatorze iPhone'a; gdy się nie da, powiedz to przed wgraniem.
+4. **Testy.** Wszystkie z `docs/testy.md`, w `light` i `dark` (skill `szlif-sprawdz` mówi, jak). Po zmianie kształtu danych także `tests/en-dane.js` i `tests/en-ekrany.js`. Równolegle puść próbę w symulatorze iPhone'a (`dym.js`, jak: `docs/testy.md`), a nowy gest albo pole do pisania sprawdź tam własnym scenariuszem. Gdy się nie da, powiedz to przed wgraniem.
 
 5. **Ostatnia próba, zawsze:** `node tests/tester/mozna.js`. Przy NIE napraw powód. `--celowo=KOD` tylko dla zmiany zamierzonej. Przy kodzie 2 (NIE WIEM) puść jeszcze raz, nie wgrywaj.
 

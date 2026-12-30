@@ -74,8 +74,7 @@ export async function play(id,toast){
   try{const x=await song(a);if(my!==tok)return;au.onended=stop;au.src=x.url;
     const c=document.querySelector(`.lp [data-cv="${CSS.escape(id)}"] canvas`);
     if(navigator.mediaSession&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:a.title,artist:'Szlif',album:'Płyta '+a.nr,...(c?{artwork:[{src:c.toDataURL('image/jpeg',.85),sizes:c.width+'x'+c.width,type:'image/jpeg'}]}:{})});media('play',()=>au.play());media('pause',()=>au.pause())}
-    await au.play().catch(e=>{if(my!==tok||e.name!=='NotSupportedError')throw e;return new Promise(r=>setTimeout(r,400)).then(()=>{if(my!==tok)throw e;au.load();return au.play()})}); // silnik Safari potrafi raz odmówić utworowi, który od nowa wczytany gra
-    if(my!==tok)return;btn(STOP,'Zatrzymaj');step(x)}
+    await au.play();if(my!==tok)return;btn(STOP,'Zatrzymaj');step(x)}
   catch(e){if(my!==tok)return;stop();toast(e instanceof TypeError||/^bit /.test(e.message)?'Pierwsze odtworzenie potrzebuje internetu':'Dźwięk nie ruszył. Dotknij Graj jeszcze raz.')}}
 function step(x){const t=au.currentTime,i=$('.lp .gp');if(i)i.style.width=Math.min(100,t/x.sec*100)+'%';
   let ev=null;for(const e of x.events)if(e.t<=t+.03)ev=e;const k=ev?ev.track+'-'+ev.set:'';

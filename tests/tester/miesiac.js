@@ -127,7 +127,7 @@ module.exports=async function miesiac({tel:T,osoba:o,dni=28,ziarno=1,szkice=0,mo
     const dw=new Date(teraz).getDay(),plan=Object.values(S.routines||{}).some(r=>r.d===dw)||n%3===1&&!Object.values(S.routines||{}).some(r=>r.d!=null&&r.d!=='');let porzucony=0;
     if(plan&&szansa(.85)){await doGodziny(n,17,Math.floor(los()*50));porzucony=szansa(.15)?1+Math.floor(los()*3):0;if(szansa(.12))await R.treningZdaniem();else await R.trening(porzucony);if(!porzucony&&szansa(.25))await R.poprawSerie()}else if(szansa(.15))await R.basen();
     await doGodziny(n,19,20+Math.floor(los()*30));if(!porzucony||szansa(.5)){if(await widac('[data-a=stol]')&&szansa(.8))await R.stol();if(!calosc)szansa(.4)&&await R.propozycja(2)||await R.zdanie(2);if(szansa(.4))await R[szansa(.4)?'produkt':'zdanie'](3);if(szansa(.3))await R.usunCofnij();if(dw===0)await R.kopia();if(dw===5)await R.zakupy()}
-    if(szansa(.12)){await doGodziny(n,23,56);await dieta();await doGodziny(n+1,0,6);await R.zdanie(3);raz('po północy')}
+    if(szansa(.12)){await doGodziny(n,23,56);await dieta();await doGodziny(n+1,0,6);if(!cicho)widok=iso(new Date(teraz-864e5));await R.zdanie(3);raz('po północy')} // od 1.62.0 do 4 rano trwa jeszcze miniony dzień
     else{await doGodziny(n,21,30+Math.floor(los()*60));const co=await wyb(WIECZOR)();krok('zostawia: '+co);raz('zostawia '+co)}
     const przed=await T.czytaj(p);S=przed;if(n%7===6){await p.evaluate(()=>dispatchEvent(new Event('pagehide')));await T.odNowa(p);const po=await T.czytaj(p);if(sens(po)!==sens(przed))zle('zgubione-dane','po ponownym otwarciu: '+roznica(sens(przed),sens(po)));S=po}
   }

@@ -301,7 +301,7 @@ body:not(.kb) #sheet:has(>#fl){padding-bottom:calc(84px + var(--sb))} /* ostatni
 #sheet.full{max-width:none;height:100dvh;max-height:100dvh;border-radius:0;border-top:0;background:#000 radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px) 0 0/7px 7px;color:#fff;padding-top:calc(8px + var(--st) + var(--sx))}
 #sheet.full .top{background:transparent}
 /* wst: powitanie, zanim dojdzie kod. Reszta zajmuje swoje miejsce niewidoczna, więc nic nie skacze */
-.wst>.top,.wst .wel>:not(div){visibility:hidden}.wst .top h2,.wst .btn{font-family:system-ui}.wst .wel>div{position:relative}.wst .wel>div::after{content:"Internet jest słaby, jeszcze chwila";position:absolute;left:0;top:100%;margin-top:14px;opacity:.7;animation:dri .3s 6s backwards}
+.wst>.top,.wst .wel>:not(div){visibility:hidden}.wst .top h2,.wst .btn{font-family:system-ui}.wst .wel>div{position:relative}.wst .wel>div::after,#v:empty::after{content:"Internet jest słaby, jeszcze chwila";position:absolute;left:0;top:100%;margin-top:14px;opacity:.7;animation:dri .3s 6s backwards}#v:empty::after{top:45%;right:0;text-align:center}
 #sheet.full .ib{color:#fff}
 .wel{max-width:480px;margin:0 auto;padding:0 4px 8px}
 .wel .obs{color:#fff;opacity:.75}

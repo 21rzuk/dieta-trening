@@ -28,6 +28,19 @@ Pilnuje tego `tests/start.js`: najwyżej 800 KB kodu przy otwarciu, żadnej rzad
 
 Zmierzone na telefonie spowolnionym 4 razy, z rokiem wpisów (1.51.1, potem ta wersja): otwarcie 0,95 i 0,63 s, przy serwerze odpowiadającym po 5 sekundach 3,4 i 0,6 s, pierwsze „Dodaj” 0,25 i 0,09 s, mikrofon 0,22 i 0,10 s.
 
+## Pierwsze otwarcie w życiu
+
+Nowa osoba nie ma w telefonie nic, więc wszystko idzie z sieci. Dawniej ekran był pusty i szary, dopóki nie doszedł cały kod startu, a części szły w trzech kolejkach, bo przeglądarka dowiadywała się o następnych dopiero z poprzednich. Teraz:
+
+- `index.html` sam rysuje napis powitania (klasa `wst` na `#sheet`). Przyciski zajmują swoje miejsce, ale widać je dopiero, gdy `A.ob` w `ui/app.js` narysuje ten sam ekran naprawdę, więc nie da się stuknąć w coś, co jeszcze nie działa. Kto zmienia powitanie w `A.ob`, zmienia je też tutaj.
+- Gdy telefon nie zna jeszcze żadnej wersji (`by` puste), `index.html` prosi od razu o wszystkie części startu (`modulepreload`). Nowy import przy starcie trzeba dopisać do tej listy, test powie, którego brakuje. Kto już ma Szlif, tej listy nie używa.
+- Po 6 s bez kodu pod napisem pojawia się „Internet jest słaby, jeszcze chwila”.
+- Kto ma tu wpisy albo przyszedł z linkiem „Podaj”, powitania nie widzi. Gdy pamięć strony zniknęła, a wpisy wróciły z bazy telefonu, powitanie samo schodzi.
+
+Pilnuje tego `tests/pierwszy-raz.js`.
+
+Zmierzone na pustym telefonie spowolnionym 4 razy (1.57.0, potem ta wersja), łącze wspólne dla wszystkich plików: 8 Mb/s i 150 ms opóźnienia: przyciski po 1,05 i 0,83 s, 8 Mb/s i 400 ms: 2,05 i 1,35 s, 1,6 Mb/s i 150 ms: 2,7 i 2,6 s. Napis powitania zamiast pustego ekranu: po 0,3–0,6 s.
+
 ## Pierwsze słowo po stuknięciu w mikrofon
 
 Pierwsze zdanie jest najdroższe: trzeba ułożyć listę rzeczy do rozpoznania i spis 38 tysięcy produktów, a przeglądarka dopiero przy pierwszym użyciu układa wzory słów, osobno dla tekstu z polskimi literami i bez nich. Dawniej działo się to wszystko przy pierwszym podyktowanym słowie i ekran stał. Teraz:

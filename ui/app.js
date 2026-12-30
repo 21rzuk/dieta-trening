@@ -86,7 +86,7 @@ let warned=0;
 function warn(){if(warned++)return;setTimeout(()=>toast('Telefon nie zapisuje wpisów. Zrób ich kopię, zanim zamkniesz Szlif',()=>A.backup(),'Zrób kopię'),0)}
 function softRender(){const a=document.activeElement;if(!$('#shade').classList.contains('on')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}
 let booted=0;const prevV=lsGet('fit.verpl')||lsGet('fit.ver'); // numer z poprzedniego uruchomienia. Angielska kopia ma swój w fit.ver: przy wspólnym każda zmiana języka wyglądałaby jak aktualizacja i wypychała prawdziwe kopie „przed aktualizacją”
-const storeReady=startStore({warn,adopted:()=>{if(booted)softRender()},prev:prevV===VER?null:prevV||''}); // w aplikacji natywnej plik jest czytany przed pierwszym rysowaniem
+const storeReady=startStore({warn,adopted:()=>{if(booted){if($('#sheet .zpw')&&!isNew())close();softRender()}},prev:prevV===VER?null:prevV||''}); // w aplikacji natywnej plik jest czytany przed pierwszym rysowaniem
 let lastDay=today();
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){whDrop();flushNow();stopScan();return}
@@ -1940,7 +1940,7 @@ przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Usuń',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Podwój',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}
 });
-tekst();await storeReady;booted=1;closeStale();tab=active()||trainOnly()?'trening':'dieta';render();if(!podStart()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
+tekst();await storeReady;booted=1;if($('#sheet.wst')){$('#sheet').className='';$('#sheet').innerHTML='';$('#shade').classList.remove('on')}closeStale();tab=active()||trainOnly()?'trening':'dieta';render();if(!podStart()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
 if(prevV!==VER)lsSet('fit.verpl',VER);
 (nwOd===VER?Promise.resolve():nowosci()).then(()=>{const z=$('#v [data-a=settings]');if(nwIl()&&z)z.outerHTML=zeb();
   if(prevV!==VER&&S.savedAt&&!$('#toast').classList.contains('on'))nwIl()?toast('Masz teraz Szlif '+VER,()=>A.nowe({}),'Co nowego'):toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')},()=>{});

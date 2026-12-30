@@ -1,7 +1,7 @@
 /* ---------- stos krążków ----------
    Po treningu każda seria spada jako krążek, wielki jak jej ciężar razy powtórzenia, a licznik kilogramów rośnie z każdym uderzeniem. Krążki można łapać i rzucać. */
-import {calm,$,TAU} from './ruch.js?v=1.59.0';
-export const VER='1.59.0'; // porównuje ją ui/app.js (taSama)
+import {calm,$,TAU} from './ruch.js?v=1.60.0';
+export const VER='1.60.0'; // porównuje ją ui/app.js (taSama)
 const kg=x=>String(Math.round(x*100)/100).replace('.',',');
 let st=null; // {id, B: krążki, suma, ...}: podsumowanie rysowane drugi raz (np. „Zabrakło sił”) nie zaczyna spadania od nowa
 export function stos(id,serie){ // serie: [{w, r, rek}] w kolejności treningu

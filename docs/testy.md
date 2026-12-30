@@ -31,7 +31,7 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 | Posiłek ze zdania | `zdanie`, `zdanie-kcal`, `wartosci`, `bez-przecinkow`, `litery`, `nazwa`, `zdrobnienia`, `slysze`, `na-oko`, `sklad`, `niedojedzone`, `notka`, `notatki`, `roznica`, `poprawka`, `poprawki-listy`, `sprawdz`, `menu`, `napoje`, `tluszcz`, `moje-miary`, `dania-z`, `dzien-zdaniem`, `dzien-lista`, `przyklady`, `samo-kcal`, `jak-zwykle`; do tego dwie próby `zdania.mjs` i `przecinki.mjs` niżej |
 | Garnek, przepis, resztki | `kuchnia`, `kuchnia-app`, `czesc`, `domowe-dni`, `przepis` |
 | Baza produktów, szukanie, porcje | `szukaj`, `spis`, `literowki`, `porcje`, `miejsca`, `zgadnij`, `wartosci`, `kesy` |
-| Lista dnia, „Dodaj”, propozycje posiłku | `szablony`, `sztuki`, `poprawki`, `dopisz`, `posilek-tytul`, `pora-obiadu`, `drugie-sniadanie`, `lodowka`, `zakupy`, `stol`, `piec`, `przesun` |
+| Lista dnia, „Dodaj”, propozycje posiłku | `szablony`, `sztuki`, `poprawki`, `dopisz`, `posilek-tytul`, `pora-obiadu`, `drugie-sniadanie`, `lodowka`, `zakupy`, `stol`, `piec`, `przesun`, `na-dzis` (powrót rano i po godzinie, arkusz otwarty na noc) |
 | Zdjęcia, paragon, kody | `paragon`, `paragon-zdjecie`, `zamowienie`, `etykieta`, `oko`, `podaj` |
 | „Dzień z telefonu” | `slad`, `reguly`, `slady-app` |
 | Cel kalorii, waga, tydzień | `cele`, `cel-wpisy`, `powitanie`, `trend`, `waga-palcem`, `tydzien`, `dlaczego`, `na-pewno` |
@@ -115,7 +115,7 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 
 `tests/klawiatura.js` udaje klawiaturę iPhone'a, która zakrywa dół strony (podmieniony `visualViewport`), i w jedenastu arkuszach z polami, na dużym i małym iPhonie, sprawdza, że pole z kursorem i przycisk zapisu są nad nią, pole szukania nie skacze przy pisaniu, a po schowaniu klawiatury arkusz wraca na miejsce. Sprawdza też, że palec na arkuszu nie przewija strony pod spodem. Prawdziwej klawiatury żaden test nie widzi.
 
-`tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, ciche wejście nowej wersji przy następnym powrocie, pasek „Odśwież” dopiero po nieudanym odświeżeniu, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
+`tests/aktualizacja.js` ma własny serwer (port 8131), który podaje te same pliki z numerem 9.9.9 jako nową wersję: samoczynne odświeżenie po powrocie z tła, brak przerywania treningu i pisania, pasek „Odśwież”, wpisy bajt w bajt te same, kopię sprzed aktualizacji z przywróceniem, niepełne pobranie, brak pętli i otwieranie bez sieci.
 Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięciu sekundach, a otwarta stara strona dalej wczytuje własne części.
 
 `tests/start.js` pilnuje szybkiego startu ([start.md](start.md)): najwyżej 800 KB kodu przy otwarciu, rzadkie części dopiero po stuknięciu, pierwsze użycie każdej z nich bez internetu i komunikat, gdy części nie da się wczytać.

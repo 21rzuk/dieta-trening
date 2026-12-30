@@ -39,7 +39,7 @@ Nowa osoba nie ma w telefonie nic, więc wszystko idzie z sieci. Dawniej ekran b
 - `index.html` sam rysuje napis powitania (klasa `wst` na `#sheet`). Przyciski zajmują swoje miejsce, ale widać je dopiero, gdy `A.ob` w `ui/app.js` narysuje ten sam ekran naprawdę, więc nie da się stuknąć w coś, co jeszcze nie działa. Kto zmienia powitanie w `A.ob`, zmienia je też tutaj.
 - Gdy telefon nie zna jeszcze żadnej wersji (`by` puste), `index.html` prosi od razu o wszystkie części startu (`modulepreload`). Nowy import przy starcie trzeba dopisać do tej listy, test powie, którego brakuje. Kto już ma Szlif, tej listy nie używa.
 - Po 6 s bez kodu pod napisem pojawia się „Internet jest słaby, jeszcze chwila”.
-- Jeden urwany plik, na przykład gdy telefon przechodzi z Wi-Fi na LTE, kładzie cały start, a przeglądarka sama go nie ponawia. Do 1.57.0 zostawał wtedy pusty ekran, aż ktoś odświeżył stronę. Teraz `index.html` czeka, aż serwer odpowie, i wczytuje stronę jeszcze raz, najwyżej 6 razy (`sessionStorage.szPon`). Dotyczy to też telefonu, który ma już tę samą wersję, a stracił jej kopię w pamięci. Przy aktualizacji dalej otwiera się poprzednia wersja.
+- Jeden urwany plik, na przykład gdy telefon przechodzi z Wi-Fi na LTE, kładzie cały start, a przeglądarka sama go nie ponawia. Do 1.57.0 zostawał wtedy pusty ekran, aż ktoś odświeżył stronę. Teraz `index.html` czeka, aż serwer odpowie, pobiera wszystkie części jeszcze raz (`fetch` z `cache: 'reload'`, co doszło w całości, o to już nie prosi) i dopiero wtedy wczytuje stronę od nowa, najwyżej 6 razy (`sessionStorage.szPon`). Samo wczytanie strony od nowa w Safari nic nie daje: przeglądarka pamięta porażkę pliku i więcej o niego nie pyta. Tak było w 1.58.0 i 1.59.0, wyszło w symulatorze iPhone'a. Dotyczy to też telefonu, który ma już tę samą wersję, a stracił jej kopię w pamięci. Przy aktualizacji dalej otwiera się poprzednia wersja.
 - Kto ma tu wpisy albo przyszedł z linkiem „Podaj”, powitania nie widzi. Gdy pamięć strony zniknęła, a wpisy wróciły z bazy telefonu, powitanie samo schodzi.
 
 Pilnuje tego `tests/pierwszy-raz.js`.
@@ -65,7 +65,7 @@ Strona i kod idą zawsze z pamięci telefonu, bez pytania serwera. Nowa wersja d
 
 1. Przeglądarka pobiera nowy `sw.js`, a on komplet plików. Gdy czegoś brakuje, zostaje poprzednia wersja i następna próba.
 2. Aplikacja sprawdza numer po otwarciu i po powrocie na ekran (`upCheck` w `ui/app.js`).
-3. Gdy nikt jeszcze niczego nie dotknął, strona odświeża się sama. W trakcie treningu, pisania, z otwartym arkuszem i po dotknięciu ekranu czeka po cichu i wchodzi przy następnym powrocie do Szlifu. Pasek „Nowa wersja gotowa” z „Odśwież” pokazuje się tylko wtedy, gdy samo odświeżenie raz nic nie dało.
+3. Gdy nikt jeszcze niczego nie dotknął, strona odświeża się sama. W trakcie treningu, pisania albo z otwartym arkuszem czeka, a na dole jest „Odśwież”.
 
 Po wydaniu wersji pierwsze otwarcie pokazuje więc przez chwilę poprzednią.
 

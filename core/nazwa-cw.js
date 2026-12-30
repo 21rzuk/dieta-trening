@@ -1,6 +1,6 @@
 /* Nazwa ćwiczenia z tego, co ktoś napisał albo powiedział: „siady”, „rdl”, „ława wąsko”. Osobno od „Nowego planu” (plan-zdanie.js), bo potrzebna jest też przy otwarciu. Bez DOM. */
-import {nz} from './util.js?v=1.59.0';
-import {CW} from './cwiczenia.js?v=1.59.0';
+import {nz} from './util.js?v=1.60.0';
+import {CW} from './cwiczenia.js?v=1.60.0';
 /* ---------- nazwa ćwiczenia ---------- */
 export const HAN=/hantl|hantel|hanlt|sztangiel|\bdb\b|dumbbel/,SZT=/sztang(?!iel)|gryf|barbell|laman|\bez\b/,WYC=/wyciag|\blin(k|a|e|y|ie)|\bbram|cable|kabl|sznur/,MAS=/maszyn|machine|atlas|smith|hammer strength/,SKO=/skos|incline|dodatni/;
 export const N={lawa:'Wyciskanie sztangi na ławce',lawaH:'Wyciskanie hantli na ławce',skos:'Wyciskanie sztangi na skosie',skosH:'Wyciskanie hantli na skosie',dipy:'Pompki na poręczach',brama:'Rozpiętki na bramie',motyl:'Rozpiętki na maszynie',ohp:'Wyciskanie żołnierskie (OHP)',ohpH:'Wyciskanie hantli siedząc',arnold:'Wyciskanie Arnolda',land:'Landmine press',wzn:'Wznosy bokiem',wznW:'Wznosy bokiem na wyciągu',face:'Face pull',tyl:'Odwrotne rozpiętki na wyciągu',

@@ -2,7 +2,7 @@
    Warunek to coś, co telefon wie bez pytania (trening, weekend, płatność w danym miejscu), a skutek to rzecz, której telefon nie widzi, bo jest z domowej szafki.
    Reguła powstaje dopiero, gdy rzecz była w co najmniej 80% dni z warunkiem (i w co najmniej 5 takich dniach), a w pozostałych najwyżej w 25%. Rzecz jedzona codziennie to nie reguła: podsuwa ją karta posiłku.
    Reguła zawsze jest propozycją do stuknięcia, a nie wpisem. */
-import {nz,pd,shift} from './util.js?v=1.59.0';
+import {nz,pd,shift} from './util.js?v=1.60.0';
 const MIN=5,TAK=.8,INNE=.25,OKNO=56;
 export const warunki=(k,{trening,miejsca={}})=>{const W=[],d=pd(k).getDay();if(trening(k))W.push(['trening','W dzień treningu']);if(d===0||d===6)W.push(['weekend','W weekend']);for(const m of miejsca[k]||[])W.push(['m:'+m.kl,'Gdy płacisz w: '+m.nazwa]);return W};
 /* reguly(dziś, dni, ctx): [{w: klucz, opis, it: rzecz z ostatniego razu, m, tak, z}] dla warunków spełnionych dziś, bez rzeczy już wpisanych; najpewniejsze pierwsze, najwyżej dwie. */

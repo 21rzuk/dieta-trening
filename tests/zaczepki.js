@@ -1,4 +1,4 @@
-// Zaczepki: co Szlif wysuwa sam, bez prośby. Na pulpicie Diety staje z przodu najwyżej jedna rzecz dziennie, pominięta wraca po trzech dniach i nie zasłania następnych; po aktualizacji cisza,
+// Zaczepki: co Szlif wysuwa sam, bez prośby. Na pulpicie Diety staje z przodu najwyżej jedna rzecz dziennie, pominięta wraca po trzech dniach i nie zasłania następnych; po aktualizacji sam numer,
 // gdy nie ma czego pokazać; w treningu jedna podpowiedź obsługi naraz i tylko w trzech pierwszych. Dziesięć wieczorów z rzędu tej samej osoby, dane wymyślone, kalendarz podstawiony.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/zaczepki.js [light|dark]
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
@@ -40,8 +40,8 @@ const KOL=['basen','kopia','cel','zak'];
 {const zm=s=>{s.days={};s.workouts={};for(let i=1;i<9;i++){const d=shift(Z,-2*i);s.workouts['w'+i]={id:'w'+i,u:1,name:'Góra',date:d,start:ms(d),end:ms(d)+36e5,ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'60',r:'8',done:true,t:ms(d)+6e4}]}]}}},{c,otworz}=await telefon(dane({zm})),L=[];
  for(let i=0;i<4;i++){const p=await otworz(shift(Z,i));L.push(await p.locator('#v .card.nag').count());await p.close()}ok(L.join()==='1,0,0,1','karta o kopii na Treningu: pierwszy i czwarty dzień, nie codziennie ('+L.join()+')');await c.close()}
 
-// aktualizacja bez nowości: ani słowa
-{const{c,otworz}=await telefon(dane(),{'fit.verpl':'1.50.0','fit.nowe':VER}),p=await otworz(Z,9);await p.clock.runFor(1500);ok(!await p.locator('#toast.on').count()&&await p.locator('#upd').isHidden(),'nowa wersja bez nowości: bez komunikatu i bez paska');await c.close()}
+// aktualizacja bez nowości: numer i „Wpisy są na miejscu”, niczego nie chce
+{const{c,otworz}=await telefon(dane(),{'fit.verpl':'1.50.0','fit.nowe':VER}),p=await otworz(Z,9);await p.clock.runFor(1500);ok(/Wpisy są na miejscu/.test(await p.locator('#toast').textContent())&&await p.locator('#toast button').isHidden()&&await p.locator('#upd').isHidden(),'nowa wersja bez nowości: sam numer, bez przycisku i bez paska');await c.close()}
 
 // podpowiedzi obsługi w treningu: jedna naraz, a po trzech treningach żadna
 {const L='Wyciskanie sztangi na ławce',tr=n=>s=>{s.workouts={};for(let i=1;i<=n;i++){const d=shift(Z,-3*i);s.workouts['w'+i]={id:'w'+i,u:1,name:'Góra',date:d,start:ms(d),end:ms(d)+36e5,ex:[{name:L,sets:[1,2,3].map(j=>({w:'60',r:'8',done:true,t:ms(d)+j*2e5}))}]}}

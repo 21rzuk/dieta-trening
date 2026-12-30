@@ -33,13 +33,12 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
   const resume=p=>p.evaluate(()=>{const n=Date.now;const o=(window.__skok=(window.__skok||0)+7e5);if(!window.__now)window.__now=n;Date.now=()=>window.__now.call(Date)+o;
     const h=v=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>v});document.dispatchEvent(new Event('visibilitychange'))};h(true);h(false)}).catch(()=>{});
   const cached=(p,v)=>p.evaluate(async v=>{const k=(await(await caches.open('dieta-trening-v2')).keys()).map(x=>new URL(x.url)),m=k.filter(u=>/\/(ui|core|platform)\//.test(u.pathname)).map(u=>u.search).filter(x=>!v||x==='?v='+v);const t=await(await caches.match('./')).text();return{n:m.length,v:[...new Set(m)].join(','),page:(t.match(/app\.js\?v=([\d.]+)/)||[])[1]}},v);
-  const gotowa=async p=>{await p.waitForFunction(async v=>{const r=await caches.match('./');return r&&(await r.text()).includes('?v='+v)},NEXT,{timeout:20000}).catch(()=>{});await p.waitForTimeout(900)}; // nowa wersja jest w całości w pamięci telefonu
   const NMOD=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8').match(/const MODS = \[([^\]]*)\]/)[1].match(/'/g).length/2;
 
   // 1. nic nowego: w O aplikacji „To najnowsza wersja”
   {const{c,p}=await open(seed());
     let q=await cached(p);ok(q.n===NMOD&&q.v==='?v='+VER&&q.page===VER,'w pamięci komplet '+VER+' ('+q.n+' modułów i strona)');
-    ok(!await p.locator('#toast.on').count(),'pierwsze uruchomienie, nic nowego do pokazania: bez komunikatu');
+    ok(/Masz teraz Szlif/.test(await p.locator('#toast').textContent()),'pierwsze uruchomienie tej wersji: krótki komunikat z numerem');
     await p.locator('[data-a=settings]').first().click();ok(/najnowsza/.test(await p.locator('[data-a=settings][data-s=info]').textContent()),'Ustawienia: przy O aplikacji „najnowsza”');
     await p.locator('[data-a=settings][data-s=info]').click();
     await p.waitForFunction(()=>/To najnowsza wersja, sprawdzone o \d+:\d\d/.test(document.querySelector('#verc').textContent),null,{timeout:5000}).catch(()=>{});
@@ -50,7 +49,7 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
     q=await cached(p,NEXT);ok(q.n===NMOD&&q.page===NEXT,'przed odświeżeniem w pamięci jest już komplet '+NEXT+' ('+q.n+' modułów i strona)');
     const s0=await state(p);await p.locator('#verc [data-a=upNow]').click();await p.waitForTimeout(1500);
     ok(await ver(p)===NEXT&&await state(p)===s0,'„Odśwież teraz”: działa '+NEXT+', wpisy bez zmian');
-    ok(!await p.locator('#toast.on').count(),'po aktualizacji bez nowości cisza, numer jest w O aplikacji');
+    ok((await p.locator('#toast').textContent()).includes('Masz teraz Szlif '+NEXT),'po aktualizacji komunikat z numerem wersji');
     // kopia sprzed aktualizacji i jej przywrócenie
     await p.locator('[data-a=settings]').first().click();await p.locator('[data-a=settings][data-s=dane]').click();await p.waitForSelector('#prv [data-a=prvAsk]',{timeout:5000}).catch(()=>{});
     ok((await p.locator('#prv').textContent()).includes('wersja '+VER)&&/1 dzień z wpisami, 1 trening/.test(await p.locator('#prv').textContent()),'Dane: kopia sprzed aktualizacji z numerem wersji i liczbą wpisów');
@@ -69,18 +68,18 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
     await stop();await p.reload().catch(()=>{});await p.waitForSelector('text=Skyr naturalny',{timeout:15000}).catch(()=>{});
     ok(await ver(p).catch(()=>'')===NEXT&&await p.locator('text=Skyr naturalny').count()>0,'bez sieci otwiera się '+NEXT+' z wpisami');await start();await c.close()}
 
-  // 3. trwa trening: ani odświeżenia, ani paska; po zakończeniu też cisza, a nowa wersja wchodzi przy następnym powrocie
+  // 3. trwa trening: ani odświeżenia, ani paska; po zakończeniu pasek, a „Odśwież” zapisuje wszystko
   {const{c,p}=await open(seed(run()));next=1;const n0=nav;await resume(p);await p.waitForFunction(async v=>{const r=await caches.match('./');return r&&(await r.text()).includes('?v='+v)},NEXT,{timeout:20000});await p.waitForTimeout(1500);
     ok(nav===n0&&await ver(p)===VER&&await p.locator('#upd').isHidden()&&await p.locator('.sk').count()>1,'w trakcie treningu nic się nie odświeża i nie ma paska');
     await p.locator('[data-a=tick]').click();await p.waitForTimeout(200);await p.locator('[data-a=finish]').first().click();await p.waitForTimeout(400);
     const cl=p.locator('#sheet [data-a=close]');if(await cl.count())await cl.first().click();await p.waitForTimeout(200);
-    ok(await p.locator('#upd').isHidden()&&nav===n0,'po zakończeniu dalej cicho: bez paska i bez odświeżenia');
-    await resume(p);await p.waitForTimeout(1800);
-    ok(await ver(p)===NEXT&&await p.evaluate(()=>{const w=JSON.parse(localStorage.getItem('fit.v1')).workouts.w1;return!!w.end&&w.ex[0].sets.length===2}),'następny powrót: '+NEXT+', trening zapisany z obiema seriami');await c.close()}
+    ok(await p.locator('#upd').isVisible()&&nav===n0,'po zakończeniu pasek „Nowa wersja gotowa”');
+    await p.locator('#upd [data-a=upNow]').click();await p.waitForTimeout(1500);
+    ok(await ver(p)===NEXT&&await p.evaluate(()=>{const w=JSON.parse(localStorage.getItem('fit.v1')).workouts.w1;return!!w.end&&w.ex[0].sets.length===2}),'„Odśwież” z paska: '+NEXT+', trening zapisany z obiema seriami');await c.close()}
 
-  // 4. ktoś już dotyka ekranu: ani odświeżenia, ani paska; nowa wersja wchodzi przy następnym powrocie
-  {const{c,p}=await open(seed());next=1;const n0=nav;await resume(p);await p.mouse.click(200,400);await gotowa(p);
-    ok(nav===n0&&await ver(p)===VER&&await p.locator('#upd').isHidden(),'po dotknięciu ekranu nic się nie odświeża i nic nie zaczepia');await resume(p);await p.waitForTimeout(1800);ok(nav===n0+1&&await ver(p)===NEXT,'a następny powrót otwiera '+NEXT);await c.close()}
+  // 4. ktoś już dotyka ekranu: pasek zamiast odświeżenia
+  {const{c,p}=await open(seed());next=1;const n0=nav;await resume(p);await p.mouse.click(200,400);await p.waitForSelector('#upd:not([hidden])',{timeout:20000}).catch(()=>{});
+    ok(nav===n0&&await p.locator('#upd').isVisible(),'po dotknięciu ekranu pasek zamiast samoczynnego odświeżenia');await c.close()}
 
   // 5. nowa wersja nie pobiera się w całości: zostaje komplet starej, także bez sieci
   {const{c,p}=await open(seed());next=1;broken=/core\/foods\.js/;await resume(p);await p.waitForTimeout(5000);
@@ -92,8 +91,7 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
   {const{c,p}=await open(seed());next=1;await p.route('**/*',r=>r.continue());const n0=nav;
     await p.evaluate(()=>{const f=window.fetch;window.fetch=(u,o)=>String(u).startsWith('./?u=')?Promise.resolve(new Response('<script src="ui/app.js?v=9.9.10">')):f(u,o)});
     await p.evaluate(()=>{const g=caches.match.bind(caches);caches.match=async u=>u==='./'?new Response('<script src="ui/app.js?v=9.9.10">'):g(u)});next=0;await resume(p);await p.waitForTimeout(3000);
-    ok(nav===n0+1&&await ver(p)===VER,'nieudane odświeżenie: jedna próba, bez pętli ('+(nav-n0)+')');
-    await p.evaluate(()=>{const f=window.fetch;window.fetch=(u,o)=>String(u).startsWith('./?u=')?Promise.resolve(new Response('<script src="ui/app.js?v=9.9.10">')):f(u,o);const g=caches.match.bind(caches);caches.match=async u=>u==='./'?new Response('<script src="ui/app.js?v=9.9.10">'):g(u)});await resume(p);await p.waitForSelector('#upd:not([hidden])',{timeout:9000}).catch(()=>{});ok(await p.locator('#upd').isVisible()&&nav===n0+1,'dopiero wtedy stoi pasek „Nowa wersja gotowa” z „Odśwież”');await c.close()}
+    ok(nav===n0+1&&await ver(p)===VER,'nieudane odświeżenie: jedna próba, bez pętli ('+(nav-n0)+')');await c.close()}
 
   // 7. bez internetu przy sprawdzaniu: aplikacja działa dalej, w karcie jest o tym zdanie
   {const{c,p}=await open(seed());await stop();await p.locator('[data-a=settings]').first().click();await p.locator('[data-a=settings][data-s=info]').click();await p.locator('[data-a=upCheckNow]').click();await p.waitForTimeout(600);
@@ -101,13 +99,13 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
 
   // 8. stara strona, której nikt nie odświeżył, doczytuje zdania ze swojej wersji, choć na serwerze i w pamięci jest już nowa
   const zdanie=async p=>{if(!await p.locator('.pls [data-a=add]').count())await p.locator('.plb [data-k=m1]').click();await p.locator('.pls [data-a=add]').click();await p.locator('#q').fill('dwa jajka i chleb')},obce=(p,v)=>p.evaluate(v=>performance.getEntriesByType('resource').map(x=>x.name).filter(n=>/\/(ui|core|platform)\//.test(n)&&n.includes('?v='+v)).length,v);
-  {const{c,p}=await open(seed());next=1;const n0=nav;await resume(p);await p.keyboard.press('Shift');await gotowa(p);await zdanie(p);await p.waitForSelector('#zdl .row',{timeout:9000}).catch(()=>{});
+  {const{c,p}=await open(seed());next=1;const n0=nav;await resume(p);await p.keyboard.press('Shift');await p.waitForSelector('#upd:not([hidden])',{timeout:20000}).catch(()=>{});await zdanie(p);await p.waitForSelector('#zdl .row',{timeout:9000}).catch(()=>{});
     ok(nav===n0&&await p.locator('#zdl .row').count()===2&&await obce(p,NEXT)===0,'stara strona po pobraniu nowej wersji: „dwa jajka i chleb” działa, z kodu '+VER+', ani jednego pliku z '+NEXT);
     // następna wersja: moduły sprzed dwóch wersji znikają z pamięci
-    await p.locator('#sheet [data-a=close]').click();await p.waitForTimeout(300);await p.locator('[data-a=settings]').first().click();await p.locator('[data-a=settings][data-s=info]').click();next='9.9.10';await p.locator('#verc [data-a=upNow]').click();await p.waitForTimeout(1500);ok(await ver(p)===NEXT,'„Odśwież teraz” w O aplikacji: '+NEXT);
+    next='9.9.10';await p.locator('#sheet [data-a=close]').click();await p.locator('#upd [data-a=upNow]').click();await p.waitForTimeout(1500);ok(await ver(p)===NEXT,'„Odśwież” z paska: '+NEXT);
     await resume(p);await p.waitForFunction(()=>document.querySelector('script[type=module]').getAttribute('src').endsWith('9.9.10'),null,{timeout:20000}).catch(()=>{});await p.waitForTimeout(800);const w=await cached(p);ok(await ver(p)==='9.9.10'&&!w.v.includes(VER)&&w.n===2*NMOD,'po dwóch wersjach z pamięci znika najstarsza ('+w.v+')');await c.close()}
   // 9. części tej wersji już nie ma ani w pamięci, ani na serwerze: zamiast mieszać wersje, prośba o odświeżenie
-  {const{c,p}=await open(seed());next=1;await resume(p);await p.keyboard.press('Shift');await gotowa(p);await p.evaluate(async v=>{const c=await caches.open('dieta-trening-v2');for(const k of await c.keys())if(k.url.includes('?v='+v))await c.delete(k)},VER);
+  {const{c,p}=await open(seed());next=1;await resume(p);await p.keyboard.press('Shift');await p.waitForSelector('#upd:not([hidden])',{timeout:20000}).catch(()=>{});await p.evaluate(async v=>{const c=await caches.open('dieta-trening-v2');for(const k of await c.keys())if(k.url.includes('?v='+v))await c.delete(k)},VER);
     await zdanie(p);await p.waitForFunction(()=>/Jest nowa wersja/.test(document.querySelector('#toast').textContent),null,{timeout:9000}).catch(()=>{});const t=await p.locator('#toast').textContent();ok(/Jest nowa wersja/.test(t)&&/Odśwież/.test(t)&&await obce(p,NEXT)===0,'brak części starej wersji: „Jest nowa wersja, Odśwież”, a nowy kod nie miesza się ze starym');
     await p.locator('#toast button').click();await p.waitForTimeout(1500);ok(await ver(p)===NEXT&&await p.locator('text=Skyr naturalny').count()>0,'„Odśwież” otwiera '+NEXT+' z wpisami');await c.close()}
   // 10. słaby zasięg: serwer odpowiada po 5 s, a strona i tak jest od razu

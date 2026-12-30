@@ -1,131 +1,18 @@
 Command line invocation:
     /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Pilot.xcodeproj -scheme Pilot -destination id=84580152-07FE-46A4-9F6A-F9B165C1FE69 -derivedDataPath /tmp/dd
 
-2026-12-29 23:36:29.582 xcodebuild[6674:28493]  iOSSimulator: 84580152-07FE-46A4-9F6A-F9B165C1FE69: Failed to launch app with identifier: pl.szlif.test.UITests.xctrunner and options: {
-    "activate_suspended" = 1;
-    arguments =     (
-    );
-    environment =     {
-        "APP_DISTRIBUTOR_ID_OVERRIDE" = "com.apple.AppStore";
-        "CA_ASSERT_MAIN_THREAD_TRANSACTIONS" = 0;
-        "CA_DEBUG_TRANSACTIONS" = 0;
-        "DYLD_FRAMEWORK_PATH" = "/tmp/dd/Build/Products/Debug-iphonesimulator:/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks:/tmp/dd/Build/Products/Debug-iphonesimulator:/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks";
-        "DYLD_INSERT_LIBRARIES" = "/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib:/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib";
-        "DYLD_LIBRARY_PATH" = "/tmp/dd/Build/Products/Debug-iphonesimulator:/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib:/tmp/dd/Build/Products/Debug-iphonesimulator:/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib";
-        "LLVM_PROFILE_FILE" = "/dev/null";
-        "MTC_CRASH_ON_REPORT" = 1;
-        NSUnbufferedIO = YES;
-        "OS_ACTIVITY_DT_MODE" = YES;
-        "RUN_DESTINATION_DEVICE_NAME" = "iPhone 17 Pro";
-        "RUN_DESTINATION_DEVICE_PLATFORM_IDENTIFIER" = "com.apple.platform.iphonesimulator";
-        "RUN_DESTINATION_DEVICE_UDID" = "84580152-07FE-46A4-9F6A-F9B165C1FE69";
-        "SQLITE_ENABLE_THREAD_ASSERTIONS" = 1;
-        TERM = dumb;
-        "XCODE_SCHEME_NAME" = Pilot;
-        XCTestBundlePath = "PlugIns/UITests.xctest";
-        XCTestConfigurationFilePath = "";
-        XCTestSessionIdentifier = "FBFFB6B0-00AF-44C2-962D-6C7D46E5A2B2";
-        "__XCODE_BUILT_PRODUCTS_DIR_PATHS" = "/tmp/dd/Build/Products/Debug-iphonesimulator";
-        "__XPC_DYLD_FRAMEWORK_PATH" = "/tmp/dd/Build/Products/Debug-iphonesimulator:/tmp/dd/Build/Products/Debug-iphonesimulator";
-        "__XPC_DYLD_LIBRARY_PATH" = "/tmp/dd/Build/Products/Debug-iphonesimulator:/tmp/dd/Build/Products/Debug-iphonesimulator";
-        "__XPC_LLVM_PROFILE_FILE" = "/dev/null";
-    };
-    stderr = "/dev/ttys000";
-    stdout = "/dev/ttys000";
-    "terminate_running_process" = 1;
-    "wait_for_debugger" = 1;
-} (error = Error Domain=FBSOpenApplicationServiceErrorDomain Code=1 "Simulator device failed to launch pl.szlif.test.UITests.xctrunner." UserInfo={NSLocalizedDescription=Simulator device failed to launch pl.szlif.test.UITests.xctrunner., NSUnderlyingError=0x600003694900 {Error Domain=FBSOpenApplicationServiceErrorDomain Code=1 "The request to open "pl.szlif.test.UITests.xctrunner" failed." UserInfo={BSErrorCodeDescription=RequestDenied, NSLocalizedDescription=The request to open "pl.szlif.test.UITests.xctrunner" failed., NSUnderlyingError=0x6000036940c0 {Error Domain=FBSOpenApplicationErrorDomain Code=4 "Unknown application display identifier pl.szlif.test.UITests.xctrunner." UserInfo={BSErrorCodeDescription=NotFound, NSLocalizedFailureReason=Unknown application display identifier pl.szlif.test.UITests.xctrunner.}}, FBSOpenApplicationRequestID=0x2297, NSLocalizedFailureReason=The request was denied by service delegate (SBMainWorkspace) for reason: NotFound ("Unknown application display identifier pl.szlif.test.UITests.xctrunner").}}, NSLocalizedFailureReason=The request was denied by service delegate (SBMainWorkspace) for reason: NotFound ("Unknown application display identifier pl.szlif.test.UITests.xctrunner")., FBSOpenApplicationRequestID=0x2297, SimCallingSelector=launchApplicationWithID:options:pid:error:, BSErrorCodeDescription=RequestDenied})
-2026-12-29 23:36:30.026 xcodebuild[6674:25626] [MT] IDELaunchReport: db41b77867983e80:db41b77867983e80: Finished with error: Simulator device failed to launch pl.szlif.test.UITests.xctrunner.
-Domain: FBSOpenApplicationServiceErrorDomain
-Code: 1
-Failure Reason: The request was denied by service delegate (SBMainWorkspace) for reason: NotFound ("Unknown application display identifier pl.szlif.test.UITests.xctrunner").
-User Info: {
-    BSErrorCodeDescription = RequestDenied;
-    DVTErrorCreationDateKey = "2026-12-29 23:36:29 +0000";
-    FBSOpenApplicationRequestID = 0x2297;
-    IDERunOperationFailingWorker = IDELaunchiPhoneSimulatorLauncher;
-    SimCallingSelector = "launchApplicationWithID:options:pid:error:";
-}
---
-The request to open "pl.szlif.test.UITests.xctrunner" failed.
-Domain: FBSOpenApplicationServiceErrorDomain
-Code: 1
-Failure Reason: The request was denied by service delegate (SBMainWorkspace) for reason: NotFound ("Unknown application display identifier pl.szlif.test.UITests.xctrunner").
-User Info: {
-    BSErrorCodeDescription = RequestDenied;
-    FBSOpenApplicationRequestID = 0x2297;
-}
---
-The operation couldn’t be completed. Unknown application display identifier pl.szlif.test.UITests.xctrunner.
-Domain: FBSOpenApplicationErrorDomain
-Code: 4
-Failure Reason: Unknown application display identifier pl.szlif.test.UITests.xctrunner.
-User Info: {
-    BSErrorCodeDescription = NotFound;
-}
---
-
-2026-12-29 23:36:30.039 xcodebuild[6674:25626] [MT] IDELaunchReport: db41b77867983e80:db41b77867983e80: com.apple.dt.IDERunOperationWorkerFinished {
-    "device_identifier" = "84580152-07FE-46A4-9F6A-F9B165C1FE69";
-    "device_model" = "iPhone18,1";
-    "device_osBuild" = "26.2 (23C54)";
-    "device_platform" = "com.apple.platform.iphonesimulator";
-    "device_thinningType" = "iPhone18,1";
-    "dvt_coredevice_version" = "506.7";
-    "dvt_coresimulator_version" = "1051.17.8";
-    "dvt_mobiledevice_version" = "1818.13.1";
-    "launchSession_schemeCommand" = Test;
-    "launchSession_state" = 1;
-    "launchSession_targetArch" = "x86_64";
-    "operation_duration_ms" = 67902;
-    "operation_errorCode" = 1;
-    "operation_errorDomain" = FBSOpenApplicationServiceErrorDomain;
-    "operation_errorWorker" = IDELaunchiPhoneSimulatorLauncher;
-    "operation_name" = IDERunOperationWorkerGroup;
-    "param_debugger_attachToExtensions" = 0;
-    "param_debugger_attachToXPC" = 0;
-    "param_debugger_type" = 1;
-    "param_destination_isProxy" = 0;
-    "param_destination_platform" = "com.apple.platform.iphonesimulator";
-    "param_diag_113575882_enable" = 0;
-    "param_diag_MainThreadChecker_stopOnIssue" = 0;
-    "param_diag_MallocStackLogging_enableDuringAttach" = 0;
-    "param_diag_MallocStackLogging_enableForXPC" = 0;
-    "param_diag_allowLocationSimulation" = 1;
-    "param_diag_checker_tpc_enable" = 0;
-    "param_diag_gpu_frameCapture_enable" = 3;
-    "param_diag_gpu_shaderValidation_enable" = 0;
-    "param_diag_gpu_validation_enable" = 1;
-    "param_diag_guardMalloc_enable" = 0;
-    "param_diag_memoryGraphOnResourceException" = 0;
-    "param_diag_mtc_enable" = 0;
-    "param_diag_queueDebugging_enable" = 1;
-    "param_diag_runtimeProfile_generate" = 0;
-    "param_diag_sanitizer_asan_enable" = 0;
-    "param_diag_sanitizer_tsan_enable" = 0;
-    "param_diag_sanitizer_tsan_stopOnIssue" = 0;
-    "param_diag_sanitizer_ubsan_enable" = 0;
-    "param_diag_sanitizer_ubsan_stopOnIssue" = 0;
-    "param_diag_showNonLocalizedStrings" = 0;
-    "param_diag_viewDebugging_enabled" = 0;
-    "param_diag_viewDebugging_insertDylibOnLaunch" = 0;
-    "param_install_style" = 2;
-    "param_launcher_UID" = 2;
-    "param_launcher_allowDeviceSensorReplayData" = 0;
-    "param_launcher_kind" = 0;
-    "param_launcher_style" = 0;
-    "param_launcher_substyle" = 64;
-    "param_runnable_appExtensionHostRunMode" = 0;
-    "param_runnable_productType" = "com.apple.product-type.application";
-    "param_structuredConsoleMode" = 0;
-    "param_testing_launchedForTesting" = 1;
-    "param_testing_suppressSimulatorApp" = 1;
-    "param_testing_usingCLI" = 0;
-    "sdk_canonicalName" = "iphonesimulator18.5";
-    "sdk_osVersion" = "18.5";
-    "sdk_variant" = iphonesimulator;
-}
-
-
-*** If you believe this error represents a bug, please attach the result bundle at /tmp/dd/Logs/Test/Test-Pilot-2026.12.29_23-35-02-+0000.xcresult
-
+2026-12-29 23:41:14.116818+0000 UITests-Runner[17112:54746] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-29 23:41:14.145710+0000 UITests-Runner[17112:54746] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-29 23:42:13.756.
+Test Suite 'UITests.xctest' started at 2026-12-29 23:42:13.763.
+Test Suite 'Pilot' started at 2026-12-29 23:42:13.768.
+Test Case '-[UITests.Pilot testPilot]' started.
+    t =     0.02s Start Test at 2026-12-29 23:42:13.809
+    t =     0.93s Set Up
+    t =     0.94s Open pl.szlif.test.Host
+    t =     0.94s     Launch pl.szlif.test.Host
+    t =    23.37s         Setting up automation session
+    t =    28.75s         Wait for pl.szlif.test.Host to idle
+    t =  1312.82s Pressing Home button
+    t =  1602.19s Pressing Home button

@@ -1,4 +1,4 @@
-// Przykład w pustym polu mówienia (PRZ w ui/app.js): każdy rozpoznaje się od razu i bez „sprawdź”, znika z pierwszym słowem, po zapisie jest następny, a po trzech żadnego.
+// Przykład w pustym polu mówienia (PRZ w ui/app.js): każdy rozpoznaje się od razu i bez „sprawdź”, znika z pierwszym słowem, po zapisie jest następny, a po trzech żadnego. Kto ma plan z ciężarami, najpierw widzi „jak w planie, tylko…” na własnym ćwiczeniu.
 // node tests/przyklady.js [light|dark], serwer na 8123. Dane wymyślone.
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';let fails=0;const ok=(c,t)=>{console.log((c?'ok   ':'FAIL ')+t);if(!c)fails++};
@@ -19,6 +19,7 @@ for(const[w,h]of[[390,844],[320,568]])for(const[id,otw,zapisz,wynik]of[['q','[da
   const zle=id==='q'?'schabowy i ryba':'barki 3x12 po 24';await powiedz(zle);ok(!await p.locator(wynik+' .bum').count(),`„${zle}”: jest co sprawdzić, więc przycisk nie potwierdza`);await c.close()}
 {const{p,c,tap}=await otworz(390,844);for(let m=0;m<4;m++){await p.evaluate(m=>{const b=document.createElement('button');b.id='probny';b.dataset.a='mow';b.dataset.m=m;document.querySelector('#v').append(b);b.click()},m);await p.clock.runFor(700);const t=tekst(await pole(p,'q'));await p.fill('#q',t);await p.clock.runFor(900);
   ok(await p.locator('#fl .bum').count()===1,`posiłek ${m}: „${t}” rozpoznany bez sprawdzania`);await tap('#sheet .top [data-a=close]');await p.evaluate(()=>document.querySelector('#probny').remove())}await c.close()}
-{const{p,c,tap}=await otworz(390,844,{...STAN,workouts:ZROB});await p.evaluate(()=>localStorage.setItem('fit.prz.tzq','2'));await tap('#nav [data-t=trening]');await tap('[data-a=tzMow]');const t=tekst(await pole(p,'tzq'));await p.fill('#tzq',t);await p.clock.runFor(900);
-  ok(/^jak w planie, tylko/.test(t)&&/zapisz \d+ serii/i.test(await p.locator('#tzl .bum').innerText().catch(()=>'')),`plan z ciężarami: „${t}”`);await c.close()}
+for(const w of[390,320]){const{p,c,tap}=await otworz(w,w===320?568:844,{...STAN,workouts:ZROB}),MA=[/^jak w planie, tylko ławka ostatnia na 5$/,/^cały plan zrobiony$/,/^wczoraj przysiad/];await tap('#nav [data-t=trening]'); // plan z ciężarami: najpierw najkrótsza droga, na ćwiczeniu z tego planu
+  for(let i=0;i<3;i++){await p.evaluate(i=>localStorage.setItem('fit.prz.tzq',i),i);await tap('[data-a=tzMow]');const s=await pole(p,'tzq'),t=tekst(s);await p.fill('#tzq',t);await p.clock.runFor(900);const l=(await p.locator('#tzl').innerText()).replace(/\s+/g,' ');
+    ok(MA[i].test(t)&&s.miesci&&await p.locator('#tzl .bum').count()===1&&(i>1||/zapisz 9 serii/i.test(l)),`${w} px, plan z ciężarami, ${i+1}. raz: „${t}” → ${l.slice(0,110)}`);await p.fill('#tzq','');await p.clock.runFor(300);await tap('#sheet .top [data-a=close]')}await c.close()}
 ok(!errs.length,'bez błędów strony '+errs.join(' | '));await b.close();console.log(fails?`\n${fails} do poprawy`:'\nWszystko dobrze');process.exit(fails?1:0)})();

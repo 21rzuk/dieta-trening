@@ -485,3 +485,11 @@ warzywa pieczone|^warzywa pieczone|150|350
 kanapka z masłem|^kanapka z maslem$|30|80
 placki bananowe|^placki bananowe|80|200
 nocna owsianka|^owsianka nocna|200|400
+piwo zero|^piwo bezalkoholowe|330|510
+piwo 0%|^piwo bezalkoholowe|330|510
+wino 0%|^wino bezalkoholowe|100|160
+szampan|^prosecco|100|160
+szampan bezalkoholowy|^szampan bezalkoholowy|100|160
+szampan dla dzieci|^szampan bezalkoholowy|100|160
+prosecco zero|^szampan bezalkoholowy|100|160
+piccolo|^szampan bezalkoholowy|100|160

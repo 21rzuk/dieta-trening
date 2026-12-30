@@ -3,8 +3,9 @@
 const prawdziwy=require(process.env.PW_PRAWDZIWY),silnik=prawdziwy[process.env.SILNIK||'webkit'],WOLNO=new Set(['geolocation','notifications','clipboard-read']);
 
 const palec=([typ,x,y,id])=>{const S=window.__palec=window.__palec||{nr:1},q=typ==='touchStart'||typ==='touchMove'?{x,y}:S.ost;
-  const T=()=>new Touch({identifier:S.id,target:S.cel,clientX:q.x,clientY:q.y,pageX:q.x+scrollX,pageY:q.y+scrollY,screenX:q.x,screenY:q.y,radiusX:5,radiusY:5,force:1});
-  const dot=(n,sa,da)=>{const t=T(),e=new TouchEvent(n,{bubbles:true,cancelable:da,composed:true,view:window,touches:sa?[t]:[],targetTouches:sa?[t]:[],changedTouches:[t]});S.cel.dispatchEvent(e);return e.defaultPrevented};
+  // WebKit na Linuksie nie da się poprosić o obiekt Touch, więc zdarzenie jest zwykłe, a dotknięcia są zwykłymi obiektami z tymi samymi polami
+  const T=()=>({identifier:S.id,target:S.cel,clientX:q.x,clientY:q.y,pageX:q.x+scrollX,pageY:q.y+scrollY,screenX:q.x,screenY:q.y,radiusX:5,radiusY:5,force:1});
+  const dot=(n,sa,da)=>{const t=T(),e=new UIEvent(n,{bubbles:true,cancelable:da,composed:true,view:window}),p=v=>({value:v});Object.defineProperties(e,{touches:p(sa?[t]:[]),targetTouches:p(sa?[t]:[]),changedTouches:p([t])});S.cel.dispatchEvent(e);return e.defaultPrevented};
   const wsk=n=>(S.lap||S.cel).dispatchEvent(new PointerEvent(n,{bubbles:true,cancelable:true,composed:true,view:window,pointerId:S.nr,pointerType:'touch',isPrimary:true,clientX:q.x,clientY:q.y,button:n==='pointermove'?-1:0,buttons:n==='pointerup'||n==='pointercancel'?0:1}));
   // najbliższe miejsce, które przewija się w tę stronę, i czy touch-action pozwala
   const przewija=os=>{for(let e=S.cel;e&&e.nodeType===1;e=e.parentElement||(e.getRootNode().host)){const c=getComputedStyle(e),ta=c.touchAction||'auto';if(ta==='none'||ta==='pinch-zoom'||(os==='y'?/pan-(x|left|right)/.test(ta)&&!/pan-(y|up|down)/.test(ta):/pan-(y|up|down)/.test(ta)&&!/pan-(x|left|right)/.test(ta)))return null;

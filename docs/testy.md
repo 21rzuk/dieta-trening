@@ -111,6 +111,7 @@ Same zdania w dwóch wersjach: `node tests/tester/zdania.js /stara /nowa "barszc
 Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, każda w kilka sekund, na dowolnym folderze z wersją:
 
 - `stara-nowa.js /stara /nowa`: w telefonie jest prawdziwa stara wersja, na serwerze pojawia się nowa, a potem znika internet. Wpisy zostają, zakładki i szukanie działają (z `en/` po angielsku).
+- `stare-wersje.js [--czesc=1/2]`: to samo z każdą dawną wersją, jaka była na serwerze (sama wyjmuje je z `origin/gh-pages`), i z dwoma miesiącami wpisów porównanymi co do grama. Mówi, przy którym otwarciu przychodzi nowa. Trzy minuty w Chrome. Puszczaj przed wydaniem, które zmienia `sw.js`, start albo kształt zapisu, i wtedy także na silniku Safari (`stare-wersje:1/8` do `stare-wersje:8/8` w `start.txt`). 30 grudnia 2026: 66 wersji, od 1.15.0 do 1.61.0, wszystkie dochodzą w obu przeglądarkach.
 - `terminy.mjs /wersja`: 30 tysięcy dni na sześciu planach, z opuszczonymi i odrobionymi treningami. Obiecane „jutro, …” ma się zgadzać z tym, co jest nazajutrz.
 - `kolejka.js /wersja`: czy do listy zakupów da się dojść w każdy dzień tygodnia i o każdej porze. Na dole Diety stoi jedna rzecz naraz, więc jedna może na cały dzień zasłonić drugą (tak było w 1.40.0 przed 14:00).
 - `zdania.mjs /stara /nowa`: po każdej zmianie w `core/zdanie.js`. Każda nazwa z podstawowej bazy ma się dać wpisać tak samo jak przedtem, sama i obok innych, a z tysiąca zdań z list wypisuje te, które wychodzą inaczej.

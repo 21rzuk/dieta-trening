@@ -1,0 +1,9 @@
+60.8 palec: nie ma połączenia: palec
+120.8 palec: nie ma połączenia: palec
+180.8 palec: nie ma połączenia: palec
+240.9 serwuję 82bf03fd0675597fa945bf959d2bcae3051c491e 82bf03f
+269.3 openurl: jeszcze raz
+293.1 openurl: jeszcze raz
+509.7 WYNIK HTTP/2, zerwane połączenie przy core/cele.js, 3 razy | MARTWE | {"blad":"Error: strona milczy"}
+509.7 WYNIK HTTP/2, zerwane połączenie przy core/cele.js, 3 razy | serwer | ["strona 165.4 h2.0","cele urwany 178.2","cele urwany 198.8","cele urwany 204.7","cele cały 207.4","strona 207.7 h2.0","cele cały 219.8","strona 228.8 h2.0","strona 230.8 h2.0","cele cały 235.0"]
+509.7 WYNIK HTTP/2, zerwane połączenie przy core/cele.js, 3 razy | urwanych pobrań | 6

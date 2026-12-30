@@ -1,0 +1,17 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Pilot.xcodeproj -scheme Pilot -destination id=84580152-07FE-46A4-9F6A-F9B165C1FE69 -derivedDataPath /tmp/dd
+
+2026-12-30 03:39:07.183431+0000 UITests-Runner[6002:25601] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-30 03:39:07.201091+0000 UITests-Runner[6002:25601] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-30 03:39:55.285.
+Test Suite 'UITests.xctest' started at 2026-12-30 03:39:55.287.
+Test Suite 'Pilot' started at 2026-12-30 03:39:55.288.
+Test Case '-[UITests.Pilot testPilot]' started.
+    t =     0.00s Start Test at 2026-12-30 03:39:55.290
+    t =    23.64s Set Up
+    t =    23.67s Open pl.szlif.test.Host
+    t =    23.67s     Launch pl.szlif.test.Host
+    t =    78.13s         Setting up automation session
+    t =    85.60s         Wait for pl.szlif.test.Host to idle
+    t =    91.32s Pressing Home button

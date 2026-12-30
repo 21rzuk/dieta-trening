@@ -8,7 +8,7 @@ import {porzadek} from '../core/superseria.js?v=1.63.0';
 import {S,trwaD} from '../core/state.js?v=1.63.0';
 import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.63.0';
 import {BWX,best,cardios,cdist,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.63.0';
-import {czyTrening as czySerie,inne,jestTr,oCzym,trZ as trS,watpie} from '../core/trening-zdanie.js?v=1.63.0';
+import {czyTrening as czySerie,dniTr,inne,jestTr,oCzym,trZ as trS,watpie} from '../core/trening-zdanie.js?v=1.63.0';
 import {poprawT,poprawka} from '../core/poprawka-trening.js?v=1.63.0';
 import {cardioZ} from '../core/cardio-zdanie.js?v=1.63.0';
 import {zPlanu} from '../core/inaczej.js?v=1.63.0';
@@ -56,6 +56,7 @@ const TNIJ=/[,;](?!\d)|\.(?=\s|$)|\s+(?=(?:[ai]\s+)?(?:potem|później|następni
   LICZBA=/(?:\d|kg|kilo)\s+(?=\p{L}{3})/giu,DALEJ=/^(na|po|razy|kost|sam|gryf|hant|sztang|talerz|płyt|krąż|maszyn|gum|kg|kilo|kcal|kalor|metr|km|godz|kwadr|dług|okrąż|temp|puls|seri|powt|każd|ostatni|pierwsz|drug|trzeci|sek|min|reszt|jeszcze|bez|lekko|ciężko|do|od|przy|dla|nie|bardzo|bułka\s+z\s+masłem)/iu, // „ława 90 4x8 ryż 100 gram”: po liczbie zaczyna się jedzenie
   KIEDY=/^\s*(?:po|przed)\s+(?:bieg|basen|rower|spacer|pływ)\p{L}*\s+(?=\S)/iu, // „po bieganiu banan” mówi, kiedy był banan, a nie ile się biegało
   PORA=/(^|[^\p{L}])(śniadani|obiad|kolacj|przekąsk|lunch|podwieczor|(po|przed)\s+trening)/iu;
+export const dniT=t=>dniTr(t,x=>{const o=trZ(x,{plan:[]});return o.reszta||o.ex.some(e=>e.name&&(e.plan||e.sets&&e.sets.length))||czyCardio(x)}); // dwa treningi z różnych dni w jednym tekście
 export function mieszane(t,jedz){const trening=x=>czyCardio(x)||jestTr(x);if(!trening(t))return null;
   const K=[];let a=0;for(const m of[...t.matchAll(TNIJ),{index:t.length,0:''}]){const x=t.slice(a,m.index);if(m[0]&&/^\s*((a|i|na|no|drugie|potem|później|rano|wieczorem|dziś|dzisiaj|(przed)?wczoraj|po\s+południu|o\s+\d+|we?\s+\p{L}+)(\s+|$))+$/iu.test(x)||/^\s+$/.test(m[0])&&/(^|\s)(na|do|ze?|we?|od|po|przy|dla|za|przed)$/iu.test(x)||/(min\p{L}*|km|kilometr\p{L}*|godzin\p{L}*)$/iu.test(x)&&SPORT.test(t.slice(m.index)))continue;if(/[\p{L}\d]/u.test(x)){const po=/^\s*(po|przed)\s+(trening|siłow|siłk|siłc)\p{L}*\s*$/iu.test(x),y=x.replace(KIEDY,''),c=po?'':czyCardio(y)?'T':oCzym(y.trim(),jedz),k={a,b:m.index,c,po,bez:/^\s+$/.test(m[0])};K.push(k);
     if(c==='T')for(const g of x.matchAll(LICZBA)){const q=g.index+g[0].length,w=x.slice(q);if(!DALEJ.test(w)&&oCzym(w,jedz)==='J'){k.b=a+q;k.bez=true;K.push({a:a+q,b:m.index,c:'J',bez:false});break}}}a=m.index+m[0].length}

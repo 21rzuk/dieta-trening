@@ -4,7 +4,8 @@
    Zasada: niczego nie dopowiadać. Czego zdanie nie mówi, to null, a serii jest tyle, ile z niego wynika. plan: „jak w planie”, ost: „jak ostatnio”, brak: „bez wiosła”,
    ss: numer superserii, ten sam przy dwóch ćwiczeniach (core/superseria-zdanie.js), zm: poprawka do planu („jak w planie, tylko ostatnia 6”; i=-1 to ostatnia seria), rp: reszta treningu jest jak w planie (1) albo jak ostatnio (2), więc czego tu brakuje, dokłada core/inaczej.js. Czego czytnik nie rozumie, trafia do pom i widać to na liście.
    Kolejność: słowa i liczby (tokeny), zwroty (jak w planie, ostatnia, nie), nazwy, na końcu liczby każdego ćwiczenia (serie). */
-import {nz} from './util.js?v=1.63.0';
+import {bezNumerow,bezSmieci,nz} from './util.js?v=1.63.0';
+import {ZNAK,dniOd,zDatami,daty} from './data.js?v=1.63.0';
 import {ktore} from './nazwa-cw.js?v=1.63.0';
 import {CW} from './cwiczenia.js?v=1.63.0';
 import {uslysz} from './uslyszane.js?v=1.63.0';
@@ -24,7 +25,15 @@ const KG=/^(kg|kilo|kilogram\w*|kilosow|kilosy|kil|kilko)$/,SER=/^(seri\w{0,4}|s
 
 /* ---------- tokeny ----------
    k: n liczba, kg ciężar powiedziany wprost, cz sekundy, x, po, na, ser, pow, sep, ost, nr, nie, plan, resz, brak, jakost, roz, w słowo */
-export const rowno=t=>String(t??'').slice(0,4000).normalize('NFC').replace(/[×✕✖*]/g,'x').replace(/[–—−]/g,'-').replace(/[\u00a0\u2009\u202f]/g,' ').replace(/(\d)\s*[xX]\s*(?=\d)/g,'$1 x ').replace(/(^|\s)[xX](?=\d)/g,'$1x ').replace(/(\d)\s*[xX](?=\s)/g,'$1 x');
+/* „Trening nr 12”, „Tydzień 3, dzień 1”, „T3D1”, „Push #14” w osobnym wierszu nad ćwiczeniami: te liczby to nie serie */
+const NAGL=/^\W*(?:(?:trening|sesja|workout|dzie[nń]|day|tydzie[nń]|tydz|tyg|week|faza|blok|cykl|numer|nr|push|pull|legs|upper|lower|fbw|[tdw](?=\d))\P{L}{0,3}(?:(?:nr|numer|#)\W*)?\d{1,3}(?!\d)[^\p{L}\d]*)+(?:[a-d](?!\p{L})\W*)?$/iu,
+  GODZ='(?:[01]?\\d|2[0-3])[:.][0-5]\\d(?!\\d)',NAGG=new RegExp('^[^\\p{L}\\d]*(?:(?:trening|sesja|siłownia|siłka|start|stop|koniec|początek|od|do|o|godz(?:ina)?|push|pull|legs?|upper|lower|fbw|góra|dół|nogi|klata|plecy|barki|ręce|poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|pon|wt|śr|czw|pt|sob|nd|[a-d])[^\\p{L}\\d]+)*'+GODZ+'(?:[^\\p{L}\\d]*(?:do )?'+GODZ+')?[^\\d]{0,20}$','iu'), // „Push 17:30”, „17:30–19:00 Push”
+  bezNagl=t=>/\n/.test(t)?t.split('\n').map((w,i,W)=>NAGG.test(w)?w.replace(/[\d:.]+/g,' '):NAGL.test(w)&&/\p{L}{3}/u.test(W[i+1]||'')?' ':w).join('\n'):t;
+/* „S1 80x8⏎S2 80x7”, „seria 1: 80x8”, „1 seria 80x8, 2 seria 80x7”: kolejne numery serii to nie powtórzenia. Liczą się, gdy idą po kolei od jednego i są co najmniej dwa. */
+const NRS=/(^|\n|[,;:(]|[ \t](?=(?:seri|set|\d{1,2}[.)]? ?(?:seria|set)|(?:pierwsz|drug|trzeci|czwart|piąt|szóst)a seria)))([ \t]*)(?:(?:seria|serii|set|(?:s|ser|#)(?= ?\d))[ .]?(\d{1,2})|(\d{1,2})[.)]? ?(?:seria|set)|(?:seria )?(pierwsza|druga|trzecia|czwarta|piąta|szósta)(?: seria)?|(i{1,3}|iv|vi?)(?= )|(\d{1,2})(?= ?[–:-] ?\d+(?:[.,]\d+)? ?(?:kg)? ?[x×*\/]))(?![\p{L}\d])[ \t]*[:.)–-]?[ \t]*(?=\d)/giu,KTR=['pierwsza','druga','trzecia','czwarta','piąta','szósta'],RZYM=['i','ii','iii','iv','v','vi'],
+  bezSerii=t=>{let p=0;const M=[...t.matchAll(NRS)].map(m=>{const w=(m[5]||m[6]||'').toLowerCase(),n=+(m[3]||m[4]||m[7]||0)||(m[5]?KTR:RZYM).indexOf(w)+1,o={m,n,ok:n===1||p&&n===p+1};p=o.ok?n:0;return o});M.forEach((x,i)=>{x.ok=x.ok&&(x.n>1&&M[i-1]?.ok||x.n===1&&M[i+1]?.ok&&M[i+1].n===2)});
+    let o='',od=0;for(const{m,ok}of M)if(ok){o+=t.slice(od,m.index)+m[1]+m[2];od=m.index+m[0].length}return o+t.slice(od)};
+export const rowno=t=>bezNumerow(bezNagl(bezSerii(zDatami(bezSmieci(String(t??'').slice(0,4000)),{trening:1})))).replace(/[×✕✖*]/g,'x').replace(/[–—−]/g,'-').replace(/[\t\u00a0\u2009\u202f]/g,' ').replace(/(\d)\s*[xX]\s*(?=\d)/g,'$1 x ').replace(/(^|\s)[xX](?=\d)/g,'$1x ').replace(/(\d)\s*[xX](?=\s)/g,'$1 x');
 // dyktowanie rozcina i przekręca słowa: „pod ciąganie”, „wy kroki”, „chantle”, „ohape”
 const SKLEJ=/^(wy|pod|przy|roz|pro|mar|wio|od|scia)$/,SLYSZ=[[/^ch(antl\w*)$/,'h$1'],[/^oh(ape|ap|a pe)$/,'ohp'],[/^(bica|bice|bicka|bicki|bicuch\w*)$/,'biceps'],[/^(trica|trice|tricka|tricki|tricuch\w*)$/,'triceps'],[/^(thrusty|trast|trasty|trust|trusty|frast)$/,'thrust'],[/^lawach?$/,'lawa'],[/^wl$/,'lawa'],[/^dip(s\w*|ami|ach)$/,'dipy'],[/^sztangielk(ami|ach)$/,'hantl$1'],[/^sztangiel\w*$/,'hantli'],[/^(zrobil|robil|mial|byl|dal|wzial|cwiczyl)(zech|ech|zem|ach)$/,'zrobilem'],[/^(zech|zem)$/,'bylem']];
 /* „suwnica 4 serie po 10 czwórki 140 kilo”: dyktowanie nie stawia przecinków, a tu zaczyna się już następne ćwiczenie. Powtórzeniami zostają „trzy czwórki” i „120 na trzy dwójki”. */
@@ -373,12 +382,19 @@ function przestaw(T,ctx,nie){
 /* ---------- dzień ----------
    „wczoraj”, „przedwczoraj”, „2 dni temu”, „w poniedziałek” (ostatni, który był). Słowa o dniu znikają ze zdania, reszta zostaje na swoich miejscach. */
 const DNI=['niedziele','poniedzialek','wtorek','srode','czwartek','piatek','sobote'],ILD={dwa:2,trzy:3,cztery:4,piec:5,szesc:6};
-function kiedy(src,dow){const t=nz(src);if(t.length!==src.length)return{dzien:/\bprzedwczoraj/.test(t)?-2:/\bwczoraj/.test(t)?-1:0,tekst:src};
+/* „w poniedziałek ławka 3x8 80, we wtorek wiosło 3x10 60” albo tydzień wklejony z Notatek: kawałki po jednym na trening. Każdy musi mieć własny dzień i coś zrobionego (ma), inaczej to jeden trening i null. */
+const DZK=/(^|\n|[,;.]\s+|\s(?:(?:a|i|potem) )+)(?=\s*(?:we? (?:(?:ostatni[aą]?|zeszł[yaą]) )?(?:poniedziałek|wtorek|środę|czwartek|piątek|sobotę|niedzielę)|przedwczoraj|wczoraj|dzisiaj|dziś|(?:\d|dwa|trzy|cztery|pięć|sześć) dni temu)(?!\p{L})|[^\p{L}\d\n]*(?:poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela)[^\p{L}\d\n]*(?:\n|[:–-]))/giu;
+export function dniTr(tekst,ma){const t=bezSmieci(tekst),dz=s=>kiedy(rowno(s),new Date().getDay()).dzien,M=[...[...t.matchAll(DZK)].map(m=>m.index+m[0].length),...daty(t,{trening:1}).filter(x=>x.dz!==null).map(x=>Math.max(t.lastIndexOf('\n',x.a-1),t.lastIndexOf(',',x.a-1),t.lastIndexOf(';',x.a-1))+1)],O=[];
+  for(const[i,a]of[...new Set([0,...M])].sort((a,b)=>a-b).entries()){const k=t.slice(a,[...M,t.length].filter(x=>x>a).sort((a,b)=>a-b)[0]),d=dz(k),p=O[O.length-1],y={t:k,dz:d,dn:i>0||M.includes(0)};if(p&&(!p.ma&&!p.dn||p.dz===d)){p.t+=k;p.dz=d;p.dn=y.dn}else if(p&&!p.ma)O[O.length-1]=y;else O.push(y);const o=O[O.length-1];o.ma=ma(o.t)} // „Wtorek: wolne” nie ma ćwiczeń, więc odpada razem ze swoim dniem
+  if(O.length&&!O[O.length-1].ma)O.pop();return O.length>1&&O.every(x=>x.ma)?O.map(x=>x.t.trim().replace(/[\s,;]+(?:(?:a|i|potem)[\s,;]*)*$/iu,'')):null}
+function kiedy(src,dow){const da=src.match(ZNAK);if(da)return{...kiedy(src.replace(ZNAK,' '),dow),dzien:dniOd(da[0])}; // data z notatki wygrywa z „w poniedziałek” obok
+  const t=nz(src);if(t.length!==src.length)return{dzien:/\bprzedwczoraj/.test(t)?-2:/\bwczoraj/.test(t)?-1:0,tekst:src};
   let dzien=0,tekst=src,m;const pop=t.match(/\b(?:przed)?wczoraj (?:nie |znaczy |to znaczy |sorry |a nie |a )+(przedwczoraj|wczoraj)\b/);if(pop)return{dzien:pop[1]==='wczoraj'?-1:-2,tekst:src.slice(0,pop.index)+' '.repeat(pop[0].length)+src.slice(pop.index+pop[0].length)};
   const zdejmij=x=>{tekst=tekst.slice(0,x.index)+' '.repeat(x[0].length)+tekst.slice(x.index+x[0].length)};
   if((m=t.match(/\b(\d{1,2}|dwa|trzy|cztery|piec|szesc) dni temu\b/))){dzien=-(ILD[m[1]]||+m[1]);zdejmij(m)}
   else if((m=t.match(/\bwe? (?:(?:ostatni[aą]?|zeszl[yaą]|ubiegl[yaą]) )?(niedziele|poniedzialek|wtorek|srode|czwartek|piatek|sobote)\b/))){const d=(dow-DNI.indexOf(m[1])+7)%7;dzien=-(d||7);zdejmij(m)}
   else if((m=t.match(/\b(przed)?wczoraj\w*/))&&!/\bdzis(iaj)?\b/.test(t.slice(0,m.index))){dzien=m[1]?-2:-1;zdejmij(m)}
+  else if((m=t.match(/(?:^|\n)[^a-z\d\n]*(niedziela|poniedzialek|wtorek|sroda|czwartek|piatek|sobota)(?=[^a-z\d\n]*(?:\n|[:–-]))/)))dzien=-((dow-DNI.findIndex(x=>x.slice(0,4)===m[1].slice(0,4))+7)%7); // „Poniedziałek⏎Przysiad…”: nagłówek w notatce
   return{dzien:dzien||0,tekst}}
 
 /* „Wszystko po 3 serie po 12, wiosło 14 kilo, skos 20”: serie wspólne dla ćwiczeń, przy których stoi sam ciężar. Zdejmuje te słowa ze zdania i zwraca [serie, powtórzenia] */

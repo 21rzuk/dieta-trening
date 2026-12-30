@@ -6,7 +6,7 @@
 <script>/* Start aplikacji (docs/start.md). Kod rusza od razu, zanim przeglądarka przeczyta resztę strony, a wykonuje się po niej, jak zwykły <script type="module"> na końcu.
    Wyjątek: pierwsze otwarcie nowej wersji przez sw.js starszy niż 1.53.0. Tamten bierze stronę z sieci, a moduł poprzedniej wersji kasuje, gdy tylko dojdzie jego nowszy odpowiednik, więc zasięg urwany w połowie zostawiał telefon bez żadnego kompletu i Szlif się nie otwierał.
    Dlatego komplet poprzedniej idzie najpierw na bok, a gdy kod nowej nie dojdzie w 5 s, otwiera się poprzednia. Nową dociąga w tle sw.js. Gdy strona wczytała się obok sw.js (Safari nie zdążyło go obudzić), poprzedniej nie wolno wstawić: jej moduły poszłyby z sieci, a tam jest już nowy kod. tests/bez-sieci.js */
-{const S='ui/app.js?v=1.56.0',ja=S.split('=')[1];let by='';try{by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver')||''}catch(e){}
+{const S='ui/app.js?v=1.57.0',ja=S.split('=')[1];let by='';try{by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver')||''}catch(e){}
 if(!by||by===ja||!window.caches)document.write('<script type="module" src="'+S+'"><\/script>');
 else(async()=>{let h='',v='';try{await Promise.race([new Promise(o=>setTimeout(o,1500)),(async()=>{
     const c=await caches.open('dieta-trening-v2'),r=await c.match('./'),t=r?await r.text():'',w=(t.match(/ui\/app\.js\?v=([\d.]+)/)||[])[1];if(!w||w===ja)return;
@@ -217,7 +217,8 @@ body main:has(>.dz){padding-bottom:calc(64px + var(--sb))}.dz:not(.pusty)>:has(+
 .row small b.nx{color:var(--ink);font-weight:700}.cnt{flex:none;font:400 17px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--ink);color:var(--card);padding:5px 7px 4px;border-radius:2px;transform:rotate(-4deg)}
 .szt{display:flex;align-items:center;gap:6px;margin:12px 0 0}.szt label{flex:1;margin:0}.szt .ib{border:2px solid var(--edge);width:44px;height:44px}.szt b{min-width:36px;text-align:center;font:400 24px/1 Anton,"Barlow Condensed",sans-serif}
 .pn{display:block;font:700 15px var(--cond);letter-spacing:.02em;margin-bottom:2px}
-body.kb #slZ{position:static}
+body.kb #slZ{position:static}.jkc p{margin:0 0 12px;font-size:17px;line-height:1.45}
+.dwn{margin:4px 0 12px;font-size:16px}.dwn b{white-space:nowrap}
 .swap{margin:0 0 4px}.swap .chips,.prz .chips{margin-top:0}.swap .more,.prz .more{border-style:dashed;background:none}.prt svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2.4}
 .prep{margin-top:14px;padding:12px 14px 4px}.prep b{display:block;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}.prep p{font-size:15px;margin:4px 0}.prep p.px{font-size:13px;color:var(--mut)}.prep .btn{padding-left:0;min-height:44px}
 .okc{background:var(--ink);color:var(--bg);font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;padding:1px 5px}
@@ -439,7 +440,7 @@ body.kb .kes>p svg{width:auto;max-width:none;height:clamp(84px,calc(100dvh - var
 body{--dt:136px}body:has(.tr .zw){--dt:72px} /* zw: pasek zwinięty, zostają same zakładki */
 body:has(.dk) .rest{bottom:calc(64px + var(--dt) + var(--sb))}body:has(.dk):not(:has(#shade.on)) #toast{bottom:calc(74px + var(--dt) + var(--sb))}body:is(.upd,.resting):has(.dk):not(:has(#shade.on)) #toast{bottom:calc(130px + var(--dt) + var(--sb))}
 .set .ok.tr-go svg{stroke:none;color:var(--ink);width:30px;height:30px}
-.tr-sto{grid-column:1/-1;height:92px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:0 16px;border:2.5px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);font:inherit}.tr-sto b{font-size:54px;line-height:1}.tr-sto small{font-size:18px;text-align:left}.tr-sto small:last-child{text-align:right;font-weight:600;text-transform:uppercase}.tr-sto.po{background:var(--ink);color:var(--bg)}
+.tr-sto{grid-column:1/-1;height:92px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:0 16px;border:2.5px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);font:inherit}.tr-sto b{font-size:54px;line-height:1}.tr-sto small{font-size:18px;text-align:left}.tr-sto small:last-child{text-align:right;font-weight:600;text-transform:uppercase}.tr-sto.po{background:var(--ink);color:var(--bg)}.tr-sto.tr-mru{animation:trm .45s 2}@keyframes trm{50%{box-shadow:inset 0 0 0 6px currentColor}}
 @media(pointer:coarse){
 .set.nx:not(.pis),.fin{position:fixed;z-index:5;left:max(0px,50vw - 280px);right:max(0px,50vw - 280px);bottom:calc(64px + var(--sb));margin:0;background:#000;color:#fff;border-top:2px solid #fff;--ink:#fff;--card:#000;--bg:#000;--line:#3a3a3a;--edge:#fff;--mut:#b5b5b5}
 .set.nx:not(.pis){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px;padding:8px 16px 10px;gap:6px 8px}
@@ -473,7 +474,7 @@ body:has(.tpd){--nad:70px}body:has(.pusty>.zkl):has(.tpd){--nad:90px} /* na pust
 .lpb{position:relative;display:flex;align-items:center;gap:14px;padding:14px 0 16px}.lpb p{flex:1;font-size:15px;line-height:1.35}.lpb p b{display:block;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
 .gpl{flex:none;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg)}.gpl>svg{width:30px;height:30px;fill:currentColor}
 .lpb i{position:absolute;left:0;right:0;bottom:8px;height:4px}.gp{display:block;height:100%;width:0;background:var(--ink)}
-.ses span{padding:1px 3px;margin-left:-3px}.ses span+span{margin-left:6px}.ses .on{background:var(--ink);color:var(--card)}
+.ses span{padding:1px 1px 1px 3px;margin:0 -1px 0 -3px}.ses .on{background:var(--ink);color:var(--card)}
 .lp.new .cv{animation:lpn .45s cubic-bezier(.2,.9,.3,1)}@keyframes lpn{from{transform:translateY(40px) rotate(-3deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.lp.new .cv{animation:none}}
 /* „Co nowego”: karta w odwróconych kolorach, żeby nie zginęła wśród białych, i ramka, która mruga na pokazywanej rzeczy */

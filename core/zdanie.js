@@ -2,7 +2,7 @@
    zdanie(tekst, kandydaci) dzieli tekst na produkty programowaniem dynamicznym po słowach, bo dyktowanie iOS nie stawia przecinków:
    każdy ciąg słów dostaje najlepszego kandydata i punkty, liczba idzie do produktu przed nią albo po niej, a wygrywa podział z największą sumą.
    Słowo bez kandydata lepiej oddać jako {brak} niż zgadywać; sure:false znaczy „pokaż, ale daj poprawić”. */
-import {nz,zPamiecia} from './util.js?v=1.56.0';
+import {nz,zPamiecia} from './util.js?v=1.57.0';
 
 /* ---------- odmiana ----------
    Rdzeń słowa: jedna końcówka mniej i bez ruchomego e (bułek = bułka, ogórek = ogórka). Po obu stronach ten sam, więc nie musi być ładny. */
@@ -1115,12 +1115,12 @@ export const alty=(L,gar)=>L.forEach(x=>{const k=x.kcal*x.g/100,duzo=k/(x.cs>1?x
    P: jedzenie dalej („na obiad zupa”), S: jedzenie wcześniej („zupa na obiad”), O: z obu stron („kebab na obiad z colą”), W: razem z sąsiednią („na obiad i na kolację pierogi”). */
 const POS='(?:drugi(?:e|ego)|ii|2[.]?) sniadani[ea]|sniadani(?:e|a|u|em)|sniadank(?:o|a|u|iem)|obiadokolacj[aei]|obiad(?:u|em|ek|ku|kiem)?|obiedzie|lunch(?:u|em)?|kolacj[aei]|kolacyjk[aei]|przekask[aei]|podwieczor(?:ek|ku|kiem)|deser(?:u|em|ek|ku)?|wigili[aei](?! (?:firm|klas|prac|szkol|w (?:prac|firm|szkol|biur)))|wieczerz[aye]';
 const PORA='po ?poludniu|przed poludniem|(?:w|kolo|okolo) poludni[ea]|przed snem|po pracy|(?:po|przed) (?:trening(?:u|iem)|silown(?:i|ia)|basen(?:ie|em)|biegani(?:u|em))|miedzy (?:posilkami|[a-z]+ (?:a|i) [a-z]+)|w miedzyczasie|w ciagu dnia|w nocy|z(?: samego)? rana|rano|nad ranem|wieczorem|(?:na|pod) wieczor';
-const PORY=[[/^(drugi|ii|2)/,3],[/^sniada/,0],[/^(obi|lunch)/,1],[/^(kolac|wigil|wieczerz)/,2],[/ran(o|a|em)$/,0],[/^(w|kolo|okolo) poludni|^po pracy/,1],[/(^| )wiecz/,2],[/^/,3]],KTORY=t=>PORY.find(p=>p[0].test(t))[1];
+const PORY=[[/^(drugi|ii|2)/,4],[/^sniada/,0],[/^(obi|lunch)/,1],[/^(kolac|wigil|wieczerz)/,2],[/ran(o|a|em)$/,0],[/^(w|kolo|okolo) poludni|^po pracy/,1],[/(^| )wiecz/,2],[/^/,3]],KTORY=t=>PORY.find(p=>p[0].test(t))[1];
 const DZIEN=new RegExp(`(?:(${PORA})|(?:(na|do|w|w czasie|w porze|podczas|po|przed|przy|z|ze|od) +)?(${POS}))(?![a-z])(?: *[:–-] *|((?: +[a-z]+){1,3}) *: *)?`,'g'),INNY_POS=new RegExp(`(?:^| )(?:${POS}|${PORA})(?![a-z])`);
-const TOSAMO=new RegExp(`(?:(?:to|tak) samo|\\bto|\\btak),? +(?:co|jak) +(?:(?:na|w|przy) +)?(${POS})(?![a-z])`),JAK=/(^| )((to|tak) samo|(?:to|tak),? (?:co|jak) (?:na|w|przy) [a-z]+|(co|jak) (wczoraj|zwykle|zawsze|codziennie|ostatnio)|standardow[oe]|zwykle$|\d+ ?(kcal|kalorii))( |$)/;
+const TOSAMO=new RegExp(`(?:(?:to|tak) samo|\\bto|\\btak),? +(?:co|jak) +(?:(?:na|w|przy) +)?(${POS})(?![a-z])|\\b(?:reszt\\w+|dokladk\\w+) +z[e]? +(${POS})(?![a-z])`),RESZT=/(^| )(resztk\w+|dokladk\w+|reszt[aey] ze?)( |$)/,JAK=/(^| )((to|tak) samo|(?:to|tak),? (?:co|jak) (?:na|w|przy) [a-z]+|(co|jak) (wczoraj|zwykle|zawsze|codziennie|ostatnio)|standardow[oe]|zwykle$|\d+ ?(kcal|kalorii))( |$)/;
 export function dzienZ(tekst,pora){ // pora: samo „wieczorem” albo „rano” też wskazuje posiłek (gdy mowa o innym dniu)
   let src=String(tekst??'').normalize('NFC');const N=nz(src);if(N.length!==src.length)src=N; // wzorce są bez ogonków, a miejsca muszą się zgadzać z tekstem
-  const tresc=s=>/^\W*\d{3,4}\W*$/.test(s)||JAK.test(nz(s))||kawalki(s).some(t=>t.t==='w'),cos=s=>tresc(s)||/(^|[^a-z])(nic|nie|brak)([^a-z]|$)/.test(nz(s)),spoj=s=>/^\s*(i|oraz)\s*$/.test(s);
+  const tresc=s=>/^\W*\d{3,4}\W*$/.test(s)||JAK.test(nz(s))||RESZT.test(nz(s))||kawalki(s).some(t=>t.t==='w'),cos=s=>tresc(s)||/(^|[^a-z])(nic|nie|brak)([^a-z]|$)/.test(nz(s)),spoj=s=>/^\s*(i|oraz)\s*$/.test(s);
   let H=[],x,lista=0;DZIEN.lastIndex=0;
   while(x=DZIEN.exec(N)){const przed=N.slice(0,x.index),t=x[1]||x[3],po=/^(po|przed)$/.test(x[2]||'');
     if(/[a-z\d]$/.test(przed)){DZIEN.lastIndex=x.index+1;continue} // w środku słowa się nie liczy
@@ -1153,7 +1153,8 @@ export function dzienZ(tekst,pora){ // pora: samo „wieczorem” albo „rano�
     if(H[i-1].d==='S'){dla(i,a,b);continue}
     let s=sep(a,b).filter(s=>cos(src.slice(s[1],b))).pop();if(!s){const m=/^[^]*\s(i|oraz)\s/.exec(N.slice(a,b));if(m)s=[a+m[0].length-m[1].length-1,a+m[0].length]} // „na śniadanie owsianka, kurczak na obiad”: dzieli ostatni przecinek
     dla(i-1,a,s?s[0]:b);if(s)dla(i,s[1],b)}
-  for(const o of O){const m=TOSAMO.exec(nz(o.txt)),z=m&&O.find(z=>z.m===KTORY(m[1])&&z!==o);if(z)o.txt=o.txt.slice(0,m.index)+z.txt+o.txt.slice(m.index+m[0].length)} // „na kolację to samo co na śniadanie”
+  const JEST=/^[ ,:(]*(?:czyli|to znaczy|tzn|to jest)(?![a-z])/,rz=s=>kawalki(s).filter(t=>t.t==='w').map(t=>t.s),opis=(po,z)=>JEST.test(nz(po))||/^ *[,:(](?! *(?:i|oraz|plus|(?:a )?do tego) )/.test(nz(po))&&rz(po).some(s=>rz(z).includes(s));
+  for(const o of O){const m=TOSAMO.exec(nz(o.txt)),z=m&&O.find(z=>z.m===KTORY(m[1]||m[2])&&z!==o);if(z){const po=o.txt.slice(m.index+m[0].length);o.txt=o.txt.slice(0,m.index)+(opis(po,z.txt)?po.replace(/^[\s,:(]*(?:(?:czyli|to znaczy|tzn\.?|to jest)(?!\p{L}))?[\s,]*/iu,''):z.txt+po)}} // „na kolację to samo co na śniadanie”, „na kolację resztki z obiadu”, a w „resztki z obiadu, kurczak i ryż” reszta mówi, co zostało
   return O.length?O:null}
 
 /* Który dzień: „wczoraj na obiad kebab”, „na kolację wczoraj była pizza, a dziś na śniadanie owsianka”, „w poniedziałek…”. Zwraca kawałki zdania po kolei: dz to dni
@@ -1176,7 +1177,7 @@ export function dniZ(tekst,dzis=new Date){ // dzis: data albo sam dzień tygodni
     if(dz===undefined||NIE_DZIEN.test(N.slice(0,a))||L.some(l=>!N.slice(l.b,a).trim()&&l.b<=a||!N.slice(b,l.a).trim()&&b<=l.a))continue;L.push({a,b,dz,zost:m[2]})} // „wczoraj na wigilii”: wystarczy samo „wczoraj”
   L.sort((x,y)=>x.a-y.a);
   if(!L.length)return null;
-  const cos=s=>/\d{3}/.test(s)||JAK.test(nz(s))||kawalki(nz(s).replace(DZIEN,(m,a,b,c,d)=>' '+(d||''))).some(t=>t.t==='w'),O=[],daj=(dz,s)=>{s=s.replace(/^[\s,.;:–-]+|[\s,;:–-]+$/g,'').replace(/^(a|i|oraz|to|no)\s+/i,'').replace(/[\s,;]+(a|i|oraz|to)$/i,'').replace(/\s{2,}/g,' ');if(!cos(s))return;const o=O.find(o=>o.dz===dz);if(o)o.txt+=', '+s;else O.push({dz,txt:s})};
+  const cos=s=>/\d{3}/.test(s)||JAK.test(nz(s))||RESZT.test(nz(s))||kawalki(nz(s).replace(DZIEN,(m,a,b,c,d)=>' '+(d||''))).some(t=>t.t==='w'),O=[],daj=(dz,s)=>{s=s.replace(/^[\s,.;:–-]+|[\s,;:–-]+$/g,'').replace(/^(a|i|oraz|to|no)\s+/i,'').replace(/[\s,;]+(a|i|oraz|to)$/i,'').replace(/\s{2,}/g,' ');if(!cos(s))return;const o=O.find(o=>o.dz===dz);if(o)o.txt+=', '+s;else O.push({dz,txt:s})};
   // „pizza wczoraj na kolację, owsianka dziś”: dzień stoi po jedzeniu, gdy w jego kawałku zdania dalej już nic do jedzenia nie ma
   const kl=(a,b)=>[...N.slice(a,b).matchAll(/[,.;\n]|(?:^|\s)(?:a potem|potem|a)(?=\s)/g)].map(m=>a+m.index+m[0].length);
   L.forEach((x,i)=>{const p=i?L[i-1].b:0,n=L[i+1]?.a??N.length;x.po=!x.nag&&!cos(src.slice(x.b,kl(x.b,n)[0]??n))&&cos(src.slice(kl(p,x.a).pop()??p,x.a))});

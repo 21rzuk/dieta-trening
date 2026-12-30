@@ -103,3 +103,9 @@ Stoi w menu ⋯ przy ćwiczeniach, które umie policzyć (`sedzR` w `core/trenin
 - Model to MediaPipe Pose lite, w całości w telefonie. 15 MB pobiera się dopiero po „Teraz ja” albo wybraniu filmu, z paskiem postępu; pliki mają `?v=` w adresie, więc `sw.js` zostawia je w pamięci po pierwszym pobraniu. W `MODS` i `REST` w `sw.js` ich nie ma i nie powinno być. Obraz nie jest zapisywany ani wysyłany.
 - Osobne komunikaty: brak zgody na aparat, aparat zajęty, przerwane pobieranie, przeglądarka bez wymaganych możliwości, telefon wolniejszy niż trzy klatki na sekundę (wtedy proponuje film).
 - Sprawdzone na postaciach 3D i w silniku Safari na komputerze. Na prawdziwych ludziach i prawdziwym iPhonie jeszcze nie, stąd „próbna wersja”.
+
+## Siła dawniej i dawny trening jeszcze raz
+
+- Arkusz ćwiczenia zaczyna się od „Trzy miesiące temu 72,5 kg, teraz 80 kg” (przy różnych powtórzeniach „70 × 8, teraz 80 × 6”) (`dawniej` w `core/ostatnie.js`): seria robocza z treningu najbliższego 90 dniom temu, w granicach 28–105 dni. „Licz rekord od” odcina starsze, a po czterech tygodniach bez ćwiczenia zdania nie ma.
+- „Zrób jeszcze raz” w arkuszu dawnego treningu (`jeszcze` w `ui/app.js`) jest tylko przy treningu, który nie ma swojego planu. Bierze ćwiczenia i liczbę zrobionych serii, a ciężary liczy ten sam cel co w planie. Ćwiczenie bez zakresu powtórzeń (dodane z listy) dostaje serie z ostatniego razu (`lastSets`), a nie z tamtego dnia.
+- Test: `tests/przegrane.js`.

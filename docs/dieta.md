@@ -30,6 +30,17 @@ Pod wykresem są najwyżej dwie liczby. Czego nie da się policzyć, tego nie ma
 
 Test: `tests/trend.js`.
 
+## Drugie śniadanie
+
+Posiłek numer 4 w `MEALS` (`core/state.js`). Numer stoi we wpisie (`item.meal`), więc nowe posiłki dochodzą tylko na końcu, a kolejność na ekranie daje `kolej(k)`: śniadanie, drugie śniadanie, obiad, kolacja, przekąski.
+
+- `settings.ds` nieustawione: cztery posiłki jak dawniej. Kto powie albo wklei „na drugie śniadanie banan”, dostaje osobny posiłek i `ds: 1`. „Cofnij” cofa jedno i drugie.
+- `ds: 1` (także Ustawienia, Dieta, „Drugie śniadanie”): zakładka „Drugie” na pulpicie, a od 10 do 13 to ono jest najbliższym posiłkiem (`terazPos`).
+- `ds: 0`: wyłączone, „drugie śniadanie” w zdaniu trafia do przekąsek. Dzień, który ma już taki wpis, dalej go pokazuje.
+- Dawne wpisy z przekąsek zostają tam, gdzie były. Angielska wersja (1.48.0) liczy te kalorie, ale nie ma takiego posiłku na liście.
+
+Test: `tests/drugie-sniadanie.js`.
+
 ## Tydzień
 
 Kafel z liczbami na górze Kalendarza otwiera „Tydzień” (`ui/tydzien.js`, `core/tydzien.js`): tydzień od poniedziałku, strzałki cofają o tydzień, a obok każdej liczby stoi ta sama z poprzedniego. Same liczby, bez ocen i bez rad.

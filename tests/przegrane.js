@@ -1,10 +1,10 @@
-// Test: rzecz do innego posiłku, waga z wcześniejszego dnia, szukanie w sieci po odmowie. Dane wymyślone.
+// Test: rzecz do innego posiłku, siła dawniej i teraz, dawny trening jeszcze raz, szukanie w sieci po odmowie. Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/przegrane.js [light|dark]   ZDJ=folder zapisuje zrzuty
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 const p2=n=>String(n).padStart(2,'0'),D=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`};
 const L='Wyciskanie sztangi na ławce',W={},tr=(n,w,r,name='Push',ex=[])=>{W['w'+n]={id:'w'+n,date:D(-n),start:Date.now()-n*864e5-36e5,end:Date.now()-n*864e5,name,ex:[{name:L,sets:[1,2,3].map(()=>({w:String(w),r:String(r),done:true}))},...ex]}};
-tr(92,72.5,7);tr(60,75,7);tr(30,77.5,7);tr(3,80,7);tr(5,80,6,'Hotel',[{name:'Plank',reps:'30-45',sets:[{w:'',r:'40',done:true},{w:'',r:'35',done:true},{w:'',r:'30'}]}]);
+tr(92,72.5,7);tr(60,75,7);tr(30,77.5,7);tr(3,80,7);tr(5,70,6,'Hotel',[{name:'Plank',reps:'30-45',sets:[{w:'',r:'40',done:true},{w:'',r:'35',done:true},{w:'',r:'30'}]}]);
 const it=(id,meal,name,g,kcal)=>({id,meal,name,g,kcal,p:5,f:5,c:5});
 const S={settings:{kcal:2300,promo:0,ob:1},days:{[D(0)]:{id:D(0),items:[it('a',0,'Skyr',150,96),it('b',0,'Banan',120,107),it('c',0,'Owsianka',60,220)]}},foods:{},favs:{},workouts:W,routines:{r:{id:'r',name:'Push',ex:[{name:L,sets:3,reps:'6-8'}]}},savedAt:Date.now()};
 (async()=>{
@@ -22,11 +22,21 @@ await E('b');await p.locator('#g').fill('200');await tap('.prz [data-m="2"]');d=
 await E('a');await tap('.prz [data-a=przC]');await tap('.prz [data-m=j]');d=await dni();ok(d[D(1)].length===3&&d[D(0)].length===3,'cały posiłek na jutro to kopia, dziś zostaje');ok(/^Skopiowane na jutro: śniadanie/.test(await tx('#toast')),'komunikat mówi, że to kopia: '+await tx('#toast'));await tap('#toast button');d=await dni();ok(!(d[D(1)]||[]).length,'„Cofnij” usuwa kopię');
 await E('c');await tap('.prz [data-m=w]');d=await dni();ok(d[D(-1)].join()==='Owsianka:0:60'&&d[D(0)].length===2,'„Wczoraj” przenosi, nie kopiuje');await tap('#toast button');d=await dni();ok(!d[D(-1)].length&&d[D(0)].length===3,'„Cofnij” oddaje na dziś');
 await E('c');await tap('.prz [data-a=przC]');await tap('.prz [data-m="1"]');d=await dni();ok(d[D(0)].every(x=>/:1:/.test(x)),'cały posiłek przeniesiony, trzy ruchy');
+await p.evaluate(async()=>{const V=document.querySelector('script[src*="app.js"]').src.split('?')[1],{S}=await import('/core/state.js?'+V);S.settings.ds=1});await E('a');ok(/drugie śniadanie/i.test(await tx('.prz')),'kto ma drugie śniadanie, przenosi też tam');await tap('.prz [data-m="4"]');d=await dni();ok(d[D(0)].includes('Skyr:4:150'),'rzecz jest w drugim śniadaniu');
 /* waga z wcześniejszego dnia */
 {const wg=()=>p.evaluate(async()=>{const V=document.querySelector('script[src*="app.js"]').src.split('?')[1],{S}=await import('/core/state.js?'+V);return Object.fromEntries(Object.entries(S.days).filter(([,d])=>d.weight).map(([k,d])=>[k,d.weight]))});
  await p.evaluate(async([a,b])=>{const V=document.querySelector('script[src*="app.js"]').src.split('?')[1],{S,day}=await import('/core/state.js?'+V);day(a,1).weight=80.1;day(b,1).weight=84},[D(-1),D(-2)]);
  await tap('[data-a=kal]');await p.locator('#dzien').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))},D(-1));await p.waitForTimeout(500);await tap('.plb [data-k=waga]');await zdj('waga');await tap('.dk [data-a=wagaA]');ok(/^Waga, wczoraj$/i.test(await p.locator('#sheet h2').innerText()),'tytuł arkusza mówi, na który dzień idzie waga');await p.fill('#wt','84,1');await tap('[data-a=saveW]');
  const w=await wg();ok(w[D(-1)]===84.1&&!w[D(0)],'waga z wczoraj poprawiona na wczoraj, dziś bez zmian: '+JSON.stringify(w)+' '+await tx('#toast'));await zdj('waga2');await tap('#toast button');ok((await wg())[D(-1)]===80.1,'„Cofnij” oddaje starą');}
+/* siła */
+await tap('#nav [data-t=trening]');await tap('#v [data-a=prog]');await p.waitForSelector('.dwn');ok(/^Trzy miesiące temu 72,5 kg, teraz 80 kg$/.test(await tx('.dwn')),'siła: '+await tx('.dwn'));await zdj('sila');
+await p.locator('#rfd').selectOption(D(-30));await tap('[data-a=recFrom]');ok(/^Miesiąc temu 77,5/.test(await tx('.dwn')),'„Licz rekord od” odcina starsze: '+await tx('.dwn'));await tap('#sheet .top [data-a=close]');
+/* jeszcze raz */
+await tap('[data-a=showW][data-id=w3]');ok(!await ile('[data-a=jeszcze]'),'trening z planu: bez „Zrób jeszcze raz”, ma swój „Start”');await tap('#sheet .top [data-a=close]');
+await tap('[data-a=showW][data-id=w5]');await zdj('raz');await tap('[data-a=jeszcze]');const w=await p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']||'{}').workouts||{}).find(w=>!w.end)).catch(()=>null)||await p.evaluate(async()=>{const V=document.querySelector('script[src*="app.js"]').src.split('?')[1],{S}=await import('/core/state.js?'+V);return Object.values(S.workouts).find(w=>!w.end)});
+ok(w&&w.name==='Hotel'&&w.ex.length===2&&w.ex[0].sets.length===3&&w.ex[1].sets.length===2&&w.ex[0].sets.every(s=>+s.w===80&&+s.r===7&&!s.done)&&w.ex[1].sets.every(s=>+s.r>=35),'„Zrób jeszcze raz”: te same ćwiczenia, tyle serii, ile było zrobionych, ciężar z ostatniego razu (80 × 7), a nie z tamtego dnia (70 × 6): '+JSON.stringify(w&&w.ex.map(e=>[e.name,e.sets])));
+/* jak to zrobić */
+await tap('.ex.on [data-a=exMenu]');await zdj('menu');await tap('[data-a=jakCw]');await p.waitForSelector('.jkc');ok(await ile('.jkc p')===3&&/Częsty błąd: /.test(await tx('.jkc')),'⋯ › „Jak to zrobić”: trzy zdania: '+await tx('.jkc'));await zdj('jak');await tap('#sheet .top [data-a=close]');
 /* sieć */
 await tap('#nav [data-t=dieta]');await tap('[data-a=add]');await p.fill('#q','tapir');await p.waitForSelector('[data-a=online]');await p.waitForTimeout(300);await tap('[data-a=online]');await p.waitForSelector('#on .card',{timeout:9000});ok(pyt===3&&/tapir/i.test(await tx('#on')),'dwie odmowy bazy, trzecia próba sama daje wynik');
 odm=9;pyt=0;await p.fill('#q','zupa z tapira');await p.waitForTimeout(600);await zdj('q');await p.waitForSelector('[data-a=online]',{timeout:4000});await p.waitForTimeout(300);await tap('[data-a=online]');await p.waitForSelector('#on [data-a=scan]',{timeout:9000});ok(pyt===3&&await ile('#on [data-a=online]')===1,'trzy odmowy: „Skanuj kod” i jeszcze raz');await zdj('siec');

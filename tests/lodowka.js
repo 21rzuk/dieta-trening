@@ -20,7 +20,7 @@ S(KOSZ,SN,{kcal:0,p:0});x=lodowka({h:13});ok(x.L.length>0&&x.L.every(q=>!q.wcel&
 S(KOSZ,[...SN,je(1,'Pierś z kurczaka surowa',150),je(2,'Jajko',168)],{kcal:0,p:0});ok(!lodowka({h:20}).L.length,'bez celu po kolacji: nie namawia na przekąskę');
 S(KOSZ,[je(0,'Ryż biały suchy',690),je(0,'Szynka drobiowa',400)]);ok(!lodowka({h:19}).L.length,'dzień już w celu albo ponad nim: bez propozycji');
 S([]);ok(!lodowka({h:13}).L.length,'bez zakupów: nic');S(['Ketchup','Piwo jasne','Cebula','Chipsy ziemniaczane'].filter(n=>B.has(n)));ok(!lodowka({h:13}).L.length,'ketchup, piwo, cebula i chipsy to nie posiłek');
-ok(poraNa([],8)===0&&poraNa([],13)===1&&poraNa([],19)===2&&poraNa(SN,9)===1&&poraNa([je(2,'Jajko',112)],19)===3,'najbliższy posiłek z godziny i z tego, co wpisane');
+{const po=(it,h)=>{ST.S.days['2020-01-01']={id:'2020-01-01',items:it};const m=poraNa('2020-01-01',h);delete ST.S.days['2020-01-01'];return m};ok(po([],8)===0&&po([],13)===1&&po([],19)===2&&po(SN,9)===1&&po([je(2,'Jajko',112)],19)===3,'najbliższy posiłek z godziny i z tego, co wpisane')}
 // zakupy nie mają ilości: świeże mięso znika po dwóch wpisach od zakupu, suche rzeczy zostają
 let s=S(KOSZ,SN);s.days[shift(t,-1)]={id:shift(t,-1),items:[je(1,'Pierś z kurczaka surowa',150),je(1,'Ryż biały suchy',80)]};ok(nazwy(lodowka({h:13}))[0].includes('Pierś z kurczaka surowa'),'kurczak wpisany raz od zakupu: jeszcze jest');
 s.days[t].items.push(je(0,'Pierś z kurczaka surowa',100));s.bought['k:'+nz('Ryż biały suchy')].d=shift(t,-3);x=nazwy(lodowka({h:13}));ok(x.length&&!x.flat().includes('Pierś z kurczaka surowa'),'po dwóch wpisach kurczaka już nie proponuje');

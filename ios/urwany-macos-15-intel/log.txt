@@ -10,3 +10,5 @@
 371.3 openurl: jeszcze raz
 504.7 WYNIK HTTP/2, pada połączenie | MARTWE | {"blad":"Error: strona milczy"}
 504.7 WYNIK HTTP/2, pada połączenie | serwer | ["strona 107.2 h2.0","cele urwany 118.6","strona 123.9 h2.0","strona 135.3 h2.0","strona 143.1 h2.0","strona 149.5 h2.0","strona 154.9 h2.0","strona 161.3 h2.0"]
+630.3 WYNIK HTTP/1.1, max-age, ucięty | MARTWE | {"blad":"Error: strona milczy"}
+630.3 WYNIK HTTP/1.1, max-age, ucięty | serwer | ["strona 35.5","cele urwany 43.4","strona 46.7","strona 49.9","strona 54.8","strona 56.4","strona 59.1","strona 60.6"]

@@ -48,3 +48,9 @@ Underlying error (domain=NSPOSIXErrorDomain, code=3):
 1982.5 zdarzenia ikona, na ekranie, zegar na cały ekran [{"t":0.15,"co":"dźwięk","st":"running","koniec":0.52,"stk":"running"}]
 1982.5 WYNIK ikona | na ekranie, zegar | {"sygnaly":[[0.15,"running",0.52]],"wyjscie":[],"powrot":[],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[-59.94,"1:00"],[-58.94,"0:59"],[-57.93,"0:58"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
 1989.3 WYNIK potem | ikona, na ekranie, zegar na cały ekran: dźwięki po następnym ptaszku | []
+2097.8 napisy ekran początkowy 2:30@73,35 | Maps@108,267 | Wed@61,306 | 30@61,330 | Calendar@63,367 | Maps@61,467 | WEDNESDAY@265,115 | 30@249,139 | No Events Today@287,200 | Calendar@293,266 | Photos@154,368 | Reminders@247,367 | News@340,367 | Health@155,467 | Wallet@247,467 | Settings@339,468 | • Search@202,718
+2113.0 napisy ekran początkowy 2:30@73,34 | Fitness@63,166 | Preview@61,267 | H@65,324 | Szlif@61,368 | Watch@154,167 | Contacts@247,166 | Utilities@154,267 | UlTests-Runner@247,267 | • Search@202,718 | Files@340,167 | Host@340,267
+2120.1 zegar dźwięku przez 1 s ["running",1.01]
+2120.1 zdarzenia ikona, powrót przed końcem, zegar na cały ekran [{"t":0.34,"co":"dźwięk","st":"running","koniec":0.71,"stk":"running"},{"t":18.42,"co":"nie widać"},{"t":58.48,"co":"widać"}]
+2120.1 WYNIK ikona | powrót przed końcem, zegar | {"sygnaly":[[0.34,"running",0.71]],"wyjscie":[18.42],"powrot":[58.48],"najwiekszaRoznicaZegara":0,"pierwszeCzasyPoPowrocie":[[58.49,"+0:58"],[59.91,"+0:59"],[60.89,"+1:00"]],"zegarNadalOtwarty":false,"ponownieWczytana":false}
+2126.8 WYNIK potem | ikona, powrót przed końcem, zegar na cały ekran: dźwięki po następnym ptaszku | []

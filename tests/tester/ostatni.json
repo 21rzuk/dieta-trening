@@ -1,8 +1,8 @@
 {
- "wersja": "1.56.0",
+ "wersja": "1.57.0",
  "liczby": {
   "blad": 0,
-  "niewygoda": 20,
+  "niewygoda": 19,
   "drobiazg": 2
  },
  "czasy": {
@@ -28,7 +28,6 @@
   "dlugie-przewijanie|div.top",
   "komunikat-zaslania|[wipeAsk]",
   "komunikat-zaslania|[zpAlt]",
-  "martwe|[exOtw]",
   "martwe|[pas-n.gr k=st]",
   "martwe|[pas-n.gr k=zk]",
   "martwe|[pas-n.gr k=zkd]",
@@ -117,6 +116,7 @@
    "nwGo k=dania",
    "nwGo k=dni",
    "nwGo k=dokoncz",
+   "nwGo k=drugie",
    "nwGo k=etykieta",
    "nwGo k=historia",
    "nwGo k=inaczej",
@@ -181,6 +181,7 @@
   ],
   "Arkusz: Dieta": [
    "close",
+   "dsT",
    "setGoal",
    "settings",
    "settings s=slady"
@@ -220,6 +221,27 @@
    "zdIn",
    "zdKc",
    "zdNa"
+  ],
+  "Arkusz: Dodaj do": [
+   "#ec",
+   "#ef",
+   "#eg",
+   "#ek",
+   "#ep",
+   "#etf",
+   "#etn",
+   "close",
+   "etyAdd",
+   "nstep n=-1 t=ec",
+   "nstep n=-1 t=ef",
+   "nstep n=-1 t=eg",
+   "nstep n=-1 t=ek",
+   "nstep n=-1 t=ep",
+   "nstep t=ec",
+   "nstep t=ef",
+   "nstep t=eg",
+   "nstep t=ek",
+   "nstep t=ep"
   ],
   "Arkusz: Dodaj ćwiczenie": [
    "#xn",
@@ -577,7 +599,6 @@
    "#q",
    "close",
    "newFood",
-   "online",
    "parBack2",
    "pick",
    "skan"
@@ -614,7 +635,15 @@
    "delW",
    "editW",
    "grajP",
+   "jeszcze",
    "wWroc"
+  ],
+  "Arkusz: [jeszcze]": [
+   "close",
+   "delW",
+   "editW",
+   "grajP",
+   "jeszcze"
   ],
   "Arkusz: [lic]": [
    "close",
@@ -637,6 +666,9 @@
    "close",
    "recFrom",
    "summary"
+  ],
+  "Arkusz: inny": [
+   "close"
   ],
   "Arkusz: jedno po drugim": [
    "#zkq",
@@ -662,6 +694,7 @@
    "exNote",
    "exSwap",
    "exSwapSave",
+   "jakCw",
    "sedz",
    "ssOt"
   ],
@@ -782,7 +815,6 @@
   "Trening (w trakcie)": [
    "#okf",
    "button",
-   "button.zgx",
    "exAdd",
    "exMenu",
    "exOtw",
@@ -795,13 +827,17 @@
    "restSkip",
    "setAdd",
    "setSel",
-   "stoK",
    "stoS",
    "tab t=dieta",
    "tab t=trening",
    "tick",
    "tickAll",
    "zegar"
+  ],
+  "Zegar przerwy": [
+   "button.zgx",
+   "restAdd",
+   "restSkip"
   ]
  }
 }

@@ -452,7 +452,7 @@ function revCard(v){if(!v)return'';
 const zakresW=()=>{const P=wagi().filter(k=>k<=today()).slice(-60),od=shift(today(),-182),N=P.filter(k=>k>=od);return N.length>1?N:P}; // 60 ostatnich ważeń z pół roku; kto waży się rzadziej, widzi wszystkie
 const wagaZm=()=>{const L=zakresW(),w=lastW(),o=L.length>1?r1(w)-r1(S.days[L[0]].weight):0;return w?d1(w)+'\u00a0kg'+(L.length>1?' ('+(o>0?'+':'')+d1(o)+'\u00a0kg)':''):''};
 const kalS=()=>sheet('Kalendarz',revCard(revNow())+regular(IC.go)+ // pod datą na górze Diety; dni otwierają się stuknięciem
-  `<div class="btns"><label class="btn sec2 inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label><button class="btn sec2" data-a="wagaA">${lastW()?'Waga '+wagaZm():'Zapisz wagę'}</button></div>`,'',null,'kal');
+  `<div class="btns fit"><label class="btn sec2 inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label><button class="btn sec2" data-a="wagaA">${lastW()?'Waga '+wagaZm():'Zapisz wagę'}</button></div>`,'',null,'kal');
 function render(){
   whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():vTrening();
   $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');

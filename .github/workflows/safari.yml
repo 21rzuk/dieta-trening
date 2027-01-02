@@ -3,12 +3,12 @@ name: Testy na silniku Safari
 # Zawsze kończy się na zielono, żeby GitHub nie słał maili: wyniki są w logu (##W, ##F, ##E).
 on:
   push:
-    branches: ['claude/project-thread-t721y2']
+    branches: ['claude/project-thread-t721y2', 'claude/project-thread-dh1g68']
     paths: ['tests/safari/start.txt']
 permissions:
   contents: read
 concurrency:
-  group: safari
+  group: safari-${{ github.ref_name }} # bieg z innej gałęzi nie przerywa tego
   cancel-in-progress: true
 jobs:
   testy:

@@ -2,6 +2,7 @@
    rodzaj i nazwa („makaron penne”, „ryba łosoś”), smak bez „o smaku” („pudding proteinowy czekolada”), dopisek („papryka mix”) i marka, która brzmi jak jedzenie („Kraina Wędlin”).
    Rozdziela dalej wszystko, co rozdzielało: „i”, przecinek, „z”, ilość w środku. Liczba mnoga i cały owoc to jedzenie obok, a nie smak („skyr borówki”, „baton banan”).
    T to kawałki zdania z core/zdanie.js: t 'w' słowo, 'A' ilość, 'p' przyimek, '|' i 'i' rozdzielają rzeczy. Zdania z oczekiwanym wynikiem: tests/etykiety.txt */
+import {WZ} from './wzor.js?v=1.66.0';
 
 /* rodzaj, a zaraz po nim nazwa, która już mówi wszystko: rodzaj odpada. Przy serze, chlebie i pestkach zostaje, gdy lista ma obie razem („ser feta”, „chleb pita”, „pestki dyni”) */
 const RODZAJE=[
@@ -39,7 +40,7 @@ const ODMIANY=[
 /* co stoi na opakowaniu, a nie jest jedzeniem */
 const DOPISEK=/^(luz|luzem|kisc|bio|eko|premium|xxl|maxi|promocja|promocji|promo|multipak|dwupak|trojpak|czteropak|szesciopak)$/,PAK=/^(pak|pack|paka|paki)$/,MIX=/^mix$/,
   ODM_JABLEK=/^(gala|ligol|szampion|champion|idared|golden|delicious|jonagold|jonaprince|gloster|cortland|lobo|antonowka|papierowka|rubin|elstar)$/,MIX_Z=/^(salat|orzech|bakali|warzyw|owoc|ziaren|nasion|kielk|ser|mies|wedlin|lisc|past|przekas|grzyb|pestek)/; // „mix sałat” to nazwa
-const NA_PIZZY=/^(kurczak|pieczark|szynk|salami|boczek|oliwk|ananas|papryk|cebul|kukurydz|tunczyk|szpinak|mozzarel|rukol|pepperoni|kebab|jalapen|brokul|kielbas|fet[ay]$|gorgonzol|karczoch|kapar|parmezan)/;
+const NA_PIZZY=WZ(/^(kurczak|pieczark|szynk|salami|boczek|oliwk|ananas|papryk|cebul|kukurydz|tunczyk|szpinak|mozzarel|rukol|pepperoni|kebab|jalapen|brokul|kielbas|fet[ay]$|gorgonzol|karczoch|kapar|parmezan)/);
 const MARKI=[['kraina','wedlin'],['kraina','mies'],['mleczna','dolina']]; // brzmią jak jedzenie, więc czytnik zrobiłby z nich szynkę i bułkę
 
 /* ---------- smaki ---------- */

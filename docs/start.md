@@ -110,6 +110,10 @@ Zmierzone z rokiem wpisów: pierwsze ułożenie 45 i 2–3 ms, ułożenie od now
 Pierwsze zdanie po otwarciu Szlifu kosztuje kilkadziesiąt razy więcej niż to samo zdanie powtórzone (1.65.0: 174 ms i 3 ms na komputerze). Nie liczenie tyle trwa, tylko układanie wzorów słów: przeglądarka robi to przy pierwszym użyciu każdego z nich.
 
 - **Litery.** `\p{L}` znaczy „litera dowolnego alfabetu świata” i każdy wzór z takim znakiem układał się od połowy do jednej milisekundy. Było ich 598. Zakres `a-zà-ỹ` (we wzorach z flagą `i`) albo `A-Za-zÀ-ÖØ-ỹ` (bez niej) układa się 0,03–0,05 ms i ma polskie, wietnamskie, greckie i cyrylicę. Zamienia to `node tools/litery.mjs`. To samo dotyczy `\p{Lu}`: w zwykłym tekście wystarczy `w===w.toUpperCase()`.
+- **Reguły śpią.** Jedno zdanie dotyczy kilku reguł z kilkuset, a układały się wszystkie. Reguła w `WZ(...)` (`core/wzor.js`) zna słowa, bez których nie może pasować („nie dojadł”, „nie zjadł”), i układa wzór dopiero, gdy któreś jest w zdaniu. Słowa wyprowadza sama ze wzoru, więc nikt ich nie pisze ręcznie i nie mogą się z nim rozjechać. Nową regułę na całe zdanie pisać przez `WZ`, wzór na pojedyncze słowo zwyczajnie (tam pytanie o słowa kosztowałoby więcej niż wzór). `tests/wzor.js` przepuszcza każdą regułę przez każde zdanie z testów i sprawdza, że żadna nie przespała trafienia.
+- **Trening tylko wtedy, gdy pada słowo z siłowni.** Każde zdanie o jedzeniu szło też przez cały czytnik treningu, żeby spytać „czy to nie trening”. Teraz `czyTrening` najpierw patrzy, czy w zdaniu jest choć jedno słowo, bez którego odpowiedź i tak brzmi „nie”.
+
+Zmierzone w Chromium, wszystkie czytniki razem, 1.65.0 i teraz: pierwsze zdanie 174 i 57 ms, drugie (inne) 106 i 12 ms, powtórzone 2–3 ms w obu. Z procesorem spowolnionym 4 razy: 787 i 243 ms, 478 i 57 ms. Zostało głównie `zdanie()` (29 ms): kilkaset wzorów na pojedyncze słowa, z których prawie każdy jest naprawdę używany.
 
 ## Skąd przychodzi nowa wersja
 

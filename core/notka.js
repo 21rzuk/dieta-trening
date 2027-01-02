@@ -3,9 +3,10 @@
    Zasada: lepiej coś pominąć, niż dopisać kalorie, których nikt nie zjadł. */
 import {zDatami} from './data.js?v=1.66.0';
 import {bezNumerow,nz} from './util.js?v=1.66.0';
+import {WZ} from './wzor.js?v=1.66.0';
 const POS='(?:(?:drugi[ea]|ii|i|pierwsz[ea]|1|2)[.]? +)?(?:śniada|sniada|śniadanko|sniadanko|obiad|obiado|lunch|kolac|przekąs|przekas|podwiecz|deser)',
   GR='(?! *(?:g|gr|gram[a-zà-ỹ]*|dag|dkg|deko|kg|ml|l|litr[a-zà-ỹ]*|szt[a-zà-ỹ]*|kcal|cal|kalori[a-zà-ỹ]*|km|min|zł|%|x|razy)(?![a-zà-ỹ]))',
-  B='(^|[\\s,;.(])',r=(s,f='giu')=>new RegExp(s,f);
+  B='(^|[\\s,;.(])',r=(s,f='giu')=>WZ(s,f);
 const NAG='((?:śniadani[ea]|obiad|obiadokolacj[ae]|lunch|kolacj[ae]|przekąsk[aię]|podwieczorek|deser)[^\\S\\n]*[:–-]?[^\\S\\n]*)',KC='(?:ok(?:oło|[.])? *|~ *|razem *|= *)?\\d{2,4} *k?cal[a-zà-ỹ]*[.]?';
 const LK='\\d(?:[\\d ]{0,4}\\d)?(?![\\d,])',KCAL=' *(?:k?cal(?![a-zà-ỹ])|(?:kilo)?kalori[a-zà-ỹ]*)',OK='(?:ok(?:oło|[.])? *|~ *|= *)?',
   SUMA='razem|suma|sumując|podsumowując|łącznie|w sumie|ogółem|ogólnie|cały dzień|bilans|total',RUCH='(?:rower|spacer|siłown|trening|basen|bieżn|biega|orbitrek)[a-zà-ỹ]*',LIMIT='limit[a-zà-ỹ]*|cel|deficyt[a-zà-ỹ]*|zapotrzebowani[ea]|spal(?:i[a-zà-ỹ]+|one|ono|onych|ani[ea])(?![a-zà-ỹ])|zosta(?:ło|je|ły)',

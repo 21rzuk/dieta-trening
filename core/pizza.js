@@ -2,6 +2,7 @@
    To jedna pizza, a nie pizza i pięć osobnych produktów. Spód, sos i mozzarella są już w margherycie, a dodatki dokładają się w takiej ilości, jaka leży na pizzy.
    Każdy dodatek: wzorzec na słowo bez ogonków, nazwa w podpisie, produkt z listy podstawowej (stąd kalorie i makro), gramy na całej pizzy (480 g). */
 import {nz} from './util.js?v=1.66.0';
+import {WZ} from './wzor.js?v=1.66.0';
 const CALA=480,DOD=[
   [/^(salami|salame|peperoni|pepperoni)$/,'salami','Salami twarde',50],[/^chorizo$/,'chorizo','Chorizo',50],[/^(nduj\w*|spianat\w+|soppressat\w+|ventricin\w+)$/,'pikantne salami','Salami włoskie',40],
   [/^(prosciutto|parmensk\w+|crudo)$/,'szynka parmeńska','Szynka parmeńska',50],[/^szynk(a|e|i|ami)$/,'szynka','Szynka',70],[/^(boczek|boczki\w*|bekon\w*|pancett\w+|guancial\w+)$/,'boczek','Boczek',50],
@@ -16,7 +17,7 @@ const CALA=480,DOD=[
   [/^(fet(a|y))$/,'feta','Feta',50],[/^(koz(i|im|iego))$/,'ser kozi','Ser kozi miękki',50],[/^(cheddar\w*)$/,'cheddar','Cheddar w plastrach',40],[/^(mascarpone)$/,'mascarpone','Mascarpone',40],
   [/^(pesto)$/,'pesto','Pesto zielone',20],[/^(smietan\w+)$/,'śmietana','Śmietana 18%',50],[/^(czosn\w+)$/,'czosnek','Czosnek',5]],
   SPOD=/^(sos(em)?|pomidorow(y|ym)|mozz?arell?\w*|bazyli\w+|oregano|oliw(a|y)|fior|latte|margherit\w+)$/, // jest już na każdej pizzy
-  OPIS=/^(ser(em)?|swiez\w+|suszon\w+|karmelizowan\w+|pikantn\w+|ostr(a|y|e|ym|ymi)|lagodn\w+|wedzon\w+|grillowan\w+|pieczon\w+|duszon\w+|marynowan\w+|konserwow\w+|czerwon\w+|zielon\w+|czarn\w+|bial\w+|gotowan\w+|dojrzewajac\w+|wlosk\w+|hiszpansk\w+|truflow\w+|koktajlow\w+|cherry|mlod\w+|buffal\w*|bufal\w*|lesn\w+|tart(y|ym|a)|plesniow\w+|bezowym?|drobiow\w+|wieprzow\w+|cotto|di|parma|natk\w+|pietruszk\w+|platk\w+|kawalk\w+|plastr\w+|dodatk\w+|podwojn\w+|extra|ekstra)$/,
+  OPIS=WZ(/^(ser(em)?|swiez\w+|suszon\w+|karmelizowan\w+|pikantn\w+|ostr(a|y|e|ym|ymi)|lagodn\w+|wedzon\w+|grillowan\w+|pieczon\w+|duszon\w+|marynowan\w+|konserwow\w+|czerwon\w+|zielon\w+|czarn\w+|bial\w+|gotowan\w+|dojrzewajac\w+|wlosk\w+|hiszpansk\w+|truflow\w+|koktajlow\w+|cherry|mlod\w+|buffal\w*|bufal\w*|lesn\w+|tart(y|ym|a)|plesniow\w+|bezowym?|drobiow\w+|wieprzow\w+|cotto|di|parma|natk\w+|pietruszk\w+|platk\w+|kawalk\w+|plastr\w+|dodatk\w+|podwojn\w+|extra|ekstra)$/),
   LACZ=/^(z|ze|i|oraz|na|w|do|plus|,|:|-|\+)$/,NAZWA=/^[a-z]{4,}$/;
 // pizze, które wszędzie mają ten sam skład: do nazwy dochodzą te dodatki, nawet gdy ktoś przeczytał tylko nazwę
 const ZNANE={hawajska:'ananas,szynka',capricciosa:'szynka,pieczarki,oliwki',diavola:'salami',funghi:'pieczarki',vegetariana:'papryka,cebula,pieczarki,oliwki',wegetarianska:'papryka,cebula,pieczarki,oliwki',tonno:'tuńczyk,cebula',parma:'szynka parmeńska,rukola,parmezan',napoletana:'anchois,oliwki',stagioni:'szynka,pieczarki,karczochy,oliwki',kebab:'kebab,cebula'},BAZOWE=/^(hawajska|capricciosa)$/;
@@ -25,16 +26,16 @@ const KUBEK=[[/^czosnk/,'czosnkowy'],[/^(ostr|pikantn)/,'ostry'],[/^mieszan/,'mi
 /* Inne nazwy tego samego: „dwa kawałki capricciosy”, „cztery pory roku”, „prosciutto e funghi”, „z mięsem kebab”. „Pizza” dochodzi tylko tam, gdzie nie padła chwilę wcześniej. */
 const PRZED=(s,i)=>/pizz[a-zà-ỹ]*(?:[\s,]+[a-zà-ỹ]+){0,4}[\s,]*$/iu.test(s.slice(0,i));
 const nazwy=t=>t
-  .replace(/(kawał(?:ek|ki|ków|eczek)|pół|połow[aęy]|ćwierć)\s+(?=(?:capric+ios|margherit|hawajskiej|pep+eroni|diavol|funghi|quat+ro)[a-zà-ỹ]*(?![a-zà-ỹ]))/giu,(m,a,i,s)=>PRZED(s,i)?m:a+' pizzy ')
-  .replace(/(^|[\s,])(?=(?:capric+ios|margherit|diavol)[aeęąy](?![a-zà-ỹ]))/giu,(m,a,i,s)=>PRZED(s,i+m.length)||/(sałat|kanap|bułk|bagiet|gus+ep+)[a-zà-ỹ]*\s*$/iu.test(s.slice(0,i))?m:a+'pizza ')
-  .replace(/(pizz[a-zà-ỹ]+) (?:cztery|4) pory roku/giu,'$1 stagioni').replace(/(pizz[a-zà-ỹ]+) quat+ro stag+ion[a-zà-ỹ]+/giu,'$1 stagioni')
-  .replace(/(pizz[a-zà-ỹ]+) prosciut+o (?:e |i |con )?funghi/giu,'$1 z szynką i pieczarkami').replace(/(pizz[a-zà-ỹ]+) prosciut+o cot+o/giu,'$1 z szynką').replace(/(pizz[a-zà-ỹ]+) salame(?: pic+ante)?/giu,'$1 z salami')
-  .replace(/(pizz[a-zà-ỹ]+) (?:ze? )?(?:owoc(?:e|ami) morza|frutti di mare)/giu,'$1 z owocemorza').replace(/mięs(?:o|em|a) (?:z )?(?=(?:kebab|gyros))/giu,'');
+  .replace(WZ(/(kawał(?:ek|ki|ków|eczek)|pół|połow[aęy]|ćwierć)\s+(?=(?:capric+ios|margherit|hawajskiej|pep+eroni|diavol|funghi|quat+ro)[a-zà-ỹ]*(?![a-zà-ỹ]))/giu),(m,a,i,s)=>PRZED(s,i)?m:a+' pizzy ')
+  .replace(WZ(/(^|[\s,])(?=(?:capric+ios|margherit|diavol)[aeęąy](?![a-zà-ỹ]))/giu),(m,a,i,s)=>PRZED(s,i+m.length)||/(sałat|kanap|bułk|bagiet|gus+ep+)[a-zà-ỹ]*\s*$/iu.test(s.slice(0,i))?m:a+'pizza ')
+  .replace(WZ(/(pizz[a-zà-ỹ]+) (?:cztery|4) pory roku/giu),'$1 stagioni').replace(WZ(/(pizz[a-zà-ỹ]+) quat+ro stag+ion[a-zà-ỹ]+/giu),'$1 stagioni')
+  .replace(WZ(/(pizz[a-zà-ỹ]+) prosciut+o (?:e |i |con )?funghi/giu),'$1 z szynką i pieczarkami').replace(WZ(/(pizz[a-zà-ỹ]+) prosciut+o cot+o/giu),'$1 z szynką').replace(WZ(/(pizz[a-zà-ỹ]+) salame(?: pic+ante)?/giu),'$1 z salami')
+  .replace(WZ(/(pizz[a-zà-ỹ]+) (?:ze? )?(?:owoc(?:e|ami) morza|frutti di mare)/giu),'$1 z owocemorza').replace(/mięs(?:o|em|a) (?:z )?(?=(?:kebab|gyros))/giu,'');
 const slowa=t=>{const o=[],re=/[A-Za-zÀ-ÖØ-ỹ]+|\d+|[,:+-]/gu;let m;while(m=re.exec(t))o.push({r:nz(m[0]),o:m[0],a:m.index,b:m.index+m[0].length});return o};
 /* tekst → {txt: to samo zdanie, w którym całą pizzę zastępuje „pizza margherita”, P: [{nazwa, dod}]}; null, gdy nie ma pizzy z listą dodatków */
 function pizzaMenu(tekst){
   const caly=tekst,pory=/pory roku/i.test(tekst);tekst=nazwy(tekst);if(!/pizz/i.test(tekst))return null;
-  tekst=tekst.replace(/(^|[\s,])na (?:bardzo )?(?:cienk|grub|włosk|klasyczn|puszyst)[a-zà-ỹ]* (?:cie[sś]cie|spodzie)/giu,'$1').replace(/(pizz[a-zà-ỹ]+) (?:quat?tro form+ag+i|4 sery)/giu,'$1 cztery sery'); // ciasto nie zmienia składu, a zagubione robiło z pizzy osiem rzeczy
+  tekst=tekst.replace(WZ(/(^|[\s,])na (?:bardzo )?(?:cienk|grub|włosk|klasyczn|puszyst)[a-zà-ỹ]* (?:cie[sś]cie|spodzie)/giu),'$1').replace(WZ(/(pizz[a-zà-ỹ]+) (?:quat?tro form+ag+i|4 sery)/giu),'$1 cztery sery'); // ciasto nie zmienia składu, a zagubione robiło z pizzy osiem rzeczy
   // „dwa kawałki pizzy z ośmiu”: ktoś sam powiedział, na ile była pokrojona
   tekst=tekst.replace(/(^|[\s,])(\d|jeden|dwa|trzy|cztery|pięć|sześć)? ?kawał[a-zà-ỹ]* (pizz[^,]*?) z(?:e)? (\d+|czterech|sześciu|ośmiu|dziesięciu|dwunastu)(?: kawałków)?(?=$|[\s,.])/giu,(c,a,n,p,z)=>{const N=+n||1+['jeden','dwa','trzy','cztery','pięć','sześć'].indexOf((n||'jeden').toLowerCase()),Z=+z||{czterech:4,sześciu:6,ośmiu:8,dziesięciu:10,dwunastu:12}[z.toLowerCase()];return Z>=4&&Z<=16&&N<=Z?a+Math.round(N/Z*CALA)+' g '+p:c});
   const T=slowa(tekst),P=[];let wy='',od=0;
@@ -86,4 +87,4 @@ function burgerDodaj(w,P,BASE){let i=0;
   return w.map(x=>{if(x.brak||x.name!=='Burger domowy'||!P[i])return x;const D=P[i++].map(d=>({...d,g:d.g*Math.max(1,Math.round(x.g/300)),f:BASE.find(f=>f.name===d.p)})).filter(d=>d.f),g=x.g+D.reduce((s,d)=>s+d.g,0),na=k=>(x[k]*x.g+D.reduce((s,d)=>s+d.f[k]*d.g,0))/g;if(!D.length)return{...x,sure:1};
     return{...x,sure:1,name:'Burger: '+D.map(d=>d.n).join(', '),g:Math.round(g/5)*5,kcal:na('kcal'),p:na('p'),f:na('f'),c:na('c'),pz:1}})}
 /* zdanie z menu → rozpoznane rzeczy; czytaj(tekst) to zwykłe rozumienie zdania */
-export function zMenu(s,czytaj,BASE){s=s.replace(/(^|[\s,])steak(?! fries)/gi,'$1stek');const b=burgerMenu(s),p=pizzaMenu(b?b.txt:s);let w=czytaj(p?p.txt:b?b.txt:s);const{siec,zest}=w;if(p)w=pizzaDodaj(w,p.P,BASE);if(b)w=burgerDodaj(w,b.P,BASE);w.siec=siec;w.zest=zest;return w}
+export function zMenu(s,czytaj,BASE){s=s.replace(WZ(/(^|[\s,])steak(?! fries)/gi),'$1stek');const b=burgerMenu(s),p=pizzaMenu(b?b.txt:s);let w=czytaj(p?p.txt:b?b.txt:s);const{siec,zest}=w;if(p)w=pizzaDodaj(w,p.P,BASE);if(b)w=burgerDodaj(w,b.P,BASE);w.siec=siec;w.zest=zest;return w}

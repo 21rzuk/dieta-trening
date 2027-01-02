@@ -1,6 +1,7 @@
 /* Co telefon usłyszał zamiast jedzenia: „buka z masłem” (bułka), „gefil” (kefir), „czy kromki” (trzy). node tests/slysze.js. Bez DOM.
    Zmienia się tylko słowo, którego nie zna ani lista, ani duża baza, i tylko na jedno zwykłe jedzenie, które brzmi prawie tak samo. Rzecz z takim słowem zawsze prosi o sprawdzenie. */
 import {nz} from './util.js?v=1.66.0';
+import {WZ} from './wzor.js?v=1.66.0';
 import {stem} from './zdanie.js?v=1.66.0';
 import {gadka} from './notka.js?v=1.66.0';
 const JEDZENIE=`bułka chleb masło twaróg twarożek serek jajko jajecznica omlet owsianka jaglanka kasza makaron ziemniaki frytki kotlet schabowy mielony kurczak indyk wołowina wieprzowina szynka kiełbasa kabanos parówka boczek salami pasztet
@@ -22,7 +23,7 @@ export function odlegly(a,b){a=a.replace(/ch/g,'h');b=b.replace(/ch/g,'h');let d
 export function podobne(slowo){const s=stem(nz(slowo)),L=s.length,ile=L<5?.5:L<7?1:1.5;if(L<3||slowo.length<4||ZWYKLE.has(s))return null;let n=9,o=null,drugi=9;
   for(const[t,r]of JEDZENIE){if(Math.abs(t.length-L)>2)continue;const d=odlegly(s,t);if(d<n){drugi=n;n=d;o=r}else if(d<drugi)drugi=d}
   return n>0&&n<=ile&&drugi>n?o+slowo.slice(L).toLowerCase().replace(/^y/,/[kg]$/.test(o)?'i':'y'):null}
-const r=(w,f='giu')=>new RegExp(w,f),P='(^|[^a-zà-ỹ\\d])',K='(?![a-zà-ỹ])',MIARY='(?:kromki|kromeczki|plastry|plasterki|kawałki|kawałeczki|łyżki|łyżeczki|szklanki|kostki|sztuki|garście|kubki|talerze|jajka|parówki|tosty)';
+const r=(w,f='giu')=>WZ(w,f),P='(^|[^a-zà-ỹ\\d])',K='(?![a-zà-ỹ])',MIARY='(?:kromki|kromeczki|plastry|plasterki|kawałki|kawałeczki|łyżki|łyżeczki|szklanki|kostki|sztuki|garście|kubki|talerze|jajka|parówki|tosty)';
 /* „mandarynki czy”, „czy kromki”: zgubione „t”. „Kawa czy herbata” to dalej jedno albo drugie. */
 const STALE=[[r(P+'czy(?= '+MIARY+K+')'),(c,a,i,t)=>/(wiem|sprawd[a-zà-ỹ]*|zależy|pamiętam)[\s,]*$/iu.test(t.slice(0,i))||/ czy /i.test(t.slice(i+4))?c:a+'trzy'],[r('(^|[^a-zà-ỹ])(?!nie |wiem |albo |ani )([a-zà-ỹ]{3,}(?:ki|ka|ty|ny|gi)) czy(?=$|[,;.\\n]| (?:na|i|oraz|do|a|z|w) )'),'$1trzy $2'],
   [r(P+'(?:s?kryr|skir|z kir)(em|u|y|a)?'+K),'$1skyr$2'],[r(P+'[kh]an[ao]mber(t?)(em|a|y)?'+K),'$1camembert$3'],[r(P+'szak(iem|em|a|i)'+K),(c,a,k)=>a+'szejk'+({em:'iem'}[k]||k)],

@@ -498,3 +498,5 @@ kiwi bio|^kiwi( |$)|50|120
 banany premium|^banan( |$)(?!.*susz)|90|160
 chleb eko|^chleb (pszen|zytni|zwyk|razow|pelno|miesz)|25|90
 mięso z rosołu|^kurczak.*gotowan|80|200
+barszcz czerwony z uszkami|^barszcz z uszkami$|200|500
+czerwony barszcz z uszkami|^barszcz z uszkami$|200|500

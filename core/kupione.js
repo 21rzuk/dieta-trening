@@ -8,6 +8,6 @@ const TRWALE=/mrozon|puszk|puszce|konserw|suszon|suche|suchy|sucha/;
 export const termin=n=>TRWALE.test(nz(n))?60:TERMIN[grp(n)]||(grp(n)?60:14); // ile dni rzecz zostaje na liście
 export const kid=n=>'k:'+nz(n).replace(/\s+/g,' ').trim();
 export const kupione=(t=today())=>Object.values(S.bought).filter(x=>x&&x.name&&x.x>=t&&!x.off);
-export function kupLista(meal){ // kolejność: co zwykle trafia do posiłku, potem najnowszy zakup, potem kolejność z paragonu
-  const rc=recents(meal),ix=n=>{const i=rc.findIndex(y=>nz(y.name)===nz(n));return i<0?1e9:i};
-  return kupione().map(x=>{const y=rc[ix(x.name)];return{...x,g:y?y.g:x.g,src:'kupione',kup:1,i:ix(x.name)}}).sort((a,b)=>a.i-b.i||(a.d<b.d?1:a.d>b.d?-1:0)||a.o-b.o)}
+export function kupLista(meal,rc=null){ // rc: recents(meal), gdy ktoś już je ma; kolejność: co zwykle trafia do posiłku, potem najnowszy zakup, potem kolejność z paragonu
+  const K=kupione();if(!K.length)return[];rc=rc||recents(meal);const nr=new Map;rc.forEach((y,i)=>{const n=nz(y.name);if(!nr.has(n))nr.set(n,i)});
+  return K.map(x=>{const i=nr.get(nz(x.name))??1e9,y=rc[i];return{...x,g:y?y.g:x.g,src:'kupione',kup:1,i}}).sort((a,b)=>a.i-b.i||(a.d<b.d?1:a.d>b.d?-1:0)||a.o-b.o)}

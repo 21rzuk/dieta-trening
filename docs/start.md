@@ -85,6 +85,16 @@ Szukane słowo przegląda 0,2 MB różnych słów zamiast 1,4 MB nazw, a zestawy
 
 Zmierzone w Chromium na komputerze i z procesorem spowolnionym 4 razy (1.65.0, potem ta wersja): przygotowanie bazy po pobraniu 133 i 2 ms (574 i 8 ms), litera w szukaniu 7–22 i 1–3 ms (24–65 i 4–16 ms). Dalej się nie opłaca: samo skopiowanie 2,5 MB w pamięci to 1 ms, a z tych 2 ms większość to przeczytanie słów. `tests/spis.js` pilnuje, żeby `baza.txt` była z tego samego `produkty.txt` i znajdowała to samo, co czytanie nazw słowo po słowie.
 
+## Litera w szukaniu
+
+Od litery do obrazu Szlif robi pięć rzeczy: szuka (1 ms), sprawdza, czy to już zdanie (0,7 ms), przegląda ostatnie dni (0,3 ms), składa wiersze i oddaje je przeglądarce, która układa je i maluje (4 ms). Czasy z komputera, na telefonie spowolnionym 4 razy są cztery razy dłuższe.
+
+- Na ekranie mieści się najwyżej 14 wierszy, z klawiaturą 7. `flist` w `ui/app.js` rysuje je w tej samej klatce, a pozostałe (do 60) dokłada `reszta` zaraz po niej. Gdy szybciej przyjdzie następna litera, tamtych nie układa się wcale. Ten sam tekst rysuje się cały naraz, żeby przewinięta lista nie skoczyła.
+- Między zmianą strony a końcem `flist` nie wolno pytać o rozmiary (`innerHeight`, `scrollTop`, `getBoundingClientRect`): przeglądarka układa wtedy stronę dwa razy, co kosztuje 2–3 ms na literę.
+- `content-visibility` na wierszach nic nie dało, a podmienianie samych napisów zamiast wierszy dało 3 ms na wolnym telefonie i zero na szybkim, więc ich nie ma.
+
+Zmierzone w Chromium, 1.65.0 i teraz, rok wpisów, klawiatura na ekranie, osiem haseł litera po literze, od litery do narysowanej klatki: mediana 13,4 i 8,6 ms, najwolniejsze 5% 20 i 14 ms; z procesorem spowolnionym 4 razy 57 i 34 ms, 84 i 54 ms.
+
 ## Spis słów do zdania
 
 „Dwie bułki z szynką i kawa” trzeba porównać z każdą nazwą, którą Szlif zna: z ostatnio jedzonymi, kupionymi, ulubionymi, własnymi i z listą podstawową. Robi to `kandydaci(moje, miary, MM, BASE)` w `core/zdanie.js`, a oddaje spis o trzech częściach:
@@ -94,6 +104,16 @@ Zmierzone w Chromium na komputerze i z procesorem spowolnionym 4 razy (1.65.0, p
 - `Razem`: łączy obie i pamięta, które nazwy z listy podstawowej osoba ma u siebie (wtedy wygrywa jej wersja).
 
 Zmierzone z rokiem wpisów: pierwsze ułożenie 45 i 2–3 ms, ułożenie od nowa po zapisie 30 i 0,2 ms. Zostało to, czego nie da się nie zrobić: przejść raz przez rzeczy osoby. `tests/spis.js` pyta obie wersje spisu, ułożoną z góry i na żądanie, o każde słowo z bazy i porównuje odpowiedzi.
+
+## Pierwsze zdanie
+
+Pierwsze zdanie po otwarciu Szlifu kosztuje kilkadziesiąt razy więcej niż to samo zdanie powtórzone (1.65.0: 174 ms i 3 ms na komputerze). Nie liczenie tyle trwa, tylko układanie wzorów słów: przeglądarka robi to przy pierwszym użyciu każdego z nich.
+
+- **Litery.** `\p{L}` znaczy „litera dowolnego alfabetu świata” i każdy wzór z takim znakiem układał się od połowy do jednej milisekundy. Było ich 598. Zakres `a-zà-ỹ` (we wzorach z flagą `i`) albo `A-Za-zÀ-ÖØ-ỹ` (bez niej) układa się 0,03–0,05 ms i ma polskie, wietnamskie, greckie i cyrylicę. Zamienia to `node tools/litery.mjs`. To samo dotyczy `\p{Lu}`: w zwykłym tekście wystarczy `w===w.toUpperCase()`.
+- **Reguły śpią.** Jedno zdanie dotyczy kilku reguł z kilkuset, a układały się wszystkie. Reguła w `WZ(...)` (`core/wzor.js`) zna słowa, bez których nie może pasować („nie dojadł”, „nie zjadł”), i układa wzór dopiero, gdy któreś jest w zdaniu. Słowa wyprowadza sama ze wzoru, więc nikt ich nie pisze ręcznie i nie mogą się z nim rozjechać. Nową regułę na całe zdanie pisać przez `WZ`, wzór na pojedyncze słowo zwyczajnie (tam pytanie o słowa kosztowałoby więcej niż wzór). `tests/wzor.js` przepuszcza każdą regułę przez każde zdanie z testów i sprawdza, że żadna nie przespała trafienia.
+- **Trening tylko wtedy, gdy pada słowo z siłowni.** Każde zdanie o jedzeniu szło też przez cały czytnik treningu, żeby spytać „czy to nie trening”. Teraz `czyTrening` najpierw patrzy, czy w zdaniu jest choć jedno słowo, bez którego odpowiedź i tak brzmi „nie”.
+
+Zmierzone w Chromium, wszystkie czytniki razem, 1.65.0 i teraz: pierwsze zdanie 174 i 57 ms, drugie (inne) 106 i 12 ms, powtórzone 2–3 ms w obu. Z procesorem spowolnionym 4 razy: 787 i 243 ms, 478 i 57 ms. Zostało głównie `zdanie()` (29 ms): kilkaset wzorów na pojedyncze słowa, z których prawie każdy jest naprawdę używany.
 
 ## Skąd przychodzi nowa wersja
 

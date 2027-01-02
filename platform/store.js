@@ -64,11 +64,12 @@ const dopisz=()=>{const t=dopiski(S);if(!lsSet('fit.z',t))return false;zOst=t;re
 function calosc(){cala=0;ost=zapis(S);store.ls=lsSet('fit.v1',ost);if(store.ls){spisane();zOst=null;lsDel('fit.z');if(lsGet('fit.brakm'))lsDel('fit.brakm')}return store.ls}
 function flush(){clearTimeout(saveT);saveT=0;if(idb&&ost){idbSave(ost);ost=''}fileSave()}
 const potem=ms=>{clearTimeout(saveT);saveT=setTimeout(flush,ms)};
+const zKarty=()=>{const z=lsGet('fit.z');if(z===zOst)return 0;zOst=z;return z?doloz(czytaj(z)):0}; // dopiski, które zapisała druga karta: dochodzą do moich, zanim moje je przykryją
 let wKol=0; // zapis czeka na koniec bieżącego stuknięcia: jedno stuknięcie to jeden zapis, choćby zmieniło trzy rzeczy. Kolejka mikrozadań rusza, zanim przeglądarka zrobi cokolwiek innego
-function zrob(){if(!wKol||koniec)return;wKol=0;
+function zrob(){if(!wKol||koniec)return;wKol=0;const obce=zKarty();
   if(cala&&!znana){zmianaWszystkiego(S);cala=0}
   let ok=!cala&&dopisz();if(ok){if(FS)potem(300)}else if(znana){ok=calosc();potem(ok?300:0)}
-  store.ok=ok||!!idb||store.file||!znana;if(!store.ok)hooks.warn();if(KOMP)sprawdz()}
+  store.ok=ok||!!idb||store.file||!znana;if(!store.ok)hooks.warn();if(KOMP)sprawdz();if(obce)hooks.adopted()}
 export function flushNow(){zrob();zInnej();if(znana&&!koniec&&(cala||!bezZmian()))calosc();if(saveT||ost)flush();return chain} // przy wyjściu w tło i zamykaniu strony
 const zTelefonu=()=>{const o=czytaj(lsGet('fit.v1'))||blank();naloz(o,czytaj(lsGet('fit.z')));return odczyt(o)}; // to, co wróciłoby po nagłym końcu w tej chwili
 if(LOKAL)globalThis.zapisane=zTelefonu; // odczyt dla testów
@@ -81,7 +82,7 @@ const ruszone=()=>{S.savedAt=szczyt=po(szczyt,S.savedAt);if(!wKol){wKol=1;queueM
    persist() znaczy „zmieniło się coś jeszcze” i zapisuje całość, więc nie dla tego, co zdarza się przy każdym stuknięciu. */
 export function persist(){cala=1;ruszone()}
 export const put=(kind,id)=>{const x=id==null?S[kind]:S[kind][id];if(id!=null)x.id=id;if(id!=null||kind==='settings')x.u=po(x.u);zmiana(kind,id);ruszone()};
-export const del=(kind,id)=>{delete S[kind][id];zmiana(kind,id);ruszone()};
+export const del=(kind,id)=>{delete S[kind][id];ruszone();zmiana(kind,id,S.savedAt)};
 
 /* start: najpierw localStorage (od razu, bez czekania), potem IndexedDB i plik; nowszy zapis wygrywa */
 let raw0=null,czas0=0; // zapis taki, jak go zostawiła poprzednia wersja, i jego godzina
@@ -108,10 +109,9 @@ export function startStore(h){hooks={...hooks,...h};
 
 /* Druga otwarta karta z tym samym dziennikiem (na Androidzie i komputerze ikona i przeglądarka mają wspólną pamięć). Każda trzyma cały stan u siebie, więc bez tego
    stuknięcie w starszej karcie nadpisałoby to, co wpisała nowsza. Karta bierze nowsze rzeczy, gdy tylko się pojawią, i jeszcze raz przy powrocie na ekran i przy wyjściu. */
-function zInnej(){if(wiped||wKol||koniec)return;const js=lsGet('fit.v1'),z=lsGet('fit.z');let n=0;
+function zInnej(){if(wiped||wKol||koniec)return;const js=lsGet('fit.v1');let n=0;
   if(js&&kiedy(js)>(S.savedAt||0)){const moje=bezZmian()?null:czytaj(dopiski(S));if(adopt(czytaj(js))){spisane();n=1;if(moje)doloz(moje)}}
-  if(z!==zOst){zOst=z;if(z)n+=doloz(czytaj(z))}
-  if(n)hooks.adopted()}
+  if(zKarty()||n)hooks.adopted()}
 if(typeof document==='object'&&typeof addEventListener==='function'){
   addEventListener('storage',e=>{if(e.key!=='fit.v1'&&e.key!=='fit.z')return;if(e.newValue)zInnej();else setTimeout(()=>{if(!wiped&&S.savedAt&&!['fit.v1','fit.z','fit.brakm'].some(lsGet)){koniec=1;location.reload()}},600)}); // w drugiej karcie „Usuń wszystkie dane”
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)zInnej()})}

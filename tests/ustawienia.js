@@ -74,7 +74,7 @@ await tap('#sheet [data-a=close]');
 const dieta=async()=>{await tap('[data-a=settings]');await p.waitForTimeout(150);await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);await tap('#sheet [data-a=setGoal]');await p.waitForTimeout(150);if(await p.locator('#obs').isVisible())await tap('#obs')};
 await dieta();
 await p.fill('#sk','1100');await tap('[data-a=saveS]');await p.waitForTimeout(150);
-ok((await toastTxt()).includes('Poniżej 1200 kcal dziennie ustal dietę z lekarzem albo dietetykiem')&&await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).settings.kcal)===1100,'cel 1100 kcal: zapisany z ostrzeżeniem');
+ok((await toastTxt()).includes('Poniżej 1200 kcal dziennie ustal dietę z lekarzem albo dietetykiem')&&await p.evaluate(()=>zapisane().settings.kcal)===1100,'cel 1100 kcal: zapisany z ostrzeżeniem');
 await dieta();
 ok(nbs(await p.locator('#sheet').textContent()).includes('Poniżej 1200 kcal'),'„Cel kalorii” pokazuje ostrzeżenie przy niskim celu');
 await p.fill('#sk','2500');await tap('[data-a=saveS]');await p.waitForTimeout(150);

@@ -59,7 +59,7 @@ await q.tap('#sheet [data-a=close]');
 await q.tap('[data-a=settings]');await q.tap('#sheet .row[data-a=nowe]');ok((await grupy(q))[0]==='Nowe','do zamknięcia aplikacji „Nowe” zostaje na górze listy');await q.ctx.close();
 
 // zwinięta lista: „Dalej” idzie po kolei, niczego nie pomija i nie włącza próby (Sędzia); włącza ją dopiero jej własne „Pokaż”, a „Dalej” idzie wtedy po tej samej liście, choć próba przestawia się w grupie
-{const q=await otworz(dane(),STARA),sedz=()=>q.p.evaluate(()=>!!JSON.parse(localStorage.getItem('fit.v1')).settings.sedz),zam=()=>q.p.evaluate(()=>{if(document.querySelector('#shade').classList.contains('on'))document.querySelector('#sheet [data-a=close]').click()}),
+{const q=await otworz(dane(),STARA),sedz=()=>q.p.evaluate(()=>!!zapisane().settings.sedz),zam=()=>q.p.evaluate(()=>{if(document.querySelector('#shade').classList.contains('on'))document.querySelector('#sheet [data-a=close]').click()}),
  idz=async(sel,n,od=0)=>{const W=[];await q.tap(sel);for(let i=od;i<n;i++){W.push(await q.p.$eval('#nwt',e=>e.textContent));await zam();await q.p.waitForTimeout(400);if(i<n-1&&await q.p.locator('#nwp').isVisible())await q.tap('#nwp [data-a=nwGo]')}return W.every((w,i)=>w===`Co nowego: ${od+i+1}\u00a0z\u00a0${n}`)&&W[W.length-1]};
  await nowe(q);const K=await q.p.$$eval('#sheet [data-a=nwGo]',L=>L.map(e=>e.dataset.k)),n=K.length,s=K.indexOf('sedzia'),a=await idz('#sheet [data-a=nwGo]',n-1);ok(n>5&&s>0&&a&&!await sedz(),`zwinięta lista: ${n-1} rzeczy po kolei, a próba sama się nie włącza (${a})`);
  await q.tap('#nwp [data-a=nowe]');const b=await idz('#sheet [data-k=sedzia]',n,s);ok(b&&await sedz(),`„Pokaż” przy próbie włącza ją, a dalej idzie reszta (${b})`);await q.ctx.close()}
@@ -81,7 +81,7 @@ ok(/^koniec$/i.test(await q.tx('#nwp [data-a=nwGo]')),'ostatnia rzecz: zamiast �
 await tap('#nwp [data-a=nowe]');ok(await q.n('#sheet [data-a=nwGo]')===ile,'„Lista” na pasku wraca do listy, rozwiniętej tak samo');await tap('#sheet [data-a=close]');
 const nad=await p.evaluate(()=>{const a=document.querySelector('#nwp').getBoundingClientRect(),n=(document.querySelector('#v .dk')||document.querySelector('nav')).getBoundingClientRect();scrollTo(0,1e6);const L=[...document.querySelectorAll('#v .sec')].pop().getBoundingClientRect();return[Math.round(a.bottom-n.top),L.bottom<=a.top+1]});ok(Math.abs(nad[0])<4&&nad[1],'pasek stoi nad nawigacją i nie zasłania dołu strony ('+nad+')'); // w ciemnym nawigacja ma jeszcze linię u góry
 await tap('#nwp [data-a=nwGo]');ok(await p.locator('#nwp').isHidden()&&!await p.evaluate(()=>document.body.classList.contains('upd')),'„Koniec” chowa pasek');
-ok(await q.ls('fit.skan')==='kod'&&await p.evaluate(k=>{const s=JSON.parse(localStorage.getItem('fit.v1'));return s.days[k].items.length===1&&Object.keys(s.routines).join()==='g'},t),'samo oglądanie niczego nie dopisuje i nie zmienia zapamiętanej zakładki skanowania');
+ok(await q.ls('fit.skan')==='kod'&&await p.evaluate(k=>{const s=zapisane();return s.days[k].items.length===1&&Object.keys(s.routines).join()==='g'},t),'samo oglądanie niczego nie dopisuje i nie zmienia zapamiętanej zakładki skanowania');
 await p.waitForTimeout(3200);ok(await q.n('.tu')===0,'ramka znika sama');await q.ctx.close();
 
 // czego jeszcze nie widać, bo dziennik jest pusty: komunikat zamiast pustego ekranu

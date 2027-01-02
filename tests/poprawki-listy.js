@@ -10,7 +10,7 @@ const otworz=async tekst=>{const c=await br.newContext({viewport:{width:390,heig
   const tap=async l=>{await p.locator(l).first().tap();await p.clock.runFor(900)},lista=()=>p.evaluate(()=>[...document.querySelectorAll('#zdl .row.it')].map(r=>r.querySelector('.qx').firstChild.textContent+' '+r.querySelector('pas-n b').textContent).join(', '));
   const gramy=async(j,o)=>{const b=await p.locator(`#zdl pas-n[data-j="${j}"]`).boundingBox(),s=await c.newCDPSession(p),x=b.x+b.width/2,y=b.y+b.height/2,t=(type,X)=>s.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:X,y}]});await t('touchStart',x);for(let i=1;i<=12;i++){await t('touchMove',x+i*o);await p.clock.runFor(30)}await t('touchEnd');await p.clock.runFor(900)};
   const doszla=async()=>{baza();for(let i=0;i<60;i++){await p.waitForTimeout(100);await p.clock.runFor(300)}};
-  const zapis=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).days).flatMap(d=>d.items).map(i=>i.meal+' '+i.name+' '+(i.g?Math.round(i.g):i.kcal+' kcal')).join(', '));
+  const zapis=()=>p.evaluate(()=>Object.values(zapisane().days).flatMap(d=>d.items).map(i=>i.meal+' '+i.name+' '+(i.g?Math.round(i.g):i.kcal+' kcal')).join(', '));
   await tap('[data-a=obGo][data-t=dieta]');await p.fill('#q',tekst);await p.clock.runFor(1500);for(let i=0;i<50&&!await p.locator('#zdl .row.it').count();i++){await p.waitForTimeout(100);await p.clock.runFor(300)}
   return{c,p,tap,lista,gramy,doszla,zapis}};
 {const{c,p,tap,lista,gramy,doszla,zapis}=await otworz('kurczak z ryżem i brokułem'),a=await lista();

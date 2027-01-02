@@ -36,7 +36,7 @@ const open=async(o={},days={})=>{const c=await b.newContext({viewport:{width:402
     await p.waitForTimeout(ms);if(puść)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})};
   q.otworz=async n=>{await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').tap();await p.fill('#q',n);await p.waitForTimeout(250);await p.locator('#fl [data-a=pick]').first().tap();await p.waitForSelector('#g')}; // rysunek wczytuje się przy pierwszym produkcie, dopiero z nim otwiera się porcja
   q.stan=async(ms=900)=>{await p.waitForTimeout(ms);return p.evaluate(()=>({t:document.querySelector('.kes>div b').textContent.replace(/\u00a0/g,' '),k:document.querySelector('.kes>div span').textContent.replace(/\u00a0/g,' '),g:document.querySelector('#g').value,z:[...document.querySelectorAll('.kes>p svg [data-i]')].filter(g=>g.style.display==='none').length,d:!document.querySelector('.ksd').hidden,c:!document.querySelector('.kst').hidden}))};
-  q.items=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D());
+  q.items=()=>p.evaluate(k=>(zapisane().days[k]||{items:[]}).items,D());
   q.shut=async()=>{await p.waitForTimeout(350);await p.evaluate(()=>{const x=document.querySelector('#sheet [data-a=close]');if(x)x.click()});await p.waitForTimeout(350)};
   q.dodaj=async()=>{await p.waitForTimeout(350);await p.locator('#sheet [data-a=savePortion]').tap();await q.shut()};return q};
 const js=JSON.stringify,T=[];const test=f=>T.push(f);

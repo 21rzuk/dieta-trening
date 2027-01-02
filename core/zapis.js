@@ -11,23 +11,23 @@ export const ascii=t=>zwarty(t.replace(/[\u0080-\uffff]/g,c=>'\\u'+c.charCodeAt(
 export const zapis=S=>ascii(JSON.stringify(S));
 export const kiedy=t=>+((/^"savedAt":(\d+)/.exec(t.slice(Math.max(0,t.lastIndexOf('"savedAt":'))))||[])[1]||0); // godzina całości bez czytania jej w środku
 
-/* Co się zmieniło od ostatniej całości: rodzaj → zbiór wpisów albo 1, gdy podmieniony jest w całości */
+/* Co się zmieniło od ostatniej całości: rodzaj → wpisy (każdy z godziną usunięcia, gdyby go już nie było) albo 1, gdy podmieniony jest w całości */
 const Z=new Map;
-export const zmiana=(k,id)=>{if(id==null)Z.set(k,1);else{const m=Z.get(k);if(!m)Z.set(k,new Set([id]));else if(m!==1)m.add(id)}};
+export const zmiana=(k,id,t)=>{if(id==null)Z.set(k,1);else{let m=Z.get(k);if(!m)Z.set(k,m=new Map);if(m!==1)m.set(id,t)}};
 export const zmianaWszystkiego=S=>{for(const k of Object.keys(S))if(k==='settings'||!isO(S[k]))zmiana(k);else for(const id of Object.keys(S[k]))zmiana(k,id)};
 export const bezZmian=()=>!Z.size;
 export const spisane=()=>Z.clear(); // całość jest zapisana
 export function dopiski(S){const o={savedAt:S.savedAt};
-  for(const[k,m]of Z){if(k==='savedAt')continue;if(k==='settings')o[k]=S[k];else if(m===1)(o['*']=o['*']||{})[k]=S[k];else{const w=o[k]={};for(const id of m)w[id]=S[k]&&S[k][id]||S.savedAt}} // wpisu już nie ma: godzina usunięcia
+  for(const[k,m]of Z){if(k==='savedAt')continue;if(k==='settings')o[k]=S[k];else if(m===1)(o['*']=o['*']||{})[k]=S[k];else{const w=o[k]={};for(const[id,t]of m)w[id]=S[k]&&S[k][id]||t||S.savedAt}}
   return ascii(JSON.stringify(o))}
-/* Nakłada dopiski na stan w miejscu. Oddaje to, co weszło: [[rodzaj, wpis], …]. usun: same usunięcia. */
+/* Nakłada dopiski na stan w miejscu. Oddaje to, co weszło: [[rodzaj, wpis, godzina usunięcia], …]. Usunięcie czegoś, czego tu nie ma, też wchodzi: nowsza całość w IndexedDB może to jeszcze mieć. usun: same usunięcia. */
 export function naloz(S,z,usun){const o=[];if(!isO(z))return o;const pozniej=!usun&&z.savedAt>(S.savedAt||0);
   for(const k of Object.keys(z)){const v=z[k];if(!isO(v))continue;
     if(k==='settings'){if(!usun&&(!isO(S[k])||!(S[k].u>=v.u))){S[k]=v;o.push([k])}}
     else if(k==='*'){if(pozniej)for(const r of Object.keys(v)){S[r]=v[r];o.push([r])}}
     else{const T=isO(S[k])?S[k]:S[k]={};
       for(const id of Object.keys(v)){const x=v[id],a=T[id];
-        if(typeof x==='number'){if(a&&!(a.u>x)){delete T[id];o.push([k,id])}}else if(!usun&&(!a||!(a.u>=x.u))){T[id]=x;o.push([k,id])}}}}
+        if(typeof x==='number'){if(!a||!(a.u>x)){delete T[id];o.push([k,id,x])}}else if(!usun&&(!a||!(a.u>=x.u))){T[id]=x;o.push([k,id])}}}}
   if(pozniej)S.savedAt=z.savedAt;return o}
 /* Wpisy, którymi różnią się dwa stany. Testy porównują tym po każdym zapisie to, co leży w telefonie, z tym, co widać. Dzień, w którym nic nie ma, znaczy tyle co brak dnia. */
 export function roznice(A,B){const o=[],t=x=>x&&Array.isArray(x.items)&&!x.items.length&&Object.keys(x).length<3?undefined:JSON.stringify(x);

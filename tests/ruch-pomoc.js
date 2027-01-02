@@ -22,6 +22,6 @@ module.exports=async(nazwa,fn,{ekrany=[[390,844]]}={})=>{let zle=0; // ekrany: [
       pusc:()=>ev('touchEnd'),
       async trening(){await G.tap('#nav [data-t=trening]',500);await G.tap('[data-a=start][data-id]',900)},
       async waga(v){await p.locator('.set.nx input[data-f=w]').evaluate((i,v)=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))},v);await w(400)},
-      dane:()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']))};
+      dane:()=>p.evaluate(()=>zapisane())};
     try{await fn(G)}catch(e){ok(false,'przerwane: '+String(e.message||e).slice(0,300))}ok(!bl.length,'bez błędów na stronie '+bl.join(' | '));await x.close()}));
   await b.close();console.log(nazwa+': '+(zle?zle+' FAILED':'ALL PASSED'));process.exit(zle?1:0)};

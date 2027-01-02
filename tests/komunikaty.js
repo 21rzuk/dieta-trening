@@ -23,12 +23,12 @@ const[d]=await Promise.all([p.waitForEvent('download'),p.locator('#toast button'
 await dane(p);ok(/Telefon nie zapisuje teraz wpisów\. Zrób ich kopię/.test(await tx(p,'#sheet')),'  to samo stoi w Ustawieniach › Dane');await p.close()}
 
 // 2. wczytanie kopii: pusto, obcy tekst, ucięty plik
-{const p=await nowa(),przed=await p.evaluate(()=>localStorage['fit.v1']);await dane(p);await tap(p,'#sheet [data-a=imp]');
+{const p=await nowa(),przed=await p.evaluate(()=>JSON.stringify(zapisane()));await dane(p);await tap(p,'#sheet [data-a=imp]');
 ok(/^Najpierw wybierz plik albo wklej kopię$/.test(await kop(p,'  ')),'nic nie wybrano: mówi, co zrobić');
 ok(/^To nie jest kopia ze Szlifu/.test(await kop(p,'lista zakupów')),'obcy tekst: to nie jest kopia ze Szlifu');await zdj(p,'2-obcy');
 const t=await kop(p,JSON.stringify(DANE).slice(0,-60));ok(/uszkodzona, nic się nie zmieniło\. Wybierz inną$/.test(t),'ucięta kopia: '+t);await zdj(p,'3-ucieta');
 await p.waitForTimeout(2700);ok(await widac(p),'  po trzech sekundach dalej ją widać');await p.waitForTimeout(2200);ok(!await widac(p),'  po pięciu już nie');
-ok(await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage['fit.v1']).days))===JSON.stringify(JSON.parse(przed).days),'  a wpisy są bez zmian');
+ok(await p.evaluate(()=>JSON.stringify(zapisane().days))===JSON.stringify(JSON.parse(przed).days),'  a wpisy są bez zmian');
 ok(/^Najpierw/.test(await kop(p,'')),'krótki komunikat');await p.waitForTimeout(3300);ok(!await widac(p),'  znika po niecałych trzech sekundach');await p.close()}
 
 // 3. bez internetu: szukanie w bazie, nieznany kod, pierwsze zdjęcie paragonu

@@ -26,7 +26,7 @@ p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.typ
 await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
 const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
 const tap=require('./stuk')(p);
-const today=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D(0));
+const today=()=>p.evaluate(k=>(zapisane().days[k]||{items:[]}).items,D(0));
 const txt=async s=>(await p.locator(s).first().innerText()).replace(/\u00a0/g,' ');
 const zamk=async()=>{if(await p.locator('#shade.on').count()){await p.locator('#sheet .top [data-a=close]').click();await p.waitForTimeout(350)}},wyb=async i=>{await zamk();await require('./stuk').propozycje(p,i);await p.waitForTimeout(150)},prop=p.locator('#sheet [data-a=prop]');
 
@@ -96,7 +96,7 @@ const mc=await p.locator('#sheet .swap .chips button').allInnerTexts();
 ok(mc.includes('Filet z indyka')&&!mc.some(c=>/pieczon|z ryżem|Nuggets/.test(c)),'surowa pierś: zamienniki surowe mięso drobiowe, bez pieczonej i gotowych dań ('+mc.join(', ')+')');
 await tap('[data-a=close]');
 // 6. pozycja spoza grup: tylko „Szukaj innego”
-await p.evaluate(k=>{const S=JSON.parse(localStorage['fit.v1']);S.days[k].items.push({id:'zz',meal:3,name:'Cukier',g:5,kcal:20,p:0,f:0,c:5});S.savedAt+=9;localStorage['fit.v1']=JSON.stringify(S)},D(0)); // zegar tu stoi, a godzina zapisu zawsze rośnie
+await p.evaluate(k=>{const S=(dispatchEvent(new Event('pagehide')),zapisane());S.days[k].items.push({id:'zz',meal:3,name:'Cukier',g:5,kcal:20,p:0,f:0,c:5});S.savedAt+=9;localStorage['fit.v1']=JSON.stringify(S)},D(0)); // zegar tu stoi, a godzina zapisu zawsze rośnie
 await p.reload();await p.waitForTimeout(600);
 await p.locator('[data-a=editItem]',{hasText:'Cukier'}).click();await p.waitForSelector('#sheet .swap');
 ok((await p.locator('#sheet .swap .chips button').allInnerTexts()).join(',')==='Szukaj innego','produkt bez grupy (cukier): tylko „Szukaj innego”');

@@ -67,15 +67,18 @@ export const bandOf=(kcal,floor=0)=>{const half=Math.max(100,r50(0.05*kcal));ret
 // numer dnia z klucza RRRR-MM-DD (do przeglądu), niezależny od strefy czasowej
 export const dayNo=k=>Math.round(Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))/864e5);
 /* Przegląd co 4 tygodnie (dział żywieniowy, narzędzie cel.js z regułą wody 0,7 kg; decyzja z 20 gru: jako propozycja).
-   days: [{d: numer dnia, w: masa|null, kcal: suma z dziennika|null}]; okno 28 ostatnich dni, wszystkie po `since`
-   (7 dni po każdej zmianie celu). Wynik: zawczesnie, malowazen, woda (again: 28), info (bez pełnego dziennika: sam trend),
+   days: [{d: numer dnia, w: masa|null, kcal: suma z dziennika|null}], 37 dni; okno 28 ostatnich dni, wszystkie po `since`
+   (7 dni po każdej zmianie celu) i ponad 7 dni po ostatniej przerwie we wpisach. Wynik: zawczesnie, malowazen, woda (again: 28), info (bez pełnego dziennika: sam trend),
    bezzmian albo propozycja {k, from, to}. Pełny dziennik: 24 z 28 dni z co najmniej 70% celu, bez liczenia
    wpisów (kto je dwa duże posiłki, też ma przegląd, a dziennik bez kolacji nie obniża celu); dzień ponad 2,5 × cel
    to literówka (np. 9000 kcal) i odpada. bezzmian z low: dane mówią „mniej”, ale cel jest już na dolnej granicy.
    Gdy wzór pasuje, a masa zmieniła się tak, że plan daje cel inny o 100 kcal lub więcej, też jest propozycja (k bez zmian). */
 const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+/* Ostatni dzień przerwy: co najmniej trzech dni z rzędu bez wpisów (kcal null). `today` jeszcze trwa, więc się nie liczy, a kto w ogóle nie wpisuje jedzenia, nie ma przerwy.
+   Po niej przegląd zaczyna od nowa, jak po zmianie celu: nie wiadomo, co ktoś wtedy jadł, a po świętach przez kilka dni schodzi woda i udaje tłuszcz. */
+function przerwa(days,today){const D=new Map(days.map(x=>[x.d,x.kcal!=null])),n=d=>D.get(d)===false;if(days.some(x=>x.kcal!=null))for(let d=today-1;D.has(d-2);d--)if(n(d)&&n(d-1)&&n(d-2))return d;return-1e9}
 export function review({days,today,since,prof,target,plannedRate}){
-  const from=today-27;if(from<=since)return{kind:'zawczesnie'};
+  const from=today-27;if(from<=Math.max(since,przerwa(days,today)+7))return{kind:'zawczesnie'};
   const L=days.filter(x=>x.d>=from&&x.d<=today),Wd=L.filter(x=>x.w!=null),wk=x=>Math.floor((x.d-from)/7),weeks=new Set(Wd.map(wk));
   if(Wd.length<6||weeks.size<3)return{kind:'malowazen'};
   // mediany tygodniowe i odporne nachylenie (Theil-Sen): jeden tydzień z wodą nie przesuwa wyniku

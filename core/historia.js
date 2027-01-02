@@ -7,11 +7,11 @@
    - Strong, trzy odmiany: przecinki i goły „Weight” bez jednostki (trzeba zapytać), „Weight Unit” w wierszu albo średniki, cudzysłowy i „Weight (kg)” (od 6.2.4);
      Set Order: liczba, W rozgrzewka, D drop set, F do upadku, „Rest Timer” to przerwa, nie seria
    - FitNotes (Android): Date,Exercise,Category,Weight (kgs)|(lbs),Reps,Distance,Distance Unit,Time[,Comment]; bez godziny, nazwy treningu i rozgrzewek */
-export const VER='1.65.0'; // porównuje ją ui/app.js (taSama)
-import {nz,num,pl,r,shift} from './util.js?v=1.65.0';
-import {EXLIB} from './trening.js?v=1.65.0';
-import {ktore} from './nazwa-cw.js?v=1.65.0';
-import {zAng,zPl} from './cwiczenia-en.js?v=1.65.0';
+export const VER='1.66.0'; // porównuje ją ui/app.js (taSama)
+import {nz,num,pl,r,shift} from './util.js?v=1.66.0';
+import {EXLIB} from './trening.js?v=1.66.0';
+import {ktore} from './nazwa-cw.js?v=1.66.0';
+import {zAng,zPl} from './cwiczenia-en.js?v=1.66.0';
 
 export class ZlyPlik extends Error{}
 const zle=t=>{throw new ZlyPlik(t)};

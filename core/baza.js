@@ -4,8 +4,8 @@
    Lista słowa: odstępy między numerami produktów, po 7 bitów w bajcie; najniższy bit: to słowo zaczyna nazwę.
    W pliku produkty leżą po kolei nazwami, bo sąsiedzi są wtedy podobni i plik po spakowaniu jest o jedną szóstą mniejszy. Kolejność z produkty.txt (najpierw piekarnie i sieci, potem od najpopularniejszych) to ranga:
    wszystko, co stąd wychodzi, liczy się rangami. */
-import {nz,nzCaly} from './util.js?v=1.65.0';
-import {stem} from './zdanie.js?v=1.65.0';
+import {nz,nzCaly} from './util.js?v=1.66.0';
+import {stem} from './zdanie.js?v=1.66.0';
 export const ZNAK=0x315a5342; // „BSZ1” na początku pliku; inny układ to inny znak i inna nazwa pliku
 export const slowaN=n=>n.match(/[\p{L}\p{N},%]+/gu)||[]; // z czego składa się nazwa bez ogonków
 const lit=c=>c>96&&c<123,TD=new TextDecoder,TL=new TextDecoder('latin1'),OBCE=/[^\0-\xff]/;

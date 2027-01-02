@@ -36,6 +36,8 @@ Stuknięcie ma trwać tyle samo po pięciu latach, co pierwszego dnia, dlatego z
 
 Pilnuje tego `tests/dopiski.js`: 700 losowych zmian z nagłym końcem tuż po zapisie, dwie karty, brak miejsca, IndexedDB wolna i zepsuta, cofnięty zegar, powrót do starszej wersji. A czasu i miejsca pilnuje `tests/rok.js`: rok zmyślonych wpisów (`tests/rok-dane.js`) na telefonie spowolnionym 4 razy, otwarcie poniżej sekundy, każdy zapis poniżej 100 ms, najwyżej połowa miejsca.
 
+Zmierzone ptaszkiem przy serii po roku wpisów (Chromium, w nawiasie procesor spowolniony 4 razy, mediana z 12, wersja 1.65.0 i 1.66.0): kod zapisu 6,4 i 0,2 ms (30 i 0,8 ms), do telefonu idzie 1,1 MB i 2,4 KB, od stuknięcia do nowej klatki 17 i 16 ms (52 i 27 ms).
+
 Zastrzeżenie zdrowotne (`ZDR` w `ui/app.js`) pokazuje się raz, przy pierwszym uruchomieniu na danym urządzeniu (potwierdzenie w localStorage `fit.zdr`, poza kopią), i stale w Ustawieniach (O aplikacji, Zdrowie). U nowej osoby jest częścią ekranu powitalnego, a u osoby, która ma już wpisy, pokazuje się samo.
 
 Próba w symulatorze iPhone'a (29 grudnia 2026, iOS 26.5, Szlif z ikony na ekranie początkowym): kopia z rokiem wpisów przeszła przez „Zapisz w Plikach” i wróciła na czystym Szlifie co do pola. Zabicie wszystkich procesów w trakcie wczytywania zostawia całość albo stan sprzed. Zabicie tuż po wpisie nie rusza dziennika, ale wpis młodszy niż ok. 0,4 s może przepaść (po 250 ms ginął w 5 z 8 prób, po 400 ms w żadnej z 8), najpewniej dlatego, że zapis nie doszedł jeszcze na dysk; zdarza się to tylko przy nagłym końcu (awaria, rozładowany telefon). Zwykłe zamknięcie zaraz po wpisie: wpis został 12 na 12 razy.

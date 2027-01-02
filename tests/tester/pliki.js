@@ -9,5 +9,5 @@ module.exports=(folder,start='')=>{const F=path.join(folder,start),czytaj=f=>fs.
     if(/\.js$/.test(f))for(const m of czytaj(f).matchAll(/(?:from|import)\s*\(?\s*['"`](\.[^'"`$]+)['"`]/g))dodaj(m[1],path.dirname(f))}
   // Sieć w piwnicy przyjmuje pytanie i milczy. Zapytanie bez limitu czasu kręci się wtedy bez końca. Poza limitem zostają duże pliki, które i na słabej sieci mają dojść, i to, co sw.js oddaje z pamięci
   if(!start)for(const f of juz)if(/\.js$/.test(f)&&fs.existsSync(f)){const t=czytaj(f);for(const m of t.matchAll(/(?<![\w.])fetch\(/g)){let i=m.index+6,d=1;while(d&&i<t.length)d+={'(':1,')':-1}[t[i++]]||0;const w=t.slice(m.index,i);
-    if(!/signal/.test(w)&&!t.slice(0,m.index).endsWith('naCzas(')&&!/produkty\.txt|bit11\.mp3|urlOrFile|polityka\.html/.test(w))brak.push([path.relative(F,f),`pytanie do sieci bez limitu czasu: ${w.slice(0,80)}`])}}
+    if(!/signal/.test(w)&&!t.slice(0,m.index).endsWith('naCzas(')&&!/baza\.txt|bit11\.mp3|urlOrFile|polityka\.html/.test(w))brak.push([path.relative(F,f),`pytanie do sieci bez limitu czasu: ${w.slice(0,80)}`])}}
   return brak};

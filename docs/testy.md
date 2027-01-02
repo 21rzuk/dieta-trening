@@ -42,7 +42,7 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 | Cokolwiek na ekranie | `walkthrough`, `budzet` (limit przycisków i słów, krótkie napisy na przyciskach w jednym wierszu, krój), `pulpit`, `zaczepki` (co Szlif wysuwa sam, najwyżej jedna rzecz dziennie), `ciecia`, `duza-czcionka`, `komunikaty`, `podpowiedz`, `uwagi`, `czytnik` (co usłyszy ktoś z VoiceOverem) |
 | Posiłek ze zdania | `zdanie`, `zdanie-kcal`, `wartosci`, `bez-przecinkow`, `litery`, `nazwa`, `zdrobnienia`, `slysze`, `na-oko`, `sklad`, `niedojedzone`, `notka`, `notatki`, `pisownia` (to samo zdanie z kropką, z Notatek, z datą, godziną i numerami), `roznica`, `poprawka`, `poprawki-listy`, `sprawdz`, `menu`, `napoje`, `tluszcz`, `moje-miary`, `dania-z`, `dzien-zdaniem`, `dzien-lista`, `przyklady`, `samo-kcal`, `jak-zwykle`; do tego dwie próby `zdania.mjs` i `przecinki.mjs` niżej |
 | Garnek, przepis, resztki | `kuchnia`, `kuchnia-app`, `czesc`, `domowe-dni`, `przepis` |
-| Baza produktów, szukanie, porcje | `szukaj`, `spis`, `literowki`, `porcje`, `miejsca`, `zgadnij`, `wartosci`, `kesy` |
+| Baza produktów, szukanie, porcje | `szukaj`, `spis`, `literowki`, `lista-szukania`, `porcje`, `miejsca`, `zgadnij`, `wartosci`, `kesy` |
 | Lista dnia, „Dodaj”, propozycje posiłku | `szablony`, `sztuki`, `poprawki`, `dopisz`, `posilek-tytul`, `pora-obiadu`, `drugie-sniadanie`, `lodowka`, `zakupy`, `stol`, `piec`, `przesun`, `na-dzis` (powrót rano i po godzinie, arkusz otwarty na noc, wpisy między północą a 4 rano), `niezapisane` (arkusz zamknięty przypadkiem), `szkic` (iPhone zamknął Szlif w tle w połowie pisania) |
 | Zdjęcia, paragon, kody | `paragon`, `paragon-zdjecie`, `zamowienie`, `etykieta`, `oko`, `podaj` |
 | „Dzień z telefonu” | `slad`, `reguly`, `slady-app` |
@@ -129,6 +129,8 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 `tests/etykiety.js` czyta ponad 500 zdań z nazwami z opakowań (`tests/etykiety.txt`: zdanie i to, co ma wyjść), a potem w przeglądarce sprawdza listę „Dodaj”: wiersz i „+” mają tyle gramów, ile padło, marka ze smakami to jeden produkt, a baza online dostaje nazwę bez ilości. Po zmianie w `core/paczka.js`, w `opakowanie` (`core/zdanie.js`) albo w `tools/polka-wybor.txt` dopisz tam zdanie.
 
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza propozycje na górze listy „Dodaj” (karty, kalorie, wpis jednym stuknięciem, „Zamień:”, „Cofnij”, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
+
+`tests/lista-szukania.js` pilnuje, żeby litera w „Dodaj” rysowała najpierw wiersze, które mieści ekran, a resztę zaraz po tej klatce: ta sama lista i kolejność, stuknięcie w daleki wiersz bierze właściwy produkt, przewinięta lista nie skacze. Dlaczego tak: [start.md](start.md), „Litera w szukaniu”.
 
 `tests/literowki.js` sprawdza szukanie z jedną pomyłką w słowie („kurcak”, „serek wejski”): podobne nazwy pokazują się tylko wtedy, gdy zwykłe szukanie nic nie znajdzie, a jego wyniki i kolejność zostają bez zmian.
 

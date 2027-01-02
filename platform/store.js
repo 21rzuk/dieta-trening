@@ -67,7 +67,7 @@ const potem=ms=>{clearTimeout(saveT);saveT=setTimeout(flush,ms)};
 const zKarty=()=>{const z=lsGet('fit.z');if(z===zOst)return 0;zOst=z;return z?doloz(czytaj(z)):0}; // dopiski, które zapisała druga karta: dochodzą do moich, zanim moje je przykryją
 let wKol=0; // zapis czeka na koniec bieżącego stuknięcia: jedno stuknięcie to jeden zapis, choćby zmieniło trzy rzeczy. Kolejka mikrozadań rusza, zanim przeglądarka zrobi cokolwiek innego
 function zrob(){if(!wKol||koniec)return;wKol=0;const obce=zKarty();
-  if(cala&&!znana){zmianaWszystkiego(S);cala=0}
+  if(cala&&!znana){zmianaWszystkiego(S,1);cala=0}
   let ok=!cala&&dopisz();if(ok){if(FS)potem(300)}else if(znana){ok=calosc();potem(ok?300:0)}
   store.ok=ok||!!idb||store.file||!znana;if(!store.ok)hooks.warn();if(KOMP)sprawdz();if(obce)hooks.adopted()}
 export function flushNow(){zrob();zInnej();if(znana&&!koniec&&(cala||!bezZmian()))calosc();if(saveT||ost)flush();return chain} // przy wyjściu w tło i zamykaniu strony
@@ -81,18 +81,21 @@ const ruszone=()=>{S.savedAt=szczyt=po(szczyt,S.savedAt);if(!wKol){wKol=1;queueM
 /* Kto wie, co zmienił, mówi to: put('workouts',id), del('days',dzień), put('settings'), put('lista') dla całego rodzaju. Zapisuje się tylko to.
    persist() znaczy „zmieniło się coś jeszcze” i zapisuje całość, więc nie dla tego, co zdarza się przy każdym stuknięciu. */
 export function persist(){cala=1;ruszone()}
-export const put=(kind,id)=>{const ust=kind==='settings',x=ust||id==null?S[kind]:S[kind][id];if(ust)id=null;else if(id!=null)x.id=id;if(ust||id!=null)x.u=po(x.u);zmiana(kind,id);ruszone()}; // ustawienia to jeden wpis, także w put('settings','main')
-export const del=(kind,id)=>{delete S[kind][id];ruszone();zmiana(kind,id,S.savedAt)};
+export const put=(kind,id)=>{const ust=kind==='settings',x=ust||id==null?S[kind]:S[kind][id];if(ust)id=null;else if(id!=null)x.id=id;if(ust||id!=null)x.u=po(x.u,S.savedAt);zmiana(kind,id,0,!znana);ruszone()}; // ustawienia to jeden wpis, także w put('settings','main'). S.savedAt: dzień usunięty i zaczęty od nowa jest późniejszy od dawnego także po cofnięciu zegara
+export const del=(kind,id)=>{delete S[kind][id];ruszone();zmiana(kind,id,S.savedAt,!znana)};
 
 /* start: najpierw localStorage (od razu, bez czekania), potem IndexedDB i plik; nowszy zapis wygrywa */
 let raw0=null,czas0=0; // zapis taki, jak go zostawiła poprzednia wersja, i jego godzina
-const doloz=z=>{const k={...S},L=naloz(k,z);if(L.length){adopt(k);for(const x of L)zmiana(...x)}return L.length}; // dopiski, których w S jeszcze nie ma
+/* Dopiski, których w S jeszcze nie ma. Powstały na całym dzienniku, więc powtarzają się na nim wpis po wpisie. Te spod „?” ktoś wpisał, zanim było go widać, i dlatego łączą się z nim jak kopia z innego telefonu: jabłko dochodzi do śniadania. */
+const doloz=z=>{if(!z)return 0;const k={...S},L=naloz(k,z,!znana);if(L.length)adopt(k);
+  if(znana&&z['?']){const T=blank(),M=naloz(T,{savedAt:z.savedAt,'?':z['?']},1).filter(x=>!x[2]);if(M.length){const w=polacz(odczyt(T),S).stan;setS({...S,...w,savedAt:Math.max(S.savedAt||0,w.savedAt||0)});for(const[r,id]of M)L.push([r,id])}}
+  for(const x of L)zmiana(...x);return L.length};
 export function loadLocal(){raw0=lsGet('fit.v1');const o=czytaj(raw0);if(adopt(o)){znana=1;czas0=S.savedAt||0}zOst=lsGet('fit.z');if(zOst&&doloz(czytaj(zOst))&&raw0)raw0=zapis(S)}
 const newer=o=>o&&!wiped&&(o.savedAt||0)>(S.savedAt||0);
 function zBazy(js,brakm){ // co dała IndexedDB
-  const ten=js&&czas0&&kiedy(js)===czas0,o=js&&!ten?czytaj(js):null,nw=newer(o),moje=bezZmian()?null:czytaj(dopiski(S)),s=nw?js:raw0;raw0=null;
+  const ten=js&&czas0&&kiedy(js)===czas0,o=js&&!ten?czytaj(js):null,nw=newer(o),moje=bezZmian()?null:czytaj(dopiski(S));let s=nw?js:raw0;raw0=null; // s: dziennik do odłożenia przed aktualizacją
   if(!znana){znana=1; // w localStorage nie było całości
-    if(o&&moje){naloz(o,moje,1);setS({...o,...polacz(S,o).stan});persist()} // ktoś zdążył coś wpisać, zanim dziennik się wczytał: jedno i drugie zostaje
+    if(o&&moje){setS(odczyt(o));spisane();doloz(moje);s=zapis(S);persist()} // dopiski z ostatniego razu i to, co ktoś zdążył wpisać, zanim dziennik się wczytał
     else if(o){adopt(o);if(!brakm)calosc()}
     if(o)hooks.adopted()}
   else if(nw){adopt(o);if(moje)doloz(moje);calosc();hooks.adopted();fileSave()}

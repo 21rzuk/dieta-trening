@@ -46,7 +46,7 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 | Lista dnia, „Dodaj”, propozycje posiłku | `szablony`, `sztuki`, `poprawki`, `dopisz`, `posilek-tytul`, `pora-obiadu`, `drugie-sniadanie`, `lodowka`, `zakupy`, `stol`, `piec`, `przesun`, `na-dzis` (powrót rano i po godzinie, arkusz otwarty na noc, wpisy między północą a 4 rano), `niezapisane` (arkusz zamknięty przypadkiem), `szkic` (iPhone zamknął Szlif w tle w połowie pisania) |
 | Zdjęcia, paragon, kody | `paragon`, `paragon-zdjecie`, `zamowienie`, `etykieta`, `oko`, `podaj` |
 | „Dzień z telefonu” | `slad`, `reguly`, `slady-app` |
-| Cel kalorii, waga, tydzień | `cele`, `po-przerwie` (powrót po świętach, chorobie i długim weekendzie bez wpisów), `cel-wpisy`, `powitanie`, `trend`, `waga-palcem`, `tydzien`, `dlaczego`, `na-pewno` |
+| Cel kalorii, waga, tydzień | `cele`, `po-przerwie` (waga po świętach, wpisanych i nie, po chorobie i długim weekendzie), `cel-wpisy`, `powitanie`, `trend`, `waga-palcem`, `tydzien`, `dlaczego`, `na-pewno` |
 | Silnik progresu i plan | `progres`, `nauka`, `pierwszy`, `nastepny`, `przegrane`, `z-planu`, `klocki`, `plan-zdanie`, `partie` |
 | Trening na ekranie | `ekran-trening`, `serie`, `cale-cwiczenie`, `zrobione`, `niezrobione`, `zamiana`, `superseria`, `stoper`, `przerwa-krok`, `koniec-przerwy`, `ptaszek-tempo`, `kciuk`, `gotowe-po-treningu`, `sam-trening`, `cwiczenia`, `jak-cwiczenie`, `plyty`, `sedzia` |
 | Trening ze zdania | `trening-zdaniem`, `trening-bez-przecinkow`, `trening-poprawka`, `inaczej`, `superseria-zdanie`, `cwiczenia`, `pisownia` |

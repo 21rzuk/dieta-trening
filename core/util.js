@@ -15,6 +15,8 @@ export const czyste=s=>{const t=bezSmieci(s).replace(/\t/g,' ');if(!/[A-Za-zÀ-�
 /* Lista z numerami: „1. ”, „2. ”, „3) ” liczą po kolei, więc to numery wierszy, a nie ilości. Bez tego „1. przysiad 4x6 95⏎2. wiosło 3x8 70” miało przy każdym ćwiczeniu dodatkową serię, a „1) 2 jajka” dawało półtora jajka.
    przed: znak, przed którym numer ma zniknąć. Numeracja może zacząć się od nowa przy następnym ćwiczeniu albo posiłku. */
 export const bezNumerow=(t,przed=/\S/)=>{let n=0,ile=0;const o=t.replace(/(^|\n|[,;] )([^\S\n]*)(\d{1,2})[.)][^\S\n]+(?=(\S))/g,(c,a,s,k,z)=>{if(+k!==n+1&&+k!==1)return c;n=+k;ile++;return przed.test(z)?a+s:c});return ile>1?o:t};
+/* Wartość liczona dopiero, gdy ktoś o nią zapyta, i tylko raz: const X=raz(()=>…), potem X(). Dla spisów, których nie potrzebuje pierwszy ekran. */
+export const raz=f=>{let x;return()=>x===undefined?x=f():x};
 export const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 export const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 export const today=()=>dk(new Date()), pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};

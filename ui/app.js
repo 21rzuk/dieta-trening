@@ -562,7 +562,7 @@ const NWG={
   cel(){dkS=null;tab='dieta';cur=today();render();return'#v .ring'},
   karta(){return nwProp('#fl [data-a=prop]')},
   oko(){return nwDk('#v [data-a=okoS]')},
-  wlasny(){nwDod();A.newFood();return'#etn'},
+  async wlasny(){nwDod();await etM();A.newFood();return'#etn'},
   menu(x){nwDod();const q=$('#q');q.value=x.q;q.dispatchEvent(new Event('input',{bubbles:true}));return'#q'},
   etykieta(){nwSk('etykieta');return'#sheet label.btn'},
   async palec(){nwDod();await kesy();portion({...BASE.find(f=>kes(f).r==='pizza')});return'#sheet .kes'},

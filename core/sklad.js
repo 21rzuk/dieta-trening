@@ -182,7 +182,7 @@ export function sklad(L,tekst){if(!L)return L;if(L.some(x=>inne(x)!==x)){const{s
     if(/(^|[^a-z])(uwielbiam|lubi[ae]|kocham|polecam)(?![a-z])/.test(zd)&&W.some((y,k)=>k!==i&&!precz.has(k)&&!y.x.brak&&y.n===w.n)){precz.add(i);continue}
     // „zupa moja ukochana kwaśnica”, „zupa, pyszny żurek”: jedna zupa, nazwana dopiero po chwili
     if(r===TA_SAMA[0]&&/^zup[aeiy]?( (moj|mam|babci|domow|pyszn|ulub|ukochan)[a-z]*)*$/.test(w.t)&&i+1<W.length&&!W[i+1].nie&&!W[i+1].x.brak&&W[i+1].n!==w.n&&r[1].test(W[i+1].n)&&/^[a-z ,:-]{0,30}$/.test(luka(i+1))&&!/(^|[^a-z])(i|oraz|a|potem|plus|albo|lub|obiad|kolacj[a-z]*)([^a-z]|$)/.test(luka(i+1))){precz.add(i);continue}
-    if(!r||/(jeszcze|potem|pozniej|drug[a-z]+|kolejn[a-z]+|dokladk[a-z]+|znow[a-z]*|tez|takze|nastepn[a-z]+|plus)([^a-z]|$)/.test(zd+w.t))continue;
+    if(!r||/(jeszcze|potem|pozniej|rano|wieczor[a-z]*|w nocy|drug[a-z]+|kolejn[a-z]+|dokladk[a-z]+|znow[a-z]*|tez|takze|nastepn[a-z]+|plus)([^a-z]|$)/.test(zd+w.t))continue;
     const bylo=k=>!precz.has(k)&&!W[k].nie&&!W[k].x.brak&&r[1].test(W[k].n),osobno=(a,b)=>/[.;!?\n]/.test(T.slice(W[a].b,W[b].a))||/(^| )(t[aeoy]|tej|ten|tego|tym) /.test(' '+W[b].t)||/(^| )(t[aeoy]|tej|ten|tego|tym)\s*$/.test(przed);
     if(W.some((_,k)=>k<i&&bylo(k)&&osobno(k,i))||W.some((y,k)=>k>i&&k<=i+3&&bylo(k)&&y.t!==w.t&&y.t.startsWith(w.t.split(' ').pop().slice(0,4))&&osobno(i,k)))precz.add(i)}
   if(!precz.size&&W.every((w,i)=>w.x===L[i]))return L;

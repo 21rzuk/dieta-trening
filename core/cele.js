@@ -67,18 +67,22 @@ export const bandOf=(kcal,floor=0)=>{const half=Math.max(100,r50(0.05*kcal));ret
 // numer dnia z klucza RRRR-MM-DD (do przeglądu), niezależny od strefy czasowej
 export const dayNo=k=>Math.round(Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))/864e5);
 /* Przegląd co 4 tygodnie (dział żywieniowy, narzędzie cel.js z regułą wody 0,7 kg; decyzja z 20 gru: jako propozycja).
-   days: [{d: numer dnia, w: masa|null, kcal: suma z dziennika|null}], 37 dni; okno 28 ostatnich dni, wszystkie po `since`
-   (7 dni po każdej zmianie celu) i ponad 7 dni po ostatniej przerwie we wpisach. Wynik: zawczesnie, malowazen, woda (again: 28), info (bez pełnego dziennika: sam trend),
+   days: [{d: numer dnia, w: masa|null, kcal: suma z dziennika|null}], 47 dni; okno 28 ostatnich dni, wszystkie po `since`
+   (7 dni po każdej zmianie celu) i ponad 7 dni po przerwie we wpisach, po której waga skoczyła. Wynik: zawczesnie, malowazen, woda (again: 28), info (bez pełnego dziennika: sam trend),
    bezzmian albo propozycja {k, from, to}. Pełny dziennik: 24 z 28 dni z co najmniej 70% celu, bez liczenia
    wpisów (kto je dwa duże posiłki, też ma przegląd, a dziennik bez kolacji nie obniża celu); dzień ponad 2,5 × cel
    to literówka (np. 9000 kcal) i odpada. bezzmian z low: dane mówią „mniej”, ale cel jest już na dolnej granicy.
    Gdy wzór pasuje, a masa zmieniła się tak, że plan daje cel inny o 100 kcal lub więcej, też jest propozycja (k bez zmian). */
 const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
-/* Ostatni dzień przerwy: co najmniej trzech dni z rzędu bez wpisów (kcal null). `today` jeszcze trwa, więc się nie liczy, a kto w ogóle nie wpisuje jedzenia, nie ma przerwy.
-   Po niej przegląd zaczyna od nowa, jak po zmianie celu: nie wiadomo, co ktoś wtedy jadł, a po świętach przez kilka dni schodzi woda i udaje tłuszcz. */
-function przerwa(days,today){const D=new Map(days.map(x=>[x.d,x.kcal!=null])),n=d=>D.get(d)===false;if(days.some(x=>x.kcal!=null))for(let d=today-1;D.has(d-2);d--)if(n(d)&&n(d-1)&&n(d-2))return d;return-1e9}
+/* Przerwa: co najmniej trzy dni z rzędu bez wpisów (kcal null), po których waga (mediana z 7 dni) odbiega o ponad 0,6 kg od linii planu poprowadzonej od mediany z 10 dni przed nią.
+   To woda po świętach albo po chorobie: schodzi przez kilka dni i udaje tłuszcz, więc przegląd liczy od nowa, jak po zmianie celu. Bez ważenia po przerwie jeszcze nie wiadomo, więc też czeka.
+   `today` trwa, więc pusty nie jest. Kto ma takie dziury co tydzień (wpisuje od poniedziałku do czwartku) albo wcale nie wpisuje jedzenia, ten tak po prostu używa Szlifu. Zwraca ostatni dzień przerwy albo -1e9; warunki porównane w docs/dieta.md. */
+function przerwa(days,today,naDzien){const D=new Map(days.map(x=>[x.d,x.kcal])),P=[];if(!days.some(x=>x.kcal!=null))return-1e9;
+  for(let d=today-36,n=0;d<=today;d++)if(d<today&&D.get(d)===null)n++;else{if(n>2)P.push([d-n,d-1]);n=0}
+  const sr=(a,b)=>{const L=days.filter(x=>x.w!=null&&x.d>=a&&x.d<=b&&x.d<=today);return L.length&&{w:med(L.map(x=>x.w)),d:med(L.map(x=>x.d))}};
+  return P.length>3?-1e9:P.filter(([a,b])=>{const p=sr(a-10,a-1),q=sr(b+1,b+7);return!p||!q||Math.abs(q.w-p.w-naDzien*(q.d-p.d))>.6}).reduce((m,x)=>x[1],-1e9)}
 export function review({days,today,since,prof,target,plannedRate}){
-  const from=today-27;if(from<=Math.max(since,przerwa(days,today)+7))return{kind:'zawczesnie'};
+  const from=today-27;if(from<=Math.max(since,przerwa(days,today,prof.w*plannedRate/700)+7))return{kind:'zawczesnie'};
   const L=days.filter(x=>x.d>=from&&x.d<=today),Wd=L.filter(x=>x.w!=null),wk=x=>Math.floor((x.d-from)/7),weeks=new Set(Wd.map(wk));
   if(Wd.length<6||weeks.size<3)return{kind:'malowazen'};
   // mediany tygodniowe i odporne nachylenie (Theil-Sen): jeden tydzień z wodą nie przesuwa wyniku

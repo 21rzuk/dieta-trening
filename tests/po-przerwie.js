@@ -1,17 +1,22 @@
-// Powrót po przerwie we wpisach (święta): przegląd celu i „spalasz” nie biorą wody po świętach za tłuszcz, liczą od nowa 7 dni po powrocie. Osoby zmyślone, kalendarz podstawiony.
+// Powrót po przerwie we wpisach (święta): przegląd celu i „spalasz” nie biorą wody po świętach za tłuszcz, a gdy waga po przerwie odbiega od dawnej linii, liczą od nowa 7 dni po powrocie.
+// Osoby zmyślone, kalendarz podstawiony.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/po-przerwie.js [light|dark]. Samo liczenie, bez przeglądarki: node tests/po-przerwie.js silnik
 const fs=require('fs'),U=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 (async()=>{const VER=(fs.readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+'?v='+VER),C=await I('cele.js'),ST=await I('state.js'),{shift}=await I('util.js');
 const pr={goal:'red',sex:'M',by:1992,h:181,act:'troche',tr:3},P=C.fromProf(pr,84,2026),pl=C.plan(P),tyg=P.w*pl.rate/100;
-/* Dziennik od 1 listopada: je dokładnie cel, waga spada jak w planie. ile: dni przerwy od 23 grudnia, woda: o ile kg wyżej po powrocie (połowa schodzi w cztery dni), tylko: wpisane dni w środku przerwy */
-const OD='2026-12-23',dz=k=>C.dayNo(k),waga=k=>84+tyg/7*(dz(k)-dz(OD))+((dz(k)%3)-1)*.15,
- dziennik=(ile,woda,dni=120,tylko=[])=>[...Array(dni)].map((_,i)=>{const k=shift('2026-11-01',i),n=dz(k)-dz(OD),w=n>=0&&n<ile,wpis=!w||tylko.includes(k);return{k,d:dz(k),kcal:wpis?pl.kcal+((i%5)-2)*40:null,w:w?null:+(waga(k)+(n>=ile?woda*.5**((n-ile)/4):0)).toFixed(1)}}),
- rev=(D,k)=>C.review({days:D.filter(x=>x.d<=dz(k)&&x.d>dz(k)-37),today:dz(k),since:-1e9,prof:P,target:pl.kcal,plannedRate:pl.rate}),zmienia=v=>v.kind==='propozycja';
+/* Dziennik od 1 listopada: je dokładnie cel, waga spada jak w planie. ile: dni przerwy od 23 grudnia, w której waga nie spada (w chorobie spada jak przedtem), woda: o ile kg wyżej po powrocie (połowa schodzi w cztery dni), tylko: wpisane dni w środku przerwy */
+const OD='2026-12-23',dz=k=>C.dayNo(k),waga=(k,ile=0)=>84+tyg/7*(dz(k)-dz(OD)-ile)+((dz(k)%3)-1)*.15,
+ dziennik=(ile,woda,dni=120,tylko=[])=>[...Array(dni)].map((_,i)=>{const k=shift('2026-11-01',i),n=dz(k)-dz(OD),w=n>=0&&n<ile,wpis=!w||tylko.includes(k);return{k,d:dz(k),kcal:wpis?pl.kcal+((i%5)-2)*40:null,w:w?null:+(waga(k,n>=ile&&woda>0?ile:0)+(n>=ile?woda*.5**((n-ile)/4):0)).toFixed(1)}}),
+ rev=(D,k)=>C.review({days:D.filter(x=>x.d<=dz(k)&&x.d>dz(k)-47),today:dz(k),since:-1e9,prof:P,target:pl.kcal,plannedRate:pl.rate}),zmienia=v=>v.kind==='propozycja';
 ok(Math.abs(tyg)>.3,`osoba próbna: cel ${pl.kcal} kcal, plan ${tyg.toFixed(2).replace('.',',')} kg na tydzień, je dokładnie tyle`);
 {const B=dziennik(0,0);ok([0,1,2,3,10,20,30].every(i=>rev(B,shift('2026-12-27',i)).kind==='bezzmian'),'bez przerwy: cel pasuje przez cały czas')}
 for(const[ile,woda]of[[3,1],[4,1.4],[7,1],[11,2],[16,1.5]]){const D=dziennik(ile,woda),wr=shift(OD,ile),K=[...Array(50)].map((_,i)=>rev(D,shift(wr,i))),zle=K.findIndex(zmienia),pier=K.findIndex(v=>v.kind!=='zawczesnie');
  ok(zle<0&&K.slice(0,34).every(v=>v.kind==='zawczesnie')&&pier===34&&K.slice(34).every(v=>v.kind==='bezzmian'),`${ile} dni przerwy, waga wyżej o ${String(woda).replace('.',',')} kg: cel ani razu nie drga, a przegląd wraca po ${pier} dniach${zle<0?'':` (dzień ${zle}: ${K[zle].from} → ${K[zle].to})`}`)}
 {const D=dziennik(11,2,120,['2026-12-26']),v=rev(D,'2027-01-05');ok(v.kind==='zawczesnie','jeden wpisany dzień w środku przerwy nic nie zmienia ('+v.kind+')')}
+{const D=dziennik(5,-1.5),K=[...Array(50)].map((_,i)=>rev(D,shift(OD,5+i)));ok(!K.some(zmienia)&&K[10].kind==='zawczesnie','pięć dni choroby i 1,5 kg mniej: cel też nie drga ('+K.map((x,i)=>x.kind+(zmienia(x)?i+':'+JSON.stringify(x).slice(0,90):'')).filter((x,i,a)=>x!==a[i-1])+')')}
+{const D=dziennik(3,0),wr=shift(OD,3);ok([0,7,20,30].every(i=>rev(D,shift(wr,i)).kind==='bezzmian'),'długi weekend bez wpisów, a waga idzie jak przedtem: przegląd zostaje ('+[0,7,20,30].map(i=>rev(D,shift(wr,i)).kind)+')')}
+{const D=dziennik(0,0).map((x,i)=>i%28<3?{...x,kcal:null,w:null}:x),K=[...Array(60)].map((_,i)=>rev(D,shift('2026-12-20',i)).kind);ok(K.every(k=>k==='bezzmian'),'pusty długi weekend co miesiąc niczego nie zabiera ('+[...new Set(K)]+')')}
+{const D=dziennik(0,0).map(x=>[5,6,0].includes((x.d+4)%7)?{...x,kcal:null}:x),K=[...Array(28)].map((_,i)=>rev(D,shift('2027-01-02',i)).kind);ok(K.every(k=>k==='info'),'kto wpisuje tylko od poniedziałku do czwartku, dalej widzi, dokąd idzie waga ('+[...new Set(K)]+')')}
 {const D=dziennik(2,0);ok([1,5,20].every(i=>rev(D,shift(OD,2+i)).kind==='bezzmian'),'dwa puste dni (weekend) to jeszcze nie przerwa')}
 {const D=dziennik(0,0).map(x=>x.k==='2027-01-02'||x.k==='2027-01-01'||x.k==='2026-12-31'?{...x,kcal:null}:x);ok(rev(D,'2027-01-02').kind==='bezzmian','dzień, który jeszcze trwa, nie liczy się do przerwy: dwa puste i dzisiejszy ranek')}
 {const D=dziennik(0,0).map(x=>({...x,kcal:null})),v=rev(D,'2027-01-02');ok(v.kind==='info','kto nigdy nie wpisuje jedzenia, tylko się waży, dalej widzi, dokąd idzie waga ('+v.kind+')')}

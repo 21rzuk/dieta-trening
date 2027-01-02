@@ -46,7 +46,7 @@ async function chodz(nazwa,seed,nowy){const p=await mkp(seed,{n:nazwa,nowy});con
         for(const z of await przyc(p,'#sheet')){const iz=nazwa+'>'+z.a+(z.d.s||'')+(z.d.k||'')+(z.d.v||'')+(z.d.f||'');if(NIE.test(z.a)||byl.has(iz))continue;byl.add(iz);if(!await klik(p,z))continue;await p.waitForTimeout(140);await scan(p,nazwa+': '+x.a+' > '+y.a+' > '+z.a);await start(nowy?null:t);await klik(p,x);await p.waitForTimeout(60);await klik(p,y);await p.waitForTimeout(60)}}}}
   await p.context().close()}
 // zmiana języka na tych samych danych: polska → angielska → polska, potem angielska bez internetu
-async function jezyk(){const p=await mkp(SEED,{n:'język',sw:1}),st=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']));
+async function jezyk(){const p=await mkp(SEED,{n:'język',sw:1}),st=()=>p.evaluate(()=>globalThis.zapisane?zapisane():JSON.parse(localStorage['fit.v1']));
   const przed0=async()=>{const o=await st();delete o.savedAt;return JSON.stringify(o)};
   const doInfo=async()=>{await p.locator('[data-a=settings]').first().click();await p.locator('#sheet [data-s=info]').click();await p.locator('#sheet [data-a=lang]').click()};
   await p.goto(URL0);await p.waitForTimeout(700);await doInfo();await p.waitForURL(/\/en\/$/);await p.waitForTimeout(800);

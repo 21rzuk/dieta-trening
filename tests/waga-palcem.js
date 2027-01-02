@@ -10,7 +10,7 @@ for(const width of[320,390]){
  const c=await br.newContext({viewport:{width,height:width<350?568:844},hasTouch:true,isMobile:true,colorScheme:arg,locale:'pl-PL',serviceWorkers:'block'});await c.addInitScript(x=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.pas','9');if(!localStorage['fit.v1'])localStorage.setItem('fit.v1',x)},dane);
  const p=await c.newPage();p.setDefaultTimeout(4000);p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(2026,10,18,8,0)});await p.goto(U);await p.waitForSelector('#nav [aria-current=true]');await p.clock.runFor(9000);
  if(!await p.locator('[data-a=wSame]').count()){await p.locator('.dk [data-k=waga]').tap();await p.clock.runFor(700)}
- const cd=await c.newCDPSession(p),T=(type,x,y)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints:x===undefined?[]:[{x,y}]}),btn=async()=>nb(await p.locator('[data-a=wSame]').textContent()),waga=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{}).weight,Z);
+ const cd=await c.newCDPSession(p),T=(type,x,y)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints:x===undefined?[]:[{x,y}]}),btn=async()=>nb(await p.locator('[data-a=wSame]').textContent()),waga=()=>p.evaluate(k=>(zapisane().days[k]||{}).weight,Z);
  const pole=await p.locator('.dk pas-n[data-k=wt]').boundingBox(),x=pole.x+pole.width/2,y=pole.y+pole.height/2,do_=async n=>{for(let i=1;i<=10;i++)await T('touchMove',x+(-5-12*n)*i/10,y);await p.clock.runFor(50)};
  ok(await btn()==='Zapisz 79,5 kg',width+': przed ruchem przycisk zapisuje ostatnią wagę');
  const h0=await p.evaluate(()=>document.querySelector('.dk').getBoundingClientRect().height);

@@ -1,7 +1,7 @@
 /* „biceps z tricepsem w superserii 3x12”, „superseria: uginanie 25, prostowanie 30, 3 po 12”: dwa ćwiczenia na zmianę w jednym zdaniu. Bez DOM.
    Czyta je core/trening-zdanie.js w dwóch krokach: znaki(T) zdejmuje słowo „superseria” ze zdania i rozdziela „X z Y”, a pary(M, ex) po przeczytaniu liczb mówi, które dwa ćwiczenia to para,
    i oddaje wspólne serie temu, przy którym nikt ich nie powtórzył. Liczb, których nie było w zdaniu, tu się nie wymyśla. Bez słowa „superseria” nic się nie zmienia. */
-import {WZ} from './wzor.js?v=1.65.0';
+import {WZ} from './wzor.js?v=1.66.0';
 const SS=/^supers(er|et|ec)/,RUNDY=/^(rund\w*|obwod\w*|kolk[ao]|kolek|koleczk[ao])$/,SCHEMAT=T=>T.some((t,i)=>/^(x|razy|ser)$/.test(t.k)||t.k==='po'&&T[i-1]&&T[i-1].k==='n'&&T[i+1]&&T[i+1].k==='n'),LIC=/^(n|kg)$/,PART=/^(bic\w*|tric\w*|plec\w*|klat\w*|bark\w*)$/;
 export const razem=t=>t.replace(WZ(/(^|[^a-zà-ỹ])super[\s-]+(?=seri|set|sec)/giu),'$1super'); // dyktowanie rozcina: „w super serii”
 export const maSS=t=>/(^|[^a-zà-ỹ])super[\s-]?(seri|set|sec)/iu.test(t);

@@ -17,7 +17,7 @@ const wait=()=>p.waitForTimeout(350),open=()=>p.locator('#shade.on').count(),tit
 const otw=async(e,s)=>{const w=p.locator(`.exz[data-e="${e}"]`);if(await w.count())await w.evaluate(x=>x.click());const k=p.locator(`.sk[data-e="${e}"][data-s="${s}"]:not(.on)`);if(s!=null&&await k.count())await k.evaluate(x=>x.click())}; // seria e:s staje się bieżąca
 const W=async(e,s,v)=>{await otw(e,s);await p.locator(`input[data-f=w][data-e="${e}"][data-s="${s}"]`).evaluate((i,v)=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))},v)};
 const R=async(e,s)=>{await otw(e,s);await p.locator(`input[data-f=r][data-e="${e}"][data-s="${s}"]`).evaluate(i=>{i.value='6';i.dispatchEvent(new Event('input',{bubbles:true}))})};
-const tick=async(e,s)=>{await otw(e,s);await p.locator(`[data-a=tick][data-e="${e}"][data-s="${s}"]`).evaluate(x=>x.click());await wait()},act=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).workouts).find(w=>!w.end)),done=async(e,s)=>!!(await act()).ex[e].sets[s].done;
+const tick=async(e,s)=>{await otw(e,s);await p.locator(`[data-a=tick][data-e="${e}"][data-s="${s}"]`).evaluate(x=>x.click());await wait()},act=()=>p.evaluate(()=>Object.values(zapisane().workouts).find(w=>!w.end)),done=async(e,s)=>!!(await act()).ex[e].sets[s].done;
 const go=a=>p.locator(`#sheet [data-a=${a}]`).last().click();
 await p.locator('#nav [data-t=trening]').click();await p.locator('[data-a=start][data-id]').first().click();await wait();
 await tick(0,0);ok(await done(0,0)&&!await open(),'cel na dziś: seria zapisana od razu, bez pytania');
@@ -32,7 +32,7 @@ await W(1,1,'60');await tick(1,1);ok(await open()&&!await done(1,1),'podciągani
 await W(2,0,'17,5');await tick(2,0);ok(await done(2,0)&&!await open(),'hantle 10 → 17,5 kg: różnica poniżej 10 kg, bez pytania');
 await W(3,0,'140');await R(3,0);await tick(3,0);ok(await done(3,0)&&!await open(),'ćwiczenie bez historii: bez pytania');
 // waga ciała
-await p.locator('#nav [data-t=dieta]').click();await p.locator('[data-a=kal]').click();await p.locator('[data-a=wagaA]').click();await wait();const kgs=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{}).weight,dk(new Date()));
+await p.locator('#nav [data-t=dieta]').click();await p.locator('[data-a=kal]').click();await p.locator('[data-a=wagaA]').click();await wait();const kgs=()=>p.evaluate(k=>(zapisane().days[k]||{}).weight,dk(new Date()));
 await p.fill('#wt','177');await p.click('[data-a=saveW]');await wait();ok(await title()==='Na pewno 177 kg?'&&await kgs()===undefined,'waga 177 zamiast 77: pytanie, nic niezapisane');
 await go('wagaA');await wait();ok(await p.inputValue('#wt')==='177','„Popraw”: liczba czeka w polu');
 await p.click('[data-a=saveW]');await wait();await go('saveW');await wait();ok(await kgs()===177&&!await open(),'„Tak, zapisz”: waga zapisana');

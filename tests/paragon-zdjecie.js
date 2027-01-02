@@ -8,7 +8,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),ctx=await b.newContext();
 await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.fulfill({status:404,body:''}));
 const p=await ctx.newPage(),errs=[];let vend=0;p.on('pageerror',e=>errs.push(e.message));ctx.on('request',q=>{if(/vendor\/paragon/.test(q.url()))vend++});
-await p.goto('http://localhost:8123/');await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>navigator.serviceWorker.controller);
+await p.goto((process.env.URL0||'http://localhost:8123/'));await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>navigator.serviceWorker.controller);
 ok(vend===0,'start aplikacji nie pobiera czytnika');
 const zdj=require('fs').readFileSync(__dirname+'/paragon-przyklad.jpg').toString('base64');
 const czytaj=maks=>p.evaluate(async([z,maks])=>{const m=await import('./platform/paragon-zdjecie.js?v='+(maks||'test')),t0=performance.now(),k=[];

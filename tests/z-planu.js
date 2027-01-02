@@ -14,7 +14,7 @@ const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMo
 await ctx.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(seed));
 const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.clock.install();await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');
 const wait=()=>p.clock.runFor(900),nb=s=>s.replace(/\u00a0/g,' '),tap=async s=>{await p.locator(s).first().tap();await wait()},arkusz=async()=>nb(await p.locator('#sheet').innerText()),jest=s=>p.locator(s).count();
-const st=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1'])),nowy=async()=>Object.values((await st()).workouts).filter(w=>w.id!=='h').sort((a,b)=>b.start-a.start)[0],ile=w=>w?w.ex.map(e=>e.sets.map(s=>s.done?s.p?'p':'1':'0').join('')).join(' '):'';
+const st=()=>p.evaluate(()=>zapisane()),nowy=async()=>Object.values((await st()).workouts).filter(w=>w.id!=='h').sort((a,b)=>b.start-a.start)[0],ile=w=>w?w.ex.map(e=>e.sets.map(s=>s.done?s.p?'p':'1':'0').join('')).join(' '):'';
 const start=()=>tap('[data-a=start][data-id]');
 await tap('#nav [data-t=trening]');await start();
 

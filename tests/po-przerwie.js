@@ -32,7 +32,7 @@ if(arg!=='silnik'){let chromium;try{({chromium}=require('playwright'))}catch(e){
   const c=await br.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,locale:'pl-PL',serviceWorkers:'block'});await c.addInitScript(d=>{if(!localStorage.getItem('fit.v1')){localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.v1',d)}},JSON.stringify({...s,savedAt:1}));
   const p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(ms(k,21))});await p.goto(U);await p.waitForSelector('#nav [aria-current=true]');await p.clock.runFor(700);
   await p.locator('[data-a=kal]').first().tap();await p.clock.runFor(700);const kal=(await p.locator('#sheet').innerText()).replace(/\s+/g,' ');let next;
-  if(stuk){await p.locator('#sheet [data-a=revWait]').tap();await p.clock.runFor(1500);next=await p.evaluate(()=>JSON.parse(localStorage.getItem('fit.v1')).settings.prof.next);await c.close();return{next}}
+  if(stuk){await p.locator('#sheet [data-a=revWait]').tap();await p.clock.runFor(1500);next=await p.evaluate(()=>zapisane().settings.prof.next);await c.close();return{next}}
   await p.locator('#sheet [data-a=wagaA]').tap();await p.waitForFunction(()=>document.querySelector('#sheet .chw'));const w=await p.locator('#sheet').innerText();
   await c.close();return{kal:kal.slice(0,230),cel:/Przegląd celu/i.test(kal),sp:(w.match(/spalasz ok\. \d+/)||[''])[0]}};
  /* „Tydzień” u czterech osób: [dni przerwy, pierwszy pusty dzień, wpisane w środku, jak często się waży, woda]; rano po ważeniu, potem wieczór pierwszego i drugiego dnia */

@@ -2,7 +2,7 @@
    rodzaj i nazwa („makaron penne”, „ryba łosoś”), smak bez „o smaku” („pudding proteinowy czekolada”), dopisek („papryka mix”) i marka, która brzmi jak jedzenie („Kraina Wędlin”).
    Rozdziela dalej wszystko, co rozdzielało: „i”, przecinek, „z”, ilość w środku. Liczba mnoga i cały owoc to jedzenie obok, a nie smak („skyr borówki”, „baton banan”).
    T to kawałki zdania z core/zdanie.js: t 'w' słowo, 'A' ilość, 'p' przyimek, '|' i 'i' rozdzielają rzeczy. Zdania z oczekiwanym wynikiem: tests/etykiety.txt */
-import {WZ} from './wzor.js?v=1.65.0';
+import {WZ} from './wzor.js?v=1.66.0';
 
 /* rodzaj, a zaraz po nim nazwa, która już mówi wszystko: rodzaj odpada. Przy serze, chlebie i pestkach zostaje, gdy lista ma obie razem („ser feta”, „chleb pita”, „pestki dyni”) */
 const RODZAJE=[

@@ -22,7 +22,7 @@ const b=await chromium.launch({...(CHROME?{executablePath:CHROME}:{}),args:['--n
 const ctx=await b.newContext({viewport:{width:390,height:844},colorScheme:process.argv[2]||'light',hasTouch:true});
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);localStorage.setItem('fit.zdr','1')},JSON.stringify({settings:{},days:{},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}));
 const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
+await p.goto((process.env.URL0||'http://localhost:8123/'));await p.waitForTimeout(600);
 await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').first().click();
 await p.fill('#q','nutella');await p.waitForFunction(()=>/Nutella/.test(document.querySelector('#fl').innerText));
 for(const[q,re]of[['pizza salami',/Pizza salami \(Lubaszka\)[^]*?250\sg · 545 kcal/],['lubaszka pizza',/Pizza hawajska \(Lubaszka\)/],['focaccia di parma',/Focaccia Di Parma \(Lubaszka\)[^]*?300\sg · 837 kcal/],['big mac',/Big Mac \(McDonald's\)[^]*?235\sg · 543 kcal/],['mcdonalds frytki',/Frytki średnie \(McDonald's\)/],['orlen wrap',/Wrap Gyros \(Stop Cafe Orlen\)/]]){

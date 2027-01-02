@@ -1,31 +1,31 @@
 /* Rozumienie zdań: wszystko, co czyta słowa wpisane albo podyktowane, o jedzeniu i o treningu. To ponad jedna trzecia kodu, a pierwszy ekran nic z tego nie potrzebuje,
    więc wczytuje się dopiero z listą „Dodaj” albo z mikrofonem (rozum() w ui/app.js). Bez internetu działa tak samo: sw.js trzyma w pamięci wszystkie te pliki. */
-export const VER='1.65.0'; // porównuje ją ui/app.js (taSama)
-export {DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane} from '../core/zdanie.js?v=1.65.0';
-export {zMenu} from '../core/pizza.js?v=1.65.0';
-export {mowa,powtorki} from '../core/mowa.js?v=1.65.0';
-export {sklad,opis} from '../core/sklad.js?v=1.65.0';
-export {poprawkaZ} from '../core/poprawka.js?v=1.65.0';
-export {bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe} from '../core/kuchnia.js?v=1.65.0';
-export {przepis} from '../core/przepis.js?v=1.65.0';
-export {jedna,oczysc,rozdaj,zJaj} from '../core/czesc.js?v=1.65.0';
-export {czastki,naPotem} from '../core/czastka.js?v=1.65.0';
-export {bezGadki,gadka,notka,skroty} from '../core/notka.js?v=1.65.0';
-export {slysze} from '../core/slysze.js?v=1.65.0';
-export {ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto} from '../core/roznica.js?v=1.65.0';
-export {niePokarm,rzadka,zwykle1} from '../core/nazwa.js?v=1.65.0';
-export {Baza} from '../core/baza.js?v=1.65.0';
-export {ileG,szukaj} from '../core/szukaj.js?v=1.65.0';
-export * as TZ from './zdanie-trening.js?v=1.65.0';
-import {BASE} from '../core/foods.js?v=1.65.0';
-import {zdanie} from '../core/zdanie.js?v=1.65.0';
-import {mowa} from '../core/mowa.js?v=1.65.0';
-import {garnek} from '../core/kuchnia.js?v=1.65.0';
-import {czastki} from '../core/czastka.js?v=1.65.0';
-import {notkaTlo} from '../core/notka.js?v=1.65.0';
-import {uslysz} from '../core/uslyszane.js?v=1.65.0';
-import {spisTlo,szukaj} from '../core/szukaj.js?v=1.65.0';
-import * as TZ from './zdanie-trening.js?v=1.65.0';
+export const VER='1.66.0'; // porównuje ją ui/app.js (taSama)
+export {DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane} from '../core/zdanie.js?v=1.66.0';
+export {zMenu} from '../core/pizza.js?v=1.66.0';
+export {mowa,powtorki} from '../core/mowa.js?v=1.66.0';
+export {sklad,opis} from '../core/sklad.js?v=1.66.0';
+export {poprawkaZ} from '../core/poprawka.js?v=1.66.0';
+export {bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe} from '../core/kuchnia.js?v=1.66.0';
+export {przepis} from '../core/przepis.js?v=1.66.0';
+export {jedna,oczysc,rozdaj,zJaj} from '../core/czesc.js?v=1.66.0';
+export {czastki,naPotem} from '../core/czastka.js?v=1.66.0';
+export {bezGadki,gadka,notka,skroty} from '../core/notka.js?v=1.66.0';
+export {slysze} from '../core/slysze.js?v=1.66.0';
+export {ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto} from '../core/roznica.js?v=1.66.0';
+export {niePokarm,rzadka,zwykle1} from '../core/nazwa.js?v=1.66.0';
+export {Baza} from '../core/baza.js?v=1.66.0';
+export {ileG,szukaj} from '../core/szukaj.js?v=1.66.0';
+export * as TZ from './zdanie-trening.js?v=1.66.0';
+import {BASE} from '../core/foods.js?v=1.66.0';
+import {zdanie} from '../core/zdanie.js?v=1.66.0';
+import {mowa} from '../core/mowa.js?v=1.66.0';
+import {garnek} from '../core/kuchnia.js?v=1.66.0';
+import {czastki} from '../core/czastka.js?v=1.66.0';
+import {notkaTlo} from '../core/notka.js?v=1.66.0';
+import {uslysz} from '../core/uslyszane.js?v=1.66.0';
+import {spisTlo,szukaj} from '../core/szukaj.js?v=1.66.0';
+import * as TZ from './zdanie-trening.js?v=1.66.0';
 /* Przygotowanie w tle, zanim ktoś coś powie (rozgrzej w ui/app.js): lista rzeczy do rozpoznania, spis i wzory słów. Wzory przeglądarka układa przy pierwszym użyciu, osobno dla tekstu z polskimi literami i bez nich,
    więc są po dwa próbne zdania: o jedzeniu (J) i o treningu (T). Zdaniu z polskimi literami starczy pierwsze. Każdy krok trwa najwyżej 0,15 s na wolnym telefonie. Rzeczy z posiłku czytają się osobno, więc przy pierwszym
    zdaniu o jedzeniu idą też bez polskich liter („na śniadanie” i „skyr”). ka(): produkty do rozpoznania (KA w ui/app.js), ka(1) układa je, gdy ich nie ma. Test: tests/pierwsze-slowo.js, opis: docs/start.md. */

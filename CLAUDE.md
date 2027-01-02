@@ -14,7 +14,7 @@ Najpierw przeczytaj z `docs/` tylko plik, którego dotyczy zmiana; spis jest w [
 
 ## Czego nie wolno
 
-- Zmieniać kluczy `fit.*` i kształtu obiektu `S` tak, żeby stare wpisy przestały się wczytywać. Kto zmienia dzień albo trening, woła `put` ([docs/zapis-danych.md](docs/zapis-danych.md)).
+- Zmieniać kluczy `fit.*` i kształtu obiektu `S` tak, żeby stare wpisy przestały się wczytywać. Kto zmienia dane, mówi, co zmienił: `put` albo `del` ([docs/zapis-danych.md](docs/zapis-danych.md)).
 - Radzić usunięcia ikony z telefonu bez kopii: kasuje wszystkie wpisy.
 - Poprawiać czegokolwiek w `en/`: wersja angielska jest zamrożona na 1.48.0 ([docs/wersja-angielska.md](docs/wersja-angielska.md)). Folder `lot/` to osobna gra, nie ruszaj.
 - Dodawać danych prawdziwych osób. Repo jest publiczne: w testach, zrzutach i opisach tylko zmyślone wpisy, sklepy i liczby.

@@ -34,5 +34,5 @@ ok(l.slice(0,3).join()==='Podciąganie na drążku,Moje dziwne ćwiczenie,Wykrok
 await tap('#xl [data-a=exCzS][data-k=N]');l=await N();ok(l[0]==='Wykroki z hantlami'&&l.length>30&&/^Przód ud,Tył ud,Pośladki,Łydki/.test(await H())&&await p.evaluate(()=>document.querySelector('#sheet').scrollTop)===0,'„Więcej”: cała partia, najpierw robione, potem czwórki, dwójki, pośladki i łydki ('+l.length+')');
 await p.fill('#xn','przysaid');await p.waitForTimeout(100);l=await N();ok(l[0]===STARE[16]&&l.length>3,'literówka: '+l.slice(0,3).join(', '));
 await p.fill('#xn','moje');await p.waitForTimeout(100);l=await N();ok(l.join()==='Moje dziwne ćwiczenie','własne ćwiczenie dalej się znajduje');
-await p.fill('#xn','goblet');await p.waitForTimeout(100);await tap('#xl [data-n="Przysiad goblet"]');ok(await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).workouts.b.ex.at(-1).name)==='Przysiad goblet','stuknięcie dodaje ćwiczenie do treningu');
+await p.fill('#xn','goblet');await p.waitForTimeout(100);await tap('#xl [data-n="Przysiad goblet"]');ok(await p.evaluate(()=>zapisane().workouts.b.ex.at(-1).name)==='Przysiad goblet','stuknięcie dodaje ćwiczenie do treningu');
 ok(!errs.length,'bez błędów strony '+errs.join('; '));await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

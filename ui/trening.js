@@ -1,15 +1,15 @@
 /* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
-import {S,wsorted} from '../core/state.js?v=1.65.0';
-import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.65.0';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,jp,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso,trwaPrz} from '../core/trening.js?v=1.65.0';
-import {label,prosto,setTxt} from '../core/plyty.js?v=1.65.0';
-import {albumOf,count} from './albumy.js?v=1.65.0';
-import {pas} from './pas.js?v=1.65.0';
-import {para} from '../core/superseria.js?v=1.65.0';
-import {ileNie} from '../core/niezrobione.js?v=1.65.0';
-import {klocek} from './klocki.js?v=1.65.0';
+import {S,wsorted} from '../core/state.js?v=1.66.0';
+import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.66.0';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,jp,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso,trwaPrz} from '../core/trening.js?v=1.66.0';
+import {label,prosto,setTxt} from '../core/plyty.js?v=1.66.0';
+import {albumOf,count} from './albumy.js?v=1.66.0';
+import {pas} from './pas.js?v=1.66.0';
+import {para} from '../core/superseria.js?v=1.66.0';
+import {ileNie} from '../core/niezrobione.js?v=1.66.0';
+import {klocek} from './klocki.js?v=1.66.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
@@ -59,9 +59,9 @@ const pulpit=(x,sel,min,dni,mow,zw)=>`<div class="dk${zw?' zw':''}">`+(zw?'':x?`
 export function gora(sel,min,gear,on,cicho,mow='',zap,zw){ // czarny pas: tytuł, plakat wybranego treningu i pulpit z paskiem planów; zw: plan, którego pasek jest zwinięty
   const rs=plany(),now=new Date().getDay(),ms=new Set(missed().map(x=>x.id)),ch=cHabit(),cd=cardios(),ct=cd.some(w=>w.date===today());
   const sam=sel==='cardio'?!cd.length:!rs.some(x=>x.id===sel);if(sam)sel=domyslny(rs);const zwi=!!sel&&zw===sel; // zwinięty: żaden dzień nie jest już biały (aria-expanded mówi, który stoi na plakacie), a „Start” zostaje jako mały przycisk na końcu rzędu dni
-  const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id&&!zwi}"${sel===id?` aria-expanded="${!zwi}"`:''} class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${(n+'').length>16?`<span class="dl">${esc(n)}</span>`:esc(n)}${done?'<span class="vh">, zrobiony w tym tygodniu</span>':miss?'<span class="vh">, do nadrobienia</span>':''}</button>`;
-  const T=rs.map(x=>({w:wkP(x),h:tab(x.id,x.d===now?'Dziś':x.d!=null?WD[x.d]:'Plan',x.name,doneWk(x.name),ms.has(x.id))}));
-  if(cd.length)T.push( /* basen ma jedno miejsce: przed pierwszym wpisem odnośnik niżej, potem zakładkę */{w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d===now?'Dziś':WD[ch.d]:'Cardio',ch?ch.name:'Basen',ch?doneC():ct,false)});
+  const tab=(id,d,bez,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id&&!zwi}"${sel===id?` aria-expanded="${!zwi}"`:''} class="${miss?'ms':''}" aria-label="${d===now?'Dziś':d!=null?WDL[d]:bez}: ${esc(n)}${done?', zrobiony w tym tygodniu':miss?', do nadrobienia':''}"><small>${d===now?'Dziś':d!=null?WD[d]:bez}${done?OK:''}</small>${(n+'').length>16?`<span class="dl">${esc(n)}</span>`:esc(n)}</button>`;
+  const T=rs.map(x=>({w:wkP(x),h:tab(x.id,x.d,'Plan',x.name,doneWk(x.name),ms.has(x.id))}));
+  if(cd.length)T.push( /* basen ma jedno miejsce: przed pierwszym wpisem odnośnik niżej, potem zakładkę */{w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d:null,'Cardio',ch?ch.name:'Basen',ch?doneC():ct,false)});
   const x=rs.find(x=>x.id===sel);
   return`<div class="band tr"><div class="bar"><h1 style="text-align:left;padding-left:4px">Trening</h1>${gear}</div>`+
     (x?plakat(x,now,on,cicho,dzis(x,zap,sam)):sel==='cardio'?plakatC(now):`<div class="plk">${(z=>z?zrob(z):'')(dzis(null,zap))}<h2 class="dl">Wybierz plan</h2><p class="plo">Szlif policzy ciężary na każdy następny raz.</p></div><div class="tr-gps">${gotowe(3,now)}</div>`)+
@@ -83,7 +83,7 @@ export const PGN=5;
 const sledz=L=>{const w=S.settings.pgs;if(Array.isArray(w)){const o=w.map(n=>L.find(e=>same(e.name,n))).filter(Boolean);if(o.length)return o}const g=L.filter(e=>e.b<99);return(g.length>2?g:L).slice(0,PGN)};
 export const sledzone=()=>sledz(lista()).map(e=>e.name);
 export function progres(part=''){const L=lista();if(!L.length)return part&&`<div class="sec"><div class="sh"><h2>Progres</h2></div><div class="card">${part}</div></div>`;const W=sledz(L); // part: wiersz „Serie na partię”, gdy jest co pokazać
-  return`<div class="sec"><div class="sh"><h2>Progres</h2><span>za 12 tygodni</span></div><div class="card">${W.map(wierszP).join('')}<button class="row addrow" data-a="progAll">${L.length>1?`Wszystkie (${L.length})`:'Wszystkie (1)'}</button>${part}</div></div>`}
+  return`<div class="sec"><div class="sh"><h2>Progres</h2><span>za 12 tygodni</span></div><div class="card">${W.map(wierszP).join('')}<button class="row addrow" data-a="progAll" aria-label="Wszystkie (${L.length}): progres">Wszystkie (${L.length})</button>${part}</div></div>`}
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>';
 export function progresAll(){const L=lista(),W=sledz(L),on=new Set(W.map(e=>e.name)),k=(t,l)=>l.length?`<h3 class="fh">${t}</h3><div class="card">${l.map(e=>`<div class="pgw"><button class="pgk" data-a="pgSet" data-n="${esc(e.name)}" aria-pressed="${on.has(e.name)}" aria-label="Śledź: ${esc(label(e.name))}"><i>${PIN}</i></button>${wierszP(e)}</div>`).join('')}</div>`:'';
   return k('Śledzone',W)+`<p class="cap" style="padding-left:0">Na ekranie Trening najwyżej ${PGN}.</p>`+k('Pozostałe',L.filter(e=>!on.has(e.name)))}
@@ -100,7 +100,7 @@ function wierszH(w){
 let A1=null;const albumOf1=id=>A1?A1(id):albumOf(id);
 const zPlyt=f=>{count();A1=id=>albumOf(id,1);try{return f()}finally{A1=null}}; // płyty liczą się raz na całą listę
 export function historia(){return zPlyt(()=>{const L=wsorted().filter(w=>w.end);
-  return`<div class="sec"><div class="sh"><h2>Historia</h2></div>`+(L.length?`<div class="card">${L.slice(0,5).map(wierszH).join('')}<button class="row addrow" data-a="histAll">Wszystkie (${L.length})</button></div>`
+  return`<div class="sec"><div class="sh"><h2>Historia</h2></div>`+(L.length?`<div class="card">${L.slice(0,5).map(wierszH).join('')}<button class="row addrow" data-a="histAll" aria-label="Wszystkie (${L.length}): historia">Wszystkie (${L.length})</button></div>`
     :`<div class="card"><div class="empty">Tu będą Twoje treningi.</div><button class="row" data-a="hsNew"><div>Mam historię w innej aplikacji<small>Hevy, Strong albo FitNotes</small></div>${GO}</button></div>`)+`</div>`})}
 const MIES=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
 export function historiaAll(){return zPlyt(()=>{const g={};for(const w of wsorted())if(w.end)(g[w.date.slice(0,7)]??=[]).push(w);

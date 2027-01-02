@@ -47,7 +47,7 @@ async function tel(stan,url='',o={}){const c=await br.newContext({viewport:{widt
     if(o.ios)Object.defineProperty(navigator,'standalone',{value:o.ios===2});navigator.share=async x=>{window.linkP=x.url};window.kadr=null;
     if(!navigator.mediaDevices)Object.defineProperty(navigator,'mediaDevices',{value:{}});navigator.mediaDevices.getUserMedia=async()=>{const c=document.createElement('canvas');c.width=1280;c.height=720;const x=c.getContext('2d');let im=null,t=0;
       setInterval(async()=>{t++;x.fillStyle='#5b5650';x.fillRect(0,0,1280,720);const k=window.kadr;if(!k)return;if(!im||im.s!==k){const i=new Image;i.s=k;i.src=k;await i.decode();im=i}x.save();x.translate(640+Math.sin(t/3)*8,360+Math.cos(t/4)*6);x.rotate(.09+Math.sin(t/7)*.02);x.filter='blur(0.8px)';const h=1150,w=h*im.width/im.height;x.drawImage(im,-w/2,-h/2+120,w,h);x.restore()},60);return c.captureStream(20)}},[stan,VER,o]);
-  await p.goto(U+url);await p.waitForTimeout(500);p.tap2=stuk(p);p.S=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('fit.v1')));p.txt=s=>p.locator(s).first().innerText();return p}
+  await p.goto(U+url);await p.waitForTimeout(500);p.tap2=stuk(p);p.S=()=>p.evaluate(()=>zapisane());p.txt=s=>p.locator(s).first().innerText();return p}
 const patrz=async(na,kto)=>kto.evaluate(u=>{window.kadr=u},'data:image/png;base64,'+(await na.screenshot()).toString('base64')),dalej=p=>p.evaluate(()=>{window.kadr=null});
 const a=await tel(A),b=await tel(B);
 /* plan */

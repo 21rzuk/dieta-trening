@@ -24,7 +24,7 @@ const open=()=>p.evaluate(()=>document.getElementById('shade').classList.contain
 const toastTxt=async()=>nbs(await p.locator('#toast span').textContent());
 
 // 1. pierwsze uruchomienie: ekran powitalny z zastrzeżeniem zdrowotnym; „Pomiń” zamyka i zapamiętuje (resztę sprawdza tests/powitanie.js)
-await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
+await p.goto((process.env.URL0||'http://localhost:8123/'));await p.waitForTimeout(700);
 ok(await open()&&await p.locator('#sheet.full .wel').count()===1,'pierwsze uruchomienie: ekran powitalny');
 const z=nbs(await p.locator('#sheet').textContent());
 ok(z.includes('nie porada medyczna')&&z.includes('Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza'),'treść: nie porada medyczna, lekarz, ciąża i urazy');
@@ -74,7 +74,7 @@ await tap('#sheet [data-a=close]');
 const dieta=async()=>{await tap('[data-a=settings]');await p.waitForTimeout(150);await tap('[data-a=settings][data-s=dieta]');await p.waitForTimeout(150);await tap('#sheet [data-a=setGoal]');await p.waitForTimeout(150);if(await p.locator('#obs').isVisible())await tap('#obs')};
 await dieta();
 await p.fill('#sk','1100');await tap('[data-a=saveS]');await p.waitForTimeout(150);
-ok((await toastTxt()).includes('Poniżej 1200 kcal dziennie ustal dietę z lekarzem albo dietetykiem')&&await p.evaluate(()=>JSON.parse(localStorage['fit.v1']).settings.kcal)===1100,'cel 1100 kcal: zapisany z ostrzeżeniem');
+ok((await toastTxt()).includes('Poniżej 1200 kcal dziennie ustal dietę z lekarzem albo dietetykiem')&&await p.evaluate(()=>zapisane().settings.kcal)===1100,'cel 1100 kcal: zapisany z ostrzeżeniem');
 await dieta();
 ok(nbs(await p.locator('#sheet').textContent()).includes('Poniżej 1200 kcal'),'„Cel kalorii” pokazuje ostrzeżenie przy niskim celu');
 await p.fill('#sk','2500');await tap('[data-a=saveS]');await p.waitForTimeout(150);

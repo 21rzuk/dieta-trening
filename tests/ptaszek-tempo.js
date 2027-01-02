@@ -14,7 +14,7 @@ for(const[dz,odst,ma,co]of L){const c=await b.newContext({viewport:{width:390,he
   await p.goto(U);await p.waitForSelector('#nav [data-t=trening]');await p.locator('#nav [data-t=trening]').tap();await wait(500);await p.locator('.dk [data-a=start]').first().tap();await wait(1100);
   const q=await p.locator('.set.nx .ok').boundingBox(),cd=await c.newCDPSession(p),x=q.x+q.width/2,y=q.y+q.height/2,send=(type,touchPoints)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints}).catch(()=>{}),tap=()=>{send('touchStart',[{x,y}]);send('touchEnd',[])};
   tap();for(const o of odst){await wait(o);tap()}await wait(dz+900);
-  const n=await p.evaluate(()=>{dispatchEvent(new Event('pagehide'));return Object.values(JSON.parse(localStorage['fit.v1']).workouts).filter(w=>!w.end).flatMap(w=>w.ex.flatMap(e=>e.sets)).filter(s=>s.done).length});
+  const n=await p.evaluate(()=>{dispatchEvent(new Event('pagehide'));return Object.values(zapisane().workouts).filter(w=>!w.end).flatMap(w=>w.ex.flatMap(e=>e.sets)).filter(s=>s.done).length});
   // [ile klatek narysowano od stuknięcia, pulpit przed stuknięciem, pulpit teraz], gdy ruszał dźwięk
   const g=await p.evaluate(()=>[window.__dzw,window.__ac&&window.__ac.state]);ok(g[0]&&g[0][0]>=2&&g[0][1]&&g[0][1]!==g[0][2]&&g[1]==='running',`${co}: dźwięk rusza po narysowaniu serii i gra (${JSON.stringify(g)})`);
   ok(n===ma,`${co}: zapisane ${n}, ma być ${ma} (dźwięk ${dz} ms, dotknięcia co ${odst.join(', ')} ms)`);await c.close()}

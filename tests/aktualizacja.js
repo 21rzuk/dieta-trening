@@ -2,11 +2,11 @@
 // i podaje pliki z repozytorium, a jako „nową wersję” te same pliki z numerem 9.9.9. Sprawdza, że aplikacja odświeża się sama, nie przerywa
 // treningu ani pisania, nie wpada w pętlę, dane zostają, a bez sieci zawsze otwiera się komplet z jednej wersji. Strona otwiera się z pamięci, więc nie czeka na wolny serwer,
 // a otwarta stara strona doczytuje rzadkie części (ui/app.js, „potem”) tylko ze swojej wersji.
-// node tests/aktualizacja.js (własny serwer, port 8131)
+// node tests/aktualizacja.js (własny serwer, port 8131). Domyślnie jak na serwerze, z jednego pliku startu; HOST=localhost node tests/aktualizacja.js: z osobnych plików, jak iOS sprzed 16.4 (docs/start.md)
 const http=require('http'),fs=require('fs'),path=require('path');
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
-const ROOT=path.join(__dirname,'..'),VER=fs.readFileSync(path.join(ROOT,'ui','app.js'),'utf8').match(/const VER='([\d.]+)'/)[1],NEXT='9.9.9',PORT=8131,URL0=`http://localhost:${PORT}/`;
+const ROOT=path.join(__dirname,'..'),VER=fs.readFileSync(path.join(ROOT,'ui','app.js'),'utf8').match(/const VER='([\d.]+)'/)[1],NEXT='9.9.9',PORT=8131,HOST=process.env.HOST||'127.0.0.1',URL0=`http://${HOST}:${PORT}/`;
 const T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8','.png':'image/png','.woff2':'font/woff2','.wasm':'application/wasm'};
 let next=0,broken=null,wolno=0,nav=0,socks=new Set,srv; // next: serwer podaje nową wersję (1 to NEXT, tekst to inny numer); wolno: tyle ms czeka każda odpowiedź; broken: wzór adresów, które się nie pobierają; nav: ile razy strona się wczytała
 const start=()=>new Promise(res=>{srv=http.createServer((q,s)=>{
@@ -33,7 +33,7 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
   const resume=p=>p.evaluate(()=>{const n=Date.now;const o=(window.__skok=(window.__skok||0)+7e5);if(!window.__now)window.__now=n;Date.now=()=>window.__now.call(Date)+o;
     const h=v=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>v});document.dispatchEvent(new Event('visibilitychange'))};h(true);h(false)}).catch(()=>{});
   const cached=(p,v)=>p.evaluate(async v=>{const k=(await(await caches.open('dieta-trening-v2')).keys()).map(x=>new URL(x.url)),m=k.filter(u=>/\/(ui|core|platform)\//.test(u.pathname)).map(u=>u.search).filter(x=>!v||x==='?v='+v);const t=await(await caches.match('./')).text();return{n:m.length,v:[...new Set(m)].join(','),page:(t.match(/app\.js\?v=([\d.]+)/)||[])[1]}},v);
-  const NMOD=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8').match(/const MODS = \[([^\]]*)\]/)[1].match(/'/g).length/2;
+  const NMOD=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8').match(/const MODS = \[([^\]]*)\]/)[1].match(/'/g).length/2-(HOST==='localhost'?0:fs.readFileSync(path.join(ROOT,'index.html'),'utf8').match(/const P='([^']+)'/)[1].split(' ').length+1); // bez modułów, które są w ui/start.js
 
   // 1. nic nowego: w O aplikacji „To najnowsza wersja”
   {const{c,p}=await open(seed());
@@ -83,7 +83,7 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
     ok(nav===n0&&await p.locator('#upd').isVisible(),'po dotknięciu ekranu pasek zamiast samoczynnego odświeżenia');await c.close()}
 
   // 5. nowa wersja nie pobiera się w całości: zostaje komplet starej, także bez sieci
-  {const{c,p}=await open(seed());next=1;broken=/core\/foods\.js/;await resume(p);await p.waitForTimeout(5000);
+  {const{c,p}=await open(seed());next=1;broken=HOST==='localhost'?/core\/foods\.js/:/ui\/start\.js/;await resume(p);await p.waitForTimeout(5000);
     const q=await cached(p);ok(q.n===NMOD&&q.v==='?v='+VER&&q.page===VER&&await ver(p)===VER&&await p.locator('#upd').isHidden(),'niepełne pobranie: w pamięci dalej komplet '+VER+', bez paska');
     await stop();await p.reload().catch(()=>{});await p.waitForSelector('text=Skyr naturalny',{timeout:15000}).catch(()=>{});
     ok(await ver(p).catch(()=>'')===VER&&await p.locator('text=Skyr naturalny').count()>0,'bez sieci po niepełnym pobraniu działa '+VER);await start();await c.close()}

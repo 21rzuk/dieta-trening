@@ -20,6 +20,18 @@ W aplikacji na iPhone'a (wersja z Capacitor, w przygotowaniu) dochodzi trzecie m
 
 Pilnuje tego `tests/kopia.js`: rok danych, uszkodzone i ucięte pliki, przerwanie, dwie karty, zegar cofnięty o dwa dni, rzeczy przeniesione na inny dzień i dziesięć starszych wersji wyjętych z historii gita.
 
+### Zabity w połowie zapisu
+
+iPhone zabija Szlif w tle bez uprzedzenia, czasem w ułamku sekundy po stuknięciu. Każdy sposób zapisu ma wtedy spełnić to samo:
+
+- Po stuknięciu zmiana jest w pamięci, zanim przeglądarka zrobi cokolwiek innego (mikrozadanie). Zegar, choćby na 50 ms, to już zgubiony wpis.
+- Jedno stuknięcie to jedna całość. Gdy zmienia trzy rzeczy, a zapisuje je pod trzema kluczami, zabicie pomiędzy nimi zostawia mieszankę: rzecz przeniesiona na inny dzień jest w obu albo w żadnym.
+- Samo otwarcie też można przerwać i zacząć od nowa, także w czasie porządków po starszym zapisie.
+- Safari zbiera zmiany w localStorage przez pół sekundy i dopiero wtedy idą na dysk (`transactionDuration` w SQLiteStorageArea.cpp WebKitu), a IndexedDB zapisuje swoje osobno. Po nagłym końcu jedno bywa starsze od drugiego, więc wygrywa nowsze, nigdy „zawsze to samo”.
+- Kto otworzy na tej pamięci starszą wersję albo angielską, wpisze tam coś i wróci, ma jedno i drugie.
+
+Pilnuje tego `tests/urwany.js` (`--urwany` w testerze, [testy.md](testy.md#co-sprawdzają)).
+
 ### Całość i dopiski
 
 Stuknięcie ma trwać tyle samo po pięciu latach, co pierwszego dnia, dlatego zapisuje tylko to, co zmieniło (`core/zapis.js`, `platform/store.js`):

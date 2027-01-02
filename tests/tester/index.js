@@ -32,6 +32,7 @@ const REGULY={
   'za-duzo-stukniec':['niewygoda','Codzienna rzecz wymaga za dużo ruchów'],'dluzej-niz-bylo':['niewygoda','Codzienna rzecz trwa dłużej niż w poprzedniej wersji'],'bardzo-maly-przycisk':['niewygoda','Bardzo małe pole dotyku (poniżej 36 px)'],'uciety-tekst':['niewygoda','Ucięty tekst'],'wychodzi-poza-ekran':['niewygoda','Tekst wychodzi poza ekran'],
   'slaby-kontrast':['niewygoda','Słabo widoczny tekst'],'ios-powieksza-ekran':['niewygoda','iPhone przybliży ekran przy pisaniu'],'przycisk-pod-krawedzia':['niewygoda','Główny przycisk schowany pod krawędzią'],'pod-dolnym-paskiem':['niewygoda','Przycisk pod dolnym paskiem'],'schowane-pod-pulpitem':['niewygoda','Ekran wygląda na cały, a coś stoi pod pulpitem'],'pod-zegarem':['niewygoda','Przycisk pod zegarem i wyspą iPhone’a'],'pod-klawiatura':['niewygoda','Klawiatura zasłania pole albo zapis'],
   'maly-przycisk':['drobiazg','Pole dotyku poniżej 44 px (zalecenie Apple)'],'drobny-tekst':['drobiazg','Tekst mniejszy niż 11,5 px'],'przycisk-bez-nazwy':['drobiazg','Przycisk bez nazwy dla czytnika ekranu'],'pole-bez-nazwy':['drobiazg','Pole bez nazwy dla czytnika ekranu'],
+  'urwany-zapis':['blad','Telefon zabija Szlif w trakcie zapisu i wpis ginie'],'glos-schowany-podpis':['niewygoda','VoiceOver nie przeczyta podpisu, bo rzecz jest przed nim schowana'],
   'glos-bez-nazwy':['niewygoda','VoiceOver nie powie, co to jest'],'glos-bez-slow':['niewygoda','VoiceOver powie sam znak albo liczbę'],'glos-ta-sama-nazwa':['drobiazg','VoiceOver mówi to samo o różnych rzeczach'],'glos-nie-przycisk':['drobiazg','VoiceOver nie powie, że da się to stuknąć'],'okno-bez-nazwy':['drobiazg','VoiceOver nie powie, jakie okno się otworzyło'],'glos-gubi-napis':['niewygoda','VoiceOver nie powie tego, co widać na przycisku'],'glos-pod-oknem':['niewygoda','VoiceOver wchodzi pod otwarte okno'],'obraz-bez-nazwy':['drobiazg','Obraz bez opisu'],
   'dlugie-przewijanie':['drobiazg','Bardzo długi ekran'],'sciana-tekstu':['drobiazg','Ściana tekstu'],
 };
@@ -180,7 +181,8 @@ function koniec(c){fs.mkdirSync(OUT,{recursive:true});if(!RAZEM)fs.writeFileSync
 
 if(RAZEM)koniec(scal(RAZEM.split(',').map(f=>JSON.parse(fs.readFileSync(path.join(f,'czesc.json'),'utf8')))));
 else (async()=>{
-  const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,stara:arg('stara','')&&path.resolve(arg('stara','')),start:arg('start',''),tekst:+arg('tekst',0),stuk:arg('stuk',''),zasieg:arg('zasieg',''),ruch:arg('ruch','')});fs.mkdirSync(OUT,{recursive:true});
+  const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,stara:arg('stara','')&&path.resolve(arg('stara','')),start:arg('start',''),tekst:+arg('tekst',0),stuk:arg('stuk',''),zasieg:arg('zasieg',''),ruch:arg('ruch',''),powrot:arg('powrot','')&&path.resolve(arg('powrot',''))});fs.mkdirSync(OUT,{recursive:true});
+  const U=process.argv.includes('--urwany')?require('./urwany')(tel,{zglos,now:NOW,pelna:+arg('pelna',0),powrot:arg('powrot','')}):null;
   const EK=arg('ekran','').split('x').map(Number),O=osoby(NOW).map(o=>EK[1]?{...o,ekran:EK,...(o.iphone?{iphone:Math.round(o.iphone*EK[0]/o.ekran[0])}:{})}:o),t0=Date.now(),E=ekrany({tel,rob,zglos,glos:process.argv.includes('--glos')&&require('./glos'),czas:+arg('czas',0),lekko:process.argv.includes('--lekko')}),glebokosc=+arg('poziom',14),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
   const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else {const M=mapa.get(k);for(const x of e.co)M.co.add(x);for(const x in e.nic)M.nic[x]=Math.min(M.nic[x]??1,e.nic[x]);for(const x in e.gl)if(!M.gl[x]||e.gl[x][0]<M.gl[x][0])M.gl[x]=e.gl[x]}};
   const kopia=L=>new Map([...L].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}])),po=arg('po','')&&JSON.parse(fs.readFileSync(path.join(arg('po',''),'czesc.json'),'utf8')),juz=po?kopia(po.juz):new Map(); // co już sprawdzone
@@ -191,7 +193,7 @@ else (async()=>{
       await Promise.all(O.filter(o=>o.id!=='wszystko'&&(o.tylko==='ekrany'||T.length||/^(nowa|balagan)$/.test(o.id))&&z(o.id)).map(async o=>dolacz(await E.zwiedzaj(o,{juz:kopia(juz),glebokosc}))));if(robi('pola'))await E.pomylki()})():0,
     robi('zadania')?naCzas(E,O).then(x=>{czasy=x}):0,robi('dwa-razy')?dwaRazy(O):0,robi('zapis')?uszkodzone():0,robi('miesiac')&&!tel.en?zycie():0,
     ...(robi('losowo')?O.filter(o=>!o.tylko).map((o,nr)=>arg('osoba','')&&!arg('osoba','').split(',').includes(o.id)?0:klikaj(o,nr)):[])]); // --osoba zostawia tę samą drogę, tylko bez pozostałych osób
-  const kod=mapa.size?tel.kod:'';await tel.stop();
+  if(U)await U.koniec();const kod=mapa.size?tel.kod:'';await tel.stop();
   // przyciski z kodu, których nikt nie zobaczył: tego tester nie sprawdził i trzeba dopisać osobę albo tekst do pola
   // kuchOn i kuchOff są na ekranie „Mów bez otwierania”, którego nie ma, dopóki SKROT w ui/ustawienia.js jest pusty
   const istnieje=[...new Set([...kod.replace(/<label[^>]*>/g,'').matchAll(/data-a=\\?"([A-Za-z]\w*)\\?"/g)].map(m=>m[1]).filter(k=>!/^kuchO(n|ff)$/.test(k)||!/SKROT=''/.test(kod)))];

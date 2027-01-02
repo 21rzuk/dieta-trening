@@ -12,7 +12,7 @@ import {kid,termin} from './kupione.js?v=1.65.0';
 /* Rzeczy dopisane jednym ciągiem: lista wklejona z Notatek albo z wiadomości („kup mleko, chleb i masło”). „Mleko 1,5 l” oraz „sól i pieprz” to jedna rzecz.
    Bez tego cała lista stawała się jednym wierszem, którego nie da się odhaczyć po kolei, a „Kupione ostatnio” nie poznawało w nim niczego. */
 export const naRzeczy=t=>{const L=bezNumerow(czyste(t)).split(/\s*(?:[;\n]|,(?!\d))\s*/),k=L.length>1&&L[L.length-1].match(/^(.+?) (?:i|oraz) (.+)$/i);if(k)L.splice(-1,1,k[1],k[2]);
-  return L.map(v=>v.replace(/^(?:\[x?\]|[^\p{L}\d[]+|(?:do kupienia|kupić|kup|lista zakupów|zakupy)(?!\p{L}))+/iu,'').replace(/(\p{L}*)[.…]+$/u,(c,w)=>/^(?:szt|op|opak|kg|g|l|ml)$/i.test(w)?c:w).replace(/\s+/g,' ').trim()).filter(Boolean).slice(0,60)};
+  return L.map(v=>v.replace(/^(?:\[x?\]|[^a-zà-ỹ\d[]+|(?:do kupienia|kupić|kup|lista zakupów|zakupy)(?![a-zà-ỹ]))+/iu,'').replace(/([A-Za-zÀ-ÖØ-ỹ]*)[.…]+$/u,(c,w)=>/^(?:szt|op|opak|kg|g|l|ml)$/i.test(w)?c:w).replace(/\s+/g,' ').trim()).filter(Boolean).slice(0,60)};
 export const SEK=['Warzywa i owoce','Pieczywo','Mięso i ryby','Nabiał i jajka','Suche i puszki','Inne']; // kolejność jak w sklepie
 const SEKG={warzywa:0,owoce:0,pieczywo:1,drob:2,mieso:2,ryby:2,wedliny:2,mleko:3,jogurty:3,twarogi:3,sery:3,smietana:3,jajka:3,tluszcze:3};
 export const sekcja=n=>SEKG[grp(n)]??(grp(n)?4:5);

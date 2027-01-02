@@ -22,11 +22,11 @@ const DATA='(\\d{4}-\\d\\d-\\d\\d)[ T]+(\\d{1,2})[:.](\\d\\d)(?::\\d\\d(?:[+-]\\
   MULTI=/^[\s,;|–-]*(?:(?:ślad\s+)?miejsce[\s|]*)?multi ?sport[^\n\d]*(?=\n|$)/iu,
   LICZBA='(?:\\d{1,3}(?:[.,\\u00a0\\u202f]\\d{3})+|\\d+)(?:[.,]\\d{1,2})?',WALUTA='(?:€|\\$|£|zł|PLN|EUR|USD|GBP|CHF|CZK|Kč|SEK|NOK|DKK|HUF|RON|UAH)',
   kwota=l=>`(?:${WALUTA}\\s?${l}|${l}\\s?${WALUTA})`,PLATNOSC=[LICZBA,LICZBA.replace('.,','., ')].map(l=>new RegExp(`^(.*?)[\\s,;|–-]*(${kwota(l)})$`,'iu')), // „12 204,50 zł”: zwykła spacja dzieli tysiące tylko wtedy, gdy w zapisie nie ma twardej, bo może też stać za numerem sklepu
-  GOLA=/^\d+[.,]\d\d$/,NAGA=/^(.*\p{L}.*?)[\s,;|–-]+(\d+[.,]\d\d)$/u,PLIK=/\ufffc|(^|\s)attachment(?:\.txt)?(?=\s|$)/gi;
+  GOLA=/^\d+[.,]\d\d$/,NAGA=/^(.*[A-Za-zÀ-ÖØ-ỹ].*?)[\s,;|–-]+(\d+[.,]\d\d)$/u,PLIK=/\ufffc|(^|\s)attachment(?:\.txt)?(?=\s|$)/gi;
 /* co stoi po dacie: [rodzaj, co, reszta] albo null. Kwota wstawiona wprost do notatki zostaje w niej plikiem, a kopiowanie go gubi, więc w notatce „Ślady” (nota) sama nazwa to płatność bez kwoty; gdzie indziej to zwykłe zdanie */
 function czytaj(r,nota){const t=r.slice(0,400);if(MULTI.test(t))return['miejsce','MultiSport','karta'];const s=SLAD.exec(t);if(s)return[s[1],s[2],s[3]||''];
   const [a='',b='']=t.replace(PLIK,' ').split('\n').map(x=>x.replace(/^[\s,;|–-]+|[\s,;|–-]+$/g,'')).filter(Boolean),m=PLATNOSC[/[\u00a0\u202f]/.test(a)?0:1].exec(a)||nota&&NAGA.exec(a),sama=x=>GOLA.test(x)||(m=>m&&!m[1])(PLATNOSC[1].exec(x));
-  if(m||GOLA.test(a))return['płatność',m?m[1]:'',m?m[2]:a];if(a.length>80||!/\p{L}/u.test(a))return null;return sama(b)?['płatność',a,b]:nota?['płatność',a,'']:null}
+  if(m||GOLA.test(a))return['płatność',m?m[1]:'',m?m[2]:a];if(a.length>80||!/[A-Za-zÀ-ÖØ-ỹ]/u.test(a))return null;return sama(b)?['płatność',a,b]:nota?['płatność',a,'']:null}
 const zapisy=t=>{const D=[...t.matchAll(DATY)],od=D.length?t.slice(0,D[0].index):'',nota=/(^|\n)\s*[śs]lady\s*(\n|$)/i.test(od)||/\ufffc|(^|\s)attachment\.txt(?=\s|$)/i.test(t);
   return D.map((m,i)=>{const po=m.index+m[0].length,r=t.slice(po,D[i+1]?D[i+1].index:t.length);return{m,r,s:czytaj(r,nota)}})};
 export const saSlady=t=>{const n=iso(t);return new RegExp(EKRAN.source,'iu').test(n)||zapisy(n.replace(EKRAN,'')).some(z=>z.s)};
@@ -37,16 +37,16 @@ export const grosze=t=>{const m=/\d[\d\s.,]*/.exec(String(t??''));if(!m)return n
 const SIEC=[['zabka',/zabka/,'Żabka'],['mcdonalds',/mc ?donald/,"McDonald's"],['kfc',/(^| )kfc/,'KFC'],['orlen',/orlen/,'Orlen'],['biedronka',/biedronka|jeronimo/,'Biedronka'],['lidl',/lidl/,'Lidl']],
   SKLEP=/biedronka|jeronimo|lidl|auchan|carrefour|kaufland|(^| )dino|netto|aldi|stokrotka|lewiatan|delikatesy|frisco|spolem|intermarche|leclerc|selgros|makro|tesco|sainsbury|rewe|edeka|billa|migros|(^| )(coop|spar)( |$)|conad|monoprix|mercadona|superm|hiperm|hyperm/,
   OBCE=/rossmann|hebe|apteka|empik|(^| )(ztm|mpk|pkp|bp|shell)( |$)|intercity|(^| )uber(?! ?eats)|(^| )bolt(?! ?food)|netflix|spotify|allegro|media ?expert|decathlon|castorama|leroy|parking|poczta|inpost|apple\.com|google|(^| )metro( |$)|taxi|wizz|ryanair|lufthansa|booking|farmac|pharmac|tyton|tobacc|tabac|muzeum|museu|museo/;
-export function miejsce(nazwa){if(!/[\p{L}\d]/u.test(nazwa||''))return{kl:'?',nazwa:'Płatność bez nazwy',rodz:'je'};const n=nz(nazwa).replace(/[^a-z\d. ]+/g,' ').replace(/\s+/g,' ').trim(),s=SIEC.find(x=>x[1].test(n));
+export function miejsce(nazwa){if(!/[A-Za-zÀ-ÖØ-ỹ\d]/u.test(nazwa||''))return{kl:'?',nazwa:'Płatność bez nazwy',rodz:'je'};const n=nz(nazwa).replace(/[^a-z\d. ]+/g,' ').replace(/\s+/g,' ').trim(),s=SIEC.find(x=>x[1].test(n));
   const slowa=n.split(' ').filter(w=>!/\d/.test(w)&&w.length>1&&!/^(sp|spolka|zo|z\.o\.o\.?|o\.o\.?|oo|s\.a\.?|sa|pl|polska|nr|k|ul)\.?$/.test(w));
-  const kl=s?s[0]:slowa.slice(0,3).join(' ')||n||'?',czyste=String(nazwa).split(/\s+/).filter(w=>/\p{L}/u.test(w)&&!/\d/.test(w)).join(' ')||String(nazwa),ladna=/[a-z]/.test(czyste)?czyste:czyste.toLowerCase().replace(/(^|\s)\p{L}(?=\p{L})/gu,x=>x.toUpperCase());
+  const kl=s?s[0]:slowa.slice(0,3).join(' ')||n||'?',czyste=String(nazwa).split(/\s+/).filter(w=>/[A-Za-zÀ-ÖØ-ỹ]/u.test(w)&&!/\d/.test(w)).join(' ')||String(nazwa),ladna=/[a-z]/.test(czyste)?czyste:czyste.toLowerCase().replace(/(^|\s)[A-Za-zÀ-ÖØ-ỹ](?=[A-Za-zÀ-ÖØ-ỹ])/gu,x=>x.toUpperCase());
   return{kl,nazwa:s?s[2]:ladna.trim(),rodz:SKLEP.test(n)?'sklep':OBCE.test(n)?'obce':'je'}}
 const pora=h=>h<4?3:h<11?0:h<17?1:2;
 /* Zrzut zamówienia (Glovo, Wolt, strona knajpy) zamieniony na tekst: rzeczy to wiersze z liczbą sztuk („2x Margherita”) albo z ceną obok lub w następnym wierszu. Opłaty, adres i przyciski odpadają. */
 const KWOTA=/(?:€|eur|pln|zł)?\s?\d+[.,]\d{2}\s?(?:€|eur|pln|zł)?\s*$/i,SMIEC=/dostaw|sum[aęy]|razem|serwis|usług|opłat|opakowa|torb|rabat|zniżk|promoc|napiwek|zapłac|zapłat|zamów|adres|koszyk|kurier|kaucj|status|odbi[oó]r|minut|\bmin\b|podsumowanie|płatno|subtotal|total|delivery|fee|env[ií]o/i;
 export function zEkranu(t){const W=String(t??'').normalize('NFC').split(/\n+/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean),O=[];
-  W.forEach((w,i)=>{const n=/^(\d{1,2}) ?[x×] ?(?=\p{L})/iu.exec(w),cena=KWOTA.test(w),dalej=!cena&&W[i+1]&&KWOTA.test(W[i+1])&&!/\p{L}{3}/u.test(W[i+1].replace(/pln|eur/gi,''));if(!n&&!cena&&!dalej)return;
-    const nazwa=w.slice(n?n[0].length:0).replace(KWOTA,'').replace(/[\s.·•–-]+$/,'').trim();if(!/\p{L}{3}/u.test(nazwa)||SMIEC.test(nazwa))return;O.push((n&&+n[1]>1?n[1]+' ':'')+nazwa.toLowerCase())});return O}
+  W.forEach((w,i)=>{const n=/^(\d{1,2}) ?[x×] ?(?=[a-zà-ỹ])/iu.exec(w),cena=KWOTA.test(w),dalej=!cena&&W[i+1]&&KWOTA.test(W[i+1])&&!/[A-Za-zÀ-ÖØ-ỹ]{3}/u.test(W[i+1].replace(/pln|eur/gi,''));if(!n&&!cena&&!dalej)return;
+    const nazwa=w.slice(n?n[0].length:0).replace(KWOTA,'').replace(/[\s.·•–-]+$/,'').trim();if(!/[A-Za-zÀ-ÖØ-ỹ]{3}/u.test(nazwa)||SMIEC.test(nazwa))return;O.push((n&&+n[1]>1?n[1]+' ':'')+nazwa.toLowerCase())});return O}
 /* slady(tekst, ok, dziś): zdarzenia jeszcze nieobsłużone (ok: ich id), od najstarszego. Wejście i wyjście z siłowni to jeden ślad, gdy między nimi minęło od 20 minut do 5 godzin; samo wejście czeka. */
 export function slady(tekst,ok=[],dzis=''){const O=[],L=[],ile={},T=iso(tekst),od=dzis?shift(dzis,-14):'',kiedy=m=>+m[2]>23||+m[3]>59||dzis&&m[1]>dzis?null:{k:m[1],g:dd(m[2])+':'+m[3],min:m[2]*60+ +m[3]};
   for(const m of T.matchAll(EKRAN)){const z=kiedy(m),R=z?zEkranu(m[4]):[];if(R.length)L.push({...z,id:[z.k,z.g,'e',nz(R.join()).slice(0,60)].join('|'),t:'ekran',co:R.join(', ')})}

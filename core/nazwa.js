@@ -25,7 +25,7 @@ const ZWYKLE=`sen snu spanie spac chociaz ramach john prof metr(a|ow|y|o)? polow
  zim[a-z]* wiosn[a-z]* wiecz[a-z]* rano poran[a-z]* noc[a-z]* babci[a-z]* mam[a-z]? tat[a-z]? brat[a-z]* siostr[a-z]* dzieck[a-z]* dzieci[a-z]* pan(a|i|ie|ow|u|em|ia|om)? krol[a-z]? krolow[a-z]* ksiaz[a-z]* dom[a-z]{0,2} sklep[a-z]* kin[ao]
  menu active chilli pod zboz(a|e|em)? tluszcz(u|e|em|ach|ami|ow)? bajk[a-z]* bomb[a-z]* ekip[a-z]* magi[a-z]* zlot mini?`;
 const Z=new RegExp(`^(${ZWYKLE.split(/\s+/).join('|')})$`);
-const slowa=t=>String(t??'').normalize('NFC').match(/\p{L}+/gu)||[],MIARA=/^(g|kg|ml|l|dag|gram[a-z]*|szt[a-z]*|lyz[a-z]*|szklan[a-z]*|kromk[a-z]*|krom[a-z]*|plast[a-z]*|garsc[a-z]*|misk[a-z]*|talerz[a-z]*|butel[a-z]*|puszk[a-z]*|opakow[a-z]*|paczk[aei]|pol|dwa|dwie|dwoch|trzy|trzech|cztery|piec|szesc|siedem|osiem|jed[a-z]*|mal[aeyo][a-z]*|duz[aeyo][a-z]*|sredni[a-z]*|z|ze|w|we|na|do|i|od|po|u|dla|bez|przed|przy)$/;
+const slowa=t=>String(t??'').normalize('NFC').match(/[A-Za-zÀ-ÖØ-ỹ]+/gu)||[],MIARA=/^(g|kg|ml|l|dag|gram[a-z]*|szt[a-z]*|lyz[a-z]*|szklan[a-z]*|kromk[a-z]*|krom[a-z]*|plast[a-z]*|garsc[a-z]*|misk[a-z]*|talerz[a-z]*|butel[a-z]*|puszk[a-z]*|opakow[a-z]*|paczk[aei]|pol|dwa|dwie|dwoch|trzy|trzech|cztery|piec|szesc|siedem|osiem|jed[a-z]*|mal[aeyo][a-z]*|duz[aeyo][a-z]*|sredni[a-z]*|z|ze|w|we|na|do|i|od|po|u|dla|bez|przed|przy)$/;
 const opis=(n,luz)=>!SAMO.test(n)&&(OPIS.test(n)||!luz&&PRZ.test(n)&&/(sk|ck|n|ow)(i|y|a|e|ie|ego|iego|ej|iej|ych|ich|ym|im|ymi|imi)$/.test(n));
 /* „dwa smażone jajka”, „cola, znaczy zero”: rzeczownik stoi obok w zdaniu. „Dwie kromki żytniego”, „mała czarna”, „sałatka z pora”: tak się po prostu mówi. */
 const obok=(tekst,nazwa,zdanie)=>{const t=nz(tekst),n=nz(nazwa),z=slowa(zdanie).map(nz),Z0=z.join(' ');

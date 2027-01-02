@@ -13,15 +13,19 @@ export let S=blank();
 export const setS=v=>{S=v}; // nowy stan (np. po „Usuń wszystkie dane”)
 // Niepełny wpis (kopia poprawiana ręcznie albo z innego programu) dostaje brakujące listy, nazwę i datę, a coś, co w ogóle nie jest wpisem, znika.
 // Bez tego jeden zły wpis zatrzymuje rysowanie ekranu i nie widać też wszystkich dobrych. Dobrych wpisów nie zmienia.
-const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),list=x=>Array.isArray(x)?x.filter(isO):[],isD=k=>/^\d{4}-\d\d-\d\d$/.test(k);
+// Sprawdza każdy wpis z całego dziennika przy każdym otwarciu, dlatego idzie zwykłą pętlą jeden raz i niczego nie kopiuje, dopóki nie trafi na zły wpis.
+const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),isD=k=>/^\d{4}-\d\d-\d\d$/.test(k);
 const NAMED=new Set(['foods','routines','workouts','favs']); // bought i par mają inny kształt, core/paragon.js sam pomija niepełne
-const named=l=>{for(const x of l)if(typeof x.name!=='string')x.name=typeof x.name==='number'?String(x.name):'Bez nazwy';return l};
+const nazwij=x=>{if(typeof x.name!=='string')x.name=typeof x.name==='number'?String(x.name):'Bez nazwy'};
+const list=(L,zNazwa)=>{if(!Array.isArray(L))return[];for(let i=0;i<L.length;i++){const x=L[i];if(!isO(x))return list(L.filter(isO),zNazwa);if(zNazwa)nazwij(x)}return L};
 export function fixS(s=S){
   delete s.settings.promo; // przełącznik cen z gazetek z wersji do 1.47.0
-  for(const k of KINDS){if(!isO(s[k]))s[k]={};for(const id of Object.keys(s[k]))if(!isO(s[k][id])||k==='days'&&!isD(id))delete s[k][id];if(NAMED.has(k))named(Object.values(s[k]))}
-  for(const d of Object.values(s.days))d.items=named(list(d.items));
-  for(const x of[...Object.values(s.routines),...Object.values(s.workouts)])x.ex=named(list(x.ex));
-  for(const[id,w]of Object.entries(s.workouts)){if(w.nie)w.nie=named(list(w.nie));for(const e of[...w.ex,...w.nie||[]])e.sets=list(e.sets);if(!isD(w.date)){if(w.start>0)w.date=dk(new Date(w.start));else delete s.workouts[id]}}}
+  for(const k of KINDS){const m=s[k],zNazwa=NAMED.has(k);if(!isO(m)){s[k]={};continue}
+    for(const id in m){const x=m[id];if(!isO(x)||k==='days'&&!isD(id)){delete m[id];continue}
+      if(zNazwa)nazwij(x);if(k==='days')x.items=list(x.items,1);
+      else if(k==='routines')x.ex=list(x.ex,1);
+      else if(k==='workouts'){x.ex=list(x.ex,1);if(x.nie){x.nie=list(x.nie,1);for(const e of x.nie)e.sets=list(e.sets)}for(const e of x.ex)e.sets=list(e.sets);
+        if(!isD(x.date)){if(x.start>0)x.date=dk(new Date(x.start));else delete m[id]}}}}}
 const cale=(s,o)=>{o=wJezyku(o);s={...s,...o};s.settings={...DEF,...(o.settings||{})};fixS(s);return s};
 export const odczyt=o=>cale(blank(),o); // stan z zapisu, bez ruszania S
 export function adopt(o){if(!o||typeof o!=='object')return false;S=cale(S,o);return true}

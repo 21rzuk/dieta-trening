@@ -81,7 +81,7 @@ const ruszone=()=>{S.savedAt=szczyt=po(szczyt,S.savedAt);if(!wKol){wKol=1;queueM
 /* Kto wie, co zmienił, mówi to: put('workouts',id), del('days',dzień), put('settings'), put('lista') dla całego rodzaju. Zapisuje się tylko to.
    persist() znaczy „zmieniło się coś jeszcze” i zapisuje całość, więc nie dla tego, co zdarza się przy każdym stuknięciu. */
 export function persist(){cala=1;ruszone()}
-export const put=(kind,id)=>{const x=id==null?S[kind]:S[kind][id];if(id!=null)x.id=id;if(id!=null||kind==='settings')x.u=po(x.u);zmiana(kind,id);ruszone()};
+export const put=(kind,id)=>{const ust=kind==='settings',x=ust||id==null?S[kind]:S[kind][id];if(ust)id=null;else if(id!=null)x.id=id;if(ust||id!=null)x.u=po(x.u);zmiana(kind,id);ruszone()}; // ustawienia to jeden wpis, także w put('settings','main')
 export const del=(kind,id)=>{delete S[kind][id];ruszone();zmiana(kind,id,S.savedAt)};
 
 /* start: najpierw localStorage (od razu, bez czekania), potem IndexedDB i plik; nowszy zapis wygrywa */

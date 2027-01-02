@@ -112,7 +112,7 @@ await p.fill('#g','200');await tap('[data-a=savePortion]');await p.evaluate(()=>
 await shot('07h-prep-row');
 // własny sposób zapisany w starszej wersji dalej jest przy produkcie i da się go usunąć; wpisać nowego już nie trzeba ani nie można
 await chRow().click();ok(await p.locator('#sheet .prep button').count()===0,'typowy czas i temperatura to sam tekst, bez formularza');await tap('[data-a=close]');
-await p.evaluate(async()=>{const m=await import(document.querySelector('script[type=module]').src.replace('ui/app.js','core/state.js'));m.S.settings.prep={'piers z kurczaka surowa':{m:'Airfryer',s:'190°C',d:'18 min',x:'obrócić w połowie'}}});await tap('#nav [data-t=trening]');await tap('#nav [data-t=dieta]');
+await p.evaluate(async()=>{const m=await import(document.querySelector('script[type=module]').src.replace(/ui\/(app|start)\.js/,'core/state.js'));m.S.settings.prep={'piers z kurczaka surowa':{m:'Airfryer',s:'190°C',d:'18 min',x:'obrócić w połowie'}}});await tap('#nav [data-t=trening]');await tap('#nav [data-t=dieta]');
 await chRow().click();ok(nbs(await p.locator('#sheet .prep').textContent()).includes('Twój sposóbAirfryer · 190°C · 18 min · obrócić w połowie'),'własny sposób ze starszej wersji zostaje przy produkcie');await shot('07j-prep-own');await tap('[data-a=prepDel]');await p.waitForTimeout(150);
 ok(nbs(await p.locator('#sheet .prep').textContent()).includes('Piekarnik · 200°C')&&(await p.evaluate(()=>JSON.stringify(zapisane().settings.prep)))==='{}','Usuń mój sposób: wraca typowy');
 await tap('[data-a=delItem]');await p.waitForTimeout(150);ok(await chRow().count()===0,'pozycja usunięta, dziennik jak przed testem');

@@ -20,7 +20,7 @@ const roznice=(a,b,p='',L=[])=>{if(L.length>7||rowne(a,b))return L;if(a&&b&&type
 const takie=(a,b,m)=>{const L=roznice(bez(a),bez(b));return ok(!L.length,m+(L.length?': '+L.join(' | '):''))};
 
 (async()=>{await new Promise(r=>srv.listen(PORT,r));const b=await chromium.launch({args:['--no-sandbox'],...(CHROME?{executablePath:CHROME}:{})}),errs=[],TMP=fs.mkdtempSync(path.join(os.tmpdir(),'szlif-kopia-'));
-const nowy=async(S,x={})=>{const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,acceptDownloads:true,serviceWorkers:'block',...x});await c.route(u=>u.hostname!=='localhost',r=>r.abort());
+const nowy=async(S,x={})=>{const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,acceptDownloads:true,serviceWorkers:'block',...x});await c.route(u=>!/^(localhost|127\.)/.test(u.hostname),r=>r.abort());
   await c.addInitScript(s=>{Object.defineProperty(navigator,'canShare',{value:()=>false});if(!localStorage.getItem('test.start')){localStorage.setItem('test.start','1');localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999');if(s)localStorage.setItem('fit.v1',s)}},S?JSON.stringify(S):'');const p=await strona(c);return{c,p}};
 const strona=async(c,zegar=0)=>{const p=await c.newPage();if(zegar)await p.addInitScript(o=>{const D=Date;window.Date=class extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+o)}static now(){return D.now()+o}}},zegar);p.setDefaultTimeout(12000);p.on('pageerror',e=>errs.push(e.message));await p.goto(URL0);await p.waitForSelector('#nav button');return p};
 const stan=p=>p.evaluate(()=>globalThis.zapisane?zapisane():JSON.parse(localStorage['fit.v1'])), // starsze wersje mają samą całość

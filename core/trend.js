@@ -1,8 +1,8 @@
 /* Rdzeń: prawdziwa waga (wygładzona) i tempo jej zmiany. Bez DOM.
    P: ważenia [{d: numer dnia (dayNo w core/cele.js), w: kg}] od najstarszego. Liczby z symulacji są w tests/trend.js i docs/dieta.md. */
-import {S,tot} from './state.js?v=1.58.0';
-import {WZOD,bmrOf,dayNo,fromProf,plan,review} from './cele.js?v=1.58.0';
-import {shift,today} from './util.js?v=1.58.0';
+import {S,tot} from './state.js?v=1.63.0';
+import {WZOD,bmrOf,dayNo,fromProf,plan,review} from './cele.js?v=1.63.0';
+import {shift,today} from './util.js?v=1.63.0';
 const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 // prosta przez punkty [{x, y, w}] odporna na pojedynczy skok (wagi Hubera). L ciągnie nachylenie do zera, gdy punktów jest za mało, żeby je znać
 function prosta(Q,L=0){let R=Q.map(q=>q.w),a=0,b=0,sw=0,sx=0,mx=0;

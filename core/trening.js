@@ -1,9 +1,9 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.58.0';
-import {S,day,wsorted} from './state.js?v=1.58.0';
-import {sily} from './niezrobione.js?v=1.58.0';
-import {CW} from './cwiczenia.js?v=1.58.0';
+import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.63.0';
+import {S,day,wsorted} from './state.js?v=1.63.0';
+import {sily} from './niezrobione.js?v=1.63.0';
+import {CW} from './cwiczenia.js?v=1.63.0';
 export const EXLIB=CW; // jedna lista: core/cwiczenia.js
 /* Gotowe plany. Ćwiczenie to [nazwa, serie, zakres powtórzeń]; d to dzień tygodnia (1 = poniedziałek ... 6 = sobota, 0 = niedziela). */
 // s: dawna nazwa dnia (do 1.52.0), żeby ten sam plan nie doszedł drugi raz pod nową
@@ -145,9 +145,17 @@ export const tuz=(name,d)=>{const R=Object.values(S.routines).filter(x=>same(x.n
 /* W dniu planu x zrobiony trening w z planu na inny dzień tego tygodnia (wcześniejszy zaległy albo późniejszy z wyprzedzeniem): to zamiana kolejności, więc x dalej czeka.
    Zaległość z poprzedniego tygodnia zajmuje dzień x, bo inaczej treningów byłoby więcej niż w planie. Dwa plany na ten sam dzień to wybór, jeden wystarczy. */
 const zamiana=(w,x)=>Object.values(S.routines).some(y=>{if(y.d==null||y.d===x.d||!same(y.name,w.name))return false;const t=shift(monday(),(y.d+6)%7);return t<w.date||tuz(y.name,t)});
-export function missed(){ // plany do nadrobienia w tym tygodniu, najświeższy pierwszy; plan dodany w tym tygodniu (c, data dodania) liczy się od następnego
+/* Przerwa a zaległość (docs/trening.md): gdy między treningami siłowymi mija co najmniej tydzień i przepadają co najmniej dwa terminy planu, to przerwa.
+   Terminy z przerwy nie są do nadrobienia ani przed powrotem, ani po nim. Kto trenuje raz w tygodniu i opuścił jeden raz, dalej ma zwykłą zaległość. */
+export const PRZ=7;
+const daty=()=>Object.values(S.workouts).filter(w=>w.end&&!w.kind).map(w=>w.date).sort();
+const dluga=(a,b)=>{const n=a?dniM(a,b):0;if(n<PRZ)return false;const D=new Set(Object.values(S.routines).filter(x=>x.d!=null).map(x=>x.d));let k=0;for(let i=1;i<n&&k<2;i++)if(D.has(pd(shift(a,i)).getDay()))k++;return k>1||!D.size};
+const wPrzerwie=d=>{const D=daty();return dluga(D.filter(x=>x<=d).pop(),D.find(x=>x>d)||today())}; // termin d przepadł w przerwie
+export const poPrz=d=>dluga(daty().filter(x=>x<d).pop(),d),trwaPrz=()=>dluga(daty().pop(),today()); // trening z dnia d jest pierwszy po przerwie; przerwa jeszcze trwa
+function minione(){ // plany, których dzień w tym tygodniu minął bez treningu, najświeższy pierwszy; plan dodany w tym tygodniu (c, data dodania) liczy się od następnego
   const p=(new Date().getDay()+6)%7,m=monday(),g=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date>=m);
   return Object.values(S.routines).filter(x=>x.d!=null&&!(x.c>=m)&&(x.d+6)%7<p&&!g.some(w=>same(w.name,x.name)||w.date===shift(m,(x.d+6)%7)&&!zamiana(w,x))&&!tuz(x.name,shift(m,(x.d+6)%7))).sort((a,b)=>(b.d+6)%7-(a.d+6)%7||(a.o||0)-(b.o||0))}
+export const missed=()=>minione().filter(x=>!wPrzerwie(shift(monday(),(x.d+6)%7))); // z nich do nadrobienia
 export function nextPlan(){ // następny trening z planu, gdy dzisiejszy jest skończony: jutrzejszy, a gdy jutro nic nie ma, to zaległy z tego tygodnia
   const now=new Date().getDay(),t=today(),R=Object.values(S.routines),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date===t),dz=R.filter(x=>x.d===now&&!tuz(x.name,t)&&!doneWk(x.name)).sort((a,b)=>(a.o||0)-(b.o||0));
   if(dz[0]&&!W.length)return'dziś'+', '+dz[0].name; // skończony po północy: nowy dzień ma swój plan
@@ -156,10 +164,10 @@ export function nextPlan(){ // następny trening z planu, gdy dzisiejszy jest sk
 /* ---------- który trening ---------- */
 export const wkP=x=>x.d==null?9:(x.d+6)%7;
 export const plany=()=>Object.values(S.routines).sort((x,y)=>wkP(x)-wkP(y)||(x.o||0)-(y.o||0));
-export function domyslny(rs=plany()){ // dzisiejszy plan, dzisiejszy basen, w wolny dzień zaległy, a potem najbliższy; plany bez dni idą po kolei
+export function domyslny(rs=plany()){ // dzisiejszy plan, dzisiejszy basen, w wolny dzień zaległy (po przerwie ostatni, który przepadł: dalej tydzień idzie od niego po kolei), a potem najbliższy; plany bez dni idą po kolei
   const t=today(),now=new Date().getDay(),ws=Object.values(S.workouts).filter(w=>w.end&&w.date===t),ch=cHabit();
   const dz=rs.find(x=>x.d===now&&!tuz(x.name,t));if(dz)return dz.id;
-  if(!ws.length){if(ch&&ch.d===now)return'cardio';const m=missed()[0];if(m)return m.id}
+  if(!ws.length){if(ch&&ch.d===now)return'cardio';const m=(trwaPrz()?minione():missed())[0];if(m)return m.id}
   const za=x=>(x.d-now+6)%7,D=rs.filter(x=>x.d!=null).sort((a,b)=>za(a)-za(b)||(a.o||0)-(b.o||0)),nx=D.find(x=>!tuz(x.name,shift(t,za(x)+1)))||D[0];if(nx)return nx.id; // zrobiony wczoraj zamiast jutro nie wraca od razu
   const i=(w=>w?rs.findIndex(x=>same(x.name,w.name)):-1)(wsorted().find(w=>w.end&&!w.kind&&rs.some(x=>same(x.name,w.name))));
   return rs.length?rs[(i+1)%rs.length].id:null}

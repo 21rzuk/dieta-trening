@@ -3,16 +3,16 @@
    Zasady: zapisuje się tylko seria z kompletem liczb. Czego zdanie nie mówi, zostaje puste; plan podpowiada brakujący ciężar, ale wstawia go dopiero stuknięcie.
    „Jak w planie” bierze cele z planu, „jak ostatnio” serie z ostatniego razu. Czego czytnik nie zrozumiał, stoi pod listą. Zmiany z listy (fix) trzymają się słów ze zdania,
    więc zostają, gdy tekst rośnie dalej przy dyktowaniu. */
-import {naReke} from '../core/rece.js?v=1.58.0';
-import {porzadek} from '../core/superseria.js?v=1.58.0';
-import {S} from '../core/state.js?v=1.58.0';
-import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.58.0';
-import {BWX,best,cardios,cdist,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.58.0';
-import {czyTrening as czySerie,inne,jestTr,oCzym,trZ as trS,watpie} from '../core/trening-zdanie.js?v=1.58.0';
-import {poprawT,poprawka} from '../core/poprawka-trening.js?v=1.58.0';
-import {cardioZ} from '../core/cardio-zdanie.js?v=1.58.0';
-import {zPlanu} from '../core/inaczej.js?v=1.58.0';
-import {notatki} from '../core/kuchnia.js?v=1.58.0';
+import {naReke} from '../core/rece.js?v=1.63.0';
+import {porzadek} from '../core/superseria.js?v=1.63.0';
+import {S,trwaD} from '../core/state.js?v=1.63.0';
+import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.63.0';
+import {BWX,best,cardios,cdist,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.63.0';
+import {czyTrening as czySerie,inne,jestTr,oCzym,trZ as trS,watpie} from '../core/trening-zdanie.js?v=1.63.0';
+import {poprawT,poprawka} from '../core/poprawka-trening.js?v=1.63.0';
+import {cardioZ} from '../core/cardio-zdanie.js?v=1.63.0';
+import {zPlanu} from '../core/inaczej.js?v=1.63.0';
+import {notatki} from '../core/kuchnia.js?v=1.63.0';
 // basen i bieganie wychodzą ze zdania pierwsze, serie czyta się z tego, co zostało; „kebab po basenie” nie ma minut ani kilometrów, więc to nie trening
 const trZ=(t,o)=>trS(cardioZ(t).tekst,o),czyCardio=t=>cardioZ(t).L.some(c=>c.min||c.m);
 export const czyTrening=t=>czyCardio(t)||czySerie(t);
@@ -87,11 +87,12 @@ const ser=n=>pl(n,'seria','serie','serii'),serB=n=>pl(n,'serię','serie','serii'
 const zEx=e=>e.sets.filter(s=>!s.done).map(s=>({w:noKg(e.name,s.w)||String(s.w??'').trim()===''?null:num(s.w),r:num(s.r)||null}));
 /* ---------- po powrocie z siłowni: treningu w aplikacji nie było ---------- */
 const zrobione=d=>Object.values(S.workouts).filter(w=>w.date===d&&w.end&&!w.kind&&!w.imp).sort((a,b)=>b.start-a.start),
-  zrobiony=(d,name)=>{const L=zrobione(d);return L.find(w=>w.name===name)||(name==='Trening'?L[0]:L.find(w=>w.name==='Trening'))||null}; // trening z tego dnia, do którego dojdą serie; inny rozpoznany plan to osobny trening
+  zrobiony=(d,name)=>{const L=zrobione(d);return L.find(w=>w.name===name)||(name==='Trening'?L[0]:L.find(w=>w.name==='Trening'))||null}, // trening z tego dnia, do którego dojdą serie; inny rozpoznany plan to osobny trening
+  doba=o=>({...o,dzien:o.dzien||(trwaD()===today()||zrobione(today()).length?0:-1)}); // powiedziany po północy należy jeszcze do minionego dnia; gdy ktoś ćwiczy po północy, trening stoi już w nowym i tam się go poprawia
 const juzSa=(e,sets)=>{const L=e?e.sets.filter(s=>s.done!==false):[],k=(w,r)=>(num(w)||0)+'×'+(num(r)||0);return{juz:L.length,ten:sets.length>0&&L.length===sets.length&&L.every((s,i)=>k(s.w,s.r)===k(sets[i].w,sets[i].r))}}; // ten: dokładnie te same serie już są, drugi raz nie wejdą
 /* Trening „na niby” z planu, do którego zdanie najbardziej pasuje (remis: zrobiony tego dnia, potem ten z plakatu, id). Bez wspólnych ćwiczeń to zwykły „Trening”, ale „reszta jak w planie” dalej znaczy plan z plakatu. */
 export function nowy(tekst,id){const R=plany();if(!R.some(x=>x.id===id))id=domyslny(R);
-  tekst=zPoprawkami(tekst,{plan:[],sek:n=>jp(n)==='s'}).norm;const sek=n=>jp(n)==='s',dn=zrobione(shift(today(),trZ(tekst,{plan:[],sek}).dzien)).map(w=>w.name),juz=x=>dn.includes(x.name);
+  tekst=zPoprawkami(tekst,{plan:[],sek:n=>jp(n)==='s'}).norm;const sek=n=>jp(n)==='s',dn=zrobione(shift(today(),doba(trZ(tekst,{plan:[],sek})).dzien)).map(w=>w.name),juz=x=>dn.includes(x.name);
   let naj=null,ile=-1;for(const x of [...R].sort((a,b)=>juz(b)-juz(a)||(b.id===id)-(a.id===id))){const o=trZ(tekst,{plan:x.ex.map(e=>({name:e.name})),znane:[],sek}),L=o.ex.filter(e=>e.name&&!e.brak),n=L.filter(e=>x.ex.some(q=>nz(q.name)===nz(e.name))).length;
     if(n>ile){ile=n;naj={x,wsp:o.reszta||n*2>=L.length&&n>0}}}
   const x=naj&&naj.x;return{id:'',name:naj&&naj.wsp?x.name:'Trening',ex:x?x.ex.map(e=>mkEx(e.name,+e.sets||1,e.reps,e)):[]}}
@@ -121,7 +122,7 @@ function popZapis(o){const{b,p,us}=o.pz,przed=JSON.parse(JSON.stringify(b)),ma=n
 export function lista(w,tekst){
   if(!/\S\s+\S/.test(tekst.trim()))return null;
   const znane=[...new Set(Object.values(S.workouts).filter(x=>x.end&&!x.kind).sort((a,b)=>b.start-a.start).flatMap(x=>x.ex.map(e=>e.name)))];
-  const op={plan:w.ex.map(e=>{const s=e.sets[0]||{};return{name:e.name,w:num(s.w)||num(e.tw),s:e.sets.length}}),znane,sek:n=>jp(n)==='s'},o2={};let byl=null;const o=zPoprawkami(tekst,op,(x,t)=>wiersz0(x,t).sets,w.ex.map(e=>e.name));byl=zrobiony(shift(today(),o.dzien),w.name); // byl: zapisany już trening z tego samego dnia, do niego się dopisuje
+  const op={plan:w.ex.map(e=>{const s=e.sets[0]||{};return{name:e.name,w:num(s.w)||num(e.tw),s:e.sets.length}}),znane,sek:n=>jp(n)==='s'},o2={};let byl=null;const o=doba(zPoprawkami(tekst,op,(x,t)=>wiersz0(x,t).sets,w.ex.map(e=>e.name)));byl=zrobiony(shift(today(),o.dzien),w.name); // byl: zapisany już trening z tego samego dnia, do niego się dopisuje
   const D=shift(today(),o.dzien),C=cardioZ(tekst).L.map((c,i)=>{const k='#'+i+c.name,f=fix[k]||{},min=c.min||Math.round(f.min||0);return{k,name:c.name,f,brak:!c.min,min:min<=600?min:0,m:c.m,ten:cardios().some(w=>w.date===D&&w.name===c.name&&w.min===min&&(w.m||0)===c.m)}}); // ten: ten sam basen jest już zapisany
   if(!C.length&&!PAUZY.some(p=>tekst.startsWith(p)&&p.length<tekst.length)){const pz=poZapisie(D,tekst.replace(DZ,'$1'),op);if(pz){byl=null;const L=pz.p.ex.filter(x=>x.pop).map(x=>wiersz0(x,tekst));return{L,C,bez:pz.us,pom:pz.p.pom,dzien:o.dzien,byl:pz.b,pz,cile:0,ile:L.reduce((n,x)=>n+x.sets.filter(s=>komplet(x.name,s)).length,0)}}}
   if(!C.length&&!o.reszta&&!o.us.length&&!o.ex.some(e=>e.plan||e.ost||(e.sets||[]).length))return null;

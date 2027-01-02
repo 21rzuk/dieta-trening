@@ -79,6 +79,21 @@ await p.screenshot({path:'/tmp/serie-'+scheme+'.png'});await ctx.close()}
 ok(await I('w',0,0).inputValue()==='61,25'&&await col('w',0)==='61,25 61,25 61,25 61,25'&&await nb('w')==='60|62,5','z historią: kilogramy celu są wpisane, obok sąsiednie wielokrotności kroku');
 await tick(0,0).tap();await p.waitForTimeout(200);ok(await zrob()===1&&await at()==='0:1','jedno stuknięcie zapisuje serię');
 await by('w',1);ok((await col('w',0)).startsWith('61,25 62,5 62,5'),'krok z ciężaru spoza kroku idzie do najbliższej wielokrotności (62,5 kg)');await ctx.close()}
+// 2a. mniej powtórzeń niż cel (61,25 × 8): następne serie z tym samym ciężarem dostają tę liczbę dopiero z ptaszkiem, w górę nic, a cel stoi
+{const S=seed(1);const{ctx,p,K,col,at,tick,by,saved,go,I}=await open(S);await go();const cel=async()=>(await saved()).ex[0].tr;
+ok(await col('r',0)==='8 8 8 8'&&await cel()===8,'cel 8 powtórzeń we wszystkich seriach ('+await col('r',0)+')');
+await by('r',-2);ok(await col('r',0)==='6 8 8 8','zmiana przed ptaszkiem dotyczy jednej serii');await tick(0,0).tap();await p.waitForTimeout(500);
+ok(await col('r',0)==='6 6 6 6'&&await cel()===8&&(await saved()).ex[0].sets.map(s=>num(s.r)).join()==='6,6,6,6','po ptaszku przy 6 następne serie mają 6, w zapisie też, a cel dalej 8');
+await by('r',1);await tick(0,1).tap();await p.waitForTimeout(500);ok(await col('r',0)==='6 7 6 6','druga seria lepsza (7): w górę nic się nie zmienia');
+await by('r',-1);await tick(0,2).tap();await p.waitForTimeout(500);ok(await col('r',0)==='6 7 5 5','trzecia słabsza (5): czwarta dostaje 5');
+await K(0,2).tap();await p.waitForTimeout(400);await by('r',1);ok(await col('r',0)==='6 7 6 6','poprawiona zrobiona seria (6): czwarta idzie za nią');await by('r',3);ok(await col('r',0)==='6 7 9 6','poprawiona ponad cel: czwarta wraca do tego, co miała przed nią ('+await col('r',0)+')');await ctx.close()}
+{const{ctx,p,K,col,at,tick,by,go}=await open(seed(1));await go();await by('r',-3);await tick(0,0).tap();await p.waitForTimeout(500);const a=await col('r',0);await K(0,0).tap();await p.waitForTimeout(400);await tick(0,0).tap();await p.waitForTimeout(500);
+ok(a==='5 5 5 5'&&await col('r',0)==='5 8 8 8','zdjęty ptaszek oddaje następnym seriom cel ('+a+' → '+await col('r',0)+')');
+await tick(0,0).tap();await p.waitForTimeout(500);await by('w',1);ok(await col('r',0)==='5 5 5 5','ptaszek z powrotem: znowu 5');await ctx.close()}
+{const S=seed(1);S.workouts.h.ex.push({name:'Plank',goal:'3 × 30–60',reps:'30-60 s',sets:[1,2,3].map(()=>({w:'',r:40,done:true}))});S.routines.a.ex=[{name:'Plank',sets:3,reps:'30-60 s'},{name:EX[0][0],sets:3,reps:'5–8'}];
+const{ctx,p,otw,col,tick,by,go}=await open(S);await go();const a=await col('r',0);await p.evaluate(()=>{const i=document.querySelector('.set.nx input[data-f=r]');i.focus();i.value='30';i.dispatchEvent(new Event('input',{bubbles:true}));i.blur()});await p.waitForTimeout(500);await tick(0,0).tap();await p.waitForTimeout(500);
+ok(await col('r',0)==='30 45 45'.replace(/45/g,a.split(' ')[0]),'na czas: następne serie dalej mają cel w sekundach ('+a+' → '+await col('r',0)+')');
+await otw(1);await by('w',-1);await p.evaluate(()=>0);const q=await col('w',1);await by('r',-2);await tick(1,0).tap();await p.waitForTimeout(500);ok((await col('r',1)).split(' ').every(x=>x==='6'),'lżejszy ciężar i mniej powtórzeń: jedno i drugie idzie dalej ('+q+' | '+await col('r',1)+')');await ctx.close()}
 // 2b. nowe ćwiczenie bez powtórzeń: po odhaczeniu następna seria zaczyna od zrobionych, a zmiana w niej dotyczy tylko jej
 {const{ctx,p,col,at,nb,tick,by,toast}=await open(seed(0));
 await p.locator('#nav [data-t=trening]').tap();await p.locator('[data-a=start]:not([data-id])').tap();await p.fill('#xn','Wyciskanie na maszynie');await p.locator('[data-a=exSave]').tap();await p.waitForTimeout(200);

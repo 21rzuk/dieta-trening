@@ -2,7 +2,7 @@
 
 ## Zapis danych
 
-Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Co i kiedy wychodzi z telefonu, opisuje „Prywatność” w README. Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach, w sekcji Dane, jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii raz na tydzień.
+Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Co i kiedy wychodzi z telefonu, opisuje „Prywatność” w README. Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach, w sekcji Dane, jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii, gdy ostatnia ma ponad tydzień: wieczorem po wpisaniu posiłków, a komuś, kto nie domyka dni, zaraz po posiłku (docs/dieta.md, „Pulpit Diety”).
 
 „Usuń wszystkie dane" (Ustawienia, sekcja Dane) po potwierdzeniu czyści z urządzenia stan w localStorage i IndexedDB i potwierdzenie zastrzeżenia zdrowotnego (wszystkie klucze `fit.*`). Plików aplikacji i bazy produktów nie rusza, bo to nie są dane użytkownika.
 
@@ -15,9 +15,10 @@ W aplikacji na iPhone'a (wersja z Capacitor, w przygotowaniu) dochodzi trzecie m
 - Na telefonie bez wpisów ustawienia bierze się z kopii, choćby ktoś ustawił cel, zanim ją wczytał. Gdzie indziej wygrywają nowsze, a z drugich dochodzi to, czego nie było.
 - Nowy stan powstaje na boku i zapisuje się raz, więc przerwanie nie zostawia połowy, a „Cofnij” oddaje stan sprzed.
 - Dwie karty z tym samym dziennikiem (Android, komputer) biorą od siebie nowszy zapis (`zInnej` w `platform/store.js`). Wcześniej stuknięcie w starszej kasowało to, co wpisała nowsza.
+- Godzina zapisu zawsze rośnie (`po` w `platform/store.js`), także gdy ktoś cofnie zegar w telefonie. Wcześniej wpis zrobiony po cofnięciu miał niższą godzinę niż poprzedni i znikał, gdy telefon od razu zamknął Szlif albo gdy obok była otwarta druga karta.
 - Gdy dziennik jest tylko w IndexedDB, a ona otwiera się wolniej niż 8 sekund, wpis zrobiony w tym czasie dochodzi do dziennika, a nie zastępuje go.
 
-Pilnuje tego `tests/kopia.js`: rok danych, uszkodzone i ucięte pliki, przerwanie, dwie karty, rzeczy przeniesione na inny dzień i dziesięć starszych wersji wyjętych z historii gita.
+Pilnuje tego `tests/kopia.js`: rok danych, uszkodzone i ucięte pliki, przerwanie, dwie karty, zegar cofnięty o dwa dni, rzeczy przeniesione na inny dzień i dziesięć starszych wersji wyjętych z historii gita.
 
 ### Dużo wpisów
 

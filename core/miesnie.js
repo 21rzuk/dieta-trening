@@ -1,9 +1,9 @@
 /* Partie: jedna wspólna mapa ćwiczenie -> partia główna i pomocnicze, serie na partię w ostatnich 7 dniach i jedno zdanie, gdy coś leży. Bez DOM. Test: tests/partie.js.
    Seria robocza to 1 dla partii głównej i 0,5 dla pomocniczej, bez rozgrzewki i cardio. Rozgrzewka: seria przed najcięższą, z ciężarem poniżej ROZ tego najcięższego
    (przy podciąganiu i dipach nie, bo tam ciężar to samo dociążenie). Nazwa, której mapa nie zna, po cichu się nie liczy. Celów typu „10–20 serii” tu nie ma i ma nie być. */
-import {num,nz,pd,shift,today} from './util.js?v=1.58.0';
-import {S} from './state.js?v=1.58.0';
-import {ktore} from './nazwa-cw.js?v=1.58.0';
+import {num,nz,pd,shift,today} from './util.js?v=1.63.0';
+import {S} from './state.js?v=1.63.0';
+import {ktore} from './nazwa-cw.js?v=1.63.0';
 export const PARTIE=[['klatka','Klatka','K'],['plecy','Plecy','P'],['barki','Barki','B'],['biceps','Biceps','R'],['triceps','Triceps','R'],['czworki','Przód ud','N'],['dwojki','Tył ud','N'],['posladki','Pośladki','N'],['lydki','Łydki','N'],['brzuch','Brzuch','Z']]; // [klucz, nazwa, przycisk nad listą ćwiczeń]
 /* [wzorzec na nazwie bez ogonków, partia główna, pomocnicze]; pierwszy pasujący wiersz wygrywa, więc wyjątki stoją wyżej. '' = wiadomo, co to, ale nie ma takiej partii (przywodziciele). */
 const TAB=[
@@ -49,14 +49,16 @@ export function tydzien(dz=today()){
 /* ---------- co leży ----------
    Dzień z partią to dzień z co najmniej jedną serią (dwie pomocnicze to też jedna). Regularna: co najmniej 5 takich dni w 10 tygodni przed ostatnim razem włącznie. Zwykle: mediana przerw.
    Leży: co najmniej 1,75 raza dłużej niż zwykle i co najmniej 3 dni dłużej, najwyżej 4 tygodnie, a w tym czasie były co najmniej 2 inne treningi (po urlopie leży wszystko, więc nic się nie mówi).
+   Tydzień i dłużej bez żadnego treningu (a przy rzadkim trenowaniu 1,5 zwykłej przerwy) odejmuje się, bo wtedy czekało wszystko.
    O jednej przerwie mówi się raz: jeśli już poprzedni trening miał powód, ten milczy. */
-export const LEZY={dni:70,razy:5,krotnie:1.75,wiecej:3,max:28,inne:2};
+export const LEZY={dni:70,razy:5,krotnie:1.75,wiecej:3,max:28,inne:2,wolne:7};
 const dni=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 function lezace(W,dz){const D={},o=[],od=shift(dz,-LEZY.dni-LEZY.max),A=[...new Set(W.map(w=>w.date))].filter(d=>d<=dz);
   for(const w of W)if(w.date<=dz&&w.date>=od){const s=serie(w);for(const k in s)if(s[k]>=1)(D[k]??=new Set).add(w.date)}
   for(const[k,n]of PARTIE){const all=[...(D[k]||[])].sort(),ost=all[all.length-1],L=all.filter(d=>d>=shift(ost,-LEZY.dni));if(L.length<LEZY.razy)continue;
     const p=L.slice(1).map((d,i)=>dni(L[i],d)).sort((a,b)=>a-b),zw=p[p.length>>1],ile=dni(ost,dz);
-    if(zw>1&&ile>=zw*LEZY.krotnie&&ile>=zw+LEZY.wiecej&&ile<=LEZY.max&&A.filter(d=>d>ost).length>=LEZY.inne)o.push({k,n,ile,zw})}
+    const T=[ost,...A.filter(d=>d>ost)],bez=T.slice(1).map((d,i)=>dni(T[i],d)).filter(g=>g>=LEZY.wolne&&g>=zw*1.5).reduce((a,g)=>a+g,0),l=ile-bez; // dni przerwy od wszystkiego nie są zaległością tej jednej partii
+    if(zw>1&&l>=zw*LEZY.krotnie&&l>=zw+LEZY.wiecej&&ile<=LEZY.max&&T.length>LEZY.inne)o.push({k,n,ile,zw})}
   return o.sort((a,b)=>b.ile/b.zw-a.ile/a.zw)}
 export function lezy(w){ // {n: nazwa, ile: dni temu, zw: zwykle co tyle dni} po treningu w albo null
   const W=silowe(w.date),pop=[...new Set(W.map(x=>x.date))].filter(d=>d<w.date).sort().pop(),byly=new Set(pop?lezace(W,pop).map(x=>x.k):[]);

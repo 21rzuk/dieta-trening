@@ -15,7 +15,7 @@ Od 1.18.0 (decyzje działu żywieniowego z 20 grudnia 2026):
 - Dieta pokazuje kalorie jako pasmo, a nie jedną liczbę: cel ± 5%, co najmniej ± 100 kcal (`bandOf`), dół nie niżej niż podłoga redukcji. W kole: ile brakuje do pasma („kcal do celu”), „W celu” albo ile ponad pasmo. Białko przy celu ze wzoru to widełki 1,6 do 2,0 g na kg (`settings.pr`), przy własnym celu „co najmniej”; tłuszcz i węglowodany małym drukiem. Cel ze wzoru zapisuje `settings.band` i `settings.pr`; własny cel z Ustawień je kasuje.
 - Ciąża i karmienie piersią: jedno pytanie w „Policz ze wzoru” (tylko gdy płeć do wzoru to nie „mężczyzna”), `prof.preg` 1 albo 2. Wtedy aplikacja nie proponuje celu kalorii i radzi ustalić go z lekarzem lub położną. W ciąży (1) silnik progresu nie dokłada sam ciężaru (powód `ciaza`), powtórzenia rosną jak zwykle.
 - Własny cel w Ustawieniach: poniżej 800 kcal odmowa, poniżej 1200 zapis z ostrzeżeniem, a przy BMI poniżej 18,5 (pełny profil i waga) nie niżej niż zapotrzebowanie zaokrąglone jak w propozycji. Puste pola dalej znaczą „bez celu”.
-- Przegląd co 4 tygodnie (`review` w `core/cele.js`, przeniesiony 1:1 z narzędzia działu): tylko dla celu ze wzoru, pierwszy po 7 + 28 dniach od zapisania celu (`prof.at`). Okno 28 dni; tydzień z wodą (odchylenie ponad 0,7 kg) to „sprawdzimy za 4 tygodnie”; bez pełnego dziennika (24 z 28 dni z co najmniej 70% celu, niezależnie od liczby wpisów) tylko trend wagi. Z pełnym dziennikiem karta w Postępie proponuje nowy cel (zmiana najwyżej o 200 kcal na raz): „Przyjmij” zapisuje mnożnik `prof.k` i nowy cel, „Poczekaj 4 tygodnie” (albo „OK”) ustawia `prof.next`.
+- Przegląd co 4 tygodnie (`review` w `core/cele.js`, przeniesiony 1:1 z narzędzia działu): tylko dla celu ze wzoru, pierwszy po 7 + 28 dniach od zapisania celu (`prof.at`). Okno 28 dni; tydzień z wodą (odchylenie ponad 0,7 kg) to „sprawdzimy za 4 tygodnie”; bez pełnego dziennika (24 z 28 dni z co najmniej 70% celu, niezależnie od liczby wpisów) tylko trend wagi. Z pełnym dziennikiem karta w Postępie proponuje nowy cel (zmiana najwyżej o 200 kcal na raz): „Przyjmij” zapisuje mnożnik `prof.k` i nowy cel, „Za 4 tygodnie” (albo „OK”) ustawia `prof.next`.
 
 Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 grudnia 2026): Mifflin-St Jeor (płeć zmienia tylko stałą: +5, −161, średnia −78) razy ruch poza treningiem (1,50 do 1,95) plus 0,02 za każdy trening w tygodniu (najwyżej 6). Redukcja to 0,5% masy na tydzień (0,25% przy BMI poniżej 20 i od 65 lat), masa 0,25%, deficyt najwyżej 25%, nadwyżka 15%, a cel redukcji nigdy poniżej max(BMR, 1200 kcal). Białko 1,6 do 2,0 g na kg masy odniesienia (nie więcej niż przy BMI 25), w polu środek widełek; tłuszcz 30% kalorii, węglowodany reszta. Poniżej 18 lat (rok urodzenia daje wiek z dokładnością do roku, więc liczy się ostrożniej) aplikacja nie proponuje celu, a przy BMI poniżej 18,5 zamienia redukcję na utrzymanie. `tests/cele.js` porównuje wyniki z 16 osobami przykładowymi działu. Przy celu poniżej 1200 kcal aplikacja zapisuje go, ale radzi ustalić dietę z lekarzem albo dietetykiem; poniżej 800 kcal go nie zapisuje.
 
@@ -58,9 +58,42 @@ Każdy ekran ma trzy strefy: u góry stan dnia, w środku to, co już wpisane, a
 
 Wszystko inne (pytanie o święta, zaczęte zakupy, kopia, przegląd celu, nowa lista zakupów) czeka w jednej kolejce `dodatek`. Na pulpicie jest z niej najwyżej jedna zakładka, reszta pojawia się, gdy ta zniknie.
 
+Z przodu, bez prośby, staje z tej kolejki najwyżej jedna rzecz dziennie: basen, kopia, cel albo nowa lista zakupów. Kto ją pominie, zobaczy ją z przodu znowu po trzech dniach, a do tego czasu czeka cicho jako zakładka i nie zasłania następnych (`wolnoZ`, `fit.zacz`). Kopia ma jeszcze jedną drogę, bo kto nie wpisuje kolacji, nigdy nie domyka dnia i nie zobaczyłby jej wcale: gdy najstarsze wpisy bez kopii mają dwa tygodnie, przypomnienie staje z przodu zaraz po wpisaniu posiłku, raz na tydzień (`kopiaZ`, `swiezo`). Kto domyka dni, widzi je dalej tylko wieczorem. Kto ma cel, a od tygodnia wpisuje same treningi, dostaje kartę na Treningu. Poza limitem stoją pytanie o wczorajszy stół, zaczęta lista zakupów i waga u kogoś, kto waży się co rano. Komunikat z przyciskiem „Co nowego” pokazuje się najwyżej raz dziennie i tylko wtedy, gdy jest co pokazać. Po każdej innej aktualizacji zostaje samo „Masz teraz Szlif X. Wpisy są na miejscu.”: niczego nie chce, a mówi, że wersja jest nowa i nic nie zginęło. Każda nowa podpowiedź, karta albo pytanie, o które nikt nie prosił, ma przejść przez ten limit. Pilnuje tego `tests/zaczepki.js`.
+
 Ekran zagracał się dlatego, że każda nowa funkcja dostawała na nim stałe miejsce. Dlatego nowa rzecz na dziś staje w kolejce, a nie jako kolejna karta, a `tests/budzet.js` ma dla każdego ekranu limit przycisków i słów. Gdy test nie przechodzi, najpierw coś z tego ekranu zdjąć; limit podnosić tylko z powodem wpisanym obok.
 
 Trening, basen i zaległy plan są tylko w Treningu. Układ sprawdza `tests/pulpit.js`.
+
+## Powrót do Szlifu
+
+iPhone trzyma Szlif w pamięci godzinami, więc po odblokowaniu telefonu wraca ten sam ekran, co wieczorem.
+
+- Następnego dnia albo po godzinie ekran wraca na dziś, choćby został otwarty inny dzień, a posiłek na pulpicie wybiera znowu Szlif (`naDzis` w `ui/app.js`). Wcześniej poranne „+ Śniadanie” wpisywało się do dnia zostawionego wieczorem. Krótsza przerwa niczego nie zmienia, a zwinięty pasek zostaje zwinięty.
+- Otwarty arkusz zostaje przy dniu, w którym go otwarto: „Usuń”, „Zapisz” i „Przenieś do” szukają rzeczy na liście tego dnia, a niezapisane zdanie trafia do kolacji, przy której powstało. Nagłówek pod spodem mówi już „Wczoraj”, a po zamknięciu arkusza ekran jest na dziś. Kto dopisuje arkusz działający na rzeczach z listy, nie zmienia `cur`, gdy ten arkusz jest otwarty.
+- „Dodaj” bez wpisanego tekstu albo z jednym czy dwoma słowami do szukania i waga po nocy się zamykają: rano ktoś chce wpisać śniadanie i dzisiejszą wagę. Zdanie i to, co powiedziano do mikrofonu, zostaje (`haslo` w `ui/app.js`).
+- „Cofnij” w komunikacie pamięta swój dzień (`d.id`), a nie ten, który akurat widać.
+- Do 4 rano trwa jeszcze miniony dzień (`trwaD` w `core/state.js`): Szlif otwiera się na nim, z nagłówkiem „Wczoraj” i datą, a nowy jest pod „Dziś”. Kto przed snem wpisuje cały dzień albo je po północy, ma na myśli dzień, który się kończy. Wcześniej o 0:30 zdanie „na śniadanie owsianka, na obiad schabowy, na kolację pizza” trafiało w całości do dnia, który dopiero się zaczął, a po nocnej kolacji duży przycisk do wieczora mówił „+ Przekąska”.
+  - Od razu na nowym otwiera się wtedy, gdy ktoś po północy już coś w nim wpisał albo nie ma żadnych dawniejszych wpisów. Kopia na jutro zrobiona wieczorem nowego dnia nie zaczyna.
+  - O trzeciej także wtedy, gdy w minionym dniu stoi kolacja, a po północy nic do niego nie doszło. Tak wpisuje śniadanie ktoś, kto wstał o 3:30 do pracy, i ma codziennie trafiać w swój nowy dzień.
+  - W zdaniu „dziś” znaczy po północy ten sam miniony dzień, chyba że obok pada „wczoraj” („wczoraj pizza, a dziś owsianka”). „Wczoraj” i dni tygodnia liczą się z kalendarza.
+  - Trening powiedziany po powrocie i basen też idą do minionego dnia. Trening prowadzony w Szlifie zostaje przy dacie, z którą się zaczął, a powiedziana potem poprawka trafia do niego.
+  - Waga zapisuje się w nocy na nowy dzień, żeby nie zamienić tej z minionego ranka (`wDz`).
+
+Test: `tests/na-dzis.js`.
+
+### Gdy iPhone zamknie Szlif w tle
+
+Gdy brakuje pamięci (często wystarczy zrobić zdjęcie aparatem), iPhone zamyka stronę i nikogo nie uprzedza. Wpisy są zapisane od razu, ale do 1.61.0 ginęło to, co ktoś właśnie pisał. Teraz `fit.szkic` w pamięci telefonu idzie za tym, co stoi w arkuszu: najwyżej pół sekundy po literze, przy wyjściu w tło i przy otwarciu aparatu (`szkicZ` w `ui/app.js`). Otwarty od nowa Szlif pokazuje ten sam arkusz z tym samym tekstem (`szkicW`), bez pytania i bez komunikatu.
+
+- Wraca: zdanie w „Dodaj” i z mikrofonu, trening zdaniem (z notatek także następne w kolejce), plan z tekstu, własny produkt razem z kodem kreskowym, notatka przy ćwiczeniu, „Popraw serie” i sprawdzany paragon. Zamknięty paragon czeka jak dotąd pod „Wróć do sprawdzania”.
+- Nie wraca: co zapisane albo zamknięte krzyżykiem, szkic starszy niż doba, wczorajsze szukanie i pojedyncze liczby (gramy, waga).
+- Zdanie należy do posiłku i dnia, przy którym powstało, tak samo jak w arkuszu, którego telefon nie zamknął.
+- Samo wyjście w tło nie wystarcza: iPhone mówi o nim stronie dopiero po około dwóch sekundach (zmierzone w symulatorze), a Szlif wyrzucony z listy aplikacji nie dowiaduje się wcale.
+- Zapisanie i zamknięcie arkusza kasuje szkic od razu, żeby posiłek nie wrócił do dodania drugi raz.
+- Przed odtworzeniem szkic znika i wraca dopiero po następnej literze albo wyjściu w tło (`szO`), żeby tekst, który zawiesiłby stronę, nie wracał w kółko.
+- Szkicu nie ma w kopii, a „Usuń wszystkie dane” go kasuje.
+
+Test: `tests/szkic.js`.
 
 ## Posiłek jak ostatnio
 

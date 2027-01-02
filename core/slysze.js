@@ -1,8 +1,8 @@
 /* Co telefon usłyszał zamiast jedzenia: „buka z masłem” (bułka), „gefil” (kefir), „czy kromki” (trzy). node tests/slysze.js. Bez DOM.
    Zmienia się tylko słowo, którego nie zna ani lista, ani duża baza, i tylko na jedno zwykłe jedzenie, które brzmi prawie tak samo. Rzecz z takim słowem zawsze prosi o sprawdzenie. */
-import {nz} from './util.js?v=1.58.0';
-import {stem} from './zdanie.js?v=1.58.0';
-import {gadka} from './notka.js?v=1.58.0';
+import {nz} from './util.js?v=1.63.0';
+import {stem} from './zdanie.js?v=1.63.0';
+import {gadka} from './notka.js?v=1.63.0';
 const JEDZENIE=`bułka chleb masło twaróg twarożek serek jajko jajecznica omlet owsianka jaglanka kasza makaron ziemniaki frytki kotlet schabowy mielony kurczak indyk wołowina wieprzowina szynka kiełbasa kabanos parówka boczek salami pasztet
  tuńczyk łosoś dorsz śledź makrela pstrąg jogurt kefir maślanka mleko herbata kakao kompot rosół żurek barszcz krupnik kapuśniak pierogi kopytka kluski naleśniki placki racuchy gofry pizza burger kebab tortilla sałatka surówka mizeria
  ogórek pomidor papryka sałata kapusta marchewka brokuły kalafior cukinia szpinak buraki fasola fasolka groszek kukurydza pieczarki cebula rzodkiewka jabłko banan gruszka pomarańcza mandarynki winogrona truskawki maliny borówki jagody śliwki

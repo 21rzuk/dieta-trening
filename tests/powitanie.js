@@ -256,7 +256,7 @@ await tap('.sum .ring');await p.fill('#sk','');await tap('[data-a=saveS]');await
 ok((await st()).settings.kcal===0,'przy niedowadze bez celu kalorii też można');
 await ctx.close()}
 
-// 9. przegląd celu co 4 tygodnie w Postępie: propozycja jednym stuknięciem, „Poczekaj 4 tygodnie”, sama waga bez dziennika, za wcześnie
+// 9. przegląd celu co 4 tygodnie w Postępie: propozycja jednym stuknięciem, „Za 4 tygodnie”, sama waga bez dziennika, za wcześnie
 const revSeed=o=>{const days={};for(let i=40;i>=0;i--){const k=dk(-i),w=+(77.1+o.kgWk/7*(40-i)+((i%3)-1)*0.15).toFixed(1);
   days[k]={id:k,weight:w,items:o.log?[0,1,2].map(j=>({id:'i'+i+'_'+j,meal:j,name:'Posiłek',g:300,kcal:o.je||850,p:47,f:28,c:102})):[]}}
   return{settings:{kcal:2550,p:140,f:85,c:305,band:[2400,2700],pr:[125,155],rest:90,restM:150,awake:1,promo:0,prof:{goal:'red',sex:'M',act:'troche',tr:5,by:Y-30,h:180,at:dk(-o.at)}},days,foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}};
@@ -265,7 +265,7 @@ const revH=async p=>{if(!await p.locator('#shade.on').count()){await p.locator('
 await tap('[data-a=kal]');await p.waitForTimeout(200);
 const v=nbs(await p.locator('#sheet').textContent());
 ok(v.includes('Przegląd celu')&&v.includes('Twoja waga stoi w miejscu, a plan zakłada spadek o 0,4 kg tygodniowo.')&&v.includes('Proponujemy 2350 zamiast 2550 kcal.'),'Postęp: waga stoi przy pełnym dzienniku, propozycja 2350 zamiast 2550 kcal');
-ok(await p.locator('[data-a=revOk]').count()===1&&await p.locator('[data-a=revWait]').count()===1,'przyciski „Przyjmij” i „Poczekaj 4 tygodnie”');
+ok(await p.locator('[data-a=revOk]').count()===1&&await p.locator('[data-a=revWait]').count()===1,'przyciski „Przyjmij” i „Za 4 tygodnie”');
 await shot('69-przeglad');
 await tap('[data-a=revOk]');await p.waitForTimeout(200);
 {const s=await st();ok(s.settings.kcal===2350&&s.settings.prof.k>0.9&&s.settings.prof.k<0.95&&s.settings.prof.at===dk(0)&&JSON.stringify(s.settings.band)==='[2250,2450]','przyjęty przegląd: 2350 kcal, pasmo 2250–2450, mnożnik k '+s.settings.prof.k+', nowa data celu')}
@@ -275,7 +275,7 @@ ok(+(await p.inputValue('#sk'))===2350,'„Policz od nowa” po przeglądzie lic
 await ctx.close()}
 {const{ctx,p}=await seeded(revSeed({kgWk:0,log:1,at:40}));const{tap,st}=helpers(p);
 await tap('[data-a=kal]');await p.waitForTimeout(200);await tap('[data-a=revWait]');await p.waitForTimeout(200);
-{const s=await st();ok(s.settings.kcal===2550&&s.settings.prof.next===dk(28)&&await revH(p)===0,'„Poczekaj 4 tygodnie”: cel bez zmian, następny przegląd za 28 dni')}
+{const s=await st();ok(s.settings.kcal===2550&&s.settings.prof.next===dk(28)&&await revH(p)===0,'„Za 4 tygodnie”: cel bez zmian, następny przegląd za 28 dni')}
 await p.reload();await p.waitForTimeout(700);await tap('[data-a=kal]');await p.waitForTimeout(200);
 ok(await revH(p)===0,'po ponownym otwarciu karta dalej schowana');
 await ctx.close()}

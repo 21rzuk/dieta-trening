@@ -227,10 +227,10 @@ await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dane]');await
 await tap('[data-t=trening]');await tap('[data-a=histAll]');ok((await p.locator('#sheet [data-a=showW]').filter({hasText:'z notatek'}).count())===2,'treningi z notatek w historii, bez wymyślonego czasu');await tap('[data-a=close]');
 const ohp=p.locator('.pg',{hasText:'OHP'});ok(await ohp.count()===1,'karta Progres pokazuje ćwiczenia z historią');await shot('15-progress-card');
 await ohp.click();ok(await p.locator('#sheet .row').count()===12&&(await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='52,5 kg × 8','rozpiska na 12 tygodni zaczyna od odbudowy formy (52,5 kg × 8)');await shot('16-progress-plan');
-await tap('[data-a=recFrom]');ok((await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='52,5 kg × 5'&&(await p.locator('#sheet').textContent()).includes('Rekord liczy się od'),'Licz rekord od dziś: zwykła progresja bez ciągnięcia do dawnego rekordu (52,5 kg × 5)');await shot('16b-record-reset');
+await tap('#sheet details.chg:last-of-type summary');await tap('[data-a=recFrom]');ok((await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='52,5 kg × 5'&&(await p.locator('#sheet').textContent()).includes('Rekord liczy się od'),'Licz rekord od dziś: zwykła progresja bez ciągnięcia do dawnego rekordu (52,5 kg × 5)');await shot('16b-record-reset');
 await tap('[data-a=recFrom]');ok((await p.locator('#sheet .row b').first().innerText()).replace(/\u00a0/g,' ')==='52,5 kg × 8','Wróć do dawnego rekordu: znowu odbudowa (52,5 kg × 8)');
 ok(await p.locator('#rfd option').count()===3,'Licz rekord od: do wyboru dziś i dni obu treningów z OHP');
-await p.selectOption('#rfd',D(-5));await tap('[data-a=recFrom]');
+await tap('#sheet details.chg:last-of-type summary');await p.selectOption('#rfd',D(-5));await tap('[data-a=recFrom]');
 ok(await p.evaluate(()=>(JSON.parse(localStorage['fit.v1']).settings.rf||{})['wyciskanie zolnierskie (ohp)'])===D(-5)&&(await p.locator('#sheet').textContent()).includes('Rekord liczy się od'),'rekord liczony od wybranego treningu (np. pierwszego po zmianie techniki)');await shot('16c-record-from-day');
 await tap('[data-a=recFrom]');await tap('[data-a=close]');
 const pu=p.locator('.pg[data-n="Podciąganie na drążku"]');ok(await pu.count()===1&&(await pu.innerText()).replace(/\u00a0/g,' ').includes('6 powt.'),'karta Progres: podciąganie bez obciążenia');

@@ -386,7 +386,7 @@ Kotlet ziemniaczany|178|3.8|6.2|27.1|100|1
 Kotlet z cukinii|176|7.4|10.3|14|90|1
 Polędwiczki w sosie|129|14|6.8|2.8|220|1
 Łopatka wieprzowa duszona|231|15.3|17.5|2.1|200|1
-Gulasz drobiowy|96|12.5|3|4.3|250|1
+Gulasz drobiowy|96|12.5|3|4.3|250
 Kurczak w sosie pomidorowym|104|13.9|3.3|4.6|250|1
 Kurczak w sosie własnym|124|14|6.2|2.2|250|1
 Kurczak w sosie pieczarkowym|123|14.5|5.9|3|250|1

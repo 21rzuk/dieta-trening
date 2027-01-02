@@ -1,6 +1,7 @@
 // Test: co wychodzi z telefonu. Cały dzień w Szlifie, a sieć przeglądarki idzie przez podsłuch. W zmyślonych danych są znaki rozpoznawcze („kanarki”), których szukamy w tym, co wyszło.
 // Ma wyjść tylko numer nieznanego kodu i słowo z „Szukaj w bazie online”, oba do Open Food Facts (punkt 3 polityka.html). Sam stawia serwer. node tests/podsluch.js [offline|kontrola]
 // kontrola: celowy wyciek, test ma go złapać. ZRZUTY=folder zapisuje ekrany, WYNIK=plik.json cały wynik.
+require('./dzien'); // „dziś” także wtedy, gdy test idzie nocą
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const http=require('http'),fs=require('fs'),path=require('path');
 const R=path.join(__dirname,'..'),ZR=process.env.ZRZUTY,OFFLINE=process.argv[2]==='offline',KONTROLA=process.argv[2]==='kontrola';

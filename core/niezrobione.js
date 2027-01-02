@@ -1,7 +1,7 @@
 /* Serie, których nie odhaczono przed „Zakończ”. Zostają w treningu osobno, w polu nie: [{name, reps, tw, tr…, sets:[{w,r}], zs?:1}], więc w.ex to dalej
    same zrobione serie i nic innego w aplikacji nie musi o nich wiedzieć. zs: „zabrakło sił”, czyli cel tego ćwiczenia nie wyszedł (core/trening.js, sessions).
    Kto doda serię później, dostaje ją z powrotem w tych samych liczbach (ui/popraw-trening.js). Bez DOM. */
-import {same} from './util.js?v=1.58.0';
+import {same} from './util.js?v=1.63.0';
 export const nieOd=ex=>ex.map(({sets,okw,...e})=>({...e,sets:sets.filter(s=>!s.done).map(({w,r})=>({w,r}))})).filter(e=>e.sets.length);
 export const zNie=(w,n)=>{if(n.length||w.nie)w.nie=n;return w}; // samo [] znaczy: wszystko odhaczone. Gdy tego pola brakuje, trening jest starszy (sprzed 26 gru 2026), z zeszytu albo powiedziany, i nie wiadomo, ile serii miał mieć
 export const odetnij=w=>{const n=nieOd(w.ex);w.ex=w.ex.map(e=>({...e,sets:e.sets.filter(s=>s.done)})).filter(e=>e.sets.length);w.nie=n;return w}; // koniec treningu: zrobione zostają w ex, reszta idzie do nie

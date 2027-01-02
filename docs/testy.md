@@ -15,11 +15,23 @@ Kod wyjścia 0 znaczy, że przeszło. Testy bez przeglądarki pomijają `light` 
 
 ```
 mkdir -p /tmp/szlif && ls tests/*.js | xargs -n1 basename -s .js \
- | grep -vxE 'rok-dane|dlaczego-osoby|zwykly-dzien|ruch-pomoc|stuk|sedzia|rok|bez-sieci|aktualizacja|en-ekrany|paragon-zdjecie|liczby|palcem|plan-zdanie|klawiatura' \
+ | grep -vxE 'rok-dane|dlaczego-osoby|zwykly-dzien|ruch-pomoc|stuk|dzien|sedzia|rok|bez-sieci|aktualizacja|en-ekrany|paragon-zdjecie|liczby|palcem|plan-zdanie|klawiatura' \
  | xargs -P4 -I{} sh -c 'timeout 200 node tests/{}.js light > /tmp/szlif/{}.txt 2>&1 || echo "PADŁ {}"'
 ```
 
-Pięć pierwszych nazw to pliki pomocnicze, nie testy. Reszta idzie potem po jednym, bo przy zajętym komputerze pada bez powodu: `for t in sedzia rok bez-sieci aktualizacja en-ekrany paragon-zdjecie liczby palcem plan-zdanie klawiatura; do node tests/$t.js light || echo "PADŁ $t"; done`.
+Sześć pierwszych nazw to pliki pomocnicze, nie testy. Reszta idzie potem po jednym, bo przy zajętym komputerze pada bez powodu: `for t in sedzia rok bez-sieci aktualizacja en-ekrany paragon-zdjecie liczby palcem plan-zdanie klawiatura; do node tests/$t.js light || echo "PADŁ $t"; done`.
+
+Do 4 rano Szlif pokazuje jeszcze miniony dzień ([dieta.md](dieta.md#powrót-do-szlifu)). Test, który sprawdza „dziś” na zwykłym zegarze, zaczyna się od `require('./dzien')`: puszczony nocą dostaje strefę, w której jest rano. Czy nowy test tego potrzebuje, pokaże `TZ=` ze strefą, w której właśnie jest noc.
+
+## Próba w symulatorze iPhone'a
+
+Chrome nie pokaże błędów klawiatury, dotyku ani tego, jak iOS zamyka stronę. Na gałęzi `claude/ios-safari` leży mała aplikacja z WKWebView i testem XCUITest. GitHub Actions uruchamia ją na macOS w symulatorze (bez konta Apple), a ona naprawdę stuka, pisze na klawiaturze iOS, wychodzi na ekran początkowy i zamyka Szlif.
+
+1. Wypchnij wersję na `claude/wersja-NNNN` i wpisz tę nazwę do `galaz.txt` na `claude/ios-safari`.
+2. Do `scenariusz.js` skopiuj `dym.js` (stała próba przed każdym wgraniem: zdanie, gramy palcem, usuń i cofnij, porcja, waga, cały trening, ponowne otwarcie) albo własny scenariusz, zmień `start.txt` i wypchnij. Budowa trwa 6–15 minut, próba minutę, a potem maszyna do 50 minut czeka na następny `scenariusz.js`.
+3. Wynik jest na gałęzi `claude/ios-wyniki`: `log.txt` i zrzuty. Ostatni wiersz mówi „KONIEC … źle 0”.
+
+Drgań, aparatu i ikony na ekranie początkowym tak się nie sprawdzi.
 
 ## Co puścić po jakiej zmianie
 
@@ -27,11 +39,11 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 
 | Zmiana | Testy |
 | --- | --- |
-| Cokolwiek na ekranie | `walkthrough`, `budzet` (limit przycisków i słów), `pulpit`, `ciecia`, `duza-czcionka`, `komunikaty`, `podpowiedz`, `uwagi` |
+| Cokolwiek na ekranie | `walkthrough`, `budzet` (limit przycisków i słów, krótkie napisy na przyciskach w jednym wierszu, krój), `pulpit`, `zaczepki` (co Szlif wysuwa sam, najwyżej jedna rzecz dziennie), `ciecia`, `duza-czcionka`, `komunikaty`, `podpowiedz`, `uwagi` |
 | Posiłek ze zdania | `zdanie`, `zdanie-kcal`, `wartosci`, `bez-przecinkow`, `litery`, `nazwa`, `zdrobnienia`, `slysze`, `na-oko`, `sklad`, `niedojedzone`, `notka`, `notatki`, `roznica`, `poprawka`, `poprawki-listy`, `sprawdz`, `menu`, `napoje`, `tluszcz`, `moje-miary`, `dania-z`, `dzien-zdaniem`, `dzien-lista`, `przyklady`, `samo-kcal`, `jak-zwykle`; do tego dwie próby `zdania.mjs` i `przecinki.mjs` niżej |
 | Garnek, przepis, resztki | `kuchnia`, `kuchnia-app`, `czesc`, `domowe-dni`, `przepis` |
 | Baza produktów, szukanie, porcje | `szukaj`, `spis`, `literowki`, `porcje`, `miejsca`, `zgadnij`, `wartosci`, `kesy` |
-| Lista dnia, „Dodaj”, propozycje posiłku | `szablony`, `sztuki`, `poprawki`, `dopisz`, `posilek-tytul`, `pora-obiadu`, `drugie-sniadanie`, `lodowka`, `zakupy`, `stol`, `piec`, `przesun` |
+| Lista dnia, „Dodaj”, propozycje posiłku | `szablony`, `sztuki`, `poprawki`, `dopisz`, `posilek-tytul`, `pora-obiadu`, `drugie-sniadanie`, `lodowka`, `zakupy`, `stol`, `piec`, `przesun`, `na-dzis` (powrót rano i po godzinie, arkusz otwarty na noc, wpisy między północą a 4 rano), `niezapisane` (arkusz zamknięty przypadkiem), `szkic` (iPhone zamknął Szlif w tle w połowie pisania) |
 | Zdjęcia, paragon, kody | `paragon`, `paragon-zdjecie`, `zamowienie`, `etykieta`, `oko`, `podaj` |
 | „Dzień z telefonu” | `slad`, `reguly`, `slady-app` |
 | Cel kalorii, waga, tydzień | `cele`, `cel-wpisy`, `powitanie`, `trend`, `waga-palcem`, `tydzien`, `dlaczego`, `na-pewno` |
@@ -47,16 +59,37 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 
 `tests/walkthrough.js` przechodzi całą ścieżkę: dodanie jedzenia z bazy wbudowanej i online, skan kodu z podstawionej kamery, trening, ponowne otwarcie, utratę jednej kopii danych, tryb offline oraz kopię zapasową z wczytaniem na czystym urządzeniu.
 
-`tests/tester/` szuka błędów i niewygód (ok. 6 minut, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Sam stawia serwer, więc niczego nie trzeba wcześniej uruchamiać, a `--folder=/inna/wersja` bada inną wersję niż ta obok, `--start=en/` angielską. `--poziom=3` zwiedza tylko to, do czego dochodzi się w tylu stuknięciach, `--lekko` robi samą mapę ekranów i przycisków, a `--mala` daje dwudziestą część dużej bazy produktów. Czas aplikacji stoi, dopóki tester go nie przesunie (`zegar.js`), więc ten sam przebieg daje ten sam wynik. Za każdym razem sprawdza też, czy każdy moduł stoi na liście w `sw.js` (`pliki.js`): moduł spoza listy to pusty ekran bez internetu. Części można puszczać osobno (`--tylko=zadania`, kilka po przecinku):
+`tests/tester/` szuka błędów i niewygód (ok. 8 minut, na słabszym komputerze `--rowno=3`), puszczany przed każdą wersją. Sam stawia serwer, więc niczego nie trzeba wcześniej uruchamiać, a `--folder=/inna/wersja` bada inną wersję niż ta obok, `--start=en/` angielską. `--poziom=3` zwiedza tylko to, do czego dochodzi się w tylu stuknięciach, `--lekko` robi samą mapę ekranów i przycisków, a `--mala` daje dwudziestą część dużej bazy produktów. Czas aplikacji stoi, dopóki tester go nie przesunie (`zegar.js`), więc ten sam przebieg daje ten sam wynik. Za każdym razem sprawdza też, czy każdy moduł stoi na liście w `sw.js` (`pliki.js`): moduł spoza listy to pusty ekran bez internetu. Części można puszczać osobno (`--tylko=zadania`, kilka po przecinku):
 
-- `ekrany`: tester sam znajduje ekrany, stuka każdy przycisk i sprawdza, czy reaguje, czy nic go nie zasłania, czy „Cofnij” cofa wszystko i czy szybkie drugie stuknięcie nie włącza czegoś obok (`ekrany.js`). Niewygody mierzy na najmniejszym iPhonie: pola dotyku, kontrast, ucięty tekst (`strona.js`). Nie zna układu, więc przebudowa ekranów go nie psuje; dla nowego pola z tekstem warto dopisać przykład w `wpisy.js`. Tam też leży schowek: to, co ktoś by skopiował dla każdego przycisku „Wklej…” (paragon, notatka „Ślady”, link). Bez tego tester zatrzymuje się na „Telefon nie dał wkleić” i całego ekranu za tym przyciskiem nie widzi. Telefon ma wcięcia prawdziwego iPhone'a (pasek stanu u góry, kreska na dole), więc widać też to, co chowa się pod pulpitem na nieprzewiniętej stronie. Miejsca widoczne tylko przy pewnych danych (przegląd celu, link od znajomego) otwierają osoby z `osoby.js`; przyciski, do których nikt nie doszedł, są wypisane na końcu. Kilka osób osobno: `--tylko=ekrany --osoba=nauka,zakupy`. `--czas=140` kończy zwiedzanie po tylu sekundach i wypisuje, na ile dróg zabrakło czasu.
+- `ekrany`: tester sam znajduje ekrany, stuka każdy przycisk i sprawdza, czy reaguje, czy nic go nie zasłania, czy „Cofnij” cofa wszystko i czy szybkie drugie stuknięcie nie włącza czegoś obok (`ekrany.js`). Niewygody mierzy na najmniejszym iPhonie: pola dotyku, kontrast, ucięty tekst (`strona.js`). Nie zna układu, więc przebudowa ekranów go nie psuje; dla nowego pola z tekstem warto dopisać przykład w `wpisy.js`. Tam też leży schowek: to, co ktoś by skopiował dla każdego przycisku „Wklej…” (paragon, notatka „Ślady”, link). Bez tego tester zatrzymuje się na „Telefon nie dał wkleić” i całego ekranu za tym przyciskiem nie widzi. Telefon ma wcięcia prawdziwego iPhone'a (pasek stanu u góry, kreska na dole), więc widać też to, co chowa się pod pulpitem na nieprzewiniętej stronie. Nie liczy tam tego, co leży tylko pod komunikatem (za 6 s znika), ani ekranu, na którym pulpit ucina wiersz albo ramkę, bo to już pokazuje, że jest dalej. Miejsca widoczne tylko przy pewnych danych (przegląd celu, link od znajomego) otwierają osoby z `osoby.js`. Przyciski, do których nikt nie doszedł, są wypisane na końcu: dopisz wtedy osobę z danymi, przy których je widać, i drogę do nich (`start`; `['#q','tekst']` to wpisany tekst, `siec:false` telefon bez internetu). Kilka osób osobno: `--tylko=ekrany --osoba=nauka,zakupy`. `--czas=140` kończy zwiedzanie po tylu sekundach i wypisuje, na ile dróg zabrakło czasu.
+- `--zasieg=brak` (samolot) i `--zasieg=wisi` (piwnica: sieć przyjmuje pytanie i milczy) idą z każdą częścią: Szlif otwiera się raz z siecią, service worker zbiera wszystko, a potem sieć znika. Tester pilnuje wtedy, żeby nic nie kręciło się dłużej niż 30 s zegara aplikacji, i wypisuje, o co prosił sieć. Na 1.61.3 z poprawkami 0 błędów: `brak` u pięciu osób, `wisi` u jednej (czytniki zdjęć czekają na prawdziwym zegarze, więc ich 20 s sprawdza `tests/bez-sieci.js`). Po zmianie w `sw.js`, we wczytywaniu po stuknięciu albo po nowym pytaniu do sieci puść `--tylko=ekrany --osoba=wszystko --czas=140 --zasieg=wisi`.
 - `ekrany` pilnują też zasad ustalonych przy wcześniejszych zgłoszeniach (`zasady.js`): zakładka na dole tylko przełącza pasek, stuknięta drugi raz go zwija, „Start” nie znika z Treningu, karta z propozycją wpisuje całość i daje „Cofnij”, „Dzień z telefonu” niczego nie wpisuje przed „Zapisz”. Nowa zasada to jeden wpis: których stuknięć dotyczy i co ma być prawdą. Warto ją dopisać razem z poprawką, bo złamana jest błędem i zatrzymuje wgranie.
 - `zadania`: 17 codziennych rzeczy liczonych w stuknięciach (`zadania.js`). Każda ma cel sprawdzany w zapisie i listę znanych dróg, liczy się najkrótsza. Gdy po przebudowie żadna nie działa, tester sam szuka nowej i wypisuje ją gotową do wklejenia. Jedno zadanie ze śladem i zrzutem: `--tylko=zadania --zadanie=waga`.
 - `pola`: minus, przecinki i za dużo zer w każdym polu na liczbę.
 - `losowo`: pięć wymyślonych osób (`osoby.js`) klika i wpisuje byle co; cztery mają udawanego iPhone'a (`iphone.js`): klawiaturę zakrywającą dół ekranu i przełącznik drgania na przyciskach. `--ziarno=2` prowadzi inną drogą, `--kroki=1000` dłuższą, `--dzien=2026-12-24` w inny dzień, a `--tekst=23` z „Większym tekstem” z Ustawień iPhone'a (17 to zwykły).
 - `zapis`: uszkodzony zapis nie może zostawić pustego ekranu.
+- `miesiac`: cztery tygodnie życia trzech osób, dzień po dniu (`miesiac.js`, półtorej minuty). Telefon wraca z kieszeni zamiast otwierać się od nowa (`__Z.skok` w `zegar.js`), wieczorem zostaje byle jaki ekran, a rano ma być nowy dzień. Po każdej rzeczy tester zagląda do zapisu: zmienił się tylko dzień na ekranie, przycisk zapisał tyle, ile na nim stało, kółko zgadza się z listą, „Cofnij” oddaje to, co było, także po przejściu na inny dzień, a porzucony trening nie traci serii. Od 1.61.1 co jakiś czas iPhone zamyka Szlif w połowie pisania (tekst ma wrócić, i to raz) i zaraz po zapisaniu (nic nie może wrócić do dodania drugi raz); `--bez-zamykania` to wyłącza, a reszta miesiąca jest wtedy taka sama. Puszczaj po każdej zmianie w tym, który dzień jest na ekranie, w szkicu (`fit.szkic`), w „Cofnij”, w propozycjach i w kończeniu treningu. `--stara=/folder` sprawdza aktualizację na żywych wpisach: pierwsze dwa tygodnie mijają na starszej wersji, a potem ten sam telefon dostaje nową i żaden wpis nie może się zmienić; puść ją po zmianie zapisu albo wczytywania. `--ziarno=2` to inny miesiąc, `--dni=7` tydzień, `-v` wypisuje, ile czego było. Nowa rzecz, którą ludzie robią codziennie, to jedna funkcja w `R` i jedno miejsce w planie dnia na końcu pliku.
 
 Wynik to liczba błędów, niewygód i drobiazgów, lista ekranów i przycisków, które zniknęły albo doszły, oraz `tests/tester/wynik/raport.html` ze zrzutami. Wszystko jest porównane z `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia. Części puszczone osobno (`OUT=a node tests/tester --tylko=zadania,zapis,losowo`, `OUT=b … --tylko=ekrany,pola`) składa w jeden raport `node tests/tester --razem=a,b`, też z `--zapisz`. Osobę dołożoną później (`--osoba=nauka`) `--po=b` prowadzi tylko tam, gdzie nie był jeszcze nikt z części `b`: kilkanaście sekund zamiast trzech minut. Klawiatury, aparatu i drgań prawdziwego iPhone'a tester nie widzi.
+
+### Silnik Safari: `tests/safari`
+
+Te same testy, bez zmian w ich kodzie, na WebKicie z Playwrighta, bo ludzie mają iPhone'y, a reszta tego pliku chodzi w Chrome. Robi to maszyna GitHuba (w kontenerze jest tylko Chrome): w `tests/safari/start.txt` wpisz nazwy testów albo „wszystkie” i wgraj tę zmianę na gałąź, która stoi w `branches` w `.github/workflows/safari.yml`. Rusza tylko po zmianie `start.txt`, nigdy na `main`, idzie na ośmiu maszynach i trwa 3–5 minut. Zawsze kończy się na zielono, a wynik czyta `node tests/safari/wyniki.js` (ostatni bieg na tej gałęzi; z nazwą testu wszystkie jego błędy, z `--zdjecia=FOLDER` ekrany z chwili błędu). W logu są wiersze: `##W` test i liczba sprawdzeń, `##F` wiersz z błędem, `##E` koniec wypisu testu, który stanął, `##S` ostatnie stuknięcia, `##I` zdjęcie ekranu z chwili błędu (base64).
+
+W `start.txt` mogą też stać: `-nazwa` (pomiń ten test), `tester:ekrany:nowa` i `tester:zadania,zapis,losowo` (tester z `--tylko` i `--osoba`; `##T` to jego wynik) oraz `zdania` (wszystkie zdania o jedzeniu w jednej wersji, do porównania z tym, co to samo polecenie wypisze w Chrome: `node tests/tester/zdania.js FOLDER - --wszystkie > PLIK`, potem `wyniki.js zdania --zdania=PLIK`). Na 1.61.1 oba silniki przeczytały wszystkie 5891 zdań tak samo.
+
+Testy proszą Playwrighta o Chrome'a, a `NODE_PATH` podstawia im `tests/safari/playwright/index.js`. On oddaje WebKit i dokłada to, czego WebKitowi na Linuksie brakuje: palec prowadzony krok po kroku, aparat z jednym nieruchomym obrazem, głos, brak internetu (milknie serwer), a testom aktualizacji pamięć na dysku, jak w telefonie. Nowy test nie musi nic o tym wiedzieć.
+
+Czego ten bieg nie powie: jak działa prawdziwy dotyk, klawiatura, drgania i aparat iPhone'a. Do tego jest symulator i telefon. Te sprawdzenia nie przejdą tam nigdy, a aplikacja jest w porządku:
+
+- `duza-czcionka`: „teksty rosną o 35%”, bo WebKit na Linuksie nie zna `-webkit-text-size-adjust`.
+- `serie`: trzy w części „komputer z klawiaturą”, bo Safari z myszą nie zostawia liczby zaznaczonej po kliknięciu.
+
+`walkthrough`, `etykieta` i `podsluch` idą bez service workera (z nim WebKit nie pokazuje Playwrightowi zapytań strony), więc ich sprawdzenia bez internetu nic tam nie mówią. Pilnuje ich `bez-sieci`.
+
+Test, który pada raz na jakiś czas, wpisz kilka razy w tym samym wierszu, także z opcją: `bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11`. Testy nie mogą wychodzić do prawdziwej bazy online: jej adresy maszyna kieruje do siebie (`/etc/hosts` w `safari.yml`), nowy adres w aplikacji trzeba tam dopisać.
+
+Tak wyszły dwie rzeczy, których Chrome nie pokazuje: część aplikacji urwana przy pierwszym otwarciu nie dawała się już wczytać ([start.md](start.md)), a aktualizacja stawała, gdy pamięć zgubiła plik, który już doszedł (`install` w `sw.js`, przypadek 17 w `bez-sieci`).
 
 ### Przed wgraniem: `node tests/tester/mozna.js`
 
@@ -81,11 +114,14 @@ Same zdania w dwóch wersjach: `node tests/tester/zdania.js /stara /nowa "barszc
 Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, każda w kilka sekund, na dowolnym folderze z wersją:
 
 - `stara-nowa.js /stara /nowa`: w telefonie jest prawdziwa stara wersja, na serwerze pojawia się nowa, a potem znika internet. Wpisy zostają, zakładki i szukanie działają (z `en/` po angielsku).
+- `stare-wersje.js [--czesc=1/2]`: to samo z każdą dawną wersją, jaka była na serwerze (sama wyjmuje je z `origin/gh-pages`), i z dwoma miesiącami wpisów porównanymi co do grama. Mówi, przy którym otwarciu przychodzi nowa. Trzy minuty w Chrome. Puszczaj przed wydaniem, które zmienia `sw.js`, start albo kształt zapisu, i wtedy także na silniku Safari (`stare-wersje:1/8` do `stare-wersje:8/8` w `start.txt`). 30 grudnia 2026: 66 wersji, od 1.15.0 do 1.61.0, wszystkie dochodzą w obu przeglądarkach.
 - `terminy.mjs /wersja`: 30 tysięcy dni na sześciu planach, z opuszczonymi i odrobionymi treningami. Obiecane „jutro, …” ma się zgadzać z tym, co jest nazajutrz.
 - `kolejka.js /wersja`: czy do listy zakupów da się dojść w każdy dzień tygodnia i o każdej porze. Na dole Diety stoi jedna rzecz naraz, więc jedna może na cały dzień zasłonić drugą (tak było w 1.40.0 przed 14:00).
 - `zdania.mjs /stara /nowa`: po każdej zmianie w `core/zdanie.js`. Każda nazwa z podstawowej bazy ma się dać wpisać tak samo jak przedtem, sama i obok innych, a z tysiąca zdań z list wypisuje te, które wychodzą inaczej.
 - `przecinki.mjs /stara /nowa`: też po każdej zmianie w `core/zdanie.js`. iPhone przy dyktowaniu po polsku nie stawia przecinków, więc prawie 29 tysięcy zdań idzie z przecinkami i bez, a wypisane są te, które bez przecinków wychodziły tak samo, a już nie wychodzą (na 1.44.1 przed poprawką „szklanka mleka owsianego banan” dawała dwa mleka).
 - `przeglad-celu.mjs /wersja`: wszystkie zdania, jakie przegląd celu mówi czterem tysiącom wymyślonych osób, do przeczytania jednym ciągiem.
+
+`tests/etykiety.js` czyta ponad 300 zdań z nazwami z opakowań (`tests/etykiety.txt`: zdanie i to, co ma wyjść), a potem w przeglądarce sprawdza listę „Dodaj”: wiersz i „+” mają tyle gramów, ile padło, marka ze smakami to jeden produkt, a baza online dostaje nazwę bez ilości. Po zmianie w `opakowanie` (`core/zdanie.js`) albo w `tools/polka-wybor.txt` dopisz tam zdanie.
 
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza propozycje na górze listy „Dodaj” (karty, kalorie, wpis jednym stuknięciem, „Zamień:”, „Cofnij”, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
 

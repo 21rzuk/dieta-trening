@@ -22,4 +22,6 @@ function zleDane(s){const out=[],zla=v=>typeof v==='number'&&(!isFinite(v)||v<0)
   for(const r of Object.values(s.routines||{}))for(const e of r.ex||[])if(+e.sets>30)out.push(['absurd',`plan: ${e.sets} serii jednego ćwiczenia`]);
   const g=s.settings||{};for(const k of['kcal','p','f','c','rest','restM'])if(g[k]===null||zla(g[k]))out.push(['zle-dane',`ustawienia: ${NAZWY[k]} ${g[k]}`]);if(g.kcal>10000)out.push(['absurd',`cel: ${g.kcal} kcal`]);if(g.rest>3600||g.restM>3600)out.push(['absurd','przerwa dłuższa niż godzina']);
   return out}
-module.exports={sens,roznica,bezId,zleDane};
+// zapis bez listy produktów: własny produkt i produkt z bazy online zostają na niej po „Cofnij”. Kto nie miał żadnego, ma tę listę na końcu zapisu, więc wycinanie po sąsiedniej nazwie nie wystarczało
+const bezProduktow=x=>{const s=JSON.parse(x);delete s.foods;return JSON.stringify(s)};
+module.exports={sens,roznica,bezId,zleDane,bezProduktow};

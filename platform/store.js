@@ -11,10 +11,10 @@
    Raz dziennie kopia w Documents/Kopie (widoczna w aplikacji Pliki po włączeniu UIFileSharingEnabled), zostaje 14 ostatnich.
    Do pliku nic nie trafia, zanim nie zostanie przeczytany, żeby starszy stan nie nadpisał nowszego.
    Library trafia do kopii iPhone'a w iCloud; bez kopii byłby katalog 'LIBRARY_NO_CLOUD' (decyzja przed wydaniem). */
-import {S,adopt,setS} from '../core/state.js?v=1.58.0';
-import {polacz} from '../core/kopia.js?v=1.58.0';
-import {today} from '../core/util.js?v=1.58.0';
-import {niezgodne,przygotuj,zapis,zmien} from '../core/zapis.js?v=1.58.0';
+import {S,adopt,setS} from '../core/state.js?v=1.63.0';
+import {polacz} from '../core/kopia.js?v=1.63.0';
+import {today} from '../core/util.js?v=1.63.0';
+import {niezgodne,przygotuj,zapis,zmien} from '../core/zapis.js?v=1.63.0';
 
 export const store={ok:true,persisted:false,ls:true,file:false};
 export const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
@@ -68,8 +68,11 @@ function zrob(){if(!wKol)return;wKol=0;
   clearTimeout(saveT);saveT=setTimeout(flush,doLs()?300:0);
   store.ok=store.ls||!!idb||store.file;if(!store.ok)hooks.warn()}
 export function flushNow(){zrob();sprawdz();if(saveT)flush();return chain} // przy wyjściu w tło i zamykaniu strony
-export function persist(){S.savedAt=Date.now();brudny=1;if(!wKol){wKol=1;queueMicrotask(zrob)}}
-export const put=(kind,id)=>{if(kind==='settings')S.settings.u=Date.now();else{const x=S[kind][id];x.u=Date.now();x.id=id;zmien(kind,x)}persist()};
+/* Godzina zapisu zawsze rośnie, także gdy ktoś cofnie zegar w telefonie. Wygrywa nowszy zapis, więc bez tego po nagłym zamknięciu albo w drugiej karcie
+   wracał stan sprzed cofnięcia, a ostatni wpis znikał. */
+let szczyt=0;const po=(...a)=>Math.max(Date.now(),Math.max(0,...a.map(x=>+x||0))+1);
+export function persist(){S.savedAt=szczyt=po(szczyt,S.savedAt);brudny=1;if(!wKol){wKol=1;queueMicrotask(zrob)}}
+export const put=(kind,id)=>{if(kind==='settings')S.settings.u=po(S.settings.u);else{const x=S[kind][id];x.u=po(x.u);x.id=id;zmien(kind,x)}persist()};
 export const del=(kind,id)=>{delete S[kind][id];persist()};
 
 /* start: najpierw localStorage (od razu, bez czekania), potem IndexedDB i plik; nowszy zapis wygrywa */

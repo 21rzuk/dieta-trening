@@ -2,7 +2,7 @@
    Model TinyCLIP (Microsoft, MIT) działa przez ten sam onnxruntime-web i ten sam wątek co czytnik paragonów (paragon-watek.js).
    Pliki (27 MB i 15 MB silnika, jeśli nie ma go już z paragonów) pobierają się przy pierwszym zdjęciu, potem działa bez internetu.
    wektor(plik, postep) → 512 liczb dla core/oko.js; opisy() → {W, nazwy}. */
-import {DANIA} from '../core/oko-dania.js?v=1.58.0';
+import {DANIA} from '../core/oko-dania.js?v=1.63.0';
 const PV='m1',OV='o1',DV='d2',V=n=>new URL('../vendor/'+n,import.meta.url).href,url=n=>V('paragon/'+n)+'?v='+PV; // PV takie jak w paragon-zdjecie.js; zmień OV po podmianie oko.onnx (27 MB pobierze się od nowa), DV po zmianie dania.bin
 const PLIKI={ort:url('ort.wasm.min.mjs'),mjs:url('ort-wasm-simd-threaded.mjs'),wasm:[url('ort-wasm-simd-threaded.wasm'),14848852],modele:{oko:[V('oko/oko.onnx')+'?v='+OV,26906112]}};
 const S=224,SR=[.48145466,.4578275,.40821073],OD=[.26862954,.26130258,.27577711];
@@ -10,13 +10,14 @@ export const wPamieci=async()=>{try{return(await Promise.all([PLIKI.wasm[0],PLIK
 let wt=null,nr=0,cisza=0,liczy=0,slucha=null,op=null;
 function zamknij(e){const o=wt;wt=null;if(o){o.w.terminate();for(const c of o.cz.values())c.nie(e||new Error('zamknięty'))}}
 const pytaj=(o,q,dane)=>new Promise((tak,nie)=>{const id=++nr;o.cz.set(id,{tak,nie});o.w.postMessage({...q,id,dane},dane?[dane.buffer]:[])});
-export const opisy=()=>op??=fetch(V('oko/dania.bin')+'?v='+DV).then(r=>{if(!r.ok)throw new Error('dania '+r.status);return r.arrayBuffer()}).then(b=>({W:new Int8Array(b),nazwy:DANIA})).catch(e=>{op=null;throw e});
+const naCzas=ms=>{const c=new AbortController;setTimeout(()=>c.abort(),ms);return c.signal}; // sieć, która przyjęła pytanie i milczy, też się kończy
+export const opisy=()=>op??=fetch(V('oko/dania.bin')+'?v='+DV,{signal:naCzas(2e4)}).then(r=>{if(!r.ok)throw new Error('dania '+r.status);return r.arrayBuffer()}).then(b=>({W:new Int8Array(b),nazwy:DANIA})).catch(e=>{op=null;throw e});
 /* Model trzyma ponad 200 MB pamięci, a iPhone zamyka strony, które biorą jej za dużo. Oddaje ją więc zaraz po odpowiedzi: ponowne wczytanie z telefonu
    trwa ok. pół sekundy i mieści się w czasie celowania. Gdy zdjęcia nie było (aparat zamknięty bez zdjęcia), oddaje po zwolnij() albo sam po półtorej minuty. */
 export const zwolnij=()=>{clearTimeout(cisza);if(!liczy)zamknij()};
 export function przygotuj(maks=16384){
   clearTimeout(cisza);if(!liczy)cisza=setTimeout(zwolnij,9e4);if(wt)return wt.gotowy;
-  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.58.0',import.meta.url),{type:'module'}),cz:new Map};
+  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.63.0',import.meta.url),{type:'module'}),cz:new Map};
   o.w.onmessage=({data:d})=>{if(d.ile!=null)return slucha&&slucha(d.ile/1048576,d.z/1048576);const c=o.cz.get(d.id);o.cz.delete(d.id);if(c)d.ok?c.tak(d):c.nie(new Error(d.blad))};
   o.w.onerror=e=>{if(wt===o)zamknij(new Error(e.message||'wątek'))};
   o.gotowy=Promise.all([opisy(),pytaj(o,{typ:'start',pliki:PLIKI,maks})]).then(()=>o).catch(e=>{if(wt===o)zamknij(e);throw e});

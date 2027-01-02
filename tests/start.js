@@ -23,7 +23,7 @@ await p.click('#nav [data-t=trening]');await p.waitForTimeout(500);await p.click
 ok(!bl.length,'bez błędów '+bl.slice(0,2).join(' | '));await c.close()}
 
 // 2. pierwsze stuknięcie każdej części, już bez internetu
-{const{c,p,kod,bl}=await telefon(true);await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(async()=>{const K=await caches.keys();for(const k of K)if(await(await caches.open(k)).match(new URL('ui/aparat.js?v='+(document.querySelector('script[src*="ui/app"]').src.split('v=')[1]),location.href).href))return true;return false},null,{timeout:20000}).catch(()=>{});
+{const{c,p,kod,bl}=await telefon(true);await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(async()=>{const K=await caches.keys();for(const k of K)if(await(await caches.open(k)).match(new URL('ui/aparat.js?v='+(document.querySelector('script[src*="ui/app"],script[src*="ui/start"]').src.split('v=')[1]),location.href).href))return true;return false},null,{timeout:20000}).catch(()=>{});
 await c.setOffline(true);await p.reload();await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(700);ok(/kcal/i.test(await tekst(p,'#v .ring')),'otwarte bez internetu: '+(await tekst(p,'#v .ring')).slice(0,40));
 await obiad(p);await tk(p,'.pls [data-a=add]');await p.waitForSelector('#fl .row');await p.fill('#q','dwa jajka i kawa z mlekiem');await p.waitForSelector('#zdl .row');ok(/Jajko/.test(await tekst(p,'#zdl')),'zdanie na liście: '+(await tekst(p,'#zdl')).slice(0,60));
 await p.fill('#q','pizza margherita');await p.waitForTimeout(700);await T(p,'#fl [data-a=pick]').tap();await p.waitForSelector('#sheet .kes');ok(true,'porcja z „Zjedz palcem”');await zamknij(p);

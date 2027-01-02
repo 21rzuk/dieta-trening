@@ -17,7 +17,7 @@ const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.messag
 await p.goto((process.env.URL0||'http://localhost:8123/'));await p.waitForTimeout(600);
 
 // sama reguła jednej pomyłki
-const u=await p.evaluate(async()=>{const m=await import(document.querySelector('script[type=module]').src.replace('ui/app.js','core/foods.js'));const n=m.near;
+const u=await p.evaluate(async()=>{const m=await import(document.querySelector('script[type=module]').src.replace(/ui\/(app|start)\.js/,'core/foods.js'));const n=m.near;
   return{brak:n('kurcak','kurczak'),zbedna:n('skyyr','skyr'),zla:n('jogutt','jogurt'),zamiana:n('jogrut','jogurt'),poczatek:n('kurcz','kurczakowy'),dwie:n('krczk','kurczak'),inne:n('banan','kurczak'),krotkie:m.typoAlts('sre',['serek']).length,liczba:m.typoAlts('2500',['serek']).length}});
 ok(u.brak===2&&u.zbedna===2&&u.zla===2&&u.zamiana===2,'brakująca, zbędna, zła i przestawiona litera '+JSON.stringify(u));
 ok(u.poczatek===1&&u.dwie===0&&u.inne===0,'sam początek słowa słabiej, dwie pomyłki i inne słowo wcale');

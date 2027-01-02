@@ -1,8 +1,9 @@
 /* Data w notatce: „Push 28.12”, „28.12.2026 owsianka”, „2026-12-28”, „pon. 28 grudnia”. Mówi, którego dnia to było. Bez DOM.
    Dawniej „28.12” bywało serią 28 kg na 12, rok gramami owsianki, a wszystko trafiało do dzisiaj.
    zDatami(tekst, {trening, dzis}) zamienia datę (z dniem tygodnia obok) na jeden znak, który niesie liczbę dni od dzisiaj; ZNAK go znajduje, dniOd czyta. Znak nie jest literą ani cyfrą, więc reszta czytnika go nie widzi. */
+import {MND as MC} from './util.js?v=1.66.0';
 export const ZNAK=/[\ue600-\uefff]/g,dniOd=z=>z.charCodeAt(0)-0xef00;
-const MC=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'],bezO=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),MCB=MC.map(bezO);
+const bezO=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),MCB=MC.map(bezO);
 // za datą nie stoi miara ani dalszy ciąg liczby: „1.05 l”, „10.12 km”, „22.10x5” to nie daty
 const JEDN='(?!\\d|[.,:/-]\\d|\\s*(?:%|×|(?:kg|g|gr|gram\\p{L}*|dag|dkg|ml|l|litr\\p{L}*|szt\\p{L}*|zł|km|m|min\\p{L}*|h|godz\\p{L}*|sek\\p{L}*|x|razy|na|kcal|powt\\p{L}*|seri[aei])(?!\\p{L})))',R='(?: ?r(?:oku|[.])?(?!\\p{L}))?';
 const DATA=new RegExp('(?:(20\\d\\d)-(\\d\\d?)-(\\d\\d?)|(\\d\\d?)([./-])(\\d\\d?)\\5(20\\d\\d|\\d\\d)'+R+'|(\\d\\d?)([./])(0[1-9]|1[0-2])|(\\d\\d?)[. ]+('+MC.join('|')+'|'+MCB.join('|')+')(?!\\p{L})(?: (20\\d\\d)'+R+')?)[.]?'+JEDN,'giu');

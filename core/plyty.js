@@ -1,6 +1,6 @@
 /* PŁYTY: z historii treningów robi dyskografię. Bez DOM i bez losowości; z zewnątrz tylko lista ćwiczeń.
    Tytuł zależy tylko od tego treningu i wcześniejszych, więc nowa płyta nigdy nie zmienia tytułów starych. */
-import { zPamiecia } from './util.js?v=1.66.0';
+import { zPamiecia, MND as MIESD } from './util.js?v=1.66.0';
 import { jp } from './trening.js?v=1.66.0';
 
 import { CW } from './cwiczenia.js?v=1.66.0';
@@ -11,7 +11,6 @@ export const kgTxt = x => String(Math.round(x * 100) / 100).replace('.', ',');
 const DAY = 864e5, days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
 const pl = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
 const serie = n => `${n} ${pl(n, 'seria', 'serie', 'serii')}`;
-const MIESD = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 export const MIESM = ['w styczniu', 'w lutym', 'w marcu', 'w kwietniu', 'w maju', 'w czerwcu', 'w lipcu', 'w sierpniu', 'we wrześniu', 'w październiku', 'w listopadzie', 'w grudniu'];
 
 /* ---------- nazwy ---------- */

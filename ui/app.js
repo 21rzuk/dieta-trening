@@ -49,7 +49,7 @@ let DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,st
 let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.66.0'),m=>{({DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,skroty,slysze,niePokarm,rzadka,zwykle1,Baza,robota,gotowe,wTle,ileG,szukaj,TZ}=m);const D0=dzienZ;dzienZ=(t,p)=>{const D=D0(t,p);return D&&S.settings.ds===0?D.map(d=>d.m===4?{...d,m:3}:d):D};ROZ=1}); // wpisane i podyktowane zdania; ROZ: już są. Kto wyłączył drugie śniadanie, ma je w przekąskach
 let dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO;
 const aparat=potem(()=>import('./aparat.js?v=1.66.0'),m=>{({dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
-const dajU=m=>{m.init({IC,INFO,LIM,ZDR,ZDRK,close,esc,gf,gone,hm,isNew,naDzis:()=>{cur=today()},naTrening:()=>{tab='trening'},nbx,posilekNa,potem,pusto:()=>A.ob(),render,rutyny,sheet,startScan,toast,up,upCheck,uwAdr,verCard,zA});Object.assign(A,m.akcje)}; // część z własnymi akcjami dostaje to, czego używa z tego pliku
+const dajU=m=>{m.init({IC,INFO,LIM,ZDR,ZDRK,baza:()=>DB,brakP,close,dodaj:()=>A.add({m:addMeal}),drg,esc,gf,gone,hm,isNew,loadDB,naDzis:()=>{cur=today()},naTrening:()=>{tab='trening'},nbx,pg,pisz,posilekNa,potem,pusto:()=>A.ob(),render,rutyny,sheet,skan:()=>A.skan(),startScan,toast,up,upCheck,uwAdr,verCard,zA});Object.assign(A,m.akcje)}; // część z własnymi akcjami dostaje to, czego używa z tego pliku
 let zpRusz,zpWpis;const planT=potem(()=>import('./plan-tekst.js?v=1.66.0'),m=>{({zpRusz,zpWpis}=m);dajU(m)}); // „Nowy plan” z jednego zdania albo notatek
 let hsPlik,hsWpis;const histU=potem(()=>import('./historia.js?v=1.66.0'),m=>{({hsPlik,hsWpis}=m);dajU(m)}); // historia z Hevy, Strong i FitNotes
 let SET;const ustU=potem(()=>import('./ustawienia.js?v=1.66.0'),m=>{SET=m.SET;dajU(m)}); // sekcje Ustawień
@@ -531,7 +531,7 @@ async function upCheck(force){
     else{up.dl=v;upDraw();if(await upGet(v)){up.v=v;up.dl=''}else up.at=0}
   }catch(e){up.err=1}
   up.busy=0;upDraw();upAuto()}
-function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&&!par&&!$('#sdz')&&!$('#shade').classList.contains('on'))upGo()} // par: niedokończone sprawdzanie paragonu
+function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&&!pg.par&&!$('#sdz')&&!$('#shade').classList.contains('on'))upGo()} // pg.par: niedokończone sprawdzanie paragonu
 function upGo(){lsSet('fit.upd',up.v);flushNow();location.reload()}
 function upBar(){const on=!!up.v&&!active(),nw=nwI>=0&&!on&&!active();$('#upd').hidden=!on;$('#nwp').hidden=!nw;if(nw){const n=nwL.length;$('#nwt').textContent=`Co nowego: ${nwI+1}\u00a0z\u00a0${n}`;$('#nwp [data-a=nwGo]').textContent=nwI+1<n?'Dalej':'Koniec'}document.body.classList.toggle('upd',on||nw)}
 function upDraw(){upBar();const c=$('#verc');if(c)c.innerHTML=verCard()}
@@ -750,7 +750,6 @@ const skanTab=k=>`<div class="chips skt">${[['kod','Kod'],['paragon','Paragon'],
 const onlyKod=()=>{const b=$('#sheet [data-a=skan]');if(b)b.textContent='Skanuj kod';$('#mpo')?.remove()}; // szukanie jednego produktu: bez paragonu
 /* Drgnięcie przy stuknięciu: Android ma navigator.vibrate, a iPhone drga, gdy palec stuka w systemowy przełącznik. Dlatego na „+”, propozycjach
    i dużym przycisku paragonu leży na iPhonie niewidoczny przełącznik (hs-n w ui/pas.js), który stuknięcie oddaje przyciskowi tuż przed nim. */
-const drgBtn=b=>SW?`<span class="hw">${b}${drgIn()}</span>`:b;
 const drg=()=>{if(!SW)try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}};
 const szukam=()=>!!(($('#q')||{}).value||'').trim(); // przy szukaniu klawiatura ma zostać na ekranie, więc „+” dostaje palec wprost, bez przełącznika
 let kupAll=0; // „Pokaż wszystkie” w „Kupione ostatnio”
@@ -989,34 +988,9 @@ function flist(trwa){ // trwa: ktoś jeszcze mówi
     :cand.length?(typo?`<p class="cap fhint">Nic nie pasuje dokładnie. Podobne nazwy:</p>`:'')+`<div class="card">${rows(0,2)}${kcRow(q,w)}${rows(2,wid)}</div>`:!q?'':`<div class="card"><div class="empty">${DB?'Nie mam tego w telefonie.'+(swapItem||parItem?'':` Ile to mniej więcej kcal?<div class="chips" style="justify-content:center">${kcCh([300,500,700,900])}</div>`):'<span class="spin"></span> Wczytuję bazę produktów'}</div></div>`);reszta(wid,rowFood);
   if(onQ!==txt||!$('#on .empty,#on .card'))$('#on').innerHTML=(raw.length>1&&!kc?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Dane między innymi z Open Food Facts. Sprawdź z etykietą.</p>`:'');
 }
-/* ---------- paragon: zdjęcie albo wklejony tekst → sprawdzenie → „Kupione ostatnio” ----------
-   par: niedokończone sprawdzanie, zostaje w pamięci po zamknięciu arkusza (nie trafia do zapisu, tylko do szkicu na wypadek zamknięcia strony). Wiersze nie zmieniają miejsca po stuknięciu. */
-let par=null; // {L: linie ze sprawdz(), d: data zakupów, open: rozwinięta linia, pom: rozwinięte pominięte}
-const parIle=()=>new Set(par.L.filter(l=>l.c>=0&&l.c!==null).map(l=>nz(l.m[l.c].name))).size;
-const parDo=l=>l.sek==='spr'&&!l.ruszone,parZost=()=>par.L.filter(parDo).length,parNag=n=>n?'Do sprawdzenia: '+n:'Sprawdzone'; // parDo: linia czeka na spojrzenie
-function parRow(l,i){const f=l.c>=0&&l.c!==null?l.m[l.c]:null,open=l.sek==='spr'||par.open===i,mi=f?r(f.kcal)+' kcal na 100 g':l.c===-1?'Pominięte':'Wybierz produkt';
-  const chips=open?`<div class="chips prc">${l.m.map((x,j)=>drgBtn(`<button data-a="parSet" data-i="${i}" data-j="${j}" aria-pressed="${l.c===j}">${esc(short(x.name))} <small>${r(x.kcal)}</small></button>`)).join('')}<button class="more" data-a="parFind" data-i="${i}">Szukaj</button>${drgBtn(`<button class="more" data-a="parSet" data-i="${i}" data-j="-1" aria-pressed="${l.c===-1}">Pomiń</button>`)}</div>`:'';
-  const t=`<i class="ptk" aria-hidden="true">${l.c===-1?'':IC.ok}</i><div>${esc(f?f.name:l.n)}<small>${f?`<span class="pn2">${esc(l.n)}</span> · `:''}${mi}</small></div>`;
-  return`<div class="prw${l.c===-1?' off':''}${parDo(l)?' do':''}${l.ruszone?' rus':''}" id="pr${i}">${l.sek==='spr'?`<div class="row">${t}</div>`:`<button class="row" data-a="parOpen" data-i="${i}" aria-expanded="${open}">${t}<em>${open?'Zwiń':'Zmień'}</em></button>`}${chips}</div>`}
-function parBtn(){const n=parIle(),b=$('#parok');if(b){b.textContent=n?`Dodaj do kupionych (${n})`:'Nic nie wybrano';b.disabled=!n}const h=$('#parn');if(h)h.textContent=parNag(parZost())}
-function parShow(top){if(!par)return A.skan();const sh=$('#sheet'),y=top==null?sh.scrollTop:top,G=k=>par.L.map((l,i)=>l.sek===k?parRow(l,i):'').join(''),np=par.L.filter(l=>l.sek==='pom').length,spr=G('spr'),ok=G('ok');
-  sheet('Sprawdź zakupy',`${spr?`<p class="fh" id="parn" role="status"></p><div class="card">${spr}</div>`:''}${ok?`<p class="fh">Rozpoznane</p><div class="card">${ok}</div>`:''}${np?`<button class="btn ghost wide" data-a="parPom" aria-expanded="${!!par.pom}">Pominięte: ${np}</button>${par.pom?`<div class="card">${G('pom')}</div>`:''}`:''}<button class="btn ghost wide" data-a="skan" data-k="paragon">Dołóż kolejny paragon</button><div class="prs"><button class="btn wide" id="parok" data-a="parAdd"></button>${drgIn()}</div>`,'',null,'par');
-  parBtn();sh.scrollTop=y}
-async function parPhoto(file){ // zdjęcie → tekst w telefonie; fit.ocr zostaje, gdy aplikacja padnie w trakcie (brak pamięci), wtedy podpowiadam wklejenie tekstu
-  const st=$('#prst'),say=h=>{if(st.isConnected)st.innerHTML='<span class="spin"></span> '+h},lab=$('#prl');if(!st)return;if(lab)lab.hidden=true;$('#prw').hidden=true;say('Czytam zdjęcie');lsSet('fit.ocr','1');
-  const fo=$('#prf2'),im=new Image(),u=URL.createObjectURL(file),bar=k=>fo.style.setProperty('--cz',k);im.alt='';im.onerror=()=>{fo.hidden=true};im.src=u;fo.replaceChildren(im,document.createElement('i'));bar(0);fo.hidden=false;
-  let t='',err=0;try{await aparat();t=await czytajZdjecie(file,q=>{if(q.cz!=null)bar(q.cz);say(q.mb!=null?`Pobieram czytnik: ${r(q.mb)} z ${r(q.z)} MB, tylko za pierwszym razem`:`Czytam zdjęcie: ${r(q.cz*100)}%`)},undefined,zrzut)}catch(e){err=1}
-  URL.revokeObjectURL(u);lsSet('fit.ocr','');if(!st.isConnected)return;if(t&&await parRead(t))return;
-  fo.hidden=true;if(lab)lab.hidden=false;$('#prw').hidden=false;st.textContent=err?(await brakP()?'Do pierwszego zdjęcia potrzebny jest internet. Połącz się i wybierz zdjęcie jeszcze raz.':'Nie udało się odczytać zdjęcia. Spróbuj jeszcze raz albo wklej tekst z paragonu.'):'Nie widzę produktów na tym zdjęciu. Zrób je z bliska i w dobrym świetle.'}
-const wpadaj=(box,co)=>{box.querySelectorAll(co).forEach((x,i)=>{if(i<14){x.style.setProperty('--i',i);x.classList.add('wp')}})}; // wiersze wpadają po kolei, tylko raz po wejściu
-const parDraw=i=>{const el=$('#pr'+i);if(el)el.outerHTML=parRow(par.L[i],i);parBtn()};
-function parPick(f){const i=parItem.i;parItem=null;if(!par||!par.L[i])return close();const l=par.L[i],k=l.m.findIndex(x=>nz(x.name)===nz(f.name));
-  if(k>=0)l.c=k;else{l.m=[f,...l.m].slice(0,4);l.c=0}l.ruszone=1;parShow(par.y||0)}
-async function parRead(t){ // tekst paragonu → ekran sprawdzenia; false, gdy nie ma w nim produktów
-  await aparat();if(!pozycje(t).length)return false;
-  const st=$('#prst');if(st)st.innerHTML='<span class="spin"></span> Szukam produktów z paragonu';await loadDB();await new Promise(ok=>setTimeout(ok,30));
-  if(!$('#prst'))return true; // arkusz zamknięty w trakcie
-  const L=sprawdz(t,DB,par?par.L:[]);par={L:[...(par?par.L:[]),...L],d:dataZakupow(t)||(par?par.d:''),open:-1,pom:0};parShow(0);wpadaj($('#sheet'),'.prw');drg();return true}
+/* ---------- paragon (ui/paragon.js) ---------- */
+let PG=null;const pg={par:null},parM=potem(()=>import('./paragon.js?v=1.66.0'),m=>{PG=m;dajU(m)}),zPar=f=>PG?f():void parM().then(f,()=>{}), // pg.par: niedokończone sprawdzanie paragonu, zostaje w pamięci po zamknięciu arkusza
+  parPick=f=>{const i=parItem.i;parItem=null;zPar(()=>PG.wybrany(i,f))}; // produkt znaleziony dla linii paragonu
 /* ---------- własny produkt ze zdjęcia etykiety ----------
    Zdjęcie czyta ten sam czytnik co paragon, liczby na 100 g wybiera core/etykieta.js. Na ekranie obok wycinka z tabelą, w kolejności z etykiety, żeby porównać jednym spojrzeniem. */
 let ety=null,newName=''; // ety: {o: wynik, im: wycinek zdjęcia, nm: wpisana nazwa}; newName: nazwa z bazy albo z pola „Szukaj”
@@ -1269,25 +1243,13 @@ const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pre
 const A={
   skan(d){const k=d&&d.k||(parItem||swapItem?'kod':lsGet('fit.skan')||'kod');if(k==='kod')return A.scan();
     if(k==='etykieta'){newCode='';newName='';return sheet('Skanuj',skanTab(k)+etyIn('Zrób zdjęcie etykiety')+etyGal()+`<p class="cap" style="padding-left:0">${lsGet('fit.ocr')?'Ostatnio czytanie zdjęcia zostało przerwane. Jeśli to się powtórzy, wpisz liczby ręcznie. ':''}${etyRada} Zdjęcie zostaje w telefonie.<span id="prm"></span></p><button class="btn sec2 wide" data-a="newFood" data-k="1">Wpisz ręcznie</button>`),pobranie()}
-    lsSet('fit.skan',k);loadDB();const n=par?par.L.length:0;
+    lsSet('fit.skan',k);loadDB();const n=pg.par?pg.par.L.length:0;
     sheet('Skanuj',`${skanTab('paragon')}${n?`<button class="btn wide" style="margin-bottom:10px" data-a="parBack">Wróć do sprawdzania (${n})</button>`:''}<div id="prl"><label class="btn wide" for="prf" data-a="parFoto" style="margin:0 0 8px;font-size:17px;cursor:pointer">Zrób albo wybierz zdjęcie</label></div><input id="prf" type="file" accept="image/*" hidden><div id="prw"><button class="btn sec2 wide" data-a="parPaste">Wklej tekst z paragonu</button></div><div id="prbox"></div><div class="pfo" id="prf2" hidden></div><p class="cap" id="prst" role="status" style="padding-left:0">${lsGet('fit.ocr')?'Ostatnio czytanie zdjęcia zostało przerwane. Jeśli to się powtórzy, wklej tekst z paragonu.':''}</p><p class="cap" style="padding-left:0">Paragon albo zrzut ekranu zamówienia. Zdjęcie zostaje w telefonie.<span id="prm"></span></p><details class="cap" style="padding-left:0"><summary>Jak skopiować tekst ze zdjęcia</summary>Otwórz zdjęcie paragonu w Zdjęciach, przytrzymaj palec na tekście, zaznacz całość i stuknij Kopiuj. Potem wróć tu i wklej.</details>`);
-    pobranie()},
+    pobranie();zPar(()=>{})}, // arkusz od razu, a jego część dochodzi w tle
+  parBack(){zPar(()=>A.parBack())},parPaste(){zPar(()=>A.parPaste())}, // gdy część już jest, stoją tu jej własne akcje
   parFoto(){aparat().then(()=>przygotuj()).catch(()=>{})}, // czytnik rusza od razu, zanim zdjęcie będzie gotowe
-  parBack(){if(par)parShow(0)},
-  async parPaste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}
-    if(!$('#prbox'))return;if(t&&await parRead(t))return;
-    $('#prbox').innerHTML=`<label for="prt">Wklej tutaj tekst z paragonu</label><textarea id="prt"></textarea><button class="btn wide" style="margin-top:8px" data-a="parGo">Czytaj</button>`;
-    $('#prst').textContent=t?'W skopiowanym tekście nie widzę produktów.':'';pisz($('#prt'))},
-  async parGo(){const t=$('#prt').value.trim();if(!t)return toast('Najpierw wklej tekst');if(!await parRead(t)&&$('#prst'))$('#prst').textContent='Nie widzę tu nazw produktów. Zaznacz na zdjęciu cały paragon i skopiuj jeszcze raz.'},
-  parOpen(d){const i=+d.i,o=par.open;par.open=o===i?-1:i;if(o>=0&&o!==i)parDraw(o);parDraw(i);gone()},
-  parSet(d){const l=par.L[+d.i];const bylo=parZost();l.c=+d.j;l.ruszone=1;drg();parDraw(+d.i);const el=$('#pr'+d.i);el.classList.add('teraz');
-    if(bylo&&!parZost()){const b=$('#parok');b.classList.remove('bum');b.offsetWidth;b.classList.add('bum')}},
-  parFind(d){const i=+d.i;par.y=$('#sheet').scrollTop;const n=par.L[i].n;A.add({m:addMeal});parItem={i};$('#sheet .top h2').textContent='Z paragonu: '+n;$('#sheet [data-a=newFood]').insertAdjacentHTML('afterend','<button data-a="parBack2">Wróć do paragonu</button>');onlyKod();flist();pisz($('#q'))},
-  parBack2(){parItem=null;parShow(par&&par.y||0)},
-  parPom(){par.pom=!par.pom;parShow();gone()},
-  async parAdd(){const was=par;if(!was||!parIle())return;try{await aparat()}catch(e){return} // paragon ze szkicu wraca, zanim ktoś otworzy „Skanuj”
-    if(par!==was)return;const b={...S.bought},m={...S.par},n=dodajKupione(par.L,par.d);persist();par=null;drg();A.add({m:addMeal});wpadaj($('#fl .card'),'.row');
-    toast('Dodano do kupionych: '+pl(n,'produkt','produkty','produktów'),()=>{S.bought=b;S.par=m;persist();par=was;parShow(0)})},
+  parFind(d){const i=+d.i;pg.par.y=$('#sheet').scrollTop;const n=pg.par.L[i].n;A.add({m:addMeal});parItem={i};$('#sheet .top h2').textContent='Z paragonu: '+n;$('#sheet [data-a=newFood]').insertAdjacentHTML('afterend','<button data-a="parBack2">Wróć do paragonu</button>');onlyKod();flist();pisz($('#q'))},
+  parBack2(){parItem=null;zPar(()=>PG.parShow(pg.par&&pg.par.y||0))}, // reszta przycisków paragonu jest w ui/paragon.js
   kupAll(){kupAll=1;flist()},
   kupDel(){const k=kid(pick.f.name),x=S.bought[k];if(!x)return;S.bought[k]={...x,off:1};put('bought',k);A.add({m:addMeal});toast('Usunięto z kupionych: '+x.name,()=>{S.bought[k]=x;put('bought',k);if($('#fl'))flist()})},
   /* Zakładka tylko przełącza pasek nad zakładkami i nigdy sama nie otwiera listy ani zapisu: stuknięta pierwszy raz pokazuje swój pasek, jeszcze raz go zwija. Listę otwiera dopiero przycisk w pasku albo „+” przy posiłku. */
@@ -1652,7 +1614,7 @@ const A={
   upCheckNow(){upCheck(true)},
   wipeAsk(){sheet('Usunąć wszystkie dane?',`<p class="cap" style="padding-left:0">Z tego urządzenia zniknie cały dziennik, treningi, plany i ustawienia${NATIVE?', także kopie dzienne z folderu Kopie':''}. Tego nie da się cofnąć.</p><p class="cap" style="padding-left:0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn" data-a="wipe">Usuń wszystko</button></div>`)},
   async wipe(){ // wszystko z tego urządzenia: stan (localStorage fit.v1 i IndexedDB), przerwa, potwierdzenie zastrzeżenia
-    restEnd=0;restLen=0;par=null;try{wake(false)}catch(e){}
+    restEnd=0;restLen=0;pg.par=null;try{wake(false)}catch(e){}
     await wipeAll(); // localStorage fit.*, IndexedDB, a w aplikacji natywnej pliki stanu i kopie dzienne
     setS(blank());cur=today();tab='dieta';close();render();tick();toast('Wszystkie dane usunięte z tego urządzenia')},
   lic(){sheet('Teksty licencji',`<div class="card">${LICS.map(([t],i)=>`<button class="row" data-a="licShow" data-i="${i}"><div>${esc(t)}</div></button>`).join('')}</div>`)},
@@ -1780,7 +1742,7 @@ document.addEventListener('change',e=>{if(e.target.id==='mpo')return mpZm(+e.tar
   else if(t.id==='hsf'){const f=t.files&&t.files[0];t.value='';if(f)f.arrayBuffer().then(hsPlik)}
   else if(t.id==='okf'){const f=t.files&&t.files[0];t.value='';if(f)okoFoto(f)}
   else if(t.id==='etf'||t.id==='etg'){const f=t.files&&t.files[0];t.value='';if(f)etyFoto(f)}
-  else if(t.id==='prf'){const f=t.files&&t.files[0];t.value='';if(f)parPhoto(f)}
+  else if(t.id==='prf'){const f=t.files&&t.files[0];t.value='';if(f)zPar(()=>PG.parPhoto(f))}
 });
 document.addEventListener('paste',e=>{const q=e.target,t=q.id==='zkq'&&(e.clipboardData?.getData('text/plain')||'').trim();if(t&&/\n/.test(t)){e.preventDefault();q.value=[q.value.trim(),...naRzeczy(t)].filter(Boolean).join(', ')}}); // lista wklejona z Notatek: pole ma jeden wiersz, więc rzeczy stają po przecinku
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){const mow=e.target.rows;if(mow)e.preventDefault();e.target.blur();if(!zd&&!mow)A.online()}else if(e.target.id==='code')A.codeGo();else if(e.target.id==='zkq')A.zkDop();else if(e.target.id==='tzq'||e.target.dataset.tz){e.preventDefault();e.target.blur()}else if(e.target.id==='kin')A.kcDod({},e.target);else if(e.target.closest('.zdg'))e.target.blur()}); // cały posiłek jest już rozpoznany: „Szukaj” na klawiaturze tylko ją chowa
@@ -1857,13 +1819,13 @@ let szT=0,szO=0;const szkicT=()=>{if(!szT&&!szO)szT=setTimeout(()=>{szT=0;szkicZ
 function szkicZ(){if(!booted)return;const e=$('#sheet :is(#q,textarea:is(#tzq,#zpt,#exn))'),t=e?e.value:'',n=$('#etn'),z=$('#sheet [data-a=exNoteSave]'),ew=$('#sheet [data-a=saveEW]')||$('#xn')&&exDo==='ewWpis',
   x=ew?PT.zmiana()&&{r:'ew',w:PT.E}:parItem||$('#sheet.par')?{r:'par'}:swapItem?0:n&&ety&&ety.wl&&(brud||!ety.id&&n.value.trim())?{r:'wl',w:{wl:1,id:ety.id,nm:n.value,rec:ety.rec},k:newCode}
     :t.trim()&&(e.id!=='exn'||t!==e.defaultValue)&&{r:e.id,t,mow:$('#sheet').className==='mow',n:e.id==='tzq'?tzN:null,s:trSel,e:z&&z.dataset.e};
-  if(x||par)lsSet('fit.szkic',JSON.stringify({...x,p:par,m:addMeal,d:cur,j:today(),at:Date.now()}));else if(lsGet('fit.szkic'))lsSet('fit.szkic','')}
+  if(x||pg.par)lsSet('fit.szkic',JSON.stringify({...x,p:pg.par,m:addMeal,d:cur,j:today(),at:Date.now()}));else if(lsGet('fit.szkic'))lsSet('fit.szkic','')}
 new MutationObserver(szkicT).observe($('#sheet'),{childList:true,subtree:true});document.addEventListener('input',()=>{szO=0;szkicT()});
 document.addEventListener('click',e=>{if(e.target.type==='file')szkicZ()},true); // aparat otwiera się nad Szlifem, a to wtedy najczęściej brakuje pamięci
 const szkicW=()=>{const s=lsGet('fit.szkic');if(!s)return 0;lsSet('fit.szkic','');try{return szkicP(JSON.parse(s),s)}catch(e){console.error(e);close();return 0}},szkicP=(x,s)=>{if(!(Date.now()-x.at<864e5))return 0;
-  szO=1;par=x.p||null;const k=x.r,w=active();if(!k||k==='exn'&&!(w&&w.ex[x.e])||k==='ew'&&!S.workouts[x.w.id]||k==='q'&&x.j!==today()&&haslo(x.t,x.mow))return 0;
+  szO=1;pg.par=x.p||null;const k=x.r,w=active();if(!k||k==='exn'&&!(w&&w.ex[x.e])||k==='ew'&&!S.workouts[x.w.id]||k==='q'&&x.j!==today()&&haslo(x.t,x.mow))return 0;
   addMeal=x.m;if(/^(q|wl|par)$/.test(k)){tab='dieta';cur=x.d;zNocy=+(cur!==today())}else{tab='trening';trSel=x.s}render(); // dzień szkicu: zdanie sprzed północy należy do tamtej kolacji
-  if(k==='par')parShow(0);else if(k==='wl'){newCode=x.k;ety=x.w;wlShow();wlPola();if(['p','f','c'].some(f=>ety.rec[f]!=null))$('#wlr').hidden=false;brud=1}
+  if(k==='par')zPar(()=>PG.parShow(0));else if(k==='wl'){newCode=x.k;ety=x.w;wlShow();wlPola();if(['p','f','c'].some(f=>ety.rec[f]!=null))$('#wlr').hidden=false;brud=1}
   else if(k==='ew')zPT(()=>{const w=S.workouts[x.w.id];PT.otworz(w,plW(w));PT.E.ex=x.w.ex;A.ewRys()});else if(k==='tzq')A.tzMow({...x.n,t:x.t});else if(k==='q'&&x.mow){Object.assign(mowP,{t:x.t,at:Date.now(),n:ileW()});A.mow({m:x.m,t:x.t})}
   else{k==='q'?A.add({m:x.m}):k==='zpt'?A.zpNew():A.exNote({e:x.e});const e=$('#'+k);e.value=x.t;if(k==='q')flist();else brud=1}
   if(document.activeElement)document.activeElement.blur();if(document.hidden)lsSet('fit.szkic',s);return 1};

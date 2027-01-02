@@ -138,8 +138,8 @@ if(!sw)await p.screenshot({path:'/tmp/kolo-'+scheme+'.png'});await ctx.close()}
 {const{ctx,p,I,K,otw,col,at}=await open(seed(0),false);
 await p.click('#nav [data-t=trening]');await p.click('[data-a=start][data-id]');await I('w',0,0).fill('50');await K(0,2).click();await I('r',0,2).click();
 ok(await at()==='0:2'&&await p.evaluate(()=>document.activeElement.dataset.f+document.activeElement.dataset.s)==='r2'&&!await p.locator('.wh,.whh').count(),'bez dotyku: kliknięcie w kafelek, a potem w pole, bez kół');
-await p.keyboard.type('7');ok(await col('r',0)==='5 5 7 7'&&await col('w',0)==='50 50 50 50','wpisywanie z klawiatury: przy pierwszym razie liczba idzie na następne serie');
-await p.keyboard.press('Backspace');await p.keyboard.press('Backspace');ok(await col('r',0)==='5 5  7','skasowanie liczby nie czyści następnych serii');await p.keyboard.type('12');ok(await col('r',0)==='5 5 12 12','skasowana i wpisana od nowa też idzie na następne');
+await p.keyboard.type('7');ok(await col('r',0)==='5 5 7 7'&&await col('w',0)==='50 50 50 50','wpisywanie z klawiatury: przy pierwszym razie liczba idzie na następne serie ('+await col('r',0)+')');
+await p.keyboard.press('Backspace');await p.keyboard.press('Backspace');ok(await col('r',0)==='5 5  7','skasowanie liczby nie czyści następnych serii ('+await col('r',0)+')');await p.keyboard.type('12');ok(await col('r',0)==='5 5 12 12','skasowana i wpisana od nowa też idzie na następne ('+await col('r',0)+')');
 await p.click('.exz[data-e="2"]');await p.click('[data-a=tick][data-e="2"][data-s="0"]');ok((await p.locator('#toast').textContent()).startsWith('Wpisz ciężar (0'),'bez kilogramów: „Wpisz ciężar”');await ctx.close()}
 ok(!errs.length,'brak błędów w konsoli '+errs.join(' | '));
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.log('CRASH '+e.message);process.exit(1)});

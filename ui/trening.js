@@ -3,7 +3,7 @@
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
 import {S,wsorted} from '../core/state.js?v=1.64.0';
 import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.64.0';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,jp,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.64.0';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,jp,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso,trwaPrz} from '../core/trening.js?v=1.64.0';
 import {label,prosto,setTxt} from '../core/plyty.js?v=1.64.0';
 import {albumOf,count} from './albumy.js?v=1.64.0';
 import {pas} from './pas.js?v=1.64.0';
@@ -35,7 +35,7 @@ const roz=(n,t)=>{const L=t.L;if(!L)return'Twój ciężar na start';if(t.jak)ret
   if(d>1e-6)return'+'+nb(kg(d)+' kg');if(d<-1e-6)return'−'+nb(kg(-d)+' kg');
   return t.r>L.r?'+'+nb((t.r-L.r)+' '+jp(n)):t.r<L.r?'−'+nb((L.r-t.r)+' '+jp(n)):''}; // ten sam cel co ostatnio nie potrzebuje opisu
 const ser=n=>pl(n,'seria','serie','serii'),cw=n=>pl(n,'ćwiczenie','ćwiczenia','ćwiczeń');
-const tasma=(x,now)=>{const zr=doneWk(x.name);return x.d===now&&!zr?'Dziś':zr?'Zrobiony w tym tygodniu':missed().some(m=>m.id===x.id)?'Do nadrobienia z '+WDG[x.d]:x.d!=null?((x.d-now+7)%7===1?'Jutro':WDL[x.d]):'Następny w kolejce'};
+const tasma=(x,now)=>{const zr=doneWk(x.name);return x.d===now&&!zr?'Dziś':zr?'Zrobiony w tym tygodniu':missed().some(m=>m.id===x.id)?'Do nadrobienia z '+WDG[x.d]:x.d!=null&&!(wkP(x)<(now+6)%7&&trwaPrz()&&x.id===domyslny())?((x.d-now+7)%7===1?'Jutro':WDL[x.d]):'Następny w kolejce'}; // po przerwie dzień, który minął, nie jest zaległy
 export const gryf=n=>BAR.test(n)&&!NOBAR.test(n),naGryf=e=>e.t&&e.t.w>=20&&BAR.test(e.name)&&!NOBAR.test(e.name);
 const swiezy=()=>!wsorted().some(w=>w.end&&!w.kind); // przed pierwszym treningiem wszystko jest pierwszy raz, więc pod ćwiczeniami nie ma o czym pisać
 const slowem=e=>{const m=/^\s*(\d+)\s*(?:[-–]\s*(\d+))?\s*$/.exec(e.reps),n=+e.sets||1;return m?`<i>${ser(n)} po</i>${m[1]}${m[2]?'–'+m[2]:''} <i>${jp(e.name)==='s'?'s':m[2]||m[1]!=='1'?'razy':'raz'}</i>`:esc(goalTxt(e.sets,e.reps))}; // „4 × 6–10” nic nie mówi komuś, kto idzie pierwszy raz

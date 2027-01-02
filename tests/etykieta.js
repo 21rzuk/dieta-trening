@@ -37,7 +37,7 @@ const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),ctx
 let baza=null;await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>baza?r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(baza)}):r.fulfill({status:404,body:''}));
 const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
 const nowa=async()=>{await p.goto(URL0);await p.evaluate(()=>{localStorage.clear();localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.v1',JSON.stringify({settings:{promo:0},days:{'2026-01-01':{id:'2026-01-01',items:[]}},savedAt:Date.now()}))});await p.reload();await p.waitForTimeout(500)};
-const S=()=>p.evaluate(()=>{const s=zapisane(),d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return{foods:Object.values(s.foods||{}),items:((s.days||{})[k]||{items:[]}).items}});
+const S=()=>p.evaluate(()=>{const s=globalThis.zapisane?zapisane():JSON.parse(localStorage['fit.v1']),d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return{foods:Object.values(s.foods||{}),items:((s.days||{})[k]||{items:[]}).items}});
 const tap=async s=>{await posilek(p,s);await p.waitForTimeout(320);await p.locator(s).first().tap()},val=async()=>(await Promise.all(['ek','ep','ef','ec'].map(i=>p.inputValue('#'+i)))).join(' '),foto=(id,f)=>p.setInputFiles(id,f),czekaj=()=>p.waitForSelector('#eta',{timeout:60000});
 await nowa();
 // własny produkt: nazwa z pola „Szukaj”, zdjęcie, jedno „Dodaj”

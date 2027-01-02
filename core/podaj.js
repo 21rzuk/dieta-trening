@@ -31,7 +31,7 @@ export const jestPodaj=s=>JEST.test(String(s||''));
 export const slad=s=>{const m=JEST.exec(String(s||''));if(!m)return'';let h=0;for(const c of m[2])h=h*31+c.charCodeAt(0)|0;return(h>>>0).toString(36)}; // żeby nie pytać drugi raz o to samo
 const tx=(s,n)=>typeof s==='string'?s.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g,' ').replace(/\s+/g,' ').trim().slice(0,n):'';
 const li=(x,a,b)=>typeof x==='number'&&x>=a&&x<=b?x:null;
-const POWT=/^[\p{L}\d\s\-–+./]{1,12}$/u;
+const POWT=/^[A-Za-zÀ-ÖØ-ỹ\d\s\-–+./]{1,12}$/u;
 const dz={
   0:a=>{const dni=a.slice(1,15).map(d=>{if(!Array.isArray(d))return;const name=tx(d[0],60),w=li(d[1],0,6),ex=d.slice(2,42).map(e=>{if(!Array.isArray(e))return;const n=tx(zNr(e[0]),80),s=li(e[1],1,30),p=tx(e[2],12);return n&&s&&{name:n,sets:Math.round(s),reps:POWT.test(p)?p:'10'}}).filter(Boolean);
       return name&&ex.length&&{name,...(w===null?{}:{d:Math.round(w)}),ex}}).filter(Boolean);return dni.length&&{t:'plan',dni}},

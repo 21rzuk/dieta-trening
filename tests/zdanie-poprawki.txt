@@ -889,3 +889,7 @@ krem z dyni i grzanki|^krem z dyni 250 450; ^(grzank|chleb) 10 80
 torebka ryżu|^ryz bialy suchy 100 100
 pół torebki ryżu z kurczakiem|^ryz bialy suchy 50 50; ^piers z kurcz 100 200
 2 woreczki kaszy gryczanej|^kasza gryczana sucha 200 200
+miseczka zupki i chleb|^zupa 200 350; ^chleb 30 80
+zupka, kotlet|^zupa 300 450; ^kotlet 80 200
+zupka z torebki|^zupka chinska 50 90
+miska zupki chińskiej|^zupka chinska 50 90

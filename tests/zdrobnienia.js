@@ -4,9 +4,8 @@ const fs=require('fs'),path=require('path');let fails=0;const ok=(c,m)=>{console
 globalThis.localStorage={getItem(){return null},setItem(){}};
 (async()=>{
 const R=path.join(__dirname,'..'),V='?v='+(fs.readFileSync(path.join(R,'ui/app.js'),'utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V),v=process.argv.includes('-v');
-const{zdanie,dzienZ,kandydaci,zdrob}=await I('zdanie.js'),{BASE,unitsOf}=await I('foods.js'),{nz}=await I('util.js'),{szukaj}=await I('szukaj.js'),St=await I('state.js'),L=[];
+const{zdanie,dzienZ,kandydaci,zdrob}=await I('zdanie.js'),{BASE,unitsOf}=await I('foods.js'),{nz}=await I('util.js'),{szukaj}=await I('szukaj.js'),St=await I('state.js'),L=(await import('../tools/baza.mjs')).baza();
 St.setS({settings:{},days:{},foods:{},favs:{},workouts:{},routines:{},bought:{}});
-for(const l of fs.readFileSync(path.join(R,'produkty.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length>5)L.push({code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:''))})}
 const K=kandydaci(BASE,unitsOf),go=(q,L)=>szukaj(q,{moje:[],BASE,L}).L.map(f=>nz(f.name));let n=0,wZ=0,wS=0,wD=0;
 for(const l of fs.readFileSync(path.join(__dirname,'zdrobnienia.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;const k=l.indexOf('|'),q=l.slice(0,k),re=new RegExp(l.slice(k+1));n++;
   const r=zdanie(`banan i ${q}`,K),x=r[1],a=!!x&&!x.brak&&re.test(nz(x.name)),s=go(q),b=re.test(s[0]||''),d=go(q,L).slice(0,3).some(x=>re.test(x));wZ+=a;wS+=b;wD+=d;

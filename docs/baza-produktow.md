@@ -73,6 +73,6 @@ Na końcu `produkty.txt` jest 228 pozycji z 29 gru 2026: nowe polskie wpisy i zn
 
 Na początku `produkty.txt` są produkty z piekarni i sieci z gotowym jedzeniem (np. „Pizza salami (Lubaszka)”), bez kodu kreskowego. Nie pochodzą z Open Food Facts: wartości i wagi są przepisane ze stron tych firm do `tools/miejsca.txt` (z adresem i datą odczytu). Po każdym odświeżeniu pliku, na samym końcu, trzeba je dołożyć: `python3 tools/miejsca.py produkty.txt --zapisz`. Skrypt sprawdza też, czy kalorie zgadzają się z makro.
 
-Po podmianie pliku trzeba zmienić `DBV` w `core/foods.js`, żeby telefony pobrały nową wersję.
+Po każdej zmianie `produkty.txt` trzeba puścić `node tools/baza.mjs`, który układa z niego `baza.txt` (to ten plik pobiera telefon), i zmienić `DBV` w `core/foods.js`, żeby telefony pobrały nową wersję. Zapomniany krok wychodzi w `tests/spis.js`.
 
 Produkty spoza tej bazy można znaleźć online w Open Food Facts. Odczyt po kodzie kreskowym jest otwarty i sprawdzony na żywej bazie. Wyszukiwanie po nazwie działa na opublikowanej stronie, ale serwer potrafi odmówić go anonimowym klientom z niektórych sieci i wtedy aplikacja mówi o tym wprost. Każdy produkt dodany z bazy online zostaje w telefonie.

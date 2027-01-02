@@ -3,9 +3,10 @@
    moje: kupione, ulubione, własne i ostatnio jedzone, już w swojej kolejności. BASE: lista podstawowa. L: duża baza (n = nazwa bez ogonków z polskimi słowami).
    Słowo pasuje dosłownie (kawałek nazwy) albo odmienione: „mleka”, „kanapkę z szynką”. Najpierw to, czym produkt JEST (słowo na początku nazwy),
    potem to, co ma w środku: „ser” to ser żółty, nie serek i nie bułka z serem. */
-import {nz,nzCaly} from './util.js?v=1.65.0';
+import {nz} from './util.js?v=1.65.0';
 import {near,typoAlts,vocab} from './foods.js?v=1.65.0';
 import {stem,zdrob} from './zdanie.js?v=1.65.0';
+import {Nazwy,numery} from './baza.js?v=1.65.0';
 
 const MALE=/^(z|ze|w|we|na|do|i)$/,klucz=q=>q.split(/\s+/).filter(w=>w&&!MALE.test(w)).map(w=>stem(/^0([.,]0+)?%?$/.test(w)?'zero':w)).join(' '); // „piwo 0,0%” to „piwo zero”
 /* Jak się mówi, a jak jest w bazie. Całe zapytanie po rdzeniach słów, więc odmiana nie szkodzi. Po prawej początek nazwy, która ma być pierwsza. */
@@ -19,37 +20,17 @@ const MOWA=Object.fromEntries(Object.entries({'mieso z rosolu':'kurczak (mieso b
   'szampan':'prosecco','piwo zero':'piwo bezalkoholowe','piwo free':'piwo bezalkoholowe','wino zero':'wino bezalkoholowe',...Object.fromEntries('piccolo,szampan dla dzieci,szampan zero,prosecco bezalkoholowe,prosecco bez alkoholu,prosecco zero,wino musujace bezalkoholowe'.split(',').map(x=>[x,'szampan bezalkoholowy'])),'strucla':'makowiec','strucla z makiem':'makowiec','strucla makowa':'makowiec','ciasto z makiem':'makowiec','czekoladki':'cukierki w czekoladzie','praliny':'cukierki w czekoladzie','grzaniec':'grzane wino','szuba':'salatka sledziowa','sledz pod szuba':'salatka sledziowa','sledz pod pierzynka':'salatka sledziowa','makielki':'kluski z makiem','makowki':'kluski z makiem','kulebiak':'paszteciki z kapusta','galareta':'nozki wieprzowe gotowane','galareta z kurczaka':'tymbaliki','galaretka z kurczaka':'tymbaliki','galaretka drobiowa':'tymbaliki','kurczak w galarecie':'tymbaliki','ryba w galarecie':'karp w galarecie','bakalie':'mieszanka studencka','nalewka':'wodka smakowa','rolada slaska':'zrazy wolowe','kapusta wigilijna':'kapusta z grzybami','kompot wigilijny':'kompot z suszu','kompot z suszonych owocow':'kompot z suszu','strudel z jablkami':'strudel jablkowy','udko z kaczki':'udko kacze pieczone','noga z kaczki':'udko kacze pieczone','dorsz smazony':'ryba smazona w panierce','smazony dorsz':'ryba smazona w panierce','ocet':'ocet spirytusowy','chinczyk':'kurczak po chinsku','kremowka':'napoleonka','moussaka':'musaka','frappe':'kawa mrozona latte','placek po cygansku':'placek po wegiersku','platki z mlekiem':'owsianka na mleku','aperol':'aperol spritz','tarta owocowa':'tarta z owocami','tarta z truskawkami':'tarta z owocami','tarta z malinami':'tarta z owocami','ciasto drozdzowe':'drozdzowka z kruszonka','ciasto drozdzowe z kruszonka':'drozdzowka z kruszonka','placek drozdzowy':'drozdzowka z kruszonka','bulka z jagodami':'jagodzianka','oponki':'oponki serowe','owoce':'owoce mieszane','risotto z pieczarkami':'risotto z grzybami','penne z pesto':'makaron z pesto','spaghetti z pesto':'makaron z pesto','makaron z zielonym pesto':'makaron z pesto','taco':'tacos z wolowina','dahl':'dal z soczewicy','jagodzianki':'jagodzianka','obwarzanek krakowski':'obwarzanek',
   'borowki lesne':'borowki','ziemniaki puree':'puree','puree z ziemniakow':'puree','galat':'nozki wieprzowe gotowane','zupka z torebki':'zupka chinska','palki pieczone':'podudzie z kurczaka ze skora pieczone','pieczone palki':'podudzie z kurczaka ze skora pieczone','filet z ryby':'ryba pieczona','ryba gotowana':'ryba pieczona','salatka z kapusty pekinskiej':'surowka z kapusty pekinskiej','kurczak z pieczarkami':'kurczak w sosie pieczarkowym','kurczak w smietanie':'kurczak w sosie smietanowym','udka pieczone':'udko z kurczaka ze skora','pieczone udka':'udko z kurczaka ze skora','barszcz bialy':'zurek','bialy barszcz':'zurek','zupka':'zupa','zupki':'zupa','buraki na cieplo':'buraczki zasmazane','buraczki na cieplo':'buraczki zasmazane','nalesniki z twarogiem':'nalesniki z serem','nalesniki z bialym serem':'nalesniki z serem','mlode ziemniaki':'ziemniaki','zupa porowa':'zupa porowa','zupa z pora':'zupa porowa','pieczarkowa':'zupa pieczarkowa','zupa krem z pieczarek':'krem z pieczarek','ziemniaki z piekarnika':'ziemniaki opiekane','jajecznica na oleju':'jajecznica','dorsz w panierce':'ryba smazona w panierce','ryba w panierce':'ryba smazona w panierce','ryba w sosie':'dorsz w sosie','ryba w sosie smietanowym':'dorsz w sosie','jajka z majonezem':'jajka w majonezie','jajko w majonezie':'jajka w majonezie','jajko z majonezem':'jajka w majonezie','duszona karkowka':'karkowka w sosie','zeberka duszone':'zeberka w sosie','surowka z kapusty':'surowka z bialej kapusty','mizeria z ogorkow':'mizeria','salatka z ogorkow':'salatka z ogorka','nocna owsianka':'owsianka nocna','owsianka bialkowa':'owsianka proteinowa','kasza jaglana na mleku':'jaglanka','cukinia z patelni':'cukinia smazona','warzywa z piekarnika':'warzywa pieczone','warzywa z grilla':'warzywa grillowane','grillowane warzywa':'warzywa grillowane','pieczone warzywa':'warzywa pieczone','gotowane warzywa':'warzywa gotowane','warzywa na parze':'warzywa gotowane','kotlety z indyka':'kotlet z indyka','kotlety drobiowe':'kotlet drobiowy','placki z bananow':'placki bananowe','placuszki bananowe':'placki bananowe','placki z twarogu':'placki twarogowe','placuszki twarogowe':'placki twarogowe','makaron z miesem':'makaron z miesem mielonym','zapiekanka makaronowa':'zapiekanka makaronowa','rogalik':'rogalik z dzemem','rogal z dzemem':'rogalik z dzemem','galka lodow':'lody smietankowe','ziemniaki ze smietana':'ziemniaki zapiekane'}).map(([a,b])=>[klucz(a),b]));
 
-/* Spis nazw jednej listy to jeden długi napis, nazwa pod nazwą, który przeglądarka przeszukuje w ułamku milisekundy. Nic nie układa się z góry: rozkładanie 38 tysięcy nazw na słowa
-   zatrzymywało pierwsze podyktowane słowo na pół sekundy (docs/start.md). Czytają się tylko nazwy ze słowami podobnymi do szukanego, i to raz.
-   gdzie: słowo -> numery pozycji, w których stoi samo (bez cyfry, przecinka i % obok). Test: tests/spis.js, wynik ten sam, co przy czytaniu słowo po słowie. */
-const spisy=new WeakMap,lit=c=>c>96&&c<123,znak=c=>lit(c)||c>47&&c<58||c===44||c===37;
-export function nowySpis(N){const J='\n'+N.join('\n')+'\n',P=new Uint32Array(N.length+1),gdzie=new Map,pam=new Map,pocz=new Map,sa=new Map;let o=1;for(let i=0;i<N.length;i++){P[i]=o;o+=N[i].length+1}P[N.length]=o;
-  // wszystkie słowa (od 3 liter), które mają w sobie kawałek s, a gdy od: które się od niego zaczynają
-  const zbierz=(s,od)=>{const m=new Map;let i=0;for(let p=J.indexOf(s);p>=0;){let a=p,b=p+s.length;if(od){if(lit(J.charCodeAt(p-1))){p=J.indexOf(s,p+1);continue}}else while(lit(J.charCodeAt(a-1)))a--;while(lit(J.charCodeAt(b)))b++;
-      if(b-a>2){const w=J.slice(a,b);let L=m.get(w);if(!L)m.set(w,L=[]);if(!znak(J.charCodeAt(a-1))&&!znak(J.charCodeAt(b))){while(P[i+1]<=a)i++;if(L[L.length-1]!==i)L.push(i)}}p=J.indexOf(s,b)}
-    for(const[w,L]of m)gdzie.set(w,L);return[...m.keys()]};
-  const samo=w=>{if(!gdzie.has(w)){gdzie.set(w,[]);if(/^[a-z]{3,}$/.test(w))zbierz(w,1)}return gdzie.get(w)};
-  return{N,ma(w,odm){const k=w+' '+[...odm].join(' ');let b=pam.get(k);if(b)pam.delete(k);else{b=new Uint8Array(N.length);for(let p=J.indexOf(w),i=0;p>=0;p=J.indexOf(w,P[i+1]-1)){while(P[i+1]<=p)i++;b[i]=1}for(const x of odm)for(const i of samo(x))b[i]=1;
-      if(pam.size>99)pam.delete(pam.keys().next().value)}pam.set(k,b);return b},
-    formy(w){const d=w.slice(0,2);let F=pocz.get(d);if(!F){pocz.set(d,F=new Map);for(const x of zbierz(d,1)){const s=stem(x),a=F.get(s);if(a)a.push(x);else F.set(s,[x])}}return F.get(stem(w))||[]}, // słowa o tym samym rdzeniu i dwóch pierwszych literach
-    jest(w){let x=sa.get(w);if(x===undefined){x=false;if(/^[a-z]+$/.test(w))for(let p=J.indexOf(w);p>=0&&!x;p=J.indexOf(w,p+1))x=!lit(J.charCodeAt(p-1))&&!lit(J.charCodeAt(p+w.length));sa.set(w,x)}return x}, // stoi w którejś nazwie całe
-    // Skąd typoAlts bierze słowa o jedną pomyłkę dalej: pomyłka jest w drugiej połowie, więc zgadza się początek, albo w pierwszej, więc zgadza się koniec, albo to dwie zamienione litery na środku.
-    bliskie(w){if(w.length<4||!/^[a-z]+$/.test(w))return[];const h=w.length>>1;return[...zbierz(w.slice(0,h),1),...zbierz(w.slice(h)),...zbierz(w.slice(0,h-1)+w[h]+w[h-1],1)]}}}
-function spis(T,nazwa){let s=spisy.get(T);if(!s)spisy.set(T,s=nowySpis(T.map(nazwa)));return s}
-const spisB=BASE=>spis(BASE,f=>nz(f.name)),spisL=L=>spis(L,f=>f.n),BEZ=new Set;
-export const slowoZ=(L,w)=>spisL(L).jest(w); // czy słowo bez ogonków stoi całe w nazwie z dużej bazy
-export function* spisTlo(BASE,L){spisB(BASE);yield;zwykle('jajko',BASE);yield;if(L)spisL(L);yield} // w tle po otwarciu „Dodaj”, w krokach po kilka milisekund
-/* produkty.txt w kawałkach. Ogonki znikają z całego kawałka naraz, trzy razy szybciej niż nazwa po nazwie. n: nazwa z polskimi słowami, nb: sama nazwa, gdy są też słowa */
-export function* czytajBaze(t){const L=[],C=new Map;
-  for(let i=0;i<t.length;){let j=t.indexOf('\n',i+6e4);if(j<0)j=t.length;const z=t.slice(i,j),A=z.split('\n'),N=nzCaly(z).split('\n');
-    for(let k=0;k<A.length;k++){const l=A[k];if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length<6)continue;const b=N[k].split('|'),o={code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:b[1]+(a[7]?' '+b[7]:''),...(a[7]?{nb:b[1]}:{}),...(a[8]?{firma:b[1].slice(b[1].lastIndexOf('('))+' '+a[7],cala:+a[8]}:{}),src:''};L.push(o);if(o.code)C.set(o.code,o)}
-    i=j+1;yield}
-  return{L,C}}
+/* Nazwy listy podstawowej; duża baza ma swój spis słów (core/baza.js). zbiorB: które pozycje mają słowo w, odmB: albo całe słowo z odm, po bicie na pozycję */
+const spisy=new WeakMap,spisB=B=>{let s=spisy.get(B);if(!s)spisy.set(B,s=new Nazwy(B));return s},
+  zbiorB=(S,w)=>{const b=new Uint32Array(Math.ceil(S.N.length/32));S.gdzie(w,k=>{b[k>>5]|=1<<k});return b},
+  odmB=(S,b,odm)=>{b=b.slice();for(const x of odm)S.gdzie(x,k=>{b[k>>5]|=1<<k},1);return b},
+  wspolne=(W,ile,f)=>{let A=null;for(const i of W.map((w,i)=>i).sort((a,b)=>W[b].length-W[a].length)){const z=f(W[i],i);if(A){let c=0;for(let j=0;j<ile;j++)c|=A[j]&=z[j];if(!c)break}else A=z}return A}; // pozycje, które mają wszystkie słowa; od najdłuższego, bo po nim najprędzej nic nie zostaje
+export function* spisTlo(BASE){spisB(BASE);yield;podst(BASE);yield} // w tle po otwarciu „Dodaj”
 
 const glowy=new WeakMap; // produkt -> słowa nazwy bez marki
 const slowa=f=>{let x=glowy.get(f);if(!x){const n=(f.n||nz(f.name)).replace(/\([^)]*\)?/g,' ');x=n.split(/[^a-z0-9,%]+/).filter(Boolean);glowy.set(f,x)}return x};
 /* „pepsi”, „lion”, „knoppers”: sama marka to zwykła odmiana, a nie „Pepsi Max Soda Mix”. Nazwa bez nawiasu, wielkości opakowania i słowa „classic”; z kilku takich odpada ta o kaloriach daleko od reszty (Pepsi z 2 kcal to pewnie zero). */
-const ROZM=/\([^)]*\)?|(^| )\d+([.,]\d+)? ?(x|szt|er|st|g|gr|kg|ml|cl|l)?(?![a-z0-9%.,])|\b(puszka|butelka|classic|klasyczn[a-z]*|original|oryginaln[a-z]*)\b/g,sama=n=>{const x=nz(n).replace(ROZM,' ');return/(?![a-z])\p{L}|%/u.test(x)?'':x.replace(/[^a-z0-9]+/g,' ').trim()},mediana=l=>l.sort((a,b)=>a-b)[l.length>>1];
+export const ROZM=/\([^)]*\)?|(^| )\d+([.,]\d+)? ?(x|szt|er|st|g|gr|kg|ml|cl|l)?(?![a-z0-9%.,])|\b(puszka|butelka|classic|klasyczn[a-z]*|original|oryginaln[a-z]*)\b/g,sama=n=>{const x=nz(n).replace(ROZM,' ');return/(?![a-z])\p{L}|%/u.test(x)?'':x.replace(/[^a-z0-9]+/g,' ').trim()},mediana=l=>l.sort((a,b)=>a-b)[l.length>>1];
 const listy=new WeakMap; // lista -> słowo z literówką -> o które mogło chodzić; sl: własne produkty, z którymi to policzono
 
 /* „filet wędzony z kurczaka 50 g”, „sprite 0,5 l”, „serek 200”: jedna ilość przy nazwie. {t: nazwa bez ilości, g: gramy}; wiersze listy mówią wtedy i dodają tyle, ile padło.
@@ -76,18 +57,20 @@ function szukajD(raw,o){const w=szukajW(raw,o),W=nz(raw).trim().split(/\s+/).fil
 
 /* „kotlecik z ziemniaczkami”, „kawka”, „zupka pomidorowa”: gdy nic nie jest pewne, zdrobnienie zamienia się na zwykłe słowo z listy podstawowej.
    Najpierw tylko słowa, których na niej nie ma („Soczek Kubuś” z dużej bazy nie przeszkadza), potem także te z środka nazw („ptasie mleczko”). */
-let podst=null,podstB=null; // rdzeń -> [słowo z listy podstawowej, czy zaczyna nazwę]
-const zwykle=(raw,B)=>{if(podstB!==B){podstB=B;podst=new Map;for(const f of B)nz(f.name).split(/[^a-z]+/).forEach((w,i)=>{if(w.length<3)return;const s=stem(w),x=podst.get(s);if(!x||!i&&!x[1]||!i===x[1]&&w.length<x[0].length)podst.set(s,[w,!i])})}
-  const W=nz(raw).trim().split(/\s+/),Z=W.map(w=>{if(w.length<4||!/^[a-z]+$/.test(w))return'';return(zdrob(w).map(z=>podst.get(z)).find(x=>x?.[1])||[''])[0]}),
-    x=W.join(' ');return[...new Set([W.map((w,i)=>podst.has(stem(w))?w:Z[i]||w).join(' '),W.map((w,i)=>Z[i]||w).join(' ')])].filter(q=>q!==x)};
+const podstP=new WeakMap,podst=B=>{let P=podstP.get(B);if(!P){podstP.set(B,P=new Map); // rdzeń -> [słowo z listy podstawowej, czy zaczyna nazwę]; najpierw słowa z początku nazw, z nich najkrótsze
+  for(const t of new Set(spisB(B).J.match(/\n?[a-z]+/g))){const p=t[0]==='\n',w=p?t.slice(1):t;if(w.length<3)continue;const s=stem(w),x=P.get(s);if(!x||p&&!x[1]||p===x[1]&&w.length<x[0].length)P.set(s,[w,p])}}return P};
+const zwykle=(raw,B)=>{
+  const W=nz(raw).trim().split(/\s+/),Z=W.map(w=>{const z=w.length<4||!/^[a-z]+$/.test(w)?[]:zdrob(w);return z.length?(z.map(z=>podst(B).get(z)).find(x=>x?.[1])||[''])[0]:''});if(!Z.some(Boolean))return[];const
+    x=W.join(' ');return[...new Set([W.map((w,i)=>podst(B).has(stem(w))?w:Z[i]||w).join(' '),W.map((w,i)=>Z[i]||w).join(' ')])].filter(q=>q!==x)};
 /* Jak ktoś pisze ze słuchu albo po swojemu. Zamienia się pojedyncze słowo, więc działa też w środku: „pica z szynką”, „frytki z maka”. */
 const PISZE=Object.fromEntries('raffaello:rafaello lycha:whisky mielny:mielony sznytka:kanapka sznytki:kanapka tortila:tortilla tortile:tortilla tortili:tortilla pica:pizza pice:pizza pizze:pizza picca:pizza pizzy:pizza lazanja:lasagne lazania:lasagne lazanie:lasagne lazani:lasagne lasania:lasagne lasanie:lasagne kokakola:cola kokakole:cola cocacola:cola cocacole:cola czisburger:cheeseburger czizburger:cheeseburger cisburger:cheeseburger czisburgera:cheeseburger kapucha:kapusta kapuche:kapusta kapuchy:kapusta snikers:snickers snikersa:snickers snickersa:snickers twiks:twix twiksa:twix sprajt:sprite sprajta:sprite mekdonald:mcdonald makdonald:mcdonald filadelfia:philadelphia filadelfie:philadelphia brauni:brownie brałni:brownie krosant:croissant kruasant:croissant kroasant:croissant krosanty:croissant hamburgery:hamburger majo:majonez pomidorki:pomidory jajo:jajko jaja:jajka jajco:jajko mlekko:mleko fileta:filet kebsa:kebab kebs:kebab kebaba:kebab kapuczino:cappuccino ekspreso:espresso expresso:espresso czedar:cheddar mocarela:mozzarella mocarella:mozzarella mozarela:mozzarella mozarella:mozzarella ruccola:rukola spagetti:spaghetti spageti:spaghetti szpageti:spaghetti spagetii:spaghetti nugetsy:nuggetsy nagetsy:nuggetsy kiwii:kiwi muslii:musli grapefruit:grejpfrut grapefruity:grejpfrut grapefruita:grejpfrut'.split(' ').map(x=>x.split(':').map(nz)).filter(([a,b])=>a!==b));
 const pisze=raw=>{const n=nz(raw).trim(),x=n.replace(/ (z|ze) (piekarnika|pieca)$/,' pieczony').replace(/ (z|ze) (patelni|patelnia)$/,' smazony').split(/\s+/).map(w=>Object.hasOwn(PISZE,w)?PISZE[w]:w).join(' ');return x===n?'':x};
 /* „tortila”, „bananay”: słowa nie ma na liście podstawowej, w dużej bazie trafia w kilka przypadkowych nazw, a o jedną literę obok jest zwykłe słowo. Wtedy przodem zwykłe. */
-const obok=(raw,B)=>{zwykle(raw,B);const W=nz(raw).trim().split(/\s+/);let zm=0;const x=W.map(w=>{if(w.length<5||!/^[a-z]+$/.test(w))return w;const s=stem(w);if(podst.has(s)||zdrob(w).some(z=>podst.has(z)))return w;let n=0,t='';for(const[k,[v]]of podst)if(k.length>3&&Math.abs(k.length-s.length)<2&&k[0]===s[0]&&near(s,k)===2){n++;t=v}if(n!==1)return w;zm=1;return t});return zm?x.join(' '):''};
+const obok=(raw,B)=>{const P=podst(B),W=nz(raw).trim().split(/\s+/);let zm=0;const x=W.map(w=>{if(w.length<5||!/^[a-z]+$/.test(w))return w;const s=stem(w);if(P.has(s)||zdrob(w).some(z=>P.has(z)))return w;let n=0,t='';for(const[k,[v]]of P)if(k.length>3&&Math.abs(k.length-s.length)<2&&k[0]===s[0]&&near(s,k)===2){n++;t=v}if(n!==1)return w;zm=1;return t});return zm?x.join(' '):''};
 /* „fanta bez cukru”, „red bull bez cukru”: w bazie to „zero”, „sugarfree” albo „light”, a bez tego przodem stał napój z cukrem. */
 const BEZC=/\b(bez cukr(u|ow)|bezcukrow\w*|sugar ?free|zero cukru|zero sugar)\b/,ZEROW=/\b(zero|light|diet|max|ultra)\b|bez cukr|sugar ?free|no sugar/;
-export function szukaj(raw,o){const n=nz(raw).trim(),x=BEZC.exec(n);if(!x||!x.index)return szukajP(raw,o);
+export function szukaj(raw,o){o={...o,zn:new Map};const n=nz(raw).trim(),x=BEZC.exec(n); // zn: zestawy znalezione w tym szukaniu; próbuje ono kilku wariantów z tych samych słów
+  if(!x||!x.index)return szukajP(raw,o);
   const a=szukajP(raw,o),W=n.replace(BEZC,' ').split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^\d/.test(w)),ok=f=>{const m=' '+nz(f.name).replace(/[^a-z0-9]+/g,' ');return ZEROW.test(m)&&W.every(w=>m.includes(' '+w.slice(0,6)))},A=a.L.filter(ok),Z=[];let s=a.s;
   for(const w of['zero','sugarfree','sugar free','light']){const b=szukajP(n.replace(BEZC,w),{...o,dosl:1}),y=b.L.filter(ok);if(y.length)s=Math.min(s,b.s);Z.push(...y)}
   const R=a.s<33?[...A,...Z]:[...Z,...A];return R.length?{L:[...new Set([...R,...a.typo?[]:a.L])].slice(0,o.ile||60),typo:false,s}:a}
@@ -100,34 +83,56 @@ function szukajZ(raw,o){const Q=zwykle(raw,o.BASE);if(!Q.length)return szukajD(r
   let b=null;for(const q of Q){const y=szukajD(q,d);if(y.L.length&&y.s<(b||w).s||y.L.length&&!(b||w).L.length)b=y}
   return b?{L:[...new Set([...b.L.slice(0,3),...(w.s<33?w.L:[]),...b.L])].slice(0,o.ile||60),typo:false,s:b.s}:szukajD(raw,o)}
 
-function szukajW(raw,{moje=[],BASE,L=null,ile=60,dosl=0}){
-  const q=nz(raw).replace(/:(?= |$)/g,'').trim().replace(/\bkeczup/,'ketchup').replace(/\b[ck]app?uc+h?ino\b/,'cappuccino').replace(/^kaw[aey] (?=cappuccino|flat ?white|espresso)/,'').replace(/\b(mc) (?!d)/,'$1').replace(/\b(7 up|7 days|4 move|3 bit)/,x=>x.replace(' ','')),all=q.split(/\s+/).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
+const raz=(zn,k,f)=>{let x=zn.get(k);if(!x)zn.set(k,x=f());return x};
+function szukajW(raw,{moje=[],BASE,L=null,ile=60,dosl=0,zn}){
+  // „curry (przyp”, „sushi -”, „mac & cheese”: znak obok słowa nic nie znaczy, a w środku zostaje („coca-cola”, „m&m”)
+  const q=nz(raw).replace(/:(?= |$)/g,'').trim().replace(/\bkeczup/,'ketchup').replace(/\b[ck]app?uc+h?ino\b/,'cappuccino').replace(/^kaw[aey] (?=cappuccino|flat ?white|espresso)/,'').replace(/\b(mc) (?!d)/,'$1').replace(/\b(7 up|7 days|4 move|3 bit)/,x=>x.replace(' ','')),all=q.split(/\s+/).map(w=>w.replace(/^[^\p{L}\p{N}%]+|[^\p{L}\p{N}%]+$/gu,'')).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
   // inne formy tego samego słowa; krótkich i liczb nie odmieniamy
-  const inne=ws.map(w=>w.length<3||!/^[a-z]+$/.test(w)?[]:[...new Set([...spisB(BASE).formy(w),...(L?spisL(L).formy(w):[])])].filter(x=>!x.startsWith(w))); // „pepsi” to nie „cola”, choć w zdaniu o posiłku tak
-  const r=przejdz(q,ws,inne,moje,BASE,L,MOWA[klucz(q)]||'',ile),wez=l=>l.map(x=>x[2]);if(r.length&&r[0][0]<33||dosl)return{L:wez(r),typo:false,s:r[0]?.[0]};
+  const inne=ws.map(w=>w.length<3||!/^[a-z]+$/.test(w)?[]:[...new Set([...spisB(BASE).formy(w),...(L?L.slowa.formy(w):[])])].filter(x=>!x.startsWith(w))); // „pepsi” to nie „cola”, choć w zdaniu o posiłku tak
+  const r=przejdz(q,ws,inne,moje,BASE,L,MOWA[klucz(q)]||'',ile,zn),wez=l=>l.map(x=>x[2]);if(r.length&&r[0][0]<33||dosl)return{L:wez(r),typo:false,s:r[0]?.[0]};
   // nic albo słowo tylko w środku cudzych nazw („ryrz”): słowa bez trafień zamieniamy na podobne, a gdy to nie pomoże, wszystkie
   const moich=moje.map(f=>nz(f.name)),slo=vocab(moich),sl=slo.join(' ');let R=listy.get(L||BASE);if(!R||R.sl!==sl)listy.set(L||BASE,R={sl,pod:new Map});
-  const zna=ws.map((w,i)=>inne[i].length>0||moich.some(n=>n.includes(w))||spisB(BASE).ma(w,BEZ).includes(1)||!!L&&spisL(L).ma(w,BEZ).includes(1)),
-    pod=ws.map(w=>{let a=R.pod.get(w);if(!a)R.pod.set(w,a=typoAlts(w,new Set([...slo,...spisB(BASE).bliskie(w),...(L?spisL(L).bliskie(w):[])])));return a});
+  const zna=ws.map((w,i)=>inne[i].length>0||moich.some(n=>n.includes(w))||spisB(BASE).ma(w)||!!L&&L.ma(w)),
+    pod=ws.map(w=>{let a=R.pod.get(w);if(!a)R.pod.set(w,a=typoAlts(w,new Set([...slo,...spisB(BASE).bliskie(w),...(L?L.slowa.bliskie(w):[])])));return a});
   if(!pod.some(a=>a.length))return{L:wez(r),typo:false};
-  for(const luz of[0,1]){const t=przejdz(q,ws,ws.map((w,i)=>zna[i]&&!luz?inne[i]:[...inne[i],...pod[i]]),moje,BASE,L,'',ile);if(r.length?t.length&&t[0][0]<33:t.length)return{L:[...new Set([...wez(t).slice(0,r.length?5:ile),...wez(r)])].slice(0,ile),typo:!r.length}}
+  for(const luz of[0,1]){const t=przejdz(q,ws,ws.map((w,i)=>zna[i]&&!luz?inne[i]:[...inne[i],...pod[i]]),moje,BASE,L,'',ile,zn);if(r.length?t.length&&t[0][0]<33:t.length)return{L:[...new Set([...wez(t).slice(0,r.length?5:ile),...wez(r)])].slice(0,ile),typo:!r.length}}
   return{L:wez(r),typo:false}}
 
-function przejdz(q,ws,inne,moje,BASE,L,wzor,ile){
+function przejdz(q,ws,inne,moje,BASE,L,wzor,ile,zn){
   const zb=inne.map(a=>new Set(a)),seen=new Set,o=[];
   // odmienione słowo musi stać w nazwie całe: „mleka” to „mleko”, nie „mlekowita”
   const hit=(n,t)=>{for(let i=0;i<ws.length;i++)if(!n.includes(ws[i])&&!(zb[i].size&&(t=t||n.split(/[^a-z0-9,%]+/)).some(w=>zb[i].has(w))))return false;return true};
   const pelne=w=>ws.some((x,i)=>x===w||zb[i].has(w)),pocz=w=>ws.some((x,i)=>w.startsWith(x)||zb[i].has(w));
   // 0 nazwa zaczyna się od szukanego słowa, 1 całe słowo dalej, 2 reszta
   const stopien=f=>{const s=slowa(f);return!s.length?3:pocz(s[0])?0:s.some(pelne)?1:2};
+  const odm0=zb.some(z=>z.size),zaczyna=n=>!/^[a-z0-9]/.test(n)||odm0||ws.some(w=>n.startsWith(w)); // czy nazwa może mieć stopień 0: tylko tym z listy podstawowej liczy się go od razu
   const daj=(f,n,k)=>{if(seen.has(n))return;seen.add(n);o.push([k,o.length,f])};
   // „cola” po jednej coli zero to jeszcze nie cola zero: gdy na liście jest produkt o dokładnie takiej nazwie i innych kaloriach, własny ustępuje mu, aż stanie się zwyczajem
-  const SB=spisB(BASE),goly=BASE.find((f,i)=>SB.N[i]===q&&f.name.length===q.length),rzadki=(f,n)=>goly&&f.rc&&!f.fav&&!f.kup&&f.cnt<3&&n!==q&&Math.abs(goly.kcal-f.kcal)>Math.max(25,.25*goly.kcal);
+  const SB=spisB(BASE),g0=BASE[SB.numer(q)],goly=g0&&g0.name.length===q.length?g0:0,rzadki=(f,n)=>goly&&f.rc&&!f.fav&&!f.kup&&f.cnt<3&&n!==q&&Math.abs(goly.kcal-f.kcal)>Math.max(25,.25*goly.kcal);
   for(const f of moje){const n=nz(f.name);if(hit(n))daj(f,n,rzadki(f,n)?20.2:(f.kup?0:f.fav?1:2)+(stopien(f)>1?3:0))} // swoje rzeczy przed obcymi
-  const maja=S=>{const M=ws.map((w,i)=>S.ma(w,zb[i]));return i=>{for(const b of M)if(!b[i])return false;return true}},mB=maja(SB);
-  for(let i=0;i<BASE.length;i++){const f=BASE[i],n=SB.N[i];if(wzor&&n.startsWith(wzor))daj(f,n,n===wzor?9.9:10);else if(mB(i))daj(f,n,n===q&&(ws.length>1||/^(gin|whisky)$/.test(q))?19.9:n.startsWith(q)&&!/[a-z0-9]/.test(n[q.length]||'')||ws.length<2&&zb[0].has(slowa(f)[0])?20+(f.szuk&&n!==q?.2:0):n.startsWith(q)?20.5+(f.szuk?.2:0):21+stopien(f)*10+(ws.every(w=>n.includes(w))?0:1)+(f.szuk?.2:0))} // rzadsze dania (szuk) po zwykłych: „herbata” to czarna, nie „z prądem”
-  if(L){let fir=0,zero=0;const m=[],kr=q.length<3&&ws.length===1,mL=kr?i=>L[i].n.includes(q):maja(spisL(L));for(let i=0;i<L.length;i++)if(mL(i)){const f=L[i];if(f.firma&&!ws.some(w=>w.length>2&&f.firma.includes(w))&&++fir>12)continue;const s=stopien(f);m.push([s,m.length,f]);if(kr&&!s&&++zero>=40)break} // „burger”: piekarnie i sieci nie wypychają produktów ze sklepów; kr: przy jednej i dwóch literach dalej i tak idzie tylko 40 pierwszych nazw, które się od nich zaczynają
-    const G=q.length<3?[]:m.filter(([s,,f])=>!s&&f.n.startsWith(q)&&sama(f.name)===q),sr=mediana(G.map(x=>x[2].kcal)),po=mediana(G.map(x=>x[2].g).filter(g=>g!==100));
-    G.forEach((x,j)=>{const{kcal,g}=x[2],d=Math.abs(kcal-sr);if(d<=Math.max(5,.4*sr))x[0]=.03*j+(g!==100?Math.abs(g-po)/po:.05)+.3*d/(sr||1)-9}); // przodem popularna, o zwykłych kaloriach i zwykłej porcji (Snickers 50 g, a nie pół dużego)
-    m.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);for(const[s,,f]of m.slice(0,40))daj(f,f.n,f.n.startsWith(q)?25:s?s*10+26:ws.some(w=>slowa(f)[0].startsWith(w))?26:32.5)}
-  return o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,ile)}
+  if(wzor)SB.odS(wzor,i=>{const n=SB.N[i];daj(BASE[i],n,n===wzor?9.9:10)});
+  /* Od najważniejszych. Gdy lista jest pełna, dalszych się nie czyta: „m” ma na liście podstawowej sto nazw od „m”, więc tysiąc z „m” w środku i duża baza i tak by się nie pokazały. */
+  const mB=wspolne(ws,Math.ceil(BASE.length/32),(w,i)=>odmB(SB,raz(zn,'b'+w,()=>zbiorB(SB,w)),zb[i])),dalej=[],reszta=[],koniec=()=>o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,ile);
+  numery(mB,i=>{const f=BASE[i],n=SB.N[i],od=n.startsWith(q);if(seen.has(n))return;if(n===q&&(ws.length>1||/^(gin|whisky)$/.test(q)))daj(f,n,19.9);else if(od&&!/[a-z0-9]/.test(n[q.length]||'')||ws.length<2&&zb[0].size&&zb[0].has(slowa(f)[0]))daj(f,n,20+(f.szuk&&n!==q?.2:0));else if(od)daj(f,n,20.5+(f.szuk?.2:0));else dalej.push(i)}); // rzadsze dania (szuk) po zwykłych: „herbata” to czarna, nie „z prądem”
+  if(o.length>=ile)return koniec();
+  const zB=(i,s)=>{const f=BASE[i],n=SB.N[i];daj(f,n,21+s*10+(ws.every(w=>n.includes(w))?0:1)+(f.szuk?.2:0))},zL=(f,s)=>daj(f,f.n,f.n.startsWith(q)?25:s>0?s*10+26:ws.some(w=>slowa(f)[0].startsWith(w))?26:32.5);
+  for(const i of dalej)if(zaczyna(SB.N[i]))zB(i,stopien(BASE[i]));else reszta.push(i);
+  const D=L?zDuzej(L,q,ws,zb,stopien,zn):[];for(const[s,,f]of D)if(s<1)zL(f,0);
+  if(o.filter(x=>x[0]<31).length>=ile)return koniec();
+  for(const i of reszta)zB(i,stopien(BASE[i]));
+  for(const[s,,f]of D)if(s>=1)zL(f,s);
+  return koniec()}
+
+/* Czterdzieści pierwszych z dużej bazy. Spis mówi z góry, które nazwy zaczynają się od szukanego słowa, a które mają je w całości, więc czyta się tylko tyle nazw, ile się pokaże, a nie wszystkie pasujące („ser” ma ich dwa tysiące).
+   Kolejność: sama marka, potem nazwa od szukanego słowa, całe słowo dalej, reszta; w środku od najpopularniejszych. */
+function zDuzej(L,q,ws,zb,stopien,zn){const ILE=40,o=[],byly=new Set,dl=ws.filter(w=>w.length>2),nie=r=>!(dl.length&&dl.some(w=>L.get(r).firma.includes(w)))&&++fir>12;let fir=0,ile=0,W,P,C,A;const od=ws.length<2&&L.pierwsze(ws[0],zb[0]);
+  const pelne=()=>{W=wspolne(ws,L.w,(w,i)=>{const z=L.odmiany(raz(zn,'l'+w,()=>L.zbior(w)),zb[i]);if(P)for(let j=0;j<L.w;j++){P[j]|=z.p[j];C[j]|=z.c[j]}else{P=z.p;C=z.c}return z.w})},
+    daj=(r,s,f)=>{byly.add(r);o.push([s,r,f]);if(s<0||s%1===0)ile++},
+    dobierz=(A,ktore)=>ile>=ILE||numery(A,r=>{if(byly.has(r))return;const f=L.get(r),s=stopien(f);if(ktore(s)){daj(r,s,f);return ile>=ILE}});
+  // „burger”: piekarnie i sieci nie wypychają produktów ze sklepów, najwyżej 12
+  const odp=new Set;if(od){A=od.P;const N=dl.length?L.nF:0,bez=r=>{odp.add(r);A[r>>5]&=~(1<<r)};for(let r=0;r<L.fir;r++)if(!N&&fir>11||(od.f[r]||(N?N[r]:L.get(r).n).includes(ws[0]))&&nie(r))bez(r)}else{pelne();numery(W,r=>{if(r>=L.fir)return true;if(nie(r))W[r>>5]&=~(1<<r)});A=W.map((x,i)=>x&P[i])}
+  if(q.length>2){const sl=q.split(' ').length,G=[];numery(A,r=>{if(L.sam[L.poz[r]]===sl){const f=L.get(r);if(!stopien(f)&&f.n.startsWith(q)&&sama(f.name)===q)G.push([r,f])}});
+    const sr=mediana(G.map(x=>x[1].kcal)),po=mediana(G.map(x=>x[1].g).filter(g=>g!==100));
+    G.forEach(([r,f],j)=>{const d=Math.abs(f.kcal-sr);if(d<=Math.max(5,.4*sr))daj(r,.03*j+(f.g!==100?Math.abs(f.g-po)/po:.05)+.3*d/(sr||1)-9,f)})} // przodem popularna, o zwykłych kaloriach i zwykłej porcji (Snickers 50 g, a nie pół dużego)
+  if(!dobierz(A,s=>!s)){if(!W){pelne();for(const r of odp)W[r>>5]&=~(1<<r)}dobierz(W.map((x,i)=>x&C[i]),s=>s===1)||dobierz(W,s=>s===2)||dobierz(W,()=>true)}
+  return o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,ILE)}

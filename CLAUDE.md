@@ -18,7 +18,7 @@ Najpierw przeczytaj z `docs/` tylko plik, którego dotyczy zmiana; spis jest w [
 - Radzić usunięcia ikony z telefonu bez kopii: kasuje wszystkie wpisy.
 - Poprawiać czegokolwiek w `en/`: wersja angielska jest zamrożona na 1.48.0 ([docs/wersja-angielska.md](docs/wersja-angielska.md)). Folder `lot/` to osobna gra, nie ruszaj.
 - Dodawać danych prawdziwych osób. Repo jest publiczne: w testach, zrzutach i opisach tylko zmyślone wpisy, sklepy i liczby.
-- Ręcznie edytować plików generowanych: `core/dania.js`, `core/swiat.js`, `core/podstawowe.js`, `core/z-polki.js`, `core/oko-dania.js` i `produkty.txt` powstają skryptami z `tools/`.
+- Ręcznie edytować plików generowanych: `core/dania.js`, `core/swiat.js`, `core/podstawowe.js`, `core/z-polki.js`, `core/oko-dania.js`, `produkty.txt` i `baza.txt` (`node tools/baza.mjs` po każdej zmianie `produkty.txt`) powstają skryptami z `tools/`.
 - Wgrywać (push na `main` albo `gh-pages`), gdy nikt o to nie prosił. Bez `push -f`.
 
 ## Kod
@@ -27,7 +27,7 @@ Najpierw przeczytaj z `docs/` tylko plik, którego dotyczy zmiana; spis jest w [
 - Importy mają `?v=WERSJA`. Numer zmienia tylko `node tools/wersja.js X.Y.Z` przy wydaniu; nowy plik `.js` dopisz do `MODS` w `sw.js`.
 - Rzadko używana rzecz nie idzie do importów na górze `ui/app.js`, tylko wczytuje się po stuknięciu ([docs/start.md](docs/start.md)).
 - Pole do pisania dostaje `focus()` w tym samym stuknięciu, inaczej iPhone nie wysunie klawiatury. Każdy `fetch` ma limit czasu.
-- Szukaj przez `rg`: `.ignore` pomija `en/`, `i18n/`, `vendor/`, `lot/` i `produkty.txt` (z nimi: `rg --no-ignore`).
+- Szukaj przez `rg`: `.ignore` pomija `en/`, `i18n/`, `vendor/`, `lot/`, `produkty.txt` i `baza.txt` (z nimi: `rg --no-ignore`).
 
 ## Praca
 

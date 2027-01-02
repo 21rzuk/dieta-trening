@@ -5,7 +5,7 @@ let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require
 const U=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 (async()=>{const br=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']}),errs=[];
 const otworz=async tekst=>{const c=await br.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,locale:'pl-PL',serviceWorkers:'block'}),p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>errs.push(e.message));
-  let baza;const cz=new Promise(r=>baza=r);await p.route('**/produkty.txt*',async r=>{await cz;await r.continue()});
+  let baza;const cz=new Promise(r=>baza=r);await p.route('**/baza.txt*',async r=>{await cz;await r.continue()});
   await p.clock.install({time:new Date(2026,10,18,13,30)});await p.goto(U);await p.clock.runFor(1500);
   const tap=async l=>{await p.locator(l).first().tap();await p.clock.runFor(900)},lista=()=>p.evaluate(()=>[...document.querySelectorAll('#zdl .row.it')].map(r=>r.querySelector('.qx').firstChild.textContent+' '+r.querySelector('pas-n b').textContent).join(', '));
   const gramy=async(j,o)=>{const b=await p.locator(`#zdl pas-n[data-j="${j}"]`).boundingBox(),s=await c.newCDPSession(p),x=b.x+b.width/2,y=b.y+b.height/2,t=(type,X)=>s.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:X,y}]});await t('touchStart',x);for(let i=1;i<=12;i++){await t('touchMove',x+i*o);await p.clock.runFor(30)}await t('touchEnd');await p.clock.runFor(900)};

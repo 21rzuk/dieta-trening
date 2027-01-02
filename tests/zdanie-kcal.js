@@ -5,13 +5,11 @@ const fs=require('fs'),path=require('path');let fails=0;const ok=(c,m)=>{console
 globalThis.localStorage={getItem(){return null},setItem(){}};
 (async()=>{
 const R=path.join(__dirname,'..'),V='?v='+(fs.readFileSync(path.join(R,'ui/app.js'),'utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V);
-const{zdanie,posilek,kandydaci,nazwySieci,jednaSzt,zamiastListy}=await I('zdanie.js'),{BASE,unitsOf,recents}=await I('foods.js'),{szukaj}=await I('szukaj.js'),{typG}=await I('miary.js'),St=await I('state.js'),{nz,shift,today}=await I('util.js'),L=[];
-for(const l of fs.readFileSync(path.join(R,'produkty.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length<6)continue;
-  L.push({code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:'')),...(a[8]?{firma:nz(a[1].slice(a[1].lastIndexOf('('))+' '+a[7]),cala:+a[8]}:{})})}
+const{zdanie,posilek,kandydaci,nazwySieci,jednaSzt,zamiastListy}=await I('zdanie.js'),{BASE,unitsOf,recents}=await I('foods.js'),{szukaj}=await I('szukaj.js'),{typG}=await I('miary.js'),St=await I('state.js'),{nz,shift,today}=await I('util.js'),B=(await import('../tools/baza.mjs')).baza(),L=B.L;
 const nazwy=[...BASE.map(f=>nz(f.name)),...L.map(f=>f.n)],F=L.filter(f=>f.firma),v=process.argv.includes('-v');
 St.setS({settings:{},days:{},foods:{},favs:{},workouts:{},routines:{},bought:{}});
 function wpis(q,K){const res=nazwySieci(zdanie(q,K),F,typG),p=posilek(q,res),z=nz(q),jest=n=>{const i=n.indexOf(z);return i>=0&&!/[\p{L}\d%]/u.test(n[i+z.length]||'')},it=[];
-  const lista=p&&!(p===1&&nazwy.some(jest))?null:szukaj(q,{moje:recents(1),BASE,L});
+  const lista=p&&!(p===1&&nazwy.some(jest))?null:szukaj(q,{moje:recents(1),BASE,L:B});
   if(!lista||/\s\S/.test(q)&&zamiastListy(q,res,lista)&&!(p===1&&BASE.some(f=>jest(nz(f.name))))){for(const x of res)if(!x.brak){const n=x.n>1&&x.n%1===0?x.n:1;for(let j=0;j<n;j++)it.push({meal:1,name:x.name,g:x.g/n,kcal:x.kcal*x.g/n/100,p:x.p*x.g/n/100,f:x.f*x.g/n/100,c:x.c*x.g/n/100})}
     return{it,uwaga:res.some(x=>x.brak||!x.sure),op:res.map(x=>x.brak?`[? ${x.txt}]`:`${x.name} ${Math.round(x.g*10)/10} g${x.sure?'':' ?'}`).join(' + ')}}
   const w=lista,f=w.L[0];if(!f)return{it,uwaga:true,op:'nic'};const g=f.n?typG(f):f.rc&&jednaSzt(q,f,unitsOf(f.name))||f.g;

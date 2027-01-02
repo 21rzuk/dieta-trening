@@ -3,9 +3,7 @@
 const fs=require('fs'),path=require('path');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 (async()=>{
 const R=path.join(__dirname,'..'),V='?v='+(fs.readFileSync(path.join(R,'ui/app.js'),'utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+V);
-const{BASE,foodAlts}=await I('foods.js'),{typG}=await I('miary.js'),{nz}=await I('util.js'),{szukaj}=await I('szukaj.js'),L=[];
-for(const l of fs.readFileSync(path.join(R,'produkty.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;const a=l.split('|');if(a.length<6)continue;
-  L.push({code:a[0],name:a[1],kcal:+a[2],p:+a[3],f:+a[4],c:+a[5],g:+a[6]||100,n:nz(a[1]+(a[7]?' '+a[7]:'')),...(a[8]?{firma:nz(a[1].slice(a[1].lastIndexOf('('))+' '+a[7]),cala:+a[8]}:{})})}
+const{BASE,foodAlts}=await I('foods.js'),{typG}=await I('miary.js'),{nz}=await I('util.js'),{szukaj}=await I('szukaj.js'),L=(await import('../tools/baza.mjs')).baza(); // duża baza tak, jak czyta ją telefon
 const go=(q,moje=[])=>szukaj(q,{moje,BASE,L});let n=0,p1=0,por=0;const zle=[];
 for(const l of fs.readFileSync(path.join(__dirname,'szukaj.txt'),'utf8').split('\n')){if(!l||l[0]==='#')continue;const y=l.split('|'),q=y.shift(),b=+y.pop(),a=+y.pop(),re=new RegExp(y.join('|')),f=go(q).L[0],g=f?f.n?typG(f):f.g:0;n++;
   if(f&&re.test(nz(f.name))){p1++;if(g>=a&&g<=b)por++;else zle.push(`${q}: porcja ${g} g`)}else zle.push(`${q}: ${f?f.name:'nic'}`)}

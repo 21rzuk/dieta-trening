@@ -26,7 +26,7 @@ function zSerwera(){if(git('fetch','-q','origin','+gh-pages:refs/remotes/origin/
   for(const x of fs.existsSync(TMP)?fs.readdirSync(TMP):[])if(x.startsWith('serwer-'))fs.rmSync(path.join(TMP,x),{recursive:true,force:true}); // 85 MB na wersję
   fs.mkdirSync(f+'.tmp',{recursive:true});execFileSync('bash',['-c','set -o pipefail; git -C "$1" archive "$2" | tar -x -C "$3"','_',NOWA,c,f+'.tmp']);fs.renameSync(f+'.tmp',f);return f}
 const drzewo=(f,n='')=>!fs.existsSync(path.join(f,n))?[]:fs.statSync(path.join(f,n)).isDirectory()?fs.readdirSync(path.join(f,n)).sort().flatMap(x=>drzewo(f,n?n+'/'+x:x)):[n];
-const KOD=['index.html','sw.js','manifest.webmanifest','produkty.txt','core','ui','platform'],bezNumeru=t=>t.replace(/(\?v=|VER='|const V = ')\d+\.\d+\.\d+/g,'$1');
+const KOD=['index.html','sw.js','manifest.webmanifest','produkty.txt','baza.txt','core','ui','platform'],bezNumeru=t=>t.replace(/(\?v=|VER='|const V = ')\d+\.\d+\.\d+/g,'$1');
 const odcisk=(f=>{const M=new Map();return x=>M.get(x)||M.set(x,f(x)).get(x)})(folder=>md5(KOD.flatMap(k=>drzewo(folder,k)).map(n=>n+md5(fs.readFileSync(path.join(folder,n)))).join()));
 const TESTER=md5(fs.readdirSync(__dirname).filter(f=>f.endsWith('.js')&&!/^(mozna|raport|zdania)\.js$/.test(f)).sort().map(f=>czytaj(path.join(__dirname,f))).join('\0'));
 const pamiec=(folder,...co)=>path.join(WYNIKI,md5([odcisk(folder),TESTER,...co].join('|')).slice(0,20)),jest=f=>!ma('od-nowa')&&fs.existsSync(f);
@@ -39,7 +39,7 @@ async function czesc(folder,nazwa,args){const dir=pamiec(folder,...args),plik=pa
   fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});const r=await program('index.js',['--folder='+folder,...args],{OUT:dir});
   if(!fs.existsSync(plik)){niepewne.push(`${nazwa}: ${r.kod===null?`przerwane po ${LIMIT} s`:(r.za+r.t).trim().split('\n').pop().slice(0,200)}`);return null}
   for(const f of fs.readdirSync(dir))if(f!=='czesc.json')fs.rmSync(path.join(dir,f));mow(nazwa);return json(plik)}
-const EKRANY=['--tylko=ekrany','--osoba=wszystko,telefon,multisport','--poziom='+POZIOM,'--mala'],ZADANIA=['--tylko=zadania,zapis','--bez-szukania'],LOSOWO=['--tylko=losowo','--kroki=100'],DWA=['--tylko=dwa-razy','--mala'];
+const EKRANY=['--tylko=ekrany','--osoba=wszystko,telefon,multisport','--poziom='+POZIOM],ZADANIA=['--tylko=zadania,zapis','--bez-szukania'],LOSOWO=['--tylko=losowo','--kroki=100'],DWA=['--tylko=dwa-razy'];
 const mapaStarej=folder=>czesc(folder,'ekrany starej wersji',jest(path.join(pamiec(folder,...EKRANY),'czesc.json'))?EKRANY:[...EKRANY,'--lekko']); // pełne zwiedzanie idzie tą samą drogą, więc po wgraniu nic nie trzeba powtarzać
 async function wypowiedzi(folder,Q,nazwa){const plik=pamiec(folder,'zdania'+zdania.czytaj+zdania.odczyt)+'.json',P=jest(plik)?json(plik):{},brak=Q.filter(q=>!P[q]);let bledy=[];
   if(brak.length){const r=await zdania.czytaj(folder,brak,2);brak.forEach((q,i)=>P[q]=r.W[i]);bledy=r.bledy;if(!bledy.length){fs.mkdirSync(WYNIKI,{recursive:true});fs.writeFileSync(plik,JSON.stringify(P))}}mow(nazwa+(brak.length?'':' (z pamięci)'));return{W:Q.map(q=>P[q]),bledy}}
@@ -57,7 +57,7 @@ async function naSucho(S,N){const vs=wersja(S),vn=wersja(N),rozne=(co,f=x=>x)=>[
   if(!ma('galaz')&&kod.length&&liczba(vn)<=liczba(vs))powod(`Numer wersji ${vn} nie jest wyższy od ${vs} na serwerze`,'Telefony, które już ją mają, nie pobiorą zmian: node tools/wersja.js X.Y.Z');
   try{execFileSync(process.execPath,[path.join(N,'tools/wersja.js')],{encoding:'utf8',stdio:['ignore','pipe','pipe']})}catch(e){powod('tools/wersja.js zgłasza kłopot',String(e.stdout||e.message).trim().split('\n'))}
   const p=pliki(N);if(p.length)powod('Bez internetu coś nie zadziała',p.map(([f,e])=>`${f}: ${e}`));
-  for(const f of['produkty.txt','vendor'].flatMap(k=>rozne(k))){const a=numer(S,f),b=numer(N,f);if(a&&b&&fs.existsSync(path.join(N,f))&&a.stala===b.stala&&a.v===b.v)powod(`${f} jest inny, a numer pod nim stary`,`Telefony zostaną przy starym pliku, bo trzymają go pod numerem ${b.v}. Zmień ${b.stala} (${b.m})`)}
+  for(const f of['baza.txt','vendor'].flatMap(k=>rozne(k))){const a=numer(S,f),b=numer(N,f);if(a&&b&&fs.existsSync(path.join(N,f))&&a.stala===b.stala&&a.v===b.v)powod(`${f} jest inny, a numer pod nim stary`,`Telefony zostaną przy starym pliku, bo trzymają go pod numerem ${b.v}. Zmień ${b.stala} (${b.m})`)}
   // produkty i podstawowe jedzenie: to, co ktoś wpisuje od miesięcy, nie może zniknąć ani zmienić kalorii po cichu
   const baza=f=>new Map(czytaj(path.join(f,'produkty.txt')).split('\n').filter(l=>l&&l[0]!=='#').map(l=>l.split('|')).map(([k,n,kc])=>[k||n,[n,+kc]])),nasze=async f=>new Map((await import(pathToFileURL(path.join(f,'core/foods.js')).href)).BASE.map(x=>[x.name,[x.name,x.kcal]]));
   for(const[co,a,b]of[['bazy produktów',baza(S),baza(N)],['naszej listy jedzenia',await nasze(S),await nasze(N)]]){const brak=[...a].filter(([k])=>!b.has(k)).map(([,x])=>x[0]),inne=[...a].filter(([k,x])=>b.has(k)&&Math.abs(b.get(k)[1]-x[1])>Math.max(30,x[1]*.3)).map(([k,x])=>`${x[0]} ${x[1]} → ${b.get(k)[1]} kcal`);
@@ -66,7 +66,7 @@ async function naSucho(S,N){const vs=wersja(S),vn=wersja(N),rozne=(co,f=x=>x)=>[
   const gra=rozne('lot').filter(n=>!brak.includes(n));if(gra.length)powod('Gra w lot/ jest inna niż na serwerze',skrot(gra,6),gra);
   if(git('rev-parse','--is-inside-work-tree')==='true'&&git('rev-parse','origin/main')&&git('merge-base','origin/main','HEAD')!==git('rev-parse','origin/main'))powod('Na main są zmiany, których tu nie ma, i ta wersja by je cofnęła',(git('log','--format=%h %s','-8','HEAD..origin/main')||'').split('\n').map(x=>x.slice(0,120)));
   const nie=(git('status','--porcelain','--',...KOD,'vendor','fonts','icons')||'').split('\n').filter(Boolean);if(nie.length)uwagi.push(`Niezapisane w gicie (badam to, co leży w folderze): ${skrot(nie.map(x=>x.trim()),6).join(', ')}`);
-  return{vs,vn,mowa:kod.filter(n=>n==='produkty.txt'||n.startsWith('core/')&&!OBOK.test(n))}}
+  return{vs,vn,mowa:kod.filter(n=>n==='baza.txt'||n.startsWith('core/')&&!OBOK.test(n))}}
 const skrot=(L,n)=>L.length>n?[...L.slice(0,n),`i jeszcze ${L.length-n}`]:L;
 
 // Ekrany i przyciski: czego już nie widać w trzech stuknięciach od startu i do czego jest teraz dalej

@@ -1,0 +1,23 @@
+name: Symulator iPhone'a dla testera
+# NIE SCALAĆ. Jeden scenariusz (ios/scenariusz.js) na gałęzi z ios/galaz.txt. Ten plik i folder ios/ znikają po próbie. Wyniki są w dzienniku biegu, nic nie trafia do repozytorium.
+on:
+  push:
+    branches: ['claude/project-thread-t721y2']
+    paths: ['ios/start.txt']
+permissions:
+  contents: read
+concurrency:
+  group: iphone-tester
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 1}
+      - run: ./ios/bieg.sh
+        env:
+          MINUTY: 30
+      - if: always()
+        run: tar czf - -C /tmp/wyniki . | base64 | fold -w 4000 | sed 's/^/##P /' # wyniki przez dziennik biegu: czyta je gh api …/jobs/ID/logs

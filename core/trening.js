@@ -1,6 +1,6 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.65.0';
+import {badNum,d1,dshort,e1,mala,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.65.0';
 import {S,day,wsorted} from './state.js?v=1.65.0';
 import {sily} from './niezrobione.js?v=1.65.0';
 import {CW} from './cwiczenia.js?v=1.65.0';
@@ -82,7 +82,7 @@ export const noKg=(n,w)=>String(w??'').trim()===''&&LOADED.test(n)&&!BWX.test(n)
 // Ćwiczenia z dociążeniem (BWX) nigdy, bo obciążeniem jest też masa ciała.
 export const BIG=.2,bigStep=(n,w,step)=>!BWX.test(n)&&w>0&&step/w>BIG+1e-9;
 export const holdOn=n=>!!(((S.settings||{}).hold||{})[nz(n)]); // „Trzymaj ciężar” z menu ⋯ ćwiczenia
-export const bw=()=>{const k=Object.keys(S.days).filter(k=>num(S.days[k].weight)>0).sort().pop();return k?num(S.days[k].weight):0};
+export const bw=()=>{let m='';for(const k in S.days)if(k>m&&num(S.days[k].weight)>0)m=k;return m?num(S.days[m].weight):0};
 export const ld=n=>BWX.test(n)?(bw()||null):0; // null: ćwiczenie z masą ciała, a wagi ciała jeszcze nie ma
 // Sztanga olimpijska (gryf 20 kg): pod ciężarem roboczym podpowiedź, ile założyć na stronę, a w głównych bojach rozgrzewka.
 export const BAR=/sztang|OHP|martwy ciąg|hip thrust/i,NOBAR=/T-sztang|łaman|\bEZ\b|[Uu]ginanie|hantl|maszyn/; // uginanie: zwykle stałe sztangielki albo łamana
@@ -127,8 +127,16 @@ export const jp=n=>naS(n)?'s':'powt.';
 export const tg=(n,w,rp)=>((w>0?(BWX.test(n)?'+':'')+kg(w)+' kg':'masa ciała')+' × '+rp+(rp>0&&naS(n)?' s':'')).replace(/ /g,'\u00a0'),tgs=(n,w,rp)=>(w>0?(BWX.test(n)?'+':'')+kg(w)+' × '+rp:rp+' '+jp(n)).replace(/ /g,'\u00a0');
 // Cel słownie z obiektu {w, r, why}: przy nowym ciężarze „ile dasz radę”; w skrócie (tgso) sam ciężar, gdy powtórzeń jeszcze nie znamy
 export const AMR='ile dasz radę',tgo=(n,o)=>tg(n,o.w,o.why==='nowy'?AMR:o.r),tgso=(n,o)=>o.why==='nowy'||!(o.r>0)?((BWX.test(n)?'+':'')+kg(o.w)+' kg').replace(/ /g,'\u00a0'):tgs(n,o.w,o.r);
-export function lastSets(name,skip){for(const w of wsorted()){if(w.id===skip||!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(e){const d=e.sets.filter(s=>s.done);if(d.length)return d}}return null}
-export function best(name,skip){let b=0;for(const w of Object.values(S.workouts)){if(w.id===skip)continue;for(const e of w.ex)if(same(e.name,name))for(const s of e.sets)if(s.done&&!s.p)b=Math.max(b,e1(num(s.w),num(s.r)))}return b}
+/* razHist(f): na czas jednego rysowania f historia stoi ułożona według ćwiczeń, jednym przejściem. Po wyjściu z f nic nie zostaje, a w środku nikt treningów nie zmienia (docs/szybkosc.md). wpisy: {w, e, p} od najnowszego, p: pierwsze takie w treningu */
+let H=null;
+export function razHist(f){if(H)return f();H={W:null,M:null,s:new Map};try{return f()}finally{H=null}}
+const tuRaz=(k,f)=>{if(!H)return f();let x=H.s.get(k);if(x===undefined)H.s.set(k,x=f());return x};
+const trT=()=>H?H.W??=wsorted():wsorted();
+function wpisy(name){const k=mala(name);if(H&&H.M)return H.M.get(k)||[];
+  const M=H?H.M=new Map:null,L=[];for(const w of trT())for(const e of w.ex){const n=mala(e.name);if(!M&&n!==k)continue;let a=L;if(M&&!(a=M.get(n)))M.set(n,a=[]);a.push({w,e,p:!a.length||a[a.length-1].w!==w})}
+  return M?M.get(k)||[]:L}
+export function lastSets(name,skip){let b=null,L=null;for(const id in S.workouts){const w=S.workouts[id];if(!w.end||w.id===skip||b&&!(w.start>b.start))continue;const e=w.ex.find(e=>same(e.name,name));if(e&&e.sets.some(s=>s.done)){b=w;L=e}}return L&&L.sets.filter(s=>s.done)}
+export function best(name,skip){let b=0;for(const{w,e}of wpisy(name))if(w.id!==skip)for(const s of e.sets)if(s.done&&!s.p)b=Math.max(b,e1(num(s.w),num(s.r)));return b}
 // Basen i inne cardio: wpis w S.workouts z kind:'cardio', minutami (min) i dystansem w metrach (m), bez ćwiczeń
 export const CARDIO=['Basen','Bieganie','Rower','Spacer','Inne cardio'];
 export const cardios=()=>Object.values(S.workouts).filter(w=>w.kind==='cardio');
@@ -136,7 +144,7 @@ export const cdist=w=>w.m?(w.name==='Basen'?r(w.m)+'\u00a0m':d1(w.m/1000)+'\u00a
 export function cHabit(){ // dzień tygodnia, w który zwykle jest cardio (ostatnie 6 tygodni), jego nazwa i ile razy (ile); null, gdy brak
   const c={},n={};for(const w of cardios().sort((a,b)=>a.start-b.start))if(w.date>=shift(today(),-42)){const d=pd(w.date).getDay();c[d]=(c[d]||0)+1;n[d]=w.name}
   const b=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return b?{d:+b[0],name:n[b[0]],ile:b[1]}:null}
-export const doneWk=name=>Object.values(S.workouts).some(w=>w.end&&w.date>=monday()&&same(w.name,name));
+export const doneWk=name=>{const m=monday();return Object.values(S.workouts).some(w=>w.end&&w.date>=m&&same(w.name,name))};
 /* Termin planu już załatwiony: zrobiony tego dnia, do 3 dni wcześniej albo wcześniej w tym samym tygodniu (kilka planów o tej samej nazwie: tylko tego dnia). Kto we wtorek zrobił sobotni Dół,
    w sobotę ma Górę, a nie drugi raz to samo. Trening zrobiony przed terminem, gdy poprzedni termin przepadł, to odrobiona zaległość, więc ten termin zostaje. Dzień przed terminem liczy się zawsze, bo tego samego treningu nie robi się dzień po dniu. */
 export const tuz=(name,d)=>{const R=Object.values(S.routines).filter(x=>same(x.name,name)),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date<=d&&same(w.name,name)).map(w=>w.date).sort(),e=W[W.length-1],pn=shift(d,-((pd(d).getDay()+6)%7)); // pn: poniedziałek tygodnia z terminem
@@ -155,7 +163,7 @@ export const poPrz=d=>dluga(daty().filter(x=>x<d).pop(),d),trwaPrz=()=>dluga(dat
 function minione(){ // plany, których dzień w tym tygodniu minął bez treningu, najświeższy pierwszy; plan dodany w tym tygodniu (c, data dodania) liczy się od następnego
   const p=(new Date().getDay()+6)%7,m=monday(),g=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date>=m);
   return Object.values(S.routines).filter(x=>x.d!=null&&!(x.c>=m)&&(x.d+6)%7<p&&!g.some(w=>same(w.name,x.name)||w.date===shift(m,(x.d+6)%7)&&!zamiana(w,x))&&!tuz(x.name,shift(m,(x.d+6)%7))).sort((a,b)=>(b.d+6)%7-(a.d+6)%7||(a.o||0)-(b.o||0))}
-export const missed=()=>minione().filter(x=>!wPrzerwie(shift(monday(),(x.d+6)%7))); // z nich do nadrobienia
+export const missed=()=>tuRaz('m',missed0),missed0=()=>minione().filter(x=>!wPrzerwie(shift(monday(),(x.d+6)%7))); // z nich do nadrobienia
 export function nextPlan(){ // następny trening z planu, gdy dzisiejszy jest skończony: jutrzejszy, a gdy jutro nic nie ma, to zaległy z tego tygodnia
   const now=new Date().getDay(),t=today(),R=Object.values(S.routines),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date===t),dz=R.filter(x=>x.d===now&&!tuz(x.name,t)&&!doneWk(x.name)).sort((a,b)=>(a.o||0)-(b.o||0));
   if(dz[0]&&!W.length)return'dziś'+', '+dz[0].name; // skończony po północy: nowy dzień ma swój plan
@@ -172,30 +180,33 @@ export function domyslny(rs=plany()){ // dzisiejszy plan, dzisiejszy basen, w wo
   const i=(w=>w?rs.findIndex(x=>same(x.name,w.name)):-1)(wsorted().find(w=>w.end&&!w.kind&&rs.some(x=>same(x.name,w.name))));
   return rs.length?rs[(i+1)%rs.length].id:null}
 const TYPO=8; // tyle razy ciężar musi się różnić od zwykłego, żeby uznać go za literówkę (zgubiony przecinek albo cyfra to 10 razy)
-export function sessions(name){ // zakończone treningi z tym ćwiczeniem, od najnowszego, z serią roboczą (w, r) i zakresem (lo, hi), gdy był
-  const out=[],o=ld(name),all=[];
-  for(const w of wsorted()){if(!w.end)continue;const e=w.ex.find(e=>same(e.name,name)),x=e&&work(e);if(x)all.push({w,e,x})}
-  const ws=all.map(a=>a.x.w).sort((a,b)=>a-b),md=ws.length>3&&!BWX.test(name)?ws[ws.length>>1]:0; // od 4 treningów jedna literówka nie przesuwa mediany
-  const typo=s=>md>0&&num(s.w)>0&&(num(s.w)>=md*TYPO||num(s.w)<=md/TYPO);
-  for(let{w,e,x}of all){if(x.d.some(typo)){x=work({...e,sets:x.d.filter(s=>!typo(s))});if(!x)continue}
-    const g=range(exReps(e));
-    out.push({date:w.date,mx:Math.max(...x.d.map(s=>num(s.w))),...(g.hi>0?{lo:g.lo,hi:g.hi}:{}),imp:!!w.imp,w:x.w,r:x.r,rec:o===null?0:Math.max(0,...x.d.filter(s=>num(s.r)<=15).map(s=>e1(num(s.w)+o,num(s.r)))),
-      ...(e.tr!=null?{tw:e.tw,tr:e.tr,why:e.why,miss:e.why!=='poprz'&&(!hitT(x,e,o)||sily(w,name))}:{}),...(sily(w,name)?{zs:1}:{})})}
+export const sessions=name=>tuRaz('s'+mala(name),()=>sesje(name));
+function sesje(name){ // zakończone treningi z tym ćwiczeniem, od najnowszego, z serią roboczą (w, r) i zakresem (lo, hi), gdy był
+  const out=[],o=ld(name),all=[];let mn=Infinity,mx=0;
+  for(const{w,e,p}of wpisy(name)){const x=p&&w.end&&work(e);if(!x)continue;all.push({w,e,x});for(const k of x.W){if(k>mx)mx=k;if(k>0&&k<mn)mn=k}}
+  const md=mx>=mn*TYPO&&all.length>3&&!BWX.test(name)?all.map(a=>a.x.w).sort((a,b)=>a-b)[all.length>>1]:0; // od 4 treningów jedna literówka nie przesuwa mediany; bez ciężarów różnych 8 razy nie ma czego szukać
+  const typo=k=>k>0&&(k>=md*TYPO||k<=md/TYPO);let tx=null,g=null; // zakres z poprzedniego treningu jest zwykle ten sam
+  for(let{w,e,x}of all){if(md>0&&x.W.some(typo)){x=work({...e,sets:x.d.filter((s,i)=>!typo(x.W[i]))});if(!x)continue}
+    const t=exReps(e),zs=sily(w,name);if(t!==tx){tx=t;g=range(t)}
+    let c=0,rec=0;for(let i=0;i<x.W.length;i++){const k=x.W[i],n=x.R[i];if(k>c)c=k;if(n<=15&&o!==null)rec=Math.max(rec,e1(k+o,n))}
+    const z={date:w.date,mx:c};if(g.hi>0){z.lo=g.lo;z.hi=g.hi}z.imp=!!w.imp;z.w=x.w;z.r=x.r;z.rec=rec;
+    if(e.tr!=null){z.tw=e.tw;z.tr=e.tr;z.why=e.why;z.miss=e.why!=='poprz'&&(!hitT(x,e,o)||zs)}if(zs)z.zs=1;out.push(z)}
   return out;
 }
 // Serie, które da się dopisać po treningu: nieodhaczone, z kompletem liczb. Zwraca {e, s}; nowy ciężar „ile dasz radę” nie ma powtórzeń, więc odpada.
 export const zPlanu=w=>w.ex.flatMap(e=>e.sets.filter(s=>!s.done&&num(s.r)>0&&!badNum(s.r,600)&&!badNum(s.w,999)&&!noKg(e.name,s.w)).map(s=>({e,s})));
 export function dopis(name,lo,hi){ // najnowszy trening, w którym to ćwiczenie (w tym zakresie) ma tylko serie dopisane z planu, o ile nowszy niż ostatni odhaczony
-  for(const w of wsorted()){if(!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(!e)continue;const g=range(exReps(e));if(lo!=null&&g.hi>0&&(g.lo!==lo||g.hi!==hi))continue;
+  for(const{w,e,p}of wpisy(name)){if(!p||!w.end)continue;const g=range(exReps(e));if(lo!=null&&g.hi>0&&(g.lo!==lo||g.hi!==hi))continue;
     if(work(e))return null;const x=work(e,true);if(x)return{date:w.date,w:e.tr!=null?e.tw:x.w,r:e.tr!=null?e.tr:x.r,why:e.why||'powt',mx:x.w}}
   return null}
 export function work(e,p=false){ // seria robocza ćwiczenia: najczęstszy ciężar od 90% najcięższego w górę i najmniej powtórzeń przy nim; p: tylko serie dopisane z planu
-  const d=e.sets.filter(s=>s.done&&!!s.p===p&&num(s.r)>0&&!noKg(e.name,s.w));if(!d.length)return null;
-  const mx=Math.max(...d.map(s=>num(s.w))),wk=d.filter(s=>num(s.w)>=mx-Math.abs(mx)*.1),cnt={};wk.forEach(s=>{const k=num(s.w);cnt[k]=(cnt[k]||0)+1});
-  const w=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||b-a)[0];return{d,w,r:Math.min(...wk.filter(s=>num(s.w)===w).map(s=>num(s.r)))}}
+  const d=[],W=[],R=[];let mx=-Infinity;for(const s of e.sets){if(!s.done||!!s.p!==p)continue;const n=num(s.r);if(!(n>0)||noKg(e.name,s.w))continue;const k=num(s.w);if(k>mx)mx=k;d.push(s);W.push(k);R.push(n)}
+  if(!d.length)return null;const od=mx-Math.abs(mx)*.1;let w=0,r=0,ile=0; // W i R: kilogramy i powtórzenia serii z d, przeczytane raz
+  for(const k of W){if(k<od||k===w&&ile)continue;let n=0,m=Infinity;for(let i=0;i<W.length;i++)if(W[i]===k){n++;if(R[i]<m)m=R[i]}if(n>ile||n===ile&&k>w){w=k;ile=n;r=m}}
+  return{d,w,r,W,R}}
 // Ciężar możliwy, ale podejrzany (185 zamiast 85): ponad 1,5 raza więcej niż dotąd (z masą ciała przy dociążeniu) i co najmniej 10 kg więcej.
 // Zwraca dotychczasowy najcięższy ciężar albo 0, gdy nie ma o co pytać: bez historii i przy celu z tym ciężarem.
-export function oddW(name,w,tw=0){const mx=Math.max(0,...sessions(name).map(s=>s.mx),num(tw)),o=BWX.test(name)?bw()||70:0;
+export function oddW(name,w,tw=0){if(w-num(tw)<10)return 0;const mx=Math.max(0,...sessions(name).map(s=>s.mx),num(tw)),o=BWX.test(name)?bw()||70:0;
   return mx>0&&w-mx>=10&&w+o>1.5*(mx+o)?mx:0}
 export const hitT=(x,e,o)=>{const a=x.w+(o||0)>0,b=e.tw+(o||0)>0;if(a!==b)return a; // cel bez ciężaru, a jest dołożony: zrobiony; cel z ciężarem, a seria bez: nie
   const sc=(w,r)=>w+(o||0)>0?e1(w+(o||0),r):r;return sc(x.w,x.r)>=sc(e.tw,e.tr)-1e-6}; // cel zrobiony: szacowany maks nie mniejszy niż z celu
@@ -210,7 +221,8 @@ export function adv(st,lo,hi,step,rec,main,o=0,nw=false,nm=''){ // jeden tydzie�
   if(big)return{w:st.w+step,r:1,why:'nowy'}; // cel 1 powtórzenie: każdy wynik z nowym ciężarem to cel zrobiony
   return{w:st.w+step,r:lo,why:'ciezar'};
 }
-export function nextT(name,lo,hi){ // cel na najbliższy trening; null, gdy ćwiczenia nie ma jeszcze w historii
+export const nextT=(name,lo,hi)=>tuRaz('n'+lo+'|'+hi+'|'+name,()=>nextT0(name,lo,hi));
+function nextT0(name,lo,hi){ // cel na najbliższy trening; null, gdy ćwiczenia nie ma jeszcze w historii
   const P=dopis(name,lo,hi),h=zHist(name,lo,hi);if(!P||h&&((Date.now()-pd(P.date))/864e5>42||h.why==='poprz'&&dniOd(P.date)>=21))return h;
   const t=h||{L:{date:P.date,w:P.w,r:P.r,rec:0},rec:0,o:ld(name)||0,nw:P.w<=0&&!BWX.test(name),reb:false,hold:holdOn(name),stoi:holdOn(name)||preg()}; // ostatnio dopisane z planu: ten sam cel co wtedy
   return{...t,...(t.stoi&&P.w>t.L.w?{w:t.L.w,r:Math.min(Math.max(t.L.r,lo),hi)}:{w:P.w,r:P.r}),why:P.why,jak:1}}
@@ -221,7 +233,7 @@ function dziura(name,od,dk){ // najdłuższa przerwa (w dniach) od dnia od do dn
   if(dniM(od,dk)<14)return 0;const g=grupa(name),D=[...new Set(Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date>od&&w.date<dk&&w.ex.some(e=>(same(e.name,name)||g>=0&&grupa(e.name)===g)&&e.sets.some(s=>s.done))).map(w=>w.date))].sort();
   let a=od,m=0;for(const d of[...D,dk]){m=Math.max(m,dniM(a,d));a=d}return m}
 function zwyklaP(name){ // co ile dni ktoś zwykle robi to ćwiczenie (mediana z ostatnich pięciu odstępów); serie dopisane z planu to też obecność, a jeden odstęp to jeszcze nie zwyczaj
-  const D=[...new Set(Object.values(S.workouts).filter(w=>w.end&&w.ex.some(e=>same(e.name,name)&&e.sets.some(s=>s.done))).map(w=>w.date))].sort().reverse().slice(0,6),G=D.slice(1).map((d,i)=>dniM(d,D[i])).sort((a,b)=>a-b);return G.length>1?G[(G.length-1)>>1]:0}
+  const D=[...new Set(wpisy(name).filter(({w,e})=>w.end&&e.sets.some(s=>s.done)).map(x=>x.w.date))].sort().reverse().slice(0,6),G=D.slice(1).map((d,i)=>dniM(d,D[i])).sort((a,b)=>a-b);return G.length>1?G[(G.length-1)>>1]:0}
 function lzejszy(w,r,step,o){ // ok. 95% obciążenia, najbliższy krok w dół; gdy krok to ponad 10% ciężaru, ten sam ciężar i 2 powtórzenia mniej
   const c=w+o,x=Math.min(w-step,Math.round((c*.95-o)/step)*step);return w>0&&x>0&&step<=c*.1+1e-9?{w:Math.round(x*100)/100,r}:{w,r:Math.max(1,r-2)}}
 function poPrzerwie(name,t,hi){ // zasada 10: cel po 14–42 dniach przerwy; bez przerwy zwraca t bez zmian

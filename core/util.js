@@ -1,6 +1,6 @@
 /* Rdzeń: liczby, daty i drobne pomocnicze. Bez DOM i bez localStorage, więc działa też w Node (testy) i w każdej powłoce. */
 for(const P of[Array.prototype,String.prototype])P.at||Object.defineProperty(P,'at',{configurable:true,writable:true,value(i){i=Math.trunc(i)||0;return this[i<0?i+this.length:i]}}); // iPhone sprzed iOS 15.4 nie zna .at()
-export const r=x=>Math.round(x||0), r1=x=>Math.round((x||0)*10)/10, d1=x=>String(r1(x)).replace('.',','), num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
+export const r=x=>Math.round(x||0), r1=x=>Math.round((x||0)*10)/10, d1=x=>String(r1(x)).replace('.',','), num=v=>{if(typeof v==='number')return isFinite(v)?v:0;if(typeof v!=='string')v=String(v??'');const n=parseFloat(v.indexOf(',')<0?v:v.replace(',','.'));return isFinite(n)?n:0};
 // Tekst z pola, którego nie wolno zapisać jako liczby: minus, litery, dwa przecinki albo więcej niż max. Puste pole jest w porządku.
 export const badNum=(v,max)=>{const s=String(v??'').trim();return s!==''&&!(/^(\d+([.,]\d*)?|[.,]\d+)$/.test(s)&&num(s)<=max)};
 export const pl=(n,a,b,c)=>n+' '+(n===1?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
@@ -17,7 +17,7 @@ export const czyste=s=>{const t=bezSmieci(s).replace(/\t/g,' ');if(!/\p{L}/u.tes
 export const bezNumerow=(t,przed=/\S/)=>{let n=0,ile=0;const o=t.replace(/(^|\n|[,;] )([^\S\n]*)(\d{1,2})[.)][^\S\n]+(?=(\S))/g,(c,a,s,k,z)=>{if(+k!==n+1&&+k!==1)return c;n=+k;ile++;return przed.test(z)?a+s:c});return ile>1?o:t};
 export const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 export const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-export const today=()=>dk(new Date()), pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+export const today=()=>dk(new Date()), pd=k=>new Date(+k.slice(0,4),k.slice(5,7)-1,+k.slice(8));
 export const shift=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)};
 export const DN=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'],MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
 export const dlabel=k=>k===today()?'Dziś':k===shift(today(),-1)?'Wczoraj':k===shift(today(),1)?'Jutro':DN[pd(k).getDay()];

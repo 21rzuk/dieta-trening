@@ -57,9 +57,46 @@ const RAZEM=/(^|[^a-z])(taka|taki|takie|czyli|razem|wszystko|z tego|jako|w formi
 const inne=x=>{const n=nz(x.name||''),t=nz(x.txt||'');return x.brak||!/^(sok pomar|puree ziemniaczane$)/.test(n)||!/ ze? \S/.test(t)||/pomar|cytrus|sokow|wycisk|owoc|ziemn|kartof|masl|mlek|smiet|koper/.test(t)?x:{brak:1,txt:x.txt,ob:x.ob,od:x.od,kan:x.kan||x.txt,meal:x.meal,k:x.k,...x.il&&!x.szt?{gr:x.g}:{}}};
 const TA_SAMA=[['zup[a-z]{1,3}',/^(zup|krem z|krupnik|kwasnic|zalewajk|botwin|rosol|barszcz|zurek|kapusniak|grochow|flak|chlodnik|ramen|pho)/],['salat(k|ecz)[a-z]{1,3}',/^(salatk|caprese)/],['sok(u|i|iem)?',/^sok( |$)/],['ciast(o|a|em|u)',/^(sernik|szarlot|makowiec|ciasto (?!do|franc)|tort|murzynek|babka|piernik|brownie|keks|mazurek|karpatk)/],['ryb(a|y|e|ka|ke|ki)',RYBA],
   ['mies(o|a|em|ko|ka)',/^(piers|filet|udk|udzi|noga|kurcz|indyk|wolow|wieprz|schab|karkow|kaczk|krolik|kotlet|gulasz|pieczen|stek|zraz|zeber)/],['makaron[a-z]{0,2}',/^(makaron|spaghetti|penne|lasagn)/],['kotlet[a-z]{0,2}',/^kotlet/],['pierog[a-z]{0,2}',/^pierog/],['plack[a-z]{1,2}|placusz[a-z]+',/^plac/],['nalesnik[a-z]{0,2}',/^nalesnik/],['owsiank[a-z]',/^owsiank/],['pizz[a-z]',/^pizza/],['koktajl[a-z]{0,2}|szejk[a-z]{0,2}|smoothie',/^(koktajl|smoothie|shake)/]];
-export function sklad(L,tekst){if(!L)return L;if(L.some(x=>inne(x)!==x)){const{siec,zest}=L;L=L.map(inne);L.siec=siec;L.zest=zest}if(L.length<2)return L;const T=nz(tekst),{siec,zest}=L;let od=0;
-  const W=L.map(x=>{const t=nz(x.txt||''),i=t?T.indexOf(t,od):-1;if(i>=0)od=i+t.length;return{x,nie:i<0,a:i<0?od:i,b:od,n:nz(x.name||''),t,o:t.replace(OPIS,'')}}),oryg=String(tekst),precz=new Set;
-  const luka=i=>W[i-1].nie||W[i].nie?'|':T.slice(W[i-1].b,W[i].a),gramy=w=>w.x.il&&!w.x.szt&&!w.x.jed&&/\d|gram|dag|dek|litr|kilo|(^| )(ml|kg|g)( |$)/.test(w.t),tx=i=>oryg.slice(W[i].a,W[i].b),dop=i=>!obok(tx(i),/(^|\s)ze?\s*$/.test(luka(i))),ost=w=>oryg.slice(w.a,w.b).split(/\s/).at(-1),zostaw=(d,x)=>{Object.assign(W[d].x,x)};
+/* Osobną rzecz zaczyna tylko rozdzielacz. Rozdzielaczy jest kilka (ROZDZIAL), a sposobów opisania dania bez końca („z wykorzystaniem”, „był z”, „typu”, „na jogurcie”, „skropiona”),
+   więc lista jest rozdzielaczy: każde inne połączenie dania z czymś, co bywa jego częścią (CZESCI), to dalej to samo danie. Co czego częścią bywa, mówi rodzaj dania, nie zdanie:
+   „tort z borówkami” i „schabowy z ziemniakami” brzmią tak samo, a ziemniaki nie są częścią schabowego. Chleba, jogurtu, płatków i naleśników tu nie ma, bo w bazie są gołe i dodatek się do nich dolicza. */
+const ROZDZIAL=/[,;+&.!?\n\/*\d]|(^|[^a-z])(i|oraz|a|ale|plus|lub|albo|czy|do|dodatkowo|potem|pozniej|nastepnie|wczesniej|jeszcze|osobno|obok|tez|takze|rowniez|bez|nie|zamiast|po|popi[a-z]*|wypi[a-z]*|pi[lj][a-z]*|z?jad[a-z]*|zjem|sniadan[a-z]*|obiad[a-z]*|kolacj[a-z]*|deser[a-z]*|przekask[a-z]*|podwieczor[a-z]*)([^a-z]|$)/,
+  LACZY=/(^|[^a-z])(z|ze|w|we|na|o|od)([^a-z]|$)|[(:]/,
+  OWOC=/^(owoce (miesz|susz)|mus (owoc|jabl)|banan|jabl|grusz|borow|malin|truskaw|jagod|sliw|winogr|kiwi|mango|ananas|pomarancz|mandaryn|grejp|melon|arbuz|brzoskw|nektaryn|morel|wisni|czeresn|porzecz|jezyn|granat|figi|papaj|cytryn|limon|rabarb|rodzyn|zuraw|daktyl|jezyny)/,
+  JARZYNA={test:n=>!/^ziemn/.test(n)&&(WARZYWO.test(n)||/^(mieszanka warz|kukuryd|pieczark|grzyb|fasol|ogor|salat[ay]|rukol|roszpon|rzodkiew|kielk|oliwk|jarmuz|kalarep|rzepa|szparag|bakl|groch)/.test(n))},ORZECHY=/^(orzech|orzesz|migdal|pistacj|nerkow|slonecz|pestk|sezam|siemi|nasion|wiork|kokos|mak( |$))/,
+  SLODKIE=/^(czekolad|dzem|konfitur|powidl|miod|cukier|karmel|toffi|masa krow|krem czek|krem orz|kakao$|lukier|polewa|krowk|beza)/,TLUSZCZ=/^(olej|oliw|maslo( |$)|margaryn|smalec|majonez|sos (wineg|vineg|czosn|jogurt))/,KWASNE=/^(smietan|jogurt (nat|grec)|kefir|bita smiet|smietank|mascarp|ricott|twarog|serek (homog|kremow|smiet|kanap)|ser (bialy|twarog))/,
+  ZBOZA=/^(platki|otreby|maka( |$)|kasza|tapiok|musli|granola|orkisz|amarant|komos|ryz dmuch|ciecierz|fasola|soczew|odzywk|zurawin)/;
+const TYPU=/^[\s("„”]*(typu|a la|ala)([^a-z]|$)/;
+const jeden=(...q)=>n=>q.some(q=>q.test(n));
+const CZESCI=[[/^(tort( |$)|sernik|szarlot|makowiec|murzynek|babka(?! ziem)|babecz|piernik|brownie|keks|mazurek|karpatk|muffin(?!ka ang)|ciast(o|k|ecz)|brioszk|drozdzowk|placek droz|tarta|eklerk|wafel|torcik|baton|tiramisu|pianka|strudel|jagodziank|zbozow)/,jeden(OWOC,ORZECHY,SLODKIE,KWASNE,ZBOZA,/^(marchew|dyni|cukin|burak|batat|mleko w proszku|jajk|zoltk|bialk)/)],
+  [/^(surowk|coleslaw|mizeri|buraczki|salatka z (kap|bur|pom|ogor|march|sel|por))/,jeden(OWOC,JARZYNA,TLUSZCZ,KWASNE,ORZECHY)],
+  [/^(szaszlyk|gulasz|leczo|ratatuj|curry (?!\()|potrawka|fasolka po|bigos|chili|strogonow|boeuf|paella|kociolek|kurczak (w sosie|curry|po))/,jeden(MIESO,RYBA,/^(papryk|cebul|pieczark|grzyb|pomidor|cukin|marchew|bakl|mieszanka warz|warzywa na|fasola|czosn|tofu|krewet)/)],
+  [/^(papryka|cukinia|bakl[a-z]*|pomidor|kabacz[a-z]*|pieczark[a-z]*) ?(fasz|nadz)/,jeden(MIESO,RYBA,SER,JARZYNA,/^(ryz|kasza|boczek)/)],
+  [/^(golabk|rolad|zraz)/,(n,d)=>jeden(MIESO,RYBA,SER,/^(pieczark|grzyb|cebul|cukin|ogorek kisz|sliwki susz|szpinak)/)(n)||/^sos pom/.test(n)&&/w sosie/.test(d)],
+  [/^(musli|granola)/,jeden(ORZECHY,/^(platki|otreby|kasza|amarant|rodzyn|zuraw|daktyl|owoce susz|sliwki susz|morele susz|czekolad)/)],
+  [/^(sok|koktajl|smoothie|shake|lemoniad|kompot|nektar)/,jeden(OWOC,JARZYNA)],[/^galaretk/,jeden(OWOC)],[/^(budyn|pudding|kisiel|mus )/,jeden(/^(tapiok|kasza|platki|nasion|mleko|skrob)/)]];
+const sama5=(d,n)=>{const w=n.split(' ')[0].slice(0,5);return w.length>4&&/^(zup|krem|krupn|kapusn|rosol|barszcz|ogorkow|chlodnik|salatk|surowk|pasta|sos )/.test(d)&&(d.includes(w)||/^kapus/.test(w)&&/^kapusn/.test(d))};
+const czescia=(d,n)=>sama5(d,n)||CZESCI.some(([a,b])=>a.test(d)&&b(n,d));
+/* gdzie w zdaniu stoi każda rzecz i co jest między nimi */
+function miejsca(L,tekst){const T=nz(tekst),oryg=String(tekst);let od=0;
+  const W=L.map(x=>{const t=nz(x.txt||''),i=t?T.indexOf(t,od):-1;if(i>=0)od=i+t.length;return{x,nie:i<0,a:i<0?od:i,b:od,n:nz(x.name||''),t,o:t.replace(OPIS,'')}}),
+    luka=i=>W[i-1].nie||W[i].nie?'|':T.slice(W[i-1].b,W[i].a),gramy=w=>w.x.il&&!w.x.szt&&!w.x.jed&&/\d|gram|dag|dek|litr|kilo|(^| )(ml|kg|g)( |$)/.test(w.t),tx=i=>oryg.slice(W[i].a,W[i].b),dop=i=>!obok(tx(i),/(^|\s)ze?\s*$/.test(luka(i)));
+  return{W,T,oryg,luka,gramy,tx,dop}}
+/* osobna rzecz dopiero po rozdzielaczu (ROZDZIAL): opis dania, jakikolwiek by był, to dalej to danie */
+function opisane({W,T,luka,gramy,tx},precz){
+  for(let d=0;d+1<W.length;d++){const D=W[d];if(precz.has(d)||D.nie||D.x.brak)continue;let i=d+1;if(!W[i].nie&&!W[i].x.il&&TYPU.test(T.slice(D.b,W[i].a)+W[i].t)&&!ROZDZIAL.test(T.slice(D.b,W[i].a).replace(/\ba\b/,''))){if(/^(typu|a|la|a la|ala)$/.test(W[i].t)&&i+1<W.length&&!W[i+1].nie&&!W[i+1].x.il&&/^\s*$/.test(luka(i+1)))i++;if(W[i].x.brak&&!/^(a )?la /.test(W[i].t))continue;if(i>d+1)precz.add(d+1);precz.add(!W[i].x.brak&&grp(D.x.name)&&grp(D.x.name)===grp(W[i].x.name)?d:i);continue} // „ser typu feta” to feta, „batonik typu musli” to batonik
+    while(i<W.length&&W[i].x.brak&&!W[i].nie&&!W[i].x.il&&i<d+4)i++;if(i>=W.length||W[i].nie||W[i].x.brak)continue;
+    const g=D.t.replace(/^.* (?=(owoc|warzyw|salat|koktajl|soki?|szejk|smoothie)[a-z]*$)/,''),lista=/^owoc/.test(g)&&/^owoce miesz/.test(D.n)?OWOC:/^warzyw/.test(g)&&/^mieszanka warz/.test(D.n)?JARZYNA:/^salatk/.test(g)&&/^salatka jarz/.test(D.n)&&!wPrzepisieTxt(D)?{test:n=>[JARZYNA,OWOC,SER,RYBA,MIESO,TLUSZCZ,ORZECHY,KWASNE,JAJKO,/^(tunczyk|awokad|ciecierz|soczew|makaron|kuskus)/].some(q=>q.test(n))}:null,
+      // nawias bywa już w nazwie rzeczy: „sok warzywny (marchew”; skład zaczęty w samym daniu ciągnie się po przecinku: „sok z marchewek, jabłek”
+      l0=T.slice(D.b,W[i].a)+(/^.*[(:]\s*/.exec(W[i].t)||[''])[0],ciagDop=/^(.* ze? .*?)(\s*,|\s+i|\s+oraz)\s+$/.exec(D.t+l0),l=ciagDop&&(/(ow|ek)$/.test(ciagDop[1])||DOPEL.test(ciagDop[1].split(' ').at(-1)))&&!ROZDZIAL.test(ciagDop[1])&&!nowa(tx(i))?' z ':l0,naw=/\(/.test(l)&&!/\)/.test(l),kr=!!lista&&/^[a-z\s]*[-–]\s*$/.test(l);
+    if(l.length>45||ROZDZIAL.test(l)||l.split(/[^a-z]+/).some(w=>DOPEL.test(w)&&!BEZ_ODM.test(w))||!(LACZY.test(l)||kr||/[a-z]/.test(l)&&obok(tx(i))))continue;
+    const jest=n=>lista?lista.test(n):czescia(D.n,n);if(!jest(W[i].n))continue;
+    const S=[i],wyl=naw||kr||/:/.test(l),na=obok(tx(i),/(^|\s)ze?\s*$/.test(l));for(i++;i<W.length&&!W[i].nie&&!W[i].x.brak&&jest(W[i].n);i++){const l=luka(i);if(naw?/\)/.test(l):!/^\s*(,|i|oraz|,\s*i|(,|i|oraz)?\s*ze?)?\s*([a-z]+(a|ym|im|ymi|imi|ych|ich|ego|ej)\s+)?$/.test(l))break;if(!wyl&&!/ze?\s*$/.test(l)&&(na?!obok(tx(i),/(^|\s)ze?\s*$/.test(l)):nowa(tx(i))&&!/(ow|ych|ich|ego)$/.test(W[i].t)))break;S.push(i)}
+    if(lista){if(S.length>1||wyl)precz.add(d)}else S.forEach(i=>{if(!gramy(W[i])&&!ODMIERZ.test(tx(i)))precz.add(i)})}}
+/* to samo, gdy danie znalazła dopiero duża baza („warzywne curry z marchewki i cebuli”) */
+export function opis(L,tekst){if(!L||L.length<2)return L;const M=miejsca(L,tekst),precz=new Set;opisane(M,precz);if(!precz.size)return L;const{siec,zest}=L;L=L.filter((x,i)=>!precz.has(i));L.siec=siec;L.zest=zest;return L}
+export function sklad(L,tekst){if(!L)return L;if(L.some(x=>inne(x)!==x)){const{siec,zest}=L;L=L.map(inne);L.siec=siec;L.zest=zest}if(L.length<2)return L;const{siec,zest}=L;
+  const M=miejsca(L,tekst),{W,T,oryg,luka,gramy,tx,dop}=M,precz=new Set,ost=w=>oryg.slice(w.a,w.b).split(/\s/).at(-1),zostaw=(d,x)=>{Object.assign(W[d].x,x)};
   /* rzeczy po daniu: {typ: 'z' z czego jest, 'o' co obok, '(' w nawiasie, ':' po dwukropku, i: które} */
   const po=d=>{const o=[],luzno=OGOLNE.test(W[d].o.split(' ')[0])||/^sok( |$)/.test(W[d].t);let typ='',naw=0,kropka=0;for(let i=d+1;i<W.length;i++){const l=luka(i);
       if(i===d+1&&(/\([^)]*$/.test(T.slice(W[d].a,W[d].b))||/^\s*\(\s*[a-z]+(on|an|t)[aey]\s+$/.test(l))&&!l.includes(')')){naw=1;typ='('}else if(i===d+1){const m=(/^zupa (warzyw|jarzyn)/.test(W[d].n||W[d].t)?/^\s*([(:.]|-\s|–)?\s*(z|ze)?\s*$/:/^\s*([(:]|-\s|–)?\s*(z|ze)?\s*$/).exec(l);if(m&&(m[1]||m[2])){kropka=m[1]==='.';naw=m[1]==='(';typ=m[1]?m[1]==='('?'(':':':dop(i)?'z':'o'}else if(/^\s*ze? [a-z ]+$/.test(l)&&dop(i)&&!nowa(tx(i),luzno)&&l.trim().split(/ +/).slice(1).every(w=>DOPEL.test(w)||MIARA_D.test(w)))typ='z'; // „gulasz z wołowiny marchewki i cebuli”, gdy „z wołowiny” siedzi już w gulaszu
@@ -159,6 +196,7 @@ export function sklad(L,tekst){if(!L)return L;if(L.some(x=>inne(x)!==x)){const{s
     const obce=/^(musli|granola)/.test(D.n)?P.findIndex(p=>!wPrzepisie(D.x,W[p.i].x)):-1; // „musli z jogurtem i śliwkami”: śliwki dołożone po jogurcie
     usun((w,p)=>!gramy(w)&&!ODMIERZ.test(tx(p.i))&&wPrzepisie(D.x,w.x)&&(obce<0||P.indexOf(p)<obce));
   }
+  opisane(M,precz);
   for(let i=0;i+1<W.length;i++)if(W[i].x.brak&&/^kawal(ecz)?kami$/.test(W[i].t)&&/^\s*$/.test(luka(i+1)))precz.add(i); // „zupa z kawałkami kurczaka”
   // „curry z ryżem” to danie, a nie dwa gramy przyprawy
   for(let d=0;d+1<W.length;d++){const D=W[d];if(D.x.brak||!/curry/.test(D.n))continue;if(D.nie&&/^mieszanka warz/.test(W[d+1].n)&&/curry ze? $/.test(T.slice(0,W[d+1].a)))precz.add(d+1);const r=[d+1,d+2,d+3].find(i=>i<W.length&&/^ryz/.test(W[i].n)&&!W[i].x.il&&/(^|\s)(z|i)\s*$/.test(T.slice(0,W[i].a))&&!/[,.;\n]/.test(T.slice(W[d].b,W[i].a)));if(!r)continue;

@@ -452,3 +452,31 @@ zupa i żurek|zupa pomidorowa=400;zurek z kielbasa i jajkiem=400
 # o innej porze to druga porcja, a nie to samo danie wspomniane jeszcze raz (2 sty)
 pizza. wieczorem pizza|pizza=300;pizza=300
 rosół z makaronem. Wieczorem znów zupa|rosol z makaronem=400;zupa pomidorowa=400
+# osobną rzecz zaczyna tylko rozdzielacz; każdy inny opis dania to dalej to danie (2 sty)
+tort z malinami i kawa|tort smietankowy=120;kawa czarna=250
+kawałek sernika z brzoskwiniami, potem banan|sernik=120;banan=120
+babeczka z ciecierzycy z jagodami|babka marmurkowa=80
+surówka z kiszonej kapusty z jabłkiem i cebulą skropiona olejem, ziemniaki|surowka z kiszonej kapusty=150;ziemniaki=250
+mizeria na jogurcie i kotlet schabowy|mizeria=150;kotlet schabowy=150
+surówka z sosem winegret (mix: sałata, ogórek, pomidor)|surowka z kapusty=150
+szaszłyki z papryką i kurczakiem, chleb|szaszlyk z karkowki=200;chleb pszenny=35
+gulasz z indykiem i pomidorami, kasza gryczana|gulasz wolowy=300;kasza gryczana=150
+owoce - gruszka, kiwi, śliwka|gruszka=170;kiwi=75;sliwki=45
+świeży soczek był z jabłek, gruszek i selera|sok=250
+sok warzywny (marchew, burak, seler) i banan|sok=250;banan=120
+granola składająca się z płatków owsianych, migdałów i rodzynek, jogurt|granola=50;jogurt naturalny=150
+batonik typu musli|baton proteinowy=50
+ser typu feta|feta=30
+pudding z tapioki z mango|pudding=200;mango=150
+# a po rozdzielaczu i przy tym, co leży obok, nic nie ginie
+tort, maliny|tort smietankowy=120;maliny=100
+tort i maliny|tort smietankowy=120;maliny=100
+sernik, do tego truskawki|sernik=120;truskawki=150
+ciasto banan jabłko|ciasto=100;banan=120;jablko=180
+surówka z kapusty, pomidor, ogórek|surowka z kapusty=150;pomidor=150;ogorek=150
+szaszłyk z frytkami i surówką|szaszlyk z karkowki=200;frytki=150;surowka z kapusty=150
+gulasz z ziemniakami i ogórkiem kiszonym|gulasz wolowy=300;ziemniaki=250;ogorek kiszony=60
+zrazy z kaszą i buraczkami|zrazy wolowe=200;kasza gryczana=150;buraczki zasmazane=150
+granola z jogurtem i bananem|granola=50;jogurt naturalny=150;banan=120
+galaretka z bitą śmietaną|galaretka=200;bita smietana=30
+ciasto z 50 g orzechów|ciasto=100;orzechy wloskie=50

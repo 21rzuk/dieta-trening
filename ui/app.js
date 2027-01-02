@@ -137,7 +137,7 @@ if(window.visualViewport){const vv=visualViewport,bo=document.body,ram=top!==sel
       if(a&&performance.now()<plan)return; // miejsce już czeka, klawiatura dopiero jedzie
       bo.classList.remove('kb');if(!a&&y0!==null){const y=y0;y0=null;if(Math.abs(scrollY-y)>1)scrollTo(0,y)}}, // strona pod arkuszem wraca tam, gdzie stała
     petla=()=>{raf=0;kb();if(performance.now()<kon)raf=requestAnimationFrame(petla)};
-  kbSpr=(ms=700)=>{kon=Math.max(kon,performance.now()+ms);kb();if(!raf)raf=requestAnimationFrame(petla)}; // klawiatura i strona jadą chwilę, a zdarzenia nie zawsze przychodzą na koniec
+  kbSpr=(ms=700)=>{kon=Math.max(kon,performance.now()+ms);kb();if(!raf&&(pole()||y0!==null))raf=requestAnimationFrame(petla)}; // klawiatura i strona jadą chwilę, a zdarzenia nie zawsze przychodzą na koniec
   vv.addEventListener('resize',()=>kbSpr());vv.addEventListener('scroll',()=>kbSpr(300));
   document.addEventListener('focusin',e=>{if(!e.target.matches(POLE))return;if(y0===null&&e.target.closest('#sheet'))y0=scrollY;kbSpr(1200)});document.addEventListener('focusout',()=>setTimeout(kbSpr,60));
   if(ram){const f=pisz;pisz=(p,all)=>{bo.classList.add('pis');widac(p);f(p,all)}}
@@ -462,7 +462,8 @@ const kalS=()=>sheet('Kalendarz',revCard(revNow())+regular(IC.go)+ // pod datą 
   `<div class="btns fit"><label class="btn sec2 inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label><button class="btn sec2" data-a="wagaA">${lastW()?'Waga '+wagaZm():'Zapisz wagę'}</button></div>`,'',null,'kal');
 function render(){
   whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():vTrening();
-  $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');
+  const n=$('#nav');if(!n.firstChild)n.innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}">${t[2]}${t[1]}</button>`).join('');
+  for(const b of n.children)b.setAttribute('aria-current',tab===b.dataset.t); // te same przyciski: wyrzucenie tego z fokusem kosztuje dodatkowe układanie strony
   tick();upBar();zakl();PLY.paint($('#v'));RU.daj('po',{tab,cur});
 }
 // zakładki na dole: wybrana jest cała na ekranie, z kawałkiem sąsiedniej (długa nazwa planu, „Większy tekst” na iPhonie); stuknięta (st) przesuwa się tylko o tyle, ile była ucięta, żeby nie uciekła spod palca przed drugim stuknięciem

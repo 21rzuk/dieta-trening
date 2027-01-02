@@ -5,7 +5,7 @@
 const fs=require('fs');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 (async()=>{
 const V=(fs.readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+'?v='+V);
-const {zdanie,posilek,indeks,nicZj}=await I('zdanie.js'),{BASE,unitsOf}=await I('foods.js'),{nz}=await I('util.js');
+const {zdanie,posilek,kandydaci,nicZj}=await I('zdanie.js'),{BASE,unitsOf}=await I('foods.js'),{nz}=await I('util.js');
 const full=f=>({...f,units:unitsOf(f.name)});
 const HIST=`Skyr naturalny (Piątnica)|64|12|0|4|200
 Banan|89|1.1|0.3|23|120
@@ -135,7 +135,7 @@ const exp=s=>s.split(' // ').map(v=>v.split('; ').map(x=>{if(x==='!')return null
 const fits=(e,o)=>e===null?!!o.brak:!o.brak&&e[0].test(nz(o.name))&&o.g>=e[1]-.5&&o.g<=e[2]+.5&&(!e[3]||!o.sure); // „?” na końcu: ma pytać „sprawdź, czy o to chodzi”
 const perm=(E,O)=>!E.length||O.some((o,i)=>fits(E[0],o)&&perm(E.slice(1),O.filter((_,j)=>j!==i)));
 const good=(s,O)=>exp(s).some(E=>E.length===O.length&&perm(E,O)),show=O=>O.map(o=>o.brak?`[? ${o.txt}]`:`${o.name} ${Math.round(o.g*10)/10} g${o.sure?'':' ?'}`).join(' + ');
-const v=process.argv.includes('-v'),J0=indeks(K0),J1=indeks(K1);
+const v=process.argv.includes('-v'),J0=kandydaci([],unitsOf,null,BASE),J1=kandydaci(HIST,unitsOf,null,BASE);
 for(const[tyt,L,min]of[['strojone',STROJONE,37],['kontrolne',KONTROLNE,37],['świeże',SWIEZE,20]]){let n=0;
   for(const[h,z,e]of L){const O=zdanie(z,h?J1:J0),g=good(e,O);n+=g;if(v||!g)console.log('     '+(g?'':'źle: ')+z+' → '+show(O))}
   ok(n>=min,`zdania ${tyt}: ${n} z ${L.length}`)}

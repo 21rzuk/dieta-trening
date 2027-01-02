@@ -25,20 +25,6 @@ class Slownik{
   jest(w){if(!/^[a-z]+$/.test(w))return false;if(this.numer(w)>=0)return true;const J=this.J;for(let p=J.indexOf(w);p>=0;p=J.indexOf(w,p+1))if(!lit(J.charCodeAt(p-1))&&!lit(J.charCodeAt(p+w.length)))return true;return false}
   // Skąd typoAlts bierze słowa o jedną pomyłkę dalej: pomyłka jest w drugiej połowie, więc zgadza się początek, albo w pierwszej, więc zgadza się koniec, albo to dwie zamienione litery na środku.
   bliskie(w){const o=[];if(w.length<4||!/^[a-z]+$/.test(w))return o;const h=w.length>>1,daj=i=>{const x=this.slowo(i);if(x.length>2&&/^[a-z]+$/.test(x))o.push(x)};this.zakres(w.slice(0,h),daj);this.zakres(w.slice(0,h-1)+w[h]+w[h-1],daj);this.gdzie(w.slice(h),daj);return o}}
-/* Lista podstawowa: dwa tysiące nazw to 50 KB, które przegląda się całe w kilkanaście mikrosekund, więc spisu słów nie ma wcale. Nazwy stoją jedna pod drugą w jednym napisie. */
-const znakS=c=>lit(c)||c>47&&c<58||c===44||c===37; // z czego jest słowo: mała litera, cyfra, przecinek, procent
-export class Nazwy{
-  constructor(B){const J=this.J='\n'+nzCaly(B.map(f=>f.name).join('\n'))+'\n',N=this.N=J.slice(1,-1).split('\n'),P=this.P=new Uint32Array(N.length+1);let p=1;N.forEach((n,i)=>{P[i]=p;p+=n.length+1});P[N.length]=p}
-  // f(i): nazwy, w których stoi w; cale: tylko jako całe słowo; od: tylko na początku nazwy
-  gdzie(w,f,cale){const{J,P}=this;let i=0;for(let p=J.indexOf(w);p>=0;p=J.indexOf(w,p)){if(cale&&(znakS(J.charCodeAt(p-1))||znakS(J.charCodeAt(p+w.length)))){p++;continue}i=this.ktora(p,i);f(i);p=P[i+1]}}
-  ktora(p,a=0){const P=this.P;let b=P.length-1;while(b-a>1){const s=a+b>>1;if(P[s]<=p)a=s;else b=s}return a}
-  numer(n){const J=this.J,x=n+'\n';for(let p=J.indexOf(x);p>=0;p=J.indexOf(x,p+1))if(J.charCodeAt(p-1)===10)return this.ktora(p);return-1}
-  odS(w,f){for(let p=this.J.indexOf('\n'+w);p>=0;p=this.J.indexOf('\n'+w,p+1))f(this.ktora(p+1))} // nazwy, które zaczynają się od w
-  ma(w){return this.J.includes(w)}
-  // słowa z samych liter, od trzech w górę, które mają w sobie w; pocz: tylko zaczynające się od w
-  slowaZ(w,pocz,f){const J=this.J;for(let p=J.indexOf(w);p>=0;){let a=p,b=p+w.length;if(!pocz||!znakS(J.charCodeAt(p-1))){while(znakS(J.charCodeAt(a-1)))a--;while(znakS(J.charCodeAt(b)))b++;const x=J.slice(a,b);if(x.length>2&&/^[a-z]+$/.test(x))f(x)}p=J.indexOf(w,b)}}
-  formy(w){const o=new Set,s=stem(w);this.slowaZ(w.slice(0,2),1,x=>{if(!o.has(x)&&stem(x)===s)o.add(x)});return[...o]}
-  bliskie(w){const o=new Set,daj=x=>{o.add(x)};if(w.length>3&&/^[a-z]+$/.test(w)){const h=w.length>>1;this.slowaZ(w.slice(0,h),1,daj);this.slowaZ(w.slice(0,h-1)+w[h]+w[h-1],1,daj);this.slowaZ(w.slice(h),0,daj)}return[...o]}}
 /* „coca-cola”, „m&m”: w słowniku stoją kawałki, a cały zapis sprawdza się w nazwie */
 export const kawalki=w=>{const K=slowaN(w);return K.length===1&&K[0]===w?null:K};
 

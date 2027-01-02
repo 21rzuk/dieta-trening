@@ -150,8 +150,9 @@ async function uszkodzone(){const D=dzien(NOW),Z=[['urwany plik zapisu','{"days"
 
 // ---- Cztery tygodnie życia dzień po dniu: telefon wraca z kieszeni zamiast otwierać się od nowa, wieczorem zostaje byle jaki ekran, a po każdej rzeczy zgadza się zapis (miesiac.js). Zaczyna tydzień przed --dzien, więc zwykle są w nich święta ----
 const ZYJE=['wszystko','dieta','nowa'],MIES=[];
-async function zycie(){const T0=new Date(NOW);T0.setDate(T0.getDate()-7);T0.setHours(7,0,0,0);const kto=arg('osoba','')&&CZESCI.includes('miesiac')?arg('osoba','').split(','):ZYJE;
-  await Promise.all(osoby(+T0).filter(o=>kto.includes(o.id)).map(o=>rob(async()=>{const w=await miesiac({tel,osoba:o,dni:+arg('dni',28),ziarno:ZIARNO,szkice:!process.argv.includes('--bez-zamykania')&&await maSzkice(),zglos});MIES.push({...w,bledy:w.bledy.length});console.log(`Dzień po dniu, ${w.osoba}: dni ${w.dni}${tel.stara?`, połowa na ${tel.stara}`:''}, wpisane rzeczy ${w.rzeczy}, treningi ${w.treningi}, stuknięcia ${w.stukniec}`+(process.argv.includes('-v')?'. '+Object.entries(w.licz).map(([k,v])=>k+' '+v).join(', '):''))})))}
+async function zycie(){const T0=new Date(NOW);T0.setDate(T0.getDate()-7);T0.setHours(7,0,0,0);const kto=arg('osoba','')&&CZESCI.includes('miesiac')?arg('osoba','').split(','):ZYJE,L=osoby(+T0),brak=kto.filter(k=>!L.some(o=>o.id===k));
+  if(brak.length)throw Error(`w miesiącu nie ma osoby ${brak.join(', ')}, są: ${L.map(o=>o.id).join(', ')}`);
+  await Promise.all(L.filter(o=>kto.includes(o.id)).map(o=>rob(async()=>{const w=await miesiac({tel,osoba:o,dni:+arg('dni',28),ziarno:ZIARNO,szkice:!process.argv.includes('--bez-zamykania')&&await maSzkice(),zglos});MIES.push({...w,bledy:w.bledy.length});console.log(`Dzień po dniu, ${w.osoba}: dni ${w.dni}${tel.stara?`, połowa na ${tel.stara}`:''}, wpisane rzeczy ${w.rzeczy}, treningi ${w.treningi}, stuknięcia ${w.stukniec}`+(process.argv.includes('-v')?'. '+Object.entries(w.licz).map(([k,v])=>k+' '+v).join(', '):''))})))}
 
 // ---- Wynik jednego przebiegu albo kilku scalonych (--razem=folder1,folder2): porównanie z punktem odniesienia, raport i wydruk ----
 const WSZYSTKO=['ekrany','pola','zadania','dwa-razy','losowo','zapis','miesiac'],suma=(L,f)=>L.reduce((a,x)=>a+f(x),0),zbior=(L,f)=>[...new Set(L.flatMap(f))];

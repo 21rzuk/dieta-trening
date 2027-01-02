@@ -633,19 +633,19 @@ const NAPOJ=/^(kawa|herbata|woda|wodka|piwo|wino|cola|sok|napoj|mleko|kefir|masl
 /* k: dzień, w którym ktoś dopisuje do zaczętego posiłku. Wtedy na górze jest to, co zwykle było razem z tym, a rzeczy już wpisane schodzą niżej. Pomiar na 240 zmyślonych osobach (rynek, posiłki, których
    nie trafiły karty): następna rzecz jest pierwsza w 32% zamiast 20%, w trójce w 64% zamiast 46%. Gotowy wiersz „reszta tego posiłku” odpadł: w 7 na 10 razy miał w sobie coś, czego ktoś nie zjadł. */
 export function recents(meal,nie,k0){ // nie(pozycja): czego nie brać pod uwagę
-  const m=new Map,ks=Object.keys(S.days).sort().reverse().slice(0,45);
-  ks.forEach((k,di)=>{const dz=new Map;for(const i of S.days[k].items){if(!(i.g>0)||nie&&nie(i))continue;const n=i.name.toLowerCase(),kl=n+'|'+i.meal,y=dz.get(kl);let x=m.get(n);
-    if(y&&Math.abs(y.g-i.g)<.5&&!NAPOJ.test(nz(n))&&naraz(y.id,i.id)){y.n++;y.id=i.id;continue}
-    if(!x)m.set(n,x={name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'ostatnio',rc:1,cnt:0,cm:0,last:di,P:[]});
-    const tu=i.meal===meal,p={g:i.g,n:1,di,tu,id:i.id};dz.set(kl,p);if(y){x.P[x.P.indexOf(y)]=p;continue} // dwa razy jednego dnia: liczy się ta późniejsza
-    x.P.push(p);x.cnt++;if(tu)x.cm++}});
-  for(const x of m.values()){const L=x.cm?x.P.filter(p=>p.tu):x.P,ost=L.filter(p=>p.di===L[0].di).pop(),W=calaSzt(x.name),
+  const m=new Map,po=new Map,ks=Object.keys(S.days).sort().slice(-45).reverse(); // nazwa małymi literami -> {x: to, co oddajemy, P: porcje od najnowszej, D i dz: co dziś już było w tym posiłku}; po: to samo po nazwie z dnia, bo te same wracają codziennie
+  for(let di=0;di<ks.length;di++)for(const i of S.days[ks[di]].items){if(!(i.g>0)||nie&&nie(i))continue;let w=po.get(i.name);
+    if(!w){const n=i.name.toLowerCase();w=m.get(n);if(!w)m.set(n,w={n,x:{name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'ostatnio',rc:1,cnt:0,cm:0,last:di,gs:0,raz:0},P:[],D:-1,dz:null,z:0});po.set(i.name,w)}
+    if(w.D!==di){w.D=di;w.dz={}}const y=w.dz[i.meal];
+    if(y&&Math.abs(y.g-i.g)<.5&&!NAPOJ.test(nz(w.n))&&naraz(y.id,i.id)){y.n++;y.id=i.id;continue}
+    const tu=i.meal===meal,p=w.dz[i.meal]={g:i.g,n:1,di,tu,id:i.id};if(y){w.P[w.P.indexOf(y)]=p;continue} // dwa razy jednego dnia: liczy się ta późniejsza
+    w.P.push(p);w.x.cnt++;if(tu)w.x.cm++}
+  for(const{x,P}of m.values()){const L=x.cm?P.filter(p=>p.tu):P,ost=L.filter(p=>p.di===L[0].di).pop(),W=calaSzt(x.name),
       czesc=p=>p.n<2&&W.find(s=>[.25,1/3,.5,.75].some(u=>Math.abs(p.g-u*s)<=.6)),cala=czesc(ost),p=cala&&L.filter(p=>Math.abs(p.g-ost.g)<=.6).length<2?L.find(p=>!czesc(p))||{g:cala,n:1}:ost;
-    x.gs=p.g;x.raz=p.n;x.g=p.n>1?r1(p.g*p.n):p.g;delete x.P}
-  const w=new Set(((S.days[k0]||{}).items||[]).filter(i=>i.meal===meal).map(i=>i.name.toLowerCase())),R=new Map;
-  if(w.size)ks.forEach((k,di)=>{if(k===k0)return;const N=new Set(S.days[k].items.filter(i=>i.meal===meal&&i.g>0).map(i=>i.name.toLowerCase())),ile=[...w].filter(n=>N.has(n)).length;for(const n of N)R.set(n,(R.get(n)||0)+Math.exp(-di/30)*(.1+ile-w.has(n)))});
-  const z=x=>R.get(x.name.toLowerCase())||0;
-  return[...m.values()].sort((a,b)=>z(b)-z(a)||b.cm-a.cm||b.cnt-a.cnt||a.last-b.last)}
+    x.gs=p.g;x.raz=p.n;x.g=p.n>1?r1(p.g*p.n):p.g}
+  const tam=new Set(((S.days[k0]||{}).items||[]).filter(i=>i.meal===meal).map(i=>i.name.toLowerCase()));
+  if(tam.size)ks.forEach((k,di)=>{if(k===k0)return;const N=new Set(S.days[k].items.filter(i=>i.meal===meal&&i.g>0).map(i=>i.name.toLowerCase())),ile=[...tam].filter(n=>N.has(n)).length;for(const n of N){const w=m.get(n);if(w)w.z+=Math.exp(-di/30)*(.1+ile-tam.has(n))}});
+  return[...m.values()].sort((a,b)=>b.z-a.z||b.x.cm-a.x.cm||b.x.cnt-a.x.cnt||a.x.last-b.x.last).map(w=>w.x)}
 
 /* ---------- baza online: Open Food Facts (darmowa, bez klucza) ----------
    Limit serwera: około 10 wyszukiwań na minutę, dlatego szukamy dopiero po kliknięciu.

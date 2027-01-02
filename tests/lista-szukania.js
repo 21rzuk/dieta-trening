@@ -1,0 +1,38 @@
+// Test: litera w „Dodaj” rysuje najpierw wiersze, które widać, a resztę zaraz po tej klatce. Ta sama lista, ta sama kolejność, przewinięta lista nie skacze. Dane wymyślone.
+// 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/lista-szukania.js [light|dark]
+let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
+const fs=require('fs'),path=require('path');
+const CHROME=process.env.CHROME||(fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined);
+const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
+let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
+const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const SEED={settings:{},days:{[D(-1)]:{items:[{id:'a1',meal:1,name:'Kotlet babci Zosi',kcal:300,p:20,f:15,c:10,g:150}]}},foods:{x1:{id:'x1',name:'Granola domowa',kcal:450,p:10,f:15,c:60,g:50}},routines:{},workouts:{},favs:{},savedAt:Date.now()};
+(async()=>{
+const b=await chromium.launch({...(CHROME?{executablePath:CHROME}:{}),args:['--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:process.argv[2]||'light',hasTouch:true});
+await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'}));
+await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);localStorage.setItem('fit.zdr','1')},JSON.stringify(SEED));
+const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
+await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').first().click();
+await p.fill('#q','nutella');await p.waitForFunction(()=>/Nutella/.test(document.querySelector('#fl').innerText));
+// wiersze tuż po literze (jeszcze przed klatką) i po chwili
+const litera=q=>p.evaluate(async q=>{const W=()=>[...document.querySelectorAll('#fl .row [data-a=pick]')].map(x=>x.dataset.i+' '+x.innerText.replace(/\s+/g,' ')),e=document.querySelector('#q');e.value=q;e.dispatchEvent(new InputEvent('input',{bubbles:true}));const od=W();await new Promise(r=>setTimeout(r,120));return{od,po:W()}},q);
+const s=await litera('ser');
+ok(s.po.length===60,'„ser”: w końcu cała lista, '+s.po.length+' wierszy');
+ok(s.od.length>=13&&s.od.length<20,'od razu tylko tyle, ile mieści ekran: '+s.od.length);
+ok(s.od.every((x,i)=>x===s.po[i])&&s.po.every((x,i)=>x.startsWith(i+' ')),'pierwsze wiersze zostają na swoich miejscach, numery idą po kolei');
+// litery szybsze niż klatka: zostaje tylko ostatnia lista
+const w=await p.evaluate(async()=>{const e=document.querySelector('#q');for(const q of['mle','mlek','mleko']){e.value=q;e.dispatchEvent(new InputEvent('input',{bubbles:true}))}await new Promise(r=>setTimeout(r,150));return[...document.querySelectorAll('#fl .row [data-a=pick]')].map(x=>x.dataset.i+' '+x.innerText.replace(/\s+/g,' '))});
+const m=await litera('mlek'),m2=await litera('mleko');
+ok(w.length===m2.po.length&&w.every((x,i)=>x===m2.po[i]),'trzy litery w jednej klatce: lista ostatniej, bez resztek po poprzednich ('+w.length+')');
+// stuknięcie w daleki wiersz bierze właśnie ten produkt
+await litera('ser');const n=await p.evaluate(()=>{const b=document.querySelectorAll('#fl .row [data-a=pick]')[45];b.scrollIntoView({block:'center'});return b.querySelector('div').firstChild.textContent.trim()});
+// ten sam tekst narysowany jeszcze raz (duża baza doszła, zmienił się posiłek): lista stoi, gdzie stała
+const y=await p.evaluate(async()=>{const s=document.querySelector('#sheet'),a=s.scrollTop,e=document.querySelector('#q');e.dispatchEvent(new InputEvent('input',{bubbles:true}));const n=document.querySelectorAll('#fl .row').length,b=s.scrollTop;await new Promise(r=>setTimeout(r,120));return{a,b,c:s.scrollTop,n}});
+ok(y.a>500&&y.a===y.b&&y.b===y.c&&y.n>=60,'ten sam tekst rysuje się cały naraz, przewinięcie zostaje '+JSON.stringify(y));
+await p.locator('#fl .row [data-a=pick]').nth(45).click();await p.waitForTimeout(400);
+ok((await p.locator('#sheet').innerText()).toLowerCase().includes(n.toLowerCase()),'stuknięcie w 46. wiersz otwiera ten produkt: '+n);
+ok(!errs.length,'bez błędów w konsoli '+errs.slice(0,2));
+await b.close();console.log(fails?`\n${fails} błędów`:'\nWszystko działa');process.exit(fails?1:0)})();

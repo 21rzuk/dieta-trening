@@ -18,7 +18,7 @@ await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.g
 await c.addInitScript(()=>{window.czemu=[];for(const[o,n]of[[window.HTMLMediaElement,'play'],[window.BaseAudioContext||window.AudioContext,'decodeAudioData'],[window.OfflineAudioContext,'startRendering']]){const g=o?.prototype[n];if(g)o.prototype[n]=function(...a){const r=g.apply(this,a);r?.catch?.(e=>czemu.push(n+' '+e.name+(this.error?' ('+this.error.code+' '+this.error.message+')':'')));return r}}}); // Szlif mówi tylko „Dźwięk nie ruszył”, a test ma podać, co odmówiło
 let net=true;await c.route(u=>u.pathname.endsWith('/bit11.mp3'),r=>net?r.fulfill({status:200,contentType:'audio/wav',body:wav()}):r.abort());
 const p=await c.newPage(),tap=require('./stuk')(p);p.on('pageerror',e=>errs.push(e.message));p.on('request',r=>urls.push(r.url()));
-await p.goto('http://localhost:8123/');await p.click('[data-t=trening]');
+await p.goto((process.env.URL0||'http://localhost:8123/'));await p.click('[data-t=trening]');
 // podsumowanie po treningu
 await p.locator('[data-a=finish]').first().click();await p.waitForSelector('#sheet .lp canvas');
 ok(/Płyta 12/.test(await p.locator('#sheet .lpb').textContent()),'po treningu okładka z numerem płyty, cardio się nie liczy');

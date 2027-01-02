@@ -6,7 +6,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 (async()=>{const scheme=process.argv[2]||'light',b=await chromium.launch({...(fs.existsSync(CHROME)?{executablePath:CHROME}:{}),args:['--no-sandbox']});
 const p=await(await b.newContext({viewport:{width:390,height:844},colorScheme:scheme,hasTouch:true})).newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(()=>localStorage.setItem('fit.zdr','1'));
-await p.goto('http://localhost:8123/');await p.waitForTimeout(700);
+await p.goto((process.env.URL0||'http://localhost:8123/'));await p.waitForTimeout(700);
 const akcja=async s=>{await p.locator(s).first().click();await p.waitForTimeout(450)},link=p.locator('#sheet a:has-text("Zgłoś uwagę")');
 await akcja('#nav [data-t=trening]');await akcja('[data-a=settings]');
 ok(await link.count()===0,'bez adresu nie ma „Zgłoś uwagę”');

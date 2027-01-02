@@ -2,29 +2,30 @@
    Jedna zasada zamiast spisu sposobów pisania: liczba sama mówi, czego dotyczy. Może to być rzecz tuż przed nią, wszystko od poprzedniej liczby, cały posiłek albo cały dzień, a wygrywa to, do czego najbardziej pasuje
    według kalorii z bazy. Zdanie daje tylko drobną podpowiedź (PRZED, kto ma własną liczbę). Suma dnia jest osobno (S): części liczą się po swojemu, a lista na końcu ma tyle, ile człowiek podał (doSumy).
    podane(tekst) wyjmuje liczby z tekstu, więc produkty rozpoznają się tak samo jak w tekście bez nich. rozlicz(lista, podane) rozdziela kalorie. Bez DOM. Test: tests/podane.js. */
-import {nz} from './util.js?v=1.66.0';
-import {POS,KTORY} from './zdanie.js?v=1.66.0';
+import {nz} from './util.js?v=1.67.0';
+import {POS,KTORY} from './zdanie.js?v=1.67.0';
 const JEDN='(?:k?cal(?:ori[a-z]*)?|(?:kilo)?kalori[a-zà-ỹ]*)(?![a-zà-ỹ])\\.?',LICZBA='(?:(\\d{2,4}) ?[-–] ?)?(\\d{1,2} ?\\d{3}|\\d{1,4})(?:[.,]\\d+)?(?: ?\\/ ?[12]\\d{3})?',
   MAKRO='(?:[ ,;/|+]*(?:\\d+(?:[.,]\\d+)? ?g? ?(?:[BTW](?![a-zà-ỹ])|bia[łl]k[a-zà-ỹ]*|t[łl]uszcz[a-zà-ỹ]*|w[ęe]gl[a-zà-ỹ]*)|(?:[BTW]|bia[łl]k[ao]|t[łl]uszcz[ey]?|w[ęe]gl[a-zà-ỹ]*) ?[:=–-] ?\\d+(?:[.,]\\d+)? ?g?|[BTW]{3} ?:? ?\\d+(?: ?\\/ ?\\d+){2}))*',
-  LICZBY=RegExp(`(?:(?<!\\d[.,/]?)${LICZBA}\\s?${JEDN}|(?<![a-zà-ỹ])(?:kaloryczność|kalorie|kcal)[^\\d\\n,;#]{0,30}(\\d{2,4})(?![\\d%]| ?[gx%])(?:\\s?${JEDN})?)${MAKRO}[^\\S\\n]*[)\\]/|]*`,'giu'),
-  PRZED=/(?:->|=>|[-–—=~≈>/|([]|(?<![a-zà-ỹ])(?:około|ok|jakieś|mniej więcej|razem|łącznie|to|ma|za|z)[ .:=]*)$/iu, // co stoi tuż przed liczbą i znika razem z nią: „- ok.”, „(”, „ma”
+  LICZBY=RegExp(`(?:${LICZBA}\\s?${JEDN}|(?:kaloryczność|kalorie|kcal)[^\\d\\n,;#]{0,30}(\\d{2,4})(?![\\d%]| ?[gx%])(?:\\s?${JEDN})?)${MAKRO}[^\\S\\n]*[)\\]/|]*`,'giu'), // iPhone sprzed iOS 16.4 nie zna warunku „przed tym nie stoi…”, więc początek w środku liczby albo słowa odrzuca dopiero podane()
+  PRZED=/(?:->|=>|[-–—=~≈>/|([]|(^|[^a-zà-ỹ])(?:około|ok|jakieś|mniej więcej|razem|łącznie|to|ma|za|z)[ .:=]*)$/iu, // co stoi tuż przed liczbą i znika razem z nią: „- ok.”, „(”, „ma”
   NA_100=/^[^\n]{0,40}?cal[a-zà-ỹ]*\.? ?(?:\/|w|na|za) ?(?:100|sto) ?(?:g|ml)[a-z]*/iu,
   SUMA=/(?:^|[^a-zà-ỹ])(?:razem(?! z)|suma|sumując|podsumowując|łącznie|w sumie|ogółem|ogólnie|całość|cały dzień|bilans|total|menu)(?![a-zà-ỹ])/iu,
   // tych się nie zjadło: cel, limit, spalone, zostało
   LIMIT=/(?:^|[^a-zà-ỹ])(?:limit|powinn|mog[ęe] (?:z?je|wypi)|cel(?:u|em)?(?![a-zà-ỹ])|deficyt|zapotrzebowani)/iu,NIE_JEDZ=/(?:^|[^a-zà-ỹ])(?:spal|odjąć|dołoży|zosta(?:ło|je|ły)|rower|spacer|siłown|trening|basen|bieżn|bieg|orbitrek)/iu,
   // zdanie z samą liczbą („Całe 1063 kcal”, „ja wczoraj ok. 1500 kcal”, „1 porcja: 291 kcal”): nie ma w nim jedzenia
   GADA=/^(?:cal\w*|ja|dzi[sś]\w*|wczoraj\w*|dzien|dnia|wysz\w+|byl\w*|to|mam|ma|dal\w*|zjadl\w*|jak\w*|okolo|ok|wiec|czyli|porcj\w*|i|a|w|na|sam\w*|moj\w*|tak|kcal|ogoln\w*|lacznie|razem|suma|sumie|bilans|(?:ponie|wto|sro|czwa|piat|sobo|niedz)\w*)$/,
-  OSTRE=/[(,;+\n•*♥✔️]|[.!?](?=\s)/gu,LAGODNE=/ (?:i|oraz|plus|a) /g,NAG=RegExp(`(?<![a-z])(?:${POS})(?![a-z])(?: *[:–-])?`,'g');
+  OSTRE=/[(,;+\n•*♥✔️]|[.!?](?=\s)/gu,LAGODNE=/ (?:i|oraz|plus|a) /g,NAG=RegExp(`(^|[^a-z])(?:${POS})(?![a-z])(?: *[:–-])?`,'g'),
+  nagl=T=>{const o=[];let m;NAG.lastIndex=0;while(m=NAG.exec(T)){o.push({a:m.index+m[1].length,b:NAG.lastIndex});if(/[:–-]$/.test(m[0]))NAG.lastIndex--}return o}; // gdzie stoją nazwy posiłków
 const koniec=(t,w)=>{let k=0;for(const m of t.matchAll(w))k=m.index+m[0].length;return k};
 const bezKonca=t=>{let i=t.length;while(i&&/[^\S\n]/.test(t[i-1]))i--;return t.slice(0,i)}, // zwykłe / +$/ przy tysiącach spacji liczy się z kwadratu
-  MA_LIT=/[a-zà-ỹ]/iu,POS_K=RegExp(`(?:^|[^a-z])(?:${POS})[^a-z]*$`),POS_N=RegExp(`(?<![a-z])(?:${POS})[^a-z]*$`);
-const ILE_KC=RegExp('\\d\\s?'+JEDN,'giu'),BEZ_KC=/(?<=(?:niadanie|biad|unch|olacja|zek[aą]ska|wieczorek) ?[:–-]? ?)[1-9]\d{2}(?= *(?:\n|$))/gi; // „Kolacja 176” obok innych posiłków z „kcal”
+  MA_LIT=/[a-zà-ỹ]/iu,POS_K=RegExp(`(?:^|[^a-z])(?:${POS})[^a-z]*$`),POS_N=RegExp(`(^|[^a-z])(?:${POS})[^a-z]*$`);
+const ILE_KC=RegExp('\\d\\s?'+JEDN,'giu'),BEZ_KC=/((?:niadanie|biad|unch|olacja|zek[aą]ska|wieczorek) ?[:–-]? ?[1-9]\d{2})(?= *(?:\n|$))/gi; // „Kolacja 176” obok innych posiłków z „kcal”
 export function podane(raw){
-  if(raw.match(ILE_KC)?.length>1)raw=raw.replace(BEZ_KC,'$& kcal');
-  let t='',od=0,zm=0;const P=[];
-  for(const m of raw.matchAll(LICZBY)){
+  if(raw.match(ILE_KC)?.length>1)raw=raw.replace(BEZ_KC,'$1 kcal');
+  let t='',od=0,zm=0,m;const P=[];LICZBY.lastIndex=0;
+  while(m=LICZBY.exec(raw)){const p2=raw.slice(Math.max(0,m.index-2),m.index);if(/^\d/.test(m[0])?/\d[.,/]?$/.test(p2):MA_LIT.test(p2.slice(-1))){LICZBY.lastIndex=m.index+1;continue}
     const za=m.index+m[0].length,po=raw.slice(za,za+40),v0=+(m[3]||m[2]).replace(/ /g,'');let v=m[1]?Math.round((+m[1]+v0)/2):v0,c=bezKonca(t+raw.slice(od,m.index)),w=m[0];
-    for(let k;k=c.slice(-20).match(PRZED);){w=k[0]+w;c=bezKonca(c.slice(0,-k[0].length))}
+    for(let k;k=c.slice(-20).match(PRZED);){const x=k[0].slice((k[1]||'').length);w=x+w;c=bezKonca(c.slice(0,-x.length))}
     const c0=c.replace(/[\s:]+$/,''),zd=c0.slice(koniec(c0,/[\n.;,(!?]/g)),slow=zd.split(/\s+/).filter(x=>MA_LIT.test(x)).length,samo=slow<8&&!/\d/.test(zd),wyt=()=>{t=c0.slice(0,c0.length-zd.length);od=za;zm=1};
     if(v&&samo&&LIMIT.test(zd+' '+w)){wyt();continue}
     if(!v||v>9999||NIE_JEDZ.test((slow<2?c0.slice(koniec(c0.slice(0,-zd.length-1),/[\n.;,(!?]/g)):zd)+' '+w)||/^ *(?:spal|\/ *\d)/i.test(po)||/\dg?\/$/.test(raw.slice(Math.max(0,m.index-4),m.index))||/%$/.test(c)&&/^z/.test(w))continue;
@@ -34,7 +35,7 @@ export function podane(raw){
     const pr=c.slice(koniec(c,/[\n.;,(!?:]/g)),obok=/^ ?[a-zà-ỹ]/iu.test(po),sam=nz(pr).split(/[^a-z]+/).every(x=>!x||GADA.test(x))&&!(obok&&v<1000&&!MA_LIT.test(pr)) /* „250 kcal baton” */;if((suma&&!SUMA.test(w)||sam&&MA_LIT.test(pr))&&samo)wyt();else t=c; // „Moje menu miało ok. 2200 kcal”: znika całe to zdanie
     od=za;if(/\)/.test(w)&&!/\(/.test(w)){const i=t.lastIndexOf('(');if(i>t.lastIndexOf('\n')&&!/[\d)]/.test(t.slice(i))&&t.slice(i).split(' ').length<6)t=t.slice(0,i);else t+=')'} // „(było tego z 800 kcal)”
     const nag=/^\s*:/.test(po)||POS_K.test(nz(P.length?t.slice(P.at(-1).at).slice(-60):t.slice(-60)));t=nag?t.trimEnd():t.replace(/[\s:=–-]+$/,'');
-    if(nag&&/[(\[]/.test(w)&&/^\s*\n/.test(po)){const h=POS_N.exec(nz(t));if(h&&!/(?:^|\s)(?:na|do|po|przed|w|z)\s*$/i.test(t.slice(0,h.index)))t=t.slice(0,h.index)+'\n'+t.slice(h.index)+':'} // „… i awokado PODWIECZOREK (470 kcal)”: to nagłówek, a nie awokado na podwieczorek
+    if(nag&&/[(\[]/.test(w)&&/^\s*\n/.test(po)){const h=POS_N.exec(nz(t)),i=h&&h.index+h[1].length;if(h&&!/(?:^|\s)(?:na|do|po|przed|w|z)\s*$/i.test(t.slice(0,i)))t=t.slice(0,i)+'\n'+t.slice(i)+':'} // „… i awokado PODWIECZOREK (470 kcal)”: to nagłówek, a nie awokado na podwieczorek
     P.push({v,at:t.length,nag,suma,zd:/[.!?]$/.test(t),kon:/^\s*([.;\n]|$)/.test(po)||/\.\s*$/.test(w),rowna:/=/.test(w),sam,obok,i:/^\s*(?:i|oraz|plus|\+)\s/i.test(po)});
     t+=nag||!MA_LIT.test(t.slice(koniec(t,/[\n,;]/g)))||/^\s*(?:[,;.+:\n]|$)/.test(po)?' ':', '}
   return P.length||zm?{t:t+raw.slice(od),...dzien(P)}:null}
@@ -57,11 +58,11 @@ function skaluj(L,v,o){const Z=L.filter(x=>!x.brak),W=Z.filter(x=>!x.il&&!x.kc),
 /* o.wpis(nazwa, kcal, posiłek): wpis z samych kalorii; pusta nazwa to reszta posiłku. Oddaje listę z sumą człowieka albo null, gdy nie da się nic przypisać.
    L.albo: liczba pasuje i do jednej rzeczy, i do całego posiłku; z o.albo wychodzi ta druga możliwość. */
 export function rozlicz(L,{t,P,S},o){const L0=S&&structuredClone(L);
-  if(S&&!S.suma){const h=[...nz(t).matchAll(NAG)].at(-1),naj=suma(L.filter(x=>x.meal===L.at(-1).meal)),dz=suma(L); // „…kolacja: twaróg, pomidor\n250 kcal”: sama liczba pasuje do kolacji, a nie do dnia
-    if(h&&S.at>h.index&&dz>naj&&!P.some(p=>p.at>h.index)&&Math.abs(Math.log(S.v/naj))+.3<Math.abs(Math.log(S.v/dz)))P=[...P,S],S=null}
+  if(S&&!S.suma){const h=nagl(nz(t)).at(-1),naj=suma(L.filter(x=>x.meal===L.at(-1).meal)),dz=suma(L); // „…kolacja: twaróg, pomidor\n250 kcal”: sama liczba pasuje do kolacji, a nie do dnia
+    if(h&&S.at>h.a&&dz>naj&&!P.some(p=>p.at>h.a)&&Math.abs(Math.log(S.v/naj))+.3<Math.abs(Math.log(S.v/dz)))P=[...P,S],S=null}
   const L1=P.length?czesci(L,t,P,o):L;return S?doSumy(L1||L0,S.v,o,L1?0:1):L1}
 function czesci(L,t,P,o){
-  let N=[...nz(t).matchAll(NAG)].map(m=>({a:m.index,b:m.index+m[0].length}));const T=nz(t),uz=[],gr={},ktory=n=>KTORY(T.slice(n.a,n.b).replace(/^2[.]? /,'ii ')),wolne=(i,n)=>!uz.some(([a,b])=>i<b&&i+n>a);
+  const T=nz(t);let N=nagl(T);const uz=[],gr={},ktory=n=>KTORY(T.slice(n.a,n.b).replace(/^2[.]? /,'ii ')),wolne=(i,n)=>!uz.some(([a,b])=>i<b&&i+n>a);
   const M=new Map;for(const x of L){const s=nz(x.txt||''),k=(x.k||'')+'|'+x.meal,od=gr[k]??gr.x??0;let i=s?T.indexOf(s,od):-1;while(i>=0&&!wolne(i,s.length))i=T.indexOf(s,i+1);if(i<0&&s){i=T.indexOf(s);while(i>=0&&!wolne(i,s.length))i=T.indexOf(s,i+1)}
     const q=k+'|'+s;if(i>=0&&gr[q]&&N.some(n=>n.a>=gr[q]&&n.a<i)){M.set(x,gr[q]);continue}gr[q]=i>=0?i+1:0; // „pomidor/ogórek” daje pomidora dwa razy, a ten z obiadu to inny
     let n=s.length;if(i<0){const w=s.split(/[^a-z]+/).filter(w=>w.length>3).map(w=>[T.indexOf(w,od),w.length]).filter(w=>w[0]>=0&&wolne(...w));i=Math.min(...w.map(w=>w[0]),1e9);if(i<1e9){n=Math.max(...w.filter(w=>w[0]<i+n+6).map(w=>w[0]+w[1]))-i;const l=T.slice(0,i).match(/\d+ ?x? ?$/);if(l)i-=l[0].length,n+=l[0].length}else i=-1} // „chrupkie pieczywo” po uporządkowaniu to „pieczywo chrupkie”

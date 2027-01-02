@@ -8,6 +8,8 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 775 KB ko
 | --- | --- | --- |
 | Rozumienie wpisanych i mówionych zdań, szukanie | `ui/rozumie.js` | „Dodaj”, mikrofon, „Powiedz plan” |
 | Paragon, etykieta, zdjęcie jedzenia | `ui/aparat.js` | „Skanuj”, aparat |
+| Sprawdzanie paragonu, zakładka „Paragon” | `ui/paragon.js` | „Skanuj”, niedokończony paragon ze szkicu |
+| Własny produkt i liczby ze zdjęcia etykiety | `ui/wlasny.js`, `core/zgadnij.js` | w tle, gdy wczyta się baza, a najpóźniej „Własny produkt” |
 | Wykres wagi, „Tydzień”, siła a jedzenie | `ui/liczby.js` | arkusz „Waga”, liczby w Kalendarzu, podsumowanie treningu |
 | Zegar przerwy na cały ekran, krążki po treningu | `ui/ruch-zegar.js`, `ui/ruch-stos.js` | w tle po pierwszej odhaczonej serii, najpóźniej po stuknięciu |
 | „Nowy plan” z jednego zdania albo notatek | `ui/plan-tekst.js` | „Powiedz albo wklej swój plan” |

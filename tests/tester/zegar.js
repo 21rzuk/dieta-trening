@@ -1,7 +1,7 @@
 // Zegar testera, działa w środku strony. Czas aplikacji stoi, dopóki tester go nie przesunie (__Z.idz): przerwa między seriami mija w milisekundę,
 // a dwa stuknięcia dzieli zawsze dokładnie tyle samo, także na zajętym komputerze. Prawdziwe zostają tylko sieć, pamięć telefonu i rysowanie.
 module.exports=t0=>{
-  const D=Date,st=setTimeout.bind(window),L=new Map(),mc=new MessageChannel(),czeka=[],kiedy=new WeakMap();let teraz=0,nr=0;
+  const D=Date,st=setTimeout.bind(window),raf=requestAnimationFrame.bind(window),L=new Map(),mc=new MessageChannel(),czeka=[],kiedy=new WeakMap();let teraz=0,nr=0;
   try{teraz=+sessionStorage.__teraz||0;addEventListener('pagehide',()=>{sessionStorage.__teraz=teraz})}catch(e){} // po zamknięciu i ponownym otwarciu aplikacji czas idzie dalej, a nie od początku
   let trwa=0; // rzeczy z telefonu, które naprawdę chwilę trwają: pamięć podręczna, czytanie odpowiedzi, krój pisma, ściskanie
   for(const[o,k]of[['CacheStorage','match'],['Response','text'],['Response','json'],['Response','arrayBuffer'],['FontFace','load'],['ReadableStreamDefaultReader','read']]){const q=window[o]&&window[o].prototype,f=q&&q[k];if(f)q[k]=function(...a){const w=f.apply(this,a),koniec=()=>{trwa--};trwa++;Promise.resolve(w).then(koniec,koniec);return w}}
@@ -16,7 +16,8 @@ module.exports=t0=>{
   let jedzie=0;
   // płynne przewijanie szłoby prawdziwym czasem: tu ekran stoi jeszcze 100 ms, a potem jest od razu na miejscu, więc szybkie drugie stuknięcie trafia w stary widok, jak w telefonie
   for(const[o,k]of[[Element.prototype,'scrollIntoView'],[Element.prototype,'scrollTo'],[Element.prototype,'scrollBy'],[window,'scrollTo'],[window,'scrollBy']]){const f=o[k];o[k]=function(a,...r){if(!a||a.behavior!=='smooth')return f.call(this,a,...r);jedzie++;dodaj(()=>{jedzie--;f.call(this,{...a,behavior:'instant'})},100,[])}}
-  window.__Z={konce,jedzie:()=>jedzie>0,czekaj:ms=>new Promise(r=>st(r,ms)),
+  window.__Z={konce,jedzie:()=>jedzie>0,czekaj:ms=>new Promise(r=>st(r,ms)),klatka:()=>new Promise(r=>raf(()=>st(r,0))), // klatka: przeglądarka naprawdę ułożyła i narysowała ekran (tempo.js)
+   
     // telefon w kieszeni: aplikacja w tle stoi, a po powrocie zaległe zegary odzywają się raz, a nie za każdą przespaną sekundę
     async skok(ms){let ukryta=true;Object.defineProperty(document,'hidden',{configurable:true,get:()=>ukryta});Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>ukryta?'hidden':'visible'});
       document.dispatchEvent(new Event('visibilitychange',{bubbles:true}));dispatchEvent(new Event('pagehide'));await oddech();teraz+=ms;for(const x of L.values())if(x.t<teraz)x.t=teraz;ukryta=false;

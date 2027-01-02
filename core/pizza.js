@@ -23,20 +23,20 @@ const ZNANE={hawajska:'ananas,szynka',capricciosa:'szynka,pieczarki,oliwki',diav
 // „pizza salami, sos czosnkowy”: sos w kubeczku obok pizzy, a nie ząbek czosnku na niej
 const KUBEK=[[/^czosnk/,'czosnkowy'],[/^(ostr|pikantn)/,'ostry'],[/^mieszan/,'mieszany'],[/^lagodn/,'łagodny'],[/^(bbq|barbe)/,'barbecue'],[/^jogurt/,'jogurtowy'],[/^koperk/,'koperkowy']];
 /* Inne nazwy tego samego: „dwa kawałki capricciosy”, „cztery pory roku”, „prosciutto e funghi”, „z mięsem kebab”. „Pizza” dochodzi tylko tam, gdzie nie padła chwilę wcześniej. */
-const PRZED=(s,i)=>/pizz\p{L}*(?:[\s,]+\p{L}+){0,4}[\s,]*$/iu.test(s.slice(0,i));
+const PRZED=(s,i)=>/pizz[a-zà-ỹ]*(?:[\s,]+[a-zà-ỹ]+){0,4}[\s,]*$/iu.test(s.slice(0,i));
 const nazwy=t=>t
-  .replace(/(kawał(?:ek|ki|ków|eczek)|pół|połow[aęy]|ćwierć)\s+(?=(?:capric+ios|margherit|hawajskiej|pep+eroni|diavol|funghi|quat+ro)\p{L}*(?!\p{L}))/giu,(m,a,i,s)=>PRZED(s,i)?m:a+' pizzy ')
-  .replace(/(^|[\s,])(?=(?:capric+ios|margherit|diavol)[aeęąy](?!\p{L}))/giu,(m,a,i,s)=>PRZED(s,i+m.length)||/(sałat|kanap|bułk|bagiet|gus+ep+)\p{L}*\s*$/iu.test(s.slice(0,i))?m:a+'pizza ')
-  .replace(/(pizz\p{L}+) (?:cztery|4) pory roku/giu,'$1 stagioni').replace(/(pizz\p{L}+) quat+ro stag+ion\p{L}+/giu,'$1 stagioni')
-  .replace(/(pizz\p{L}+) prosciut+o (?:e |i |con )?funghi/giu,'$1 z szynką i pieczarkami').replace(/(pizz\p{L}+) prosciut+o cot+o/giu,'$1 z szynką').replace(/(pizz\p{L}+) salame(?: pic+ante)?/giu,'$1 z salami')
-  .replace(/(pizz\p{L}+) (?:ze? )?(?:owoc(?:e|ami) morza|frutti di mare)/giu,'$1 z owocemorza').replace(/mięs(?:o|em|a) (?:z )?(?=(?:kebab|gyros))/giu,'');
-const slowa=t=>{const o=[],re=/[\p{L}]+|\d+|[,:+-]/gu;let m;while(m=re.exec(t))o.push({r:nz(m[0]),o:m[0],a:m.index,b:m.index+m[0].length});return o};
+  .replace(/(kawał(?:ek|ki|ków|eczek)|pół|połow[aęy]|ćwierć)\s+(?=(?:capric+ios|margherit|hawajskiej|pep+eroni|diavol|funghi|quat+ro)[a-zà-ỹ]*(?![a-zà-ỹ]))/giu,(m,a,i,s)=>PRZED(s,i)?m:a+' pizzy ')
+  .replace(/(^|[\s,])(?=(?:capric+ios|margherit|diavol)[aeęąy](?![a-zà-ỹ]))/giu,(m,a,i,s)=>PRZED(s,i+m.length)||/(sałat|kanap|bułk|bagiet|gus+ep+)[a-zà-ỹ]*\s*$/iu.test(s.slice(0,i))?m:a+'pizza ')
+  .replace(/(pizz[a-zà-ỹ]+) (?:cztery|4) pory roku/giu,'$1 stagioni').replace(/(pizz[a-zà-ỹ]+) quat+ro stag+ion[a-zà-ỹ]+/giu,'$1 stagioni')
+  .replace(/(pizz[a-zà-ỹ]+) prosciut+o (?:e |i |con )?funghi/giu,'$1 z szynką i pieczarkami').replace(/(pizz[a-zà-ỹ]+) prosciut+o cot+o/giu,'$1 z szynką').replace(/(pizz[a-zà-ỹ]+) salame(?: pic+ante)?/giu,'$1 z salami')
+  .replace(/(pizz[a-zà-ỹ]+) (?:ze? )?(?:owoc(?:e|ami) morza|frutti di mare)/giu,'$1 z owocemorza').replace(/mięs(?:o|em|a) (?:z )?(?=(?:kebab|gyros))/giu,'');
+const slowa=t=>{const o=[],re=/[A-Za-zÀ-ÖØ-ỹ]+|\d+|[,:+-]/gu;let m;while(m=re.exec(t))o.push({r:nz(m[0]),o:m[0],a:m.index,b:m.index+m[0].length});return o};
 /* tekst → {txt: to samo zdanie, w którym całą pizzę zastępuje „pizza margherita”, P: [{nazwa, dod}]}; null, gdy nie ma pizzy z listą dodatków */
 function pizzaMenu(tekst){
   const caly=tekst,pory=/pory roku/i.test(tekst);tekst=nazwy(tekst);if(!/pizz/i.test(tekst))return null;
-  tekst=tekst.replace(/(^|[\s,])na (?:bardzo )?(?:cienk|grub|włosk|klasyczn|puszyst)\p{L}* (?:cie[sś]cie|spodzie)/giu,'$1').replace(/(pizz\p{L}+) (?:quat?tro form+ag+i|4 sery)/giu,'$1 cztery sery'); // ciasto nie zmienia składu, a zagubione robiło z pizzy osiem rzeczy
+  tekst=tekst.replace(/(^|[\s,])na (?:bardzo )?(?:cienk|grub|włosk|klasyczn|puszyst)[a-zà-ỹ]* (?:cie[sś]cie|spodzie)/giu,'$1').replace(/(pizz[a-zà-ỹ]+) (?:quat?tro form+ag+i|4 sery)/giu,'$1 cztery sery'); // ciasto nie zmienia składu, a zagubione robiło z pizzy osiem rzeczy
   // „dwa kawałki pizzy z ośmiu”: ktoś sam powiedział, na ile była pokrojona
-  tekst=tekst.replace(/(^|[\s,])(\d|jeden|dwa|trzy|cztery|pięć|sześć)? ?kawał\p{L}* (pizz[^,]*?) z(?:e)? (\d+|czterech|sześciu|ośmiu|dziesięciu|dwunastu)(?: kawałków)?(?=$|[\s,.])/giu,(c,a,n,p,z)=>{const N=+n||1+['jeden','dwa','trzy','cztery','pięć','sześć'].indexOf((n||'jeden').toLowerCase()),Z=+z||{czterech:4,sześciu:6,ośmiu:8,dziesięciu:10,dwunastu:12}[z.toLowerCase()];return Z>=4&&Z<=16&&N<=Z?a+Math.round(N/Z*CALA)+' g '+p:c});
+  tekst=tekst.replace(/(^|[\s,])(\d|jeden|dwa|trzy|cztery|pięć|sześć)? ?kawał[a-zà-ỹ]* (pizz[^,]*?) z(?:e)? (\d+|czterech|sześciu|ośmiu|dziesięciu|dwunastu)(?: kawałków)?(?=$|[\s,.])/giu,(c,a,n,p,z)=>{const N=+n||1+['jeden','dwa','trzy','cztery','pięć','sześć'].indexOf((n||'jeden').toLowerCase()),Z=+z||{czterech:4,sześciu:6,ośmiu:8,dziesięciu:10,dwunastu:12}[z.toLowerCase()];return Z>=4&&Z<=16&&N<=Z?a+Math.round(N/Z*CALA)+' g '+p:c});
   const T=slowa(tekst),P=[];let wy='',od=0;
   for(let i=0;i<T.length;i++){if(!/^pizz(a|e|y|ke|ka|ki)$/.test(T[i].r))continue;
     let j=i+1;const im=[];if(ZNANE[T[j]?.r])im.push(T[j++]);while(T[j]&&im.length<3&&NAZWA.test(T[j].r)&&!LACZ.test(T[j].r)&&!SPOD.test(T[j].r)&&!OPIS.test(T[j].r)&&!DOD.some(d=>d[0].test(T[j].r)))im.push(T[j++]); // „capricciosa”, „quattro stagioni”

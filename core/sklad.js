@@ -37,7 +37,7 @@ const DODATEK=/^(ziemniak|puree|frytk|ryz|kasz|kuskus|makaron|spaghetti|klusk|ko
   GLOWNE=/^(mies|mielon|maka( |$)|twarog|soczewic|ciecierz|fasola)/,ZUPA=/^(zup|krem z|krupnik|rosol|barszcz|zurek|kapusniak|grochow|flak|chlodnik)/;
 const LICZEBNIK=/^(\d|pol$|pol |polow|poltor|jed|dw|trz(?!u)|czter|piec(?!z)|szes|siedem|osiem|kilk|par[ey]|troch|lyz|garsc|szklan|plast|kawal|duz|mal[aey]|sredni|cal(?!z))/;
 // „serem”, „szynką”, „ciemnym chlebem” to dodatek obok, a „sera”, „szynki”, „mąki” mówi, z czego jest danie
-const slowo=t=>(t.toLowerCase().match(/[\p{L}\d]+/gu)||[]).filter(w=>!LICZEBNIK.test(nz(w)))[0]||'';
+const slowo=t=>(t.toLowerCase().match(/[A-Za-zÀ-ÖØ-ỹ\d]+/gu)||[]).filter(w=>!LICZEBNIK.test(nz(w)))[0]||'';
 // „z łyżką ziemniaków”, „z dwoma plastrami sera”: osobna, odmierzona rzecz, a nie skład dania; samo „z kawałkami kurczaka” to dalej skład
 const ODMIERZ=/^(?!(kawał(ecz)?k|pask)ami )(\S+ ){0,2}((łyż|łyżecz|garst|szklan|krom|kost|misecz|filiżan|gał|połów|ćwiart|tyż|chochel|plaster|kawał|pasecz|tabliczecz|saszet)k|garści|porcj|misk|odrobin|szczypt|łych|chochl|kap|plastr|kawał|pask|płat|kubk|kęs|liś[cć]|ząbk|strąk)(ą|ami|iem|em|oma)(?= \S)/i;
 const obok=(t,poZ)=>{const w=slowo(t);return ODMIERZ.test(t)||/(ą|em|ami|[iy]mi|ym|im)$/.test(w)&&!/^(krem|dżem)$/.test(w)||poZ&&/^(puree|awokado|guacamole|feta|kakao|tofu|mango|kiwi|salami|pesto|curry|chili|kimchi|musli|tahini|avocado|bekon|mascarpone|brie|papryka|cieciorka|szynka|marchewka|salatka|surowka|bulka|kielbasa|smietana|cebula|cebulka|kapusta|fasola|fasolka|oliwa|kukurydza|mozzarella|rukola|ricotta|salata)$/.test(w)}; // „z puree”, „z awokado” nie odmieniają się, a „z papryka” to „papryką” bez ogonka; poZ: tylko zaraz po „z”, bo „burger, awokado” to dwie rzeczy

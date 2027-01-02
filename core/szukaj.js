@@ -32,7 +32,7 @@ export function* spisTlo(BASE){spisB(BASE);yield;podst(BASE);yield} // w tle po 
 const glowy=new WeakMap; // produkt -> słowa nazwy bez marki
 const slowa=f=>{let x=glowy.get(f);if(!x){const n=(f.n||nz(f.name)).replace(/\([^)]*\)?/g,' ');x=n.split(/[^a-z0-9,%]+/).filter(Boolean);glowy.set(f,x)}return x};
 /* „pepsi”, „lion”, „knoppers”: sama marka to zwykła odmiana, a nie „Pepsi Max Soda Mix”. Nazwa bez nawiasu, wielkości opakowania i słowa „classic”; z kilku takich odpada ta o kaloriach daleko od reszty (Pepsi z 2 kcal to pewnie zero). */
-export const ROZM=/\([^)]*\)?|(^| )\d+([.,]\d+)? ?(x|szt|er|st|g|gr|kg|ml|cl|l)?(?![a-z0-9%.,])|\b(puszka|butelka|classic|klasyczn[a-z]*|original|oryginaln[a-z]*)\b/g,sama=n=>{const x=nz(n).replace(ROZM,' ');return/(?![a-z])\p{L}|%/u.test(x)?'':x.replace(/[^a-z0-9]+/g,' ').trim()},mediana=l=>l.sort((a,b)=>a-b)[l.length>>1];
+export const ROZM=/\([^)]*\)?|(^| )\d+([.,]\d+)? ?(x|szt|er|st|g|gr|kg|ml|cl|l)?(?![a-z0-9%.,])|\b(puszka|butelka|classic|klasyczn[a-z]*|original|oryginaln[a-z]*)\b/g,sama=n=>{const x=nz(n).replace(ROZM,' ');return/(?![a-z])[A-Za-zÀ-ÖØ-ỹ]|%/u.test(x)?'':x.replace(/[^a-z0-9]+/g,' ').trim()},mediana=l=>l.sort((a,b)=>a-b)[l.length>>1];
 const listy=new WeakMap; // lista -> słowo z literówką -> o które mogło chodzić; sl: własne produkty, z którymi to policzono
 
 /* „filet wędzony z kurczaka 50 g”, „sprite 0,5 l”, „serek 200”: jedna ilość przy nazwie. {t: nazwa bez ilości, g: gramy}; wiersze listy mówią wtedy i dodają tyle, ile padło.
@@ -88,7 +88,7 @@ function szukajZ(raw,o){const Q=zwykle(raw,o.BASE);if(!Q.length)return szukajD(r
 const raz=(zn,k,f)=>{let x=zn.get(k);if(!x)zn.set(k,x=f());return x};
 function szukajW(raw,{moje=[],BASE,L=null,ile=60,dosl=0,zn}){
   // „curry (przyp”, „sushi -”, „mac & cheese”: znak obok słowa nic nie znaczy, a w środku zostaje („coca-cola”, „m&m”)
-  const q=nz(raw).replace(/:(?= |$)/g,'').trim().replace(/\bkeczup/,'ketchup').replace(/\b[ck]app?uc+h?ino\b/,'cappuccino').replace(/^kaw[aey] (?=cappuccino|flat ?white|espresso)/,'').replace(/\b(mc) (?!d)/,'$1').replace(/\b(7 up|7 days|4 move|3 bit)/,x=>x.replace(' ','')),all=q.split(/\s+/).map(w=>w.replace(/^[^\p{L}\p{N}%]+|[^\p{L}\p{N}%]+$/gu,'')).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
+  const q=nz(raw).replace(/:(?= |$)/g,'').trim().replace(/\bkeczup/,'ketchup').replace(/\b[ck]app?uc+h?ino\b/,'cappuccino').replace(/^kaw[aey] (?=cappuccino|flat ?white|espresso)/,'').replace(/\b(mc) (?!d)/,'$1').replace(/\b(7 up|7 days|4 move|3 bit)/,x=>x.replace(' ','')),all=q.split(/\s+/).map(w=>w.replace(/^[^A-Za-zÀ-ÖØ-ỹ\p{N}%]+|[^A-Za-zÀ-ÖØ-ỹ\p{N}%]+$/gu,'')).filter(Boolean),tre=all.filter(w=>!MALE.test(w)),ws=tre.length?tre:all;if(!ws.length)return{L:[],typo:false};
   // inne formy tego samego słowa; krótkich i liczb nie odmieniamy
   const inne=ws.map(w=>w.length<3||!/^[a-z]+$/.test(w)?[]:[...new Set([...formy(spisB(BASE),w),...(L?L.slowa.formy(w):[])])].filter(x=>!x.startsWith(w))); // „pepsi” to nie „cola”, choć w zdaniu o posiłku tak
   const r=przejdz(q,ws,inne,moje,BASE,L,MOWA[klucz(q)]||'',ile,zn),wez=l=>l.map(x=>x[2]);if(r.length&&r[0][0]<33||dosl)return{L:wez(r),typo:false,s:r[0]?.[0]};

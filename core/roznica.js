@@ -15,7 +15,7 @@ export const ROZN=/(^|[^a-z])(zamiast|bez|oprocz|poza|procz|minus|brak|zabraklo|
 export const ROZW=/^(?:(?:bylo|byl[ay]?|zjadl[ae]m|jadl[ae]m|mial[ea]m|znowu|znow|dzis|dzisiaj|dokladnie|standardowo) +)*(?:((?:caly dzien|wszystko) +)?(?:(?:(?:to|tak|te|ta) ?(?:sam[oaey])?(?: +(?:sniadanie|obiad|kolacj[ae]))?,? +)?(?:co|jak)|to +z|powtork[ae] +z|po) +(?:(przed)?wczoraj|zwykle|zawsze|codziennie|co ?dzien|staremu)|standardow[oe])[ ,.]+(.+)$/;
 export const ALE=/^[\s,.]*(tylko|ale|jedynie|tyle ze|z tym,? ze|z ta roznica|no tylko)[\s,]/; // „jak wczoraj, ale szynka mi się zepsuła”: po takim słowie zawsze mowa o różnicy
 export function roznica(tekst,ma,jedna,inny=()=>null){
-  const T=[];for(const m of tekst.matchAll(/[\p{L}\d][\p{L}\d.,%-]*[\p{L}\d%]|[\p{L}\d]|[,;+]/gu))T.push({x:m[0],w:/[,;+]/.test(m[0][0])&&m[0].length===1?'|':nz(m[0]).replace(/[^a-z0-9%]/g,'')});
+  const T=[];for(const m of tekst.matchAll(/[A-Za-zÀ-ÖØ-ỹ\d][A-Za-zÀ-ÖØ-ỹ\d.,%-]*[A-Za-zÀ-ÖØ-ỹ\d%]|[A-Za-zÀ-ÖØ-ỹ\d]|[,;+]/gu))T.push({x:m[0],w:/[,;+]/.test(m[0][0])&&m[0].length===1?'|':nz(m[0]).replace(/[^a-z0-9%]/g,'')});
   const w=i=>T[i]?T[i].w:'',zdj=new Set,obce=[],koniec=i=>!T[i]||w(i)==='|',on=i=>T[i]&&!T[i].out;
   const slowoOp=i=>w(i)==='zamiast'||ODJ.test(w(i))||ODP.test(w(i))||ZAM.test(w(i))||w(i)==='nie';
   // nazwa zdejmowanej rzeczy zaczynająca się w i: [koniec, numery]; dopóki następne słowo pasuje do tej samej rzeczy albo jest jej przymiotnikiem
@@ -89,7 +89,7 @@ export function zamienNa(tekst,rdzen,jedna){
     let przed=tekst.slice(0,m.index),X=m[4]||'',Y=m[5],po='';const c=/\s*(?:,|\s(?:a|i|ale|oraz|plus)\s)/iu.exec(Y);if(c){po=Y.slice(c.index);Y=Y.slice(0,c.index)}
     if(!X)[przed,X]=ostatnia(przed,jedna);
     const R=X.split(/\s+/).map(x=>nz(x)).filter(x=>x.length>2).map(rdzen);przed=przed.replace(/(?:[\s,]+(?:tylko|ale|a|i|z tym że|jedynie))*[\s,]*$/iu,'');
-    const S=[...przed.matchAll(/[\p{L}\d]+/gu)].filter(x=>R.includes(rdzen(nz(x[0]))));
+    const S=[...przed.matchAll(/[A-Za-zÀ-ÖØ-ỹ\d]+/gu)].filter(x=>R.includes(rdzen(nz(x[0]))));
     if(S.length){const a=S[0].index,z=S.filter((x,i)=>!i||/^\s*$/.test(przed.slice(S[i-1].index+S[i-1][0].length,x.index))).pop(),b=z.index+z[0].length;tekst=przed.slice(0,a)+Y+przed.slice(b)+po}
     else tekst=(przed?przed+', ':'')+Y+po}
   return tekst}
@@ -104,20 +104,20 @@ export function prosciej(t,rdzen,jedna){
   t=t.replace(/(^|\s)(znowu|znów) to samo(?=[\s,]+(?:ale|tylko|z tym|bez|oprócz))/iu,'$1to samo co wczoraj').replace(/(^|[\s,])w miejsce(?=\s)/giu,'$1zamiast');
   t=t.replace(new RegExp('((?:^|[\\s,])zamiast\\s+(?:t(?:ego|ej|ych)\\s+)?\\S+(?:\\s+\\S+(?:ego|ej|ych|ich))?)\\s+(?:to\\s+)?(?:(?:tym razem|dziś|dzisiaj)\\s+)?(?:wzi[ąę]ł[ae]m|(?:z)?jadł[ae]m|(?:wy)?pił[ae]m|dał[ae]m|wpad(?:ł[aoy]?|ły)|wjechał[aoy]?|wleciał[aoy]?|był[aoy]?|zrobił[ae]m|dorzucił[ae]m)(?:\\s+sobie)?(?=\\s)','giu'),'$1');
   t=t.replace(/(^|[\s,.])miał[aoy]?\s+być\s+([^,.]+?)[\s,.]+(?:ale |a |jednak )?(?:w końcu |ostatecznie )?(?:(?:skończyło|stanęło) się na|(?:był[aoy]?|wyszł[aoy]|wyszedł|wjechał[aoy]?|wpadł[aoy]?)(?: jednak)?)(?=\s)/iu,'$1');
-  t=t.replace(/(^|[^\p{L}])kaw[aęy] bez (?:cukru (?:i|ani|oraz) (?:bez )?)?mleka(?: (?:i|ani|oraz) (?:bez )?cukru)?(?![\p{L}])/giu,'$1kawa czarna'); // kto zwykle pije z mlekiem, dostawał z mlekiem
+  t=t.replace(/(^|[^a-zà-ỹ])kaw[aęy] bez (?:cukru (?:i|ani|oraz) (?:bez )?)?mleka(?: (?:i|ani|oraz) (?:bez )?cukru)?(?![a-zà-ỹ])/giu,'$1kawa czarna'); // kto zwykle pije z mlekiem, dostawał z mlekiem
   const jw=/wczoraj|zwykle|zawsze|staremu|standard/i.test(t);
-  if(!jw)t=t.replace(/^\s*(?:(?:skończył[aoiy]?|zepsuł[aoiy]?) (?:mi )?się|(?:skończył[aoiy]?|zepsuł[aoiy]?) mi się|zabrakło(?: mi)?) ([\p{L}]+)\s*,\s*(?=[\p{L}\d])/iu,(m,x)=>jedna(x)?'':m) // „skończył się chleb, zjadłem jajecznicę”
-    .replace(/(\sna\s+[\p{L}]+)\s+zamiast\s+na\s+[\p{L}]+(?=$|[\s,.])/iu,'$1'); // „owsianka na wodzie zamiast na mleku”
+  if(!jw)t=t.replace(/^\s*(?:(?:skończył[aoiy]?|zepsuł[aoiy]?) (?:mi )?się|(?:skończył[aoiy]?|zepsuł[aoiy]?) mi się|zabrakło(?: mi)?) ([a-zà-ỹ]+)\s*,\s*(?=[a-zà-ỹ\d])/iu,(m,x)=>jedna(x)?'':m) // „skończył się chleb, zjadłem jajecznicę”
+    .replace(/(\sna\s+[a-zà-ỹ]+)\s+zamiast\s+na\s+[a-zà-ỹ]+(?=$|[\s,.])/iu,'$1'); // „owsianka na wodzie zamiast na mleku”
   // „sałatka i zamiast bułki dwa wafle”: bułki nikt wcześniej nie wymienił, więc jej nie ma i nie ma o czym mówić
-  if(!jw)t=t.replace(/(^|[\s,])zamiast\s+(?!t(?:ego|ej|ych)\s)([\p{L}]+)(?:\s+ze?\s+[\p{L}]+)?(?=\s+[\p{L}\d])/giu,(m,a,x,i)=>{const w=rdzen(nz(x));return x.length>3&&jedna(x)&&![...t.slice(0,i).matchAll(/[\p{L}\d]+/gu)].some(y=>rdzen(nz(y[0]))===w)&&!/^\s+[\p{L}]+(?:ego|ej|ych|ich)(?![\p{L}])/u.test(t.slice(i+m.length))?a.trim()?a+' ':a:m});
-  t=t.replace(/(\s)nie\s+(?:zmieścił([ae]m)|dał([ae]m)(?: już)? rady(?: zjeść)?(?!\s+(?:s|do)kończyć))(?![\p{L}])/giu,(m,a,b,c)=>a+'nie zjadł'+(b||c)).replace(/\s(?:się (?:już )?(?:skończył|zepsuł)[aoiy]?|(?:skończył|zepsuł)[aoiy]? się|(?:sobie )?darował[ae]m(?: sobie)?)(?=$|[,.]|\s(?:a|i|ale|bo|więc)\s)/giu,' oddałem');
+  if(!jw)t=t.replace(/(^|[\s,])zamiast\s+(?!t(?:ego|ej|ych)\s)([a-zà-ỹ]+)(?:\s+ze?\s+[a-zà-ỹ]+)?(?=\s+[a-zà-ỹ\d])/giu,(m,a,x,i)=>{const w=rdzen(nz(x));return x.length>3&&jedna(x)&&![...t.slice(0,i).matchAll(/[A-Za-zÀ-ÖØ-ỹ\d]+/gu)].some(y=>rdzen(nz(y[0]))===w)&&!/^\s+[A-Za-zÀ-ÖØ-ỹ]+(?:ego|ej|ych|ich)(?![A-Za-zÀ-ÖØ-ỹ])/u.test(t.slice(i+m.length))?a.trim()?a+' ':a:m});
+  t=t.replace(/(\s)nie\s+(?:zmieścił([ae]m)|dał([ae]m)(?: już)? rady(?: zjeść)?(?!\s+(?:s|do)kończyć))(?![a-zà-ỹ])/giu,(m,a,b,c)=>a+'nie zjadł'+(b||c)).replace(/\s(?:się (?:już )?(?:skończył|zepsuł)[aoiy]?|(?:skończył|zepsuł)[aoiy]? się|(?:sobie )?darował[ae]m(?: sobie)?)(?=$|[,.]|\s(?:a|i|ale|bo|więc)\s)/giu,' oddałem');
   const nz1=m=>!CZES.test(nz(m));
   t=t.replace(new RegExp('([^,.]*?)\\s(?:oddał[ae]m|zostawił[ae]m|odpuścił[ae]m(?: sobie)?)'+KOMU+'(?=$|[,.]|\\s(?:a|i|ale|bo)\\s)','giu'),(m,a)=>{if(!nz1(m)||!/\S/.test(a))return m;if(jw)return a+' nie zjadłem';
-    const[p,x]=ostatnia(a,jedna);if(!jedna(x))return m;const w=x.split(/\s+/).map(nz).filter(y=>y.length>2).map(rdzen),bylo=[...(t.slice(0,t.indexOf(m))+' '+p).matchAll(/[\p{L}\d]+/gu)].some(y=>w.includes(rdzen(nz(y[0]))));return bylo?a+' zostawiłem':p}); // o rzeczy, która już padła, wie core/czastka.js („surówkę i ziemniaki zostawiłem”)
+    const[p,x]=ostatnia(a,jedna);if(!jedna(x))return m;const w=x.split(/\s+/).map(nz).filter(y=>y.length>2).map(rdzen),bylo=[...(t.slice(0,t.indexOf(m))+' '+p).matchAll(/[A-Za-zÀ-ÖØ-ỹ\d]+/gu)].some(y=>w.includes(rdzen(nz(y[0]))));return bylo?a+' zostawiłem':p}); // o rzeczy, która już padła, wie core/czastka.js („surówkę i ziemniaki zostawiłem”)
   t=t.replace(new RegExp('(^|[\\s,])(?:oddał[ae]m|odpuścił[ae]m(?: sobie)?)(?=\\s+(?!sobie)([^,.]+))','giu'),(m,a,b)=>nz1(b)&&jedna(b.trim().split(/\s+/)[0])?a+'nie zjadłem':m);
   t=t.replace(/\s(?:w końcu|jednak|ostatecznie|już|wcale)(?: już)?(?=\s+nie\s+(?:zjadł|jadł|wypił|pił|ruszył|tkn))/giu,'');
-  if(jw)t=t.replace(/(\s)nie (?:ruszył|tkn[ęą]ł)([ae]m)(?![\p{L}])/giu,'$1nie zjadł$2'); // w zwykłym posiłku „ryżu nie ruszyłem” to zero, a „nie zjadłem” trzy czwarte porcji (core/czastka.js)
-  if(!jw)t=t.replace(/(^|[,.]\s*|\s(?:a|ale)\s+)([\p{L}]+ ze? [\p{L}]+)(?: (?:dziś|dzisiaj))? nie (?:zjadł|jadł|wypił|pił)[ae]m(?=$|[,.]|\s(?:a|i|ale|bo)\s)/giu,(m,a,x,i)=>i&&jedna(x)&&nz1(x)?'':m); // „…, surówki z marchewki już nie zjadłam”
+  if(jw)t=t.replace(/(\s)nie (?:ruszył|tkn[ęą]ł)([ae]m)(?![a-zà-ỹ])/giu,'$1nie zjadł$2'); // w zwykłym posiłku „ryżu nie ruszyłem” to zero, a „nie zjadłem” trzy czwarte porcji (core/czastka.js)
+  if(!jw)t=t.replace(/(^|[,.]\s*|\s(?:a|ale)\s+)([a-zà-ỹ]+ ze? [a-zà-ỹ]+)(?: (?:dziś|dzisiaj))? nie (?:zjadł|jadł|wypił|pił)[ae]m(?=$|[,.]|\s(?:a|i|ale|bo)\s)/giu,(m,a,x,i)=>i&&jedna(x)&&nz1(x)?'':m); // „…, surówki z marchewki już nie zjadłam”
   return t}
 
 /* Każdy początek z „jak wczoraj”, „co zwykle”, „z wczoraj”, „wczorajszy obiad”, przed którym nie ma jedzenia, a dalej jest różnica, staje się jednym: „na kolację taka jak wczoraj z tym że ser…” → „na kolację to co wczoraj, z tym że ser…”.
@@ -125,7 +125,7 @@ export function prosciej(t,rdzen,jedna){
 const POS={s:['śniadanie',0],o:['obiad',1],k:['kolację',2]},
   ODN=/^(.{0,70}?)(?:(?:^|\s)(?:jak|co|z|od|po) +(?:(przed)?(wczoraj)|zwykle|zawsze|codziennie|co ?dzien|staremu|co (?:wieczor|rano|dnia))(?: +(?:wieczorem|rano|w poludnie))?|(?:^|\s)(przed)?(wczorajsz)[a-z]+ +(sniadani|obiad|kolac)[a-z]*)(?=[ ,.;:])/;
 export function jakTamto(t,zje,teraz){const n=nz(t);if(n.length!==t.length)return t;const m=ODN.exec(n);if(!m)return t;let og=t.slice(m[0].length),on=n.slice(m[0].length);if(!ROZN.test(on)&&!ALE.test(on)||/reszt|zostal|odgrz/.test(m[1]))return t;
-  const pn=/(^|[^a-z])(sniadan|obiad|kolac)[a-z]*/.exec(m[1]),P=pn&&POS[pn[2][0]],gl=t.slice(0,m[1].length).replace(/(^|[^\p{L}])(?:drugie )?(?:śniadan|obiad|kolac)\p{L}*/giu,' ').replace(/(^|\s)kanapk\p{L}*/iu,' ');if(/drugie sniad/.test(m[1])||/\d/.test(gl)||zje(gl))return t;
+  const pn=/(^|[^a-z])(sniadan|obiad|kolac)[a-z]*/.exec(m[1]),P=pn&&POS[pn[2][0]],gl=t.slice(0,m[1].length).replace(/(^|[^a-zà-ỹ])(?:drugie )?(?:śniadan|obiad|kolac)[a-zà-ỹ]*/giu,' ').replace(/(^|\s)kanapk[a-zà-ỹ]*/iu,' ');if(/drugie sniad/.test(m[1])||/\d/.test(gl)||zje(gl))return t;
   let doc=P?P[1]:teraz;const zr=m[6]&&POS[m[6][0]],na=/^ +na +(sniadanie|obiad|kolacje)(?=[ ,.])/.exec(on);if(zr&&zr[1]!==doc||na&&POS[na[1][0]][1]!==doc)return t;if(na)og=og.slice(na[0].length);
   const caly=/(^|[^a-z])(caly dzien|wszystko)([^a-z]|$)/.test(m[1])&&!/staremu/.test(m[0])&&!P;
   return(P?'na '+P[0]+' ':'')+(caly?'cały dzień ':'')+(m[3]||m[5]?(caly?'jak ':'to co ')+(m[2]||m[4]?'przedwczoraj':'wczoraj'):'jak zwykle')+', '+og.replace(/^[\s,.;:]+/,'')}

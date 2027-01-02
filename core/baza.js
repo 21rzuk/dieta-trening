@@ -7,7 +7,7 @@
 import {nz,nzCaly} from './util.js?v=1.66.0';
 import {stem} from './zdanie.js?v=1.66.0';
 export const ZNAK=0x315a5342; // „BSZ1” na początku pliku; inny układ to inny znak i inna nazwa pliku
-export const slowaN=n=>n.match(/[\p{L}\p{N},%]+/gu)||[]; // z czego składa się nazwa bez ogonków
+export const slowaN=n=>n.match(/[A-Za-zÀ-ÖØ-ỹ\p{N},%]+/gu)||[]; // z czego składa się nazwa bez ogonków
 const lit=c=>c>96&&c<123,TD=new TextDecoder,TL=new TextDecoder('latin1'),OBCE=/[^\0-\xff]/;
 /* Słownik: J to słowa jedno pod drugim, ułożone alfabetycznie, P[i]: gdzie zaczyna się i-te. Przeglądarka przeszukuje taki napis w ułamku milisekundy. */
 class Slownik{

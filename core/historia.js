@@ -46,8 +46,8 @@ const p2=n=>String(n).padStart(2,'0');
 export function data(x,md=false){const s=String(x??'').trim();let y,m,d,g=12,i=0,q; // -> {k:'2026-03-28', t:ms, h: była godzina} albo null
   if((q=/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(s)))[y,m,d]=[+q[1],+q[2],+q[3]];
   else if((q=/^(\d{1,2})([-/.])\s?(\d{1,2})[-/.]\s?(\d{4}|\d{2})(?!\d)/.exec(s))){[d,m,y]=[+q[1],+q[3],+q[4]];if(md&&q[2]!=='.')[d,m]=[m,d];if(y<100)y+=2000}
-  else if((q=/^(?:\p{L}+\.?,?\s+)?(\d{1,2})\.?\s+(?:de\s+)?(\p{L}+)\.?,?\s+(?:de\s+)?(\d{4})/u.exec(s)))[d,m,y]=[+q[1],miesiac(q[2]),+q[3]];
-  else if((q=/^(?:\p{L}+\.?,\s+)?(\p{L}+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/u.exec(s)))[m,d,y]=[miesiac(q[1]),+q[2],+q[3]];else return null;
+  else if((q=/^(?:[A-Za-zÀ-ÖØ-ỹ]+\.?,?\s+)?(\d{1,2})\.?\s+(?:de\s+)?([A-Za-zÀ-ÖØ-ỹ]+)\.?,?\s+(?:de\s+)?(\d{4})/u.exec(s)))[d,m,y]=[+q[1],miesiac(q[2]),+q[3]];
+  else if((q=/^(?:[A-Za-zÀ-ÖØ-ỹ]+\.?,\s+)?([A-Za-zÀ-ÖØ-ỹ]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/u.exec(s)))[m,d,y]=[miesiac(q[1]),+q[2],+q[3]];else return null;
   const h=/(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*([ap])?\.?m?/i.exec(s.slice(q[0].length));if(h){g=+h[1];i=+h[2];if(h[4])g=g%12+(/p/i.test(h[4])?12:0)}
   const D=new Date(y,m-1,d,g,i,h&&h[3]?+h[3]:0);if(y<2000||y>2100||!(m>=1&&m<=12)||D.getDate()!==d||D.getMonth()!==m-1)return null;return{k:`${y}-${p2(m)}-${p2(d)}`,t:+D,h:!!h}}
 

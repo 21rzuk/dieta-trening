@@ -631,7 +631,11 @@ function tu(el){const sh=$('#sheet'),w=sh.contains(el),q=el.getBoundingClientRec
 // lista w trakcie stoi na pulpicie pierwsza; tylko otwarta i nietknięta najwyżej do jutra, potem wraca na swoje miejsce w kolejce
 const zkWid=()=>pozycjeL().filter(x=>x.t||x.ok||iloscL(x)>0),zkTrwa=()=>{const g=glowa();if(!g||shift(g.d,nietknieta()?1:Math.max(g.dni,7))<today())return false;const L=zkWid();return L.length>0&&L.some(x=>!x.ok)};
 let zkN=null; // propozycja nowej listy: liczona raz na dzień i po zmianie wpisów
-function zkNowa(){const k=today()+S.savedAt;if(!zkN||zkN.key!==k)zkN={key:k,...lista()};return zkN}
+// Od czego zależy nowa lista: zakupy, dni, które minęły, i co dziś ubyło z kupionych rzeczy. Inny gram w dzisiejszym obiedzie jej nie zmienia
+function zkOd(){const t=today(),K=new Map;let od=shift(t,-28),k=t;for(const b of Object.values(S.bought))if(b&&!b.off&&b.x>=t){K.set(b.id,0);k+='|'+b.id+b.d+b.x+(b.q||'');if(b.d<od)od=b.d}
+  if(K.size)for(const i of day(t).items){const n=kid(i.name);if(K.has(n))K.set(n,K.get(n)+(i.g||0))}k+='|'+[...K.values()];
+  for(let d=shift(t,-1);d>=od;d=shift(d,-1)){const x=S.days[d];k+=x?','+(x.u||0)+'.'+x.items.length:','}return k}
+function zkNowa(){const k=zkOd();if(!zkN||zkN.key!==k)zkN={key:k,...lista()};return zkN}
 let zkJ='';const zkJest=()=>{const k=today()+'|'+Object.keys(S.days).length;if(zkJ!==k&&zkNowa().L.length)zkJ=k;return zkJ===k}; // czy jest z czego ułożyć listę: gdy raz jest, to do końca dnia, więc nie liczy się przy każdym wpisie
 const zakLink=()=>cur===today()&&(dodatek(nastepnyPosilek(cur))||{}).k!=='zak'&&(zkWid().length||zkJest())?'<button class="zkl" data-a="zak">Lista zakupów</button>':''; // na końcu dnia, bo tam jej szukają; gdy stoi na pulpicie albo nie ma z czego jej ułożyć, znika
 function zakCard(){if(cur!==today()||zkTrwa())return false;const g=glowa();if(g&&!nietknieta()&&zkWid().length&&shift(g.d,g.dni-1)>today())return false;

@@ -2,6 +2,8 @@
 module.exports=P=>{const{js,dotyk,pilot,shot,log,sleep}=P,G={
   gdzie:(s,i=0)=>js((s,i)=>{const e=[...document.querySelectorAll(s)].filter(e=>e.getClientRects().length)[i];if(!e)return null;const q=e.getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,t=document.elementFromPoint(x,y),n=t&&t!==e&&!e.contains(t)?t.closest('hs-n,.nbp')||t:null;
     return{x,y,w:Math.round(q.width),h:Math.round(q.height),gora:Math.round(q.top),dol:Math.round(q.bottom),nad:n?n.tagName.toLowerCase()+(n.className?'.'+n.className:''):'',txt:e.textContent.trim().replace(/\s+/g,' ').slice(0,60)}},s,i),
+  // miejsce elementu dopiero wtedy, gdy stoi: na wolnej maszynie arkusz jeszcze jechał do góry i stuknięcie trafiało obok (2 sty)
+  async stoi(s,i=0){let a=await G.gdzie(s,i);for(let n=0;n<40;n++){await sleep(150);const b=await G.gdzie(s,i);if(a&&b&&Math.abs(a.y-b.y)<1&&Math.abs(a.x-b.x)<1)return b;a=b}return a},
   xy:(x,y,ms=70)=>dotyk([{x,y,t:0},{x,y,t:ms/1000}]),
   async tap(s,i=0,{ms=70,po=500,wid=true}={}){let r=await G.gdzie(s,i);if(!r)throw new Error('nie ma na ekranie: '+s);const H=await js('return innerHeight');if(wid&&(r.y<70||r.y>H-20)){await js((s,i)=>{[...document.querySelectorAll(s)].filter(e=>e.getClientRects().length)[i].scrollIntoView({block:'center'})},s,i);await sleep(250);r=await G.gdzie(s,i)}
     if(r.nad&&!/^hs-n|nbp/.test(r.nad))log('UWAGA zasłonięte: '+s+' przez '+r.nad);await G.xy(r.x,r.y,ms);await sleep(po);return r},

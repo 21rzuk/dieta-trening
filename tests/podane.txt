@@ -1,0 +1,32 @@
+# Zdania z podanymi kaloriami i to, co ma stać na liście. Wszystkie wymyślone. Sprawdza tests/podane.js (przeglądarka, pełna droga aplikacji).
+# zdanie => suma całej listy | suma posiłków | napisy na przyciskach „Albo…” (albo nic)
+# cały posiłek: liczba pasuje do wszystkiego, co przed nią
+płatki owsiane, banan, 300 ml mleka = 685 kcal => 685
+płatki, banan, mleko 420 kcal => 420
+dwa jajka sadzone, tost z masłem, sok pomarańczowy, całość około 480 kcal => 480
+kurczak 200 g, ryż 100 g, razem 700 kcal => 700
+Obiad: kasza gryczana, pierś z kurczaka i surówka z marchewki -> ok. 390 kcal => 390
+Obiad (600 kcal): kurczak, ryż, brokuły => 600
+zjadłem dziś 1800 kcal: owsianka, kurczak z ryżem, kanapki z serem => 1800
+# jedna rzecz
+pizza 700 kcal, cola => 839
+skyr 150 g i pizza 700 kcal => 796
+jajko 80 kcal, chleb 90 kcal, masło 75 kcal => 245
+jajko 80 kcal, chleb 90 kcal, masło 75 kcal, razem 245 kcal => 245
+100 kcal banan, 200 kcal jogurt => 300
+nutridrink 300 kcal, banan => 407
+bigos u mamy 600 kcal i piwo => 815
+# pasuje do dwóch: lista mówi, jak jest policzone, a drugie stoi obok
+owsianka, kawa, batonik 250 kcal => 555 | | Albo: razem 250 kcal
+jajecznica z 3 jajek, chleb, pizza 700 kcal => 1105 | | Albo: razem 700 kcal
+# kilka posiłków
+śniadanie: 2 jajka, chleb (350 kcal); obiad: kurczak 200 g, ryż 100 g (560 kcal); kolacja: twaróg, pomidor (220 kcal) => 1130 | 350 560 220
+Śniadanie (350 kcal): owsianka, banan. Obiad (600 kcal): kurczak, ryż, brokuły => 950 | 350 600
+śniadanie owsianka i kawa 400 kalorii obiad schabowy z ziemniakami 800 kalorii => 1200 | 400 800
+śniadanie 400, obiad kebab 700 kcal, kolacja 500 => 1600 | 400 700 500
+na śniadanie owsianka 350 kcal, na obiad kebab 700 kcal, na kolację kanapki 400 kcal => 1450 | 350 700 400
+Śniadanie: owsianka, banan. Obiad: kurczak 200 g, ryż 100 g. Kolacja: twaróg, pomidor. Łącznie 1300 kcal => 1300
+# tego nikt nie zjadł albo to liczba na 100 g
+spaliłem 400 kcal, zjadłem banana i skyr => 203
+limit 2000 kcal, zjadłem owsiankę i banana => 407
+serek wiejski 200 g (97 kcal/100 g), banan => 301

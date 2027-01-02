@@ -4,6 +4,17 @@ Czarno-biały, w stylu plakatu: nagłówki i duże liczby krojem Anton, przycisk
 
 Ikona na ekranie początkowym iPhone'a zapisuje się w chwili dodania aplikacji i potem się nie zmienia. Nowa ikona pojawi się dopiero po ponownym dodaniu aplikacji, a usunięcie ikony usuwa dane, więc najpierw trzeba zrobić kopię (Ustawienia, Dane, Zrób kopię), a po ponownym dodaniu ją wczytać.
 
+## Szlif z zamkniętymi oczami (VoiceOver)
+
+Kto nie widzi ekranu, przesuwa palcem od rzeczy do rzeczy, a iPhone czyta nazwę każdej na głos. Pilnuje tego `tests/czytnik.js`, a na wszystkich ekranach `--glos` w testerze ([testy.md](testy.md#co-sprawdzają)).
+
+- `aria-label` zastępuje to, co widać na przycisku, więc powtarza liczby i słowa z ekranu. Przycisk, którego napis mówi wszystko, go nie potrzebuje.
+- Sama liczba dostaje jednostkę („300 kcal”, „18–29 lat”), a przycisk powtarzany w każdym wierszu to, czego dotyczy („Dodaj od razu 150 g: Ryż”, „Pokaż: Kalendarz”).
+- Arkusz nazywa się tak jak jego nagłówek (`id="sht"`). `spod()` w `ui/app.js` wyłącza wszystko, co leży pod nim: samo `aria-modal` działa w Safari dopiero wtedy, gdy w oknie stoi kursor.
+- Ikona ma `aria-hidden="true"`. Obraz, który coś mówi, ma `role="img"` i podpis, a liczba układana z kropek (`ui/ruch-zegar.js`) mówi w podpisie to samo.
+
+Z włączonym VoiceOverem na prawdziwym iPhonie jeszcze niesprawdzone (styczeń 2027).
+
 ## Ruch
 
 `ui/ruch.js` to wspólny materiał: siatka kropek na `<canvas>`, litery z kropek i zdarzenia. Każdy ruch stoi w osobnym pliku `ui/ruch-*.js` i nie zna pozostałych, więc można go wyjąć: plik, import w `ui/app.js`, wiersz w `sw.js`, style w `index.html`, test `tests/ruch-*.js`. W spoczynku nic się nie liczy, a przy „Ogranicz ruch” wszystko stoi od razu w stanie końcowym.

@@ -9,8 +9,8 @@ import {czytajZdjecie,dataZakupow,dodajKupione,pozycje,sprawdz,zrzut} from './ap
 import {drgIn} from './pas.js?v=1.67.0';
 import {$} from './ruch.js?v=1.67.0';
 export const VER='1.67.0'; // porównuje ją ui/app.js (taSama)
-let IC,baza,brakP,close,dodaj,drg,esc,gone,loadDB,pg,pisz,sheet,skan,toast; // z ui/app.js
-export const init=u=>{({IC,baza,brakP,close,dodaj,drg,esc,gone,loadDB,pg,pisz,sheet,skan,toast}=u)};
+let IC,baza,brakP,close,dodaj,drg,esc,gone,loadDB8,pg,pisz,sheet,skan,toast; // z ui/app.js
+export const init=u=>{({IC,baza,brakP,close,dodaj,drg,esc,gone,loadDB8,pg,pisz,sheet,skan,toast}=u)};
 const drgBtn=b=>drgIn()?`<span class="hw">${b}${drgIn()}</span>`:b;
 const parIle=()=>new Set(pg.par.L.filter(l=>l.c>=0&&l.c!==null).map(l=>nz(l.m[l.c].name))).size;
 const parDo=l=>l.sek==='spr'&&!l.ruszone,parZost=()=>pg.par.L.filter(parDo).length,parNag=n=>n?'Do sprawdzenia: '+n:'Sprawdzone'; // parDo: linia czeka na spojrzenie
@@ -34,7 +34,7 @@ export function wybrany(i,f){const par=pg.par;if(!par||!par.L[i])return close();
   if(k>=0)l.c=k;else{l.m=[f,...l.m].slice(0,4);l.c=0}l.ruszone=1;parShow(par.y||0)}
 async function parRead(t){ // tekst paragonu → ekran sprawdzenia; false, gdy nie ma w nim produktów
   if(!pozycje(t).length)return false;
-  const st=$('#prst');if(st)st.innerHTML='<span class="spin"></span> Szukam produktów z paragonu';await loadDB();await new Promise(ok=>setTimeout(ok,30));
+  const st=$('#prst');if(st)st.innerHTML='<span class="spin"></span> Szukam produktów z paragonu';await loadDB8();await new Promise(ok=>setTimeout(ok,30));
   if(!$('#prst'))return true; // arkusz zamknięty w trakcie
   const par=pg.par,L=sprawdz(t,baza(),par?par.L:[]);pg.par={L:[...(par?par.L:[]),...L],d:dataZakupow(t)||(par?par.d:''),open:-1,pom:0};parShow(0);wpadaj($('#sheet'),'.prw');drg();return true}
 export const akcje={

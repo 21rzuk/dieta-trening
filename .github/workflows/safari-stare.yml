@@ -1,0 +1,37 @@
+name: Starsze silniki Safari
+# Czy Szlif działa na iPhone'ach ze starszym iOS: WebKit 15.4, 16.0, 16.4, 17.0, 17.4, 18.0 i 18.4 z gotowych obrazów Playwrighta. Rusza po zmianie tests/safari/stare.txt na gałęzi testera.
+# Zawsze kończy się na zielono, wyniki są w logu (##W, ##F, ##P), jak w safari.yml
+on:
+  push:
+    branches: ['claude/project-thread-t721y2']
+    paths: ['tests/safari/stare.txt']
+permissions:
+  contents: read
+concurrency:
+  group: safari-stare-${{ github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  stare:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        pw: ['1.22.0-focal', '1.27.0-jammy', '1.32.0-jammy', '1.37.0-jammy', '1.44.0-jammy', '1.48.0-jammy', '1.52.0-jammy']
+    container: mcr.microsoft.com/playwright:v${{ matrix.pw }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && W='${{ matrix.pw }}' && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --no-audit --no-fund playwright@${W%%-*} | tail -1
+      - run: echo '127.0.0.1 pl.openfoodfacts.org world.openfoodfacts.org search.openfoodfacts.org images.openfoodfacts.org' >> /etc/hosts # testy nie wychodzą na zewnątrz
+      - run: node tests/safari/proba-otwarcie.js 2>&1 | sed 's/^/##P /' || true
+        env:
+          TZ: Europe/Warsaw
+          PW_PRAWDZIWY: /tmp/pw/node_modules/playwright
+      - run: cp tests/safari/stare.txt tests/safari/start.txt && node tests/safari/bieg.js --czesc=1/1 --naraz=2 || true
+        env:
+          TZ: Europe/Warsaw
+          PW_PRAWDZIWY: /tmp/pw/node_modules/playwright

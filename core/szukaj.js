@@ -36,11 +36,11 @@ export const ROZM=/\([^)]*\)?|(^| )\d+([.,]\d+)? ?(x|szt|er|st|g|gr|kg|ml|cl|l)?
 const listy=new WeakMap; // lista -> słowo z literówką -> o które mogło chodzić; sl: własne produkty, z którymi to policzono
 
 /* „filet wędzony z kurczaka 50 g”, „sprite 0,5 l”, „serek 200”: jedna ilość przy nazwie. {t: nazwa bez ilości, g: gramy}; wiersze listy mówią wtedy i dodają tyle, ile padło.
-   null, gdy ilości nie ma, są dwie albo to nie ilość jedzenia: „baton 20 g białka”, „mąka typ 500”, „na 100 g”. */
+   null, gdy ilości nie ma, są dwie albo to nie ilość jedzenia: „baton 20 g białka”, „mąka typ 500”, „na 100 g”, „kebab razem 850” (to kalorie), „kebab za 30” (to cena). */
 const ILE_W=/(?:(\d{1,2}) ?[x*×] ?)?(\d+(?:[.,]\d+)?) ?(kg|kilo|dag|dkg|deko|gram[a-z]*|gr|g|ml|litr[a-z]*|l)(?![a-z0-9%])/g,RAZY=u=>/^k/.test(u)||/^l/.test(u)?1000:/^d/.test(u)?10:1;
 export function ileG(raw){const q=nz(raw).replace(/\s+/g,' ').trim(),M=[...q.matchAll(ILE_W)];if(M.length>1)return null;let m=M[0],g=m&&(+m[1]||1)*m[2].replace(',','.')*RAZY(m[3]);
   if(m){if(/^ ?(bial|protein|wegl|tluszcz|cukr|blonnik|soli)/.test(q.slice(m.index+m[0].length))||/\bna $/.test(q.slice(0,m.index)))return null}
-  else{m=q.match(/ (\d{2,4})$/);if(!m||/^mak|\b(typ|nr|rok)$/.test(q.slice(0,m.index))||m[1]<20)return null;g=+m[1]}
+  else{m=q.match(/ (\d{2,4})$/);if(!m||/^mak|\b(typ|nr|rok|cel|za)$|\b(razem|sumie|suma|lacznie|ogolem)\b/.test(q.slice(0,m.index))||m[1]<20)return null;g=+m[1]}
   const t=(q.slice(0,m.index)+' '+q.slice(m.index+m[0].length)).replace(/\s+/g,' ').trim();return g>=1&&g<=3000&&/[a-z]{2}/.test(t)?{t,g:Math.round(g)}:null}
 
 /* Gdy całe zdanie nic nie znajduje, odpadają słowa, które nie mówią, co to za jedzenie: gdzie, z kim, kiedy i ile („pierogi u babci”). Póki coś pasuje

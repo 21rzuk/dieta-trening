@@ -1,0 +1,39 @@
+693.9 serwuję claude/wersja-1640 cf42011
+700.9 # ekran [402,874,"1.64.0"]
+709.7 OK   mikrofon otwiera pole na zdanie
+709.8 OK   klawiatura wychodzi od razu, bez drugiego stuknięcia
+714.8 OK   pole stoi nad klawiaturą
+729.2 OK   z pisanego zdania powstaje lista
+730.6 OK   przycisk zapisu widać nad klawiaturą
+740.3 OK   stuknięcie zapisuje i zamyka listę
+740.4 OK   oba produkty są na dziś [Jajko 50, Jajko 50, Chleb 35]
+743.1 OK   liczba na liście idzie za palcem i się zapisuje [Jajko 50, Jajko 50, Chleb 35 → Jajko 50, Jajko 50, Chleb 60]
+744.4 OK   przesunięcie w lewo odsłania „Usuń”
+746.3 OK   stuknięcie w „Usuń” usuwa [Jajko 50, Jajko 50, Chleb 60 → Jajko 50, Jajko 50]
+747.5 OK   „Cofnij” oddaje
+749.5 OK   stuknięcie w nazwę otwiera porcję
+781.0 ŹLE  stuknięcie w liczbę wysuwa klawiaturę
+781.9 OK   liczba stoi nad klawiaturą
+842.0 ŹLE  porcja PRZERWANE [klawiatura się nie otworzyła]
+848.1 OK   stuknięcie w nazwę otwiera porcję
+850.4 OK   stuknięcie w liczbę wysuwa klawiaturę
+851.4 OK   liczba stoi nad klawiaturą
+855.6 OK   nowa porcja zapisana [Jajko 50, Jajko 50, Chleb 145]
+857.1 OK   stuknięcie w nazwę otwiera porcję
+858.1 OK   stuknięcie w liczbę wysuwa klawiaturę
+859.2 OK   liczba stoi nad klawiaturą
+862.8 OK   nowa porcja zapisana [Jajko 50, Jajko 50, Chleb 155]
+866.4 OK   waga przesunięta palcem zapisana [80.2]
+870.1 OK   „Start” stoi pod kciukiem
+870.5 OK   stuknięcie zaczyna trening i pokazuje pierwszą serię
+872.1 OK   ciężar idzie za palcem [60 → 65]
+873.4 OK   ptaszek odhacza serię i rusza przerwa
+874.7 OK   druga seria odhaczona w trakcie przerwy [65×8+ 65×8+ 65×8 / 50×10 50×10]
+896.9 OK   stuknięcie w czas otwiera zegar na cały ekran
+935.6 OK   drugie stuknięcie go zamyka
+938.3 OK   „Zakończ” z niezrobioną serią najpierw pyta [Nieodhaczone: 3 serie. Przytrzymaj „Zakończ” albo stuknij jeszcze raz]
+938.3 OK   pytanie nie zasłania przycisku
+940.7 OK   drugie stuknięcie kończy trening
+949.3 OK   wpisy i trening są takie same po ponownym otwarciu [Jajko 50, Jajko 50, Chleb 155]
+949.3 OK   bez błędów na stronie
+949.3 KONIEC claude/wersja-1640 36 sprawdzeń, źle 2

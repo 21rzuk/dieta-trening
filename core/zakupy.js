@@ -3,11 +3,11 @@
    więc paragon nie jest potrzebny, a „Z lodówki” wie, ile jeszcze zostało. Nic nie wychodzi z telefonu.
    S.lista: '_' = {id, d dzień zrobienia, dni, sw 1: ułożona przez aplikację i nikt jej jeszcze nie ruszył}, 'k:'+nazwa = {id, name, kcal, p, f, c, g zwykła porcja, gd gramów dziennie, dom gramów w domu, j {g, u, st, m},
    sek, o, n ilość ustawiona palcem, ok odhaczone, b co było w S.bought przed odhaczeniem, t rzecz dopisana ręcznie bez wartości}. Bez DOM. Test: tests/zakupy.js. */
-import {bezNumerow,czyste,nz,r,shift,today} from './util.js?v=1.67.0';
-import {S,day,tot} from './state.js?v=1.67.0';
-import {BASE,grp,short,stt,unitsOf,zSieci} from './foods.js?v=1.67.0';
-import {bandOf} from './cele.js?v=1.67.0';
-import {kid,termin} from './kupione.js?v=1.67.0';
+import {bezNumerow,czyste,nz,r,shift,today} from './util.js?v=1.68.0';
+import {S,day,tot} from './state.js?v=1.68.0';
+import {BASE,grp,short,stt,unitsOf,zSieci} from './foods.js?v=1.68.0';
+import {bandOf} from './cele.js?v=1.68.0';
+import {kid,termin} from './kupione.js?v=1.68.0';
 
 /* Rzeczy dopisane jednym ciągiem: lista wklejona z Notatek albo z wiadomości („kup mleko, chleb i masło”). „Mleko 1,5 l” oraz „sól i pieprz” to jedna rzecz.
    Bez tego cała lista stawała się jednym wierszem, którego nie da się odhaczyć po kolei, a „Kupione ostatnio” nie poznawało w nim niczego. */

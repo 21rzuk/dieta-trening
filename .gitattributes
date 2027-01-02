@@ -1,2 +1,4 @@
 # układ dwójkowy, choć nazwa kończy się na .txt (docs/start.md): git ma nie zmieniać w nim końców wierszy ani nie pokazywać różnic
 baza.txt binary
+# składa go node tools/start.mjs z modułów startu, więc różnic w nim nikt nie czyta
+ui/start.js -diff linguist-generated

@@ -17,7 +17,7 @@ const dane=async p=>{await tap(p,'[data-a=settings]');await tap(p,'#sheet [data-
 await p.evaluate(()=>{globalThis.psuj=1});await tap(p,'[data-a=settings]');await tap(p,'#sheet [data-s=dieta]');await tap(p,'#sheet .top [data-a=close]');
 await tap(p,'#nav [data-t=trening]');await tap(p,'#nav [data-t=dieta]');
 await p.evaluate(()=>document.querySelector('.fr, .it, [data-a=edit], [data-a=item]'));
-if(!await widac(p)){await p.evaluate(async()=>{const v=document.querySelector('script[src*="app.js"]').src.split('v=')[1],m=await import('./platform/store.js?v='+v);m.persist()});await p.waitForTimeout(500)}
+if(!await widac(p)){await p.evaluate(async()=>{const v=document.querySelector('script[src*="app.js"],script[src*="start.js"]').src.split('v=')[1],m=await import('./platform/store.js?v='+v);m.persist()});await p.waitForTimeout(500)}
 const t=await tx(p,'#toast');ok(/^Telefon nie zapisuje wpisów\. Zrób ich kopię, zanim zamkniesz Szlif Zrób kopię$/i.test(t),'nieudany zapis: '+t);await zdj(p,'1-zapis');
 const[d]=await Promise.all([p.waitForEvent('download'),p.locator('#toast button').click()]);ok(/^szlif-\d{4}-\d\d-\d\d\.json$/.test(d.suggestedFilename()),'  przycisk od razu robi kopię '+d.suggestedFilename());await p.waitForTimeout(500);
 await dane(p);ok(/Telefon nie zapisuje teraz wpisów\. Zrób ich kopię/.test(await tx(p,'#sheet')),'  to samo stoi w Ustawieniach › Dane');await p.close()}

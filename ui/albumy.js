@@ -5,17 +5,21 @@ import {naReke} from '../core/rece.js?v=1.68.0';
 import {S,wsorted} from '../core/state.js?v=1.68.0';
 import {dlabel,dshort,num,pl} from '../core/util.js?v=1.68.0';
 import {cdist} from '../core/trening.js?v=1.68.0';
-import {albums,setTxt} from '../core/plyty.js?v=1.68.0';
+import {dyskografia,order,setTxt} from '../core/plyty.js?v=1.68.0';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
 
 /* ---------- dane ---------- */
-let A={},N=0;
+let A={},D=null,opc='',K=[]; // D: dyskografia, K: z czego się składa, po jednym wpisie na trening
 // Masa do podciągania to pierwsza zapisana waga, a nie ostatnia: dzięki temu tytuły starych płyt nie zmieniają się po każdym ważeniu.
-const firstBw=()=>{const k=Object.keys(S.days).filter(k=>num(S.days[k].weight)>0).sort()[0];return k?num(S.days[k].weight):0};
-let podp='';
-export function count(){let p=firstBw()+JSON.stringify(S.settings.rf||{});for(const w of Object.values(S.workouts))if(w.end&&!w.kind)p+=w.id+'.'+(w.u||0)+'.'+w.ex.length+';';if(p===podp)return N;podp=p; // zakończony trening zmienia się tylko przez put, a ono zmienia w.u: bez zmian płyty zostają policzone
-  const l=albums(Object.values(S.workouts).filter(w=>w.end&&!w.kind),{bw:firstBw(),reset:S.settings.rf||{}});A=Object.fromEntries(l.map(a=>[a.id,a]));return N=l.length}
+const firstBw=()=>{let m='';for(const k in S.days)if((!m||k<m)&&num(S.days[k].weight)>0)m=k;return m?num(S.days[m].weight):0};
+// Zakończony trening zmienia się tylko przez put, a ono zmienia w.u. Płyta zależy od wcześniejszych, więc liczą się od nowa tylko te od pierwszej zmienionej.
+export function count(){const bw=firstBw(),o=bw+JSON.stringify(S.settings.rf||{}),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date).sort(order),k=W.map(w=>w.id+'.'+(w.u||0)+'.'+w.ex.length);
+  if(!D||o!==opc){D=dyskografia({bw,reset:S.settings.rf||{}});opc=o;K=[];A={}}
+  let i=0;while(i<K.length&&K[i]===k[i])i++;
+  while(K.length>i){const a=D.cofnij();if(a)delete A[a.id];K.pop()}
+  for(;i<W.length;i++){const a=D.dodaj(W[i]);if(a)A[a.id]=a;K.push(k[i])}
+  return D.out.length}
 export const albumOf=(id,bez)=>{if(!bez)count();return A[id]||null};
 
 /* ---------- okładki ---------- */

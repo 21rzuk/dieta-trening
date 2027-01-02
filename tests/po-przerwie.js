@@ -1,5 +1,5 @@
 // Powrót po przerwie we wpisach (święta): przegląd celu i „spalasz” nie biorą wody po świętach za tłuszcz, a gdy waga po przerwie odbiega od dawnej linii, liczą od nowa 7 dni po powrocie.
-// Osoby zmyślone, kalendarz podstawiony.
+// Na końcu cztery osoby z przerwą 4, 7, 11 i 16 dni i to, co mówi im „Tydzień”. Osoby zmyślone, kalendarz podstawiony.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/po-przerwie.js [light|dark]. Samo liczenie, bez przeglądarki: node tests/po-przerwie.js silnik
 const fs=require('fs'),U=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 (async()=>{const VER=(fs.readFileSync(__dirname+'/../ui/app.js','utf8').match(/const VER='([0-9.]+)'/)||[])[1],I=f=>import('../core/'+f+'?v='+VER),C=await I('cele.js'),ST=await I('state.js'),{shift}=await I('util.js');
@@ -29,9 +29,20 @@ if(arg!=='silnik'){let chromium;try{({chromium}=require('playwright'))}catch(e){
   const p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(ms(k,21))});await p.goto(U);await p.waitForSelector('#nav [aria-current=true]');await p.clock.runFor(700);
   const z=await p.$$eval('.dk .plb button',L=>L.map(e=>e.dataset.k).join());await p.locator('[data-a=kal]').first().tap();await p.clock.runFor(700);const kal=await p.locator('#sheet').innerText();await p.locator('#sheet [data-a=wagaA]').tap();
   await p.waitForFunction(()=>document.querySelector('#sheet .chw'));const w=await p.locator('#sheet').innerText();await c.close();return{z,cel:/Przegląd celu/i.test(kal),kal:kal.replace(/\s+/g,' ').slice(0,200),sp:(w.match(/spalasz ok\. \d+/)||[''])[0]}};
+ /* „Tydzień” u czterech osób: [dni przerwy, pierwszy pusty dzień, wpisane w środku, jak często się waży, woda]; rano po ważeniu, potem wieczór pierwszego i drugiego dnia */
+ const tydz=async([ile,od,sr,co,woda])=>{const wr=shift(od,ile),s0=(k,wiecz)=>{ST.setS(ST.blank());const s=ST.S;Object.assign(s.settings,{promo:0,kcal:pl.kcal,p:pl.pm,f:pl.f,c:pl.c,band:pl.band,pr:pl.p,prof:{...pr,at:'2026-10-20'}});s.backupAt=ms(k,8);
+   for(let x='2026-11-01',i=0;x<=k;x=shift(x,1),i++){const pz=x>=od&&x<wr,je=(!pz||sr.includes(x))&&(x<k||wiecz);s.days[x]={id:x,items:je?[0,1,2,3].map(m=>({id:x+m,meal:m,name:'Skyr naturalny',g:300,kcal:pl.kcal/4,p:30,f:5,c:40})):[]};if(!pz&&(i%co===0||x>=wr))s.days[x].weight=+(waga(x,x>=wr?ile:0)+(x>=wr?woda*.5**((dz(x)-dz(wr))/4):0)).toFixed(1)}return JSON.stringify({...s,savedAt:1})};
+  const jest=async(k,wiecz)=>{const c=await br.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,locale:'pl-PL',serviceWorkers:'block'});await c.addInitScript(d=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.v1',d)},s0(k,wiecz));const p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push(e.message));
+   await p.clock.install({time:new Date(ms(k,wiecz?21:8))});await p.goto(U);await p.waitForSelector('#nav [aria-current=true]');await p.clock.runFor(700);await p.locator('[data-a=kal]').first().tap();await p.clock.runFor(700);await p.locator('#sheet button.stat').tap();await p.waitForSelector('.tyn');const t=(await p.locator('#sheet').innerText()).replace(/\s+/g,' ');await c.close();return t};
+  return Promise.all([jest(wr,0),jest(wr,1),jest(shift(wr,1),1)])};
+ const cztery=async()=>{const W=[];for(const[n,o]of Object.entries({'4 dni przerwy':[4,'2026-12-23',[],1,1.4],'7 dni':[7,'2026-12-21',[],4,1],'11 dni':[11,'2026-12-22',['2026-12-30'],1,2],'16 dni':[16,'2026-12-20',[],1,1.5]})){const t=await tydz(o),B=/Brak wpisów/,Z=/Zmiana wagi/i;
+   if(n==='11 dni')W.push([n,t.every(x=>!B.test(x)&&!Z.test(x))&&/Średnia jest od dwóch pełnych dni\.$/.test(t[0])&&/Dzisiejszy liczy się od jutra\.$/.test(t[1])&&/z 2 pełnych dni/.test(t[2]),t.map(x=>x.slice(0,95)).join(' | ')]);
+   else if(n==='16 dni')W.push([n,t.every(x=>!Z.test(x))&&!B.test(t[2])&&/Dzisiejszy liczy się od jutra\.$/.test(t[2]),t.map(x=>x.slice(0,95)).join(' | ')]);
+   else W.push([n,t.every(x=>!B.test(x)&&/Kalorie dziennie/i.test(x)),t.map(x=>x.slice(0,120)).join(' | ')])}return W};
  const[a,b,d,e]=await Promise.all([ekran(0,0,'2027-01-20'),ekran(4,1.4,'2027-01-20'),ekran(4,1.4,'2027-02-05'),ekran(3,1.4,'2027-01-20',1)]);
  ok(a.cel&&/spalasz/.test(a.sp),'bez przerwy: Kalendarz ma przegląd celu, a Waga liczbę ('+a.sp+')');
  ok(!b.cel&&!b.sp&&!b.z.includes('cel'),'cztery tygodnie po powrocie: bez przeglądu, bez „spalasz” i bez zakładki „Cel” ('+(b.kal+' | '+b.sp+' | '+b.z)+')');
  ok(d.cel&&/spalasz/.test(d.sp)&&Math.abs(+d.sp.match(/\d+/)[0]-pl.est)<=150,`sześć tygodni po powrocie obie rzeczy wracają (${d.sp}, naprawdę ${Math.round(pl.est)})`);
+ const T4=await cztery();for(const[n,w,t]of T4)ok(w,n+': '+t);
  ok(!e.cel&&!e.sp,'trzy dni świąt wpisane „Stołem” liczą się jak przerwa ('+e.sp+')');ok(!errs.length,'bez błędów strony '+errs.join(' | '));await br.close()}
 console.log(fails?'FAILED '+fails:'ALL PASSED');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

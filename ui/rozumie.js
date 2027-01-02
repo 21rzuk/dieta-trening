@@ -18,7 +18,7 @@ export {Baza} from '../core/baza.js?v=1.65.0';
 export {ileG,szukaj} from '../core/szukaj.js?v=1.65.0';
 export * as TZ from './zdanie-trening.js?v=1.65.0';
 import {BASE} from '../core/foods.js?v=1.65.0';
-import {cechyNazw,zdanie} from '../core/zdanie.js?v=1.65.0';
+import {zdanie} from '../core/zdanie.js?v=1.65.0';
 import {mowa} from '../core/mowa.js?v=1.65.0';
 import {garnek} from '../core/kuchnia.js?v=1.65.0';
 import {czastki} from '../core/czastka.js?v=1.65.0';
@@ -37,5 +37,5 @@ const kroki=(k,t,ka,zdP,oJedz,box)=>{const[a,b]=PROBNE.J,cale=t===a,rzecz=t=>[()
 let klT=-1e4;addEventListener('input',()=>{klT=performance.now()},true);
 export const wTle=(g,ok,czeka,cicho)=>{const krok=()=>{const a=performance.now();if(czeka(a-klT<350))return setTimeout(krok,cicho?120:30);let r;do r=g.next();while(!r.done&&performance.now()-a<(cicho&&el('#sheet.mow,#tzq')?20:7));if(!r.done)setTimeout(krok,0);else if(ok)ok(r.value)};krok()};
 export function* robota(ka,...x){
-  if(!ka()){yield*cechyNazw(BASE);if(!el('#q,#tzq'))return;ka(1);yield}yield*spisTlo(BASE);
+  if(!ka()){ka(1);yield}yield*spisTlo(BASE);
   for(const k of ktory()==='T'?['T','J']:['J','T'])for(;ZA[k]<2;ZA[k]++){const t=PROBNE[k][ZA[k]];if(k==='J')yield*notkaTlo(t);for(const f of kroki(k,t,ka,...x)){if(!ka())return;try{f()}catch(e){}yield}}}

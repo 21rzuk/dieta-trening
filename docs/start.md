@@ -85,6 +85,16 @@ Szukane słowo przegląda 0,2 MB różnych słów zamiast 1,4 MB nazw, a zestawy
 
 Zmierzone w Chromium na komputerze i z procesorem spowolnionym 4 razy (1.65.0, potem ta wersja): przygotowanie bazy po pobraniu 133 i 2 ms (574 i 8 ms), litera w szukaniu 7–22 i 1–3 ms (24–65 i 4–16 ms). Dalej się nie opłaca: samo skopiowanie 2,5 MB w pamięci to 1 ms, a z tych 2 ms większość to przeczytanie słów. `tests/spis.js` pilnuje, żeby `baza.txt` była z tego samego `produkty.txt` i znajdowała to samo, co czytanie nazw słowo po słowie.
 
+## Spis słów do zdania
+
+„Dwie bułki z szynką i kawa” trzeba porównać z każdą nazwą, którą Szlif zna: z ostatnio jedzonymi, kupionymi, ulubionymi, własnymi i z listą podstawową. Robi to `kandydaci(moje, miary, MM, BASE)` w `core/zdanie.js`, a oddaje spis o trzech częściach:
+
+- `Stala`: lista podstawowa. Nazwy leżą w jednym napisie (`core/nazwy.js`), a słowo ze zdania szuka się w nim dopiero, gdy padnie. Do wersji 1.65.0 każde słowo z dwóch tysięcy nazw dostawało wpis w tablicy z góry, choć zdanie pyta o kilkanaście. Ta część powstaje raz na otwarcie Szlifu.
+- `Spis`: rzeczy osoby, zwykle około dwustu, ułożone od razu. Tylko ta część powstaje od nowa po zapisie.
+- `Razem`: łączy obie i pamięta, które nazwy z listy podstawowej osoba ma u siebie (wtedy wygrywa jej wersja).
+
+Zmierzone z rokiem wpisów: pierwsze ułożenie 45 i 2–3 ms, ułożenie od nowa po zapisie 30 i 0,2 ms. Zostało to, czego nie da się nie zrobić: przejść raz przez rzeczy osoby. `tests/spis.js` pyta obie wersje spisu, ułożoną z góry i na żądanie, o każde słowo z bazy i porównuje odpowiedzi.
+
 ## Skąd przychodzi nowa wersja
 
 Strona i kod idą zawsze z pamięci telefonu, bez pytania serwera. Nowa wersja dochodzi obok:

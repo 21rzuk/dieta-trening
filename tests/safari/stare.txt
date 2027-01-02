@@ -1,1 +1,5 @@
-start-plik start zapis dopiski serie dopisz tester:zadania,losowo
+# Co puścić na starszych silnikach Safari (.github/workflows/safari-stare.yml). Zmiana tego pliku na gałęzi testera uruchamia bieg, a słowa są te same co w start.txt.
+# Silniki: 1.22.0-focal to Safari 15.4, 1.27.0-jammy 16.0, 1.32.0-jammy 16.4, 1.37.0-jammy 17.0, 1.44.0-jammy 17.4, 1.48.0-jammy 18.0, 1.52.0-jammy 18.4. „czesci 4”: lista każdego silnika podzielona na cztery maszyny.
+silniki 1.22.0-focal 1.32.0-jammy 1.44.0-jammy
+czesci 4
+wszystkie tester:zadania,zapis,losowo tester:miesiac:wszystko:--dni=6:--urwany

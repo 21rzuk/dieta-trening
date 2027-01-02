@@ -19,7 +19,7 @@ const poNawigacji=async f=>{for(let i=0;;i++)try{return await f()}catch(e){if(i>
 
 (async()=>{const now=Date.now(),o=osoby(now).find(x=>x.id==='wszystko'),stan=JSON.stringify({savedAt:now-6e4,foods:{},favs:{},...o.stan}),KAT=fs.mkdtempSync(path.join(os.tmpdir(),'zabita-')),nr=Array.from({length:RAZY},(_,i)=>i),zle=[],licz={[VS]:0,[VN]:0},chwile=[];let calosc=0;
   console.log(`${VS} → ${VN}: ${RAZY} razy zabity w czasie aktualizacji, części po stuknięciu ${CZESCI(NOWA).length}`);
-  await Promise.all(Array.from({length:NARAZ},async(_,w)=>{const s=await serwer(),URL0=`http://127.0.0.1:${s.srv.address().port}/`,wzor=path.join(KAT,'wzor'+w);
+  await Promise.all(Array.from({length:NARAZ},async(_,w)=>{const s=await serwer(),URL0=`http://${process.env.HOST||'127.0.0.1'}:${s.srv.address().port}/`,wzor=path.join(KAT,'wzor'+w);
     // telefon ze starą wersją w pamięci i wpisami, zamknięty jak trzeba
     {const c=await wlacz(wzor);await c.addInitScript(t=>{if(localStorage['fit.v1'])return;localStorage['fit.v1']=t;localStorage['fit.zdr']='1'},stan);let p=await otworz(c,URL0);await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>1));await spij(1500);p=await otworz(c,URL0);await spij(1200);await c.close()}
     // ile trwa cała aktualizacja, gdy nikt nie przeszkadza

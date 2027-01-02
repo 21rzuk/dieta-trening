@@ -2953,7 +2953,7 @@ let DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,st
 let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.67.0'),m=>{({DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,skroty,slysze,niePokarm,rzadka,zwykle1,Baza,robota,gotowe,wTle,ileG,szukaj,TZ}=m);const D0=dzienZ;dzienZ=(t,p)=>{const D=D0(t,p);return D&&S.settings.ds===0?D.map(d=>d.m===4?{...d,m:3}:d):D};ROZ=1});  
 let MB,przygotuj,wPamieci,naTekst,wybierz,zTekstu,zapisz,OKO;
 const aparat=potem(()=>import('./aparat.js?v=1.67.0'),m=>{({MB,przygotuj,wPamieci,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
-const dajU=m=>{m.init({IC,INFO,LIM,ZDR,ZDRK,baza:()=>DB,brakP,brudne:()=>{brud=1},close,dodaj:()=>A.add({m:addMeal}),drg,esc,et,etyGal,etyIn,etyRada,gf,gone,hm,isNew,loadDB,naDzis:()=>{cur=today()},naTrening:()=>{tab='trening'},nbFmt,nbx,pg,pisz,pobranie,porcja:f=>zKes(()=>portion({...f,own:1})),posilek:()=>addMeal,posilekNa,potem,pusto:()=>A.ob(),render,rutyny,sheet,skan:()=>A.skan(),startScan,toast,up,upCheck,uwAdr,verCard,wlDodaj,wrong,zA,zamiana:()=>parItem||swapItem});Object.assign(A,m.akcje)};  
+const dajU=m=>{m.init({IC,INFO,LIM,ZDR,ZDRK,baza:()=>DB,brakP,brudne:()=>{brud=1},close,dodaj:()=>A.add({m:addMeal}),drg,esc,et,etyGal,etyIn,etyRada,gf,gone,hm,isNew,loadDB,loadDB8,naDzis:()=>{cur=today()},naTrening:()=>{tab='trening'},nbFmt,nbx,pg,pisz,pobranie,porcja:f=>zKes(()=>portion({...f,own:1})),posilek:()=>addMeal,posilekNa,potem,pusto:()=>A.ob(),render,rutyny,sheet,skan:()=>A.skan(),startScan,toast,up,upCheck,uwAdr,verCard,wlDodaj,wrong,zA,zamiana:()=>parItem||swapItem});Object.assign(A,m.akcje)};  
 let zpRusz,zpWpis;const planT=potem(()=>import('./plan-tekst.js?v=1.67.0'),m=>{({zpRusz,zpWpis}=m);dajU(m)});  
 let hsPlik,hsWpis;const histU=potem(()=>import('./historia.js?v=1.67.0'),m=>{({hsPlik,hsWpis}=m);dajU(m)});  
 let SET;const ustU=potem(()=>import('./ustawienia.js?v=1.67.0'),m=>{SET=m.SET;dajU(m)});  
@@ -3516,6 +3516,7 @@ function loadDB(){
     DB=new Baza(b);if($('#fl')&&$('#q')&&$('#q').value.trim()&&!$('#kin'))mowZ?mowTrwa():$('#sheet.mow')?kiedy():flist();rozgrzej();if(navigator.serviceWorker&&navigator.serviceWorker.controller)etM().catch(()=>{})}).catch(()=>{dbP=null});  
   return dbP;
 }
+const loadDB8=()=>Promise.race([loadDB(),new Promise(ok=>setTimeout(ok,8000))]);  
 let grzN=0,mowi=0;  
 const proba=t=>{const z=zd;try{zdBox(t)}finally{zd=z}};
 const rozgrzej=(od=300)=>{if(grzN)return;if(!ROZ)return void rozum().then(()=>rozgrzej(0),()=>{});grzN=1;setTimeout(()=>wTle(robota(u=>KA=KA||(u?kandZ():null),zdP,oJedz,proba),()=>{grzN=0;if(mowi>0)mowi=0;if($('#q,#tzq')&&!gotowe(KA))rozgrzej()},pisze=>!mowi&&(mowZ||pisze),1),od)};
@@ -3824,7 +3825,7 @@ async function lookup(code,znow){
   if(st)st.innerHTML='<span class="spin"></span> Szukam produktu '+esc(code);
   try{
     const own=Object.values(S.foods).find(f=>f.code===code);let nm='',f=own?{...own,src:'moje',own:1}:null;
-    if(!f){await Promise.race([loadDB(),new Promise(ok=>setTimeout(ok,8000))]);const d=DB&&DB.kod(code);if(d)f={...d,g:typG(d)}}
+    if(!f){await loadDB8();const d=DB&&DB.kod(code);if(d)f={...d,g:typG(d)}}
     if(!f){const j=await getJSON('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields='+OFF_FIELDS,true,10000);f=j&&j.product?offFood({...j.product,code}):null;if(f)f.g=typG(f);else if(j&&j.product)nm=String(j.product.product_name_pl||j.product.product_name||'').trim().slice(0,90)}
     if(f&&!KES)await kesy();
     if(!$('#scst'))return;

@@ -85,6 +85,12 @@ Wynik to liczba błędów, niewygód i drobiazgów, lista ekranów i przycisków
 - **elementy** „od nowa na zmienione” i **zapis** „znaków na zmienione”: ile pracy poszło na darmo. Te liczby nie zależą od komputera. Ptaszek, który zmienia jeden kafelek, a rysuje od nowa 300 elementów, ma 300 na 10.
 - **układ 2×**: strona liczona dwa razy w jednym stuknięciu. Zwykle kod pyta o położenie czegoś, co sam przed chwilą zmienił.
 
+### Bliźniaki: ten sam ekran w starej i nowej wersji
+
+`node tests/tester/blizniaki.js /stara /nowa` otwiera dwa telefony z tymi samymi zmyślonymi wpisami i tą samą godziną, daje obu te same losowe stuknięcia i po każdym porównuje cały ekran, co do znaku, a co 30 stuknięć także wpisy. Puść po każdej zmianie, która ma tylko przyspieszyć: rysowania, zapisu, wczytywania części po stuknięciu. Sześć osób po 120 stuknięć trwa niecałą minutę; `--osoba=nauka,telefon` bierze rzadsze, a `--kroki=170 --ziarno=2` prowadzi dłuższą, inną drogą. Kod 1, gdy coś się różni; zamierzona różnica pokazuje się raz, z drogą, która do niej prowadzi.
+
+Nie widzi kolorów ani położenia, tylko to, co stoi na stronie, wpisane liczby, kursor w polu i przewinięcie. Osobno wypisuje ruchy, których w starej wersji nie było: element, który teraz zostaje, zamiast powstać od nowa, potrafi zacząć się przesuwać.
+
 ### Silnik Safari: `tests/safari`
 
 Te same testy, bez zmian w ich kodzie, na WebKicie z Playwrighta, bo ludzie mają iPhone'y, a reszta tego pliku chodzi w Chrome. Robi to maszyna GitHuba (w kontenerze jest tylko Chrome): w `tests/safari/start.txt` wpisz nazwy testów albo „wszystkie” i wgraj tę zmianę na gałąź, która stoi w `branches` w `.github/workflows/safari.yml`. Rusza tylko po zmianie `start.txt`, nigdy na `main`, idzie na ośmiu maszynach i trwa 3–5 minut. Zawsze kończy się na zielono, a wynik czyta `node tests/safari/wyniki.js` (ostatni bieg na tej gałęzi; z nazwą testu wszystkie jego błędy, z `--zdjecia=FOLDER` ekrany z chwili błędu). W logu są wiersze: `##W` test i liczba sprawdzeń, `##F` wiersz z błędem, `##E` koniec wypisu testu, który stanął, `##S` ostatnie stuknięcia, `##I` zdjęcie ekranu z chwili błędu (base64).

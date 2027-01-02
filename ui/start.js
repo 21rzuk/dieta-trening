@@ -1,10 +1,10 @@
 /* Plik złożony przez tools/start.mjs z 48 modułów. Nie zmieniać ręką: zmiany robi się w źródłach. */
-const START='1.66.0';
+const START='1.67.0';
 let S,arkInit;
 // core/util.js
 let $0r,$0r1,$0d1,$0num,$0badNum,$0pl,$0zPamiecia,$0nzCaly,$0nz,$0nzWiele,$0bezSmieci,$0czyste,$0bezNumerow,$0raz,$0uid,$0dk,$0today,$0pd,$0shift,$0DN,$0MN,$0dlabel,$0dshort,$0MND,$0dlugo,$0mmss,$0e1,$0mala,$0same,$0ago,$0monday,$0yr,$0nb;
 (()=>{for(const P of[Array.prototype,String.prototype])P.at||Object.defineProperty(P,'at',{configurable:true,writable:true,value(i){i=Math.trunc(i)||0;return this[i<0?i+this.length:i]}});  
-const r=x=>Math.round(x||0), r1=x=>Math.round((x||0)*10)/10, d1=x=>String(r1(x)).replace('.',','), num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
+const r=x=>Math.round(x||0), r1=x=>Math.round((x||0)*10)/10, d1=x=>String(r1(x)).replace('.',','), num=v=>{if(typeof v==='number')return isFinite(v)?v:0;if(typeof v!=='string')v=String(v??'');const n=parseFloat(v.indexOf(',')<0?v:v.replace(',','.'));return isFinite(n)?n:0};
 const badNum=(v,max)=>{const s=String(v??'').trim();return s!==''&&!(/^(\d+([.,]\d*)?|[.,]\d+)$/.test(s)&&num(s)<=max)};
 const pl=(n,a,b,c)=>n+' '+(n===1?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
 const zPamiecia=(f,ile=8000,M=new Map)=>s=>{if(typeof s==='string'&&s.length>160)return f(s);let x=M.get(s);if(x===undefined){x=f(s);if(M.size>=ile)M.clear();M.set(s,x)}return x};
@@ -17,7 +17,7 @@ const bezNumerow=(t,przed=/\S/)=>{let n=0,ile=0;const o=t.replace(/(^|\n|[,;] )(
 const raz=f=>{let x;return()=>x===undefined?x=f():x};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const today=()=>dk(new Date()), pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>dk(new Date()), pd=k=>new Date(+k.slice(0,4),k.slice(5,7)-1,+k.slice(8));
 const shift=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)};
 const DN=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'],MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
 const dlabel=k=>k===today()?'Dziś':k===shift(today(),-1)?'Wczoraj':k===shift(today(),1)?'Jutro':DN[pd(k).getDay()];
@@ -73,7 +73,7 @@ const kolej=k=>[0,4,1,2,3].filter(m=>m<4||S.settings.ds||day(k).items.some(i=>i.
 const terazPos=(k,h)=>{const P=kolej(k).filter(m=>m!==3),je=m=>day(k).items.some(i=>i.meal===m),od=Math.max(1+P.map(je).lastIndexOf(true),P.indexOf(P.includes(4)?h<10?0:h<13?4:naKolacje(h)?2:1:h<11?0:naKolacje(h)?2:1));return P.slice(od)};  
 const tot=items=>items.reduce((a,i)=>(a.kcal+=i.kcal||0,a.p+=i.p||0,a.f+=i.f||0,a.c+=i.c||0,a),{kcal:0,p:0,f:0,c:0});
 const wsorted=()=>Object.values(S.workouts).sort((a,b)=>b.start-a.start);
-const active=()=>Object.values(S.workouts).find(w=>!w.end);
+const active=()=>{for(const id in S.workouts)if(!S.workouts[id].end)return S.workouts[id]};
 const lastSet=w=>Math.max(0,...w.ex.flatMap(e=>e.sets.filter(s=>s.done&&s.t).map(s=>s.t)));
 $2MEALS=MEALS,$2DEF=DEF,$2KINDS=KINDS,$2blank=blank,$2setS=setS,$2fixS=fixS,$2odczyt=odczyt,$2adopt=adopt,$2day=day,$2trwaD=trwaD,$2naKolacje=naKolacje,$2kolej=kolej,$2terazPos=terazPos,$2tot=tot,$2wsorted=wsorted,$2active=active,$2lastSet=lastSet})();
 // core/dania.js
@@ -888,34 +888,8 @@ function miary(f){
   for(const x of dom)if(!o.some(y=>y[0]===x[0])&&!(malo&&(x[0]===M.szk||x[1]>3*w.g)))o.push(x);
   return(o.some(x=>x[0]==='szt.')?o:o.sort((a,b)=>a[1]-b[1])).slice(0,4)}
 $9regula=regula,$9typG=typG,$9naRaz=naRaz,$9miary=miary})();
-// core/zgadnij.js
-let $10podobne,$10zgadnij,$10dopelnij;
-(()=>{const nz=$0nz,r=$0r,r1=$0r1,regula=$9regula;
-const STOP=new Set('bez dla ze do na od po pod przy oraz lub smak smaku smakiem dodatkiem nowy nowa nowe domowy domowa domowe babci mamy taty moj moja moje cioci pyszny pyszna maly mala duzy duza sztuk porcja opakowanie'.split(' '));
-const rdz=w=>w.length>6?w.slice(0,w.length>8?6:5):w.length>4?w.slice(0,w.length-1):w;  
-const slowa=n=>[...new Set((n.replace(/\([^)]*\)/g,' ').match(/[a-z]{3,}/g)||[]).filter(w=>!STOP.has(w)).map(rdz))];
-let I=null,zrodlo=null;
-function indeks(L){  
-  if(I&&zrodlo===L)return I;const inv=new Map,W=L.map(f=>slowa(f.n||nz(f.name)));W.forEach((ws,i)=>ws.forEach(w=>{const a=inv.get(w);a?a.push(i):inv.set(w,[i])}));zrodlo=L;return I={inv,W}}
-const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
-function podobne(nazwa,L,ile=9,pomin){  
-  const{inv,W}=indeks(L),S=new Map;slowa(nz(nazwa)).forEach((w,j)=>{const a=inv.get(w);if(!a)return;const g=Math.log(L.length/(1+a.length))*(j?1:1.6);for(const i of a)S.set(i,(S.get(i)||0)+g)});
-  return[...S].filter(([i])=>i!==pomin&&(pomin==null||L[i].name!==L[pomin].name)&&L[i].kcal>0).map(([i,g])=>[i,g/(1+.08*W[i].length)]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,ile).map(([i])=>L[i])}
-const KC=[4,9,4],ZWYKLE=[.2,.32,.48];  
-function zgadnij(nazwa,L,kcal=0,pomin){
-  const B=podobne(nazwa,L,9,pomin),brak=B.length<3,K=B.map(f=>f.kcal),mk=brak?0:med(K),k=kcal>0?kcal:mk;
-  const E=B.map(f=>{const e=[4*f.p,9*f.f,4*f.c],s=e[0]+e[1]+e[2]||1;return e.map(x=>x/s)}),u=brak?ZWYKLE:KC.map((_,i)=>med(E.map(e=>e[i]))),s=u[0]+u[1]+u[2]||1;  
-  const[p,f,c]=u.map((x,i)=>r1(x/s*k/KC[i]));
-  return{kcal:r(k),p,f,c,g:regula(nazwa,k||null).g,ile:brak?0:B.length,pewne:!brak&&K.filter(x=>Math.abs(x-mk)<=.25*mk).length>=7}}
-function dopelnij(z,zn){  
-  const M=['p','f','c'],wie=k=>zn[k]!=null,o={kcal:wie('kcal')?zn.kcal:z.kcal};for(const k of M)o[k]=wie(k)?zn[k]:z[k];
-  if(M.some(wie)&&!wie('kcal')){o.kcal=r(M.reduce((a,k,i)=>a+o[k]*KC[i],0));return o}  
-  if(wie('kcal')){const R=M.filter(k=>!wie(k)),kc=k=>KC[M.indexOf(k)],zost=Math.max(0,zn.kcal-M.reduce((a,k,i)=>a+(wie(k)?zn[k]*KC[i]:0),0)),w=R.map(k=>z.kcal>0?z[k]*kc(k):ZWYKLE[M.indexOf(k)]),s=w.reduce((a,b)=>a+b,0);
-    R.forEach((k,i)=>o[k]=r1((s>0?w[i]/s:1/R.length)*zost/kc(k)))}
-  return o}
-$10podobne=podobne,$10zgadnij=zgadnij,$10dopelnij=dopelnij})();
 // core/niezrobione.js
-let $11nieOd,$11zNie,$11odetnij,$11ileNie,$11sily,$11zDomyslem,$11wznow;
+let $10nieOd,$10zNie,$10odetnij,$10ileNie,$10sily,$10zDomyslem,$10wznow;
 (()=>{const same=$0same;
 const nieOd=ex=>ex.map(({sets,okw,...e})=>({...e,sets:sets.filter(s=>!s.done).map(({w,r})=>({w,r}))})).filter(e=>e.sets.length);
 const zNie=(w,n)=>{if(n.length||w.nie)w.nie=n;return w};  
@@ -924,9 +898,9 @@ const ileNie=w=>(w.nie||[]).reduce((n,e)=>n+e.sets.length,0);
 const sily=(w,name)=>(w.nie||[]).some(e=>e.zs&&same(e.name,name));
 function zDomyslem(ex,plan){for(const e of ex){const p=plan.find(q=>same(q.name,e.name)),l=e.sets[e.sets.length-1];if(p&&l)for(let n=e.sets.length;n<Math.min(10,+p.sets||0);n++)e.sets.push({w:l.w,r:l.r,done:false,dom:1})}return ex}
 const wznow=(w,ex)=>{w.ex=ex.map(({zs,...e})=>({...e,sets:e.sets.map(({dom,...s})=>s)}));delete w.end;delete w.nie;return w};
-$11nieOd=nieOd,$11zNie=zNie,$11odetnij=odetnij,$11ileNie=ileNie,$11sily=sily,$11zDomyslem=zDomyslem,$11wznow=wznow})();
+$10nieOd=nieOd,$10zNie=zNie,$10odetnij=odetnij,$10ileNie=ileNie,$10sily=sily,$10zDomyslem=zDomyslem,$10wznow=wznow})();
 // core/cwiczenia.js
-let $12CW;
+let $11CW;
 (()=>{const CW=[  
   'Wyciskanie sztangi na ławce','Wyciskanie hantli na skosie','Wyciskanie żołnierskie (OHP)','Rozpiętki na maszynie','Pompki na poręczach',
   'Wznosy bokiem','Prostowanie ramion na wyciągu','Wyciskanie francuskie','Martwy ciąg','Podciąganie na drążku',
@@ -961,10 +935,10 @@ let $12CW;
   'Kółko do brzucha','Pallof press','Unoszenie kolan w podporze','Dead bug','Skręty tułowia na wyciągu',
   'Przyciąganie kolan do klatki',
 ];
-$12CW=CW})();
+$11CW=CW})();
 // core/trening.js
-let $13EXLIB,$13PACKS,$13PACKO,$13packD,$13WD,$13WDL,$13WDG,$13STEP,$13range,$13goalTxt,$13STEPS,$13stepDef,$13stepFor,$13MAIN,$13fl,$13kg,$13BWX,$13LOADED,$13sedzR,$13noKg,$13BIG,$13bigStep,$13holdOn,$13bw,$13ld,$13BAR,$13NOBAR,$13PLATES,$13plates,$13warm,$13kdOf,$13cel,$13mkEx,$13exNote,$13restDef,$13restFor,$13exReps,$13ALT,$13alts,$13sekK,$13jp,$13tg,$13tgs,$13AMR,$13tgo,$13tgso,$13lastSets,$13best,$13CARDIO,$13cardios,$13cdist,$13cHabit,$13doneWk,$13tuz,$13PRZ,$13poPrz,$13trwaPrz,$13missed,$13nextPlan,$13wkP,$13plany,$13domyslny,$13sessions,$13zPlanu,$13dopis,$13work,$13oddW,$13hitT,$13adv,$13nextT,$13plan12,$13sekT,$13whyT,$13WHY,$13routineEx,$13week1,$13trainOnly,$13regular;
-(()=>{const badNum=$0badNum,d1=$0d1,dlugo=$0dlugo,dshort=$0dshort,e1=$0e1,monday=$0monday,num=$0num,nz=$0nz,pd=$0pd,pl=$0pl,r=$0r,same=$0same,shift=$0shift,today=$0today,day=$2day,wsorted=$2wsorted,sily=$11sily,CW=$12CW;
+let $12EXLIB,$12PACKS,$12PACKO,$12packD,$12WD,$12WDL,$12WDG,$12STEP,$12range,$12goalTxt,$12STEPS,$12stepDef,$12stepFor,$12MAIN,$12fl,$12kg,$12BWX,$12LOADED,$12sedzR,$12noKg,$12BIG,$12bigStep,$12holdOn,$12bw,$12ld,$12BAR,$12NOBAR,$12PLATES,$12plates,$12warm,$12kdOf,$12cel,$12mkEx,$12exNote,$12restDef,$12restFor,$12exReps,$12ALT,$12alts,$12sekK,$12jp,$12tg,$12tgs,$12AMR,$12tgo,$12tgso,$12razHist,$12lastSets,$12best,$12CARDIO,$12cardios,$12cdist,$12cHabit,$12doneWk,$12tuz,$12PRZ,$12poPrz,$12trwaPrz,$12missed,$12missed0,$12nextPlan,$12wkP,$12plany,$12domyslny,$12sessions,$12zPlanu,$12dopis,$12work,$12oddW,$12hitT,$12adv,$12nextT,$12plan12,$12sekT,$12whyT,$12WHY,$12routineEx,$12week1,$12trainOnly,$12regular;
+(()=>{const badNum=$0badNum,d1=$0d1,dlugo=$0dlugo,dshort=$0dshort,e1=$0e1,mala=$0mala,monday=$0monday,num=$0num,nz=$0nz,pd=$0pd,pl=$0pl,r=$0r,same=$0same,shift=$0shift,today=$0today,day=$2day,wsorted=$2wsorted,sily=$10sily,CW=$11CW;
 const EXLIB=CW;  
 const PACKS=[
 {name:'Klatka, plecy, nogi, góra',ile:'4 dni',days:[
@@ -1005,7 +979,7 @@ const sedzR=n=>(SEDZ.find(x=>x[1].test(n))||[])[0];
 const noKg=(n,w)=>String(w??'').trim()===''&&LOADED.test(n)&&!BWX.test(n);
 const BIG=.2,bigStep=(n,w,step)=>!BWX.test(n)&&w>0&&step/w>BIG+1e-9;
 const holdOn=n=>!!(((S.settings||{}).hold||{})[nz(n)]);  
-const bw=()=>{const k=Object.keys(S.days).filter(k=>num(S.days[k].weight)>0).sort().pop();return k?num(S.days[k].weight):0};
+const bw=()=>{let m='';for(const k in S.days)if(k>m&&num(S.days[k].weight)>0)m=k;return m?num(S.days[m].weight):0};
 const ld=n=>BWX.test(n)?(bw()||null):0;  
 const BAR=/sztang|OHP|martwy ciąg|hip thrust/i,NOBAR=/T-sztang|łaman|\bEZ\b|[Uu]ginanie|hantl|maszyn/;  
 const PLATES=[25,20,15,10,5,2.5,1.25];
@@ -1045,15 +1019,22 @@ const sekK=r=>r<30?2:5;
 const jp=n=>naS(n)?'s':'powt.';
 const tg=(n,w,rp)=>((w>0?(BWX.test(n)?'+':'')+kg(w)+' kg':'masa ciała')+' × '+rp+(rp>0&&naS(n)?' s':'')).replace(/ /g,'\u00a0'),tgs=(n,w,rp)=>(w>0?(BWX.test(n)?'+':'')+kg(w)+' × '+rp:rp+' '+jp(n)).replace(/ /g,'\u00a0');
 const AMR='ile dasz radę',tgo=(n,o)=>tg(n,o.w,o.why==='nowy'?AMR:o.r),tgso=(n,o)=>o.why==='nowy'||!(o.r>0)?((BWX.test(n)?'+':'')+kg(o.w)+' kg').replace(/ /g,'\u00a0'):tgs(n,o.w,o.r);
-function lastSets(name,skip){for(const w of wsorted()){if(w.id===skip||!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(e){const d=e.sets.filter(s=>s.done);if(d.length)return d}}return null}
-function best(name,skip){let b=0;for(const w of Object.values(S.workouts)){if(w.id===skip)continue;for(const e of w.ex)if(same(e.name,name))for(const s of e.sets)if(s.done&&!s.p)b=Math.max(b,e1(num(s.w),num(s.r)))}return b}
+let H=null;
+function razHist(f){if(H)return f();H={W:null,M:null,s:new Map};try{return f()}finally{H=null}}
+const tuRaz=(k,f)=>{if(!H)return f();let x=H.s.get(k);if(x===undefined)H.s.set(k,x=f());return x};
+const trT=()=>H?H.W??=wsorted():wsorted();
+function wpisy(name){const k=mala(name);if(H&&H.M)return H.M.get(k)||[];
+  const M=H?H.M=new Map:null,L=[];for(const w of trT())for(const e of w.ex){const n=mala(e.name);if(!M&&n!==k)continue;let a=L;if(M&&!(a=M.get(n)))M.set(n,a=[]);a.push({w,e,p:!a.length||a[a.length-1].w!==w})}
+  return M?M.get(k)||[]:L}
+function lastSets(name,skip){let b=null,L=null;for(const id in S.workouts){const w=S.workouts[id];if(!w.end||w.id===skip||b&&!(w.start>b.start))continue;const e=w.ex.find(e=>same(e.name,name));if(e&&e.sets.some(s=>s.done)){b=w;L=e}}return L&&L.sets.filter(s=>s.done)}
+function best(name,skip){let b=0;for(const{w,e}of wpisy(name))if(w.id!==skip)for(const s of e.sets)if(s.done&&!s.p)b=Math.max(b,e1(num(s.w),num(s.r)));return b}
 const CARDIO=['Basen','Bieganie','Rower','Spacer','Inne cardio'];
 const cardios=()=>Object.values(S.workouts).filter(w=>w.kind==='cardio');
 const cdist=w=>w.m?(w.name==='Basen'?r(w.m)+'\u00a0m':d1(w.m/1000)+'\u00a0km'):'';
 function cHabit(){  
   const c={},n={};for(const w of cardios().sort((a,b)=>a.start-b.start))if(w.date>=shift(today(),-42)){const d=pd(w.date).getDay();c[d]=(c[d]||0)+1;n[d]=w.name}
   const b=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return b?{d:+b[0],name:n[b[0]],ile:b[1]}:null}
-const doneWk=name=>Object.values(S.workouts).some(w=>w.end&&w.date>=monday()&&same(w.name,name));
+const doneWk=name=>{const m=monday();return Object.values(S.workouts).some(w=>w.end&&w.date>=m&&same(w.name,name))};
 const tuz=(name,d)=>{const R=Object.values(S.routines).filter(x=>same(x.name,name)),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date<=d&&same(w.name,name)).map(w=>w.date).sort(),e=W[W.length-1],pn=shift(d,-((pd(d).getDay()+6)%7));  
   if(e===d)return true;if(!e||R.length>1||e<shift(d,-3)&&e<pn)return false;if(e===shift(d,-1))return true;
   const c=(R[0]||{}).c,byl=c?c<=shift(d,-7):W.length>1;return!byl||W.some(x=>x<e&&(x>=shift(d,-10)||x>=shift(pn,-7)))};
@@ -1066,7 +1047,7 @@ const poPrz=d=>dluga(daty().filter(x=>x<d).pop(),d),trwaPrz=()=>dluga(daty().pop
 function minione(){  
   const p=(new Date().getDay()+6)%7,m=monday(),g=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date>=m);
   return Object.values(S.routines).filter(x=>x.d!=null&&!(x.c>=m)&&(x.d+6)%7<p&&!g.some(w=>same(w.name,x.name)||w.date===shift(m,(x.d+6)%7)&&!zamiana(w,x))&&!tuz(x.name,shift(m,(x.d+6)%7))).sort((a,b)=>(b.d+6)%7-(a.d+6)%7||(a.o||0)-(b.o||0))}
-const missed=()=>minione().filter(x=>!wPrzerwie(shift(monday(),(x.d+6)%7)));  
+const missed=()=>tuRaz('m',missed0),missed0=()=>minione().filter(x=>!wPrzerwie(shift(monday(),(x.d+6)%7)));  
 function nextPlan(){  
   const now=new Date().getDay(),t=today(),R=Object.values(S.routines),W=Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date===t),dz=R.filter(x=>x.d===now&&!tuz(x.name,t)&&!doneWk(x.name)).sort((a,b)=>(a.o||0)-(b.o||0));
   if(dz[0]&&!W.length)return'dziś'+', '+dz[0].name;  
@@ -1082,27 +1063,30 @@ function domyslny(rs=plany()){
   const i=(w=>w?rs.findIndex(x=>same(x.name,w.name)):-1)(wsorted().find(w=>w.end&&!w.kind&&rs.some(x=>same(x.name,w.name))));
   return rs.length?rs[(i+1)%rs.length].id:null}
 const TYPO=8;  
-function sessions(name){  
-  const out=[],o=ld(name),all=[];
-  for(const w of wsorted()){if(!w.end)continue;const e=w.ex.find(e=>same(e.name,name)),x=e&&work(e);if(x)all.push({w,e,x})}
-  const ws=all.map(a=>a.x.w).sort((a,b)=>a-b),md=ws.length>3&&!BWX.test(name)?ws[ws.length>>1]:0;  
-  const typo=s=>md>0&&num(s.w)>0&&(num(s.w)>=md*TYPO||num(s.w)<=md/TYPO);
-  for(let{w,e,x}of all){if(x.d.some(typo)){x=work({...e,sets:x.d.filter(s=>!typo(s))});if(!x)continue}
-    const g=range(exReps(e));
-    out.push({date:w.date,mx:Math.max(...x.d.map(s=>num(s.w))),...(g.hi>0?{lo:g.lo,hi:g.hi}:{}),imp:!!w.imp,w:x.w,r:x.r,rec:o===null?0:Math.max(0,...x.d.filter(s=>num(s.r)<=15).map(s=>e1(num(s.w)+o,num(s.r)))),
-      ...(e.tr!=null?{tw:e.tw,tr:e.tr,why:e.why,miss:e.why!=='poprz'&&(!hitT(x,e,o)||sily(w,name))}:{}),...(sily(w,name)?{zs:1}:{})})}
+const sessions=name=>tuRaz('s'+mala(name),()=>sesje(name));
+function sesje(name){  
+  const out=[],o=ld(name),all=[];let mn=Infinity,mx=0;
+  for(const{w,e,p}of wpisy(name)){const x=p&&w.end&&work(e);if(!x)continue;all.push({w,e,x});for(const k of x.W){if(k>mx)mx=k;if(k>0&&k<mn)mn=k}}
+  const md=mx>=mn*TYPO&&all.length>3&&!BWX.test(name)?all.map(a=>a.x.w).sort((a,b)=>a-b)[all.length>>1]:0;  
+  const typo=k=>k>0&&(k>=md*TYPO||k<=md/TYPO);let tx=null,g=null;  
+  for(let{w,e,x}of all){if(md>0&&x.W.some(typo)){x=work({...e,sets:x.d.filter((s,i)=>!typo(x.W[i]))});if(!x)continue}
+    const t=exReps(e),zs=sily(w,name);if(t!==tx){tx=t;g=range(t)}
+    let c=0,rec=0;for(let i=0;i<x.W.length;i++){const k=x.W[i],n=x.R[i];if(k>c)c=k;if(n<=15&&o!==null)rec=Math.max(rec,e1(k+o,n))}
+    const z={date:w.date,mx:c};if(g.hi>0){z.lo=g.lo;z.hi=g.hi}z.imp=!!w.imp;z.w=x.w;z.r=x.r;z.rec=rec;
+    if(e.tr!=null){z.tw=e.tw;z.tr=e.tr;z.why=e.why;z.miss=e.why!=='poprz'&&(!hitT(x,e,o)||zs)}if(zs)z.zs=1;out.push(z)}
   return out;
 }
 const zPlanu=w=>w.ex.flatMap(e=>e.sets.filter(s=>!s.done&&num(s.r)>0&&!badNum(s.r,600)&&!badNum(s.w,999)&&!noKg(e.name,s.w)).map(s=>({e,s})));
 function dopis(name,lo,hi){  
-  for(const w of wsorted()){if(!w.end)continue;const e=w.ex.find(e=>same(e.name,name));if(!e)continue;const g=range(exReps(e));if(lo!=null&&g.hi>0&&(g.lo!==lo||g.hi!==hi))continue;
+  for(const{w,e,p}of wpisy(name)){if(!p||!w.end)continue;const g=range(exReps(e));if(lo!=null&&g.hi>0&&(g.lo!==lo||g.hi!==hi))continue;
     if(work(e))return null;const x=work(e,true);if(x)return{date:w.date,w:e.tr!=null?e.tw:x.w,r:e.tr!=null?e.tr:x.r,why:e.why||'powt',mx:x.w}}
   return null}
 function work(e,p=false){  
-  const d=e.sets.filter(s=>s.done&&!!s.p===p&&num(s.r)>0&&!noKg(e.name,s.w));if(!d.length)return null;
-  const mx=Math.max(...d.map(s=>num(s.w))),wk=d.filter(s=>num(s.w)>=mx-Math.abs(mx)*.1),cnt={};wk.forEach(s=>{const k=num(s.w);cnt[k]=(cnt[k]||0)+1});
-  const w=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||b-a)[0];return{d,w,r:Math.min(...wk.filter(s=>num(s.w)===w).map(s=>num(s.r)))}}
-function oddW(name,w,tw=0){const mx=Math.max(0,...sessions(name).map(s=>s.mx),num(tw)),o=BWX.test(name)?bw()||70:0;
+  const d=[],W=[],R=[];let mx=-Infinity;for(const s of e.sets){if(!s.done||!!s.p!==p)continue;const n=num(s.r);if(!(n>0)||noKg(e.name,s.w))continue;const k=num(s.w);if(k>mx)mx=k;d.push(s);W.push(k);R.push(n)}
+  if(!d.length)return null;const od=mx-Math.abs(mx)*.1;let w=0,r=0,ile=0;  
+  for(const k of W){if(k<od||k===w&&ile)continue;let n=0,m=Infinity;for(let i=0;i<W.length;i++)if(W[i]===k){n++;if(R[i]<m)m=R[i]}if(n>ile||n===ile&&k>w){w=k;ile=n;r=m}}
+  return{d,w,r,W,R}}
+function oddW(name,w,tw=0){if(w-num(tw)<10)return 0;const mx=Math.max(0,...sessions(name).map(s=>s.mx),num(tw)),o=BWX.test(name)?bw()||70:0;
   return mx>0&&w-mx>=10&&w+o>1.5*(mx+o)?mx:0}
 const hitT=(x,e,o)=>{const a=x.w+(o||0)>0,b=e.tw+(o||0)>0;if(a!==b)return a;  
   const sc=(w,r)=>w+(o||0)>0?e1(w+(o||0),r):r;return sc(x.w,x.r)>=sc(e.tw,e.tr)-1e-6};  
@@ -1117,7 +1101,8 @@ function adv(st,lo,hi,step,rec,main,o=0,nw=false,nm=''){
   if(big)return{w:st.w+step,r:1,why:'nowy'};  
   return{w:st.w+step,r:lo,why:'ciezar'};
 }
-function nextT(name,lo,hi){  
+const nextT=(name,lo,hi)=>tuRaz('n'+lo+'|'+hi+'|'+name,()=>nextT0(name,lo,hi));
+function nextT0(name,lo,hi){  
   const P=dopis(name,lo,hi),h=zHist(name,lo,hi);if(!P||h&&((Date.now()-pd(P.date))/864e5>42||h.why==='poprz'&&dniOd(P.date)>=21))return h;
   const t=h||{L:{date:P.date,w:P.w,r:P.r,rec:0},rec:0,o:ld(name)||0,nw:P.w<=0&&!BWX.test(name),reb:false,hold:holdOn(name),stoi:holdOn(name)||preg()};  
   return{...t,...(t.stoi&&P.w>t.L.w?{w:t.L.w,r:Math.min(Math.max(t.L.r,lo),hi)}:{w:P.w,r:P.r}),why:P.why,jak:1}}
@@ -1127,7 +1112,7 @@ function dziura(name,od,dk){
   if(dniM(od,dk)<14)return 0;const g=grupa(name),D=[...new Set(Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date>od&&w.date<dk&&w.ex.some(e=>(same(e.name,name)||g>=0&&grupa(e.name)===g)&&e.sets.some(s=>s.done))).map(w=>w.date))].sort();
   let a=od,m=0;for(const d of[...D,dk]){m=Math.max(m,dniM(a,d));a=d}return m}
 function zwyklaP(name){  
-  const D=[...new Set(Object.values(S.workouts).filter(w=>w.end&&w.ex.some(e=>same(e.name,name)&&e.sets.some(s=>s.done))).map(w=>w.date))].sort().reverse().slice(0,6),G=D.slice(1).map((d,i)=>dniM(d,D[i])).sort((a,b)=>a-b);return G.length>1?G[(G.length-1)>>1]:0}
+  const D=[...new Set(wpisy(name).filter(({w,e})=>w.end&&e.sets.some(s=>s.done)).map(x=>x.w.date))].sort().reverse().slice(0,6),G=D.slice(1).map((d,i)=>dniM(d,D[i])).sort((a,b)=>a-b);return G.length>1?G[(G.length-1)>>1]:0}
 function lzejszy(w,r,step,o){  
   const c=w+o,x=Math.min(w-step,Math.round((c*.95-o)/step)*step);return w>0&&x>0&&step<=c*.1+1e-9?{w:Math.round(x*100)/100,r}:{w,r:Math.max(1,r-2)}}
 function poPrzerwie(name,t,hi){  
@@ -1189,10 +1174,10 @@ function regular(go){
     tr=n||wk||cw.length?[wk+(plan?' / '+plan:''),(plan?plan===1?'treningu':'treningów':pl(wk,'trening','treningi','treningów').replace(/^\d+\s/,''))+' w tym tygodniu'+(cw.length?', i '+cw.length+'\u00a0×\u00a0'+(cw.every(x=>x.name==='Basen')?'basen':'cardio'):'')]:0,K=[ser,tr].filter(Boolean);
   return`<div class="sec"><div class="sh"><h2>Regularność</h2></div><div class="card"><button class="stat" data-a="tydz" aria-label="Podsumowanie tygodnia${K.map(([a,b])=>'. '+(a+'').replace('/','z')+' '+b).join('')}">${go}${K.map(([a,b])=>`<div><b class="num">${a}</b><span>${b}</span></div>`).join('')||'<span style="margin:3px 0;grid-column:1/3">Podsumowanie tygodnia</span>'}</button><div class="cal">${['Pn','Wt','Śr','Cz','Pt','So','Nd'].map(x=>`<span>${x}</span>`).join('')}${cells}</div><div class="cap">${to?'Gruba obwódka to trening, przerywana to basen albo cardio.':'Pełny: jedzenie. Gruba obwódka: trening. Przerywana: cardio.'}</div></div></div>`;
 }
-$13EXLIB=EXLIB,$13PACKS=PACKS,$13PACKO=PACKO,$13packD=packD,$13WD=WD,$13WDL=WDL,$13WDG=WDG,$13STEP=STEP,$13range=range,$13goalTxt=goalTxt,$13STEPS=STEPS,$13stepDef=stepDef,$13stepFor=stepFor,$13MAIN=MAIN,$13fl=fl,$13kg=kg,$13BWX=BWX,$13LOADED=LOADED,$13sedzR=sedzR,$13noKg=noKg,$13BIG=BIG,$13bigStep=bigStep,$13holdOn=holdOn,$13bw=bw,$13ld=ld,$13BAR=BAR,$13NOBAR=NOBAR,$13PLATES=PLATES,$13plates=plates,$13warm=warm,$13kdOf=kdOf,$13cel=cel,$13mkEx=mkEx,$13exNote=exNote,$13restDef=restDef,$13restFor=restFor,$13exReps=exReps,$13ALT=ALT,$13alts=alts,$13sekK=sekK,$13jp=jp,$13tg=tg,$13tgs=tgs,$13AMR=AMR,$13tgo=tgo,$13tgso=tgso,$13lastSets=lastSets,$13best=best,$13CARDIO=CARDIO,$13cardios=cardios,$13cdist=cdist,$13cHabit=cHabit,$13doneWk=doneWk,$13tuz=tuz,$13PRZ=PRZ,$13poPrz=poPrz,$13trwaPrz=trwaPrz,$13missed=missed,$13nextPlan=nextPlan,$13wkP=wkP,$13plany=plany,$13domyslny=domyslny,$13sessions=sessions,$13zPlanu=zPlanu,$13dopis=dopis,$13work=work,$13oddW=oddW,$13hitT=hitT,$13adv=adv,$13nextT=nextT,$13plan12=plan12,$13sekT=sekT,$13whyT=whyT,$13WHY=WHY,$13routineEx=routineEx,$13week1=week1,$13trainOnly=trainOnly,$13regular=regular})();
+$12EXLIB=EXLIB,$12PACKS=PACKS,$12PACKO=PACKO,$12packD=packD,$12WD=WD,$12WDL=WDL,$12WDG=WDG,$12STEP=STEP,$12range=range,$12goalTxt=goalTxt,$12STEPS=STEPS,$12stepDef=stepDef,$12stepFor=stepFor,$12MAIN=MAIN,$12fl=fl,$12kg=kg,$12BWX=BWX,$12LOADED=LOADED,$12sedzR=sedzR,$12noKg=noKg,$12BIG=BIG,$12bigStep=bigStep,$12holdOn=holdOn,$12bw=bw,$12ld=ld,$12BAR=BAR,$12NOBAR=NOBAR,$12PLATES=PLATES,$12plates=plates,$12warm=warm,$12kdOf=kdOf,$12cel=cel,$12mkEx=mkEx,$12exNote=exNote,$12restDef=restDef,$12restFor=restFor,$12exReps=exReps,$12ALT=ALT,$12alts=alts,$12sekK=sekK,$12jp=jp,$12tg=tg,$12tgs=tgs,$12AMR=AMR,$12tgo=tgo,$12tgso=tgso,$12razHist=razHist,$12lastSets=lastSets,$12best=best,$12CARDIO=CARDIO,$12cardios=cardios,$12cdist=cdist,$12cHabit=cHabit,$12doneWk=doneWk,$12tuz=tuz,$12PRZ=PRZ,$12poPrz=poPrz,$12trwaPrz=trwaPrz,$12missed=missed,$12missed0=missed0,$12nextPlan=nextPlan,$12wkP=wkP,$12plany=plany,$12domyslny=domyslny,$12sessions=sessions,$12zPlanu=zPlanu,$12dopis=dopis,$12work=work,$12oddW=oddW,$12hitT=hitT,$12adv=adv,$12nextT=nextT,$12plan12=plan12,$12sekT=sekT,$12whyT=whyT,$12WHY=WHY,$12routineEx=routineEx,$12week1=week1,$12trainOnly=trainOnly,$12regular=regular})();
 // core/nauka.js
-let $14KROKI,$14przerwy,$14nowaPrzerwa,$14nowyKrok,$14ucz,$14cofnijNauke;
-(()=>{const num=$0num,nz=$0nz,same=$0same,wsorted=$2wsorted,MAIN=$13MAIN,exReps=$13exReps,range=$13range,restDef=$13restDef,restFor=$13restFor,stepDef=$13stepDef,stepFor=$13stepFor,work=$13work;
+let $13KROKI,$13przerwy,$13nowaPrzerwa,$13nowyKrok,$13ucz,$13cofnijNauke;
+(()=>{const num=$0num,nz=$0nz,same=$0same,wsorted=$2wsorted,MAIN=$12MAIN,exReps=$12exReps,range=$12range,restDef=$12restDef,restFor=$12restFor,stepDef=$12stepDef,stepFor=$12stepFor,work=$12work;
 const KROKI=[5,2.5,2,1.25,1];
 const ILE=3,med=L=>{const s=[...L].sort((a,b)=>a-b),i=s.length>>1;return s.length%2?s[i]:(s[i-1]+s[i])/2};
 const stan=(n,co)=>((S.settings.nau||{})[nz(n)]||{})[co]||{};
@@ -1223,10 +1208,10 @@ function ucz(w){
   return o}
 function cofnijNauke(L){  
   for(const{n,co,z}of L){co==='p'?wpisz('rx',n,z,restDef(n)):wpisz('stp',n,z,stepDef(n));zapam(n,co,{x:1})}}
-$14KROKI=KROKI,$14przerwy=przerwy,$14nowaPrzerwa=nowaPrzerwa,$14nowyKrok=nowyKrok,$14ucz=ucz,$14cofnijNauke=cofnijNauke})();
+$13KROKI=KROKI,$13przerwy=przerwy,$13nowaPrzerwa=nowaPrzerwa,$13nowyKrok=nowyKrok,$13ucz=ucz,$13cofnijNauke=cofnijNauke})();
 // core/pierwszy.js
-let $15miejsce,$15pierwszy;
-(()=>{const active=$2active,e1=$0e1,nz=$0nz,num=$0num,pd=$0pd,today=$0today,BAR=$13BAR,NOBAR=$13NOBAR,fl=$13fl,ld=$13ld,noKg=$13noKg,range=$13range,sessions=$13sessions,stepFor=$13stepFor,work=$13work;
+let $14miejsce,$14pierwszy;
+(()=>{const active=$2active,e1=$0e1,nz=$0nz,num=$0num,pd=$0pd,today=$0today,BAR=$12BAR,NOBAR=$12NOBAR,fl=$12fl,ld=$12ld,noKg=$12noKg,range=$12range,sessions=$12sessions,stepFor=$12stepFor,work=$12work;
 const TAB=[
   [/bułgarsk.*smith|suwnicy jednonóż/i,3,.5,1],[/przysiad sumo z hantlem/i,3,.35,1],[/przysiad z hantlami|chodzone|zakrok|wejścia na/i,3,.2,1],
   [/rack pull/i,4,1.2,3],[/hip thrust na maszynie/i,4,.8,2],[/jednonóż z hantlem/i,4,.25,1],[/kettlebell swing/i,4,.2,1],[/uginanie nóg stojąc/i,4,.18,1],[/(odwodzenie|odrzut) nogi.*wyciąg/i,4,.08,0],[/odrzut nogi/i,4,.25,0],
@@ -1257,15 +1242,15 @@ function pierwszy(name,reps){
     if(d&&d.d)s.push(e1(d.w+o,d.r));const v=Math.max(0,...s);if(v>0)L.push({ruch:x.ruch,s:v/x.k})}
   if(!L.length)return 0;const T=L.filter(x=>x.ruch===m.ruch),st=stepFor(name),w=fl(med((T.length?T:L).map(x=>x.s))*m.k*(T.length?.9:.8)/(1+(lo+hi)/60),st);
   return BAR.test(name)&&!NOBAR.test(name)?Math.max(20,w):Math.max(st,w)}
-$15miejsce=miejsce,$15pierwszy=pierwszy})();
+$14miejsce=miejsce,$14pierwszy=pierwszy})();
 // core/rece.js
-let $16naReke;
+let $15naReke;
 (()=>{const PARA=/hantl(?!em|a\b)|arnold|rozpiętki|wznosy (bokiem|przodem)|młotkow|bułgarsk/i,NIE=/maszyn|sztang|gryf|smith|goblet|modlitewnik|talerz|(młotkow\S*|przodem) na wyciągu/i;
 const naReke=n=>PARA.test(n)&&!NIE.test(n);
-$16naReke=naReke})();
+$15naReke=naReke})();
 // core/nazwa-cw.js
-let $17HAN,$17SZT,$17WYC,$17MAS,$17SKO,$17N,$17ktore;
-(()=>{const nz=$0nz,raz=$0raz,CW=$12CW;
+let $16HAN,$16SZT,$16WYC,$16MAS,$16SKO,$16N,$16ktore;
+(()=>{const nz=$0nz,raz=$0raz,CW=$11CW;
 const HAN=/hantl|hantel|hanlt|sztangiel|\bdb\b|dumbbel/,SZT=/sztang(?!iel)|gryf|barbell|laman|\bez\b/,WYC=/wyciag|\blin(k|a|e|y|ie)|\bbram|cable|kabl|sznur/,MAS=/maszyn|machine|atlas|smith|hammer strength/,SKO=/skos|incline|dodatni/;
 const N={lawa:'Wyciskanie sztangi na ławce',lawaH:'Wyciskanie hantli na ławce',skos:'Wyciskanie sztangi na skosie',skosH:'Wyciskanie hantli na skosie',dipy:'Pompki na poręczach',brama:'Rozpiętki na bramie',motyl:'Rozpiętki na maszynie',ohp:'Wyciskanie żołnierskie (OHP)',ohpH:'Wyciskanie hantli siedząc',arnold:'Wyciskanie Arnolda',land:'Landmine press',wzn:'Wznosy bokiem',wznW:'Wznosy bokiem na wyciągu',face:'Face pull',tyl:'Odwrotne rozpiętki na wyciągu',
   pod:'Podciąganie na drążku',podN:'Podciąganie chwytem neutralnym',sc:'Ściąganie drążka wyciągu',scW:'Ściąganie drążka wąsko',nar:'Narciarz na wyciągu',wio:'Wiosłowanie sztangą',wioH:'Wiosłowanie hantlem',wioT:'Wiosłowanie T-sztangą',wioW:'Wiosłowanie na wyciągu dolnym',wioM:'Wiosłowanie na maszynie',
@@ -1338,10 +1323,10 @@ function glowne(t){
     return h(/law|plask|bench|lez|klat.*(sztang|wycisk)|wycisk.*(klat|sztang)/)?y('lawa'):y('lawa','lawaH','skos')}
   const p=t.match(/^(nog|ud|plec|grzbiet|bark|ramion|brzuch|core|abs|posladk)\w*$/);if(p){const L={nog:['siad','suw','pros'],ud:['siad','suw','pros'],plec:['sc','wio','pod'],grzbiet:['sc','wio','pod'],bark:['ohp','wzn','face'],ramion:['bi','tr'],posladk:['hip','rdl','bul']}[p[1]]||['nogZ','all','plank'];return{n:null,sure:false,alt:L.map(a=>N[a])}}
   return null}
-$17HAN=HAN,$17SZT=SZT,$17WYC=WYC,$17MAS=MAS,$17SKO=SKO,$17N=N,$17ktore=ktore})();
+$16HAN=HAN,$16SZT=SZT,$16WYC=WYC,$16MAS=MAS,$16SKO=SKO,$16N=N,$16ktore=ktore})();
 // core/miesnie.js
-let $18PARTIE,$18partie,$18kod,$18robocze,$18serie,$18tydzien,$18LEZY,$18lezy;
-(()=>{const num=$0num,nz=$0nz,pd=$0pd,shift=$0shift,today=$0today,ktore=$17ktore;
+let $17PARTIE,$17partie,$17kod,$17robocze,$17serie,$17tydzien,$17LEZY,$17lezy;
+(()=>{const num=$0num,nz=$0nz,pd=$0pd,shift=$0shift,today=$0today,ktore=$16ktore;
 const PARTIE=[['klatka','Klatka','K'],['plecy','Plecy','P'],['barki','Barki','B'],['biceps','Biceps','R'],['triceps','Triceps','R'],['czworki','Przód ud','N'],['dwojki','Tył ud','N'],['posladki','Pośladki','N'],['lydki','Łydki','N'],['brzuch','Brzuch','Z']];  
 const TAB=[
   [/^(basen|bieg|bieznia|rower|orbitrek|spacer|wioslarz|ergometr|skakank|schody)/,null],
@@ -1391,10 +1376,10 @@ function lezace(W,dz){const D={},o=[],od=shift(dz,-LEZY.dni-LEZY.max),A=[...new 
 function lezy(w){  
   const W=silowe(w.date),pop=[...new Set(W.map(x=>x.date))].filter(d=>d<w.date).sort().pop(),byly=new Set(pop?lezace(W,pop).map(x=>x.k):[]);
   return lezace(W,w.date).find(x=>!byly.has(x.k))||null}
-$18PARTIE=PARTIE,$18partie=partie,$18kod=kod,$18robocze=robocze,$18serie=serie,$18tydzien=tydzien,$18LEZY=LEZY,$18lezy=lezy})();
+$17PARTIE=PARTIE,$17partie=partie,$17kod=kod,$17robocze=robocze,$17serie=serie,$17tydzien=tydzien,$17LEZY=LEZY,$17lezy=lezy})();
 // core/szukaj-cw.js
-let $19szukajCw;
-(()=>{const nz=$0nz,typoAlts=$8typoAlts,vocab=$8vocab,ktore=$17ktore,partie=$18partie;
+let $18szukajCw;
+(()=>{const nz=$0nz,typoAlts=$8typoAlts,vocab=$8vocab,ktore=$16ktore,partie=$17partie;
 const PART={klatka:'klatka klata',plecy:'plecy grzbiet',barki:'barki ramiona',biceps:'biceps rece',triceps:'triceps rece',czworki:'nogi uda czworki przod',dwojki:'nogi uda dwojki tyl',posladki:'nogi posladki tylek',lydki:'nogi lydki',brzuch:'brzuch core abs'};
 const SLOWA=[[/^(?!uginanie|wioslow|brzusz).*(lawce|lawk)/,'lawa lawka'],[/^wyciskanie sztangi na lawce/,'lezac plaska bench'],[/porecz/,'dipy'],[/face pull|odwrotne/,'tyl barku'],[/martwy/,'mc'],[/rumunsk/,'rdl'],[/przysiad/,'siady'],[/szrugs/,'kaptury'],[/zolniersk/,'wojskowe nad glowe'],[/^wyciskanie (hantli|sztangi) siedzac/,'nad glowe'],[/drazku|podciag/,'drazek'],[/wioslow/,'wioslo'],[/przywodz/,'nogi uda przywodziciele'],[/odwodz/,'odwodziciele'],[/suwnic/,'leg press'],[/allahy/,'spiecia wyciag'],[/bram|wyciag/,'linki'],[/smith/,'suwnica smitha']];
 const pam=new Map,slowa=n=>{let x=pam.get(n);if(!x){const k=nz(n),m=partie(n);x=(k+' '+(m&&PART[m.g]||'')+' '+SLOWA.filter(q=>q[0].test(k)).map(q=>q[1]).join(' ')).split(/[^a-z0-9]+/).filter(Boolean);pam.set(n,x)}return x};
@@ -1407,10 +1392,10 @@ function szukajCw(tekst,nazwy,robione=0){
   let O=pas(W.map(w=>[w]));if(!O.length)O=pas(W.map(odm));O=zloz(O,kt(nz(tekst).trim()));if(O.length)return O;
   const V=vocab(nazwy.map(n=>slowa(n).join(' '))),F=W.map(w=>nazwy.some(n=>slowa(n).some(v=>v.startsWith(w)))?[w]:[...typoAlts(w,V),...odm(w)]);
   return zloz(pas(F),kt(F.map(f=>f[0]).join(' ')))}
-$19szukajCw=szukajCw})();
+$18szukajCw=szukajCw})();
 // core/ostatnie.js
-let $20ILE,$20ostatnie,$20dawniej;
-(()=>{const same=$0same,today=$0today,shift=$0shift,nz=$0nz,wsorted=$2wsorted,sessions=$13sessions;
+let $19ILE,$19ostatnie,$19dawniej;
+(()=>{const same=$0same,today=$0today,shift=$0shift,nz=$0nz,wsorted=$2wsorted,sessions=$12sessions;
 const ILE=5;
 function ostatnie(name,skip,ile=ILE){  
   const o=[];for(const w of wsorted()){if(w.id===skip||!w.end||w.kind)continue;const sets=w.ex.filter(e=>same(e.name,name)).flatMap(e=>e.sets.filter(s=>s.done));if(sets.length)o.push({date:w.date,sets});if(o.length>=ile)break}return o}
@@ -1418,10 +1403,10 @@ function ostatnie(name,skip,ile=ILE){
 function dawniej(name){const t=today(),rf=(S.settings.rf||{})[nz(name)]||'',L=sessions(name).filter(s=>s.date>=rf),n=L[0];if(!n||n.date<shift(t,-28))return null;
   const wiek=s=>Math.round((new Date(t)-new Date(s.date))/864e5),D=L.filter(s=>wiek(s)>=28&&wiek(s)<=105).sort((a,b)=>Math.abs(wiek(a)-90)-Math.abs(wiek(b)-90))[0];
   return D?{mies:Math.max(1,Math.min(3,Math.round(wiek(D)/30.4))),byl:D,jest:n}:null}
-$20ILE=ILE,$20ostatnie=ostatnie,$20dawniej=dawniej})();
+$19ILE=ILE,$19ostatnie=ostatnie,$19dawniej=dawniej})();
 // core/plyty.js
-let $21kgTxt,$21MIESM,$21shortName,$21prosto,$21label,$21setTxt,$21albums;
-(()=>{const raz=$0raz,zPamiecia=$0zPamiecia,MIESD=$0MND,jp=$13jp,CW=$12CW;
+let $20kgTxt,$20MIESM,$20shortName,$20prosto,$20label,$20setTxt,$20albums;
+(()=>{const raz=$0raz,zPamiecia=$0zPamiecia,MIESD=$0MND,jp=$12jp,CW=$11CW;
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
 const nz = zPamiecia(s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' '), 2000);
 const kgTxt = x => String(Math.round(x * 100) / 100).replace('.', ',');
@@ -1674,10 +1659,10 @@ function build(ws, opts) {
 }
 
 const albums = (workouts, opts) => build(list(workouts).filter(w => w && w.date && !(w.start && !w.end)).sort(order), opts);
-$21kgTxt=kgTxt,$21MIESM=MIESM,$21shortName=shortName,$21prosto=prosto,$21label=label,$21setTxt=setTxt,$21albums=albums})();
+$20kgTxt=kgTxt,$20MIESM=MIESM,$20shortName=shortName,$20prosto=prosto,$20label=label,$20setTxt=setTxt,$20albums=albums})();
 // ui/albumy.js
-let $22count,$22albumOf,$22paint,$22tile,$22shelf,$22big,$22tracks,$22stop,$22play;
-(()=>{const naReke=$16naReke,wsorted=$2wsorted,dlabel=$0dlabel,dshort=$0dshort,num=$0num,pl=$0pl,cdist=$13cdist,albums=$21albums,setTxt=$21setTxt;
+let $21count,$21albumOf,$21paint,$21tile,$21shelf,$21big,$21tracks,$21stop,$21play;
+(()=>{const naReke=$15naReke,wsorted=$2wsorted,dlabel=$0dlabel,dshort=$0dshort,num=$0num,pl=$0pl,cdist=$12cdist,albums=$20albums,setTxt=$20setTxt;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
 
@@ -1689,7 +1674,7 @@ function count(){let p=firstBw()+JSON.stringify(S.settings.rf||{});for(const w o
 const albumOf=(id,bez)=>{if(!bez)count();return A[id]||null};
 
 let draw=null,loading=null;const done=new Map;
-const load=()=>loading??=import('./okladki.js?v=1.66.0').then(async m=>{await m.ready();draw=m.cover}).catch(()=>{loading=null});  
+const load=()=>loading??=import('./okladki.js?v=1.67.0').then(async m=>{await m.ready();draw=m.cover}).catch(()=>{loading=null});  
 const px=el=>Math.round(el.clientWidth*Math.min(devicePixelRatio||1,3));
 function put(el){const a=A[el.dataset.cv];if(!a||!el.clientWidth)return;const n=px(el),k=[a.id,a.nr,a.title,a.reps,a.kg,a.rec,n].join('|');
   let c=done.get(k);if(!c||c.isConnected&&c.parentNode!==el){c=document.createElement('canvas');draw(c,a,n);done.set(k,c);if(done.size>12)done.delete(done.keys().next().value)}
@@ -1719,7 +1704,7 @@ function silence(){
   return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
 let quiet;
 async function song(a){const k=a.id+'|'+a.reps+'|'+a.kg+'|'+a.sets;if(mem.has(k))return mem.get(k);
-  const T=await import('./tasma.js?v=1.66.0');
+  const T=await import('./tasma.js?v=1.67.0');
   bit??=(async()=>{const q=await fetch('bit11.mp3?v=1');if(!q.ok)throw new Error('bit '+q.status);return T.loadBit(new File([await q.blob()],'bit11.mp3'))})();
   let b;try{b=await bit}catch(e){bit=null;throw e}
   const x=await T.flip(b,a);x.url=URL.createObjectURL(x.blob);mem.set(k,x);
@@ -1747,9 +1732,9 @@ function step(x){const t=au.currentTime,i=$('.lp .gp');if(i)i.style.width=Math.m
   let ev=null;for(const e of x.events)if(e.t<=t+.03)ev=e;const k=ev?ev.track+'-'+ev.set:'';
   document.querySelectorAll('.ses span').forEach(s=>s.classList.toggle('on',s.dataset.k===k));
   raf=requestAnimationFrame(()=>step(x))}
-$22count=count,$22albumOf=albumOf,$22paint=paint,$22tile=tile,$22shelf=shelf,$22big=big,$22tracks=tracks,$22stop=stop,$22play=play})();
+$21count=count,$21albumOf=albumOf,$21paint=paint,$21tile=tile,$21shelf=shelf,$21big=big,$21tracks=tracks,$21stop=stop,$21play=play})();
 // core/kopia.js
-let $23pusty,$23toKopia,$23polacz;
+let $22pusty,$22toKopia,$22polacz;
 (()=>{const DEF=$2DEF,KINDS=$2KINDS,blank=$2blank,fixS=$2fixS;
 const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),ma=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const META=['savedAt','backupAt','nagAt','settings'],CEL=['kcal','p','f','c','prof','band','pr','propNie'],CALE=['prof','tl','np'];  
@@ -1784,9 +1769,9 @@ function polacz(S,o){
   for(const k of Object.keys(o))if(!KINDS.includes(k)&&!META.includes(k)&&!ma(S,k)&&k!=='__proto__')w[k]=o[k];  
   if(isO(o.settings))w.settings={...DEF,...ustaw(S.settings,b.settings,jak)};
   return{stan:w,n}}
-$23pusty=pusty,$23toKopia=toKopia,$23polacz=polacz})();
+$22pusty=pusty,$22toKopia=toKopia,$22polacz=polacz})();
 // core/zapis.js
-let $24ascii,$24zapis,$24kiedy,$24zmiana,$24zmianaWszystkiego,$24bezZmian,$24spisane,$24dopiski,$24naloz,$24roznice;
+let $23ascii,$23zapis,$23kiedy,$23zmiana,$23zmianaWszystkiego,$23bezZmian,$23spisane,$23dopiski,$23naloz,$23roznice;
 (()=>{const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const KO=typeof TextEncoder==='function'?new TextEncoder:null,DE=typeof TextDecoder==='function'?new TextDecoder('latin1'):null;
 const zwarty=t=>KO&&DE?DE.decode(KO.encode(t)):t;  
@@ -1816,10 +1801,10 @@ function roznice(A,B){const o=[],t=x=>x&&Array.isArray(x.items)&&!x.items.length
   for(const k of new Set([...Object.keys(A),...Object.keys(B)])){const a=A[k],b=B[k];if(k==='savedAt'||t(a)===t(b))continue;
     if(k==='settings'||!isO(a)||!isO(b))o.push(k);else for(const id of new Set([...Object.keys(a),...Object.keys(b)]))if(t(a[id])!==t(b[id]))o.push(k+' '+id)}
   return o}
-$24ascii=ascii,$24zapis=zapis,$24kiedy=kiedy,$24zmiana=zmiana,$24zmianaWszystkiego=zmianaWszystkiego,$24bezZmian=bezZmian,$24spisane=spisane,$24dopiski=dopiski,$24naloz=naloz,$24roznice=roznice})();
+$23ascii=ascii,$23zapis=zapis,$23kiedy=kiedy,$23zmiana=zmiana,$23zmianaWszystkiego=zmianaWszystkiego,$23bezZmian=bezZmian,$23spisane=spisane,$23dopiski=dopiski,$23naloz=naloz,$23roznice=roznice})();
 // platform/store.js
-let $25store,$25lsGet,$25lsSet,$25NATIVE,$25flushNow,$25persist,$25put,$25del,$25loadLocal,$25startStore,$25beforeUpdate,$25wipeAll;
-(()=>{const adopt=$2adopt,blank=$2blank,odczyt=$2odczyt,setS=$2setS,polacz=$23polacz,today=$0today,bezZmian=$24bezZmian,dopiski=$24dopiski,kiedy=$24kiedy,naloz=$24naloz,roznice=$24roznice,spisane=$24spisane,zapis=$24zapis,zmiana=$24zmiana,zmianaWszystkiego=$24zmianaWszystkiego;
+let $24store,$24lsGet,$24lsSet,$24NATIVE,$24flushNow,$24persist,$24put,$24del,$24loadLocal,$24startStore,$24beforeUpdate,$24wipeAll;
+(()=>{const adopt=$2adopt,blank=$2blank,odczyt=$2odczyt,setS=$2setS,polacz=$22polacz,today=$0today,bezZmian=$23bezZmian,dopiski=$23dopiski,kiedy=$23kiedy,naloz=$23naloz,roznice=$23roznice,spisane=$23spisane,zapis=$23zapis,zmiana=$23zmiana,zmianaWszystkiego=$23zmianaWszystkiego;
 const store={ok:true,persisted:false,ls:true,file:false};
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 
@@ -1884,8 +1869,9 @@ const del=(kind,id)=>{delete S[kind][id];ruszone();zmiana(kind,id,S.savedAt,!zna
 
 let raw0=null,czas0=0,czasLs=0,z0=null;  
 const doloz=z=>{if(!z)return 0;const k={...S},L=naloz(k,z,!znana);if(L.length)adopt(k);
-  if(znana&&z['?']){const T=blank(),M=naloz(T,{savedAt:z.savedAt,'?':z['?']},1).filter(x=>!x[2]);if(M.length){const w=polacz(odczyt(T),S).stan;setS({...S,...w,savedAt:Math.max(S.savedAt||0,w.savedAt||0)});for(const[r,id]of M)L.push([r,id])}}
+  if(znana&&z['?']){const T=blank(),M=naloz(T,{savedAt:z.savedAt,'?':z['?']},1).filter(x=>!x[2]);if(M.length){const w=polacz(odczyt(T),S).stan;setS({...S,...w,savedAt:Math.max(S.savedAt||0,w.savedAt||0)});for(const[r,id]of M){if(id&&S[r][id].u>T[r][id].u)S[r][id].u=po(S[r][id].u);L.push([r,id])}}}
   for(const x of L)zmiana(...x);return L.length};
+const obok=z=>doloz(z&&{savedAt:z.savedAt,'?':z});
 function loadLocal(){raw0=lsGet('fit.v1');const o=czytaj(raw0);if(adopt(o)){znana=1;czas0=S.savedAt||0}zOst=lsGet('fit.z');z0=czytaj(zOst);if(doloz(z0)&&raw0)raw0=zapis(S);czasLs=S.savedAt||0}
 const newer=o=>o&&!wiped&&(o.savedAt||0)>(S.savedAt||0);
 function zBazy(js,zb,brakm){
@@ -1893,9 +1879,10 @@ function zBazy(js,zb,brakm){
   if(o){setS(odczyt(o));spisane();s=js}
   if(o||tz>czasLs||tz<t&&tz>tl)n=doloz(z);
   if(o&&tl>=tz)n+=doloz(z0);
-  if(moje&&(o||n))n+=doloz(moje);z0=null;
+  if(moje&&(o||n))n+=doloz(moje);
+  if(tz<t&&t>=czas0)n+=obok(tl>tz?z0:z);z0=null;
   if(o&&!brakm)calosc();else{if(!o&&S.savedAt&&t!==czas0)idbSave(zapis(S));if(!bezZmian())dopisz()}  
-  if(o||n){if(o&&n)s=zapis(S);hooks.adopted()}
+  if(o||n){if(n)s=zapis(S);hooks.adopted()}
   return s}  
 const zlacz=d=>{idb=d;d.onclose=()=>{idb=null;idbOpen().then(x=>{zlacz(x);if(znana&&!wiped)idbSave(zapis(S))}).catch(()=>{})}};  
 function startStore(h){hooks={...hooks,...h};
@@ -1908,7 +1895,7 @@ function startStore(h){hooks={...hooks,...h};
   return brakm?Promise.race([zIdb,new Promise(k=>setTimeout(k,8000))]).then(()=>fileReady):fileReady}  
 
 function zInnej(){if(wiped||wKol||koniec)return;const js=lsGet('fit.v1');let n=0;
-  if(js&&kiedy(js)>(S.savedAt||0)){const moje=bezZmian()?null:czytaj(dopiski(S));if(adopt(czytaj(js))){spisane();n=1;if(moje)doloz(moje)}}
+  if(js&&kiedy(js)>(S.savedAt||0)){const moje=bezZmian()?null:czytaj(dopiski(S));if(adopt(czytaj(js))){spisane();n=1;if(moje){doloz(moje);if(zOst&&lsGet('fit.z')===zOst)obok(moje)}}}  
   if(zKarty()||n)hooks.adopted()}
 if(typeof document==='object'&&typeof addEventListener==='function'){
   addEventListener('storage',e=>{if(e.key!=='fit.v1'&&e.key!=='fit.z')return;if(e.newValue)zInnej();else setTimeout(()=>{if(!wiped&&S.savedAt&&!['fit.v1','fit.z','fit.brakm'].some(lsGet)){koniec=1;location.reload()}},600)});  
@@ -1925,10 +1912,10 @@ async function wipeAll(){
     for(const path of['stan.json','stan.tmp.json','stan.prev.json','stan.duzy.json'])await fsq('deleteFile',{path,directory:LIB}).catch(()=>{});
     await fsq('rmdir',{path:KOPIE,directory:DOC,recursive:true}).catch(()=>{})}
 }
-$25store=store,$25lsGet=lsGet,$25lsSet=lsSet,$25NATIVE=NATIVE,$25flushNow=flushNow,$25persist=persist,$25put=put,$25del=del,$25loadLocal=loadLocal,$25startStore=startStore,$25beforeUpdate=beforeUpdate,$25wipeAll=wipeAll})();
+$24store=store,$24lsGet=lsGet,$24lsSet=lsSet,$24NATIVE=NATIVE,$24flushNow=flushNow,$24persist=persist,$24put=put,$24del=del,$24loadLocal=loadLocal,$24startStore=startStore,$24beforeUpdate=beforeUpdate,$24wipeAll=wipeAll})();
 // ui/pas.js
-let $26pas,$26pasN,$26drgIn,$26swoja,$26pasInit;
-(()=>{const lsGet=$25lsGet,lsSet=$25lsSet;
+let $25pas,$25pasN,$25drgIn,$25swoja,$25pasInit;
+(()=>{const lsGet=$24lsGet,lsSet=$24lsSet;
 const PX=12,SW='switch'in HTMLInputElement.prototype,fm=x=>String(Math.round(x*100)/100).replace('.',',');
 let K={},o=null,rz=0;  
 const swi=()=>SW?'<input type="checkbox" switch tabindex="-1" aria-hidden="true">':'';
@@ -1949,12 +1936,12 @@ function kolysz(el,od,po){let c=K[el.dataset.k];if(c&&c.of)c=c.of(el);const v=c&
 function buzz(){const p=o;if(!SW){try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}return}
   const s=p.el.querySelector('input'),left=p.t0+230-performance.now();if(!s)return;if(left>0){p.tt=p.tt||setTimeout(()=>{p.tt=0;if(o===p)buzz()},left);return}  
   p.sd=!p.sd;s.style.left=p.sd?'-300%':'300%';s.getBoundingClientRect()}
-function open(){const q=o.el.closest('.row,.nb,.set,.klg').getBoundingClientRect(),d=o.dr=document.createElement('div'),w=Math.min(innerWidth-12,540),l=(innerWidth-w)/2,top=q.top-96;d.className='pas';d.setAttribute('aria-hidden','true');
+function open(){const q=o.el.closest('.row,.nb,.set,.klg').getBoundingClientRect(),d=o.dr=document.createElement('div'),W=o.W=innerWidth,w=Math.min(W-12,540),l=(W-w)/2,top=q.top-96;d.className='pas';d.setAttribute('aria-hidden','true');
   d.style.cssText=`left:${l}px;width:${w}px;top:${top>56?top:q.bottom+8}px;--x0:${o.x0-l}px;--px:${PX}px`;d.innerHTML=`<div><span></span><b></b><em></em></div><u></u><s></s><i></i>`;d.querySelector('span').textContent=o.k.name(o.el);document.body.append(d);o.el.classList.add('on')}
 function draw(){const v=at(o.n),d=o.dr;d.querySelector('b').textContent=fm(v)+' '+(o.k.jed?o.k.jed(v):o.k.u);d.querySelector('em').textContent=o.k.side?o.k.side(o.el,v):'';d.querySelector('i').style.transform=`translateX(${o.n*PX}px)`;
   const s=d.querySelector('s');s.style.cssText=o.n<0?`right:calc(100% - var(--x0));width:${-o.n*PX}px`:`left:var(--x0);width:${o.n*PX}px`;o.el.querySelector('b').textContent=fm(v);if(o.k.live)o.k.live(o.el,v)}
 function step(n){n=Math.min(o.hi,Math.max(o.lo,n));if(n===o.n)return;o.n=n;draw();buzz()}
-function edge(){const p=o;if(!p||!p.on)return;const e=p.x>innerWidth-14?1:p.x<14?-1:0;if(e){p.x0-=e*PX;p.dr.style.setProperty('--x0',(parseFloat(p.dr.style.getPropertyValue('--x0'))-e*PX)+'px');step(p.n+e)}p.et=setTimeout(edge,110)}  
+function edge(){const p=o;if(!p||!p.on)return;const e=p.x>p.W-14?1:p.x<14?-1:0;if(e){p.x0-=e*PX;p.dr.style.setProperty('--x0',(parseFloat(p.dr.style.getPropertyValue('--x0'))-e*PX)+'px');step(p.n+e)}p.et=setTimeout(edge,110)}  
 function down(el,x,y){let k=K[el.dataset.k];if(k&&k.of)k=k.of(el);const b=k&&k.val(el);if(o||!(b>=0))return;stoj(el);const st=k.st(b,el),e=1e-9;
   o={el,k,b,st,x,x0:x,y,n:0,on:0,t0:performance.now(),lo:Math.ceil(k.min/st-e)-Math.ceil(b/st-e),hi:Math.floor(k.max/st+e)-Math.floor(b/st+e)}}
 function pion(y,ev){if(ev.cancelable)ev.preventDefault();o.sc.scrollTop=o.s0+o.y0-y;o.h.push([ev.timeStamp,y]);if(o.h.length>8)o.h.shift()}
@@ -1987,9 +1974,9 @@ function pasInit(kinds){K=kinds;for(const t of['pointerdown','keydown'])addEvent
     this.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;e.preventDefault();down(this,e.clientX,e.clientY);  
       const m=e=>move(e.clientX,e.clientY),u=e=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);removeEventListener('pointercancel',u);up(e.type==='pointerup')};addEventListener('pointermove',m);addEventListener('pointerup',u);addEventListener('pointercancel',u)});
     this.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()})}})}
-$26pas=pas,$26pasN=pasN,$26drgIn=drgIn,$26swoja=swoja,$26pasInit=pasInit})();
+$25pas=pas,$25pasN=pasN,$25drgIn=drgIn,$25swoja=swoja,$25pasInit=pasInit})();
 // core/superseria.js
-let $27para,$27porzadek,$27rozlacz,$27polacz,$27przenies,$27nastepne;
+let $26para,$26porzadek,$26rozlacz,$26polacz,$26przenies,$26nastepne;
 (()=>{const para=(ex,i)=>ex[i]&&ex[i].ss?ex.findIndex((e,k)=>k!==i&&e.ss===ex[i].ss):-1;
 function porzadek(ex){ex.forEach((e,i)=>{const j=para(ex,i);if(e.ss&&(j<0||Math.abs(i-j)!==1||ex.filter(x=>x.ss===e.ss).length!==2))e._=1});for(const e of ex)if(e._){delete e._;delete e.ss}return ex}
 const rozlacz=(ex,i)=>{const j=para(ex,i);delete ex[i].ss;if(j>=0)delete ex[j].ss;return ex};
@@ -2000,10 +1987,10 @@ function przenies(ex,a,b){
   if(P&&b!==p){ex.splice(ex.indexOf(P),1);ex.splice(ex.indexOf(e)+(p>a?1:0),0,P)}return porzadek(ex)}
 function nastepne(ex,i){const j=para(ex,i);if(j<0)return null;const n=k=>ex[k].sets.filter(s=>s.done).length,c=[i,j].filter(k=>ex[k].sets.some(s=>!s.done)).sort((a,b)=>n(a)-n(b)||a-b)[0];
   return c==null?null:{i:c,bez:c!==i&&n(c)<n(i)}}
-$27para=para,$27porzadek=porzadek,$27rozlacz=rozlacz,$27polacz=polacz,$27przenies=przenies,$27nastepne=nastepne})();
+$26para=para,$26porzadek=porzadek,$26rozlacz=rozlacz,$26polacz=polacz,$26przenies=przenies,$26nastepne=nastepne})();
 // ui/klocki.js
-let $28zakres,$28repsZ,$28zCiezarem,$28zmien,$28klocek,$28klockiInit;
-(()=>{const BWX=$13BWX,LOADED=$13LOADED,alts=$13alts,cel=$13cel,kg=$13kg,range=$13range,naReke=$16naReke,nz=$0nz,pas=$26pas;
+let $27zakres,$27repsZ,$27zCiezarem,$27zmien,$27klocek,$27klockiInit;
+(()=>{const BWX=$12BWX,LOADED=$12LOADED,alts=$12alts,cel=$12cel,kg=$12kg,range=$12range,naReke=$15naReke,nz=$0nz,pas=$25pas;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const UCH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h.01M16 6h.01M8 12h.01M16 12h.01M8 18h.01M16 18h.01"/></svg>';
 const kon=t=>(String(t).match(/^\s*\d+(?:\s*[-–]\s*\d+)?\s*([a-z].*)$/i)||[])[1]||'';  
@@ -2048,10 +2035,10 @@ function klockiInit(c){cb=c;
   addEventListener('pointermove',e=>{if(g&&e.pointerId===g.pid){g.x=e.clientX;g.y=e.clientY;rusz()}});
   addEventListener('pointerup',e=>{if(g&&e.pointerId===g.pid){g.x=e.clientX;g.y=e.clientY;rusz();koniec(1)}});addEventListener('pointercancel',e=>{if(g&&e.pointerId===g.pid)koniec(0)});
   addEventListener('keydown',e=>{const u=e.target.closest&&e.target.closest('.klu'),d=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!u||!d)return;e.preventDefault();const i=+u.dataset.i,n=document.querySelectorAll('.klk').length;if(i+d<0||i+d>=n)return;cb.miejsce(i,i+d);const b=document.querySelector(`.klu[data-i="${i+d}"]`);if(b)b.focus()})}
-$28zakres=zakres,$28repsZ=repsZ,$28zCiezarem=zCiezarem,$28zmien=zmien,$28klocek=klocek,$28klockiInit=klockiInit})();
+$27zakres=zakres,$27repsZ=repsZ,$27zCiezarem=zCiezarem,$27zmien=zmien,$27klocek=klocek,$27klockiInit=klockiInit})();
 // ui/trening.js
-let $29lam,$29slowo,$29sztanga,$29serTx,$29gryf,$29naGryf,$29wiersz,$29szb,$29gotowe,$29gora,$29PGN,$29sledzone,$29progres,$29progresAll,$29historia,$29historiaAll,$29bokInit;
-(()=>{const wsorted=$2wsorted,dlabel=$0dlabel,dshort=$0dshort,e1=$0e1,monday=$0monday,num=$0num,nz=$0nz,pd=$0pd,pl=$0pl,r=$0r,same=$0same,today=$0today,BAR=$13BAR,BWX=$13BWX,MAIN=$13MAIN,NOBAR=$13NOBAR,PACKO=$13PACKO,PACKS=$13PACKS,PLATES=$13PLATES,cel=$13cel,WD=$13WD,WDG=$13WDG,WDL=$13WDL,cHabit=$13cHabit,cardios=$13cardios,cdist=$13cdist,domyslny=$13domyslny,doneWk=$13doneWk,goalTxt=$13goalTxt,jp=$13jp,kg=$13kg,missed=$13missed,nextT=$13nextT,packD=$13packD,plan12=$13plan12,plany=$13plany,wkP=$13wkP,range=$13range,routineEx=$13routineEx,tgs=$13tgs,tgso=$13tgso,trwaPrz=$13trwaPrz,label=$21label,prosto=$21prosto,setTxt=$21setTxt,albumOf=$22albumOf,count=$22count,pas=$26pas,para=$27para,ileNie=$11ileNie,klocek=$28klocek;
+let $28lam,$28slowo,$28sztanga,$28serTx,$28gryf,$28naGryf,$28wiersz,$28szb,$28gotowe,$28gora,$28PGN,$28sledzone,$28progres,$28progresAll,$28historia,$28historiaAll,$28bokInit;
+(()=>{const wsorted=$2wsorted,dlabel=$0dlabel,dshort=$0dshort,e1=$0e1,monday=$0monday,num=$0num,nz=$0nz,pd=$0pd,pl=$0pl,r=$0r,same=$0same,today=$0today,BAR=$12BAR,BWX=$12BWX,MAIN=$12MAIN,NOBAR=$12NOBAR,PACKO=$12PACKO,PACKS=$12PACKS,PLATES=$12PLATES,cel=$12cel,WD=$12WD,WDG=$12WDG,WDL=$12WDL,cHabit=$12cHabit,cardios=$12cardios,cdist=$12cdist,domyslny=$12domyslny,doneWk=$12doneWk,goalTxt=$12goalTxt,jp=$12jp,kg=$12kg,missed=$12missed,nextT=$12nextT,packD=$12packD,plan12=$12plan12,plany=$12plany,wkP=$12wkP,range=$12range,routineEx=$12routineEx,tgs=$12tgs,tgso=$12tgso,trwaPrz=$12trwaPrz,label=$20label,prosto=$20prosto,setTxt=$20setTxt,albumOf=$21albumOf,count=$21count,pas=$25pas,para=$26para,ileNie=$10ileNie,klocek=$27klocek;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
 const GO='<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>',PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
@@ -2081,7 +2068,7 @@ const wiersz=(e,t)=>{const s=ser(+e.sets||1);
 const szb=e=>`${sztanga(e.t.w)}<p>${esc(label(e.name))}: ${e.t.w>20?'na stronę <b>'+nb(kg((e.t.w-20)/2)+' kg')+'</b>':'sam gryf'}</p>`;
 function plakat(x,now,on,cicho,zr){  
   const E=x.ex.map(e=>({...e,t:cel(e)})),b=on!=null&&E[on]&&naGryf(E[on])?E[on]:E.find(naGryf),maja=new Set(x.ex.map(e=>nz(e.name)));
-  return`<div class="plk${cicho?' cicho':''}"><p class="plt"><i>${zr&&same(zr.name,x.name)&&zr.date===today()?'Zrobiony dziś':tasma(x,now)}</i><span>${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12||slowo(x.name)>10?'dl':''}">${lam(x.name)}</h2>`+
+  return`<div class="plk${cicho?' cicho':''}" data-cal><p class="plt"><i>${zr&&same(zr.name,x.name)&&zr.date===today()?'Zrobiony dziś':tasma(x,now)}</i><span>${ser(x.ex.reduce((n,e)=>n+(+e.sets||1),0))}</span></p><h2 class="${x.name.length>12||slowo(x.name)>10?'dl':''}">${lam(x.name)}</h2>`+
     (zr?zrob(zr):b?`<div class="szb">${szb(b)}</div>`:'')+
     (zr?'<p class="tr-nast">Następnym razem</p>':'')+`<div class="pll" data-id="${esc(x.id)}">${E.map((e,i)=>{const j=para(E,i);return klocek(e,i,wiersz(e,e.t),on===i,maja,j<0?0:j>i?1:2)}).join('')}</div><div class="klx"><button class="kla" data-a="klAdd">${PLUS}Dodaj ćwiczenie</button><button class="ib" data-a="editR" data-id="${esc(x.id)}" aria-label="Nazwa i dzień: ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></div></div>`}
 const cardioN=()=>{const ch=cHabit(),l=cardios().sort((a,b)=>b.start-a.start)[0];return ch?ch.name:l?l.name:'Basen'};
@@ -2147,10 +2134,10 @@ function bokInit(wybierz){let g=null;
     if(!ok||!b||Math.abs(o.dx)<64){o.p.style.transition=cicho()?'':'transform .18s';o.p.style.transform='';return}
     wybierz(b.dataset.id);const n=document.querySelector('.plk');if(n&&!cicho())n.animate([{transform:`translateX(${-s*innerWidth*.7}px)`},{transform:'none'}],{duration:190,easing:'cubic-bezier(.2,.8,.3,1)'})};
   addEventListener('touchend',()=>koniec(1));addEventListener('touchcancel',()=>koniec(0))}
-$29lam=lam,$29slowo=slowo,$29sztanga=sztanga,$29serTx=serTx,$29gryf=gryf,$29naGryf=naGryf,$29wiersz=wiersz,$29szb=szb,$29gotowe=gotowe,$29gora=gora,$29PGN=PGN,$29sledzone=sledzone,$29progres=progres,$29progresAll=progresAll,$29historia=historia,$29historiaAll=historiaAll,$29bokInit=bokInit})();
+$28lam=lam,$28slowo=slowo,$28sztanga=sztanga,$28serTx=serTx,$28gryf=gryf,$28naGryf=naGryf,$28wiersz=wiersz,$28szb=szb,$28gotowe=gotowe,$28gora=gora,$28PGN=PGN,$28sledzone=sledzone,$28progres=progres,$28progresAll=progresAll,$28historia=historia,$28historiaAll=historiaAll,$28bokInit=bokInit})();
 // ui/partie.js
-let $30partieB,$30partieH,$30lezyT,$30wierszeO,$30ostatnioH,$30dawniejH,$30ostatnieH;
-(()=>{const dshort=$0dshort,today=$0today,tydzien=$18tydzien,lezy=$18lezy,ostatnie=$20ostatnie,dawniej=$20dawniej,BWX=$13BWX,kg=$13kg,tgs=$13tgs,serTx=$29serTx;
+let $29partieB,$29partieH,$29lezyT,$29wierszeO,$29ostatnioH,$29dawniejH,$29ostatnieH;
+(()=>{const dshort=$0dshort,today=$0today,tydzien=$17tydzien,lezy=$17lezy,ostatnie=$19ostatnie,dawniej=$19dawniej,BWX=$12BWX,kg=$12kg,tgs=$12tgs,serTx=$28serTx;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pol=x=>String(Math.round(x));
 const wiersze=()=>tydzien().map(x=>({...x,z:x.zw==null?0:Math.round(x.zw)})).filter(x=>x.ile>0||x.z>0);
 const partieB=()=>wiersze().length?'<button class="row addrow" data-a="seriePt">Serie na partię</button>':'';  
@@ -2167,32 +2154,34 @@ function ostatnioH(n,skip,naReke,on){const L=ostatnie(n,skip);if(!L.length)retur
   return`<button class="ost" data-a="ostat" data-n="${esc(n)}" aria-expanded="${!!on}"><span>${on?t:t+(naReke?': ':' ')+esc(serTx(n,L[0].sets))}</span>${STR}</button>${on?wierszeO(n,L):''}`}
 const dawniejH=n=>{const x=dawniej(n);if(!x||ostatnie(n).some(o=>o.date===x.byl.date))return'';   const R=x.byl.r===x.jest.r&&x.byl.w>0&&x.jest.w>0&&!BWX.test(n),t=s=>R?kg(s.w)+'\u00a0kg':tgs(n,s.w,s.r),a=t(x.byl),b=t(x.jest);   return`<p class="dwn">${['Miesiąc','Dwa miesiące','Trzy miesiące'][x.mies-1]} temu <b>${esc(a)}</b>, teraz ${a===b?'tyle samo':`<b>${esc(b)}</b>`}</p>`};
 const ostatnieH=n=>{const L=ostatnie(n);return L.length?wierszeO(n,L):''};
-$30partieB=partieB,$30partieH=partieH,$30lezyT=lezyT,$30wierszeO=wierszeO,$30ostatnioH=ostatnioH,$30dawniejH=dawniejH,$30ostatnieH=ostatnieH})();
+$29partieB=partieB,$29partieH=partieH,$29lezyT=lezyT,$29wierszeO=wierszeO,$29ostatnioH=ostatnioH,$29dawniejH=dawniejH,$29ostatnieH=ostatnieH})();
 // ui/ruch.js
-let $31calm,$31$,$31TAU,$31na,$31daj,$31bezLotu,$31Pole,$31napis;
+let $30calm,$30$,$30TAU,$30na,$30daj,$30bezLotu,$30Pole,$30napis;
 (()=>{const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),TAU=Math.PI*2;
 const Z={};const na=(n,f)=>{(Z[n]=Z[n]||[]).push(f)},daj=(n,o)=>{for(const f of Z[n]||[])f(o)};
 const bezLotu=new Set();  
 
+const stop=q=>q<.15?0:Math.round(q*8);  
 class Pole{  
   constructor(o){this.c=document.createElement('canvas');this.c.className=o.klasa;this.c.setAttribute('aria-hidden','true');Object.assign(this,{k:9,tl:.72,fale:[],W:0,H:0,n:0,raf:0,sy:0},o);this.x=this.c.getContext('2d')}
   rozmiar(){const W=this.c.clientWidth,H=this.c.clientHeight,d=Math.min(this.pel?2:3,devicePixelRatio||1);if(!W||!H)return false;if(W===this.W&&H===this.H)return true;
     const K=Math.ceil(W/this.s),R=Math.ceil(H/this.s),n=K*R,r=new Float32Array(n),v=new Float32Array(n);
     for(let y=0;y<R;y++)for(let x=0;x<K;x++)r[y*K+x]=x<this.K&&y<this.R?this.r[y*this.K+x]:this.n?this.min:0;  
-    Object.assign(this,{W,H,K,R,n,r,v,t:new Float32Array(n).fill(this.min),od:null});this.d=d;this.wsz=1;this.c.width=W*d;this.c.height=H*d;this.x.setTransform(d,0,0,d,0,0);return true}
+    Object.assign(this,{W,H,K,R,n,r,v,na:new Int16Array(n),X0:new Int16Array(R),X1:new Int16Array(R),t:new Float32Array(n).fill(this.min),od:null});this.d=d;this.wsz=1;this.c.width=W*d;this.c.height=H*d;this.x.setTransform(d,0,0,d,0,0);return true}
   cel(f){if(!this.rozmiar())return;for(let y=0,i=0;y<this.R;y++)for(let x=0;x<this.K;x++,i++)this.t[i]=f(x,y,i);calm()?this.stan():this.ruszaj()}
   fala(x,y,m=1){if(calm()||!this.W)return;this.fale.push({x,y,m,t:performance.now()});if(this.fale.length>5)this.fale.shift();this.ruszaj()}
   stan(){this.r.set(this.t);this.v.fill(0);this.wsz=1;this.rys(0)}
   ruszaj(){if(!this.raf){this.p=performance.now();this.raf=requestAnimationFrame(t=>this.klatka(t))}}
-  klatka(T){this.raf=0;if(!this.c.isConnected)return;const dt=Math.min(.034,Math.max(.004,(T-this.p)/1000));this.p=T;let zyje=0,x0=1e4,x1=-1,y0=1e4,y1=-1;const K=this.K;const{r,v,t,n,od}=this,A=this.k*this.k*4,B=this.k*4*this.tl;
-    for(let i=0;i<n;i++){if(od&&T<od[i]){zyje=1;continue}const d=t[i]-r[i];if(d<.01&&d>-.01&&v[i]<.05&&v[i]>-.05){if(r[i]===t[i]&&!v[i])continue;r[i]=t[i];v[i]=0}else{v[i]+=(d*A-v[i]*B)*dt;r[i]+=v[i]*dt;zyje=1}const x=i%K,y=(i-x)/K;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-    this.fale=this.fale.filter(f=>T-f.t<1100);if(this.fale.length||this.falo)this.wsz=1;this.falo=this.fale.length;if(this.wsz||x1>=0)this.rys(T,x0,x1,y0,y1);if(zyje||this.fale.length)this.raf=requestAnimationFrame(t=>this.klatka(t))}
+  klatka(T){this.raf=0;if(!this.c.isConnected)return;const dt=Math.min(.034,Math.max(.004,(T-this.p)/1000));this.p=T;let zyje=0;const K=this.K;const{r,v,t,n,od,na,X0,X1}=this;X0.fill(1e4);X1.fill(-1);const A=this.k*this.k*4,B=this.k*4*this.tl;
+    for(let i=0;i<n;i++){if(od&&T<od[i]){zyje=1;continue}const d=t[i]-r[i];if(d<.01&&d>-.01&&v[i]<.05&&v[i]>-.05){if(r[i]===t[i]&&!v[i])continue;r[i]=t[i];v[i]=0}else{v[i]+=(d*A-v[i]*B)*dt;r[i]+=v[i]*dt;zyje=1}if(stop(r[i])===na[i])continue;const x=i%K,y=(i-x)/K;if(x<X0[y])X0[y]=x;if(x>X1[y])X1[y]=x}
+    this.fale=this.fale.filter(f=>T-f.t<1100);if(this.fale.length||this.falo)this.wsz=1;this.falo=this.fale.length;if(!this.pel)this.wsz=1;if(this.wsz)this.rys(T);else this.pasy(T);if(zyje||this.fale.length)this.raf=requestAnimationFrame(t=>this.klatka(t))}
+  pasy(T){const{X0,X1,R}=this;for(let y=0;y<R;y++){if(X1[y]<0)continue;let a=X0[y],b=X1[y],k=y;while(k+1<R&&X1[k+1]>=0){const c=Math.min(a,X0[k+1]),d=Math.max(b,X1[k+1]);if((d-c+1)*(k+2-y)>(b-a+1)*(k+1-y)+X1[k+1]-X0[k+1]+1+2*(d-c+8))break;a=c;b=d;k++}this.rys(T,a,b,y,k);y=k}}  
   znaczki(){const M=this.max*1.5,b=Math.ceil(M*this.d)*2+2,n=Math.ceil(M*8)+1,a=document.createElement('canvas');a.width=b*n;a.height=b;const c=a.getContext('2d');c.fillStyle=this.kol;for(let i=0;i<n;i++){c.beginPath();c.arc(b*i+b/2,b/2,i/8*this.d,0,TAU);c.fill()}this.zn={a,b,d:this.d};return this.zn}  
-  rys(T,x0,x1,y0,y1){const{x:c,s,K,R,r,max,fale}=this,h=s/2,M=max*1.5,z=Math.ceil((M-h)/s);if(this.wsz){this.wsz=0;x0=y0=0;x1=K-1;y1=R-1}  
+  rys(T,x0,x1,y0,y1){const{x:c,s,K,R,r,max,fale,na}=this,h=s/2,M=max*1.5,z=Math.ceil((M-h)/s);if(this.wsz){this.wsz=0;x0=y0=0;x1=K-1;y1=R-1}const ox0=x0,ox1=x1,oy0=y0,oy1=y1;  
     const ax=Math.floor(x0*s+h-M-1),ay=Math.floor(y0*s+h-M-1),aw=Math.ceil((x1-x0)*s+2*M+3),ah=Math.ceil((y1-y0)*s+2*M+3);c.save();c.beginPath();c.rect(ax,ay,aw,ah);c.clip();c.clearRect(ax,ay,aw,ah);x0=Math.max(0,x0-2*z);y0=Math.max(0,y0-2*z);x1=Math.min(K-1,x1+2*z);y1=Math.min(R-1,y1+2*z);
     const N=this.pel&&(this.zn&&this.zn.d===this.d?this.zn:this.znaczki()),nb=N&&N.b/N.d;c.fillStyle=this.kol;c.beginPath();
     const F=fale.map(f=>{const a=(T-f.t)/1000;return{x:f.x,y:f.y,R:a*520,m:f.m*Math.max(0,1-a/1.1)*max*.75}}).filter(f=>f.R>=0);
-    for(let y=y0;y<=y1;y++)for(let x=x0,i=y*K+x0;x<=x1;x++,i++){let q=r[i];const X=x*s+h,Y=y*s+h;let dx=0,dy=0;
+    for(let y=y0;y<=y1;y++)for(let x=x0,i=y*K+x0;x<=x1;x++,i++){let q=r[i];if(y>=oy0&&y<=oy1&&x>=ox0&&x<=ox1)na[i]=stop(q);const X=x*s+h,Y=y*s+h;let dx=0,dy=0;
       for(const f of F){const a=X-f.x,b=Y-f.y,d=Math.sqrt(a*a+b*b)||1,u=(d-f.R)/34;if(u>-2.4&&u<2.4){const g=Math.exp(-u*u)*f.m;q+=g;dx+=a/d*g*1.6;dy+=b/d*g*1.6}}  
       if(q<.15)continue;if(q>M)q=M;if(N){c.drawImage(N.a,Math.round(q*8)*N.b,0,N.b,N.b,X+dx-nb/2,Y+dy-nb/2,nb,nb);continue}c.moveTo(X+dx+q,Y+dy);c.arc(X+dx,Y+dy,q,0,TAU)}
     if(!N)c.fill();c.restore()}}
@@ -2202,9 +2191,9 @@ const napis=(P,L,sr,dol)=>{
   const k=L.join('|')+P.W+'x'+P.H+'d'+dol;if(plansza&&plansza.k===k)return plansza.m;const o=3,c=document.createElement('canvas');c.width=P.K*o;c.height=P.R*o;const x=c.getContext('2d',{willReadFrequently:true}),W=c.width,H=c.height*(sr?.6:dol?Math.min(.7,dol/P.H-.05):.7),y0=c.height*(sr?.2:.05),wys=H/L.length;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='alphabetic';
   L.forEach((t,i)=>{x.font='400 100px Anton,Impact,sans-serif';const m=x.measureText(sr?t:t.replace(/\d/g,'0')),q=x.measureText('0'),h=q.actualBoundingBoxAscent,z=Math.min(W*.9/m.width,wys*.9/h);x.font=`400 ${100*z}px Anton,Impact,sans-serif`;x.fillText(t,W/2,y0+wys*i+(wys+h*z)/2)});
   const d=x.getImageData(0,0,c.width,c.height).data,m=new Float32Array(P.n);for(let y=0;y<P.R;y++)for(let X=0;X<P.K;X++){let s=0;for(let a=0;a<o;a++)for(let b=0;b<o;b++)s+=d[((y*o+a)*c.width+X*o+b)*4+3];m[y*P.K+X]=s/(255*o*o)}plansza={k,m};return m};
-$31calm=calm,$31$=$,$31TAU=TAU,$31na=na,$31daj=daj,$31bezLotu=bezLotu,$31Pole=Pole,$31napis=napis})();
+$30calm=calm,$30$=$,$30TAU=TAU,$30na=na,$30daj=daj,$30bezLotu=bezLotu,$30Pole=Pole,$30napis=napis})();
 // ui/ruch-arkusz.js
-(()=>{const calm=$31calm,$=$31$;
+(()=>{const calm=$30calm,$=$30$;
 arkInit;
 {const shade=$('#shade'),sh=$('#sheet');let byl=shade.classList.contains('on'),g=null,zam=()=>{};
 new MutationObserver(()=>{const on=shade.classList.contains('on');if(on&&!byl&&!calm()&&!document.body.classList.contains('kb')){sh.animate([{transform:'translateY(48%)'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.16,1,.3,1)'});shade.animate([{backgroundColor:'#0000'},{}],{duration:200})}if(!on)czysc();byl=on}).observe(shade,{attributes:true,attributeFilter:['class']});
@@ -2221,7 +2210,7 @@ sh.addEventListener('touchend',pusc,{passive:false});sh.addEventListener('touchc
 arkInit=f=>{zam=f}}
 })();
 // core/cele.js
-let $33SEXC,$33ACT,$33bmrOf,$33tdeeOf,$33rateOf,$33kcalFor,$33plan,$33WIEK,$33wiekOf,$33SRWZ,$33WZOD,$33fromProf,$33bandPocz,$33zwyczaj,$33zTygodnia,$33bandOf,$33dayNo,$33review,$33powod,$33NOTE,$33TXT;
+let $32SEXC,$32ACT,$32bmrOf,$32tdeeOf,$32rateOf,$32kcalFor,$32plan,$32WIEK,$32wiekOf,$32SRWZ,$32WZOD,$32fromProf,$32bandPocz,$32zwyczaj,$32zTygodnia,$32bandOf,$32dayNo,$32review,$32powod,$32NOTE,$32TXT;
 (()=>{const SEXC={K:-161,M:5,X:-78};  
 const ACT={siedze:1.50,troche:1.60,nogi:1.75,fizycznie:1.95};  
 const TRB=0.02,TRMAX=0.12;  
@@ -2318,9 +2307,9 @@ const TXT={
   ciaza:'W ciąży i podczas karmienia piersią zapotrzebowanie jest inne, a odchudzanie nie jest wskazane. Cel ustal z lekarzem lub położną; dziennik i trening działają bez celu kalorii.',
   k800:'Diety poniżej 800 kcal prowadzi się pod opieką lekarza, więc takiego celu nie zapisujemy.',
   dolna:'Cel jest na dolnej granicy, niżej nie schodzimy. Sprawdź, czy wpisujesz wszystko (olej, napoje, porcje), albo dodaj trochę ruchu.'};
-$33SEXC=SEXC,$33ACT=ACT,$33bmrOf=bmrOf,$33tdeeOf=tdeeOf,$33rateOf=rateOf,$33kcalFor=kcalFor,$33plan=plan,$33WIEK=WIEK,$33wiekOf=wiekOf,$33SRWZ=SRWZ,$33WZOD=WZOD,$33fromProf=fromProf,$33bandPocz=bandPocz,$33zwyczaj=zwyczaj,$33zTygodnia=zTygodnia,$33bandOf=bandOf,$33dayNo=dayNo,$33review=review,$33powod=powod,$33NOTE=NOTE,$33TXT=TXT})();
+$32SEXC=SEXC,$32ACT=ACT,$32bmrOf=bmrOf,$32tdeeOf=tdeeOf,$32rateOf=rateOf,$32kcalFor=kcalFor,$32plan=plan,$32WIEK=WIEK,$32wiekOf=wiekOf,$32SRWZ=SRWZ,$32WZOD=WZOD,$32fromProf=fromProf,$32bandPocz=bandPocz,$32zwyczaj=zwyczaj,$32zTygodnia=zTygodnia,$32bandOf=bandOf,$32dayNo=dayNo,$32review=review,$32powod=powod,$32NOTE=NOTE,$32TXT=TXT})();
 // core/kupione.js
-let $34termin,$34kid,$34kupione,$34kupLista;
+let $33termin,$33kid,$33kupione,$33kupLista;
 (()=>{const nz=$0nz,today=$0today,grp=$8grp,recents=$8recents;
 const TERMIN={pieczywo:4,drob:4,mieso:4,ryby:4,wedliny:10,mleko:10,jogurty:10,twarogi:10,smietana:10,dania:10,jajka:21,sery:21,napoje:21,owoce:7,warzywa:7};
 const TRWALE=/mrozon|puszk|puszce|konserw|suszon|suche|suchy|sucha/;
@@ -2330,10 +2319,10 @@ const kupione=(t=today())=>Object.values(S.bought).filter(x=>x&&x.name&&x.x>=t&&
 function kupLista(meal,rc=null){  
   const K=kupione();if(!K.length)return[];rc=rc||recents(meal);const nr=new Map;rc.forEach((y,i)=>{const n=nz(y.name);if(!nr.has(n))nr.set(n,i)});
   return K.map(x=>{const i=nr.get(nz(x.name))??1e9,y=rc[i];return{...x,g:y?y.g:x.g,src:'kupione',kup:1,i}}).sort((a,b)=>a.i-b.i||(a.d<b.d?1:a.d>b.d?-1:0)||a.o-b.o)}
-$34termin=termin,$34kid=kid,$34kupione=kupione,$34kupLista=kupLista})();
+$33termin=termin,$33kid=kid,$33kupione=kupione,$33kupLista=kupLista})();
 // core/zakupy.js
-let $35naRzeczy,$35SEK,$35sekcja,$35jedn,$35jm,$35ilTxt,$35zwykle,$35wDomu,$35ile,$35lista,$35bialko,$35wszystkieL,$35pozycjeL,$35glowa,$35iloscL,$35nietknieta,$35odhacz,$35listaTxt;
-(()=>{const bezNumerow=$0bezNumerow,czyste=$0czyste,nz=$0nz,r=$0r,shift=$0shift,today=$0today,day=$2day,tot=$2tot,BASE=$8BASE,grp=$8grp,short=$8short,stt=$8stt,unitsOf=$8unitsOf,zSieci=$8zSieci,bandOf=$33bandOf,kid=$34kid,termin=$34termin;
+let $34naRzeczy,$34SEK,$34sekcja,$34jedn,$34jm,$34ilTxt,$34zwykle,$34wDomu,$34ile,$34lista,$34bialko,$34wszystkieL,$34pozycjeL,$34glowa,$34iloscL,$34nietknieta,$34odhacz,$34listaTxt;
+(()=>{const bezNumerow=$0bezNumerow,czyste=$0czyste,nz=$0nz,r=$0r,shift=$0shift,today=$0today,day=$2day,tot=$2tot,BASE=$8BASE,grp=$8grp,short=$8short,stt=$8stt,unitsOf=$8unitsOf,zSieci=$8zSieci,bandOf=$32bandOf,kid=$33kid,termin=$33termin;
 const naRzeczy=t=>{const L=bezNumerow(czyste(t)).split(/\s*(?:[;\n]|,(?!\d))\s*/),k=L.length>1&&L[L.length-1].match(/^(.+?) (?:i|oraz) (.+)$/i);if(k)L.splice(-1,1,k[1],k[2]);
   return L.map(v=>v.replace(/^(?:\[x?\]|[^a-zà-ỹ\d[]+|(?:do kupienia|kupić|kup|lista zakupów|zakupy)(?![a-zà-ỹ]))+/iu,'').replace(/([A-Za-zÀ-ÖØ-ỹ]*)[.…]+$/u,(c,w)=>/^(?:szt|op|opak|kg|g|l|ml)$/i.test(w)?c:w).replace(/\s+/g,' ').trim()).filter(Boolean).slice(0,60)};
 const SEK=['Warzywa i owoce','Pieczywo','Mięso i ryby','Nabiał i jajka','Suche i puszki','Inne'];  
@@ -2421,9 +2410,9 @@ function odhacz(x,na,dzis=today()){
   else{if(x.b)S.bought[x.id]=x.b;else delete S.bought[x.id];delete x.b}}
 function listaTxt(){  
   const L=pozycjeL().filter(x=>!x.ok&&(x.t||iloscL(x)>0));return'Zakupy\n'+SEK.map((s,i)=>{const a=L.filter(x=>x.sek===i);return a.length?'\n'+s+'\n'+a.map(x=>'- '+short(x.name)+(x.t?'':' '+ilTxt(iloscL(x),x.j))).join('\n')+'\n':''}).join('')}
-$35naRzeczy=naRzeczy,$35SEK=SEK,$35sekcja=sekcja,$35jedn=jedn,$35jm=jm,$35ilTxt=ilTxt,$35zwykle=zwykle,$35wDomu=wDomu,$35ile=ile,$35lista=lista,$35bialko=bialko,$35wszystkieL=wszystkieL,$35pozycjeL=pozycjeL,$35glowa=glowa,$35iloscL=iloscL,$35nietknieta=nietknieta,$35odhacz=odhacz,$35listaTxt=listaTxt})();
+$34naRzeczy=naRzeczy,$34SEK=SEK,$34sekcja=sekcja,$34jedn=jedn,$34jm=jm,$34ilTxt=ilTxt,$34zwykle=zwykle,$34wDomu=wDomu,$34ile=ile,$34lista=lista,$34bialko=bialko,$34wszystkieL=wszystkieL,$34pozycjeL=pozycjeL,$34glowa=glowa,$34iloscL=iloscL,$34nietknieta=nietknieta,$34odhacz=odhacz,$34listaTxt=listaTxt})();
 // core/stol.js
-let $36jedS,$36STOLY,$36wielkanoc,$36swieto,$36slowoStol,$36potrawy,$36ileNa,$36ustaw,$36dokladka,$36poTrochu,$36stan,$36zaleglyStol,$36prawda;
+let $35jedS,$35STOLY,$35wielkanoc,$35swieto,$35slowoStol,$35potrawy,$35ileNa,$35ustaw,$35dokladka,$35poTrochu,$35stan,$35zaleglyStol,$35prawda;
 (()=>{const nz=$0nz,pd=$0pd,r1=$0r1,raz=$0raz,shift=$0shift,tot=$2tot,BASE=$8BASE;
 const J={szt:['szt.','szt.','szt.','szt.'],tal:['talerz','talerze','talerzy','talerza'],lyz:['łyżka','łyżki','łyżek','łyżki'],kaw:['kawałek','kawałki','kawałków','kawałka'],
   szk:['szklanka','szklanki','szklanek','szklanki'],pla:['plaster','plastry','plastrów','plastra'],kro:['kromka','kromki','kromek','kromki'],lam:['lampka','lampki','lampek','lampki'],
@@ -2544,7 +2533,7 @@ const dokladka=(x,v)=>v?v+(x.t<2?x.t:Math.max(x.st,Math.round(x.t/2))):x.t;
 const poTrochu=x=>Math.max(x.st,Math.floor(x.t/2/x.st)*x.st);
 function stan(k,t){const{L,I}=potrawy(t),a=[...L,...I].filter(x=>wpis(k,t,x));return{n:a.length,z:L.length,kcal:a.reduce((s,x)=>s+wpis(k,t,x).kcal,0)}}
 const dosc=(k,z)=>{for(let i=1,n=0;i<=14;i++){const d=shift(k,-i);if((S.days[d]||{}).stol)return false;if(z[d]&&++n>1)return true}return false};
-function zaleglyStol(dzis){const z=S.settings.stol||{},cel=S.settings.kcal;if(!Object.keys(S.days).some(k=>k>=shift(dzis,-14)&&k<dzis&&S.days[k].items.length))return null;
+function zaleglyStol(dzis){const z=S.settings.stol||{},cel=S.settings.kcal,od=shift(dzis,-14);if(!Object.keys(S.days).some(k=>k>=od&&k<dzis&&S.days[k].items.length))return null;
   for(let i=1;i<4;i++){const k=shift(dzis,-i),s=swieto(k);if(z[k])return null;if(!s)continue;const d=S.days[k];if(d&&(d.stol||tot(d.items).kcal>=(cel>0?.7*cel:1200)))continue;return dosc(k,z)?null:{k,...s}}
   return null}
 function prawda(dzis){const v=(S.days[dzis]||{}).weight,p=prof();if(!(v>0)||p.preg)return null;
@@ -2553,9 +2542,9 @@ function prawda(dzis){const v=(S.days[dzis]||{}).weight,p=prof();if(!(v>0)||p.pr
   const dni=[...Array(n)].map((_,i)=>S.days[shift(o,i)]).filter(d=>d&&d.items),st=dni.filter(d=>STOLY[d.stol]),x=POT().get(st.length&&st[st.length-1].stol==='paczki'?'Pączek':'Pierogi'),kcal=Math.round(kg*77)*100,
     byl=Math.round(dni.reduce((s,d)=>s+d.items.reduce((a,i)=>a+(i.name===x.n?i.g:0),0),0)/x.g);
   return{kg,od:o,kcal,szt:Math.round(kcal/(x.kcal*x.g/100)/10)*10,co:x.k,byl,st:st.map(d=>swieto(d.id).n),tl:st.reduce((s,d)=>s+stan(d.id,d.stol).kcal,0)/7700}}
-$36jedS=jedS,$36STOLY=STOLY,$36wielkanoc=wielkanoc,$36swieto=swieto,$36slowoStol=slowoStol,$36potrawy=potrawy,$36ileNa=ileNa,$36ustaw=ustaw,$36dokladka=dokladka,$36poTrochu=poTrochu,$36stan=stan,$36zaleglyStol=zaleglyStol,$36prawda=prawda})();
+$35jedS=jedS,$35STOLY=STOLY,$35wielkanoc=wielkanoc,$35swieto=swieto,$35slowoStol=slowoStol,$35potrawy=potrawy,$35ileNa=ileNa,$35ustaw=ustaw,$35dokladka=dokladka,$35poTrochu=poTrochu,$35stan=stan,$35zaleglyStol=zaleglyStol,$35prawda=prawda})();
 // core/piec.js
-let $37piec,$37mrozone,$37pieczone,$37piecUcz;
+let $36piec,$36mrozone,$36pieczone,$36piecUcz;
 (()=>{const nz=$0nz;
 const MRO=/mrozon|z zamrazarki|frozen/,
   NIE=/chips|chrup|wafl|flips|sos |sauce|stangen|przypraw|ciasto|spod |maka |ser do|krem|flavou?r|o smaku|smak |ziemniaczan.*pizz|corn|wypieki|makaron|bulk|rogal|pasta|placek|zapiekanka (ziemniacz|makaron)|slone|paluszki krab/,
@@ -2572,9 +2561,9 @@ function piec(n,o={}){
 const mrozone=(txt,co)=>{const k={Pizza:'pizz',Frytki:'frytk',Nuggetsy:'nugget',Zapiekanka:'zapiekank'}[co];if(!k)return false;const re=new RegExp('mrozon\\S* (?:(?!(i|z|oraz|plus|do) )\\S+ )?'+k+'|'+k+'\\S* (?:(?!(i|z|oraz|plus|do) )\\S+ ){0,3}?(mrozon|z zamrazarki)');return String(txt||'').split(/[,;.\n]/).some(t=>re.test(nz(t)))};
 function pieczone(L,txt){for(const x of L){const y=piec(x.name,x)||piec(x.name,{mro:1});if(y&&(piec(x.name,x)||mrozone(txt,y.co)))return{...y,name:x.name}}return null}
 function piecUcz(n,m){const k=nz(n),b=S.settings.piec||{};S.settings.piec={...b,[k]:Math.max(1,Math.min(120,Math.round(m)))}}
-$37piec=piec,$37mrozone=mrozone,$37pieczone=pieczone,$37piecUcz=piecUcz})();
+$36piec=piec,$36mrozone=mrozone,$36pieczone=pieczone,$36piecUcz=piecUcz})();
 // core/moje-miary.js
-let $38LIMIT,$38miaraZ,$38uczMiary;
+let $37LIMIT,$37miaraZ,$37uczMiary;
 (()=>{const nz=$0nz;
 const LIMIT=150;
 const miaraZ=x=>!x.jed||/^(trochę|porcja|g)$/.test(x.jed)||x.gr||x.kc||x.cz<1||!(x.n>0)||/(^|[^a-z])(kilk|pare |paru )/.test(nz(x.txt))?null:[x.jed,x.n*(x.wlk||1)];
@@ -2583,9 +2572,9 @@ function uczMiary(mm,nazwa,mj,bylo,g){
   if(!(jedna>=.3&&jedna<=2000&&x>1.01&&x<=4)||Math.abs(x-Math.round(x))<.02&&x>1.5)return mm;
   const n=nz(nazwa),o={...mm},w={...o[n],[mj[0]]:Math.round(jedna*10)/10};delete o[n];o[n]=w;
   const K=Object.keys(o);while(K.length>LIMIT)delete o[K.shift()];return o}
-$38LIMIT=LIMIT,$38miaraZ=miaraZ,$38uczMiary=uczMiary})();
+$37LIMIT=LIMIT,$37miaraZ=miaraZ,$37uczMiary=uczMiary})();
 // core/tluszcz.js
-let $39ILE,$39dopisz,$39naucz,$39naStale;
+let $38ILE,$38dopisz,$38naucz,$38naStale;
 (()=>{const nz=$0nz;
 const ILE={m:5,o:5};
 const CHLEB=/^(chleb(?! (tostowy|chrupki))|bagietka|bulka( (kajzerka|grahamka|pszenna|razowa|zytnia|wieloziarnista|wroclawska))?$)/,
@@ -2621,9 +2610,9 @@ function naucz(L,zdanie,moje){let o=moje;const t=nz(zdanie),bez=r=>{if(o?.[r]>0)
     else if(/(^|[^a-z])na ([a-z]+ ){0,2}(oleju|oliw(ie|y))(?![a-z])/.test(t)&&patelnia(x,t,L[i-1])){const y=L.slice(i+1).find(y=>!y.brak&&OLEJ.test(nz(y.name)));if(y)ma('o',y,x.g/100,y.name)}});
   return o}
 const naStale=(moje,dop,g)=>({...moje,[dop.r]:Math.round(Math.min(g/dop.na,30)*10)/10});
-$39ILE=ILE,$39dopisz=dopisz,$39naucz=naucz,$39naStale=naStale})();
+$38ILE=ILE,$38dopisz=dopisz,$38naucz=naucz,$38naStale=naStale})();
 // core/napoje.js
-let $40dodaj,$40naucz,$40zmien;
+let $39dodaj,$39naucz,$39zmien;
 (()=>{const nz=$0nz;
 const RODZ=[['k',/^kawa/],['h',/^herbata(?! mroz)/]],DOD=/^(cukier|miod|syrop|smietank|mleko|napoj (owsian|sojow|migdal|kokos|ryzow))/,BIALE=/^(smietank|mleko|napoj)/,BEZ=/(^|[^a-z])(bez (cukru|miodu|niczego|dodatkow)|nieslodzon[a-z]*|gorzk[a-z]*)/;
 const rodz=x=>x.brak||x.kc?0:(RODZ.find(r=>r[1].test(nz(x.name)))||[])[0],kubki=x=>x.n>1&&x.n%1===0?x.n:1,r1=v=>Math.round(v*10)/10;
@@ -2638,9 +2627,9 @@ function naucz(L,zdanie,moje){let o=moje;const t=nz(zdanie);
   for(const x of L)if(x.dop&&x.dop.co&&x.gp)o=zmien(o,x.dop,x.g);
   return o}
 const zmien=(moje,dop,g)=>{const o={...moje},m=(o[dop.r]||[]).flatMap(y=>y[0]!==dop.co?[y]:g>0?[[y[0],r1(g/dop.na),...y.slice(2)]]:[]);if(m.length)o[dop.r]=m;else delete o[dop.r];return o};
-$40dodaj=dodaj,$40naucz=naucz,$40zmien=zmien})();
+$39dodaj=dodaj,$39naucz=naucz,$39zmien=zmien})();
 // core/typowe.js
-let $41historia,$41typowe,$41zwykle,$41ileInnych,$41zmiany,$41zamiast,$41srednio;
+let $40historia,$40typowe,$40zwykle,$40ileInnych,$40zmiany,$40zamiast,$40srednio;
 (()=>{const nz=$0nz,pd=$0pd;
 const DOBA=864e5,NAUKA=14;
 const norm=m=>{let s=0;for(const v of m.values())s+=v;if(s)for(const[k,v]of m)m.set(k,v/s);return m};
@@ -2681,10 +2670,10 @@ function srednio(meal,k,kcal,obce){
   const L=obce?[]:historia(meal,k).slice(-14).map(x=>x.it.reduce((a,i)=>{for(const q in a)a[q]+=+i[q]||0;return a},{kcal:0,p:0,f:0,c:0})).filter(x=>x.kcal>50);
   const s=q=>L.reduce((a,x)=>a+x[q],0),K=4*s('p')+9*s('f')+4*s('c'),u=(q,w,d)=>Math.round(kcal*(L.length>3&&K?s(q)/K:d/w)*10)/10;
   return{kcal,p:u('p',4,.2),f:u('f',9,.35),c:u('c',4,.45)}}
-$41historia=historia,$41typowe=typowe,$41zwykle=zwykle,$41ileInnych=ileInnych,$41zmiany=zmiany,$41zamiast=zamiast,$41srednio=srednio})();
+$40historia=historia,$40typowe=typowe,$40zwykle=zwykle,$40ileInnych=ileInnych,$40zmiany=zmiany,$40zamiast=zamiast,$40srednio=srednio})();
 // core/lodowka.js
-let $42rola,$42udzialy,$42poraNa,$42lodowka,$42opis;
-(()=>{const nz=$0nz,r=$0r,shift=$0shift,today=$0today,day=$2day,kolej=$2kolej,terazPos=$2terazPos,tot=$2tot,grp=$8grp,recents=$8recents,short=$8short,stt=$8stt,bandOf=$33bandOf,kupione=$34kupione;
+let $41rola,$41udzialy,$41poraNa,$41lodowka,$41opis;
+(()=>{const nz=$0nz,r=$0r,shift=$0shift,today=$0today,day=$2day,kolej=$2kolej,terazPos=$2terazPos,tot=$2tot,grp=$8grp,recents=$8recents,short=$8short,stt=$8stt,bandOf=$32bandOf,kupione=$33kupione;
 const POR={
   drob:[[/pastrami|puszk/,'wedlina',40,60,90,10],[/watrob|serca|serce|zolad|podrob|szyj|smalec/,''],[/nugget|panier/,'cieple',100,150,200,50],[/wedzon|plastr/,'wedlina',40,60,90,10],[/pieczon|grill|gotowan/,'cieple',100,130,180,10],[/./,'cieple',120,150,220,10]],
   mieso:[[/watrob|boczek|slonin|ozor|serc|nerk|zolad|flak|mozg|tatar/,''],[/pieczon|grill|smazon/,'cieple',100,120,180,10],[/./,'cieple',100,150,200,10]],
@@ -2798,10 +2787,10 @@ function lodowka({h=new Date().getHours(),nie=[],ile=2,dzis=today()}={}){
 const ODM={'szt.':n=>n+'\u00a0szt.',kromki:n=>n+'\u00a0'+(n===1?'kromka':n<5?'kromki':'kromek')};
 const opis=i=>{const q=rola(i.name),n=q&&q.szt?i.g/q.st:0,na=short(i.name).replace(/ (surow[aey]|naturaln[aey])$/,'');  
   return na+'\u00a0'+(n&&Math.abs(n-Math.round(n))<.02?ODM[q.szt](Math.round(n)):r(i.g)+'\u00a0g')};
-$42rola=rola,$42udzialy=udzialy,$42poraNa=poraNa,$42lodowka=lodowka,$42opis=opis})();
+$41rola=rola,$41udzialy=udzialy,$41poraNa=poraNa,$41lodowka=lodowka,$41opis=opis})();
 // ui/karta.js
-let $43krotka,$43zestaw,$43propozycje,$43nastepnyPosilek,$43karta,$43calyDzien,$43wpiszProp,$43poprawki,$43popraw,$43kartaInit;
-(()=>{const pl=$0pl,r=$0r,shift=$0shift,today=$0today,uid=$0uid,MEALS=$2MEALS,day=$2day,kolej=$2kolej,terazPos=$2terazPos,tot=$2tot,BASE=$8BASE,foodAlts=$8foodAlts,jak=$8jak,names=$8names,short=$8short,ileInnych=$41ileInnych,typowe=$41typowe,zamiast=$41zamiast,zmiany=$41zmiany,kupione=$34kupione,lodowka=$42lodowka,opis=$42opis;
+let $42krotka,$42zestaw,$42propozycje,$42nastepnyPosilek,$42karta,$42calyDzien,$42wpiszProp,$42poprawki,$42popraw,$42kartaInit;
+(()=>{const pl=$0pl,r=$0r,shift=$0shift,today=$0today,uid=$0uid,MEALS=$2MEALS,day=$2day,kolej=$2kolej,terazPos=$2terazPos,tot=$2tot,BASE=$8BASE,foodAlts=$8foodAlts,jak=$8jak,names=$8names,short=$8short,ileInnych=$40ileInnych,typowe=$40typowe,zamiast=$40zamiast,zmiany=$40zmiany,kupione=$33kupione,lodowka=$41lodowka,opis=$41opis;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},ost={},po=null,lp=[];  
 const TY=[0,1,2,3,4],Jak=k=>'J'+jak(k).slice(1);
@@ -2846,17 +2835,17 @@ function popraw(d){const x=lp[+d.j];if(!x||!po)return;if(x.szuk)return U.szukaj(
   const ix=G.length?old.indexOf(G[0]):old.length;dd.items=old.filter(i=>!G.includes(i));dd.items.splice(ix,0,...nowe);po={k,m:p.m,byl:[...p.byl||[],[x.z,n&&n.name]],ids:[...p.ids.filter(id=>!G.some(i=>i.id===id)),...nowe.map(i=>i.id)]};U.put('days',k);U.render();U.gone();
   U.toast(!n?'Zdjęte: '+short(x.z):x.z?short(x.z)+' → '+short(n.name):'Dodano: '+short(n.name),()=>{const dod=dd.items.filter(i=>!old.includes(i)&&!nowe.includes(i));dd.items=[...old,...dod];po={...p,z:null};U.put('days',k);U.render()})}
 function kartaInit(u){U=u}
-$43krotka=krotka,$43zestaw=zestaw,$43propozycje=propozycje,$43nastepnyPosilek=nastepnyPosilek,$43karta=karta,$43calyDzien=calyDzien,$43wpiszProp=wpiszProp,$43poprawki=poprawki,$43popraw=popraw,$43kartaInit=kartaInit})();
+$42krotka=krotka,$42zestaw=zestaw,$42propozycje=propozycje,$42nastepnyPosilek=nastepnyPosilek,$42karta=karta,$42calyDzien=calyDzien,$42wpiszProp=wpiszProp,$42poprawki=poprawki,$42popraw=popraw,$42kartaInit=kartaInit})();
 // core/stoper.js
-let $44PRZYG,$44MAX,$44faza,$44wazny,$44sygnal;
+let $43PRZYG,$43MAX,$43faza,$43wazny,$43sygnal;
 (()=>{const PRZYG=3,MAX=600;  
 const faza=(st,t)=>t<st.t0?{odl:Math.ceil((st.t0-t)/1000)}:{sek:Math.floor((t-st.t0)/1000)};
 const wazny=(st,w,t)=>{const e=st&&w&&w.id===st.id&&w.ex[st.e],s=e&&e.name===st.n&&e.sets[st.s];return!!s&&!s.done&&t-st.t0<=MAX*1000&&st.t0-t<=PRZYG*1000};  
 const sygnal=(st,t)=>{const{sek}=faza(st,t);return!st.z&&st.cel>0&&sek>=st.cel?sek-st.cel<3?'teraz':'po':''};
-$44PRZYG=PRZYG,$44MAX=MAX,$44faza=faza,$44wazny=wazny,$44sygnal=sygnal})();
+$43PRZYG=PRZYG,$43MAX=MAX,$43faza=faza,$43wazny=wazny,$43sygnal=sygnal})();
 // ui/stoper.js
-let $45stoperInit,$45gdzieS,$45zgas,$45trzyma,$45reczne,$45startB,$45pasek,$45rys,$45rusz,$45koniec;
-(()=>{const PRZYG=$44PRZYG,faza=$44faza,sygnal=$44sygnal,wazny=$44wazny,active=$2active,lsGet=$25lsGet,lsSet=$25lsSet;
+let $44stoperInit,$44gdzieS,$44zgas,$44trzyma,$44reczne,$44startB,$44pasek,$44rys,$44rusz,$44koniec;
+(()=>{const PRZYG=$43PRZYG,faza=$43faza,sygnal=$43sygnal,wazny=$43wazny,active=$2active,lsGet=$24lsGet,lsSet=$24lsSet;
 let st=null,reka=null,o={},iv=0;try{st=JSON.parse(lsGet('fit.stoper')||'null')}catch(e){}  
 const zap=()=>lsSet('fit.stoper',st?JSON.stringify(st):''),bieg=()=>{if(!iv)iv=setInterval(rys,200)};
 const stoperInit=x=>{o=x;if(st)bieg()};  
@@ -2873,9 +2862,9 @@ function rys(){if(!gdzieS(active())){clearInterval(iv);iv=0;if(document.querySel
 function rusz(x){st={...x,t0:Date.now()+PRZYG*1000};reka=null;zap();bieg()}
 function koniec(){if(!st)return;const f=faza(st,Date.now()),x=st;if(f.odl===PRZYG&&x.t0-Date.now()>PRZYG*1000-600)return;  
   zgas();o.stop(x,f.sek||0)}
-$45stoperInit=stoperInit,$45gdzieS=gdzieS,$45zgas=zgas,$45trzyma=trzyma,$45reczne=reczne,$45startB=startB,$45pasek=pasek,$45rys=rys,$45rusz=rusz,$45koniec=koniec})();
+$44stoperInit=stoperInit,$44gdzieS=gdzieS,$44zgas=zgas,$44trzyma=trzyma,$44reczne=reczne,$44startB=startB,$44pasek=pasek,$44rys=rys,$44rusz=rusz,$44koniec=koniec})();
 // ui/przesun.js
-let $46przes,$46pokazPrzes,$46przesInit;
+let $45przes,$45pokazPrzes,$45przesInit;
 (()=>{const SZ=92,DRUGI=44,W0=.024;  
 let K={},g=null,ot=null;  
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,tx=x=>`translateX(${x}px)`;
@@ -2931,37 +2920,57 @@ function przesInit(kinds){K=kinds;
     this.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;down(this,e.target,e.clientX,e.clientY);  
       const m=e=>move(e.clientX,e.clientY),u=e=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);removeEventListener('pointercancel',u);if(up(e.type==='pointerup')){zjedz=1;setTimeout(()=>{zjedz=0})}};addEventListener('pointermove',m);addEventListener('pointerup',u);addEventListener('pointercancel',u)});
     this.addEventListener('click',e=>{const b=e.target.closest('.pzp');if(!zjedz&&!b)return;e.preventDefault();e.stopPropagation();if(!zjedz&&b)wykonaj(this,+b.dataset.s,e.clientX,e.clientY)},true)}})}
-$46przes=przes,$46pokazPrzes=pokazPrzes,$46przesInit=przesInit})();
+$45przes=przes,$45pokazPrzes=pokazPrzes,$45przesInit=przesInit})();
+// ui/rysuj.js
+let $46ruszone,$46rysuj;
+(()=>{const T=document.createElement('template');let Z=[];  
+const skorupa=(a,b)=>{if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName)return false;if(a.nodeType!==1)return true;if(a.nodeName.includes('-')||a.hasAttribute('data-cal')||a.attributes.length!==b.attributes.length)return false;
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)return false;return true};
+function zmien(a,b){if(a.nodeType!==1){a.nodeValue=b.nodeValue;Z.push(a.parentNode)}else dzieci(a,[...b.childNodes])}
+function dzieci(a,B){
+  const A=[...a.childNodes];let i=0,n=A.length,m=B.length;while(i<n&&i<m&&A[i].isEqualNode(B[i]))i++;while(n>i&&m>i&&A[n-1].isEqualNode(B[m-1])){n--;m--}
+  if(i===n&&i===m)return;const po=A[n]||null;
+  for(let j=i;j<m;j++){const b=B[j];let k=i;while(k<n&&!A[k].isEqualNode(b))k++;  
+    if(k<n){while(i<k){A[i++].remove();Z.push(a)}i++;continue}
+    if(i<n&&skorupa(A[i],b)&&(n-i>=m-j||!B.slice(j+1,m).some(x=>x.isEqualNode(A[i])))){zmien(A[i++],b);continue}
+    if(i<n&&n-i>=m-j)A[i++].replaceWith(b);else a.insertBefore(b,A[i]&&i<n?A[i]:po);Z.push(a)}
+  while(i<n){A[i++].remove();Z.push(a)}}
+const ruszone=e=>!e||Z.some(x=>e.contains(x));  
+function rysuj(v,html){
+  const f=document.activeElement;if(f&&f.matches('input,textarea,select')&&v.contains(f))f.blur();  
+  Z=[];T.innerHTML=html;dzieci(v,[...T.content.childNodes]);T.textContent='';
+  for(const e of v.querySelectorAll('input,textarea'))if(e.value!==e.defaultValue)e.value=e.defaultValue}
+$46ruszone=ruszone,$46rysuj=rysuj})();
 // ui/app.js
-(async()=>{const ago=$0ago,badNum=$0badNum,czyste=$0czyste,d1=$0d1,dlabel=$0dlabel,dlugo=$0dlugo,dshort=$0dshort,e1=$0e1,mmss=$0mmss,monday=$0monday,nb=$0nb,num=$0num,nz=$0nz,pd=$0pd,pl=$0pl,r=$0r,r1=$0r1,same=$0same,shift=$0shift,today=$0today,uid=$0uid,MEALS=$2MEALS,active=$2active,blank=$2blank,day=$2day,fixS=$2fixS,kolej=$2kolej,lastSet=$2lastSet,setS=$2setS,tot=$2tot,trwaD=$2trwaD,wsorted=$2wsorted,BASE=$8BASE,DBV=$8DBV,FORMATS=$8FORMATS,OFF_FIELDS=$8OFF_FIELDS,favId=$8favId,favList=$8favList,favOn=$8favOn,foodAlts=$8foodAlts,gkey=$8gkey,grp=$8grp,grpd=$8grpd,isFav=$8isFav,jak=$8jak,offFood=$8offFood,prepFor=$8prepFor,prepLine=$8prepLine,recents=$8recents,short=$8short,unitsOf=$8unitsOf,naRaz=$9naRaz,regula=$9regula,typG=$9typG,dopelnij=$10dopelnij,zgadnij=$10zgadnij,BAR=$13BAR,BWX=$13BWX,CARDIO=$13CARDIO,EXLIB=$13EXLIB,LOADED=$13LOADED,MAIN=$13MAIN,NOBAR=$13NOBAR,PACKS=$13PACKS,WD=$13WD,WDL=$13WDL,WHY=$13WHY,sekT=$13sekT,whyT=$13whyT,zPlanu=$13zPlanu,alts=$13alts,best=$13best,bigStep=$13bigStep,cHabit=$13cHabit,cardios=$13cardios,cdist=$13cdist,exNote=$13exNote,exReps=$13exReps,goalTxt=$13goalTxt,hitT=$13hitT,holdOn=$13holdOn,jp=$13jp,kg=$13kg,lastSets=$13lastSets,ld=$13ld,mkEx=$13mkEx,nextPlan=$13nextPlan,nextT=$13nextT,noKg=$13noKg,oddW=$13oddW,packD=$13packD,plan12=$13plan12,poPrz=$13poPrz,range=$13range,regular=$13regular,restFor=$13restFor,sedzR=$13sedzR,routineEx=$13routineEx,sessions=$13sessions,stepFor=$13stepFor,tg=$13tg,tgo=$13tgo,tgs=$13tgs,tgso=$13tgso,trainOnly=$13trainOnly,warm=$13warm,cel=$13cel,kdOf=$13kdOf,week1=$13week1,work=$13work,cofnijNauke=$14cofnijNauke,ucz=$14ucz,pierwszy=$15pierwszy,DRUGI=$1DRUGI,INNY=$1INNY,naDrugi=$1naDrugi,wJezyku=$1wJezyku,ileNie=$11ileNie,nieOd=$11nieOd,odetnij=$11odetnij,sily=$11sily,wznow=$11wznow,zNie=$11zNie,naReke=$16naReke,PARTIE=$18PARTIE,exKod=$18kod,partie=$18partie,szukajCw=$19szukajCw,PAR={partieB:$30partieB,partieH:$30partieH,lezyT:$30lezyT,wierszeO:$30wierszeO,ostatnioH:$30ostatnioH,dawniejH:$30dawniejH,ostatnieH:$30ostatnieH},SS={para:$27para,porzadek:$27porzadek,rozlacz:$27rozlacz,polacz:$27polacz,przenies:$27przenies,nastepne:$27nastepne},RU={calm:$31calm,$:$31$,TAU:$31TAU,na:$31na,daj:$31daj,bezLotu:$31bezLotu,Pole:$31Pole,napis:$31napis},NOTE=$33NOTE,SRWZ=$33SRWZ,TXT=$33TXT,WIEK=$33WIEK,WZOD=$33WZOD,bandOf=$33bandOf,bandPocz=$33bandPocz,dayNo=$33dayNo,fromProf=$33fromProf,plan=$33plan,powod=$33powod,review=$33review,wiekOf=$33wiekOf,zTygodnia=$33zTygodnia,zwyczaj=$33zwyczaj,kid=$34kid,kupLista=$34kupLista,kupione=$34kupione,termin=$34termin,SEK=$35SEK,bialko=$35bialko,glowa=$35glowa,ilTxt=$35ilTxt,ile=$35ile,iloscL=$35iloscL,jedn=$35jedn,jm=$35jm,lista=$35lista,listaTxt=$35listaTxt,naRzeczy=$35naRzeczy,nietknieta=$35nietknieta,odhacz=$35odhacz,pozycjeL=$35pozycjeL,sekcja=$35sekcja,wszystkieL=$35wszystkieL,STOLY=$36STOLY,dokladka=$36dokladka,ileNa=$36ileNa,jedS=$36jedS,poTrochu=$36poTrochu,potrawy=$36potrawy,prawda=$36prawda,slowoStol=$36slowoStol,stan=$36stan,swieto=$36swieto,ustaw=$36ustaw,zaleglyStol=$36zaleglyStol,piec=$37piec,piecUcz=$37piecUcz,pieczone=$37pieczone,miaraZ=$38miaraZ,uczMiary=$38uczMiary,dopisz=$39dopisz,naStale=$39naStale,uczTl=$39naucz,doKawy=$40dodaj,uczKawy=$40naucz,kawaZm=$40zmien,label=$21label,prosto=$21prosto,setTxt=$21setTxt,PLY={count:$22count,albumOf:$22albumOf,paint:$22paint,tile:$22tile,shelf:$22shelf,big:$22big,tracks:$22tracks,stop:$22stop,play:$22play},TR={lam:$29lam,slowo:$29slowo,sztanga:$29sztanga,serTx:$29serTx,gryf:$29gryf,naGryf:$29naGryf,wiersz:$29wiersz,szb:$29szb,gotowe:$29gotowe,gora:$29gora,PGN:$29PGN,sledzone:$29sledzone,progres:$29progres,progresAll:$29progresAll,historia:$29historia,historiaAll:$29historiaAll,bokInit:$29bokInit},klockiInit=$28klockiInit,klZ=$28zakres,zmien=$28zmien,drgIn=$26drgIn,pas=$26pas,pasInit=$26pasInit,pasN=$26pasN,swoja=$26swoja,srednio=$41srednio,zwykle=$41zwykle,calyDzien=$43calyDzien,karta=$43karta,kartaInit=$43kartaInit,nastepnyPosilek=$43nastepnyPosilek,poprawki=$43poprawki,popraw=$43popraw,wpiszProp=$43wpiszProp,zestaw=$43zestaw,gdzieS=$45gdzieS,stoK=$45koniec,stoP=$45pasek,reczne=$45reczne,stoR=$45rusz,startB=$45startB,stoperInit=$45stoperInit,stoT=$45trzyma,stoX=$45zgas,pokazPrzes=$46pokazPrzes,przes=$46przes,przesInit=$46przesInit,polacz=$23polacz,toKopia=$23toKopia,NATIVE=$25NATIVE,del=$25del,flushNow=$25flushNow,loadLocal=$25loadLocal,lsGet=$25lsGet,lsSet=$25lsSet,persist=$25persist,put=$25put,startStore=$25startStore,store=$25store,wipeAll=$25wipeAll;
+(async()=>{const ago=$0ago,badNum=$0badNum,czyste=$0czyste,d1=$0d1,dlabel=$0dlabel,dlugo=$0dlugo,dshort=$0dshort,e1=$0e1,mmss=$0mmss,monday=$0monday,nb=$0nb,num=$0num,nz=$0nz,pd=$0pd,pl=$0pl,r=$0r,r1=$0r1,same=$0same,shift=$0shift,today=$0today,uid=$0uid,MEALS=$2MEALS,active=$2active,blank=$2blank,day=$2day,fixS=$2fixS,kolej=$2kolej,lastSet=$2lastSet,setS=$2setS,tot=$2tot,trwaD=$2trwaD,wsorted=$2wsorted,BASE=$8BASE,DBV=$8DBV,FORMATS=$8FORMATS,OFF_FIELDS=$8OFF_FIELDS,favId=$8favId,favList=$8favList,favOn=$8favOn,foodAlts=$8foodAlts,gkey=$8gkey,grp=$8grp,grpd=$8grpd,isFav=$8isFav,jak=$8jak,offFood=$8offFood,prepFor=$8prepFor,prepLine=$8prepLine,recents=$8recents,short=$8short,unitsOf=$8unitsOf,naRaz=$9naRaz,typG=$9typG,BAR=$12BAR,BWX=$12BWX,CARDIO=$12CARDIO,EXLIB=$12EXLIB,LOADED=$12LOADED,MAIN=$12MAIN,NOBAR=$12NOBAR,PACKS=$12PACKS,WD=$12WD,WDL=$12WDL,WHY=$12WHY,sekT=$12sekT,whyT=$12whyT,zPlanu=$12zPlanu,alts=$12alts,best=$12best,bigStep=$12bigStep,cHabit=$12cHabit,cardios=$12cardios,cdist=$12cdist,exNote=$12exNote,exReps=$12exReps,goalTxt=$12goalTxt,hitT=$12hitT,holdOn=$12holdOn,jp=$12jp,kg=$12kg,lastSets=$12lastSets,ld=$12ld,mkEx=$12mkEx,nextPlan=$12nextPlan,nextT=$12nextT,noKg=$12noKg,oddW=$12oddW,packD=$12packD,plan12=$12plan12,poPrz=$12poPrz,range=$12range,razHist=$12razHist,regular=$12regular,restFor=$12restFor,sedzR=$12sedzR,routineEx=$12routineEx,sessions=$12sessions,stepFor=$12stepFor,tg=$12tg,tgo=$12tgo,tgs=$12tgs,tgso=$12tgso,trainOnly=$12trainOnly,warm=$12warm,cel=$12cel,kdOf=$12kdOf,week1=$12week1,work=$12work,cofnijNauke=$13cofnijNauke,ucz=$13ucz,pierwszy=$14pierwszy,DRUGI=$1DRUGI,INNY=$1INNY,naDrugi=$1naDrugi,wJezyku=$1wJezyku,ileNie=$10ileNie,nieOd=$10nieOd,odetnij=$10odetnij,sily=$10sily,wznow=$10wznow,zNie=$10zNie,naReke=$15naReke,PARTIE=$17PARTIE,exKod=$17kod,partie=$17partie,szukajCw=$18szukajCw,PAR={partieB:$29partieB,partieH:$29partieH,lezyT:$29lezyT,wierszeO:$29wierszeO,ostatnioH:$29ostatnioH,dawniejH:$29dawniejH,ostatnieH:$29ostatnieH},SS={para:$26para,porzadek:$26porzadek,rozlacz:$26rozlacz,polacz:$26polacz,przenies:$26przenies,nastepne:$26nastepne},RU={calm:$30calm,$:$30$,TAU:$30TAU,na:$30na,daj:$30daj,bezLotu:$30bezLotu,Pole:$30Pole,napis:$30napis},NOTE=$32NOTE,SRWZ=$32SRWZ,TXT=$32TXT,WIEK=$32WIEK,WZOD=$32WZOD,bandOf=$32bandOf,bandPocz=$32bandPocz,dayNo=$32dayNo,fromProf=$32fromProf,plan=$32plan,powod=$32powod,review=$32review,wiekOf=$32wiekOf,zTygodnia=$32zTygodnia,zwyczaj=$32zwyczaj,kid=$33kid,kupLista=$33kupLista,kupione=$33kupione,termin=$33termin,SEK=$34SEK,bialko=$34bialko,glowa=$34glowa,ilTxt=$34ilTxt,ile=$34ile,iloscL=$34iloscL,jedn=$34jedn,jm=$34jm,lista=$34lista,listaTxt=$34listaTxt,naRzeczy=$34naRzeczy,nietknieta=$34nietknieta,odhacz=$34odhacz,pozycjeL=$34pozycjeL,sekcja=$34sekcja,wszystkieL=$34wszystkieL,STOLY=$35STOLY,dokladka=$35dokladka,ileNa=$35ileNa,jedS=$35jedS,poTrochu=$35poTrochu,potrawy=$35potrawy,prawda=$35prawda,slowoStol=$35slowoStol,stan=$35stan,swieto=$35swieto,ustaw=$35ustaw,zaleglyStol=$35zaleglyStol,piec=$36piec,piecUcz=$36piecUcz,pieczone=$36pieczone,miaraZ=$37miaraZ,uczMiary=$37uczMiary,dopisz=$38dopisz,naStale=$38naStale,uczTl=$38naucz,doKawy=$39dodaj,uczKawy=$39naucz,kawaZm=$39zmien,label=$20label,prosto=$20prosto,setTxt=$20setTxt,PLY={count:$21count,albumOf:$21albumOf,paint:$21paint,tile:$21tile,shelf:$21shelf,big:$21big,tracks:$21tracks,stop:$21stop,play:$21play},TR={lam:$28lam,slowo:$28slowo,sztanga:$28sztanga,serTx:$28serTx,gryf:$28gryf,naGryf:$28naGryf,wiersz:$28wiersz,szb:$28szb,gotowe:$28gotowe,gora:$28gora,PGN:$28PGN,sledzone:$28sledzone,progres:$28progres,progresAll:$28progresAll,historia:$28historia,historiaAll:$28historiaAll,bokInit:$28bokInit},klockiInit=$27klockiInit,klZ=$27zakres,zmien=$27zmien,drgIn=$25drgIn,pas=$25pas,pasInit=$25pasInit,pasN=$25pasN,swoja=$25swoja,srednio=$40srednio,zwykle=$40zwykle,calyDzien=$42calyDzien,karta=$42karta,kartaInit=$42kartaInit,nastepnyPosilek=$42nastepnyPosilek,poprawki=$42poprawki,popraw=$42popraw,wpiszProp=$42wpiszProp,zestaw=$42zestaw,gdzieS=$44gdzieS,stoK=$44koniec,stoP=$44pasek,reczne=$44reczne,stoR=$44rusz,startB=$44startB,stoperInit=$44stoperInit,stoT=$44trzyma,stoX=$44zgas,pokazPrzes=$45pokazPrzes,przes=$45przes,przesInit=$45przesInit,ruszone=$46ruszone,rysuj=$46rysuj,polacz=$22polacz,toKopia=$22toKopia,NATIVE=$24NATIVE,del=$24del,flushNow=$24flushNow,loadLocal=$24loadLocal,lsGet=$24lsGet,lsSet=$24lsSet,persist=$24persist,put=$24put,startStore=$24startStore,store=$24store,wipeAll=$24wipeAll;
 const taSama=m=>{if(m.VER!==VER)throw Error('część z wersji '+m.VER);return m};  
 const MAM=new Set([...performance.getEntriesByType('resource').map(e=>e.name),...(window.szRazem||[])]);  
 const pobierz=async(u,byl)=>{if(byl.has(u))return;byl.add(u);const q=await fetch(u,{signal:naCzas(6e4)});if(!q.ok)throw Error(u+' '+q.status);await Promise.all([...(await q.text()).matchAll(/from\s*'(\.[^']+)'/g)].map(m=>pobierz(new URL(m[1],u).href,byl)));MAM.add(u)};
 const calosc=f=>NATIVE||!MAM.size||navigator.serviceWorker&&navigator.serviceWorker.controller?f():pobierz(new URL(String(f).match(/'([^']+)'/)[1],import.meta.url).href,new Set(MAM)).then(f);
 const potem=(plik,wez)=>{let p=null;const ja=()=>{if(p)return p;const wolno=setTimeout(()=>toast('Wolna sieć, jeszcze wczytuję'),4000);return p=calosc(plik).then(m=>wez(taSama(m))).finally(()=>clearTimeout(wolno)).catch(e=>{p=null;if(up.v)toast('Jest nowa wersja. Odśwież i spróbuj jeszcze raz',upGo,'Odśwież');else toast('Nie wczytała się część Szlifu. Sprawdź internet',()=>ja().then(()=>$('#fl')?flist():zpRusz&&$('#zpt')?zpRusz():toast('Już jest, stuknij jeszcze raz'),()=>{}),'Spróbuj ponownie');throw e})};return ja};
 let DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,skroty,slysze,niePokarm,rzadka,zwykle1,Baza,robota,gotowe,wTle,ileG,szukaj,TZ;
-let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.66.0'),m=>{({DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,skroty,slysze,niePokarm,rzadka,zwykle1,Baza,robota,gotowe,wTle,ileG,szukaj,TZ}=m);const D0=dzienZ;dzienZ=(t,p)=>{const D=D0(t,p);return D&&S.settings.ds===0?D.map(d=>d.m===4?{...d,m:3}:d):D};ROZ=1});  
-let dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO;
-const aparat=potem(()=>import('./aparat.js?v=1.66.0'),m=>{({dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
-const dajU=m=>{m.init({IC,INFO,LIM,ZDR,ZDRK,close,esc,gf,gone,hm,isNew,naDzis:()=>{cur=today()},naTrening:()=>{tab='trening'},nbx,posilekNa,potem,pusto:()=>A.ob(),render,rutyny,sheet,startScan,toast,up,upCheck,uwAdr,verCard,zA});Object.assign(A,m.akcje)};  
-let zpRusz,zpWpis;const planT=potem(()=>import('./plan-tekst.js?v=1.66.0'),m=>{({zpRusz,zpWpis}=m);dajU(m)});  
-let hsPlik,hsWpis;const histU=potem(()=>import('./historia.js?v=1.66.0'),m=>{({hsPlik,hsWpis}=m);dajU(m)});  
-let SET;const ustU=potem(()=>import('./ustawienia.js?v=1.66.0'),m=>{SET=m.SET;dajU(m)});  
-let wykW,tydzHtml,dlaczego;const liczby=potem(()=>import('./liczby.js?v=1.66.0'),m=>{({wykW,tydzHtml,dlaczego}=m)});  
-let GRUPY,NOWE,nowsze;const nowosci=potem(()=>import('../core/nowosci.js?v=1.66.0'),m=>{({GRUPY,NOWE,nowsze}=m)});  
-let zegar,stos;const zegM=potem(()=>import('./ruch-zegar.js?v=1.66.0'),m=>{({zegar}=m)}),stosM=potem(()=>import('./ruch-stos.js?v=1.66.0'),m=>{({stos}=m)});  
-const ruchP=()=>setTimeout(()=>{for(const f of['zegar','stos'])import(`./ruch-${f}.js?v=1.66.0`).catch(()=>{})},900);  
+let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.67.0'),m=>{({DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,skroty,slysze,niePokarm,rzadka,zwykle1,Baza,robota,gotowe,wTle,ileG,szukaj,TZ}=m);const D0=dzienZ;dzienZ=(t,p)=>{const D=D0(t,p);return D&&S.settings.ds===0?D.map(d=>d.m===4?{...d,m:3}:d):D};ROZ=1});  
+let MB,przygotuj,wPamieci,naTekst,wybierz,zTekstu,zapisz,OKO;
+const aparat=potem(()=>import('./aparat.js?v=1.67.0'),m=>{({MB,przygotuj,wPamieci,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
+const dajU=m=>{m.init({IC,INFO,LIM,ZDR,ZDRK,baza:()=>DB,brakP,brudne:()=>{brud=1},close,dodaj:()=>A.add({m:addMeal}),drg,esc,et,etyGal,etyIn,etyRada,gf,gone,hm,isNew,loadDB,loadDB8,naDzis:()=>{cur=today()},naTrening:()=>{tab='trening'},nbFmt,nbx,pg,pisz,pobranie,porcja:f=>zKes(()=>portion({...f,own:1})),posilek:()=>addMeal,posilekNa,potem,pusto:()=>A.ob(),render,rutyny,sheet,skan:()=>A.skan(),startScan,toast,up,upCheck,uwAdr,verCard,wlDodaj,wrong,zA,zamiana:()=>parItem||swapItem});Object.assign(A,m.akcje)};  
+let zpRusz,zpWpis;const planT=potem(()=>import('./plan-tekst.js?v=1.67.0'),m=>{({zpRusz,zpWpis}=m);dajU(m)});  
+let hsPlik,hsWpis;const histU=potem(()=>import('./historia.js?v=1.67.0'),m=>{({hsPlik,hsWpis}=m);dajU(m)});  
+let SET;const ustU=potem(()=>import('./ustawienia.js?v=1.67.0'),m=>{SET=m.SET;dajU(m)});  
+let wykW,tydzHtml,dlaczego;const liczby=potem(()=>import('./liczby.js?v=1.67.0'),m=>{({wykW,tydzHtml,dlaczego}=m)});  
+let GRUPY,NOWE,nowsze;const nowosci=potem(()=>import('../core/nowosci.js?v=1.67.0'),m=>{({GRUPY,NOWE,nowsze}=m)});  
+let zegar,stos;const zegM=potem(()=>import('./ruch-zegar.js?v=1.67.0'),m=>{({zegar}=m)}),stosM=potem(()=>import('./ruch-stos.js?v=1.67.0'),m=>{({stos}=m)});  
+const ruchP=()=>setTimeout(()=>{for(const f of['zegar','stos'])import(`./ruch-${f}.js?v=1.67.0`).catch(()=>{})},900);  
 const stosH=(id,vol)=>`<div class="stos" data-id="${id}"><canvas aria-hidden="true"></canvas><p><b>${r(vol).toLocaleString('pl')}</b><span>kg razem</span></p></div>`;
-let sladOtw,sladyInit,bezSladow,saSlady;const sladow=potem(()=>import('./slady.js?v=1.66.0'),m=>{({otworz:sladOtw,sladyInit,bezSladow,saSlady}=m);Object.assign(A,m.akcje);sladStart()});  
-let PT=null;const popr=potem(()=>import('./popraw-trening.js?v=1.66.0'),m=>{PT=m}),zPT=f=>PT?f():void popr().then(f,()=>{});  
-let jak3;const opisy=potem(()=>import('../core/jak-cwiczenie.js?v=1.66.0'),m=>{jak3=m.jak});
+let sladOtw,sladyInit,bezSladow,saSlady;const sladow=potem(()=>import('./slady.js?v=1.67.0'),m=>{({otworz:sladOtw,sladyInit,bezSladow,saSlady}=m);Object.assign(A,m.akcje);sladStart()});  
+let PT=null;const popr=potem(()=>import('./popraw-trening.js?v=1.67.0'),m=>{PT=m}),zPT=f=>PT?f():void popr().then(f,()=>{});  
+let jak3;const opisy=potem(()=>import('../core/jak-cwiczenie.js?v=1.67.0'),m=>{jak3=m.jak});
 let kes,kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ;
-let KES=0,kesP=null;const kesy=()=>kesP||(kesP=Promise.all([import('../core/kesy.js?v=1.66.0'),import('./kesy.js?v=1.66.0')]).then(([a,m])=>{taSama(a);taSama(m);kes=a.kes;({kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ}=m);kesInit();KES=1}).catch(()=>{kesP=null})),zKes=f=>KES?f():void kesy().then(f);  
+let KES=0,kesP=null;const kesy=()=>kesP||(kesP=Promise.all([import('../core/kesy.js?v=1.67.0'),import('./kesy.js?v=1.67.0')]).then(([a,m])=>{taSama(a);taSama(m);kes=a.kes;({kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ}=m);kesInit();KES=1}).catch(()=>{kesP=null})),zKes=f=>KES?f():void kesy().then(f);  
 addEventListener('pointerdown',e=>{if(!KES&&e.target.closest&&e.target.closest('pas-n[data-k=g],[data-a=editItem],[data-a=pick]'))kesy()},{passive:true,capture:true});  
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IC={cam:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h4L9 5h6l1.5 2.5h4v11.5h-17z"/><circle cx="12" cy="13" r="3.6"/></svg>',mik:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>',qr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 14v2M14 20h2M19 19h1v1"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor"/></svg>',cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>',clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><path d="M10.0 5.3L10.2 2.6L13.8 2.6L14.0 5.3L15.3 5.8L17.4 4.1L19.9 6.6L18.2 8.7L18.7 10.0L21.4 10.2L21.4 13.8L18.7 14.0L18.2 15.3L19.9 17.4L17.4 19.9L15.3 18.2L14.0 18.7L13.8 21.4L10.2 21.4L10.0 18.7L8.7 18.2L6.6 19.9L4.1 17.4L5.8 15.3L5.3 14.0L2.6 13.8L2.6 10.2L5.3 10.0L5.8 8.7L4.1 6.6L6.6 4.1L8.7 5.8z"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',ok2:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13l4 4 8.5-9M11 16l1.2 1L22 7.5"/></svg>',food:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',sh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
-const VER='1.66.0';if(globalThis.szlif)throw Error('stoi już inna wersja');globalThis.szlif=VER;  
+const VER='1.67.0';if(globalThis.szlif)throw Error('stoi już inna wersja');globalThis.szlif=VER;  
 const ZDRK='Szlif to dziennik, nie porada medyczna. Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza.';
 const ZDR=['Aplikacja pomaga zapisywać jedzenie i treningi. Nie jest poradą medyczną ani dietetyczną i nie zastąpi lekarza, dietetyka ani trenera.',
   'Przed zmianą diety albo rozpoczęciem treningu skonsultuj się z lekarzem, zwłaszcza przy chorobach, w ciąży i po urazach.',
@@ -3019,7 +3028,7 @@ if(window.visualViewport){const vv=visualViewport,bo=document.body,ram=top!==sel
       if(a&&performance.now()<plan)return;  
       bo.classList.remove('kb');if(!a&&y0!==null){const y=y0;y0=null;if(Math.abs(scrollY-y)>1)scrollTo(0,y)}},  
     petla=()=>{raf=0;kb();if(performance.now()<kon)raf=requestAnimationFrame(petla)};
-  kbSpr=(ms=700)=>{kon=Math.max(kon,performance.now()+ms);kb();if(!raf)raf=requestAnimationFrame(petla)};  
+  kbSpr=(ms=700)=>{kon=Math.max(kon,performance.now()+ms);kb();if(!raf&&(pole()||y0!==null))raf=requestAnimationFrame(petla)};  
   vv.addEventListener('resize',()=>kbSpr());vv.addEventListener('scroll',()=>kbSpr(300));
   document.addEventListener('focusin',e=>{if(!e.target.matches(POLE))return;if(y0===null&&e.target.closest('#sheet'))y0=scrollY;kbSpr(1200)});document.addEventListener('focusout',()=>setTimeout(kbSpr,60));
   if(ram){const f=pisz;pisz=(p,all)=>{bo.classList.add('pis');widac(p);f(p,all)}}
@@ -3043,7 +3052,7 @@ let dot=0,dotK=0;document.addEventListener('touchstart',e=>{dot=e.timeStamp;dotK
 const zaSzybko=(el,n,p)=>shut.tk&&el&&el.closest('.set.nx')?p-shut.p<450||p-shut.t<200:n-shut.t<dwaR(el)||p-shut.p<300;
 const dwaR=el=>!el?300:el.closest('.dz .pls,.dk [data-a=start]')?600:el.closest('.set.nx')?450:300;  
 const fresh=(el,m=20)=>{const q=el.getBoundingClientRect();return performance.now()-shut.t<dwaR(el)&&shut.x>q.left-m&&shut.x<q.right+m&&shut.y>q.top-m&&shut.y<q.bottom+m};  
-const close=()=>{if($('#shade').classList.contains('on'))gone();zNocy=0;stopScan();PLY.stop();swapItem=null;parItem=null;ety=null;oko=null;$('#shade').classList.remove('on');spod(false);$('#sheet').innerHTML='';$('#sheet').className='';kbSpr();szkicZ()},zamkn=()=>{const z=zNocy;close();if(z)naDzis()};
+const close=()=>{if($('#shade').classList.contains('on'))gone();zNocy=0;stopScan();PLY.stop();swapItem=null;parItem=null;et.w=null;oko=null;$('#shade').classList.remove('on');spod(false);$('#sheet').innerHTML='';$('#sheet').className='';kbSpr();szkicZ()},zamkn=()=>{const z=zNocy;close();if(z)naDzis()};
 
 function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="kal" aria-label="${esc(dlabel(cur))}, ${dlugo(cur)}: kalendarz">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Dziś</button>'}${zeb()}</div>`}
 const gf=g=>String(g<10?r1(g):r(g)).replace('.',','),gst=g=>g<=20?1:g<=60?5:10,  
@@ -3140,7 +3149,7 @@ function nag(){
 function vTrening(){
   const a=active();if(a)return vWorkout(a);
   const nag1=trainOnly()||bezJedz()&&kopiaZ()?nag():'';  
-  return TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC,mowT(),trZap,trZw)+nag1+TR.progres(PAR.partieB())+TR.historia();
+  return razHist(()=>TR.gora(trSel,n=>cmin||cPrev(n),zeb(),klI,klC,mowT(),trZap,trZw)+nag1+TR.progres(PAR.partieB())+TR.historia());
 }
 let klI=null,klC=false;  
 let trZap=null;  
@@ -3290,9 +3299,10 @@ const wagaZm=()=>{const L=zakresW(),w=lastW(),o=L.length>1?r1(w)-r1(S.days[L[0]]
 const kalS=()=>sheet('Kalendarz',revCard(revNow())+regular(IC.go)+  
   `<div class="btns fit"><label class="btn sec2 inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label><button class="btn sec2" data-a="wagaA">${lastW()?'Waga '+wagaZm():'Zapisz wagę'}</button></div>`,'',null,'kal');
 function render(){
-  whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():vTrening();
-  $('#nav').innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}" aria-current="${tab===t[0]}">${t[2]}${t[1]}</button>`).join('');
-  tick();upBar();zakl();PLY.paint($('#v'));RU.daj('po',{tab,cur});
+  const pb=$('.plb');whDrop();rysuj($('#v'),tab==='dieta'?vDieta():vTrening());
+  const n=$('#nav');if(!n.firstChild)n.innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}">${t[2]}${t[1]}</button>`).join('');
+  for(const b of n.children)b.setAttribute('aria-current',tab===b.dataset.t);  
+  tick();upBar();if(pb!==$('.plb')||ruszone(pb))zakl();PLY.paint($('#v'));RU.daj('po',{tab,cur});
 }
 function zakl(x,st){const b=$('.plb'),c=b&&b.querySelector('[aria-expanded],[aria-pressed=true]');if(b&&x!=null)b.scrollLeft=x;if(!c)return;const r=b.getBoundingClientRect(),q=c.getBoundingClientRect(),l=q.left-r.left,p=q.right-r.right,[m,k,g]=st?[0,2,0]:[40,60,20],v=l<m?l-k:p>-m?Math.min(p+k,l-g):0;if(v)b.scrollLeft+=v}
 let restEnd=+lsGet('fit.rest')||0,restLen=+lsGet('fit.restLen')||0,actx=null,resting=false,wl=null;
@@ -3346,7 +3356,7 @@ async function upCheck(force){
     else{up.dl=v;upDraw();if(await upGet(v)){up.v=v;up.dl=''}else up.at=0}
   }catch(e){up.err=1}
   up.busy=0;upDraw();upAuto()}
-function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&&!par&&!$('#sdz')&&!$('#shade').classList.contains('on'))upGo()}  
+function upAuto(){if(up.v&&up.v!==up.no&&!up.touch&&!document.hidden&&!active()&&!pg.par&&!$('#sdz')&&!$('#shade').classList.contains('on'))upGo()}  
 function upGo(){lsSet('fit.upd',up.v);flushNow();location.reload()}
 function upBar(){const on=!!up.v&&!active(),nw=nwI>=0&&!on&&!active();$('#upd').hidden=!on;$('#nwp').hidden=!nw;if(nw){const n=nwL.length;$('#nwt').textContent=`Co nowego: ${nwI+1}\u00a0z\u00a0${n}`;$('#nwp [data-a=nwGo]').textContent=nwI+1<n?'Dalej':'Koniec'}document.body.classList.toggle('upd',on||nw)}
 function upDraw(){upBar();const c=$('#verc');if(c)c.innerHTML=verCard()}
@@ -3436,7 +3446,10 @@ function tu(el){const sh=$('#sheet'),w=sh.contains(el),q=el.getBoundingClientRec
 
 const zkWid=()=>pozycjeL().filter(x=>x.t||x.ok||iloscL(x)>0),zkTrwa=()=>{const g=glowa();if(!g||shift(g.d,nietknieta()?1:Math.max(g.dni,7))<today())return false;const L=zkWid();return L.length>0&&L.some(x=>!x.ok)};
 let zkN=null;  
-function zkNowa(){const k=today()+S.savedAt;if(!zkN||zkN.key!==k)zkN={key:k,...lista()};return zkN}
+function zkOd(){const t=today(),K=new Map;let od=shift(t,-28),k=t;for(const b of Object.values(S.bought))if(b&&!b.off&&b.x>=t){K.set(b.id,0);k+='|'+b.id+b.d+b.x+(b.q||'');if(b.d<od)od=b.d}
+  if(K.size)for(const i of day(t).items){const n=kid(i.name);if(K.has(n))K.set(n,K.get(n)+(i.g||0))}k+='|'+[...K.values()];
+  for(let d=shift(t,-1);d>=od;d=shift(d,-1)){const x=S.days[d];k+=x?','+(x.u||0)+'.'+x.items.length:','}return k}
+function zkNowa(){const k=zkOd();if(!zkN||zkN.key!==k)zkN={key:k,...lista()};return zkN}
 let zkJ='';const zkJest=()=>{const k=today()+'|'+Object.keys(S.days).length;if(zkJ!==k&&zkNowa().L.length)zkJ=k;return zkJ===k};  
 const zakLink=()=>cur===today()&&(dodatek(nastepnyPosilek(cur))||{}).k!=='zak'&&(zkWid().length||zkJest())?'<button class="zkl" data-a="zak">Lista zakupów</button>':'';  
 function zakCard(){if(cur!==today()||zkTrwa())return false;const g=glowa();if(g&&!nietknieta()&&zkWid().length&&shift(g.d,g.dni-1)>today())return false;
@@ -3499,7 +3512,7 @@ let DB=null,dbP=null;
 function loadDB(){
   if(dbP)return dbP;
   dbP=Promise.all([fetch('baza.txt?v='+DBV).then(res=>{if(!res.ok)throw 0;return res.arrayBuffer()}),rozum()]).then(([b])=>{
-    DB=new Baza(b);if($('#fl')&&$('#q')&&$('#q').value.trim()&&!$('#kin'))mowZ?mowTrwa():$('#sheet.mow')?kiedy():flist();rozgrzej()}).catch(()=>{dbP=null});
+    DB=new Baza(b);if($('#fl')&&$('#q')&&$('#q').value.trim()&&!$('#kin'))mowZ?mowTrwa():$('#sheet.mow')?kiedy():flist();rozgrzej();if(navigator.serviceWorker&&navigator.serviceWorker.controller)etM().catch(()=>{})}).catch(()=>{dbP=null});  
   return dbP;
 }
 const loadDB8=()=>Promise.race([loadDB(),new Promise(ok=>setTimeout(ok,8000))]);  
@@ -3509,7 +3522,7 @@ const rozgrzej=(od=300)=>{if(grzN)return;if(!ROZ)return void rozum().then(()=>ro
 const poczeka=f=>{if(!ROZ)return rozum().then(f,()=>{}),true;const a=performance.now();if(mowi<0||gotowe(KA)){if(mowi>0)mowi=0;return false}if(mowi&&a-mowi>4000){mowi=-1;return false}mowi=mowi||a;rozgrzej(0);clearTimeout(mowZ);mowZ=setTimeout(()=>{mowZ=0;if($('#q,#tzq'))f();else mowi=0},40);return true},
   kiedy=()=>{if($('#fl')&&$('#q')&&!poczeka(kiedy))flist()};
 
-let cand=[],oncand=[],onQ='',addMeal=0,pick=null,newCode='';let adl=[],KA=null,zd=null,okoW=null;  
+let cand=[],oncand=[],onQ='',addMeal=0,pick=null;let adl=[],KA=null,zd=null,okoW=null;  
 const kaK=()=>S.savedAt+'|'+addMeal+'|'+today();let kaKl='';const kandZ=()=>{kaKl=kaK();const rc=recents(addMeal,i=>i.gar).map(naRaz);return kandydaci([...rc,...kupLista(addMeal),...favList(rc),...Object.values(S.foods)],unitsOf,S.settings.mm,BASE)};
 const uczN=(L,t,dop)=>{const a=S.settings.np,b=dop?kawaZm(a,dop,0):uczKawy(L,t,a);if(JSON.stringify(b)===JSON.stringify(a))return()=>{};S.settings.np=b;put('settings','main');return()=>{if(a)S.settings.np=a;else delete S.settings.np;put('settings','main')}};  
 const uczT=(L,zd,t)=>{const a=S.settings.tl,c=L.reduce((m,[d,g])=>naStale(m,d,g),a),b=zd?uczTl(zd,t,c):c;if(b===a)return()=>{};S.settings.tl=b;put('settings','main');return()=>{if(a)S.settings.tl=a;else delete S.settings.tl;put('settings','main')}};
@@ -3541,7 +3554,6 @@ const brakP=async o=>{try{return!await(o?o.wPamieci():wPamieci())}catch(e){retur
 const pobranie=()=>aparat().then(()=>wPamieci()).then(j=>{const m=$('#prm');if(m&&!j)m.textContent=` Przy pierwszym zdjęciu pobierze się do ${MB} MB, potem działa bez internetu.`});  
 const skanTab=k=>`<div class="chips skt">${[['kod','Kod'],['paragon','Paragon'],['etykieta','Etykieta']].map(([a,t])=>`<button data-a="skan" data-k="${a}" aria-pressed="${a===k}">${t}</button>`).join('')}</div>`;
 const onlyKod=()=>{const b=$('#sheet [data-a=skan]');if(b)b.textContent='Skanuj kod';$('#mpo')?.remove()};  
-const drgBtn=b=>SW?`<span class="hw">${b}${drgIn()}</span>`:b;
 const drg=()=>{if(!SW)try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}};
 const szukam=()=>!!(($('#q')||{}).value||'').trim();  
 let kupAll=0;  
@@ -3742,66 +3754,15 @@ function flist(trwa){
     :cand.length?(typo?`<p class="cap fhint">Nic nie pasuje dokładnie. Podobne nazwy:</p>`:'')+`<div class="card">${rows(0,2)}${kcRow(q,w)}${rows(2,wid)}</div>`:!q?'':`<div class="card"><div class="empty">${DB?'Nie mam tego w telefonie.'+(swapItem||parItem?'':` Ile to mniej więcej kcal?<div class="chips" style="justify-content:center">${kcCh([300,500,700,900])}</div>`):'<span class="spin"></span> Wczytuję bazę produktów'}</div></div>`);reszta(wid,rowFood);
   if(onQ!==txt||!$('#on .empty,#on .card'))$('#on').innerHTML=(raw.length>1&&!kc?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Dane między innymi z Open Food Facts. Sprawdź z etykietą.</p>`:'');
 }
-let par=null;  
-const parIle=()=>new Set(par.L.filter(l=>l.c>=0&&l.c!==null).map(l=>nz(l.m[l.c].name))).size;
-const parDo=l=>l.sek==='spr'&&!l.ruszone,parZost=()=>par.L.filter(parDo).length,parNag=n=>n?'Do sprawdzenia: '+n:'Sprawdzone';  
-function parRow(l,i){const f=l.c>=0&&l.c!==null?l.m[l.c]:null,open=l.sek==='spr'||par.open===i,mi=f?r(f.kcal)+' kcal na 100 g':l.c===-1?'Pominięte':'Wybierz produkt';
-  const chips=open?`<div class="chips prc">${l.m.map((x,j)=>drgBtn(`<button data-a="parSet" data-i="${i}" data-j="${j}" aria-pressed="${l.c===j}">${esc(short(x.name))} <small>${r(x.kcal)}</small></button>`)).join('')}<button class="more" data-a="parFind" data-i="${i}">Szukaj</button>${drgBtn(`<button class="more" data-a="parSet" data-i="${i}" data-j="-1" aria-pressed="${l.c===-1}">Pomiń</button>`)}</div>`:'';
-  const t=`<i class="ptk" aria-hidden="true">${l.c===-1?'':IC.ok}</i><div>${esc(f?f.name:l.n)}<small>${f?`<span class="pn2">${esc(l.n)}</span> · `:''}${mi}</small></div>`;
-  return`<div class="prw${l.c===-1?' off':''}${parDo(l)?' do':''}${l.ruszone?' rus':''}" id="pr${i}">${l.sek==='spr'?`<div class="row">${t}</div>`:`<button class="row" data-a="parOpen" data-i="${i}" aria-expanded="${open}">${t}<em>${open?'Zwiń':'Zmień'}</em></button>`}${chips}</div>`}
-function parBtn(){const n=parIle(),b=$('#parok');if(b){b.textContent=n?`Dodaj do kupionych (${n})`:'Nic nie wybrano';b.disabled=!n}const h=$('#parn');if(h)h.textContent=parNag(parZost())}
-function parShow(top){if(!par)return A.skan();const sh=$('#sheet'),y=top==null?sh.scrollTop:top,G=k=>par.L.map((l,i)=>l.sek===k?parRow(l,i):'').join(''),np=par.L.filter(l=>l.sek==='pom').length,spr=G('spr'),ok=G('ok');
-  sheet('Sprawdź zakupy',`${spr?`<p class="fh" id="parn" role="status"></p><div class="card">${spr}</div>`:''}${ok?`<p class="fh">Rozpoznane</p><div class="card">${ok}</div>`:''}${np?`<button class="btn ghost wide" data-a="parPom" aria-expanded="${!!par.pom}">Pominięte: ${np}</button>${par.pom?`<div class="card">${G('pom')}</div>`:''}`:''}<button class="btn ghost wide" data-a="skan" data-k="paragon">Dołóż kolejny paragon</button><div class="prs"><button class="btn wide" id="parok" data-a="parAdd"></button>${drgIn()}</div>`,'',null,'par');
-  parBtn();sh.scrollTop=y}
-async function parPhoto(file){  
-  const st=$('#prst'),say=h=>{if(st.isConnected)st.innerHTML='<span class="spin"></span> '+h},lab=$('#prl');if(!st)return;if(lab)lab.hidden=true;$('#prw').hidden=true;say('Czytam zdjęcie');lsSet('fit.ocr','1');
-  const fo=$('#prf2'),im=new Image(),u=URL.createObjectURL(file),bar=k=>fo.style.setProperty('--cz',k);im.alt='';im.onerror=()=>{fo.hidden=true};im.src=u;fo.replaceChildren(im,document.createElement('i'));bar(0);fo.hidden=false;
-  let t='',err=0;try{await aparat();t=await czytajZdjecie(file,q=>{if(q.cz!=null)bar(q.cz);say(q.mb!=null?`Pobieram czytnik: ${r(q.mb)} z ${r(q.z)} MB, tylko za pierwszym razem`:`Czytam zdjęcie: ${r(q.cz*100)}%`)},undefined,zrzut)}catch(e){err=1}
-  URL.revokeObjectURL(u);lsSet('fit.ocr','');if(!st.isConnected)return;if(t&&await parRead(t))return;
-  fo.hidden=true;if(lab)lab.hidden=false;$('#prw').hidden=false;st.textContent=err?(await brakP()?'Do pierwszego zdjęcia potrzebny jest internet. Połącz się i wybierz zdjęcie jeszcze raz.':'Nie udało się odczytać zdjęcia. Spróbuj jeszcze raz albo wklej tekst z paragonu.'):'Nie widzę produktów na tym zdjęciu. Zrób je z bliska i w dobrym świetle.'}
-const wpadaj=(box,co)=>{box.querySelectorAll(co).forEach((x,i)=>{if(i<14){x.style.setProperty('--i',i);x.classList.add('wp')}})};  
-const parDraw=i=>{const el=$('#pr'+i);if(el)el.outerHTML=parRow(par.L[i],i);parBtn()};
-function parPick(f){const i=parItem.i;parItem=null;if(!par||!par.L[i])return close();const l=par.L[i],k=l.m.findIndex(x=>nz(x.name)===nz(f.name));
-  if(k>=0)l.c=k;else{l.m=[f,...l.m].slice(0,4);l.c=0}l.ruszone=1;parShow(par.y||0)}
-async function parRead(t){  
-  await aparat();if(!pozycje(t).length)return false;
-  const st=$('#prst');if(st)st.innerHTML='<span class="spin"></span> Szukam produktów z paragonu';await loadDB8();await new Promise(ok=>setTimeout(ok,30));
-  if(!$('#prst'))return true;  
-  const L=sprawdz(t,DB,par?par.L:[]);par={L:[...(par?par.L:[]),...L],d:dataZakupow(t)||(par?par.d:''),open:-1,pom:0};parShow(0);wpadaj($('#sheet'),'.prw');drg();return true}
-let ety=null,newName='';  
-const ETY=[['ek','Kalorie','kcal','kcal',4.6],['ef','Tłuszcz','g','f',3.6],['ec','Węglowodany','g','c',3.6],['ep','Białko','g','p',3.6]];
+let PG=null;const pg={par:null},parM=potem(()=>import('./paragon.js?v=1.67.0'),m=>{PG=m;dajU(m)}),zPar=f=>PG?f():void parM().then(f,()=>{}),  
+  parPick=f=>{const i=parItem.i;parItem=null;zPar(()=>PG.wybrany(i,f))};  
+let ET=null;const et={w:null,nm:'',kod:''},  
+  etM=potem(()=>import('./wlasny.js?v=1.67.0'),m=>{ET=m;dajU(m)}),zEt=f=>ET?f():void etM().then(f,()=>{});
 const etyIn=(raz,cls='')=>`<label class="btn wide${cls}" for="etf" data-a="parFoto" style="margin:0 0 8px;cursor:pointer">${raz}</label><input id="etf" type="file" accept="image/*" capture="environment" hidden>`,
   etyGal=()=>`<label class="btn ghost wide" for="etg" data-a="parFoto" style="margin:0 0 8px;cursor:pointer">Wybierz z galerii</label><input id="etg" type="file" accept="image/*" hidden>`;
 const etyRada='Zrób je z bliska i bez odblasku, tak żeby tabela wartości odżywczych wypełniała kadr.';
-async function etyFoto(file){  
-  const nm=(($('#etn')||$('#fn')||{}).value||'').trim();sheet('Etykieta','<div class="pfo" id="etz"></div><p class="cap" id="ets" role="status" style="padding-left:0"></p><div id="etb"></div>');
-  const st=$('#ets'),fo=$('#etz'),im=new Image(),u=URL.createObjectURL(file),say=h=>{if(st.isConnected)st.innerHTML='<span class="spin"></span> '+h};im.alt='';im.onerror=()=>{fo.hidden=true};im.src=u;fo.append(im,document.createElement('i'));say('Czytam zdjęcie');lsSet('fit.ocr','1');
-  let l=null,o=null;try{await aparat();l=await kawalki(file,q=>{if(q.cz!=null)fo.style.setProperty('--cz',q.cz);say(q.mb!=null?`Pobieram czytnik: ${r(q.mb)} z ${r(q.z)} MB, tylko za pierwszym razem`:`Czytam etykietę: ${r(q.cz*100)}%`)},undefined,kadr,gdzie);o=etykieta(l)}catch(e){}
-  URL.revokeObjectURL(u);lsSet('fit.ocr','');if(!st.isConnected)return;
-  if(o){ety={o,im:l.widok,nm};etyShow();drg();return}
-  fo.hidden=true;newName=nm||newName;st.textContent=l?'Nie widzę tabeli na tym zdjęciu. '+etyRada:await brakP()?'Do pierwszego zdjęcia potrzebny jest internet. Połącz się i spróbuj jeszcze raz albo wpisz liczby.':'Nie udało się odczytać zdjęcia. Spróbuj jeszcze raz albo wpisz liczby.';
-  $('#etb').innerHTML=etyIn('Zrób zdjęcie jeszcze raz')+etyGal()+'<button class="btn sec2 wide" data-a="newFood" data-k="1">Wpisz ręcznie</button>'}
-const etyNazwa=()=>{const n='Z etykiety, '+dshort(today())+' '+hm(Date.now());let i=1;while(Object.values(S.foods).some(f=>f.name===n+(i>1?` (${i})`:'')))i++;return n+(i>1?` (${i})`:'')};  
-const etyPor=n=>ety.o.porcje[0]||(n?regula(n,ety.o.kcal).g:100);  
-function etyShow(){const{o,im}=ety,ml=o.ml?'ml':'g',inne=parItem||swapItem,nm=ety.nm||newName,G=[...new Set([...o.porcje,100])];  
-  sheet(inne?'Etykieta':'Dodaj do: '+MEALS[addMeal],`<div class="etw" id="etw"></div><p class="cap" id="ett" style="padding-left:0" role="status">${o.spr.length?(o.spr.length>1?'Zaznaczonych liczb nie widać dobrze. Porównaj je ze zdjęciem.':'Zaznaczonej liczby nie widać dobrze. Porównaj ją ze zdjęciem.'):`Na 100 ${ml}. Porównaj ze zdjęciem.`}</p><div class="mr">${ETY.map(([id,lab,u,k,w])=>`<div class="mrr${o.spr.includes(k)?' spr':''}"><label for="${id}">${lab}${o.spr.includes(k)?'<b>sprawdź</b>':''}</label>${nbx(id,nbFmt(id,o[k]),lab,u,w)}</div>`).join('')}</div>${inne?'':`<div class="mrr etg"><label for="eg">Porcja</label>${nbx('eg',nbFmt('eg',etyPor(nm)),'Porcja',ml,3.6)}</div>${o.porcje.length>1?`<div class="chips">${G.map(g=>`<button data-a="etySet" data-g="${g}">${g} ${ml}</button>`).join('')}</div>`:''}`}<label for="etn">Nazwa, można pominąć</label><input id="etn" maxlength="90" autocomplete="off" value="${esc(nm)}" placeholder="np. Skyr waniliowy">${etyIn('Zrób zdjęcie jeszcze raz',' ghost')}<div class="sbar"><button class="btn wide" data-a="etyAdd" id="eta"></button>${drgIn()}</div>`,'',null,'ety');
-  if(im){im.setAttribute('role','img');im.setAttribute('aria-label','Tabela ze zdjęcia');$('#etw').append(im)}else $('#etw').hidden=true;etyUpd();brud=1}
-const RECK={ek:'kcal',ep:'p',ef:'f',ec:'c',eg:'g'};
-let zgL=null;const zgBaza=()=>(zgL&&zgL.db===DB?zgL:zgL={db:DB,L:[...BASE,...(DB?DB.L:[])]}).L;
-function wlShow(){const w=ety,inne=parItem||swapItem,rz=(id,lab,u,k)=>`<div class="mrr"><label for="${id}">${lab}</label>${nbx(id,'',lab,u,k,' ')}</div>`;
-  sheet(w.id?'Popraw produkt':'Własny produkt',`<label for="etn">Nazwa</label><input id="etn" maxlength="90" autocomplete="off" value="${esc(w.nm)}" placeholder="np. Leczo z cukinią"><div id="wlp"><div class="mr">${inne||w.id?'':rz('eg','Porcja','g',3.6)}${rz('ek','Kalorie na 100 g','kcal',4.6)}</div><button class="wlm" data-a="wlMak" id="wlb"></button><div class="mr" id="wlr"${w.id?'':' hidden'}>${ETY.slice(1).reverse().map(([id,lab,u,,k])=>rz(id,lab,u,k)).join('')}</div></div><p class="cap" id="ett" style="padding-left:0" role="status"></p>${w.id?'':etyIn('Zrób zdjęcie etykiety',' ghost')+'<p class="cap" id="prm" style="padding:0"></p>'}<div class="sbar"><button class="btn wide" data-a="etyAdd" id="eta"></button>${drgIn()}</div>${w.id?`<button class="btn ghost wide" data-a="delFood" data-id="${esc(w.id)}">Usuń produkt z mojej bazy</button>`:''}`,'',null,'ety');
-  wlLicz();if(!w.id)pobranie();if(!w.nm)pisz($('#etn'));if(!DB)loadDB().then(()=>{if(ety===w){w.dla=null;wlLicz()}})}
-function wlLicz(src){const w=ety,n=$('#etn')&&$('#etn').value.trim();if(n==null)return;if(w.dla!==n){w.dla=n;w.z=n.length>1?zgadnij(n,zgBaza()):null}
-  const z=w.z||{kcal:0,p:0,f:0,c:0,ile:0},o=dopelnij(z,w.rec),wie=o.kcal>0||w.rec.kcal!=null;w.o={porcje:[],kcal:o.kcal};o.g=w.rec.g??(z.ile?z.g:w.z?regula(n,wie?o.kcal:null).g:100);
-  for(const[id,k]of Object.entries(RECK)){const el=$('#'+id);if(el&&id!==src&&w.rec[k]==null)el.value=id==='eg'||wie?nbFmt(id,o[k]):''}
-  const T=['p','f','c'].map(k=>d1(num($('#e'+k).value)));$('#wlp').hidden=!n;$('#wlb').hidden=!wie||!$('#wlr').hidden;$('#wlb').innerHTML=`<span>Białko <b>${T[0]}</b> · tłuszcz <b>${T[1]}</b> · węgl. <b>${T[2]}</b> g</span><u>Popraw</u>`;  
-  $('#ett').textContent=w.id?'Zmiana dotyczy następnych wpisów. Dni już zapisane zostają bez zmian.':!n?'':!z.ile?'Nie znam nic podobnego. Podaj kalorie, resztę dopasuję.':Object.keys(w.rec).some(k=>k!=='g')?'':z.pewne?'Zgadnięte z podobnych produktów.':'Zgadnięte, ale podobne rzeczy bardzo się różnią. Sprawdź kalorie.';etyUpd()}
-const wlPola=()=>{for(const[id,k]of Object.entries(RECK))if($('#'+id)&&ety.rec[k]!=null)$('#'+id).value=nbFmt(id,ety.rec[k]);wlLicz()};
-function etyUpd(id){if(!$('#eta'))return;if(id&&ety.wl){const el=$('#'+id);ety.rec[RECK[id]]=el.value.trim()?num(el.value):null;return wlLicz(id)}
-  const m=id&&$('#'+id).closest('.spr');if(m){m.classList.remove('spr');m.querySelector('label b').remove()}  
-  if(m&&!$('#sheet .spr'))$('#ett').textContent=`Na 100 ${ety.o.ml?'ml':'g'}. Porównaj ze zdjęciem.`;
-  const g=$('#eg')&&num($('#eg').value);document.querySelectorAll('[data-a=etySet]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===g)));
-  $('#eta').textContent=$('#eg')?`Dodaj ${gf(g)} ${ety.o.ml?'ml':'g'} · ${r(num($('#ek').value)*g/100)} kcal`:ety.id?'Zapisz':'Zapisz produkt';if(ety.wl){const el=$('#eta');if(!$('#etn').value.trim())el.textContent='Podaj nazwę';else if(!$('#ek').value.trim())el.textContent='Podaj kalorie na 100 g'}}
+const wlDodaj=(x,g)=>{const dd=day(cur,1),k=cur,it=(addItems([{name:x.name,g,kcal:x.kcal*g/100,p:x.p*g/100,f:x.f*g/100,c:x.c*g/100}]),dd.items[dd.items.length-1]);adl=[it.id,...adl];render();drg();A.add({m:addMeal,keep:1});
+  toast('Dodano: '+x.name+', '+r(g)+' g',()=>{dd.items=dd.items.filter(i=>i!==it);put('days',k);delete S.foods[x.id];del('foods',x.id);render();if($('#fl')){KA=null;flist()}})};
 function mojaP(n,bez){const l=n.toLowerCase(),o=[];for(const k of Object.keys(S.days).sort().reverse().slice(0,45))for(const i of S.days[k].items)if(o.length<5&&i.g>0&&(!bez||i.id!==bez.id)&&i.name.toLowerCase()===l)o.push(i.g);return o.sort((a,b)=>a-b)[o.length>>1]||0}
 const MNP=[[.5,'½'],[1,'1'],[1.5,'1½'],[2,'2']],porG=x=>num(gf(pick.por*x));
 const porHtml=g=>{const b=MNP.map(([x,t])=>`<button class="ib" data-a="pmul" data-x="${x}" aria-label="${t} mojej porcji, ${gf(pick.por*x)} g">${t}</button>`);
@@ -3857,7 +3818,7 @@ async function startScan(pod){
     const c=$('.cam');if(c)c.hidden=true;stopScan();
   }
 }
-function kodBezSieci(code,znow){newCode=code;newName='';sheet('Nie znam tego kodu',`<p id="scst">Kodu ${esc(code)} nie ma w telefonie, a internet ${znow?'dalej ':''}nie odpowiada.</p><div class="btns" style="margin-top:14px"><button class="btn" data-a="kodZn" data-c="${esc(code)}">Spróbuj ponownie</button><button class="btn sec2" data-a="newFood" data-k="1">Wpisz ręcznie</button></div>`)}
+function kodBezSieci(code,znow){et.kod=code;et.nm='';sheet('Nie znam tego kodu',`<p id="scst">Kodu ${esc(code)} nie ma w telefonie, a internet ${znow?'dalej ':''}nie odpowiada.</p><div class="btns" style="margin-top:14px"><button class="btn" data-a="kodZn" data-c="${esc(code)}">Spróbuj ponownie</button><button class="btn sec2" data-a="newFood" data-k="1">Wpisz ręcznie</button></div>`)}
 async function lookup(code,znow){
   stopScan();const st=$('#scst'),c=$('.cam'),inp=$('#code');if(c)c.hidden=true;if(inp)inp.value=code;
   if(st)st.innerHTML='<span class="spin"></span> Szukam produktu '+esc(code);
@@ -3868,11 +3829,11 @@ async function lookup(code,znow){
     if(f&&!KES)await kesy();
     if(!$('#scst'))return;
     if(f)return portion(f);
-    newCode=code;newName=nm;sheet('Nie znam tego kodu',`<p>${nm?`„${esc(nm)}” jest w bazie, ale bez wartości odżywczych.`:`Kodu ${esc(code)} nie ma w bazie.`} Zrób zdjęcie tabeli z etykiety, a przy następnym skanie produkt znajdzie się sam.</p><div style="margin-top:14px">${etyIn('Zrób zdjęcie etykiety')}${etyGal()}</div><div class="btns"><button class="btn sec2" data-a="scan">Skanuj ponownie</button><button class="btn sec2" data-a="newFood" data-k="1">Wpisz ręcznie</button></div>`);
+    et.kod=code;et.nm=nm;sheet('Nie znam tego kodu',`<p>${nm?`„${esc(nm)}” jest w bazie, ale bez wartości odżywczych.`:`Kodu ${esc(code)} nie ma w bazie.`} Zrób zdjęcie tabeli z etykiety, a przy następnym skanie produkt znajdzie się sam.</p><div style="margin-top:14px">${etyIn('Zrób zdjęcie etykiety')}${etyGal()}</div><div class="btns"><button class="btn sec2" data-a="scan">Skanuj ponownie</button><button class="btn sec2" data-a="newFood" data-k="1">Wpisz ręcznie</button></div>`);
   }catch(e){if(znow)await new Promise(ok=>setTimeout(ok,400));if($('#scst'))kodBezSieci(code,znow)}  
 }
 
-let POD=null;const podM=potem(()=>import('./podaj.js?v=1.66.0'),m=>{POD=m;dajU(m)}),zPod=f=>POD?f():void podM().then(f,()=>{}),podZ=t=>/#[Pp]=[^\s#]/.test(t);  
+let POD=null;const podM=potem(()=>import('./podaj.js?v=1.67.0'),m=>{POD=m;dajU(m)}),zPod=f=>POD?f():void podM().then(f,()=>{}),podZ=t=>/#[Pp]=[^\s#]/.test(t);  
 addEventListener('hashchange',()=>{if(podZ(location.hash))zPod(()=>POD.podStart())});
 const robione=w=>w.ex.filter(e=>e.sets.some(s=>s.done));
 const rutyny=()=>{const k=x=>x.d==null?9:(x.d+6)%7;return Object.values(S.routines).filter(x=>x.ex.length).sort((a,b)=>k(a)-k(b)||(a.o||0)-(b.o||0))};
@@ -3900,7 +3861,7 @@ function sedzOtw(ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz')||!w
   const gdzie=r=>{const w=active(),c=w&&curS(w),i=w?[w.ex.indexOf(e0),c?c[0]:-1,...w.ex.keys()].find(i=>i>=0&&sedzR(w.ex[i].name)===r&&w.ex[i].sets.some(s=>!s.done&&!byl.has(s))):undefined;return i===undefined?null:{i,e:w.ex[i],n:w.ex[i].sets.findIndex(s=>!s.done&&!byl.has(s))}};
   const kgs=s=>num(s.w)>0?kg(num(s.w))+'\u00a0kg':'',opis=g=>{if(!g)return'';const s=g.e.sets[g.n];return[g.e.name,`seria ${g.n+1} z ${g.e.sets.length}`,kgs(s),num(s.r)?`cel ${s.r}`:''].filter(Boolean).join(' · ')};
   const tekst=()=>{const{g,s,bez,n}=ost,co=`${g.e.name}: ${kgs(s)?kgs(s)+'\u00a0×\u00a0':''}${n}`;return!n?'Nic nie wpisane.':bez?`${co}. Brakuje ciężaru: wpisz go potem i odhacz serię.`:`${co}. Wpisane, seria ${g.n+1} z ${g.e.sets.length}.`};
-  calosc(()=>import('./sedzia.js?v=1.66.0')).then(m=>{sedzCz=0;m.sedzia({ac:actx,znam:lsGet('fit.sedz')==='1',naStart(){lsSet('fit.sedz','1')},
+  calosc(()=>import('./sedzia.js?v=1.67.0')).then(m=>{sedzCz=0;m.sedzia({ac:actx,znam:lsGet('fit.sedz')==='1',naStart(){lsSet('fit.sedz','1')},
     ruchy:[...new Set(w0.ex.map(e=>sedzR(e.name)).filter(Boolean))],celDla:r=>opis(gdzie(r)),teraz(){const w=active(),c=w&&curS(w),e=w&&w.ex.includes(e0)&&e0.sets.some(s=>!s.done)?e0:c&&w.ex[c[0]];return e?sedzR(e.name):null},
     naSerie(n,k){ost=null;const g=gdzie(k.ruch);if(!g)return{tekst:'Wszystkie serie tego ćwiczenia są już zrobione, więc nic nie wpisuję.'};
       const s=g.e.sets[g.n],r0=s.r,bez=noKg(g.e.name,s.w);s.r=String(n);
@@ -3947,7 +3908,7 @@ const nbStart=id=>id==='wt'?wRef()||75:id==='obh'?SRWZ[ob&&ob.sex||'X']:id==='ob
 const nbx=(id,v,lab,unit,w,ph)=>`<div class="nb"><button class="ib" data-a="nstep" data-t="${id}" data-n="-1" data-rep="1" aria-label="${lab}: mniej">${IC.mi}</button><span class="nbv" style="--w:${w}ch"><input id="${id}" inputmode="${NB[id].dec?'decimal':'numeric'}" autocomplete="off" value="${esc(v)}"${ph?` placeholder="${ph}"`:''}${id==='wt'?' aria-label="Waga dziś w kg"':id==='sk'?' aria-label="Cel w kcal dziennie"':id==='pod'?' aria-label="Moja porcja w procentach"':''}><i>${unit}</i>${pasN('nb',`data-t="${id}" data-l="${lab}" data-u="${unit}"`)}</span><button class="ib" data-a="nstep" data-t="${id}" data-n="1" data-rep="1" aria-label="${lab}: więcej">${IC.plus}</button></div>`;
 function celMT(){const t=$('#zpt');if(!t)return;const g=S.settings,k=r(num($('#sk').value)),ten=k===g.kcal,na=ten&&celStan().band,[a,b]=na||ten&&g.band||bandOf(k),pr=g.pr&&r(num($('#sp').value))===g.p?g.pr:0;
   t.innerHTML=k>=800?`<p class="cap">${k<1200?KLOW:(na?`Na początek dobrze jest między ${a} a ${b}.`:`W celu od ${a} do ${b} kcal.`)+(pr?` Białko ${pr[0]}–${pr[1]} g.`:'')}</p>`:''}
-function nbSync(el){brud=1;const id=el.id;if(id==='sk'||id==='sp')celMT();if(id==='g')pv();if(id==='pod')POD.podPv();if(id==='eg'||ETY.some(q=>q[0]===id))etyUpd(id);if(id==='cdist')document.querySelectorAll('[data-a=cdSet]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===num(el.value))));
+function nbSync(el){brud=1;const id=el.id;if(id==='sk'||id==='sp')celMT();if(id==='g')pv();if(id==='pod')POD.podPv();if(/^e[gkpfc]$/.test(id))ET.etyUpd(id);if(id==='cdist')document.querySelectorAll('[data-a=cdSet]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===num(el.value))));
   if(ob&&(id==='obw'||id==='obh'))calcUpd();if(ob&&id==='sk'){ob.own=num(el.value)>0;calcUpd()}}
 const pasH=()=>lsGet('fit.zpr')||lsGet('fit.pas')==='9'?'':'<p class="cap zpr">Przesuń liczbę palcem w bok albo stuknij i wpisz.</p>',pasZn=()=>{lsSet('fit.zpr','1');document.querySelectorAll('.zpr').forEach(e=>e.remove())};  
 const cLast=()=>{const w=cardios().filter(w=>w.name===ctype&&w.m>0).sort((a,b)=>b.start-a.start)[0];return w?ctype==='Basen'?r(w.m):r1(w.m/1000):0};
@@ -3984,26 +3945,14 @@ const wBox=(tw,lw)=>`<div class="wst">${nbx('wt',tw?d1(tw):lw?d1(lw):'',wNaz(),'
 const chip=(k,v,t)=>`<button data-a="obSet" data-k="${k}" data-v="${v}" aria-pressed="${String(ob[k])===String(v)}"${/[a-ząćęłńóśźż]/i.test(t)?'':` aria-label="${t} lat"`}>${t}</button>`;
 const A={
   skan(d){const k=d&&d.k||(parItem||swapItem?'kod':lsGet('fit.skan')||'kod');if(k==='kod')return A.scan();
-    if(k==='etykieta'){newCode='';newName='';return sheet('Skanuj',skanTab(k)+etyIn('Zrób zdjęcie etykiety')+etyGal()+`<p class="cap" style="padding-left:0">${lsGet('fit.ocr')?'Ostatnio czytanie zdjęcia zostało przerwane. Jeśli to się powtórzy, wpisz liczby ręcznie. ':''}${etyRada} Zdjęcie zostaje w telefonie.<span id="prm"></span></p><button class="btn sec2 wide" data-a="newFood" data-k="1">Wpisz ręcznie</button>`),pobranie()}
-    lsSet('fit.skan',k);loadDB();const n=par?par.L.length:0;
+    if(k==='etykieta'){et.kod=et.nm='';return sheet('Skanuj',skanTab(k)+etyIn('Zrób zdjęcie etykiety')+etyGal()+`<p class="cap" style="padding-left:0">${lsGet('fit.ocr')?'Ostatnio czytanie zdjęcia zostało przerwane. Jeśli to się powtórzy, wpisz liczby ręcznie. ':''}${etyRada} Zdjęcie zostaje w telefonie.<span id="prm"></span></p><button class="btn sec2 wide" data-a="newFood" data-k="1">Wpisz ręcznie</button>`),pobranie()}
+    lsSet('fit.skan',k);loadDB();const n=pg.par?pg.par.L.length:0;
     sheet('Skanuj',`${skanTab('paragon')}${n?`<button class="btn wide" style="margin-bottom:10px" data-a="parBack">Wróć do sprawdzania (${n})</button>`:''}<div id="prl"><label class="btn wide" for="prf" data-a="parFoto" style="margin:0 0 8px;font-size:17px;cursor:pointer">Zrób albo wybierz zdjęcie</label></div><input id="prf" type="file" accept="image/*" hidden><div id="prw"><button class="btn sec2 wide" data-a="parPaste">Wklej tekst z paragonu</button></div><div id="prbox"></div><div class="pfo" id="prf2" hidden></div><p class="cap" id="prst" role="status" style="padding-left:0">${lsGet('fit.ocr')?'Ostatnio czytanie zdjęcia zostało przerwane. Jeśli to się powtórzy, wklej tekst z paragonu.':''}</p><p class="cap" style="padding-left:0">Paragon albo zrzut ekranu zamówienia. Zdjęcie zostaje w telefonie.<span id="prm"></span></p><details class="cap" style="padding-left:0"><summary>Jak skopiować tekst ze zdjęcia</summary>Otwórz zdjęcie paragonu w Zdjęciach, przytrzymaj palec na tekście, zaznacz całość i stuknij Kopiuj. Potem wróć tu i wklej.</details>`);
-    pobranie()},
+    pobranie();zPar(()=>{})},  
+  parBack(){zPar(()=>A.parBack())},parPaste(){zPar(()=>A.parPaste())},  
   parFoto(){aparat().then(()=>przygotuj()).catch(()=>{})},  
-  parBack(){if(par)parShow(0)},
-  async parPaste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}
-    if(!$('#prbox'))return;if(t&&await parRead(t))return;
-    $('#prbox').innerHTML=`<label for="prt">Wklej tutaj tekst z paragonu</label><textarea id="prt"></textarea><button class="btn wide" style="margin-top:8px" data-a="parGo">Czytaj</button>`;
-    $('#prst').textContent=t?'W skopiowanym tekście nie widzę produktów.':'';pisz($('#prt'))},
-  async parGo(){const t=$('#prt').value.trim();if(!t)return toast('Najpierw wklej tekst');if(!await parRead(t)&&$('#prst'))$('#prst').textContent='Nie widzę tu nazw produktów. Zaznacz na zdjęciu cały paragon i skopiuj jeszcze raz.'},
-  parOpen(d){const i=+d.i,o=par.open;par.open=o===i?-1:i;if(o>=0&&o!==i)parDraw(o);parDraw(i);gone()},
-  parSet(d){const l=par.L[+d.i];const bylo=parZost();l.c=+d.j;l.ruszone=1;drg();parDraw(+d.i);const el=$('#pr'+d.i);el.classList.add('teraz');
-    if(bylo&&!parZost()){const b=$('#parok');b.classList.remove('bum');b.offsetWidth;b.classList.add('bum')}},
-  parFind(d){const i=+d.i;par.y=$('#sheet').scrollTop;const n=par.L[i].n;A.add({m:addMeal});parItem={i};$('#sheet .top h2').textContent='Z paragonu: '+n;$('#sheet [data-a=newFood]').insertAdjacentHTML('afterend','<button data-a="parBack2">Wróć do paragonu</button>');onlyKod();flist();pisz($('#q'))},
-  parBack2(){parItem=null;parShow(par&&par.y||0)},
-  parPom(){par.pom=!par.pom;parShow();gone()},
-  async parAdd(){const was=par;if(!was||!parIle())return;try{await aparat()}catch(e){return}  
-    if(par!==was)return;const b={...S.bought},m={...S.par},n=dodajKupione(par.L,par.d);persist();par=null;drg();A.add({m:addMeal});wpadaj($('#fl .card'),'.row');
-    toast('Dodano do kupionych: '+pl(n,'produkt','produkty','produktów'),()=>{S.bought=b;S.par=m;persist();par=was;parShow(0)})},
+  parFind(d){const i=+d.i;pg.par.y=$('#sheet').scrollTop;const n=pg.par.L[i].n;A.add({m:addMeal});parItem={i};$('#sheet .top h2').textContent='Z paragonu: '+n;$('#sheet [data-a=newFood]').insertAdjacentHTML('afterend','<button data-a="parBack2">Wróć do paragonu</button>');onlyKod();flist();pisz($('#q'))},
+  parBack2(){parItem=null;zPar(()=>PG.parShow(pg.par&&pg.par.y||0))},  
   kupAll(){kupAll=1;flist()},
   kupDel(){const k=kid(pick.f.name),x=S.bought[k];if(!x)return;S.bought[k]={...x,off:1};put('bought',k);A.add({m:addMeal});toast('Usunięto z kupionych: '+x.name,()=>{S.bought[k]=x;put('bought',k);if($('#fl'))flist()})},
   dkSel(d,el){if(dwaZ(d.k))return;const x=($('.plb')||{}).scrollLeft||0,z=el.getAttribute('aria-pressed')==='true';if(d.k==='waga')lsSet('fit.wagZ',z?today():'');
@@ -4015,7 +3964,7 @@ const A={
   day(d){dkS=dkS&&null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()},  
   close(d,el){if(el&&el.closest('.top')){if(doEW())return;if($('#tzq')){const N=tzN,t=tzT,ts0=S.settings.kuchT;tzT='';tzN=null;TZ&&TZ.czysc();if(N){S.settings.kuchT=N.ts;put('settings','main');close();return toast('Pominięty trening z notatek',()=>{S.settings.kuchT=ts0||'';put('settings','main');A.tzMow({...N,t})})}}if($('#sheet.mow'))mowP.t=''}zamkn()},  
   today(){dkS=null;cur=today();tab='dieta';render()},  
-  add(d,el){addMeal=+d.m;newCode='';swapItem=null;parItem=null;kupAll=0;oncand=[];if(kaKl!==kaK())KA=null;if(!d.keep){adl=[];oko=null}loadDB();rozgrzej();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj</button><button class="btn sec2" data-a="newFood">Własny produkt</button>${notO()?'<button class="btn sec2" data-a="kuchW">Podyktowane</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`,mpo());$('#q').addEventListener('paste',e=>{const t=(e.clipboardData?.getData('text/plain')||'').trim(),q=e.target,b=q.value.trim();if(!/\n/.test(t)||swapItem||parItem)return;  
+  add(d,el){addMeal=+d.m;et.kod='';swapItem=null;parItem=null;kupAll=0;oncand=[];if(kaKl!==kaK())KA=null;if(!d.keep){adl=[];oko=null}loadDB();rozgrzej();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj</button><button class="btn sec2" data-a="newFood">Własny produkt</button>${notO()?'<button class="btn sec2" data-a="kuchW">Podyktowane</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`,mpo());$('#q').addEventListener('paste',e=>{const t=(e.clipboardData?.getData('text/plain')||'').trim(),q=e.target,b=q.value.trim();if(!/\n/.test(t)||swapItem||parItem)return;  
       e.preventDefault();A.mow({m:addMeal,t:(b?b+'\n':'')+t})});flist();if(el&&!$('#fl .tpk')&&!cand.some(f=>f.cm||f.fav||f.src==='kupione'))pisz($('#q'))},  
   okoS(d){okoM=+d.m;aparat().then(()=>OKO.przygotuj()).catch(()=>{})},  
   mow(d){A.add({m:d.m});const q=$('#q'),t=document.createElement('textarea'),n=+lsGet('fit.mow')||0;t.id='q';t.className='mwq';t.rows=2;t.autocomplete='off';t.enterKeyHint='done';t.placeholder=przyk('q');t.setAttribute('aria-label','Powiedz, co było');
@@ -4107,20 +4056,8 @@ const A={
   zkOd(){const b=S.lista;zkZrob();zakShow(1);gone();toast('Lista ułożona od nowa',()=>{S.lista=b;zkPut();zakShow(1)})},
   swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
   swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Zamień: '+short(i.name);onlyKod()},
-  newFood(d){const q=$('#q');if(!(d&&d.k))newName=q&&!zd?q.value.trim().slice(0,90):'';  
-    if(newName)newName=newName[0].toUpperCase()+newName.slice(1);ety={wl:1,nm:newName,rec:{}};wlShow()},
-  wlEdit(d){const f=S.foods[d.id];if(!f)return;ety={wl:1,id:f.id,nm:f.name,rec:{kcal:r(f.kcal),p:f.p,f:f.f,c:f.c}};wlShow();wlPola()},
-  wlMak(){$('#wlr').hidden=false;wlLicz()},
-  etySet(d){$('#eg').value=nbFmt('eg',+d.g);etyUpd('eg')},
-  etyAdd(){if(ety.wl)for(const i of['#etn','#ek'])if(!$(i).value.trim()){if(document.activeElement===$(i))toast($('#eta').textContent);return pisz($(i))}
-    const v=k=>num($('#e'+k).value),kc=v('k'),p=v('p'),f=v('f'),c=v('c'),eg=$('#eg');
-    if(wrong([[$('#ek'),'kalorie na 100 g',LIM.k100],[$('#ef'),'tłuszcz na 100 g',100],[$('#ec'),'węglowodany na 100 g',100],[$('#ep'),'białko na 100 g',100],...(eg?[[eg,'porcja w gramach',LIM.g]]:[])]))return;
-    if(p+f+c>102)return toast('Białko, tłuszcz i węglowodany to razem najwyżej 100 g w 100 g produktu');if(eg&&num(eg.value)<=0)return toast('Podaj ilość w gramach');
-    const nm=$('#etn').value.trim();if(ety.id){const x=S.foods[ety.id];Object.assign(x,{u:Date.now(),name:nm,kcal:kc,p,f,c});ety=null;put('foods',x.id);return zKes(()=>portion({...x,own:1}))}
-    const id=uid(),g=eg?num(eg.value):etyPor(nm),x=S.foods[id]={id,u:Date.now(),name:nm||etyNazwa(),kcal:kc||p*4+c*4+f*9,p,f,c,g,...(newCode?{code:newCode}:{})};newCode=newName='';ety=null;put('foods',id);
-    if(!eg)return zKes(()=>portion({...x,own:1}));  
-    const dd=day(cur,1),k=cur,it=(addItems([{name:x.name,g,kcal:x.kcal*g/100,p:p*g/100,f:f*g/100,c:c*g/100}]),dd.items[dd.items.length-1]);adl=[it.id,...adl];render();drg();A.add({m:addMeal,keep:1});
-    toast('Dodano: '+x.name+', '+r(g)+' g',()=>{dd.items=dd.items.filter(i=>i!==it);put('days',k);delete S.foods[id];del('foods',id);render();if($('#fl')){KA=null;flist()}})},
+  newFood(d){const q=$('#q');if(!(d&&d.k))et.nm=q&&!zd?q.value.trim().slice(0,90):'';zEt(()=>ET.nowy())},  
+  wlEdit(d){zEt(()=>ET.popraw(d.id))},
   delFood(d){const f=S.foods[d.id];del('foods',d.id);close();toast('Usunięto produkt: '+f.name,()=>{S.foods[d.id]=f;put('foods',d.id)})},
   async online(){
     const q=poleQ(),box=$('#on'),il=ROZ?ileG(q):null,znow=/nie odpowiada/.test(box.textContent);if(q.length<2)return;onQ=q;
@@ -4136,7 +4073,7 @@ const A={
       if(znow)await new Promise(ok=>setTimeout(ok,400));  
       if($('#on')===box)box.innerHTML=`<div class="empty">${e&&e.status?'Baza online nie szuka teraz po nazwie. Zeskanuj kod albo dodaj własny produkt.':`Baza online ${znow?'dalej ':''}nie odpowiada. Sprawdź internet.`}</div>${e&&e.status?'<button class="btn wide" data-a="scan">Skanuj kod</button>':''}<button class="btn sec2 wide" data-a="online">Spróbuj ponownie</button>`}finally{clearTimeout(wolno)}
   },
-  scan(){newCode='';if(!parItem&&!swapItem)lsSet('fit.skan','kod');sheet('Skanuj',`${parItem||swapItem?'':skanTab('kod')}<div class="cam"><video id="cam" playsinline autoplay muted></video><i></i></div><p class="cap" id="scst" style="padding-left:0">Uruchamiam aparat</p><label for="code">Albo wpisz cyfry spod kodu</label><div style="display:flex;gap:8px"><input id="code" inputmode="numeric" autocomplete="off" placeholder="np. 5900512300108"><button class="btn" data-a="codeGo">Szukaj</button></div>${parItem||swapItem?'':podPosl()}`);startScan()},
+  scan(){et.kod='';if(!parItem&&!swapItem)lsSet('fit.skan','kod');sheet('Skanuj',`${parItem||swapItem?'':skanTab('kod')}<div class="cam"><video id="cam" playsinline autoplay muted></video><i></i></div><p class="cap" id="scst" style="padding-left:0">Uruchamiam aparat</p><label for="code">Albo wpisz cyfry spod kodu</label><div style="display:flex;gap:8px"><input id="code" inputmode="numeric" autocomplete="off" placeholder="np. 5900512300108"><button class="btn" data-a="codeGo">Szukaj</button></div>${parItem||swapItem?'':podPosl()}`);startScan()},
   kodZn(d){lookup(d.c,1)},
   codeGo(){const t=$('#code').value;if(podZ(t))return zPod(()=>POD.odbiorT(t));const c=t.replace(/\D/g,'');if(c.length<8||c.length>14)return toast('Kod ma od 8 do 14 cyfr');lookup(c)},
   podaj(){zPod(()=>POD.podaj())},podajJ(d){const k=cur;zPod(()=>POD.podajJ(k,+d.m))},podSkan(){zPod(()=>POD.podSkan())},  
@@ -4193,7 +4130,7 @@ const A={
     if(!s.done&&(badNum(s.w,LIM.kg)||badNum(s.r,LIM.r))){moveS(+d.e,+d.s);setBad(+d.e,+d.s);return}
     if(!s.done)prBierz(w,+d.e);  
     if(!s.done&&!(num(s.w)<=e.okw)){const mx=oddW(e.name,num(s.w),e.tw);if(mx)return askW(e,d,num(s.w),mx)}  
-    const pr=!s.done&&num(s.w)>0&&best(e.name,w.id)>0&&e1(num(s.w),num(s.r))>Math.max(best(e.name,w.id),...e.sets.filter(x=>x.done).map(x=>e1(num(x.w),num(x.r))),0)+.01;
+    const bs=!s.done&&num(s.w)>0?best(e.name,w.id):0,pr=bs>0&&e1(num(s.w),num(s.r))>Math.max(bs,...e.sets.filter(x=>x.done).map(x=>e1(num(x.w),num(x.r))),0)+.01;
     const po=!s.done&&!!odz&&odz.s===s&&Date.now()-odz.at<(odz.v===wyn(s)?2e4:6e4);if(s.done)odz={s,t:s.t,v:wyn(s),at:Date.now()};
     s.done=!s.done;gone();if(s.done)s.t=po&&odz.t||Date.now();else delete s.t;selS=s.done?nextS(w,+d.e):{x:e,s:+d.s};
     if(s.done&&selS&&selS.x===e&&nil(e.sets[selS.s].r))e.sets[selS.s].r=s.r;  
@@ -4337,7 +4274,7 @@ const A={
     sheet('Cel kalorii',`${grp('','goal',OBG)}${grp('Płeć, tylko do wzoru','sex',SEXL)}${grp('Wiek','age',WIEK)}${ma||ob.preg||d.s?`<div id="obpg"${ob.sex==='M'?' hidden':''}>${grp('Ciąża lub karmienie piersią','preg',[[0,'Nie'],[1,'Ciąża'],[2,'Karmię']])}</div>`:''}<div class="mr"><div class="mrr"><label for="obw">Waga</label>${nbx('obw',w?d1(w):'','Waga','kg',4.4,' ')}</div><div class="mrr" id="obhb" hidden><label for="obh">Wzrost</label>${nbx('obh',ob.h||'','Wzrost','cm',3.4,' ')}</div></div>${pasH()}<div id="obk">${nbx('sk','','Cel','kcal dziennie',4.6,'?')}</div><div id="obt"></div><div class="sbar"><button class="btn wide" data-a="calcSave" id="obz">Zapisz</button><button class="btn ghost wide" data-a="celM" id="obs">Wpisz własne kcal</button></div>`);
     calcUpd()},
   nstep(d){const c=NB[d.t],el=$('#'+d.t);if(!c||!el)return;let v=num(el.value);const n=+d.n,lo=n<0&&v>0?Math.min(c.min,v):c.min;  
-    const st=nbSt(c,v);if(!(v>0)&&!ETY.some(q=>q[0]===d.t))v=nbStart(d.t)+(d.t==='obw'||d.t==='obh'?n*c.st:0);else v=c.snap?(n>0?Math.floor(v/st+1e-9)*st+st:Math.ceil(v/st-1e-9)*st-st):r1(v+st*n);
+    const st=nbSt(c,v);if(!(v>0)&&!/^e[kpfc]$/.test(d.t))v=nbStart(d.t)+(d.t==='obw'||d.t==='obh'?n*c.st:0);else v=c.snap?(n>0?Math.floor(v/st+1e-9)*st+st:Math.ceil(v/st-1e-9)*st-st):r1(v+st*n);
     el.value=nbFmt(d.t,Math.min(c.max,Math.max(lo,v)));nbSync(el)},
   obSet(d){ob[d.k]=d.k==='preg'?+d.v:d.v;ob.own=0;if(d.k==='sex'){const pg=$('#obpg');if(pg)pg.hidden=d.v==='M';if(d.v==='M')ob.preg=0}
     document.querySelectorAll('#sheet [data-a=obSet]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(ob[b.dataset.k]))));calcUpd()},  
@@ -4359,7 +4296,7 @@ const A={
   upCheckNow(){upCheck(true)},
   wipeAsk(){sheet('Usunąć wszystkie dane?',`<p class="cap" style="padding-left:0">Z tego urządzenia zniknie cały dziennik, treningi, plany i ustawienia${NATIVE?', także kopie dzienne z folderu Kopie':''}. Tego nie da się cofnąć.</p><p class="cap" style="padding-left:0">Kopia zapasowa: ${S.backupAt?ago(S.backupAt):'jeszcze nie zrobiona'}.</p><div class="btns"><button class="btn sec2" data-a="backup">Zrób kopię</button><button class="btn" data-a="wipe">Usuń wszystko</button></div>`)},
   async wipe(){  
-    restEnd=0;restLen=0;par=null;try{wake(false)}catch(e){}
+    restEnd=0;restLen=0;pg.par=null;try{wake(false)}catch(e){}
     await wipeAll();  
     setS(blank());cur=today();tab='dieta';close();render();tick();toast('Wszystkie dane usunięte z tego urządzenia')},
   lic(){sheet('Teksty licencji',`<div class="card">${LICS.map(([t],i)=>`<button class="row" data-a="licShow" data-i="${i}"><div>${esc(t)}</div></button>`).join('')}</div>`)},
@@ -4466,7 +4403,7 @@ document.addEventListener('input',e=>{
   if(t.dataset.hn!=null)return hsWpis(t);
   if(t.id==='q'){if(t.rows)Object.assign(mowP,{t:t.value,at:Date.now(),n:ileW()});if(t.value)$('#toast').classList.remove('on');t.rows?mowTrwa():flist()}else if(t.id==='g')pv();  
   else if(t.closest('.zdg'))zdWpis(t);
-  else if(t.id==='etn'&&ety&&ety.wl)wlLicz('etn');
+  else if(t.id==='etn'&&et.w&&et.w.wl)ET.wlLicz('etn');
   else if(NB[t.id])nbSync(t,t);
   else if(t.id==='tzq')tzMowi();else if(t.dataset.tz){TZ.popraw(t.dataset.k,{[t.dataset.tz]:num(t.value)||0});tzRys(1)}  
   else if(t.id==='xn'){if(exCz&&t.value.trim())exCzU('');$('#xl').innerHTML=exList();$('#xb').hidden=!t.value.trim()}
@@ -4483,8 +4420,8 @@ document.addEventListener('change',e=>{if(e.target.id==='mpo')return mpZm(+e.tar
   else if(t.id==='imf'){const f=t.files&&t.files[0];$('#imn').textContent=f?f.name:'Wybierz plik z kopią'}
   else if(t.id==='hsf'){const f=t.files&&t.files[0];t.value='';if(f)f.arrayBuffer().then(hsPlik)}
   else if(t.id==='okf'){const f=t.files&&t.files[0];t.value='';if(f)okoFoto(f)}
-  else if(t.id==='etf'||t.id==='etg'){const f=t.files&&t.files[0];t.value='';if(f)etyFoto(f)}
-  else if(t.id==='prf'){const f=t.files&&t.files[0];t.value='';if(f)parPhoto(f)}
+  else if(t.id==='etf'||t.id==='etg'){const f=t.files&&t.files[0];t.value='';if(f)zEt(()=>ET.etyFoto(f))}
+  else if(t.id==='prf'){const f=t.files&&t.files[0];t.value='';if(f)zPar(()=>PG.parPhoto(f))}
 });
 document.addEventListener('paste',e=>{const q=e.target,t=q.id==='zkq'&&(e.clipboardData?.getData('text/plain')||'').trim();if(t&&/\n/.test(t)){e.preventDefault();q.value=[q.value.trim(),...naRzeczy(t)].filter(Boolean).join(', ')}});  
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){const mow=e.target.rows;if(mow)e.preventDefault();e.target.blur();if(!zd&&!mow)A.online()}else if(e.target.id==='code')A.codeGo();else if(e.target.id==='zkq')A.zkDop();else if(e.target.id==='tzq'||e.target.dataset.tz){e.preventDefault();e.target.blur()}else if(e.target.id==='kin')A.kcDod({},e.target);else if(e.target.closest('.zdg'))e.target.blur()});  
@@ -4548,20 +4485,20 @@ const sladStart=()=>sladyInit({sheet,close:()=>close(),render,toast,dzien:dzienN
 let brud=0;const wpisane=()=>{const g=$('#g'),t=$('#tzq');return $('#sheet [data-a=saveEW]')?PT.zmiana():!!(brud||t&&t.value.trim()||g&&g.value!==g.defaultValue)},
   doEW=()=>$('#xn')&&exDo==='ewWpis'&&(A.ewRys(),1);  
 const odsun=()=>{if(doEW())return;
-  const sh=$('#sheet'),n=wpisane()&&[...sh.childNodes],kl=sh.className,y=sh.scrollTop,st=[ety,swapItem,parItem],q=$('#q'),t=q&&$('#zdl')&&!$('#sheet.mow')&&!swapItem&&!parItem&&zd&&zd.length?q.value:'',m=addMeal,k=cur;zamkn();
+  const sh=$('#sheet'),n=wpisane()&&[...sh.childNodes],kl=sh.className,y=sh.scrollTop,st=[et.w,swapItem,parItem],q=$('#q'),t=q&&$('#zdl')&&!$('#sheet.mow')&&!swapItem&&!parItem&&zd&&zd.length?q.value:'',m=addMeal,k=cur;zamkn();
   if(t)toast('Posiłek nie jest zapisany',()=>{tab='dieta';cur=k;render();A.add({m});$('#q').value=t;flist()},'Wróć');
-  else if(n)toast('Zamknięte bez zapisu',()=>{if(cur!==k){cur=k;render()}[ety,swapItem,parItem]=st;sh.className=kl;sh.replaceChildren(...n);$('#shade').classList.add('on');spod(true);sh.scrollTop=y;brud=1;shut.t=performance.now()},'Wróć')};
+  else if(n)toast('Zamknięte bez zapisu',()=>{if(cur!==k){cur=k;render()}[et.w,swapItem,parItem]=st;sh.className=kl;sh.replaceChildren(...n);$('#shade').classList.add('on');spod(true);sh.scrollTop=y;brud=1;shut.t=performance.now()},'Wróć')};
 let szT=0,szO=0;const szkicT=()=>{if(!szT&&!szO)szT=setTimeout(()=>{szT=0;szkicZ()},500)};
 function szkicZ(){if(!booted)return;const e=$('#sheet :is(#q,textarea:is(#tzq,#zpt,#exn))'),t=e?e.value:'',n=$('#etn'),z=$('#sheet [data-a=exNoteSave]'),ew=$('#sheet [data-a=saveEW]')||$('#xn')&&exDo==='ewWpis',
-  x=ew?PT.zmiana()&&{r:'ew',w:PT.E}:parItem||$('#sheet.par')?{r:'par'}:swapItem?0:n&&ety&&ety.wl&&(brud||!ety.id&&n.value.trim())?{r:'wl',w:{wl:1,id:ety.id,nm:n.value,rec:ety.rec},k:newCode}
+  x=ew?PT.zmiana()&&{r:'ew',w:PT.E}:parItem||$('#sheet.par')?{r:'par'}:swapItem?0:n&&et.w&&et.w.wl&&(brud||!et.w.id&&n.value.trim())?{r:'wl',w:{wl:1,id:et.w.id,nm:n.value,rec:et.w.rec},k:et.kod}
     :t.trim()&&(e.id!=='exn'||t!==e.defaultValue)&&{r:e.id,t,mow:$('#sheet').className==='mow',n:e.id==='tzq'?tzN:null,s:trSel,e:z&&z.dataset.e};
-  if(x||par)lsSet('fit.szkic',JSON.stringify({...x,p:par,m:addMeal,d:cur,j:today(),at:Date.now()}));else if(lsGet('fit.szkic'))lsSet('fit.szkic','')}
+  if(x||pg.par)lsSet('fit.szkic',JSON.stringify({...x,p:pg.par,m:addMeal,d:cur,j:today(),at:Date.now()}));else if(lsGet('fit.szkic'))lsSet('fit.szkic','')}
 new MutationObserver(szkicT).observe($('#sheet'),{childList:true,subtree:true});document.addEventListener('input',()=>{szO=0;szkicT()});
 document.addEventListener('click',e=>{if(e.target.type==='file')szkicZ()},true);  
 const szkicW=()=>{const s=lsGet('fit.szkic');if(!s)return 0;lsSet('fit.szkic','');try{return szkicP(JSON.parse(s),s)}catch(e){console.error(e);close();return 0}},szkicP=(x,s)=>{if(!(Date.now()-x.at<864e5))return 0;
-  szO=1;par=x.p||null;const k=x.r,w=active();if(!k||k==='exn'&&!(w&&w.ex[x.e])||k==='ew'&&!S.workouts[x.w.id]||k==='q'&&x.j!==today()&&haslo(x.t,x.mow))return 0;
+  szO=1;pg.par=x.p||null;const k=x.r,w=active();if(!k||k==='exn'&&!(w&&w.ex[x.e])||k==='ew'&&!S.workouts[x.w.id]||k==='q'&&x.j!==today()&&haslo(x.t,x.mow))return 0;
   addMeal=x.m;if(/^(q|wl|par)$/.test(k)){tab='dieta';cur=x.d;zNocy=+(cur!==today())}else{tab='trening';trSel=x.s}render();  
-  if(k==='par')parShow(0);else if(k==='wl'){newCode=x.k;ety=x.w;wlShow();wlPola();if(['p','f','c'].some(f=>ety.rec[f]!=null))$('#wlr').hidden=false;brud=1}
+  if(k==='par')zPar(()=>PG.parShow(0));else if(k==='wl')zEt(()=>ET.wroc(x));
   else if(k==='ew')zPT(()=>{const w=S.workouts[x.w.id];PT.otworz(w,plW(w));PT.E.ex=x.w.ex;A.ewRys()});else if(k==='tzq')A.tzMow({...x.n,t:x.t});else if(k==='q'&&x.mow){Object.assign(mowP,{t:x.t,at:Date.now(),n:ileW()});A.mow({m:x.m,t:x.t})}
   else{k==='q'?A.add({m:x.m}):k==='zpt'?A.zpNew():A.exNote({e:x.e});const e=$('#'+k);e.value=x.t;if(k==='q')flist();else brud=1}
   if(document.activeElement)document.activeElement.blur();if(document.hidden)lsSet('fit.szkic',s);return 1};
@@ -4579,4 +4516,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tekst()});
 upStart();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))(window.szRazem&&window.caches?caches.open('dieta-trening-v2').then(c=>c.put('./razem',new Response('1'))):Promise.resolve()).catch(()=>{}).then(()=>navigator.serviceWorker.register('sw.js')).catch(()=>{});
 })();
-export{START,$31$ as $,$8BASE as BASE,$13BWX as BWX,$12CW as CW,$5DANIA as DANIA,$13EXLIB as EXLIB,$17HAN as HAN,$1LANG as LANG,$13MAIN as MAIN,$2MEALS as MEALS,$21MIESM as MIESM,$0MND as MND,$17N as N,$31Pole as Pole,S,$31TAU as TAU,$33TXT as TXT,$13WD as WD,$13WDL as WDL,$33WZOD as WZOD,$2adopt as adopt,$0ago as ago,$25beforeUpdate as beforeUpdate,$13best as best,$0bezNumerow as bezNumerow,$0bezSmieci as bezSmieci,$2blank as blank,$33bmrOf as bmrOf,$31calm as calm,$13cardios as cardios,$13cdist as cdist,$0d1 as d1,$2day as day,$33dayNo as dayNo,$25del as del,$13domyslny as domyslny,$0dshort as dshort,$0e1 as e1,$8favOn as favOn,$33fromProf as fromProf,$13goalTxt as goalTxt,$8grp as grp,$8grpAt as grpAt,$13hitT as hitT,$13jp as jp,$13kg as kg,$34kid as kid,$17ktore as ktore,$34kupLista as kupLista,$34kupione as kupione,$21label as label,$13lastSets as lastSets,$13ld as ld,$25lsGet as lsGet,$25lsSet as lsSet,$9miary as miary,$13mkEx as mkEx,$0monday as monday,$16naReke as naReke,$8names as names,$31napis as napis,$8near as near,$13nextT as nextT,$13noKg as noKg,$0num as num,$0nz as nz,$0nzCaly as nzCaly,$0nzWiele as nzWiele,$13oddW as oddW,$26pasN as pasN,$0pd as pd,$25persist as persist,$0pl as pl,$33plan as plan,$13plany as plany,$27porzadek as porzadek,$25put as put,$0r as r,$0r1 as r1,$13range as range,$8recents as recents,$9regula as regula,$33review as review,$0same as same,$2setS as setS,$0shift as shift,$8short as short,$11sily as sily,$13stepFor as stepFor,$25store as store,$34termin as termin,$13tg as tg,$13tgo as tgo,$0today as today,$2tot as tot,$2trwaD as trwaD,$9typG as typG,$8typoAlts as typoAlts,$0uid as uid,$8unitsOf as unitsOf,$8vocab as vocab,$1wJezyku as wJezyku,$13work as work,$2wsorted as wsorted,$0yr as yr,$11zDomyslem as zDomyslem,$11zNie as zNie,$0zPamiecia as zPamiecia,$33zwyczaj as zwyczaj};
+export{START,$30$ as $,$8BASE as BASE,$12BWX as BWX,$11CW as CW,$5DANIA as DANIA,$12EXLIB as EXLIB,$16HAN as HAN,$1LANG as LANG,$12MAIN as MAIN,$2MEALS as MEALS,$20MIESM as MIESM,$0MND as MND,$16N as N,$30Pole as Pole,S,$30TAU as TAU,$32TXT as TXT,$12WD as WD,$12WDL as WDL,$32WZOD as WZOD,$2adopt as adopt,$0ago as ago,$24beforeUpdate as beforeUpdate,$12best as best,$0bezNumerow as bezNumerow,$0bezSmieci as bezSmieci,$2blank as blank,$32bmrOf as bmrOf,$30calm as calm,$12cardios as cardios,$12cdist as cdist,$0d1 as d1,$2day as day,$32dayNo as dayNo,$24del as del,$12domyslny as domyslny,$25drgIn as drgIn,$0dshort as dshort,$0e1 as e1,$8favOn as favOn,$32fromProf as fromProf,$12goalTxt as goalTxt,$8grp as grp,$8grpAt as grpAt,$12hitT as hitT,$12jp as jp,$12kg as kg,$33kid as kid,$16ktore as ktore,$33kupLista as kupLista,$33kupione as kupione,$20label as label,$12lastSets as lastSets,$12ld as ld,$24lsGet as lsGet,$24lsSet as lsSet,$9miary as miary,$12mkEx as mkEx,$0monday as monday,$15naReke as naReke,$8names as names,$30napis as napis,$8near as near,$12nextT as nextT,$12noKg as noKg,$0num as num,$0nz as nz,$0nzCaly as nzCaly,$0nzWiele as nzWiele,$12oddW as oddW,$25pasN as pasN,$0pd as pd,$24persist as persist,$0pl as pl,$32plan as plan,$12plany as plany,$26porzadek as porzadek,$24put as put,$0r as r,$0r1 as r1,$12range as range,$8recents as recents,$9regula as regula,$32review as review,$0same as same,$2setS as setS,$0shift as shift,$8short as short,$10sily as sily,$12stepFor as stepFor,$24store as store,$33termin as termin,$12tg as tg,$12tgo as tgo,$0today as today,$2tot as tot,$2trwaD as trwaD,$9typG as typG,$8typoAlts as typoAlts,$0uid as uid,$8unitsOf as unitsOf,$8vocab as vocab,$1wJezyku as wJezyku,$12work as work,$2wsorted as wsorted,$0yr as yr,$10zDomyslem as zDomyslem,$10zNie as zNie,$0zPamiecia as zPamiecia,$32zwyczaj as zwyczaj};

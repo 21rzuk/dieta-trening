@@ -1,10 +1,10 @@
 /* Wbudowana lista produktów (BASE) i porcje domowe (UNITS), złożone z pięciu spisów. Sam rachunek na stałych tekstach: nic stąd nie zagląda do danych osoby ani do telefonu.
    Dlatego tools/start.mjs wykonuje ten plik raz, przy składaniu wydania, i wkłada do ui/start.js gotowy wynik. Składanie listy na telefonie przy każdym otwarciu kosztowało trzecią część całego liczenia. */
-import {nzWiele} from './util.js?v=1.66.0';
-import {PODST,JEDN} from './podstawowe.js?v=1.66.0';
-import {POLKA} from './z-polki.js?v=1.66.0';
-import {DANIA} from './dania.js?v=1.66.0';
-import {SWIAT} from './swiat.js?v=1.66.0';
+import {nzWiele} from './util.js?v=1.67.0';
+import {PODST,JEDN} from './podstawowe.js?v=1.67.0';
+import {POLKA} from './z-polki.js?v=1.67.0';
+import {DANIA} from './dania.js?v=1.67.0';
+import {SWIAT} from './swiat.js?v=1.67.0';
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
 Udko z kurczaka bez skóry|150|20|8|0|150

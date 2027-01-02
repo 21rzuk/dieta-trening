@@ -19,7 +19,7 @@ for(const l of fs.readFileSync(path.join(__dirname,'etykiety.txt'),'utf8').split
   if(!d){zle++;console.log(`     „${q}” → ${w.map(x=>x.brak?`[${x.txt}]`:x.name+' '+Math.round(x.g)).join(' + ')||'nic'}, a miało być: ${co}`)}else if(wsz)console.log('     '+l)}
 ok(n>200&&!zle,`zdania z nazwami z opakowań: ${n-zle} z ${n} dobrze`);
 const G=[['filet wędzony 50 g','filet wedzony',50],['50 g filetu','filetu',50],['sprite 0,5 l','sprite',500],['2 x 50 g mozzarella','mozzarella',100],['serek wiejski 200','serek wiejski',200],['mleko 3,2% 250 ml','mleko 3,2%',250],['ser 5 dag','ser',50],
-  ['mleko 3,2%'],['baton 20 g białka'],['mąka tortowa typ 450'],['mąka 500'],['ryż 100 g i kurczak 150 g'],['kurczak na 100 g'],['kawa 3w1'],['bułka 2'],['skyr']];
+  ['mleko 3,2%'],['baton 20 g białka'],['mąka tortowa typ 450'],['mąka 500'],['ryż 100 g i kurczak 150 g'],['kurczak na 100 g'],['kawa 3w1'],['bułka 2'],['skyr'],['kebab, razem 850'],['kebab razem jakieś 850'],['orzechy, w sumie 500'],['jajecznica, suma: 300'],['owsianka, cel 2000'],['kebab za 30']];
 const zG=G.filter(([q,t,g])=>{const x=ileG(q);return t?!x||x.t!==t||x.g!==g:x});ok(!zG.length,'ilość w tekście: '+(zG.length?JSON.stringify(zG.map(x=>[x[0],ileG(x[0])])):`${G.length} przypadków`));
 
 /* ---------- lista „Dodaj” ---------- */

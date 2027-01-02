@@ -1,7 +1,7 @@
 /* Rdzeń: stan danych S (dni, produkty, plany, treningi, ulubione, ustawienia) i proste odczyty. S zmienia się przez adopt albo setS;
    inne moduły dostają S jako żywe powiązanie, więc zawsze widzą aktualny stan. Bez DOM. */
-import {wJezyku} from './jezyk.js?v=1.66.0';
-import {dk,pd,shift,today} from './util.js?v=1.66.0';
+import {wJezyku} from './jezyk.js?v=1.67.0';
+import {dk,pd,shift,today} from './util.js?v=1.67.0';
 export const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski','Drugie śniadanie']; // numer stoi we wpisie (item.meal), więc nowe tylko na końcu; kolejność na ekranie daje kolej()
 export const DEF={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1};
 // Cele 0 = bez celu (od 1.17.0): nowa osoba bez profilu i bez własnego celu widzi tylko zjedzone kcal i białko.
@@ -46,5 +46,5 @@ export const kolej=k=>[0,4,1,2,3].filter(m=>m<4||S.settings.ds||day(k).items.som
 export const terazPos=(k,h)=>{const P=kolej(k).filter(m=>m!==3),je=m=>day(k).items.some(i=>i.meal===m),od=Math.max(1+P.map(je).lastIndexOf(true),P.indexOf(P.includes(4)?h<10?0:h<13?4:naKolacje(h)?2:1:h<11?0:naKolacje(h)?2:1));return P.slice(od)}; // posiłki, które jeszcze dziś przed kimś: po ostatnim wpisanym i nie wcześniejsze niż pora dnia
 export const tot=items=>items.reduce((a,i)=>(a.kcal+=i.kcal||0,a.p+=i.p||0,a.f+=i.f||0,a.c+=i.c||0,a),{kcal:0,p:0,f:0,c:0});
 export const wsorted=()=>Object.values(S.workouts).sort((a,b)=>b.start-a.start);
-export const active=()=>Object.values(S.workouts).find(w=>!w.end);
+export const active=()=>{for(const id in S.workouts)if(!S.workouts[id].end)return S.workouts[id]};
 export const lastSet=w=>Math.max(0,...w.ex.flatMap(e=>e.sets.filter(s=>s.done&&s.t).map(s=>s.t))); // godzina ostatniej odhaczonej serii

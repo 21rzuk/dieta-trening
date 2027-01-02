@@ -1,9 +1,9 @@
 /* PŁYTY: z historii treningów robi dyskografię. Bez DOM i bez losowości; z zewnątrz tylko lista ćwiczeń.
    Tytuł zależy tylko od tego treningu i wcześniejszych, więc nowa płyta nigdy nie zmienia tytułów starych. */
-import { raz, zPamiecia, MND as MIESD } from './util.js?v=1.66.0';
-import { jp } from './trening.js?v=1.66.0';
+import { raz, zPamiecia, MND as MIESD } from './util.js?v=1.67.0';
+import { jp } from './trening.js?v=1.67.0';
 
-import { CW } from './cwiczenia.js?v=1.66.0';
+import { CW } from './cwiczenia.js?v=1.67.0';
 
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0 };
 const nz = zPamiecia(s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' '), 2000);

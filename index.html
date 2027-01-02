@@ -6,8 +6,8 @@
 <script>/* Start aplikacji (docs/start.md). Kod rusza od razu, zanim przeglądarka przeczyta resztę strony, a wykonuje się po niej, jak zwykły <script type="module"> na końcu.
    Wyjątek: pierwsze otwarcie nowej wersji przez sw.js starszy niż 1.53.0. Tamten bierze stronę z sieci, a moduł poprzedniej wersji kasuje, gdy tylko dojdzie jego nowszy odpowiednik, więc zasięg urwany w połowie zostawiał telefon bez żadnego kompletu i Szlif się nie otwierał.
    Dlatego komplet poprzedniej idzie najpierw na bok, a gdy kod nowej nie dojdzie w 5 s, otwiera się poprzednia. Nową dociąga w tle sw.js. Gdy strona wczytała się obok sw.js (Safari nie zdążyło go obudzić), poprzedniej nie wolno wstawić: jej moduły poszłyby z sieci, a tam jest już nowy kod. tests/bez-sieci.js */
-{const S='ui/app.js?v=1.66.0',ja=S.split('=')[1];let by='';try{by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver')||''}catch(e){}
-const P='core/util core/state core/jezyk core/foods core/wbudowane core/podstawowe core/dania core/swiat core/z-polki core/miary core/zgadnij core/trening core/niezrobione core/cwiczenia core/nauka core/pierwszy core/rece core/miesnie core/nazwa-cw core/szukaj-cw ui/partie core/ostatnie ui/trening core/plyty ui/albumy ui/pas platform/store core/kopia core/zapis core/superseria ui/klocki ui/ruch ui/ruch-arkusz core/cele core/kupione core/zakupy core/stol core/piec core/moje-miary core/tluszcz core/napoje core/typowe ui/karta core/lodowka ui/stoper core/stoper ui/przesun'.split(' ').map(m=>m+'.js?v='+ja);
+{const S='ui/app.js?v=1.67.0',ja=S.split('=')[1];let by='';try{by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver')||''}catch(e){}
+const P='core/util core/state core/jezyk core/foods core/wbudowane core/podstawowe core/dania core/swiat core/z-polki core/miary core/trening core/niezrobione core/cwiczenia core/nauka core/pierwszy core/rece core/miesnie core/nazwa-cw core/szukaj-cw ui/partie core/ostatnie ui/trening ui/rysuj core/plyty ui/albumy ui/pas platform/store core/kopia core/zapis core/superseria ui/klocki ui/ruch ui/ruch-arkusz core/cele core/kupione core/zakupy core/stol core/piec core/moje-miary core/tluszcz core/napoje core/typowe ui/karta core/lodowka ui/stoper core/stoper ui/przesun'.split(' ').map(m=>m+'.js?v='+ja);
 /* Jeden plik startu (tools/start.mjs, docs/start.md): na serwerze i na 127.0.0.1 cały kod otwarcia idzie z ui/start.js, a mapa kieruje tam także moduły, o które proszą części wczytywane po stuknięciu. Na localhost, w podglądach i na iOS starszym niż 16.4 (nie zna mapy) idą osobne pliki. */
 const razem=/^127\.|\.github\.io$/.test(location.hostname)&&!!HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap'),G=razem?'ui/start.js?v='+ja:S;
 if(razem){const m=document.createElement('script');m.type='importmap';m.textContent=JSON.stringify({imports:Object.fromEntries([S,...P].map(u=>['./'+u,'./'+G]))});document.head.append(m);window.szRazem=[S,...P].map(u=>new URL(u,location.href).href);P.length=0}
@@ -70,7 +70,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 h1,h2,h3,p{margin:0}
 .num{font-family:Anton,"Barlow Condensed",Impact,sans-serif;font-weight:400;line-height:1;letter-spacing:.01em}
-main{max-width:560px;margin:0 auto;padding:0 0 calc(96px + var(--sb))}
+main{max-width:560px;margin:0 auto;padding:0 0 calc(96px + var(--sb))}#v{overflow-anchor:none} /* rysują się tylko zmienione miejsca, więc Chrome szukałby sobie punktu do trzymania i sam przewijał stronę; Safari tego nie robi */
 body.resting main,body.upd main{padding-bottom:calc(156px + var(--sb))} /* pasek przerwy nad nawigacją nie zasłania końca strony */
 .pad{padding:0 16px}
 /* górny pas: czarny, z rastrem jak na plakacie */

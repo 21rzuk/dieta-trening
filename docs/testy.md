@@ -173,7 +173,7 @@ Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięc
 
 `tests/start.js` pilnuje szybkiego startu ([start.md](start.md)): najwyżej 800 KB kodu przy otwarciu, rzadkie części dopiero po stuknięciu, pierwsze użycie każdej z nich bez internetu i komunikat, gdy części nie da się wczytać.
 
-`tests/start-plik.js` sprawdza `ui/start.js` ([start.md](start.md), „Jeden plik startu”): jest złożony z obecnych źródeł, na `127.0.0.1` otwarcie prosi tylko o niego, części po stuknięciu piszą do tego samego dziennika, także bez sieci, a na `localhost` i bez mapy importów idą osobne pliki. Ludzie mają wersję z jednego pliku, więc przed wydaniem wszystkie testy warto puścić też z `URL0=http://127.0.0.1:8123/`.
+`tests/start-plik.js` sprawdza `ui/start.js` ([start.md](start.md), „Jeden plik startu”): jest złożony z obecnych źródeł, na `127.0.0.1` otwarcie prosi tylko o niego, części po stuknięciu piszą do tego samego dziennika, także bez sieci, a na `localhost` i bez mapy importów idą osobne pliki. Gdy mapa zawiedzie, drugi dziennik nie powstaje. Ludzie mają wersję z jednego pliku, więc przed wydaniem wszystkie testy warto puścić też z `URL0=http://127.0.0.1:8123/`.
 
 `tests/pierwszy-raz.js` otwiera Szlif na pustym telefonie, na którym kod się spóźnia ([start.md](start.md)): powitanie widać od razu, przyciski dochodzą bez przeskoku, a lista części w `index.html` zgadza się z importami `ui/app.js`.
 

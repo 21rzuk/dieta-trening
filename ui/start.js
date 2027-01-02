@@ -45,6 +45,7 @@ const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski','Drugie śniadanie'];
 const DEF={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1};
 const KINDS=['days','foods','routines','workouts','favs','bought','par','lista'];
 const blank=()=>({settings:{...DEF},...Object.fromEntries(KINDS.map(k=>[k,{}])),savedAt:0});  
+if(globalThis.document&&globalThis.szDziennik)throw Error('drugi dziennik na stronie');globalThis.szDziennik=1;
 S=blank();
 const setS=v=>{S=v};  
 const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),isD=k=>/^\d{4}-\d\d-\d\d$/.test(k);

@@ -9,6 +9,8 @@ export const DEF={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1};
 // bought: „Kupione ostatnio” z paragonu (bez ilości), par: poprawki z ekranu sprawdzenia paragonu (core/paragon.js), lista: lista zakupów (core/zakupy.js)
 export const KINDS=['days','foods','routines','workouts','favs','bought','par','lista'];
 export const blank=()=>({settings:{...DEF},...Object.fromEntries(KINDS.map(k=>[k,{}])),savedAt:0}); // pusty stan
+// Dziennik na stronie jest jeden. Druga kopia tego modułu (gdyby mapa importów z index.html nie zadziałała) zapisywałaby swój stan na tamtym, więc część, która ją przyniosła, ma się nie wczytać. docs/start.md, „Jeden plik startu”
+if(globalThis.document&&globalThis.szDziennik)throw Error('drugi dziennik na stronie');globalThis.szDziennik=1;
 export let S=blank();
 export const setS=v=>{S=v}; // nowy stan (np. po „Usuń wszystkie dane”)
 // Niepełny wpis (kopia poprawiana ręcznie albo z innego programu) dostaje brakujące listy, nazwę i datę, a coś, co w ogóle nie jest wpisem, znika.

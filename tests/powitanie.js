@@ -25,7 +25,7 @@ const Y=new Date().getFullYear(),dk=n=>{const d=new Date();d.setDate(d.getDate()
 const seeded=async seed=>{const r=await mk();await r.ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);if(!localStorage.getItem('fit.zdr'))localStorage.setItem('fit.zdr','1')},JSON.stringify(seed));
   await r.p.goto((process.env.URL0||'http://localhost:8123/'));await r.p.waitForTimeout(800);return r};
 
-const wzor=(p,o,w)=>p.evaluate(([o,w])=>{const v=document.querySelector('script[type=module]').src.split('?v=')[1];return import('./core/cele.js?v='+v).then(m=>{const x=m.plan(m.fromProf(o,w,new Date().getFullYear()));return{...x,pocz:m.bandPocz(x.kcal,x.floor)}})},[o,w]);
+const wzor=(p,o,w)=>import('../core/cele.js').then(m=>{const x=m.plan(m.fromProf(o,w,new Date().getFullYear()));return{...x,pocz:m.bandPocz(x.kcal,x.floor)}});
 const wyb=(p,k,v)=>`#sheet [data-a=obSet][data-k=${k}][data-v="${v}"]`,tos=async p=>nbs(await p.locator('#toast').textContent());
 
 // 1. nowa osoba: powitanie bez pytań, od razu do pierwszego posiłku; potem cel na jednym ekranie

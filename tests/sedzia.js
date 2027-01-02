@@ -118,7 +118,7 @@ if(process.env.ZRZUTY)await p.screenshot({path:`${process.env.ZRZUTY}/sedzia-fil
 
 // bez internetu po pierwszym pobraniu
 {const q=await otworz(DANE(),{sw:1,prawdziwy:1}),{p,tap,czekaj}=q;await p.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:30000});ok(!await p.evaluate(async()=>{for(const k of await caches.keys())for(const r of await(await caches.open(k)).keys())if(/vendor\/poza/.test(r.url))return true;return false}),'sama aplikacja nie pobiera modelu');
-await q.trening();await q.wejdz();await tap('#sdz [data-s=ap]');ok(await czekaj('Cofnij się',40000),'pierwsze użycie');await p.waitForFunction(async()=>{const m=await import('./platform/poza.js?v='+document.querySelector('script[src*="ui/app.js"]').src.split('v=')[1]);return m.wPamieci()},null,{timeout:20000}).catch(()=>{});
+await q.trening();await q.wejdz();await tap('#sdz [data-s=ap]');ok(await czekaj('Cofnij się',40000),'pierwsze użycie');await p.waitForFunction(async()=>{const m=await import('./platform/poza.js?v='+document.querySelector('script[src*="ui/app.js"],script[src*="ui/start.js"]').src.split('v=')[1]);return m.wPamieci()},null,{timeout:20000}).catch(()=>{});
 await q.ctx.setOffline(true);await p.reload();await p.waitForSelector('#nav [aria-current=true]');await q.trening();await q.wejdz();ok(await czekaj('Cofnij się',40000),'bez internetu działa z pamięci telefonu');await q.ctx.close()}
 
 // po angielsku

@@ -1,17 +1,17 @@
 /* Własny produkt: liczby ze zdjęcia etykiety albo z samej nazwy. Wczytuje się w tle, gdy jest już baza, a najpóźniej po stuknięciu (zEt w ui/app.js), także bez internetu.
    Zdjęcie czyta ten sam czytnik co paragon, liczby na 100 g wybiera core/etykieta.js. Na ekranie obok wycinka z tabelą, w kolejności z etykiety, żeby porównać jednym spojrzeniem.
    et trzyma ui/app.js: et.w to otwarte okno, przy zdjęciu {o: wynik, im: wycinek zdjęcia, nm: wpisana nazwa}. */
-import {d1,dshort,num,r,today,uid} from '../core/util.js?v=1.67.0';
-import {MEALS,S} from '../core/state.js?v=1.67.0';
-import {BASE} from '../core/foods.js?v=1.67.0';
-import {regula} from '../core/miary.js?v=1.67.0';
-import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.67.0';
-import {lsSet,put} from '../platform/store.js?v=1.67.0';
-import {drgIn} from './pas.js?v=1.67.0';
-import {$} from './ruch.js?v=1.67.0';
-export const VER='1.67.0'; // porównuje ją ui/app.js (taSama)
+import {d1,dshort,num,r,today,uid} from '../core/util.js?v=1.68.0';
+import {MEALS,S} from '../core/state.js?v=1.68.0';
+import {BASE} from '../core/foods.js?v=1.68.0';
+import {regula} from '../core/miary.js?v=1.68.0';
+import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.68.0';
+import {lsSet,put} from '../platform/store.js?v=1.68.0';
+import {drgIn} from './pas.js?v=1.68.0';
+import {$} from './ruch.js?v=1.68.0';
+export const VER='1.68.0'; // porównuje ją ui/app.js (taSama)
 let LIM,baza,brakP,brudne,drg,esc,et,etyGal,etyIn,etyRada,gf,hm,loadDB,nbFmt,nbx,pisz,pobranie,porcja,posilek,sheet,toast,wlDodaj,wrong,zamiana,aparat,kawalki,kadr,gdzie,etykieta; // z ui/app.js i z ui/aparat.js
-export const init=u=>{({LIM,baza,brakP,brudne,drg,esc,et,etyGal,etyIn,etyRada,gf,hm,loadDB,nbFmt,nbx,pisz,pobranie,porcja,posilek,sheet,toast,wlDodaj,wrong,zamiana}=u);aparat=u.potem(()=>import('./aparat.js?v=1.67.0'),m=>{({kawalki,kadr,gdzie,etykieta}=m)})};
+export const init=u=>{({LIM,baza,brakP,brudne,drg,esc,et,etyGal,etyIn,etyRada,gf,hm,loadDB,nbFmt,nbx,pisz,pobranie,porcja,posilek,sheet,toast,wlDodaj,wrong,zamiana}=u);aparat=u.potem(()=>import('./aparat.js?v=1.68.0'),m=>{({kawalki,kadr,gdzie,etykieta}=m)})};
 const ETY=[['ek','Kalorie','kcal','kcal',4.6],['ef','Tłuszcz','g','f',3.6],['ec','Węglowodany','g','c',3.6],['ep','Białko','g','p',3.6]];
 export async function etyFoto(file){ // fit.ocr jak przy paragonie: zostaje, gdy aplikacja padnie w trakcie
   const nm=(($('#etn')||$('#fn')||{}).value||'').trim();sheet('Etykieta','<div class="pfo" id="etz"></div><p class="cap" id="ets" role="status" style="padding-left:0"></p><div id="etb"></div>');

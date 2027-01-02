@@ -7,7 +7,7 @@ const NOW=+new Date('2026-12-30T12:30:00'),LUDZIE=require('./tester/osoby.js')(N
 (async()=>{const b=await chromium.launch({executablePath:fs.existsSync(CHROME)?CHROME:undefined,args:['--no-sandbox']}),errs=[],L=[];
 const proba=(nazwa,kto,rob,pam={})=>L.push(async()=>{const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block',timezoneId:'Europe/Warsaw'});
   await c.addInitScript(([s,pam])=>{if(s){localStorage['fit.zdr']='1';localStorage['fit.nowe']='999';if(!localStorage['fit.v1'])localStorage['fit.v1']=s}for(const k in pam)if(!localStorage[k])localStorage[k]=pam[k]},[kto?JSON.stringify({...LUDZIE.find(x=>x.id===kto).stan,savedAt:NOW}):'',pam]);
-  await c.route(u=>u.hostname!=='localhost',r=>r.abort());const p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push(nazwa+': '+e.message));await p.clock.install({time:NOW});
+  await c.route(u=>!/^(localhost|127\.)/.test(u.hostname),r=>r.abort());const p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push(nazwa+': '+e.message));await p.clock.install({time:NOW});
   const x={p,c,czekaj:async s=>{for(let i=0;i<150;i++){await p.clock.runFor(100);if(await p.locator(s+':visible').count())return p.clock.runFor(600);await new Promise(r=>setTimeout(r,40))}throw Error('nie ma '+s)},
     tap:async(s,po)=>{await p.locator(s+':visible').first().tap();if(po)await x.czekaj(po);else await p.clock.runFor(900)},
     pisz:async(t,po)=>{await p.fill('#q',t);await x.czekaj(po)},

@@ -1,8 +1,8 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu). Bez DOM. */
-import {dshort,mala,num,nz,pd,r,r1,raz,same,shift,today,zPamiecia} from './util.js?v=1.67.0';
-import {S} from './state.js?v=1.67.0';
-import {BASE,UNITS} from './wbudowane.js?v=1.67.0';
+import {dshort,mala,num,nz,pd,r,r1,raz,same,shift,today,zPamiecia} from './util.js?v=1.68.0';
+import {S} from './state.js?v=1.68.0';
+import {BASE,UNITS} from './wbudowane.js?v=1.68.0';
 export {BASE,UNITS};
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const unitsOf=name=>UNITS.get(nz(name))||[];

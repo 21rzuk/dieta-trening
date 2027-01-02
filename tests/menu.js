@@ -3,7 +3,7 @@ let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',URL0=process.env.URL0||'http://localhost:8123/',arg=process.argv[2]||'light';let fails=0;const ok=(c,t)=>{console.log((c?'ok   ':'FAIL ')+t);if(!c)fails++};
 (async()=>{const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[],c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block'});
 await c.addInitScript(()=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.nowe','999');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',JSON.stringify({settings:{setup:1,kcal:2500,p:150},days:{},foods:{},favs:{},workouts:{},routines:{},bought:{}}))});
-await c.route(u=>u.hostname!=='localhost',r=>r.abort());const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(2026,10,18,20,0)});await p.goto(URL0);await p.waitForSelector('#nav [aria-current]');await p.clock.runFor(2500);
+await c.route(u=>!/^(localhost|127\.)/.test(u.hostname),r=>r.abort());const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(2026,10,18,20,0)});await p.goto(URL0);await p.waitForSelector('#nav [aria-current]');await p.clock.runFor(2500);
 await p.locator('[data-a=mow]').tap();await p.clock.runFor(700);
 ok(await p.evaluate(()=>document.activeElement.id==='q'&&document.activeElement.tagName==='TEXTAREA'),'„Powiedz” otwiera pole z kursorem, więc klawiatura z mikrofonem jest od razu');
 ok(await p.locator('.mwh').count()===1,'pierwszy raz mówi, gdzie jest mikrofon');

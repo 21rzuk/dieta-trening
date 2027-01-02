@@ -449,3 +449,6 @@ papryka faszerowana mięsem i kuskusem|papryka faszerowana=300
 zupa moja ukochana kwaśnica|kwasnica=350
 do tego zupa, pyszny żurek|zurek z kielbasa i jajkiem=400
 zupa i żurek|zupa pomidorowa=400;zurek z kielbasa i jajkiem=400
+# o innej porze to druga porcja, a nie to samo danie wspomniane jeszcze raz (2 sty)
+pizza. wieczorem pizza|pizza=300;pizza=300
+rosół z makaronem. Wieczorem znów zupa|rosol z makaronem=400;zupa pomidorowa=400

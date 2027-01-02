@@ -1,6 +1,6 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,badNum,czyste,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid} from '../core/util.js?v=1.66.0';
+import {ago,badNum,czyste,d1,dlabel,dlugo,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid} from '../core/util.js?v=1.66.0';
 import {MEALS,S,active,blank,day,fixS,kolej,lastSet,setS,tot,trwaD,wsorted} from '../core/state.js?v=1.66.0';
 import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,offFood,prepFor,prepLine,recents,short,unitsOf} from '../core/foods.js?v=1.66.0';
 import {naRaz,regula,typG} from '../core/miary.js?v=1.66.0';
@@ -40,7 +40,7 @@ import {NATIVE,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,w
    Kto sięga po taką nazwę w nowym miejscu, zaczyna od rozum().then(…), aparat(), ustU() albo zKes(…). Bez internetu działa tak samo: wszystkie pliki trzyma sw.js. */
 const taSama=m=>{if(m.VER!==VER)throw Error('część z wersji '+m.VER);return m}; // na serwerze może już leżeć nowsza: dwóch wersji nie wolno mieszać, bo każda miałaby własne dane
 // Zanim sw.js ma wszystkie pliki (pierwsze otwarcie), część najpierw się pobiera razem z plikami, których potrzebuje, a dopiero potem wczytuje. Gdy import urwie się na takim pliku, Safari pamięta to aż do zamknięcia Szlifu i każda następna próba od razu zawodzi (Chrome pyta jeszcze raz)
-const MAM=new Set(performance.getEntriesByType('resource').map(e=>e.name)); // to, co przyszło ze startem; puste tylko w testach z udawanym zegarem, wtedy od razu import
+const MAM=new Set([...performance.getEntriesByType('resource').map(e=>e.name),...(window.szRazem||[])]); // to, co przyszło ze startem; puste tylko w testach z udawanym zegarem, wtedy od razu import
 const pobierz=async(u,byl)=>{if(byl.has(u))return;byl.add(u);const q=await fetch(u,{signal:naCzas(6e4)});if(!q.ok)throw Error(u+' '+q.status);await Promise.all([...(await q.text()).matchAll(/from\s*'(\.[^']+)'/g)].map(m=>pobierz(new URL(m[1],u).href,byl)));MAM.add(u)};
 const calosc=f=>NATIVE||!MAM.size||navigator.serviceWorker&&navigator.serviceWorker.controller?f():pobierz(new URL(String(f).match(/'([^']+)'/)[1],import.meta.url).href,new Set(MAM)).then(f);
 const potem=(plik,wez)=>{let p=null;const ja=()=>{if(p)return p;const wolno=setTimeout(()=>toast('Wolna sieć, jeszcze wczytuję'),4000);return p=calosc(plik).then(m=>wez(taSama(m))).finally(()=>clearTimeout(wolno)).catch(e=>{p=null;if(up.v)toast('Jest nowa wersja. Odśwież i spróbuj jeszcze raz',upGo,'Odśwież');else toast('Nie wczytała się część Szlifu. Sprawdź internet',()=>ja().then(()=>$('#fl')?flist():zpRusz&&$('#zpt')?zpRusz():toast('Już jest, stuknij jeszcze raz'),()=>{}),'Spróbuj ponownie');throw e})};return ja};
@@ -173,7 +173,7 @@ const close=()=>{if($('#shade').classList.contains('on'))gone();zNocy=0;stopScan
 
 /* ---------- widoki ---------- */
 // Stuknięcie daty otwiera Kalendarz; w innym dniu obok stoi „Dziś”.
-function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="kal" aria-label="${esc(dlabel(cur))}, ${pd(cur).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})}: kalendarz">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Dziś</button>'}${zeb()}</div>`}
+function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="kal" aria-label="${esc(dlabel(cur))}, ${dlugo(cur)}: kalendarz">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Dziś</button>'}${zeb()}</div>`}
 const gf=g=>String(g<10?r1(g):r(g)).replace('.',','),gst=g=>g<=20?1:g<=60?5:10, // krok gramów: orzechy i oliwa drobniej, mięso i ryż po 10
   gsl=g=>[100,50,25,10,5,2,1].find(x=>x<=g/4)||1; // na liście dnia grubiej: najwyżej ćwierć porcji, zawsze okrągło. Ze 180 na 275 g to 4 skoki zamiast 10, a dokładne gramy są pod stuknięciem
 const itm=id=>day(cur).items.find(i=>i.id===id);
@@ -1873,4 +1873,4 @@ if(prevV!==VER)lsSet('fit.verpl',VER);
   if(prevV!==VER&&S.savedAt&&!arkOn()&&!$('#toast').classList.contains('on')){if(nwIl()&&zaczD().nowe!==today()){zaczZ('nowe');toast('Masz teraz Szlif '+VER,()=>A.nowe({}),'Co nowego')}else toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')}},()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tekst()});
 upStart();
-if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))(window.szRazem&&window.caches?caches.open('dieta-trening-v2').then(c=>c.put('./razem',new Response('1'))):Promise.resolve()).catch(()=>{}).then(()=>navigator.serviceWorker.register('sw.js')).catch(()=>{}); // „razem”: ten telefon otwiera Szlif z ui/start.js, więc sw.js nie pobiera drugi raz modułów, z których ten plik powstał

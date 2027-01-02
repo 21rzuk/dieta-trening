@@ -1,6 +1,6 @@
 /* Rdzeń: trening. Biblioteka ćwiczeń, gotowe plany, silnik progresu (sessions, adv, nextT, plan12), rozgrzewka i krążki,
    cardio, regularność. Bez DOM. Testy: tests/progres.js. */
-import {badNum,d1,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.66.0';
+import {badNum,d1,dlugo,dshort,e1,monday,num,nz,pd,pl,r,same,shift,today} from './util.js?v=1.66.0';
 import {S,day,wsorted} from './state.js?v=1.66.0';
 import {sily} from './niezrobione.js?v=1.66.0';
 import {CW} from './cwiczenia.js?v=1.66.0';
@@ -281,8 +281,8 @@ export function regular(go){ // go: strzałka; kafel z liczbami otwiera arkusz �
   const to=trainOnly(),has=m=>[...ws,...cs].some(w=>w.date>=m&&w.date<shift(m,7));
   if(to){let m=mon;n=0;if(!has(m))m=shift(m,-7);while(has(m)){n++;m=shift(m,-7)}} // bieżący tydzień bez treningu nie przerywa serii
   const wk=ws.filter(w=>w.date>=mon&&w.date<=t).length,plan=Object.values(S.routines).filter(x=>x.d!=null).length;
-  const cells=[...Array(28)].map((_,i)=>{const k=shift(start,i),f=day(k).items.length>0,w=ws.some(x=>x.date===k),c=!w&&cs.some(x=>x.date===k);return`<button data-a="idz" data-k="${k}"${k>t&&!f?' disabled':''} class="${[k>t&&!f?'x':'',f?'f':'',w?'w':'',c?'c':'',k===t?'t':''].filter(Boolean).join(' ')}" aria-label="${dshort(k)}${f?', jedzenie':''}${w?', trening':c?', cardio':''}">${pd(k).getDate()}</button>`}).join('');
+  const cells=[...Array(28)].map((_,i)=>{const k=shift(start,i),f=day(k).items.length>0,w=ws.some(x=>x.date===k),c=!w&&cs.some(x=>x.date===k);return`<button data-a="idz" data-k="${k}"${k>t&&!f?' disabled':''} class="${[k>t&&!f?'x':'',f?'f':'',w?'w':'',c?'c':'',k===t?'t':''].filter(Boolean).join(' ')}" aria-label="${dlugo(k)}${f?', jedzenie':''}${w?', trening':c?', cardio':''}">${pd(k).getDate()}</button>`}).join('');
   const ser=n?[n,to?pl(n,'tydzień','tygodnie','tygodni').replace(/^\d+\s/,'')+' z rzędu z treningiem':(n===1?'dzień':'dni')+' wpisów z rzędu']:0, // po przerwie bez wielkiego zera: sama druga liczba, a gdy i ona jest zerem, sam napis
-    tr=n||wk||cw.length?[wk+(plan?' / '+plan:''),'treningi w tym tygodniu'+(cw.length?', i '+cw.length+'\u00a0×\u00a0'+(cw.every(x=>x.name==='Basen')?'basen':'cardio'):'')]:0,K=[ser,tr].filter(Boolean);
+    tr=n||wk||cw.length?[wk+(plan?' / '+plan:''),(plan?plan===1?'treningu':'treningów':pl(wk,'trening','treningi','treningów').replace(/^\d+\s/,''))+' w tym tygodniu'+(cw.length?', i '+cw.length+'\u00a0×\u00a0'+(cw.every(x=>x.name==='Basen')?'basen':'cardio'):'')]:0,K=[ser,tr].filter(Boolean);
   return`<div class="sec"><div class="sh"><h2>Regularność</h2></div><div class="card"><button class="stat" data-a="tydz" aria-label="Podsumowanie tygodnia${K.map(([a,b])=>'. '+(a+'').replace('/','z')+' '+b).join('')}">${go}${K.map(([a,b])=>`<div><b class="num">${a}</b><span>${b}</span></div>`).join('')||'<span style="margin:3px 0;grid-column:1/3">Podsumowanie tygodnia</span>'}</button><div class="cal">${['Pn','Wt','Śr','Cz','Pt','So','Nd'].map(x=>`<span>${x}</span>`).join('')}${cells}</div><div class="cap">${to?'Gruba obwódka to trening, przerywana to basen albo cardio.':'Pełny: jedzenie. Gruba obwódka: trening. Przerywana: cardio.'}</div></div></div>`;
 }

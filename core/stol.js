@@ -3,7 +3,7 @@
    Potrawa jest zwykłym wpisem w dzienniku (ten sam posiłek i ta sama nazwa), więc stół czyta się z dziennika i nie ma osobnego zapisu.
    days[k].stol = nazwa stołu, gdy coś z niego wpisano. S.settings.stol[k] = 1: „Pomiń” przy tym dniu.
    prawda(): skok wagi po takim dniu przeliczony na to, ile trzeba by zjeść, żeby był tłuszczem. Bez DOM. Test: tests/stol.js. */
-import {nz,pd,r1,shift} from './util.js?v=1.66.0';
+import {nz,pd,r1,raz,shift} from './util.js?v=1.66.0';
 import {S,tot} from './state.js?v=1.66.0';
 import {BASE} from './foods.js?v=1.66.0';
 
@@ -89,8 +89,7 @@ Wino wytrawne|Wino|150|lam|1|.5|kieliszek|a
 Grzane wino|Grzaniec|200|szk|1|.5|szklanka|a
 Wódka||50|kie|2|1|kieliszek|a
 Piwo jasne|Piwo|500|but|1|.5|szklanka|a`;
-const POT=new Map,WAR=new Map(BASE.map(f=>[f.name,f]));
-for(const l of P.split('\n')){const[n,k,g,u,t,st,ic,fl]=l.split('|'),f=WAR.get(n);if(f)POT.set(k||n,{n,k:k||n,g:+g,u,t:+t,st:+st,ic,a:fl==='a',s:fl==='s',kcal:f.kcal,p:f.p,f:f.f,c:f.c})}
+const POT=raz(()=>{const POT=new Map,WAR=new Map(BASE.map(f=>[f.name,f]));for(const l of P.split('\n')){const[n,k,g,u,t,st,ic,fl]=l.split('|'),f=WAR.get(n);if(f)POT.set(k||n,{n,k:k||n,g:+g,u,t:+t,st:+st,ic,a:fl==='a',s:fl==='s',kcal:f.kcal,p:f.p,f:f.f,c:f.c})}return POT});
 /* stół: n nazwa, r napis w kole, m posiłek, L potrawy od razu na stole, I „Inne danie”, q pytanie następnego dnia, d tekst w sam dzień */
 const T=(n,r,m,L,I,q,d)=>({n,r,m,L:L.split(', '),I:I?I.split(', '):[],q:q||'Co było na talerzu?',d:d||'Odłóż telefon. Jutro odhaczysz cały stół w pół minuty.'});
 export const STOLY={
@@ -124,7 +123,7 @@ export const slowoStol=q=>{const s=SLOWA.find(([w])=>w.test(nz(q).trim()));retur
 /* ---------- potrawy na stole ---------- */
 const prof=()=>S.settings.prof||{},rok=()=>new Date().getFullYear();
 const wolno=x=>{const p=prof();return!(x.a&&(p.preg||p.by&&rok()-p.by<=18)||x.s&&p.preg)};
-export function potrawy(t){const s=STOLY[t],w=L=>L.map(k=>POT.get(k)).filter(x=>x&&wolno(x));return{L:w(s.L),I:w(s.I)}}
+export function potrawy(t){const s=STOLY[t],w=L=>L.map(k=>POT().get(k)).filter(x=>x&&wolno(x));return{L:w(s.L),I:w(s.I)}}
 const wpis=(k,t,x)=>((S.days[k]||{}).items||[]).find(i=>i.meal===STOLY[t].m&&i.name===x.n&&i.g>0);
 export const ileNa=(k,t,x)=>{const i=wpis(k,t,x);return i?Math.round(i.g/x.g*100)/100:0};
 // ile sztuk, łyżek, talerzy: tworzy, zmienia albo zdejmuje zwykły wpis w dzienniku
@@ -146,6 +145,6 @@ export function zaleglyStol(dzis){const z=S.settings.stol||{},cel=S.settings.kca
 export function prawda(dzis){const v=(S.days[dzis]||{}).weight,p=prof();if(!(v>0)||p.preg)return null;
   const o=Object.keys(S.days).filter(k=>k<dzis&&S.days[k].weight>0).sort().pop();if(!o)return null;const n=Math.round((pd(dzis)-pd(o))/864e5),kg=r1(v-S.days[o].weight);
   if(n>7||kg<.7||kg>5||kg*7700/n<1200)return null;
-  const dni=[...Array(n)].map((_,i)=>S.days[shift(o,i)]).filter(d=>d&&d.items),st=dni.filter(d=>STOLY[d.stol]),x=POT.get(st.length&&st[st.length-1].stol==='paczki'?'Pączek':'Pierogi'),kcal=Math.round(kg*77)*100,
+  const dni=[...Array(n)].map((_,i)=>S.days[shift(o,i)]).filter(d=>d&&d.items),st=dni.filter(d=>STOLY[d.stol]),x=POT().get(st.length&&st[st.length-1].stol==='paczki'?'Pączek':'Pierogi'),kcal=Math.round(kg*77)*100,
     byl=Math.round(dni.reduce((s,d)=>s+d.items.reduce((a,i)=>a+(i.name===x.n?i.g:0),0),0)/x.g);
   return{kg,od:o,kcal,szt:Math.round(kcal/(x.kcal*x.g/100)/10)*10,co:x.k,byl,st:st.map(d=>swieto(d.id).n),tl:st.reduce((s,d)=>s+stan(d.id,d.stol).kcal,0)/7700}} // tl: ile kg najwyżej dałyby same stoły, gdyby w całości były ponad potrzeby

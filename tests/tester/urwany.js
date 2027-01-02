@@ -22,7 +22,7 @@ const zLs=(ls,{k,a})=>{if(k==='clear')return{};const o={...ls};if(k==='setItem')
 const zIdb=(idb,{db,v,skl,L})=>{const o={...idb},d=o[db]={v,skl:Object.fromEntries(skl.map(n=>[n,{...(o[db]?o[db].skl[n]:{})}]))};for(const{k,skl:n,a}of L)if(k==='clear')d.skl[n]={};else if(k==='delete')delete d.skl[n][a[0]];else d.skl[n][a[1]]=a[0];return o};
 const skrot=({ls,idb})=>crypto.createHash('sha1').update(JSON.stringify([Object.keys(ls).filter(k=>!OBOK.test(k)).sort().map(k=>[k,ls[k]]),idb])).digest('base64');
 
-module.exports=function urwany(T,{ile=3,zglos,now,pelna=0,powrot=''}){const pam=new Map(),wolni=[],czekaja=[],robota=new Set(),licz={chwil:0,otwarc:0,stuk:0,zle:0,odmow:0,powrotow:0};let blizniakow=0;T.dodatki=[[strona,pelna]];
+module.exports=function urwany(T,{ile=3,zglos,now,pelna=0,powrot=''}){const pam=new Map(),wolni=[],czekaja=[],robota=new Set(),licz={chwil:0,otwarc:0,stuk:0,zle:0,urwane:0,odmow:0,powrotow:0};let blizniakow=0;T.dodatki=[[strona,pelna]];
   const jest0=T.jest,krok0=T.krok,czytaj0=T.czytaj,odNowa0=T.odNowa,STAN=()=>import(new URL('core/state.js'+new URL(document.querySelector('script[type=module][src*="ui/app"]').src).search,location.href).href).then(m=>{__D.S=()=>m.S;return JSON.stringify(m.S)});
 
   // ---- bliźniak: drugi telefon, w którym Szlif otwiera się na podanej pamięci ----
@@ -32,7 +32,7 @@ module.exports=function urwany(T,{ile=3,zglos,now,pelna=0,powrot=''}){const pam=
       for(const{name}of await indexedDB.databases())await P(indexedDB.deleteDatabase(name));
       for(const[n,d]of Object.entries(idb)){const q=indexedDB.open(n,d.v);q.onupgradeneeded=()=>{for(const s in d.skl)q.result.createObjectStore(s)};const b=await P(q),t=b.transaction(Object.keys(d.skl),'readwrite');for(const[s,w]of Object.entries(d.skl))for(const k in w)t.objectStore(s).put(w[k],k);await new Promise(r=>{t.oncomplete=r});b.close()}},{ls,idb,t:kiedy-now,limit});
     await q.goto(T.URL0+gdzie);await jest0(q);return sens(JSON.parse(await q.evaluate(STAN)))}
-  const otwarcie=(o,k,kiedy)=>{if(!pam.has(k))pam.set(k,(async()=>{const q=await bierz();try{return{s:await otworz(q,o,kiedy),L:await q.evaluate(()=>__D.L.splice(0).filter(x=>x.typ!=='znak'))}}catch(e){return{s:'nie otwiera się: '+e.message.split('\n')[0],L:[]}}finally{oddaj(q)}})());return pam.get(k)};
+  const otwarcie=(o,k,kiedy)=>{if(!pam.has(k))pam.set(k,(async()=>{const q=await bierz();try{return{s:await otworz(q,o,kiedy),L:await q.evaluate(()=>__D.L.splice(0).filter(x=>x.typ!=='znak'))}}catch(e){return/has been closed/.test(e.message)?{s:'',L:[]}:{s:'nie otwiera się: '+e.message.split('\n')[0],L:[]}}finally{oddaj(q)}})());return pam.get(k)};
   // co pokaże Szlif otwarty na tej pamięci. Otwarcie też zapisuje (drugie miejsce, porządki po starszej wersji), więc przerwane w dowolnej chwili i zaczęte od nowa ma dać to samo
   async function wynik({ls,idb,limit},kiedy,byly=new Set()){const k=skrot({ls,idb});byly.add(k);const{s,L}=await otwarcie({ls,idb,limit},k,kiedy);for(const x of L){if(x.typ==='ls')ls=zLs(ls,x);else if(x.typ==='idb')idb=zIdb(idb,x);else continue;if(byly.size>20||byly.has(skrot({ls,idb})))continue;const w=await wynik({ls,idb,limit},kiedy,byly);if(w.s!==s||w.start)return{s,start:w.s!==s?w.s:w.start}}return{s}}
 
@@ -47,7 +47,8 @@ module.exports=function urwany(T,{ile=3,zglos,now,pelna=0,powrot=''}){const pam=
         if(brak.length){licz.zle++;await zglos(n,p.o,'urwany-zapis',p.U.ekran,'powrót: '+nazwa,`${nazwa} otwarta na tej samej pamięci, wpis i powrót: zginęło ${brak.slice(0,4).join(', ')}`,p.U.slad.slice(-9))}}finally{oddaj(n)}}).catch(e=>console.log('powrót: '+e.message.split('\n')[0]))}
 
   // ---- główny telefon ----
-  const poprawne=(p,o,wolno,opis)=>{licz.chwil++;o.limit=p.U.limit;const kiedy=p.o.now+p.U.t+1500,slad=p.U.slad.slice(-9),w=wynik(o,kiedy).then(async({s,start})=>{const zle=!wolno.includes(s)?s:start&&!wolno.includes(start)?start:'';if(!zle)return;licz.zle++;
+  const poprawne=(p,o,wolno,opis)=>{licz.chwil++;o.limit=p.U.limit;const kiedy=p.o.now+p.U.t+1500,slad=p.U.slad.slice(-9),w=wynik(o,kiedy).then(async({s,start})=>{if(!s){licz.urwane++;return} // czas testu się skończył i przeglądarka jest zamknięta: to nie błąd Szlifu
+      const zle=!wolno.includes(s)?s:start&&!wolno.includes(start)?start:'';if(!zle)return;licz.zle++;
       const q=await bierz();try{await otworz(q,o,kiedy);await zglos(q,p.o,'urwany-zapis',p.U.ekran,p.U.co.split(' ')[0]||'start',`${opis}${start===zle?', a potem w czasie otwierania':''}: ${zle[0]==='{'?roznica(wolno[wolno.length-1],zle):zle}`,slad)}finally{oddaj(q)}}).catch(e=>console.log('urwany: '+e.message.split('\n')[0])).finally(()=>robota.delete(w));robota.add(w);if(wolno.length===1&&!p.o.en&&licz.chwil%12===1){const r=tamIzPowrotem(p,o,kiedy).finally(()=>robota.delete(r));robota.add(r)}};
   const NAZWA=x=>x.typ==='ls'?`${x.k==='setItem'?'zapisie':'skasowaniu'} „${x.a[0]||'wszystkiego'}”`:`zapisie w IndexedDB (${x.L.map(y=>y.a.length>1?y.a[1]:y.k).join(', ')})`;
   async function zbierz(p){if(!p.U)return;const[L,ekran]=await p.evaluate(()=>{const L=window.__D?__D.L:[];let n=L.length;while(n&&L[n-1].typ!=='znak')n--;return[L.splice(0,n),window.__T&&__T.jest()?__T.ekran():'Start']}).catch(()=>[[],'']);const U=p.U;
@@ -66,4 +67,4 @@ module.exports=function urwany(T,{ile=3,zglos,now,pelna=0,powrot=''}){const pam=
   // zwykły tester czyta zapis przez wyjście w tło, a ono dopisuje wszystko, co czeka. Tu wyjście w tło zdarza się raz na osiem razy, żeby zabicie bez uprzedzenia miało co zgubić
   T.czytaj=async p=>{if(!p.U)return czytaj0(p);if(++p.U.n%8===0){p.U.slad.push('wyjście w tło');await czytaj0(p);await zbierz(p)}return JSON.parse(await p.evaluate(()=>JSON.stringify(__D.S())))};
   T.odNowa=async p=>{if(p.U){await czytaj0(p);await krok0(p,0);await zbierz(p)}await odNowa0(p)};
-  return{async koniec(){while(robota.size)await Promise.all([...robota]);console.log(`Urwany zapis: ${licz.chwil} chwil, w których telefon mógł zabić Szlif, po ${licz.stuk} stuknięciach. Różnych pamięci ${pam.size}, otwarć ${licz.otwarc}, złych ${licz.zle}, powrotów z innej wersji ${licz.powrotow}`+(pelna?`. Telefon odmówił zapisu ${licz.odmow} razy`:''))},licz}};
+  return{async koniec(){while(robota.size)await Promise.all([...robota]);console.log(`Urwany zapis: ${licz.chwil} chwil, w których telefon mógł zabić Szlif, po ${licz.stuk} stuknięciach. Różnych pamięci ${pam.size}, otwarć ${licz.otwarc}, złych ${licz.zle}, powrotów z innej wersji ${licz.powrotow}`+(licz.urwane?`. Zabrakło czasu na ${licz.urwane}`:'')+(pelna?`. Telefon odmówił zapisu ${licz.odmow} razy`:''))},licz}};

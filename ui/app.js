@@ -1706,7 +1706,8 @@ document.addEventListener('change',e=>{if(e.target.id==='mpo')return mpZm(+e.tar
 document.addEventListener('paste',e=>{const q=e.target,t=q.id==='zkq'&&(e.clipboardData?.getData('text/plain')||'').trim();if(t&&/\n/.test(t)){e.preventDefault();q.value=[q.value.trim(),...naRzeczy(t)].filter(Boolean).join(', ')}}); // lista wklejona z Notatek: pole ma jeden wiersz, więc rzeczy stają po przecinku
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q'){const mow=e.target.rows;if(mow)e.preventDefault();e.target.blur();if(!zd&&!mow)A.online()}else if(e.target.id==='code')A.codeGo();else if(e.target.id==='zkq')A.zkDop();else if(e.target.id==='tzq'||e.target.dataset.tz){e.preventDefault();e.target.blur()}else if(e.target.id==='kin')A.kcDod({},e.target);else if(e.target.closest('.zdg'))e.target.blur()}); // cały posiłek jest już rozpoznany: „Szukaj” na klawiaturze tylko ją chowa
 document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.f)t.dataset.was=t.value; // liczba sprzed pisania
-  if(t.matches&&t.matches('input[inputmode=numeric],input[inputmode=decimal]')){t.select();setTimeout(()=>{if(document.activeElement===t)try{t.select()}catch(_){}},0)}}); // stuknięcie w liczbę zaznacza ją: nowa wartość zastępuje starą bez kasowania
+  if(t.matches&&t.matches('input[inputmode=numeric],input[inputmode=decimal]')){const v=t.value;t.select();setTimeout(()=>{if(document.activeElement===t&&t.value===v)try{t.select()}catch(_){}},0); // stuknięcie w liczbę zaznacza ją: nowa wartość zastępuje starą bez kasowania
+    if(!coarse())t.addEventListener('mouseup',x=>x.preventDefault(),{once:true})}}); // Safari z myszą odznacza liczbę, gdy przycisk myszy wraca w górę: z 5 i wpisanej 7 robiło się 75
 const inSh=el=>!!el.closest('#sheet'),wDif=v=>{const x=r1(v-r1(wRef()));return x?(x>0?'+':'−')+d1(Math.abs(x))+' kg':'bez zmian'};
 const zkX=el=>S.lista[el.dataset.id];
 pasInit({

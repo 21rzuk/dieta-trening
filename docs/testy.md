@@ -102,13 +102,12 @@ Testy proszą Playwrighta o Chrome'a, a `NODE_PATH` podstawia im `tests/safari/p
 Czego ten bieg nie powie: jak działa prawdziwy dotyk, klawiatura, drgania i aparat iPhone'a. Do tego jest symulator i telefon. Te sprawdzenia nie przejdą tam nigdy, a aplikacja jest w porządku:
 
 - `duza-czcionka`: „teksty rosną o 35%”, bo WebKit na Linuksie nie zna `-webkit-text-size-adjust`.
-- `serie`: trzy w części „komputer z klawiaturą”, bo Safari z myszą nie zostawia liczby zaznaczonej po kliknięciu.
 
 `walkthrough`, `etykieta` i `podsluch` idą bez service workera (z nim WebKit nie pokazuje Playwrightowi zapytań strony), więc ich sprawdzenia bez internetu nic tam nie mówią. Pilnuje ich `bez-sieci`.
 
 Test, który pada raz na jakiś czas, wpisz kilka razy w tym samym wierszu, także z opcją: `bez-sieci:--tylko=10,11 bez-sieci:--tylko=10,11`. Testy nie mogą wychodzić do prawdziwej bazy online: jej adresy maszyna kieruje do siebie (`/etc/hosts` w `safari.yml`), nowy adres w aplikacji trzeba tam dopisać.
 
-Tak wyszły dwie rzeczy, których Chrome nie pokazuje: część aplikacji urwana przy pierwszym otwarciu nie dawała się już wczytać ([start.md](start.md)), a aktualizacja stawała, gdy pamięć zgubiła plik, który już doszedł (`install` w `sw.js`, przypadek 17 w `bez-sieci`).
+Tak wyszły trzy rzeczy, których Chrome nie pokazuje: część aplikacji urwana przy pierwszym otwarciu nie dawała się już wczytać ([start.md](start.md)), a aktualizacja stawała, gdy pamięć zgubiła plik, który już doszedł (`install` w `sw.js`, przypadek 17 w `bez-sieci`), a liczba kliknięta myszą przestawała być zaznaczona, więc z 5 i wpisanej 7 robiło się 75 (`serie`, część „komputer z klawiaturą”).
 
 ### Przed wgraniem: `node tests/tester/mozna.js`
 

@@ -454,7 +454,8 @@ granola składająca się z płatków owsianych, orzechów i miodu|granola=50
 domowa granola: płatki owsiane, orzechy włoskie, miód|platki owsiane=60;orzechy wloskie=30;miod=15
 pasta słonecznikowa (słonecznik, czosnek, sok z cytryny)|slonecznik=30;czosnek=5;sok z cytryny=15
 burger z wołowiną, świeżym szpinakiem, serem i pomidorem|burger=300
-koktajl z mleka, malin i wiśni|koktajl=300
+koktajl z mleka, malin i wiśni|mleko 2%=250;maliny=100;wisnie=100
+shake z dwóch miarek białka i banana|odzywka bialkowa=60;banan=120
 surówka z białej kapusty, czerwonej papryki i oliwy|surowka=150
 deser (jogurt naturalny, maliny, migdały)|jogurt naturalny=150;maliny=100;migdaly=30
 pudding z tapioki z mango|tapioka=50;mango=150

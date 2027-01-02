@@ -90,6 +90,8 @@ Sos tatarski|527|1|55.9|6.7|15
 Majonez lekki|338|1.1|33.2|8.4|15
 Majonez light|338|1.1|33.2|8.4|15
 Chrzan tarty|124|2.2|5.3|13|10
+Sałatka szwedzka|44|0.6|0.2|9.4|100
+Sałatka obiadowa|33|0.7|0.3|6.9|100
 Woda smakowa|19|0|0|4.4|500
 Sok marchwiowy|38|0.5|0|8|250
 Sok wieloowocowy|46|0.2|0|11|250

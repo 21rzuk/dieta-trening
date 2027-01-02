@@ -2,8 +2,9 @@
    zdanie(tekst, kandydaci) dzieli tekst na produkty programowaniem dynamicznym po słowach, bo dyktowanie iOS nie stawia przecinków:
    każdy ciąg słów dostaje najlepszego kandydata i punkty, liczba idzie do produktu przed nią albo po niej, a wygrywa podział z największą sumą.
    Słowo bez kandydata lepiej oddać jako {brak} niż zgadywać; sure:false znaczy „pokaż, ale daj poprawić”. */
-import {nz,zPamiecia} from './util.js?v=1.63.0';
-import {ZNAK,dniOd} from './data.js?v=1.63.0';
+import {nz,zPamiecia} from './util.js?v=1.64.0';
+import {zPaczki} from './paczka.js?v=1.64.0';
+import {ZNAK,dniOd} from './data.js?v=1.64.0';
 
 /* ---------- odmiana ----------
    Rdzeń słowa: jedna końcówka mniej i bez ruchomego e (bułek = bułka, ogórek = ogórka). Po obu stronach ten sam, więc nie musi być ładny. */
@@ -634,6 +635,7 @@ function opakowanie(T,J,src){
     wyrzuc=(i,n)=>{if(T[i-1])T[i-1].b=Math.max(T[i-1].b,T[i+n-1].b);T.splice(i,n)},
     razem=(i,k,co=()=>true)=>{if(!T[i]?.s||!T[k]?.s)return false;const A=trafienia({...T[i],traf:undefined},J),B=A&&trafienia({...T[k],traf:undefined},J);if(B)for(const[c,x]of A){const y=B.get(c);if(y&&y.k!==x.k&&co(c))return true}return false},moje=c=>c.f.rc||c.f.fav,zSmakiem=g=>c=>moje(c)||(!/ greck/.test(c.n)||T.slice(g,g+4).some(t=>/^greck/.test(t.r)))&&c.n.startsWith(r(g).slice(0,5)),
     poczatek=i=>{while(i>0&&(T[i-1].t==='w'||T[i-1].t==='p'))i--;return i}; // pierwsze słowo tej samej rzeczy
+  zPaczki(T,{slowo,razem,trafia:t=>!!trafienia({...t,traf:undefined},J)});
   for(let i=0;i<T.length;i++){const w=r(i),sm=k=>T[k]?.t==='w'&&T[k].nar!==1&&SMAK_N.test(T[k].r),smak=k=>{if(!sm(k))return false;if(!/^(banan|jabl|grusz|pomarancz)/.test(T[k].r))return true;while(sm(k))k++;return T[k]?.t==='A'&&T[k].n*T[k].m>=250}; // cały banan bywa osobno, ale nie waży 330 ml
     if(T[i].t==='w'&&/^(pitn|smakow)/.test(T[i].r)&&i&&smak(i+1)){const g=T[poczatek(i)].r;if(/^(jogurt|kefir|maslan|skyr|serek|wod(?!k))/.test(g)){while(smak(i+2))wyrzuc(i+2,1);
       if(g[0]==='j')T[i+1]=slowo(T[i+1],'owocowy');else{wyrzuc(i+1,1);if(/^[km]/.test(g))T[i]=slowo(T[i],'owocow'+T[i].r.slice(4))}continue}} // „skyr pitny mango 330 ml”, „woda smakowa cytryna”: smak, a nie owoc

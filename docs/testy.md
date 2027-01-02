@@ -124,7 +124,7 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 - `przecinki.mjs /stara /nowa`: też po każdej zmianie w `core/zdanie.js`. iPhone przy dyktowaniu po polsku nie stawia przecinków, więc prawie 29 tysięcy zdań idzie z przecinkami i bez, a wypisane są te, które bez przecinków wychodziły tak samo, a już nie wychodzą (na 1.44.1 przed poprawką „szklanka mleka owsianego banan” dawała dwa mleka).
 - `przeglad-celu.mjs /wersja`: wszystkie zdania, jakie przegląd celu mówi czterem tysiącom wymyślonych osób, do przeczytania jednym ciągiem.
 
-`tests/etykiety.js` czyta ponad 300 zdań z nazwami z opakowań (`tests/etykiety.txt`: zdanie i to, co ma wyjść), a potem w przeglądarce sprawdza listę „Dodaj”: wiersz i „+” mają tyle gramów, ile padło, marka ze smakami to jeden produkt, a baza online dostaje nazwę bez ilości. Po zmianie w `opakowanie` (`core/zdanie.js`) albo w `tools/polka-wybor.txt` dopisz tam zdanie.
+`tests/etykiety.js` czyta ponad 500 zdań z nazwami z opakowań (`tests/etykiety.txt`: zdanie i to, co ma wyjść), a potem w przeglądarce sprawdza listę „Dodaj”: wiersz i „+” mają tyle gramów, ile padło, marka ze smakami to jeden produkt, a baza online dostaje nazwę bez ilości. Po zmianie w `core/paczka.js`, w `opakowanie` (`core/zdanie.js`) albo w `tools/polka-wybor.txt` dopisz tam zdanie.
 
 `tests/szablony.js` wpisuje wymyślone poprzednie dni i sprawdza propozycje na górze listy „Dodaj” (karty, kalorie, wpis jednym stuknięciem, „Zamień:”, „Cofnij”, cały dzień) oraz podmianę składnika (zamienniki z tej samej grupy i w tym samym stanie, te same gramy i miejsce na liście, wyszukiwarka, iPhone SE bez przewijania).
 

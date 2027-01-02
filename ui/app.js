@@ -1,8 +1,8 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,badNum,czyste,d1,dlabel,dlugo,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid} from '../core/util.js?v=1.68.0';
+import {ago,badNum,czyste,d1,dlabel,dlugo,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,tys,uid} from '../core/util.js?v=1.68.0';
 import {MEALS,S,active,blank,day,fixS,kolej,lastSet,setS,tot,trwaD,wsorted} from '../core/state.js?v=1.68.0';
-import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,offFood,prepFor,prepLine,recents,short,unitsOf} from '../core/foods.js?v=1.68.0';
+import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,offFood,prepFor,prepLine,recents,short,unitsOf,zZaczetym} from '../core/foods.js?v=1.68.0';
 import {naRaz,typG} from '../core/miary.js?v=1.68.0';
 import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,WD,WDL,WHY,sekT,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,exNote,exReps,goalTxt,hitT,holdOn,jp,kg,lastSets,ld,mkEx,nextPlan,nextT,noKg,oddW,packD,plan12,poPrz,range,razHist,regular,restFor,sedzR,routineEx,sessions,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.68.0';
 import {cofnijNauke,ucz} from '../core/nauka.js?v=1.68.0';
@@ -56,7 +56,7 @@ let wykW,tydzHtml,dlaczego;const liczby=potem(()=>import('./liczby.js?v=1.68.0')
 let GRUPY,NOWE,nowsze;const nowosci=potem(()=>import('../core/nowosci.js?v=1.68.0'),m=>{({GRUPY,NOWE,nowsze}=m)}); // „Co nowego”: po aktualizacji i na życzenie
 let zegar,stos;const zegM=potem(()=>import('./ruch-zegar.js?v=1.68.0'),m=>{({zegar}=m)}),stosM=potem(()=>import('./ruch-stos.js?v=1.68.0'),m=>{({stos}=m)}); // przerwa na cały ekran i krążki po treningu
 const ruchP=()=>setTimeout(()=>{for(const f of['zegar','stos'])import(`./ruch-${f}.js?v=1.68.0`).catch(()=>{})},900); // w tle po odhaczonej serii, żeby zegar i krążki ruszyły od razu
-const stosH=(id,vol)=>`<div class="stos" data-id="${id}"><canvas aria-hidden="true"></canvas><p><b>${r(vol).toLocaleString('pl')}</b><span>kg razem</span></p></div>`;
+const stosH=(id,vol)=>`<div class="stos" data-id="${id}"><canvas aria-hidden="true"></canvas><p><b>${tys(r(vol))}</b><span>kg razem</span></p></div>`;
 let sladOtw,sladyInit,bezSladow,saSlady;const sladow=potem(()=>import('./slady.js?v=1.68.0'),m=>{({otworz:sladOtw,sladyInit,bezSladow,saSlady}=m);Object.assign(A,m.akcje);sladStart()}); // „Dzień z telefonu”
 let PT=null;const popr=potem(()=>import('./popraw-trening.js?v=1.68.0'),m=>{PT=m}),zPT=f=>PT?f():void popr().then(f,()=>{}); // „Popraw serie” i „Wróć do treningu”
 let jak3;const opisy=potem(()=>import('../core/jak-cwiczenie.js?v=1.68.0'),m=>{jak3=m.jak});
@@ -150,7 +150,8 @@ if(window.visualViewport){const vv=visualViewport,bo=document.body,ram=top!==sel
       e.preventDefault();if(fresh(p))return;pisz(p);gone(t.clientX,t.clientY)},{passive:false})}}
 // Pod otwartym arkuszem nic nie działa: strzałka nad klawiaturą nie wejdzie w pole serii, a VoiceOver nie przeczyta nawigacji ani przerwy. Minutnik z piekarnika pilnuje się sam (piecT), bo po czasie wychodzi na wierzch.
 const spod=w=>document.querySelectorAll('#v,#nav,#rest,#upd,#nwp').forEach(x=>{x.inert=w});
-function sheet(title,html,extra,back,cls){stopScan();PLY.stop();$('#sheet').className=cls||'';$('#sheet').innerHTML=`<div class="top">${back!=null?`<button class="ib" data-a="settings"${back?` data-s="${back}"`:''} aria-label="Wróć">${IC.l}</button>`:''}<h2${title?' id="sht"':''}>${esc(title)}</h2>${extra||''}<button class="ib" data-a="close" aria-label="Zamknij">${IC.x}</button></div>`+html;$('#shade').classList.add('on');spod(true);$('#sheet').scrollTop=0;$('#toast').classList.remove('on');PLY.paint($('#sheet'));brud=0;shut.t=performance.now()} // drugie stuknięcie, które czekało na koniec liczenia (paragon), nie trafia w to, co właśnie się pokazało
+let shY=0;$('#sheet').addEventListener('scroll',e=>{shY=e.target.scrollTop},{passive:true}); // sam zapis scrollTop każe ułożyć całą stronę jeszcze przed wypełnieniem arkusza
+function sheet(title,html,extra,back,cls){stopScan();PLY.stop();$('#sheet').className=cls||'';$('#sheet').innerHTML=`<div class="top">${back!=null?`<button class="ib" data-a="settings"${back?` data-s="${back}"`:''} aria-label="Wróć">${IC.l}</button>`:''}<h2${title?' id="sht"':''}>${esc(title)}</h2>${extra||''}<button class="ib" data-a="close" aria-label="Zamknij">${IC.x}</button></div>`+html;$('#shade').classList.add('on');spod(true);if(shY)$('#sheet').scrollTop=shY=0;$('#toast').classList.remove('on');PLY.paint($('#sheet'));brud=0;shut.t=performance.now()} // drugie stuknięcie, które czekało na koniec liczenia (paragon), nie trafia w to, co właśnie się pokazało
 // Liczby niemożliwe (ujemne, litery, 99999 kg) nie wchodzą do zapisu. LIM: najwięcej, ile pole przyjmie; kg i powtórzenia nie mniej, niż daje koło, a powtórzenia tyle, żeby zmieściły się sekundy planka.
 // wrong: [pole, nazwa, najwięcej, tekst do sprawdzenia, gdy inny niż w polu]; pierwsze złe pole dostaje obwódkę, wchodzi na ekran i jest w komunikacie.
 const LIM={kg:999,r:600,g:5000,k100:950,kcal:10000,mac:1000,sets:30,min:600};
@@ -293,7 +294,8 @@ let trSel=null; // plan wybrany w pasku na dole Treningu; null: aplikacja sama p
 let trZw=null; // plan, przy którym pasek ze „Start” i mikrofonem jest zwinięty. Przy innym planie pasek stoi rozwinięty, także gdy aplikacja sama pokaże inny
 let ctype='Basen',cday=0;
 let wUndoFn=null;
-function wsum(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętość, rekordy i co dalej
+const wsum=(w,undo)=>razHist(()=>wsum0(w,undo));
+function wsum0(w,undo){ // podsumowanie zaraz po treningu: czas, serie, objętość, rekordy i co dalej
   const sets=w.ex.reduce((n,e)=>n+e.sets.length,0),vol=w.ex.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+num(s.w)*num(s.r),0),0),min=Math.max(1,r((w.end-w.start)/60000)),bezC=w.end-w.start<6e4*3&&!lastSet(w); // wpisany po fakcie: czasu nie znamy
   const al=PLY.albumOf(w.id),prs=al?al.tracks.filter(t=>t.rec):w.ex.filter(e=>{const b=best(e.name,w.id),m=Math.max(0,...e.sets.filter(s=>!s.p&&num(s.w)>0).map(s=>e1(num(s.w),num(s.r))));return b>0&&m>b+.01});
   const wk=Object.values(S.workouts).filter(x=>x.end&&x.date>=monday()&&!x.kind).length,plan=Object.values(S.routines).filter(x=>x.d!=null).length,nx=nextPlan();wUndoFn=undo;
@@ -962,7 +964,7 @@ async function okoFoto(file){
   my.v=v;my.L=w.nic?[]:w.L;st.textContent=w.nic==='paragon'?'To wygląda na paragon. Wczytasz go w Dodaj › Skanuj.':w.nic==='etykieta'?'To wygląda na etykietę. Wczytasz ją w Dodaj › Skanuj.':w.nic?'Nie widzę tu jedzenia. Wpisz albo powiedz, co to.':'';flist();if(!w.nic)drg()}
 const bezWst=t=>{const n=t&&notka(t).trim();return n&&n.length>2&&n.length<t.length&&t.endsWith(n)&&/^(?:o |godz[a-zà-ỹ]*[. ]*)?\P{L}*$/iu.test(t.slice(0,-n.length))?n:t}; // „o 8:30 owsianka”, „- owsianka”: szuka się owsianki, a nie oliwy na „o”
 /* Wiersze, których nie widać bez przewijania, dochodzą zaraz po narysowaniu pierwszych: litera pokazuje wynik o jedną trzecią szybciej, a gdy ktoś pisze dalej, tamtych nie układa się wcale. Ten sam tekst rysuje się cały naraz, żeby przewinięta lista nie skoczyła. */
-let flN=0,flT=null;const reszta=(od,f)=>{const n=++flN,L=cand;if(L.length>od)requestAnimationFrame(()=>setTimeout(()=>{const k=$('#fl>.card:last-child');if(n===flN&&cand===L&&k)k.insertAdjacentHTML('beforeend',L.slice(od).map((x,j)=>f(x,od+j)).join(''))}))};
+let flN=0,flT=null;const ostJ=w=>w?`<p class="fh">Ostatnio jedzone</p><div class="card">${w}</div>`:'',reszta=(od,f,nf=0)=>{const n=++flN,L=cand,W=(a,b)=>L.slice(a,b).map((x,j)=>f(x,a+j)).join('');if(L.length>od)requestAnimationFrame(()=>setTimeout(()=>{const k=$('#fl>.card:last-child');if(n!==flN||cand!==L||!k)return;k.insertAdjacentHTML('beforeend',od<=nf?W(od,nf):W(od));if(od<=nf)k.insertAdjacentHTML('afterend',ostJ(W(nf)))}))};
 function flist(trwa){ // trwa: ktoś jeszcze mówi
   if(!ROZ&&poleQ())return void rozum().then(()=>{if($('#fl')&&$('#q'))flist()},()=>{});
   clearTimeout(mowZ);mowZ=0;const mow=$('#sheet.mow'),zd0=zd,cand0=cand,txt=mow&&ROZ?mowCo(trwa):poleQ();
@@ -972,20 +974,20 @@ function flist(trwa){ // trwa: ktoś jeszcze mówi
   if(prz){const h=przBox(prz,txt);if(h){cand=[];mowL=zd.txt=txt;$('#q').style.maxHeight='96px';$('#fl').innerHTML=`<div id="zdl">${h}</div>`;$('#on').innerHTML='';return zdTyt(1)}}
   const raw=bezWst(rawQ(txt)),pop=zdPot||!raw?'':calo(()=>popZ(raw),'');if(pop){zd=null;cand=[];mowL=txt;$('#fl').innerHTML=pop;$('#on').innerHTML='';return zdTyt()}
   if(trwa&&!zdPot&&/^(na )?(drugie śniadanie|śniadanie|obiad|kolacj[ęa]|przekąsk[ęi]|podwieczorek|lunch|deser)$/i.test(raw))return; // „na śniadanie…”: jedzenie dopiero padnie
-  const kc=zdPot||!raw||saNotatki(raw)?null:calo(()=>porK(raw),null),q=nz(raw),zw=recents(addMeal,null,q||parItem||swapItem?'':cur),rc=zw.map(naRaz),own=Object.values(S.foods).map(f=>({...f,src:'moje',own:1}));
-  const fv=favList(rc),kup=parItem?[]:kupLista(addMeal,q||swapItem?zw:null).map(f=>({...f,fav:isFav(f.name)?1:0,szuk:q?1:0})),nk=q?0:kup.length>10&&!kupAll?8:kup.length; // kupione z paragonu: pierwsza grupa, przy szukaniu na początku
+  const kc=zdPot||!raw||saNotatki(raw)?null:calo(()=>porK(raw),null),q=nz(raw),R0=recents(addMeal),rc0=zZaczetym(R0,addMeal,q||parItem||swapItem?'':cur),rc=q?rc0.map(naRaz):rc0,own=Object.values(S.foods).map(f=>({...f,src:'moje',own:1}));
+  const fv=q?favList(rc):favList(rc,naRaz),kup=parItem?[]:kupLista(addMeal,R0).map(f=>({...f,fav:isFav(f.name)?1:0,szuk:q?1:0})),nk=q?0:kup.length>10&&!kupAll?8:kup.length; // kupione z paragonu: pierwsza grupa, przy szukaniu na początku
   const il=q&&!kc&&!parItem&&!swapItem?ileG(raw):null; // „filet wędzony 50 g”: wiersze mówią i dodają tyle, ile padło
   const zb=kc||!raw?'':calo(()=>zdBox(raw),''),w=q&&!(zb&&(zd.sam||mow))?szukaj(il?il.t:raw,{moje:[...kup,...fv,...own,...rc],BASE,L:DB}):null,z=zb||(!kc&&w&&(!w.L.length||/\s\S/.test(raw)&&(!(w.s<33)||w.s>=25&&w.L.slice(0,3).every(f=>f.n)))?calo(()=>zdBox(raw,w),''):''),typo=w&&w.typo&&!z&&!kc&&(DB||!dbP),bylo=new Set;
-  cand=w?w.typo&&!typo?[]:w.L:zb?[]:[...kup.slice(0,nk),...fv,...rc.slice(0,12),...own].filter(f=>{const n=nz(f.name);return!bylo.has(n)&&bylo.add(n)}).slice(0,60);
+  cand=w?w.typo&&!typo?[]:w.L:zb?[]:[...kup.slice(0,nk),...fv,...rc.slice(0,12).map(naRaz),...own].filter(f=>{const n=nz(f.name);return!bylo.has(n)&&bylo.add(n)}).slice(0,60);
   if(kc)cand=[kc,...kc.tylko?[]:cand];
   cand=cand.map(f=>{if(il&&!f.kc)return{...f,g:il.g};if(f.n)return{...f,g:typG(f)};const s=q&&f.rc?jednaSzt(q,f,unitsOf(f.name)):0;return s?{...f,g:s}:f}); // w bazie porcji często nie ma; „jajko” po trzech jajkach to jedno, „jajka” to trzy
   if(oko&&!q&&!parItem&&!swapItem){cand=okoL();$('#on').innerHTML='';$('#fl').innerHTML=addedBox()+(cand.length?`<div class="card">${cand.map((f,i)=>rowFood(f,i)).join('')}</div>`:'');return}
-  const fromDB=q&&cand.some(f=>f.n),nf=q?0:nk+cand.slice(nk).filter(f=>f.fav).length,rows=(a,b)=>cand.slice(a,b).map((f,j)=>rowFood(f,a+j)).join(''),wid=txt===flT?cand.length:Math.max(nf,Math.ceil(screen.height/($('body.kb')?124:62)));flT=txt; // wid: ile wierszy może być widać, z klawiaturą na ekranie pół tego; innerHeight kazałoby tu przeglądarce ułożyć stronę, zanim lista się zmieni
+  const fromDB=q&&cand.some(f=>f.n),nf=q?0:nk+cand.slice(nk).filter(f=>f.fav).length,rows=(a,b)=>cand.slice(a,b).map((f,j)=>rowFood(f,a+j)).join(''),wid=txt===flT?cand.length:Math.max(nk,Math.ceil(screen.height/($('body.kb')?124:62)));flT=txt; // wid: ile wierszy może być widać, z klawiaturą na ekranie pół tego; innerHeight kazałoby tu przeglądarce ułożyć stronę, zanim lista się zmieni
   if(trwa&&(!z||zd.length&&(zd.at(-1).brak||!zd.at(-1).sure))){zd=zd0;cand=cand0;return} // zostaje to, co już widać
   if(z){mowL=zd.txt=txt;$('#fl').innerHTML=`<div id="zdl">${zdZost()?zdHtml():z}</div>`+(cand.length&&!zd.sam&&!$('#sheet.mow')&&!(zd.length>1&&zd.every(x=>x.sure))?`<p class="fh">Albo jeden produkt</p><div class="card">${rows(0,wid)}</div>`:'');$('#on').innerHTML='';if($('#fl>.card'))reszta(wid,rowFood);return zdTyt(1)} // posiłek na górze, zwykłe wyniki dalej pod nim
   zdTyt();
-  $('#fl').innerHTML=stolSzuk(raw)+(q?'':addedBox()+propL())+(nf?(nk?`<p class="fh">Kupione ostatnio</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Pokaż wszystkie (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Ulubione</p><div class="card">${rows(nk,nf)}</div>`:'')+`${cand.length>nf?`<p class="fh">Ostatnio jedzone</p><div class="card">${rows(nf,wid)}</div>`:''}`
-    :cand.length?(typo?`<p class="cap fhint">Nic nie pasuje dokładnie. Podobne nazwy:</p>`:'')+`<div class="card">${rows(0,2)}${kcRow(q,w)}${rows(2,wid)}</div>`:!q?'':`<div class="card"><div class="empty">${DB?'Nie mam tego w telefonie.'+(swapItem||parItem?'':` Ile to mniej więcej kcal?<div class="chips" style="justify-content:center">${kcCh([300,500,700,900])}</div>`):'<span class="spin"></span> Wczytuję bazę produktów'}</div></div>`);reszta(wid,rowFood);
+  $('#fl').innerHTML=stolSzuk(raw)+(q?'':addedBox()+propL())+(nf?(nk?`<p class="fh">Kupione ostatnio</p><div class="card">${rows(0,nk)}${nk<kup.length?`<button class="row" data-a="kupAll"><div>Pokaż wszystkie (${kup.length})</div></button>`:''}</div>`:'')+(nf>nk?`<p class="fh">Ulubione</p><div class="card">${rows(nk,Math.min(nf,wid))}</div>`:'')+ostJ(rows(nf,wid))
+    :cand.length?(typo?`<p class="cap fhint">Nic nie pasuje dokładnie. Podobne nazwy:</p>`:'')+`<div class="card">${rows(0,2)}${kcRow(q,w)}${rows(2,wid)}</div>`:!q?'':`<div class="card"><div class="empty">${DB?'Nie mam tego w telefonie.'+(swapItem||parItem?'':` Ile to mniej więcej kcal?<div class="chips" style="justify-content:center">${kcCh([300,500,700,900])}</div>`):'<span class="spin"></span> Wczytuję bazę produktów'}</div></div>`);reszta(wid,rowFood,nf);
   if(onQ!==txt||!$('#on .empty,#on .card'))$('#on').innerHTML=(raw.length>1&&!kc?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Dane między innymi z Open Food Facts. Sprawdź z etykietą.</p>`:'');
 }
 /* ---------- paragon (ui/paragon.js) ---------- */
@@ -1231,7 +1233,7 @@ const A={
   day(d){dkS=dkS&&null;$('#toast').classList.remove('on');cur=shift(cur,+d.n);render()}, // dkS&&null: wybór zakładki należał do tamtego dnia, a zwinięty pasek ('') zostaje zwinięty także na następnym
   close(d,el){if(el&&el.closest('.top')){if(doEW())return;if($('#tzq')){const N=tzN,t=tzT,ts0=S.settings.kuchT;tzT='';tzN=null;TZ&&TZ.czysc();if(N){S.settings.kuchT=N.ts;put('settings','main');close();return toast('Pominięty trening z notatek',()=>{S.settings.kuchT=ts0||'';put('settings','main');A.tzMow({...N,t})})}}if($('#sheet.mow'))mowP.t=''}zamkn()}, // krzyżyk to świadome „nie”: podyktowane znika, żeby nowe zdanie nie kleiło się do starego; po przypadkowym zamknięciu (tło, przeciągnięcie) czeka
   today(){dkS=null;cur=today();tab='dieta';render()}, // telefon otwiera kalendarz sam, komputer dopiero na prośbę
-  add(d,el){addMeal=+d.m;et.kod='';swapItem=null;parItem=null;kupAll=0;oncand=[];if(kaKl!==kaK())KA=null;if(!d.keep){adl=[];oko=null}loadDB();rozgrzej();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj</button><button class="btn sec2" data-a="newFood">Własny produkt</button>${notO()?'<button class="btn sec2" data-a="kuchW">Podyktowane</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`,mpo());$('#q').addEventListener('paste',e=>{const t=(e.clipboardData?.getData('text/plain')||'').trim(),q=e.target,b=q.value.trim();if(!/\n/.test(t)||swapItem||parItem)return; // lista w wierszach: tu by się skleiła i „jajka 3⏎chleb 2 kromki” dałoby dwa jajka i trzy kromki, więc trafia do dużego pola
+  add(d,el){addMeal=+d.m;flT=null;et.kod='';swapItem=d.za||null;parItem=null;kupAll=0;oncand=[];if(kaKl!==kaK())KA=null;if(!d.keep){adl=[];oko=null}loadDB();rozgrzej();sheet(MEALS[addMeal],`<input id="q" type="search" enterkeyhint="search" placeholder="Szukaj albo powiedz cały posiłek" aria-label="Szukaj produktu" autocomplete="off"><div class="btns" style="margin:10px 0"><button class="btn sec2" data-a="skan">Skanuj</button><button class="btn sec2" data-a="newFood">Własny produkt</button>${notO()?'<button class="btn sec2" data-a="kuchW">Podyktowane</button>':''}</div><div id="fl"></div><div id="on" style="margin-top:10px"></div>`,mpo());$('#q').addEventListener('paste',e=>{const t=(e.clipboardData?.getData('text/plain')||'').trim(),q=e.target,b=q.value.trim();if(!/\n/.test(t)||swapItem||parItem)return; // lista w wierszach: tu by się skleiła i „jajka 3⏎chleb 2 kromki” dałoby dwa jajka i trzy kromki, więc trafia do dużego pola
       e.preventDefault();A.mow({m:addMeal,t:(b?b+'\n':'')+t})});flist();if(el&&!$('#fl .tpk')&&!cand.some(f=>f.cm||f.fav||f.src==='kupione'))pisz($('#q'))}, // nic, co pasuje do tego posiłku: od razu klawiatura
   /* Mówienie: od razu duże pole i klawiatura, a na niej mikrofon iPhone'a. Własnego mikrofonu nie ma, bo rozpoznawanie mowy w aplikacji z ikony na iPhonie zawodzi (WebKit 225298 i 321436), a to z klawiatury działa. */
   okoS(d){okoM=+d.m;aparat().then(()=>OKO.przygotuj()).catch(()=>{})}, // model wczytuje się już w czasie celowania
@@ -1323,7 +1325,7 @@ const A={
   async zkWys(){zkRusz();zkPut();const text=listaTxt();try{if(navigator.share)return await navigator.share({text})}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(text);toast('Lista skopiowana')}catch(e){toast('Nie udało się wysłać listy')}},
   zkOd(){const b=S.lista;zkZrob();zakShow(1);gone();toast('Lista ułożona od nowa',()=>{S.lista=b;zkPut();zakShow(1)})},
   swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
-  swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Zamień: '+short(i.name);onlyKod()},
+  swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal,za:i});$('#sheet .top h2').textContent='Zamień: '+short(i.name);onlyKod()},
   newFood(d){const q=$('#q');if(!(d&&d.k))et.nm=q&&!zd?q.value.trim().slice(0,90):'';zEt(()=>ET.nowy())}, // k: ze zdjęcia albo z kodu, nazwa już jest; inaczej to, co wpisane w „Szukaj”
   wlEdit(d){zEt(()=>ET.popraw(d.id))},
   delFood(d){const f=S.foods[d.id];del('foods',d.id);close();toast('Usunięto produkt: '+f.name,()=>{S.foods[d.id]=f;put('foods',d.id)})},
@@ -1483,8 +1485,8 @@ const A={
   zapisz(w,full,p){stoX();wCaly=full;odetnij(w);w.ex=wKol(w.ex);restEnd=0;
     if(!w.ex.length&&!p){del('workouts',w.id);render();return toast('Trening bez serii nie został zapisany',()=>{S.workouts[full.id]=full;put('workouts',full.id);render()})}
     const la=lastSet(w);delete w.keep;w.end=la&&Date.now()-la>36e5?la+12e4:Date.now(); // Zakończ długo po ostatniej serii: czas treningu do niej
-    put('workouts',w.id);const{rx,stp,nau}=S.settings;wNau={id:w.id,L:ucz(w)};const L=wNau.L.length;if(L)put('settings','main');
-    wUndoFn=()=>{if(L){Object.assign(S.settings,{rx,stp,nau});put('settings','main')}S.workouts[full.id]=full;put('workouts',full.id);close();render()};if(p)return A.zPlanu();render();scrollTo(0,0);wsum(w,wUndoFn)},
+    put('workouts',w.id);const{rx,stp,nau}=S.settings;wNau={id:w.id,L:razHist(()=>ucz(w))};const L=wNau.L.length;if(L)put('settings','main');
+    wUndoFn=()=>{if(L){Object.assign(S.settings,{rx,stp,nau});put('settings','main')}S.workouts[full.id]=full;put('workouts',full.id);close();render()};if(p)return A.zPlanu();razHist(()=>{render();scrollTo(0,0);wsum(w,wUndoFn)})},
   wUndo(){const f=wUndoFn;wUndoFn=null;if(f)f()},
   histAll(d){const p=!!d&&d.v==='p';sheet('Historia treningów',`<div class="chips" style="margin:0 0 14px"><button data-a="histAll" data-v="l" aria-pressed="${!p}">Lista</button><button data-a="histAll" data-v="p" aria-pressed="${p}">Okładki</button></div>${p?`<p class="cap" style="padding:0 0 12px">Każdy trening to okładka i utwór z Twoich serii. Stuknij, żeby posłuchać.</p>${PLY.shelf()}`:TR.historiaAll()}`)},
   grajP(d){PLY.play(d.id,toast);gone()},

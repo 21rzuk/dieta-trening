@@ -1,6 +1,7 @@
 /* Rdzeń: liczby, daty i drobne pomocnicze. Bez DOM i bez localStorage, więc działa też w Node (testy) i w każdej powłoce. */
 for(const P of[Array.prototype,String.prototype])P.at||Object.defineProperty(P,'at',{configurable:true,writable:true,value(i){i=Math.trunc(i)||0;return this[i<0?i+this.length:i]}}); // iPhone sprzed iOS 15.4 nie zna .at()
 export const r=x=>Math.round(x||0), r1=x=>Math.round((x||0)*10)/10, d1=x=>String(r1(x)).replace('.',','), num=v=>{if(typeof v==='number')return isFinite(v)?v:0;if(typeof v!=='string')v=String(v??'');const n=parseFloat(v.indexOf(',')<0?v:v.replace(',','.'));return isFinite(n)?n:0};
+export const tys=n=>n<1e4?String(n):String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0'); // 12 345 jak w toLocaleString('pl'), które za pierwszym razem trwa 9 ms
 // Tekst z pola, którego nie wolno zapisać jako liczby: minus, litery, dwa przecinki albo więcej niż max. Puste pole jest w porządku.
 export const badNum=(v,max)=>{const s=String(v??'').trim();return s!==''&&!(/^(\d+([.,]\d*)?|[.,]\d+)$/.test(s)&&num(s)<=max)};
 export const pl=(n,a,b,c)=>n+' '+(n===1?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
@@ -19,6 +20,9 @@ export const czyste=s=>{const t=bezSmieci(s).replace(/\t/g,' ');if(!/[A-Za-zÀ-�
 export const bezNumerow=(t,przed=/\S/)=>{let n=0,ile=0;const o=t.replace(/(^|\n|[,;] )([^\S\n]*)(\d{1,2})[.)][^\S\n]+(?=(\S))/g,(c,a,s,k,z)=>{if(+k!==n+1&&+k!==1)return c;n=+k;ile++;return przed.test(z)?a+s:c});return ile>1?o:t};
 /* Wartość liczona dopiero, gdy ktoś o nią zapyta, i tylko raz: const X=raz(()=>…), potem X(). Dla spisów, których nie potrzebuje pierwszy ekran. */
 export const raz=f=>{let x;return()=>x===undefined?x=f():x};
+/* Kolejność alfabetyczna jak localeCompare('pl'), które za pierwszym razem trwa 6 ms: odstępy i znaki, cyfry, litery; wielkość liter dopiero przy remisie */
+const ABC='aąbcćdeęfghijklłmnńoópqrsśtuvwxyzźż',litera=z=>{const i=ABC.indexOf(z);return i<0?z>='0'&&z<='9'?+z+100:z<'\x7f'?' _-,;:!?.\'"()[]{}@*/\\&#%`^+<=>|~$'.indexOf(z):(k=>k<0?300+z.charCodeAt(0):k+200)(ABC.indexOf(z.normalize('NFD')[0])):i+200};
+export const abc=(a,b)=>{const x=a.toLowerCase(),y=b.toLowerCase(),n=Math.min(x.length,y.length);for(let i=0;i<n;i++)if(x[i]!==y[i]){const d=litera(x[i])-litera(y[i]);if(d)return d}return x.length-y.length||(a===b?0:a>b?-1:1)};
 export const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 export const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 export const today=()=>dk(new Date()), pd=k=>new Date(+k.slice(0,4),k.slice(5,7)-1,+k.slice(8));

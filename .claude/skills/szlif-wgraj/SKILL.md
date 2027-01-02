@@ -9,7 +9,7 @@ Push trafia do telefonów prawdziwych ludzi. Wersję wydaje jedna osoba albo jed
 
 1. **Zbierz zmiany.** `git fetch origin main`, potem commity pojedynczo (cherry-pick) albo scalenie gałęzi. Cudze zmiany w `en/` pomiń, bo jest zamrożone. Sprawdź, że nie zostały znaczniki konfliktu: `git grep -n '^<<<<<<< '`, i że każdy plik się czyta: `for f in core/*.js ui/*.js platform/*.js; do node --input-type=module --check < $f || echo $f; done` (dwie takie same nazwy w jednym pliku kładą całą aplikację).
 
-2. **Numer.** Nowe pliki `.js` dopisz do `MODS` w `sw.js`, potem `node tools/wersja.js X.Y.Z`. Po zmianie `produkty.txt` puść `node tools/baza.mjs`. Podmieniony `baza.txt` albo plik z `vendor/` musi też dostać nowy numer (`DBV`, `PV`, `OV`, `DV`), inaczej telefony zostaną przy starym.
+2. **Numer.** Nowe pliki `.js` dopisz do `MODS` w `sw.js`, potem `node tools/wersja.js X.Y.Z` (składa też `ui/start.js`, z którego otwiera się Szlif na serwerze; po każdej późniejszej poprawce w kodzie `node tools/start.mjs` jeszcze raz). Po zmianie `produkty.txt` puść `node tools/baza.mjs`. Podmieniony `baza.txt` albo plik z `vendor/` musi też dostać nowy numer (`DBV`, `PV`, `OV`, `DV`), inaczej telefony zostaną przy starym.
 
 3. **„Co nowego”**, gdy ktoś zobaczy coś nowego: wiersz w `core/nowosci.js` i w `POLSKIE`, cel w `NWG` w `ui/app.js`, miejsce w `GDZIE` w `tests/nowosci.js`. Najwyżej cztery wiersze na wersję, tytuł zaczyna się od tego, co można zrobić.
 

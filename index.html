@@ -8,22 +8,25 @@
    Dlatego komplet poprzedniej idzie najpierw na bok, a gdy kod nowej nie dojdzie w 5 s, otwiera się poprzednia. Nową dociąga w tle sw.js. Gdy strona wczytała się obok sw.js (Safari nie zdążyło go obudzić), poprzedniej nie wolno wstawić: jej moduły poszłyby z sieci, a tam jest już nowy kod. tests/bez-sieci.js */
 {const S='ui/app.js?v=1.66.0',ja=S.split('=')[1];let by='';try{by=localStorage.getItem('fit.verpl')||localStorage.getItem('fit.ver')||''}catch(e){}
 const P='core/util core/state core/jezyk core/foods core/wbudowane core/podstawowe core/dania core/swiat core/z-polki core/miary core/zgadnij core/trening core/niezrobione core/cwiczenia core/nauka core/pierwszy core/rece core/miesnie core/nazwa-cw core/szukaj-cw ui/partie core/ostatnie ui/trening core/plyty ui/albumy ui/pas platform/store core/kopia core/zapis core/superseria ui/klocki ui/ruch ui/ruch-arkusz core/cele core/kupione core/zakupy core/stol core/piec core/moje-miary core/tluszcz core/napoje core/typowe ui/karta core/lodowka ui/stoper core/stoper ui/przesun'.split(' ').map(m=>m+'.js?v='+ja);
+/* Jeden plik startu (tools/start.mjs, docs/start.md): na serwerze i na 127.0.0.1 cały kod otwarcia idzie z ui/start.js, a mapa kieruje tam także moduły, o które proszą części wczytywane po stuknięciu. Na localhost, w podglądach i na iOS starszym niż 16.4 (nie zna mapy) idą osobne pliki. */
+const razem=/^127\.|\.github\.io$/.test(location.hostname)&&!!HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap'),G=razem?'ui/start.js?v='+ja:S;
+if(razem){const m=document.createElement('script');m.type='importmap';m.textContent=JSON.stringify({imports:Object.fromEntries([S,...P].map(u=>['./'+u,'./'+G]))});document.head.append(m);window.szRazem=[S,...P].map(u=>new URL(u,location.href).href);P.length=0}
 if(/#[Pp]=/.test(location.hash))P.push('ui/podaj.js?v='+ja,'core/podaj.js?v='+ja); // ktoś przychodzi z linkiem do planu albo posiłku
 const wez=(rel,href,o)=>document.head.append(Object.assign(document.createElement('link'),{rel,href,...o}));
 if(!by||by===ja)for(const h of P)wez('modulepreload',h); // wszystkie części naraz, a nie po trzy kolejki (tests/pierwszy-raz.js pilnuje listy)
 if(by)for(const f of 'barlow-latin-400 barlow-latin-ext-400 barlow-condensed-latin-600 barlow-condensed-latin-700 barlow-condensed-latin-ext-700 anton-latin-400 anton-latin-ext-400'.split(' '))wez('preload','fonts/'+f+'-normal.woff2',{as:'font',type:'font/woff2',crossOrigin:''}); // czcionki pierwszego ekranu leżą w telefonie: wzięte od razu są na czas i strona układa się raz. Za pierwszym razem w życiu poszłyby z sieci przed kodem
 /* Urwany plik (telefon przechodzi z Wi-Fi na LTE) kładzie cały start, a przeglądarka sama go nie ponawia. Safari pamięta nawet samą porażkę: następne wczytanie strony już o ten plik nie prosi (symulator, 30 grudnia 2026), dopiero fetch z cache:'reload' pyta serwer naprawdę.
    Dlatego najpierw wszystkie części przychodzą jeszcze raz w całości, co doszło, o to już nie proszę, a potem strona wczytuje się od nowa, najwyżej 6 razy. HEAD sprawdza, czy sieć już jest (sw.js go nie obsługuje). Nowej wersji pilnuje poprzednia, niżej */
-if(!by||by===ja)addEventListener('error',e=>{if(e.target.type!=='module')return;let n=6,k=0;try{n=+sessionStorage.szPon||0}catch(x){}if(n>5)return;const brak=new Set([S,...P]),
-  pon=async()=>{try{await fetch(S,{method:'HEAD',cache:'no-store'});await Promise.allSettled([...brak].map(async u=>{const r=await fetch(u,{cache:'reload'});if(r.ok){await r.arrayBuffer();brak.delete(u)}}))}catch(x){}
+if(!by||by===ja)addEventListener('error',e=>{if(e.target.type!=='module')return;let n=6,k=0;try{n=+sessionStorage.szPon||0}catch(x){}if(n>5)return;const brak=new Set([G,...P]),
+  pon=async()=>{try{await fetch(G,{method:'HEAD',cache:'no-store'});await Promise.allSettled([...brak].map(async u=>{const r=await fetch(u,{cache:'reload'});if(r.ok){await r.arrayBuffer();brak.delete(u)}}))}catch(x){}
     if(brak.size)return setTimeout(pon,Math.min(3e4,2000+500*k++));sessionStorage.szPon=n+1;location.reload()};pon()},true);
-if(!by||by===ja||!window.caches)document.write('<script type="module" src="'+S+'"><\/script>');
+if(!by||by===ja||!window.caches)document.write('<script type="module" src="'+G+'"><\/script>');
 else(async()=>{let h='',v='';try{await Promise.race([new Promise(o=>setTimeout(o,1500)),(async()=>{
     const c=await caches.open('dieta-trening-v2'),r=await c.match('./'),t=r?await r.text():'',w=(t.match(/ui\/app\.js\?v=([\d.]+)/)||[])[1];if(!w||w===ja)return;
     const p=await caches.open('szlif-poprzednia');await Promise.all((await c.keys()).filter(k=>k.url.endsWith('.js?v='+w)).map(async k=>{const m=await c.match(k);if(m)await p.put(k,m)}));h=t;v=w})()])}catch(e){}
   setTimeout(async()=>{if(!h||window.szlif||!navigator.serviceWorker?.controller||!await caches.match('ui/app.js?v='+v)||window.szlif)return;window.szlif=v;if(document.readyState!=='loading')window.stop();document.open();document.write(h);document.close()},5000); // odlicza od razu: strona urwana w połowie nie kończy się wczytywać nigdy, a po stop() w trakcie czytania open() nic nie robi
   if(document.readyState==='loading')await new Promise(o=>document.addEventListener('DOMContentLoaded',o));
-  if(window.szlif)return;const s=document.createElement('script');s.type='module';s.src=S;document.body.append(s)})()}</script>
+  if(window.szlif)return;const s=document.createElement('script');s.type='module';s.src=G;document.body.append(s)})()}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Szlif</title>
 <meta name="description" content="Prosty dziennik diety i treningu siłowego. Dane zostają w telefonie.">

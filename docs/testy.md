@@ -77,6 +77,14 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 
 Wynik to liczba błędów, niewygód i drobiazgów, lista ekranów i przycisków, które zniknęły albo doszły, oraz `tests/tester/wynik/raport.html` ze zrzutami. Wszystko jest porównane z `ostatni.json`; kod wyjścia 1 oznacza nowy błąd. Po wgraniu wersji `node tests/tester --zapisz` ustawia nowy punkt odniesienia. Części puszczone osobno (`OUT=a node tests/tester --tylko=zadania,zapis,losowo`, `OUT=b … --tylko=ekrany,pola`) składa w jeden raport `node tests/tester --razem=a,b`, też z `--zapisz`. Osobę dołożoną później (`--osoba=nauka`) `--po=b` prowadzi tylko tam, gdzie nie był jeszcze nikt z części `b`: kilkanaście sekund zamiast trzech minut. Klawiatury, aparatu i drgań prawdziwego iPhone'a tester nie widzi.
 
+### Tempo: ile pracy kosztuje każde stuknięcie
+
+`node tests/tester/tempo.js /stara /nowa` stuka wszystko, do czego da się dojść w trzech stuknięciach, na koncie z rokiem zmyślonych wpisów, i ciągnie palcem każdą liczbę. Wypisuje najcięższe stuknięcia i to, co w nowej wersji zwolniło albo przyspieszyło. Podejrzane o zwolnienie mierzy jeszcze do czterech razy; kod 1, gdy któreś zostanie. Jeden folder: sama lista. Po zmianie w jednym miejscu wystarczy `--tylko=tick,add`. Nie puszczaj razem z innymi testami.
+
+- **klatka**: czas procesora głównego wątku od palca do narysowanego ekranu. Na iPhonie z ekranem 120 Hz klatka trwa 8,3 ms. To komputer, nie telefon, więc porównuj wersje, a nie liczbę z limitem.
+- **elementy** „od nowa na zmienione” i **zapis** „znaków na zmienione”: ile pracy poszło na darmo. Te liczby nie zależą od komputera. Ptaszek, który zmienia jeden kafelek, a rysuje od nowa 300 elementów, ma 300 na 10.
+- **układ 2×**: strona liczona dwa razy w jednym stuknięciu. Zwykle kod pyta o położenie czegoś, co sam przed chwilą zmienił.
+
 ### Silnik Safari: `tests/safari`
 
 Te same testy, bez zmian w ich kodzie, na WebKicie z Playwrighta, bo ludzie mają iPhone'y, a reszta tego pliku chodzi w Chrome. Robi to maszyna GitHuba (w kontenerze jest tylko Chrome): w `tests/safari/start.txt` wpisz nazwy testów albo „wszystkie” i wgraj tę zmianę na gałąź, która stoi w `branches` w `.github/workflows/safari.yml`. Rusza tylko po zmianie `start.txt`, nigdy na `main`, idzie na ośmiu maszynach i trwa 3–5 minut. Zawsze kończy się na zielono, a wynik czyta `node tests/safari/wyniki.js` (ostatni bieg na tej gałęzi; z nazwą testu wszystkie jego błędy, z `--zdjecia=FOLDER` ekrany z chwili błędu). W logu są wiersze: `##W` test i liczba sprawdzeń, `##F` wiersz z błędem, `##E` koniec wypisu testu, który stanął, `##S` ostatnie stuknięcia, `##I` zdjęcie ekranu z chwili błędu (base64).

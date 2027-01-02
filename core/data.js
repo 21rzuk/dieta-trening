@@ -1,16 +1,17 @@
 /* Data w notatce: „Push 28.12”, „28.12.2026 owsianka”, „2026-12-28”, „pon. 28 grudnia”. Mówi, którego dnia to było. Bez DOM.
    Dawniej „28.12” bywało serią 28 kg na 12, rok gramami owsianki, a wszystko trafiało do dzisiaj.
    zDatami(tekst, {trening, dzis}) zamienia datę (z dniem tygodnia obok) na jeden znak, który niesie liczbę dni od dzisiaj; ZNAK go znajduje, dniOd czyta. Znak nie jest literą ani cyfrą, więc reszta czytnika go nie widzi. */
+import {WZ} from './wzor.js?v=1.65.0';
 export const ZNAK=/[\ue600-\uefff]/g,dniOd=z=>z.charCodeAt(0)-0xef00;
 const MC=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'],bezO=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),MCB=MC.map(bezO);
 // za datą nie stoi miara ani dalszy ciąg liczby: „1.05 l”, „10.12 km”, „22.10x5” to nie daty
 const JEDN='(?!\\d|[.,:/-]\\d|\\s*(?:%|×|(?:kg|g|gr|gram[a-zà-ỹ]*|dag|dkg|ml|l|litr[a-zà-ỹ]*|szt[a-zà-ỹ]*|zł|km|m|min[a-zà-ỹ]*|h|godz[a-zà-ỹ]*|sek[a-zà-ỹ]*|x|razy|na|kcal|powt[a-zà-ỹ]*|seri[aei])(?![a-zà-ỹ])))',R='(?: ?r(?:oku|[.])?(?![a-zà-ỹ]))?';
-const DATA=new RegExp('(?:(20\\d\\d)-(\\d\\d?)-(\\d\\d?)|(\\d\\d?)([./-])(\\d\\d?)\\5(20\\d\\d|\\d\\d)'+R+'|(\\d\\d?)([./])(0[1-9]|1[0-2])|(\\d\\d?)[. ]+('+MC.join('|')+'|'+MCB.join('|')+')(?![a-zà-ỹ])(?: (20\\d\\d)'+R+')?)[.]?'+JEDN,'giu');
+const DATA=WZ('(?:(20\\d\\d)-(\\d\\d?)-(\\d\\d?)|(\\d\\d?)([./-])(\\d\\d?)\\5(20\\d\\d|\\d\\d)'+R+'|(\\d\\d?)([./])(0[1-9]|1[0-2])|(\\d\\d?)[. ]+('+MC.join('|')+'|'+MCB.join('|')+')(?![a-zà-ỹ])(?: (20\\d\\d)'+R+')?)[.]?'+JEDN,'giu');
 const TYG='(?:poniedzia|wtor|środ|śród|srod|czwart|piąt|piat|sobot|niedziel)[a-zà-ỹ]*|(?:pon|wt|śr|sr|czw|pt|sob|ndz?|niedz)(?![a-zà-ỹ])',
-  TYG0=new RegExp('(^|[^a-zà-ỹ])(?:(?:we?|na) +)?\\(?(?:'+TYG+')[.,)]* *$','iu'),TYG1=new RegExp('^[ ,]*\\(?(?:'+TYG+')[.)]*','iu');
+  TYG0=WZ('(^|[^a-zà-ỹ])(?:(?:we?|na) +)?\\(?(?:'+TYG+')[.,)]* *$','iu'),TYG1=WZ('^[ ,]*\\(?(?:'+TYG+')[.)]*','iu');
 // słowa, które mogą stać przed samą datą w nagłówku
 const NAD='we?|ze?|na|dnia|dzień|dzien|data|wczoraj|przedwczoraj|dziś|dzisiaj|jedzenie|dieta|jadłospis|menu|posiłki|dziennik|jadł[ae]m|zjadł[ae]m|co',NAT=NAD+'|trening|sesja|siłownia|siłka|push|pull|legs?|upper|lower|fbw|full|body|góra|dół|nogi|klata|klatka|plecy|barki|ręce|[a-d]',
-  przed=(n,r)=>new RegExp('(?:^|[\\n,;(])\\s*(?:(?:'+n+')[\\s:,.(–-]+)*'+r+'$','iu'),PJ=przed(NAD,''),PT=przed(NAT,''),TYLKO=new RegExp('^[\\s:.,)(–-]*(?:(?:'+NAT+')[\\s:.,)(–-]*)*$','iu');
+  przed=(n,r)=>WZ('(?:^|[\\n,;(])\\s*(?:(?:'+n+')[\\s:,.(–-]+)*'+r+'$','iu'),PJ=przed(NAD,''),PT=przed(NAT,''),TYLKO=WZ('^[\\s:.,)(–-]*(?:(?:'+NAT+')[\\s:.,)(–-]*)*$','iu');
 const TOK=/(?:^|[\n,;])\s*([01]?\d|2[0-3])([.:])([0-5]\d)(?!\d)/g;
 // [{a, b, dz}]: gdzie stoi data (z dniem tygodnia obok) i ile to dni od dziś; dz: null, gdy datę trzeba tylko zdjąć ze zdania
 export function daty(t,{trening=0,dzis=new Date}={}){const D0=new Date(dzis.getFullYear(),dzis.getMonth(),dzis.getDate()),T=[...t.matchAll(TOK)].map(m=>({a:m.index+m[0].search(/\d/),v:+m[1]*60+ +m[3],s:m[2],m:m[3]})),O=[];let od=0;

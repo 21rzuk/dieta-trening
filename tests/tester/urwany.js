@@ -2,6 +2,7 @@
 // po każdym stuknięciu odtwarza pamięć telefonu z każdej chwili, w której coś do niej szło, otwiera na niej Szlif w drugim telefonie (bliźniak) i porównuje wpisy.
 // Zasady: po stuknięciu wpis jest w pamięci, zanim przeglądarka zrobi cokolwiek innego; w połowie zapisu jest stan sprzed stuknięcia albo po nim, nigdy mieszanka; samo otwarcie też można przerwać;
 // kto na chwilę otworzy starszą wersję albo angielską i coś w niej wpisze, po powrocie ma jedno i drugie. --pelna=400: w pamięci telefonu mieści się już tylko 400 znaków więcej.
+// każda zmiana idzie też do IndexedDB i od tej chwili wraca, choćby localStorage nie zdążył na dysk.
 // Nie zna sposobu zapisu: widzi tylko, co i kiedy idzie do localStorage i IndexedDB, a prawdą jest żywe S.
 const crypto=require('crypto'),{sens,roznica}=require('./dane');
 // Klucze, w których nie ma wpisów: gdy zmieniają się tylko one, nie trzeba otwierać bliźniaka. Nowego klucza tu nie ma, więc jest sprawdzany
@@ -14,12 +15,14 @@ const strona=pelna=>{const P=Storage.prototype,mc=new MessageChannel(),D=window.
   const stan=()=>D.S?JSON.stringify(D.S()):'',znak=()=>{if(!czeka){czeka=1;mc.port2.postMessage(0)}},wpis=x=>{D.L.push({...x,t:performance.now(),s:stan(),co:D.co});znak()};
   D.znak=mc.port1.onmessage=()=>{czeka=0;const s=stan(),o=D.L[D.L.length-1];if(s!==bylo||o&&o.typ!=='znak')D.L.push({typ:'znak',t:performance.now(),s:bylo=s,co:D.co})};
   for(const k of['setItem','removeItem','clear']){const f=P[k];P[k]=function(...a){if(pelna&&k==='setItem'&&this===localStorage&&zajete()-(this.getItem(a[0])||'').length+String(a[1]).length>+sessionStorage.__limit){wpis({typ:'nie',k,a:[a[0]]});throw new DOMException('pamięć pełna','QuotaExceededError')}const w=f.apply(this,a);if(this===localStorage)wpis({typ:'ls',k,a:a.map(String)});return w}}
-  const T=new WeakMap();for(const k of['put','add','delete','clear']){const f=IDBObjectStore.prototype[k];IDBObjectStore.prototype[k]=function(...a){const w=f.apply(this,a),t=this.transaction;let L=T.get(t);
-    if(!L){T.set(t,L=[]);t.addEventListener('complete',()=>wpis({typ:'idb',db:t.db.name,v:t.db.version,skl:[...t.db.objectStoreNames],L}))}L.push({k,skl:this.name,a});return w}}
+  const T=new WeakMap();for(const k of['put','add','delete','clear']){const f=IDBObjectStore.prototype[k];IDBObjectStore.prototype[k]=function(...a){const w=f.apply(this,a),t=this.transaction;let W=T.get(t);
+    if(!W){T.set(t,W={L:[],s0:''});t.addEventListener('complete',()=>wpis({typ:'idb',db:t.db.name,v:t.db.version,skl:[...t.db.objectStoreNames],...W}))}W.L.push({k,skl:this.name,a});W.s0=stan();return w}} // s0: S z chwili, gdy to szło do bazy
   for(const z of['click','input','change','pointerup','touchend','keydown'])addEventListener(z,e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-a],[id]');if(b)D.co=(b.dataset.a?'['+b.dataset.a+']':'#'+b.id)+' '+(b.getAttribute('aria-label')||b.textContent||'').trim().replace(/\s+/g,' ').slice(0,30);znak()},true)};
 
 const zLs=(ls,{k,a})=>{if(k==='clear')return{};const o={...ls};if(k==='setItem')o[a[0]]=a[1];else delete o[a[0]];return o};
 const zIdb=(idb,{db,v,skl,L})=>{const o={...idb},d=o[db]={v,skl:Object.fromEntries(skl.map(n=>[n,{...(o[db]?o[db].skl[n]:{})}]))};for(const{k,skl:n,a}of L)if(k==='clear')d.skl[n]={};else if(k==='delete')delete d.skl[n][a[0]];else d.skl[n][a[1]]=a[0];return o};
+// czy to, co poszło do IndexedDB, ma wpisy (całość albo dopiski), a nie na przykład sam model do zdjęć
+const wpisy=L=>L.some(({a})=>/"savedAt":\d/.test(typeof a[0]==='string'?a[0]:JSON.stringify(a[0])||''));
 const skrot=({ls,idb})=>crypto.createHash('sha1').update(JSON.stringify([Object.keys(ls).filter(k=>!OBOK.test(k)).sort().map(k=>[k,ls[k]]),idb])).digest('base64');
 
 module.exports=function urwany(T,{ile=3,zglos,now,pelna=0,powrot=''}){const pam=new Map(),wolni=[],czekaja=[],robota=new Set(),licz={chwil:0,otwarc:0,stuk:0,zle:0,urwane:0,odmow:0,powrotow:0};let blizniakow=0;T.dodatki=[[strona,pelna]];
@@ -55,14 +58,17 @@ module.exports=function urwany(T,{ile=3,zglos,now,pelna=0,powrot=''}){const pam=
     let op=[];for(const x of L){if(x.typ==='nie'){if(!OBOK.test(x.a[0])){U.dlug=U.dlug||[U.s];licz.odmow++}continue}if(x.typ!=='znak'){op.push(x);continue}
       const przed=U.s,po=sens(JSON.parse(x.s));if(x.co!==U.co&&x.co){U.co=x.co;U.slad.push(ekran+': '+x.co);licz.stuk++}U.ekran=ekran;U.t=x.t;
       if(U.dlug)U.dlug.push(po);if(!op.length&&po!==przed)poprawne(p,{ls:U.ls,idb:U.idb},U.dlug||[po],'Telefon zabił Szlif zaraz po stuknięciu, a zmiana nie była nigdzie zapisana');
-      op.forEach((y,i)=>{if(y.typ==='ls'){U.dawne.push({ls:U.ls,do:y.t,s:przed});U.ls=zLs(U.ls,y)}else{U.idb=zIdb(U.idb,y);
-          for(const d of U.dawne)if(y.t-d.do<=OPOZNIENIE)poprawne(p,{ls:d.ls,idb:U.idb},[...new Set([d.s,...U.stany.filter(z=>z.t>=d.do).map(z=>z.s),przed,po])],`Telefon padł po ${NAZWA(y)}, a localStorage nie zdążył na dysk`)}
+      if(po!==przed)U.winne.push({s:po,n:0,slad:U.slad.slice(-9)});
+      op.forEach((y,i)=>{if(y.typ==='ls'){U.dawne.push({ls:U.ls,do:y.t,s:przed});U.ls=zLs(U.ls,y)}else{U.idb=zIdb(U.idb,y);const s0=wpisy(y.L)&&sens(JSON.parse(y.s0));if(s0){const i=U.winne.findIndex(w=>w.s===s0);U.winne.splice(0,i<0&&s0===U.s?U.winne.length:i+1)}
+          for(const d of U.dawne)if(y.t-d.do<=OPOZNIENIE)poprawne(p,{ls:d.ls,idb:U.idb},s0?[s0]:[...new Set([d.s,...U.stany.filter(z=>z.t>=d.do).map(z=>z.s),przed,po])],`Telefon padł po ${NAZWA(y)}, a localStorage nie zdążył na dysk`)}
         poprawne(p,{ls:U.ls,idb:U.idb},U.dlug&&y.typ==='ls'?U.dlug:i<op.length-1?[przed,sens(JSON.parse(y.s||x.s)),po]:[po],`Telefon zabił Szlif po ${NAZWA(y)}, ${i+1}. z ${op.length} zapisów`)});
-      if(op.some(y=>y.typ==='idb'))U.dlug=null;op=[];U.s=po;U.stany.push({t:x.t,s:po});U.dawne=U.dawne.filter(d=>x.t-d.do<=OPOZNIENIE);U.stany=U.stany.filter(z=>x.t-z.t<=2*OPOZNIENIE)}}
+      if(op.some(y=>y.typ==='idb'))U.dlug=null;op=[];U.s=po;U.stany.push({t:x.t,s:po});U.dawne=U.dawne.filter(d=>x.t-d.do<=OPOZNIENIE);U.stany=U.stany.filter(z=>x.t-z.t<=2*OPOZNIENIE)}
+    // IndexedDB pisze w tle, więc dostaje na to trzy kroki. Zmiana, której tam nie ma, leży tylko w localStorage, a to przez pół sekundy nie jest na dysku
+    const w=U.winne.find(w=>++w.n>3);if(w){U.winne=[];licz.zle++;await zglos(p,p.o,'urwany-zapis',ekran,'drugie miejsce','Zmiana poszła do localStorage, a do IndexedDB nie. Gdy telefon padnie, zanim localStorage trafi na dysk, wpis zginie',w.slad)}}
   T.jest=async p=>{const byl=p.U;p.U=null;await jest0(p);if(p.B)return;const s=await p.evaluate(STAN).catch(()=>null);if(!s)return;const{L,ls0,swieza,idb,limit}=await p.evaluate(async()=>{const L=__D.L.splice(0),idb={};for(const{name,version}of await indexedDB.databases()){const b=await new Promise((ok,zle)=>{const q=indexedDB.open(name);q.onsuccess=()=>ok(q.result);q.onerror=()=>zle(q.error)}),skl={};
         for(const n of b.objectStoreNames){const t=b.transaction(n).objectStore(n),w=f=>new Promise(r=>{const q=t[f]();q.onsuccess=()=>r(q.result)}),[k,v]=[await w('getAllKeys'),await w('getAll')];skl[n]=Object.fromEntries(k.map((x,i)=>[x,v[i]]))}b.close();idb[name]={v:version,skl}}
       __D.L.length=0;return{L,ls0:__D.ls0,swieza:__D.swieza,idb,limit:+sessionStorage.__limit||0}});
-    let ls=ls0;for(const x of L)if(x.typ==='ls')ls=zLs(ls,x);const st=sens(JSON.parse(s));p.U={ls,idb,limit,dlug:null,s:st,t:0,co:'',ekran:'Start',slad:byl&&!swieza?byl.slad.concat('zamknięcie i ponowne otwarcie'):[],stany:[{t:0,s:st}],dawne:[],n:byl?byl.n:0};await p.evaluate(()=>__D.znak())};
+    let ls=ls0;for(const x of L)if(x.typ==='ls')ls=zLs(ls,x);const st=sens(JSON.parse(s));p.U={ls,idb,limit,dlug:null,s:st,t:0,co:'',ekran:'Start',slad:byl&&!swieza?byl.slad.concat('zamknięcie i ponowne otwarcie'):[],stany:[{t:0,s:st}],dawne:[],winne:[],n:byl?byl.n:0};await p.evaluate(()=>__D.znak())};
   T.krok=async(p,ms)=>{await krok0(p,ms);if(!p.B)await zbierz(p)};
   // zwykły tester czyta zapis przez wyjście w tło, a ono dopisuje wszystko, co czeka. Tu wyjście w tło zdarza się raz na osiem razy, żeby zabicie bez uprzedzenia miało co zgubić
   T.czytaj=async p=>{if(!p.U)return czytaj0(p);if(++p.U.n%8===0){p.U.slad.push('wyjście w tło');await czytaj0(p);await zbierz(p)}return JSON.parse(await p.evaluate(()=>JSON.stringify(__D.S())))};

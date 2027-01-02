@@ -13,7 +13,7 @@ ok([...z.moduly].sort().join()===['ui/app.js',...P].sort().join(),'w pliku są d
 const{BASE,unitsOf}=await import('../core/foods.js?v='+V),skrot=JSON.stringify(BASE.map(f=>[f,unitsOf(f.name)]));
 const b=await chromium.launch({...(CHROME?{executablePath:CHROME}:{}),args:['--no-sandbox']}),stan=JSON.stringify(rok(Date.now(),{dni:20,treningi:4}));
 async function telefon(host,o={}){const u=`http://${host}:${PORT}/`,c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:scheme,serviceWorkers:o.sw?'allow':'block',timezoneId:'Europe/Warsaw',locale:'pl-PL'}),p=await c.newPage(),bl=[],js=[];p.setDefaultTimeout(9000);
-  await c.route(x=>/openfoodfacts\.org/.test(x.hostname),r=>r.abort());p.on('pageerror',e=>bl.push(e.message));
+  await c.route(x=>/openfoodfacts\.org/.test(x.hostname),r=>r.abort());p.on('pageerror',e=>bl.push(e.message));if(o.bezMapy)await c.route(x=>x.pathname==='/',async r=>{const w=await r.fetch();await r.fulfill({response:w,body:(await w.text()).replace('document.head.append(m);','')})});
   await p.goto(u+'manifest.webmanifest');await p.evaluate(([s,V])=>{localStorage['fit.v1']=s;localStorage['fit.zdr']='1';localStorage['fit.ver']=V;localStorage['fit.nowe']=V},[stan,V]);if(o.stary)await c.addInitScript(()=>{HTMLScriptElement.supports=t=>t==='module'||t==='classic'});
   p.on('request',r=>{const m=r.url().match(/\/((?:core|ui|platform)\/[^?]+\.js)/);if(m)js.push(m[1])});await p.goto(u);await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(500);return{c,p,bl,js,u}}
 const ile=p=>p.evaluate(()=>{const S=zapisane(),d=Object.values(S.days).sort((a,b)=>a.id<b.id?1:-1)[0];return d.items.map(i=>i.name).join()});
@@ -39,4 +39,7 @@ ok(!bl.length,'bez błędów '+bl.slice(0,2).join(' | '));await c.close()}
 
 // 4. localhost i iPhone sprzed iOS 16.4: osobne pliki jak dotąd
 for(const[n,h,o]of[['localhost','localhost',{}],['przeglądarka bez mapy importów','127.0.0.1',{stary:1}]]){const{c,p,bl,js}=await telefon(h,o);ok(!js.includes('ui/start.js')&&js.filter(f=>P.includes(f)).length===P.length&&js.includes('ui/app.js'),n+': osobne pliki, '+js.length);ok(/Bułka/.test(await wpisz(p))&&!bl.length,n+': zdanie działa '+bl.slice(0,2).join(' | '));await c.close()}
+// 5. mapa importów nie zadziałała, choć przeglądarka mówi, że ją zna: części po stuknięciu się nie wczytują, a drugi dziennik obok pierwszego nie powstaje
+{const{c,p,js}=await telefon('127.0.0.1',{bezMapy:1}),przed=await ile(p);await p.locator('[data-a=mow]:visible').first().tap();await p.waitForSelector('#toast.on');const t=await p.locator('#toast').innerText(),drugi=await p.evaluate(V=>import('/core/state.js?v='+V).then(()=>'wczytał się',e=>e.message),V);
+ok(js[0]==='ui/start.js'&&/Nie wczytała się część/.test(t)&&/drugi dziennik/.test(drugi)&&await ile(p)===przed,'bez działającej mapy: „'+t.split('\n')[0]+'”, '+drugi);await c.close()}
 await b.close();console.log(fails?fails+' BŁĘDÓW':'Wszystko dobrze');process.exit(fails?1:0)})();

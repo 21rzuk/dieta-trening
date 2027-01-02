@@ -1,5 +1,5 @@
 /* Plik złożony przez tools/start.mjs z 48 modułów. Nie zmieniać ręką: zmiany robi się w źródłach. */
-const START='1.67.0';
+const START='1.68.0';
 let S,arkInit;
 // core/util.js
 let $0r,$0r1,$0d1,$0num,$0badNum,$0pl,$0zPamiecia,$0nzCaly,$0nz,$0nzWiele,$0bezSmieci,$0czyste,$0bezNumerow,$0raz,$0uid,$0dk,$0today,$0pd,$0shift,$0DN,$0MN,$0dlabel,$0dshort,$0MND,$0dlugo,$0mmss,$0e1,$0mala,$0same,$0ago,$0monday,$0yr,$0nb;
@@ -45,6 +45,7 @@ const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski','Drugie śniadanie'];
 const DEF={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1};
 const KINDS=['days','foods','routines','workouts','favs','bought','par','lista'];
 const blank=()=>({settings:{...DEF},...Object.fromEntries(KINDS.map(k=>[k,{}])),savedAt:0});  
+if(globalThis.document&&globalThis.szDziennik)throw Error('drugi dziennik na stronie');globalThis.szDziennik=1;
 S=blank();
 const setS=v=>{S=v};  
 const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),isD=k=>/^\d{4}-\d\d-\d\d$/.test(k);
@@ -1674,7 +1675,7 @@ function count(){let p=firstBw()+JSON.stringify(S.settings.rf||{});for(const w o
 const albumOf=(id,bez)=>{if(!bez)count();return A[id]||null};
 
 let draw=null,loading=null;const done=new Map;
-const load=()=>loading??=import('./okladki.js?v=1.67.0').then(async m=>{await m.ready();draw=m.cover}).catch(()=>{loading=null});  
+const load=()=>loading??=import('./okladki.js?v=1.68.0').then(async m=>{await m.ready();draw=m.cover}).catch(()=>{loading=null});  
 const px=el=>Math.round(el.clientWidth*Math.min(devicePixelRatio||1,3));
 function put(el){const a=A[el.dataset.cv];if(!a||!el.clientWidth)return;const n=px(el),k=[a.id,a.nr,a.title,a.reps,a.kg,a.rec,n].join('|');
   let c=done.get(k);if(!c||c.isConnected&&c.parentNode!==el){c=document.createElement('canvas');draw(c,a,n);done.set(k,c);if(done.size>12)done.delete(done.keys().next().value)}
@@ -1704,7 +1705,7 @@ function silence(){
   return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
 let quiet;
 async function song(a){const k=a.id+'|'+a.reps+'|'+a.kg+'|'+a.sets;if(mem.has(k))return mem.get(k);
-  const T=await import('./tasma.js?v=1.67.0');
+  const T=await import('./tasma.js?v=1.68.0');
   bit??=(async()=>{const q=await fetch('bit11.mp3?v=1');if(!q.ok)throw new Error('bit '+q.status);return T.loadBit(new File([await q.blob()],'bit11.mp3'))})();
   let b;try{b=await bit}catch(e){bit=null;throw e}
   const x=await T.flip(b,a);x.url=URL.createObjectURL(x.blob);mem.set(k,x);
@@ -2950,28 +2951,28 @@ const pobierz=async(u,byl)=>{if(byl.has(u))return;byl.add(u);const q=await fetch
 const calosc=f=>NATIVE||!MAM.size||navigator.serviceWorker&&navigator.serviceWorker.controller?f():pobierz(new URL(String(f).match(/'([^']+)'/)[1],import.meta.url).href,new Set(MAM)).then(f);
 const potem=(plik,wez)=>{let p=null;const ja=()=>{if(p)return p;const wolno=setTimeout(()=>toast('Wolna sieć, jeszcze wczytuję'),4000);return p=calosc(plik).then(m=>wez(taSama(m))).finally(()=>clearTimeout(wolno)).catch(e=>{p=null;if(up.v)toast('Jest nowa wersja. Odśwież i spróbuj jeszcze raz',upGo,'Odśwież');else toast('Nie wczytała się część Szlifu. Sprawdź internet',()=>ja().then(()=>$('#fl')?flist():zpRusz&&$('#zpt')?zpRusz():toast('Już jest, stuknij jeszcze raz'),()=>{}),'Spróbuj ponownie');throw e})};return ja};
 let DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,skroty,slysze,niePokarm,rzadka,zwykle1,Baza,robota,gotowe,wTle,ileG,szukaj,TZ;
-let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.67.0'),m=>{({DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,skroty,slysze,niePokarm,rzadka,zwykle1,Baza,robota,gotowe,wTle,ileG,szukaj,TZ}=m);const D0=dzienZ;dzienZ=(t,p)=>{const D=D0(t,p);return D&&S.settings.ds===0?D.map(d=>d.m===4?{...d,m:3}:d):D};ROZ=1});  
+let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.68.0'),m=>{({DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,skroty,slysze,niePokarm,rzadka,zwykle1,Baza,robota,gotowe,wTle,ileG,szukaj,TZ}=m);const D0=dzienZ;dzienZ=(t,p)=>{const D=D0(t,p);return D&&S.settings.ds===0?D.map(d=>d.m===4?{...d,m:3}:d):D};ROZ=1});  
 let MB,przygotuj,wPamieci,naTekst,wybierz,zTekstu,zapisz,OKO;
-const aparat=potem(()=>import('./aparat.js?v=1.67.0'),m=>{({MB,przygotuj,wPamieci,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
+const aparat=potem(()=>import('./aparat.js?v=1.68.0'),m=>{({MB,przygotuj,wPamieci,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
 const dajU=m=>{m.init({IC,INFO,LIM,ZDR,ZDRK,baza:()=>DB,brakP,brudne:()=>{brud=1},close,dodaj:()=>A.add({m:addMeal}),drg,esc,et,etyGal,etyIn,etyRada,gf,gone,hm,isNew,loadDB,loadDB8,naDzis:()=>{cur=today()},naTrening:()=>{tab='trening'},nbFmt,nbx,pg,pisz,pobranie,porcja:f=>zKes(()=>portion({...f,own:1})),posilek:()=>addMeal,posilekNa,potem,pusto:()=>A.ob(),render,rutyny,sheet,skan:()=>A.skan(),startScan,toast,up,upCheck,uwAdr,verCard,wlDodaj,wrong,zA,zamiana:()=>parItem||swapItem});Object.assign(A,m.akcje)};  
-let zpRusz,zpWpis;const planT=potem(()=>import('./plan-tekst.js?v=1.67.0'),m=>{({zpRusz,zpWpis}=m);dajU(m)});  
-let hsPlik,hsWpis;const histU=potem(()=>import('./historia.js?v=1.67.0'),m=>{({hsPlik,hsWpis}=m);dajU(m)});  
-let SET;const ustU=potem(()=>import('./ustawienia.js?v=1.67.0'),m=>{SET=m.SET;dajU(m)});  
-let wykW,tydzHtml,dlaczego;const liczby=potem(()=>import('./liczby.js?v=1.67.0'),m=>{({wykW,tydzHtml,dlaczego}=m)});  
-let GRUPY,NOWE,nowsze;const nowosci=potem(()=>import('../core/nowosci.js?v=1.67.0'),m=>{({GRUPY,NOWE,nowsze}=m)});  
-let zegar,stos;const zegM=potem(()=>import('./ruch-zegar.js?v=1.67.0'),m=>{({zegar}=m)}),stosM=potem(()=>import('./ruch-stos.js?v=1.67.0'),m=>{({stos}=m)});  
-const ruchP=()=>setTimeout(()=>{for(const f of['zegar','stos'])import(`./ruch-${f}.js?v=1.67.0`).catch(()=>{})},900);  
+let zpRusz,zpWpis;const planT=potem(()=>import('./plan-tekst.js?v=1.68.0'),m=>{({zpRusz,zpWpis}=m);dajU(m)});  
+let hsPlik,hsWpis;const histU=potem(()=>import('./historia.js?v=1.68.0'),m=>{({hsPlik,hsWpis}=m);dajU(m)});  
+let SET;const ustU=potem(()=>import('./ustawienia.js?v=1.68.0'),m=>{SET=m.SET;dajU(m)});  
+let wykW,tydzHtml,dlaczego;const liczby=potem(()=>import('./liczby.js?v=1.68.0'),m=>{({wykW,tydzHtml,dlaczego}=m)});  
+let GRUPY,NOWE,nowsze;const nowosci=potem(()=>import('../core/nowosci.js?v=1.68.0'),m=>{({GRUPY,NOWE,nowsze}=m)});  
+let zegar,stos;const zegM=potem(()=>import('./ruch-zegar.js?v=1.68.0'),m=>{({zegar}=m)}),stosM=potem(()=>import('./ruch-stos.js?v=1.68.0'),m=>{({stos}=m)});  
+const ruchP=()=>setTimeout(()=>{for(const f of['zegar','stos'])import(`./ruch-${f}.js?v=1.68.0`).catch(()=>{})},900);  
 const stosH=(id,vol)=>`<div class="stos" data-id="${id}"><canvas aria-hidden="true"></canvas><p><b>${r(vol).toLocaleString('pl')}</b><span>kg razem</span></p></div>`;
-let sladOtw,sladyInit,bezSladow,saSlady;const sladow=potem(()=>import('./slady.js?v=1.67.0'),m=>{({otworz:sladOtw,sladyInit,bezSladow,saSlady}=m);Object.assign(A,m.akcje);sladStart()});  
-let PT=null;const popr=potem(()=>import('./popraw-trening.js?v=1.67.0'),m=>{PT=m}),zPT=f=>PT?f():void popr().then(f,()=>{});  
-let jak3;const opisy=potem(()=>import('../core/jak-cwiczenie.js?v=1.67.0'),m=>{jak3=m.jak});
+let sladOtw,sladyInit,bezSladow,saSlady;const sladow=potem(()=>import('./slady.js?v=1.68.0'),m=>{({otworz:sladOtw,sladyInit,bezSladow,saSlady}=m);Object.assign(A,m.akcje);sladStart()});  
+let PT=null;const popr=potem(()=>import('./popraw-trening.js?v=1.68.0'),m=>{PT=m}),zPT=f=>PT?f():void popr().then(f,()=>{});  
+let jak3;const opisy=potem(()=>import('../core/jak-cwiczenie.js?v=1.68.0'),m=>{jak3=m.jak});
 let kes,kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ;
-let KES=0,kesP=null;const kesy=()=>kesP||(kesP=Promise.all([import('../core/kesy.js?v=1.67.0'),import('./kesy.js?v=1.67.0')]).then(([a,m])=>{taSama(a);taSama(m);kes=a.kes;({kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ}=m);kesInit();KES=1}).catch(()=>{kesP=null})),zKes=f=>KES?f():void kesy().then(f);  
+let KES=0,kesP=null;const kesy=()=>kesP||(kesP=Promise.all([import('../core/kesy.js?v=1.68.0'),import('./kesy.js?v=1.68.0')]).then(([a,m])=>{taSama(a);taSama(m);kes=a.kes;({kesAudio,kesD,kesG,kesHtml,kesInit,kesStart,kesT,kesZ}=m);kesInit();KES=1}).catch(()=>{kesP=null})),zKes=f=>KES?f():void kesy().then(f);  
 addEventListener('pointerdown',e=>{if(!KES&&e.target.closest&&e.target.closest('pas-n[data-k=g],[data-a=editItem],[data-a=pick]'))kesy()},{passive:true,capture:true});  
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IC={cam:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h4L9 5h6l1.5 2.5h4v11.5h-17z"/><circle cx="12" cy="13" r="3.6"/></svg>',mik:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>',qr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 14v2M14 20h2M19 19h1v1"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor"/></svg>',cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>',clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><path d="M10.0 5.3L10.2 2.6L13.8 2.6L14.0 5.3L15.3 5.8L17.4 4.1L19.9 6.6L18.2 8.7L18.7 10.0L21.4 10.2L21.4 13.8L18.7 14.0L18.2 15.3L19.9 17.4L17.4 19.9L15.3 18.2L14.0 18.7L13.8 21.4L10.2 21.4L10.0 18.7L8.7 18.2L6.6 19.9L4.1 17.4L5.8 15.3L5.3 14.0L2.6 13.8L2.6 10.2L5.3 10.0L5.8 8.7L4.1 6.6L6.6 4.1L8.7 5.8z"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',ok2:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13l4 4 8.5-9M11 16l1.2 1L22 7.5"/></svg>',food:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3zm0 8v10"/></svg>',gym:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/></svg>',chart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 4-6"/></svg>',plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',mi:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',st:'<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Ulubiony"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg>',up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',sh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg>',go:'<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',dots:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'};
 
-const VER='1.67.0';if(globalThis.szlif)throw Error('stoi już inna wersja');globalThis.szlif=VER;  
+const VER='1.68.0';if(globalThis.szlif)throw Error('stoi już inna wersja');globalThis.szlif=VER;  
 const ZDRK='Szlif to dziennik, nie porada medyczna. Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza.';
 const ZDR=['Aplikacja pomaga zapisywać jedzenie i treningi. Nie jest poradą medyczną ani dietetyczną i nie zastąpi lekarza, dietetyka ani trenera.',
   'Przed zmianą diety albo rozpoczęciem treningu skonsultuj się z lekarzem, zwłaszcza przy chorobach, w ciąży i po urazach.',
@@ -3755,10 +3756,10 @@ function flist(trwa){
     :cand.length?(typo?`<p class="cap fhint">Nic nie pasuje dokładnie. Podobne nazwy:</p>`:'')+`<div class="card">${rows(0,2)}${kcRow(q,w)}${rows(2,wid)}</div>`:!q?'':`<div class="card"><div class="empty">${DB?'Nie mam tego w telefonie.'+(swapItem||parItem?'':` Ile to mniej więcej kcal?<div class="chips" style="justify-content:center">${kcCh([300,500,700,900])}</div>`):'<span class="spin"></span> Wczytuję bazę produktów'}</div></div>`);reszta(wid,rowFood);
   if(onQ!==txt||!$('#on .empty,#on .card'))$('#on').innerHTML=(raw.length>1&&!kc?`<button class="btn sec2 wide" data-a="online">Szukaj w bazie online</button>`:'')+(fromDB?`<p class="cap" style="padding-left:0">Dane między innymi z Open Food Facts. Sprawdź z etykietą.</p>`:'');
 }
-let PG=null;const pg={par:null},parM=potem(()=>import('./paragon.js?v=1.67.0'),m=>{PG=m;dajU(m)}),zPar=f=>PG?f():void parM().then(f,()=>{}),  
+let PG=null;const pg={par:null},parM=potem(()=>import('./paragon.js?v=1.68.0'),m=>{PG=m;dajU(m)}),zPar=f=>PG?f():void parM().then(f,()=>{}),  
   parPick=f=>{const i=parItem.i;parItem=null;zPar(()=>PG.wybrany(i,f))};  
 let ET=null;const et={w:null,nm:'',kod:''},  
-  etM=potem(()=>import('./wlasny.js?v=1.67.0'),m=>{ET=m;dajU(m)}),zEt=f=>ET?f():void etM().then(f,()=>{});
+  etM=potem(()=>import('./wlasny.js?v=1.68.0'),m=>{ET=m;dajU(m)}),zEt=f=>ET?f():void etM().then(f,()=>{});
 const etyIn=(raz,cls='')=>`<label class="btn wide${cls}" for="etf" data-a="parFoto" style="margin:0 0 8px;cursor:pointer">${raz}</label><input id="etf" type="file" accept="image/*" capture="environment" hidden>`,
   etyGal=()=>`<label class="btn ghost wide" for="etg" data-a="parFoto" style="margin:0 0 8px;cursor:pointer">Wybierz z galerii</label><input id="etg" type="file" accept="image/*" hidden>`;
 const etyRada='Zrób je z bliska i bez odblasku, tak żeby tabela wartości odżywczych wypełniała kadr.';
@@ -3834,7 +3835,7 @@ async function lookup(code,znow){
   }catch(e){if(znow)await new Promise(ok=>setTimeout(ok,400));if($('#scst'))kodBezSieci(code,znow)}  
 }
 
-let POD=null;const podM=potem(()=>import('./podaj.js?v=1.67.0'),m=>{POD=m;dajU(m)}),zPod=f=>POD?f():void podM().then(f,()=>{}),podZ=t=>/#[Pp]=[^\s#]/.test(t);  
+let POD=null;const podM=potem(()=>import('./podaj.js?v=1.68.0'),m=>{POD=m;dajU(m)}),zPod=f=>POD?f():void podM().then(f,()=>{}),podZ=t=>/#[Pp]=[^\s#]/.test(t);  
 addEventListener('hashchange',()=>{if(podZ(location.hash))zPod(()=>POD.podStart())});
 const robione=w=>w.ex.filter(e=>e.sets.some(s=>s.done));
 const rutyny=()=>{const k=x=>x.d==null?9:(x.d+6)%7;return Object.values(S.routines).filter(x=>x.ex.length).sort((a,b)=>k(a)-k(b)||(a.o||0)-(b.o||0))};
@@ -3862,7 +3863,7 @@ function sedzOtw(ei){const w0=active(),e0=w0&&w0.ex[ei];if(sedzCz||$('#sdz')||!w
   const gdzie=r=>{const w=active(),c=w&&curS(w),i=w?[w.ex.indexOf(e0),c?c[0]:-1,...w.ex.keys()].find(i=>i>=0&&sedzR(w.ex[i].name)===r&&w.ex[i].sets.some(s=>!s.done&&!byl.has(s))):undefined;return i===undefined?null:{i,e:w.ex[i],n:w.ex[i].sets.findIndex(s=>!s.done&&!byl.has(s))}};
   const kgs=s=>num(s.w)>0?kg(num(s.w))+'\u00a0kg':'',opis=g=>{if(!g)return'';const s=g.e.sets[g.n];return[g.e.name,`seria ${g.n+1} z ${g.e.sets.length}`,kgs(s),num(s.r)?`cel ${s.r}`:''].filter(Boolean).join(' · ')};
   const tekst=()=>{const{g,s,bez,n}=ost,co=`${g.e.name}: ${kgs(s)?kgs(s)+'\u00a0×\u00a0':''}${n}`;return!n?'Nic nie wpisane.':bez?`${co}. Brakuje ciężaru: wpisz go potem i odhacz serię.`:`${co}. Wpisane, seria ${g.n+1} z ${g.e.sets.length}.`};
-  calosc(()=>import('./sedzia.js?v=1.67.0')).then(m=>{sedzCz=0;m.sedzia({ac:actx,znam:lsGet('fit.sedz')==='1',naStart(){lsSet('fit.sedz','1')},
+  calosc(()=>import('./sedzia.js?v=1.68.0')).then(m=>{sedzCz=0;m.sedzia({ac:actx,znam:lsGet('fit.sedz')==='1',naStart(){lsSet('fit.sedz','1')},
     ruchy:[...new Set(w0.ex.map(e=>sedzR(e.name)).filter(Boolean))],celDla:r=>opis(gdzie(r)),teraz(){const w=active(),c=w&&curS(w),e=w&&w.ex.includes(e0)&&e0.sets.some(s=>!s.done)?e0:c&&w.ex[c[0]];return e?sedzR(e.name):null},
     naSerie(n,k){ost=null;const g=gdzie(k.ruch);if(!g)return{tekst:'Wszystkie serie tego ćwiczenia są już zrobione, więc nic nie wpisuję.'};
       const s=g.e.sets[g.n],r0=s.r,bez=noKg(g.e.name,s.w);s.r=String(n);

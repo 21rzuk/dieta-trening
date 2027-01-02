@@ -1,9 +1,9 @@
 /* Szukanie ćwiczenia po nazwie: wybacza literówkę i odmianę, zna potoczne nazwy („ława”, „rdl”, „goblet”) i partie („tył barku”, „dwójki”). Bez DOM. Test: tests/cwiczenia.js.
    Zwykłe słowa pasują początkiem do nazwy albo do słów z SLOWA; potoczną nazwę czyta ktore() z „Nowego planu”, literówkę near() z szukania produktów. */
-import {nz} from './util.js?v=1.67.0';
-import {typoAlts,vocab} from './foods.js?v=1.67.0';
-import {ktore} from './nazwa-cw.js?v=1.67.0';
-import {partie} from './miesnie.js?v=1.67.0';
+import {nz} from './util.js?v=1.68.0';
+import {typoAlts,vocab} from './foods.js?v=1.68.0';
+import {ktore} from './nazwa-cw.js?v=1.68.0';
+import {partie} from './miesnie.js?v=1.68.0';
 const PART={klatka:'klatka klata',plecy:'plecy grzbiet',barki:'barki ramiona',biceps:'biceps rece',triceps:'triceps rece',czworki:'nogi uda czworki przod',dwojki:'nogi uda dwojki tyl',posladki:'nogi posladki tylek',lydki:'nogi lydki',brzuch:'brzuch core abs'};
 const SLOWA=[[/^(?!uginanie|wioslow|brzusz).*(lawce|lawk)/,'lawa lawka'],[/^wyciskanie sztangi na lawce/,'lezac plaska bench'],[/porecz/,'dipy'],[/face pull|odwrotne/,'tyl barku'],[/martwy/,'mc'],[/rumunsk/,'rdl'],[/przysiad/,'siady'],[/szrugs/,'kaptury'],[/zolniersk/,'wojskowe nad glowe'],[/^wyciskanie (hantli|sztangi) siedzac/,'nad glowe'],[/drazku|podciag/,'drazek'],[/wioslow/,'wioslo'],[/przywodz/,'nogi uda przywodziciele'],[/odwodz/,'odwodziciele'],[/suwnic/,'leg press'],[/allahy/,'spiecia wyciag'],[/bram|wyciag/,'linki'],[/smith/,'suwnica smitha']];
 const pam=new Map,slowa=n=>{let x=pam.get(n);if(!x){const k=nz(n),m=partie(n);x=(k+' '+(m&&PART[m.g]||'')+' '+SLOWA.filter(q=>q[0].test(k)).map(q=>q[1]).join(' ')).split(/[^a-z0-9]+/).filter(Boolean);pam.set(n,x)}return x};

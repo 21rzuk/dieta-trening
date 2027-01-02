@@ -14,7 +14,7 @@ const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:
 await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.fulfill({status:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"status":0}'}));
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);localStorage.setItem('fit.zdr','1')},JSON.stringify(SEED));
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
+await p.goto((process.env.URL0||'http://localhost:8123/'));await p.waitForTimeout(600);
 await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').first().click();
 await p.fill('#q','nutella');await p.waitForFunction(()=>/Nutella/.test(document.querySelector('#fl').innerText));
 // wiersze tuż po literze (jeszcze przed klatką) i po chwili

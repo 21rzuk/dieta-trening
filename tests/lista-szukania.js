@@ -34,5 +34,11 @@ const y=await p.evaluate(async()=>{const s=document.querySelector('#sheet'),a=s.
 ok(y.a>500&&y.a===y.b&&y.b===y.c&&y.n>=60,'ten sam tekst rysuje się cały naraz, przewinięcie zostaje '+JSON.stringify(y));
 await p.locator('#fl .row [data-a=pick]').nth(45).click();await p.waitForTimeout(400);
 ok((await p.locator('#sheet').innerText()).toLowerCase().includes(n.toLowerCase()),'stuknięcie w 46. wiersz otwiera ten produkt: '+n);
+// otwarcie z długą listą ulubionych: najpierw to, co mieści ekran, zaraz potem reszta, także sekcja pod ulubionymi
+{const S2={...SEED,days:{[D(-1)]:{items:[1,2,3].map(i=>({id:'b'+i,meal:0,name:'Danie '+i,kcal:300,p:20,f:15,c:10,g:150}))}},favs:Object.fromEntries([...Array(40)].map((_,i)=>['f:ulub '+i,{id:'f:ulub '+i,name:'Ulub '+i,kcal:100,p:5,f:5,c:5,g:50+i,u:1}]))},q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));
+await q.addInitScript(s=>localStorage.setItem('fit.v1',s),JSON.stringify(S2));await q.goto(process.env.URL0||'http://localhost:8123/');await q.waitForTimeout(600);await posilek(q,0);
+const o=await q.evaluate(async()=>{const W=()=>[...document.querySelectorAll('#fl .row [data-a=pick]')].map(x=>x.dataset.i+' '+x.innerText.replace(/\s+/g,' ')),H=()=>[...document.querySelectorAll('#fl .fh')].map(x=>x.textContent);[...document.querySelectorAll('[data-a=add][data-m="0"]')].find(x=>x.getClientRects().length).click();const od=W();await new Promise(r=>setTimeout(r,150));return{od,po:W(),h:H(),k:[...document.querySelectorAll('#fl>.card')].map(c=>c.querySelectorAll('[data-a=pick]').length)}});
+ok(o.od.length>=13&&o.od.length<20&&o.po.length>=43&&o.od.every((x,i)=>x===o.po[i])&&o.po.every((x,i)=>x.startsWith(i+' ')),`otwarcie z ulubionymi: od razu ${o.od.length}, zaraz potem ${o.po.length} wierszy po kolei`);
+ok(o.h.join()==='Ulubione,Ostatnio jedzone'&&o.k.slice(-2)[0]===40,'ulubione i ostatnio jedzone dalej osobno: '+o.h.join(', ')+' '+o.k);await q.close()}
 ok(!errs.length,'bez błędów w konsoli '+errs.slice(0,2));
 await b.close();console.log(fails?`\n${fails} błędów`:'\nWszystko działa');process.exit(fails?1:0)})();

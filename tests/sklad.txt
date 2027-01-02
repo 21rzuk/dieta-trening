@@ -373,7 +373,7 @@ papryka faszerowana mięsem mielonym i ryżem|papryka faszerowana=300
 papryka faszerowana i ryż|papryka faszerowana=300;ryz bialy ugotowany=200
 gołąbki z mięsem i ziemniakami|golabki z ryzem i miesem (bez sosu)=250;ziemniaki=250
 kapusta z grochem i grzybami|kapusta z grochem=150
-curry, składniki: kurczak, mleko kokosowe, papryka, ryż|piers z kurczaka pieczona=150;mleko kokosowe=100;papryka czerwona=150;ryz bialy ugotowany=200
+curry, składniki: kurczak, mleko kokosowe, papryka, ryż|curry (przyprawa)=2;piers z kurczaka pieczona=150;mleko kokosowe=100;papryka czerwona=150;ryz bialy ugotowany=200
 omlet, składniki: szpinak, feta|omlet=120;szpinak=100;feta=30
 owsianka robiona z płatków i mleka, banan|owsianka na mleku=300;banan=120
 owsianka, składniki: płatki owsiane, jogurt, maliny|platki owsiane=60;jogurt naturalny=150;maliny=100
@@ -449,21 +449,3 @@ papryka faszerowana mięsem i kuskusem|papryka faszerowana=300
 zupa moja ukochana kwaśnica|kwasnica=350
 do tego zupa, pyszny żurek|zurek z kielbasa i jajkiem=400
 zupa i żurek|zupa pomidorowa=400;zurek z kielbasa i jajkiem=400
-# opis dania: nawias, dwukropek, „składa się z”, „zrobiłam go z”. Liczy się nazwa albo wyliczenie, nigdy oba (2 sty)
-granola składająca się z płatków owsianych, orzechów i miodu|granola=50
-domowa granola: płatki owsiane, orzechy włoskie, miód|platki owsiane=60;orzechy wloskie=30;miod=15
-pasta słonecznikowa (słonecznik, czosnek, sok z cytryny)|slonecznik=30;czosnek=5;sok z cytryny=15
-burger z wołowiną, świeżym szpinakiem, serem i pomidorem|burger=300
-koktajl z mleka, malin i wiśni|mleko 2%=250;maliny=100;wisnie=100
-shake z dwóch miarek białka i banana|odzywka bialkowa=60;banan=120
-surówka z białej kapusty, czerwonej papryki i oliwy|surowka=150
-deser (jogurt naturalny, maliny, migdały)|jogurt naturalny=150;maliny=100;migdaly=30
-pudding z tapioki z mango|tapioka=50;mango=150
-owsianka (banan, orzechy)|owsianka na mleku=300;banan=120;orzechy wloskie=30
-białko z 3 jajek, kiwi|bialko jaja=99;kiwi=75
-# ta sama rzecz drugi raz w opowieści i prawdziwa druga porcja (2 sty)
-zupa pomidorowa. Zupa pomidorowa była z makaronem|zupa pomidorowa=400;makaron ugotowany=83
-burger, frytki. Potem drugi burger|burger=300;frytki=150;burger=300
-pizza. wieczorem pizza|pizza=300;pizza=300
-pasta z tuńczyka, gruszki suszone|pasta z tunczyka=50;gruszki suszone=30
-wrap z kurczakiem, jabłka|wrap z kurczakiem=200;jablko=364

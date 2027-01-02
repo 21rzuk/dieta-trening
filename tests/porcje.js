@@ -38,12 +38,12 @@ ok(base.jajko[0]&&base.jajko[0][0]==='szt.'&&base.jajko[0][1]===50,'Jajko z wbud
 ok(base.mleko.some(([l,g])=>l==='szklanka'&&g>250&&g<265),'Mleko 2%: szklanka 250 ml '+JSON.stringify(base.mleko));
 
 await tap('[data-a=add][data-m="0"]');
+// najpierw to, czego nie ma bez dużej bazy: gdy już jest, każde następne szukanie odpowiada od razu, także na zajętym komputerze
+await p.fill('#q','');await p.fill('#q','fasola freshona');await p.waitForFunction(()=>[...document.querySelectorAll('#fl [data-a=pick]')].some(x=>/Red Kidney Beans/.test(x.textContent)),null,{timeout:20000}).then(()=>ok(true,'polskie słowa: „fasola freshona” znajduje Red Kidney Beans (Freshona)')).catch(()=>ok(false,'polskie słowa: „fasola freshona” nie znajduje Red Kidney Beans'));
 let l=await search('kasza manna');ok(l.some(n=>/^Kasza manna/.test(n)),'szukanie znajduje nowy produkt: '+l.slice(0,3).join(', '));
 l=await search('bob');ok(l.some(n=>/^Bób/.test(n)),'szukanie bez polskich znaków (bob → Bób)');
 l=await search('ogorkowa');ok(l.some(n=>n==='Zupa ogórkowa'),'dania domowe: ogórkowa ('+l.slice(0,3).join(', ')+')');
 l=await search('kotlet mielony');ok(l[0]==='Kotlet mielony','dania domowe: kotlet mielony na górze');
-await p.waitForFunction(()=>window.__dbOk||document.querySelector('#fl'),null,{timeout:5000});
-await p.fill('#q','');await p.fill('#q','fasola freshona');await p.waitForFunction(()=>[...document.querySelectorAll('#fl [data-a=pick]')].some(x=>/Red Kidney Beans/.test(x.textContent)),null,{timeout:20000}).then(()=>ok(true,'polskie słowa: „fasola freshona” znajduje Red Kidney Beans (Freshona)')).catch(()=>ok(false,'polskie słowa: „fasola freshona” nie znajduje Red Kidney Beans'));
 l=await search('banan');ok(l[0]==='Banan','Banan na górze');
 await tap('#fl [data-a=pick]');
 const napis=async()=>{await p.waitForTimeout(900);return(await p.locator('#sheet .kes b').textContent()).replace(/\s+/g,' ')};let na=await napis(); // co arkusz mówi o tej liczbie gramów

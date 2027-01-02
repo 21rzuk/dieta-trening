@@ -910,7 +910,7 @@ const zdrowe=n=>{KA=KA||kandZ();return!DB||DB.slowa.jest(n)||znane(n,KA)}; // s�
    MOJE: 1, gdy najpierw stoją liczby człowieka. zdWyb: {w: liczby z tekstu, m: co wybrał}, dopóki liczby w tekście są te same.
    Listy: 0 szacunek, 1 liczby człowieka, 2 ta sama liczba, ale za cały posiłek („owsianka, kawa, batonik 250 kcal”). */
 const MOJE=1,sumaZ=L=>L.reduce((a,x)=>a+(x.brak?0:x.kcal*x.g/100),0);let zdWyb=null;
-function zdBox(raw,nic){const P=!swapItem&&!parItem&&/\d/.test(raw)&&/kcal|cal(?![a-zà-ỹ])|kalori|kalory/i.test(raw)?podane(raw):null;if(!P||!/[A-Za-zÀ-ÖØ-ỹ]/.test(P.t))return zdZ(raw,nic);
+function zdBox(raw,nic){const LIT=/[A-Za-zÀ-ÖØ-ỹ]/,P=!swapItem&&!parItem&&/\d/.test(raw)&&/kcal|cal(?![a-zà-ỹ])|kalori|kalory/i.test(raw)?podane(raw):null;if(!P||!LIT.test(P.t)||(inneDni(raw)||[]).some((w,i,W)=>{const p=W[1]&&podane(w.txt);return p&&!LIT.test(p.t)}))return zdZ(raw,nic); // „wczoraj 1800 kcal, dziś owsianka”: liczba za inny dzień nie dotyczy tej listy
   if(!P.P.length&&!P.S)return zdZ(MOJE?P.t:raw,nic); // „limit 2000 kcal, zjadłem banana”
   let e=0;const W=P.P.concat(P.S||[]).map(p=>p.v).join(),czyste=()=>zdZ(P.t,0,1)&&!Object.values(zd.gar||{}).some(g=>g.na!==1)?zd:null,licz=albo=>{const L=czyste();if(!L)return null;e=sumaZ(L);const{raw,gar}=L,B=rozlicz(L,P,{albo,wpis:(n,v,m)=>samoK((n||'Reszta')+' '+v+' kcal',m)});return B&&Object.assign(B,{raw,gar,sam:true})};
   const h=MOJE?'':zdZ(raw,nic),A=h?zd:null,B=licz(0);if(!B||!MOJE&&!h&&B.length<2){if(MOJE)return zdZ(raw,nic);zd=A;return h}

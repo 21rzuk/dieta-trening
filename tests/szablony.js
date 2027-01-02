@@ -23,7 +23,7 @@ await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setI
 await ctx.addInitScript(()=>localStorage.setItem('fit.zdr','1')); // zastrzeżenie zdrowotne potwierdzone
 const p=await ctx.newPage();await p.clock.setFixedTime(DZIS);const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
-await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
+await p.goto((process.env.URL0||'http://localhost:8123/'));await p.waitForTimeout(600);
 const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
 const tap=require('./stuk')(p);
 const today=()=>p.evaluate(k=>(zapisane().days[k]||{items:[]}).items,D(0));

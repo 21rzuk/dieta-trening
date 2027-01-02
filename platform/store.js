@@ -81,20 +81,23 @@ export const del=(kind,id)=>{delete S[kind][id];ruszone();zmiana(kind,id,S.saved
 let raw0=null,czas0=0,czasLs=0,z0=null; // całość z localStorage, taka, jak ją zostawiła poprzednia wersja; jej godzina; ostatnia godzina, którą localStorage pamięta; dopiski, które tam leżały
 /* Dopiski, których w S jeszcze nie ma, wpis po wpisie. Te spod „?” ktoś wpisał, zanim było widać dziennik, więc łączą się z nim jak kopia z innego telefonu: jabłko dochodzi do śniadania. */
 const doloz=z=>{if(!z)return 0;const k={...S},L=naloz(k,z,!znana);if(L.length)adopt(k);
-  if(znana&&z['?']){const T=blank(),M=naloz(T,{savedAt:z.savedAt,'?':z['?']},1).filter(x=>!x[2]);if(M.length){const w=polacz(odczyt(T),S).stan;setS({...S,...w,savedAt:Math.max(S.savedAt||0,w.savedAt||0)});for(const[r,id]of M)L.push([r,id])}}
+  if(znana&&z['?']){const T=blank(),M=naloz(T,{savedAt:z.savedAt,'?':z['?']},1).filter(x=>!x[2]);if(M.length){const w=polacz(odczyt(T),S).stan;setS({...S,...w,savedAt:Math.max(S.savedAt||0,w.savedAt||0)});for(const[r,id]of M){if(id&&S[r][id].u>T[r][id].u)S[r][id].u=po(S[r][id].u);L.push([r,id])}}}
   for(const x of L)zmiana(...x);return L.length};
+/* Całość zapisała wersja, która dopisków nie zna. Jej dzień jest późniejszy, ale ostatnich rzeczy nie widział, więc łączą się z nim, zamiast przegrać. */
+const obok=z=>doloz(z&&{savedAt:z.savedAt,'?':z});
 export function loadLocal(){raw0=lsGet('fit.v1');const o=czytaj(raw0);if(adopt(o)){znana=1;czas0=S.savedAt||0}zOst=lsGet('fit.z');z0=czytaj(zOst);if(doloz(z0)&&raw0)raw0=zapis(S);czasLs=S.savedAt||0}
 const newer=o=>o&&!wiped&&(o.savedAt||0)>(S.savedAt||0);
-/* Co dała IndexedDB: całość (js) i dopiski (zb). Bierze nowszą całość i późniejsze dopiski: każde mają wszystko od całości, więc wcześniejsze mogłyby już tylko przywrócić coś usuniętego.
-   Dopiski starsze od całości obok siebie: zapisała ją starsza wersja albo angielska, które ich nie znają, więc też dochodzą. Na końcu to, co ktoś wpisał, zanim baza odpowiedziała (moje). */
+/* Co dała IndexedDB: całość (js) i dopiski (zb). Bierze nowszą całość i późniejsze dopiski: wcześniejsze mogłyby już tylko przywrócić coś usuniętego.
+   Dopiski starsze od całości obok siebie: zapisała ją wersja, która ich nie zna. moje: to, co ktoś wpisał, zanim baza odpowiedziała. */
 function zBazy(js,zb,brakm){
   const t=js?kiedy(js):0,o=t>czas0?czytaj(js):null,z=czytaj(zb),tz=z&&z.savedAt||0,tl=z0&&z0.savedAt||0,moje=szczyt&&!bezZmian()?czytaj(dopiski(S)):null;let s=raw0,n=0;raw0=null;znana=1;
   if(o){setS(odczyt(o));spisane();s=js}
   if(o||tz>czasLs||tz<t&&tz>tl)n=doloz(z);
   if(o&&tl>=tz)n+=doloz(z0);
-  if(moje&&(o||n))n+=doloz(moje);z0=null;
+  if(moje&&(o||n))n+=doloz(moje);
+  if(tz<t&&t>=czas0)n+=obok(tl>tz?z0:z);z0=null;
   if(o&&!brakm)calosc();else{if(!o&&S.savedAt&&t!==czas0)idbSave(zapis(S));if(!bezZmian())dopisz()} // oba miejsca mają to samo
-  if(o||n){if(o&&n)s=zapis(S);hooks.adopted()}
+  if(o||n){if(n)s=zapis(S);hooks.adopted()}
   return s} // dziennik do odłożenia przed aktualizacją
 const zlacz=d=>{idb=d;d.onclose=()=>{idb=null;idbOpen().then(x=>{zlacz(x);if(znana&&!wiped)idbSave(zapis(S))}).catch(()=>{})}}; // iPhone potrafi zerwać połączenie, gdy Szlif leży w tle
 export function startStore(h){hooks={...hooks,...h};
@@ -108,7 +111,7 @@ export function startStore(h){hooks={...hooks,...h};
 
 /* Druga otwarta karta z tym samym dziennikiem (na Androidzie i komputerze ikona i przeglądarka mają wspólną pamięć). Karta bierze od niej nowsze rzeczy, gdy tylko się pojawią, i jeszcze raz przy powrocie na ekran i przy wyjściu. */
 function zInnej(){if(wiped||wKol||koniec)return;const js=lsGet('fit.v1');let n=0;
-  if(js&&kiedy(js)>(S.savedAt||0)){const moje=bezZmian()?null:czytaj(dopiski(S));if(adopt(czytaj(js))){spisane();n=1;if(moje)doloz(moje)}}
+  if(js&&kiedy(js)>(S.savedAt||0)){const moje=bezZmian()?null:czytaj(dopiski(S));if(adopt(czytaj(js))){spisane();n=1;if(moje){doloz(moje);if(zOst&&lsGet('fit.z')===zOst)obok(moje)}}} // kto zna dopiski, usuwa je, gdy zapisze całość
   if(zKarty()||n)hooks.adopted()}
 if(typeof document==='object'&&typeof addEventListener==='function'){
   addEventListener('storage',e=>{if(e.key!=='fit.v1'&&e.key!=='fit.z')return;if(e.newValue)zInnej();else setTimeout(()=>{if(!wiped&&S.savedAt&&!['fit.v1','fit.z','fit.brakm'].some(lsGet)){koniec=1;location.reload()}},600)}); // w drugiej karcie „Usuń wszystkie dane”

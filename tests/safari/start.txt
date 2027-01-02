@@ -1,2 +1,3 @@
 # Co puścić na silniku Safari: „wszystkie” albo nazwy testów, „wszystkie -nazwa” pomija test, „tester:ekrany:nowa” puszcza testera, „osobno”: z osobnych plików kodu, jak iOS sprzed 16.4, zamiast z ui/start.js (docs/testy.md). Zmiana tego pliku na gałęzi testera uruchamia bieg.
 wszystkie
+1.67.0 na c42b1232, z jednego pliku startu

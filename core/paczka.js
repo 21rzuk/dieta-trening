@@ -12,7 +12,7 @@ const RODZAJE=[
   [/^salat[aey]$/,/^(rukol|roszpon)/],
   [/^ser(a|em|y|ek|ka|kiem)?$/,/^(brie|camembert|mozzarel|mozarel|parmezan|ricott|mascarpon|pecorin|gorgonzol|halloumi|burrat|cheddar|gouda|edam|ementaler|emmental|maasdam|feta$|fety$|oscyp|bundz|bryndz|twarog|manchego|roquefort|gruyer)/],
   [/^wedlin[aey]$/,/^(szynk|poledwi|salami|kielbas|kabanos|boczek|boczk|baleron|mortadel|schab|pasztet|metk|salceson|parow)/],
-  [/^kielbas(a|e|y|ka|ki)$/,/^(salami|chorizo|kabanos|frankfurter|parow|pepperoni)/],
+  [/^kielbas(a|e|y|ka|ki)$/,/^(salami|chorizo|kabanos|frankfurter|pepperoni)/],
   [/^win(o|a|em)$/,/^(prosecco|szampan)/],
   [/^kaw(a|e|y)$/,/^(cappuc|capuc|espress)/],
   [/^napoj(e|u|em)?$/,/^(col[aei]$|pepsi|oranzad|lemoniad|energetyk|izotonik|tonik)/],
@@ -78,6 +78,7 @@ export function zPaczki(T,{slowo,trafia,razem}){
     if(/^ziar(na|no|en)$/.test(r)&&i>1){const g=T[pocz(i-1)].r||'',A=T[i-1];if(/^(chleb|bulk|pieczyw|tost|bagiet)/.test(g)&&/^(cale|wiele|pelne|cal)$/.test(w(i-1))){T.splice(i-1,2,slowo(A,/^bu/.test(g)?'wieloziarnista':'wieloziarnisty',{b:T[i].b}));continue}
       if(A.t==='A'&&!A.m&&/^(olej|chleb|bulk|pieczyw)/.test(T[i-2].r)){if(/^ol/.test(T[i-2].r))wTyl(i-1,2);else T.splice(i-1,2,slowo(T[i],'wieloziarnisty',{a:A.a}));i--;continue}}
     if(/^jogurt/.test(r)){let k=i+1;while(/^(pitn|naturaln|typu?$|islandzk|wysokobial|protein)/.test(w(k)))k++;if(w(k)==='skyr'){T[i]=slowo(T[i],'skyr',{nar:T[i].nar});T[k-1].b=Math.max(T[k-1].b,T[k].b);T.splice(k,1);for(k=i+1;/^typu?$/.test(w(k));)wTyl(k)}} // „jogurt pitny skyr” to skyr pitny
+    if(/^(pest|ziar|nasi)/.test(r)&&T[i-1]?.t==='p'&&/^ze?$/.test(T[i-1].r)&&/^(chleb|bul|bagiet|rogal|graham|kajzer|pieczyw|tost)/.test(T[pocz(i-1)].r||'')&&T[i+2]?.t==='i'&&/^(slonecznik|sezam|dyni|siemi|lnu$|maku$)/.test(w(i+3)))continue; // „chleb z pestkami słonecznika i dyni”: wszystko siedzi w chlebie
     if(/^(nasiona|ziarna|ziaren)$/.test(r)&&/^dyni/.test(w(i+1)))T[i]=slowo(T[i],'pestki',{nar:T[i].nar});
     if(/^(ziarna|nasiona|pestki)$/.test(r)&&/^(slonecznik|sezam|dyni|chia$)/.test(w(i-1))){wTyl(i--);continue} // „słonecznik ziarna”
     if(/^pest(ki|kami|ek)$/.test(r)&&/^slonecznik/.test(w(i+1))&&T[i+2]?.t==='i'&&w(i+3)==='dyni')T.splice(i+3,0,{...slowo(T[i],'pestki',{nar:T[i].nar}),a:T[i+3].a,b:T[i+3].a}); // „pestki słonecznika i dyni”
@@ -119,8 +120,8 @@ export function zPaczki(T,{slowo,trafia,razem}){
       if(mlecz&&!srodek&&(OWOC.test(x)||EGZO.test(x)||CALY.test(x)||x==='wanilia')&&T[k-1]?.r!=='smaku')return 0; // owoce tuż po „jogurt” i „skyr” czyta opakowanie()
       if(PEWNY.test(x)){const lask=/^orzech$/.test(x)&&/^(laskow|wlosk|ziemn|nerkow)/.test(w(k+1+jaki))?1:0;return 1+jaki+lask}
       return EGZO.test(x)||CALY.test(x)?1:0};
-    let k=i+1,srodek=0,marki=0;for(;;){const n=w(k);if(mlecz&&/^naturaln/.test(n))return; // „jogurt naturalny truskawka” to jogurt i truskawka
-      if(n==='smak'&&w(k+1)){wTyl(k);continue}if(T[k]&&/^[pf]$/.test(T[k].t)&&T[k].r==='o'&&w(k+1)==='smaku'&&ma(k+2)){wTyl(k,2);continue} // „chipsy smak papryka”, „jogurt o smaku truskawka”
+    let k=i+1,srodek=0,marki=0,sm=0;for(;;){const n=w(k);if(mlecz&&/^naturaln/.test(n))return; // „jogurt naturalny truskawka” to jogurt i truskawka
+      if(n==='smak'&&w(k+1)){wTyl(k);sm=1;continue}if(T[k]&&/^[pf]$/.test(T[k].t)&&T[k].r==='o'&&w(k+1)==='smaku'&&ma(k+2)){wTyl(k,2);sm=1;continue} // „chipsy smak papryka”, „jogurt o smaku truskawka”
       if(n&&!ma(k)&&(PRZYM.test(n)&&(T[k].nar!==1||/a$/.test(n))||OPIS.test(n))){k++;srodek++;continue}
       if(n&&!ma(k)&&!trafia(T[k])&&marki<2){k++;marki++;srodek++;continue}
       if(T[k]?.t==='p'&&T[k].r==='bez'&&w(k+1)&&/^(laktoz|cukr|gluten)/.test(w(k+1))){k+=2;srodek++;continue}
@@ -130,6 +131,7 @@ export function zPaczki(T,{slowo,trafia,razem}){
     const ma2=T.slice(i+1,k).some(t=>t.t==='w'&&/(ow|w|sn|dn|n|sk|ck)(y|a|e|ego|ej)$/.test(t.r)&&!/^(protein|pitn|wegan|bialk|wysokobial|gestn|grec|islandz)/.test(t.r)); // smak już padł: „mus jabłkowy banan”, „lody waniliowe arbuz”
     if(!slone&&!duzo){const obok=x=>x.c?ma2||!M[3]||!A&&co.length<2&&!/^mus/.test(g):ma2&&EGZO.test(x.n)&&!A;while(co.length&&obok(co[co.length-1])){e-=co.pop().d;ile--}} // „baton proteinowy banan”: banan jest obok
     if(!ile||czek&&(A?A<M[2]:mlecz))return;
+    if(!sm&&ile<2&&(slone?/^(ser|pizza|kebab)$/.test(co[0].n)&&!(A&&A<=200):czek&&!A&&!srodek&&/^(baton|musli|granol|wafel)/.test(g)))return; // „chipsy pizza cola”, „musli czekolada banan”: lista bez przecinków, a nie smak
     if(!slone&&!pewne&&!czek&&!M[3]&&!duzo&&!/^(lod|energ|izoton|piw|radler|cydr|herbat|oranz|baton|pudding|shake|szejk|odzyw|bialk|wpc|wpi|whey|kompot|likier|nalew)/.test(g))return;
     const n=co[0].n,f=slone?n:co.find(x=>CZEK.test(x.n))?.n||n;let na;
     if(/^wod/.test(g))na=T.slice(i,k).some(t=>/^smakow/.test(t.r))?'':'smakowa';

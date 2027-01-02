@@ -581,3 +581,14 @@ jogurt o smaku truskawka 150 g | Jogurt truskawkowy 150
 baton o smaku kokos 40 g | Baton kokosowy 40
 lody smak czekolada 100 g | Lody czekoladowe 100
 jogurt o smaku malina 150 g i banan | Jogurt owocowy 150 + Banan
+
+# --- lista bez przecinków zostaje listą: „pizza”, „ser” i „czekolada” są smakiem dopiero przy ilości, drugim smaku albo słowie „smak”
+chipsy pizza cola | Chipsy ziemniaczane + Pizza margherita + Cola
+chipsy kebab | Chipsy ziemniaczane + Kebab w tortilli
+chipsy pizza 300 g | Chipsy ziemniaczane + Pizza margherita 300
+chipsy kebab 50 g | Chipsy ziemniaczane 50
+chipsy ser | Chipsy ziemniaczane + Ser żółty gouda
+chipsy ser 100 g | Chipsy serowe ziemniaczane 100
+musli czekolada banan | Musli + Czekolada mleczna + Banan
+baton czekolada | Baton proteinowy + Czekolada mleczna
+baton czekolada 50 g | Baton czekoladowy 50

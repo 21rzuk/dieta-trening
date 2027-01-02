@@ -17,3 +17,4 @@ następna wersja 18:48 lokalnie, po zabezpieczeniu przejścia
 2027-01-02 16:22 claude/wersja-1680 dym.js
 2027-01-02 16:27 claude/wersja-1680 dym.js
 2027-01-02 17:07 claude/wersja-1680 fazy2-27.js
+2027-01-02 17:32 claude/wersja-1680 fazy6-27.js

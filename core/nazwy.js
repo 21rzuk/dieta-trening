@@ -1,6 +1,6 @@
 /* Krótka lista nazw (podstawowa, dwa tysiące) jako jeden napis, nazwa pod nazwą, bez ogonków. To 50 KB: przejrzenie całej trwa kilka mikrosekund, więc spisu słów nie ma, a układa się od razu.
    Używa jej szukanie (core/szukaj.js) i czytanie zdań (core/zdanie.js). Bez DOM. Test: tests/spis.js. */
-import {nzWiele} from './util.js?v=1.67.0';
+import {nzWiele} from './util.js?v=1.68.0';
 export const bezOgonkow=B=>nzWiele(B.map(f=>f.name)); // nz dla wszystkich nazw naraz
 const lit=c=>c>96&&c<123,znakS=c=>lit(c)||c>47&&c<58||c===44||c===37; // z czego jest słowo w szukaniu: mała litera, cyfra, przecinek, procent
 export class Nazwy{

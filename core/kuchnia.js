@@ -3,7 +3,7 @@
      Zwraca {na: ile osób albo porcji (0: nie wiadomo), moje: ile z tych porcji jem, got: ktoś powiedział, że gotuje, txt: zdanie bez słów o porcjach} albo null.
    podziel(rzeczy, na, moje): dzieli tylko to, co ma podaną ilość („cztery bułki”); „sałata” bez ilości i tak jest zwykłą porcją dla jednej osoby.
    notatki(tekst): to, co skrót „Szlif” na iPhonie zapisał przez dzień („2026-12-23 17:40 dwa filety…”), z dniem i posiłkiem według godziny. */
-import {WZ} from './wzor.js?v=1.67.0';
+import {WZ} from './wzor.js?v=1.68.0';
 const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l');
 const ILU={jedn:1,dwie:2,dwa:2,dwoch:2,dwojga:2,dwojk:2,trzy:3,trzech:3,trojga:3,trojk:3,cztery:4,czterech:4,czworga:4,dwoje:2,troje:3,czworo:4,piecioro:5,szescioro:6,siedmioro:7,osmioro:8,czwork:4,piec:5,pieciu:5,pieciorga:5,piatk:5,szesc:6,szesciu:6,szesciorga:6,szostk:6,siedem:7,siedmiu:7,siedmiorga:7,osiem:8,osmiu:8,osmiorga:8,dziesiec:10,dziesieciu:10,dwanascie:12,dwunastu:12},
   L='(\\d{1,2}|jedn[aąeo][jg]?o?|dwie|dwa|dwoch|dwojga|trzy|trzech|trojga|cztery|czterech|czworga|piec|pieciu|pieciorga|szesc|szesciu|szesciorga|siedem|siedmiu|siedmiorga|osiem|osmiu|osmiorga|dziesieciu|dziesiec|dwunastu|dwanascie)',

@@ -1,17 +1,17 @@
 /* ---------- Podaj: z telefonu na telefon ----------
    Plan albo posiłek idzie kodem QR z ekranu na ekran (core/podaj.js, core/qr.js) albo tym samym w linku. Bez konta, serwera i sieci.
    podO: rzecz, którą ktoś właśnie podał i która czeka na „Biorę”; podL: link z tego, co podaję ja. */
-import {num,nz,pl,r,r1,same,today,uid} from '../core/util.js?v=1.67.0';
-import {MEALS,S,day,tot} from '../core/state.js?v=1.67.0';
-import {names} from '../core/foods.js?v=1.67.0';
-import {WD,goalTxt} from '../core/trening.js?v=1.67.0';
-import {lsGet,lsSet,persist,put} from '../platform/store.js?v=1.67.0';
-import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.67.0';
-import {$} from './ruch.js?v=1.67.0';
+import {num,nz,pl,r,r1,same,today,uid} from '../core/util.js?v=1.68.0';
+import {MEALS,S,day,tot} from '../core/state.js?v=1.68.0';
+import {names} from '../core/foods.js?v=1.68.0';
+import {WD,goalTxt} from '../core/trening.js?v=1.68.0';
+import {lsGet,lsSet,persist,put} from '../platform/store.js?v=1.68.0';
+import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.68.0';
+import {$} from './ruch.js?v=1.68.0';
 export {rozbierz};
-export const VER='1.67.0'; // porównuje ją ui/app.js (taSama)
+export const VER='1.68.0'; // porównuje ją ui/app.js (taSama)
 let ZDRK,close,esc,gf,isNew,kodQr,naTrening,nbx,posilekNa,pusto,render,rutyny,sheet,startScan,toast; // z ui/app.js
-export const init=u=>{({ZDRK,close,esc,gf,isNew,naTrening,nbx,posilekNa,pusto,render,rutyny,sheet,startScan,toast}=u);kodQr=u.potem(()=>import('../core/qr.js?v=1.67.0'),m=>m.qr)};
+export const init=u=>{({ZDRK,close,esc,gf,isNew,naTrening,nbx,posilekNa,pusto,render,rutyny,sheet,startScan,toast}=u);kodQr=u.potem(()=>import('../core/qr.js?v=1.68.0'),m=>m.qr)};
 let podO=null,podL='',podN=0,podBez=new Set;
 const POSB=['śniadanie','obiad','kolację','przekąski','drugie śniadanie'];
 const pszt=t=>sheet('',t.replace('<h1>','<h1 id="sht">'),'',undefined,'full pod');

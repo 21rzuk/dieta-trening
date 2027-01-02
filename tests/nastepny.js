@@ -1,4 +1,4 @@
-// Test: który trening jest następny (nextPlan, missed, domyslny). Zrobiony do trzech dni przed terminem nie wraca od razu. Bez przeglądarki. node tests/nastepny.js
+// Test: który trening jest następny (nextPlan, missed, domyslny). Zrobiony do trzech dni przed terminem nie wraca od razu, a po przerwie nic nie jest do nadrobienia. Bez przeglądarki. node tests/nastepny.js
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
 (async () => {
 const ROOT = path.join(__dirname, '..'), V = (fs.readFileSync(path.join(ROOT, 'core/trening.js'), 'utf8').match(/\?v=([\w.]+)/) || [])[1], imp = f => import(pathToFileURL(path.join(ROOT, f)).href + (V ? '?v=' + V : ''));
@@ -39,5 +39,16 @@ stan([['FBW', 1], ['FBW', 3], ['FBW', 5]], [['FBW', 14]], 15); ok(Tr.nextPlan() 
 stan([['Góra', 3]], [['Góra', 15]], 15); ok(Tr.nextPlan() === '' && nazwa() === 'Góra', 'jeden plan w tygodniu, zrobiony dzień wcześniej: bez „jutro”, na plakacie dalej stoi');
 stan([['Push'], ['Pull'], ['Legs']], [['Push', 14], ['Pull', 15]], 16); ok(nazwa() === 'Legs' && Tr.nextPlan() === '', 'plany bez dni dalej idą po kolei');
 stan(FBW, [], 16); ok(nazwa() === 'Całe ciało B' && zal() === 'Całe ciało A', 'opuszczony poniedziałek dalej jest do nadrobienia');
+// powrót po przerwie: co najmniej tydzień i dwa opuszczone terminy to przerwa, a nie zaległość
+const UL = [['Góra A', 1], ['Dół A', 2], ['Góra B', 4], ['Dół B', 5]];
+stan(FBW, [['Całe ciało C', 11], ['Całe ciało A', 14], ['Całe ciało B', 16]], 20); ok(zal() === 'Całe ciało C' && nazwa() === 'Całe ciało C', '4 dni i jeden opuszczony: w tym samym tygodniu dalej jest do nadrobienia');
+dzis(24); ok(!zal() && nazwa() === 'Całe ciało B', '8 dni: nic nie jest do nadrobienia, na plakacie ostatni, który przepadł (' + nazwa() + ', ' + zal() + ')');
+dzis(26); ok(!zal() && nazwa() === 'Całe ciało C', '10 dni, sobota: trzy terminy tego tygodnia przepadły, a zaległości nie ma');
+dzis(30); ok(!zal() && nazwa() === 'Całe ciało B', '14 dni, środa: jest dzisiejszy, a poniedziałkowy nie jest zaległy');
+stan(FBW, [['Całe ciało A', 14], ['Całe ciało B', 16], ['Całe ciało C', 26]], 26); ok(Tr.nextPlan() === 'poniedziałek, Całe ciało A' && !zal() && nazwa() === 'Całe ciało A', 'po pierwszym treningu: następny jest poniedziałkowy, a tamte dni nie wracają (' + Tr.nextPlan() + ')');
+dzis(29); ok(zal() === 'Całe ciało A', 'a opuszczony już po powrocie jest zwykłą zaległością');
+stan(UL, [['Góra A', 14], ['Dół A', 15], ['Dół A', 29]], 29); ok(Tr.nextPlan() === 'czwartek, Góra B', 'powrót we wtorek: po Dole A czwartkowa Góra B, bez poniedziałkowej Góry A (' + Tr.nextPlan() + ')'); dzis(30); ok(!zal() && nazwa() === 'Góra B', 'i nazajutrz też nic zaległego');
+stan(FBW, [['Całe ciało B', 16]], 26); { const t = +new RD(2026, 11, 20, 17); St.S.workouts.c = { id: 'c', kind: 'cardio', name: 'Basen', date: d2(20), start: t, end: t + 36e5, min: 40, ex: [] }; } ok(!zal(), 'basen w środku nie przerywa przerwy od treningu siłowego');
+stan([['Całość', 1]], [['Całość', 7], ['Całość', 14]], 22); ok(zal() === 'Całość', 'raz w tygodniu: jeden opuszczony termin po 8 dniach to dalej zaległość'); dzis(29); ok(!zal() && nazwa() === 'Całość', 'a dwa opuszczone to przerwa');
 console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
 })().catch(e => { console.error('CRASH', e); process.exit(2); });

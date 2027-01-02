@@ -2,7 +2,7 @@
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
 import {ago,badNum,czyste,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid} from '../core/util.js?v=1.65.0';
 import {MEALS,S,active,blank,day,fixS,kolej,lastSet,setS,tot,trwaD,wsorted} from '../core/state.js?v=1.65.0';
-import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,names,offFood,prepFor,prepLine,recents,short,unitsOf} from '../core/foods.js?v=1.65.0';
+import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,offFood,prepFor,prepLine,recents,short,unitsOf} from '../core/foods.js?v=1.65.0';
 import {naRaz,regula,typG} from '../core/miary.js?v=1.65.0';
 import {dopelnij,zgadnij} from '../core/zgadnij.js?v=1.65.0';
 import {BAR,BWX,CARDIO,EXLIB,LOADED,MAIN,NOBAR,PACKS,WD,WDL,WHY,sekT,whyT,zPlanu,alts,best,bigStep,cHabit,cardios,cdist,exNote,exReps,goalTxt,hitT,holdOn,jp,kg,lastSets,ld,mkEx,nextPlan,nextT,noKg,oddW,packD,plan12,poPrz,range,regular,restFor,sedzR,routineEx,sessions,stepFor,tg,tgo,tgs,tgso,trainOnly,warm,cel,kdOf,week1,work} from '../core/trening.js?v=1.65.0';
@@ -26,7 +26,6 @@ import {miaraZ,uczMiary} from '../core/moje-miary.js?v=1.65.0';
 import {dopisz,naStale,naucz as uczTl} from '../core/tluszcz.js?v=1.65.0';
 import {dodaj as doKawy,naucz as uczKawy,zmien as kawaZm} from '../core/napoje.js?v=1.65.0';
 import {label,prosto,setTxt} from '../core/plyty.js?v=1.65.0';
-import {jestPodaj,rozbierz,slad,spakuj} from '../core/podaj.js?v=1.65.0';
 import * as PLY from './albumy.js?v=1.65.0';
 import * as TR from './trening.js?v=1.65.0';
 import {klockiInit,zakres as klZ,zmien} from './klocki.js?v=1.65.0';
@@ -49,8 +48,7 @@ let DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,st
 let ROZ=0;const rozum=potem(()=>import('./rozumie.js?v=1.65.0'),m=>{({DANIE,dniZ,dzienZ,jednaSzt,kandydaci,nazwySieci,nicZj,posilek,przymiotnik,stem,wDaniu,alty,zamiastListy,zdanie,znane,zMenu,mowa,powtorki,sklad,poprawkaZ,bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe,przepis,jedna,oczysc,rozdaj,zJaj,ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto,czastki,naPotem,bezGadki,gadka,notka,skroty,slysze,niePokarm,rzadka,zwykle1,Baza,robota,gotowe,wTle,ileG,szukaj,TZ}=m);const D0=dzienZ;dzienZ=(t,p)=>{const D=D0(t,p);return D&&S.settings.ds===0?D.map(d=>d.m===4?{...d,m:3}:d):D};ROZ=1}); // wpisane i podyktowane zdania; ROZ: już są. Kto wyłączył drugie śniadanie, ma je w przekąskach
 let dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO;
 const aparat=potem(()=>import('./aparat.js?v=1.65.0'),m=>{({dataZakupow,dodajKupione,pozycje,sprawdz,zrzut,MB,czytajZdjecie,kawalki,przygotuj,wPamieci,etykieta,gdzie,kadr,naTekst,wybierz,zTekstu,zapisz,OKO}=m)});
-const kodQr=potem(()=>import('../core/qr.js?v=1.65.0'),m=>m.qr); // rysowanie kodu do „Podaj”
-const dajU=m=>{m.init({IC,INFO,LIM,ZDR,close,esc,gone,hm,naDzis:()=>{cur=today()},naTrening:()=>{tab='trening'},render,sheet,toast,up,upCheck,uwAdr,verCard,zA});Object.assign(A,m.akcje)}; // część z własnymi akcjami dostaje to, czego używa z tego pliku
+const dajU=m=>{m.init({IC,INFO,LIM,ZDR,ZDRK,close,esc,gf,gone,hm,isNew,naDzis:()=>{cur=today()},naTrening:()=>{tab='trening'},nbx,posilekNa,potem,pusto:()=>A.ob(),render,rutyny,sheet,startScan,toast,up,upCheck,uwAdr,verCard,zA});Object.assign(A,m.akcje)}; // część z własnymi akcjami dostaje to, czego używa z tego pliku
 let zpRusz,zpWpis;const planT=potem(()=>import('./plan-tekst.js?v=1.65.0'),m=>{({zpRusz,zpWpis}=m);dajU(m)}); // „Nowy plan” z jednego zdania albo notatek
 let hsPlik,hsWpis;const histU=potem(()=>import('./historia.js?v=1.65.0'),m=>{({hsPlik,hsWpis}=m);dajU(m)}); // historia z Hevy, Strong i FitNotes
 let SET;const ustU=potem(()=>import('./ustawienia.js?v=1.65.0'),m=>{SET=m.SET;dajU(m)}); // sekcje Ustawień
@@ -1072,6 +1070,7 @@ function pv(){if(!$('#pv'))return;const s=scaled(),n=pick.n||1;
   document.querySelectorAll('[data-a=pmul]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(porG(+b.dataset.x)-s.g)<.05)));
   document.querySelectorAll('[data-a=nset]').forEach(b=>b.disabled=n===(b.dataset.n<0?1:50))} // przy jednej sztuce minus nic by nie zrobił, więc jest wygaszony
 function addItems(list){okoUcz(list[0].name);const d=day(cur,1);for(const x of list)d.items.push({id:uid(),meal:addMeal,name:x.name,g:x.g,kcal:x.kcal,p:x.p,f:x.f,c:x.c});put('days',cur)}
+const posilekNa=(m,L)=>{cur=trwaD();addMeal=m;const d=day(cur,1),n=d.items.length;addItems(L);tab='dieta';return[d,d.items.slice(n).map(i=>i.id)]}; // cały posiłek z zewnątrz na dziś; oddaje dzień i id, do „Cofnij”
 async function getJSON(url,soft,ms=20000){const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const res=await fetch(url,{signal:c.signal});if(soft&&res.status===404)return null;if(!res.ok){const e=new Error('http');e.status=res.status;throw e}return await res.json()}finally{clearTimeout(t)}}
 
 /* ---------- skaner kodów kreskowych ----------
@@ -1099,7 +1098,7 @@ async function startScan(pod){ // pod: skaner z „Podaj”, bez kodów kreskowy
     while(scan===me){
       if(v.readyState>=2){let out=[];try{out=await det.detect(v)}catch(e){}
         const hit=!pod&&out.find(x=>/^\d{8,14}$/.test(x.rawValue)),od=!parItem&&!swapItem&&out.find(x=>x.format==='qr_code');if(hit&&scan===me)return lookup(hit.rawValue);
-        if(od&&scan===me){try{const o=await rozbierz(od.rawValue);if(scan===me){drg();return odbior(o)}}catch(e){say(e.message)}await new Promise(ok=>setTimeout(ok,900));say(cel)}}
+        if(od&&scan===me){try{await podM();const o=await POD.rozbierz(od.rawValue);if(scan===me){drg();return POD.odbior(o)}}catch(e){if(POD)say(e.message)}await new Promise(ok=>setTimeout(ok,900));say(cel)}}
       await new Promise(ok=>setTimeout(ok,180));
     }
   }catch(e){
@@ -1122,39 +1121,12 @@ async function lookup(code,znow){
   }catch(e){if(znow)await new Promise(ok=>setTimeout(ok,400));if($('#scst'))kodBezSieci(code,znow)} // bez sieci odmowa jest natychmiast, więc bez tej chwili „Spróbuj ponownie” wygląda na martwe
 }
 
-/* ---------- Podaj: z telefonu na telefon ----------
-   Plan albo posiłek idzie kodem QR z ekranu na ekran (core/podaj.js, core/qr.js) albo tym samym w linku. Bez konta, serwera i sieci.
-   podO: rzecz, którą ktoś właśnie podał i która czeka na „Biorę”; podL: link z tego, co podaję ja. */
-let podO=null,podL='',podN=0,podBez=new Set;
-const POSB=['śniadanie','obiad','kolację','przekąski','drugie śniadanie'];
-const pszt=t=>sheet('',t.replace('<h1>','<h1 id="sht">'),'',undefined,'full pod');
-async function podQr(o){ // kod na ekranie; podN pilnuje, żeby starszy, wolniej policzony kod nie wszedł na nowszy
-  const n=++podN,[k,qr]=await Promise.all([spakuj(o),kodQr().catch(()=>0)]);if(n!==podN)return;podL=k.link;const c=$('#qrc'),q=qr&&qr(k.qr),b=$('#podb');if(!c)return;if(b)b.disabled=false; // link jest gotowy także wtedy, gdy kod się nie mieści
-  if(!q){c.hidden=true;return $('#podi').textContent=(qr?'To za dużo na jeden kod.':'Kod się nie wczytał.')+' Wyślij link.'}
-  const R=Math.min(3,devicePixelRatio||1),m=4,w=c.parentNode.clientWidth,s=Math.max(2,Math.floor(w*R/(q.n+2*m))),z=s*(q.n+2*m);c.hidden=false;c.width=c.height=z;c.style.width=c.style.height=z/R+'px';const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,z,z);x.fillStyle='#000';
-  for(let i=0;i<q.n;i++)for(let j=0;j<q.n;j++)if(q.d[i*q.n+j])x.fillRect((j+m)*s,(i+m)*s,s,s)}
-const podEk=(h,pod,wiersz)=>pszt(`<div class="wel"><h1>${h}</h1><div class="qrb"><canvas id="qrc" role="img" aria-label="Kod do zeskanowania drugim telefonem"></canvas></div>${pod||''}<p class="pdi" id="podi">${wiersz||'Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Bez Szlifu wystarczy zwykły aparat.'}</p><div class="btns"><button class="btn" id="podb" data-a="podLink" disabled>Wyślij link</button></div></div>`);
+/* ---------- Podaj: z telefonu na telefon (ui/podaj.js) ---------- */
+let POD=null;const podM=potem(()=>import('./podaj.js?v=1.65.0'),m=>{POD=m;dajU(m)}),zPod=f=>POD?f():void podM().then(f,()=>{}),podZ=t=>/#[Pp]=[^\s#]/.test(t); // podZ: link ze Szlifu
+addEventListener('hashchange',()=>{if(podZ(location.hash))zPod(()=>POD.podStart())});
 const robione=w=>w.ex.filter(e=>e.sets.some(s=>s.done));
 const rutyny=()=>{const k=x=>x.d==null?9:(x.d+6)%7;return Object.values(S.routines).filter(x=>x.ex.length).sort((a,b)=>k(a)-k(b)||(a.o||0)-(b.o||0))};
 const podPosl=()=>{const L=kolej(cur).map(i=>[MEALS[i],i]).filter(([,i])=>day(cur).items.some(x=>x.meal===i));return L.length?`<p class="fh" style="margin-top:22px">Ktoś je to samo? Pokaż kod</p><div class="chips">${L.map(([m,i])=>`<button data-a="podajJ" data-m="${i}">${m}</button>`).join('')}</div>`:''};
-const podDni=()=>rutyny().filter(x=>!podBez.has(x.id)).map(x=>({name:x.name,...(x.d!=null?{d:x.d}:{}),ex:x.ex.map(e=>({name:e.name,sets:Math.max(1,r(num(e.sets))),reps:String(e.reps)}))}));
-async function odbiorT(t){try{return odbior(await rozbierz(t))}catch(e){toast(e.message)}}
-const nowy=()=>isNew()&&!lsGet('fit.zdr'),podStopka=()=>nowy()?`<p class="wz">${ZDRK}</p>`:'';
-const naIkone=o=>o.link&&'standalone'in navigator&&!navigator.standalone?'<button class="btn ghost wide" data-a="podKopia">Mam już Szlif na ekranie początkowym</button>':''; // Safari i ikona mają na iPhonie osobną pamięć
-function odbior(o){podO=o;const n=nowy(),cz=n?'<p class="wk">Cześć! Tu Szlif.</p>':'';
-  if(o.t==='plan')return pszt(`<div class="wel">${cz}<h1>Dostajesz plan</h1><div class="pdl">${o.dni.map(d=>`<div><b>${d.d!=null?WD[d.d]+' · ':''}${esc(d.name)}</b><span>${d.ex.map(e=>esc(e.name)+' '+esc(goalTxt(e.sets,e.reps))).join(', ')}</span></div>`).join('')}</div><button class="btn wide" data-a="podBierz">Biorę</button>${naIkone(o)}<button class="btn ghost wide" data-a="podNie">Nie teraz</button>${podStopka()}</div>`);
-  if(o.t==='jedz')return pszt(`<div class="wel">${cz}<h1>Dostajesz ${POSB[o.m]}</h1><p class="pdm">Moja porcja</p>${nbx('pod',100,'Moja porcja','%',3.2)}<div class="pdl" id="podi2"></div><div class="chips">${[0,4,1,2,3].filter(i=>i!==4||S.settings.ds||o.m===4).map(i=>`<button data-a="podPos" data-m="${i}" aria-pressed="${i===o.m}">${MEALS[i]}</button>`).join('')}</div><button class="btn wide" data-a="podBierz" id="podk"></button>${naIkone(o)}<button class="btn ghost wide" data-a="podNie">Nie teraz</button>${podStopka()}</div>`),podPv();
-}
-function podPv(){const el=$('#pod');if(!el||!podO)return;const k=podP();$('#podi2').innerHTML=podO.it.map(i=>`<div class="pdw"><b>${esc(i.name)}</b><span>${i.g?gf(i.g*k)+' g':''}</span></div>`).join('');$('#podk').textContent='Biorę · '+r(tot(podO.it).kcal*k)+' kcal'}
-const podP=()=>{const v=num($('#pod').value);return Math.min(300,v>0?v:100)/100};
-/* Link z # w adresie: raz przyjęty nie pyta drugi raz. W Safari na iPhonie zostaje w adresie, a manifest znika, żeby ikona dodana do ekranu początkowego zapamiętała cały adres razem z planem. */
-const safari='standalone'in navigator&&!navigator.standalone;
-const podSl=o=>{if(!o.link)return;try{sessionStorage.setItem('fit.pod',o.link)}catch(e){}lsSet('fit.pod',o.link);if(!safari)history.replaceState(null,'',location.pathname+location.search)};
-function podStart(){if(!jestPodaj(location.hash))return false;const s=slad(location.hash);let b='';try{b=sessionStorage.getItem('fit.pod')}catch(e){}if(b===s||navigator.standalone&&lsGet('fit.pod')===s)return false;
-  if(safari)document.querySelector('link[rel=manifest]')?.remove();
-  rozbierz(location.hash).then(o=>odbior({...o,link:s})).catch(e=>{toast(e.message);if(nowy())A.ob()});return true}
-addEventListener('hashchange',()=>podStart());
-
 /* ---------- edytor planu ---------- */
 /* Plan to lista klocków (ui/klocki.js) i każda zmiana zapisuje się od razu, na plakacie. Osobno zostają tylko nazwa i dzień (planSh) i lista ćwiczeń (klList).
    npl: nowy plan układany z listy, dopóki nie ma w nim ćwiczenia, nic się nie zapisuje; an: nazwa z partii, dopóki nikt jej nie zmieni. */
@@ -1243,7 +1215,7 @@ const nbx=(id,v,lab,unit,w,ph)=>`<div class="nb"><button class="ib" data-a="nste
 // pod liczbą w „Cel kalorii”: przedział, który widać na Diecie, i ostrzeżenie przy bardzo niskim celu
 function celMT(){const t=$('#zpt');if(!t)return;const g=S.settings,k=r(num($('#sk').value)),ten=k===g.kcal,na=ten&&celStan().band,[a,b]=na||ten&&g.band||bandOf(k),pr=g.pr&&r(num($('#sp').value))===g.p?g.pr:0;
   t.innerHTML=k>=800?`<p class="cap">${k<1200?KLOW:(na?`Na początek dobrze jest między ${a} a ${b}.`:`W celu od ${a} do ${b} kcal.`)+(pr?` Białko ${pr[0]}–${pr[1]} g.`:'')}</p>`:''}
-function nbSync(el){brud=1;const id=el.id;if(id==='sk'||id==='sp')celMT();if(id==='g')pv();if(id==='pod')podPv();if(id==='eg'||ETY.some(q=>q[0]===id))etyUpd(id);if(id==='cdist')document.querySelectorAll('[data-a=cdSet]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===num(el.value))));
+function nbSync(el){brud=1;const id=el.id;if(id==='sk'||id==='sp')celMT();if(id==='g')pv();if(id==='pod')POD.podPv();if(id==='eg'||ETY.some(q=>q[0]===id))etyUpd(id);if(id==='cdist')document.querySelectorAll('[data-a=cdSet]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===num(el.value))));
   if(ob&&(id==='obw'||id==='obh'))calcUpd();if(ob&&id==='sk'){ob.own=num(el.value)>0;calcUpd()}}
 const pasH=()=>lsGet('fit.zpr')||lsGet('fit.pas')==='9'?'':'<p class="cap zpr">Przesuń liczbę palcem w bok albo stuknij i wpisz.</p>',pasZn=()=>{lsSet('fit.zpr','1');document.querySelectorAll('.zpr').forEach(e=>e.remove())}; // jedno zdanie do pierwszego użycia (fit.pas 9: ktoś już przesunął liczbę gdzie indziej, ui/pas.js)
 // basen i cardio: minuty i dystans palcem w bok albo − i +, pod spodem ostatni dystans i typowe
@@ -1304,7 +1276,8 @@ const A={
   parFind(d){const i=+d.i;par.y=$('#sheet').scrollTop;const n=par.L[i].n;A.add({m:addMeal});parItem={i};$('#sheet .top h2').textContent='Z paragonu: '+n;$('#sheet [data-a=newFood]').insertAdjacentHTML('afterend','<button data-a="parBack2">Wróć do paragonu</button>');onlyKod();flist();pisz($('#q'))},
   parBack2(){parItem=null;parShow(par&&par.y||0)},
   parPom(){par.pom=!par.pom;parShow();gone()},
-  parAdd(){if(!par||!parIle())return;const b={...S.bought},m={...S.par},was=par,n=dodajKupione(par.L,par.d);persist();par=null;drg();A.add({m:addMeal});wpadaj($('#fl .card'),'.row');
+  async parAdd(){const was=par;if(!was||!parIle())return;try{await aparat()}catch(e){return} // paragon ze szkicu wraca, zanim ktoś otworzy „Skanuj”
+    if(par!==was)return;const b={...S.bought},m={...S.par},n=dodajKupione(par.L,par.d);persist();par=null;drg();A.add({m:addMeal});wpadaj($('#fl .card'),'.row');
     toast('Dodano do kupionych: '+pl(n,'produkt','produkty','produktów'),()=>{S.bought=b;S.par=m;persist();par=was;parShow(0)})},
   kupAll(){kupAll=1;flist()},
   kupDel(){const k=kid(pick.f.name),x=S.bought[k];if(!x)return;S.bought[k]={...x,off:1};put('bought',k);A.add({m:addMeal});toast('Usunięto z kupionych: '+x.name,()=>{S.bought[k]=x;put('bought',k);if($('#fl'))flist()})},
@@ -1442,26 +1415,8 @@ const A={
   },
   scan(){newCode='';if(!parItem&&!swapItem)lsSet('fit.skan','kod');sheet('Skanuj',`${parItem||swapItem?'':skanTab('kod')}<div class="cam"><video id="cam" playsinline autoplay muted></video><i></i></div><p class="cap" id="scst" style="padding-left:0">Uruchamiam aparat</p><label for="code">Albo wpisz cyfry spod kodu</label><div style="display:flex;gap:8px"><input id="code" inputmode="numeric" autocomplete="off" placeholder="np. 5900512300108"><button class="btn" data-a="codeGo">Szukaj</button></div>${parItem||swapItem?'':podPosl()}`);startScan()},
   kodZn(d){lookup(d.c,1)},
-  codeGo(){if(jestPodaj($('#code').value))return odbiorT($('#code').value);const c=$('#code').value.replace(/\D/g,'');if(c.length<8||c.length>14)return toast('Kod ma od 8 do 14 cyfr');lookup(c)},
-  podaj(){const L=rutyny();if(!L.length)return A.podSkan();podBez=new Set([...podBez].filter(id=>L.length>1&&L.some(x=>x.id===id)));if(podBez.size===L.length)podBez.clear();
-    podEk('Podaj plan',L.length>1?`<div class="chips pdc">${L.map(x=>`<button data-a="podDz" data-id="${esc(x.id)}" aria-pressed="${!podBez.has(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:`<p class="pdi">${esc(L[0].name)}</p>`);podQr({t:'plan',dni:podDni()})},
-  podajJ(d){const it=day(cur).items.filter(i=>i.meal===+d.m);if(!it.length)return;podEk('Podaj '+POSB[+d.m],`<p class="pdi"><b>${esc(names(it))}</b> · ${r(tot(it).kcal)} kcal</p>`,'Druga osoba stuka „+ Dodaj”, „Skanuj”, „Kod” i celuje w ten kod. Potem ustawia swoją porcję.');
-    podQr({t:'jedz',m:+d.m,it:it.map(i=>({name:i.name,g:num(i.g),kcal:i.kcal||0,p:i.p||0,f:i.f||0,c:i.c||0}))})},
-  podDz(d){const n=rutyny().length;podBez.has(d.id)?podBez.delete(d.id):podBez.size<n-1&&podBez.add(d.id);document.querySelectorAll('#sheet [data-a=podDz]').forEach(b=>b.setAttribute('aria-pressed',String(!podBez.has(b.dataset.id))));podQr({t:'plan',dni:podDni()})},
-  async podLink(){try{if(navigator.share)return await navigator.share({url:podL})}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(podL);toast('Link skopiowany')}catch(e){toast('Nie wysłało się. Pokaż drugiej osobie ten kod')}},
-  podSkan(){pszt(`<div class="wel"><h1>Skanuj</h1><div class="cam"><video id="cam" playsinline autoplay muted></video></div><p class="pdi" id="scst" role="status">Uruchamiam aparat</p><button class="btn ghost wide" data-a="podWklej">Mam link, wklej</button></div>`);startScan(1)},
-  async podWklej(){let t='';try{t=await navigator.clipboard.readText()}catch(e){return toast('Telefon nie dał wkleić. Stuknij link w wiadomości.')}if(!jestPodaj(t))return toast('W schowku nie ma linku ze Szlifu');odbiorT(t)},
-  async podKopia(){try{await navigator.clipboard.writeText(location.href);toast('Skopiowane. Otwórz Szlif z ikony, potem „+ Dodaj”, „Skanuj” i wklej link w pole na cyfry.')}catch(e){toast('Nie skopiowało się. Skopiuj adres strony z przeglądarki')}},
-  podPos(d){podO.m=+d.m;document.querySelectorAll('#sheet [data-a=podPos]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===d.m)))},
-  podNie(){const o=podO;if(o)podSl(o);podO=null;close();if(nowy())A.ob()},
-  podBierz(){const o=podO,n=nowy();if(!o)return;let un,t;
-    if(o.t==='plan'){const L=Object.values(S.routines),ids=[],zaj=new Set(L.map(x=>x.d).filter(d=>d!=null)),kl=e=>nz(e.name)+'|'+e.sets+'|'+e.reps;
-      o.dni.forEach((x,i)=>{const ta=L.find(q=>same(q.name,x.name)&&q.ex.length===x.ex.length&&q.ex.every((e,j)=>kl(e)===kl(x.ex[j])));if(ta)return; // ten sam plan już jest
-        let nm=x.name,j=2;while(Object.values(S.routines).some(q=>same(q.name,nm)))nm=x.name+' '+j++;const id=uid()+i;S.routines[id]={id,o:Date.now()+i,c:today(),name:nm,...(x.d!=null&&!zaj.has(x.d)?{d:x.d}:{}),ex:x.ex.map(e=>({...e}))};put('routines',id);ids.push(id)}); // dzień tygodnia zajęty przez własny plan zostaje przy nim
-      tab='trening';t=ids.length?'Plan dodany: '+pl(ids.length,'trening','treningi','treningów'):'Ten plan masz już na liście';un=ids.length&&(()=>{ids.forEach(id=>delete S.routines[id]);persist();render()})}
-    else{const k=podP();cur=trwaD();addMeal=o.m;const d=day(cur,1),a=d.items.length;addItems(o.it.map(i=>({name:i.name,g:r1(i.g*k),kcal:i.kcal*k,p:i.p*k,f:i.f*k,c:i.c*k})));const ids=d.items.slice(a).map(i=>i.id);
-      tab='dieta';t=`Dodano ${POSB[o.m]}: ${r(tot(o.it).kcal*k)} kcal`;un=()=>{d.items=d.items.filter(i=>!ids.includes(i.id));put('days',d.id);render()}}
-    podSl(o);podO=null;if(n)lsSet('fit.zdr',String(Date.now()));close();render();scrollTo(0,0);toast(t,un||undefined)},
+  codeGo(){const t=$('#code').value;if(podZ(t))return zPod(()=>POD.odbiorT(t));const c=t.replace(/\D/g,'');if(c.length<8||c.length>14)return toast('Kod ma od 8 do 14 cyfr');lookup(c)},
+  podaj(){zPod(()=>POD.podaj())},podajJ(d){const k=cur;zPod(()=>POD.podajJ(k,+d.m))},podSkan(){zPod(()=>POD.podSkan())}, // reszta przycisków „Podaj” jest w ui/podaj.js
   // trening
   prog(d){const e=routineEx().find(e=>same(e.name,d.n)),p=e&&plan12(e.name,e.lo,e.hi);if(!p)return;const w1=week1(e.name),st=stepFor(e.name);
     const bwx=BWX.test(e.name),main=MAIN.test(e.name),big=bigStep(e.name,p.w,st),nwk=p.out.find(o=>o.why==='nowy'),sk=kg(st)+'\u00a0kg',sek=jp(e.name)==='s',jeden=sek?'trochę dłużej':'o jedno więcej';
@@ -1834,7 +1789,7 @@ pasInit({
     tap(el,x,y){if(fresh(el))return;A.editItem({id:el.dataset.id});const g=$('#kk');if(g)pisz(g,1);gone(x,y)}},
   wt:{u:'kg',min:20,max:400,st:()=>.1,val:()=>wRef(),name:wNaz,side:(el,v)=>wDif(v),live(el,v){const b=el.parentNode.querySelector('[data-a=wSame]');el.querySelector('b').textContent=d1(v);if(b)b.innerHTML=v===wRef()?`Zapisz ${d1(v)}\u00a0kg`:`${d1(v)}\u00a0kg<small>Puść i zapisz</small>`},save(el,v){saveWt(v)},tap(el,x,y){if(fresh(el))return;A.wagaA();const w=$('#wt');if(w)w.focus();gone(x,y)}},
   nb:{of(el){const id=el.dataset.t,c=NB[id],i=$('#'+id),was=i.value,b=num(was)>0?num(was):nbStart(id); // duża liczba z − i +
-    return{u:el.dataset.u,min:c.min,max:c.max,st:v=>nbSt(c,v),val:()=>b,name:()=>el.dataset.l,side:(_,v)=>id==='g'?r(pick.f.kcal*v/100*(pick.n||1))+' kcal':id==='eg'?r(num($('#ek').value)*v/100)+' kcal':id==='wt'&&lastW()?wDif(v):id==='pod'?r(tot(podO.it).kcal*v/100)+' kcal':'',live(_,v){i.value=v===b&&was?was:nbFmt(id,v);nbSync(i)},save(){pasZn()},tap(_,x,y){if(!fresh(el)){pasZn();pisz(i,1);gone(x,y)}}}}},
+    return{u:el.dataset.u,min:c.min,max:c.max,st:v=>nbSt(c,v),val:()=>b,name:()=>el.dataset.l,side:(_,v)=>id==='g'?r(pick.f.kcal*v/100*(pick.n||1))+' kcal':id==='eg'?r(num($('#ek').value)*v/100)+' kcal':id==='wt'&&lastW()?wDif(v):id==='pod'?POD.podKc(v):'',live(_,v){i.value=v===b&&was?was:nbFmt(id,v);nbSync(i)},save(){pasZn()},tap(_,x,y){if(!fresh(el)){pasZn();pisz(i,1);gone(x,y)}}}}},
   ew:{of(el){const f=el.dataset.f,w=f.endsWith('w'),i=$(`input[data-ew="${f}"]`),was=i.value,b=num(was);
     return{u:w?'kg':'powt.',min:0,max:w?LIM.kg:100,st:()=>+el.dataset.st,val:()=>b,name:()=>el.dataset.l,live(_,v){i.value=v===b?was:cm(Math.round(v*100)/100);ewZm(i)},save(){},tap(){if(!fresh(el))pisz(i,1)}}}},
   kl:{of(el){const f=el.dataset.f,x=klPl(),e=x&&x.ex[klI];if(!e)return{val:()=>-1}; // liczby klocka: serie, zakres powtórzeń i ciężar na najbliższy raz
@@ -1909,7 +1864,7 @@ przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Usuń',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Podwój',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}
 });
-tekst();await storeReady;booted=1;if($('#sheet.wst')){$('#sheet').className='';$('#sheet').innerHTML='';$('#shade').classList.remove('on')}closeStale();tab=active()||trainOnly()?'trening':'dieta';render();if(!podStart()&&!szkicW()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
+tekst();await storeReady;booted=1;if($('#sheet.wst')){$('#sheet').className='';$('#sheet').innerHTML='';$('#shade').classList.remove('on')}closeStale();tab=active()||trainOnly()?'trening':'dieta';render();const pierwszyRaz=()=>{if(!szkicW()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob()};if(podZ(location.hash))podM().then(()=>POD.podStart()||pierwszyRaz(),pierwszyRaz);else pierwszyRaz();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
 if(prevV!==VER)lsSet('fit.verpl',VER);
 (nwOd===VER?Promise.resolve():nowosci()).then(()=>{const z=$('#v [data-a=settings]');if(nwIl()&&z)z.outerHTML=zeb();
   if(prevV!==VER&&S.savedAt&&!arkOn()&&!$('#toast').classList.contains('on')){if(nwIl()&&zaczD().nowe!==today()){zaczZ('nowe');toast('Masz teraz Szlif '+VER,()=>A.nowe({}),'Co nowego')}else toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')}},()=>{});

@@ -106,6 +106,7 @@ Gdy brakuje pamięci (często wystarczy zrobić zdjęcie aparatem), iPhone zamyk
 - Zapisanie i zamknięcie arkusza kasuje szkic od razu, żeby posiłek nie wrócił do dodania drugi raz.
 - Przed odtworzeniem szkic znika i wraca dopiero po następnej literze albo wyjściu w tło (`szO`), żeby tekst, który zawiesiłby stronę, nie wracał w kółko.
 - Szkicu nie ma w kopii, a „Usuń wszystkie dane” go kasuje.
+- Ekran, który wrócił, nie przeszedł przez „Skanuj” ani „Dodaj”, więc części wczytywanych po stuknięciu (`potem` w `ui/app.js`) jeszcze nie ma. Akcja, która po taką część sięga, sama na nią czeka: do 1.64.0 `parAdd` nie czekało i paragonu po powrocie nie dało się zapisać. `tests/szkic.js` stuka po powrocie każdy rodzaj przycisku.
 
 Test: `tests/szkic.js`.
 

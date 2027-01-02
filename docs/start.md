@@ -16,7 +16,7 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 775 KB ko
 | „Popraw serie”, „Wróć do treningu” | `ui/popraw-trening.js` | te przyciski w dawnym treningu |
 | Opis „Jak to zrobić” | `core/jak-cwiczenie.js` | ⋯ przy ćwiczeniu w treningu |
 | Historia z innych aplikacji | `ui/historia.js`, `core/historia.js` | „Historia z innej aplikacji”, wczytanie pliku |
-| Rysowanie kodu QR | `core/qr.js` | „Podaj” |
+| Plan albo posiłek z telefonu na telefon | `ui/podaj.js`, `core/podaj.js`, `core/qr.js` | „Podaj”, zeskanowany kod, otwarcie z linku |
 | „Zjedz palcem” | `core/kesy.js`, `ui/kesy.js` | porcja produktu z rysunkiem |
 | „Co nowego” | `core/nowosci.js` | zaraz po otwarciu, dopóki lista jest nieobejrzana, potem po stuknięciu |
 

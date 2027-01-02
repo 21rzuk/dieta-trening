@@ -493,3 +493,8 @@ szampan bezalkoholowy|^szampan bezalkoholowy|100|160
 szampan dla dzieci|^szampan bezalkoholowy|100|160
 prosecco zero|^szampan bezalkoholowy|100|160
 piccolo|^szampan bezalkoholowy|100|160
+jabłko gala|^jablko( |$)|120|220
+kiwi bio|^kiwi( |$)|50|120
+banany premium|^banan( |$)(?!.*susz)|90|160
+chleb eko|^chleb (pszen|zytni|zwyk|razow|pelno|miesz)|25|90
+mięso z rosołu|^kurczak.*gotowan|80|200

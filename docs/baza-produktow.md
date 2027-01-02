@@ -18,6 +18,15 @@ Nazwy tak, jak stoją na opakowaniach („Filet wędzony z kurczaka”, „Krako
 
 Jak czytnik zdań łączy słowa w jedną nazwę, mówi `opakowanie` w `core/zdanie.js`: smak przy napoju albo nabiale („skyr malina”, „sok jabłko mięta”), rodzaj po marce („chipsy lay's papryka”), „bez cukru” i „zero” przy napoju. Produktu, który ktoś je zawsze, nie wypiera nowa nazwa z półki (`DOMW`).
 
+Kawałki zdania najpierw porządkuje `core/paczka.js`, żeby nazwa z opakowania była jedną rzeczą, a nie dwiema:
+
+- rodzaj i nazwa: „makaron penne”, „ryba łosoś”, „ser w plastrach gouda”, „mięso z uda kurczaka” (`RODZAJE`, `ODMIANY`),
+- smak bez „o smaku”: „pudding proteinowy czekolada”, „chipsy papryka” (`SMAKOWE`),
+- nadzienie i dodatki bez „z”: „pierogi ser”, „pizza kurczak pieczarki”,
+- dopiski: „mix”, „luz”, „mega paka”, „4-pak”, oraz marki, które brzmią jak jedzenie („Kraina Wędlin”, „Mleczna Dolina”).
+
+Osobno zostaje wszystko po przecinku, „i” albo „z”, liczba mnoga („skyr borówki”) i cały owoc („baton banan”), bo to może być druga rzecz z listy podyktowanej bez przecinków. Po każdej zmianie tutaj puść `tests/tester/proby/przecinki.mjs`: pokazuje listy, z których coś zniknęło. Markę przed rodzajem („Milka czekolada”) łączy `zBrak` w `ui/app.js`, i tylko wtedy, gdy baza zna taki rodzaj tej marki.
+
 Ilość z końca zdania waży całe danie: „naleśniki z serem i rodzynkami 200 g” to 174 g naleśników i 26 g rodzynek. Tak jest tylko wtedy, gdy dodatek po „i” sam tyle nie waży („chleb z masłem i szynką 20 g” to 20 g szynki). Na liście „Dodaj” wiersz i „+” mają tyle, ile padło (`ileG` w `core/szukaj.js`), a „fanta bez cukru” szuka też „zero”, „sugarfree” i „light”.
 
 Danie z `szukaj` na końcu wiersza jest tylko w szukaniu: wpis zdaniem pozna je dopiero, gdy ktoś je zje. Inaczej „gorąca herbata” stawała się gorącą czekoladą, a „bułeczki z masłem” bułeczkami bao. W kodzie to `szuk: 1` w `BASE`, pomijane w `kandydaci()` (`core/zdanie.js`).

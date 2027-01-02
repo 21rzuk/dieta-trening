@@ -30,7 +30,7 @@ kanapki z bułki grahamki z serem|bulka grahamka=60;ser zolty gouda=30
 dwie kanapki z ciemnej bułki z serem|bulka kajzerka=60;ser zolty gouda=60
 pół bułki kajzerki|bulka kajzerka=30
 dwie kromki chleba gryczanego z serem|chleb pszenny=70;ser zolty gouda=30
-mięso z rosołu (kurczak) i ziemniaki|piers z kurczaka pieczona=150;ziemniaki=250
+mięso z rosołu (kurczak) i ziemniaki|kurczak (mieso bez skory) gotowany=150;ziemniaki=250
 ryba łosoś z ryżem|losos=150;ryz bialy ugotowany=200
 mięso kurczak i ryż|piers z kurczaka pieczona=150;ryz bialy ugotowany=200
 ziemniaki puree i kotlet mielony|puree ziemniaczane=200;kotlet mielony=120
@@ -278,7 +278,7 @@ chleb z pestkami słonecznika i dyni z masłem|chleb wieloziarnisty=40;maslo=10
 chleb z oliwą|chleb pszenny=35;oliwa z oliwek=10
 pizza ser pieczarki|pizza margherita=300
 pizza domowa ser pieczarki|pizza margherita=300
-pizza (szynka, ser, papryka)|pizza margherita=300
+pizza (szynka, ser, papryka)|pizza z szynka=300
 pizza: salami, papryka, oliwki|pizza salami=300
 pizza domowa z szynką, pieczarkami i kukurydzą|pizza z szynka i pieczarkami=300
 pizza, sałata, ser|pizza margherita=300;salata=50;ser zolty gouda=30
@@ -289,7 +289,7 @@ zapiekanka z ziemniaków i boczku|zapiekanka ziemniaczana z kielbasa=300
 pulpety z indyka w sosie pomidorowym z kaszą|pulpety w sosie pomidorowym=250;kasza gryczana ugotowana=150
 tost pół na pół (żółty ser, masło orzechowe)|chleb tostowy=25;ser zolty gouda=30;maslo orzechowe=20
 sok z pomarańczy, kiwi|sok pomaranczowy=250;kiwi=75
-chleb z pestkami słonecznika, orzechy włoskie|chleb wieloziarnisty=40;orzechy wloskie=30
+chleb z pestkami słonecznika, orzechy włoskie|chleb ze slonecznikiem=40;orzechy wloskie=30
 chleb z pestkami dyni i słonecznika z masłem|chleb wieloziarnisty=40;maslo=10
 krem z cukinii|krem z cukinii=350
 krem z porów i ziemniaków|krem z pora=350

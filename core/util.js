@@ -7,6 +7,14 @@ export const pl=(n,a,b,c)=>n+' '+(n===1?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20
 /* Wynik funkcji tekst → coś zostaje w pamięci: te same nazwy i słowa wracają tysiące razy. Długie teksty (notatki, cała lista produktów) liczą się za każdym razem. */
 export const zPamiecia=(f,ile=8000)=>{const M=new Map;return s=>{if(typeof s==='string'&&s.length>160)return f(s);let x=M.get(s);if(x===undefined){x=f(s);if(M.size>=ile)M.clear();M.set(s,x)}return x}};
 export const nzCaly=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l'),nz=zPamiecia(nzCaly);
+/* Tekst wklejony z Notatek, ze strony albo z wiadomości: twarda spacja to zwykła spacja, znaki bez szerokości znikają, a „ą” złożone z dwóch znaków (tak kopiuje Mac) to jedna litera, a długa pauza (iPhone robi ją z dwóch myślników) to zwykła półpauza.
+   czyste() zdejmuje też tabulator i obrazek przy słowach („pizza 🍕”). */
+export const bezSmieci=s=>String(s??'').normalize('NFC').replace(/[\u00a0\u2000-\u200a\u202f\u205f\u3000]/g,' ').replace(/[\u2012\u2014\u2015\u2212]/g,'–').replace(/[\u00ad\u200b\u200c\u2060\ufeff]/g,'');
+const OBRAZKI=/[\p{Extended_Pictographic}\u{1f1e6}-\u{1f1ff}\u{1f3fb}-\u{1f3ff}\ufe0f\u200d\u20e3]+/gu;
+export const czyste=s=>{const t=bezSmieci(s).replace(/\t/g,' ');if(!/\p{L}/u.test(t))return t;const o=t.replace(OBRAZKI,' ');return/\p{Ll}/u.test(o)||(o.match(/\p{L}{3,}/gu)||[]).length<2?o:o.toLowerCase()}; // same wielkie litery (menu, naciśnięty Caps Lock) czytają się jak małe
+/* Lista z numerami: „1. ”, „2. ”, „3) ” liczą po kolei, więc to numery wierszy, a nie ilości. Bez tego „1. przysiad 4x6 95⏎2. wiosło 3x8 70” miało przy każdym ćwiczeniu dodatkową serię, a „1) 2 jajka” dawało półtora jajka.
+   przed: znak, przed którym numer ma zniknąć. Numeracja może zacząć się od nowa przy następnym ćwiczeniu albo posiłku. */
+export const bezNumerow=(t,przed=/\S/)=>{let n=0,ile=0;const o=t.replace(/(^|\n|[,;] )([^\S\n]*)(\d{1,2})[.)][^\S\n]+(?=(\S))/g,(c,a,s,k,z)=>{if(+k!==n+1&&+k!==1)return c;n=+k;ile++;return przed.test(z)?a+s:c});return ile>1?o:t};
 export const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 export const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 export const today=()=>dk(new Date()), pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};

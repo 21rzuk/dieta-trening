@@ -1,7 +1,7 @@
 // Cięcia: ta sama rzecz nie jest napisana dwa razy (po treningu, ćwiczenie z Progresu, trening w toku i menu ⋯, „Tydzień”, dawny trening, „Co nowego”). Dane wymyślone.
 // 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/ciecia.js [light|dark]
 const fs=require('fs');let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};const arg=process.argv[2]||'light';
-let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+process.env.TZ='Europe/Warsaw';let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
 const NOW=new Date(2026,11,29,18,0),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),dz=(n,h=17)=>{const d=new Date(NOW);d.setHours(h,0,0,0);d.setDate(d.getDate()+n);return d};
 const L='Wyciskanie sztangi na ławce',PO='Podciąganie na drążku',H='Wyciskanie hantli na skosie',WS='Wiosłowanie sztangą',PR='Przysiad ze sztangą',UG='Uginanie ramion ze sztangą',PL='Plank';
 const cw=(name,...s)=>({name,sets:s.map(([w,r])=>({w:String(w),r:String(r),done:true}))}),tr=(n,ex,o={})=>({id:'w'+n,name:'Klatka',date:iso(dz(n)),start:+dz(n),end:+dz(n,18),ex,...o});

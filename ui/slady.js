@@ -1,13 +1,13 @@
 /* Arkusz „Dzień z telefonu” (core/slad.js): lista zdarzeń, które telefon zapisał sam, z tym, co z nich wynika. Znany ślad ma od razu treść, nieznany pyta „Co to było?”, a „Zapisz” wpisuje całość naraz.
    sladyInit({zdanie(tekst, posiłek): rzeczy, propozycje(nazwa miejsca, posiłek), trening(k, id planu): {name, ile} albo null, treningi(k): [{n, id} albo {n, min}], jakisTrening(k), zapiszTr(k, id), zapiszCar({name, min}, k, minuta): cofnij, wpisz(rzeczy, k, m): cofnij, zapisz, waga(kg, k): cofnij, bylTrening(k), dzien(k): „Wczoraj”, sheet, close, render, toast}) raz na starcie.
    otworz(tekst): czyta notatkę i otwiera arkusz; gdy nie ma o co pytać, oddaje zdanie, dlaczego. Akcje: sladPr, sladOk, sladZm, sladRazy, sladOdrz, sladNie, sladZap. */
-import {pl,r,shift,today} from '../core/util.js?v=1.64.0';
-import {S,day,tot} from '../core/state.js?v=1.64.0';
-import {naucz,slady,swieze,wie} from '../core/slad.js?v=1.64.0';
-import {reguly} from '../core/reguly.js?v=1.64.0';
-import {names,short} from '../core/foods.js?v=1.64.0';
-export {bezSladow,saSlady} from '../core/slad.js?v=1.64.0';
-export const VER='1.64.0'; // porównuje ją ui/app.js (taSama)
+import {pl,r,shift,today} from '../core/util.js?v=1.65.0';
+import {S,day,tot} from '../core/state.js?v=1.65.0';
+import {naucz,slady,swieze,wie} from '../core/slad.js?v=1.65.0';
+import {reguly} from '../core/reguly.js?v=1.65.0';
+import {names,short} from '../core/foods.js?v=1.65.0';
+export {bezSladow,saSlady} from '../core/slad.js?v=1.65.0';
+export const VER='1.65.0'; // porównuje ją ui/app.js (taSama)
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},L=[];const teraz=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 // w kopii wczytanej z pliku może tu być cokolwiek
@@ -34,7 +34,7 @@ const ilo=x=>(x.it||[]).flatMap(i=>Array.from({length:x.razy||1},()=>({...i})));
 const proby=(x,j)=>(x.ids&&x.ids.length>1?`<button class="slr" data-a="sladRazy" data-j="${j}">${x.razy>1?`Osobne zakupy, liczę ${x.razy} razy`:`${pl(x.ids.length,'próba','próby','prób')} kartą, liczę raz`}</button>`:'')+(x.przed?`<button class="slr" data-a="sladOdrz" data-j="${j}">Karta odrzucona</button>`:'');
 const wal=t=>{const m=/[€$£]|zł|kč|[a-z]{3}/i.exec(t||'');return m?'\u00a0'+({pln:'zł',eur:'€',usd:'$',gbp:'£'}[m[0].toLowerCase()]||m[0]):''};
 const zrodlo=x=>x.t==='miejsce'?`${x.g}–${x.do} · Siłownia`:x.t==='nak'?`${x.g} · Naklejka`:x.t==='ekran'?`${x.g} · Zrzut zamówienia`:x.t==='waga'?`${x.g} · Waga`:x.t==='regula'?`${esc(x.opis)} · ${x.tak} z ${x.z} razy`:`${x.g} · ${esc(x.nazwa)}${x.gr!=null?' · '+(x.gr/100).toFixed(2).replace('.',',')+wal(x.x):''}`;
-function wiersz(x,j){const ptak=`<button class="slp" data-a="sladOk" data-j="${j}" aria-pressed="${!!x.on}" aria-label="Zapisz to"><i aria-hidden="true">${x.on?U.znak:''}</i></button>`;
+function wiersz(x,j){const ptak=`<button class="slp" data-a="sladOk" data-j="${j}" aria-pressed="${!!x.on}" aria-label="Zapisz: ${esc(x.tr?x.tr.name:x.t==='waga'?`waga ${String(x.kg).replace('.',',')} kg`:x.car?x.car.name:x.it?.length?co(x.it):'')}"><i aria-hidden="true">${x.on?U.znak:''}</i></button>`;
   if(x.t==='miejsce')return`<div class="slw"><div><small>${zrodlo(x)}</small><b>${esc(x.tr.name)}, jak w planie</b></div><span class="slk">${pl(x.tr.ile,'seria','serie','serii')}</span>${ptak}</div>`;
   if(x.t==='waga')return`<div class="slw"><div><small>${zrodlo(x)}${x.juz?' · już wpisana':''}</small><b>${String(x.kg).replace('.',',')} kg</b></div>${ptak}</div>`;
   if(x.t==='multi'){const T=`${x.g} · MultiSport`;
@@ -42,8 +42,8 @@ function wiersz(x,j){const ptak=`<button class="slp" data-a="sladOk" data-j="${j
     if(x.obok)return`<button class="slw ob" data-a="sladZm" data-j="${j}"><div><small>${T}</small><span>Bez treningu</span></div></button>`;
     if(!x.pyta)return`<div class="slw"><button data-a="sladZm" data-j="${j}"><small>${T}</small><b>${esc(x.tr?x.tr.name+', jak w planie':x.car.name)}</b></button><span class="slk">${x.tr?pl(x.tr.ile,'seria','serie','serii'):x.car.min+' min'}</span>${ptak}</div>`;
     x.op=U.treningi(x.k);return`<div class="slw pyt"><div><small>${T}</small><b>Co było na treningu?</b><div class="chips">${x.op.map((o,i)=>`<button data-a="sladPr" data-j="${j}" data-v="t${i}">${esc(o.n)}</button>`).join('')}</div><button class="sln" data-a="sladNie" data-j="${j}">Nie było treningu</button></div></div>`}
-  if(x.pyta){const P=U.propozycje(x,x.m).slice(0,3);return`<div class="slw pyt"><div><small>${zrodlo(x)}</small>${proby(x,j)}<b>Co to było?</b><div class="chips">${[...x.inne.map((it,i)=>[co(it),'i'+i]),...P.map((n,i)=>[n,'p'+i])].slice(0,3).map(([t,v])=>`<button data-a="sladPr" data-j="${j}" data-v="${v}">${esc(t[0].toUpperCase()+t.slice(1))}</button>`).join('')}</div>
-    <form class="slf" data-j="${j}"><input enterkeyhint="done" autocomplete="off" value="${esc(x.txt||'')}" placeholder="Albo powiedz po swojemu" aria-label="Co to było: ${esc(x.nazwa||x.co)}"></form>${x.t==='plac'?`<button class="sln" data-a="sladNie" data-j="${j}">To nie jedzenie</button>`:''}</div></div>`}
+  if(x.pyta){const P=U.propozycje(x,x.m).slice(0,3);return`<div class="slw pyt"><div><small>${zrodlo(x)}</small>${proby(x,j)}<b>Co to było?</b><div class="chips">${[...x.inne.map((it,i)=>[co(it),'i'+i]),...P.map((n,i)=>[n,'p'+i])].slice(0,3).map(([t,v])=>`<button data-a="sladPr" data-j="${j}" data-v="${v}" aria-label="${esc(t[0].toUpperCase()+t.slice(1))}: ${esc(x.nazwa||x.co)}, ${x.g}">${esc(t[0].toUpperCase()+t.slice(1))}</button>`).join('')}</div>
+    <form class="slf" data-j="${j}"><input enterkeyhint="done" autocomplete="off" value="${esc(x.txt||'')}" placeholder="Albo powiedz po swojemu" aria-label="Co to było: ${esc(x.nazwa||x.co)}"></form>${x.t==='plac'?`<button class="sln" data-a="sladNie" data-j="${j}" aria-label="To nie jedzenie: ${esc(x.nazwa||x.co)}, ${x.g}">To nie jedzenie</button>`:''}</div></div>`}
   if(x.obok)return`<button class="slw ob" data-a="sladZm" data-j="${j}"><div><small>${zrodlo(x)}</small><span>${x.odrz?'Karta odrzucona':x.rodz==='sklep'?'Zakupy':'Nie jedzenie'}, nie liczę</span></div></button>`;
   return`<div class="slw"><div class="sld"><button data-a="${x.t==='nak'||x.t==='regula'?'sladOk':'sladZm'}" data-j="${j}"><small>${zrodlo(x)}${x.zna?' · jak ostatnio':x.juz?' · już jest w dzienniku':''}</small><b>${esc(co(x.it))}${x.razy>1?' ×'+x.razy:''}</b></button>${proby(x,j)}</div><span class="slk">${r(tot(ilo(x)).kcal)} kcal</span>${ptak}</div>`}
 function rys(){const e=document.querySelector('#slL');if(!e)return;const dni=[...new Set(L.map(x=>x.k))];

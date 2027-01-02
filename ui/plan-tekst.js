@@ -1,13 +1,13 @@
 /* ---------- plan z tekstu ----------
    „Nowy plan”: jedno pole na zdanie z mikrofonu albo wklejone notatki, także kilka dni naraz. Czyta je core/plan-zdanie.js w telefonie, bez sieci,
    a pod polem od razu stoją gotowe dni. Pole otwiera A.zpNew w ui/app.js, żeby klawiatura wyszła w tym samym stuknięciu, a reszta dochodzi stąd. Poprawki (zp.fix) trzymają się ćwiczenia, więc zostają, gdy tekst rośnie dalej (dyktowanie). */
-import {EXLIB,WDL,goalTxt} from '../core/trening.js?v=1.64.0';
-import {nz,pl,same,today,uid} from '../core/util.js?v=1.64.0';
-import {S} from '../core/state.js?v=1.64.0';
-import {del,put} from '../platform/store.js?v=1.64.0';
-import {planZ} from '../core/plan-zdanie.js?v=1.64.0';
-import {$} from './ruch.js?v=1.64.0';
-export const VER='1.64.0'; // porównuje ją ui/app.js (taSama)
+import {EXLIB,WDL,goalTxt} from '../core/trening.js?v=1.65.0';
+import {nz,pl,same,today,uid} from '../core/util.js?v=1.65.0';
+import {S} from '../core/state.js?v=1.65.0';
+import {del,put} from '../platform/store.js?v=1.65.0';
+import {planZ} from '../core/plan-zdanie.js?v=1.65.0';
+import {$} from './ruch.js?v=1.65.0';
+export const VER='1.65.0'; // porównuje ją ui/app.js (taSama)
 let LIM,close,esc,gone,render,toast;export const init=u=>{({LIM,close,esc,gone,render,toast}=u)}; // z ui/app.js
 let zp=null;
 const ZPR=['5-8','8-12','12-15','max'];
@@ -26,7 +26,7 @@ function zpDraw(){const box=$('#zpl');if(!box)return;zpRead();const D=zp.dni,L=D
 function zpRow(e){const on=zp.open===e.k,k=esc(e.k),R=ZPR.includes(e.r)?ZPR:[e.r,...ZPR];
   return`<div class="zpx${on?' on':''}"><button class="row" data-a="zpOpen" data-k="${k}" aria-expanded="${on}"><div>${esc(e.name)}${e.sure?'':`<small>„${esc(e.raw)}”, sprawdź, czy o to chodzi</small>`}</div><b class="zpn">${esc(goalTxt(e.s,e.r))}</b></button>`+
     (!e.sure&&e.alt.length&&!on?`<div class="chips zda"><button data-a="zpAlt" data-k="${k}" data-n="${esc(e.name)}">Tak</button>${e.alt.map(a=>`<button data-a="zpAlt" data-k="${k}" data-n="${esc(a)}">${esc(a)}</button>`).join('')}</div>`:'')+
-    (on?`<div class="zpe"><div class="szt"><label>Serie</label><button class="ib" data-a="zpSer" data-k="${k}" data-n="-1" aria-label="Mniej serii">−</button><b>${e.s}</b><button class="ib" data-a="zpSer" data-k="${k}" data-n="1" aria-label="Więcej serii">+</button></div><div class="chips" role="group" aria-label="Powtórzenia">${R.map(x=>`<button data-a="zpRep" data-k="${k}" data-n="${esc(x)}" aria-pressed="${x===e.r}">${esc(x.replace('-','–'))}</button>`).join('')}</div><label for="zpi">Ćwiczenie</label><input id="zpi" data-zx="${k}" list="exl" value="${esc(e.name)}" maxlength="80" autocomplete="off"><datalist id="exl">${EXLIB.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div class="btns" style="margin-top:10px"><button class="btn sec2" data-a="zpDel" data-k="${k}">Usuń</button><button class="btn" data-a="zpOpen" data-k="${k}">Gotowe</button></div></div>`:'')+`</div>`}
+    (on?`<div class="zpe"><div class="szt"><label>Serie</label><button class="ib" data-a="zpSer" data-k="${k}" data-n="-1" aria-label="Mniej serii">−</button><b>${e.s}</b><button class="ib" data-a="zpSer" data-k="${k}" data-n="1" aria-label="Więcej serii">+</button></div><div class="chips" role="group" aria-label="Powtórzenia">${R.map(x=>`<button data-a="zpRep" data-k="${k}" data-n="${esc(x)}" aria-pressed="${x===e.r}"${/^[\d-]+$/.test(x)?` aria-label="${x.replace('-','–')} powtórzeń"`:''}>${esc(x.replace('-','–'))}</button>`).join('')}</div><label for="zpi">Ćwiczenie</label><input id="zpi" data-zx="${k}" list="exl" value="${esc(e.name)}" maxlength="80" autocomplete="off"><datalist id="exl">${EXLIB.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div class="btns" style="margin-top:10px"><button class="btn sec2" data-a="zpDel" data-k="${k}">Usuń</button><button class="btn" data-a="zpOpen" data-k="${k}">Gotowe</button></div></div>`:'')+`</div>`}
 function zpPole(t){const d=t.dataset; // pisanie w polach tego arkusza; true: pole było stąd
   if(t.id==='zpt'){zp.txt=t.value;zpDraw()}
   else if(d.zn!=null){zp.naz[d.zn]=t.value;zp.dni.find(x=>x.k===+d.zn).name=t.value}

@@ -1,6 +1,6 @@
 /* Arkusz „Tydzień” (core/tydzien.js): każda liczba obok poprzedniego tygodnia, niżej skąd białko i kalorie. Wejście: kafel z liczbami w Kalendarzu, akcja tydz w ui/app.js. */
-import {d1,dshort,monday,pd,pl,shift,today} from '../core/util.js?v=1.64.0';
-import {maDane,tydzien} from '../core/tydzien.js?v=1.64.0';
+import {d1,dshort,monday,pd,pl,shift,today} from '../core/util.js?v=1.65.0';
+import {maDane,tydzien} from '../core/tydzien.js?v=1.65.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const zakres=m=>{const n=shift(m,6);return(pd(m).getMonth()===pd(n).getMonth()?pd(m).getDate():dshort(m))+'\u2013'+dshort(n)};
 const gr=v=>v==null?v:v+'\u00a0g',kg=x=>{const v=d1(Math.abs(x));return(v==='0'?'':x<0?'−':'+')+v+'\u00a0kg'};

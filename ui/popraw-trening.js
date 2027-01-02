@@ -1,11 +1,11 @@
 /* „Popraw serie” w zapisanym treningu: serie zrobione i te, których nie odhaczono przed „Zakończ”, na jednej liście. Ptaszek znaczy to samo co w trakcie treningu,
    więc brakującą serię wystarczy odhaczyć albo wpisać jej liczby. Tu są rysowanie i kopia robocza (E), a zapis i arkusz w ui/app.js (akcje ew… i saveEW). */
-import {num,same} from '../core/util.js?v=1.64.0';
-import {BWX,jp,lastSets,noKg,stepFor} from '../core/trening.js?v=1.64.0';
-import {naReke} from '../core/rece.js?v=1.64.0';
-import {zDomyslem,zNie} from '../core/niezrobione.js?v=1.64.0';
-import {pasN} from './pas.js?v=1.64.0';
-export const VER='1.64.0';
+import {num,same} from '../core/util.js?v=1.65.0';
+import {BWX,jp,lastSets,noKg,stepFor} from '../core/trening.js?v=1.65.0';
+import {naReke} from '../core/rece.js?v=1.65.0';
+import {zDomyslem,zNie} from '../core/niezrobione.js?v=1.65.0';
+import {pasN} from './pas.js?v=1.65.0';
+export const VER='1.65.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>';
 export let E=null;let E0='';export const zmiana=()=>!!E&&JSON.stringify(E.ex)!==E0; // coś poprawione, a jeszcze nie zapisane
 export function otworz(w,plan){ // plan: ćwiczenia planu o tej samej nazwie, tylko dla treningu bez pola nie
@@ -17,7 +17,7 @@ export const brak=(e,s)=>noKg(e.name,s.w)?'w':num(s.r)>0?'':'r'; // której licz
 const seria=(e,s,ei,si)=>{const l=`${esc(e.name)}, seria ${si+1}`;
   return`<div class="set${s.done?' done':''}"><span>${si+1}</span><input inputmode="decimal" aria-label="${l}: ciężar" value="${esc(String(s.w??'').replace('.',','))}" data-ew="${ei}:${si}:w"><input inputmode="numeric" aria-label="${l}: powtórzenia" value="${esc(s.r)}" data-ew="${ei}:${si}:r"><button class="ok" data-a="ewOk" data-e="${ei}" data-s="${si}" aria-label="${l}: zrobiona" aria-pressed="${!!s.done}">${OK}</button>${['w','r'].map(f=>pasN('ew',`data-f="${ei}:${si}:${f}" data-l="${l}" data-st="${f==='w'?stepFor(e.name):1}"`)).join('')}</div>`};
 export const rysuj=()=>E.ex.map((e,ei)=>`<div class="ex ewx"><h3><span>${esc(e.name)}</span></h3><div class="set sethead"><span>#</span><span>${BWX.test(e.name)?'+kg':naReke(e.name)?'kg na rękę':'kg'}</span><span>${jp(e.name)}</span><span></span></div>${e.sets.map((s,si)=>seria(e,s,ei,si)).join('')}`+
-  `<div class="chips tr-ewc"><button data-a="ewSer" data-e="${ei}">+ Seria</button>${e.sets.some(s=>!s.done)?`<button data-a="ewSil" data-e="${ei}" aria-pressed="${!!e.zs}">Zabrakło sił</button>`:''}</div></div>`).join('');
+  `<div class="chips tr-ewc"><button data-a="ewSer" data-e="${ei}" aria-label="+ Seria: ${esc(e.name)}">+ Seria</button>${e.sets.some(s=>!s.done)?`<button data-a="ewSil" data-e="${ei}" aria-pressed="${!!e.zs}">Zabrakło sił</button>`:''}</div></div>`).join('');
 export function wpisz(k,v){ // liczba wpisana albo przesunięta palcem: brakująca seria z kompletem liczb od razu jest zrobiona; zwraca serię
   const[ei,si,f]=k.split(':'),e=E.ex[+ei],s=e&&e.sets[+si];if(!s)return null;if(num(v)!==num(s[f]))delete s.p; // poprawiona ręką seria przestaje być dopisana z planu
   s[f]=v;if(!s.done&&!brak(e,s))s.done=true;return s}

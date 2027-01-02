@@ -1,0 +1,10 @@
+1961.1 serwuję claude/wersja-1680 0a8af13
+1972.6 # H gotowe [true,72,""]
+1981.2 # M gotowe [true,72,""]
+1989.0 # N gotowe [true,72,""]
+1997.6 # J gotowe [true,72,""]
+2350.9 H  prób 9 {"worker":15,"wstal":40,"pytanie":40,"trafienie":129,"strona1":129,"strona":181,"start":174,"kpyt":191,"ktraf":191,"koniec":193,"fonty":281,"v":277,"klatka":330} klatka od do [303,405] 
+2350.9 M  prób 9 {"worker":18,"wstal":26,"pytanie":27,"trafienie":128,"strona1":129,"strona":179,"start":174,"kpyt":213,"ktraf":213,"koniec":222,"fonty":221,"v":296,"klatka":390} klatka od do [328,609] 
+2350.9 N  prób 9 {"worker":7,"wstal":22,"pytanie":23,"trafienie":23,"strona1":0,"strona":126,"start":120,"kpyt":143,"ktraf":182,"koniec":198,"fonty":217,"v":282,"klatka":352} klatka od do [319,1051] 
+2350.9 J  prób 9 {"worker":14,"wstal":45,"pytanie":46,"trafienie":108,"strona1":91,"strona":203,"start":197,"kpyt":223,"ktraf":223,"koniec":231,"fonty":212,"v":316,"klatka":392} klatka od do [272,2462] 
+2352.5 KONIEC: źle 0

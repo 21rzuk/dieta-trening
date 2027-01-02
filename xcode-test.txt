@@ -1,0 +1,81 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Pilot.xcodeproj -scheme Pilot -destination id=8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F -derivedDataPath /tmp/dd
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+2027-01-02 16:48:53.186328+0000 UITests-Runner[6541:23906] [Default] Running tests...
+objc[6541]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109a44310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108d90398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-02 16:49:07.845.
+Test Suite 'UITests.xctest' started at 2027-01-02 16:49:07.846.
+Test Suite 'Pilot' started at 2027-01-02 16:49:07.846.
+Test Case '-[UITests.Pilot testPilot]' started.
+    t =     0.00s Start Test at 2027-01-02 16:49:07.847
+    t =     5.05s Set Up
+    t =     5.07s Open pl.szlif.test.Host
+    t =     5.07s     Launch pl.szlif.test.Host
+2027-01-02 16:49:14.038 xcodebuild[4893:19268] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 16:49:14.038 xcodebuild[4893:19268] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    18.47s         Setting up automation session
+    t =    18.96s         Wait for pl.szlif.test.Host to idle
+    t =    23.38s Open pl.szlif.test.Host
+    t =    23.38s     Activate pl.szlif.test.Host
+    t =    23.40s         Wait for pl.szlif.test.Host to idle
+    t =    80.32s Type 'dwa jajka i kromka...' into Target Application 'pl.szlif.test.Host'
+    t =    80.33s     Wait for pl.szlif.test.Host to idle
+    t =    80.34s     Find the Target Application 'pl.szlif.test.Host'
+    t =    80.96s     Check for interrupting elements affecting "Host" Application
+    t =    81.13s     Synthesize event
+    t =    81.79s     Wait for pl.szlif.test.Host to idle
+    t =   115.38s Type '135' into Target Application 'pl.szlif.test.Host'
+    t =   115.39s     Wait for pl.szlif.test.Host to idle
+    t =   115.41s     Find the Target Application 'pl.szlif.test.Host'
+    t =   115.80s     Check for interrupting elements affecting "Host" Application
+    t =   115.94s     Synthesize event
+    t =   116.25s     Wait for pl.szlif.test.Host to idle
+    t =   211.53s Open pl.szlif.test.Host
+    t =   211.54s     Activate pl.szlif.test.Host
+    t =   211.85s         Wait for pl.szlif.test.Host to idle
+    t =   223.57s Type 'dwa jajka i kromka...' into Target Application 'pl.szlif.test.Host'
+    t =   223.57s     Wait for pl.szlif.test.Host to idle
+    t =   223.58s     Find the Target Application 'pl.szlif.test.Host'
+    t =   223.68s     Check for interrupting elements affecting "Host" Application
+    t =   223.77s     Synthesize event
+    t =   224.45s     Wait for pl.szlif.test.Host to idle
+    t =   239.07s Type '135' into Target Application 'pl.szlif.test.Host'
+    t =   239.07s     Wait for pl.szlif.test.Host to idle
+    t =   239.07s     Find the Target Application 'pl.szlif.test.Host'
+    t =   239.19s     Check for interrupting elements affecting "Host" Application
+    t =   239.25s     Synthesize event
+    t =   239.51s     Wait for pl.szlif.test.Host to idle
+    t =   282.69s Open pl.szlif.test.Host
+    t =   282.70s     Activate pl.szlif.test.Host
+    t =   282.85s         Wait for pl.szlif.test.Host to idle
+    t =   294.20s Type 'dwa jajka i kromka...' into Target Application 'pl.szlif.test.Host'
+    t =   294.21s     Wait for pl.szlif.test.Host to idle
+    t =   294.21s     Find the Target Application 'pl.szlif.test.Host'
+    t =   294.30s     Check for interrupting elements affecting "Host" Application
+    t =   294.72s     Synthesize event
+    t =   295.37s     Wait for pl.szlif.test.Host to idle
+    t =   309.33s Type '135' into Target Application 'pl.szlif.test.Host'
+    t =   309.33s     Wait for pl.szlif.test.Host to idle
+    t =   309.33s     Find the Target Application 'pl.szlif.test.Host'
+    t =   309.38s     Check for interrupting elements affecting "Host" Application
+    t =   309.41s     Synthesize event
+    t =   309.70s     Wait for pl.szlif.test.Host to idle
+    t =   346.82s Open pl.szlif.test.Host
+    t =   346.82s     Activate pl.szlif.test.Host
+    t =   347.39s         Wait for pl.szlif.test.Host to idle
+    t =   359.71s Type 'dwa jajka i kromka...' into Target Application 'pl.szlif.test.Host'
+    t =   360.16s     Wait for pl.szlif.test.Host to idle
+    t =   360.17s     Find the Target Application 'pl.szlif.test.Host'
+    t =   360.48s     Check for interrupting elements affecting "Host" Application
+    t =   360.57s     Synthesize event
+    t =   361.22s     Wait for pl.szlif.test.Host to idle
+    t =   375.80s Type '135' into Target Application 'pl.szlif.test.Host'
+    t =   375.80s     Wait for pl.szlif.test.Host to idle
+    t =   375.80s     Find the Target Application 'pl.szlif.test.Host'
+    t =   375.85s     Check for interrupting elements affecting "Host" Application
+    t =   375.90s     Synthesize event
+    t =   376.17s     Wait for pl.szlif.test.Host to idle

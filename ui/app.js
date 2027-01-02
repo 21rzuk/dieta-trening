@@ -130,7 +130,7 @@ if(window.visualViewport){const vv=visualViewport,bo=document.body,ram=top!==sel
         P=[...s.querySelectorAll(POLE)],i=P.indexOf(a),k=P.indexOf(od)>i?-1:1;let y0=q.top,y1=q.bottom; // po dwa sąsiednie pola, najpierw w stronę ruchu: całe, a gdy brakuje miejsca, choć do połowy
       for(const n of[k,2*k,-k,-2*k]){const b=P[i+n]&&R(P[i+n]),c=b&&b.top+b.height/2;if(b&&b.height)for(const y of n>0?[b.bottom,c+2]:[b.top,c-2])if(Math.max(y1,y)-Math.min(y0,y)<=d-g){y0=Math.min(y0,y);y1=Math.max(y1,y);break}}
       if(y1>d)s.scrollTop+=Math.max(0,Math.min(y1-d,q.top-g));else if(y0<g)s.scrollTop-=g-y0},
-    uklad=(a,kb,kt)=>{const z=kb+' '+kt,od=ost;if(z===byl&&a===od&&bo.classList.contains('kb'))return;byl=z;ost=a;bo.style.setProperty('--kb',kb+'px');bo.style.setProperty('--kt',kt+'px');bo.classList.add('kb');widac(a,od)},
+    uklad=(a,kb,kt)=>{const z=kb+' '+kt,od=ost;if(z===byl&&a===od&&bo.classList.contains('kb'))return;byl=z;ost=a;bo.style.setProperty('--kb',kb+'px');bo.style.setProperty('--kt',kt+'px');bo.classList.add('kb');widac(a,od);if(a.id==='q')zdMiej(a)},
     kb=()=>{const a=pole(),h=a?Math.round(ch()-vv.height):0; // bez pola nie ma czego mierzyć, a pomiar zmusza przeglądarkę do układania strony w środku stuknięcia
       bo.classList.toggle('pis',!!a&&(ram||h>60||performance.now()<plan));
       if(a&&h>60){plan=0;if(+lsGet(mem(a))!==h)lsSet(mem(a),h);const kt=Math.max(0,Math.round(vv.offsetTop));return uklad(a,Math.max(0,h-kt),kt)}
@@ -918,10 +918,11 @@ const gd=x=>(x.k||cur)+'|'+(x.meal??addMeal);
 /* Tytuł „Dodaj” to wybór posiłku: niewidoczny <select> na nagłówku, więc wpisany tekst zostaje. Nie ma go przy zamianie i paragonie, ani gdy posiłek nazwało samo zdanie. */
 const mpo=()=>`<select id="mpo" aria-label="Posiłek">${kolej(cur).map(m=>`<option value="${m}"${m===addMeal?' selected':''}>${MEALS[m]}</option>`).join('')}</select>`;
 function mpZm(m){const h=$('#sheet h2'),t=MEALS[m];if($('#zdl'))for(const x of zd)if(x.meal===addMeal)x.meal=m;addMeal=m;KA=null;h.dataset.t=h.textContent=/^Dziś, /.test(h.dataset.t||h.textContent)?'Dziś, '+t.toLowerCase():t;flist()}
-/* Układ listy po każdym narysowaniu. .zwk: nad klawiaturą nie zmieszczą się pełne wiersze (wiersz ma 51 px, a wolnego jest wysokość ekranu bez 722 px), więc index.html kładzie tam same nazwy jedna za drugą.
-   Potem: ile rzeczy stoi pod „Dodaj”. Kto nie przewinął, ma wiedzieć, że nie widzi wszystkiego; napis rysuje .zds[data-niz]. */
-let nizO=null;function zdUkl(){nizO?.disconnect();const l=$('#zdl'),z=$('#zdl .zds');if(!z)return;const R=[...l.querySelectorAll('.row,.nrz')];
-  l.classList.toggle('zwk',!l.querySelector('.gar')&&(!!l.querySelector('.fh')||l.querySelectorAll('.row,.zda').length>Math.max(1,(innerHeight-722)/50|0)));
+/* Układ listy. .zwk: nad klawiaturą nie zmieszczą się pełne wiersze (51 px, dopisek pod nazwą 12, nazwa posiłku 47), więc index.html kładzie tam same nazwy jedna za drugą. zdMj to miejsce między polem a „Dodaj” (66 px i 13 odstępu),
+   mierzone tylko wtedy, gdy klawiatura zmienia wysokość (uklad), więc rysowanie listy na nic nie czeka. Napis „+N niżej” (.zds[data-niz]): kto nie przewinął, ma wiedzieć, że nie widzi wszystkiego. */
+let zdMj=0,nizO=null;const zdGes=()=>{const l=$('#zdl'),n=s=>l.querySelectorAll(s).length;l?.classList.toggle('zwk',!n('.gar')&&n('.row,.zda')*51+n('.it small')*12+n('.fh')*47+4>zdMj)};
+function zdMiej(q){const s=$('#sheet');zdMj=s.getBoundingClientRect().bottom-q.getBoundingClientRect().bottom-s.scrollTop-79;zdGes()}
+function zdUkl(){nizO?.disconnect();zdGes();const z=$('#zdl .zds'),R=[...document.querySelectorAll('#zdl :is(.row,.nrz)')];if(!z)return;
   nizO=new IntersectionObserver(()=>{const d=z.getBoundingClientRect().top+8,n=R.filter(r=>r.getBoundingClientRect().bottom>d).length;n?z.dataset.niz=n:delete z.dataset.niz},{root:$('#sheet'),rootMargin:'0px 0px -66px',threshold:[0,.5,.9]});for(const r of R)nizO.observe(r)}
 function zdTyt(jest){if(jest)zdUkl(); // tytuł okna mówi, dokąd to trafi: „na kolację dwa jajka” w oknie „Obiad” to „Kolacja”, a kilka posiłków naraz to dzień
   const h=$('#sheet h2'),mp=$('#mpo');if(!h||parItem||swapItem)return;h.dataset.t??=h.textContent;const M=jest?[...new Set(zd.map(gd))]:[],D=[...new Set(M.map(m=>m.split('|')[0]))],[k,m]=(M[0]||'').split('|');

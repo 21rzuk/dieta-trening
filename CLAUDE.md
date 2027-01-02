@@ -24,7 +24,7 @@ Najpierw przeczytaj z `docs/` tylko plik, którego dotyczy zmiana; spis jest w [
 ## Kod
 
 - `core/` nie dotyka strony (bez `document`) i działa w Node. `platform/` to telefon i zapis, `ui/` ekrany.
-- Importy mają `?v=WERSJA`. Numer zmienia tylko `node tools/wersja.js X.Y.Z` przy wydaniu; nowy plik `.js` dopisz do `MODS` w `sw.js`.
+- Importy mają `?v=WERSJA`. Numer zmienia tylko `node tools/wersja.js X.Y.Z` przy wydaniu; nowy plik `.js` dopisz do `MODS` w `sw.js`. `ui/start.js` składa z modułów `node tools/start.mjs` (robi to też `tools/wersja.js`), nie zmieniaj go ręką: `docs/start.md`.
 - Rzadko używana rzecz nie idzie do importów na górze `ui/app.js`, tylko wczytuje się po stuknięciu ([docs/start.md](docs/start.md)).
 - Pole do pisania dostaje `focus()` w tym samym stuknięciu, inaczej iPhone nie wysunie klawiatury. Każdy `fetch` ma limit czasu.
 - Szukaj przez `rg`: `.ignore` pomija `en/`, `i18n/`, `vendor/`, `lot/`, `produkty.txt` i `baza.txt` (z nimi: `rg --no-ignore`).

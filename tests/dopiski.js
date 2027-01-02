@@ -11,8 +11,10 @@ let ziarno=+process.argv[2]||7;const los=n=>{ziarno=(ziarno*48271)%2147483647;re
 function telefon(o={}){const t={LS:new Map,DB:new Map,limit:1e9,wolno:0,zepsuta:0,zapisow:0,znakow:0,...o};
   t.ls={getItem:k=>t.LS.has(k)?t.LS.get(k):null,removeItem:k=>void t.LS.delete(k),key:i=>[...t.LS.keys()][i]??null,get length(){return t.LS.size},
     setItem(k,v){v=String(v);let n=v.length;for(const[a,b]of t.LS)if(a!==k)n+=b.length;if(n>t.limit)throw Error('QuotaExceededError');t.LS.set(k,v);t.zapisow++;t.znakow+=v.length}};
-  t.idb=zyw=>{const po=f=>setTimeout(()=>zyw.on&&f(),t.wolno);return{open(){const q={};po(()=>{if(t.zepsuta){q.error=Error('nie działa');q.onerror&&q.onerror();return}
-    q.result={transaction(){const tr={objectStore:()=>({get(k){const g={};po(()=>{if(t.zepsutyOdczyt){g.error=Error('utracone połączenie');g.onerror&&g.onerror();return}g.result=t.DB.get(k);g.onsuccess&&g.onsuccess()});return g},put(v,k){po(()=>{t.DB.set(k,v);tr.oncomplete&&tr.oncomplete()})},clear(){po(()=>{t.DB.clear();tr.oncomplete&&tr.oncomplete()})}})};return tr}};q.onsuccess&&q.onsuccess()});return q}}};
+  t.idb=zyw=>{let kol=Promise.resolve();t.spokoj=async()=>{let k;do{k=kol;await k;await chwila()}while(k!==kol)};const po=f=>{kol=kol.then(()=>chwila(t.wolno)).then(()=>{if(zyw.on)f()})}, // transakcje idą po kolei i każda wchodzi w całości albo wcale
+    tr=(_,tryb)=>{const T={},L=[],do_=f=>{if(L.push(f)===1)po(()=>{if(t.zepsutyOdczyt&&tryb!=='readwrite'){T.error=Error('utracone połączenie');T.onerror&&T.onerror();return}for(const f of L)f();T.oncomplete&&T.oncomplete()})};
+      T.objectStore=()=>({get(k){const g={};do_(()=>{g.result=t.DB.get(k)});return g},put(v,k){do_(()=>{t.DB.set(k,v);t.wBazie=(t.wBazie||0)+v.length})},clear(){do_(()=>{t.DB.clear()})}});return T};
+    return{open(){const q={};t.otwarc=(t.otwarc||0)+1;po(()=>{if(t.zepsuta){q.error=Error('nie działa');q.onerror&&q.onerror();return}const d=q.result={transaction(...a){if(d.zamknieta)throw Error('połączenie zamknięte');return tr(...a)}};t.baza=d;q.onsuccess&&q.onsuccess()});return q}}};
   return t}
 /* Uruchomiony Szlif: własne kopie modułów, więc własny stan S. Następny na tym samym telefonie to nagły koniec poprzedniego: od tej chwili niczego już nie zapisuje. obok: druga karta, poprzednia żyje dalej. */
 let nr=0;const TEL=globalThis.__tel=[],teraz=t=>{globalThis.localStorage=t.ls};
@@ -47,9 +49,10 @@ const ruch=a=>{const S=a.S,P=a.P,w=Object.keys(S.workouts),n=los(12);
   await a.koniec();ok(!t.LS.has('fit.z')&&takie(JSON.parse(t.LS.get('fit.v1')),a.S)&&takie(JSON.parse(t.DB.get('state')),a.S),'po zwykłym wyjściu całość leży w obu miejscach, a dopisków nie ma');
   const z=JSON.parse(t.LS.get('fit.v1')).savedAt;await a.koniec();ok(JSON.parse(t.LS.get('fit.v1')).savedAt===z,'wyjście bez zmian niczego nie zapisuje')}
 /* 2. ile się zapisuje */
-{const t=telefon();t.LS.set('fit.v1',JSON.stringify({...rok(Date.now()),savedAt:5}));const a=await szlif(t),k=D(0),caly=t.LS.get('fit.v1').length;t.zapisow=t.znakow=0;const w=Object.keys(a.S.workouts).find(i=>((a.S.workouts[i].ex[0]||{}).sets||[]).length);
+{const t=telefon();t.LS.set('fit.v1',JSON.stringify({...rok(Date.now()),savedAt:5}));const a=await szlif(t),k=D(0),caly=t.LS.get('fit.v1').length;await t.spokoj();t.zapisow=t.znakow=t.wBazie=0;const w=Object.keys(a.S.workouts).find(i=>((a.S.workouts[i].ex[0]||{}).sets||[]).length);
   a.S.workouts[w].ex[0].sets[0].done=true;a.P.put('workouts',w);await null;ok(t.zapisow===1&&t.znakow<4000&&t.LS.get('fit.v1').length===caly,`ptaszek przy roku wpisów zapisuje ${t.znakow} znaków zamiast ${caly}`);
   ok(JSON.parse(t.LS.get('fit.z')).workouts[w].ex[0].sets[0].done===true&&!/[^\x00-\x7f]/.test(t.LS.get('fit.z')),'i to od razu, samym ASCII');
+  await t.spokoj();ok(t.DB.get('z')===t.LS.get('fit.z')&&t.wBazie===t.znakow,`te same dopiski idą zaraz do IndexedDB (${t.wBazie} znaków), bez całości`);
   a.St.day(k,1).items.push(rzecz());a.P.put('days',k);a.S.settings.rest=77;a.P.put('settings');await null;ok(t.zapisow===2,'trzy zmiany w jednym stuknięciu to jeden zapis')}
 /* 3. koniec w połowie wyjścia: całość już jest, a dopiski jeszcze nie zniknęły */
 {const t=telefon();let a=await szlif(t);ruch(a);await a.koniec();a.S.workouts.q={id:'q',start:1,date:D(0),ex:[]};a.P.put('workouts','q');const k=D(1);a.St.day(k,1).items.push(rzecz());a.P.put('days',k);await null;const z=t.LS.get('fit.z');await a.koniec();
@@ -99,5 +102,21 @@ for(const[n,zep]of[['nie otwiera się',{zepsuta:1}],['traci połączenie',{zepsu
   await a.P.wipeAll();a.St.setS(a.St.blank());ok(!t.LS.size&&!t.DB.size,'„Usuń wszystkie dane” czyści wszystko');await a.koniec();ok(!t.LS.size,'a wyjście zaraz potem nic nie przywraca');a.St.day(D(0),1).items.push(rzecz());a.P.put('days',D(0));await null;await a.koniec();a=await szlif(t);ok(a.S.days[D(0)].items.length===1&&Object.keys(a.S.days).length===1,'nowe wpisy po usunięciu zapisują się normalnie')}
 /* 11. localStorage w ogóle nie przyjmuje zapisu */
 {const t=telefon({limit:0,wolno:1});let a=await szlif(t);a.St.day(D(0),1).items.push(rzecz());a.P.put('days',D(0));await az(()=>t.DB.has('state'));const ma=kop(a.S);ok(t.DB.has('state')&&takie(JSON.parse(t.DB.get('state')),ma),'bez localStorage wpis idzie od razu do IndexedDB');const u=telefon({limit:0,zepsuta:1});a=await szlif(u);a.St.day(D(0),1).items.push(rzecz());a.P.put('days',D(0));await az(()=>u.ostrzegl);ok(u.ostrzegl===1,'a gdy nie ma ani jednego, ani drugiego, Szlif ostrzega')}
+/* 12. jedno miejsce starsze od drugiego. Safari oddaje localStorage na dysk po pół sekundy, a IndexedDB od razu, więc po nagłym końcu localStorage bywa sprzed kilku stuknięć, a nawet sprzed wyjścia. Bywa i na odwrót. Wpis jest zawsze, a usunięte nie wraca */
+for(const[co,m,pelno]of[['localStorage sprzed kilku stuknięć','LS'],['localStorage bez całości z wyjścia, ale z późniejszymi dopiskami','v1'],['IndexedDB sprzed kilku stuknięć','DB'],['dziennik tylko w IndexedDB, a localStorage sprzed kilku stuknięć','LS',1]]){
+  const M=JSON.stringify({...rok(Date.now(),{dni:60,treningi:20}),savedAt:50}),t=telefon({wolno:1,...(pelno?{limit:M.length*.7|0}:{})}),kto=m==='DB'?'DB':'LS';if(pelno){t.DB.set('state',M);t.LS.set('fit.brakm','1')}
+  let a=await szlif(t),n=0,zgubione='',H=[new Map(t[kto])];
+  for(let i=0;i<400&&!zgubione;i++){teraz(t);ruch(a);if(los(4)===0)ruch(a);await null;if(los(10)===0)await a.koniec();else if(los(4)===0)await chwila(4);
+    if(los(4)===0){const ma=kop(a.S),x=t.LS.get('fit.z');await t.spokoj();t[kto]=new Map(H[los(H.length)]);if(m==='v1'&&x)t.LS.set('fit.z',x);
+      a=await szlif(t);n++;H=[];if(!takie(a.S,ma))zgubione=i+': '+roznice(ma,a.S).slice(0,4).join(', ')}
+    H.push(new Map(t[kto]));if(H.length>5)H.shift()}
+  ok(!zgubione&&n>60,`${co}, ${n} razy nagły koniec: wszystko wraca `+zgubione)}
+/* 13. iPhone zrywa połączenie z IndexedDB, gdy Szlif leży w tle: łączy się od nowa i dalej zapisuje w obu miejscach */
+{const t=telefon();let a=await szlif(t);ruch(a);await a.koniec();const n=t.otwarc;t.baza.zamknieta=1;a.St.day(D(0),1).items.push(rzecz());a.P.put('days',D(0));await null;t.baza.onclose();await t.spokoj();a.St.day(D(1),1).items.push(rzecz());a.P.put('days',D(1));await null;await t.spokoj();const ma=kop(a.S);
+  t.LS.clear();a=await szlif(t);ok(t.otwarc===n+2&&takie(a.S,ma),'zerwane połączenie z IndexedDB: wpis sprzed i po są w obu miejscach')}
+/* 14. localStorage nie zdążyło, a potem ktoś wpisał coś w starszej wersji, która dopisków nie zna */
+{const t=telefon();let a=await szlif(t);a.S.settings.rest=91;a.P.put('settings');await null;await a.koniec();const ls=new Map(t.LS),j=D(1);a.St.day(j,1).items.push(rzecz());a.P.put('days',j);await null;await t.spokoj();const moje=a.S.days[j].items.at(-1).id;await chwila(5);
+  t.LS=ls;const s=JSON.parse(t.LS.get('fit.v1'));s.workouts.stary={id:'stary',u:Date.now(),date:j,start:Date.now(),end:Date.now(),ex:[]};s.savedAt=Date.now()+5;t.LS.set('fit.v1',JSON.stringify(s));t.DB.set('state',JSON.stringify(s));
+  a=await szlif(t);ok(a.S.workouts.stary&&(a.S.days[j]||{items:[]}).items.some(i=>i.id===moje),'wpis, który pamięta tylko IndexedDB, i trening ze starszej wersji są oba')}
 fs.rmSync(path.join(require('os').tmpdir(),'szlif-dopiski-'+process.pid),{recursive:true,force:true});
 console.log(zle?'FAILED '+zle:'ALL PASSED');process.exit(zle?1:0)})().catch(e=>{console.log('CRASH',e);process.exit(2)});

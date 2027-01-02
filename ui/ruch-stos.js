@@ -1,6 +1,7 @@
 /* ---------- stos krążków ----------
    Po treningu każda seria spada jako krążek, wielki jak jej ciężar razy powtórzenia, a licznik kilogramów rośnie z każdym uderzeniem. Krążki można łapać i rzucać. */
 import {calm,$,TAU} from './ruch.js?v=1.68.0';
+import {tys} from '../core/util.js?v=1.68.0';
 export const VER='1.68.0'; // porównuje ją ui/app.js (taSama)
 const kg=x=>String(Math.round(x*100)/100).replace('.',',');
 let st=null; // {id, B: krążki, suma, ...}: podsumowanie rysowane drugi raz (np. „Zabrakło sił”) nie zaczyna spadania od nowa
@@ -13,7 +14,7 @@ export function stos(id,serie){ // serie: [{w, r, rek}] w kolejności treningu
   const g=st,B=g.B,all=B.reduce((a,b)=>a+b.v,0),kol=getComputedStyle(d);let p=performance.now(),cisza=0,raf=0;
   const rys=()=>{x.clearRect(0,0,W,H);for(const b of B){x.save();x.translate(b.x,b.y);x.rotate(b.a);x.fillStyle=b.rek?'#000':'#fff';x.beginPath();x.arc(0,0,b.R-.8,0,TAU);x.fill();x.strokeStyle=b.rek?'#fff':'#000';x.lineWidth=b.rek?3:1.5;x.beginPath();x.arc(0,0,b.rek?b.R-2:b.R*.86,0,TAU);x.stroke();
       const f=Math.min(b.R*.74,b.R*1.9/Math.max(2,kg(b.w).length));x.fillStyle=b.rek?'#fff':'#000';x.font=`400 ${f}px Anton,Impact,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(kg(b.w),0,f*.06);x.restore()}};
-  const licz=()=>{lb.textContent=Math.round(all-g.widac<1?all:g.widac).toLocaleString('pl')};
+  const licz=()=>{lb.textContent=tys(Math.round(all-g.widac<1?all:g.widac))};
   const uderz=(b,v)=>{if(!b.hit&&b.y>0){b.hit=1;g.suma+=b.v}b.va*=.96};
   const krok=h=>{for(const b of B){b.vy+=1500*h;if(g.chw&&g.chw.b===b){b.vx+=((g.chw.x-b.x)*190-b.vx*22)*h;b.vy+=((g.chw.y-b.y)*190-b.vy*22-1500)*h}b.x+=b.vx*h;b.y+=b.vy*h;b.a+=b.va*h;
       if(b.x<b.R){b.x=b.R;b.vx=Math.abs(b.vx)*.35}if(b.x>W-b.R){b.x=W-b.R;b.vx=-Math.abs(b.vx)*.35}if(b.y>H-b.R){b.y=H-b.R;uderz(b);b.vy=Math.abs(b.vy)>60?-b.vy*.28:0;b.va+=(b.vx/b.R-b.va)*.25;b.vx*=.985}}

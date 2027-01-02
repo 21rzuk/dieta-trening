@@ -39,6 +39,6 @@ export function pierwszy(name,reps){ // kilogramy na pierwszą serię albo 0, gd
   for(const w of Object.values(S.workouts))if(w.ex&&(w.end?t-pd(w.date)<=DNI*864e5:w===a))for(const e of w.ex)naz.set(nz(e.name),e.name);
   const L=[];for(const n of naz.values()){const x=miejsce(n),o=ld(n);if(!x||o===null||gora(x.ruch)!==gora(m.ruch)||x.duze<m.duze)continue;
     const e=a&&a.ex.find(e=>nz(e.name)===nz(n)),d=e&&work(e),s=sessions(n).filter(q=>t-pd(q.date)<=DNI*864e5).slice(0,3).map(q=>e1(q.w+o,q.r));
-    if(d&&d.d)s.push(e1(d.w+o,d.r));const v=Math.max(0,...s);if(v>0)L.push({ruch:x.ruch,s:v/x.k})}
+    if(d)s.push(e1(d.w+o,d.r));const v=Math.max(0,...s);if(v>0)L.push({ruch:x.ruch,s:v/x.k})}
   if(!L.length)return 0;const T=L.filter(x=>x.ruch===m.ruch),st=stepFor(name),w=fl(med((T.length?T:L).map(x=>x.s))*m.k*(T.length?.9:.8)/(1+(lo+hi)/60),st);
   return BAR.test(name)&&!NOBAR.test(name)?Math.max(20,w):Math.max(st,w)}

@@ -34,8 +34,8 @@ export const kod=n=>{const m=partie(n);if(!m)return'';const p=m.g==='plecy'||m.g
 /* ---------- serie ---------- */
 const ROZ=.75,DOC=/podciag|porecz|dip/;
 export function robocze(e){ // ile serii roboczych ma ćwiczenie w treningu
-  const L=(e.sets||[]).filter(s=>s.done!==false&&num(s.r)>0);if(DOC.test(nz(e.name)))return L.length;
-  const mx=Math.max(0,...L.map(s=>num(s.w))),i=L.findIndex(s=>num(s.w)===mx);return L.filter((s,j)=>j>=i||num(s.w)>=mx*ROZ).length}
+  const W=[];let mx=0,i=-1,n=0;for(const s of e.sets||[])if(s.done!==false&&num(s.r)>0){const w=num(s.w);if(w>mx||i<0&&w===mx){mx=w;i=W.length}W.push(w)}
+  if(DOC.test(nz(e.name)))return W.length;for(let j=0;j<W.length;j++)if(j>=i||W[j]>=mx*ROZ)n++;return n}
 export function serie(w){ // {klucz partii: serie} w jednym treningu
   const o={};if(w.kind||!w.ex)return o;for(const e of w.ex){const m=partie(e.name),n=m&&robocze(e);if(!n)continue;if(m.g)o[m.g]=(o[m.g]||0)+n;for(const p of m.p)o[p]=(o[p]||0)+n/2}return o}
 const silowe=do_=>Object.values(S.workouts).filter(w=>w.end&&!w.kind&&w.date<=do_);
@@ -53,7 +53,7 @@ export function tydzien(dz=today()){
    O jednej przerwie mówi się raz: jeśli już poprzedni trening miał powód, ten milczy. */
 export const LEZY={dni:70,razy:5,krotnie:1.75,wiecej:3,max:28,inne:2,wolne:7};
 const dni=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-function lezace(W,dz){const D={},o=[],od=shift(dz,-LEZY.dni-LEZY.max),A=[...new Set(W.map(w=>w.date))].filter(d=>d<=dz);
+function lezace(W,dz,serie){const D={},o=[],od=shift(dz,-LEZY.dni-LEZY.max),A=[...new Set(W.map(w=>w.date))].filter(d=>d<=dz);
   for(const w of W)if(w.date<=dz&&w.date>=od){const s=serie(w);for(const k in s)if(s[k]>=1)(D[k]??=new Set).add(w.date)}
   for(const[k,n]of PARTIE){const all=[...(D[k]||[])].sort(),ost=all[all.length-1],L=all.filter(d=>d>=shift(ost,-LEZY.dni));if(L.length<LEZY.razy)continue;
     const p=L.slice(1).map((d,i)=>dni(L[i],d)).sort((a,b)=>a-b),zw=p[p.length>>1],ile=dni(ost,dz);
@@ -61,5 +61,5 @@ function lezace(W,dz){const D={},o=[],od=shift(dz,-LEZY.dni-LEZY.max),A=[...new 
     if(zw>1&&l>=zw*LEZY.krotnie&&l>=zw+LEZY.wiecej&&ile<=LEZY.max&&T.length>LEZY.inne)o.push({k,n,ile,zw})}
   return o.sort((a,b)=>b.ile/b.zw-a.ile/a.zw)}
 export function lezy(w){ // {n: nazwa, ile: dni temu, zw: zwykle co tyle dni} po treningu w albo null
-  const W=silowe(w.date),pop=[...new Set(W.map(x=>x.date))].filter(d=>d<w.date).sort().pop(),byly=new Set(pop?lezace(W,pop).map(x=>x.k):[]);
-  return lezace(W,w.date).find(x=>!byly.has(x.k))||null}
+  const W=silowe(w.date),pop=[...new Set(W.map(x=>x.date))].filter(d=>d<w.date).sort().pop(),M=new Map,ser=x=>{let s=M.get(x);if(!s)M.set(x,s=serie(x));return s},byly=new Set(pop?lezace(W,pop,ser).map(x=>x.k):[]);
+  return lezace(W,w.date,ser).find(x=>!byly.has(x.k))||null}

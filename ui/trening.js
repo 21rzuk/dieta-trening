@@ -3,7 +3,7 @@
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
 import {S,wsorted} from '../core/state.js?v=1.68.0';
 import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.68.0';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,jp,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso,trwaPrz} from '../core/trening.js?v=1.68.0';
+import {bylo,BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,jp,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso,trwaPrz} from '../core/trening.js?v=1.68.0';
 import {label,prosto,setTxt} from '../core/plyty.js?v=1.68.0';
 import {albumOf,count} from './albumy.js?v=1.68.0';
 import {pas} from './pas.js?v=1.68.0';
@@ -72,12 +72,12 @@ const doneC=()=>cardios().some(w=>w.date>=monday());
 /* ---------- progres: najpierw główne boje ---------- */
 const BOJE=[/sztangi na ławce/i,/Przysiad ze/i,/^Martwy ciąg$/i,/OHP|żołniersk/i,/Podciąganie na drążku/i,/Wiosłowanie sztangą/i,/rumuński/i,/skosie/i];
 const boj=n=>{const i=BOJE.findIndex(re=>re.test(n));return i<0?MAIN.test(n)?BOJE.length:99:i};
-const lista=()=>routineEx().map((e,i)=>({...e,i,b:boj(e.name),p:e.hi>0?plan12(e.name,e.lo,e.hi):null})).filter(e=>e.p).sort((a,b)=>a.b-b.b||a.i-b.i);
+const lista=()=>routineEx().map((e,i)=>({...e,i,b:boj(e.name)})).filter(e=>e.hi>0&&bylo(e.name,e.lo,e.hi)).sort((a,b)=>a.b-b.b||a.i-b.i); // rozpiska (p) dopiero przy rysowaniu wiersza
 function pasek(e){ // wypełnione: ostatni wynik, kreskowane: 12 tygodni, kreska: rekord (wszystko jako szacowany maks)
   const p=e.p,z=p.out[11],o=p.o,rec=p.rec,cur=p.L.rec,cel=z.w+o>0?e1(z.w+o,Math.max(1,z.r)):0;if(!(rec>0&&cur>0))return{b:'',t:''};
   const mx=Math.max(rec,cel,cur),pr=x=>(x/mx*100).toFixed(1)+'%',ile=Math.min(100,Math.floor(cur/rec*100+1e-6));
   return{b:`<i class="pgb" aria-hidden="true">${cel>cur?`<s style="width:${pr(cel)}"></s>`:''}<u style="width:${pr(Math.min(cur,mx))}"></u><em style="left:${pr(Math.min(rec,mx))}"></em></i>`,t:ile>=100?'':ile+'% rekordu'}}
-const wierszP=e=>{const p=e.p,q=pasek(e);return`<button class="row pg" data-a="prog" data-n="${esc(e.name)}" aria-label="${esc(label(e.name))}${q.t?', '+q.t.replace(/<[^>]*>/g,''):''}: teraz ${tgs(e.name,p.L.w,p.L.r)}, za 12 tygodni ${tgso(e.name,p.out[11])}"><div><span class="pnz">${esc(label(e.name))}${q.t?`<small>${q.t}</small>`:''}</span><span class="pgl"><b>${tgs(e.name,p.L.w,p.L.r)}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><b class="now">${tgso(e.name,p.out[11])}</b></span>${q.b}</div></button>`};
+const wierszP=e=>{const p=e.p=plan12(e.name,e.lo,e.hi),q=pasek(e);return`<button class="row pg" data-a="prog" data-n="${esc(e.name)}" aria-label="${esc(label(e.name))}${q.t?', '+q.t.replace(/<[^>]*>/g,''):''}: teraz ${tgs(e.name,p.L.w,p.L.r)}, za 12 tygodni ${tgso(e.name,p.out[11])}"><div><span class="pnz">${esc(label(e.name))}${q.t?`<small>${q.t}</small>`:''}</span><span class="pgl"><b>${tgs(e.name,p.L.w,p.L.r)}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><b class="now">${tgso(e.name,p.out[11])}</b></span>${q.b}</div></button>`};
 /* śledzone ćwiczenia: wybrane przez człowieka (settings.pgs, najwyżej 5) albo, dopóki nic nie wybierze, główne boje */
 export const PGN=5;
 const sledz=L=>{const w=S.settings.pgs;if(Array.isArray(w)){const o=w.map(n=>L.find(e=>same(e.name,n))).filter(Boolean);if(o.length)return o}const g=L.filter(e=>e.b<99);return(g.length>2?g:L).slice(0,PGN)};

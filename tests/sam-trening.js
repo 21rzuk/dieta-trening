@@ -29,7 +29,13 @@ await a.ctx.close()}
 for(const[n,s]of[['jedzenie sprzed 5 dni',seed(FOOD(-5),[-1,-2,-8,-9,-15])],['cel kalorii',seed({},[-1,-2,-8,-9,-15],{kcal:2500,p:160,f:80,c:280})]]){
   const a=await open(s);ok(await a.tab()==='dieta',n+': otwiera się na Diecie');
   await a.go('trening');ok(!(await a.txt()).includes('kopii zapasowej'),n+': przypomnienie o kopii tylko w Diecie');
-  await a.go('postep');const t=await a.txt();ok(t.includes('wpisów z rzędu'),n+': Postęp z licznikiem jedzenia');await a.ctx.close()}
+  await a.go('postep');const t=await a.txt();ok(t.includes('pełny: jedzenie')&&!/tygodni\w* z rzędu/.test(t),n+': Kalendarz z jedzeniem');ok(!/\b0 dni/.test(t),'  bez „0 dni wpisów z rzędu”');await a.ctx.close()}
+// 3b. powrót po 11 dniach bez jedzenia i treningu: Kalendarz nie wita zerem, a po pierwszym wpisie i treningu liczby wracają
+{const J=(...L)=>Object.assign({},...L.map(FOOD)),PO=[[-11,-12,-13,-14],[-12,-14]];
+for(const[n,s,co,ma]of[['po przerwie',seed(J(...PO[0]),PO[1],{kcal:2500}),0,/kalendarz podsumowanie tygodnia pn/],['pierwszy posiłek',seed(J(...PO[0],0),PO[1],{kcal:2500}),0,/1 dzień wpisów z rzędu 0 \/ 1 treningi w tym tygodniu/],['pierwszy trening',seed(J(...PO[0]),[...PO[1],-1],{kcal:2500}),0,/kalendarz 1 \/ 1 treningi w tym tygodniu pn/]]){
+  const a=await open(s);await a.go('postep');const t=await a.txt();ok(ma.test(t)&&!/\b0 (dni|tygodni)/.test(t),n+': '+t.slice(0,t.indexOf(' pn ')));
+  if(process.env.ZDJ)await a.p.screenshot({path:process.env.ZDJ+'/kal-'+n.replace(/ /g,'-')+'.png'});
+  await a.p.click('[data-a=tydz]');await a.p.waitForTimeout(400);ok((await a.p.locator('#sheet h2').first().innerText()).toLowerCase().includes('tydzień')||/tydzień/i.test(await a.txt()),'  stuknięcie dalej otwiera „Tydzień”');await a.ctx.close()}}
 // 4. zupełnie nowa osoba bez planu i treningów
 {const a=await open(null);ok(await a.tab()==='dieta','pusta aplikacja: Dieta jak dotąd');await a.ctx.close()}
 ok(!errs.length,'brak błędów w konsoli '+errs.join(' | '));

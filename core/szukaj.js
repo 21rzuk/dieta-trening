@@ -3,9 +3,9 @@
    moje: kupione, ulubione, własne i ostatnio jedzone, już w swojej kolejności. BASE: lista podstawowa. L: duża baza (n = nazwa bez ogonków z polskimi słowami).
    Słowo pasuje dosłownie (kawałek nazwy) albo odmienione: „mleka”, „kanapkę z szynką”. Najpierw to, czym produkt JEST (słowo na początku nazwy),
    potem to, co ma w środku: „ser” to ser żółty, nie serek i nie bułka z serem. */
-import {nz,nzCaly} from './util.js?v=1.64.0';
-import {near,typoAlts,vocab} from './foods.js?v=1.64.0';
-import {stem,zdrob} from './zdanie.js?v=1.64.0';
+import {nz,nzCaly} from './util.js?v=1.65.0';
+import {near,typoAlts,vocab} from './foods.js?v=1.65.0';
+import {stem,zdrob} from './zdanie.js?v=1.65.0';
 
 const MALE=/^(z|ze|w|we|na|do|i)$/,klucz=q=>q.split(/\s+/).filter(w=>w&&!MALE.test(w)).map(w=>stem(/^0([.,]0+)?%?$/.test(w)?'zero':w)).join(' '); // „piwo 0,0%” to „piwo zero”
 /* Jak się mówi, a jak jest w bazie. Całe zapytanie po rdzeniach słów, więc odmiana nie szkodzi. Po prawej początek nazwy, która ma być pierwsza. */
@@ -62,7 +62,7 @@ export function ileG(raw){const q=nz(raw).replace(/\s+/g,' ').trim(),M=[...q.mat
 
 /* Gdy całe zdanie nic nie znajduje, odpadają słowa, które nie mówią, co to za jedzenie: gdzie, z kim, kiedy i ile („pierogi u babci”). Póki coś pasuje
    do wszystkich słów, zostają: „kotlet domowy” albo „kanapka z kurczakiem” nie tracą sensu. Na końcu wystarczy samo jedzenie z początku. */
-const DOPISEK=/^(u|od|po|przy|dla|babc|mam|ciot|cioc|tesc|dziad|tat|zon|maz|kolez|koleg|sasiad|prac|biur|biurz|szkol|dom|domow|miasto|miesci|miast|restauracj|knajp|bar|wynos|spacer|wycieczk|imprez|obiad|sniadan|kolacj|lunch|deser|przekask|wczoraj|wczorajsz|dzis|dzisiaj|jutro|rano|wieczor|resztk|kawal|kawalek|kawalk|porcj|talerz|misk|miseczk|kubek|kubk|szklan|szklank|kromk|garsc|lyzk|lyzeczk|plaster|plastr|sztuk|puszk|butelk|duz|mal|sredn|spor|ciepl|zimn|goracy|gorac|swiez|pyszn|dobr|zwykl|swiateczn|wigilijn|noworoczn|jeden|dwa|dwie|dwoch|trzy|trzech|troche|troch|gol|plasterek|plasterk|kromeczk|kawaleczek|kawaleczk|kawal|szkl|szklaneczk|opakowani|cieplo|robot|roboty|wlasn|mlod|lekk|luz|luzem|kisc|kisci|doniczk|premium|promocj|bio|eko|gala|ligol|szampion|champion|idared|golden|jonagold|jonaprince|gloster|cortland|lobo|sharon)$/; // na końcu słowa z półki i odmiany jabłek
+const DOPISEK=/^(u|od|po|przy|dla|babc|mam|ciot|cioc|tesc|dziad|tat|zon|maz|kolez|koleg|sasiad|prac|biur|biurz|szkol|dom|domow|miasto|miesci|miast|restauracj|knajp|bar|wynos|spacer|wycieczk|imprez|obiad|sniadan|kolacj|lunch|deser|przekask|wczoraj|wczorajsz|dzis|dzisiaj|jutro|rano|wieczor|noc|resztk|kawal|kawalek|kawalk|porcj|talerz|misk|miseczk|kubek|kubk|szklan|szklank|kromk|garsc|lyzk|lyzeczk|plaster|plastr|sztuk|puszk|butelk|duz|mal|sredn|spor|ciepl|zimn|goracy|gorac|swiez|pyszn|dobr|zwykl|swiateczn|wigilijn|noworoczn|jeden|dwa|dwie|dwoch|trzy|trzech|troche|troch|gol|plasterek|plasterk|kromeczk|kawaleczek|kawaleczk|kawal|szkl|szklaneczk|opakowani|cieplo|robot|roboty|wlasn|mlod|lekk|luz|luzem|kisc|kisci|doniczk|premium|promocj|bio|eko|gala|ligol|szampion|champion|idared|golden|jonagold|jonaprince|gloster|cortland|lobo|sharon)$/; // na końcu słowa z półki i odmiany jabłek
 /* „baton mars”, „wafelek prince polo”: to słowo mówi tylko, co to jest, a produkt w bazie nazywa się samą marką. „Grecki jogurt” i „gorzka czekolada” są na liście podstawowej, więc marki się nie szuka */
 const RODZAJ=/^(baton(ik)?|wafel(ek)?|cukierki?|czekolad[ae]|ciast(ko|ka)|chipsy|czipsy|chrupki|napoj|energetyk|woda|lody?|guma|sok|platki)$/;
 function marka(W,o){const b=RODZAJ.test(W[0])?W.slice(1):RODZAJ.test(W[W.length-1])?W.slice(0,-1):[],q=b.join(' '),r=q.length>2&&szukajW(q,{...o,dosl:1});return r&&r.L.length&&sama(r.L[0].name)===q?r:null}

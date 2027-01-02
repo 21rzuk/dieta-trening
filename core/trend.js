@@ -1,8 +1,8 @@
 /* Rdzeń: prawdziwa waga (wygładzona) i tempo jej zmiany. Bez DOM.
    P: ważenia [{d: numer dnia (dayNo w core/cele.js), w: kg}] od najstarszego. Liczby z symulacji są w tests/trend.js i docs/dieta.md. */
-import {S,tot} from './state.js?v=1.64.0';
-import {WZOD,bmrOf,dayNo,fromProf,plan,review} from './cele.js?v=1.64.0';
-import {shift,today} from './util.js?v=1.64.0';
+import {S,tot} from './state.js?v=1.65.0';
+import {WZOD,bmrOf,dayNo,fromProf,plan,review} from './cele.js?v=1.65.0';
+import {shift,today} from './util.js?v=1.65.0';
 const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 // prosta przez punkty [{x, y, w}] odporna na pojedynczy skok (wagi Hubera). L ciągnie nachylenie do zera, gdy punktów jest za mało, żeby je znać
 function prosta(Q,L=0){let R=Q.map(q=>q.w),a=0,b=0,sw=0,sx=0,mx=0;
@@ -29,10 +29,10 @@ function tempoZ(P,T,okno){const Q=P.filter(p=>p.d>T-okno&&p.d<=T).map(p=>({x:p.d
 // ważenia z dziennika od dnia a do dnia b (klucze RRRR-MM-DD)
 export const wazenia=(a,b)=>Object.keys(S.days).filter(k=>k>=a&&k<=b&&S.days[k].weight>0).sort().map(k=>({k,d:dayNo(k),w:S.days[k].weight}));
 /* Ile kcal dziennie naprawdę schodzi: obs z przeglądu celu (review w core/cele.js), z jego progami: 28 zakończonych dni, co najmniej 24 pełne, waga bez skoku wody,
-   cały okres od 7 dni po zmianie celu. Tu tylko okno kończy się wczoraj i dni ze „Stołu” nie są pełne. Zero, gdy danych jest za mało, działa blokada
+   cały okres od 7 dni po zmianie celu i po przerwie, po której waga skoczyła. Tu tylko okno kończy się wczoraj i dni ze „Stołu” nie są pełne. Zero, gdy danych jest za mało, działa blokada
    (ciąża, karmienie, poniżej 18 lat, BMI poniżej 18,5 albo za niska waga przy nieznanym wzroście) lub wynik leży poza 1,2–2,5 × BMR, bo wtedy to dziennik ma dziury. */
 export function spala(){const g=S.settings,pr=g.prof,T=shift(today(),-1),W=wazenia(shift(T,-27),T);if(!(g.kcal>0)||!pr||!W.length)return 0;
   const w=med(W.slice(-7).map(x=>x.w)),P=fromProf(pr,w,new Date().getFullYear()),pl=plan(P);if(pl.blocked||pl.bmi<18.5||!pr.h&&w<WZOD[pr.sex])return 0;
-  const days=[...Array(28)].map((_,i)=>{const k=shift(T,i-27),x=S.days[k]||{},it=x.items||[];return{d:dayNo(k),w:x.weight>0?x.weight:null,kcal:it.length&&!x.stol?tot(it).kcal:null}});
+  const days=[...Array(47)].map((_,i)=>{const k=shift(T,i-46),x=S.days[k]||{},it=x.items||[];return{d:dayNo(k),w:x.weight>0?x.weight:null,kcal:it.length&&!x.stol?tot(it).kcal:null}});
   const o=review({days,today:dayNo(T),since:pr.at?dayNo(pr.at)+7:-1e9,prof:P,target:g.kcal,plannedRate:pl.rate}).obs,b=bmrOf(P);
   return o>=1.2*b&&o<=2.5*b?Math.round(o/50)*50:0}

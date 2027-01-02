@@ -23,6 +23,8 @@ ok(!Object.values(S.workouts).some(w=>w.id!=='w0'&&z(w)),'po pozostałych trenin
 S=stan(...baza,PUSH(-1),PUSH(0));ok(z(S.workouts['w-1'])&&!z(S.workouts.w0),'o tej samej przerwie mówi raz');
 S=stan(...baza,PULL(0));ok(!/Plecy|Biceps/.test(z(S.workouts.w0)),'plecy dziś zrobione: nic o plecach');
 S=stan(...[-40,-36,-32,-28,-24,-20].map(PULL),...[-38,-34,-30,-26,-22].map(PUSH),PUSH(0));ok(!z(S.workouts.w0),'po urlopie leży wszystko, więc cisza');
+S=stan(...[-40,-36,-32,-28,-24,-20].map(PULL),...[-38,-34,-30,-26,-22,-18,-13].map(PUSH),PUSH(0));ok(!z(S.workouts.w0),'także gdy przed urlopem był jeszcze inny trening: '+z(S.workouts.w0));
+S=stan(...[-40,-36,-32,-28,-24].map(PULL),...[-38,-34,-30,-26,-22,-11,-9,-7,-5].map(PUSH),PUSH(0));{const Z=['w-11','w-9','w-7','w-5','w0'].map(i=>z(S.workouts[i])||'—').join(', ');ok(Z==='—, —, —, Plecy 19/4, —','a partia pomijana jeszcze długo po powrocie dostaje swoje zdanie, raz: '+Z)}
 S=stan(PULL(-9),PULL(-13),PUSH(-7),PUSH(-5),PUSH(0));ok(!z(S.workouts.w0),'partia robiona dwa razy to jeszcze nie zwyczaj');
 /* ---------- ostatnie ---------- */
 S=stan(...baza,PUSH(0),{...PUSH(-1),end:null,id:'tr'});const O=ostatnie(L,'w0');ok(O.length===5&&O[0].date===shift(t,-5)&&O[4].date===shift(t,-19)&&O[0].sets.length===4&&!ostatnie('Plank').length,'pięć ostatnich, od najnowszego, bez trwającego');

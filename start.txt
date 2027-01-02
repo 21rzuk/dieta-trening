@@ -13,3 +13,4 @@ następna wersja 18:48 lokalnie, po zabezpieczeniu przejścia
 2027-01-02 12:00 claude/wersja-1650 dym.js
 2027-01-02 13:33 claude/wersja-1660 dym.js
 2027-01-02 14:43 claude/wersja-1660 dym.js
+2027-01-02 15:34 claude/wersja-1670 dym.js

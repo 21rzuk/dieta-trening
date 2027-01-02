@@ -6,7 +6,7 @@ const{posilek}=require('./stuk'); // przed „+” wybiera posiłek na pulpicie
 const fs=require('fs'),path=require('path'),os=require('os');
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome',CAM=path.join(__dirname,'kod-kreskowy.mjpeg');
 const OUT=process.env.OUT||path.join(__dirname,'zrzuty');fs.mkdirSync(OUT,{recursive:true});
-const URL0='http://localhost:8123/';
+const URL0=process.env.URL0||'http://localhost:8123/';
 const P=(code,name,brand,kcal,p,f,c,sq)=>({code,product_name:name,brands:brand,serving_quantity:sq,nutriments:{'energy-kcal_100g':kcal,proteins_100g:p,fat_100g:f,carbohydrates_100g:c}});
 let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
 (async()=>{
@@ -140,7 +140,7 @@ ok((await p.locator('#sheet h2').textContent())==='Trening zapisany'&&(await p.l
 await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(700);
 d=await items();ok(d&&d[today]&&d[today].items.length===3,'po utracie localStorage dane wracają z IndexedDB');
 await tap('[data-t=trening]');ok(await p.locator('[data-a=showW]').count()===1,'trening jest w historii');
-ok((await p.locator('.plb button',{hasText:'Klatka'}).textContent()).replace(/\u00a0/g,' ').includes('zrobiony w tym tygodniu'),'plan zrobiony w tym tygodniu jest oznaczony');
+ok((await p.locator('.plb button',{hasText:'Klatka'}).getAttribute('aria-label')).includes('zrobiony w tym tygodniu'),'plan zrobiony w tym tygodniu jest oznaczony');
 // 8. offline
 await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(1500);
 offline=true;await ctx.setOffline(true);await p.reload();await p.waitForTimeout(800);
@@ -248,7 +248,7 @@ await nudge.locator('pas-n').click();ok((await p.inputValue('#cmin'))==='45'&&(a
 await p.fill('#cmin','50');await p.fill('#cdist','1500');await shot('18-cardio');await tap('[data-a=cardioSave]');await p.waitForTimeout(300);
 const cws=await p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).workouts).filter(w=>w.kind==='cardio').map(w=>w.name+':'+w.min+':'+(w.m||0)).sort().join(','));
 ok(cws==='Basen:45:0,Basen:50:1500','basen zapisany (50 min, 1500 m)');
-await tap('[data-t=trening]');ok((await p.locator('[data-a=showW]',{hasText:'Basen'}).first().textContent()).replace(/\u00a0/g,' ').includes('50 min · 1500 m')&&(await p.locator('.plb button',{hasText:'Basen'}).textContent()).includes('zrobiony w tym tygodniu'),'basen w historii i na liście planów');
+await tap('[data-t=trening]');ok((await p.locator('[data-a=showW]',{hasText:'Basen'}).first().textContent()).replace(/\u00a0/g,' ').includes('50 min · 1500 m')&&(await p.locator('.plb button',{hasText:'Basen'}).getAttribute('aria-label')).includes('zrobiony w tym tygodniu'),'basen w historii i na liście planów');
 await tap('[data-a=kal]');ok(await p.locator('.cal .c').count()>=1&&(await p.locator('.stat').first().textContent()).replace(/\u00a0/g,' ').includes('i 1 × basen'),'basen w Kalendarzu i w liczniku tygodnia');await shot('19-regularity-cardio');await tap('#sheet .top [data-a=close]');
 // 11c. ekran nie gaśnie przez cały trening, bez przełącznika
 await tap('[data-t=trening]');await tap('[data-a=settings]');ok(await p.locator('#sheet [data-s=trening]').count()===0,'Ustawienia bez sekcji Trening');await tap('#sheet [data-a=close]');const wl0=await p.evaluate(()=>__wl.length);
@@ -261,11 +261,11 @@ const p3=await ctx3.newPage();p3.on('pageerror',e=>errs.push('PAGEERR3 '+e.messa
 const R3=(id,name,d)=>({id,name,d,u:1,ex:[{name:'Wiosłowanie sztangą',sets:3,reps:'6-10'},{name:'Face pull',sets:3,reps:'12-15'}]}),mon=new Date(2026,11,14,18).getTime();
 const imp3=async o=>{await p3.locator('[data-a=settings]').first().click();await p3.locator('[data-a=settings][data-s=dane]').click();await p3.locator('[data-a=imp]').click();await p3.fill('#imt',JSON.stringify(o));await p3.locator('[data-a=impGo]').click();await p3.waitForTimeout(300)};
 await imp3({routines:{r1:R3('r1','Klatka',1),r2:R3('r2','Plecy',2),r3:R3('r3','Nogi',5)},workouts:{w1:{id:'w1',date:'2026-12-14',start:mon,end:mon+36e5,name:'Klatka',u:1,ex:[{name:'Wyciskanie sztangi na ławce',sets:[{w:'100',r:'6',done:true}]}]}}});
-await p3.locator('[data-t=trening]').click();const rw3=n=>p3.locator('.plb button',{hasText:n}).textContent();ok(/do nadrobienia z wtorku/i.test(await p3.locator('.plk').textContent()),'w wolny dzień na plakacie jest zaległy trening');
+await p3.locator('[data-t=trening]').click();const rw3=n=>p3.locator('.plb button',{hasText:n}).getAttribute('aria-label');ok(/do nadrobienia z wtorku/i.test(await p3.locator('.plk').textContent()),'w wolny dzień na plakacie jest zaległy trening');
 ok((await rw3('Plecy')).includes('do nadrobienia')&&(await rw3('Klatka')).includes('zrobiony w tym tygodniu')&&!(await rw3('Nogi')).includes('do nadrobienia'),'lista planów: Plecy do nadrobienia, Klatka zrobiony, Nogi jeszcze przed nami');await p3.screenshot({path:`${OUT}/${scheme}-20b-missed-plans.png`});
 await p3.locator('.dk [data-a=start]').first().click();ok((await p3.locator('.band h1').textContent()).includes('Plecy'),'Start przy planie do nadrobienia uruchamia ten trening');await p3.locator('[data-a=finish]').click();await p3.waitForTimeout(600);if(await p3.locator('[data-a=zNic]').count())await p3.locator('[data-a=zNic]').click();
 const tue=new Date(2026,11,15,18).getTime();await imp3({workouts:{w2:{id:'w2',date:'2026-12-15',start:tue,end:tue+36e5,name:'Plecy i barki',u:1,ex:[{name:'Wiosłowanie sztangą',sets:[{w:'60',r:'8',done:true}]}]}}});
-await p3.locator('[data-t=trening]').click();ok(!/nadrobienia/i.test(await p3.locator('#v').textContent()),'trening tego dnia pod inną nazwą też się liczy: nic do nadrobienia');
+await p3.locator('[data-t=trening]').click();ok(!/nadrobienia/i.test(await p3.locator('#v').innerHTML()),'trening tego dnia pod inną nazwą też się liczy: nic do nadrobienia');
 await ctx3.close();
 // 11e. zapomniane Zakończ: trening bez ruchu od 4 godzin zapisuje się sam z godziną ostatniej serii; Cofnij zostawia go otwartego
 const t5=Date.now()-5*36e5;await tap('[data-a=settings]');await tap('[data-a=settings][data-s=dane]');await tap('[data-a=imp]');

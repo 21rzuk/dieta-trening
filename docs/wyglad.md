@@ -11,9 +11,11 @@ Kto nie widzi ekranu, przesuwa palcem od rzeczy do rzeczy, a iPhone czyta nazwę
 - `aria-label` zastępuje to, co widać na przycisku, więc powtarza liczby i słowa z ekranu. Przycisk, którego napis mówi wszystko, go nie potrzebuje.
 - Sama liczba dostaje jednostkę („300 kcal”, „18–29 lat”), a przycisk powtarzany w każdym wierszu to, czego dotyczy („Dodaj od razu 150 g: Ryż”, „Pokaż: Kalendarz”).
 - Arkusz nazywa się tak jak jego nagłówek (`id="sht"`). `spod()` w `ui/app.js` wyłącza wszystko, co leży pod nim: samo `aria-modal` działa w Safari dopiero wtedy, gdy w oknie stoi kursor.
-- Ikona ma `aria-hidden="true"`. Obraz, który coś mówi, ma `role="img"` i podpis, a liczba układana z kropek (`ui/ruch-zegar.js`) mówi w podpisie to samo.
+- Ikona ma `aria-hidden="true"`. Obraz, który coś mówi, ma `role="img"` i podpis. Kropki z `ui/ruch.js` są zawsze schowane przed czytnikiem, więc podpis na nich nic nie daje: czas na dużym zegarze przerwy mówi przycisk, na którym stoi kursor.
+- Kilka liczb, które razem znaczą jedno (makro na górze Diety), to jedna rzecz z `role="img"` i jednym zdaniem. Bez tego czytnik zatrzymuje się na każdej liczbie i na każdym „/” osobno.
+- Skrót z ekranu („Nd”, „2 sty”, „Węgl.”) w podpisie jest całym słowem. Napis, który CSS zamienia na wielkie litery, iPhone dostaje wielkimi literami, a krótkie takie słowa czytnik potrafi literować.
 
-Z włączonym VoiceOverem na prawdziwym iPhonie jeszcze niesprawdzone (styczeń 2027).
+Nazwy i role zgadzają się z tym, co widzi symulator iPhone'a (Safari na iOS 26, styczeń 2027). Z włączonym VoiceOverem na prawdziwym iPhonie nikt jeszcze nie słuchał.
 
 ## Ruch
 

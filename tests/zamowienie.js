@@ -23,7 +23,7 @@ ok(linia('Lody Zorblax Snickers','450 ml').m.every(f=>/lod|ice/.test(nz(f.name))
 /* zrzut ekranu w przeglądarce */
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),ctx=await b.newContext({viewport:{width:390,height:844}}),p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
 await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>r.fulfill({status:404,body:''}));
-await p.goto('http://localhost:8123/');await p.evaluate(()=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.v1',JSON.stringify({settings:{},days:{'2026-01-01':{id:'2026-01-01',items:[]}},savedAt:Date.now()}))});await p.reload();await p.waitForTimeout(500);
+await p.goto((process.env.URL0||'http://localhost:8123/'));await p.evaluate(()=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.v1',JSON.stringify({settings:{},days:{'2026-01-01':{id:'2026-01-01',items:[]}},savedAt:Date.now()}))});await p.reload();await p.waitForTimeout(500);
 await p.locator('[data-a=add]').first().click();await p.locator('[data-a=skan]').click();await p.locator('.skt [data-k=paragon]').click();
 await p.setInputFiles('#prf',__dirname+'/zamowienie-zam.jpg');await p.waitForSelector('#parok',{timeout:60000});
 let t=await p.locator('#sheet').innerText();ok(await p.locator('.prw').count()===6&&/Pominięte: 1/i.test(t),'zrzut: 6 pozycji do sprawdzenia, płyn do naczyń pominięty ('+await p.locator('.prw').count()+')');

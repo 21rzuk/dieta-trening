@@ -1,6 +1,6 @@
 /* Ekrany, arkusze, akcje (A) i start aplikacji. Rdzeń (liczenie, baza, trening) jest w core/, zapis danych w platform/store.js.
    Wersje w adresach importów (?v=) muszą być takie same jak VER: zmienia je tools/wersja.js. */
-import {ago,badNum,czyste,d1,dlabel,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid} from '../core/util.js?v=1.66.0';
+import {ago,badNum,czyste,d1,dlabel,dlugo,dshort,e1,mmss,monday,nb,num,nz,pd,pl,r,r1,same,shift,today,uid} from '../core/util.js?v=1.66.0';
 import {MEALS,S,active,blank,day,fixS,kolej,lastSet,setS,tot,trwaD,wsorted} from '../core/state.js?v=1.66.0';
 import {BASE,DBV,FORMATS,OFF_FIELDS,favId,favList,favOn,foodAlts,gkey,grp,grpd,isFav,jak,offFood,prepFor,prepLine,recents,short,unitsOf} from '../core/foods.js?v=1.66.0';
 import {naRaz,regula,typG} from '../core/miary.js?v=1.66.0';
@@ -173,7 +173,7 @@ const close=()=>{if($('#shade').classList.contains('on'))gone();zNocy=0;stopScan
 
 /* ---------- widoki ---------- */
 // Stuknięcie daty otwiera Kalendarz; w innym dniu obok stoi „Dziś”.
-function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="kal" aria-label="${esc(dlabel(cur))}, ${pd(cur).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})}: kalendarz">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Dziś</button>'}${zeb()}</div>`}
+function head(){const d=cur===today();return`<div class="band di"><div class="bar"><h1><button data-a="kal" aria-label="${esc(dlabel(cur))}, ${dlugo(cur)}: kalendarz">${esc(dlabel(cur))}<small>${dshort(cur)}${IC.cal}</small></button></h1>${d?'':'<button class="plw" data-a="today">Dziś</button>'}${zeb()}</div>`}
 const gf=g=>String(g<10?r1(g):r(g)).replace('.',','),gst=g=>g<=20?1:g<=60?5:10, // krok gramów: orzechy i oliwa drobniej, mięso i ryż po 10
   gsl=g=>[100,50,25,10,5,2,1].find(x=>x<=g/4)||1; // na liście dnia grubiej: najwyżej ćwierć porcji, zawsze okrągło. Ze 180 na 275 g to 4 skoki zamiast 10, a dokładne gramy są pod stuknięciem
 const itm=id=>day(cur).items.find(i=>i.id===id);

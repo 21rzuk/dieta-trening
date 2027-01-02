@@ -449,6 +449,7 @@ bigos teściowej i chleb|380|600
 makaron od mamy i dwa jajka|460|600
 # święta: Wigilia, święta i Sylwester (23.12.2026), na tych poprawiana
 barszcz z uszkami, karp smażony i ziemniaki|560|800
+barszcz czerwony z uszkami, karp smażony i ziemniaki|560|800
 kapusta wigilijna z grzybami i ziemniaki|240|420
 makiełki i kompot z suszu|300|480
 makowiec, piernik i sernik|700|1050

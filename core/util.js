@@ -22,6 +22,7 @@ export const shift=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)};
 export const DN=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'],MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
 export const dlabel=k=>k===today()?'Dziś':k===shift(today(),-1)?'Wczoraj':k===shift(today(),1)?'Jutro':DN[pd(k).getDay()];
 export const dshort=k=>{const d=pd(k);return d.getDate()+' '+MN[d.getMonth()]};
+export const MND=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'],dlugo=k=>{const d=pd(k);return d.getDate()+' '+MND[d.getMonth()]}; // w podpisach dla czytnika ekranu: „sty” przeczytałby po literach
 export const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 export const e1=(w,rp)=>w*(1+rp/30);
 export const mala=zPamiecia(s=>s.trim().toLowerCase());

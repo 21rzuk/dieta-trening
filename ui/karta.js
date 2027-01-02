@@ -9,7 +9,7 @@ import {MEALS,S,day,kolej,terazPos,tot} from '../core/state.js?v=1.68.0';
 import {BASE,foodAlts,jak,names,short} from '../core/foods.js?v=1.68.0';
 import {ileInnych,typowe,zamiast,zmiany} from '../core/typowe.js?v=1.68.0';
 import {kupione} from '../core/kupione.js?v=1.68.0';
-import {lodowka,opis} from '../core/lodowka.js?v=1.68.0';
+import {lodowka,opis,poraNa} from '../core/lodowka.js?v=1.68.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let U={},ost={},po=null,lp=[]; // ost: propozycje takie, jak narysowane; po: świeżo wpisana karta {k, m, ids, z: składnik do zamiany, byl: [było, jest] po każdej zamianie; „było” wraca jako podpowiedź tylko przy swoim „jest”}; lp: narysowane poprawki
 const TY=[0,1,2,3,4],Jak=k=>'J'+jak(k).slice(1);
@@ -22,11 +22,11 @@ export const krotka=(n,ile)=>{const s=short(n).replace(/ \([^)]*\)/g,'').split('
   const w=s.split(' '),swoj=!(ZNANE||(ZNANE=new Set(BASE.map(f=>f.name)))).has(n);if(swoj&&w.length<4)return s; // „Big Mac”, „Kotlet babci Zosi”: nazwę spoza listy podstawowej zna tylko ten, kto ją je, więc zostają trzy słowa
   const i=w.findIndex((x,j)=>j&&/^(z|ze|na|w|we|do|bez|od|pod|dla)$/.test(x));if(swoj)return w.slice(0,i===1?4:i>1?Math.min(i,3):3).join(' ').replace(/( (z|ze|na|w|we|do|bez|i|\d+|[^A-Za-zÀ-ÖØ-ỹ\d]+))+$/u,'');return w.slice(0,i>0?i:w.length).filter((x,j)=>!j||!CECHA.test(x)&&x!=='typu').filter((x,j)=>j<(ile>2&&!DWA.test(s)?1:2)||/^(zero|light)$/i.test(x)).join(' ')}; // „Cola zero” to nie cola
 export const zestaw=it=>{const N=new Set(it.map(i=>i.name));return N.size<2?names(it):names(it.map(i=>({name:krotka(i.name,N.size)}))).split(' · ').map((x,j)=>j?x.replace(/^\p{Lu}(?=\p{Ll})/u,c=>c.toLowerCase()):x).join(', ')};
-function zLodowki(k){ // tylko dziś i tylko przy najbliższym posiłku
-  if(k!==today()||!kupione().length)return{L:[]};return lodowka({nie:TY.flatMap(m=>typowe(m,k).map(t=>t.it.map(i=>i.name)))})}
+function zLodowki(k,m,T){ // tylko dziś i tylko przy najbliższym posiłku
+  if(k!==today()||poraNa(k,new Date().getHours())!==m||!kupione().length)return{L:[]};return lodowka({nie:()=>TY.flatMap(x=>(x===m?T:typowe(x,k)).map(t=>t.it.map(i=>i.name)))})}
 export function propozycje(k,m){ // [{l, tx, it, kcal}], najwyżej dwie
   const T=typowe(m,k),a=T[0],b=a&&(T.slice(1).find(t=>ileInnych(a.it,t.it)>1)||T[1]),L=[a,b].filter(Boolean).map(t=>({l:Jak(t.k),tx:zestaw(t.it),cz:names(t.it),it:t.it,kcal:tot(t.it).kcal,k:t.k}));
-  const z=zLodowki(k);if(z.m===m)L.splice(1,z.L.length?1:0,...z.L.map(t=>({l:'Z lodówki',tx:zestaw(t.it),cz:t.it.map(opis).join(' · '),it:t.it,kcal:t.kcal,lod:1})));
+  const z=zLodowki(k,m,T);if(z.m===m)L.splice(1,z.L.length?1:0,...z.L.map(t=>({l:'Z lodówki',tx:zestaw(t.it),cz:t.it.map(opis).join(' · '),it:t.it,kcal:t.kcal,lod:1})));
   if(L.length>1&&L[0].tx===L[1].tx)L.forEach(t=>t.tx=t.cz); // dwa różne zestawy nie mogą nazywać się tak samo
   return L.slice(0,2)}
 const zwykle=(m,k)=>{const D=Object.keys(S.days).filter(x=>x<k&&S.days[x].items.length&&!S.days[x].stol).sort().slice(-14);return D.length>0&&D.filter(x=>S.days[x].items.some(i=>i.meal===m)).length*2>=D.length}; // co najmniej co drugi dzień

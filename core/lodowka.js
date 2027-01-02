@@ -108,9 +108,9 @@ function dobierz(z,cel){ // najlepsze gramy dla zestawu; cel: {kcal, p, max} alb
     for(const q of P[i]){g[i]=q;const m=makro(z[i],q);idz(i+1,k+m.kcal,p+m.p,od+1.6*((q-z[i].typ)/z[i].typ)**2)}};
   idz(0,0,0,0);return best}
 
-/* lodowka({h: godzina, nie: [zestawy nazw, których nie powtarzać], ile}) = {m: posiłek, L: [{it: [{name,g,kcal,p,f,c}], kcal, p, wcel}]}
+/* lodowka({h: godzina, nie: [zestawy nazw, których nie powtarzać] albo funkcja, która je poda, gdy jest co porównywać, ile}) = {m: posiłek, L: [{it: [{name,g,kcal,p,f,c}], kcal, p, wcel}]}
    wcel: po tym posiłku dzień jest w paśmie kalorii i w widełkach białka. */
-export function lodowka({h=new Date().getHours(),nie=[],ile=2,dzis=today()}={}){
+export function lodowka({h=new Date().getHours(),nie=()=>[],ile=2,dzis=today()}={}){
   const it=day(dzis).items,m=poraNa(dzis,h),s=S.settings,t=tot(it),ma=s.kcal>0,pusty={m,L:[]},preg=s.prof&&s.prof.preg;
   let cel=null,lo=0,hi=0;const pLo=s.pr&&s.pr.length===2?s.pr[0]:s.p||0,pMid=s.pr&&s.pr.length===2?(s.pr[0]+s.pr[1])/2:s.p||0;
   if(ma){[lo,hi]=s.band||bandOf(s.kcal);if(hi-t.kcal<80||t.kcal>=lo&&t.p>=pLo)return pusty; // dzień jest już w celu albo ponad nim
@@ -119,7 +119,7 @@ export function lodowka({h=new Date().getHours(),nie=[],ile=2,dzis=today()}={}){
     cel={kcal:Math.min(Math.max(0,s.kcal-t.kcal)*czesc,s.kcal*naRaz),p:Math.min(Math.max(0,pMid-t.p)*czesc,pMid*naRaz),max:hi-t.kcal}}
   else if(m===3)return pusty; // bez celu nie ma powodu namawiać na przekąskę
   const L=polka(dzis,preg,s.kcal);if(!L.length)return pusty;
-  const byly=new Set(nie.map(a=>a.map(klucz).sort().join('|'))),W=[];
+  const byly=new Set((typeof nie==='function'?nie():nie).map(a=>a.map(klucz).sort().join('|'))),W=[];
   for(const{z,kara,puste}of skladniki(m,L)){if(m===3&&it.some(i=>i.meal===3&&klucz(i.name)===klucz(z[0].f.name)))continue; // ta sama przekąska drugi raz to już namawianie
     if(byly.has(z.map(x=>klucz(x.f.name)).sort().join('|')))continue;
     const b=dobierz(z,cel);if(!b)continue;

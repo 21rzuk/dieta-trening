@@ -5,26 +5,22 @@
 import {nz,pd} from './util.js?v=1.68.0';
 import {S} from './state.js?v=1.68.0';
 const DOBA=864e5,NAUKA=14;
-const norm=m=>{let s=0;for(const v of m.values())s+=v;if(s)for(const[k,v]of m)m.set(k,v/s);return m};
-const licz=(H,w)=>{const m=new Map;for(const x of H){const v=w(x);if(v)m.set(x.z,(m.get(x.z)||0)+v)}return norm(m)};
 const wolny=t=>t===0||t===6,sw=(a,c)=>Math.exp(-a/c);
-const SPOSOBY=[
-  H=>new Map([[H[H.length-1].z,1]]),
-  (H,d)=>licz(H,x=>sw(d.n-x.n,14)),
-  (H,d)=>licz(H,x=>x.t===d.t?sw(d.n-x.n,28):0),
-  (H,d)=>licz(H,x=>wolny(x.t)===wolny(d.t)?sw(d.n-x.n,21):0),
-  (H,d)=>{const o=H[H.length-1].z;return licz(H.slice(1).filter((x,i)=>H[i].z===o),x=>sw(d.n-x.n,28))}];
+/* Ile każdy z pięciu sposobów daje zestawom w dniu d, gdy zna n pierwszych dni z H: P[sposób][numer zestawu], razem 1 (albo same zera).
+   Jedno przejście po dniach i liczby w tablicach, bo nauka wag robi to dla każdego z 14 ostatnich dni. */
+function zgaduj(H,n,d,ile){const P=[0,1,2,3,4].map(()=>new Float64Array(ile)),s=[0,0,0,0,0],o=H[n-1].q,w=wolny(d.t),daj=(j,q,v)=>{P[j][q]+=v;s[j]+=v};daj(0,o,1);
+  for(let i=0;i<n;i++){const x=H[i],a=d.n-x.n,v=sw(a,28);daj(1,x.q,sw(a,14));if(x.t===d.t)daj(2,x.q,v);if(wolny(x.t)===w)daj(3,x.q,sw(a,21));if(i&&H[i-1].q===o)daj(4,x.q,v)}
+  for(let j=1;j<5;j++)if(s[j])for(let q=0;q<ile;q++)P[j][q]/=s[j];return P}
 const dzien=k=>{const d=pd(k);return{n:Math.round(d.getTime()/DOBA),t:d.getDay()}};
 export function historia(meal,k,ile=60){ // [{z: zestaw nazw, k, it, n, t}] od najstarszych; bez świątecznego stołu i wpisów bez gramów
   return Object.keys(S.days).filter(x=>x<k&&!S.days[x].stol).sort().slice(-ile).map(x=>{const it=S.days[x].items.filter(i=>i.meal===meal&&i.g>0);
     return it.length?{z:it.map(i=>nz(i.name)).sort().join('|'),k:x,it,...dzien(x)}:null}).filter(Boolean)}
 export function typowe(meal,k,ile=5){ // [{k: ostatni taki dzień, it: jego skład i gramy}]
-  const H=historia(meal,k),d=dzien(k),w=SPOSOBY.map(()=>0),m=new Map;if(!H.length)return[];
-  for(let i=Math.max(3,H.length-NAUKA);i<H.length;i++){const G=H.slice(0,i);SPOSOBY.forEach((f,j)=>{w[j]+=Math.log(.05+.95*(f(G,H[i]).get(H[i].z)||0))})}
-  const mx=Math.max(...w),dod=(q,v)=>{for(const[z,p]of q)m.set(z,(m.get(z)||0)+p*v)};
-  SPOSOBY.forEach((f,j)=>dod(f(H,d),Math.exp(w[j]-mx)));dod(SPOSOBY[1](H,d),.05);
-  const ost=new Map;for(const x of H)ost.set(x.z,x);
-  return[...m].sort((a,b)=>b[1]-a[1]||(ost.get(a[0]).k<ost.get(b[0]).k?1:-1)).slice(0,ile).map(([z])=>({k:ost.get(z).k,it:ost.get(z).it}))}
+  const H=historia(meal,k),d=dzien(k),w=[0,0,0,0,0],N=new Map,ost=[];if(!H.length)return[];
+  for(const x of H){if(!N.has(x.z))N.set(x.z,N.size);ost[x.q=N.get(x.z)]=x} // q: numer zestawu, ost: kiedy był ostatnio
+  for(let i=Math.max(3,H.length-NAUKA);i<H.length;i++)zgaduj(H,i,H[i],N.size).forEach((p,j)=>{w[j]+=Math.log(.05+.95*p[H[i].q])});
+  const mx=Math.max(...w),P=zgaduj(H,H.length,d,N.size),W=w.map(x=>Math.exp(x-mx));
+  return ost.map((x,q)=>[x,P.reduce((a,p,j)=>a+p[q]*W[j],0)+P[1][q]*.05]).sort((a,b)=>b[1]-a[1]||(a[0].k<b[0].k?1:-1)).slice(0,ile).map(([{k,it}])=>({k,it}))}
 /* „Jak zwykle”: co ktoś najczęściej je na ten posiłek, a nie co najpewniej zje teraz (to mówią karty). Zestaw liczy się od trzeciego razu; dni z tego samego rodzaju (robocze albo wolne) ważą podwójnie.
    Gdy żaden zestaw się nie powtarza, zostają rzeczy, które są w co najmniej połowie dni. [] znaczy, że jeszcze nie wiadomo. [{k, it}]: najczęstszy i ewentualnie drugi. */
 export function zwykle(meal,k){const d=dzien(k),H=historia(meal,k,42).map(x=>({...x,w:sw(d.n-x.n,28)*(wolny(x.t)===wolny(d.t)?2:1)})),W=H.reduce((a,x)=>a+x.w,0),m=new Map;

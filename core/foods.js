@@ -1,6 +1,6 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu). Bez DOM. */
-import {dshort,mala,num,nz,pd,r,r1,raz,same,shift,today,zPamiecia} from './util.js?v=1.68.0';
+import {abc,dshort,mala,num,nz,nzWiele,pd,r,r1,raz,same,shift,today,zPamiecia} from './util.js?v=1.68.0';
 import {S} from './state.js?v=1.68.0';
 import {BASE,UNITS} from './wbudowane.js?v=1.68.0';
 export {BASE,UNITS};
@@ -26,9 +26,9 @@ export const DBV='2026-12-29'; // zmień po każdej zmianie baza.txt, żeby tele
 export const favId=name=>'f:'+nz(name).replace(/\s+/g,' ').trim();
 export const favOn=()=>Object.values(S.favs).filter(x=>x&&x.name&&!x.off);
 export const isFav=name=>{const x=S.favs[favId(name)];return!!(x&&!x.off)};
-export function favList(rc){ // kolejność jak w ostatnio jedzonych (najczęstsze w tym posiłku na górze), porcja z ostatniego razu albo ta zapisana przy gwiazdce
+export function favList(rc,f=y=>y){ // kolejność jak w ostatnio jedzonych (najczęstsze w tym posiłku na górze), porcja z ostatniego razu albo ta zapisana przy gwiazdce
   const M=new Map;rc.forEach((y,i)=>{const k=mala(y.name);if(!M.has(k))M.set(k,i)});const ix=n=>M.get(mala(n))??1e9;
-  return favOn().map(x=>{const y=rc[ix(x.name)];return{...x,src:'ulubione',fav:1,...(y?{g:y.g,rc:1}:{})}}).sort((a,b)=>ix(a.name)-ix(b.name)||a.name.localeCompare(b.name,'pl'))}
+  return favOn().map(x=>{const y=rc[ix(x.name)];return{...x,src:'ulubione',fav:1,...(y?{g:f(y).g,rc:1}:{})}}).sort((a,b)=>ix(a.name)-ix(b.name)||abc(a.name,b.name))}
 /* ---------- posiłek jak ostatnio i podmiana składnika ----------
    Szablon posiłku: najnowszy wcześniejszy dzień, w którym ten posiłek coś miał, oraz najczęstszy inny skład z 14 dni (min. 2 razy).
    Podmiana: produkty z tej samej grupy (GRP, wzorce na nz(nazwa); wygrywa grupa, której słowo stoi w nazwie najwcześniej,
@@ -176,16 +176,17 @@ export function prepFor(n){const o=(S.settings.prep||{})[nz(n)];if(o&&o.m)return
 export const prepLine=l=>[l.m,l.s,l.d,l.x].filter(Boolean).join(' · ');
 export const prepShort=l=>l.m+(/°C|W$/.test(l.s||'')?' '+l.s:'')+(l.d?' · '+String(l.d).split(', ')[0]:'');
 /* ile waży cała sztuka, gdy to rzecz na sztuki: z miar domowych i ze zwykłej porcji na liście (bułka 57 i 60 g) */
-let porcje=null;const calaSzt=name=>{const s=unitsOf(name).find(u=>u[0]==='szt.');if(!s)return[];porcje=porcje||new Map(BASE.map(f=>[nz(f.name),f.g]));return[s[1],porcje.get(nz(name))].filter(s=>s>=40&&s<=300)};
+let porcje=null;const calaSzt=name=>{const s=unitsOf(name).find(u=>u[0]==='szt.');if(!s)return[];if(!porcje){const N=nzWiele(BASE.map(f=>f.name));porcje=new Map(BASE.map((f,i)=>[N[i],f.g]))}return[s[1],porcje.get(nz(name))].filter(s=>s>=40&&s<=300)};
 /* Ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta. Porcja z ostatniego razu, także gdy była w sztukach: trzy jajka, osiem pierogów
    i dwie kromki leżą w dniu jako osobne pozycje, a g to wszystkie razem (gs: jedna, raz: ile), jeśli weszły naraz. Trzy kawy w ciągu dnia to trzy porcje, a nie jedna duża. Pół jabłka zjedzone raz nie robi z jabłka połówki; zjedzone tak drugi raz jest już zwyczajem. */
 const NAPOJ=/^(kawa|herbata|woda|wodka|piwo|wino|cola|sok|napoj|mleko|kefir|maslanka|kakao|koktajl|shake|lemoniada|oranzada|kompot|ice tea|espresso|cydr|yerba)( |$)/,naraz=(a,b)=>!(Math.abs(parseInt(String(a).slice(0,8),36)-parseInt(String(b).slice(0,8),36))>12e4); // id zaczyna się od chwili wpisu (uid)
 /* k: dzień, w którym ktoś dopisuje do zaczętego posiłku. Wtedy na górze jest to, co zwykle było razem z tym, a rzeczy już wpisane schodzą niżej. Pomiar na 240 zmyślonych osobach (rynek, posiłki, których
    nie trafiły karty): następna rzecz jest pierwsza w 32% zamiast 20%, w trójce w 64% zamiast 46%. Gotowy wiersz „reszta tego posiłku” odpadł: w 7 na 10 razy miał w sobie coś, czego ktoś nie zjadł. */
+const ostDni=()=>Object.keys(S.days).sort().slice(-45).reverse();
 export function recents(meal,nie,k0){ // nie(pozycja): czego nie brać pod uwagę
-  const m=new Map,po=new Map,ks=Object.keys(S.days).sort().slice(-45).reverse(); // nazwa małymi literami -> {x: to, co oddajemy, P: porcje od najnowszej, D i dz: co dziś już było w tym posiłku}; po: to samo po nazwie z dnia, bo te same wracają codziennie
+  const m=new Map,po=new Map,ks=ostDni(); // nazwa małymi literami -> {x: to, co oddajemy, P: porcje od najnowszej, D i dz: co dziś już było w tym posiłku}; po: to samo po nazwie z dnia, bo te same wracają codziennie
   for(let di=0;di<ks.length;di++)for(const i of S.days[ks[di]].items){if(!(i.g>0)||nie&&nie(i))continue;let w=po.get(i.name);
-    if(!w){const n=i.name.toLowerCase();w=m.get(n);if(!w)m.set(n,w={n,x:{name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'ostatnio',rc:1,cnt:0,cm:0,last:di,gs:0,raz:0},P:[],D:-1,dz:null,z:0});po.set(i.name,w)}
+    if(!w){const n=i.name.toLowerCase();w=m.get(n);if(!w)m.set(n,w={n,x:{name:i.name,kcal:i.kcal/i.g*100,p:i.p/i.g*100,f:i.f/i.g*100,c:i.c/i.g*100,g:i.g,src:'ostatnio',rc:1,cnt:0,cm:0,last:di,gs:0,raz:0},P:[],D:-1,dz:null});po.set(i.name,w)}
     if(w.D!==di){w.D=di;w.dz={}}const y=w.dz[i.meal];
     if(y&&Math.abs(y.g-i.g)<.5&&!NAPOJ.test(nz(w.n))&&naraz(y.id,i.id)){y.n++;y.id=i.id;continue}
     const tu=i.meal===meal,p=w.dz[i.meal]={g:i.g,n:1,di,tu,id:i.id};if(y){w.P[w.P.indexOf(y)]=p;continue} // dwa razy jednego dnia: liczy się ta późniejsza
@@ -193,9 +194,11 @@ export function recents(meal,nie,k0){ // nie(pozycja): czego nie brać pod uwag�
   for(const{x,P}of m.values()){const L=x.cm?P.filter(p=>p.tu):P,ost=L.filter(p=>p.di===L[0].di).pop(),W=calaSzt(x.name),
       czesc=p=>p.n<2&&W.find(s=>[.25,1/3,.5,.75].some(u=>Math.abs(p.g-u*s)<=.6)),cala=czesc(ost),p=cala&&L.filter(p=>Math.abs(p.g-ost.g)<=.6).length<2?L.find(p=>!czesc(p))||{g:cala,n:1}:ost;
     x.gs=p.g;x.raz=p.n;x.g=p.n>1?r1(p.g*p.n):p.g}
-  const tam=new Set(((S.days[k0]||{}).items||[]).filter(i=>i.meal===meal).map(i=>i.name.toLowerCase()));
-  if(tam.size)ks.forEach((k,di)=>{if(k===k0)return;const N=new Set(S.days[k].items.filter(i=>i.meal===meal&&i.g>0).map(i=>i.name.toLowerCase())),ile=[...tam].filter(n=>N.has(n)).length;for(const n of N){const w=m.get(n);if(w)w.z+=Math.exp(-di/30)*(.1+ile-tam.has(n))}});
-  return[...m.values()].sort((a,b)=>b.z-a.z||b.x.cm-a.x.cm||b.x.cnt-a.x.cnt||a.x.last-b.x.last).map(w=>w.x)}
+  return zZaczetym([...m.values()].map(w=>w.x).sort((a,b)=>b.cm-a.cm||b.cnt-a.cnt||a.last-b.last),meal,k0)}
+export function zZaczetym(L,meal,k0){ // ta sama lista, a na górze to, co zwykle jest razem z rzeczami wpisanymi już w dniu k0
+  const w=new Set(((S.days[k0]||{}).items||[]).filter(i=>i.meal===meal).map(i=>i.name.toLowerCase())),R=new Map;if(!w.size)return L;
+  ostDni().forEach((k,di)=>{if(k===k0)return;const N=new Set(S.days[k].items.filter(i=>i.meal===meal&&i.g>0).map(i=>i.name.toLowerCase())),ile=[...w].filter(n=>N.has(n)).length;for(const n of N)R.set(n,(R.get(n)||0)+Math.exp(-di/30)*(.1+ile-w.has(n)))});
+  return L.map(x=>[x,R.get(x.name.toLowerCase())||0]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
 
 /* ---------- baza online: Open Food Facts (darmowa, bez klucza) ----------
    Limit serwera: około 10 wyszukiwań na minutę, dlatego szukamy dopiero po kliknięciu.

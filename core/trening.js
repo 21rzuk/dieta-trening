@@ -82,7 +82,7 @@ export const noKg=(n,w)=>String(w??'').trim()===''&&LOADED.test(n)&&!BWX.test(n)
 // Ćwiczenia z dociążeniem (BWX) nigdy, bo obciążeniem jest też masa ciała.
 export const BIG=.2,bigStep=(n,w,step)=>!BWX.test(n)&&w>0&&step/w>BIG+1e-9;
 export const holdOn=n=>!!(((S.settings||{}).hold||{})[nz(n)]); // „Trzymaj ciężar” z menu ⋯ ćwiczenia
-export const bw=()=>{let m='';for(const k in S.days)if(k>m&&num(S.days[k].weight)>0)m=k;return m?num(S.days[m].weight):0};
+export const bw=()=>tuRaz('bw',bw0),bw0=()=>{let m='';for(const k in S.days)if(k>m&&num(S.days[k].weight)>0)m=k;return m?num(S.days[m].weight):0};
 export const ld=n=>BWX.test(n)?(bw()||null):0; // null: ćwiczenie z masą ciała, a wagi ciała jeszcze nie ma
 // Sztanga olimpijska (gryf 20 kg): pod ciężarem roboczym podpowiedź, ile założyć na stronę, a w głównych bojach rozgrzewka.
 export const BAR=/sztang|OHP|martwy ciąg|hip thrust/i,NOBAR=/T-sztang|łaman|\bEZ\b|[Uu]ginanie|hantl|maszyn/; // uginanie: zwykle stałe sztangielki albo łamana
@@ -121,7 +121,7 @@ export const ALT=[[/^(?!Brzuszki|Wiosłowanie).*na ławce/,['Wyciskanie hantli n
   [/Wspięcia/,['Wspięcia na palce','Wspięcia na palce siedząc','Wspięcia na palce na suwnicy']],
   [/Uginanie (ramion|hantli|na mod)|młotkowe/,['Uginanie ramion ze sztangą','Uginanie ramion z hantlami','Uginanie młotkowe','Uginanie na modlitewniku']]];
 export const alts=n=>{const o=new Set;for(const[re,l]of ALT)if(re.test(n))l.forEach(x=>o.add(x));o.delete(n);return[...o].slice(0,8)};
-const SEK=/\d\s*s$/i,naS=n=>/^(plank|desk[ai](?![a-ząćęłńóśźż]))/i.test(n)||Object.values(S.routines).some(p=>(p.ex||[]).some(e=>SEK.test(e.reps)&&same(e.name,n))); // ćwiczenie na czas: plank albo zakres „30-45 s” w planie
+const SEK=/\d\s*s$/i,naS=n=>tuRaz('t'+n,()=>naS0(n)),naS0=n=>/^(plank|desk[ai](?![a-ząćęłńóśźż]))/i.test(n)||Object.values(S.routines).some(p=>(p.ex||[]).some(e=>SEK.test(e.reps)&&same(e.name,n))); // ćwiczenie na czas: plank albo zakres „30-45 s” w planie
 export const sekK=r=>r<30?2:5; // o ile sekund dłużej co tydzień: jedna sekunda z 40 to 2,5%, a jedno powtórzenie z 10 to 10%
 export const jp=n=>naS(n)?'s':'powt.';
 export const tg=(n,w,rp)=>((w>0?(BWX.test(n)?'+':'')+kg(w)+' kg':'masa ciała')+' × '+rp+(rp>0&&naS(n)?' s':'')).replace(/ /g,'\u00a0'),tgs=(n,w,rp)=>(w>0?(BWX.test(n)?'+':'')+kg(w)+' × '+rp:rp+' '+jp(n)).replace(/ /g,'\u00a0');
@@ -132,7 +132,7 @@ let H=null;
 export function razHist(f){if(H)return f();H={W:null,M:null,s:new Map};try{return f()}finally{H=null}}
 const tuRaz=(k,f)=>{if(!H)return f();let x=H.s.get(k);if(x===undefined)H.s.set(k,x=f());return x};
 const trT=()=>H?H.W??=wsorted():wsorted();
-function wpisy(name){const k=mala(name);if(H&&H.M)return H.M.get(k)||[];
+export function wpisy(name){const k=mala(name);if(H&&H.M)return H.M.get(k)||[];
   const M=H?H.M=new Map:null,L=[];for(const w of trT())for(const e of w.ex){const n=mala(e.name);if(!M&&n!==k)continue;let a=L;if(M&&!(a=M.get(n)))M.set(n,a=[]);a.push({w,e,p:!a.length||a[a.length-1].w!==w})}
   return M?M.get(k)||[]:L}
 export function lastSets(name,skip){let b=null,L=null;for(const id in S.workouts){const w=S.workouts[id];if(!w.end||w.id===skip||b&&!(w.start>b.start))continue;const e=w.ex.find(e=>same(e.name,name));if(e&&e.sets.some(s=>s.done)){b=w;L=e}}return L&&L.sets.filter(s=>s.done)}
@@ -183,27 +183,31 @@ const TYPO=8; // tyle razy ciężar musi się różnić od zwykłego, żeby uzna
 export const sessions=name=>tuRaz('s'+mala(name),()=>sesje(name));
 function sesje(name){ // zakończone treningi z tym ćwiczeniem, od najnowszego, z serią roboczą (w, r) i zakresem (lo, hi), gdy był
   const out=[],o=ld(name),all=[];let mn=Infinity,mx=0;
-  for(const{w,e,p}of wpisy(name)){const x=p&&w.end&&work(e);if(!x)continue;all.push({w,e,x});for(const k of x.W){if(k>mx)mx=k;if(k>0&&k<mn)mn=k}}
+  for(const{w,e,p}of wpisy(name)){const x=p&&w.end&&work(e,false,o);if(!x)continue;all.push({w,e,x});if(x.mx>mx)mx=x.mx;if(x.mn<mn)mn=x.mn}
   const md=mx>=mn*TYPO&&all.length>3&&!BWX.test(name)?all.map(a=>a.x.w).sort((a,b)=>a-b)[all.length>>1]:0; // od 4 treningów jedna literówka nie przesuwa mediany; bez ciężarów różnych 8 razy nie ma czego szukać
   const typo=k=>k>0&&(k>=md*TYPO||k<=md/TYPO);let tx=null,g=null; // zakres z poprzedniego treningu jest zwykle ten sam
-  for(let{w,e,x}of all){if(md>0&&x.W.some(typo)){x=work({...e,sets:x.d.filter((s,i)=>!typo(x.W[i]))});if(!x)continue}
-    const t=exReps(e),zs=sily(w,name);if(t!==tx){tx=t;g=range(t)}
-    let c=0,rec=0;for(let i=0;i<x.W.length;i++){const k=x.W[i],n=x.R[i];if(k>c)c=k;if(n<=15&&o!==null)rec=Math.max(rec,e1(k+o,n))}
-    const z={date:w.date,mx:c};if(g.hi>0){z.lo=g.lo;z.hi=g.hi}z.imp=!!w.imp;z.w=x.w;z.r=x.r;z.rec=rec;
+  for(let{w,e,x}of all){if(md>0&&(typo(x.mx)||typo(x.mn))){x=work({...e,sets:e.sets.filter(s=>!typo(num(s.w)))},false,o);if(!x)continue}
+    const t=exReps(e),zs=!!w.nie&&sily(w,name);if(t!==tx){tx=t;g=range(t)}
+    const z={date:w.date,mx:x.mx};if(g.hi>0){z.lo=g.lo;z.hi=g.hi}z.imp=!!w.imp;z.w=x.w;z.r=x.r;z.rec=x.rec;
     if(e.tr!=null){z.tw=e.tw;z.tr=e.tr;z.why=e.why;z.miss=e.why!=='poprz'&&(!hitT(x,e,o)||zs)}if(zs)z.zs=1;out.push(z)}
   return out;
 }
 // Serie, które da się dopisać po treningu: nieodhaczone, z kompletem liczb. Zwraca {e, s}; nowy ciężar „ile dasz radę” nie ma powtórzeń, więc odpada.
 export const zPlanu=w=>w.ex.flatMap(e=>e.sets.filter(s=>!s.done&&num(s.r)>0&&!badNum(s.r,600)&&!badNum(s.w,999)&&!noKg(e.name,s.w)).map(s=>({e,s})));
+export const bylo=(name,lo,hi)=>wpisy(name).some(({w,e,p})=>p&&w.end&&work(e))||!!dopis(name,lo,hi); // czy nextT ma z czego liczyć cel
 export function dopis(name,lo,hi){ // najnowszy trening, w którym to ćwiczenie (w tym zakresie) ma tylko serie dopisane z planu, o ile nowszy niż ostatni odhaczony
   for(const{w,e,p}of wpisy(name)){if(!p||!w.end)continue;const g=range(exReps(e));if(lo!=null&&g.hi>0&&(g.lo!==lo||g.hi!==hi))continue;
     if(work(e))return null;const x=work(e,true);if(x)return{date:w.date,w:e.tr!=null?e.tw:x.w,r:e.tr!=null?e.tr:x.r,why:e.why||'powt',mx:x.w}}
   return null}
-export function work(e,p=false){ // seria robocza ćwiczenia: najczęstszy ciężar od 90% najcięższego w górę i najmniej powtórzeń przy nim; p: tylko serie dopisane z planu
-  const d=[],W=[],R=[];let mx=-Infinity;for(const s of e.sets){if(!s.done||!!s.p!==p)continue;const n=num(s.r);if(!(n>0)||noKg(e.name,s.w))continue;const k=num(s.w);if(k>mx)mx=k;d.push(s);W.push(k);R.push(n)}
-  if(!d.length)return null;const od=mx-Math.abs(mx)*.1;let w=0,r=0,ile=0; // W i R: kilogramy i powtórzenia serii z d, przeczytane raz
-  for(const k of W){if(k<od||k===w&&ile)continue;let n=0,m=Infinity;for(let i=0;i<W.length;i++)if(W[i]===k){n++;if(R[i]<m)m=R[i]}if(n>ile||n===ile&&k>w){w=k;ile=n;r=m}}
-  return{d,w,r,W,R}}
+export function work(e,p=false,o=null){ // seria robocza ćwiczenia: najczęstszy ciężar od 90% najcięższego w górę i najmniej powtórzeń przy nim; p: tylko serie dopisane z planu. Każda seria czytana raz: mx i mn to skrajne ciężary (mn bez zer), rec: szacowany maks z masą ciała o
+  let ile=0,w=0,r=Infinity,mx=0,mn=Infinity,rec=0,W=null,R; // W i R dopiero, gdy ciężary są różne
+  for(const s of e.sets){if(!s.done||!!s.p!==p)continue;const n=num(s.r);if(!(n>0))continue;const k=num(s.w);if(!k&&noKg(e.name,s.w))continue;
+    if(!ile)w=k;else if(!W&&k!==w){W=Array(ile).fill(w);R=rs.slice(0,ile)}if(W){W.push(k);R.push(n)}rs[ile++]=n;
+    if(n<r)r=n;if(k>mx)mx=k;if(k>0&&k<mn)mn=k;if(n<=15&&o!==null){const q=e1(k+o,n);if(q>rec)rec=q}}
+  if(!ile)return null;if(W){const g=Math.max(...W),od=g-Math.abs(g)*.1;w=0;r=0;ile=0;
+    for(const k of W){if(k<od||k===w&&ile)continue;let n=0,m=Infinity;for(let i=0;i<W.length;i++)if(W[i]===k){n++;if(R[i]<m)m=R[i]}if(n>ile||n===ile&&k>w){w=k;ile=n;r=m}}}
+  return{w,r,mx,mn,rec}}
+const rs=[];
 // Ciężar możliwy, ale podejrzany (185 zamiast 85): ponad 1,5 raza więcej niż dotąd (z masą ciała przy dociążeniu) i co najmniej 10 kg więcej.
 // Zwraca dotychczasowy najcięższy ciężar albo 0, gdy nie ma o co pytać: bez historii i przy celu z tym ciężarem.
 export function oddW(name,w,tw=0){if(w-num(tw)<10)return 0;const mx=Math.max(0,...sessions(name).map(s=>s.mx),num(tw)),o=BWX.test(name)?bw()||70:0;

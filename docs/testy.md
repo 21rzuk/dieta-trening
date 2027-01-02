@@ -50,7 +50,7 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 | Silnik progresu i plan | `progres`, `nauka`, `pierwszy`, `nastepny`, `przegrane`, `z-planu`, `klocki`, `plan-zdanie`, `partie` |
 | Trening na ekranie | `ekran-trening`, `serie`, `cale-cwiczenie`, `zrobione`, `niezrobione`, `zamiana`, `superseria`, `stoper`, `przerwa-krok`, `koniec-przerwy`, `ptaszek-tempo`, `kciuk`, `gotowe-po-treningu`, `sam-trening`, `cwiczenia`, `jak-cwiczenie`, `plyty`, `sedzia` |
 | Trening ze zdania | `trening-zdaniem`, `trening-bez-przecinkow`, `trening-poprawka`, `inaczej`, `superseria-zdanie`, `cwiczenia`, `pisownia` |
-| Rysowanie ekranu, `ui/rysuj.js` | `rysuj` (ekran po każdej zmianie taki, jakby powstał od nowa), pomiar: `node tests/tester/klatka.js`, granice: [szybkosc.md](szybkosc.md) |
+| Rysowanie ekranu, `ui/rysuj.js` | `plyty-po-kolei` (płyty dokładane i cofane jak liczone od zera), `rysuj` (ekran po każdej zmianie taki, jakby powstał od nowa), pomiar: `node tests/tester/klatka.js`, granice: [szybkosc.md](szybkosc.md) |
 | Gest, liczba pod palcem, klawiatura, animacja | `palcem`, `liczba-palcem`, `liczby`, `przesun`, `klawiatura`, `ruch-arkusz`, `ruch-stos`, `ruch-zegar` |
 | Zapis, kopia, kształt danych | `zapis`, `dopiski` (co wraca po nagłym końcu), `urwany` (telefon zabija Szlif w połowie zapisu), `kopia`, `rok`, `historia`, `en-dane`, `en-ekrany` |
 | Start, nowa wersja, brak sieci | `start`, `pierwszy-raz` (nowa osoba, kod się spóźnia albo urywa), `pierwsze-slowo`, `zajeta-strona`, `start-plik` (jeden plik startu, jak na serwerze), `aktualizacja`, `bez-sieci` (ok. 3 minuty) |
@@ -84,6 +84,12 @@ Wynik to liczba błędów, niewygód i drobiazgów, lista ekranów i przycisków
 - **klatka**: czas procesora głównego wątku od palca do narysowanego ekranu. Na iPhonie z ekranem 120 Hz klatka trwa 8,3 ms. To komputer, nie telefon, więc porównuj wersje, a nie liczbę z limitem.
 - **elementy** „od nowa na zmienione” i **zapis** „znaków na zmienione”: ile pracy poszło na darmo. Te liczby nie zależą od komputera. Ptaszek, który zmienia jeden kafelek, a rysuje od nowa 300 elementów, ma 300 na 10.
 - **układ 2×**: strona liczona dwa razy w jednym stuknięciu. Zwykle kod pyta o położenie czegoś, co sam przed chwilą zmienił.
+
+### Bliźniaki: ten sam ekran w starej i nowej wersji
+
+`node tests/tester/blizniaki.js /stara /nowa` otwiera dwa telefony z tymi samymi zmyślonymi wpisami i tą samą godziną, daje obu te same losowe stuknięcia i po każdym porównuje cały ekran, co do znaku, a co 30 stuknięć także wpisy. Puść po każdej zmianie, która ma tylko przyspieszyć: rysowania, zapisu, wczytywania części po stuknięciu. Sześć osób po 120 stuknięć trwa niecałą minutę; `--osoba=nauka,telefon` bierze rzadsze, a `--kroki=170 --ziarno=2` prowadzi dłuższą, inną drogą. Kod 1, gdy coś się różni; zamierzona różnica pokazuje się raz, z drogą, która do niej prowadzi.
+
+Nie widzi kolorów ani położenia, tylko to, co stoi na stronie, wpisane liczby, kursor w polu i przewinięcie. Osobno wypisuje ruchy, których w starej wersji nie było: element, który teraz zostaje, zamiast powstać od nowa, potrafi zacząć się przesuwać.
 
 ### Silnik Safari: `tests/safari`
 

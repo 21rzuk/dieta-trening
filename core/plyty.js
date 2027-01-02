@@ -225,13 +225,15 @@ function newMax(c) { // rekord i zarazem najcięższa sztanga w tym boju
 /* ---------- składanie ---------- */
 const list = ws => (Array.isArray(ws) ? ws.slice() : Object.values(ws || {}));
 const exOf = w => (w.ex || w.tracks || []).map(e => ({ name: String(e.name || '').trim(), sets: (e.sets || []).filter(s => s.done !== false).map(s => ({ w: num(s.w), r: num(s.r), ...(s.p ? { p: 1 } : {}) })).filter(s => s.r > 0) })).filter(e => e.sets.length);
-const order = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.start || 0) - (b.start || 0) || (String(a.id) < String(b.id) ? -1 : 1);
+export const order = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.start || 0) - (b.start || 0) || (String(a.id) < String(b.id) ? -1 : 1);
 
-function build(ws, opts) {
+/** Dyskografia, do której dokłada się treningi po kolei. cofnij() zdejmuje ostatni dołożony razem ze wszystkim, co zmienił, więc po „Zakończ” albo poprawce liczą się tylko płyty od zmienionej wzwyż. */
+export function dyskografia(opts) {
   const bw = num(opts?.bw) || 77, reset = Object.fromEntries(Object.entries(opts?.reset || {}).map(([k, v]) => [nz(k), v]));
-  const hist = {}, used = new Set(), out = []; let prev = null, streak = 0;
-  for (const w of ws) {
-    const ex = exOf(w); if (!ex.length) continue;
+  const hist = {}, used = new Set(), out = [], slady = []; let prev = null, streak = 0; // slady: co przywrócić po każdym treningu
+  function dodaj(w) {
+    const ex = exOf(w); if (!ex.length) return void slady.push(null);
+    const byl = { prev, streak, h: new Map() }; slady.push(byl);
     const gap = prev ? days(prev, w.date) : 0; streak = gap === 1 ? streak + 1 : prev && gap === 0 ? streak : 1;
     const key = n => { const k = nz(n); return reset[k] && w.date >= reset[k] ? k + '|nowe' : k };
     const h = t => hist[key(t.name)] || { n: 0, best: 0, top: 0, free: 0 };
@@ -260,18 +262,23 @@ function build(ws, opts) {
       for (const t of o[0]) if (t && !used.has(t)) { a.title = t; a.sub = o[1]; if (!mainRec && o[2] >= 0) a.lead = o[2]; break pick }
     }
     if (!a.title) { a.title = `${w.date}`; a.sub = `${serie(a.sets)}.` }
-    used.add(a.title);
+    byl.t = !used.has(a.title); used.add(a.title);
     a.tracks = T.map(({ name, short, bw, sets, top, rec, old }) => old ? { name, short, bw, sets, top, rec, old } : { name, short, bw, sets, top, rec });
     for (const e of ex) {
-      const k = key(e.name), p = hist[k] || (hist[k] = { n: 0, best: 0, top: 0, free: 0, d: '' });
+      const k = key(e.name), b = hist[k], p = byl.h.has(k) ? b : (byl.h.set(k, b), hist[k] = b ? { ...b } : { n: 0, best: 0, top: 0, free: 0, d: '' });
       if (p.d !== w.id) { p.n++; p.d = w.id }
       for (const s of e.sets) { if (s.p) continue; p.best = Math.max(p.best, est(e.name, s, bw)); p.top = Math.max(p.top, s.w); if (!s.w) p.free = Math.max(p.free, s.r) }
     }
-    prev = w.date; out.push(a);
+    prev = w.date; out.push(a); return a;
   }
-  return out;
+  function cofnij() {
+    const s = slady.pop(); if (!s) return;
+    for (const [k, b] of s.h) if (b) hist[k] = b; else delete hist[k];
+    const a = out.pop(); if (s.t) used.delete(a.title); ({ prev, streak } = s); return a;
+  }
+  return { out, dodaj, cofnij };
 }
 
 /** Wszystkie płyty od najstarszej. Trening rozpoczęty i niezakończony (start bez end) nie jest jeszcze płytą.
     opts: {bw: masa ciała do podciągania, reset: {nazwa: data nowej techniki}}. */
-export const albums = (workouts, opts) => build(list(workouts).filter(w => w && w.date && !(w.start && !w.end)).sort(order), opts);
+export const albums = (workouts, opts) => { const d = dyskografia(opts); list(workouts).filter(w => w && w.date && !(w.start && !w.end)).sort(order).forEach(d.dodaj); return d.out };

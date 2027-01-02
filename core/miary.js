@@ -4,7 +4,7 @@
    to śledź), dlatego wygrywa wzorzec, który stoi w nazwie najwcześniej, a słowa po „z”, „w”, „o” i nawiasy się nie liczą. Czego nie ma w tabeli, bierze porcję swojej grupy (ZWYKLE).
    miary(f): miary domowe produktu w gramach, z nich core/kesy.js bierze wagę części rysunku. typG(f): porcja na start.
    Bez DOM. Test: tests/porcje.js. */
-import {nz,r} from './util.js?v=1.68.0';
+import {nz,r,raz} from './util.js?v=1.68.0';
 import {grpAt,unitsOf} from './foods.js?v=1.68.0';
 
 const nzp=n=>nz(n); // w angielskiej wersji: polski odpowiednik nazwy
@@ -164,11 +164,14 @@ const ZWYKLE={sery:[[1e3,30]],wedliny:[[1e3,50]],pieczywo:[[1e3,50]],tluszcze:[[
   slodycze:[[200,150],[300,90],[1e3,35]],slone:[[1e3,30,300]],platki:[[200,250],[1e3,50]],odzywki:[[200,200],[1e3,40]],jajka:[[250,60]],mleko:[[150,250]],napoje:[[150,250]],jogurty:[[200,150]],twarogi:[[250,150]],owoce:[[200,150]],warzywa:[[200,150]],
   mieso:[[400,150]],drob:[[400,150]],ryby:[[400,150],[700,50]],dania:[[160,300],[250,200],[330,150]],kasze:[[200,200],[1e3,100]],straczkowe:[[250,120],[1e3,60]]};
 const GEST=[[60,250],[120,200],[300,100],[350,50],[550,30],[1e9,20]];
-const PAM=new Map;
+const PAM=new Map,bezNaw=n=>nzp(n).replace(/\([^)]*\)?/g,' ').trim();
+/* Wszystkie wzorce w jednym: przeglądarka układa go raz zamiast 130, a sam znajduje ten, który stoi najwcześniej, i przy remisie ten z wyższego wiersza. O: numer nawiasu każdego wiersza. */
+const PORR=raz(()=>{let n=1;const O=[];return{R:new RegExp(POR.map(([re])=>{O.push(n);n+=1+(re.source.match(/\((?!\?)/g)||[]).length;return'('+re.source+')'}).join('|')),O}}),pasK=(x,kcal)=>kcal==null||kcal>=(x[3]||0)&&kcal<=(x[4]||1e9);
 export function regula(n,kcal){ // {g: gramy, u: miary, t: wiersz tabeli, s: słowa przed rzeczownikiem}
   const key=n+'|'+kcal;if(PAM.has(key))return PAM.get(key);
-  const s=nzp(n).replace(/\([^)]*\)?/g,' ').trim(),kon=s.search(/ (z|ze|w|we|o|na|bez|a la|typu) /),H=kon>0?kon:s.length,[g,gi]=grpAt(n);let w=null,bi=1e9;
-  for(const x of POR){if(kcal!=null&&(kcal<(x[3]||0)||kcal>(x[4]||1e9)))continue;const m=x[0].exec(s);if(m&&m.index<H&&m.index<bi){bi=m.index;w=x;if(!bi)break}}
+  const s=bezNaw(n),kon=s.search(/ (z|ze|w|we|o|na|bez|a la|typu) /),H=kon>0?kon:s.length,[g,gi]=grpAt(n);let w=null,bi=1e9;
+  const{R,O}=PORR(),m1=R.exec(s),x1=m1&&m1.index<H?POR[O.findIndex(i=>m1[i]!==undefined)]:null;if(x1&&pasK(x1,kcal)){bi=m1.index;w=x1}
+  else if(x1)for(const x of POR){if(!pasK(x,kcal))continue;const m=x[0].exec(s);if(m&&m.index<H&&m.index<bi){bi=m.index;w=x;if(!bi)break}} // najwcześniejszy odpadł przez kalorie, więc liczy się następny
   const k=kcal??150,z=gi<H&&(ZWYKLE[g]||[]).find(x=>k<x[0]&&k>=(x[2]||0));
   const slow=i=>s.slice(0,i).split(' ').length-1; // ile słów stoi przed rzeczownikiem; bez wzorca (sama kaloryczność) dużo
   const o=w&&bi<=gi?{g:w[1],u:Object.entries(w[2]).map(([k,v])=>[M[k],v]),t:w,s:slow(bi)}:{g:(z||GEST.find(x=>k<x[0]))[1],u:[],s:z?slow(gi):9};
@@ -181,7 +184,8 @@ export const typG=f=>{if(f.cala||!(f.n||f.src==='online'))return f.g||100; // ca
   return!f.g||r(f.g)===100||f.g>=600||f.g>=2*g&&f.g*f.kcal>(t&&s<2?4e4:7e4)&&!/pizz|calzone|\bbowl\b| z (makaron|ryz)/.test(nzp(f.name))||g<=60&&f.g>3*g&&f.g>g+20&&(s<2||f.kcal>=300&&f.g*f.kcal>4e4)?g:f.g};
 /* Kostka masła albo pół kilo cukru zapisane raz do ciasta to nie porcja na kanapkę ani do kawy: następne zdanie dostaje zwykłą, a nie tę z ostatniego razu.
    Tylko dla tego, czego zwykle jest najwyżej 15 g, i dopiero od czterech takich porcji, bo trochę więcej niż zwykle to już czyjś zwyczaj. */
-export const naRaz=f=>{const{g,t}=regula(f.name,f.kcal);return t&&g<=15&&f.g>50&&f.g>4*g?{...f,g}:f};
+const PO15=POR.filter(x=>x[1]<=15); // tylko te wiersze mogą zmniejszyć porcję, więc zwykle wystarcza o nie zapytać
+export const naRaz=f=>{if(!(f.g>50))return f;const n=bezNaw(f.name);if(!PO15.some(x=>f.g>4*x[1]&&x[0].test(n)))return f;const{g,t}=regula(f.name,f.kcal);return t&&g<=15&&f.g>50&&f.g>4*g?{...f,g}:f};
 export function miary(f){ // miara zapisana przy tym produkcie (UNITS) ma pierwszeństwo, ale szklanka oliwy albo miodu nikomu się nie przyda
   const w=regula(f.name,f.kcal),dom=unitsOf(f.name),D=Object.fromEntries(dom),malo=w.t&&w.g<=40,lz=M.lc,ly=M.l;
   const o=w.u.map(([l,g])=>[l,D[l]||(l===lz&&D[ly]?D[ly]/3:l===ly&&D[lz]?D[lz]*3:g)]); // łyżka to trzy łyżeczki, więc jedna znana wystarcza na obie

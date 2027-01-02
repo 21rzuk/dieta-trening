@@ -50,6 +50,7 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 | Silnik progresu i plan | `progres`, `nauka`, `pierwszy`, `nastepny`, `przegrane`, `z-planu`, `klocki`, `plan-zdanie`, `partie` |
 | Trening na ekranie | `ekran-trening`, `serie`, `cale-cwiczenie`, `zrobione`, `niezrobione`, `zamiana`, `superseria`, `stoper`, `przerwa-krok`, `koniec-przerwy`, `ptaszek-tempo`, `kciuk`, `gotowe-po-treningu`, `sam-trening`, `cwiczenia`, `jak-cwiczenie`, `plyty`, `sedzia` |
 | Trening ze zdania | `trening-zdaniem`, `trening-bez-przecinkow`, `trening-poprawka`, `inaczej`, `superseria-zdanie`, `cwiczenia`, `pisownia` |
+| Rysowanie ekranu, `ui/rysuj.js` | `rysuj` (ekran po każdej zmianie taki, jakby powstał od nowa), pomiar: `node tests/tester/klatka.js`, granice: [szybkosc.md](szybkosc.md) |
 | Gest, liczba pod palcem, klawiatura, animacja | `palcem`, `liczba-palcem`, `liczby`, `przesun`, `klawiatura`, `ruch-arkusz`, `ruch-stos`, `ruch-zegar` |
 | Zapis, kopia, kształt danych | `zapis`, `zapis-kawalki`, `kopia`, `rok`, `historia`, `en-dane`, `en-ekrany` |
 | Start, nowa wersja, brak sieci | `start`, `pierwszy-raz` (nowa osoba, kod się spóźnia albo urywa), `pierwsze-slowo`, `zajeta-strona`, `aktualizacja`, `bez-sieci` (ok. 3 minuty) |

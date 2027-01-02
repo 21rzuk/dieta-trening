@@ -108,9 +108,9 @@ addEventListener('pagehide',()=>{whDrop();flushNow();szkicZ()});
 let tab='dieta',cur=trwaD();
 const mowM=(t,g={})=>[['p','Białko'],['f','Tłuszcz'],['c','Węglowodany']].filter(x=>x[0]in t).map(([k,l])=>`${l} ${r(t[k])} g${g[k]?`, cel ${g[k]} g`:''}`).join('. '); // czytnik ekranu mówi makro jednym zdaniem i całymi słowami, a nie „B”, „35”, „T”…
 const mp=t=>`<span class="mp" role="img" aria-label="${mowM(t)}"><span><b class="p">B</b> ${r(t.p)}</span><span><b class="f">T</b> ${r(t.f)}</span><span><b class="c">W</b> ${r(t.c)}</span></span>`;
-function closeStale(){ // trening bez ruchu od 4 godzin (zapomniane Zakończ): zapisuje zrobione serie z godziną ostatniej, z Cofnij
-  const w=active();if(!w||w.keep)return;const la=lastSet(w);if(Date.now()-Math.max(w.start||0,la)<4*36e5)return;
-  const full=JSON.parse(JSON.stringify(w)),back=()=>{S.workouts[full.id]={...full,keep:1};put('workouts',full.id);tab='trening';render()};
+const porzucony=()=>{const w=active();return w&&!w.keep&&Date.now()-Math.max(w.start||0,lastSet(w))>=4*36e5}; // bez ruchu od 4 godzin (zapomniane Zakończ)
+function closeStale(){ // zapisuje zrobione serie z godziną ostatniej, z Cofnij
+  if(!porzucony())return;const w=active(),la=lastSet(w),full=JSON.parse(JSON.stringify(w)),back=()=>{S.workouts[full.id]={...full,keep:1};put('workouts',full.id);tab='trening';render()};
   odetnij(w);restEnd=0;lsSet('fit.rest',0);
   if(!w.ex.length){del('workouts',w.id);return toast('Usunięty pusty trening '+w.name+' z '+dshort(w.date),back)}
   w.end=la?la+12e4:w.start+Math.min(Date.now()-w.start,36e5);put('workouts',w.id);
@@ -1867,7 +1867,7 @@ przesInit({ // produkt na liście dnia jak mail: w lewo usuń, w prawo podwój
   l:{html:IC.x+'Usuń',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Podwój',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}
 });
-tekst();await storeReady;booted=1;if($('#sheet.wst')){$('#sheet').className='';$('#sheet').innerHTML='';$('#shade').classList.remove('on')}closeStale();tab=active()||trainOnly()?'trening':'dieta';render();const pierwszyRaz=()=>{if(!szkicW()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob()};if(podZ(location.hash))podM().then(()=>POD.podStart()||pierwszyRaz(),pierwszyRaz);else pierwszyRaz();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
+tekst();await storeReady;if(porzucony())await store.baza;booted=1;if($('#sheet.wst')){$('#sheet').className='';$('#sheet').innerHTML='';$('#shade').classList.remove('on')}closeStale();tab=active()||trainOnly()?'trening':'dieta';render();const pierwszyRaz=()=>{if(!szkicW()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob()};if(podZ(location.hash))podM().then(()=>POD.podStart()||pierwszyRaz(),pierwszyRaz);else pierwszyRaz();if(restEnd>Date.now()&&active())wake(true); // aplikacja otwarta w trakcie przerwy
 if(prevV!==VER)lsSet('fit.verpl',VER);
 (nwOd===VER?Promise.resolve():nowosci()).then(()=>{const z=$('#v [data-a=settings]');if(nwIl()&&z)z.outerHTML=zeb();
   if(prevV!==VER&&S.savedAt&&!arkOn()&&!$('#toast').classList.contains('on')){if(nwIl()&&zaczD().nowe!==today()){zaczZ('nowe');toast('Masz teraz Szlif '+VER,()=>A.nowe({}),'Co nowego')}else toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')}},()=>{});

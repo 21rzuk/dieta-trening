@@ -107,7 +107,8 @@ export function startStore(h){hooks={...hooks,...h};
     if(wiped)return;zlacz(d);const s=zBazy(L[0],L[1],brakm);
     if(hooks.prev!=null&&s)idbPut({przed:JSON.stringify([{ver:hooks.prev,at:Date.now(),s},...await prevList()].slice(0,3))}).catch(()=>{})}).catch(()=>{if(!brakm)znana=1});
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(p=>store.persisted=!!p).catch(()=>{});
-  return brakm?Promise.race([zIdb,new Promise(k=>setTimeout(k,8000))]).then(()=>fileReady):fileReady} // brakm: dziennik jest tylko w IndexedDB, więc pierwszy ekran na nią czeka
+  store.baza=Promise.race([zIdb,new Promise(k=>setTimeout(k,8000))]); // od tej chwili wiadomo wszystko, co leży w telefonie
+  return brakm?store.baza.then(()=>fileReady):fileReady} // brakm: dziennik jest tylko w IndexedDB, więc pierwszy ekran na nią czeka
 
 /* Druga otwarta karta z tym samym dziennikiem (na Androidzie i komputerze ikona i przeglądarka mają wspólną pamięć). Karta bierze od niej nowsze rzeczy, gdy tylko się pojawią, i jeszcze raz przy powrocie na ekran i przy wyjściu. */
 function zInnej(){if(wiped||wKol||koniec)return;const js=lsGet('fit.v1');let n=0;

@@ -72,6 +72,7 @@ Zmierzone na pustym telefonie spowolnionym 4 razy (1.57.0, potem ta wersja), ł�
 
 Pierwsze zdanie jest najdroższe: trzeba ułożyć listę rzeczy do rozpoznania, a przeglądarka dopiero przy pierwszym użyciu układa wzory słów, osobno dla tekstu z polskimi literami i bez nich. Dawniej działo się to wszystko przy pierwszym podyktowanym słowie i ekran stał. Teraz:
 
+- Stuknięcie robi tylko to, co widać. Duża baza i część rozumiejąca zdania ruszają klatkę później (`klatka` w `ui/app.js`), bo odbieranie prawie trzydziestu plików w tej samej chwili odsuwało pierwszy obraz okna o kilkanaście milisekund.
 - Gdy arkusz „Dodaj” albo mikrofon jest już na ekranie, `rozgrzej()` w `ui/app.js` robi to w tle, małymi kawałkami, i przepuszcza przez rozpoznawanie dwa próbne zdania (`robota` w `ui/rozumie.js`). Ich wynik nigdzie nie trafia.
 - Kto mówi, zanim robota się skończy, widzi swoje słowa w polu, a lista dochodzi sama (`poczeka`, najwyżej po 4 s). Kto pisze w „Dodaj”, dostaje listę od razu, a reszta liczy się na miejscu.
 - Duża baza przychodzi z gotowym spisem słów, więc telefon niczego w niej nie układa (niżej: „Duża baza i szukanie”).

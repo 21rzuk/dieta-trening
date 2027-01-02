@@ -52,7 +52,7 @@ Co dokładnie sprawdza test, mówi komentarz na jego początku. Nowy test dopisz
 | Trening ze zdania | `trening-zdaniem`, `trening-bez-przecinkow`, `trening-poprawka`, `inaczej`, `superseria-zdanie`, `cwiczenia`, `pisownia` |
 | Gest, liczba pod palcem, klawiatura, animacja | `palcem`, `liczba-palcem`, `liczby`, `przesun`, `klawiatura`, `ruch-arkusz`, `ruch-stos`, `ruch-zegar` |
 | Zapis, kopia, kształt danych | `zapis`, `dopiski` (co wraca po nagłym końcu), `urwany` (telefon zabija Szlif w połowie zapisu), `kopia`, `rok`, `historia`, `en-dane`, `en-ekrany` |
-| Start, nowa wersja, brak sieci | `start`, `pierwszy-raz` (nowa osoba, kod się spóźnia albo urywa), `pierwsze-slowo`, `zajeta-strona`, `aktualizacja`, `bez-sieci` (ok. 3 minuty) |
+| Start, nowa wersja, brak sieci | `start`, `pierwszy-raz` (nowa osoba, kod się spóźnia albo urywa), `pierwsze-slowo`, `zajeta-strona`, `start-plik` (jeden plik startu, jak na serwerze), `aktualizacja`, `bez-sieci` (ok. 3 minuty) |
 | Ustawienia, „Co nowego”, prywatność | `ustawienia`, `nowosci`, `podsluch` (co wychodzi z telefonu) |
 
 ## Co sprawdzają
@@ -163,6 +163,8 @@ Sześć prób w `tests/tester/proby` sprawdza to, czego klikanie nie pokaże, ka
 Do tego: strona idzie z pamięci także przy serwerze, który odpowiada po pięciu sekundach, a otwarta stara strona dalej wczytuje własne części.
 
 `tests/start.js` pilnuje szybkiego startu ([start.md](start.md)): najwyżej 800 KB kodu przy otwarciu, rzadkie części dopiero po stuknięciu, pierwsze użycie każdej z nich bez internetu i komunikat, gdy części nie da się wczytać.
+
+`tests/start-plik.js` sprawdza `ui/start.js` ([start.md](start.md), „Jeden plik startu”): jest złożony z obecnych źródeł, na `127.0.0.1` otwarcie prosi tylko o niego, części po stuknięciu piszą do tego samego dziennika, także bez sieci, a na `localhost` i bez mapy importów idą osobne pliki. Ludzie mają wersję z jednego pliku, więc przed wydaniem wszystkie testy warto puścić też z `URL0=http://127.0.0.1:8123/`.
 
 `tests/pierwszy-raz.js` otwiera Szlif na pustym telefonie, na którym kod się spóźnia ([start.md](start.md)): powitanie widać od razu, przyciski dochodzą bez przeskoku, a lista części w `index.html` zgadza się z importami `ui/app.js`.
 

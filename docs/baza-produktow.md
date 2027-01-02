@@ -14,6 +14,21 @@ Kalorie i makro 276 rzeczy (122 najczęściej wpisywane i 154 dania z przepisów
 
 Pisanie ze słuchu poprawia `PISZE` w `core/szukaj.js` (jedno słowo: „pica”, „czisburger”), całe potoczne nazwy `MOWA`, a słowa bez znaczenia („plasterki”, „gołe”) wycina `DOPISEK`. Zamienione szukanie wygrywa tylko wtedy, gdy trafia lepiej niż dosłowne. Pomiar z 29 gru 2026 na hasłach wymyślonych, nie od ludzi: na 300 nowych, spisanych bez zaglądania do aplikacji, właściwa rzecz była w pierwszej trójce 284 razy przed poprawkami i 285 po, a z kartą posiłku nad listą 292 i 292 (sześć z chybionych poprawiono dopiero po pomiarze). Na 346 hasłach, na których poprawiano, 311 i 327: tej drugiej liczby nie podawać jako wyniku.
 
+Nazwy tak, jak stoją na opakowaniach („Filet wędzony z kurczaka”, „Krakowska sucha”, „Sok marchwiowy”), są w `core/z-polki.js`. Składa go `python3 -I tools/polka.py > core/z-polki.js` z listy `tools/polka-wybor.txt` (nazwa, zwykła porcja, wzorzec na nazwę), a wartości to mediana co najmniej trzech etykiet z `produkty.txt`. Nazwa, która jest już w `core/podstawowe.js`, dostaje w ten sposób wartości z polskich etykiet zamiast amerykańskich: łosoś wędzony 176 kcal zamiast 117, chorizo 420 zamiast 296, piwo bezalkoholowe 22 zamiast 37. Skrypt wypisuje na stderr, ile etykiet weszło i jak bardzo się różnią.
+
+Jak czytnik zdań łączy słowa w jedną nazwę, mówi `opakowanie` w `core/zdanie.js`: smak przy napoju albo nabiale („skyr malina”, „sok jabłko mięta”), rodzaj po marce („chipsy lay's papryka”), „bez cukru” i „zero” przy napoju. Produktu, który ktoś je zawsze, nie wypiera nowa nazwa z półki (`DOMW`).
+
+Kawałki zdania najpierw porządkuje `core/paczka.js`, żeby nazwa z opakowania była jedną rzeczą, a nie dwiema:
+
+- rodzaj i nazwa: „makaron penne”, „ryba łosoś”, „ser w plastrach gouda”, „mięso z uda kurczaka” (`RODZAJE`, `ODMIANY`),
+- smak bez „o smaku”: „pudding proteinowy czekolada”, „chipsy papryka” (`SMAKOWE`),
+- nadzienie i dodatki bez „z”: „pierogi ser”, „pizza kurczak pieczarki”,
+- dopiski: „mix”, „luz”, „mega paka”, „4-pak”, oraz marki, które brzmią jak jedzenie („Kraina Wędlin”, „Mleczna Dolina”).
+
+Osobno zostaje wszystko po przecinku, „i” albo „z”, liczba mnoga („skyr borówki”) i cały owoc („baton banan”), bo to może być druga rzecz z listy podyktowanej bez przecinków. Po każdej zmianie tutaj puść `tests/tester/proby/przecinki.mjs`: pokazuje listy, z których coś zniknęło. Markę przed rodzajem („Milka czekolada”) łączy `zBrak` w `ui/app.js`, i tylko wtedy, gdy baza zna taki rodzaj tej marki.
+
+Ilość z końca zdania waży całe danie: „naleśniki z serem i rodzynkami 200 g” to 174 g naleśników i 26 g rodzynek. Tak jest tylko wtedy, gdy dodatek po „i” sam tyle nie waży („chleb z masłem i szynką 20 g” to 20 g szynki). Na liście „Dodaj” wiersz i „+” mają tyle, ile padło (`ileG` w `core/szukaj.js`), a „fanta bez cukru” szuka też „zero”, „sugarfree” i „light”.
+
 Danie z `szukaj` na końcu wiersza jest tylko w szukaniu: wpis zdaniem pozna je dopiero, gdy ktoś je zje. Inaczej „gorąca herbata” stawała się gorącą czekoladą, a „bułeczki z masłem” bułeczkami bao. W kodzie to `szuk: 1` w `BASE`, pomijane w `kandydaci()` (`core/zdanie.js`).
 
 Przyprawy, nektary i rzadsze mięsa z USDA SR Legacy są w tym samym pliku (drugi folder w poleceniu). Dania świata (curry, paella, samosa, sushi, koktajle) pochodzą z [USDA FNDDS 2021–2023](https://fdc.nal.usda.gov) (CC0), też tylko w szukaniu. Wybór i polskie nazwy są w `tools/fndds-wybor.txt`, a `tools/fndds.py` buduje z nich `core/swiat.js`:

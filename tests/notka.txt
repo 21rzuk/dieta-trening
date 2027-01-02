@@ -45,8 +45,8 @@ frytki z piekarnika i ryba => Frytki z piekarnika 150, Dorsz 150
 kawa, nie słodzę, i drożdżówka => Kawa czarna 250, Drożdżówka 90
 ryż z kurczakiem i przyprawami => Ryż biały ugotowany 200, Pierś z kurczaka pieczona 150
 masło 82% i chleb => Masło 10, Chleb pszenny 35
-godz. 7 tosty z dżemem, godz. 13 krupnik => Chleb tostowy 50, Dżem 20, Krupnik 350
-o 8:30 owsianka, o 14 bigos => Owsianka na mleku 300, Bigos 400
+godz. 7 tosty z dżemem, godz. 13 krupnik => śn: Chleb tostowy 50, Dżem 20 | ob: Krupnik 350
+o 8:30 owsianka, o 14 bigos => śn: Owsianka na mleku 300 | ob: Bigos 400
 śniadanie - 9.15 - tosty => śn: Chleb tostowy 50
 jajko 50 g i 2 bułki => Jajko 50, Bułka kajzerka 120
 na pierwsze rosół, na drugie schabowy => Rosół z makaronem 400, Kotlet schabowy panierowany 150
@@ -104,6 +104,8 @@ dzień 5: 1450 kcal, owsianka, schabowy => Owsianka na mleku 300, Kotlet schabow
 śniadanie owsianka, obiad schabowy, 1450/1500 kcal => śn: Owsianka na mleku 300 | ob: Kotlet schabowy panierowany 150
 owsianka i schabowy. B: 80, T: 40, W: 150 => Owsianka na mleku 300, Kotlet schabowy panierowany 150
 owsianka i schabowy, 80 g białka, 40 g tłuszczu, 150 g węglowodanów => Owsianka na mleku 300, Kotlet schabowy panierowany 150
+Śniadanie: skyr z bananem. Białko 25 g. Węgle 40 g. Obiad: zupa pomidorowa => śn: Skyr naturalny 150, Banan 120 | ob: Zupa pomidorowa 400
+baton proteinowy. Białko 20 g. Tłuszcz 7 g. Węglowodany 18 g. kawa => Baton proteinowy 50, Kawa czarna 250
 na obiad schabowy na rowerze spaliłam 300 kcal => ob: Kotlet schabowy panierowany 150
 pierogi nadziewane mięsem => Pierogi z mięsem 300
 krokiety z farszem z kapusty i grzybów => Krokiety z kapustą i grzybami 200
@@ -127,6 +129,7 @@ tosty: szynka, ser => Chleb tostowy 50, Szynka 30, Ser żółty gouda 30
 śniadanie: kanapka: szynka, ser ⏎ kolacja: kanapka: pomidor, ser => śn: Chleb pszenny 35, Szynka 30, Ser żółty gouda 30 | kol: Chleb pszenny 35, Pomidor 150, Ser żółty gouda 30
 # dwie rzeczy z białkiem w nazwie to jedzenie, a nie makro
 owsianka, białko 30 g, białko jaj 100 g => Owsianka na mleku 300, Odżywka białkowa WPC 30, Białko jaja 100
+białko 30 g. mleko 200 ml. banan => Odżywka białkowa WPC 30, Mleko 2% 200, Banan 120
 # mowa o jedzeniu, którego się nie zjadło (29 gru)
 śniadanie: jajecznica, zupa mleczna (nie jadłam), kawa => śn: Jajecznica na maśle 150, Kawa czarna 250
 kanapka (nie zjadłam całej), kawa => Kanapka z kurczakiem 150, Kawa czarna 250
@@ -162,4 +165,4 @@ przed dietą, zazwyczaj w biegu chwytałam bułkę z masłem, wędliną lub sere
 śniadanie: płatki owsiane, maślanka, 3 migdały ok. 390kcal ⏎ obiad: ryż, sos pomidorowy ok. 300 kcal => śn: Płatki owsiane 60, Maślanka 250, Migdały 4 | ob: Ryż biały ugotowany 200, Sos pomidorowy do makaronu 125
 owsianka ⏎ schabowy ⏎ 85g białka (komplet) ⏎ 324g węglowodanów ⏎ 123g tłuszczu => Owsianka na mleku 300, Kotlet schabowy panierowany 150
 makaron z warzywami na oleju kokosowym/brokuł,cukinia,marchewka/,kolacja banan => Makaron ugotowany 250, Olej kokosowy 14, Brokuł 200, Cukinia 200, Marchew 80 | kol: Banan 120
-jogurt malinowo truskawkowy => Jogurt grecki truskawkowy 0% 150
+jogurt malinowo truskawkowy => Jogurt truskawkowy 150

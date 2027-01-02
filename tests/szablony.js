@@ -39,8 +39,10 @@ ok((await t0.nth(0).locator('.tk b').evaluate(e=>e.firstChild.textContent))===St
 ok((await t0.nth(1).locator('.tl').innerText()).toLowerCase()==='jak przedwczoraj'&&(await t0.nth(1).innerText()).includes('Chleb, jajko, pomidor'),'druga: „Jak przedwczoraj”');
 ok(await cd.count()===1&&czysc(await cd.textContent())===`Cały dzień jak wczoraj · ${kcal(all)} kcal`,'na głównym ekranie jeden wiersz „Cały dzień jak wczoraj” z kaloriami całego dnia');
 ok(await t0.evaluateAll(l=>l.every(e=>getComputedStyle(e).borderTopStyle==='dashed'&&!e.closest('.card'))),'propozycje są obwiedzione przerywaną linią i stoją poza kartą z wpisami');
-const q0=await t0.nth(0).boundingBox(),q1=await t0.nth(1).boundingBox();ok(q0.y===q1.y&&Math.abs(q0.width-q1.width)<1&&q0.x>=16&&q1.x+q1.width<=374&&q1.x>q0.x+q0.width,'obie widać naraz, obok siebie, równej szerokości');
-const gora=await p.locator('#sheet .btns').boundingBox(),lista=await p.locator('#fl>.card').first().boundingBox();ok(q0.y>=gora.y+gora.height&&q0.y+q0.height<=lista.y&&q0.y+q0.height<844*.6,'stoją na górze listy, pod „Skanuj” i nad produktami, i widać je bez przewijania');
+await p.waitForFunction(()=>{const y=document.querySelector('#sheet').getBoundingClientRect().y,s=window.byl===y;window.byl=y;return s},null,{polling:100}); // arkusz jeszcze wjeżdża, na wolnej maszynie nawet po pół sekundy
+const[q0,q1,gora,lista]=await t0.evaluateAll(l=>[...l,document.querySelector('#sheet .btns'),document.querySelector('#fl>.card')].map(e=>e.getBoundingClientRect().toJSON()));
+ok(q0.y===q1.y&&Math.abs(q0.width-q1.width)<1&&q0.x>=16&&q1.x+q1.width<=374&&q1.x>q0.x+q0.width,'obie widać naraz, obok siebie, równej szerokości '+[q0,q1].map(q=>[q.x,q.y,q.width].map(n=>Math.round(n*10)/10).join(' ')).join(' | '));
+ok(q0.y>=gora.y+gora.height&&q0.y+q0.height<=lista.y&&q0.y+q0.height<844*.6,'stoją na górze listy, pod „Skanuj” i nad produktami, i widać je bez przewijania '+[gora.y+gora.height,q0.y,q0.y+q0.height,lista.y].map(n=>Math.round(n*10)/10).join(' '));
 await p.fill('#q','jaj');await p.waitForTimeout(150);const przyS=await prop.count();await p.fill('#q','');await p.waitForTimeout(150);ok(!przyS&&await prop.count()===2,'przy szukaniu znikają, po skasowaniu wracają');
 const ilP=[];for(const i of[1,2,3,0]){await wyb(i);ilP.push(await prop.count())}ok(ilP.join()==='1,0,0,2','obiad ma jedną propozycję, kolacja i przekąski żadnej');
 await shot('30-tpl');await zamk();
@@ -94,7 +96,7 @@ const mc=await p.locator('#sheet .swap .chips button').allInnerTexts();
 ok(mc.includes('Filet z indyka')&&!mc.some(c=>/pieczon|z ryżem|Nuggets/.test(c)),'surowa pierś: zamienniki surowe mięso drobiowe, bez pieczonej i gotowych dań ('+mc.join(', ')+')');
 await tap('[data-a=close]');
 // 6. pozycja spoza grup: tylko „Szukaj innego”
-await p.evaluate(k=>{const S=JSON.parse(localStorage['fit.v1']);S.days[k].items.push({id:'zz',meal:3,name:'Cukier',g:5,kcal:20,p:0,f:0,c:5});S.savedAt=Date.now()+1;localStorage['fit.v1']=JSON.stringify(S)},D(0));
+await p.evaluate(k=>{const S=JSON.parse(localStorage['fit.v1']);S.days[k].items.push({id:'zz',meal:3,name:'Cukier',g:5,kcal:20,p:0,f:0,c:5});S.savedAt+=9;localStorage['fit.v1']=JSON.stringify(S)},D(0)); // zegar tu stoi, a godzina zapisu zawsze rośnie
 await p.reload();await p.waitForTimeout(600);
 await p.locator('[data-a=editItem]',{hasText:'Cukier'}).click();await p.waitForSelector('#sheet .swap');
 ok((await p.locator('#sheet .swap .chips button').allInnerTexts()).join(',')==='Szukaj innego','produkt bez grupy (cukier): tylko „Szukaj innego”');

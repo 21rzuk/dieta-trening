@@ -2,8 +2,8 @@
    planZ(tekst) = {dni:[{name,wd,ex:[{name,raw,own,sure,alt,s,r,czas}]}],pom:[pominięte wiersze]}.
    Kolejność: czyszczenie i podział na wiersze, liczby i wzory serii, potem jeden przebieg po słowach: nazwa zbiera słowa, a wzór trafia do nazwy
    przed nim („ława 4x6”) albo po nim („cztery serie podciągania”). Czego nie ma w bibliotece, zostaje pod własną nazwą (own), a zgadnięte ma sure:false. */
-import {nz} from './util.js?v=1.60.0';
-import {HAN,N,ktore} from './nazwa-cw.js?v=1.60.0';
+import {bezSmieci,nz} from './util.js?v=1.64.0';
+import {HAN,N,ktore} from './nazwa-cw.js?v=1.64.0';
 export {ktore};
 
 const GLOWA=/^(wycisk|law[aeyck]|bench|ohp|zolnier|military|arnold|landmin|dip[yóosa]?|dipow|pomp(k|ek)|rozpiet|brama|bram[eiy]|motyl|butterf|pec|fly|wznos|wzni|unosz|unies|face|fejs|facepull|odwrotn|podciag|drazek|sciag|lat$|latpull|narciarz|pullover|przenosz|wiosl|t.?sztang|row$|przysiad|siad|squat|suwnic|wypychan|bulgar|wykrok|zakrok|prostow|wyprost|martw|deadlift|mc$|rdl|hip$|hipth|ugin|ugiec|mlotk|modlitew|pushdown|warkocz|francu|skull|allach?|alach?|plank|desk[aięe]|deske|wspiec|szrug|shrug|goblet|hack?$|hak$|good|burpe|bridge|przywodz|odwodz|brzuszk|spiec|crunch|russian|martwy|cable|leg$|chest$|lateral|curl|triceps|biceps|bic$|tric$|lydk|lydecz|kettl|swing|superman|dead$|scyzor|rower(ek|y)?$|nozyc|pajac|muscle|farmer|spacer$|przyciagan|skos$|skosn|krzyzow|klata$|hantle$|maszyn[ak]|maszynk|kaptur|rwani|zarzut|podrzut|clean|snatch|wchodz|dwoje?[ck]|czwore?[ckz]|atg$|negatyw|good|barecz|klatecz|kopni|kickback|odwod|odrzut|rack$|kolko$|kolec|skret|wejsc|pallof|nordic|mostk|mostek|glute|press$|back$|front$|thrust)/;
@@ -141,7 +141,7 @@ function wiersze(tekst){
   return komorki(t.split('\n'))}
 
 const ladna=s=>{const x=s.replace(/^[\s\-•·+:,;./)\]]+|[\s\-•·+:,;/([]+$/g,'').replace(/\s+/g,' ').trim();return x?x[0].toUpperCase()+x.slice(1):''};
-export function planZ(tekst){
+export function planZ(tekst){tekst=bezSmieci(tekst).replace(/[.;,]+[ \t]*(?=\r?\n|$)/g,''); // kropka na końcu wiersza to nie część nazwy
   const W=wiersze(tekst).map(o=>{const raw=o,h=/^\s*#+\s/.test(o),num=/^\s*(?:[-•·*>]\s*)?(?:\d{1,2}[.)](?!\d)|[A-Da-d]\d[.):]?\s)/.test(o);
     const txt=(h||DNI.some(d=>d[0].test(nz(o.trim().split(/[\s,:.(]/)[0])))&&!/\d\s*x\s*\d/.test(o)?o.replace(/\([^)]*\)/g,' '):o).replace(/^\s*#+\s*/,'').replace(/^\s*(?:[-•·*>▪◦]\s*)+(?:\[[ xX]?\]\s*)?/,'').replace(/^\s*(?:\d{1,2}[.)](?!\d)|[A-Da-d]\d(?:[.):]|\s))\s*/,'').trim();
     const T=tok(txt);let ws=false;for(let i=0;i<T.length;i++){const w=wzor(T,i);if(w&&!w.gola){ws=true;break}}

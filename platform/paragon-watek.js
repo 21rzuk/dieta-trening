@@ -20,7 +20,7 @@ async function pobierz(adres,bajty,postep){ // serwer kompresuje pliki, więc po
 async function start({pliki,maks}){
   limit(maks);const M=Object.entries(pliki.modele),z=M.reduce((a,m)=>a+m[1][1],pliki.wasm[1]);let ile=0,byl=0;
   const p=n=>{ile+=n;if(ile-byl>2e5||ile===z){byl=ile;postMessage({ile,z})}};
-  const [m,w,...dane]=await Promise.all([import(pliki.ort),pobierz(...pliki.wasm,p),...M.map(x=>pobierz(...x[1],p))]);
+  const [m,w,...dane]=await Promise.all([naCzas(import(pliki.ort)),pobierz(...pliki.wasm,p),...M.map(x=>pobierz(...x[1],p))]);
   ort=m;Object.assign(ort.env.wasm,{wasmPaths:{mjs:pliki.mjs},wasmBinary:w,numThreads:1});
   const o={executionProviders:['wasm'],enableCpuMemArena:false,enableMemPattern:false};
   sesje={};for(let i=0;i<M.length;i++){sesje[M[i][0]]=await ort.InferenceSession.create(dane[i],o);dane[i]=null}

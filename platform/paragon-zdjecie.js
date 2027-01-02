@@ -11,12 +11,13 @@ let wt=null,nr=0,cisza=0; // wt: {w: Worker, cz: czekający, gotowy, znaki, ile}
 function zamknij(e){const o=wt;wt=null;if(o){o.w.terminate();for(const c of o.cz.values())c.nie(e||new Error('zamknięty'))}}
 function pytaj(o,q,dane){return new Promise((tak,nie)=>{const id=++nr;o.cz.set(id,{tak,nie});o.w.postMessage({...q,id,dane},dane?[dane.buffer]:[])})}
 let slucha=null;
+const naCzas=ms=>{const c=new AbortController;setTimeout(()=>c.abort(),ms);return c.signal}; // sieć, która przyjęła pytanie i milczy, też się kończy
 export function przygotuj(maks=16384){ // maks: limit pamięci czytnika w stronach po 64 KB (16384 = 1 GB)
   if(wt)return wt.gotowy;
-  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.60.0',import.meta.url),{type:'module'}),cz:new Map};
+  const o=wt={w:new Worker(new URL('./paragon-watek.js?v=1.64.0',import.meta.url),{type:'module'}),cz:new Map};
   o.w.onmessage=({data:d})=>{if(d.ile!=null)return slucha&&slucha(d.ile,d.z);const c=o.cz.get(d.id);o.cz.delete(d.id);if(c)d.ok?c.tak(d):c.nie(new Error(d.blad))};
   o.w.onerror=e=>{if(wt===o)zamknij(new Error(e.message||'wątek'))};
-  o.gotowy=Promise.all([fetch(url('litery.txt')).then(r=>{if(!r.ok)throw new Error('litery '+r.status);return r.text()}),pytaj(o,{typ:'start',pliki:PLIKI,maks})])
+  o.gotowy=Promise.all([fetch(url('litery.txt'),{signal:naCzas(2e4)}).then(r=>{if(!r.ok)throw new Error('litery '+r.status);return r.text()}),pytaj(o,{typ:'start',pliki:PLIKI,maks})])
     .then(([s])=>{o.znaki=[...s.replace(/\r/g,'').replace(/\n$/,'').split('\n'),' '];return o}).catch(e=>{if(wt===o)zamknij(e);throw e});
   return o.gotowy;
 }

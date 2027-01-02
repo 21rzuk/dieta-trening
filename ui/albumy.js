@@ -1,11 +1,11 @@
 /* Treningi jako płyty: okładki w Historii, okładka z utworem po treningu i w szczegółach treningu.
    Same liczenie i tytuły są w core/plyty.js. Rysowanie (okladki.js) wczytuje się przy pierwszej okładce, a muzyka (tasma.js i bit11.mp3)
    dopiero po „Graj”, więc start aplikacji na nic z tego nie czeka. Dźwięk nigdy nie rusza sam. */
-import {naReke} from '../core/rece.js?v=1.60.0';
-import {S,wsorted} from '../core/state.js?v=1.60.0';
-import {dlabel,dshort,num,pl} from '../core/util.js?v=1.60.0';
-import {cdist} from '../core/trening.js?v=1.60.0';
-import {albums,setTxt} from '../core/plyty.js?v=1.60.0';
+import {naReke} from '../core/rece.js?v=1.64.0';
+import {S,wsorted} from '../core/state.js?v=1.64.0';
+import {dlabel,dshort,num,pl} from '../core/util.js?v=1.64.0';
+import {cdist} from '../core/trening.js?v=1.64.0';
+import {albums,setTxt} from '../core/plyty.js?v=1.64.0';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
 
@@ -20,7 +20,7 @@ export const albumOf=(id,bez)=>{if(!bez)count();return A[id]||null};
 
 /* ---------- okładki ---------- */
 let draw=null,loading=null;const done=new Map;
-const load=()=>loading??=import('./okladki.js?v=1.60.0').then(async m=>{await m.ready();draw=m.cover}).catch(()=>{loading=null}); // bez sieci i bez pamięci: zostaje czarny kwadrat z tytułem
+const load=()=>loading??=import('./okladki.js?v=1.64.0').then(async m=>{await m.ready();draw=m.cover}).catch(()=>{loading=null}); // bez sieci i bez pamięci: zostaje czarny kwadrat z tytułem
 const px=el=>Math.round(el.clientWidth*Math.min(devicePixelRatio||1,3));
 function put(el){const a=A[el.dataset.cv];if(!a||!el.clientWidth)return;const n=px(el),k=[a.id,a.nr,a.title,a.reps,a.kg,a.rec,n].join('|');
   let c=done.get(k);if(!c||c.isConnected&&c.parentNode!==el){c=document.createElement('canvas');draw(c,a,n);done.set(k,c);if(done.size>12)done.delete(done.keys().next().value)}
@@ -53,7 +53,7 @@ function silence(){ // 50 ms ciszy: play() w chwili dotknięcia odblokowuje dźw
   return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
 let quiet;
 async function song(a){const k=a.id+'|'+a.reps+'|'+a.kg+'|'+a.sets;if(mem.has(k))return mem.get(k);
-  const T=await import('./tasma.js?v=1.60.0');
+  const T=await import('./tasma.js?v=1.64.0');
   bit??=(async()=>{const q=await fetch('bit11.mp3?v=1');if(!q.ok)throw new Error('bit '+q.status);return T.loadBit(new File([await q.blob()],'bit11.mp3'))})();
   let b;try{b=await bit}catch(e){bit=null;throw e}
   const x=await T.flip(b,a);x.url=URL.createObjectURL(x.blob);mem.set(k,x);
@@ -74,7 +74,8 @@ export async function play(id,toast){
   try{const x=await song(a);if(my!==tok)return;au.onended=stop;au.src=x.url;
     const c=document.querySelector(`.lp [data-cv="${CSS.escape(id)}"] canvas`);
     if(navigator.mediaSession&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:a.title,artist:'Szlif',album:'Płyta '+a.nr,...(c?{artwork:[{src:c.toDataURL('image/jpeg',.85),sizes:c.width+'x'+c.width,type:'image/jpeg'}]}:{})});media('play',()=>au.play());media('pause',()=>au.pause())}
-    await au.play();if(my!==tok)return;btn(STOP,'Zatrzymaj');step(x)}
+    await au.play().catch(async e=>{if(e.name==='NotSupportedError')await new Promise(r=>setTimeout(r,400));if(my!==tok||e.name!=='NotSupportedError')throw e;au.load();return au.play()}); // zaraz po chwili ciszy silnik Safari co trzeci raz odmawia (22 z 69 prób), a ten sam utwór wczytany jeszcze raz gra (1 odmowa na 28)
+    if(my!==tok)return;btn(STOP,'Zatrzymaj');step(x)}
   catch(e){if(my!==tok)return;stop();toast(e instanceof TypeError||/^bit /.test(e.message)?'Pierwsze odtworzenie potrzebuje internetu':'Dźwięk nie ruszył. Dotknij Graj jeszcze raz.')}}
 function step(x){const t=au.currentTime,i=$('.lp .gp');if(i)i.style.width=Math.min(100,t/x.sec*100)+'%';
   let ev=null;for(const e of x.events)if(e.t<=t+.03)ev=e;const k=ev?ev.track+'-'+ev.set:'';

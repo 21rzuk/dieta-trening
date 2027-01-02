@@ -8,6 +8,7 @@ module.exports=function osoby(now){
   // [nazwa, gramy, kcal, białko, tłuszcz, węglowodany na 100 g]
   const P={skyr:['Skyr naturalny',150,64,12,0,4],banan:['Banan',120,89,1.1,.3,23],migdaly:['Migdały',30,579,21,50,22],kurczak:['Pierś z kurczaka surowa',150,110,23,1.5,0],
     ryz:['Ryż biały suchy',80,360,7,.6,79],brokul:['Brokuł',150,34,2.8,.4,7],twarog:['Twaróg półtłusty',200,133,18,4.7,3.7],jajko:['Jajko',56,143,12.5,9.7,.7],
+    chleb:['Chleb żytni razowy',70,230,6,1.5,46],ser:['Ser gouda',40,356,25,27,2],pizza:['Mrożona pizza margherita',330,240,9,8,32],
     dlugi:['Jogurt pitny proteinowy o smaku wanilii z dodatkiem kolagenu i witaminy D bez cukru',330,71,8.5,0,9]};
   const item=(k,meal)=>{const[name,g,kcal,p,f,c]=P[k],m=g/100;return{id:uid('i'),meal,name,g,kcal:kcal*m,p:p*m,f:f*m,c:c*m}};
   const jedzenie=(ile,extra=[])=>{const days={};for(let n=-ile;n<0;n++)days[D(n)]={id:D(n),u:1,weight:+(82-(ile+n)*.05).toFixed(1),
@@ -53,8 +54,15 @@ module.exports=function osoby(now){
     {id:'multisport',tylko:'ekrany',opis:'W notatce „Ślady” ma tylko otwarcia aplikacji MultiSport: wczorajsze i sprzed pół godziny',ekran:[375,667],iphone:304,tryb:'dark',start:[['?dkSel k=tel','slady'],['?dkSel k=tel','slady','sladNie','sladZap']],zostan:/^Arkusz: Dzień z telefonu/,
       schowek:{slady:'Ślady\n'+[-1,0].map(n=>D(n).split('-').reverse().join('.')+(n?', 18:10':', '+String(new Date(now-18e5).getHours()).padStart(2,'0')+':'+String(new Date(now-18e5).getMinutes()).padStart(2,'0'))+' MultiSport').join('\n')},
       stan:{settings:{...cel,slad:{r:{},ok:[],h:{}}},days:jedzenie(5),routines:plany(),workouts:{...Object.fromEntries(Object.entries(treningi(4)).filter(([,w])=>w.date!==D(-1))),...basen(3)}}},
+    {id:'mrozonka',tylko:'ekrany',opis:'Mrożona pizza na obiad, dwa zwykłe śniadania do wyboru, za mało białka i telefon bez internetu',ekran:[390,844],iphone:336,tryb:'dark',siec:false,
+      start:[['editItem','piecOn'],['editItem','piecI'],['editItem','piecI','piecIz'],['?dkSel k=zak','zak','zkBialko'],['add',['#q','śniadanie jak zwykle'],'zdZw'],['add',['#q','opakowanie fety'],'zdIl'],['add','skan',['#code','59000010'],'codeGo','kodZn']],zostan:/^Arkusz: (Nie znam tego kodu|Minutnik)/,
+      stan:{settings:{kcal:1900,p:160,f:60,c:190,promo:0},days:{...Object.fromEntries(Object.entries(jedzenie(20)).map(([k,d],i)=>[k,i%2?{...d,items:[item('chleb',0),item('ser',0),...d.items.filter(x=>x.meal)]}:d])),[D(0)]:{id:D(0),u:1,items:[item('pizza',1)]}}}},
+    {id:'po-swietach',tylko:'ekrany',opis:'Drugi dzień świąt rano, a Wigilii i pierwszego dnia nie ma w dzienniku',ekran:[375,667],iphone:304,tryb:'light',now:+new Date(new Date(now).getFullYear(),11,26,10),start:[[],['stPom'],['stol']],zostan:/^Dieta$/,
+      stan:{settings:{...cel,promo:0},days:jedzenie(10)}},
+    {id:'dyktuje',tylko:'ekrany',opis:'Mówi trening skrótami i wkleja notatki podyktowane w ciągu dnia',ekran:[390,844],iphone:336,tryb:'light',start:[['tab t=trening','tzMow',['#tzq','przysiad 120 5, ława 8 8 7, wyciskanie hantli 3x10 20'],'tzP'],['tab t=trening','tzMow','kuchW'],['add','kuchW']],zostan:/^Arkusz: Powiedz trening/,
+      stan:{settings:{...cel,promo:0,kuch:''},days:jedzenie(5),routines:plany(),workouts:treningi(3)}},
     {id:'link-z-posilkiem',tylko:'ekrany',opis:'Pierwszy raz w aplikacji, w Safari, z linku od znajomego',ekran:[390,844],iphone:336,tryb:'light',nowa:1,safari:1,stan:null,sciezka:'#p=1AGuIWzEsMSxbIkRvbW93ZSBsZWN6byIsMzUwLDMxMCwxNCwxOCwyMl0sWyJSecW8IGJpYcWCeSBzdWNoeSIsODAsMjg4LDUuNiwwLjUsNjMuMl1dz'},
     {id:'link-z-planem',tylko:'ekrany',opis:'Ma swoje plany i dostaje link z planem kolegi',ekran:[375,667],iphone:304,tryb:'dark',stan:{settings:{promo:0},routines:plany(),workouts:treningi(2)},sciezka:'#p=1AShvizbQiVZyP7y5KFEhP0UhOz8nNT1TScdIJ9pAx1hHyUzX0EApVidayTexuKoyL1GhXKEoP71UoTgxJ1MJpAAkHRsLAAz'},
-  ].map(o=>({...o,now:+now}));
+  ].map(o=>({now:+now,...o}));
 };
 module.exports.iso=iso;

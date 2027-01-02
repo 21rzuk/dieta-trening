@@ -23,12 +23,14 @@ Przy otwarciu idzie tylko to, co widać na Diecie i w Treningu, około 775 KB ko
 Zasady dla nowego kodu:
 
 - Rzecz używana rzadko nie trafia do importów na górze `ui/app.js`. Dostaje swój plik i `potem(plik, wez)`: pierwsze wywołanie wczytuje, następne oddają to samo. Gdy się nie uda, aplikacja mówi o tym i próbuje przy następnym stuknięciu.
+- Dopóki `sw.js` nie ma wszystkich plików (pierwsze otwarcie), `potem` najpierw pobiera część razem z plikami, których ona potrzebuje (`calosc`), a dopiero potem ją wczytuje. Gdy import urwie się na takim pliku, Safari pamięta porażkę do zamknięcia Szlifu i więcej o niego nie pyta: „Dodaj” nie działało wtedy wcale, a „Spróbuj ponownie” nic nie dawało (Chrome pyta jeszcze raz). Pierwsze „Dodaj” trwa tyle samo co z samym importem, 2,6 s przy 200 KB/s i 150 ms opóźnienia. Część, bez której aplikacja się obejdzie (rysunek w „Zjedz palcem”), tego nie potrzebuje.
+- Duża baza produktów dochodzi w dowolnej chwili i przerysowuje listę w „Dodaj”. Nie może przy tym zniknąć pole, w którym ktoś właśnie pisze, dlatego `loadDB` omija listę z otwartym polem na kalorie z menu (`#kin`).
 - Każda taka część eksportuje `VER` (zmienia go `tools/wersja.js`), a jej plik stoi w `MODS` w `sw.js`.
 - Pole do pisania musi dostać `focus()` w tym samym stuknięciu, bo inaczej iPhone nie wysunie klawiatury. Dlatego arkusz otwiera się od razu, a na rozumienie czeka dopiero wynik.
 - Część z własnymi arkuszami i przyciskami eksportuje `init` i `akcje`: `dajU` w `ui/app.js` daje jej to, czego używa (`sheet`, `toast`, `render`…), i dopisuje akcje do `A`. Nie importuje `ui/app.js`, bo gdyby na serwerze leżała już nowsza wersja, uruchomiłaby drugą aplikację w tej samej stronie.
 - `ROZ` mówi, czy rozumienie zdań już jest. Kto woła je poza arkuszem „Dodaj”, sprawdza `ROZ` albo czeka na `rozum()`.
 
-Pilnuje tego `tests/start.js`: najwyżej 800 KB kodu przy otwarciu, żadnej rzadkiej części bez stuknięcia, pierwsze użycie każdej części bez internetu i komunikat, gdy części nie da się wczytać.
+Pilnuje tego `tests/start.js`: najwyżej 800 KB kodu przy otwarciu, żadnej rzadkiej części bez stuknięcia, pierwsze użycie każdej części bez internetu, komunikat, gdy części nie da się wczytać, „Spróbuj ponownie” po urwanym pliku i baza, która dochodzi w trakcie pisania.
 
 Zmierzone na telefonie spowolnionym 4 razy, z rokiem wpisów (1.51.1, potem ta wersja): otwarcie 0,95 i 0,63 s, przy serwerze odpowiadającym po 5 sekundach 3,4 i 0,6 s, pierwsze „Dodaj” 0,25 i 0,09 s, mikrofon 0,22 i 0,10 s.
 
@@ -38,7 +40,7 @@ Nowa osoba nie ma w telefonie nic, więc wszystko idzie z sieci. Dawniej ekran b
 
 - `index.html` sam rysuje napis powitania (klasa `wst` na `#sheet`). Przyciski zajmują swoje miejsce, ale widać je dopiero, gdy `A.ob` w `ui/app.js` narysuje ten sam ekran naprawdę, więc nie da się stuknąć w coś, co jeszcze nie działa. Kto zmienia powitanie w `A.ob`, zmienia je też tutaj.
 - Gdy telefon nie zna jeszcze żadnej wersji (`by` puste), `index.html` prosi od razu o wszystkie części startu (`modulepreload`). Nowy import przy starcie trzeba dopisać do tej listy, test powie, którego brakuje. Kto już ma Szlif, tej listy nie używa.
-- Po 6 s bez kodu pod napisem pojawia się „Internet jest słaby, jeszcze chwila”.
+- Po 6 s bez kodu pod napisem pojawia się „Internet jest słaby, jeszcze chwila”, a u osoby, która powitania nie widzi (link „Podaj”, wpisy w telefonie), to samo zdanie staje na środku pustego ekranu (`#v:empty`).
 - Jeden urwany plik, na przykład gdy telefon przechodzi z Wi-Fi na LTE, kładzie cały start, a przeglądarka sama go nie ponawia. Do 1.57.0 zostawał wtedy pusty ekran, aż ktoś odświeżył stronę. Teraz `index.html` czeka, aż serwer odpowie, pobiera wszystkie części jeszcze raz (`fetch` z `cache: 'reload'`, co doszło w całości, o to już nie prosi) i dopiero wtedy wczytuje stronę od nowa, najwyżej 6 razy (`sessionStorage.szPon`). Samo wczytanie strony od nowa w Safari nic nie daje: przeglądarka pamięta porażkę pliku i więcej o niego nie pyta. Tak było w 1.58.0 i 1.59.0, wyszło w symulatorze iPhone'a. Dotyczy to też telefonu, który ma już tę samą wersję, a stracił jej kopię w pamięci. Przy aktualizacji dalej otwiera się poprzednia wersja.
 - Kto ma tu wpisy albo przyszedł z linkiem „Podaj”, powitania nie widzi. Gdy pamięć strony zniknęła, a wpisy wróciły z bazy telefonu, powitanie samo schodzi.
 
@@ -66,6 +68,8 @@ Strona i kod idą zawsze z pamięci telefonu, bez pytania serwera. Nowa wersja d
 1. Przeglądarka pobiera nowy `sw.js`, a on komplet plików. Gdy czegoś brakuje, zostaje poprzednia wersja i następna próba.
 2. Aplikacja sprawdza numer po otwarciu i po powrocie na ekran (`upCheck` w `ui/app.js`).
 3. Gdy nikt jeszcze niczego nie dotknął, strona odświeża się sama. W trakcie treningu, pisania albo z otwartym arkuszem czeka, a na dole jest „Odśwież”.
+
+Odświeża się dopiero, gdy nowy `sw.js` zajął miejsce poprzedniego (`upGet`, czeka na to najwyżej 5 sekund). Strona wczytana dokładnie w chwili tej zamiany potrafi w Chrome czekać na odpowiedź bez końca, bo pytanie trafia do service workera, który właśnie znika. Zmierzone na dwudziestu aktualizacjach naraz: do 1.61.1 utknęły 3 z 80, od 1.61.2 żadna z 240, a odświeżenie przychodzi 0,3 s później. Pilnuje tego `tests/aktualizacja.js`.
 
 Po wydaniu wersji pierwsze otwarcie pokazuje więc przez chwilę poprzednią.
 

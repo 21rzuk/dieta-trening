@@ -1,15 +1,15 @@
 /* Zakładka Trening poza trwającym treningiem: najbliższy trening na plakacie (sztanga z krążkami na dziś, cele, Start),
    progres od głównych bojów i historia jako zwykła lista. Tylko rysowanie: akcje są w ui/app.js, liczenie w core/trening.js.
    Plan w pasku na dole: stuknięcie pokazuje go na plakacie (akcja trSel), a bez stuknięcia wybiera go domyslny(). */
-import {S,wsorted} from '../core/state.js?v=1.60.0';
-import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.60.0';
-import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,jp,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.60.0';
-import {label,prosto,setTxt} from '../core/plyty.js?v=1.60.0';
-import {albumOf,count} from './albumy.js?v=1.60.0';
-import {pas} from './pas.js?v=1.60.0';
-import {para} from '../core/superseria.js?v=1.60.0';
-import {ileNie} from '../core/niezrobione.js?v=1.60.0';
-import {klocek} from './klocki.js?v=1.60.0';
+import {S,wsorted} from '../core/state.js?v=1.64.0';
+import {dlabel,dshort,e1,monday,num,nz,pd,pl,r,same,today} from '../core/util.js?v=1.64.0';
+import {BAR,BWX,MAIN,NOBAR,PACKO,PACKS,PLATES,cel,WD,WDG,WDL,cHabit,cardios,cdist,domyslny,doneWk,goalTxt,jp,kg,missed,nextT,packD,plan12,plany,wkP,range,routineEx,tgs,tgso} from '../core/trening.js?v=1.64.0';
+import {label,prosto,setTxt} from '../core/plyty.js?v=1.64.0';
+import {albumOf,count} from './albumy.js?v=1.64.0';
+import {pas} from './pas.js?v=1.64.0';
+import {para} from '../core/superseria.js?v=1.64.0';
+import {ileNie} from '../core/niezrobione.js?v=1.64.0';
+import {klocek} from './klocki.js?v=1.64.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>String(s).replace(/ /g,'\u00a0');
 // nazwa planu dużymi literami: po ukośniku i plusie wolno zejść do nowej linii, a od długości najdłuższego słowa zależy wielkość liter
 export const lam=s=>esc(s).replace(/[\/+]/g,'$&<wbr>'),slowo=s=>Math.max(...String(s).split(/[\s\/+-]+/).map(x=>x.length));
@@ -59,7 +59,7 @@ const pulpit=(x,sel,min,dni,mow,zw)=>`<div class="dk${zw?' zw':''}">`+(zw?'':x?`
 export function gora(sel,min,gear,on,cicho,mow='',zap,zw){ // czarny pas: tytuł, plakat wybranego treningu i pulpit z paskiem planów; zw: plan, którego pasek jest zwinięty
   const rs=plany(),now=new Date().getDay(),ms=new Set(missed().map(x=>x.id)),ch=cHabit(),cd=cardios(),ct=cd.some(w=>w.date===today());
   const sam=sel==='cardio'?!cd.length:!rs.some(x=>x.id===sel);if(sam)sel=domyslny(rs);const zwi=!!sel&&zw===sel; // zwinięty: żaden dzień nie jest już biały (aria-expanded mówi, który stoi na plakacie), a „Start” zostaje jako mały przycisk na końcu rzędu dni
-  const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id&&!zwi}"${sel===id?` aria-expanded="${!zwi}"`:''} class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${esc(n)}${done?'<span class="vh">, zrobiony w tym tygodniu</span>':miss?'<span class="vh">, do nadrobienia</span>':''}</button>`;
+  const tab=(id,d,n,done,miss)=>`<button data-a="trSel" data-id="${esc(id)}" aria-pressed="${sel===id&&!zwi}"${sel===id?` aria-expanded="${!zwi}"`:''} class="${miss?'ms':''}"><small>${d}${done?OK:''}</small>${(n+'').length>16?`<span class="dl">${esc(n)}</span>`:esc(n)}${done?'<span class="vh">, zrobiony w tym tygodniu</span>':miss?'<span class="vh">, do nadrobienia</span>':''}</button>`;
   const T=rs.map(x=>({w:wkP(x),h:tab(x.id,x.d===now?'Dziś':x.d!=null?WD[x.d]:'Plan',x.name,doneWk(x.name),ms.has(x.id))}));
   if(cd.length)T.push( /* basen ma jedno miejsce: przed pierwszym wpisem odnośnik niżej, potem zakładkę */{w:ch?(ch.d+6)%7+.5:9.5,h:tab('cardio',ch?ch.d===now?'Dziś':WD[ch.d]:'Cardio',ch?ch.name:'Basen',ch?doneC():ct,false)});
   const x=rs.find(x=>x.id===sel);

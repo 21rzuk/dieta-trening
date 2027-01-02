@@ -15,7 +15,7 @@ Od 1.18.0 (decyzje działu żywieniowego z 20 grudnia 2026):
 - Dieta pokazuje kalorie jako pasmo, a nie jedną liczbę: cel ± 5%, co najmniej ± 100 kcal (`bandOf`), dół nie niżej niż podłoga redukcji. W kole: ile brakuje do pasma („kcal do celu”), „W celu” albo ile ponad pasmo. Białko przy celu ze wzoru to widełki 1,6 do 2,0 g na kg (`settings.pr`), przy własnym celu „co najmniej”; tłuszcz i węglowodany małym drukiem. Cel ze wzoru zapisuje `settings.band` i `settings.pr`; własny cel z Ustawień je kasuje.
 - Ciąża i karmienie piersią: jedno pytanie w „Policz ze wzoru” (tylko gdy płeć do wzoru to nie „mężczyzna”), `prof.preg` 1 albo 2. Wtedy aplikacja nie proponuje celu kalorii i radzi ustalić go z lekarzem lub położną. W ciąży (1) silnik progresu nie dokłada sam ciężaru (powód `ciaza`), powtórzenia rosną jak zwykle.
 - Własny cel w Ustawieniach: poniżej 800 kcal odmowa, poniżej 1200 zapis z ostrzeżeniem, a przy BMI poniżej 18,5 (pełny profil i waga) nie niżej niż zapotrzebowanie zaokrąglone jak w propozycji. Puste pola dalej znaczą „bez celu”.
-- Przegląd co 4 tygodnie (`review` w `core/cele.js`, przeniesiony 1:1 z narzędzia działu): tylko dla celu ze wzoru, pierwszy po 7 + 28 dniach od zapisania celu (`prof.at`). Okno 28 dni; tydzień z wodą (odchylenie ponad 0,7 kg) to „sprawdzimy za 4 tygodnie”; bez pełnego dziennika (24 z 28 dni z co najmniej 70% celu, niezależnie od liczby wpisów) tylko trend wagi. Z pełnym dziennikiem karta w Postępie proponuje nowy cel (zmiana najwyżej o 200 kcal na raz): „Przyjmij” zapisuje mnożnik `prof.k` i nowy cel, „Poczekaj 4 tygodnie” (albo „OK”) ustawia `prof.next`.
+- Przegląd co 4 tygodnie (`review` w `core/cele.js`, przeniesiony 1:1 z narzędzia działu): tylko dla celu ze wzoru, pierwszy po 7 + 28 dniach od zapisania celu (`prof.at`). Okno 28 dni; tydzień z wodą (odchylenie ponad 0,7 kg) to „sprawdzimy za 4 tygodnie”; bez pełnego dziennika (24 z 28 dni z co najmniej 70% celu, niezależnie od liczby wpisów) tylko trend wagi. Z pełnym dziennikiem karta w Postępie proponuje nowy cel (zmiana najwyżej o 200 kcal na raz): „Przyjmij” zapisuje mnożnik `prof.k` i nowy cel, „Za 4 tygodnie” (albo „OK”) ustawia `prof.next`.
 
 Wzór jest w `core/cele.js` i pochodzi od działu żywieniowego (wersja 2 z 20 grudnia 2026): Mifflin-St Jeor (płeć zmienia tylko stałą: +5, −161, średnia −78) razy ruch poza treningiem (1,50 do 1,95) plus 0,02 za każdy trening w tygodniu (najwyżej 6). Redukcja to 0,5% masy na tydzień (0,25% przy BMI poniżej 20 i od 65 lat), masa 0,25%, deficyt najwyżej 25%, nadwyżka 15%, a cel redukcji nigdy poniżej max(BMR, 1200 kcal). Białko 1,6 do 2,0 g na kg masy odniesienia (nie więcej niż przy BMI 25), w polu środek widełek; tłuszcz 30% kalorii, węglowodany reszta. Poniżej 18 lat (rok urodzenia daje wiek z dokładnością do roku, więc liczy się ostrożniej) aplikacja nie proponuje celu, a przy BMI poniżej 18,5 zamienia redukcję na utrzymanie. `tests/cele.js` porównuje wyniki z 16 osobami przykładowymi działu. Przy celu poniżej 1200 kcal aplikacja zapisuje go, ale radzi ustalić dietę z lekarzem albo dietetykiem; poniżej 800 kcal go nie zapisuje.
 
@@ -70,10 +70,30 @@ iPhone trzyma Szlif w pamięci godzinami, więc po odblokowaniu telefonu wraca t
 
 - Następnego dnia albo po godzinie ekran wraca na dziś, choćby został otwarty inny dzień, a posiłek na pulpicie wybiera znowu Szlif (`naDzis` w `ui/app.js`). Wcześniej poranne „+ Śniadanie” wpisywało się do dnia zostawionego wieczorem. Krótsza przerwa niczego nie zmienia, a zwinięty pasek zostaje zwinięty.
 - Otwarty arkusz zostaje przy dniu, w którym go otwarto: „Usuń”, „Zapisz” i „Przenieś do” szukają rzeczy na liście tego dnia, a niezapisane zdanie trafia do kolacji, przy której powstało. Nagłówek pod spodem mówi już „Wczoraj”, a po zamknięciu arkusza ekran jest na dziś. Kto dopisuje arkusz działający na rzeczach z listy, nie zmienia `cur`, gdy ten arkusz jest otwarty.
-- „Dodaj” bez wpisanego tekstu i waga po nocy się zamykają: rano ktoś chce wpisać śniadanie i dzisiejszą wagę.
+- „Dodaj” bez wpisanego tekstu albo z jednym czy dwoma słowami do szukania i waga po nocy się zamykają: rano ktoś chce wpisać śniadanie i dzisiejszą wagę. Zdanie i to, co powiedziano do mikrofonu, zostaje (`haslo` w `ui/app.js`).
 - „Cofnij” w komunikacie pamięta swój dzień (`d.id`), a nie ten, który akurat widać.
+- Do 4 rano trwa jeszcze miniony dzień (`trwaD` w `core/state.js`): Szlif otwiera się na nim, z nagłówkiem „Wczoraj” i datą, a nowy jest pod „Dziś”. Kto przed snem wpisuje cały dzień albo je po północy, ma na myśli dzień, który się kończy. Wcześniej o 0:30 zdanie „na śniadanie owsianka, na obiad schabowy, na kolację pizza” trafiało w całości do dnia, który dopiero się zaczął, a po nocnej kolacji duży przycisk do wieczora mówił „+ Przekąska”.
+  - Od razu na nowym otwiera się wtedy, gdy ktoś po północy już coś w nim wpisał albo nie ma żadnych dawniejszych wpisów. Kopia na jutro zrobiona wieczorem nowego dnia nie zaczyna.
+  - O trzeciej także wtedy, gdy w minionym dniu stoi kolacja, a po północy nic do niego nie doszło. Tak wpisuje śniadanie ktoś, kto wstał o 3:30 do pracy, i ma codziennie trafiać w swój nowy dzień.
+  - W zdaniu „dziś” znaczy po północy ten sam miniony dzień, chyba że obok pada „wczoraj” („wczoraj pizza, a dziś owsianka”). „Wczoraj” i dni tygodnia liczą się z kalendarza.
+  - Trening powiedziany po powrocie i basen też idą do minionego dnia. Trening prowadzony w Szlifie zostaje przy dacie, z którą się zaczął, a powiedziana potem poprawka trafia do niego.
+  - Waga zapisuje się w nocy na nowy dzień, żeby nie zamienić tej z minionego ranka (`wDz`).
 
 Test: `tests/na-dzis.js`.
+
+### Gdy iPhone zamknie Szlif w tle
+
+Gdy brakuje pamięci (często wystarczy zrobić zdjęcie aparatem), iPhone zamyka stronę i nikogo nie uprzedza. Wpisy są zapisane od razu, ale do 1.61.0 ginęło to, co ktoś właśnie pisał. Teraz `fit.szkic` w pamięci telefonu idzie za tym, co stoi w arkuszu: najwyżej pół sekundy po literze, przy wyjściu w tło i przy otwarciu aparatu (`szkicZ` w `ui/app.js`). Otwarty od nowa Szlif pokazuje ten sam arkusz z tym samym tekstem (`szkicW`), bez pytania i bez komunikatu.
+
+- Wraca: zdanie w „Dodaj” i z mikrofonu, trening zdaniem (z notatek także następne w kolejce), plan z tekstu, własny produkt razem z kodem kreskowym, notatka przy ćwiczeniu, „Popraw serie” i sprawdzany paragon. Zamknięty paragon czeka jak dotąd pod „Wróć do sprawdzania”.
+- Nie wraca: co zapisane albo zamknięte krzyżykiem, szkic starszy niż doba, wczorajsze szukanie i pojedyncze liczby (gramy, waga).
+- Zdanie należy do posiłku i dnia, przy którym powstało, tak samo jak w arkuszu, którego telefon nie zamknął.
+- Samo wyjście w tło nie wystarcza: iPhone mówi o nim stronie dopiero po około dwóch sekundach (zmierzone w symulatorze), a Szlif wyrzucony z listy aplikacji nie dowiaduje się wcale.
+- Zapisanie i zamknięcie arkusza kasuje szkic od razu, żeby posiłek nie wrócił do dodania drugi raz.
+- Przed odtworzeniem szkic znika i wraca dopiero po następnej literze albo wyjściu w tło (`szO`), żeby tekst, który zawiesiłby stronę, nie wracał w kółko.
+- Szkicu nie ma w kopii, a „Usuń wszystkie dane” go kasuje.
+
+Test: `tests/szkic.js`.
 
 ## Posiłek jak ostatnio
 
@@ -86,6 +106,24 @@ Rzecz do innego posiłku: w tym samym arkuszu „Przenieś do” (`przen` w `ui/
 Szukanie w bazie online po odmowie serwera (429 albo 5xx) ponawia się samo dwa razy co 2 s, potem na pierwszym miejscu stoi „Skanuj kod”. Rusza nadal tylko po stuknięciu.
 
 Podmiana składnika: arkusz porcji pozycji z dziennika pokazuje „Zamień na, te same N g”, czyli do sześciu produktów z tej samej grupy (orzechy, owoce, nabiał, pieczywo, kasze, mięso i inne): najpierw to, co zwykle trafia do tego posiłku, potem ulubione i `BASE`. Stuknięcie podmienia nazwę i makro, a gramy i miejsce na liście zostają, „Cofnij” przywraca poprzedni produkt. „Szukaj innego” otwiera wyszukiwarkę, a wybrany tam produkt też zastępuje pozycję z tymi samymi gramami. Grupy są w `GRP` (wzorce na nazwie bez polskich znaków, wygrywa słowo stojące w nazwie najwcześniej), `MIX` łapie gotowe dania, nawet gdy nazwa zaczyna się od mięsa (kurczak z ryżem), a `stt` pilnuje stanu: suchy ryż zamienia się tylko na suche kasze i makaron, ugotowane na ugotowane, wędzone, z puszki i kiszone na takie same, a surowe mięso na surowe albo nieopisane. Po zmianie wzorców `node tools/grp_check.js` wypisuje grupę i stan każdego produktu z `BASE`.
+
+## Notatka wklejona w pole
+
+Ten sam posiłek ma dać ten sam wynik bez względu na to, jak ktoś go zapisał. Pilnuje tego `tests/pisownia.js`.
+
+- `bezSmieci` i `czyste` w `core/util.js`: twarda spacja ze strony, znak bez szerokości, „ą” złożone z dwóch znaków (tak kopiuje Mac), obrazek przy słowach i same wielkie litery. Kropkę na końcu zdejmuje `rawQ` w `ui/app.js`, inaczej „serdelki.” nic nie znajdowały.
+- `bezNumerow`: „1. ”, „2. ”, „3) ” po kolei to numery wierszy, a nie ilości („1) 2 jajka” dawało półtora jajka).
+- Tekst z końcem wiersza wklejony w jednowierszowe „Dodaj” otwiera duże pole „Powiedz, co było”. Samo pole sklejało wiersze i „jajka 3⏎chleb 2 kromki” dawało dwa jajka i trzy kromki. W „Zamień” i przy paragonie wklejanie zostaje zwykłe.
+- Data (`core/data.js`): „28.12”, „28.12.2026”, „2026-12-28”, „28 grudnia”, także z dniem tygodnia obok, mówi, do którego dnia idzie posiłek. „12.10 obiad” to godzina, „1/12 pizzy” to ułamek, „1.05 l” to miara. Data bez roku to najbliższy taki dzień, najwyżej dwa tygodnie naprzód.
+- Godzina: gdy w notatce są co najmniej dwie i nie ma nazw posiłków, śniadanie to pierwsza rzecz od 5:30, która nie jest samą kawą, obiad i kolacja to rzeczy najbliżej zwykłej pory (13:00–16:30 i 19:00–20:00), ale nie samo jabłko, gdy jest coś więcej, a reszta to przekąski (`poGodzinach` w `core/notka.js`). Jedna godzina niczego nie zmienia.
+- „Spaliłam na rowerze 400 kcal” i „rower 400 kcal” obok jedzenia to kalorie, których się nie zjadło. „Po treningu 500 kcal” i „na siłowni 250 kcal baton” to jedzenie.
+- Skróty z jadłospisów (`skroty` w `core/notka.js`): „2 łyż. oliwy”, „3 szt. jajek”, „1 por. zupy”, „0,5 szkl. ryżu”, „chleb żyt.”. Wcześniej kropka urywała miarę: dwie łyżki oliwy miały 88 kcal zamiast 248, a „por.” dodawał pora. Rozwija je też szukanie jednej rzeczy (`rawQ`), a kropka, która kończy zdanie, dalej je kończy („ryż 100 g. Kurczak 150 g”).
+- „Ś:”, „O:”, „K:” i „Posiłek 1”, „Posiłek 2”, „Posiłek 3” to nazwy posiłków (`poLiterach`), „Rano”, „Południe” i „Wieczór” też. Dwa ponumerowane posiłki tracą tylko numer, bo nie wiadomo, które to z trzech.
+- Kropki prowadzące („owsianka......60 g”), nawias z kaloriami („schabowy (700 kcal)”) i kreska przed nimi („zupa krem - 300 kcal”) czytają się jak zwykły zapis. Kreska nie zostaje w nazwie.
+- „1 1/2 szklanki”, „1½ szklanki” i „2 i 1/2 kromki” to jedna liczba (`polt`). „Jajka 2 i 1/2 bułki” to dalej dwie rzeczy.
+- Słowa bez ogonków zakończone jak czasownik („zjadlem”) mijają się w ciszy tylko wtedy, gdy to znany czasownik: „karmelem” i „kisielem” to jedzenie i nie mogą zniknąć.
+
+Każda nowa reguła w tym miejscu potrafi zgubić zdanie, które stoi tuż obok („po treningu 500 kcal”). Zanim wejdzie, puść `node tests/tester/zdania.js /stara /nowa lista.txt --wszystko` na setce zdań napisanych obok reguły, a nie tylko na zdaniach, które ma poprawić.
 
 ## Sztuki
 
@@ -115,7 +153,7 @@ Pusty posiłek ma na górze listy „Dodaj” dwie propozycje obok siebie (`ui/k
 
 „Z lodówki” (`core/lodowka.js`) układa z kupionych rzeczy najbliższy posiłek dnia: druga z dwóch propozycji, jedno stuknięcie wpisuje całość, gramy poprawia się potem palcem na liście. Są najwyżej dwie propozycje, a gdy posiłek ma „Jak wczoraj”, jedna. Każda rzecz ma rolę i porcję najmniejszą, zwykłą i największą (`POR`; własna porcja z ostatniego razu wygrywa), zestawy są w `WZORY`, a gramy dobiera `dobierz` tak, żeby zbliżyć dzień do pasma kalorii i widełek białka, nigdy nie wychodząc ponad pasmo. Bez celu kalorii są same zwykłe porcje i nie ma propozycji przekąski. Zakupy z paragonu nie mają ilości, więc świeże mięso, ryba i gotowe danie przestają być proponowane po dwóch wpisach od zakupu. Rzeczy z listy zakupów mają ilość (`q`, w gramach, tylko do liczenia), więc znikają, gdy się skończą. W ciąży odpadają rzeczy, których się wtedy unika (`CIAZA`).
 
-Lista zakupów (`core/zakupy.js`, `S.lista`) powstaje jednym stuknięciem z 28 dni dziennika (od 4 dni wpisów, nowsze ważą więcej). Ugotowane rzeczy zamienia na surowe (`SUROWE`), a gramy na kubki, sztuki i opakowania (`OPAK`). Odhaczone w sklepie od razu jest w „Kupione ostatnio”, więc paragon nie jest potrzebny; odznaczenie oddaje poprzedni zakup. Rzeczy z szafki trafiają do „Sprawdź w domu”, słodycze do „Zachcianki”. Najwyżej jedna propozycja: białko do celu (nabiał albo tofu, tylko gdy ktoś je jada).
+Lista zakupów (`core/zakupy.js`, `S.lista`) powstaje jednym stuknięciem z 28 dni dziennika (od 4 dni wpisów, nowsze ważą więcej). Ugotowane rzeczy zamienia na surowe (`SUROWE`), a gramy na kubki, sztuki i opakowania (`OPAK`). Odhaczone w sklepie od razu jest w „Kupione ostatnio”, więc paragon nie jest potrzebny; odznaczenie oddaje poprzedni zakup. Rzeczy z szafki trafiają do „Sprawdź w domu”, słodycze do „Zachcianki”. Najwyżej jedna propozycja: białko do celu (nabiał albo tofu, tylko gdy ktoś je jada). Rzeczy dopisane jednym ciągiem albo wklejone z Notatek („kup mleko, chleb i masło”, wiersze z myślnikami) stają się osobnymi rzeczami (`naRzeczy`), bo jednego wiersza nie da się odhaczać po kolei; „mleko 1,5 l” i „sól i pieprz” zostają całe.
 
 Stół (`core/stol.js`) to święta i imprezy bez liczenia. W święto (`STALE`, `wielkanoc()`) na Diecie stoi cichy wiersz, a koło nie pokazuje „ponad cel”. Następnego dnia (do trzech dni) Szlif pyta, co było na talerzu, i otwiera stół: stuknięcie w talerz to zwykła porcja, następne to dokładka, liczbę zmienia palec w bok. Potrawa jest zwykłym wpisem w posiłku tego dnia, więc stół czyta się z dziennika; `days[k].stol` mówi tylko, jaki to stół, a `S.settings.stol` pamięta „Pomiń”. Wesele, urodziny, grill i impreza otwierają się po wpisaniu tego słowa w szukaniu (`SLOWA`). Porcje i potrawy są w `P`, stoły w `STOLY`. Skok wagi o co najmniej 0,7 kg w najwyżej tydzień dostaje kartę z przeliczeniem na pierogi (`prawda()`), nigdy w ciąży.
 

@@ -698,6 +698,7 @@ function loadDB(){
     DB=new Baza(b);if($('#fl')&&$('#q')&&$('#q').value.trim()&&!$('#kin'))mowZ?mowTrwa():$('#sheet.mow')?kiedy():flist();rozgrzej()}).catch(()=>{dbP=null});
   return dbP;
 }
+const loadDB8=()=>Promise.race([loadDB(),new Promise(ok=>setTimeout(ok,8000))]); // kod i paragon: gdy sieć wisi, dalej bez dużej bazy
 /* Rozumienie zdań szykuje się w tle: docs/start.md */
 let grzN=0,mowi=0; // robota idzie; od kiedy ktoś mówi
 const proba=t=>{const z=zd;try{zdBox(t)}finally{zd=z}};
@@ -1008,7 +1009,7 @@ function parPick(f){const i=parItem.i;parItem=null;if(!par||!par.L[i])return clo
   if(k>=0)l.c=k;else{l.m=[f,...l.m].slice(0,4);l.c=0}l.ruszone=1;parShow(par.y||0)}
 async function parRead(t){ // tekst paragonu → ekran sprawdzenia; false, gdy nie ma w nim produktów
   await aparat();if(!pozycje(t).length)return false;
-  const st=$('#prst');if(st)st.innerHTML='<span class="spin"></span> Szukam produktów z paragonu';await loadDB();await new Promise(ok=>setTimeout(ok,30));
+  const st=$('#prst');if(st)st.innerHTML='<span class="spin"></span> Szukam produktów z paragonu';await loadDB8();await new Promise(ok=>setTimeout(ok,30));
   if(!$('#prst'))return true; // arkusz zamknięty w trakcie
   const L=sprawdz(t,DB,par?par.L:[]);par={L:[...(par?par.L:[]),...L],d:dataZakupow(t)||(par?par.d:''),open:-1,pom:0};parShow(0);wpadaj($('#sheet'),'.prw');drg();return true}
 /* ---------- własny produkt ze zdjęcia etykiety ----------
@@ -1115,7 +1116,7 @@ async function lookup(code,znow){
   if(st)st.innerHTML='<span class="spin"></span> Szukam produktu '+esc(code);
   try{
     const own=Object.values(S.foods).find(f=>f.code===code);let nm='',f=own?{...own,src:'moje',own:1}:null;
-    if(!f){await Promise.race([loadDB(),new Promise(ok=>setTimeout(ok,8000))]);const d=DB&&DB.kod(code);if(d)f={...d,g:typG(d)}}
+    if(!f){await loadDB8();const d=DB&&DB.kod(code);if(d)f={...d,g:typG(d)}}
     if(!f){const j=await getJSON('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields='+OFF_FIELDS,true,10000);f=j&&j.product?offFood({...j.product,code}):null;if(f)f.g=typG(f);else if(j&&j.product)nm=String(j.product.product_name_pl||j.product.product_name||'').trim().slice(0,90)}
     if(f&&!KES)await kesy();
     if(!$('#scst'))return;

@@ -20,7 +20,7 @@ const mk=async(time)=>{const ctx=await b.newContext({viewport:{width:390,height:
   return{ctx,p}};
 const helpers=p=>({tap:require('./stuk')(p),title:async()=>nbs(await p.locator('#sheet .top h2').first().textContent()).toLowerCase(),
   open:()=>p.evaluate(()=>document.getElementById('shade').classList.contains('on')),sheet:async()=>nbs(await p.locator('#sheet').textContent()),
-  st:()=>p.evaluate(()=>JSON.parse(localStorage.getItem('fit.v1')||'null')),shot:n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`})});
+  st:()=>p.evaluate(()=>zapisane()),shot:n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`})});
 const Y=new Date().getFullYear(),dk=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const seeded=async seed=>{const r=await mk();await r.ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);if(!localStorage.getItem('fit.zdr'))localStorage.setItem('fit.zdr','1')},JSON.stringify(seed));
   await r.p.goto((process.env.URL0||'http://localhost:8123/'));await r.p.waitForTimeout(800);return r};
@@ -207,13 +207,13 @@ const SEED={settings:{kcal:2300,p:150,f:75,c:270,rest:90,restM:150,awake:1,promo
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);if(!localStorage.getItem('fit.zdr'))localStorage.setItem('fit.zdr','1')},JSON.stringify(SEED));
 await p.goto((process.env.URL0||'http://localhost:8123/'));await p.waitForTimeout(800);
 ok(!(await open()),'osoba z danymi: bez ekranu powitalnego przy starcie');
-const before=await p.evaluate(()=>localStorage.getItem('fit.v1')),zdr=await p.evaluate(()=>localStorage.getItem('fit.zdr'));
+const teksty=()=>p.evaluate(()=>localStorage['fit.v1']+localStorage['fit.z']),before=await teksty(),zdr=await p.evaluate(()=>localStorage.getItem('fit.zdr'));
 const go=async()=>{await tap('[data-a=settings]');await p.waitForTimeout(120);await tap('[data-a=settings][data-s=info]');await p.waitForTimeout(120);await tap('#sheet [data-a=ob][data-demo="1"]');await p.waitForTimeout(150)};
 await go();
 ok(await p.locator('#sheet.full .wel').count()===1&&(await sheet()).includes('Podgląd, nic się nie zapisze')&&(await sheet()).includes('Trening i makro. Wystarczy.'),'O aplikacji, „Ekran powitalny”: powitanie z oznaczeniem podglądu');
 await shot('67-podglad-powitania');
 for(const t of['dieta','trening']){await tap(`[data-a=obGo][data-t=${t}]`);await p.waitForTimeout(250);
- ok(!(await open())&&(await tos(p)).includes('To był podgląd')&&await p.evaluate(()=>localStorage.getItem('fit.v1'))===before&&await p.evaluate(()=>localStorage.getItem('fit.zdr'))===zdr,'przycisk w podglądzie ('+t+'): zamyka, zapis bajt w bajt bez zmian');if(t==='dieta')await go()}
+ ok(!(await open())&&(await tos(p)).includes('To był podgląd')&&await teksty()===before&&await p.evaluate(()=>localStorage.getItem('fit.zdr'))===zdr,'przycisk w podglądzie ('+t+'): zamyka, zapis bajt w bajt bez zmian');if(t==='dieta')await go()}
 await ctx.close()}
 
 // 7. ciąża i karmienie piersią: jedno pytanie w „Policz od nowa”, wtedy bez celu kalorii; „Nie” przywraca propozycję

@@ -28,7 +28,7 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
     const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(s));
     const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('domcontentloaded',()=>nav++);await p.goto(URL0);await p.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:15000});await p.waitForTimeout(1900);return{c,p}};
   const ver=p=>p.evaluate(()=>document.querySelector('script[type=module]').getAttribute('src').split('?v=')[1]);
-  const state=p=>p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('fit.v1'));delete s.savedAt;return JSON.stringify(s)});
+  const state=p=>p.evaluate(()=>{const s=zapisane();delete s.savedAt;return JSON.stringify(s)});
   // powrót do aplikacji z tła po ponad 10 minutach: zegar do przodu, karta ukryta i znowu widoczna
   const resume=p=>p.evaluate(()=>{const n=Date.now;const o=(window.__skok=(window.__skok||0)+7e5);if(!window.__now)window.__now=n;Date.now=()=>window.__now.call(Date)+o;
     const h=v=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>v});document.dispatchEvent(new Event('visibilitychange'))};h(true);h(false)}).catch(()=>{});
@@ -54,10 +54,10 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
     await p.locator('[data-a=settings]').first().click();await p.locator('[data-a=settings][data-s=dane]').click();await p.waitForSelector('#prv [data-a=prvAsk]',{timeout:5000}).catch(()=>{});
     ok((await p.locator('#prv').textContent()).includes('wersja '+VER)&&/1 dzień z wpisami, 1 trening/.test(await p.locator('#prv').textContent()),'Dane: kopia sprzed aktualizacji z numerem wersji i liczbą wpisów');
     await p.locator('#sheet [data-a=close]').click();
-    await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('fit.v1'));s.days={};s.workouts={};s.savedAt=Date.now()+1;localStorage.setItem('fit.v1',JSON.stringify(s))});await p.reload();await p.waitForTimeout(900);
+    await p.evaluate(()=>{const s=(dispatchEvent(new Event('pagehide')),zapisane());s.days={};s.workouts={};s.savedAt=Date.now()+1;localStorage.setItem('fit.v1',JSON.stringify(s))});await p.reload();await p.waitForTimeout(900);
     ok(await p.locator('text=Skyr naturalny').count()===0,'(wpisy usunięte na próbę)');
     await p.locator('[data-a=settings]').first().click();await p.locator('[data-a=settings][data-s=dane]').click();await p.waitForSelector('#prv [data-a=prvAsk]');await p.locator('#prv [data-a=prvAsk]').first().click();await p.locator('[data-a=prvGo]').click();await p.waitForTimeout(500);
-    ok(await p.locator('text=Skyr naturalny').count()>0&&(await p.evaluate(()=>JSON.parse(localStorage.getItem('fit.v1')).workouts.w0.ex[0].sets[0].w))==='60','„Przywróć”: jedzenie i treningi wracają z kopii');
+    ok(await p.locator('text=Skyr naturalny').count()>0&&(await p.evaluate(()=>zapisane().workouts.w0.ex[0].sets[0].w))==='60','„Przywróć”: jedzenie i treningi wracają z kopii');
     await c.close()}
 
   // 2. powrót do aplikacji z tła: odświeża się sama, dane zostają, bez sieci otwiera się nowa wersja
@@ -76,7 +76,7 @@ const run=()=>({id:'w1',date:TD,start:Date.now()-6e5,name:'Góra A',ex:[{name:'W
     const cl=p.locator('#sheet [data-a=close]');if(await cl.count())await cl.first().click();await p.waitForTimeout(200);
     ok(await p.locator('#upd').isVisible()&&nav===n0,'po zakończeniu pasek „Nowa wersja gotowa”');
     await p.locator('#upd [data-a=upNow]').click();await p.waitForTimeout(1500);
-    ok(await ver(p)===NEXT&&await p.evaluate(()=>{const w=JSON.parse(localStorage.getItem('fit.v1')).workouts.w1;return!!w.end&&w.ex[0].sets.length===2}),'„Odśwież” z paska: '+NEXT+', trening zapisany z obiema seriami');await c.close()}
+    ok(await ver(p)===NEXT&&await p.evaluate(()=>{const w=zapisane().workouts.w1;return!!w.end&&w.ex[0].sets.length===2}),'„Odśwież” z paska: '+NEXT+', trening zapisany z obiema seriami');await c.close()}
 
   // 4. ktoś już dotyka ekranu: pasek zamiast odświeżenia
   {const{c,p}=await open(seed());next=1;const n0=nav;await resume(p);await p.mouse.click(200,400);await p.waitForSelector('#upd:not([hidden])',{timeout:20000}).catch(()=>{});

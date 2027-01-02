@@ -23,7 +23,7 @@ p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.typ
 await p.goto((process.env.URL0||'http://localhost:8123/'));await p.waitForTimeout(600);
 const shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
 const tap=require('./stuk')(p);
-const items=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D(0));
+const items=()=>p.evaluate(k=>(zapisane().days[k]||{items:[]}).items,D(0));
 const txt=async s=>(await p.locator(s).first().innerText()).replace(/\u00a0/g,' ');
 const sec=i=>p.locator('.sec').filter({has:p.locator(`[data-a=add][data-m="${i}"]`)});
 const jrow=()=>p.locator('[data-a=editItem]',{hasText:JP});
@@ -98,7 +98,7 @@ await require('./stuk').propozycje(p,1);const t1=p.locator('#sheet [data-a=prop]
 await t1.click();await p.waitForTimeout(150);ok(await sec(1).locator('.stk').count()===1&&(await items()).filter(i=>i.meal===1&&i.name==='Jajko').length===3,'po „Jak wczoraj” trzy jajka w jednym wierszu');
 
 // 9. galeria do podglądu: 2, 3, 4 i 7 sztuk
-await p.evaluate(([k,JP])=>{const S=JSON.parse(localStorage['fit.v1']);const mk=(name,g,k100,p,f,c,n)=>Array.from({length:n},(_,j)=>({id:name+j,meal:0,name,g,kcal:k100*g/100,p:p*g/100,f:f*g/100,c:c*g/100}));
+await p.evaluate(([k,JP])=>{const S=(dispatchEvent(new Event('pagehide')),zapisane());const mk=(name,g,k100,p,f,c,n)=>Array.from({length:n},(_,j)=>({id:name+j,meal:0,name,g,kcal:k100*g/100,p:p*g/100,f:f*g/100,c:c*g/100}));
   S.days[k].items=[...mk(JP,350,88,6.6,2.3,10,2),...mk('Jajko',56,143,12.5,9.7,0.7,3),...mk('Wafle ryżowe',10,387,8,3,81,4),...mk('Kostka czekolady gorzkiej',6,546,7.8,43,46,7)];S.savedAt=Date.now()+1e6;localStorage['fit.v1']=JSON.stringify(S)},[D(0),JP]);
 await p.reload();await p.waitForTimeout(600);
 ok(await sec(0).locator('.stk').count()===4&&await sec(0).locator('.cnt').count()===1&&(await sec(0).locator('.cnt').innerText())==='×7','galeria: cztery stosy, liczba tylko przy 7 sztukach');

@@ -67,22 +67,22 @@ export const bandOf=(kcal,floor=0)=>{const half=Math.max(100,r50(0.05*kcal));ret
 // numer dnia z klucza RRRR-MM-DD (do przeglądu), niezależny od strefy czasowej
 export const dayNo=k=>Math.round(Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))/864e5);
 /* Przegląd co 4 tygodnie (dział żywieniowy, narzędzie cel.js z regułą wody 0,7 kg; decyzja z 20 gru: jako propozycja).
-   days: [{d: numer dnia, w: masa|null, kcal: suma z dziennika|null}], 47 dni; okno 28 ostatnich dni, wszystkie po `since`
-   (7 dni po każdej zmianie celu) i ponad 7 dni po przerwie we wpisach, po której waga skoczyła. Wynik: zawczesnie, malowazen, woda (again: 28), info (bez pełnego dziennika: sam trend),
+   days: [{d: numer dnia, w: masa|null, kcal: suma z dziennika|null}], od najstarszego, 60 dni; okno 28 ostatnich dni, wszystkie po `since`
+   (7 dni po każdej zmianie celu), a starsze dni tylko potwierdzają zmianę (`pewne`). Wynik: zawczesnie, malowazen, woda (again: 28), info (bez pełnego dziennika: sam trend),
    bezzmian albo propozycja {k, from, to}. Pełny dziennik: 24 z 28 dni z co najmniej 70% celu, bez liczenia
    wpisów (kto je dwa duże posiłki, też ma przegląd, a dziennik bez kolacji nie obniża celu); dzień ponad 2,5 × cel
    to literówka (np. 9000 kcal) i odpada. bezzmian z low: dane mówią „mniej”, ale cel jest już na dolnej granicy.
    Gdy wzór pasuje, a masa zmieniła się tak, że plan daje cel inny o 100 kcal lub więcej, też jest propozycja (k bez zmian). */
 const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
-/* Przerwa: co najmniej trzy dni z rzędu bez wpisów (kcal null), po których waga (mediana z 7 dni) odbiega o ponad 0,6 kg od linii planu poprowadzonej od mediany z 10 dni przed nią.
-   To woda po świętach albo po chorobie: schodzi przez kilka dni i udaje tłuszcz, więc przegląd liczy od nowa, jak po zmianie celu. Bez ważenia po przerwie jeszcze nie wiadomo, więc też czeka.
-   `today` trwa, więc pusty nie jest. Kto ma takie dziury co tydzień (wpisuje od poniedziałku do czwartku) albo wcale nie wpisuje jedzenia, ten tak po prostu używa Szlifu. Zwraca ostatni dzień przerwy albo -1e9; warunki porównane w docs/dieta.md. */
-function przerwa(days,today,naDzien){const D=new Map(days.map(x=>[x.d,x.kcal])),P=[];if(!days.some(x=>x.kcal!=null))return-1e9;
-  for(let d=today-36,n=0;d<=today;d++)if(d<today&&D.get(d)===null)n++;else{if(n>2)P.push([d-n,d-1]);n=0}
-  const sr=(a,b)=>{const L=days.filter(x=>x.w!=null&&x.d>=a&&x.d<=b&&x.d<=today);return L.length&&{w:med(L.map(x=>x.w)),d:med(L.map(x=>x.d))}};
-  return P.length>3?-1e9:P.filter(([a,b])=>{const p=sr(a-10,a-1),q=sr(b+1,b+7);return!p||!q||Math.abs(q.w-p.w-naDzien*(q.d-p.d))>.6}).reduce((m,x)=>x[1],-1e9)}
+/* Czy zmianę celu potwierdza waga sprzed okna? Po świętach woda schodzi i udaje spadek tłuszczu, a przed końcem okna udaje tycie. Od każdej wagi odejmujemy to, co dały wpisane kalorie, gdyby cel był dobry:
+   wtedy linia stoi, a woda umie ją tylko podnieść. W górę: ostatni tydzień musi zejść pod dolny poziom sprzed okna; w dół: także niskie ważenia z ostatnich 10 dni muszą stać nad dawnym środkiem.
+   Dzień bez wpisu liczy się jak zapotrzebowanie i podnosi próg (0,35 kg) o 0,05 kg. Warunki porównane w docs/dieta.md. */
+function pewne(days,today,target,baza,gora){const r=[],od=(days.find(x=>x.kcal!=null)||{}).d;let s=0,prog=.35;
+  for(const x of days){if(x.w!=null)r.push({d:x.d,w:x.w-s});if(x.kcal>=.5*target&&x.kcal<=2.5*target)s+=(x.kcal-baza)/7700;else if(x.kcal==null&&x.d>od&&x.d<today)prog+=.05}
+  const L=(a,b)=>r.filter(x=>x.d>=a&&x.d<=b).map(x=>x.w).sort((a,b)=>a-b),q=(a,k)=>a[Math.floor(a.length*k)],p=L(-1e9,today-28);
+  return!p.length||(gora?med(L(today-6,today))<q(p,.25)-prog:q(L(today-9,today),.3)>med(p)+prog)}
 export function review({days,today,since,prof,target,plannedRate}){
-  const from=today-27;if(from<=Math.max(since,przerwa(days,today,prof.w*plannedRate/700)+7))return{kind:'zawczesnie'};
+  const from=today-27;if(from<=since)return{kind:'zawczesnie'};
   const L=days.filter(x=>x.d>=from&&x.d<=today),Wd=L.filter(x=>x.w!=null),wk=x=>Math.floor((x.d-from)/7),weeks=new Set(Wd.map(wk));
   if(Wd.length<6||weeks.size<3)return{kind:'malowazen'};
   // mediany tygodniowe i odporne nachylenie (Theil-Sen): jeden tydzień z wodą nie przesuwa wyniku
@@ -105,9 +105,11 @@ export function review({days,today,since,prof,target,plannedRate}){
     :{kind:'propozycja',obs:Math.round(obs),k:prof.k||1,from:target,to:pl.kcal,np:pl,masa:true,...out};
   const est=Math.max(1.2*pl.bmr,Math.min(2.5*pl.bmr,baza+step)),k=est/pl.tdeeF,np=plan({...prof,k});
   if((np.kcal-target)*step<=0)return{kind:'bezzmian',low:step<0&&np.notes.includes('podloga'),obs:Math.round(obs),...out}; // bez „1200 zamiast 1200” i bez kroku w przeciwną stronę
+  if(!pewne(days,today,target,baza,step>0))return{kind:'bezzmian',woda:1,...out}; // bez obs: liczba „spalasz” też byłaby z wody
   return{kind:'propozycja',obs:Math.round(obs),k:+k.toFixed(3),from:target,to:np.kcal,np,...out}}
 /* Powód, gdy samo tempo wagi nie tłumaczy zmiany: ktoś je inaczej, niż mówi cel. (cel − obs) / 1100 to kg na tydzień przy jedzeniu dokładnie celu. Pusty tekst: tempo tłumaczy wszystko. */
 export function powod(v,cel){const a=v.slopeKgWk,b=v.plannedKgWk;
+  if(v.woda)return`${Math.abs(a-b)>.1?' To może być woda, więc cel':' Cel'} ${cel} kcal na razie zostaje.`;
   if(v.kind==='bezzmian')return v.low||Math.abs(a-b)<=.1?'':Math.abs(v.sr-cel)>=100&&v.sr>cel===a>b?` Jesz średnio ${v.sr} kcal zamiast ${cel}, stąd różnica. Cel zostaje bez zmian.`:` To mała różnica, więc cel ${cel} kcal zostaje bez zmian.`;
   if(v.masa)return` Z Twojej dzisiejszej wagi wychodzi ${v.to} zamiast ${v.from} kcal, dlatego tyle proponujemy.`;
   const mniej=v.to<v.from;if(mniej?a>b+.1:a<b-.1)return'';const p=(v.from-v.obs)/1100;

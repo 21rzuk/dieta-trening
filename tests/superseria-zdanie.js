@@ -29,7 +29,7 @@ const otworz=async(zm,w=390,h=844)=>{const s=SEED();zm&&zm(s);const c=await b.ne
     op:()=>p.evaluate(()=>[...document.querySelectorAll('#tzl .tr-zd')].map(e=>e.innerText.replace(/\s+/g,' '))),
     zdj:async n=>{if(process.env.ZDJ)await p.screenshot({path:`${process.env.ZDJ}/${n}-${arg}.png`})},
     // ćwiczenia ostatniego treningu, para dostaje wspólną literę: „A Uginanie… 25x12 25x12 25x12”
-    ost:()=>p.evaluate(()=>{const w=Object.values(JSON.parse(localStorage['fit.v1']).workouts).filter(w=>w.id!=='g1').at(-1);if(!w)return'';const Z=[];return w.ex.map(e=>(e.ss?(Z.includes(e.ss)||Z.push(e.ss),'ABC'[Z.indexOf(e.ss)]+' '):'')+e.name+' '+e.sets.map(s=>s.w+'x'+s.r).join(' ')).join('; ')})}};
+    ost:()=>p.evaluate(()=>{const w=Object.values(zapisane().workouts).filter(w=>w.id!=='g1').at(-1);if(!w)return'';const Z=[];return w.ex.map(e=>(e.ss?(Z.includes(e.ss)||Z.push(e.ss),'ABC'[Z.indexOf(e.ss)]+' '):'')+e.name+' '+e.sets.map(s=>s.w+'x'+s.r).join(' ')).join('; ')})}};
 const tr=(n,w,r,k=3)=>n+' '+Array(k).fill(w+'x'+r).join(' ');
 
 {const{p,c,tap,mow,pisz,txt,op,ost,zdj}=await otworz();

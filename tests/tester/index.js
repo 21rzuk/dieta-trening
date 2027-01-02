@@ -7,7 +7,7 @@
 //   --po=folder   zwiedzanie następnych osób: tylko to, czego nie sprawdziła część z tego folderu (OUT osoby „wszystko”); z --tylko=pola od razu złe liczby w polach, które ona znalazła
 //   --tylko=miesiac --dni=28 --osoba=dieta   cztery tygodnie życia dzień po dniu (miesiac.js), z --ziarno=2 inne; ze --stara=/starsza/wersja w połowie przychodzi aktualizacja
 //   --start=en/  wersja angielska;  --osoba=nauka,zakupy  tylko te osoby w zwiedzaniu ekranów i w losowym klikaniu
-//   --poziom=3  zwiedza tylko to, do czego dochodzi się w tylu stuknięciach;  --lekko  sama mapa ekranów i przycisków, bez sprawdzania (do porównania dwóch wersji: mozna.js);  --mala  z dwudziestą częścią dużej bazy produktów, dwa razy szybciej
+//   --poziom=3  zwiedza tylko to, do czego dochodzi się w tylu stuknięciach;  --lekko  sama mapa ekranów i przycisków, bez sprawdzania (do porównania dwóch wersji: mozna.js)
 //   --bez-szukania  gdy znane drogi do zadania nie działają, od razu mówi, że się nie udało, zamiast przez trzy minuty szukać nowej
 //   --kroki=1000 --ziarno=7  dłuższe klikanie inną drogą;  --dzien=2026-12-24  inny dzień (święta);  --tekst=23  „Większy tekst” z iPhone'a (17 to zwykły);  --ekran=320x568  wszyscy na takim telefonie (tyle ma iPhone SE z powiększonym ekranem);  --rowno=3  mniej naraz na słabszym komputerze;  --czas=150  po tylu sekundach zwiedzanie kończy się raportem z tego, co zdążyło;  OUT=folder  gdzie raport
 // Kod wyjścia 1, gdy jest błąd, którego nie było w ostatni.json. Czas aplikacji stoi (zegar.js), więc to samo ziarno daje tę samą drogę klikania.
@@ -181,7 +181,7 @@ function koniec(c){fs.mkdirSync(OUT,{recursive:true});if(!RAZEM)fs.writeFileSync
 
 if(RAZEM)koniec(scal(RAZEM.split(',').map(f=>JSON.parse(fs.readFileSync(path.join(f,'czesc.json'),'utf8')))));
 else (async()=>{
-  const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,stara:arg('stara','')&&path.resolve(arg('stara','')),start:arg('start',''),tekst:+arg('tekst',0),mala:process.argv.includes('--mala'),stuk:arg('stuk',''),zasieg:arg('zasieg',''),ruch:arg('ruch',''),powrot:arg('powrot','')&&path.resolve(arg('powrot',''))});fs.mkdirSync(OUT,{recursive:true});
+  const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,stara:arg('stara','')&&path.resolve(arg('stara','')),start:arg('start',''),tekst:+arg('tekst',0),stuk:arg('stuk',''),zasieg:arg('zasieg',''),ruch:arg('ruch',''),powrot:arg('powrot','')&&path.resolve(arg('powrot',''))});fs.mkdirSync(OUT,{recursive:true});
   const U=process.argv.includes('--urwany')?require('./urwany')(tel,{zglos,now:NOW,pelna:+arg('pelna',0),powrot:arg('powrot','')}):null;
   const EK=arg('ekran','').split('x').map(Number),O=osoby(NOW).map(o=>EK[1]?{...o,ekran:EK,...(o.iphone?{iphone:Math.round(o.iphone*EK[0]/o.ekran[0])}:{})}:o),t0=Date.now(),E=ekrany({tel,rob,zglos,glos:process.argv.includes('--glos')&&require('./glos'),czas:+arg('czas',0),lekko:process.argv.includes('--lekko')}),glebokosc=+arg('poziom',14),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
   const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else {const M=mapa.get(k);for(const x of e.co)M.co.add(x);for(const x in e.nic)M.nic[x]=Math.min(M.nic[x]??1,e.nic[x]);for(const x in e.gl)if(!M.gl[x]||e.gl[x][0]<M.gl[x][0])M.gl[x]=e.gl[x]}};

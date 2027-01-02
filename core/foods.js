@@ -1,11 +1,11 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu). Bez DOM. */
-import {dshort,mala,num,nz,pd,r,r1,same,shift,today,zPamiecia} from './util.js?v=1.65.0';
-import {S} from './state.js?v=1.65.0';
-import {PODST,JEDN} from './podstawowe.js?v=1.65.0';
-import {POLKA} from './z-polki.js?v=1.65.0';
-import {DANIA} from './dania.js?v=1.65.0';
-import {SWIAT} from './swiat.js?v=1.65.0';
+import {dshort,mala,num,nz,pd,r,r1,same,shift,today,zPamiecia} from './util.js?v=1.66.0';
+import {S} from './state.js?v=1.66.0';
+import {PODST,JEDN} from './podstawowe.js?v=1.66.0';
+import {POLKA} from './z-polki.js?v=1.66.0';
+import {DANIA} from './dania.js?v=1.66.0';
+import {SWIAT} from './swiat.js?v=1.66.0';
 /* ---------- baza produktów: nazwa|kcal|B|T|W na 100 g|typowa porcja g ---------- */
 export const BASE=`Pierś z kurczaka surowa|110|23|1.5|0|150
 Pierś z kurczaka pieczona|165|31|3.6|0|150
@@ -471,9 +471,9 @@ export const zSieci=name=>SIECI.some(s=>String(name).endsWith('('+s+')'));
 
 /* ---------- duża baza produktów ----------
    produkty.txt to wyciąg z Open Food Facts (licencja ODbL): produkty sprzedawane w Polsce i z polskim kodem kreskowym (590), z pełnymi wartościami.
-   Ładuje się przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii: kod|nazwa|kcal|B|T|W|porcja|słowa do szukania|firma (1: porcja to cała sztuka, 0: bez wagi).
+   Telefon dostaje z niego gotową do szukania baza.txt (node tools/baza.mjs, czyta ją core/baza.js) przy pierwszym otwarciu wyszukiwarki, potem działa bez internetu. Format linii w produkty.txt: kod|nazwa|kcal|B|T|W|porcja|słowa do szukania|firma (1: porcja to cała sztuka, 0: bez wagi).
    Na początku pliku produkty z piekarni i sieci (tools/miejsca.txt), bez kodu. */
-export const DBV='2026-12-29'; // zmień po podmianie pliku produkty.txt, żeby telefony pobrały nową wersję
+export const DBV='2026-12-29'; // zmień po każdej zmianie baza.txt, żeby telefony pobrały nową wersję
 /* ulubione: S.favs[id] = {name, kcal, p, f, c na 100 g, g porcja, code?, off?}. Id z nazwy, więc jeden produkt to zawsze jeden wpis.
    Odznaczenie zostawia wpis z off:1 i nowszym u, żeby wczytanie starszej kopii nie przywróciło gwiazdki. */
 export const favId=name=>'f:'+nz(name).replace(/\s+/g,' ').trim();

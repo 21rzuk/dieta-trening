@@ -28,7 +28,7 @@ const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),err
 const open=async(raw=JSON.stringify(SEED),view=[375,667])=>{const ctx=await b.newContext({viewport:{width:view[0],height:view[1]},hasTouch:true,isMobile:true,serviceWorkers:'block'});await ctx.clock.install({time:NOW});
   await ctx.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},raw);
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto((process.env.URL0||'http://localhost:8123/'));await p.waitForSelector('#nav [aria-current=true]',{timeout:5000}).catch(()=>{});await p.waitForTimeout(200);
-  const a={ctx,p,tap:async s=>{await posilek(p,s);await p.locator(s).first().tap()},go:async t=>{await posilek(p,`[data-t=${t}]`);await p.locator(`[data-t=${t}]`).first().tap()},S:()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1'])),shut:async()=>!await p.locator('#shade.on').count(),
+  const a={ctx,p,tap:async s=>{await posilek(p,s);await p.locator(s).first().tap()},go:async t=>{await posilek(p,`[data-t=${t}]`);await p.locator(`[data-t=${t}]`).first().tap()},S:()=>p.evaluate(()=>zapisane()),shut:async()=>!await p.locator('#shade.on').count(),
     toast:()=>p.evaluate(()=>document.querySelector('#toast').classList.contains('on')?document.querySelector('#toast span').textContent:''),bad:()=>p.locator('[aria-invalid=true]').count(),
     set:async(s,v)=>{const l=p.locator(s).first();await l.fill(v);await l.evaluate(e=>e.blur())}};return a};
 // każda zła wartość: komunikat z nazwą pola, obwódka i nic w zapisie; potem dobra wartość przechodzi

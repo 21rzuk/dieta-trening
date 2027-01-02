@@ -23,12 +23,12 @@ const[d]=await Promise.all([p.waitForEvent('download'),p.locator('#toast button'
 await dane(p);ok(/Telefon nie zapisuje teraz wpisów\. Zrób ich kopię/.test(await tx(p,'#sheet')),'  to samo stoi w Ustawieniach › Dane');await p.close()}
 
 // 2. wczytanie kopii: pusto, obcy tekst, ucięty plik
-{const p=await nowa(),przed=await p.evaluate(()=>localStorage['fit.v1']);await dane(p);await tap(p,'#sheet [data-a=imp]');
+{const p=await nowa(),przed=await p.evaluate(()=>JSON.stringify(zapisane()));await dane(p);await tap(p,'#sheet [data-a=imp]');
 ok(/^Najpierw wybierz plik albo wklej kopię$/.test(await kop(p,'  ')),'nic nie wybrano: mówi, co zrobić');
 ok(/^To nie jest kopia ze Szlifu/.test(await kop(p,'lista zakupów')),'obcy tekst: to nie jest kopia ze Szlifu');await zdj(p,'2-obcy');
 const t=await kop(p,JSON.stringify(DANE).slice(0,-60));ok(/uszkodzona, nic się nie zmieniło\. Wybierz inną$/.test(t),'ucięta kopia: '+t);await zdj(p,'3-ucieta');
 await p.waitForTimeout(2700);ok(await widac(p),'  po trzech sekundach dalej ją widać');await p.waitForTimeout(2200);ok(!await widac(p),'  po pięciu już nie');
-ok(await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage['fit.v1']).days))===JSON.stringify(JSON.parse(przed).days),'  a wpisy są bez zmian');
+ok(await p.evaluate(()=>JSON.stringify(zapisane().days))===JSON.stringify(JSON.parse(przed).days),'  a wpisy są bez zmian');
 ok(/^Najpierw/.test(await kop(p,'')),'krótki komunikat');await p.waitForTimeout(3300);ok(!await widac(p),'  znika po niecałych trzech sekundach');await p.close()}
 
 // 3. bez internetu: szukanie w bazie, nieznany kod, pierwsze zdjęcie paragonu
@@ -46,9 +46,9 @@ ok(await p.locator('#lct .spin').count()===1,'licencja bez odpowiedzi sieci: wid
 {const p=await nowa(),lezy=s=>p.evaluate(s=>{const t=document.querySelector('#toast.on').getBoundingClientRect();return[...document.querySelectorAll('#sheet '+s)].some(e=>{const r=e.getBoundingClientRect();return r.bottom>t.top&&r.top<t.bottom})},s);await p.setViewportSize({width:375,height:667});await tap(p,'#nav [data-t=trening]');await tap(p,'[data-a=zpNew]');await p.fill('#zpt','push: ława 4x6, OHP 3x8, rozpiętki 3x12');await p.waitForTimeout(900);
 await p.locator('#sheet .row',{hasText:'Wyciskanie sztangi na ławce'}).first().click();await p.waitForTimeout(400);await tap(p,'#sheet [data-a=zpDel]');ok(/^Usunięto ćwiczenie/.test(await tx(p,'#toast'))&&await p.locator('#sheet [data-a=zpAlt]').count()>1&&!await lezy('[data-a=zpAlt]')&&!await lezy('[data-a=zpSave]'),'„Usunięto ćwiczenie” nie zasłania „Tak” przy następnym ani „Zapisz”');await zdj(p,'8-plan');await p.close()}
 // 3b. duża baza dochodzi po odpowiedzi z sieci: lista rysuje się jeszcze raz, a odpowiedź zostaje; inne słowa to znów sam przycisk
-{const p=await nowa();let puść;const stop=new Promise(o=>{puść=o});await c.route(/produkty\.txt/,async r=>{await stop;await r.continue()});await p.reload();await p.waitForSelector('#nav [aria-current=true]');await p.evaluate(()=>{const e=document.querySelector('.plb [data-k=m1]');if(e&&e.getAttribute('aria-pressed')!=='true')e.click()});
+{const p=await nowa();let puść;const stop=new Promise(o=>{puść=o});await c.route(/baza\.txt/,async r=>{await stop;await r.continue()});await p.reload();await p.waitForSelector('#nav [aria-current=true]');await p.evaluate(()=>{const e=document.querySelector('.plb [data-k=m1]');if(e&&e.getAttribute('aria-pressed')!=='true')e.click()});
 await tap(p,'.pls [data-a=add]');await p.fill('#q','qwertyzupa');await p.waitForSelector('#sheet [data-a=online]');ok(/Wczytuję/.test(await tx(p,'#fl')),'duża baza jeszcze idzie');await tap(p,'#sheet [data-a=online]',900);const t=await tx(p,'#on');puść();await p.waitForFunction(()=>!/Wczytuję/.test(document.querySelector('#fl').innerText));await p.waitForTimeout(400);
-ok(/^Baza online nie odpowiada/.test(t)&&await tx(p,'#on')===t,'  a gdy dojdzie, odpowiedź bazy online dalej stoi');await p.fill('#q','qwertyzupy');await p.waitForTimeout(600);ok(/^Szukaj w bazie online$/i.test(await tx(p,'#on')),'  po zmianie słów znowu sam przycisk');await c.unroute(/produkty\.txt/);await p.close()}
+ok(/^Baza online nie odpowiada/.test(t)&&await tx(p,'#on')===t,'  a gdy dojdzie, odpowiedź bazy online dalej stoi');await p.fill('#q','qwertyzupy');await p.waitForTimeout(600);ok(/^Szukaj w bazie online$/i.test(await tx(p,'#on')),'  po zmianie słów znowu sam przycisk');await c.unroute(/baza\.txt/);await p.close()}
 // 4. część aplikacji się nie wczytała: przycisk próbuje jeszcze raz, a wpisane słowa zostają i od razu działają
 {const p=await nowa();await c.route(/ui\/rozumie\.js/,r=>r.abort());await p.evaluate(()=>{const e=document.querySelector('.plb [data-k=m1]');if(e&&e.getAttribute('aria-pressed')!=='true')e.click()});await tap(p,'.pls [data-a=add]');await p.fill('#q','dwa jajka');await p.waitForTimeout(700);
 const t=await tx(p,'#toast');ok(/^Nie wczytała się część Szlifu\. Sprawdź internet Spróbuj ponownie$/i.test(t),'brakuje części: '+t);await zdj(p,'7-czesc');await tap(p,'#toast button',900);ok(await widac(p)&&/^Nie wczytała/.test(await tx(p,'#toast')),'  dalej bez internetu: to samo zdanie');

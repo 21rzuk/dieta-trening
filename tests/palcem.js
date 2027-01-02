@@ -17,7 +17,7 @@ const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMo
 await ctx.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(seed));await ctx.route(x=>/openfoodfacts|anthropic/.test(x.hostname),r=>r.abort());
 const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(500);
 const cdp=await ctx.newCDPSession(p),T=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1}]}),wait=(n=150)=>p.waitForTimeout(n);
-const shot=n=>p.screenshot({path:`${__dirname}/zrzuty/palcem-${scheme}-${n}.png`}),st=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1'])),dzis=async()=>(await st()).days[D(0)]||{items:[]};
+const shot=n=>p.screenshot({path:`${__dirname}/zrzuty/palcem-${scheme}-${n}.png`}),st=()=>p.evaluate(()=>zapisane()),dzis=async()=>(await st()).days[D(0)]||{items:[]};
 const K=n=>Math.sign(n)*(Math.abs(n)*12+7); // droga palca na n kroków
 async function pull(l,dx,dy=0,name){await l.evaluate(e=>{const q=e.getBoundingClientRect();if(q.bottom>innerHeight-150||q.top<110)e.scrollIntoView({block:'center'})});await wait(80);
   const q=await l.boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2;await p.waitForFunction(([x,y])=>!document.elementFromPoint(x,y).closest('#toast'),[x,y]); // komunikat łapie dotyk: kto go ma nad liczbą, czeka, aż zniknie
@@ -63,7 +63,7 @@ await c2.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.
   addEventListener('touchstart',e=>{if(e.target.matches('input[switch]'))e.preventDefault()},{passive:false,capture:true});
   addEventListener('touchend',e=>{if(e.target.matches('input[switch]')&&!e.defaultPrevented)e.target.click()})},JSON.stringify({...seed,days:{...seed.days,[D(0)]:{id:D(0),items:dz()}}}));
 const p2=await c2.newPage();p2.on('pageerror',e=>errs.push(e.message));await p2.goto(URL0);await p2.waitForSelector('#nav [aria-current=true]');await p2.waitForTimeout(500);
-const cd2=await c2.newCDPSession(p2),T2=(type,x,y)=>cd2.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1}]}),Y=()=>p2.evaluate(()=>scrollY),SY=()=>p2.evaluate(()=>document.querySelector('#sheet').scrollTop),dz2=()=>p2.evaluate(d=>JSON.parse(localStorage['fit.v1']).days[d],D(0));
+const cd2=await c2.newCDPSession(p2),T2=(type,x,y)=>cd2.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1}]}),Y=()=>p2.evaluate(()=>scrollY),SY=()=>p2.evaluate(()=>document.querySelector('#sheet').scrollTop),dz2=()=>p2.evaluate(d=>zapisane().days[d],D(0));
 const pull2=async(l,dx,dy)=>{const q=await l.boundingBox(),x=q.x+q.width/2,y=q.y+q.height/2;await T2('touchStart',x,y);for(let i=1;i<=10;i++){await T2('touchMove',x+dx*i/10,y+dy*i/10);await p2.waitForTimeout(16)}await T2('touchEnd')};
 const g2=n=>p2.locator('#v .row.it',{hasText:n}).locator('pas-n').first();await g2('Migdały').evaluate(e=>{e.scrollIntoView({block:'center'});e.querySelector('input').stary=1});await p2.waitForTimeout(100);
 const s0=await Y(),d0=JSON.stringify(await dz2());await pull2(g2('Migdały'),4,-150);const s1=await Y();await p2.waitForTimeout(700);const s2=await Y();

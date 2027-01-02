@@ -40,7 +40,7 @@ module.exports=()=>{
   T.naGranicy=()=>{const e=T.ruszona,s=e&&e.isConnected&&e.dataset.a==='nstep'&&e.dataset,o=s&&document.querySelector(`[data-a=nstep][data-t="${s.t}"][data-n="${-s.n}"]`),i=s&&$('#'+s.t);if(!o||!i)return false;const v=i.value;o.click();const ok=i.value!==v;if(ok)e.click();return ok};
   const skrot=t=>{let h=5381;for(let i=0;i<t.length;i++)h=h*33^t.charCodeAt(i);return h>>>0};
   T.odcisk=()=>skrot([($('#sdz')||'').innerHTML,$('#v').innerHTML,$('#sheet').innerHTML,$('#rest').className+$('#rest').hidden,sheetOn(),T.toasts,scrollY>>3,$('#sheet').scrollTop>>3,document.activeElement&&sig(document.activeElement),
-    [...document.querySelectorAll('input,select,textarea')].map(e=>e.value).join('|'),[...document.querySelectorAll('details')].map(d=>d.open).join(),localStorage['fit.rest'],localStorage['fit.v1']&&localStorage['fit.v1'].replace(/"savedAt":\d+/,'')].join('¦'));
+    [...document.querySelectorAll('input,select,textarea')].map(e=>e.value).join('|'),[...document.querySelectorAll('details')].map(d=>d.open).join(),localStorage['fit.rest'],...['fit.v1','fit.z'].map(k=>(localStorage[k]||'').replace(/"savedAt":\d+/,''))].join('¦'));
   T.bezKursora=()=>{const a=document.activeElement;if(a&&a!==document.body)a.blur();return T.odcisk()}; // przed drugą próbą: „Podaj nazwę” wraca kursorem do pustego pola i to też jest reakcja
   T.toast=()=>({n:T.toasts,on:$('#toast').classList.contains('on'),txt:$('#toast span').textContent,cofnij:!$('#toast button').hidden&&/^(Cofnij|Undo)$/.test($('#toast button').textContent.trim())});
   // komunikat przepuszcza stuknięcia do tego, co jest pod nim: palec w jego napis trafia w tę rzecz

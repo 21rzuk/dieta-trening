@@ -16,7 +16,7 @@ const dane=(t,{plan=1,basen=1,waga=1,co=0,zm}={})=>{ST.setS(ST.blank());const s=
 const otworz=async(t,o={},ekran={width:390,height:844})=>{const c=await br.newContext({viewport:ekran,hasTouch:true,isMobile:true,colorScheme:arg,locale:'pl-PL',serviceWorkers:'block'});
   await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},dane(t,o));
   const p=await c.newPage();p.setDefaultTimeout(4000);p.on('pageerror',e=>errs.push(e.message));const[Y,M,D]=t.split('-').map(Number);await p.clock.install({time:new Date(Y,M-1,D,o.h||9,0)});await p.goto(U+(o.ad||''));await p.waitForSelector('#nav [aria-current=true]');await p.clock.runFor(500);
-  const tap=async l=>{await p.locator(l).first().tap();await p.clock.runFor(700)},st=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']));
+  const tap=async l=>{await p.locator(l).first().tap();await p.clock.runFor(700)},st=()=>p.evaluate(()=>zapisane());
   const zak=()=>p.$$eval('.dk .plb button',L=>L.map(e=>(e.getAttribute('aria-pressed')==='true'?'*':'')+e.textContent).join()),wyb=()=>p.locator('.dk .plb [aria-pressed=true]').textContent();
   const prop=async()=>{await tap('.dk [data-a=add]');await tap('#fl .tpc')}; // pierwsza propozycja z listy, którą otwiera „+”
   return{p,c,tap,st,zak,wyb,prop}};

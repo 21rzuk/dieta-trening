@@ -11,7 +11,7 @@ const DANE={settings:{kcal:0,p:0,f:0,c:0,promo:0},days:{},foods:{},favs:{},routi
 const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:process.argv[2]||'light',serviceWorkers:'block'});await c.clock.install({time:SR});
 await c.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage['fit.v1'])localStorage.setItem('fit.v1',s)},JSON.stringify(DANE));
 const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));let stuk=0;const wait=(ms=650)=>p.waitForTimeout(ms),tap=async s=>{stuk++;await p.locator(s).first().click();await wait()},tx=async s=>(await p.locator(s).first().textContent()).replace(/\u00a0/g,' ');
-const akt=async()=>Object.values((await p.evaluate(()=>JSON.parse(localStorage['fit.v1']))).workouts).find(w=>!w.end),na=async()=>(await akt()).ex.map(e=>e.name+' '+e.sets.length),prop=()=>p.locator('#sheet .swap [data-a=exSwapSave]').allTextContents();
+const akt=async()=>Object.values((await p.evaluate(()=>zapisane())).workouts).find(w=>!w.end),na=async()=>(await akt()).ex.map(e=>e.name+' '+e.sets.length),prop=()=>p.locator('#sheet .swap [data-a=exSwapSave]').allTextContents();
 await p.goto(url);await wait(300);await p.click('#nav [data-t=trening]');await wait(200);await tap('.dk [data-a=start]');const bylo=await na();
 stuk=0;await tap('.ex.on [data-a=exMenu]');let L=await prop();
 ok(L.length===3&&L[0]==='Pompki na poręczach'&&L[1]==='Skos hantlami','w menu od razu trzy zamienniki, najpierw te już robione, od ostatniego: '+L.join(', '));

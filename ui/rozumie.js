@@ -14,7 +14,8 @@ export {bezGadki,gadka,notka,skroty} from '../core/notka.js?v=1.65.0';
 export {slysze} from '../core/slysze.js?v=1.65.0';
 export {ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto} from '../core/roznica.js?v=1.65.0';
 export {niePokarm,rzadka,zwykle1} from '../core/nazwa.js?v=1.65.0';
-export {ileG,slowoZ,szukaj} from '../core/szukaj.js?v=1.65.0';
+export {Baza} from '../core/baza.js?v=1.65.0';
+export {ileG,szukaj} from '../core/szukaj.js?v=1.65.0';
 export * as TZ from './zdanie-trening.js?v=1.65.0';
 import {BASE} from '../core/foods.js?v=1.65.0';
 import {cechyNazw,zdanie} from '../core/zdanie.js?v=1.65.0';
@@ -22,12 +23,9 @@ import {mowa} from '../core/mowa.js?v=1.65.0';
 import {garnek} from '../core/kuchnia.js?v=1.65.0';
 import {czastki} from '../core/czastka.js?v=1.65.0';
 import {notkaTlo} from '../core/notka.js?v=1.65.0';
-import {rzadkieTlo} from '../core/nazwa.js?v=1.65.0';
 import {uslysz} from '../core/uslyszane.js?v=1.65.0';
-import {czytajBaze,spisTlo,szukaj} from '../core/szukaj.js?v=1.65.0';
+import {spisTlo,szukaj} from '../core/szukaj.js?v=1.65.0';
 import * as TZ from './zdanie-trening.js?v=1.65.0';
-/* Duża baza razem ze spisami, więc pierwsze szukanie niczego już nie układa. */
-export function* baza(t){const x=yield*czytajBaze(t);yield*spisTlo(BASE,x.L);yield*rzadkieTlo(x);return x}
 /* Przygotowanie w tle, zanim ktoś coś powie (rozgrzej w ui/app.js): lista rzeczy do rozpoznania, spis i wzory słów. Wzory przeglądarka układa przy pierwszym użyciu, osobno dla tekstu z polskimi literami i bez nich,
    więc są po dwa próbne zdania: o jedzeniu (J) i o treningu (T). Zdaniu z polskimi literami starczy pierwsze. Każdy krok trwa najwyżej 0,15 s na wolnym telefonie. Rzeczy z posiłku czytają się osobno, więc przy pierwszym
    zdaniu o jedzeniu idą też bez polskich liter („na śniadanie” i „skyr”). ka(): produkty do rozpoznania (KA w ui/app.js), ka(1) układa je, gdy ich nie ma. Test: tests/pierwsze-slowo.js, opis: docs/start.md. */

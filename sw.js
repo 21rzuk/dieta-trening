@@ -12,7 +12,7 @@ const FONTS = ['anton-latin-400', 'anton-latin-ext-400',
 // kod aplikacji w modułach ES; numer wersji w adresie (ten sam co VER i ?v= w importach, zmienia go tools/wersja.js),
 // więc po aktualizacji strona nigdy nie składa nowych plików ze starymi
 const V = '1.65.0';
-const MODS = ['ui/app.js', 'ui/rozumie.js', 'ui/aparat.js', 'ui/plan-tekst.js', 'ui/historia.js', 'ui/ustawienia.js', 'ui/liczby.js', 'core/jak-cwiczenie.js', 'ui/albumy.js', 'ui/trening.js', 'ui/zdanie-trening.js', 'core/trening-zdanie.js', 'core/poprawka-trening.js', 'core/cardio-zdanie.js', 'core/uslyszane.js', 'core/niezrobione.js', 'ui/popraw-trening.js', 'core/rece.js', 'core/miesnie.js', 'core/szukaj-cw.js', 'core/ostatnie.js', 'ui/partie.js', 'core/superseria.js', 'core/stoper.js', 'core/dlaczego.js', 'ui/stoper.js', 'core/superseria-zdanie.js', 'core/inaczej.js', 'ui/karta.js', 'ui/slady.js', 'core/trend.js', 'core/tydzien.js', 'ui/waga.js', 'ui/tydzien.js', 'core/slad.js', 'core/reguly.js', 'ui/klocki.js', 'ui/okladki.js', 'ui/tasma.js', 'core/plyty.js', 'core/util.js', 'core/typowe.js', 'core/state.js', 'core/zapis.js', 'core/kopia.js', 'core/jezyk.js', 'core/foods.js', 'core/miary.js', 'core/zgadnij.js', 'core/kesy.js', 'core/podstawowe.js', 'core/z-polki.js', 'core/swiat.js', 'core/dania.js', 'core/trening.js', 'core/nauka.js', 'core/pierwszy.js', 'core/sedzia.js', 'core/cele.js', 'core/kupione.js', 'core/paragon.js', 'core/paragon-nazwy.js', 'core/etykieta.js', 'core/nowosci.js', 'core/zdanie.js', 'core/paczka.js', 'core/kuchnia.js', 'core/piec.js', 'core/czesc.js', 'core/moje-miary.js', 'core/tluszcz.js', 'core/czastka.js', 'core/notka.js', 'core/data.js', 'core/slysze.js', 'core/nazwa.js', 'core/nazwa-cw.js', 'core/napoje.js', 'core/pizza.js', 'core/poprawka.js', 'core/mowa.js', 'core/sklad.js', 'core/szukaj.js', 'core/plan-zdanie.js', 'core/cwiczenia-en.js', 'core/historia.js', 'core/lodowka.js', 'core/zakupy.js', 'core/cwiczenia.js', 'core/podaj.js', 'core/qr.js', 'core/stol.js', 'ui/pas.js', 'ui/kesy.js', 'ui/kesy-rys.js', 'ui/przesun.js', 'ui/sedzia.js', 'ui/sedzia-wyglad.js', 'platform/store.js', 'platform/paragon-zdjecie.js', 'platform/poza.js', 'platform/paragon-watek.js', 'core/oko.js', 'core/oko-dania.js', 'platform/oko.js', 'core/przepis.js', 'core/roznica.js', 'ui/ruch.js', 'ui/ruch-zegar.js', 'ui/ruch-stos.js', 'ui/ruch-arkusz.js'];
+const MODS = ['ui/app.js', 'ui/rozumie.js', 'ui/aparat.js', 'ui/plan-tekst.js', 'ui/historia.js', 'ui/ustawienia.js', 'ui/liczby.js', 'core/jak-cwiczenie.js', 'ui/albumy.js', 'ui/trening.js', 'ui/zdanie-trening.js', 'core/trening-zdanie.js', 'core/poprawka-trening.js', 'core/cardio-zdanie.js', 'core/uslyszane.js', 'core/niezrobione.js', 'ui/popraw-trening.js', 'core/rece.js', 'core/miesnie.js', 'core/szukaj-cw.js', 'core/ostatnie.js', 'ui/partie.js', 'core/superseria.js', 'core/stoper.js', 'core/dlaczego.js', 'ui/stoper.js', 'core/superseria-zdanie.js', 'core/inaczej.js', 'ui/karta.js', 'ui/slady.js', 'core/trend.js', 'core/tydzien.js', 'ui/waga.js', 'ui/tydzien.js', 'core/slad.js', 'core/reguly.js', 'ui/klocki.js', 'ui/okladki.js', 'ui/tasma.js', 'core/plyty.js', 'core/util.js', 'core/typowe.js', 'core/state.js', 'core/zapis.js', 'core/kopia.js', 'core/jezyk.js', 'core/foods.js', 'core/miary.js', 'core/zgadnij.js', 'core/kesy.js', 'core/podstawowe.js', 'core/z-polki.js', 'core/swiat.js', 'core/dania.js', 'core/trening.js', 'core/nauka.js', 'core/pierwszy.js', 'core/sedzia.js', 'core/cele.js', 'core/kupione.js', 'core/paragon.js', 'core/paragon-nazwy.js', 'core/etykieta.js', 'core/nowosci.js', 'core/zdanie.js', 'core/paczka.js', 'core/kuchnia.js', 'core/piec.js', 'core/czesc.js', 'core/moje-miary.js', 'core/tluszcz.js', 'core/czastka.js', 'core/notka.js', 'core/data.js', 'core/slysze.js', 'core/nazwa.js', 'core/nazwa-cw.js', 'core/napoje.js', 'core/pizza.js', 'core/poprawka.js', 'core/mowa.js', 'core/sklad.js', 'core/szukaj.js', 'core/baza.js', 'core/plan-zdanie.js', 'core/cwiczenia-en.js', 'core/historia.js', 'core/lodowka.js', 'core/zakupy.js', 'core/cwiczenia.js', 'core/podaj.js', 'core/qr.js', 'core/stol.js', 'ui/pas.js', 'ui/kesy.js', 'ui/kesy-rys.js', 'ui/przesun.js', 'ui/sedzia.js', 'ui/sedzia-wyglad.js', 'platform/store.js', 'platform/paragon-zdjecie.js', 'platform/poza.js', 'platform/paragon-watek.js', 'core/oko.js', 'core/oko-dania.js', 'platform/oko.js', 'core/przepis.js', 'core/roznica.js', 'ui/ruch.js', 'ui/ruch-zegar.js', 'ui/ruch-stos.js', 'ui/ruch-arkusz.js'];
 const REST = ['manifest.webmanifest', 'polityka.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/barcode-detector.js', 'vendor/zxing_reader.wasm', ...FONTS];
 const mine = html => html.includes('ui/app.js?v=' + V); // strona z tej samej wersji co ten plik
@@ -47,6 +47,10 @@ async function install() {
   const c = await caches.open(CACHE);
   // Czego pamięć nie oddała, choć już doszło, idzie jeszcze raz z sieci. Inaczej instalacja stawałaby tu za każdym razem: WebKit potrafi po nieudanej próbie zgubić prawie wszystkie pliki z W_DRODZE
   await Promise.all(MODS.map(async f => { const u = f + '?v=' + V; await c.put(u, await d.match(u) || await get(u)); }));
+  // baza sprzed 1.66.0 ma inny układ: kto ją ma, dostaje nową razem z kodem, bo inaczej po aktualizacji bez zasięgu zostałby bez żadnej
+  if (await c.match('produkty.txt', { ignoreSearch: true }) && !await c.match('baza.txt', { ignoreSearch: true })) {
+    const u = 'baza.txt?v=' + (await (await c.match('core/foods.js?v=' + V)).text()).match(/DBV='([^']+)'/)[1]; await c.put(u, await get(u));
+  }
   const teraz = await c.match('./'), byla = teraz ? numer(await teraz.text()) : '';
   if (byla && byla !== V) await c.put('./poprzednia', new Response(byla)); // jej moduły zostają do następnej wersji (activate)
   await c.put('./', page);
@@ -58,7 +62,7 @@ let dobieram = null;
 const dobierz = baza => dobieram ??= (async () => {
   await caches.delete(POPRZEDNIA); // prosi o to strona najnowszej wersji, więc odłożony komplet nie jest już potrzebny
   const c = await caches.open(CACHE);
-  if (baza && new URL(baza).pathname === BAZA + 'produkty.txt' && !await c.match(baza)) await zapiszNowy(baza, await get(baza, {}));
+  if (baza && new URL(baza).pathname === BAZA + 'baza.txt' && !await c.match(baza)) await zapiszNowy(baza, await get(baza, {}));
   for (const u of REST) if (!await c.match(u)) try { await c.put(u, await get(u, {})); } catch (e) { if (!e.kod) throw e; } // pliku nie ma na serwerze: następny. Nie ma sieci: koniec, do następnego razu
 })().catch(() => {}).finally(() => { dobieram = null; });
 self.addEventListener('message', e => { if (e.data && e.data.typ === 'dobierz') e.waitUntil(dobierz(String(e.data.baza || ''))); });
@@ -74,8 +78,8 @@ self.addEventListener('activate', e => {
     .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== W_DRODZE && k !== POPRZEDNIA && !k.startsWith('szlif-en')).map(k => caches.delete(k))))
     // fonty ładowane kiedyś z Google (do 1.12.0) nie są już potrzebne
     .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /fonts\.(googleapis|gstatic)\.com/.test(k.url)).map(k => c.delete(k)))))
-    // ceny z gazetek i biblioteka do makra na własnym kluczu (do 1.47.0)
-    .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /\/(promocje\.json|vendor\/anthropic-sdk\.js)$/.test(new URL(k.url).pathname)).map(k => c.delete(k)))))
+    // ceny z gazetek i biblioteka do makra na własnym kluczu (do 1.47.0), baza w starym układzie (do 1.65.0)
+    .then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /\/(promocje\.json|produkty\.txt|vendor\/anthropic-sdk\.js)$/.test(new URL(k.url).pathname)).map(k => c.delete(k)))))
     // moduły z wersji starszych niż poprzednia, także te, których już nie ma
     .then(() => caches.open(CACHE)).then(async c => {
       const p = await c.match('./poprzednia'), byla = p ? await p.text() : '';
@@ -93,12 +97,12 @@ self.addEventListener('fetch', e => {
   if (url.hostname.endsWith('openfoodfacts.org')) return; // baza produktów zawsze z sieci
   if (url.origin === location.origin && url.searchParams.has('u')) return; // pytanie o numer wersji: prosto do serwera
 
-  // pliki z numerem wersji w adresie (produkty.txt?v=...) się nie zmieniają: z pamięci, bez pobierania w tle;
+  // pliki z numerem wersji w adresie (baza.txt?v=...) się nie zmieniają: z pamięci, bez pobierania w tle;
   // po zmianie numeru stara wersja wylatuje z pamięci
   if (req.mode !== 'navigate' && url.origin === location.origin && url.searchParams.has('v')) {
     if (kod(url.pathname) && starsza(url.searchParams.get('v'))) { e.respondWith(caches.match(req).then(hit => hit || Response.error())); return; }
     // duża baza po aktualizacji: póki nowa nie dojdzie, od razu działa poprzednia, zamiast żadnej
-    if (url.pathname === BAZA + 'produkty.txt') {
+    if (url.pathname === BAZA + 'baza.txt') {
       const nowa = caches.match(req).then(hit => hit || caches.match(req, { ignoreSearch: true }).then(stara => {
         if (stara) { const w = dobierz(req.url); try { e.waitUntil(w); } catch (x) {} }
         return stara || zSieci();

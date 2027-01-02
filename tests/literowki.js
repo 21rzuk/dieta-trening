@@ -24,7 +24,7 @@ ok(u.poczatek===1&&u.dwie===0&&u.inne===0,'sam początek słowa słabiej, dwie p
 ok(!u.krotkie&&!u.liczba,'krótkich słów i liczb nie zgaduje');
 
 await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').first().click();
-await p.fill('#q','nutella');await p.waitForFunction(()=>/Nutella/.test(document.querySelector('#fl').innerText)); // baza z produkty.txt wczytana
+await p.fill('#q','nutella');await p.waitForFunction(()=>/Nutella/.test(document.querySelector('#fl').innerText)); // duża baza wczytana
 const search=async q=>{await p.fill('#q',q);await p.waitForTimeout(150);return p.evaluate(()=>({n:[...document.querySelectorAll('#fl [data-a=pick]')].map(x=>(x.firstElementChild||x).firstChild.textContent.trim()),t:document.querySelector('#fl').innerText.includes('Podobne nazwy')}))};
 for(const[q,re]of[['kurcak',/^Kurczak/],['skyyr',/^Skyr/],['twróg',/^Twaróg/],['jajecznca',/^Jajecznica/],['serek wejski',/^Serek wiejski/],['jogrut naturalny',/^Jogurt naturalny/],['granloa',/^Granola domowa$/],['kotlet babic',/^Kotlet babci Zosi$/]]){
   const l=await search(q);ok(l.t&&l.n[0]&&re.test(l.n[0]),`„${q}” → ${l.n[0]}`)}

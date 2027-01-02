@@ -50,16 +50,40 @@ Zmierzone na pustym telefonie spowolnionym 4 razy (1.57.0, potem ta wersja), ł�
 
 ## Pierwsze słowo po stuknięciu w mikrofon
 
-Pierwsze zdanie jest najdroższe: trzeba ułożyć listę rzeczy do rozpoznania i spis 38 tysięcy produktów, a przeglądarka dopiero przy pierwszym użyciu układa wzory słów, osobno dla tekstu z polskimi literami i bez nich. Dawniej działo się to wszystko przy pierwszym podyktowanym słowie i ekran stał. Teraz:
+Pierwsze zdanie jest najdroższe: trzeba ułożyć listę rzeczy do rozpoznania, a przeglądarka dopiero przy pierwszym użyciu układa wzory słów, osobno dla tekstu z polskimi literami i bez nich. Dawniej działo się to wszystko przy pierwszym podyktowanym słowie i ekran stał. Teraz:
 
 - Gdy arkusz „Dodaj” albo mikrofon jest już na ekranie, `rozgrzej()` w `ui/app.js` robi to w tle, małymi kawałkami, i przepuszcza przez rozpoznawanie dwa próbne zdania (`robota` w `ui/rozumie.js`). Ich wynik nigdzie nie trafia.
 - Kto mówi, zanim robota się skończy, widzi swoje słowa w polu, a lista dochodzi sama (`poczeka`, najwyżej po 4 s). Kto pisze w „Dodaj”, dostaje listę od razu, a reszta liczy się na miejscu.
-- Duża baza wchodzi do użycia razem z gotowym spisem (`baza`). Spis to jeden długi tekst (`nowySpis` w `core/szukaj.js`), więc układa się w kilka milisekund.
+- Duża baza przychodzi z gotowym spisem słów, więc telefon niczego w niej nie układa (niżej: „Duża baza i szukanie”).
 - Nowy rodzaj zdania z dużą liczbą wzorów warto dopisać do `kroki`, inaczej pierwsze takie zdanie znowu zatrzyma ekran.
 
-Pilnują tego `tests/pierwsze-slowo.js` (najdłuższe zatrzymanie, ta sama lista na końcu) i `tests/spis.js` (spis znajduje to samo, co czytanie nazw słowo po słowie).
+Pilnuje tego `tests/pierwsze-slowo.js` (najdłuższe zatrzymanie, ta sama lista na końcu).
 
 Zmierzone na telefonie spowolnionym 4 razy, z rokiem wpisów, mówienie słowo po słowie zaczęte 0,3, 1, 2 i 3 s po stuknięciu, najdłuższe zatrzymanie: jedzenie 0,94, 1,30, 0,88 i 0,65 s (1.55.0), teraz 0,08–0,11 s; trening 0,44–0,53 s, teraz 0,06–0,13 s. Gdy telefon jest zajęty czymś jeszcze, pojedyncze słowo potrafi zatrzymać ekran na 0,25 s. Gdy całe zdanie wpadnie naraz w pierwszej pół sekundzie po stuknięciu, lista przychodzi na tak wolnym telefonie do 0,7 s później niż dawniej, ale ekran w tym czasie działa.
+
+## Duża baza i szukanie
+
+Telefon pobiera `baza.txt`: 38 709 produktów razem ze spisem słów, ułożone przy budowaniu (`node tools/baza.mjs` z `produkty.txt`). Nie ma w niej nic do czytania wiersz po wierszu. `core/baza.js` kładzie na pobranych bajtach tablice i od razu szuka. Nazwa kończy się na `.txt`, bo takie pliki GitHub Pages pakuje w drodze (1,25 MB zamiast 2,8 MB, o jedną dziewiątą więcej niż sam `produkty.txt`).
+
+Układ pliku, po kolei, liczby od najmłodszego bajtu:
+
+| Część | Co | Rozmiar |
+| --- | --- | --- |
+| nagłówek | znak „BSZ1”, liczba produktów `n`, ile z nich to piekarnie i sieci, liczba słów `t`, od którego słowa są znaki spoza jednego bajtu, długości pięciu ostatnich części | 16 × 4 B |
+| `kody` | kod kreskowy z jedynką na początku (zero z przodu nie ginie) | n × 8 B |
+| `nazP` | gdzie zaczyna się co ósma nazwa | n/8 × 4 B |
+| `rangi` | który to wiersz w `produkty.txt` (kolejność od najpopularniejszych) | n × 2 B |
+| `ile`, `dl` | długość listy produktów każdego słowa, długość słowa | t × 3 B |
+| `licz` | kcal, białko, tłuszcz, węglowodany, porcja, razy 10 | n × 10 B |
+| `sam` | z ilu słów jest sama marka | n |
+| słowa, słowa ze znakami spoza jednego bajtu | alfabetycznie, jedno pod drugim | |
+| listy | przy każdym słowie numery produktów: odstępy po 7 bitów w bajcie, najniższy bit to „zaczyna nazwę” | |
+| nazwy | `nazwa|polskie słowa|sztuka` | |
+| częste słowa | do pytania, czy to zwykłe jedzenie (`rzadka` w `core/nazwa.js`) | |
+
+Szukane słowo przegląda 0,2 MB różnych słów zamiast 1,4 MB nazw, a zestawy produktów to bity, więc „ma wszystkie słowa” to jedno `&`. Obiekt produktu powstaje dopiero, gdy produkt ma stanąć na liście. Lista podstawowa (dwa tysiące nazw) spisu nie ma: 50 KB tekstu przegląda się całe w kilkanaście mikrosekund. Wyniki układają się od najważniejszych i gdy lista jest pełna, dalszych nikt nie czyta.
+
+Zmierzone w Chromium na komputerze i z procesorem spowolnionym 4 razy (1.65.0, potem ta wersja): przygotowanie bazy po pobraniu 133 i 2 ms (574 i 8 ms), litera w szukaniu 7–22 i 1–3 ms (24–65 i 4–16 ms). Dalej się nie opłaca: samo skopiowanie 2,5 MB w pamięci to 1 ms, a z tych 2 ms większość to przeczytanie słów. `tests/spis.js` pilnuje, żeby `baza.txt` była z tego samego `produkty.txt` i znajdowała to samo, co czytanie nazw słowo po słowie.
 
 ## Skąd przychodzi nowa wersja
 
@@ -88,7 +112,7 @@ Najgorsza jest ta trzecia: telefon ma kreski, serwer przyjmuje pytanie i nic nie
 - Każde pobieranie ma koniec: 20 sekund bez ani jednego bajtu (`get` w `sw.js`, `naCzas` w `platform/`), 12 sekund na numer wersji, 10 na kod kreskowy. Nowe `fetch` też musi go mieć.
 - `sw.js` pobiera nową wersję po osiem plików, a gotowe odkłada do `szlif-w-drodze`. Urwana aktualizacja nie zaczyna od zera, bierze tylko brakujące pliki. Do głównej pamięci trafia dopiero komplet.
 - Baza produktów, fonty, ikony i czytnik kodów nie wstrzymują instalacji. Dochodzą po kolei w tle (`dobierz`), gdy strona dostanie od serwera odpowiedź, że ma najnowszą wersję.
-- Po zmianie `DBV` działa poprzednia `produkty.txt`, dopóki nowa nie dojdzie w całości. Nowy kod musi więc umieć przeczytać poprzedni plik: pola dopisuje się na końcu linii, a przy innym układzie zmienia się nazwę pliku.
+- Po zmianie `DBV` działa poprzednia `baza.txt`, dopóki nowa nie dojdzie w całości. Nowy kod musi więc umieć przeczytać poprzedni plik, a przy innym układzie zmienia się nazwę pliku. Kto ma w telefonie tylko plik pod starą nazwą, dostaje nowy razem z kodem (`install` w `sw.js`), żeby po aktualizacji bez zasięgu nie został bez bazy. Stary znika przy włączeniu nowej wersji.
 - `navigator.onLine` mówi tylko, czy jest Wi-Fi. Powód nieudanego zdjęcia bierze się z tego, czy pliki czytnika są w telefonie (`brakP`).
 
 Przejście z wersji starszej niż 1.53.0 idzie jeszcze przez jej `sw.js`. Bierze on nową stronę z sieci, a moduł poprzedniej wersji kasuje, gdy tylko dojdzie jego nowszy odpowiednik. Zasięg urwany w połowie zostawiał więc telefon bez żadnego kompletu i Szlif się nie otwierał. Dlatego skrypt na początku `index.html`, ten sam, który wczytuje `ui/app.js`:

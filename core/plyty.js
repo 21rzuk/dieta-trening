@@ -1,6 +1,6 @@
 /* PŁYTY: z historii treningów robi dyskografię. Bez DOM i bez losowości; z zewnątrz tylko lista ćwiczeń.
    Tytuł zależy tylko od tego treningu i wcześniejszych, więc nowa płyta nigdy nie zmienia tytułów starych. */
-import { zPamiecia, MND as MIESD } from './util.js?v=1.67.0';
+import { raz, zPamiecia, MND as MIESD } from './util.js?v=1.67.0';
 import { jp } from './trening.js?v=1.67.0';
 
 import { CW } from './cwiczenia.js?v=1.67.0';
@@ -38,7 +38,7 @@ const nameRow = zPamiecia(n => { const x = nz(n); return NAMES.find(([re]) => re
 const FILL = /^(na|z|ze|w|do|i|o|od|przy|the)$/i;
 /** Krótka nazwa wersalikami. Nieznane ćwiczenie: bez nawiasów i przyimków, całe słowa do 16 znaków. */
 export const shortName = name => {
-  const k = ODMIANA.has(nz(name)) ? null : nameRow(name); if (k) return k[1];
+  const k = odmiana(name) ? null : nameRow(name); if (k) return k[1];
   const ws = String(name || '').replace(/\([^)]*\)/g, ' ').trim().split(/\s+/).filter(x => x && !FILL.test(x));
   if (ws.length > 1 && /^wyciskanie$/i.test(ws[0])) ws.shift();
   let o = '';
@@ -79,11 +79,11 @@ Unoszenie nóg w zwisie|wisisz na drążku, nogi w górę
 Wspięcia na palce|stojąc na krawędzi, pięty w górę i w dół`.split('\n').map(x => { const [a, b] = x.split('|'); return [nz(a), b] }));
 export const prosto = n => OPIS.get(nz(n)) || (nameRow(n) || [])[3] || '';
 // Odmiana z listy („Przysiad goblet”), którą skrót zlałby ze zwykłym ćwiczeniem („Przysiad”), zostaje pod pełną nazwą
-const OGOLNE = new Set(CW.slice(0, 45).map(n => (nameRow(n) || [])[2])), ODMIANA = new Set(CW.slice(45).filter(n => OGOLNE.has((nameRow(n) || [])[2])).map(nz));
+const skrot = n => (nameRow(n) || [])[2], OGOLNE = raz(() => new Set(CW.slice(0, 45).map(skrot))), DALSZE = raz(() => new Set(CW.slice(45).map(nz))), odmiana = n => DALSZE().has(nz(n)) && OGOLNE().has(skrot(n));
 /** Nazwa ćwiczenia na liście. Skrót tylko ze słów, które są w pełnej nazwie („Ławka” z „Wyciskanie sztangi na ławce”). Inne słowa („Biceps hantlami” przy „Uginanie ramion z hantlami”)
     wyglądały na jednym ekranie jak dwa ćwiczenia, bo otwarte ćwiczenie stoi tam pod pełną nazwą. */
 const rdz = s => s.toLowerCase().replace(/ą/g, 'a').replace(/ę/g, 'e').split(/[^a-ząćęłńóśźż0-9°-]+/).filter(x => x.length > 2).map(x => x.slice(0, 3));
-export const label = zPamiecia(n => { const k = ODMIANA.has(nz(n)) ? null : nameRow(n), p = String(n || 'Ćwiczenie').trim(), w = k && rdz(p); return k && rdz(k[2]).every(x => w.includes(x)) ? k[2] : p }, 2000);
+export const label = zPamiecia(n => { const k = odmiana(n) ? null : nameRow(n), p = String(n || 'Ćwiczenie').trim(), w = k && rdz(p); return k && rdz(k[2]).every(x => w.includes(x)) ? k[2] : p }, 2000);
 
 const BWX = /podciąganie|poręczach|dipy/;                       // masa ciała + dociążenie
 const CORE = /unoszenie nóg|kolan do klatki|russian twist|shoulder taps|plank/; // bez ciężaru liczą się powtórzenia

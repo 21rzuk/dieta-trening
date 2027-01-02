@@ -1,5 +1,5 @@
 /* Nazwa ćwiczenia z tego, co ktoś napisał albo powiedział: „siady”, „rdl”, „ława wąsko”. Osobno od „Nowego planu” (plan-zdanie.js), bo potrzebna jest też przy otwarciu. Bez DOM. */
-import {nz} from './util.js?v=1.67.0';
+import {nz,raz} from './util.js?v=1.67.0';
 import {CW} from './cwiczenia.js?v=1.67.0';
 /* ---------- nazwa ćwiczenia ---------- */
 export const HAN=/hantl|hantel|hanlt|sztangiel|\bdb\b|dumbbel/,SZT=/sztang(?!iel)|gryf|barbell|laman|\bez\b/,WYC=/wyciag|\blin(k|a|e|y|ie)|\bbram|cable|kabl|sznur/,MAS=/maszyn|machine|atlas|smith|hammer strength/,SKO=/skos|incline|dodatni/;
@@ -15,9 +15,9 @@ const RZAD=[[/(front|przedni\w*).{0,6}(squat|przysiad|siad)|(squat|przysiad|siad
   [/^(?!.*\bgum).*(odwodz\w*|abduc\w*).{0,8}(nog|ud|bioder|maszyn)|^(odwodziciel\w*|abduc\w*)$/,'Odwodzenie nóg na maszynie'],[/^(?!.*\bgum).*(przywodz\w*|adduc\w*).{0,8}(nog|ud|bioder|maszyn)|^(przywodziciel\w*|adduc\w*)$/,'Przywodzenie nóg na maszynie'],[/(kickback|odrzut\w*|wykop\w*) .*(nog|posladk|noz)/,'Odrzut nogi w tył na wyciągu'],[/(glute bridge|^mostek|^mostki)/,'Mostek biodrowy'],[/kettl\w* swing|^swing\w*/,'Kettlebell swing'],
   [/^brzuszk\w*$|^(zwykl\w* )?(crunch\w*|spiec\w*( brzucha)?)$/,'Brzuszki'],[/side plank|(plank|desk)\w* (bok|bocz)\w*|(bocz\w*|bokiem) (plank|desk)/,'Plank bokiem'],[/ab ?wheel|(kolk|kolec)\w* do brzuch|rollout/,'Kółko do brzucha'],[/russian|ruski\w* skret/,'Russian twist'],[/pallof/,'Pallof press'],[/dead ?bug|martw\w* robak/,'Dead bug'],
   [/push ?pres/,'Push press'],[/pull ?over|przenosz\w* hantl/,'Przenoszenie hantla za głowę'],[/spider/,'Spider curl'],[/bayes/,'Uginanie ramion na wyciągu tyłem'],[/diament\w* pomp/,'Pompki diamentowe'],[/(lawk\w*|law[aey]|wyciskani\w*) wask/,'Wyciskanie sztangi wąsko']];
-const CALE=new Map(CW.map(n=>[slowa(n),n]));function slowa(n){return nz(n).replace(/[^a-z0-9-]+/g,' ').trim()}
+const CALE=raz(()=>new Map(CW.map(n=>[slowa(n),n])));function slowa(n){return nz(n).replace(/[^a-z0-9-]+/g,' ').trim()}
 /* {n: nazwa, sure: pewność, alt: inne możliwości}; null: nie ma jej w bibliotece */
-export function ktore(t){const c=CALE.get(slowa(t));if(c)return{n:c,sure:true,alt:[]};const o=glowne(t);if(o)return o;const x=t.split(' ').length<8&&RZAD.find(q=>q[0].test(t));return x?{n:x[1],sure:true,alt:[]}:null}
+export function ktore(t){const c=CALE().get(slowa(t));if(c)return{n:c,sure:true,alt:[]};const o=glowne(t);if(o)return o;const x=t.split(' ').length<8&&RZAD.find(q=>q[0].test(t));return x?{n:x[1],sure:true,alt:[]}:null}
 function glowne(t){ // dawna lista 45
   const h=re=>re.test(t),y=(k,...alt)=>({n:N[k],sure:!alt.length,alt:alt.map(a=>N[a])});
   if(h(/face|fejs|fej?s ?pul|przyciag.*(twarz|uszu)/))return y('face');

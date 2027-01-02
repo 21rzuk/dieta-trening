@@ -4,10 +4,10 @@
    Gdy dziennik nie mieści się już w localStorage (5 MB na iPhonie), całość zostaje w IndexedDB, a klucz fit.brakm mówi następnemu startowi, że ma na nią poczekać.
    Dopóki nie wiadomo, co leży w telefonie (brak fit.v1, a IndexedDB jeszcze nie odpowiedziała), zapisują się same dopiski: całość przykryłaby dziennik, którego jeszcze nie widać.
    Aplikacja natywna (Capacitor z wtyczką Filesystem): dochodzi plik stan.json w katalogu Library (w kopii iPhone'a w iCloud) i kopia raz dziennie w Documents/Kopie. Do pliku nic nie trafia, zanim nie zostanie przeczytany. */
-import {S,adopt,blank,odczyt,setS} from '../core/state.js?v=1.66.0';
-import {polacz} from '../core/kopia.js?v=1.66.0';
-import {today} from '../core/util.js?v=1.66.0';
-import {bezZmian,dopiski,kiedy,naloz,roznice,spisane,zapis,zmiana,zmianaWszystkiego} from '../core/zapis.js?v=1.66.0';
+import {S,adopt,blank,odczyt,setS} from '../core/state.js?v=1.67.0';
+import {polacz} from '../core/kopia.js?v=1.67.0';
+import {today} from '../core/util.js?v=1.67.0';
+import {bezZmian,dopiski,kiedy,naloz,roznice,spisane,zapis,zmiana,zmianaWszystkiego} from '../core/zapis.js?v=1.67.0';
 
 export const store={ok:true,persisted:false,ls:true,file:false};
 export const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};

@@ -34,6 +34,7 @@ import {srednio,zwykle} from '../core/typowe.js?v=1.66.0';
 import {calyDzien,karta,kartaInit,nastepnyPosilek,poprawki,popraw,wpiszProp,zestaw} from './karta.js?v=1.66.0';
 import {gdzieS,koniec as stoK,pasek as stoP,reczne,rusz as stoR,startB,stoperInit,trzyma as stoT,zgas as stoX} from './stoper.js?v=1.66.0';
 import {pokazPrzes,przes,przesInit} from './przesun.js?v=1.66.0';
+import {ruszone,rysuj} from './rysuj.js?v=1.66.0';
 import {polacz,toKopia} from '../core/kopia.js?v=1.66.0';
 import {NATIVE,del,flushNow,loadLocal,lsGet,lsSet,persist,put,startStore,store,wipeAll} from '../platform/store.js?v=1.66.0';
 /* Rzadkie części wczytują się po stuknięciu, które ich potrzebuje, a nazwy stąd dostają wartość dopiero wtedy. Dzięki temu przy otwarciu jest o połowę mniej kodu.
@@ -461,10 +462,10 @@ const wagaZm=()=>{const L=zakresW(),w=lastW(),o=L.length>1?r1(w)-r1(S.days[L[0]]
 const kalS=()=>sheet('Kalendarz',revCard(revNow())+regular(IC.go)+ // pod datą na górze Diety; dni otwierają się stuknięciem
   `<div class="btns fit"><label class="btn sec2 inny">Inny dzień<input type="date" id="dzien" value="${cur}" max="${shift(today(),365)}" aria-label="Wybierz inny dzień"></label><button class="btn sec2" data-a="wagaA">${lastW()?'Waga '+wagaZm():'Zapisz wagę'}</button></div>`,'',null,'kal');
 function render(){
-  whDrop();$('#v').innerHTML=tab==='dieta'?vDieta():vTrening();
+  const pb=$('.plb');whDrop();rysuj($('#v'),tab==='dieta'?vDieta():vTrening());
   const n=$('#nav');if(!n.firstChild)n.innerHTML=[['dieta','Dieta',IC.food],['trening','Trening',IC.gym]].map(t=>`<button data-a="tab" data-t="${t[0]}">${t[2]}${t[1]}</button>`).join('');
   for(const b of n.children)b.setAttribute('aria-current',tab===b.dataset.t); // te same przyciski: wyrzucenie tego z fokusem kosztuje dodatkowe układanie strony
-  tick();upBar();zakl();PLY.paint($('#v'));RU.daj('po',{tab,cur});
+  tick();upBar();if(pb!==$('.plb')||ruszone(pb))zakl();PLY.paint($('#v'));RU.daj('po',{tab,cur});
 }
 // zakładki na dole: wybrana jest cała na ekranie, z kawałkiem sąsiedniej (długa nazwa planu, „Większy tekst” na iPhonie); stuknięta (st) przesuwa się tylko o tyle, ile była ucięta, żeby nie uciekła spod palca przed drugim stuknięciem
 function zakl(x,st){const b=$('.plb'),c=b&&b.querySelector('[aria-expanded],[aria-pressed=true]');if(b&&x!=null)b.scrollLeft=x;if(!c)return;const r=b.getBoundingClientRect(),q=c.getBoundingClientRect(),l=q.left-r.left,p=q.right-r.right,[m,k,g]=st?[0,2,0]:[40,60,20],v=l<m?l-k:p>-m?Math.min(p+k,l-g):0;if(v)b.scrollLeft+=v}

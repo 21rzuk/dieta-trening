@@ -72,6 +72,7 @@ Czytaj tylko ten plik, którego dotyczy zmiana.
 | [docs/dieta.md](docs/dieta.md) | Ekran powitalny i cel kalorii, pulpit Diety i limit rzeczy na ekranie, posiłek jak ostatnio, sztuki, „Zjedz palcem”, paragon, etykieta |
 | [docs/trening.md](docs/trening.md) | Trening, basen i cardio, progres, Sędzia |
 | [docs/baza-produktow.md](docs/baza-produktow.md) | Skąd są produkty i jak odświeżyć bazę |
+| [docs/szybkosc.md](docs/szybkosc.md) | Ile trwa klatka po stuknięciu, co ją trzyma i jak to mierzyć |
 | [docs/zapis-danych.md](docs/zapis-danych.md) | Gdzie leżą wpisy, kopie, „Podaj” kodem QR |
 | [docs/start.md](docs/start.md) | Co wczytuje się przy otwarciu i skąd przychodzi nowa wersja |
 | [docs/dotyk.md](docs/dotyk.md) | Klawiatura iPhone'a i liczby przesuwane palcem: dlaczego tak, a nie prościej |

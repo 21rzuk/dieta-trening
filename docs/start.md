@@ -36,6 +36,24 @@ Pilnuje tego `tests/start.js`: najwyżej 800 KB kodu przy otwarciu, żadnej rzad
 
 Zmierzone na telefonie spowolnionym 4 razy, z rokiem wpisów (1.51.1, potem ta wersja): otwarcie 0,95 i 0,63 s, przy serwerze odpowiadającym po 5 sekundach 3,4 i 0,6 s, pierwsze „Dodaj” 0,25 i 0,09 s, mikrofon 0,22 i 0,10 s.
 
+## Jeden plik startu
+
+Kod otwarcia to 48 plików źródłowych. Każdy był osobnym pytaniem do `sw.js`, a przeglądarka nie zaczynała liczyć, dopóki nie doszedł ostatni. Na serwerze idzie więc jeden: `ui/start.js`, złożony przez `node tools/start.mjs`.
+
+- **Źródła zostają, jakie były.** Nikt nie pisze w `ui/start.js` ręką. Robi go `tools/wersja.js` przy zmianie numeru, a po późniejszej poprawce trzeba puścić `node tools/start.mjs` jeszcze raz. Gdy plik jest starszy niż źródła, mówią o tym `tests/start-plik.js`, `tools/wersja.js` bez numeru i `mozna.js` przed wgraniem.
+- **Kto go używa.** `index.html` na `*.github.io` i na `127.0.0.1`. Na `localhost`, w podglądach i na iOS starszym niż 16.4 idą osobne pliki, tak jak dawniej. Zmiana w źródle jest więc od razu widoczna na `localhost:8123`, a jak na serwerze, sprawdza się pod `127.0.0.1:8123` (testy: `URL0=http://127.0.0.1:8123/`).
+- **Części po stuknięciu** dalej piszą `import {nz} from '../core/util.js?v=…'`. Mapa importów w `index.html` kieruje te adresy do `ui/start.js`, więc wszyscy mają ten sam dziennik. Bez mapy (stary iOS) powstałyby dwie kopie danych, dlatego tam jednego pliku nie ma.
+- **Gotowe wyniki.** Moduł z listy `POLICZ` w `tools/start.mjs` tylko liczy na stałych tekstach, więc wykonuje się przy składaniu, a telefon czyta wynik. Tak robi `core/wbudowane.js` (lista 2264 produktów z porcjami): 1,9 ms zamiast 9,7.
+- **Pamięć telefonu.** Kto otwiera z jednego pliku, ma w pamięci znak `./razem` i `sw.js` nie pobiera już osobno modułów, które w nim są.
+- **Czcionki** pierwszego ekranu `index.html` bierze od razu, razem z kodem. Dawniej przeglądarka prosiła o nie dopiero po narysowaniu i układała stronę drugi raz. Za pierwszym razem w życiu tego nie robi, bo poszłyby z sieci przed kodem.
+- Skracanie nazw i odstępów (esbuild) nic nie dało, więc go nie ma.
+
+Co jeszcze liczyło się przy każdym otwarciu, choć nie musiało: spisy nazw ćwiczeń i potraw na święta (teraz `raz` w `core/util.js`, dopiero gdy ktoś zapyta) i sprawdzanie dziennika, które kopiowało każdą listę (`fixS`).
+
+Zmierzone w Chromium z rokiem wpisów i kodem w pamięci telefonu, od stuknięcia ikony do pierwszego obrazu, 1.66.0 i teraz: 148 i 100 ms, z procesorem spowolnionym 4 razy 456 i 292 ms (z osobnych plików, na starym iOS: 124 i 380 ms). Ten sam gotowy ekran jako zwykła strona, bez kodu i bez danych, to 40 i 148 ms, więc niżej się nie da. Z reszty największe są: przeczytanie dziennika (rok to pół megabajta) i samego kodu.
+
+Pilnuje tego `tests/start-plik.js`. `tests/aktualizacja.js` i `tests/bez-sieci.js` chodzą domyślnie na jednym pliku, a z `HOST=localhost` na osobnych.
+
 ## Pierwsze otwarcie w życiu
 
 Nowa osoba nie ma w telefonie nic, więc wszystko idzie z sieci. Dawniej ekran był pusty i szary, dopóki nie doszedł cały kod startu, a części szły w trzech kolejkach, bo przeglądarka dowiadywała się o następnych dopiero z poprzednich. Teraz:

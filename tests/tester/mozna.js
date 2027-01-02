@@ -56,6 +56,7 @@ async function naSucho(S,N){const vs=wersja(S),vn=wersja(N),rozne=(co,f=x=>x)=>[
   const kod=KOD.flatMap(k=>rozne(k,bezNumeru));uwagi.push(kod.length?`Zmienione pliki aplikacji (${kod.length}): ${kod.slice(0,14).join(', ')}${kod.length>14?'…':''}`:'Kod aplikacji jest ten sam co na serwerze.');
   if(!ma('galaz')&&kod.length&&liczba(vn)<=liczba(vs))powod(`Numer wersji ${vn} nie jest wyższy od ${vs} na serwerze`,'Telefony, które już ją mają, nie pobiorą zmian: node tools/wersja.js X.Y.Z');
   try{execFileSync(process.execPath,[path.join(N,'tools/wersja.js')],{encoding:'utf8',stdio:['ignore','pipe','pipe']})}catch(e){powod('tools/wersja.js zgłasza kłopot',String(e.stdout||e.message).trim().split('\n'))}
+  if(!ma('galaz')&&fs.existsSync(path.join(N,'tools/start.mjs')))try{execFileSync(process.execPath,[path.join(N,'tools/start.mjs'),N,'--sprawdz'],{stdio:'pipe'})}catch(e){powod('ui/start.js jest starszy niż źródła','Na serwerze Szlif otwiera się z niego, więc zmian nikt by nie zobaczył: node tools/start.mjs')}
   const p=pliki(N);if(p.length)powod('Bez internetu coś nie zadziała',p.map(([f,e])=>`${f}: ${e}`));
   for(const f of['baza.txt','vendor'].flatMap(k=>rozne(k))){const a=numer(S,f),b=numer(N,f);if(a&&b&&fs.existsSync(path.join(N,f))&&a.stala===b.stala&&a.v===b.v)powod(`${f} jest inny, a numer pod nim stary`,`Telefony zostaną przy starym pliku, bo trzymają go pod numerem ${b.v}. Zmień ${b.stala} (${b.m})`)}
   // produkty i podstawowe jedzenie: to, co ktoś wpisuje od miesięcy, nie może zniknąć ani zmienić kalorii po cichu

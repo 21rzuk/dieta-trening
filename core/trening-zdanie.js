@@ -4,13 +4,13 @@
    Zasada: niczego nie dopowiadać. Czego zdanie nie mówi, to null, a serii jest tyle, ile z niego wynika. plan: „jak w planie”, ost: „jak ostatnio”, brak: „bez wiosła”,
    ss: numer superserii, ten sam przy dwóch ćwiczeniach (core/superseria-zdanie.js), zm: poprawka do planu („jak w planie, tylko ostatnia 6”; i=-1 to ostatnia seria), rp: reszta treningu jest jak w planie (1) albo jak ostatnio (2), więc czego tu brakuje, dokłada core/inaczej.js. Czego czytnik nie rozumie, trafia do pom i widać to na liście.
    Kolejność: słowa i liczby (tokeny), zwroty (jak w planie, ostatnia, nie), nazwy, na końcu liczby każdego ćwiczenia (serie). */
-import {bezNumerow,bezSmieci,nz} from './util.js?v=1.64.0';
-import {ZNAK,dniOd,zDatami,daty} from './data.js?v=1.64.0';
-import {ktore} from './nazwa-cw.js?v=1.64.0';
-import {CW} from './cwiczenia.js?v=1.64.0';
-import {uslysz} from './uslyszane.js?v=1.64.0';
-import {maSS,pary,razem,znaki} from './superseria-zdanie.js?v=1.64.0';
-import {kgCzyR,roznice} from './inaczej.js?v=1.64.0';
+import {bezNumerow,bezSmieci,nz} from './util.js?v=1.65.0';
+import {ZNAK,dniOd,zDatami,daty} from './data.js?v=1.65.0';
+import {ktore} from './nazwa-cw.js?v=1.65.0';
+import {CW} from './cwiczenia.js?v=1.65.0';
+import {uslysz} from './uslyszane.js?v=1.65.0';
+import {maSS,pary,razem,znaki} from './superseria-zdanie.js?v=1.65.0';
+import {kgCzyR,roznice} from './inaczej.js?v=1.65.0';
 
 /* ---------- liczby słowami ---------- */
 const JED={dwoma:2,trzema:3,czterema:4,piecioma:5,szescioma:6,siedmioma:7,osmioma:8,dziewiecioma:9,jeden:1,jedna:1,jedno:1,jedne:1,jednej:1,dwa:2,dwie:2,dwoch:2,trzy:3,trzech:3,cztery:4,czterech:4,piec:5,pieciu:5,szesc:6,szesciu:6,siedem:7,siedmiu:7,osiem:8,osmiu:8,dziewiec:9,dziewieciu:9},

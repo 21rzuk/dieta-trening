@@ -1,13 +1,13 @@
 /* ---------- plan z tekstu ----------
    „Nowy plan”: jedno pole na zdanie z mikrofonu albo wklejone notatki, także kilka dni naraz. Czyta je core/plan-zdanie.js w telefonie, bez sieci,
    a pod polem od razu stoją gotowe dni. Pole otwiera A.zpNew w ui/app.js, żeby klawiatura wyszła w tym samym stuknięciu, a reszta dochodzi stąd. Poprawki (zp.fix) trzymają się ćwiczenia, więc zostają, gdy tekst rośnie dalej (dyktowanie). */
-import {EXLIB,WDL,goalTxt} from '../core/trening.js?v=1.64.0';
-import {nz,pl,same,today,uid} from '../core/util.js?v=1.64.0';
-import {S} from '../core/state.js?v=1.64.0';
-import {del,put} from '../platform/store.js?v=1.64.0';
-import {planZ} from '../core/plan-zdanie.js?v=1.64.0';
-import {$} from './ruch.js?v=1.64.0';
-export const VER='1.64.0'; // porównuje ją ui/app.js (taSama)
+import {EXLIB,WDL,goalTxt} from '../core/trening.js?v=1.65.0';
+import {nz,pl,same,today,uid} from '../core/util.js?v=1.65.0';
+import {S} from '../core/state.js?v=1.65.0';
+import {del,put} from '../platform/store.js?v=1.65.0';
+import {planZ} from '../core/plan-zdanie.js?v=1.65.0';
+import {$} from './ruch.js?v=1.65.0';
+export const VER='1.65.0'; // porównuje ją ui/app.js (taSama)
 let LIM,close,esc,gone,render,toast;export const init=u=>{({LIM,close,esc,gone,render,toast}=u)}; // z ui/app.js
 let zp=null;
 const ZPR=['5-8','8-12','12-15','max'];

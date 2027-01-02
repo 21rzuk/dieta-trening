@@ -2,9 +2,9 @@
    zdanie(tekst, kandydaci) dzieli tekst na produkty programowaniem dynamicznym po słowach, bo dyktowanie iOS nie stawia przecinków:
    każdy ciąg słów dostaje najlepszego kandydata i punkty, liczba idzie do produktu przed nią albo po niej, a wygrywa podział z największą sumą.
    Słowo bez kandydata lepiej oddać jako {brak} niż zgadywać; sure:false znaczy „pokaż, ale daj poprawić”. */
-import {nz,zPamiecia} from './util.js?v=1.64.0';
-import {zPaczki} from './paczka.js?v=1.64.0';
-import {ZNAK,dniOd} from './data.js?v=1.64.0';
+import {nz,zPamiecia} from './util.js?v=1.65.0';
+import {zPaczki} from './paczka.js?v=1.65.0';
+import {ZNAK,dniOd} from './data.js?v=1.65.0';
 
 /* ---------- odmiana ----------
    Rdzeń słowa: jedna końcówka mniej i bez ruchomego e (bułek = bułka, ogórek = ogórka). Po obu stronach ten sam, więc nie musi być ładny. */

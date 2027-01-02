@@ -3,16 +3,16 @@
    Zasady: zapisuje się tylko seria z kompletem liczb. Czego zdanie nie mówi, zostaje puste; plan podpowiada brakujący ciężar, ale wstawia go dopiero stuknięcie.
    „Jak w planie” bierze cele z planu, „jak ostatnio” serie z ostatniego razu. Czego czytnik nie zrozumiał, stoi pod listą. Zmiany z listy (fix) trzymają się słów ze zdania,
    więc zostają, gdy tekst rośnie dalej przy dyktowaniu. */
-import {naReke} from '../core/rece.js?v=1.64.0';
-import {porzadek} from '../core/superseria.js?v=1.64.0';
-import {S,trwaD} from '../core/state.js?v=1.64.0';
-import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.64.0';
-import {BWX,best,cardios,cdist,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.64.0';
-import {czyTrening as czySerie,dniTr,inne,jestTr,oCzym,trZ as trS,watpie} from '../core/trening-zdanie.js?v=1.64.0';
-import {poprawT,poprawka} from '../core/poprawka-trening.js?v=1.64.0';
-import {cardioZ} from '../core/cardio-zdanie.js?v=1.64.0';
-import {zPlanu} from '../core/inaczej.js?v=1.64.0';
-import {notatki} from '../core/kuchnia.js?v=1.64.0';
+import {naReke} from '../core/rece.js?v=1.65.0';
+import {porzadek} from '../core/superseria.js?v=1.65.0';
+import {S,trwaD} from '../core/state.js?v=1.65.0';
+import {dshort,e1,num,nz,pd,pl,shift,today,uid} from '../core/util.js?v=1.65.0';
+import {BWX,best,cardios,cdist,domyslny,jp,kg,lastSets,mkEx,noKg,oddW,plany} from '../core/trening.js?v=1.65.0';
+import {czyTrening as czySerie,dniTr,inne,jestTr,oCzym,trZ as trS,watpie} from '../core/trening-zdanie.js?v=1.65.0';
+import {poprawT,poprawka} from '../core/poprawka-trening.js?v=1.65.0';
+import {cardioZ} from '../core/cardio-zdanie.js?v=1.65.0';
+import {zPlanu} from '../core/inaczej.js?v=1.65.0';
+import {notatki} from '../core/kuchnia.js?v=1.65.0';
 // basen i bieganie wychodzą ze zdania pierwsze, serie czyta się z tego, co zostało; „kebab po basenie” nie ma minut ani kilometrów, więc to nie trening
 const trZ=(t,o)=>trS(cardioZ(t).tekst,o),czyCardio=t=>cardioZ(t).L.some(c=>c.min||c.m);
 export const czyTrening=t=>czyCardio(t)||czySerie(t);

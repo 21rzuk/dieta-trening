@@ -10,7 +10,6 @@ export {bezNazwy,garnek,resztki,nazwaGarnka,resztkiZ,potoczne,saNotatki,surowe} 
 export {przepis} from '../core/przepis.js?v=1.66.0';
 export {jedna,oczysc,rozdaj,zJaj} from '../core/czesc.js?v=1.66.0';
 export {czastki,naPotem} from '../core/czastka.js?v=1.66.0';
-export {podane,rozlicz} from '../core/podane.js?v=1.66.0';
 export {bezGadki,gadka,notka,skroty} from '../core/notka.js?v=1.66.0';
 export {slysze} from '../core/slysze.js?v=1.66.0';
 export {ROZN,ROZW,ALE,odejmij,zamienNa,prosciej,jakTamto} from '../core/roznica.js?v=1.66.0';

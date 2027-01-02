@@ -1779,7 +1779,7 @@ function szkicZ(){if(!booted)return;const e=$('#sheet :is(#q,textarea:is(#tzq,#z
 new MutationObserver(szkicT).observe($('#sheet'),{childList:true,subtree:true});document.addEventListener('input',()=>{szO=0;szkicT()});
 document.addEventListener('click',e=>{if(e.target.type==='file')szkicZ()},true); // aparat otwiera się nad Szlifem, a to wtedy najczęściej brakuje pamięci
 const szkicW=()=>{const s=lsGet('fit.szkic');if(!s)return 0;lsSet('fit.szkic','');try{return szkicP(JSON.parse(s),s)}catch(e){console.error(e);close();return 0}},szkicP=(x,s)=>{if(!(Date.now()-x.at<864e5))return 0;
-  szO=1;pg.par=x.p||null;const k=x.r,w=active();if(!k||k==='exn'&&!(w&&w.ex[x.e])||k==='ew'&&!S.workouts[x.w.id]||k==='q'&&x.j!==today()&&haslo(x.t,x.mow))return 0;
+  szO=1;pg.par=x.p||null;const k=x.r,w=active();if(!k||k==='exn'&&!(w&&w.ex[x.e])||k==='ew'&&!S.workouts[x.w.id]||k==='wl'&&!x.w||k==='q'&&x.j!==today()&&haslo(x.t,x.mow))return 0;
   addMeal=x.m;if(/^(q|wl|par)$/.test(k)){tab='dieta';cur=x.d;zNocy=+(cur!==today())}else{tab='trening';trSel=x.s}render(); // dzień szkicu: zdanie sprzed północy należy do tamtej kolacji
   if(k==='par')zPar(()=>PG.parShow(0));else if(k==='wl')zEt(()=>ET.wroc(x));
   else if(k==='ew')zPT(()=>{const w=S.workouts[x.w.id];PT.otworz(w,plW(w));PT.E.ex=x.w.ex;A.ewRys()});else if(k==='tzq')A.tzMow({...x.n,t:x.t});else if(k==='q'&&x.mow){Object.assign(mowP,{t:x.t,at:Date.now(),n:ileW()});A.mow({m:x.m,t:x.t})}

@@ -380,13 +380,20 @@ const WHMX={w:999,r:100},whAt=(b,st,n)=>r((n>0?Math.floor(b/st+1e-9)*st+n*st:n<0
 const whNb=(e,f,v)=>{const R=whR(e,f,v),a=whAt(R.b,R.st,-1),z=whAt(R.b,R.st,1);return R.none?['',kg(R.b)]:[a<(f==='r'?1:0)?'':kg(a),z>WHMX[f]?'':kg(z)]}; // sąsiednie wartości w polu: mniejsza nad liczbą, większa pod nią
 function wuSet(e,ei){ // rozgrzewka i krążki do nowego ciężaru
   const wu=$('#wu'+ei),x=wuT(e);if(wu&&wu.textContent!==x){wu.textContent=x;wu.hidden=!x}}
+/* Mniej powtórzeń niż cel w zapisanej serii: następne niezrobione z tym samym ciężarem dostają tę liczbę (Michał, 2 sty 2027), w górę nic, a cel (tr) stoi.
+   Zdjęty ptaszek albo poprawiona liczba najpierw oddaje to, co seria obniżyła (obn). Na czas nie, bo tam stoper sam wpisuje wynik. */
+const obn=new WeakMap();
+function zaNia(e,si){const s=e.sets[si],o=obn.get(s);if(o){for(const[x,r]of o.L)if(!x.done&&x.r===o.r)x.r=r;obn.delete(s)}
+  const n=num(s.r);if(!s.done||!n||!(n<e.tr)||jp(e.name)==='s')return;
+  const L=e.sets.slice(si+1).filter(x=>!x.done&&String(x.w)===String(s.w)&&num(x.r)>n).map(x=>[x,x.r]);if(L.length){for(const[x]of L)x.r=s.r;obn.set(s,{r:s.r,L})}}
 function setVal(w,ei,si,f,v,src){ // nowa wartość w serii; za kilogramami idą kolejne niezrobione serie z tą samą liczbą
-  // za powtórzeniami tylko przy pierwszym razie, bo wtedy dół zakresu z planu to domysł. Z celem i w pustych seriach zmiana dotyczy jednej (decyzja z 1.22.2)
+  // za powtórzeniami tylko przy pierwszym razie, bo wtedy dół zakresu z planu to domysł. Z celem i w pustych seriach zmiana dotyczy jednej, a mniejsza liczba idzie dalej dopiero z ptaszkiem (zaNia)
   const e=w.ex[ei],show=j=>{const s=e.sets[j],k=document.querySelector(`.sk[data-e="${ei}"][data-s="${j}"]`),el=document.querySelector(`input[data-f="${f}"][data-e="${ei}"][data-s="${j}"]`);
     if(k){k.querySelector('[data-p=w]').textContent=skP(e,s);k.querySelector('[data-p=r]').textContent=s.r||'–';k.setAttribute('aria-label',skA(e,s,j))}if(el&&el!==src)el.value=cm(v)};
   let old=e.sets[si][f];if(f==='r'&&src){if(!num(v)&&num(old))src.dataset.ost=old;else if(!num(old))old=src.dataset.ost} // skasowana i wpisana od nowa liczba dalej wie, co było przed skasowaniem
   e.sets[si][f]=v;show(si);if(f==='r')reczne(e.sets[si]);
   if(f==='w'||num(v)&&num(old)&&e.tw==null&&!lastSets(e.name,w.id))for(let j=si+1;j<e.sets.length;j++){const x=e.sets[j];if(x.done||String(x[f])!==String(old))break;x[f]=v;show(j)}
+  if(f==='r'&&e.sets[si].done){zaNia(e,si);for(let j=si+1;j<e.sets.length;j++)show(j)}
   if(f==='w')document.querySelectorAll('.ex.on .pr').forEach(x=>x.classList.remove('pr')); // to już nie propozycja
   if(f==='w'&&!wd)wuSet(e,ei); // przy kręceniu kołem dopiero po oderwaniu palca
   const g=document.querySelector(`.set.nx[data-e="${ei}"][data-s="${si}"] .wh[data-w="${f}"]`);if(g)whNb(e,f,v).forEach((t,i)=>{g.children[i].textContent=t})}
@@ -1496,6 +1503,7 @@ const A={
     const po=!s.done&&!!odz&&odz.s===s&&Date.now()-odz.at<(odz.v===wyn(s)?2e4:6e4);if(s.done)odz={s,t:s.t,v:wyn(s),at:Date.now()};
     s.done=!s.done;gone();if(s.done)s.t=po&&odz.t||Date.now();else delete s.t;selS=s.done?nextS(w,+d.e):{x:e,s:+d.s};
     if(s.done&&selS&&selS.x===e&&nil(e.sets[selS.s].r))e.sets[selS.s].r=s.r; // następna seria bez powtórzeń zaczyna od zrobionych przed chwilą
+    zaNia(e,+d.s);
     put('workouts',w.id);
     if(s.done){dzwP();if(!po){const j=SS.para(w.ex,+d.e);restLen=!w.ex.some(x=>x.sets.some(s=>!s.done))||(SS.nastepne(w.ex,+d.e)||{}).bez?0:Math.max(restFor(e.name),j<0?0:restFor(w.ex[j].name))*1000;restEnd=restLen&&Date.now()+restLen;lsSet('fit.rest',restEnd);lsSet('fit.restLen',restLen);if(!restLen)tick()}wake(true);if(pr)toast('Nowy rekord: '+e.name);else if(po)ok()}
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();if(s.done){RU.daj('seria',{ei:+d.e,w:num(s.w),r:num(s.r),rek:pr});ruchP()}

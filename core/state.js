@@ -1,7 +1,7 @@
 /* Rdzeń: stan danych S (dni, produkty, plany, treningi, ulubione, ustawienia) i proste odczyty. S zmienia się przez adopt albo setS;
    inne moduły dostają S jako żywe powiązanie, więc zawsze widzą aktualny stan. Bez DOM. */
-import {wJezyku} from './jezyk.js?v=1.66.0';
-import {dk,pd,shift,today} from './util.js?v=1.66.0';
+import {wJezyku} from './jezyk.js?v=1.67.0';
+import {dk,pd,shift,today} from './util.js?v=1.67.0';
 export const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski','Drugie śniadanie']; // numer stoi we wpisie (item.meal), więc nowe tylko na końcu; kolejność na ekranie daje kolej()
 export const DEF={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1};
 // Cele 0 = bez celu (od 1.17.0): nowa osoba bez profilu i bez własnego celu widzi tylko zjedzone kcal i białko.
@@ -13,15 +13,19 @@ export let S=blank();
 export const setS=v=>{S=v}; // nowy stan (np. po „Usuń wszystkie dane”)
 // Niepełny wpis (kopia poprawiana ręcznie albo z innego programu) dostaje brakujące listy, nazwę i datę, a coś, co w ogóle nie jest wpisem, znika.
 // Bez tego jeden zły wpis zatrzymuje rysowanie ekranu i nie widać też wszystkich dobrych. Dobrych wpisów nie zmienia.
-const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),list=x=>Array.isArray(x)?x.filter(isO):[],isD=k=>/^\d{4}-\d\d-\d\d$/.test(k);
+// Sprawdza każdy wpis z całego dziennika przy każdym otwarciu, dlatego idzie zwykłą pętlą jeden raz i niczego nie kopiuje, dopóki nie trafi na zły wpis.
+const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),isD=k=>/^\d{4}-\d\d-\d\d$/.test(k);
 const NAMED=new Set(['foods','routines','workouts','favs']); // bought i par mają inny kształt, core/paragon.js sam pomija niepełne
-const named=l=>{for(const x of l)if(typeof x.name!=='string')x.name=typeof x.name==='number'?String(x.name):'Bez nazwy';return l};
+const nazwij=x=>{if(typeof x.name!=='string')x.name=typeof x.name==='number'?String(x.name):'Bez nazwy'};
+const list=(L,zNazwa)=>{if(!Array.isArray(L))return[];for(let i=0;i<L.length;i++){const x=L[i];if(!isO(x))return list(L.filter(isO),zNazwa);if(zNazwa)nazwij(x)}return L};
 export function fixS(s=S){
   delete s.settings.promo; // przełącznik cen z gazetek z wersji do 1.47.0
-  for(const k of KINDS){if(!isO(s[k]))s[k]={};for(const id of Object.keys(s[k]))if(!isO(s[k][id])||k==='days'&&!isD(id))delete s[k][id];if(NAMED.has(k))named(Object.values(s[k]))}
-  for(const d of Object.values(s.days))d.items=named(list(d.items));
-  for(const x of[...Object.values(s.routines),...Object.values(s.workouts)])x.ex=named(list(x.ex));
-  for(const[id,w]of Object.entries(s.workouts)){if(w.nie)w.nie=named(list(w.nie));for(const e of[...w.ex,...w.nie||[]])e.sets=list(e.sets);if(!isD(w.date)){if(w.start>0)w.date=dk(new Date(w.start));else delete s.workouts[id]}}}
+  for(const k of KINDS){const m=s[k],zNazwa=NAMED.has(k);if(!isO(m)){s[k]={};continue}
+    for(const id in m){const x=m[id];if(!isO(x)||k==='days'&&!isD(id)){delete m[id];continue}
+      if(zNazwa)nazwij(x);if(k==='days')x.items=list(x.items,1);
+      else if(k==='routines')x.ex=list(x.ex,1);
+      else if(k==='workouts'){x.ex=list(x.ex,1);if(x.nie){x.nie=list(x.nie,1);for(const e of x.nie)e.sets=list(e.sets)}for(const e of x.ex)e.sets=list(e.sets);
+        if(!isD(x.date)){if(x.start>0)x.date=dk(new Date(x.start));else delete m[id]}}}}}
 const cale=(s,o)=>{o=wJezyku(o);s={...s,...o};s.settings={...DEF,...(o.settings||{})};fixS(s);return s};
 export const odczyt=o=>cale(blank(),o); // stan z zapisu, bez ruszania S
 export function adopt(o){if(!o||typeof o!=='object')return false;S=cale(S,o);return true}
@@ -42,5 +46,5 @@ export const kolej=k=>[0,4,1,2,3].filter(m=>m<4||S.settings.ds||day(k).items.som
 export const terazPos=(k,h)=>{const P=kolej(k).filter(m=>m!==3),je=m=>day(k).items.some(i=>i.meal===m),od=Math.max(1+P.map(je).lastIndexOf(true),P.indexOf(P.includes(4)?h<10?0:h<13?4:naKolacje(h)?2:1:h<11?0:naKolacje(h)?2:1));return P.slice(od)}; // posiłki, które jeszcze dziś przed kimś: po ostatnim wpisanym i nie wcześniejsze niż pora dnia
 export const tot=items=>items.reduce((a,i)=>(a.kcal+=i.kcal||0,a.p+=i.p||0,a.f+=i.f||0,a.c+=i.c||0,a),{kcal:0,p:0,f:0,c:0});
 export const wsorted=()=>Object.values(S.workouts).sort((a,b)=>b.start-a.start);
-export const active=()=>Object.values(S.workouts).find(w=>!w.end);
+export const active=()=>{for(const id in S.workouts)if(!S.workouts[id].end)return S.workouts[id]};
 export const lastSet=w=>Math.max(0,...w.ex.flatMap(e=>e.sets.filter(s=>s.done&&s.t).map(s=>s.t))); // godzina ostatniej odhaczonej serii

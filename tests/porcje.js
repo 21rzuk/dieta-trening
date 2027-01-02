@@ -25,9 +25,9 @@ const items=()=>p.evaluate(k=>(zapisane().days[k]||{items:[]}).items,D(0));
 const search=async q=>{await p.fill('#q','');await p.fill('#q',q);await p.waitForTimeout(250);return p.$$eval('#fl [data-a=pick]',e=>e.map(x=>x.firstElementChild?x.firstElementChild.firstChild.textContent.trim():x.textContent.trim()))};
 
 // baza: liczba i kształt
-const base=await p.evaluate(async()=>{const m=await import(document.querySelector('script[type=module]').src.replace('ui/app.js','core/foods.js'));
+const base=await p.evaluate(async()=>{const m=await import(document.querySelector('script[type=module]').src.replace(/ui\/(app|start)\.js/,'core/foods.js'));
   const bad=m.BASE.filter(f=>!f.name||!(f.kcal>=0)||!(f.p>=0)||!(f.f>=0)||!(f.c>=0)||!(f.g>0));const n=new Set(m.BASE.map(f=>f.name.toLowerCase()));
-  return{n:m.BASE.length,bad:bad.map(f=>f.name).slice(0,5),dup:m.BASE.length-n.size,u:m.UNITS.size,jajko:m.unitsOf('Jajko'),mleko:m.unitsOf('mleko 2%')}});
+  return{n:m.BASE.length,bad:bad.map(f=>f.name).slice(0,5),dup:m.BASE.length-n.size,u:m.BASE.filter(f=>m.unitsOf(f.name).length).length,jajko:m.unitsOf('Jajko'),mleko:m.unitsOf('mleko 2%')}});
 const zle=await p.evaluate(async()=>{const t=await(await fetch('produkty.txt')).text();return['3560070825271','5901948005025','5901529112180'].filter(c=>t.includes('\n'+c+'|'))});
 ok(!zle.length,'produkty.txt bez wpisów z niemożliwymi kaloriami (jabłko 20, bułka 527, emmentaler 0) '+zle);
 ok(base.n>1600,`BASE ma ${base.n} produktów (ok. 224 dawnych i ponad 1100 z USDA)`);
@@ -70,7 +70,7 @@ await p.locator('[data-a=editItem]',{hasText:'Jajko'}).click();await p.waitForTi
 await p.evaluate(()=>{const s=(dispatchEvent(new Event('pagehide')),zapisane()),d=n=>{const x=new Date();x.setDate(x.getDate()-n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};[400,150,150,160,140].forEach((g,j)=>{const k=d(j+1);s.days[k]=s.days[k]||{id:k,items:[]};s.days[k].items.push({id:'mp'+j,meal:1,name:'Kasza próbna',g,kcal:g*1.1,p:4,f:1,c:20})});s.savedAt=Date.now()+1e4;window.__zapis=JSON.stringify(s);addEventListener('pagehide',()=>localStorage['fit.v1']=window.__zapis)});await p.reload();await p.waitForTimeout(600);
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','kasza próbna');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(300);ok(await gl()==='Moja porcja: 150 g'&&await p.inputValue('#g')==='400','moja porcja to środkowa z pięciu ostatnich razy: '+await gl()+', a na start stoi ostatnia ('+await p.inputValue('#g')+' g)');await tap('#sheet [data-a=close]');await p.waitForTimeout(350);
 // tabela miar: zwykła porcja z samej nazwy i kalorii
-const tab=await p.evaluate(async L=>{const m=await import(document.querySelector('script[type=module]').src.replace('ui/app.js','core/miary.js'));
+const tab=await p.evaluate(async L=>{const m=await import(document.querySelector('script[type=module]').src.replace(/ui\/(app|start)\.js/,'core/miary.js'));
   return L.map(([name,kcal,g])=>{const f={name,kcal,g,n:'x'};return{name,g:m.typG(f),u:m.miary(f).map(x=>x.join(' ')).join(', ')}})},
   [['Oliwa z oliwek extra virgin (Marka)',822,100,10],['Masło ekstra 82% (Marka)',748,100,10],['Miód wielokwiatowy',320,100,20],['Musztarda stołowa',127,100,10],['Majonez dekoracyjny',690,100,15],['Dżem truskawkowy (słoik 280 g)',150,280,20],
    ['Pieprz czarny mielony',330,100,2],['Sól morska z młynka',0,100,2],['Cukier biały',400,100,5],['Kakao o obniżonej zawartości tłuszczu',309,100,10],['Ser gouda plastry',350,100,30],['Szynka z piersi indyka',100,100,30],['Chleb żytni razowy',220,100,35],
@@ -85,7 +85,7 @@ tab.forEach((x,i)=>{if(x.g!==oczek[i])ok(false,`${x.name}: ${x.g} g zamiast ${oc
 const u=n=>tab.find(x=>x.name.startsWith(n));
 ok(u('Oliwa').u==='łyżeczka 4.5, łyżka 14','oliwa z bazy: '+u('Oliwa').u);
 ok(u('Ser gouda').u==='plaster 20'&&u('Chleb żytni').u==='kromka 35'&&u('Orzechy').u==='garść 30'&&u('Mleko').u==='szklanka 250','plaster, kromka, garść, szklanka');
-const zla=await p.evaluate(async()=>{const s=document.querySelector('script[type=module]').src,F=await import(s.replace('ui/app.js','core/foods.js')),M=await import(s.replace('ui/app.js','core/miary.js'));
+const zla=await p.evaluate(async()=>{const s=document.querySelector('script[type=module]').src,F=await import(s.replace(/ui\/(app|start)\.js/,'core/foods.js')),M=await import(s.replace(/ui\/(app|start)\.js/,'core/miary.js'));
   return{lyz:F.BASE.filter(f=>{const u=Object.fromEntries(M.miary(f));return u['łyżeczka']>=u['łyżka']}).map(f=>f.name),duze:F.BASE.filter(f=>f.kcal>450&&f.g>=100&&!/kurcz|kacz|żeber|łopat|boczek|pizza|tort/i.test(f.name)).map(f=>f.name+' '+f.g),
     male:F.BASE.filter(f=>f.g<20&&/frytk|pieczark|marchew|kalarep|brokuł|kiełbas|udko|podudzi/i.test(f.name)).map(f=>f.name+' '+f.g)}});
 ok(!zla.lyz.length,'łyżka zawsze większa od łyżeczki '+zla.lyz);ok(!zla.duze.length,'nic powyżej 450 kcal nie zaczyna od 100 g '+zla.duze.join(', '));ok(!zla.male.length,'warzywa i mięso nie zaczynają od jednego plasterka '+zla.male.join(', '));

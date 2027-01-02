@@ -4,10 +4,10 @@
    Gdy dziennik nie mieści się już w localStorage (5 MB na iPhonie), całość zostaje w IndexedDB, a klucz fit.brakm mówi następnemu startowi, że ma na nią poczekać.
    Dopóki nie wiadomo, co leży w telefonie (brak fit.v1, a IndexedDB jeszcze nie odpowiedziała), zapisują się same dopiski: całość przykryłaby dziennik, którego jeszcze nie widać.
    Aplikacja natywna (Capacitor z wtyczką Filesystem): dochodzi plik stan.json w katalogu Library (w kopii iPhone'a w iCloud) i kopia raz dziennie w Documents/Kopie. Do pliku nic nie trafia, zanim nie zostanie przeczytany. */
-import {S,adopt,blank,odczyt,setS} from '../core/state.js?v=1.66.0';
-import {polacz} from '../core/kopia.js?v=1.66.0';
-import {today} from '../core/util.js?v=1.66.0';
-import {bezZmian,dopiski,kiedy,naloz,roznice,spisane,zapis,zmiana,zmianaWszystkiego} from '../core/zapis.js?v=1.66.0';
+import {S,adopt,blank,odczyt,setS} from '../core/state.js?v=1.67.0';
+import {polacz} from '../core/kopia.js?v=1.67.0';
+import {today} from '../core/util.js?v=1.67.0';
+import {bezZmian,dopiski,kiedy,naloz,roznice,spisane,zapis,zmiana,zmianaWszystkiego} from '../core/zapis.js?v=1.67.0';
 
 export const store={ok:true,persisted:false,ls:true,file:false};
 export const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
@@ -81,20 +81,23 @@ export const del=(kind,id)=>{delete S[kind][id];ruszone();zmiana(kind,id,S.saved
 let raw0=null,czas0=0,czasLs=0,z0=null; // całość z localStorage, taka, jak ją zostawiła poprzednia wersja; jej godzina; ostatnia godzina, którą localStorage pamięta; dopiski, które tam leżały
 /* Dopiski, których w S jeszcze nie ma, wpis po wpisie. Te spod „?” ktoś wpisał, zanim było widać dziennik, więc łączą się z nim jak kopia z innego telefonu: jabłko dochodzi do śniadania. */
 const doloz=z=>{if(!z)return 0;const k={...S},L=naloz(k,z,!znana);if(L.length)adopt(k);
-  if(znana&&z['?']){const T=blank(),M=naloz(T,{savedAt:z.savedAt,'?':z['?']},1).filter(x=>!x[2]);if(M.length){const w=polacz(odczyt(T),S).stan;setS({...S,...w,savedAt:Math.max(S.savedAt||0,w.savedAt||0)});for(const[r,id]of M)L.push([r,id])}}
+  if(znana&&z['?']){const T=blank(),M=naloz(T,{savedAt:z.savedAt,'?':z['?']},1).filter(x=>!x[2]);if(M.length){const w=polacz(odczyt(T),S).stan;setS({...S,...w,savedAt:Math.max(S.savedAt||0,w.savedAt||0)});for(const[r,id]of M){if(id&&S[r][id].u>T[r][id].u)S[r][id].u=po(S[r][id].u);L.push([r,id])}}}
   for(const x of L)zmiana(...x);return L.length};
+/* Całość zapisała wersja, która dopisków nie zna. Jej dzień jest późniejszy, ale ostatnich rzeczy nie widział, więc łączą się z nim, zamiast przegrać. */
+const obok=z=>doloz(z&&{savedAt:z.savedAt,'?':z});
 export function loadLocal(){raw0=lsGet('fit.v1');const o=czytaj(raw0);if(adopt(o)){znana=1;czas0=S.savedAt||0}zOst=lsGet('fit.z');z0=czytaj(zOst);if(doloz(z0)&&raw0)raw0=zapis(S);czasLs=S.savedAt||0}
 const newer=o=>o&&!wiped&&(o.savedAt||0)>(S.savedAt||0);
-/* Co dała IndexedDB: całość (js) i dopiski (zb). Bierze nowszą całość i późniejsze dopiski: każde mają wszystko od całości, więc wcześniejsze mogłyby już tylko przywrócić coś usuniętego.
-   Dopiski starsze od całości obok siebie: zapisała ją starsza wersja albo angielska, które ich nie znają, więc też dochodzą. Na końcu to, co ktoś wpisał, zanim baza odpowiedziała (moje). */
+/* Co dała IndexedDB: całość (js) i dopiski (zb). Bierze nowszą całość i późniejsze dopiski: wcześniejsze mogłyby już tylko przywrócić coś usuniętego.
+   Dopiski starsze od całości obok siebie: zapisała ją wersja, która ich nie zna. moje: to, co ktoś wpisał, zanim baza odpowiedziała. */
 function zBazy(js,zb,brakm){
   const t=js?kiedy(js):0,o=t>czas0?czytaj(js):null,z=czytaj(zb),tz=z&&z.savedAt||0,tl=z0&&z0.savedAt||0,moje=szczyt&&!bezZmian()?czytaj(dopiski(S)):null;let s=raw0,n=0;raw0=null;znana=1;
   if(o){setS(odczyt(o));spisane();s=js}
   if(o||tz>czasLs||tz<t&&tz>tl)n=doloz(z);
   if(o&&tl>=tz)n+=doloz(z0);
-  if(moje&&(o||n))n+=doloz(moje);z0=null;
+  if(moje&&(o||n))n+=doloz(moje);
+  if(tz<t&&t>=czas0)n+=obok(tl>tz?z0:z);z0=null;
   if(o&&!brakm)calosc();else{if(!o&&S.savedAt&&t!==czas0)idbSave(zapis(S));if(!bezZmian())dopisz()} // oba miejsca mają to samo
-  if(o||n){if(o&&n)s=zapis(S);hooks.adopted()}
+  if(o||n){if(n)s=zapis(S);hooks.adopted()}
   return s} // dziennik do odłożenia przed aktualizacją
 const zlacz=d=>{idb=d;d.onclose=()=>{idb=null;idbOpen().then(x=>{zlacz(x);if(znana&&!wiped)idbSave(zapis(S))}).catch(()=>{})}}; // iPhone potrafi zerwać połączenie, gdy Szlif leży w tle
 export function startStore(h){hooks={...hooks,...h};
@@ -104,11 +107,12 @@ export function startStore(h){hooks={...hooks,...h};
     if(wiped)return;zlacz(d);const s=zBazy(L[0],L[1],brakm);
     if(hooks.prev!=null&&s)idbPut({przed:JSON.stringify([{ver:hooks.prev,at:Date.now(),s},...await prevList()].slice(0,3))}).catch(()=>{})}).catch(()=>{if(!brakm)znana=1});
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(p=>store.persisted=!!p).catch(()=>{});
-  return brakm?Promise.race([zIdb,new Promise(k=>setTimeout(k,8000))]).then(()=>fileReady):fileReady} // brakm: dziennik jest tylko w IndexedDB, więc pierwszy ekran na nią czeka
+  store.baza=Promise.race([zIdb,new Promise(k=>setTimeout(k,8000))]); // od tej chwili wiadomo wszystko, co leży w telefonie
+  return brakm?store.baza.then(()=>fileReady):fileReady} // brakm: dziennik jest tylko w IndexedDB, więc pierwszy ekran na nią czeka
 
 /* Druga otwarta karta z tym samym dziennikiem (na Androidzie i komputerze ikona i przeglądarka mają wspólną pamięć). Karta bierze od niej nowsze rzeczy, gdy tylko się pojawią, i jeszcze raz przy powrocie na ekran i przy wyjściu. */
 function zInnej(){if(wiped||wKol||koniec)return;const js=lsGet('fit.v1');let n=0;
-  if(js&&kiedy(js)>(S.savedAt||0)){const moje=bezZmian()?null:czytaj(dopiski(S));if(adopt(czytaj(js))){spisane();n=1;if(moje)doloz(moje)}}
+  if(js&&kiedy(js)>(S.savedAt||0)){const moje=bezZmian()?null:czytaj(dopiski(S));if(adopt(czytaj(js))){spisane();n=1;if(moje){doloz(moje);if(zOst&&lsGet('fit.z')===zOst)obok(moje)}}} // kto zna dopiski, usuwa je, gdy zapisze całość
   if(zKarty()||n)hooks.adopted()}
 if(typeof document==='object'&&typeof addEventListener==='function'){
   addEventListener('storage',e=>{if(e.key!=='fit.v1'&&e.key!=='fit.z')return;if(e.newValue)zInnej();else setTimeout(()=>{if(!wiped&&S.savedAt&&!['fit.v1','fit.z','fit.brakm'].some(lsGet)){koniec=1;location.reload()}},600)}); // w drugiej karcie „Usuń wszystkie dane”

@@ -3,11 +3,11 @@
    moje: kupione, ulubione, własne i ostatnio jedzone, już w swojej kolejności. BASE: lista podstawowa. L: duża baza (n = nazwa bez ogonków z polskimi słowami).
    Słowo pasuje dosłownie (kawałek nazwy) albo odmienione: „mleka”, „kanapkę z szynką”. Najpierw to, czym produkt JEST (słowo na początku nazwy),
    potem to, co ma w środku: „ser” to ser żółty, nie serek i nie bułka z serem. */
-import {nz} from './util.js?v=1.66.0';
-import {near,typoAlts,vocab} from './foods.js?v=1.66.0';
-import {stem,zdrob} from './zdanie.js?v=1.66.0';
-import {numery} from './baza.js?v=1.66.0';
-import {Nazwy,bezOgonkow} from './nazwy.js?v=1.66.0';
+import {nz} from './util.js?v=1.67.0';
+import {near,typoAlts,vocab} from './foods.js?v=1.67.0';
+import {stem,zdrob} from './zdanie.js?v=1.67.0';
+import {numery} from './baza.js?v=1.67.0';
+import {Nazwy,bezOgonkow} from './nazwy.js?v=1.67.0';
 
 const MALE=/^(z|ze|w|we|na|do|i)$/,klucz=q=>q.split(/\s+/).filter(w=>w&&!MALE.test(w)).map(w=>stem(/^0([.,]0+)?%?$/.test(w)?'zero':w)).join(' '); // „piwo 0,0%” to „piwo zero”
 /* Jak się mówi, a jak jest w bazie. Całe zapytanie po rdzeniach słów, więc odmiana nie szkodzi. Po prawej początek nazwy, która ma być pierwsza. */

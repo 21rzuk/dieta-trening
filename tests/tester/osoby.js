@@ -1,7 +1,7 @@
 // Wymyślone osoby, w których rolę wchodzi tester. Dane liczone od podanego dnia, zawsze takie same.
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 
-module.exports=function osoby(now){
+module.exports=function osoby(now,zRokiem){ // zRokiem: dokłada osobę „rok” (tempo.js)
   const D=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return iso(d)};
   const T=(n,h=18)=>{const d=new Date(now);d.setDate(d.getDate()+n);d.setHours(h,0,0,0);return +d};
   let id=0;const uid=p=>p+(++id);
@@ -21,6 +21,8 @@ module.exports=function osoby(now){
   const basen=ile=>Object.fromEntries(Array.from({length:ile},(_,i)=>['b'+i,{id:'b'+i,u:1,kind:'cardio',name:'Basen',date:D(-7*(i+1)),start:T(-7*(i+1),19),end:T(-7*(i+1),19)+27e5,min:45,ex:[]}])); // co tydzień w ten sam dzień, więc aplikacja pyta „Basen?”
   const cel={kcal:2500,p:160,f:80,c:280};
   return[
+    ...(zRokiem?[{id:'rok',opis:'Rok wpisów: 365 dni jedzenia, 104 treningi, 26 basenów, dziś po śniadaniu',ekran:[393,852],iphone:336,tryb:'dark',
+      stan:{settings:{...cel,promo:0,band:[2350,2650],pr:[140,180],prof:{goal:'red',sex:'M',by:1995,h:180,act:'troche',tr:2,at:D(-10)}},days:{...jedzenie(365,['dlugi']),[D(0)]:{id:D(0),u:1,weight:64,items:[item('skyr',0),item('banan',0)]}},routines:plany(),workouts:{...treningi(52),...basen(26)}}}]:[]),
     {id:'nowa',opis:'Nowa osoba, pierwszy raz w aplikacji',ekran:[390,844],tryb:'light',nowa:1,stan:null},
     {id:'trening',opis:'Tylko trenuje, mały iPhone SE, tryb ciemny',ekran:[375,667],iphone:304,tryb:'dark',stan:{settings:{promo:0},routines:plany(),workouts:treningi(8)}},
     {id:'dieta',opis:'Tylko liczy kalorie, 30 dni wpisów, pisze na klawiaturze iPhone’a',ekran:[402,874],iphone:336,tryb:'light',stan:{settings:{...cel},days:jedzenie(30),favs:{}}},

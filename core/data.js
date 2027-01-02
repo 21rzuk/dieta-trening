@@ -1,8 +1,8 @@
 /* Data w notatce: „Push 28.12”, „28.12.2026 owsianka”, „2026-12-28”, „pon. 28 grudnia”. Mówi, którego dnia to było. Bez DOM.
    Dawniej „28.12” bywało serią 28 kg na 12, rok gramami owsianki, a wszystko trafiało do dzisiaj.
    zDatami(tekst, {trening, dzis}) zamienia datę (z dniem tygodnia obok) na jeden znak, który niesie liczbę dni od dzisiaj; ZNAK go znajduje, dniOd czyta. Znak nie jest literą ani cyfrą, więc reszta czytnika go nie widzi. */
-import {MND as MC} from './util.js?v=1.66.0';
-import {WZ} from './wzor.js?v=1.66.0';
+import {MND as MC} from './util.js?v=1.67.0';
+import {WZ} from './wzor.js?v=1.67.0';
 export const ZNAK=/[\ue600-\uefff]/g,dniOd=z=>z.charCodeAt(0)-0xef00;
 const bezO=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),MCB=MC.map(bezO);
 // za datą nie stoi miara ani dalszy ciąg liczby: „1.05 l”, „10.12 km”, „22.10x5” to nie daty

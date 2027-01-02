@@ -52,3 +52,4 @@ Cel 16,7 ms dla dwóch pierwszych nie jest osiągnięty. Ile musi zostać i co t
 - `toLocaleString('pl')` i `localeCompare('pl')` za pierwszym razem kosztują 9 i 6 ms. W widokach są `tys` i `abc` z `core/util.js`.
 - Płyty (`dyskografia` w `core/plyty.js`) dokładają się po kolei, a po zmianie treningu cofają tylko do niego. `put('workouts')` musi zmieniać `w.u`, bo po nim widać zmianę.
 - Zapis do `scrollTop` też każe ułożyć stronę na miejscu, nawet gdy nic nie przesuwa.
+- Długa lista rysuje najpierw to, co mieści ekran, a resztę po tej klatce: `reszta` w „Dodaj”, `dociag` w historii treningów (132 treningi: ok. 20 → 8 ms, potem 13 ms w następnej klatce). Widok „Okładki” tak podzielony był wolniejszy (20 → 24 ms), a mierzenie okładek przed rysowaniem nic nie dało.

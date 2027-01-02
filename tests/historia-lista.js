@@ -1,0 +1,14 @@
+// Test: „Wszystkie treningi” pokazuje od razu tyle, ile mieści ekran, a resztę zaraz po tej klatce. Każdy trening raz, po kolei, każdy miesiąc pod jednym nagłówkiem. Dane wymyślone.
+// 1) w głównym folderze: npx http-server -p 8123 -c-1   2) node tests/historia-lista.js [light|dark]
+let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'))}
+const fs=require('fs'),rok=require('./rok-dane'),CHROME=process.env.CHROME||(fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined);let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++};
+(async()=>{const b=await chromium.launch({...(CHROME?{executablePath:CHROME}:{}),args:['--no-sandbox']});
+for(const treningi of[110,7]){const S=rok(Date.now(),{dni:200,treningi}),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:process.argv[2]||'light',serviceWorkers:'block'}),p=await c.newPage(),bl=[];p.on('pageerror',e=>bl.push(e.message));
+await p.addInitScript(s=>{localStorage.setItem('fit.zdr','1');localStorage.setItem('fit.v1',s)},JSON.stringify(S));await p.goto(process.env.URL0||'http://localhost:8123/');await p.waitForSelector('#nav [aria-current=true]');await p.click('#nav [data-t=trening]');await p.waitForSelector('#v [data-a=histAll]');
+const w=await p.evaluate(async()=>{const W=()=>[...document.querySelectorAll('#sheet [data-a=showW]')].map(x=>x.dataset.id),d=n=>new Promise(r=>setTimeout(r,n));document.querySelector('#v [data-a=histAll]').click();const od=W();await d(200);const po=W(),h=[...document.querySelectorAll('#sheet .fh')].map(x=>x.textContent),k=[...document.querySelectorAll('#sheet .fh')].every(x=>x.nextElementSibling.matches('.card')&&x.nextElementSibling.children.length);
+  document.querySelector('#sheet [data-v=l]').click();document.querySelector('#sheet [data-a=close]').click();document.querySelector('#v [data-a=histAll]').click();document.querySelector('#sheet [data-v=p]').click();await d(200);return{od,po,h,k,okl:W().length}});
+const L=Object.values(S.workouts).filter(x=>x.end).sort((a,b)=>b.start-a.start).map(x=>x.id);
+ok(w.po.length===L.length&&new Set(w.po).size===L.length&&w.po.every((x,i)=>S.workouts[x].date===S.workouts[L[i]].date),`${L.length} treningów, każdy raz i po kolei`);
+ok(w.od.length<=20&&w.od.length===Math.min(L.length,w.od.length)&&w.od.every((x,i)=>x===w.po[i])&&(L.length<15?w.od.length===L.length:w.od.length>12),'od razu na ekranie: '+w.od.length);
+ok(new Set(w.h).size===w.h.length&&w.k,'miesiąc ma jeden nagłówek: '+w.h.join(', '));ok(w.okl===L.length,'szybkie przełączanie na okładki niczego nie dokłada: '+w.okl);ok(!bl.length,'bez błędów '+bl.slice(0,2));await c.close()}
+await b.close();console.log(fails?fails+' FAILED':'ALL PASSED');process.exit(fails?1:0)})();

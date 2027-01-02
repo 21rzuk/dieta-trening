@@ -1,7 +1,7 @@
 // Na co idzie czas otwarcia Szlifu (jeden plik startu, adres 127.0.0.1) w prawdziwym Safari: wstanie service workera, strona, kod, rysowanie. Rok zmyślonych wpisów. Warianty startu na przemian, za każdym razem Safari zamknięte i otwarte od nowa.
 // WAR=A,B,C,D  N=10. Katalogi wariantów: warianty.tgz obok (tylko zmienione pliki), A to sama wersja.
 const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('zlib'),crypto=require('crypto');
-const WAR=(process.env.WAR||'A,G,H,I').split(','),N=+(process.env.N||9),GALAZ=fs.existsSync(path.join(__dirname,'galaz.txt'))?fs.readFileSync(path.join(__dirname,'galaz.txt'),'utf8').trim():'main';
+const WAR=(process.env.WAR||'H,M,N,J').split(','),N=+(process.env.N||9),GALAZ=fs.existsSync(path.join(__dirname,'galaz.txt'))?fs.readFileSync(path.join(__dirname,'galaz.txt'),'utf8').trim():'main';
 module.exports=async({log,sleep,sh,shot,UDID,serwuj})=>{
   const TYP={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',json:'application/json; charset=utf-8',txt:'text/plain; charset=utf-8',svg:'image/svg+xml',png:'image/png',woff2:'font/woff2',wasm:'application/wasm',webmanifest:'application/manifest+json'};
   const R='/tmp/app-'+await serwuj(GALAZ);sh(`rm -rf /tmp/war && mkdir -p /tmp/war && tar -xzf ${__dirname}/warianty.tgz -C /tmp/war`);

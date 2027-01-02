@@ -7,7 +7,7 @@ const it=(name,g,kcal,meal)=>({id:name[0]+g+meal,name,g,kcal,p:10,f:5,c:10,meal}
 const STAN=()=>({settings:{setup:1,kcal:2500,p:150,kuch:''},days:{'2026-11-17':{id:'2026-11-17',items:[it('Banan',120,107,0),it('Ryż biały suchy',80,280,1),it('Twaróg półtłusty',200,230,2)]},'2026-11-18':{id:'2026-11-18',items:[it('Bułka kajzerka',60,174,0),it('Makaron suchy',100,350,1),it('Skyr naturalny',150,96,2)]}},savedAt:D('18T07:00')});
 (async()=>{const b=await chromium.launch({executablePath:fs.existsSync(CHROME)?CHROME:undefined,args:['--no-sandbox']}),errs=[];
 const L=[],proba=(...a)=>L.push(()=>jedna(...a)),jedna=async(nazwa,start,rob,stan=STAN())=>{const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:arg,serviceWorkers:'block',timezoneId:'Europe/Warsaw'});
-  await c.addInitScript(s=>{localStorage['fit.zdr']='1';localStorage['fit.nowe']='999';if(!localStorage['fit.v1'])localStorage['fit.v1']=s},JSON.stringify(stan));await c.route(u=>u.hostname!=='localhost',r=>r.abort());
+  await c.addInitScript(s=>{localStorage['fit.zdr']='1';localStorage['fit.nowe']='999';if(!localStorage['fit.v1'])localStorage['fit.v1']=s},JSON.stringify(stan));await c.route(u=>!/^(localhost|127\.)/.test(u.hostname),r=>r.abort());
   const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>errs.push(nazwa+': '+e.message));await p.clock.install({time:D(start)});
   // część plików wczytuje się po stuknięciu, a przy zajętym komputerze trwa to dłużej niż zegar testu
   const czekaj=async s=>{for(let i=0;i<150;i++){await p.clock.runFor(100);if(await p.locator(s+':visible').count())return p.clock.runFor(600);await new Promise(r=>setTimeout(r,50))}throw Error('nie ma '+s)};

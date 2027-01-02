@@ -18,7 +18,7 @@ const shot=async n=>{const f=path.join(OUT,String(++nr).padStart(2,'0')+'-'+n+'.
 async function film(n,fn){const f=path.join(OUT,String(++nr).padStart(2,'0')+'-'+n+'.mp4'),p=cp.spawn('xcrun',['simctl','io',UDID,'recordVideo','--codec=h264','--force',f]);await new Promise(ok=>{p.stderr.on('data',d=>/Recording started/.test(d)&&ok());setTimeout(ok,4000)});
   try{return await fn()}finally{await sleep(300);p.kill('SIGINT');await new Promise(ok=>{p.on('exit',ok);setTimeout(ok,8000)})}}
 async function serwuj(ref){sh(`git fetch -q --depth 1 origin ${ref}`,{cwd:TU});const s=sh('git rev-parse FETCH_HEAD',{cwd:TU}),d='/tmp/app-'+s;if(!fs.existsSync(d)){fs.mkdirSync(d);sh(`git archive ${s} | tar -x -C ${d}`,{cwd:TU})}ROOT=d;log('serwuję '+ref+' '+s.slice(0,7));return s}
-const laduj=async(u='http://localhost:8123/')=>{await strona.wyslij({load:u});await sleep(900);for(let i=0;i<40;i++){try{if(await js('return document.readyState==="complete"'))return}catch(e){}await sleep(250)}};
+const laduj=async(u='http://localhost:8123/')=>{await strona.wyslij({load:u});await sleep(900);for(let i=0;i<40;i++){try{if(await js('return document.readyState==="complete"&&/^http/.test(location.href)'))return}catch(e){}await sleep(250)}};
 function oddaj(stan){fs.writeFileSync(path.join(OUT,'log.txt'),dz.join('\n')+'\n');fs.writeFileSync(path.join(OUT,'stan.json'),JSON.stringify(stan));}
 (async()=>{let ok=1;try{await require(path.join(TU,'scenariusz.js'))({js,dotyk,pilot,shot,film,serwuj,laduj,log,sleep,sh,OUT,UDID,palec,strona})}catch(e){ok=0;log('PRZERWANE',String(e&&e.stack||e));try{await shot('przerwane')}catch(_){}}
   oddaj({ok,sek:Math.round((Date.now()-T0)/1000)});fs.writeFileSync('/tmp/koniec','1');try{await pilot('koniec',{},3000)}catch(e){}process.exit(0)})();

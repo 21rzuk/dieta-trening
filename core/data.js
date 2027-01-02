@@ -5,10 +5,10 @@ import {MND as MC} from './util.js?v=1.66.0';
 export const ZNAK=/[\ue600-\uefff]/g,dniOd=z=>z.charCodeAt(0)-0xef00;
 const bezO=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),MCB=MC.map(bezO);
 // za datą nie stoi miara ani dalszy ciąg liczby: „1.05 l”, „10.12 km”, „22.10x5” to nie daty
-const JEDN='(?!\\d|[.,:/-]\\d|\\s*(?:%|×|(?:kg|g|gr|gram\\p{L}*|dag|dkg|ml|l|litr\\p{L}*|szt\\p{L}*|zł|km|m|min\\p{L}*|h|godz\\p{L}*|sek\\p{L}*|x|razy|na|kcal|powt\\p{L}*|seri[aei])(?!\\p{L})))',R='(?: ?r(?:oku|[.])?(?!\\p{L}))?';
-const DATA=new RegExp('(?:(20\\d\\d)-(\\d\\d?)-(\\d\\d?)|(\\d\\d?)([./-])(\\d\\d?)\\5(20\\d\\d|\\d\\d)'+R+'|(\\d\\d?)([./])(0[1-9]|1[0-2])|(\\d\\d?)[. ]+('+MC.join('|')+'|'+MCB.join('|')+')(?!\\p{L})(?: (20\\d\\d)'+R+')?)[.]?'+JEDN,'giu');
-const TYG='(?:poniedzia|wtor|środ|śród|srod|czwart|piąt|piat|sobot|niedziel)\\p{L}*|(?:pon|wt|śr|sr|czw|pt|sob|ndz?|niedz)(?!\\p{L})',
-  TYG0=new RegExp('(^|[^\\p{L}])(?:(?:we?|na) +)?\\(?(?:'+TYG+')[.,)]* *$','iu'),TYG1=new RegExp('^[ ,]*\\(?(?:'+TYG+')[.)]*','iu');
+const JEDN='(?!\\d|[.,:/-]\\d|\\s*(?:%|×|(?:kg|g|gr|gram[a-zà-ỹ]*|dag|dkg|ml|l|litr[a-zà-ỹ]*|szt[a-zà-ỹ]*|zł|km|m|min[a-zà-ỹ]*|h|godz[a-zà-ỹ]*|sek[a-zà-ỹ]*|x|razy|na|kcal|powt[a-zà-ỹ]*|seri[aei])(?![a-zà-ỹ])))',R='(?: ?r(?:oku|[.])?(?![a-zà-ỹ]))?';
+const DATA=new RegExp('(?:(20\\d\\d)-(\\d\\d?)-(\\d\\d?)|(\\d\\d?)([./-])(\\d\\d?)\\5(20\\d\\d|\\d\\d)'+R+'|(\\d\\d?)([./])(0[1-9]|1[0-2])|(\\d\\d?)[. ]+('+MC.join('|')+'|'+MCB.join('|')+')(?![a-zà-ỹ])(?: (20\\d\\d)'+R+')?)[.]?'+JEDN,'giu');
+const TYG='(?:poniedzia|wtor|środ|śród|srod|czwart|piąt|piat|sobot|niedziel)[a-zà-ỹ]*|(?:pon|wt|śr|sr|czw|pt|sob|ndz?|niedz)(?![a-zà-ỹ])',
+  TYG0=new RegExp('(^|[^a-zà-ỹ])(?:(?:we?|na) +)?\\(?(?:'+TYG+')[.,)]* *$','iu'),TYG1=new RegExp('^[ ,]*\\(?(?:'+TYG+')[.)]*','iu');
 // słowa, które mogą stać przed samą datą w nagłówku
 const NAD='we?|ze?|na|dnia|dzień|dzien|data|wczoraj|przedwczoraj|dziś|dzisiaj|jedzenie|dieta|jadłospis|menu|posiłki|dziennik|jadł[ae]m|zjadł[ae]m|co',NAT=NAD+'|trening|sesja|siłownia|siłka|push|pull|legs?|upper|lower|fbw|full|body|góra|dół|nogi|klata|klatka|plecy|barki|ręce|[a-d]',
   przed=(n,r)=>new RegExp('(?:^|[\\n,;(])\\s*(?:(?:'+n+')[\\s:,.(–-]+)*'+r+'$','iu'),PJ=przed(NAD,''),PT=przed(NAT,''),TYLKO=new RegExp('^[\\s:.,)(–-]*(?:(?:'+NAT+')[\\s:.,)(–-]*)*$','iu');
@@ -24,7 +24,7 @@ export function daty(t,{trening=0,dzis=new Date}={}){const D0=new Date(dzis.getF
     if(dz===null)continue;
     if(trening?/\d/.test(w)||w.length>25||!pewna&&d<24&&!PT.test(w):!pewna&&(!PJ.test(t.slice(0,a).replace(TYG0,'$1'))&&!(d>23&&!po.trim())||m[9]==='/'&&d<mc&&!sam))continue;
     // „8.30 kawa, 12.10 obiad” to godziny: obok jest inna, o innych minutach i we właściwej kolejności
-    const h=!pewna&&d<24&&m[9]==='.'&&(T.some(x=>x.a!==a&&x.m!==m[10]&&(x.s==='.'||!sam)&&(x.a<a?x.v<d*60+mc:x.v>d*60+mc))||!trening&&d>4&&/[05]$/.test(m[10])&&/\p{L}/u.test(po));
+    const h=!pewna&&d<24&&m[9]==='.'&&(T.some(x=>x.a!==a&&x.m!==m[10]&&(x.s==='.'||!sam)&&(x.a<a?x.v<d*60+mc:x.v>d*60+mc))||!trening&&d>4&&/[05]$/.test(m[10])&&/[A-Za-zÀ-ÖØ-ỹ]/u.test(po));
     if(h||dz>(trening?0:pewna?60:14)||dz<(pewna?-2200:trening||sam||d>23?-180:-31)){if(pewna||trening&&sam)mam(null);continue} // rok bez sensownego dnia też nie może zostać gramami
     mam(dz)}
   return O}

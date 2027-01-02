@@ -105,6 +105,12 @@ Zmierzone w Chromium, 1.65.0 i teraz, rok wpisów, klawiatura na ekranie, osiem 
 
 Zmierzone z rokiem wpisów: pierwsze ułożenie 45 i 2–3 ms, ułożenie od nowa po zapisie 30 i 0,2 ms. Zostało to, czego nie da się nie zrobić: przejść raz przez rzeczy osoby. `tests/spis.js` pyta obie wersje spisu, ułożoną z góry i na żądanie, o każde słowo z bazy i porównuje odpowiedzi.
 
+## Pierwsze zdanie
+
+Pierwsze zdanie po otwarciu Szlifu kosztuje kilkadziesiąt razy więcej niż to samo zdanie powtórzone (1.65.0: 174 ms i 3 ms na komputerze). Nie liczenie tyle trwa, tylko układanie wzorów słów: przeglądarka robi to przy pierwszym użyciu każdego z nich.
+
+- **Litery.** `\p{L}` znaczy „litera dowolnego alfabetu świata” i każdy wzór z takim znakiem układał się od połowy do jednej milisekundy. Było ich 598. Zakres `a-zà-ỹ` (we wzorach z flagą `i`) albo `A-Za-zÀ-ÖØ-ỹ` (bez niej) układa się 0,03–0,05 ms i ma polskie, wietnamskie, greckie i cyrylicę. Zamienia to `node tools/litery.mjs`. To samo dotyczy `\p{Lu}`: w zwykłym tekście wystarczy `w===w.toUpperCase()`.
+
 ## Skąd przychodzi nowa wersja
 
 Strona i kod idą zawsze z pamięci telefonu, bez pytania serwera. Nowa wersja dochodzi obok:

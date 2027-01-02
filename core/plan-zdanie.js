@@ -19,8 +19,8 @@ const LICZ={jeden:1,jedna:1,jedno:1,jednej:1,jednym:1,dwa:2,dwie:2,dwoch:2,trzy:
 const SER=/^(seri[aeięi]|serii|serie|serye|ser|sety?|setow|sets?|seriach|razy)$/,OBW=/^(obwod\w*|rund\w*|kolk\w*|kolejk\w*|okrazen\w*)$/,POW=/^(powt\w*|reps?|ruch(y|ow)|p)$/,KG=/^(kg|kilo|kilogram\w*|kilosow|lbs?)$/,CZAS=/^(s|sek|sekund\w*|min|minut\w*|'|''|"|h|godz\w*|km|m|metr\w*)$/,MAX=/^(max|maks|maksa|maxa|maksie|maxie|maksymaln\w*|maximum|maksimum|amrap|upadku|upadek|oporu|wyczerpania|zalamania)$/;
 
 function tok(line){
-  const T=[],s=line,re=/\d+(?:[.,]\d+(?![\d,.]*\d{0,2},))?(?=\D|$)|\p{L}[\p{L}]*(?:-\p{L}+)*|''|\S/gu;let m;
-  while(m=re.exec(s)){const o=m[0],r=nz(o);T.push({o,r,a:m.index,b:re.lastIndex,t:/^\d/.test(o)?'n':/^\p{L}/u.test(o)?'w':'z',v:/^\d/.test(o)?+o.replace(',','.'):undefined})}
+  const T=[],s=line,re=/\d+(?:[.,]\d+(?![\d,.]*\d{0,2},))?(?=\D|$)|[A-Za-zÀ-ÖØ-ỹ][A-Za-zÀ-ÖØ-ỹ]*(?:-[A-Za-zÀ-ÖØ-ỹ]+)*|''|\S/gu;let m;
+  while(m=re.exec(s)){const o=m[0],r=nz(o);T.push({o,r,a:m.index,b:re.lastIndex,t:/^\d/.test(o)?'n':/^[A-Za-zÀ-ÖØ-ỹ]/u.test(o)?'w':'z',v:/^\d/.test(o)?+o.replace(',','.'):undefined})}
   // słowne liczby, także złożone; „te sztangi” nie są liczbą, a „jedną ręką” to nazwa
   for(let i=0;i<T.length;i++){let v=LICZ[T[i].r];if(T[i].t!=='w'||v===undefined)continue;if(/^jedn/.test(T[i].r)&&!(T[i+1]&&SER.test(T[i+1].r)))continue;
     if(v>=20&&T[i+1]&&LICZ[T[i+1].r]<10&&T[i+1].t==='w'){v+=LICZ[T[i+1].r];T.splice(i+1,1)}T[i]={...T[i],t:'n',v,sl:1}}
@@ -127,14 +127,14 @@ function komorki(L){ // tabela z notatek albo z arkusza: kolumny zamienione na �
 function wiersze(tekst){
   let t=String(tekst??'').slice(0,12000).replace(/\r/g,'').replace(/[×✕✖хХ]/g,'x').replace(/[–—−‒]/g,'-').replace(/[\u00a0\u2009\u202f]/g,' ').replace(/(https?:\/\/|www\.)\S+/gi,' ').replace(/[„”“"]/g,' ').replace(/(\d) ?\* ?(?=\d)/g,'$1x').replace(/[*_`]+/g,(m,i,s)=>m.length>1||/\S/.test((s[i-1]||' ')+(s[i+1]||' '))?'':m).replace(/[\p{Extended_Pictographic}\ufe0f\u200d]/gu,' ').replace(/<[^>]{1,40}>/g,' ');
   t=t.replace(/(\d)\s*(serie|serii)\s*[x]\s*/gi,'$1 $2 x ');
-  t=t.replace(/(\d)[ \t]*[x*][ \t]*(?!\p{L})/giu,'$1 x ').replace(/(\d)[ \t]*x[ \t]*(?=(max|maks|amrap|do )[a-z]*)/gi,'$1 x ').replace(/(^|\s)x(?=\d)/gim,'$1x ').replace(/(super|gigant)\s?-?(seri|set)[a-ząę]*(\s*(nr\s*)?([a-d]|\d)(?![\p{L}\d]))\s*[-:.]?\s*(?=\S)/giu,'superseria ').replace(/\b(m[oó]j|aktualny|obecny)\s+max\w*\s*[-:]?\s*\d+([.,]\d+)?\s*(kg)?/giu,' ');
-  t=t.replace(/(?:\|\s*|\s)(\d{1,2})\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2})(?=\s*($|\n|\s\p{L}|\s\d+[.)]))/gu,(m,a,b,c)=>+a<=10&&+c>=+b?' '+a+' x '+(b===c?b:b+'-'+c)+' ':m);
-  t=t.replace(/(\d\s*x|(\d|\p{L}+)\s+razy)\s+(w tygodniu|na tydzie[nń]|w tyg\.?)/giu,' ');
+  t=t.replace(/(\d)[ \t]*[x*][ \t]*(?![a-zà-ỹ])/giu,'$1 x ').replace(/(\d)[ \t]*x[ \t]*(?=(max|maks|amrap|do )[a-z]*)/gi,'$1 x ').replace(/(^|\s)x(?=\d)/gim,'$1x ').replace(/(super|gigant)\s?-?(seri|set)[a-ząę]*(\s*(nr\s*)?([a-d]|\d)(?![a-zà-ỹ\d]))\s*[-:.]?\s*(?=\S)/giu,'superseria ').replace(/\b(m[oó]j|aktualny|obecny)\s+max\w*\s*[-:]?\s*\d+([.,]\d+)?\s*(kg)?/giu,' ');
+  t=t.replace(/(?:\|\s*|\s)(\d{1,2})\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2})(?=\s*($|\n|\s[A-Za-zÀ-ÖØ-ỹ]|\s\d+[.)]))/gu,(m,a,b,c)=>+a<=10&&+c>=+b?' '+a+' x '+(b===c?b:b+'-'+c)+' ':m);
+  t=t.replace(/(\d\s*x|(\d|[a-zà-ỹ]+)\s+razy)\s+(w tygodniu|na tydzie[nń]|w tyg\.?)/giu,' ');
   const dl=t.split('\n').filter(l=>l.trim());
   // jeden długi wiersz: wypunktowanie w środku zamienione na nowe wiersze
   t=(dl.length?t.split('\n'):[]).map(l=>{if(l.length<90)return l;let k=0;
     const num=l.match(/(^|\s)\d{1,2}[.)]\s+(?=\S)/g)||[];if(num.length>=3&&/^\s*1[.)]\s/.test(l.slice(l.search(/\d{1,2}[.)]\s/))))l=l.replace(/(^|\s)(\d{1,2})[.)]\s+(?=\S)/g,(m,a,n)=>+n===k+1||+n===k||+n===1?(k=+n,'\n'+n+'. '):m);
-    if((l.match(/\s[-•]\s+(?=\p{L})/gu)||[]).length>=3)l=l.replace(/\s[-•]\s+(?=\p{L})/gu,'\n- ');
+    if((l.match(/\s[-•]\s+(?=[A-Za-zÀ-ÖØ-ỹ])/gu)||[]).length>=3)l=l.replace(/\s[-•]\s+(?=[A-Za-zÀ-ÖØ-ỹ])/gu,'\n- ');
     if(/(^|\s)A\s+\p{Lu}/u.test(l)&&/\d\s+B\s+\p{Lu}/u.test(l))l=l.replace(/(^|\s)(trening\s+)?([A-D])\s+(?=\p{Lu})/giu,(m,a,b,c)=>c===c.toUpperCase()?'\nTrening '+c+'\n':m);
     l=l.replace(/\s+(PUSH|PULL|LEGS|FBW|UPPER|LOWER|GÓRA|DÓŁ|NOGI|PLECY|KLATKA|BARKI|RAMIONA)\s*(?=\n)/g,'\n$1');
     return l.replace(/\s(?=(trening|dzie[nń])\s+([a-h]|\d)\b)/gi,'\n').replace(/\s(?=superseria\s+(\d|\p{Lu}))/gu,'\n')}).join('\n');
@@ -149,7 +149,7 @@ export function planZ(tekst){tekst=bezSmieci(tekst).replace(/[.;,]+[ \t]*(?=\r?\
   const numer=W.filter(w=>w.num).length>=3,wiele=W.filter(w=>w.txt).length>3;
   const gl=W.filter(w=>w.T.some(x=>GLOWA.test(x.r))),wzorow=gl.length?gl.filter(w=>w.ws).length/gl.length:0;
   const dni=[],pom=[];let D=null,E=null,obw=null,poPlusie=false;
-  const nowy=(name,wd,mocny)=>{if(name){const q=name.replace(/\s*\([^)]*\)?/g,'').replace(/[\s\-:]+$/,'');if(/\p{L}{2}/u.test(q))name=q}D={name:name||null,wd:wd??null,ex:[],mocny};dni.push(D);E=null;obw=null;return D};
+  const nowy=(name,wd,mocny)=>{if(name){const q=name.replace(/\s*\([^)]*\)?/g,'').replace(/[\s\-:]+$/,'');if(/[A-Za-zÀ-ÖØ-ỹ]{2}/u.test(q))name=q}D={name:name||null,wd:wd??null,ex:[],mocny};dni.push(D);E=null;obw=null;return D};
   const zamknij=()=>{E=null};
   const dodaj=words=>{if(!D){const o=obw;nowy(null,null,0);obw=o}const e={w:words,s:undefined,r:undefined};if(obw)e.obw=obw;D.ex.push(e);return E=e};
   const mocne=W.some(w=>w.data)||W.some(w=>w.T.some((x,i)=>x.t==='w'&&(dzien(x.r)!==undefined&&x.r.length>2||MARK.test(x.r)&&T1(w.T[i+1]))));
@@ -200,12 +200,12 @@ export function planZ(tekst){tekst=bezSmieci(tekst).replace(/[.;,]+[ \t]*(?=\r?\
         const podtytul=mocne&&!n.mocny; // „Klatka:” pod „Poniedziałek” to tylko część dnia
         if(podtytul&&D){zamknij();obw=null;if(!D.ex.length&&!D.name&&n.name)D.name=ladna(n.name)}
         else{let nm=n.name;if(koniecW||w.h){const r=w.txt.replace(/[:.\s]+$/,'');if(!w.ws&&(!n.name||r.length>n.name.length+2)&&n.wd===undefined&&r.length<50)nm=n.name&&n.cz&&r.length>n.name.length+18?n.name:r}
-          if(!w.ws&&n.wd!==undefined&&!T.slice(n.j).some(x=>x.t==='w'&&GLOWA.test(x.r))){const r=w.txt.replace(new RegExp('^[^\\p{L}]*\\p{L}+\\.?','u'),'').replace(/^[\s\-:,.(]+|[:.\s)]+$/g,'');if(r&&r.length<45&&/\p{L}/u.test(r))nm=r}
+          if(!w.ws&&n.wd!==undefined&&!T.slice(n.j).some(x=>x.t==='w'&&GLOWA.test(x.r))){const r=w.txt.replace(/^[^A-Za-zÀ-ÖØ-ỹ]*[A-Za-zÀ-ÖØ-ỹ]+\.?/,'').replace(/^[\s\-:,.(]+|[:.\s)]+$/g,'');if(r&&r.length<45&&/[A-Za-zÀ-ÖØ-ỹ]/u.test(r))nm=r}
           if(D&&!D.ex.length&&D.mocny&&!D.name&&n.wd===undefined&&nm)D.name=ladna(nm);else if(D&&!D.ex.length&&D.wd==null&&n.wd!==undefined&&!D.name)D.wd=n.wd;else nowy(nm&&ladna(nm),n.wd,n.mocny)}
         i=n.j;while(T[i]&&/^[:.\-,)]$/.test(T[i].r))i++;
-        if(!w.ws&&(w.h||n.wd!==undefined)&&i<T.length&&!T.slice(i).some(x=>x.t==='w'&&GLOWA.test(x.r))){if(!D.name){const q=w.txt.slice(T[i].a).replace(/\([^)]*\)/g,'').replace(/^[\s\-:]+/,'');if(/\p{L}/u.test(q)&&q.length<45)D.name=ladna(q)}return}
+        if(!w.ws&&(w.h||n.wd!==undefined)&&i<T.length&&!T.slice(i).some(x=>x.t==='w'&&GLOWA.test(x.r))){if(!D.name){const q=w.txt.slice(T[i].a).replace(/\([^)]*\)/g,'').replace(/^[\s\-:]+/,'');if(/[A-Za-zÀ-ÖØ-ỹ]/u.test(q)&&q.length<45)D.name=ladna(q)}return}
         if(w.h&&!w.ws){ // „### PONIEDZIAŁEK (…) - Góra + Pośladki”
-          const q=w.txt.slice(T[i]?.a??w.txt.length).replace(/\([^)]*\)/g,'').replace(/^[\s\-:]+/,'');if(q&&!D.name)D.name=ladna(q);else if(q&&/\p{L}/u.test(q)&&n.wd!==undefined)D.name=ladna(q);return}
+          const q=w.txt.slice(T[i]?.a??w.txt.length).replace(/\([^)]*\)/g,'').replace(/^[\s\-:]+/,'');if(q&&!D.name)D.name=ladna(q);else if(q&&/[A-Za-zÀ-ÖØ-ỹ]/u.test(q)&&n.wd!==undefined)D.name=ladna(q);return}
       }}
     else if(!w.ws&&w.txt.length<45&&!T.some(x=>x.t==='w'&&GLOWA.test(x.r))&&T.some(x=>x.t==='w')&&(w.h||/:$/.test(w.txt)||nast&&(nast.ws||nast.num)&&!w.num&&(!W[wi-1]||!W[wi-1].T.length)&&!mocne)){ // „Upper 1”, „Sesja siłowa:”
       if(!(mocne&&D&&!w.h))nowy(ladna(w.txt.replace(/:$/,'')),null,0);else zamknij();return}

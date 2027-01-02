@@ -1,6 +1,6 @@
 /* Rdzeń: jedzenie. Baza wbudowana (BASE), grupy do podmiany składnika, sztuki, przygotowanie (PREP), ostatnio jedzone, ulubione,
    Open Food Facts (przeliczenie produktu). Bez DOM. */
-import {abc,dshort,mala,num,nz,pd,r,r1,raz,same,shift,today,zPamiecia} from './util.js?v=1.68.0';
+import {abc,dshort,mala,num,nz,nzWiele,pd,r,r1,raz,same,shift,today,zPamiecia} from './util.js?v=1.68.0';
 import {S} from './state.js?v=1.68.0';
 import {BASE,UNITS} from './wbudowane.js?v=1.68.0';
 export {BASE,UNITS};
@@ -176,7 +176,7 @@ export function prepFor(n){const o=(S.settings.prep||{})[nz(n)];if(o&&o.m)return
 export const prepLine=l=>[l.m,l.s,l.d,l.x].filter(Boolean).join(' · ');
 export const prepShort=l=>l.m+(/°C|W$/.test(l.s||'')?' '+l.s:'')+(l.d?' · '+String(l.d).split(', ')[0]:'');
 /* ile waży cała sztuka, gdy to rzecz na sztuki: z miar domowych i ze zwykłej porcji na liście (bułka 57 i 60 g) */
-let porcje=null;const calaSzt=name=>{const s=unitsOf(name).find(u=>u[0]==='szt.');if(!s)return[];porcje=porcje||new Map(BASE.map(f=>[nz(f.name),f.g]));return[s[1],porcje.get(nz(name))].filter(s=>s>=40&&s<=300)};
+let porcje=null;const calaSzt=name=>{const s=unitsOf(name).find(u=>u[0]==='szt.');if(!s)return[];if(!porcje){const N=nzWiele(BASE.map(f=>f.name));porcje=new Map(BASE.map((f,i)=>[N[i],f.g]))}return[s[1],porcje.get(nz(name))].filter(s=>s>=40&&s<=300)};
 /* Ostatnio jedzone: najpierw to, co zwykle trafia do tego posiłku, potem reszta. Porcja z ostatniego razu, także gdy była w sztukach: trzy jajka, osiem pierogów
    i dwie kromki leżą w dniu jako osobne pozycje, a g to wszystkie razem (gs: jedna, raz: ile), jeśli weszły naraz. Trzy kawy w ciągu dnia to trzy porcje, a nie jedna duża. Pół jabłka zjedzone raz nie robi z jabłka połówki; zjedzone tak drugi raz jest już zwyczajem. */
 const NAPOJ=/^(kawa|herbata|woda|wodka|piwo|wino|cola|sok|napoj|mleko|kefir|maslanka|kakao|koktajl|shake|lemoniada|oranzada|kompot|ice tea|espresso|cydr|yerba)( |$)/,naraz=(a,b)=>!(Math.abs(parseInt(String(a).slice(0,8),36)-parseInt(String(b).slice(0,8),36))>12e4); // id zaczyna się od chwili wpisu (uid)

@@ -4,7 +4,7 @@
    to śledź), dlatego wygrywa wzorzec, który stoi w nazwie najwcześniej, a słowa po „z”, „w”, „o” i nawiasy się nie liczą. Czego nie ma w tabeli, bierze porcję swojej grupy (ZWYKLE).
    miary(f): miary domowe produktu w gramach, z nich core/kesy.js bierze wagę części rysunku. typG(f): porcja na start.
    Bez DOM. Test: tests/porcje.js. */
-import {nz,r} from './util.js?v=1.68.0';
+import {nz,r,raz} from './util.js?v=1.68.0';
 import {grpAt,unitsOf} from './foods.js?v=1.68.0';
 
 const nzp=n=>nz(n); // w angielskiej wersji: polski odpowiednik nazwy
@@ -165,10 +165,13 @@ const ZWYKLE={sery:[[1e3,30]],wedliny:[[1e3,50]],pieczywo:[[1e3,50]],tluszcze:[[
   mieso:[[400,150]],drob:[[400,150]],ryby:[[400,150],[700,50]],dania:[[160,300],[250,200],[330,150]],kasze:[[200,200],[1e3,100]],straczkowe:[[250,120],[1e3,60]]};
 const GEST=[[60,250],[120,200],[300,100],[350,50],[550,30],[1e9,20]];
 const PAM=new Map,bezNaw=n=>nzp(n).replace(/\([^)]*\)?/g,' ').trim();
+/* Wszystkie wzorce w jednym: przeglądarka układa go raz zamiast 130, a sam znajduje ten, który stoi najwcześniej, i przy remisie ten z wyższego wiersza. O: numer nawiasu każdego wiersza. */
+const PORR=raz(()=>{let n=1;const O=[];return{R:new RegExp(POR.map(([re])=>{O.push(n);n+=1+(re.source.match(/\((?!\?)/g)||[]).length;return'('+re.source+')'}).join('|')),O}}),pasK=(x,kcal)=>kcal==null||kcal>=(x[3]||0)&&kcal<=(x[4]||1e9);
 export function regula(n,kcal){ // {g: gramy, u: miary, t: wiersz tabeli, s: słowa przed rzeczownikiem}
   const key=n+'|'+kcal;if(PAM.has(key))return PAM.get(key);
   const s=bezNaw(n),kon=s.search(/ (z|ze|w|we|o|na|bez|a la|typu) /),H=kon>0?kon:s.length,[g,gi]=grpAt(n);let w=null,bi=1e9;
-  for(const x of POR){if(kcal!=null&&(kcal<(x[3]||0)||kcal>(x[4]||1e9)))continue;const m=x[0].exec(s);if(m&&m.index<H&&m.index<bi){bi=m.index;w=x;if(!bi)break}}
+  const{R,O}=PORR(),m1=R.exec(s),x1=m1&&m1.index<H?POR[O.findIndex(i=>m1[i]!==undefined)]:null;if(x1&&pasK(x1,kcal)){bi=m1.index;w=x1}
+  else if(x1)for(const x of POR){if(!pasK(x,kcal))continue;const m=x[0].exec(s);if(m&&m.index<H&&m.index<bi){bi=m.index;w=x;if(!bi)break}} // najwcześniejszy odpadł przez kalorie, więc liczy się następny
   const k=kcal??150,z=gi<H&&(ZWYKLE[g]||[]).find(x=>k<x[0]&&k>=(x[2]||0));
   const slow=i=>s.slice(0,i).split(' ').length-1; // ile słów stoi przed rzeczownikiem; bez wzorca (sama kaloryczność) dużo
   const o=w&&bi<=gi?{g:w[1],u:Object.entries(w[2]).map(([k,v])=>[M[k],v]),t:w,s:slow(bi)}:{g:(z||GEST.find(x=>k<x[0]))[1],u:[],s:z?slow(gi):9};

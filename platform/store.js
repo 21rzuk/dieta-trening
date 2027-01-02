@@ -3,9 +3,7 @@
    Safari oddaje localStorage na dysk dopiero po pół sekundy, a IndexedDB od razu, więc po nagłym końcu jedno bywa starsze od drugiego. Start bierze nowszą całość i nakłada na nią dopiski z obu miejsc.
    Gdy dziennik nie mieści się już w localStorage (5 MB na iPhonie), całość zostaje w IndexedDB, a klucz fit.brakm mówi następnemu startowi, że ma na nią poczekać.
    Dopóki nie wiadomo, co leży w telefonie (brak fit.v1, a IndexedDB jeszcze nie odpowiedziała), zapisują się same dopiski: całość przykryłaby dziennik, którego jeszcze nie widać.
-   Aplikacja natywna (Capacitor z wtyczką Filesystem): dochodzi plik stan.json w katalogu Library. Zapis idzie do stan.tmp.json, poprzedni zostaje jako stan.prev.json, więc przerwany niczego nie psuje.
-   Gdy nowy stan jest poniżej połowy starego, a stary ma ponad 20 KB, stary zostaje jako stan.duzy.json. Raz dziennie kopia w Documents/Kopie, zostaje 14 ostatnich.
-   Do pliku nic nie trafia, zanim nie zostanie przeczytany. Library trafia do kopii iPhone'a w iCloud; bez kopii byłby katalog 'LIBRARY_NO_CLOUD' (decyzja przed wydaniem). */
+   Aplikacja natywna (Capacitor z wtyczką Filesystem): dochodzi plik stan.json w katalogu Library (w kopii iPhone'a w iCloud) i kopia raz dziennie w Documents/Kopie. Do pliku nic nie trafia, zanim nie zostanie przeczytany. */
 import {S,adopt,blank,odczyt,setS} from '../core/state.js?v=1.66.0';
 import {polacz} from '../core/kopia.js?v=1.66.0';
 import {today} from '../core/util.js?v=1.66.0';
@@ -70,8 +68,7 @@ export function flushNow(){zrob();zInnej();if(znana&&!koniec&&(cala||!bezZmian()
 const zTelefonu=()=>{const o=czytaj(lsGet('fit.v1'))||blank();naloz(o,czytaj(lsGet('fit.z')));return odczyt(o)}; // to, co wróciłoby po nagłym końcu w tej chwili
 if(LOKAL)globalThis.zapisane=zTelefonu; // odczyt dla testów
 function sprawdz(){if(wiped||!znana||!store.ls||lsGet('fit.brakm'))return;const r=roznice(zTelefonu(),S);if(r.length){calosc();setTimeout(()=>{throw Error('zapis bez put: '+r.join(', '))})}}
-/* Godzina zapisu zawsze rośnie, także gdy ktoś cofnie zegar w telefonie. Wygrywa nowszy zapis, więc bez tego po nagłym zamknięciu albo w drugiej karcie
-   wracał stan sprzed cofnięcia, a ostatni wpis znikał. */
+/* Godzina zapisu zawsze rośnie, także gdy ktoś cofnie zegar w telefonie. Wygrywa nowszy zapis, więc bez tego ostatni wpis znikał. */
 let szczyt=0;const po=(...a)=>Math.max(Date.now(),Math.max(0,...a.map(x=>+x||0))+1);
 const ruszone=()=>{S.savedAt=szczyt=po(szczyt,S.savedAt);if(!wKol){wKol=1;queueMicrotask(zrob)}};
 /* Kto wie, co zmienił, mówi to: put('workouts',id), del('days',dzień), put('settings'), put('lista') dla całego rodzaju. Zapisuje się tylko to.
@@ -82,7 +79,7 @@ export const del=(kind,id)=>{delete S[kind][id];ruszone();zmiana(kind,id,S.saved
 
 /* start: najpierw localStorage (od razu, bez czekania), potem IndexedDB i plik; nowszy zapis wygrywa */
 let raw0=null,czas0=0,czasLs=0,z0=null; // całość z localStorage, taka, jak ją zostawiła poprzednia wersja; jej godzina; ostatnia godzina, którą localStorage pamięta; dopiski, które tam leżały
-/* Dopiski, których w S jeszcze nie ma. Powstały na całym dzienniku, więc powtarzają się na nim wpis po wpisie. Te spod „?” ktoś wpisał, zanim było go widać, i dlatego łączą się z nim jak kopia z innego telefonu: jabłko dochodzi do śniadania. */
+/* Dopiski, których w S jeszcze nie ma, wpis po wpisie. Te spod „?” ktoś wpisał, zanim było widać dziennik, więc łączą się z nim jak kopia z innego telefonu: jabłko dochodzi do śniadania. */
 const doloz=z=>{if(!z)return 0;const k={...S},L=naloz(k,z,!znana);if(L.length)adopt(k);
   if(znana&&z['?']){const T=blank(),M=naloz(T,{savedAt:z.savedAt,'?':z['?']},1).filter(x=>!x[2]);if(M.length){const w=polacz(odczyt(T),S).stan;setS({...S,...w,savedAt:Math.max(S.savedAt||0,w.savedAt||0)});for(const[r,id]of M)L.push([r,id])}}
   for(const x of L)zmiana(...x);return L.length};
@@ -109,8 +106,7 @@ export function startStore(h){hooks={...hooks,...h};
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(p=>store.persisted=!!p).catch(()=>{});
   return brakm?Promise.race([zIdb,new Promise(k=>setTimeout(k,8000))]).then(()=>fileReady):fileReady} // brakm: dziennik jest tylko w IndexedDB, więc pierwszy ekran na nią czeka
 
-/* Druga otwarta karta z tym samym dziennikiem (na Androidzie i komputerze ikona i przeglądarka mają wspólną pamięć). Każda trzyma cały stan u siebie, więc bez tego
-   stuknięcie w starszej karcie nadpisałoby to, co wpisała nowsza. Karta bierze nowsze rzeczy, gdy tylko się pojawią, i jeszcze raz przy powrocie na ekran i przy wyjściu. */
+/* Druga otwarta karta z tym samym dziennikiem (na Androidzie i komputerze ikona i przeglądarka mają wspólną pamięć). Karta bierze od niej nowsze rzeczy, gdy tylko się pojawią, i jeszcze raz przy powrocie na ekran i przy wyjściu. */
 function zInnej(){if(wiped||wKol||koniec)return;const js=lsGet('fit.v1');let n=0;
   if(js&&kiedy(js)>(S.savedAt||0)){const moje=bezZmian()?null:czytaj(dopiski(S));if(adopt(czytaj(js))){spisane();n=1;if(moje)doloz(moje)}}
   if(zKarty()||n)hooks.adopted()}

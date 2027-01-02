@@ -1,10 +1,9 @@
 /* Zapis dziennika: całość i dopiski. Bez DOM, bez localStorage. Trzyma to platform/store.js, opis: docs/zapis-danych.md. Test: tests/dopiski.js
    Całość to cały stan S jako jeden tekst (fit.v1). Dopiski (fit.z) to same zmiany od ostatniej całości: jeden trening, jeden dzień, ustawienia.
-   Stuknięcie zapisuje same dopiski, 1–3 KB, więc po pięciu latach trwa tyle samo co pierwszego dnia, a całość powstaje przy wyjściu z aplikacji.
    Kształt: {savedAt, settings, days:{dzień:{…} albo godzina usunięcia}, workouts:{…}, …, '*':{lista:{…}}, '?':{days:{…}, …}}; pod „*” leży coś podmienionego w całości,
    a pod „?” to, co ktoś wpisał, zanim było widać dziennik (całość jest tylko w IndexedDB, a ona jeszcze nie odpowiedziała). Taki dzień ma samą nową rzecz, bez reszty dnia.
    Każdy wpis ma godzinę zmiany (u) i wygrywa późniejsza, dlatego dopiski nałożone drugi raz albo na nowszą całość niczego nie psują.
-   Litery spoza ASCII idą jako \uXXXX. Safari i Chrome trzymają taki tekst po jednym bajcie na znak zamiast po dwóch, więc w limicie strony (5 MB na iPhonie) mieści się dwa razy więcej. Czyta to zwykłe JSON.parse, także starsze wersje. */
+   Litery spoza ASCII idą jako \uXXXX: taki tekst zajmuje bajt na znak zamiast dwóch, więc w limicie strony (5 MB na iPhonie) mieści się dwa razy więcej. */
 const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const KO=typeof TextEncoder==='function'?new TextEncoder:null,DE=typeof TextDecoder==='function'?new TextDecoder('latin1'):null;
 const zwarty=t=>KO&&DE?DE.decode(KO.encode(t)):t; // ten sam tekst (samo ASCII), ale po bajcie na znak

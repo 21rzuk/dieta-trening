@@ -639,6 +639,7 @@ const zkIl=(x,dni)=>x.n!=null?x.n:ile(x,dni||glowa().dni),zkL=n=>String(Math.rou
 function zkRow(x,teraz){const mr=!x.t&&x.sek===2&&glowa().dni>4&&/^(drob|mieso|ryby)$/.test(grp(x.name))&&termin(x.name)<=4&&zkIl(x)*x.j.g>=500;
   return`<div class="row qa zk${x.ok?' ok':''}${teraz?' teraz':''}" data-id="${esc(x.id)}"><button class="qx" data-a="zkOk" data-id="${esc(x.id)}" aria-pressed="${!!x.ok}"><span class="ptk">${IC.ok}</span><span><span class="pn2">${esc(krotko(x.name))}</span>${mr?'<small>część od razu zamroź</small>':''}</span></button>${drgIn()}${x.t?'':pas('zk',zkL(zkIl(x)),jm(x.j),`data-id="${esc(x.id)}"`)}</div>`}
 const zkTyt=()=>{const L=zkWid(),n=L.filter(x=>x.ok).length;return n?`Zakupy ${n} z ${L.length}`:'Zakupy'};
+const zkPut=()=>{put('lista');put('bought')}; // odhaczone na liście jest od razu w „Kupione ostatnio”
 const zkRusz=()=>{const g=glowa();if(g)delete g.sw}; // odhaczenie, ilość i dopisana rzecz widać w samej liście (nietknieta w core/zakupy.js), resztę zmian trzeba zaznaczyć
 let zkB=null,zkNie=0; // propozycja białka do celu; zkNie: już wzięta
 function zakShow(top){const g=glowa();if(!g)return;const W=wszystkieL(),L=zkWid(),kosz=L.filter(x=>x.ok).length,maja=new Set(L.map(x=>x.id)),y=top?0:$('#sheet').scrollTop;
@@ -652,7 +653,7 @@ function zakShow(top){const g=glowa();if(!g)return;const W=wszystkieL(),L=zkWid(
     (sz.length?`<label>Sprawdź w domu, czy jest</label><div class="chips zkh">${sz.map(chip).join('')}</div>`:'')+(jest.length?`<label>Pewnie jeszcze masz</label><div class="chips zkh">${jest.map(chip).join('')}</div>`:'')+(kap.length?`<label>Zachcianki</label><div class="chips zkh">${kap.map(chip).join('')}</div>`:'')+
     `${W.length?'<button class="btn ghost wide" data-a="zkOd" style="margin-top:14px">Ułóż listę od nowa</button>':''}`,`<button class="ib" data-a="zkWys" aria-label="Wyślij listę">${IC.sh}</button>`);
   if(y)$('#sheet').scrollTop=y}
-function zkZrob(){const z=zkNowa();S.lista={_:{id:'_',d:today(),dni:(glowa()||{}).dni||7,sw:1}};let o=0;for(const x of z.L)S.lista[x.id]={...x,o:o++};for(const x of z.moze)S.lista[x.id]={...x,m:1,o:o++};zkNie=0;persist()}
+function zkZrob(){const z=zkNowa();S.lista={_:{id:'_',d:today(),dni:(glowa()||{}).dni||7,sw:1}};let o=0;for(const x of z.L)S.lista[x.id]={...x,o:o++};for(const x of z.moze)S.lista[x.id]={...x,m:1,o:o++};zkNie=0;zkPut()}
 /* ---------- stół: święta i imprezy bez liczenia (core/stol.js) ----------
    W sam dzień cichy wiersz, następnego pytanie, a pod nim stół: talerz na potrawę, stuknięcie to zwykła porcja, następne to dokładka.
    Pusty talerz na końcu jest na to, czego na stole brakuje. Stół stoi w miejscu: zmienia się tylko stuknięty talerz i pasek na dole. */
@@ -1369,19 +1370,19 @@ const A={
   stPlus(d){const x=stX(d.n);if(!x)return;sT.wz.add(x.k);stUst(x,x.t);sT.o=x.k;sT.inne=0;stolShow();gone();drg();render();stSzcz()},
   stSzuk(){const{k,t}=sT;cur=k;close();render();A.add({m:STOLY[t].m});const q=$('#q');if(q)pisz(q)},
   stGot(){close();render()},
-  stPom(d){S.settings.stol={...S.settings.stol,[d.k]:1};persist();render();gone();toast('Pominięte. Dzień zostaje, jaki jest.',()=>{const z={...S.settings.stol};delete z[d.k];if(Object.keys(z).length)S.settings.stol=z;else delete S.settings.stol;persist();render()})},
-  stWaga(){S.settings.stol={...S.settings.stol,['w'+today()]:1};persist();render();gone()},
-  zkOk(d,el){const x=S.lista[d.id];if(!x)return;odhacz(x,!x.ok);persist();drg();gone();const w=el.closest('.zk');w.outerHTML=zkRow(x,x.ok);$('#sheet .top h2').textContent=zkTyt();const L=zkWid();
+  stPom(d){S.settings.stol={...S.settings.stol,[d.k]:1};put('settings');render();gone();toast('Pominięte. Dzień zostaje, jaki jest.',()=>{const z={...S.settings.stol};delete z[d.k];if(Object.keys(z).length)S.settings.stol=z;else delete S.settings.stol;put('settings');render()})},
+  stWaga(){S.settings.stol={...S.settings.stol,['w'+today()]:1};put('settings');render();gone()},
+  zkOk(d,el){const x=S.lista[d.id];if(!x)return;odhacz(x,!x.ok);zkPut();drg();gone();const w=el.closest('.zk');w.outerHTML=zkRow(x,x.ok);$('#sheet .top h2').textContent=zkTyt();const L=zkWid();
     $('#zkc').textContent=L.every(x=>x.ok)?'Wszystko w koszyku. Posiłki z tych rzeczy czekają już na Diecie.':'Odhaczone jest od razu w „Kupione ostatnio”. Paragon niepotrzebny.';render()},
-  zkPlus(d){const x=S.lista[d.id];if(!x)return;zkRusz();delete x.m;if(!(iloscL(x)>0))x.n=x.j.m>1&&x.j.g>1?6:Math.max(x.j.st,x.j.g===1?200:0);persist();zakShow();gone();toast('Na liście: '+krotko(x.name)+' '+ilTxt(iloscL(x),x.j))},
-  zkBialko(){if(!zkB)return;const g=glowa(),sw=g.sw;zkRusz();const x=zkB.x,o=S.lista[x.id],z=o?{...o}:null;zkNie=1;S.lista[x.id]=o?{...o,m:0,n:iloscL(o)+ile(x,glowa().dni)}:{...x,o:Object.keys(S.lista).length};persist();zakShow();gone();
-    toast('Na liście: '+krotko(x.name)+' '+ilTxt(iloscL(S.lista[x.id]),x.j),()=>{if(z)S.lista[x.id]=z;else delete S.lista[x.id];if(sw)g.sw=sw;zkNie=0;persist();zakShow()})}, // po „Cofnij” lista jest znowu nietknięta
+  zkPlus(d){const x=S.lista[d.id];if(!x)return;zkRusz();delete x.m;if(!(iloscL(x)>0))x.n=x.j.m>1&&x.j.g>1?6:Math.max(x.j.st,x.j.g===1?200:0);zkPut();zakShow();gone();toast('Na liście: '+krotko(x.name)+' '+ilTxt(iloscL(x),x.j))},
+  zkBialko(){if(!zkB)return;const g=glowa(),sw=g.sw;zkRusz();const x=zkB.x,o=S.lista[x.id],z=o?{...o}:null;zkNie=1;S.lista[x.id]=o?{...o,m:0,n:iloscL(o)+ile(x,glowa().dni)}:{...x,o:Object.keys(S.lista).length};zkPut();zakShow();gone();
+    toast('Na liście: '+krotko(x.name)+' '+ilTxt(iloscL(S.lista[x.id]),x.j),()=>{if(z)S.lista[x.id]=z;else delete S.lista[x.id];if(sw)g.sw=sw;zkNie=0;zkPut();zakShow()})}, // po „Cofnij” lista jest znowu nietknięta
   zkDop(){const q=$('#zkq'),L=naRzeczy(q.value);if(!L.length)return pisz(q);const R=[...recents(0),...favOn(),...BASE];for(const v of L){const n=nz(v),f=R.find(f=>nz(f.name)===n||nz(krotko(f.name))===n),o=Object.keys(S.lista).length;
     if(f){const id=kid(f.name),x=S.lista[id];if(x){delete x.m;if(!(iloscL(x)>0))x.n=x.j.st}else{const j=jedn(f);S.lista[id]={id,name:f.name,kcal:f.kcal,p:f.p,f:f.f,c:f.c,g:f.g,gd:0,dom:0,j,n:j.m>1&&j.g>1?j.m:j.g===1?Math.max(j.st,200):j.st,sek:sekcja(f.name),o}}}
     else S.lista['t:'+n]={id:'t:'+n,name:v[0].toUpperCase()+v.slice(1),t:1,sek:5,o}}
-    persist();zakShow();pisz($('#zkq'))},
-  async zkWys(){zkRusz();persist();const text=listaTxt();try{if(navigator.share)return await navigator.share({text})}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(text);toast('Lista skopiowana')}catch(e){toast('Nie udało się wysłać listy')}},
-  zkOd(){const b=S.lista;zkZrob();zakShow(1);gone();toast('Lista ułożona od nowa',()=>{S.lista=b;persist();zakShow(1)})},
+    zkPut();zakShow();pisz($('#zkq'))},
+  async zkWys(){zkRusz();zkPut();const text=listaTxt();try{if(navigator.share)return await navigator.share({text})}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(text);toast('Lista skopiowana')}catch(e){toast('Nie udało się wysłać listy')}},
+  zkOd(){const b=S.lista;zkZrob();zakShow(1);gone();toast('Lista ułożona od nowa',()=>{S.lista=b;zkPut();zakShow(1)})},
   swapTo(d){const a=swapAlts[+d.j];if(a&&pick&&pick.edit)doSwap(pick.edit,a)},
   swapAny(){const i=pick&&pick.edit;if(!i)return;A.add({m:i.meal});swapItem=i;$('#sheet .top h2').textContent='Zamień: '+short(i.name);onlyKod()},
   newFood(d){const q=$('#q');if(!(d&&d.k))newName=q&&!zd?q.value.trim().slice(0,90):''; // k: ze zdjęcia albo z kodu, nazwa już jest; inaczej to, co wpisane w „Szukaj”
@@ -1758,7 +1759,7 @@ document.addEventListener('input',e=>{
   else if(t.id==='tzq')tzMowi();else if(t.dataset.tz){TZ.popraw(t.dataset.k,{[t.dataset.tz]:num(t.value)||0});tzRys(1)} // ostrzeżenia czekają na chwilę ciszy
   else if(t.id==='xn'){if(exCz&&t.value.trim())exCzU('');$('#xl').innerHTML=exList();$('#xb').hidden=!t.value.trim()}
   else if(t.dataset.ew)ewZm(t);
-  else if(t.dataset.f){const w=active(),f=t.dataset.f,v=t.value.replace(',','.'),s=w&&((w.ex[+t.dataset.e]||{}).sets||[])[+t.dataset.s];if(s&&!(s.done&&badNum(v,f==='w'?LIM.kg:LIM.r))){setVal(w,+t.dataset.e,+t.dataset.s,f,v,t);persist()}} // zrobiona seria jest już zapisem: zła liczba nie wchodzi do niego nawet na czas pisania
+  else if(t.dataset.f){const w=active(),f=t.dataset.f,v=t.value.replace(',','.'),s=w&&((w.ex[+t.dataset.e]||{}).sets||[])[+t.dataset.s];if(s&&!(s.done&&badNum(v,f==='w'?LIM.kg:LIM.r))){setVal(w,+t.dataset.e,+t.dataset.s,f,v,t);put('workouts',w.id)}} // zrobiona seria jest już zapisem: zła liczba nie wchodzi do niego nawet na czas pisania
 });
 $('#okf').addEventListener('cancel',()=>OKO&&OKO.zwolnij()); // aparat zamknięty bez zdjęcia: model oddaje pamięć od razu
 document.addEventListener('change',e=>{if(e.target.id==='mpo')return mpZm(+e.target.value);
@@ -1801,8 +1802,8 @@ pasInit({
       live(_,v){pokaz(v===b?e:na(v));if(v===b&&f==='w'&&!t)el.querySelector('b').textContent='–'},save,
       tap(_,px){if(fresh(el))return;const q=el.getBoundingClientRect(),d=px<q.left+q.width/2?-1:1,s=f!=='w'&&f!=='s'&&b+d>=30?5:st,v=f==='w'&&!t?b:Math.round((b+d*s)*100)/100;if(v>=this.min&&v<=this.max)save(_,v)}}}},
   zk:{u:'',min:0,max:5000,st:(v,el)=>zkX(el).j.st,val:el=>iloscL(zkX(el)),name:el=>krotko(zkX(el).name),side:(el,v)=>v?(zkX(el).j.u==='g'||zkX(el).j.u==='kg'?'':'ok. '+gf(v*zkX(el).j.g)+' g'):'nie kupuję',
-    save(el,v){const x=zkX(el),o={...x},k=S.bought[x.id]&&{...S.bought[x.id]};x.n=v;if(x.ok&&S.bought[x.id]&&v>0){S.bought[x.id].q=r(v*x.j.g);S.bought[x.id].u=Date.now()}persist();if(v)return;if(x.ok)odhacz(x,0);persist();zakShow();render();toast('Bez: '+krotko(x.name),()=>{delete x.n;Object.assign(x,o);if(o.ok&&k)S.bought[x.id]=k;persist();zakShow();render()})}}, // Cofnij oddaje też ptaszek i to, co było w „Kupione”
-  zkd:{u:'dni',min:1,max:14,st:()=>1,val:()=>glowa().dni,name:()=>'Zakupy na',live(el,v){for(const e of document.querySelectorAll('#sheet pas-n[data-k=zk]')){const x=zkX(e);if(x&&x.n==null&&!x.ok)e.querySelector('b').textContent=zkL(ile(x,v))}},save(el,v){glowa().dni=v;persist();zakShow();render()}},
+    save(el,v){const x=zkX(el),o={...x},k=S.bought[x.id]&&{...S.bought[x.id]};x.n=v;if(x.ok&&S.bought[x.id]&&v>0){S.bought[x.id].q=r(v*x.j.g);S.bought[x.id].u=Date.now()}zkPut();if(v)return;if(x.ok)odhacz(x,0);zkPut();zakShow();render();toast('Bez: '+krotko(x.name),()=>{delete x.n;Object.assign(x,o);if(o.ok&&k)S.bought[x.id]=k;zkPut();zakShow();render()})}}, // Cofnij oddaje też ptaszek i to, co było w „Kupione”
+  zkd:{u:'dni',min:1,max:14,st:()=>1,val:()=>glowa().dni,name:()=>'Zakupy na',live(el,v){for(const e of document.querySelectorAll('#sheet pas-n[data-k=zk]')){const x=zkX(e);if(x&&x.n==null&&!x.ok)e.querySelector('b').textContent=zkL(ile(x,v))}},save(el,v){glowa().dni=v;zkPut();zakShow();render()}},
   st:{of(el){const x=stX(sT.o);return{jed:v=>jedS(x.u,v),u:'',min:0,max:50,st:()=>x.st,val:()=>ileNa(sT.k,sT.t,x),name:()=>x.k,side:(_,v)=>r(x.kcal*x.g*v/100)+' kcal',live(_,v){el.querySelector('i').textContent=jedS(x.u,v)},
     save(_,v){stUst(x,v);stOdsw(x)}}}},
   min:{u:'min',min:5,max:600,st:()=>5,val:el=>+el.querySelector('b').textContent,name:()=>'Czas',save(el,v){cmin=v;render()},tap(el,x,y){if(fresh(el))return;A.cardio({n:(cHabit()||{}).name});gone(x,y)}} // stuknięcie w minuty: cały arkusz, z dystansem

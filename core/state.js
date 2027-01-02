@@ -21,9 +21,11 @@ export function fixS(s=S){
   for(const d of Object.values(s.days))d.items=named(list(d.items));
   for(const x of[...Object.values(s.routines),...Object.values(s.workouts)])x.ex=named(list(x.ex));
   for(const[id,w]of Object.entries(s.workouts)){if(w.nie)w.nie=named(list(w.nie));for(const e of[...w.ex,...w.nie||[]])e.sets=list(e.sets);if(!isD(w.date)){if(w.start>0)w.date=dk(new Date(w.start));else delete s.workouts[id]}}}
-export function adopt(o){if(!o||typeof o!=='object')return false;o=wJezyku(o);S={...S,...o};S.settings={...DEF,...(o.settings||{})};
-  delete S.settings.promo; // przełącznik cen z gazetek z wersji do 1.47.0
-  fixS();return true}
+const cale=(s,o)=>{o=wJezyku(o);s={...s,...o};s.settings={...DEF,...(o.settings||{})};
+  delete s.settings.promo; // przełącznik cen z gazetek z wersji do 1.47.0
+  fixS(s);return s};
+export const odczyt=o=>cale(blank(),o); // stan z zapisu, bez ruszania S
+export function adopt(o){if(!o||typeof o!=='object')return false;S=cale(S,o);return true}
 export const day=(k,make)=>S.days[k]||(make?(S.days[k]={id:k,items:[]}):{items:[]});
 /* Dzień, który teraz trwa. Do 4 rano to jeszcze miniony: kto przed snem wpisuje, co było do jedzenia, albo je po północy, mówi o dniu, który się kończy, a nie o tym, który dopiero się zaczął.
    Od razu nowy, gdy po północy ktoś już coś w nim wpisał (kopia na jutro zrobiona wieczorem go nie zaczyna) albo gdy nie ma żadnych dawniejszych wpisów.

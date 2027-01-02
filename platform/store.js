@@ -1,9 +1,8 @@
 /* ---------- zapis danych ----------
-   Przeglądarka (PWA): localStorage od razu przy każdej zmianie, IndexedDB jako zapas 300 ms później (jak do 1.14.0).
-   Przy starcie wygrywa nowszy zapis (savedAt), więc utrata jednej kopii nie kasuje danych.
-   Tekst do zapisu składa core/zapis.js: po roku wpisów zmienia się w nim tylko to, co ruszone.
-   Gdy dziennik nie mieści się już w localStorage (5 MB na iPhonie), zostaje w IndexedDB, stara kopia znika, a klucz fit.brakm mówi następnemu startowi, że ma poczekać na IndexedDB.
-   Inaczej stuknięcie tuż po otwarciu nadpisałoby dziennik starą kopią.
+   Przeglądarka (PWA): stuknięcie od razu dopisuje do localStorage samą zmianę (fit.z), a cały dziennik (fit.v1 i IndexedDB) zapisuje się przy wyjściu z aplikacji. Jedno i drugie składa core/zapis.js, opis: docs/zapis-danych.md.
+   Start bierze całość i nakłada na nią dopiski, które zostały po nagłym końcu. Z dwóch całości wygrywa nowsza (savedAt), więc utrata jednej nie kasuje danych.
+   Gdy dziennik nie mieści się już w localStorage (5 MB na iPhonie), całość zostaje w IndexedDB, stara znika, a klucz fit.brakm mówi następnemu startowi, że ma poczekać na IndexedDB.
+   Dopóki nie wiadomo, co leży w telefonie (brak fit.v1, a IndexedDB jeszcze nie odpowiedziała), zapisują się same dopiski: całość przykryłaby dziennik, którego jeszcze nie widać.
    Aplikacja natywna (Capacitor z wtyczką Filesystem): dochodzi plik stan.json w katalogu Library.
    Zapis idzie do stan.tmp.json, poprzedni stan.json zostaje jako stan.prev.json, potem tmp zostaje stan.json,
    więc przerwany zapis nie psuje danych (przy starcie wygrywa najnowszy poprawny z trzech plików).
@@ -11,10 +10,10 @@
    Raz dziennie kopia w Documents/Kopie (widoczna w aplikacji Pliki po włączeniu UIFileSharingEnabled), zostaje 14 ostatnich.
    Do pliku nic nie trafia, zanim nie zostanie przeczytany, żeby starszy stan nie nadpisał nowszego.
    Library trafia do kopii iPhone'a w iCloud; bez kopii byłby katalog 'LIBRARY_NO_CLOUD' (decyzja przed wydaniem). */
-import {S,adopt,setS} from '../core/state.js?v=1.65.0';
+import {S,adopt,blank,odczyt,setS} from '../core/state.js?v=1.65.0';
 import {polacz} from '../core/kopia.js?v=1.65.0';
 import {today} from '../core/util.js?v=1.65.0';
-import {niezgodne,przygotuj,zapis,zmien} from '../core/zapis.js?v=1.65.0';
+import {bezZmian,dopiski,kiedy,naloz,roznice,spisane,zapis,zmiana,zmianaWszystkiego} from '../core/zapis.js?v=1.65.0';
 
 export const store={ok:true,persisted:false,ls:true,file:false};
 export const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
@@ -24,7 +23,7 @@ const idbOpen=()=>new Promise((res,rej)=>{try{const q=indexedDB.open('fit',1);q.
 const idbGet=k=>new Promise((res,rej)=>{const q=idb.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
 const idbPut=(k,v)=>new Promise((res,rej)=>{const t=idb.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=t.onabort=()=>rej(t.error)});
 const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
-function idbSave(json){if(idb)idbPut('state',json).then(()=>{if(!store.ls&&!wiped){lsDel('fit.v1');lsSet('fit.brakm','1')}}).catch(()=>{if(!store.ls&&!store.file){store.ok=false;hooks.warn()}})} // stara kopia znika dopiero, gdy nowa jest w IndexedDB
+function idbSave(json){if(idb)idbPut('state',json).then(()=>{if(store.ls||wiped)return;lsDel('fit.v1');lsSet('fit.brakm','1');if(kiedy(json)===S.savedAt){spisane();zOst=null;lsDel('fit.z')}}).catch(()=>{if(!store.ls&&!store.file){store.ok=false;hooks.warn()}})} // stara całość i dopiski znikają dopiero, gdy nowa jest w IndexedDB
 
 /* plik w aplikacji natywnej */
 const FS=(()=>{try{const C=globalThis.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Filesystem||null}catch(e){return null}})();
@@ -58,47 +57,63 @@ function fileSave(){if(!FS)return chain;
   return chain}
 
 /* zapis po każdej zmianie */
-const KOMP=typeof location==='object'&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!globalThis.POMIAR; // testy na komputerze sprawdzają każdy zapis; POMIAR: test szybkości, bez tego dodatku
-let ost='',brudny=0; // ost: tekst ostatniego zapisu; brudny: coś zapisano od ostatniego porównania z prawdą
-const doLs=()=>{store.ls=lsSet('fit.v1',ost=zapis(S));if(store.ls&&lsGet('fit.brakm'))lsDel('fit.brakm');return store.ls};
-function sprawdz(){if(!brudny||wiped)return;brudny=0;const z=niezgodne(S);if(!z.length)return;doLs();if(KOMP)setTimeout(()=>{throw Error('zapis bez put: '+z.join(', '))})}
-function flush(){clearTimeout(saveT);saveT=0;if(KOMP)sprawdz();idbSave(ost);fileSave()}
+const LOKAL=typeof location==='object'&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname),KOMP=LOKAL&&!globalThis.POMIAR; // na komputerze testy porównują po każdym zapisie to, co leży w telefonie, z tym, co widać; POMIAR: test szybkości, bez tego dodatku
+let ost='',cala=0,znana=0,zOst=null,koniec=0; // ost: całość, której nie ma jeszcze w IndexedDB; cala: następny zapis ma być całością; znana: wiadomo, co już leży w telefonie; zOst: dopiski zapisane albo przeczytane przez tę kartę; koniec: druga karta usunęła dane, ta zaraz wczyta się od nowa
+const czytaj=t=>{try{return JSON.parse(t)}catch(e){return null}};
+const dopisz=()=>{const t=dopiski(S);if(!lsSet('fit.z',t))return false;zOst=t;return true};
+function calosc(){cala=0;ost=zapis(S);store.ls=lsSet('fit.v1',ost);if(store.ls){spisane();zOst=null;lsDel('fit.z');if(lsGet('fit.brakm'))lsDel('fit.brakm')}return store.ls}
+function flush(){clearTimeout(saveT);saveT=0;if(idb&&ost){idbSave(ost);ost=''}fileSave()}
+const potem=ms=>{clearTimeout(saveT);saveT=setTimeout(flush,ms)};
 let wKol=0; // zapis czeka na koniec bieżącego stuknięcia: jedno stuknięcie to jeden zapis, choćby zmieniło trzy rzeczy. Kolejka mikrozadań rusza, zanim przeglądarka zrobi cokolwiek innego
-function zrob(){if(!wKol)return;wKol=0;
-  clearTimeout(saveT);saveT=setTimeout(flush,doLs()?300:0);
-  store.ok=store.ls||!!idb||store.file;if(!store.ok)hooks.warn()}
-export function flushNow(){zrob();sprawdz();if(saveT)flush();return chain} // przy wyjściu w tło i zamykaniu strony
+function zrob(){if(!wKol||koniec)return;wKol=0;
+  if(cala&&!znana){zmianaWszystkiego(S);cala=0}
+  let ok=!cala&&dopisz();if(ok){if(FS)potem(300)}else if(znana){ok=calosc();potem(ok?300:0)}
+  store.ok=ok||!!idb||store.file||!znana;if(!store.ok)hooks.warn();if(KOMP)sprawdz()}
+export function flushNow(){zrob();zInnej();if(znana&&!koniec&&(cala||!bezZmian()))calosc();if(saveT||ost)flush();return chain} // przy wyjściu w tło i zamykaniu strony
+const zTelefonu=()=>{const o=czytaj(lsGet('fit.v1'))||blank();naloz(o,czytaj(lsGet('fit.z')));return odczyt(o)}; // to, co wróciłoby po nagłym końcu w tej chwili
+if(LOKAL)globalThis.zapisane=zTelefonu; // odczyt dla testów
+function sprawdz(){if(wiped||!znana||!store.ls||lsGet('fit.brakm'))return;const r=roznice(zTelefonu(),S);if(r.length){calosc();setTimeout(()=>{throw Error('zapis bez put: '+r.join(', '))})}}
 /* Godzina zapisu zawsze rośnie, także gdy ktoś cofnie zegar w telefonie. Wygrywa nowszy zapis, więc bez tego po nagłym zamknięciu albo w drugiej karcie
    wracał stan sprzed cofnięcia, a ostatni wpis znikał. */
 let szczyt=0;const po=(...a)=>Math.max(Date.now(),Math.max(0,...a.map(x=>+x||0))+1);
-export function persist(){S.savedAt=szczyt=po(szczyt,S.savedAt);brudny=1;if(!wKol){wKol=1;queueMicrotask(zrob)}}
-export const put=(kind,id)=>{if(kind==='settings')S.settings.u=po(S.settings.u);else{const x=S[kind][id];x.u=po(x.u);x.id=id;zmien(kind,x)}persist()};
-export const del=(kind,id)=>{delete S[kind][id];persist()};
+const ruszone=()=>{S.savedAt=szczyt=po(szczyt,S.savedAt);if(!wKol){wKol=1;queueMicrotask(zrob)}};
+/* Kto wie, co zmienił, mówi to: put('workouts',id), del('days',dzień), put('settings'), put('lista') dla całego rodzaju. Zapisuje się tylko to.
+   persist() znaczy „zmieniło się coś jeszcze” i zapisuje całość, więc nie dla tego, co zdarza się przy każdym stuknięciu. */
+export function persist(){cala=1;ruszone()}
+export const put=(kind,id)=>{const x=id==null?S[kind]:S[kind][id];if(id!=null)x.id=id;if(id!=null||kind==='settings')x.u=po(x.u);zmiana(kind,id);ruszone()};
+export const del=(kind,id)=>{delete S[kind][id];zmiana(kind,id);ruszone()};
 
 /* start: najpierw localStorage (od razu, bez czekania), potem IndexedDB i plik; nowszy zapis wygrywa */
-let raw0=null; // zapis taki, jak go zostawiła poprzednia wersja
-export function loadLocal(){raw0=lsGet('fit.v1');try{adopt(JSON.parse(raw0||'null'))}catch(e){}}
-const kiedy=js=>+((/^"savedAt":(\d+)/.exec(js.slice(Math.max(0,js.lastIndexOf('"savedAt":'))))||[])[1]||0); // godzina zapisu bez czytania całości
-const grzej=()=>{if(!wiped&&przygotuj(S))setTimeout(grzej,40)};
+let raw0=null,czas0=0; // zapis taki, jak go zostawiła poprzednia wersja, i jego godzina
+const doloz=z=>{const k={...S},L=naloz(k,z);if(L.length){adopt(k);for(const x of L)zmiana(...x)}return L.length}; // dopiski, których w S jeszcze nie ma
+export function loadLocal(){raw0=lsGet('fit.v1');const o=czytaj(raw0);if(adopt(o)){znana=1;czas0=S.savedAt||0}zOst=lsGet('fit.z');if(zOst&&doloz(czytaj(zOst))&&raw0)raw0=zapis(S)}
 const newer=o=>o&&!wiped&&(o.savedAt||0)>(S.savedAt||0);
+function zBazy(js,brakm){ // co dała IndexedDB
+  const ten=js&&czas0&&kiedy(js)===czas0,o=js&&!ten?czytaj(js):null,nw=newer(o),moje=bezZmian()?null:czytaj(dopiski(S)),s=nw?js:raw0;raw0=null;
+  if(!znana){znana=1; // w localStorage nie było całości
+    if(o&&moje){naloz(o,moje,1);setS({...o,...polacz(S,o).stan});persist()} // ktoś zdążył coś wpisać, zanim dziennik się wczytał: jedno i drugie zostaje
+    else if(o){adopt(o);if(!brakm)calosc()}
+    if(o)hooks.adopted()}
+  else if(nw){adopt(o);if(moje)doloz(moje);calosc();hooks.adopted();fileSave()}
+  else if(S.savedAt&&!ten)idbSave(zapis(S));
+  return s}
 export function startStore(h){hooks={...hooks,...h};
-  if(FS){fileReady=fileLoad().then(o=>{if(newer(o)){adopt(o);doLs();hooks.adopted()}store.file=true}).catch(()=>{});
+  if(FS){fileReady=fileLoad().then(o=>{if(newer(o)){adopt(o);calosc();hooks.adopted()}store.file=true}).catch(()=>{});
     fileReady.then(()=>{if(S.savedAt&&!wiped)fileSave()})} // plik dostaje to, co nowsze w localStorage
-  const brakm=!!lsGet('fit.brakm'),zIdb=idbOpen().then(async d=>{idb=d;let js=null,o=null,ten=0;try{js=await idbGet('state');ten=js&&S.savedAt&&kiedy(js)===S.savedAt;o=ten?null:JSON.parse(js||'null')}catch(e){} // ten: IndexedDB ma ten sam zapis, więc nie ma czego czytać ani pisać
-    const nw=newer(o),s=nw?js:raw0;raw0=null;
-    if(nw){adopt(o);doLs();hooks.adopted();fileSave()}
-    else if(brakm&&o&&!wiped&&S.savedAt){setS(polacz(S,o).stan);persist();hooks.adopted()} // dziennik był tylko w IndexedDB, a ktoś zdążył coś wpisać, zanim się wczytała: jedno i drugie zostaje
-    else if(S.savedAt&&!ten)idbSave(ost=zapis(S));
-    if(hooks.prev!=null&&s)idbPut('przed',JSON.stringify([{ver:hooks.prev,at:Date.now(),s},...await prevList()].slice(0,3))).catch(()=>{})}).catch(()=>{});
-  setTimeout(grzej,900);
+  const brakm=!!lsGet('fit.brakm'),zIdb=idbOpen().then(async d=>{idb=d;let js=null;try{js=await idbGet('state')}catch(e){if(brakm)return} // jest dziennik, ale nie dał się przeczytać: dalej same dopiski
+    if(wiped)return;const s=zBazy(js,brakm);if(ost&&!saveT)flush(); // ktoś wyszedł, zanim baza się otworzyła
+    if(hooks.prev!=null&&s)idbPut('przed',JSON.stringify([{ver:hooks.prev,at:Date.now(),s},...await prevList()].slice(0,3))).catch(()=>{})}).catch(()=>{if(!brakm)znana=1});
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(p=>store.persisted=!!p).catch(()=>{});
   return brakm?Promise.race([zIdb,new Promise(k=>setTimeout(k,8000))]).then(()=>fileReady):fileReady} // brakm: dziennik jest tylko w IndexedDB, więc pierwszy ekran na nią czeka
 
 /* Druga otwarta karta z tym samym dziennikiem (na Androidzie i komputerze ikona i przeglądarka mają wspólną pamięć). Każda trzyma cały stan u siebie, więc bez tego
-   stuknięcie w starszej karcie nadpisałoby to, co wpisała nowsza. Karta bierze nowszy zapis, gdy tylko się pojawi, i jeszcze raz przy powrocie na ekran. */
-function zInnej(){if(wiped||wKol)return;const js=lsGet('fit.v1');if(!js||kiedy(js)<=(S.savedAt||0))return;try{if(adopt(JSON.parse(js))){ost=js;hooks.adopted()}}catch(e){}}
+   stuknięcie w starszej karcie nadpisałoby to, co wpisała nowsza. Karta bierze nowsze rzeczy, gdy tylko się pojawią, i jeszcze raz przy powrocie na ekran i przy wyjściu. */
+function zInnej(){if(wiped||wKol||koniec)return;const js=lsGet('fit.v1'),z=lsGet('fit.z');let n=0;
+  if(js&&kiedy(js)>(S.savedAt||0)){const moje=bezZmian()?null:czytaj(dopiski(S));if(adopt(czytaj(js))){spisane();n=1;if(moje)doloz(moje)}}
+  if(z!==zOst){zOst=z;if(z)n+=doloz(czytaj(z))}
+  if(n)hooks.adopted()}
 if(typeof document==='object'&&typeof addEventListener==='function'){
-  addEventListener('storage',e=>{if(e.key!=='fit.v1')return;if(e.newValue)zInnej();else setTimeout(()=>{if(!wiped&&S.savedAt&&!lsGet('fit.v1')&&!lsGet('fit.brakm'))location.reload()},600)}); // w drugiej karcie „Usuń wszystkie dane”
+  addEventListener('storage',e=>{if(e.key!=='fit.v1'&&e.key!=='fit.z')return;if(e.newValue)zInnej();else setTimeout(()=>{if(!wiped&&S.savedAt&&!['fit.v1','fit.z','fit.brakm'].some(lsGet)){koniec=1;location.reload()}},600)}); // w drugiej karcie „Usuń wszystkie dane”
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)zInnej()})}
 
 /* Kopie sprzed aktualizacji: pierwszy start nowej wersji (hooks.prev = numer poprzedniej, '' gdy nieznany) odkłada zapis taki,
@@ -108,7 +123,7 @@ export async function beforeUpdate(){if(!idb)return[];return(await prevList()).m
 
 /* „Usuń wszystkie dane”: localStorage (klucze fit.*), IndexedDB, a w aplikacji natywnej też pliki stanu i kopie dzienne */
 export async function wipeAll(){
-  wiped=1;wKol=0;clearTimeout(saveT);saveT=0;lastLen=0;lastCopy='';
+  wiped=znana=1;wKol=cala=0;ost='';zOst=null;spisane();clearTimeout(saveT);saveT=0;lastLen=0;lastCopy='';
   try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('fit.'))localStorage.removeItem(k)}}catch(e){}
   try{const d=idb||await idbOpen();await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').clear();t.oncomplete=()=>res();t.onerror=t.onabort=()=>rej(t.error)})}catch(e){}
   if(FS){await chain.catch(()=>{});

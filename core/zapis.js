@@ -1,24 +1,36 @@
-/* Cały stan S jako jeden tekst JSON do zapisu w telefonie.
-   Dzień i trening zamieniają się w tekst raz i czekają gotowe, a zapis tylko składa je z tym, co się zmieniło. Dzięki temu po roku wpisów stuknięcie zapisuje się tak samo szybko jak pierwszego dnia.
-   Litery spoza ASCII idą jako \uXXXX. Safari i Chrome trzymają taki tekst po jednym bajcie na znak zamiast po dwóch, więc w limicie strony (5 MB na iPhonie) mieści się dwa razy więcej. Czyta to zwykłe JSON.parse, także starsze wersje.
-   Kto zmienia dzień albo trening, woła put (platform/store.js), a ono zmien(). Tekst rzeczy zmienionej po cichu zostałby stary, dlatego niezgodne() porównuje gotowe teksty z prawdą: na komputerze po każdym zapisie, w telefonie przy wyjściu w tło.
-   Bez DOM, bez localStorage. node tests/zapis-kawalki.js */
-const DUZE=['days','workouts'];
-const gotowe=new Map(DUZE.map(k=>[k,new WeakMap])); // wpis -> [id, tekst], tekst razem z kluczem: "id":{…}
+/* Zapis dziennika: całość i dopiski. Bez DOM, bez localStorage. Trzyma to platform/store.js, opis: docs/zapis-danych.md. Test: tests/dopiski.js
+   Całość to cały stan S jako jeden tekst (fit.v1). Dopiski (fit.z) to same zmiany od ostatniej całości: jeden trening, jeden dzień, ustawienia.
+   Stuknięcie zapisuje same dopiski, 1–3 KB, więc po pięciu latach trwa tyle samo co pierwszego dnia, a całość powstaje przy wyjściu z aplikacji.
+   Kształt: {savedAt, settings, days:{dzień:{…} albo godzina usunięcia}, workouts:{…}, …, '*':{lista:{…}}}; pod „*” leży coś podmienionego w całości.
+   Każdy wpis ma godzinę zmiany (u) i wygrywa późniejsza, dlatego dopiski nałożone drugi raz albo na nowszą całość niczego nie psują.
+   Litery spoza ASCII idą jako \uXXXX. Safari i Chrome trzymają taki tekst po jednym bajcie na znak zamiast po dwóch, więc w limicie strony (5 MB na iPhonie) mieści się dwa razy więcej. Czyta to zwykłe JSON.parse, także starsze wersje. */
+const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const KO=typeof TextEncoder==='function'?new TextEncoder:null,DE=typeof TextDecoder==='function'?new TextDecoder('latin1'):null;
 const zwarty=t=>KO&&DE?DE.decode(KO.encode(t)):t; // ten sam tekst (samo ASCII), ale po bajcie na znak
 export const ascii=t=>zwarty(t.replace(/[\u0080-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')));
-const txt=x=>{const t=JSON.stringify(x);return t===undefined?t:ascii(t)};
-const trwa=(k,x)=>k==='workouts'&&!(x&&x.end); // trening w toku zmienia się przy każdym stuknięciu
-const para=(id,x)=>{const t=txt(x);return t===undefined?'':txt(id)+':'+t};
-const zPamieci=(k,id,x)=>{if(!x||typeof x!=='object'||trwa(k,x))return para(id,x);const M=gotowe.get(k),q=M.get(x);if(q&&q[0]===id)return q[1];const t=para(id,x);M.set(x,[id,t]);return t};
-export const zmien=(k,x)=>{const M=gotowe.get(k);if(M&&x&&typeof x==='object')M.delete(x)};
-export function zapis(S){const o=[];
-  for(const k of Object.keys(S)){let t;
-    if(gotowe.has(k)&&S[k]&&typeof S[k]==='object'&&!Array.isArray(S[k])){const c=[];for(const id of Object.keys(S[k])){const x=zPamieci(k,id,S[k][id]);if(x)c.push(x)}t='{'+c.join(',')+'}'}else t=txt(S[k]);
-    if(t!==undefined)o.push(txt(k)+':'+t)}
-  return'{'+o.join(',')+'}'}
-/* po otwarciu aplikacji: teksty robią się w wolnych chwilach, po kilka milisekund, żeby pierwszy zapis na nie nie czekał; true: zostało coś jeszcze */
-export function przygotuj(S,ms=6){const a=Date.now();for(const k of DUZE)for(const id of Object.keys(S[k]||{})){const x=S[k][id];if(!x||typeof x!=='object'||trwa(k,x)||gotowe.get(k).has(x))continue;zPamieci(k,id,x);if(Date.now()-a>=ms)return true}return false}
-/* wpisy, których gotowy tekst nie zgadza się z prawdą; od razu je zapomina, więc następny zapis jest dobry */
-export function niezgodne(S){const z=[];for(const k of DUZE)for(const id of Object.keys(S[k]||{})){const x=S[k][id],M=gotowe.get(k);if(x&&typeof x==='object'&&M.has(x)&&M.get(x)[1]!==para(id,x)){M.delete(x);z.push(k+' '+id)}}return z}
+export const zapis=S=>ascii(JSON.stringify(S));
+export const kiedy=t=>+((/^"savedAt":(\d+)/.exec(t.slice(Math.max(0,t.lastIndexOf('"savedAt":'))))||[])[1]||0); // godzina całości bez czytania jej w środku
+
+/* Co się zmieniło od ostatniej całości: rodzaj → zbiór wpisów albo 1, gdy podmieniony jest w całości */
+const Z=new Map;
+export const zmiana=(k,id)=>{if(id==null)Z.set(k,1);else{const m=Z.get(k);if(!m)Z.set(k,new Set([id]));else if(m!==1)m.add(id)}};
+export const zmianaWszystkiego=S=>{for(const k of Object.keys(S))if(k==='settings'||!isO(S[k]))zmiana(k);else for(const id of Object.keys(S[k]))zmiana(k,id)};
+export const bezZmian=()=>!Z.size;
+export const spisane=()=>Z.clear(); // całość jest zapisana
+export function dopiski(S){const o={savedAt:S.savedAt};
+  for(const[k,m]of Z){if(k==='savedAt')continue;if(k==='settings')o[k]=S[k];else if(m===1)(o['*']=o['*']||{})[k]=S[k];else{const w=o[k]={};for(const id of m)w[id]=S[k]&&S[k][id]||S.savedAt}} // wpisu już nie ma: godzina usunięcia
+  return ascii(JSON.stringify(o))}
+/* Nakłada dopiski na stan w miejscu. Oddaje to, co weszło: [[rodzaj, wpis], …]. usun: same usunięcia. */
+export function naloz(S,z,usun){const o=[];if(!isO(z))return o;const pozniej=!usun&&z.savedAt>(S.savedAt||0);
+  for(const k of Object.keys(z)){const v=z[k];if(!isO(v))continue;
+    if(k==='settings'){if(!usun&&(!isO(S[k])||!(S[k].u>=v.u))){S[k]=v;o.push([k])}}
+    else if(k==='*'){if(pozniej)for(const r of Object.keys(v)){S[r]=v[r];o.push([r])}}
+    else{const T=isO(S[k])?S[k]:S[k]={};
+      for(const id of Object.keys(v)){const x=v[id],a=T[id];
+        if(typeof x==='number'){if(a&&!(a.u>x)){delete T[id];o.push([k,id])}}else if(!usun&&(!a||!(a.u>=x.u))){T[id]=x;o.push([k,id])}}}}
+  if(pozniej)S.savedAt=z.savedAt;return o}
+/* Wpisy, którymi różnią się dwa stany. Testy porównują tym po każdym zapisie to, co leży w telefonie, z tym, co widać. Dzień, w którym nic nie ma, znaczy tyle co brak dnia. */
+export function roznice(A,B){const o=[],t=x=>x&&Array.isArray(x.items)&&!x.items.length&&Object.keys(x).length<3?undefined:JSON.stringify(x);
+  for(const k of new Set([...Object.keys(A),...Object.keys(B)])){const a=A[k],b=B[k];if(k==='savedAt'||t(a)===t(b))continue;
+    if(k==='settings'||!isO(a)||!isO(b))o.push(k);else for(const id of new Set([...Object.keys(a),...Object.keys(b)]))if(t(a[id])!==t(b[id]))o.push(k+' '+id)}
+  return o}

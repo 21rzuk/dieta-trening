@@ -1,14 +1,14 @@
 /* Paragon: zdjęcie albo wklejony tekst, sprawdzenie i „Kupione ostatnio”. Czyta go core/paragon.js. Wczytuje się po stuknięciu (zPar w ui/app.js), także bez internetu.
    pg.par: niedokończone sprawdzanie {L: linie ze sprawdz(), d: data zakupów, open: rozwinięta linia, pom: rozwinięte pominięte, y: dokąd przewinąć}. Trzyma je ui/app.js, bo zostaje po zamknięciu arkusza, a do szkicu trafia na wypadek zamknięcia strony.
    Wiersze nie zmieniają miejsca po stuknięciu. */
-import {nz,pl,r} from '../core/util.js?v=1.66.0';
-import {S} from '../core/state.js?v=1.66.0';
-import {short} from '../core/foods.js?v=1.66.0';
-import {lsSet,persist} from '../platform/store.js?v=1.66.0';
-import {czytajZdjecie,dataZakupow,dodajKupione,pozycje,sprawdz,zrzut} from './aparat.js?v=1.66.0';
-import {drgIn} from './pas.js?v=1.66.0';
-import {$} from './ruch.js?v=1.66.0';
-export const VER='1.66.0'; // porównuje ją ui/app.js (taSama)
+import {nz,pl,r} from '../core/util.js?v=1.67.0';
+import {S} from '../core/state.js?v=1.67.0';
+import {short} from '../core/foods.js?v=1.67.0';
+import {lsSet,persist} from '../platform/store.js?v=1.67.0';
+import {czytajZdjecie,dataZakupow,dodajKupione,pozycje,sprawdz,zrzut} from './aparat.js?v=1.67.0';
+import {drgIn} from './pas.js?v=1.67.0';
+import {$} from './ruch.js?v=1.67.0';
+export const VER='1.67.0'; // porównuje ją ui/app.js (taSama)
 let IC,baza,brakP,close,dodaj,drg,esc,gone,loadDB,pg,pisz,sheet,skan,toast; // z ui/app.js
 export const init=u=>{({IC,baza,brakP,close,dodaj,drg,esc,gone,loadDB,pg,pisz,sheet,skan,toast}=u)};
 const drgBtn=b=>drgIn()?`<span class="hw">${b}${drgIn()}</span>`:b;

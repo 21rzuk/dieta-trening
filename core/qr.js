@@ -1,7 +1,7 @@
 /* Rdzeń: kod QR z tekstu, bez zależności. Kod składa się z kawałków: zwykły tekst (bajty) i część z samych cyfr, wielkich liter i $%*+-./: (o połowę ciaśniejsza).
    qr([tekst, tekst…]) = {n: bok, v: wersja, d: Uint8Array n×n, 1 = czarne pole}; null, gdy tekst się nie mieści. Korekcja M, a gdy to za dużo, L.
    Bez DOM. Test: tests/podaj.js (każdy kod czyta prawdziwy czytnik z vendor/). */
-export const VER='1.66.0'; // porównuje ją ui/app.js (taSama)
+export const VER='1.67.0'; // porównuje ją ui/app.js (taSama)
 const EK={L:[7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],M:[10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28]}, // bajty korekcji w bloku
   BL={L:[1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],M:[1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49]}; // bloki
 const AN='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';

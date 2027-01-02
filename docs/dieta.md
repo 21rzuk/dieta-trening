@@ -59,12 +59,12 @@ Test: `tests/drugie-sniadanie.js`.
 
 Kafel z liczbami na górze Kalendarza otwiera „Tydzień” (`ui/tydzien.js`, `core/tydzien.js`): tydzień od poniedziałku, strzałki cofają o tydzień, a obok każdej liczby stoi ta sama z poprzedniego. Same liczby, bez ocen i bez rad.
 
-- Kalorie i białko to średnia z pełnych dni, od dwóch takich dni. Pełny dzień wyznacza `zwyczaj` (`core/cele.js`, pola `od` i `do`) z 14 dni do końca tygodnia. Dziś i dni ze „Stołu” się nie liczą. W poniedziałek i wtorek arkusz otwiera się na poprzednim tygodniu, bo nowy jest jeszcze prawie pusty.
+- Kalorie i białko to średnia z pełnych dni, od dwóch takich dni. Pełny dzień wyznacza `zwyczaj` (`core/cele.js`, pola `od` i `do`) z 14 dni do końca tygodnia. Dziś i dni ze „Stołu” się nie liczą. W poniedziałek i wtorek arkusz otwiera się na poprzednim tygodniu, bo nowy jest jeszcze prawie pusty. Gdy tabela jest pusta, a wpisy są, zamiast „Brak wpisów w tym tygodniu.” stoi, od ilu pełnych dni jest średnia (i że dzisiejszy liczy się od jutra) albo że jest tylko waga.
 - Rekordy: ćwiczenia, w których szacowany maks jest większy niż kiedykolwiek przed tym tygodniem. Serie dopisane z planu i bez ciężaru się nie liczą.
-- Zmiana wagi jest z wygładzonej linii, od ostatniego ważenia poprzedniego tygodnia do ostatniego w tym (co najmniej 3 dni odstępu i 6 ważeń z 42 dni).
+- Zmiana wagi jest z wygładzonej linii, od ostatniego ważenia poprzedniego tygodnia do ostatniego w tym (co najmniej 3 dni odstępu i 6 ważeń z 42 dni). Nie ma jej po przerwie w ważeniu dłuższej niż tydzień i niż dwa zwykłe odstępy tej osoby, bo jedno ważenie po świętach pokazywało wodę jako „+1,2 kg, bez dziennych wahań”.
 - „Skąd białko” i „Skąd kalorie”: pięć produktów o największym udziale w tych samych pełnych dniach.
 
-Test: `tests/tydzien.js`.
+Test: `tests/tydzien.js`, a powrót po 4, 7, 11 i 16 dniach `tests/po-przerwie.js`.
 
 ## Pulpit Diety i limit rzeczy na ekranie
 

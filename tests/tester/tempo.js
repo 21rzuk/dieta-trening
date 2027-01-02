@@ -1,5 +1,6 @@
 // Tempo całej aplikacji: każda rzecz do stuknięcia, do której da się dojść w kilku stuknięciach, na koncie z rokiem wpisów. Nie mówi, ile to potrwa w czyimś telefonie, tylko ile jest pracy i ile z niej na darmo.
 //   node tests/tester/tempo.js [/stara] /nowa      najcięższe stuknięcia, a przy dwóch folderach także to, co zwolniło i przyspieszyło; kod 1, gdy coś zwolniło
+//   --skad  przy każdym z najcięższych: które wiersze kodu każą liczyć style i układ w środku stuknięcia i które funkcje liczą najdłużej
 //   --osoba=rok  --poziom=3  ile stuknięć od startu;  --razy=3  ile razy każde, liczy się najszybsze;  --naj=25  ile wierszy pokazać;  --tylko=tick,add  wybrane przyciski;  --out=plik.json
 // klatka: praca głównego wątku od palca do narysowanego ekranu (czas procesora tego wątku, więc zajęty komputer go nie psuje). potem: to, co aplikacja dorabia w następnych 0,64 s (odłożony zapis, rozgrzewka).
 // elementy: ile powstało od nowa i ile z nich naprawdę się zmieniło. zapis: ile znaków poszło do pamięci telefonu i ile znaków mają zmienione wpisy. Te dwie pary nie zależą od komputera.
@@ -31,15 +32,28 @@ async function ciagnij(p,c,dx){const R=[],palec=(type,x)=>p.cdp.send('Input.disp
   for(let i=1;i<=12;i++){const a=await metryki(p);await palec('touchMove',c.x+Math.sign(dx)*i*6);await p.evaluate(async()=>{await __Z.idz(16);await __Z.klatka()});const b=await metryki(p);if(i>2)R.push({klatka:praca(a,b),kod:ms(a,b,'ScriptDuration'),uklad:ms(a,b,'LayoutDuration')+ms(a,b,'RecalcStyleDuration'),ile:b.LayoutCount-a.LayoutCount})}
   const m=await metryki(p);await palec('touchEnd');await p.evaluate(async()=>{await __Z.idz(640);await __Z.klatka()});return{...R.sort((a,b)=>b.klatka-a.klatka)[0],potem:praca(m,await metryki(p))}}
 
-async function jedno(v,o,d){const{tel}=v,p=await tel.otworz(o);try{
+// dochodzi do miejsca tuż przed ostatnim stuknięciem; zostawia otwarty telefon (p) i punkt na ekranie (c) albo null, gdy droga się nie powtórzyła
+async function dojdz({tel},p,d){
   for(const k of d.kroki.slice(0,-1)){const w=await p.evaluate(k=>k.typ==='pole'?__T.wpisz(k.k,k.v):k.typ==='ciag'?__T.ciag(k.k,k.dx):__T.stuk(k.k,1),k);if(!w||w.zaslania)return null;await tel.krok(p)}
   await tel.krok(p,1500);const ost=d.kroki[d.kroki.length-1],c=await p.evaluate(k=>{__T.ruszona=__T.znajdz(k);return __T.ruszona&&__T.cel()},ost.k);if(!c||c.zaslania)return null;
   if(!p.mierzy){p.cdp=p.cdp||await p.context().newCDPSession(p);await p.cdp.send('Performance.enable',{timeDomain:'threadTicks'});p.mierzy=1}
-  await p.evaluate(async()=>{__S.start();await __Z.klatka();await __Z.klatka()});if(ost.typ==='ciag')return{...await ciagnij(p,c,ost.dx),...await p.evaluate(()=>__S.koniec())};
+  await p.evaluate(async()=>{__S.start();await __Z.klatka();await __Z.klatka()});return c}
+async function jedno(v,o,d){const{tel}=v,p=await tel.otworz(o),ost=d.kroki[d.kroki.length-1];try{const c=await dojdz(v,p,d);if(!c)return null;
+  if(ost.typ==='ciag')return{...await ciagnij(p,c,ost.dx),...await p.evaluate(()=>__S.koniec())};
   const klik=await p.evaluate(()=>[__T.klik,__T.dotyk]),m0=await metryki(p);await p.touchscreen.tap(c.x,c.y);await p.evaluate(n=>__T.poDotyku(n),klik);await p.evaluate(()=>__Z.klatka());const m1=await metryki(p);
   await p.evaluate(async()=>{await __Z.idz(640);await __Z.klatka()});const m2=await metryki(p),s=await p.evaluate(()=>__S.koniec());
   return{klatka:praca(m0,m1),kod:ms(m0,m1,'ScriptDuration'),uklad:ms(m0,m1,'LayoutDuration')+ms(m0,m1,'RecalcStyleDuration'),ile:m1.LayoutCount-m0.LayoutCount,potem:praca(m1,m2),...s}}
   catch(e){return null}finally{await tel.zamknij(p)}}
+
+// skąd ta praca: dwa osobne otwarcia, bo próbkowanie kodu wydłuża układ. Stos z kodu ma tylko takie liczenie stylów i układu, które wymusił kod w środku stuknięcia; to przed samym narysowaniem i tak musi być
+const plik=u=>String(u).split('/').slice(-2).join('/').replace(/\?.*/,''),nasz=f=>/\/(ui|core|platform)\//.test(f.url);
+async function skad(v,o,d,co){const{tel}=v,p=await tel.otworz(o),W=new Map(),dod=(k,x)=>W.set(k,(W.get(k)||0)+x/1e3);try{const c=await dojdz(v,p,d);if(!c)return'';const{cdp}=p,ev=[];
+  if(co==='kod'){await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:100});await cdp.send('Profiler.start')}
+  else{cdp.on('Tracing.dataCollected',x=>ev.push(...x.value));await cdp.send('Tracing.start',{transferMode:'ReportEvents',traceConfig:{includedCategories:['devtools.timeline','disabled-by-default-devtools.timeline.stack']}})}
+  const klik=await p.evaluate(()=>[__T.klik,__T.dotyk]);await p.touchscreen.tap(c.x,c.y);await p.evaluate(n=>__T.poDotyku(n),klik);await p.evaluate(()=>__Z.klatka());
+  if(co==='kod'){const{profile:P}=await cdp.send('Profiler.stop'),N=new Map(P.nodes.map(n=>[n.id,n.callFrame]));P.samples.forEach((n,i)=>{const f=N.get(n);if(nasz(f))dod(`${f.functionName||'?'} ${plik(f.url)}:${f.lineNumber+1}`,P.timeDeltas[i+1]||0)})}
+  else{const kon=new Promise(r=>cdp.once('Tracing.tracingComplete',r));await cdp.send('Tracing.end');await kon;for(const e of ev)if(e.ph==='X'&&/^(Layout|UpdateLayoutTree)$/.test(e.name)){const s=((e.args.beginData||{}).stackTrace||e.args.stackTrace||[]).find(nasz);if(s)dod(`${s.functionName||'?'} ${plik(s.url)}:${s.lineNumber}`,e.dur)}}
+  const L=[...W].filter(x=>x[1]>=.5).sort((a,b)=>b[1]-a[1]).slice(0,4);return L.length?`\n           ${co}: `+L.map(([k,x])=>x.toFixed(1).replace('.',',')+' '+k).join(' · '):''}catch(e){return`\n           ${co}: nie udało się (${e.message.split('\n')[0]})`}finally{await tel.zamknij(p)}}
 
 (async()=>{const t0=Date.now(),W=[];for(const f of FOLDERY)W.push(await wersja(f));const N=W[W.length-1],S=W.length>1?W[0]:null,o=osoby(NOW,1).find(x=>x.id===arg('osoba','rok'));if(!o)throw new Error('nie ma takiej osoby');
   // drogi znajduje zwiedzanie nowej wersji, najkrótszą do każdego przycisku na każdym ekranie
@@ -55,7 +69,8 @@ async function jedno(v,o,d){const{tel}=v,p=await tel.otworz(o);try{
   const l=(x,n=1)=>x==null?'':x.toFixed(n).replace('.',','),tys=n=>n<1000?n+'':l(n/1000,n<1e4?1:0)+' tys.',wiersz=d=>{const a=N.wyn.get(d.id);return`${l(a.klatka).padStart(6)} ms (kod ${l(a.kod)}, układ ${l(a.uklad)}${a.ile>1?`, ${a.ile}×`:''}), potem ${l(a.potem)} · elementy ${a.nowe}, zmienione ${a.inne} · zapis ${tys(a.ls+a.idb)}, zmienione ${tys(a.wpis)} · ${d.ek}: ${d.kroki[d.kroki.length-1].k}${/↔$/.test(d.id)?' ↔ ruch palca':''}${d.txt?` „${d.txt}”`:''}`};
   const M=D.filter(d=>N.wyn.has(d.id)).sort((a,b)=>N.wyn.get(b.id).klatka-N.wyn.get(a.id).klatka),kl=v=>M.filter(d=>v.wyn.has(d.id)).map(d=>v.wyn.get(d.id).klatka).sort((a,b)=>a-b),q=(L,x)=>L[Math.min(L.length-1,Math.floor(L.length*x))],suma=(v,k)=>M.reduce((s,d)=>s+((v.wyn.get(d.id)||{})[k]||0),0);
   for(const v of W){const L=kl(v);console.log(`${v.tel.wersja} (${v.folder}): ${L.length} stuknięć, środkowe ${l(q(L,.5))} ms, 95% do ${l(q(L,.95))}, najgorsze ${l(L[L.length-1])}; elementy od nowa ${tys(suma(v,'nowe'))} na ${tys(suma(v,'inne'))} zmienionych; zapis ${tys(suma(v,'ls')+suma(v,'idb'))} na ${tys(suma(v,'wpis'))}`)}
-  console.log('\nNajcięższe:');for(const d of M.slice(0,NAJ))console.log(wiersz(d));let zle=0;
+  const X=new Map();if(process.argv.includes('--skad'))for(const d of M.slice(0,NAJ))if(!/↔$/.test(d.id))X.set(d,await skad(N,o,d,'układ w środku')+await skad(N,o,d,'kod')); // po kolei: przeglądarka prowadzi naraz tylko jeden taki zapis
+  console.log('\nNajcięższe:');for(const d of M.slice(0,NAJ))console.log(wiersz(d)+(X.get(d)||''));let zle=0;
   if(S){const R=M.filter(d=>S.wyn.has(d.id)).map(d=>({d,a:S.wyn.get(d.id),b:N.wyn.get(d.id)})),gorzej=R.filter(x=>wolniej(x.a,x.b)).sort((x,y)=>y.b.klatka-y.a.klatka-x.b.klatka+x.a.klatka),lepiej=R.filter(x=>wolniej(x.b,x.a)).sort((x,y)=>y.a.klatka-y.b.klatka-x.a.klatka+x.b.klatka);zle=gorzej.length;
     console.log(`\nZwolniło: ${gorzej.length}`);for(const x of gorzej.slice(0,NAJ))console.log(`${l(x.a.klatka)} → ${l(x.b.klatka)} ms · ${x.d.id}`);console.log(`\nPrzyspieszyło: ${lepiej.length}`);for(const x of lepiej.slice(0,NAJ))console.log(`${l(x.a.klatka)} → ${l(x.b.klatka)} ms · ${x.d.id}`)}
   const niema=D.filter(d=>!N.wyn.has(d.id));if(niema.length)console.log(`\nNie zmierzone (droga się nie powtórzyła): ${niema.length}: ${niema.slice(0,8).map(d=>d.id).join('; ')}`);

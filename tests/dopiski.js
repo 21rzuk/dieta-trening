@@ -5,7 +5,7 @@ process.env.TZ='Europe/Warsaw';
 const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url'),rok=require('./rok-dane');
 let zle=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)zle++};
 const ROOT=path.join(__dirname,'..'),V=(fs.readFileSync(path.join(ROOT,'platform/store.js'),'utf8').match(/\?v=([\w.]+)/)||[])[1],url=(f,x='')=>pathToFileURL(path.join(ROOT,f)).href+'?v='+V+x;
-let ziarno=+(process.argv[2]||7);const los=n=>{ziarno=(ziarno*48271)%2147483647;return ziarno%n},kop=o=>JSON.parse(JSON.stringify(o)),chwila=(ms=0)=>new Promise(r=>setTimeout(r,ms)),az=async f=>{for(let i=0;i<400&&!f();i++)await chwila(5)};
+let ziarno=+process.argv[2]||7;const los=n=>{ziarno=(ziarno*48271)%2147483647;return ziarno%n},kop=o=>JSON.parse(JSON.stringify(o)),chwila=(ms=0)=>new Promise(r=>setTimeout(r,ms)),az=async f=>{for(let i=0;i<400&&!f();i++)await chwila(5)};
 
 /* Telefon na niby: localStorage i IndexedDB w pamięci. limit: ile znaków mieści localStorage; wolno: po ilu ms odpowiada baza; zepsuta: baza się nie otwiera */
 function telefon(o={}){const t={LS:new Map,DB:new Map,limit:1e9,wolno:0,zepsuta:0,zapisow:0,znakow:0,...o};
@@ -34,7 +34,7 @@ const ruch=a=>{const S=a.S,P=a.P,w=Object.keys(S.workouts),n=los(12);
   else if(n<6){const k=D(los(3)),d=S.days[k];if(d&&d.items.length){d.items.splice(los(d.items.length),1);P.put('days',k)}}
   else if(n<8){const i='w'+los(6);S.workouts[i]=S.workouts[i]||{id:i,name:'Góra',date:D(0),start:Date.now(),ex:[{name:'Ława',sets:[]}]};S.workouts[i].ex[0].sets.push({w:String(40+los(60)),r:String(5+los(8)),done:true});P.put('workouts',i)}
   else if(n===8&&w.length)P.del('workouts',w[los(w.length)]);
-  else if(n===9){S.settings.rest=60+los(120);P.put('settings')}
+  else if(n===9){S.settings.rest=60+los(120);P.put(...[['settings'],['settings','main']][los(2)])}
   else if(n===10){S.lista={_:{id:'_',dni:los(9)},['x'+los(5)]:{id:'x',name:'Mąka',ok:los(2)}};P.put('lista')}
   else{S.foods['f'+los(5)]={id:'f',name:'Własny '+los(99),kcal:los(500)};S.nagAt=Date.now()+los(1e6);P.persist()}};
 
@@ -68,7 +68,7 @@ const ruch=a=>{const S=a.S,P=a.P,w=Object.keys(S.workouts),n=los(12);
   const c=await szlif(t);ok(c.S.workouts.zb&&c.S.days[k].items.length===n+1,'dwie karty zapisują w tej samej chwili: po nagłym końcu są oba wpisy')}
 /* 6. cofnięty zegar */
 {const t=telefon();let a=await szlif(t);const k=D(0);a.St.day(k,1).items.push(rzecz());a.P.put('days',k);await null;await a.koniec();const N=Date.now;Date.now=()=>N()-2*864e5;
-  a.S.days[k].items.push(rzecz());a.P.put('days',k);a.S.settings.rest=61;a.P.put('settings');await null;const ma=kop(a.S);a=await szlif(t);ok(takie(a.S,ma),'zegar cofnięty o dwa dni: wpis wraca po nagłym końcu');a.S.days[k].items.push(rzecz());a.P.put('days',k);await null;await a.koniec();const m2=kop(a.S);Date.now=N;a=await szlif(t);ok(takie(a.S,m2),'i po zwykłym wyjściu')}
+  a.S.days[k].items.push(rzecz());a.P.put('days',k);a.S.settings.rest=61;a.P.put('settings','main');await null;const ma=kop(a.S);a=await szlif(t);ok(takie(a.S,ma),'zegar cofnięty o dwa dni: wpis wraca po nagłym końcu');a.S.days[k].items.push(rzecz());a.P.put('days',k);await null;await a.koniec();const m2=kop(a.S);Date.now=N;a=await szlif(t);ok(takie(a.S,m2),'i po zwykłym wyjściu')}
 /* 7. dziennik większy niż miejsce w localStorage */
 {const M=rok(Date.now(),{dni:60,treningi:20}),dl=JSON.stringify(M).length,t=telefon({wolno:2,limit:dl*1.05|0});t.LS.set('fit.v1',JSON.stringify({...M,savedAt:5}));let a=await szlif(t);t.limit=dl*.5|0;const k=D(0),ile=()=>(a.S.days[k]||{items:[]}).items.length,n0=ile();
   a.St.day(k,1).items.push(rzecz());a.P.put('days',k);await null;let ma=kop(a.S);ok(!t.LS.has('fit.z')||t.LS.get('fit.v1').length>t.limit,'pełna pamięć: próba się zaczyna');await az(()=>t.LS.get('fit.brakm'));let b=await szlif(t);ok(takie(b.S,ma),'pełno: wpis nie ginie przy nagłym końcu');a=b;

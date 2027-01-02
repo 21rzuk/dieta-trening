@@ -25,7 +25,7 @@ const zIdb=(idb,{db,v,skl,L})=>{const o={...idb},d=o[db]={v,skl:Object.fromEntri
 const wpisy=L=>L.some(({a})=>/"savedAt":\d/.test(typeof a[0]==='string'?a[0]:JSON.stringify(a[0])||''));
 const skrot=({ls,idb})=>crypto.createHash('sha1').update(JSON.stringify([Object.keys(ls).filter(k=>!OBOK.test(k)).sort().map(k=>[k,ls[k]]),idb])).digest('base64');
 
-module.exports=function urwany(T,{ile=3,zglos,now,pelna=0,powrot=''}){const pam=new Map(),wolni=[],czekaja=[],robota=new Set(),licz={chwil:0,otwarc:0,stuk:0,zle:0,urwane:0,odmow:0,powrotow:0};let blizniakow=0;T.dodatki=[[strona,pelna]];
+module.exports=function urwany(T,{ile=3,zglos,now,pelna=0,powrot='',pozniej=0}){const pam=new Map(),wolni=[],czekaja=[],robota=new Set(),licz={chwil:0,otwarc:0,stuk:0,zle:0,urwane:0,odmow:0,powrotow:0};let blizniakow=0;T.dodatki=[[strona,pelna]];
   const jest0=T.jest,krok0=T.krok,czytaj0=T.czytaj,odNowa0=T.odNowa,STAN=()=>import(new URL('core/state.js'+new URL(document.querySelector('script[type=module][src*="ui/app"],script[type=module][src*="ui/start"]').src).search,location.href).href).then(m=>{__D.S=()=>m.S;return JSON.stringify(m.S)});
 
   // ---- bliźniak: drugi telefon, w którym Szlif otwiera się na podanej pamięci ----
@@ -36,6 +36,8 @@ module.exports=function urwany(T,{ile=3,zglos,now,pelna=0,powrot=''}){const pam=
       for(const[n,d]of Object.entries(idb)){const q=indexedDB.open(n,d.v);q.onupgradeneeded=()=>{for(const s in d.skl)q.result.createObjectStore(s)};const b=await P(q),t=b.transaction(Object.keys(d.skl),'readwrite');for(const[s,w]of Object.entries(d.skl))for(const k in w)t.objectStore(s).put(w[k],k);await new Promise(r=>{t.oncomplete=r});b.close()}},{ls,idb,t:kiedy-now,limit});
     await q.goto(T.URL0+gdzie);await jest0(q);return sens(JSON.parse(await q.evaluate(STAN)))}
   const otwarcie=(o,k,kiedy)=>{if(!pam.has(k))pam.set(k,(async()=>{const q=await bierz();try{return{s:await otworz(q,o,kiedy),L:await q.evaluate(()=>__D.L.splice(0).filter(x=>x.typ!=='znak'))}}catch(e){return/has been closed/.test(e.message)?{s:'',L:[]}:{s:'nie otwiera się: '+e.message.split('\n')[0],L:[]}}finally{oddaj(q)}})());return pam.get(k)};
+  // Samo otwarcie też coś zmienia: kończy trening porzucony cztery godziny wcześniej. Dlatego to, co wróciło, ma być takie jak po otwarciu o tej samej godzinie na pełnym zapisie
+  const pelny=(s,ls,kiedy)=>otwarcie({ls:{...Object.fromEntries(Object.entries(ls).filter(([k])=>!/^fit\.(v1|z|brakm)$/.test(k))),'fit.v1':JSON.stringify({...JSON.parse(s),savedAt:1})},idb:{}},'pełny '+kiedy+s,kiedy).then(x=>x.s);
   // co pokaże Szlif otwarty na tej pamięci. Otwarcie też zapisuje (drugie miejsce, porządki po starszej wersji), więc przerwane w dowolnej chwili i zaczęte od nowa ma dać to samo
   async function wynik({ls,idb,limit},kiedy,byly=new Set()){const k=skrot({ls,idb});byly.add(k);const{s,L}=await otwarcie({ls,idb,limit},k,kiedy);for(const x of L){if(x.typ==='ls')ls=zLs(ls,x);else if(x.typ==='idb')idb=zIdb(idb,x);else continue;if(byly.size>20||byly.has(skrot({ls,idb})))continue;const w=await wynik({ls,idb,limit},kiedy,byly);if(w.s!==s||w.start)return{s,start:w.s!==s?w.s:w.start}}return{s}}
 
@@ -46,13 +48,13 @@ module.exports=function urwany(T,{ile=3,zglos,now,pelna=0,powrot=''}){const pam=
     return I.kolej=I.kolej.then(async()=>{licz.powrotow++;const q=I.q;await otworz(q,o,kiedy,gdzie);const dz=await q.evaluate(async()=>{const v=new URL(document.querySelector('script[type=module][src*="ui/app"],script[type=module][src*="ui/start"]').src).search,M=f=>import(new URL(f+v,location.href).href),{S}=await M('core/state.js'),{put,flushNow}=await M('platform/store.js'),{today}=await M('core/util.js'),k=today();
         (S.days[k]||(S.days[k]={id:k,items:[]})).items.push({id:'powrot',meal:1,name:'Ryż z powrotu',g:100,kcal:130,p:3,f:0,c:28,t:Date.now()});put('days',k);flushNow();return k});await krok0(q,700);
       let{ls,idb}=o;for(const x of await q.evaluate(()=>__D.L.splice(0)))if(x.typ==='ls')ls=zLs(ls,x);else if(x.typ==='idb')idb=zIdb(idb,x);if(!stara)ls={...ls,'fit.lang':'pl'}; // wraca do polskiej, bo Szlif pamięta wybrany język
-      const n=await bierz();try{const przed=JSON.parse(bylo),po=JSON.parse(await otworz(n,{ls,idb,limit:o.limit},kiedy+6e4)),rzeczy=S=>Object.values(S.days||{}).flatMap(d=>d.items||[]),sa=new Set(rzeczy(po).map(i=>i.id)),
+      const n=await bierz();try{const po=JSON.parse(await otworz(n,{ls,idb,limit:o.limit},kiedy+6e4)),przed=JSON.parse(await pelny(bylo,o.ls,kiedy+6e4)),rzeczy=S=>Object.values(S.days||{}).flatMap(d=>d.items||[]),sa=new Set(rzeczy(po).map(i=>i.id)),
         brak=[...rzeczy(przed).filter(i=>!sa.has(i.id)).map(i=>i.name),...Object.keys(przed.workouts||{}).filter(w=>!(po.workouts||{})[w]).map(w=>'trening '+w)];if(!sa.has('powrot'))brak.unshift('wpis zrobiony tam ('+dz+')');
         if(brak.length){licz.zle++;await zglos(n,p.o,'urwany-zapis',p.U.ekran,'powrót: '+nazwa,`${nazwa} otwarta na tej samej pamięci, wpis i powrót: zginęło ${brak.slice(0,4).join(', ')}`,p.U.slad.slice(-9))}}finally{oddaj(n)}}).catch(e=>console.log('powrót: '+e.message.split('\n')[0]))}
 
   // ---- główny telefon ----
-  const poprawne=(p,o,wolno,opis)=>{licz.chwil++;o.limit=p.U.limit;const kiedy=p.o.now+p.U.t+1500,slad=p.U.slad.slice(-9),w=wynik(o,kiedy).then(async({s,start})=>{if(!s){licz.urwane++;return} // czas testu się skończył i przeglądarka jest zamknięta: to nie błąd Szlifu
-      const zle=!wolno.includes(s)?s:start&&!wolno.includes(start)?start:'';if(!zle)return;licz.zle++;
+  const poprawne=(p,o,wolno,opis)=>{licz.chwil++;o.limit=p.U.limit;const kiedy=p.o.now+p.U.t+1500+pozniej*36e5,slad=p.U.slad.slice(-9),w=wynik(o,kiedy).then(async({s,start})=>{if(!s){licz.urwane++;return} // czas testu się skończył i przeglądarka jest zamknięta: to nie błąd Szlifu
+      const dobre=async x=>{if(!x||wolno.includes(x))return 1;for(const w of wolno)if(await pelny(w,o.ls,kiedy)===x)return 1},zle=!await dobre(s)?s:!await dobre(start)?start:'';if(!zle)return;licz.zle++;
       const q=await bierz();try{await otworz(q,o,kiedy);await zglos(q,p.o,'urwany-zapis',p.U.ekran,p.U.co.split(' ')[0]||'start',`${opis}${start===zle?', a potem w czasie otwierania':''}: ${zle[0]==='{'?roznica(wolno[wolno.length-1],zle):zle}`,slad)}finally{oddaj(q)}}).catch(e=>console.log('urwany: '+e.message.split('\n')[0])).finally(()=>robota.delete(w));robota.add(w);if(wolno.length===1&&!p.o.en&&licz.chwil%12===1){const r=tamIzPowrotem(p,o,kiedy,wolno[0]).finally(()=>robota.delete(r));robota.add(r)}};
   const NAZWA=x=>x.typ==='ls'?`${x.k==='setItem'?'zapisie':'skasowaniu'} „${x.a[0]||'wszystkiego'}”`:`zapisie w IndexedDB (${x.L.map(y=>y.a.length>1?y.a[1]:y.k).join(', ')})`;
   async function zbierz(p){if(!p.U)return;const[L,ekran]=await p.evaluate(()=>{const L=window.__D?__D.L:[];let n=L.length;while(n&&L[n-1].typ!=='znak')n--;return[L.splice(0,n),window.__T&&__T.jest()?__T.ekran():'Start']}).catch(()=>[[],'']);const U=p.U;

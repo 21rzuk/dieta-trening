@@ -16,4 +16,4 @@ export const ruszone=e=>!e||Z.some(x=>e.contains(x)); // czy ostatnie rysowanie 
 export function rysuj(v,html){
   const f=document.activeElement;if(f&&f.matches('input,textarea,select')&&v.contains(f))f.blur(); // nowy ekran zawsze chował klawiaturę
   Z=[];T.innerHTML=html;dzieci(v,[...T.content.childNodes]);T.textContent='';
-  for(const e of v.querySelectorAll('input,textarea'))if(e.value!==e.defaultValue)e.value=e.defaultValue}
+  for(const e of v.querySelectorAll('input:not([type=checkbox]),textarea'))if(e.value!==e.defaultValue)e.value=e.defaultValue} // przełącznik z drgnięciem ma value „on” bez atrybutu: wpisany atrybut kazałby wymieniać cały wiersz przy każdym rysowaniu

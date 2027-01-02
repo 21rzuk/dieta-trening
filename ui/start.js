@@ -1892,7 +1892,8 @@ function startStore(h){hooks={...hooks,...h};
     if(wiped)return;zlacz(d);const s=zBazy(L[0],L[1],brakm);
     if(hooks.prev!=null&&s)idbPut({przed:JSON.stringify([{ver:hooks.prev,at:Date.now(),s},...await prevList()].slice(0,3))}).catch(()=>{})}).catch(()=>{if(!brakm)znana=1});
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(p=>store.persisted=!!p).catch(()=>{});
-  return brakm?Promise.race([zIdb,new Promise(k=>setTimeout(k,8000))]).then(()=>fileReady):fileReady}  
+  store.baza=Promise.race([zIdb,new Promise(k=>setTimeout(k,8000))]);  
+  return brakm?store.baza.then(()=>fileReady):fileReady}  
 
 function zInnej(){if(wiped||wKol||koniec)return;const js=lsGet('fit.v1');let n=0;
   if(js&&kiedy(js)>(S.savedAt||0)){const moje=bezZmian()?null:czytaj(dopiski(S));if(adopt(czytaj(js))){spisane();n=1;if(moje){doloz(moje);if(zOst&&lsGet('fit.z')===zOst)obok(moje)}}}  
@@ -2939,7 +2940,7 @@ const ruszone=e=>!e||Z.some(x=>e.contains(x));
 function rysuj(v,html){
   const f=document.activeElement;if(f&&f.matches('input,textarea,select')&&v.contains(f))f.blur();  
   Z=[];T.innerHTML=html;dzieci(v,[...T.content.childNodes]);T.textContent='';
-  for(const e of v.querySelectorAll('input,textarea'))if(e.value!==e.defaultValue)e.value=e.defaultValue}
+  for(const e of v.querySelectorAll('input:not([type=checkbox]),textarea'))if(e.value!==e.defaultValue)e.value=e.defaultValue}
 $46ruszone=ruszone,$46rysuj=rysuj})();
 // ui/app.js
 (async()=>{const ago=$0ago,badNum=$0badNum,czyste=$0czyste,d1=$0d1,dlabel=$0dlabel,dlugo=$0dlugo,dshort=$0dshort,e1=$0e1,mmss=$0mmss,monday=$0monday,nb=$0nb,num=$0num,nz=$0nz,pd=$0pd,pl=$0pl,r=$0r,r1=$0r1,same=$0same,shift=$0shift,today=$0today,uid=$0uid,MEALS=$2MEALS,active=$2active,blank=$2blank,day=$2day,fixS=$2fixS,kolej=$2kolej,lastSet=$2lastSet,setS=$2setS,tot=$2tot,trwaD=$2trwaD,wsorted=$2wsorted,BASE=$8BASE,DBV=$8DBV,FORMATS=$8FORMATS,OFF_FIELDS=$8OFF_FIELDS,favId=$8favId,favList=$8favList,favOn=$8favOn,foodAlts=$8foodAlts,gkey=$8gkey,grp=$8grp,grpd=$8grpd,isFav=$8isFav,jak=$8jak,offFood=$8offFood,prepFor=$8prepFor,prepLine=$8prepLine,recents=$8recents,short=$8short,unitsOf=$8unitsOf,naRaz=$9naRaz,typG=$9typG,BAR=$12BAR,BWX=$12BWX,CARDIO=$12CARDIO,EXLIB=$12EXLIB,LOADED=$12LOADED,MAIN=$12MAIN,NOBAR=$12NOBAR,PACKS=$12PACKS,WD=$12WD,WDL=$12WDL,WHY=$12WHY,sekT=$12sekT,whyT=$12whyT,zPlanu=$12zPlanu,alts=$12alts,best=$12best,bigStep=$12bigStep,cHabit=$12cHabit,cardios=$12cardios,cdist=$12cdist,exNote=$12exNote,exReps=$12exReps,goalTxt=$12goalTxt,hitT=$12hitT,holdOn=$12holdOn,jp=$12jp,kg=$12kg,lastSets=$12lastSets,ld=$12ld,mkEx=$12mkEx,nextPlan=$12nextPlan,nextT=$12nextT,noKg=$12noKg,oddW=$12oddW,packD=$12packD,plan12=$12plan12,poPrz=$12poPrz,range=$12range,razHist=$12razHist,regular=$12regular,restFor=$12restFor,sedzR=$12sedzR,routineEx=$12routineEx,sessions=$12sessions,stepFor=$12stepFor,tg=$12tg,tgo=$12tgo,tgs=$12tgs,tgso=$12tgso,trainOnly=$12trainOnly,warm=$12warm,cel=$12cel,kdOf=$12kdOf,week1=$12week1,work=$12work,cofnijNauke=$13cofnijNauke,ucz=$13ucz,pierwszy=$14pierwszy,DRUGI=$1DRUGI,INNY=$1INNY,naDrugi=$1naDrugi,wJezyku=$1wJezyku,ileNie=$10ileNie,nieOd=$10nieOd,odetnij=$10odetnij,sily=$10sily,wznow=$10wznow,zNie=$10zNie,naReke=$15naReke,PARTIE=$17PARTIE,exKod=$17kod,partie=$17partie,szukajCw=$18szukajCw,PAR={partieB:$29partieB,partieH:$29partieH,lezyT:$29lezyT,wierszeO:$29wierszeO,ostatnioH:$29ostatnioH,dawniejH:$29dawniejH,ostatnieH:$29ostatnieH},SS={para:$26para,porzadek:$26porzadek,rozlacz:$26rozlacz,polacz:$26polacz,przenies:$26przenies,nastepne:$26nastepne},RU={calm:$30calm,$:$30$,TAU:$30TAU,na:$30na,daj:$30daj,bezLotu:$30bezLotu,Pole:$30Pole,napis:$30napis},NOTE=$32NOTE,SRWZ=$32SRWZ,TXT=$32TXT,WIEK=$32WIEK,WZOD=$32WZOD,bandOf=$32bandOf,bandPocz=$32bandPocz,dayNo=$32dayNo,fromProf=$32fromProf,plan=$32plan,powod=$32powod,review=$32review,wiekOf=$32wiekOf,zTygodnia=$32zTygodnia,zwyczaj=$32zwyczaj,kid=$33kid,kupLista=$33kupLista,kupione=$33kupione,termin=$33termin,SEK=$34SEK,bialko=$34bialko,glowa=$34glowa,ilTxt=$34ilTxt,ile=$34ile,iloscL=$34iloscL,jedn=$34jedn,jm=$34jm,lista=$34lista,listaTxt=$34listaTxt,naRzeczy=$34naRzeczy,nietknieta=$34nietknieta,odhacz=$34odhacz,pozycjeL=$34pozycjeL,sekcja=$34sekcja,wszystkieL=$34wszystkieL,STOLY=$35STOLY,dokladka=$35dokladka,ileNa=$35ileNa,jedS=$35jedS,poTrochu=$35poTrochu,potrawy=$35potrawy,prawda=$35prawda,slowoStol=$35slowoStol,stan=$35stan,swieto=$35swieto,ustaw=$35ustaw,zaleglyStol=$35zaleglyStol,piec=$36piec,piecUcz=$36piecUcz,pieczone=$36pieczone,miaraZ=$37miaraZ,uczMiary=$37uczMiary,dopisz=$38dopisz,naStale=$38naStale,uczTl=$38naucz,doKawy=$39dodaj,uczKawy=$39naucz,kawaZm=$39zmien,label=$20label,prosto=$20prosto,setTxt=$20setTxt,PLY={count:$21count,albumOf:$21albumOf,paint:$21paint,tile:$21tile,shelf:$21shelf,big:$21big,tracks:$21tracks,stop:$21stop,play:$21play},TR={lam:$28lam,slowo:$28slowo,sztanga:$28sztanga,serTx:$28serTx,gryf:$28gryf,naGryf:$28naGryf,wiersz:$28wiersz,szb:$28szb,gotowe:$28gotowe,gora:$28gora,PGN:$28PGN,sledzone:$28sledzone,progres:$28progres,progresAll:$28progresAll,historia:$28historia,historiaAll:$28historiaAll,bokInit:$28bokInit},klockiInit=$27klockiInit,klZ=$27zakres,zmien=$27zmien,drgIn=$25drgIn,pas=$25pas,pasInit=$25pasInit,pasN=$25pasN,swoja=$25swoja,srednio=$40srednio,zwykle=$40zwykle,calyDzien=$42calyDzien,karta=$42karta,kartaInit=$42kartaInit,nastepnyPosilek=$42nastepnyPosilek,poprawki=$42poprawki,popraw=$42popraw,wpiszProp=$42wpiszProp,zestaw=$42zestaw,gdzieS=$44gdzieS,stoK=$44koniec,stoP=$44pasek,reczne=$44reczne,stoR=$44rusz,startB=$44startB,stoperInit=$44stoperInit,stoT=$44trzyma,stoX=$44zgas,pokazPrzes=$45pokazPrzes,przes=$45przes,przesInit=$45przesInit,ruszone=$46ruszone,rysuj=$46rysuj,polacz=$22polacz,toKopia=$22toKopia,NATIVE=$24NATIVE,del=$24del,flushNow=$24flushNow,loadLocal=$24loadLocal,lsGet=$24lsGet,lsSet=$24lsSet,persist=$24persist,put=$24put,startStore=$24startStore,store=$24store,wipeAll=$24wipeAll;
@@ -3002,9 +3003,9 @@ addEventListener('pagehide',()=>{whDrop();flushNow();szkicZ()});
 let tab='dieta',cur=trwaD();
 const mowM=(t,g={})=>[['p','Białko'],['f','Tłuszcz'],['c','Węglowodany']].filter(x=>x[0]in t).map(([k,l])=>`${l} ${r(t[k])} g${g[k]?`, cel ${g[k]} g`:''}`).join('. ');  
 const mp=t=>`<span class="mp" role="img" aria-label="${mowM(t)}"><span><b class="p">B</b> ${r(t.p)}</span><span><b class="f">T</b> ${r(t.f)}</span><span><b class="c">W</b> ${r(t.c)}</span></span>`;
+const porzucony=()=>{const w=active();return w&&!w.keep&&Date.now()-Math.max(w.start||0,lastSet(w))>=4*36e5};  
 function closeStale(){  
-  const w=active();if(!w||w.keep)return;const la=lastSet(w);if(Date.now()-Math.max(w.start||0,la)<4*36e5)return;
-  const full=JSON.parse(JSON.stringify(w)),back=()=>{S.workouts[full.id]={...full,keep:1};put('workouts',full.id);tab='trening';render()};
+  if(!porzucony())return;const w=active(),la=lastSet(w),full=JSON.parse(JSON.stringify(w)),back=()=>{S.workouts[full.id]={...full,keep:1};put('workouts',full.id);tab='trening';render()};
   odetnij(w);restEnd=0;lsSet('fit.rest',0);
   if(!w.ex.length){del('workouts',w.id);return toast('Usunięty pusty trening '+w.name+' z '+dshort(w.date),back)}
   w.end=la?la+12e4:w.start+Math.min(Date.now()-w.start,36e5);put('workouts',w.id);
@@ -3383,7 +3384,7 @@ const NWG={
   cel(){dkS=null;tab='dieta';cur=today();render();return'#v .ring'},
   karta(){return nwProp('#fl [data-a=prop]')},
   oko(){return nwDk('#v [data-a=okoS]')},
-  wlasny(){nwDod();A.newFood();return'#etn'},
+  async wlasny(){nwDod();await etM();A.newFood();return'#etn'},
   menu(x){nwDod();const q=$('#q');q.value=x.q;q.dispatchEvent(new Event('input',{bubbles:true}));return'#q'},
   etykieta(){nwSk('etykieta');return'#sheet label.btn'},
   async palec(){nwDod();await kesy();portion({...BASE.find(f=>kes(f).r==='pizza')});return'#sheet .kes'},
@@ -4496,7 +4497,7 @@ function szkicZ(){if(!booted)return;const e=$('#sheet :is(#q,textarea:is(#tzq,#z
 new MutationObserver(szkicT).observe($('#sheet'),{childList:true,subtree:true});document.addEventListener('input',()=>{szO=0;szkicT()});
 document.addEventListener('click',e=>{if(e.target.type==='file')szkicZ()},true);  
 const szkicW=()=>{const s=lsGet('fit.szkic');if(!s)return 0;lsSet('fit.szkic','');try{return szkicP(JSON.parse(s),s)}catch(e){console.error(e);close();return 0}},szkicP=(x,s)=>{if(!(Date.now()-x.at<864e5))return 0;
-  szO=1;pg.par=x.p||null;const k=x.r,w=active();if(!k||k==='exn'&&!(w&&w.ex[x.e])||k==='ew'&&!S.workouts[x.w.id]||k==='q'&&x.j!==today()&&haslo(x.t,x.mow))return 0;
+  szO=1;pg.par=x.p||null;const k=x.r,w=active();if(!k||k==='exn'&&!(w&&w.ex[x.e])||k==='ew'&&!S.workouts[x.w.id]||k==='wl'&&!x.w||k==='q'&&x.j!==today()&&haslo(x.t,x.mow))return 0;
   addMeal=x.m;if(/^(q|wl|par)$/.test(k)){tab='dieta';cur=x.d;zNocy=+(cur!==today())}else{tab='trening';trSel=x.s}render();  
   if(k==='par')zPar(()=>PG.parShow(0));else if(k==='wl')zEt(()=>ET.wroc(x));
   else if(k==='ew')zPT(()=>{const w=S.workouts[x.w.id];PT.otworz(w,plW(w));PT.E.ex=x.w.ex;A.ewRys()});else if(k==='tzq')A.tzMow({...x.n,t:x.t});else if(k==='q'&&x.mow){Object.assign(mowP,{t:x.t,at:Date.now(),n:ileW()});A.mow({m:x.m,t:x.t})}
@@ -4508,7 +4509,7 @@ przesInit({
   l:{html:IC.x+'Usuń',out:1,go(id,x,y){const i=itm(id);if(i)delI(i);gone(x,y)}},
   r:{html:'<b>×2</b>Podwój',go(id,x,y){const i=itm(id);if(!i)return;x2(i);gone(x,y);const e=[...document.querySelectorAll('#v prz-n')].find(e=>e.dataset.id===id),b=e&&e.querySelector('.gr');if(b)b.classList.add('nowe')}}
 });
-tekst();await storeReady;booted=1;if($('#sheet.wst')){$('#sheet').className='';$('#sheet').innerHTML='';$('#shade').classList.remove('on')}closeStale();tab=active()||trainOnly()?'trening':'dieta';render();const pierwszyRaz=()=>{if(!szkicW()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob()};if(podZ(location.hash))podM().then(()=>POD.podStart()||pierwszyRaz(),pierwszyRaz);else pierwszyRaz();if(restEnd>Date.now()&&active())wake(true);  
+tekst();await storeReady;if(porzucony())await store.baza;booted=1;if($('#sheet.wst')){$('#sheet').className='';$('#sheet').innerHTML='';$('#shade').classList.remove('on')}closeStale();tab=active()||trainOnly()?'trening':'dieta';render();const pierwszyRaz=()=>{if(!szkicW()&&!lsGet('fit.zdr')&&!active()&&isNew())A.ob()};if(podZ(location.hash))podM().then(()=>POD.podStart()||pierwszyRaz(),pierwszyRaz);else pierwszyRaz();if(restEnd>Date.now()&&active())wake(true);  
 if(prevV!==VER)lsSet('fit.verpl',VER);
 (nwOd===VER?Promise.resolve():nowosci()).then(()=>{const z=$('#v [data-a=settings]');if(nwIl()&&z)z.outerHTML=zeb();
   if(prevV!==VER&&S.savedAt&&!arkOn()&&!$('#toast').classList.contains('on')){if(nwIl()&&zaczD().nowe!==today()){zaczZ('nowe');toast('Masz teraz Szlif '+VER,()=>A.nowe({}),'Co nowego')}else toast('Masz teraz Szlif '+VER+'. Wpisy są na miejscu.')}},()=>{});

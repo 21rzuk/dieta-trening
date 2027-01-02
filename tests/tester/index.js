@@ -184,7 +184,7 @@ else (async()=>{
   const stara=n=>arg(n,'')&&require('./wersje').folder(arg(n,'')); // folder albo numer wersji, która była na serwerze
   const powrot=stara('powrot');
   const folder=path.resolve(arg('folder',path.join(__dirname,'../..')));tel=await telefon({url:arg('url',''),folder,stara:stara('stara'),start:arg('start',''),tekst:+arg('tekst',0),stuk:arg('stuk',''),zasieg:arg('zasieg',''),ruch:arg('ruch',''),powrot});fs.mkdirSync(OUT,{recursive:true});
-  const U=process.argv.includes('--urwany')?require('./urwany')(tel,{zglos,now:NOW,pelna:+arg('pelna',0),powrot}):null;
+  const U=process.argv.includes('--urwany')?require('./urwany')(tel,{zglos,now:NOW,pelna:+arg('pelna',0),powrot,pozniej:+arg('pozniej',0)}):null;
   const EK=arg('ekran','').split('x').map(Number),O=osoby(NOW).map(o=>EK[1]?{...o,ekran:EK,...(o.iphone?{iphone:Math.round(o.iphone*EK[0]/o.ekran[0])}:{})}:o),t0=Date.now(),E=ekrany({tel,rob,zglos,glos:process.argv.includes('--glos')&&require('./glos'),czas:+arg('czas',0),lekko:process.argv.includes('--lekko')}),glebokosc=+arg('poziom',14),mapa=new Map();let czasy=[];const kto=id=>O.find(x=>x.id===id),s=()=>Math.round((Date.now()-t0)/1000);
   const dolacz=m=>{for(const[k,e]of m)if(!mapa.has(k))mapa.set(k,e);else {const M=mapa.get(k);for(const x of e.co)M.co.add(x);for(const x in e.nic)M.nic[x]=Math.min(M.nic[x]??1,e.nic[x]);for(const x in e.gl)if(!M.gl[x]||e.gl[x][0]<M.gl[x][0])M.gl[x]=e.gl[x]}};
   const kopia=L=>new Map([...L].map(([k,v])=>[k,typeof v==='number'?v:{...v,t:new Set(v.t)}])),po=arg('po','')&&JSON.parse(fs.readFileSync(path.join(arg('po',''),'czesc.json'),'utf8')),juz=po?kopia(po.juz):new Map(); // co już sprawdzone

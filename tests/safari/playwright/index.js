@@ -39,7 +39,7 @@ if(process.env.SAF_ZDJ){console.log=(...a)=>{pisz(...a);if(/^\s*(FAIL|CRASH|BŁ�
   const wyjdz=process.exit.bind(process);process.exit=k=>{if(k&&!zdjec)zdjecie();Promise.race([Promise.allSettled(wToku),new Promise(r=>setTimeout(r,6000))]).then(()=>wyjdz(k))};
   process.on('uncaughtException',e=>{pisz(e&&e.stack||e);zdjecie();process.exit(1)});process.on('unhandledRejection',e=>{pisz(e&&e.stack||e);zdjecie();process.exit(1)})}
 // Gdy service worker nie ma skąd wziąć pliku, WebKit pisze o tym jak o błędzie strony; Chrome pisze to samo tylko w konsoli service workera
-const CISZEJ=/^(Response served by service worker is an error|Returned response is null|Cannot load |TypeError: Load failed$|\/localhost)/;
+const CISZEJ=/^(Response served by service worker is an error|Returned response is null|Cannot load |TypeError: Load failed$|\/(localhost|127\.0\.0\.1))/;
 // Czego brakuje w WebKicie na Linuksie, a jest na iPhonie: konstruktory Touch i TouchEvent (używają ich testy) i liczba palców, po której aplikacja poznaje telefon
 const brakuje=()=>{window.__pocz=performance.timeOrigin;try{new Touch({identifier:1,target:document.documentElement})}catch(e){window.Touch=function(o){Object.assign(this,o)};window.TouchEvent=function(n,o={}){const{touches=[],targetTouches=[],changedTouches=[],...r}=o,e=new UIEvent(n,r),p=v=>({value:v});return Object.defineProperties(e,{touches:p(touches),targetTouches:p(targetTouches),changedTouches:p(changedTouches)})}}
   if(!window.speechSynthesis)window.SpeechSynthesisUtterance=function(t){this.text=t};const mow=window.speechSynthesis||Object.assign(new EventTarget,{getVoices:()=>[],speak(){},cancel(){},pause(){},resume(){}});Object.defineProperty(window,'speechSynthesis',{configurable:true,get:()=>mow});

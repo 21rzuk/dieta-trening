@@ -508,14 +508,14 @@ try{const d=document.documentElement,nis=()=>{if(!navigator.standalone)return;co
 </head>
 <body>
 <main id="v"></main>
-<div class="rest" id="rest" hidden><i id="restp"></i><span id="restl">Przerwa</span><button class="num" id="restt" data-a="zegar" aria-label="Przerwa na cały ekran"></button><button data-a="restAdd">+30 s</button><button data-a="restSkip">Pomiń</button></div>
+<div class="rest" id="rest" hidden><i id="restp"></i><span id="restl">Przerwa</span><button class="num" id="restt" data-a="zegar" aria-labelledby="restl restt"></button><button data-a="restAdd">+30 s</button><button data-a="restSkip">Pomiń</button></div>
 <div class="rest" id="piec" hidden><i id="piecp"></i><span id="piecl"></span><b class="num" id="piect"></b><button data-a="piecM" data-v="-1" id="piecm" aria-label="O minutę krócej">−1</button><button data-a="piecM" data-v="1" aria-label="O minutę dłużej">+1 min</button><button data-a="piecS" id="piecs">Stop</button></div>
 <div class="rest" id="upd" role="status" hidden><span>Nowa wersja gotowa</span><button data-a="upNow">Odśwież</button></div>
-<div class="rest" id="nwp" hidden><span id="nwt"></span><button data-a="nowe">Lista</button><button data-a="nwGo">Dalej</button><button data-a="nwEnd" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="rest" id="nwp" hidden><span id="nwt"></span><button data-a="nowe">Lista</button><button data-a="nwGo">Dalej</button><button data-a="nwEnd" aria-label="Zamknij nowości"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <nav id="nav"></nav>
-<div id="shade"><i></i><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="shade"><i></i><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"></div></div>
 <script>/* Pierwszy raz w życiu: powitanie widać od razu, a przyciski dochodzą z kodem (A.ob w ui/app.js rysuje to samo w tym samym miejscu). Kto przyszedł z linkiem albo ma tu już wpisy, go nie widzi. tests/pierwszy-raz.js */
-try{if(!location.hash&&!['fit.ver','fit.verpl','fit.v1','fit.zdr'].some(k=>localStorage.getItem(k))){const s=document.getElementById('sheet');s.className='full wst';s.innerHTML='<div class="top"><h2></h2><button class="ib"></button></div><div class="wel zpw"><div><h1>Trening i makro. Wystarczy.</h1><p>Bez konta. Wpisy zostają w telefonie.</p></div><button class="btn wide">Zapisz posiłek</button><button class="btn wide">Zacznij trening</button><button class="btn ghost wide">English version</button><p class="wz">Szlif to dziennik, nie porada medyczna. Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza.</p></div>';s.parentNode.classList.add('on')}}catch(e){}</script>
+try{if(!location.hash&&!['fit.ver','fit.verpl','fit.v1','fit.zdr'].some(k=>localStorage.getItem(k))){const s=document.getElementById('sheet');s.className='full wst';s.innerHTML='<div class="top"><h2></h2><button class="ib"></button></div><div class="wel zpw"><div><h1 id="sht">Trening i makro. Wystarczy.</h1><p>Bez konta. Wpisy zostają w telefonie.</p></div><button class="btn wide">Zapisz posiłek</button><button class="btn wide">Zacznij trening</button><button class="btn ghost wide">English version</button><p class="wz">Szlif to dziennik, nie porada medyczna. Przy chorobie, ciąży albo urazie najpierw zapytaj lekarza.</p></div>';s.parentNode.classList.add('on')}}catch(e){}</script>
 <div id="toast" role="status"><span></span><button hidden>Cofnij</button></div>
 <input id="okf" type="file" accept="image/*" capture="environment" hidden>
 </body>

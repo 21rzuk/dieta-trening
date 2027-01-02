@@ -138,7 +138,7 @@ Arkusz porcji pojedynczego produktu pokazuje go na rysunku, a porcję się zjada
 - Rysunek w `ui/kesy-rys.js` to części z miejscem, kierunkiem i liczbą kęsów. Zjedzone wycina `clipPath`, a pod spodem czekają resztki: ości, skórka, papierek. Nowy rysunek: wpis w `RYS` i wzorzec w `core/kesy.js`.
 - Tryby: `kat` (koło z kawałkami), `os` (jedna rzecz zjadana wzdłuż albo z góry na dół), `pole` (osobne sztuki), `gesty` (kupka drobnych rzeczy, palec zbiera garść).
 - Dźwięk powstaje z szumu w telefonie, bez plików, a wyłącza go głośnik w rogu. Drgnięcie na iPhonie daje ten sam systemowy przełącznik co przy liczbach (`ui/pas.js`).
-- Klawiatura i czytnik ekranu: strzałki zjadają i oddają po kęsie, a `aria-valuetext` mówi gramy i słowa. Przy ograniczonym ruchu nie ma okruszków ani drżenia.
+- Klawiatura i czytnik ekranu: strzałki zjadają i oddają po kęsie, a `aria-valuetext` mówi gramy, słowa i kalorie. Przy ograniczonym ruchu nie ma okruszków ani drżenia.
 
 ## Paragon i „Kupione ostatnio”
 

@@ -23,11 +23,12 @@ const G=[['filet wędzony 50 g','filet wedzony',50],['50 g filetu','filetu',50],
 const zG=G.filter(([q,t,g])=>{const x=ileG(q);return t?!x||x.t!==t||x.g!==g:x});ok(!zG.length,'ilość w tekście: '+(zG.length?JSON.stringify(zG.map(x=>[x[0],ileG(x[0])])):`${G.length} przypadków`));
 
 /* ---------- lista „Dodaj” ---------- */
+// stol: do trzech dni po święcie (Sylwester, majówka) na Diecie stoi pytanie o stół zamiast „Dodaj”, a ta próba puszczona 2 stycznia czekałaby na przycisk bez końca
 const scheme=process.argv.includes('dark')?'dark':'light',b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']});
 const ctx=await b.newContext({viewport:{width:390,height:844},colorScheme:scheme,hasTouch:true,serviceWorkers:'block'});
 let pyt='';await ctx.route(u=>/openfoodfacts\.org/.test(u.hostname),r=>{pyt=decodeURIComponent(r.request().url());return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({products:[{product_name:'Pasztet testowy',code:'1',nutriments:{'energy-kcal_100g':300,proteins_100g:10,fat_100g:25,carbohydrates_100g:5}}]})})});
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);localStorage.setItem('fit.zdr','1');localStorage.removeItem('fit.szkic')},
-  JSON.stringify({settings:{ds:0},days:{[D(-1)]:{id:D(-1),items:[{id:'a1',meal:1,name:'Kiełbaska testowa',g:80,kcal:240,p:12,f:20,c:2}]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}));
+  JSON.stringify({settings:{ds:0,stol:{[D(-1)]:1}},days:{[D(-1)]:{id:D(-1),items:[{id:'a1',meal:1,name:'Kiełbaska testowa',g:80,kcal:240,p:12,f:20,c:2}]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()}));
 const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push(m.text())});
 await p.goto(ADRES);const tap=require('./stuk')(p);await p.waitForSelector('.dk [data-a=add]');await tap('.dk [data-a=add]');await p.waitForSelector('#q');
 const T=e=>e.replace(/\s+/g,' ').trim(),wiersze=async()=>(await p.$$eval('#fl .card .row',L=>L.filter(e=>!e.closest('#zdl')).map(e=>e.innerText))).map(T),karta=async()=>(await p.$$eval('#zdl .it',L=>L.map(e=>e.innerText))).map(T),wpisy=()=>p.evaluate(k=>JSON.parse(localStorage['fit.v1']).days[k]?.items||[],D(0));

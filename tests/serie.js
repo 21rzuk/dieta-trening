@@ -21,7 +21,7 @@ const open=async(s,touch=true,sw=0,css='')=>{const ctx=await b.newContext({viewp
   const I=(f,e,s)=>p.locator(`input[data-f=${f}][data-e="${e}"][data-s="${s}"]`),K=(e,s)=>p.locator(`.sk[data-e="${e}"][data-s="${s}"]`),otw=async e=>{await p.locator(`.exz[data-e="${e}"]`).tap();await p.waitForTimeout(400)}; // K: kafelek serii, otw: rozwiń inne ćwiczenie
   const col=(f,e)=>p.evaluate(([f,e])=>[...document.querySelectorAll(`.sk[data-e="${e}"][data-s]`)].map(k=>k.querySelector(`[data-p=${f}]`).textContent.replace(/[–+\s]|kg|powt\./g,'')).join(' '),[f,e]);
   const at=()=>p.evaluate(()=>{const r=document.querySelectorAll('.set.nx');return r.length===1?r[0].dataset.e+':'+r[0].dataset.s+(document.querySelectorAll('.wh').length===r[0].querySelectorAll('.wh').length?'':' KOŁA GDZIE INDZIEJ'):'bieżących: '+r.length});
-  const tick=(e,s)=>p.locator(`[data-a=tick][data-e="${e}"][data-s="${s}"]`),saved=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).workouts).find(w=>!w.end));
+  const tick=(e,s)=>p.locator(`[data-a=tick][data-e="${e}"][data-s="${s}"]`),saved=()=>p.evaluate(()=>Object.values(zapisane().workouts).find(w=>!w.end));
   const seen=()=>p.evaluate(()=>{const q=document.querySelector('.set.nx').getBoundingClientRect(),r=document.querySelector('#rest'),n=document.querySelector('#nav').getBoundingClientRect(),z=document.querySelector('.sk.on').getBoundingClientRect(),g=r.hidden?q.top:r.getBoundingClientRect().top;return q.bottom<=n.top+3&&(r.hidden||r.getBoundingClientRect().bottom<=q.top+8)&&z.top>=0&&z.bottom<=g});
   const toast=()=>p.locator('#toast').textContent(),wh=f=>p.locator(`.set.nx .wh[data-w=${f}]`),nb=f=>wh(f).evaluate(g=>[...g.querySelectorAll('i')].map(i=>i.textContent).join('|')); // nb: sąsiednie wartości w polu
   const grab=async f=>{const q=await wh(f).boundingBox();return[q.x+q.width/2,q.y+q.height/2]};
@@ -30,7 +30,7 @@ const open=async(s,touch=true,sw=0,css='')=>{const ctx=await b.newContext({viewp
   const by=(f,n)=>roll(f,px(n)+Math.sign(n)*5,Math.max(10,Math.ceil(Math.abs(px(n))/5))); // o n kroków; pierwsze 5 px to jeszcze nie ruch
   const act=()=>p.evaluate(()=>{const a=document.activeElement;return a.tagName==='INPUT'?a.dataset.f+a.dataset.s+a.inputMode:a.tagName});
   const go=async()=>{await p.locator('#nav [data-t=trening]').tap();await p.locator('[data-a=start][data-id]').first().tap();await p.waitForTimeout(200)};
-  const zrob=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage['fit.v1']).workouts).find(w=>!w.end).ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0));
+  const zrob=()=>p.evaluate(()=>Object.values(zapisane().workouts).find(w=>!w.end).ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0));
   return{ctx,p,T,zrob,wh,nb,grab,roll,by,swipe,I,K,otw,col,at,tick,saved,seen,toast,act,go}};
 // 1. pierwszy trening bez historii: puste kg, koła od razu w pierwszej serii
 {const{ctx,p,T,zrob,wh,nb,grab,by,I,K,otw,col,at,tick,saved,seen,toast,act,go}=await open(seed(0));await go();

@@ -21,7 +21,7 @@ const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
 await p.goto(URL0);await p.waitForTimeout(600);
 const tap=async s=>{await posilek(p,s);await p.locator(s).first().click();await p.waitForTimeout(150)};
-const items=()=>p.evaluate(k=>(JSON.parse(localStorage['fit.v1']).days[k]||{items:[]}).items,D(0));
+const items=()=>p.evaluate(k=>(zapisane().days[k]||{items:[]}).items,D(0));
 const search=async q=>{await p.fill('#q','');await p.fill('#q',q);await p.waitForTimeout(250);return p.$$eval('#fl [data-a=pick]',e=>e.map(x=>x.firstElementChild?x.firstElementChild.firstChild.textContent.trim():x.textContent.trim()))};
 
 // baza: liczba i kształt
@@ -38,12 +38,12 @@ ok(base.jajko[0]&&base.jajko[0][0]==='szt.'&&base.jajko[0][1]===50,'Jajko z wbud
 ok(base.mleko.some(([l,g])=>l==='szklanka'&&g>250&&g<265),'Mleko 2%: szklanka 250 ml '+JSON.stringify(base.mleko));
 
 await tap('[data-a=add][data-m="0"]');
+// najpierw to, czego nie ma bez dużej bazy: gdy już jest, każde następne szukanie odpowiada od razu, także na zajętym komputerze
+await p.fill('#q','');await p.fill('#q','fasola freshona');await p.waitForFunction(()=>[...document.querySelectorAll('#fl [data-a=pick]')].some(x=>/Red Kidney Beans/.test(x.textContent)),null,{timeout:20000}).then(()=>ok(true,'polskie słowa: „fasola freshona” znajduje Red Kidney Beans (Freshona)')).catch(()=>ok(false,'polskie słowa: „fasola freshona” nie znajduje Red Kidney Beans'));
 let l=await search('kasza manna');ok(l.some(n=>/^Kasza manna/.test(n)),'szukanie znajduje nowy produkt: '+l.slice(0,3).join(', '));
 l=await search('bob');ok(l.some(n=>/^Bób/.test(n)),'szukanie bez polskich znaków (bob → Bób)');
 l=await search('ogorkowa');ok(l.some(n=>n==='Zupa ogórkowa'),'dania domowe: ogórkowa ('+l.slice(0,3).join(', ')+')');
 l=await search('kotlet mielony');ok(l[0]==='Kotlet mielony','dania domowe: kotlet mielony na górze');
-await p.waitForFunction(()=>window.__dbOk||document.querySelector('#fl'),null,{timeout:5000});
-await p.fill('#q','');await p.fill('#q','fasola freshona');await p.waitForFunction(()=>[...document.querySelectorAll('#fl [data-a=pick]')].some(x=>/Red Kidney Beans/.test(x.textContent)),null,{timeout:20000}).then(()=>ok(true,'polskie słowa: „fasola freshona” znajduje Red Kidney Beans (Freshona)')).catch(()=>ok(false,'polskie słowa: „fasola freshona” nie znajduje Red Kidney Beans'));
 l=await search('banan');ok(l[0]==='Banan','Banan na górze');
 await tap('#fl [data-a=pick]');
 const napis=async()=>{await p.waitForTimeout(900);return(await p.locator('#sheet .kes b').textContent()).replace(/\s+/g,' ')};let na=await napis(); // co arkusz mówi o tej liczbie gramów
@@ -67,7 +67,7 @@ await p.fill('#g','37');ok(await wci()===''&&await p.locator('#sheet .swap [data
 await tap('[data-a=add][data-m="2"]');await search('jajko');for(let i=0;i<2;i++){await tap('#fl [data-a=quick]');await p.waitForTimeout(400)}await tap('#sheet [data-a=close]');await p.waitForTimeout(350);
 await p.locator('[data-a=editItem]',{hasText:'Jajko'}).click();await p.waitForTimeout(400);ok(await p.textContent('#nn')==='2'&&!await p.locator('[data-a=pmul]').count(),'dwa jajka: gramy jednego i liczba sztuk');await tap('[data-a=nstep][data-t=g][data-n="1"]');ok(await p.inputValue('#g')==='60'||await p.inputValue('#g')==='55','+ dokłada gramy sztuce: '+await p.inputValue('#g'));await tap('#sheet [data-a=delItem]');await p.waitForTimeout(400);
 // moja porcja to środkowa z pięciu ostatnich, a nie ta jedna wyjątkowa
-await p.evaluate(()=>{const s=JSON.parse(localStorage['fit.v1']),d=n=>{const x=new Date();x.setDate(x.getDate()-n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};[400,150,150,160,140].forEach((g,j)=>{const k=d(j+1);s.days[k]=s.days[k]||{id:k,items:[]};s.days[k].items.push({id:'mp'+j,meal:1,name:'Kasza próbna',g,kcal:g*1.1,p:4,f:1,c:20})});s.savedAt=Date.now()+1e4;window.__zapis=JSON.stringify(s);addEventListener('pagehide',()=>localStorage['fit.v1']=window.__zapis)});await p.reload();await p.waitForTimeout(600);
+await p.evaluate(()=>{const s=(dispatchEvent(new Event('pagehide')),zapisane()),d=n=>{const x=new Date();x.setDate(x.getDate()-n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};[400,150,150,160,140].forEach((g,j)=>{const k=d(j+1);s.days[k]=s.days[k]||{id:k,items:[]};s.days[k].items.push({id:'mp'+j,meal:1,name:'Kasza próbna',g,kcal:g*1.1,p:4,f:1,c:20})});s.savedAt=Date.now()+1e4;window.__zapis=JSON.stringify(s);addEventListener('pagehide',()=>localStorage['fit.v1']=window.__zapis)});await p.reload();await p.waitForTimeout(600);
 await tap('[data-a=add][data-m="1"]');await p.fill('#q','kasza próbna');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await p.waitForTimeout(300);ok(await gl()==='Moja porcja: 150 g'&&await p.inputValue('#g')==='400','moja porcja to środkowa z pięciu ostatnich razy: '+await gl()+', a na start stoi ostatnia ('+await p.inputValue('#g')+' g)');await tap('#sheet [data-a=close]');await p.waitForTimeout(350);
 // tabela miar: zwykła porcja z samej nazwy i kalorii
 const tab=await p.evaluate(async L=>{const m=await import(document.querySelector('script[type=module]').src.replace('ui/app.js','core/miary.js'));
@@ -111,8 +111,8 @@ await tap('[data-a=wlMak]');ok(await pole('ep')&&!await pole('wlb'),'„Popraw�
 await p.fill('#etn','Leczo z kiełbasą');ok((await wl()).ek==='128'&&(await wl()).ep==='12','poprawka nazwy nie rusza liczb człowieka');
 await tap('#eta');await p.waitForTimeout(300);it=await items();ok(it[it.length-1].name==='Leczo z kiełbasą'&&it[it.length-1].g===200&&Math.round(it[it.length-1].kcal)===256&&await p.locator('#fl').isVisible(),'jedno „Dodaj” zapisuje produkt i od razu wpisuje go do dnia');
 await p.fill('#q','leczo z kiełbasą');await p.waitForTimeout(400);await tap('#fl [data-a=pick]');await tap('[data-a=wlEdit]');ok(await p.inputValue('#ek')==='128'&&await pole('ep')&&!await p.locator('#eg').count(),'zapisany produkt można poprawić, liczby są już wpisane');
-await p.fill('#ek','140');await tap('#eta');await p.waitForTimeout(300);ok(await p.locator('[data-a=savePortion]').isVisible()&&await p.evaluate(()=>{const f=Object.values(JSON.parse(localStorage['fit.v1']).foods);return f.length===1&&f[0].kcal===140&&f[0].p===12})&&Math.round((await items()).pop().kcal)===256,'poprawka zmienia produkt, a nie wpisy z dnia');
-await tap('[data-a=wlEdit]');await p.waitForTimeout(700);await tap('[data-a=delFood]');ok(await p.evaluate(()=>!Object.keys(JSON.parse(localStorage['fit.v1']).foods).length),'usunięcie z własnej bazy jest w „Popraw produkt”');
+await p.fill('#ek','140');await tap('#eta');await p.waitForTimeout(300);ok(await p.locator('[data-a=savePortion]').isVisible()&&await p.evaluate(()=>{const f=Object.values(zapisane().foods);return f.length===1&&f[0].kcal===140&&f[0].p===12})&&Math.round((await items()).pop().kcal)===256,'poprawka zmienia produkt, a nie wpisy z dnia');
+await tap('[data-a=wlEdit]');await p.waitForTimeout(700);await tap('[data-a=delFood]');ok(await p.evaluate(()=>!Object.keys(zapisane().foods).length),'usunięcie z własnej bazy jest w „Popraw produkt”');
 await tap('[data-a=add][data-m="1"]');await tap('[data-a=newFood]');await p.fill('#etn','Xyzzy');ok(await p.inputValue('#ek')===''&&await znak()==='Podaj kalorie na 100 g','nic podobnego: kalorii nie zmyślam, przycisk mówi, czego brakuje');await p.evaluate(()=>document.querySelector('#sheet [data-a=close]').click());
 
 // O aplikacji: podpis USDA

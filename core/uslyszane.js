@@ -1,7 +1,7 @@
 /* Liczby i nazwy, które program od dyktowania zapisał inaczej, niż ktoś powiedział. Bez DOM i bez sieci, tylko tekst na tekst.
    „Osiemnaście kilo trzy razy dziesięć” przychodzi jako „18,3 x 10”, a „pięć pięć pięć” jako „555”. Tu wchodzi tylko to, co ma jedno znaczenie, bo takich ciężarów i powtórzeń nie ma.
    Wzory z 124 zdań przeczytanych syntezatorem i zapisanych otwartym programem (dział rynku, 23 grudnia 2026), nie z iPhone'a. „103 x 8” da się czytać na dwa sposoby, więc o to pyta lista: inne() w core/trening-zdanie.js. */
-import {WZ} from './wzor.js?v=1.65.0';
+import {WZ} from './wzor.js?v=1.66.0';
 const maleje=L=>L.every((x,i)=>!i||x<=L[i-1])&&L[0]-L.at(-1)<=6,cyfry=s=>s.split('').map(Number),
   // „10976” to 10, 9, 7, 6: ciąg bez spacji rozbity na powtórzenia, które nie rosną
   rozbij=s=>{const L=[];for(let i=0;i<s.length;){const n=s[i]==='1'?+s.slice(i,i+2):+s[i];if(n<3||n>15)return null;L.push(n);i+=String(n).length}return L.length>2&&maleje(L)?L:null};

@@ -99,7 +99,7 @@ await ctx.addInitScript(()=>{localStorage.setItem('fit.zdr','1');
   window.Capacitor={isNativePlatform:()=>true,Plugins:{Filesystem:FS}};
 });
 const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
-await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
+await p.goto((process.env.URL0||'http://localhost:8123/'));await p.waitForTimeout(600);
 await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').click();await p.fill('#q','banan');await p.waitForFunction(()=>document.querySelectorAll('#fl [data-a=pick]').length>=1,null,{timeout:15000});
 await p.locator('#fl [data-a=pick]').first().click();await p.waitForSelector('#g');await p.locator('[data-a=savePortion]').click();await p.locator('#sheet [data-a=close]').click();await p.waitForTimeout(800);
 const mf=await p.evaluate(()=>JSON.parse(sessionStorage.getItem('mockfs')||'{"F":{}}').F);

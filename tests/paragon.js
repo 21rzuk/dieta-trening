@@ -54,8 +54,8 @@ const it=(name,g,k)=>({id:'t'+name,meal:0,name,g,kcal:k*g/100,p:5,f:1,c:4});
 const SEED={settings:{},days:{[D(-1)]:{id:D(-1),items:[it('Owsianka testowa',300,100)]}},foods:{},routines:{},workouts:{},favs:{},savedAt:Date.now()};
 await ctx.addInitScript(s=>{if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s);localStorage.setItem('fit.zdr','1')},JSON.stringify(SEED));
 const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_FAILED|status of 404/.test(m.text()))errs.push('CONSOLE '+m.text())});
-await p.goto('http://localhost:8123/');await p.waitForTimeout(600);
-const tap=require('./stuk')(p),stan=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1'])),shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
+await p.goto((process.env.URL0||'http://localhost:8123/'));await p.waitForTimeout(600);
+const tap=require('./stuk')(p),stan=()=>p.evaluate(()=>zapisane()),shot=n=>p.screenshot({path:`${OUT}/${scheme}-${n}.png`});
 const h2=()=>p.locator('#sheet .top h2').innerText(),kup=async()=>Object.values((await stan()).bought||{}).filter(x=>!x.off).map(x=>x.name);
 const wklej=async t=>{await tap('[data-a=parPaste]');await p.fill('#prt',t);await tap('[data-a=parGo]')};
 await tap('[data-a=add][data-m="0"]');await tap('[data-a=skan]');
@@ -102,14 +102,14 @@ ok(/Zorb1ax/.test(await sek('Rozpoznane'))&&!/Zorb1ax/.test(await sek('Do sprawd
 await p.locator('.prw',{hasText:'Zorb1ax'}).locator('[data-a=parOpen]').click();await p.locator('.prw',{hasText:'Zorb1ax'}).locator('[data-j="-1"]').click();
 ok(/\(4\)/.test(await p.locator('#parok').innerText()),'Pomiń: o jeden mniej');await tap('#parok');
 // wygasanie, kopia, usunięcie danych
-await p.evaluate(d=>{const s=JSON.parse(localStorage['fit.v1']);for(const k in s.bought)s.bought[k].x=d;s.savedAt=Date.now()+1e6;localStorage['fit.v1']=JSON.stringify(s)},D(-1));
+await p.evaluate(d=>{const s=(dispatchEvent(new Event('pagehide')),zapisane());for(const k in s.bought)s.bought[k].x=d;s.savedAt=Date.now()+1e6;localStorage['fit.v1']=JSON.stringify(s)},D(-1));
 await ctx.addInitScript(()=>{});await p.evaluate(()=>indexedDB.deleteDatabase('fit'));await p.reload();await p.waitForTimeout(500);
 await tap('[data-a=add][data-m="0"]');ok(!/kupione ostatnio/i.test(await p.locator('#fl').innerText()),'po terminie znikają same');
 // iPhone: niewidoczny przełącznik nad przyciskiem (drgnięcie) przekazuje stuknięcie dalej, dokładnie raz
 const p2=await ctx.newPage();p2.on('pageerror',e=>errs.push('PAGEERR '+e.message));await p2.addInitScript(()=>Object.defineProperty(HTMLInputElement.prototype,'switch',{value:false,writable:true}));
 await p2.goto(p.url());await p2.waitForTimeout(500);await posilek(p2,0);await p2.locator('[data-a=add][data-m="0"]').click();await p2.locator('[data-a=skan]').click();if(await p2.locator('.skt [data-k=paragon]').getAttribute('aria-pressed')!=='true')await p2.locator('.skt [data-k=paragon]').click();
 await p2.evaluate(()=>{navigator.clipboard.readText=async()=>''});await p2.locator('[data-a=parPaste]').click();await p2.fill('#prt',PAR);await p2.waitForTimeout(340);await p2.locator('[data-a=parGo]').click();await p2.waitForSelector('#parok');await p2.waitForTimeout(900);
-await p2.locator('.prs .hs').tap();await p2.waitForTimeout(600);const ile=()=>p2.evaluate(d=>(JSON.parse(localStorage['fit.v1']).days[d]||{items:[]}).items.length,D(0)),i0=await ile();
+await p2.locator('.prs .hs').tap();await p2.waitForTimeout(600);const ile=()=>p2.evaluate(d=>(zapisane().days[d]||{items:[]}).items.length,D(0)),i0=await ile();
 await p2.locator('.row.qa>.hs').first().tap();await p2.waitForTimeout(200);ok(await ile()===i0+1&&await p2.locator('#fl pas-n').count()===1&&await p2.locator('#fl pas-n+.hs').count()===0,'z przełącznikiem iPhone’a: „Dodaj do kupionych” i „+” działają, jedna pozycja na stuknięcie');
 // Safari: dotyk na przełączniku nie przewija sam, a po ruchu i tak klika (CheckboxSwitch.cpp). Udaję to: preventDefault na touchstart i sztuczne kliknięcie po touchend, jeśli nikt go nie odwołał
 await p2.evaluate(()=>{document.addEventListener('touchend',e=>{if(e.target.matches('.hs input')&&!e.defaultPrevented)e.target.click()});addEventListener('touchstart',e=>{if(e.target.matches('.hs input'))e.preventDefault()},{passive:false})});

@@ -1,7 +1,7 @@
 /* Rdzeń: stan danych S (dni, produkty, plany, treningi, ulubione, ustawienia) i proste odczyty. S zmienia się przez adopt albo setS;
    inne moduły dostają S jako żywe powiązanie, więc zawsze widzą aktualny stan. Bez DOM. */
-import {wJezyku} from './jezyk.js?v=1.65.0';
-import {dk,pd,shift,today} from './util.js?v=1.65.0';
+import {wJezyku} from './jezyk.js?v=1.66.0';
+import {dk,pd,shift,today} from './util.js?v=1.66.0';
 export const MEALS=['Śniadanie','Obiad','Kolacja','Przekąski','Drugie śniadanie']; // numer stoi we wpisie (item.meal), więc nowe tylko na końcu; kolejność na ekranie daje kolej()
 export const DEF={kcal:0,p:0,f:0,c:0,rest:90,restM:150,awake:1};
 // Cele 0 = bez celu (od 1.17.0): nowa osoba bez profilu i bez własnego celu widzi tylko zjedzone kcal i białko.
@@ -17,13 +17,14 @@ const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),list=x=>Array.isArray(x
 const NAMED=new Set(['foods','routines','workouts','favs']); // bought i par mają inny kształt, core/paragon.js sam pomija niepełne
 const named=l=>{for(const x of l)if(typeof x.name!=='string')x.name=typeof x.name==='number'?String(x.name):'Bez nazwy';return l};
 export function fixS(s=S){
+  delete s.settings.promo; // przełącznik cen z gazetek z wersji do 1.47.0
   for(const k of KINDS){if(!isO(s[k]))s[k]={};for(const id of Object.keys(s[k]))if(!isO(s[k][id])||k==='days'&&!isD(id))delete s[k][id];if(NAMED.has(k))named(Object.values(s[k]))}
   for(const d of Object.values(s.days))d.items=named(list(d.items));
   for(const x of[...Object.values(s.routines),...Object.values(s.workouts)])x.ex=named(list(x.ex));
   for(const[id,w]of Object.entries(s.workouts)){if(w.nie)w.nie=named(list(w.nie));for(const e of[...w.ex,...w.nie||[]])e.sets=list(e.sets);if(!isD(w.date)){if(w.start>0)w.date=dk(new Date(w.start));else delete s.workouts[id]}}}
-export function adopt(o){if(!o||typeof o!=='object')return false;o=wJezyku(o);S={...S,...o};S.settings={...DEF,...(o.settings||{})};
-  delete S.settings.promo; // przełącznik cen z gazetek z wersji do 1.47.0
-  fixS();return true}
+const cale=(s,o)=>{o=wJezyku(o);s={...s,...o};s.settings={...DEF,...(o.settings||{})};fixS(s);return s};
+export const odczyt=o=>cale(blank(),o); // stan z zapisu, bez ruszania S
+export function adopt(o){if(!o||typeof o!=='object')return false;S=cale(S,o);return true}
 export const day=(k,make)=>S.days[k]||(make?(S.days[k]={id:k,items:[]}):{items:[]});
 /* Dzień, który teraz trwa. Do 4 rano to jeszcze miniony: kto przed snem wpisuje, co było do jedzenia, albo je po północy, mówi o dniu, który się kończy, a nie o tym, który dopiero się zaczął.
    Od razu nowy, gdy po północy ktoś już coś w nim wpisał (kopia na jutro zrobiona wieczorem go nie zaczyna) albo gdy nie ma żadnych dawniejszych wpisów.

@@ -13,7 +13,7 @@ const seed={settings:{},days:{},foods:{},favs:{},savedAt:1,routines:{a:{id:'a',n
 const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:process.argv[2]||'light',serviceWorkers:'block'});
 await ctx.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(seed));
 const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.clock.install();await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');
-const wait=(ms=900)=>p.clock.runFor(ms),nb=s=>s.replace(/\u00a0/g,' '),tap=async s=>{await p.locator(s).first().tap();await wait()},ark=async()=>nb(await p.locator('#sheet').innerText()),st=()=>p.evaluate(()=>JSON.parse(localStorage['fit.v1']).settings);
+const wait=(ms=900)=>p.clock.runFor(ms),nb=s=>s.replace(/\u00a0/g,' '),tap=async s=>{await p.locator(s).first().tap();await wait()},ark=async()=>nb(await p.locator('#sheet').innerText()),st=()=>p.evaluate(()=>zapisane().settings);
 await tap('#nav [data-t=trening]');await tap('[data-a=start][data-id]');
 for(let i=0;i<3;i++){await tap('.set.nx [data-a=tick]');if(!i)ok(/^1:(30|29)$/.test(await p.locator('#restt').textContent()),'trzeci trening: licznik jeszcze 1:30');await wait(195e3)}
 await tap('[data-a=exMenu]');ok((await p.locator('#sheet .btns button').count())<=4&&!/Przerwa|Krok/i.test(await ark()),'menu ćwiczenia bez przerwy i kroku');await tap('#sheet [data-a=close]');

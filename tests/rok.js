@@ -13,7 +13,7 @@ const nowy=async(stan,o={})=>{const c=await b.newContext({viewport:{width:402,he
     window.__t={ev:[],gotowe:0};const chk=()=>{if(document.querySelector('#nav [aria-current=true]')&&document.querySelector('.dz .plb')){__t.gotowe=performance.now();new MessageChannel().port1.close();return}requestAnimationFrame(chk)};requestAnimationFrame(chk);
     new PerformanceObserver(l=>{for(const e of l.getEntries())if(e.interactionId)__t.ev.push(e.processingEnd-e.processingStart)}).observe({type:'event',durationThreshold:16,buffered:true})},{s:JSON.stringify(stan),o});
   return p};
-const T=(p,s)=>p.locator(s).first().tap(),stan=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('fit.v1')||'null')),
+const T=(p,s)=>p.locator(s).first().tap(),stan=p=>p.evaluate(()=>zapisane()),wyjdz=async p=>{await p.evaluate(()=>dispatchEvent(new Event('pagehide')));await p.waitForTimeout(400)}, // całość zapisuje się przy wyjściu z aplikacji
   idb=p=>p.evaluate(()=>new Promise(k=>{const q=indexedDB.open('fit',1);q.onsuccess=()=>{const g=q.result.transaction('kv').objectStore('kv').get('state');g.onsuccess=()=>k(JSON.parse(g.result||'null'))}})),
   zam=async p=>{if(await p.evaluate(()=>document.querySelector('#shade').classList.contains('on')))await T(p,'#sheet [data-a=close]');await p.waitForTimeout(450)},
   tab=async(p,k)=>{if(!await p.locator(`.plb [data-k=${k}][aria-pressed=true]`).count())await T(p,`.plb [data-k=${k}]`);await p.waitForTimeout(350)};
@@ -36,20 +36,20 @@ await zam(p);await krok('powiedziane zdanie',3,async i=>{await zam(p);await tab(
 await zam(p);await T(p,'#nav [data-t=trening]');await p.waitForTimeout(700);await T(p,'.dk [data-a=start]');await p.waitForTimeout(700);
 await krok('odhaczona seria',3,async()=>()=>T(p,'[data-a=tick]:not([aria-pressed=true])'));
 await cd.send('Emulation.setCPUThrottlingRate',{rate:1});
-const t=await p.evaluate(()=>localStorage.getItem('fit.v1')),k=JSON.parse(t);
+await wyjdz(p);const t=await p.evaluate(()=>localStorage.getItem('fit.v1')),k=JSON.parse(t);
 ok(t.length<MIEJSCE/2&&!/[^\x00-\x7f]/.test(t),`miejsce: ${(t.length/1e6).toFixed(2)} MB z ${MIEJSCE/1e6}, same znaki ASCII (na iPhonie bajt na znak)`);
 ok(Object.keys(k.days).length>=Object.keys(S.days).length&&Object.keys(k.workouts).length===Object.keys(S.workouts).length+1,`po wszystkim cały rok jest na miejscu: ${Object.keys(k.days).length} dni, ${Object.keys(k.workouts).length} treningów`);
 ok(!p.bledy.length,'bez błędów '+p.bledy.join(' | '));await p.context().close();
 
-/* 2. zabrakło miejsca: dziennik przechodzi do IndexedDB i nic nie ginie */
+/* 2. zabrakło miejsca na całość: przechodzi do IndexedDB i nic nie ginie, a stuknięcia dalej zapisują się od razu jako dopiski */
 const M=rok(Date.now(),{dni:40,treningi:15}),dl=JSON.stringify(M).length,q=await nowy(M,{pelno:Math.round(dl*.4)});await q.goto(URL0);await q.waitForSelector('.dz .plb');await q.waitForTimeout(1200);
 const dni=Object.keys(M.days).length,dzis=new Date().toLocaleDateString('sv'),ileDzis=s=>((s.days[dzis]||{}).items||[]).length,wpisz=async(p,m,co)=>{await tab(p,'m'+m).catch(()=>{});await T(p,`.pls [data-a=add], [data-a=add][data-m="${m}"]`);await p.waitForTimeout(300);await p.locator('#q').focus();await p.keyboard.insertText(co);await p.waitForSelector('#sheet [data-a=quick]');await T(p,'#sheet [data-a=quick]');await p.waitForTimeout(700)};
-const n0=ileDzis(await idb(q)||M);await wpisz(q,1,'banan');await q.waitForTimeout(500);
-let I=await idb(q);ok(I&&Object.keys(I.days).length>=dni&&ileDzis(I)===n0+1,`brak miejsca: wpis jest w IndexedDB (${Object.keys(I.days).length} dni)`);
-ok(await q.evaluate(()=>localStorage.getItem('fit.v1')===null&&localStorage.getItem('fit.brakm')==='1'),'stara kopia zniknęła, znacznik został');
+const n0=ileDzis(await idb(q)||M);await wpisz(q,1,'banan');ok(ileDzis(await stan(q))===n0+1,'brak miejsca: wpis jest zapisany od razu');await wyjdz(q);
+let I=await idb(q);ok(I&&Object.keys(I.days).length>=dni&&ileDzis(I)===n0+1,`  po wyjściu całość jest w IndexedDB (${Object.keys(I.days).length} dni)`);
+ok(await q.evaluate(()=>localStorage.getItem('fit.v1')===null&&localStorage.getItem('fit.brakm')==='1'),'  stara kopia zniknęła, znacznik został');
 await q.reload();await q.waitForSelector('.dz .plb');await wpisz(q,2,'jabłko'); // od razu po otwarciu
-I=await idb(q);ok(Object.keys(I.days).length>=dni&&ileDzis(I)===n0+2&&Object.keys(I.workouts).length===Object.keys(M.workouts).length,'stuknięcie tuż po otwarciu dopisuje się do całego dziennika');
-await q.evaluate(()=>{Object.getPrototypeOf(localStorage).setItem.call(localStorage,'limit','99999999')});await q.reload();await q.waitForSelector('.dz .plb');await wpisz(q,3,'kefir');
+await wyjdz(q);I=await idb(q);ok(Object.keys(I.days).length>=dni&&ileDzis(I)===n0+2&&Object.keys(I.workouts).length===Object.keys(M.workouts).length,'stuknięcie tuż po otwarciu dopisuje się do całego dziennika');
+await q.evaluate(()=>{Object.getPrototypeOf(localStorage).setItem.call(localStorage,'limit','99999999')});await q.reload();await q.waitForSelector('.dz .plb');await wpisz(q,3,'kefir');await wyjdz(q);
 const L=await stan(q);ok(L&&Object.keys(L.days).length>=dni&&ileDzis(L)===n0+3&&await q.evaluate(()=>localStorage.getItem('fit.brakm')===null),'gdy miejsce wraca, dziennik wraca do localStorage, a znacznik znika');
 await q.reload();await q.waitForSelector('.dz .plb');ok(ileDzis(await stan(q))===n0+3,'i zostaje po ponownym otwarciu');
 ok(!q.bledy.length,'bez błędów '+q.bledy.join(' | '));

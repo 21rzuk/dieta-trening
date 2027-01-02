@@ -2,7 +2,7 @@
 
 ## Zapis danych
 
-Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie, w dwóch miejscach naraz (localStorage i IndexedDB). Co i kiedy wychodzi z telefonu, opisuje „Prywatność” w README. Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach, w sekcji Dane, jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii, gdy ostatnia ma ponad tydzień: wieczorem po wpisaniu posiłków, a komuś, kto nie domyka dni, zaraz po posiłku (docs/dieta.md, „Pulpit Diety”).
+Wszystko zapisuje się w pamięci urządzenia od razu po każdej zmianie (localStorage), a przy wyjściu z aplikacji cały dziennik trafia jeszcze w drugie miejsce (IndexedDB). Co i kiedy wychodzi z telefonu, opisuje „Prywatność” w README. Usunięcie ikony aplikacji usuwa też dane, dlatego w Ustawieniach, w sekcji Dane, jest „Zrób kopię" (plik JSON) i „Wczytaj kopię". Aplikacja sama przypomina o kopii, gdy ostatnia ma ponad tydzień: wieczorem po wpisaniu posiłków, a komuś, kto nie domyka dni, zaraz po posiłku (docs/dieta.md, „Pulpit Diety”).
 
 „Usuń wszystkie dane" (Ustawienia, sekcja Dane) po potwierdzeniu czyści z urządzenia stan w localStorage i IndexedDB i potwierdzenie zastrzeżenia zdrowotnego (wszystkie klucze `fit.*`). Plików aplikacji i bazy produktów nie rusza, bo to nie są dane użytkownika.
 
@@ -20,17 +20,23 @@ W aplikacji na iPhone'a (wersja z Capacitor, w przygotowaniu) dochodzi trzecie m
 
 Pilnuje tego `tests/kopia.js`: rok danych, uszkodzone i ucięte pliki, przerwanie, dwie karty, zegar cofnięty o dwa dni, rzeczy przeniesione na inny dzień i dziesięć starszych wersji wyjętych z historii gita.
 
-### Dużo wpisów
+### Całość i dopiski
 
-Zapis ma trwać tyle samo po roku, co pierwszego dnia (`core/zapis.js`):
+Stuknięcie ma trwać tyle samo po pięciu latach, co pierwszego dnia, dlatego zapisuje tylko to, co zmieniło (`core/zapis.js`, `platform/store.js`):
 
-- Każdy dzień i każdy zakończony trening ma gotowy tekst, a zapis skleja je z tym, co się zmieniło. Kto zmienia dzień albo trening, woła `put` (ono zapomina stary tekst). Zmiana po cichu zostawiłaby w pamięci telefonu starą wersję, dlatego na komputerze każdy zapis porównuje się z prawdą i test staje na błędzie „zapis bez put”, a w telefonie to samo sprawdzenie idzie przy wyjściu w tło.
-- Jedno stuknięcie to jeden zapis: `persist` czeka do końca bieżącego stuknięcia (mikrozadanie), choćby zmieniło trzy rzeczy. `flushNow` nie czeka.
+- **Całość** to cały dziennik jako jeden tekst: klucz `fit.v1` i kopia w IndexedDB. Powstaje przy wyjściu z aplikacji (`flushNow`: schowanie w tło, zamknięcie) i po zmianach, o których nie wiadomo dokładnie, czego dotyczą (`persist`: wczytana kopia, paragon, drugi język).
+- **Dopiski** to zmiany od ostatniej całości: klucz `fit.z`, zwykle 1–3 KB. Zapisują się w tym samym stuknięciu, więc nagły koniec niczego nie zabiera. Kto zmienia dane, mówi, co zmienił: `put('workouts',id)`, `del('days',dzień)`, `put('settings')`, `put('lista')` dla całego rodzaju.
+- Start czyta całość i nakłada dopiski (`naloz`). Każdy wpis ma godzinę zmiany (`u`) i wygrywa późniejsza, dlatego dopiski nałożone drugi raz albo na nowszą całość niczego nie psują. Tak samo łączą się dwie otwarte karty i dziennik po powrocie do starszej wersji, która dopisków nie zna.
+- Dopóki nie wiadomo, co leży w telefonie (brak `fit.v1`, a IndexedDB jeszcze nie odpowiedziała albo nie działa), zapisują się same dopiski. Całość przykryłaby dziennik, którego jeszcze nie widać.
+- Jedno stuknięcie to jeden zapis, na końcu stuknięcia (mikrozadanie), choćby zmieniło trzy rzeczy. `flushNow` nie czeka.
+- Zmiana bez `put` zniknęłaby po nagłym końcu. Dlatego na komputerze (localhost) każdy zapis porównuje to, co leży w telefonie, z tym, co widać, i test staje na błędzie „zapis bez put”. Testy czytają dziennik przez `zapisane()`: to stan, który wróciłby po nagłym końcu w tej chwili.
 - Litery spoza ASCII idą jako `\uXXXX`. Safari liczy wtedy znak za jeden bajt zamiast dwóch. Zmierzone w symulatorze iPhone'a (iOS 26): strona dostaje 5,2 MB, rok wpisów zajmuje 1,1 MB, a po dawnemu zajmował 2,15 MB.
-- Gdy dziennik mimo to się nie mieści, zostaje w IndexedDB, stara kopia znika z localStorage, a klucz `fit.brakm` mówi następnemu startowi, że ma na IndexedDB poczekać. Bez tego stuknięcie tuż po otwarciu nadpisałoby dziennik starą kopią.
+- Gdy całość mimo to się nie mieści, zostaje w IndexedDB, stara znika z localStorage, a klucz `fit.brakm` mówi następnemu startowi, że ma na IndexedDB poczekać. Stuknięcia dalej zapisują się od razu, bo dopiski są małe.
 - Spisy do szukania i wzory do zdań powstają w tle po otwarciu listy „Dodaj” (`rozgrzej` w `ui/app.js`), po kilka milisekund i w przerwach w pisaniu.
 
-Pilnuje tego `tests/rok.js`: rok zmyślonych wpisów (`tests/rok-dane.js`) na telefonie spowolnionym 4 razy, otwarcie poniżej sekundy, każdy zapis poniżej 100 ms, najwyżej połowa miejsca.
+Pilnuje tego `tests/dopiski.js`: 700 losowych zmian z nagłym końcem tuż po zapisie, dwie karty, brak miejsca, IndexedDB wolna i zepsuta, cofnięty zegar, powrót do starszej wersji. A czasu i miejsca pilnuje `tests/rok.js`: rok zmyślonych wpisów (`tests/rok-dane.js`) na telefonie spowolnionym 4 razy, otwarcie poniżej sekundy, każdy zapis poniżej 100 ms, najwyżej połowa miejsca.
+
+Zmierzone ptaszkiem przy serii po roku wpisów (Chromium, w nawiasie procesor spowolniony 4 razy, mediana z 12, wersja 1.65.0 i 1.66.0): kod zapisu 6,4 i 0,2 ms (30 i 0,8 ms), do telefonu idzie 1,1 MB i 2,4 KB, od stuknięcia do nowej klatki 17 i 16 ms (52 i 27 ms).
 
 Zastrzeżenie zdrowotne (`ZDR` w `ui/app.js`) pokazuje się raz, przy pierwszym uruchomieniu na danym urządzeniu (potwierdzenie w localStorage `fit.zdr`, poza kopią), i stale w Ustawieniach (O aplikacji, Zdrowie). U nowej osoby jest częścią ekranu powitalnego, a u osoby, która ma już wpisy, pokazuje się samo.
 

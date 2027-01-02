@@ -13,7 +13,7 @@ const ctx=await b.newContext({viewport:{width:w,height:h0},hasTouch:true,isMobil
 await ctx.addInitScript(s=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',s)},JSON.stringify(seed));
 const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');
 const tap=async s=>{await p.locator(s).first().tap();await p.waitForTimeout(350)},n=s=>p.locator(s).count(),nb=s=>s.replace(/\u00a0/g,' '),tx=async s=>nb(await p.locator(s).first().innerText());
-const dane=()=>p.evaluate(()=>JSON.stringify(Object.values(JSON.parse(localStorage['fit.v1']).workouts).find(x=>!x.end).ex)),pulpit=()=>tx('.set.nx .dkt'),cale=()=>p.locator('.ex.pod').evaluate(e=>{const q=e.getBoundingClientRect(),d=document.querySelector('.set.nx,.fin').getBoundingClientRect();return q.top>=0&&q.bottom<=d.top+1});
+const dane=()=>p.evaluate(()=>JSON.stringify(Object.values(zapisane().workouts).find(x=>!x.end).ex)),pulpit=()=>tx('.set.nx .dkt'),cale=()=>p.locator('.ex.pod').evaluate(e=>{const q=e.getBoundingClientRect(),d=document.querySelector('.set.nx,.fin').getBoundingClientRect();return q.top>=0&&q.bottom<=d.top+1});
 if(!await n('.exz'))await tap('#nav button:nth-child(2)');
 const d0=await dane(),p0=await pulpit();
 await tap('.exz.ok');if(process.env.SHOT)await p.screenshot({path:`${process.env.SHOT}/zrobione-${w}-${TH}.png`});

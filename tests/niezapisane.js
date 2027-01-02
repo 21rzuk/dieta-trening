@@ -16,7 +16,7 @@ const L=[],proba=(...a)=>L.push(()=>jedna(...a)),jedna=async(nazwa,rob,trwa)=>{c
     obok:async()=>{const g=await p.evaluate(()=>document.querySelector('#sheet').getBoundingClientRect().top);if(g<24)throw Error('arkusz zasłania cały ekran');await p.touchscreen.tap(195,g/2);await p.clock.runFor(900)},
     wDol:async()=>{const s=await c.newCDPSession(p),g=await p.evaluate(()=>document.querySelector('#sheet .top').getBoundingClientRect().top+20),d=(type,y)=>s.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:120,y}]});await d('touchStart',g);for(let i=1;i<=12;i++){await d('touchMove',g+i*34);await p.clock.runFor(16)}await d('touchEnd');await p.clock.runFor(1200)},
     kom:()=>p.evaluate(()=>{const t=document.querySelector('#toast');return t.classList.contains('on')?t.innerText.replace(/\s+/g,' ').trim():''}),
-    dane:f=>p.evaluate(f=>{dispatchEvent(new Event('pagehide'));return(0,eval)('('+f+')')(JSON.parse(localStorage['fit.v1']))},String(f))};
+    dane:f=>p.evaluate(f=>{dispatchEvent(new Event('pagehide'));return(0,eval)('('+f+')')(zapisane())},String(f))};
   // zamknięte przypadkiem: komunikat, a „Wróć” oddaje arkusz
   x.przypadkiem=async(co,jak='obok')=>{await x[jak]();ok(!await x.on()&&/^Zamknięte bez zapisu Wróć$/i.test(await x.kom()),co+': arkusz znika, a na dole „Zamknięte bez zapisu” i „Wróć”: '+await x.kom());await x.tap('#toast button');ok(await x.on()&&!await x.kom(),co+': „Wróć” otwiera go z powrotem')};
   try{await p.goto(URL0,{timeout:20000});await czekaj(trwa?'#nav':'.dk');await rob(x)}catch(e){ok(false,nazwa+': '+e.message.split('\n')[0])}await c.close()};

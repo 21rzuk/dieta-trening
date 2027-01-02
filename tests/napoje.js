@@ -14,11 +14,11 @@ ok(Z('kawa z łyżeczką cukru i mlekiem').find(x=>/^Mleko/.test(x.name)).g===60
 const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']}),errs=[],ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:scheme,serviceWorkers:'block'});
 await ctx.addInitScript(()=>{localStorage.setItem('fit.zdr','1');if(!localStorage.getItem('fit.v1'))localStorage.setItem('fit.v1',JSON.stringify({settings:{kcal:2400,p:150,f:80,c:260,promo:0},days:{},foods:{},favs:{},routines:{},workouts:{}}))});await ctx.route(x=>/openfoodfacts|anthropic/.test(x.hostname),r=>r.abort());
 const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL0);await p.waitForSelector('#nav [aria-current=true]');await p.waitForTimeout(500);
-const wait=(n=200)=>p.waitForTimeout(n),np=async()=>(await p.evaluate(()=>JSON.parse(localStorage['fit.v1']))).settings.np,L=async()=>(await p.locator('#zdl .row').allInnerTexts()).map(x=>x.replace(/\s+/g,' ')).join(' | ');
+const wait=(n=200)=>p.waitForTimeout(n),np=async()=>(await p.evaluate(()=>zapisane())).settings.np,L=async()=>(await p.locator('#zdl .row').allInnerTexts()).map(x=>x.replace(/\s+/g,' ')).join(' | ');
 const otworz=async t=>{await posilek(p,0);await p.locator('[data-a=add][data-m="0"]').tap();await p.locator('#q').tap();await p.locator('#q').fill(t);await wait(400)},dodajW=async()=>{await p.locator('[data-a=zdAdd]').tap();await wait(300)};
 await otworz('kawa z mlekiem i łyżeczką cukru, drożdżówka');await dodajW();ok((await np())?.k?.[0]?.[0]==='Cukier','po „Dodaj” pamięta cukier');
 await p.locator('#toast button').tap();await wait();ok(!await np(),'Cofnij kasuje i to');await otworz('kawa z mlekiem i łyżeczką cukru, drożdżówka');await dodajW();
 await otworz('kawa i dwa tosty');ok(/^Kawa z mlekiem[^|]*\| Cukier dopisane 4,2 g/i.test(await L()),'następnym razem samo „kawa”: '+await L());
-await p.locator('#zdl [aria-label="Usuń: Cukier"]').tap();await wait();ok(!await p.evaluate(()=>Object.keys(JSON.parse(localStorage['fit.v1']).settings.np||{}).length),'krzyżyk: do kawy już nic nie dochodzi');await dodajW();
+await p.locator('#zdl [aria-label="Usuń: Cukier"]').tap();await wait();ok(!await p.evaluate(()=>Object.keys(zapisane().settings.np||{}).length),'krzyżyk: do kawy już nic nie dochodzi');await dodajW();
 await otworz('kawa i jajecznica');ok(!/Cukier/i.test(await L()),'i nie wraca: '+await L());
 ok(!errs.length,'bez błędów'+(errs.length?': '+errs[0]:''));await b.close();console.log(fails?fails+' błędów':'Wszystko dobrze');process.exit(fails?1:0)})().catch(e=>{console.error('CRASH',e);process.exit(2)});

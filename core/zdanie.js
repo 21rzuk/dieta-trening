@@ -1,8 +1,9 @@
 /* Zdanie o posiłku (dyktowane albo pisane) -> produkty z gramami. W całości lokalnie, bez DOM i bez sieci.
-   zdanie(tekst, kandydaci) dzieli tekst na produkty programowaniem dynamicznym po słowach, bo dyktowanie iOS nie stawia przecinków:
+   zdanie(tekst, spis z kandydaci()) dzieli tekst na produkty programowaniem dynamicznym po słowach, bo dyktowanie iOS nie stawia przecinków:
    każdy ciąg słów dostaje najlepszego kandydata i punkty, liczba idzie do produktu przed nią albo po niej, a wygrywa podział z największą sumą.
    Słowo bez kandydata lepiej oddać jako {brak} niż zgadywać; sure:false znaczy „pokaż, ale daj poprawić”. */
 import {nz,zPamiecia} from './util.js?v=1.65.0';
+import {Nazwy,bezOgonkow} from './nazwy.js?v=1.65.0';
 import {zPaczki} from './paczka.js?v=1.65.0';
 import {ZNAK,dniOd} from './data.js?v=1.65.0';
 
@@ -475,7 +476,7 @@ const bezOpisow=t=>{const W=[...t.matchAll(/\p{L}+/gu)],r=W.map(w=>nz(w[0])),kon
     if(NIEZA.test(w)&&(OPIS.test(n)||/^(za|zbyt|niezbyt)$/.test(w)&&/^(duz|mal|wielk)[yaei]$/.test(n))&&!/^(byl[aoy]?|i|a|ale|to|jest|taki?e?)$/.test(p)||/^(ale|choc|chociaz|niestety)$/.test(w)&&NIEPROD.test(n)&&koniec(i+1)){o+=t.slice(od,W[k].index);od=kon(++i)}
     else if(w==='ale'&&p&&!/^ni/.test(p)&&(PRZYM.test(n)||/^(bial|czarn|zolt|chud|tlust|gorzk|slodk|mlod|ostr)(y|a|e|i|ym|im|ej|ego)$/.test(n))&&koniec(i+1)){o+=t.slice(od,kon(i-1));od=kon(i)}} // „czekolada, ale gorzka” to czekolada gorzka
   return od?(o+t.slice(od)).replace(/([,;])(\s*[,;])+/g,'$1'):t};
-export function dopow(tekst,kandydaci){tekst=bezOpisow(String(tekst??''));const n=nz(tekst);if(!DOPOW.test(n)&&!powt(n))return tekst;const J=ix(kandydaci);
+export function dopow(tekst,J){tekst=bezOpisow(String(tekst??''));const n=nz(tekst);if(!DOPOW.test(n)&&!powt(n))return tekst;
   for(let n=0;n<8;n++){const t=raz(tekst,J);if(t===null||t===tekst)break;tekst=t}return tekst}
 function raz(s,J){
   const T=kawalki(s,J,1),r=i=>T[i]?.r||'',f=i=>T[i]?.t==='f',sl=i=>T[i]?.t==='w',ze=i=>T[i]?.t==='p'&&/^ze?$/.test(r(i)),
@@ -902,36 +903,72 @@ const DANIA=/^(kurczak|indyk|ryz|makaron|kasz|ziemniak)$/; // „Kurczak z ryże
 const DOMW=new Set(['chips','galaretk','gulasz','uszk','poledwic','szarlotk']);
 const DOMS=new Set(DOM.map(x=>x[0])),zDom=(c,s,k)=>c.dom?.includes(s)?1:DOMS.has(s)&&!k&&(c.f.rc||c.f.fav)&&!(DANIA.test(s)&&/ (z|ze|w|na) /.test(c.n))?2:0; // z historii wystarczy, że słowo jest głową nazwy
 const slowa=s=>s.replace(/(\d),(\d)/g,'$1.$2').match(/\d+(?:\.\d+)?%|[a-z]+/g)||[];
-/* Lista do rozpoznawania: najpierw to, co ktoś je, potem wbudowana. Ta sama nazwa drugi raz zostawia przy pierwszej swoją porcję (dg): po niej widać, czy porcja z historii jest czyjaś, czy tylko zwykła z listy. */
-// moje: miary poprawione przez człowieka (core/moje-miary.js), wygrywają z tabelami
-export function kandydaci(lista,miary,moje){const m=new Map,o=[];for(const f of lista){const n=nz(f.name),x=m.get(n);if(x)x.dg=f.g;else if(f.g>0&&!f.szuk){const u=miary(f.name),mo=moje&&moje[n],k={...f,units:mo?[...Object.entries(mo),...(u||[]).filter(x=>!mo[x[0]])]:u,moje:mo};m.set(n,k);o.push(k)}}indeks(o);return o}
+/* Lista do rozpoznawania: najpierw to, co ktoś je (lista), potem wbudowana (stala). Ta sama nazwa drugi raz zostawia przy pierwszej swoją porcję (dg): po niej widać, czy porcja z historii jest czyjaś, czy tylko zwykła z listy.
+   moje: miary poprawione przez człowieka (core/moje-miary.js), wygrywają z tabelami.
+   Rzeczy człowieka to kilkadziesiąt nazw, więc ich spis (Spis) układa się cały po każdym zapisie. Lista wbudowana się nie zmienia, a zdanie pyta o kilka słów z dwóch tysięcy, więc jej spis (Stala) układa się sam, słowo po słowie, gdy któreś padnie.
+   Oba mają to samo: post (rdzeń -> w których nazwach stoi i ile kosztuje, gdy reszty nazwy brakuje), rody (ta sama rzecz sucha, surowa i ugotowana), naz (nazwa -> rzecz), glowy i rzecz (pierwsze słowa nazw i ich rdzenie), cale (nazwy ze spójnikiem), bezy („leczo bez kiełbasy”), voc (rdzenie do literówek). */
+export function kandydaci(lista,miary,moje,stala){const M=new Spis(lista,miary,moje);if(!stala)return M;let B=stale.get(stala);if(!B)stale.set(stala,B=new Stala(stala,miary));return new Razem(M,B,miary,moje)}
+const stale=new WeakMap,zMoimi=(f,u,mo)=>({...f,units:mo?[...Object.entries(mo),...(u||[]).filter(x=>!mo[x[0]])]:u,moje:mo});
 /* czy słowo (bez ogonków) stoi w jakiejś nazwie z listy, także jako zdrobnienie */
-export const znane=(n,K)=>{const J=ix(K);return J.post.has(stem(n))||zdrob(n).some(s=>J.post.has(s))};
-// co wynika z samej nazwy: wzory z INACZEJ i DOM to najdroższa część spisu, a nazwy się powtarzają, więc przy następnym otwarciu listy są gotowe
-const cechy=zPamiecia(gl=>({stan:STAN.test(gl),ina:INACZEJ.filter(x=>x[0].test(gl)),dom:DOM.filter(x=>x[1].test(gl)).map(x=>x[0])}),9000),glNazwy=n=>n.replace(/\([^)]*\)/g,' ');
-export function* cechyNazw(lista){let i=0;for(const f of lista){cechy(glNazwy(nz(f.name)));if(++i%60===0)yield}}
-export function indeks(kandydaci){
-  if(kandydaci&&kandydaci.post)return kandydaci;
-  const post=new Map,rody=new Map,naz=new Map,glowy=new Set,cale=new Map,bezy=new Map,L=kandydaci.length;
-  kandydaci.forEach((f,i)=>{const n=nz(f.name),gl=glNazwy(n),ce=cechy(gl),c={f,n,i,P:0,spoj:/ i /.test(n),kg:0,kol:.05*i/L+(f.rc?-.2:f.fav?-.1:0),dom:null,stan:ce.stan};
-    if(!naz.has(n))naz.set(n,c);const mb=/^(.+) bez ([a-z]+)$/.exec(n);if(mb)bezy.set(mb[1],stem(mb[2]));let k=0,po=0;
-    const N=slowa(gl);if(N.length>1&&N.length<9&&N.some(r=>/^(we?|na|u|do|po|przed|przy|ze?|od)$/.test(r)||WYP.test(r)||JADL.test(r))){const w=N.map(r=>r.length<3?r:stem(r)),x=cale.get(w[0]);x?x.push(w):cale.set(w[0],[w])}
-    let bez=0;const add=(r,kara,rdzen)=>{const s=stem(r),x={c,k:k++,r,kara,rdzen,bez};c.P+=kara;post.has(s)?post.get(s).push(x):post.set(s,[x])};
-    for(const r of slowa(gl)){if(r==='i'||r==='po'||r==='o')continue;if(PRZYIM.test(r)||r==='do'){po=1;bez=r==='bez';continue}
-      const s=stem(r),pierwsze=!k;if(pierwsze){glowy.add(r);c.kg=GLOWA.test(s)?.12:.4}
-      add(r,s==='drobiow'?.06:LEKKIE.test(s)||r.length<2?.03:ZMIENIA.test(s)&&!(f.rc&&SMAK.test(s))?.4:pierwsze?c.kg:po?f.rc?.08:.16:.12,!po||LEKKIE.test(s)?1:0);bez=false}
-    for(const p of n.match(/\([^)]*\)/g)||[])for(const r of slowa(p))if(!PRZYIM.test(r)&&r.length>2)add(r,.01,0);
-    for(const[,ss,k=0,kara=c.kg,rdzen=1]of ce.ina)for(const s of ss)(post.get(s)||post.set(s,[]).get(s)).push({c,k,r:s,kara,rdzen});
-    if(ce.dom.length)c.dom=[...ce.dom];
-    if(c.stan&&!f.rc){const rod=rodzaj(n);rody.has(rod)?rody.get(rod).push(c):rody.set(rod,[c])}});
-  const rzecz=new Set([...glowy].filter(g=>!/^(czekoladowe|grzane|bita|czarne|czerwone|suszon[ae]|weganski|zrazowa|kruche|krwawa|mloda|modra|biala|ptasie|wsciekly)$/.test(g)).map(stem));
-  return{post,rody,naz,glowy,rzecz,cale,bezy,voc:[...post.keys()].filter(s=>s.length>=4)}}
+export const znane=(n,J)=>J.post.has(stem(n))||zdrob(n).some(s=>J.post.has(s));
+/* Wzory z INACZEJ i DOM zaczynają się od znanych liter, więc nazwa pyta tylko te, które mogą pasować: dwa albo trzy zamiast stu dwudziestu. poczatki: od czego zaczyna się nazwa, która pasuje do wzoru */
+const poczatki=({source:z})=>{const m=/^\^\(([a-z| ]+)\)(?![?*{])/.exec(z);if(m)return m[1].split('|');const[,w,x]=/^\^([a-z ]+)([?*{])?/.exec(z);return[x?w.slice(0,-1):w]};
+const wiadra=L=>{const W=new Map;L.forEach((x,i)=>{for(const t of new Set(poczatki(x.re).map(t=>t.slice(0,2)))){const a=W.get(t);if(a)a.push(x);else W.set(t,[x])}});return n=>{const a=W.get(n.slice(0,2)),o=[];if(a)for(const x of a)if(x.re.test(n))o.push(x.x);return o}};
+const inaczej=wiadra(INACZEJ.map(x=>({re:x[0],x}))),doDom=wiadra(DOM.map(x=>({re:x[1],x:x[0]}))),INNE=new Map;for(const[re,ss]of INACZEJ)for(const s of ss)INNE.set(s,[...INNE.get(s)||[],...poczatki(re)]); // INNE: rdzeń, którego w nazwie nie ma -> od czego zaczynają się nazwy, które go znaczą
+// słowo z nazwy: rdzeń i co znaczy; te same słowa wracają w nazwach po kilka razy
+const slowoN=zPamiecia(r=>{const s=stem(r);return{s,lek:LEKKIE.test(s),zmi:ZMIENIA.test(s),smak:SMAK.test(s),gl:GLOWA.test(s),przy:PRZYIM.test(r)||r==='do',laczy:/^(we?|na|u|do|po|przed|przy|ze?|od)$/.test(r)||WYP.test(r)||JADL.test(r)}},16000);
+const NIERZECZ=/^(czekoladowe|grzane|bita|czarne|czerwone|suszon[ae]|weganski|zrazowa|kruche|krwawa|mloda|modra|biala|ptasie|wsciekly)$/;
+/* Jedna rzecz: f produkt, n nazwa, j miejsce na swojej liście, P kara za brak wszystkich słów, kg za brak pierwszego, kol0 i kol pierwszeństwo tego, co ktoś je; W: [rdzeń, wpis do post], gl: pierwsze słowo, N: słowa bez nawiasów */
+function rzeczZ(f,n,j,st){const naw=n.includes('('),t=naw?n.replace(/\([^)]*\)/g,' '):n,N=slowa(t),dom=doDom(t),W=[],c={f,n,j,st,P:0,spoj:n.includes(' i '),kg:0,kol0:f.rc?-.2:f.fav?-.1:0,kol:0,dom:dom.length?dom:null,stan:STAN.test(t),W,N,gl:''};
+  let k=0,po=0,bez=0;const add=(r,s,kara,rdzen)=>{c.P+=kara;W.push([s,{c,k:k++,r,kara,rdzen,bez}])};
+  for(const r of N){if(r==='i'||r==='po'||r==='o')continue;const w=slowoN(r);if(w.przy){po=1;bez=r==='bez';continue}
+    if(!k){c.gl=r;c.kg=w.gl?.12:.4}
+    add(r,w.s,w.s==='drobiow'?.06:w.lek||r.length<2?.03:w.zmi&&!(f.rc&&w.smak)?.4:!k?c.kg:po?f.rc?.08:.16:.12,!po||w.lek?1:0);bez=false}
+  if(naw)for(const p of n.match(/\([^)]*\)/g)||[])for(const r of slowa(p))if(r.length>2&&!PRZYIM.test(r))add(r,stem(r),.01,0);
+  for(const[,ss,k=0,kara=c.kg,rdzen=1]of inaczej(t))for(const s of ss)W.push([s,{c,k,r:s,kara,rdzen}]);
+  return c}
+const zeSpojnikiem=c=>c.N.length>1&&c.N.length<9&&c.N.some(r=>slowoN(r).laczy)?c.N.map(r=>r.length<3?r:stem(r)):null,bezCzego=n=>n.includes(' bez ')&&/^(.+) bez ([a-z]+)$/.exec(n);
+const dluzsze=V=>[...V].filter(s=>s.length>=4),rzeczy=G=>new Set([...G].filter(g=>!NIERZECZ.test(g)).map(stem)),doMapy=(M,k,x)=>{const a=M.get(k);if(a)a.push(x);else M.set(k,[x])};
+class Spis{
+  constructor(lista,miary,moje){const post=this.post=new Map,rody=this.rody=new Map,naz=this.naz=new Map,G=this.glowy=new Set,cale=this.cale=new Map,bezy=this.bezy=new Map,K=this.K=[];
+    for(const f of lista){const n=nz(f.name),x=naz.get(n);if(x){x.f.dg=f.g;continue}if(!(f.g>0)||f.szuk)continue;
+      const c=rzeczZ(zMoimi(f,miary(f.name),moje&&moje[n]),n,K.length,0),z=zeSpojnikiem(c),b=bezCzego(n);K.push(c);naz.set(n,c);G.add(c.gl);for(const[s,x]of c.W)doMapy(post,s,x);
+      if(z)doMapy(cale,z[0],z);if(b)bezy.set(b[1],stem(b[2]));if(c.stan&&!f.rc)doMapy(rody,rodzaj(n),c)}
+    for(const c of K)c.kol=.05*c.j/K.length+c.kol0}
+  kol(c){return c.kol}
+  get rzecz(){return this.rz??=rzeczy(this.glowy)}
+  get voc(){return this.vo??=dluzsze(this.post.keys())}}
+const zPyt=f=>{const M=new Map;return{get(s){let x=M.get(s);if(x===undefined)M.set(s,x=f(s)??null);return x??undefined},has(s){return this.get(s)!==undefined}}}; // odpowiedź układa się przy pierwszym pytaniu i zostaje
+class Stala{
+  constructor(B,miary){const N=[],F=this.F=[],nr=this.nr=new Map,ost=this.ost=new Map,dg=new Map;bezOgonkow(B).forEach((n,i)=>{const f=B[i];ost.set(n,f.g);if(nr.has(n))dg.set(nr.get(n),f.g);else if(f.g>0&&!f.szuk){nr.set(n,F.length);F.push(f);N.push(n)}}); // ost: porcja przy ostatnim wystąpieniu nazwy
+    const T=this.T=new Nazwy(N),C=[],c=this.c=j=>C[j]??=rzeczZ({...F[j],units:miary(F[j].name),moje:undefined,...(dg.has(j)?{dg:dg.get(j)}:{})},N[j],j,1),
+      gdzie=(w,f)=>/%$/.test(w)?T.gdzie(w.replace('.',','),f):T.gdzie(w,f,lit),po=I=>[...new Set(I)].sort((a,b)=>a-b).map(c),niepuste=a=>a.length?a:null;
+    this.post=zPyt(s=>{const I=[],o=[];for(const w of this.formy.get(s)||[])gdzie(w,i=>{I.push(i)});for(const p of INNE.get(s)||[])T.od(p,i=>{I.push(i)});for(const x of po(I))for(const[r,w]of x.W)if(r===s)o.push(w);return niepuste(o)});
+    this.cale=zPyt(s=>{const I=[];for(const w of this.formy.get(s)||[])gdzie(w,i=>{I.push(i)});return niepuste(po(I).filter(x=>x.N[0].length<3?x.N[0]===s:stem(x.N[0])===s).map(zeSpojnikiem).filter(Boolean))});
+    this.naz={get:n=>nr.has(n)?c(nr.get(n)):undefined,has:n=>nr.has(n)};
+    this.bezy=zPyt(n=>{let o=null;T.od(n+' bez ',i=>{const b=bezCzego(N[i]);if(b&&b[1]===n)o=stem(b[2])});return o});
+    this.rody=zPyt(r=>{if(!this.ro){this.ro=new Map;N.forEach((n,i)=>{if(STAN.test(n))doMapy(this.ro,rodzaj(n),i)})}return niepuste((this.ro.get(r)||[]).map(c).filter(x=>x.stan))})}
+  get formy(){if(!this.fo){const M=this.fo=new Map,W=new Set((/\d,\d/.test(this.T.J)?this.T.J.replace(/(\d),(\d)/g,'$1.$2'):this.T.J).match(/\d+(?:\.\d+)?%|[a-z]+/g));for(const w of W)doMapy(M,stem(w),w)}return this.fo} // rdzeń -> słowa, które go mają
+  get glowy(){return this.gl??=new Set(this.T.N.map((n,i)=>{const w=/^[a-z]+/.exec(n)?.[0];return w&&!slowoN(w).przy&&!/^(i|po|o)$/.test(w)?w:this.c(i).gl}))}
+  get rzecz(){return this.rz??=rzeczy(this.glowy)}
+  get voc(){return this.vo??=dluzsze(new Set([...this.formy.keys(),...INNE.keys()]))}}
+class Razem{
+  constructor(M,B,miary,moje){const zm=new Map,ile=B.F.length,n=M.K.length,w=this.kolB=new Float64Array(ile); // zm: rzeczy z listy wbudowanej, które ktoś je sam (null) albo ma do nich własną miarę
+    for(const[k,x]of M.naz){if(B.ost.has(k))x.f.dg=B.ost.get(k);if(B.nr.has(k))zm.set(B.nr.get(k),null)}
+    for(const k in moje||{}){const j=B.nr.get(k);if(j>=0&&!zm.has(j)){const c=B.c(j);zm.set(j,{...c,f:zMoimi(c.f,miary(c.f.name),moje[k])})}}
+    const L=n+ile-[...zm.values()].filter(x=>!x).length;let i=n;for(let j=0;j<ile;j++){w[j]=.05*i/L;if(zm.get(j)!==null)i++}for(const c of M.K)c.kol=.05*c.j/L+c.kol0;
+    const moja=c=>{const x=c.st?zm.get(c.j):undefined;return x===undefined?c:x},zlacz=(m,b,f)=>{const y=b&&zm.size?b.map(f).filter(Boolean):b||[];return m?y.length?[...m,...y]:m:y.length?y:null},wpis=x=>{const c=moja(x.c);return c===x.c?x:c&&{...x,c}};
+    this.post=zPyt(s=>zlacz(M.post.get(s),B.post.get(s),wpis));this.rody=zPyt(s=>zlacz(M.rody.get(s),B.rody.get(s),moja));this.cale=zPyt(s=>zlacz(M.cale.get(s),B.cale.get(s),x=>x));
+    this.naz={get:s=>M.naz.get(s)||(x=>x&&moja(x))(B.naz.get(s)),has:s=>M.naz.has(s)||B.naz.has(s)};this.bezy={get:s=>B.bezy.get(s)??M.bezy.get(s)};this.M=M;this.B=B}
+  kol(c){return c.st?this.kolB[c.j]:c.kol}
+  get glowy(){return this.gl??={has:s=>this.M.glowy.has(s)||this.B.glowy.has(s)}}
+  get rzecz(){return this.rz??={has:s=>this.M.rzecz.has(s)||this.B.rzecz.has(s)}}
+  get voc(){return this.vo??=[...this.M.voc,...this.B.voc.filter(s=>!this.M.post.has(s))]}}
+const lit=c=>c>96&&c<123;
 // „kanapka z łososiem”, „bułka z kurczakiem i pomidorem”: na pieczywie leży trochę, a nie porcja obiadowa. Twaróg albo serek, który ktoś już wpisywał, zostaje w jego porcji, a „serek wiejski” do bułki to cały kubek
 const PIECZYWO=/^(chleb|bulk|bajg|tost|grzank|ciabat|bagiet|pumpern|chalk|pita|rogal|croissant|tortilla p)/,NACHLEB=/^(losos|tunczyk|makrel|pstrag|piers|filet|schab|wieprzowina (pieczon|duszon)|indyk|kurczak \(|kurczak pieczon|poledwic|karkowk|twarog|serek|pomidor|ogorek|papryk|rzodkiew)/;
 const PLASTRY=/^(ser (zolt|goud|edam|chedd|mozz|topiony w)|szynk|salami|poledwic|wedlin|baleron|filet wedzony|krakowska)/; // plasterki: jeden na kromkę, a na pierwszą półtora
 const ZUPA=/^(zup|rosol|barszcz|zurek|krem z|kapusniak|grochowk|krupnik|flaki|chlodnik|bulion)/;
-const pamiec=new WeakMap;
-const ix=k=>k.post?k:pamiec.get(k)||(pamiec.set(k,indeks(k)),pamiec.get(k));
 
 /* literówka o jeden znak (dyktowanie też je robi); dopiero gdy słowa nie ma w słowniku */
 function blisko(a,b){const d=a.length-b.length;if(d>1||d<-1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return d>0?a.slice(i+1)===b.slice(i):d<0?a.slice(i)===b.slice(i+1):a.slice(i+1)===b.slice(i+1)}
@@ -954,11 +991,11 @@ function odcinki(T,s,J){
     if(m)if(!A)for(const[c,x]of m)B.set(c,{v:x.v,kara:x.kara,b:1<<x.k,rdzen:x.rdzen,tr:!x.k||!LEKKIE.test(t.s),pz:!x.rdzen,lit:x.lit,dom:zDom(c,t.s,x.k)});
       else for(const[c,y]of A){const x=m.get(c);if(x&&!(y.b&1<<x.k)&&!(!x.k&&T[j-1].t==='p'&&!c.f.rc&&!c.f.fav&&!(J.rzecz.has(T[j-2]?.s)&&/ na | ze? \S+(ą|em|[ay]mi)( |$)/.test(c.f.name))))B.set(c,{v:y.v+x.v,kara:y.kara+x.kara,b:y.b|1<<x.k,rdzen:y.rdzen|x.rdzen,tr:y.tr||!x.k||!LEKKIE.test(t.s),pz:y.pz,lit:y.lit|x.lit,zw:x.rdzen?y.zw:1,dom:y.dom||zDom(c,t.s,x.k)})}
     if(!B.size){if(t.opc&&A){op+=.05;continue}break}
-    A=B;ile++;let b=null,wl=0;const wsz=[];if(ile<2&&DOMW.has(t.s))for(const[c,y]of A)if(y.dom>1)wl=Math.max(wl,y.v-c.P-c.kol); // kto je zawsze „Chipsy lekko solone”, dostaje je po samym „chipsy”
+    A=B;ile++;let b=null,wl=0;const wsz=[];if(ile<2&&DOMW.has(t.s))for(const[c,y]of A)if(y.dom>1)wl=Math.max(wl,y.v-c.P-J.kol(c)); // kto je zawsze „Chipsy lekko solone”, dostaje je po samym „chipsy”
     for(const[c,y]of A){if(!y.tr||!y.rdzen&&!y.dom||ii&&!c.spoj||y.lit&&ile<2&&!(y.b&1))continue;
       if(ile>1&&(c.n==='kurczak z ryzem i warzywami'&&!(y.b&2)&&!c.f.rc&&!c.f.fav||/^(koktajl owocowy|zupa z kurczakiem i makaronem) z puszki$/.test(c.n)&&!/^puszk/.test(t.s)))continue; // „kurczak z warzywami”: o ryżu nikt nie mówił
       // samo „kurczak” to pierś z kurczaka, więc nieobecna głowa nazwy nic nie kosztuje
-      const dom=y.dom===1&&wl>y.v-c.P-c.kol?0:y.dom,p=y.v-(dom===1&&ile<2?y.kara:c.P)-c.kol-op+(dom?.25+(y.b&1||ile<2?0:c.kg):0)-(y.rdzen&&y.zw&&!przy?.3:0)-(y.pz&&y.rdzen&&!dom?.4:0),w={c,p,y};wsz.push(w);if(ile>1&&c.P-y.kara<.011)pel=j+1;if(!b||p>b.p)b=w}
+      const dom=y.dom===1&&wl>y.v-c.P-J.kol(c)?0:y.dom,p=y.v-(dom===1&&ile<2?y.kara:c.P)-J.kol(c)-op+(dom?.25+(y.b&1||ile<2?0:c.kg):0)-(y.rdzen&&y.zw&&!przy?.3:0)-(y.pz&&y.rdzen&&!dom?.4:0),w={c,p,y};wsz.push(w);if(ile>1&&c.P-y.kara<.011)pel=j+1;if(!b||p>b.p)b=w}
     if(b&&ile<2&&b.p<.55)b=null; // samo „owoce” to nie owoce kandyzowane
     if(b)out.push({j:j+1,c:b.c,p:b.p,reszta:b.c.P-b.y.kara,ile,lit:b.y.lit,dom:b.y.dom,glowa:b.y.b&1,lekka:b.c.kg<.4,wsz})}
   out.pel=pel;return out}
@@ -987,9 +1024,9 @@ function okreslenia(T,J){
     x.rz=x.rz||[x.a,x.b];x.a=Math.min(x.a,t.a);x.b=Math.max(x.b,t.b);if(!OBOJ.test(t.r))x.obc=1;T.splice(i,1)}
   return T}
 
-export function zdanie(tekst,kandydaci){
-  tekst=dopow(String(tekst??'').replace(/,\s*(?:z?wa[żz]on[a-ząęy]*|waga)(?= (?:przed|po|na) )/gi,m=>' '.repeat(m.length)),kandydaci); // „pierś 100 g, ważona przed smażeniem”: opis, a nie następna rzecz; długość tekstu zostaje
-  const J=ix(kandydaci),T=okreslenia(kawalki(tekst,J),J),memo=new Map,od=[];
+export function zdanie(tekst,J){
+  tekst=dopow(String(tekst??'').replace(/,\s*(?:z?wa[żz]on[a-ząęy]*|waga)(?= (?:przed|po|na) )/gi,m=>' '.repeat(m.length)),J); // „pierś 100 g, ważona przed smażeniem”: opis, a nie następna rzecz; długość tekstu zostaje
+  const T=okreslenia(kawalki(tekst,J),J),memo=new Map,od=[];
   T.kino=/(^|[^a-z])kin(o|ie|a)([^a-z]|$)/.test(nz(tekst));
   for(const t of T)if(t.nar===.7&&!J.glowy.has(t.r))t.nar=0; // „z szynka” to mianownik bez ogonka, „z kurczaka” na pewno dopełniacz
   const nom=t=>t&&t.t==='w'&&(J.glowy.has(t.r)||t.zd&&/(k[aio]|[eiy]k)$/.test(t.r)),dop=t=>t&&t.t==='w'&&!nom(t)&&!!trafienia(t,J);
@@ -1125,7 +1162,7 @@ export function zdanie(tekst,kandydaci){
    if(d&&y.ob==='z'&&osobno(y)){d=0;continue}
    if(d&&y.ob==='z'&&!y.A&&wDaniu(d.o.c.n,y.brak?nz(String(tekst).slice(y.a,y.b)):y.o.c.n)){if(!y.brak&&d.o.ile<2)d.nie=1;if(x===d)d.b=y.b;W.splice(i--,1)}}
   // „kawa nie herbata” bez przecinka: jest kawa, ale mogło być też „kawa… nie, herbata”, więc pytamy i podsuwamy herbatę
-  for(const w of W){const x=!w.brak&&T.slice(w.i,w.o.j).find(t=>t.albo)?.albo,o=x&&zdanie((w.A?.m?w.A.n*w.A.m+' g ':'')+x.r,kandydaci)[0];if(o&&!o.brak&&o.name!==w.o.c.f.name)w.gole=[o]}
+  for(const w of W){const x=!w.brak&&T.slice(w.i,w.o.j).find(t=>t.albo)?.albo,o=x&&zdanie((w.A?.m?w.A.n*w.A.m+' g ':'')+x.r,J)[0];if(o&&!o.brak&&o.name!==w.o.c.f.name)w.gole=[o]}
   // sama „sałatka” albo „ryba” to raz 20, a raz 300 kcal na 100 g, więc pytamy i podsuwamy dwie częste
   for(const w of W)if(!w.brak&&!w.gole&&w.o.ile<2&&!w.o.c.f.rc&&!w.o.c.f.fav){const g=({salatk:['salatka grecka','salatka z kurczakiem'],ryb:['ryba smazona w panierce','losos']}[T[w.i].s]||[]).flatMap(n=>J.naz.get(n)?.f||[]);if(g.length)w.gole=g}
   const plyn=W.some(w=>!w.brak&&/^(mleko|woda|napoj|jogurt|kefir|maslanka|skyr)/.test(w.o.c.n));
